@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -53,6 +55,9 @@ class QQmlListModelWorkerAgent(QObject):
   'release', 'count', 'clear', 'remove', 'append', 'insert', 'get', 'move',
   'sync', 'modelDestroyed', 'engineChanged', 'event'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQmlListModelWorkerAgent that Python can read are
+  attributes, 3 in all: 'm_ref', 'm_orig', 'm_copy'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +118,61 @@ class QQmlListModelWorkerAgent(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlListModelWorkerAgent, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_ref = Field()
+  m_orig = Field()
+  m_copy = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_ref.GET
+  def _getM_ref(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QQmlListModelWorkerAgent::m_ref' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlListModelWorkerAgent. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAtomicInt QQmlListModelWorkerAgent::m_ref
+    address = self.uglySide.call(
+        'ritual_get_24QQmlListModelWorkerAgent5m_ref',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @m_orig.GET
+  def _getM_orig(self) -> Optional[QQmlListModel]:
+    """
+    Reads Qt's data member 'QQmlListModel *
+    QQmlListModelWorkerAgent::m_orig'.
+    """
+    #  reads the data member QQmlListModel * QQmlListModelWorkerAgent::m_orig
+    address = self.uglySide.call(
+        'ritual_get_24QQmlListModelWorkerAgent6m_orig',
+    )
+    from . import QQmlListModel
+    return QQmlListModel._cuteAt(address)
+
+  @m_copy.GET
+  def _getM_copy(self) -> Optional[QQmlListModel]:
+    """
+    Reads Qt's data member 'QQmlListModel *
+    QQmlListModelWorkerAgent::m_copy'.
+    """
+    #  reads the data member QQmlListModel * QQmlListModelWorkerAgent::m_copy
+    address = self.uglySide.call(
+        'ritual_get_24QQmlListModelWorkerAgent6m_copy',
+    )
+    from . import QQmlListModel
+    return QQmlListModel._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -202,6 +256,54 @@ class QQmlListModelWorkerAgent(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_ref.SET
+  def _setM_ref(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QQmlListModelWorkerAgent::m_ref'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('m_ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QQmlListModelWorkerAgent::m_ref
+    self.uglySide.call(
+        'ritual_set_24QQmlListModelWorkerAgent5m_ref', self._valueOf(value),
+    )
+
+  @m_orig.SET
+  def _setM_orig(self, value: QQmlListModel) -> None:
+    """
+    Writes Qt's data member 'QQmlListModel *
+    QQmlListModelWorkerAgent::m_orig'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlListModel
+    if not isinstance(value, (QQmlListModel, NoneType)):
+      raise TypeException('m_orig', value, QQmlListModel, NoneType)
+    #  writes the data member QQmlListModel *
+    #      QQmlListModelWorkerAgent::m_orig
+    self.uglySide.call(
+        'ritual_set_24QQmlListModelWorkerAgent6m_orig',
+        self._addressOf(value),
+    )
+
+  @m_copy.SET
+  def _setM_copy(self, value: QQmlListModel) -> None:
+    """
+    Writes Qt's data member 'QQmlListModel *
+    QQmlListModelWorkerAgent::m_copy'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlListModel
+    if not isinstance(value, (QQmlListModel, NoneType)):
+      raise TypeException('m_copy', value, QQmlListModel, NoneType)
+    #  writes the data member QQmlListModel *
+    #      QQmlListModelWorkerAgent::m_copy
+    self.uglySide.call(
+        'ritual_set_24QQmlListModelWorkerAgent6m_copy',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

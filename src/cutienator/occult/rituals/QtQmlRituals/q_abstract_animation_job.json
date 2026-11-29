@@ -115,6 +115,105 @@
     ],
     "ritual_own_ZNK21QAbstractAnimationJob14debugAnimationE6QDebug": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_21QAbstractAnimationJob15m_selfDeletable": [
+      "address", "address"
+    ],
+    "ritual_set_21QAbstractAnimationJob15m_selfDeletable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QAbstractAnimationJob11m_loopCount": ["int", "address"],
+    "ritual_set_21QAbstractAnimationJob11m_loopCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QAbstractAnimationJob7m_group": ["address", "address"],
+    "ritual_set_21QAbstractAnimationJob7m_group": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QAbstractAnimationJob11m_direction": ["int", "address"],
+    "ritual_set_21QAbstractAnimationJob11m_direction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QAbstractAnimationJob7m_state": ["int", "address"],
+    "ritual_set_21QAbstractAnimationJob7m_state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QAbstractAnimationJob18m_totalCurrentTime": [
+      "int", "address"
+    ],
+    "ritual_set_21QAbstractAnimationJob18m_totalCurrentTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QAbstractAnimationJob13m_currentTime": ["int", "address"],
+    "ritual_set_21QAbstractAnimationJob13m_currentTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QAbstractAnimationJob13m_currentLoop": ["int", "address"],
+    "ritual_set_21QAbstractAnimationJob13m_currentLoop": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QAbstractAnimationJob24m_uncontrolledFinishTime": [
+      "int", "address"
+    ],
+    "ritual_set_21QAbstractAnimationJob24m_uncontrolledFinishTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QAbstractAnimationJob22m_currentLoopStartTime": [
+      "int", "address"
+    ],
+    "ritual_set_21QAbstractAnimationJob22m_currentLoopStartTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QAbstractAnimationJob7m_timer": ["address", "address"],
+    "ritual_set_21QAbstractAnimationJob7m_timer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QAbstractAnimationJob20m_hasRegisteredTimer": [
+      "bool", "address"
+    ],
+    "ritual_set_21QAbstractAnimationJob20m_hasRegisteredTimer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QAbstractAnimationJob9m_isPause": ["bool", "address"],
+    "ritual_set_21QAbstractAnimationJob9m_isPause": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QAbstractAnimationJob9m_isGroup": ["bool", "address"],
+    "ritual_set_21QAbstractAnimationJob9m_isGroup": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QAbstractAnimationJob20m_disableUserControl": [
+      "bool", "address"
+    ],
+    "ritual_set_21QAbstractAnimationJob20m_disableUserControl": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QAbstractAnimationJob31m_hasCurrentTimeChangeListeners": [
+      "bool", "address"
+    ],
+    "ritual_set_21QAbstractAnimationJob31m_hasCurrentTimeChangeListeners": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QAbstractAnimationJob19m_isRenderThreadJob": [
+      "bool", "address"
+    ],
+    "ritual_set_21QAbstractAnimationJob19m_isRenderThreadJob": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QAbstractAnimationJob21m_isRenderThreadProxy": [
+      "bool", "address"
+    ],
+    "ritual_set_21QAbstractAnimationJob21m_isRenderThreadProxy": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QAbstractAnimationJob_ptr": ["address"],
+    "ritual_list_add_QAbstractAnimationJob_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QAbstractAnimationJob_ptr": ["long long", "address"],
+    "ritual_list_at_QAbstractAnimationJob_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QAbstractAnimationJob_ptr": ["nothing", "address"]
   }
 }

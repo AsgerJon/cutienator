@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -64,7 +67,9 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
   'prepareWindowForRhi', 'grabOffscreen', 'applySwapChainFormat',
   'attemptReinitWithSwRastUponFail', 'applySettings',
   'adjustToPlatformQuirks', 'preparePipelineCache', 'finalizePipelineCache'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QSGRhiSupport that Python can read are attributes, 2 in all:
+  'm_settingsApplied', 'm_rhiBackend'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,9 +128,10 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSGRhiSupport::RhiCreateResult yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSGRhiSupport::RhiCreateResult yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGRhiSupport::RhiCreateResult that Python can read are attributes, 2 in
+    all: 'rhi', 'own'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -171,6 +177,14 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSGRhiSupport::RhiCreateResult, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    rhi = Field()
+    own = Field()
 
     #  Virtual Variables
 
@@ -178,9 +192,59 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @rhi.GET
+    def _getRhi(self) -> Optional[QRhi]:
+      """
+      Reads Qt's data member 'QRhi * QSGRhiSupport::RhiCreateResult::rhi'.
+      """
+      #  reads the data member QRhi * QSGRhiSupport::RhiCreateResult::rhi
+      address = self.uglySide.call(
+          'ritual_get_13QSGRhiSupport15RhiCreateResult3rhi',
+      )
+      from ..QtGui import QRhi
+      return QRhi._cuteAt(address)
+
+    @own.GET
+    def _getOwn(self) -> bool:
+      """
+      Reads Qt's data member 'bool QSGRhiSupport::RhiCreateResult::own'.
+      """
+      #  reads the data member bool QSGRhiSupport::RhiCreateResult::own
+      return self.uglySide.call(
+          'ritual_get_13QSGRhiSupport15RhiCreateResult3own',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @rhi.SET
+    def _setRhi(self, value: QRhi) -> None:
+      """
+      Writes Qt's data member 'QRhi * QSGRhiSupport::RhiCreateResult::rhi'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhi
+      if not isinstance(value, (QRhi, NoneType)):
+        raise TypeException('rhi', value, QRhi, NoneType)
+      #  writes the data member QRhi * QSGRhiSupport::RhiCreateResult::rhi
+      self.uglySide.call(
+          'ritual_set_13QSGRhiSupport15RhiCreateResult3rhi',
+          self._addressOf(value),
+      )
+
+    @own.SET
+    def _setOwn(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QSGRhiSupport::RhiCreateResult::own'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('own', value, bool)
+      #  writes the data member bool QSGRhiSupport::RhiCreateResult::own
+      self.uglySide.call(
+          'ritual_set_13QSGRhiSupport15RhiCreateResult3own', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,9 +254,61 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> RhiCreateResult:
+      """
+      Gives a new QSGRhiSupport::RhiCreateResult made by Qt's copy
+      constructor: a C++ QSGRhiSupport::RhiCreateResult of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSGRhiSupport.RhiCreateResult(self)
+
+    def __deepcopy__(self, memo: dict) -> RhiCreateResult:
+      """As '__copy__': C++ copies a QSGRhiSupport::RhiCreateResult whole."""
+      return QSGRhiSupport.RhiCreateResult(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGRhiSupport::RhiCreateResult::RhiCreateResult()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgrhisupport-rhicreateresult.html
+      """
+      #  QSGRhiSupport::RhiCreateResult::RhiCreateResult()
+      self._noteCreation(QSGRhiSupport.RhiCreateResult, lambda: Rituals.call(
+          'ritual_ZN13QSGRhiSupport15RhiCreateResultC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGRhiSupport.RhiCreateResult) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGRhiSupport::RhiCreateResult::RhiCreateResult(const
+      QSGRhiSupport::RhiCreateResult &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgrhisupport-rhicreateresult.html
+
+      Parameters
+      ----------
+
+      other : QSGRhiSupport.RhiCreateResult
+        Passed on as a value: Qt reads the C++
+        QSGRhiSupport::RhiCreateResult, which stays Python's own.
+      """
+      #  QSGRhiSupport::RhiCreateResult::RhiCreateResult(const
+      #      QSGRhiSupport::RhiCreateResult &other)
+      self._noteCreation(QSGRhiSupport.RhiCreateResult, lambda: Rituals.call(
+          'ritual_ZN13QSGRhiSupport15RhiCreateResultC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,12 +518,40 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRhiSupport, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_settingsApplied = Field()
+  m_rhiBackend = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_settingsApplied.GET
+  def _getM_settingsApplied(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGRhiSupport::m_settingsApplied'.
+    """
+    #  reads the data member bool QSGRhiSupport::m_settingsApplied
+    return self.uglySide.call(
+        'ritual_get_13QSGRhiSupport17m_settingsApplied',
+    )
+
+  @m_rhiBackend.GET
+  def _getM_rhiBackend(self) -> QRhi.Implementation:
+    """
+    Reads Qt's data member 'QRhi::Implementation
+    QSGRhiSupport::m_rhiBackend'.
+    """
+    #  reads the data member QRhi::Implementation QSGRhiSupport::m_rhiBackend
+    return QRhi.Implementation(self.uglySide.call(
+        'ritual_get_13QSGRhiSupport12m_rhiBackend',
+    ))
 
   def rhiBackend(self) -> QRhi.Implementation:
     """
@@ -500,6 +644,34 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_settingsApplied.SET
+  def _setM_settingsApplied(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGRhiSupport::m_settingsApplied'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_settingsApplied', value, bool)
+    #  writes the data member bool QSGRhiSupport::m_settingsApplied
+    self.uglySide.call(
+        'ritual_set_13QSGRhiSupport17m_settingsApplied', value,
+    )
+
+  @m_rhiBackend.SET
+  def _setM_rhiBackend(self, value: QRhi.Implementation) -> None:
+    """
+    Writes Qt's data member 'QRhi::Implementation
+    QSGRhiSupport::m_rhiBackend'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhi.Implementation):
+      raise TypeException('m_rhiBackend', value, QRhi.Implementation)
+    #  writes the data member QRhi::Implementation
+    #      QSGRhiSupport::m_rhiBackend
+    self.uglySide.call(
+        'ritual_set_13QSGRhiSupport12m_rhiBackend', value.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -507,6 +679,17 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSGRhiSupport:
+    """
+    Gives a new QSGRhiSupport made by Qt's copy constructor: a C++
+    QSGRhiSupport of its own, which Python owns, holding what this one holds.
+    """
+    return QSGRhiSupport(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGRhiSupport:
+    """As '__copy__': C++ copies a QSGRhiSupport whole."""
+    return QSGRhiSupport(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -523,6 +706,26 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     #  QSGRhiSupport::QSGRhiSupport()
     self._noteCreation(QSGRhiSupport, lambda: Rituals.call(
         'ritual_ZN13QSGRhiSupportC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGRhiSupport) -> None:
+    """
+    Notes what was given, for Qt's 'QSGRhiSupport::QSGRhiSupport(const
+    QSGRhiSupport &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgrhisupport.html#QSGRhiSupport
+
+    Parameters
+    ----------
+
+    other : QSGRhiSupport
+      Passed on as a value: Qt reads the C++ QSGRhiSupport, which stays
+      Python's own.
+    """
+    #  QSGRhiSupport::QSGRhiSupport(const QSGRhiSupport &other)
+    self._noteCreation(QSGRhiSupport, lambda: Rituals.call(
+        'ritual_ZN13QSGRhiSupportC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

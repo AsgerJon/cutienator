@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QVideoWidget(QWidget):
   'aspectRatioMode', 'sizeHint', 'setFullScreen', 'setAspectRatioMode',
   'fullScreenChanged', 'aspectRatioModeChanged', 'event', 'showEvent',
   'hideEvent', 'resizeEvent', 'moveEvent', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QVideoWidget
+  that Python can read are attributes, 1 in all: 'd_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,12 +158,28 @@ class QVideoWidget(QWidget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVideoWidget, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QVideoWidgetPrivate]:
+    """
+    Reads Qt's data member 'QVideoWidgetPrivate * QVideoWidget::d_ptr'.
+    """
+    #  reads the data member QVideoWidgetPrivate * QVideoWidget::d_ptr
+    address = self.uglySide.call('ritual_get_12QVideoWidget5d_ptr')
+    from . import QVideoWidgetPrivate
+    return QVideoWidgetPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -239,6 +259,20 @@ class QVideoWidget(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QVideoWidgetPrivate) -> None:
+    """
+    Writes Qt's data member 'QVideoWidgetPrivate * QVideoWidget::d_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVideoWidgetPrivate
+    if not isinstance(value, (QVideoWidgetPrivate, NoneType)):
+      raise TypeException('d_ptr', value, QVideoWidgetPrivate, NoneType)
+    #  writes the data member QVideoWidgetPrivate * QVideoWidget::d_ptr
+    self.uglySide.call(
+        'ritual_set_12QVideoWidget5d_ptr', self._addressOf(value),
+    )
 
   @overload(bool)
   def setFullScreen(self, fullScreen: bool) -> None:

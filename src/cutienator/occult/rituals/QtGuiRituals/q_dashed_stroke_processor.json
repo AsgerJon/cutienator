@@ -19,6 +19,10 @@
     "ritual_ZN22QDashedStrokeProcessor11setInvScaleEd": [
       "nothing", "address", "double"
     ],
-    "ritual_ZNK22QDashedStrokeProcessor6pointsEv": ["address", "address"]
+    "ritual_ZNK22QDashedStrokeProcessor6pointsEv": ["address", "address"],
+    "ritual_get_22QDashedStrokeProcessor11m_inv_scale": ["double", "address"],
+    "ritual_set_22QDashedStrokeProcessor11m_inv_scale": [
+      "nothing", "address", "double"
+    ]
   }
 }

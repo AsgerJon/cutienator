@@ -425,3 +425,47 @@ void ritual_drop_QDeclarativeGeoLocation__QBindable_QVariantMap(
     QBindable<QVariantMap> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QDeclarativeGeoLocation *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativeGeoLocation *> *ritual_list_make_QDeclarativeGeoLocation_ptr() {
+  return new QList<QDeclarativeGeoLocation *>();
+}
+
+//  void QList<QDeclarativeGeoLocation *>::append(const
+//      QDeclarativeGeoLocation * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QDeclarativeGeoLocation_ptr(
+    QList<QDeclarativeGeoLocation *> *self,
+    QDeclarativeGeoLocation *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QDeclarativeGeoLocation *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QDeclarativeGeoLocation_ptr(
+    const QList<QDeclarativeGeoLocation *> *self) {
+  return self->size();
+}
+
+//  const QDeclarativeGeoLocation * &QList<QDeclarativeGeoLocation
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoLocation *ritual_list_at_QDeclarativeGeoLocation_ptr(
+    const QList<QDeclarativeGeoLocation *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QDeclarativeGeoLocation *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QDeclarativeGeoLocation_ptr(
+    QList<QDeclarativeGeoLocation *> *self) {
+  delete self;
+}

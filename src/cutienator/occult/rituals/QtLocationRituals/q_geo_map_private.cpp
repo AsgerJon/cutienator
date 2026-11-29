@@ -540,3 +540,147 @@ QRectF *ritual_own_ZNK14QGeoMapPrivate11visibleAreaEv(
   return new QRectF(
       static_cast<const OwnQGeoMapPrivate *>(self)->OwnQGeoMapPrivate::visibleArea());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtLocation/6.12.0/QtLocation/private/qdeclarativegeomapitembase_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSize QGeoMapPrivate::m_viewportSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_14QGeoMapPrivate14m_viewportSize(QGeoMapPrivate *self) {
+  return &self->m_viewportSize;
+}
+
+//  writes the data member QSize QGeoMapPrivate::m_viewportSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGeoMapPrivate14m_viewportSize(
+    QGeoMapPrivate *self,
+    const QSize *value) {
+  self->m_viewportSize = *value;
+}
+
+//  reads the data member QGeoProjection * QGeoMapPrivate::m_geoProjection
+extern "C" Q_DECL_EXPORT
+QGeoProjection *ritual_get_14QGeoMapPrivate15m_geoProjection(
+    QGeoMapPrivate *self) {
+  return self->m_geoProjection;
+}
+
+//  writes the data member QGeoProjection * QGeoMapPrivate::m_geoProjection
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGeoMapPrivate15m_geoProjection(
+    QGeoMapPrivate *self,
+    QGeoProjection *value) {
+  self->m_geoProjection = value;
+}
+
+//  reads the data member QGeoCameraData QGeoMapPrivate::m_cameraData
+extern "C" Q_DECL_EXPORT
+QGeoCameraData *ritual_get_14QGeoMapPrivate12m_cameraData(
+    QGeoMapPrivate *self) {
+  return &self->m_cameraData;
+}
+
+//  writes the data member QGeoCameraData QGeoMapPrivate::m_cameraData
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGeoMapPrivate12m_cameraData(
+    QGeoMapPrivate *self,
+    const QGeoCameraData *value) {
+  self->m_cameraData = *value;
+}
+
+//  reads the data member QGeoMapType QGeoMapPrivate::m_activeMapType
+extern "C" Q_DECL_EXPORT
+QGeoMapType *ritual_get_14QGeoMapPrivate15m_activeMapType(
+    QGeoMapPrivate *self) {
+  return &self->m_activeMapType;
+}
+
+//  writes the data member QGeoMapType QGeoMapPrivate::m_activeMapType
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGeoMapPrivate15m_activeMapType(
+    QGeoMapPrivate *self,
+    const QGeoMapType *value) {
+  self->m_activeMapType = *value;
+}
+
+//  reads the data member QList<QDeclarativeGeoMapItemBase *>
+//      QGeoMapPrivate::m_mapItems
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativeGeoMapItemBase *> *ritual_get_14QGeoMapPrivate10m_mapItems(
+    QGeoMapPrivate *self) {
+  return &self->m_mapItems;
+}
+
+//  writes the data member QList<QDeclarativeGeoMapItemBase *>
+//      QGeoMapPrivate::m_mapItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGeoMapPrivate10m_mapItems(
+    QGeoMapPrivate *self,
+    const QList<QDeclarativeGeoMapItemBase *> *value) {
+  self->m_mapItems = *value;
+}
+
+//  reads the data member QGeoCameraCapabilities
+//      QGeoMapPrivate::m_cameraCapabilities
+extern "C" Q_DECL_EXPORT
+QGeoCameraCapabilities *ritual_get_14QGeoMapPrivate20m_cameraCapabilities(
+    QGeoMapPrivate *self) {
+  return &self->m_cameraCapabilities;
+}
+
+//  writes the data member QGeoCameraCapabilities
+//      QGeoMapPrivate::m_cameraCapabilities
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGeoMapPrivate20m_cameraCapabilities(
+    QGeoMapPrivate *self,
+    const QGeoCameraCapabilities *value) {
+  self->m_cameraCapabilities = *value;
+}
+
+//  reads the data member bool QGeoMapPrivate::m_copyrightVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QGeoMapPrivate18m_copyrightVisible(QGeoMapPrivate *self) {
+  return self->m_copyrightVisible;
+}
+
+//  writes the data member bool QGeoMapPrivate::m_copyrightVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGeoMapPrivate18m_copyrightVisible(
+    QGeoMapPrivate *self,
+    bool value) {
+  self->m_copyrightVisible = value;
+}
+
+//  reads the data member double QGeoMapPrivate::m_maximumViewportLatitude
+extern "C" Q_DECL_EXPORT
+double ritual_get_14QGeoMapPrivate25m_maximumViewportLatitude(
+    QGeoMapPrivate *self) {
+  return self->m_maximumViewportLatitude;
+}
+
+//  writes the data member double QGeoMapPrivate::m_maximumViewportLatitude
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGeoMapPrivate25m_maximumViewportLatitude(
+    QGeoMapPrivate *self,
+    double value) {
+  self->m_maximumViewportLatitude = value;
+}
+
+//  reads the data member double QGeoMapPrivate::m_minimumViewportLatitude
+extern "C" Q_DECL_EXPORT
+double ritual_get_14QGeoMapPrivate25m_minimumViewportLatitude(
+    QGeoMapPrivate *self) {
+  return self->m_minimumViewportLatitude;
+}
+
+//  writes the data member double QGeoMapPrivate::m_minimumViewportLatitude
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGeoMapPrivate25m_minimumViewportLatitude(
+    QGeoMapPrivate *self,
+    double value) {
+  self->m_minimumViewportLatitude = value;
+}

@@ -786,3 +786,434 @@ void ritual_drop_QQmlContextData__QQmlRefPointer_QQmlTypeNameCache(
     QQmlRefPointer<QQmlTypeNameCache> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlContextData * QQmlContextData::m_parent
+extern "C" Q_DECL_EXPORT
+QQmlContextData *ritual_get_15QQmlContextData8m_parent(
+    QQmlContextData *self) {
+  return self->m_parent;
+}
+
+//  writes the data member QQmlContextData * QQmlContextData::m_parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData8m_parent(
+    QQmlContextData *self,
+    QQmlContextData *value) {
+  self->m_parent = value;
+}
+
+//  reads the data member QQmlEngine * QQmlContextData::m_engine
+extern "C" Q_DECL_EXPORT
+QQmlEngine *ritual_get_15QQmlContextData8m_engine(QQmlContextData *self) {
+  return self->m_engine;
+}
+
+//  writes the data member QQmlEngine * QQmlContextData::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData8m_engine(
+    QQmlContextData *self,
+    QQmlEngine *value) {
+  self->m_engine = value;
+}
+
+//  reads the data member quint32 QQmlContextData::m_refCount
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QQmlContextData10m_refCount(QQmlContextData *self) {
+  return self->m_refCount;
+}
+
+//  writes the data member quint32 QQmlContextData::m_refCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData10m_refCount(
+    QQmlContextData *self,
+    quint32 value) {
+  self->m_refCount = value;
+}
+
+//  reads the data member quint32 QQmlContextData::m_isInternal
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QQmlContextData12m_isInternal(QQmlContextData *self) {
+  return self->m_isInternal;
+}
+
+//  writes the data member quint32 QQmlContextData::m_isInternal
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData12m_isInternal(
+    QQmlContextData *self,
+    quint32 value) {
+  self->m_isInternal = value;
+}
+
+//  reads the data member quint32 QQmlContextData::m_isJSContext
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QQmlContextData13m_isJSContext(QQmlContextData *self) {
+  return self->m_isJSContext;
+}
+
+//  writes the data member quint32 QQmlContextData::m_isJSContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData13m_isJSContext(
+    QQmlContextData *self,
+    quint32 value) {
+  self->m_isJSContext = value;
+}
+
+//  reads the data member quint32 QQmlContextData::m_isPragmaLibraryContext
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QQmlContextData24m_isPragmaLibraryContext(
+    QQmlContextData *self) {
+  return self->m_isPragmaLibraryContext;
+}
+
+//  writes the data member quint32 QQmlContextData::m_isPragmaLibraryContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData24m_isPragmaLibraryContext(
+    QQmlContextData *self,
+    quint32 value) {
+  self->m_isPragmaLibraryContext = value;
+}
+
+//  reads the data member quint32 QQmlContextData::m_unresolvedNames
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QQmlContextData17m_unresolvedNames(
+    QQmlContextData *self) {
+  return self->m_unresolvedNames;
+}
+
+//  writes the data member quint32 QQmlContextData::m_unresolvedNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData17m_unresolvedNames(
+    QQmlContextData *self,
+    quint32 value) {
+  self->m_unresolvedNames = value;
+}
+
+//  reads the data member quint32 QQmlContextData::m_hasEmittedDestruction
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QQmlContextData23m_hasEmittedDestruction(
+    QQmlContextData *self) {
+  return self->m_hasEmittedDestruction;
+}
+
+//  writes the data member quint32 QQmlContextData::m_hasEmittedDestruction
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData23m_hasEmittedDestruction(
+    QQmlContextData *self,
+    quint32 value) {
+  self->m_hasEmittedDestruction = value;
+}
+
+//  reads the data member quint32 QQmlContextData::m_isRootObjectInCreation
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QQmlContextData24m_isRootObjectInCreation(
+    QQmlContextData *self) {
+  return self->m_isRootObjectInCreation;
+}
+
+//  writes the data member quint32 QQmlContextData::m_isRootObjectInCreation
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData24m_isRootObjectInCreation(
+    QQmlContextData *self,
+    quint32 value) {
+  self->m_isRootObjectInCreation = value;
+}
+
+//  reads the data member quint32 QQmlContextData::m_ownedByParent
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QQmlContextData15m_ownedByParent(
+    QQmlContextData *self) {
+  return self->m_ownedByParent;
+}
+
+//  writes the data member quint32 QQmlContextData::m_ownedByParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData15m_ownedByParent(
+    QQmlContextData *self,
+    quint32 value) {
+  self->m_ownedByParent = value;
+}
+
+//  reads the data member quint32 QQmlContextData::m_ownedByPublicContext
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QQmlContextData22m_ownedByPublicContext(
+    QQmlContextData *self) {
+  return self->m_ownedByPublicContext;
+}
+
+//  writes the data member quint32 QQmlContextData::m_ownedByPublicContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData22m_ownedByPublicContext(
+    QQmlContextData *self,
+    quint32 value) {
+  self->m_ownedByPublicContext = value;
+}
+
+//  reads the data member quint32 QQmlContextData::m_hasExtraObject
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QQmlContextData16m_hasExtraObject(
+    QQmlContextData *self) {
+  return self->m_hasExtraObject;
+}
+
+//  writes the data member quint32 QQmlContextData::m_hasExtraObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData16m_hasExtraObject(
+    QQmlContextData *self,
+    quint32 value) {
+  self->m_hasExtraObject = value;
+}
+
+//  reads the data member quint32 QQmlContextData::m_hasWeakImportedScripts
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QQmlContextData24m_hasWeakImportedScripts(
+    QQmlContextData *self) {
+  return self->m_hasWeakImportedScripts;
+}
+
+//  writes the data member quint32 QQmlContextData::m_hasWeakImportedScripts
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData24m_hasWeakImportedScripts(
+    QQmlContextData *self,
+    quint32 value) {
+  self->m_hasWeakImportedScripts = value;
+}
+
+//  reads the data member quint32 QQmlContextData::m_dummy
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QQmlContextData7m_dummy(QQmlContextData *self) {
+  return self->m_dummy;
+}
+
+//  writes the data member quint32 QQmlContextData::m_dummy
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData7m_dummy(
+    QQmlContextData *self,
+    quint32 value) {
+  self->m_dummy = value;
+}
+
+//  reads the data member QQmlContext * QQmlContextData::m_publicContext
+extern "C" Q_DECL_EXPORT
+QQmlContext *ritual_get_15QQmlContextData15m_publicContext(
+    QQmlContextData *self) {
+  return self->m_publicContext;
+}
+
+//  writes the data member QQmlContext * QQmlContextData::m_publicContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData15m_publicContext(
+    QQmlContextData *self,
+    QQmlContext *value) {
+  self->m_publicContext = value;
+}
+
+//  reads the data member int QQmlContextData::m_componentObjectIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQmlContextData22m_componentObjectIndex(
+    QQmlContextData *self) {
+  return self->m_componentObjectIndex;
+}
+
+//  writes the data member int QQmlContextData::m_componentObjectIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData22m_componentObjectIndex(
+    QQmlContextData *self,
+    int value) {
+  self->m_componentObjectIndex = value;
+}
+
+//  reads the data member QV4::IdentifierHash
+//      QQmlContextData::m_propertyNameCache
+extern "C" Q_DECL_EXPORT
+QV4::IdentifierHash *ritual_get_15QQmlContextData19m_propertyNameCache(
+    QQmlContextData *self) {
+  return &self->m_propertyNameCache;
+}
+
+//  reads the data member QObject * QQmlContextData::m_contextObject
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_15QQmlContextData15m_contextObject(
+    QQmlContextData *self) {
+  return self->m_contextObject;
+}
+
+//  writes the data member QObject * QQmlContextData::m_contextObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData15m_contextObject(
+    QQmlContextData *self,
+    QObject *value) {
+  self->m_contextObject = value;
+}
+
+//  reads the data member QUrl QQmlContextData::m_baseUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_15QQmlContextData9m_baseUrl(QQmlContextData *self) {
+  return &self->m_baseUrl;
+}
+
+//  writes the data member QUrl QQmlContextData::m_baseUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData9m_baseUrl(
+    QQmlContextData *self,
+    const QUrl *value) {
+  self->m_baseUrl = *value;
+}
+
+//  reads the data member QString QQmlContextData::m_baseUrlString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QQmlContextData15m_baseUrlString(
+    QQmlContextData *self) {
+  return new QString(self->m_baseUrlString);
+}
+
+//  writes the data member QString QQmlContextData::m_baseUrlString
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData15m_baseUrlString(
+    QQmlContextData *self,
+    const QString *value) {
+  self->m_baseUrlString = *value;
+}
+
+//  reads the data member QQmlContextData * QQmlContextData::m_childContexts
+extern "C" Q_DECL_EXPORT
+QQmlContextData *ritual_get_15QQmlContextData15m_childContexts(
+    QQmlContextData *self) {
+  return self->m_childContexts;
+}
+
+//  writes the data member QQmlContextData * QQmlContextData::m_childContexts
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData15m_childContexts(
+    QQmlContextData *self,
+    QQmlContextData *value) {
+  self->m_childContexts = value;
+}
+
+//  reads the data member QQmlContextData * QQmlContextData::m_nextChild
+extern "C" Q_DECL_EXPORT
+QQmlContextData *ritual_get_15QQmlContextData11m_nextChild(
+    QQmlContextData *self) {
+  return self->m_nextChild;
+}
+
+//  writes the data member QQmlContextData * QQmlContextData::m_nextChild
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData11m_nextChild(
+    QQmlContextData *self,
+    QQmlContextData *value) {
+  self->m_nextChild = value;
+}
+
+//  reads the data member QQmlContextData ** QQmlContextData::m_prevChild
+extern "C" Q_DECL_EXPORT
+QQmlContextData **ritual_get_15QQmlContextData11m_prevChild(
+    QQmlContextData *self) {
+  return self->m_prevChild;
+}
+
+//  writes the data member QQmlContextData ** QQmlContextData::m_prevChild
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData11m_prevChild(
+    QQmlContextData *self,
+    QQmlContextData **value) {
+  self->m_prevChild = value;
+}
+
+//  reads the data member QQmlJavaScriptExpression *
+//      QQmlContextData::m_expressions
+extern "C" Q_DECL_EXPORT
+QQmlJavaScriptExpression *ritual_get_15QQmlContextData13m_expressions(
+    QQmlContextData *self) {
+  return self->m_expressions;
+}
+
+//  writes the data member QQmlJavaScriptExpression *
+//      QQmlContextData::m_expressions
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData13m_expressions(
+    QQmlContextData *self,
+    QQmlJavaScriptExpression *value) {
+  self->m_expressions = value;
+}
+
+//  reads the data member QQmlData * QQmlContextData::m_ownedObjects
+extern "C" Q_DECL_EXPORT
+QQmlData *ritual_get_15QQmlContextData14m_ownedObjects(
+    QQmlContextData *self) {
+  return self->m_ownedObjects;
+}
+
+//  writes the data member QQmlData * QQmlContextData::m_ownedObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData14m_ownedObjects(
+    QQmlContextData *self,
+    QQmlData *value) {
+  self->m_ownedObjects = value;
+}
+
+//  reads the data member QQmlGuardedContextData *
+//      QQmlContextData::m_contextGuards
+extern "C" Q_DECL_EXPORT
+QQmlGuardedContextData *ritual_get_15QQmlContextData15m_contextGuards(
+    QQmlContextData *self) {
+  return self->m_contextGuards;
+}
+
+//  writes the data member QQmlGuardedContextData *
+//      QQmlContextData::m_contextGuards
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData15m_contextGuards(
+    QQmlContextData *self,
+    QQmlGuardedContextData *value) {
+  self->m_contextGuards = value;
+}
+
+//  reads the data member ContextGuard * QQmlContextData::m_idValues
+extern "C" Q_DECL_EXPORT
+QQmlContextData::ContextGuard *ritual_get_15QQmlContextData10m_idValues(
+    QQmlContextData *self) {
+  return self->m_idValues;
+}
+
+//  writes the data member ContextGuard * QQmlContextData::m_idValues
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData10m_idValues(
+    QQmlContextData *self,
+    QQmlContextData::ContextGuard *value) {
+  self->m_idValues = value;
+}
+
+//  reads the data member int QQmlContextData::m_idValueCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQmlContextData14m_idValueCount(QQmlContextData *self) {
+  return self->m_idValueCount;
+}
+
+//  writes the data member int QQmlContextData::m_idValueCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData14m_idValueCount(
+    QQmlContextData *self,
+    int value) {
+  self->m_idValueCount = value;
+}
+
+//  reads the data member QQmlComponentAttached *
+//      QQmlContextData::m_componentAttacheds
+extern "C" Q_DECL_EXPORT
+QQmlComponentAttached *ritual_get_15QQmlContextData20m_componentAttacheds(
+    QQmlContextData *self) {
+  return self->m_componentAttacheds;
+}
+
+//  writes the data member QQmlComponentAttached *
+//      QQmlContextData::m_componentAttacheds
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlContextData20m_componentAttacheds(
+    QQmlContextData *self,
+    QQmlComponentAttached *value) {
+  self->m_componentAttacheds = value;
+}

@@ -128,3 +128,15 @@ void ritual_drop_QScxmlStateMachinePrivate_OrderedSet__QScxmlStateMachinePrivate
     QScxmlStateMachinePrivate::OrderedSet::const_iterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlStateMachinePrivate::OrderedSet::OrderedSet(const
+//      QScxmlStateMachinePrivate::OrderedSet &other)
+extern "C" Q_DECL_EXPORT
+QScxmlStateMachinePrivate::OrderedSet *ritual_ZN25QScxmlStateMachinePrivate10OrderedSetC1ERKS0_(
+    const QScxmlStateMachinePrivate::OrderedSet *other) {
+  return new QScxmlStateMachinePrivate::OrderedSet(*other);
+}

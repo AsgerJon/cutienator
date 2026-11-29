@@ -24,6 +24,18 @@
     ],
     "ritual_ZN12QPathClipper6doClipER11QWingedEdgeNS_11ClipperModeE": [
       "bool", "address", "address", "int"
-    ]
+    ],
+    "ritual_get_12QPathClipper11subjectPath": ["address", "address"],
+    "ritual_set_12QPathClipper11subjectPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QPathClipper8clipPath": ["address", "address"],
+    "ritual_set_12QPathClipper8clipPath": ["nothing", "address", "address"],
+    "ritual_get_12QPathClipper2op": ["int", "address"],
+    "ritual_set_12QPathClipper2op": ["nothing", "address", "int"],
+    "ritual_get_12QPathClipper5aMask": ["int", "address"],
+    "ritual_set_12QPathClipper5aMask": ["nothing", "address", "int"],
+    "ritual_get_12QPathClipper5bMask": ["int", "address"],
+    "ritual_set_12QPathClipper5bMask": ["nothing", "address", "int"]
   }
 }

@@ -149,3 +149,64 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QQuickTextLine4setYEd(QQuickTextLine *self, qreal y) {
   self->setY(y);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTextLine * QQuickTextLine::m_line
+extern "C" Q_DECL_EXPORT
+QTextLine *ritual_get_14QQuickTextLine6m_line(QQuickTextLine *self) {
+  return self->m_line;
+}
+
+//  writes the data member QTextLine * QQuickTextLine::m_line
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickTextLine6m_line(
+    QQuickTextLine *self,
+    QTextLine *value) {
+  self->m_line = value;
+}
+
+//  reads the data member qreal QQuickTextLine::m_height
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QQuickTextLine8m_height(QQuickTextLine *self) {
+  return self->m_height;
+}
+
+//  writes the data member qreal QQuickTextLine::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickTextLine8m_height(
+    QQuickTextLine *self,
+    qreal value) {
+  self->m_height = value;
+}
+
+//  reads the data member int QQuickTextLine::m_lineOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QQuickTextLine12m_lineOffset(QQuickTextLine *self) {
+  return self->m_lineOffset;
+}
+
+//  writes the data member int QQuickTextLine::m_lineOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickTextLine12m_lineOffset(
+    QQuickTextLine *self,
+    int value) {
+  self->m_lineOffset = value;
+}
+
+//  reads the data member int QQuickTextLine::m_fullLayoutTextLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QQuickTextLine22m_fullLayoutTextLength(
+    QQuickTextLine *self) {
+  return self->m_fullLayoutTextLength;
+}
+
+//  writes the data member int QQuickTextLine::m_fullLayoutTextLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickTextLine22m_fullLayoutTextLength(
+    QQuickTextLine *self,
+    int value) {
+  self->m_fullLayoutTextLength = value;
+}

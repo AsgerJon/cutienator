@@ -6,6 +6,19 @@
   ],
   "sigils": {
     "ritual_ZN29QDnsMailExchangeRecordPrivateC1Ev": ["address"],
-    "ritual_ZN29QDnsMailExchangeRecordPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN29QDnsMailExchangeRecordPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN29QDnsMailExchangeRecordPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_29QDnsMailExchangeRecordPrivate8exchange": [
+      "text", "address"
+    ],
+    "ritual_set_29QDnsMailExchangeRecordPrivate8exchange": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QDnsMailExchangeRecordPrivate10preference": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_29QDnsMailExchangeRecordPrivate10preference": [
+      "nothing", "address", "unsigned short"
+    ]
   }
 }

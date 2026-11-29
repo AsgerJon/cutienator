@@ -12,6 +12,7 @@
     "ritual_ZNK12QSettingsKey19originalKeyPositionEv": [
       "long long", "address"
     ],
-    "ritual_ZN12QSettingsKeyD1Ev": ["nothing", "address"]
+    "ritual_ZN12QSettingsKeyD1Ev": ["nothing", "address"],
+    "ritual_ZN12QSettingsKeyC1ERKS_": ["address", "address"]
   }
 }

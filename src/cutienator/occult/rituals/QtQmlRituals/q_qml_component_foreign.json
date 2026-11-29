@@ -11,6 +11,8 @@
     "ritual_ZN20QQmlComponentForeign21qt_qmlMarker_attachedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN20QQmlComponentForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN20QQmlComponentForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN20QQmlComponentForeignC1Ev": ["address"],
+    "ritual_ZN20QQmlComponentForeignC1ERKS_": ["address", "address"]
   }
 }

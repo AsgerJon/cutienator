@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +45,9 @@ class QQuickProfilerData(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQuickProfilerData yet. It can be made from Python, in
-  4 ways; see '__init__'.
+  5 ways; see '__init__'. The data members of Qt's QQuickProfilerData that
+  Python can read are attributes, 4 in all: 'time', 'messageType',
+  'detailType', 'detailUrl'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +91,15 @@ class QQuickProfilerData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickProfilerData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  time = Field()
+  messageType = Field()
+  detailType = Field()
+  detailUrl = Field()
 
   #  Virtual Variables
 
@@ -93,9 +107,93 @@ class QQuickProfilerData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @time.GET
+  def _getTime(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QQuickProfilerData::time'.
+    """
+    #  reads the data member qint64 QQuickProfilerData::time
+    return self.uglySide.call('ritual_get_18QQuickProfilerData4time')
+
+  @messageType.GET
+  def _getMessageType(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickProfilerData::messageType'.
+    """
+    #  reads the data member int QQuickProfilerData::messageType
+    return self.uglySide.call('ritual_get_18QQuickProfilerData11messageType')
+
+  @detailType.GET
+  def _getDetailType(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickProfilerData::detailType'.
+    """
+    #  reads the data member int QQuickProfilerData::detailType
+    return self.uglySide.call('ritual_get_18QQuickProfilerData10detailType')
+
+  @detailUrl.GET
+  def _getDetailUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickProfilerData::detailUrl' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickProfilerData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QQuickProfilerData::detailUrl
+    address = self.uglySide.call('ritual_get_18QQuickProfilerData9detailUrl')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @time.SET
+  def _setTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QQuickProfilerData::time'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('time', value, int)
+    #  writes the data member qint64 QQuickProfilerData::time
+    self.uglySide.call('ritual_set_18QQuickProfilerData4time', value)
+
+  @messageType.SET
+  def _setMessageType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickProfilerData::messageType'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('messageType', value, int)
+    #  writes the data member int QQuickProfilerData::messageType
+    self.uglySide.call('ritual_set_18QQuickProfilerData11messageType', value)
+
+  @detailType.SET
+  def _setDetailType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickProfilerData::detailType'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('detailType', value, int)
+    #  writes the data member int QQuickProfilerData::detailType
+    self.uglySide.call('ritual_set_18QQuickProfilerData10detailType', value)
+
+  @detailUrl.SET
+  def _setDetailUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickProfilerData::detailUrl'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('detailUrl', value, QUrl)
+    #  writes the data member QUrl QQuickProfilerData::detailUrl
+    self.uglySide.call(
+        'ritual_set_18QQuickProfilerData9detailUrl', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,6 +202,18 @@ class QQuickProfilerData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickProfilerData:
+    """
+    Gives a new QQuickProfilerData made by Qt's copy constructor: a C++
+    QQuickProfilerData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickProfilerData(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickProfilerData:
+    """As '__copy__': C++ copies a QQuickProfilerData whole."""
+    return QQuickProfilerData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,6 +401,29 @@ class QQuickProfilerData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickProfilerData, lambda: Rituals.call(
         'ritual_ZN18QQuickProfilerDataC1Exiixxxxx',
         time, messageType, detailType, d1, d2, d3, d4, d5,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickProfilerData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickProfilerData::QQuickProfilerData(const QQuickProfilerData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickprofilerdata.html#QQuickProfilerData
+
+    Parameters
+    ----------
+
+    other : QQuickProfilerData
+      Passed on as a value: Qt reads the C++ QQuickProfilerData, which stays
+      Python's own.
+    """
+    #  QQuickProfilerData::QQuickProfilerData(const QQuickProfilerData
+    #      &other)
+    self._noteCreation(QQuickProfilerData, lambda: Rituals.call(
+        'ritual_ZN18QQuickProfilerDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

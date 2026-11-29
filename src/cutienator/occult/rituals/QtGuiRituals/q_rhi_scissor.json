@@ -14,6 +14,7 @@
     "ritual_ZeqRK11QRhiScissorS1_": ["bool", "address", "address"],
     "ritual_ZneRK11QRhiScissorS1_": ["bool", "address", "address"],
     "ritual_ZN11QRhiScissorD1Ev": ["nothing", "address"],
-    "ritual_drop_QRhiScissor__std_array_int_4": ["nothing", "address"]
+    "ritual_drop_QRhiScissor__std_array_int_4": ["nothing", "address"],
+    "ritual_ZN11QRhiScissorC1ERKS_": ["address", "address"]
   }
 }

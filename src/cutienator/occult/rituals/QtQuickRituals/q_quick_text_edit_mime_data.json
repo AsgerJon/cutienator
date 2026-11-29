@@ -15,6 +15,10 @@
     "ritual_ZNK22QQuickTextEditMimeData5setupEv": ["nothing", "address"],
     "ritual_own_ZNK22QQuickTextEditMimeData12retrieveDataERK7QString9QMetaType": [
       "address", "address", "text", "address"
+    ],
+    "ritual_get_22QQuickTextEditMimeData8fragment": ["address", "address"],
+    "ritual_set_22QQuickTextEditMimeData8fragment": [
+      "nothing", "address", "address"
     ]
   }
 }

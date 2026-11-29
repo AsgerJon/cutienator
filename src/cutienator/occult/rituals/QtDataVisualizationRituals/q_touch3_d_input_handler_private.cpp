@@ -519,3 +519,88 @@ bool ritual_take_QTouch3DInputHandlerPrivate(
     void *call) {
   return static_cast<CuteQTouch3DInputHandlerPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTouch3DInputHandler *
+//      QTouch3DInputHandlerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QTouch3DInputHandler *ritual_get_27QTouch3DInputHandlerPrivate5q_ptr(
+    QTouch3DInputHandlerPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QTouch3DInputHandler *
+//      QTouch3DInputHandlerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QTouch3DInputHandlerPrivate5q_ptr(
+    QTouch3DInputHandlerPrivate *self,
+    QTouch3DInputHandler *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QTimer * QTouch3DInputHandlerPrivate::m_holdTimer
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_get_27QTouch3DInputHandlerPrivate11m_holdTimer(
+    QTouch3DInputHandlerPrivate *self) {
+  return self->m_holdTimer;
+}
+
+//  writes the data member QTimer * QTouch3DInputHandlerPrivate::m_holdTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QTouch3DInputHandlerPrivate11m_holdTimer(
+    QTouch3DInputHandlerPrivate *self,
+    QTimer *value) {
+  self->m_holdTimer = value;
+}
+
+//  reads the data member QAbstract3DInputHandlerPrivate::InputState
+//      QTouch3DInputHandlerPrivate::m_inputState
+extern "C" Q_DECL_EXPORT
+QAbstract3DInputHandlerPrivate::InputState ritual_get_27QTouch3DInputHandlerPrivate12m_inputState(
+    QTouch3DInputHandlerPrivate *self) {
+  return self->m_inputState;
+}
+
+//  writes the data member QAbstract3DInputHandlerPrivate::InputState
+//      QTouch3DInputHandlerPrivate::m_inputState
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QTouch3DInputHandlerPrivate12m_inputState(
+    QTouch3DInputHandlerPrivate *self,
+    QAbstract3DInputHandlerPrivate::InputState value) {
+  self->m_inputState = value;
+}
+
+//  reads the data member QPointF QTouch3DInputHandlerPrivate::m_startHoldPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_27QTouch3DInputHandlerPrivate14m_startHoldPos(
+    QTouch3DInputHandlerPrivate *self) {
+  return &self->m_startHoldPos;
+}
+
+//  writes the data member QPointF
+//      QTouch3DInputHandlerPrivate::m_startHoldPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QTouch3DInputHandlerPrivate14m_startHoldPos(
+    QTouch3DInputHandlerPrivate *self,
+    const QPointF *value) {
+  self->m_startHoldPos = *value;
+}
+
+//  reads the data member QPointF QTouch3DInputHandlerPrivate::m_touchHoldPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_27QTouch3DInputHandlerPrivate14m_touchHoldPos(
+    QTouch3DInputHandlerPrivate *self) {
+  return &self->m_touchHoldPos;
+}
+
+//  writes the data member QPointF
+//      QTouch3DInputHandlerPrivate::m_touchHoldPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QTouch3DInputHandlerPrivate14m_touchHoldPos(
+    QTouch3DInputHandlerPrivate *self,
+    const QPointF *value) {
+  self->m_touchHoldPos = *value;
+}

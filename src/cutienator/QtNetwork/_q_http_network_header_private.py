@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QHttpNetworkHeaderPrivate(QSharedData):
   Python can call so far, 9 names in all: 'contentLength',
   'setContentLength', 'headerField', 'headerFieldValues', 'setHeaderField',
   'prependHeaderField', 'clearHeaders', 'headers', '__eq__'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QHttpNetworkHeaderPrivate that Python can read are attributes, 2 in all:
+  'url', 'parser'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +109,52 @@ class QHttpNetworkHeaderPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpNetworkHeaderPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  url = Field()
+  parser = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @url.GET
+  def _getUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QHttpNetworkHeaderPrivate::url' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QHttpNetworkHeaderPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QUrl QHttpNetworkHeaderPrivate::url
+    address = self._callAs(
+        'QHttpNetworkHeaderPrivate',
+        'ritual_get_25QHttpNetworkHeaderPrivate3url',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @parser.GET
+  def _getParser(self) -> QHttpHeaderParser:
+    """
+    Reads Qt's data member 'QHttpHeaderParser
+    QHttpNetworkHeaderPrivate::parser' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QHttpNetworkHeaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHttpHeaderParser
+    #      QHttpNetworkHeaderPrivate::parser
+    address = self._callAs(
+        'QHttpNetworkHeaderPrivate',
+        'ritual_get_25QHttpNetworkHeaderPrivate6parser',
+    )
+    from . import QHttpHeaderParser
+    return QHttpHeaderParser._cuteInside(address, self)
 
   def contentLength(self) -> int:
     """
@@ -230,6 +274,40 @@ class QHttpNetworkHeaderPrivate(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @url.SET
+  def _setUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QHttpNetworkHeaderPrivate::url'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('url', value, QUrl)
+    #  writes the data member QUrl QHttpNetworkHeaderPrivate::url
+    self._callAs(
+        'QHttpNetworkHeaderPrivate',
+        'ritual_set_25QHttpNetworkHeaderPrivate3url',
+        self._valueOf(value),
+    )
+
+  @parser.SET
+  def _setParser(self, value: QHttpHeaderParser) -> None:
+    """
+    Writes Qt's data member 'QHttpHeaderParser
+    QHttpNetworkHeaderPrivate::parser'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QHttpHeaderParser
+    if not isinstance(value, QHttpHeaderParser):
+      raise TypeException('parser', value, QHttpHeaderParser)
+    #  writes the data member QHttpHeaderParser
+    #      QHttpNetworkHeaderPrivate::parser
+    self._callAs(
+        'QHttpNetworkHeaderPrivate',
+        'ritual_set_25QHttpNetworkHeaderPrivate6parser',
+        self._valueOf(value),
+    )
+
   @overload(int)
   def setContentLength(self, length: int) -> None:
     """
@@ -288,6 +366,18 @@ class QHttpNetworkHeaderPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHttpNetworkHeaderPrivate:
+    """
+    Gives a new QHttpNetworkHeaderPrivate made by Qt's copy constructor: a
+    C++ QHttpNetworkHeaderPrivate of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QHttpNetworkHeaderPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpNetworkHeaderPrivate:
+    """As '__copy__': C++ copies a QHttpNetworkHeaderPrivate whole."""
+    return QHttpNetworkHeaderPrivate(self)
 
   @overload(THIS)
   def __eq__(self, other: QHttpNetworkHeaderPrivate) -> bool:

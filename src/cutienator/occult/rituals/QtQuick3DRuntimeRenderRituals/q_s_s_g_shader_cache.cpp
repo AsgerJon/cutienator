@@ -213,3 +213,85 @@ QSSGShaderCache *ritual_ZN15QSSGShaderCacheC1ER14QSSGRhiContextPFvP12QShaderBake
   return new QSSGShaderCache(
       *ctx, reinterpret_cast<QSSGShaderCache::InitBakerFunc>(initBakeFn));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QSSGRhiContext & QSSGShaderCache::m_rhiContext
+extern "C" Q_DECL_EXPORT
+QSSGRhiContext *ritual_get_15QSSGShaderCache12m_rhiContext(
+    QSSGShaderCache *self) {
+  return &(self->m_rhiContext);
+}
+
+//  reads the data member QByteArray QSSGShaderCache::m_insertStr
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_15QSSGShaderCache11m_insertStr(
+    QSSGShaderCache *self) {
+  return &self->m_insertStr;
+}
+
+//  writes the data member QByteArray QSSGShaderCache::m_insertStr
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGShaderCache11m_insertStr(
+    QSSGShaderCache *self,
+    const QByteArray *value) {
+  self->m_insertStr = *value;
+}
+
+//  reads the data member QByteArray QSSGShaderCache::m_cacheKeyStr
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_15QSSGShaderCache13m_cacheKeyStr(
+    QSSGShaderCache *self) {
+  return &self->m_cacheKeyStr;
+}
+
+//  writes the data member QByteArray QSSGShaderCache::m_cacheKeyStr
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGShaderCache13m_cacheKeyStr(
+    QSSGShaderCache *self,
+    const QByteArray *value) {
+  self->m_cacheKeyStr = *value;
+}
+
+//  reads the data member InitBakerFunc QSSGShaderCache::m_initBaker
+extern "C" Q_DECL_EXPORT
+void *ritual_get_15QSSGShaderCache11m_initBaker(QSSGShaderCache *self) {
+  return reinterpret_cast<void *>(self->m_initBaker);
+}
+
+//  writes the data member InitBakerFunc QSSGShaderCache::m_initBaker
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGShaderCache11m_initBaker(
+    QSSGShaderCache *self,
+    void *value) {
+  self->m_initBaker = reinterpret_cast<QSSGShaderCache::InitBakerFunc>(value);
+}
+
+//  reads the data member QString
+//      QSSGShaderCache::m_persistentShaderStorageFileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QSSGShaderCache33m_persistentShaderStorageFileName(
+    QSSGShaderCache *self) {
+  return new QString(self->m_persistentShaderStorageFileName);
+}
+
+//  writes the data member QString
+//      QSSGShaderCache::m_persistentShaderStorageFileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGShaderCache33m_persistentShaderStorageFileName(
+    QSSGShaderCache *self,
+    const QString *value) {
+  self->m_persistentShaderStorageFileName = *value;
+}
+
+//  reads the data member QSSGBuiltInRhiShaderCache
+//      QSSGShaderCache::m_builtInShaders
+extern "C" Q_DECL_EXPORT
+QSSGBuiltInRhiShaderCache *ritual_get_15QSSGShaderCache16m_builtInShaders(
+    QSSGShaderCache *self) {
+  return &self->m_builtInShaders;
+}

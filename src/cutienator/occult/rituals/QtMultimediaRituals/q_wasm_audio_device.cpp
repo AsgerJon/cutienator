@@ -52,3 +52,18 @@ void ritual_ZN16QWasmAudioDeviceD1Ev(QWasmAudioDevice *self) {
 }
 
 #endif  // defined(Q_OS_WASM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_WASM)
+
+//  QWasmAudioDevice::QWasmAudioDevice(const QWasmAudioDevice &other)
+extern "C" Q_DECL_EXPORT
+QWasmAudioDevice *ritual_ZN16QWasmAudioDeviceC1ERKS_(
+    const QWasmAudioDevice *other) {
+  return new QWasmAudioDevice(*other);
+}
+
+#endif  // defined(Q_OS_WASM)

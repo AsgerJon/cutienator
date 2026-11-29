@@ -17,6 +17,12 @@
     ],
     "ritual_drop_Qt3DRender_Render_SortPolicy__QList_Qt3DRender_QSortPolicy_SortType": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render10SortPolicy11m_sortTypes": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10SortPolicy11m_sortTypes": [
+      "nothing", "address", "address"
     ]
   }
 }

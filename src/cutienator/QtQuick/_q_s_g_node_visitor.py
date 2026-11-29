@@ -9,9 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -48,9 +50,8 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSGNodeVisitor that has a ritual and that Python can
   call so far, 10 names in all: 'enterTransformNode', 'leaveTransformNode',
   'enterClipNode', 'leaveClipNode', 'enterGeometryNode', 'leaveGeometryNode',
-  'enterOpacityNode', 'leaveOpacityNode', 'visitNode', 'visitChildren'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'enterOpacityNode', 'leaveOpacityNode', 'visitNode', 'visitChildren'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -195,9 +196,54 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSGNodeVisitor:
+    """
+    Gives a new QSGNodeVisitor made by Qt's copy constructor: a C++
+    QSGNodeVisitor of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSGNodeVisitor(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGNodeVisitor:
+    """As '__copy__': C++ copies a QSGNodeVisitor whole."""
+    return QSGNodeVisitor(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSGNodeVisitor::QSGNodeVisitor()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitor.html#QSGNodeVisitor
+    """
+    #  QSGNodeVisitor::QSGNodeVisitor()
+    self._noteCreation(QSGNodeVisitor, lambda: Rituals.call(
+        'ritual_ZN14QSGNodeVisitorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGNodeVisitor) -> None:
+    """
+    Notes what was given, for Qt's 'QSGNodeVisitor::QSGNodeVisitor(const
+    QSGNodeVisitor &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgnodevisitor.html#QSGNodeVisitor
+
+    Parameters
+    ----------
+
+    other : QSGNodeVisitor
+      Passed on as a value: Qt reads the C++ QSGNodeVisitor, which stays
+      Python's own.
+    """
+    #  QSGNodeVisitor::QSGNodeVisitor(const QSGNodeVisitor &other)
+    self._noteCreation(QSGNodeVisitor, lambda: Rituals.call(
+        'ritual_ZN14QSGNodeVisitorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

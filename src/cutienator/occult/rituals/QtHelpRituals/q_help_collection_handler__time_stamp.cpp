@@ -13,3 +13,102 @@ void ritual_ZN22QHelpCollectionHandler9TimeStampD1Ev(
     QHelpCollectionHandler::TimeStamp *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qdatetime.h>
+
+//  QHelpCollectionHandler::TimeStamp::TimeStamp()
+extern "C" Q_DECL_EXPORT
+QHelpCollectionHandler::TimeStamp *ritual_ZN22QHelpCollectionHandler9TimeStampC1Ev() {
+  return new QHelpCollectionHandler::TimeStamp();
+}
+
+//  QHelpCollectionHandler::TimeStamp::TimeStamp(const
+//      QHelpCollectionHandler::TimeStamp &other)
+extern "C" Q_DECL_EXPORT
+QHelpCollectionHandler::TimeStamp *ritual_ZN22QHelpCollectionHandler9TimeStampC1ERKS0_(
+    const QHelpCollectionHandler::TimeStamp *other) {
+  return new QHelpCollectionHandler::TimeStamp(*other);
+}
+
+//  reads the data member int QHelpCollectionHandler::TimeStamp::namespaceId
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QHelpCollectionHandler9TimeStamp11namespaceId(
+    QHelpCollectionHandler::TimeStamp *self) {
+  return self->namespaceId;
+}
+
+//  writes the data member int QHelpCollectionHandler::TimeStamp::namespaceId
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHelpCollectionHandler9TimeStamp11namespaceId(
+    QHelpCollectionHandler::TimeStamp *self,
+    int value) {
+  self->namespaceId = value;
+}
+
+//  reads the data member int QHelpCollectionHandler::TimeStamp::folderId
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QHelpCollectionHandler9TimeStamp8folderId(
+    QHelpCollectionHandler::TimeStamp *self) {
+  return self->folderId;
+}
+
+//  writes the data member int QHelpCollectionHandler::TimeStamp::folderId
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHelpCollectionHandler9TimeStamp8folderId(
+    QHelpCollectionHandler::TimeStamp *self,
+    int value) {
+  self->folderId = value;
+}
+
+//  reads the data member QString QHelpCollectionHandler::TimeStamp::fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QHelpCollectionHandler9TimeStamp8fileName(
+    QHelpCollectionHandler::TimeStamp *self) {
+  return new QString(self->fileName);
+}
+
+//  writes the data member QString
+//      QHelpCollectionHandler::TimeStamp::fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHelpCollectionHandler9TimeStamp8fileName(
+    QHelpCollectionHandler::TimeStamp *self,
+    const QString *value) {
+  self->fileName = *value;
+}
+
+//  reads the data member int QHelpCollectionHandler::TimeStamp::size
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QHelpCollectionHandler9TimeStamp4size(
+    QHelpCollectionHandler::TimeStamp *self) {
+  return self->size;
+}
+
+//  writes the data member int QHelpCollectionHandler::TimeStamp::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHelpCollectionHandler9TimeStamp4size(
+    QHelpCollectionHandler::TimeStamp *self,
+    int value) {
+  self->size = value;
+}
+
+//  reads the data member QDateTime
+//      QHelpCollectionHandler::TimeStamp::timeStamp
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_22QHelpCollectionHandler9TimeStamp9timeStamp(
+    QHelpCollectionHandler::TimeStamp *self) {
+  return &self->timeStamp;
+}
+
+//  writes the data member QDateTime
+//      QHelpCollectionHandler::TimeStamp::timeStamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHelpCollectionHandler9TimeStamp9timeStamp(
+    QHelpCollectionHandler::TimeStamp *self,
+    const QDateTime *value) {
+  self->timeStamp = *value;
+}

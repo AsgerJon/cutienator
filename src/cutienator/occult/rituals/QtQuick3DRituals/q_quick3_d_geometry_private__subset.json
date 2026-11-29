@@ -5,6 +5,38 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN23QQuick3DGeometryPrivate6SubsetD1Ev": ["nothing", "address"]
+    "ritual_ZN23QQuick3DGeometryPrivate6SubsetD1Ev": ["nothing", "address"],
+    "ritual_ZN23QQuick3DGeometryPrivate6SubsetC1Ev": ["address"],
+    "ritual_ZN23QQuick3DGeometryPrivate6SubsetC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate6Subset4name": ["text", "address"],
+    "ritual_set_23QQuick3DGeometryPrivate6Subset4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate6Subset9boundsMin": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DGeometryPrivate6Subset9boundsMin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate6Subset9boundsMax": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DGeometryPrivate6Subset9boundsMax": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate6Subset6offset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QQuick3DGeometryPrivate6Subset6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate6Subset5count": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QQuick3DGeometryPrivate6Subset5count": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

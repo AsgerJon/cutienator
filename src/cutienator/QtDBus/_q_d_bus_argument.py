@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -58,7 +60,9 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   'endStructure', 'beginArray', 'endArray', 'beginMap', 'endMap',
   'beginMapEntry', 'endMapEntry', 'appendVariant', 'currentSignature',
   'currentType', '__rshift__', 'atEnd', 'asVariant'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's QDBusArgument
+  that Python can read are attributes, 1 in all: 'd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -177,12 +181,28 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusArgument, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QDBusArgumentPrivate]:
+    """
+    Reads Qt's data member 'QDBusArgumentPrivate * QDBusArgument::d'.
+    """
+    #  reads the data member QDBusArgumentPrivate * QDBusArgument::d
+    address = self.uglySide.call('ritual_get_13QDBusArgument1d')
+    from . import QDBusArgumentPrivate
+    return QDBusArgumentPrivate._cuteAt(address)
 
   def currentSignature(self) -> str:
     """
@@ -251,6 +271,20 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QDBusArgumentPrivate) -> None:
+    """
+    Writes Qt's data member 'QDBusArgumentPrivate * QDBusArgument::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDBusArgumentPrivate
+    if not isinstance(value, (QDBusArgumentPrivate, NoneType)):
+      raise TypeException('d', value, QDBusArgumentPrivate, NoneType)
+    #  writes the data member QDBusArgumentPrivate * QDBusArgument::d
+    self.uglySide.call(
+        'ritual_set_13QDBusArgument1d', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,6 +292,17 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDBusArgument:
+    """
+    Gives a new QDBusArgument made by Qt's copy constructor: a C++
+    QDBusArgument of its own, which Python owns, holding what this one holds.
+    """
+    return QDBusArgument(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusArgument:
+    """As '__copy__': C++ copies a QDBusArgument whole."""
+    return QDBusArgument(self)
 
   @overload(int)
   def __lshift__(self, arg: int) -> Optional[QDBusArgument]:

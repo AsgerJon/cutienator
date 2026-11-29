@@ -994,3 +994,291 @@ QPoint *ritual_own_ZNK26QAbstractScrollAreaPrivate14contentsOffsetEv(
 #endif  // QT_CONFIG(scrollarea)
 
 #endif  // QT_CONFIG(scrollarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(scrollarea)
+#include <QtCore/qsize.h>
+#include <QtCore/qrect.h>
+
+//  reads the data member QScrollBar * QAbstractScrollAreaPrivate::hbar
+extern "C" Q_DECL_EXPORT
+QScrollBar *ritual_get_26QAbstractScrollAreaPrivate4hbar(
+    QAbstractScrollAreaPrivate *self) {
+  return self->hbar;
+}
+
+//  writes the data member QScrollBar * QAbstractScrollAreaPrivate::hbar
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate4hbar(
+    QAbstractScrollAreaPrivate *self,
+    QScrollBar *value) {
+  self->hbar = value;
+}
+
+//  reads the data member QScrollBar * QAbstractScrollAreaPrivate::vbar
+extern "C" Q_DECL_EXPORT
+QScrollBar *ritual_get_26QAbstractScrollAreaPrivate4vbar(
+    QAbstractScrollAreaPrivate *self) {
+  return self->vbar;
+}
+
+//  writes the data member QScrollBar * QAbstractScrollAreaPrivate::vbar
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate4vbar(
+    QAbstractScrollAreaPrivate *self,
+    QScrollBar *value) {
+  self->vbar = value;
+}
+
+//  reads the data member Qt::ScrollBarPolicy
+//      QAbstractScrollAreaPrivate::vbarpolicy
+extern "C" Q_DECL_EXPORT
+Qt::ScrollBarPolicy ritual_get_26QAbstractScrollAreaPrivate10vbarpolicy(
+    QAbstractScrollAreaPrivate *self) {
+  return self->vbarpolicy;
+}
+
+//  writes the data member Qt::ScrollBarPolicy
+//      QAbstractScrollAreaPrivate::vbarpolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate10vbarpolicy(
+    QAbstractScrollAreaPrivate *self,
+    Qt::ScrollBarPolicy value) {
+  self->vbarpolicy = value;
+}
+
+//  reads the data member Qt::ScrollBarPolicy
+//      QAbstractScrollAreaPrivate::hbarpolicy
+extern "C" Q_DECL_EXPORT
+Qt::ScrollBarPolicy ritual_get_26QAbstractScrollAreaPrivate10hbarpolicy(
+    QAbstractScrollAreaPrivate *self) {
+  return self->hbarpolicy;
+}
+
+//  writes the data member Qt::ScrollBarPolicy
+//      QAbstractScrollAreaPrivate::hbarpolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate10hbarpolicy(
+    QAbstractScrollAreaPrivate *self,
+    Qt::ScrollBarPolicy value) {
+  self->hbarpolicy = value;
+}
+
+//  reads the data member bool QAbstractScrollAreaPrivate::shownOnce
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QAbstractScrollAreaPrivate9shownOnce(
+    QAbstractScrollAreaPrivate *self) {
+  return self->shownOnce;
+}
+
+//  writes the data member bool QAbstractScrollAreaPrivate::shownOnce
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate9shownOnce(
+    QAbstractScrollAreaPrivate *self,
+    bool value) {
+  self->shownOnce = value;
+}
+
+//  reads the data member bool QAbstractScrollAreaPrivate::inResize
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QAbstractScrollAreaPrivate8inResize(
+    QAbstractScrollAreaPrivate *self) {
+  return self->inResize;
+}
+
+//  writes the data member bool QAbstractScrollAreaPrivate::inResize
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate8inResize(
+    QAbstractScrollAreaPrivate *self,
+    bool value) {
+  self->inResize = value;
+}
+
+//  reads the data member QSize QAbstractScrollAreaPrivate::sizeHint
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_26QAbstractScrollAreaPrivate8sizeHint(
+    QAbstractScrollAreaPrivate *self) {
+  return &self->sizeHint;
+}
+
+//  writes the data member QSize QAbstractScrollAreaPrivate::sizeHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate8sizeHint(
+    QAbstractScrollAreaPrivate *self,
+    const QSize *value) {
+  self->sizeHint = *value;
+}
+
+//  reads the data member QAbstractScrollArea::SizeAdjustPolicy
+//      QAbstractScrollAreaPrivate::sizeAdjustPolicy
+extern "C" Q_DECL_EXPORT
+QAbstractScrollArea::SizeAdjustPolicy ritual_get_26QAbstractScrollAreaPrivate16sizeAdjustPolicy(
+    QAbstractScrollAreaPrivate *self) {
+  return self->sizeAdjustPolicy;
+}
+
+//  writes the data member QAbstractScrollArea::SizeAdjustPolicy
+//      QAbstractScrollAreaPrivate::sizeAdjustPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate16sizeAdjustPolicy(
+    QAbstractScrollAreaPrivate *self,
+    QAbstractScrollArea::SizeAdjustPolicy value) {
+  self->sizeAdjustPolicy = value;
+}
+
+//  reads the data member QWidget * QAbstractScrollAreaPrivate::viewport
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_26QAbstractScrollAreaPrivate8viewport(
+    QAbstractScrollAreaPrivate *self) {
+  return self->viewport;
+}
+
+//  writes the data member QWidget * QAbstractScrollAreaPrivate::viewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate8viewport(
+    QAbstractScrollAreaPrivate *self,
+    QWidget *value) {
+  self->viewport = value;
+}
+
+//  reads the data member QWidget * QAbstractScrollAreaPrivate::cornerWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_26QAbstractScrollAreaPrivate12cornerWidget(
+    QAbstractScrollAreaPrivate *self) {
+  return self->cornerWidget;
+}
+
+//  writes the data member QWidget * QAbstractScrollAreaPrivate::cornerWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate12cornerWidget(
+    QAbstractScrollAreaPrivate *self,
+    QWidget *value) {
+  self->cornerWidget = value;
+}
+
+//  reads the data member QRect
+//      QAbstractScrollAreaPrivate::cornerPaintingRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_26QAbstractScrollAreaPrivate18cornerPaintingRect(
+    QAbstractScrollAreaPrivate *self) {
+  return &self->cornerPaintingRect;
+}
+
+//  writes the data member QRect
+//      QAbstractScrollAreaPrivate::cornerPaintingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate18cornerPaintingRect(
+    QAbstractScrollAreaPrivate *self,
+    const QRect *value) {
+  self->cornerPaintingRect = *value;
+}
+
+//  reads the data member int QAbstractScrollAreaPrivate::left
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QAbstractScrollAreaPrivate4left(
+    QAbstractScrollAreaPrivate *self) {
+  return self->left;
+}
+
+//  writes the data member int QAbstractScrollAreaPrivate::left
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate4left(
+    QAbstractScrollAreaPrivate *self,
+    int value) {
+  self->left = value;
+}
+
+//  reads the data member int QAbstractScrollAreaPrivate::top
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QAbstractScrollAreaPrivate3top(
+    QAbstractScrollAreaPrivate *self) {
+  return self->top;
+}
+
+//  writes the data member int QAbstractScrollAreaPrivate::top
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate3top(
+    QAbstractScrollAreaPrivate *self,
+    int value) {
+  self->top = value;
+}
+
+//  reads the data member int QAbstractScrollAreaPrivate::right
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QAbstractScrollAreaPrivate5right(
+    QAbstractScrollAreaPrivate *self) {
+  return self->right;
+}
+
+//  writes the data member int QAbstractScrollAreaPrivate::right
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate5right(
+    QAbstractScrollAreaPrivate *self,
+    int value) {
+  self->right = value;
+}
+
+//  reads the data member int QAbstractScrollAreaPrivate::bottom
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QAbstractScrollAreaPrivate6bottom(
+    QAbstractScrollAreaPrivate *self) {
+  return self->bottom;
+}
+
+//  writes the data member int QAbstractScrollAreaPrivate::bottom
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate6bottom(
+    QAbstractScrollAreaPrivate *self,
+    int value) {
+  self->bottom = value;
+}
+
+//  reads the data member int QAbstractScrollAreaPrivate::xoffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QAbstractScrollAreaPrivate7xoffset(
+    QAbstractScrollAreaPrivate *self) {
+  return self->xoffset;
+}
+
+//  writes the data member int QAbstractScrollAreaPrivate::xoffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate7xoffset(
+    QAbstractScrollAreaPrivate *self,
+    int value) {
+  self->xoffset = value;
+}
+
+//  reads the data member int QAbstractScrollAreaPrivate::yoffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QAbstractScrollAreaPrivate7yoffset(
+    QAbstractScrollAreaPrivate *self) {
+  return self->yoffset;
+}
+
+//  writes the data member int QAbstractScrollAreaPrivate::yoffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate7yoffset(
+    QAbstractScrollAreaPrivate *self,
+    int value) {
+  self->yoffset = value;
+}
+
+//  reads the data member QPoint QAbstractScrollAreaPrivate::overshoot
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_26QAbstractScrollAreaPrivate9overshoot(
+    QAbstractScrollAreaPrivate *self) {
+  return &self->overshoot;
+}
+
+//  writes the data member QPoint QAbstractScrollAreaPrivate::overshoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractScrollAreaPrivate9overshoot(
+    QAbstractScrollAreaPrivate *self,
+    const QPoint *value) {
+  self->overshoot = *value;
+}
+
+#endif  // QT_CONFIG(scrollarea)

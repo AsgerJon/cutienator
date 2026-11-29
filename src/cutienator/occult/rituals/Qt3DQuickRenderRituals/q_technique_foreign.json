@@ -11,6 +11,8 @@
     "ritual_ZN17QTechniqueForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QTechniqueForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN17QTechniqueForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN17QTechniqueForeignC1Ev": ["address"],
+    "ritual_ZN17QTechniqueForeignC1ERKS_": ["address", "address"]
   }
 }

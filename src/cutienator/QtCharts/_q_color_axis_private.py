@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,6 +57,9 @@ class QColorAxisPrivate(QAbstractAxisPrivate):
   can call so far, 11 names in all: 'metaObject', 'tr', 'initializeGraphics',
   'initializeDomain', 'min', 'max', 'setRange', 'updateSeries', 'setMin',
   'setMax', 'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QColorAxisPrivate that Python can read are
+  attributes, 6 in all: 'm_min', 'm_max', 'm_tickCount', 'm_size',
+  'm_autoRange', 'm_gradient'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,12 +159,78 @@ class QColorAxisPrivate(QAbstractAxisPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColorAxisPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_min = Field()
+  m_max = Field()
+  m_tickCount = Field()
+  m_size = Field()
+  m_autoRange = Field()
+  m_gradient = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_min.GET
+  def _getM_min(self) -> float:
+    """
+    Reads Qt's data member 'qreal QColorAxisPrivate::m_min'.
+    """
+    #  reads the data member qreal QColorAxisPrivate::m_min
+    return self.uglySide.call('ritual_get_17QColorAxisPrivate5m_min')
+
+  @m_max.GET
+  def _getM_max(self) -> float:
+    """
+    Reads Qt's data member 'qreal QColorAxisPrivate::m_max'.
+    """
+    #  reads the data member qreal QColorAxisPrivate::m_max
+    return self.uglySide.call('ritual_get_17QColorAxisPrivate5m_max')
+
+  @m_tickCount.GET
+  def _getM_tickCount(self) -> int:
+    """
+    Reads Qt's data member 'int QColorAxisPrivate::m_tickCount'.
+    """
+    #  reads the data member int QColorAxisPrivate::m_tickCount
+    return self.uglySide.call('ritual_get_17QColorAxisPrivate11m_tickCount')
+
+  @m_size.GET
+  def _getM_size(self) -> float:
+    """
+    Reads Qt's data member 'qreal QColorAxisPrivate::m_size'.
+    """
+    #  reads the data member qreal QColorAxisPrivate::m_size
+    return self.uglySide.call('ritual_get_17QColorAxisPrivate6m_size')
+
+  @m_autoRange.GET
+  def _getM_autoRange(self) -> bool:
+    """
+    Reads Qt's data member 'bool QColorAxisPrivate::m_autoRange'.
+    """
+    #  reads the data member bool QColorAxisPrivate::m_autoRange
+    return self.uglySide.call('ritual_get_17QColorAxisPrivate11m_autoRange')
+
+  @m_gradient.GET
+  def _getM_gradient(self) -> QLinearGradient:
+    """
+    Reads Qt's data member 'QLinearGradient QColorAxisPrivate::m_gradient' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QColorAxisPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QLinearGradient QColorAxisPrivate::m_gradient
+    address = self.uglySide.call(
+        'ritual_get_17QColorAxisPrivate10m_gradient',
+    )
+    from ..QtGui import QLinearGradient
+    return QLinearGradient._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -184,6 +255,75 @@ class QColorAxisPrivate(QAbstractAxisPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_min.SET
+  def _setM_min(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QColorAxisPrivate::m_min'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_min', value, int, float)
+    #  writes the data member qreal QColorAxisPrivate::m_min
+    self.uglySide.call('ritual_set_17QColorAxisPrivate5m_min', value)
+
+  @m_max.SET
+  def _setM_max(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QColorAxisPrivate::m_max'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_max', value, int, float)
+    #  writes the data member qreal QColorAxisPrivate::m_max
+    self.uglySide.call('ritual_set_17QColorAxisPrivate5m_max', value)
+
+  @m_tickCount.SET
+  def _setM_tickCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QColorAxisPrivate::m_tickCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tickCount', value, int)
+    #  writes the data member int QColorAxisPrivate::m_tickCount
+    self.uglySide.call('ritual_set_17QColorAxisPrivate11m_tickCount', value)
+
+  @m_size.SET
+  def _setM_size(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QColorAxisPrivate::m_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_size', value, int, float)
+    #  writes the data member qreal QColorAxisPrivate::m_size
+    self.uglySide.call('ritual_set_17QColorAxisPrivate6m_size', value)
+
+  @m_autoRange.SET
+  def _setM_autoRange(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QColorAxisPrivate::m_autoRange'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoRange', value, bool)
+    #  writes the data member bool QColorAxisPrivate::m_autoRange
+    self.uglySide.call('ritual_set_17QColorAxisPrivate11m_autoRange', value)
+
+  @m_gradient.SET
+  def _setM_gradient(self, value: QLinearGradient) -> None:
+    """
+    Writes Qt's data member 'QLinearGradient QColorAxisPrivate::m_gradient'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QLinearGradient
+    if not isinstance(value, QLinearGradient):
+      raise TypeException('m_gradient', value, QLinearGradient)
+    #  writes the data member QLinearGradient QColorAxisPrivate::m_gradient
+    self.uglySide.call(
+        'ritual_set_17QColorAxisPrivate10m_gradient', self._valueOf(value),
+    )
 
   @overload(float, float)
   def setRange(self, min: float, max: float) -> None:

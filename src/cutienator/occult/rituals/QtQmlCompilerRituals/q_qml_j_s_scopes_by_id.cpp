@@ -179,3 +179,80 @@ void ritual_drop_QQmlJSScopesById__std_multimap_QQmlJSScope_ConstPtr_QQmlJSScope
     std::multimap<QQmlJSScope::ConstPtr, QQmlJSScopesById::IdWithScope> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSScopesById::QQmlJSScopesById()
+extern "C" Q_DECL_EXPORT
+QQmlJSScopesById *ritual_ZN16QQmlJSScopesByIdC1Ev() {
+  return new QQmlJSScopesById();
+}
+
+//  QQmlJSScopesById::QQmlJSScopesById(const QQmlJSScopesById &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSScopesById *ritual_ZN16QQmlJSScopesByIdC1ERKS_(
+    const QQmlJSScopesById *other) {
+  return new QQmlJSScopesById(*other);
+}
+
+//  reads the data member bool QQmlJSScopesById::m_componentsAreBound
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQmlJSScopesById20m_componentsAreBound(
+    QQmlJSScopesById *self) {
+  return self->m_componentsAreBound;
+}
+
+//  writes the data member bool QQmlJSScopesById::m_componentsAreBound
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSScopesById20m_componentsAreBound(
+    QQmlJSScopesById *self,
+    bool value) {
+  self->m_componentsAreBound = value;
+}
+
+//  reads the data member bool QQmlJSScopesById::m_signaturesAreEnforced
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQmlJSScopesById23m_signaturesAreEnforced(
+    QQmlJSScopesById *self) {
+  return self->m_signaturesAreEnforced;
+}
+
+//  writes the data member bool QQmlJSScopesById::m_signaturesAreEnforced
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSScopesById23m_signaturesAreEnforced(
+    QQmlJSScopesById *self,
+    bool value) {
+  self->m_signaturesAreEnforced = value;
+}
+
+//  reads the data member bool QQmlJSScopesById::m_valueTypesAreAddressable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQmlJSScopesById26m_valueTypesAreAddressable(
+    QQmlJSScopesById *self) {
+  return self->m_valueTypesAreAddressable;
+}
+
+//  writes the data member bool QQmlJSScopesById::m_valueTypesAreAddressable
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSScopesById26m_valueTypesAreAddressable(
+    QQmlJSScopesById *self,
+    bool value) {
+  self->m_valueTypesAreAddressable = value;
+}
+
+//  reads the data member bool QQmlJSScopesById::m_valueTypesAreAssertable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQmlJSScopesById25m_valueTypesAreAssertable(
+    QQmlJSScopesById *self) {
+  return self->m_valueTypesAreAssertable;
+}
+
+//  writes the data member bool QQmlJSScopesById::m_valueTypesAreAssertable
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSScopesById25m_valueTypesAreAssertable(
+    QQmlJSScopesById *self,
+    bool value) {
+  self->m_valueTypesAreAssertable = value;
+}

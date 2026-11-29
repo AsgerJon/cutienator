@@ -47,9 +47,9 @@ class DatePrototype(QV4.Object):
   What has no ritual
   ------------------
 
-  49 of the 53 functions Qt declares: 40 Qt's library has no name for it, and
+  50 of the 54 functions Qt declares: 40 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 9 leans on
-  'QV4.
+  'QV4; 1 the compiler refuses its ritual as it would be written here.
 
   What to expect
   --------------
@@ -63,14 +63,14 @@ class DatePrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::DatePrototype.
   - Each name of Qt's QV4::DatePrototype that has no cute function yet,
-    'getThisDate', 'init', 'method_UTC', 'method_getDate', 'method_getDay',
-    'method_getFullYear', 'method_getHours', 'method_getMilliseconds',
-    'method_getMinutes', 'method_getMonth', 'method_getSeconds',
-    'method_getTime', 'method_getTimezoneOffset', 'method_getUTCDate',
-    'method_getUTCDay', 'method_getUTCFullYear', 'method_getUTCHours',
-    'method_getUTCMilliseconds', 'method_getUTCMinutes',
-    'method_getUTCMonth', 'method_getUTCSeconds', 'method_getYear',
-    'method_parse', 'method_setDate', 'method_setFullYear',
+    '__init__', 'getThisDate', 'init', 'method_UTC', 'method_getDate',
+    'method_getDay', 'method_getFullYear', 'method_getHours',
+    'method_getMilliseconds', 'method_getMinutes', 'method_getMonth',
+    'method_getSeconds', 'method_getTime', 'method_getTimezoneOffset',
+    'method_getUTCDate', 'method_getUTCDay', 'method_getUTCFullYear',
+    'method_getUTCHours', 'method_getUTCMilliseconds',
+    'method_getUTCMinutes', 'method_getUTCMonth', 'method_getUTCSeconds',
+    'method_getYear', 'method_parse', 'method_setDate', 'method_setFullYear',
     'method_setHours', 'method_setMilliseconds', 'method_setMinutes',
     'method_setMonth', 'method_setSeconds', 'method_setTime',
     'method_setUTCDate', 'method_setUTCFullYear', 'method_setUTCHours',
@@ -308,6 +308,19 @@ class DatePrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::DatePrototype::DatePrototype()': the compiler refuses its
+    ritual as it would be written here: call to implicitly-deleted default
+    constructor of 'QV4::DatePrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.DatePrototype.__init__' has no cute function yet. Qt's "
+        "'QV4::DatePrototype::DatePrototype()': the compiler refuses its "
+        "ritual as it would be written here: call to implicitly-deleted "
+        "default constructor of 'QV4::DatePrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

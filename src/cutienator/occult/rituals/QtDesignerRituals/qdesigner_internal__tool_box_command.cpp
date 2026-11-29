@@ -276,3 +276,59 @@ bool ritual_take_qdesigner_internal_ToolBoxCommand(
     void *call) {
   return static_cast<Cuteqdesigner_internal_ToolBoxCommand *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtGui/qicon.h>
+
+//  reads the data member int qdesigner_internal::ToolBoxCommand::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal14ToolBoxCommand7m_index(
+    qdesigner_internal::ToolBoxCommand *self) {
+  return self->m_index;
+}
+
+//  writes the data member int qdesigner_internal::ToolBoxCommand::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ToolBoxCommand7m_index(
+    qdesigner_internal::ToolBoxCommand *self,
+    int value) {
+  self->m_index = value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::ToolBoxCommand::m_itemText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal14ToolBoxCommand10m_itemText(
+    qdesigner_internal::ToolBoxCommand *self) {
+  return new QString(self->m_itemText);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::ToolBoxCommand::m_itemText
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ToolBoxCommand10m_itemText(
+    qdesigner_internal::ToolBoxCommand *self,
+    const QString *value) {
+  self->m_itemText = *value;
+}
+
+//  reads the data member QIcon
+//      qdesigner_internal::ToolBoxCommand::m_itemIcon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_18qdesigner_internal14ToolBoxCommand10m_itemIcon(
+    qdesigner_internal::ToolBoxCommand *self) {
+  return &self->m_itemIcon;
+}
+
+//  writes the data member QIcon
+//      qdesigner_internal::ToolBoxCommand::m_itemIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ToolBoxCommand10m_itemIcon(
+    qdesigner_internal::ToolBoxCommand *self,
+    const QIcon *value) {
+  self->m_itemIcon = *value;
+}

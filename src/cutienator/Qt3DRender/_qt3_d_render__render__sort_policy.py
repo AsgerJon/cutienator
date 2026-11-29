@@ -16,14 +16,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,15 +46,10 @@ class SortPolicy(Qt3DRender.Render.FrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::SortPolicy that has a ritual and
-  that Python can call so far, 1 name in all: 'syncFromFrontEnd'. It can be
-  made from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QList<Qt3DRender::QSortPolicy::SortType>
-    Qt3DRender::Render::SortPolicy::sortTypes() const': gives a type Python
-    has no way to take yet.
+  that Python can call so far, 2 names in all: 'syncFromFrontEnd',
+  'sortTypes'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DRender::Render::SortPolicy that Python can read are
+  attributes, 1 in all: 'm_sortTypes'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -64,9 +62,6 @@ class SortPolicy(Qt3DRender.Render.FrameGraphNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::SortPolicy.
-  - Each name of Qt's Qt3DRender::Render::SortPolicy that has no cute
-    function yet, 'sortTypes', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -86,6 +81,12 @@ class SortPolicy(Qt3DRender.Render.FrameGraphNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::SortPolicy, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sortTypes = Field()
 
   #  Virtual Variables
 
@@ -93,9 +94,68 @@ class SortPolicy(Qt3DRender.Render.FrameGraphNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_sortTypes.GET
+  def _getM_sortTypes(self) -> QList[Qt3DRender.QSortPolicy.SortType]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QSortPolicy::SortType>
+    Qt3DRender::Render::SortPolicy::m_sortTypes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::SortPolicy. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<Qt3DRender::QSortPolicy::SortType>
+    #      Qt3DRender::Render::SortPolicy::m_sortTypes
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render10SortPolicy11m_sortTypes',
+    )
+    return QList[Qt3DRender.QSortPolicy.SortType]._cuteInside(address, self)
+
+  def sortTypes(self) -> QList[Qt3DRender.QSortPolicy.SortType]:
+    """
+    Calls Qt's 'QList<Qt3DRender::QSortPolicy::SortType>
+    Qt3DRender::Render::SortPolicy::sortTypes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-sortpolicy.html#sortTypes
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QSortPolicy.SortType]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DRender::QSortPolicy::SortType>
+    #      Qt3DRender::Render::SortPolicy::sortTypes() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render10SortPolicy9sortTypesEv',
+    )
+    return QList[Qt3DRender.QSortPolicy.SortType]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sortTypes.SET
+  def _setM_sortTypes(
+      self,
+      value: QList[Qt3DRender.QSortPolicy.SortType],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QSortPolicy::SortType>
+    Qt3DRender::Render::SortPolicy::m_sortTypes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QSortPolicy.SortType](value)
+    if not isinstance(value, QList[Qt3DRender.QSortPolicy.SortType]):
+      raise TypeException(
+          'm_sortTypes', value, QList[Qt3DRender.QSortPolicy.SortType])
+    #  writes the data member QList<Qt3DRender::QSortPolicy::SortType>
+    #      Qt3DRender::Render::SortPolicy::m_sortTypes
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render10SortPolicy11m_sortTypes',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,16 +238,3 @@ class SortPolicy(Qt3DRender.Render.FrameGraphNode):
           'ritual_own_ZN10Qt3DRender6Render10SortPolicy16syncFromFrontEndEP'
           'KN8Qt3DCore5QNodeEb')
     self.uglySide.call(ritual, self._addressOf(frontEnd), firstTime)
-
-  @staticmethod
-  def sortTypes(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DRender::QSortPolicy::SortType>
-    Qt3DRender::Render::SortPolicy::sortTypes() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.SortPolicy.sortTypes' has no cute function yet. "
-        "Qt's 'QList<Qt3DRender::QSortPolicy::SortType> "
-        "Qt3DRender::Render::SortPolicy::sortTypes() const': gives a type "
-        "Python has no way to take yet.")

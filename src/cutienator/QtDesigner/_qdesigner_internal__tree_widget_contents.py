@@ -17,9 +17,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,9 +56,10 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's qdesigner_internal::TreeWidgetContents that has a
   ritual and that Python can call so far, 5 names in all: 'clear',
-  'fromTreeWidget', 'applyToTreeWidget', '__eq__', '__ne__'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'fromTreeWidget', 'applyToTreeWidget', '__eq__', '__ne__'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  qdesigner_internal::TreeWidgetContents that Python can read are attributes,
+  2 in all: 'm_headerItem', 'm_rootItems'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,8 +109,11 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
     Every function of Qt's
     qdesigner_internal::TreeWidgetContents::ItemContents that has a ritual
     and that Python can call so far, 3 names in all: 'createTreeItem',
-    '__eq__', '__ne__'. It can be made from Python, in 2 ways; see
-    '__init__'.
+    '__eq__', '__ne__'. It can be made from Python, in 3 ways; see
+    '__init__'. The data members of Qt's
+    qdesigner_internal::TreeWidgetContents::ItemContents that Python can read
+    are attributes, 2 in all: 'm_itemFlags', 'm_children'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -164,12 +171,54 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  qdesigner_internal::TreeWidgetContents::ItemContents, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_itemFlags = Field()
+    m_children = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_itemFlags.GET
+    def _getM_itemFlags(self) -> int:
+      """
+      Reads Qt's data member 'int
+      qdesigner_internal::TreeWidgetContents::ItemContents::m_itemFlags'.
+      """
+      #  reads the data member int
+      #      qdesigner_internal::TreeWidgetContents::ItemContents::
+      #      m_itemFlags
+      return self.uglySide.call(
+          'ritual_get_18qdesigner_internal18TreeWidgetContents12ItemContent'
+          's11m_itemFlags',
+      )
+
+    @m_children.GET
+    def _getM_children(self) -> QList[TreeWidgetContents.ItemContents]:
+      """
+      Reads Qt's data member
+      'QList<qdesigner_internal::TreeWidgetContents::ItemContents>
+      qdesigner_internal::TreeWidgetContents::ItemContents::m_children' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      qdesigner_internal::TreeWidgetContents::ItemContents. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QList<ItemContents>
+      #      qdesigner_internal::TreeWidgetContents::ItemContents::m_children
+      address = self.uglySide.call(
+          'ritual_get_18qdesigner_internal18TreeWidgetContents12ItemContent'
+          's10m_children',
+      )
+      return QList[TreeWidgetContents.ItemContents]._cuteInside(address, self)
 
     @overload(WAIT['qdesigner_internal.DesignerIconCache'], bool)
     @overload(NoneType, bool)
@@ -218,6 +267,48 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_itemFlags.SET
+    def _setM_itemFlags(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      qdesigner_internal::TreeWidgetContents::ItemContents::m_itemFlags'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_itemFlags', value, int)
+      #  writes the data member int
+      #      qdesigner_internal::TreeWidgetContents::ItemContents::
+      #      m_itemFlags
+      self.uglySide.call(
+          'ritual_set_18qdesigner_internal18TreeWidgetContents12ItemContent'
+          's11m_itemFlags',
+          value,
+      )
+
+    @m_children.SET
+    def _setM_children(
+        self,
+        value: QList[TreeWidgetContents.ItemContents],
+    ) -> None:
+      """
+      Writes Qt's data member
+      'QList<qdesigner_internal::TreeWidgetContents::ItemContents>
+      qdesigner_internal::TreeWidgetContents::ItemContents::m_children'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[TreeWidgetContents.ItemContents](value)
+      if not isinstance(value, QList[TreeWidgetContents.ItemContents]):
+        raise TypeException(
+            'm_children', value, QList[TreeWidgetContents.ItemContents])
+      #  writes the data member QList<ItemContents>
+      #      qdesigner_internal::TreeWidgetContents::ItemContents::m_children
+      self.uglySide.call(
+          'ritual_set_18qdesigner_internal18TreeWidgetContents12ItemContent'
+          's10m_children',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,6 +316,19 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ItemContents:
+      """
+      Gives a new qdesigner_internal::TreeWidgetContents::ItemContents made
+      by Qt's copy constructor: a C++
+      qdesigner_internal::TreeWidgetContents::ItemContents of its own, which
+      Python owns, holding what this one holds.
+      """
+      return TreeWidgetContents.ItemContents(self)
+
+    def __deepcopy__(self, memo: dict) -> ItemContents:
+      """As '__copy__': C++ copies a qdesigner_internal::TreeWidgetContents::ItemContents whole."""
+      return TreeWidgetContents.ItemContents(self)
 
     @overload(THIS)
     def __eq__(self, rhs: TreeWidgetContents.ItemContents) -> bool:
@@ -348,6 +452,35 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
               self._addressOf(item), editor,
           ))
 
+    @overload(THIS)
+    def __init__(self, other: TreeWidgetContents.ItemContents) -> None:
+      """
+      Notes what was given, for Qt's
+      'qdesigner_internal::TreeWidgetContents::ItemContents::ItemContents(
+      const qdesigner_internal::TreeWidgetContents::ItemContents &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdesigner_internal-treewidgetcontents-itemcontents.html
+
+      Parameters
+      ----------
+
+      other : TreeWidgetContents.ItemContents
+        Passed on as a value: Qt reads the C++
+        qdesigner_internal::TreeWidgetContents::ItemContents, which stays
+        Python's own.
+      """
+      #  qdesigner_internal::TreeWidgetContents::ItemContents::
+      #      ItemContents(const
+      #      qdesigner_internal::TreeWidgetContents::ItemContents &other)
+      self._noteCreation(
+          TreeWidgetContents.ItemContents, lambda: Rituals.call(
+              'ritual_ZN18qdesigner_internal18TreeWidgetContents12ItemConte'
+              'ntsC1ERKS1_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,6 +500,20 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<qdesigner_internal::TreeWidgetContents::ItemContents>': the
+  #  list of qdesigner_internal::TreeWidgetContents::ItemContents, which
+  #  'QList[ItemContents]' gives. It is made here, so that there is one as
+  #  soon as there can be a
+  #  qdesigner_internal::TreeWidgetContents::ItemContents.
+  QList.createKind(
+      ItemContents, 'value',
+      make='ritual_list_make_qdesigner_internal__TreeWidgetContents__ItemContents',
+      add='ritual_list_add_qdesigner_internal__TreeWidgetContents__ItemContents',
+      size='ritual_list_size_qdesigner_internal__TreeWidgetContents__ItemContents',
+      at='ritual_list_at_qdesigner_internal__TreeWidgetContents__ItemContents',
+      drop='ritual_list_drop_qdesigner_internal__TreeWidgetContents__ItemContents',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -391,6 +538,14 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::TreeWidgetContents, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_headerItem = Field()
+  m_rootItems = Field()
 
   #  Virtual Variables
 
@@ -398,9 +553,79 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_headerItem.GET
+  def _getM_headerItem(self) -> qdesigner_internal.ListContents:
+    """
+    Reads Qt's data member 'qdesigner_internal::ListContents
+    qdesigner_internal::TreeWidgetContents::m_headerItem' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::TreeWidgetContents. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member ListContents
+    #      qdesigner_internal::TreeWidgetContents::m_headerItem
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18TreeWidgetContents12m_headerItem',
+    )
+    return qdesigner_internal.ListContents._cuteInside(address, self)
+
+  @m_rootItems.GET
+  def _getM_rootItems(self) -> QList[ItemContents]:
+    """
+    Reads Qt's data member
+    'QList<qdesigner_internal::TreeWidgetContents::ItemContents>
+    qdesigner_internal::TreeWidgetContents::m_rootItems' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::TreeWidgetContents. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<ItemContents>
+    #      qdesigner_internal::TreeWidgetContents::m_rootItems
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18TreeWidgetContents11m_rootItems',
+    )
+    return QList[qdesigner_internal.TreeWidgetContents.ItemContents]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_headerItem.SET
+  def _setM_headerItem(self, value: qdesigner_internal.ListContents) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::ListContents
+    qdesigner_internal::TreeWidgetContents::m_headerItem'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.ListContents):
+      raise TypeException(
+          'm_headerItem', value, qdesigner_internal.ListContents)
+    #  writes the data member ListContents
+    #      qdesigner_internal::TreeWidgetContents::m_headerItem
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18TreeWidgetContents12m_headerItem',
+        self._valueOf(value),
+    )
+
+  @m_rootItems.SET
+  def _setM_rootItems(self, value: QList[ItemContents]) -> None:
+    """
+    Writes Qt's data member
+    'QList<qdesigner_internal::TreeWidgetContents::ItemContents>
+    qdesigner_internal::TreeWidgetContents::m_rootItems'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[qdesigner_internal.TreeWidgetContents.ItemContents](value)
+    if not isinstance(value, QList[qdesigner_internal.TreeWidgetContents.ItemContents]):
+      raise TypeException(
+          'm_rootItems', value, QList[qdesigner_internal.TreeWidgetContents.ItemContents])
+    #  writes the data member QList<ItemContents>
+    #      qdesigner_internal::TreeWidgetContents::m_rootItems
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18TreeWidgetContents11m_rootItems',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -409,6 +634,18 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> TreeWidgetContents:
+    """
+    Gives a new qdesigner_internal::TreeWidgetContents made by Qt's copy
+    constructor: a C++ qdesigner_internal::TreeWidgetContents of its own,
+    which Python owns, holding what this one holds.
+    """
+    return TreeWidgetContents(self)
+
+  def __deepcopy__(self, memo: dict) -> TreeWidgetContents:
+    """As '__copy__': C++ copies a qdesigner_internal::TreeWidgetContents whole."""
+    return TreeWidgetContents(self)
 
   @overload(THIS)
   def __eq__(self, rhs: TreeWidgetContents) -> bool:
@@ -477,6 +714,46 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::TreeWidgetContents::TreeWidgetContents()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-treewidgetcontents.html
+    """
+    #  qdesigner_internal::TreeWidgetContents::TreeWidgetContents()
+    self._noteCreation(TreeWidgetContents, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal18TreeWidgetContentsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: TreeWidgetContents) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::TreeWidgetContents::TreeWidgetContents(const
+    qdesigner_internal::TreeWidgetContents &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-treewidgetcontents.html
+
+    Parameters
+    ----------
+
+    other : TreeWidgetContents
+      Passed on as a value: Qt reads the C++
+      qdesigner_internal::TreeWidgetContents, which stays Python's own.
+    """
+    #  qdesigner_internal::TreeWidgetContents::TreeWidgetContents(const
+    #      qdesigner_internal::TreeWidgetContents &other)
+    self._noteCreation(TreeWidgetContents, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal18TreeWidgetContentsC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,6 +5,44 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN12hci_dev_infoD1Ev": ["nothing", "address"]
+    "ritual_ZN12hci_dev_infoD1Ev": ["nothing", "address"],
+    "ritual_ZN12hci_dev_infoC1Ev": ["address"],
+    "ritual_ZN12hci_dev_infoC1ERKS_": ["address", "address"],
+    "ritual_get_12hci_dev_info6dev_id": ["unsigned short", "address"],
+    "ritual_set_12hci_dev_info6dev_id": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_12hci_dev_info5flags": ["unsigned int", "address"],
+    "ritual_set_12hci_dev_info5flags": ["nothing", "address", "unsigned int"],
+    "ritual_get_12hci_dev_info4type": ["unsigned char", "address"],
+    "ritual_set_12hci_dev_info4type": ["nothing", "address", "unsigned char"],
+    "ritual_get_12hci_dev_info8pkt_type": ["unsigned int", "address"],
+    "ritual_set_12hci_dev_info8pkt_type": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12hci_dev_info11link_policy": ["unsigned int", "address"],
+    "ritual_set_12hci_dev_info11link_policy": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12hci_dev_info9link_mode": ["unsigned int", "address"],
+    "ritual_set_12hci_dev_info9link_mode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12hci_dev_info7acl_mtu": ["unsigned short", "address"],
+    "ritual_set_12hci_dev_info7acl_mtu": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_12hci_dev_info8acl_pkts": ["unsigned short", "address"],
+    "ritual_set_12hci_dev_info8acl_pkts": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_12hci_dev_info7sco_mtu": ["unsigned short", "address"],
+    "ritual_set_12hci_dev_info7sco_mtu": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_12hci_dev_info8sco_pkts": ["unsigned short", "address"],
+    "ritual_set_12hci_dev_info8sco_pkts": [
+      "nothing", "address", "unsigned short"
+    ]
   }
 }

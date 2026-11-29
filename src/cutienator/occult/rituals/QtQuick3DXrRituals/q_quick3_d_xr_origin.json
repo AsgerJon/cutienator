@@ -37,6 +37,10 @@
     "ritual_ZN16QQuick3DXrOrigin19updateTrackedCameraE9QVector3D11QQuaternion": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_take_QQuick3DXrOrigin": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuick3DXrOrigin": ["bool", "address", "chars", "address"],
+    "ritual_get_16QQuick3DXrOrigin8m_camera": ["address", "address"],
+    "ritual_set_16QQuick3DXrOrigin8m_camera": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -23,6 +23,10 @@
     ],
     "ritual_own_ZNK20QSGFlatColorMaterial7compareEPK11QSGMaterial": [
       "int", "address", "address"
+    ],
+    "ritual_get_20QSGFlatColorMaterial7m_color": ["address", "address"],
+    "ritual_set_20QSGFlatColorMaterial7m_color": [
+      "nothing", "address", "address"
     ]
   }
 }

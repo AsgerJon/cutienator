@@ -8,6 +8,33 @@
     "ritual_ZN27QAbstractTextDocumentLayout12PaintContextC1Ev": ["address"],
     "ritual_ZN27QAbstractTextDocumentLayout12PaintContextD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN27QAbstractTextDocumentLayout12PaintContextC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_27QAbstractTextDocumentLayout12PaintContext14cursorPosition": [
+      "int", "address"
+    ],
+    "ritual_set_27QAbstractTextDocumentLayout12PaintContext14cursorPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QAbstractTextDocumentLayout12PaintContext7palette": [
+      "address", "address"
+    ],
+    "ritual_set_27QAbstractTextDocumentLayout12PaintContext7palette": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QAbstractTextDocumentLayout12PaintContext4clip": [
+      "address", "address"
+    ],
+    "ritual_set_27QAbstractTextDocumentLayout12PaintContext4clip": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QAbstractTextDocumentLayout12PaintContext10selections": [
+      "address", "address"
+    ],
+    "ritual_set_27QAbstractTextDocumentLayout12PaintContext10selections": [
+      "nothing", "address", "address"
     ]
   }
 }

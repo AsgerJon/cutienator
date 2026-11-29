@@ -13,3 +13,53 @@ void ritual_ZN26QSSGSkyIblPrefilterTargetsD1Ev(
     QSSGSkyIblPrefilterTargets *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGSkyIblPrefilterTargets::QSSGSkyIblPrefilterTargets()
+extern "C" Q_DECL_EXPORT
+QSSGSkyIblPrefilterTargets *ritual_ZN26QSSGSkyIblPrefilterTargetsC1Ev() {
+  return new QSSGSkyIblPrefilterTargets();
+}
+
+//  QSSGSkyIblPrefilterTargets::QSSGSkyIblPrefilterTargets(const
+//      QSSGSkyIblPrefilterTargets &other)
+extern "C" Q_DECL_EXPORT
+QSSGSkyIblPrefilterTargets *ritual_ZN26QSSGSkyIblPrefilterTargetsC1ERKS_(
+    const QSSGSkyIblPrefilterTargets *other) {
+  return new QSSGSkyIblPrefilterTargets(*other);
+}
+
+//  reads the data member int QSSGSkyIblPrefilterTargets::mipmapCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QSSGSkyIblPrefilterTargets11mipmapCount(
+    QSSGSkyIblPrefilterTargets *self) {
+  return self->mipmapCount;
+}
+
+//  writes the data member int QSSGSkyIblPrefilterTargets::mipmapCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGSkyIblPrefilterTargets11mipmapCount(
+    QSSGSkyIblPrefilterTargets *self,
+    int value) {
+  self->mipmapCount = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      QSSGSkyIblPrefilterTargets::renderPassDesc
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_26QSSGSkyIblPrefilterTargets14renderPassDesc(
+    QSSGSkyIblPrefilterTargets *self) {
+  return self->renderPassDesc;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      QSSGSkyIblPrefilterTargets::renderPassDesc
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGSkyIblPrefilterTargets14renderPassDesc(
+    QSSGSkyIblPrefilterTargets *self,
+    QRhiRenderPassDescriptor *value) {
+  self->renderPassDesc = value;
+}

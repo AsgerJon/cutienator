@@ -17,6 +17,18 @@
     "ritual_ZN18QSGRhiShaderLinker19linkTextureSubRectsEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QSGRhiShaderLinkerD1Ev": ["nothing", "address"]
+    "ritual_ZN18QSGRhiShaderLinkerD1Ev": ["nothing", "address"],
+    "ritual_ZN18QSGRhiShaderLinkerC1Ev": ["address"],
+    "ritual_ZN18QSGRhiShaderLinkerC1ERKS_": ["address", "address"],
+    "ritual_get_18QSGRhiShaderLinker7m_error": ["bool", "address"],
+    "ritual_set_18QSGRhiShaderLinker7m_error": ["nothing", "address", "bool"],
+    "ritual_get_18QSGRhiShaderLinker4m_vs": ["address", "address"],
+    "ritual_set_18QSGRhiShaderLinker4m_vs": ["nothing", "address", "address"],
+    "ritual_get_18QSGRhiShaderLinker4m_fs": ["address", "address"],
+    "ritual_set_18QSGRhiShaderLinker4m_fs": ["nothing", "address", "address"],
+    "ritual_get_18QSGRhiShaderLinker10m_samplers": ["address", "address"],
+    "ritual_set_18QSGRhiShaderLinker10m_samplers": [
+      "nothing", "address", "address"
+    ]
   }
 }

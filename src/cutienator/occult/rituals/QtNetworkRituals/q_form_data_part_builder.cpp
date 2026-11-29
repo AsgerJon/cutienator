@@ -113,3 +113,51 @@ QFormDataPartBuilder *ritual_ZN20QFormDataPartBuilder7setBodyIvEES_RK10QByteArra
 
 #endif  // QT_CONFIG(http)
 #endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (defined(Q_OS_WASM)) || (QT_CONFIG(http))
+#if QT_CONFIG(http)
+
+//  QFormDataPartBuilder::QFormDataPartBuilder(const QFormDataPartBuilder
+//      &other)
+extern "C" Q_DECL_EXPORT
+QFormDataPartBuilder *ritual_ZN20QFormDataPartBuilderC1ERKS_(
+    const QFormDataPartBuilder *other) {
+  return new QFormDataPartBuilder(*other);
+}
+
+//  reads the data member QFormDataBuilderPrivate * QFormDataPartBuilder::d
+extern "C" Q_DECL_EXPORT
+QFormDataBuilderPrivate *ritual_get_20QFormDataPartBuilder1d(
+    QFormDataPartBuilder *self) {
+  return self->d;
+}
+
+//  writes the data member QFormDataBuilderPrivate * QFormDataPartBuilder::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFormDataPartBuilder1d(
+    QFormDataPartBuilder *self,
+    QFormDataBuilderPrivate *value) {
+  self->d = value;
+}
+
+//  reads the data member size_t QFormDataPartBuilder::m_index
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_20QFormDataPartBuilder7m_index(
+    QFormDataPartBuilder *self) {
+  return self->m_index;
+}
+
+//  writes the data member size_t QFormDataPartBuilder::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFormDataPartBuilder7m_index(
+    QFormDataPartBuilder *self,
+    size_t value) {
+  self->m_index = value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))

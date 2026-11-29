@@ -165,6 +165,18 @@ class QMqttMessageStatusProperties(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMqttMessageStatusProperties:
+    """
+    Gives a new QMqttMessageStatusProperties made by Qt's copy constructor: a
+    C++ QMqttMessageStatusProperties of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QMqttMessageStatusProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> QMqttMessageStatusProperties:
+    """As '__copy__': C++ copies a QMqttMessageStatusProperties whole."""
+    return QMqttMessageStatusProperties(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

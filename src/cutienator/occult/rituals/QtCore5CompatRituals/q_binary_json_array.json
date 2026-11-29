@@ -16,6 +16,10 @@
     "ritual_ZN16QBinaryJsonArray6detachEj": [
       "bool", "address", "unsigned int"
     ],
-    "ritual_drop_QBinaryJsonArray__QBinaryJsonArray": ["nothing", "address"]
+    "ritual_drop_QBinaryJsonArray__QBinaryJsonArray": ["nothing", "address"],
+    "ritual_get_16QBinaryJsonArray1d": ["address", "address"],
+    "ritual_set_16QBinaryJsonArray1d": ["nothing", "address", "address"],
+    "ritual_get_16QBinaryJsonArray1a": ["address", "address"],
+    "ritual_set_16QBinaryJsonArray1a": ["nothing", "address", "address"]
   }
 }

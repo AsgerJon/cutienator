@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -61,8 +63,11 @@ class QQuickDrawerPrivate(QQuickPopupPrivate):
   'startDrag', 'grabMouse', 'grabTouch', 'blockInput', 'handlePress',
   'handleMove', 'handleRelease', 'handleUngrab', 'prepareEnterTransition',
   'prepareExitTransition', 'resolvedPopupType', 'setEdge', 'effectiveEdge',
-  'isWithinDragMargin'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'isWithinDragMargin'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuickDrawerPrivate that Python can read are
+  attributes, 6 in all: 'edge', 'offset', 'position', 'dragMargin',
+  'velocityCalculator', 'delayedEnterTransition'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,12 +141,84 @@ class QQuickDrawerPrivate(QQuickPopupPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickDrawerPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  edge = Field()
+  offset = Field()
+  position = Field()
+  dragMargin = Field()
+  velocityCalculator = Field()
+  delayedEnterTransition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @edge.GET
+  def _getEdge(self) -> Qt.Edge:
+    """
+    Reads Qt's data member 'Qt::Edge QQuickDrawerPrivate::edge'.
+    """
+    #  reads the data member Qt::Edge QQuickDrawerPrivate::edge
+    return Qt.Edge(self.uglySide.call(
+        'ritual_get_19QQuickDrawerPrivate4edge',
+    ))
+
+  @offset.GET
+  def _getOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickDrawerPrivate::offset'.
+    """
+    #  reads the data member qreal QQuickDrawerPrivate::offset
+    return self.uglySide.call('ritual_get_19QQuickDrawerPrivate6offset')
+
+  @position.GET
+  def _getPosition(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickDrawerPrivate::position'.
+    """
+    #  reads the data member qreal QQuickDrawerPrivate::position
+    return self.uglySide.call('ritual_get_19QQuickDrawerPrivate8position')
+
+  @dragMargin.GET
+  def _getDragMargin(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickDrawerPrivate::dragMargin'.
+    """
+    #  reads the data member qreal QQuickDrawerPrivate::dragMargin
+    return self.uglySide.call('ritual_get_19QQuickDrawerPrivate10dragMargin')
+
+  @velocityCalculator.GET
+  def _getVelocityCalculator(self) -> QQuickVelocityCalculator:
+    """
+    Reads Qt's data member 'QQuickVelocityCalculator
+    QQuickDrawerPrivate::velocityCalculator' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickDrawerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuickVelocityCalculator
+    #      QQuickDrawerPrivate::velocityCalculator
+    address = self.uglySide.call(
+        'ritual_get_19QQuickDrawerPrivate18velocityCalculator',
+    )
+    from . import QQuickVelocityCalculator
+    return QQuickVelocityCalculator._cuteInside(address, self)
+
+  @delayedEnterTransition.GET
+  def _getDelayedEnterTransition(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickDrawerPrivate::delayedEnterTransition'.
+    """
+    #  reads the data member bool QQuickDrawerPrivate::delayedEnterTransition
+    return self.uglySide.call(
+        'ritual_get_19QQuickDrawerPrivate22delayedEnterTransition',
+    )
 
   @overload(QPointF)
   def offsetAt(self, point: QPointF) -> float:
@@ -288,6 +365,83 @@ class QQuickDrawerPrivate(QQuickPopupPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @edge.SET
+  def _setEdge(self, value: Qt.Edge) -> None:
+    """
+    Writes Qt's data member 'Qt::Edge QQuickDrawerPrivate::edge'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Edge):
+      raise TypeException('edge', value, Qt.Edge)
+    #  writes the data member Qt::Edge QQuickDrawerPrivate::edge
+    self.uglySide.call('ritual_set_19QQuickDrawerPrivate4edge', value.value)
+
+  @offset.SET
+  def _setOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickDrawerPrivate::offset'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('offset', value, int, float)
+    #  writes the data member qreal QQuickDrawerPrivate::offset
+    self.uglySide.call('ritual_set_19QQuickDrawerPrivate6offset', value)
+
+  @position.SET
+  def _setPosition(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickDrawerPrivate::position'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('position', value, int, float)
+    #  writes the data member qreal QQuickDrawerPrivate::position
+    self.uglySide.call('ritual_set_19QQuickDrawerPrivate8position', value)
+
+  @dragMargin.SET
+  def _setDragMargin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickDrawerPrivate::dragMargin'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('dragMargin', value, int, float)
+    #  writes the data member qreal QQuickDrawerPrivate::dragMargin
+    self.uglySide.call('ritual_set_19QQuickDrawerPrivate10dragMargin', value)
+
+  @velocityCalculator.SET
+  def _setVelocityCalculator(self, value: QQuickVelocityCalculator) -> None:
+    """
+    Writes Qt's data member 'QQuickVelocityCalculator
+    QQuickDrawerPrivate::velocityCalculator'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickVelocityCalculator
+    if not isinstance(value, QQuickVelocityCalculator):
+      raise TypeException(
+          'velocityCalculator', value, QQuickVelocityCalculator)
+    #  writes the data member QQuickVelocityCalculator
+    #      QQuickDrawerPrivate::velocityCalculator
+    self.uglySide.call(
+        'ritual_set_19QQuickDrawerPrivate18velocityCalculator',
+        self._valueOf(value),
+    )
+
+  @delayedEnterTransition.SET
+  def _setDelayedEnterTransition(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickDrawerPrivate::delayedEnterTransition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('delayedEnterTransition', value, bool)
+    #  writes the data member bool
+    #      QQuickDrawerPrivate::delayedEnterTransition
+    self.uglySide.call(
+        'ritual_set_19QQuickDrawerPrivate22delayedEnterTransition', value,
+    )
+
   @overload(Qt.Edge)
   def setEdge(self, edge: Qt.Edge) -> bool:
     """
@@ -317,6 +471,21 @@ class QQuickDrawerPrivate(QQuickPopupPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickDrawerPrivate::QQuickDrawerPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdrawerprivate.html#QQuickDrawerPrivate
+    """
+    #  QQuickDrawerPrivate::QQuickDrawerPrivate()
+    self._noteCreation(QQuickDrawerPrivate, lambda: Rituals.call(
+        'ritual_ZN19QQuickDrawerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

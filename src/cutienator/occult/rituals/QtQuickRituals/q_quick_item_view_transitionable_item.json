@@ -55,6 +55,81 @@
     ],
     "ritual_ZN32QQuickItemViewTransitionableItem14stopTransitionEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN32QQuickItemViewTransitionableItemC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_32QQuickItemViewTransitionableItem15m_selfDeletable": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickItemViewTransitionableItem15m_selfDeletable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickItemViewTransitionableItem16nextTransitionTo": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickItemViewTransitionableItem16nextTransitionTo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickItemViewTransitionableItem11lastMovedTo": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickItemViewTransitionableItem11lastMovedTo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickItemViewTransitionableItem18nextTransitionFrom": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickItemViewTransitionableItem18nextTransitionFrom": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickItemViewTransitionableItem4item": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickItemViewTransitionableItem4item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickItemViewTransitionableItem10transition": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickItemViewTransitionableItem10transition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickItemViewTransitionableItem18nextTransitionType": [
+      "int", "address"
+    ],
+    "ritual_set_32QQuickItemViewTransitionableItem18nextTransitionType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QQuickItemViewTransitionableItem18isTransitionTarget": [
+      "bool", "address"
+    ],
+    "ritual_set_32QQuickItemViewTransitionableItem18isTransitionTarget": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_32QQuickItemViewTransitionableItem19nextTransitionToSet": [
+      "bool", "address"
+    ],
+    "ritual_set_32QQuickItemViewTransitionableItem19nextTransitionToSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_32QQuickItemViewTransitionableItem21nextTransitionFromSet": [
+      "bool", "address"
+    ],
+    "ritual_set_32QQuickItemViewTransitionableItem21nextTransitionFromSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_32QQuickItemViewTransitionableItem14lastMovedToSet": [
+      "bool", "address"
+    ],
+    "ritual_set_32QQuickItemViewTransitionableItem14lastMovedToSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_32QQuickItemViewTransitionableItem8prepared": [
+      "bool", "address"
+    ],
+    "ritual_set_32QQuickItemViewTransitionableItem8prepared": [
+      "nothing", "address", "bool"
     ]
   }
 }

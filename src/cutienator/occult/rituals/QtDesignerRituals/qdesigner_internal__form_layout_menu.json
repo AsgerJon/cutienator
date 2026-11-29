@@ -28,6 +28,24 @@
     ],
     "ritual_ZN18qdesigner_internal14FormLayoutMenu10slotAddRowEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal14FormLayoutMenu12m_separator1": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14FormLayoutMenu12m_separator1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14FormLayoutMenu20m_populateFormAction": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14FormLayoutMenu20m_populateFormAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14FormLayoutMenu12m_separator2": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14FormLayoutMenu12m_separator2": [
+      "nothing", "address", "address"
     ]
   }
 }

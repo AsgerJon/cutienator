@@ -52,6 +52,14 @@
     ],
     "ritual_ZN24QQStyleKitTextProperties13secondChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_24QQStyleKitTextProperties7m_first": ["address", "address"],
+    "ritual_set_24QQStyleKitTextProperties7m_first": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQStyleKitTextProperties8m_second": ["address", "address"],
+    "ritual_set_24QQStyleKitTextProperties8m_second": [
+      "nothing", "address", "address"
     ]
   }
 }

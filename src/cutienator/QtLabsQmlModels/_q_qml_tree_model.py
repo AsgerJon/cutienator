@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,8 @@ class QQmlTreeModel(QQmlAbstractColumnModel):
   'setRow', 'index', 'rowCount', 'columnCount', 'parent', 'firstRow',
   'setInitialRows', 'treeSize', 'setRowsPrivate', 'dataPrivate',
   'setDataPrivate', 'doInsert'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlTreeModel that Python can read are
+  attributes, 1 in all: 'mInitialRows'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -164,12 +167,31 @@ class QQmlTreeModel(QQmlAbstractColumnModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTreeModel, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  mInitialRows = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mInitialRows.GET
+  def _getMInitialRows(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QVariantList QQmlTreeModel::mInitialRows' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlTreeModel. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVariantList QQmlTreeModel::mInitialRows
+    address = self.uglySide.call('ritual_get_13QQmlTreeModel12mInitialRows')
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -430,6 +452,22 @@ class QQmlTreeModel(QQmlAbstractColumnModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mInitialRows.SET
+  def _setMInitialRows(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantList QQmlTreeModel::mInitialRows'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('mInitialRows', value, QList[QVariant])
+    #  writes the data member QVariantList QQmlTreeModel::mInitialRows
+    self.uglySide.call(
+        'ritual_set_13QQmlTreeModel12mInitialRows', self._valueOf(value),
+    )
 
   @overload(QVariant)
   def setRows(self, rows: QVariant) -> None:

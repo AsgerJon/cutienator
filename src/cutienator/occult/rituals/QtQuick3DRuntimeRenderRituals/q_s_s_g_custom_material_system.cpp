@@ -221,3 +221,24 @@ void ritual_drop_QSSGCustomMaterialSystem__QSSGRhiShaderPipelinePtr(
     QSSGRhiShaderPipelinePtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSSGRenderContextInterface *
+//      QSSGCustomMaterialSystem::context
+extern "C" Q_DECL_EXPORT
+QSSGRenderContextInterface *ritual_get_24QSSGCustomMaterialSystem7context(
+    QSSGCustomMaterialSystem *self) {
+  return self->context;
+}
+
+//  writes the data member QSSGRenderContextInterface *
+//      QSSGCustomMaterialSystem::context
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGCustomMaterialSystem7context(
+    QSSGCustomMaterialSystem *self,
+    QSSGRenderContextInterface *value) {
+  self->context = value;
+}

@@ -11,6 +11,10 @@
     "ritual_ZN5QmlIR9Parameter8initTypeEPN3QV412CompiledData13ParameterTypeERK7QStringiNS3_4FlagE": [
       "bool", "address", "text", "int", "int"
     ],
-    "ritual_ZN5QmlIR9ParameterD1Ev": ["nothing", "address"]
+    "ritual_ZN5QmlIR9ParameterD1Ev": ["nothing", "address"],
+    "ritual_ZN5QmlIR9ParameterC1Ev": ["address"],
+    "ritual_ZN5QmlIR9ParameterC1ERKS0_": ["address", "address"],
+    "ritual_get_5QmlIR9Parameter4next": ["address", "address"],
+    "ritual_set_5QmlIR9Parameter4next": ["nothing", "address", "address"]
   }
 }

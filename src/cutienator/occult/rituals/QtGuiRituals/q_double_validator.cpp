@@ -383,3 +383,47 @@ bool ritual_take_QDoubleValidator(
 }
 
 #endif  // !defined(QT_NO_VALIDATOR)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_VALIDATOR)
+
+//  reads the data member double QDoubleValidator::b
+extern "C" Q_DECL_EXPORT
+double ritual_get_16QDoubleValidator1b(QDoubleValidator *self) {
+  return self->b;
+}
+
+//  writes the data member double QDoubleValidator::b
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDoubleValidator1b(QDoubleValidator *self, double value) {
+  self->b = value;
+}
+
+//  reads the data member double QDoubleValidator::t
+extern "C" Q_DECL_EXPORT
+double ritual_get_16QDoubleValidator1t(QDoubleValidator *self) {
+  return self->t;
+}
+
+//  writes the data member double QDoubleValidator::t
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDoubleValidator1t(QDoubleValidator *self, double value) {
+  self->t = value;
+}
+
+//  reads the data member int QDoubleValidator::dec
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QDoubleValidator3dec(QDoubleValidator *self) {
+  return self->dec;
+}
+
+//  writes the data member int QDoubleValidator::dec
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDoubleValidator3dec(QDoubleValidator *self, int value) {
+  self->dec = value;
+}
+
+#endif  // !defined(QT_NO_VALIDATOR)

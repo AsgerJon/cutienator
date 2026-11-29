@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,8 +44,10 @@ class QRowsRemoval(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRowsRemoval that has a ritual and that Python can
-  call so far, 1 name in all: 'contains'. It can be made from Python, in 2
-  ways; see '__init__'.
+  call so far, 1 name in all: 'contains'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QRowsRemoval that Python can
+  read are attributes, 3 in all: 'parent_source', 'start', 'end'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +90,49 @@ class QRowsRemoval(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRowsRemoval, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  parent_source = Field()
+  start = Field()
+  end = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parent_source.GET
+  def _getParent_source(self) -> QModelIndex:
+    """
+    Reads Qt's data member 'QModelIndex QRowsRemoval::parent_source' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRowsRemoval. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QModelIndex QRowsRemoval::parent_source
+    address = self.uglySide.call('ritual_get_12QRowsRemoval13parent_source')
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteInside(address, self)
+
+  @start.GET
+  def _getStart(self) -> int:
+    """
+    Reads Qt's data member 'int QRowsRemoval::start'.
+    """
+    #  reads the data member int QRowsRemoval::start
+    return self.uglySide.call('ritual_get_12QRowsRemoval5start')
+
+  @end.GET
+  def _getEnd(self) -> int:
+    """
+    Reads Qt's data member 'int QRowsRemoval::end'.
+    """
+    #  reads the data member int QRowsRemoval::end
+    return self.uglySide.call('ritual_get_12QRowsRemoval3end')
 
   @overload(QModelIndex, int)
   def contains(self, parent: QModelIndex, row: int) -> bool:
@@ -120,6 +162,42 @@ class QRowsRemoval(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @parent_source.SET
+  def _setParent_source(self, value: QModelIndex) -> None:
+    """
+    Writes Qt's data member 'QModelIndex QRowsRemoval::parent_source'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QModelIndex
+    if not isinstance(value, QModelIndex):
+      raise TypeException('parent_source', value, QModelIndex)
+    #  writes the data member QModelIndex QRowsRemoval::parent_source
+    self.uglySide.call(
+        'ritual_set_12QRowsRemoval13parent_source', self._valueOf(value),
+    )
+
+  @start.SET
+  def _setStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRowsRemoval::start'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('start', value, int)
+    #  writes the data member int QRowsRemoval::start
+    self.uglySide.call('ritual_set_12QRowsRemoval5start', value)
+
+  @end.SET
+  def _setEnd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRowsRemoval::end'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('end', value, int)
+    #  writes the data member int QRowsRemoval::end
+    self.uglySide.call('ritual_set_12QRowsRemoval3end', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +205,17 @@ class QRowsRemoval(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRowsRemoval:
+    """
+    Gives a new QRowsRemoval made by Qt's copy constructor: a C++
+    QRowsRemoval of its own, which Python owns, holding what this one holds.
+    """
+    return QRowsRemoval(self)
+
+  def __deepcopy__(self, memo: dict) -> QRowsRemoval:
+    """As '__copy__': C++ copies a QRowsRemoval whole."""
+    return QRowsRemoval(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +266,26 @@ class QRowsRemoval(CuteMixin, metaclass=MetaCute):
     #  QRowsRemoval::QRowsRemoval()
     self._noteCreation(QRowsRemoval, lambda: Rituals.call(
         'ritual_ZN12QRowsRemovalC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRowsRemoval) -> None:
+    """
+    Notes what was given, for Qt's 'QRowsRemoval::QRowsRemoval(const
+    QRowsRemoval &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrowsremoval.html#QRowsRemoval
+
+    Parameters
+    ----------
+
+    other : QRowsRemoval
+      Passed on as a value: Qt reads the C++ QRowsRemoval, which stays
+      Python's own.
+    """
+    #  QRowsRemoval::QRowsRemoval(const QRowsRemoval &other)
+    self._noteCreation(QRowsRemoval, lambda: Rituals.call(
+        'ritual_ZN12QRowsRemovalC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

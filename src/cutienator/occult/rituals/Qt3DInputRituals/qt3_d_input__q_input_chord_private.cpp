@@ -92,3 +92,42 @@ bool ritual_take_Qt3DInput_QInputChordPrivate(
     void *call) {
   return static_cast<CuteQt3DInput_QInputChordPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DInput/qabstractactioninput.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member int Qt3DInput::QInputChordPrivate::m_timeout
+extern "C" Q_DECL_EXPORT
+int ritual_get_9Qt3DInput18QInputChordPrivate9m_timeout(
+    Qt3DInput::QInputChordPrivate *self) {
+  return self->m_timeout;
+}
+
+//  writes the data member int Qt3DInput::QInputChordPrivate::m_timeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput18QInputChordPrivate9m_timeout(
+    Qt3DInput::QInputChordPrivate *self,
+    int value) {
+  self->m_timeout = value;
+}
+
+//  reads the data member QList<QAbstractActionInput *>
+//      Qt3DInput::QInputChordPrivate::m_chords
+extern "C" Q_DECL_EXPORT
+QList<Qt3DInput::QAbstractActionInput *> *ritual_get_9Qt3DInput18QInputChordPrivate8m_chords(
+    Qt3DInput::QInputChordPrivate *self) {
+  return &self->m_chords;
+}
+
+//  writes the data member QList<QAbstractActionInput *>
+//      Qt3DInput::QInputChordPrivate::m_chords
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput18QInputChordPrivate8m_chords(
+    Qt3DInput::QInputChordPrivate *self,
+    const QList<Qt3DInput::QAbstractActionInput *> *value) {
+  self->m_chords = *value;
+}

@@ -13,3 +13,21 @@ void ritual_ZN9Qt3DInput18QInputSettingsDataD1Ev(
     Qt3DInput::QInputSettingsData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DInput::QInputSettingsData::QInputSettingsData()
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QInputSettingsData *ritual_ZN9Qt3DInput18QInputSettingsDataC1Ev() {
+  return new Qt3DInput::QInputSettingsData();
+}
+
+//  Qt3DInput::QInputSettingsData::QInputSettingsData(const
+//      Qt3DInput::QInputSettingsData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QInputSettingsData *ritual_ZN9Qt3DInput18QInputSettingsDataC1ERKS0_(
+    const Qt3DInput::QInputSettingsData *other) {
+  return new Qt3DInput::QInputSettingsData(*other);
+}

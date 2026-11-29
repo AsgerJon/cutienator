@@ -30,3 +30,21 @@ void ritual_ZN24QSSGAssetImporterFactoryD1Ev(
     QSSGAssetImporterFactory *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGAssetImporterFactory::QSSGAssetImporterFactory()
+extern "C" Q_DECL_EXPORT
+QSSGAssetImporterFactory *ritual_ZN24QSSGAssetImporterFactoryC1Ev() {
+  return new QSSGAssetImporterFactory();
+}
+
+//  QSSGAssetImporterFactory::QSSGAssetImporterFactory(const
+//      QSSGAssetImporterFactory &other)
+extern "C" Q_DECL_EXPORT
+QSSGAssetImporterFactory *ritual_ZN24QSSGAssetImporterFactoryC1ERKS_(
+    const QSSGAssetImporterFactory *other) {
+  return new QSSGAssetImporterFactory(*other);
+}

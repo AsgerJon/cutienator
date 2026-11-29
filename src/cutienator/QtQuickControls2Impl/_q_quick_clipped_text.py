@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -45,7 +47,10 @@ class QQuickClippedText(QQuickText):
   can call so far, 12 names in all: 'metaObject', 'tr', 'clipX', 'setClipX',
   'clipY', 'setClipY', 'clipWidth', 'setClipWidth', 'clipHeight',
   'setClipHeight', 'clipRect', 'markClipDirty'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QQuickClippedText that
+  Python can read are attributes, 6 in all: 'm_hasClipWidth',
+  'm_hasClipHeight', 'm_clipX', 'm_clipY', 'm_clipWidth', 'm_clipHeight'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,12 +141,75 @@ class QQuickClippedText(QQuickText):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickClippedText, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_hasClipWidth = Field()
+  m_hasClipHeight = Field()
+  m_clipX = Field()
+  m_clipY = Field()
+  m_clipWidth = Field()
+  m_clipHeight = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hasClipWidth.GET
+  def _getM_hasClipWidth(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickClippedText::m_hasClipWidth'.
+    """
+    #  reads the data member bool QQuickClippedText::m_hasClipWidth
+    return self.uglySide.call(
+        'ritual_get_17QQuickClippedText14m_hasClipWidth',
+    )
+
+  @m_hasClipHeight.GET
+  def _getM_hasClipHeight(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickClippedText::m_hasClipHeight'.
+    """
+    #  reads the data member bool QQuickClippedText::m_hasClipHeight
+    return self.uglySide.call(
+        'ritual_get_17QQuickClippedText15m_hasClipHeight',
+    )
+
+  @m_clipX.GET
+  def _getM_clipX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickClippedText::m_clipX'.
+    """
+    #  reads the data member qreal QQuickClippedText::m_clipX
+    return self.uglySide.call('ritual_get_17QQuickClippedText7m_clipX')
+
+  @m_clipY.GET
+  def _getM_clipY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickClippedText::m_clipY'.
+    """
+    #  reads the data member qreal QQuickClippedText::m_clipY
+    return self.uglySide.call('ritual_get_17QQuickClippedText7m_clipY')
+
+  @m_clipWidth.GET
+  def _getM_clipWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickClippedText::m_clipWidth'.
+    """
+    #  reads the data member qreal QQuickClippedText::m_clipWidth
+    return self.uglySide.call('ritual_get_17QQuickClippedText11m_clipWidth')
+
+  @m_clipHeight.GET
+  def _getM_clipHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickClippedText::m_clipHeight'.
+    """
+    #  reads the data member qreal QQuickClippedText::m_clipHeight
+    return self.uglySide.call('ritual_get_17QQuickClippedText12m_clipHeight')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -222,6 +290,76 @@ class QQuickClippedText(QQuickText):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hasClipWidth.SET
+  def _setM_hasClipWidth(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickClippedText::m_hasClipWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasClipWidth', value, bool)
+    #  writes the data member bool QQuickClippedText::m_hasClipWidth
+    self.uglySide.call(
+        'ritual_set_17QQuickClippedText14m_hasClipWidth', value,
+    )
+
+  @m_hasClipHeight.SET
+  def _setM_hasClipHeight(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickClippedText::m_hasClipHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasClipHeight', value, bool)
+    #  writes the data member bool QQuickClippedText::m_hasClipHeight
+    self.uglySide.call(
+        'ritual_set_17QQuickClippedText15m_hasClipHeight', value,
+    )
+
+  @m_clipX.SET
+  def _setM_clipX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickClippedText::m_clipX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_clipX', value, int, float)
+    #  writes the data member qreal QQuickClippedText::m_clipX
+    self.uglySide.call('ritual_set_17QQuickClippedText7m_clipX', value)
+
+  @m_clipY.SET
+  def _setM_clipY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickClippedText::m_clipY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_clipY', value, int, float)
+    #  writes the data member qreal QQuickClippedText::m_clipY
+    self.uglySide.call('ritual_set_17QQuickClippedText7m_clipY', value)
+
+  @m_clipWidth.SET
+  def _setM_clipWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickClippedText::m_clipWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_clipWidth', value, int, float)
+    #  writes the data member qreal QQuickClippedText::m_clipWidth
+    self.uglySide.call('ritual_set_17QQuickClippedText11m_clipWidth', value)
+
+  @m_clipHeight.SET
+  def _setM_clipHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickClippedText::m_clipHeight'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_clipHeight', value, int, float)
+    #  writes the data member qreal QQuickClippedText::m_clipHeight
+    self.uglySide.call('ritual_set_17QQuickClippedText12m_clipHeight', value)
 
   @overload(float)
   def setClipX(self, x: float) -> None:

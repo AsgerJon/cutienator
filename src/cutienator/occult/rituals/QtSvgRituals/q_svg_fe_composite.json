@@ -27,6 +27,14 @@
     "ritual_own_ZNK15QSvgFeComposite4typeEv": ["int", "address"],
     "ritual_own_ZNK15QSvgFeComposite19requiresSourceAlphaEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_get_15QSvgFeComposite8m_input2": ["text", "address"],
+    "ritual_set_15QSvgFeComposite8m_input2": ["nothing", "address", "text"],
+    "ritual_get_15QSvgFeComposite10m_operator": ["unsigned char", "address"],
+    "ritual_set_15QSvgFeComposite10m_operator": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSvgFeComposite3m_k": ["address", "address"],
+    "ritual_set_15QSvgFeComposite3m_k": ["nothing", "address", "address"]
   }
 }

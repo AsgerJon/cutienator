@@ -224,3 +224,25 @@ void ritual_ZN5HPack7Encoder18setCompressStringsEb(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  reads the data member bool HPack::Encoder::compressStrings
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5HPack7Encoder15compressStrings(HPack::Encoder *self) {
+  return self->compressStrings;
+}
+
+//  writes the data member bool HPack::Encoder::compressStrings
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack7Encoder15compressStrings(
+    HPack::Encoder *self,
+    bool value) {
+  self->compressStrings = value;
+}
+
+#endif  // QT_CONFIG(http)

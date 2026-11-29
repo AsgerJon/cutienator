@@ -40,6 +40,75 @@
     "ritual_ZNK17QDecompressHelper15hasDataInternalEv": ["bool", "address"],
     "ritual_ZNK17QDecompressHelper21encodedBytesAvailableEv": [
       "long long", "address"
+    ],
+    "ritual_get_17QDecompressHelper20compressedDataBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_17QDecompressHelper20compressedDataBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDecompressHelper22decompressedDataBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_17QDecompressHelper22decompressedDataBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDecompressHelper29MaxDecompressedDataBufferSize": [
+      "long long", "address"
+    ],
+    "ritual_get_17QDecompressHelper14decoderHasData": ["bool", "address"],
+    "ritual_set_17QDecompressHelper14decoderHasData": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QDecompressHelper17countDecompressed": ["bool", "address"],
+    "ritual_set_17QDecompressHelper17countDecompressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QDecompressHelper8errorStr": ["text", "address"],
+    "ritual_set_17QDecompressHelper8errorStr": ["nothing", "address", "text"],
+    "ritual_get_17QDecompressHelper25archiveBombCheckThreshold": [
+      "long long", "address"
+    ],
+    "ritual_set_17QDecompressHelper25archiveBombCheckThreshold": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QDecompressHelper22totalUncompressedBytes": [
+      "long long", "address"
+    ],
+    "ritual_set_17QDecompressHelper22totalUncompressedBytes": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QDecompressHelper20totalCompressedBytes": [
+      "long long", "address"
+    ],
+    "ritual_set_17QDecompressHelper20totalCompressedBytes": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QDecompressHelper14totalBytesRead": [
+      "long long", "address"
+    ],
+    "ritual_set_17QDecompressHelper14totalBytesRead": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QDecompressHelper15contentEncoding": ["int", "address"],
+    "ritual_set_17QDecompressHelper15contentEncoding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QDecompressHelper14decoderPointer": ["address", "address"],
+    "ritual_set_17QDecompressHelper14decoderPointer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDecompressHelper23brotliUnconsumedDataPtr": [
+      "address", "address"
+    ],
+    "ritual_set_17QDecompressHelper23brotliUnconsumedDataPtr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDecompressHelper22brotliUnconsumedAmount": [
+      "size_t", "address"
+    ],
+    "ritual_set_17QDecompressHelper22brotliUnconsumedAmount": [
+      "nothing", "address", "size_t"
     ]
   }
 }

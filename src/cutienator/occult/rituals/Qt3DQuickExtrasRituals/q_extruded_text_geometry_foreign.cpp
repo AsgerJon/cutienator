@@ -20,3 +20,21 @@ void ritual_ZN28QExtrudedTextGeometryForeignD1Ev(
     QExtrudedTextGeometryForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QExtrudedTextGeometryForeign::QExtrudedTextGeometryForeign()
+extern "C" Q_DECL_EXPORT
+QExtrudedTextGeometryForeign *ritual_ZN28QExtrudedTextGeometryForeignC1Ev() {
+  return new QExtrudedTextGeometryForeign();
+}
+
+//  QExtrudedTextGeometryForeign::QExtrudedTextGeometryForeign(const
+//      QExtrudedTextGeometryForeign &other)
+extern "C" Q_DECL_EXPORT
+QExtrudedTextGeometryForeign *ritual_ZN28QExtrudedTextGeometryForeignC1ERKS_(
+    const QExtrudedTextGeometryForeign *other) {
+  return new QExtrudedTextGeometryForeign(*other);
+}

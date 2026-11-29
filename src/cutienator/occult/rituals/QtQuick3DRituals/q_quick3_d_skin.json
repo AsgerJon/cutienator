@@ -44,6 +44,22 @@
     ],
     "ritual_drop_QQuick3DSkin__QQmlListProperty_QQuick3DNode": [
       "nothing", "address"
+    ],
+    "ritual_get_12QQuick3DSkin8m_joints": ["address", "address"],
+    "ritual_set_12QQuick3DSkin8m_joints": ["nothing", "address", "address"],
+    "ritual_get_12QQuick3DSkin10m_boneData": ["address", "address"],
+    "ritual_set_12QQuick3DSkin10m_boneData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQuick3DSkin18m_inverseBindPoses": ["address", "address"],
+    "ritual_set_12QQuick3DSkin18m_inverseBindPoses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQuick3DSkin30m_updatedByNewInverseBindPoses": [
+      "int", "address"
+    ],
+    "ritual_set_12QQuick3DSkin30m_updatedByNewInverseBindPoses": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -133,3 +133,133 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_FileProperty(QList<FileProperty> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  FileProperty::FileProperty(const FileProperty &other)
+extern "C" Q_DECL_EXPORT
+FileProperty *ritual_ZN12FilePropertyC1ERKS_(const FileProperty *other) {
+  return new FileProperty(*other);
+}
+
+//  reads the data member QString FileProperty::mFileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12FileProperty9mFileName(FileProperty *self) {
+  return new QString(self->mFileName);
+}
+
+//  writes the data member QString FileProperty::mFileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_12FileProperty9mFileName(
+    FileProperty *self,
+    const QString *value) {
+  self->mFileName = *value;
+}
+
+//  reads the data member QString FileProperty::mFilePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12FileProperty9mFilePath(FileProperty *self) {
+  return new QString(self->mFilePath);
+}
+
+//  writes the data member QString FileProperty::mFilePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_12FileProperty9mFilePath(
+    FileProperty *self,
+    const QString *value) {
+  self->mFilePath = *value;
+}
+
+//  reads the data member QString FileProperty::mBaseName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12FileProperty9mBaseName(FileProperty *self) {
+  return new QString(self->mBaseName);
+}
+
+//  writes the data member QString FileProperty::mBaseName
+extern "C" Q_DECL_EXPORT
+void ritual_set_12FileProperty9mBaseName(
+    FileProperty *self,
+    const QString *value) {
+  self->mBaseName = *value;
+}
+
+//  reads the data member QString FileProperty::mSuffix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12FileProperty7mSuffix(FileProperty *self) {
+  return new QString(self->mSuffix);
+}
+
+//  writes the data member QString FileProperty::mSuffix
+extern "C" Q_DECL_EXPORT
+void ritual_set_12FileProperty7mSuffix(
+    FileProperty *self,
+    const QString *value) {
+  self->mSuffix = *value;
+}
+
+//  reads the data member qint64 FileProperty::mSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_12FileProperty5mSize(FileProperty *self) {
+  return self->mSize;
+}
+
+//  writes the data member qint64 FileProperty::mSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_12FileProperty5mSize(FileProperty *self, qint64 value) {
+  self->mSize = value;
+}
+
+//  reads the data member bool FileProperty::mIsDir
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12FileProperty6mIsDir(FileProperty *self) {
+  return self->mIsDir;
+}
+
+//  writes the data member bool FileProperty::mIsDir
+extern "C" Q_DECL_EXPORT
+void ritual_set_12FileProperty6mIsDir(FileProperty *self, bool value) {
+  self->mIsDir = value;
+}
+
+//  reads the data member bool FileProperty::mIsFile
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12FileProperty7mIsFile(FileProperty *self) {
+  return self->mIsFile;
+}
+
+//  writes the data member bool FileProperty::mIsFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_12FileProperty7mIsFile(FileProperty *self, bool value) {
+  self->mIsFile = value;
+}
+
+//  reads the data member QDateTime FileProperty::mLastModified
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_12FileProperty13mLastModified(FileProperty *self) {
+  return &self->mLastModified;
+}
+
+//  writes the data member QDateTime FileProperty::mLastModified
+extern "C" Q_DECL_EXPORT
+void ritual_set_12FileProperty13mLastModified(
+    FileProperty *self,
+    const QDateTime *value) {
+  self->mLastModified = *value;
+}
+
+//  reads the data member QDateTime FileProperty::mLastRead
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_12FileProperty9mLastRead(FileProperty *self) {
+  return &self->mLastRead;
+}
+
+//  writes the data member QDateTime FileProperty::mLastRead
+extern "C" Q_DECL_EXPORT
+void ritual_set_12FileProperty9mLastRead(
+    FileProperty *self,
+    const QDateTime *value) {
+  self->mLastRead = *value;
+}

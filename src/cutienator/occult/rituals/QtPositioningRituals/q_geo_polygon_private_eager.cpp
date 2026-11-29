@@ -76,3 +76,82 @@ void ritual_ZN23QGeoPolygonPrivateEager17updateBoundingBoxEv(
     QGeoPolygonPrivateEager *self) {
   self->updateBoundingBox();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<double> QGeoPolygonPrivateEager::m_deltaXs
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_23QGeoPolygonPrivateEager9m_deltaXs(
+    QGeoPolygonPrivateEager *self) {
+  return &self->m_deltaXs;
+}
+
+//  writes the data member QList<double> QGeoPolygonPrivateEager::m_deltaXs
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoPolygonPrivateEager9m_deltaXs(
+    QGeoPolygonPrivateEager *self,
+    const QList<double> *value) {
+  self->m_deltaXs = *value;
+}
+
+//  reads the data member double QGeoPolygonPrivateEager::m_minX
+extern "C" Q_DECL_EXPORT
+double ritual_get_23QGeoPolygonPrivateEager6m_minX(
+    QGeoPolygonPrivateEager *self) {
+  return self->m_minX;
+}
+
+//  writes the data member double QGeoPolygonPrivateEager::m_minX
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoPolygonPrivateEager6m_minX(
+    QGeoPolygonPrivateEager *self,
+    double value) {
+  self->m_minX = value;
+}
+
+//  reads the data member double QGeoPolygonPrivateEager::m_maxX
+extern "C" Q_DECL_EXPORT
+double ritual_get_23QGeoPolygonPrivateEager6m_maxX(
+    QGeoPolygonPrivateEager *self) {
+  return self->m_maxX;
+}
+
+//  writes the data member double QGeoPolygonPrivateEager::m_maxX
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoPolygonPrivateEager6m_maxX(
+    QGeoPolygonPrivateEager *self,
+    double value) {
+  self->m_maxX = value;
+}
+
+//  reads the data member double QGeoPolygonPrivateEager::m_minLati
+extern "C" Q_DECL_EXPORT
+double ritual_get_23QGeoPolygonPrivateEager9m_minLati(
+    QGeoPolygonPrivateEager *self) {
+  return self->m_minLati;
+}
+
+//  writes the data member double QGeoPolygonPrivateEager::m_minLati
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoPolygonPrivateEager9m_minLati(
+    QGeoPolygonPrivateEager *self,
+    double value) {
+  self->m_minLati = value;
+}
+
+//  reads the data member double QGeoPolygonPrivateEager::m_maxLati
+extern "C" Q_DECL_EXPORT
+double ritual_get_23QGeoPolygonPrivateEager9m_maxLati(
+    QGeoPolygonPrivateEager *self) {
+  return self->m_maxLati;
+}
+
+//  writes the data member double QGeoPolygonPrivateEager::m_maxLati
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoPolygonPrivateEager9m_maxLati(
+    QGeoPolygonPrivateEager *self,
+    double value) {
+  self->m_maxLati = value;
+}

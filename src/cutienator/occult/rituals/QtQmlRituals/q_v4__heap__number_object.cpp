@@ -20,3 +20,22 @@ void ritual_ZN3QV44Heap12NumberObject4initEd(
     double val) {
   self->init(val);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member double QV4::Heap::NumberObject::value
+extern "C" Q_DECL_EXPORT
+double ritual_get_3QV44Heap12NumberObject5value(
+    QV4::Heap::NumberObject *self) {
+  return self->value;
+}
+
+//  writes the data member double QV4::Heap::NumberObject::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap12NumberObject5value(
+    QV4::Heap::NumberObject *self,
+    double value) {
+  self->value = value;
+}

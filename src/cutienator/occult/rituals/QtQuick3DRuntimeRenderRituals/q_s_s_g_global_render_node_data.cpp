@@ -199,3 +199,86 @@ void ritual_drop_QSSGGlobalRenderNodeData__QSSGGlobalRenderNodeData_LayerNodeVie
     QSSGGlobalRenderNodeData::LayerNodeView *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSSGRenderRoot *
+//      QSSGGlobalRenderNodeData::m_rootNode
+extern "C" Q_DECL_EXPORT
+QSSGRenderRoot *ritual_get_24QSSGGlobalRenderNodeData10m_rootNode(
+    QSSGGlobalRenderNodeData *self) {
+  return self->m_rootNode;
+}
+
+//  writes the data member QSSGRenderRoot *
+//      QSSGGlobalRenderNodeData::m_rootNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGGlobalRenderNodeData10m_rootNode(
+    QSSGGlobalRenderNodeData *self,
+    QSSGRenderRoot *value) {
+  self->m_rootNode = value;
+}
+
+//  reads the data member size_t QSSGGlobalRenderNodeData::m_size
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_24QSSGGlobalRenderNodeData6m_size(
+    QSSGGlobalRenderNodeData *self) {
+  return self->m_size;
+}
+
+//  writes the data member size_t QSSGGlobalRenderNodeData::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGGlobalRenderNodeData6m_size(
+    QSSGGlobalRenderNodeData *self,
+    size_t value) {
+  self->m_size = value;
+}
+
+//  reads the data member size_t QSSGGlobalRenderNodeData::m_nodeCount
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_24QSSGGlobalRenderNodeData11m_nodeCount(
+    QSSGGlobalRenderNodeData *self) {
+  return self->m_nodeCount;
+}
+
+//  writes the data member size_t QSSGGlobalRenderNodeData::m_nodeCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGGlobalRenderNodeData11m_nodeCount(
+    QSSGGlobalRenderNodeData *self,
+    size_t value) {
+  self->m_nodeCount = value;
+}
+
+//  reads the data member VersionType QSSGGlobalRenderNodeData::m_version
+extern "C" Q_DECL_EXPORT
+QSSGGlobalRenderNodeData::VersionType ritual_get_24QSSGGlobalRenderNodeData9m_version(
+    QSSGGlobalRenderNodeData *self) {
+  return self->m_version;
+}
+
+//  writes the data member VersionType QSSGGlobalRenderNodeData::m_version
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGGlobalRenderNodeData9m_version(
+    QSSGGlobalRenderNodeData *self,
+    QSSGGlobalRenderNodeData::VersionType value) {
+  self->m_version = value;
+}
+
+//  reads the data member VersionType
+//      QSSGGlobalRenderNodeData::m_stateGeneration
+extern "C" Q_DECL_EXPORT
+QSSGGlobalRenderNodeData::VersionType ritual_get_24QSSGGlobalRenderNodeData17m_stateGeneration(
+    QSSGGlobalRenderNodeData *self) {
+  return self->m_stateGeneration;
+}
+
+//  writes the data member VersionType
+//      QSSGGlobalRenderNodeData::m_stateGeneration
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGGlobalRenderNodeData17m_stateGeneration(
+    QSSGGlobalRenderNodeData *self,
+    QSSGGlobalRenderNodeData::VersionType value) {
+  self->m_stateGeneration = value;
+}

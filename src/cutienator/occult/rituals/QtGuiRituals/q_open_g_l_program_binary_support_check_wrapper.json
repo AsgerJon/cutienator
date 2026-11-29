@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN39QOpenGLProgramBinarySupportCheckWrapper3getEP14QOpenGLContext": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN39QOpenGLProgramBinarySupportCheckWrapperC1Ev": ["address"]
   }
 }

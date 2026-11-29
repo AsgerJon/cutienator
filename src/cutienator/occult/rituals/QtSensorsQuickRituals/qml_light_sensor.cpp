@@ -337,3 +337,21 @@ QmlSensorReading *ritual_own_ZNK14QmlLightSensor13createReadingEv(
     const QmlLightSensor *self) {
   return self->QmlLightSensor::createReading();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QLightSensor * QmlLightSensor::m_sensor
+extern "C" Q_DECL_EXPORT
+QLightSensor *ritual_get_14QmlLightSensor8m_sensor(QmlLightSensor *self) {
+  return self->m_sensor;
+}
+
+//  writes the data member QLightSensor * QmlLightSensor::m_sensor
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QmlLightSensor8m_sensor(
+    QmlLightSensor *self,
+    QLightSensor *value) {
+  self->m_sensor = value;
+}

@@ -16,8 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 
 
@@ -34,7 +38,9 @@ class QLogicalDevicePrivate(Qt3DCore.QComponentPrivate):
   -----------
 
   No function of Qt's Qt3DInput::QLogicalDevicePrivate yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::QLogicalDevicePrivate that Python can read are attributes, 2 in
+  all: 'm_actions', 'm_axes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +83,13 @@ class QLogicalDevicePrivate(Qt3DCore.QComponentPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QLogicalDevicePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_actions = Field()
+  m_axes = Field()
 
   #  Virtual Variables
 
@@ -84,9 +97,77 @@ class QLogicalDevicePrivate(Qt3DCore.QComponentPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_actions.GET
+  def _getM_actions(self) -> QList[Qt3DInput.QAction]:
+    """
+    Reads Qt's data member 'QList<Qt3DInput::QAction *>
+    Qt3DInput::QLogicalDevicePrivate::m_actions' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DInput::QLogicalDevicePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QAction *>
+    #      Qt3DInput::QLogicalDevicePrivate::m_actions
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput21QLogicalDevicePrivate9m_actions',
+    )
+    return QList[Qt3DInput.QAction]._cuteInside(address, self)
+
+  @m_axes.GET
+  def _getM_axes(self) -> QList[Qt3DInput.QAxis]:
+    """
+    Reads Qt's data member 'QList<Qt3DInput::QAxis *>
+    Qt3DInput::QLogicalDevicePrivate::m_axes' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DInput::QLogicalDevicePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QAxis *>
+    #      Qt3DInput::QLogicalDevicePrivate::m_axes
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput21QLogicalDevicePrivate6m_axes',
+    )
+    return QList[Qt3DInput.QAxis]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_actions.SET
+  def _setM_actions(self, value: QList[Qt3DInput.QAction]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DInput::QAction *>
+    Qt3DInput::QLogicalDevicePrivate::m_actions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DInput.QAction](value)
+    if not isinstance(value, QList[Qt3DInput.QAction]):
+      raise TypeException('m_actions', value, QList[Qt3DInput.QAction])
+    #  writes the data member QList<QAction *>
+    #      Qt3DInput::QLogicalDevicePrivate::m_actions
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput21QLogicalDevicePrivate9m_actions',
+        self._valueOf(value),
+    )
+
+  @m_axes.SET
+  def _setM_axes(self, value: QList[Qt3DInput.QAxis]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DInput::QAxis *>
+    Qt3DInput::QLogicalDevicePrivate::m_axes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DInput.QAxis](value)
+    if not isinstance(value, QList[Qt3DInput.QAxis]):
+      raise TypeException('m_axes', value, QList[Qt3DInput.QAxis])
+    #  writes the data member QList<QAxis *>
+    #      Qt3DInput::QLogicalDevicePrivate::m_axes
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput21QLogicalDevicePrivate6m_axes',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

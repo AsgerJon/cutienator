@@ -18,3 +18,24 @@ extern "C" Q_DECL_EXPORT
 QQmlTypeLoaderSharedData *ritual_ZN24QQmlTypeLoaderSharedDataC1Ev() {
   return new QQmlTypeLoaderSharedData();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      QQmlTypeLoaderSharedData::typeCacheTrimThreshold
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQmlTypeLoaderSharedData22typeCacheTrimThreshold(
+    QQmlTypeLoaderSharedData *self) {
+  return self->typeCacheTrimThreshold;
+}
+
+//  writes the data member int
+//      QQmlTypeLoaderSharedData::typeCacheTrimThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlTypeLoaderSharedData22typeCacheTrimThreshold(
+    QQmlTypeLoaderSharedData *self,
+    int value) {
+  self->typeCacheTrimThreshold = value;
+}

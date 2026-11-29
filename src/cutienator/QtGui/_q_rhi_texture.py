@@ -9,11 +9,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QRhiResource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,7 +55,11 @@ class QRhiTexture(QRhiResource):
   'flags', 'setFlags', 'sampleCount', 'setSampleCount', 'readViewFormat',
   'setReadViewFormat', 'writeViewFormat', 'setWriteViewFormat', 'create',
   'nativeTexture', 'createFrom', 'setNativeLayout'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QRhiTexture that
+  Python can read are attributes, 10 in all: 'm_format', 'm_pixelSize',
+  'm_depth', 'm_arraySize', 'm_sampleCount', 'm_flags', 'm_arrayRangeStart',
+  'm_arrayRangeLength', 'm_readViewFormat', 'm_writeViewFormat'; see the
+  section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -164,8 +172,10 @@ class QRhiTexture(QRhiResource):
     What exists
     -----------
 
-    No function of Qt's QRhiTexture::NativeTexture yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QRhiTexture::NativeTexture yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiTexture::NativeTexture that Python can read are attributes, 2 in all:
+    'object', 'layout'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -210,6 +220,14 @@ class QRhiTexture(QRhiResource):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiTexture::NativeTexture, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    object = Field()
+    layout = Field()
 
     #  Virtual Variables
 
@@ -217,9 +235,55 @@ class QRhiTexture(QRhiResource):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @object.GET
+    def _getObject(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QRhiTexture::NativeTexture::object'.
+      """
+      #  reads the data member quint64 QRhiTexture::NativeTexture::object
+      return self.uglySide.call(
+          'ritual_get_11QRhiTexture13NativeTexture6object',
+      )
+
+    @layout.GET
+    def _getLayout(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiTexture::NativeTexture::layout'.
+      """
+      #  reads the data member int QRhiTexture::NativeTexture::layout
+      return self.uglySide.call(
+          'ritual_get_11QRhiTexture13NativeTexture6layout',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @object.SET
+    def _setObject(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QRhiTexture::NativeTexture::object'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('object', value, int)
+      #  writes the data member quint64 QRhiTexture::NativeTexture::object
+      self.uglySide.call(
+          'ritual_set_11QRhiTexture13NativeTexture6object', value,
+      )
+
+    @layout.SET
+    def _setLayout(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiTexture::NativeTexture::layout'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('layout', value, int)
+      #  writes the data member int QRhiTexture::NativeTexture::layout
+      self.uglySide.call(
+          'ritual_set_11QRhiTexture13NativeTexture6layout', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,9 +293,60 @@ class QRhiTexture(QRhiResource):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> NativeTexture:
+      """
+      Gives a new QRhiTexture::NativeTexture made by Qt's copy constructor: a
+      C++ QRhiTexture::NativeTexture of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QRhiTexture.NativeTexture(self)
+
+    def __deepcopy__(self, memo: dict) -> NativeTexture:
+      """As '__copy__': C++ copies a QRhiTexture::NativeTexture whole."""
+      return QRhiTexture.NativeTexture(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiTexture::NativeTexture::NativeTexture()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhitexture-nativetexture.html#NativeTexture
+      """
+      #  QRhiTexture::NativeTexture::NativeTexture()
+      self._noteCreation(QRhiTexture.NativeTexture, lambda: Rituals.call(
+          'ritual_ZN11QRhiTexture13NativeTextureC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiTexture.NativeTexture) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiTexture::NativeTexture::NativeTexture(const
+      QRhiTexture::NativeTexture &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhitexture-nativetexture.html#NativeTexture
+
+      Parameters
+      ----------
+
+      other : QRhiTexture.NativeTexture
+        Passed on as a value: Qt reads the C++ QRhiTexture::NativeTexture,
+        which stays Python's own.
+      """
+      #  QRhiTexture::NativeTexture::NativeTexture(const
+      #      QRhiTexture::NativeTexture &other)
+      self._noteCreation(QRhiTexture.NativeTexture, lambda: Rituals.call(
+          'ritual_ZN11QRhiTexture13NativeTextureC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,8 +380,10 @@ class QRhiTexture(QRhiResource):
     What exists
     -----------
 
-    No function of Qt's QRhiTexture::ViewFormat yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QRhiTexture::ViewFormat yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiTexture::ViewFormat that Python can read are attributes, 1 in all:
+    'srgb'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -274,6 +391,9 @@ class QRhiTexture(QRhiResource):
     - Qt's 'QRhiTexture::ViewFormat::~ViewFormat()': the destructor: Python
       removes its C++ QRhiTexture::ViewFormat by it, and has no other use for
       it.
+    - Qt's 'reads the data member QRhiTexture::Format
+      QRhiTexture::ViewFormat::format': gives the enum 'QRhiTexture::Format',
+      whose class cannot be named here.
 
     What to expect
     --------------
@@ -311,6 +431,13 @@ class QRhiTexture(QRhiResource):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiTexture::ViewFormat, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    srgb = Field()
 
     #  Virtual Variables
 
@@ -318,9 +445,28 @@ class QRhiTexture(QRhiResource):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @srgb.GET
+    def _getSrgb(self) -> bool:
+      """
+      Reads Qt's data member 'bool QRhiTexture::ViewFormat::srgb'.
+      """
+      #  reads the data member bool QRhiTexture::ViewFormat::srgb
+      return self.uglySide.call('ritual_get_11QRhiTexture10ViewFormat4srgb')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @srgb.SET
+    def _setSrgb(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QRhiTexture::ViewFormat::srgb'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('srgb', value, bool)
+      #  writes the data member bool QRhiTexture::ViewFormat::srgb
+      self.uglySide.call('ritual_set_11QRhiTexture10ViewFormat4srgb', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,9 +476,58 @@ class QRhiTexture(QRhiResource):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ViewFormat:
+      """
+      Gives a new QRhiTexture::ViewFormat made by Qt's copy constructor: a
+      C++ QRhiTexture::ViewFormat of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QRhiTexture.ViewFormat(self)
+
+    def __deepcopy__(self, memo: dict) -> ViewFormat:
+      """As '__copy__': C++ copies a QRhiTexture::ViewFormat whole."""
+      return QRhiTexture.ViewFormat(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QRhiTexture::ViewFormat::ViewFormat()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhitexture-viewformat.html#ViewFormat
+      """
+      #  QRhiTexture::ViewFormat::ViewFormat()
+      self._noteCreation(QRhiTexture.ViewFormat, lambda: Rituals.call(
+          'ritual_ZN11QRhiTexture10ViewFormatC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiTexture.ViewFormat) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiTexture::ViewFormat::ViewFormat(const QRhiTexture::ViewFormat
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhitexture-viewformat.html#ViewFormat
+
+      Parameters
+      ----------
+
+      other : QRhiTexture.ViewFormat
+        Passed on as a value: Qt reads the C++ QRhiTexture::ViewFormat, which
+        stays Python's own.
+      """
+      #  QRhiTexture::ViewFormat::ViewFormat(const QRhiTexture::ViewFormat
+      #      &other)
+      self._noteCreation(QRhiTexture.ViewFormat, lambda: Rituals.call(
+          'ritual_ZN11QRhiTexture10ViewFormatC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,12 +602,127 @@ class QRhiTexture(QRhiResource):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiTexture, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_format = Field()
+  m_pixelSize = Field()
+  m_depth = Field()
+  m_arraySize = Field()
+  m_sampleCount = Field()
+  m_flags = Field()
+  m_arrayRangeStart = Field()
+  m_arrayRangeLength = Field()
+  m_readViewFormat = Field()
+  m_writeViewFormat = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_format.GET
+  def _getM_format(self) -> Format:
+    """
+    Reads Qt's data member 'QRhiTexture::Format QRhiTexture::m_format'.
+    """
+    #  reads the data member Format QRhiTexture::m_format
+    return QRhiTexture.Format(self.uglySide.call(
+        'ritual_get_11QRhiTexture8m_format',
+    ))
+
+  @m_pixelSize.GET
+  def _getM_pixelSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QRhiTexture::m_pixelSize' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QRhiTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QRhiTexture::m_pixelSize
+    address = self.uglySide.call('ritual_get_11QRhiTexture11m_pixelSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_depth.GET
+  def _getM_depth(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiTexture::m_depth'.
+    """
+    #  reads the data member int QRhiTexture::m_depth
+    return self.uglySide.call('ritual_get_11QRhiTexture7m_depth')
+
+  @m_arraySize.GET
+  def _getM_arraySize(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiTexture::m_arraySize'.
+    """
+    #  reads the data member int QRhiTexture::m_arraySize
+    return self.uglySide.call('ritual_get_11QRhiTexture11m_arraySize')
+
+  @m_sampleCount.GET
+  def _getM_sampleCount(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiTexture::m_sampleCount'.
+    """
+    #  reads the data member int QRhiTexture::m_sampleCount
+    return self.uglySide.call('ritual_get_11QRhiTexture13m_sampleCount')
+
+  @m_flags.GET
+  def _getM_flags(self) -> Flags:
+    """
+    Reads Qt's data member 'QRhiTexture::Flags QRhiTexture::m_flags'.
+    """
+    #  reads the data member Flags QRhiTexture::m_flags
+    return QRhiTexture.Flags(self.uglySide.call(
+        'ritual_get_11QRhiTexture7m_flags',
+    ))
+
+  @m_arrayRangeStart.GET
+  def _getM_arrayRangeStart(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiTexture::m_arrayRangeStart'.
+    """
+    #  reads the data member int QRhiTexture::m_arrayRangeStart
+    return self.uglySide.call('ritual_get_11QRhiTexture17m_arrayRangeStart')
+
+  @m_arrayRangeLength.GET
+  def _getM_arrayRangeLength(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiTexture::m_arrayRangeLength'.
+    """
+    #  reads the data member int QRhiTexture::m_arrayRangeLength
+    return self.uglySide.call('ritual_get_11QRhiTexture18m_arrayRangeLength')
+
+  @m_readViewFormat.GET
+  def _getM_readViewFormat(self) -> ViewFormat:
+    """
+    Reads Qt's data member 'QRhiTexture::ViewFormat
+    QRhiTexture::m_readViewFormat' in place: what it gives stands for the
+    member itself, and a change made through it changes this QRhiTexture. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member ViewFormat QRhiTexture::m_readViewFormat
+    address = self.uglySide.call(
+        'ritual_get_11QRhiTexture16m_readViewFormat',
+    )
+    return QRhiTexture.ViewFormat._cuteInside(address, self)
+
+  @m_writeViewFormat.GET
+  def _getM_writeViewFormat(self) -> ViewFormat:
+    """
+    Reads Qt's data member 'QRhiTexture::ViewFormat
+    QRhiTexture::m_writeViewFormat' in place: what it gives stands for the
+    member itself, and a change made through it changes this QRhiTexture. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member ViewFormat QRhiTexture::m_writeViewFormat
+    address = self.uglySide.call(
+        'ritual_get_11QRhiTexture17m_writeViewFormat',
+    )
+    return QRhiTexture.ViewFormat._cuteInside(address, self)
 
   def resourceType(self) -> QRhiResource.Type:
     """
@@ -570,6 +880,125 @@ class QRhiTexture(QRhiResource):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_format.SET
+  def _setM_format(self, value: Format) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture::Format QRhiTexture::m_format'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiTexture.Format):
+      raise TypeException('m_format', value, QRhiTexture.Format)
+    #  writes the data member Format QRhiTexture::m_format
+    self.uglySide.call('ritual_set_11QRhiTexture8m_format', value.value)
+
+  @m_pixelSize.SET
+  def _setM_pixelSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QRhiTexture::m_pixelSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_pixelSize', value, QSize)
+    #  writes the data member QSize QRhiTexture::m_pixelSize
+    self.uglySide.call(
+        'ritual_set_11QRhiTexture11m_pixelSize', self._valueOf(value),
+    )
+
+  @m_depth.SET
+  def _setM_depth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiTexture::m_depth'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_depth', value, int)
+    #  writes the data member int QRhiTexture::m_depth
+    self.uglySide.call('ritual_set_11QRhiTexture7m_depth', value)
+
+  @m_arraySize.SET
+  def _setM_arraySize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiTexture::m_arraySize'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_arraySize', value, int)
+    #  writes the data member int QRhiTexture::m_arraySize
+    self.uglySide.call('ritual_set_11QRhiTexture11m_arraySize', value)
+
+  @m_sampleCount.SET
+  def _setM_sampleCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiTexture::m_sampleCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sampleCount', value, int)
+    #  writes the data member int QRhiTexture::m_sampleCount
+    self.uglySide.call('ritual_set_11QRhiTexture13m_sampleCount', value)
+
+  @m_flags.SET
+  def _setM_flags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture::Flags QRhiTexture::m_flags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiTexture.Flags):
+      raise TypeException('m_flags', value, QRhiTexture.Flags)
+    #  writes the data member Flags QRhiTexture::m_flags
+    self.uglySide.call('ritual_set_11QRhiTexture7m_flags', value.value)
+
+  @m_arrayRangeStart.SET
+  def _setM_arrayRangeStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiTexture::m_arrayRangeStart'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_arrayRangeStart', value, int)
+    #  writes the data member int QRhiTexture::m_arrayRangeStart
+    self.uglySide.call('ritual_set_11QRhiTexture17m_arrayRangeStart', value)
+
+  @m_arrayRangeLength.SET
+  def _setM_arrayRangeLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiTexture::m_arrayRangeLength'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_arrayRangeLength', value, int)
+    #  writes the data member int QRhiTexture::m_arrayRangeLength
+    self.uglySide.call('ritual_set_11QRhiTexture18m_arrayRangeLength', value)
+
+  @m_readViewFormat.SET
+  def _setM_readViewFormat(self, value: ViewFormat) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture::ViewFormat
+    QRhiTexture::m_readViewFormat'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiTexture.ViewFormat):
+      raise TypeException('m_readViewFormat', value, QRhiTexture.ViewFormat)
+    #  writes the data member ViewFormat QRhiTexture::m_readViewFormat
+    self.uglySide.call(
+        'ritual_set_11QRhiTexture16m_readViewFormat', self._valueOf(value),
+    )
+
+  @m_writeViewFormat.SET
+  def _setM_writeViewFormat(self, value: ViewFormat) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture::ViewFormat
+    QRhiTexture::m_writeViewFormat'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiTexture.ViewFormat):
+      raise TypeException('m_writeViewFormat', value, QRhiTexture.ViewFormat)
+    #  writes the data member ViewFormat QRhiTexture::m_writeViewFormat
+    self.uglySide.call(
+        'ritual_set_11QRhiTexture17m_writeViewFormat', self._valueOf(value),
+    )
 
   @overload(Format)
   def setFormat(self, fmt: Format) -> None:
@@ -889,3 +1318,16 @@ class QRhiTexture(QRhiResource):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QRhiTexture10createFromENS_13NativeTextureE'
     return self.uglySide.call(ritual, self._valueOf(src))
+
+
+#  Qt's 'QList<QRhiTexture *>': the list of QRhiTexture, which
+#  'QList[QRhiTexture]' gives. It is made here, so that there is one as soon
+#  as there can be a QRhiTexture.
+QList.createKind(
+    QRhiTexture, 'address',
+    make='ritual_list_make_QRhiTexture_ptr',
+    add='ritual_list_add_QRhiTexture_ptr',
+    size='ritual_list_size_QRhiTexture_ptr',
+    at='ritual_list_at_QRhiTexture_ptr',
+    drop='ritual_list_drop_QRhiTexture_ptr',
+)

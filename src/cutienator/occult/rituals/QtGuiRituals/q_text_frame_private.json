@@ -23,6 +23,30 @@
     ],
     "ritual_own_ZN17QTextFramePrivate15fragmentRemovedE5QCharj": [
       "nothing", "address", "address", "unsigned int"
+    ],
+    "ritual_get_17QTextFramePrivate14fragment_start": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QTextFramePrivate14fragment_start": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QTextFramePrivate12fragment_end": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QTextFramePrivate12fragment_end": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QTextFramePrivate11parentFrame": ["address", "address"],
+    "ritual_set_17QTextFramePrivate11parentFrame": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTextFramePrivate11childFrames": ["address", "address"],
+    "ritual_set_17QTextFramePrivate11childFrames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTextFramePrivate10layoutData": ["address", "address"],
+    "ritual_set_17QTextFramePrivate10layoutData": [
+      "nothing", "address", "address"
     ]
   }
 }

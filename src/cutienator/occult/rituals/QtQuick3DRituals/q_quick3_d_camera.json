@@ -69,6 +69,20 @@
     "ritual_ZN14QQuick3DCamera12updateLookAtEv": ["nothing", "address"],
     "ritual_own_ZN14QQuick3DCamera17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
+    ],
+    "ritual_get_14QQuick3DCamera23m_frustumCullingEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_14QQuick3DCamera23m_frustumCullingEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QQuick3DCamera12m_lookAtNode": ["address", "address"],
+    "ritual_set_14QQuick3DCamera12m_lookAtNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DCamera19m_levelOfDetailBias": ["float", "address"],
+    "ritual_set_14QQuick3DCamera19m_levelOfDetailBias": [
+      "nothing", "address", "float"
     ]
   }
 }

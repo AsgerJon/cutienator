@@ -14,6 +14,34 @@
     "ritual_ZN27QQuickPropertyActionPrivateC1Ev": ["address"],
     "ritual_take_QQuickPropertyActionPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_27QQuickPropertyActionPrivate6target": ["address", "address"],
+    "ritual_set_27QQuickPropertyActionPrivate6target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickPropertyActionPrivate12propertyName": [
+      "text", "address"
+    ],
+    "ritual_set_27QQuickPropertyActionPrivate12propertyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QQuickPropertyActionPrivate10properties": [
+      "text", "address"
+    ],
+    "ritual_set_27QQuickPropertyActionPrivate10properties": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QQuickPropertyActionPrivate7targets": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickPropertyActionPrivate7targets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickPropertyActionPrivate7exclude": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickPropertyActionPrivate7exclude": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -36,7 +37,7 @@ class ChartThemeHighContrast(ChartTheme):
   -----------
 
   No function of Qt's ChartThemeHighContrast yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +101,18 @@ class ChartThemeHighContrast(ChartTheme):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ChartThemeHighContrast:
+    """
+    Gives a new ChartThemeHighContrast made by Qt's copy constructor: a C++
+    ChartThemeHighContrast of its own, which Python owns, holding what this
+    one holds.
+    """
+    return ChartThemeHighContrast(self)
+
+  def __deepcopy__(self, memo: dict) -> ChartThemeHighContrast:
+    """As '__copy__': C++ copies a ChartThemeHighContrast whole."""
+    return ChartThemeHighContrast(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +130,29 @@ class ChartThemeHighContrast(ChartTheme):
     #  ChartThemeHighContrast::ChartThemeHighContrast()
     self._noteCreation(ChartThemeHighContrast, lambda: Rituals.call(
         'ritual_ZN22ChartThemeHighContrastC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ChartThemeHighContrast) -> None:
+    """
+    Notes what was given, for Qt's
+    'ChartThemeHighContrast::ChartThemeHighContrast(const
+    ChartThemeHighContrast &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/chartthemehighcontrast.html#ChartThemeHighContrast
+
+    Parameters
+    ----------
+
+    other : ChartThemeHighContrast
+      Passed on as a value: Qt reads the C++ ChartThemeHighContrast, which
+      stays Python's own.
+    """
+    #  ChartThemeHighContrast::ChartThemeHighContrast(const
+    #      ChartThemeHighContrast &other)
+    self._noteCreation(ChartThemeHighContrast, lambda: Rituals.call(
+        'ritual_ZN22ChartThemeHighContrastC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

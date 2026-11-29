@@ -5,6 +5,14 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN6QQmlJS16FileSelectorInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN6QQmlJS16FileSelectorInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN6QQmlJS16FileSelectorInfoC1Ev": ["address"],
+    "ritual_ZN6QQmlJS16FileSelectorInfoC1ERKS0_": ["address", "address"],
+    "ritual_get_6QQmlJS16FileSelectorInfo17fileSelectedTypes": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS16FileSelectorInfo17fileSelectedTypes": [
+      "nothing", "address", "address"
+    ]
   }
 }

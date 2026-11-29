@@ -9,6 +9,10 @@
     ],
     "ritual_ZN33QSqlDatabaseDefaultConnectionNameD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QSqlDatabaseDefaultConnectionNameC1Ev": ["address"],
+    "ritual_ZN33QSqlDatabaseDefaultConnectionNameC1ERKS_": [
+      "address", "address"
     ]
   }
 }

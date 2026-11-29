@@ -76,3 +76,47 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QSerialPortErrorInfoD1Ev(QSerialPortErrorInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSerialPortErrorInfo::QSerialPortErrorInfo(const QSerialPortErrorInfo
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSerialPortErrorInfo *ritual_ZN20QSerialPortErrorInfoC1ERKS_(
+    const QSerialPortErrorInfo *other) {
+  return new QSerialPortErrorInfo(*other);
+}
+
+//  reads the data member QSerialPort::SerialPortError
+//      QSerialPortErrorInfo::errorCode
+extern "C" Q_DECL_EXPORT
+QSerialPort::SerialPortError ritual_get_20QSerialPortErrorInfo9errorCode(
+    QSerialPortErrorInfo *self) {
+  return self->errorCode;
+}
+
+//  writes the data member QSerialPort::SerialPortError
+//      QSerialPortErrorInfo::errorCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSerialPortErrorInfo9errorCode(
+    QSerialPortErrorInfo *self,
+    QSerialPort::SerialPortError value) {
+  self->errorCode = value;
+}
+
+//  reads the data member QString QSerialPortErrorInfo::errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QSerialPortErrorInfo11errorString(
+    QSerialPortErrorInfo *self) {
+  return new QString(self->errorString);
+}
+
+//  writes the data member QString QSerialPortErrorInfo::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSerialPortErrorInfo11errorString(
+    QSerialPortErrorInfo *self,
+    const QString *value) {
+  self->errorString = *value;
+}

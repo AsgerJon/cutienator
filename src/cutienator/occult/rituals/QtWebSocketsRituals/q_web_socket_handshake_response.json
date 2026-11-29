@@ -46,6 +46,50 @@
     ],
     "ritual_take_QWebSocketHandshakeResponse": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_27QWebSocketHandshakeResponse9m_isValid": ["bool", "address"],
+    "ritual_set_27QWebSocketHandshakeResponse9m_isValid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QWebSocketHandshakeResponse12m_canUpgrade": [
+      "bool", "address"
+    ],
+    "ritual_set_27QWebSocketHandshakeResponse12m_canUpgrade": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QWebSocketHandshakeResponse10m_response": [
+      "text", "address"
+    ],
+    "ritual_set_27QWebSocketHandshakeResponse10m_response": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QWebSocketHandshakeResponse18m_acceptedProtocol": [
+      "text", "address"
+    ],
+    "ritual_set_27QWebSocketHandshakeResponse18m_acceptedProtocol": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QWebSocketHandshakeResponse19m_acceptedExtension": [
+      "text", "address"
+    ],
+    "ritual_set_27QWebSocketHandshakeResponse19m_acceptedExtension": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QWebSocketHandshakeResponse17m_acceptedVersion": [
+      "int", "address"
+    ],
+    "ritual_set_27QWebSocketHandshakeResponse17m_acceptedVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QWebSocketHandshakeResponse7m_error": ["int", "address"],
+    "ritual_set_27QWebSocketHandshakeResponse7m_error": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QWebSocketHandshakeResponse13m_errorString": [
+      "text", "address"
+    ],
+    "ritual_set_27QWebSocketHandshakeResponse13m_errorString": [
+      "nothing", "address", "text"
     ]
   }
 }

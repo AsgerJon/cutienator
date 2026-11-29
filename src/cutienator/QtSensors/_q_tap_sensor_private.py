@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QSensorPrivate
@@ -32,7 +34,9 @@ class QTapSensorPrivate(QSensorPrivate):
   -----------
 
   No function of Qt's QTapSensorPrivate yet. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QTapSensorPrivate that Python
+  can read are attributes, 1 in all: 'returnDoubleTapEvents'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -64,6 +68,12 @@ class QTapSensorPrivate(QSensorPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTapSensorPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  returnDoubleTapEvents = Field()
 
   #  Virtual Variables
 
@@ -71,9 +81,32 @@ class QTapSensorPrivate(QSensorPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @returnDoubleTapEvents.GET
+  def _getReturnDoubleTapEvents(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTapSensorPrivate::returnDoubleTapEvents'.
+    """
+    #  reads the data member bool QTapSensorPrivate::returnDoubleTapEvents
+    return self.uglySide.call(
+        'ritual_get_17QTapSensorPrivate21returnDoubleTapEvents',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @returnDoubleTapEvents.SET
+  def _setReturnDoubleTapEvents(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTapSensorPrivate::returnDoubleTapEvents'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('returnDoubleTapEvents', value, bool)
+    #  writes the data member bool QTapSensorPrivate::returnDoubleTapEvents
+    self.uglySide.call(
+        'ritual_set_17QTapSensorPrivate21returnDoubleTapEvents', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

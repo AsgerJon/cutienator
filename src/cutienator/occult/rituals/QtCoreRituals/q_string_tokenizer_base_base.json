@@ -7,6 +7,14 @@
     "ritual_ZN24QStringTokenizerBaseBaseD1Ev": ["nothing", "address"],
     "ritual_ZN24QStringTokenizerBaseBaseC1E6QFlagsIN2Qt18SplitBehaviorFlagsEENS1_15CaseSensitivityE": [
       "address", "int", "int"
+    ],
+    "ritual_get_24QStringTokenizerBaseBase4m_sb": ["int", "address"],
+    "ritual_set_24QStringTokenizerBaseBase4m_sb": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QStringTokenizerBaseBase4m_cs": ["int", "address"],
+    "ritual_set_24QStringTokenizerBaseBase4m_cs": [
+      "nothing", "address", "int"
     ]
   }
 }

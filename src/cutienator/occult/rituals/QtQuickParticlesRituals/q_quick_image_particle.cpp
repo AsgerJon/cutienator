@@ -1659,3 +1659,560 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QQuickImageParticle13initTexCoordsI13ColoredVertexEEvPT_i(QQuickImageParticle *self, ColoredVertex *v, int count) {
   self->initTexCoords<ColoredVertex>(v, count);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/qsgnode.h>
+#include <QtQuick/6.12.0/QtQuick/private/qquicksprite_p.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QColor QQuickImageParticle::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_19QQuickImageParticle7m_color(QQuickImageParticle *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuickImageParticle::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle7m_color(
+    QQuickImageParticle *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member qreal QQuickImageParticle::m_color_variation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickImageParticle17m_color_variation(
+    QQuickImageParticle *self) {
+  return self->m_color_variation;
+}
+
+//  writes the data member qreal QQuickImageParticle::m_color_variation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle17m_color_variation(
+    QQuickImageParticle *self,
+    qreal value) {
+  self->m_color_variation = value;
+}
+
+//  reads the data member QSGNode * QQuickImageParticle::m_outgoingNode
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_get_19QQuickImageParticle14m_outgoingNode(
+    QQuickImageParticle *self) {
+  return self->m_outgoingNode;
+}
+
+//  writes the data member QSGNode * QQuickImageParticle::m_outgoingNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle14m_outgoingNode(
+    QQuickImageParticle *self,
+    QSGNode *value) {
+  self->m_outgoingNode = value;
+}
+
+//  reads the data member QHash<int, QSGGeometryNode *>
+//      QQuickImageParticle::m_nodes
+extern "C" Q_DECL_EXPORT
+QHash<int, QSGGeometryNode *> *ritual_get_19QQuickImageParticle7m_nodes(
+    QQuickImageParticle *self) {
+  return &self->m_nodes;
+}
+
+//  writes the data member QHash<int, QSGGeometryNode *>
+//      QQuickImageParticle::m_nodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle7m_nodes(
+    QQuickImageParticle *self,
+    const QHash<int, QSGGeometryNode *> *value) {
+  self->m_nodes = *value;
+}
+
+//  reads the data member int QQuickImageParticle::m_lastIdxStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuickImageParticle14m_lastIdxStart(
+    QQuickImageParticle *self) {
+  return self->m_lastIdxStart;
+}
+
+//  writes the data member int QQuickImageParticle::m_lastIdxStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle14m_lastIdxStart(
+    QQuickImageParticle *self,
+    int value) {
+  self->m_lastIdxStart = value;
+}
+
+//  reads the data member QSGMaterial * QQuickImageParticle::m_material
+extern "C" Q_DECL_EXPORT
+QSGMaterial *ritual_get_19QQuickImageParticle10m_material(
+    QQuickImageParticle *self) {
+  return self->m_material;
+}
+
+//  writes the data member QSGMaterial * QQuickImageParticle::m_material
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle10m_material(
+    QQuickImageParticle *self,
+    QSGMaterial *value) {
+  self->m_material = value;
+}
+
+//  reads the data member qreal QQuickImageParticle::m_alphaVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickImageParticle16m_alphaVariation(
+    QQuickImageParticle *self) {
+  return self->m_alphaVariation;
+}
+
+//  writes the data member qreal QQuickImageParticle::m_alphaVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle16m_alphaVariation(
+    QQuickImageParticle *self,
+    qreal value) {
+  self->m_alphaVariation = value;
+}
+
+//  reads the data member qreal QQuickImageParticle::m_alpha
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickImageParticle7m_alpha(QQuickImageParticle *self) {
+  return self->m_alpha;
+}
+
+//  writes the data member qreal QQuickImageParticle::m_alpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle7m_alpha(
+    QQuickImageParticle *self,
+    qreal value) {
+  self->m_alpha = value;
+}
+
+//  reads the data member qreal QQuickImageParticle::m_redVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickImageParticle14m_redVariation(
+    QQuickImageParticle *self) {
+  return self->m_redVariation;
+}
+
+//  writes the data member qreal QQuickImageParticle::m_redVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle14m_redVariation(
+    QQuickImageParticle *self,
+    qreal value) {
+  self->m_redVariation = value;
+}
+
+//  reads the data member qreal QQuickImageParticle::m_greenVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickImageParticle16m_greenVariation(
+    QQuickImageParticle *self) {
+  return self->m_greenVariation;
+}
+
+//  writes the data member qreal QQuickImageParticle::m_greenVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle16m_greenVariation(
+    QQuickImageParticle *self,
+    qreal value) {
+  self->m_greenVariation = value;
+}
+
+//  reads the data member qreal QQuickImageParticle::m_blueVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickImageParticle15m_blueVariation(
+    QQuickImageParticle *self) {
+  return self->m_blueVariation;
+}
+
+//  writes the data member qreal QQuickImageParticle::m_blueVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle15m_blueVariation(
+    QQuickImageParticle *self,
+    qreal value) {
+  self->m_blueVariation = value;
+}
+
+//  reads the data member qreal QQuickImageParticle::m_rotation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickImageParticle10m_rotation(
+    QQuickImageParticle *self) {
+  return self->m_rotation;
+}
+
+//  writes the data member qreal QQuickImageParticle::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle10m_rotation(
+    QQuickImageParticle *self,
+    qreal value) {
+  self->m_rotation = value;
+}
+
+//  reads the data member qreal QQuickImageParticle::m_rotationVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickImageParticle19m_rotationVariation(
+    QQuickImageParticle *self) {
+  return self->m_rotationVariation;
+}
+
+//  writes the data member qreal QQuickImageParticle::m_rotationVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle19m_rotationVariation(
+    QQuickImageParticle *self,
+    qreal value) {
+  self->m_rotationVariation = value;
+}
+
+//  reads the data member qreal QQuickImageParticle::m_rotationVelocity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickImageParticle18m_rotationVelocity(
+    QQuickImageParticle *self) {
+  return self->m_rotationVelocity;
+}
+
+//  writes the data member qreal QQuickImageParticle::m_rotationVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle18m_rotationVelocity(
+    QQuickImageParticle *self,
+    qreal value) {
+  self->m_rotationVelocity = value;
+}
+
+//  reads the data member qreal
+//      QQuickImageParticle::m_rotationVelocityVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickImageParticle27m_rotationVelocityVariation(
+    QQuickImageParticle *self) {
+  return self->m_rotationVelocityVariation;
+}
+
+//  writes the data member qreal
+//      QQuickImageParticle::m_rotationVelocityVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle27m_rotationVelocityVariation(
+    QQuickImageParticle *self,
+    qreal value) {
+  self->m_rotationVelocityVariation = value;
+}
+
+//  reads the data member bool QQuickImageParticle::m_autoRotation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickImageParticle14m_autoRotation(
+    QQuickImageParticle *self) {
+  return self->m_autoRotation;
+}
+
+//  writes the data member bool QQuickImageParticle::m_autoRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle14m_autoRotation(
+    QQuickImageParticle *self,
+    bool value) {
+  self->m_autoRotation = value;
+}
+
+//  reads the data member QQuickDirection * QQuickImageParticle::m_xVector
+extern "C" Q_DECL_EXPORT
+QQuickDirection *ritual_get_19QQuickImageParticle9m_xVector(
+    QQuickImageParticle *self) {
+  return self->m_xVector;
+}
+
+//  writes the data member QQuickDirection * QQuickImageParticle::m_xVector
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle9m_xVector(
+    QQuickImageParticle *self,
+    QQuickDirection *value) {
+  self->m_xVector = value;
+}
+
+//  reads the data member QQuickDirection * QQuickImageParticle::m_yVector
+extern "C" Q_DECL_EXPORT
+QQuickDirection *ritual_get_19QQuickImageParticle9m_yVector(
+    QQuickImageParticle *self) {
+  return self->m_yVector;
+}
+
+//  writes the data member QQuickDirection * QQuickImageParticle::m_yVector
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle9m_yVector(
+    QQuickImageParticle *self,
+    QQuickDirection *value) {
+  self->m_yVector = value;
+}
+
+//  reads the data member QList<QQuickSprite *>
+//      QQuickImageParticle::m_sprites
+extern "C" Q_DECL_EXPORT
+QList<QQuickSprite *> *ritual_get_19QQuickImageParticle9m_sprites(
+    QQuickImageParticle *self) {
+  return &self->m_sprites;
+}
+
+//  writes the data member QList<QQuickSprite *>
+//      QQuickImageParticle::m_sprites
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle9m_sprites(
+    QQuickImageParticle *self,
+    const QList<QQuickSprite *> *value) {
+  self->m_sprites = *value;
+}
+
+//  reads the data member QQuickSpriteEngine *
+//      QQuickImageParticle::m_spriteEngine
+extern "C" Q_DECL_EXPORT
+QQuickSpriteEngine *ritual_get_19QQuickImageParticle14m_spriteEngine(
+    QQuickImageParticle *self) {
+  return self->m_spriteEngine;
+}
+
+//  writes the data member QQuickSpriteEngine *
+//      QQuickImageParticle::m_spriteEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle14m_spriteEngine(
+    QQuickImageParticle *self,
+    QQuickSpriteEngine *value) {
+  self->m_spriteEngine = value;
+}
+
+//  reads the data member bool QQuickImageParticle::m_spritesInterpolate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickImageParticle20m_spritesInterpolate(
+    QQuickImageParticle *self) {
+  return self->m_spritesInterpolate;
+}
+
+//  writes the data member bool QQuickImageParticle::m_spritesInterpolate
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle20m_spritesInterpolate(
+    QQuickImageParticle *self,
+    bool value) {
+  self->m_spritesInterpolate = value;
+}
+
+//  reads the data member bool QQuickImageParticle::m_explicitColor
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickImageParticle15m_explicitColor(
+    QQuickImageParticle *self) {
+  return self->m_explicitColor;
+}
+
+//  writes the data member bool QQuickImageParticle::m_explicitColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle15m_explicitColor(
+    QQuickImageParticle *self,
+    bool value) {
+  self->m_explicitColor = value;
+}
+
+//  reads the data member bool QQuickImageParticle::m_explicitRotation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickImageParticle18m_explicitRotation(
+    QQuickImageParticle *self) {
+  return self->m_explicitRotation;
+}
+
+//  writes the data member bool QQuickImageParticle::m_explicitRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle18m_explicitRotation(
+    QQuickImageParticle *self,
+    bool value) {
+  self->m_explicitRotation = value;
+}
+
+//  reads the data member bool QQuickImageParticle::m_explicitDeformation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickImageParticle21m_explicitDeformation(
+    QQuickImageParticle *self) {
+  return self->m_explicitDeformation;
+}
+
+//  writes the data member bool QQuickImageParticle::m_explicitDeformation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle21m_explicitDeformation(
+    QQuickImageParticle *self,
+    bool value) {
+  self->m_explicitDeformation = value;
+}
+
+//  reads the data member bool QQuickImageParticle::m_explicitAnimation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickImageParticle19m_explicitAnimation(
+    QQuickImageParticle *self) {
+  return self->m_explicitAnimation;
+}
+
+//  writes the data member bool QQuickImageParticle::m_explicitAnimation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle19m_explicitAnimation(
+    QQuickImageParticle *self,
+    bool value) {
+  self->m_explicitAnimation = value;
+}
+
+//  reads the data member bool QQuickImageParticle::m_bypassOptimizations
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickImageParticle21m_bypassOptimizations(
+    QQuickImageParticle *self) {
+  return self->m_bypassOptimizations;
+}
+
+//  writes the data member bool QQuickImageParticle::m_bypassOptimizations
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle21m_bypassOptimizations(
+    QQuickImageParticle *self,
+    bool value) {
+  self->m_bypassOptimizations = value;
+}
+
+//  reads the data member PerformanceLevel QQuickImageParticle::perfLevel
+extern "C" Q_DECL_EXPORT
+QQuickImageParticle::PerformanceLevel ritual_get_19QQuickImageParticle9perfLevel(
+    QQuickImageParticle *self) {
+  return self->perfLevel;
+}
+
+//  writes the data member PerformanceLevel QQuickImageParticle::perfLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle9perfLevel(
+    QQuickImageParticle *self,
+    QQuickImageParticle::PerformanceLevel value) {
+  self->perfLevel = value;
+}
+
+//  reads the data member PerformanceLevel
+//      QQuickImageParticle::m_targetPerfLevel
+extern "C" Q_DECL_EXPORT
+QQuickImageParticle::PerformanceLevel ritual_get_19QQuickImageParticle17m_targetPerfLevel(
+    QQuickImageParticle *self) {
+  return self->m_targetPerfLevel;
+}
+
+//  writes the data member PerformanceLevel
+//      QQuickImageParticle::m_targetPerfLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle17m_targetPerfLevel(
+    QQuickImageParticle *self,
+    QQuickImageParticle::PerformanceLevel value) {
+  self->m_targetPerfLevel = value;
+}
+
+//  reads the data member bool QQuickImageParticle::m_debugMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickImageParticle11m_debugMode(
+    QQuickImageParticle *self) {
+  return self->m_debugMode;
+}
+
+//  writes the data member bool QQuickImageParticle::m_debugMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle11m_debugMode(
+    QQuickImageParticle *self,
+    bool value) {
+  self->m_debugMode = value;
+}
+
+//  reads the data member EntryEffect QQuickImageParticle::m_entryEffect
+extern "C" Q_DECL_EXPORT
+QQuickImageParticle::EntryEffect ritual_get_19QQuickImageParticle13m_entryEffect(
+    QQuickImageParticle *self) {
+  return self->m_entryEffect;
+}
+
+//  writes the data member EntryEffect QQuickImageParticle::m_entryEffect
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle13m_entryEffect(
+    QQuickImageParticle *self,
+    QQuickImageParticle::EntryEffect value) {
+  self->m_entryEffect = value;
+}
+
+//  reads the data member Status QQuickImageParticle::m_status
+extern "C" Q_DECL_EXPORT
+QQuickImageParticle::Status ritual_get_19QQuickImageParticle8m_status(
+    QQuickImageParticle *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status QQuickImageParticle::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle8m_status(
+    QQuickImageParticle *self,
+    QQuickImageParticle::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member int QQuickImageParticle::m_startedImageLoading
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuickImageParticle21m_startedImageLoading(
+    QQuickImageParticle *self) {
+  return self->m_startedImageLoading;
+}
+
+//  writes the data member int QQuickImageParticle::m_startedImageLoading
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle21m_startedImageLoading(
+    QQuickImageParticle *self,
+    int value) {
+  self->m_startedImageLoading = value;
+}
+
+//  reads the data member QRhi * QQuickImageParticle::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_19QQuickImageParticle5m_rhi(QQuickImageParticle *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QQuickImageParticle::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle5m_rhi(
+    QQuickImageParticle *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member bool QQuickImageParticle::m_apiChecked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickImageParticle12m_apiChecked(
+    QQuickImageParticle *self) {
+  return self->m_apiChecked;
+}
+
+//  writes the data member bool QQuickImageParticle::m_apiChecked
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle12m_apiChecked(
+    QQuickImageParticle *self,
+    bool value) {
+  self->m_apiChecked = value;
+}
+
+//  reads the data member qreal QQuickImageParticle::m_dpr
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickImageParticle5m_dpr(QQuickImageParticle *self) {
+  return self->m_dpr;
+}
+
+//  writes the data member qreal QQuickImageParticle::m_dpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle5m_dpr(
+    QQuickImageParticle *self,
+    qreal value) {
+  self->m_dpr = value;
+}
+
+//  reads the data member bool QQuickImageParticle::m_previousActive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickImageParticle16m_previousActive(
+    QQuickImageParticle *self) {
+  return self->m_previousActive;
+}
+
+//  writes the data member bool QQuickImageParticle::m_previousActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle16m_previousActive(
+    QQuickImageParticle *self,
+    bool value) {
+  self->m_previousActive = value;
+}

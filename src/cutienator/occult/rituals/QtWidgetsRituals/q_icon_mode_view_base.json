@@ -121,6 +121,27 @@
     ],
     "ritual_own_ZN17QIconModeViewBase15filterStartDragE6QFlagsIN2Qt10DropActionEE": [
       "bool", "address", "int"
+    ],
+    "ritual_ZN17QIconModeViewBaseC1ERKS_": ["address", "address"],
+    "ritual_get_17QIconModeViewBase4tree": ["address", "address"],
+    "ritual_set_17QIconModeViewBase4tree": ["nothing", "address", "address"],
+    "ritual_get_17QIconModeViewBase5items": ["address", "address"],
+    "ritual_set_17QIconModeViewBase5items": ["nothing", "address", "address"],
+    "ritual_get_17QIconModeViewBase5moved": ["address", "address"],
+    "ritual_set_17QIconModeViewBase5moved": ["nothing", "address", "address"],
+    "ritual_get_17QIconModeViewBase12draggedItems": ["address", "address"],
+    "ritual_set_17QIconModeViewBase12draggedItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QIconModeViewBase15draggedItemsPos": ["address", "address"],
+    "ritual_set_17QIconModeViewBase15draggedItemsPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QIconModeViewBase18interSectingVector": [
+      "address", "address"
+    ],
+    "ritual_set_17QIconModeViewBase18interSectingVector": [
+      "nothing", "address", "address"
     ]
   }
 }

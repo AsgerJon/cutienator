@@ -43,6 +43,60 @@
     ],
     "ritual_ZN18qdesigner_internal24QDesignerPromotionDialog20slotEditSignalsSlotsEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal24QDesignerPromotionDialog6m_mode": [
+      "int", "address"
+    ],
+    "ritual_get_18qdesigner_internal24QDesignerPromotionDialog27m_promotableWidgetClassName": [
+      "text", "address"
+    ],
+    "ritual_get_18qdesigner_internal24QDesignerPromotionDialog6m_core": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal24QDesignerPromotionDialog6m_core": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal24QDesignerPromotionDialog11m_promoteTo": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal24QDesignerPromotionDialog11m_promoteTo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal24QDesignerPromotionDialog11m_promotion": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal24QDesignerPromotionDialog11m_promotion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal24QDesignerPromotionDialog7m_model": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal24QDesignerPromotionDialog7m_model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal24QDesignerPromotionDialog10m_treeView": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal24QDesignerPromotionDialog10m_treeView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal24QDesignerPromotionDialog11m_buttonBox": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal24QDesignerPromotionDialog11m_buttonBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal24QDesignerPromotionDialog14m_removeButton": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal24QDesignerPromotionDialog14m_removeButton": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal24QDesignerPromotionDialog23m_lastSelectedBaseClass": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal24QDesignerPromotionDialog23m_lastSelectedBaseClass": [
+      "nothing", "address", "text"
     ]
   }
 }

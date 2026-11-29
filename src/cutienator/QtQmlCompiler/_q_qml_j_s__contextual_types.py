@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -41,8 +44,10 @@ class ContextualTypes(CuteMixin, metaclass=MetaCute):
   Python can call so far, 12 names in all: 'context', 'hasType', 'type',
   'setType', 'setFileSelectedType', 'clearType', 'isNullType', 'addTypes',
   'hasFileSelectors', 'currentFileSelector', 'setCurrentFileSelector',
-  'clearTypes'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'clearTypes'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQmlJS::ContextualTypes that Python can read are
+  attributes, 2 in all: 'm_currentFileSelector', 'm_context'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,7 +82,7 @@ class ContextualTypes(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 21 functions Qt declares: 1 the compiler refuses its ritual as it
+  1 of the 22 functions Qt declares: 1 the compiler refuses its ritual as it
   would be written here.
 
   What to expect
@@ -93,10 +98,9 @@ class ContextualTypes(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlJS::ContextualTypes back gives a copy the ritual
     made for Python, in a new cute QQmlJS::ContextualTypes.
   - Each name of Qt's QQmlJS::ContextualTypes that has no cute function yet,
-    '__init__', 'arrayType', 'fileSelectedTypeFor',
-    'fileSelectionsEqualRange', 'fileSelectorInfoFor', 'name', 'names',
-    'types', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'arrayType', 'fileSelectedTypeFor', 'fileSelectionsEqualRange',
+    'fileSelectorInfoFor', 'name', 'names', 'types', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlJS::ContextualTypes, each a class in here
@@ -133,12 +137,43 @@ class ContextualTypes(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::ContextualTypes, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_currentFileSelector = Field()
+  m_context = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentFileSelector.GET
+  def _getM_currentFileSelector(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlJS::ContextualTypes::m_currentFileSelector'.
+    """
+    #  reads the data member QString
+    #      QQmlJS::ContextualTypes::m_currentFileSelector
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS15ContextualTypes21m_currentFileSelector',
+    )
+
+  @m_context.GET
+  def _getM_context(self) -> CompileContext:
+    """
+    Reads Qt's data member 'QQmlJS::ContextualTypes::CompileContext
+    QQmlJS::ContextualTypes::m_context'.
+    """
+    #  reads the data member CompileContext
+    #      QQmlJS::ContextualTypes::m_context
+    return ContextualTypes.CompileContext(self.uglySide.call(
+        'ritual_get_6QQmlJS15ContextualTypes9m_context',
+    ))
 
   def context(self) -> CompileContext:
     """
@@ -263,6 +298,36 @@ class ContextualTypes(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_currentFileSelector.SET
+  def _setM_currentFileSelector(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlJS::ContextualTypes::m_currentFileSelector'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_currentFileSelector', value, str)
+    #  writes the data member QString
+    #      QQmlJS::ContextualTypes::m_currentFileSelector
+    self.uglySide.call(
+        'ritual_set_6QQmlJS15ContextualTypes21m_currentFileSelector', value,
+    )
+
+  @m_context.SET
+  def _setM_context(self, value: CompileContext) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::ContextualTypes::CompileContext
+    QQmlJS::ContextualTypes::m_context'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, ContextualTypes.CompileContext):
+      raise TypeException('m_context', value, ContextualTypes.CompileContext)
+    #  writes the data member CompileContext
+    #      QQmlJS::ContextualTypes::m_context
+    self.uglySide.call(
+        'ritual_set_6QQmlJS15ContextualTypes9m_context', value.value,
+    )
+
   @overload(str, WAIT['QQmlJS.ContextualType'])
   def setType(self, name: str, type: QQmlJS.ContextualType) -> None:
     """
@@ -356,26 +421,44 @@ class ContextualTypes(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ContextualTypes:
+    """
+    Gives a new QQmlJS::ContextualTypes made by Qt's copy constructor: a C++
+    QQmlJS::ContextualTypes of its own, which Python owns, holding what this
+    one holds.
+    """
+    return ContextualTypes(self)
+
+  def __deepcopy__(self, memo: dict) -> ContextualTypes:
+    """As '__copy__': C++ copies a QQmlJS::ContextualTypes whole."""
+    return ContextualTypes(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: ContextualTypes) -> None:
     """
-    Qt's 'QQmlJS::ContextualTypes::ContextualTypes(CompileContext context,
-    const QHash<QString, ContextualType> &types, const
-    QMultiHash<QQmlJSScope::ConstPtr, QString> &names, const
-    QQmlJSScope::ConstPtr &arrayType)': names 'QHash<QString,
-    QQmlJS::ContextualType>', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QQmlJS::ContextualTypes::ContextualTypes(const QQmlJS::ContextualTypes
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-contextualtypes.html#ContextualTypes
+
+    Parameters
+    ----------
+
+    other : ContextualTypes
+      Passed on as a value: Qt reads the C++ QQmlJS::ContextualTypes, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QQmlJS.ContextualTypes.__init__' has no cute function yet. Qt's "
-        "'QQmlJS::ContextualTypes::ContextualTypes(CompileContext context, "
-        "const QHash<QString, ContextualType> &types, const "
-        "QMultiHash<QQmlJSScope::ConstPtr, QString> &names, const "
-        "QQmlJSScope::ConstPtr &arrayType)': names 'QHash<QString, "
-        "QQmlJS::ContextualType>', which has no cute class yet.")
+    #  QQmlJS::ContextualTypes::ContextualTypes(const QQmlJS::ContextualTypes
+    #      &other)
+    self._noteCreation(ContextualTypes, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS15ContextualTypesC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

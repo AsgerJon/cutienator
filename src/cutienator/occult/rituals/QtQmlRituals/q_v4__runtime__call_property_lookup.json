@@ -9,6 +9,10 @@
       "unsigned long long", "address", "address", "unsigned int", "address",
       "int"
     ],
-    "ritual_ZN3QV47Runtime18CallPropertyLookupD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime18CallPropertyLookupD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime18CallPropertyLookupC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime18CallPropertyLookupC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

@@ -23,3 +23,18 @@ void ritual_ZN29QWindowSystemInterfacePrivate34WindowDevicePixelRatioChangedEven
     QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent::Window
+//      DevicePixelRatioChangedEvent(const
+//      QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent
+//      &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent *ritual_ZN29QWindowSystemInterfacePrivate34WindowDevicePixelRatioChangedEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent *other) {
+  return new QWindowSystemInterfacePrivate::WindowDevicePixelRatioChangedEvent(
+      *other);
+}

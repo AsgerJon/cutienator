@@ -16,9 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,9 +45,11 @@ class Executor(QObject):
   -----------
 
   Every function of Qt's Qt3DLogic::Logic::Executor that has a ritual and
-  that Python can call so far, 2 names in all: 'metaObject', 'setScene'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  that Python can call so far, 3 names in all: 'metaObject', 'setScene',
+  'processLogicFrameUpdates'. None can be made from Python: one comes out of
+  a function of another class that gives one back. The data members of Qt's
+  Qt3DLogic::Logic::Executor that Python can read are attributes, 1 in all:
+  'm_scene'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,9 +58,6 @@ class Executor(QObject):
     of Qt's own inner workings.
   - Qt's 'int Qt3DLogic::Logic::Executor::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void Qt3DLogic::Logic::Executor::processLogicFrameUpdates(const
-    QList<Qt3DCore::QNodeId> &nodeIds, float dt)': names
-    'QList<Qt3DCore::QNodeId>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -79,8 +80,8 @@ class Executor(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DLogic::Logic::Executor that has no cute function
-    yet, '__init__', 'processLogicFrameUpdates', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,12 +101,31 @@ class Executor(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DLogic::Logic::Executor, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_scene = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scene.GET
+  def _getM_scene(self) -> Optional[Qt3DCore.QScene]:
+    """
+    Reads Qt's data member 'Qt3DCore::QScene *
+    Qt3DLogic::Logic::Executor::m_scene'.
+    """
+    #  reads the data member Qt3DCore::QScene *
+    #      Qt3DLogic::Logic::Executor::m_scene
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DLogic5Logic8Executor7m_scene',
+    )
+    return Qt3DCore.QScene._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -132,6 +152,22 @@ class Executor(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scene.SET
+  def _setM_scene(self, value: Qt3DCore.QScene) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QScene *
+    Qt3DLogic::Logic::Executor::m_scene'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QScene, NoneType)):
+      raise TypeException('m_scene', value, Qt3DCore.QScene, NoneType)
+    #  writes the data member Qt3DCore::QScene *
+    #      Qt3DLogic::Logic::Executor::m_scene
+    self.uglySide.call(
+        'ritual_set_9Qt3DLogic5Logic8Executor7m_scene',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DCore.QScene'])
   @overload(NoneType)
@@ -202,16 +238,35 @@ class Executor(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def processLogicFrameUpdates(*__, **_) -> Never:
+  @overload(QList[WAIT['Qt3DCore.QNodeId']], float)
+  def processLogicFrameUpdates(
+      self,
+      nodeIds: QList[Qt3DCore.QNodeId],
+      dt: float,
+  ) -> None:
     """
-    Qt's 'void Qt3DLogic::Logic::Executor::processLogicFrameUpdates(const
-    QList<Qt3DCore::QNodeId> &nodeIds, float dt)': names
-    'QList<Qt3DCore::QNodeId>', which has no cute class yet.
+    Calls Qt's 'void
+    Qt3DLogic::Logic::Executor::processLogicFrameUpdates(const
+    QList<Qt3DCore::QNodeId> &nodeIds, float dt)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dlogic-logic-executor.html
+
+    Parameters
+    ----------
+
+    nodeIds : QList[Qt3DCore.QNodeId]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    dt : float
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'Qt3DLogic.Logic.Executor.processLogicFrameUpdates' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DLogic::Logic::Executor::processLogicFrameUpdates(const "
-        "QList<Qt3DCore::QNodeId> &nodeIds, float dt)': names "
-        "'QList<Qt3DCore::QNodeId>', which has no cute class yet.")
+    #  void Qt3DLogic::Logic::Executor::processLogicFrameUpdates(const
+    #      QList<Qt3DCore::QNodeId> &nodeIds, float dt)
+    self.uglySide.call(
+        'ritual_ZN9Qt3DLogic5Logic8Executor24processLogicFrameUpdatesERK5QL'
+        'istIN8Qt3DCore7QNodeIdEEf',
+        self._valueOf(nodeIds), dt,
+    )

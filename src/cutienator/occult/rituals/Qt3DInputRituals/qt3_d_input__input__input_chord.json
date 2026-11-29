@@ -39,6 +39,30 @@
     ],
     "ritual_drop_Qt3DInput_Input_InputChord__QList_Qt3DCore_QNodeId": [
       "nothing", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input10InputChord8m_chords": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input10InputChord8m_chords": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input10InputChord17m_inputsToTrigger": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input10InputChord17m_inputsToTrigger": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input10InputChord9m_timeout": [
+      "long long", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input10InputChord9m_timeout": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_9Qt3DInput5Input10InputChord11m_startTime": [
+      "long long", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input10InputChord11m_startTime": [
+      "nothing", "address", "long long"
     ]
   }
 }

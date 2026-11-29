@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,12 @@ class QBoundingVolumePrivate(Qt3DCore.QComponentPrivate):
   Every function of Qt's Qt3DCore::QBoundingVolumePrivate that has a ritual
   and that Python can call so far, 4 names in all: 'q_func',
   'setImplicitBounds', 'setView', 'get'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's
+  Qt3DCore::QBoundingVolumePrivate that Python can read are attributes, 10 in
+  all: 'm_view', 'm_implicitMinPoint', 'm_implicitMaxPoint',
+  'm_implicitCenter', 'm_minPoint', 'm_maxPoint', 'm_implicitRadius',
+  'm_implicitPointsValid', 'm_explicitPointsValid', 'm_primaryProvider'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,6 +153,21 @@ class QBoundingVolumePrivate(Qt3DCore.QComponentPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QBoundingVolumePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_view = Field()
+  m_implicitMinPoint = Field()
+  m_implicitMaxPoint = Field()
+  m_implicitCenter = Field()
+  m_minPoint = Field()
+  m_maxPoint = Field()
+  m_implicitRadius = Field()
+  m_implicitPointsValid = Field()
+  m_explicitPointsValid = Field()
+  m_primaryProvider = Field()
 
   #  Virtual Variables
 
@@ -153,9 +175,324 @@ class QBoundingVolumePrivate(Qt3DCore.QComponentPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_view.GET
+  def _getM_view(self) -> Optional[Qt3DCore.QGeometryView]:
+    """
+    Reads Qt's data member 'Qt3DCore::QGeometryView *
+    Qt3DCore::QBoundingVolumePrivate::m_view'.
+    """
+    #  reads the data member QGeometryView *
+    #      Qt3DCore::QBoundingVolumePrivate::m_view
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore22QBoundingVolumePrivate6m_view',
+    )
+    return Qt3DCore.QGeometryView._cuteAt(address)
+
+  @m_implicitMinPoint.GET
+  def _getM_implicitMinPoint(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DCore::QBoundingVolumePrivate::m_implicitMinPoint' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DCore::QBoundingVolumePrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DCore::QBoundingVolumePrivate::m_implicitMinPoint
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore22QBoundingVolumePrivate18m_implicitMinPoint',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_implicitMaxPoint.GET
+  def _getM_implicitMaxPoint(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DCore::QBoundingVolumePrivate::m_implicitMaxPoint' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DCore::QBoundingVolumePrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DCore::QBoundingVolumePrivate::m_implicitMaxPoint
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore22QBoundingVolumePrivate18m_implicitMaxPoint',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_implicitCenter.GET
+  def _getM_implicitCenter(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DCore::QBoundingVolumePrivate::m_implicitCenter' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DCore::QBoundingVolumePrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DCore::QBoundingVolumePrivate::m_implicitCenter
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore22QBoundingVolumePrivate16m_implicitCenter',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_minPoint.GET
+  def _getM_minPoint(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DCore::QBoundingVolumePrivate::m_minPoint' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DCore::QBoundingVolumePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DCore::QBoundingVolumePrivate::m_minPoint
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore22QBoundingVolumePrivate10m_minPoint',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_maxPoint.GET
+  def _getM_maxPoint(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DCore::QBoundingVolumePrivate::m_maxPoint' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DCore::QBoundingVolumePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DCore::QBoundingVolumePrivate::m_maxPoint
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore22QBoundingVolumePrivate10m_maxPoint',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_implicitRadius.GET
+  def _getM_implicitRadius(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DCore::QBoundingVolumePrivate::m_implicitRadius'.
+    """
+    #  reads the data member float
+    #      Qt3DCore::QBoundingVolumePrivate::m_implicitRadius
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore22QBoundingVolumePrivate16m_implicitRadius',
+    )
+
+  @m_implicitPointsValid.GET
+  def _getM_implicitPointsValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DCore::QBoundingVolumePrivate::m_implicitPointsValid'.
+    """
+    #  reads the data member bool
+    #      Qt3DCore::QBoundingVolumePrivate::m_implicitPointsValid
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore22QBoundingVolumePrivate21m_implicitPointsVali'
+        'd',
+    )
+
+  @m_explicitPointsValid.GET
+  def _getM_explicitPointsValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DCore::QBoundingVolumePrivate::m_explicitPointsValid'.
+    """
+    #  reads the data member bool
+    #      Qt3DCore::QBoundingVolumePrivate::m_explicitPointsValid
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore22QBoundingVolumePrivate21m_explicitPointsVali'
+        'd',
+    )
+
+  @m_primaryProvider.GET
+  def _getM_primaryProvider(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DCore::QBoundingVolumePrivate::m_primaryProvider'.
+    """
+    #  reads the data member bool
+    #      Qt3DCore::QBoundingVolumePrivate::m_primaryProvider
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore22QBoundingVolumePrivate17m_primaryProvider',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_view.SET
+  def _setM_view(self, value: Qt3DCore.QGeometryView) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QGeometryView *
+    Qt3DCore::QBoundingVolumePrivate::m_view'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QGeometryView, NoneType)):
+      raise TypeException('m_view', value, Qt3DCore.QGeometryView, NoneType)
+    #  writes the data member QGeometryView *
+    #      Qt3DCore::QBoundingVolumePrivate::m_view
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QBoundingVolumePrivate6m_view',
+        self._addressOf(value),
+    )
+
+  @m_implicitMinPoint.SET
+  def _setM_implicitMinPoint(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DCore::QBoundingVolumePrivate::m_implicitMinPoint'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_implicitMinPoint', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DCore::QBoundingVolumePrivate::m_implicitMinPoint
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QBoundingVolumePrivate18m_implicitMinPoint',
+        self._valueOf(value),
+    )
+
+  @m_implicitMaxPoint.SET
+  def _setM_implicitMaxPoint(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DCore::QBoundingVolumePrivate::m_implicitMaxPoint'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_implicitMaxPoint', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DCore::QBoundingVolumePrivate::m_implicitMaxPoint
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QBoundingVolumePrivate18m_implicitMaxPoint',
+        self._valueOf(value),
+    )
+
+  @m_implicitCenter.SET
+  def _setM_implicitCenter(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DCore::QBoundingVolumePrivate::m_implicitCenter'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_implicitCenter', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DCore::QBoundingVolumePrivate::m_implicitCenter
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QBoundingVolumePrivate16m_implicitCenter',
+        self._valueOf(value),
+    )
+
+  @m_minPoint.SET
+  def _setM_minPoint(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DCore::QBoundingVolumePrivate::m_minPoint'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_minPoint', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DCore::QBoundingVolumePrivate::m_minPoint
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QBoundingVolumePrivate10m_minPoint',
+        self._valueOf(value),
+    )
+
+  @m_maxPoint.SET
+  def _setM_maxPoint(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DCore::QBoundingVolumePrivate::m_maxPoint'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_maxPoint', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DCore::QBoundingVolumePrivate::m_maxPoint
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QBoundingVolumePrivate10m_maxPoint',
+        self._valueOf(value),
+    )
+
+  @m_implicitRadius.SET
+  def _setM_implicitRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DCore::QBoundingVolumePrivate::m_implicitRadius'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_implicitRadius', value, int, float)
+    #  writes the data member float
+    #      Qt3DCore::QBoundingVolumePrivate::m_implicitRadius
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QBoundingVolumePrivate16m_implicitRadius',
+        value,
+    )
+
+  @m_implicitPointsValid.SET
+  def _setM_implicitPointsValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DCore::QBoundingVolumePrivate::m_implicitPointsValid'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_implicitPointsValid', value, bool)
+    #  writes the data member bool
+    #      Qt3DCore::QBoundingVolumePrivate::m_implicitPointsValid
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QBoundingVolumePrivate21m_implicitPointsVali'
+        'd',
+        value,
+    )
+
+  @m_explicitPointsValid.SET
+  def _setM_explicitPointsValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DCore::QBoundingVolumePrivate::m_explicitPointsValid'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_explicitPointsValid', value, bool)
+    #  writes the data member bool
+    #      Qt3DCore::QBoundingVolumePrivate::m_explicitPointsValid
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QBoundingVolumePrivate21m_explicitPointsVali'
+        'd',
+        value,
+    )
+
+  @m_primaryProvider.SET
+  def _setM_primaryProvider(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DCore::QBoundingVolumePrivate::m_primaryProvider'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_primaryProvider', value, bool)
+    #  writes the data member bool
+    #      Qt3DCore::QBoundingVolumePrivate::m_primaryProvider
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore22QBoundingVolumePrivate17m_primaryProvider',
+        value,
+    )
 
   @overload(QVector3D, QVector3D, QVector3D, float)
   def setImplicitBounds(

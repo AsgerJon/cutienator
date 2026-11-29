@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -33,7 +34,7 @@ class QOperatingSystemVersionUnexported(QOperatingSystemVersionBase):
   -----------
 
   No function of Qt's QOperatingSystemVersionUnexported yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,9 +107,48 @@ class QOperatingSystemVersionUnexported(QOperatingSystemVersionBase):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOperatingSystemVersionUnexported:
+    """
+    Gives a new QOperatingSystemVersionUnexported made by Qt's copy
+    constructor: a C++ QOperatingSystemVersionUnexported of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QOperatingSystemVersionUnexported(self)
+
+  def __deepcopy__(self, memo: dict) -> QOperatingSystemVersionUnexported:
+    """As '__copy__': C++ copies a QOperatingSystemVersionUnexported whole."""
+    return QOperatingSystemVersionUnexported(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QOperatingSystemVersionUnexported) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOperatingSystemVersionUnexported::QOperatingSystemVersionUnexported(
+    const QOperatingSystemVersionUnexported &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoperatingsystemversionunexported.html
+
+    Parameters
+    ----------
+
+    other : QOperatingSystemVersionUnexported
+      Passed on as a value: Qt reads the C++
+      QOperatingSystemVersionUnexported, which stays Python's own.
+    """
+    #  QOperatingSystemVersionUnexported::
+    #      QOperatingSystemVersionUnexported(const
+    #      QOperatingSystemVersionUnexported &other)
+    self._noteCreation(
+        QOperatingSystemVersionUnexported, lambda: Rituals.call(
+            'ritual_ZN33QOperatingSystemVersionUnexportedC1ERKS_',
+            self._valueOf(other),
+        ))
 
   @overload(QOperatingSystemVersionBase)
   def __init__(self, other: QOperatingSystemVersionBase) -> None:

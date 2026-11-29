@@ -5,6 +5,24 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN30QGeoCodingManagerEnginePrivateC1Ev": ["address"]
+    "ritual_ZN30QGeoCodingManagerEnginePrivateC1Ev": ["address"],
+    "ritual_get_30QGeoCodingManagerEnginePrivate11managerName": [
+      "text", "address"
+    ],
+    "ritual_set_30QGeoCodingManagerEnginePrivate11managerName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_30QGeoCodingManagerEnginePrivate6locale": [
+      "address", "address"
+    ],
+    "ritual_set_30QGeoCodingManagerEnginePrivate6locale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QGeoCodingManagerEnginePrivate14managerVersion": [
+      "int", "address"
+    ],
+    "ritual_set_30QGeoCodingManagerEnginePrivate14managerVersion": [
+      "nothing", "address", "int"
+    ]
   }
 }

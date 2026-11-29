@@ -16,10 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+from ..QtCore import Qt
 
 
 class QStyleOptionSlider(CuteMixin, metaclass=MetaCute):
@@ -35,7 +38,12 @@ class QStyleOptionSlider(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQC2::QStyleOptionSlider yet. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQC2::QStyleOptionSlider that Python can read are attributes, 14 in all:
+  'orientation', 'minimum', 'maximum', 'tickPosition', 'tickInterval',
+  'upsideDown', 'sliderPosition', 'sliderValue', 'singleStep', 'pageStep',
+  'notchTarget', 'dialWrapping', 'startAngle', 'endAngle'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,6 +130,25 @@ class QStyleOptionSlider(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QStyleOptionSlider, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  orientation = Field()
+  minimum = Field()
+  maximum = Field()
+  tickPosition = Field()
+  tickInterval = Field()
+  upsideDown = Field()
+  sliderPosition = Field()
+  sliderValue = Field()
+  singleStep = Field()
+  pageStep = Field()
+  notchTarget = Field()
+  dialWrapping = Field()
+  startAngle = Field()
+  endAngle = Field()
 
   #  Virtual Variables
 
@@ -129,9 +156,332 @@ class QStyleOptionSlider(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @orientation.GET
+  def _getOrientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QQC2::QStyleOptionSlider::orientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      QQC2::QStyleOptionSlider::orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_4QQC218QStyleOptionSlider11orientation',
+    ))
+
+  @minimum.GET
+  def _getMinimum(self) -> int:
+    """
+    Reads Qt's data member 'int QQC2::QStyleOptionSlider::minimum'.
+    """
+    #  reads the data member int QQC2::QStyleOptionSlider::minimum
+    return self.uglySide.call('ritual_get_4QQC218QStyleOptionSlider7minimum')
+
+  @maximum.GET
+  def _getMaximum(self) -> int:
+    """
+    Reads Qt's data member 'int QQC2::QStyleOptionSlider::maximum'.
+    """
+    #  reads the data member int QQC2::QStyleOptionSlider::maximum
+    return self.uglySide.call('ritual_get_4QQC218QStyleOptionSlider7maximum')
+
+  @tickPosition.GET
+  def _getTickPosition(self) -> TickPosition:
+    """
+    Reads Qt's data member 'QQC2::QStyleOptionSlider::TickPosition
+    QQC2::QStyleOptionSlider::tickPosition'.
+    """
+    #  reads the data member TickPosition
+    #      QQC2::QStyleOptionSlider::tickPosition
+    return QStyleOptionSlider.TickPosition(self.uglySide.call(
+        'ritual_get_4QQC218QStyleOptionSlider12tickPosition',
+    ))
+
+  @tickInterval.GET
+  def _getTickInterval(self) -> int:
+    """
+    Reads Qt's data member 'int QQC2::QStyleOptionSlider::tickInterval'.
+    """
+    #  reads the data member int QQC2::QStyleOptionSlider::tickInterval
+    return self.uglySide.call(
+        'ritual_get_4QQC218QStyleOptionSlider12tickInterval',
+    )
+
+  @upsideDown.GET
+  def _getUpsideDown(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQC2::QStyleOptionSlider::upsideDown'.
+    """
+    #  reads the data member bool QQC2::QStyleOptionSlider::upsideDown
+    return self.uglySide.call(
+        'ritual_get_4QQC218QStyleOptionSlider10upsideDown',
+    )
+
+  @sliderPosition.GET
+  def _getSliderPosition(self) -> int:
+    """
+    Reads Qt's data member 'int QQC2::QStyleOptionSlider::sliderPosition'.
+    """
+    #  reads the data member int QQC2::QStyleOptionSlider::sliderPosition
+    return self.uglySide.call(
+        'ritual_get_4QQC218QStyleOptionSlider14sliderPosition',
+    )
+
+  @sliderValue.GET
+  def _getSliderValue(self) -> int:
+    """
+    Reads Qt's data member 'int QQC2::QStyleOptionSlider::sliderValue'.
+    """
+    #  reads the data member int QQC2::QStyleOptionSlider::sliderValue
+    return self.uglySide.call(
+        'ritual_get_4QQC218QStyleOptionSlider11sliderValue',
+    )
+
+  @singleStep.GET
+  def _getSingleStep(self) -> int:
+    """
+    Reads Qt's data member 'int QQC2::QStyleOptionSlider::singleStep'.
+    """
+    #  reads the data member int QQC2::QStyleOptionSlider::singleStep
+    return self.uglySide.call(
+        'ritual_get_4QQC218QStyleOptionSlider10singleStep',
+    )
+
+  @pageStep.GET
+  def _getPageStep(self) -> int:
+    """
+    Reads Qt's data member 'int QQC2::QStyleOptionSlider::pageStep'.
+    """
+    #  reads the data member int QQC2::QStyleOptionSlider::pageStep
+    return self.uglySide.call(
+        'ritual_get_4QQC218QStyleOptionSlider8pageStep',
+    )
+
+  @notchTarget.GET
+  def _getNotchTarget(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQC2::QStyleOptionSlider::notchTarget'.
+    """
+    #  reads the data member qreal QQC2::QStyleOptionSlider::notchTarget
+    return self.uglySide.call(
+        'ritual_get_4QQC218QStyleOptionSlider11notchTarget',
+    )
+
+  @dialWrapping.GET
+  def _getDialWrapping(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQC2::QStyleOptionSlider::dialWrapping'.
+    """
+    #  reads the data member bool QQC2::QStyleOptionSlider::dialWrapping
+    return self.uglySide.call(
+        'ritual_get_4QQC218QStyleOptionSlider12dialWrapping',
+    )
+
+  @startAngle.GET
+  def _getStartAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQC2::QStyleOptionSlider::startAngle'.
+    """
+    #  reads the data member qreal QQC2::QStyleOptionSlider::startAngle
+    return self.uglySide.call(
+        'ritual_get_4QQC218QStyleOptionSlider10startAngle',
+    )
+
+  @endAngle.GET
+  def _getEndAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQC2::QStyleOptionSlider::endAngle'.
+    """
+    #  reads the data member qreal QQC2::QStyleOptionSlider::endAngle
+    return self.uglySide.call(
+        'ritual_get_4QQC218QStyleOptionSlider8endAngle',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @orientation.SET
+  def _setOrientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QQC2::QStyleOptionSlider::orientation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QQC2::QStyleOptionSlider::orientation
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionSlider11orientation', value.value,
+    )
+
+  @minimum.SET
+  def _setMinimum(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQC2::QStyleOptionSlider::minimum'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minimum', value, int)
+    #  writes the data member int QQC2::QStyleOptionSlider::minimum
+    self.uglySide.call('ritual_set_4QQC218QStyleOptionSlider7minimum', value)
+
+  @maximum.SET
+  def _setMaximum(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQC2::QStyleOptionSlider::maximum'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximum', value, int)
+    #  writes the data member int QQC2::QStyleOptionSlider::maximum
+    self.uglySide.call('ritual_set_4QQC218QStyleOptionSlider7maximum', value)
+
+  @tickPosition.SET
+  def _setTickPosition(self, value: TickPosition) -> None:
+    """
+    Writes Qt's data member 'QQC2::QStyleOptionSlider::TickPosition
+    QQC2::QStyleOptionSlider::tickPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionSlider.TickPosition):
+      raise TypeException(
+          'tickPosition', value, QStyleOptionSlider.TickPosition)
+    #  writes the data member TickPosition
+    #      QQC2::QStyleOptionSlider::tickPosition
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionSlider12tickPosition', value.value,
+    )
+
+  @tickInterval.SET
+  def _setTickInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQC2::QStyleOptionSlider::tickInterval'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tickInterval', value, int)
+    #  writes the data member int QQC2::QStyleOptionSlider::tickInterval
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionSlider12tickInterval', value,
+    )
+
+  @upsideDown.SET
+  def _setUpsideDown(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQC2::QStyleOptionSlider::upsideDown'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('upsideDown', value, bool)
+    #  writes the data member bool QQC2::QStyleOptionSlider::upsideDown
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionSlider10upsideDown', value,
+    )
+
+  @sliderPosition.SET
+  def _setSliderPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQC2::QStyleOptionSlider::sliderPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sliderPosition', value, int)
+    #  writes the data member int QQC2::QStyleOptionSlider::sliderPosition
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionSlider14sliderPosition', value,
+    )
+
+  @sliderValue.SET
+  def _setSliderValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQC2::QStyleOptionSlider::sliderValue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sliderValue', value, int)
+    #  writes the data member int QQC2::QStyleOptionSlider::sliderValue
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionSlider11sliderValue', value,
+    )
+
+  @singleStep.SET
+  def _setSingleStep(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQC2::QStyleOptionSlider::singleStep'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('singleStep', value, int)
+    #  writes the data member int QQC2::QStyleOptionSlider::singleStep
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionSlider10singleStep', value,
+    )
+
+  @pageStep.SET
+  def _setPageStep(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQC2::QStyleOptionSlider::pageStep'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pageStep', value, int)
+    #  writes the data member int QQC2::QStyleOptionSlider::pageStep
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionSlider8pageStep', value,
+    )
+
+  @notchTarget.SET
+  def _setNotchTarget(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQC2::QStyleOptionSlider::notchTarget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('notchTarget', value, int, float)
+    #  writes the data member qreal QQC2::QStyleOptionSlider::notchTarget
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionSlider11notchTarget', value,
+    )
+
+  @dialWrapping.SET
+  def _setDialWrapping(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQC2::QStyleOptionSlider::dialWrapping'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('dialWrapping', value, bool)
+    #  writes the data member bool QQC2::QStyleOptionSlider::dialWrapping
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionSlider12dialWrapping', value,
+    )
+
+  @startAngle.SET
+  def _setStartAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQC2::QStyleOptionSlider::startAngle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('startAngle', value, int, float)
+    #  writes the data member qreal QQC2::QStyleOptionSlider::startAngle
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionSlider10startAngle', value,
+    )
+
+  @endAngle.SET
+  def _setEndAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQC2::QStyleOptionSlider::endAngle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('endAngle', value, int, float)
+    #  writes the data member qreal QQC2::QStyleOptionSlider::endAngle
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionSlider8endAngle', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,6 +490,18 @@ class QStyleOptionSlider(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionSlider:
+    """
+    Gives a new QQC2::QStyleOptionSlider made by Qt's copy constructor: a C++
+    QQC2::QStyleOptionSlider of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QStyleOptionSlider(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionSlider:
+    """As '__copy__': C++ copies a QQC2::QStyleOptionSlider whole."""
+    return QStyleOptionSlider(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

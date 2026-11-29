@@ -11,6 +11,26 @@
     "ritual_ZN13Qt3DAnimation9Animation7Channel15setFromQChannelERKNS_8QChannelE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN13Qt3DAnimation9Animation7ChannelD1Ev": ["nothing", "address"]
+    "ritual_ZN13Qt3DAnimation9Animation7ChannelD1Ev": ["nothing", "address"],
+    "ritual_ZN13Qt3DAnimation9Animation7ChannelC1Ev": ["address"],
+    "ritual_ZN13Qt3DAnimation9Animation7ChannelC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation7Channel4name": ["text", "address"],
+    "ritual_set_13Qt3DAnimation9Animation7Channel4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation7Channel10jointIndex": [
+      "long long", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation7Channel10jointIndex": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation7Channel17channelComponents": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation7Channel17channelComponents": [
+      "nothing", "address", "address"
+    ]
   }
 }

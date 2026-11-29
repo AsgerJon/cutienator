@@ -63,3 +63,55 @@ QQuickShapePathPrivate *ritual_ZN22QQuickShapePathPrivate3getEP15QQuickShapePath
     QQuickShapePath *p) {
   return QQuickShapePathPrivate::get(p);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuickShapePathPrivate::dirty
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickShapePathPrivate5dirty(QQuickShapePathPrivate *self) {
+  return self->dirty;
+}
+
+//  writes the data member int QQuickShapePathPrivate::dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickShapePathPrivate5dirty(
+    QQuickShapePathPrivate *self,
+    int value) {
+  self->dirty = value;
+}
+
+//  reads the data member QQuickShapeStrokeFillParams
+//      QQuickShapePathPrivate::sfp
+extern "C" Q_DECL_EXPORT
+QQuickShapeStrokeFillParams *ritual_get_22QQuickShapePathPrivate3sfp(
+    QQuickShapePathPrivate *self) {
+  return &self->sfp;
+}
+
+//  writes the data member QQuickShapeStrokeFillParams
+//      QQuickShapePathPrivate::sfp
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickShapePathPrivate3sfp(
+    QQuickShapePathPrivate *self,
+    const QQuickShapeStrokeFillParams *value) {
+  self->sfp = *value;
+}
+
+//  reads the data member QQuickShapePath::PathHints
+//      QQuickShapePathPrivate::pathHints
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickShapePathPrivate9pathHints(
+    QQuickShapePathPrivate *self) {
+  return static_cast<int>(self->pathHints.toInt());
+}
+
+//  writes the data member QQuickShapePath::PathHints
+//      QQuickShapePathPrivate::pathHints
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickShapePathPrivate9pathHints(
+    QQuickShapePathPrivate *self,
+    int value) {
+  self->pathHints = QFlags<QQuickShapePath::PathHint>::fromInt(value);
+}

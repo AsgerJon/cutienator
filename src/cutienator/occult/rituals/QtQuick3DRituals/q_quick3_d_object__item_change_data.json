@@ -12,6 +12,33 @@
     ],
     "ritual_ZN14QQuick3DObject14ItemChangeDataC1Ed": ["address", "double"],
     "ritual_ZN14QQuick3DObject14ItemChangeDataC1Eb": ["address", "bool"],
-    "ritual_ZN14QQuick3DObject14ItemChangeDataD1Ev": ["nothing", "address"]
+    "ritual_ZN14QQuick3DObject14ItemChangeDataD1Ev": ["nothing", "address"],
+    "ritual_ZN14QQuick3DObject14ItemChangeDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_14QQuick3DObject14ItemChangeData4item": [
+      "address", "address"
+    ],
+    "ritual_set_14QQuick3DObject14ItemChangeData4item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DObject14ItemChangeData12sceneManager": [
+      "address", "address"
+    ],
+    "ritual_set_14QQuick3DObject14ItemChangeData12sceneManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DObject14ItemChangeData9realValue": [
+      "double", "address"
+    ],
+    "ritual_set_14QQuick3DObject14ItemChangeData9realValue": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QQuick3DObject14ItemChangeData9boolValue": [
+      "bool", "address"
+    ],
+    "ritual_set_14QQuick3DObject14ItemChangeData9boolValue": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -11,6 +11,33 @@
     ],
     "ritual_ZN24QSGMaterialShaderPrivate15ShaderStageDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN24QSGMaterialShaderPrivate15ShaderStageDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_24QSGMaterialShaderPrivate15ShaderStageData6shader": [
+      "address", "address"
+    ],
+    "ritual_set_24QSGMaterialShaderPrivate15ShaderStageData6shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSGMaterialShaderPrivate15ShaderStageData13shaderVariant": [
+      "int", "address"
+    ],
+    "ritual_set_24QSGMaterialShaderPrivate15ShaderStageData13shaderVariant": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSGMaterialShaderPrivate15ShaderStageData20vertexInputLocations": [
+      "address", "address"
+    ],
+    "ritual_set_24QSGMaterialShaderPrivate15ShaderStageData20vertexInputLocations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSGMaterialShaderPrivate15ShaderStageData24qt_order_attrib_location": [
+      "int", "address"
+    ],
+    "ritual_set_24QSGMaterialShaderPrivate15ShaderStageData24qt_order_attrib_location": [
+      "nothing", "address", "int"
     ]
   }
 }

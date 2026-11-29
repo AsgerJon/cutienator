@@ -40,6 +40,33 @@
     ],
     "ritual_own_ZN5QTest19QTouchEventSequence6commitEb": [
       "bool", "address", "bool"
+    ],
+    "ritual_ZN5QTest19QTouchEventSequenceC1ERKS0_": ["address", "address"],
+    "ritual_get_5QTest19QTouchEventSequence14previousPoints": [
+      "address", "address"
+    ],
+    "ritual_set_5QTest19QTouchEventSequence14previousPoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_5QTest19QTouchEventSequence6points": ["address", "address"],
+    "ritual_set_5QTest19QTouchEventSequence6points": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_5QTest19QTouchEventSequence12targetWindow": [
+      "address", "address"
+    ],
+    "ritual_set_5QTest19QTouchEventSequence12targetWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_5QTest19QTouchEventSequence6device": ["address", "address"],
+    "ritual_set_5QTest19QTouchEventSequence6device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_5QTest19QTouchEventSequence19commitWhenDestroyed": [
+      "bool", "address"
+    ],
+    "ritual_set_5QTest19QTouchEventSequence19commitWhenDestroyed": [
+      "nothing", "address", "bool"
     ]
   }
 }

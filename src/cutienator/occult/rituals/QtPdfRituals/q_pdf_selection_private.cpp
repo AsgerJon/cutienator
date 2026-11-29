@@ -40,3 +40,88 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QPdfSelectionPrivateD1Ev(QPdfSelectionPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPdfSelectionPrivate::QPdfSelectionPrivate(const QPdfSelectionPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QPdfSelectionPrivate *ritual_ZN20QPdfSelectionPrivateC1ERKS_(
+    const QPdfSelectionPrivate *other) {
+  return new QPdfSelectionPrivate(*other);
+}
+
+//  reads the data member QString QPdfSelectionPrivate::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QPdfSelectionPrivate4text(QPdfSelectionPrivate *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QPdfSelectionPrivate::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPdfSelectionPrivate4text(
+    QPdfSelectionPrivate *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QList<QPolygonF> QPdfSelectionPrivate::bounds
+extern "C" Q_DECL_EXPORT
+QList<QPolygonF> *ritual_get_20QPdfSelectionPrivate6bounds(
+    QPdfSelectionPrivate *self) {
+  return &self->bounds;
+}
+
+//  writes the data member QList<QPolygonF> QPdfSelectionPrivate::bounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPdfSelectionPrivate6bounds(
+    QPdfSelectionPrivate *self,
+    const QList<QPolygonF> *value) {
+  self->bounds = *value;
+}
+
+//  reads the data member QRectF QPdfSelectionPrivate::boundingRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_20QPdfSelectionPrivate12boundingRect(
+    QPdfSelectionPrivate *self) {
+  return &self->boundingRect;
+}
+
+//  writes the data member QRectF QPdfSelectionPrivate::boundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPdfSelectionPrivate12boundingRect(
+    QPdfSelectionPrivate *self,
+    const QRectF *value) {
+  self->boundingRect = *value;
+}
+
+//  reads the data member int QPdfSelectionPrivate::startIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QPdfSelectionPrivate10startIndex(
+    QPdfSelectionPrivate *self) {
+  return self->startIndex;
+}
+
+//  writes the data member int QPdfSelectionPrivate::startIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPdfSelectionPrivate10startIndex(
+    QPdfSelectionPrivate *self,
+    int value) {
+  self->startIndex = value;
+}
+
+//  reads the data member int QPdfSelectionPrivate::endIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QPdfSelectionPrivate8endIndex(QPdfSelectionPrivate *self) {
+  return self->endIndex;
+}
+
+//  writes the data member int QPdfSelectionPrivate::endIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPdfSelectionPrivate8endIndex(
+    QPdfSelectionPrivate *self,
+    int value) {
+  self->endIndex = value;
+}

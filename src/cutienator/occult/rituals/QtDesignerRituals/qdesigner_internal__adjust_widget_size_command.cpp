@@ -66,3 +66,26 @@ void ritual_own_ZN18qdesigner_internal23AdjustWidgetSizeCommand4undoEv(
     qdesigner_internal::AdjustWidgetSizeCommand *self) {
   self->qdesigner_internal::AdjustWidgetSizeCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+
+//  reads the data member QRect
+//      qdesigner_internal::AdjustWidgetSizeCommand::m_geometry
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18qdesigner_internal23AdjustWidgetSizeCommand10m_geometry(
+    qdesigner_internal::AdjustWidgetSizeCommand *self) {
+  return &self->m_geometry;
+}
+
+//  writes the data member QRect
+//      qdesigner_internal::AdjustWidgetSizeCommand::m_geometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal23AdjustWidgetSizeCommand10m_geometry(
+    qdesigner_internal::AdjustWidgetSizeCommand *self,
+    const QRect *value) {
+  self->m_geometry = *value;
+}

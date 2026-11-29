@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -50,7 +51,7 @@ class QQuickGridLayoutEngine(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickGridLayoutEngine that has a ritual and that
   Python can call so far, 4 names in all: 'indexOf', 'findLayoutItem',
-  'setAlignment', 'setStretchFactor'. It can be made from Python, in 1 way;
+  'setAlignment', 'setStretchFactor'. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -242,6 +243,18 @@ class QQuickGridLayoutEngine(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickGridLayoutEngine:
+    """
+    Gives a new QQuickGridLayoutEngine made by Qt's copy constructor: a C++
+    QQuickGridLayoutEngine of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickGridLayoutEngine(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickGridLayoutEngine:
+    """As '__copy__': C++ copies a QQuickGridLayoutEngine whole."""
+    return QQuickGridLayoutEngine(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,6 +272,29 @@ class QQuickGridLayoutEngine(CuteMixin, metaclass=MetaCute):
     #  QQuickGridLayoutEngine::QQuickGridLayoutEngine()
     self._noteCreation(QQuickGridLayoutEngine, lambda: Rituals.call(
         'ritual_ZN22QQuickGridLayoutEngineC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickGridLayoutEngine) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickGridLayoutEngine::QQuickGridLayoutEngine(const
+    QQuickGridLayoutEngine &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgridlayoutengine.html#QQuickGridLayoutEngine
+
+    Parameters
+    ----------
+
+    other : QQuickGridLayoutEngine
+      Passed on as a value: Qt reads the C++ QQuickGridLayoutEngine, which
+      stays Python's own.
+    """
+    #  QQuickGridLayoutEngine::QQuickGridLayoutEngine(const
+    #      QQuickGridLayoutEngine &other)
+    self._noteCreation(QQuickGridLayoutEngine, lambda: Rituals.call(
+        'ritual_ZN22QQuickGridLayoutEngineC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

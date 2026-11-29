@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..QtCore import QObject
 from ..QtQml import QAbstractAnimationJob, QAnimationJobChangeListener
@@ -49,7 +51,9 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
   'beforeNodeSync', 'afterNodeSync', 'animationFinished',
   'animationStateChanged', 'requestSync', 'lock', 'unlock', 'window',
   'start_helper'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QQuickAnimatorController that Python can read are attributes, 1 in all:
+  'm_window'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -131,12 +135,32 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickAnimatorController, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_window = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QQuickWindow *
+    QQuickAnimatorController::m_window'.
+    """
+    #  reads the data member QQuickWindow *
+    #      QQuickAnimatorController::m_window
+    address = self.uglySide.call(
+        'ritual_get_24QQuickAnimatorController8m_window',
+    )
+    from . import QQuickWindow
+    return QQuickWindow._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -184,6 +208,23 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_window.SET
+  def _setM_window(self, value: QQuickWindow) -> None:
+    """
+    Writes Qt's data member 'QQuickWindow *
+    QQuickAnimatorController::m_window'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickWindow
+    if not isinstance(value, (QQuickWindow, NoneType)):
+      raise TypeException('m_window', value, QQuickWindow, NoneType)
+    #  writes the data member QQuickWindow *
+    #      QQuickAnimatorController::m_window
+    self.uglySide.call(
+        'ritual_set_24QQuickAnimatorController8m_window',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

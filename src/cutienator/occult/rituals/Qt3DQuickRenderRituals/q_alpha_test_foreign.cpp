@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QAlphaTestForeignD1Ev(QAlphaTestForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAlphaTestForeign::QAlphaTestForeign()
+extern "C" Q_DECL_EXPORT
+QAlphaTestForeign *ritual_ZN17QAlphaTestForeignC1Ev() {
+  return new QAlphaTestForeign();
+}
+
+//  QAlphaTestForeign::QAlphaTestForeign(const QAlphaTestForeign &other)
+extern "C" Q_DECL_EXPORT
+QAlphaTestForeign *ritual_ZN17QAlphaTestForeignC1ERKS_(
+    const QAlphaTestForeign *other) {
+  return new QAlphaTestForeign(*other);
+}

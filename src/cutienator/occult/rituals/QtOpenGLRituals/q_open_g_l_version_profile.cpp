@@ -121,3 +121,24 @@ void ritual_drop_QOpenGLVersionProfile__std_pair_int_int(
     std::pair<int, int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QOpenGLVersionProfilePrivate *
+//      QOpenGLVersionProfile::d
+extern "C" Q_DECL_EXPORT
+QOpenGLVersionProfilePrivate *ritual_get_21QOpenGLVersionProfile1d(
+    QOpenGLVersionProfile *self) {
+  return self->d;
+}
+
+//  writes the data member QOpenGLVersionProfilePrivate *
+//      QOpenGLVersionProfile::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLVersionProfile1d(
+    QOpenGLVersionProfile *self,
+    QOpenGLVersionProfilePrivate *value) {
+  self->d = value;
+}

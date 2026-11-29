@@ -8,6 +8,10 @@
     "ritual_ZN24QHttpServerRouterPrivateC1EP19QAbstractHttpServer": [
       "address", "address"
     ],
-    "ritual_ZN24QHttpServerRouterPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN24QHttpServerRouterPrivateD1Ev": ["nothing", "address"],
+    "ritual_get_24QHttpServerRouterPrivate6server": ["address", "address"],
+    "ritual_set_24QHttpServerRouterPrivate6server": [
+      "nothing", "address", "address"
+    ]
   }
 }

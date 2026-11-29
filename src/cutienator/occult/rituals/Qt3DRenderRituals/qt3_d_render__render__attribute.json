@@ -48,6 +48,68 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render9Attribute16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render9Attribute10m_bufferId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Attribute10m_bufferId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9Attribute6m_name": ["text", "address"],
+    "ritual_set_10Qt3DRender6Render9Attribute6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DRender6Render9Attribute8m_nameId": ["int", "address"],
+    "ritual_set_10Qt3DRender6Render9Attribute8m_nameId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render9Attribute16m_vertexBaseType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Attribute16m_vertexBaseType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render9Attribute12m_vertexSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Attribute12m_vertexSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender6Render9Attribute7m_count": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Attribute7m_count": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender6Render9Attribute12m_byteStride": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Attribute12m_byteStride": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender6Render9Attribute12m_byteOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Attribute12m_byteOffset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender6Render9Attribute9m_divisor": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Attribute9m_divisor": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender6Render9Attribute15m_attributeType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Attribute15m_attributeType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render9Attribute16m_attributeDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Attribute16m_attributeDirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

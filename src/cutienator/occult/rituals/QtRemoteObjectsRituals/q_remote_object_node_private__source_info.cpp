@@ -13,3 +13,75 @@ void ritual_ZN24QRemoteObjectNodePrivate10SourceInfoD1Ev(
     QRemoteObjectNodePrivate::SourceInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qbytearray.h>
+
+//  QRemoteObjectNodePrivate::SourceInfo::SourceInfo()
+extern "C" Q_DECL_EXPORT
+QRemoteObjectNodePrivate::SourceInfo *ritual_ZN24QRemoteObjectNodePrivate10SourceInfoC1Ev() {
+  return new QRemoteObjectNodePrivate::SourceInfo();
+}
+
+//  QRemoteObjectNodePrivate::SourceInfo::SourceInfo(const
+//      QRemoteObjectNodePrivate::SourceInfo &other)
+extern "C" Q_DECL_EXPORT
+QRemoteObjectNodePrivate::SourceInfo *ritual_ZN24QRemoteObjectNodePrivate10SourceInfoC1ERKS0_(
+    const QRemoteObjectNodePrivate::SourceInfo *other) {
+  return new QRemoteObjectNodePrivate::SourceInfo(*other);
+}
+
+//  reads the data member QtROIoDeviceBase *
+//      QRemoteObjectNodePrivate::SourceInfo::device
+extern "C" Q_DECL_EXPORT
+QtROIoDeviceBase *ritual_get_24QRemoteObjectNodePrivate10SourceInfo6device(
+    QRemoteObjectNodePrivate::SourceInfo *self) {
+  return self->device;
+}
+
+//  writes the data member QtROIoDeviceBase *
+//      QRemoteObjectNodePrivate::SourceInfo::device
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate10SourceInfo6device(
+    QRemoteObjectNodePrivate::SourceInfo *self,
+    QtROIoDeviceBase *value) {
+  self->device = value;
+}
+
+//  reads the data member QString
+//      QRemoteObjectNodePrivate::SourceInfo::typeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QRemoteObjectNodePrivate10SourceInfo8typeName(
+    QRemoteObjectNodePrivate::SourceInfo *self) {
+  return new QString(self->typeName);
+}
+
+//  writes the data member QString
+//      QRemoteObjectNodePrivate::SourceInfo::typeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate10SourceInfo8typeName(
+    QRemoteObjectNodePrivate::SourceInfo *self,
+    const QString *value) {
+  self->typeName = *value;
+}
+
+//  reads the data member QByteArray
+//      QRemoteObjectNodePrivate::SourceInfo::objectSignature
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_24QRemoteObjectNodePrivate10SourceInfo15objectSignature(
+    QRemoteObjectNodePrivate::SourceInfo *self) {
+  return &self->objectSignature;
+}
+
+//  writes the data member QByteArray
+//      QRemoteObjectNodePrivate::SourceInfo::objectSignature
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate10SourceInfo15objectSignature(
+    QRemoteObjectNodePrivate::SourceInfo *self,
+    const QByteArray *value) {
+  self->objectSignature = *value;
+}

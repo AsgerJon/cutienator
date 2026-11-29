@@ -153,3 +153,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QQuickItemsModuleD1Ev(QQuickItemsModule *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickItemsModule::QQuickItemsModule()
+extern "C" Q_DECL_EXPORT
+QQuickItemsModule *ritual_ZN17QQuickItemsModuleC1Ev() {
+  return new QQuickItemsModule();
+}
+
+//  QQuickItemsModule::QQuickItemsModule(const QQuickItemsModule &other)
+extern "C" Q_DECL_EXPORT
+QQuickItemsModule *ritual_ZN17QQuickItemsModuleC1ERKS_(
+    const QQuickItemsModule *other) {
+  return new QQuickItemsModule(*other);
+}

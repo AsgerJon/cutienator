@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class DomCustomWidgets(CuteMixin, metaclass=MetaCute):
   Every function of Qt's DomCustomWidgets that has a ritual and that Python
   can call so far, 4 names in all: 'read', 'write', 'elementCustomWidget',
   'setElementCustomWidget'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's DomCustomWidgets that Python can read
+  are attributes, 2 in all: 'm_children', 'm_customWidget'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +90,43 @@ class DomCustomWidgets(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomCustomWidgets, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_children = Field()
+  m_customWidget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomCustomWidgets::m_children'.
+    """
+    #  reads the data member uint DomCustomWidgets::m_children
+    return self.uglySide.call('ritual_get_16DomCustomWidgets10m_children')
+
+  @m_customWidget.GET
+  def _getM_customWidget(self) -> QList[DomCustomWidget]:
+    """
+    Reads Qt's data member 'QList<DomCustomWidget *>
+    DomCustomWidgets::m_customWidget' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    DomCustomWidgets. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DomCustomWidget *>
+    #      DomCustomWidgets::m_customWidget
+    address = self.uglySide.call(
+        'ritual_get_16DomCustomWidgets14m_customWidget',
+    )
+    from . import DomCustomWidget
+    return QList[DomCustomWidget]._cuteInside(address, self)
 
   def elementCustomWidget(self) -> QList[DomCustomWidget]:
     """
@@ -117,6 +152,36 @@ class DomCustomWidgets(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomCustomWidgets::m_children'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomCustomWidgets::m_children
+    self.uglySide.call('ritual_set_16DomCustomWidgets10m_children', value)
+
+  @m_customWidget.SET
+  def _setM_customWidget(self, value: QList[DomCustomWidget]) -> None:
+    """
+    Writes Qt's data member 'QList<DomCustomWidget *>
+    DomCustomWidgets::m_customWidget'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomCustomWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[DomCustomWidget](value)
+    if not isinstance(value, QList[DomCustomWidget]):
+      raise TypeException('m_customWidget', value, QList[DomCustomWidget])
+    #  writes the data member QList<DomCustomWidget *>
+    #      DomCustomWidgets::m_customWidget
+    self.uglySide.call(
+        'ritual_set_16DomCustomWidgets14m_customWidget',
+        self._valueOf(value),
+    )
 
   @overload(QList[DomCustomWidget])
   def setElementCustomWidget(self, a: QList[DomCustomWidget]) -> None:

@@ -10,11 +10,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QEvent, QEventLoop
+from ..QtCore import Qt, QEvent, QEventLoop, QList
+from . import QEventPoint
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -69,9 +73,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
   'handlePlatformPanelEvent', 'handleEnterWhatsThisEvent',
   'sendWindowSystemEvents', 'setSynchronousWindowSystemEvents',
   'flushWindowSystemEvents', 'deferredFlushWindowSystemEvents',
-  'windowSystemEventsQueued', 'nonUserInputEventsQueued'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'windowSystemEventsQueued', 'nonUserInputEventsQueued'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,7 +89,7 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  25 of the 68 functions Qt declares: 25 a template.
+  25 of the 70 functions Qt declares: 25 a template.
 
   What to expect
   --------------
@@ -129,9 +132,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QWindowSystemInterface::AsynchronousDelivery yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    No function of Qt's QWindowSystemInterface::AsynchronousDelivery yet. It
+    can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -200,9 +202,69 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> AsynchronousDelivery:
+      """
+      Gives a new QWindowSystemInterface::AsynchronousDelivery made by Qt's
+      copy constructor: a C++ QWindowSystemInterface::AsynchronousDelivery of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterface.AsynchronousDelivery(self)
+
+    def __deepcopy__(self, memo: dict) -> AsynchronousDelivery:
+      """As '__copy__': C++ copies a QWindowSystemInterface::AsynchronousDelivery whole."""
+      return QWindowSystemInterface.AsynchronousDelivery(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterface::AsynchronousDelivery::AsynchronousDelivery()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterface-asynchronousdelivery.html
+      """
+      #  QWindowSystemInterface::AsynchronousDelivery::AsynchronousDelivery()
+      self._noteCreation(
+          QWindowSystemInterface.AsynchronousDelivery, lambda: Rituals.call(
+              'ritual_ZN22QWindowSystemInterface20AsynchronousDeliveryC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterface.AsynchronousDelivery,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterface::AsynchronousDelivery::AsynchronousDelivery(
+      const QWindowSystemInterface::AsynchronousDelivery &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterface-asynchronousdelivery.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterface.AsynchronousDelivery
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterface::AsynchronousDelivery, which stays Python's
+        own.
+      """
+      #  QWindowSystemInterface::AsynchronousDelivery::
+      #      AsynchronousDelivery(const
+      #      QWindowSystemInterface::AsynchronousDelivery &other)
+      self._noteCreation(
+          QWindowSystemInterface.AsynchronousDelivery, lambda: Rituals.call(
+              'ritual_ZN22QWindowSystemInterface20AsynchronousDeliveryC1ERK'
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,9 +300,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QWindowSystemInterface::DefaultDelivery yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QWindowSystemInterface::DefaultDelivery yet. It can
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -308,9 +369,66 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> DefaultDelivery:
+      """
+      Gives a new QWindowSystemInterface::DefaultDelivery made by Qt's copy
+      constructor: a C++ QWindowSystemInterface::DefaultDelivery of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterface.DefaultDelivery(self)
+
+    def __deepcopy__(self, memo: dict) -> DefaultDelivery:
+      """As '__copy__': C++ copies a QWindowSystemInterface::DefaultDelivery whole."""
+      return QWindowSystemInterface.DefaultDelivery(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterface::DefaultDelivery::DefaultDelivery()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterface-defaultdelivery.html
+      """
+      #  QWindowSystemInterface::DefaultDelivery::DefaultDelivery()
+      self._noteCreation(
+          QWindowSystemInterface.DefaultDelivery, lambda: Rituals.call(
+              'ritual_ZN22QWindowSystemInterface15DefaultDeliveryC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterface.DefaultDelivery,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterface::DefaultDelivery::DefaultDelivery(const
+      QWindowSystemInterface::DefaultDelivery &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterface-defaultdelivery.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterface.DefaultDelivery
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterface::DefaultDelivery, which stays Python's own.
+      """
+      #  QWindowSystemInterface::DefaultDelivery::DefaultDelivery(const
+      #      QWindowSystemInterface::DefaultDelivery &other)
+      self._noteCreation(
+          QWindowSystemInterface.DefaultDelivery, lambda: Rituals.call(
+              'ritual_ZN22QWindowSystemInterface15DefaultDeliveryC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,9 +464,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QWindowSystemInterface::SynchronousDelivery yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QWindowSystemInterface::SynchronousDelivery yet. It
+    can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -417,9 +534,69 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SynchronousDelivery:
+      """
+      Gives a new QWindowSystemInterface::SynchronousDelivery made by Qt's
+      copy constructor: a C++ QWindowSystemInterface::SynchronousDelivery of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterface.SynchronousDelivery(self)
+
+    def __deepcopy__(self, memo: dict) -> SynchronousDelivery:
+      """As '__copy__': C++ copies a QWindowSystemInterface::SynchronousDelivery whole."""
+      return QWindowSystemInterface.SynchronousDelivery(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterface::SynchronousDelivery::SynchronousDelivery()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterface-synchronousdelivery.html
+      """
+      #  QWindowSystemInterface::SynchronousDelivery::SynchronousDelivery()
+      self._noteCreation(
+          QWindowSystemInterface.SynchronousDelivery, lambda: Rituals.call(
+              'ritual_ZN22QWindowSystemInterface19SynchronousDeliveryC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowSystemInterface.SynchronousDelivery,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterface::SynchronousDelivery::SynchronousDelivery(const
+      QWindowSystemInterface::SynchronousDelivery &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterface-synchronousdelivery.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterface.SynchronousDelivery
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterface::SynchronousDelivery, which stays Python's
+        own.
+      """
+      #  QWindowSystemInterface::SynchronousDelivery::
+      #      SynchronousDelivery(const
+      #      QWindowSystemInterface::SynchronousDelivery &other)
+      self._noteCreation(
+          QWindowSystemInterface.SynchronousDelivery, lambda: Rituals.call(
+              'ritual_ZN22QWindowSystemInterface19SynchronousDeliveryC1ERKS'
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,7 +632,11 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QWindowSystemInterface::TouchPoint yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowSystemInterface::TouchPoint that Python can read are attributes, 9
+    in all: 'id', 'uniqueId', 'normalPosition', 'area', 'pressure',
+    'rotation', 'state', 'velocity', 'rawPositions'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -501,6 +682,21 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowSystemInterface::TouchPoint, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    id = Field()
+    uniqueId = Field()
+    normalPosition = Field()
+    area = Field()
+    pressure = Field()
+    rotation = Field()
+    state = Field()
+    velocity = Field()
+    rawPositions = Field()
 
     #  Virtual Variables
 
@@ -508,9 +704,279 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @id.GET
+    def _getId(self) -> int:
+      """
+      Reads Qt's data member 'int QWindowSystemInterface::TouchPoint::id'.
+      """
+      #  reads the data member int QWindowSystemInterface::TouchPoint::id
+      return self.uglySide.call(
+          'ritual_get_22QWindowSystemInterface10TouchPoint2id',
+      )
+
+    @uniqueId.GET
+    def _getUniqueId(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QWindowSystemInterface::TouchPoint::uniqueId'.
+      """
+      #  reads the data member qint64
+      #      QWindowSystemInterface::TouchPoint::uniqueId
+      return self.uglySide.call(
+          'ritual_get_22QWindowSystemInterface10TouchPoint8uniqueId',
+      )
+
+    @normalPosition.GET
+    def _getNormalPosition(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QWindowSystemInterface::TouchPoint::normalPosition' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterface::TouchPoint. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QWindowSystemInterface::TouchPoint::normalPosition
+      address = self.uglySide.call(
+          'ritual_get_22QWindowSystemInterface10TouchPoint14normalPosition',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @area.GET
+    def _getArea(self) -> QRectF:
+      """
+      Reads Qt's data member 'QRectF
+      QWindowSystemInterface::TouchPoint::area' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QWindowSystemInterface::TouchPoint. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QRectF
+      #      QWindowSystemInterface::TouchPoint::area
+      address = self.uglySide.call(
+          'ritual_get_22QWindowSystemInterface10TouchPoint4area',
+      )
+      from ..QtCore import QRectF
+      return QRectF._cuteInside(address, self)
+
+    @pressure.GET
+    def _getPressure(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QWindowSystemInterface::TouchPoint::pressure'.
+      """
+      #  reads the data member qreal
+      #      QWindowSystemInterface::TouchPoint::pressure
+      return self.uglySide.call(
+          'ritual_get_22QWindowSystemInterface10TouchPoint8pressure',
+      )
+
+    @rotation.GET
+    def _getRotation(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QWindowSystemInterface::TouchPoint::rotation'.
+      """
+      #  reads the data member qreal
+      #      QWindowSystemInterface::TouchPoint::rotation
+      return self.uglySide.call(
+          'ritual_get_22QWindowSystemInterface10TouchPoint8rotation',
+      )
+
+    @state.GET
+    def _getState(self) -> QEventPoint.State:
+      """
+      Reads Qt's data member 'QEventPoint::State
+      QWindowSystemInterface::TouchPoint::state'.
+      """
+      #  reads the data member QEventPoint::State
+      #      QWindowSystemInterface::TouchPoint::state
+      return QEventPoint.State(self.uglySide.call(
+          'ritual_get_22QWindowSystemInterface10TouchPoint5state',
+      ))
+
+    @velocity.GET
+    def _getVelocity(self) -> QVector2D:
+      """
+      Reads Qt's data member 'QVector2D
+      QWindowSystemInterface::TouchPoint::velocity' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QWindowSystemInterface::TouchPoint. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QVector2D
+      #      QWindowSystemInterface::TouchPoint::velocity
+      address = self.uglySide.call(
+          'ritual_get_22QWindowSystemInterface10TouchPoint8velocity',
+      )
+      from . import QVector2D
+      return QVector2D._cuteInside(address, self)
+
+    @rawPositions.GET
+    def _getRawPositions(self) -> QList[QPointF]:
+      """
+      Reads Qt's data member 'QList<QPointF>
+      QWindowSystemInterface::TouchPoint::rawPositions' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWindowSystemInterface::TouchPoint. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QList<QPointF>
+      #      QWindowSystemInterface::TouchPoint::rawPositions
+      address = self.uglySide.call(
+          'ritual_get_22QWindowSystemInterface10TouchPoint12rawPositions',
+      )
+      from ..QtCore import QPointF
+      return QList[QPointF]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @id.SET
+    def _setId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QWindowSystemInterface::TouchPoint::id'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('id', value, int)
+      #  writes the data member int QWindowSystemInterface::TouchPoint::id
+      self.uglySide.call(
+          'ritual_set_22QWindowSystemInterface10TouchPoint2id', value,
+      )
+
+    @uniqueId.SET
+    def _setUniqueId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QWindowSystemInterface::TouchPoint::uniqueId'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('uniqueId', value, int)
+      #  writes the data member qint64
+      #      QWindowSystemInterface::TouchPoint::uniqueId
+      self.uglySide.call(
+          'ritual_set_22QWindowSystemInterface10TouchPoint8uniqueId', value,
+      )
+
+    @normalPosition.SET
+    def _setNormalPosition(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QWindowSystemInterface::TouchPoint::normalPosition'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('normalPosition', value, QPointF)
+      #  writes the data member QPointF
+      #      QWindowSystemInterface::TouchPoint::normalPosition
+      self.uglySide.call(
+          'ritual_set_22QWindowSystemInterface10TouchPoint14normalPosition',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @area.SET
+    def _setArea(self, value: QRectF) -> None:
+      """
+      Writes Qt's data member 'QRectF
+      QWindowSystemInterface::TouchPoint::area'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRectF
+      if not isinstance(value, QRectF):
+        raise TypeException('area', value, QRectF)
+      #  writes the data member QRectF
+      #      QWindowSystemInterface::TouchPoint::area
+      self.uglySide.call(
+          'ritual_set_22QWindowSystemInterface10TouchPoint4area',
+          self._valueOf(value),
+      )
+
+    @pressure.SET
+    def _setPressure(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QWindowSystemInterface::TouchPoint::pressure'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('pressure', value, int, float)
+      #  writes the data member qreal
+      #      QWindowSystemInterface::TouchPoint::pressure
+      self.uglySide.call(
+          'ritual_set_22QWindowSystemInterface10TouchPoint8pressure', value,
+      )
+
+    @rotation.SET
+    def _setRotation(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QWindowSystemInterface::TouchPoint::rotation'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('rotation', value, int, float)
+      #  writes the data member qreal
+      #      QWindowSystemInterface::TouchPoint::rotation
+      self.uglySide.call(
+          'ritual_set_22QWindowSystemInterface10TouchPoint8rotation', value,
+      )
+
+    @state.SET
+    def _setState(self, value: QEventPoint.State) -> None:
+      """
+      Writes Qt's data member 'QEventPoint::State
+      QWindowSystemInterface::TouchPoint::state'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QEventPoint.State):
+        raise TypeException('state', value, QEventPoint.State)
+      #  writes the data member QEventPoint::State
+      #      QWindowSystemInterface::TouchPoint::state
+      self.uglySide.call(
+          'ritual_set_22QWindowSystemInterface10TouchPoint5state',
+          value.value,
+      )
+
+    @velocity.SET
+    def _setVelocity(self, value: QVector2D) -> None:
+      """
+      Writes Qt's data member 'QVector2D
+      QWindowSystemInterface::TouchPoint::velocity'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QVector2D
+      if not isinstance(value, QVector2D):
+        raise TypeException('velocity', value, QVector2D)
+      #  writes the data member QVector2D
+      #      QWindowSystemInterface::TouchPoint::velocity
+      self.uglySide.call(
+          'ritual_set_22QWindowSystemInterface10TouchPoint8velocity',
+          self._valueOf(value),
+      )
+
+    @rawPositions.SET
+    def _setRawPositions(self, value: QList[QPointF]) -> None:
+      """
+      Writes Qt's data member 'QList<QPointF>
+      QWindowSystemInterface::TouchPoint::rawPositions'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if isinstance(value, (list, tuple)):
+        value = QList[QPointF](value)
+      if not isinstance(value, QList[QPointF]):
+        raise TypeException('rawPositions', value, QList[QPointF])
+      #  writes the data member QList<QPointF>
+      #      QWindowSystemInterface::TouchPoint::rawPositions
+      self.uglySide.call(
+          'ritual_set_22QWindowSystemInterface10TouchPoint12rawPositions',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -519,6 +985,18 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TouchPoint:
+      """
+      Gives a new QWindowSystemInterface::TouchPoint made by Qt's copy
+      constructor: a C++ QWindowSystemInterface::TouchPoint of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QWindowSystemInterface.TouchPoint(self)
+
+    def __deepcopy__(self, memo: dict) -> TouchPoint:
+      """As '__copy__': C++ copies a QWindowSystemInterface::TouchPoint whole."""
+      return QWindowSystemInterface.TouchPoint(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,6 +1018,32 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
               'ritual_ZN22QWindowSystemInterface10TouchPointC1Ev',
           ))
 
+    @overload(THIS)
+    def __init__(self, other: QWindowSystemInterface.TouchPoint) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowSystemInterface::TouchPoint::TouchPoint(const
+      QWindowSystemInterface::TouchPoint &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsysteminterface-touchpoint.html
+
+      Parameters
+      ----------
+
+      other : QWindowSystemInterface.TouchPoint
+        Passed on as a value: Qt reads the C++
+        QWindowSystemInterface::TouchPoint, which stays Python's own.
+      """
+      #  QWindowSystemInterface::TouchPoint::TouchPoint(const
+      #      QWindowSystemInterface::TouchPoint &other)
+      self._noteCreation(
+          QWindowSystemInterface.TouchPoint, lambda: Rituals.call(
+              'ritual_ZN22QWindowSystemInterface10TouchPointC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -559,6 +1063,19 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QWindowSystemInterface::TouchPoint>': the list of
+  #  QWindowSystemInterface::TouchPoint, which 'QList[TouchPoint]' gives. It
+  #  is made here, so that there is one as soon as there can be a
+  #  QWindowSystemInterface::TouchPoint.
+  QList.createKind(
+      TouchPoint, 'value',
+      make='ritual_list_make_QWindowSystemInterface__TouchPoint',
+      add='ritual_list_add_QWindowSystemInterface__TouchPoint',
+      size='ritual_list_size_QWindowSystemInterface__TouchPoint',
+      at='ritual_list_at_QWindowSystemInterface__TouchPoint',
+      drop='ritual_list_drop_QWindowSystemInterface__TouchPoint',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3383,9 +3900,59 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWindowSystemInterface:
+    """
+    Gives a new QWindowSystemInterface made by Qt's copy constructor: a C++
+    QWindowSystemInterface of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QWindowSystemInterface(self)
+
+  def __deepcopy__(self, memo: dict) -> QWindowSystemInterface:
+    """As '__copy__': C++ copies a QWindowSystemInterface whole."""
+    return QWindowSystemInterface(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWindowSystemInterface::QWindowSystemInterface()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#QWindowSystemInterface
+    """
+    #  QWindowSystemInterface::QWindowSystemInterface()
+    self._noteCreation(QWindowSystemInterface, lambda: Rituals.call(
+        'ritual_ZN22QWindowSystemInterfaceC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWindowSystemInterface) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWindowSystemInterface::QWindowSystemInterface(const
+    QWindowSystemInterface &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsysteminterface.html#QWindowSystemInterface
+
+    Parameters
+    ----------
+
+    other : QWindowSystemInterface
+      Passed on as a value: Qt reads the C++ QWindowSystemInterface, which
+      stays Python's own.
+    """
+    #  QWindowSystemInterface::QWindowSystemInterface(const
+    #      QWindowSystemInterface &other)
+    self._noteCreation(QWindowSystemInterface, lambda: Rituals.call(
+        'ritual_ZN22QWindowSystemInterfaceC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

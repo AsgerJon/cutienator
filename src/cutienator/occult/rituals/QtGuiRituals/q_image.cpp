@@ -1380,3 +1380,19 @@ uchar *ritual_ZN6QImage8scanLineEi(
     int a0) {
   return self->scanLine(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QImageData * QImage::d
+extern "C" Q_DECL_EXPORT
+QImageData *ritual_get_6QImage1d(QImage *self) {
+  return self->d;
+}
+
+//  writes the data member QImageData * QImage::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QImage1d(QImage *self, QImageData *value) {
+  self->d = value;
+}

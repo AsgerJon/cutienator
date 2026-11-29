@@ -13,6 +13,52 @@
     ],
     "ritual_ZN31QWindowsFileSystemWatcherEngine8PathInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN31QWindowsFileSystemWatcherEngine8PathInfoC1Ev": ["address"],
+    "ritual_ZN31QWindowsFileSystemWatcherEngine8PathInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_31QWindowsFileSystemWatcherEngine8PathInfo12absolutePath": [
+      "text", "address"
+    ],
+    "ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo12absolutePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_31QWindowsFileSystemWatcherEngine8PathInfo4path": [
+      "text", "address"
+    ],
+    "ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo4path": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_31QWindowsFileSystemWatcherEngine8PathInfo5isDir": [
+      "bool", "address"
+    ],
+    "ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo5isDir": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QWindowsFileSystemWatcherEngine8PathInfo7ownerId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo7ownerId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_31QWindowsFileSystemWatcherEngine8PathInfo7groupId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo7groupId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_31QWindowsFileSystemWatcherEngine8PathInfo11permissions": [
+      "int", "address"
+    ],
+    "ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo11permissions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QWindowsFileSystemWatcherEngine8PathInfo12lastModified": [
+      "address", "address"
+    ],
+    "ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo12lastModified": [
+      "nothing", "address", "address"
     ]
   }
 }

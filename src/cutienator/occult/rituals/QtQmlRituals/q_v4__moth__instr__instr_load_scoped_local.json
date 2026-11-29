@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN3QV44Moth5Instr21instr_LoadScopedLocalD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Moth5Instr21instr_LoadScopedLocalC1Ev": ["address"],
+    "ritual_ZN3QV44Moth5Instr21instr_LoadScopedLocalC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr21instr_LoadScopedLocal5scope": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr21instr_LoadScopedLocal5scope": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Moth5Instr21instr_LoadScopedLocal5index": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr21instr_LoadScopedLocal5index": [
+      "nothing", "address", "int"
     ]
   }
 }

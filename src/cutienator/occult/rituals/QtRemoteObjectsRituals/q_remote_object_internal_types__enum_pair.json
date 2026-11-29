@@ -7,6 +7,35 @@
   "sigils": {
     "ritual_ZN26QRemoteObjectInternalTypes8EnumPairD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QRemoteObjectInternalTypes8EnumPairC1Ev": ["address"],
+    "ritual_ZN26QRemoteObjectInternalTypes8EnumPairC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes8EnumPair4name": [
+      "address", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes8EnumPair4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes8EnumPair5value": [
+      "int", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes8EnumPair5value": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QRemoteObjectInternalTypes__EnumPair": ["address"],
+    "ritual_list_add_QRemoteObjectInternalTypes__EnumPair": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QRemoteObjectInternalTypes__EnumPair": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QRemoteObjectInternalTypes__EnumPair": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QRemoteObjectInternalTypes__EnumPair": [
+      "nothing", "address"
     ]
   }
 }

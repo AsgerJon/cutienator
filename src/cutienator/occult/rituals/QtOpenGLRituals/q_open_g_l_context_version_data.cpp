@@ -86,3 +86,38 @@ QOpenGLContextVersionData *ritual_ZN25QOpenGLContextVersionData10forContextEP14Q
     QOpenGLContext *context) {
   return QOpenGLContextVersionData::forContext(context);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QOpenGLContextVersionData::QOpenGLContextVersionData()
+extern "C" Q_DECL_EXPORT
+QOpenGLContextVersionData *ritual_ZN25QOpenGLContextVersionDataC1Ev() {
+  return new QOpenGLContextVersionData();
+}
+
+//  QOpenGLContextVersionData::QOpenGLContextVersionData(const
+//      QOpenGLContextVersionData &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLContextVersionData *ritual_ZN25QOpenGLContextVersionDataC1ERKS_(
+    const QOpenGLContextVersionData *other) {
+  return new QOpenGLContextVersionData(*other);
+}
+
+//  reads the data member QOpenGLVersionFunctionsStorage
+//      QOpenGLContextVersionData::functionsStorage
+extern "C" Q_DECL_EXPORT
+QOpenGLVersionFunctionsStorage *ritual_get_25QOpenGLContextVersionData16functionsStorage(
+    QOpenGLContextVersionData *self) {
+  return &self->functionsStorage;
+}
+
+//  writes the data member QOpenGLVersionFunctionsStorage
+//      QOpenGLContextVersionData::functionsStorage
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLContextVersionData16functionsStorage(
+    QOpenGLContextVersionData *self,
+    const QOpenGLVersionFunctionsStorage *value) {
+  self->functionsStorage = *value;
+}

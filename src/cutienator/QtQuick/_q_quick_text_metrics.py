@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,10 @@ class QQuickTextMetrics(QObject):
   'advanceWidth', 'boundingRect', 'width', 'height', 'tightBoundingRect',
   'elidedText', 'renderType', 'setRenderType', 'fontChanged', 'textChanged',
   'elideChanged', 'elideWidthChanged', 'metricsChanged', 'renderTypeChanged'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuickTextMetrics that Python can read are attributes, 6 in all:
+  'm_text', 'm_font', 'm_metrics', 'm_elide', 'm_elideWidth', 'm_renderType';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -145,12 +150,87 @@ class QQuickTextMetrics(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTextMetrics, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_text = Field()
+  m_font = Field()
+  m_metrics = Field()
+  m_elide = Field()
+  m_elideWidth = Field()
+  m_renderType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickTextMetrics::m_text'.
+    """
+    #  reads the data member QString QQuickTextMetrics::m_text
+    return self.uglySide.call('ritual_get_17QQuickTextMetrics6m_text')
+
+  @m_font.GET
+  def _getM_font(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QQuickTextMetrics::m_font' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickTextMetrics. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QFont QQuickTextMetrics::m_font
+    address = self.uglySide.call('ritual_get_17QQuickTextMetrics6m_font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_metrics.GET
+  def _getM_metrics(self) -> QFontMetricsF:
+    """
+    Reads Qt's data member 'QFontMetricsF QQuickTextMetrics::m_metrics' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextMetrics. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QFontMetricsF QQuickTextMetrics::m_metrics
+    address = self.uglySide.call('ritual_get_17QQuickTextMetrics9m_metrics')
+    from ..QtGui import QFontMetricsF
+    return QFontMetricsF._cuteInside(address, self)
+
+  @m_elide.GET
+  def _getM_elide(self) -> Qt.TextElideMode:
+    """
+    Reads Qt's data member 'Qt::TextElideMode QQuickTextMetrics::m_elide'.
+    """
+    #  reads the data member Qt::TextElideMode QQuickTextMetrics::m_elide
+    return Qt.TextElideMode(self.uglySide.call(
+        'ritual_get_17QQuickTextMetrics7m_elide',
+    ))
+
+  @m_elideWidth.GET
+  def _getM_elideWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTextMetrics::m_elideWidth'.
+    """
+    #  reads the data member qreal QQuickTextMetrics::m_elideWidth
+    return self.uglySide.call('ritual_get_17QQuickTextMetrics12m_elideWidth')
+
+  @m_renderType.GET
+  def _getM_renderType(self) -> QQuickText.RenderType:
+    """
+    Reads Qt's data member 'QQuickText::RenderType
+    QQuickTextMetrics::m_renderType'.
+    """
+    #  reads the data member QQuickText::RenderType
+    #      QQuickTextMetrics::m_renderType
+    return QQuickText.RenderType(self.uglySide.call(
+        'ritual_get_17QQuickTextMetrics12m_renderType',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -340,6 +420,82 @@ class QQuickTextMetrics(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickTextMetrics::m_text'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString QQuickTextMetrics::m_text
+    self.uglySide.call('ritual_set_17QQuickTextMetrics6m_text', value)
+
+  @m_font.SET
+  def _setM_font(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QQuickTextMetrics::m_font'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_font', value, QFont)
+    #  writes the data member QFont QQuickTextMetrics::m_font
+    self.uglySide.call(
+        'ritual_set_17QQuickTextMetrics6m_font', self._valueOf(value),
+    )
+
+  @m_metrics.SET
+  def _setM_metrics(self, value: QFontMetricsF) -> None:
+    """
+    Writes Qt's data member 'QFontMetricsF QQuickTextMetrics::m_metrics'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFontMetricsF
+    if not isinstance(value, QFontMetricsF):
+      raise TypeException('m_metrics', value, QFontMetricsF)
+    #  writes the data member QFontMetricsF QQuickTextMetrics::m_metrics
+    self.uglySide.call(
+        'ritual_set_17QQuickTextMetrics9m_metrics', self._valueOf(value),
+    )
+
+  @m_elide.SET
+  def _setM_elide(self, value: Qt.TextElideMode) -> None:
+    """
+    Writes Qt's data member 'Qt::TextElideMode QQuickTextMetrics::m_elide'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.TextElideMode):
+      raise TypeException('m_elide', value, Qt.TextElideMode)
+    #  writes the data member Qt::TextElideMode QQuickTextMetrics::m_elide
+    self.uglySide.call('ritual_set_17QQuickTextMetrics7m_elide', value.value)
+
+  @m_elideWidth.SET
+  def _setM_elideWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTextMetrics::m_elideWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_elideWidth', value, int, float)
+    #  writes the data member qreal QQuickTextMetrics::m_elideWidth
+    self.uglySide.call('ritual_set_17QQuickTextMetrics12m_elideWidth', value)
+
+  @m_renderType.SET
+  def _setM_renderType(self, value: QQuickText.RenderType) -> None:
+    """
+    Writes Qt's data member 'QQuickText::RenderType
+    QQuickTextMetrics::m_renderType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickText.RenderType):
+      raise TypeException('m_renderType', value, QQuickText.RenderType)
+    #  writes the data member QQuickText::RenderType
+    #      QQuickTextMetrics::m_renderType
+    self.uglySide.call(
+        'ritual_set_17QQuickTextMetrics12m_renderType', value.value,
+    )
 
   @overload(QFont)
   def setFont(self, font: QFont) -> None:

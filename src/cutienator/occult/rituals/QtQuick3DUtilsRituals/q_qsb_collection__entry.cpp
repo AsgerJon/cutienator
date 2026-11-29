@@ -41,3 +41,58 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QQsbCollection5EntryD1Ev(QQsbCollection::Entry *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQsbCollection::Entry::Entry(const QQsbCollection::Entry &other)
+extern "C" Q_DECL_EXPORT
+QQsbCollection::Entry *ritual_ZN14QQsbCollection5EntryC1ERKS0_(
+    const QQsbCollection::Entry *other) {
+  return new QQsbCollection::Entry(*other);
+}
+
+//  reads the data member QByteArray QQsbCollection::Entry::key
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_14QQsbCollection5Entry3key(
+    QQsbCollection::Entry *self) {
+  return &self->key;
+}
+
+//  writes the data member QByteArray QQsbCollection::Entry::key
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQsbCollection5Entry3key(
+    QQsbCollection::Entry *self,
+    const QByteArray *value) {
+  self->key = *value;
+}
+
+//  reads the data member qint64 QQsbCollection::Entry::value
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_14QQsbCollection5Entry5value(QQsbCollection::Entry *self) {
+  return self->value;
+}
+
+//  writes the data member qint64 QQsbCollection::Entry::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQsbCollection5Entry5value(
+    QQsbCollection::Entry *self,
+    qint64 value) {
+  self->value = value;
+}
+
+//  reads the data member size_t QQsbCollection::Entry::hashKey
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_14QQsbCollection5Entry7hashKey(
+    QQsbCollection::Entry *self) {
+  return self->hashKey;
+}
+
+//  writes the data member size_t QQsbCollection::Entry::hashKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQsbCollection5Entry7hashKey(
+    QQsbCollection::Entry *self,
+    size_t value) {
+  self->hashKey = value;
+}

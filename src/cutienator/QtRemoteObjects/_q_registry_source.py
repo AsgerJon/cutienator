@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QHash, QObject
@@ -45,7 +47,9 @@ class QRegistrySource(QObject):
   Every function of Qt's QRegistrySource that has a ritual and that Python
   can call so far, 3 names in all: 'metaObject', 'sourceLocations',
   'removeServer'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QRegistrySource that Python can read are attributes, 1 in all:
+  'm_sourceLocations'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,12 +121,36 @@ class QRegistrySource(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRegistrySource, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sourceLocations = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceLocations.GET
+  def _getM_sourceLocations(
+      self,
+  ) -> QHash[str, QRemoteObjectSourceLocationInfo]:
+    """
+    Reads Qt's data member 'QRemoteObjectSourceLocations
+    QRegistrySource::m_sourceLocations' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QRegistrySource. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRemoteObjectSourceLocations
+    #      QRegistrySource::m_sourceLocations
+    address = self.uglySide.call(
+        'ritual_get_15QRegistrySource17m_sourceLocations',
+    )
+    from . import QRemoteObjectSourceLocationInfo
+    return QHash[str, QRemoteObjectSourceLocationInfo]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -166,6 +194,29 @@ class QRegistrySource(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceLocations.SET
+  def _setM_sourceLocations(
+      self,
+      value: QHash[str, QRemoteObjectSourceLocationInfo],
+  ) -> None:
+    """
+    Writes Qt's data member 'QRemoteObjectSourceLocations
+    QRegistrySource::m_sourceLocations'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QRemoteObjectSourceLocationInfo
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QRemoteObjectSourceLocationInfo](value)
+    if not isinstance(value, QHash[str, QRemoteObjectSourceLocationInfo]):
+      raise TypeException(
+          'm_sourceLocations', value, QHash[str, QRemoteObjectSourceLocationInfo])
+    #  writes the data member QRemoteObjectSourceLocations
+    #      QRegistrySource::m_sourceLocations
+    self.uglySide.call(
+        'ritual_set_15QRegistrySource17m_sourceLocations',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class QAccessibleAnnouncementEvent(QAccessibleEvent):
 
   Every function of Qt's QAccessibleAnnouncementEvent that has a ritual and
   that Python can call so far, 3 names in all: 'message', 'politeness',
-  'setPoliteness'. It can be made from Python, in 2 ways; see '__init__'.
+  'setPoliteness'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QAccessibleAnnouncementEvent that Python can read are
+  attributes, 2 in all: 'm_message', 'm_politeness'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +94,41 @@ class QAccessibleAnnouncementEvent(QAccessibleEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleAnnouncementEvent, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_message = Field()
+  m_politeness = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_message.GET
+  def _getM_message(self) -> str:
+    """
+    Reads Qt's data member 'QString QAccessibleAnnouncementEvent::m_message'.
+    """
+    #  reads the data member QString QAccessibleAnnouncementEvent::m_message
+    return self.uglySide.call(
+        'ritual_get_28QAccessibleAnnouncementEvent9m_message',
+    )
+
+  @m_politeness.GET
+  def _getM_politeness(self) -> QAccessible.AnnouncementPoliteness:
+    """
+    Reads Qt's data member 'QAccessible::AnnouncementPoliteness
+    QAccessibleAnnouncementEvent::m_politeness'.
+    """
+    #  reads the data member QAccessible::AnnouncementPoliteness
+    #      QAccessibleAnnouncementEvent::m_politeness
+    return QAccessible.AnnouncementPoliteness(self.uglySide.call(
+        'ritual_get_28QAccessibleAnnouncementEvent12m_politeness',
+    ))
 
   def message(self) -> str:
     """
@@ -139,6 +173,40 @@ class QAccessibleAnnouncementEvent(QAccessibleEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_message.SET
+  def _setM_message(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QAccessibleAnnouncementEvent::m_message'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_message', value, str)
+    #  writes the data member QString QAccessibleAnnouncementEvent::m_message
+    self.uglySide.call(
+        'ritual_set_28QAccessibleAnnouncementEvent9m_message', value,
+    )
+
+  @m_politeness.SET
+  def _setM_politeness(
+      self,
+      value: QAccessible.AnnouncementPoliteness,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAccessible::AnnouncementPoliteness
+    QAccessibleAnnouncementEvent::m_politeness'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAccessible.AnnouncementPoliteness):
+      raise TypeException(
+          'm_politeness', value, QAccessible.AnnouncementPoliteness)
+    #  writes the data member QAccessible::AnnouncementPoliteness
+    #      QAccessibleAnnouncementEvent::m_politeness
+    self.uglySide.call(
+        'ritual_set_28QAccessibleAnnouncementEvent12m_politeness',
+        value.value,
+    )
 
   @overload(QAccessible.AnnouncementPoliteness)
   def setPoliteness(

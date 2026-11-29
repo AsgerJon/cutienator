@@ -13,6 +13,24 @@
     "ritual_list_add_BarItemHolder_ptr": ["nothing", "address", "address"],
     "ritual_list_size_BarItemHolder_ptr": ["long long", "address"],
     "ritual_list_at_BarItemHolder_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_BarItemHolder_ptr": ["nothing", "address"]
+    "ritual_list_drop_BarItemHolder_ptr": ["nothing", "address"],
+    "ritual_ZN13BarItemHolderC1Ev": ["address"],
+    "ritual_ZN13BarItemHolderC1ERKS_": ["address", "address"],
+    "ritual_get_13BarItemHolder8position": ["address", "address"],
+    "ritual_set_13BarItemHolder8position": ["nothing", "address", "address"],
+    "ritual_get_13BarItemHolder8rotation": ["address", "address"],
+    "ritual_set_13BarItemHolder8rotation": ["nothing", "address", "address"],
+    "ritual_get_13BarItemHolder5scale": ["address", "address"],
+    "ritual_set_13BarItemHolder5scale": ["nothing", "address", "address"],
+    "ritual_get_13BarItemHolder5coord": ["address", "address"],
+    "ritual_set_13BarItemHolder5coord": ["nothing", "address", "address"],
+    "ritual_get_13BarItemHolder11heightValue": ["float", "address"],
+    "ritual_set_13BarItemHolder11heightValue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13BarItemHolder11selectedBar": ["bool", "address"],
+    "ritual_set_13BarItemHolder11selectedBar": ["nothing", "address", "bool"],
+    "ritual_get_13BarItemHolder5color": ["address", "address"],
+    "ritual_set_13BarItemHolder5color": ["nothing", "address", "address"]
   }
 }

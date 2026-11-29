@@ -17,3 +17,48 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QSGGeometry7Point2DD1Ev(QSGGeometry::Point2D *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGGeometry::Point2D::Point2D()
+extern "C" Q_DECL_EXPORT
+QSGGeometry::Point2D *ritual_ZN11QSGGeometry7Point2DC1Ev() {
+  return new QSGGeometry::Point2D();
+}
+
+//  QSGGeometry::Point2D::Point2D(const QSGGeometry::Point2D &other)
+extern "C" Q_DECL_EXPORT
+QSGGeometry::Point2D *ritual_ZN11QSGGeometry7Point2DC1ERKS0_(
+    const QSGGeometry::Point2D *other) {
+  return new QSGGeometry::Point2D(*other);
+}
+
+//  reads the data member float QSGGeometry::Point2D::x
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QSGGeometry7Point2D1x(QSGGeometry::Point2D *self) {
+  return self->x;
+}
+
+//  writes the data member float QSGGeometry::Point2D::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGGeometry7Point2D1x(
+    QSGGeometry::Point2D *self,
+    float value) {
+  self->x = value;
+}
+
+//  reads the data member float QSGGeometry::Point2D::y
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QSGGeometry7Point2D1y(QSGGeometry::Point2D *self) {
+  return self->y;
+}
+
+//  writes the data member float QSGGeometry::Point2D::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGGeometry7Point2D1y(
+    QSGGeometry::Point2D *self,
+    float value) {
+  self->y = value;
+}

@@ -20,6 +20,23 @@
     ],
     "ritual_ZN3QV414ObjectIterator24nextPropertyNameAsStringEv": [
       "unsigned long long", "address"
+    ],
+    "ritual_ZN3QV414ObjectIteratorC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV414ObjectIterator6engine": ["address", "address"],
+    "ritual_set_3QV414ObjectIterator6engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV414ObjectIterator6object": ["address", "address"],
+    "ritual_set_3QV414ObjectIterator6object": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV414ObjectIterator8iterator": ["address", "address"],
+    "ritual_set_3QV414ObjectIterator8iterator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV414ObjectIterator5flags": ["unsigned int", "address"],
+    "ritual_set_3QV414ObjectIterator5flags": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

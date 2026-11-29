@@ -17,16 +17,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
-from . import QLocale
+from . import QList, QLocale
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Tuple
+  from typing import Never, Optional, Tuple
 
-  from . import QLocaleId
+  from . import QChar, QLocaleId
 
 
 class QLocaleData(CuteMixin, metaclass=MetaCute):
@@ -52,9 +54,42 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
   'shortDayNames', 'narrowDayNamesStandalone', 'narrowDayNames',
   'anteMeridiem', 'postMeridiem', 'byteCount', 'byteAmountSI',
   'byteAmountIEC', 'currencySymbol', 'currencyDisplayName', 'currencyFormat',
-  'currencyFormatNegative', 'endonymLanguage', 'endonymTerritory'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'currencyFormatNegative', 'endonymLanguage', 'endonymTerritory'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QLocaleData that Python can read are attributes, 85 in all:
+  'm_language_id', 'm_script_id', 'm_territory_id', 'm_startListPattern_idx',
+  'm_midListPattern_idx', 'm_endListPattern_idx', 'm_pairListPattern_idx',
+  'm_listDelimit_idx', 'm_decimalSeparator_idx', 'm_groupDelim_idx',
+  'm_percent_idx', 'm_zero_idx', 'm_minus_idx', 'm_plus_idx',
+  'm_exponential_idx', 'm_quoteStart_idx', 'm_quoteEnd_idx',
+  'm_quoteStartAlternate_idx', 'm_quoteEndAlternate_idx',
+  'm_longDateFormat_idx', 'm_shortDateFormat_idx', 'm_longTimeFormat_idx',
+  'm_shortTimeFormat_idx', 'm_longDayNamesStandalone_idx',
+  'm_longDayNames_idx', 'm_shortDayNamesStandalone_idx',
+  'm_shortDayNames_idx', 'm_narrowDayNamesStandalone_idx',
+  'm_narrowDayNames_idx', 'm_anteMeridiem_idx', 'm_postMeridiem_idx',
+  'm_byteCount_idx', 'm_byteAmountSI_idx', 'm_byteAmountIEC_idx',
+  'm_currencySymbol_idx', 'm_currencyDisplayName_idx',
+  'm_currencyFormat_idx', 'm_currencyFormatNegative_idx',
+  'm_endonymLanguage_idx', 'm_endonymTerritory_idx',
+  'm_startListPattern_size', 'm_midListPattern_size',
+  'm_endListPattern_size', 'm_pairListPattern_size', 'm_listDelimit_size',
+  'm_decimalSeparator_size', 'm_groupDelim_size', 'm_percent_size',
+  'm_zero_size', 'm_minus_size', 'm_plus_size', 'm_exponential_size',
+  'm_quoteStart_size', 'm_quoteEnd_size', 'm_quoteStartAlternate_size',
+  'm_quoteEndAlternate_size', 'm_longDateFormat_size',
+  'm_shortDateFormat_size', 'm_longTimeFormat_size',
+  'm_shortTimeFormat_size', 'm_longDayNamesStandalone_size',
+  'm_longDayNames_size', 'm_shortDayNamesStandalone_size',
+  'm_shortDayNames_size', 'm_narrowDayNamesStandalone_size',
+  'm_narrowDayNames_size', 'm_anteMeridiem_size', 'm_postMeridiem_size',
+  'm_byteCount_size', 'm_byteAmountSI_size', 'm_byteAmountIEC_size',
+  'm_currencySymbol_size', 'm_currencyDisplayName_size',
+  'm_currencyFormat_size', 'm_currencyFormatNegative_size',
+  'm_endonymLanguage_size', 'm_endonymTerritory_size', 'm_currency_digits',
+  'm_currency_rounding', 'm_first_day_of_week', 'm_weekend_start',
+  'm_weekend_end', 'm_grouping_first', 'm_grouping_higher',
+  'm_grouping_least'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +103,7 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  26 of the 69 functions Qt declares: 15 Qt's library has no name for it, and
+  26 of the 71 functions Qt declares: 15 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 5 leans on
   'QLocaleData; 3 leans on 'qulltoa(unsigned long long, int, QStringView)',
   which Qt's source does not mark for use from outside Qt and has no code for
@@ -160,30 +195,15 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QLocaleData::DataRange that has a ritual and that
-    Python can call so far, 1 name in all: 'stringSize'. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    Python can call so far, 8 names in all: 'getData', 'viewData',
+    'getListEntry', 'viewListEntry', 'ucsFirst', 'stringStart', 'stringSize',
+    'listEntry'. It can be made from Python, in 2 ways; see '__init__'. The
+    data members of Qt's QLocaleData::DataRange that Python can read are
+    attributes, 2 in all: 'offset', 'size'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QString QLocaleData::DataRange::getData(const char16_t *table)
-      const': names 'char16_t', which has no cute class yet.
-    - Qt's 'QStringView QLocaleData::DataRange::viewData(const char16_t
-      *table) const': names 'char16_t', which has no cute class yet.
-    - Qt's 'QString QLocaleData::DataRange::getListEntry(const char16_t
-      *table, qsizetype index) const': names 'char16_t', which has no cute
-      class yet.
-    - Qt's 'QStringView QLocaleData::DataRange::viewListEntry(const char16_t
-      *table, qsizetype index) const': names 'char16_t', which has no cute
-      class yet.
-    - Qt's 'char32_t QLocaleData::DataRange::ucsFirst(const char16_t *table)
-      const': names 'char16_t', which has no cute class yet.
-    - Qt's 'const QChar *QLocaleData::DataRange::stringStart(const char16_t
-      *table) const': names 'char16_t', which has no cute class yet.
-    - Qt's 'DataRange QLocaleData::DataRange::listEntry(const char16_t
-      *table, qsizetype index) const': names 'char16_t', which has no cute
-      class yet.
     - Qt's 'QLocaleData::DataRange::~DataRange()': the destructor: Python
       removes its C++ QLocaleData::DataRange by it, and has no other use for
       it.
@@ -200,10 +220,6 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QLocaleData::DataRange back gives a copy the ritual
       made for Python, in a new cute QLocaleData::DataRange.
-    - Each name of Qt's QLocaleData::DataRange that has no cute function yet,
-      'getData', 'getListEntry', 'listEntry', 'stringStart', 'ucsFirst',
-      'viewData', 'viewListEntry', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,12 +244,219 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QLocaleData::DataRange, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    offset = Field()
+    size = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'QLocaleData::DataRange::Index
+      QLocaleData::DataRange::offset'.
+      """
+      #  reads the data member Index QLocaleData::DataRange::offset
+      return self.uglySide.call('ritual_get_11QLocaleData9DataRange6offset')
+
+    @size.GET
+    def _getSize(self) -> int:
+      """
+      Reads Qt's data member 'QLocaleData::DataRange::Index
+      QLocaleData::DataRange::size'.
+      """
+      #  reads the data member Index QLocaleData::DataRange::size
+      return self.uglySide.call('ritual_get_11QLocaleData9DataRange4size')
+
+    @overload(list)
+    def getData(self, table: list) -> str:
+      """
+      Calls Qt's 'QString QLocaleData::DataRange::getData(const char16_t
+      *table) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-datarange.html#getData
+
+      Parameters
+      ----------
+
+      table : list
+        A list of numbers, passed on as Qt takes it: where the numbers begin.
+        Qt reads as many as it needs, as in C++.
+
+      Returns
+      -------
+
+      str
+        The text Qt gave back.
+      """
+      #  QString QLocaleData::DataRange::getData(const char16_t *table) const
+      table = (ctypes.c_ushort * len(table))(*table)
+      return self.uglySide.call(
+          'ritual_ZNK11QLocaleData9DataRange7getDataEPKDs',
+          ctypes.addressof(table),
+      )
+
+    @overload(list)
+    def viewData(self, table: list) -> str:
+      """
+      Calls Qt's 'QStringView QLocaleData::DataRange::viewData(const char16_t
+      *table) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-datarange.html#viewData
+
+      Parameters
+      ----------
+
+      table : list
+        A list of numbers, passed on as Qt takes it: where the numbers begin.
+        Qt reads as many as it needs, as in C++.
+
+      Returns
+      -------
+
+      str
+        The text Qt gave back.
+      """
+      #  QStringView QLocaleData::DataRange::viewData(const char16_t *table)
+      #      const
+      table = (ctypes.c_ushort * len(table))(*table)
+      return self.uglySide.call(
+          'ritual_ZNK11QLocaleData9DataRange8viewDataEPKDs',
+          ctypes.addressof(table),
+      )
+
+    @overload(list, int)
+    def getListEntry(self, table: list, index: int) -> str:
+      """
+      Calls Qt's 'QString QLocaleData::DataRange::getListEntry(const char16_t
+      *table, qsizetype index) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-datarange.html#getListEntry
+
+      Parameters
+      ----------
+
+      table : list
+        A list of numbers, passed on as Qt takes it: where the numbers begin.
+        Qt reads as many as it needs, as in C++.
+
+      index : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      str
+        The text Qt gave back.
+      """
+      #  QString QLocaleData::DataRange::getListEntry(const char16_t *table,
+      #      qsizetype index) const
+      table = (ctypes.c_ushort * len(table))(*table)
+      return self.uglySide.call(
+          'ritual_ZNK11QLocaleData9DataRange12getListEntryEPKDsx',
+          ctypes.addressof(table), index,
+      )
+
+    @overload(list, int)
+    def viewListEntry(self, table: list, index: int) -> str:
+      """
+      Calls Qt's 'QStringView QLocaleData::DataRange::viewListEntry(const
+      char16_t *table, qsizetype index) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-datarange.html#viewListEntry
+
+      Parameters
+      ----------
+
+      table : list
+        A list of numbers, passed on as Qt takes it: where the numbers begin.
+        Qt reads as many as it needs, as in C++.
+
+      index : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      str
+        The text Qt gave back.
+      """
+      #  QStringView QLocaleData::DataRange::viewListEntry(const char16_t
+      #      *table, qsizetype index) const
+      table = (ctypes.c_ushort * len(table))(*table)
+      return self.uglySide.call(
+          'ritual_ZNK11QLocaleData9DataRange13viewListEntryEPKDsx',
+          ctypes.addressof(table), index,
+      )
+
+    @overload(list)
+    def ucsFirst(self, table: list) -> int:
+      """
+      Calls Qt's 'char32_t QLocaleData::DataRange::ucsFirst(const char16_t
+      *table) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-datarange.html#ucsFirst
+
+      Parameters
+      ----------
+
+      table : list
+        A list of numbers, passed on as Qt takes it: where the numbers begin.
+        Qt reads as many as it needs, as in C++.
+      """
+      #  char32_t QLocaleData::DataRange::ucsFirst(const char16_t *table)
+      #      const
+      table = (ctypes.c_ushort * len(table))(*table)
+      return self.uglySide.call(
+          'ritual_ZNK11QLocaleData9DataRange8ucsFirstEPKDs',
+          ctypes.addressof(table),
+      )
+
+    @overload(list)
+    def stringStart(self, table: list) -> Optional[QChar]:
+      """
+      Calls Qt's 'const QChar *QLocaleData::DataRange::stringStart(const
+      char16_t *table) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-datarange.html#stringStart
+
+      Parameters
+      ----------
+
+      table : list
+        A list of numbers, passed on as Qt takes it: where the numbers begin.
+        Qt reads as many as it needs, as in C++.
+
+      Returns
+      -------
+
+      Optional[QChar]
+        The cute object standing for what Qt gave back. None when Qt gave
+        back no object.
+      """
+      #  const QChar *QLocaleData::DataRange::stringStart(const char16_t
+      #      *table) const
+      table = (ctypes.c_ushort * len(table))(*table)
+      address = self.uglySide.call(
+          'ritual_ZNK11QLocaleData9DataRange11stringStartEPKDs',
+          ctypes.addressof(table),
+      )
+      from . import QChar
+      return QChar._cuteAt(address)
 
     def stringSize(self) -> int:
       """
@@ -247,9 +470,68 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
           'ritual_ZNK11QLocaleData9DataRange10stringSizeEv',
       )
 
+    @overload(list, int)
+    def listEntry(self, table: list, index: int) -> QLocaleData.DataRange:
+      """
+      Calls Qt's 'DataRange QLocaleData::DataRange::listEntry(const char16_t
+      *table, qsizetype index) const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-datarange.html#listEntry
+
+      Parameters
+      ----------
+
+      table : list
+        A list of numbers, passed on as Qt takes it: where the numbers begin.
+        Qt reads as many as it needs, as in C++.
+
+      index : int
+        Passed on as it is.
+
+      Returns
+      -------
+
+      QLocaleData.DataRange
+        A new cute QLocaleData::DataRange around the copy Qt gave back.
+        Python owns it.
+      """
+      #  DataRange QLocaleData::DataRange::listEntry(const char16_t *table,
+      #      qsizetype index) const
+      table = (ctypes.c_ushort * len(table))(*table)
+      address = self.uglySide.call(
+          'ritual_ZNK11QLocaleData9DataRange9listEntryEPKDsx',
+          ctypes.addressof(table), index,
+      )
+      return QLocaleData.DataRange._cuteOwning(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'QLocaleData::DataRange::Index
+      QLocaleData::DataRange::offset'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member Index QLocaleData::DataRange::offset
+      self.uglySide.call('ritual_set_11QLocaleData9DataRange6offset', value)
+
+    @size.SET
+    def _setSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'QLocaleData::DataRange::Index
+      QLocaleData::DataRange::size'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('size', value, int)
+      #  writes the data member Index QLocaleData::DataRange::size
+      self.uglySide.call('ritual_set_11QLocaleData9DataRange4size', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,9 +541,57 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> DataRange:
+      """
+      Gives a new QLocaleData::DataRange made by Qt's copy constructor: a C++
+      QLocaleData::DataRange of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QLocaleData.DataRange(self)
+
+    def __deepcopy__(self, memo: dict) -> DataRange:
+      """As '__copy__': C++ copies a QLocaleData::DataRange whole."""
+      return QLocaleData.DataRange(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QLocaleData::DataRange::DataRange()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-datarange.html#DataRange
+      """
+      #  QLocaleData::DataRange::DataRange()
+      self._noteCreation(QLocaleData.DataRange, lambda: Rituals.call(
+          'ritual_ZN11QLocaleData9DataRangeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QLocaleData.DataRange) -> None:
+      """
+      Notes what was given, for Qt's 'QLocaleData::DataRange::DataRange(const
+      QLocaleData::DataRange &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-datarange.html#DataRange
+
+      Parameters
+      ----------
+
+      other : QLocaleData.DataRange
+        Passed on as a value: Qt reads the C++ QLocaleData::DataRange, which
+        stays Python's own.
+      """
+      #  QLocaleData::DataRange::DataRange(const QLocaleData::DataRange
+      #      &other)
+      self._noteCreation(QLocaleData.DataRange, lambda: Rituals.call(
+          'ritual_ZN11QLocaleData9DataRangeC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,90 +613,6 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def getData(*__, **_) -> Never:
-      """
-      Qt's 'QString QLocaleData::DataRange::getData(const char16_t *table)
-      const': names 'char16_t', which has no cute class yet.
-      """
-      raise NotImplementedError(
-          "'QLocaleData.DataRange.getData' has no cute function yet. Qt's "
-          "'QString QLocaleData::DataRange::getData(const char16_t *table) "
-          "const': names 'char16_t', which has no cute class yet.")
-
-    @staticmethod
-    def getListEntry(*__, **_) -> Never:
-      """
-      Qt's 'QString QLocaleData::DataRange::getListEntry(const char16_t
-      *table, qsizetype index) const': names 'char16_t', which has no cute
-      class yet.
-      """
-      raise NotImplementedError(
-          "'QLocaleData.DataRange.getListEntry' has no cute function yet. "
-          "Qt's 'QString QLocaleData::DataRange::getListEntry(const "
-          "char16_t *table, qsizetype index) const': names 'char16_t', "
-          "which has no cute class yet.")
-
-    @staticmethod
-    def listEntry(*__, **_) -> Never:
-      """
-      Qt's 'DataRange QLocaleData::DataRange::listEntry(const char16_t
-      *table, qsizetype index) const': names 'char16_t', which has no cute
-      class yet.
-      """
-      raise NotImplementedError(
-          "'QLocaleData.DataRange.listEntry' has no cute function yet. Qt's "
-          "'DataRange QLocaleData::DataRange::listEntry(const char16_t "
-          "*table, qsizetype index) const': names 'char16_t', which has no "
-          "cute class yet.")
-
-    @staticmethod
-    def stringStart(*__, **_) -> Never:
-      """
-      Qt's 'const QChar *QLocaleData::DataRange::stringStart(const char16_t
-      *table) const': names 'char16_t', which has no cute class yet.
-      """
-      raise NotImplementedError(
-          "'QLocaleData.DataRange.stringStart' has no cute function yet. "
-          "Qt's 'const QChar *QLocaleData::DataRange::stringStart(const "
-          "char16_t *table) const': names 'char16_t', which has no cute "
-          "class yet.")
-
-    @staticmethod
-    def ucsFirst(*__, **_) -> Never:
-      """
-      Qt's 'char32_t QLocaleData::DataRange::ucsFirst(const char16_t *table)
-      const': names 'char16_t', which has no cute class yet.
-      """
-      raise NotImplementedError(
-          "'QLocaleData.DataRange.ucsFirst' has no cute function yet. Qt's "
-          "'char32_t QLocaleData::DataRange::ucsFirst(const char16_t "
-          "*table) const': names 'char16_t', which has no cute class yet.")
-
-    @staticmethod
-    def viewData(*__, **_) -> Never:
-      """
-      Qt's 'QStringView QLocaleData::DataRange::viewData(const char16_t
-      *table) const': names 'char16_t', which has no cute class yet.
-      """
-      raise NotImplementedError(
-          "'QLocaleData.DataRange.viewData' has no cute function yet. Qt's "
-          "'QStringView QLocaleData::DataRange::viewData(const char16_t "
-          "*table) const': names 'char16_t', which has no cute class yet.")
-
-    @staticmethod
-    def viewListEntry(*__, **_) -> Never:
-      """
-      Qt's 'QStringView QLocaleData::DataRange::viewListEntry(const char16_t
-      *table, qsizetype index) const': names 'char16_t', which has no cute
-      class yet.
-      """
-      raise NotImplementedError(
-          "'QLocaleData.DataRange.viewListEntry' has no cute function yet. "
-          "Qt's 'QStringView QLocaleData::DataRange::viewListEntry(const "
-          "char16_t *table, qsizetype index) const': names 'char16_t', "
-          "which has no cute class yet.")
-
   class DigitSequence(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QLocaleData::DigitSequence: a plain Python object
@@ -383,7 +629,9 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     Every function of Qt's QLocaleData::DigitSequence that has a ritual and
     that Python can call so far, 8 names in all: 'endIndex', 'size',
     'isEmpty', 'hasSign', 'first', 'last', 'sliced', 'used'. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 1 way; see '__init__'. The data members of Qt's
+    QLocaleData::DigitSequence that Python can read are attributes, 2 in all:
+    'digits', 'digitBounds'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -404,6 +652,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     - Qt's 'QLocaleData::DigitSequence::DigitSequence(QByteArray &&digs,
       QList<qsizetype> &&bounds, char sgn)': takes a type Python has no way
       to hand over yet.
+    - Qt's 'reads the data member char QLocaleData::DigitSequence::sign':
+      gives a single letter as C has it.
 
     What has no ritual
     ------------------
@@ -467,12 +717,51 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QLocaleData::DigitSequence, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    digits = Field()
+    digitBounds = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @digits.GET
+    def _getDigits(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray QLocaleData::DigitSequence::digits'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QLocaleData::DigitSequence. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray QLocaleData::DigitSequence::digits
+      address = self.uglySide.call(
+          'ritual_get_11QLocaleData13DigitSequence6digits',
+      )
+      from . import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @digitBounds.GET
+    def _getDigitBounds(self) -> QList['qint64']:
+      """
+      Reads Qt's data member 'QList<qsizetype>
+      QLocaleData::DigitSequence::digitBounds' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QLocaleData::DigitSequence. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QList<qsizetype>
+      #      QLocaleData::DigitSequence::digitBounds
+      address = self.uglySide.call(
+          'ritual_get_11QLocaleData13DigitSequence11digitBounds',
+      )
+      return QList['qint64']._cuteInside(address, self)
 
     def endIndex(self) -> int:
       """
@@ -703,6 +992,40 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @digits.SET
+    def _setDigits(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QLocaleData::DigitSequence::digits'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('digits', value, QByteArray)
+      #  writes the data member QByteArray QLocaleData::DigitSequence::digits
+      self.uglySide.call(
+          'ritual_set_11QLocaleData13DigitSequence6digits',
+          self._valueOf(value),
+      )
+
+    @digitBounds.SET
+    def _setDigitBounds(self, value: QList['qint64']) -> None:
+      """
+      Writes Qt's data member 'QList<qsizetype>
+      QLocaleData::DigitSequence::digitBounds'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList['qint64'](value)
+      if not isinstance(value, QList['qint64']):
+        raise TypeException('digitBounds', value, QList['qint64'])
+      #  writes the data member QList<qsizetype>
+      #      QLocaleData::DigitSequence::digitBounds
+      self.uglySide.call(
+          'ritual_set_11QLocaleData13DigitSequence11digitBounds',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -710,6 +1033,18 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> DigitSequence:
+      """
+      Gives a new QLocaleData::DigitSequence made by Qt's copy constructor: a
+      C++ QLocaleData::DigitSequence of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QLocaleData.DigitSequence(self)
+
+    def __deepcopy__(self, memo: dict) -> DigitSequence:
+      """As '__copy__': C++ copies a QLocaleData::DigitSequence whole."""
+      return QLocaleData.DigitSequence(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -782,8 +1117,10 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QLocaleData::GroupSizes that has a ritual and that
-    Python can call so far, 1 name in all: 'isValid'. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    Python can call so far, 1 name in all: 'isValid'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QLocaleData::GroupSizes that Python can read are attributes, 3 in all:
+    'first', 'higher', 'least'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -828,12 +1165,47 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QLocaleData::GroupSizes, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    first = Field()
+    higher = Field()
+    least = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @first.GET
+    def _getFirst(self) -> int:
+      """
+      Reads Qt's data member 'int QLocaleData::GroupSizes::first'.
+      """
+      #  reads the data member int QLocaleData::GroupSizes::first
+      return self.uglySide.call('ritual_get_11QLocaleData10GroupSizes5first')
+
+    @higher.GET
+    def _getHigher(self) -> int:
+      """
+      Reads Qt's data member 'int QLocaleData::GroupSizes::higher'.
+      """
+      #  reads the data member int QLocaleData::GroupSizes::higher
+      return self.uglySide.call(
+          'ritual_get_11QLocaleData10GroupSizes6higher',
+      )
+
+    @least.GET
+    def _getLeast(self) -> int:
+      """
+      Reads Qt's data member 'int QLocaleData::GroupSizes::least'.
+      """
+      #  reads the data member int QLocaleData::GroupSizes::least
+      return self.uglySide.call('ritual_get_11QLocaleData10GroupSizes5least')
 
     def isValid(self) -> bool:
       """
@@ -851,6 +1223,41 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @first.SET
+    def _setFirst(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QLocaleData::GroupSizes::first'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('first', value, int)
+      #  writes the data member int QLocaleData::GroupSizes::first
+      self.uglySide.call('ritual_set_11QLocaleData10GroupSizes5first', value)
+
+    @higher.SET
+    def _setHigher(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QLocaleData::GroupSizes::higher'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('higher', value, int)
+      #  writes the data member int QLocaleData::GroupSizes::higher
+      self.uglySide.call(
+          'ritual_set_11QLocaleData10GroupSizes6higher', value,
+      )
+
+    @least.SET
+    def _setLeast(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QLocaleData::GroupSizes::least'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('least', value, int)
+      #  writes the data member int QLocaleData::GroupSizes::least
+      self.uglySide.call('ritual_set_11QLocaleData10GroupSizes5least', value)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -859,9 +1266,58 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> GroupSizes:
+      """
+      Gives a new QLocaleData::GroupSizes made by Qt's copy constructor: a
+      C++ QLocaleData::GroupSizes of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QLocaleData.GroupSizes(self)
+
+    def __deepcopy__(self, memo: dict) -> GroupSizes:
+      """As '__copy__': C++ copies a QLocaleData::GroupSizes whole."""
+      return QLocaleData.GroupSizes(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QLocaleData::GroupSizes::GroupSizes()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-groupsizes.html#GroupSizes
+      """
+      #  QLocaleData::GroupSizes::GroupSizes()
+      self._noteCreation(QLocaleData.GroupSizes, lambda: Rituals.call(
+          'ritual_ZN11QLocaleData10GroupSizesC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QLocaleData.GroupSizes) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLocaleData::GroupSizes::GroupSizes(const QLocaleData::GroupSizes
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-groupsizes.html#GroupSizes
+
+      Parameters
+      ----------
+
+      other : QLocaleData.GroupSizes
+        Passed on as a value: Qt reads the C++ QLocaleData::GroupSizes, which
+        stays Python's own.
+      """
+      #  QLocaleData::GroupSizes::GroupSizes(const QLocaleData::GroupSizes
+      #      &other)
+      self._noteCreation(QLocaleData.GroupSizes, lambda: Rituals.call(
+          'ritual_ZN11QLocaleData10GroupSizesC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -898,8 +1354,12 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QLocaleData::NumericData that has a ritual and
     that Python can call so far, 4 names in all: 'setZero', 'zeroWidth',
-    'digitValue', 'fractionalIsGroup'. None can be made from Python: one
-    comes out of a function of another class that gives one back.
+    'digitValue', 'fractionalIsGroup'. It can be made from Python, in 1 way;
+    see '__init__'. The data members of Qt's QLocaleData::NumericData that
+    Python can read are attributes, 13 in all: 'sysDecimal', 'sysGroup',
+    'sysMinus', 'sysPlus', 'decimal', 'group', 'minus', 'plus', 'exponent',
+    'zeroUcs', 'zeroLen', 'exponentCyrillic', 'isC'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -913,11 +1373,15 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     - Qt's 'QLocaleData::NumericData::~NumericData()': the destructor: Python
       removes its C++ QLocaleData::NumericData by it, and has no other use
       for it.
+    - Qt's 'reads the data member const GroupSizes
+      QLocaleData::NumericData::grouping': gives 'QLocaleData::GroupSizes',
+      which stands beside this class inside 'QLocaleData' and cannot be named
+      from here.
 
     What has no ritual
     ------------------
 
-    1 of the 8 functions Qt declares: 1 Qt's library has no name for it, and
+    1 of the 9 functions Qt declares: 1 Qt's library has no name for it, and
     its code in Qt's source does not compile apart from its file.
 
     What to expect
@@ -933,7 +1397,7 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     - A function giving a QLocaleData::NumericData back gives a copy the
       ritual made for Python, in a new cute QLocaleData::NumericData.
     - Each name of Qt's QLocaleData::NumericData that has no cute function
-      yet, '__init__', 'groupSizes', 'isValid', holds a function that raises
+      yet, 'groupSizes', 'isValid', holds a function that raises
       'NotImplementedError', and its docstring says why.
     """
 
@@ -959,12 +1423,160 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QLocaleData::NumericData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    sysDecimal = Field()
+    sysGroup = Field()
+    sysMinus = Field()
+    sysPlus = Field()
+    decimal = Field()
+    group = Field()
+    minus = Field()
+    plus = Field()
+    exponent = Field()
+    zeroUcs = Field()
+    zeroLen = Field()
+    exponentCyrillic = Field()
+    isC = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @sysDecimal.GET
+    def _getSysDecimal(self) -> str:
+      """
+      Reads Qt's data member 'QString QLocaleData::NumericData::sysDecimal'.
+      """
+      #  reads the data member QString QLocaleData::NumericData::sysDecimal
+      return self.uglySide.call(
+          'ritual_get_11QLocaleData11NumericData10sysDecimal',
+      )
+
+    @sysGroup.GET
+    def _getSysGroup(self) -> str:
+      """
+      Reads Qt's data member 'QString QLocaleData::NumericData::sysGroup'.
+      """
+      #  reads the data member QString QLocaleData::NumericData::sysGroup
+      return self.uglySide.call(
+          'ritual_get_11QLocaleData11NumericData8sysGroup',
+      )
+
+    @sysMinus.GET
+    def _getSysMinus(self) -> str:
+      """
+      Reads Qt's data member 'QString QLocaleData::NumericData::sysMinus'.
+      """
+      #  reads the data member QString QLocaleData::NumericData::sysMinus
+      return self.uglySide.call(
+          'ritual_get_11QLocaleData11NumericData8sysMinus',
+      )
+
+    @sysPlus.GET
+    def _getSysPlus(self) -> str:
+      """
+      Reads Qt's data member 'QString QLocaleData::NumericData::sysPlus'.
+      """
+      #  reads the data member QString QLocaleData::NumericData::sysPlus
+      return self.uglySide.call(
+          'ritual_get_11QLocaleData11NumericData7sysPlus',
+      )
+
+    @decimal.GET
+    def _getDecimal(self) -> str:
+      """
+      Reads Qt's data member 'QStringView QLocaleData::NumericData::decimal'.
+      """
+      #  reads the data member QStringView QLocaleData::NumericData::decimal
+      return self.uglySide.call(
+          'ritual_get_11QLocaleData11NumericData7decimal',
+      )
+
+    @group.GET
+    def _getGroup(self) -> str:
+      """
+      Reads Qt's data member 'QStringView QLocaleData::NumericData::group'.
+      """
+      #  reads the data member QStringView QLocaleData::NumericData::group
+      return self.uglySide.call(
+          'ritual_get_11QLocaleData11NumericData5group',
+      )
+
+    @minus.GET
+    def _getMinus(self) -> str:
+      """
+      Reads Qt's data member 'QStringView QLocaleData::NumericData::minus'.
+      """
+      #  reads the data member QStringView QLocaleData::NumericData::minus
+      return self.uglySide.call(
+          'ritual_get_11QLocaleData11NumericData5minus',
+      )
+
+    @plus.GET
+    def _getPlus(self) -> str:
+      """
+      Reads Qt's data member 'QStringView QLocaleData::NumericData::plus'.
+      """
+      #  reads the data member QStringView QLocaleData::NumericData::plus
+      return self.uglySide.call('ritual_get_11QLocaleData11NumericData4plus')
+
+    @exponent.GET
+    def _getExponent(self) -> str:
+      """
+      Reads Qt's data member 'QStringView
+      QLocaleData::NumericData::exponent'.
+      """
+      #  reads the data member QStringView QLocaleData::NumericData::exponent
+      return self.uglySide.call(
+          'ritual_get_11QLocaleData11NumericData8exponent',
+      )
+
+    @zeroUcs.GET
+    def _getZeroUcs(self) -> int:
+      """
+      Reads Qt's data member 'char32_t QLocaleData::NumericData::zeroUcs'.
+      """
+      #  reads the data member char32_t QLocaleData::NumericData::zeroUcs
+      return self.uglySide.call(
+          'ritual_get_11QLocaleData11NumericData7zeroUcs',
+      )
+
+    @zeroLen.GET
+    def _getZeroLen(self) -> int:
+      """
+      Reads Qt's data member 'qint8 QLocaleData::NumericData::zeroLen'.
+      """
+      #  reads the data member qint8 QLocaleData::NumericData::zeroLen
+      return self.uglySide.call(
+          'ritual_get_11QLocaleData11NumericData7zeroLen',
+      )
+
+    @exponentCyrillic.GET
+    def _getExponentCyrillic(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QLocaleData::NumericData::exponentCyrillic'.
+      """
+      #  reads the data member bool
+      #      QLocaleData::NumericData::exponentCyrillic
+      return self.uglySide.call(
+          'ritual_get_11QLocaleData11NumericData16exponentCyrillic',
+      )
+
+    @isC.GET
+    def _getIsC(self) -> bool:
+      """
+      Reads Qt's data member 'bool QLocaleData::NumericData::isC'.
+      """
+      #  reads the data member const bool QLocaleData::NumericData::isC
+      return self.uglySide.call('ritual_get_11QLocaleData11NumericData3isC')
 
     def zeroWidth(self) -> int:
       """
@@ -1014,6 +1626,165 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @sysDecimal.SET
+    def _setSysDecimal(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QLocaleData::NumericData::sysDecimal'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('sysDecimal', value, str)
+      #  writes the data member QString QLocaleData::NumericData::sysDecimal
+      self.uglySide.call(
+          'ritual_set_11QLocaleData11NumericData10sysDecimal', value,
+      )
+
+    @sysGroup.SET
+    def _setSysGroup(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QLocaleData::NumericData::sysGroup'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('sysGroup', value, str)
+      #  writes the data member QString QLocaleData::NumericData::sysGroup
+      self.uglySide.call(
+          'ritual_set_11QLocaleData11NumericData8sysGroup', value,
+      )
+
+    @sysMinus.SET
+    def _setSysMinus(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QLocaleData::NumericData::sysMinus'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('sysMinus', value, str)
+      #  writes the data member QString QLocaleData::NumericData::sysMinus
+      self.uglySide.call(
+          'ritual_set_11QLocaleData11NumericData8sysMinus', value,
+      )
+
+    @sysPlus.SET
+    def _setSysPlus(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QLocaleData::NumericData::sysPlus'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('sysPlus', value, str)
+      #  writes the data member QString QLocaleData::NumericData::sysPlus
+      self.uglySide.call(
+          'ritual_set_11QLocaleData11NumericData7sysPlus', value,
+      )
+
+    @decimal.SET
+    def _setDecimal(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QStringView
+      QLocaleData::NumericData::decimal'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('decimal', value, str)
+      #  writes the data member QStringView QLocaleData::NumericData::decimal
+      self.uglySide.call(
+          'ritual_set_11QLocaleData11NumericData7decimal', value,
+      )
+
+    @group.SET
+    def _setGroup(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QStringView QLocaleData::NumericData::group'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('group', value, str)
+      #  writes the data member QStringView QLocaleData::NumericData::group
+      self.uglySide.call(
+          'ritual_set_11QLocaleData11NumericData5group', value,
+      )
+
+    @minus.SET
+    def _setMinus(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QStringView QLocaleData::NumericData::minus'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('minus', value, str)
+      #  writes the data member QStringView QLocaleData::NumericData::minus
+      self.uglySide.call(
+          'ritual_set_11QLocaleData11NumericData5minus', value,
+      )
+
+    @plus.SET
+    def _setPlus(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QStringView QLocaleData::NumericData::plus'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('plus', value, str)
+      #  writes the data member QStringView QLocaleData::NumericData::plus
+      self.uglySide.call('ritual_set_11QLocaleData11NumericData4plus', value)
+
+    @exponent.SET
+    def _setExponent(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QStringView
+      QLocaleData::NumericData::exponent'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('exponent', value, str)
+      #  writes the data member QStringView
+      #      QLocaleData::NumericData::exponent
+      self.uglySide.call(
+          'ritual_set_11QLocaleData11NumericData8exponent', value,
+      )
+
+    @zeroUcs.SET
+    def _setZeroUcs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'char32_t QLocaleData::NumericData::zeroUcs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('zeroUcs', value, int)
+      #  writes the data member char32_t QLocaleData::NumericData::zeroUcs
+      self.uglySide.call(
+          'ritual_set_11QLocaleData11NumericData7zeroUcs', value,
+      )
+
+    @zeroLen.SET
+    def _setZeroLen(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint8 QLocaleData::NumericData::zeroLen'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('zeroLen', value, int)
+      #  writes the data member qint8 QLocaleData::NumericData::zeroLen
+      self.uglySide.call(
+          'ritual_set_11QLocaleData11NumericData7zeroLen', value,
+      )
+
+    @exponentCyrillic.SET
+    def _setExponentCyrillic(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QLocaleData::NumericData::exponentCyrillic'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('exponentCyrillic', value, bool)
+      #  writes the data member bool
+      #      QLocaleData::NumericData::exponentCyrillic
+      self.uglySide.call(
+          'ritual_set_11QLocaleData11NumericData16exponentCyrillic', value,
+      )
+
     @overload(str)
     def setZero(self, zero: str) -> None:
       """
@@ -1041,24 +1812,45 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> NumericData:
+      """
+      Gives a new QLocaleData::NumericData made by Qt's copy constructor: a
+      C++ QLocaleData::NumericData of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QLocaleData.NumericData(self)
+
+    def __deepcopy__(self, memo: dict) -> NumericData:
+      """As '__copy__': C++ copies a QLocaleData::NumericData whole."""
+      return QLocaleData.NumericData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(self, other: QLocaleData.NumericData) -> None:
       """
-      Qt's 'QLocaleData::NumericData::NumericData(const QLocaleData *data,
-      QLocaleData::NumberMode mode)': Qt's library has no name for it, and
-      its code in Qt's source does not compile apart from its file: use of
-      undeclared identifier 'single_character_data'.
+      Notes what was given, for Qt's
+      'QLocaleData::NumericData::NumericData(const QLocaleData::NumericData
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-numericdata.html#NumericData
+
+      Parameters
+      ----------
+
+      other : QLocaleData.NumericData
+        Passed on as a value: Qt reads the C++ QLocaleData::NumericData,
+        which stays Python's own.
       """
-      raise NotImplementedError(
-          "'QLocaleData.NumericData.__init__' has no cute function yet. "
-          "Qt's 'QLocaleData::NumericData::NumericData(const QLocaleData "
-          "*data, QLocaleData::NumberMode mode)': Qt's library has no name "
-          "for it, and its code in Qt's source does not compile apart from "
-          "its file: use of undeclared identifier 'single_character_data'.")
+      #  QLocaleData::NumericData::NumericData(const QLocaleData::NumericData
+      #      &other)
+      self._noteCreation(QLocaleData.NumericData, lambda: Rituals.call(
+          'ritual_ZN11QLocaleData11NumericDataC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1119,8 +1911,10 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QLocaleData::ParsingResult yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QLocaleData::ParsingResult yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QLocaleData::ParsingResult that Python can read are attributes, 1 in all:
+    'state'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1179,6 +1973,13 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QLocaleData::ParsingResult, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    state = Field()
 
     #  Virtual Variables
 
@@ -1186,9 +1987,34 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @state.GET
+    def _getState(self) -> State:
+      """
+      Reads Qt's data member 'QLocaleData::ParsingResult::State
+      QLocaleData::ParsingResult::state'.
+      """
+      #  reads the data member State QLocaleData::ParsingResult::state
+      return QLocaleData.ParsingResult.State(self.uglySide.call(
+          'ritual_get_11QLocaleData13ParsingResult5state',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @state.SET
+    def _setState(self, value: State) -> None:
+      """
+      Writes Qt's data member 'QLocaleData::ParsingResult::State
+      QLocaleData::ParsingResult::state'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, QLocaleData.ParsingResult.State):
+        raise TypeException('state', value, QLocaleData.ParsingResult.State)
+      #  writes the data member State QLocaleData::ParsingResult::state
+      self.uglySide.call(
+          'ritual_set_11QLocaleData13ParsingResult5state', value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1198,9 +2024,60 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ParsingResult:
+      """
+      Gives a new QLocaleData::ParsingResult made by Qt's copy constructor: a
+      C++ QLocaleData::ParsingResult of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QLocaleData.ParsingResult(self)
+
+    def __deepcopy__(self, memo: dict) -> ParsingResult:
+      """As '__copy__': C++ copies a QLocaleData::ParsingResult whole."""
+      return QLocaleData.ParsingResult(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLocaleData::ParsingResult::ParsingResult()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-parsingresult.html#ParsingResult
+      """
+      #  QLocaleData::ParsingResult::ParsingResult()
+      self._noteCreation(QLocaleData.ParsingResult, lambda: Rituals.call(
+          'ritual_ZN11QLocaleData13ParsingResultC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QLocaleData.ParsingResult) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLocaleData::ParsingResult::ParsingResult(const
+      QLocaleData::ParsingResult &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlocaledata-parsingresult.html#ParsingResult
+
+      Parameters
+      ----------
+
+      other : QLocaleData.ParsingResult
+        Passed on as a value: Qt reads the C++ QLocaleData::ParsingResult,
+        which stays Python's own.
+      """
+      #  QLocaleData::ParsingResult::ParsingResult(const
+      #      QLocaleData::ParsingResult &other)
+      self._noteCreation(QLocaleData.ParsingResult, lambda: Rituals.call(
+          'ritual_ZN11QLocaleData13ParsingResultC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1272,12 +2149,902 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLocaleData, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_language_id = Field()
+  m_script_id = Field()
+  m_territory_id = Field()
+  m_startListPattern_idx = Field()
+  m_midListPattern_idx = Field()
+  m_endListPattern_idx = Field()
+  m_pairListPattern_idx = Field()
+  m_listDelimit_idx = Field()
+  m_decimalSeparator_idx = Field()
+  m_groupDelim_idx = Field()
+  m_percent_idx = Field()
+  m_zero_idx = Field()
+  m_minus_idx = Field()
+  m_plus_idx = Field()
+  m_exponential_idx = Field()
+  m_quoteStart_idx = Field()
+  m_quoteEnd_idx = Field()
+  m_quoteStartAlternate_idx = Field()
+  m_quoteEndAlternate_idx = Field()
+  m_longDateFormat_idx = Field()
+  m_shortDateFormat_idx = Field()
+  m_longTimeFormat_idx = Field()
+  m_shortTimeFormat_idx = Field()
+  m_longDayNamesStandalone_idx = Field()
+  m_longDayNames_idx = Field()
+  m_shortDayNamesStandalone_idx = Field()
+  m_shortDayNames_idx = Field()
+  m_narrowDayNamesStandalone_idx = Field()
+  m_narrowDayNames_idx = Field()
+  m_anteMeridiem_idx = Field()
+  m_postMeridiem_idx = Field()
+  m_byteCount_idx = Field()
+  m_byteAmountSI_idx = Field()
+  m_byteAmountIEC_idx = Field()
+  m_currencySymbol_idx = Field()
+  m_currencyDisplayName_idx = Field()
+  m_currencyFormat_idx = Field()
+  m_currencyFormatNegative_idx = Field()
+  m_endonymLanguage_idx = Field()
+  m_endonymTerritory_idx = Field()
+  m_startListPattern_size = Field()
+  m_midListPattern_size = Field()
+  m_endListPattern_size = Field()
+  m_pairListPattern_size = Field()
+  m_listDelimit_size = Field()
+  m_decimalSeparator_size = Field()
+  m_groupDelim_size = Field()
+  m_percent_size = Field()
+  m_zero_size = Field()
+  m_minus_size = Field()
+  m_plus_size = Field()
+  m_exponential_size = Field()
+  m_quoteStart_size = Field()
+  m_quoteEnd_size = Field()
+  m_quoteStartAlternate_size = Field()
+  m_quoteEndAlternate_size = Field()
+  m_longDateFormat_size = Field()
+  m_shortDateFormat_size = Field()
+  m_longTimeFormat_size = Field()
+  m_shortTimeFormat_size = Field()
+  m_longDayNamesStandalone_size = Field()
+  m_longDayNames_size = Field()
+  m_shortDayNamesStandalone_size = Field()
+  m_shortDayNames_size = Field()
+  m_narrowDayNamesStandalone_size = Field()
+  m_narrowDayNames_size = Field()
+  m_anteMeridiem_size = Field()
+  m_postMeridiem_size = Field()
+  m_byteCount_size = Field()
+  m_byteAmountSI_size = Field()
+  m_byteAmountIEC_size = Field()
+  m_currencySymbol_size = Field()
+  m_currencyDisplayName_size = Field()
+  m_currencyFormat_size = Field()
+  m_currencyFormatNegative_size = Field()
+  m_endonymLanguage_size = Field()
+  m_endonymTerritory_size = Field()
+  m_currency_digits = Field()
+  m_currency_rounding = Field()
+  m_first_day_of_week = Field()
+  m_weekend_start = Field()
+  m_weekend_end = Field()
+  m_grouping_first = Field()
+  m_grouping_higher = Field()
+  m_grouping_least = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_language_id.GET
+  def _getM_language_id(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_language_id'.
+    """
+    #  reads the data member quint16 QLocaleData::m_language_id
+    return self.uglySide.call('ritual_get_11QLocaleData13m_language_id')
+
+  @m_script_id.GET
+  def _getM_script_id(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_script_id'.
+    """
+    #  reads the data member quint16 QLocaleData::m_script_id
+    return self.uglySide.call('ritual_get_11QLocaleData11m_script_id')
+
+  @m_territory_id.GET
+  def _getM_territory_id(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_territory_id'.
+    """
+    #  reads the data member quint16 QLocaleData::m_territory_id
+    return self.uglySide.call('ritual_get_11QLocaleData14m_territory_id')
+
+  @m_startListPattern_idx.GET
+  def _getM_startListPattern_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_startListPattern_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_startListPattern_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData22m_startListPattern_idx',
+    )
+
+  @m_midListPattern_idx.GET
+  def _getM_midListPattern_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_midListPattern_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_midListPattern_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData20m_midListPattern_idx',
+    )
+
+  @m_endListPattern_idx.GET
+  def _getM_endListPattern_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_endListPattern_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_endListPattern_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData20m_endListPattern_idx',
+    )
+
+  @m_pairListPattern_idx.GET
+  def _getM_pairListPattern_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_pairListPattern_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_pairListPattern_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData21m_pairListPattern_idx',
+    )
+
+  @m_listDelimit_idx.GET
+  def _getM_listDelimit_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_listDelimit_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_listDelimit_idx
+    return self.uglySide.call('ritual_get_11QLocaleData17m_listDelimit_idx')
+
+  @m_decimalSeparator_idx.GET
+  def _getM_decimalSeparator_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_decimalSeparator_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_decimalSeparator_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData22m_decimalSeparator_idx',
+    )
+
+  @m_groupDelim_idx.GET
+  def _getM_groupDelim_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_groupDelim_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_groupDelim_idx
+    return self.uglySide.call('ritual_get_11QLocaleData16m_groupDelim_idx')
+
+  @m_percent_idx.GET
+  def _getM_percent_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_percent_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_percent_idx
+    return self.uglySide.call('ritual_get_11QLocaleData13m_percent_idx')
+
+  @m_zero_idx.GET
+  def _getM_zero_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_zero_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_zero_idx
+    return self.uglySide.call('ritual_get_11QLocaleData10m_zero_idx')
+
+  @m_minus_idx.GET
+  def _getM_minus_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_minus_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_minus_idx
+    return self.uglySide.call('ritual_get_11QLocaleData11m_minus_idx')
+
+  @m_plus_idx.GET
+  def _getM_plus_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_plus_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_plus_idx
+    return self.uglySide.call('ritual_get_11QLocaleData10m_plus_idx')
+
+  @m_exponential_idx.GET
+  def _getM_exponential_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_exponential_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_exponential_idx
+    return self.uglySide.call('ritual_get_11QLocaleData17m_exponential_idx')
+
+  @m_quoteStart_idx.GET
+  def _getM_quoteStart_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_quoteStart_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_quoteStart_idx
+    return self.uglySide.call('ritual_get_11QLocaleData16m_quoteStart_idx')
+
+  @m_quoteEnd_idx.GET
+  def _getM_quoteEnd_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_quoteEnd_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_quoteEnd_idx
+    return self.uglySide.call('ritual_get_11QLocaleData14m_quoteEnd_idx')
+
+  @m_quoteStartAlternate_idx.GET
+  def _getM_quoteStartAlternate_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_quoteStartAlternate_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_quoteStartAlternate_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData25m_quoteStartAlternate_idx',
+    )
+
+  @m_quoteEndAlternate_idx.GET
+  def _getM_quoteEndAlternate_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_quoteEndAlternate_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_quoteEndAlternate_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData23m_quoteEndAlternate_idx',
+    )
+
+  @m_longDateFormat_idx.GET
+  def _getM_longDateFormat_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_longDateFormat_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_longDateFormat_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData20m_longDateFormat_idx',
+    )
+
+  @m_shortDateFormat_idx.GET
+  def _getM_shortDateFormat_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_shortDateFormat_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_shortDateFormat_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData21m_shortDateFormat_idx',
+    )
+
+  @m_longTimeFormat_idx.GET
+  def _getM_longTimeFormat_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_longTimeFormat_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_longTimeFormat_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData20m_longTimeFormat_idx',
+    )
+
+  @m_shortTimeFormat_idx.GET
+  def _getM_shortTimeFormat_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_shortTimeFormat_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_shortTimeFormat_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData21m_shortTimeFormat_idx',
+    )
+
+  @m_longDayNamesStandalone_idx.GET
+  def _getM_longDayNamesStandalone_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16
+    QLocaleData::m_longDayNamesStandalone_idx'.
+    """
+    #  reads the data member quint16
+    #      QLocaleData::m_longDayNamesStandalone_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData28m_longDayNamesStandalone_idx',
+    )
+
+  @m_longDayNames_idx.GET
+  def _getM_longDayNames_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_longDayNames_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_longDayNames_idx
+    return self.uglySide.call('ritual_get_11QLocaleData18m_longDayNames_idx')
+
+  @m_shortDayNamesStandalone_idx.GET
+  def _getM_shortDayNamesStandalone_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16
+    QLocaleData::m_shortDayNamesStandalone_idx'.
+    """
+    #  reads the data member quint16
+    #      QLocaleData::m_shortDayNamesStandalone_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData29m_shortDayNamesStandalone_idx',
+    )
+
+  @m_shortDayNames_idx.GET
+  def _getM_shortDayNames_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_shortDayNames_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_shortDayNames_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData19m_shortDayNames_idx',
+    )
+
+  @m_narrowDayNamesStandalone_idx.GET
+  def _getM_narrowDayNamesStandalone_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16
+    QLocaleData::m_narrowDayNamesStandalone_idx'.
+    """
+    #  reads the data member quint16
+    #      QLocaleData::m_narrowDayNamesStandalone_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData30m_narrowDayNamesStandalone_idx',
+    )
+
+  @m_narrowDayNames_idx.GET
+  def _getM_narrowDayNames_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_narrowDayNames_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_narrowDayNames_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData20m_narrowDayNames_idx',
+    )
+
+  @m_anteMeridiem_idx.GET
+  def _getM_anteMeridiem_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_anteMeridiem_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_anteMeridiem_idx
+    return self.uglySide.call('ritual_get_11QLocaleData18m_anteMeridiem_idx')
+
+  @m_postMeridiem_idx.GET
+  def _getM_postMeridiem_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_postMeridiem_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_postMeridiem_idx
+    return self.uglySide.call('ritual_get_11QLocaleData18m_postMeridiem_idx')
+
+  @m_byteCount_idx.GET
+  def _getM_byteCount_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_byteCount_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_byteCount_idx
+    return self.uglySide.call('ritual_get_11QLocaleData15m_byteCount_idx')
+
+  @m_byteAmountSI_idx.GET
+  def _getM_byteAmountSI_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_byteAmountSI_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_byteAmountSI_idx
+    return self.uglySide.call('ritual_get_11QLocaleData18m_byteAmountSI_idx')
+
+  @m_byteAmountIEC_idx.GET
+  def _getM_byteAmountIEC_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_byteAmountIEC_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_byteAmountIEC_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData19m_byteAmountIEC_idx',
+    )
+
+  @m_currencySymbol_idx.GET
+  def _getM_currencySymbol_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_currencySymbol_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_currencySymbol_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData20m_currencySymbol_idx',
+    )
+
+  @m_currencyDisplayName_idx.GET
+  def _getM_currencyDisplayName_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_currencyDisplayName_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_currencyDisplayName_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData25m_currencyDisplayName_idx',
+    )
+
+  @m_currencyFormat_idx.GET
+  def _getM_currencyFormat_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_currencyFormat_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_currencyFormat_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData20m_currencyFormat_idx',
+    )
+
+  @m_currencyFormatNegative_idx.GET
+  def _getM_currencyFormatNegative_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16
+    QLocaleData::m_currencyFormatNegative_idx'.
+    """
+    #  reads the data member quint16
+    #      QLocaleData::m_currencyFormatNegative_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData28m_currencyFormatNegative_idx',
+    )
+
+  @m_endonymLanguage_idx.GET
+  def _getM_endonymLanguage_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_endonymLanguage_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_endonymLanguage_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData21m_endonymLanguage_idx',
+    )
+
+  @m_endonymTerritory_idx.GET
+  def _getM_endonymTerritory_idx(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QLocaleData::m_endonymTerritory_idx'.
+    """
+    #  reads the data member quint16 QLocaleData::m_endonymTerritory_idx
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData22m_endonymTerritory_idx',
+    )
+
+  @m_startListPattern_size.GET
+  def _getM_startListPattern_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_startListPattern_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_startListPattern_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData23m_startListPattern_size',
+    )
+
+  @m_midListPattern_size.GET
+  def _getM_midListPattern_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_midListPattern_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_midListPattern_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData21m_midListPattern_size',
+    )
+
+  @m_endListPattern_size.GET
+  def _getM_endListPattern_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_endListPattern_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_endListPattern_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData21m_endListPattern_size',
+    )
+
+  @m_pairListPattern_size.GET
+  def _getM_pairListPattern_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_pairListPattern_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_pairListPattern_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData22m_pairListPattern_size',
+    )
+
+  @m_listDelimit_size.GET
+  def _getM_listDelimit_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_listDelimit_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_listDelimit_size
+    return self.uglySide.call('ritual_get_11QLocaleData18m_listDelimit_size')
+
+  @m_decimalSeparator_size.GET
+  def _getM_decimalSeparator_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_decimalSeparator_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_decimalSeparator_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData23m_decimalSeparator_size',
+    )
+
+  @m_groupDelim_size.GET
+  def _getM_groupDelim_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_groupDelim_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_groupDelim_size
+    return self.uglySide.call('ritual_get_11QLocaleData17m_groupDelim_size')
+
+  @m_percent_size.GET
+  def _getM_percent_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_percent_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_percent_size
+    return self.uglySide.call('ritual_get_11QLocaleData14m_percent_size')
+
+  @m_zero_size.GET
+  def _getM_zero_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_zero_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_zero_size
+    return self.uglySide.call('ritual_get_11QLocaleData11m_zero_size')
+
+  @m_minus_size.GET
+  def _getM_minus_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_minus_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_minus_size
+    return self.uglySide.call('ritual_get_11QLocaleData12m_minus_size')
+
+  @m_plus_size.GET
+  def _getM_plus_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_plus_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_plus_size
+    return self.uglySide.call('ritual_get_11QLocaleData11m_plus_size')
+
+  @m_exponential_size.GET
+  def _getM_exponential_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_exponential_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_exponential_size
+    return self.uglySide.call('ritual_get_11QLocaleData18m_exponential_size')
+
+  @m_quoteStart_size.GET
+  def _getM_quoteStart_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_quoteStart_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_quoteStart_size
+    return self.uglySide.call('ritual_get_11QLocaleData17m_quoteStart_size')
+
+  @m_quoteEnd_size.GET
+  def _getM_quoteEnd_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_quoteEnd_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_quoteEnd_size
+    return self.uglySide.call('ritual_get_11QLocaleData15m_quoteEnd_size')
+
+  @m_quoteStartAlternate_size.GET
+  def _getM_quoteStartAlternate_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_quoteStartAlternate_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_quoteStartAlternate_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData26m_quoteStartAlternate_size',
+    )
+
+  @m_quoteEndAlternate_size.GET
+  def _getM_quoteEndAlternate_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_quoteEndAlternate_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_quoteEndAlternate_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData24m_quoteEndAlternate_size',
+    )
+
+  @m_longDateFormat_size.GET
+  def _getM_longDateFormat_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_longDateFormat_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_longDateFormat_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData21m_longDateFormat_size',
+    )
+
+  @m_shortDateFormat_size.GET
+  def _getM_shortDateFormat_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_shortDateFormat_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_shortDateFormat_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData22m_shortDateFormat_size',
+    )
+
+  @m_longTimeFormat_size.GET
+  def _getM_longTimeFormat_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_longTimeFormat_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_longTimeFormat_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData21m_longTimeFormat_size',
+    )
+
+  @m_shortTimeFormat_size.GET
+  def _getM_shortTimeFormat_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_shortTimeFormat_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_shortTimeFormat_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData22m_shortTimeFormat_size',
+    )
+
+  @m_longDayNamesStandalone_size.GET
+  def _getM_longDayNamesStandalone_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QLocaleData::m_longDayNamesStandalone_size'.
+    """
+    #  reads the data member quint8
+    #      QLocaleData::m_longDayNamesStandalone_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData29m_longDayNamesStandalone_size',
+    )
+
+  @m_longDayNames_size.GET
+  def _getM_longDayNames_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_longDayNames_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_longDayNames_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData19m_longDayNames_size',
+    )
+
+  @m_shortDayNamesStandalone_size.GET
+  def _getM_shortDayNamesStandalone_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QLocaleData::m_shortDayNamesStandalone_size'.
+    """
+    #  reads the data member quint8
+    #      QLocaleData::m_shortDayNamesStandalone_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData30m_shortDayNamesStandalone_size',
+    )
+
+  @m_shortDayNames_size.GET
+  def _getM_shortDayNames_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_shortDayNames_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_shortDayNames_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData20m_shortDayNames_size',
+    )
+
+  @m_narrowDayNamesStandalone_size.GET
+  def _getM_narrowDayNamesStandalone_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QLocaleData::m_narrowDayNamesStandalone_size'.
+    """
+    #  reads the data member quint8
+    #      QLocaleData::m_narrowDayNamesStandalone_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData31m_narrowDayNamesStandalone_size',
+    )
+
+  @m_narrowDayNames_size.GET
+  def _getM_narrowDayNames_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_narrowDayNames_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_narrowDayNames_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData21m_narrowDayNames_size',
+    )
+
+  @m_anteMeridiem_size.GET
+  def _getM_anteMeridiem_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_anteMeridiem_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_anteMeridiem_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData19m_anteMeridiem_size',
+    )
+
+  @m_postMeridiem_size.GET
+  def _getM_postMeridiem_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_postMeridiem_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_postMeridiem_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData19m_postMeridiem_size',
+    )
+
+  @m_byteCount_size.GET
+  def _getM_byteCount_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_byteCount_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_byteCount_size
+    return self.uglySide.call('ritual_get_11QLocaleData16m_byteCount_size')
+
+  @m_byteAmountSI_size.GET
+  def _getM_byteAmountSI_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_byteAmountSI_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_byteAmountSI_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData19m_byteAmountSI_size',
+    )
+
+  @m_byteAmountIEC_size.GET
+  def _getM_byteAmountIEC_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_byteAmountIEC_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_byteAmountIEC_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData20m_byteAmountIEC_size',
+    )
+
+  @m_currencySymbol_size.GET
+  def _getM_currencySymbol_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_currencySymbol_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_currencySymbol_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData21m_currencySymbol_size',
+    )
+
+  @m_currencyDisplayName_size.GET
+  def _getM_currencyDisplayName_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_currencyDisplayName_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_currencyDisplayName_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData26m_currencyDisplayName_size',
+    )
+
+  @m_currencyFormat_size.GET
+  def _getM_currencyFormat_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_currencyFormat_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_currencyFormat_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData21m_currencyFormat_size',
+    )
+
+  @m_currencyFormatNegative_size.GET
+  def _getM_currencyFormatNegative_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QLocaleData::m_currencyFormatNegative_size'.
+    """
+    #  reads the data member quint8
+    #      QLocaleData::m_currencyFormatNegative_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData29m_currencyFormatNegative_size',
+    )
+
+  @m_endonymLanguage_size.GET
+  def _getM_endonymLanguage_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_endonymLanguage_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_endonymLanguage_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData22m_endonymLanguage_size',
+    )
+
+  @m_endonymTerritory_size.GET
+  def _getM_endonymTerritory_size(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_endonymTerritory_size'.
+    """
+    #  reads the data member quint8 QLocaleData::m_endonymTerritory_size
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData23m_endonymTerritory_size',
+    )
+
+  @m_currency_digits.GET
+  def _getM_currency_digits(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_currency_digits'.
+    """
+    #  reads the data member quint8 QLocaleData::m_currency_digits
+    return self.uglySide.call('ritual_get_11QLocaleData17m_currency_digits')
+
+  @m_currency_rounding.GET
+  def _getM_currency_rounding(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_currency_rounding'.
+    """
+    #  reads the data member quint8 QLocaleData::m_currency_rounding
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData19m_currency_rounding',
+    )
+
+  @m_first_day_of_week.GET
+  def _getM_first_day_of_week(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_first_day_of_week'.
+    """
+    #  reads the data member quint8 QLocaleData::m_first_day_of_week
+    return self.uglySide.call(
+        'ritual_get_11QLocaleData19m_first_day_of_week',
+    )
+
+  @m_weekend_start.GET
+  def _getM_weekend_start(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_weekend_start'.
+    """
+    #  reads the data member quint8 QLocaleData::m_weekend_start
+    return self.uglySide.call('ritual_get_11QLocaleData15m_weekend_start')
+
+  @m_weekend_end.GET
+  def _getM_weekend_end(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_weekend_end'.
+    """
+    #  reads the data member quint8 QLocaleData::m_weekend_end
+    return self.uglySide.call('ritual_get_11QLocaleData13m_weekend_end')
+
+  @m_grouping_first.GET
+  def _getM_grouping_first(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_grouping_first'.
+    """
+    #  reads the data member quint8 QLocaleData::m_grouping_first
+    return self.uglySide.call('ritual_get_11QLocaleData16m_grouping_first')
+
+  @m_grouping_higher.GET
+  def _getM_grouping_higher(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_grouping_higher'.
+    """
+    #  reads the data member quint8 QLocaleData::m_grouping_higher
+    return self.uglySide.call('ritual_get_11QLocaleData17m_grouping_higher')
+
+  @m_grouping_least.GET
+  def _getM_grouping_least(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QLocaleData::m_grouping_least'.
+    """
+    #  reads the data member quint8 QLocaleData::m_grouping_least
+    return self.uglySide.call('ritual_get_11QLocaleData16m_grouping_least')
 
   @overload(str, NumberMode)
   @overload(str, NumberMode, int)
@@ -2031,6 +3798,1061 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_language_id.SET
+  def _setM_language_id(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_language_id'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_language_id', value, int)
+    #  writes the data member quint16 QLocaleData::m_language_id
+    self.uglySide.call('ritual_set_11QLocaleData13m_language_id', value)
+
+  @m_script_id.SET
+  def _setM_script_id(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_script_id'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_script_id', value, int)
+    #  writes the data member quint16 QLocaleData::m_script_id
+    self.uglySide.call('ritual_set_11QLocaleData11m_script_id', value)
+
+  @m_territory_id.SET
+  def _setM_territory_id(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_territory_id'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_territory_id', value, int)
+    #  writes the data member quint16 QLocaleData::m_territory_id
+    self.uglySide.call('ritual_set_11QLocaleData14m_territory_id', value)
+
+  @m_startListPattern_idx.SET
+  def _setM_startListPattern_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_startListPattern_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startListPattern_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_startListPattern_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData22m_startListPattern_idx', value,
+    )
+
+  @m_midListPattern_idx.SET
+  def _setM_midListPattern_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_midListPattern_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_midListPattern_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_midListPattern_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData20m_midListPattern_idx', value,
+    )
+
+  @m_endListPattern_idx.SET
+  def _setM_endListPattern_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_endListPattern_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_endListPattern_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_endListPattern_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData20m_endListPattern_idx', value,
+    )
+
+  @m_pairListPattern_idx.SET
+  def _setM_pairListPattern_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_pairListPattern_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pairListPattern_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_pairListPattern_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData21m_pairListPattern_idx', value,
+    )
+
+  @m_listDelimit_idx.SET
+  def _setM_listDelimit_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_listDelimit_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_listDelimit_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_listDelimit_idx
+    self.uglySide.call('ritual_set_11QLocaleData17m_listDelimit_idx', value)
+
+  @m_decimalSeparator_idx.SET
+  def _setM_decimalSeparator_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_decimalSeparator_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_decimalSeparator_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_decimalSeparator_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData22m_decimalSeparator_idx', value,
+    )
+
+  @m_groupDelim_idx.SET
+  def _setM_groupDelim_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_groupDelim_idx'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_groupDelim_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_groupDelim_idx
+    self.uglySide.call('ritual_set_11QLocaleData16m_groupDelim_idx', value)
+
+  @m_percent_idx.SET
+  def _setM_percent_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_percent_idx'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_percent_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_percent_idx
+    self.uglySide.call('ritual_set_11QLocaleData13m_percent_idx', value)
+
+  @m_zero_idx.SET
+  def _setM_zero_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_zero_idx'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_zero_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_zero_idx
+    self.uglySide.call('ritual_set_11QLocaleData10m_zero_idx', value)
+
+  @m_minus_idx.SET
+  def _setM_minus_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_minus_idx'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_minus_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_minus_idx
+    self.uglySide.call('ritual_set_11QLocaleData11m_minus_idx', value)
+
+  @m_plus_idx.SET
+  def _setM_plus_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_plus_idx'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_plus_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_plus_idx
+    self.uglySide.call('ritual_set_11QLocaleData10m_plus_idx', value)
+
+  @m_exponential_idx.SET
+  def _setM_exponential_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_exponential_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_exponential_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_exponential_idx
+    self.uglySide.call('ritual_set_11QLocaleData17m_exponential_idx', value)
+
+  @m_quoteStart_idx.SET
+  def _setM_quoteStart_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_quoteStart_idx'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_quoteStart_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_quoteStart_idx
+    self.uglySide.call('ritual_set_11QLocaleData16m_quoteStart_idx', value)
+
+  @m_quoteEnd_idx.SET
+  def _setM_quoteEnd_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_quoteEnd_idx'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_quoteEnd_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_quoteEnd_idx
+    self.uglySide.call('ritual_set_11QLocaleData14m_quoteEnd_idx', value)
+
+  @m_quoteStartAlternate_idx.SET
+  def _setM_quoteStartAlternate_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_quoteStartAlternate_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_quoteStartAlternate_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_quoteStartAlternate_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData25m_quoteStartAlternate_idx', value,
+    )
+
+  @m_quoteEndAlternate_idx.SET
+  def _setM_quoteEndAlternate_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_quoteEndAlternate_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_quoteEndAlternate_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_quoteEndAlternate_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData23m_quoteEndAlternate_idx', value,
+    )
+
+  @m_longDateFormat_idx.SET
+  def _setM_longDateFormat_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_longDateFormat_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_longDateFormat_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_longDateFormat_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData20m_longDateFormat_idx', value,
+    )
+
+  @m_shortDateFormat_idx.SET
+  def _setM_shortDateFormat_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_shortDateFormat_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_shortDateFormat_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_shortDateFormat_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData21m_shortDateFormat_idx', value,
+    )
+
+  @m_longTimeFormat_idx.SET
+  def _setM_longTimeFormat_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_longTimeFormat_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_longTimeFormat_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_longTimeFormat_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData20m_longTimeFormat_idx', value,
+    )
+
+  @m_shortTimeFormat_idx.SET
+  def _setM_shortTimeFormat_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_shortTimeFormat_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_shortTimeFormat_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_shortTimeFormat_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData21m_shortTimeFormat_idx', value,
+    )
+
+  @m_longDayNamesStandalone_idx.SET
+  def _setM_longDayNamesStandalone_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16
+    QLocaleData::m_longDayNamesStandalone_idx'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_longDayNamesStandalone_idx', value, int)
+    #  writes the data member quint16
+    #      QLocaleData::m_longDayNamesStandalone_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData28m_longDayNamesStandalone_idx', value,
+    )
+
+  @m_longDayNames_idx.SET
+  def _setM_longDayNames_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_longDayNames_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_longDayNames_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_longDayNames_idx
+    self.uglySide.call('ritual_set_11QLocaleData18m_longDayNames_idx', value)
+
+  @m_shortDayNamesStandalone_idx.SET
+  def _setM_shortDayNamesStandalone_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16
+    QLocaleData::m_shortDayNamesStandalone_idx'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_shortDayNamesStandalone_idx', value, int)
+    #  writes the data member quint16
+    #      QLocaleData::m_shortDayNamesStandalone_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData29m_shortDayNamesStandalone_idx', value,
+    )
+
+  @m_shortDayNames_idx.SET
+  def _setM_shortDayNames_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_shortDayNames_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_shortDayNames_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_shortDayNames_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData19m_shortDayNames_idx', value,
+    )
+
+  @m_narrowDayNamesStandalone_idx.SET
+  def _setM_narrowDayNamesStandalone_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16
+    QLocaleData::m_narrowDayNamesStandalone_idx'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_narrowDayNamesStandalone_idx', value, int)
+    #  writes the data member quint16
+    #      QLocaleData::m_narrowDayNamesStandalone_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData30m_narrowDayNamesStandalone_idx', value,
+    )
+
+  @m_narrowDayNames_idx.SET
+  def _setM_narrowDayNames_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_narrowDayNames_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_narrowDayNames_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_narrowDayNames_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData20m_narrowDayNames_idx', value,
+    )
+
+  @m_anteMeridiem_idx.SET
+  def _setM_anteMeridiem_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_anteMeridiem_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_anteMeridiem_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_anteMeridiem_idx
+    self.uglySide.call('ritual_set_11QLocaleData18m_anteMeridiem_idx', value)
+
+  @m_postMeridiem_idx.SET
+  def _setM_postMeridiem_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_postMeridiem_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_postMeridiem_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_postMeridiem_idx
+    self.uglySide.call('ritual_set_11QLocaleData18m_postMeridiem_idx', value)
+
+  @m_byteCount_idx.SET
+  def _setM_byteCount_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_byteCount_idx'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_byteCount_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_byteCount_idx
+    self.uglySide.call('ritual_set_11QLocaleData15m_byteCount_idx', value)
+
+  @m_byteAmountSI_idx.SET
+  def _setM_byteAmountSI_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_byteAmountSI_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_byteAmountSI_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_byteAmountSI_idx
+    self.uglySide.call('ritual_set_11QLocaleData18m_byteAmountSI_idx', value)
+
+  @m_byteAmountIEC_idx.SET
+  def _setM_byteAmountIEC_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_byteAmountIEC_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_byteAmountIEC_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_byteAmountIEC_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData19m_byteAmountIEC_idx', value,
+    )
+
+  @m_currencySymbol_idx.SET
+  def _setM_currencySymbol_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_currencySymbol_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currencySymbol_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_currencySymbol_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData20m_currencySymbol_idx', value,
+    )
+
+  @m_currencyDisplayName_idx.SET
+  def _setM_currencyDisplayName_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_currencyDisplayName_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currencyDisplayName_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_currencyDisplayName_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData25m_currencyDisplayName_idx', value,
+    )
+
+  @m_currencyFormat_idx.SET
+  def _setM_currencyFormat_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_currencyFormat_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currencyFormat_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_currencyFormat_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData20m_currencyFormat_idx', value,
+    )
+
+  @m_currencyFormatNegative_idx.SET
+  def _setM_currencyFormatNegative_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16
+    QLocaleData::m_currencyFormatNegative_idx'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currencyFormatNegative_idx', value, int)
+    #  writes the data member quint16
+    #      QLocaleData::m_currencyFormatNegative_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData28m_currencyFormatNegative_idx', value,
+    )
+
+  @m_endonymLanguage_idx.SET
+  def _setM_endonymLanguage_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_endonymLanguage_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_endonymLanguage_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_endonymLanguage_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData21m_endonymLanguage_idx', value,
+    )
+
+  @m_endonymTerritory_idx.SET
+  def _setM_endonymTerritory_idx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QLocaleData::m_endonymTerritory_idx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_endonymTerritory_idx', value, int)
+    #  writes the data member quint16 QLocaleData::m_endonymTerritory_idx
+    self.uglySide.call(
+        'ritual_set_11QLocaleData22m_endonymTerritory_idx', value,
+    )
+
+  @m_startListPattern_size.SET
+  def _setM_startListPattern_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_startListPattern_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startListPattern_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_startListPattern_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData23m_startListPattern_size', value,
+    )
+
+  @m_midListPattern_size.SET
+  def _setM_midListPattern_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_midListPattern_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_midListPattern_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_midListPattern_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData21m_midListPattern_size', value,
+    )
+
+  @m_endListPattern_size.SET
+  def _setM_endListPattern_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_endListPattern_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_endListPattern_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_endListPattern_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData21m_endListPattern_size', value,
+    )
+
+  @m_pairListPattern_size.SET
+  def _setM_pairListPattern_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_pairListPattern_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pairListPattern_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_pairListPattern_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData22m_pairListPattern_size', value,
+    )
+
+  @m_listDelimit_size.SET
+  def _setM_listDelimit_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_listDelimit_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_listDelimit_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_listDelimit_size
+    self.uglySide.call('ritual_set_11QLocaleData18m_listDelimit_size', value)
+
+  @m_decimalSeparator_size.SET
+  def _setM_decimalSeparator_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_decimalSeparator_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_decimalSeparator_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_decimalSeparator_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData23m_decimalSeparator_size', value,
+    )
+
+  @m_groupDelim_size.SET
+  def _setM_groupDelim_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_groupDelim_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_groupDelim_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_groupDelim_size
+    self.uglySide.call('ritual_set_11QLocaleData17m_groupDelim_size', value)
+
+  @m_percent_size.SET
+  def _setM_percent_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_percent_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_percent_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_percent_size
+    self.uglySide.call('ritual_set_11QLocaleData14m_percent_size', value)
+
+  @m_zero_size.SET
+  def _setM_zero_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_zero_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_zero_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_zero_size
+    self.uglySide.call('ritual_set_11QLocaleData11m_zero_size', value)
+
+  @m_minus_size.SET
+  def _setM_minus_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_minus_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_minus_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_minus_size
+    self.uglySide.call('ritual_set_11QLocaleData12m_minus_size', value)
+
+  @m_plus_size.SET
+  def _setM_plus_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_plus_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_plus_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_plus_size
+    self.uglySide.call('ritual_set_11QLocaleData11m_plus_size', value)
+
+  @m_exponential_size.SET
+  def _setM_exponential_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_exponential_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_exponential_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_exponential_size
+    self.uglySide.call('ritual_set_11QLocaleData18m_exponential_size', value)
+
+  @m_quoteStart_size.SET
+  def _setM_quoteStart_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_quoteStart_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_quoteStart_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_quoteStart_size
+    self.uglySide.call('ritual_set_11QLocaleData17m_quoteStart_size', value)
+
+  @m_quoteEnd_size.SET
+  def _setM_quoteEnd_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_quoteEnd_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_quoteEnd_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_quoteEnd_size
+    self.uglySide.call('ritual_set_11QLocaleData15m_quoteEnd_size', value)
+
+  @m_quoteStartAlternate_size.SET
+  def _setM_quoteStartAlternate_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_quoteStartAlternate_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_quoteStartAlternate_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_quoteStartAlternate_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData26m_quoteStartAlternate_size', value,
+    )
+
+  @m_quoteEndAlternate_size.SET
+  def _setM_quoteEndAlternate_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_quoteEndAlternate_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_quoteEndAlternate_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_quoteEndAlternate_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData24m_quoteEndAlternate_size', value,
+    )
+
+  @m_longDateFormat_size.SET
+  def _setM_longDateFormat_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_longDateFormat_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_longDateFormat_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_longDateFormat_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData21m_longDateFormat_size', value,
+    )
+
+  @m_shortDateFormat_size.SET
+  def _setM_shortDateFormat_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_shortDateFormat_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_shortDateFormat_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_shortDateFormat_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData22m_shortDateFormat_size', value,
+    )
+
+  @m_longTimeFormat_size.SET
+  def _setM_longTimeFormat_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_longTimeFormat_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_longTimeFormat_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_longTimeFormat_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData21m_longTimeFormat_size', value,
+    )
+
+  @m_shortTimeFormat_size.SET
+  def _setM_shortTimeFormat_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_shortTimeFormat_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_shortTimeFormat_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_shortTimeFormat_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData22m_shortTimeFormat_size', value,
+    )
+
+  @m_longDayNamesStandalone_size.SET
+  def _setM_longDayNamesStandalone_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QLocaleData::m_longDayNamesStandalone_size'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_longDayNamesStandalone_size', value, int)
+    #  writes the data member quint8
+    #      QLocaleData::m_longDayNamesStandalone_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData29m_longDayNamesStandalone_size', value,
+    )
+
+  @m_longDayNames_size.SET
+  def _setM_longDayNames_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_longDayNames_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_longDayNames_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_longDayNames_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData19m_longDayNames_size', value,
+    )
+
+  @m_shortDayNamesStandalone_size.SET
+  def _setM_shortDayNamesStandalone_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QLocaleData::m_shortDayNamesStandalone_size'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_shortDayNamesStandalone_size', value, int)
+    #  writes the data member quint8
+    #      QLocaleData::m_shortDayNamesStandalone_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData30m_shortDayNamesStandalone_size', value,
+    )
+
+  @m_shortDayNames_size.SET
+  def _setM_shortDayNames_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_shortDayNames_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_shortDayNames_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_shortDayNames_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData20m_shortDayNames_size', value,
+    )
+
+  @m_narrowDayNamesStandalone_size.SET
+  def _setM_narrowDayNamesStandalone_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QLocaleData::m_narrowDayNamesStandalone_size'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_narrowDayNamesStandalone_size', value, int)
+    #  writes the data member quint8
+    #      QLocaleData::m_narrowDayNamesStandalone_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData31m_narrowDayNamesStandalone_size', value,
+    )
+
+  @m_narrowDayNames_size.SET
+  def _setM_narrowDayNames_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_narrowDayNames_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_narrowDayNames_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_narrowDayNames_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData21m_narrowDayNames_size', value,
+    )
+
+  @m_anteMeridiem_size.SET
+  def _setM_anteMeridiem_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_anteMeridiem_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_anteMeridiem_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_anteMeridiem_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData19m_anteMeridiem_size', value,
+    )
+
+  @m_postMeridiem_size.SET
+  def _setM_postMeridiem_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_postMeridiem_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_postMeridiem_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_postMeridiem_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData19m_postMeridiem_size', value,
+    )
+
+  @m_byteCount_size.SET
+  def _setM_byteCount_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_byteCount_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_byteCount_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_byteCount_size
+    self.uglySide.call('ritual_set_11QLocaleData16m_byteCount_size', value)
+
+  @m_byteAmountSI_size.SET
+  def _setM_byteAmountSI_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_byteAmountSI_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_byteAmountSI_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_byteAmountSI_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData19m_byteAmountSI_size', value,
+    )
+
+  @m_byteAmountIEC_size.SET
+  def _setM_byteAmountIEC_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_byteAmountIEC_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_byteAmountIEC_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_byteAmountIEC_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData20m_byteAmountIEC_size', value,
+    )
+
+  @m_currencySymbol_size.SET
+  def _setM_currencySymbol_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_currencySymbol_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currencySymbol_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_currencySymbol_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData21m_currencySymbol_size', value,
+    )
+
+  @m_currencyDisplayName_size.SET
+  def _setM_currencyDisplayName_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_currencyDisplayName_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currencyDisplayName_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_currencyDisplayName_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData26m_currencyDisplayName_size', value,
+    )
+
+  @m_currencyFormat_size.SET
+  def _setM_currencyFormat_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_currencyFormat_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currencyFormat_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_currencyFormat_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData21m_currencyFormat_size', value,
+    )
+
+  @m_currencyFormatNegative_size.SET
+  def _setM_currencyFormatNegative_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QLocaleData::m_currencyFormatNegative_size'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currencyFormatNegative_size', value, int)
+    #  writes the data member quint8
+    #      QLocaleData::m_currencyFormatNegative_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData29m_currencyFormatNegative_size', value,
+    )
+
+  @m_endonymLanguage_size.SET
+  def _setM_endonymLanguage_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_endonymLanguage_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_endonymLanguage_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_endonymLanguage_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData22m_endonymLanguage_size', value,
+    )
+
+  @m_endonymTerritory_size.SET
+  def _setM_endonymTerritory_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_endonymTerritory_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_endonymTerritory_size', value, int)
+    #  writes the data member quint8 QLocaleData::m_endonymTerritory_size
+    self.uglySide.call(
+        'ritual_set_11QLocaleData23m_endonymTerritory_size', value,
+    )
+
+  @m_currency_digits.SET
+  def _setM_currency_digits(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_currency_digits'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currency_digits', value, int)
+    #  writes the data member quint8 QLocaleData::m_currency_digits
+    self.uglySide.call('ritual_set_11QLocaleData17m_currency_digits', value)
+
+  @m_currency_rounding.SET
+  def _setM_currency_rounding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_currency_rounding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currency_rounding', value, int)
+    #  writes the data member quint8 QLocaleData::m_currency_rounding
+    self.uglySide.call(
+        'ritual_set_11QLocaleData19m_currency_rounding', value,
+    )
+
+  @m_first_day_of_week.SET
+  def _setM_first_day_of_week(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_first_day_of_week'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_first_day_of_week', value, int)
+    #  writes the data member quint8 QLocaleData::m_first_day_of_week
+    self.uglySide.call(
+        'ritual_set_11QLocaleData19m_first_day_of_week', value,
+    )
+
+  @m_weekend_start.SET
+  def _setM_weekend_start(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_weekend_start'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_weekend_start', value, int)
+    #  writes the data member quint8 QLocaleData::m_weekend_start
+    self.uglySide.call('ritual_set_11QLocaleData15m_weekend_start', value)
+
+  @m_weekend_end.SET
+  def _setM_weekend_end(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_weekend_end'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_weekend_end', value, int)
+    #  writes the data member quint8 QLocaleData::m_weekend_end
+    self.uglySide.call('ritual_set_11QLocaleData13m_weekend_end', value)
+
+  @m_grouping_first.SET
+  def _setM_grouping_first(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_grouping_first'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_grouping_first', value, int)
+    #  writes the data member quint8 QLocaleData::m_grouping_first
+    self.uglySide.call('ritual_set_11QLocaleData16m_grouping_first', value)
+
+  @m_grouping_higher.SET
+  def _setM_grouping_higher(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_grouping_higher'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_grouping_higher', value, int)
+    #  writes the data member quint8 QLocaleData::m_grouping_higher
+    self.uglySide.call('ritual_set_11QLocaleData17m_grouping_higher', value)
+
+  @m_grouping_least.SET
+  def _setM_grouping_least(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QLocaleData::m_grouping_least'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_grouping_least', value, int)
+    #  writes the data member quint8 QLocaleData::m_grouping_least
+    self.uglySide.call('ritual_set_11QLocaleData16m_grouping_least', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2039,9 +4861,53 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLocaleData:
+    """
+    Gives a new QLocaleData made by Qt's copy constructor: a C++ QLocaleData
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QLocaleData(self)
+
+  def __deepcopy__(self, memo: dict) -> QLocaleData:
+    """As '__copy__': C++ copies a QLocaleData whole."""
+    return QLocaleData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QLocaleData::QLocaleData()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocaledata.html#QLocaleData
+    """
+    #  QLocaleData::QLocaleData()
+    self._noteCreation(QLocaleData, lambda: Rituals.call(
+        'ritual_ZN11QLocaleDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLocaleData) -> None:
+    """
+    Notes what was given, for Qt's 'QLocaleData::QLocaleData(const
+    QLocaleData &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocaledata.html#QLocaleData
+
+    Parameters
+    ----------
+
+    other : QLocaleData
+      Passed on as a value: Qt reads the C++ QLocaleData, which stays
+      Python's own.
+    """
+    #  QLocaleData::QLocaleData(const QLocaleData &other)
+    self._noteCreation(QLocaleData, lambda: Rituals.call(
+        'ritual_ZN11QLocaleDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

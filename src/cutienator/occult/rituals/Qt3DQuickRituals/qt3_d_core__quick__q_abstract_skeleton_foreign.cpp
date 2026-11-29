@@ -28,3 +28,21 @@ void ritual_ZN8Qt3DCore5Quick24QAbstractSkeletonForeignD1Ev(
     Qt3DCore::Quick::QAbstractSkeletonForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DCore::Quick::QAbstractSkeletonForeign::QAbstractSkeletonForeign()
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QAbstractSkeletonForeign *ritual_ZN8Qt3DCore5Quick24QAbstractSkeletonForeignC1Ev() {
+  return new Qt3DCore::Quick::QAbstractSkeletonForeign();
+}
+
+//  Qt3DCore::Quick::QAbstractSkeletonForeign::QAbstractSkeletonForeign(const
+//      Qt3DCore::Quick::QAbstractSkeletonForeign &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QAbstractSkeletonForeign *ritual_ZN8Qt3DCore5Quick24QAbstractSkeletonForeignC1ERKS1_(
+    const Qt3DCore::Quick::QAbstractSkeletonForeign *other) {
+  return new Qt3DCore::Quick::QAbstractSkeletonForeign(*other);
+}

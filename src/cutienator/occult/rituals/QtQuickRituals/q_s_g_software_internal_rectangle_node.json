@@ -127,6 +127,120 @@
     ],
     "ritual_own_ZN32QSGSoftwareInternalRectangleNode6updateEv": [
       "nothing", "address"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode6m_rect": [
+      "address", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode6m_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode7m_color": [
+      "address", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode10m_penColor": [
+      "address", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode10m_penColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode10m_penWidth": [
+      "double", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode10m_penWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode8m_radius": [
+      "double", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode8m_radius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode15m_topLeftRadius": [
+      "double", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode15m_topLeftRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode16m_topRightRadius": [
+      "double", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode16m_topRightRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode18m_bottomLeftRadius": [
+      "double", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode18m_bottomLeftRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode19m_bottomRightRadius": [
+      "double", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode19m_bottomRightRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode5m_pen": [
+      "address", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode5m_pen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode7m_brush": [
+      "address", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode7m_brush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode14m_cornerPixmap": [
+      "address", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode14m_cornerPixmap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode18m_devicePixelRatio": [
+      "double", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode18m_devicePixelRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode10m_vertical": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode10m_vertical": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode21m_cornerPixmapIsDirty": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode21m_cornerPixmapIsDirty": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode20m_isTopLeftRadiusSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode20m_isTopLeftRadiusSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode21m_isTopRightRadiusSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode21m_isTopRightRadiusSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode23m_isBottomLeftRadiusSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode23m_isBottomLeftRadiusSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_32QSGSoftwareInternalRectangleNode24m_isBottomRightRadiusSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_32QSGSoftwareInternalRectangleNode24m_isBottomRightRadiusSet": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

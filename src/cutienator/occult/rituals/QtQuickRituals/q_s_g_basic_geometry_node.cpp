@@ -132,3 +132,84 @@ bool ritual_take_QSGBasicGeometryNode(
     void *call) {
   return static_cast<CuteQSGBasicGeometryNode *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGGeometry * QSGBasicGeometryNode::m_geometry
+extern "C" Q_DECL_EXPORT
+QSGGeometry *ritual_get_20QSGBasicGeometryNode10m_geometry(
+    QSGBasicGeometryNode *self) {
+  return self->m_geometry;
+}
+
+//  writes the data member QSGGeometry * QSGBasicGeometryNode::m_geometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGBasicGeometryNode10m_geometry(
+    QSGBasicGeometryNode *self,
+    QSGGeometry *value) {
+  self->m_geometry = value;
+}
+
+//  reads the data member int QSGBasicGeometryNode::m_reserved_start_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QSGBasicGeometryNode22m_reserved_start_index(
+    QSGBasicGeometryNode *self) {
+  return self->m_reserved_start_index;
+}
+
+//  writes the data member int QSGBasicGeometryNode::m_reserved_start_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGBasicGeometryNode22m_reserved_start_index(
+    QSGBasicGeometryNode *self,
+    int value) {
+  self->m_reserved_start_index = value;
+}
+
+//  reads the data member int QSGBasicGeometryNode::m_reserved_end_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QSGBasicGeometryNode20m_reserved_end_index(
+    QSGBasicGeometryNode *self) {
+  return self->m_reserved_end_index;
+}
+
+//  writes the data member int QSGBasicGeometryNode::m_reserved_end_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGBasicGeometryNode20m_reserved_end_index(
+    QSGBasicGeometryNode *self,
+    int value) {
+  self->m_reserved_end_index = value;
+}
+
+//  reads the data member const QMatrix4x4 * QSGBasicGeometryNode::m_matrix
+extern "C" Q_DECL_EXPORT
+const QMatrix4x4 *ritual_get_20QSGBasicGeometryNode8m_matrix(
+    QSGBasicGeometryNode *self) {
+  return self->m_matrix;
+}
+
+//  writes the data member const QMatrix4x4 * QSGBasicGeometryNode::m_matrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGBasicGeometryNode8m_matrix(
+    QSGBasicGeometryNode *self,
+    const QMatrix4x4 *value) {
+  self->m_matrix = value;
+}
+
+//  reads the data member const QSGClipNode *
+//      QSGBasicGeometryNode::m_clip_list
+extern "C" Q_DECL_EXPORT
+const QSGClipNode *ritual_get_20QSGBasicGeometryNode11m_clip_list(
+    QSGBasicGeometryNode *self) {
+  return self->m_clip_list;
+}
+
+//  writes the data member const QSGClipNode *
+//      QSGBasicGeometryNode::m_clip_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGBasicGeometryNode11m_clip_list(
+    QSGBasicGeometryNode *self,
+    const QSGClipNode *value) {
+  self->m_clip_list = value;
+}

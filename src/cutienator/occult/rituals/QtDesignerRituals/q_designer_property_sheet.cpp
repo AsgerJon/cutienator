@@ -1175,3 +1175,24 @@ bool ritual_own_ZNK22QDesignerPropertySheet9isEnabledEi(
     int index) {
   return self->QDesignerPropertySheet::isEnabled(index);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerPropertySheetPrivate *
+//      QDesignerPropertySheet::d
+extern "C" Q_DECL_EXPORT
+QDesignerPropertySheetPrivate *ritual_get_22QDesignerPropertySheet1d(
+    QDesignerPropertySheet *self) {
+  return self->d;
+}
+
+//  writes the data member QDesignerPropertySheetPrivate *
+//      QDesignerPropertySheet::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDesignerPropertySheet1d(
+    QDesignerPropertySheet *self,
+    QDesignerPropertySheetPrivate *value) {
+  self->d = value;
+}

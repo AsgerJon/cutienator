@@ -44,6 +44,48 @@
     ],
     "ritual_drop_Qt3DInput_Input_InputSequence__QList_Qt3DCore_QNodeId": [
       "nothing", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input13InputSequence11m_sequences": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input13InputSequence11m_sequences": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input13InputSequence17m_inputsToTrigger": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input13InputSequence17m_inputsToTrigger": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input13InputSequence9m_timeout": [
+      "long long", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input13InputSequence9m_timeout": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_9Qt3DInput5Input13InputSequence16m_buttonInterval": [
+      "long long", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input13InputSequence16m_buttonInterval": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_9Qt3DInput5Input13InputSequence11m_startTime": [
+      "long long", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input13InputSequence11m_startTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_9Qt3DInput5Input13InputSequence15m_lastInputTime": [
+      "long long", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input13InputSequence15m_lastInputTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_9Qt3DInput5Input13InputSequence13m_lastInputId": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input13InputSequence13m_lastInputId": [
+      "nothing", "address", "address"
     ]
   }
 }

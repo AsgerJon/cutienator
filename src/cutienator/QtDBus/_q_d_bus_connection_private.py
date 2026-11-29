@@ -16,11 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QHash, QList, QObject, QStringList
 from . import QDBusConnection
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -66,7 +68,12 @@ class QDBusConnectionPrivate(QObject):
   'dispatchStatusChanged', 'spyHooksFinished', 'serviceOwnerChanged',
   'callWithCallbackFailed', 'connectionCapabilities', 'd', 'q'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QDBusConnectionPrivate that Python can
+  read are attributes, 15 in all: 'ref', 'capabilities', 'name',
+  'baseService', 'serverConnectionNames', 'mode', 'pendingMessages',
+  'lastError', 'serviceNames', 'rootNode', 'cachedMetaObjects',
+  'pendingCalls', 'anonymousAuthenticationAllowed', 'dispatchEnabled',
+  'isAuthenticated'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -171,9 +178,11 @@ class QDBusConnectionPrivate(QObject):
     -----------
 
     Every function of Qt's QDBusConnectionPrivate::ArgMatchRules that has a
-    ritual and that Python can call so far, 1 name in all: '__eq__'. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    ritual and that Python can call so far, 1 name in all: '__eq__'. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QDBusConnectionPrivate::ArgMatchRules that Python can read are
+    attributes, 2 in all: 'args', 'arg0namespace'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -222,6 +231,14 @@ class QDBusConnectionPrivate(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDBusConnectionPrivate::ArgMatchRules, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    args = Field()
+    arg0namespace = Field()
 
     #  Virtual Variables
 
@@ -229,9 +246,73 @@ class QDBusConnectionPrivate(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @args.GET
+    def _getArgs(self) -> QStringList:
+      """
+      Reads Qt's data member 'QStringList
+      QDBusConnectionPrivate::ArgMatchRules::args' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QDBusConnectionPrivate::ArgMatchRules. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QStringList
+      #      QDBusConnectionPrivate::ArgMatchRules::args
+      address = self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate13ArgMatchRules4args',
+      )
+      return QStringList._cuteInside(address, self)
+
+    @arg0namespace.GET
+    def _getArg0namespace(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QDBusConnectionPrivate::ArgMatchRules::arg0namespace'.
+      """
+      #  reads the data member QString
+      #      QDBusConnectionPrivate::ArgMatchRules::arg0namespace
+      return self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate13ArgMatchRules13arg0namespac'
+          'e',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @args.SET
+    def _setArgs(self, value: QStringList) -> None:
+      """
+      Writes Qt's data member 'QStringList
+      QDBusConnectionPrivate::ArgMatchRules::args'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QStringList(value)
+      if not isinstance(value, QStringList):
+        raise TypeException('args', value, QStringList)
+      #  writes the data member QStringList
+      #      QDBusConnectionPrivate::ArgMatchRules::args
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate13ArgMatchRules4args',
+          self._valueOf(value),
+      )
+
+    @arg0namespace.SET
+    def _setArg0namespace(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QDBusConnectionPrivate::ArgMatchRules::arg0namespace'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('arg0namespace', value, str)
+      #  writes the data member QString
+      #      QDBusConnectionPrivate::ArgMatchRules::arg0namespace
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate13ArgMatchRules13arg0namespac'
+          'e',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,6 +321,18 @@ class QDBusConnectionPrivate(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ArgMatchRules:
+      """
+      Gives a new QDBusConnectionPrivate::ArgMatchRules made by Qt's copy
+      constructor: a C++ QDBusConnectionPrivate::ArgMatchRules of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QDBusConnectionPrivate.ArgMatchRules(self)
+
+    def __deepcopy__(self, memo: dict) -> ArgMatchRules:
+      """As '__copy__': C++ copies a QDBusConnectionPrivate::ArgMatchRules whole."""
+      return QDBusConnectionPrivate.ArgMatchRules(self)
 
     @overload(THIS)
     def __eq__(self, other: QDBusConnectionPrivate.ArgMatchRules) -> bool:
@@ -278,6 +371,48 @@ class QDBusConnectionPrivate(QObject):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusConnectionPrivate::ArgMatchRules::ArgMatchRules()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusconnectionprivate-argmatchrules.html
+      """
+      #  QDBusConnectionPrivate::ArgMatchRules::ArgMatchRules()
+      self._noteCreation(
+          QDBusConnectionPrivate.ArgMatchRules, lambda: Rituals.call(
+              'ritual_ZN22QDBusConnectionPrivate13ArgMatchRulesC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QDBusConnectionPrivate.ArgMatchRules) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusConnectionPrivate::ArgMatchRules::ArgMatchRules(const
+      QDBusConnectionPrivate::ArgMatchRules &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusconnectionprivate-argmatchrules.html
+
+      Parameters
+      ----------
+
+      other : QDBusConnectionPrivate.ArgMatchRules
+        Passed on as a value: Qt reads the C++
+        QDBusConnectionPrivate::ArgMatchRules, which stays Python's own.
+      """
+      #  QDBusConnectionPrivate::ArgMatchRules::ArgMatchRules(const
+      #      QDBusConnectionPrivate::ArgMatchRules &other)
+      self._noteCreation(
+          QDBusConnectionPrivate.ArgMatchRules, lambda: Rituals.call(
+              'ritual_ZN22QDBusConnectionPrivate13ArgMatchRulesC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,7 +449,10 @@ class QDBusConnectionPrivate(QObject):
 
     Every function of Qt's QDBusConnectionPrivate::ObjectTreeNode that has a
     ritual and that Python can call so far, 2 names in all: '__lt__',
-    'isActive'. It can be made from Python, in 2 ways; see '__init__'.
+    'isActive'. It can be made from Python, in 3 ways; see '__init__'. The
+    data members of Qt's QDBusConnectionPrivate::ObjectTreeNode that Python
+    can read are attributes, 4 in all: 'name', 'interfaceName', 'flags',
+    'children'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -375,12 +513,76 @@ class QDBusConnectionPrivate(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDBusConnectionPrivate::ObjectTreeNode, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    name = Field()
+    interfaceName = Field()
+    flags = Field()
+    children = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QDBusConnectionPrivate::ObjectTreeNode::name'.
+      """
+      #  reads the data member QString
+      #      QDBusConnectionPrivate::ObjectTreeNode::name
+      return self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate14ObjectTreeNode4name',
+      )
+
+    @interfaceName.GET
+    def _getInterfaceName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QDBusConnectionPrivate::ObjectTreeNode::interfaceName'.
+      """
+      #  reads the data member QString
+      #      QDBusConnectionPrivate::ObjectTreeNode::interfaceName
+      return self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate14ObjectTreeNode13interfaceNa'
+          'me',
+      )
+
+    @flags.GET
+    def _getFlags(self) -> QDBusConnection.RegisterOptions:
+      """
+      Reads Qt's data member 'QDBusConnection::RegisterOptions
+      QDBusConnectionPrivate::ObjectTreeNode::flags'.
+      """
+      #  reads the data member QDBusConnection::RegisterOptions
+      #      QDBusConnectionPrivate::ObjectTreeNode::flags
+      return QDBusConnection.RegisterOptions(self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate14ObjectTreeNode5flags',
+      ))
+
+    @children.GET
+    def _getChildren(self) -> QList[QDBusConnectionPrivate.ObjectTreeNode]:
+      """
+      Reads Qt's data member
+      'QDBusConnectionPrivate::ObjectTreeNode::DataList
+      QDBusConnectionPrivate::ObjectTreeNode::children' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QDBusConnectionPrivate::ObjectTreeNode. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member DataList
+      #      QDBusConnectionPrivate::ObjectTreeNode::children
+      address = self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate14ObjectTreeNode8children',
+      )
+      return QList[QDBusConnectionPrivate.ObjectTreeNode]._cuteInside(address, self)
 
     def isActive(self) -> bool:
       """
@@ -399,6 +601,77 @@ class QDBusConnectionPrivate(QObject):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QDBusConnectionPrivate::ObjectTreeNode::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString
+      #      QDBusConnectionPrivate::ObjectTreeNode::name
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate14ObjectTreeNode4name', value,
+      )
+
+    @interfaceName.SET
+    def _setInterfaceName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QDBusConnectionPrivate::ObjectTreeNode::interfaceName'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('interfaceName', value, str)
+      #  writes the data member QString
+      #      QDBusConnectionPrivate::ObjectTreeNode::interfaceName
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate14ObjectTreeNode13interfaceNa'
+          'me',
+          value,
+      )
+
+    @flags.SET
+    def _setFlags(self, value: QDBusConnection.RegisterOptions) -> None:
+      """
+      Writes Qt's data member 'QDBusConnection::RegisterOptions
+      QDBusConnectionPrivate::ObjectTreeNode::flags'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QDBusConnection.RegisterOptions):
+        raise TypeException('flags', value, QDBusConnection.RegisterOptions)
+      #  writes the data member QDBusConnection::RegisterOptions
+      #      QDBusConnectionPrivate::ObjectTreeNode::flags
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate14ObjectTreeNode5flags',
+          value.value,
+      )
+
+    @children.SET
+    def _setChildren(
+        self,
+        value: QList[QDBusConnectionPrivate.ObjectTreeNode],
+    ) -> None:
+      """
+      Writes Qt's data member
+      'QDBusConnectionPrivate::ObjectTreeNode::DataList
+      QDBusConnectionPrivate::ObjectTreeNode::children'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QDBusConnectionPrivate.ObjectTreeNode](value)
+      if not isinstance(value, QList[QDBusConnectionPrivate.ObjectTreeNode]):
+        raise TypeException(
+            'children', value, QList[QDBusConnectionPrivate.ObjectTreeNode])
+      #  writes the data member DataList
+      #      QDBusConnectionPrivate::ObjectTreeNode::children
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate14ObjectTreeNode8children',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,6 +679,18 @@ class QDBusConnectionPrivate(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ObjectTreeNode:
+      """
+      Gives a new QDBusConnectionPrivate::ObjectTreeNode made by Qt's copy
+      constructor: a C++ QDBusConnectionPrivate::ObjectTreeNode of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QDBusConnectionPrivate.ObjectTreeNode(self)
+
+    def __deepcopy__(self, memo: dict) -> ObjectTreeNode:
+      """As '__copy__': C++ copies a QDBusConnectionPrivate::ObjectTreeNode whole."""
+      return QDBusConnectionPrivate.ObjectTreeNode(self)
 
     @overload(str)
     def __lt__(self, other: str) -> bool:
@@ -484,6 +769,32 @@ class QDBusConnectionPrivate(QObject):
               n,
           ))
 
+    @overload(THIS)
+    def __init__(self, other: QDBusConnectionPrivate.ObjectTreeNode) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusConnectionPrivate::ObjectTreeNode::ObjectTreeNode(const
+      QDBusConnectionPrivate::ObjectTreeNode &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusconnectionprivate-objecttreenode.html
+
+      Parameters
+      ----------
+
+      other : QDBusConnectionPrivate.ObjectTreeNode
+        Passed on as a value: Qt reads the C++
+        QDBusConnectionPrivate::ObjectTreeNode, which stays Python's own.
+      """
+      #  QDBusConnectionPrivate::ObjectTreeNode::ObjectTreeNode(const
+      #      QDBusConnectionPrivate::ObjectTreeNode &other)
+      self._noteCreation(
+          QDBusConnectionPrivate.ObjectTreeNode, lambda: Rituals.call(
+              'ritual_ZN22QDBusConnectionPrivate14ObjectTreeNodeC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -518,7 +829,10 @@ class QDBusConnectionPrivate(QObject):
     -----------
 
     No function of Qt's QDBusConnectionPrivate::SignalHook yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QDBusConnectionPrivate::SignalHook that Python can read are attributes, 7
+    in all: 'service', 'path', 'signature', 'obj', 'midx', 'params',
+    'matchRule'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -526,6 +840,10 @@ class QDBusConnectionPrivate(QObject):
     - Qt's 'QDBusConnectionPrivate::SignalHook::~SignalHook()': the
       destructor: Python removes its C++ QDBusConnectionPrivate::SignalHook
       by it, and has no other use for it.
+    - Qt's 'reads the data member ArgMatchRules
+      QDBusConnectionPrivate::SignalHook::argumentMatch': names
+      'QDBusConnectionPrivate::ArgMatchRules', which stands beside this class
+      inside 'QDBusConnectionPrivate' and cannot be named from here.
 
     What to expect
     --------------
@@ -564,6 +882,19 @@ class QDBusConnectionPrivate(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDBusConnectionPrivate::SignalHook, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    service = Field()
+    path = Field()
+    signature = Field()
+    obj = Field()
+    midx = Field()
+    params = Field()
+    matchRule = Field()
 
     #  Virtual Variables
 
@@ -571,9 +902,214 @@ class QDBusConnectionPrivate(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @service.GET
+    def _getService(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QDBusConnectionPrivate::SignalHook::service'.
+      """
+      #  reads the data member QString
+      #      QDBusConnectionPrivate::SignalHook::service
+      return self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate10SignalHook7service',
+      )
+
+    @path.GET
+    def _getPath(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QDBusConnectionPrivate::SignalHook::path'.
+      """
+      #  reads the data member QString
+      #      QDBusConnectionPrivate::SignalHook::path
+      return self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate10SignalHook4path',
+      )
+
+    @signature.GET
+    def _getSignature(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QDBusConnectionPrivate::SignalHook::signature'.
+      """
+      #  reads the data member QString
+      #      QDBusConnectionPrivate::SignalHook::signature
+      return self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate10SignalHook9signature',
+      )
+
+    @obj.GET
+    def _getObj(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QObject *
+      QDBusConnectionPrivate::SignalHook::obj'.
+      """
+      #  reads the data member QObject *
+      #      QDBusConnectionPrivate::SignalHook::obj
+      address = self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate10SignalHook3obj',
+      )
+      from ..QtCore import QObject
+      return QObject._cuteAt(address)
+
+    @midx.GET
+    def _getMidx(self) -> int:
+      """
+      Reads Qt's data member 'int QDBusConnectionPrivate::SignalHook::midx'.
+      """
+      #  reads the data member int QDBusConnectionPrivate::SignalHook::midx
+      return self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate10SignalHook4midx',
+      )
+
+    @params.GET
+    def _getParams(self) -> QList[QMetaType]:
+      """
+      Reads Qt's data member 'QList<QMetaType>
+      QDBusConnectionPrivate::SignalHook::params' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QDBusConnectionPrivate::SignalHook. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QList<QMetaType>
+      #      QDBusConnectionPrivate::SignalHook::params
+      address = self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate10SignalHook6params',
+      )
+      from ..QtCore import QMetaType
+      return QList[QMetaType]._cuteInside(address, self)
+
+    @matchRule.GET
+    def _getMatchRule(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QDBusConnectionPrivate::SignalHook::matchRule' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QDBusConnectionPrivate::SignalHook. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      QDBusConnectionPrivate::SignalHook::matchRule
+      address = self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate10SignalHook9matchRule',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @service.SET
+    def _setService(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QDBusConnectionPrivate::SignalHook::service'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('service', value, str)
+      #  writes the data member QString
+      #      QDBusConnectionPrivate::SignalHook::service
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate10SignalHook7service', value,
+      )
+
+    @path.SET
+    def _setPath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QDBusConnectionPrivate::SignalHook::path'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('path', value, str)
+      #  writes the data member QString
+      #      QDBusConnectionPrivate::SignalHook::path
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate10SignalHook4path', value,
+      )
+
+    @signature.SET
+    def _setSignature(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QDBusConnectionPrivate::SignalHook::signature'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('signature', value, str)
+      #  writes the data member QString
+      #      QDBusConnectionPrivate::SignalHook::signature
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate10SignalHook9signature', value,
+      )
+
+    @obj.SET
+    def _setObj(self, value: QObject) -> None:
+      """
+      Writes Qt's data member 'QObject *
+      QDBusConnectionPrivate::SignalHook::obj'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QObject
+      if not isinstance(value, (QObject, NoneType)):
+        raise TypeException('obj', value, QObject, NoneType)
+      #  writes the data member QObject *
+      #      QDBusConnectionPrivate::SignalHook::obj
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate10SignalHook3obj',
+          self._addressOf(value, 'QObject'),
+      )
+
+    @midx.SET
+    def _setMidx(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QDBusConnectionPrivate::SignalHook::midx'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('midx', value, int)
+      #  writes the data member int QDBusConnectionPrivate::SignalHook::midx
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate10SignalHook4midx', value,
+      )
+
+    @params.SET
+    def _setParams(self, value: QList[QMetaType]) -> None:
+      """
+      Writes Qt's data member 'QList<QMetaType>
+      QDBusConnectionPrivate::SignalHook::params'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QMetaType
+      if isinstance(value, (list, tuple)):
+        value = QList[QMetaType](value)
+      if not isinstance(value, QList[QMetaType]):
+        raise TypeException('params', value, QList[QMetaType])
+      #  writes the data member QList<QMetaType>
+      #      QDBusConnectionPrivate::SignalHook::params
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate10SignalHook6params',
+          self._valueOf(value),
+      )
+
+    @matchRule.SET
+    def _setMatchRule(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QDBusConnectionPrivate::SignalHook::matchRule'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('matchRule', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QDBusConnectionPrivate::SignalHook::matchRule
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate10SignalHook9matchRule',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -582,6 +1118,18 @@ class QDBusConnectionPrivate(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SignalHook:
+      """
+      Gives a new QDBusConnectionPrivate::SignalHook made by Qt's copy
+      constructor: a C++ QDBusConnectionPrivate::SignalHook of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QDBusConnectionPrivate.SignalHook(self)
+
+    def __deepcopy__(self, memo: dict) -> SignalHook:
+      """As '__copy__': C++ copies a QDBusConnectionPrivate::SignalHook whole."""
+      return QDBusConnectionPrivate.SignalHook(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -601,6 +1149,32 @@ class QDBusConnectionPrivate(QObject):
       self._noteCreation(
           QDBusConnectionPrivate.SignalHook, lambda: Rituals.call(
               'ritual_ZN22QDBusConnectionPrivate10SignalHookC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QDBusConnectionPrivate.SignalHook) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusConnectionPrivate::SignalHook::SignalHook(const
+      QDBusConnectionPrivate::SignalHook &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusconnectionprivate-signalhook.html
+
+      Parameters
+      ----------
+
+      other : QDBusConnectionPrivate.SignalHook
+        Passed on as a value: Qt reads the C++
+        QDBusConnectionPrivate::SignalHook, which stays Python's own.
+      """
+      #  QDBusConnectionPrivate::SignalHook::SignalHook(const
+      #      QDBusConnectionPrivate::SignalHook &other)
+      self._noteCreation(
+          QDBusConnectionPrivate.SignalHook, lambda: Rituals.call(
+              'ritual_ZN22QDBusConnectionPrivate10SignalHookC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -638,7 +1212,9 @@ class QDBusConnectionPrivate(QObject):
     -----------
 
     No function of Qt's QDBusConnectionPrivate::WatchedServiceData yet. It
-    can be made from Python, in 2 ways; see '__init__'.
+    can be made from Python, in 3 ways; see '__init__'. The data members of
+    Qt's QDBusConnectionPrivate::WatchedServiceData that Python can read are
+    attributes, 2 in all: 'owner', 'refcount'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -696,6 +1272,14 @@ class QDBusConnectionPrivate(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDBusConnectionPrivate::WatchedServiceData,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    owner = Field()
+    refcount = Field()
 
     #  Virtual Variables
 
@@ -703,9 +1287,65 @@ class QDBusConnectionPrivate(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @owner.GET
+    def _getOwner(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QDBusConnectionPrivate::WatchedServiceData::owner'.
+      """
+      #  reads the data member QString
+      #      QDBusConnectionPrivate::WatchedServiceData::owner
+      return self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate18WatchedServiceData5owner',
+      )
+
+    @refcount.GET
+    def _getRefcount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QDBusConnectionPrivate::WatchedServiceData::refcount'.
+      """
+      #  reads the data member int
+      #      QDBusConnectionPrivate::WatchedServiceData::refcount
+      return self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate18WatchedServiceData8refcount',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @owner.SET
+    def _setOwner(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QDBusConnectionPrivate::WatchedServiceData::owner'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('owner', value, str)
+      #  writes the data member QString
+      #      QDBusConnectionPrivate::WatchedServiceData::owner
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate18WatchedServiceData5owner',
+          value,
+      )
+
+    @refcount.SET
+    def _setRefcount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QDBusConnectionPrivate::WatchedServiceData::refcount'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('refcount', value, int)
+      #  writes the data member int
+      #      QDBusConnectionPrivate::WatchedServiceData::refcount
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate18WatchedServiceData8refcount',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -714,6 +1354,18 @@ class QDBusConnectionPrivate(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> WatchedServiceData:
+      """
+      Gives a new QDBusConnectionPrivate::WatchedServiceData made by Qt's
+      copy constructor: a C++ QDBusConnectionPrivate::WatchedServiceData of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QDBusConnectionPrivate.WatchedServiceData(self)
+
+    def __deepcopy__(self, memo: dict) -> WatchedServiceData:
+      """As '__copy__': C++ copies a QDBusConnectionPrivate::WatchedServiceData whole."""
+      return QDBusConnectionPrivate.WatchedServiceData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -764,6 +1416,36 @@ class QDBusConnectionPrivate(QObject):
               owner, refcount,
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QDBusConnectionPrivate.WatchedServiceData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusConnectionPrivate::WatchedServiceData::WatchedServiceData(const
+      QDBusConnectionPrivate::WatchedServiceData &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusconnectionprivate-watchedservicedata.html
+
+      Parameters
+      ----------
+
+      other : QDBusConnectionPrivate.WatchedServiceData
+        Passed on as a value: Qt reads the C++
+        QDBusConnectionPrivate::WatchedServiceData, which stays Python's own.
+      """
+      #  QDBusConnectionPrivate::WatchedServiceData::WatchedServiceData(const
+      #      QDBusConnectionPrivate::WatchedServiceData &other)
+      self._noteCreation(
+          QDBusConnectionPrivate.WatchedServiceData, lambda: Rituals.call(
+              'ritual_ZN22QDBusConnectionPrivate18WatchedServiceDataC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -798,7 +1480,9 @@ class QDBusConnectionPrivate(QObject):
     -----------
 
     No function of Qt's QDBusConnectionPrivate::Watcher yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QDBusConnectionPrivate::Watcher that Python can read are attributes, 2 in
+    all: 'read', 'write'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -806,6 +1490,9 @@ class QDBusConnectionPrivate(QObject):
     - Qt's 'QDBusConnectionPrivate::Watcher::~Watcher()': the destructor:
       Python removes its C++ QDBusConnectionPrivate::Watcher by it, and has
       no other use for it.
+    - Qt's 'reads the data member DBusWatch *
+      QDBusConnectionPrivate::Watcher::watch': gives 'DBusWatch', which has
+      no cute class yet.
 
     What to expect
     --------------
@@ -844,6 +1531,14 @@ class QDBusConnectionPrivate(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDBusConnectionPrivate::Watcher, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    read = Field()
+    write = Field()
 
     #  Virtual Variables
 
@@ -851,9 +1546,71 @@ class QDBusConnectionPrivate(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @read.GET
+    def _getRead(self) -> Optional[QSocketNotifier]:
+      """
+      Reads Qt's data member 'QSocketNotifier *
+      QDBusConnectionPrivate::Watcher::read'.
+      """
+      #  reads the data member QSocketNotifier *
+      #      QDBusConnectionPrivate::Watcher::read
+      address = self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate7Watcher4read',
+      )
+      from ..QtCore import QSocketNotifier
+      return QSocketNotifier._cuteAt(address)
+
+    @write.GET
+    def _getWrite(self) -> Optional[QSocketNotifier]:
+      """
+      Reads Qt's data member 'QSocketNotifier *
+      QDBusConnectionPrivate::Watcher::write'.
+      """
+      #  reads the data member QSocketNotifier *
+      #      QDBusConnectionPrivate::Watcher::write
+      address = self.uglySide.call(
+          'ritual_get_22QDBusConnectionPrivate7Watcher5write',
+      )
+      from ..QtCore import QSocketNotifier
+      return QSocketNotifier._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @read.SET
+    def _setRead(self, value: QSocketNotifier) -> None:
+      """
+      Writes Qt's data member 'QSocketNotifier *
+      QDBusConnectionPrivate::Watcher::read'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSocketNotifier
+      if not isinstance(value, (QSocketNotifier, NoneType)):
+        raise TypeException('read', value, QSocketNotifier, NoneType)
+      #  writes the data member QSocketNotifier *
+      #      QDBusConnectionPrivate::Watcher::read
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate7Watcher4read',
+          self._addressOf(value),
+      )
+
+    @write.SET
+    def _setWrite(self, value: QSocketNotifier) -> None:
+      """
+      Writes Qt's data member 'QSocketNotifier *
+      QDBusConnectionPrivate::Watcher::write'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSocketNotifier
+      if not isinstance(value, (QSocketNotifier, NoneType)):
+        raise TypeException('write', value, QSocketNotifier, NoneType)
+      #  writes the data member QSocketNotifier *
+      #      QDBusConnectionPrivate::Watcher::write
+      self.uglySide.call(
+          'ritual_set_22QDBusConnectionPrivate7Watcher5write',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -862,6 +1619,18 @@ class QDBusConnectionPrivate(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Watcher:
+      """
+      Gives a new QDBusConnectionPrivate::Watcher made by Qt's copy
+      constructor: a C++ QDBusConnectionPrivate::Watcher of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QDBusConnectionPrivate.Watcher(self)
+
+    def __deepcopy__(self, memo: dict) -> Watcher:
+      """As '__copy__': C++ copies a QDBusConnectionPrivate::Watcher whole."""
+      return QDBusConnectionPrivate.Watcher(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -881,6 +1650,32 @@ class QDBusConnectionPrivate(QObject):
       self._noteCreation(
           QDBusConnectionPrivate.Watcher, lambda: Rituals.call(
               'ritual_ZN22QDBusConnectionPrivate7WatcherC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QDBusConnectionPrivate.Watcher) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusConnectionPrivate::Watcher::Watcher(const
+      QDBusConnectionPrivate::Watcher &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusconnectionprivate-watcher.html#Watcher
+
+      Parameters
+      ----------
+
+      other : QDBusConnectionPrivate.Watcher
+        Passed on as a value: Qt reads the C++
+        QDBusConnectionPrivate::Watcher, which stays Python's own.
+      """
+      #  QDBusConnectionPrivate::Watcher::Watcher(const
+      #      QDBusConnectionPrivate::Watcher &other)
+      self._noteCreation(
+          QDBusConnectionPrivate.Watcher, lambda: Rituals.call(
+              'ritual_ZN22QDBusConnectionPrivate7WatcherC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -988,12 +1783,228 @@ class QDBusConnectionPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusConnectionPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ref = Field()
+  capabilities = Field()
+  name = Field()
+  baseService = Field()
+  serverConnectionNames = Field()
+  mode = Field()
+  pendingMessages = Field()
+  lastError = Field()
+  serviceNames = Field()
+  rootNode = Field()
+  cachedMetaObjects = Field()
+  pendingCalls = Field()
+  anonymousAuthenticationAllowed = Field()
+  dispatchEnabled = Field()
+  isAuthenticated = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QDBusConnectionPrivate::ref' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QDBusConnectionPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QAtomicInt QDBusConnectionPrivate::ref
+    address = self.uglySide.call('ritual_get_22QDBusConnectionPrivate3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @capabilities.GET
+  def _getCapabilities(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QDBusConnectionPrivate::capabilities'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDBusConnectionPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAtomicInt QDBusConnectionPrivate::capabilities
+    address = self.uglySide.call(
+        'ritual_get_22QDBusConnectionPrivate12capabilities',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusConnectionPrivate::name'.
+    """
+    #  reads the data member QString QDBusConnectionPrivate::name
+    return self.uglySide.call('ritual_get_22QDBusConnectionPrivate4name')
+
+  @baseService.GET
+  def _getBaseService(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusConnectionPrivate::baseService'.
+    """
+    #  reads the data member QString QDBusConnectionPrivate::baseService
+    return self.uglySide.call(
+        'ritual_get_22QDBusConnectionPrivate11baseService',
+    )
+
+  @serverConnectionNames.GET
+  def _getServerConnectionNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QDBusConnectionPrivate::serverConnectionNames' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDBusConnectionPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QDBusConnectionPrivate::serverConnectionNames
+    address = self.uglySide.call(
+        'ritual_get_22QDBusConnectionPrivate21serverConnectionNames',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @mode.GET
+  def _getMode(self) -> ConnectionMode:
+    """
+    Reads Qt's data member 'QDBusConnectionPrivate::ConnectionMode
+    QDBusConnectionPrivate::mode'.
+    """
+    #  reads the data member ConnectionMode QDBusConnectionPrivate::mode
+    return QDBusConnectionPrivate.ConnectionMode(self.uglySide.call(
+        'ritual_get_22QDBusConnectionPrivate4mode',
+    ))
+
+  @pendingMessages.GET
+  def _getPendingMessages(self) -> QList[QDBusMessage]:
+    """
+    Reads Qt's data member 'QDBusConnectionPrivate::PendingMessageList
+    QDBusConnectionPrivate::pendingMessages' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDBusConnectionPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member PendingMessageList
+    #      QDBusConnectionPrivate::pendingMessages
+    address = self.uglySide.call(
+        'ritual_get_22QDBusConnectionPrivate15pendingMessages',
+    )
+    from . import QDBusMessage
+    return QList[QDBusMessage]._cuteInside(address, self)
+
+  @lastError.GET
+  def _getLastError(self) -> QDBusError:
+    """
+    Reads Qt's data member 'QDBusError QDBusConnectionPrivate::lastError' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDBusConnectionPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QDBusError QDBusConnectionPrivate::lastError
+    address = self.uglySide.call(
+        'ritual_get_22QDBusConnectionPrivate9lastError',
+    )
+    from . import QDBusError
+    return QDBusError._cuteInside(address, self)
+
+  @serviceNames.GET
+  def _getServiceNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QDBusConnectionPrivate::serviceNames'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDBusConnectionPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QStringList QDBusConnectionPrivate::serviceNames
+    address = self.uglySide.call(
+        'ritual_get_22QDBusConnectionPrivate12serviceNames',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @rootNode.GET
+  def _getRootNode(self) -> ObjectTreeNode:
+    """
+    Reads Qt's data member 'QDBusConnectionPrivate::ObjectTreeNode
+    QDBusConnectionPrivate::rootNode' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QDBusConnectionPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member ObjectTreeNode QDBusConnectionPrivate::rootNode
+    address = self.uglySide.call(
+        'ritual_get_22QDBusConnectionPrivate8rootNode',
+    )
+    return QDBusConnectionPrivate.ObjectTreeNode._cuteInside(address, self)
+
+  @cachedMetaObjects.GET
+  def _getCachedMetaObjects(self) -> QHash[str, QDBusMetaObject]:
+    """
+    Reads Qt's data member 'QDBusConnectionPrivate::MetaObjectHash
+    QDBusConnectionPrivate::cachedMetaObjects' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDBusConnectionPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member MetaObjectHash
+    #      QDBusConnectionPrivate::cachedMetaObjects
+    address = self.uglySide.call(
+        'ritual_get_22QDBusConnectionPrivate17cachedMetaObjects',
+    )
+    from . import QDBusMetaObject
+    return QHash[str, QDBusMetaObject]._cuteInside(address, self)
+
+  @pendingCalls.GET
+  def _getPendingCalls(self) -> QList[QDBusPendingCallPrivate]:
+    """
+    Reads Qt's data member 'QDBusConnectionPrivate::PendingCallList
+    QDBusConnectionPrivate::pendingCalls' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QDBusConnectionPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member PendingCallList
+    #      QDBusConnectionPrivate::pendingCalls
+    address = self.uglySide.call(
+        'ritual_get_22QDBusConnectionPrivate12pendingCalls',
+    )
+    from . import QDBusPendingCallPrivate
+    return QList[QDBusPendingCallPrivate]._cuteInside(address, self)
+
+  @anonymousAuthenticationAllowed.GET
+  def _getAnonymousAuthenticationAllowed(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDBusConnectionPrivate::anonymousAuthenticationAllowed'.
+    """
+    #  reads the data member bool
+    #      QDBusConnectionPrivate::anonymousAuthenticationAllowed
+    return self.uglySide.call(
+        'ritual_get_22QDBusConnectionPrivate30anonymousAuthenticationAllowe'
+        'd',
+    )
+
+  @dispatchEnabled.GET
+  def _getDispatchEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDBusConnectionPrivate::dispatchEnabled'.
+    """
+    #  reads the data member bool QDBusConnectionPrivate::dispatchEnabled
+    return self.uglySide.call(
+        'ritual_get_22QDBusConnectionPrivate15dispatchEnabled',
+    )
+
+  @isAuthenticated.GET
+  def _getIsAuthenticated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDBusConnectionPrivate::isAuthenticated'.
+    """
+    #  reads the data member bool QDBusConnectionPrivate::isAuthenticated
+    return self.uglySide.call(
+        'ritual_get_22QDBusConnectionPrivate15isAuthenticated',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -1040,6 +2051,246 @@ class QDBusConnectionPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QDBusConnectionPrivate::ref'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QDBusConnectionPrivate::ref
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionPrivate3ref', self._valueOf(value),
+    )
+
+  @capabilities.SET
+  def _setCapabilities(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt
+    QDBusConnectionPrivate::capabilities'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('capabilities', value, QAtomicInt)
+    #  writes the data member QAtomicInt QDBusConnectionPrivate::capabilities
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionPrivate12capabilities',
+        self._valueOf(value),
+    )
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusConnectionPrivate::name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QDBusConnectionPrivate::name
+    self.uglySide.call('ritual_set_22QDBusConnectionPrivate4name', value)
+
+  @baseService.SET
+  def _setBaseService(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusConnectionPrivate::baseService'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('baseService', value, str)
+    #  writes the data member QString QDBusConnectionPrivate::baseService
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionPrivate11baseService', value,
+    )
+
+  @serverConnectionNames.SET
+  def _setServerConnectionNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QDBusConnectionPrivate::serverConnectionNames'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('serverConnectionNames', value, QStringList)
+    #  writes the data member QStringList
+    #      QDBusConnectionPrivate::serverConnectionNames
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionPrivate21serverConnectionNames',
+        self._valueOf(value),
+    )
+
+  @mode.SET
+  def _setMode(self, value: ConnectionMode) -> None:
+    """
+    Writes Qt's data member 'QDBusConnectionPrivate::ConnectionMode
+    QDBusConnectionPrivate::mode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QDBusConnectionPrivate.ConnectionMode):
+      raise TypeException(
+          'mode', value, QDBusConnectionPrivate.ConnectionMode)
+    #  writes the data member ConnectionMode QDBusConnectionPrivate::mode
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionPrivate4mode', value.value,
+    )
+
+  @pendingMessages.SET
+  def _setPendingMessages(self, value: QList[QDBusMessage]) -> None:
+    """
+    Writes Qt's data member 'QDBusConnectionPrivate::PendingMessageList
+    QDBusConnectionPrivate::pendingMessages'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDBusMessage
+    if isinstance(value, (list, tuple)):
+      value = QList[QDBusMessage](value)
+    if not isinstance(value, QList[QDBusMessage]):
+      raise TypeException('pendingMessages', value, QList[QDBusMessage])
+    #  writes the data member PendingMessageList
+    #      QDBusConnectionPrivate::pendingMessages
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionPrivate15pendingMessages',
+        self._valueOf(value),
+    )
+
+  @lastError.SET
+  def _setLastError(self, value: QDBusError) -> None:
+    """
+    Writes Qt's data member 'QDBusError QDBusConnectionPrivate::lastError'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDBusError
+    if not isinstance(value, QDBusError):
+      raise TypeException('lastError', value, QDBusError)
+    #  writes the data member QDBusError QDBusConnectionPrivate::lastError
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionPrivate9lastError',
+        self._valueOf(value),
+    )
+
+  @serviceNames.SET
+  def _setServiceNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QDBusConnectionPrivate::serviceNames'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('serviceNames', value, QStringList)
+    #  writes the data member QStringList
+    #      QDBusConnectionPrivate::serviceNames
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionPrivate12serviceNames',
+        self._valueOf(value),
+    )
+
+  @rootNode.SET
+  def _setRootNode(self, value: ObjectTreeNode) -> None:
+    """
+    Writes Qt's data member 'QDBusConnectionPrivate::ObjectTreeNode
+    QDBusConnectionPrivate::rootNode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QDBusConnectionPrivate.ObjectTreeNode):
+      raise TypeException(
+          'rootNode', value, QDBusConnectionPrivate.ObjectTreeNode)
+    #  writes the data member ObjectTreeNode QDBusConnectionPrivate::rootNode
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionPrivate8rootNode', self._valueOf(value),
+    )
+
+  @cachedMetaObjects.SET
+  def _setCachedMetaObjects(
+      self,
+      value: QHash[str, QDBusMetaObject],
+  ) -> None:
+    """
+    Writes Qt's data member 'QDBusConnectionPrivate::MetaObjectHash
+    QDBusConnectionPrivate::cachedMetaObjects'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDBusMetaObject
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QDBusMetaObject](value)
+    if not isinstance(value, QHash[str, QDBusMetaObject]):
+      raise TypeException(
+          'cachedMetaObjects', value, QHash[str, QDBusMetaObject])
+    #  writes the data member MetaObjectHash
+    #      QDBusConnectionPrivate::cachedMetaObjects
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionPrivate17cachedMetaObjects',
+        self._valueOf(value),
+    )
+
+  @pendingCalls.SET
+  def _setPendingCalls(self, value: QList[QDBusPendingCallPrivate]) -> None:
+    """
+    Writes Qt's data member 'QDBusConnectionPrivate::PendingCallList
+    QDBusConnectionPrivate::pendingCalls'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QDBusPendingCallPrivate
+    if isinstance(value, (list, tuple)):
+      value = QList[QDBusPendingCallPrivate](value)
+    if not isinstance(value, QList[QDBusPendingCallPrivate]):
+      raise TypeException(
+          'pendingCalls', value, QList[QDBusPendingCallPrivate])
+    #  writes the data member PendingCallList
+    #      QDBusConnectionPrivate::pendingCalls
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionPrivate12pendingCalls',
+        self._valueOf(value),
+    )
+
+  @anonymousAuthenticationAllowed.SET
+  def _setAnonymousAuthenticationAllowed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDBusConnectionPrivate::anonymousAuthenticationAllowed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('anonymousAuthenticationAllowed', value, bool)
+    #  writes the data member bool
+    #      QDBusConnectionPrivate::anonymousAuthenticationAllowed
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionPrivate30anonymousAuthenticationAllowe'
+        'd',
+        value,
+    )
+
+  @dispatchEnabled.SET
+  def _setDispatchEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDBusConnectionPrivate::dispatchEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('dispatchEnabled', value, bool)
+    #  writes the data member bool QDBusConnectionPrivate::dispatchEnabled
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionPrivate15dispatchEnabled', value,
+    )
+
+  @isAuthenticated.SET
+  def _setIsAuthenticated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDBusConnectionPrivate::isAuthenticated'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isAuthenticated', value, bool)
+    #  writes the data member bool QDBusConnectionPrivate::isAuthenticated
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionPrivate15isAuthenticated', value,
+    )
 
   @overload(bool)
   def setDispatchEnabled(self, enable: bool) -> None:
@@ -2396,3 +3647,19 @@ class QDBusConnectionPrivate(QObject):
         "QDBusConnectionPrivate::ArgMatchRules const&, QString const&, "
         "QObject*, char const*)', which Qt's source does not mark for use "
         "from outside Qt and has no code for that could be taken.")
+
+
+#  Qt's 'QHash<QString, QDBusConnectionPrivate *>': the QHash from text to
+#  QDBusConnectionPrivate, which 'QHash[str, QDBusConnectionPrivate]' gives.
+#  It is completed here, in the file of the class of its values.
+QHash.createKind(
+    str, QDBusConnectionPrivate, 'address',
+    make='ritual_map_make_QHash_QString_QDBusConnectionPrivate_ptr',
+    put='ritual_map_put_QHash_QString_QDBusConnectionPrivate_ptr',
+    size='ritual_map_size_QHash_QString_QDBusConnectionPrivate_ptr',
+    key='ritual_map_key_QHash_QString_QDBusConnectionPrivate_ptr',
+    value='ritual_map_value_QHash_QString_QDBusConnectionPrivate_ptr',
+    has='ritual_map_has_QHash_QString_QDBusConnectionPrivate_ptr',
+    get='ritual_map_get_QHash_QString_QDBusConnectionPrivate_ptr',
+    drop='ritual_map_drop_QHash_QString_QDBusConnectionPrivate_ptr',
+)

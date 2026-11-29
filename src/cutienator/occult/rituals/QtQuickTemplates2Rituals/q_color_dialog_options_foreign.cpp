@@ -34,3 +34,27 @@ void ritual_ZN26QColorDialogOptionsForeignD1Ev(
 
 #endif  // QT_CONFIG(quicktemplates2_container)
 #endif  // QT_CONFIG(quicktemplates2_container)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quicktemplates2_container)
+#if QT_CONFIG(quicktemplates2_container)
+
+//  QColorDialogOptionsForeign::QColorDialogOptionsForeign()
+extern "C" Q_DECL_EXPORT
+QColorDialogOptionsForeign *ritual_ZN26QColorDialogOptionsForeignC1Ev() {
+  return new QColorDialogOptionsForeign();
+}
+
+//  QColorDialogOptionsForeign::QColorDialogOptionsForeign(const
+//      QColorDialogOptionsForeign &other)
+extern "C" Q_DECL_EXPORT
+QColorDialogOptionsForeign *ritual_ZN26QColorDialogOptionsForeignC1ERKS_(
+    const QColorDialogOptionsForeign *other) {
+  return new QColorDialogOptionsForeign(*other);
+}
+
+#endif  // QT_CONFIG(quicktemplates2_container)
+#endif  // QT_CONFIG(quicktemplates2_container)

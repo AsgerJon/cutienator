@@ -99,3 +99,34 @@ void ritual_ZN18qdesigner_internal12ListContentsD1Ev(
     qdesigner_internal::ListContents *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  qdesigner_internal::ListContents::ListContents(const
+//      qdesigner_internal::ListContents &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ListContents *ritual_ZN18qdesigner_internal12ListContentsC1ERKS0_(
+    const qdesigner_internal::ListContents *other) {
+  return new qdesigner_internal::ListContents(*other);
+}
+
+//  reads the data member QList<ItemData>
+//      qdesigner_internal::ListContents::m_items
+extern "C" Q_DECL_EXPORT
+QList<qdesigner_internal::ItemData> *ritual_get_18qdesigner_internal12ListContents7m_items(
+    qdesigner_internal::ListContents *self) {
+  return &self->m_items;
+}
+
+//  writes the data member QList<ItemData>
+//      qdesigner_internal::ListContents::m_items
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ListContents7m_items(
+    qdesigner_internal::ListContents *self,
+    const QList<qdesigner_internal::ItemData> *value) {
+  self->m_items = *value;
+}

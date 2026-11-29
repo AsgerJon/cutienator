@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import ChartAxisElement
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,15 +57,18 @@ class CartesianChartAxis(ChartAxisElement):
   -----------
 
   Every function of Qt's CartesianChartAxis that has a ritual and that Python
-  can call so far, 21 names in all: 'metaObject', 'tr', 'setGeometry',
+  can call so far, 22 names in all: 'metaObject', 'tr', 'setGeometry',
   'gridGeometry', 'emptyAxis', 'sizeHint', 'setDateTimeLabelsFormat',
-  'updateGeometry', 'handleArrowPenChanged', 'handleGridPenChanged',
-  'handleShadesBrushChanged', 'handleShadesPenChanged',
-  'handleMinorArrowPenChanged', 'handleMinorGridPenChanged',
-  'handleGridLineColorChanged', 'handleMinorGridLineColorChanged',
-  'updateLabelsValues', 'updateLabelsDateTimes', 'createItems',
-  'deleteItems', 'updateMinorTickItems'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'updateGeometry', 'updateLayout', 'handleArrowPenChanged',
+  'handleGridPenChanged', 'handleShadesBrushChanged',
+  'handleShadesPenChanged', 'handleMinorArrowPenChanged',
+  'handleMinorGridPenChanged', 'handleGridLineColorChanged',
+  'handleMinorGridLineColorChanged', 'updateLabelsValues',
+  'updateLabelsDateTimes', 'createItems', 'deleteItems',
+  'updateMinorTickItems'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  CartesianChartAxis that Python can read are attributes, 1 in all:
+  'm_gridRect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,8 +79,6 @@ class CartesianChartAxis(ChartAxisElement):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'CartesianChartAxis::~CartesianChartAxis()': the destructor: Python
     never removes a C++ CartesianChartAxis.
-  - Qt's 'void CartesianChartAxis::updateLayout(const QList<qreal> &layout)':
-    names 'QList<qreal>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -168,12 +171,33 @@ class CartesianChartAxis(ChartAxisElement):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's CartesianChartAxis, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_gridRect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_gridRect.GET
+  def _getM_gridRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF CartesianChartAxis::m_gridRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this CartesianChartAxis. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF CartesianChartAxis::m_gridRect
+    address = self.uglySide.call(
+        'ritual_get_18CartesianChartAxis10m_gridRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -277,6 +301,20 @@ class CartesianChartAxis(ChartAxisElement):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_gridRect.SET
+  def _setM_gridRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF CartesianChartAxis::m_gridRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_gridRect', value, QRectF)
+    #  writes the data member QRectF CartesianChartAxis::m_gridRect
+    self.uglySide.call(
+        'ritual_set_18CartesianChartAxis10m_gridRect', self._valueOf(value),
+    )
 
   @overload(QRectF, QRectF)
   def setGeometry(self, axis: QRectF, grid: QRectF) -> None:
@@ -404,6 +442,29 @@ class CartesianChartAxis(ChartAxisElement):
     """
     #  void CartesianChartAxis::updateGeometry()
     self.uglySide.call('ritual_ZN18CartesianChartAxis14updateGeometryEv')
+
+  @overload(QList[float])
+  def updateLayout(self, layout: QList[float]) -> None:
+    """
+    Calls Qt's 'void CartesianChartAxis::updateLayout(const QList<qreal>
+    &layout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cartesianchartaxis.html#updateLayout
+
+    Parameters
+    ----------
+
+    layout : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void CartesianChartAxis::updateLayout(const QList<qreal> &layout)
+    self.uglySide.call(
+        'ritual_ZN18CartesianChartAxis12updateLayoutERK5QListIdE',
+        self._valueOf(layout),
+    )
 
   @overload(QPen)
   def handleArrowPenChanged(self, pen: QPen) -> None:

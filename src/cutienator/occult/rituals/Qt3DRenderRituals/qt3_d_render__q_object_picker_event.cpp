@@ -13,3 +13,40 @@ void ritual_ZN10Qt3DRender18QObjectPickerEventD1Ev(
     Qt3DRender::QObjectPickerEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  Qt3DRender::QObjectPickerEvent::QObjectPickerEvent()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QObjectPickerEvent *ritual_ZN10Qt3DRender18QObjectPickerEventC1Ev() {
+  return new Qt3DRender::QObjectPickerEvent();
+}
+
+//  Qt3DRender::QObjectPickerEvent::QObjectPickerEvent(const
+//      Qt3DRender::QObjectPickerEvent &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QObjectPickerEvent *ritual_ZN10Qt3DRender18QObjectPickerEventC1ERKS0_(
+    const Qt3DRender::QObjectPickerEvent *other) {
+  return new Qt3DRender::QObjectPickerEvent(*other);
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::QObjectPickerEvent::viewportNodeId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender18QObjectPickerEvent14viewportNodeId(
+    Qt3DRender::QObjectPickerEvent *self) {
+  return &self->viewportNodeId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::QObjectPickerEvent::viewportNodeId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QObjectPickerEvent14viewportNodeId(
+    Qt3DRender::QObjectPickerEvent *self,
+    const Qt3DCore::QNodeId *value) {
+  self->viewportNodeId = *value;
+}

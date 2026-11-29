@@ -7,6 +7,54 @@
   "sigils": {
     "ritual_ZN30QQuick3DParticleSpriteParticle18SpriteParticleDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN30QQuick3DParticleSpriteParticle18SpriteParticleDataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN30QQuick3DParticleSpriteParticle18SpriteParticleDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData8position": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData8rotation": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData8rotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData5color": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData5color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData4size": [
+      "float", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData4size": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData3age": [
+      "float", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData3age": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData14animationFrame": [
+      "float", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData14animationFrame": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData12emitterIndex": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData12emitterIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

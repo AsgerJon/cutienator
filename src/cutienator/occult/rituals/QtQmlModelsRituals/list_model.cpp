@@ -626,3 +626,39 @@ void ritual_drop_ListModel__QList_std_function_void(
 
 #endif  // QT_CONFIG(qml_list_model)
 #endif  // QT_CONFIG(qml_list_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+
+//  reads the data member ListLayout * ListModel::m_layout
+extern "C" Q_DECL_EXPORT
+ListLayout *ritual_get_9ListModel8m_layout(ListModel *self) {
+  return self->m_layout;
+}
+
+//  writes the data member ListLayout * ListModel::m_layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_9ListModel8m_layout(ListModel *self, ListLayout *value) {
+  self->m_layout = value;
+}
+
+//  reads the data member QQmlListModel * ListModel::m_modelCache
+extern "C" Q_DECL_EXPORT
+QQmlListModel *ritual_get_9ListModel12m_modelCache(ListModel *self) {
+  return self->m_modelCache;
+}
+
+//  writes the data member QQmlListModel * ListModel::m_modelCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_9ListModel12m_modelCache(
+    ListModel *self,
+    QQmlListModel *value) {
+  self->m_modelCache = value;
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)

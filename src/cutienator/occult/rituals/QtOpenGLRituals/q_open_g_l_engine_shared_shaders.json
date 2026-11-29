@@ -21,6 +21,24 @@
     ],
     "ritual_ZN26QOpenGLEngineSharedShaders18cleanupCustomStageEP24QOpenGLCustomShaderStage": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_26QOpenGLEngineSharedShaders14blitShaderProg": [
+      "address", "address"
+    ],
+    "ritual_set_26QOpenGLEngineSharedShaders14blitShaderProg": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QOpenGLEngineSharedShaders16simpleShaderProg": [
+      "address", "address"
+    ],
+    "ritual_set_26QOpenGLEngineSharedShaders16simpleShaderProg": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QOpenGLEngineSharedShaders14cachedPrograms": [
+      "address", "address"
+    ],
+    "ritual_set_26QOpenGLEngineSharedShaders14cachedPrograms": [
+      "nothing", "address", "address"
     ]
   }
 }

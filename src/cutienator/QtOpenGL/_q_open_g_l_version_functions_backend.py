@@ -9,8 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +47,9 @@ class QOpenGLVersionFunctionsBackend(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QOpenGLVersionFunctionsBackend yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QOpenGLVersionFunctionsBackend that Python can read are attributes, 2 in
+  all: 'context', 'refs'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -135,6 +140,13 @@ class QOpenGLVersionFunctionsBackend(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLVersionFunctionsBackend, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  context = Field()
+  refs = Field()
 
   #  Virtual Variables
 
@@ -142,9 +154,71 @@ class QOpenGLVersionFunctionsBackend(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @context.GET
+  def _getContext(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext *
+    QOpenGLVersionFunctionsBackend::context'.
+    """
+    #  reads the data member QOpenGLContext *
+    #      QOpenGLVersionFunctionsBackend::context
+    address = self.uglySide.call(
+        'ritual_get_30QOpenGLVersionFunctionsBackend7context',
+    )
+    from ..QtGui import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @refs.GET
+  def _getRefs(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QOpenGLVersionFunctionsBackend::refs'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QOpenGLVersionFunctionsBackend. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QAtomicInt QOpenGLVersionFunctionsBackend::refs
+    address = self.uglySide.call(
+        'ritual_get_30QOpenGLVersionFunctionsBackend4refs',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @context.SET
+  def _setContext(self, value: QOpenGLContext) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContext *
+    QOpenGLVersionFunctionsBackend::context'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLContext
+    if not isinstance(value, (QOpenGLContext, NoneType)):
+      raise TypeException('context', value, QOpenGLContext, NoneType)
+    #  writes the data member QOpenGLContext *
+    #      QOpenGLVersionFunctionsBackend::context
+    self.uglySide.call(
+        'ritual_set_30QOpenGLVersionFunctionsBackend7context',
+        self._addressOf(value),
+    )
+
+  @refs.SET
+  def _setRefs(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt
+    QOpenGLVersionFunctionsBackend::refs'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('refs', value, QAtomicInt)
+    #  writes the data member QAtomicInt QOpenGLVersionFunctionsBackend::refs
+    self.uglySide.call(
+        'ritual_set_30QOpenGLVersionFunctionsBackend4refs',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +227,18 @@ class QOpenGLVersionFunctionsBackend(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpenGLVersionFunctionsBackend:
+    """
+    Gives a new QOpenGLVersionFunctionsBackend made by Qt's copy constructor:
+    a C++ QOpenGLVersionFunctionsBackend of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QOpenGLVersionFunctionsBackend(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLVersionFunctionsBackend:
+    """As '__copy__': C++ copies a QOpenGLVersionFunctionsBackend whole."""
+    return QOpenGLVersionFunctionsBackend(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +267,31 @@ class QOpenGLVersionFunctionsBackend(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpenGLVersionFunctionsBackend, lambda: Rituals.call(
         'ritual_ZN30QOpenGLVersionFunctionsBackendC1EP14QOpenGLContext',
         self._addressOf(ctx),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpenGLVersionFunctionsBackend) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpenGLVersionFunctionsBackend::QOpenGLVersionFunctionsBackend(const
+    QOpenGLVersionFunctionsBackend &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglversionfunctionsbackend.html
+
+    Parameters
+    ----------
+
+    other : QOpenGLVersionFunctionsBackend
+      Passed on as a value: Qt reads the C++ QOpenGLVersionFunctionsBackend,
+      which stays Python's own.
+    """
+    #  QOpenGLVersionFunctionsBackend::QOpenGLVersionFunctionsBackend(const
+    #      QOpenGLVersionFunctionsBackend &other)
+    self._noteCreation(QOpenGLVersionFunctionsBackend, lambda: Rituals.call(
+        'ritual_ZN30QOpenGLVersionFunctionsBackendC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

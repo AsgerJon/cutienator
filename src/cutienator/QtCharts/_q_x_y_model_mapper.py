@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -48,7 +49,8 @@ class QXYModelMapper(QObject):
   'series', 'setSeries', 'first', 'setFirst', 'count', 'setCount',
   'orientation', 'setOrientation', 'xSection', 'setXSection', 'ySection',
   'setYSection', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QXYModelMapper that Python can read
+  are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,12 +150,29 @@ class QXYModelMapper(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QXYModelMapper, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QXYModelMapperPrivate]:
+    """
+    Reads Qt's data member 'QXYModelMapperPrivate * QXYModelMapper::d_ptr'.
+    """
+    #  reads the data member QXYModelMapperPrivate *const
+    #      QXYModelMapper::d_ptr
+    address = self.uglySide.call('ritual_get_14QXYModelMapper5d_ptr')
+    from . import QXYModelMapperPrivate
+    return QXYModelMapperPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

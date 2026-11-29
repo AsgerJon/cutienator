@@ -73,3 +73,18 @@ const QQuickFontDialogImplAttached *ritual_ZNK35QQuickFontDialogImplAttachedPriv
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  QQuickFontDialogImplAttachedPrivate::QQuickFontDialogImplAttachedPrivate(
+//      )
+extern "C" Q_DECL_EXPORT
+QQuickFontDialogImplAttachedPrivate *ritual_ZN35QQuickFontDialogImplAttachedPrivateC1Ev() {
+  return new QQuickFontDialogImplAttachedPrivate();
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

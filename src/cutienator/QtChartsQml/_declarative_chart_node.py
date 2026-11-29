@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtQuick import QSGRootNode
@@ -32,6 +34,10 @@ else:
   QImage = WAIT['QImage']
   QRectF = WAIT['QRectF']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class DeclarativeChartNode(QSGRootNode):
   """
@@ -47,7 +53,10 @@ class DeclarativeChartNode(QSGRootNode):
   Every function of Qt's DeclarativeChartNode that has a ritual and that
   Python can call so far, 3 names in all: 'createTextureFromImage',
   'renderNode', 'setRect'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  DeclarativeChartNode that Python can read are attributes, 4 in all:
+  'm_rect', 'm_window', 'm_renderNode', 'm_imageNode'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +107,73 @@ class DeclarativeChartNode(QSGRootNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DeclarativeChartNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rect = Field()
+  m_window = Field()
+  m_renderNode = Field()
+  m_imageNode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF DeclarativeChartNode::m_rect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this DeclarativeChartNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF DeclarativeChartNode::m_rect
+    address = self.uglySide.call('ritual_get_20DeclarativeChartNode6m_rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QQuickWindow * DeclarativeChartNode::m_window'.
+    """
+    #  reads the data member QQuickWindow * DeclarativeChartNode::m_window
+    address = self.uglySide.call(
+        'ritual_get_20DeclarativeChartNode8m_window',
+    )
+    from ..QtQuick import QQuickWindow
+    return QQuickWindow._cuteAt(address)
+
+  @m_renderNode.GET
+  def _getM_renderNode(self) -> Optional[DeclarativeAbstractRenderNode]:
+    """
+    Reads Qt's data member 'DeclarativeAbstractRenderNode *
+    DeclarativeChartNode::m_renderNode'.
+    """
+    #  reads the data member DeclarativeAbstractRenderNode *
+    #      DeclarativeChartNode::m_renderNode
+    address = self.uglySide.call(
+        'ritual_get_20DeclarativeChartNode12m_renderNode',
+    )
+    from . import DeclarativeAbstractRenderNode
+    return DeclarativeAbstractRenderNode._cuteAt(address)
+
+  @m_imageNode.GET
+  def _getM_imageNode(self) -> Optional[QSGImageNode]:
+    """
+    Reads Qt's data member 'QSGImageNode *
+    DeclarativeChartNode::m_imageNode'.
+    """
+    #  reads the data member QSGImageNode * DeclarativeChartNode::m_imageNode
+    address = self.uglySide.call(
+        'ritual_get_20DeclarativeChartNode11m_imageNode',
+    )
+    from ..QtQuick import QSGImageNode
+    return QSGImageNode._cuteAt(address)
 
   def renderNode(self) -> Optional[DeclarativeAbstractRenderNode]:
     """
@@ -131,6 +201,69 @@ class DeclarativeChartNode(QSGRootNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF DeclarativeChartNode::m_rect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF DeclarativeChartNode::m_rect
+    self.uglySide.call(
+        'ritual_set_20DeclarativeChartNode6m_rect', self._valueOf(value),
+    )
+
+  @m_window.SET
+  def _setM_window(self, value: QQuickWindow) -> None:
+    """
+    Writes Qt's data member 'QQuickWindow * DeclarativeChartNode::m_window'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickWindow
+    if not isinstance(value, (QQuickWindow, NoneType)):
+      raise TypeException('m_window', value, QQuickWindow, NoneType)
+    #  writes the data member QQuickWindow * DeclarativeChartNode::m_window
+    self.uglySide.call(
+        'ritual_set_20DeclarativeChartNode8m_window', self._addressOf(value),
+    )
+
+  @m_renderNode.SET
+  def _setM_renderNode(self, value: DeclarativeAbstractRenderNode) -> None:
+    """
+    Writes Qt's data member 'DeclarativeAbstractRenderNode *
+    DeclarativeChartNode::m_renderNode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import DeclarativeAbstractRenderNode
+    if not isinstance(value, (DeclarativeAbstractRenderNode, NoneType)):
+      raise TypeException(
+          'm_renderNode', value, DeclarativeAbstractRenderNode, NoneType)
+    #  writes the data member DeclarativeAbstractRenderNode *
+    #      DeclarativeChartNode::m_renderNode
+    self.uglySide.call(
+        'ritual_set_20DeclarativeChartNode12m_renderNode',
+        self._addressOf(value, 'DeclarativeAbstractRenderNode'),
+    )
+
+  @m_imageNode.SET
+  def _setM_imageNode(self, value: QSGImageNode) -> None:
+    """
+    Writes Qt's data member 'QSGImageNode *
+    DeclarativeChartNode::m_imageNode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGImageNode
+    if not isinstance(value, (QSGImageNode, NoneType)):
+      raise TypeException('m_imageNode', value, QSGImageNode, NoneType)
+    #  writes the data member QSGImageNode *
+    #      DeclarativeChartNode::m_imageNode
+    self.uglySide.call(
+        'ritual_set_20DeclarativeChartNode11m_imageNode',
+        self._addressOf(value),
+    )
 
   @overload(QRectF)
   def setRect(self, rect: QRectF) -> None:

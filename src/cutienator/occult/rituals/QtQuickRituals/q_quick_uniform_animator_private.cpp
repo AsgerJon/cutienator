@@ -134,3 +134,33 @@ bool ritual_take_QQuickUniformAnimatorPrivate(
 }
 
 #endif  // QT_CONFIG(quick_shadereffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_shadereffect)
+#include <QtCore/qstring.h>
+
+//  QQuickUniformAnimatorPrivate::QQuickUniformAnimatorPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickUniformAnimatorPrivate *ritual_ZN28QQuickUniformAnimatorPrivateC1Ev() {
+  return new CuteQQuickUniformAnimatorPrivate();
+}
+
+//  reads the data member QString QQuickUniformAnimatorPrivate::uniform
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QQuickUniformAnimatorPrivate7uniform(
+    QQuickUniformAnimatorPrivate *self) {
+  return new QString(self->uniform);
+}
+
+//  writes the data member QString QQuickUniformAnimatorPrivate::uniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickUniformAnimatorPrivate7uniform(
+    QQuickUniformAnimatorPrivate *self,
+    const QString *value) {
+  self->uniform = *value;
+}
+
+#endif  // QT_CONFIG(quick_shadereffect)

@@ -14,14 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never
 
   from ..QtCore import QByteArray
 else:
@@ -29,10 +32,6 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
@@ -50,7 +49,9 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QModbusSerialAdu that has a ritual and that Python
   can call so far, 9 names in all: 'size', 'data', 'rawSize', 'rawData',
   'serverAddress', 'matchingChecksum', 'calculateLRC', 'calculateCRC',
-  'crc_reflect'. It can be made from Python, in 1 way; see '__init__'.
+  'crc_reflect'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QModbusSerialAdu that Python can read are attributes,
+  3 in all: 'm_type', 'm_data', 'm_rawData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,7 +67,7 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 14 functions Qt declares: 1 a template.
+  1 of the 15 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -101,9 +102,8 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  @overload(str, int)
-  @overload(NoneType, int)
-  def calculateLRC(data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def calculateLRC(data: bytes) -> int:
     """
     Calls Qt's 'quint8 QModbusSerialAdu::calculateLRC(const char *data,
     qint32 len)'.
@@ -113,22 +113,18 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  quint8 QModbusSerialAdu::calculateLRC(const char *data, qint32 len)
     return Rituals.call(
-        'ritual_ZN16QModbusSerialAdu12calculateLRCEPKci',
-        CuteMixin._bytesOf(data), len,
+        'ritual_ZN16QModbusSerialAdu12calculateLRCEPKci', data, len(data),
     )
 
   @staticmethod
-  @overload(str, int)
-  @overload(NoneType, int)
-  def calculateCRC(data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def calculateCRC(data: bytes) -> int:
     """
     Calls Qt's 'quint16 QModbusSerialAdu::calculateCRC(const char *data,
     qint32 len)'.
@@ -138,16 +134,13 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  quint16 QModbusSerialAdu::calculateCRC(const char *data, qint32 len)
     return Rituals.call(
-        'ritual_ZN16QModbusSerialAdu12calculateCRCEPKci',
-        CuteMixin._bytesOf(data), len,
+        'ritual_ZN16QModbusSerialAdu12calculateCRCEPKci', data, len(data),
     )
 
   @staticmethod
@@ -191,12 +184,56 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QModbusSerialAdu, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_type = Field()
+  m_data = Field()
+  m_rawData = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'QModbusSerialAdu::Type QModbusSerialAdu::m_type'.
+    """
+    #  reads the data member Type QModbusSerialAdu::m_type
+    return QModbusSerialAdu.Type(self.uglySide.call(
+        'ritual_get_16QModbusSerialAdu6m_type',
+    ))
+
+  @m_data.GET
+  def _getM_data(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QModbusSerialAdu::m_data' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QModbusSerialAdu. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QModbusSerialAdu::m_data
+    address = self.uglySide.call('ritual_get_16QModbusSerialAdu6m_data')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_rawData.GET
+  def _getM_rawData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QModbusSerialAdu::m_rawData' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QModbusSerialAdu. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QModbusSerialAdu::m_rawData
+    address = self.uglySide.call('ritual_get_16QModbusSerialAdu9m_rawData')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def size(self) -> int:
     """
@@ -278,6 +315,46 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_type.SET
+  def _setM_type(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QModbusSerialAdu::Type
+    QModbusSerialAdu::m_type'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QModbusSerialAdu.Type):
+      raise TypeException('m_type', value, QModbusSerialAdu.Type)
+    #  writes the data member Type QModbusSerialAdu::m_type
+    self.uglySide.call('ritual_set_16QModbusSerialAdu6m_type', value.value)
+
+  @m_data.SET
+  def _setM_data(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QModbusSerialAdu::m_data'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_data', value, QByteArray)
+    #  writes the data member QByteArray QModbusSerialAdu::m_data
+    self.uglySide.call(
+        'ritual_set_16QModbusSerialAdu6m_data', self._valueOf(value),
+    )
+
+  @m_rawData.SET
+  def _setM_rawData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QModbusSerialAdu::m_rawData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_rawData', value, QByteArray)
+    #  writes the data member QByteArray QModbusSerialAdu::m_rawData
+    self.uglySide.call(
+        'ritual_set_16QModbusSerialAdu9m_rawData', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,6 +362,18 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QModbusSerialAdu:
+    """
+    Gives a new QModbusSerialAdu made by Qt's copy constructor: a C++
+    QModbusSerialAdu of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QModbusSerialAdu(self)
+
+  def __deepcopy__(self, memo: dict) -> QModbusSerialAdu:
+    """As '__copy__': C++ copies a QModbusSerialAdu whole."""
+    return QModbusSerialAdu(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,6 +402,27 @@ class QModbusSerialAdu(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QModbusSerialAdu, lambda: Rituals.call(
         'ritual_ZN16QModbusSerialAduC1ENS_4TypeERK10QByteArray',
         type.value, self._valueOf(data),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QModbusSerialAdu) -> None:
+    """
+    Notes what was given, for Qt's 'QModbusSerialAdu::QModbusSerialAdu(const
+    QModbusSerialAdu &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusserialadu.html#QModbusSerialAdu
+
+    Parameters
+    ----------
+
+    other : QModbusSerialAdu
+      Passed on as a value: Qt reads the C++ QModbusSerialAdu, which stays
+      Python's own.
+    """
+    #  QModbusSerialAdu::QModbusSerialAdu(const QModbusSerialAdu &other)
+    self._noteCreation(QModbusSerialAdu, lambda: Rituals.call(
+        'ritual_ZN16QModbusSerialAduC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

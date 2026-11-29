@@ -17,11 +17,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import Qt, QList, QMap, QObjectPrivate
 from . import QTextDocument, QTextLayout, QTextUndoCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -86,7 +88,18 @@ class QTextDocumentPrivate(QObjectPrivate):
   'objectForFormat', 'createObject', 'deleteObject', 'document',
   'ensureMaximumBlockCount', 'get', 'canLayout', 'contentsChanged',
   'compressPieceTable', 'mergeCachedResources'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QTextDocumentPrivate
+  that Python can read are attributes, 38 in all: 'wasUndoAvailable',
+  'wasRedoAvailable', 'text', 'unreachableCharacterCount', 'undoStack',
+  'undoEnabled', 'undoState', 'revision', 'modifiedState', 'modified',
+  'editBlock', 'editBlockCursorPosition', 'docChangeFrom',
+  'docChangeOldLength', 'docChangeLength', 'framesDirty', 'rtFrame', 'lout',
+  'initialBlockCharFormatIndex', 'objects', 'defaultStyleSheet',
+  'lastBlockCount', 'inContentsChange', 'layoutEnabled', 'defaultTextOption',
+  'defaultCursorMoveStyle', 'parsedDefaultStyleSheet', 'maximumBlockCount',
+  'needsEnsureMaximumBlockCount', 'blockCursorAdjustment', 'pageSize',
+  'title', 'url', 'cssMedia', 'frontMatter', 'indentWidth', 'documentMargin',
+  'baseUrl'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -324,12 +337,460 @@ class QTextDocumentPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextDocumentPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  wasUndoAvailable = Field()
+  wasRedoAvailable = Field()
+  text = Field()
+  unreachableCharacterCount = Field()
+  undoStack = Field()
+  undoEnabled = Field()
+  undoState = Field()
+  revision = Field()
+  modifiedState = Field()
+  modified = Field()
+  editBlock = Field()
+  editBlockCursorPosition = Field()
+  docChangeFrom = Field()
+  docChangeOldLength = Field()
+  docChangeLength = Field()
+  framesDirty = Field()
+  rtFrame = Field()
+  lout = Field()
+  initialBlockCharFormatIndex = Field()
+  objects = Field()
+  defaultStyleSheet = Field()
+  lastBlockCount = Field()
+  inContentsChange = Field()
+  layoutEnabled = Field()
+  defaultTextOption = Field()
+  defaultCursorMoveStyle = Field()
+  parsedDefaultStyleSheet = Field()
+  maximumBlockCount = Field()
+  needsEnsureMaximumBlockCount = Field()
+  blockCursorAdjustment = Field()
+  pageSize = Field()
+  title = Field()
+  url = Field()
+  cssMedia = Field()
+  frontMatter = Field()
+  indentWidth = Field()
+  documentMargin = Field()
+  baseUrl = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @wasUndoAvailable.GET
+  def _getWasUndoAvailable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextDocumentPrivate::wasUndoAvailable'.
+    """
+    #  reads the data member bool QTextDocumentPrivate::wasUndoAvailable
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate16wasUndoAvailable',
+    )
+
+  @wasRedoAvailable.GET
+  def _getWasRedoAvailable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextDocumentPrivate::wasRedoAvailable'.
+    """
+    #  reads the data member bool QTextDocumentPrivate::wasRedoAvailable
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate16wasRedoAvailable',
+    )
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextDocumentPrivate::text'.
+    """
+    #  reads the data member QString QTextDocumentPrivate::text
+    return self.uglySide.call('ritual_get_20QTextDocumentPrivate4text')
+
+  @unreachableCharacterCount.GET
+  def _getUnreachableCharacterCount(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QTextDocumentPrivate::unreachableCharacterCount'.
+    """
+    #  reads the data member uint
+    #      QTextDocumentPrivate::unreachableCharacterCount
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate25unreachableCharacterCount',
+    )
+
+  @undoStack.GET
+  def _getUndoStack(self) -> QList[QTextUndoCommand]:
+    """
+    Reads Qt's data member 'QList<QTextUndoCommand>
+    QTextDocumentPrivate::undoStack' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QTextDocumentPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QTextUndoCommand>
+    #      QTextDocumentPrivate::undoStack
+    address = self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate9undoStack',
+    )
+    return QList[QTextUndoCommand]._cuteInside(address, self)
+
+  @undoEnabled.GET
+  def _getUndoEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextDocumentPrivate::undoEnabled'.
+    """
+    #  reads the data member bool QTextDocumentPrivate::undoEnabled
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate11undoEnabled',
+    )
+
+  @undoState.GET
+  def _getUndoState(self) -> int:
+    """
+    Reads Qt's data member 'int QTextDocumentPrivate::undoState'.
+    """
+    #  reads the data member int QTextDocumentPrivate::undoState
+    return self.uglySide.call('ritual_get_20QTextDocumentPrivate9undoState')
+
+  @revision.GET
+  def _getRevision(self) -> int:
+    """
+    Reads Qt's data member 'int QTextDocumentPrivate::revision'.
+    """
+    #  reads the data member int QTextDocumentPrivate::revision
+    return self.uglySide.call('ritual_get_20QTextDocumentPrivate8revision')
+
+  @modifiedState.GET
+  def _getModifiedState(self) -> int:
+    """
+    Reads Qt's data member 'int QTextDocumentPrivate::modifiedState'.
+    """
+    #  reads the data member int QTextDocumentPrivate::modifiedState
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate13modifiedState',
+    )
+
+  @modified.GET
+  def _getModified(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextDocumentPrivate::modified'.
+    """
+    #  reads the data member bool QTextDocumentPrivate::modified
+    return self.uglySide.call('ritual_get_20QTextDocumentPrivate8modified')
+
+  @editBlock.GET
+  def _getEditBlock(self) -> int:
+    """
+    Reads Qt's data member 'int QTextDocumentPrivate::editBlock'.
+    """
+    #  reads the data member int QTextDocumentPrivate::editBlock
+    return self.uglySide.call('ritual_get_20QTextDocumentPrivate9editBlock')
+
+  @editBlockCursorPosition.GET
+  def _getEditBlockCursorPosition(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QTextDocumentPrivate::editBlockCursorPosition'.
+    """
+    #  reads the data member int
+    #      QTextDocumentPrivate::editBlockCursorPosition
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate23editBlockCursorPosition',
+    )
+
+  @docChangeFrom.GET
+  def _getDocChangeFrom(self) -> int:
+    """
+    Reads Qt's data member 'int QTextDocumentPrivate::docChangeFrom'.
+    """
+    #  reads the data member int QTextDocumentPrivate::docChangeFrom
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate13docChangeFrom',
+    )
+
+  @docChangeOldLength.GET
+  def _getDocChangeOldLength(self) -> int:
+    """
+    Reads Qt's data member 'int QTextDocumentPrivate::docChangeOldLength'.
+    """
+    #  reads the data member int QTextDocumentPrivate::docChangeOldLength
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate18docChangeOldLength',
+    )
+
+  @docChangeLength.GET
+  def _getDocChangeLength(self) -> int:
+    """
+    Reads Qt's data member 'int QTextDocumentPrivate::docChangeLength'.
+    """
+    #  reads the data member int QTextDocumentPrivate::docChangeLength
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate15docChangeLength',
+    )
+
+  @framesDirty.GET
+  def _getFramesDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextDocumentPrivate::framesDirty'.
+    """
+    #  reads the data member bool QTextDocumentPrivate::framesDirty
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate11framesDirty',
+    )
+
+  @rtFrame.GET
+  def _getRtFrame(self) -> Optional[QTextFrame]:
+    """
+    Reads Qt's data member 'QTextFrame * QTextDocumentPrivate::rtFrame'.
+    """
+    #  reads the data member QTextFrame * QTextDocumentPrivate::rtFrame
+    address = self.uglySide.call('ritual_get_20QTextDocumentPrivate7rtFrame')
+    from . import QTextFrame
+    return QTextFrame._cuteAt(address)
+
+  @lout.GET
+  def _getLout(self) -> Optional[QAbstractTextDocumentLayout]:
+    """
+    Reads Qt's data member 'QAbstractTextDocumentLayout *
+    QTextDocumentPrivate::lout'.
+    """
+    #  reads the data member QAbstractTextDocumentLayout *
+    #      QTextDocumentPrivate::lout
+    address = self.uglySide.call('ritual_get_20QTextDocumentPrivate4lout')
+    from . import QAbstractTextDocumentLayout
+    return QAbstractTextDocumentLayout._cuteAt(address)
+
+  @initialBlockCharFormatIndex.GET
+  def _getInitialBlockCharFormatIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QTextDocumentPrivate::initialBlockCharFormatIndex'.
+    """
+    #  reads the data member int
+    #      QTextDocumentPrivate::initialBlockCharFormatIndex
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate27initialBlockCharFormatIndex',
+    )
+
+  @objects.GET
+  def _getObjects(self) -> QMap[int, QTextObject]:
+    """
+    Reads Qt's data member 'QMap<int, QTextObject *>
+    QTextDocumentPrivate::objects' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QTextDocumentPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<int, QTextObject *>
+    #      QTextDocumentPrivate::objects
+    address = self.uglySide.call('ritual_get_20QTextDocumentPrivate7objects')
+    from . import QTextObject
+    return QMap[int, QTextObject]._cuteInside(address, self)
+
+  @defaultStyleSheet.GET
+  def _getDefaultStyleSheet(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextDocumentPrivate::defaultStyleSheet'.
+    """
+    #  reads the data member QString QTextDocumentPrivate::defaultStyleSheet
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate17defaultStyleSheet',
+    )
+
+  @lastBlockCount.GET
+  def _getLastBlockCount(self) -> int:
+    """
+    Reads Qt's data member 'int QTextDocumentPrivate::lastBlockCount'.
+    """
+    #  reads the data member int QTextDocumentPrivate::lastBlockCount
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate14lastBlockCount',
+    )
+
+  @inContentsChange.GET
+  def _getInContentsChange(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextDocumentPrivate::inContentsChange'.
+    """
+    #  reads the data member bool QTextDocumentPrivate::inContentsChange
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate16inContentsChange',
+    )
+
+  @layoutEnabled.GET
+  def _getLayoutEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextDocumentPrivate::layoutEnabled'.
+    """
+    #  reads the data member bool QTextDocumentPrivate::layoutEnabled
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate13layoutEnabled',
+    )
+
+  @defaultTextOption.GET
+  def _getDefaultTextOption(self) -> QTextOption:
+    """
+    Reads Qt's data member 'QTextOption
+    QTextDocumentPrivate::defaultTextOption' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QTextDocumentPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTextOption
+    #      QTextDocumentPrivate::defaultTextOption
+    address = self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate17defaultTextOption',
+    )
+    from . import QTextOption
+    return QTextOption._cuteInside(address, self)
+
+  @defaultCursorMoveStyle.GET
+  def _getDefaultCursorMoveStyle(self) -> Qt.CursorMoveStyle:
+    """
+    Reads Qt's data member 'Qt::CursorMoveStyle
+    QTextDocumentPrivate::defaultCursorMoveStyle'.
+    """
+    #  reads the data member Qt::CursorMoveStyle
+    #      QTextDocumentPrivate::defaultCursorMoveStyle
+    return Qt.CursorMoveStyle(self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate22defaultCursorMoveStyle',
+    ))
+
+  @parsedDefaultStyleSheet.GET
+  def _getParsedDefaultStyleSheet(self) -> QCss.StyleSheet:
+    """
+    Reads Qt's data member 'QCss::StyleSheet
+    QTextDocumentPrivate::parsedDefaultStyleSheet' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QTextDocumentPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCss::StyleSheet
+    #      QTextDocumentPrivate::parsedDefaultStyleSheet
+    address = self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate23parsedDefaultStyleSheet',
+    )
+    return QCss.StyleSheet._cuteInside(address, self)
+
+  @maximumBlockCount.GET
+  def _getMaximumBlockCount(self) -> int:
+    """
+    Reads Qt's data member 'int QTextDocumentPrivate::maximumBlockCount'.
+    """
+    #  reads the data member int QTextDocumentPrivate::maximumBlockCount
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate17maximumBlockCount',
+    )
+
+  @needsEnsureMaximumBlockCount.GET
+  def _getNeedsEnsureMaximumBlockCount(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QTextDocumentPrivate::needsEnsureMaximumBlockCount'.
+    """
+    #  reads the data member uint
+    #      QTextDocumentPrivate::needsEnsureMaximumBlockCount
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate28needsEnsureMaximumBlockCount',
+    )
+
+  @blockCursorAdjustment.GET
+  def _getBlockCursorAdjustment(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QTextDocumentPrivate::blockCursorAdjustment'.
+    """
+    #  reads the data member uint QTextDocumentPrivate::blockCursorAdjustment
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate21blockCursorAdjustment',
+    )
+
+  @pageSize.GET
+  def _getPageSize(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QTextDocumentPrivate::pageSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QTextDocumentPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSizeF QTextDocumentPrivate::pageSize
+    address = self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate8pageSize',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @title.GET
+  def _getTitle(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextDocumentPrivate::title'.
+    """
+    #  reads the data member QString QTextDocumentPrivate::title
+    return self.uglySide.call('ritual_get_20QTextDocumentPrivate5title')
+
+  @url.GET
+  def _getUrl(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextDocumentPrivate::url'.
+    """
+    #  reads the data member QString QTextDocumentPrivate::url
+    return self.uglySide.call('ritual_get_20QTextDocumentPrivate3url')
+
+  @cssMedia.GET
+  def _getCssMedia(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextDocumentPrivate::cssMedia'.
+    """
+    #  reads the data member QString QTextDocumentPrivate::cssMedia
+    return self.uglySide.call('ritual_get_20QTextDocumentPrivate8cssMedia')
+
+  @frontMatter.GET
+  def _getFrontMatter(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextDocumentPrivate::frontMatter'.
+    """
+    #  reads the data member QString QTextDocumentPrivate::frontMatter
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate11frontMatter',
+    )
+
+  @indentWidth.GET
+  def _getIndentWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QTextDocumentPrivate::indentWidth'.
+    """
+    #  reads the data member qreal QTextDocumentPrivate::indentWidth
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate11indentWidth',
+    )
+
+  @documentMargin.GET
+  def _getDocumentMargin(self) -> float:
+    """
+    Reads Qt's data member 'qreal QTextDocumentPrivate::documentMargin'.
+    """
+    #  reads the data member qreal QTextDocumentPrivate::documentMargin
+    return self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate14documentMargin',
+    )
+
+  @baseUrl.GET
+  def _getBaseUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QTextDocumentPrivate::baseUrl' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QTextDocumentPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QTextDocumentPrivate::baseUrl
+    address = self.uglySide.call('ritual_get_20QTextDocumentPrivate7baseUrl')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
 
   def isInEditBlock(self) -> bool:
     """
@@ -844,6 +1305,525 @@ class QTextDocumentPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @wasUndoAvailable.SET
+  def _setWasUndoAvailable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextDocumentPrivate::wasUndoAvailable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('wasUndoAvailable', value, bool)
+    #  writes the data member bool QTextDocumentPrivate::wasUndoAvailable
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate16wasUndoAvailable', value,
+    )
+
+  @wasRedoAvailable.SET
+  def _setWasRedoAvailable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextDocumentPrivate::wasRedoAvailable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('wasRedoAvailable', value, bool)
+    #  writes the data member bool QTextDocumentPrivate::wasRedoAvailable
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate16wasRedoAvailable', value,
+    )
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QTextDocumentPrivate::text'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QTextDocumentPrivate::text
+    self.uglySide.call('ritual_set_20QTextDocumentPrivate4text', value)
+
+  @unreachableCharacterCount.SET
+  def _setUnreachableCharacterCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QTextDocumentPrivate::unreachableCharacterCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('unreachableCharacterCount', value, int)
+    #  writes the data member uint
+    #      QTextDocumentPrivate::unreachableCharacterCount
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate25unreachableCharacterCount',
+        value,
+    )
+
+  @undoStack.SET
+  def _setUndoStack(self, value: QList[QTextUndoCommand]) -> None:
+    """
+    Writes Qt's data member 'QList<QTextUndoCommand>
+    QTextDocumentPrivate::undoStack'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QTextUndoCommand](value)
+    if not isinstance(value, QList[QTextUndoCommand]):
+      raise TypeException('undoStack', value, QList[QTextUndoCommand])
+    #  writes the data member QList<QTextUndoCommand>
+    #      QTextDocumentPrivate::undoStack
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate9undoStack', self._valueOf(value),
+    )
+
+  @undoEnabled.SET
+  def _setUndoEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextDocumentPrivate::undoEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('undoEnabled', value, bool)
+    #  writes the data member bool QTextDocumentPrivate::undoEnabled
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate11undoEnabled', value,
+    )
+
+  @undoState.SET
+  def _setUndoState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextDocumentPrivate::undoState'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('undoState', value, int)
+    #  writes the data member int QTextDocumentPrivate::undoState
+    self.uglySide.call('ritual_set_20QTextDocumentPrivate9undoState', value)
+
+  @revision.SET
+  def _setRevision(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextDocumentPrivate::revision'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('revision', value, int)
+    #  writes the data member int QTextDocumentPrivate::revision
+    self.uglySide.call('ritual_set_20QTextDocumentPrivate8revision', value)
+
+  @modifiedState.SET
+  def _setModifiedState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextDocumentPrivate::modifiedState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('modifiedState', value, int)
+    #  writes the data member int QTextDocumentPrivate::modifiedState
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate13modifiedState', value,
+    )
+
+  @modified.SET
+  def _setModified(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextDocumentPrivate::modified'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('modified', value, bool)
+    #  writes the data member bool QTextDocumentPrivate::modified
+    self.uglySide.call('ritual_set_20QTextDocumentPrivate8modified', value)
+
+  @editBlock.SET
+  def _setEditBlock(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextDocumentPrivate::editBlock'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('editBlock', value, int)
+    #  writes the data member int QTextDocumentPrivate::editBlock
+    self.uglySide.call('ritual_set_20QTextDocumentPrivate9editBlock', value)
+
+  @editBlockCursorPosition.SET
+  def _setEditBlockCursorPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QTextDocumentPrivate::editBlockCursorPosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('editBlockCursorPosition', value, int)
+    #  writes the data member int
+    #      QTextDocumentPrivate::editBlockCursorPosition
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate23editBlockCursorPosition', value,
+    )
+
+  @docChangeFrom.SET
+  def _setDocChangeFrom(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextDocumentPrivate::docChangeFrom'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('docChangeFrom', value, int)
+    #  writes the data member int QTextDocumentPrivate::docChangeFrom
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate13docChangeFrom', value,
+    )
+
+  @docChangeOldLength.SET
+  def _setDocChangeOldLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextDocumentPrivate::docChangeOldLength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('docChangeOldLength', value, int)
+    #  writes the data member int QTextDocumentPrivate::docChangeOldLength
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate18docChangeOldLength', value,
+    )
+
+  @docChangeLength.SET
+  def _setDocChangeLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextDocumentPrivate::docChangeLength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('docChangeLength', value, int)
+    #  writes the data member int QTextDocumentPrivate::docChangeLength
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate15docChangeLength', value,
+    )
+
+  @framesDirty.SET
+  def _setFramesDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextDocumentPrivate::framesDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('framesDirty', value, bool)
+    #  writes the data member bool QTextDocumentPrivate::framesDirty
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate11framesDirty', value,
+    )
+
+  @rtFrame.SET
+  def _setRtFrame(self, value: QTextFrame) -> None:
+    """
+    Writes Qt's data member 'QTextFrame * QTextDocumentPrivate::rtFrame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextFrame
+    if not isinstance(value, (QTextFrame, NoneType)):
+      raise TypeException('rtFrame', value, QTextFrame, NoneType)
+    #  writes the data member QTextFrame * QTextDocumentPrivate::rtFrame
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate7rtFrame', self._addressOf(value),
+    )
+
+  @lout.SET
+  def _setLout(self, value: QAbstractTextDocumentLayout) -> None:
+    """
+    Writes Qt's data member 'QAbstractTextDocumentLayout *
+    QTextDocumentPrivate::lout'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractTextDocumentLayout
+    if not isinstance(value, (QAbstractTextDocumentLayout, NoneType)):
+      raise TypeException(
+          'lout', value, QAbstractTextDocumentLayout, NoneType)
+    #  writes the data member QAbstractTextDocumentLayout *
+    #      QTextDocumentPrivate::lout
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate4lout', self._addressOf(value),
+    )
+
+  @initialBlockCharFormatIndex.SET
+  def _setInitialBlockCharFormatIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QTextDocumentPrivate::initialBlockCharFormatIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('initialBlockCharFormatIndex', value, int)
+    #  writes the data member int
+    #      QTextDocumentPrivate::initialBlockCharFormatIndex
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate27initialBlockCharFormatIndex',
+        value,
+    )
+
+  @objects.SET
+  def _setObjects(self, value: QMap[int, QTextObject]) -> None:
+    """
+    Writes Qt's data member 'QMap<int, QTextObject *>
+    QTextDocumentPrivate::objects'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTextObject
+    if isinstance(value, (list, tuple)):
+      value = QMap[int, QTextObject](value)
+    if not isinstance(value, QMap[int, QTextObject]):
+      raise TypeException('objects', value, QMap[int, QTextObject])
+    #  writes the data member QMap<int, QTextObject *>
+    #      QTextDocumentPrivate::objects
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate7objects', self._valueOf(value),
+    )
+
+  @defaultStyleSheet.SET
+  def _setDefaultStyleSheet(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QTextDocumentPrivate::defaultStyleSheet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('defaultStyleSheet', value, str)
+    #  writes the data member QString QTextDocumentPrivate::defaultStyleSheet
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate17defaultStyleSheet', value,
+    )
+
+  @lastBlockCount.SET
+  def _setLastBlockCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextDocumentPrivate::lastBlockCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastBlockCount', value, int)
+    #  writes the data member int QTextDocumentPrivate::lastBlockCount
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate14lastBlockCount', value,
+    )
+
+  @inContentsChange.SET
+  def _setInContentsChange(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextDocumentPrivate::inContentsChange'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inContentsChange', value, bool)
+    #  writes the data member bool QTextDocumentPrivate::inContentsChange
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate16inContentsChange', value,
+    )
+
+  @layoutEnabled.SET
+  def _setLayoutEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextDocumentPrivate::layoutEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('layoutEnabled', value, bool)
+    #  writes the data member bool QTextDocumentPrivate::layoutEnabled
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate13layoutEnabled', value,
+    )
+
+  @defaultTextOption.SET
+  def _setDefaultTextOption(self, value: QTextOption) -> None:
+    """
+    Writes Qt's data member 'QTextOption
+    QTextDocumentPrivate::defaultTextOption'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QTextOption
+    if not isinstance(value, QTextOption):
+      raise TypeException('defaultTextOption', value, QTextOption)
+    #  writes the data member QTextOption
+    #      QTextDocumentPrivate::defaultTextOption
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate17defaultTextOption',
+        self._valueOf(value),
+    )
+
+  @defaultCursorMoveStyle.SET
+  def _setDefaultCursorMoveStyle(self, value: Qt.CursorMoveStyle) -> None:
+    """
+    Writes Qt's data member 'Qt::CursorMoveStyle
+    QTextDocumentPrivate::defaultCursorMoveStyle'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.CursorMoveStyle):
+      raise TypeException(
+          'defaultCursorMoveStyle', value, Qt.CursorMoveStyle)
+    #  writes the data member Qt::CursorMoveStyle
+    #      QTextDocumentPrivate::defaultCursorMoveStyle
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate22defaultCursorMoveStyle',
+        value.value,
+    )
+
+  @parsedDefaultStyleSheet.SET
+  def _setParsedDefaultStyleSheet(self, value: QCss.StyleSheet) -> None:
+    """
+    Writes Qt's data member 'QCss::StyleSheet
+    QTextDocumentPrivate::parsedDefaultStyleSheet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCss.StyleSheet):
+      raise TypeException('parsedDefaultStyleSheet', value, QCss.StyleSheet)
+    #  writes the data member QCss::StyleSheet
+    #      QTextDocumentPrivate::parsedDefaultStyleSheet
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate23parsedDefaultStyleSheet',
+        self._valueOf(value),
+    )
+
+  @maximumBlockCount.SET
+  def _setMaximumBlockCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextDocumentPrivate::maximumBlockCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumBlockCount', value, int)
+    #  writes the data member int QTextDocumentPrivate::maximumBlockCount
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate17maximumBlockCount', value,
+    )
+
+  @needsEnsureMaximumBlockCount.SET
+  def _setNeedsEnsureMaximumBlockCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QTextDocumentPrivate::needsEnsureMaximumBlockCount'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('needsEnsureMaximumBlockCount', value, int)
+    #  writes the data member uint
+    #      QTextDocumentPrivate::needsEnsureMaximumBlockCount
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate28needsEnsureMaximumBlockCount',
+        value,
+    )
+
+  @blockCursorAdjustment.SET
+  def _setBlockCursorAdjustment(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QTextDocumentPrivate::blockCursorAdjustment'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('blockCursorAdjustment', value, int)
+    #  writes the data member uint
+    #      QTextDocumentPrivate::blockCursorAdjustment
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate21blockCursorAdjustment', value,
+    )
+
+  @pageSize.SET
+  def _setPageSize(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QTextDocumentPrivate::pageSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('pageSize', value, QSizeF)
+    #  writes the data member QSizeF QTextDocumentPrivate::pageSize
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate8pageSize', self._valueOf(value),
+    )
+
+  @title.SET
+  def _setTitle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QTextDocumentPrivate::title'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('title', value, str)
+    #  writes the data member QString QTextDocumentPrivate::title
+    self.uglySide.call('ritual_set_20QTextDocumentPrivate5title', value)
+
+  @url.SET
+  def _setUrl(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QTextDocumentPrivate::url'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('url', value, str)
+    #  writes the data member QString QTextDocumentPrivate::url
+    self.uglySide.call('ritual_set_20QTextDocumentPrivate3url', value)
+
+  @cssMedia.SET
+  def _setCssMedia(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QTextDocumentPrivate::cssMedia'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('cssMedia', value, str)
+    #  writes the data member QString QTextDocumentPrivate::cssMedia
+    self.uglySide.call('ritual_set_20QTextDocumentPrivate8cssMedia', value)
+
+  @frontMatter.SET
+  def _setFrontMatter(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QTextDocumentPrivate::frontMatter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('frontMatter', value, str)
+    #  writes the data member QString QTextDocumentPrivate::frontMatter
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate11frontMatter', value,
+    )
+
+  @indentWidth.SET
+  def _setIndentWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QTextDocumentPrivate::indentWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('indentWidth', value, int, float)
+    #  writes the data member qreal QTextDocumentPrivate::indentWidth
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate11indentWidth', value,
+    )
+
+  @documentMargin.SET
+  def _setDocumentMargin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QTextDocumentPrivate::documentMargin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('documentMargin', value, int, float)
+    #  writes the data member qreal QTextDocumentPrivate::documentMargin
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate14documentMargin', value,
+    )
+
+  @baseUrl.SET
+  def _setBaseUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QTextDocumentPrivate::baseUrl'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('baseUrl', value, QUrl)
+    #  writes the data member QUrl QTextDocumentPrivate::baseUrl
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate7baseUrl', self._valueOf(value),
+    )
 
   @overload(QAbstractTextDocumentLayout)
   @overload(NoneType)

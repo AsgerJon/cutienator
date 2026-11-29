@@ -28,6 +28,18 @@
     ],
     "ritual_drop_Qt3DRender_Render_Effect__QList_Qt3DCore_QNodeId": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Effect12m_techniques": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Effect12m_techniques": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Effect15m_parameterPack": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Effect15m_parameterPack": [
+      "nothing", "address", "address"
     ]
   }
 }

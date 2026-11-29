@@ -11,6 +11,25 @@
     "ritual_ZNK27QQmlFilterCompositorPrivate6q_funcEv": [
       "address", "address"
     ],
-    "ritual_ZN27QQmlFilterCompositorPrivate4initEv": ["nothing", "address"]
+    "ritual_ZN27QQmlFilterCompositorPrivate4initEv": ["nothing", "address"],
+    "ritual_ZN27QQmlFilterCompositorPrivateC1Ev": ["address"],
+    "ritual_get_27QQmlFilterCompositorPrivate9m_filters": [
+      "address", "address"
+    ],
+    "ritual_set_27QQmlFilterCompositorPrivate9m_filters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQmlFilterCompositorPrivate18m_effectiveFilters": [
+      "address", "address"
+    ],
+    "ritual_set_27QQmlFilterCompositorPrivate18m_effectiveFilters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQmlFilterCompositorPrivate11m_sfpmModel": [
+      "address", "address"
+    ],
+    "ritual_set_27QQmlFilterCompositorPrivate11m_sfpmModel": [
+      "nothing", "address", "address"
+    ]
   }
 }

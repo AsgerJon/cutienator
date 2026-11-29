@@ -72,3 +72,46 @@ void ritual_ZN19QButtonGroupPrivate19detectCheckedButtonEv(
 
 #endif  // QT_CONFIG(buttongroup)
 #endif  // QT_CONFIG(buttongroup)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(buttongroup)
+#if QT_CONFIG(buttongroup)
+#include <QtWidgets/qabstractbutton.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QAbstractButton *>
+//      QButtonGroupPrivate::buttonList
+extern "C" Q_DECL_EXPORT
+QList<QAbstractButton *> *ritual_get_19QButtonGroupPrivate10buttonList(
+    QButtonGroupPrivate *self) {
+  return &self->buttonList;
+}
+
+//  writes the data member QList<QAbstractButton *>
+//      QButtonGroupPrivate::buttonList
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QButtonGroupPrivate10buttonList(
+    QButtonGroupPrivate *self,
+    const QList<QAbstractButton *> *value) {
+  self->buttonList = *value;
+}
+
+//  reads the data member bool QButtonGroupPrivate::exclusive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QButtonGroupPrivate9exclusive(QButtonGroupPrivate *self) {
+  return self->exclusive;
+}
+
+//  writes the data member bool QButtonGroupPrivate::exclusive
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QButtonGroupPrivate9exclusive(
+    QButtonGroupPrivate *self,
+    bool value) {
+  self->exclusive = value;
+}
+
+#endif  // QT_CONFIG(buttongroup)
+#endif  // QT_CONFIG(buttongroup)

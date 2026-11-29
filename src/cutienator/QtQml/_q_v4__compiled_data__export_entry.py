@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class ExportEntry(CuteMixin, metaclass=MetaCute):
@@ -31,9 +37,10 @@ class ExportEntry(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::CompiledData::ExportEntry yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QV4::CompiledData::ExportEntry yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::CompiledData::ExportEntry that Python can read are attributes, 1 in
+  all: 'location'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +85,12 @@ class ExportEntry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::CompiledData::ExportEntry, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  location = Field()
 
   #  Virtual Variables
 
@@ -85,9 +98,41 @@ class ExportEntry(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @location.GET
+  def _getLocation(self) -> QV4.CompiledData.Location:
+    """
+    Reads Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::ExportEntry::location' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::CompiledData::ExportEntry. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Location
+    #      QV4::CompiledData::ExportEntry::location
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData11ExportEntry8location',
+    )
+    return QV4.CompiledData.Location._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @location.SET
+  def _setLocation(self, value: QV4.CompiledData.Location) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::ExportEntry::location'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.Location):
+      raise TypeException('location', value, QV4.CompiledData.Location)
+    #  writes the data member Location
+    #      QV4::CompiledData::ExportEntry::location
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData11ExportEntry8location',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +142,61 @@ class ExportEntry(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ExportEntry:
+    """
+    Gives a new QV4::CompiledData::ExportEntry made by Qt's copy constructor:
+    a C++ QV4::CompiledData::ExportEntry of its own, which Python owns,
+    holding what this one holds.
+    """
+    return ExportEntry(self)
+
+  def __deepcopy__(self, memo: dict) -> ExportEntry:
+    """As '__copy__': C++ copies a QV4::CompiledData::ExportEntry whole."""
+    return ExportEntry(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::ExportEntry::ExportEntry()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-exportentry.html#ExportEntry
+    """
+    #  QV4::CompiledData::ExportEntry::ExportEntry()
+    self._noteCreation(ExportEntry, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData11ExportEntryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ExportEntry) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::ExportEntry::ExportEntry(const
+    QV4::CompiledData::ExportEntry &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-exportentry.html#ExportEntry
+
+    Parameters
+    ----------
+
+    other : ExportEntry
+      Passed on as a value: Qt reads the C++ QV4::CompiledData::ExportEntry,
+      which stays Python's own.
+    """
+    #  QV4::CompiledData::ExportEntry::ExportEntry(const
+    #      QV4::CompiledData::ExportEntry &other)
+    self._noteCreation(ExportEntry, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData11ExportEntryC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

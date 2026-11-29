@@ -230,3 +230,24 @@ bool ritual_own_ZN10Qt3DRender6Render5Quick21RenderQmlEventHandler5eventEP6QEven
     QEvent *e) {
   return self->Qt3DRender::Render::Quick::RenderQmlEventHandler::event(e);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Scene2D *
+//      Qt3DRender::Render::Quick::RenderQmlEventHandler::m_node
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Quick::Scene2D *ritual_get_10Qt3DRender6Render5Quick21RenderQmlEventHandler6m_node(
+    Qt3DRender::Render::Quick::RenderQmlEventHandler *self) {
+  return self->m_node;
+}
+
+//  writes the data member Scene2D *
+//      Qt3DRender::Render::Quick::RenderQmlEventHandler::m_node
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick21RenderQmlEventHandler6m_node(
+    Qt3DRender::Render::Quick::RenderQmlEventHandler *self,
+    Qt3DRender::Render::Quick::Scene2D *value) {
+  self->m_node = value;
+}

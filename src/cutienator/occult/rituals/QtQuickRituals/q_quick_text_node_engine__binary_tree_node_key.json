@@ -13,6 +13,33 @@
     ],
     "ritual_ZN20QQuickTextNodeEngine17BinaryTreeNodeKeyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QQuickTextNodeEngine17BinaryTreeNodeKeyC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine17BinaryTreeNodeKey10fontEngine": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine17BinaryTreeNodeKey10fontEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine17BinaryTreeNodeKey8clipNode": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine17BinaryTreeNodeKey8clipNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine17BinaryTreeNodeKey5color": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine17BinaryTreeNodeKey5color": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QQuickTextNodeEngine17BinaryTreeNodeKey14selectionState": [
+      "int", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine17BinaryTreeNodeKey14selectionState": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -12,7 +12,8 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from ..QtCore import QList
+from ..occult import Rituals
+from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -43,9 +44,8 @@ class QDesignerCustomWidgetInterface(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QDesignerCustomWidgetInterface that has a ritual and
   that Python can call so far, 12 names in all: 'name', 'group', 'toolTip',
   'whatsThis', 'includeFile', 'icon', 'isContainer', 'createWidget',
-  'isInitialized', 'initialize', 'domXml', 'codeTemplate'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'isInitialized', 'initialize', 'domXml', 'codeTemplate'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -361,6 +361,21 @@ class QDesignerCustomWidgetInterface(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDesignerCustomWidgetInterface::QDesignerCustomWidgetInterface()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignercustomwidgetinterface.html
+    """
+    #  QDesignerCustomWidgetInterface::QDesignerCustomWidgetInterface()
+    self._noteCreation(QDesignerCustomWidgetInterface, lambda: Rituals.call(
+        'ritual_ZN30QDesignerCustomWidgetInterfaceC1Ev',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,4 +469,21 @@ QList.createKind(
     size='ritual_list_size_QDesignerCustomWidgetInterface_ptr',
     at='ritual_list_at_QDesignerCustomWidgetInterface_ptr',
     drop='ritual_list_drop_QDesignerCustomWidgetInterface_ptr',
+)
+
+
+#  Qt's 'QMap<QString, QDesignerCustomWidgetInterface *>': the QMap from text
+#  to QDesignerCustomWidgetInterface, which 'QMap[str,
+#  QDesignerCustomWidgetInterface]' gives. It is completed here, in the file
+#  of the class of its values.
+QMap.createKind(
+    str, QDesignerCustomWidgetInterface, 'address',
+    make='ritual_map_make_QMap_QString_QDesignerCustomWidgetInterface_ptr',
+    put='ritual_map_put_QMap_QString_QDesignerCustomWidgetInterface_ptr',
+    size='ritual_map_size_QMap_QString_QDesignerCustomWidgetInterface_ptr',
+    key='ritual_map_key_QMap_QString_QDesignerCustomWidgetInterface_ptr',
+    value='ritual_map_value_QMap_QString_QDesignerCustomWidgetInterface_ptr',
+    has='ritual_map_has_QMap_QString_QDesignerCustomWidgetInterface_ptr',
+    get='ritual_map_get_QMap_QString_QDesignerCustomWidgetInterface_ptr',
+    drop='ritual_map_drop_QMap_QString_QDesignerCustomWidgetInterface_ptr',
 )

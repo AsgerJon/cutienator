@@ -55,6 +55,10 @@
     "ritual_own_ZN18QmlHumidityReading13readingUpdateEv": [
       "nothing", "address"
     ],
-    "ritual_drop_QmlHumidityReading__QBindable_qreal": ["nothing", "address"]
+    "ritual_drop_QmlHumidityReading__QBindable_qreal": ["nothing", "address"],
+    "ritual_get_18QmlHumidityReading8m_sensor": ["address", "address"],
+    "ritual_set_18QmlHumidityReading8m_sensor": [
+      "nothing", "address", "address"
+    ]
   }
 }

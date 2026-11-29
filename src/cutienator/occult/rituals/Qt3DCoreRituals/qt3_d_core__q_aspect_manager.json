@@ -105,6 +105,72 @@
     ],
     "ritual_drop_Qt3DCore_QAspectManager__QList_Qt3DCore_QNode": [
       "nothing", "address"
+    ],
+    "ritual_get_8Qt3DCore14QAspectManager8m_engine": ["address", "address"],
+    "ritual_set_8Qt3DCore14QAspectManager8m_engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14QAspectManager9m_aspects": ["address", "address"],
+    "ritual_set_8Qt3DCore14QAspectManager9m_aspects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14QAspectManager6m_root": ["address", "address"],
+    "ritual_set_8Qt3DCore14QAspectManager6m_root": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14QAspectManager6m_data": ["address", "address"],
+    "ritual_set_8Qt3DCore14QAspectManager6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14QAspectManager11m_scheduler": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore14QAspectManager11m_scheduler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14QAspectManager12m_jobManager": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore14QAspectManager12m_jobManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14QAspectManager15m_changeArbiter": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore14QAspectManager15m_changeArbiter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14QAspectManager23m_simulationLoopRunning": [
+      "bool", "address"
+    ],
+    "ritual_set_8Qt3DCore14QAspectManager23m_simulationLoopRunning": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8Qt3DCore14QAspectManager11m_driveMode": ["int", "address"],
+    "ritual_set_8Qt3DCore14QAspectManager11m_driveMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore14QAspectManager17m_nodeTreeChanges": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore14QAspectManager17m_nodeTreeChanges": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14QAspectManager21m_postConstructorInit": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore14QAspectManager21m_postConstructorInit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14QAspectManager17m_jobsInLastFrame": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore14QAspectManager17m_jobsInLastFrame": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore14QAspectManager10m_dumpJobs": ["bool", "address"],
+    "ritual_set_8Qt3DCore14QAspectManager10m_dumpJobs": [
+      "nothing", "address", "bool"
     ]
   }
 }

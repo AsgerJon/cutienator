@@ -11,6 +11,77 @@
     "ritual_ZN3QV48Compiler6ModuleD1Ev": ["nothing", "address"],
     "ritual_ZN3QV48Compiler6Module10newContextEPN6QQmlJS3AST4NodeEPNS0_7ContextENS0_11ContextTypeE": [
       "address", "address", "address", "address", "int"
+    ],
+    "ritual_ZN3QV48Compiler6ModuleC1ERKS1_": ["address", "address"],
+    "ritual_get_3QV48Compiler6Module9functions": ["address", "address"],
+    "ritual_set_3QV48Compiler6Module9functions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler6Module6blocks": ["address", "address"],
+    "ritual_set_3QV48Compiler6Module6blocks": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler6Module7classes": ["address", "address"],
+    "ritual_set_3QV48Compiler6Module7classes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler6Module15templateObjects": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler6Module15templateObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler6Module11rootContext": ["address", "address"],
+    "ritual_set_3QV48Compiler6Module11rootContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler6Module8fileName": ["text", "address"],
+    "ritual_set_3QV48Compiler6Module8fileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_3QV48Compiler6Module8finalUrl": ["text", "address"],
+    "ritual_set_3QV48Compiler6Module8finalUrl": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_3QV48Compiler6Module15sourceTimeStamp": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler6Module15sourceTimeStamp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler6Module9unitFlags": ["unsigned int", "address"],
+    "ritual_set_3QV48Compiler6Module9unitFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler6Module9debugMode": ["bool", "address"],
+    "ritual_set_3QV48Compiler6Module9debugMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler6Module18localExportEntries": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler6Module18localExportEntries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler6Module21indirectExportEntries": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler6Module21indirectExportEntries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler6Module17starExportEntries": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler6Module17starExportEntries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler6Module13importEntries": ["address", "address"],
+    "ritual_set_3QV48Compiler6Module13importEntries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler6Module14moduleRequests": ["address", "address"],
+    "ritual_set_3QV48Compiler6Module14moduleRequests": [
+      "nothing", "address", "address"
     ]
   }
 }

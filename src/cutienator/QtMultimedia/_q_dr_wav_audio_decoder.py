@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QPlatformAudioDecoder
@@ -29,6 +31,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAudioFormat = WAIT['QAudioFormat']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDrWavAudioDecoder(QPlatformAudioDecoder):
@@ -45,7 +51,10 @@ class QDrWavAudioDecoder(QPlatformAudioDecoder):
   Every function of Qt's QDrWavAudioDecoder that has a ritual and that Python
   can call so far, 6 names in all: 'source', 'sourceDevice', 'audioFormat',
   'setAudioFormat', 'read', 'canReadQrc'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QDrWavAudioDecoder that Python can read are attributes, 4
+  in all: 'm_source', 'm_sourceDevice', 'm_audioFormat', 'm_buffer'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +106,74 @@ class QDrWavAudioDecoder(QPlatformAudioDecoder):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDrWavAudioDecoder, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_source = Field()
+  m_sourceDevice = Field()
+  m_audioFormat = Field()
+  m_buffer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QDrWavAudioDecoder::m_source' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QDrWavAudioDecoder. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QDrWavAudioDecoder::m_source
+    address = self.uglySide.call('ritual_get_18QDrWavAudioDecoder8m_source')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_sourceDevice.GET
+  def _getM_sourceDevice(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * QDrWavAudioDecoder::m_sourceDevice'.
+    """
+    #  reads the data member QIODevice * QDrWavAudioDecoder::m_sourceDevice
+    address = self.uglySide.call(
+        'ritual_get_18QDrWavAudioDecoder14m_sourceDevice',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @m_audioFormat.GET
+  def _getM_audioFormat(self) -> QAudioFormat:
+    """
+    Reads Qt's data member 'QAudioFormat QDrWavAudioDecoder::m_audioFormat'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDrWavAudioDecoder. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QAudioFormat QDrWavAudioDecoder::m_audioFormat
+    address = self.uglySide.call(
+        'ritual_get_18QDrWavAudioDecoder13m_audioFormat',
+    )
+    from . import QAudioFormat
+    return QAudioFormat._cuteInside(address, self)
+
+  @m_buffer.GET
+  def _getM_buffer(self) -> QAudioBuffer:
+    """
+    Reads Qt's data member 'QAudioBuffer QDrWavAudioDecoder::m_buffer' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDrWavAudioDecoder. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QAudioBuffer QDrWavAudioDecoder::m_buffer
+    address = self.uglySide.call('ritual_get_18QDrWavAudioDecoder8m_buffer')
+    from . import QAudioBuffer
+    return QAudioBuffer._cuteInside(address, self)
 
   def source(self) -> QUrl:
     """
@@ -174,6 +245,64 @@ class QDrWavAudioDecoder(QPlatformAudioDecoder):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QDrWavAudioDecoder::m_source'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl QDrWavAudioDecoder::m_source
+    self.uglySide.call(
+        'ritual_set_18QDrWavAudioDecoder8m_source', self._valueOf(value),
+    )
+
+  @m_sourceDevice.SET
+  def _setM_sourceDevice(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * QDrWavAudioDecoder::m_sourceDevice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('m_sourceDevice', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * QDrWavAudioDecoder::m_sourceDevice
+    self.uglySide.call(
+        'ritual_set_18QDrWavAudioDecoder14m_sourceDevice',
+        self._addressOf(value),
+    )
+
+  @m_audioFormat.SET
+  def _setM_audioFormat(self, value: QAudioFormat) -> None:
+    """
+    Writes Qt's data member 'QAudioFormat QDrWavAudioDecoder::m_audioFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAudioFormat
+    if not isinstance(value, QAudioFormat):
+      raise TypeException('m_audioFormat', value, QAudioFormat)
+    #  writes the data member QAudioFormat QDrWavAudioDecoder::m_audioFormat
+    self.uglySide.call(
+        'ritual_set_18QDrWavAudioDecoder13m_audioFormat',
+        self._valueOf(value),
+    )
+
+  @m_buffer.SET
+  def _setM_buffer(self, value: QAudioBuffer) -> None:
+    """
+    Writes Qt's data member 'QAudioBuffer QDrWavAudioDecoder::m_buffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAudioBuffer
+    if not isinstance(value, QAudioBuffer):
+      raise TypeException('m_buffer', value, QAudioBuffer)
+    #  writes the data member QAudioBuffer QDrWavAudioDecoder::m_buffer
+    self.uglySide.call(
+        'ritual_set_18QDrWavAudioDecoder8m_buffer', self._valueOf(value),
+    )
 
   @overload(QAudioFormat)
   def setAudioFormat(self, format: QAudioFormat) -> None:

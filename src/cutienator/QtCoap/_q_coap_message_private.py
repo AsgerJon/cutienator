@@ -16,9 +16,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QList, QSharedData
 from . import QCoapMessage, QCoapOption
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,7 +40,9 @@ class QCoapMessagePrivate(QSharedData):
 
   Every function of Qt's QCoapMessagePrivate that has a ritual and that
   Python can call so far, 1 name in all: 'clone'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QCoapMessagePrivate
+  that Python can read are attributes, 6 in all: 'version', 'type',
+  'messageId', 'token', 'options', 'payload'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +109,87 @@ class QCoapMessagePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCoapMessagePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  version = Field()
+  type = Field()
+  messageId = Field()
+  token = Field()
+  options = Field()
+  payload = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @version.GET
+  def _getVersion(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QCoapMessagePrivate::version'.
+    """
+    #  reads the data member quint8 QCoapMessagePrivate::version
+    return self.uglySide.call('ritual_get_19QCoapMessagePrivate7version')
+
+  @type.GET
+  def _getType(self) -> QCoapMessage.Type:
+    """
+    Reads Qt's data member 'QCoapMessage::Type QCoapMessagePrivate::type'.
+    """
+    #  reads the data member QCoapMessage::Type QCoapMessagePrivate::type
+    return QCoapMessage.Type(self.uglySide.call(
+        'ritual_get_19QCoapMessagePrivate4type',
+    ))
+
+  @messageId.GET
+  def _getMessageId(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QCoapMessagePrivate::messageId'.
+    """
+    #  reads the data member quint16 QCoapMessagePrivate::messageId
+    return self.uglySide.call('ritual_get_19QCoapMessagePrivate9messageId')
+
+  @token.GET
+  def _getToken(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QCoapMessagePrivate::token' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCoapMessagePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QCoapMessagePrivate::token
+    address = self.uglySide.call('ritual_get_19QCoapMessagePrivate5token')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @options.GET
+  def _getOptions(self) -> QList[QCoapOption]:
+    """
+    Reads Qt's data member 'QList<QCoapOption> QCoapMessagePrivate::options'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QCoapMessagePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QCoapOption> QCoapMessagePrivate::options
+    address = self.uglySide.call('ritual_get_19QCoapMessagePrivate7options')
+    return QList[QCoapOption]._cuteInside(address, self)
+
+  @payload.GET
+  def _getPayload(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QCoapMessagePrivate::payload' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCoapMessagePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QCoapMessagePrivate::payload
+    address = self.uglySide.call('ritual_get_19QCoapMessagePrivate7payload')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def clone(self) -> Optional[QCoapMessagePrivate]:
     """
@@ -135,6 +214,83 @@ class QCoapMessagePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @version.SET
+  def _setVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QCoapMessagePrivate::version'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('version', value, int)
+    #  writes the data member quint8 QCoapMessagePrivate::version
+    self.uglySide.call('ritual_set_19QCoapMessagePrivate7version', value)
+
+  @type.SET
+  def _setType(self, value: QCoapMessage.Type) -> None:
+    """
+    Writes Qt's data member 'QCoapMessage::Type QCoapMessagePrivate::type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCoapMessage.Type):
+      raise TypeException('type', value, QCoapMessage.Type)
+    #  writes the data member QCoapMessage::Type QCoapMessagePrivate::type
+    self.uglySide.call('ritual_set_19QCoapMessagePrivate4type', value.value)
+
+  @messageId.SET
+  def _setMessageId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QCoapMessagePrivate::messageId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('messageId', value, int)
+    #  writes the data member quint16 QCoapMessagePrivate::messageId
+    self.uglySide.call('ritual_set_19QCoapMessagePrivate9messageId', value)
+
+  @token.SET
+  def _setToken(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QCoapMessagePrivate::token'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('token', value, QByteArray)
+    #  writes the data member QByteArray QCoapMessagePrivate::token
+    self.uglySide.call(
+        'ritual_set_19QCoapMessagePrivate5token', self._valueOf(value),
+    )
+
+  @options.SET
+  def _setOptions(self, value: QList[QCoapOption]) -> None:
+    """
+    Writes Qt's data member 'QList<QCoapOption>
+    QCoapMessagePrivate::options'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QCoapOption](value)
+    if not isinstance(value, QList[QCoapOption]):
+      raise TypeException('options', value, QList[QCoapOption])
+    #  writes the data member QList<QCoapOption> QCoapMessagePrivate::options
+    self.uglySide.call(
+        'ritual_set_19QCoapMessagePrivate7options', self._valueOf(value),
+    )
+
+  @payload.SET
+  def _setPayload(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QCoapMessagePrivate::payload'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('payload', value, QByteArray)
+    #  writes the data member QByteArray QCoapMessagePrivate::payload
+    self.uglySide.call(
+        'ritual_set_19QCoapMessagePrivate7payload', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

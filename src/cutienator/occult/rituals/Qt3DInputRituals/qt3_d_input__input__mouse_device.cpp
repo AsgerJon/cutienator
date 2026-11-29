@@ -386,3 +386,105 @@ void ritual_own_ZN9Qt3DInput5Input11MouseDevice16syncFromFrontEndEPKN8Qt3DCore5Q
     bool firstTime) {
   self->Qt3DInput::Input::MouseDevice::syncFromFrontEnd(frontEnd, firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member InputHandler *
+//      Qt3DInput::Input::MouseDevice::m_inputHandler
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::InputHandler *ritual_get_9Qt3DInput5Input11MouseDevice14m_inputHandler(
+    Qt3DInput::Input::MouseDevice *self) {
+  return self->m_inputHandler;
+}
+
+//  writes the data member InputHandler *
+//      Qt3DInput::Input::MouseDevice::m_inputHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input11MouseDevice14m_inputHandler(
+    Qt3DInput::Input::MouseDevice *self,
+    Qt3DInput::Input::InputHandler *value) {
+  self->m_inputHandler = value;
+}
+
+//  reads the data member MouseState
+//      Qt3DInput::Input::MouseDevice::m_mouseState
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::MouseDevice::MouseState *ritual_get_9Qt3DInput5Input11MouseDevice12m_mouseState(
+    Qt3DInput::Input::MouseDevice *self) {
+  return &self->m_mouseState;
+}
+
+//  writes the data member MouseState
+//      Qt3DInput::Input::MouseDevice::m_mouseState
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input11MouseDevice12m_mouseState(
+    Qt3DInput::Input::MouseDevice *self,
+    const Qt3DInput::Input::MouseDevice::MouseState *value) {
+  self->m_mouseState = *value;
+}
+
+//  reads the data member QPointF
+//      Qt3DInput::Input::MouseDevice::m_previousPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_9Qt3DInput5Input11MouseDevice13m_previousPos(
+    Qt3DInput::Input::MouseDevice *self) {
+  return &self->m_previousPos;
+}
+
+//  writes the data member QPointF
+//      Qt3DInput::Input::MouseDevice::m_previousPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input11MouseDevice13m_previousPos(
+    Qt3DInput::Input::MouseDevice *self,
+    const QPointF *value) {
+  self->m_previousPos = *value;
+}
+
+//  reads the data member bool Qt3DInput::Input::MouseDevice::m_wasPressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9Qt3DInput5Input11MouseDevice12m_wasPressed(
+    Qt3DInput::Input::MouseDevice *self) {
+  return self->m_wasPressed;
+}
+
+//  writes the data member bool Qt3DInput::Input::MouseDevice::m_wasPressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input11MouseDevice12m_wasPressed(
+    Qt3DInput::Input::MouseDevice *self,
+    bool value) {
+  self->m_wasPressed = value;
+}
+
+//  reads the data member float Qt3DInput::Input::MouseDevice::m_sensitivity
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DInput5Input11MouseDevice13m_sensitivity(
+    Qt3DInput::Input::MouseDevice *self) {
+  return self->m_sensitivity;
+}
+
+//  writes the data member float Qt3DInput::Input::MouseDevice::m_sensitivity
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input11MouseDevice13m_sensitivity(
+    Qt3DInput::Input::MouseDevice *self,
+    float value) {
+  self->m_sensitivity = value;
+}
+
+//  reads the data member bool
+//      Qt3DInput::Input::MouseDevice::m_updateAxesContinuously
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9Qt3DInput5Input11MouseDevice24m_updateAxesContinuously(
+    Qt3DInput::Input::MouseDevice *self) {
+  return self->m_updateAxesContinuously;
+}
+
+//  writes the data member bool
+//      Qt3DInput::Input::MouseDevice::m_updateAxesContinuously
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input11MouseDevice24m_updateAxesContinuously(
+    Qt3DInput::Input::MouseDevice *self,
+    bool value) {
+  self->m_updateAxesContinuously = value;
+}

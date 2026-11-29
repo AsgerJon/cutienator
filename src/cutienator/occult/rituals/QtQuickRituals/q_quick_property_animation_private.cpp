@@ -179,3 +179,287 @@ void ritual_own_ZN30QQuickPropertyAnimationPrivate27animationCurrentLoopChangedE
     QAbstractAnimationJob *job) {
   self->QQuickPropertyAnimationPrivate::animationCurrentLoopChanged(job);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qobject.h>
+#include <QtCore/qeasingcurve.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QVariant QQuickPropertyAnimationPrivate::from
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_30QQuickPropertyAnimationPrivate4from(
+    QQuickPropertyAnimationPrivate *self) {
+  return &self->from;
+}
+
+//  writes the data member QVariant QQuickPropertyAnimationPrivate::from
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate4from(
+    QQuickPropertyAnimationPrivate *self,
+    const QVariant *value) {
+  self->from = *value;
+}
+
+//  reads the data member QVariant QQuickPropertyAnimationPrivate::to
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_30QQuickPropertyAnimationPrivate2to(
+    QQuickPropertyAnimationPrivate *self) {
+  return &self->to;
+}
+
+//  writes the data member QVariant QQuickPropertyAnimationPrivate::to
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate2to(
+    QQuickPropertyAnimationPrivate *self,
+    const QVariant *value) {
+  self->to = *value;
+}
+
+//  reads the data member QObject * QQuickPropertyAnimationPrivate::target
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_30QQuickPropertyAnimationPrivate6target(
+    QQuickPropertyAnimationPrivate *self) {
+  return self->target;
+}
+
+//  writes the data member QObject * QQuickPropertyAnimationPrivate::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate6target(
+    QQuickPropertyAnimationPrivate *self,
+    QObject *value) {
+  self->target = value;
+}
+
+//  reads the data member QString
+//      QQuickPropertyAnimationPrivate::propertyName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_30QQuickPropertyAnimationPrivate12propertyName(
+    QQuickPropertyAnimationPrivate *self) {
+  return new QString(self->propertyName);
+}
+
+//  writes the data member QString
+//      QQuickPropertyAnimationPrivate::propertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate12propertyName(
+    QQuickPropertyAnimationPrivate *self,
+    const QString *value) {
+  self->propertyName = *value;
+}
+
+//  reads the data member QString QQuickPropertyAnimationPrivate::properties
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_30QQuickPropertyAnimationPrivate10properties(
+    QQuickPropertyAnimationPrivate *self) {
+  return new QString(self->properties);
+}
+
+//  writes the data member QString QQuickPropertyAnimationPrivate::properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate10properties(
+    QQuickPropertyAnimationPrivate *self,
+    const QString *value) {
+  self->properties = *value;
+}
+
+//  reads the data member QList<QObject *>
+//      QQuickPropertyAnimationPrivate::exclude
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_30QQuickPropertyAnimationPrivate7exclude(
+    QQuickPropertyAnimationPrivate *self) {
+  return &self->exclude;
+}
+
+//  writes the data member QList<QObject *>
+//      QQuickPropertyAnimationPrivate::exclude
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate7exclude(
+    QQuickPropertyAnimationPrivate *self,
+    const QList<QObject *> *value) {
+  self->exclude = *value;
+}
+
+//  reads the data member QString
+//      QQuickPropertyAnimationPrivate::defaultProperties
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_30QQuickPropertyAnimationPrivate17defaultProperties(
+    QQuickPropertyAnimationPrivate *self) {
+  return new QString(self->defaultProperties);
+}
+
+//  writes the data member QString
+//      QQuickPropertyAnimationPrivate::defaultProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate17defaultProperties(
+    QQuickPropertyAnimationPrivate *self,
+    const QString *value) {
+  self->defaultProperties = *value;
+}
+
+//  reads the data member bool QQuickPropertyAnimationPrivate::fromIsDefined
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickPropertyAnimationPrivate13fromIsDefined(
+    QQuickPropertyAnimationPrivate *self) {
+  return self->fromIsDefined;
+}
+
+//  writes the data member bool QQuickPropertyAnimationPrivate::fromIsDefined
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate13fromIsDefined(
+    QQuickPropertyAnimationPrivate *self,
+    bool value) {
+  self->fromIsDefined = value;
+}
+
+//  reads the data member bool QQuickPropertyAnimationPrivate::toIsDefined
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickPropertyAnimationPrivate11toIsDefined(
+    QQuickPropertyAnimationPrivate *self) {
+  return self->toIsDefined;
+}
+
+//  writes the data member bool QQuickPropertyAnimationPrivate::toIsDefined
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate11toIsDefined(
+    QQuickPropertyAnimationPrivate *self,
+    bool value) {
+  self->toIsDefined = value;
+}
+
+//  reads the data member bool
+//      QQuickPropertyAnimationPrivate::ourPropertiesDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickPropertyAnimationPrivate18ourPropertiesDirty(
+    QQuickPropertyAnimationPrivate *self) {
+  return self->ourPropertiesDirty;
+}
+
+//  writes the data member bool
+//      QQuickPropertyAnimationPrivate::ourPropertiesDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate18ourPropertiesDirty(
+    QQuickPropertyAnimationPrivate *self,
+    bool value) {
+  self->ourPropertiesDirty = value;
+}
+
+//  reads the data member bool
+//      QQuickPropertyAnimationPrivate::defaultToInterpolatorType
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickPropertyAnimationPrivate25defaultToInterpolatorType(
+    QQuickPropertyAnimationPrivate *self) {
+  return self->defaultToInterpolatorType;
+}
+
+//  writes the data member bool
+//      QQuickPropertyAnimationPrivate::defaultToInterpolatorType
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate25defaultToInterpolatorType(
+    QQuickPropertyAnimationPrivate *self,
+    bool value) {
+  self->defaultToInterpolatorType = value;
+}
+
+//  reads the data member int
+//      QQuickPropertyAnimationPrivate::interpolatorType
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuickPropertyAnimationPrivate16interpolatorType(
+    QQuickPropertyAnimationPrivate *self) {
+  return self->interpolatorType;
+}
+
+//  writes the data member int
+//      QQuickPropertyAnimationPrivate::interpolatorType
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate16interpolatorType(
+    QQuickPropertyAnimationPrivate *self,
+    int value) {
+  self->interpolatorType = value;
+}
+
+//  reads the data member QVariantAnimation::Interpolator
+//      QQuickPropertyAnimationPrivate::interpolator
+extern "C" Q_DECL_EXPORT
+void *ritual_get_30QQuickPropertyAnimationPrivate12interpolator(
+    QQuickPropertyAnimationPrivate *self) {
+  return reinterpret_cast<void *>(self->interpolator);
+}
+
+//  writes the data member QVariantAnimation::Interpolator
+//      QQuickPropertyAnimationPrivate::interpolator
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate12interpolator(
+    QQuickPropertyAnimationPrivate *self,
+    void *value) {
+  self->interpolator = reinterpret_cast<QVariantAnimation::Interpolator>(value);
+}
+
+//  reads the data member ExtendedInterpolator
+//      QQuickPropertyAnimationPrivate::extendedInterpolator
+extern "C" Q_DECL_EXPORT
+void *ritual_get_30QQuickPropertyAnimationPrivate20extendedInterpolator(
+    QQuickPropertyAnimationPrivate *self) {
+  return reinterpret_cast<void *>(self->extendedInterpolator);
+}
+
+//  writes the data member ExtendedInterpolator
+//      QQuickPropertyAnimationPrivate::extendedInterpolator
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate20extendedInterpolator(
+    QQuickPropertyAnimationPrivate *self,
+    void *value) {
+  self->extendedInterpolator = reinterpret_cast<QQuickPropertyAnimationPrivate::ExtendedInterpolator>(value);
+}
+
+//  reads the data member int QQuickPropertyAnimationPrivate::duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuickPropertyAnimationPrivate8duration(
+    QQuickPropertyAnimationPrivate *self) {
+  return self->duration;
+}
+
+//  writes the data member int QQuickPropertyAnimationPrivate::duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate8duration(
+    QQuickPropertyAnimationPrivate *self,
+    int value) {
+  self->duration = value;
+}
+
+//  reads the data member QEasingCurve QQuickPropertyAnimationPrivate::easing
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_30QQuickPropertyAnimationPrivate6easing(
+    QQuickPropertyAnimationPrivate *self) {
+  return &self->easing;
+}
+
+//  writes the data member QEasingCurve
+//      QQuickPropertyAnimationPrivate::easing
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate6easing(
+    QQuickPropertyAnimationPrivate *self,
+    const QEasingCurve *value) {
+  self->easing = *value;
+}
+
+//  reads the data member QQuickStateActions *
+//      QQuickPropertyAnimationPrivate::actions
+extern "C" Q_DECL_EXPORT
+QQuickStateActions *ritual_get_30QQuickPropertyAnimationPrivate7actions(
+    QQuickPropertyAnimationPrivate *self) {
+  return self->actions;
+}
+
+//  writes the data member QQuickStateActions *
+//      QQuickPropertyAnimationPrivate::actions
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickPropertyAnimationPrivate7actions(
+    QQuickPropertyAnimationPrivate *self,
+    QQuickStateActions *value) {
+  self->actions = value;
+}

@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime15StoreNameSloppy4callEPNS_15ExecutionEngineEiRKNS_5ValueE": [
       "nothing", "address", "int", "address"
     ],
-    "ritual_ZN3QV47Runtime15StoreNameSloppyD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime15StoreNameSloppyD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime15StoreNameSloppyC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime15StoreNameSloppyC1ERKS1_": ["address", "address"]
   }
 }

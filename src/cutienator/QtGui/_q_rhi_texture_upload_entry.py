@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -38,7 +41,9 @@ class QRhiTextureUploadEntry(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QRhiTextureUploadEntry that has a ritual and that
   Python can call so far, 6 names in all: 'layer', 'setLayer', 'level',
   'setLevel', 'description', 'setDescription'. It can be made from Python, in
-  2 ways; see '__init__'.
+  3 ways; see '__init__'. The data members of Qt's QRhiTextureUploadEntry
+  that Python can read are attributes, 3 in all: 'm_layer', 'm_level',
+  'm_desc'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,12 +88,52 @@ class QRhiTextureUploadEntry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiTextureUploadEntry, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_layer = Field()
+  m_level = Field()
+  m_desc = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_layer.GET
+  def _getM_layer(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiTextureUploadEntry::m_layer'.
+    """
+    #  reads the data member int QRhiTextureUploadEntry::m_layer
+    return self.uglySide.call('ritual_get_22QRhiTextureUploadEntry7m_layer')
+
+  @m_level.GET
+  def _getM_level(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiTextureUploadEntry::m_level'.
+    """
+    #  reads the data member int QRhiTextureUploadEntry::m_level
+    return self.uglySide.call('ritual_get_22QRhiTextureUploadEntry7m_level')
+
+  @m_desc.GET
+  def _getM_desc(self) -> QRhiTextureSubresourceUploadDescription:
+    """
+    Reads Qt's data member 'QRhiTextureSubresourceUploadDescription
+    QRhiTextureUploadEntry::m_desc' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QRhiTextureUploadEntry. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRhiTextureSubresourceUploadDescription
+    #      QRhiTextureUploadEntry::m_desc
+    address = self.uglySide.call(
+        'ritual_get_22QRhiTextureUploadEntry6m_desc',
+    )
+    from . import QRhiTextureSubresourceUploadDescription
+    return QRhiTextureSubresourceUploadDescription._cuteInside(address, self)
 
   def layer(self) -> int:
     """
@@ -134,6 +179,48 @@ class QRhiTextureUploadEntry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_layer.SET
+  def _setM_layer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiTextureUploadEntry::m_layer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_layer', value, int)
+    #  writes the data member int QRhiTextureUploadEntry::m_layer
+    self.uglySide.call('ritual_set_22QRhiTextureUploadEntry7m_layer', value)
+
+  @m_level.SET
+  def _setM_level(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiTextureUploadEntry::m_level'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_level', value, int)
+    #  writes the data member int QRhiTextureUploadEntry::m_level
+    self.uglySide.call('ritual_set_22QRhiTextureUploadEntry7m_level', value)
+
+  @m_desc.SET
+  def _setM_desc(
+      self,
+      value: QRhiTextureSubresourceUploadDescription,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRhiTextureSubresourceUploadDescription
+    QRhiTextureUploadEntry::m_desc'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRhiTextureSubresourceUploadDescription
+    if not isinstance(value, QRhiTextureSubresourceUploadDescription):
+      raise TypeException(
+          'm_desc', value, QRhiTextureSubresourceUploadDescription)
+    #  writes the data member QRhiTextureSubresourceUploadDescription
+    #      QRhiTextureUploadEntry::m_desc
+    self.uglySide.call(
+        'ritual_set_22QRhiTextureUploadEntry6m_desc', self._valueOf(value),
+    )
 
   @overload(int)
   def setLayer(self, layer: int) -> None:
@@ -204,6 +291,18 @@ class QRhiTextureUploadEntry(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiTextureUploadEntry:
+    """
+    Gives a new QRhiTextureUploadEntry made by Qt's copy constructor: a C++
+    QRhiTextureUploadEntry of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QRhiTextureUploadEntry(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiTextureUploadEntry:
+    """As '__copy__': C++ copies a QRhiTextureUploadEntry whole."""
+    return QRhiTextureUploadEntry(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,6 +357,29 @@ class QRhiTextureUploadEntry(CuteMixin, metaclass=MetaCute):
         'ritual_ZN22QRhiTextureUploadEntryC1EiiRK39QRhiTextureSubresourceUp'
         'loadDescription',
         layer, level, self._valueOf(desc),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiTextureUploadEntry) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiTextureUploadEntry::QRhiTextureUploadEntry(const
+    QRhiTextureUploadEntry &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhitextureuploadentry.html#QRhiTextureUploadEntry
+
+    Parameters
+    ----------
+
+    other : QRhiTextureUploadEntry
+      Passed on as a value: Qt reads the C++ QRhiTextureUploadEntry, which
+      stays Python's own.
+    """
+    #  QRhiTextureUploadEntry::QRhiTextureUploadEntry(const
+    #      QRhiTextureUploadEntry &other)
+    self._noteCreation(QRhiTextureUploadEntry, lambda: Rituals.call(
+        'ritual_ZN22QRhiTextureUploadEntryC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

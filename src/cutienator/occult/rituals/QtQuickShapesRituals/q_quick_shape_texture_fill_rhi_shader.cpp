@@ -168,3 +168,62 @@ void ritual_ZN31QQuickShapeTextureFillRhiShader18updateSampledImageERN17QSGMater
       newMaterial,
       oldMaterial);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/QtQuick>
+#include <QtQuick/6.12.0/QtQuick/private/qsgtransform_p.h>
+#include <QtGui/qvectornd.h>
+
+//  reads the data member QSGTransform
+//      QQuickShapeTextureFillRhiShader::m_fillTransform
+extern "C" Q_DECL_EXPORT
+QSGTransform *ritual_get_31QQuickShapeTextureFillRhiShader15m_fillTransform(
+    QQuickShapeTextureFillRhiShader *self) {
+  return &self->m_fillTransform;
+}
+
+//  writes the data member QSGTransform
+//      QQuickShapeTextureFillRhiShader::m_fillTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickShapeTextureFillRhiShader15m_fillTransform(
+    QQuickShapeTextureFillRhiShader *self,
+    const QSGTransform *value) {
+  self->m_fillTransform = *value;
+}
+
+//  reads the data member QVector2D
+//      QQuickShapeTextureFillRhiShader::m_boundsOffset
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_31QQuickShapeTextureFillRhiShader14m_boundsOffset(
+    QQuickShapeTextureFillRhiShader *self) {
+  return &self->m_boundsOffset;
+}
+
+//  writes the data member QVector2D
+//      QQuickShapeTextureFillRhiShader::m_boundsOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickShapeTextureFillRhiShader14m_boundsOffset(
+    QQuickShapeTextureFillRhiShader *self,
+    const QVector2D *value) {
+  self->m_boundsOffset = *value;
+}
+
+//  reads the data member QVector2D
+//      QQuickShapeTextureFillRhiShader::m_boundsSize
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_31QQuickShapeTextureFillRhiShader12m_boundsSize(
+    QQuickShapeTextureFillRhiShader *self) {
+  return &self->m_boundsSize;
+}
+
+//  writes the data member QVector2D
+//      QQuickShapeTextureFillRhiShader::m_boundsSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickShapeTextureFillRhiShader12m_boundsSize(
+    QQuickShapeTextureFillRhiShader *self,
+    const QVector2D *value) {
+  self->m_boundsSize = *value;
+}

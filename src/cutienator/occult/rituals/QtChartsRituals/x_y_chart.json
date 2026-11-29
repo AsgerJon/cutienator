@@ -74,6 +74,20 @@
     "ritual_own_ZN7XYChart19handleSeriesUpdatedEv": ["nothing", "address"],
     "ritual_own_ZN7XYChart13updateGlChartEv": ["nothing", "address"],
     "ritual_own_ZN7XYChart14refreshGlChartEv": ["nothing", "address"],
-    "ritual_drop_XYChart__QList_bool": ["nothing", "address"]
+    "ritual_drop_XYChart__QList_bool": ["nothing", "address"],
+    "ritual_get_7XYChart8m_series": ["address", "address"],
+    "ritual_set_7XYChart8m_series": ["nothing", "address", "address"],
+    "ritual_get_7XYChart8m_points": ["address", "address"],
+    "ritual_set_7XYChart8m_points": ["nothing", "address", "address"],
+    "ritual_get_7XYChart16m_selectedPoints": ["address", "address"],
+    "ritual_set_7XYChart16m_selectedPoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_7XYChart15m_selectedColor": ["address", "address"],
+    "ritual_set_7XYChart15m_selectedColor": ["nothing", "address", "address"],
+    "ritual_get_7XYChart11m_animation": ["address", "address"],
+    "ritual_set_7XYChart11m_animation": ["nothing", "address", "address"],
+    "ritual_get_7XYChart7m_dirty": ["bool", "address"],
+    "ritual_set_7XYChart7m_dirty": ["nothing", "address", "bool"]
   }
 }

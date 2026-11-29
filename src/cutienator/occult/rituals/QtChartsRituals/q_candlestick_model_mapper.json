@@ -69,6 +69,7 @@
     "ritual_ZNK23QCandlestickModelMapper6d_funcEv": ["address", "address"],
     "ritual_take_QCandlestickModelMapper": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_get_23QCandlestickModelMapper5d_ptr": ["address", "address"]
   }
 }

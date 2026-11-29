@@ -15,7 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..occult import Rituals
 from . import QSSGRenderDefaultMaterial, QSSGShaderMaterialAdapter
@@ -62,7 +64,9 @@ class QSSGShaderDefaultMaterialAdapter(QSSGShaderMaterialAdapter):
   'lineWidth', 'heightAmount', 'minHeightSamples', 'maxHeightSamples',
   'clearcoatAmount', 'clearcoatRoughnessAmount', 'clearcoatNormalStrength',
   'transmissionFactor', 'thicknessFactor', 'attenuationDistance',
-  'attenuationColor'. It can be made from Python, in 1 way; see '__init__'.
+  'attenuationColor'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QSSGShaderDefaultMaterialAdapter that Python can
+  read are attributes, 1 in all: 'm_material'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,12 +120,31 @@ class QSSGShaderDefaultMaterialAdapter(QSSGShaderMaterialAdapter):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGShaderDefaultMaterialAdapter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_material = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_material.GET
+  def _getM_material(self) -> Optional[QSSGRenderDefaultMaterial]:
+    """
+    Reads Qt's data member 'const QSSGRenderDefaultMaterial &
+    QSSGShaderDefaultMaterialAdapter::m_material'.
+    """
+    #  reads the data member const QSSGRenderDefaultMaterial &
+    #      QSSGShaderDefaultMaterialAdapter::m_material
+    address = self.uglySide.call(
+        'ritual_get_32QSSGShaderDefaultMaterialAdapter10m_material',
+    )
+    return QSSGRenderDefaultMaterial._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +157,18 @@ class QSSGShaderDefaultMaterialAdapter(QSSGShaderMaterialAdapter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGShaderDefaultMaterialAdapter:
+    """
+    Gives a new QSSGShaderDefaultMaterialAdapter made by Qt's copy
+    constructor: a C++ QSSGShaderDefaultMaterialAdapter of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QSSGShaderDefaultMaterialAdapter(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderDefaultMaterialAdapter:
+    """As '__copy__': C++ copies a QSSGShaderDefaultMaterialAdapter whole."""
+    return QSSGShaderDefaultMaterialAdapter(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +199,33 @@ class QSSGShaderDefaultMaterialAdapter(QSSGShaderMaterialAdapter):
             'ritual_ZN32QSSGShaderDefaultMaterialAdapterC1ERK25QSSGRenderDe'
             'faultMaterial',
             self._addressOf(material),
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGShaderDefaultMaterialAdapter) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGShaderDefaultMaterialAdapter::QSSGShaderDefaultMaterialAdapter(const
+    QSSGShaderDefaultMaterialAdapter &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderdefaultmaterialadapter.html
+
+    Parameters
+    ----------
+
+    other : QSSGShaderDefaultMaterialAdapter
+      Passed on as a value: Qt reads the C++
+      QSSGShaderDefaultMaterialAdapter, which stays Python's own.
+    """
+    #  QSSGShaderDefaultMaterialAdapter::
+    #      QSSGShaderDefaultMaterialAdapter(const
+    #      QSSGShaderDefaultMaterialAdapter &other)
+    self._noteCreation(
+        QSSGShaderDefaultMaterialAdapter, lambda: Rituals.call(
+            'ritual_ZN32QSSGShaderDefaultMaterialAdapterC1ERKS_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

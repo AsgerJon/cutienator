@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QHash, QList
 from . import QRemoteObjectReplicaImplementation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,19 +54,20 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
   -----------
 
   Every function of Qt's QConnectedReplicaImplementation that has a ritual
-  and that Python can call so far, 8 names in all: 'getProperty',
+  and that Python can call so far, 9 names in all: 'getProperty',
   'setProperty', 'isShortCircuit', 'isInitialized', 'waitForSource',
-  'configurePrivate', 'setDisconnected', 'setDynamicMetaObject'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'childIndices', 'configurePrivate', 'setDisconnected',
+  'setDynamicMetaObject'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QConnectedReplicaImplementation that Python can read are attributes, 5 in
+  all: 'm_parentsNeedingConnect', 'm_propertyStorage', 'm_childIndices',
+  'm_curSerialId', 'm_pendingCalls'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QConnectedReplicaImplementation::setProperties(QVariantList
     &&a0)': takes a type Python has no way to hand over yet.
-  - Qt's 'QList<int> QConnectedReplicaImplementation::childIndices() const':
-    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -86,10 +90,9 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QConnectedReplicaImplementation that has no cute
-    function yet, '__init__', 'childIndices', 'initialize',
-    'requestRemoteObjectSource', 'sendCommand', 'sendCommandWithReply',
-    'setConnection', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    function yet, '__init__', 'initialize', 'requestRemoteObjectSource',
+    'sendCommand', 'sendCommandWithReply', 'setConnection', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,12 +112,102 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QConnectedReplicaImplementation, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_parentsNeedingConnect = Field()
+  m_propertyStorage = Field()
+  m_childIndices = Field()
+  m_curSerialId = Field()
+  m_pendingCalls = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parentsNeedingConnect.GET
+  def _getM_parentsNeedingConnect(self) -> QList[QRemoteObjectReplica]:
+    """
+    Reads Qt's data member 'QList<QRemoteObjectReplica *>
+    QConnectedReplicaImplementation::m_parentsNeedingConnect' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QConnectedReplicaImplementation. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QRemoteObjectReplica *>
+    #      QConnectedReplicaImplementation::m_parentsNeedingConnect
+    address = self.uglySide.call(
+        'ritual_get_31QConnectedReplicaImplementation23m_parentsNeedingConn'
+        'ect',
+    )
+    from . import QRemoteObjectReplica
+    return QList[QRemoteObjectReplica]._cuteInside(address, self)
+
+  @m_propertyStorage.GET
+  def _getM_propertyStorage(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QVariantList
+    QConnectedReplicaImplementation::m_propertyStorage' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QConnectedReplicaImplementation. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVariantList
+    #      QConnectedReplicaImplementation::m_propertyStorage
+    address = self.uglySide.call(
+        'ritual_get_31QConnectedReplicaImplementation17m_propertyStorage',
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
+
+  @m_childIndices.GET
+  def _getM_childIndices(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QConnectedReplicaImplementation::m_childIndices' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QConnectedReplicaImplementation. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int>
+    #      QConnectedReplicaImplementation::m_childIndices
+    address = self.uglySide.call(
+        'ritual_get_31QConnectedReplicaImplementation14m_childIndices',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_curSerialId.GET
+  def _getM_curSerialId(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QConnectedReplicaImplementation::m_curSerialId'.
+    """
+    #  reads the data member int
+    #      QConnectedReplicaImplementation::m_curSerialId
+    return self.uglySide.call(
+        'ritual_get_31QConnectedReplicaImplementation13m_curSerialId',
+    )
+
+  @m_pendingCalls.GET
+  def _getM_pendingCalls(self) -> QHash[int, QRemoteObjectPendingCall]:
+    """
+    Reads Qt's data member 'QHash<int, QRemoteObjectPendingCall>
+    QConnectedReplicaImplementation::m_pendingCalls' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QConnectedReplicaImplementation. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<int, QRemoteObjectPendingCall>
+    #      QConnectedReplicaImplementation::m_pendingCalls
+    address = self.uglySide.call(
+        'ritual_get_31QConnectedReplicaImplementation14m_pendingCalls',
+    )
+    from . import QRemoteObjectPendingCall
+    return QHash[int, QRemoteObjectPendingCall]._cuteInside(address, self)
 
   @overload(int)
   def getProperty(self, i: int) -> QVariant:
@@ -170,9 +263,128 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
         'ritual_ZNK31QConnectedReplicaImplementation13isInitializedEv',
     )
 
+  def childIndices(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QConnectedReplicaImplementation::childIndices()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qconnectedreplicaimplementation.html#childIndices
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QConnectedReplicaImplementation::childIndices() const
+    address = self.uglySide.call(
+        'ritual_ZNK31QConnectedReplicaImplementation12childIndicesEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parentsNeedingConnect.SET
+  def _setM_parentsNeedingConnect(
+      self,
+      value: QList[QRemoteObjectReplica],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QRemoteObjectReplica *>
+    QConnectedReplicaImplementation::m_parentsNeedingConnect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QRemoteObjectReplica
+    if isinstance(value, (list, tuple)):
+      value = QList[QRemoteObjectReplica](value)
+    if not isinstance(value, QList[QRemoteObjectReplica]):
+      raise TypeException(
+          'm_parentsNeedingConnect', value, QList[QRemoteObjectReplica])
+    #  writes the data member QList<QRemoteObjectReplica *>
+    #      QConnectedReplicaImplementation::m_parentsNeedingConnect
+    self.uglySide.call(
+        'ritual_set_31QConnectedReplicaImplementation23m_parentsNeedingConn'
+        'ect',
+        self._valueOf(value),
+    )
+
+  @m_propertyStorage.SET
+  def _setM_propertyStorage(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantList
+    QConnectedReplicaImplementation::m_propertyStorage'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('m_propertyStorage', value, QList[QVariant])
+    #  writes the data member QVariantList
+    #      QConnectedReplicaImplementation::m_propertyStorage
+    self.uglySide.call(
+        'ritual_set_31QConnectedReplicaImplementation17m_propertyStorage',
+        self._valueOf(value),
+    )
+
+  @m_childIndices.SET
+  def _setM_childIndices(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QConnectedReplicaImplementation::m_childIndices'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_childIndices', value, QList[int])
+    #  writes the data member QList<int>
+    #      QConnectedReplicaImplementation::m_childIndices
+    self.uglySide.call(
+        'ritual_set_31QConnectedReplicaImplementation14m_childIndices',
+        self._valueOf(value),
+    )
+
+  @m_curSerialId.SET
+  def _setM_curSerialId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QConnectedReplicaImplementation::m_curSerialId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_curSerialId', value, int)
+    #  writes the data member int
+    #      QConnectedReplicaImplementation::m_curSerialId
+    self.uglySide.call(
+        'ritual_set_31QConnectedReplicaImplementation13m_curSerialId', value,
+    )
+
+  @m_pendingCalls.SET
+  def _setM_pendingCalls(
+      self,
+      value: QHash[int, QRemoteObjectPendingCall],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QRemoteObjectPendingCall>
+    QConnectedReplicaImplementation::m_pendingCalls'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QRemoteObjectPendingCall
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QRemoteObjectPendingCall](value)
+    if not isinstance(value, QHash[int, QRemoteObjectPendingCall]):
+      raise TypeException(
+          'm_pendingCalls', value, QHash[int, QRemoteObjectPendingCall])
+    #  writes the data member QHash<int, QRemoteObjectPendingCall>
+    #      QConnectedReplicaImplementation::m_pendingCalls
+    self.uglySide.call(
+        'ritual_set_31QConnectedReplicaImplementation14m_pendingCalls',
+        self._valueOf(value),
+    )
 
   @overload(int, QVariant)
   def setProperty(self, i: int, prop: QVariant) -> None:
@@ -337,18 +549,6 @@ class QConnectedReplicaImplementation(QRemoteObjectReplicaImplementation):
         'emoteObjectReplica',
         self._addressOf(rep),
     )
-
-  @staticmethod
-  def childIndices(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QConnectedReplicaImplementation::childIndices() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QConnectedReplicaImplementation.childIndices' has no cute "
-        "function yet. Qt's 'QList<int> "
-        "QConnectedReplicaImplementation::childIndices() const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def initialize(*__, **_) -> Never:

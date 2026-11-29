@@ -104,6 +104,70 @@
     ],
     "ritual_own_ZN17QQuickVideoOutput16releaseResourcesEv": [
       "nothing", "address"
+    ],
+    "ritual_get_17QQuickVideoOutput12m_nativeSize": ["address", "address"],
+    "ritual_set_17QQuickVideoOutput12m_nativeSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickVideoOutput15m_geometryDirty": ["bool", "address"],
+    "ritual_set_17QQuickVideoOutput15m_geometryDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickVideoOutput10m_lastRect": ["address", "address"],
+    "ritual_set_17QQuickVideoOutput10m_lastRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickVideoOutput13m_contentRect": ["address", "address"],
+    "ritual_set_17QQuickVideoOutput13m_contentRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickVideoOutput13m_orientation": ["int", "address"],
+    "ritual_set_17QQuickVideoOutput13m_orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickVideoOutput10m_mirrored": ["bool", "address"],
+    "ritual_set_17QQuickVideoOutput10m_mirrored": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickVideoOutput25m_frameDisplayingRotation": [
+      "int", "address"
+    ],
+    "ritual_set_17QQuickVideoOutput25m_frameDisplayingRotation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickVideoOutput17m_aspectRatioMode": ["int", "address"],
+    "ritual_set_17QQuickVideoOutput17m_aspectRatioMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickVideoOutput6m_sink": ["address", "address"],
+    "ritual_set_17QQuickVideoOutput6m_sink": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickVideoOutput13m_videoFormat": ["address", "address"],
+    "ritual_set_17QQuickVideoOutput13m_videoFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickVideoOutput7m_frame": ["address", "address"],
+    "ritual_set_17QQuickVideoOutput7m_frame": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickVideoOutput14m_frameChanged": ["bool", "address"],
+    "ritual_set_17QQuickVideoOutput14m_frameChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickVideoOutput14m_renderedRect": ["address", "address"],
+    "ritual_set_17QQuickVideoOutput14m_renderedRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickVideoOutput19m_sourceTextureRect": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickVideoOutput19m_sourceTextureRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickVideoOutput19m_endOfStreamPolicy": ["int", "address"],
+    "ritual_set_17QQuickVideoOutput19m_endOfStreamPolicy": [
+      "nothing", "address", "int"
     ]
   }
 }

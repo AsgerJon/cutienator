@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -28,9 +29,8 @@ class QQuickStyle(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickStyle that has a ritual and that Python can
-  call so far, 3 names in all: 'name', 'setStyle', 'setFallbackStyle'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  call so far, 3 names in all: 'name', 'setStyle', 'setFallbackStyle'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,9 +144,53 @@ class QQuickStyle(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickStyle:
+    """
+    Gives a new QQuickStyle made by Qt's copy constructor: a C++ QQuickStyle
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QQuickStyle(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickStyle:
+    """As '__copy__': C++ copies a QQuickStyle whole."""
+    return QQuickStyle(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQuickStyle::QQuickStyle()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickstyle.html#QQuickStyle
+    """
+    #  QQuickStyle::QQuickStyle()
+    self._noteCreation(QQuickStyle, lambda: Rituals.call(
+        'ritual_ZN11QQuickStyleC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickStyle) -> None:
+    """
+    Notes what was given, for Qt's 'QQuickStyle::QQuickStyle(const
+    QQuickStyle &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickstyle.html#QQuickStyle
+
+    Parameters
+    ----------
+
+    other : QQuickStyle
+      Passed on as a value: Qt reads the C++ QQuickStyle, which stays
+      Python's own.
+    """
+    #  QQuickStyle::QQuickStyle(const QQuickStyle &other)
+    self._noteCreation(QQuickStyle, lambda: Rituals.call(
+        'ritual_ZN11QQuickStyleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

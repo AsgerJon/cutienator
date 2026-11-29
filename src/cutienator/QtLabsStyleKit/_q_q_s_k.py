@@ -51,8 +51,8 @@ class QQSK(QObject):
   What has no ritual
   ------------------
 
-  4 of the 7 functions Qt declares: 2 not a gap; 1 a template; 1 leans on
-  'QQSK.
+  5 of the 8 functions Qt declares: 2 not a gap; 2 leans on 'QQSK; 1 a
+  template.
 
   What to expect
   --------------
@@ -67,8 +67,9 @@ class QQSK(QObject):
   - Qt tells when it has removed the C++ QQSK. Every call on the cute object,
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
-  - Each name of Qt's QQSK that has no cute function yet, 'lazyCreate', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QQSK that has no cute function yet, '__init__',
+    'lazyCreate', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QQSK, each a class in here as in C++, and the
@@ -282,6 +283,19 @@ class QQSK(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQSK::QQSK()': leans on 'QQSK::qt_metacall(QMetaObject::Call, int,
+    void**)', which Qt's source does not mark for use from outside Qt and has
+    no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQSK.__init__' has no cute function yet. Qt's 'QQSK::QQSK()': "
+        "leans on 'QQSK::qt_metacall(QMetaObject::Call, int, void**)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

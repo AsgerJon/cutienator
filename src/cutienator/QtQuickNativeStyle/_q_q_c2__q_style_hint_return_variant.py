@@ -15,8 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -36,7 +39,9 @@ class QStyleHintReturnVariant(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQC2::QStyleHintReturnVariant yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQC2::QStyleHintReturnVariant that Python can read are attributes, 1 in
+  all: 'variant'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,6 +106,12 @@ class QStyleHintReturnVariant(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QStyleHintReturnVariant, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  variant = Field()
 
   #  Virtual Variables
 
@@ -108,9 +119,40 @@ class QStyleHintReturnVariant(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @variant.GET
+  def _getVariant(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQC2::QStyleHintReturnVariant::variant'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQC2::QStyleHintReturnVariant. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVariant QQC2::QStyleHintReturnVariant::variant
+    address = self.uglySide.call(
+        'ritual_get_4QQC223QStyleHintReturnVariant7variant',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @variant.SET
+  def _setVariant(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    QQC2::QStyleHintReturnVariant::variant'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('variant', value, QVariant)
+    #  writes the data member QVariant QQC2::QStyleHintReturnVariant::variant
+    self.uglySide.call(
+        'ritual_set_4QQC223QStyleHintReturnVariant7variant',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,6 +161,18 @@ class QStyleHintReturnVariant(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleHintReturnVariant:
+    """
+    Gives a new QQC2::QStyleHintReturnVariant made by Qt's copy constructor:
+    a C++ QQC2::QStyleHintReturnVariant of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QStyleHintReturnVariant(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleHintReturnVariant:
+    """As '__copy__': C++ copies a QQC2::QStyleHintReturnVariant whole."""
+    return QStyleHintReturnVariant(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,6 +191,30 @@ class QStyleHintReturnVariant(CuteMixin, metaclass=MetaCute):
     #  QQC2::QStyleHintReturnVariant::QStyleHintReturnVariant()
     self._noteCreation(QStyleHintReturnVariant, lambda: Rituals.call(
         'ritual_ZN4QQC223QStyleHintReturnVariantC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QStyleHintReturnVariant) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQC2::QStyleHintReturnVariant::QStyleHintReturnVariant(const
+    QQC2::QStyleHintReturnVariant &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqc2-qstylehintreturnvariant.html
+
+    Parameters
+    ----------
+
+    other : QStyleHintReturnVariant
+      Passed on as a value: Qt reads the C++ QQC2::QStyleHintReturnVariant,
+      which stays Python's own.
+    """
+    #  QQC2::QStyleHintReturnVariant::QStyleHintReturnVariant(const
+    #      QQC2::QStyleHintReturnVariant &other)
+    self._noteCreation(QStyleHintReturnVariant, lambda: Rituals.call(
+        'ritual_ZN4QQC223QStyleHintReturnVariantC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

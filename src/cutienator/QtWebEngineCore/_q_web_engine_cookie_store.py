@@ -10,7 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -112,9 +115,11 @@ class QWebEngineCookieStore(QObject):
     What exists
     -----------
 
-    No function of Qt's QWebEngineCookieStore::FilterRequest yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QWebEngineCookieStore::FilterRequest yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWebEngineCookieStore::FilterRequest that Python can read are attributes,
+    5 in all: 'firstPartyUrl', 'origin', 'thirdParty', '_reservedFlag',
+    '_reservedType'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -161,6 +166,17 @@ class QWebEngineCookieStore(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWebEngineCookieStore::FilterRequest, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    firstPartyUrl = Field()
+    origin = Field()
+    thirdParty = Field()
+    _reservedFlag = Field()
+    _reservedType = Field()
 
     #  Virtual Variables
 
@@ -168,9 +184,161 @@ class QWebEngineCookieStore(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @firstPartyUrl.GET
+    def _getFirstPartyUrl(self) -> QUrl:
+      """
+      Reads Qt's data member 'QUrl
+      QWebEngineCookieStore::FilterRequest::firstPartyUrl' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QWebEngineCookieStore::FilterRequest. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QUrl
+      #      QWebEngineCookieStore::FilterRequest::firstPartyUrl
+      address = self.uglySide.call(
+          'ritual_get_21QWebEngineCookieStore13FilterRequest13firstPartyUrl',
+      )
+      from ..QtCore import QUrl
+      return QUrl._cuteInside(address, self)
+
+    @origin.GET
+    def _getOrigin(self) -> QUrl:
+      """
+      Reads Qt's data member 'QUrl
+      QWebEngineCookieStore::FilterRequest::origin' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QWebEngineCookieStore::FilterRequest. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QUrl
+      #      QWebEngineCookieStore::FilterRequest::origin
+      address = self.uglySide.call(
+          'ritual_get_21QWebEngineCookieStore13FilterRequest6origin',
+      )
+      from ..QtCore import QUrl
+      return QUrl._cuteInside(address, self)
+
+    @thirdParty.GET
+    def _getThirdParty(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QWebEngineCookieStore::FilterRequest::thirdParty'.
+      """
+      #  reads the data member bool
+      #      QWebEngineCookieStore::FilterRequest::thirdParty
+      return self.uglySide.call(
+          'ritual_get_21QWebEngineCookieStore13FilterRequest10thirdParty',
+      )
+
+    @_reservedFlag.GET
+    def _getReservedFlag(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QWebEngineCookieStore::FilterRequest::_reservedFlag'.
+      """
+      #  reads the data member bool
+      #      QWebEngineCookieStore::FilterRequest::_reservedFlag
+      return self.uglySide.call(
+          'ritual_get_21QWebEngineCookieStore13FilterRequest13_reservedFlag',
+      )
+
+    @_reservedType.GET
+    def _getReservedType(self) -> int:
+      """
+      Reads Qt's data member 'ushort
+      QWebEngineCookieStore::FilterRequest::_reservedType'.
+      """
+      #  reads the data member ushort
+      #      QWebEngineCookieStore::FilterRequest::_reservedType
+      return self.uglySide.call(
+          'ritual_get_21QWebEngineCookieStore13FilterRequest13_reservedType',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @firstPartyUrl.SET
+    def _setFirstPartyUrl(self, value: QUrl) -> None:
+      """
+      Writes Qt's data member 'QUrl
+      QWebEngineCookieStore::FilterRequest::firstPartyUrl'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QUrl
+      if not isinstance(value, QUrl):
+        raise TypeException('firstPartyUrl', value, QUrl)
+      #  writes the data member QUrl
+      #      QWebEngineCookieStore::FilterRequest::firstPartyUrl
+      self.uglySide.call(
+          'ritual_set_21QWebEngineCookieStore13FilterRequest13firstPartyUrl',
+          self._valueOf(value),
+      )
+
+    @origin.SET
+    def _setOrigin(self, value: QUrl) -> None:
+      """
+      Writes Qt's data member 'QUrl
+      QWebEngineCookieStore::FilterRequest::origin'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QUrl
+      if not isinstance(value, QUrl):
+        raise TypeException('origin', value, QUrl)
+      #  writes the data member QUrl
+      #      QWebEngineCookieStore::FilterRequest::origin
+      self.uglySide.call(
+          'ritual_set_21QWebEngineCookieStore13FilterRequest6origin',
+          self._valueOf(value),
+      )
+
+    @thirdParty.SET
+    def _setThirdParty(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QWebEngineCookieStore::FilterRequest::thirdParty'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('thirdParty', value, bool)
+      #  writes the data member bool
+      #      QWebEngineCookieStore::FilterRequest::thirdParty
+      self.uglySide.call(
+          'ritual_set_21QWebEngineCookieStore13FilterRequest10thirdParty',
+          value,
+      )
+
+    @_reservedFlag.SET
+    def _setReservedFlag(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QWebEngineCookieStore::FilterRequest::_reservedFlag'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('_reservedFlag', value, bool)
+      #  writes the data member bool
+      #      QWebEngineCookieStore::FilterRequest::_reservedFlag
+      self.uglySide.call(
+          'ritual_set_21QWebEngineCookieStore13FilterRequest13_reservedFlag',
+          value,
+      )
+
+    @_reservedType.SET
+    def _setReservedType(self, value: int) -> None:
+      """
+      Writes Qt's data member 'ushort
+      QWebEngineCookieStore::FilterRequest::_reservedType'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('_reservedType', value, int)
+      #  writes the data member ushort
+      #      QWebEngineCookieStore::FilterRequest::_reservedType
+      self.uglySide.call(
+          'ritual_set_21QWebEngineCookieStore13FilterRequest13_reservedType',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,9 +348,63 @@ class QWebEngineCookieStore(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> FilterRequest:
+      """
+      Gives a new QWebEngineCookieStore::FilterRequest made by Qt's copy
+      constructor: a C++ QWebEngineCookieStore::FilterRequest of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QWebEngineCookieStore.FilterRequest(self)
+
+    def __deepcopy__(self, memo: dict) -> FilterRequest:
+      """As '__copy__': C++ copies a QWebEngineCookieStore::FilterRequest whole."""
+      return QWebEngineCookieStore.FilterRequest(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWebEngineCookieStore::FilterRequest::FilterRequest()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwebenginecookiestore-filterrequest.html
+      """
+      #  QWebEngineCookieStore::FilterRequest::FilterRequest()
+      self._noteCreation(
+          QWebEngineCookieStore.FilterRequest, lambda: Rituals.call(
+              'ritual_ZN21QWebEngineCookieStore13FilterRequestC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QWebEngineCookieStore.FilterRequest) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWebEngineCookieStore::FilterRequest::FilterRequest(const
+      QWebEngineCookieStore::FilterRequest &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwebenginecookiestore-filterrequest.html
+
+      Parameters
+      ----------
+
+      other : QWebEngineCookieStore.FilterRequest
+        Passed on as a value: Qt reads the C++
+        QWebEngineCookieStore::FilterRequest, which stays Python's own.
+      """
+      #  QWebEngineCookieStore::FilterRequest::FilterRequest(const
+      #      QWebEngineCookieStore::FilterRequest &other)
+      self._noteCreation(
+          QWebEngineCookieStore.FilterRequest, lambda: Rituals.call(
+              'ritual_ZN21QWebEngineCookieStore13FilterRequestC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

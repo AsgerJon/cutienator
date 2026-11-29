@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -49,8 +50,8 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QToolTip that has a ritual and that Python can call
   so far, 8 names in all: 'showText', 'hideText', 'isVisible', 'text',
-  'palette', 'setPalette', 'font', 'setFont'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'palette', 'setPalette', 'font', 'setFont'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +62,7 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 10 functions Qt declares: 1 forbidden.
+  1 of the 11 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -281,9 +282,40 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QToolTip:
+    """
+    Gives a new QToolTip made by Qt's copy constructor: a C++ QToolTip of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QToolTip(self)
+
+  def __deepcopy__(self, memo: dict) -> QToolTip:
+    """As '__copy__': C++ copies a QToolTip whole."""
+    return QToolTip(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QToolTip) -> None:
+    """
+    Notes what was given, for Qt's 'QToolTip::QToolTip(const QToolTip
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtooltip.html#QToolTip
+
+    Parameters
+    ----------
+
+    other : QToolTip
+      Passed on as a value: Qt reads the C++ QToolTip, which stays Python's
+      own.
+    """
+    #  QToolTip::QToolTip(const QToolTip &other)
+    self._noteCreation(QToolTip, lambda: Rituals.call(
+        'ritual_ZN8QToolTipC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

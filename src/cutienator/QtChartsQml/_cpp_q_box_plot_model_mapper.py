@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class CppQBoxPlotModelMapper(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class CppQBoxPlotModelMapper(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's CppQBoxPlotModelMapper yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's CppQBoxPlotModelMapper yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +50,7 @@ class CppQBoxPlotModelMapper(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -103,9 +107,59 @@ class CppQBoxPlotModelMapper(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CppQBoxPlotModelMapper:
+    """
+    Gives a new CppQBoxPlotModelMapper made by Qt's copy constructor: a C++
+    CppQBoxPlotModelMapper of its own, which Python owns, holding what this
+    one holds.
+    """
+    return CppQBoxPlotModelMapper(self)
+
+  def __deepcopy__(self, memo: dict) -> CppQBoxPlotModelMapper:
+    """As '__copy__': C++ copies a CppQBoxPlotModelMapper whole."""
+    return CppQBoxPlotModelMapper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'CppQBoxPlotModelMapper::CppQBoxPlotModelMapper()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cppqboxplotmodelmapper.html#CppQBoxPlotModelMapper
+    """
+    #  CppQBoxPlotModelMapper::CppQBoxPlotModelMapper()
+    self._noteCreation(CppQBoxPlotModelMapper, lambda: Rituals.call(
+        'ritual_ZN22CppQBoxPlotModelMapperC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CppQBoxPlotModelMapper) -> None:
+    """
+    Notes what was given, for Qt's
+    'CppQBoxPlotModelMapper::CppQBoxPlotModelMapper(const
+    CppQBoxPlotModelMapper &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cppqboxplotmodelmapper.html#CppQBoxPlotModelMapper
+
+    Parameters
+    ----------
+
+    other : CppQBoxPlotModelMapper
+      Passed on as a value: Qt reads the C++ CppQBoxPlotModelMapper, which
+      stays Python's own.
+    """
+    #  CppQBoxPlotModelMapper::CppQBoxPlotModelMapper(const
+    #      CppQBoxPlotModelMapper &other)
+    self._noteCreation(CppQBoxPlotModelMapper, lambda: Rituals.call(
+        'ritual_ZN22CppQBoxPlotModelMapperC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -607,3 +607,36 @@ QTransform *ritual_own_ZNK14QGeoProjection21itemToWindowTransformEv(
     const QGeoProjection *self) {
   return new QTransform(self->QGeoProjection::itemToWindowTransform());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTransform QGeoProjection::m_itemToWindowTransform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_14QGeoProjection23m_itemToWindowTransform(
+    QGeoProjection *self) {
+  return &self->m_itemToWindowTransform;
+}
+
+//  writes the data member QTransform QGeoProjection::m_itemToWindowTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGeoProjection23m_itemToWindowTransform(
+    QGeoProjection *self,
+    const QTransform *value) {
+  self->m_itemToWindowTransform = *value;
+}
+
+//  reads the data member bool QGeoProjection::m_qsgTransformDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QGeoProjection19m_qsgTransformDirty(QGeoProjection *self) {
+  return self->m_qsgTransformDirty;
+}
+
+//  writes the data member bool QGeoProjection::m_qsgTransformDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QGeoProjection19m_qsgTransformDirty(
+    QGeoProjection *self,
+    bool value) {
+  self->m_qsgTransformDirty = value;
+}

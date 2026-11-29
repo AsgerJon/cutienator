@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -59,7 +61,9 @@ class QQuick3DParticleScaleAffector(QQuick3DParticleAffector):
   'setMaxSize', 'setDuration', 'setType', 'setEasingCurve', 'minSizeChanged',
   'maxSizeChanged', 'durationChanged', 'typeChanged', 'easingCurveChanged',
   'prepareToAffect', 'affectParticle'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuick3DParticleScaleAffector that
+  Python can read are attributes, 5 in all: 'm_minSize', 'm_maxSize',
+  'm_duration', 'm_type', 'm_easing'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -176,12 +180,81 @@ class QQuick3DParticleScaleAffector(QQuick3DParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleScaleAffector, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_minSize = Field()
+  m_maxSize = Field()
+  m_duration = Field()
+  m_type = Field()
+  m_easing = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_minSize.GET
+  def _getM_minSize(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticleScaleAffector::m_minSize'.
+    """
+    #  reads the data member float QQuick3DParticleScaleAffector::m_minSize
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DParticleScaleAffector9m_minSize',
+    )
+
+  @m_maxSize.GET
+  def _getM_maxSize(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticleScaleAffector::m_maxSize'.
+    """
+    #  reads the data member float QQuick3DParticleScaleAffector::m_maxSize
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DParticleScaleAffector9m_maxSize',
+    )
+
+  @m_duration.GET
+  def _getM_duration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleScaleAffector::m_duration'.
+    """
+    #  reads the data member int QQuick3DParticleScaleAffector::m_duration
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DParticleScaleAffector10m_duration',
+    )
+
+  @m_type.GET
+  def _getM_type(self) -> ScalingType:
+    """
+    Reads Qt's data member 'QQuick3DParticleScaleAffector::ScalingType
+    QQuick3DParticleScaleAffector::m_type'.
+    """
+    #  reads the data member ScalingType
+    #      QQuick3DParticleScaleAffector::m_type
+    return QQuick3DParticleScaleAffector.ScalingType(self.uglySide.call(
+        'ritual_get_29QQuick3DParticleScaleAffector6m_type',
+    ))
+
+  @m_easing.GET
+  def _getM_easing(self) -> QEasingCurve:
+    """
+    Reads Qt's data member 'QEasingCurve
+    QQuick3DParticleScaleAffector::m_easing' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleScaleAffector. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QEasingCurve
+    #      QQuick3DParticleScaleAffector::m_easing
+    address = self.uglySide.call(
+        'ritual_get_29QQuick3DParticleScaleAffector8m_easing',
+    )
+    from ..QtCore import QEasingCurve
+    return QEasingCurve._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -285,6 +358,78 @@ class QQuick3DParticleScaleAffector(QQuick3DParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_minSize.SET
+  def _setM_minSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DParticleScaleAffector::m_minSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minSize', value, int, float)
+    #  writes the data member float QQuick3DParticleScaleAffector::m_minSize
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleScaleAffector9m_minSize', value,
+    )
+
+  @m_maxSize.SET
+  def _setM_maxSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DParticleScaleAffector::m_maxSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxSize', value, int, float)
+    #  writes the data member float QQuick3DParticleScaleAffector::m_maxSize
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleScaleAffector9m_maxSize', value,
+    )
+
+  @m_duration.SET
+  def _setM_duration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleScaleAffector::m_duration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_duration', value, int)
+    #  writes the data member int QQuick3DParticleScaleAffector::m_duration
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleScaleAffector10m_duration', value,
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: ScalingType) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleScaleAffector::ScalingType
+    QQuick3DParticleScaleAffector::m_type'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticleScaleAffector.ScalingType):
+      raise TypeException(
+          'm_type', value, QQuick3DParticleScaleAffector.ScalingType)
+    #  writes the data member ScalingType
+    #      QQuick3DParticleScaleAffector::m_type
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleScaleAffector6m_type', value.value,
+    )
+
+  @m_easing.SET
+  def _setM_easing(self, value: QEasingCurve) -> None:
+    """
+    Writes Qt's data member 'QEasingCurve
+    QQuick3DParticleScaleAffector::m_easing'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QEasingCurve
+    if not isinstance(value, QEasingCurve):
+      raise TypeException('m_easing', value, QEasingCurve)
+    #  writes the data member QEasingCurve
+    #      QQuick3DParticleScaleAffector::m_easing
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleScaleAffector8m_easing',
+        self._valueOf(value),
+    )
 
   @overload(float)
   def setMinSize(self, size: float) -> None:

@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class QQuickSpriteEngine(QQuickStochasticEngine):
   'spriteY', 'spriteWidth', 'spriteHeight', 'spriteCount', 'maxFrames',
   'restart', 'advance', 'isNull', 'isReady', 'isLoading', 'isError',
   'status', 'startAssemblingImage', 'assembledImage', 'pseudospriteProgress'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QQuickSpriteEngine that Python can read are attributes, 4 in all:
+  'm_sprites', 'm_startedImageAssembly', 'm_loaded', 'm_errorsPrinted'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,12 +165,63 @@ class QQuickSpriteEngine(QQuickStochasticEngine):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickSpriteEngine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sprites = Field()
+  m_startedImageAssembly = Field()
+  m_loaded = Field()
+  m_errorsPrinted = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sprites.GET
+  def _getM_sprites(self) -> QList[QQuickSprite]:
+    """
+    Reads Qt's data member 'QList<QQuickSprite *>
+    QQuickSpriteEngine::m_sprites' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickSpriteEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickSprite *>
+    #      QQuickSpriteEngine::m_sprites
+    address = self.uglySide.call('ritual_get_18QQuickSpriteEngine9m_sprites')
+    from . import QQuickSprite
+    return QList[QQuickSprite]._cuteInside(address, self)
+
+  @m_startedImageAssembly.GET
+  def _getM_startedImageAssembly(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickSpriteEngine::m_startedImageAssembly'.
+    """
+    #  reads the data member bool QQuickSpriteEngine::m_startedImageAssembly
+    return self.uglySide.call(
+        'ritual_get_18QQuickSpriteEngine22m_startedImageAssembly',
+    )
+
+  @m_loaded.GET
+  def _getM_loaded(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickSpriteEngine::m_loaded'.
+    """
+    #  reads the data member bool QQuickSpriteEngine::m_loaded
+    return self.uglySide.call('ritual_get_18QQuickSpriteEngine8m_loaded')
+
+  @m_errorsPrinted.GET
+  def _getM_errorsPrinted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickSpriteEngine::m_errorsPrinted'.
+    """
+    #  reads the data member bool QQuickSpriteEngine::m_errorsPrinted
+    return self.uglySide.call(
+        'ritual_get_18QQuickSpriteEngine15m_errorsPrinted',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -485,6 +541,62 @@ class QQuickSpriteEngine(QQuickStochasticEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sprites.SET
+  def _setM_sprites(self, value: QList[QQuickSprite]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickSprite *>
+    QQuickSpriteEngine::m_sprites'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickSprite
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickSprite](value)
+    if not isinstance(value, QList[QQuickSprite]):
+      raise TypeException('m_sprites', value, QList[QQuickSprite])
+    #  writes the data member QList<QQuickSprite *>
+    #      QQuickSpriteEngine::m_sprites
+    self.uglySide.call(
+        'ritual_set_18QQuickSpriteEngine9m_sprites', self._valueOf(value),
+    )
+
+  @m_startedImageAssembly.SET
+  def _setM_startedImageAssembly(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickSpriteEngine::m_startedImageAssembly'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_startedImageAssembly', value, bool)
+    #  writes the data member bool QQuickSpriteEngine::m_startedImageAssembly
+    self.uglySide.call(
+        'ritual_set_18QQuickSpriteEngine22m_startedImageAssembly', value,
+    )
+
+  @m_loaded.SET
+  def _setM_loaded(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickSpriteEngine::m_loaded'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_loaded', value, bool)
+    #  writes the data member bool QQuickSpriteEngine::m_loaded
+    self.uglySide.call('ritual_set_18QQuickSpriteEngine8m_loaded', value)
+
+  @m_errorsPrinted.SET
+  def _setM_errorsPrinted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickSpriteEngine::m_errorsPrinted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_errorsPrinted', value, bool)
+    #  writes the data member bool QQuickSpriteEngine::m_errorsPrinted
+    self.uglySide.call(
+        'ritual_set_18QQuickSpriteEngine15m_errorsPrinted', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

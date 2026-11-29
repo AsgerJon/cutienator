@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
   Every function of Qt's Qt3DRender::Render::UniformValue that has a ritual
   and that Python can call so far, 8 names in all: 'valueType', 'storedType',
   'fromVariant', 'byteSize', 'elementCount', 'elementByteSize', '__eq__',
-  '__ne__'. It can be made from Python, in 10 ways; see '__init__'.
+  '__ne__'. It can be made from Python, in 11 ways; see '__init__'. The data
+  members of Qt's Qt3DRender::Render::UniformValue that Python can read are
+  attributes, 3 in all: 'm_valueType', 'm_storedType', 'm_elementByteSize';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,7 +84,7 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 26 functions Qt declares: 3 a template.
+  3 of the 27 functions Qt declares: 3 a template.
 
   What to expect
   --------------
@@ -180,12 +185,56 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::UniformValue, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_valueType = Field()
+  m_storedType = Field()
+  m_elementByteSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_valueType.GET
+  def _getM_valueType(self) -> ValueType:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::UniformValue::ValueType
+    Qt3DRender::Render::UniformValue::m_valueType'.
+    """
+    #  reads the data member ValueType
+    #      Qt3DRender::Render::UniformValue::m_valueType
+    return UniformValue.ValueType(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12UniformValue11m_valueType',
+    ))
+
+  @m_storedType.GET
+  def _getM_storedType(self) -> Qt3DRender.Render.UniformType:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::UniformType
+    Qt3DRender::Render::UniformValue::m_storedType'.
+    """
+    #  reads the data member UniformType
+    #      Qt3DRender::Render::UniformValue::m_storedType
+    return Qt3DRender.Render.UniformType(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12UniformValue12m_storedType',
+    ))
+
+  @m_elementByteSize.GET
+  def _getM_elementByteSize(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::Render::UniformValue::m_elementByteSize'.
+    """
+    #  reads the data member int
+    #      Qt3DRender::Render::UniformValue::m_elementByteSize
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12UniformValue17m_elementByteSize',
+    )
 
   def valueType(self) -> ValueType:
     """
@@ -269,6 +318,55 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_valueType.SET
+  def _setM_valueType(self, value: ValueType) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::UniformValue::ValueType
+    Qt3DRender::Render::UniformValue::m_valueType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, UniformValue.ValueType):
+      raise TypeException('m_valueType', value, UniformValue.ValueType)
+    #  writes the data member ValueType
+    #      Qt3DRender::Render::UniformValue::m_valueType
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12UniformValue11m_valueType',
+        value.value,
+    )
+
+  @m_storedType.SET
+  def _setM_storedType(self, value: Qt3DRender.Render.UniformType) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::UniformType
+    Qt3DRender::Render::UniformValue::m_storedType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.Render.UniformType):
+      raise TypeException(
+          'm_storedType', value, Qt3DRender.Render.UniformType)
+    #  writes the data member UniformType
+    #      Qt3DRender::Render::UniformValue::m_storedType
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12UniformValue12m_storedType',
+        value.value,
+    )
+
+  @m_elementByteSize.SET
+  def _setM_elementByteSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::Render::UniformValue::m_elementByteSize'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_elementByteSize', value, int)
+    #  writes the data member int
+    #      Qt3DRender::Render::UniformValue::m_elementByteSize
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12UniformValue17m_elementByteSize',
+        value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,6 +374,18 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> UniformValue:
+    """
+    Gives a new Qt3DRender::Render::UniformValue made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::UniformValue of its own, which
+    Python owns, holding what this one holds.
+    """
+    return UniformValue(self)
+
+  def __deepcopy__(self, memo: dict) -> UniformValue:
+    """As '__copy__': C++ copies a Qt3DRender::Render::UniformValue whole."""
+    return UniformValue(self)
 
   @overload(THIS)
   def __eq__(self, other: UniformValue) -> bool:
@@ -563,6 +673,31 @@ class UniformValue(CuteMixin, metaclass=MetaCute):
     self._noteCreation(UniformValue, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender6Render12UniformValueC1EN8Qt3DCore7QNodeIdE',
         self._valueOf(id),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: UniformValue) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::UniformValue::UniformValue(const
+    Qt3DRender::Render::UniformValue &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-uniformvalue.html#UniformValue
+
+    Parameters
+    ----------
+
+    other : UniformValue
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::UniformValue, which stays Python's own.
+    """
+    #  Qt3DRender::Render::UniformValue::UniformValue(const
+    #      Qt3DRender::Render::UniformValue &other)
+    self._noteCreation(UniformValue, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render12UniformValueC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

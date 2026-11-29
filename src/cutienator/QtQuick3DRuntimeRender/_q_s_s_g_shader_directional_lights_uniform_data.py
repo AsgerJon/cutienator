@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSSGShaderDirectionalLightsUniformData(CuteMixin, metaclass=MetaCute):
@@ -32,9 +36,8 @@ class QSSGShaderDirectionalLightsUniformData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGShaderDirectionalLightsUniformData yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QSSGShaderDirectionalLightsUniformData yet. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,9 +104,65 @@ class QSSGShaderDirectionalLightsUniformData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGShaderDirectionalLightsUniformData:
+    """
+    Gives a new QSSGShaderDirectionalLightsUniformData made by Qt's copy
+    constructor: a C++ QSSGShaderDirectionalLightsUniformData of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QSSGShaderDirectionalLightsUniformData(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderDirectionalLightsUniformData:
+    """As '__copy__': C++ copies a QSSGShaderDirectionalLightsUniformData whole."""
+    return QSSGShaderDirectionalLightsUniformData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGShaderDirectionalLightsUniformData::
+    QSSGShaderDirectionalLightsUniformData()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderdirectionallightsuniformdata.html
+    """
+    #  QSSGShaderDirectionalLightsUniformData::
+    #      QSSGShaderDirectionalLightsUniformData()
+    self._noteCreation(
+        QSSGShaderDirectionalLightsUniformData, lambda: Rituals.call(
+            'ritual_ZN38QSSGShaderDirectionalLightsUniformDataC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGShaderDirectionalLightsUniformData) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGShaderDirectionalLightsUniformData::
+    QSSGShaderDirectionalLightsUniformData(const
+    QSSGShaderDirectionalLightsUniformData &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderdirectionallightsuniformdata.html
+
+    Parameters
+    ----------
+
+    other : QSSGShaderDirectionalLightsUniformData
+      Passed on as a value: Qt reads the C++
+      QSSGShaderDirectionalLightsUniformData, which stays Python's own.
+    """
+    #  QSSGShaderDirectionalLightsUniformData::
+    #      QSSGShaderDirectionalLightsUniformData(const
+    #      QSSGShaderDirectionalLightsUniformData &other)
+    self._noteCreation(
+        QSSGShaderDirectionalLightsUniformData, lambda: Rituals.call(
+            'ritual_ZN38QSSGShaderDirectionalLightsUniformDataC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

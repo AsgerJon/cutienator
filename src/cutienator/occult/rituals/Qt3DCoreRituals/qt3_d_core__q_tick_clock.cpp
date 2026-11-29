@@ -73,3 +73,60 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8Qt3DCore10QTickClockD1Ev(Qt3DCore::QTickClock *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qelapsedtimer.h>
+
+//  Qt3DCore::QTickClock::QTickClock(const Qt3DCore::QTickClock &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QTickClock *ritual_ZN8Qt3DCore10QTickClockC1ERKS0_(
+    const Qt3DCore::QTickClock *other) {
+  return new Qt3DCore::QTickClock(*other);
+}
+
+//  reads the data member QElapsedTimer Qt3DCore::QTickClock::m_timer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_8Qt3DCore10QTickClock7m_timer(
+    Qt3DCore::QTickClock *self) {
+  return &self->m_timer;
+}
+
+//  writes the data member QElapsedTimer Qt3DCore::QTickClock::m_timer
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore10QTickClock7m_timer(
+    Qt3DCore::QTickClock *self,
+    const QElapsedTimer *value) {
+  self->m_timer = *value;
+}
+
+//  reads the data member qint64 Qt3DCore::QTickClock::m_tickInterval
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_8Qt3DCore10QTickClock14m_tickInterval(
+    Qt3DCore::QTickClock *self) {
+  return self->m_tickInterval;
+}
+
+//  writes the data member qint64 Qt3DCore::QTickClock::m_tickInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore10QTickClock14m_tickInterval(
+    Qt3DCore::QTickClock *self,
+    qint64 value) {
+  self->m_tickInterval = value;
+}
+
+//  reads the data member qint64 Qt3DCore::QTickClock::m_time
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_8Qt3DCore10QTickClock6m_time(Qt3DCore::QTickClock *self) {
+  return self->m_time;
+}
+
+//  writes the data member qint64 Qt3DCore::QTickClock::m_time
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore10QTickClock6m_time(
+    Qt3DCore::QTickClock *self,
+    qint64 value) {
+  self->m_time = value;
+}

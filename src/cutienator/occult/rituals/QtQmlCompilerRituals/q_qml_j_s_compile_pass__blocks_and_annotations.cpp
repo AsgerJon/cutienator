@@ -13,3 +13,21 @@ void ritual_ZN17QQmlJSCompilePass20BlocksAndAnnotationsD1Ev(
     QQmlJSCompilePass::BlocksAndAnnotations *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSCompilePass::BlocksAndAnnotations::BlocksAndAnnotations()
+extern "C" Q_DECL_EXPORT
+QQmlJSCompilePass::BlocksAndAnnotations *ritual_ZN17QQmlJSCompilePass20BlocksAndAnnotationsC1Ev() {
+  return new QQmlJSCompilePass::BlocksAndAnnotations();
+}
+
+//  QQmlJSCompilePass::BlocksAndAnnotations::BlocksAndAnnotations(const
+//      QQmlJSCompilePass::BlocksAndAnnotations &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSCompilePass::BlocksAndAnnotations *ritual_ZN17QQmlJSCompilePass20BlocksAndAnnotationsC1ERKS0_(
+    const QQmlJSCompilePass::BlocksAndAnnotations *other) {
+  return new QQmlJSCompilePass::BlocksAndAnnotations(*other);
+}

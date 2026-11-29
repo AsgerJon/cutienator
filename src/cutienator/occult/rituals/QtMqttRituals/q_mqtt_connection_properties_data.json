@@ -5,6 +5,62 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN29QMqttConnectionPropertiesDataD1Ev": ["nothing", "address"]
+    "ritual_ZN29QMqttConnectionPropertiesDataD1Ev": ["nothing", "address"],
+    "ritual_ZN29QMqttConnectionPropertiesDataC1Ev": ["address"],
+    "ritual_ZN29QMqttConnectionPropertiesDataC1ERKS_": ["address", "address"],
+    "ritual_get_29QMqttConnectionPropertiesData14userProperties": [
+      "address", "address"
+    ],
+    "ritual_set_29QMqttConnectionPropertiesData14userProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QMqttConnectionPropertiesData20authenticationMethod": [
+      "text", "address"
+    ],
+    "ritual_set_29QMqttConnectionPropertiesData20authenticationMethod": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QMqttConnectionPropertiesData18authenticationData": [
+      "address", "address"
+    ],
+    "ritual_set_29QMqttConnectionPropertiesData18authenticationData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QMqttConnectionPropertiesData21sessionExpiryInterval": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QMqttConnectionPropertiesData21sessionExpiryInterval": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_29QMqttConnectionPropertiesData17maximumPacketSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QMqttConnectionPropertiesData17maximumPacketSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_29QMqttConnectionPropertiesData14maximumReceive": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_29QMqttConnectionPropertiesData14maximumReceive": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_29QMqttConnectionPropertiesData17maximumTopicAlias": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_29QMqttConnectionPropertiesData17maximumTopicAlias": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_29QMqttConnectionPropertiesData26requestResponseInformation": [
+      "bool", "address"
+    ],
+    "ritual_set_29QMqttConnectionPropertiesData26requestResponseInformation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QMqttConnectionPropertiesData25requestProblemInformation": [
+      "bool", "address"
+    ],
+    "ritual_set_29QMqttConnectionPropertiesData25requestProblemInformation": [
+      "nothing", "address", "bool"
+    ]
   }
 }

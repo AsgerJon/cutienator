@@ -246,6 +246,18 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaContentFilterElement:
+    """
+    Gives a new QOpcUaContentFilterElement made by Qt's copy constructor: a
+    C++ QOpcUaContentFilterElement of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QOpcUaContentFilterElement(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaContentFilterElement:
+    """As '__copy__': C++ copies a QOpcUaContentFilterElement whole."""
+    return QOpcUaContentFilterElement(self)
+
   @overload(FilterOperator)
   def __lshift__(
       self,

@@ -102,3 +102,22 @@ bool ritual_own_ZNK27QToolBoxWidgetPropertySheet9isEnabledEi(
     int index) {
   return self->QToolBoxWidgetPropertySheet::isEnabled(index);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QToolBox * QToolBoxWidgetPropertySheet::m_toolBox
+extern "C" Q_DECL_EXPORT
+QToolBox *ritual_get_27QToolBoxWidgetPropertySheet9m_toolBox(
+    QToolBoxWidgetPropertySheet *self) {
+  return self->m_toolBox;
+}
+
+//  writes the data member QToolBox * QToolBoxWidgetPropertySheet::m_toolBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QToolBoxWidgetPropertySheet9m_toolBox(
+    QToolBoxWidgetPropertySheet *self,
+    QToolBox *value) {
+  self->m_toolBox = value;
+}

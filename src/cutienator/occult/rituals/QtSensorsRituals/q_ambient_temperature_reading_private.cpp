@@ -19,3 +19,32 @@ void ritual_ZN33QAmbientTemperatureReadingPrivateD1Ev(
     QAmbientTemperatureReadingPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAmbientTemperatureReadingPrivate::QAmbientTemperatureReadingPrivate(cons
+//      t QAmbientTemperatureReadingPrivate &other)
+extern "C" Q_DECL_EXPORT
+QAmbientTemperatureReadingPrivate *ritual_ZN33QAmbientTemperatureReadingPrivateC1ERKS_(
+    const QAmbientTemperatureReadingPrivate *other) {
+  return new QAmbientTemperatureReadingPrivate(*other);
+}
+
+//  reads the data member qreal
+//      QAmbientTemperatureReadingPrivate::temperature
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_33QAmbientTemperatureReadingPrivate11temperature(
+    QAmbientTemperatureReadingPrivate *self) {
+  return self->temperature;
+}
+
+//  writes the data member qreal
+//      QAmbientTemperatureReadingPrivate::temperature
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QAmbientTemperatureReadingPrivate11temperature(
+    QAmbientTemperatureReadingPrivate *self,
+    qreal value) {
+  self->temperature = value;
+}

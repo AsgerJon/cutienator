@@ -15,23 +15,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QIODevicePrivate
-from . import QNetworkHeadersPrivate
+from . import QNetworkAccessManager, QNetworkHeadersPrivate, QNetworkReply
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-  from . import QNetworkAccessManager, QNetworkReply
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QNetworkAccessManager = WAIT['QNetworkAccessManager']
-  QNetworkReply = WAIT['QNetworkReply']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -54,7 +48,12 @@ class QNetworkReplyPrivate(QIODevicePrivate, QNetworkHeadersPrivate):
 
   Every function of Qt's QNetworkReplyPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'setManager', 'q_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QNetworkReplyPrivate that Python can read are attributes, 10 in all:
+  'request', 'originalRequest', 'url', 'readBufferMaxSize',
+  'downloadProgressSignalChoke', 'uploadProgressSignalChoke',
+  'emitAllUploadProgressSignals', 'operation', 'errorCode', 'isFinished'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -156,6 +155,21 @@ class QNetworkReplyPrivate(QIODevicePrivate, QNetworkHeadersPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNetworkReplyPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  request = Field()
+  originalRequest = Field()
+  url = Field()
+  readBufferMaxSize = Field()
+  downloadProgressSignalChoke = Field()
+  uploadProgressSignalChoke = Field()
+  emitAllUploadProgressSignals = Field()
+  operation = Field()
+  errorCode = Field()
+  isFinished = Field()
 
   #  Virtual Variables
 
@@ -163,9 +177,291 @@ class QNetworkReplyPrivate(QIODevicePrivate, QNetworkHeadersPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @request.GET
+  def _getRequest(self) -> QNetworkRequest:
+    """
+    Reads Qt's data member 'QNetworkRequest QNetworkReplyPrivate::request' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QNetworkReplyPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QNetworkRequest QNetworkReplyPrivate::request
+    address = self.uglySide.call('ritual_get_20QNetworkReplyPrivate7request')
+    from . import QNetworkRequest
+    return QNetworkRequest._cuteInside(address, self)
+
+  @originalRequest.GET
+  def _getOriginalRequest(self) -> QNetworkRequest:
+    """
+    Reads Qt's data member 'QNetworkRequest
+    QNetworkReplyPrivate::originalRequest' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QNetworkReplyPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QNetworkRequest
+    #      QNetworkReplyPrivate::originalRequest
+    address = self.uglySide.call(
+        'ritual_get_20QNetworkReplyPrivate15originalRequest',
+    )
+    from . import QNetworkRequest
+    return QNetworkRequest._cuteInside(address, self)
+
+  @url.GET
+  def _getUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QNetworkReplyPrivate::url' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QNetworkReplyPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QNetworkReplyPrivate::url
+    address = self.uglySide.call('ritual_get_20QNetworkReplyPrivate3url')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @readBufferMaxSize.GET
+  def _getReadBufferMaxSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QNetworkReplyPrivate::readBufferMaxSize'.
+    """
+    #  reads the data member qint64 QNetworkReplyPrivate::readBufferMaxSize
+    return self.uglySide.call(
+        'ritual_get_20QNetworkReplyPrivate17readBufferMaxSize',
+    )
+
+  @downloadProgressSignalChoke.GET
+  def _getDownloadProgressSignalChoke(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer
+    QNetworkReplyPrivate::downloadProgressSignalChoke' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QNetworkReplyPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QElapsedTimer
+    #      QNetworkReplyPrivate::downloadProgressSignalChoke
+    address = self.uglySide.call(
+        'ritual_get_20QNetworkReplyPrivate27downloadProgressSignalChoke',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @uploadProgressSignalChoke.GET
+  def _getUploadProgressSignalChoke(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer
+    QNetworkReplyPrivate::uploadProgressSignalChoke' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QNetworkReplyPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QElapsedTimer
+    #      QNetworkReplyPrivate::uploadProgressSignalChoke
+    address = self.uglySide.call(
+        'ritual_get_20QNetworkReplyPrivate25uploadProgressSignalChoke',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @emitAllUploadProgressSignals.GET
+  def _getEmitAllUploadProgressSignals(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNetworkReplyPrivate::emitAllUploadProgressSignals'.
+    """
+    #  reads the data member bool
+    #      QNetworkReplyPrivate::emitAllUploadProgressSignals
+    return self.uglySide.call(
+        'ritual_get_20QNetworkReplyPrivate28emitAllUploadProgressSignals',
+    )
+
+  @operation.GET
+  def _getOperation(self) -> QNetworkAccessManager.Operation:
+    """
+    Reads Qt's data member 'QNetworkAccessManager::Operation
+    QNetworkReplyPrivate::operation'.
+    """
+    #  reads the data member QNetworkAccessManager::Operation
+    #      QNetworkReplyPrivate::operation
+    return QNetworkAccessManager.Operation(self.uglySide.call(
+        'ritual_get_20QNetworkReplyPrivate9operation',
+    ))
+
+  @errorCode.GET
+  def _getErrorCode(self) -> QNetworkReply.NetworkError:
+    """
+    Reads Qt's data member 'QNetworkReply::NetworkError
+    QNetworkReplyPrivate::errorCode'.
+    """
+    #  reads the data member QNetworkReply::NetworkError
+    #      QNetworkReplyPrivate::errorCode
+    return QNetworkReply.NetworkError(self.uglySide.call(
+        'ritual_get_20QNetworkReplyPrivate9errorCode',
+    ))
+
+  @isFinished.GET
+  def _getIsFinished(self) -> bool:
+    """
+    Reads Qt's data member 'bool QNetworkReplyPrivate::isFinished'.
+    """
+    #  reads the data member bool QNetworkReplyPrivate::isFinished
+    return self.uglySide.call(
+        'ritual_get_20QNetworkReplyPrivate10isFinished',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @request.SET
+  def _setRequest(self, value: QNetworkRequest) -> None:
+    """
+    Writes Qt's data member 'QNetworkRequest QNetworkReplyPrivate::request'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QNetworkRequest
+    if not isinstance(value, QNetworkRequest):
+      raise TypeException('request', value, QNetworkRequest)
+    #  writes the data member QNetworkRequest QNetworkReplyPrivate::request
+    self.uglySide.call(
+        'ritual_set_20QNetworkReplyPrivate7request', self._valueOf(value),
+    )
+
+  @originalRequest.SET
+  def _setOriginalRequest(self, value: QNetworkRequest) -> None:
+    """
+    Writes Qt's data member 'QNetworkRequest
+    QNetworkReplyPrivate::originalRequest'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QNetworkRequest
+    if not isinstance(value, QNetworkRequest):
+      raise TypeException('originalRequest', value, QNetworkRequest)
+    #  writes the data member QNetworkRequest
+    #      QNetworkReplyPrivate::originalRequest
+    self.uglySide.call(
+        'ritual_set_20QNetworkReplyPrivate15originalRequest',
+        self._valueOf(value),
+    )
+
+  @url.SET
+  def _setUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QNetworkReplyPrivate::url'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('url', value, QUrl)
+    #  writes the data member QUrl QNetworkReplyPrivate::url
+    self.uglySide.call(
+        'ritual_set_20QNetworkReplyPrivate3url', self._valueOf(value),
+    )
+
+  @readBufferMaxSize.SET
+  def _setReadBufferMaxSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QNetworkReplyPrivate::readBufferMaxSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('readBufferMaxSize', value, int)
+    #  writes the data member qint64 QNetworkReplyPrivate::readBufferMaxSize
+    self.uglySide.call(
+        'ritual_set_20QNetworkReplyPrivate17readBufferMaxSize', value,
+    )
+
+  @downloadProgressSignalChoke.SET
+  def _setDownloadProgressSignalChoke(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QNetworkReplyPrivate::downloadProgressSignalChoke'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException(
+          'downloadProgressSignalChoke', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer
+    #      QNetworkReplyPrivate::downloadProgressSignalChoke
+    self.uglySide.call(
+        'ritual_set_20QNetworkReplyPrivate27downloadProgressSignalChoke',
+        self._valueOf(value),
+    )
+
+  @uploadProgressSignalChoke.SET
+  def _setUploadProgressSignalChoke(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QNetworkReplyPrivate::uploadProgressSignalChoke'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('uploadProgressSignalChoke', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer
+    #      QNetworkReplyPrivate::uploadProgressSignalChoke
+    self.uglySide.call(
+        'ritual_set_20QNetworkReplyPrivate25uploadProgressSignalChoke',
+        self._valueOf(value),
+    )
+
+  @emitAllUploadProgressSignals.SET
+  def _setEmitAllUploadProgressSignals(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNetworkReplyPrivate::emitAllUploadProgressSignals'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('emitAllUploadProgressSignals', value, bool)
+    #  writes the data member bool
+    #      QNetworkReplyPrivate::emitAllUploadProgressSignals
+    self.uglySide.call(
+        'ritual_set_20QNetworkReplyPrivate28emitAllUploadProgressSignals',
+        value,
+    )
+
+  @operation.SET
+  def _setOperation(self, value: QNetworkAccessManager.Operation) -> None:
+    """
+    Writes Qt's data member 'QNetworkAccessManager::Operation
+    QNetworkReplyPrivate::operation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QNetworkAccessManager.Operation):
+      raise TypeException(
+          'operation', value, QNetworkAccessManager.Operation)
+    #  writes the data member QNetworkAccessManager::Operation
+    #      QNetworkReplyPrivate::operation
+    self.uglySide.call(
+        'ritual_set_20QNetworkReplyPrivate9operation', value.value,
+    )
+
+  @errorCode.SET
+  def _setErrorCode(self, value: QNetworkReply.NetworkError) -> None:
+    """
+    Writes Qt's data member 'QNetworkReply::NetworkError
+    QNetworkReplyPrivate::errorCode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QNetworkReply.NetworkError):
+      raise TypeException('errorCode', value, QNetworkReply.NetworkError)
+    #  writes the data member QNetworkReply::NetworkError
+    #      QNetworkReplyPrivate::errorCode
+    self.uglySide.call(
+        'ritual_set_20QNetworkReplyPrivate9errorCode', value.value,
+    )
+
+  @isFinished.SET
+  def _setIsFinished(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QNetworkReplyPrivate::isFinished'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isFinished', value, bool)
+    #  writes the data member bool QNetworkReplyPrivate::isFinished
+    self.uglySide.call(
+        'ritual_set_20QNetworkReplyPrivate10isFinished', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,5 +525,4 @@ class QNetworkReplyPrivate(QIODevicePrivate, QNetworkHeadersPrivate):
     """
     #  QNetworkReply *QNetworkReplyPrivate::q_func()
     address = self.uglySide.call('ritual_ZN20QNetworkReplyPrivate6q_funcEv')
-    from . import QNetworkReply
     return QNetworkReply._cuteAt(address)

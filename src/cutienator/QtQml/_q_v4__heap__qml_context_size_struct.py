@@ -17,6 +17,9 @@ from typing import TYPE_CHECKING
 
 from . import QV4
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
 
 class QmlContextSizeStruct(QV4.Heap.ExecutionContext, QV4.Heap.QmlContextOffsetStruct):
   """
@@ -37,6 +40,12 @@ class QmlContextSizeStruct(QV4.Heap.ExecutionContext, QV4.Heap.QmlContextOffsetS
   from Python: one comes out of a function of another class that gives one
   back.
 
+  What has no ritual
+  ------------------
+
+  1 of the 1 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -48,6 +57,9 @@ class QmlContextSizeStruct(QV4.Heap.ExecutionContext, QV4.Heap.QmlContextOffsetS
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::QmlContextSizeStruct.
+  - Each name of Qt's QV4::Heap::QmlContextSizeStruct that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,6 +110,19 @@ class QmlContextSizeStruct(QV4.Heap.ExecutionContext, QV4.Heap.QmlContextOffsetS
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::QmlContextSizeStruct::QmlContextSizeStruct()': the
+    compiler refuses its ritual as it would be written here: call to deleted
+    function 'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.QmlContextSizeStruct.__init__' has no cute function yet. "
+        "Qt's 'QV4::Heap::QmlContextSizeStruct::QmlContextSizeStruct()': "
+        "the compiler refuses its ritual as it would be written here: call "
+        "to deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

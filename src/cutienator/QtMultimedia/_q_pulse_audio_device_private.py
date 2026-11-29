@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from . import QAudioDevicePrivate
 
 
@@ -33,8 +37,8 @@ class QPulseAudioDevicePrivate(QAudioDevicePrivate):
   What exists
   -----------
 
-  No function of Qt's QPulseAudioDevicePrivate yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QPulseAudioDevicePrivate yet. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -42,6 +46,12 @@ class QPulseAudioDevicePrivate(QAudioDevicePrivate):
   - Qt's 'QPulseAudioDevicePrivate::~QPulseAudioDevicePrivate()': the
     destructor: Python removes its C++ QPulseAudioDevicePrivate by it, and
     has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -98,9 +108,44 @@ class QPulseAudioDevicePrivate(QAudioDevicePrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPulseAudioDevicePrivate:
+    """
+    Gives a new QPulseAudioDevicePrivate made by Qt's copy constructor: a C++
+    QPulseAudioDevicePrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPulseAudioDevicePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPulseAudioDevicePrivate:
+    """As '__copy__': C++ copies a QPulseAudioDevicePrivate whole."""
+    return QPulseAudioDevicePrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QPulseAudioDevicePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPulseAudioDevicePrivate::QPulseAudioDevicePrivate(const
+    QPulseAudioDevicePrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpulseaudiodeviceprivate.html
+
+    Parameters
+    ----------
+
+    other : QPulseAudioDevicePrivate
+      Passed on as a value: Qt reads the C++ QPulseAudioDevicePrivate, which
+      stays Python's own.
+    """
+    #  QPulseAudioDevicePrivate::QPulseAudioDevicePrivate(const
+    #      QPulseAudioDevicePrivate &other)
+    self._noteCreation(QPulseAudioDevicePrivate, lambda: Rituals.call(
+        'ritual_ZN24QPulseAudioDevicePrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

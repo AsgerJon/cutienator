@@ -13,3 +13,74 @@ void ritual_ZN15QSSGRenderLayer18LightProbeSettingsD1Ev(
     QSSGRenderLayer::LightProbeSettings *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  QSSGRenderLayer::LightProbeSettings::LightProbeSettings()
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer::LightProbeSettings *ritual_ZN15QSSGRenderLayer18LightProbeSettingsC1Ev() {
+  return new QSSGRenderLayer::LightProbeSettings();
+}
+
+//  QSSGRenderLayer::LightProbeSettings::LightProbeSettings(const
+//      QSSGRenderLayer::LightProbeSettings &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer::LightProbeSettings *ritual_ZN15QSSGRenderLayer18LightProbeSettingsC1ERKS0_(
+    const QSSGRenderLayer::LightProbeSettings *other) {
+  return new QSSGRenderLayer::LightProbeSettings(*other);
+}
+
+//  reads the data member float
+//      QSSGRenderLayer::LightProbeSettings::probeExposure
+extern "C" Q_DECL_EXPORT
+float ritual_get_15QSSGRenderLayer18LightProbeSettings13probeExposure(
+    QSSGRenderLayer::LightProbeSettings *self) {
+  return self->probeExposure;
+}
+
+//  writes the data member float
+//      QSSGRenderLayer::LightProbeSettings::probeExposure
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGRenderLayer18LightProbeSettings13probeExposure(
+    QSSGRenderLayer::LightProbeSettings *self,
+    float value) {
+  self->probeExposure = value;
+}
+
+//  reads the data member float
+//      QSSGRenderLayer::LightProbeSettings::probeHorizon
+extern "C" Q_DECL_EXPORT
+float ritual_get_15QSSGRenderLayer18LightProbeSettings12probeHorizon(
+    QSSGRenderLayer::LightProbeSettings *self) {
+  return self->probeHorizon;
+}
+
+//  writes the data member float
+//      QSSGRenderLayer::LightProbeSettings::probeHorizon
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGRenderLayer18LightProbeSettings12probeHorizon(
+    QSSGRenderLayer::LightProbeSettings *self,
+    float value) {
+  self->probeHorizon = value;
+}
+
+//  reads the data member QVector3D
+//      QSSGRenderLayer::LightProbeSettings::probeOrientationAngles
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_15QSSGRenderLayer18LightProbeSettings22probeOrientationAngles(
+    QSSGRenderLayer::LightProbeSettings *self) {
+  return &self->probeOrientationAngles;
+}
+
+//  writes the data member QVector3D
+//      QSSGRenderLayer::LightProbeSettings::probeOrientationAngles
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGRenderLayer18LightProbeSettings22probeOrientationAngles(
+    QSSGRenderLayer::LightProbeSettings *self,
+    const QVector3D *value) {
+  self->probeOrientationAngles = *value;
+}

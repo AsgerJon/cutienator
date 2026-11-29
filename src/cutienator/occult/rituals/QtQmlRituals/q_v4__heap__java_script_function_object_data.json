@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN3QV44Heap28JavaScriptFunctionObjectDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Heap28JavaScriptFunctionObjectDataC1Ev": ["address"],
+    "ritual_ZN3QV44Heap28JavaScriptFunctionObjectDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Heap28JavaScriptFunctionObjectData8function": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap28JavaScriptFunctionObjectData8function": [
+      "nothing", "address", "address"
     ]
   }
 }

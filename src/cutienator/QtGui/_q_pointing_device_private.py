@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -60,7 +63,10 @@ class QPointingDevicePrivate(QInputDevicePrivate):
   'removeExclusiveGrabber', 'addPassiveGrabber', 'setPassiveGrabberContext',
   'removePassiveGrabber', 'clearPassiveGrabbers', 'removeGrabber', 'get',
   'tabletDevice', 'queryTabletDevice', 'pointingDeviceById'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPointingDevicePrivate that Python can read are attributes, 6 in all:
+  'uniqueId', 'toolId', 'maximumTouchPoints', 'buttonCount', 'pointerType',
+  'toolProximity'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,9 +110,10 @@ class QPointingDevicePrivate(QInputDevicePrivate):
     What exists
     -----------
 
-    No function of Qt's QPointingDevicePrivate::EventPointData yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QPointingDevicePrivate::EventPointData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QPointingDevicePrivate::EventPointData that Python can read are
+    attributes, 1 in all: 'eventPoint'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -155,6 +162,13 @@ class QPointingDevicePrivate(QInputDevicePrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QPointingDevicePrivate::EventPointData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    eventPoint = Field()
 
     #  Virtual Variables
 
@@ -162,9 +176,43 @@ class QPointingDevicePrivate(QInputDevicePrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @eventPoint.GET
+    def _getEventPoint(self) -> QEventPoint:
+      """
+      Reads Qt's data member 'QEventPoint
+      QPointingDevicePrivate::EventPointData::eventPoint' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QPointingDevicePrivate::EventPointData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QEventPoint
+      #      QPointingDevicePrivate::EventPointData::eventPoint
+      address = self.uglySide.call(
+          'ritual_get_22QPointingDevicePrivate14EventPointData10eventPoint',
+      )
+      from . import QEventPoint
+      return QEventPoint._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @eventPoint.SET
+    def _setEventPoint(self, value: QEventPoint) -> None:
+      """
+      Writes Qt's data member 'QEventPoint
+      QPointingDevicePrivate::EventPointData::eventPoint'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QEventPoint
+      if not isinstance(value, QEventPoint):
+        raise TypeException('eventPoint', value, QEventPoint)
+      #  writes the data member QEventPoint
+      #      QPointingDevicePrivate::EventPointData::eventPoint
+      self.uglySide.call(
+          'ritual_set_22QPointingDevicePrivate14EventPointData10eventPoint',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,9 +222,63 @@ class QPointingDevicePrivate(QInputDevicePrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> EventPointData:
+      """
+      Gives a new QPointingDevicePrivate::EventPointData made by Qt's copy
+      constructor: a C++ QPointingDevicePrivate::EventPointData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QPointingDevicePrivate.EventPointData(self)
+
+    def __deepcopy__(self, memo: dict) -> EventPointData:
+      """As '__copy__': C++ copies a QPointingDevicePrivate::EventPointData whole."""
+      return QPointingDevicePrivate.EventPointData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPointingDevicePrivate::EventPointData::EventPointData()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpointingdeviceprivate-eventpointdata.html
+      """
+      #  QPointingDevicePrivate::EventPointData::EventPointData()
+      self._noteCreation(
+          QPointingDevicePrivate.EventPointData, lambda: Rituals.call(
+              'ritual_ZN22QPointingDevicePrivate14EventPointDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QPointingDevicePrivate.EventPointData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPointingDevicePrivate::EventPointData::EventPointData(const
+      QPointingDevicePrivate::EventPointData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpointingdeviceprivate-eventpointdata.html
+
+      Parameters
+      ----------
+
+      other : QPointingDevicePrivate.EventPointData
+        Passed on as a value: Qt reads the C++
+        QPointingDevicePrivate::EventPointData, which stays Python's own.
+      """
+      #  QPointingDevicePrivate::EventPointData::EventPointData(const
+      #      QPointingDevicePrivate::EventPointData &other)
+      self._noteCreation(
+          QPointingDevicePrivate.EventPointData, lambda: Rituals.call(
+              'ritual_ZN22QPointingDevicePrivate14EventPointDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,12 +548,90 @@ class QPointingDevicePrivate(QInputDevicePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPointingDevicePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  uniqueId = Field()
+  toolId = Field()
+  maximumTouchPoints = Field()
+  buttonCount = Field()
+  pointerType = Field()
+  toolProximity = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @uniqueId.GET
+  def _getUniqueId(self) -> QPointingDeviceUniqueId:
+    """
+    Reads Qt's data member 'QPointingDeviceUniqueId
+    QPointingDevicePrivate::uniqueId' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QPointingDevicePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointingDeviceUniqueId
+    #      QPointingDevicePrivate::uniqueId
+    address = self.uglySide.call(
+        'ritual_get_22QPointingDevicePrivate8uniqueId',
+    )
+    from . import QPointingDeviceUniqueId
+    return QPointingDeviceUniqueId._cuteInside(address, self)
+
+  @toolId.GET
+  def _getToolId(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QPointingDevicePrivate::toolId'.
+    """
+    #  reads the data member quint32 QPointingDevicePrivate::toolId
+    return self.uglySide.call('ritual_get_22QPointingDevicePrivate6toolId')
+
+  @maximumTouchPoints.GET
+  def _getMaximumTouchPoints(self) -> int:
+    """
+    Reads Qt's data member 'qint8
+    QPointingDevicePrivate::maximumTouchPoints'.
+    """
+    #  reads the data member qint8 QPointingDevicePrivate::maximumTouchPoints
+    return self.uglySide.call(
+        'ritual_get_22QPointingDevicePrivate18maximumTouchPoints',
+    )
+
+  @buttonCount.GET
+  def _getButtonCount(self) -> int:
+    """
+    Reads Qt's data member 'qint8 QPointingDevicePrivate::buttonCount'.
+    """
+    #  reads the data member qint8 QPointingDevicePrivate::buttonCount
+    return self.uglySide.call(
+        'ritual_get_22QPointingDevicePrivate11buttonCount',
+    )
+
+  @pointerType.GET
+  def _getPointerType(self) -> QPointingDevice.PointerType:
+    """
+    Reads Qt's data member 'QPointingDevice::PointerType
+    QPointingDevicePrivate::pointerType'.
+    """
+    #  reads the data member QPointingDevice::PointerType
+    #      QPointingDevicePrivate::pointerType
+    return QPointingDevice.PointerType(self.uglySide.call(
+        'ritual_get_22QPointingDevicePrivate11pointerType',
+    ))
+
+  @toolProximity.GET
+  def _getToolProximity(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPointingDevicePrivate::toolProximity'.
+    """
+    #  reads the data member bool QPointingDevicePrivate::toolProximity
+    return self.uglySide.call(
+        'ritual_get_22QPointingDevicePrivate13toolProximity',
+    )
 
   @overload(int)
   def queryPointById(self, id: int) -> Optional[EventPointData]:
@@ -576,6 +756,89 @@ class QPointingDevicePrivate(QInputDevicePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @uniqueId.SET
+  def _setUniqueId(self, value: QPointingDeviceUniqueId) -> None:
+    """
+    Writes Qt's data member 'QPointingDeviceUniqueId
+    QPointingDevicePrivate::uniqueId'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPointingDeviceUniqueId
+    if not isinstance(value, QPointingDeviceUniqueId):
+      raise TypeException('uniqueId', value, QPointingDeviceUniqueId)
+    #  writes the data member QPointingDeviceUniqueId
+    #      QPointingDevicePrivate::uniqueId
+    self.uglySide.call(
+        'ritual_set_22QPointingDevicePrivate8uniqueId', self._valueOf(value),
+    )
+
+  @toolId.SET
+  def _setToolId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QPointingDevicePrivate::toolId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('toolId', value, int)
+    #  writes the data member quint32 QPointingDevicePrivate::toolId
+    self.uglySide.call('ritual_set_22QPointingDevicePrivate6toolId', value)
+
+  @maximumTouchPoints.SET
+  def _setMaximumTouchPoints(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint8
+    QPointingDevicePrivate::maximumTouchPoints'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumTouchPoints', value, int)
+    #  writes the data member qint8
+    #      QPointingDevicePrivate::maximumTouchPoints
+    self.uglySide.call(
+        'ritual_set_22QPointingDevicePrivate18maximumTouchPoints', value,
+    )
+
+  @buttonCount.SET
+  def _setButtonCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint8 QPointingDevicePrivate::buttonCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('buttonCount', value, int)
+    #  writes the data member qint8 QPointingDevicePrivate::buttonCount
+    self.uglySide.call(
+        'ritual_set_22QPointingDevicePrivate11buttonCount', value,
+    )
+
+  @pointerType.SET
+  def _setPointerType(self, value: QPointingDevice.PointerType) -> None:
+    """
+    Writes Qt's data member 'QPointingDevice::PointerType
+    QPointingDevicePrivate::pointerType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPointingDevice.PointerType):
+      raise TypeException('pointerType', value, QPointingDevice.PointerType)
+    #  writes the data member QPointingDevice::PointerType
+    #      QPointingDevicePrivate::pointerType
+    self.uglySide.call(
+        'ritual_set_22QPointingDevicePrivate11pointerType', value.value,
+    )
+
+  @toolProximity.SET
+  def _setToolProximity(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPointingDevicePrivate::toolProximity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('toolProximity', value, bool)
+    #  writes the data member bool QPointingDevicePrivate::toolProximity
+    self.uglySide.call(
+        'ritual_set_22QPointingDevicePrivate13toolProximity', value,
+    )
 
   @overload(QPointerEvent, QEventPoint, QObject)
   @overload(QPointerEvent, QEventPoint, NoneType)

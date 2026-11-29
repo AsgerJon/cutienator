@@ -71,6 +71,7 @@
     ],
     "ritual_own_ZN22QQuickStateActionEvent11mayOverrideEPS_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_ZN22QQuickStateActionEventC1Ev": ["address"]
   }
 }

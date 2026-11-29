@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -59,7 +61,12 @@ class QQuickAbstractAnimationPrivate(QObjectPrivate, QAnimationJobChangeListener
   Every function of Qt's QQuickAbstractAnimationPrivate that has a ritual and
   that Python can call so far, 5 names in all: 'q_func', 'commence',
   'animationFinished', 'createProperty', 'animationGroupDirty'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickAbstractAnimationPrivate that Python can read are attributes, 11 in
+  all: 'running', 'paused', 'alwaysRunToEnd', 'componentComplete',
+  'avoidPropertyValueSourceStart', 'disableUserControl',
+  'needsDeferredSetRunning', 'loopCount', 'defaultProperty', 'group',
+  'animationInstance'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -176,6 +183,22 @@ class QQuickAbstractAnimationPrivate(QObjectPrivate, QAnimationJobChangeListener
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickAbstractAnimationPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  running = Field()
+  paused = Field()
+  alwaysRunToEnd = Field()
+  componentComplete = Field()
+  avoidPropertyValueSourceStart = Field()
+  disableUserControl = Field()
+  needsDeferredSetRunning = Field()
+  loopCount = Field()
+  defaultProperty = Field()
+  group = Field()
+  animationInstance = Field()
 
   #  Virtual Variables
 
@@ -183,9 +206,318 @@ class QQuickAbstractAnimationPrivate(QObjectPrivate, QAnimationJobChangeListener
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @running.GET
+  def _getRunning(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickAbstractAnimationPrivate::running'.
+    """
+    #  reads the data member bool QQuickAbstractAnimationPrivate::running
+    return self.uglySide.call(
+        'ritual_get_30QQuickAbstractAnimationPrivate7running',
+    )
+
+  @paused.GET
+  def _getPaused(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickAbstractAnimationPrivate::paused'.
+    """
+    #  reads the data member bool QQuickAbstractAnimationPrivate::paused
+    return self.uglySide.call(
+        'ritual_get_30QQuickAbstractAnimationPrivate6paused',
+    )
+
+  @alwaysRunToEnd.GET
+  def _getAlwaysRunToEnd(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickAbstractAnimationPrivate::alwaysRunToEnd'.
+    """
+    #  reads the data member bool
+    #      QQuickAbstractAnimationPrivate::alwaysRunToEnd
+    return self.uglySide.call(
+        'ritual_get_30QQuickAbstractAnimationPrivate14alwaysRunToEnd',
+    )
+
+  @componentComplete.GET
+  def _getComponentComplete(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickAbstractAnimationPrivate::componentComplete'.
+    """
+    #  reads the data member bool
+    #      QQuickAbstractAnimationPrivate::componentComplete
+    return self.uglySide.call(
+        'ritual_get_30QQuickAbstractAnimationPrivate17componentComplete',
+    )
+
+  @avoidPropertyValueSourceStart.GET
+  def _getAvoidPropertyValueSourceStart(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickAbstractAnimationPrivate::avoidPropertyValueSourceStart'.
+    """
+    #  reads the data member bool
+    #      QQuickAbstractAnimationPrivate::avoidPropertyValueSourceStart
+    return self.uglySide.call(
+        'ritual_get_30QQuickAbstractAnimationPrivate29avoidPropertyValueSou'
+        'rceStart',
+    )
+
+  @disableUserControl.GET
+  def _getDisableUserControl(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickAbstractAnimationPrivate::disableUserControl'.
+    """
+    #  reads the data member bool
+    #      QQuickAbstractAnimationPrivate::disableUserControl
+    return self.uglySide.call(
+        'ritual_get_30QQuickAbstractAnimationPrivate18disableUserControl',
+    )
+
+  @needsDeferredSetRunning.GET
+  def _getNeedsDeferredSetRunning(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickAbstractAnimationPrivate::needsDeferredSetRunning'.
+    """
+    #  reads the data member bool
+    #      QQuickAbstractAnimationPrivate::needsDeferredSetRunning
+    return self.uglySide.call(
+        'ritual_get_30QQuickAbstractAnimationPrivate23needsDeferredSetRunni'
+        'ng',
+    )
+
+  @loopCount.GET
+  def _getLoopCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickAbstractAnimationPrivate::loopCount'.
+    """
+    #  reads the data member int QQuickAbstractAnimationPrivate::loopCount
+    return self.uglySide.call(
+        'ritual_get_30QQuickAbstractAnimationPrivate9loopCount',
+    )
+
+  @defaultProperty.GET
+  def _getDefaultProperty(self) -> QQmlProperty:
+    """
+    Reads Qt's data member 'QQmlProperty
+    QQuickAbstractAnimationPrivate::defaultProperty' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickAbstractAnimationPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QQmlProperty
+    #      QQuickAbstractAnimationPrivate::defaultProperty
+    address = self.uglySide.call(
+        'ritual_get_30QQuickAbstractAnimationPrivate15defaultProperty',
+    )
+    from ..QtQml import QQmlProperty
+    return QQmlProperty._cuteInside(address, self)
+
+  @group.GET
+  def _getGroup(self) -> Optional[QQuickAnimationGroup]:
+    """
+    Reads Qt's data member 'QQuickAnimationGroup *
+    QQuickAbstractAnimationPrivate::group'.
+    """
+    #  reads the data member QQuickAnimationGroup *
+    #      QQuickAbstractAnimationPrivate::group
+    address = self.uglySide.call(
+        'ritual_get_30QQuickAbstractAnimationPrivate5group',
+    )
+    from . import QQuickAnimationGroup
+    return QQuickAnimationGroup._cuteAt(address)
+
+  @animationInstance.GET
+  def _getAnimationInstance(self) -> Optional[QAbstractAnimationJob]:
+    """
+    Reads Qt's data member 'QAbstractAnimationJob *
+    QQuickAbstractAnimationPrivate::animationInstance'.
+    """
+    #  reads the data member QAbstractAnimationJob *
+    #      QQuickAbstractAnimationPrivate::animationInstance
+    address = self.uglySide.call(
+        'ritual_get_30QQuickAbstractAnimationPrivate17animationInstance',
+    )
+    from ..QtQml import QAbstractAnimationJob
+    return QAbstractAnimationJob._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @running.SET
+  def _setRunning(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickAbstractAnimationPrivate::running'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('running', value, bool)
+    #  writes the data member bool QQuickAbstractAnimationPrivate::running
+    self.uglySide.call(
+        'ritual_set_30QQuickAbstractAnimationPrivate7running', value,
+    )
+
+  @paused.SET
+  def _setPaused(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickAbstractAnimationPrivate::paused'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('paused', value, bool)
+    #  writes the data member bool QQuickAbstractAnimationPrivate::paused
+    self.uglySide.call(
+        'ritual_set_30QQuickAbstractAnimationPrivate6paused', value,
+    )
+
+  @alwaysRunToEnd.SET
+  def _setAlwaysRunToEnd(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickAbstractAnimationPrivate::alwaysRunToEnd'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('alwaysRunToEnd', value, bool)
+    #  writes the data member bool
+    #      QQuickAbstractAnimationPrivate::alwaysRunToEnd
+    self.uglySide.call(
+        'ritual_set_30QQuickAbstractAnimationPrivate14alwaysRunToEnd', value,
+    )
+
+  @componentComplete.SET
+  def _setComponentComplete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickAbstractAnimationPrivate::componentComplete'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('componentComplete', value, bool)
+    #  writes the data member bool
+    #      QQuickAbstractAnimationPrivate::componentComplete
+    self.uglySide.call(
+        'ritual_set_30QQuickAbstractAnimationPrivate17componentComplete',
+        value,
+    )
+
+  @avoidPropertyValueSourceStart.SET
+  def _setAvoidPropertyValueSourceStart(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickAbstractAnimationPrivate::avoidPropertyValueSourceStart'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('avoidPropertyValueSourceStart', value, bool)
+    #  writes the data member bool
+    #      QQuickAbstractAnimationPrivate::avoidPropertyValueSourceStart
+    self.uglySide.call(
+        'ritual_set_30QQuickAbstractAnimationPrivate29avoidPropertyValueSou'
+        'rceStart',
+        value,
+    )
+
+  @disableUserControl.SET
+  def _setDisableUserControl(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickAbstractAnimationPrivate::disableUserControl'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('disableUserControl', value, bool)
+    #  writes the data member bool
+    #      QQuickAbstractAnimationPrivate::disableUserControl
+    self.uglySide.call(
+        'ritual_set_30QQuickAbstractAnimationPrivate18disableUserControl',
+        value,
+    )
+
+  @needsDeferredSetRunning.SET
+  def _setNeedsDeferredSetRunning(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickAbstractAnimationPrivate::needsDeferredSetRunning'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('needsDeferredSetRunning', value, bool)
+    #  writes the data member bool
+    #      QQuickAbstractAnimationPrivate::needsDeferredSetRunning
+    self.uglySide.call(
+        'ritual_set_30QQuickAbstractAnimationPrivate23needsDeferredSetRunni'
+        'ng',
+        value,
+    )
+
+  @loopCount.SET
+  def _setLoopCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickAbstractAnimationPrivate::loopCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('loopCount', value, int)
+    #  writes the data member int QQuickAbstractAnimationPrivate::loopCount
+    self.uglySide.call(
+        'ritual_set_30QQuickAbstractAnimationPrivate9loopCount', value,
+    )
+
+  @defaultProperty.SET
+  def _setDefaultProperty(self, value: QQmlProperty) -> None:
+    """
+    Writes Qt's data member 'QQmlProperty
+    QQuickAbstractAnimationPrivate::defaultProperty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlProperty
+    if not isinstance(value, QQmlProperty):
+      raise TypeException('defaultProperty', value, QQmlProperty)
+    #  writes the data member QQmlProperty
+    #      QQuickAbstractAnimationPrivate::defaultProperty
+    self.uglySide.call(
+        'ritual_set_30QQuickAbstractAnimationPrivate15defaultProperty',
+        self._valueOf(value),
+    )
+
+  @group.SET
+  def _setGroup(self, value: QQuickAnimationGroup) -> None:
+    """
+    Writes Qt's data member 'QQuickAnimationGroup *
+    QQuickAbstractAnimationPrivate::group'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickAnimationGroup
+    if not isinstance(value, (QQuickAnimationGroup, NoneType)):
+      raise TypeException('group', value, QQuickAnimationGroup, NoneType)
+    #  writes the data member QQuickAnimationGroup *
+    #      QQuickAbstractAnimationPrivate::group
+    self.uglySide.call(
+        'ritual_set_30QQuickAbstractAnimationPrivate5group',
+        self._addressOf(value),
+    )
+
+  @animationInstance.SET
+  def _setAnimationInstance(self, value: QAbstractAnimationJob) -> None:
+    """
+    Writes Qt's data member 'QAbstractAnimationJob *
+    QQuickAbstractAnimationPrivate::animationInstance'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QAbstractAnimationJob
+    if not isinstance(value, (QAbstractAnimationJob, NoneType)):
+      raise TypeException(
+          'animationInstance', value, QAbstractAnimationJob, NoneType)
+    #  writes the data member QAbstractAnimationJob *
+    #      QQuickAbstractAnimationPrivate::animationInstance
+    self.uglySide.call(
+        'ritual_set_30QQuickAbstractAnimationPrivate17animationInstance',
+        self._addressOf(value, 'QAbstractAnimationJob'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

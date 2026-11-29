@@ -42,6 +42,9 @@ class UiSourceElement(CuteMixin, metaclass=MetaCute):
     *sourceElement)': names 'QQmlJS::AST::Node', which has no cute class yet.
   - Qt's 'void QQmlJS::AST::UiSourceElement::accept0(BaseVisitor *visitor)':
     names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  - Qt's 'reads the data member Node *
+    QQmlJS::AST::UiSourceElement::sourceElement': gives 'QQmlJS::AST::Node',
+    which has no cute class yet.
 
   What to expect
   --------------

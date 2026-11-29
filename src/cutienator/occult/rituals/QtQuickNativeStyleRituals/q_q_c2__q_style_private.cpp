@@ -28,3 +28,43 @@ const QQC2::QStyle *ritual_ZNK4QQC213QStylePrivate6q_funcEv(
 }
 
 #endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQC2::QStylePrivate::QStylePrivate()
+extern "C" Q_DECL_EXPORT
+QQC2::QStylePrivate *ritual_ZN4QQC213QStylePrivateC1Ev() {
+  return new QQC2::QStylePrivate();
+}
+
+//  reads the data member int QQC2::QStylePrivate::layoutSpacingIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_4QQC213QStylePrivate18layoutSpacingIndex(
+    QQC2::QStylePrivate *self) {
+  return self->layoutSpacingIndex;
+}
+
+//  writes the data member int QQC2::QStylePrivate::layoutSpacingIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QQC213QStylePrivate18layoutSpacingIndex(
+    QQC2::QStylePrivate *self,
+    int value) {
+  self->layoutSpacingIndex = value;
+}
+
+//  reads the data member QStyle * QQC2::QStylePrivate::proxyStyle
+extern "C" Q_DECL_EXPORT
+QQC2::QStyle *ritual_get_4QQC213QStylePrivate10proxyStyle(
+    QQC2::QStylePrivate *self) {
+  return self->proxyStyle;
+}
+
+//  writes the data member QStyle * QQC2::QStylePrivate::proxyStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QQC213QStylePrivate10proxyStyle(
+    QQC2::QStylePrivate *self,
+    QQC2::QStyle *value) {
+  self->proxyStyle = value;
+}

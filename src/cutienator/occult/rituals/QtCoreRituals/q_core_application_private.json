@@ -100,6 +100,52 @@
     "ritual_own_ZN23QCoreApplicationPrivate4quitEv": ["nothing", "address"],
     "ritual_drop_QCoreApplicationPrivate__QCoreApplicationPrivate_QPostEventListLocker": [
       "nothing", "address"
+    ],
+    "ritual_get_23QCoreApplicationPrivate11quitLockRef": [
+      "address", "address"
+    ],
+    "ritual_set_23QCoreApplicationPrivate11quitLockRef": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QCoreApplicationPrivate16application_type": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_23QCoreApplicationPrivate16application_type": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_23QCoreApplicationPrivate7in_exec": ["bool", "address"],
+    "ritual_set_23QCoreApplicationPrivate7in_exec": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QCoreApplicationPrivate18aboutToQuitEmitted": [
+      "bool", "address"
+    ],
+    "ritual_set_23QCoreApplicationPrivate18aboutToQuitEmitted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QCoreApplicationPrivate16threadData_clean": [
+      "bool", "address"
+    ],
+    "ritual_set_23QCoreApplicationPrivate16threadData_clean": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QCoreApplicationPrivate11translators": [
+      "address", "address"
+    ],
+    "ritual_set_23QCoreApplicationPrivate11translators": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QCoreApplicationPrivate25cachedApplicationFilePath": [
+      "text", "address"
+    ],
+    "ritual_set_23QCoreApplicationPrivate25cachedApplicationFilePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QCoreApplicationPrivate21qmljs_debug_arguments": [
+      "text", "address"
+    ],
+    "ritual_set_23QCoreApplicationPrivate21qmljs_debug_arguments": [
+      "nothing", "address", "text"
     ]
   }
 }

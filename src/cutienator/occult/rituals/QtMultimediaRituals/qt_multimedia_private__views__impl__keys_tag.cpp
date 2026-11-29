@@ -18,3 +18,25 @@ void ritual_ZN19QtMultimediaPrivate5views4impl8keys_tagD1Ev(
 }
 
 #endif  // !(defined(__cpp_lib_ranges))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(defined(__cpp_lib_ranges))
+
+//  QtMultimediaPrivate::views::impl::keys_tag::keys_tag()
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::views::impl::keys_tag *ritual_ZN19QtMultimediaPrivate5views4impl8keys_tagC1Ev() {
+  return new QtMultimediaPrivate::views::impl::keys_tag();
+}
+
+//  QtMultimediaPrivate::views::impl::keys_tag::keys_tag(const
+//      QtMultimediaPrivate::views::impl::keys_tag &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::views::impl::keys_tag *ritual_ZN19QtMultimediaPrivate5views4impl8keys_tagC1ERKS2_(
+    const QtMultimediaPrivate::views::impl::keys_tag *other) {
+  return new QtMultimediaPrivate::views::impl::keys_tag(*other);
+}
+
+#endif  // !(defined(__cpp_lib_ranges))

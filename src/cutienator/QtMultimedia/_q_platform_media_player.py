@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -66,7 +68,11 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
   'resetCurrentLoop', 'doLoop', 'loops', 'setLoops',
   'pitchCompensationAvailability', 'setPitchCompensation',
   'pitchCompensation', 'pitchCompensationChanged', 'playbackOptions'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlatformMediaPlayer that Python can read are attributes, 10 in all:
+  'qmediaplayerDestructorCalled', 'player', 'm_status', 'm_state',
+  'm_seekable', 'm_videoAvailable', 'm_audioAvailable', 'm_loops',
+  'm_currentLoop', 'm_position'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -320,12 +326,130 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformMediaPlayer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  qmediaplayerDestructorCalled = Field()
+  player = Field()
+  m_status = Field()
+  m_state = Field()
+  m_seekable = Field()
+  m_videoAvailable = Field()
+  m_audioAvailable = Field()
+  m_loops = Field()
+  m_currentLoop = Field()
+  m_position = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qmediaplayerDestructorCalled.GET
+  def _getQmediaplayerDestructorCalled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QPlatformMediaPlayer::qmediaplayerDestructorCalled'.
+    """
+    #  reads the data member bool
+    #      QPlatformMediaPlayer::qmediaplayerDestructorCalled
+    return self.uglySide.call(
+        'ritual_get_20QPlatformMediaPlayer28qmediaplayerDestructorCalled',
+    )
+
+  @player.GET
+  def _getPlayer(self) -> Optional[QMediaPlayer]:
+    """
+    Reads Qt's data member 'QMediaPlayer * QPlatformMediaPlayer::player'.
+    """
+    #  reads the data member QMediaPlayer * QPlatformMediaPlayer::player
+    address = self.uglySide.call('ritual_get_20QPlatformMediaPlayer6player')
+    return QMediaPlayer._cuteAt(address)
+
+  @m_status.GET
+  def _getM_status(self) -> QMediaPlayer.MediaStatus:
+    """
+    Reads Qt's data member 'QMediaPlayer::MediaStatus
+    QPlatformMediaPlayer::m_status'.
+    """
+    #  reads the data member QMediaPlayer::MediaStatus
+    #      QPlatformMediaPlayer::m_status
+    return QMediaPlayer.MediaStatus(self.uglySide.call(
+        'ritual_get_20QPlatformMediaPlayer8m_status',
+    ))
+
+  @m_state.GET
+  def _getM_state(self) -> QMediaPlayer.PlaybackState:
+    """
+    Reads Qt's data member 'QMediaPlayer::PlaybackState
+    QPlatformMediaPlayer::m_state'.
+    """
+    #  reads the data member QMediaPlayer::PlaybackState
+    #      QPlatformMediaPlayer::m_state
+    return QMediaPlayer.PlaybackState(self.uglySide.call(
+        'ritual_get_20QPlatformMediaPlayer7m_state',
+    ))
+
+  @m_seekable.GET
+  def _getM_seekable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlatformMediaPlayer::m_seekable'.
+    """
+    #  reads the data member bool QPlatformMediaPlayer::m_seekable
+    return self.uglySide.call(
+        'ritual_get_20QPlatformMediaPlayer10m_seekable',
+    )
+
+  @m_videoAvailable.GET
+  def _getM_videoAvailable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlatformMediaPlayer::m_videoAvailable'.
+    """
+    #  reads the data member bool QPlatformMediaPlayer::m_videoAvailable
+    return self.uglySide.call(
+        'ritual_get_20QPlatformMediaPlayer16m_videoAvailable',
+    )
+
+  @m_audioAvailable.GET
+  def _getM_audioAvailable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlatformMediaPlayer::m_audioAvailable'.
+    """
+    #  reads the data member bool QPlatformMediaPlayer::m_audioAvailable
+    return self.uglySide.call(
+        'ritual_get_20QPlatformMediaPlayer16m_audioAvailable',
+    )
+
+  @m_loops.GET
+  def _getM_loops(self) -> int:
+    """
+    Reads Qt's data member 'int QPlatformMediaPlayer::m_loops'.
+    """
+    #  reads the data member int QPlatformMediaPlayer::m_loops
+    return self.uglySide.call('ritual_get_20QPlatformMediaPlayer7m_loops')
+
+  @m_currentLoop.GET
+  def _getM_currentLoop(self) -> int:
+    """
+    Reads Qt's data member 'int QPlatformMediaPlayer::m_currentLoop'.
+    """
+    #  reads the data member int QPlatformMediaPlayer::m_currentLoop
+    return self.uglySide.call(
+        'ritual_get_20QPlatformMediaPlayer13m_currentLoop',
+    )
+
+  @m_position.GET
+  def _getM_position(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QPlatformMediaPlayer::m_position'.
+    """
+    #  reads the data member qint64 QPlatformMediaPlayer::m_position
+    return self.uglySide.call(
+        'ritual_get_20QPlatformMediaPlayer10m_position',
+    )
 
   def state(self) -> QMediaPlayer.PlaybackState:
     """
@@ -636,6 +760,141 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qmediaplayerDestructorCalled.SET
+  def _setQmediaplayerDestructorCalled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPlatformMediaPlayer::qmediaplayerDestructorCalled'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('qmediaplayerDestructorCalled', value, bool)
+    #  writes the data member bool
+    #      QPlatformMediaPlayer::qmediaplayerDestructorCalled
+    self.uglySide.call(
+        'ritual_set_20QPlatformMediaPlayer28qmediaplayerDestructorCalled',
+        value,
+    )
+
+  @player.SET
+  def _setPlayer(self, value: QMediaPlayer) -> None:
+    """
+    Writes Qt's data member 'QMediaPlayer * QPlatformMediaPlayer::player'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QMediaPlayer, NoneType)):
+      raise TypeException('player', value, QMediaPlayer, NoneType)
+    #  writes the data member QMediaPlayer * QPlatformMediaPlayer::player
+    self.uglySide.call(
+        'ritual_set_20QPlatformMediaPlayer6player', self._addressOf(value),
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: QMediaPlayer.MediaStatus) -> None:
+    """
+    Writes Qt's data member 'QMediaPlayer::MediaStatus
+    QPlatformMediaPlayer::m_status'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QMediaPlayer.MediaStatus):
+      raise TypeException('m_status', value, QMediaPlayer.MediaStatus)
+    #  writes the data member QMediaPlayer::MediaStatus
+    #      QPlatformMediaPlayer::m_status
+    self.uglySide.call(
+        'ritual_set_20QPlatformMediaPlayer8m_status', value.value,
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: QMediaPlayer.PlaybackState) -> None:
+    """
+    Writes Qt's data member 'QMediaPlayer::PlaybackState
+    QPlatformMediaPlayer::m_state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QMediaPlayer.PlaybackState):
+      raise TypeException('m_state', value, QMediaPlayer.PlaybackState)
+    #  writes the data member QMediaPlayer::PlaybackState
+    #      QPlatformMediaPlayer::m_state
+    self.uglySide.call(
+        'ritual_set_20QPlatformMediaPlayer7m_state', value.value,
+    )
+
+  @m_seekable.SET
+  def _setM_seekable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlatformMediaPlayer::m_seekable'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_seekable', value, bool)
+    #  writes the data member bool QPlatformMediaPlayer::m_seekable
+    self.uglySide.call(
+        'ritual_set_20QPlatformMediaPlayer10m_seekable', value,
+    )
+
+  @m_videoAvailable.SET
+  def _setM_videoAvailable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlatformMediaPlayer::m_videoAvailable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_videoAvailable', value, bool)
+    #  writes the data member bool QPlatformMediaPlayer::m_videoAvailable
+    self.uglySide.call(
+        'ritual_set_20QPlatformMediaPlayer16m_videoAvailable', value,
+    )
+
+  @m_audioAvailable.SET
+  def _setM_audioAvailable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlatformMediaPlayer::m_audioAvailable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_audioAvailable', value, bool)
+    #  writes the data member bool QPlatformMediaPlayer::m_audioAvailable
+    self.uglySide.call(
+        'ritual_set_20QPlatformMediaPlayer16m_audioAvailable', value,
+    )
+
+  @m_loops.SET
+  def _setM_loops(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPlatformMediaPlayer::m_loops'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_loops', value, int)
+    #  writes the data member int QPlatformMediaPlayer::m_loops
+    self.uglySide.call('ritual_set_20QPlatformMediaPlayer7m_loops', value)
+
+  @m_currentLoop.SET
+  def _setM_currentLoop(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPlatformMediaPlayer::m_currentLoop'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentLoop', value, int)
+    #  writes the data member int QPlatformMediaPlayer::m_currentLoop
+    self.uglySide.call(
+        'ritual_set_20QPlatformMediaPlayer13m_currentLoop', value,
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QPlatformMediaPlayer::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_position', value, int)
+    #  writes the data member qint64 QPlatformMediaPlayer::m_position
+    self.uglySide.call(
+        'ritual_set_20QPlatformMediaPlayer10m_position', value,
+    )
 
   @overload(int)
   def setPosition(self, position: int) -> None:

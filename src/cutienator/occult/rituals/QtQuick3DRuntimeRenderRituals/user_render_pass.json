@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZNK14UserRenderPass8passTypeEv": ["int", "address"],
     "ritual_ZNK14UserRenderPass7hasDataEv": ["bool", "address"],
-    "ritual_ZN14UserRenderPassD1Ev": ["nothing", "address"]
+    "ritual_ZN14UserRenderPassD1Ev": ["nothing", "address"],
+    "ritual_get_14UserRenderPass10userPasses": ["address", "address"],
+    "ritual_set_14UserRenderPass10userPasses": [
+      "nothing", "address", "address"
+    ]
   }
 }

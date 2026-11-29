@@ -49,6 +49,18 @@
     ],
     "ritual_own_ZN20QQuickPointDirection6sampleERK7QPointF": [
       "address", "address", "address"
+    ],
+    "ritual_get_20QQuickPointDirection3m_x": ["double", "address"],
+    "ritual_set_20QQuickPointDirection3m_x": ["nothing", "address", "double"],
+    "ritual_get_20QQuickPointDirection3m_y": ["double", "address"],
+    "ritual_set_20QQuickPointDirection3m_y": ["nothing", "address", "double"],
+    "ritual_get_20QQuickPointDirection12m_xVariation": ["double", "address"],
+    "ritual_set_20QQuickPointDirection12m_xVariation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickPointDirection12m_yVariation": ["double", "address"],
+    "ritual_set_20QQuickPointDirection12m_yVariation": [
+      "nothing", "address", "double"
     ]
   }
 }

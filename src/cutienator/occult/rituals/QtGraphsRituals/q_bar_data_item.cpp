@@ -91,3 +91,41 @@ void ritual_list_drop_QBarDataItem(QList<QBarDataItem> *self) {
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  QBarDataItem::QBarDataItem(const QBarDataItem &other)
+extern "C" Q_DECL_EXPORT
+QBarDataItem *ritual_ZN12QBarDataItemC1ERKS_(const QBarDataItem *other) {
+  return new QBarDataItem(*other);
+}
+
+//  reads the data member float QBarDataItem::m_value
+extern "C" Q_DECL_EXPORT
+float ritual_get_12QBarDataItem7m_value(QBarDataItem *self) {
+  return self->m_value;
+}
+
+//  writes the data member float QBarDataItem::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QBarDataItem7m_value(QBarDataItem *self, float value) {
+  self->m_value = value;
+}
+
+//  reads the data member float QBarDataItem::m_angle
+extern "C" Q_DECL_EXPORT
+float ritual_get_12QBarDataItem7m_angle(QBarDataItem *self) {
+  return self->m_angle;
+}
+
+//  writes the data member float QBarDataItem::m_angle
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QBarDataItem7m_angle(QBarDataItem *self, float value) {
+  self->m_angle = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))

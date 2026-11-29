@@ -15,11 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,18 +53,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DAnimation::Animation::GLTFImporter that has a
-  ritual and that Python can call so far, 10 names in all:
+  ritual and that Python can call so far, 11 names in all: 'animations',
   'createAnimationData', 'accessorTypeFromJSON', 'accessorTypeSize',
   'accessorDataSizeFromJson', 'setBasePath', 'setJSON', 'cleanup',
   'processJSONBuffer', 'setupNodeParentLinks', 'resolveLocalData'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DAnimation::Animation::GLTFImporter that Python can read are attributes,
+  8 in all: 'm_json', 'm_basePath', 'm_bufferDatas', 'm_bufferViews',
+  'm_accessors', 'm_skins', 'm_animations', 'm_nodes'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QList<Animation>
-    Qt3DAnimation::Animation::GLTFImporter::animations() const': gives a type
-    Python has no way to take yet.
   - Qt's 'QHash<qsizetype, qsizetype>
     Qt3DAnimation::Animation::GLTFImporter::createNodeIndexToJointIndexMap(
     const Skin &skin) const': gives a type Python has no way to take yet.
@@ -74,7 +79,7 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  8 of the 23 functions Qt declares: 8 leans on 'Qt3DAnimation.
+  8 of the 24 functions Qt declares: 8 leans on 'Qt3DAnimation.
 
   What to expect
   --------------
@@ -90,11 +95,10 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     copy the ritual made for Python, in a new cute
     Qt3DAnimation::Animation::GLTFImporter.
   - Each name of Qt's Qt3DAnimation::Animation::GLTFImporter that has no cute
-    function yet, 'accessorData', 'animations',
-    'createNodeIndexToJointIndexMap', 'load', 'parse', 'parseGLTF2',
-    'processJSONAccessor', 'processJSONAnimation', 'processJSONBufferView',
-    'processJSONNode', 'processJSONSkin', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, 'accessorData', 'createNodeIndexToJointIndexMap', 'load',
+    'parse', 'parseGLTF2', 'processJSONAccessor', 'processJSONAnimation',
+    'processJSONBufferView', 'processJSONNode', 'processJSONSkin', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside Qt3DAnimation::Animation::GLTFImporter,
@@ -117,7 +121,11 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's Qt3DAnimation::Animation::GLTFImporter::AccessorData
-    yet. It can be made from Python, in 2 ways; see '__init__'.
+    yet. It can be made from Python, in 3 ways; see '__init__'. The data
+    members of Qt's Qt3DAnimation::Animation::GLTFImporter::AccessorData that
+    Python can read are attributes, 6 in all: 'bufferViewIndex', 'type',
+    'dataSize', 'count', 'byteOffset', 'byteStride'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -175,6 +183,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  Qt3DAnimation::Animation::GLTFImporter::AccessorData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    bufferViewIndex = Field()
+    type = Field()
+    dataSize = Field()
+    count = Field()
+    byteOffset = Field()
+    byteStride = Field()
 
     #  Virtual Variables
 
@@ -182,9 +203,192 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @bufferViewIndex.GET
+    def _getBufferViewIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::AccessorData::bufferViewIndex'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::AccessorData::
+      #      bufferViewIndex
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter12AccessorData'
+          '15bufferViewIndex',
+      )
+
+    @type.GET
+    def _getType(self) -> Qt3DCore.QAttribute.VertexBaseType:
+      """
+      Reads Qt's data member 'Qt3DCore::QAttribute::VertexBaseType
+      Qt3DAnimation::Animation::GLTFImporter::AccessorData::type'.
+      """
+      #  reads the data member Qt3DCore::QAttribute::VertexBaseType
+      #      Qt3DAnimation::Animation::GLTFImporter::AccessorData::type
+      return Qt3DCore.QAttribute.VertexBaseType(self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter12AccessorData'
+          '4type',
+      ))
+
+    @dataSize.GET
+    def _getDataSize(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      Qt3DAnimation::Animation::GLTFImporter::AccessorData::dataSize'.
+      """
+      #  reads the data member uint
+      #      Qt3DAnimation::Animation::GLTFImporter::AccessorData::dataSize
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter12AccessorData'
+          '8dataSize',
+      )
+
+    @count.GET
+    def _getCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::AccessorData::count'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::AccessorData::count
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter12AccessorData'
+          '5count',
+      )
+
+    @byteOffset.GET
+    def _getByteOffset(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::AccessorData::byteOffset'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::AccessorData::byteOffset
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter12AccessorData'
+          '10byteOffset',
+      )
+
+    @byteStride.GET
+    def _getByteStride(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::AccessorData::byteStride'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::AccessorData::byteStride
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter12AccessorData'
+          '10byteStride',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @bufferViewIndex.SET
+    def _setBufferViewIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::AccessorData::bufferViewIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('bufferViewIndex', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::AccessorData::
+      #      bufferViewIndex
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter12AccessorData'
+          '15bufferViewIndex',
+          value,
+      )
+
+    @type.SET
+    def _setType(self, value: Qt3DCore.QAttribute.VertexBaseType) -> None:
+      """
+      Writes Qt's data member 'Qt3DCore::QAttribute::VertexBaseType
+      Qt3DAnimation::Animation::GLTFImporter::AccessorData::type'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt3DCore.QAttribute.VertexBaseType):
+        raise TypeException(
+            'type', value, Qt3DCore.QAttribute.VertexBaseType)
+      #  writes the data member Qt3DCore::QAttribute::VertexBaseType
+      #      Qt3DAnimation::Animation::GLTFImporter::AccessorData::type
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter12AccessorData'
+          '4type',
+          value.value,
+      )
+
+    @dataSize.SET
+    def _setDataSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      Qt3DAnimation::Animation::GLTFImporter::AccessorData::dataSize'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('dataSize', value, int)
+      #  writes the data member uint
+      #      Qt3DAnimation::Animation::GLTFImporter::AccessorData::dataSize
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter12AccessorData'
+          '8dataSize',
+          value,
+      )
+
+    @count.SET
+    def _setCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::AccessorData::count'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('count', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::AccessorData::count
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter12AccessorData'
+          '5count',
+          value,
+      )
+
+    @byteOffset.SET
+    def _setByteOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::AccessorData::byteOffset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('byteOffset', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::AccessorData::byteOffset
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter12AccessorData'
+          '10byteOffset',
+          value,
+      )
+
+    @byteStride.SET
+    def _setByteStride(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::AccessorData::byteStride'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('byteStride', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::AccessorData::byteStride
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter12AccessorData'
+          '10byteStride',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,6 +397,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> AccessorData:
+      """
+      Gives a new Qt3DAnimation::Animation::GLTFImporter::AccessorData made
+      by Qt's copy constructor: a C++
+      Qt3DAnimation::Animation::GLTFImporter::AccessorData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return GLTFImporter.AccessorData(self)
+
+    def __deepcopy__(self, memo: dict) -> AccessorData:
+      """As '__copy__': C++ copies a Qt3DAnimation::Animation::GLTFImporter::AccessorData whole."""
+      return GLTFImporter.AccessorData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,6 +456,34 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
           self._valueOf(json),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: GLTFImporter.AccessorData) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DAnimation::Animation::GLTFImporter::AccessorData::AccessorData(
+      const Qt3DAnimation::Animation::GLTFImporter::AccessorData &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3danimation-animation-gltfimporter-accessordata.html
+
+      Parameters
+      ----------
+
+      other : GLTFImporter.AccessorData
+        Passed on as a value: Qt reads the C++
+        Qt3DAnimation::Animation::GLTFImporter::AccessorData, which stays
+        Python's own.
+      """
+      #  Qt3DAnimation::Animation::GLTFImporter::AccessorData::
+      #      AccessorData(const
+      #      Qt3DAnimation::Animation::GLTFImporter::AccessorData &other)
+      self._noteCreation(GLTFImporter.AccessorData, lambda: Rituals.call(
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter12AccessorDataC1'
+          'ERKS2_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,6 +504,20 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<Qt3DAnimation::Animation::GLTFImporter::AccessorData>': the
+  #  list of Qt3DAnimation::Animation::GLTFImporter::AccessorData, which
+  #  'QList[AccessorData]' gives. It is made here, so that there is one as
+  #  soon as there can be a
+  #  Qt3DAnimation::Animation::GLTFImporter::AccessorData.
+  QList.createKind(
+      AccessorData, 'value',
+      make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__AccessorData',
+      add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__AccessorData',
+      size='ritual_list_size_Qt3DAnimation__Animation__GLTFImporter__AccessorData',
+      at='ritual_list_at_Qt3DAnimation__Animation__GLTFImporter__AccessorData',
+      drop='ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__AccessorData',
+  )
+
   class Animation(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's Qt3DAnimation::Animation::GLTFImporter::Animation:
@@ -274,7 +533,10 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's Qt3DAnimation::Animation::GLTFImporter::Animation
-    yet. It can be made from Python, in 2 ways; see '__init__'.
+    yet. It can be made from Python, in 3 ways; see '__init__'. The data
+    members of Qt's Qt3DAnimation::Animation::GLTFImporter::Animation that
+    Python can read are attributes, 1 in all: 'name'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -283,6 +545,18 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       the destructor: Python removes its C++
       Qt3DAnimation::Animation::GLTFImporter::Animation by it, and has no
       other use for it.
+    - Qt's 'reads the data member QList<Channel>
+      Qt3DAnimation::Animation::GLTFImporter::Animation::channels': a list of
+      'Qt3DAnimation::Animation::GLTFImporter::Channel': names
+      'Qt3DAnimation::Animation::GLTFImporter::Channel', which stands beside
+      this class inside 'Qt3DAnimation::Animation::GLTFImporter' and cannot
+      be named from here.
+    - Qt's 'reads the data member QList<Sampler>
+      Qt3DAnimation::Animation::GLTFImporter::Animation::samplers': a list of
+      'Qt3DAnimation::Animation::GLTFImporter::Sampler': names
+      'Qt3DAnimation::Animation::GLTFImporter::Sampler', which stands beside
+      this class inside 'Qt3DAnimation::Animation::GLTFImporter' and cannot
+      be named from here.
 
     What to expect
     --------------
@@ -330,6 +604,14 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  Qt3DAnimation::Animation::GLTFImporter::Animation, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
 
     #  Virtual Variables
 
@@ -337,9 +619,39 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      Qt3DAnimation::Animation::GLTFImporter::Animation::name'.
+      """
+      #  reads the data member QString
+      #      Qt3DAnimation::Animation::GLTFImporter::Animation::name
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter9Animation4nam'
+          'e',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      Qt3DAnimation::Animation::GLTFImporter::Animation::name'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString
+      #      Qt3DAnimation::Animation::GLTFImporter::Animation::name
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter9Animation4nam'
+          'e',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,6 +660,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Animation:
+      """
+      Gives a new Qt3DAnimation::Animation::GLTFImporter::Animation made by
+      Qt's copy constructor: a C++
+      Qt3DAnimation::Animation::GLTFImporter::Animation of its own, which
+      Python owns, holding what this one holds.
+      """
+      return GLTFImporter.Animation(self)
+
+    def __deepcopy__(self, memo: dict) -> Animation:
+      """As '__copy__': C++ copies a Qt3DAnimation::Animation::GLTFImporter::Animation whole."""
+      return GLTFImporter.Animation(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -393,6 +718,33 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
           self._valueOf(json),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: GLTFImporter.Animation) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DAnimation::Animation::GLTFImporter::Animation::Animation(const
+      Qt3DAnimation::Animation::GLTFImporter::Animation &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3danimation-animation-gltfimporter-animation.html
+
+      Parameters
+      ----------
+
+      other : GLTFImporter.Animation
+        Passed on as a value: Qt reads the C++
+        Qt3DAnimation::Animation::GLTFImporter::Animation, which stays
+        Python's own.
+      """
+      #  Qt3DAnimation::Animation::GLTFImporter::Animation::Animation(const
+      #      Qt3DAnimation::Animation::GLTFImporter::Animation &other)
+      self._noteCreation(GLTFImporter.Animation, lambda: Rituals.call(
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter9AnimationC1ERKS'
+          '2_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -413,6 +765,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<Qt3DAnimation::Animation::GLTFImporter::Animation>': the
+  #  list of Qt3DAnimation::Animation::GLTFImporter::Animation, which
+  #  'QList[Animation]' gives. It is made here, so that there is one as soon
+  #  as there can be a Qt3DAnimation::Animation::GLTFImporter::Animation.
+  QList.createKind(
+      Animation, 'value',
+      make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__Animation',
+      add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__Animation',
+      size='ritual_list_size_Qt3DAnimation__Animation__GLTFImporter__Animation',
+      at='ritual_list_at_Qt3DAnimation__Animation__GLTFImporter__Animation',
+      drop='ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__Animation',
+  )
+
   class AnimationNameAndChannels(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's
@@ -431,9 +796,11 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's
-    Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels
+    that Python can read are attributes, 2 in all: 'name', 'channels'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -488,6 +855,15 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    name = Field()
+    channels = Field()
 
     #  Virtual Variables
 
@@ -495,9 +871,84 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels::name'.
+      """
+      #  reads the data member QString
+      #      Qt3DAnimation::Animation::GLTFImporter::
+      #      AnimationNameAndChannels::name
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter24AnimationNam'
+          'eAndChannels4name',
+      )
+
+    @channels.GET
+    def _getChannels(self) -> QList[Qt3DAnimation.Animation.Channel]:
+      """
+      Reads Qt's data member 'QVector<Qt3DAnimation::Animation::Channel>
+      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels::channels'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this
+      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QVector<Qt3DAnimation::Animation::Channel>
+      #      Qt3DAnimation::Animation::GLTFImporter::
+      #      AnimationNameAndChannels::channels
+      address = self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter24AnimationNam'
+          'eAndChannels8channels',
+      )
+      return QList[Qt3DAnimation.Animation.Channel]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString
+      #      Qt3DAnimation::Animation::GLTFImporter::
+      #      AnimationNameAndChannels::name
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter24AnimationNam'
+          'eAndChannels4name',
+          value,
+      )
+
+    @channels.SET
+    def _setChannels(
+        self,
+        value: QList[Qt3DAnimation.Animation.Channel],
+    ) -> None:
+      """
+      Writes Qt's data member 'QVector<Qt3DAnimation::Animation::Channel>
+      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels::channels'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[Qt3DAnimation.Animation.Channel](value)
+      if not isinstance(value, QList[Qt3DAnimation.Animation.Channel]):
+        raise TypeException(
+            'channels', value, QList[Qt3DAnimation.Animation.Channel])
+      #  writes the data member QVector<Qt3DAnimation::Animation::Channel>
+      #      Qt3DAnimation::Animation::GLTFImporter::
+      #      AnimationNameAndChannels::channels
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter24AnimationNam'
+          'eAndChannels8channels',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -507,9 +958,72 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> AnimationNameAndChannels:
+      """
+      Gives a new
+      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels made
+      by Qt's copy constructor: a C++
+      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels of its
+      own, which Python owns, holding what this one holds.
+      """
+      return GLTFImporter.AnimationNameAndChannels(self)
+
+    def __deepcopy__(self, memo: dict) -> AnimationNameAndChannels:
+      """As '__copy__': C++ copies a Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels whole."""
+      return GLTFImporter.AnimationNameAndChannels(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels::
+      AnimationNameAndChannels()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3danimation-animation-gltfimporter-animationnameandchannels.html
+      """
+      #  Qt3DAnimation::Animation::GLTFImporter::
+      #      AnimationNameAndChannels::AnimationNameAndChannels()
+      self._noteCreation(
+          GLTFImporter.AnimationNameAndChannels, lambda: Rituals.call(
+              'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter24AnimationN'
+              'ameAndChannelsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: GLTFImporter.AnimationNameAndChannels) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels::
+      AnimationNameAndChannels(const
+      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3danimation-animation-gltfimporter-animationnameandchannels.html
+
+      Parameters
+      ----------
+
+      other : GLTFImporter.AnimationNameAndChannels
+        Passed on as a value: Qt reads the C++
+        Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels,
+        which stays Python's own.
+      """
+      #  Qt3DAnimation::Animation::GLTFImporter::
+      #      AnimationNameAndChannels::AnimationNameAndChannels(const
+      #      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels
+      #      &other)
+      self._noteCreation(
+          GLTFImporter.AnimationNameAndChannels, lambda: Rituals.call(
+              'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter24AnimationN'
+              'ameAndChannelsC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -546,7 +1060,10 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's Qt3DAnimation::Animation::GLTFImporter::BufferData
-    yet. It can be made from Python, in 2 ways; see '__init__'.
+    yet. It can be made from Python, in 3 ways; see '__init__'. The data
+    members of Qt's Qt3DAnimation::Animation::GLTFImporter::BufferData that
+    Python can read are attributes, 3 in all: 'byteLength', 'path', 'data';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -603,6 +1120,16 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  Qt3DAnimation::Animation::GLTFImporter::BufferData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    byteLength = Field()
+    path = Field()
+    data = Field()
 
     #  Virtual Variables
 
@@ -610,9 +1137,105 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @byteLength.GET
+    def _getByteLength(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      Qt3DAnimation::Animation::GLTFImporter::BufferData::byteLength'.
+      """
+      #  reads the data member quint64
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferData::byteLength
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferData10'
+          'byteLength',
+      )
+
+    @path.GET
+    def _getPath(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      Qt3DAnimation::Animation::GLTFImporter::BufferData::path'.
+      """
+      #  reads the data member QString
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferData::path
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferData4p'
+          'ath',
+      )
+
+    @data.GET
+    def _getData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      Qt3DAnimation::Animation::GLTFImporter::BufferData::data' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this Qt3DAnimation::Animation::GLTFImporter::BufferData. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferData::data
+      address = self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferData4d'
+          'ata',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @byteLength.SET
+    def _setByteLength(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      Qt3DAnimation::Animation::GLTFImporter::BufferData::byteLength'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('byteLength', value, int)
+      #  writes the data member quint64
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferData::byteLength
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferData10'
+          'byteLength',
+          value,
+      )
+
+    @path.SET
+    def _setPath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      Qt3DAnimation::Animation::GLTFImporter::BufferData::path'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('path', value, str)
+      #  writes the data member QString
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferData::path
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferData4p'
+          'ath',
+          value,
+      )
+
+    @data.SET
+    def _setData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      Qt3DAnimation::Animation::GLTFImporter::BufferData::data'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('data', value, QByteArray)
+      #  writes the data member QByteArray
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferData::data
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferData4d'
+          'ata',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -621,6 +1244,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> BufferData:
+      """
+      Gives a new Qt3DAnimation::Animation::GLTFImporter::BufferData made by
+      Qt's copy constructor: a C++
+      Qt3DAnimation::Animation::GLTFImporter::BufferData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return GLTFImporter.BufferData(self)
+
+    def __deepcopy__(self, memo: dict) -> BufferData:
+      """As '__copy__': C++ copies a Qt3DAnimation::Animation::GLTFImporter::BufferData whole."""
+      return GLTFImporter.BufferData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -666,6 +1302,33 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
           self._valueOf(json),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: GLTFImporter.BufferData) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DAnimation::Animation::GLTFImporter::BufferData::BufferData(const
+      Qt3DAnimation::Animation::GLTFImporter::BufferData &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3danimation-animation-gltfimporter-bufferdata.html
+
+      Parameters
+      ----------
+
+      other : GLTFImporter.BufferData
+        Passed on as a value: Qt reads the C++
+        Qt3DAnimation::Animation::GLTFImporter::BufferData, which stays
+        Python's own.
+      """
+      #  Qt3DAnimation::Animation::GLTFImporter::BufferData::BufferData(const
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferData &other)
+      self._noteCreation(GLTFImporter.BufferData, lambda: Rituals.call(
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10BufferDataC1ER'
+          'KS2_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -686,6 +1349,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<Qt3DAnimation::Animation::GLTFImporter::BufferData>': the
+  #  list of Qt3DAnimation::Animation::GLTFImporter::BufferData, which
+  #  'QList[BufferData]' gives. It is made here, so that there is one as soon
+  #  as there can be a Qt3DAnimation::Animation::GLTFImporter::BufferData.
+  QList.createKind(
+      BufferData, 'value',
+      make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__BufferData',
+      add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__BufferData',
+      size='ritual_list_size_Qt3DAnimation__Animation__GLTFImporter__BufferData',
+      at='ritual_list_at_Qt3DAnimation__Animation__GLTFImporter__BufferData',
+      drop='ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__BufferData',
+  )
+
   class BufferView(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's Qt3DAnimation::Animation::GLTFImporter::BufferView:
@@ -701,7 +1377,10 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's Qt3DAnimation::Animation::GLTFImporter::BufferView
-    yet. It can be made from Python, in 2 ways; see '__init__'.
+    yet. It can be made from Python, in 3 ways; see '__init__'. The data
+    members of Qt's Qt3DAnimation::Animation::GLTFImporter::BufferView that
+    Python can read are attributes, 4 in all: 'byteOffset', 'byteLength',
+    'bufferIndex', 'target'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -758,6 +1437,17 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  Qt3DAnimation::Animation::GLTFImporter::BufferView, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    byteOffset = Field()
+    byteLength = Field()
+    bufferIndex = Field()
+    target = Field()
 
     #  Virtual Variables
 
@@ -765,9 +1455,129 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @byteOffset.GET
+    def _getByteOffset(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      Qt3DAnimation::Animation::GLTFImporter::BufferView::byteOffset'.
+      """
+      #  reads the data member quint64
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferView::byteOffset
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferView10'
+          'byteOffset',
+      )
+
+    @byteLength.GET
+    def _getByteLength(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      Qt3DAnimation::Animation::GLTFImporter::BufferView::byteLength'.
+      """
+      #  reads the data member quint64
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferView::byteLength
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferView10'
+          'byteLength',
+      )
+
+    @bufferIndex.GET
+    def _getBufferIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::BufferView::bufferIndex'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferView::bufferIndex
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferView11'
+          'bufferIndex',
+      )
+
+    @target.GET
+    def _getTarget(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::BufferView::target'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferView::target
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferView6t'
+          'arget',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @byteOffset.SET
+    def _setByteOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      Qt3DAnimation::Animation::GLTFImporter::BufferView::byteOffset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('byteOffset', value, int)
+      #  writes the data member quint64
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferView::byteOffset
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferView10'
+          'byteOffset',
+          value,
+      )
+
+    @byteLength.SET
+    def _setByteLength(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      Qt3DAnimation::Animation::GLTFImporter::BufferView::byteLength'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('byteLength', value, int)
+      #  writes the data member quint64
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferView::byteLength
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferView10'
+          'byteLength',
+          value,
+      )
+
+    @bufferIndex.SET
+    def _setBufferIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::BufferView::bufferIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('bufferIndex', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferView::bufferIndex
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferView11'
+          'bufferIndex',
+          value,
+      )
+
+    @target.SET
+    def _setTarget(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::BufferView::target'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('target', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferView::target
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferView6t'
+          'arget',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -776,6 +1586,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> BufferView:
+      """
+      Gives a new Qt3DAnimation::Animation::GLTFImporter::BufferView made by
+      Qt's copy constructor: a C++
+      Qt3DAnimation::Animation::GLTFImporter::BufferView of its own, which
+      Python owns, holding what this one holds.
+      """
+      return GLTFImporter.BufferView(self)
+
+    def __deepcopy__(self, memo: dict) -> BufferView:
+      """As '__copy__': C++ copies a Qt3DAnimation::Animation::GLTFImporter::BufferView whole."""
+      return GLTFImporter.BufferView(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -821,6 +1644,33 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
           self._valueOf(json),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: GLTFImporter.BufferView) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DAnimation::Animation::GLTFImporter::BufferView::BufferView(const
+      Qt3DAnimation::Animation::GLTFImporter::BufferView &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3danimation-animation-gltfimporter-bufferview.html
+
+      Parameters
+      ----------
+
+      other : GLTFImporter.BufferView
+        Passed on as a value: Qt reads the C++
+        Qt3DAnimation::Animation::GLTFImporter::BufferView, which stays
+        Python's own.
+      """
+      #  Qt3DAnimation::Animation::GLTFImporter::BufferView::BufferView(const
+      #      Qt3DAnimation::Animation::GLTFImporter::BufferView &other)
+      self._noteCreation(GLTFImporter.BufferView, lambda: Rituals.call(
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10BufferViewC1ER'
+          'KS2_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -841,6 +1691,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<Qt3DAnimation::Animation::GLTFImporter::BufferView>': the
+  #  list of Qt3DAnimation::Animation::GLTFImporter::BufferView, which
+  #  'QList[BufferView]' gives. It is made here, so that there is one as soon
+  #  as there can be a Qt3DAnimation::Animation::GLTFImporter::BufferView.
+  QList.createKind(
+      BufferView, 'value',
+      make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__BufferView',
+      add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__BufferView',
+      size='ritual_list_size_Qt3DAnimation__Animation__GLTFImporter__BufferView',
+      at='ritual_list_at_Qt3DAnimation__Animation__GLTFImporter__BufferView',
+      drop='ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__BufferView',
+  )
+
   class Channel(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's Qt3DAnimation::Animation::GLTFImporter::Channel: a
@@ -856,7 +1719,10 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's Qt3DAnimation::Animation::GLTFImporter::Channel yet.
-    It can be made from Python, in 2 ways; see '__init__'.
+    It can be made from Python, in 3 ways; see '__init__'. The data members
+    of Qt's Qt3DAnimation::Animation::GLTFImporter::Channel that Python can
+    read are attributes, 3 in all: 'samplerIndex', 'targetNodeIndex',
+    'targetProperty'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -912,6 +1778,15 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  Qt3DAnimation::Animation::GLTFImporter::Channel, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    samplerIndex = Field()
+    targetNodeIndex = Field()
+    targetProperty = Field()
 
     #  Virtual Variables
 
@@ -919,9 +1794,99 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @samplerIndex.GET
+    def _getSamplerIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Channel::samplerIndex'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Channel::samplerIndex
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter7Channel12samp'
+          'lerIndex',
+      )
+
+    @targetNodeIndex.GET
+    def _getTargetNodeIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Channel::targetNodeIndex'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Channel::targetNodeIndex
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter7Channel15targ'
+          'etNodeIndex',
+      )
+
+    @targetProperty.GET
+    def _getTargetProperty(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      Qt3DAnimation::Animation::GLTFImporter::Channel::targetProperty'.
+      """
+      #  reads the data member QString
+      #      Qt3DAnimation::Animation::GLTFImporter::Channel::targetProperty
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter7Channel14targ'
+          'etProperty',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @samplerIndex.SET
+    def _setSamplerIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Channel::samplerIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('samplerIndex', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Channel::samplerIndex
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter7Channel12samp'
+          'lerIndex',
+          value,
+      )
+
+    @targetNodeIndex.SET
+    def _setTargetNodeIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Channel::targetNodeIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('targetNodeIndex', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Channel::targetNodeIndex
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter7Channel15targ'
+          'etNodeIndex',
+          value,
+      )
+
+    @targetProperty.SET
+    def _setTargetProperty(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      Qt3DAnimation::Animation::GLTFImporter::Channel::targetProperty'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('targetProperty', value, str)
+      #  writes the data member QString
+      #      Qt3DAnimation::Animation::GLTFImporter::Channel::targetProperty
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter7Channel14targ'
+          'etProperty',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -930,6 +1895,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Channel:
+      """
+      Gives a new Qt3DAnimation::Animation::GLTFImporter::Channel made by
+      Qt's copy constructor: a C++
+      Qt3DAnimation::Animation::GLTFImporter::Channel of its own, which
+      Python owns, holding what this one holds.
+      """
+      return GLTFImporter.Channel(self)
+
+    def __deepcopy__(self, memo: dict) -> Channel:
+      """As '__copy__': C++ copies a Qt3DAnimation::Animation::GLTFImporter::Channel whole."""
+      return GLTFImporter.Channel(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -975,6 +1953,32 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
           self._valueOf(json),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: GLTFImporter.Channel) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DAnimation::Animation::GLTFImporter::Channel::Channel(const
+      Qt3DAnimation::Animation::GLTFImporter::Channel &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3danimation-animation-gltfimporter-channel.html
+
+      Parameters
+      ----------
+
+      other : GLTFImporter.Channel
+        Passed on as a value: Qt reads the C++
+        Qt3DAnimation::Animation::GLTFImporter::Channel, which stays Python's
+        own.
+      """
+      #  Qt3DAnimation::Animation::GLTFImporter::Channel::Channel(const
+      #      Qt3DAnimation::Animation::GLTFImporter::Channel &other)
+      self._noteCreation(GLTFImporter.Channel, lambda: Rituals.call(
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7ChannelC1ERKS2_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -995,6 +1999,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<Qt3DAnimation::Animation::GLTFImporter::Channel>': the list
+  #  of Qt3DAnimation::Animation::GLTFImporter::Channel, which
+  #  'QList[Channel]' gives. It is made here, so that there is one as soon as
+  #  there can be a Qt3DAnimation::Animation::GLTFImporter::Channel.
+  QList.createKind(
+      Channel, 'value',
+      make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__Channel',
+      add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__Channel',
+      size='ritual_list_size_Qt3DAnimation__Animation__GLTFImporter__Channel',
+      at='ritual_list_at_Qt3DAnimation__Animation__GLTFImporter__Channel',
+      drop='ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__Channel',
+  )
+
   class Node(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's Qt3DAnimation::Animation::GLTFImporter::Node: a
@@ -1010,7 +2027,11 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's Qt3DAnimation::Animation::GLTFImporter::Node yet. It
-    can be made from Python, in 1 way; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's Qt3DAnimation::Animation::GLTFImporter::Node that Python can read
+    are attributes, 7 in all: 'localTransform', 'childNodeIndices', 'name',
+    'parentNodeIndex', 'cameraIndex', 'meshIndex', 'skinIndex'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1023,7 +2044,7 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     What has no ritual
     ------------------
 
-    1 of the 3 functions Qt declares: 1 Qt's library has no name for it, and
+    1 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
     its code in Qt's source does not compile apart from its file.
 
     What to expect
@@ -1065,6 +2086,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's Qt3DAnimation::Animation::GLTFImporter::Node,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    localTransform = Field()
+    childNodeIndices = Field()
+    name = Field()
+    parentNodeIndex = Field()
+    cameraIndex = Field()
+    meshIndex = Field()
+    skinIndex = Field()
 
     #  Virtual Variables
 
@@ -1072,9 +2106,227 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @localTransform.GET
+    def _getLocalTransform(self) -> Qt3DCore.Sqt:
+      """
+      Reads Qt's data member 'Qt3DCore::Sqt
+      Qt3DAnimation::Animation::GLTFImporter::Node::localTransform' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this Qt3DAnimation::Animation::GLTFImporter::Node. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member Qt3DCore::Sqt
+      #      Qt3DAnimation::Animation::GLTFImporter::Node::localTransform
+      address = self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Node14localTr'
+          'ansform',
+      )
+      return Qt3DCore.Sqt._cuteInside(address, self)
+
+    @childNodeIndices.GET
+    def _getChildNodeIndices(self) -> QList['qint64']:
+      """
+      Reads Qt's data member 'QList<qsizetype>
+      Qt3DAnimation::Animation::GLTFImporter::Node::childNodeIndices' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this Qt3DAnimation::Animation::GLTFImporter::Node.
+      It keeps this object alive while it is held.
+      """
+      #  reads the data member QList<qsizetype>
+      #      Qt3DAnimation::Animation::GLTFImporter::Node::childNodeIndices
+      address = self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Node16childNo'
+          'deIndices',
+      )
+      return QList['qint64']._cuteInside(address, self)
+
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      Qt3DAnimation::Animation::GLTFImporter::Node::name'.
+      """
+      #  reads the data member QString
+      #      Qt3DAnimation::Animation::GLTFImporter::Node::name
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Node4name',
+      )
+
+    @parentNodeIndex.GET
+    def _getParentNodeIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Node::parentNodeIndex'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Node::parentNodeIndex
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Node15parentN'
+          'odeIndex',
+      )
+
+    @cameraIndex.GET
+    def _getCameraIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Node::cameraIndex'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Node::cameraIndex
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Node11cameraI'
+          'ndex',
+      )
+
+    @meshIndex.GET
+    def _getMeshIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Node::meshIndex'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Node::meshIndex
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Node9meshInde'
+          'x',
+      )
+
+    @skinIndex.GET
+    def _getSkinIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Node::skinIndex'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Node::skinIndex
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Node9skinInde'
+          'x',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @localTransform.SET
+    def _setLocalTransform(self, value: Qt3DCore.Sqt) -> None:
+      """
+      Writes Qt's data member 'Qt3DCore::Sqt
+      Qt3DAnimation::Animation::GLTFImporter::Node::localTransform'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt3DCore.Sqt):
+        raise TypeException('localTransform', value, Qt3DCore.Sqt)
+      #  writes the data member Qt3DCore::Sqt
+      #      Qt3DAnimation::Animation::GLTFImporter::Node::localTransform
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Node14localTr'
+          'ansform',
+          self._valueOf(value),
+      )
+
+    @childNodeIndices.SET
+    def _setChildNodeIndices(self, value: QList['qint64']) -> None:
+      """
+      Writes Qt's data member 'QList<qsizetype>
+      Qt3DAnimation::Animation::GLTFImporter::Node::childNodeIndices'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList['qint64'](value)
+      if not isinstance(value, QList['qint64']):
+        raise TypeException('childNodeIndices', value, QList['qint64'])
+      #  writes the data member QList<qsizetype>
+      #      Qt3DAnimation::Animation::GLTFImporter::Node::childNodeIndices
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Node16childNo'
+          'deIndices',
+          self._valueOf(value),
+      )
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      Qt3DAnimation::Animation::GLTFImporter::Node::name'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString
+      #      Qt3DAnimation::Animation::GLTFImporter::Node::name
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Node4name',
+          value,
+      )
+
+    @parentNodeIndex.SET
+    def _setParentNodeIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Node::parentNodeIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('parentNodeIndex', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Node::parentNodeIndex
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Node15parentN'
+          'odeIndex',
+          value,
+      )
+
+    @cameraIndex.SET
+    def _setCameraIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Node::cameraIndex'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('cameraIndex', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Node::cameraIndex
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Node11cameraI'
+          'ndex',
+          value,
+      )
+
+    @meshIndex.SET
+    def _setMeshIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Node::meshIndex'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('meshIndex', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Node::meshIndex
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Node9meshInde'
+          'x',
+          value,
+      )
+
+    @skinIndex.SET
+    def _setSkinIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Node::skinIndex'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('skinIndex', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Node::skinIndex
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Node9skinInde'
+          'x',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1083,6 +2335,18 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Node:
+      """
+      Gives a new Qt3DAnimation::Animation::GLTFImporter::Node made by Qt's
+      copy constructor: a C++ Qt3DAnimation::Animation::GLTFImporter::Node of
+      its own, which Python owns, holding what this one holds.
+      """
+      return GLTFImporter.Node(self)
+
+    def __deepcopy__(self, memo: dict) -> Node:
+      """As '__copy__': C++ copies a Qt3DAnimation::Animation::GLTFImporter::Node whole."""
+      return GLTFImporter.Node(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1101,6 +2365,32 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       #  Qt3DAnimation::Animation::GLTFImporter::Node::Node()
       self._noteCreation(GLTFImporter.Node, lambda: Rituals.call(
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4NodeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: GLTFImporter.Node) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DAnimation::Animation::GLTFImporter::Node::Node(const
+      Qt3DAnimation::Animation::GLTFImporter::Node &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3danimation-animation-gltfimporter-node.html
+
+      Parameters
+      ----------
+
+      other : GLTFImporter.Node
+        Passed on as a value: Qt reads the C++
+        Qt3DAnimation::Animation::GLTFImporter::Node, which stays Python's
+        own.
+      """
+      #  Qt3DAnimation::Animation::GLTFImporter::Node::Node(const
+      #      Qt3DAnimation::Animation::GLTFImporter::Node &other)
+      self._noteCreation(GLTFImporter.Node, lambda: Rituals.call(
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4NodeC1ERKS2_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1123,6 +2413,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<Qt3DAnimation::Animation::GLTFImporter::Node>': the list of
+  #  Qt3DAnimation::Animation::GLTFImporter::Node, which 'QList[Node]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  Qt3DAnimation::Animation::GLTFImporter::Node.
+  QList.createKind(
+      Node, 'value',
+      make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__Node',
+      add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__Node',
+      size='ritual_list_size_Qt3DAnimation__Animation__GLTFImporter__Node',
+      at='ritual_list_at_Qt3DAnimation__Animation__GLTFImporter__Node',
+      drop='ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__Node',
+  )
+
   class Sampler(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's Qt3DAnimation::Animation::GLTFImporter::Sampler: a
@@ -1139,8 +2442,11 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's Qt3DAnimation::Animation::GLTFImporter::Sampler
     that has a ritual and that Python can call so far, 1 name in all:
-    'interpolationModeString'. It can be made from Python, in 2 ways; see
-    '__init__'.
+    'interpolationModeString'. It can be made from Python, in 3 ways; see
+    '__init__'. The data members of Qt's
+    Qt3DAnimation::Animation::GLTFImporter::Sampler that Python can read are
+    attributes, 3 in all: 'inputAccessorIndex', 'outputAccessorIndex',
+    'interpolationMode'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1213,12 +2519,64 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  Qt3DAnimation::Animation::GLTFImporter::Sampler, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    inputAccessorIndex = Field()
+    outputAccessorIndex = Field()
+    interpolationMode = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @inputAccessorIndex.GET
+    def _getInputAccessorIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Sampler::inputAccessorIndex'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Sampler::
+      #      inputAccessorIndex
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter7Sampler18inpu'
+          'tAccessorIndex',
+      )
+
+    @outputAccessorIndex.GET
+    def _getOutputAccessorIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Sampler::outputAccessorIndex'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Sampler::
+      #      outputAccessorIndex
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter7Sampler19outp'
+          'utAccessorIndex',
+      )
+
+    @interpolationMode.GET
+    def _getInterpolationMode(self) -> InterpolationMode:
+      """
+      Reads Qt's data member
+      'Qt3DAnimation::Animation::GLTFImporter::Sampler::InterpolationMode
+      Qt3DAnimation::Animation::GLTFImporter::Sampler::interpolationMode'.
+      """
+      #  reads the data member InterpolationMode
+      #      Qt3DAnimation::Animation::GLTFImporter::Sampler::
+      #      interpolationMode
+      return GLTFImporter.Sampler.InterpolationMode(self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter7Sampler17inte'
+          'rpolationMode',
+      ))
 
     def interpolationModeString(self) -> str:
       """
@@ -1245,6 +2603,62 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @inputAccessorIndex.SET
+    def _setInputAccessorIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Sampler::inputAccessorIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('inputAccessorIndex', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Sampler::
+      #      inputAccessorIndex
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter7Sampler18inpu'
+          'tAccessorIndex',
+          value,
+      )
+
+    @outputAccessorIndex.SET
+    def _setOutputAccessorIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Sampler::outputAccessorIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('outputAccessorIndex', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Sampler::
+      #      outputAccessorIndex
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter7Sampler19outp'
+          'utAccessorIndex',
+          value,
+      )
+
+    @interpolationMode.SET
+    def _setInterpolationMode(self, value: InterpolationMode) -> None:
+      """
+      Writes Qt's data member
+      'Qt3DAnimation::Animation::GLTFImporter::Sampler::InterpolationMode
+      Qt3DAnimation::Animation::GLTFImporter::Sampler::interpolationMode'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, GLTFImporter.Sampler.InterpolationMode):
+        raise TypeException(
+            'interpolationMode', value, GLTFImporter.Sampler.InterpolationMode)
+      #  writes the data member InterpolationMode
+      #      Qt3DAnimation::Animation::GLTFImporter::Sampler::
+      #      interpolationMode
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter7Sampler17inte'
+          'rpolationMode',
+          value.value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1252,6 +2666,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Sampler:
+      """
+      Gives a new Qt3DAnimation::Animation::GLTFImporter::Sampler made by
+      Qt's copy constructor: a C++
+      Qt3DAnimation::Animation::GLTFImporter::Sampler of its own, which
+      Python owns, holding what this one holds.
+      """
+      return GLTFImporter.Sampler(self)
+
+    def __deepcopy__(self, memo: dict) -> Sampler:
+      """As '__copy__': C++ copies a Qt3DAnimation::Animation::GLTFImporter::Sampler whole."""
+      return GLTFImporter.Sampler(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1297,6 +2724,32 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
           self._valueOf(json),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: GLTFImporter.Sampler) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DAnimation::Animation::GLTFImporter::Sampler::Sampler(const
+      Qt3DAnimation::Animation::GLTFImporter::Sampler &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3danimation-animation-gltfimporter-sampler.html
+
+      Parameters
+      ----------
+
+      other : GLTFImporter.Sampler
+        Passed on as a value: Qt reads the C++
+        Qt3DAnimation::Animation::GLTFImporter::Sampler, which stays Python's
+        own.
+      """
+      #  Qt3DAnimation::Animation::GLTFImporter::Sampler::Sampler(const
+      #      Qt3DAnimation::Animation::GLTFImporter::Sampler &other)
+      self._noteCreation(GLTFImporter.Sampler, lambda: Rituals.call(
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7SamplerC1ERKS2_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1317,6 +2770,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<Qt3DAnimation::Animation::GLTFImporter::Sampler>': the list
+  #  of Qt3DAnimation::Animation::GLTFImporter::Sampler, which
+  #  'QList[Sampler]' gives. It is made here, so that there is one as soon as
+  #  there can be a Qt3DAnimation::Animation::GLTFImporter::Sampler.
+  QList.createKind(
+      Sampler, 'value',
+      make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__Sampler',
+      add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__Sampler',
+      size='ritual_list_size_Qt3DAnimation__Animation__GLTFImporter__Sampler',
+      at='ritual_list_at_Qt3DAnimation__Animation__GLTFImporter__Sampler',
+      drop='ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__Sampler',
+  )
+
   class Skin(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's Qt3DAnimation::Animation::GLTFImporter::Skin: a
@@ -1332,7 +2798,10 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's Qt3DAnimation::Animation::GLTFImporter::Skin yet. It
-    can be made from Python, in 2 ways; see '__init__'.
+    can be made from Python, in 3 ways; see '__init__'. The data members of
+    Qt's Qt3DAnimation::Animation::GLTFImporter::Skin that Python can read
+    are attributes, 3 in all: 'name', 'inverseBindAccessorIndex',
+    'jointNodeIndices'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1387,6 +2856,15 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's Qt3DAnimation::Animation::GLTFImporter::Skin,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    name = Field()
+    inverseBindAccessorIndex = Field()
+    jointNodeIndices = Field()
 
     #  Virtual Variables
 
@@ -1394,9 +2872,105 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      Qt3DAnimation::Animation::GLTFImporter::Skin::name'.
+      """
+      #  reads the data member QString
+      #      Qt3DAnimation::Animation::GLTFImporter::Skin::name
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Skin4name',
+      )
+
+    @inverseBindAccessorIndex.GET
+    def _getInverseBindAccessorIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Skin::inverseBindAccessorIndex'.
+      """
+      #  reads the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Skin::
+      #      inverseBindAccessorIndex
+      return self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Skin24inverse'
+          'BindAccessorIndex',
+      )
+
+    @jointNodeIndices.GET
+    def _getJointNodeIndices(self) -> QList['qint64']:
+      """
+      Reads Qt's data member 'QList<qsizetype>
+      Qt3DAnimation::Animation::GLTFImporter::Skin::jointNodeIndices' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this Qt3DAnimation::Animation::GLTFImporter::Skin.
+      It keeps this object alive while it is held.
+      """
+      #  reads the data member QList<qsizetype>
+      #      Qt3DAnimation::Animation::GLTFImporter::Skin::jointNodeIndices
+      address = self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Skin16jointNo'
+          'deIndices',
+      )
+      return QList['qint64']._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      Qt3DAnimation::Animation::GLTFImporter::Skin::name'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString
+      #      Qt3DAnimation::Animation::GLTFImporter::Skin::name
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Skin4name',
+          value,
+      )
+
+    @inverseBindAccessorIndex.SET
+    def _setInverseBindAccessorIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      Qt3DAnimation::Animation::GLTFImporter::Skin::inverseBindAccessorIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('inverseBindAccessorIndex', value, int)
+      #  writes the data member int
+      #      Qt3DAnimation::Animation::GLTFImporter::Skin::
+      #      inverseBindAccessorIndex
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Skin24inverse'
+          'BindAccessorIndex',
+          value,
+      )
+
+    @jointNodeIndices.SET
+    def _setJointNodeIndices(self, value: QList['qint64']) -> None:
+      """
+      Writes Qt's data member 'QList<qsizetype>
+      Qt3DAnimation::Animation::GLTFImporter::Skin::jointNodeIndices'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList['qint64'](value)
+      if not isinstance(value, QList['qint64']):
+        raise TypeException('jointNodeIndices', value, QList['qint64'])
+      #  writes the data member QList<qsizetype>
+      #      Qt3DAnimation::Animation::GLTFImporter::Skin::jointNodeIndices
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Skin16jointNo'
+          'deIndices',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1405,6 +2979,18 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Skin:
+      """
+      Gives a new Qt3DAnimation::Animation::GLTFImporter::Skin made by Qt's
+      copy constructor: a C++ Qt3DAnimation::Animation::GLTFImporter::Skin of
+      its own, which Python owns, holding what this one holds.
+      """
+      return GLTFImporter.Skin(self)
+
+    def __deepcopy__(self, memo: dict) -> Skin:
+      """As '__copy__': C++ copies a Qt3DAnimation::Animation::GLTFImporter::Skin whole."""
+      return GLTFImporter.Skin(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1450,6 +3036,32 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
           self._valueOf(json),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: GLTFImporter.Skin) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DAnimation::Animation::GLTFImporter::Skin::Skin(const
+      Qt3DAnimation::Animation::GLTFImporter::Skin &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3danimation-animation-gltfimporter-skin.html
+
+      Parameters
+      ----------
+
+      other : GLTFImporter.Skin
+        Passed on as a value: Qt reads the C++
+        Qt3DAnimation::Animation::GLTFImporter::Skin, which stays Python's
+        own.
+      """
+      #  Qt3DAnimation::Animation::GLTFImporter::Skin::Skin(const
+      #      Qt3DAnimation::Animation::GLTFImporter::Skin &other)
+      self._noteCreation(GLTFImporter.Skin, lambda: Rituals.call(
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4SkinC1ERKS2_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1469,6 +3081,19 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<Qt3DAnimation::Animation::GLTFImporter::Skin>': the list of
+  #  Qt3DAnimation::Animation::GLTFImporter::Skin, which 'QList[Skin]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  Qt3DAnimation::Animation::GLTFImporter::Skin.
+  QList.createKind(
+      Skin, 'value',
+      make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__Skin',
+      add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__Skin',
+      size='ritual_list_size_Qt3DAnimation__Animation__GLTFImporter__Skin',
+      at='ritual_list_at_Qt3DAnimation__Animation__GLTFImporter__Skin',
+      drop='ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__Skin',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1581,12 +3206,178 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::GLTFImporter, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_json = Field()
+  m_basePath = Field()
+  m_bufferDatas = Field()
+  m_bufferViews = Field()
+  m_accessors = Field()
+  m_skins = Field()
+  m_animations = Field()
+  m_nodes = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_json.GET
+  def _getM_json(self) -> QJsonDocument:
+    """
+    Reads Qt's data member 'QJsonDocument
+    Qt3DAnimation::Animation::GLTFImporter::m_json' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DAnimation::Animation::GLTFImporter. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QJsonDocument
+    #      Qt3DAnimation::Animation::GLTFImporter::m_json
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation12GLTFImporter6m_json',
+    )
+    from ..QtCore import QJsonDocument
+    return QJsonDocument._cuteInside(address, self)
+
+  @m_basePath.GET
+  def _getM_basePath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    Qt3DAnimation::Animation::GLTFImporter::m_basePath'.
+    """
+    #  reads the data member QString
+    #      Qt3DAnimation::Animation::GLTFImporter::m_basePath
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation12GLTFImporter10m_basePath',
+    )
+
+  @m_bufferDatas.GET
+  def _getM_bufferDatas(self) -> QList[BufferData]:
+    """
+    Reads Qt's data member
+    'QList<Qt3DAnimation::Animation::GLTFImporter::BufferData>
+    Qt3DAnimation::Animation::GLTFImporter::m_bufferDatas' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::GLTFImporter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<BufferData>
+    #      Qt3DAnimation::Animation::GLTFImporter::m_bufferDatas
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation12GLTFImporter13m_bufferDatas',
+    )
+    return QList[Qt3DAnimation.Animation.GLTFImporter.BufferData]._cuteInside(address, self)
+
+  @m_bufferViews.GET
+  def _getM_bufferViews(self) -> QList[BufferView]:
+    """
+    Reads Qt's data member
+    'QList<Qt3DAnimation::Animation::GLTFImporter::BufferView>
+    Qt3DAnimation::Animation::GLTFImporter::m_bufferViews' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::GLTFImporter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<BufferView>
+    #      Qt3DAnimation::Animation::GLTFImporter::m_bufferViews
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation12GLTFImporter13m_bufferViews',
+    )
+    return QList[Qt3DAnimation.Animation.GLTFImporter.BufferView]._cuteInside(address, self)
+
+  @m_accessors.GET
+  def _getM_accessors(self) -> QList[AccessorData]:
+    """
+    Reads Qt's data member
+    'QList<Qt3DAnimation::Animation::GLTFImporter::AccessorData>
+    Qt3DAnimation::Animation::GLTFImporter::m_accessors' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::GLTFImporter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<AccessorData>
+    #      Qt3DAnimation::Animation::GLTFImporter::m_accessors
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation12GLTFImporter11m_accessors',
+    )
+    return QList[Qt3DAnimation.Animation.GLTFImporter.AccessorData]._cuteInside(address, self)
+
+  @m_skins.GET
+  def _getM_skins(self) -> QList[Skin]:
+    """
+    Reads Qt's data member
+    'QList<Qt3DAnimation::Animation::GLTFImporter::Skin>
+    Qt3DAnimation::Animation::GLTFImporter::m_skins' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DAnimation::Animation::GLTFImporter. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<Skin>
+    #      Qt3DAnimation::Animation::GLTFImporter::m_skins
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation12GLTFImporter7m_skins',
+    )
+    return QList[Qt3DAnimation.Animation.GLTFImporter.Skin]._cuteInside(address, self)
+
+  @m_animations.GET
+  def _getM_animations(self) -> QList[Animation]:
+    """
+    Reads Qt's data member
+    'QList<Qt3DAnimation::Animation::GLTFImporter::Animation>
+    Qt3DAnimation::Animation::GLTFImporter::m_animations' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::GLTFImporter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<Animation>
+    #      Qt3DAnimation::Animation::GLTFImporter::m_animations
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation12GLTFImporter12m_animations',
+    )
+    return QList[Qt3DAnimation.Animation.GLTFImporter.Animation]._cuteInside(address, self)
+
+  @m_nodes.GET
+  def _getM_nodes(self) -> QList[Node]:
+    """
+    Reads Qt's data member
+    'QList<Qt3DAnimation::Animation::GLTFImporter::Node>
+    Qt3DAnimation::Animation::GLTFImporter::m_nodes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DAnimation::Animation::GLTFImporter. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<Node>
+    #      Qt3DAnimation::Animation::GLTFImporter::m_nodes
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation12GLTFImporter7m_nodes',
+    )
+    return QList[Qt3DAnimation.Animation.GLTFImporter.Node]._cuteInside(address, self)
+
+  def animations(self) -> QList[Animation]:
+    """
+    Calls Qt's 'const QList<Animation>
+    Qt3DAnimation::Animation::GLTFImporter::animations() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-gltfimporter.html
+
+    Returns
+    -------
+
+    QList[Animation]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QList<Animation>
+    #      Qt3DAnimation::Animation::GLTFImporter::animations() const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation12GLTFImporter10animationsEv',
+    )
+    return QList[Qt3DAnimation.Animation.GLTFImporter.Animation]._cuteOwning(address)
 
   @overload(int)
   @overload(int, str)
@@ -1668,6 +3459,159 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_json.SET
+  def _setM_json(self, value: QJsonDocument) -> None:
+    """
+    Writes Qt's data member 'QJsonDocument
+    Qt3DAnimation::Animation::GLTFImporter::m_json'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QJsonDocument
+    if not isinstance(value, QJsonDocument):
+      raise TypeException('m_json', value, QJsonDocument)
+    #  writes the data member QJsonDocument
+    #      Qt3DAnimation::Animation::GLTFImporter::m_json
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation12GLTFImporter6m_json',
+        self._valueOf(value),
+    )
+
+  @m_basePath.SET
+  def _setM_basePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Qt3DAnimation::Animation::GLTFImporter::m_basePath'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_basePath', value, str)
+    #  writes the data member QString
+    #      Qt3DAnimation::Animation::GLTFImporter::m_basePath
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation12GLTFImporter10m_basePath',
+        value,
+    )
+
+  @m_bufferDatas.SET
+  def _setM_bufferDatas(self, value: QList[BufferData]) -> None:
+    """
+    Writes Qt's data member
+    'QList<Qt3DAnimation::Animation::GLTFImporter::BufferData>
+    Qt3DAnimation::Animation::GLTFImporter::m_bufferDatas'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.Animation.GLTFImporter.BufferData](value)
+    if not isinstance(value, QList[Qt3DAnimation.Animation.GLTFImporter.BufferData]):
+      raise TypeException(
+          'm_bufferDatas', value, QList[Qt3DAnimation.Animation.GLTFImporter.BufferData])
+    #  writes the data member QList<BufferData>
+    #      Qt3DAnimation::Animation::GLTFImporter::m_bufferDatas
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation12GLTFImporter13m_bufferDatas',
+        self._valueOf(value),
+    )
+
+  @m_bufferViews.SET
+  def _setM_bufferViews(self, value: QList[BufferView]) -> None:
+    """
+    Writes Qt's data member
+    'QList<Qt3DAnimation::Animation::GLTFImporter::BufferView>
+    Qt3DAnimation::Animation::GLTFImporter::m_bufferViews'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.Animation.GLTFImporter.BufferView](value)
+    if not isinstance(value, QList[Qt3DAnimation.Animation.GLTFImporter.BufferView]):
+      raise TypeException(
+          'm_bufferViews', value, QList[Qt3DAnimation.Animation.GLTFImporter.BufferView])
+    #  writes the data member QList<BufferView>
+    #      Qt3DAnimation::Animation::GLTFImporter::m_bufferViews
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation12GLTFImporter13m_bufferViews',
+        self._valueOf(value),
+    )
+
+  @m_accessors.SET
+  def _setM_accessors(self, value: QList[AccessorData]) -> None:
+    """
+    Writes Qt's data member
+    'QList<Qt3DAnimation::Animation::GLTFImporter::AccessorData>
+    Qt3DAnimation::Animation::GLTFImporter::m_accessors'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.Animation.GLTFImporter.AccessorData](value)
+    if not isinstance(value, QList[Qt3DAnimation.Animation.GLTFImporter.AccessorData]):
+      raise TypeException(
+          'm_accessors', value, QList[Qt3DAnimation.Animation.GLTFImporter.AccessorData])
+    #  writes the data member QList<AccessorData>
+    #      Qt3DAnimation::Animation::GLTFImporter::m_accessors
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation12GLTFImporter11m_accessors',
+        self._valueOf(value),
+    )
+
+  @m_skins.SET
+  def _setM_skins(self, value: QList[Skin]) -> None:
+    """
+    Writes Qt's data member
+    'QList<Qt3DAnimation::Animation::GLTFImporter::Skin>
+    Qt3DAnimation::Animation::GLTFImporter::m_skins'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.Animation.GLTFImporter.Skin](value)
+    if not isinstance(value, QList[Qt3DAnimation.Animation.GLTFImporter.Skin]):
+      raise TypeException(
+          'm_skins', value, QList[Qt3DAnimation.Animation.GLTFImporter.Skin])
+    #  writes the data member QList<Skin>
+    #      Qt3DAnimation::Animation::GLTFImporter::m_skins
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation12GLTFImporter7m_skins',
+        self._valueOf(value),
+    )
+
+  @m_animations.SET
+  def _setM_animations(self, value: QList[Animation]) -> None:
+    """
+    Writes Qt's data member
+    'QList<Qt3DAnimation::Animation::GLTFImporter::Animation>
+    Qt3DAnimation::Animation::GLTFImporter::m_animations'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.Animation.GLTFImporter.Animation](value)
+    if not isinstance(value, QList[Qt3DAnimation.Animation.GLTFImporter.Animation]):
+      raise TypeException(
+          'm_animations', value, QList[Qt3DAnimation.Animation.GLTFImporter.Animation])
+    #  writes the data member QList<Animation>
+    #      Qt3DAnimation::Animation::GLTFImporter::m_animations
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation12GLTFImporter12m_animations',
+        self._valueOf(value),
+    )
+
+  @m_nodes.SET
+  def _setM_nodes(self, value: QList[Node]) -> None:
+    """
+    Writes Qt's data member
+    'QList<Qt3DAnimation::Animation::GLTFImporter::Node>
+    Qt3DAnimation::Animation::GLTFImporter::m_nodes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.Animation.GLTFImporter.Node](value)
+    if not isinstance(value, QList[Qt3DAnimation.Animation.GLTFImporter.Node]):
+      raise TypeException(
+          'm_nodes', value, QList[Qt3DAnimation.Animation.GLTFImporter.Node])
+    #  writes the data member QList<Node>
+    #      Qt3DAnimation::Animation::GLTFImporter::m_nodes
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation12GLTFImporter7m_nodes',
+        self._valueOf(value),
+    )
+
   @overload(str)
   def setBasePath(self, path: str) -> None:
     """
@@ -1724,6 +3668,18 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> GLTFImporter:
+    """
+    Gives a new Qt3DAnimation::Animation::GLTFImporter made by Qt's copy
+    constructor: a C++ Qt3DAnimation::Animation::GLTFImporter of its own,
+    which Python owns, holding what this one holds.
+    """
+    return GLTFImporter(self)
+
+  def __deepcopy__(self, memo: dict) -> GLTFImporter:
+    """As '__copy__': C++ copies a Qt3DAnimation::Animation::GLTFImporter whole."""
+    return GLTFImporter(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1741,6 +3697,31 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::GLTFImporter::GLTFImporter()
     self._noteCreation(GLTFImporter, lambda: Rituals.call(
         'ritual_ZN13Qt3DAnimation9Animation12GLTFImporterC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: GLTFImporter) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::GLTFImporter::GLTFImporter(const
+    Qt3DAnimation::Animation::GLTFImporter &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-gltfimporter.html
+
+    Parameters
+    ----------
+
+    other : GLTFImporter
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::Animation::GLTFImporter, which stays Python's own.
+    """
+    #  Qt3DAnimation::Animation::GLTFImporter::GLTFImporter(const
+    #      Qt3DAnimation::Animation::GLTFImporter &other)
+    self._noteCreation(GLTFImporter, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation12GLTFImporterC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1827,19 +3808,6 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
         "Qt3DAnimation::Animation::GLTFImporter::accessorData(int "
         "accessorIndex, int index) const': gives a type Python has no way "
         "to take yet.")
-
-  @staticmethod
-  def animations(*__, **_) -> Never:
-    """
-    Qt's 'const QList<Animation>
-    Qt3DAnimation::Animation::GLTFImporter::animations() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.GLTFImporter.animations' has no cute "
-        "function yet. Qt's 'const QList<Animation> "
-        "Qt3DAnimation::Animation::GLTFImporter::animations() const': gives "
-        "a type Python has no way to take yet.")
 
   @staticmethod
   def createNodeIndexToJointIndexMap(*__, **_) -> Never:

@@ -326,3 +326,13 @@ void ritual_own_ZN12QLottieGroup9applyTrimERK15QLottieTrimPath(
     const QLottieTrimPath *trimmer) {
   self->QLottieGroup::applyTrim(*trimmer);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLottieGroup::QLottieGroup(const QLottieGroup &other)
+extern "C" Q_DECL_EXPORT
+QLottieGroup *ritual_ZN12QLottieGroupC1ERKS_(const QLottieGroup *other) {
+  return new CuteQLottieGroup(*other);
+}

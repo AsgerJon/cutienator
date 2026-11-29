@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..QtCore import QObject
@@ -56,7 +58,9 @@ class Drawer(QObject, QOpenGLFunctions):
   far, 8 names in all: 'metaObject', 'theme', 'font', 'scaledFontSize',
   'drawSelectionObject', 'drawPoint', 'drawLine', 'drawerChanged'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's Drawer that Python can read are
+  attributes, 5 in all: 'm_theme', 'm_textureHelper', 'm_pointbuffer',
+  'm_linebuffer', 'm_scaledFontSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,12 +146,66 @@ class Drawer(QObject, QOpenGLFunctions):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Drawer, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_theme = Field()
+  m_textureHelper = Field()
+  m_pointbuffer = Field()
+  m_linebuffer = Field()
+  m_scaledFontSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_theme.GET
+  def _getM_theme(self) -> Optional[Q3DTheme]:
+    """
+    Reads Qt's data member 'Q3DTheme * Drawer::m_theme'.
+    """
+    #  reads the data member Q3DTheme * Drawer::m_theme
+    address = self.uglySide.call('ritual_get_6Drawer7m_theme')
+    from . import Q3DTheme
+    return Q3DTheme._cuteAt(address)
+
+  @m_textureHelper.GET
+  def _getM_textureHelper(self) -> Optional[TextureHelper]:
+    """
+    Reads Qt's data member 'TextureHelper * Drawer::m_textureHelper'.
+    """
+    #  reads the data member TextureHelper * Drawer::m_textureHelper
+    address = self.uglySide.call('ritual_get_6Drawer15m_textureHelper')
+    from . import TextureHelper
+    return TextureHelper._cuteAt(address)
+
+  @m_pointbuffer.GET
+  def _getM_pointbuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint Drawer::m_pointbuffer'.
+    """
+    #  reads the data member GLuint Drawer::m_pointbuffer
+    return self.uglySide.call('ritual_get_6Drawer13m_pointbuffer')
+
+  @m_linebuffer.GET
+  def _getM_linebuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint Drawer::m_linebuffer'.
+    """
+    #  reads the data member GLuint Drawer::m_linebuffer
+    return self.uglySide.call('ritual_get_6Drawer12m_linebuffer')
+
+  @m_scaledFontSize.GET
+  def _getM_scaledFontSize(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Drawer::m_scaledFontSize'.
+    """
+    #  reads the data member GLfloat Drawer::m_scaledFontSize
+    return self.uglySide.call('ritual_get_6Drawer16m_scaledFontSize')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -214,6 +272,65 @@ class Drawer(QObject, QOpenGLFunctions):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_theme.SET
+  def _setM_theme(self, value: Q3DTheme) -> None:
+    """
+    Writes Qt's data member 'Q3DTheme * Drawer::m_theme'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import Q3DTheme
+    if not isinstance(value, (Q3DTheme, NoneType)):
+      raise TypeException('m_theme', value, Q3DTheme, NoneType)
+    #  writes the data member Q3DTheme * Drawer::m_theme
+    self.uglySide.call('ritual_set_6Drawer7m_theme', self._addressOf(value))
+
+  @m_textureHelper.SET
+  def _setM_textureHelper(self, value: TextureHelper) -> None:
+    """
+    Writes Qt's data member 'TextureHelper * Drawer::m_textureHelper'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import TextureHelper
+    if not isinstance(value, (TextureHelper, NoneType)):
+      raise TypeException('m_textureHelper', value, TextureHelper, NoneType)
+    #  writes the data member TextureHelper * Drawer::m_textureHelper
+    self.uglySide.call(
+        'ritual_set_6Drawer15m_textureHelper', self._addressOf(value),
+    )
+
+  @m_pointbuffer.SET
+  def _setM_pointbuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint Drawer::m_pointbuffer'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pointbuffer', value, int)
+    #  writes the data member GLuint Drawer::m_pointbuffer
+    self.uglySide.call('ritual_set_6Drawer13m_pointbuffer', value)
+
+  @m_linebuffer.SET
+  def _setM_linebuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint Drawer::m_linebuffer'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_linebuffer', value, int)
+    #  writes the data member GLuint Drawer::m_linebuffer
+    self.uglySide.call('ritual_set_6Drawer12m_linebuffer', value)
+
+  @m_scaledFontSize.SET
+  def _setM_scaledFontSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat Drawer::m_scaledFontSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaledFontSize', value, int, float)
+    #  writes the data member GLfloat Drawer::m_scaledFontSize
+    self.uglySide.call('ritual_set_6Drawer16m_scaledFontSize', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

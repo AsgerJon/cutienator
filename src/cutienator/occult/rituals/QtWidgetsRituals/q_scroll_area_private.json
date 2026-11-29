@@ -14,6 +14,18 @@
     "ritual_ZN18QScrollAreaPrivate20updateWidgetPositionEv": [
       "nothing", "address"
     ],
-    "ritual_take_QScrollAreaPrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_QScrollAreaPrivate": ["bool", "address", "chars", "address"],
+    "ritual_get_18QScrollAreaPrivate10widgetSize": ["address", "address"],
+    "ritual_set_18QScrollAreaPrivate10widgetSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QScrollAreaPrivate9resizable": ["bool", "address"],
+    "ritual_set_18QScrollAreaPrivate9resizable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QScrollAreaPrivate9alignment": ["int", "address"],
+    "ritual_set_18QScrollAreaPrivate9alignment": [
+      "nothing", "address", "int"
+    ]
   }
 }

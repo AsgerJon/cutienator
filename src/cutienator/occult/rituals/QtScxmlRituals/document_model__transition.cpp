@@ -256,3 +256,124 @@ void ritual_own_ZN13DocumentModel10Transition6acceptEPNS_11NodeVisitorE(
     DocumentModel::NodeVisitor *visitor) {
   self->DocumentModel::Transition::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringList DocumentModel::Transition::events
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_13DocumentModel10Transition6events(
+    DocumentModel::Transition *self) {
+  return &self->events;
+}
+
+//  writes the data member QStringList DocumentModel::Transition::events
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel10Transition6events(
+    DocumentModel::Transition *self,
+    const QList<QString> *value) {
+  self->events = *value;
+}
+
+//  reads the data member QStringList DocumentModel::Transition::targets
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_13DocumentModel10Transition7targets(
+    DocumentModel::Transition *self) {
+  return &self->targets;
+}
+
+//  writes the data member QStringList DocumentModel::Transition::targets
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel10Transition7targets(
+    DocumentModel::Transition *self,
+    const QList<QString> *value) {
+  self->targets = *value;
+}
+
+//  reads the data member InstructionSequence
+//      DocumentModel::Transition::instructionsOnTransition
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::Instruction *> *ritual_get_13DocumentModel10Transition24instructionsOnTransition(
+    DocumentModel::Transition *self) {
+  return &self->instructionsOnTransition;
+}
+
+//  writes the data member InstructionSequence
+//      DocumentModel::Transition::instructionsOnTransition
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel10Transition24instructionsOnTransition(
+    DocumentModel::Transition *self,
+    const QList<DocumentModel::Instruction *> *value) {
+  self->instructionsOnTransition = *value;
+}
+
+//  reads the data member Type DocumentModel::Transition::type
+extern "C" Q_DECL_EXPORT
+DocumentModel::Transition::Type ritual_get_13DocumentModel10Transition4type(
+    DocumentModel::Transition *self) {
+  return self->type;
+}
+
+//  writes the data member Type DocumentModel::Transition::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel10Transition4type(
+    DocumentModel::Transition *self,
+    DocumentModel::Transition::Type value) {
+  self->type = value;
+}
+
+//  reads the data member QList<AbstractState *>
+//      DocumentModel::Transition::targetStates
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::AbstractState *> *ritual_get_13DocumentModel10Transition12targetStates(
+    DocumentModel::Transition *self) {
+  return &self->targetStates;
+}
+
+//  writes the data member QList<AbstractState *>
+//      DocumentModel::Transition::targetStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel10Transition12targetStates(
+    DocumentModel::Transition *self,
+    const QList<DocumentModel::AbstractState *> *value) {
+  self->targetStates = *value;
+}
+
+//  QList<DocumentModel::Transition *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::Transition *> *ritual_list_make_DocumentModel__Transition_ptr() {
+  return new QList<DocumentModel::Transition *>();
+}
+
+//  void QList<DocumentModel::Transition *>::append(const
+//      DocumentModel::Transition * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_DocumentModel__Transition_ptr(
+    QList<DocumentModel::Transition *> *self,
+    DocumentModel::Transition *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<DocumentModel::Transition *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_DocumentModel__Transition_ptr(
+    const QList<DocumentModel::Transition *> *self) {
+  return self->size();
+}
+
+//  const DocumentModel::Transition * &QList<DocumentModel::Transition
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+DocumentModel::Transition *ritual_list_at_DocumentModel__Transition_ptr(
+    const QList<DocumentModel::Transition *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<DocumentModel::Transition *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_DocumentModel__Transition_ptr(
+    QList<DocumentModel::Transition *> *self) {
+  delete self;
+}

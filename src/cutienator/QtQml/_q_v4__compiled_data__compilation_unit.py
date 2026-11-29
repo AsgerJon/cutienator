@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -62,7 +64,11 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
   'valueTypesAreCopied', 'valueTypesAreAddressable',
   'valueTypesAreAssertable', 'componentsAreBound', 'isESModule',
   'isSharedLibrary', 'qmlTypeForComponent', 'metaType'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QV4::CompiledData::CompilationUnit that Python can read are attributes, 9
+  in all: 'data', 'qmlData', 'dynamicStrings', 'aotCompiledFunctions',
+  'constants', 'resolvedTypes', 'qmlType', 'm_fileName', 'm_finalUrlString';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,6 +104,9 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     CompiledObject *object) const': names
     'QV4::CompiledData::CompilationUnit::CompiledObject', which has no cute
     class yet.
+  - Qt's 'reads the data member LookupValidationFn
+    QV4::CompiledData::CompilationUnit::validateLookupSignatures': gives a
+    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -157,9 +166,11 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's
     QV4::CompiledData::CompilationUnit::FunctionIterator that has a ritual
-    and that Python can call so far, 2 names in all: '__eq__', '__ne__'. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    and that Python can call so far, 2 names in all: '__eq__', '__ne__'. It
+    can be made from Python, in 1 way; see '__init__'. The data members of
+    Qt's QV4::CompiledData::CompilationUnit::FunctionIterator that Python can
+    read are attributes, 2 in all: 'unit', 'index'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -179,6 +190,9 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
       ~FunctionIterator()': the destructor: Python removes its C++
       QV4::CompiledData::CompilationUnit::FunctionIterator by it, and has no
       other use for it.
+    - Qt's 'reads the data member const CompiledObject *
+      QV4::CompiledData::CompilationUnit::FunctionIterator::object': gives
+      'const CompiledData::Object', which has no cute class yet.
 
     What to expect
     --------------
@@ -195,9 +209,6 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
       QV4::CompiledData::CompilationUnit::FunctionIterator back gives a copy
       the ritual made for Python, in a new cute
       QV4::CompiledData::CompilationUnit::FunctionIterator.
-    - Each name of Qt's QV4::CompiledData::CompilationUnit::FunctionIterator
-      that has no cute function yet, '__init__', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,6 +235,15 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QV4::CompiledData::CompilationUnit::FunctionIterator, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    unit = Field()
+    index = Field()
 
     #  Virtual Variables
 
@@ -231,9 +251,70 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @unit.GET
+    def _getUnit(self) -> Optional[QV4.CompiledData.Unit]:
+      """
+      Reads Qt's data member 'const QV4::CompiledData::Unit *
+      QV4::CompiledData::CompilationUnit::FunctionIterator::unit'.
+      """
+      #  reads the data member const CompiledData::Unit *
+      #      QV4::CompiledData::CompilationUnit::FunctionIterator::unit
+      address = self.uglySide.call(
+          'ritual_get_3QV412CompiledData15CompilationUnit16FunctionIterator'
+          '4unit',
+      )
+      return QV4.CompiledData.Unit._cuteAt(address)
+
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::CompiledData::CompilationUnit::FunctionIterator::index'.
+      """
+      #  reads the data member int
+      #      QV4::CompiledData::CompilationUnit::FunctionIterator::index
+      return self.uglySide.call(
+          'ritual_get_3QV412CompiledData15CompilationUnit16FunctionIterator'
+          '5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @unit.SET
+    def _setUnit(self, value: QV4.CompiledData.Unit) -> None:
+      """
+      Writes Qt's data member 'const QV4::CompiledData::Unit *
+      QV4::CompiledData::CompilationUnit::FunctionIterator::unit'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QV4.CompiledData.Unit, NoneType)):
+        raise TypeException('unit', value, QV4.CompiledData.Unit, NoneType)
+      #  writes the data member const CompiledData::Unit *
+      #      QV4::CompiledData::CompilationUnit::FunctionIterator::unit
+      self.uglySide.call(
+          'ritual_set_3QV412CompiledData15CompilationUnit16FunctionIterator'
+          '4unit',
+          self._addressOf(value),
+      )
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::CompiledData::CompilationUnit::FunctionIterator::index'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QV4::CompiledData::CompilationUnit::FunctionIterator::index
+      self.uglySide.call(
+          'ritual_set_3QV412CompiledData15CompilationUnit16FunctionIterator'
+          '5index',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,6 +323,19 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> FunctionIterator:
+      """
+      Gives a new QV4::CompiledData::CompilationUnit::FunctionIterator made
+      by Qt's copy constructor: a C++
+      QV4::CompiledData::CompilationUnit::FunctionIterator of its own, which
+      Python owns, holding what this one holds.
+      """
+      return CompilationUnit.FunctionIterator(self)
+
+    def __deepcopy__(self, memo: dict) -> FunctionIterator:
+      """As '__copy__': C++ copies a QV4::CompiledData::CompilationUnit::FunctionIterator whole."""
+      return CompilationUnit.FunctionIterator(self)
 
     @overload(THIS)
     def __eq__(self, rhs: CompilationUnit.FunctionIterator) -> bool:
@@ -317,23 +411,35 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(self, other: CompilationUnit.FunctionIterator) -> None:
       """
-      Qt's 'QV4::CompiledData::CompilationUnit::FunctionIterator::
-      FunctionIterator(const CompiledData::Unit *unit, const CompiledObject
-      *object, int index)': names
-      'QV4::CompiledData::CompilationUnit::CompiledObject', which has no cute
-      class yet.
+      Notes what was given, for Qt's
+      'QV4::CompiledData::CompilationUnit::FunctionIterator::
+      FunctionIterator(const
+      QV4::CompiledData::CompilationUnit::FunctionIterator &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-compileddata-compilationunit-functioniterator.html
+
+      Parameters
+      ----------
+
+      other : CompilationUnit.FunctionIterator
+        Passed on as a value: Qt reads the C++
+        QV4::CompiledData::CompilationUnit::FunctionIterator, which stays
+        Python's own.
       """
-      raise NotImplementedError(
-          "'QV4.CompiledData.CompilationUnit.FunctionIterator.__init__' has "
-          "no cute function yet. Qt's "
-          "'QV4::CompiledData::CompilationUnit::FunctionIterator::FunctionIt"
-          "erator(const CompiledData::Unit *unit, const CompiledObject "
-          "*object, int index)': names "
-          "'QV4::CompiledData::CompilationUnit::CompiledObject', which has "
-          "no cute class yet.")
+      #  QV4::CompiledData::CompilationUnit::FunctionIterator::
+      #      FunctionIterator(const
+      #      QV4::CompiledData::CompilationUnit::FunctionIterator &other)
+      self._noteCreation(
+          CompilationUnit.FunctionIterator, lambda: Rituals.call(
+              'ritual_ZN3QV412CompiledData15CompilationUnit16FunctionIterat'
+              'orC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,8 +477,8 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QV4::CompiledData::CompilationUnit::IdToObjectMap
     that has a ritual and that Python can call so far, 3 names in all:
-    'insert', 'clear', 'contains'. None can be made from Python: one comes
-    out of a function of another class that gives one back.
+    'insert', 'clear', 'contains'. It can be made from Python, in 2 ways; see
+    '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -442,9 +548,65 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> IdToObjectMap:
+      """
+      Gives a new QV4::CompiledData::CompilationUnit::IdToObjectMap made by
+      Qt's copy constructor: a C++
+      QV4::CompiledData::CompilationUnit::IdToObjectMap of its own, which
+      Python owns, holding what this one holds.
+      """
+      return CompilationUnit.IdToObjectMap(self)
+
+    def __deepcopy__(self, memo: dict) -> IdToObjectMap:
+      """As '__copy__': C++ copies a QV4::CompiledData::CompilationUnit::IdToObjectMap whole."""
+      return CompilationUnit.IdToObjectMap(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::CompiledData::CompilationUnit::IdToObjectMap::IdToObjectMap()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-compileddata-compilationunit-idtoobjectmap.html
+      """
+      #  QV4::CompiledData::CompilationUnit::IdToObjectMap::IdToObjectMap()
+      self._noteCreation(CompilationUnit.IdToObjectMap, lambda: Rituals.call(
+          'ritual_ZN3QV412CompiledData15CompilationUnit13IdToObjectMapC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: CompilationUnit.IdToObjectMap) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::CompiledData::CompilationUnit::IdToObjectMap::IdToObjectMap(const
+      QV4::CompiledData::CompilationUnit::IdToObjectMap &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-compileddata-compilationunit-idtoobjectmap.html
+
+      Parameters
+      ----------
+
+      other : CompilationUnit.IdToObjectMap
+        Passed on as a value: Qt reads the C++
+        QV4::CompiledData::CompilationUnit::IdToObjectMap, which stays
+        Python's own.
+      """
+      #  QV4::CompiledData::CompilationUnit::IdToObjectMap::
+      #      IdToObjectMap(const
+      #      QV4::CompiledData::CompilationUnit::IdToObjectMap &other)
+      self._noteCreation(CompilationUnit.IdToObjectMap, lambda: Rituals.call(
+          'ritual_ZN3QV412CompiledData15CompilationUnit13IdToObjectMapC1ERK'
+          'S2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -577,12 +739,154 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::CompiledData::CompilationUnit, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  data = Field()
+  qmlData = Field()
+  dynamicStrings = Field()
+  aotCompiledFunctions = Field()
+  constants = Field()
+  resolvedTypes = Field()
+  qmlType = Field()
+  m_fileName = Field()
+  m_finalUrlString = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.GET
+  def _getData(self) -> Optional[QV4.CompiledData.Unit]:
+    """
+    Reads Qt's data member 'const QV4::CompiledData::Unit *
+    QV4::CompiledData::CompilationUnit::data'.
+    """
+    #  reads the data member const Unit *
+    #      QV4::CompiledData::CompilationUnit::data
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData15CompilationUnit4data',
+    )
+    return QV4.CompiledData.Unit._cuteAt(address)
+
+  @qmlData.GET
+  def _getQmlData(self) -> Optional[QV4.CompiledData.QmlUnit]:
+    """
+    Reads Qt's data member 'const QV4::CompiledData::QmlUnit *
+    QV4::CompiledData::CompilationUnit::qmlData'.
+    """
+    #  reads the data member const QmlUnit *
+    #      QV4::CompiledData::CompilationUnit::qmlData
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData15CompilationUnit7qmlData',
+    )
+    return QV4.CompiledData.QmlUnit._cuteAt(address)
+
+  @dynamicStrings.GET
+  def _getDynamicStrings(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QV4::CompiledData::CompilationUnit::dynamicStrings' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QV4::CompiledData::CompilationUnit. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QStringList
+    #      QV4::CompiledData::CompilationUnit::dynamicStrings
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData15CompilationUnit14dynamicStrings',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @aotCompiledFunctions.GET
+  def _getAotCompiledFunctions(
+      self,
+  ) -> Optional[QQmlPrivate.AOTCompiledFunction]:
+    """
+    Reads Qt's data member 'const QQmlPrivate::AOTCompiledFunction *
+    QV4::CompiledData::CompilationUnit::aotCompiledFunctions'.
+    """
+    #  reads the data member const QQmlPrivate::AOTCompiledFunction *
+    #      QV4::CompiledData::CompilationUnit::aotCompiledFunctions
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData15CompilationUnit20aotCompiledFunctio'
+        'ns',
+    )
+    return QQmlPrivate.AOTCompiledFunction._cuteAt(address)
+
+  @constants.GET
+  def _getConstants(self) -> Optional[QV4.StaticValue]:
+    """
+    Reads Qt's data member 'const QV4::StaticValue *
+    QV4::CompiledData::CompilationUnit::constants'.
+    """
+    #  reads the data member const StaticValue *
+    #      QV4::CompiledData::CompilationUnit::constants
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData15CompilationUnit9constants',
+    )
+    return QV4.StaticValue._cuteAt(address)
+
+  @resolvedTypes.GET
+  def _getResolvedTypes(self) -> QV4.CompiledData.ResolvedTypeReferenceMap:
+    """
+    Reads Qt's data member 'QV4::CompiledData::ResolvedTypeReferenceMap
+    QV4::CompiledData::CompilationUnit::resolvedTypes' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QV4::CompiledData::CompilationUnit. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member ResolvedTypeReferenceMap
+    #      QV4::CompiledData::CompilationUnit::resolvedTypes
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData15CompilationUnit13resolvedTypes',
+    )
+    return QV4.CompiledData.ResolvedTypeReferenceMap._cuteInside(address, self)
+
+  @qmlType.GET
+  def _getQmlType(self) -> QQmlType:
+    """
+    Reads Qt's data member 'QQmlType
+    QV4::CompiledData::CompilationUnit::qmlType' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::CompiledData::CompilationUnit. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QQmlType
+    #      QV4::CompiledData::CompilationUnit::qmlType
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData15CompilationUnit7qmlType',
+    )
+    from . import QQmlType
+    return QQmlType._cuteInside(address, self)
+
+  @m_fileName.GET
+  def _getM_fileName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QV4::CompiledData::CompilationUnit::m_fileName'.
+    """
+    #  reads the data member QString
+    #      QV4::CompiledData::CompilationUnit::m_fileName
+    return self.uglySide.call(
+        'ritual_get_3QV412CompiledData15CompilationUnit10m_fileName',
+    )
+
+  @m_finalUrlString.GET
+  def _getM_finalUrlString(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QV4::CompiledData::CompilationUnit::m_finalUrlString'.
+    """
+    #  reads the data member QString
+    #      QV4::CompiledData::CompilationUnit::m_finalUrlString
+    return self.uglySide.call(
+        'ritual_get_3QV412CompiledData15CompilationUnit16m_finalUrlString',
+    )
 
   def unitData(self) -> Optional[QV4.CompiledData.Unit]:
     """
@@ -1234,6 +1538,162 @@ class CompilationUnit(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.SET
+  def _setData(self, value: QV4.CompiledData.Unit) -> None:
+    """
+    Writes Qt's data member 'const QV4::CompiledData::Unit *
+    QV4::CompiledData::CompilationUnit::data'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.CompiledData.Unit, NoneType)):
+      raise TypeException('data', value, QV4.CompiledData.Unit, NoneType)
+    #  writes the data member const Unit *
+    #      QV4::CompiledData::CompilationUnit::data
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData15CompilationUnit4data',
+        self._addressOf(value),
+    )
+
+  @qmlData.SET
+  def _setQmlData(self, value: QV4.CompiledData.QmlUnit) -> None:
+    """
+    Writes Qt's data member 'const QV4::CompiledData::QmlUnit *
+    QV4::CompiledData::CompilationUnit::qmlData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.CompiledData.QmlUnit, NoneType)):
+      raise TypeException(
+          'qmlData', value, QV4.CompiledData.QmlUnit, NoneType)
+    #  writes the data member const QmlUnit *
+    #      QV4::CompiledData::CompilationUnit::qmlData
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData15CompilationUnit7qmlData',
+        self._addressOf(value),
+    )
+
+  @dynamicStrings.SET
+  def _setDynamicStrings(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QV4::CompiledData::CompilationUnit::dynamicStrings'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('dynamicStrings', value, QStringList)
+    #  writes the data member QStringList
+    #      QV4::CompiledData::CompilationUnit::dynamicStrings
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData15CompilationUnit14dynamicStrings',
+        self._valueOf(value),
+    )
+
+  @aotCompiledFunctions.SET
+  def _setAotCompiledFunctions(
+      self,
+      value: QQmlPrivate.AOTCompiledFunction,
+  ) -> None:
+    """
+    Writes Qt's data member 'const QQmlPrivate::AOTCompiledFunction *
+    QV4::CompiledData::CompilationUnit::aotCompiledFunctions'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlPrivate.AOTCompiledFunction, NoneType)):
+      raise TypeException(
+          'aotCompiledFunctions', value, QQmlPrivate.AOTCompiledFunction, NoneType)
+    #  writes the data member const QQmlPrivate::AOTCompiledFunction *
+    #      QV4::CompiledData::CompilationUnit::aotCompiledFunctions
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData15CompilationUnit20aotCompiledFunctio'
+        'ns',
+        self._addressOf(value),
+    )
+
+  @constants.SET
+  def _setConstants(self, value: QV4.StaticValue) -> None:
+    """
+    Writes Qt's data member 'const QV4::StaticValue *
+    QV4::CompiledData::CompilationUnit::constants'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.StaticValue, NoneType)):
+      raise TypeException('constants', value, QV4.StaticValue, NoneType)
+    #  writes the data member const StaticValue *
+    #      QV4::CompiledData::CompilationUnit::constants
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData15CompilationUnit9constants',
+        self._addressOf(value),
+    )
+
+  @resolvedTypes.SET
+  def _setResolvedTypes(
+      self,
+      value: QV4.CompiledData.ResolvedTypeReferenceMap,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::ResolvedTypeReferenceMap
+    QV4::CompiledData::CompilationUnit::resolvedTypes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.ResolvedTypeReferenceMap):
+      raise TypeException(
+          'resolvedTypes', value, QV4.CompiledData.ResolvedTypeReferenceMap)
+    #  writes the data member ResolvedTypeReferenceMap
+    #      QV4::CompiledData::CompilationUnit::resolvedTypes
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData15CompilationUnit13resolvedTypes',
+        self._valueOf(value),
+    )
+
+  @qmlType.SET
+  def _setQmlType(self, value: QQmlType) -> None:
+    """
+    Writes Qt's data member 'QQmlType
+    QV4::CompiledData::CompilationUnit::qmlType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlType
+    if not isinstance(value, QQmlType):
+      raise TypeException('qmlType', value, QQmlType)
+    #  writes the data member QQmlType
+    #      QV4::CompiledData::CompilationUnit::qmlType
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData15CompilationUnit7qmlType',
+        self._valueOf(value),
+    )
+
+  @m_fileName.SET
+  def _setM_fileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QV4::CompiledData::CompilationUnit::m_fileName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_fileName', value, str)
+    #  writes the data member QString
+    #      QV4::CompiledData::CompilationUnit::m_fileName
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData15CompilationUnit10m_fileName', value,
+    )
+
+  @m_finalUrlString.SET
+  def _setM_finalUrlString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QV4::CompiledData::CompilationUnit::m_finalUrlString'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_finalUrlString', value, str)
+    #  writes the data member QString
+    #      QV4::CompiledData::CompilationUnit::m_finalUrlString
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData15CompilationUnit16m_finalUrlString',
+        value,
+    )
 
   @overload(WAIT['QV4.CompiledData.Unit'])
   @overload(NoneType)

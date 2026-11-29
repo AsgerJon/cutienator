@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -29,7 +30,7 @@ class QXmlStreamAttributes(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QXmlStreamAttributes that has a ritual and that
   Python can call so far, 3 names in all: 'value', 'append', 'hasAttribute'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -197,6 +198,18 @@ class QXmlStreamAttributes(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QXmlStreamAttributes:
+    """
+    Gives a new QXmlStreamAttributes made by Qt's copy constructor: a C++
+    QXmlStreamAttributes of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QXmlStreamAttributes(self)
+
+  def __deepcopy__(self, memo: dict) -> QXmlStreamAttributes:
+    """As '__copy__': C++ copies a QXmlStreamAttributes whole."""
+    return QXmlStreamAttributes(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,6 +227,29 @@ class QXmlStreamAttributes(CuteMixin, metaclass=MetaCute):
     #  QXmlStreamAttributes::QXmlStreamAttributes()
     self._noteCreation(QXmlStreamAttributes, lambda: Rituals.call(
         'ritual_ZN20QXmlStreamAttributesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QXmlStreamAttributes) -> None:
+    """
+    Notes what was given, for Qt's
+    'QXmlStreamAttributes::QXmlStreamAttributes(const QXmlStreamAttributes
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamattributes.html#QXmlStreamAttributes
+
+    Parameters
+    ----------
+
+    other : QXmlStreamAttributes
+      Passed on as a value: Qt reads the C++ QXmlStreamAttributes, which
+      stays Python's own.
+    """
+    #  QXmlStreamAttributes::QXmlStreamAttributes(const QXmlStreamAttributes
+    #      &other)
+    self._noteCreation(QXmlStreamAttributes, lambda: Rituals.call(
+        'ritual_ZN20QXmlStreamAttributesC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

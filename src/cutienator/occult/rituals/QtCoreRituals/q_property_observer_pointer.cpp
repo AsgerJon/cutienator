@@ -212,3 +212,36 @@ void ritual_ZN24QPropertyObserverPointerD1Ev(
     QPropertyObserverPointer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPropertyObserverPointer::QPropertyObserverPointer()
+extern "C" Q_DECL_EXPORT
+QPropertyObserverPointer *ritual_ZN24QPropertyObserverPointerC1Ev() {
+  return new QPropertyObserverPointer();
+}
+
+//  QPropertyObserverPointer::QPropertyObserverPointer(const
+//      QPropertyObserverPointer &other)
+extern "C" Q_DECL_EXPORT
+QPropertyObserverPointer *ritual_ZN24QPropertyObserverPointerC1ERKS_(
+    const QPropertyObserverPointer *other) {
+  return new QPropertyObserverPointer(*other);
+}
+
+//  reads the data member QPropertyObserver * QPropertyObserverPointer::ptr
+extern "C" Q_DECL_EXPORT
+QPropertyObserver *ritual_get_24QPropertyObserverPointer3ptr(
+    QPropertyObserverPointer *self) {
+  return self->ptr;
+}
+
+//  writes the data member QPropertyObserver * QPropertyObserverPointer::ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QPropertyObserverPointer3ptr(
+    QPropertyObserverPointer *self,
+    QPropertyObserver *value) {
+  self->ptr = value;
+}

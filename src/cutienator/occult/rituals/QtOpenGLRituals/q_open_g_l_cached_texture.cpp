@@ -69,3 +69,48 @@ int ritual_ZNK20QOpenGLCachedTexture7optionsEv(
     const QOpenGLCachedTexture *self) {
   return static_cast<int>(self->options().toInt());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QOpenGLCachedTexture::QOpenGLCachedTexture(const QOpenGLCachedTexture
+//      &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLCachedTexture *ritual_ZN20QOpenGLCachedTextureC1ERKS_(
+    const QOpenGLCachedTexture *other) {
+  return new QOpenGLCachedTexture(*other);
+}
+
+//  reads the data member QOpenGLSharedResourceGuard *
+//      QOpenGLCachedTexture::m_resource
+extern "C" Q_DECL_EXPORT
+QOpenGLSharedResourceGuard *ritual_get_20QOpenGLCachedTexture10m_resource(
+    QOpenGLCachedTexture *self) {
+  return self->m_resource;
+}
+
+//  writes the data member QOpenGLSharedResourceGuard *
+//      QOpenGLCachedTexture::m_resource
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLCachedTexture10m_resource(
+    QOpenGLCachedTexture *self,
+    QOpenGLSharedResourceGuard *value) {
+  self->m_resource = value;
+}
+
+//  reads the data member QOpenGLTextureUploader::BindOptions
+//      QOpenGLCachedTexture::m_options
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QOpenGLCachedTexture9m_options(QOpenGLCachedTexture *self) {
+  return static_cast<int>(self->m_options.toInt());
+}
+
+//  writes the data member QOpenGLTextureUploader::BindOptions
+//      QOpenGLCachedTexture::m_options
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLCachedTexture9m_options(
+    QOpenGLCachedTexture *self,
+    int value) {
+  self->m_options = QFlags<QOpenGLTextureUploader::BindOption>::fromInt(value);
+}

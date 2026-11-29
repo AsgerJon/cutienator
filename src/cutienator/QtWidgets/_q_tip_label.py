@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -60,7 +62,9 @@ class QTipLabel(QLabel):
   'restartExpireTimer', 'tipChanged', 'placeTip', 'getTipScreen',
   'timerEvent', 'paintEvent', 'mouseMoveEvent', 'resizeEvent',
   'styleSheetParentDestroyed'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QTipLabel that Python can read are
+  attributes, 4 in all: 'styleSheetParent', 'widget', 'rect', 'fadingOut';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -191,12 +195,59 @@ class QTipLabel(QLabel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTipLabel, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  styleSheetParent = Field()
+  widget = Field()
+  rect = Field()
+  fadingOut = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @styleSheetParent.GET
+  def _getStyleSheetParent(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QTipLabel::styleSheetParent'.
+    """
+    #  reads the data member QWidget * QTipLabel::styleSheetParent
+    address = self.uglySide.call('ritual_get_9QTipLabel16styleSheetParent')
+    return QWidget._cuteAt(address)
+
+  @widget.GET
+  def _getWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QTipLabel::widget'.
+    """
+    #  reads the data member QWidget * QTipLabel::widget
+    address = self.uglySide.call('ritual_get_9QTipLabel6widget')
+    return QWidget._cuteAt(address)
+
+  @rect.GET
+  def _getRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QTipLabel::rect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QTipLabel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QTipLabel::rect
+    address = self.uglySide.call('ritual_get_9QTipLabel4rect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @fadingOut.GET
+  def _getFadingOut(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTipLabel::fadingOut'.
+    """
+    #  reads the data member bool QTipLabel::fadingOut
+    return self.uglySide.call('ritual_get_9QTipLabel9fadingOut')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -219,6 +270,55 @@ class QTipLabel(QLabel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @styleSheetParent.SET
+  def _setStyleSheetParent(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QTipLabel::styleSheetParent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('styleSheetParent', value, QWidget, NoneType)
+    #  writes the data member QWidget * QTipLabel::styleSheetParent
+    self.uglySide.call(
+        'ritual_set_9QTipLabel16styleSheetParent', self._addressOf(value),
+    )
+
+  @widget.SET
+  def _setWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QTipLabel::widget'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('widget', value, QWidget, NoneType)
+    #  writes the data member QWidget * QTipLabel::widget
+    self.uglySide.call(
+        'ritual_set_9QTipLabel6widget', self._addressOf(value),
+    )
+
+  @rect.SET
+  def _setRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QTipLabel::rect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('rect', value, QRect)
+    #  writes the data member QRect QTipLabel::rect
+    self.uglySide.call('ritual_set_9QTipLabel4rect', self._valueOf(value))
+
+  @fadingOut.SET
+  def _setFadingOut(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTipLabel::fadingOut'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fadingOut', value, bool)
+    #  writes the data member bool QTipLabel::fadingOut
+    self.uglySide.call('ritual_set_9QTipLabel9fadingOut', value)
 
   @overload(QWidget, QRect)
   @overload(NoneType, QRect)

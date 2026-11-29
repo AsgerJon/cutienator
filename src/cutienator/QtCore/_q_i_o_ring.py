@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -36,7 +38,11 @@ class QIORing(CuteMixin, metaclass=MetaCute):
   so far, 8 names in all: 'sharedInstance', 'ensureInitialized',
   'supportsOperation', 'submitRequests', 'submissionQueueSize',
   'completionQueueSize', 'initializeIORing', 'isResultFailure'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QIORing that Python can read are attributes, 10 in all: 'sqEntries',
+  'cqEntries', 'inFlightRequests', 'unstagedRequests', 'stagePending',
+  'preparingRequests', 'ongoingSplitOperations', 'flushInProgress',
+  'io_uringFd', 'eventDescriptor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,6 +63,22 @@ class QIORing(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QIORing::finalizeReadWriteCompletion(GenericRequestType
     *request, ReadWriteStatus rwstatus)': names
     'QIORing::GenericRequestType', which has no cute class yet.
+  - Qt's 'reads the data member void * QIORing::submissionQueue': gives
+    'void', which has no cute class yet.
+  - Qt's 'reads the data member io_uring_sqe *
+    QIORing::submissionQueueEntries': gives 'io_uring_sqe', which has no cute
+    class yet.
+  - Qt's 'reads the data member const io_uring_cqe *
+    QIORing::completionQueueEntries': gives 'io_uring_cqe', which has no cute
+    class yet.
+  - Qt's 'reads the data member const quint32 * QIORing::sqHead': gives
+    'unsigned int', which has no cute class yet.
+  - Qt's 'reads the data member const quint32 * QIORing::sqIndexMask': gives
+    'unsigned int', which has no cute class yet.
+  - Qt's 'reads the data member const quint32 * QIORing::cqTail': gives
+    'unsigned int', which has no cute class yet.
+  - Qt's 'reads the data member const quint32 * QIORing::cqIndexMask': gives
+    'unsigned int', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -158,12 +180,107 @@ class QIORing(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QIORing, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  sqEntries = Field()
+  cqEntries = Field()
+  inFlightRequests = Field()
+  unstagedRequests = Field()
+  stagePending = Field()
+  preparingRequests = Field()
+  ongoingSplitOperations = Field()
+  flushInProgress = Field()
+  io_uringFd = Field()
+  eventDescriptor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sqEntries.GET
+  def _getSqEntries(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QIORing::sqEntries'.
+    """
+    #  reads the data member quint32 QIORing::sqEntries
+    return self.uglySide.call('ritual_get_7QIORing9sqEntries')
+
+  @cqEntries.GET
+  def _getCqEntries(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QIORing::cqEntries'.
+    """
+    #  reads the data member quint32 QIORing::cqEntries
+    return self.uglySide.call('ritual_get_7QIORing9cqEntries')
+
+  @inFlightRequests.GET
+  def _getInFlightRequests(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QIORing::inFlightRequests'.
+    """
+    #  reads the data member quint32 QIORing::inFlightRequests
+    return self.uglySide.call('ritual_get_7QIORing16inFlightRequests')
+
+  @unstagedRequests.GET
+  def _getUnstagedRequests(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QIORing::unstagedRequests'.
+    """
+    #  reads the data member quint32 QIORing::unstagedRequests
+    return self.uglySide.call('ritual_get_7QIORing16unstagedRequests')
+
+  @stagePending.GET
+  def _getStagePending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QIORing::stagePending'.
+    """
+    #  reads the data member bool QIORing::stagePending
+    return self.uglySide.call('ritual_get_7QIORing12stagePending')
+
+  @preparingRequests.GET
+  def _getPreparingRequests(self) -> bool:
+    """
+    Reads Qt's data member 'bool QIORing::preparingRequests'.
+    """
+    #  reads the data member bool QIORing::preparingRequests
+    return self.uglySide.call('ritual_get_7QIORing17preparingRequests')
+
+  @ongoingSplitOperations.GET
+  def _getOngoingSplitOperations(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QIORing::ongoingSplitOperations'.
+    """
+    #  reads the data member qsizetype QIORing::ongoingSplitOperations
+    return self.uglySide.call('ritual_get_7QIORing22ongoingSplitOperations')
+
+  @flushInProgress.GET
+  def _getFlushInProgress(self) -> bool:
+    """
+    Reads Qt's data member 'bool QIORing::flushInProgress'.
+    """
+    #  reads the data member bool QIORing::flushInProgress
+    return self.uglySide.call('ritual_get_7QIORing15flushInProgress')
+
+  @io_uringFd.GET
+  def _getIo_uringFd(self) -> int:
+    """
+    Reads Qt's data member 'int QIORing::io_uringFd'.
+    """
+    #  reads the data member int QIORing::io_uringFd
+    return self.uglySide.call('ritual_get_7QIORing10io_uringFd')
+
+  @eventDescriptor.GET
+  def _getEventDescriptor(self) -> int:
+    """
+    Reads Qt's data member 'int QIORing::eventDescriptor'.
+    """
+    #  reads the data member int QIORing::eventDescriptor
+    return self.uglySide.call('ritual_get_7QIORing15eventDescriptor')
 
   def submissionQueueSize(self) -> int:
     """
@@ -186,6 +303,116 @@ class QIORing(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sqEntries.SET
+  def _setSqEntries(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QIORing::sqEntries'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sqEntries', value, int)
+    #  writes the data member quint32 QIORing::sqEntries
+    self.uglySide.call('ritual_set_7QIORing9sqEntries', value)
+
+  @cqEntries.SET
+  def _setCqEntries(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QIORing::cqEntries'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cqEntries', value, int)
+    #  writes the data member quint32 QIORing::cqEntries
+    self.uglySide.call('ritual_set_7QIORing9cqEntries', value)
+
+  @inFlightRequests.SET
+  def _setInFlightRequests(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QIORing::inFlightRequests'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inFlightRequests', value, int)
+    #  writes the data member quint32 QIORing::inFlightRequests
+    self.uglySide.call('ritual_set_7QIORing16inFlightRequests', value)
+
+  @unstagedRequests.SET
+  def _setUnstagedRequests(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QIORing::unstagedRequests'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('unstagedRequests', value, int)
+    #  writes the data member quint32 QIORing::unstagedRequests
+    self.uglySide.call('ritual_set_7QIORing16unstagedRequests', value)
+
+  @stagePending.SET
+  def _setStagePending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QIORing::stagePending'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('stagePending', value, bool)
+    #  writes the data member bool QIORing::stagePending
+    self.uglySide.call('ritual_set_7QIORing12stagePending', value)
+
+  @preparingRequests.SET
+  def _setPreparingRequests(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QIORing::preparingRequests'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('preparingRequests', value, bool)
+    #  writes the data member bool QIORing::preparingRequests
+    self.uglySide.call('ritual_set_7QIORing17preparingRequests', value)
+
+  @ongoingSplitOperations.SET
+  def _setOngoingSplitOperations(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QIORing::ongoingSplitOperations'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('ongoingSplitOperations', value, int)
+    #  writes the data member qsizetype QIORing::ongoingSplitOperations
+    self.uglySide.call('ritual_set_7QIORing22ongoingSplitOperations', value)
+
+  @flushInProgress.SET
+  def _setFlushInProgress(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QIORing::flushInProgress'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('flushInProgress', value, bool)
+    #  writes the data member bool QIORing::flushInProgress
+    self.uglySide.call('ritual_set_7QIORing15flushInProgress', value)
+
+  @io_uringFd.SET
+  def _setIo_uringFd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QIORing::io_uringFd'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('io_uringFd', value, int)
+    #  writes the data member int QIORing::io_uringFd
+    self.uglySide.call('ritual_set_7QIORing10io_uringFd', value)
+
+  @eventDescriptor.SET
+  def _setEventDescriptor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QIORing::eventDescriptor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('eventDescriptor', value, int)
+    #  writes the data member int QIORing::eventDescriptor
+    self.uglySide.call('ritual_set_7QIORing15eventDescriptor', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

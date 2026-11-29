@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +50,11 @@ class QWindowsStylePrivate(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 7 names in all: 'q_func',
   'pixelMetricFromSystemDp', 'fixedPixelMetric', 'devicePixelRatio',
   'nativeMetricScaleFactor', 'isDarkMode', 'appDevicePixelRatio'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQC2::QWindowsStylePrivate that Python can read are attributes, 6 in all:
+  'menuBarTimer', 'inactiveCaptionText', 'activeCaptionColor',
+  'activeGradientCaptionColor', 'inactiveCaptionColor',
+  'inactiveGradientCaptionColor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -274,6 +280,17 @@ class QWindowsStylePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QWindowsStylePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  menuBarTimer = Field()
+  inactiveCaptionText = Field()
+  activeCaptionColor = Field()
+  activeGradientCaptionColor = Field()
+  inactiveCaptionColor = Field()
+  inactiveGradientCaptionColor = Field()
 
   #  Virtual Variables
 
@@ -281,9 +298,201 @@ class QWindowsStylePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @menuBarTimer.GET
+  def _getMenuBarTimer(self) -> int:
+    """
+    Reads Qt's data member 'int QQC2::QWindowsStylePrivate::menuBarTimer'.
+    """
+    #  reads the data member int QQC2::QWindowsStylePrivate::menuBarTimer
+    return self.uglySide.call(
+        'ritual_get_4QQC220QWindowsStylePrivate12menuBarTimer',
+    )
+
+  @inactiveCaptionText.GET
+  def _getInactiveCaptionText(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QQC2::QWindowsStylePrivate::inactiveCaptionText' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQC2::QWindowsStylePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      QQC2::QWindowsStylePrivate::inactiveCaptionText
+    address = self.uglySide.call(
+        'ritual_get_4QQC220QWindowsStylePrivate19inactiveCaptionText',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @activeCaptionColor.GET
+  def _getActiveCaptionColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QQC2::QWindowsStylePrivate::activeCaptionColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQC2::QWindowsStylePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      QQC2::QWindowsStylePrivate::activeCaptionColor
+    address = self.uglySide.call(
+        'ritual_get_4QQC220QWindowsStylePrivate18activeCaptionColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @activeGradientCaptionColor.GET
+  def _getActiveGradientCaptionColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QQC2::QWindowsStylePrivate::activeGradientCaptionColor' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQC2::QWindowsStylePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor
+    #      QQC2::QWindowsStylePrivate::activeGradientCaptionColor
+    address = self.uglySide.call(
+        'ritual_get_4QQC220QWindowsStylePrivate26activeGradientCaptionColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @inactiveCaptionColor.GET
+  def _getInactiveCaptionColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QQC2::QWindowsStylePrivate::inactiveCaptionColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQC2::QWindowsStylePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      QQC2::QWindowsStylePrivate::inactiveCaptionColor
+    address = self.uglySide.call(
+        'ritual_get_4QQC220QWindowsStylePrivate20inactiveCaptionColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @inactiveGradientCaptionColor.GET
+  def _getInactiveGradientCaptionColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QQC2::QWindowsStylePrivate::inactiveGradientCaptionColor' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQC2::QWindowsStylePrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QColor
+    #      QQC2::QWindowsStylePrivate::inactiveGradientCaptionColor
+    address = self.uglySide.call(
+        'ritual_get_4QQC220QWindowsStylePrivate28inactiveGradientCaptionCol'
+        'or',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @menuBarTimer.SET
+  def _setMenuBarTimer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQC2::QWindowsStylePrivate::menuBarTimer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('menuBarTimer', value, int)
+    #  writes the data member int QQC2::QWindowsStylePrivate::menuBarTimer
+    self.uglySide.call(
+        'ritual_set_4QQC220QWindowsStylePrivate12menuBarTimer', value,
+    )
+
+  @inactiveCaptionText.SET
+  def _setInactiveCaptionText(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QQC2::QWindowsStylePrivate::inactiveCaptionText'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('inactiveCaptionText', value, QColor)
+    #  writes the data member QColor
+    #      QQC2::QWindowsStylePrivate::inactiveCaptionText
+    self.uglySide.call(
+        'ritual_set_4QQC220QWindowsStylePrivate19inactiveCaptionText',
+        self._valueOf(value),
+    )
+
+  @activeCaptionColor.SET
+  def _setActiveCaptionColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QQC2::QWindowsStylePrivate::activeCaptionColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('activeCaptionColor', value, QColor)
+    #  writes the data member QColor
+    #      QQC2::QWindowsStylePrivate::activeCaptionColor
+    self.uglySide.call(
+        'ritual_set_4QQC220QWindowsStylePrivate18activeCaptionColor',
+        self._valueOf(value),
+    )
+
+  @activeGradientCaptionColor.SET
+  def _setActiveGradientCaptionColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QQC2::QWindowsStylePrivate::activeGradientCaptionColor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('activeGradientCaptionColor', value, QColor)
+    #  writes the data member QColor
+    #      QQC2::QWindowsStylePrivate::activeGradientCaptionColor
+    self.uglySide.call(
+        'ritual_set_4QQC220QWindowsStylePrivate26activeGradientCaptionColor',
+        self._valueOf(value),
+    )
+
+  @inactiveCaptionColor.SET
+  def _setInactiveCaptionColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QQC2::QWindowsStylePrivate::inactiveCaptionColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('inactiveCaptionColor', value, QColor)
+    #  writes the data member QColor
+    #      QQC2::QWindowsStylePrivate::inactiveCaptionColor
+    self.uglySide.call(
+        'ritual_set_4QQC220QWindowsStylePrivate20inactiveCaptionColor',
+        self._valueOf(value),
+    )
+
+  @inactiveGradientCaptionColor.SET
+  def _setInactiveGradientCaptionColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QQC2::QWindowsStylePrivate::inactiveGradientCaptionColor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('inactiveGradientCaptionColor', value, QColor)
+    #  writes the data member QColor
+    #      QQC2::QWindowsStylePrivate::inactiveGradientCaptionColor
+    self.uglySide.call(
+        'ritual_set_4QQC220QWindowsStylePrivate28inactiveGradientCaptionCol'
+        'or',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

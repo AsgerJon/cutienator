@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime8TailCall4callEPNS_17JSTypesStackFrameEPNS_15ExecutionEngineE": [
       "unsigned long long", "address", "address"
     ],
-    "ritual_ZN3QV47Runtime8TailCallD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime8TailCallD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime8TailCallC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime8TailCallC1ERKS1_": ["address", "address"]
   }
 }

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -55,8 +56,8 @@ class QQuickDesignerSupportStates(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickDesignerSupportStates that has a ritual and
   that Python can call so far, 6 names in all: 'isStateActive',
   'activateState', 'deactivateState', 'changeValueInRevertList',
-  'updateStateBinding', 'resetStateProperty'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'updateStateBinding', 'resetStateProperty'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -361,9 +362,60 @@ class QQuickDesignerSupportStates(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickDesignerSupportStates:
+    """
+    Gives a new QQuickDesignerSupportStates made by Qt's copy constructor: a
+    C++ QQuickDesignerSupportStates of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQuickDesignerSupportStates(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickDesignerSupportStates:
+    """As '__copy__': C++ copies a QQuickDesignerSupportStates whole."""
+    return QQuickDesignerSupportStates(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickDesignerSupportStates::QQuickDesignerSupportStates()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdesignersupportstates.html
+    """
+    #  QQuickDesignerSupportStates::QQuickDesignerSupportStates()
+    self._noteCreation(QQuickDesignerSupportStates, lambda: Rituals.call(
+        'ritual_ZN27QQuickDesignerSupportStatesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickDesignerSupportStates) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickDesignerSupportStates::QQuickDesignerSupportStates(const
+    QQuickDesignerSupportStates &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdesignersupportstates.html
+
+    Parameters
+    ----------
+
+    other : QQuickDesignerSupportStates
+      Passed on as a value: Qt reads the C++ QQuickDesignerSupportStates,
+      which stays Python's own.
+    """
+    #  QQuickDesignerSupportStates::QQuickDesignerSupportStates(const
+    #      QQuickDesignerSupportStates &other)
+    self._noteCreation(QQuickDesignerSupportStates, lambda: Rituals.call(
+        'ritual_ZN27QQuickDesignerSupportStatesC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

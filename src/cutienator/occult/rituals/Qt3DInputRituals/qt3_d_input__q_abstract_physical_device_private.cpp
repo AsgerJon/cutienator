@@ -114,3 +114,27 @@ bool ritual_take_Qt3DInput_QAbstractPhysicalDevicePrivate(
     void *call) {
   return static_cast<CuteQt3DInput_QAbstractPhysicalDevicePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DInput/qaxissetting.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QAxisSetting *>
+//      Qt3DInput::QAbstractPhysicalDevicePrivate::m_axisSettings
+extern "C" Q_DECL_EXPORT
+QList<Qt3DInput::QAxisSetting *> *ritual_get_9Qt3DInput30QAbstractPhysicalDevicePrivate14m_axisSettings(
+    Qt3DInput::QAbstractPhysicalDevicePrivate *self) {
+  return &self->m_axisSettings;
+}
+
+//  writes the data member QList<QAxisSetting *>
+//      Qt3DInput::QAbstractPhysicalDevicePrivate::m_axisSettings
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput30QAbstractPhysicalDevicePrivate14m_axisSettings(
+    Qt3DInput::QAbstractPhysicalDevicePrivate *self,
+    const QList<Qt3DInput::QAxisSetting *> *value) {
+  self->m_axisSettings = *value;
+}

@@ -665,3 +665,28 @@ void ritual_own_ZN26QQuickPlatformFolderDialog4hideEv(
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  reads the data member QQuickFolderDialogImpl *
+//      QQuickPlatformFolderDialog::m_dialog
+extern "C" Q_DECL_EXPORT
+QQuickFolderDialogImpl *ritual_get_26QQuickPlatformFolderDialog8m_dialog(
+    QQuickPlatformFolderDialog *self) {
+  return self->m_dialog;
+}
+
+//  writes the data member QQuickFolderDialogImpl *
+//      QQuickPlatformFolderDialog::m_dialog
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPlatformFolderDialog8m_dialog(
+    QQuickPlatformFolderDialog *self,
+    QQuickFolderDialogImpl *value) {
+  self->m_dialog = value;
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

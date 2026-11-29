@@ -9,6 +9,15 @@
     "ritual_ZN10Qt3DRender6Render11LightSourceC1EPKNS0_6EntityERKSt6vectorIPNS0_5LightESaIS7_EE": [
       "address", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender6Render11LightSourceD1Ev": ["nothing", "address"]
+    "ritual_ZN10Qt3DRender6Render11LightSourceD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender6Render11LightSourceC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render11LightSource6entity": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render11LightSource6entity": [
+      "nothing", "address", "address"
+    ]
   }
 }

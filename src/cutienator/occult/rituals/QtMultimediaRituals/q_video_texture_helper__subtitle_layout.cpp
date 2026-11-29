@@ -37,3 +37,47 @@ QImage *ritual_ZNK19QVideoTextureHelper14SubtitleLayout7toImageEv(
     const QVideoTextureHelper::SubtitleLayout *self) {
   return new QImage(self->toImage());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+
+//  QVideoTextureHelper::SubtitleLayout::SubtitleLayout()
+extern "C" Q_DECL_EXPORT
+QVideoTextureHelper::SubtitleLayout *ritual_ZN19QVideoTextureHelper14SubtitleLayoutC1Ev() {
+  return new QVideoTextureHelper::SubtitleLayout();
+}
+
+//  reads the data member QSize
+//      QVideoTextureHelper::SubtitleLayout::videoSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_19QVideoTextureHelper14SubtitleLayout9videoSize(
+    QVideoTextureHelper::SubtitleLayout *self) {
+  return &self->videoSize;
+}
+
+//  writes the data member QSize
+//      QVideoTextureHelper::SubtitleLayout::videoSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoTextureHelper14SubtitleLayout9videoSize(
+    QVideoTextureHelper::SubtitleLayout *self,
+    const QSize *value) {
+  self->videoSize = *value;
+}
+
+//  reads the data member QRectF QVideoTextureHelper::SubtitleLayout::bounds
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_19QVideoTextureHelper14SubtitleLayout6bounds(
+    QVideoTextureHelper::SubtitleLayout *self) {
+  return &self->bounds;
+}
+
+//  writes the data member QRectF QVideoTextureHelper::SubtitleLayout::bounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoTextureHelper14SubtitleLayout6bounds(
+    QVideoTextureHelper::SubtitleLayout *self,
+    const QRectF *value) {
+  self->bounds = *value;
+}

@@ -106,3 +106,39 @@ void ritual_own_ZN10Qt3DRender21QTextureLoaderPrivate8setSceneEPN8Qt3DCore6QScen
     Qt3DCore::QScene *scene) {
   self->Qt3DRender::QTextureLoaderPrivate::setScene(scene);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+
+//  reads the data member QUrl Qt3DRender::QTextureLoaderPrivate::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_10Qt3DRender21QTextureLoaderPrivate8m_source(
+    Qt3DRender::QTextureLoaderPrivate *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl Qt3DRender::QTextureLoaderPrivate::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QTextureLoaderPrivate8m_source(
+    Qt3DRender::QTextureLoaderPrivate *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member bool Qt3DRender::QTextureLoaderPrivate::m_mirrored
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender21QTextureLoaderPrivate10m_mirrored(
+    Qt3DRender::QTextureLoaderPrivate *self) {
+  return self->m_mirrored;
+}
+
+//  writes the data member bool Qt3DRender::QTextureLoaderPrivate::m_mirrored
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QTextureLoaderPrivate10m_mirrored(
+    Qt3DRender::QTextureLoaderPrivate *self,
+    bool value) {
+  self->m_mirrored = value;
+}

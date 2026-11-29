@@ -106,6 +106,31 @@
     ],
     "ritual_ZN11QDataStream9readBytesERPcRx": [
       "address", "address", "address", "address"
+    ],
+    "ritual_get_11QDataStream1d": ["address", "address"],
+    "ritual_get_11QDataStream3dev": ["address", "address"],
+    "ritual_set_11QDataStream3dev": ["nothing", "address", "address"],
+    "ritual_get_11QDataStream6owndev": ["bool", "address"],
+    "ritual_set_11QDataStream6owndev": ["nothing", "address", "bool"],
+    "ritual_get_11QDataStream6noswap": ["bool", "address"],
+    "ritual_set_11QDataStream6noswap": ["nothing", "address", "bool"],
+    "ritual_get_11QDataStream11fpPrecision": ["unsigned char", "address"],
+    "ritual_set_11QDataStream11fpPrecision": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QDataStream8q_status": ["unsigned char", "address"],
+    "ritual_set_11QDataStream8q_status": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QDataStream9byteorder": ["int", "address"],
+    "ritual_set_11QDataStream9byteorder": ["nothing", "address", "int"],
+    "ritual_get_11QDataStream3ver": ["int", "address"],
+    "ritual_set_11QDataStream3ver": ["nothing", "address", "int"],
+    "ritual_get_11QDataStream16transactionDepth": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QDataStream16transactionDepth": [
+      "nothing", "address", "unsigned short"
     ]
   }
 }

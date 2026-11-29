@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from . import QQmlJS
@@ -50,7 +52,11 @@ class PatternElement(CuteMixin, metaclass=MetaCute):
   'lastSourceLocation', 'elementList', 'propertyList',
   'isVariableDeclaration', 'isLexicallyScoped', 'boundNames'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QQmlJS::AST::PatternElement that Python
+  can read are attributes, 9 in all: 'identifierToken', 'equalToken',
+  'bindingIdentifier', 'type', 'typeAnnotation', 'declarationKindToken',
+  'scope', 'isForDeclaration', 'isInjectedSignalParameter'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +75,12 @@ class PatternElement(CuteMixin, metaclass=MetaCute):
     const': gives 'QQmlJS::AST::ExpressionNode', which has no cute class yet.
   - Qt's 'Pattern *QQmlJS::AST::PatternElement::destructuringPattern()
     const': gives 'QQmlJS::AST::Pattern', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::PatternElement::bindingTarget': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::PatternElement::initializer': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
 
   What to expect
   --------------
@@ -150,12 +162,143 @@ class PatternElement(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::PatternElement, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  identifierToken = Field()
+  equalToken = Field()
+  bindingIdentifier = Field()
+  type = Field()
+  typeAnnotation = Field()
+  declarationKindToken = Field()
+  scope = Field()
+  isForDeclaration = Field()
+  isInjectedSignalParameter = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @identifierToken.GET
+  def _getIdentifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::PatternElement::identifierToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::PatternElement. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::PatternElement::identifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14PatternElement15identifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @equalToken.GET
+  def _getEqualToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::PatternElement::equalToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::PatternElement. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::PatternElement::equalToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14PatternElement10equalToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @bindingIdentifier.GET
+  def _getBindingIdentifier(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    QQmlJS::AST::PatternElement::bindingIdentifier'.
+    """
+    #  reads the data member QStringView
+    #      QQmlJS::AST::PatternElement::bindingIdentifier
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14PatternElement17bindingIdentifier',
+    )
+
+  @type.GET
+  def _getType(self) -> Type:
+    """
+    Reads Qt's data member 'QQmlJS::AST::PatternElement::Type
+    QQmlJS::AST::PatternElement::type'.
+    """
+    #  reads the data member Type QQmlJS::AST::PatternElement::type
+    return PatternElement.Type(self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14PatternElement4type',
+    ))
+
+  @typeAnnotation.GET
+  def _getTypeAnnotation(self) -> Optional[QQmlJS.AST.TypeAnnotation]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::TypeAnnotation *
+    QQmlJS::AST::PatternElement::typeAnnotation'.
+    """
+    #  reads the data member TypeAnnotation *
+    #      QQmlJS::AST::PatternElement::typeAnnotation
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14PatternElement14typeAnnotation',
+    )
+    return QQmlJS.AST.TypeAnnotation._cuteAt(address)
+
+  @declarationKindToken.GET
+  def _getDeclarationKindToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::PatternElement::declarationKindToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::PatternElement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::PatternElement::declarationKindToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14PatternElement20declarationKindToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @scope.GET
+  def _getScope(self) -> QQmlJS.AST.VariableScope:
+    """
+    Reads Qt's data member 'QQmlJS::AST::VariableScope
+    QQmlJS::AST::PatternElement::scope'.
+    """
+    #  reads the data member VariableScope QQmlJS::AST::PatternElement::scope
+    return QQmlJS.AST.VariableScope(self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14PatternElement5scope',
+    ))
+
+  @isForDeclaration.GET
+  def _getIsForDeclaration(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlJS::AST::PatternElement::isForDeclaration'.
+    """
+    #  reads the data member bool
+    #      QQmlJS::AST::PatternElement::isForDeclaration
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14PatternElement16isForDeclaration',
+    )
+
+  @isInjectedSignalParameter.GET
+  def _getIsInjectedSignalParameter(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlJS::AST::PatternElement::isInjectedSignalParameter'.
+    """
+    #  reads the data member bool
+    #      QQmlJS::AST::PatternElement::isInjectedSignalParameter
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14PatternElement25isInjectedSignalParameter',
+    )
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -274,6 +417,147 @@ class PatternElement(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @identifierToken.SET
+  def _setIdentifierToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::PatternElement::identifierToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('identifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::PatternElement::identifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14PatternElement15identifierToken',
+        self._valueOf(value),
+    )
+
+  @equalToken.SET
+  def _setEqualToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::PatternElement::equalToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('equalToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::PatternElement::equalToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14PatternElement10equalToken',
+        self._valueOf(value),
+    )
+
+  @bindingIdentifier.SET
+  def _setBindingIdentifier(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QQmlJS::AST::PatternElement::bindingIdentifier'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('bindingIdentifier', value, str)
+    #  writes the data member QStringView
+    #      QQmlJS::AST::PatternElement::bindingIdentifier
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14PatternElement17bindingIdentifier', value,
+    )
+
+  @type.SET
+  def _setType(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::PatternElement::Type
+    QQmlJS::AST::PatternElement::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, PatternElement.Type):
+      raise TypeException('type', value, PatternElement.Type)
+    #  writes the data member Type QQmlJS::AST::PatternElement::type
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14PatternElement4type', value.value,
+    )
+
+  @typeAnnotation.SET
+  def _setTypeAnnotation(self, value: QQmlJS.AST.TypeAnnotation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::TypeAnnotation *
+    QQmlJS::AST::PatternElement::typeAnnotation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.TypeAnnotation, NoneType)):
+      raise TypeException(
+          'typeAnnotation', value, QQmlJS.AST.TypeAnnotation, NoneType)
+    #  writes the data member TypeAnnotation *
+    #      QQmlJS::AST::PatternElement::typeAnnotation
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14PatternElement14typeAnnotation',
+        self._addressOf(value),
+    )
+
+  @declarationKindToken.SET
+  def _setDeclarationKindToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::PatternElement::declarationKindToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException(
+          'declarationKindToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::PatternElement::declarationKindToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14PatternElement20declarationKindToken',
+        self._valueOf(value),
+    )
+
+  @scope.SET
+  def _setScope(self, value: QQmlJS.AST.VariableScope) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::VariableScope
+    QQmlJS::AST::PatternElement::scope'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.AST.VariableScope):
+      raise TypeException('scope', value, QQmlJS.AST.VariableScope)
+    #  writes the data member VariableScope
+    #      QQmlJS::AST::PatternElement::scope
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14PatternElement5scope', value.value,
+    )
+
+  @isForDeclaration.SET
+  def _setIsForDeclaration(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlJS::AST::PatternElement::isForDeclaration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isForDeclaration', value, bool)
+    #  writes the data member bool
+    #      QQmlJS::AST::PatternElement::isForDeclaration
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14PatternElement16isForDeclaration', value,
+    )
+
+  @isInjectedSignalParameter.SET
+  def _setIsInjectedSignalParameter(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlJS::AST::PatternElement::isInjectedSignalParameter'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isInjectedSignalParameter', value, bool)
+    #  writes the data member bool
+    #      QQmlJS::AST::PatternElement::isInjectedSignalParameter
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14PatternElement25isInjectedSignalParameter',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

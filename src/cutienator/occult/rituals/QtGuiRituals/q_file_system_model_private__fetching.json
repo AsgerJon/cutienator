@@ -5,6 +5,37 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN23QFileSystemModelPrivate8FetchingD1Ev": ["nothing", "address"]
+    "ritual_ZN23QFileSystemModelPrivate8FetchingD1Ev": ["nothing", "address"],
+    "ritual_ZN23QFileSystemModelPrivate8FetchingC1Ev": ["address"],
+    "ritual_ZN23QFileSystemModelPrivate8FetchingC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QFileSystemModelPrivate8Fetching3dir": ["text", "address"],
+    "ritual_set_23QFileSystemModelPrivate8Fetching3dir": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QFileSystemModelPrivate8Fetching4file": ["text", "address"],
+    "ritual_set_23QFileSystemModelPrivate8Fetching4file": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QFileSystemModelPrivate8Fetching4node": [
+      "address", "address"
+    ],
+    "ritual_set_23QFileSystemModelPrivate8Fetching4node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QFileSystemModelPrivate__Fetching": ["address"],
+    "ritual_list_add_QFileSystemModelPrivate__Fetching": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QFileSystemModelPrivate__Fetching": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QFileSystemModelPrivate__Fetching": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QFileSystemModelPrivate__Fetching": [
+      "nothing", "address"
+    ]
   }
 }

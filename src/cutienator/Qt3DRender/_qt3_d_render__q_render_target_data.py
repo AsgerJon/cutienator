@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QRenderTargetData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +38,10 @@ class QRenderTargetData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::QRenderTargetData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DRender::QRenderTargetData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::QRenderTargetData that Python can read are attributes, 1 in
+  all: 'outputIds'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +86,12 @@ class QRenderTargetData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QRenderTargetData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  outputIds = Field()
 
   #  Virtual Variables
 
@@ -85,9 +99,43 @@ class QRenderTargetData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @outputIds.GET
+  def _getOutputIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeIdVector
+    Qt3DRender::QRenderTargetData::outputIds' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::QRenderTargetData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeIdVector
+    #      Qt3DRender::QRenderTargetData::outputIds
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender17QRenderTargetData9outputIds',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @outputIds.SET
+  def _setOutputIds(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeIdVector
+    Qt3DRender::QRenderTargetData::outputIds'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('outputIds', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member Qt3DCore::QNodeIdVector
+    #      Qt3DRender::QRenderTargetData::outputIds
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17QRenderTargetData9outputIds',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +145,60 @@ class QRenderTargetData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRenderTargetData:
+    """
+    Gives a new Qt3DRender::QRenderTargetData made by Qt's copy constructor:
+    a C++ Qt3DRender::QRenderTargetData of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QRenderTargetData(self)
+
+  def __deepcopy__(self, memo: dict) -> QRenderTargetData:
+    """As '__copy__': C++ copies a Qt3DRender::QRenderTargetData whole."""
+    return QRenderTargetData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QRenderTargetData::QRenderTargetData()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrendertargetdata.html
+    """
+    #  Qt3DRender::QRenderTargetData::QRenderTargetData()
+    self._noteCreation(QRenderTargetData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender17QRenderTargetDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRenderTargetData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QRenderTargetData::QRenderTargetData(const
+    Qt3DRender::QRenderTargetData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrendertargetdata.html
+
+    Parameters
+    ----------
+
+    other : QRenderTargetData
+      Passed on as a value: Qt reads the C++ Qt3DRender::QRenderTargetData,
+      which stays Python's own.
+    """
+    #  Qt3DRender::QRenderTargetData::QRenderTargetData(const
+    #      Qt3DRender::QRenderTargetData &other)
+    self._noteCreation(QRenderTargetData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender17QRenderTargetDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

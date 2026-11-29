@@ -84,6 +84,9 @@ class QSurfaceDataProxyPrivate(QAbstractDataProxyPrivate):
   - Qt's 'void QSurfaceDataProxyPrivate::insertRows(int rowIndex, const
     QSurfaceDataArray &rows)': names 'QSurfaceDataArray', which has no cute
     class yet.
+  - Qt's 'reads the data member QSurfaceDataArray *
+    QSurfaceDataProxyPrivate::m_dataArray': gives
+    'QList<QList<QSurfaceDataItem> *>', which has no cute class yet.
 
   What has no ritual
   ------------------

@@ -94,6 +94,72 @@
     ],
     "ritual_drop_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__std_optional_QtMultimediaPrivate_VoiceId": [
       "nothing", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer5q_ptr": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer13m_audioDevice": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer13m_audioDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer21m_resolvedAudioDevice": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer21m_resolvedAudioDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer25m_voiceFinishedConnection": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer25m_voiceFinishedConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer16m_loopsRemaining": [
+      "int", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer16m_loopsRemaining": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_volume": [
+      "float", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_volume": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer7m_muted": [
+      "bool", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer7m_muted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer11m_loopCount": [
+      "int", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer11m_loopCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer13m_playPending": [
+      "bool", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer13m_playPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_status": [
+      "int", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_status": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer20m_defaultAudioDevice": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer20m_defaultAudioDevice": [
+      "nothing", "address", "address"
     ]
   }
 }

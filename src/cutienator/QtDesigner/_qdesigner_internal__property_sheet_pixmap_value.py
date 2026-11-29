@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class PropertySheetPixmapValue(CuteMixin, metaclass=MetaCute):
   Every function of Qt's qdesigner_internal::PropertySheetPixmapValue that
   has a ritual and that Python can call so far, 6 names in all:
   'getPixmapSource', 'pixmapSource', 'path', 'setPath', '__eq__', '__ne__'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's qdesigner_internal::PropertySheetPixmapValue that Python can read are
+  attributes, 1 in all: 'm_path'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -168,12 +172,31 @@ class PropertySheetPixmapValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::PropertySheetPixmapValue,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_path = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.GET
+  def _getM_path(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::PropertySheetPixmapValue::m_path'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::PropertySheetPixmapValue::m_path
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal24PropertySheetPixmapValue6m_path',
+    )
 
   @overload(QDesignerFormEditorInterface)
   @overload(NoneType)
@@ -236,6 +259,22 @@ class PropertySheetPixmapValue(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_path.SET
+  def _setM_path(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::PropertySheetPixmapValue::m_path'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_path', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::PropertySheetPixmapValue::m_path
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal24PropertySheetPixmapValue6m_path',
+        value,
+    )
+
   @overload(str)
   def setPath(self, path: str) -> None:
     """
@@ -267,6 +306,18 @@ class PropertySheetPixmapValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> PropertySheetPixmapValue:
+    """
+    Gives a new qdesigner_internal::PropertySheetPixmapValue made by Qt's
+    copy constructor: a C++ qdesigner_internal::PropertySheetPixmapValue of
+    its own, which Python owns, holding what this one holds.
+    """
+    return PropertySheetPixmapValue(self)
+
+  def __deepcopy__(self, memo: dict) -> PropertySheetPixmapValue:
+    """As '__copy__': C++ copies a qdesigner_internal::PropertySheetPixmapValue whole."""
+    return PropertySheetPixmapValue(self)
 
   @overload(THIS)
   def __eq__(self, rhs: PropertySheetPixmapValue) -> bool:
@@ -376,6 +427,32 @@ class PropertySheetPixmapValue(CuteMixin, metaclass=MetaCute):
     #      PropertySheetPixmapValue()
     self._noteCreation(PropertySheetPixmapValue, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal24PropertySheetPixmapValueC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PropertySheetPixmapValue) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::PropertySheetPixmapValue::PropertySheetPixmapValue(
+    const qdesigner_internal::PropertySheetPixmapValue &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-propertysheetpixmapvalue.html
+
+    Parameters
+    ----------
+
+    other : PropertySheetPixmapValue
+      Passed on as a value: Qt reads the C++
+      qdesigner_internal::PropertySheetPixmapValue, which stays Python's own.
+    """
+    #  qdesigner_internal::PropertySheetPixmapValue::
+    #      PropertySheetPixmapValue(const
+    #      qdesigner_internal::PropertySheetPixmapValue &other)
+    self._noteCreation(PropertySheetPixmapValue, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal24PropertySheetPixmapValueC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

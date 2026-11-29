@@ -5,6 +5,38 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QGles2SamplerDataD1Ev": ["nothing", "address"]
+    "ritual_ZN17QGles2SamplerDataD1Ev": ["nothing", "address"],
+    "ritual_ZN17QGles2SamplerDataC1Ev": ["address"],
+    "ritual_ZN17QGles2SamplerDataC1ERKS_": ["address", "address"],
+    "ritual_get_17QGles2SamplerData11glminfilter": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QGles2SamplerData11glminfilter": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QGles2SamplerData11glmagfilter": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QGles2SamplerData11glmagfilter": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QGles2SamplerData7glwraps": ["unsigned int", "address"],
+    "ritual_set_17QGles2SamplerData7glwraps": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QGles2SamplerData7glwrapt": ["unsigned int", "address"],
+    "ritual_set_17QGles2SamplerData7glwrapt": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QGles2SamplerData7glwrapr": ["unsigned int", "address"],
+    "ritual_set_17QGles2SamplerData7glwrapr": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QGles2SamplerData16gltexcomparefunc": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QGles2SamplerData16gltexcomparefunc": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

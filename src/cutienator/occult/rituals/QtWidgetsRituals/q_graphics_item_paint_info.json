@@ -9,6 +9,59 @@
       "address", "address", "address", "address", "address", "address",
       "address", "address", "double", "bool", "bool"
     ],
-    "ritual_ZN22QGraphicsItemPaintInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN22QGraphicsItemPaintInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN22QGraphicsItemPaintInfoC1ERKS_": ["address", "address"],
+    "ritual_get_22QGraphicsItemPaintInfo13viewTransform": [
+      "address", "address"
+    ],
+    "ritual_set_22QGraphicsItemPaintInfo13viewTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGraphicsItemPaintInfo12transformPtr": [
+      "address", "address"
+    ],
+    "ritual_set_22QGraphicsItemPaintInfo12transformPtr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGraphicsItemPaintInfo15effectTransform": [
+      "address", "address"
+    ],
+    "ritual_set_22QGraphicsItemPaintInfo15effectTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGraphicsItemPaintInfo13exposedRegion": [
+      "address", "address"
+    ],
+    "ritual_set_22QGraphicsItemPaintInfo13exposedRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGraphicsItemPaintInfo6widget": ["address", "address"],
+    "ritual_set_22QGraphicsItemPaintInfo6widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGraphicsItemPaintInfo6option": ["address", "address"],
+    "ritual_set_22QGraphicsItemPaintInfo6option": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGraphicsItemPaintInfo7painter": ["address", "address"],
+    "ritual_set_22QGraphicsItemPaintInfo7painter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGraphicsItemPaintInfo7opacity": ["double", "address"],
+    "ritual_set_22QGraphicsItemPaintInfo7opacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QGraphicsItemPaintInfo22wasDirtySceneTransform": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QGraphicsItemPaintInfo22wasDirtySceneTransform": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QGraphicsItemPaintInfo8drawItem": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QGraphicsItemPaintInfo8drawItem": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

@@ -15,11 +15,10 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVariant
   from . import QOpcUaLocalizedText
 else:
@@ -44,23 +43,24 @@ class QOpcUaNodeCreationAttributes(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaNodeCreationAttributes that has a ritual and
-  that Python can call so far, 56 names in all: 'accessLevel',
-  'setAccessLevel', 'hasAccessLevel', 'hasArrayDimensions',
-  'containsNoLoops', 'setContainsNoLoops', 'hasContainsNoLoops',
-  'dataTypeId', 'setDataTypeId', 'hasDataTypeId', 'description',
-  'setDescription', 'hasDescription', 'displayName', 'setDisplayName',
-  'hasDisplayName', 'eventNotifier', 'setEventNotifier', 'hasEventNotifier',
-  'executable', 'setExecutable', 'hasExecutable', 'historizing',
-  'setHistorizing', 'hasHistorizing', 'inverseName', 'setInverseName',
-  'hasInverseName', 'isAbstract', 'setIsAbstract', 'hasIsAbstract',
-  'minimumSamplingInterval', 'setMinimumSamplingInterval',
-  'hasMinimumSamplingInterval', 'symmetric', 'setSymmetric', 'hasSymmetric',
-  'userAccessLevel', 'setUserAccessLevel', 'hasUserAccessLevel',
-  'userExecutable', 'setUserExecutable', 'hasUserExecutable',
-  'userWriteMask', 'setUserWriteMask', 'hasUserWriteMask', 'valueRank',
-  'setValueRank', 'hasValueRank', 'writeMask', 'setWriteMask',
-  'hasWriteMask', 'value', 'setValue', 'hasValue', 'valueType'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 58 names in all: 'accessLevel',
+  'setAccessLevel', 'hasAccessLevel', 'arrayDimensions',
+  'setArrayDimensions', 'hasArrayDimensions', 'containsNoLoops',
+  'setContainsNoLoops', 'hasContainsNoLoops', 'dataTypeId', 'setDataTypeId',
+  'hasDataTypeId', 'description', 'setDescription', 'hasDescription',
+  'displayName', 'setDisplayName', 'hasDisplayName', 'eventNotifier',
+  'setEventNotifier', 'hasEventNotifier', 'executable', 'setExecutable',
+  'hasExecutable', 'historizing', 'setHistorizing', 'hasHistorizing',
+  'inverseName', 'setInverseName', 'hasInverseName', 'isAbstract',
+  'setIsAbstract', 'hasIsAbstract', 'minimumSamplingInterval',
+  'setMinimumSamplingInterval', 'hasMinimumSamplingInterval', 'symmetric',
+  'setSymmetric', 'hasSymmetric', 'userAccessLevel', 'setUserAccessLevel',
+  'hasUserAccessLevel', 'userExecutable', 'setUserExecutable',
+  'hasUserExecutable', 'userWriteMask', 'setUserWriteMask',
+  'hasUserWriteMask', 'valueRank', 'setValueRank', 'hasValueRank',
+  'writeMask', 'setWriteMask', 'hasWriteMask', 'value', 'setValue',
+  'hasValue', 'valueType'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,11 +72,6 @@ class QOpcUaNodeCreationAttributes(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaNodeCreationAttributes::~QOpcUaNodeCreationAttributes()': the
     destructor: Python removes its C++ QOpcUaNodeCreationAttributes by it,
     and has no other use for it.
-  - Qt's 'QList<quint32> QOpcUaNodeCreationAttributes::arrayDimensions()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QOpcUaNodeCreationAttributes::setArrayDimensions(const
-    QList<quint32> &arrayDimensions)': names 'QList<quint32>', which has no
-    cute class yet.
 
   What to expect
   --------------
@@ -90,9 +85,6 @@ class QOpcUaNodeCreationAttributes(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaNodeCreationAttributes back gives a copy the
     ritual made for Python, in a new cute QOpcUaNodeCreationAttributes.
-  - Each name of Qt's QOpcUaNodeCreationAttributes that has no cute function
-    yet, 'arrayDimensions', 'setArrayDimensions', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +146,26 @@ class QOpcUaNodeCreationAttributes(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK28QOpcUaNodeCreationAttributes14hasAccessLevelEv',
     )
+
+  def arrayDimensions(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<quint32>
+    QOpcUaNodeCreationAttributes::arrayDimensions() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuanodecreationattributes.html#arrayDimensions
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<quint32> QOpcUaNodeCreationAttributes::arrayDimensions() const
+    address = self.uglySide.call(
+        'ritual_ZNK28QOpcUaNodeCreationAttributes15arrayDimensionsEv',
+    )
+    return QList['quint32']._cuteOwning(address)
 
   def hasArrayDimensions(self) -> bool:
     """
@@ -706,6 +718,31 @@ class QOpcUaNodeCreationAttributes(CuteMixin, metaclass=MetaCute):
         accessLevel.value,
     )
 
+  @overload(QList['quint32'])
+  def setArrayDimensions(self, arrayDimensions: QList['quint32']) -> None:
+    """
+    Calls Qt's 'void QOpcUaNodeCreationAttributes::setArrayDimensions(const
+    QList<quint32> &arrayDimensions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuanodecreationattributes.html
+
+    Parameters
+    ----------
+
+    arrayDimensions : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QOpcUaNodeCreationAttributes::setArrayDimensions(const
+    #      QList<quint32> &arrayDimensions)
+    self.uglySide.call(
+        'ritual_ZN28QOpcUaNodeCreationAttributes18setArrayDimensionsERK5QLi'
+        'stIjE',
+        self._valueOf(arrayDimensions),
+    )
+
   @overload(bool)
   def setContainsNoLoops(self, containsNoLoops: bool) -> None:
     """
@@ -1110,6 +1147,18 @@ class QOpcUaNodeCreationAttributes(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaNodeCreationAttributes:
+    """
+    Gives a new QOpcUaNodeCreationAttributes made by Qt's copy constructor: a
+    C++ QOpcUaNodeCreationAttributes of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QOpcUaNodeCreationAttributes(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaNodeCreationAttributes:
+    """As '__copy__': C++ copies a QOpcUaNodeCreationAttributes whole."""
+    return QOpcUaNodeCreationAttributes(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1172,29 +1221,3 @@ class QOpcUaNodeCreationAttributes(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def arrayDimensions(*__, **_) -> Never:
-    """
-    Qt's 'QList<quint32> QOpcUaNodeCreationAttributes::arrayDimensions()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaNodeCreationAttributes.arrayDimensions' has no cute "
-        "function yet. Qt's 'QList<quint32> "
-        "QOpcUaNodeCreationAttributes::arrayDimensions() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def setArrayDimensions(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaNodeCreationAttributes::setArrayDimensions(const
-    QList<quint32> &arrayDimensions)': names 'QList<quint32>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaNodeCreationAttributes.setArrayDimensions' has no cute "
-        "function yet. Qt's 'void "
-        "QOpcUaNodeCreationAttributes::setArrayDimensions(const "
-        "QList<quint32> &arrayDimensions)': names 'QList<quint32>', which "
-        "has no cute class yet.")

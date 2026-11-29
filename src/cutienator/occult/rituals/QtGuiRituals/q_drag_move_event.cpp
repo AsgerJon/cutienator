@@ -180,3 +180,25 @@ QDragMoveEvent *ritual_own_ZNK14QDragMoveEvent5cloneEv(
 }
 
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(draganddrop)
+
+//  reads the data member QRect QDragMoveEvent::m_rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_14QDragMoveEvent6m_rect(QDragMoveEvent *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRect QDragMoveEvent::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDragMoveEvent6m_rect(
+    QDragMoveEvent *self,
+    const QRect *value) {
+  self->m_rect = *value;
+}
+
+#endif  // QT_CONFIG(draganddrop)

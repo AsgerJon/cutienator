@@ -7,6 +7,57 @@
   "sigils": {
     "ritual_ZN20QFontDatabasePrivate15ApplicationFont10PropertiesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QFontDatabasePrivate15ApplicationFont10PropertiesC1Ev": [
+      "address"
+    ],
+    "ritual_ZN20QFontDatabasePrivate15ApplicationFont10PropertiesC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_20QFontDatabasePrivate15ApplicationFont10Properties10familyName": [
+      "text", "address"
+    ],
+    "ritual_set_20QFontDatabasePrivate15ApplicationFont10Properties10familyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QFontDatabasePrivate15ApplicationFont10Properties9styleName": [
+      "text", "address"
+    ],
+    "ritual_set_20QFontDatabasePrivate15ApplicationFont10Properties9styleName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QFontDatabasePrivate15ApplicationFont10Properties6weight": [
+      "int", "address"
+    ],
+    "ritual_set_20QFontDatabasePrivate15ApplicationFont10Properties6weight": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QFontDatabasePrivate15ApplicationFont10Properties5style": [
+      "int", "address"
+    ],
+    "ritual_set_20QFontDatabasePrivate15ApplicationFont10Properties5style": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QFontDatabasePrivate15ApplicationFont10Properties7stretch": [
+      "int", "address"
+    ],
+    "ritual_set_20QFontDatabasePrivate15ApplicationFont10Properties7stretch": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QFontDatabasePrivate__ApplicationFont__Properties": [
+      "address"
+    ],
+    "ritual_list_add_QFontDatabasePrivate__ApplicationFont__Properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QFontDatabasePrivate__ApplicationFont__Properties": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QFontDatabasePrivate__ApplicationFont__Properties": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QFontDatabasePrivate__ApplicationFont__Properties": [
+      "nothing", "address"
     ]
   }
 }

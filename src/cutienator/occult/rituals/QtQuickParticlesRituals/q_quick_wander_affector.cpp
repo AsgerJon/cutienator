@@ -1014,3 +1014,89 @@ bool ritual_own_ZN20QQuickWanderAffector14affectParticleEP18QQuickParticleDatad(
       d,
       dt);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<int, WanderData *>
+//      QQuickWanderAffector::m_wanderData
+extern "C" Q_DECL_EXPORT
+QHash<int, WanderData *> *ritual_get_20QQuickWanderAffector12m_wanderData(
+    QQuickWanderAffector *self) {
+  return &self->m_wanderData;
+}
+
+//  writes the data member QHash<int, WanderData *>
+//      QQuickWanderAffector::m_wanderData
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickWanderAffector12m_wanderData(
+    QQuickWanderAffector *self,
+    const QHash<int, WanderData *> *value) {
+  self->m_wanderData = *value;
+}
+
+//  reads the data member qreal QQuickWanderAffector::m_xVariance
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickWanderAffector11m_xVariance(
+    QQuickWanderAffector *self) {
+  return self->m_xVariance;
+}
+
+//  writes the data member qreal QQuickWanderAffector::m_xVariance
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickWanderAffector11m_xVariance(
+    QQuickWanderAffector *self,
+    qreal value) {
+  self->m_xVariance = value;
+}
+
+//  reads the data member qreal QQuickWanderAffector::m_yVariance
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickWanderAffector11m_yVariance(
+    QQuickWanderAffector *self) {
+  return self->m_yVariance;
+}
+
+//  writes the data member qreal QQuickWanderAffector::m_yVariance
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickWanderAffector11m_yVariance(
+    QQuickWanderAffector *self,
+    qreal value) {
+  self->m_yVariance = value;
+}
+
+//  reads the data member qreal QQuickWanderAffector::m_pace
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickWanderAffector6m_pace(QQuickWanderAffector *self) {
+  return self->m_pace;
+}
+
+//  writes the data member qreal QQuickWanderAffector::m_pace
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickWanderAffector6m_pace(
+    QQuickWanderAffector *self,
+    qreal value) {
+  self->m_pace = value;
+}
+
+//  reads the data member AffectableParameters
+//      QQuickWanderAffector::m_affectedParameter
+extern "C" Q_DECL_EXPORT
+QQuickWanderAffector::AffectableParameters ritual_get_20QQuickWanderAffector19m_affectedParameter(
+    QQuickWanderAffector *self) {
+  return self->m_affectedParameter;
+}
+
+//  writes the data member AffectableParameters
+//      QQuickWanderAffector::m_affectedParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickWanderAffector19m_affectedParameter(
+    QQuickWanderAffector *self,
+    QQuickWanderAffector::AffectableParameters value) {
+  self->m_affectedParameter = value;
+}

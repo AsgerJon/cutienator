@@ -70,3 +70,49 @@ void ritual_ZN18qdesigner_internal25ManageWidgetCommandHelperD1Ev(
     qdesigner_internal::ManageWidgetCommandHelper *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::ManageWidgetCommandHelper::ManageWidgetCommandHelper(
+//      const qdesigner_internal::ManageWidgetCommandHelper &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ManageWidgetCommandHelper *ritual_ZN18qdesigner_internal25ManageWidgetCommandHelperC1ERKS0_(
+    const qdesigner_internal::ManageWidgetCommandHelper *other) {
+  return new qdesigner_internal::ManageWidgetCommandHelper(*other);
+}
+
+//  reads the data member QWidget *
+//      qdesigner_internal::ManageWidgetCommandHelper::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal25ManageWidgetCommandHelper8m_widget(
+    qdesigner_internal::ManageWidgetCommandHelper *self) {
+  return self->m_widget;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::ManageWidgetCommandHelper::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal25ManageWidgetCommandHelper8m_widget(
+    qdesigner_internal::ManageWidgetCommandHelper *self,
+    QWidget *value) {
+  self->m_widget = value;
+}
+
+//  reads the data member QWidgetList
+//      qdesigner_internal::ManageWidgetCommandHelper::m_managedChildren
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_18qdesigner_internal25ManageWidgetCommandHelper17m_managedChildren(
+    qdesigner_internal::ManageWidgetCommandHelper *self) {
+  return &self->m_managedChildren;
+}
+
+//  writes the data member QWidgetList
+//      qdesigner_internal::ManageWidgetCommandHelper::m_managedChildren
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal25ManageWidgetCommandHelper17m_managedChildren(
+    qdesigner_internal::ManageWidgetCommandHelper *self,
+    const QList<QWidget *> *value) {
+  self->m_managedChildren = *value;
+}

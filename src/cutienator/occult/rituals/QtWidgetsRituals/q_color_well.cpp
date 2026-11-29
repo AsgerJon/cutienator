@@ -687,3 +687,66 @@ void ritual_own_ZN10QColorWell9dropEventEP10QDropEvent(
 
 #endif  // QT_CONFIG(colordialog)
 #endif  // QT_CONFIG(colordialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(colordialog)
+#if QT_CONFIG(colordialog)
+#include <QtCore/qpoint.h>
+
+//  reads the data member const QRgb * QColorWell::values
+extern "C" Q_DECL_EXPORT
+const QRgb *ritual_get_10QColorWell6values(QColorWell *self) {
+  return self->values;
+}
+
+//  writes the data member const QRgb * QColorWell::values
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QColorWell6values(QColorWell *self, const QRgb *value) {
+  self->values = value;
+}
+
+//  reads the data member bool QColorWell::mousePressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QColorWell12mousePressed(QColorWell *self) {
+  return self->mousePressed;
+}
+
+//  writes the data member bool QColorWell::mousePressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QColorWell12mousePressed(QColorWell *self, bool value) {
+  self->mousePressed = value;
+}
+
+//  reads the data member QPoint QColorWell::pressPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_10QColorWell8pressPos(QColorWell *self) {
+  return &self->pressPos;
+}
+
+//  writes the data member QPoint QColorWell::pressPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QColorWell8pressPos(
+    QColorWell *self,
+    const QPoint *value) {
+  self->pressPos = *value;
+}
+
+//  reads the data member QPoint QColorWell::oldCurrent
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_10QColorWell10oldCurrent(QColorWell *self) {
+  return &self->oldCurrent;
+}
+
+//  writes the data member QPoint QColorWell::oldCurrent
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QColorWell10oldCurrent(
+    QColorWell *self,
+    const QPoint *value) {
+  self->oldCurrent = *value;
+}
+
+#endif  // QT_CONFIG(colordialog)
+#endif  // QT_CONFIG(colordialog)

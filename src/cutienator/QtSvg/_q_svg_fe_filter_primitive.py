@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -58,7 +60,9 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
   'globalSubRegion', 'clipToTransformedBounds', 'apply',
   'requiresSourceAlpha', 'input', 'result', 'rect', 'castToFilterPrimitive'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QSvgFeFilterPrimitive that
+  Python can read are attributes, 3 in all: 'm_input', 'm_result', 'm_rect';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -172,12 +176,49 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgFeFilterPrimitive, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_input = Field()
+  m_result = Field()
+  m_rect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_input.GET
+  def _getM_input(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgFeFilterPrimitive::m_input'.
+    """
+    #  reads the data member QString QSvgFeFilterPrimitive::m_input
+    return self.uglySide.call('ritual_get_21QSvgFeFilterPrimitive7m_input')
+
+  @m_result.GET
+  def _getM_result(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgFeFilterPrimitive::m_result'.
+    """
+    #  reads the data member QString QSvgFeFilterPrimitive::m_result
+    return self.uglySide.call('ritual_get_21QSvgFeFilterPrimitive8m_result')
+
+  @m_rect.GET
+  def _getM_rect(self) -> QSvgRectF:
+    """
+    Reads Qt's data member 'QSvgRectF QSvgFeFilterPrimitive::m_rect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgFeFilterPrimitive. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSvgRectF QSvgFeFilterPrimitive::m_rect
+    address = self.uglySide.call('ritual_get_21QSvgFeFilterPrimitive6m_rect')
+    from . import QSvgRectF
+    return QSvgRectF._cuteInside(address, self)
 
   @overload(QPainter, QSvgExtraStates)
   @overload(NoneType, QSvgExtraStates)
@@ -536,6 +577,42 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_input.SET
+  def _setM_input(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgFeFilterPrimitive::m_input'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_input', value, str)
+    #  writes the data member QString QSvgFeFilterPrimitive::m_input
+    self.uglySide.call('ritual_set_21QSvgFeFilterPrimitive7m_input', value)
+
+  @m_result.SET
+  def _setM_result(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgFeFilterPrimitive::m_result'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_result', value, str)
+    #  writes the data member QString QSvgFeFilterPrimitive::m_result
+    self.uglySide.call('ritual_set_21QSvgFeFilterPrimitive8m_result', value)
+
+  @m_rect.SET
+  def _setM_rect(self, value: QSvgRectF) -> None:
+    """
+    Writes Qt's data member 'QSvgRectF QSvgFeFilterPrimitive::m_rect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgRectF
+    if not isinstance(value, QSvgRectF):
+      raise TypeException('m_rect', value, QSvgRectF)
+    #  writes the data member QSvgRectF QSvgFeFilterPrimitive::m_rect
+    self.uglySide.call(
+        'ritual_set_21QSvgFeFilterPrimitive6m_rect', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

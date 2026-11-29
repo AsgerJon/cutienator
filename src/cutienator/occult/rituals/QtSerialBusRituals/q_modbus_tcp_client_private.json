@@ -30,6 +30,29 @@
     "ritual_own_ZNK23QModbusTcpClientPrivate6isOpenEv": ["bool", "address"],
     "ritual_own_ZNK23QModbusTcpClientPrivate6deviceEv": [
       "address", "address"
+    ],
+    "ritual_ZN23QModbusTcpClientPrivateC1Ev": ["address"],
+    "ritual_get_23QModbusTcpClientPrivate8m_socket": ["address", "address"],
+    "ritual_set_23QModbusTcpClientPrivate8m_socket": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QModbusTcpClientPrivate14responseBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_23QModbusTcpClientPrivate14responseBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QModbusTcpClientPrivate14mbpaHeaderSize": [
+      "int", "address"
+    ],
+    "ritual_set_23QModbusTcpClientPrivate14mbpaHeaderSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QModbusTcpClientPrivate15m_transactionId": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_23QModbusTcpClientPrivate15m_transactionId": [
+      "nothing", "address", "unsigned short"
     ]
   }
 }

@@ -46,3 +46,25 @@ void ritual_ZNK19QtMultimediaPrivate6ranges4impl7sort_fnclIR5QListI7QStringEEEvO
 }
 
 #endif  // !(defined(__cpp_lib_ranges))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(defined(__cpp_lib_ranges))
+
+//  QtMultimediaPrivate::ranges::impl::sort_fn::sort_fn()
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::ranges::impl::sort_fn *ritual_ZN19QtMultimediaPrivate6ranges4impl7sort_fnC1Ev() {
+  return new QtMultimediaPrivate::ranges::impl::sort_fn();
+}
+
+//  QtMultimediaPrivate::ranges::impl::sort_fn::sort_fn(const
+//      QtMultimediaPrivate::ranges::impl::sort_fn &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::ranges::impl::sort_fn *ritual_ZN19QtMultimediaPrivate6ranges4impl7sort_fnC1ERKS2_(
+    const QtMultimediaPrivate::ranges::impl::sort_fn *other) {
+  return new QtMultimediaPrivate::ranges::impl::sort_fn(*other);
+}
+
+#endif  // !(defined(__cpp_lib_ranges))

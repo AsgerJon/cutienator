@@ -16,17 +16,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtWidgets import QDialogPrivate
+from . import QAbstractPrintDialog
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtWidgets import QWidget
-  from . import QAbstractPrintDialog, QPrinter
+  from . import QPrinter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,7 +56,11 @@ class QAbstractPrintDialogPrivate(QDialogPrivate):
 
   Every function of Qt's QAbstractPrintDialogPrivate that has a ritual and
   that Python can call so far, 3 names in all: 'q_func', 'setTabs',
-  'setPrinter'. It can be made from Python, in 1 way; see '__init__'.
+  'setPrinter'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QAbstractPrintDialogPrivate that Python can read are
+  attributes, 7 in all: 'printer', 'pd', 'memberToDisconnectOnClose',
+  'options', 'minPage', 'maxPage', 'ownsPrinter'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,6 +116,18 @@ class QAbstractPrintDialogPrivate(QDialogPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractPrintDialogPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  printer = Field()
+  pd = Field()
+  memberToDisconnectOnClose = Field()
+  options = Field()
+  minPage = Field()
+  maxPage = Field()
+  ownsPrinter = Field()
 
   #  Virtual Variables
 
@@ -116,9 +135,204 @@ class QAbstractPrintDialogPrivate(QDialogPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @printer.GET
+  def _getPrinter(self) -> Optional[QPrinter]:
+    """
+    Reads Qt's data member 'QPrinter * QAbstractPrintDialogPrivate::printer'.
+    """
+    #  reads the data member QPrinter * QAbstractPrintDialogPrivate::printer
+    address = self.uglySide.call(
+        'ritual_get_27QAbstractPrintDialogPrivate7printer',
+    )
+    from . import QPrinter
+    return QPrinter._cuteAt(address)
+
+  @pd.GET
+  def _getPd(self) -> Optional[QPrinterPrivate]:
+    """
+    Reads Qt's data member 'QPrinterPrivate *
+    QAbstractPrintDialogPrivate::pd'.
+    """
+    #  reads the data member QPrinterPrivate *
+    #      QAbstractPrintDialogPrivate::pd
+    address = self.uglySide.call(
+        'ritual_get_27QAbstractPrintDialogPrivate2pd',
+    )
+    from . import QPrinterPrivate
+    return QPrinterPrivate._cuteAt(address)
+
+  @memberToDisconnectOnClose.GET
+  def _getMemberToDisconnectOnClose(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QAbstractPrintDialogPrivate::memberToDisconnectOnClose' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QAbstractPrintDialogPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      QAbstractPrintDialogPrivate::memberToDisconnectOnClose
+    address = self.uglySide.call(
+        'ritual_get_27QAbstractPrintDialogPrivate25memberToDisconnectOnClos'
+        'e',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @options.GET
+  def _getOptions(self) -> QAbstractPrintDialog.PrintDialogOptions:
+    """
+    Reads Qt's data member 'QAbstractPrintDialog::PrintDialogOptions
+    QAbstractPrintDialogPrivate::options'.
+    """
+    #  reads the data member QAbstractPrintDialog::PrintDialogOptions
+    #      QAbstractPrintDialogPrivate::options
+    return QAbstractPrintDialog.PrintDialogOptions(self.uglySide.call(
+        'ritual_get_27QAbstractPrintDialogPrivate7options',
+    ))
+
+  @minPage.GET
+  def _getMinPage(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractPrintDialogPrivate::minPage'.
+    """
+    #  reads the data member int QAbstractPrintDialogPrivate::minPage
+    return self.uglySide.call(
+        'ritual_get_27QAbstractPrintDialogPrivate7minPage',
+    )
+
+  @maxPage.GET
+  def _getMaxPage(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractPrintDialogPrivate::maxPage'.
+    """
+    #  reads the data member int QAbstractPrintDialogPrivate::maxPage
+    return self.uglySide.call(
+        'ritual_get_27QAbstractPrintDialogPrivate7maxPage',
+    )
+
+  @ownsPrinter.GET
+  def _getOwnsPrinter(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractPrintDialogPrivate::ownsPrinter'.
+    """
+    #  reads the data member bool QAbstractPrintDialogPrivate::ownsPrinter
+    return self.uglySide.call(
+        'ritual_get_27QAbstractPrintDialogPrivate11ownsPrinter',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @printer.SET
+  def _setPrinter(self, value: QPrinter) -> None:
+    """
+    Writes Qt's data member 'QPrinter *
+    QAbstractPrintDialogPrivate::printer'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QPrinter
+    if not isinstance(value, (QPrinter, NoneType)):
+      raise TypeException('printer', value, QPrinter, NoneType)
+    #  writes the data member QPrinter * QAbstractPrintDialogPrivate::printer
+    self.uglySide.call(
+        'ritual_set_27QAbstractPrintDialogPrivate7printer',
+        self._addressOf(value),
+    )
+
+  @pd.SET
+  def _setPd(self, value: QPrinterPrivate) -> None:
+    """
+    Writes Qt's data member 'QPrinterPrivate *
+    QAbstractPrintDialogPrivate::pd'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPrinterPrivate
+    if not isinstance(value, (QPrinterPrivate, NoneType)):
+      raise TypeException('pd', value, QPrinterPrivate, NoneType)
+    #  writes the data member QPrinterPrivate *
+    #      QAbstractPrintDialogPrivate::pd
+    self.uglySide.call(
+        'ritual_set_27QAbstractPrintDialogPrivate2pd',
+        self._addressOf(value),
+    )
+
+  @memberToDisconnectOnClose.SET
+  def _setMemberToDisconnectOnClose(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QAbstractPrintDialogPrivate::memberToDisconnectOnClose'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('memberToDisconnectOnClose', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QAbstractPrintDialogPrivate::memberToDisconnectOnClose
+    self.uglySide.call(
+        'ritual_set_27QAbstractPrintDialogPrivate25memberToDisconnectOnClos'
+        'e',
+        self._valueOf(value),
+    )
+
+  @options.SET
+  def _setOptions(
+      self,
+      value: QAbstractPrintDialog.PrintDialogOptions,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractPrintDialog::PrintDialogOptions
+    QAbstractPrintDialogPrivate::options'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractPrintDialog.PrintDialogOptions):
+      raise TypeException(
+          'options', value, QAbstractPrintDialog.PrintDialogOptions)
+    #  writes the data member QAbstractPrintDialog::PrintDialogOptions
+    #      QAbstractPrintDialogPrivate::options
+    self.uglySide.call(
+        'ritual_set_27QAbstractPrintDialogPrivate7options', value.value,
+    )
+
+  @minPage.SET
+  def _setMinPage(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractPrintDialogPrivate::minPage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minPage', value, int)
+    #  writes the data member int QAbstractPrintDialogPrivate::minPage
+    self.uglySide.call(
+        'ritual_set_27QAbstractPrintDialogPrivate7minPage', value,
+    )
+
+  @maxPage.SET
+  def _setMaxPage(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractPrintDialogPrivate::maxPage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxPage', value, int)
+    #  writes the data member int QAbstractPrintDialogPrivate::maxPage
+    self.uglySide.call(
+        'ritual_set_27QAbstractPrintDialogPrivate7maxPage', value,
+    )
+
+  @ownsPrinter.SET
+  def _setOwnsPrinter(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractPrintDialogPrivate::ownsPrinter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ownsPrinter', value, bool)
+    #  writes the data member bool QAbstractPrintDialogPrivate::ownsPrinter
+    self.uglySide.call(
+        'ritual_set_27QAbstractPrintDialogPrivate11ownsPrinter', value,
+    )
 
   @overload(QList[QWidget])
   def setTabs(self, tabWidgets: QList[QWidget]) -> None:
@@ -231,5 +445,4 @@ class QAbstractPrintDialogPrivate(QDialogPrivate):
     address = self.uglySide.call(
         'ritual_ZN27QAbstractPrintDialogPrivate6q_funcEv',
     )
-    from . import QAbstractPrintDialog
     return QAbstractPrintDialog._cuteAt(address)

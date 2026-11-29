@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QQuickPlatformFileDialog(QPlatformFileDialogHelper):
   'defaultNameFilterDisables', 'setDirectory', 'directory', 'selectFile',
   'selectedFiles', 'setFilter', 'selectNameFilter', 'selectedNameFilter',
   'exec', 'show', 'hide', 'dialog'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickPlatformFileDialog that Python
+  can read are attributes, 2 in all: 'm_dialog', 'm_pendingNameFilter'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +159,45 @@ class QQuickPlatformFileDialog(QPlatformFileDialogHelper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPlatformFileDialog, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_dialog = Field()
+  m_pendingNameFilter = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dialog.GET
+  def _getM_dialog(self) -> Optional[QQuickFileDialogImpl]:
+    """
+    Reads Qt's data member 'QQuickFileDialogImpl *
+    QQuickPlatformFileDialog::m_dialog'.
+    """
+    #  reads the data member QQuickFileDialogImpl *
+    #      QQuickPlatformFileDialog::m_dialog
+    address = self.uglySide.call(
+        'ritual_get_24QQuickPlatformFileDialog8m_dialog',
+    )
+    from . import QQuickFileDialogImpl
+    return QQuickFileDialogImpl._cuteAt(address)
+
+  @m_pendingNameFilter.GET
+  def _getM_pendingNameFilter(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickPlatformFileDialog::m_pendingNameFilter'.
+    """
+    #  reads the data member QString
+    #      QQuickPlatformFileDialog::m_pendingNameFilter
+    return self.uglySide.call(
+        'ritual_get_24QQuickPlatformFileDialog19m_pendingNameFilter',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -300,6 +337,38 @@ class QQuickPlatformFileDialog(QPlatformFileDialogHelper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dialog.SET
+  def _setM_dialog(self, value: QQuickFileDialogImpl) -> None:
+    """
+    Writes Qt's data member 'QQuickFileDialogImpl *
+    QQuickPlatformFileDialog::m_dialog'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickFileDialogImpl
+    if not isinstance(value, (QQuickFileDialogImpl, NoneType)):
+      raise TypeException('m_dialog', value, QQuickFileDialogImpl, NoneType)
+    #  writes the data member QQuickFileDialogImpl *
+    #      QQuickPlatformFileDialog::m_dialog
+    self.uglySide.call(
+        'ritual_set_24QQuickPlatformFileDialog8m_dialog',
+        self._addressOf(value),
+    )
+
+  @m_pendingNameFilter.SET
+  def _setM_pendingNameFilter(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickPlatformFileDialog::m_pendingNameFilter'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_pendingNameFilter', value, str)
+    #  writes the data member QString
+    #      QQuickPlatformFileDialog::m_pendingNameFilter
+    self.uglySide.call(
+        'ritual_set_24QQuickPlatformFileDialog19m_pendingNameFilter', value,
+    )
 
   @overload(QUrl)
   def setDirectory(self, directory: QUrl) -> None:

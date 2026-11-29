@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
@@ -36,7 +38,11 @@ class QStencilOperationArgumentsPrivate(QObjectPrivate):
   -----------
 
   No function of Qt's Qt3DRender::QStencilOperationArgumentsPrivate yet. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QStencilOperationArgumentsPrivate that Python can read are
+  attributes, 4 in all: 'm_face', 'm_stencilTestFailureOperation',
+  'm_depthTestFailureOperation', 'm_allTestsPassOperation'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +90,16 @@ class QStencilOperationArgumentsPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QStencilOperationArgumentsPrivate,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_face = Field()
+  m_stencilTestFailureOperation = Field()
+  m_depthTestFailureOperation = Field()
+  m_allTestsPassOperation = Field()
 
   #  Virtual Variables
 
@@ -91,9 +107,161 @@ class QStencilOperationArgumentsPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_face.GET
+  def _getM_face(self) -> Qt3DRender.QStencilOperationArguments.FaceMode:
+    """
+    Reads Qt's data member 'Qt3DRender::QStencilOperationArguments::FaceMode
+    Qt3DRender::QStencilOperationArgumentsPrivate::m_face'.
+    """
+    #  reads the data member QStencilOperationArguments::FaceMode
+    #      Qt3DRender::QStencilOperationArgumentsPrivate::m_face
+    return Qt3DRender.QStencilOperationArguments.FaceMode(self.uglySide.call(
+        'ritual_get_10Qt3DRender33QStencilOperationArgumentsPrivate6m_face',
+    ))
+
+  @m_stencilTestFailureOperation.GET
+  def _getM_stencilTestFailureOperation(
+      self,
+  ) -> Qt3DRender.QStencilOperationArguments.Operation:
+    """
+    Reads Qt's data member 'Qt3DRender::QStencilOperationArguments::Operation
+    Qt3DRender::QStencilOperationArgumentsPrivate::m_stencilTestFailureOperation'.
+    """
+    #  reads the data member QStencilOperationArguments::Operation
+    #      Qt3DRender::QStencilOperationArgumentsPrivate::
+    #      m_stencilTestFailureOperation
+    return Qt3DRender.QStencilOperationArguments.Operation(
+        self.uglySide.call(
+            'ritual_get_10Qt3DRender33QStencilOperationArgumentsPrivate29m_'
+            'stencilTestFailureOperation',
+        ))
+
+  @m_depthTestFailureOperation.GET
+  def _getM_depthTestFailureOperation(
+      self,
+  ) -> Qt3DRender.QStencilOperationArguments.Operation:
+    """
+    Reads Qt's data member 'Qt3DRender::QStencilOperationArguments::Operation
+    Qt3DRender::QStencilOperationArgumentsPrivate::m_depthTestFailureOperation'.
+    """
+    #  reads the data member QStencilOperationArguments::Operation
+    #      Qt3DRender::QStencilOperationArgumentsPrivate::
+    #      m_depthTestFailureOperation
+    return Qt3DRender.QStencilOperationArguments.Operation(
+        self.uglySide.call(
+            'ritual_get_10Qt3DRender33QStencilOperationArgumentsPrivate27m_'
+            'depthTestFailureOperation',
+        ))
+
+  @m_allTestsPassOperation.GET
+  def _getM_allTestsPassOperation(
+      self,
+  ) -> Qt3DRender.QStencilOperationArguments.Operation:
+    """
+    Reads Qt's data member 'Qt3DRender::QStencilOperationArguments::Operation
+    Qt3DRender::QStencilOperationArgumentsPrivate::m_allTestsPassOperation'.
+    """
+    #  reads the data member QStencilOperationArguments::Operation
+    #      Qt3DRender::QStencilOperationArgumentsPrivate::
+    #      m_allTestsPassOperation
+    return Qt3DRender.QStencilOperationArguments.Operation(
+        self.uglySide.call(
+            'ritual_get_10Qt3DRender33QStencilOperationArgumentsPrivate23m_'
+            'allTestsPassOperation',
+        ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_face.SET
+  def _setM_face(
+      self,
+      value: Qt3DRender.QStencilOperationArguments.FaceMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QStencilOperationArguments::FaceMode
+    Qt3DRender::QStencilOperationArgumentsPrivate::m_face'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QStencilOperationArguments.FaceMode):
+      raise TypeException(
+          'm_face', value, Qt3DRender.QStencilOperationArguments.FaceMode)
+    #  writes the data member QStencilOperationArguments::FaceMode
+    #      Qt3DRender::QStencilOperationArgumentsPrivate::m_face
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender33QStencilOperationArgumentsPrivate6m_face',
+        value.value,
+    )
+
+  @m_stencilTestFailureOperation.SET
+  def _setM_stencilTestFailureOperation(
+      self,
+      value: Qt3DRender.QStencilOperationArguments.Operation,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DRender::QStencilOperationArguments::Operation
+    Qt3DRender::QStencilOperationArgumentsPrivate::m_stencilTestFailureOperation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QStencilOperationArguments.Operation):
+      raise TypeException(
+          'm_stencilTestFailureOperation', value, Qt3DRender.QStencilOperationArguments.Operation)
+    #  writes the data member QStencilOperationArguments::Operation
+    #      Qt3DRender::QStencilOperationArgumentsPrivate::
+    #      m_stencilTestFailureOperation
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender33QStencilOperationArgumentsPrivate29m_sten'
+        'cilTestFailureOperation',
+        value.value,
+    )
+
+  @m_depthTestFailureOperation.SET
+  def _setM_depthTestFailureOperation(
+      self,
+      value: Qt3DRender.QStencilOperationArguments.Operation,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DRender::QStencilOperationArguments::Operation
+    Qt3DRender::QStencilOperationArgumentsPrivate::m_depthTestFailureOperation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QStencilOperationArguments.Operation):
+      raise TypeException(
+          'm_depthTestFailureOperation', value, Qt3DRender.QStencilOperationArguments.Operation)
+    #  writes the data member QStencilOperationArguments::Operation
+    #      Qt3DRender::QStencilOperationArgumentsPrivate::
+    #      m_depthTestFailureOperation
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender33QStencilOperationArgumentsPrivate27m_dept'
+        'hTestFailureOperation',
+        value.value,
+    )
+
+  @m_allTestsPassOperation.SET
+  def _setM_allTestsPassOperation(
+      self,
+      value: Qt3DRender.QStencilOperationArguments.Operation,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DRender::QStencilOperationArguments::Operation
+    Qt3DRender::QStencilOperationArgumentsPrivate::m_allTestsPassOperation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QStencilOperationArguments.Operation):
+      raise TypeException(
+          'm_allTestsPassOperation', value, Qt3DRender.QStencilOperationArguments.Operation)
+    #  writes the data member QStencilOperationArguments::Operation
+    #      Qt3DRender::QStencilOperationArgumentsPrivate::
+    #      m_allTestsPassOperation
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender33QStencilOperationArgumentsPrivate23m_allT'
+        'estsPassOperation',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

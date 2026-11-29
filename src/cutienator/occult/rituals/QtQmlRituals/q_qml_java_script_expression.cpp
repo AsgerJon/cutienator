@@ -475,3 +475,111 @@ void ritual_drop_QQmlJavaScriptExpression__QQmlRefPointer_QQmlContextData(
     QQmlRefPointer<QQmlContextData> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+
+//  reads the data member QQmlContextData *
+//      QQmlJavaScriptExpression::m_context
+extern "C" Q_DECL_EXPORT
+QQmlContextData *ritual_get_24QQmlJavaScriptExpression9m_context(
+    QQmlJavaScriptExpression *self) {
+  return self->m_context;
+}
+
+//  writes the data member QQmlContextData *
+//      QQmlJavaScriptExpression::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlJavaScriptExpression9m_context(
+    QQmlJavaScriptExpression *self,
+    QQmlContextData *value) {
+  self->m_context = value;
+}
+
+//  reads the data member QQmlJavaScriptExpression **
+//      QQmlJavaScriptExpression::m_prevExpression
+extern "C" Q_DECL_EXPORT
+QQmlJavaScriptExpression **ritual_get_24QQmlJavaScriptExpression16m_prevExpression(
+    QQmlJavaScriptExpression *self) {
+  return self->m_prevExpression;
+}
+
+//  writes the data member QQmlJavaScriptExpression **
+//      QQmlJavaScriptExpression::m_prevExpression
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlJavaScriptExpression16m_prevExpression(
+    QQmlJavaScriptExpression *self,
+    QQmlJavaScriptExpression **value) {
+  self->m_prevExpression = value;
+}
+
+//  reads the data member QQmlJavaScriptExpression *
+//      QQmlJavaScriptExpression::m_nextExpression
+extern "C" Q_DECL_EXPORT
+QQmlJavaScriptExpression *ritual_get_24QQmlJavaScriptExpression16m_nextExpression(
+    QQmlJavaScriptExpression *self) {
+  return self->m_nextExpression;
+}
+
+//  writes the data member QQmlJavaScriptExpression *
+//      QQmlJavaScriptExpression::m_nextExpression
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlJavaScriptExpression16m_nextExpression(
+    QQmlJavaScriptExpression *self,
+    QQmlJavaScriptExpression *value) {
+  self->m_nextExpression = value;
+}
+
+//  reads the data member QV4::PersistentValue
+//      QQmlJavaScriptExpression::m_qmlScope
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_24QQmlJavaScriptExpression10m_qmlScope(
+    QQmlJavaScriptExpression *self) {
+  return &self->m_qmlScope;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QQmlJavaScriptExpression::m_qmlScope
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlJavaScriptExpression10m_qmlScope(
+    QQmlJavaScriptExpression *self,
+    const QV4::PersistentValue *value) {
+  self->m_qmlScope = *value;
+}
+
+//  reads the data member QV4::Function *
+//      QQmlJavaScriptExpression::m_v4Function
+extern "C" Q_DECL_EXPORT
+QV4::Function *ritual_get_24QQmlJavaScriptExpression12m_v4Function(
+    QQmlJavaScriptExpression *self) {
+  return self->m_v4Function;
+}
+
+//  writes the data member QV4::Function *
+//      QQmlJavaScriptExpression::m_v4Function
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlJavaScriptExpression12m_v4Function(
+    QQmlJavaScriptExpression *self,
+    QV4::Function *value) {
+  self->m_v4Function = value;
+}
+
+//  reads the data member TriggerList *
+//      QQmlJavaScriptExpression::qpropertyChangeTriggers
+extern "C" Q_DECL_EXPORT
+TriggerList *ritual_get_24QQmlJavaScriptExpression23qpropertyChangeTriggers(
+    QQmlJavaScriptExpression *self) {
+  return self->qpropertyChangeTriggers;
+}
+
+//  writes the data member TriggerList *
+//      QQmlJavaScriptExpression::qpropertyChangeTriggers
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlJavaScriptExpression23qpropertyChangeTriggers(
+    QQmlJavaScriptExpression *self,
+    TriggerList *value) {
+  self->qpropertyChangeTriggers = value;
+}

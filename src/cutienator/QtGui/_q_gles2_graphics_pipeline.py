@@ -14,10 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QRhiGraphicsPipeline
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QGles2GraphicsPipeline(QRhiGraphicsPipeline):
@@ -35,7 +42,10 @@ class QGles2GraphicsPipeline(QRhiGraphicsPipeline):
   Every function of Qt's QGles2GraphicsPipeline that has a ritual and that
   Python can call so far, 2 names in all: 'destroy', 'create'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QGles2GraphicsPipeline that Python can
+  read are attributes, 6 in all: 'program', 'drawMode', 'currentSrb',
+  'currentSrbGeneration', 'lastUsedInFrameNo', 'generation'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +96,17 @@ class QGles2GraphicsPipeline(QRhiGraphicsPipeline):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGles2GraphicsPipeline, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  program = Field()
+  drawMode = Field()
+  currentSrb = Field()
+  currentSrbGeneration = Field()
+  lastUsedInFrameNo = Field()
+  generation = Field()
 
   #  Virtual Variables
 
@@ -93,9 +114,152 @@ class QGles2GraphicsPipeline(QRhiGraphicsPipeline):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @program.GET
+  def _getProgram(self) -> int:
+    """
+    Reads Qt's data member 'GLuint QGles2GraphicsPipeline::program'.
+    """
+    #  reads the data member GLuint QGles2GraphicsPipeline::program
+    return self.uglySide.call('ritual_get_22QGles2GraphicsPipeline7program')
+
+  @drawMode.GET
+  def _getDrawMode(self) -> int:
+    """
+    Reads Qt's data member 'GLenum QGles2GraphicsPipeline::drawMode'.
+    """
+    #  reads the data member GLenum QGles2GraphicsPipeline::drawMode
+    return self.uglySide.call('ritual_get_22QGles2GraphicsPipeline8drawMode')
+
+  @currentSrb.GET
+  def _getCurrentSrb(self) -> Optional[QRhiShaderResourceBindings]:
+    """
+    Reads Qt's data member 'QRhiShaderResourceBindings *
+    QGles2GraphicsPipeline::currentSrb'.
+    """
+    #  reads the data member QRhiShaderResourceBindings *
+    #      QGles2GraphicsPipeline::currentSrb
+    address = self.uglySide.call(
+        'ritual_get_22QGles2GraphicsPipeline10currentSrb',
+    )
+    from . import QRhiShaderResourceBindings
+    return QRhiShaderResourceBindings._cuteAt(address)
+
+  @currentSrbGeneration.GET
+  def _getCurrentSrbGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QGles2GraphicsPipeline::currentSrbGeneration'.
+    """
+    #  reads the data member uint
+    #      QGles2GraphicsPipeline::currentSrbGeneration
+    return self.uglySide.call(
+        'ritual_get_22QGles2GraphicsPipeline20currentSrbGeneration',
+    )
+
+  @lastUsedInFrameNo.GET
+  def _getLastUsedInFrameNo(self) -> int:
+    """
+    Reads Qt's data member 'uint QGles2GraphicsPipeline::lastUsedInFrameNo'.
+    """
+    #  reads the data member uint QGles2GraphicsPipeline::lastUsedInFrameNo
+    return self.uglySide.call(
+        'ritual_get_22QGles2GraphicsPipeline17lastUsedInFrameNo',
+    )
+
+  @generation.GET
+  def _getGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint QGles2GraphicsPipeline::generation'.
+    """
+    #  reads the data member uint QGles2GraphicsPipeline::generation
+    return self.uglySide.call(
+        'ritual_get_22QGles2GraphicsPipeline10generation',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @program.SET
+  def _setProgram(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint QGles2GraphicsPipeline::program'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('program', value, int)
+    #  writes the data member GLuint QGles2GraphicsPipeline::program
+    self.uglySide.call('ritual_set_22QGles2GraphicsPipeline7program', value)
+
+  @drawMode.SET
+  def _setDrawMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLenum QGles2GraphicsPipeline::drawMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('drawMode', value, int)
+    #  writes the data member GLenum QGles2GraphicsPipeline::drawMode
+    self.uglySide.call('ritual_set_22QGles2GraphicsPipeline8drawMode', value)
+
+  @currentSrb.SET
+  def _setCurrentSrb(self, value: QRhiShaderResourceBindings) -> None:
+    """
+    Writes Qt's data member 'QRhiShaderResourceBindings *
+    QGles2GraphicsPipeline::currentSrb'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QRhiShaderResourceBindings
+    if not isinstance(value, (QRhiShaderResourceBindings, NoneType)):
+      raise TypeException(
+          'currentSrb', value, QRhiShaderResourceBindings, NoneType)
+    #  writes the data member QRhiShaderResourceBindings *
+    #      QGles2GraphicsPipeline::currentSrb
+    self.uglySide.call(
+        'ritual_set_22QGles2GraphicsPipeline10currentSrb',
+        self._addressOf(value),
+    )
+
+  @currentSrbGeneration.SET
+  def _setCurrentSrbGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QGles2GraphicsPipeline::currentSrbGeneration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentSrbGeneration', value, int)
+    #  writes the data member uint
+    #      QGles2GraphicsPipeline::currentSrbGeneration
+    self.uglySide.call(
+        'ritual_set_22QGles2GraphicsPipeline20currentSrbGeneration', value,
+    )
+
+  @lastUsedInFrameNo.SET
+  def _setLastUsedInFrameNo(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QGles2GraphicsPipeline::lastUsedInFrameNo'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastUsedInFrameNo', value, int)
+    #  writes the data member uint QGles2GraphicsPipeline::lastUsedInFrameNo
+    self.uglySide.call(
+        'ritual_set_22QGles2GraphicsPipeline17lastUsedInFrameNo', value,
+    )
+
+  @generation.SET
+  def _setGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QGles2GraphicsPipeline::generation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('generation', value, int)
+    #  writes the data member uint QGles2GraphicsPipeline::generation
+    self.uglySide.call(
+        'ritual_set_22QGles2GraphicsPipeline10generation', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -117,3 +117,120 @@ void ritual_ZN23QQmlInstantiatorPrivate15disconnectModelEP16QQmlInstantiatorP24Q
 
 #endif  // QT_CONFIG(qml_object_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_object_model)
+
+//  reads the data member QQmlComponent * QQmlInstantiatorPrivate::delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_23QQmlInstantiatorPrivate8delegate(
+    QQmlInstantiatorPrivate *self) {
+  return self->delegate;
+}
+
+//  writes the data member QQmlComponent * QQmlInstantiatorPrivate::delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlInstantiatorPrivate8delegate(
+    QQmlInstantiatorPrivate *self,
+    QQmlComponent *value) {
+  self->delegate = value;
+}
+
+//  reads the data member int QQmlInstantiatorPrivate::requestedIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQmlInstantiatorPrivate14requestedIndex(
+    QQmlInstantiatorPrivate *self) {
+  return self->requestedIndex;
+}
+
+//  writes the data member int QQmlInstantiatorPrivate::requestedIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlInstantiatorPrivate14requestedIndex(
+    QQmlInstantiatorPrivate *self,
+    int value) {
+  self->requestedIndex = value;
+}
+
+//  reads the data member bool QQmlInstantiatorPrivate::componentComplete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQmlInstantiatorPrivate17componentComplete(
+    QQmlInstantiatorPrivate *self) {
+  return self->componentComplete;
+}
+
+//  writes the data member bool QQmlInstantiatorPrivate::componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlInstantiatorPrivate17componentComplete(
+    QQmlInstantiatorPrivate *self,
+    bool value) {
+  self->componentComplete = value;
+}
+
+//  reads the data member bool QQmlInstantiatorPrivate::active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQmlInstantiatorPrivate6active(
+    QQmlInstantiatorPrivate *self) {
+  return self->active;
+}
+
+//  writes the data member bool QQmlInstantiatorPrivate::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlInstantiatorPrivate6active(
+    QQmlInstantiatorPrivate *self,
+    bool value) {
+  self->active = value;
+}
+
+//  reads the data member bool QQmlInstantiatorPrivate::async
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQmlInstantiatorPrivate5async(
+    QQmlInstantiatorPrivate *self) {
+  return self->async;
+}
+
+//  writes the data member bool QQmlInstantiatorPrivate::async
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlInstantiatorPrivate5async(
+    QQmlInstantiatorPrivate *self,
+    bool value) {
+  self->async = value;
+}
+
+//  reads the data member bool QQmlInstantiatorPrivate::ownModel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQmlInstantiatorPrivate8ownModel(
+    QQmlInstantiatorPrivate *self) {
+  return self->ownModel;
+}
+
+//  writes the data member bool QQmlInstantiatorPrivate::ownModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlInstantiatorPrivate8ownModel(
+    QQmlInstantiatorPrivate *self,
+    bool value) {
+  self->ownModel = value;
+}
+
+//  reads the data member QQmlDelegateModel::DelegateModelAccess
+//      QQmlInstantiatorPrivate::delegateModelAccess
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModel::DelegateModelAccess ritual_get_23QQmlInstantiatorPrivate19delegateModelAccess(
+    QQmlInstantiatorPrivate *self) {
+  return self->delegateModelAccess;
+}
+
+//  writes the data member QQmlDelegateModel::DelegateModelAccess
+//      QQmlInstantiatorPrivate::delegateModelAccess
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlInstantiatorPrivate19delegateModelAccess(
+    QQmlInstantiatorPrivate *self,
+    QQmlDelegateModel::DelegateModelAccess value) {
+  self->delegateModelAccess = value;
+}
+
+#endif  // QT_CONFIG(qml_object_model)
+#endif  // QT_CONFIG(qml_delegate_model)

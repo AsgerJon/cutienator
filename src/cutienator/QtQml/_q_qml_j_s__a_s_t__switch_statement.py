@@ -15,11 +15,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class SwitchStatement(CuteMixin, metaclass=MetaCute):
@@ -33,7 +40,10 @@ class SwitchStatement(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::SwitchStatement that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQmlJS::AST::SwitchStatement that Python can read are attributes, 4 in all:
+  'block', 'switchToken', 'lparenToken', 'rparenToken'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,6 +53,9 @@ class SwitchStatement(CuteMixin, metaclass=MetaCute):
     class yet.
   - Qt's 'void QQmlJS::AST::SwitchStatement::accept0(BaseVisitor *visitor)':
     names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::SwitchStatement::expression': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
 
   What to expect
   --------------
@@ -82,12 +95,81 @@ class SwitchStatement(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::SwitchStatement, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  block = Field()
+  switchToken = Field()
+  lparenToken = Field()
+  rparenToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @block.GET
+  def _getBlock(self) -> Optional[QQmlJS.AST.CaseBlock]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::CaseBlock *
+    QQmlJS::AST::SwitchStatement::block'.
+    """
+    #  reads the data member CaseBlock * QQmlJS::AST::SwitchStatement::block
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15SwitchStatement5block',
+    )
+    return QQmlJS.AST.CaseBlock._cuteAt(address)
+
+  @switchToken.GET
+  def _getSwitchToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::SwitchStatement::switchToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::SwitchStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::SwitchStatement::switchToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15SwitchStatement11switchToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @lparenToken.GET
+  def _getLparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::SwitchStatement::lparenToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::SwitchStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::SwitchStatement::lparenToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15SwitchStatement11lparenToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rparenToken.GET
+  def _getRparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::SwitchStatement::rparenToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::SwitchStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::SwitchStatement::rparenToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15SwitchStatement11rparenToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -141,6 +223,69 @@ class SwitchStatement(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @block.SET
+  def _setBlock(self, value: QQmlJS.AST.CaseBlock) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::CaseBlock *
+    QQmlJS::AST::SwitchStatement::block'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.CaseBlock, NoneType)):
+      raise TypeException('block', value, QQmlJS.AST.CaseBlock, NoneType)
+    #  writes the data member CaseBlock * QQmlJS::AST::SwitchStatement::block
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15SwitchStatement5block',
+        self._addressOf(value),
+    )
+
+  @switchToken.SET
+  def _setSwitchToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::SwitchStatement::switchToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('switchToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::SwitchStatement::switchToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15SwitchStatement11switchToken',
+        self._valueOf(value),
+    )
+
+  @lparenToken.SET
+  def _setLparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::SwitchStatement::lparenToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::SwitchStatement::lparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15SwitchStatement11lparenToken',
+        self._valueOf(value),
+    )
+
+  @rparenToken.SET
+  def _setRparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::SwitchStatement::rparenToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::SwitchStatement::rparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15SwitchStatement11rparenToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

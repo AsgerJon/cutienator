@@ -1308,3 +1308,19 @@ bool ritual_own_ZNK14QFontEngineBox9canRenderEPK5QChari(
     int len) {
   return self->QFontEngineBox::canRender(string, len);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QFontEngineBox::_size
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QFontEngineBox5_size(QFontEngineBox *self) {
+  return self->_size;
+}
+
+//  writes the data member int QFontEngineBox::_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QFontEngineBox5_size(QFontEngineBox *self, int value) {
+  self->_size = value;
+}

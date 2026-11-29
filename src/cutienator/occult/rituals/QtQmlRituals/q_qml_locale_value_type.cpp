@@ -456,3 +456,36 @@ void ritual_drop_QQmlLocaleValueType__QList_QQmlLocale_DayOfWeek(
 
 #endif  // QT_CONFIG(qml_locale)
 #endif  // QT_CONFIG(qml_locale)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_locale)
+#if QT_CONFIG(qml_locale)
+#include <QtCore/qlocale.h>
+
+//  QQmlLocaleValueType::QQmlLocaleValueType(const QQmlLocaleValueType
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlLocaleValueType *ritual_ZN19QQmlLocaleValueTypeC1ERKS_(
+    const QQmlLocaleValueType *other) {
+  return new QQmlLocaleValueType(*other);
+}
+
+//  reads the data member QLocale QQmlLocaleValueType::locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_19QQmlLocaleValueType6locale(QQmlLocaleValueType *self) {
+  return &self->locale;
+}
+
+//  writes the data member QLocale QQmlLocaleValueType::locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlLocaleValueType6locale(
+    QQmlLocaleValueType *self,
+    const QLocale *value) {
+  self->locale = *value;
+}
+
+#endif  // QT_CONFIG(qml_locale)
+#endif  // QT_CONFIG(qml_locale)

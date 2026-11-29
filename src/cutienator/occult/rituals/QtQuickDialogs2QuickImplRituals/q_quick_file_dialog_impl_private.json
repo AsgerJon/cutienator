@@ -60,6 +60,66 @@
     ],
     "ritual_own_ZN27QQuickFileDialogImplPrivate11handleClickEP20QQuickAbstractButton": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickFileDialogImplPrivate13currentFolder": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickFileDialogImplPrivate13currentFolder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickFileDialogImplPrivate12selectedFile": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickFileDialogImplPrivate12selectedFile": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickFileDialogImplPrivate17lastButtonClicked": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickFileDialogImplPrivate17lastButtonClicked": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickFileDialogImplPrivate11nameFilters": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickFileDialogImplPrivate11nameFilters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickFileDialogImplPrivate18selectedNameFilter": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickFileDialogImplPrivate18selectedNameFilter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickFileDialogImplPrivate11acceptLabel": [
+      "text", "address"
+    ],
+    "ritual_set_27QQuickFileDialogImplPrivate11acceptLabel": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QQuickFileDialogImplPrivate11rejectLabel": [
+      "text", "address"
+    ],
+    "ritual_set_27QQuickFileDialogImplPrivate11rejectLabel": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QQuickFileDialogImplPrivate38setCurrentIndexToInitiallySelectedFile": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickFileDialogImplPrivate38setCurrentIndexToInitiallySelectedFile": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickFileDialogImplPrivate14cachedFileList": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickFileDialogImplPrivate14cachedFileList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickFileDialogImplPrivate24pendingCurrentIndexToSet": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickFileDialogImplPrivate24pendingCurrentIndexToSet": [
+      "nothing", "address", "int"
     ]
   }
 }

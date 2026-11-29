@@ -8,6 +8,14 @@
     "ritual_ZN14QDBusSlotCache4Data4swapERS0_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN14QDBusSlotCache4DataD1Ev": ["nothing", "address"]
+    "ritual_ZN14QDBusSlotCache4DataD1Ev": ["nothing", "address"],
+    "ritual_ZN14QDBusSlotCache4DataC1Ev": ["address"],
+    "ritual_ZN14QDBusSlotCache4DataC1ERKS0_": ["address", "address"],
+    "ritual_get_14QDBusSlotCache4Data7slotIdx": ["int", "address"],
+    "ritual_set_14QDBusSlotCache4Data7slotIdx": ["nothing", "address", "int"],
+    "ritual_get_14QDBusSlotCache4Data9metaTypes": ["address", "address"],
+    "ritual_set_14QDBusSlotCache4Data9metaTypes": [
+      "nothing", "address", "address"
+    ]
   }
 }

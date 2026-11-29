@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,7 +36,9 @@ class ContextualType(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQmlJS::ContextualType yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QQmlJS::ContextualType
+  that Python can read are attributes, 1 in all: 'm_precedence'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +53,7 @@ class ContextualType(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 the compiler refuses its ritual as it
+  1 of the 5 functions Qt declares: 1 the compiler refuses its ritual as it
   would be written here.
 
   What to expect
@@ -87,6 +92,12 @@ class ContextualType(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::ContextualType, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_precedence = Field()
 
   #  Virtual Variables
 
@@ -94,9 +105,32 @@ class ContextualType(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_precedence.GET
+  def _getM_precedence(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QQmlJS::ContextualType::m_precedence'.
+    """
+    #  reads the data member quint8 QQmlJS::ContextualType::m_precedence
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS14ContextualType12m_precedence',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_precedence.SET
+  def _setM_precedence(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QQmlJS::ContextualType::m_precedence'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_precedence', value, int)
+    #  writes the data member quint8 QQmlJS::ContextualType::m_precedence
+    self.uglySide.call(
+        'ritual_set_6QQmlJS14ContextualType12m_precedence', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,6 +139,18 @@ class ContextualType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ContextualType:
+    """
+    Gives a new QQmlJS::ContextualType made by Qt's copy constructor: a C++
+    QQmlJS::ContextualType of its own, which Python owns, holding what this
+    one holds.
+    """
+    return ContextualType(self)
+
+  def __deepcopy__(self, memo: dict) -> ContextualType:
+    """As '__copy__': C++ copies a QQmlJS::ContextualType whole."""
+    return ContextualType(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +169,29 @@ class ContextualType(CuteMixin, metaclass=MetaCute):
     #  QQmlJS::ContextualType::ContextualType()
     self._noteCreation(ContextualType, lambda: Rituals.call(
         'ritual_ZN6QQmlJS14ContextualTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ContextualType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::ContextualType::ContextualType(const QQmlJS::ContextualType
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-contextualtype.html#ContextualType
+
+    Parameters
+    ----------
+
+    other : ContextualType
+      Passed on as a value: Qt reads the C++ QQmlJS::ContextualType, which
+      stays Python's own.
+    """
+    #  QQmlJS::ContextualType::ContextualType(const QQmlJS::ContextualType
+    #      &other)
+    self._noteCreation(ContextualType, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS14ContextualTypeC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

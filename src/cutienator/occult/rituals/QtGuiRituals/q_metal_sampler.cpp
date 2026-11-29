@@ -95,3 +95,53 @@ bool ritual_take_QMetalSampler(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+
+//  reads the data member QMetalSamplerData * QMetalSampler::d
+extern "C" Q_DECL_EXPORT
+QMetalSamplerData *ritual_get_13QMetalSampler1d(QMetalSampler *self) {
+  return self->d;
+}
+
+//  writes the data member QMetalSamplerData * QMetalSampler::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMetalSampler1d(
+    QMetalSampler *self,
+    QMetalSamplerData *value) {
+  self->d = value;
+}
+
+//  reads the data member uint QMetalSampler::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QMetalSampler10generation(QMetalSampler *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QMetalSampler::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMetalSampler10generation(
+    QMetalSampler *self,
+    uint value) {
+  self->generation = value;
+}
+
+//  reads the data member int QMetalSampler::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QMetalSampler19lastActiveFrameSlot(QMetalSampler *self) {
+  return self->lastActiveFrameSlot;
+}
+
+//  writes the data member int QMetalSampler::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMetalSampler19lastActiveFrameSlot(
+    QMetalSampler *self,
+    int value) {
+  self->lastActiveFrameSlot = value;
+}
+
+#endif  // QT_CONFIG(metal)

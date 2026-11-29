@@ -146,6 +146,17 @@ class QOpcUaRange(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaRange:
+    """
+    Gives a new QOpcUaRange made by Qt's copy constructor: a C++ QOpcUaRange
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QOpcUaRange(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaRange:
+    """As '__copy__': C++ copies a QOpcUaRange whole."""
+    return QOpcUaRange(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaRange) -> bool:
     """

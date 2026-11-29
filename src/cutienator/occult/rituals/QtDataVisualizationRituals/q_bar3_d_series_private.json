@@ -52,6 +52,14 @@
     ],
     "ritual_own_ZN19QBar3DSeriesPrivate15createItemLabelEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19QBar3DSeriesPrivate13m_selectedBar": ["address", "address"],
+    "ritual_set_19QBar3DSeriesPrivate13m_selectedBar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QBar3DSeriesPrivate11m_rowColors": ["address", "address"],
+    "ritual_set_19QBar3DSeriesPrivate11m_rowColors": [
+      "nothing", "address", "address"
     ]
   }
 }

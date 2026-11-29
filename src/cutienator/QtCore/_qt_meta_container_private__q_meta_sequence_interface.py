@@ -9,10 +9,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QtMetaContainerPrivate
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QMetaSequenceInterface(QtMetaContainerPrivate.QMetaContainerInterface):
@@ -35,7 +46,10 @@ class QMetaSequenceInterface(QtMetaContainerPrivate.QMetaContainerInterface):
   -----------
 
   No function of Qt's QtMetaContainerPrivate::QMetaSequenceInterface yet. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QtMetaContainerPrivate::QMetaSequenceInterface that Python can read
+  are attributes, 2 in all: 'valueMetaType', 'addRemoveCapabilities'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,11 +59,41 @@ class QMetaSequenceInterface(QtMetaContainerPrivate.QMetaContainerInterface):
     )': the destructor: Python removes its C++
     QtMetaContainerPrivate::QMetaSequenceInterface by it, and has no other
     use for it.
+  - Qt's 'reads the data member ValueAtIndexFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::valueAtIndexFn': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member SetValueAtIndexFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::setValueAtIndexFn': gives
+    a type Python has no way to take yet.
+  - Qt's 'reads the data member AddValueFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::addValueFn': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member RemoveValueFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::removeValueFn': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member ValueAtIteratorFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::valueAtIteratorFn': gives
+    a type Python has no way to take yet.
+  - Qt's 'reads the data member SetValueAtIteratorFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::setValueAtIteratorFn':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member InsertValueAtIteratorFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::insertValueAtIteratorFn':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member ValueAtIteratorFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::valueAtConstIteratorFn':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member EraseValueAtIteratorFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::eraseValueAtIteratorFn':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member EraseRangeAtIteratorFn
+    QtMetaContainerPrivate::QMetaSequenceInterface::eraseRangeAtIteratorFn':
+    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 a template.
+  1 of the 4 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -90,6 +134,14 @@ class QMetaSequenceInterface(QtMetaContainerPrivate.QMetaContainerInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtMetaContainerPrivate::QMetaSequenceInterface,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  valueMetaType = Field()
+  addRemoveCapabilities = Field()
 
   #  Virtual Variables
 
@@ -97,9 +149,79 @@ class QMetaSequenceInterface(QtMetaContainerPrivate.QMetaContainerInterface):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @valueMetaType.GET
+  def _getValueMetaType(self) -> Optional[QtPrivate.QMetaTypeInterface]:
+    """
+    Reads Qt's data member 'const QtPrivate::QMetaTypeInterface *
+    QtMetaContainerPrivate::QMetaSequenceInterface::valueMetaType'.
+    """
+    #  reads the data member const QtPrivate::QMetaTypeInterface *
+    #      QtMetaContainerPrivate::QMetaSequenceInterface::valueMetaType
+    address = self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface13value'
+        'MetaType',
+    )
+    return QtPrivate.QMetaTypeInterface._cuteAt(address)
+
+  @addRemoveCapabilities.GET
+  def _getAddRemoveCapabilities(
+      self,
+  ) -> QtMetaContainerPrivate.AddRemoveCapabilities:
+    """
+    Reads Qt's data member 'QtMetaContainerPrivate::AddRemoveCapabilities
+    QtMetaContainerPrivate::QMetaSequenceInterface::addRemoveCapabilities'.
+    """
+    #  reads the data member AddRemoveCapabilities
+    #      QtMetaContainerPrivate::QMetaSequenceInterface::
+    #      addRemoveCapabilities
+    return QtMetaContainerPrivate.AddRemoveCapabilities(self.uglySide.call(
+        'ritual_get_22QtMetaContainerPrivate22QMetaSequenceInterface21addRe'
+        'moveCapabilities',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @valueMetaType.SET
+  def _setValueMetaType(self, value: QtPrivate.QMetaTypeInterface) -> None:
+    """
+    Writes Qt's data member 'const QtPrivate::QMetaTypeInterface *
+    QtMetaContainerPrivate::QMetaSequenceInterface::valueMetaType'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtPrivate.QMetaTypeInterface, NoneType)):
+      raise TypeException(
+          'valueMetaType', value, QtPrivate.QMetaTypeInterface, NoneType)
+    #  writes the data member const QtPrivate::QMetaTypeInterface *
+    #      QtMetaContainerPrivate::QMetaSequenceInterface::valueMetaType
+    self.uglySide.call(
+        'ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface13value'
+        'MetaType',
+        self._addressOf(value),
+    )
+
+  @addRemoveCapabilities.SET
+  def _setAddRemoveCapabilities(
+      self,
+      value: QtMetaContainerPrivate.AddRemoveCapabilities,
+  ) -> None:
+    """
+    Writes Qt's data member 'QtMetaContainerPrivate::AddRemoveCapabilities
+    QtMetaContainerPrivate::QMetaSequenceInterface::addRemoveCapabilities'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtMetaContainerPrivate.AddRemoveCapabilities):
+      raise TypeException(
+          'addRemoveCapabilities', value, QtMetaContainerPrivate.AddRemoveCapabilities)
+    #  writes the data member AddRemoveCapabilities
+    #      QtMetaContainerPrivate::QMetaSequenceInterface::
+    #      addRemoveCapabilities
+    self.uglySide.call(
+        'ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface21addRe'
+        'moveCapabilities',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +230,18 @@ class QMetaSequenceInterface(QtMetaContainerPrivate.QMetaContainerInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMetaSequenceInterface:
+    """
+    Gives a new QtMetaContainerPrivate::QMetaSequenceInterface made by Qt's
+    copy constructor: a C++ QtMetaContainerPrivate::QMetaSequenceInterface of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QMetaSequenceInterface(self)
+
+  def __deepcopy__(self, memo: dict) -> QMetaSequenceInterface:
+    """As '__copy__': C++ copies a QtMetaContainerPrivate::QMetaSequenceInterface whole."""
+    return QMetaSequenceInterface(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +261,33 @@ class QMetaSequenceInterface(QtMetaContainerPrivate.QMetaContainerInterface):
     #      QMetaSequenceInterface()
     self._noteCreation(QMetaSequenceInterface, lambda: Rituals.call(
         'ritual_ZN22QtMetaContainerPrivate22QMetaSequenceInterfaceC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMetaSequenceInterface) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMetaContainerPrivate::QMetaSequenceInterface::QMetaSequenceInterface(
+    const QtMetaContainerPrivate::QMetaSequenceInterface &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-qmetasequenceinterface.html
+
+    Parameters
+    ----------
+
+    other : QMetaSequenceInterface
+      Passed on as a value: Qt reads the C++
+      QtMetaContainerPrivate::QMetaSequenceInterface, which stays Python's
+      own.
+    """
+    #  QtMetaContainerPrivate::QMetaSequenceInterface::
+    #      QMetaSequenceInterface(const
+    #      QtMetaContainerPrivate::QMetaSequenceInterface &other)
+    self._noteCreation(QMetaSequenceInterface, lambda: Rituals.call(
+        'ritual_ZN22QtMetaContainerPrivate22QMetaSequenceInterfaceC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

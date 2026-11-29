@@ -46,6 +46,24 @@
     ],
     "ritual_ZN27QSSGRenderCameraFieldOfView11fromRadiansILNS_11OrientationE1EEES_f": [
       "address", "float"
+    ],
+    "ritual_get_27QSSGRenderCameraFieldOfView10fovDegrees": [
+      "float", "address"
+    ],
+    "ritual_set_27QSSGRenderCameraFieldOfView10fovDegrees": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_27QSSGRenderCameraFieldOfView10fovRadians": [
+      "float", "address"
+    ],
+    "ritual_set_27QSSGRenderCameraFieldOfView10fovRadians": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_27QSSGRenderCameraFieldOfView14fovOrientation": [
+      "int", "address"
+    ],
+    "ritual_set_27QSSGRenderCameraFieldOfView14fovOrientation": [
+      "nothing", "address", "int"
     ]
   }
 }

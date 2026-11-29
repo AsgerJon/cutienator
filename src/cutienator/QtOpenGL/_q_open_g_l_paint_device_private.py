@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +53,10 @@ class QOpenGLPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QOpenGLPaintDevicePrivate that has a ritual and that
   Python can call so far, 3 names in all: 'get', 'beginPaint', 'endPaint'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QOpenGLPaintDevicePrivate that Python can read are attributes, 7 in
+  all: 'size', 'ctx', 'dpmx', 'dpmy', 'devicePixelRatio', 'flipped',
+  'engine'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,6 +163,18 @@ class QOpenGLPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLPaintDevicePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  size = Field()
+  ctx = Field()
+  dpmx = Field()
+  dpmy = Field()
+  devicePixelRatio = Field()
+  flipped = Field()
+  engine = Field()
 
   #  Virtual Variables
 
@@ -164,9 +182,183 @@ class QOpenGLPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @size.GET
+  def _getSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QOpenGLPaintDevicePrivate::size' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QOpenGLPaintDevicePrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSize QOpenGLPaintDevicePrivate::size
+    address = self.uglySide.call(
+        'ritual_get_25QOpenGLPaintDevicePrivate4size',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @ctx.GET
+  def _getCtx(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext * QOpenGLPaintDevicePrivate::ctx'.
+    """
+    #  reads the data member QOpenGLContext * QOpenGLPaintDevicePrivate::ctx
+    address = self.uglySide.call(
+        'ritual_get_25QOpenGLPaintDevicePrivate3ctx',
+    )
+    from ..QtGui import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @dpmx.GET
+  def _getDpmx(self) -> float:
+    """
+    Reads Qt's data member 'qreal QOpenGLPaintDevicePrivate::dpmx'.
+    """
+    #  reads the data member qreal QOpenGLPaintDevicePrivate::dpmx
+    return self.uglySide.call('ritual_get_25QOpenGLPaintDevicePrivate4dpmx')
+
+  @dpmy.GET
+  def _getDpmy(self) -> float:
+    """
+    Reads Qt's data member 'qreal QOpenGLPaintDevicePrivate::dpmy'.
+    """
+    #  reads the data member qreal QOpenGLPaintDevicePrivate::dpmy
+    return self.uglySide.call('ritual_get_25QOpenGLPaintDevicePrivate4dpmy')
+
+  @devicePixelRatio.GET
+  def _getDevicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QOpenGLPaintDevicePrivate::devicePixelRatio'.
+    """
+    #  reads the data member qreal
+    #      QOpenGLPaintDevicePrivate::devicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_25QOpenGLPaintDevicePrivate16devicePixelRatio',
+    )
+
+  @flipped.GET
+  def _getFlipped(self) -> bool:
+    """
+    Reads Qt's data member 'bool QOpenGLPaintDevicePrivate::flipped'.
+    """
+    #  reads the data member bool QOpenGLPaintDevicePrivate::flipped
+    return self.uglySide.call(
+        'ritual_get_25QOpenGLPaintDevicePrivate7flipped',
+    )
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QPaintEngine]:
+    """
+    Reads Qt's data member 'QPaintEngine *
+    QOpenGLPaintDevicePrivate::engine'.
+    """
+    #  reads the data member QPaintEngine * QOpenGLPaintDevicePrivate::engine
+    address = self.uglySide.call(
+        'ritual_get_25QOpenGLPaintDevicePrivate6engine',
+    )
+    from ..QtGui import QPaintEngine
+    return QPaintEngine._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @size.SET
+  def _setSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QOpenGLPaintDevicePrivate::size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('size', value, QSize)
+    #  writes the data member QSize QOpenGLPaintDevicePrivate::size
+    self.uglySide.call(
+        'ritual_set_25QOpenGLPaintDevicePrivate4size', self._valueOf(value),
+    )
+
+  @ctx.SET
+  def _setCtx(self, value: QOpenGLContext) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContext *
+    QOpenGLPaintDevicePrivate::ctx'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLContext
+    if not isinstance(value, (QOpenGLContext, NoneType)):
+      raise TypeException('ctx', value, QOpenGLContext, NoneType)
+    #  writes the data member QOpenGLContext * QOpenGLPaintDevicePrivate::ctx
+    self.uglySide.call(
+        'ritual_set_25QOpenGLPaintDevicePrivate3ctx', self._addressOf(value),
+    )
+
+  @dpmx.SET
+  def _setDpmx(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QOpenGLPaintDevicePrivate::dpmx'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('dpmx', value, int, float)
+    #  writes the data member qreal QOpenGLPaintDevicePrivate::dpmx
+    self.uglySide.call('ritual_set_25QOpenGLPaintDevicePrivate4dpmx', value)
+
+  @dpmy.SET
+  def _setDpmy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QOpenGLPaintDevicePrivate::dpmy'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('dpmy', value, int, float)
+    #  writes the data member qreal QOpenGLPaintDevicePrivate::dpmy
+    self.uglySide.call('ritual_set_25QOpenGLPaintDevicePrivate4dpmy', value)
+
+  @devicePixelRatio.SET
+  def _setDevicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QOpenGLPaintDevicePrivate::devicePixelRatio'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('devicePixelRatio', value, int, float)
+    #  writes the data member qreal
+    #      QOpenGLPaintDevicePrivate::devicePixelRatio
+    self.uglySide.call(
+        'ritual_set_25QOpenGLPaintDevicePrivate16devicePixelRatio', value,
+    )
+
+  @flipped.SET
+  def _setFlipped(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QOpenGLPaintDevicePrivate::flipped'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('flipped', value, bool)
+    #  writes the data member bool QOpenGLPaintDevicePrivate::flipped
+    self.uglySide.call(
+        'ritual_set_25QOpenGLPaintDevicePrivate7flipped', value,
+    )
+
+  @engine.SET
+  def _setEngine(self, value: QPaintEngine) -> None:
+    """
+    Writes Qt's data member 'QPaintEngine *
+    QOpenGLPaintDevicePrivate::engine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QPaintEngine
+    if not isinstance(value, (QPaintEngine, NoneType)):
+      raise TypeException('engine', value, QPaintEngine, NoneType)
+    #  writes the data member QPaintEngine *
+    #      QOpenGLPaintDevicePrivate::engine
+    self.uglySide.call(
+        'ritual_set_25QOpenGLPaintDevicePrivate6engine',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +367,18 @@ class QOpenGLPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpenGLPaintDevicePrivate:
+    """
+    Gives a new QOpenGLPaintDevicePrivate made by Qt's copy constructor: a
+    C++ QOpenGLPaintDevicePrivate of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QOpenGLPaintDevicePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLPaintDevicePrivate:
+    """As '__copy__': C++ copies a QOpenGLPaintDevicePrivate whole."""
+    return QOpenGLPaintDevicePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,6 +405,29 @@ class QOpenGLPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpenGLPaintDevicePrivate, lambda: Rituals.call(
         'ritual_ZN25QOpenGLPaintDevicePrivateC1ERK5QSize',
         self._valueOf(size),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpenGLPaintDevicePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpenGLPaintDevicePrivate::QOpenGLPaintDevicePrivate(const
+    QOpenGLPaintDevicePrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglpaintdeviceprivate.html
+
+    Parameters
+    ----------
+
+    other : QOpenGLPaintDevicePrivate
+      Passed on as a value: Qt reads the C++ QOpenGLPaintDevicePrivate, which
+      stays Python's own.
+    """
+    #  QOpenGLPaintDevicePrivate::QOpenGLPaintDevicePrivate(const
+    #      QOpenGLPaintDevicePrivate &other)
+    self._noteCreation(QOpenGLPaintDevicePrivate, lambda: Rituals.call(
+        'ritual_ZN25QOpenGLPaintDevicePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

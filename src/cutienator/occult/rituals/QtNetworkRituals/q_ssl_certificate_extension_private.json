@@ -6,6 +6,35 @@
   ],
   "sigils": {
     "ritual_ZN31QSslCertificateExtensionPrivateC1Ev": ["address"],
-    "ritual_ZN31QSslCertificateExtensionPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN31QSslCertificateExtensionPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN31QSslCertificateExtensionPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_31QSslCertificateExtensionPrivate3oid": ["text", "address"],
+    "ritual_set_31QSslCertificateExtensionPrivate3oid": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_31QSslCertificateExtensionPrivate4name": ["text", "address"],
+    "ritual_set_31QSslCertificateExtensionPrivate4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_31QSslCertificateExtensionPrivate5value": [
+      "address", "address"
+    ],
+    "ritual_set_31QSslCertificateExtensionPrivate5value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QSslCertificateExtensionPrivate8critical": [
+      "bool", "address"
+    ],
+    "ritual_set_31QSslCertificateExtensionPrivate8critical": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QSslCertificateExtensionPrivate9supported": [
+      "bool", "address"
+    ],
+    "ritual_set_31QSslCertificateExtensionPrivate9supported": [
+      "nothing", "address", "bool"
+    ]
   }
 }

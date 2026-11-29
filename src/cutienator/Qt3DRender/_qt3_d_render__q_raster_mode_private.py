@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -39,7 +41,9 @@ class QRasterModePrivate(Qt3DRender.QRenderStatePrivate):
 
   Every function of Qt's Qt3DRender::QRasterModePrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QRasterModePrivate that Python can read are attributes, 2 in
+  all: 'm_rasterMode', 'm_faceMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +87,13 @@ class QRasterModePrivate(Qt3DRender.QRenderStatePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QRasterModePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_rasterMode = Field()
+  m_faceMode = Field()
 
   #  Virtual Variables
 
@@ -90,9 +101,70 @@ class QRasterModePrivate(Qt3DRender.QRenderStatePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_rasterMode.GET
+  def _getM_rasterMode(self) -> Qt3DRender.QRasterMode.RasterMode:
+    """
+    Reads Qt's data member 'Qt3DRender::QRasterMode::RasterMode
+    Qt3DRender::QRasterModePrivate::m_rasterMode'.
+    """
+    #  reads the data member QRasterMode::RasterMode
+    #      Qt3DRender::QRasterModePrivate::m_rasterMode
+    return Qt3DRender.QRasterMode.RasterMode(self.uglySide.call(
+        'ritual_get_10Qt3DRender18QRasterModePrivate12m_rasterMode',
+    ))
+
+  @m_faceMode.GET
+  def _getM_faceMode(self) -> Qt3DRender.QRasterMode.FaceMode:
+    """
+    Reads Qt's data member 'Qt3DRender::QRasterMode::FaceMode
+    Qt3DRender::QRasterModePrivate::m_faceMode'.
+    """
+    #  reads the data member QRasterMode::FaceMode
+    #      Qt3DRender::QRasterModePrivate::m_faceMode
+    return Qt3DRender.QRasterMode.FaceMode(self.uglySide.call(
+        'ritual_get_10Qt3DRender18QRasterModePrivate10m_faceMode',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rasterMode.SET
+  def _setM_rasterMode(
+      self,
+      value: Qt3DRender.QRasterMode.RasterMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRasterMode::RasterMode
+    Qt3DRender::QRasterModePrivate::m_rasterMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QRasterMode.RasterMode):
+      raise TypeException(
+          'm_rasterMode', value, Qt3DRender.QRasterMode.RasterMode)
+    #  writes the data member QRasterMode::RasterMode
+    #      Qt3DRender::QRasterModePrivate::m_rasterMode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender18QRasterModePrivate12m_rasterMode',
+        value.value,
+    )
+
+  @m_faceMode.SET
+  def _setM_faceMode(self, value: Qt3DRender.QRasterMode.FaceMode) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRasterMode::FaceMode
+    Qt3DRender::QRasterModePrivate::m_faceMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QRasterMode.FaceMode):
+      raise TypeException(
+          'm_faceMode', value, Qt3DRender.QRasterMode.FaceMode)
+    #  writes the data member QRasterMode::FaceMode
+    #      Qt3DRender::QRasterModePrivate::m_faceMode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender18QRasterModePrivate10m_faceMode',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -104,3 +104,57 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17ReflectionMapPassD1Ev(ReflectionMapPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderableobjects_p.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSSGRenderableObjectList
+//      ReflectionMapPass::reflectionPassObjects
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderableObjectHandle> *ritual_get_17ReflectionMapPass21reflectionPassObjects(
+    ReflectionMapPass *self) {
+  return &self->reflectionPassObjects;
+}
+
+//  writes the data member QSSGRenderableObjectList
+//      ReflectionMapPass::reflectionPassObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ReflectionMapPass21reflectionPassObjects(
+    ReflectionMapPass *self,
+    const QList<QSSGRenderableObjectHandle> *value) {
+  self->reflectionPassObjects = *value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState ReflectionMapPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_17ReflectionMapPass2ps(
+    ReflectionMapPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState ReflectionMapPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ReflectionMapPass2ps(
+    ReflectionMapPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member bool ReflectionMapPass::m_includeSTO
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17ReflectionMapPass12m_includeSTO(ReflectionMapPass *self) {
+  return self->m_includeSTO;
+}
+
+//  writes the data member bool ReflectionMapPass::m_includeSTO
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ReflectionMapPass12m_includeSTO(
+    ReflectionMapPass *self,
+    bool value) {
+  self->m_includeSTO = value;
+}

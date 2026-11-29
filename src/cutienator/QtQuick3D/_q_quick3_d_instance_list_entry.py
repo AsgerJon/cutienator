@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -59,6 +62,10 @@ class QQuick3DInstanceListEntry(QQuick3DObject):
   'positionChanged', 'scaleChanged', 'eulerRotationChanged',
   'rotationChanged', 'colorChanged', 'customDataChanged', 'changed',
   'updateSpatialNode'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuick3DInstanceListEntry that Python can read are
+  attributes, 7 in all: 'm_position', 'm_scale', 'm_eulerRotation',
+  'm_rotation', 'm_color', 'm_customData', 'm_useEulerRotation'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,12 +164,129 @@ class QQuick3DInstanceListEntry(QQuick3DObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DInstanceListEntry, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_position = Field()
+  m_scale = Field()
+  m_eulerRotation = Field()
+  m_rotation = Field()
+  m_color = Field()
+  m_customData = Field()
+  m_useEulerRotation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.GET
+  def _getM_position(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DInstanceListEntry::m_position'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DInstanceListEntry. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DInstanceListEntry::m_position
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DInstanceListEntry10m_position',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_scale.GET
+  def _getM_scale(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DInstanceListEntry::m_scale' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DInstanceListEntry. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DInstanceListEntry::m_scale
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DInstanceListEntry7m_scale',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_eulerRotation.GET
+  def _getM_eulerRotation(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DInstanceListEntry::m_eulerRotation' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DInstanceListEntry. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DInstanceListEntry::m_eulerRotation
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DInstanceListEntry15m_eulerRotation',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_rotation.GET
+  def _getM_rotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion
+    QQuick3DInstanceListEntry::m_rotation' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DInstanceListEntry. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuaternion
+    #      QQuick3DInstanceListEntry::m_rotation
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DInstanceListEntry10m_rotation',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuick3DInstanceListEntry::m_color' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DInstanceListEntry. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QQuick3DInstanceListEntry::m_color
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DInstanceListEntry7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_customData.GET
+  def _getM_customData(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D
+    QQuick3DInstanceListEntry::m_customData' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DInstanceListEntry. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector4D
+    #      QQuick3DInstanceListEntry::m_customData
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DInstanceListEntry12m_customData',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @m_useEulerRotation.GET
+  def _getM_useEulerRotation(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DInstanceListEntry::m_useEulerRotation'.
+    """
+    #  reads the data member bool
+    #      QQuick3DInstanceListEntry::m_useEulerRotation
+    return self.uglySide.call(
+        'ritual_get_25QQuick3DInstanceListEntry18m_useEulerRotation',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -309,6 +433,118 @@ class QQuick3DInstanceListEntry(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.SET
+  def _setM_position(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DInstanceListEntry::m_position'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_position', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DInstanceListEntry::m_position
+    self.uglySide.call(
+        'ritual_set_25QQuick3DInstanceListEntry10m_position',
+        self._valueOf(value),
+    )
+
+  @m_scale.SET
+  def _setM_scale(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DInstanceListEntry::m_scale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_scale', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DInstanceListEntry::m_scale
+    self.uglySide.call(
+        'ritual_set_25QQuick3DInstanceListEntry7m_scale',
+        self._valueOf(value),
+    )
+
+  @m_eulerRotation.SET
+  def _setM_eulerRotation(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DInstanceListEntry::m_eulerRotation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_eulerRotation', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DInstanceListEntry::m_eulerRotation
+    self.uglySide.call(
+        'ritual_set_25QQuick3DInstanceListEntry15m_eulerRotation',
+        self._valueOf(value),
+    )
+
+  @m_rotation.SET
+  def _setM_rotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion
+    QQuick3DInstanceListEntry::m_rotation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_rotation', value, QQuaternion)
+    #  writes the data member QQuaternion
+    #      QQuick3DInstanceListEntry::m_rotation
+    self.uglySide.call(
+        'ritual_set_25QQuick3DInstanceListEntry10m_rotation',
+        self._valueOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuick3DInstanceListEntry::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuick3DInstanceListEntry::m_color
+    self.uglySide.call(
+        'ritual_set_25QQuick3DInstanceListEntry7m_color',
+        self._valueOf(value),
+    )
+
+  @m_customData.SET
+  def _setM_customData(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D
+    QQuick3DInstanceListEntry::m_customData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_customData', value, QVector4D)
+    #  writes the data member QVector4D
+    #      QQuick3DInstanceListEntry::m_customData
+    self.uglySide.call(
+        'ritual_set_25QQuick3DInstanceListEntry12m_customData',
+        self._valueOf(value),
+    )
+
+  @m_useEulerRotation.SET
+  def _setM_useEulerRotation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DInstanceListEntry::m_useEulerRotation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useEulerRotation', value, bool)
+    #  writes the data member bool
+    #      QQuick3DInstanceListEntry::m_useEulerRotation
+    self.uglySide.call(
+        'ritual_set_25QQuick3DInstanceListEntry18m_useEulerRotation', value,
+    )
 
   @overload(QVector3D)
   def setPosition(self, position: QVector3D) -> None:
@@ -621,3 +857,17 @@ class QQuick3DInstanceListEntry(QQuick3DObject):
     address = self.uglySide.call(ritual, self._addressOf(node))
     from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
     return QSSGRenderGraphObject._cuteAt(address)
+
+
+#  Qt's 'QList<QQuick3DInstanceListEntry *>': the list of
+#  QQuick3DInstanceListEntry, which 'QList[QQuick3DInstanceListEntry]' gives.
+#  It is made here, so that there is one as soon as there can be a
+#  QQuick3DInstanceListEntry.
+QList.createKind(
+    QQuick3DInstanceListEntry, 'address',
+    make='ritual_list_make_QQuick3DInstanceListEntry_ptr',
+    add='ritual_list_add_QQuick3DInstanceListEntry_ptr',
+    size='ritual_list_size_QQuick3DInstanceListEntry_ptr',
+    at='ritual_list_at_QQuick3DInstanceListEntry_ptr',
+    drop='ritual_list_drop_QQuick3DInstanceListEntry_ptr',
+)

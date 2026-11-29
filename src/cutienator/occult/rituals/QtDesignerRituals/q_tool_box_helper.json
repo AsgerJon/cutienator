@@ -39,6 +39,36 @@
     "ritual_ZN14QToolBoxHelper11changeOrderEv": ["nothing", "address"],
     "ritual_own_ZN14QToolBoxHelper11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_14QToolBoxHelper9m_toolbox": ["address", "address"],
+    "ritual_set_14QToolBoxHelper9m_toolbox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QToolBoxHelper18m_actionDeletePage": ["address", "address"],
+    "ritual_set_14QToolBoxHelper18m_actionDeletePage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QToolBoxHelper18m_actionInsertPage": ["address", "address"],
+    "ritual_set_14QToolBoxHelper18m_actionInsertPage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QToolBoxHelper23m_actionInsertPageAfter": [
+      "address", "address"
+    ],
+    "ritual_set_14QToolBoxHelper23m_actionInsertPageAfter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QToolBoxHelper23m_actionChangePageOrder": [
+      "address", "address"
+    ],
+    "ritual_set_14QToolBoxHelper23m_actionChangePageOrder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QToolBoxHelper23m_pagePromotionTaskMenu": [
+      "address", "address"
+    ],
+    "ritual_set_14QToolBoxHelper23m_pagePromotionTaskMenu": [
+      "nothing", "address", "address"
     ]
   }
 }

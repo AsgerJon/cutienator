@@ -308,3 +308,32 @@ void ritual_drop_qdesigner_internal_QDesignerSharedSettings__qdesigner_internal_
     qdesigner_internal::QDesignerSharedSettings::DeviceProfileList *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::QDesignerSharedSettings::QDesignerSharedSettings(cons
+//      t qdesigner_internal::QDesignerSharedSettings &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::QDesignerSharedSettings *ritual_ZN18qdesigner_internal23QDesignerSharedSettingsC1ERKS0_(
+    const qdesigner_internal::QDesignerSharedSettings *other) {
+  return new qdesigner_internal::QDesignerSharedSettings(*other);
+}
+
+//  reads the data member QDesignerSettingsInterface *
+//      qdesigner_internal::QDesignerSharedSettings::m_settings
+extern "C" Q_DECL_EXPORT
+QDesignerSettingsInterface *ritual_get_18qdesigner_internal23QDesignerSharedSettings10m_settings(
+    qdesigner_internal::QDesignerSharedSettings *self) {
+  return self->m_settings;
+}
+
+//  writes the data member QDesignerSettingsInterface *
+//      qdesigner_internal::QDesignerSharedSettings::m_settings
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal23QDesignerSharedSettings10m_settings(
+    qdesigner_internal::QDesignerSharedSettings *self,
+    QDesignerSettingsInterface *value) {
+  self->m_settings = value;
+}

@@ -168,3 +168,91 @@ void ritual_own_ZN28QQuick3DParticlePointRotator14affectParticleERK20QQuick3DPar
       d,
       time);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qmatrix4x4.h>
+
+//  reads the data member float QQuick3DParticlePointRotator::m_magnitude
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QQuick3DParticlePointRotator11m_magnitude(
+    QQuick3DParticlePointRotator *self) {
+  return self->m_magnitude;
+}
+
+//  writes the data member float QQuick3DParticlePointRotator::m_magnitude
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticlePointRotator11m_magnitude(
+    QQuick3DParticlePointRotator *self,
+    float value) {
+  self->m_magnitude = value;
+}
+
+//  reads the data member QVector3D QQuick3DParticlePointRotator::m_direction
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_28QQuick3DParticlePointRotator11m_direction(
+    QQuick3DParticlePointRotator *self) {
+  return &self->m_direction;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticlePointRotator::m_direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticlePointRotator11m_direction(
+    QQuick3DParticlePointRotator *self,
+    const QVector3D *value) {
+  self->m_direction = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticlePointRotator::m_directionNormalized
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_28QQuick3DParticlePointRotator21m_directionNormalized(
+    QQuick3DParticlePointRotator *self) {
+  return &self->m_directionNormalized;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticlePointRotator::m_directionNormalized
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticlePointRotator21m_directionNormalized(
+    QQuick3DParticlePointRotator *self,
+    const QVector3D *value) {
+  self->m_directionNormalized = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticlePointRotator::m_pivotPoint
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_28QQuick3DParticlePointRotator12m_pivotPoint(
+    QQuick3DParticlePointRotator *self) {
+  return &self->m_pivotPoint;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticlePointRotator::m_pivotPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticlePointRotator12m_pivotPoint(
+    QQuick3DParticlePointRotator *self,
+    const QVector3D *value) {
+  self->m_pivotPoint = *value;
+}
+
+//  reads the data member QMatrix4x4
+//      QQuick3DParticlePointRotator::m_rotationMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_28QQuick3DParticlePointRotator16m_rotationMatrix(
+    QQuick3DParticlePointRotator *self) {
+  return &self->m_rotationMatrix;
+}
+
+//  writes the data member QMatrix4x4
+//      QQuick3DParticlePointRotator::m_rotationMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticlePointRotator16m_rotationMatrix(
+    QQuick3DParticlePointRotator *self,
+    const QMatrix4x4 *value) {
+  self->m_rotationMatrix = *value;
+}

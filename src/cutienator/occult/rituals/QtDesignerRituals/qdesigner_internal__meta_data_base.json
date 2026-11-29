@@ -61,6 +61,12 @@
     ],
     "ritual_own_ZN18qdesigner_internal12MetaDataBase6removeEP7QObject": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12MetaDataBase6m_core": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12MetaDataBase6m_core": [
+      "nothing", "address", "address"
     ]
   }
 }

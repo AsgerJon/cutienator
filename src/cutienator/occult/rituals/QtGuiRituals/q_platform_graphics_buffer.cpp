@@ -484,3 +484,52 @@ uchar *ritual_own_ZN23QPlatformGraphicsBuffer4dataEv(
     QPlatformGraphicsBuffer *self) {
   return self->QPlatformGraphicsBuffer::data();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSize QPlatformGraphicsBuffer::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_23QPlatformGraphicsBuffer6m_size(
+    QPlatformGraphicsBuffer *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QPlatformGraphicsBuffer::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformGraphicsBuffer6m_size(
+    QPlatformGraphicsBuffer *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member QPixelFormat QPlatformGraphicsBuffer::m_format
+extern "C" Q_DECL_EXPORT
+QPixelFormat *ritual_get_23QPlatformGraphicsBuffer8m_format(
+    QPlatformGraphicsBuffer *self) {
+  return &self->m_format;
+}
+
+//  writes the data member QPixelFormat QPlatformGraphicsBuffer::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformGraphicsBuffer8m_format(
+    QPlatformGraphicsBuffer *self,
+    const QPixelFormat *value) {
+  self->m_format = *value;
+}
+
+//  reads the data member AccessTypes QPlatformGraphicsBuffer::m_lock_access
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QPlatformGraphicsBuffer13m_lock_access(
+    QPlatformGraphicsBuffer *self) {
+  return static_cast<int>(self->m_lock_access.toInt());
+}
+
+//  writes the data member AccessTypes QPlatformGraphicsBuffer::m_lock_access
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformGraphicsBuffer13m_lock_access(
+    QPlatformGraphicsBuffer *self,
+    int value) {
+  self->m_lock_access = QFlags<QPlatformGraphicsBuffer::AccessType>::fromInt(value);
+}

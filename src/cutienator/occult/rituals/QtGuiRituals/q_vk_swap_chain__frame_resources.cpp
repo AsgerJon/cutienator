@@ -22,3 +22,136 @@ void ritual_ZN12QVkSwapChain14FrameResourcesD1Ev(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  QVkSwapChain::FrameResources::FrameResources()
+extern "C" Q_DECL_EXPORT
+QVkSwapChain::FrameResources *ritual_ZN12QVkSwapChain14FrameResourcesC1Ev() {
+  return new QVkSwapChain::FrameResources();
+}
+
+//  QVkSwapChain::FrameResources::FrameResources(const
+//      QVkSwapChain::FrameResources &other)
+extern "C" Q_DECL_EXPORT
+QVkSwapChain::FrameResources *ritual_ZN12QVkSwapChain14FrameResourcesC1ERKS0_(
+    const QVkSwapChain::FrameResources *other) {
+  return new QVkSwapChain::FrameResources(*other);
+}
+
+//  reads the data member VkSemaphore QVkSwapChain::FrameResources::imageSem
+extern "C" Q_DECL_EXPORT
+VkSemaphore ritual_get_12QVkSwapChain14FrameResources8imageSem(
+    QVkSwapChain::FrameResources *self) {
+  return self->imageSem;
+}
+
+//  writes the data member VkSemaphore QVkSwapChain::FrameResources::imageSem
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain14FrameResources8imageSem(
+    QVkSwapChain::FrameResources *self,
+    VkSemaphore value) {
+  self->imageSem = value;
+}
+
+//  reads the data member bool QVkSwapChain::FrameResources::imageAcquired
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QVkSwapChain14FrameResources13imageAcquired(
+    QVkSwapChain::FrameResources *self) {
+  return self->imageAcquired;
+}
+
+//  writes the data member bool QVkSwapChain::FrameResources::imageAcquired
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain14FrameResources13imageAcquired(
+    QVkSwapChain::FrameResources *self,
+    bool value) {
+  self->imageAcquired = value;
+}
+
+//  reads the data member bool QVkSwapChain::FrameResources::imageSemWaitable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QVkSwapChain14FrameResources16imageSemWaitable(
+    QVkSwapChain::FrameResources *self) {
+  return self->imageSemWaitable;
+}
+
+//  writes the data member bool
+//      QVkSwapChain::FrameResources::imageSemWaitable
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain14FrameResources16imageSemWaitable(
+    QVkSwapChain::FrameResources *self,
+    bool value) {
+  self->imageSemWaitable = value;
+}
+
+//  reads the data member VkFence QVkSwapChain::FrameResources::cmdFence
+extern "C" Q_DECL_EXPORT
+VkFence ritual_get_12QVkSwapChain14FrameResources8cmdFence(
+    QVkSwapChain::FrameResources *self) {
+  return self->cmdFence;
+}
+
+//  writes the data member VkFence QVkSwapChain::FrameResources::cmdFence
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain14FrameResources8cmdFence(
+    QVkSwapChain::FrameResources *self,
+    VkFence value) {
+  self->cmdFence = value;
+}
+
+//  reads the data member bool QVkSwapChain::FrameResources::cmdFenceWaitable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QVkSwapChain14FrameResources16cmdFenceWaitable(
+    QVkSwapChain::FrameResources *self) {
+  return self->cmdFenceWaitable;
+}
+
+//  writes the data member bool
+//      QVkSwapChain::FrameResources::cmdFenceWaitable
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain14FrameResources16cmdFenceWaitable(
+    QVkSwapChain::FrameResources *self,
+    bool value) {
+  self->cmdFenceWaitable = value;
+}
+
+//  reads the data member VkCommandBuffer
+//      QVkSwapChain::FrameResources::cmdBuf
+extern "C" Q_DECL_EXPORT
+VkCommandBuffer ritual_get_12QVkSwapChain14FrameResources6cmdBuf(
+    QVkSwapChain::FrameResources *self) {
+  return self->cmdBuf;
+}
+
+//  writes the data member VkCommandBuffer
+//      QVkSwapChain::FrameResources::cmdBuf
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain14FrameResources6cmdBuf(
+    QVkSwapChain::FrameResources *self,
+    VkCommandBuffer value) {
+  self->cmdBuf = value;
+}
+
+//  reads the data member int
+//      QVkSwapChain::FrameResources::timestampQueryIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QVkSwapChain14FrameResources19timestampQueryIndex(
+    QVkSwapChain::FrameResources *self) {
+  return self->timestampQueryIndex;
+}
+
+//  writes the data member int
+//      QVkSwapChain::FrameResources::timestampQueryIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain14FrameResources19timestampQueryIndex(
+    QVkSwapChain::FrameResources *self,
+    int value) {
+  self->timestampQueryIndex = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

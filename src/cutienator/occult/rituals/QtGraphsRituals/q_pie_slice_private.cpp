@@ -338,3 +338,468 @@ const QPieSlice *ritual_ZNK16QPieSlicePrivate6q_funcEv(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_donut_pie))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_donut_pie))
+#include <QtCore/qstring.h>
+#include <QtGui/qcolor.h>
+#include <QtGui/qfont.h>
+#include <QtGui/qpainterpath.h>
+#include <QtCore/qpoint.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QString QPieSlicePrivate::m_labelText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QPieSlicePrivate11m_labelText(QPieSlicePrivate *self) {
+  return new QString(self->m_labelText);
+}
+
+//  writes the data member QString QPieSlicePrivate::m_labelText
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate11m_labelText(
+    QPieSlicePrivate *self,
+    const QString *value) {
+  self->m_labelText = *value;
+}
+
+//  reads the data member bool QPieSlicePrivate::m_isLabelVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QPieSlicePrivate16m_isLabelVisible(
+    QPieSlicePrivate *self) {
+  return self->m_isLabelVisible;
+}
+
+//  writes the data member bool QPieSlicePrivate::m_isLabelVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate16m_isLabelVisible(
+    QPieSlicePrivate *self,
+    bool value) {
+  self->m_isLabelVisible = value;
+}
+
+//  reads the data member QPieSlice::LabelPosition
+//      QPieSlicePrivate::m_labelPosition
+extern "C" Q_DECL_EXPORT
+QPieSlice::LabelPosition ritual_get_16QPieSlicePrivate15m_labelPosition(
+    QPieSlicePrivate *self) {
+  return self->m_labelPosition;
+}
+
+//  writes the data member QPieSlice::LabelPosition
+//      QPieSlicePrivate::m_labelPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate15m_labelPosition(
+    QPieSlicePrivate *self,
+    QPieSlice::LabelPosition value) {
+  self->m_labelPosition = value;
+}
+
+//  reads the data member QColor QPieSlicePrivate::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_16QPieSlicePrivate7m_color(QPieSlicePrivate *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QPieSlicePrivate::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate7m_color(
+    QPieSlicePrivate *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QColor QPieSlicePrivate::m_labelColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_16QPieSlicePrivate12m_labelColor(QPieSlicePrivate *self) {
+  return &self->m_labelColor;
+}
+
+//  writes the data member QColor QPieSlicePrivate::m_labelColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate12m_labelColor(
+    QPieSlicePrivate *self,
+    const QColor *value) {
+  self->m_labelColor = *value;
+}
+
+//  reads the data member QFont QPieSlicePrivate::m_labelFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_16QPieSlicePrivate11m_labelFont(QPieSlicePrivate *self) {
+  return &self->m_labelFont;
+}
+
+//  writes the data member QFont QPieSlicePrivate::m_labelFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate11m_labelFont(
+    QPieSlicePrivate *self,
+    const QFont *value) {
+  self->m_labelFont = *value;
+}
+
+//  reads the data member qreal QPieSlicePrivate::m_labelArmLengthFactor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QPieSlicePrivate22m_labelArmLengthFactor(
+    QPieSlicePrivate *self) {
+  return self->m_labelArmLengthFactor;
+}
+
+//  writes the data member qreal QPieSlicePrivate::m_labelArmLengthFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate22m_labelArmLengthFactor(
+    QPieSlicePrivate *self,
+    qreal value) {
+  self->m_labelArmLengthFactor = value;
+}
+
+//  reads the data member qreal QPieSlicePrivate::m_value
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QPieSlicePrivate7m_value(QPieSlicePrivate *self) {
+  return self->m_value;
+}
+
+//  writes the data member qreal QPieSlicePrivate::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate7m_value(
+    QPieSlicePrivate *self,
+    qreal value) {
+  self->m_value = value;
+}
+
+//  reads the data member qreal QPieSlicePrivate::m_percentage
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QPieSlicePrivate12m_percentage(QPieSlicePrivate *self) {
+  return self->m_percentage;
+}
+
+//  writes the data member qreal QPieSlicePrivate::m_percentage
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate12m_percentage(
+    QPieSlicePrivate *self,
+    qreal value) {
+  self->m_percentage = value;
+}
+
+//  reads the data member qreal QPieSlicePrivate::m_startAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QPieSlicePrivate12m_startAngle(QPieSlicePrivate *self) {
+  return self->m_startAngle;
+}
+
+//  writes the data member qreal QPieSlicePrivate::m_startAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate12m_startAngle(
+    QPieSlicePrivate *self,
+    qreal value) {
+  self->m_startAngle = value;
+}
+
+//  reads the data member qreal QPieSlicePrivate::m_angleSpan
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QPieSlicePrivate11m_angleSpan(QPieSlicePrivate *self) {
+  return self->m_angleSpan;
+}
+
+//  writes the data member qreal QPieSlicePrivate::m_angleSpan
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate11m_angleSpan(
+    QPieSlicePrivate *self,
+    qreal value) {
+  self->m_angleSpan = value;
+}
+
+//  reads the data member bool QPieSlicePrivate::m_hideLabel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QPieSlicePrivate11m_hideLabel(QPieSlicePrivate *self) {
+  return self->m_hideLabel;
+}
+
+//  writes the data member bool QPieSlicePrivate::m_hideLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate11m_hideLabel(
+    QPieSlicePrivate *self,
+    bool value) {
+  self->m_hideLabel = value;
+}
+
+//  reads the data member bool QPieSlicePrivate::m_isExploded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QPieSlicePrivate12m_isExploded(QPieSlicePrivate *self) {
+  return self->m_isExploded;
+}
+
+//  writes the data member bool QPieSlicePrivate::m_isExploded
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate12m_isExploded(
+    QPieSlicePrivate *self,
+    bool value) {
+  self->m_isExploded = value;
+}
+
+//  reads the data member qreal QPieSlicePrivate::m_explodeDistanceFactor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QPieSlicePrivate23m_explodeDistanceFactor(
+    QPieSlicePrivate *self) {
+  return self->m_explodeDistanceFactor;
+}
+
+//  writes the data member qreal QPieSlicePrivate::m_explodeDistanceFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate23m_explodeDistanceFactor(
+    QPieSlicePrivate *self,
+    qreal value) {
+  self->m_explodeDistanceFactor = value;
+}
+
+//  reads the data member bool QPieSlicePrivate::m_labelDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QPieSlicePrivate12m_labelDirty(QPieSlicePrivate *self) {
+  return self->m_labelDirty;
+}
+
+//  writes the data member bool QPieSlicePrivate::m_labelDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate12m_labelDirty(
+    QPieSlicePrivate *self,
+    bool value) {
+  self->m_labelDirty = value;
+}
+
+//  reads the data member QColor QPieSlicePrivate::m_borderColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_16QPieSlicePrivate13m_borderColor(
+    QPieSlicePrivate *self) {
+  return &self->m_borderColor;
+}
+
+//  writes the data member QColor QPieSlicePrivate::m_borderColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate13m_borderColor(
+    QPieSlicePrivate *self,
+    const QColor *value) {
+  self->m_borderColor = *value;
+}
+
+//  reads the data member qreal QPieSlicePrivate::m_borderWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QPieSlicePrivate13m_borderWidth(QPieSlicePrivate *self) {
+  return self->m_borderWidth;
+}
+
+//  writes the data member qreal QPieSlicePrivate::m_borderWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate13m_borderWidth(
+    QPieSlicePrivate *self,
+    qreal value) {
+  self->m_borderWidth = value;
+}
+
+//  reads the data member QPainterPath QPieSlicePrivate::m_shapePainterPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_16QPieSlicePrivate18m_shapePainterPath(
+    QPieSlicePrivate *self) {
+  return &self->m_shapePainterPath;
+}
+
+//  writes the data member QPainterPath QPieSlicePrivate::m_shapePainterPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate18m_shapePainterPath(
+    QPieSlicePrivate *self,
+    const QPainterPath *value) {
+  self->m_shapePainterPath = *value;
+}
+
+//  reads the data member QPainterPath QPieSlicePrivate::m_labelPainterPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_16QPieSlicePrivate18m_labelPainterPath(
+    QPieSlicePrivate *self) {
+  return &self->m_labelPainterPath;
+}
+
+//  writes the data member QPainterPath QPieSlicePrivate::m_labelPainterPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate18m_labelPainterPath(
+    QPieSlicePrivate *self,
+    const QPainterPath *value) {
+  self->m_labelPainterPath = *value;
+}
+
+//  reads the data member bool QPieSlicePrivate::m_isLabelPathVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QPieSlicePrivate20m_isLabelPathVisible(
+    QPieSlicePrivate *self) {
+  return self->m_isLabelPathVisible;
+}
+
+//  writes the data member bool QPieSlicePrivate::m_isLabelPathVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate20m_isLabelPathVisible(
+    QPieSlicePrivate *self,
+    bool value) {
+  self->m_isLabelPathVisible = value;
+}
+
+//  reads the data member QQuickText * QPieSlicePrivate::m_labelItem
+extern "C" Q_DECL_EXPORT
+QQuickText *ritual_get_16QPieSlicePrivate11m_labelItem(
+    QPieSlicePrivate *self) {
+  return self->m_labelItem;
+}
+
+//  writes the data member QQuickText * QPieSlicePrivate::m_labelItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate11m_labelItem(
+    QPieSlicePrivate *self,
+    QQuickText *value) {
+  self->m_labelItem = value;
+}
+
+//  reads the data member QQuickShapePath * QPieSlicePrivate::m_shapePath
+extern "C" Q_DECL_EXPORT
+QQuickShapePath *ritual_get_16QPieSlicePrivate11m_shapePath(
+    QPieSlicePrivate *self) {
+  return self->m_shapePath;
+}
+
+//  writes the data member QQuickShapePath * QPieSlicePrivate::m_shapePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate11m_shapePath(
+    QPieSlicePrivate *self,
+    QQuickShapePath *value) {
+  self->m_shapePath = value;
+}
+
+//  reads the data member QQuickShape * QPieSlicePrivate::m_labelShape
+extern "C" Q_DECL_EXPORT
+QQuickShape *ritual_get_16QPieSlicePrivate12m_labelShape(
+    QPieSlicePrivate *self) {
+  return self->m_labelShape;
+}
+
+//  writes the data member QQuickShape * QPieSlicePrivate::m_labelShape
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate12m_labelShape(
+    QPieSlicePrivate *self,
+    QQuickShape *value) {
+  self->m_labelShape = value;
+}
+
+//  reads the data member QQuickShapePath * QPieSlicePrivate::m_labelPath
+extern "C" Q_DECL_EXPORT
+QQuickShapePath *ritual_get_16QPieSlicePrivate11m_labelPath(
+    QPieSlicePrivate *self) {
+  return self->m_labelPath;
+}
+
+//  writes the data member QQuickShapePath * QPieSlicePrivate::m_labelPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate11m_labelPath(
+    QPieSlicePrivate *self,
+    QQuickShapePath *value) {
+  self->m_labelPath = value;
+}
+
+//  reads the data member QPointF QPieSlicePrivate::m_largeArc
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16QPieSlicePrivate10m_largeArc(QPieSlicePrivate *self) {
+  return &self->m_largeArc;
+}
+
+//  writes the data member QPointF QPieSlicePrivate::m_largeArc
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate10m_largeArc(
+    QPieSlicePrivate *self,
+    const QPointF *value) {
+  self->m_largeArc = *value;
+}
+
+//  reads the data member QPointF QPieSlicePrivate::m_centerLine
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16QPieSlicePrivate12m_centerLine(
+    QPieSlicePrivate *self) {
+  return &self->m_centerLine;
+}
+
+//  writes the data member QPointF QPieSlicePrivate::m_centerLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate12m_centerLine(
+    QPieSlicePrivate *self,
+    const QPointF *value) {
+  self->m_centerLine = *value;
+}
+
+//  reads the data member QPointF QPieSlicePrivate::m_labelArm
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16QPieSlicePrivate10m_labelArm(QPieSlicePrivate *self) {
+  return &self->m_labelArm;
+}
+
+//  writes the data member QPointF QPieSlicePrivate::m_labelArm
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate10m_labelArm(
+    QPieSlicePrivate *self,
+    const QPointF *value) {
+  self->m_labelArm = *value;
+}
+
+//  reads the data member QPieSeries * QPieSlicePrivate::m_series
+extern "C" Q_DECL_EXPORT
+QPieSeries *ritual_get_16QPieSlicePrivate8m_series(QPieSlicePrivate *self) {
+  return self->m_series;
+}
+
+//  writes the data member QPieSeries * QPieSlicePrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate8m_series(
+    QPieSlicePrivate *self,
+    QPieSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member qreal QPieSlicePrivate::m_sum
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QPieSlicePrivate5m_sum(QPieSlicePrivate *self) {
+  return self->m_sum;
+}
+
+//  writes the data member qreal QPieSlicePrivate::m_sum
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate5m_sum(
+    QPieSlicePrivate *self,
+    qreal value) {
+  self->m_sum = value;
+}
+
+//  reads the data member QList<QPieSlice *> QPieSlicePrivate::m_subSlices
+extern "C" Q_DECL_EXPORT
+QList<QPieSlice *> *ritual_get_16QPieSlicePrivate11m_subSlices(
+    QPieSlicePrivate *self) {
+  return &self->m_subSlices;
+}
+
+//  writes the data member QList<QPieSlice *> QPieSlicePrivate::m_subSlices
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate11m_subSlices(
+    QPieSlicePrivate *self,
+    const QList<QPieSlice *> *value) {
+  self->m_subSlices = *value;
+}
+
+//  reads the data member qreal QPieSlicePrivate::m_subSlicesRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QPieSlicePrivate16m_subSlicesRatio(
+    QPieSlicePrivate *self) {
+  return self->m_subSlicesRatio;
+}
+
+//  writes the data member qreal QPieSlicePrivate::m_subSlicesRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate16m_subSlicesRatio(
+    QPieSlicePrivate *self,
+    qreal value) {
+  self->m_subSlicesRatio = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_donut_pie))

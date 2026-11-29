@@ -10,6 +10,18 @@
     "ritual_list_add_QDBusMenuEvent": ["nothing", "address", "address"],
     "ritual_list_size_QDBusMenuEvent": ["long long", "address"],
     "ritual_list_at_QDBusMenuEvent": ["address", "address", "long long"],
-    "ritual_list_drop_QDBusMenuEvent": ["nothing", "address"]
+    "ritual_list_drop_QDBusMenuEvent": ["nothing", "address"],
+    "ritual_ZN14QDBusMenuEventC1Ev": ["address"],
+    "ritual_ZN14QDBusMenuEventC1ERKS_": ["address", "address"],
+    "ritual_get_14QDBusMenuEvent4m_id": ["int", "address"],
+    "ritual_set_14QDBusMenuEvent4m_id": ["nothing", "address", "int"],
+    "ritual_get_14QDBusMenuEvent9m_eventId": ["text", "address"],
+    "ritual_set_14QDBusMenuEvent9m_eventId": ["nothing", "address", "text"],
+    "ritual_get_14QDBusMenuEvent6m_data": ["address", "address"],
+    "ritual_set_14QDBusMenuEvent6m_data": ["nothing", "address", "address"],
+    "ritual_get_14QDBusMenuEvent11m_timestamp": ["unsigned int", "address"],
+    "ritual_set_14QDBusMenuEvent11m_timestamp": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

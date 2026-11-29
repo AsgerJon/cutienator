@@ -183,3 +183,49 @@ Qt3DRender::Render::EntityVisitor::Operation ritual_own_ZN10Qt3DRender6Render13E
     Qt3DRender::Render::Entity *entity) {
   return self->Qt3DRender::Render::EntityVisitor::visit(entity);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::EntityVisitor::EntityVisitor(const
+//      Qt3DRender::Render::EntityVisitor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::EntityVisitor *ritual_ZN10Qt3DRender6Render13EntityVisitorC1ERKS1_(
+    const Qt3DRender::Render::EntityVisitor *other) {
+  return new CuteQt3DRender_Render_EntityVisitor(*other);
+}
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::EntityVisitor::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render13EntityVisitor9m_manager(
+    Qt3DRender::Render::EntityVisitor *self) {
+  return self->m_manager;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::EntityVisitor::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13EntityVisitor9m_manager(
+    Qt3DRender::Render::EntityVisitor *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::EntityVisitor::m_pruneDisabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render13EntityVisitor15m_pruneDisabled(
+    Qt3DRender::Render::EntityVisitor *self) {
+  return self->m_pruneDisabled;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::EntityVisitor::m_pruneDisabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13EntityVisitor15m_pruneDisabled(
+    Qt3DRender::Render::EntityVisitor *self,
+    bool value) {
+  self->m_pruneDisabled = value;
+}

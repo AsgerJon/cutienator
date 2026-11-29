@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QPlatformVideoFrameInput(QPlatformVideoSource):
   Python can call so far, 9 names in all: 'metaObject', 'tr', 'setActive',
   'isActive', 'frameFormat', 'errorString', 'encoderInterface',
   'setEncoderInterface', 'encoderUpdated'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QPlatformVideoFrameInput that
+  Python can read are attributes, 2 in all: 'm_encoderInterface', 'm_format';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,12 +155,49 @@ class QPlatformVideoFrameInput(QPlatformVideoSource):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformVideoFrameInput, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_encoderInterface = Field()
+  m_format = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_encoderInterface.GET
+  def _getM_encoderInterface(self) -> Optional[QMediaInputEncoderInterface]:
+    """
+    Reads Qt's data member 'QMediaInputEncoderInterface *
+    QPlatformVideoFrameInput::m_encoderInterface'.
+    """
+    #  reads the data member QMediaInputEncoderInterface *
+    #      QPlatformVideoFrameInput::m_encoderInterface
+    address = self.uglySide.call(
+        'ritual_get_24QPlatformVideoFrameInput18m_encoderInterface',
+    )
+    from . import QMediaInputEncoderInterface
+    return QMediaInputEncoderInterface._cuteAt(address)
+
+  @m_format.GET
+  def _getM_format(self) -> QVideoFrameFormat:
+    """
+    Reads Qt's data member 'QVideoFrameFormat
+    QPlatformVideoFrameInput::m_format' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QPlatformVideoFrameInput. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVideoFrameFormat
+    #      QPlatformVideoFrameInput::m_format
+    address = self.uglySide.call(
+        'ritual_get_24QPlatformVideoFrameInput8m_format',
+    )
+    from . import QVideoFrameFormat
+    return QVideoFrameFormat._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -258,6 +299,44 @@ class QPlatformVideoFrameInput(QPlatformVideoSource):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_encoderInterface.SET
+  def _setM_encoderInterface(
+      self,
+      value: QMediaInputEncoderInterface,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMediaInputEncoderInterface *
+    QPlatformVideoFrameInput::m_encoderInterface'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QMediaInputEncoderInterface
+    if not isinstance(value, (QMediaInputEncoderInterface, NoneType)):
+      raise TypeException(
+          'm_encoderInterface', value, QMediaInputEncoderInterface, NoneType)
+    #  writes the data member QMediaInputEncoderInterface *
+    #      QPlatformVideoFrameInput::m_encoderInterface
+    self.uglySide.call(
+        'ritual_set_24QPlatformVideoFrameInput18m_encoderInterface',
+        self._addressOf(value),
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: QVideoFrameFormat) -> None:
+    """
+    Writes Qt's data member 'QVideoFrameFormat
+    QPlatformVideoFrameInput::m_format'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QVideoFrameFormat
+    if not isinstance(value, QVideoFrameFormat):
+      raise TypeException('m_format', value, QVideoFrameFormat)
+    #  writes the data member QVideoFrameFormat
+    #      QPlatformVideoFrameInput::m_format
+    self.uglySide.call(
+        'ritual_set_24QPlatformVideoFrameInput8m_format',
+        self._valueOf(value),
+    )
 
   @overload(bool)
   def setActive(self, active: bool) -> None:

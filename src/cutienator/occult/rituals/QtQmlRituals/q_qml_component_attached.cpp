@@ -271,3 +271,41 @@ bool ritual_take_QQmlComponentAttached(
     void *call) {
   return static_cast<CuteQQmlComponentAttached *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlComponentAttached **
+//      QQmlComponentAttached::m_prev
+extern "C" Q_DECL_EXPORT
+QQmlComponentAttached **ritual_get_21QQmlComponentAttached6m_prev(
+    QQmlComponentAttached *self) {
+  return self->m_prev;
+}
+
+//  writes the data member QQmlComponentAttached **
+//      QQmlComponentAttached::m_prev
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlComponentAttached6m_prev(
+    QQmlComponentAttached *self,
+    QQmlComponentAttached **value) {
+  self->m_prev = value;
+}
+
+//  reads the data member QQmlComponentAttached *
+//      QQmlComponentAttached::m_next
+extern "C" Q_DECL_EXPORT
+QQmlComponentAttached *ritual_get_21QQmlComponentAttached6m_next(
+    QQmlComponentAttached *self) {
+  return self->m_next;
+}
+
+//  writes the data member QQmlComponentAttached *
+//      QQmlComponentAttached::m_next
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlComponentAttached6m_next(
+    QQmlComponentAttached *self,
+    QQmlComponentAttached *value) {
+  self->m_next = value;
+}

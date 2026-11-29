@@ -53,6 +53,122 @@
     "ritual_take_QMdiAreaPrivate": ["bool", "address", "chars", "address"],
     "ritual_own_ZN15QMdiAreaPrivate22scrollBarPolicyChangedEN2Qt11OrientationENS0_15ScrollBarPolicyE": [
       "nothing", "address", "int", "int"
+    ],
+    "ritual_get_15QMdiAreaPrivate8cascader": ["address", "address"],
+    "ritual_set_15QMdiAreaPrivate8cascader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMdiAreaPrivate12regularTiler": ["address", "address"],
+    "ritual_set_15QMdiAreaPrivate12regularTiler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMdiAreaPrivate9iconTiler": ["address", "address"],
+    "ritual_set_15QMdiAreaPrivate9iconTiler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMdiAreaPrivate6placer": ["address", "address"],
+    "ritual_set_15QMdiAreaPrivate6placer": ["nothing", "address", "address"],
+    "ritual_get_15QMdiAreaPrivate10rubberBand": ["address", "address"],
+    "ritual_set_15QMdiAreaPrivate10rubberBand": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMdiAreaPrivate6tabBar": ["address", "address"],
+    "ritual_set_15QMdiAreaPrivate6tabBar": ["nothing", "address", "address"],
+    "ritual_get_15QMdiAreaPrivate21pendingRearrangements": [
+      "address", "address"
+    ],
+    "ritual_set_15QMdiAreaPrivate21pendingRearrangements": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMdiAreaPrivate26indicesToActivatedChildren": [
+      "address", "address"
+    ],
+    "ritual_set_15QMdiAreaPrivate26indicesToActivatedChildren": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMdiAreaPrivate10background": ["address", "address"],
+    "ritual_set_15QMdiAreaPrivate10background": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMdiAreaPrivate15activationOrder": ["int", "address"],
+    "ritual_set_15QMdiAreaPrivate15activationOrder": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QMdiAreaPrivate7options": ["int", "address"],
+    "ritual_set_15QMdiAreaPrivate7options": ["nothing", "address", "int"],
+    "ritual_get_15QMdiAreaPrivate8viewMode": ["int", "address"],
+    "ritual_set_15QMdiAreaPrivate8viewMode": ["nothing", "address", "int"],
+    "ritual_get_15QMdiAreaPrivate12documentMode": ["bool", "address"],
+    "ritual_set_15QMdiAreaPrivate12documentMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMdiAreaPrivate12tabsClosable": ["bool", "address"],
+    "ritual_set_15QMdiAreaPrivate12tabsClosable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMdiAreaPrivate11tabsMovable": ["bool", "address"],
+    "ritual_set_15QMdiAreaPrivate11tabsMovable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMdiAreaPrivate8tabShape": ["int", "address"],
+    "ritual_set_15QMdiAreaPrivate8tabShape": ["nothing", "address", "int"],
+    "ritual_get_15QMdiAreaPrivate11tabPosition": ["int", "address"],
+    "ritual_set_15QMdiAreaPrivate11tabPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QMdiAreaPrivate20ignoreGeometryChange": ["bool", "address"],
+    "ritual_set_15QMdiAreaPrivate20ignoreGeometryChange": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMdiAreaPrivate23ignoreWindowStateChange": [
+      "bool", "address"
+    ],
+    "ritual_set_15QMdiAreaPrivate23ignoreWindowStateChange": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMdiAreaPrivate11isActivated": ["bool", "address"],
+    "ritual_set_15QMdiAreaPrivate11isActivated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMdiAreaPrivate17isSubWindowsTiled": ["bool", "address"],
+    "ritual_set_15QMdiAreaPrivate17isSubWindowsTiled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMdiAreaPrivate25showActiveWindowMaximized": [
+      "bool", "address"
+    ],
+    "ritual_set_15QMdiAreaPrivate25showActiveWindowMaximized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMdiAreaPrivate25tileCalledFromResizeEvent": [
+      "bool", "address"
+    ],
+    "ritual_set_15QMdiAreaPrivate25tileCalledFromResizeEvent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMdiAreaPrivate19updatesDisabledByUs": ["bool", "address"],
+    "ritual_set_15QMdiAreaPrivate19updatesDisabledByUs": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMdiAreaPrivate16inViewModeChange": ["bool", "address"],
+    "ritual_set_15QMdiAreaPrivate16inViewModeChange": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMdiAreaPrivate17indexToNextWindow": ["int", "address"],
+    "ritual_set_15QMdiAreaPrivate17indexToNextWindow": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QMdiAreaPrivate21indexToPreviousWindow": ["int", "address"],
+    "ritual_set_15QMdiAreaPrivate21indexToPreviousWindow": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QMdiAreaPrivate18indexToHighlighted": ["int", "address"],
+    "ritual_set_15QMdiAreaPrivate18indexToHighlighted": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QMdiAreaPrivate20indexToLastActiveTab": ["int", "address"],
+    "ritual_set_15QMdiAreaPrivate20indexToLastActiveTab": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -81,6 +81,8 @@ class QMediaCaptureSession(QObject):
   - Qt's 'const QMediaCaptureSessionPrivate *QMediaCaptureSession::d_func()
     const': takes in Python what 'QMediaCaptureSessionPrivate
     *QMediaCaptureSession::d_func()' takes.
+  - Qt's 'reads the data member void * QMediaCaptureSession::unused': gives
+    'void', which has no cute class yet.
 
   What has no ritual
   ------------------

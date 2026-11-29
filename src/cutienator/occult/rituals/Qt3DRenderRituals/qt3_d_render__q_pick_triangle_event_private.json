@@ -11,6 +11,36 @@
     ],
     "ritual_ZNK10Qt3DRender25QPickTriangleEventPrivate5cloneEv": [
       "address", "address"
+    ],
+    "ritual_get_10Qt3DRender25QPickTriangleEventPrivate15m_triangleIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QPickTriangleEventPrivate15m_triangleIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender25QPickTriangleEventPrivate14m_vertex1Index": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QPickTriangleEventPrivate14m_vertex1Index": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender25QPickTriangleEventPrivate14m_vertex2Index": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QPickTriangleEventPrivate14m_vertex2Index": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender25QPickTriangleEventPrivate14m_vertex3Index": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QPickTriangleEventPrivate14m_vertex3Index": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender25QPickTriangleEventPrivate5m_uvw": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender25QPickTriangleEventPrivate5m_uvw": [
+      "nothing", "address", "address"
     ]
   }
 }

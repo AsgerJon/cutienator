@@ -30,6 +30,10 @@
     ],
     "ritual_own_ZN23QHelpSearchResultWidget11changeEventEP6QEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_23QHelpSearchResultWidget1d": ["address", "address"],
+    "ritual_set_23QHelpSearchResultWidget1d": [
+      "nothing", "address", "address"
     ]
   }
 }

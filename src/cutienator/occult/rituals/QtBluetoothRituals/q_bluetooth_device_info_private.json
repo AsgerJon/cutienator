@@ -6,6 +6,65 @@
   ],
   "sigils": {
     "ritual_ZN27QBluetoothDeviceInfoPrivateC1Ev": ["address"],
-    "ritual_ZN27QBluetoothDeviceInfoPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN27QBluetoothDeviceInfoPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN27QBluetoothDeviceInfoPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_27QBluetoothDeviceInfoPrivate5valid": ["bool", "address"],
+    "ritual_set_27QBluetoothDeviceInfoPrivate5valid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QBluetoothDeviceInfoPrivate6cached": ["bool", "address"],
+    "ritual_set_27QBluetoothDeviceInfoPrivate6cached": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QBluetoothDeviceInfoPrivate4rssi": ["short", "address"],
+    "ritual_set_27QBluetoothDeviceInfoPrivate4rssi": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_27QBluetoothDeviceInfoPrivate16minorDeviceClass": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QBluetoothDeviceInfoPrivate16minorDeviceClass": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_27QBluetoothDeviceInfoPrivate7address": [
+      "address", "address"
+    ],
+    "ritual_set_27QBluetoothDeviceInfoPrivate7address": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QBluetoothDeviceInfoPrivate4name": ["text", "address"],
+    "ritual_set_27QBluetoothDeviceInfoPrivate4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QBluetoothDeviceInfoPrivate16majorDeviceClass": [
+      "int", "address"
+    ],
+    "ritual_set_27QBluetoothDeviceInfoPrivate16majorDeviceClass": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QBluetoothDeviceInfoPrivate14serviceClasses": [
+      "int", "address"
+    ],
+    "ritual_set_27QBluetoothDeviceInfoPrivate14serviceClasses": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QBluetoothDeviceInfoPrivate12serviceUuids": [
+      "address", "address"
+    ],
+    "ritual_set_27QBluetoothDeviceInfoPrivate12serviceUuids": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QBluetoothDeviceInfoPrivate23deviceCoreConfiguration": [
+      "int", "address"
+    ],
+    "ritual_set_27QBluetoothDeviceInfoPrivate23deviceCoreConfiguration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QBluetoothDeviceInfoPrivate10deviceUuid": [
+      "address", "address"
+    ],
+    "ritual_set_27QBluetoothDeviceInfoPrivate10deviceUuid": [
+      "nothing", "address", "address"
+    ]
   }
 }

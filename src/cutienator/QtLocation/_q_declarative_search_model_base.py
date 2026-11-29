@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -67,7 +69,11 @@ class QDeclarativeSearchModelBase(QAbstractListModel, QQmlParserStatus):
   'nextPagesAvailableChanged', 'statusChanged', 'initializePlugin',
   'queryFinished', 'onContentUpdated', 'pluginNameChanged', 'sendQuery',
   'setPreviousPageRequest', 'setNextPageRequest'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativeSearchModelBase that Python can read are attributes, 8 in all:
+  'm_request', 'm_plugin', 'm_reply', 'm_complete', 'm_status',
+  'm_errorString', 'm_previousPageRequest', 'm_nextPageRequest'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -233,12 +239,135 @@ class QDeclarativeSearchModelBase(QAbstractListModel, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeSearchModelBase, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_request = Field()
+  m_plugin = Field()
+  m_reply = Field()
+  m_complete = Field()
+  m_status = Field()
+  m_errorString = Field()
+  m_previousPageRequest = Field()
+  m_nextPageRequest = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_request.GET
+  def _getM_request(self) -> QPlaceSearchRequest:
+    """
+    Reads Qt's data member 'QPlaceSearchRequest
+    QDeclarativeSearchModelBase::m_request' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeSearchModelBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPlaceSearchRequest
+    #      QDeclarativeSearchModelBase::m_request
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeSearchModelBase9m_request',
+    )
+    from . import QPlaceSearchRequest
+    return QPlaceSearchRequest._cuteInside(address, self)
+
+  @m_plugin.GET
+  def _getM_plugin(self) -> Optional[QDeclarativeGeoServiceProvider]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoServiceProvider *
+    QDeclarativeSearchModelBase::m_plugin'.
+    """
+    #  reads the data member QDeclarativeGeoServiceProvider *
+    #      QDeclarativeSearchModelBase::m_plugin
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeSearchModelBase8m_plugin',
+    )
+    from . import QDeclarativeGeoServiceProvider
+    return QDeclarativeGeoServiceProvider._cuteAt(address)
+
+  @m_reply.GET
+  def _getM_reply(self) -> Optional[QPlaceReply]:
+    """
+    Reads Qt's data member 'QPlaceReply *
+    QDeclarativeSearchModelBase::m_reply'.
+    """
+    #  reads the data member QPlaceReply *
+    #      QDeclarativeSearchModelBase::m_reply
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeSearchModelBase7m_reply',
+    )
+    from . import QPlaceReply
+    return QPlaceReply._cuteAt(address)
+
+  @m_complete.GET
+  def _getM_complete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeSearchModelBase::m_complete'.
+    """
+    #  reads the data member bool QDeclarativeSearchModelBase::m_complete
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeSearchModelBase10m_complete',
+    )
+
+  @m_status.GET
+  def _getM_status(self) -> Status:
+    """
+    Reads Qt's data member 'QDeclarativeSearchModelBase::Status
+    QDeclarativeSearchModelBase::m_status'.
+    """
+    #  reads the data member Status QDeclarativeSearchModelBase::m_status
+    return QDeclarativeSearchModelBase.Status(self.uglySide.call(
+        'ritual_get_27QDeclarativeSearchModelBase8m_status',
+    ))
+
+  @m_errorString.GET
+  def _getM_errorString(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QDeclarativeSearchModelBase::m_errorString'.
+    """
+    #  reads the data member QString
+    #      QDeclarativeSearchModelBase::m_errorString
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeSearchModelBase13m_errorString',
+    )
+
+  @m_previousPageRequest.GET
+  def _getM_previousPageRequest(self) -> QPlaceSearchRequest:
+    """
+    Reads Qt's data member 'QPlaceSearchRequest
+    QDeclarativeSearchModelBase::m_previousPageRequest' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QDeclarativeSearchModelBase. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPlaceSearchRequest
+    #      QDeclarativeSearchModelBase::m_previousPageRequest
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeSearchModelBase21m_previousPageRequest',
+    )
+    from . import QPlaceSearchRequest
+    return QPlaceSearchRequest._cuteInside(address, self)
+
+  @m_nextPageRequest.GET
+  def _getM_nextPageRequest(self) -> QPlaceSearchRequest:
+    """
+    Reads Qt's data member 'QPlaceSearchRequest
+    QDeclarativeSearchModelBase::m_nextPageRequest' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativeSearchModelBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPlaceSearchRequest
+    #      QDeclarativeSearchModelBase::m_nextPageRequest
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeSearchModelBase17m_nextPageRequest',
+    )
+    from . import QPlaceSearchRequest
+    return QPlaceSearchRequest._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -383,6 +512,136 @@ class QDeclarativeSearchModelBase(QAbstractListModel, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_request.SET
+  def _setM_request(self, value: QPlaceSearchRequest) -> None:
+    """
+    Writes Qt's data member 'QPlaceSearchRequest
+    QDeclarativeSearchModelBase::m_request'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QPlaceSearchRequest
+    if not isinstance(value, QPlaceSearchRequest):
+      raise TypeException('m_request', value, QPlaceSearchRequest)
+    #  writes the data member QPlaceSearchRequest
+    #      QDeclarativeSearchModelBase::m_request
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSearchModelBase9m_request',
+        self._valueOf(value),
+    )
+
+  @m_plugin.SET
+  def _setM_plugin(self, value: QDeclarativeGeoServiceProvider) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoServiceProvider *
+    QDeclarativeSearchModelBase::m_plugin'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoServiceProvider
+    if not isinstance(value, (QDeclarativeGeoServiceProvider, NoneType)):
+      raise TypeException(
+          'm_plugin', value, QDeclarativeGeoServiceProvider, NoneType)
+    #  writes the data member QDeclarativeGeoServiceProvider *
+    #      QDeclarativeSearchModelBase::m_plugin
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSearchModelBase8m_plugin',
+        self._addressOf(value),
+    )
+
+  @m_reply.SET
+  def _setM_reply(self, value: QPlaceReply) -> None:
+    """
+    Writes Qt's data member 'QPlaceReply *
+    QDeclarativeSearchModelBase::m_reply'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QPlaceReply
+    if not isinstance(value, (QPlaceReply, NoneType)):
+      raise TypeException('m_reply', value, QPlaceReply, NoneType)
+    #  writes the data member QPlaceReply *
+    #      QDeclarativeSearchModelBase::m_reply
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSearchModelBase7m_reply',
+        self._addressOf(value),
+    )
+
+  @m_complete.SET
+  def _setM_complete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeSearchModelBase::m_complete'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_complete', value, bool)
+    #  writes the data member bool QDeclarativeSearchModelBase::m_complete
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSearchModelBase10m_complete', value,
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeSearchModelBase::Status
+    QDeclarativeSearchModelBase::m_status'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativeSearchModelBase.Status):
+      raise TypeException(
+          'm_status', value, QDeclarativeSearchModelBase.Status)
+    #  writes the data member Status QDeclarativeSearchModelBase::m_status
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSearchModelBase8m_status', value.value,
+    )
+
+  @m_errorString.SET
+  def _setM_errorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDeclarativeSearchModelBase::m_errorString'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_errorString', value, str)
+    #  writes the data member QString
+    #      QDeclarativeSearchModelBase::m_errorString
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSearchModelBase13m_errorString', value,
+    )
+
+  @m_previousPageRequest.SET
+  def _setM_previousPageRequest(self, value: QPlaceSearchRequest) -> None:
+    """
+    Writes Qt's data member 'QPlaceSearchRequest
+    QDeclarativeSearchModelBase::m_previousPageRequest'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QPlaceSearchRequest
+    if not isinstance(value, QPlaceSearchRequest):
+      raise TypeException(
+          'm_previousPageRequest', value, QPlaceSearchRequest)
+    #  writes the data member QPlaceSearchRequest
+    #      QDeclarativeSearchModelBase::m_previousPageRequest
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSearchModelBase21m_previousPageRequest',
+        self._valueOf(value),
+    )
+
+  @m_nextPageRequest.SET
+  def _setM_nextPageRequest(self, value: QPlaceSearchRequest) -> None:
+    """
+    Writes Qt's data member 'QPlaceSearchRequest
+    QDeclarativeSearchModelBase::m_nextPageRequest'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QPlaceSearchRequest
+    if not isinstance(value, QPlaceSearchRequest):
+      raise TypeException('m_nextPageRequest', value, QPlaceSearchRequest)
+    #  writes the data member QPlaceSearchRequest
+    #      QDeclarativeSearchModelBase::m_nextPageRequest
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeSearchModelBase17m_nextPageRequest',
+        self._valueOf(value),
+    )
 
   @overload(QDeclarativeGeoServiceProvider)
   @overload(NoneType)

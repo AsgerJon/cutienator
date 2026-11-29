@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class FileSelectorInfo(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,10 @@ class FileSelectorInfo(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlJS::FileSelectorInfo yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QQmlJS::FileSelectorInfo yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlJS::FileSelectorInfo that Python can read are attributes, 1 in all:
+  'fileSelectedTypes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +84,12 @@ class FileSelectorInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::FileSelectorInfo, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  fileSelectedTypes = Field()
 
   #  Virtual Variables
 
@@ -82,9 +97,46 @@ class FileSelectorInfo(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fileSelectedTypes.GET
+  def _getFileSelectedTypes(self) -> QList[QQmlJS.FileSelectedType]:
+    """
+    Reads Qt's data member 'QList<QQmlJS::FileSelectedType>
+    QQmlJS::FileSelectorInfo::fileSelectedTypes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::FileSelectorInfo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<FileSelectedType>
+    #      QQmlJS::FileSelectorInfo::fileSelectedTypes
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS16FileSelectorInfo17fileSelectedTypes',
+    )
+    return QList[QQmlJS.FileSelectedType]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fileSelectedTypes.SET
+  def _setFileSelectedTypes(
+      self,
+      value: QList[QQmlJS.FileSelectedType],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJS::FileSelectedType>
+    QQmlJS::FileSelectorInfo::fileSelectedTypes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJS.FileSelectedType](value)
+    if not isinstance(value, QList[QQmlJS.FileSelectedType]):
+      raise TypeException(
+          'fileSelectedTypes', value, QList[QQmlJS.FileSelectedType])
+    #  writes the data member QList<FileSelectedType>
+    #      QQmlJS::FileSelectorInfo::fileSelectedTypes
+    self.uglySide.call(
+        'ritual_set_6QQmlJS16FileSelectorInfo17fileSelectedTypes',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +146,59 @@ class FileSelectorInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> FileSelectorInfo:
+    """
+    Gives a new QQmlJS::FileSelectorInfo made by Qt's copy constructor: a C++
+    QQmlJS::FileSelectorInfo of its own, which Python owns, holding what this
+    one holds.
+    """
+    return FileSelectorInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> FileSelectorInfo:
+    """As '__copy__': C++ copies a QQmlJS::FileSelectorInfo whole."""
+    return FileSelectorInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::FileSelectorInfo::FileSelectorInfo()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-fileselectorinfo.html#FileSelectorInfo
+    """
+    #  QQmlJS::FileSelectorInfo::FileSelectorInfo()
+    self._noteCreation(FileSelectorInfo, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS16FileSelectorInfoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: FileSelectorInfo) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::FileSelectorInfo::FileSelectorInfo(const
+    QQmlJS::FileSelectorInfo &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-fileselectorinfo.html#FileSelectorInfo
+
+    Parameters
+    ----------
+
+    other : FileSelectorInfo
+      Passed on as a value: Qt reads the C++ QQmlJS::FileSelectorInfo, which
+      stays Python's own.
+    """
+    #  QQmlJS::FileSelectorInfo::FileSelectorInfo(const
+    #      QQmlJS::FileSelectorInfo &other)
+    self._noteCreation(FileSelectorInfo, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS16FileSelectorInfoC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

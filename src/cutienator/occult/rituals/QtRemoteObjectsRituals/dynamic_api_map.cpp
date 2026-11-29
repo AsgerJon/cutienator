@@ -348,3 +348,188 @@ void ritual_ZNK13DynamicApiMap10checkCacheEi(
     int objectIndex) {
   self->checkCache(objectIndex);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  DynamicApiMap::DynamicApiMap(const DynamicApiMap &other)
+extern "C" Q_DECL_EXPORT
+DynamicApiMap *ritual_ZN13DynamicApiMapC1ERKS_(const DynamicApiMap *other) {
+  return new DynamicApiMap(*other);
+}
+
+//  reads the data member QString DynamicApiMap::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DynamicApiMap6m_name(DynamicApiMap *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString DynamicApiMap::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DynamicApiMap6m_name(
+    DynamicApiMap *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QString DynamicApiMap::m_typeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DynamicApiMap10m_typeName(DynamicApiMap *self) {
+  return new QString(self->m_typeName);
+}
+
+//  writes the data member QString DynamicApiMap::m_typeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DynamicApiMap10m_typeName(
+    DynamicApiMap *self,
+    const QString *value) {
+  self->m_typeName = *value;
+}
+
+//  reads the data member int DynamicApiMap::m_enumCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_13DynamicApiMap11m_enumCount(DynamicApiMap *self) {
+  return self->m_enumCount;
+}
+
+//  writes the data member int DynamicApiMap::m_enumCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DynamicApiMap11m_enumCount(
+    DynamicApiMap *self,
+    int value) {
+  self->m_enumCount = value;
+}
+
+//  reads the data member int DynamicApiMap::m_enumOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_13DynamicApiMap12m_enumOffset(DynamicApiMap *self) {
+  return self->m_enumOffset;
+}
+
+//  writes the data member int DynamicApiMap::m_enumOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DynamicApiMap12m_enumOffset(
+    DynamicApiMap *self,
+    int value) {
+  self->m_enumOffset = value;
+}
+
+//  reads the data member QList<int> DynamicApiMap::m_properties
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_13DynamicApiMap12m_properties(DynamicApiMap *self) {
+  return &self->m_properties;
+}
+
+//  writes the data member QList<int> DynamicApiMap::m_properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DynamicApiMap12m_properties(
+    DynamicApiMap *self,
+    const QList<int> *value) {
+  self->m_properties = *value;
+}
+
+//  reads the data member QList<int> DynamicApiMap::m_signals
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_13DynamicApiMap9m_signals(DynamicApiMap *self) {
+  return &self->m_signals;
+}
+
+//  writes the data member QList<int> DynamicApiMap::m_signals
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DynamicApiMap9m_signals(
+    DynamicApiMap *self,
+    const QList<int> *value) {
+  self->m_signals = *value;
+}
+
+//  reads the data member QList<int> DynamicApiMap::m_methods
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_13DynamicApiMap9m_methods(DynamicApiMap *self) {
+  return &self->m_methods;
+}
+
+//  writes the data member QList<int> DynamicApiMap::m_methods
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DynamicApiMap9m_methods(
+    DynamicApiMap *self,
+    const QList<int> *value) {
+  self->m_methods = *value;
+}
+
+//  reads the data member QList<int>
+//      DynamicApiMap::m_propertyAssociatedWithSignal
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_13DynamicApiMap30m_propertyAssociatedWithSignal(
+    DynamicApiMap *self) {
+  return &self->m_propertyAssociatedWithSignal;
+}
+
+//  writes the data member QList<int>
+//      DynamicApiMap::m_propertyAssociatedWithSignal
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DynamicApiMap30m_propertyAssociatedWithSignal(
+    DynamicApiMap *self,
+    const QList<int> *value) {
+  self->m_propertyAssociatedWithSignal = *value;
+}
+
+//  reads the data member const QMetaObject * DynamicApiMap::m_metaObject
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_13DynamicApiMap12m_metaObject(
+    DynamicApiMap *self) {
+  return self->m_metaObject;
+}
+
+//  writes the data member const QMetaObject * DynamicApiMap::m_metaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DynamicApiMap12m_metaObject(
+    DynamicApiMap *self,
+    const QMetaObject *value) {
+  self->m_metaObject = value;
+}
+
+//  reads the data member QMetaMethod DynamicApiMap::m_cachedMetamethod
+extern "C" Q_DECL_EXPORT
+QMetaMethod *ritual_get_13DynamicApiMap18m_cachedMetamethod(
+    DynamicApiMap *self) {
+  return &self->m_cachedMetamethod;
+}
+
+//  writes the data member QMetaMethod DynamicApiMap::m_cachedMetamethod
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DynamicApiMap18m_cachedMetamethod(
+    DynamicApiMap *self,
+    const QMetaMethod *value) {
+  self->m_cachedMetamethod = *value;
+}
+
+//  reads the data member int DynamicApiMap::m_cachedMetamethodIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_13DynamicApiMap23m_cachedMetamethodIndex(
+    DynamicApiMap *self) {
+  return self->m_cachedMetamethodIndex;
+}
+
+//  writes the data member int DynamicApiMap::m_cachedMetamethodIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DynamicApiMap23m_cachedMetamethodIndex(
+    DynamicApiMap *self,
+    int value) {
+  self->m_cachedMetamethodIndex = value;
+}
+
+//  reads the data member QByteArray DynamicApiMap::m_objectSignature
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_13DynamicApiMap17m_objectSignature(
+    DynamicApiMap *self) {
+  return &self->m_objectSignature;
+}
+
+//  writes the data member QByteArray DynamicApiMap::m_objectSignature
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DynamicApiMap17m_objectSignature(
+    DynamicApiMap *self,
+    const QByteArray *value) {
+  self->m_objectSignature = *value;
+}

@@ -103,3 +103,70 @@ void ritual_ZN12QIndexMapperD1Ev(QIndexMapper *self) {
 
 #endif  // QT_CONFIG(completer)
 #endif  // QT_CONFIG(completer)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(completer)
+#if QT_CONFIG(completer)
+#include <QtCore/qlist.h>
+
+//  QIndexMapper::QIndexMapper(const QIndexMapper &other)
+extern "C" Q_DECL_EXPORT
+QIndexMapper *ritual_ZN12QIndexMapperC1ERKS_(const QIndexMapper *other) {
+  return new QIndexMapper(*other);
+}
+
+//  reads the data member bool QIndexMapper::v
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QIndexMapper1v(QIndexMapper *self) {
+  return self->v;
+}
+
+//  writes the data member bool QIndexMapper::v
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIndexMapper1v(QIndexMapper *self, bool value) {
+  self->v = value;
+}
+
+//  reads the data member QList<int> QIndexMapper::vector
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_12QIndexMapper6vector(QIndexMapper *self) {
+  return &self->vector;
+}
+
+//  writes the data member QList<int> QIndexMapper::vector
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIndexMapper6vector(
+    QIndexMapper *self,
+    const QList<int> *value) {
+  self->vector = *value;
+}
+
+//  reads the data member int QIndexMapper::f
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QIndexMapper1f(QIndexMapper *self) {
+  return self->f;
+}
+
+//  writes the data member int QIndexMapper::f
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIndexMapper1f(QIndexMapper *self, int value) {
+  self->f = value;
+}
+
+//  reads the data member int QIndexMapper::t
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QIndexMapper1t(QIndexMapper *self) {
+  return self->t;
+}
+
+//  writes the data member int QIndexMapper::t
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIndexMapper1t(QIndexMapper *self, int value) {
+  self->t = value;
+}
+
+#endif  // QT_CONFIG(completer)
+#endif  // QT_CONFIG(completer)

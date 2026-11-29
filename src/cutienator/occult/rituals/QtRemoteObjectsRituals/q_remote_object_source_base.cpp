@@ -560,3 +560,104 @@ bool ritual_take_QRemoteObjectSourceBase(
     void *call) {
   return static_cast<CuteQRemoteObjectSourceBase *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QObject * QRemoteObjectSourceBase::m_object
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_23QRemoteObjectSourceBase8m_object(
+    QRemoteObjectSourceBase *self) {
+  return self->m_object;
+}
+
+//  writes the data member QObject * QRemoteObjectSourceBase::m_object
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRemoteObjectSourceBase8m_object(
+    QRemoteObjectSourceBase *self,
+    QObject *value) {
+  self->m_object = value;
+}
+
+//  reads the data member QObject * QRemoteObjectSourceBase::m_adapter
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_23QRemoteObjectSourceBase9m_adapter(
+    QRemoteObjectSourceBase *self) {
+  return self->m_adapter;
+}
+
+//  writes the data member QObject * QRemoteObjectSourceBase::m_adapter
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRemoteObjectSourceBase9m_adapter(
+    QRemoteObjectSourceBase *self,
+    QObject *value) {
+  self->m_adapter = value;
+}
+
+//  reads the data member const SourceApiMap * QRemoteObjectSourceBase::m_api
+extern "C" Q_DECL_EXPORT
+const SourceApiMap *ritual_get_23QRemoteObjectSourceBase5m_api(
+    QRemoteObjectSourceBase *self) {
+  return self->m_api;
+}
+
+//  writes the data member const SourceApiMap *
+//      QRemoteObjectSourceBase::m_api
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRemoteObjectSourceBase5m_api(
+    QRemoteObjectSourceBase *self,
+    const SourceApiMap *value) {
+  self->m_api = value;
+}
+
+//  reads the data member QVariantList
+//      QRemoteObjectSourceBase::m_marshalledArgs
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_23QRemoteObjectSourceBase16m_marshalledArgs(
+    QRemoteObjectSourceBase *self) {
+  return &self->m_marshalledArgs;
+}
+
+//  writes the data member QVariantList
+//      QRemoteObjectSourceBase::m_marshalledArgs
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRemoteObjectSourceBase16m_marshalledArgs(
+    QRemoteObjectSourceBase *self,
+    const QList<QVariant> *value) {
+  self->m_marshalledArgs = *value;
+}
+
+//  reads the data member QByteArray
+//      QRemoteObjectSourceBase::m_objectChecksum
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_23QRemoteObjectSourceBase16m_objectChecksum(
+    QRemoteObjectSourceBase *self) {
+  return &self->m_objectChecksum;
+}
+
+//  writes the data member QByteArray
+//      QRemoteObjectSourceBase::m_objectChecksum
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRemoteObjectSourceBase16m_objectChecksum(
+    QRemoteObjectSourceBase *self,
+    const QByteArray *value) {
+  self->m_objectChecksum = *value;
+}
+
+//  reads the data member Private * QRemoteObjectSourceBase::d
+extern "C" Q_DECL_EXPORT
+QRemoteObjectSourceBase::Private *ritual_get_23QRemoteObjectSourceBase1d(
+    QRemoteObjectSourceBase *self) {
+  return self->d;
+}
+
+//  writes the data member Private * QRemoteObjectSourceBase::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRemoteObjectSourceBase1d(
+    QRemoteObjectSourceBase *self,
+    QRemoteObjectSourceBase::Private *value) {
+  self->d = value;
+}

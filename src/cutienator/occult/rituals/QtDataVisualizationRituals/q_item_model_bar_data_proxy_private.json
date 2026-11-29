@@ -29,6 +29,120 @@
     ],
     "ritual_take_QItemModelBarDataProxyPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate18m_itemModelHandler": [
+      "address", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate18m_itemModelHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate9m_rowRole": [
+      "text", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate9m_rowRole": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate12m_columnRole": [
+      "text", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate12m_columnRole": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate11m_valueRole": [
+      "text", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate11m_valueRole": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate14m_rotationRole": [
+      "text", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate14m_rotationRole": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate15m_rowCategories": [
+      "address", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate15m_rowCategories": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate18m_columnCategories": [
+      "address", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate18m_columnCategories": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate20m_useModelCategories": [
+      "bool", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate20m_useModelCategories": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate19m_autoRowCategories": [
+      "bool", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate19m_autoRowCategories": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate22m_autoColumnCategories": [
+      "bool", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate22m_autoColumnCategories": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate16m_rowRolePattern": [
+      "address", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate16m_rowRolePattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate19m_columnRolePattern": [
+      "address", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate19m_columnRolePattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate18m_valueRolePattern": [
+      "address", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate18m_valueRolePattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate21m_rotationRolePattern": [
+      "address", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate21m_rotationRolePattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate16m_rowRoleReplace": [
+      "text", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate16m_rowRoleReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate19m_columnRoleReplace": [
+      "text", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate19m_columnRoleReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate18m_valueRoleReplace": [
+      "text", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate18m_valueRoleReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate21m_rotationRoleReplace": [
+      "text", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate21m_rotationRoleReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QItemModelBarDataProxyPrivate20m_multiMatchBehavior": [
+      "int", "address"
+    ],
+    "ritual_set_29QItemModelBarDataProxyPrivate20m_multiMatchBehavior": [
+      "nothing", "address", "int"
     ]
   }
 }

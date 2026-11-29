@@ -118,3 +118,42 @@ void ritual_ZN33QAbstractObjectRegistryRefPrivate14dataRemoveLastEP16QQmlListPro
     QQmlListProperty<QObject> *l) {
   QAbstractObjectRegistryRefPrivate::dataRemoveLast(l);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QString QAbstractObjectRegistryRefPrivate::m_key
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_33QAbstractObjectRegistryRefPrivate5m_key(
+    QAbstractObjectRegistryRefPrivate *self) {
+  return new QString(self->m_key);
+}
+
+//  writes the data member QString QAbstractObjectRegistryRefPrivate::m_key
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QAbstractObjectRegistryRefPrivate5m_key(
+    QAbstractObjectRegistryRefPrivate *self,
+    const QString *value) {
+  self->m_key = *value;
+}
+
+//  reads the data member QList<QObject *>
+//      QAbstractObjectRegistryRefPrivate::m_data
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_33QAbstractObjectRegistryRefPrivate6m_data(
+    QAbstractObjectRegistryRefPrivate *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QList<QObject *>
+//      QAbstractObjectRegistryRefPrivate::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QAbstractObjectRegistryRefPrivate6m_data(
+    QAbstractObjectRegistryRefPrivate *self,
+    const QList<QObject *> *value) {
+  self->m_data = *value;
+}

@@ -165,6 +165,56 @@
     "ritual_ZN17QSSGBufferManager16validateLightmapEv": ["bool", "address"],
     "ritual_drop_QSSGBufferManager__std_unique_ptr_QSSGMeshBVH": [
       "nothing", "address"
+    ],
+    "ritual_get_17QSSGBufferManager18m_contextInterface": [
+      "address", "address"
+    ],
+    "ritual_set_17QSSGBufferManager18m_contextInterface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSSGBufferManager17meshBufferUpdates": [
+      "address", "address"
+    ],
+    "ritual_set_17QSSGBufferManager17meshBufferUpdates": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSSGBufferManager17frameCleanupIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QSSGBufferManager17frameCleanupIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QSSGBufferManager15frameResetIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QSSGBufferManager15frameResetIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QSSGBufferManager12currentLayer": ["address", "address"],
+    "ritual_set_17QSSGBufferManager12currentLayer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSSGBufferManager5stats": ["address", "address"],
+    "ritual_set_17QSSGBufferManager5stats": ["nothing", "address", "address"],
+    "ritual_get_17QSSGBufferManager14lightmapSource": ["text", "address"],
+    "ritual_set_17QSSGBufferManager14lightmapSource": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QSSGBufferManager17lightmapFileValid": ["bool", "address"],
+    "ritual_set_17QSSGBufferManager17lightmapFileValid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QSSGBufferManager19lightmapSourceDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_17QSSGBufferManager19lightmapSourceDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QSSGBufferManager23currentlyLightmapBaking": [
+      "bool", "address"
+    ],
+    "ritual_set_17QSSGBufferManager23currentlyLightmapBaking": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN16QFileSystemEntry16FromInternalPathD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QFileSystemEntry16FromInternalPathC1Ev": ["address"],
+    "ritual_ZN16QFileSystemEntry16FromInternalPathC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

@@ -45,6 +45,8 @@
     ],
     "ritual_ZNK3QV49WeakValue2asINS_14QObjectWrapperEEEPT_v": [
       "address", "address"
-    ]
+    ],
+    "ritual_get_3QV49WeakValue3val": ["address", "address"],
+    "ritual_set_3QV49WeakValue3val": ["nothing", "address", "address"]
   }
 }

@@ -16,9 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from . import QQuick3DObjectPrivate
+from . import QQuick3DObjectPrivate, QQuick3DTextureProviderExtension
 
 
 class QQuick3DTextureProviderExtensionPrivate(QQuick3DObjectPrivate):
@@ -35,7 +37,9 @@ class QQuick3DTextureProviderExtensionPrivate(QQuick3DObjectPrivate):
   -----------
 
   No function of Qt's QQuick3DTextureProviderExtensionPrivate yet. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DTextureProviderExtensionPrivate that Python can read are
+  attributes, 1 in all: 'samplerHint'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -72,6 +76,13 @@ class QQuick3DTextureProviderExtensionPrivate(QQuick3DObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DTextureProviderExtensionPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  samplerHint = Field()
 
   #  Virtual Variables
 
@@ -79,9 +90,41 @@ class QQuick3DTextureProviderExtensionPrivate(QQuick3DObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @samplerHint.GET
+  def _getSamplerHint(self) -> QQuick3DTextureProviderExtension.SamplerHint:
+    """
+    Reads Qt's data member 'QQuick3DTextureProviderExtension::SamplerHint
+    QQuick3DTextureProviderExtensionPrivate::samplerHint'.
+    """
+    #  reads the data member QQuick3DTextureProviderExtension::SamplerHint
+    #      QQuick3DTextureProviderExtensionPrivate::samplerHint
+    return QQuick3DTextureProviderExtension.SamplerHint(self.uglySide.call(
+        'ritual_get_39QQuick3DTextureProviderExtensionPrivate11samplerHint',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @samplerHint.SET
+  def _setSamplerHint(
+      self,
+      value: QQuick3DTextureProviderExtension.SamplerHint,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTextureProviderExtension::SamplerHint
+    QQuick3DTextureProviderExtensionPrivate::samplerHint'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DTextureProviderExtension.SamplerHint):
+      raise TypeException(
+          'samplerHint', value, QQuick3DTextureProviderExtension.SamplerHint)
+    #  writes the data member QQuick3DTextureProviderExtension::SamplerHint
+    #      QQuick3DTextureProviderExtensionPrivate::samplerHint
+    self.uglySide.call(
+        'ritual_set_39QQuick3DTextureProviderExtensionPrivate11samplerHint',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -11,9 +11,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -49,7 +52,9 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   can call so far, 11 names in all: 'metaObject', 'tr', 'initialize',
   'surface', 'iviId', 'interfaceName', 'role', 'sendConfigure',
   'createIntegration', 'surfaceChanged', 'iviIdChanged'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QWaylandIviSurface that Python can read are attributes, 1 in all:
+  'm_children'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -222,12 +227,33 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWaylandIviSurface, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_children = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *> QWaylandIviSurface::m_children'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QWaylandIviSurface. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QObject *> QWaylandIviSurface::m_children
+    address = self.uglySide.call(
+        'ritual_get_18QWaylandIviSurface10m_children',
+    )
+    from ..QtCore import QObject
+    return QList[QObject]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -279,6 +305,23 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QWaylandIviSurface::m_children'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('m_children', value, QList[QObject])
+    #  writes the data member QList<QObject *> QWaylandIviSurface::m_children
+    self.uglySide.call(
+        'ritual_set_18QWaylandIviSurface10m_children', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

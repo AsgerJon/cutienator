@@ -15,6 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
 from ..QtCore import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,6 +42,9 @@ class QGrpcOperationContextPrivate(QObjectPrivate):
   Every function of Qt's QGrpcOperationContextPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QGrpcOperationContextPrivate that Python can read
+  are attributes, 4 in all: 'descriptor', 'options', 'responseMetaType',
+  'operationId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +90,15 @@ class QGrpcOperationContextPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGrpcOperationContextPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  descriptor = Field()
+  options = Field()
+  responseMetaType = Field()
+  operationId = Field()
 
   #  Virtual Variables
 
@@ -90,9 +106,121 @@ class QGrpcOperationContextPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @descriptor.GET
+  def _getDescriptor(self) -> QtGrpc.RpcDescriptor:
+    """
+    Reads Qt's data member 'QtGrpc::RpcDescriptor
+    QGrpcOperationContextPrivate::descriptor' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGrpcOperationContextPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QtGrpc::RpcDescriptor
+    #      QGrpcOperationContextPrivate::descriptor
+    address = self.uglySide.call(
+        'ritual_get_28QGrpcOperationContextPrivate10descriptor',
+    )
+    return QtGrpc.RpcDescriptor._cuteInside(address, self)
+
+  @options.GET
+  def _getOptions(self) -> QGrpcCallOptions:
+    """
+    Reads Qt's data member 'QGrpcCallOptions
+    QGrpcOperationContextPrivate::options' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGrpcOperationContextPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QGrpcCallOptions
+    #      QGrpcOperationContextPrivate::options
+    address = self.uglySide.call(
+        'ritual_get_28QGrpcOperationContextPrivate7options',
+    )
+    from . import QGrpcCallOptions
+    return QGrpcCallOptions._cuteInside(address, self)
+
+  @responseMetaType.GET
+  def _getResponseMetaType(self) -> QMetaType:
+    """
+    Reads Qt's data member 'QMetaType
+    QGrpcOperationContextPrivate::responseMetaType' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGrpcOperationContextPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMetaType
+    #      QGrpcOperationContextPrivate::responseMetaType
+    address = self.uglySide.call(
+        'ritual_get_28QGrpcOperationContextPrivate16responseMetaType',
+    )
+    from ..QtCore import QMetaType
+    return QMetaType._cuteInside(address, self)
+
+  @operationId.GET
+  def _getOperationId(self) -> int:
+    """
+    Reads Qt's data member 'quint64
+    QGrpcOperationContextPrivate::operationId'.
+    """
+    #  reads the data member const quint64
+    #      QGrpcOperationContextPrivate::operationId
+    return self.uglySide.call(
+        'ritual_get_28QGrpcOperationContextPrivate11operationId',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @descriptor.SET
+  def _setDescriptor(self, value: QtGrpc.RpcDescriptor) -> None:
+    """
+    Writes Qt's data member 'QtGrpc::RpcDescriptor
+    QGrpcOperationContextPrivate::descriptor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtGrpc.RpcDescriptor):
+      raise TypeException('descriptor', value, QtGrpc.RpcDescriptor)
+    #  writes the data member QtGrpc::RpcDescriptor
+    #      QGrpcOperationContextPrivate::descriptor
+    self.uglySide.call(
+        'ritual_set_28QGrpcOperationContextPrivate10descriptor',
+        self._valueOf(value),
+    )
+
+  @options.SET
+  def _setOptions(self, value: QGrpcCallOptions) -> None:
+    """
+    Writes Qt's data member 'QGrpcCallOptions
+    QGrpcOperationContextPrivate::options'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGrpcCallOptions
+    if not isinstance(value, QGrpcCallOptions):
+      raise TypeException('options', value, QGrpcCallOptions)
+    #  writes the data member QGrpcCallOptions
+    #      QGrpcOperationContextPrivate::options
+    self.uglySide.call(
+        'ritual_set_28QGrpcOperationContextPrivate7options',
+        self._valueOf(value),
+    )
+
+  @responseMetaType.SET
+  def _setResponseMetaType(self, value: QMetaType) -> None:
+    """
+    Writes Qt's data member 'QMetaType
+    QGrpcOperationContextPrivate::responseMetaType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaType
+    if not isinstance(value, QMetaType):
+      raise TypeException('responseMetaType', value, QMetaType)
+    #  writes the data member QMetaType
+    #      QGrpcOperationContextPrivate::responseMetaType
+    self.uglySide.call(
+        'ritual_set_28QGrpcOperationContextPrivate16responseMetaType',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

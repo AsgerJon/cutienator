@@ -5355,3 +5355,216 @@ void ritual_drop_QQmlJSImportVisitor__QList_QQmlJS_DiagnosticMessage(
     QList<QQmlJS::DiagnosticMessage> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString
+//      QQmlJSImportVisitor::m_implicitImportDirectory
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQmlJSImportVisitor25m_implicitImportDirectory(
+    QQmlJSImportVisitor *self) {
+  return new QString(self->m_implicitImportDirectory);
+}
+
+//  writes the data member QString
+//      QQmlJSImportVisitor::m_implicitImportDirectory
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor25m_implicitImportDirectory(
+    QQmlJSImportVisitor *self,
+    const QString *value) {
+  self->m_implicitImportDirectory = *value;
+}
+
+//  reads the data member QStringList QQmlJSImportVisitor::m_qmldirFiles
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_19QQmlJSImportVisitor13m_qmldirFiles(
+    QQmlJSImportVisitor *self) {
+  return &self->m_qmldirFiles;
+}
+
+//  writes the data member QStringList QQmlJSImportVisitor::m_qmldirFiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor13m_qmldirFiles(
+    QQmlJSImportVisitor *self,
+    const QList<QString> *value) {
+  self->m_qmldirFiles = *value;
+}
+
+//  reads the data member QQmlJSImporter * QQmlJSImportVisitor::m_importer
+extern "C" Q_DECL_EXPORT
+QQmlJSImporter *ritual_get_19QQmlJSImportVisitor10m_importer(
+    QQmlJSImportVisitor *self) {
+  return self->m_importer;
+}
+
+//  writes the data member QQmlJSImporter * QQmlJSImportVisitor::m_importer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor10m_importer(
+    QQmlJSImportVisitor *self,
+    QQmlJSImporter *value) {
+  self->m_importer = value;
+}
+
+//  reads the data member QQmlJSLogger * QQmlJSImportVisitor::m_logger
+extern "C" Q_DECL_EXPORT
+QQmlJSLogger *ritual_get_19QQmlJSImportVisitor8m_logger(
+    QQmlJSImportVisitor *self) {
+  return self->m_logger;
+}
+
+//  writes the data member QQmlJSLogger * QQmlJSImportVisitor::m_logger
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor8m_logger(
+    QQmlJSImportVisitor *self,
+    QQmlJSLogger *value) {
+  self->m_logger = value;
+}
+
+//  reads the data member bool QQmlJSImportVisitor::m_nextIsInlineComponent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQmlJSImportVisitor23m_nextIsInlineComponent(
+    QQmlJSImportVisitor *self) {
+  return self->m_nextIsInlineComponent;
+}
+
+//  writes the data member bool QQmlJSImportVisitor::m_nextIsInlineComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor23m_nextIsInlineComponent(
+    QQmlJSImportVisitor *self,
+    bool value) {
+  self->m_nextIsInlineComponent = value;
+}
+
+//  reads the data member bool QQmlJSImportVisitor::m_rootIsSingleton
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQmlJSImportVisitor17m_rootIsSingleton(
+    QQmlJSImportVisitor *self) {
+  return self->m_rootIsSingleton;
+}
+
+//  writes the data member bool QQmlJSImportVisitor::m_rootIsSingleton
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor17m_rootIsSingleton(
+    QQmlJSImportVisitor *self,
+    bool value) {
+  self->m_rootIsSingleton = value;
+}
+
+//  reads the data member QQmlJSScopesById QQmlJSImportVisitor::m_scopesById
+extern "C" Q_DECL_EXPORT
+QQmlJSScopesById *ritual_get_19QQmlJSImportVisitor12m_scopesById(
+    QQmlJSImportVisitor *self) {
+  return &self->m_scopesById;
+}
+
+//  writes the data member QQmlJSScopesById QQmlJSImportVisitor::m_scopesById
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor12m_scopesById(
+    QQmlJSImportVisitor *self,
+    const QQmlJSScopesById *value) {
+  self->m_scopesById = *value;
+}
+
+//  reads the data member QQmlJSImporter::ImportedTypes
+//      QQmlJSImportVisitor::m_rootScopeImports
+extern "C" Q_DECL_EXPORT
+QQmlJSImporter::ImportedTypes *ritual_get_19QQmlJSImportVisitor18m_rootScopeImports(
+    QQmlJSImportVisitor *self) {
+  return &self->m_rootScopeImports;
+}
+
+//  writes the data member QQmlJSImporter::ImportedTypes
+//      QQmlJSImportVisitor::m_rootScopeImports
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor18m_rootScopeImports(
+    QQmlJSImportVisitor *self,
+    const QQmlJSImporter::ImportedTypes *value) {
+  self->m_rootScopeImports = *value;
+}
+
+//  reads the data member QList<UnfinishedBinding>
+//      QQmlJSImportVisitor::m_bindings
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSImportVisitor::UnfinishedBinding> *ritual_get_19QQmlJSImportVisitor10m_bindings(
+    QQmlJSImportVisitor *self) {
+  return &self->m_bindings;
+}
+
+//  writes the data member QList<UnfinishedBinding>
+//      QQmlJSImportVisitor::m_bindings
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor10m_bindings(
+    QQmlJSImportVisitor *self,
+    const QList<QQmlJSImportVisitor::UnfinishedBinding> *value) {
+  self->m_bindings = *value;
+}
+
+//  reads the data member bool
+//      QQmlJSImportVisitor::m_thisScriptBindingIsJavaScript
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQmlJSImportVisitor31m_thisScriptBindingIsJavaScript(
+    QQmlJSImportVisitor *self) {
+  return self->m_thisScriptBindingIsJavaScript;
+}
+
+//  writes the data member bool
+//      QQmlJSImportVisitor::m_thisScriptBindingIsJavaScript
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor31m_thisScriptBindingIsJavaScript(
+    QQmlJSImportVisitor *self,
+    bool value) {
+  self->m_thisScriptBindingIsJavaScript = value;
+}
+
+//  reads the data member QList<QQmlJSAnnotation>
+//      QQmlJSImportVisitor::m_pendingMethodAnnotations
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSAnnotation> *ritual_get_19QQmlJSImportVisitor26m_pendingMethodAnnotations(
+    QQmlJSImportVisitor *self) {
+  return &self->m_pendingMethodAnnotations;
+}
+
+//  writes the data member QList<QQmlJSAnnotation>
+//      QQmlJSImportVisitor::m_pendingMethodAnnotations
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor26m_pendingMethodAnnotations(
+    QQmlJSImportVisitor *self,
+    const QList<QQmlJSAnnotation> *value) {
+  self->m_pendingMethodAnnotations = *value;
+}
+
+//  reads the data member QQmlJS::SourceLocation
+//      QQmlJSImportVisitor::m_pendingSignalHandler
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_19QQmlJSImportVisitor22m_pendingSignalHandler(
+    QQmlJSImportVisitor *self) {
+  return &self->m_pendingSignalHandler;
+}
+
+//  writes the data member QQmlJS::SourceLocation
+//      QQmlJSImportVisitor::m_pendingSignalHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor22m_pendingSignalHandler(
+    QQmlJSImportVisitor *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_pendingSignalHandler = *value;
+}
+
+//  reads the data member QStringList
+//      QQmlJSImportVisitor::m_seenModuleQualifiers
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_19QQmlJSImportVisitor22m_seenModuleQualifiers(
+    QQmlJSImportVisitor *self) {
+  return &self->m_seenModuleQualifiers;
+}
+
+//  writes the data member QStringList
+//      QQmlJSImportVisitor::m_seenModuleQualifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor22m_seenModuleQualifiers(
+    QQmlJSImportVisitor *self,
+    const QList<QString> *value) {
+  self->m_seenModuleQualifiers = *value;
+}

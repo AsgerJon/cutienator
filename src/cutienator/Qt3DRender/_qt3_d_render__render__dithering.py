@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class Dithering(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class Dithering(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::Render::Dithering yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DRender::Render::Dithering yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,9 +100,60 @@ class Dithering(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Dithering:
+    """
+    Gives a new Qt3DRender::Render::Dithering made by Qt's copy constructor:
+    a C++ Qt3DRender::Render::Dithering of its own, which Python owns,
+    holding what this one holds.
+    """
+    return Dithering(self)
+
+  def __deepcopy__(self, memo: dict) -> Dithering:
+    """As '__copy__': C++ copies a Qt3DRender::Render::Dithering whole."""
+    return Dithering(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::Dithering::Dithering()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-dithering.html#Dithering
+    """
+    #  Qt3DRender::Render::Dithering::Dithering()
+    self._noteCreation(Dithering, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render9DitheringC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Dithering) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::Dithering::Dithering(const
+    Qt3DRender::Render::Dithering &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-dithering.html#Dithering
+
+    Parameters
+    ----------
+
+    other : Dithering
+      Passed on as a value: Qt reads the C++ Qt3DRender::Render::Dithering,
+      which stays Python's own.
+    """
+    #  Qt3DRender::Render::Dithering::Dithering(const
+    #      Qt3DRender::Render::Dithering &other)
+    self._noteCreation(Dithering, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render9DitheringC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

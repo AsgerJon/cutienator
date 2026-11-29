@@ -106,6 +106,36 @@
     ],
     "ritual_own_ZN18qdesigner_internal18TextPropertyEditor11resizeEventEP12QResizeEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal18TextPropertyEditor16m_validationMode": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal18TextPropertyEditor16m_validationMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal18TextPropertyEditor12m_updateMode": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal18TextPropertyEditor12m_updateMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal18TextPropertyEditor10m_lineEdit": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal18TextPropertyEditor10m_lineEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal18TextPropertyEditor12m_cachedText": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal18TextPropertyEditor12m_cachedText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal18TextPropertyEditor12m_textEdited": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal18TextPropertyEditor12m_textEdited": [
+      "nothing", "address", "bool"
     ]
   }
 }

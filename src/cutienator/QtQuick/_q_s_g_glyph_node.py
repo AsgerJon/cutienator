@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -58,7 +60,9 @@ class QSGGlyphNode(QSGVisitableNode):
   'setStyleColor', 'baseLine', 'boundingRect', 'setBoundingRect',
   'setPreferredAntialiasingMode', 'setRenderTypeQuality', 'renderType',
   'recycle', 'update', 'accept'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QSGGlyphNode that Python can read are
+  attributes, 2 in all: 'm_bounding_rect', 'm_renderType'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -199,12 +203,45 @@ class QSGGlyphNode(QSGVisitableNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGGlyphNode, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_bounding_rect = Field()
+  m_renderType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_bounding_rect.GET
+  def _getM_bounding_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGGlyphNode::m_bounding_rect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGGlyphNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QSGGlyphNode::m_bounding_rect
+    address = self.uglySide.call(
+        'ritual_get_12QSGGlyphNode15m_bounding_rect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_renderType.GET
+  def _getM_renderType(self) -> QSGTextNode.RenderType:
+    """
+    Reads Qt's data member 'QSGTextNode::RenderType
+    QSGGlyphNode::m_renderType'.
+    """
+    #  reads the data member QSGTextNode::RenderType
+    #      QSGGlyphNode::m_renderType
+    return QSGTextNode.RenderType(self.uglySide.call(
+        'ritual_get_12QSGGlyphNode12m_renderType',
+    ))
 
   def baseLine(self) -> QPointF:
     """
@@ -265,6 +302,35 @@ class QSGGlyphNode(QSGVisitableNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_bounding_rect.SET
+  def _setM_bounding_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGGlyphNode::m_bounding_rect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_bounding_rect', value, QRectF)
+    #  writes the data member QRectF QSGGlyphNode::m_bounding_rect
+    self.uglySide.call(
+        'ritual_set_12QSGGlyphNode15m_bounding_rect', self._valueOf(value),
+    )
+
+  @m_renderType.SET
+  def _setM_renderType(self, value: QSGTextNode.RenderType) -> None:
+    """
+    Writes Qt's data member 'QSGTextNode::RenderType
+    QSGGlyphNode::m_renderType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGTextNode.RenderType):
+      raise TypeException('m_renderType', value, QSGTextNode.RenderType)
+    #  writes the data member QSGTextNode::RenderType
+    #      QSGGlyphNode::m_renderType
+    self.uglySide.call(
+        'ritual_set_12QSGGlyphNode12m_renderType', value.value,
+    )
 
   @overload(QPointF, QGlyphRun)
   def setGlyphs(self, position: QPointF, glyphs: QGlyphRun) -> None:

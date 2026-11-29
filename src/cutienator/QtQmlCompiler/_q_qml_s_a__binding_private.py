@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +53,10 @@ class BindingPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlSA::BindingPrivate that has a ritual and that
   Python can call so far, 8 names in all: 'q_func', 'get', 'createBinding',
   'setPropertyName', 'bindingScope', 'setBindingScope', 'isAttached',
-  'setIsAttached'. It can be made from Python, in 2 ways; see '__init__'.
+  'setIsAttached'. It can be made from Python, in 3 ways; see '__init__'. The
+  data members of Qt's QQmlSA::BindingPrivate that Python can read are
+  attributes, 4 in all: 'm_binding', 'm_bindingScope', 'q_ptr',
+  'm_isAttached'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +73,7 @@ class BindingPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 15 functions Qt declares: 2 cannot be called and cannot be called
+  2 of the 16 functions Qt declares: 2 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -174,12 +179,70 @@ class BindingPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlSA::BindingPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_binding = Field()
+  m_bindingScope = Field()
+  q_ptr = Field()
+  m_isAttached = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_binding.GET
+  def _getM_binding(self) -> QQmlJSMetaPropertyBinding:
+    """
+    Reads Qt's data member 'QQmlJSMetaPropertyBinding
+    QQmlSA::BindingPrivate::m_binding' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlSA::BindingPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJSMetaPropertyBinding
+    #      QQmlSA::BindingPrivate::m_binding
+    address = self.uglySide.call(
+        'ritual_get_6QQmlSA14BindingPrivate9m_binding',
+    )
+    from . import QQmlJSMetaPropertyBinding
+    return QQmlJSMetaPropertyBinding._cuteInside(address, self)
+
+  @m_bindingScope.GET
+  def _getM_bindingScope(self) -> QQmlSA.Element:
+    """
+    Reads Qt's data member 'QQmlSA::Element
+    QQmlSA::BindingPrivate::m_bindingScope' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlSA::BindingPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member Element QQmlSA::BindingPrivate::m_bindingScope
+    address = self.uglySide.call(
+        'ritual_get_6QQmlSA14BindingPrivate14m_bindingScope',
+    )
+    return QQmlSA.Element._cuteInside(address, self)
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QQmlSA.Binding]:
+    """
+    Reads Qt's data member 'QQmlSA::Binding * QQmlSA::BindingPrivate::q_ptr'.
+    """
+    #  reads the data member Binding * QQmlSA::BindingPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_6QQmlSA14BindingPrivate5q_ptr')
+    return QQmlSA.Binding._cuteAt(address)
+
+  @m_isAttached.GET
+  def _getM_isAttached(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlSA::BindingPrivate::m_isAttached'.
+    """
+    #  reads the data member bool QQmlSA::BindingPrivate::m_isAttached
+    return self.uglySide.call(
+        'ritual_get_6QQmlSA14BindingPrivate12m_isAttached',
+    )
 
   def bindingScope(self) -> QQmlSA.Element:
     """
@@ -216,6 +279,64 @@ class BindingPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_binding.SET
+  def _setM_binding(self, value: QQmlJSMetaPropertyBinding) -> None:
+    """
+    Writes Qt's data member 'QQmlJSMetaPropertyBinding
+    QQmlSA::BindingPrivate::m_binding'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlJSMetaPropertyBinding
+    if not isinstance(value, QQmlJSMetaPropertyBinding):
+      raise TypeException('m_binding', value, QQmlJSMetaPropertyBinding)
+    #  writes the data member QQmlJSMetaPropertyBinding
+    #      QQmlSA::BindingPrivate::m_binding
+    self.uglySide.call(
+        'ritual_set_6QQmlSA14BindingPrivate9m_binding', self._valueOf(value),
+    )
+
+  @m_bindingScope.SET
+  def _setM_bindingScope(self, value: QQmlSA.Element) -> None:
+    """
+    Writes Qt's data member 'QQmlSA::Element
+    QQmlSA::BindingPrivate::m_bindingScope'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlSA.Element):
+      raise TypeException('m_bindingScope', value, QQmlSA.Element)
+    #  writes the data member Element QQmlSA::BindingPrivate::m_bindingScope
+    self.uglySide.call(
+        'ritual_set_6QQmlSA14BindingPrivate14m_bindingScope',
+        self._valueOf(value),
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QQmlSA.Binding) -> None:
+    """
+    Writes Qt's data member 'QQmlSA::Binding *
+    QQmlSA::BindingPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlSA.Binding, NoneType)):
+      raise TypeException('q_ptr', value, QQmlSA.Binding, NoneType)
+    #  writes the data member Binding * QQmlSA::BindingPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_6QQmlSA14BindingPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_isAttached.SET
+  def _setM_isAttached(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlSA::BindingPrivate::m_isAttached'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isAttached', value, bool)
+    #  writes the data member bool QQmlSA::BindingPrivate::m_isAttached
+    self.uglySide.call(
+        'ritual_set_6QQmlSA14BindingPrivate12m_isAttached', value,
+    )
 
   @overload(str)
   def setPropertyName(self, name: str) -> None:
@@ -285,6 +406,18 @@ class BindingPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> BindingPrivate:
+    """
+    Gives a new QQmlSA::BindingPrivate made by Qt's copy constructor: a C++
+    QQmlSA::BindingPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return BindingPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> BindingPrivate:
+    """As '__copy__': C++ copies a QQmlSA::BindingPrivate whole."""
+    return BindingPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,6 +477,29 @@ class BindingPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(BindingPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA14BindingPrivateC1EPNS_7BindingERKS0_',
         self._addressOf(iface), self._valueOf(other),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: BindingPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSA::BindingPrivate::BindingPrivate(const QQmlSA::BindingPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-bindingprivate.html#BindingPrivate
+
+    Parameters
+    ----------
+
+    other : BindingPrivate
+      Passed on as a value: Qt reads the C++ QQmlSA::BindingPrivate, which
+      stays Python's own.
+    """
+    #  QQmlSA::BindingPrivate::BindingPrivate(const QQmlSA::BindingPrivate
+    #      &other)
+    self._noteCreation(BindingPrivate, lambda: Rituals.call(
+        'ritual_ZN6QQmlSA14BindingPrivateC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

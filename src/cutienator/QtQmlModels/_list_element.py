@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -24,6 +27,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import ModelNodeMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ListElement(CuteMixin, metaclass=MetaCute):
@@ -40,7 +47,9 @@ class ListElement(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's ListElement that has a ritual and that Python can
   call so far, 2 names in all: 'getUid', 'objectCache'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's ListElement
+  that Python can read are attributes, 3 in all: 'next', 'uid',
+  'm_objectCache'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,7 +60,7 @@ class ListElement(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  36 of the 40 functions Qt declares: 25 leans on 'ListElement; 11 Qt's
+  36 of the 41 functions Qt declares: 25 leans on 'ListElement; 11 Qt's
   library has no name for it, and its code in Qt's source does not compile
   apart from its file.
 
@@ -121,12 +130,47 @@ class ListElement(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ListElement, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  next = Field()
+  uid = Field()
+  m_objectCache = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.GET
+  def _getNext(self) -> Optional[ListElement]:
+    """
+    Reads Qt's data member 'ListElement * ListElement::next'.
+    """
+    #  reads the data member ListElement * ListElement::next
+    address = self.uglySide.call('ritual_get_11ListElement4next')
+    return ListElement._cuteAt(address)
+
+  @uid.GET
+  def _getUid(self) -> int:
+    """
+    Reads Qt's data member 'int ListElement::uid'.
+    """
+    #  reads the data member int ListElement::uid
+    return self.uglySide.call('ritual_get_11ListElement3uid')
+
+  @m_objectCache.GET
+  def _getM_objectCache(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * ListElement::m_objectCache'.
+    """
+    #  reads the data member QObject * ListElement::m_objectCache
+    address = self.uglySide.call('ritual_get_11ListElement13m_objectCache')
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   def getUid(self) -> int:
     """
@@ -141,6 +185,45 @@ class ListElement(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @next.SET
+  def _setNext(self, value: ListElement) -> None:
+    """
+    Writes Qt's data member 'ListElement * ListElement::next'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (ListElement, NoneType)):
+      raise TypeException('next', value, ListElement, NoneType)
+    #  writes the data member ListElement * ListElement::next
+    self.uglySide.call(
+        'ritual_set_11ListElement4next', self._addressOf(value),
+    )
+
+  @uid.SET
+  def _setUid(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int ListElement::uid'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('uid', value, int)
+    #  writes the data member int ListElement::uid
+    self.uglySide.call('ritual_set_11ListElement3uid', value)
+
+  @m_objectCache.SET
+  def _setM_objectCache(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * ListElement::m_objectCache'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_objectCache', value, QObject, NoneType)
+    #  writes the data member QObject * ListElement::m_objectCache
+    self.uglySide.call(
+        'ritual_set_11ListElement13m_objectCache',
+        self._addressOf(value, 'QObject'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +231,17 @@ class ListElement(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ListElement:
+    """
+    Gives a new ListElement made by Qt's copy constructor: a C++ ListElement
+    of its own, which Python owns, holding what this one holds.
+    """
+    return ListElement(self)
+
+  def __deepcopy__(self, memo: dict) -> ListElement:
+    """As '__copy__': C++ copies a ListElement whole."""
+    return ListElement(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +264,26 @@ class ListElement(CuteMixin, metaclass=MetaCute):
     #  ListElement::ListElement(int existingUid)
     self._noteCreation(ListElement, lambda: Rituals.call(
         'ritual_ZN11ListElementC1Ei', existingUid,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ListElement) -> None:
+    """
+    Notes what was given, for Qt's 'ListElement::ListElement(const
+    ListElement &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/listelement.html#ListElement
+
+    Parameters
+    ----------
+
+    other : ListElement
+      Passed on as a value: Qt reads the C++ ListElement, which stays
+      Python's own.
+    """
+    #  ListElement::ListElement(const ListElement &other)
+    self._noteCreation(ListElement, lambda: Rituals.call(
+        'ritual_ZN11ListElementC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

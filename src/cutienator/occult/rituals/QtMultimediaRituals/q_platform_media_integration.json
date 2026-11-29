@@ -166,6 +166,9 @@
     ],
     "ritual_drop_QPlatformMediaIntegration__q23_expected_QCapturableWindow_QString": [
       "nothing", "address"
+    ],
+    "ritual_get_25QPlatformMediaIntegration13m_backendName": [
+      "address", "address"
     ]
   }
 }

@@ -46,6 +46,48 @@
     ],
     "ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivate7networkEv": [
       "address", "address"
+    ],
+    "ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate20useAutoTestDurations": [
+      "bool", "address"
+    ],
+    "ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate20useAutoTestDurations": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate8userCode": [
+      "text", "address"
+    ],
+    "ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate8userCode": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate10deviceCode": [
+      "text", "address"
+    ],
+    "ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate10deviceCode": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate21userCodeExpirationUtc": [
+      "address", "address"
+    ],
+    "ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate21userCodeExpirationUtc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate15verificationUrl": [
+      "address", "address"
+    ],
+    "ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate15verificationUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate23completeVerificationUrl": [
+      "address", "address"
+    ],
+    "ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate23completeVerificationUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate17restAccessManager": [
+      "address", "address"
+    ],
+    "ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate17restAccessManager": [
+      "nothing", "address", "address"
     ]
   }
 }

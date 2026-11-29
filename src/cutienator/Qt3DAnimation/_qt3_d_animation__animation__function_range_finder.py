@@ -15,12 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..occult import Rituals
 
 
 class FunctionRangeFinder(CuteMixin, metaclass=MetaCute):
@@ -41,9 +42,12 @@ class FunctionRangeFinder(CuteMixin, metaclass=MetaCute):
   has a ritual and that Python can call so far, 9 names in all:
   'findLowerBound', 'rangeSize', 'setRangeSize', 'isAscending',
   'setAscending', 'correlationThreshold',
-  'updateAutomaticCorrelationThreshold', 'locate', 'hunt'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'updateAutomaticCorrelationThreshold', 'locate', 'hunt'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DAnimation::Animation::FunctionRangeFinder that Python can read are
+  attributes, 5 in all: 'm_previousLowerBound', 'm_correlated',
+  'm_rangeSize', 'm_correlationThreshold', 'm_ascending'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,6 +59,9 @@ class FunctionRangeFinder(CuteMixin, metaclass=MetaCute):
     the destructor: Python removes its C++
     Qt3DAnimation::Animation::FunctionRangeFinder by it, and has no other use
     for it.
+  - Qt's 'reads the data member QList<float> *
+    Qt3DAnimation::Animation::FunctionRangeFinder::m_x': gives
+    'QList<float>', which has no cute class yet.
 
   What to expect
   --------------
@@ -69,9 +76,6 @@ class FunctionRangeFinder(CuteMixin, metaclass=MetaCute):
   - A function giving a Qt3DAnimation::Animation::FunctionRangeFinder back
     gives a copy the ritual made for Python, in a new cute
     Qt3DAnimation::Animation::FunctionRangeFinder.
-  - Each name of Qt's Qt3DAnimation::Animation::FunctionRangeFinder that has
-    no cute function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,12 +102,90 @@ class FunctionRangeFinder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::FunctionRangeFinder,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_previousLowerBound = Field()
+  m_correlated = Field()
+  m_rangeSize = Field()
+  m_correlationThreshold = Field()
+  m_ascending = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_previousLowerBound.GET
+  def _getM_previousLowerBound(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    Qt3DAnimation::Animation::FunctionRangeFinder::m_previousLowerBound'.
+    """
+    #  reads the data member qsizetype
+    #      Qt3DAnimation::Animation::FunctionRangeFinder::
+    #      m_previousLowerBound
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19FunctionRangeFinder20m_previ'
+        'ousLowerBound',
+    )
+
+  @m_correlated.GET
+  def _getM_correlated(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DAnimation::Animation::FunctionRangeFinder::m_correlated'.
+    """
+    #  reads the data member bool
+    #      Qt3DAnimation::Animation::FunctionRangeFinder::m_correlated
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19FunctionRangeFinder12m_corre'
+        'lated',
+    )
+
+  @m_rangeSize.GET
+  def _getM_rangeSize(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DAnimation::Animation::FunctionRangeFinder::m_rangeSize'.
+    """
+    #  reads the data member int
+    #      Qt3DAnimation::Animation::FunctionRangeFinder::m_rangeSize
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19FunctionRangeFinder11m_range'
+        'Size',
+    )
+
+  @m_correlationThreshold.GET
+  def _getM_correlationThreshold(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DAnimation::Animation::FunctionRangeFinder::m_correlationThreshold'.
+    """
+    #  reads the data member int
+    #      Qt3DAnimation::Animation::FunctionRangeFinder::
+    #      m_correlationThreshold
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19FunctionRangeFinder22m_corre'
+        'lationThreshold',
+    )
+
+  @m_ascending.GET
+  def _getM_ascending(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DAnimation::Animation::FunctionRangeFinder::m_ascending'.
+    """
+    #  reads the data member bool
+    #      Qt3DAnimation::Animation::FunctionRangeFinder::m_ascending
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19FunctionRangeFinder11m_ascen'
+        'ding',
+    )
 
   @overload(float)
   def findLowerBound(self, x: float) -> int:
@@ -220,6 +302,93 @@ class FunctionRangeFinder(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_previousLowerBound.SET
+  def _setM_previousLowerBound(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    Qt3DAnimation::Animation::FunctionRangeFinder::m_previousLowerBound'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_previousLowerBound', value, int)
+    #  writes the data member qsizetype
+    #      Qt3DAnimation::Animation::FunctionRangeFinder::
+    #      m_previousLowerBound
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19FunctionRangeFinder20m_previ'
+        'ousLowerBound',
+        value,
+    )
+
+  @m_correlated.SET
+  def _setM_correlated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DAnimation::Animation::FunctionRangeFinder::m_correlated'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_correlated', value, bool)
+    #  writes the data member bool
+    #      Qt3DAnimation::Animation::FunctionRangeFinder::m_correlated
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19FunctionRangeFinder12m_corre'
+        'lated',
+        value,
+    )
+
+  @m_rangeSize.SET
+  def _setM_rangeSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DAnimation::Animation::FunctionRangeFinder::m_rangeSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rangeSize', value, int)
+    #  writes the data member int
+    #      Qt3DAnimation::Animation::FunctionRangeFinder::m_rangeSize
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19FunctionRangeFinder11m_range'
+        'Size',
+        value,
+    )
+
+  @m_correlationThreshold.SET
+  def _setM_correlationThreshold(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DAnimation::Animation::FunctionRangeFinder::m_correlationThreshold'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_correlationThreshold', value, int)
+    #  writes the data member int
+    #      Qt3DAnimation::Animation::FunctionRangeFinder::
+    #      m_correlationThreshold
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19FunctionRangeFinder22m_corre'
+        'lationThreshold',
+        value,
+    )
+
+  @m_ascending.SET
+  def _setM_ascending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DAnimation::Animation::FunctionRangeFinder::m_ascending'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_ascending', value, bool)
+    #  writes the data member bool
+    #      Qt3DAnimation::Animation::FunctionRangeFinder::m_ascending
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19FunctionRangeFinder11m_ascen'
+        'ding',
+        value,
+    )
+
   @overload(int)
   def setRangeSize(self, rangeSize: int) -> None:
     """
@@ -276,22 +445,48 @@ class FunctionRangeFinder(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> FunctionRangeFinder:
+    """
+    Gives a new Qt3DAnimation::Animation::FunctionRangeFinder made by Qt's
+    copy constructor: a C++ Qt3DAnimation::Animation::FunctionRangeFinder of
+    its own, which Python owns, holding what this one holds.
+    """
+    return FunctionRangeFinder(self)
+
+  def __deepcopy__(self, memo: dict) -> FunctionRangeFinder:
+    """As '__copy__': C++ copies a Qt3DAnimation::Animation::FunctionRangeFinder whole."""
+    return FunctionRangeFinder(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: FunctionRangeFinder) -> None:
     """
-    Qt's 'Qt3DAnimation::Animation::FunctionRangeFinder::FunctionRangeFinder(
-    QList<float> *x)': names 'QList<float>', which has no cute class yet.
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::FunctionRangeFinder::FunctionRangeFinder(const
+    Qt3DAnimation::Animation::FunctionRangeFinder &other)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-functionrangefinder.html
+
+    Parameters
+    ----------
+
+    other : FunctionRangeFinder
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::Animation::FunctionRangeFinder, which stays Python's
+      own.
     """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.FunctionRangeFinder.__init__' has no cute "
-        "function yet. Qt's "
-        "'Qt3DAnimation::Animation::FunctionRangeFinder::FunctionRangeFinder"
-        "(QList<float> *x)': names 'QList<float>', which has no cute class "
-        "yet.")
+    #  Qt3DAnimation::Animation::FunctionRangeFinder::
+    #      FunctionRangeFinder(const
+    #      Qt3DAnimation::Animation::FunctionRangeFinder &other)
+    self._noteCreation(FunctionRangeFinder, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation19FunctionRangeFinderC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

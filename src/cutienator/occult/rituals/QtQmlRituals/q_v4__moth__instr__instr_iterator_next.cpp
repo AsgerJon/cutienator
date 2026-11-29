@@ -13,3 +13,51 @@ void ritual_ZN3QV44Moth5Instr18instr_IteratorNextD1Ev(
     QV4::Moth::Instr::instr_IteratorNext *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_IteratorNext::instr_IteratorNext()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_IteratorNext *ritual_ZN3QV44Moth5Instr18instr_IteratorNextC1Ev() {
+  return new QV4::Moth::Instr::instr_IteratorNext();
+}
+
+//  QV4::Moth::Instr::instr_IteratorNext::instr_IteratorNext(const
+//      QV4::Moth::Instr::instr_IteratorNext &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_IteratorNext *ritual_ZN3QV44Moth5Instr18instr_IteratorNextC1ERKS2_(
+    const QV4::Moth::Instr::instr_IteratorNext *other) {
+  return new QV4::Moth::Instr::instr_IteratorNext(*other);
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_IteratorNext::value
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr18instr_IteratorNext5value(
+    QV4::Moth::Instr::instr_IteratorNext *self) {
+  return self->value;
+}
+
+//  writes the data member int QV4::Moth::Instr::instr_IteratorNext::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr18instr_IteratorNext5value(
+    QV4::Moth::Instr::instr_IteratorNext *self,
+    int value) {
+  self->value = value;
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_IteratorNext::offset
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr18instr_IteratorNext6offset(
+    QV4::Moth::Instr::instr_IteratorNext *self) {
+  return self->offset;
+}
+
+//  writes the data member int QV4::Moth::Instr::instr_IteratorNext::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr18instr_IteratorNext6offset(
+    QV4::Moth::Instr::instr_IteratorNext *self,
+    int value) {
+  self->offset = value;
+}

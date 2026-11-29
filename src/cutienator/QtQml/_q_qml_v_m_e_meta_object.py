@@ -16,10 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QMetaObject
+from ..QtCore import QList, QMetaObject
 from . import QQmlInterceptorMetaObject, QQmlPropertyCache, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -69,6 +71,10 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
   'getQObjectGuardForProperty', 'engine', 'qmlObjectId',
   'findCompiledObject', 'writeKnownVarProperty'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQmlVMEMetaObject that Python can read are
+  attributes, 5 in all: 'm_engine', 'm_propertyAndMethodStorage',
+  'm_varObjectGuards', 'm_qmlObjectId', 'm_numAliases'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,6 +116,9 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
     int _id, void **_a)': takes a type Python has no way to hand over yet.
   - Qt's 'bool QQmlVMEMetaObject::getListProperty(int id,
     QQmlListProperty<QObject> *target)': names 'QQmlListProperty<QObject>',
+    which has no cute class yet.
+  - Qt's 'reads the data member QQmlVMEMetaObjectEndpoint *
+    QQmlVMEMetaObject::m_aliasEndpoints': gives 'QQmlVMEMetaObjectEndpoint',
     which has no cute class yet.
 
   What has no ritual
@@ -304,12 +313,82 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlVMEMetaObject, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_engine = Field()
+  m_propertyAndMethodStorage = Field()
+  m_varObjectGuards = Field()
+  m_qmlObjectId = Field()
+  m_numAliases = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QQmlVMEMetaObject::m_engine'.
+    """
+    #  reads the data member QV4::ExecutionEngine *
+    #      QQmlVMEMetaObject::m_engine
+    address = self.uglySide.call('ritual_get_17QQmlVMEMetaObject8m_engine')
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @m_propertyAndMethodStorage.GET
+  def _getM_propertyAndMethodStorage(self) -> QV4.WeakValue:
+    """
+    Reads Qt's data member 'QV4::WeakValue
+    QQmlVMEMetaObject::m_propertyAndMethodStorage' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlVMEMetaObject. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::WeakValue
+    #      QQmlVMEMetaObject::m_propertyAndMethodStorage
+    address = self.uglySide.call(
+        'ritual_get_17QQmlVMEMetaObject26m_propertyAndMethodStorage',
+    )
+    return QV4.WeakValue._cuteInside(address, self)
+
+  @m_varObjectGuards.GET
+  def _getM_varObjectGuards(self) -> QList[QQmlVMEVariantQObjectPtr]:
+    """
+    Reads Qt's data member 'QList<QQmlVMEVariantQObjectPtr *>
+    QQmlVMEMetaObject::m_varObjectGuards' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlVMEMetaObject. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlVMEVariantQObjectPtr *>
+    #      QQmlVMEMetaObject::m_varObjectGuards
+    address = self.uglySide.call(
+        'ritual_get_17QQmlVMEMetaObject17m_varObjectGuards',
+    )
+    from . import QQmlVMEVariantQObjectPtr
+    return QList[QQmlVMEVariantQObjectPtr]._cuteInside(address, self)
+
+  @m_qmlObjectId.GET
+  def _getM_qmlObjectId(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlVMEMetaObject::m_qmlObjectId'.
+    """
+    #  reads the data member int QQmlVMEMetaObject::m_qmlObjectId
+    return self.uglySide.call(
+        'ritual_get_17QQmlVMEMetaObject13m_qmlObjectId',
+    )
+
+  @m_numAliases.GET
+  def _getM_numAliases(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlVMEMetaObject::m_numAliases'.
+    """
+    #  reads the data member int QQmlVMEMetaObject::m_numAliases
+    return self.uglySide.call('ritual_get_17QQmlVMEMetaObject12m_numAliases')
 
   @overload(int)
   def vmeMethod(self, index: int) -> int:
@@ -956,6 +1035,84 @@ class QQmlVMEMetaObject(QQmlInterceptorMetaObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engine.SET
+  def _setM_engine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QQmlVMEMetaObject::m_engine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('m_engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member QV4::ExecutionEngine *
+    #      QQmlVMEMetaObject::m_engine
+    self.uglySide.call(
+        'ritual_set_17QQmlVMEMetaObject8m_engine', self._addressOf(value),
+    )
+
+  @m_propertyAndMethodStorage.SET
+  def _setM_propertyAndMethodStorage(self, value: QV4.WeakValue) -> None:
+    """
+    Writes Qt's data member 'QV4::WeakValue
+    QQmlVMEMetaObject::m_propertyAndMethodStorage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.WeakValue):
+      raise TypeException('m_propertyAndMethodStorage', value, QV4.WeakValue)
+    #  writes the data member QV4::WeakValue
+    #      QQmlVMEMetaObject::m_propertyAndMethodStorage
+    self.uglySide.call(
+        'ritual_set_17QQmlVMEMetaObject26m_propertyAndMethodStorage',
+        self._valueOf(value),
+    )
+
+  @m_varObjectGuards.SET
+  def _setM_varObjectGuards(
+      self,
+      value: QList[QQmlVMEVariantQObjectPtr],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlVMEVariantQObjectPtr *>
+    QQmlVMEMetaObject::m_varObjectGuards'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlVMEVariantQObjectPtr
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlVMEVariantQObjectPtr](value)
+    if not isinstance(value, QList[QQmlVMEVariantQObjectPtr]):
+      raise TypeException(
+          'm_varObjectGuards', value, QList[QQmlVMEVariantQObjectPtr])
+    #  writes the data member QList<QQmlVMEVariantQObjectPtr *>
+    #      QQmlVMEMetaObject::m_varObjectGuards
+    self.uglySide.call(
+        'ritual_set_17QQmlVMEMetaObject17m_varObjectGuards',
+        self._valueOf(value),
+    )
+
+  @m_qmlObjectId.SET
+  def _setM_qmlObjectId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlVMEMetaObject::m_qmlObjectId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_qmlObjectId', value, int)
+    #  writes the data member int QQmlVMEMetaObject::m_qmlObjectId
+    self.uglySide.call(
+        'ritual_set_17QQmlVMEMetaObject13m_qmlObjectId', value,
+    )
+
+  @m_numAliases.SET
+  def _setM_numAliases(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlVMEMetaObject::m_numAliases'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_numAliases', value, int)
+    #  writes the data member int QQmlVMEMetaObject::m_numAliases
+    self.uglySide.call('ritual_set_17QQmlVMEMetaObject12m_numAliases', value)
 
   @overload(int, WAIT['QV4.Value'])
   def setVmeMethod(self, index: int, function: QV4.Value) -> None:

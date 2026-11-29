@@ -10,6 +10,11 @@
     "ritual_ZNK11QMetaObject9SuperDataptEv": ["address", "address"],
     "ritual_ZN11QMetaObject9SuperDataC1EPFPKS_vE": ["address", "address"],
     "ritual_ZNK11QMetaObject9SuperDatacvPKS_Ev": ["address", "address"],
-    "ritual_ZN11QMetaObject9SuperDataD1Ev": ["nothing", "address"]
+    "ritual_ZN11QMetaObject9SuperDataD1Ev": ["nothing", "address"],
+    "ritual_ZN11QMetaObject9SuperDataC1ERKS0_": ["address", "address"],
+    "ritual_get_11QMetaObject9SuperData6direct": ["address", "address"],
+    "ritual_set_11QMetaObject9SuperData6direct": [
+      "nothing", "address", "address"
+    ]
   }
 }

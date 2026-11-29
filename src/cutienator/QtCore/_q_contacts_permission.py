@@ -160,6 +160,18 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QContactsPermission:
+    """
+    Gives a new QContactsPermission made by Qt's copy constructor: a C++
+    QContactsPermission of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QContactsPermission(self)
+
+  def __deepcopy__(self, memo: dict) -> QContactsPermission:
+    """As '__copy__': C++ copies a QContactsPermission whole."""
+    return QContactsPermission(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

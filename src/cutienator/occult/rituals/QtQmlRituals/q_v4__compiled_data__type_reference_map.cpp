@@ -33,3 +33,21 @@ void ritual_ZN3QV412CompiledData16TypeReferenceMap17collectFromObjectINS0_6Objec
     const QV4::CompiledData::Object *obj) {
   self->collectFromObject<QV4::CompiledData::Object>(obj);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CompiledData::TypeReferenceMap::TypeReferenceMap()
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::TypeReferenceMap *ritual_ZN3QV412CompiledData16TypeReferenceMapC1Ev() {
+  return new QV4::CompiledData::TypeReferenceMap();
+}
+
+//  QV4::CompiledData::TypeReferenceMap::TypeReferenceMap(const
+//      QV4::CompiledData::TypeReferenceMap &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::TypeReferenceMap *ritual_ZN3QV412CompiledData16TypeReferenceMapC1ERKS1_(
+    const QV4::CompiledData::TypeReferenceMap *other) {
+  return new QV4::CompiledData::TypeReferenceMap(*other);
+}

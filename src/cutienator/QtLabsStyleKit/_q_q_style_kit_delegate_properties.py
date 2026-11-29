@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -80,6 +82,9 @@ class QQStyleKitDelegateProperties(QQStyleKitPropertyGroup):
   'topMarginChanged', 'bottomMarginChanged', 'alignmentChanged',
   'opacityChanged', 'dataChanged', 'delegateChanged', 'fillWidthChanged',
   'fillHeightChanged'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQStyleKitDelegateProperties that Python can read
+  are attributes, 3 in all: 'm_border', 'm_shadow', 'm_image'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -184,12 +189,62 @@ class QQStyleKitDelegateProperties(QQStyleKitPropertyGroup):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQStyleKitDelegateProperties, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_border = Field()
+  m_shadow = Field()
+  m_image = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_border.GET
+  def _getM_border(self) -> Optional[QQStyleKitBorderProperties]:
+    """
+    Reads Qt's data member 'QQStyleKitBorderProperties *
+    QQStyleKitDelegateProperties::m_border'.
+    """
+    #  reads the data member QQStyleKitBorderProperties *
+    #      QQStyleKitDelegateProperties::m_border
+    address = self.uglySide.call(
+        'ritual_get_28QQStyleKitDelegateProperties8m_border',
+    )
+    from . import QQStyleKitBorderProperties
+    return QQStyleKitBorderProperties._cuteAt(address)
+
+  @m_shadow.GET
+  def _getM_shadow(self) -> Optional[QQStyleKitShadowProperties]:
+    """
+    Reads Qt's data member 'QQStyleKitShadowProperties *
+    QQStyleKitDelegateProperties::m_shadow'.
+    """
+    #  reads the data member QQStyleKitShadowProperties *
+    #      QQStyleKitDelegateProperties::m_shadow
+    address = self.uglySide.call(
+        'ritual_get_28QQStyleKitDelegateProperties8m_shadow',
+    )
+    from . import QQStyleKitShadowProperties
+    return QQStyleKitShadowProperties._cuteAt(address)
+
+  @m_image.GET
+  def _getM_image(self) -> Optional[QQStyleKitImageProperties]:
+    """
+    Reads Qt's data member 'QQStyleKitImageProperties *
+    QQStyleKitDelegateProperties::m_image'.
+    """
+    #  reads the data member QQStyleKitImageProperties *
+    #      QQStyleKitDelegateProperties::m_image
+    address = self.uglySide.call(
+        'ritual_get_28QQStyleKitDelegateProperties7m_image',
+    )
+    from . import QQStyleKitImageProperties
+    return QQStyleKitImageProperties._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -641,6 +696,60 @@ class QQStyleKitDelegateProperties(QQStyleKitPropertyGroup):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_border.SET
+  def _setM_border(self, value: QQStyleKitBorderProperties) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitBorderProperties *
+    QQStyleKitDelegateProperties::m_border'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQStyleKitBorderProperties
+    if not isinstance(value, (QQStyleKitBorderProperties, NoneType)):
+      raise TypeException(
+          'm_border', value, QQStyleKitBorderProperties, NoneType)
+    #  writes the data member QQStyleKitBorderProperties *
+    #      QQStyleKitDelegateProperties::m_border
+    self.uglySide.call(
+        'ritual_set_28QQStyleKitDelegateProperties8m_border',
+        self._addressOf(value),
+    )
+
+  @m_shadow.SET
+  def _setM_shadow(self, value: QQStyleKitShadowProperties) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitShadowProperties *
+    QQStyleKitDelegateProperties::m_shadow'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQStyleKitShadowProperties
+    if not isinstance(value, (QQStyleKitShadowProperties, NoneType)):
+      raise TypeException(
+          'm_shadow', value, QQStyleKitShadowProperties, NoneType)
+    #  writes the data member QQStyleKitShadowProperties *
+    #      QQStyleKitDelegateProperties::m_shadow
+    self.uglySide.call(
+        'ritual_set_28QQStyleKitDelegateProperties8m_shadow',
+        self._addressOf(value),
+    )
+
+  @m_image.SET
+  def _setM_image(self, value: QQStyleKitImageProperties) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitImageProperties *
+    QQStyleKitDelegateProperties::m_image'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQStyleKitImageProperties
+    if not isinstance(value, (QQStyleKitImageProperties, NoneType)):
+      raise TypeException(
+          'm_image', value, QQStyleKitImageProperties, NoneType)
+    #  writes the data member QQStyleKitImageProperties *
+    #      QQStyleKitDelegateProperties::m_image
+    self.uglySide.call(
+        'ritual_set_28QQStyleKitDelegateProperties7m_image',
+        self._addressOf(value),
+    )
 
   @overload(float)
   def setRadius(self, radius: float) -> None:

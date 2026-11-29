@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -49,7 +51,10 @@ class QNetworkInformationBackend(QObject):
   'transportMedium', 'isMetered', 'reachabilityChanged',
   'behindCaptivePortalChanged', 'transportMediumChanged', 'isMeteredChanged',
   'setReachability', 'setBehindCaptivePortal', 'setTransportMedium',
-  'setMetered'. It can be made from Python, in 1 way; see '__init__'.
+  'setMetered'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QNetworkInformationBackend that Python can read are
+  attributes, 4 in all: 'm_reachability', 'm_transportMedium',
+  'm_behindCaptivePortal', 'm_metered'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -165,12 +170,67 @@ class QNetworkInformationBackend(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNetworkInformationBackend, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_reachability = Field()
+  m_transportMedium = Field()
+  m_behindCaptivePortal = Field()
+  m_metered = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_reachability.GET
+  def _getM_reachability(self) -> QNetworkInformation.Reachability:
+    """
+    Reads Qt's data member 'QNetworkInformationBackend::Reachability
+    QNetworkInformationBackend::m_reachability'.
+    """
+    #  reads the data member Reachability
+    #      QNetworkInformationBackend::m_reachability
+    return QNetworkInformation.Reachability(self.uglySide.call(
+        'ritual_get_26QNetworkInformationBackend14m_reachability',
+    ))
+
+  @m_transportMedium.GET
+  def _getM_transportMedium(self) -> QNetworkInformation.TransportMedium:
+    """
+    Reads Qt's data member 'QNetworkInformationBackend::TransportMedium
+    QNetworkInformationBackend::m_transportMedium'.
+    """
+    #  reads the data member TransportMedium
+    #      QNetworkInformationBackend::m_transportMedium
+    return QNetworkInformation.TransportMedium(self.uglySide.call(
+        'ritual_get_26QNetworkInformationBackend17m_transportMedium',
+    ))
+
+  @m_behindCaptivePortal.GET
+  def _getM_behindCaptivePortal(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNetworkInformationBackend::m_behindCaptivePortal'.
+    """
+    #  reads the data member bool
+    #      QNetworkInformationBackend::m_behindCaptivePortal
+    return self.uglySide.call(
+        'ritual_get_26QNetworkInformationBackend21m_behindCaptivePortal',
+    )
+
+  @m_metered.GET
+  def _getM_metered(self) -> bool:
+    """
+    Reads Qt's data member 'bool QNetworkInformationBackend::m_metered'.
+    """
+    #  reads the data member bool QNetworkInformationBackend::m_metered
+    return self.uglySide.call(
+        'ritual_get_26QNetworkInformationBackend9m_metered',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -302,6 +362,75 @@ class QNetworkInformationBackend(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_reachability.SET
+  def _setM_reachability(
+      self,
+      value: QNetworkInformation.Reachability,
+  ) -> None:
+    """
+    Writes Qt's data member 'QNetworkInformationBackend::Reachability
+    QNetworkInformationBackend::m_reachability'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QNetworkInformation.Reachability):
+      raise TypeException(
+          'm_reachability', value, QNetworkInformation.Reachability)
+    #  writes the data member Reachability
+    #      QNetworkInformationBackend::m_reachability
+    self.uglySide.call(
+        'ritual_set_26QNetworkInformationBackend14m_reachability',
+        value.value,
+    )
+
+  @m_transportMedium.SET
+  def _setM_transportMedium(
+      self,
+      value: QNetworkInformation.TransportMedium,
+  ) -> None:
+    """
+    Writes Qt's data member 'QNetworkInformationBackend::TransportMedium
+    QNetworkInformationBackend::m_transportMedium'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QNetworkInformation.TransportMedium):
+      raise TypeException(
+          'm_transportMedium', value, QNetworkInformation.TransportMedium)
+    #  writes the data member TransportMedium
+    #      QNetworkInformationBackend::m_transportMedium
+    self.uglySide.call(
+        'ritual_set_26QNetworkInformationBackend17m_transportMedium',
+        value.value,
+    )
+
+  @m_behindCaptivePortal.SET
+  def _setM_behindCaptivePortal(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNetworkInformationBackend::m_behindCaptivePortal'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_behindCaptivePortal', value, bool)
+    #  writes the data member bool
+    #      QNetworkInformationBackend::m_behindCaptivePortal
+    self.uglySide.call(
+        'ritual_set_26QNetworkInformationBackend21m_behindCaptivePortal',
+        value,
+    )
+
+  @m_metered.SET
+  def _setM_metered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QNetworkInformationBackend::m_metered'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_metered', value, bool)
+    #  writes the data member bool QNetworkInformationBackend::m_metered
+    self.uglySide.call(
+        'ritual_set_26QNetworkInformationBackend9m_metered', value,
+    )
 
   @overload(QNetworkInformation.Reachability)
   def setReachability(

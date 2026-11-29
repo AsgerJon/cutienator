@@ -12,6 +12,28 @@
     ],
     "ritual_ZN11QQmlPrivate19AOTLookupValidation6LookupD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QQmlPrivate19AOTLookupValidation6LookupC1Ev": ["address"],
+    "ritual_ZN11QQmlPrivate19AOTLookupValidation6LookupC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate19AOTLookupValidation6Lookup4base": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate19AOTLookupValidation6Lookup4base": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate19AOTLookupValidation6Lookup6member": [
+      "text", "address"
+    ],
+    "ritual_set_11QQmlPrivate19AOTLookupValidation6Lookup6member": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlPrivate19AOTLookupValidation6Lookup8enumName": [
+      "text", "address"
+    ],
+    "ritual_set_11QQmlPrivate19AOTLookupValidation6Lookup8enumName": [
+      "nothing", "address", "text"
     ]
   }
 }

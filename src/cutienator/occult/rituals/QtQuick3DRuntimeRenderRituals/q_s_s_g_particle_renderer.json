@@ -38,6 +38,8 @@
     "ritual_ZN20QSSGParticleRendererD1Ev": ["nothing", "address"],
     "ritual_drop_QSSGParticleRenderer__QSSGRhiShaderPipelinePtr": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN20QSSGParticleRendererC1Ev": ["address"],
+    "ritual_ZN20QSSGParticleRendererC1ERKS_": ["address", "address"]
   }
 }

@@ -57,3 +57,30 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QQuickTimeLineObjectD1Ev(QQuickTimeLineObject *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickTimeLineObject::QQuickTimeLineObject(const QQuickTimeLineObject
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickTimeLineObject *ritual_ZN20QQuickTimeLineObjectC1ERKS_(
+    const QQuickTimeLineObject *other) {
+  return new QQuickTimeLineObject(*other);
+}
+
+//  reads the data member QQuickTimeLine * QQuickTimeLineObject::_t
+extern "C" Q_DECL_EXPORT
+QQuickTimeLine *ritual_get_20QQuickTimeLineObject2_t(
+    QQuickTimeLineObject *self) {
+  return self->_t;
+}
+
+//  writes the data member QQuickTimeLine * QQuickTimeLineObject::_t
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTimeLineObject2_t(
+    QQuickTimeLineObject *self,
+    QQuickTimeLine *value) {
+  self->_t = value;
+}

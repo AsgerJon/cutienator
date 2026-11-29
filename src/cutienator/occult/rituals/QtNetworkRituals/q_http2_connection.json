@@ -185,6 +185,156 @@
     ],
     "ritual_drop_QHttp2Connection__std_optional_quint32": [
       "nothing", "address"
+    ],
+    "ritual_get_16QHttp2Connection21waitingForSettingsACK": [
+      "bool", "address"
+    ],
+    "ritual_set_16QHttp2Connection21waitingForSettingsACK": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QHttp2Connection8m_config": ["address", "address"],
+    "ritual_set_16QHttp2Connection8m_config": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QHttp2Connection16m_resetStreamIDs": ["address", "address"],
+    "ritual_set_16QHttp2Connection16m_resetStreamIDs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QHttp2Connection14m_nextStreamID": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QHttp2Connection14m_nextStreamID": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QHttp2Connection12maxFrameSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QHttp2Connection12maxFrameSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QHttp2Connection11frameReader": ["address", "address"],
+    "ritual_set_16QHttp2Connection11frameReader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QHttp2Connection12inboundFrame": ["address", "address"],
+    "ritual_set_16QHttp2Connection12inboundFrame": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QHttp2Connection11frameWriter": ["address", "address"],
+    "ritual_set_16QHttp2Connection11frameWriter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QHttp2Connection20continuationExpected": [
+      "bool", "address"
+    ],
+    "ritual_set_16QHttp2Connection20continuationExpected": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QHttp2Connection17m_headerBlockSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QHttp2Connection17m_headerBlockSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QHttp2Connection26m_peerMaxConcurrentStreams": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QHttp2Connection26m_peerMaxConcurrentStreams": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QHttp2Connection22m_maxConcurrentStreams": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QHttp2Connection22m_maxConcurrentStreams": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QHttp2Connection27maxSessionReceiveWindowSize": [
+      "int", "address"
+    ],
+    "ritual_set_16QHttp2Connection27maxSessionReceiveWindowSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QHttp2Connection24sessionReceiveWindowSize": [
+      "int", "address"
+    ],
+    "ritual_set_16QHttp2Connection24sessionReceiveWindowSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QHttp2Connection30streamInitialReceiveWindowSize": [
+      "int", "address"
+    ],
+    "ritual_set_16QHttp2Connection30streamInitialReceiveWindowSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QHttp2Connection21sessionSendWindowSize": [
+      "int", "address"
+    ],
+    "ritual_set_16QHttp2Connection21sessionSendWindowSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QHttp2Connection27streamInitialSendWindowSize": [
+      "int", "address"
+    ],
+    "ritual_set_16QHttp2Connection27streamInitialSendWindowSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QHttp2Connection19m_maxHeaderListSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QHttp2Connection19m_maxHeaderListSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QHttp2Connection20m_upgradedConnection": [
+      "bool", "address"
+    ],
+    "ritual_set_16QHttp2Connection20m_upgradedConnection": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QHttp2Connection11m_goingAway": ["bool", "address"],
+    "ritual_set_16QHttp2Connection11m_goingAway": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QHttp2Connection18pushPromiseEnabled": ["bool", "address"],
+    "ritual_set_16QHttp2Connection18pushPromiseEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QHttp2Connection22m_lastIncomingStreamID": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QHttp2Connection22m_lastIncomingStreamID": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QHttp2Connection21m_lastStreamToProcess": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QHttp2Connection21m_lastStreamToProcess": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QHttp2Connection18m_goawayGraceTimer": [
+      "address", "address"
+    ],
+    "ritual_set_16QHttp2Connection18m_goawayGraceTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QHttp2Connection19m_connectionAborted": ["bool", "address"],
+    "ritual_set_16QHttp2Connection19m_connectionAborted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QHttp2Connection23m_gracefulShutdownState": [
+      "int", "address"
+    ],
+    "ritual_set_16QHttp2Connection23m_gracefulShutdownState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QHttp2Connection13m_prefaceSent": ["bool", "address"],
+    "ritual_set_16QHttp2Connection13m_prefaceSent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QHttp2Connection25m_waitingForClientPreface": [
+      "bool", "address"
+    ],
+    "ritual_set_16QHttp2Connection25m_waitingForClientPreface": [
+      "nothing", "address", "bool"
     ]
   }
 }

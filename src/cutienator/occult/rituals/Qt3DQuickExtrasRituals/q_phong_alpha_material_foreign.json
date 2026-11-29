@@ -8,6 +8,8 @@
     "ritual_ZN26QPhongAlphaMaterialForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN26QPhongAlphaMaterialForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN26QPhongAlphaMaterialForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN26QPhongAlphaMaterialForeignC1Ev": ["address"],
+    "ritual_ZN26QPhongAlphaMaterialForeignC1ERKS_": ["address", "address"]
   }
 }

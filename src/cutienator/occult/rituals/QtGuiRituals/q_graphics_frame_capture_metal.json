@@ -43,6 +43,31 @@
     ],
     "ritual_own_ZN26QGraphicsFrameCaptureMetal11openCaptureEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QGraphicsFrameCaptureMetalC1ERKS_": ["address", "address"],
+    "ritual_get_26QGraphicsFrameCaptureMetal16m_captureManager": [
+      "address", "address"
+    ],
+    "ritual_set_26QGraphicsFrameCaptureMetal16m_captureManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGraphicsFrameCaptureMetal19m_captureDescriptor": [
+      "address", "address"
+    ],
+    "ritual_set_26QGraphicsFrameCaptureMetal19m_captureDescriptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGraphicsFrameCaptureMetal10m_traceURL": [
+      "address", "address"
+    ],
+    "ritual_set_26QGraphicsFrameCaptureMetal10m_traceURL": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGraphicsFrameCaptureMetal13m_initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_26QGraphicsFrameCaptureMetal13m_initialized": [
+      "nothing", "address", "bool"
     ]
   }
 }

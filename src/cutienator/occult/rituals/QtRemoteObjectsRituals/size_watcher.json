@@ -16,6 +16,8 @@
     "ritual_ZN11SizeWatcherC1E5QListIN9QtPrivate10ModelIndexEERK25QRemoteObjectPendingReplyI5QSizeE": [
       "address", "address", "address"
     ],
-    "ritual_take_SizeWatcher": ["bool", "address", "chars", "address"]
+    "ritual_take_SizeWatcher": ["bool", "address", "chars", "address"],
+    "ritual_get_11SizeWatcher10parentList": ["address", "address"],
+    "ritual_set_11SizeWatcher10parentList": ["nothing", "address", "address"]
   }
 }

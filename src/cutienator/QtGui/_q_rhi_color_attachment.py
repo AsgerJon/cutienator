@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +50,11 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
   'renderBuffer', 'setRenderBuffer', 'layer', 'setLayer', 'level',
   'setLevel', 'resolveTexture', 'setResolveTexture', 'resolveLayer',
   'setResolveLayer', 'resolveLevel', 'setResolveLevel', 'multiViewCount',
-  'setMultiViewCount'. It can be made from Python, in 3 ways; see '__init__'.
+  'setMultiViewCount'. It can be made from Python, in 4 ways; see '__init__'.
+  The data members of Qt's QRhiColorAttachment that Python can read are
+  attributes, 8 in all: 'm_texture', 'm_renderBuffer', 'm_layer', 'm_level',
+  'm_resolveTexture', 'm_resolveLayer', 'm_resolveLevel', 'm_multiViewCount';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +105,111 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiColorAttachment, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_texture = Field()
+  m_renderBuffer = Field()
+  m_layer = Field()
+  m_level = Field()
+  m_resolveTexture = Field()
+  m_resolveLayer = Field()
+  m_resolveLevel = Field()
+  m_multiViewCount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture * QRhiColorAttachment::m_texture'.
+    """
+    #  reads the data member QRhiTexture * QRhiColorAttachment::m_texture
+    address = self.uglySide.call(
+        'ritual_get_19QRhiColorAttachment9m_texture',
+    )
+    from . import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @m_renderBuffer.GET
+  def _getM_renderBuffer(self) -> Optional[QRhiRenderBuffer]:
+    """
+    Reads Qt's data member 'QRhiRenderBuffer *
+    QRhiColorAttachment::m_renderBuffer'.
+    """
+    #  reads the data member QRhiRenderBuffer *
+    #      QRhiColorAttachment::m_renderBuffer
+    address = self.uglySide.call(
+        'ritual_get_19QRhiColorAttachment14m_renderBuffer',
+    )
+    from . import QRhiRenderBuffer
+    return QRhiRenderBuffer._cuteAt(address)
+
+  @m_layer.GET
+  def _getM_layer(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiColorAttachment::m_layer'.
+    """
+    #  reads the data member int QRhiColorAttachment::m_layer
+    return self.uglySide.call('ritual_get_19QRhiColorAttachment7m_layer')
+
+  @m_level.GET
+  def _getM_level(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiColorAttachment::m_level'.
+    """
+    #  reads the data member int QRhiColorAttachment::m_level
+    return self.uglySide.call('ritual_get_19QRhiColorAttachment7m_level')
+
+  @m_resolveTexture.GET
+  def _getM_resolveTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture *
+    QRhiColorAttachment::m_resolveTexture'.
+    """
+    #  reads the data member QRhiTexture *
+    #      QRhiColorAttachment::m_resolveTexture
+    address = self.uglySide.call(
+        'ritual_get_19QRhiColorAttachment16m_resolveTexture',
+    )
+    from . import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @m_resolveLayer.GET
+  def _getM_resolveLayer(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiColorAttachment::m_resolveLayer'.
+    """
+    #  reads the data member int QRhiColorAttachment::m_resolveLayer
+    return self.uglySide.call(
+        'ritual_get_19QRhiColorAttachment14m_resolveLayer',
+    )
+
+  @m_resolveLevel.GET
+  def _getM_resolveLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiColorAttachment::m_resolveLevel'.
+    """
+    #  reads the data member int QRhiColorAttachment::m_resolveLevel
+    return self.uglySide.call(
+        'ritual_get_19QRhiColorAttachment14m_resolveLevel',
+    )
+
+  @m_multiViewCount.GET
+  def _getM_multiViewCount(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiColorAttachment::m_multiViewCount'.
+    """
+    #  reads the data member int QRhiColorAttachment::m_multiViewCount
+    return self.uglySide.call(
+        'ritual_get_19QRhiColorAttachment16m_multiViewCount',
+    )
 
   def texture(self) -> Optional[QRhiTexture]:
     """
@@ -222,6 +328,116 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.SET
+  def _setM_texture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture * QRhiColorAttachment::m_texture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_texture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture * QRhiColorAttachment::m_texture
+    self.uglySide.call(
+        'ritual_set_19QRhiColorAttachment9m_texture', self._addressOf(value),
+    )
+
+  @m_renderBuffer.SET
+  def _setM_renderBuffer(self, value: QRhiRenderBuffer) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderBuffer *
+    QRhiColorAttachment::m_renderBuffer'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QRhiRenderBuffer
+    if not isinstance(value, (QRhiRenderBuffer, NoneType)):
+      raise TypeException(
+          'm_renderBuffer', value, QRhiRenderBuffer, NoneType)
+    #  writes the data member QRhiRenderBuffer *
+    #      QRhiColorAttachment::m_renderBuffer
+    self.uglySide.call(
+        'ritual_set_19QRhiColorAttachment14m_renderBuffer',
+        self._addressOf(value),
+    )
+
+  @m_layer.SET
+  def _setM_layer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiColorAttachment::m_layer'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_layer', value, int)
+    #  writes the data member int QRhiColorAttachment::m_layer
+    self.uglySide.call('ritual_set_19QRhiColorAttachment7m_layer', value)
+
+  @m_level.SET
+  def _setM_level(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiColorAttachment::m_level'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_level', value, int)
+    #  writes the data member int QRhiColorAttachment::m_level
+    self.uglySide.call('ritual_set_19QRhiColorAttachment7m_level', value)
+
+  @m_resolveTexture.SET
+  def _setM_resolveTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QRhiColorAttachment::m_resolveTexture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_resolveTexture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture *
+    #      QRhiColorAttachment::m_resolveTexture
+    self.uglySide.call(
+        'ritual_set_19QRhiColorAttachment16m_resolveTexture',
+        self._addressOf(value),
+    )
+
+  @m_resolveLayer.SET
+  def _setM_resolveLayer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiColorAttachment::m_resolveLayer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_resolveLayer', value, int)
+    #  writes the data member int QRhiColorAttachment::m_resolveLayer
+    self.uglySide.call(
+        'ritual_set_19QRhiColorAttachment14m_resolveLayer', value,
+    )
+
+  @m_resolveLevel.SET
+  def _setM_resolveLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiColorAttachment::m_resolveLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_resolveLevel', value, int)
+    #  writes the data member int QRhiColorAttachment::m_resolveLevel
+    self.uglySide.call(
+        'ritual_set_19QRhiColorAttachment14m_resolveLevel', value,
+    )
+
+  @m_multiViewCount.SET
+  def _setM_multiViewCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiColorAttachment::m_multiViewCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_multiViewCount', value, int)
+    #  writes the data member int QRhiColorAttachment::m_multiViewCount
+    self.uglySide.call(
+        'ritual_set_19QRhiColorAttachment16m_multiViewCount', value,
+    )
 
   @overload(QRhiTexture)
   @overload(NoneType)
@@ -389,6 +605,18 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiColorAttachment:
+    """
+    Gives a new QRhiColorAttachment made by Qt's copy constructor: a C++
+    QRhiColorAttachment of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRhiColorAttachment(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiColorAttachment:
+    """As '__copy__': C++ copies a QRhiColorAttachment whole."""
+    return QRhiColorAttachment(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,6 +682,29 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRhiColorAttachment, lambda: Rituals.call(
         'ritual_ZN19QRhiColorAttachmentC1EP16QRhiRenderBuffer',
         self._addressOf(renderBuffer),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiColorAttachment) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiColorAttachment::QRhiColorAttachment(const QRhiColorAttachment
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhicolorattachment.html#QRhiColorAttachment
+
+    Parameters
+    ----------
+
+    other : QRhiColorAttachment
+      Passed on as a value: Qt reads the C++ QRhiColorAttachment, which stays
+      Python's own.
+    """
+    #  QRhiColorAttachment::QRhiColorAttachment(const QRhiColorAttachment
+    #      &other)
+    self._noteCreation(QRhiColorAttachment, lambda: Rituals.call(
+        'ritual_ZN19QRhiColorAttachmentC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

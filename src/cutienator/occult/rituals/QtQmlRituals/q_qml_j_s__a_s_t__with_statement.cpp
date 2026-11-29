@@ -265,3 +265,90 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST13WithStatement18lastSourceLoca
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::WithStatement::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::WithStatement::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST13WithStatement10expression(
+    QQmlJS::AST::WithStatement *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::WithStatement::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13WithStatement10expression(
+    QQmlJS::AST::WithStatement *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member Statement * QQmlJS::AST::WithStatement::statement
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Statement *ritual_get_6QQmlJS3AST13WithStatement9statement(
+    QQmlJS::AST::WithStatement *self) {
+  return self->statement;
+}
+
+//  writes the data member Statement * QQmlJS::AST::WithStatement::statement
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13WithStatement9statement(
+    QQmlJS::AST::WithStatement *self,
+    QQmlJS::AST::Statement *value) {
+  self->statement = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::WithStatement::withToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST13WithStatement9withToken(
+    QQmlJS::AST::WithStatement *self) {
+  return &self->withToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::WithStatement::withToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13WithStatement9withToken(
+    QQmlJS::AST::WithStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->withToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::WithStatement::lparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST13WithStatement11lparenToken(
+    QQmlJS::AST::WithStatement *self) {
+  return &self->lparenToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::WithStatement::lparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13WithStatement11lparenToken(
+    QQmlJS::AST::WithStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lparenToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::WithStatement::rparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST13WithStatement11rparenToken(
+    QQmlJS::AST::WithStatement *self) {
+  return &self->rparenToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::WithStatement::rparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13WithStatement11rparenToken(
+    QQmlJS::AST::WithStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rparenToken = *value;
+}

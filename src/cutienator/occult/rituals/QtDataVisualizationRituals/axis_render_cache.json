@@ -93,6 +93,82 @@
     "ritual_ZNK15AxisRenderCache13maxLabelWidthERK5QListI7QStringE": [
       "int", "address", "address"
     ],
-    "ritual_take_AxisRenderCache": ["bool", "address", "chars", "address"]
+    "ritual_take_AxisRenderCache": ["bool", "address", "chars", "address"],
+    "ritual_get_15AxisRenderCache6m_type": ["int", "address"],
+    "ritual_set_15AxisRenderCache6m_type": ["nothing", "address", "int"],
+    "ritual_get_15AxisRenderCache7m_title": ["text", "address"],
+    "ritual_set_15AxisRenderCache7m_title": ["nothing", "address", "text"],
+    "ritual_get_15AxisRenderCache8m_labels": ["address", "address"],
+    "ritual_set_15AxisRenderCache8m_labels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15AxisRenderCache5m_min": ["float", "address"],
+    "ritual_set_15AxisRenderCache5m_min": ["nothing", "address", "float"],
+    "ritual_get_15AxisRenderCache5m_max": ["float", "address"],
+    "ritual_set_15AxisRenderCache5m_max": ["nothing", "address", "float"],
+    "ritual_get_15AxisRenderCache14m_segmentCount": ["int", "address"],
+    "ritual_set_15AxisRenderCache14m_segmentCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15AxisRenderCache17m_subSegmentCount": ["int", "address"],
+    "ritual_set_15AxisRenderCache17m_subSegmentCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15AxisRenderCache13m_labelFormat": ["text", "address"],
+    "ritual_set_15AxisRenderCache13m_labelFormat": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15AxisRenderCache10m_reversed": ["bool", "address"],
+    "ritual_set_15AxisRenderCache10m_reversed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15AxisRenderCache6m_font": ["address", "address"],
+    "ritual_set_15AxisRenderCache6m_font": ["nothing", "address", "address"],
+    "ritual_get_15AxisRenderCache11m_formatter": ["address", "address"],
+    "ritual_set_15AxisRenderCache11m_formatter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15AxisRenderCache8m_drawer": ["address", "address"],
+    "ritual_set_15AxisRenderCache8m_drawer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15AxisRenderCache12m_labelItems": ["address", "address"],
+    "ritual_set_15AxisRenderCache12m_labelItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15AxisRenderCache27m_adjustedGridLinePositions": [
+      "address", "address"
+    ],
+    "ritual_set_15AxisRenderCache27m_adjustedGridLinePositions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15AxisRenderCache24m_adjustedLabelPositions": [
+      "address", "address"
+    ],
+    "ritual_set_15AxisRenderCache24m_adjustedLabelPositions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15AxisRenderCache16m_positionsDirty": ["bool", "address"],
+    "ritual_set_15AxisRenderCache16m_positionsDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15AxisRenderCache11m_translate": ["float", "address"],
+    "ritual_set_15AxisRenderCache11m_translate": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15AxisRenderCache7m_scale": ["float", "address"],
+    "ritual_set_15AxisRenderCache7m_scale": ["nothing", "address", "float"],
+    "ritual_get_15AxisRenderCache19m_labelAutoRotation": ["float", "address"],
+    "ritual_set_15AxisRenderCache19m_labelAutoRotation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15AxisRenderCache14m_titleVisible": ["bool", "address"],
+    "ritual_set_15AxisRenderCache14m_titleVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15AxisRenderCache12m_titleFixed": ["bool", "address"],
+    "ritual_set_15AxisRenderCache12m_titleFixed": [
+      "nothing", "address", "bool"
+    ]
   }
 }

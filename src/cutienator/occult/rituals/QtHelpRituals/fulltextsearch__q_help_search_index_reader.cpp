@@ -518,3 +518,109 @@ bool ritual_take_fulltextsearch_QHelpSearchIndexReader(
     void *call) {
   return static_cast<Cutefulltextsearch_QHelpSearchIndexReader *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<QHelpSearchResult>
+//      fulltextsearch::QHelpSearchIndexReader::m_searchResults
+extern "C" Q_DECL_EXPORT
+QList<QHelpSearchResult> *ritual_get_14fulltextsearch22QHelpSearchIndexReader15m_searchResults(
+    fulltextsearch::QHelpSearchIndexReader *self) {
+  return &self->m_searchResults;
+}
+
+//  writes the data member QList<QHelpSearchResult>
+//      fulltextsearch::QHelpSearchIndexReader::m_searchResults
+extern "C" Q_DECL_EXPORT
+void ritual_set_14fulltextsearch22QHelpSearchIndexReader15m_searchResults(
+    fulltextsearch::QHelpSearchIndexReader *self,
+    const QList<QHelpSearchResult> *value) {
+  self->m_searchResults = *value;
+}
+
+//  reads the data member bool
+//      fulltextsearch::QHelpSearchIndexReader::m_cancel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14fulltextsearch22QHelpSearchIndexReader8m_cancel(
+    fulltextsearch::QHelpSearchIndexReader *self) {
+  return self->m_cancel;
+}
+
+//  writes the data member bool
+//      fulltextsearch::QHelpSearchIndexReader::m_cancel
+extern "C" Q_DECL_EXPORT
+void ritual_set_14fulltextsearch22QHelpSearchIndexReader8m_cancel(
+    fulltextsearch::QHelpSearchIndexReader *self,
+    bool value) {
+  self->m_cancel = value;
+}
+
+//  reads the data member QString
+//      fulltextsearch::QHelpSearchIndexReader::m_collectionFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14fulltextsearch22QHelpSearchIndexReader16m_collectionFile(
+    fulltextsearch::QHelpSearchIndexReader *self) {
+  return new QString(self->m_collectionFile);
+}
+
+//  writes the data member QString
+//      fulltextsearch::QHelpSearchIndexReader::m_collectionFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_14fulltextsearch22QHelpSearchIndexReader16m_collectionFile(
+    fulltextsearch::QHelpSearchIndexReader *self,
+    const QString *value) {
+  self->m_collectionFile = *value;
+}
+
+//  reads the data member QString
+//      fulltextsearch::QHelpSearchIndexReader::m_searchInput
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14fulltextsearch22QHelpSearchIndexReader13m_searchInput(
+    fulltextsearch::QHelpSearchIndexReader *self) {
+  return new QString(self->m_searchInput);
+}
+
+//  writes the data member QString
+//      fulltextsearch::QHelpSearchIndexReader::m_searchInput
+extern "C" Q_DECL_EXPORT
+void ritual_set_14fulltextsearch22QHelpSearchIndexReader13m_searchInput(
+    fulltextsearch::QHelpSearchIndexReader *self,
+    const QString *value) {
+  self->m_searchInput = *value;
+}
+
+//  reads the data member QString
+//      fulltextsearch::QHelpSearchIndexReader::m_indexFilesFolder
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14fulltextsearch22QHelpSearchIndexReader18m_indexFilesFolder(
+    fulltextsearch::QHelpSearchIndexReader *self) {
+  return new QString(self->m_indexFilesFolder);
+}
+
+//  writes the data member QString
+//      fulltextsearch::QHelpSearchIndexReader::m_indexFilesFolder
+extern "C" Q_DECL_EXPORT
+void ritual_set_14fulltextsearch22QHelpSearchIndexReader18m_indexFilesFolder(
+    fulltextsearch::QHelpSearchIndexReader *self,
+    const QString *value) {
+  self->m_indexFilesFolder = *value;
+}
+
+//  reads the data member bool
+//      fulltextsearch::QHelpSearchIndexReader::m_usesFilterEngine
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14fulltextsearch22QHelpSearchIndexReader18m_usesFilterEngine(
+    fulltextsearch::QHelpSearchIndexReader *self) {
+  return self->m_usesFilterEngine;
+}
+
+//  writes the data member bool
+//      fulltextsearch::QHelpSearchIndexReader::m_usesFilterEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_14fulltextsearch22QHelpSearchIndexReader18m_usesFilterEngine(
+    fulltextsearch::QHelpSearchIndexReader *self,
+    bool value) {
+  self->m_usesFilterEngine = value;
+}

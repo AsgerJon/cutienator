@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -58,7 +60,9 @@ class QDeclarativeSearchSuggestionModel(QDeclarativeSearchModelBase):
   'searchTerm', 'setSearchTerm', 'suggestions', 'clearData', 'rowCount',
   'data', 'roleNames', 'queryFinished', 'searchTermChanged',
   'suggestionsChanged', 'sendQuery'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QDeclarativeSearchSuggestionModel
+  that Python can read are attributes, 1 in all: 'm_suggestions'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -173,12 +177,34 @@ class QDeclarativeSearchSuggestionModel(QDeclarativeSearchModelBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeSearchSuggestionModel, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_suggestions = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_suggestions.GET
+  def _getM_suggestions(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QDeclarativeSearchSuggestionModel::m_suggestions' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativeSearchSuggestionModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList
+    #      QDeclarativeSearchSuggestionModel::m_suggestions
+    address = self.uglySide.call(
+        'ritual_get_33QDeclarativeSearchSuggestionModel13m_suggestions',
+    )
+    return QStringList._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -332,6 +358,24 @@ class QDeclarativeSearchSuggestionModel(QDeclarativeSearchModelBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_suggestions.SET
+  def _setM_suggestions(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QDeclarativeSearchSuggestionModel::m_suggestions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_suggestions', value, QStringList)
+    #  writes the data member QStringList
+    #      QDeclarativeSearchSuggestionModel::m_suggestions
+    self.uglySide.call(
+        'ritual_set_33QDeclarativeSearchSuggestionModel13m_suggestions',
+        self._valueOf(value),
+    )
 
   @overload(str)
   def setSearchTerm(self, searchTerm: str) -> None:

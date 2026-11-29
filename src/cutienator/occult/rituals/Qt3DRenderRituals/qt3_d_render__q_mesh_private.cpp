@@ -138,3 +138,55 @@ void ritual_own_ZN10Qt3DRender12QMeshPrivate8setSceneEPN8Qt3DCore6QSceneE(
     Qt3DCore::QScene *scene) {
   self->Qt3DRender::QMeshPrivate::setScene(scene);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+#include <QtCore/qstring.h>
+
+//  reads the data member QUrl Qt3DRender::QMeshPrivate::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_10Qt3DRender12QMeshPrivate8m_source(
+    Qt3DRender::QMeshPrivate *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl Qt3DRender::QMeshPrivate::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender12QMeshPrivate8m_source(
+    Qt3DRender::QMeshPrivate *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QString Qt3DRender::QMeshPrivate::m_meshName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10Qt3DRender12QMeshPrivate10m_meshName(
+    Qt3DRender::QMeshPrivate *self) {
+  return new QString(self->m_meshName);
+}
+
+//  writes the data member QString Qt3DRender::QMeshPrivate::m_meshName
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender12QMeshPrivate10m_meshName(
+    Qt3DRender::QMeshPrivate *self,
+    const QString *value) {
+  self->m_meshName = *value;
+}
+
+//  reads the data member QMesh::Status Qt3DRender::QMeshPrivate::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QMesh::Status ritual_get_10Qt3DRender12QMeshPrivate8m_status(
+    Qt3DRender::QMeshPrivate *self) {
+  return self->m_status;
+}
+
+//  writes the data member QMesh::Status Qt3DRender::QMeshPrivate::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender12QMeshPrivate8m_status(
+    Qt3DRender::QMeshPrivate *self,
+    Qt3DRender::QMesh::Status value) {
+  self->m_status = value;
+}

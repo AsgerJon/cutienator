@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QSGSpriteNode, QSGTexture
@@ -54,7 +56,9 @@ class QSGSoftwareSpriteNode(QSGSpriteNode):
   'setSourceA', 'setSourceB', 'setSpriteSize', 'setSheetSize', 'setSize',
   'setFiltering', 'update', 'paint', 'isOpaque', 'rect'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QSGSoftwareSpriteNode that Python can read
+  are attributes, 7 in all: 'm_texture', 'm_time', 'm_sourceA', 'm_sourceB',
+  'm_spriteSize', 'm_sheetSize', 'm_size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +109,119 @@ class QSGSoftwareSpriteNode(QSGSpriteNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSoftwareSpriteNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_texture = Field()
+  m_time = Field()
+  m_sourceA = Field()
+  m_sourceB = Field()
+  m_spriteSize = Field()
+  m_sheetSize = Field()
+  m_size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QSGSoftwarePixmapTexture]:
+    """
+    Reads Qt's data member 'QSGSoftwarePixmapTexture *
+    QSGSoftwareSpriteNode::m_texture'.
+    """
+    #  reads the data member QSGSoftwarePixmapTexture *
+    #      QSGSoftwareSpriteNode::m_texture
+    address = self.uglySide.call(
+        'ritual_get_21QSGSoftwareSpriteNode9m_texture',
+    )
+    from . import QSGSoftwarePixmapTexture
+    return QSGSoftwarePixmapTexture._cuteAt(address)
+
+  @m_time.GET
+  def _getM_time(self) -> float:
+    """
+    Reads Qt's data member 'float QSGSoftwareSpriteNode::m_time'.
+    """
+    #  reads the data member float QSGSoftwareSpriteNode::m_time
+    return self.uglySide.call('ritual_get_21QSGSoftwareSpriteNode6m_time')
+
+  @m_sourceA.GET
+  def _getM_sourceA(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QSGSoftwareSpriteNode::m_sourceA' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareSpriteNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint QSGSoftwareSpriteNode::m_sourceA
+    address = self.uglySide.call(
+        'ritual_get_21QSGSoftwareSpriteNode9m_sourceA',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_sourceB.GET
+  def _getM_sourceB(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QSGSoftwareSpriteNode::m_sourceB' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareSpriteNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint QSGSoftwareSpriteNode::m_sourceB
+    address = self.uglySide.call(
+        'ritual_get_21QSGSoftwareSpriteNode9m_sourceB',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_spriteSize.GET
+  def _getM_spriteSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGSoftwareSpriteNode::m_spriteSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareSpriteNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QSGSoftwareSpriteNode::m_spriteSize
+    address = self.uglySide.call(
+        'ritual_get_21QSGSoftwareSpriteNode12m_spriteSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_sheetSize.GET
+  def _getM_sheetSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGSoftwareSpriteNode::m_sheetSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareSpriteNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QSGSoftwareSpriteNode::m_sheetSize
+    address = self.uglySide.call(
+        'ritual_get_21QSGSoftwareSpriteNode11m_sheetSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_size.GET
+  def _getM_size(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QSGSoftwareSpriteNode::m_size' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGSoftwareSpriteNode. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSizeF QSGSoftwareSpriteNode::m_size
+    address = self.uglySide.call('ritual_get_21QSGSoftwareSpriteNode6m_size')
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
 
   def isOpaque(self) -> bool:
     """
@@ -142,6 +253,107 @@ class QSGSoftwareSpriteNode(QSGSpriteNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.SET
+  def _setM_texture(self, value: QSGSoftwarePixmapTexture) -> None:
+    """
+    Writes Qt's data member 'QSGSoftwarePixmapTexture *
+    QSGSoftwareSpriteNode::m_texture'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGSoftwarePixmapTexture
+    if not isinstance(value, (QSGSoftwarePixmapTexture, NoneType)):
+      raise TypeException(
+          'm_texture', value, QSGSoftwarePixmapTexture, NoneType)
+    #  writes the data member QSGSoftwarePixmapTexture *
+    #      QSGSoftwareSpriteNode::m_texture
+    self.uglySide.call(
+        'ritual_set_21QSGSoftwareSpriteNode9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_time.SET
+  def _setM_time(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSGSoftwareSpriteNode::m_time'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_time', value, int, float)
+    #  writes the data member float QSGSoftwareSpriteNode::m_time
+    self.uglySide.call('ritual_set_21QSGSoftwareSpriteNode6m_time', value)
+
+  @m_sourceA.SET
+  def _setM_sourceA(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QSGSoftwareSpriteNode::m_sourceA'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_sourceA', value, QPoint)
+    #  writes the data member QPoint QSGSoftwareSpriteNode::m_sourceA
+    self.uglySide.call(
+        'ritual_set_21QSGSoftwareSpriteNode9m_sourceA', self._valueOf(value),
+    )
+
+  @m_sourceB.SET
+  def _setM_sourceB(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QSGSoftwareSpriteNode::m_sourceB'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_sourceB', value, QPoint)
+    #  writes the data member QPoint QSGSoftwareSpriteNode::m_sourceB
+    self.uglySide.call(
+        'ritual_set_21QSGSoftwareSpriteNode9m_sourceB', self._valueOf(value),
+    )
+
+  @m_spriteSize.SET
+  def _setM_spriteSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGSoftwareSpriteNode::m_spriteSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_spriteSize', value, QSize)
+    #  writes the data member QSize QSGSoftwareSpriteNode::m_spriteSize
+    self.uglySide.call(
+        'ritual_set_21QSGSoftwareSpriteNode12m_spriteSize',
+        self._valueOf(value),
+    )
+
+  @m_sheetSize.SET
+  def _setM_sheetSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGSoftwareSpriteNode::m_sheetSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_sheetSize', value, QSize)
+    #  writes the data member QSize QSGSoftwareSpriteNode::m_sheetSize
+    self.uglySide.call(
+        'ritual_set_21QSGSoftwareSpriteNode11m_sheetSize',
+        self._valueOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QSGSoftwareSpriteNode::m_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_size', value, QSizeF)
+    #  writes the data member QSizeF QSGSoftwareSpriteNode::m_size
+    self.uglySide.call(
+        'ritual_set_21QSGSoftwareSpriteNode6m_size', self._valueOf(value),
+    )
 
   @overload(QSGTexture)
   @overload(NoneType)

@@ -230,6 +230,18 @@ class QWebEngineFileSystemAccessRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineFileSystemAccessRequest:
+    """
+    Gives a new QWebEngineFileSystemAccessRequest made by Qt's copy
+    constructor: a C++ QWebEngineFileSystemAccessRequest of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QWebEngineFileSystemAccessRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineFileSystemAccessRequest:
+    """As '__copy__': C++ copies a QWebEngineFileSystemAccessRequest whole."""
+    return QWebEngineFileSystemAccessRequest(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QWebEngineFileSystemAccessRequest) -> bool:
     """

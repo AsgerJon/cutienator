@@ -2187,3 +2187,1195 @@ void ritual_own_ZN26QQuick3DPrincipledMaterial10itemChangeEN14QQuick3DObject10It
       a0,
       *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Lighting QQuick3DPrincipledMaterial::m_lighting
+extern "C" Q_DECL_EXPORT
+QQuick3DPrincipledMaterial::Lighting ritual_get_26QQuick3DPrincipledMaterial10m_lighting(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_lighting;
+}
+
+//  writes the data member Lighting QQuick3DPrincipledMaterial::m_lighting
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial10m_lighting(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DPrincipledMaterial::Lighting value) {
+  self->m_lighting = value;
+}
+
+//  reads the data member BlendMode QQuick3DPrincipledMaterial::m_blendMode
+extern "C" Q_DECL_EXPORT
+QQuick3DPrincipledMaterial::BlendMode ritual_get_26QQuick3DPrincipledMaterial11m_blendMode(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_blendMode;
+}
+
+//  writes the data member BlendMode QQuick3DPrincipledMaterial::m_blendMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial11m_blendMode(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DPrincipledMaterial::BlendMode value) {
+  self->m_blendMode = value;
+}
+
+//  reads the data member AlphaMode QQuick3DPrincipledMaterial::m_alphaMode
+extern "C" Q_DECL_EXPORT
+QQuick3DPrincipledMaterial::AlphaMode ritual_get_26QQuick3DPrincipledMaterial11m_alphaMode(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_alphaMode;
+}
+
+//  writes the data member AlphaMode QQuick3DPrincipledMaterial::m_alphaMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial11m_alphaMode(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DPrincipledMaterial::AlphaMode value) {
+  self->m_alphaMode = value;
+}
+
+//  reads the data member QColor QQuick3DPrincipledMaterial::m_baseColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_26QQuick3DPrincipledMaterial11m_baseColor(
+    QQuick3DPrincipledMaterial *self) {
+  return &self->m_baseColor;
+}
+
+//  writes the data member QColor QQuick3DPrincipledMaterial::m_baseColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial11m_baseColor(
+    QQuick3DPrincipledMaterial *self,
+    const QColor *value) {
+  self->m_baseColor = *value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_baseColorMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial14m_baseColorMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_baseColorMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_baseColorMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial14m_baseColorMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_baseColorMap = value;
+}
+
+//  reads the data member bool
+//      QQuick3DPrincipledMaterial::m_baseColorSingleChannelEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuick3DPrincipledMaterial31m_baseColorSingleChannelEnabled(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_baseColorSingleChannelEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DPrincipledMaterial::m_baseColorSingleChannelEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial31m_baseColorSingleChannelEnabled(
+    QQuick3DPrincipledMaterial *self,
+    bool value) {
+  self->m_baseColorSingleChannelEnabled = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_baseColorChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_26QQuick3DPrincipledMaterial18m_baseColorChannel(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_baseColorChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_baseColorChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial18m_baseColorChannel(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_baseColorChannel = value;
+}
+
+//  reads the data member bool
+//      QQuick3DPrincipledMaterial::m_specularSingleChannelEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuick3DPrincipledMaterial30m_specularSingleChannelEnabled(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_specularSingleChannelEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DPrincipledMaterial::m_specularSingleChannelEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial30m_specularSingleChannelEnabled(
+    QQuick3DPrincipledMaterial *self,
+    bool value) {
+  self->m_specularSingleChannelEnabled = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_specularChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_26QQuick3DPrincipledMaterial17m_specularChannel(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_specularChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_specularChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial17m_specularChannel(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_specularChannel = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_emissiveChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_26QQuick3DPrincipledMaterial17m_emissiveChannel(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_emissiveChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_emissiveChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial17m_emissiveChannel(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_emissiveChannel = value;
+}
+
+//  reads the data member bool
+//      QQuick3DPrincipledMaterial::m_emissiveSingleChannelEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuick3DPrincipledMaterial30m_emissiveSingleChannelEnabled(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_emissiveSingleChannelEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DPrincipledMaterial::m_emissiveSingleChannelEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial30m_emissiveSingleChannelEnabled(
+    QQuick3DPrincipledMaterial *self,
+    bool value) {
+  self->m_emissiveSingleChannelEnabled = value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DPrincipledMaterial::m_emissiveFactor
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_26QQuick3DPrincipledMaterial16m_emissiveFactor(
+    QQuick3DPrincipledMaterial *self) {
+  return &self->m_emissiveFactor;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DPrincipledMaterial::m_emissiveFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial16m_emissiveFactor(
+    QQuick3DPrincipledMaterial *self,
+    const QVector3D *value) {
+  self->m_emissiveFactor = *value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_emissiveMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial13m_emissiveMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_emissiveMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_emissiveMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial13m_emissiveMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_emissiveMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_specularReflectionMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial23m_specularReflectionMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_specularReflectionMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_specularReflectionMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial23m_specularReflectionMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_specularReflectionMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_specularMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial13m_specularMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_specularMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_specularMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial13m_specularMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_specularMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_roughnessMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial14m_roughnessMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_roughnessMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_roughnessMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial14m_roughnessMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_roughnessMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_opacityMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial12m_opacityMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_opacityMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_opacityMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial12m_opacityMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_opacityMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_normalMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial11m_normalMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_normalMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_normalMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial11m_normalMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_normalMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_metalnessMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial14m_metalnessMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_metalnessMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_metalnessMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial14m_metalnessMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_metalnessMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_occlusionMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial14m_occlusionMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_occlusionMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_occlusionMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial14m_occlusionMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_occlusionMap = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_specularTint
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial14m_specularTint(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_specularTint;
+}
+
+//  writes the data member float QQuick3DPrincipledMaterial::m_specularTint
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial14m_specularTint(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_specularTint = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_specularAmount
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial16m_specularAmount(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_specularAmount;
+}
+
+//  writes the data member float QQuick3DPrincipledMaterial::m_specularAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial16m_specularAmount(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_specularAmount = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_roughness
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial11m_roughness(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_roughness;
+}
+
+//  writes the data member float QQuick3DPrincipledMaterial::m_roughness
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial11m_roughness(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_roughness = value;
+}
+
+//  reads the data member bool
+//      QQuick3DPrincipledMaterial::m_invertOpacityMapValue
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuick3DPrincipledMaterial23m_invertOpacityMapValue(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_invertOpacityMapValue;
+}
+
+//  writes the data member bool
+//      QQuick3DPrincipledMaterial::m_invertOpacityMapValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial23m_invertOpacityMapValue(
+    QQuick3DPrincipledMaterial *self,
+    bool value) {
+  self->m_invertOpacityMapValue = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_opacity
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial9m_opacity(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_opacity;
+}
+
+//  writes the data member float QQuick3DPrincipledMaterial::m_opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial9m_opacity(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_opacity = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_metalnessAmount
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial17m_metalnessAmount(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_metalnessAmount;
+}
+
+//  writes the data member float
+//      QQuick3DPrincipledMaterial::m_metalnessAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial17m_metalnessAmount(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_metalnessAmount = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_normalStrength
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial16m_normalStrength(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_normalStrength;
+}
+
+//  writes the data member float QQuick3DPrincipledMaterial::m_normalStrength
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial16m_normalStrength(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_normalStrength = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_occlusionAmount
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial17m_occlusionAmount(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_occlusionAmount;
+}
+
+//  writes the data member float
+//      QQuick3DPrincipledMaterial::m_occlusionAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial17m_occlusionAmount(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_occlusionAmount = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_alphaCutoff
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial13m_alphaCutoff(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_alphaCutoff;
+}
+
+//  writes the data member float QQuick3DPrincipledMaterial::m_alphaCutoff
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial13m_alphaCutoff(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_alphaCutoff = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_metalnessChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_26QQuick3DPrincipledMaterial18m_metalnessChannel(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_metalnessChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_metalnessChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial18m_metalnessChannel(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_metalnessChannel = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_roughnessChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_26QQuick3DPrincipledMaterial18m_roughnessChannel(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_roughnessChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_roughnessChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial18m_roughnessChannel(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_roughnessChannel = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_opacityChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_26QQuick3DPrincipledMaterial16m_opacityChannel(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_opacityChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_opacityChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial16m_opacityChannel(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_opacityChannel = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_occlusionChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_26QQuick3DPrincipledMaterial18m_occlusionChannel(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_occlusionChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_occlusionChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial18m_occlusionChannel(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_occlusionChannel = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_pointSize
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial11m_pointSize(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_pointSize;
+}
+
+//  writes the data member float QQuick3DPrincipledMaterial::m_pointSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial11m_pointSize(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_pointSize = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_lineWidth
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial11m_lineWidth(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_lineWidth;
+}
+
+//  writes the data member float QQuick3DPrincipledMaterial::m_lineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial11m_lineWidth(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_lineWidth = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_heightMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial11m_heightMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_heightMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_heightMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial11m_heightMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_heightMap = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_heightChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_26QQuick3DPrincipledMaterial15m_heightChannel(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_heightChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_heightChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial15m_heightChannel(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_heightChannel = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_heightAmount
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial14m_heightAmount(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_heightAmount;
+}
+
+//  writes the data member float QQuick3DPrincipledMaterial::m_heightAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial14m_heightAmount(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_heightAmount = value;
+}
+
+//  reads the data member int
+//      QQuick3DPrincipledMaterial::m_minHeightMapSamples
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuick3DPrincipledMaterial21m_minHeightMapSamples(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_minHeightMapSamples;
+}
+
+//  writes the data member int
+//      QQuick3DPrincipledMaterial::m_minHeightMapSamples
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial21m_minHeightMapSamples(
+    QQuick3DPrincipledMaterial *self,
+    int value) {
+  self->m_minHeightMapSamples = value;
+}
+
+//  reads the data member int
+//      QQuick3DPrincipledMaterial::m_maxHeightMapSamples
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuick3DPrincipledMaterial21m_maxHeightMapSamples(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_maxHeightMapSamples;
+}
+
+//  writes the data member int
+//      QQuick3DPrincipledMaterial::m_maxHeightMapSamples
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial21m_maxHeightMapSamples(
+    QQuick3DPrincipledMaterial *self,
+    int value) {
+  self->m_maxHeightMapSamples = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_clearcoatAmount
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial17m_clearcoatAmount(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_clearcoatAmount;
+}
+
+//  writes the data member float
+//      QQuick3DPrincipledMaterial::m_clearcoatAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial17m_clearcoatAmount(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_clearcoatAmount = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_clearcoatMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial14m_clearcoatMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_clearcoatMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_clearcoatMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial14m_clearcoatMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_clearcoatMap = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_clearcoatChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_26QQuick3DPrincipledMaterial18m_clearcoatChannel(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_clearcoatChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_clearcoatChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial18m_clearcoatChannel(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_clearcoatChannel = value;
+}
+
+//  reads the data member float
+//      QQuick3DPrincipledMaterial::m_clearcoatRoughnessAmount
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial26m_clearcoatRoughnessAmount(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_clearcoatRoughnessAmount;
+}
+
+//  writes the data member float
+//      QQuick3DPrincipledMaterial::m_clearcoatRoughnessAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial26m_clearcoatRoughnessAmount(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_clearcoatRoughnessAmount = value;
+}
+
+//  reads the data member float
+//      QQuick3DPrincipledMaterial::m_clearcoatNormalStrength
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial25m_clearcoatNormalStrength(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_clearcoatNormalStrength;
+}
+
+//  writes the data member float
+//      QQuick3DPrincipledMaterial::m_clearcoatNormalStrength
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial25m_clearcoatNormalStrength(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_clearcoatNormalStrength = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_clearcoatRoughnessChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_26QQuick3DPrincipledMaterial27m_clearcoatRoughnessChannel(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_clearcoatRoughnessChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_clearcoatRoughnessChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial27m_clearcoatRoughnessChannel(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_clearcoatRoughnessChannel = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_clearcoatRoughnessMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial23m_clearcoatRoughnessMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_clearcoatRoughnessMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_clearcoatRoughnessMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial23m_clearcoatRoughnessMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_clearcoatRoughnessMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_clearcoatNormalMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial20m_clearcoatNormalMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_clearcoatNormalMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_clearcoatNormalMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial20m_clearcoatNormalMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_clearcoatNormalMap = value;
+}
+
+//  reads the data member float
+//      QQuick3DPrincipledMaterial::m_transmissionFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial20m_transmissionFactor(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_transmissionFactor;
+}
+
+//  writes the data member float
+//      QQuick3DPrincipledMaterial::m_transmissionFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial20m_transmissionFactor(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_transmissionFactor = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_transmissionMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial17m_transmissionMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_transmissionMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_transmissionMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial17m_transmissionMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_transmissionMap = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_transmissionChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_26QQuick3DPrincipledMaterial21m_transmissionChannel(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_transmissionChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_transmissionChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial21m_transmissionChannel(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_transmissionChannel = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_thicknessFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial17m_thicknessFactor(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_thicknessFactor;
+}
+
+//  writes the data member float
+//      QQuick3DPrincipledMaterial::m_thicknessFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial17m_thicknessFactor(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_thicknessFactor = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_thicknessMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DPrincipledMaterial14m_thicknessMap(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_thicknessMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DPrincipledMaterial::m_thicknessMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial14m_thicknessMap(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_thicknessMap = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_thicknessChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_26QQuick3DPrincipledMaterial18m_thicknessChannel(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_thicknessChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DPrincipledMaterial::m_thicknessChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial18m_thicknessChannel(
+    QQuick3DPrincipledMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_thicknessChannel = value;
+}
+
+//  reads the data member float
+//      QQuick3DPrincipledMaterial::m_attenuationDistance
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial21m_attenuationDistance(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_attenuationDistance;
+}
+
+//  writes the data member float
+//      QQuick3DPrincipledMaterial::m_attenuationDistance
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial21m_attenuationDistance(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_attenuationDistance = value;
+}
+
+//  reads the data member QColor
+//      QQuick3DPrincipledMaterial::m_attenuationColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_26QQuick3DPrincipledMaterial18m_attenuationColor(
+    QQuick3DPrincipledMaterial *self) {
+  return &self->m_attenuationColor;
+}
+
+//  writes the data member QColor
+//      QQuick3DPrincipledMaterial::m_attenuationColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial18m_attenuationColor(
+    QQuick3DPrincipledMaterial *self,
+    const QColor *value) {
+  self->m_attenuationColor = *value;
+}
+
+//  reads the data member float
+//      QQuick3DPrincipledMaterial::m_indexOfRefraction
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial19m_indexOfRefraction(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_indexOfRefraction;
+}
+
+//  writes the data member float
+//      QQuick3DPrincipledMaterial::m_indexOfRefraction
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial19m_indexOfRefraction(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_indexOfRefraction = value;
+}
+
+//  reads the data member bool
+//      QQuick3DPrincipledMaterial::m_fresnelScaleBiasEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuick3DPrincipledMaterial25m_fresnelScaleBiasEnabled(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_fresnelScaleBiasEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DPrincipledMaterial::m_fresnelScaleBiasEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial25m_fresnelScaleBiasEnabled(
+    QQuick3DPrincipledMaterial *self,
+    bool value) {
+  self->m_fresnelScaleBiasEnabled = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_fresnelScale
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial14m_fresnelScale(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_fresnelScale;
+}
+
+//  writes the data member float QQuick3DPrincipledMaterial::m_fresnelScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial14m_fresnelScale(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_fresnelScale = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_fresnelBias
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial13m_fresnelBias(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_fresnelBias;
+}
+
+//  writes the data member float QQuick3DPrincipledMaterial::m_fresnelBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial13m_fresnelBias(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_fresnelBias = value;
+}
+
+//  reads the data member float QQuick3DPrincipledMaterial::m_fresnelPower
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial14m_fresnelPower(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_fresnelPower;
+}
+
+//  writes the data member float QQuick3DPrincipledMaterial::m_fresnelPower
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial14m_fresnelPower(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_fresnelPower = value;
+}
+
+//  reads the data member bool
+//      QQuick3DPrincipledMaterial::m_clearcoatFresnelScaleBiasEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuick3DPrincipledMaterial34m_clearcoatFresnelScaleBiasEnabled(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_clearcoatFresnelScaleBiasEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DPrincipledMaterial::m_clearcoatFresnelScaleBiasEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial34m_clearcoatFresnelScaleBiasEnabled(
+    QQuick3DPrincipledMaterial *self,
+    bool value) {
+  self->m_clearcoatFresnelScaleBiasEnabled = value;
+}
+
+//  reads the data member float
+//      QQuick3DPrincipledMaterial::m_clearcoatFresnelScale
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial23m_clearcoatFresnelScale(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_clearcoatFresnelScale;
+}
+
+//  writes the data member float
+//      QQuick3DPrincipledMaterial::m_clearcoatFresnelScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial23m_clearcoatFresnelScale(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_clearcoatFresnelScale = value;
+}
+
+//  reads the data member float
+//      QQuick3DPrincipledMaterial::m_clearcoatFresnelBias
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial22m_clearcoatFresnelBias(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_clearcoatFresnelBias;
+}
+
+//  writes the data member float
+//      QQuick3DPrincipledMaterial::m_clearcoatFresnelBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial22m_clearcoatFresnelBias(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_clearcoatFresnelBias = value;
+}
+
+//  reads the data member float
+//      QQuick3DPrincipledMaterial::m_clearcoatFresnelPower
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DPrincipledMaterial23m_clearcoatFresnelPower(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_clearcoatFresnelPower;
+}
+
+//  writes the data member float
+//      QQuick3DPrincipledMaterial::m_clearcoatFresnelPower
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial23m_clearcoatFresnelPower(
+    QQuick3DPrincipledMaterial *self,
+    float value) {
+  self->m_clearcoatFresnelPower = value;
+}
+
+//  reads the data member bool
+//      QQuick3DPrincipledMaterial::m_vertexColorsEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuick3DPrincipledMaterial21m_vertexColorsEnabled(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_vertexColorsEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DPrincipledMaterial::m_vertexColorsEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial21m_vertexColorsEnabled(
+    QQuick3DPrincipledMaterial *self,
+    bool value) {
+  self->m_vertexColorsEnabled = value;
+}
+
+//  reads the data member bool
+//      QQuick3DPrincipledMaterial::m_vertexColorsMaskEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuick3DPrincipledMaterial25m_vertexColorsMaskEnabled(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_vertexColorsMaskEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DPrincipledMaterial::m_vertexColorsMaskEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial25m_vertexColorsMaskEnabled(
+    QQuick3DPrincipledMaterial *self,
+    bool value) {
+  self->m_vertexColorsMaskEnabled = value;
+}
+
+//  reads the data member VertexColorMaskFlags
+//      QQuick3DPrincipledMaterial::m_vertexColorRedMask
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuick3DPrincipledMaterial20m_vertexColorRedMask(
+    QQuick3DPrincipledMaterial *self) {
+  return static_cast<int>(self->m_vertexColorRedMask.toInt());
+}
+
+//  writes the data member VertexColorMaskFlags
+//      QQuick3DPrincipledMaterial::m_vertexColorRedMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial20m_vertexColorRedMask(
+    QQuick3DPrincipledMaterial *self,
+    int value) {
+  self->m_vertexColorRedMask = QFlags<QQuick3DPrincipledMaterial::VertexColorMask>::fromInt(value);
+}
+
+//  reads the data member VertexColorMaskFlags
+//      QQuick3DPrincipledMaterial::m_vertexColorGreenMask
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuick3DPrincipledMaterial22m_vertexColorGreenMask(
+    QQuick3DPrincipledMaterial *self) {
+  return static_cast<int>(self->m_vertexColorGreenMask.toInt());
+}
+
+//  writes the data member VertexColorMaskFlags
+//      QQuick3DPrincipledMaterial::m_vertexColorGreenMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial22m_vertexColorGreenMask(
+    QQuick3DPrincipledMaterial *self,
+    int value) {
+  self->m_vertexColorGreenMask = QFlags<QQuick3DPrincipledMaterial::VertexColorMask>::fromInt(value);
+}
+
+//  reads the data member VertexColorMaskFlags
+//      QQuick3DPrincipledMaterial::m_vertexColorBlueMask
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuick3DPrincipledMaterial21m_vertexColorBlueMask(
+    QQuick3DPrincipledMaterial *self) {
+  return static_cast<int>(self->m_vertexColorBlueMask.toInt());
+}
+
+//  writes the data member VertexColorMaskFlags
+//      QQuick3DPrincipledMaterial::m_vertexColorBlueMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial21m_vertexColorBlueMask(
+    QQuick3DPrincipledMaterial *self,
+    int value) {
+  self->m_vertexColorBlueMask = QFlags<QQuick3DPrincipledMaterial::VertexColorMask>::fromInt(value);
+}
+
+//  reads the data member VertexColorMaskFlags
+//      QQuick3DPrincipledMaterial::m_vertexColorAlphaMask
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuick3DPrincipledMaterial22m_vertexColorAlphaMask(
+    QQuick3DPrincipledMaterial *self) {
+  return static_cast<int>(self->m_vertexColorAlphaMask.toInt());
+}
+
+//  writes the data member VertexColorMaskFlags
+//      QQuick3DPrincipledMaterial::m_vertexColorAlphaMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial22m_vertexColorAlphaMask(
+    QQuick3DPrincipledMaterial *self,
+    int value) {
+  self->m_vertexColorAlphaMask = QFlags<QQuick3DPrincipledMaterial::VertexColorMask>::fromInt(value);
+}
+
+//  reads the data member quint32
+//      QQuick3DPrincipledMaterial::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_26QQuick3DPrincipledMaterial17m_dirtyAttributes(
+    QQuick3DPrincipledMaterial *self) {
+  return self->m_dirtyAttributes;
+}
+
+//  writes the data member quint32
+//      QQuick3DPrincipledMaterial::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DPrincipledMaterial17m_dirtyAttributes(
+    QQuick3DPrincipledMaterial *self,
+    quint32 value) {
+  self->m_dirtyAttributes = value;
+}

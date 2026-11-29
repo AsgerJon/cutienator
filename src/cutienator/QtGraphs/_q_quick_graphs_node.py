@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -72,7 +74,13 @@ class QQuickGraphsNode(CuteMixin, metaclass=MetaCute):
   'aspectRatioChanged', 'polarChanged', 'labelMarginChanged',
   'radialLabelOffsetChanged', 'horizontalAspectRatioChanged',
   'localeChanged', 'marginChanged', 'gridLineTypeChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickGraphsNode that Python can read are attributes, 16 in all:
+  'm_seriesList', 'm_selectionMode', 'm_axisX', 'm_axisY', 'm_axisZ',
+  'm_theme', 'm_aspectRatio', 'm_optimizationHint', 'm_polar',
+  'm_labelMargin', 'm_radialLabelOffset', 'm_horizontalAspectRatio',
+  'm_locale', 'm_margin', 'm_gridLineType', 'm_customItemList'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -290,12 +298,206 @@ class QQuickGraphsNode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGraphsNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_seriesList = Field()
+  m_selectionMode = Field()
+  m_axisX = Field()
+  m_axisY = Field()
+  m_axisZ = Field()
+  m_theme = Field()
+  m_aspectRatio = Field()
+  m_optimizationHint = Field()
+  m_polar = Field()
+  m_labelMargin = Field()
+  m_radialLabelOffset = Field()
+  m_horizontalAspectRatio = Field()
+  m_locale = Field()
+  m_margin = Field()
+  m_gridLineType = Field()
+  m_customItemList = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_seriesList.GET
+  def _getM_seriesList(self) -> QList[QAbstract3DSeries]:
+    """
+    Reads Qt's data member 'QList<QAbstract3DSeries *>
+    QQuickGraphsNode::m_seriesList' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickGraphsNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstract3DSeries *>
+    #      QQuickGraphsNode::m_seriesList
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsNode12m_seriesList',
+    )
+    from . import QAbstract3DSeries
+    return QList[QAbstract3DSeries]._cuteInside(address, self)
+
+  @m_selectionMode.GET
+  def _getM_selectionMode(self) -> QtGraphs3D.SelectionFlags:
+    """
+    Reads Qt's data member 'QtGraphs3D::SelectionFlags
+    QQuickGraphsNode::m_selectionMode'.
+    """
+    #  reads the data member QtGraphs3D::SelectionFlags
+    #      QQuickGraphsNode::m_selectionMode
+    return QtGraphs3D.SelectionFlags(self.uglySide.call(
+        'ritual_get_16QQuickGraphsNode15m_selectionMode',
+    ))
+
+  @m_axisX.GET
+  def _getM_axisX(self) -> Optional[QAbstract3DAxis]:
+    """
+    Reads Qt's data member 'QAbstract3DAxis * QQuickGraphsNode::m_axisX'.
+    """
+    #  reads the data member QAbstract3DAxis * QQuickGraphsNode::m_axisX
+    address = self.uglySide.call('ritual_get_16QQuickGraphsNode7m_axisX')
+    from . import QAbstract3DAxis
+    return QAbstract3DAxis._cuteAt(address)
+
+  @m_axisY.GET
+  def _getM_axisY(self) -> Optional[QAbstract3DAxis]:
+    """
+    Reads Qt's data member 'QAbstract3DAxis * QQuickGraphsNode::m_axisY'.
+    """
+    #  reads the data member QAbstract3DAxis * QQuickGraphsNode::m_axisY
+    address = self.uglySide.call('ritual_get_16QQuickGraphsNode7m_axisY')
+    from . import QAbstract3DAxis
+    return QAbstract3DAxis._cuteAt(address)
+
+  @m_axisZ.GET
+  def _getM_axisZ(self) -> Optional[QAbstract3DAxis]:
+    """
+    Reads Qt's data member 'QAbstract3DAxis * QQuickGraphsNode::m_axisZ'.
+    """
+    #  reads the data member QAbstract3DAxis * QQuickGraphsNode::m_axisZ
+    address = self.uglySide.call('ritual_get_16QQuickGraphsNode7m_axisZ')
+    from . import QAbstract3DAxis
+    return QAbstract3DAxis._cuteAt(address)
+
+  @m_theme.GET
+  def _getM_theme(self) -> Optional[QGraphsTheme]:
+    """
+    Reads Qt's data member 'QGraphsTheme * QQuickGraphsNode::m_theme'.
+    """
+    #  reads the data member QGraphsTheme * QQuickGraphsNode::m_theme
+    address = self.uglySide.call('ritual_get_16QQuickGraphsNode7m_theme')
+    from . import QGraphsTheme
+    return QGraphsTheme._cuteAt(address)
+
+  @m_aspectRatio.GET
+  def _getM_aspectRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGraphsNode::m_aspectRatio'.
+    """
+    #  reads the data member qreal QQuickGraphsNode::m_aspectRatio
+    return self.uglySide.call('ritual_get_16QQuickGraphsNode13m_aspectRatio')
+
+  @m_optimizationHint.GET
+  def _getM_optimizationHint(self) -> QtGraphs3D.OptimizationHint:
+    """
+    Reads Qt's data member 'QtGraphs3D::OptimizationHint
+    QQuickGraphsNode::m_optimizationHint'.
+    """
+    #  reads the data member QtGraphs3D::OptimizationHint
+    #      QQuickGraphsNode::m_optimizationHint
+    return QtGraphs3D.OptimizationHint(self.uglySide.call(
+        'ritual_get_16QQuickGraphsNode18m_optimizationHint',
+    ))
+
+  @m_polar.GET
+  def _getM_polar(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsNode::m_polar'.
+    """
+    #  reads the data member bool QQuickGraphsNode::m_polar
+    return self.uglySide.call('ritual_get_16QQuickGraphsNode7m_polar')
+
+  @m_labelMargin.GET
+  def _getM_labelMargin(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsNode::m_labelMargin'.
+    """
+    #  reads the data member float QQuickGraphsNode::m_labelMargin
+    return self.uglySide.call('ritual_get_16QQuickGraphsNode13m_labelMargin')
+
+  @m_radialLabelOffset.GET
+  def _getM_radialLabelOffset(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsNode::m_radialLabelOffset'.
+    """
+    #  reads the data member float QQuickGraphsNode::m_radialLabelOffset
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsNode19m_radialLabelOffset',
+    )
+
+  @m_horizontalAspectRatio.GET
+  def _getM_horizontalAspectRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGraphsNode::m_horizontalAspectRatio'.
+    """
+    #  reads the data member qreal QQuickGraphsNode::m_horizontalAspectRatio
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsNode23m_horizontalAspectRatio',
+    )
+
+  @m_locale.GET
+  def _getM_locale(self) -> QLocale:
+    """
+    Reads Qt's data member 'QLocale QQuickGraphsNode::m_locale' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickGraphsNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QLocale QQuickGraphsNode::m_locale
+    address = self.uglySide.call('ritual_get_16QQuickGraphsNode8m_locale')
+    from ..QtCore import QLocale
+    return QLocale._cuteInside(address, self)
+
+  @m_margin.GET
+  def _getM_margin(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGraphsNode::m_margin'.
+    """
+    #  reads the data member qreal QQuickGraphsNode::m_margin
+    return self.uglySide.call('ritual_get_16QQuickGraphsNode8m_margin')
+
+  @m_gridLineType.GET
+  def _getM_gridLineType(self) -> QtGraphs3D.GridLineType:
+    """
+    Reads Qt's data member 'QtGraphs3D::GridLineType
+    QQuickGraphsNode::m_gridLineType'.
+    """
+    #  reads the data member QtGraphs3D::GridLineType
+    #      QQuickGraphsNode::m_gridLineType
+    return QtGraphs3D.GridLineType(self.uglySide.call(
+        'ritual_get_16QQuickGraphsNode14m_gridLineType',
+    ))
+
+  @m_customItemList.GET
+  def _getM_customItemList(self) -> QList[QCustom3DItem]:
+    """
+    Reads Qt's data member 'QList<QCustom3DItem *>
+    QQuickGraphsNode::m_customItemList' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickGraphsNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QCustom3DItem *>
+    #      QQuickGraphsNode::m_customItemList
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsNode16m_customItemList',
+    )
+    from . import QCustom3DItem
+    return QList[QCustom3DItem]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -586,6 +788,234 @@ class QQuickGraphsNode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_seriesList.SET
+  def _setM_seriesList(self, value: QList[QAbstract3DSeries]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstract3DSeries *>
+    QQuickGraphsNode::m_seriesList'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstract3DSeries
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstract3DSeries](value)
+    if not isinstance(value, QList[QAbstract3DSeries]):
+      raise TypeException('m_seriesList', value, QList[QAbstract3DSeries])
+    #  writes the data member QList<QAbstract3DSeries *>
+    #      QQuickGraphsNode::m_seriesList
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsNode12m_seriesList', self._valueOf(value),
+    )
+
+  @m_selectionMode.SET
+  def _setM_selectionMode(self, value: QtGraphs3D.SelectionFlags) -> None:
+    """
+    Writes Qt's data member 'QtGraphs3D::SelectionFlags
+    QQuickGraphsNode::m_selectionMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtGraphs3D.SelectionFlags):
+      raise TypeException(
+          'm_selectionMode', value, QtGraphs3D.SelectionFlags)
+    #  writes the data member QtGraphs3D::SelectionFlags
+    #      QQuickGraphsNode::m_selectionMode
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsNode15m_selectionMode', value.value,
+    )
+
+  @m_axisX.SET
+  def _setM_axisX(self, value: QAbstract3DAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DAxis * QQuickGraphsNode::m_axisX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAbstract3DAxis
+    if not isinstance(value, (QAbstract3DAxis, NoneType)):
+      raise TypeException('m_axisX', value, QAbstract3DAxis, NoneType)
+    #  writes the data member QAbstract3DAxis * QQuickGraphsNode::m_axisX
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsNode7m_axisX', self._addressOf(value),
+    )
+
+  @m_axisY.SET
+  def _setM_axisY(self, value: QAbstract3DAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DAxis * QQuickGraphsNode::m_axisY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAbstract3DAxis
+    if not isinstance(value, (QAbstract3DAxis, NoneType)):
+      raise TypeException('m_axisY', value, QAbstract3DAxis, NoneType)
+    #  writes the data member QAbstract3DAxis * QQuickGraphsNode::m_axisY
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsNode7m_axisY', self._addressOf(value),
+    )
+
+  @m_axisZ.SET
+  def _setM_axisZ(self, value: QAbstract3DAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DAxis * QQuickGraphsNode::m_axisZ'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAbstract3DAxis
+    if not isinstance(value, (QAbstract3DAxis, NoneType)):
+      raise TypeException('m_axisZ', value, QAbstract3DAxis, NoneType)
+    #  writes the data member QAbstract3DAxis * QQuickGraphsNode::m_axisZ
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsNode7m_axisZ', self._addressOf(value),
+    )
+
+  @m_theme.SET
+  def _setM_theme(self, value: QGraphsTheme) -> None:
+    """
+    Writes Qt's data member 'QGraphsTheme * QQuickGraphsNode::m_theme'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGraphsTheme
+    if not isinstance(value, (QGraphsTheme, NoneType)):
+      raise TypeException('m_theme', value, QGraphsTheme, NoneType)
+    #  writes the data member QGraphsTheme * QQuickGraphsNode::m_theme
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsNode7m_theme', self._addressOf(value),
+    )
+
+  @m_aspectRatio.SET
+  def _setM_aspectRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickGraphsNode::m_aspectRatio'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_aspectRatio', value, int, float)
+    #  writes the data member qreal QQuickGraphsNode::m_aspectRatio
+    self.uglySide.call('ritual_set_16QQuickGraphsNode13m_aspectRatio', value)
+
+  @m_optimizationHint.SET
+  def _setM_optimizationHint(
+      self,
+      value: QtGraphs3D.OptimizationHint,
+  ) -> None:
+    """
+    Writes Qt's data member 'QtGraphs3D::OptimizationHint
+    QQuickGraphsNode::m_optimizationHint'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtGraphs3D.OptimizationHint):
+      raise TypeException(
+          'm_optimizationHint', value, QtGraphs3D.OptimizationHint)
+    #  writes the data member QtGraphs3D::OptimizationHint
+    #      QQuickGraphsNode::m_optimizationHint
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsNode18m_optimizationHint', value.value,
+    )
+
+  @m_polar.SET
+  def _setM_polar(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsNode::m_polar'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_polar', value, bool)
+    #  writes the data member bool QQuickGraphsNode::m_polar
+    self.uglySide.call('ritual_set_16QQuickGraphsNode7m_polar', value)
+
+  @m_labelMargin.SET
+  def _setM_labelMargin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsNode::m_labelMargin'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_labelMargin', value, int, float)
+    #  writes the data member float QQuickGraphsNode::m_labelMargin
+    self.uglySide.call('ritual_set_16QQuickGraphsNode13m_labelMargin', value)
+
+  @m_radialLabelOffset.SET
+  def _setM_radialLabelOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsNode::m_radialLabelOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_radialLabelOffset', value, int, float)
+    #  writes the data member float QQuickGraphsNode::m_radialLabelOffset
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsNode19m_radialLabelOffset', value,
+    )
+
+  @m_horizontalAspectRatio.SET
+  def _setM_horizontalAspectRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickGraphsNode::m_horizontalAspectRatio'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_horizontalAspectRatio', value, int, float)
+    #  writes the data member qreal QQuickGraphsNode::m_horizontalAspectRatio
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsNode23m_horizontalAspectRatio', value,
+    )
+
+  @m_locale.SET
+  def _setM_locale(self, value: QLocale) -> None:
+    """
+    Writes Qt's data member 'QLocale QQuickGraphsNode::m_locale'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QLocale
+    if not isinstance(value, QLocale):
+      raise TypeException('m_locale', value, QLocale)
+    #  writes the data member QLocale QQuickGraphsNode::m_locale
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsNode8m_locale', self._valueOf(value),
+    )
+
+  @m_margin.SET
+  def _setM_margin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickGraphsNode::m_margin'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_margin', value, int, float)
+    #  writes the data member qreal QQuickGraphsNode::m_margin
+    self.uglySide.call('ritual_set_16QQuickGraphsNode8m_margin', value)
+
+  @m_gridLineType.SET
+  def _setM_gridLineType(self, value: QtGraphs3D.GridLineType) -> None:
+    """
+    Writes Qt's data member 'QtGraphs3D::GridLineType
+    QQuickGraphsNode::m_gridLineType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtGraphs3D.GridLineType):
+      raise TypeException('m_gridLineType', value, QtGraphs3D.GridLineType)
+    #  writes the data member QtGraphs3D::GridLineType
+    #      QQuickGraphsNode::m_gridLineType
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsNode14m_gridLineType', value.value,
+    )
+
+  @m_customItemList.SET
+  def _setM_customItemList(self, value: QList[QCustom3DItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QCustom3DItem *>
+    QQuickGraphsNode::m_customItemList'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QCustom3DItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QCustom3DItem](value)
+    if not isinstance(value, QList[QCustom3DItem]):
+      raise TypeException('m_customItemList', value, QList[QCustom3DItem])
+    #  writes the data member QList<QCustom3DItem *>
+    #      QQuickGraphsNode::m_customItemList
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsNode16m_customItemList',
+        self._valueOf(value),
+    )
 
   @overload(QtGraphs3D.SelectionFlags)
   def setSelectionMode(

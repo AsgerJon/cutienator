@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,9 @@ class QAbstractOpenGLFunctions(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QAbstractOpenGLFunctions that has a ritual and that
   Python can call so far, 5 names in all: 'initializeOpenGLFunctions',
   'd_func', 'isInitialized', 'setOwningContext', 'owningContext'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAbstractOpenGLFunctions that Python can read are attributes, 1 in all:
+  'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +109,32 @@ class QAbstractOpenGLFunctions(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractOpenGLFunctions, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QAbstractOpenGLFunctionsPrivate]:
+    """
+    Reads Qt's data member 'QAbstractOpenGLFunctionsPrivate *
+    QAbstractOpenGLFunctions::d_ptr'.
+    """
+    #  reads the data member QAbstractOpenGLFunctionsPrivate *
+    #      QAbstractOpenGLFunctions::d_ptr
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractOpenGLFunctions5d_ptr',
+    )
+    from . import QAbstractOpenGLFunctionsPrivate
+    return QAbstractOpenGLFunctionsPrivate._cuteAt(address)
 
   def isInitialized(self) -> bool:
     """
@@ -149,6 +173,24 @@ class QAbstractOpenGLFunctions(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QAbstractOpenGLFunctionsPrivate) -> None:
+    """
+    Writes Qt's data member 'QAbstractOpenGLFunctionsPrivate *
+    QAbstractOpenGLFunctions::d_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractOpenGLFunctionsPrivate
+    if not isinstance(value, (QAbstractOpenGLFunctionsPrivate, NoneType)):
+      raise TypeException(
+          'd_ptr', value, QAbstractOpenGLFunctionsPrivate, NoneType)
+    #  writes the data member QAbstractOpenGLFunctionsPrivate *
+    #      QAbstractOpenGLFunctions::d_ptr
+    self.uglySide.call(
+        'ritual_set_24QAbstractOpenGLFunctions5d_ptr',
+        self._addressOf(value),
+    )
 
   @overload(QOpenGLContext)
   @overload(NoneType)

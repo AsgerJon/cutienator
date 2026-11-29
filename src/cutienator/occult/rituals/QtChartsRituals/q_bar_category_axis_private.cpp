@@ -545,3 +545,99 @@ void ritual_own_ZN23QBarCategoryAxisPrivate8setRangeEdd(
     qreal max) {
   self->QBarCategoryAxisPrivate::setRange(min, max);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QStringList QBarCategoryAxisPrivate::m_categories
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_23QBarCategoryAxisPrivate12m_categories(
+    QBarCategoryAxisPrivate *self) {
+  return &self->m_categories;
+}
+
+//  writes the data member QStringList QBarCategoryAxisPrivate::m_categories
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBarCategoryAxisPrivate12m_categories(
+    QBarCategoryAxisPrivate *self,
+    const QList<QString> *value) {
+  self->m_categories = *value;
+}
+
+//  reads the data member QString QBarCategoryAxisPrivate::m_minCategory
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QBarCategoryAxisPrivate13m_minCategory(
+    QBarCategoryAxisPrivate *self) {
+  return new QString(self->m_minCategory);
+}
+
+//  writes the data member QString QBarCategoryAxisPrivate::m_minCategory
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBarCategoryAxisPrivate13m_minCategory(
+    QBarCategoryAxisPrivate *self,
+    const QString *value) {
+  self->m_minCategory = *value;
+}
+
+//  reads the data member QString QBarCategoryAxisPrivate::m_maxCategory
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QBarCategoryAxisPrivate13m_maxCategory(
+    QBarCategoryAxisPrivate *self) {
+  return new QString(self->m_maxCategory);
+}
+
+//  writes the data member QString QBarCategoryAxisPrivate::m_maxCategory
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBarCategoryAxisPrivate13m_maxCategory(
+    QBarCategoryAxisPrivate *self,
+    const QString *value) {
+  self->m_maxCategory = *value;
+}
+
+//  reads the data member qreal QBarCategoryAxisPrivate::m_min
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QBarCategoryAxisPrivate5m_min(
+    QBarCategoryAxisPrivate *self) {
+  return self->m_min;
+}
+
+//  writes the data member qreal QBarCategoryAxisPrivate::m_min
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBarCategoryAxisPrivate5m_min(
+    QBarCategoryAxisPrivate *self,
+    qreal value) {
+  self->m_min = value;
+}
+
+//  reads the data member qreal QBarCategoryAxisPrivate::m_max
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QBarCategoryAxisPrivate5m_max(
+    QBarCategoryAxisPrivate *self) {
+  return self->m_max;
+}
+
+//  writes the data member qreal QBarCategoryAxisPrivate::m_max
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBarCategoryAxisPrivate5m_max(
+    QBarCategoryAxisPrivate *self,
+    qreal value) {
+  self->m_max = value;
+}
+
+//  reads the data member int QBarCategoryAxisPrivate::m_count
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QBarCategoryAxisPrivate7m_count(
+    QBarCategoryAxisPrivate *self) {
+  return self->m_count;
+}
+
+//  writes the data member int QBarCategoryAxisPrivate::m_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBarCategoryAxisPrivate7m_count(
+    QBarCategoryAxisPrivate *self,
+    int value) {
+  self->m_count = value;
+}

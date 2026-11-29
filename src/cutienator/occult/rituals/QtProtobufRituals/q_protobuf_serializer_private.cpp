@@ -272,3 +272,59 @@ void ritual_ZN26QProtobufSerializerPrivate10clearErrorEv(
     QProtobufSerializerPrivate *self) {
   self->clearError();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QAbstractProtobufSerializer::Error
+//      QProtobufSerializerPrivate::lastError
+extern "C" Q_DECL_EXPORT
+QAbstractProtobufSerializer::Error ritual_get_26QProtobufSerializerPrivate9lastError(
+    QProtobufSerializerPrivate *self) {
+  return self->lastError;
+}
+
+//  writes the data member QAbstractProtobufSerializer::Error
+//      QProtobufSerializerPrivate::lastError
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QProtobufSerializerPrivate9lastError(
+    QProtobufSerializerPrivate *self,
+    QAbstractProtobufSerializer::Error value) {
+  self->lastError = value;
+}
+
+//  reads the data member QString QProtobufSerializerPrivate::lastErrorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QProtobufSerializerPrivate15lastErrorString(
+    QProtobufSerializerPrivate *self) {
+  return new QString(self->lastErrorString);
+}
+
+//  writes the data member QString
+//      QProtobufSerializerPrivate::lastErrorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QProtobufSerializerPrivate15lastErrorString(
+    QProtobufSerializerPrivate *self,
+    const QString *value) {
+  self->lastErrorString = *value;
+}
+
+//  reads the data member bool
+//      QProtobufSerializerPrivate::preserveUnknownFields
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QProtobufSerializerPrivate21preserveUnknownFields(
+    QProtobufSerializerPrivate *self) {
+  return self->preserveUnknownFields;
+}
+
+//  writes the data member bool
+//      QProtobufSerializerPrivate::preserveUnknownFields
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QProtobufSerializerPrivate21preserveUnknownFields(
+    QProtobufSerializerPrivate *self,
+    bool value) {
+  self->preserveUnknownFields = value;
+}

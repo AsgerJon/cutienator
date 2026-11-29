@@ -18,3 +18,60 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN5QmlIR4EnumD1Ev(QmlIR::Enum *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4compileddata_p.h>
+
+//  QmlIR::Enum::Enum()
+extern "C" Q_DECL_EXPORT
+QmlIR::Enum *ritual_ZN5QmlIR4EnumC1Ev() {
+  return new QmlIR::Enum();
+}
+
+//  QmlIR::Enum::Enum(const QmlIR::Enum &other)
+extern "C" Q_DECL_EXPORT
+QmlIR::Enum *ritual_ZN5QmlIR4EnumC1ERKS0_(const QmlIR::Enum *other) {
+  return new QmlIR::Enum(*other);
+}
+
+//  reads the data member int QmlIR::Enum::nameIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_5QmlIR4Enum9nameIndex(QmlIR::Enum *self) {
+  return self->nameIndex;
+}
+
+//  writes the data member int QmlIR::Enum::nameIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR4Enum9nameIndex(QmlIR::Enum *self, int value) {
+  self->nameIndex = value;
+}
+
+//  reads the data member QV4::CompiledData::Location QmlIR::Enum::location
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_get_5QmlIR4Enum8location(
+    QmlIR::Enum *self) {
+  return &self->location;
+}
+
+//  writes the data member QV4::CompiledData::Location QmlIR::Enum::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR4Enum8location(
+    QmlIR::Enum *self,
+    const QV4::CompiledData::Location *value) {
+  self->location = *value;
+}
+
+//  reads the data member Enum * QmlIR::Enum::next
+extern "C" Q_DECL_EXPORT
+QmlIR::Enum *ritual_get_5QmlIR4Enum4next(QmlIR::Enum *self) {
+  return self->next;
+}
+
+//  writes the data member Enum * QmlIR::Enum::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR4Enum4next(QmlIR::Enum *self, QmlIR::Enum *value) {
+  self->next = value;
+}

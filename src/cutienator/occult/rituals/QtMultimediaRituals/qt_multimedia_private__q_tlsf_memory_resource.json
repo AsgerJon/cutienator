@@ -10,6 +10,27 @@
     ],
     "ritual_ZN19QtMultimediaPrivate19QTlsfMemoryResourceD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate19QTlsfMemoryResource6m_tlsf": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate19QTlsfMemoryResource6m_tlsf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate19QTlsfMemoryResource16m_allocationSize": [
+      "size_t", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate19QTlsfMemoryResource8m_buffer": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate19QTlsfMemoryResource8m_buffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate19QTlsfMemoryResource10m_upstream": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate19QTlsfMemoryResource10m_upstream": [
+      "nothing", "address", "address"
     ]
   }
 }

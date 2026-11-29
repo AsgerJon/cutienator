@@ -36,6 +36,38 @@
     "ritual_ZN14QOutlineMapper11convertPathERK11QVectorPath": [
       "address", "address", "address"
     ],
-    "ritual_ZNK14QOutlineMapper12elementTypesEv": ["address", "address"]
+    "ritual_ZNK14QOutlineMapper12elementTypesEv": ["address", "address"],
+    "ritual_get_14QOutlineMapper11m_clip_rect": ["address", "address"],
+    "ritual_set_14QOutlineMapper11m_clip_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QOutlineMapper19m_clip_trigger_rect": [
+      "address", "address"
+    ],
+    "ritual_set_14QOutlineMapper19m_clip_trigger_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QOutlineMapper16controlPointRect": ["address", "address"],
+    "ritual_set_14QOutlineMapper16controlPointRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QOutlineMapper15m_subpath_start": ["int", "address"],
+    "ritual_set_14QOutlineMapper15m_subpath_start": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QOutlineMapper11m_transform": ["address", "address"],
+    "ritual_set_14QOutlineMapper11m_transform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QOutlineMapper17m_curve_threshold": ["double", "address"],
+    "ritual_set_14QOutlineMapper17m_curve_threshold": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QOutlineMapper7m_valid": ["bool", "address"],
+    "ritual_set_14QOutlineMapper7m_valid": ["nothing", "address", "bool"],
+    "ritual_get_14QOutlineMapper18m_in_clip_elements": ["bool", "address"],
+    "ritual_set_14QOutlineMapper18m_in_clip_elements": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -22,6 +22,22 @@
     ],
     "ritual_drop_FaviconImageRequester__QPointer_QQuickWebEngineView": [
       "nothing", "address"
+    ],
+    "ritual_get_21FaviconImageRequester13m_imageSource": [
+      "address", "address"
+    ],
+    "ritual_set_21FaviconImageRequester13m_imageSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21FaviconImageRequester15m_requestedSize": [
+      "address", "address"
+    ],
+    "ritual_set_21FaviconImageRequester15m_requestedSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21FaviconImageRequester11m_isIconUrl": ["bool", "address"],
+    "ritual_set_21FaviconImageRequester11m_isIconUrl": [
+      "nothing", "address", "bool"
     ]
   }
 }

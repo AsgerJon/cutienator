@@ -144,3 +144,53 @@ QShortcutEvent *ritual_own_ZNK14QShortcutEvent5cloneEv(
 }
 
 #endif  // QT_CONFIG(shortcut)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(shortcut)
+
+//  reads the data member QKeySequence QShortcutEvent::m_sequence
+extern "C" Q_DECL_EXPORT
+QKeySequence *ritual_get_14QShortcutEvent10m_sequence(QShortcutEvent *self) {
+  return &self->m_sequence;
+}
+
+//  writes the data member QKeySequence QShortcutEvent::m_sequence
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QShortcutEvent10m_sequence(
+    QShortcutEvent *self,
+    const QKeySequence *value) {
+  self->m_sequence = *value;
+}
+
+//  reads the data member int QShortcutEvent::m_shortcutId
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QShortcutEvent12m_shortcutId(QShortcutEvent *self) {
+  return self->m_shortcutId;
+}
+
+//  writes the data member int QShortcutEvent::m_shortcutId
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QShortcutEvent12m_shortcutId(
+    QShortcutEvent *self,
+    int value) {
+  self->m_shortcutId = value;
+}
+
+//  reads the data member bool QShortcutEvent::m_ambiguous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QShortcutEvent11m_ambiguous(QShortcutEvent *self) {
+  return self->m_ambiguous;
+}
+
+//  writes the data member bool QShortcutEvent::m_ambiguous
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QShortcutEvent11m_ambiguous(
+    QShortcutEvent *self,
+    bool value) {
+  self->m_ambiguous = value;
+}
+
+#endif  // QT_CONFIG(shortcut)

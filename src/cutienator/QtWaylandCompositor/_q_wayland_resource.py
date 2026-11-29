@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -31,8 +32,8 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QWaylandResource yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QWaylandResource yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,11 +46,13 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
     'wl_resource', which has no cute class yet.
   - Qt's 'QWaylandResource::~QWaylandResource()': the destructor: Python
     removes its C++ QWaylandResource by it, and has no other use for it.
+  - Qt's 'reads the data member wl_resource * QWaylandResource::m_resource':
+    gives 'wl_resource', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -109,6 +112,18 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWaylandResource:
+    """
+    Gives a new QWaylandResource made by Qt's copy constructor: a C++
+    QWaylandResource of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QWaylandResource(self)
+
+  def __deepcopy__(self, memo: dict) -> QWaylandResource:
+    """As '__copy__': C++ copies a QWaylandResource whole."""
+    return QWaylandResource(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +140,27 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
     #  QWaylandResource::QWaylandResource()
     self._noteCreation(QWaylandResource, lambda: Rituals.call(
         'ritual_ZN16QWaylandResourceC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWaylandResource) -> None:
+    """
+    Notes what was given, for Qt's 'QWaylandResource::QWaylandResource(const
+    QWaylandResource &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandresource.html#QWaylandResource
+
+    Parameters
+    ----------
+
+    other : QWaylandResource
+      Passed on as a value: Qt reads the C++ QWaylandResource, which stays
+      Python's own.
+    """
+    #  QWaylandResource::QWaylandResource(const QWaylandResource &other)
+    self._noteCreation(QWaylandResource, lambda: Rituals.call(
+        'ritual_ZN16QWaylandResourceC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QDesignerWidgetBox(QDesignerWidgetBoxInterface):
   ritual and that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'loadMode', 'setLoadMode', 'loadContents', 'iconForWidget', 'findWidget',
   'xmlToUi'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  qdesigner_internal::QDesignerWidgetBox that Python can read are attributes,
+  1 in all: 'm_loadMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -338,12 +342,31 @@ class QDesignerWidgetBox(QDesignerWidgetBoxInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::QDesignerWidgetBox, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_loadMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_loadMode.GET
+  def _getM_loadMode(self) -> LoadMode:
+    """
+    Reads Qt's data member 'qdesigner_internal::QDesignerWidgetBox::LoadMode
+    qdesigner_internal::QDesignerWidgetBox::m_loadMode'.
+    """
+    #  reads the data member LoadMode
+    #      qdesigner_internal::QDesignerWidgetBox::m_loadMode
+    return QDesignerWidgetBox.LoadMode(self.uglySide.call(
+        'ritual_get_18qdesigner_internal18QDesignerWidgetBox10m_loadMode',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -428,6 +451,22 @@ class QDesignerWidgetBox(QDesignerWidgetBoxInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_loadMode.SET
+  def _setM_loadMode(self, value: LoadMode) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::QDesignerWidgetBox::LoadMode
+    qdesigner_internal::QDesignerWidgetBox::m_loadMode'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDesignerWidgetBox.LoadMode):
+      raise TypeException('m_loadMode', value, QDesignerWidgetBox.LoadMode)
+    #  writes the data member LoadMode
+    #      qdesigner_internal::QDesignerWidgetBox::m_loadMode
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18QDesignerWidgetBox10m_loadMode',
+        value.value,
+    )
 
   @overload(LoadMode)
   def setLoadMode(self, lm: LoadMode) -> None:

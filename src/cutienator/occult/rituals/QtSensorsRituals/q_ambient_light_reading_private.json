@@ -6,6 +6,13 @@
   ],
   "sigils": {
     "ritual_ZN27QAmbientLightReadingPrivateC1Ev": ["address"],
-    "ritual_ZN27QAmbientLightReadingPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN27QAmbientLightReadingPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN27QAmbientLightReadingPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_27QAmbientLightReadingPrivate10lightLevel": [
+      "int", "address"
+    ],
+    "ritual_set_27QAmbientLightReadingPrivate10lightLevel": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -550,3 +550,19 @@ extern "C" Q_DECL_EXPORT
 QDebug *ritual_ZlsIN2Qt15strong_orderingELb1EE6QDebugS2_T_(QDebug *self, const Qt::strong_ordering *t) {
   return new QDebug(*self << *t);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member struct Stream * QDebug::stream
+extern "C" Q_DECL_EXPORT
+struct QDebug::Stream *ritual_get_6QDebug6stream(QDebug *self) {
+  return self->stream;
+}
+
+//  writes the data member struct Stream * QDebug::stream
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QDebug6stream(QDebug *self, struct QDebug::Stream *value) {
+  self->stream = value;
+}

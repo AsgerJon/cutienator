@@ -1123,3 +1123,183 @@ void ritual_own_ZN18QQuickItemParticle10initializeEii(
       gIdx,
       pIdx);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQuickItem *> QQuickItemParticle::m_managed
+extern "C" Q_DECL_EXPORT
+QList<QQuickItem *> *ritual_get_18QQuickItemParticle9m_managed(
+    QQuickItemParticle *self) {
+  return &self->m_managed;
+}
+
+//  writes the data member QList<QQuickItem *> QQuickItemParticle::m_managed
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickItemParticle9m_managed(
+    QQuickItemParticle *self,
+    const QList<QQuickItem *> *value) {
+  self->m_managed = *value;
+}
+
+//  reads the data member bool QQuickItemParticle::m_fade
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickItemParticle6m_fade(QQuickItemParticle *self) {
+  return self->m_fade;
+}
+
+//  writes the data member bool QQuickItemParticle::m_fade
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickItemParticle6m_fade(
+    QQuickItemParticle *self,
+    bool value) {
+  self->m_fade = value;
+}
+
+//  reads the data member QList<QQuickItem *>
+//      QQuickItemParticle::m_pendingItems
+extern "C" Q_DECL_EXPORT
+QList<QQuickItem *> *ritual_get_18QQuickItemParticle14m_pendingItems(
+    QQuickItemParticle *self) {
+  return &self->m_pendingItems;
+}
+
+//  writes the data member QList<QQuickItem *>
+//      QQuickItemParticle::m_pendingItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickItemParticle14m_pendingItems(
+    QQuickItemParticle *self,
+    const QList<QQuickItem *> *value) {
+  self->m_pendingItems = *value;
+}
+
+//  reads the data member qreal QQuickItemParticle::m_lastT
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickItemParticle7m_lastT(QQuickItemParticle *self) {
+  return self->m_lastT;
+}
+
+//  writes the data member qreal QQuickItemParticle::m_lastT
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickItemParticle7m_lastT(
+    QQuickItemParticle *self,
+    qreal value) {
+  self->m_lastT = value;
+}
+
+//  reads the data member int QQuickItemParticle::m_activeCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickItemParticle13m_activeCount(
+    QQuickItemParticle *self) {
+  return self->m_activeCount;
+}
+
+//  writes the data member int QQuickItemParticle::m_activeCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickItemParticle13m_activeCount(
+    QQuickItemParticle *self,
+    int value) {
+  self->m_activeCount = value;
+}
+
+//  reads the data member QQmlComponent * QQuickItemParticle::m_delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_18QQuickItemParticle10m_delegate(
+    QQuickItemParticle *self) {
+  return self->m_delegate;
+}
+
+//  writes the data member QQmlComponent * QQuickItemParticle::m_delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickItemParticle10m_delegate(
+    QQuickItemParticle *self,
+    QQmlComponent *value) {
+  self->m_delegate = value;
+}
+
+//  reads the data member Clock * QQuickItemParticle::clock
+extern "C" Q_DECL_EXPORT
+QQuickItemParticle::Clock *ritual_get_18QQuickItemParticle5clock(
+    QQuickItemParticle *self) {
+  return self->clock;
+}
+
+//  writes the data member Clock * QQuickItemParticle::clock
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickItemParticle5clock(
+    QQuickItemParticle *self,
+    QQuickItemParticle::Clock *value) {
+  self->clock = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuickItemParticle::m_systemRunStateConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_18QQuickItemParticle26m_systemRunStateConnection(
+    QQuickItemParticle *self) {
+  return &self->m_systemRunStateConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuickItemParticle::m_systemRunStateConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickItemParticle26m_systemRunStateConnection(
+    QQuickItemParticle *self,
+    const QMetaObject::Connection *value) {
+  self->m_systemRunStateConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuickItemParticle::m_systemPauseStateConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_18QQuickItemParticle28m_systemPauseStateConnection(
+    QQuickItemParticle *self) {
+  return &self->m_systemPauseStateConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuickItemParticle::m_systemPauseStateConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickItemParticle28m_systemPauseStateConnection(
+    QQuickItemParticle *self,
+    const QMetaObject::Connection *value) {
+  self->m_systemPauseStateConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuickItemParticle::m_systemEnabledStateConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_18QQuickItemParticle30m_systemEnabledStateConnection(
+    QQuickItemParticle *self) {
+  return &self->m_systemEnabledStateConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuickItemParticle::m_systemEnabledStateConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickItemParticle30m_systemEnabledStateConnection(
+    QQuickItemParticle *self,
+    const QMetaObject::Connection *value) {
+  self->m_systemEnabledStateConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuickItemParticle::m_parentEnabledStateConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_18QQuickItemParticle30m_parentEnabledStateConnection(
+    QQuickItemParticle *self) {
+  return &self->m_parentEnabledStateConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuickItemParticle::m_parentEnabledStateConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickItemParticle30m_parentEnabledStateConnection(
+    QQuickItemParticle *self,
+    const QMetaObject::Connection *value) {
+  self->m_parentEnabledStateConnection = *value;
+}

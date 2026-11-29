@@ -39,6 +39,30 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render12ObjectPicker16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12ObjectPicker10m_priority": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12ObjectPicker10m_priority": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render12ObjectPicker11m_isPressed": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12ObjectPicker11m_isPressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12ObjectPicker14m_hoverEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12ObjectPicker14m_hoverEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12ObjectPicker13m_dragEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12ObjectPicker13m_dragEnabled": [
+      "nothing", "address", "bool"
     ]
   }
 }

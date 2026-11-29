@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -58,7 +60,10 @@ class QPlatformVideoSink(QObject):
   'setBrightness', 'setContrast', 'setHue', 'setSaturation', 'videoSink',
   'setNativeSize', 'setVideoFrame', 'currentVideoFrame', 'setSubtitleText',
   'subtitleText', 'onVideoFrameChanged', 'rhiChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlatformVideoSink that Python can read are attributes, 4 in all: 'm_sink',
+  'm_nativeSize', 'm_subtitleText', 'm_currentVideoFrame'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -234,12 +239,72 @@ class QPlatformVideoSink(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformVideoSink, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sink = Field()
+  m_nativeSize = Field()
+  m_subtitleText = Field()
+  m_currentVideoFrame = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sink.GET
+  def _getM_sink(self) -> Optional[QVideoSink]:
+    """
+    Reads Qt's data member 'QVideoSink * QPlatformVideoSink::m_sink'.
+    """
+    #  reads the data member QVideoSink *const QPlatformVideoSink::m_sink
+    address = self.uglySide.call('ritual_get_18QPlatformVideoSink6m_sink')
+    from . import QVideoSink
+    return QVideoSink._cuteAt(address)
+
+  @m_nativeSize.GET
+  def _getM_nativeSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QPlatformVideoSink::m_nativeSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPlatformVideoSink. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QPlatformVideoSink::m_nativeSize
+    address = self.uglySide.call(
+        'ritual_get_18QPlatformVideoSink12m_nativeSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_subtitleText.GET
+  def _getM_subtitleText(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlatformVideoSink::m_subtitleText'.
+    """
+    #  reads the data member QString QPlatformVideoSink::m_subtitleText
+    return self.uglySide.call(
+        'ritual_get_18QPlatformVideoSink14m_subtitleText',
+    )
+
+  @m_currentVideoFrame.GET
+  def _getM_currentVideoFrame(self) -> QVideoFrame:
+    """
+    Reads Qt's data member 'QVideoFrame
+    QPlatformVideoSink::m_currentVideoFrame' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QPlatformVideoSink. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVideoFrame
+    #      QPlatformVideoSink::m_currentVideoFrame
+    address = self.uglySide.call(
+        'ritual_get_18QPlatformVideoSink19m_currentVideoFrame',
+    )
+    from . import QVideoFrame
+    return QVideoFrame._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -321,6 +386,51 @@ class QPlatformVideoSink(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nativeSize.SET
+  def _setM_nativeSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QPlatformVideoSink::m_nativeSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_nativeSize', value, QSize)
+    #  writes the data member QSize QPlatformVideoSink::m_nativeSize
+    self.uglySide.call(
+        'ritual_set_18QPlatformVideoSink12m_nativeSize',
+        self._valueOf(value),
+    )
+
+  @m_subtitleText.SET
+  def _setM_subtitleText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlatformVideoSink::m_subtitleText'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_subtitleText', value, str)
+    #  writes the data member QString QPlatformVideoSink::m_subtitleText
+    self.uglySide.call(
+        'ritual_set_18QPlatformVideoSink14m_subtitleText', value,
+    )
+
+  @m_currentVideoFrame.SET
+  def _setM_currentVideoFrame(self, value: QVideoFrame) -> None:
+    """
+    Writes Qt's data member 'QVideoFrame
+    QPlatformVideoSink::m_currentVideoFrame'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QVideoFrame
+    if not isinstance(value, QVideoFrame):
+      raise TypeException('m_currentVideoFrame', value, QVideoFrame)
+    #  writes the data member QVideoFrame
+    #      QPlatformVideoSink::m_currentVideoFrame
+    self.uglySide.call(
+        'ritual_set_18QPlatformVideoSink19m_currentVideoFrame',
+        self._valueOf(value),
+    )
 
   @overload(QRhi)
   @overload(NoneType)

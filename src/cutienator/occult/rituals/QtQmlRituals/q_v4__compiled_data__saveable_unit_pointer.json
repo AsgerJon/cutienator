@@ -25,6 +25,18 @@
     ],
     "ritual_ZNK3QV412CompiledData19SaveableUnitPointer4dataIhEEPKT_v": [
       "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData19SaveableUnitPointer4unit": [
+      "address", "address"
+    ],
+    "ritual_set_3QV412CompiledData19SaveableUnitPointer4unit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData19SaveableUnitPointer14temporaryFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV412CompiledData19SaveableUnitPointer14temporaryFlags": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

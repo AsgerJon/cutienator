@@ -145,3 +145,66 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QQuickLabsPlatformIconD1Ev(QQuickLabsPlatformIcon *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickLabsPlatformIcon::QQuickLabsPlatformIcon()
+extern "C" Q_DECL_EXPORT
+QQuickLabsPlatformIcon *ritual_ZN22QQuickLabsPlatformIconC1Ev() {
+  return new QQuickLabsPlatformIcon();
+}
+
+//  QQuickLabsPlatformIcon::QQuickLabsPlatformIcon(const
+//      QQuickLabsPlatformIcon &other)
+extern "C" Q_DECL_EXPORT
+QQuickLabsPlatformIcon *ritual_ZN22QQuickLabsPlatformIconC1ERKS_(
+    const QQuickLabsPlatformIcon *other) {
+  return new QQuickLabsPlatformIcon(*other);
+}
+
+//  reads the data member bool QQuickLabsPlatformIcon::m_mask
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickLabsPlatformIcon6m_mask(
+    QQuickLabsPlatformIcon *self) {
+  return self->m_mask;
+}
+
+//  writes the data member bool QQuickLabsPlatformIcon::m_mask
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformIcon6m_mask(
+    QQuickLabsPlatformIcon *self,
+    bool value) {
+  self->m_mask = value;
+}
+
+//  reads the data member QUrl QQuickLabsPlatformIcon::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_22QQuickLabsPlatformIcon8m_source(
+    QQuickLabsPlatformIcon *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QQuickLabsPlatformIcon::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformIcon8m_source(
+    QQuickLabsPlatformIcon *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QString QQuickLabsPlatformIcon::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuickLabsPlatformIcon6m_name(
+    QQuickLabsPlatformIcon *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QQuickLabsPlatformIcon::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformIcon6m_name(
+    QQuickLabsPlatformIcon *self,
+    const QString *value) {
+  self->m_name = *value;
+}

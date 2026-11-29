@@ -8,6 +8,17 @@
     "ritual_ZN21QNullRenderTargetDataC1EP18QRhiImplementation": [
       "address", "address"
     ],
-    "ritual_ZN21QNullRenderTargetDataD1Ev": ["nothing", "address"]
+    "ritual_ZN21QNullRenderTargetDataD1Ev": ["nothing", "address"],
+    "ritual_ZN21QNullRenderTargetDataC1ERKS_": ["address", "address"],
+    "ritual_get_21QNullRenderTargetData2rp": ["address", "address"],
+    "ritual_set_21QNullRenderTargetData2rp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QNullRenderTargetData9pixelSize": ["address", "address"],
+    "ritual_set_21QNullRenderTargetData9pixelSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QNullRenderTargetData3dpr": ["float", "address"],
+    "ritual_set_21QNullRenderTargetData3dpr": ["nothing", "address", "float"]
   }
 }

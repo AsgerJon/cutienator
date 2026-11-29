@@ -14,6 +14,45 @@
     ],
     "ritual_ZN26QSGDistanceFieldGlyphCache8TexCoordD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QSGDistanceFieldGlyphCache8TexCoordC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_26QSGDistanceFieldGlyphCache8TexCoord1x": [
+      "double", "address"
+    ],
+    "ritual_set_26QSGDistanceFieldGlyphCache8TexCoord1x": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QSGDistanceFieldGlyphCache8TexCoord1y": [
+      "double", "address"
+    ],
+    "ritual_set_26QSGDistanceFieldGlyphCache8TexCoord1y": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QSGDistanceFieldGlyphCache8TexCoord5width": [
+      "double", "address"
+    ],
+    "ritual_set_26QSGDistanceFieldGlyphCache8TexCoord5width": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QSGDistanceFieldGlyphCache8TexCoord6height": [
+      "double", "address"
+    ],
+    "ritual_set_26QSGDistanceFieldGlyphCache8TexCoord6height": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QSGDistanceFieldGlyphCache8TexCoord7xMargin": [
+      "double", "address"
+    ],
+    "ritual_set_26QSGDistanceFieldGlyphCache8TexCoord7xMargin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QSGDistanceFieldGlyphCache8TexCoord7yMargin": [
+      "double", "address"
+    ],
+    "ritual_set_26QSGDistanceFieldGlyphCache8TexCoord7yMargin": [
+      "nothing", "address", "double"
     ]
   }
 }

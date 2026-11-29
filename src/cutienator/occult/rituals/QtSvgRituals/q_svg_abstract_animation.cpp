@@ -239,3 +239,83 @@ void ritual_list_drop_QSvgAbstractAnimation_ptr(
     QList<QSvgAbstractAnimation *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QSvgAbstractAnimation::m_start
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSvgAbstractAnimation7m_start(QSvgAbstractAnimation *self) {
+  return self->m_start;
+}
+
+//  writes the data member int QSvgAbstractAnimation::m_start
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgAbstractAnimation7m_start(
+    QSvgAbstractAnimation *self,
+    int value) {
+  self->m_start = value;
+}
+
+//  reads the data member int QSvgAbstractAnimation::m_duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSvgAbstractAnimation10m_duration(
+    QSvgAbstractAnimation *self) {
+  return self->m_duration;
+}
+
+//  writes the data member int QSvgAbstractAnimation::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgAbstractAnimation10m_duration(
+    QSvgAbstractAnimation *self,
+    int value) {
+  self->m_duration = value;
+}
+
+//  reads the data member bool QSvgAbstractAnimation::m_finished
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSvgAbstractAnimation10m_finished(
+    QSvgAbstractAnimation *self) {
+  return self->m_finished;
+}
+
+//  writes the data member bool QSvgAbstractAnimation::m_finished
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgAbstractAnimation10m_finished(
+    QSvgAbstractAnimation *self,
+    bool value) {
+  self->m_finished = value;
+}
+
+//  reads the data member int QSvgAbstractAnimation::m_iterationCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSvgAbstractAnimation16m_iterationCount(
+    QSvgAbstractAnimation *self) {
+  return self->m_iterationCount;
+}
+
+//  writes the data member int QSvgAbstractAnimation::m_iterationCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgAbstractAnimation16m_iterationCount(
+    QSvgAbstractAnimation *self,
+    int value) {
+  self->m_iterationCount = value;
+}
+
+//  reads the data member QList<QSvgAbstractAnimatedProperty *>
+//      QSvgAbstractAnimation::m_properties
+extern "C" Q_DECL_EXPORT
+QList<QSvgAbstractAnimatedProperty *> *ritual_get_21QSvgAbstractAnimation12m_properties(
+    QSvgAbstractAnimation *self) {
+  return &self->m_properties;
+}
+
+//  writes the data member QList<QSvgAbstractAnimatedProperty *>
+//      QSvgAbstractAnimation::m_properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgAbstractAnimation12m_properties(
+    QSvgAbstractAnimation *self,
+    const QList<QSvgAbstractAnimatedProperty *> *value) {
+  self->m_properties = *value;
+}

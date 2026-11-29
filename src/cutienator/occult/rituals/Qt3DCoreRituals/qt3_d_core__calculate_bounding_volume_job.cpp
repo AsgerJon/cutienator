@@ -163,3 +163,41 @@ void ritual_own_ZN8Qt3DCore26CalculateBoundingVolumeJob9postFrameEPNS_13QAspectE
     Qt3DCore::QAspectEngine *aspectEngine) {
   self->Qt3DCore::CalculateBoundingVolumeJob::postFrame(aspectEngine);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QCoreAspect *
+//      Qt3DCore::CalculateBoundingVolumeJob::m_aspect
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QCoreAspect *ritual_get_8Qt3DCore26CalculateBoundingVolumeJob8m_aspect(
+    Qt3DCore::CalculateBoundingVolumeJob *self) {
+  return self->m_aspect;
+}
+
+//  writes the data member QCoreAspect *
+//      Qt3DCore::CalculateBoundingVolumeJob::m_aspect
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore26CalculateBoundingVolumeJob8m_aspect(
+    Qt3DCore::CalculateBoundingVolumeJob *self,
+    Qt3DCore::QCoreAspect *value) {
+  self->m_aspect = value;
+}
+
+//  reads the data member QEntity *
+//      Qt3DCore::CalculateBoundingVolumeJob::m_root
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_get_8Qt3DCore26CalculateBoundingVolumeJob6m_root(
+    Qt3DCore::CalculateBoundingVolumeJob *self) {
+  return self->m_root;
+}
+
+//  writes the data member QEntity *
+//      Qt3DCore::CalculateBoundingVolumeJob::m_root
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore26CalculateBoundingVolumeJob6m_root(
+    Qt3DCore::CalculateBoundingVolumeJob *self,
+    Qt3DCore::QEntity *value) {
+  self->m_root = value;
+}

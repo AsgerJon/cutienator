@@ -5,6 +5,18 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QPhysXWorldD1Ev": ["nothing", "address"]
+    "ritual_ZN11QPhysXWorldD1Ev": ["nothing", "address"],
+    "ritual_ZN11QPhysXWorldC1Ev": ["address"],
+    "ritual_ZN11QPhysXWorldC1ERKS_": ["address", "address"],
+    "ritual_get_11QPhysXWorld17controllerManager": ["address", "address"],
+    "ritual_set_11QPhysXWorld17controllerManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QPhysXWorld8callback": ["address", "address"],
+    "ritual_set_11QPhysXWorld8callback": ["nothing", "address", "address"],
+    "ritual_get_11QPhysXWorld5scene": ["address", "address"],
+    "ritual_set_11QPhysXWorld5scene": ["nothing", "address", "address"],
+    "ritual_get_11QPhysXWorld9isRunning": ["bool", "address"],
+    "ritual_set_11QPhysXWorld9isRunning": ["nothing", "address", "bool"]
   }
 }

@@ -150,3 +150,105 @@ QV4::Heap::String *ritual_ZN3QV415IdentifierTable18resolveStringEntryERK7QString
     uint subtype) {
   return self->resolveStringEntry(*s, hash, subtype);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::IdentifierTable::IdentifierTable(const QV4::IdentifierTable &other)
+extern "C" Q_DECL_EXPORT
+QV4::IdentifierTable *ritual_ZN3QV415IdentifierTableC1ERKS0_(
+    const QV4::IdentifierTable *other) {
+  return new QV4::IdentifierTable(*other);
+}
+
+//  reads the data member ExecutionEngine * QV4::IdentifierTable::engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_3QV415IdentifierTable6engine(
+    QV4::IdentifierTable *self) {
+  return self->engine;
+}
+
+//  writes the data member ExecutionEngine * QV4::IdentifierTable::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415IdentifierTable6engine(
+    QV4::IdentifierTable *self,
+    QV4::ExecutionEngine *value) {
+  self->engine = value;
+}
+
+//  reads the data member uint QV4::IdentifierTable::alloc
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV415IdentifierTable5alloc(QV4::IdentifierTable *self) {
+  return self->alloc;
+}
+
+//  writes the data member uint QV4::IdentifierTable::alloc
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415IdentifierTable5alloc(
+    QV4::IdentifierTable *self,
+    uint value) {
+  self->alloc = value;
+}
+
+//  reads the data member uint QV4::IdentifierTable::size
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV415IdentifierTable4size(QV4::IdentifierTable *self) {
+  return self->size;
+}
+
+//  writes the data member uint QV4::IdentifierTable::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415IdentifierTable4size(
+    QV4::IdentifierTable *self,
+    uint value) {
+  self->size = value;
+}
+
+//  reads the data member int QV4::IdentifierTable::numBits
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV415IdentifierTable7numBits(QV4::IdentifierTable *self) {
+  return self->numBits;
+}
+
+//  writes the data member int QV4::IdentifierTable::numBits
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415IdentifierTable7numBits(
+    QV4::IdentifierTable *self,
+    int value) {
+  self->numBits = value;
+}
+
+//  reads the data member Heap::StringOrSymbol **
+//      QV4::IdentifierTable::entriesByHash
+extern "C" Q_DECL_EXPORT
+QV4::Heap::StringOrSymbol **ritual_get_3QV415IdentifierTable13entriesByHash(
+    QV4::IdentifierTable *self) {
+  return self->entriesByHash;
+}
+
+//  writes the data member Heap::StringOrSymbol **
+//      QV4::IdentifierTable::entriesByHash
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415IdentifierTable13entriesByHash(
+    QV4::IdentifierTable *self,
+    QV4::Heap::StringOrSymbol **value) {
+  self->entriesByHash = value;
+}
+
+//  reads the data member Heap::StringOrSymbol **
+//      QV4::IdentifierTable::entriesById
+extern "C" Q_DECL_EXPORT
+QV4::Heap::StringOrSymbol **ritual_get_3QV415IdentifierTable11entriesById(
+    QV4::IdentifierTable *self) {
+  return self->entriesById;
+}
+
+//  writes the data member Heap::StringOrSymbol **
+//      QV4::IdentifierTable::entriesById
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415IdentifierTable11entriesById(
+    QV4::IdentifierTable *self,
+    QV4::Heap::StringOrSymbol **value) {
+  self->entriesById = value;
+}

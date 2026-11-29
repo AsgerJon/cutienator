@@ -368,3 +368,77 @@ bool ritual_take_QQmlAbstractProfilerAdapter(
 
 #endif  // QT_CONFIG(qml_debug)
 #endif  // QT_CONFIG(qml_debug)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_debug)
+#if QT_CONFIG(qml_debug)
+
+//  reads the data member QQmlProfilerService *
+//      QQmlAbstractProfilerAdapter::service
+extern "C" Q_DECL_EXPORT
+QQmlProfilerService *ritual_get_27QQmlAbstractProfilerAdapter7service(
+    QQmlAbstractProfilerAdapter *self) {
+  return self->service;
+}
+
+//  writes the data member QQmlProfilerService *
+//      QQmlAbstractProfilerAdapter::service
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlAbstractProfilerAdapter7service(
+    QQmlAbstractProfilerAdapter *self,
+    QQmlProfilerService *value) {
+  self->service = value;
+}
+
+//  reads the data member quint64
+//      QQmlAbstractProfilerAdapter::featuresEnabled
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_27QQmlAbstractProfilerAdapter15featuresEnabled(
+    QQmlAbstractProfilerAdapter *self) {
+  return self->featuresEnabled;
+}
+
+//  writes the data member quint64
+//      QQmlAbstractProfilerAdapter::featuresEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlAbstractProfilerAdapter15featuresEnabled(
+    QQmlAbstractProfilerAdapter *self,
+    quint64 value) {
+  self->featuresEnabled = value;
+}
+
+//  reads the data member bool QQmlAbstractProfilerAdapter::waiting
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQmlAbstractProfilerAdapter7waiting(
+    QQmlAbstractProfilerAdapter *self) {
+  return self->waiting;
+}
+
+//  writes the data member bool QQmlAbstractProfilerAdapter::waiting
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlAbstractProfilerAdapter7waiting(
+    QQmlAbstractProfilerAdapter *self,
+    bool value) {
+  self->waiting = value;
+}
+
+//  reads the data member bool QQmlAbstractProfilerAdapter::running
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQmlAbstractProfilerAdapter7running(
+    QQmlAbstractProfilerAdapter *self) {
+  return self->running;
+}
+
+//  writes the data member bool QQmlAbstractProfilerAdapter::running
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlAbstractProfilerAdapter7running(
+    QQmlAbstractProfilerAdapter *self,
+    bool value) {
+  self->running = value;
+}
+
+#endif  // QT_CONFIG(qml_debug)
+#endif  // QT_CONFIG(qml_debug)

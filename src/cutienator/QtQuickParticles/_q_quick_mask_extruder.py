@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QQuickParticleExtruder
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,7 +56,9 @@ class QQuickMaskExtruder(QQuickParticleExtruder):
   can call so far, 10 names in all: 'metaObject', 'tr', 'extrude',
   'contains', 'source', 'sourceChanged', 'setSource', 'startMaskLoading',
   'finishMaskLoading', 'ensureInitialized'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuickMaskExtruder that
+  Python can read are attributes, 5 in all: 'm_source', 'm_lastWidth',
+  'm_lastHeight', 'm_img', 'm_mask'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -145,12 +149,79 @@ class QQuickMaskExtruder(QQuickParticleExtruder):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickMaskExtruder, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_source = Field()
+  m_lastWidth = Field()
+  m_lastHeight = Field()
+  m_img = Field()
+  m_mask = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickMaskExtruder::m_source' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickMaskExtruder. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QQuickMaskExtruder::m_source
+    address = self.uglySide.call('ritual_get_18QQuickMaskExtruder8m_source')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_lastWidth.GET
+  def _getM_lastWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickMaskExtruder::m_lastWidth'.
+    """
+    #  reads the data member int QQuickMaskExtruder::m_lastWidth
+    return self.uglySide.call('ritual_get_18QQuickMaskExtruder11m_lastWidth')
+
+  @m_lastHeight.GET
+  def _getM_lastHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickMaskExtruder::m_lastHeight'.
+    """
+    #  reads the data member int QQuickMaskExtruder::m_lastHeight
+    return self.uglySide.call(
+        'ritual_get_18QQuickMaskExtruder12m_lastHeight',
+    )
+
+  @m_img.GET
+  def _getM_img(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QQuickMaskExtruder::m_img' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickMaskExtruder. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage QQuickMaskExtruder::m_img
+    address = self.uglySide.call('ritual_get_18QQuickMaskExtruder5m_img')
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_mask.GET
+  def _getM_mask(self) -> QList[QPointF]:
+    """
+    Reads Qt's data member 'QList<QPointF> QQuickMaskExtruder::m_mask' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickMaskExtruder. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QPointF> QQuickMaskExtruder::m_mask
+    address = self.uglySide.call('ritual_get_18QQuickMaskExtruder6m_mask')
+    from ..QtCore import QPointF
+    return QList[QPointF]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -192,6 +263,74 @@ class QQuickMaskExtruder(QQuickParticleExtruder):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickMaskExtruder::m_source'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl QQuickMaskExtruder::m_source
+    self.uglySide.call(
+        'ritual_set_18QQuickMaskExtruder8m_source', self._valueOf(value),
+    )
+
+  @m_lastWidth.SET
+  def _setM_lastWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickMaskExtruder::m_lastWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastWidth', value, int)
+    #  writes the data member int QQuickMaskExtruder::m_lastWidth
+    self.uglySide.call('ritual_set_18QQuickMaskExtruder11m_lastWidth', value)
+
+  @m_lastHeight.SET
+  def _setM_lastHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickMaskExtruder::m_lastHeight'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastHeight', value, int)
+    #  writes the data member int QQuickMaskExtruder::m_lastHeight
+    self.uglySide.call(
+        'ritual_set_18QQuickMaskExtruder12m_lastHeight', value,
+    )
+
+  @m_img.SET
+  def _setM_img(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QQuickMaskExtruder::m_img'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_img', value, QImage)
+    #  writes the data member QImage QQuickMaskExtruder::m_img
+    self.uglySide.call(
+        'ritual_set_18QQuickMaskExtruder5m_img', self._valueOf(value),
+    )
+
+  @m_mask.SET
+  def _setM_mask(self, value: QList[QPointF]) -> None:
+    """
+    Writes Qt's data member 'QList<QPointF> QQuickMaskExtruder::m_mask'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if isinstance(value, (list, tuple)):
+      value = QList[QPointF](value)
+    if not isinstance(value, QList[QPointF]):
+      raise TypeException('m_mask', value, QList[QPointF])
+    #  writes the data member QList<QPointF> QQuickMaskExtruder::m_mask
+    self.uglySide.call(
+        'ritual_set_18QQuickMaskExtruder6m_mask', self._valueOf(value),
+    )
 
   @overload(QUrl)
   def setSource(self, arg: QUrl) -> None:

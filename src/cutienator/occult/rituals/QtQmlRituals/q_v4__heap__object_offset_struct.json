@@ -5,6 +5,8 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV44Heap18ObjectOffsetStructD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV44Heap18ObjectOffsetStructD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV44Heap18ObjectOffsetStructC1Ev": ["address"],
+    "ritual_ZN3QV44Heap18ObjectOffsetStructC1ERKS1_": ["address", "address"]
   }
 }

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class Elision(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::Elision that has a ritual and that
   Python can call so far, 3 names in all: 'firstSourceLocation',
   'lastSourceLocation', 'finish'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlJS::AST::Elision that Python can
+  read are attributes, 2 in all: 'next', 'commaToken'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +96,43 @@ class Elision(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::Elision, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  next = Field()
+  commaToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.GET
+  def _getNext(self) -> Optional[Elision]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::Elision *
+    QQmlJS::AST::Elision::next'.
+    """
+    #  reads the data member Elision * QQmlJS::AST::Elision::next
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST7Elision4next')
+    return Elision._cuteAt(address)
+
+  @commaToken.GET
+  def _getCommaToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Elision::commaToken' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJS::AST::Elision. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation QQmlJS::AST::Elision::commaToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST7Elision10commaToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -146,6 +181,34 @@ class Elision(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.SET
+  def _setNext(self, value: Elision) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::Elision *
+    QQmlJS::AST::Elision::next'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (Elision, NoneType)):
+      raise TypeException('next', value, Elision, NoneType)
+    #  writes the data member Elision * QQmlJS::AST::Elision::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST7Elision4next', self._addressOf(value),
+    )
+
+  @commaToken.SET
+  def _setCommaToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Elision::commaToken'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('commaToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation QQmlJS::AST::Elision::commaToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST7Elision10commaToken', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

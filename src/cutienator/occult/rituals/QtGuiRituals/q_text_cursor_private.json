@@ -59,6 +59,38 @@
     ],
     "ritual_ZN18QTextCursorPrivate12fromPositionEP20QTextDocumentPrivatei": [
       "address", "address", "int"
+    ],
+    "ritual_get_18QTextCursorPrivate4priv": ["address", "address"],
+    "ritual_set_18QTextCursorPrivate4priv": ["nothing", "address", "address"],
+    "ritual_get_18QTextCursorPrivate1x": ["double", "address"],
+    "ritual_set_18QTextCursorPrivate1x": ["nothing", "address", "double"],
+    "ritual_get_18QTextCursorPrivate8position": ["int", "address"],
+    "ritual_set_18QTextCursorPrivate8position": ["nothing", "address", "int"],
+    "ritual_get_18QTextCursorPrivate6anchor": ["int", "address"],
+    "ritual_set_18QTextCursorPrivate6anchor": ["nothing", "address", "int"],
+    "ritual_get_18QTextCursorPrivate15adjusted_anchor": ["int", "address"],
+    "ritual_set_18QTextCursorPrivate15adjusted_anchor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QTextCursorPrivate17currentCharFormat": ["int", "address"],
+    "ritual_set_18QTextCursorPrivate17currentCharFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QTextCursorPrivate16visualNavigation": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QTextCursorPrivate16visualNavigation": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QTextCursorPrivate20keepPositionOnInsert": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QTextCursorPrivate20keepPositionOnInsert": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QTextCursorPrivate7changed": ["unsigned int", "address"],
+    "ritual_set_18QTextCursorPrivate7changed": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

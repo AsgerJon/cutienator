@@ -23,6 +23,9 @@
     ],
     "ritual_drop_QtPrivate_QCaseInsensitiveLatin1Hash__matcher": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QtPrivate26QCaseInsensitiveLatin1HashC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

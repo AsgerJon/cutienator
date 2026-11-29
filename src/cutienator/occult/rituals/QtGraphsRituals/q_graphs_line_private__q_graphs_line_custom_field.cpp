@@ -19,3 +19,66 @@ void ritual_ZN18QGraphsLinePrivate22QGraphsLineCustomFieldD1Ev(
     QGraphsLinePrivate::QGraphsLineCustomField *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGraphsLinePrivate::QGraphsLineCustomField::QGraphsLineCustomField(const
+//      QGraphsLinePrivate::QGraphsLineCustomField &other)
+extern "C" Q_DECL_EXPORT
+QGraphsLinePrivate::QGraphsLineCustomField *ritual_ZN18QGraphsLinePrivate22QGraphsLineCustomFieldC1ERKS0_(
+    const QGraphsLinePrivate::QGraphsLineCustomField *other) {
+  return new QGraphsLinePrivate::QGraphsLineCustomField(*other);
+}
+
+//  reads the data member bool
+//      QGraphsLinePrivate::QGraphsLineCustomField::mainColorCustom
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QGraphsLinePrivate22QGraphsLineCustomField15mainColorCustom(
+    QGraphsLinePrivate::QGraphsLineCustomField *self) {
+  return self->mainColorCustom;
+}
+
+//  writes the data member bool
+//      QGraphsLinePrivate::QGraphsLineCustomField::mainColorCustom
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphsLinePrivate22QGraphsLineCustomField15mainColorCustom(
+    QGraphsLinePrivate::QGraphsLineCustomField *self,
+    bool value) {
+  self->mainColorCustom = value;
+}
+
+//  reads the data member bool
+//      QGraphsLinePrivate::QGraphsLineCustomField::subColorCustom
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QGraphsLinePrivate22QGraphsLineCustomField14subColorCustom(
+    QGraphsLinePrivate::QGraphsLineCustomField *self) {
+  return self->subColorCustom;
+}
+
+//  writes the data member bool
+//      QGraphsLinePrivate::QGraphsLineCustomField::subColorCustom
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphsLinePrivate22QGraphsLineCustomField14subColorCustom(
+    QGraphsLinePrivate::QGraphsLineCustomField *self,
+    bool value) {
+  self->subColorCustom = value;
+}
+
+//  reads the data member bool
+//      QGraphsLinePrivate::QGraphsLineCustomField::labelTextColorCustom
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QGraphsLinePrivate22QGraphsLineCustomField20labelTextColorCustom(
+    QGraphsLinePrivate::QGraphsLineCustomField *self) {
+  return self->labelTextColorCustom;
+}
+
+//  writes the data member bool
+//      QGraphsLinePrivate::QGraphsLineCustomField::labelTextColorCustom
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphsLinePrivate22QGraphsLineCustomField20labelTextColorCustom(
+    QGraphsLinePrivate::QGraphsLineCustomField *self,
+    bool value) {
+  self->labelTextColorCustom = value;
+}

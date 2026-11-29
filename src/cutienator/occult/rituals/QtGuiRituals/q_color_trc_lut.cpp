@@ -213,3 +213,21 @@ void ritual_drop_QColorTrcLut__std_shared_ptr_QColorTrcLut(
     std::shared_ptr<QColorTrcLut> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ushort QColorTrcLut::m_unclampedToLinear
+extern "C" Q_DECL_EXPORT
+ushort ritual_get_12QColorTrcLut19m_unclampedToLinear(QColorTrcLut *self) {
+  return self->m_unclampedToLinear;
+}
+
+//  writes the data member ushort QColorTrcLut::m_unclampedToLinear
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QColorTrcLut19m_unclampedToLinear(
+    QColorTrcLut *self,
+    ushort value) {
+  self->m_unclampedToLinear = value;
+}

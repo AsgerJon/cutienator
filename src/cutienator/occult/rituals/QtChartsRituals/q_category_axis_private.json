@@ -30,6 +30,20 @@
     ],
     "ritual_own_ZN20QCategoryAxisPrivate18initializeGraphicsEP13QGraphicsItem": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20QCategoryAxisPrivate12m_categories": ["address", "address"],
+    "ritual_set_20QCategoryAxisPrivate12m_categories": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCategoryAxisPrivate17m_categoryMinimum": [
+      "double", "address"
+    ],
+    "ritual_set_20QCategoryAxisPrivate17m_categoryMinimum": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QCategoryAxisPrivate16m_labelsPosition": ["int", "address"],
+    "ritual_set_20QCategoryAxisPrivate16m_labelsPosition": [
+      "nothing", "address", "int"
     ]
   }
 }

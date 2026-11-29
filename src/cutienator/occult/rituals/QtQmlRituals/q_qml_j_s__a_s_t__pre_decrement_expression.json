@@ -28,6 +28,18 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST22PreDecrementExpression18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST22PreDecrementExpression10expression": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST22PreDecrementExpression10expression": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST22PreDecrementExpression14decrementToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST22PreDecrementExpression14decrementToken": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlMetaObject that has a ritual and that Python can
   call so far, 6 names in all: 'isNull', 'className', 'propertyCount',
   'metaObject', 'methodReturnType', 'canConvert'. It can be made from Python,
-  in 5 ways; see '__init__'.
+  in 5 ways; see '__init__'. The data members of Qt's QQmlMetaObject that
+  Python can read are attributes, 1 in all: '_m'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,12 +155,27 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlMetaObject, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _m = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_m.GET
+  def _getM(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject * QQmlMetaObject::_m'.
+    """
+    #  reads the data member const QMetaObject * QQmlMetaObject::_m
+    address = self.uglySide.call('ritual_get_14QQmlMetaObject2_m')
+    return QMetaObject._cuteAt(address)
 
   def isNull(self) -> bool:
     """
@@ -255,6 +274,20 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @_m.SET
+  def _setM(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject * QQmlMetaObject::_m'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('_m', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject * QQmlMetaObject::_m
+    self.uglySide.call(
+        'ritual_set_14QQmlMetaObject2_m',
+        self._addressOf(value, 'QMetaObject'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,6 +295,18 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlMetaObject:
+    """
+    Gives a new QQmlMetaObject made by Qt's copy constructor: a C++
+    QQmlMetaObject of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlMetaObject(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlMetaObject:
+    """As '__copy__': C++ copies a QQmlMetaObject whole."""
+    return QQmlMetaObject(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

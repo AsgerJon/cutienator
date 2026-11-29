@@ -853,3 +853,187 @@ void ritual_list_drop_QQuickStackElement_ptr(
     QList<QQuickStackElement *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+
+//  reads the data member int QQuickStackElement::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickStackElement5index(QQuickStackElement *self) {
+  return self->index;
+}
+
+//  writes the data member int QQuickStackElement::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackElement5index(
+    QQuickStackElement *self,
+    int value) {
+  self->index = value;
+}
+
+//  reads the data member bool QQuickStackElement::init
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickStackElement4init(QQuickStackElement *self) {
+  return self->init;
+}
+
+//  writes the data member bool QQuickStackElement::init
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackElement4init(
+    QQuickStackElement *self,
+    bool value) {
+  self->init = value;
+}
+
+//  reads the data member bool QQuickStackElement::removal
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickStackElement7removal(QQuickStackElement *self) {
+  return self->removal;
+}
+
+//  writes the data member bool QQuickStackElement::removal
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackElement7removal(
+    QQuickStackElement *self,
+    bool value) {
+  self->removal = value;
+}
+
+//  reads the data member bool QQuickStackElement::ownItem
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickStackElement7ownItem(QQuickStackElement *self) {
+  return self->ownItem;
+}
+
+//  writes the data member bool QQuickStackElement::ownItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackElement7ownItem(
+    QQuickStackElement *self,
+    bool value) {
+  self->ownItem = value;
+}
+
+//  reads the data member bool QQuickStackElement::ownComponent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickStackElement12ownComponent(
+    QQuickStackElement *self) {
+  return self->ownComponent;
+}
+
+//  writes the data member bool QQuickStackElement::ownComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackElement12ownComponent(
+    QQuickStackElement *self,
+    bool value) {
+  self->ownComponent = value;
+}
+
+//  reads the data member bool QQuickStackElement::widthValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickStackElement10widthValid(QQuickStackElement *self) {
+  return self->widthValid;
+}
+
+//  writes the data member bool QQuickStackElement::widthValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackElement10widthValid(
+    QQuickStackElement *self,
+    bool value) {
+  self->widthValid = value;
+}
+
+//  reads the data member bool QQuickStackElement::heightValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickStackElement11heightValid(QQuickStackElement *self) {
+  return self->heightValid;
+}
+
+//  writes the data member bool QQuickStackElement::heightValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackElement11heightValid(
+    QQuickStackElement *self,
+    bool value) {
+  self->heightValid = value;
+}
+
+//  reads the data member QQmlComponent * QQuickStackElement::component
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_18QQuickStackElement9component(
+    QQuickStackElement *self) {
+  return self->component;
+}
+
+//  writes the data member QQmlComponent * QQuickStackElement::component
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackElement9component(
+    QQuickStackElement *self,
+    QQmlComponent *value) {
+  self->component = value;
+}
+
+//  reads the data member QQuickStackView * QQuickStackElement::view
+extern "C" Q_DECL_EXPORT
+QQuickStackView *ritual_get_18QQuickStackElement4view(
+    QQuickStackElement *self) {
+  return self->view;
+}
+
+//  writes the data member QQuickStackView * QQuickStackElement::view
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackElement4view(
+    QQuickStackElement *self,
+    QQuickStackView *value) {
+  self->view = value;
+}
+
+//  reads the data member QQuickStackView::Status QQuickStackElement::status
+extern "C" Q_DECL_EXPORT
+QQuickStackView::Status ritual_get_18QQuickStackElement6status(
+    QQuickStackElement *self) {
+  return self->status;
+}
+
+//  writes the data member QQuickStackView::Status QQuickStackElement::status
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackElement6status(
+    QQuickStackElement *self,
+    QQuickStackView::Status value) {
+  self->status = value;
+}
+
+//  reads the data member QV4::PersistentValue QQuickStackElement::properties
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_18QQuickStackElement10properties(
+    QQuickStackElement *self) {
+  return &self->properties;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QQuickStackElement::properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackElement10properties(
+    QQuickStackElement *self,
+    const QV4::PersistentValue *value) {
+  self->properties = *value;
+}
+
+//  reads the data member QV4::PersistentValue
+//      QQuickStackElement::qmlCallingContext
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_18QQuickStackElement17qmlCallingContext(
+    QQuickStackElement *self) {
+  return &self->qmlCallingContext;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QQuickStackElement::qmlCallingContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackElement17qmlCallingContext(
+    QQuickStackElement *self,
+    const QV4::PersistentValue *value) {
+  self->qmlCallingContext = *value;
+}

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +48,9 @@ class AreaAllocator(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DExtras::AreaAllocator that has a ritual and that
   Python can call so far, 4 names in all: 'allocate', 'deallocate',
-  'isEmpty', 'size'. It can be made from Python, in 1 way; see '__init__'.
+  'isEmpty', 'size'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's Qt3DExtras::AreaAllocator that Python can read are
+  attributes, 1 in all: 'm_size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,7 +62,7 @@ class AreaAllocator(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 3 the compiler refuses its ritual as it
+  3 of the 10 functions Qt declares: 3 the compiler refuses its ritual as it
   would be written here.
 
   What to expect
@@ -106,12 +111,33 @@ class AreaAllocator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DExtras::AreaAllocator, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize Qt3DExtras::AreaAllocator::m_size' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DExtras::AreaAllocator. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize Qt3DExtras::AreaAllocator::m_size
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras13AreaAllocator6m_size',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
 
   def isEmpty(self) -> bool:
     """
@@ -148,6 +174,21 @@ class AreaAllocator(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize Qt3DExtras::AreaAllocator::m_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize Qt3DExtras::AreaAllocator::m_size
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras13AreaAllocator6m_size',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +196,18 @@ class AreaAllocator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> AreaAllocator:
+    """
+    Gives a new Qt3DExtras::AreaAllocator made by Qt's copy constructor: a
+    C++ Qt3DExtras::AreaAllocator of its own, which Python owns, holding what
+    this one holds.
+    """
+    return AreaAllocator(self)
+
+  def __deepcopy__(self, memo: dict) -> AreaAllocator:
+    """As '__copy__': C++ copies a Qt3DExtras::AreaAllocator whole."""
+    return AreaAllocator(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,6 +233,29 @@ class AreaAllocator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(AreaAllocator, lambda: Rituals.call(
         'ritual_ZN10Qt3DExtras13AreaAllocatorC1ERK5QSize',
         self._valueOf(size),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: AreaAllocator) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DExtras::AreaAllocator::AreaAllocator(const Qt3DExtras::AreaAllocator
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-areaallocator.html#AreaAllocator
+
+    Parameters
+    ----------
+
+    other : AreaAllocator
+      Passed on as a value: Qt reads the C++ Qt3DExtras::AreaAllocator, which
+      stays Python's own.
+    """
+    #  Qt3DExtras::AreaAllocator::AreaAllocator(const
+    #      Qt3DExtras::AreaAllocator &other)
+    self._noteCreation(AreaAllocator, lambda: Rituals.call(
+        'ritual_ZN10Qt3DExtras13AreaAllocatorC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

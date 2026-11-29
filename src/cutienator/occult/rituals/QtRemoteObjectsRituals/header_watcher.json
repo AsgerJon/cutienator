@@ -16,6 +16,14 @@
     "ritual_ZN13HeaderWatcherC1E5QListIN2Qt11OrientationEES0_IiES4_RK25QRemoteObjectPendingReplyIS0_I8QVariantEE": [
       "address", "address", "address", "address", "address"
     ],
-    "ritual_take_HeaderWatcher": ["bool", "address", "chars", "address"]
+    "ritual_take_HeaderWatcher": ["bool", "address", "chars", "address"],
+    "ritual_get_13HeaderWatcher12orientations": ["address", "address"],
+    "ritual_set_13HeaderWatcher12orientations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13HeaderWatcher8sections": ["address", "address"],
+    "ritual_set_13HeaderWatcher8sections": ["nothing", "address", "address"],
+    "ritual_get_13HeaderWatcher5roles": ["address", "address"],
+    "ritual_set_13HeaderWatcher5roles": ["nothing", "address", "address"]
   }
 }

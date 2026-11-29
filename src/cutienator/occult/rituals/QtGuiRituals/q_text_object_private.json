@@ -9,6 +9,14 @@
     "ritual_ZNK18QTextObjectPrivate6q_funcEv": ["address", "address"],
     "ritual_ZN18QTextObjectPrivateC1EP13QTextDocument": [
       "address", "address"
+    ],
+    "ritual_get_18QTextObjectPrivate10pieceTable": ["address", "address"],
+    "ritual_set_18QTextObjectPrivate10pieceTable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QTextObjectPrivate11objectIndex": ["int", "address"],
+    "ritual_set_18QTextObjectPrivate11objectIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

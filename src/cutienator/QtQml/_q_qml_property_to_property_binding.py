@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,7 +58,10 @@ class QQmlPropertyToPropertyBinding(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlPropertyToPropertyBinding that has a ritual and
   that Python can call so far, 2 names in all: 'create', 'doConnectNotify'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QQmlPropertyToPropertyBinding that Python can read are attributes, 3
+  in all: 'engine', 'sourceObject', 'sourcePropertyIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +73,7 @@ class QQmlPropertyToPropertyBinding(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 a template.
+  1 of the 6 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -156,6 +162,14 @@ class QQmlPropertyToPropertyBinding(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPropertyToPropertyBinding, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  engine = Field()
+  sourceObject = Field()
+  sourcePropertyIndex = Field()
 
   #  Virtual Variables
 
@@ -163,9 +177,105 @@ class QQmlPropertyToPropertyBinding(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @engine.GET
+  def _getEngine(self) -> Optional[QQmlEngine]:
+    """
+    Reads Qt's data member 'QQmlEngine *
+    QQmlPropertyToPropertyBinding::engine'.
+    """
+    #  reads the data member QQmlEngine *
+    #      QQmlPropertyToPropertyBinding::engine
+    address = self.uglySide.call(
+        'ritual_get_29QQmlPropertyToPropertyBinding6engine',
+    )
+    from . import QQmlEngine
+    return QQmlEngine._cuteAt(address)
+
+  @sourceObject.GET
+  def _getSourceObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    QQmlPropertyToPropertyBinding::sourceObject'.
+    """
+    #  reads the data member QObject *
+    #      QQmlPropertyToPropertyBinding::sourceObject
+    address = self.uglySide.call(
+        'ritual_get_29QQmlPropertyToPropertyBinding12sourceObject',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @sourcePropertyIndex.GET
+  def _getSourcePropertyIndex(self) -> QQmlPropertyIndex:
+    """
+    Reads Qt's data member 'QQmlPropertyIndex
+    QQmlPropertyToPropertyBinding::sourcePropertyIndex' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlPropertyToPropertyBinding. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QQmlPropertyIndex
+    #      QQmlPropertyToPropertyBinding::sourcePropertyIndex
+    address = self.uglySide.call(
+        'ritual_get_29QQmlPropertyToPropertyBinding19sourcePropertyIndex',
+    )
+    from . import QQmlPropertyIndex
+    return QQmlPropertyIndex._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.SET
+  def _setEngine(self, value: QQmlEngine) -> None:
+    """
+    Writes Qt's data member 'QQmlEngine *
+    QQmlPropertyToPropertyBinding::engine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlEngine
+    if not isinstance(value, (QQmlEngine, NoneType)):
+      raise TypeException('engine', value, QQmlEngine, NoneType)
+    #  writes the data member QQmlEngine *
+    #      QQmlPropertyToPropertyBinding::engine
+    self.uglySide.call(
+        'ritual_set_29QQmlPropertyToPropertyBinding6engine',
+        self._addressOf(value),
+    )
+
+  @sourceObject.SET
+  def _setSourceObject(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    QQmlPropertyToPropertyBinding::sourceObject'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('sourceObject', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      QQmlPropertyToPropertyBinding::sourceObject
+    self.uglySide.call(
+        'ritual_set_29QQmlPropertyToPropertyBinding12sourceObject',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @sourcePropertyIndex.SET
+  def _setSourcePropertyIndex(self, value: QQmlPropertyIndex) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyIndex
+    QQmlPropertyToPropertyBinding::sourcePropertyIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlPropertyIndex
+    if not isinstance(value, QQmlPropertyIndex):
+      raise TypeException('sourcePropertyIndex', value, QQmlPropertyIndex)
+    #  writes the data member QQmlPropertyIndex
+    #      QQmlPropertyToPropertyBinding::sourcePropertyIndex
+    self.uglySide.call(
+        'ritual_set_29QQmlPropertyToPropertyBinding19sourcePropertyIndex',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,6 +284,18 @@ class QQmlPropertyToPropertyBinding(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlPropertyToPropertyBinding:
+    """
+    Gives a new QQmlPropertyToPropertyBinding made by Qt's copy constructor:
+    a C++ QQmlPropertyToPropertyBinding of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QQmlPropertyToPropertyBinding(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlPropertyToPropertyBinding:
+    """As '__copy__': C++ copies a QQmlPropertyToPropertyBinding whole."""
+    return QQmlPropertyToPropertyBinding(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,6 +333,30 @@ class QQmlPropertyToPropertyBinding(CuteMixin, metaclass=MetaCute):
         'ritual_ZN29QQmlPropertyToPropertyBindingC1EP10QQmlEngineRK12QQmlPr'
         'operty',
         self._addressOf(engine), self._valueOf(source),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlPropertyToPropertyBinding) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPropertyToPropertyBinding::QQmlPropertyToPropertyBinding(const
+    QQmlPropertyToPropertyBinding &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertytopropertybinding.html
+
+    Parameters
+    ----------
+
+    other : QQmlPropertyToPropertyBinding
+      Passed on as a value: Qt reads the C++ QQmlPropertyToPropertyBinding,
+      which stays Python's own.
+    """
+    #  QQmlPropertyToPropertyBinding::QQmlPropertyToPropertyBinding(const
+    #      QQmlPropertyToPropertyBinding &other)
+    self._noteCreation(QQmlPropertyToPropertyBinding, lambda: Rituals.call(
+        'ritual_ZN29QQmlPropertyToPropertyBindingC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

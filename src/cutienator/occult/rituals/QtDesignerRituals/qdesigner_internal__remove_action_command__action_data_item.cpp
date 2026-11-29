@@ -25,3 +25,49 @@ void ritual_ZN18qdesigner_internal19RemoveActionCommand14ActionDataItemD1Ev(
     qdesigner_internal::RemoveActionCommand::ActionDataItem *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::RemoveActionCommand::ActionDataItem::ActionDataItem(c
+//      onst qdesigner_internal::RemoveActionCommand::ActionDataItem &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::RemoveActionCommand::ActionDataItem *ritual_ZN18qdesigner_internal19RemoveActionCommand14ActionDataItemC1ERKS1_(
+    const qdesigner_internal::RemoveActionCommand::ActionDataItem *other) {
+  return new qdesigner_internal::RemoveActionCommand::ActionDataItem(*other);
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::RemoveActionCommand::ActionDataItem::before
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal19RemoveActionCommand14ActionDataItem6before(
+    qdesigner_internal::RemoveActionCommand::ActionDataItem *self) {
+  return self->before;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::RemoveActionCommand::ActionDataItem::before
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19RemoveActionCommand14ActionDataItem6before(
+    qdesigner_internal::RemoveActionCommand::ActionDataItem *self,
+    QAction *value) {
+  self->before = value;
+}
+
+//  reads the data member QWidget *
+//      qdesigner_internal::RemoveActionCommand::ActionDataItem::widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal19RemoveActionCommand14ActionDataItem6widget(
+    qdesigner_internal::RemoveActionCommand::ActionDataItem *self) {
+  return self->widget;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::RemoveActionCommand::ActionDataItem::widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19RemoveActionCommand14ActionDataItem6widget(
+    qdesigner_internal::RemoveActionCommand::ActionDataItem *self,
+    QWidget *value) {
+  self->widget = value;
+}

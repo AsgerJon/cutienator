@@ -16,12 +16,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QObject
 else:
@@ -50,7 +52,15 @@ class QmlSignalHandler(QV4.Heap.Object):
   Every function of Qt's QV4::Heap::QmlSignalHandler that has a ritual and
   that Python can call so far, 4 names in all: 'init', 'destroy', 'object',
   'setObject'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QV4::Heap::QmlSignalHandler that Python can read are attributes, 1 in all:
+  'signalIndex'; see the section 'NAMESPACE'.
+
+  What has no ritual
+  ------------------
+
+  1 of the 5 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -63,6 +73,9 @@ class QmlSignalHandler(QV4.Heap.Object):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::QmlSignalHandler.
+  - Each name of Qt's QV4::Heap::QmlSignalHandler that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -82,12 +95,28 @@ class QmlSignalHandler(QV4.Heap.Object):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::QmlSignalHandler, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  signalIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @signalIndex.GET
+  def _getSignalIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::Heap::QmlSignalHandler::signalIndex'.
+    """
+    #  reads the data member int QV4::Heap::QmlSignalHandler::signalIndex
+    return self.uglySide.call(
+        'ritual_get_3QV44Heap16QmlSignalHandler11signalIndex',
+    )
 
   def object(self) -> Optional[QObject]:
     """
@@ -113,6 +142,19 @@ class QmlSignalHandler(QV4.Heap.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @signalIndex.SET
+  def _setSignalIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::Heap::QmlSignalHandler::signalIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('signalIndex', value, int)
+    #  writes the data member int QV4::Heap::QmlSignalHandler::signalIndex
+    self.uglySide.call(
+        'ritual_set_3QV44Heap16QmlSignalHandler11signalIndex', value,
+    )
 
   @overload(QObject)
   @overload(NoneType)
@@ -147,6 +189,19 @@ class QmlSignalHandler(QV4.Heap.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::QmlSignalHandler::QmlSignalHandler()': the compiler
+    refuses its ritual as it would be written here: call to deleted function
+    'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.QmlSignalHandler.__init__' has no cute function yet. "
+        "Qt's 'QV4::Heap::QmlSignalHandler::QmlSignalHandler()': the "
+        "compiler refuses its ritual as it would be written here: call to "
+        "deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

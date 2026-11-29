@@ -15,14 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..QtCore import Qt
+from ..QtGui import QRhi
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QSize
-  from ..QtGui import QRhi, QRhiResourceUpdateBatch
+  from ..QtGui import QRhiResourceUpdateBatch
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,7 +51,11 @@ class QVideoWindowPrivate(CuteMixin, metaclass=MetaCute):
   Python can call so far, 8 names in all: 'canRender', 'rhi', 'init',
   'render', 'resizeSwapChain', 'releaseSwapChain', 'updateTextures',
   'updateSubtitle'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QVideoWindowPrivate that Python can read are attributes, 12 in all: 'q',
+  'aspectRatioMode', 'backingStore', 'm_vertexBufReady', 'm_graphicsApi',
+  'initialized', 'isExposed', 'm_useRhi', 'm_hasSwapChain',
+  'm_subtitleDirty', 'm_hasSubtitle', 'format'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +102,156 @@ class QVideoWindowPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVideoWindowPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q = Field()
+  aspectRatioMode = Field()
+  backingStore = Field()
+  m_vertexBufReady = Field()
+  m_graphicsApi = Field()
+  initialized = Field()
+  isExposed = Field()
+  m_useRhi = Field()
+  m_hasSwapChain = Field()
+  m_subtitleDirty = Field()
+  m_hasSubtitle = Field()
+  format = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q.GET
+  def _getQ(self) -> Optional[QVideoWindow]:
+    """
+    Reads Qt's data member 'QVideoWindow * QVideoWindowPrivate::q'.
+    """
+    #  reads the data member QVideoWindow * QVideoWindowPrivate::q
+    address = self.uglySide.call('ritual_get_19QVideoWindowPrivate1q')
+    from . import QVideoWindow
+    return QVideoWindow._cuteAt(address)
+
+  @aspectRatioMode.GET
+  def _getAspectRatioMode(self) -> Qt.AspectRatioMode:
+    """
+    Reads Qt's data member 'Qt::AspectRatioMode
+    QVideoWindowPrivate::aspectRatioMode'.
+    """
+    #  reads the data member Qt::AspectRatioMode
+    #      QVideoWindowPrivate::aspectRatioMode
+    return Qt.AspectRatioMode(self.uglySide.call(
+        'ritual_get_19QVideoWindowPrivate15aspectRatioMode',
+    ))
+
+  @backingStore.GET
+  def _getBackingStore(self) -> Optional[QBackingStore]:
+    """
+    Reads Qt's data member 'QBackingStore *
+    QVideoWindowPrivate::backingStore'.
+    """
+    #  reads the data member QBackingStore *
+    #      QVideoWindowPrivate::backingStore
+    address = self.uglySide.call(
+        'ritual_get_19QVideoWindowPrivate12backingStore',
+    )
+    from ..QtGui import QBackingStore
+    return QBackingStore._cuteAt(address)
+
+  @m_vertexBufReady.GET
+  def _getM_vertexBufReady(self) -> bool:
+    """
+    Reads Qt's data member 'bool QVideoWindowPrivate::m_vertexBufReady'.
+    """
+    #  reads the data member bool QVideoWindowPrivate::m_vertexBufReady
+    return self.uglySide.call(
+        'ritual_get_19QVideoWindowPrivate16m_vertexBufReady',
+    )
+
+  @m_graphicsApi.GET
+  def _getM_graphicsApi(self) -> QRhi.Implementation:
+    """
+    Reads Qt's data member 'QRhi::Implementation
+    QVideoWindowPrivate::m_graphicsApi'.
+    """
+    #  reads the data member QRhi::Implementation
+    #      QVideoWindowPrivate::m_graphicsApi
+    return QRhi.Implementation(self.uglySide.call(
+        'ritual_get_19QVideoWindowPrivate13m_graphicsApi',
+    ))
+
+  @initialized.GET
+  def _getInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QVideoWindowPrivate::initialized'.
+    """
+    #  reads the data member bool QVideoWindowPrivate::initialized
+    return self.uglySide.call(
+        'ritual_get_19QVideoWindowPrivate11initialized',
+    )
+
+  @isExposed.GET
+  def _getIsExposed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QVideoWindowPrivate::isExposed'.
+    """
+    #  reads the data member bool QVideoWindowPrivate::isExposed
+    return self.uglySide.call('ritual_get_19QVideoWindowPrivate9isExposed')
+
+  @m_useRhi.GET
+  def _getM_useRhi(self) -> bool:
+    """
+    Reads Qt's data member 'bool QVideoWindowPrivate::m_useRhi'.
+    """
+    #  reads the data member bool QVideoWindowPrivate::m_useRhi
+    return self.uglySide.call('ritual_get_19QVideoWindowPrivate8m_useRhi')
+
+  @m_hasSwapChain.GET
+  def _getM_hasSwapChain(self) -> bool:
+    """
+    Reads Qt's data member 'bool QVideoWindowPrivate::m_hasSwapChain'.
+    """
+    #  reads the data member bool QVideoWindowPrivate::m_hasSwapChain
+    return self.uglySide.call(
+        'ritual_get_19QVideoWindowPrivate14m_hasSwapChain',
+    )
+
+  @m_subtitleDirty.GET
+  def _getM_subtitleDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QVideoWindowPrivate::m_subtitleDirty'.
+    """
+    #  reads the data member bool QVideoWindowPrivate::m_subtitleDirty
+    return self.uglySide.call(
+        'ritual_get_19QVideoWindowPrivate15m_subtitleDirty',
+    )
+
+  @m_hasSubtitle.GET
+  def _getM_hasSubtitle(self) -> bool:
+    """
+    Reads Qt's data member 'bool QVideoWindowPrivate::m_hasSubtitle'.
+    """
+    #  reads the data member bool QVideoWindowPrivate::m_hasSubtitle
+    return self.uglySide.call(
+        'ritual_get_19QVideoWindowPrivate13m_hasSubtitle',
+    )
+
+  @format.GET
+  def _getFormat(self) -> QVideoFrameFormat:
+    """
+    Reads Qt's data member 'QVideoFrameFormat QVideoWindowPrivate::format' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QVideoWindowPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVideoFrameFormat QVideoWindowPrivate::format
+    address = self.uglySide.call('ritual_get_19QVideoWindowPrivate6format')
+    from . import QVideoFrameFormat
+    return QVideoFrameFormat._cuteInside(address, self)
 
   def canRender(self) -> bool:
     """
@@ -125,12 +277,173 @@ class QVideoWindowPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QRhi *QVideoWindowPrivate::rhi() const
     address = self.uglySide.call('ritual_ZNK19QVideoWindowPrivate3rhiEv')
-    from ..QtGui import QRhi
     return QRhi._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q.SET
+  def _setQ(self, value: QVideoWindow) -> None:
+    """
+    Writes Qt's data member 'QVideoWindow * QVideoWindowPrivate::q'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVideoWindow
+    if not isinstance(value, (QVideoWindow, NoneType)):
+      raise TypeException('q', value, QVideoWindow, NoneType)
+    #  writes the data member QVideoWindow * QVideoWindowPrivate::q
+    self.uglySide.call(
+        'ritual_set_19QVideoWindowPrivate1q', self._addressOf(value),
+    )
+
+  @aspectRatioMode.SET
+  def _setAspectRatioMode(self, value: Qt.AspectRatioMode) -> None:
+    """
+    Writes Qt's data member 'Qt::AspectRatioMode
+    QVideoWindowPrivate::aspectRatioMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.AspectRatioMode):
+      raise TypeException('aspectRatioMode', value, Qt.AspectRatioMode)
+    #  writes the data member Qt::AspectRatioMode
+    #      QVideoWindowPrivate::aspectRatioMode
+    self.uglySide.call(
+        'ritual_set_19QVideoWindowPrivate15aspectRatioMode', value.value,
+    )
+
+  @backingStore.SET
+  def _setBackingStore(self, value: QBackingStore) -> None:
+    """
+    Writes Qt's data member 'QBackingStore *
+    QVideoWindowPrivate::backingStore'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QBackingStore
+    if not isinstance(value, (QBackingStore, NoneType)):
+      raise TypeException('backingStore', value, QBackingStore, NoneType)
+    #  writes the data member QBackingStore *
+    #      QVideoWindowPrivate::backingStore
+    self.uglySide.call(
+        'ritual_set_19QVideoWindowPrivate12backingStore',
+        self._addressOf(value),
+    )
+
+  @m_vertexBufReady.SET
+  def _setM_vertexBufReady(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QVideoWindowPrivate::m_vertexBufReady'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_vertexBufReady', value, bool)
+    #  writes the data member bool QVideoWindowPrivate::m_vertexBufReady
+    self.uglySide.call(
+        'ritual_set_19QVideoWindowPrivate16m_vertexBufReady', value,
+    )
+
+  @m_graphicsApi.SET
+  def _setM_graphicsApi(self, value: QRhi.Implementation) -> None:
+    """
+    Writes Qt's data member 'QRhi::Implementation
+    QVideoWindowPrivate::m_graphicsApi'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhi.Implementation):
+      raise TypeException('m_graphicsApi', value, QRhi.Implementation)
+    #  writes the data member QRhi::Implementation
+    #      QVideoWindowPrivate::m_graphicsApi
+    self.uglySide.call(
+        'ritual_set_19QVideoWindowPrivate13m_graphicsApi', value.value,
+    )
+
+  @initialized.SET
+  def _setInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QVideoWindowPrivate::initialized'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('initialized', value, bool)
+    #  writes the data member bool QVideoWindowPrivate::initialized
+    self.uglySide.call(
+        'ritual_set_19QVideoWindowPrivate11initialized', value,
+    )
+
+  @isExposed.SET
+  def _setIsExposed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QVideoWindowPrivate::isExposed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isExposed', value, bool)
+    #  writes the data member bool QVideoWindowPrivate::isExposed
+    self.uglySide.call('ritual_set_19QVideoWindowPrivate9isExposed', value)
+
+  @m_useRhi.SET
+  def _setM_useRhi(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QVideoWindowPrivate::m_useRhi'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useRhi', value, bool)
+    #  writes the data member bool QVideoWindowPrivate::m_useRhi
+    self.uglySide.call('ritual_set_19QVideoWindowPrivate8m_useRhi', value)
+
+  @m_hasSwapChain.SET
+  def _setM_hasSwapChain(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QVideoWindowPrivate::m_hasSwapChain'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasSwapChain', value, bool)
+    #  writes the data member bool QVideoWindowPrivate::m_hasSwapChain
+    self.uglySide.call(
+        'ritual_set_19QVideoWindowPrivate14m_hasSwapChain', value,
+    )
+
+  @m_subtitleDirty.SET
+  def _setM_subtitleDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QVideoWindowPrivate::m_subtitleDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_subtitleDirty', value, bool)
+    #  writes the data member bool QVideoWindowPrivate::m_subtitleDirty
+    self.uglySide.call(
+        'ritual_set_19QVideoWindowPrivate15m_subtitleDirty', value,
+    )
+
+  @m_hasSubtitle.SET
+  def _setM_hasSubtitle(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QVideoWindowPrivate::m_hasSubtitle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasSubtitle', value, bool)
+    #  writes the data member bool QVideoWindowPrivate::m_hasSubtitle
+    self.uglySide.call(
+        'ritual_set_19QVideoWindowPrivate13m_hasSubtitle', value,
+    )
+
+  @format.SET
+  def _setFormat(self, value: QVideoFrameFormat) -> None:
+    """
+    Writes Qt's data member 'QVideoFrameFormat QVideoWindowPrivate::format'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVideoFrameFormat
+    if not isinstance(value, QVideoFrameFormat):
+      raise TypeException('format', value, QVideoFrameFormat)
+    #  writes the data member QVideoFrameFormat QVideoWindowPrivate::format
+    self.uglySide.call(
+        'ritual_set_19QVideoWindowPrivate6format', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

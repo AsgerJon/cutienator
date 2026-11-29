@@ -83,6 +83,34 @@
     ],
     "ritual_own_ZN12PieSliceItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_12PieSliceItem6m_data": ["address", "address"],
+    "ritual_set_12PieSliceItem6m_data": ["nothing", "address", "address"],
+    "ritual_get_12PieSliceItem14m_boundingRect": ["address", "address"],
+    "ritual_set_12PieSliceItem14m_boundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12PieSliceItem11m_slicePath": ["address", "address"],
+    "ritual_set_12PieSliceItem11m_slicePath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12PieSliceItem14m_labelArmPath": ["address", "address"],
+    "ritual_set_12PieSliceItem14m_labelArmPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12PieSliceItem15m_labelTextRect": ["address", "address"],
+    "ritual_set_12PieSliceItem15m_labelTextRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12PieSliceItem9m_hovered": ["bool", "address"],
+    "ritual_set_12PieSliceItem9m_hovered": ["nothing", "address", "bool"],
+    "ritual_get_12PieSliceItem11m_labelItem": ["address", "address"],
+    "ritual_set_12PieSliceItem11m_labelItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12PieSliceItem14m_mousePressed": ["bool", "address"],
+    "ritual_set_12PieSliceItem14m_mousePressed": [
+      "nothing", "address", "bool"
     ]
   }
 }

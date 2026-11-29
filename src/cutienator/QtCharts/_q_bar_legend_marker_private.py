@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QBarLegendMarkerPrivate(QLegendMarkerPrivate):
   Every function of Qt's QBarLegendMarkerPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'series',
   'relatedObject', 'updated', 'q_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QBarLegendMarkerPrivate that
+  Python can read are attributes, 3 in all: 'q_ptr', 'm_series', 'm_barset';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,12 +161,60 @@ class QBarLegendMarkerPrivate(QLegendMarkerPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBarLegendMarkerPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_series = Field()
+  m_barset = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QBarLegendMarker]:
+    """
+    Reads Qt's data member 'QBarLegendMarker *
+    QBarLegendMarkerPrivate::q_ptr'.
+    """
+    #  reads the data member QBarLegendMarker *
+    #      QBarLegendMarkerPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_23QBarLegendMarkerPrivate5q_ptr',
+    )
+    from . import QBarLegendMarker
+    return QBarLegendMarker._cuteAt(address)
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QAbstractBarSeries]:
+    """
+    Reads Qt's data member 'QAbstractBarSeries *
+    QBarLegendMarkerPrivate::m_series'.
+    """
+    #  reads the data member QAbstractBarSeries *
+    #      QBarLegendMarkerPrivate::m_series
+    address = self.uglySide.call(
+        'ritual_get_23QBarLegendMarkerPrivate8m_series',
+    )
+    from . import QAbstractBarSeries
+    return QAbstractBarSeries._cuteAt(address)
+
+  @m_barset.GET
+  def _getM_barset(self) -> Optional[QBarSet]:
+    """
+    Reads Qt's data member 'QBarSet * QBarLegendMarkerPrivate::m_barset'.
+    """
+    #  reads the data member QBarSet * QBarLegendMarkerPrivate::m_barset
+    address = self.uglySide.call(
+        'ritual_get_23QBarLegendMarkerPrivate8m_barset',
+    )
+    from . import QBarSet
+    return QBarSet._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -189,6 +241,54 @@ class QBarLegendMarkerPrivate(QLegendMarkerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QBarLegendMarker) -> None:
+    """
+    Writes Qt's data member 'QBarLegendMarker *
+    QBarLegendMarkerPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QBarLegendMarker
+    if not isinstance(value, (QBarLegendMarker, NoneType)):
+      raise TypeException('q_ptr', value, QBarLegendMarker, NoneType)
+    #  writes the data member QBarLegendMarker *
+    #      QBarLegendMarkerPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_23QBarLegendMarkerPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_series.SET
+  def _setM_series(self, value: QAbstractBarSeries) -> None:
+    """
+    Writes Qt's data member 'QAbstractBarSeries *
+    QBarLegendMarkerPrivate::m_series'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractBarSeries
+    if not isinstance(value, (QAbstractBarSeries, NoneType)):
+      raise TypeException('m_series', value, QAbstractBarSeries, NoneType)
+    #  writes the data member QAbstractBarSeries *
+    #      QBarLegendMarkerPrivate::m_series
+    self.uglySide.call(
+        'ritual_set_23QBarLegendMarkerPrivate8m_series',
+        self._addressOf(value),
+    )
+
+  @m_barset.SET
+  def _setM_barset(self, value: QBarSet) -> None:
+    """
+    Writes Qt's data member 'QBarSet * QBarLegendMarkerPrivate::m_barset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QBarSet
+    if not isinstance(value, (QBarSet, NoneType)):
+      raise TypeException('m_barset', value, QBarSet, NoneType)
+    #  writes the data member QBarSet * QBarLegendMarkerPrivate::m_barset
+    self.uglySide.call(
+        'ritual_set_23QBarLegendMarkerPrivate8m_barset',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

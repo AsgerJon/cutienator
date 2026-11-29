@@ -167,6 +167,18 @@ class QLottieFillEffect(QLottieBase):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLottieFillEffect:
+    """
+    Gives a new QLottieFillEffect made by Qt's copy constructor: a C++
+    QLottieFillEffect of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLottieFillEffect(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieFillEffect:
+    """As '__copy__': C++ copies a QLottieFillEffect whole."""
+    return QLottieFillEffect(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

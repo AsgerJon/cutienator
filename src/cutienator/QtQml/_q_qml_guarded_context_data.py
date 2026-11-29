@@ -15,12 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlGuardedContextData(CuteMixin, metaclass=MetaCute):
@@ -33,7 +39,9 @@ class QQmlGuardedContextData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlGuardedContextData that has a ritual and that
   Python can call so far, 4 names in all: 'isNull', 'next', 'reset',
-  'unlink'. It can be made from Python, in 1 way; see '__init__'.
+  'unlink'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQmlGuardedContextData that Python can read are attributes,
+  1 in all: 'm_next'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,6 +73,9 @@ class QQmlGuardedContextData(CuteMixin, metaclass=MetaCute):
     operator Python has no name for.
   - Qt's 'QQmlContextData *QQmlGuardedContextData::operator->() const': an
     operator Python has no name for.
+  - Qt's 'reads the data member QQmlGuardedContextData **
+    QQmlGuardedContextData::m_prev': gives a type Python has no way to take
+    yet.
 
   What has no ritual
   ------------------
@@ -104,12 +115,31 @@ class QQmlGuardedContextData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlGuardedContextData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_next = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_next.GET
+  def _getM_next(self) -> Optional[QQmlGuardedContextData]:
+    """
+    Reads Qt's data member 'QQmlGuardedContextData *
+    QQmlGuardedContextData::m_next'.
+    """
+    #  reads the data member QQmlGuardedContextData *
+    #      QQmlGuardedContextData::m_next
+    address = self.uglySide.call(
+        'ritual_get_22QQmlGuardedContextData6m_next',
+    )
+    return QQmlGuardedContextData._cuteAt(address)
 
   def isNull(self) -> bool:
     """
@@ -141,6 +171,21 @@ class QQmlGuardedContextData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_next.SET
+  def _setM_next(self, value: QQmlGuardedContextData) -> None:
+    """
+    Writes Qt's data member 'QQmlGuardedContextData *
+    QQmlGuardedContextData::m_next'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlGuardedContextData, NoneType)):
+      raise TypeException('m_next', value, QQmlGuardedContextData, NoneType)
+    #  writes the data member QQmlGuardedContextData *
+    #      QQmlGuardedContextData::m_next
+    self.uglySide.call(
+        'ritual_set_22QQmlGuardedContextData6m_next', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

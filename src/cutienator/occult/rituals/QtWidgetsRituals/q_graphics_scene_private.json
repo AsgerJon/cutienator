@@ -130,6 +130,348 @@
     ],
     "ritual_ZN21QGraphicsScenePrivate35updateInputMethodSensitivityInViewsEv": [
       "nothing", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate18changedSignalIndex": [
+      "int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate18changedSignalIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate22processDirtyItemsIndex": [
+      "int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate22processDirtyItemsIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate16polishItemsIndex": [
+      "int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate16polishItemsIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate11indexMethod": ["int", "address"],
+    "ritual_set_21QGraphicsScenePrivate11indexMethod": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate5index": ["address", "address"],
+    "ritual_set_21QGraphicsScenePrivate5index": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate13lastItemCount": ["int", "address"],
+    "ritual_set_21QGraphicsScenePrivate13lastItemCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate9sceneRect": ["address", "address"],
+    "ritual_set_21QGraphicsScenePrivate9sceneRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate12hasSceneRect": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate12hasSceneRect": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate29dirtyGrowingItemsBoundingRect": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate29dirtyGrowingItemsBoundingRect": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate9updateAll": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate9updateAll": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate17calledEmitUpdated": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate17calledEmitUpdated": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate24processDirtyItemsEmitted": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate24processDirtyItemsEmitted": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate21needSortTopLevelItems": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate21needSortTopLevelItems": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate27holesInTopLevelSiblingIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate27holesInTopLevelSiblingIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate26topLevelSequentialOrdering": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate26topLevelSequentialOrdering": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate32scenePosDescendantsUpdatePending": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate32scenePosDescendantsUpdatePending": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate11stickyFocus": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate11stickyFocus": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate8hasFocus": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate8hasFocus": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate40lastMouseGrabberItemHasImplicitMouseGrab": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate40lastMouseGrabberItemHasImplicitMouseGrab": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate25allItemsIgnoreHoverEvents": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate25allItemsIgnoreHoverEvents": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate24allItemsUseDefaultCursor": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate24allItemsUseDefaultCursor": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate22painterStateProtection": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate22painterStateProtection": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate16sortCacheEnabled": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate16sortCacheEnabled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate25allItemsIgnoreTouchEvents": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate25allItemsIgnoreTouchEvents": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate12focusOnTouch": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate12focusOnTouch": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate7padding": ["unsigned int", "address"],
+    "ritual_set_21QGraphicsScenePrivate7padding": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate17minimumRenderSize": [
+      "double", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate17minimumRenderSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QGraphicsScenePrivate24growingItemsBoundingRect": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate24growingItemsBoundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate13selectionArea": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate13selectionArea": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate17selectionChanging": [
+      "int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate17selectionChanging": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate15unpolishedItems": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate15unpolishedItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate13topLevelItems": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate13topLevelItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate15backgroundBrush": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate15backgroundBrush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate15foregroundBrush": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate15foregroundBrush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate10rectAdjust": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate10rectAdjust": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate9focusItem": ["address", "address"],
+    "ritual_set_21QGraphicsScenePrivate9focusItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate13lastFocusItem": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate13lastFocusItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate16passiveFocusItem": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate16passiveFocusItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate13tabFocusFirst": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate13tabFocusFirst": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate11activePanel": ["address", "address"],
+    "ritual_set_21QGraphicsScenePrivate11activePanel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate15lastActivePanel": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate15lastActivePanel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate18activationRefCount": [
+      "int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate18activationRefCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate23childExplicitActivation": [
+      "int", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate23childExplicitActivation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate12popupWidgets": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate12popupWidgets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate20lastMouseGrabberItem": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate20lastMouseGrabberItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate17mouseGrabberItems": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate17mouseGrabberItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate20keyboardGrabberItems": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate20keyboardGrabberItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate12dragDropItem": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate12dragDropItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate11enterWidget": ["address", "address"],
+    "ritual_set_21QGraphicsScenePrivate11enterWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate14lastDropAction": ["int", "address"],
+    "ritual_set_21QGraphicsScenePrivate14lastDropAction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QGraphicsScenePrivate21cachedItemsUnderMouse": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate21cachedItemsUnderMouse": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate10hoverItems": ["address", "address"],
+    "ritual_set_21QGraphicsScenePrivate10hoverItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate17lastSceneMousePos": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate17lastSceneMousePos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate5views": ["address", "address"],
+    "ritual_set_21QGraphicsScenePrivate5views": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate5style": ["address", "address"],
+    "ritual_set_21QGraphicsScenePrivate5style": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate4font": ["address", "address"],
+    "ritual_set_21QGraphicsScenePrivate4font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate7palette": ["address", "address"],
+    "ritual_set_21QGraphicsScenePrivate7palette": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate14styleOptionTmp": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate14styleOptionTmp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate23sceneCurrentTouchPoints": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate23sceneCurrentTouchPoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate19itemForTouchPointId": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate19itemForTouchPointId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate17cachedTargetItems": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate17cachedTargetItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate11modalPanels": ["address", "address"],
+    "ritual_set_21QGraphicsScenePrivate11modalPanels": [
+      "nothing", "address", "address"
     ]
   }
 }

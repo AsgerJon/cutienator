@@ -1241,3 +1241,39 @@ void ritual_own_ZN27QDeclarativePolylineMapItem12updatePolishEv(
     QDeclarativePolylineMapItem *self) {
   static_cast<OwnQDeclarativePolylineMapItem *>(self)->OwnQDeclarativePolylineMapItem::updatePolish();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoPath QDeclarativePolylineMapItem::m_geopath
+extern "C" Q_DECL_EXPORT
+QGeoPath *ritual_get_27QDeclarativePolylineMapItem9m_geopath(
+    QDeclarativePolylineMapItem *self) {
+  return &self->m_geopath;
+}
+
+//  writes the data member QGeoPath QDeclarativePolylineMapItem::m_geopath
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativePolylineMapItem9m_geopath(
+    QDeclarativePolylineMapItem *self,
+    const QGeoPath *value) {
+  self->m_geopath = *value;
+}
+
+//  reads the data member bool
+//      QDeclarativePolylineMapItem::m_updatingGeometry
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QDeclarativePolylineMapItem18m_updatingGeometry(
+    QDeclarativePolylineMapItem *self) {
+  return self->m_updatingGeometry;
+}
+
+//  writes the data member bool
+//      QDeclarativePolylineMapItem::m_updatingGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativePolylineMapItem18m_updatingGeometry(
+    QDeclarativePolylineMapItem *self,
+    bool value) {
+  self->m_updatingGeometry = value;
+}

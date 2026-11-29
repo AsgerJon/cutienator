@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QAbstractFileEngineIterator, QDir, QDirListing, QStringList
@@ -39,6 +41,8 @@ class QResourceFileEngineIterator(QAbstractFileEngineIterator):
   Every function of Qt's QResourceFileEngineIterator that has a ritual and
   that Python can call so far, 3 names in all: 'advance', 'currentFileName',
   'currentFileInfo'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QResourceFileEngineIterator that Python can read
+  are attributes, 2 in all: 'entries', 'index'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,12 +85,43 @@ class QResourceFileEngineIterator(QAbstractFileEngineIterator):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QResourceFileEngineIterator, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  entries = Field()
+  index = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @entries.GET
+  def _getEntries(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QResourceFileEngineIterator::entries'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QResourceFileEngineIterator. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QStringList QResourceFileEngineIterator::entries
+    address = self.uglySide.call(
+        'ritual_get_27QResourceFileEngineIterator7entries',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QResourceFileEngineIterator::index'.
+    """
+    #  reads the data member int QResourceFileEngineIterator::index
+    return self.uglySide.call(
+        'ritual_get_27QResourceFileEngineIterator5index',
+    )
 
   def currentFileName(self) -> str:
     """
@@ -135,6 +170,37 @@ class QResourceFileEngineIterator(QAbstractFileEngineIterator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @entries.SET
+  def _setEntries(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QResourceFileEngineIterator::entries'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('entries', value, QStringList)
+    #  writes the data member QStringList
+    #      QResourceFileEngineIterator::entries
+    self.uglySide.call(
+        'ritual_set_27QResourceFileEngineIterator7entries',
+        self._valueOf(value),
+    )
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QResourceFileEngineIterator::index'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QResourceFileEngineIterator::index
+    self.uglySide.call(
+        'ritual_set_27QResourceFileEngineIterator5index', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

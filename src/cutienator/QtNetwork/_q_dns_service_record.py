@@ -166,6 +166,18 @@ class QDnsServiceRecord(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDnsServiceRecord:
+    """
+    Gives a new QDnsServiceRecord made by Qt's copy constructor: a C++
+    QDnsServiceRecord of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDnsServiceRecord(self)
+
+  def __deepcopy__(self, memo: dict) -> QDnsServiceRecord:
+    """As '__copy__': C++ copies a QDnsServiceRecord whole."""
+    return QDnsServiceRecord(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

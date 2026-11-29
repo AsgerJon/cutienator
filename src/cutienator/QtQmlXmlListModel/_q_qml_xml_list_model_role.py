@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -46,7 +48,9 @@ class QQmlXmlListModelRole(QObject):
   'setName', 'elementName', 'setElementName', 'attributeName',
   'setAttributeName', 'isValid', 'nameChanged', 'elementNameChanged',
   'attributeNameChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlXmlListModelRole that Python can
+  read are attributes, 3 in all: 'm_name', 'm_elementName',
+  'm_attributeName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +148,48 @@ class QQmlXmlListModelRole(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlXmlListModelRole, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_name = Field()
+  m_elementName = Field()
+  m_attributeName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlXmlListModelRole::m_name'.
+    """
+    #  reads the data member QString QQmlXmlListModelRole::m_name
+    return self.uglySide.call('ritual_get_20QQmlXmlListModelRole6m_name')
+
+  @m_elementName.GET
+  def _getM_elementName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlXmlListModelRole::m_elementName'.
+    """
+    #  reads the data member QString QQmlXmlListModelRole::m_elementName
+    return self.uglySide.call(
+        'ritual_get_20QQmlXmlListModelRole13m_elementName',
+    )
+
+  @m_attributeName.GET
+  def _getM_attributeName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlXmlListModelRole::m_attributeName'.
+    """
+    #  reads the data member QString QQmlXmlListModelRole::m_attributeName
+    return self.uglySide.call(
+        'ritual_get_20QQmlXmlListModelRole15m_attributeName',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -235,6 +275,43 @@ class QQmlXmlListModelRole(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlXmlListModelRole::m_name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QQmlXmlListModelRole::m_name
+    self.uglySide.call('ritual_set_20QQmlXmlListModelRole6m_name', value)
+
+  @m_elementName.SET
+  def _setM_elementName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlXmlListModelRole::m_elementName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_elementName', value, str)
+    #  writes the data member QString QQmlXmlListModelRole::m_elementName
+    self.uglySide.call(
+        'ritual_set_20QQmlXmlListModelRole13m_elementName', value,
+    )
+
+  @m_attributeName.SET
+  def _setM_attributeName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlXmlListModelRole::m_attributeName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attributeName', value, str)
+    #  writes the data member QString QQmlXmlListModelRole::m_attributeName
+    self.uglySide.call(
+        'ritual_set_20QQmlXmlListModelRole15m_attributeName', value,
+    )
 
   @overload(str)
   def setName(self, name: str) -> None:
@@ -376,3 +453,16 @@ class QQmlXmlListModelRole(QObject):
     self.uglySide.call(
         'ritual_ZN20QQmlXmlListModelRole20attributeNameChangedEv',
     )
+
+
+#  Qt's 'QList<QQmlXmlListModelRole *>': the list of QQmlXmlListModelRole,
+#  which 'QList[QQmlXmlListModelRole]' gives. It is made here, so that there
+#  is one as soon as there can be a QQmlXmlListModelRole.
+QList.createKind(
+    QQmlXmlListModelRole, 'address',
+    make='ritual_list_make_QQmlXmlListModelRole_ptr',
+    add='ritual_list_add_QQmlXmlListModelRole_ptr',
+    size='ritual_list_size_QQmlXmlListModelRole_ptr',
+    at='ritual_list_at_QQmlXmlListModelRole_ptr',
+    drop='ritual_list_drop_QQmlXmlListModelRole_ptr',
+)

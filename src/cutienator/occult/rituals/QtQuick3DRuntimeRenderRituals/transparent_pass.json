@@ -11,6 +11,18 @@
     ],
     "ritual_ZNK15TransparentPass8passTypeEv": ["int", "address"],
     "ritual_ZN15TransparentPass13resetForFrameEv": ["nothing", "address"],
-    "ritual_ZN15TransparentPassD1Ev": ["nothing", "address"]
+    "ritual_ZN15TransparentPassD1Ev": ["nothing", "address"],
+    "ritual_get_15TransparentPass24sortedTransparentObjects": [
+      "address", "address"
+    ],
+    "ritual_set_15TransparentPass24sortedTransparentObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15TransparentPass2ps": ["address", "address"],
+    "ritual_set_15TransparentPass2ps": ["nothing", "address", "address"],
+    "ritual_get_15TransparentPass14shaderFeatures": ["address", "address"],
+    "ritual_set_15TransparentPass14shaderFeatures": [
+      "nothing", "address", "address"
+    ]
   }
 }

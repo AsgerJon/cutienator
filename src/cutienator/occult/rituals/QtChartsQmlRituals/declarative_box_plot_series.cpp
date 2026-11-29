@@ -377,3 +377,57 @@ void ritual_drop_DeclarativeBoxPlotSeries__QQmlListProperty_QObject(
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_boxplot_chart)
+#include <QtGui/qimage.h>
+
+//  reads the data member DeclarativeAxes * DeclarativeBoxPlotSeries::m_axes
+extern "C" Q_DECL_EXPORT
+DeclarativeAxes *ritual_get_24DeclarativeBoxPlotSeries6m_axes(
+    DeclarativeBoxPlotSeries *self) {
+  return self->m_axes;
+}
+
+//  writes the data member DeclarativeAxes * DeclarativeBoxPlotSeries::m_axes
+extern "C" Q_DECL_EXPORT
+void ritual_set_24DeclarativeBoxPlotSeries6m_axes(
+    DeclarativeBoxPlotSeries *self,
+    DeclarativeAxes *value) {
+  self->m_axes = value;
+}
+
+//  reads the data member QString DeclarativeBoxPlotSeries::m_brushFilename
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24DeclarativeBoxPlotSeries15m_brushFilename(
+    DeclarativeBoxPlotSeries *self) {
+  return new QString(self->m_brushFilename);
+}
+
+//  writes the data member QString DeclarativeBoxPlotSeries::m_brushFilename
+extern "C" Q_DECL_EXPORT
+void ritual_set_24DeclarativeBoxPlotSeries15m_brushFilename(
+    DeclarativeBoxPlotSeries *self,
+    const QString *value) {
+  self->m_brushFilename = *value;
+}
+
+//  reads the data member QImage DeclarativeBoxPlotSeries::m_brushImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_24DeclarativeBoxPlotSeries12m_brushImage(
+    DeclarativeBoxPlotSeries *self) {
+  return &self->m_brushImage;
+}
+
+//  writes the data member QImage DeclarativeBoxPlotSeries::m_brushImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_24DeclarativeBoxPlotSeries12m_brushImage(
+    DeclarativeBoxPlotSeries *self,
+    const QImage *value) {
+  self->m_brushImage = *value;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

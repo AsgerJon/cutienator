@@ -8,6 +8,13 @@
     "ritual_ZN30QGeoSatelliteInfoSourcePrivateD1Ev": ["nothing", "address"],
     "ritual_ZN30QGeoSatelliteInfoSourcePrivate28_qt_property_interval_offsetEv": [
       "size_t"
+    ],
+    "ritual_ZN30QGeoSatelliteInfoSourcePrivateC1Ev": ["address"],
+    "ritual_get_30QGeoSatelliteInfoSourcePrivate12providerName": [
+      "text", "address"
+    ],
+    "ritual_set_30QGeoSatelliteInfoSourcePrivate12providerName": [
+      "nothing", "address", "text"
     ]
   }
 }

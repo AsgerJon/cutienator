@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -52,7 +53,7 @@ class QQmlCompilingProfiler(QQmlProfilerHelper):
   -----------
 
   No function of Qt's QQmlCompilingProfiler yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,6 +117,18 @@ class QQmlCompilingProfiler(QQmlProfilerHelper):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlCompilingProfiler:
+    """
+    Gives a new QQmlCompilingProfiler made by Qt's copy constructor: a C++
+    QQmlCompilingProfiler of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQmlCompilingProfiler(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlCompilingProfiler:
+    """As '__copy__': C++ copies a QQmlCompilingProfiler whole."""
+    return QQmlCompilingProfiler(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +166,29 @@ class QQmlCompilingProfiler(QQmlProfilerHelper):
     self._noteCreation(QQmlCompilingProfiler, lambda: Rituals.call(
         'ritual_ZN21QQmlCompilingProfilerC1EP12QQmlProfilerP12QQmlDataBlob',
         self._addressOf(profiler), self._addressOf(blob),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlCompilingProfiler) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlCompilingProfiler::QQmlCompilingProfiler(const QQmlCompilingProfiler
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcompilingprofiler.html#QQmlCompilingProfiler
+
+    Parameters
+    ----------
+
+    other : QQmlCompilingProfiler
+      Passed on as a value: Qt reads the C++ QQmlCompilingProfiler, which
+      stays Python's own.
+    """
+    #  QQmlCompilingProfiler::QQmlCompilingProfiler(const
+    #      QQmlCompilingProfiler &other)
+    self._noteCreation(QQmlCompilingProfiler, lambda: Rituals.call(
+        'ritual_ZN21QQmlCompilingProfilerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

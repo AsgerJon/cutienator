@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN3QV44Heap24StringIteratorObjectDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Heap24StringIteratorObjectDataC1Ev": ["address"],
+    "ritual_ZN3QV44Heap24StringIteratorObjectDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Heap24StringIteratorObjectData9nextIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV44Heap24StringIteratorObjectData9nextIndex": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

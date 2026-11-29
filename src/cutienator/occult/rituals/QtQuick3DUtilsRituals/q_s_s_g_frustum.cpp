@@ -21,3 +21,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QSSGFrustumD1Ev(QSSGFrustum *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGFrustum::QSSGFrustum()
+extern "C" Q_DECL_EXPORT
+QSSGFrustum *ritual_ZN11QSSGFrustumC1Ev() {
+  return new QSSGFrustum();
+}
+
+//  QSSGFrustum::QSSGFrustum(const QSSGFrustum &other)
+extern "C" Q_DECL_EXPORT
+QSSGFrustum *ritual_ZN11QSSGFrustumC1ERKS_(const QSSGFrustum *other) {
+  return new QSSGFrustum(*other);
+}

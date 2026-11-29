@@ -13,6 +13,18 @@
     ],
     "ritual_cast_QV4_Heap_ResolveElementWrapper_QV4_Heap_ResolveElementWrapperData": [
       "address", "address"
+    ],
+    "ritual_get_3QV44Heap21ResolveElementWrapper5index": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV44Heap21ResolveElementWrapper5index": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV44Heap21ResolveElementWrapper15alreadyResolved": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV44Heap21ResolveElementWrapper15alreadyResolved": [
+      "nothing", "address", "bool"
     ]
   }
 }

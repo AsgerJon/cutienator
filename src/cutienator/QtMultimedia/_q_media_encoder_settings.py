@@ -16,8 +16,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QMediaFormat, QMediaRecorder
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,9 +51,12 @@ class QMediaEncoderSettings(CuteMixin, metaclass=MetaCute):
   'setQuality', 'videoResolution', 'setVideoResolution', 'videoFrameRate',
   'setVideoFrameRate', 'videoBitRate', 'setVideoBitRate', 'audioBitRate',
   'setAudioBitRate', 'audioChannelCount', 'setAudioChannelCount',
-  'audioSampleRate', 'setAudioSampleRate', '__eq__', '__ne__'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'audioSampleRate', 'setAudioSampleRate', '__eq__', '__ne__'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QMediaEncoderSettings that Python can read are attributes, 9 in all:
+  'm_encodingMode', 'm_quality', 'm_format', 'm_audioBitrate',
+  'm_audioSampleRate', 'm_audioChannels', 'm_videoResolution',
+  'm_videoFrameRate', 'm_videoBitRate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +101,129 @@ class QMediaEncoderSettings(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMediaEncoderSettings, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_encodingMode = Field()
+  m_quality = Field()
+  m_format = Field()
+  m_audioBitrate = Field()
+  m_audioSampleRate = Field()
+  m_audioChannels = Field()
+  m_videoResolution = Field()
+  m_videoFrameRate = Field()
+  m_videoBitRate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_encodingMode.GET
+  def _getM_encodingMode(self) -> QMediaRecorder.EncodingMode:
+    """
+    Reads Qt's data member 'QMediaRecorder::EncodingMode
+    QMediaEncoderSettings::m_encodingMode'.
+    """
+    #  reads the data member QMediaRecorder::EncodingMode
+    #      QMediaEncoderSettings::m_encodingMode
+    return QMediaRecorder.EncodingMode(self.uglySide.call(
+        'ritual_get_21QMediaEncoderSettings14m_encodingMode',
+    ))
+
+  @m_quality.GET
+  def _getM_quality(self) -> QMediaRecorder.Quality:
+    """
+    Reads Qt's data member 'QMediaRecorder::Quality
+    QMediaEncoderSettings::m_quality'.
+    """
+    #  reads the data member QMediaRecorder::Quality
+    #      QMediaEncoderSettings::m_quality
+    return QMediaRecorder.Quality(self.uglySide.call(
+        'ritual_get_21QMediaEncoderSettings9m_quality',
+    ))
+
+  @m_format.GET
+  def _getM_format(self) -> QMediaFormat:
+    """
+    Reads Qt's data member 'QMediaFormat QMediaEncoderSettings::m_format' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMediaEncoderSettings. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMediaFormat QMediaEncoderSettings::m_format
+    address = self.uglySide.call(
+        'ritual_get_21QMediaEncoderSettings8m_format',
+    )
+    return QMediaFormat._cuteInside(address, self)
+
+  @m_audioBitrate.GET
+  def _getM_audioBitrate(self) -> int:
+    """
+    Reads Qt's data member 'int QMediaEncoderSettings::m_audioBitrate'.
+    """
+    #  reads the data member int QMediaEncoderSettings::m_audioBitrate
+    return self.uglySide.call(
+        'ritual_get_21QMediaEncoderSettings14m_audioBitrate',
+    )
+
+  @m_audioSampleRate.GET
+  def _getM_audioSampleRate(self) -> int:
+    """
+    Reads Qt's data member 'int QMediaEncoderSettings::m_audioSampleRate'.
+    """
+    #  reads the data member int QMediaEncoderSettings::m_audioSampleRate
+    return self.uglySide.call(
+        'ritual_get_21QMediaEncoderSettings17m_audioSampleRate',
+    )
+
+  @m_audioChannels.GET
+  def _getM_audioChannels(self) -> int:
+    """
+    Reads Qt's data member 'int QMediaEncoderSettings::m_audioChannels'.
+    """
+    #  reads the data member int QMediaEncoderSettings::m_audioChannels
+    return self.uglySide.call(
+        'ritual_get_21QMediaEncoderSettings15m_audioChannels',
+    )
+
+  @m_videoResolution.GET
+  def _getM_videoResolution(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QMediaEncoderSettings::m_videoResolution'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QMediaEncoderSettings. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QMediaEncoderSettings::m_videoResolution
+    address = self.uglySide.call(
+        'ritual_get_21QMediaEncoderSettings17m_videoResolution',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_videoFrameRate.GET
+  def _getM_videoFrameRate(self) -> int:
+    """
+    Reads Qt's data member 'int QMediaEncoderSettings::m_videoFrameRate'.
+    """
+    #  reads the data member int QMediaEncoderSettings::m_videoFrameRate
+    return self.uglySide.call(
+        'ritual_get_21QMediaEncoderSettings16m_videoFrameRate',
+    )
+
+  @m_videoBitRate.GET
+  def _getM_videoBitRate(self) -> int:
+    """
+    Reads Qt's data member 'int QMediaEncoderSettings::m_videoBitRate'.
+    """
+    #  reads the data member int QMediaEncoderSettings::m_videoBitRate
+    return self.uglySide.call(
+        'ritual_get_21QMediaEncoderSettings14m_videoBitRate',
+    )
 
   def mediaFormat(self) -> QMediaFormat:
     """
@@ -348,6 +471,130 @@ class QMediaEncoderSettings(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_encodingMode.SET
+  def _setM_encodingMode(self, value: QMediaRecorder.EncodingMode) -> None:
+    """
+    Writes Qt's data member 'QMediaRecorder::EncodingMode
+    QMediaEncoderSettings::m_encodingMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMediaRecorder.EncodingMode):
+      raise TypeException(
+          'm_encodingMode', value, QMediaRecorder.EncodingMode)
+    #  writes the data member QMediaRecorder::EncodingMode
+    #      QMediaEncoderSettings::m_encodingMode
+    self.uglySide.call(
+        'ritual_set_21QMediaEncoderSettings14m_encodingMode', value.value,
+    )
+
+  @m_quality.SET
+  def _setM_quality(self, value: QMediaRecorder.Quality) -> None:
+    """
+    Writes Qt's data member 'QMediaRecorder::Quality
+    QMediaEncoderSettings::m_quality'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QMediaRecorder.Quality):
+      raise TypeException('m_quality', value, QMediaRecorder.Quality)
+    #  writes the data member QMediaRecorder::Quality
+    #      QMediaEncoderSettings::m_quality
+    self.uglySide.call(
+        'ritual_set_21QMediaEncoderSettings9m_quality', value.value,
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: QMediaFormat) -> None:
+    """
+    Writes Qt's data member 'QMediaFormat QMediaEncoderSettings::m_format'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMediaFormat):
+      raise TypeException('m_format', value, QMediaFormat)
+    #  writes the data member QMediaFormat QMediaEncoderSettings::m_format
+    self.uglySide.call(
+        'ritual_set_21QMediaEncoderSettings8m_format', self._valueOf(value),
+    )
+
+  @m_audioBitrate.SET
+  def _setM_audioBitrate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMediaEncoderSettings::m_audioBitrate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_audioBitrate', value, int)
+    #  writes the data member int QMediaEncoderSettings::m_audioBitrate
+    self.uglySide.call(
+        'ritual_set_21QMediaEncoderSettings14m_audioBitrate', value,
+    )
+
+  @m_audioSampleRate.SET
+  def _setM_audioSampleRate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMediaEncoderSettings::m_audioSampleRate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_audioSampleRate', value, int)
+    #  writes the data member int QMediaEncoderSettings::m_audioSampleRate
+    self.uglySide.call(
+        'ritual_set_21QMediaEncoderSettings17m_audioSampleRate', value,
+    )
+
+  @m_audioChannels.SET
+  def _setM_audioChannels(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMediaEncoderSettings::m_audioChannels'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_audioChannels', value, int)
+    #  writes the data member int QMediaEncoderSettings::m_audioChannels
+    self.uglySide.call(
+        'ritual_set_21QMediaEncoderSettings15m_audioChannels', value,
+    )
+
+  @m_videoResolution.SET
+  def _setM_videoResolution(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QMediaEncoderSettings::m_videoResolution'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_videoResolution', value, QSize)
+    #  writes the data member QSize QMediaEncoderSettings::m_videoResolution
+    self.uglySide.call(
+        'ritual_set_21QMediaEncoderSettings17m_videoResolution',
+        self._valueOf(value),
+    )
+
+  @m_videoFrameRate.SET
+  def _setM_videoFrameRate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMediaEncoderSettings::m_videoFrameRate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_videoFrameRate', value, int)
+    #  writes the data member int QMediaEncoderSettings::m_videoFrameRate
+    self.uglySide.call(
+        'ritual_set_21QMediaEncoderSettings16m_videoFrameRate', value,
+    )
+
+  @m_videoBitRate.SET
+  def _setM_videoBitRate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMediaEncoderSettings::m_videoBitRate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_videoBitRate', value, int)
+    #  writes the data member int QMediaEncoderSettings::m_videoBitRate
+    self.uglySide.call(
+        'ritual_set_21QMediaEncoderSettings14m_videoBitRate', value,
+    )
+
   @overload(QMediaFormat)
   def setMediaFormat(self, format: QMediaFormat) -> None:
     """
@@ -542,6 +789,18 @@ class QMediaEncoderSettings(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMediaEncoderSettings:
+    """
+    Gives a new QMediaEncoderSettings made by Qt's copy constructor: a C++
+    QMediaEncoderSettings of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QMediaEncoderSettings(self)
+
+  def __deepcopy__(self, memo: dict) -> QMediaEncoderSettings:
+    """As '__copy__': C++ copies a QMediaEncoderSettings whole."""
+    return QMediaEncoderSettings(self)
+
   @overload(THIS)
   def __eq__(self, other: QMediaEncoderSettings) -> bool:
     """
@@ -607,6 +866,44 @@ class QMediaEncoderSettings(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMediaEncoderSettings::QMediaEncoderSettings()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmediaencodersettings.html#QMediaEncoderSettings
+    """
+    #  QMediaEncoderSettings::QMediaEncoderSettings()
+    self._noteCreation(QMediaEncoderSettings, lambda: Rituals.call(
+        'ritual_ZN21QMediaEncoderSettingsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMediaEncoderSettings) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMediaEncoderSettings::QMediaEncoderSettings(const QMediaEncoderSettings
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmediaencodersettings.html#QMediaEncoderSettings
+
+    Parameters
+    ----------
+
+    other : QMediaEncoderSettings
+      Passed on as a value: Qt reads the C++ QMediaEncoderSettings, which
+      stays Python's own.
+    """
+    #  QMediaEncoderSettings::QMediaEncoderSettings(const
+    #      QMediaEncoderSettings &other)
+    self._noteCreation(QMediaEncoderSettings, lambda: Rituals.call(
+        'ritual_ZN21QMediaEncoderSettingsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

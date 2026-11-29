@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -58,7 +60,10 @@ class QQuick3DXrAnchorManager(QObject):
   'anchors', 'anchorCount', 'getBoundingBox3D', 'getBoundingBox2D',
   'setupSpatialAnchor', 'anchorAdded', 'anchorRemoved', 'anchorUpdated',
   'sceneCaptureCompleted'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuick3DXrAnchorManager that Python can read are attributes, 3 in all:
+  'm_anchors', 'm_isInitialized', 'm_isPlaneDetectionSupported'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +74,12 @@ class QQuick3DXrAnchorManager(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DXrAnchorManager::~QQuick3DXrAnchorManager()': the
     destructor: Python never removes a C++ QQuick3DXrAnchorManager.
+  - Qt's 'reads the data member ar_plane_detection_provider_t
+    QQuick3DXrAnchorManager::m_planeDetectionProvider': gives 'struct
+    ar_plane_detection_provider_s', which has no cute class yet.
+  - Qt's 'reads the data member AnchorType
+    QQuick3DXrAnchorManager::m_requestedAnchorType': gives the enum
+    'QQuick3DXrAnchorManager::AnchorType', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -178,12 +189,58 @@ class QQuick3DXrAnchorManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrAnchorManager, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_anchors = Field()
+  m_isInitialized = Field()
+  m_isPlaneDetectionSupported = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_anchors.GET
+  def _getM_anchors(self) -> QList[QQuick3DXrSpatialAnchor]:
+    """
+    Reads Qt's data member 'QList<QQuick3DXrSpatialAnchor *>
+    QQuick3DXrAnchorManager::m_anchors' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DXrAnchorManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DXrSpatialAnchor *>
+    #      QQuick3DXrAnchorManager::m_anchors
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DXrAnchorManager9m_anchors',
+    )
+    from . import QQuick3DXrSpatialAnchor
+    return QList[QQuick3DXrSpatialAnchor]._cuteInside(address, self)
+
+  @m_isInitialized.GET
+  def _getM_isInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrAnchorManager::m_isInitialized'.
+    """
+    #  reads the data member bool QQuick3DXrAnchorManager::m_isInitialized
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DXrAnchorManager15m_isInitialized',
+    )
+
+  @m_isPlaneDetectionSupported.GET
+  def _getM_isPlaneDetectionSupported(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DXrAnchorManager::m_isPlaneDetectionSupported'.
+    """
+    #  reads the data member bool
+    #      QQuick3DXrAnchorManager::m_isPlaneDetectionSupported
+    return self.uglySide.call(
+        'ritual_get_23QQuick3DXrAnchorManager27m_isPlaneDetectionSupported',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -266,6 +323,54 @@ class QQuick3DXrAnchorManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_anchors.SET
+  def _setM_anchors(self, value: QList[QQuick3DXrSpatialAnchor]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DXrSpatialAnchor *>
+    QQuick3DXrAnchorManager::m_anchors'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DXrSpatialAnchor
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DXrSpatialAnchor](value)
+    if not isinstance(value, QList[QQuick3DXrSpatialAnchor]):
+      raise TypeException('m_anchors', value, QList[QQuick3DXrSpatialAnchor])
+    #  writes the data member QList<QQuick3DXrSpatialAnchor *>
+    #      QQuick3DXrAnchorManager::m_anchors
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrAnchorManager9m_anchors',
+        self._valueOf(value),
+    )
+
+  @m_isInitialized.SET
+  def _setM_isInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrAnchorManager::m_isInitialized'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isInitialized', value, bool)
+    #  writes the data member bool QQuick3DXrAnchorManager::m_isInitialized
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrAnchorManager15m_isInitialized', value,
+    )
+
+  @m_isPlaneDetectionSupported.SET
+  def _setM_isPlaneDetectionSupported(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DXrAnchorManager::m_isPlaneDetectionSupported'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isPlaneDetectionSupported', value, bool)
+    #  writes the data member bool
+    #      QQuick3DXrAnchorManager::m_isPlaneDetectionSupported
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrAnchorManager27m_isPlaneDetectionSupported',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

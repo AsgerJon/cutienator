@@ -660,3 +660,98 @@ QDesignerFormEditorInterface *ritual_own_ZNK18qdesigner_internal13WidgetFactory4
     const qdesigner_internal::WidgetFactory *self) {
   return self->qdesigner_internal::WidgetFactory::core();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtUiPlugin/customwidget.h>
+#include <QtWidgets/qstyle.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::WidgetFactory::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal13WidgetFactory6m_core(
+    qdesigner_internal::WidgetFactory *self) {
+  return self->m_core;
+}
+
+//  writes the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::WidgetFactory::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13WidgetFactory6m_core(
+    qdesigner_internal::WidgetFactory *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = value;
+}
+
+//  reads the data member QMap<QString, QDesignerCustomWidgetInterface *>
+//      qdesigner_internal::WidgetFactory::m_customFactory
+extern "C" Q_DECL_EXPORT
+QMap<QString, QDesignerCustomWidgetInterface *> *ritual_get_18qdesigner_internal13WidgetFactory15m_customFactory(
+    qdesigner_internal::WidgetFactory *self) {
+  return &self->m_customFactory;
+}
+
+//  writes the data member QMap<QString, QDesignerCustomWidgetInterface *>
+//      qdesigner_internal::WidgetFactory::m_customFactory
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13WidgetFactory15m_customFactory(
+    qdesigner_internal::WidgetFactory *self,
+    const QMap<QString, QDesignerCustomWidgetInterface *> *value) {
+  self->m_customFactory = *value;
+}
+
+//  reads the data member QDesignerFormWindowInterface *
+//      qdesigner_internal::WidgetFactory::m_formWindow
+extern "C" Q_DECL_EXPORT
+QDesignerFormWindowInterface *ritual_get_18qdesigner_internal13WidgetFactory12m_formWindow(
+    qdesigner_internal::WidgetFactory *self) {
+  return self->m_formWindow;
+}
+
+//  writes the data member QDesignerFormWindowInterface *
+//      qdesigner_internal::WidgetFactory::m_formWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13WidgetFactory12m_formWindow(
+    qdesigner_internal::WidgetFactory *self,
+    QDesignerFormWindowInterface *value) {
+  self->m_formWindow = value;
+}
+
+//  reads the data member QStyle *
+//      qdesigner_internal::WidgetFactory::m_currentStyle
+extern "C" Q_DECL_EXPORT
+QStyle *ritual_get_18qdesigner_internal13WidgetFactory14m_currentStyle(
+    qdesigner_internal::WidgetFactory *self) {
+  return self->m_currentStyle;
+}
+
+//  writes the data member QStyle *
+//      qdesigner_internal::WidgetFactory::m_currentStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13WidgetFactory14m_currentStyle(
+    qdesigner_internal::WidgetFactory *self,
+    QStyle *value) {
+  self->m_currentStyle = value;
+}
+
+//  reads the data member QHash<QString, QStyle *>
+//      qdesigner_internal::WidgetFactory::m_styleCache
+extern "C" Q_DECL_EXPORT
+QHash<QString, QStyle *> *ritual_get_18qdesigner_internal13WidgetFactory12m_styleCache(
+    qdesigner_internal::WidgetFactory *self) {
+  return &self->m_styleCache;
+}
+
+//  writes the data member QHash<QString, QStyle *>
+//      qdesigner_internal::WidgetFactory::m_styleCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13WidgetFactory12m_styleCache(
+    qdesigner_internal::WidgetFactory *self,
+    const QHash<QString, QStyle *> *value) {
+  self->m_styleCache = *value;
+}

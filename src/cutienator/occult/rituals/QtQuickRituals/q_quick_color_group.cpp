@@ -796,3 +796,22 @@ void ritual_ZN16QQuickColorGroup10resetColorEN8QPalette9ColorRoleEMS_FvvE(
   }
   qFatal("no member function named %s here", notifier);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPalette::ColorGroup QQuickColorGroup::m_groupTag
+extern "C" Q_DECL_EXPORT
+QPalette::ColorGroup ritual_get_16QQuickColorGroup10m_groupTag(
+    QQuickColorGroup *self) {
+  return self->m_groupTag;
+}
+
+//  writes the data member QPalette::ColorGroup QQuickColorGroup::m_groupTag
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickColorGroup10m_groupTag(
+    QQuickColorGroup *self,
+    QPalette::ColorGroup value) {
+  self->m_groupTag = value;
+}

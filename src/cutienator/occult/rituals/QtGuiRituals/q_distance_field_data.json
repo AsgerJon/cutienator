@@ -14,6 +14,16 @@
     ],
     "ritual_ZN18QDistanceFieldData6createE5QSizeRK12QPainterPathb": [
       "address", "address", "address", "bool"
-    ]
+    ],
+    "ritual_get_18QDistanceFieldData5glyph": ["unsigned int", "address"],
+    "ritual_set_18QDistanceFieldData5glyph": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QDistanceFieldData5width": ["int", "address"],
+    "ritual_set_18QDistanceFieldData5width": ["nothing", "address", "int"],
+    "ritual_get_18QDistanceFieldData6height": ["int", "address"],
+    "ritual_set_18QDistanceFieldData6height": ["nothing", "address", "int"],
+    "ritual_get_18QDistanceFieldData6nbytes": ["int", "address"],
+    "ritual_set_18QDistanceFieldData6nbytes": ["nothing", "address", "int"]
   }
 }

@@ -11,8 +11,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QList
 
@@ -33,7 +35,10 @@ class QXmlStreamEntityDeclaration(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QXmlStreamEntityDeclaration that has a ritual and
   that Python can call so far, 7 names in all: 'name', 'notationName',
   'systemId', 'publicId', 'value', '__eq__', '__ne__'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QXmlStreamEntityDeclaration that Python can read are attributes, 5 in all:
+  'm_name', 'm_notationName', 'm_systemId', 'm_publicId', 'm_value'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,12 +83,97 @@ class QXmlStreamEntityDeclaration(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QXmlStreamEntityDeclaration, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_name = Field()
+  m_notationName = Field()
+  m_systemId = Field()
+  m_publicId = Field()
+  m_value = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> QtPrivate.QXmlString:
+    """
+    Reads Qt's data member 'QtPrivate::QXmlString
+    QXmlStreamEntityDeclaration::m_name' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QXmlStreamEntityDeclaration. It keeps this object alive while it is held.
+    """
+    #  reads the data member QtPrivate::QXmlString
+    #      QXmlStreamEntityDeclaration::m_name
+    address = self.uglySide.call(
+        'ritual_get_27QXmlStreamEntityDeclaration6m_name',
+    )
+    return QtPrivate.QXmlString._cuteInside(address, self)
+
+  @m_notationName.GET
+  def _getM_notationName(self) -> QtPrivate.QXmlString:
+    """
+    Reads Qt's data member 'QtPrivate::QXmlString
+    QXmlStreamEntityDeclaration::m_notationName' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QXmlStreamEntityDeclaration. It keeps this object alive while it is held.
+    """
+    #  reads the data member QtPrivate::QXmlString
+    #      QXmlStreamEntityDeclaration::m_notationName
+    address = self.uglySide.call(
+        'ritual_get_27QXmlStreamEntityDeclaration14m_notationName',
+    )
+    return QtPrivate.QXmlString._cuteInside(address, self)
+
+  @m_systemId.GET
+  def _getM_systemId(self) -> QtPrivate.QXmlString:
+    """
+    Reads Qt's data member 'QtPrivate::QXmlString
+    QXmlStreamEntityDeclaration::m_systemId' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QXmlStreamEntityDeclaration. It keeps this object alive while it is held.
+    """
+    #  reads the data member QtPrivate::QXmlString
+    #      QXmlStreamEntityDeclaration::m_systemId
+    address = self.uglySide.call(
+        'ritual_get_27QXmlStreamEntityDeclaration10m_systemId',
+    )
+    return QtPrivate.QXmlString._cuteInside(address, self)
+
+  @m_publicId.GET
+  def _getM_publicId(self) -> QtPrivate.QXmlString:
+    """
+    Reads Qt's data member 'QtPrivate::QXmlString
+    QXmlStreamEntityDeclaration::m_publicId' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QXmlStreamEntityDeclaration. It keeps this object alive while it is held.
+    """
+    #  reads the data member QtPrivate::QXmlString
+    #      QXmlStreamEntityDeclaration::m_publicId
+    address = self.uglySide.call(
+        'ritual_get_27QXmlStreamEntityDeclaration10m_publicId',
+    )
+    return QtPrivate.QXmlString._cuteInside(address, self)
+
+  @m_value.GET
+  def _getM_value(self) -> QtPrivate.QXmlString:
+    """
+    Reads Qt's data member 'QtPrivate::QXmlString
+    QXmlStreamEntityDeclaration::m_value' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QXmlStreamEntityDeclaration. It keeps this object alive while it is held.
+    """
+    #  reads the data member QtPrivate::QXmlString
+    #      QXmlStreamEntityDeclaration::m_value
+    address = self.uglySide.call(
+        'ritual_get_27QXmlStreamEntityDeclaration7m_value',
+    )
+    return QtPrivate.QXmlString._cuteInside(address, self)
 
   def name(self) -> str:
     """
@@ -180,6 +270,86 @@ class QXmlStreamEntityDeclaration(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_name.SET
+  def _setM_name(self, value: QtPrivate.QXmlString) -> None:
+    """
+    Writes Qt's data member 'QtPrivate::QXmlString
+    QXmlStreamEntityDeclaration::m_name'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.QXmlString):
+      raise TypeException('m_name', value, QtPrivate.QXmlString)
+    #  writes the data member QtPrivate::QXmlString
+    #      QXmlStreamEntityDeclaration::m_name
+    self.uglySide.call(
+        'ritual_set_27QXmlStreamEntityDeclaration6m_name',
+        self._valueOf(value),
+    )
+
+  @m_notationName.SET
+  def _setM_notationName(self, value: QtPrivate.QXmlString) -> None:
+    """
+    Writes Qt's data member 'QtPrivate::QXmlString
+    QXmlStreamEntityDeclaration::m_notationName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.QXmlString):
+      raise TypeException('m_notationName', value, QtPrivate.QXmlString)
+    #  writes the data member QtPrivate::QXmlString
+    #      QXmlStreamEntityDeclaration::m_notationName
+    self.uglySide.call(
+        'ritual_set_27QXmlStreamEntityDeclaration14m_notationName',
+        self._valueOf(value),
+    )
+
+  @m_systemId.SET
+  def _setM_systemId(self, value: QtPrivate.QXmlString) -> None:
+    """
+    Writes Qt's data member 'QtPrivate::QXmlString
+    QXmlStreamEntityDeclaration::m_systemId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.QXmlString):
+      raise TypeException('m_systemId', value, QtPrivate.QXmlString)
+    #  writes the data member QtPrivate::QXmlString
+    #      QXmlStreamEntityDeclaration::m_systemId
+    self.uglySide.call(
+        'ritual_set_27QXmlStreamEntityDeclaration10m_systemId',
+        self._valueOf(value),
+    )
+
+  @m_publicId.SET
+  def _setM_publicId(self, value: QtPrivate.QXmlString) -> None:
+    """
+    Writes Qt's data member 'QtPrivate::QXmlString
+    QXmlStreamEntityDeclaration::m_publicId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.QXmlString):
+      raise TypeException('m_publicId', value, QtPrivate.QXmlString)
+    #  writes the data member QtPrivate::QXmlString
+    #      QXmlStreamEntityDeclaration::m_publicId
+    self.uglySide.call(
+        'ritual_set_27QXmlStreamEntityDeclaration10m_publicId',
+        self._valueOf(value),
+    )
+
+  @m_value.SET
+  def _setM_value(self, value: QtPrivate.QXmlString) -> None:
+    """
+    Writes Qt's data member 'QtPrivate::QXmlString
+    QXmlStreamEntityDeclaration::m_value'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.QXmlString):
+      raise TypeException('m_value', value, QtPrivate.QXmlString)
+    #  writes the data member QtPrivate::QXmlString
+    #      QXmlStreamEntityDeclaration::m_value
+    self.uglySide.call(
+        'ritual_set_27QXmlStreamEntityDeclaration7m_value',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,6 +357,18 @@ class QXmlStreamEntityDeclaration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QXmlStreamEntityDeclaration:
+    """
+    Gives a new QXmlStreamEntityDeclaration made by Qt's copy constructor: a
+    C++ QXmlStreamEntityDeclaration of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QXmlStreamEntityDeclaration(self)
+
+  def __deepcopy__(self, memo: dict) -> QXmlStreamEntityDeclaration:
+    """As '__copy__': C++ copies a QXmlStreamEntityDeclaration whole."""
+    return QXmlStreamEntityDeclaration(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QXmlStreamEntityDeclaration) -> bool:
@@ -269,6 +451,30 @@ class QXmlStreamEntityDeclaration(CuteMixin, metaclass=MetaCute):
     #  QXmlStreamEntityDeclaration::QXmlStreamEntityDeclaration()
     self._noteCreation(QXmlStreamEntityDeclaration, lambda: Rituals.call(
         'ritual_ZN27QXmlStreamEntityDeclarationC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QXmlStreamEntityDeclaration) -> None:
+    """
+    Notes what was given, for Qt's
+    'QXmlStreamEntityDeclaration::QXmlStreamEntityDeclaration(const
+    QXmlStreamEntityDeclaration &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamentitydeclaration.html
+
+    Parameters
+    ----------
+
+    other : QXmlStreamEntityDeclaration
+      Passed on as a value: Qt reads the C++ QXmlStreamEntityDeclaration,
+      which stays Python's own.
+    """
+    #  QXmlStreamEntityDeclaration::QXmlStreamEntityDeclaration(const
+    #      QXmlStreamEntityDeclaration &other)
+    self._noteCreation(QXmlStreamEntityDeclaration, lambda: Rituals.call(
+        'ritual_ZN27QXmlStreamEntityDeclarationC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

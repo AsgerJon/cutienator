@@ -114,3 +114,66 @@ bool ritual_ZNK15QStringHashNode6equalsERK17QHashedCStringRef(
     const QHashedCStringRef *string) {
   return self->equals(*string);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qint32 QStringHashNode::length
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_15QStringHashNode6length(QStringHashNode *self) {
+  return self->length;
+}
+
+//  writes the data member qint32 QStringHashNode::length
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStringHashNode6length(
+    QStringHashNode *self,
+    qint32 value) {
+  self->length = value;
+}
+
+//  reads the data member quint32 QStringHashNode::hash
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QStringHashNode4hash(QStringHashNode *self) {
+  return self->hash;
+}
+
+//  writes the data member quint32 QStringHashNode::hash
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStringHashNode4hash(
+    QStringHashNode *self,
+    quint32 value) {
+  self->hash = value;
+}
+
+//  reads the data member quint32 QStringHashNode::symbolId
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QStringHashNode8symbolId(QStringHashNode *self) {
+  return self->symbolId;
+}
+
+//  writes the data member quint32 QStringHashNode::symbolId
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStringHashNode8symbolId(
+    QStringHashNode *self,
+    quint32 value) {
+  self->symbolId = value;
+}
+
+//  reads the data member QTypedArrayData<char16_t> *
+//      QStringHashNode::arrayData
+extern "C" Q_DECL_EXPORT
+QTypedArrayData<char16_t> *ritual_get_15QStringHashNode9arrayData(
+    QStringHashNode *self) {
+  return self->arrayData;
+}
+
+//  writes the data member QTypedArrayData<char16_t> *
+//      QStringHashNode::arrayData
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStringHashNode9arrayData(
+    QStringHashNode *self,
+    QTypedArrayData<char16_t> *value) {
+  self->arrayData = value;
+}

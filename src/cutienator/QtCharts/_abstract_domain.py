@@ -16,7 +16,9 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -65,7 +67,11 @@ class AbstractDomain(QObject):
   'handleVerticalAxisRangeChanged', 'handleHorizontalAxisRangeChanged',
   'handleReverseXChanged', 'handleReverseYChanged', 'adjustLogDomainRanges',
   'fixZoomRect'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's AbstractDomain
+  that Python can read are attributes, 13 in all: 'm_minX', 'm_maxX',
+  'm_minY', 'm_maxY', 'm_size', 'm_signalsBlocked', 'm_zoomed',
+  'm_zoomResetMinX', 'm_zoomResetMaxX', 'm_zoomResetMinY', 'm_zoomResetMaxY',
+  'm_reverseX', 'm_reverseY'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -350,12 +356,140 @@ class AbstractDomain(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's AbstractDomain, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_minX = Field()
+  m_maxX = Field()
+  m_minY = Field()
+  m_maxY = Field()
+  m_size = Field()
+  m_signalsBlocked = Field()
+  m_zoomed = Field()
+  m_zoomResetMinX = Field()
+  m_zoomResetMaxX = Field()
+  m_zoomResetMinY = Field()
+  m_zoomResetMaxY = Field()
+  m_reverseX = Field()
+  m_reverseY = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_minX.GET
+  def _getM_minX(self) -> float:
+    """
+    Reads Qt's data member 'qreal AbstractDomain::m_minX'.
+    """
+    #  reads the data member qreal AbstractDomain::m_minX
+    return self.uglySide.call('ritual_get_14AbstractDomain6m_minX')
+
+  @m_maxX.GET
+  def _getM_maxX(self) -> float:
+    """
+    Reads Qt's data member 'qreal AbstractDomain::m_maxX'.
+    """
+    #  reads the data member qreal AbstractDomain::m_maxX
+    return self.uglySide.call('ritual_get_14AbstractDomain6m_maxX')
+
+  @m_minY.GET
+  def _getM_minY(self) -> float:
+    """
+    Reads Qt's data member 'qreal AbstractDomain::m_minY'.
+    """
+    #  reads the data member qreal AbstractDomain::m_minY
+    return self.uglySide.call('ritual_get_14AbstractDomain6m_minY')
+
+  @m_maxY.GET
+  def _getM_maxY(self) -> float:
+    """
+    Reads Qt's data member 'qreal AbstractDomain::m_maxY'.
+    """
+    #  reads the data member qreal AbstractDomain::m_maxY
+    return self.uglySide.call('ritual_get_14AbstractDomain6m_maxY')
+
+  @m_size.GET
+  def _getM_size(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF AbstractDomain::m_size' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this AbstractDomain. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSizeF AbstractDomain::m_size
+    address = self.uglySide.call('ritual_get_14AbstractDomain6m_size')
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_signalsBlocked.GET
+  def _getM_signalsBlocked(self) -> bool:
+    """
+    Reads Qt's data member 'bool AbstractDomain::m_signalsBlocked'.
+    """
+    #  reads the data member bool AbstractDomain::m_signalsBlocked
+    return self.uglySide.call(
+        'ritual_get_14AbstractDomain16m_signalsBlocked',
+    )
+
+  @m_zoomed.GET
+  def _getM_zoomed(self) -> bool:
+    """
+    Reads Qt's data member 'bool AbstractDomain::m_zoomed'.
+    """
+    #  reads the data member bool AbstractDomain::m_zoomed
+    return self.uglySide.call('ritual_get_14AbstractDomain8m_zoomed')
+
+  @m_zoomResetMinX.GET
+  def _getM_zoomResetMinX(self) -> float:
+    """
+    Reads Qt's data member 'qreal AbstractDomain::m_zoomResetMinX'.
+    """
+    #  reads the data member qreal AbstractDomain::m_zoomResetMinX
+    return self.uglySide.call('ritual_get_14AbstractDomain15m_zoomResetMinX')
+
+  @m_zoomResetMaxX.GET
+  def _getM_zoomResetMaxX(self) -> float:
+    """
+    Reads Qt's data member 'qreal AbstractDomain::m_zoomResetMaxX'.
+    """
+    #  reads the data member qreal AbstractDomain::m_zoomResetMaxX
+    return self.uglySide.call('ritual_get_14AbstractDomain15m_zoomResetMaxX')
+
+  @m_zoomResetMinY.GET
+  def _getM_zoomResetMinY(self) -> float:
+    """
+    Reads Qt's data member 'qreal AbstractDomain::m_zoomResetMinY'.
+    """
+    #  reads the data member qreal AbstractDomain::m_zoomResetMinY
+    return self.uglySide.call('ritual_get_14AbstractDomain15m_zoomResetMinY')
+
+  @m_zoomResetMaxY.GET
+  def _getM_zoomResetMaxY(self) -> float:
+    """
+    Reads Qt's data member 'qreal AbstractDomain::m_zoomResetMaxY'.
+    """
+    #  reads the data member qreal AbstractDomain::m_zoomResetMaxY
+    return self.uglySide.call('ritual_get_14AbstractDomain15m_zoomResetMaxY')
+
+  @m_reverseX.GET
+  def _getM_reverseX(self) -> bool:
+    """
+    Reads Qt's data member 'bool AbstractDomain::m_reverseX'.
+    """
+    #  reads the data member bool AbstractDomain::m_reverseX
+    return self.uglySide.call('ritual_get_14AbstractDomain10m_reverseX')
+
+  @m_reverseY.GET
+  def _getM_reverseY(self) -> bool:
+    """
+    Reads Qt's data member 'bool AbstractDomain::m_reverseY'.
+    """
+    #  reads the data member bool AbstractDomain::m_reverseY
+    return self.uglySide.call('ritual_get_14AbstractDomain10m_reverseY')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -594,6 +728,154 @@ class AbstractDomain(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_minX.SET
+  def _setM_minX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AbstractDomain::m_minX'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minX', value, int, float)
+    #  writes the data member qreal AbstractDomain::m_minX
+    self.uglySide.call('ritual_set_14AbstractDomain6m_minX', value)
+
+  @m_maxX.SET
+  def _setM_maxX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AbstractDomain::m_maxX'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxX', value, int, float)
+    #  writes the data member qreal AbstractDomain::m_maxX
+    self.uglySide.call('ritual_set_14AbstractDomain6m_maxX', value)
+
+  @m_minY.SET
+  def _setM_minY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AbstractDomain::m_minY'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minY', value, int, float)
+    #  writes the data member qreal AbstractDomain::m_minY
+    self.uglySide.call('ritual_set_14AbstractDomain6m_minY', value)
+
+  @m_maxY.SET
+  def _setM_maxY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AbstractDomain::m_maxY'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxY', value, int, float)
+    #  writes the data member qreal AbstractDomain::m_maxY
+    self.uglySide.call('ritual_set_14AbstractDomain6m_maxY', value)
+
+  @m_size.SET
+  def _setM_size(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF AbstractDomain::m_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_size', value, QSizeF)
+    #  writes the data member QSizeF AbstractDomain::m_size
+    self.uglySide.call(
+        'ritual_set_14AbstractDomain6m_size', self._valueOf(value),
+    )
+
+  @m_signalsBlocked.SET
+  def _setM_signalsBlocked(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AbstractDomain::m_signalsBlocked'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_signalsBlocked', value, bool)
+    #  writes the data member bool AbstractDomain::m_signalsBlocked
+    self.uglySide.call(
+        'ritual_set_14AbstractDomain16m_signalsBlocked', value,
+    )
+
+  @m_zoomed.SET
+  def _setM_zoomed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AbstractDomain::m_zoomed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_zoomed', value, bool)
+    #  writes the data member bool AbstractDomain::m_zoomed
+    self.uglySide.call('ritual_set_14AbstractDomain8m_zoomed', value)
+
+  @m_zoomResetMinX.SET
+  def _setM_zoomResetMinX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AbstractDomain::m_zoomResetMinX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zoomResetMinX', value, int, float)
+    #  writes the data member qreal AbstractDomain::m_zoomResetMinX
+    self.uglySide.call('ritual_set_14AbstractDomain15m_zoomResetMinX', value)
+
+  @m_zoomResetMaxX.SET
+  def _setM_zoomResetMaxX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AbstractDomain::m_zoomResetMaxX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zoomResetMaxX', value, int, float)
+    #  writes the data member qreal AbstractDomain::m_zoomResetMaxX
+    self.uglySide.call('ritual_set_14AbstractDomain15m_zoomResetMaxX', value)
+
+  @m_zoomResetMinY.SET
+  def _setM_zoomResetMinY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AbstractDomain::m_zoomResetMinY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zoomResetMinY', value, int, float)
+    #  writes the data member qreal AbstractDomain::m_zoomResetMinY
+    self.uglySide.call('ritual_set_14AbstractDomain15m_zoomResetMinY', value)
+
+  @m_zoomResetMaxY.SET
+  def _setM_zoomResetMaxY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AbstractDomain::m_zoomResetMaxY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zoomResetMaxY', value, int, float)
+    #  writes the data member qreal AbstractDomain::m_zoomResetMaxY
+    self.uglySide.call('ritual_set_14AbstractDomain15m_zoomResetMaxY', value)
+
+  @m_reverseX.SET
+  def _setM_reverseX(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AbstractDomain::m_reverseX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reverseX', value, bool)
+    #  writes the data member bool AbstractDomain::m_reverseX
+    self.uglySide.call('ritual_set_14AbstractDomain10m_reverseX', value)
+
+  @m_reverseY.SET
+  def _setM_reverseY(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AbstractDomain::m_reverseY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reverseY', value, bool)
+    #  writes the data member bool AbstractDomain::m_reverseY
+    self.uglySide.call('ritual_set_14AbstractDomain10m_reverseY', value)
 
   @overload(QSizeF)
   def setSize(self, size: QSizeF) -> None:

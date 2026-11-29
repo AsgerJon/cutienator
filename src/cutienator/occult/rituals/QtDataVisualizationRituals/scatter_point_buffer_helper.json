@@ -22,6 +22,29 @@
     ],
     "ritual_take_ScatterPointBufferHelper": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN24ScatterPointBufferHelperC1ERKS_": ["address", "address"],
+    "ritual_get_24ScatterPointBufferHelper13m_pointbuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24ScatterPointBufferHelper13m_pointbuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24ScatterPointBufferHelper16m_bufferedPoints": [
+      "address", "address"
+    ],
+    "ritual_set_24ScatterPointBufferHelper16m_bufferedPoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24ScatterPointBufferHelper16m_oldRemoveIndex": [
+      "int", "address"
+    ],
+    "ritual_set_24ScatterPointBufferHelper16m_oldRemoveIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24ScatterPointBufferHelper8m_scaleY": ["float", "address"],
+    "ritual_set_24ScatterPointBufferHelper8m_scaleY": [
+      "nothing", "address", "float"
     ]
   }
 }

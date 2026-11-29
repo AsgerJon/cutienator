@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +50,9 @@ class QImageVideoBuffer(QAbstractVideoBuffer):
 
   Every function of Qt's QImageVideoBuffer that has a ritual and that Python
   can call so far, 3 names in all: 'map', 'format', 'underlyingImage'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QImageVideoBuffer that Python can read are attributes, 1 in all: 'm_image';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +102,31 @@ class QImageVideoBuffer(QAbstractVideoBuffer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QImageVideoBuffer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_image = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QImageVideoBuffer::m_image' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QImageVideoBuffer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage QImageVideoBuffer::m_image
+    address = self.uglySide.call('ritual_get_17QImageVideoBuffer7m_image')
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
 
   def format(self) -> QVideoFrameFormat:
     """
@@ -149,6 +173,20 @@ class QImageVideoBuffer(QAbstractVideoBuffer):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QImageVideoBuffer::m_image'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage QImageVideoBuffer::m_image
+    self.uglySide.call(
+        'ritual_set_17QImageVideoBuffer7m_image', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +194,18 @@ class QImageVideoBuffer(QAbstractVideoBuffer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QImageVideoBuffer:
+    """
+    Gives a new QImageVideoBuffer made by Qt's copy constructor: a C++
+    QImageVideoBuffer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QImageVideoBuffer(self)
+
+  def __deepcopy__(self, memo: dict) -> QImageVideoBuffer:
+    """As '__copy__': C++ copies a QImageVideoBuffer whole."""
+    return QImageVideoBuffer(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +231,28 @@ class QImageVideoBuffer(QAbstractVideoBuffer):
     #  QImageVideoBuffer::QImageVideoBuffer(QImage image)
     self._noteCreation(QImageVideoBuffer, lambda: Rituals.call(
         'ritual_ZN17QImageVideoBufferC1E6QImage', self._valueOf(image),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QImageVideoBuffer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QImageVideoBuffer::QImageVideoBuffer(const QImageVideoBuffer &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qimagevideobuffer.html#QImageVideoBuffer
+
+    Parameters
+    ----------
+
+    other : QImageVideoBuffer
+      Passed on as a value: Qt reads the C++ QImageVideoBuffer, which stays
+      Python's own.
+    """
+    #  QImageVideoBuffer::QImageVideoBuffer(const QImageVideoBuffer &other)
+    self._noteCreation(QImageVideoBuffer, lambda: Rituals.call(
+        'ritual_ZN17QImageVideoBufferC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

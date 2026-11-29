@@ -127,3 +127,41 @@ void ritual_drop_QQmlGuardedContextData__QQmlRefPointer_QQmlContextData(
     QQmlRefPointer<QQmlContextData> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlGuardedContextData *
+//      QQmlGuardedContextData::m_next
+extern "C" Q_DECL_EXPORT
+QQmlGuardedContextData *ritual_get_22QQmlGuardedContextData6m_next(
+    QQmlGuardedContextData *self) {
+  return self->m_next;
+}
+
+//  writes the data member QQmlGuardedContextData *
+//      QQmlGuardedContextData::m_next
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlGuardedContextData6m_next(
+    QQmlGuardedContextData *self,
+    QQmlGuardedContextData *value) {
+  self->m_next = value;
+}
+
+//  reads the data member QQmlGuardedContextData **
+//      QQmlGuardedContextData::m_prev
+extern "C" Q_DECL_EXPORT
+QQmlGuardedContextData **ritual_get_22QQmlGuardedContextData6m_prev(
+    QQmlGuardedContextData *self) {
+  return self->m_prev;
+}
+
+//  writes the data member QQmlGuardedContextData **
+//      QQmlGuardedContextData::m_prev
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlGuardedContextData6m_prev(
+    QQmlGuardedContextData *self,
+    QQmlGuardedContextData **value) {
+  self->m_prev = value;
+}

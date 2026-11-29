@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,7 +56,10 @@ class QQuickItemViewFxItem(CuteMixin, metaclass=MetaCute):
   'transitionRunning', 'isPendingRemoval', 'transitionNextReposition',
   'prepareTransition', 'startTransition', 'position', 'endPosition', 'size',
   'sectionSize', 'contains'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickItemViewFxItem that Python can
+  read are attributes, 7 in all: 'm_selfDeletable', 'changeListener',
+  'transitionableItem', 'index', 'ownItem', 'releaseAfterTransition',
+  'trackGeom'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -132,12 +137,106 @@ class QQuickItemViewFxItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickItemViewFxItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_selfDeletable = Field()
+  changeListener = Field()
+  transitionableItem = Field()
+  index = Field()
+  ownItem = Field()
+  releaseAfterTransition = Field()
+  trackGeom = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selfDeletable.GET
+  def _getM_selfDeletable(self) -> SelfDeletable:
+    """
+    Reads Qt's data member 'SelfDeletable
+    QQuickItemViewFxItem::m_selfDeletable' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickItemViewFxItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member SelfDeletable
+    #      QQuickItemViewFxItem::m_selfDeletable
+    address = self.uglySide.call(
+        'ritual_get_20QQuickItemViewFxItem15m_selfDeletable',
+    )
+    from ..QtQml import SelfDeletable
+    return SelfDeletable._cuteInside(address, self)
+
+  @changeListener.GET
+  def _getChangeListener(self) -> Optional[QQuickItemChangeListener]:
+    """
+    Reads Qt's data member 'QQuickItemChangeListener *
+    QQuickItemViewFxItem::changeListener'.
+    """
+    #  reads the data member QQuickItemChangeListener *
+    #      QQuickItemViewFxItem::changeListener
+    address = self.uglySide.call(
+        'ritual_get_20QQuickItemViewFxItem14changeListener',
+    )
+    from . import QQuickItemChangeListener
+    return QQuickItemChangeListener._cuteAt(address)
+
+  @transitionableItem.GET
+  def _getTransitionableItem(
+      self,
+  ) -> Optional[QQuickItemViewTransitionableItem]:
+    """
+    Reads Qt's data member 'QQuickItemViewTransitionableItem *
+    QQuickItemViewFxItem::transitionableItem'.
+    """
+    #  reads the data member QQuickItemViewTransitionableItem *
+    #      QQuickItemViewFxItem::transitionableItem
+    address = self.uglySide.call(
+        'ritual_get_20QQuickItemViewFxItem18transitionableItem',
+    )
+    from . import QQuickItemViewTransitionableItem
+    return QQuickItemViewTransitionableItem._cuteAt(address)
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickItemViewFxItem::index'.
+    """
+    #  reads the data member int QQuickItemViewFxItem::index
+    return self.uglySide.call('ritual_get_20QQuickItemViewFxItem5index')
+
+  @ownItem.GET
+  def _getOwnItem(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewFxItem::ownItem'.
+    """
+    #  reads the data member bool QQuickItemViewFxItem::ownItem
+    return self.uglySide.call('ritual_get_20QQuickItemViewFxItem7ownItem')
+
+  @releaseAfterTransition.GET
+  def _getReleaseAfterTransition(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickItemViewFxItem::releaseAfterTransition'.
+    """
+    #  reads the data member bool
+    #      QQuickItemViewFxItem::releaseAfterTransition
+    return self.uglySide.call(
+        'ritual_get_20QQuickItemViewFxItem22releaseAfterTransition',
+    )
+
+  @trackGeom.GET
+  def _getTrackGeom(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewFxItem::trackGeom'.
+    """
+    #  reads the data member bool QQuickItemViewFxItem::trackGeom
+    return self.uglySide.call('ritual_get_20QQuickItemViewFxItem9trackGeom')
 
   def itemX(self) -> float:
     """
@@ -325,6 +424,110 @@ class QQuickItemViewFxItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selfDeletable.SET
+  def _setM_selfDeletable(self, value: SelfDeletable) -> None:
+    """
+    Writes Qt's data member 'SelfDeletable
+    QQuickItemViewFxItem::m_selfDeletable'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import SelfDeletable
+    if not isinstance(value, SelfDeletable):
+      raise TypeException('m_selfDeletable', value, SelfDeletable)
+    #  writes the data member SelfDeletable
+    #      QQuickItemViewFxItem::m_selfDeletable
+    self.uglySide.call(
+        'ritual_set_20QQuickItemViewFxItem15m_selfDeletable',
+        self._valueOf(value),
+    )
+
+  @changeListener.SET
+  def _setChangeListener(self, value: QQuickItemChangeListener) -> None:
+    """
+    Writes Qt's data member 'QQuickItemChangeListener *
+    QQuickItemViewFxItem::changeListener'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickItemChangeListener
+    if not isinstance(value, (QQuickItemChangeListener, NoneType)):
+      raise TypeException(
+          'changeListener', value, QQuickItemChangeListener, NoneType)
+    #  writes the data member QQuickItemChangeListener *
+    #      QQuickItemViewFxItem::changeListener
+    self.uglySide.call(
+        'ritual_set_20QQuickItemViewFxItem14changeListener',
+        self._addressOf(value, 'QQuickItemChangeListener'),
+    )
+
+  @transitionableItem.SET
+  def _setTransitionableItem(
+      self,
+      value: QQuickItemViewTransitionableItem,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickItemViewTransitionableItem *
+    QQuickItemViewFxItem::transitionableItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickItemViewTransitionableItem
+    if not isinstance(value, (QQuickItemViewTransitionableItem, NoneType)):
+      raise TypeException(
+          'transitionableItem', value, QQuickItemViewTransitionableItem, NoneType)
+    #  writes the data member QQuickItemViewTransitionableItem *
+    #      QQuickItemViewFxItem::transitionableItem
+    self.uglySide.call(
+        'ritual_set_20QQuickItemViewFxItem18transitionableItem',
+        self._addressOf(value),
+    )
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickItemViewFxItem::index'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QQuickItemViewFxItem::index
+    self.uglySide.call('ritual_set_20QQuickItemViewFxItem5index', value)
+
+  @ownItem.SET
+  def _setOwnItem(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewFxItem::ownItem'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ownItem', value, bool)
+    #  writes the data member bool QQuickItemViewFxItem::ownItem
+    self.uglySide.call('ritual_set_20QQuickItemViewFxItem7ownItem', value)
+
+  @releaseAfterTransition.SET
+  def _setReleaseAfterTransition(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickItemViewFxItem::releaseAfterTransition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('releaseAfterTransition', value, bool)
+    #  writes the data member bool
+    #      QQuickItemViewFxItem::releaseAfterTransition
+    self.uglySide.call(
+        'ritual_set_20QQuickItemViewFxItem22releaseAfterTransition', value,
+    )
+
+  @trackGeom.SET
+  def _setTrackGeom(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewFxItem::trackGeom'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('trackGeom', value, bool)
+    #  writes the data member bool QQuickItemViewFxItem::trackGeom
+    self.uglySide.call('ritual_set_20QQuickItemViewFxItem9trackGeom', value)
 
   @overload(bool)
   def setVisible(self, visible: bool) -> None:

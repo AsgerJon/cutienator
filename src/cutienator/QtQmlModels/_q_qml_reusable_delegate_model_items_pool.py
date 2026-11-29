@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,8 +53,7 @@ class QQmlReusableDelegateModelItemsPool(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlReusableDelegateModelItemsPool that has a ritual
   and that Python can call so far, 3 names in all: 'insertItem', 'takeItem',
-  'size'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'size'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +69,7 @@ class QQmlReusableDelegateModelItemsPool(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 6 functions Qt declares: 1 cannot be called and cannot be called
+  1 of the 8 functions Qt declares: 1 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -130,9 +131,65 @@ class QQmlReusableDelegateModelItemsPool(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlReusableDelegateModelItemsPool:
+    """
+    Gives a new QQmlReusableDelegateModelItemsPool made by Qt's copy
+    constructor: a C++ QQmlReusableDelegateModelItemsPool of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQmlReusableDelegateModelItemsPool(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlReusableDelegateModelItemsPool:
+    """As '__copy__': C++ copies a QQmlReusableDelegateModelItemsPool whole."""
+    return QQmlReusableDelegateModelItemsPool(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlReusableDelegateModelItemsPool::QQmlReusableDelegateModelItemsPool(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlreusabledelegatemodelitemspool.html
+    """
+    #  QQmlReusableDelegateModelItemsPool::
+    #      QQmlReusableDelegateModelItemsPool()
+    self._noteCreation(
+        QQmlReusableDelegateModelItemsPool, lambda: Rituals.call(
+            'ritual_ZN34QQmlReusableDelegateModelItemsPoolC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlReusableDelegateModelItemsPool) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlReusableDelegateModelItemsPool::QQmlReusableDelegateModelItemsPool(
+    const QQmlReusableDelegateModelItemsPool &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlreusabledelegatemodelitemspool.html
+
+    Parameters
+    ----------
+
+    other : QQmlReusableDelegateModelItemsPool
+      Passed on as a value: Qt reads the C++
+      QQmlReusableDelegateModelItemsPool, which stays Python's own.
+    """
+    #  QQmlReusableDelegateModelItemsPool::
+    #      QQmlReusableDelegateModelItemsPool(const
+    #      QQmlReusableDelegateModelItemsPool &other)
+    self._noteCreation(
+        QQmlReusableDelegateModelItemsPool, lambda: Rituals.call(
+            'ritual_ZN34QQmlReusableDelegateModelItemsPoolC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

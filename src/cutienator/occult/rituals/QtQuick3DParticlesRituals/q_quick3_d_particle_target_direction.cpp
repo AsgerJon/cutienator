@@ -186,3 +186,88 @@ QVector3D *ritual_own_ZN31QQuick3DParticleTargetDirection6sampleERK20QQuick3DPar
     const QQuick3DParticleData *d) {
   return new QVector3D(self->QQuick3DParticleTargetDirection::sample(*d));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVector3D
+//      QQuick3DParticleTargetDirection::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_31QQuick3DParticleTargetDirection10m_position(
+    QQuick3DParticleTargetDirection *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleTargetDirection::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuick3DParticleTargetDirection10m_position(
+    QQuick3DParticleTargetDirection *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleTargetDirection::m_positionVariation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_31QQuick3DParticleTargetDirection19m_positionVariation(
+    QQuick3DParticleTargetDirection *self) {
+  return &self->m_positionVariation;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleTargetDirection::m_positionVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuick3DParticleTargetDirection19m_positionVariation(
+    QQuick3DParticleTargetDirection *self,
+    const QVector3D *value) {
+  self->m_positionVariation = *value;
+}
+
+//  reads the data member bool QQuick3DParticleTargetDirection::m_normalized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQuick3DParticleTargetDirection12m_normalized(
+    QQuick3DParticleTargetDirection *self) {
+  return self->m_normalized;
+}
+
+//  writes the data member bool QQuick3DParticleTargetDirection::m_normalized
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuick3DParticleTargetDirection12m_normalized(
+    QQuick3DParticleTargetDirection *self,
+    bool value) {
+  self->m_normalized = value;
+}
+
+//  reads the data member float QQuick3DParticleTargetDirection::m_magnitude
+extern "C" Q_DECL_EXPORT
+float ritual_get_31QQuick3DParticleTargetDirection11m_magnitude(
+    QQuick3DParticleTargetDirection *self) {
+  return self->m_magnitude;
+}
+
+//  writes the data member float QQuick3DParticleTargetDirection::m_magnitude
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuick3DParticleTargetDirection11m_magnitude(
+    QQuick3DParticleTargetDirection *self,
+    float value) {
+  self->m_magnitude = value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleTargetDirection::m_magnitudeVariation
+extern "C" Q_DECL_EXPORT
+float ritual_get_31QQuick3DParticleTargetDirection20m_magnitudeVariation(
+    QQuick3DParticleTargetDirection *self) {
+  return self->m_magnitudeVariation;
+}
+
+//  writes the data member float
+//      QQuick3DParticleTargetDirection::m_magnitudeVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuick3DParticleTargetDirection20m_magnitudeVariation(
+    QQuick3DParticleTargetDirection *self,
+    float value) {
+  self->m_magnitudeVariation = value;
+}

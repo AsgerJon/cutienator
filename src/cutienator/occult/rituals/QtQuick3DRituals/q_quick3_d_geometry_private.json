@@ -14,6 +14,82 @@
     ],
     "ritual_take_QQuick3DGeometryPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate14m_vertexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DGeometryPrivate14m_vertexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate14m_targetBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DGeometryPrivate14m_targetBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate13m_indexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DGeometryPrivate13m_indexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate9m_subsets": ["address", "address"],
+    "ritual_set_23QQuick3DGeometryPrivate9m_subsets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate16m_attributeCount": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DGeometryPrivate16m_attributeCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate22m_targetAttributeCount": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DGeometryPrivate22m_targetAttributeCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate15m_primitiveType": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DGeometryPrivate15m_primitiveType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate5m_min": ["address", "address"],
+    "ritual_set_23QQuick3DGeometryPrivate5m_min": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate5m_max": ["address", "address"],
+    "ritual_set_23QQuick3DGeometryPrivate5m_max": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate8m_stride": ["int", "address"],
+    "ritual_set_23QQuick3DGeometryPrivate8m_stride": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate17m_geometryChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuick3DGeometryPrivate17m_geometryChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate23m_geometryBoundsChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuick3DGeometryPrivate23m_geometryBoundsChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate15m_targetChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuick3DGeometryPrivate15m_targetChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuick3DGeometryPrivate24m_usesOldTargetSemantics": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuick3DGeometryPrivate24m_usesOldTargetSemantics": [
+      "nothing", "address", "bool"
     ]
   }
 }

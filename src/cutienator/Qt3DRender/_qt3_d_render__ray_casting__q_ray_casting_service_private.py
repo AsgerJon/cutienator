@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +45,9 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
 
   Every function of Qt's Qt3DRender::RayCasting::QRayCastingServicePrivate
   that has a ritual and that Python can call so far, 1 name in all: 'q_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's Qt3DRender::RayCasting::QRayCastingServicePrivate that Python can read
+  are attributes, 1 in all: 'm_handlesCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,9 +102,11 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
     -----------
 
     No function of Qt's
-    Qt3DRender::RayCasting::QRayCastingServicePrivate::Query yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    Qt3DRender::RayCasting::QRayCastingServicePrivate::Query yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    Qt3DRender::RayCasting::QRayCastingServicePrivate::Query that Python can
+    read are attributes, 2 in all: 'handle', 'ray'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -151,6 +158,15 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  Qt3DRender::RayCasting::QRayCastingServicePrivate::Query, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    handle = Field()
+    ray = Field()
 
     #  Virtual Variables
 
@@ -158,9 +174,74 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @handle.GET
+    def _getHandle(self) -> int:
+      """
+      Reads Qt's data member 'Qt3DRender::RayCasting::QQueryHandle
+      Qt3DRender::RayCasting::QRayCastingServicePrivate::Query::handle'.
+      """
+      #  reads the data member QQueryHandle
+      #      Qt3DRender::RayCasting::QRayCastingServicePrivate::Query::handle
+      return self.uglySide.call(
+          'ritual_get_10Qt3DRender10RayCasting25QRayCastingServicePrivate5Q'
+          'uery6handle',
+      )
+
+    @ray.GET
+    def _getRay(self) -> Qt3DRender.RayCasting.QRay3D:
+      """
+      Reads Qt's data member 'Qt3DRender::RayCasting::QRay3D
+      Qt3DRender::RayCasting::QRayCastingServicePrivate::Query::ray' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      Qt3DRender::RayCasting::QRayCastingServicePrivate::Query. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRay3D
+      #      Qt3DRender::RayCasting::QRayCastingServicePrivate::Query::ray
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender10RayCasting25QRayCastingServicePrivate5Q'
+          'uery3ray',
+      )
+      return Qt3DRender.RayCasting.QRay3D._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @handle.SET
+    def _setHandle(self, value: int) -> None:
+      """
+      Writes Qt's data member 'Qt3DRender::RayCasting::QQueryHandle
+      Qt3DRender::RayCasting::QRayCastingServicePrivate::Query::handle'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('handle', value, int)
+      #  writes the data member QQueryHandle
+      #      Qt3DRender::RayCasting::QRayCastingServicePrivate::Query::handle
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender10RayCasting25QRayCastingServicePrivate5Q'
+          'uery6handle',
+          value,
+      )
+
+    @ray.SET
+    def _setRay(self, value: Qt3DRender.RayCasting.QRay3D) -> None:
+      """
+      Writes Qt's data member 'Qt3DRender::RayCasting::QRay3D
+      Qt3DRender::RayCasting::QRayCastingServicePrivate::Query::ray'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt3DRender.RayCasting.QRay3D):
+        raise TypeException('ray', value, Qt3DRender.RayCasting.QRay3D)
+      #  writes the data member QRay3D
+      #      Qt3DRender::RayCasting::QRayCastingServicePrivate::Query::ray
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender10RayCasting25QRayCastingServicePrivate5Q'
+          'uery3ray',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,9 +251,68 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Query:
+      """
+      Gives a new Qt3DRender::RayCasting::QRayCastingServicePrivate::Query
+      made by Qt's copy constructor: a C++
+      Qt3DRender::RayCasting::QRayCastingServicePrivate::Query of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QRayCastingServicePrivate.Query(self)
+
+    def __deepcopy__(self, memo: dict) -> Query:
+      """As '__copy__': C++ copies a Qt3DRender::RayCasting::QRayCastingServicePrivate::Query whole."""
+      return QRayCastingServicePrivate.Query(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DRender::RayCasting::QRayCastingServicePrivate::Query::Query()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-raycasting-qraycastingserviceprivate-query.html
+      """
+      #  Qt3DRender::RayCasting::QRayCastingServicePrivate::Query::Query()
+      self._noteCreation(
+          QRayCastingServicePrivate.Query, lambda: Rituals.call(
+              'ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate'
+              '5QueryC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QRayCastingServicePrivate.Query) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DRender::RayCasting::QRayCastingServicePrivate::Query::Query(const
+      Qt3DRender::RayCasting::QRayCastingServicePrivate::Query &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-raycasting-qraycastingserviceprivate-query.html
+
+      Parameters
+      ----------
+
+      other : QRayCastingServicePrivate.Query
+        Passed on as a value: Qt reads the C++
+        Qt3DRender::RayCasting::QRayCastingServicePrivate::Query, which stays
+        Python's own.
+      """
+      #  Qt3DRender::RayCasting::QRayCastingServicePrivate::Query::Query(
+      #      const Qt3DRender::RayCasting::QRayCastingServicePrivate::Query
+      #      &other)
+      self._noteCreation(
+          QRayCastingServicePrivate.Query, lambda: Rituals.call(
+              'ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate'
+              '5QueryC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,6 +359,13 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  Qt3DRender::RayCasting::QRayCastingServicePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_handlesCount = Field()
 
   #  Virtual Variables
 
@@ -226,9 +373,46 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_handlesCount.GET
+  def _getM_handlesCount(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt
+    Qt3DRender::RayCasting::QRayCastingServicePrivate::m_handlesCount' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this
+    Qt3DRender::RayCasting::QRayCastingServicePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAtomicInt
+    #      Qt3DRender::RayCasting::QRayCastingServicePrivate::m_handlesCount
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender10RayCasting25QRayCastingServicePrivate14m_'
+        'handlesCount',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_handlesCount.SET
+  def _setM_handlesCount(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt
+    Qt3DRender::RayCasting::QRayCastingServicePrivate::m_handlesCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('m_handlesCount', value, QAtomicInt)
+    #  writes the data member QAtomicInt
+    #      Qt3DRender::RayCasting::QRayCastingServicePrivate::m_handlesCount
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender10RayCasting25QRayCastingServicePrivate14m_'
+        'handlesCount',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

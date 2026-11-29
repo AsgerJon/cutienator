@@ -96,3 +96,103 @@ bool ritual_take_QGeoTiledMapRootNode(
     void *call) {
   return static_cast<CuteQGeoTiledMapRootNode *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QGeoTiledMapRootNode::isTextureLinear
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QGeoTiledMapRootNode15isTextureLinear(
+    QGeoTiledMapRootNode *self) {
+  return self->isTextureLinear;
+}
+
+//  writes the data member bool QGeoTiledMapRootNode::isTextureLinear
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGeoTiledMapRootNode15isTextureLinear(
+    QGeoTiledMapRootNode *self,
+    bool value) {
+  self->isTextureLinear = value;
+}
+
+//  reads the data member QRect QGeoTiledMapRootNode::clipRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_20QGeoTiledMapRootNode8clipRect(
+    QGeoTiledMapRootNode *self) {
+  return &self->clipRect;
+}
+
+//  writes the data member QRect QGeoTiledMapRootNode::clipRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGeoTiledMapRootNode8clipRect(
+    QGeoTiledMapRootNode *self,
+    const QRect *value) {
+  self->clipRect = *value;
+}
+
+//  reads the data member QSGTransformNode * QGeoTiledMapRootNode::root
+extern "C" Q_DECL_EXPORT
+QSGTransformNode *ritual_get_20QGeoTiledMapRootNode4root(
+    QGeoTiledMapRootNode *self) {
+  return self->root;
+}
+
+//  writes the data member QSGTransformNode * QGeoTiledMapRootNode::root
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGeoTiledMapRootNode4root(
+    QGeoTiledMapRootNode *self,
+    QSGTransformNode *value) {
+  self->root = value;
+}
+
+//  reads the data member QGeoTiledMapTileContainerNode *
+//      QGeoTiledMapRootNode::tiles
+extern "C" Q_DECL_EXPORT
+QGeoTiledMapTileContainerNode *ritual_get_20QGeoTiledMapRootNode5tiles(
+    QGeoTiledMapRootNode *self) {
+  return self->tiles;
+}
+
+//  writes the data member QGeoTiledMapTileContainerNode *
+//      QGeoTiledMapRootNode::tiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGeoTiledMapRootNode5tiles(
+    QGeoTiledMapRootNode *self,
+    QGeoTiledMapTileContainerNode *value) {
+  self->tiles = value;
+}
+
+//  reads the data member QGeoTiledMapTileContainerNode *
+//      QGeoTiledMapRootNode::wrapLeft
+extern "C" Q_DECL_EXPORT
+QGeoTiledMapTileContainerNode *ritual_get_20QGeoTiledMapRootNode8wrapLeft(
+    QGeoTiledMapRootNode *self) {
+  return self->wrapLeft;
+}
+
+//  writes the data member QGeoTiledMapTileContainerNode *
+//      QGeoTiledMapRootNode::wrapLeft
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGeoTiledMapRootNode8wrapLeft(
+    QGeoTiledMapRootNode *self,
+    QGeoTiledMapTileContainerNode *value) {
+  self->wrapLeft = value;
+}
+
+//  reads the data member QGeoTiledMapTileContainerNode *
+//      QGeoTiledMapRootNode::wrapRight
+extern "C" Q_DECL_EXPORT
+QGeoTiledMapTileContainerNode *ritual_get_20QGeoTiledMapRootNode9wrapRight(
+    QGeoTiledMapRootNode *self) {
+  return self->wrapRight;
+}
+
+//  writes the data member QGeoTiledMapTileContainerNode *
+//      QGeoTiledMapRootNode::wrapRight
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGeoTiledMapRootNode9wrapRight(
+    QGeoTiledMapRootNode *self,
+    QGeoTiledMapTileContainerNode *value) {
+  self->wrapRight = value;
+}

@@ -390,3 +390,21 @@ QBitArray *ritual_ZNO9QBitArray16inverted_inplaceEv(
     QBitArray *self) {
   return new QBitArray(std::move(*self).inverted_inplace());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QByteArray QBitArray::d
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_9QBitArray1d(QBitArray *self) {
+  return &self->d;
+}
+
+//  writes the data member QByteArray QBitArray::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QBitArray1d(QBitArray *self, const QByteArray *value) {
+  self->d = *value;
+}

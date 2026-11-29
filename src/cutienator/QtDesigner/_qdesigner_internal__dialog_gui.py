@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class DialogGui(QDesignerDialogGuiInterface):
   'getExistingDirectory', 'getOpenFileName', 'getOpenFileNames',
   'getSaveFileName', 'getOpenImageFileName', 'getOpenImageFileNames',
   'ensureIconProvider', 'initializeImageFileDialog'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::DialogGui that Python can read are attributes, 1 in
+  all: 'm_iconProvider'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +104,12 @@ class DialogGui(QDesignerDialogGuiInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::DialogGui, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_iconProvider = Field()
 
   #  Virtual Variables
 
@@ -107,9 +117,41 @@ class DialogGui(QDesignerDialogGuiInterface):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_iconProvider.GET
+  def _getM_iconProvider(self) -> Optional[QFileIconProvider]:
+    """
+    Reads Qt's data member 'QFileIconProvider *
+    qdesigner_internal::DialogGui::m_iconProvider'.
+    """
+    #  reads the data member QFileIconProvider *
+    #      qdesigner_internal::DialogGui::m_iconProvider
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal9DialogGui14m_iconProvider',
+    )
+    from ..QtWidgets import QFileIconProvider
+    return QFileIconProvider._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_iconProvider.SET
+  def _setM_iconProvider(self, value: QFileIconProvider) -> None:
+    """
+    Writes Qt's data member 'QFileIconProvider *
+    qdesigner_internal::DialogGui::m_iconProvider'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QFileIconProvider
+    if not isinstance(value, (QFileIconProvider, NoneType)):
+      raise TypeException(
+          'm_iconProvider', value, QFileIconProvider, NoneType)
+    #  writes the data member QFileIconProvider *
+    #      qdesigner_internal::DialogGui::m_iconProvider
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal9DialogGui14m_iconProvider',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

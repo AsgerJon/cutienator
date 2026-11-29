@@ -290,3 +290,43 @@ extern "C" Q_DECL_EXPORT
 QSize *ritual_ZNK15QCAreaAllocator4sizeEv(const QCAreaAllocator *self) {
   return new QSize(self->size());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCAreaAllocator::QCAreaAllocator(const QCAreaAllocator &other)
+extern "C" Q_DECL_EXPORT
+QCAreaAllocator *ritual_ZN15QCAreaAllocatorC1ERKS_(
+    const QCAreaAllocator *other) {
+  return new QCAreaAllocator(*other);
+}
+
+//  reads the data member QCAreaAllocatorNode * QCAreaAllocator::m_root
+extern "C" Q_DECL_EXPORT
+QCAreaAllocatorNode *ritual_get_15QCAreaAllocator6m_root(
+    QCAreaAllocator *self) {
+  return self->m_root;
+}
+
+//  writes the data member QCAreaAllocatorNode * QCAreaAllocator::m_root
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QCAreaAllocator6m_root(
+    QCAreaAllocator *self,
+    QCAreaAllocatorNode *value) {
+  self->m_root = value;
+}
+
+//  reads the data member QSize QCAreaAllocator::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_15QCAreaAllocator6m_size(QCAreaAllocator *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QCAreaAllocator::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QCAreaAllocator6m_size(
+    QCAreaAllocator *self,
+    const QSize *value) {
+  self->m_size = *value;
+}

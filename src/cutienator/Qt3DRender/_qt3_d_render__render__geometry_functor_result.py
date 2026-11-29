@@ -15,7 +15,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from . import Qt3DRender
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class GeometryFunctorResult(CuteMixin, metaclass=MetaCute):
@@ -32,9 +46,10 @@ class GeometryFunctorResult(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::Render::GeometryFunctorResult yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's Qt3DRender::Render::GeometryFunctorResult yet. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::GeometryFunctorResult that Python can read are
+  attributes, 2 in all: 'geometry', 'status'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +99,14 @@ class GeometryFunctorResult(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::GeometryFunctorResult, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  geometry = Field()
+  status = Field()
 
   #  Virtual Variables
 
@@ -91,9 +114,66 @@ class GeometryFunctorResult(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @geometry.GET
+  def _getGeometry(self) -> Optional[Qt3DCore.QGeometry]:
+    """
+    Reads Qt's data member 'Qt3DCore::QGeometry *
+    Qt3DRender::Render::GeometryFunctorResult::geometry'.
+    """
+    #  reads the data member Qt3DCore::QGeometry *
+    #      Qt3DRender::Render::GeometryFunctorResult::geometry
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render21GeometryFunctorResult8geometry',
+    )
+    return Qt3DCore.QGeometry._cuteAt(address)
+
+  @status.GET
+  def _getStatus(self) -> Qt3DRender.QMesh.Status:
+    """
+    Reads Qt's data member 'Qt3DRender::QMesh::Status
+    Qt3DRender::Render::GeometryFunctorResult::status'.
+    """
+    #  reads the data member QMesh::Status
+    #      Qt3DRender::Render::GeometryFunctorResult::status
+    return Qt3DRender.QMesh.Status(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render21GeometryFunctorResult6status',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @geometry.SET
+  def _setGeometry(self, value: Qt3DCore.QGeometry) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QGeometry *
+    Qt3DRender::Render::GeometryFunctorResult::geometry'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QGeometry, NoneType)):
+      raise TypeException('geometry', value, Qt3DCore.QGeometry, NoneType)
+    #  writes the data member Qt3DCore::QGeometry *
+    #      Qt3DRender::Render::GeometryFunctorResult::geometry
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render21GeometryFunctorResult8geometry',
+        self._addressOf(value),
+    )
+
+  @status.SET
+  def _setStatus(self, value: Qt3DRender.QMesh.Status) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QMesh::Status
+    Qt3DRender::Render::GeometryFunctorResult::status'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QMesh.Status):
+      raise TypeException('status', value, Qt3DRender.QMesh.Status)
+    #  writes the data member QMesh::Status
+    #      Qt3DRender::Render::GeometryFunctorResult::status
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render21GeometryFunctorResult6status',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,9 +183,61 @@ class GeometryFunctorResult(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> GeometryFunctorResult:
+    """
+    Gives a new Qt3DRender::Render::GeometryFunctorResult made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::GeometryFunctorResult of its own,
+    which Python owns, holding what this one holds.
+    """
+    return GeometryFunctorResult(self)
+
+  def __deepcopy__(self, memo: dict) -> GeometryFunctorResult:
+    """As '__copy__': C++ copies a Qt3DRender::Render::GeometryFunctorResult whole."""
+    return GeometryFunctorResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::GeometryFunctorResult::GeometryFunctorResult()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-geometryfunctorresult.html
+    """
+    #  Qt3DRender::Render::GeometryFunctorResult::GeometryFunctorResult()
+    self._noteCreation(GeometryFunctorResult, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render21GeometryFunctorResultC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: GeometryFunctorResult) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::GeometryFunctorResult::GeometryFunctorResult(const
+    Qt3DRender::Render::GeometryFunctorResult &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-geometryfunctorresult.html
+
+    Parameters
+    ----------
+
+    other : GeometryFunctorResult
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::GeometryFunctorResult, which stays Python's own.
+    """
+    #  Qt3DRender::Render::GeometryFunctorResult::GeometryFunctorResult(const
+    #      Qt3DRender::Render::GeometryFunctorResult &other)
+    self._noteCreation(GeometryFunctorResult, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render21GeometryFunctorResultC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

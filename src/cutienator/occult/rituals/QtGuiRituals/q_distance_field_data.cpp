@@ -53,3 +53,63 @@ QDistanceFieldData *ritual_ZN18QDistanceFieldData6createE5QSizeRK12QPainterPathb
     bool doubleResolution) {
   return QDistanceFieldData::create(*size, *path, doubleResolution);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member glyph_t QDistanceFieldData::glyph
+extern "C" Q_DECL_EXPORT
+glyph_t ritual_get_18QDistanceFieldData5glyph(QDistanceFieldData *self) {
+  return self->glyph;
+}
+
+//  writes the data member glyph_t QDistanceFieldData::glyph
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDistanceFieldData5glyph(
+    QDistanceFieldData *self,
+    glyph_t value) {
+  self->glyph = value;
+}
+
+//  reads the data member int QDistanceFieldData::width
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QDistanceFieldData5width(QDistanceFieldData *self) {
+  return self->width;
+}
+
+//  writes the data member int QDistanceFieldData::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDistanceFieldData5width(
+    QDistanceFieldData *self,
+    int value) {
+  self->width = value;
+}
+
+//  reads the data member int QDistanceFieldData::height
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QDistanceFieldData6height(QDistanceFieldData *self) {
+  return self->height;
+}
+
+//  writes the data member int QDistanceFieldData::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDistanceFieldData6height(
+    QDistanceFieldData *self,
+    int value) {
+  self->height = value;
+}
+
+//  reads the data member int QDistanceFieldData::nbytes
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QDistanceFieldData6nbytes(QDistanceFieldData *self) {
+  return self->nbytes;
+}
+
+//  writes the data member int QDistanceFieldData::nbytes
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDistanceFieldData6nbytes(
+    QDistanceFieldData *self,
+    int value) {
+  self->nbytes = value;
+}

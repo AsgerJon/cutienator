@@ -8,6 +8,8 @@
     "ritual_ZN20QText2DEntityForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN20QText2DEntityForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN20QText2DEntityForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN20QText2DEntityForeignC1Ev": ["address"],
+    "ritual_ZN20QText2DEntityForeignC1ERKS_": ["address", "address"]
   }
 }

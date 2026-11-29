@@ -356,6 +356,17 @@ class QQuickIcon(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickIcon:
+    """
+    Gives a new QQuickIcon made by Qt's copy constructor: a C++ QQuickIcon of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QQuickIcon(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickIcon:
+    """As '__copy__': C++ copies a QQuickIcon whole."""
+    return QQuickIcon(self)
+
   @overload(THIS)
   def __eq__(self, other: QQuickIcon) -> bool:
     """

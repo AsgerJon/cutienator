@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QCoapClientPrivate(QObjectPrivate):
 
   Every function of Qt's QCoapClientPrivate that has a ritual and that Python
   can call so far, 1 name in all: 'q_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QCoapClientPrivate that
+  Python can read are attributes, 4 in all: 'protocol', 'connection',
+  'workerThread', 'interface'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +103,15 @@ class QCoapClientPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCoapClientPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  protocol = Field()
+  connection = Field()
+  workerThread = Field()
+  interface = Field()
 
   #  Virtual Variables
 
@@ -106,9 +119,118 @@ class QCoapClientPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @protocol.GET
+  def _getProtocol(self) -> Optional[QCoapProtocol]:
+    """
+    Reads Qt's data member 'QCoapProtocol * QCoapClientPrivate::protocol'.
+    """
+    #  reads the data member QCoapProtocol * QCoapClientPrivate::protocol
+    address = self.uglySide.call('ritual_get_18QCoapClientPrivate8protocol')
+    from . import QCoapProtocol
+    return QCoapProtocol._cuteAt(address)
+
+  @connection.GET
+  def _getConnection(self) -> Optional[QCoapConnection]:
+    """
+    Reads Qt's data member 'QCoapConnection *
+    QCoapClientPrivate::connection'.
+    """
+    #  reads the data member QCoapConnection * QCoapClientPrivate::connection
+    address = self.uglySide.call(
+        'ritual_get_18QCoapClientPrivate10connection',
+    )
+    from . import QCoapConnection
+    return QCoapConnection._cuteAt(address)
+
+  @workerThread.GET
+  def _getWorkerThread(self) -> Optional[QThread]:
+    """
+    Reads Qt's data member 'QThread * QCoapClientPrivate::workerThread'.
+    """
+    #  reads the data member QThread * QCoapClientPrivate::workerThread
+    address = self.uglySide.call(
+        'ritual_get_18QCoapClientPrivate12workerThread',
+    )
+    from ..QtCore import QThread
+    return QThread._cuteAt(address)
+
+  @interface.GET
+  def _getInterface(self) -> QNetworkInterface:
+    """
+    Reads Qt's data member 'QNetworkInterface QCoapClientPrivate::interface'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QCoapClientPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QNetworkInterface QCoapClientPrivate::interface
+    address = self.uglySide.call('ritual_get_18QCoapClientPrivate9interface')
+    from ..QtNetwork import QNetworkInterface
+    return QNetworkInterface._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @protocol.SET
+  def _setProtocol(self, value: QCoapProtocol) -> None:
+    """
+    Writes Qt's data member 'QCoapProtocol * QCoapClientPrivate::protocol'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCoapProtocol
+    if not isinstance(value, (QCoapProtocol, NoneType)):
+      raise TypeException('protocol', value, QCoapProtocol, NoneType)
+    #  writes the data member QCoapProtocol * QCoapClientPrivate::protocol
+    self.uglySide.call(
+        'ritual_set_18QCoapClientPrivate8protocol', self._addressOf(value),
+    )
+
+  @connection.SET
+  def _setConnection(self, value: QCoapConnection) -> None:
+    """
+    Writes Qt's data member 'QCoapConnection *
+    QCoapClientPrivate::connection'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCoapConnection
+    if not isinstance(value, (QCoapConnection, NoneType)):
+      raise TypeException('connection', value, QCoapConnection, NoneType)
+    #  writes the data member QCoapConnection *
+    #      QCoapClientPrivate::connection
+    self.uglySide.call(
+        'ritual_set_18QCoapClientPrivate10connection',
+        self._addressOf(value),
+    )
+
+  @workerThread.SET
+  def _setWorkerThread(self, value: QThread) -> None:
+    """
+    Writes Qt's data member 'QThread * QCoapClientPrivate::workerThread'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QThread
+    if not isinstance(value, (QThread, NoneType)):
+      raise TypeException('workerThread', value, QThread, NoneType)
+    #  writes the data member QThread * QCoapClientPrivate::workerThread
+    self.uglySide.call(
+        'ritual_set_18QCoapClientPrivate12workerThread',
+        self._addressOf(value),
+    )
+
+  @interface.SET
+  def _setInterface(self, value: QNetworkInterface) -> None:
+    """
+    Writes Qt's data member 'QNetworkInterface
+    QCoapClientPrivate::interface'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtNetwork import QNetworkInterface
+    if not isinstance(value, QNetworkInterface):
+      raise TypeException('interface', value, QNetworkInterface)
+    #  writes the data member QNetworkInterface QCoapClientPrivate::interface
+    self.uglySide.call(
+        'ritual_set_18QCoapClientPrivate9interface', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

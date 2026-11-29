@@ -171,6 +171,18 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineDesktopMediaRequest:
+    """
+    Gives a new QWebEngineDesktopMediaRequest made by Qt's copy constructor:
+    a C++ QWebEngineDesktopMediaRequest of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QWebEngineDesktopMediaRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineDesktopMediaRequest:
+    """As '__copy__': C++ copies a QWebEngineDesktopMediaRequest whole."""
+    return QWebEngineDesktopMediaRequest(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

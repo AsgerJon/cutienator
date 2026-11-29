@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QArgumentType that has a ritual and that Python can
   call so far, 4 names in all: 'metaType', 'name', '__eq__', '__ne__'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QArgumentType that Python can read are attributes, 2 in all: '_metaType',
+  '_name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,7 +58,7 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 8 functions Qt declares: 1 leans on
+  1 of the 9 functions Qt declares: 1 leans on
   'qMetaTypeTypeInternal(QByteArrayView)', which Qt's source does not mark
   for use from outside Qt and has no code for that could be taken.
 
@@ -100,12 +104,43 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QArgumentType, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  _metaType = Field()
+  _name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_metaType.GET
+  def _getMetaType(self) -> QMetaType:
+    """
+    Reads Qt's data member 'QMetaType QArgumentType::_metaType' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QArgumentType. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaType QArgumentType::_metaType
+    address = self.uglySide.call('ritual_get_13QArgumentType9_metaType')
+    from . import QMetaType
+    return QMetaType._cuteInside(address, self)
+
+  @_name.GET
+  def _getName(self) -> QByteArrayView:
+    """
+    Reads Qt's data member 'QByteArrayView QArgumentType::_name' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QArgumentType. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArrayView QArgumentType::_name
+    address = self.uglySide.call('ritual_get_13QArgumentType5_name')
+    from . import QByteArrayView
+    return QByteArrayView._cuteInside(address, self)
 
   def metaType(self) -> QMetaType:
     """
@@ -145,6 +180,34 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @_metaType.SET
+  def _setMetaType(self, value: QMetaType) -> None:
+    """
+    Writes Qt's data member 'QMetaType QArgumentType::_metaType'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMetaType
+    if not isinstance(value, QMetaType):
+      raise TypeException('_metaType', value, QMetaType)
+    #  writes the data member QMetaType QArgumentType::_metaType
+    self.uglySide.call(
+        'ritual_set_13QArgumentType9_metaType', self._valueOf(value),
+    )
+
+  @_name.SET
+  def _setName(self, value: QByteArrayView) -> None:
+    """
+    Writes Qt's data member 'QByteArrayView QArgumentType::_name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QByteArrayView
+    if not isinstance(value, QByteArrayView):
+      raise TypeException('_name', value, QByteArrayView)
+    #  writes the data member QByteArrayView QArgumentType::_name
+    self.uglySide.call(
+        'ritual_set_13QArgumentType5_name', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +215,17 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QArgumentType:
+    """
+    Gives a new QArgumentType made by Qt's copy constructor: a C++
+    QArgumentType of its own, which Python owns, holding what this one holds.
+    """
+    return QArgumentType(self)
+
+  def __deepcopy__(self, memo: dict) -> QArgumentType:
+    """As '__copy__': C++ copies a QArgumentType whole."""
+    return QArgumentType(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QArgumentType) -> bool:
@@ -248,6 +322,26 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
     #  QArgumentType::QArgumentType(QMetaType metaType)
     self._noteCreation(QArgumentType, lambda: Rituals.call(
         'ritual_ZN13QArgumentTypeC1E9QMetaType', self._valueOf(metaType),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QArgumentType) -> None:
+    """
+    Notes what was given, for Qt's 'QArgumentType::QArgumentType(const
+    QArgumentType &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qargumenttype.html#QArgumentType
+
+    Parameters
+    ----------
+
+    other : QArgumentType
+      Passed on as a value: Qt reads the C++ QArgumentType, which stays
+      Python's own.
+    """
+    #  QArgumentType::QArgumentType(const QArgumentType &other)
+    self._noteCreation(QArgumentType, lambda: Rituals.call(
+        'ritual_ZN13QArgumentTypeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

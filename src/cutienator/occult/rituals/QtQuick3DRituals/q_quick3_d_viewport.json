@@ -278,6 +278,120 @@
     ],
     "ritual_drop_QQuick3DViewport__QVarLengthArray_QSSGRenderPickResult_20": [
       "nothing", "address"
+    ],
+    "ritual_get_16QQuick3DViewport8m_camera": ["address", "address"],
+    "ritual_set_16QQuick3DViewport8m_camera": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DViewport13m_environment": ["address", "address"],
+    "ritual_set_16QQuick3DViewport13m_environment": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DViewport11m_sceneRoot": ["address", "address"],
+    "ritual_set_16QQuick3DViewport11m_sceneRoot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DViewport13m_importScene": ["address", "address"],
+    "ritual_set_16QQuick3DViewport13m_importScene": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DViewport6m_node": ["address", "address"],
+    "ritual_set_16QQuick3DViewport6m_node": ["nothing", "address", "address"],
+    "ritual_get_16QQuick3DViewport12m_renderNode": ["address", "address"],
+    "ritual_set_16QQuick3DViewport12m_renderNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DViewport16m_directRenderer": ["address", "address"],
+    "ritual_set_16QQuick3DViewport16m_directRenderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DViewport17m_renderModeDirty": ["bool", "address"],
+    "ritual_set_16QQuick3DViewport17m_renderModeDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuick3DViewport12m_renderMode": ["int", "address"],
+    "ritual_set_16QQuick3DViewport12m_renderMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DViewport14m_renderFormat": ["int", "address"],
+    "ritual_set_16QQuick3DViewport14m_renderFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DViewport22m_explicitTextureWidth": [
+      "int", "address"
+    ],
+    "ritual_set_16QQuick3DViewport22m_explicitTextureWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DViewport23m_explicitTextureHeight": [
+      "int", "address"
+    ],
+    "ritual_set_16QQuick3DViewport23m_explicitTextureHeight": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DViewport22m_effectiveTextureSize": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuick3DViewport22m_effectiveTextureSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DViewport17m_widthMultiplier": ["float", "address"],
+    "ritual_set_16QQuick3DViewport17m_widthMultiplier": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuick3DViewport18m_heightMultiplier": ["float", "address"],
+    "ritual_set_16QQuick3DViewport18m_heightMultiplier": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuick3DViewport13m_renderStats": ["address", "address"],
+    "ritual_set_16QQuick3DViewport13m_renderStats": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DViewport23m_enableInputProcessing": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQuick3DViewport23m_enableInputProcessing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuick3DViewport15m_lightmapBaker": ["address", "address"],
+    "ritual_set_16QQuick3DViewport15m_lightmapBaker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DViewport12m_extensions": ["address", "address"],
+    "ritual_set_16QQuick3DViewport12m_extensions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DViewport20m_extensionListDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQuick3DViewport20m_extensionListDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuick3DViewport18m_isXrViewInstance": ["bool", "address"],
+    "ritual_set_16QQuick3DViewport18m_isXrViewInstance": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuick3DViewport19m_visibilityChanged": ["bool", "address"],
+    "ritual_set_16QQuick3DViewport19m_visibilityChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuick3DViewport22m_syntheticTouchDevice": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuick3DViewport22m_syntheticTouchDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DViewport14m_prevMousePos": ["address", "address"],
+    "ritual_set_16QQuick3DViewport14m_prevMousePos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DViewport17m_renderOverrides": ["int", "address"],
+    "ritual_set_16QQuick3DViewport17m_renderOverrides": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DViewport11profilingId": ["int", "address"],
+    "ritual_set_16QQuick3DViewport11profilingId": [
+      "nothing", "address", "int"
     ]
   }
 }

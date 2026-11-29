@@ -55,25 +55,25 @@ class QTlsBackend(QObject):
   -----------
 
   Every function of Qt's QTlsBackend that has a ritual and that Python can
-  call so far, 48 names in all: 'metaObject', 'tr', 'isValid',
+  call so far, 49 names in all: 'metaObject', 'tr', 'isValid',
   'tlsLibraryVersionNumber', 'tlsLibraryVersionString',
   'tlsLibraryBuildVersionNumber', 'tlsLibraryBuildVersionString',
   'ensureInitialized', 'backendName', 'createKey', 'createCertificate',
   'systemCaCertificates', 'createTlsCryptograph', 'createDtlsCookieVerifier',
-  'curveIdFromShortName', 'curveIdFromLongName', 'shortNameForId',
-  'longNameForId', 'isTlsNamedCurve', 'dhParametersFromDer',
-  'dhParametersFromPem', 'availableBackendNames', 'defaultBackendName',
-  'findBackend', 'activeOrAnyBackend', 'resetBackend', 'setupClientPskAuth',
-  'setupServerPskAuth', 'createCiphersuite', 'defaultCiphers',
-  'defaultDtlsCiphers', 'setDefaultCiphers', 'setDefaultDtlsCiphers',
-  'setDefaultSupportedCiphers', 'resetDefaultEllipticCurves',
-  'setDefaultCaCertificates', 'rootLoadingOnDemandAllowed',
-  'storePeerCertificate', 'storePeerCertificateChain',
-  'clearPeerCertificates', 'setPeerSessionShared', 'setSessionAsn1',
-  'setSessionLifetimeHint', 'setAlpnStatus', 'setNegotiatedProtocol',
-  'addTrustedRoot', 'setEphemeralKey', 'forceAutotestSecurityLevel'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'ellipticCurvesIds', 'curveIdFromShortName', 'curveIdFromLongName',
+  'shortNameForId', 'longNameForId', 'isTlsNamedCurve',
+  'dhParametersFromDer', 'dhParametersFromPem', 'availableBackendNames',
+  'defaultBackendName', 'findBackend', 'activeOrAnyBackend', 'resetBackend',
+  'setupClientPskAuth', 'setupServerPskAuth', 'createCiphersuite',
+  'defaultCiphers', 'defaultDtlsCiphers', 'setDefaultCiphers',
+  'setDefaultDtlsCiphers', 'setDefaultSupportedCiphers',
+  'resetDefaultEllipticCurves', 'setDefaultCaCertificates',
+  'rootLoadingOnDemandAllowed', 'storePeerCertificate',
+  'storePeerCertificateChain', 'clearPeerCertificates',
+  'setPeerSessionShared', 'setSessionAsn1', 'setSessionLifetimeHint',
+  'setAlpnStatus', 'setNegotiatedProtocol', 'addTrustedRoot',
+  'setEphemeralKey', 'forceAutotestSecurityLevel'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,11 +85,14 @@ class QTlsBackend(QObject):
   - Qt's 'QTlsBackend::~QTlsBackend()': the destructor: Python never removes
     a C++ QTlsBackend.
   - Qt's 'QList<QSsl::SslProtocol> QTlsBackend::supportedProtocols() const':
-    gives a type Python has no way to take yet.
+    gives a list of the enum 'QSsl::SslProtocol', which no class declares, so
+    no class has the rituals of its list.
   - Qt's 'QList<QSsl::SupportedFeature> QTlsBackend::supportedFeatures()
-    const': gives a type Python has no way to take yet.
+    const': gives a list of the enum 'QSsl::SupportedFeature', which no class
+    declares, so no class has the rituals of its list.
   - Qt's 'QList<QSsl::ImplementedClass> QTlsBackend::implementedClasses()
-    const': gives a type Python has no way to take yet.
+    const': gives a list of the enum 'QSsl::ImplementedClass', which no class
+    declares, so no class has the rituals of its list.
   - Qt's 'QTlsPrivate::DtlsCryptograph
     *QTlsBackend::createDtlsCryptograph(class QDtls *qObject, int mode)
     const': names 'class QDtls', which has no cute class yet.
@@ -101,14 +104,17 @@ class QTlsBackend(QObject):
     gives a type Python has no way to take yet.
   - Qt's 'QTlsPrivate::X509Pkcs12ReaderPtr QTlsBackend::X509Pkcs12Reader()
     const': gives a type Python has no way to take yet.
-  - Qt's 'QList<int> QTlsBackend::ellipticCurvesIds() const': gives a type
-    Python has no way to take yet.
   - Qt's 'QList<QSsl::SslProtocol> QTlsBackend::supportedProtocols(const
-    QString &backendName)': gives a type Python has no way to take yet.
+    QString &backendName)': gives a list of the enum 'QSsl::SslProtocol',
+    which no class declares, so no class has the rituals of its list.
   - Qt's 'QList<QSsl::SupportedFeature> QTlsBackend::supportedFeatures(const
-    QString &backendName)': gives a type Python has no way to take yet.
+    QString &backendName)': gives a list of the enum
+    'QSsl::SupportedFeature', which no class declares, so no class has the
+    rituals of its list.
   - Qt's 'QList<QSsl::ImplementedClass> QTlsBackend::implementedClasses(const
-    QString &backendName)': gives a type Python has no way to take yet.
+    QString &backendName)': gives a list of the enum
+    'QSsl::ImplementedClass', which no class declares, so no class has the
+    rituals of its list.
 
   What has no ritual
   ------------------
@@ -133,9 +139,9 @@ class QTlsBackend(QObject):
     and nothing reaches C++.
   - Each name of Qt's QTlsBackend that has no cute function yet,
     'X509DerReader', 'X509PemReader', 'X509Pkcs12Reader', 'X509Verifier',
-    '__init__', 'backend', 'createDtlsCryptograph', 'ellipticCurvesIds',
-    'implementedClasses', 'supportedFeatures', 'supportedProtocols', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'backend', 'createDtlsCryptograph', 'implementedClasses',
+    'supportedFeatures', 'supportedProtocols', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,14 +306,11 @@ class QTlsBackend(QObject):
     )
 
   @staticmethod
-  @overload(QSslPreSharedKeyAuthenticator, str, int, int, int)
-  @overload(QSslPreSharedKeyAuthenticator, NoneType, int, int, int)
-  @overload(NoneType, str, int, int, int)
-  @overload(NoneType, NoneType, int, int, int)
+  @overload(QSslPreSharedKeyAuthenticator, bytes, int, int)
+  @overload(NoneType, bytes, int, int)
   def setupClientPskAuth(
       auth: Optional[QSslPreSharedKeyAuthenticator],
-      hint: Optional[str],
-      hintLength: int,
+      hint: bytes,
       maxIdentityLen: int,
       maxPskLen: int,
   ) -> None:
@@ -327,11 +330,9 @@ class QTlsBackend(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    hint : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    hintLength : int
-      Passed on as it is.
+    hint : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     maxIdentityLen : int
       Passed on as it is.
@@ -345,8 +346,8 @@ class QTlsBackend(QObject):
     Rituals.call(
         'ritual_ZN11QTlsBackend18setupClientPskAuthEP29QSslPreSharedKeyAuth'
         'enticatorPKcijj',
-        CuteMixin._addressOf(auth), CuteMixin._bytesOf(hint), hintLength,
-        maxIdentityLen, maxPskLen,
+        CuteMixin._addressOf(auth), hint, len(hint), maxIdentityLen,
+        maxPskLen,
     )
 
   @staticmethod
@@ -1521,6 +1522,24 @@ class QTlsBackend(QObject):
     address = self.uglySide.call(ritual)
     return QTlsPrivate.DtlsCookieVerifier._cuteAt(address)
 
+  def ellipticCurvesIds(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QTlsBackend::ellipticCurvesIds() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtlsbackend.html#ellipticCurvesIds
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QTlsBackend::ellipticCurvesIds() const
+    address = self.uglySide.call(
+        'ritual_ZNK11QTlsBackend17ellipticCurvesIdsEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   @overload(str)
   def curveIdFromShortName(self, name: str) -> int:
     """
@@ -1849,62 +1868,63 @@ class QTlsBackend(QObject):
         "mode) const': names 'class QDtls', which has no cute class yet.")
 
   @staticmethod
-  def ellipticCurvesIds(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QTlsBackend::ellipticCurvesIds() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTlsBackend.ellipticCurvesIds' has no cute function yet. Qt's "
-        "'QList<int> QTlsBackend::ellipticCurvesIds() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
   def implementedClasses(*__, **_) -> Never:
     """
     - Qt's 'QList<QSsl::ImplementedClass> QTlsBackend::implementedClasses()
-      const': gives a type Python has no way to take yet.
+      const': gives a list of the enum 'QSsl::ImplementedClass', which no
+      class declares, so no class has the rituals of its list.
     - Qt's 'QList<QSsl::ImplementedClass>
       QTlsBackend::implementedClasses(const QString &backendName)': gives a
-      type Python has no way to take yet.
+      list of the enum 'QSsl::ImplementedClass', which no class declares, so
+      no class has the rituals of its list.
     """
     raise NotImplementedError(
         "'QTlsBackend.implementedClasses' has no cute function yet. Qt's "
         "'QList<QSsl::ImplementedClass> QTlsBackend::implementedClasses() "
-        "const': gives a type Python has no way to take yet. Qt's "
+        "const': gives a list of the enum 'QSsl::ImplementedClass', which "
+        "no class declares, so no class has the rituals of its list. Qt's "
         "'QList<QSsl::ImplementedClass> "
         "QTlsBackend::implementedClasses(const QString &backendName)': "
-        "gives a type Python has no way to take yet.")
+        "gives a list of the enum 'QSsl::ImplementedClass', which no class "
+        "declares, so no class has the rituals of its list.")
 
   @staticmethod
   def supportedFeatures(*__, **_) -> Never:
     """
     - Qt's 'QList<QSsl::SupportedFeature> QTlsBackend::supportedFeatures()
-      const': gives a type Python has no way to take yet.
+      const': gives a list of the enum 'QSsl::SupportedFeature', which no
+      class declares, so no class has the rituals of its list.
     - Qt's 'QList<QSsl::SupportedFeature>
       QTlsBackend::supportedFeatures(const QString &backendName)': gives a
-      type Python has no way to take yet.
+      list of the enum 'QSsl::SupportedFeature', which no class declares, so
+      no class has the rituals of its list.
     """
     raise NotImplementedError(
         "'QTlsBackend.supportedFeatures' has no cute function yet. Qt's "
         "'QList<QSsl::SupportedFeature> QTlsBackend::supportedFeatures() "
-        "const': gives a type Python has no way to take yet. Qt's "
+        "const': gives a list of the enum 'QSsl::SupportedFeature', which "
+        "no class declares, so no class has the rituals of its list. Qt's "
         "'QList<QSsl::SupportedFeature> "
         "QTlsBackend::supportedFeatures(const QString &backendName)': gives "
-        "a type Python has no way to take yet.")
+        "a list of the enum 'QSsl::SupportedFeature', which no class "
+        "declares, so no class has the rituals of its list.")
 
   @staticmethod
   def supportedProtocols(*__, **_) -> Never:
     """
     - Qt's 'QList<QSsl::SslProtocol> QTlsBackend::supportedProtocols()
-      const': gives a type Python has no way to take yet.
+      const': gives a list of the enum 'QSsl::SslProtocol', which no class
+      declares, so no class has the rituals of its list.
     - Qt's 'QList<QSsl::SslProtocol> QTlsBackend::supportedProtocols(const
-      QString &backendName)': gives a type Python has no way to take yet.
+      QString &backendName)': gives a list of the enum 'QSsl::SslProtocol',
+      which no class declares, so no class has the rituals of its list.
     """
     raise NotImplementedError(
         "'QTlsBackend.supportedProtocols' has no cute function yet. Qt's "
         "'QList<QSsl::SslProtocol> QTlsBackend::supportedProtocols() "
-        "const': gives a type Python has no way to take yet. Qt's "
+        "const': gives a list of the enum 'QSsl::SslProtocol', which no "
+        "class declares, so no class has the rituals of its list. Qt's "
         "'QList<QSsl::SslProtocol> QTlsBackend::supportedProtocols(const "
-        "QString &backendName)': gives a type Python has no way to take yet."
-    )
+        "QString &backendName)': gives a list of the enum "
+        "'QSsl::SslProtocol', which no class declares, so no class has the "
+        "rituals of its list.")

@@ -11,6 +11,8 @@
     "ritual_ZN8Qt3DCore16QuickNodeFactory12registerTypeEPKcS2_ii": [
       "nothing", "address", "chars", "chars", "int", "int"
     ],
-    "ritual_ZN8Qt3DCore16QuickNodeFactoryD1Ev": ["nothing", "address"]
+    "ritual_ZN8Qt3DCore16QuickNodeFactoryD1Ev": ["nothing", "address"],
+    "ritual_ZN8Qt3DCore16QuickNodeFactoryC1Ev": ["address"],
+    "ritual_ZN8Qt3DCore16QuickNodeFactoryC1ERKS0_": ["address", "address"]
   }
 }

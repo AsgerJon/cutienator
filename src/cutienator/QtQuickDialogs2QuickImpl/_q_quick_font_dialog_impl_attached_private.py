@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,8 +47,8 @@ class QQuickFontDialogImplAttachedPrivate(QObjectPrivate):
 
   Every function of Qt's QQuickFontDialogImplAttachedPrivate that has a
   ritual and that Python can call so far, 2 names in all:
-  'currentFontChanged', 'q_func'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'currentFontChanged', 'q_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,6 +110,22 @@ class QQuickFontDialogImplAttachedPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQuickFontDialogImplAttachedPrivate::
+    QQuickFontDialogImplAttachedPrivate()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickfontdialogimplattachedprivate.html
+    """
+    #  QQuickFontDialogImplAttachedPrivate::
+    #      QQuickFontDialogImplAttachedPrivate()
+    self._noteCreation(
+        QQuickFontDialogImplAttachedPrivate, lambda: Rituals.call(
+            'ritual_ZN35QQuickFontDialogImplAttachedPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

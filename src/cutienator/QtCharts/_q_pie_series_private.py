@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -62,7 +64,11 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
   'pieEndAngleChanged', 'horizontalPositionChanged',
   'verticalPositionChanged', 'sliceValueChanged', 'sliceClicked',
   'sliceHovered', 'slicePressed', 'sliceReleased', 'sliceDoubleClicked',
-  'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  'q_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QPieSeriesPrivate that Python can read are attributes, 8 in
+  all: 'm_slices', 'm_pieRelativeHorPos', 'm_pieRelativeVerPos',
+  'm_pieRelativeSize', 'm_pieStartAngle', 'm_pieEndAngle', 'm_sum',
+  'm_holeRelativeSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -201,12 +207,106 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPieSeriesPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_slices = Field()
+  m_pieRelativeHorPos = Field()
+  m_pieRelativeVerPos = Field()
+  m_pieRelativeSize = Field()
+  m_pieStartAngle = Field()
+  m_pieEndAngle = Field()
+  m_sum = Field()
+  m_holeRelativeSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_slices.GET
+  def _getM_slices(self) -> QList[QPieSlice]:
+    """
+    Reads Qt's data member 'QList<QPieSlice *> QPieSeriesPrivate::m_slices'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QPieSeriesPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QPieSlice *> QPieSeriesPrivate::m_slices
+    address = self.uglySide.call('ritual_get_17QPieSeriesPrivate8m_slices')
+    from . import QPieSlice
+    return QList[QPieSlice]._cuteInside(address, self)
+
+  @m_pieRelativeHorPos.GET
+  def _getM_pieRelativeHorPos(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPieSeriesPrivate::m_pieRelativeHorPos'.
+    """
+    #  reads the data member qreal QPieSeriesPrivate::m_pieRelativeHorPos
+    return self.uglySide.call(
+        'ritual_get_17QPieSeriesPrivate19m_pieRelativeHorPos',
+    )
+
+  @m_pieRelativeVerPos.GET
+  def _getM_pieRelativeVerPos(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPieSeriesPrivate::m_pieRelativeVerPos'.
+    """
+    #  reads the data member qreal QPieSeriesPrivate::m_pieRelativeVerPos
+    return self.uglySide.call(
+        'ritual_get_17QPieSeriesPrivate19m_pieRelativeVerPos',
+    )
+
+  @m_pieRelativeSize.GET
+  def _getM_pieRelativeSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPieSeriesPrivate::m_pieRelativeSize'.
+    """
+    #  reads the data member qreal QPieSeriesPrivate::m_pieRelativeSize
+    return self.uglySide.call(
+        'ritual_get_17QPieSeriesPrivate17m_pieRelativeSize',
+    )
+
+  @m_pieStartAngle.GET
+  def _getM_pieStartAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPieSeriesPrivate::m_pieStartAngle'.
+    """
+    #  reads the data member qreal QPieSeriesPrivate::m_pieStartAngle
+    return self.uglySide.call(
+        'ritual_get_17QPieSeriesPrivate15m_pieStartAngle',
+    )
+
+  @m_pieEndAngle.GET
+  def _getM_pieEndAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPieSeriesPrivate::m_pieEndAngle'.
+    """
+    #  reads the data member qreal QPieSeriesPrivate::m_pieEndAngle
+    return self.uglySide.call(
+        'ritual_get_17QPieSeriesPrivate13m_pieEndAngle',
+    )
+
+  @m_sum.GET
+  def _getM_sum(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPieSeriesPrivate::m_sum'.
+    """
+    #  reads the data member qreal QPieSeriesPrivate::m_sum
+    return self.uglySide.call('ritual_get_17QPieSeriesPrivate5m_sum')
+
+  @m_holeRelativeSize.GET
+  def _getM_holeRelativeSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPieSeriesPrivate::m_holeRelativeSize'.
+    """
+    #  reads the data member qreal QPieSeriesPrivate::m_holeRelativeSize
+    return self.uglySide.call(
+        'ritual_get_17QPieSeriesPrivate18m_holeRelativeSize',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -308,6 +408,111 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_slices.SET
+  def _setM_slices(self, value: QList[QPieSlice]) -> None:
+    """
+    Writes Qt's data member 'QList<QPieSlice *> QPieSeriesPrivate::m_slices'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPieSlice
+    if isinstance(value, (list, tuple)):
+      value = QList[QPieSlice](value)
+    if not isinstance(value, QList[QPieSlice]):
+      raise TypeException('m_slices', value, QList[QPieSlice])
+    #  writes the data member QList<QPieSlice *> QPieSeriesPrivate::m_slices
+    self.uglySide.call(
+        'ritual_set_17QPieSeriesPrivate8m_slices', self._valueOf(value),
+    )
+
+  @m_pieRelativeHorPos.SET
+  def _setM_pieRelativeHorPos(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPieSeriesPrivate::m_pieRelativeHorPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pieRelativeHorPos', value, int, float)
+    #  writes the data member qreal QPieSeriesPrivate::m_pieRelativeHorPos
+    self.uglySide.call(
+        'ritual_set_17QPieSeriesPrivate19m_pieRelativeHorPos', value,
+    )
+
+  @m_pieRelativeVerPos.SET
+  def _setM_pieRelativeVerPos(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPieSeriesPrivate::m_pieRelativeVerPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pieRelativeVerPos', value, int, float)
+    #  writes the data member qreal QPieSeriesPrivate::m_pieRelativeVerPos
+    self.uglySide.call(
+        'ritual_set_17QPieSeriesPrivate19m_pieRelativeVerPos', value,
+    )
+
+  @m_pieRelativeSize.SET
+  def _setM_pieRelativeSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPieSeriesPrivate::m_pieRelativeSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pieRelativeSize', value, int, float)
+    #  writes the data member qreal QPieSeriesPrivate::m_pieRelativeSize
+    self.uglySide.call(
+        'ritual_set_17QPieSeriesPrivate17m_pieRelativeSize', value,
+    )
+
+  @m_pieStartAngle.SET
+  def _setM_pieStartAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPieSeriesPrivate::m_pieStartAngle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pieStartAngle', value, int, float)
+    #  writes the data member qreal QPieSeriesPrivate::m_pieStartAngle
+    self.uglySide.call(
+        'ritual_set_17QPieSeriesPrivate15m_pieStartAngle', value,
+    )
+
+  @m_pieEndAngle.SET
+  def _setM_pieEndAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPieSeriesPrivate::m_pieEndAngle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pieEndAngle', value, int, float)
+    #  writes the data member qreal QPieSeriesPrivate::m_pieEndAngle
+    self.uglySide.call(
+        'ritual_set_17QPieSeriesPrivate13m_pieEndAngle', value,
+    )
+
+  @m_sum.SET
+  def _setM_sum(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPieSeriesPrivate::m_sum'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_sum', value, int, float)
+    #  writes the data member qreal QPieSeriesPrivate::m_sum
+    self.uglySide.call('ritual_set_17QPieSeriesPrivate5m_sum', value)
+
+  @m_holeRelativeSize.SET
+  def _setM_holeRelativeSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPieSeriesPrivate::m_holeRelativeSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_holeRelativeSize', value, int, float)
+    #  writes the data member qreal QPieSeriesPrivate::m_holeRelativeSize
+    self.uglySide.call(
+        'ritual_set_17QPieSeriesPrivate18m_holeRelativeSize', value,
+    )
 
   @overload(float, float)
   def setSizes(self, innerSize: float, outerSize: float) -> None:

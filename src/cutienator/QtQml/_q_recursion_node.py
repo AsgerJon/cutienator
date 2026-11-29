@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -32,8 +33,8 @@ class QRecursionNode(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QRecursionNode yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QRecursionNode yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,6 +97,18 @@ class QRecursionNode(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRecursionNode:
+    """
+    Gives a new QRecursionNode made by Qt's copy constructor: a C++
+    QRecursionNode of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRecursionNode(self)
+
+  def __deepcopy__(self, memo: dict) -> QRecursionNode:
+    """As '__copy__': C++ copies a QRecursionNode whole."""
+    return QRecursionNode(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +124,26 @@ class QRecursionNode(CuteMixin, metaclass=MetaCute):
     #  QRecursionNode::QRecursionNode()
     self._noteCreation(QRecursionNode, lambda: Rituals.call(
         'ritual_ZN14QRecursionNodeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRecursionNode) -> None:
+    """
+    Notes what was given, for Qt's 'QRecursionNode::QRecursionNode(const
+    QRecursionNode &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrecursionnode.html#QRecursionNode
+
+    Parameters
+    ----------
+
+    other : QRecursionNode
+      Passed on as a value: Qt reads the C++ QRecursionNode, which stays
+      Python's own.
+    """
+    #  QRecursionNode::QRecursionNode(const QRecursionNode &other)
+    self._noteCreation(QRecursionNode, lambda: Rituals.call(
+        'ritual_ZN14QRecursionNodeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

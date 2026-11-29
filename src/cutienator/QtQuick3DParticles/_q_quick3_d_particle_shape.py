@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -55,7 +57,10 @@ class QQuick3DParticleShape(QQuick3DParticleAbstractShape):
   'type', 'extents', 'getPosition', 'getSurfaceNormal', 'setFill', 'setType',
   'setExtents', 'fillChanged', 'typeChanged', 'extentsChanged',
   'randomPositionCube', 'randomPositionSphere', 'randomPositionCylinder'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DParticleShape that Python can read are attributes, 5 in all:
+  'm_fill', 'm_type', 'm_extents', 'm_cachedPosition', 'm_cachedIndex'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -165,12 +170,82 @@ class QQuick3DParticleShape(QQuick3DParticleAbstractShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleShape, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_fill = Field()
+  m_type = Field()
+  m_extents = Field()
+  m_cachedPosition = Field()
+  m_cachedIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fill.GET
+  def _getM_fill(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleShape::m_fill'.
+    """
+    #  reads the data member bool QQuick3DParticleShape::m_fill
+    return self.uglySide.call('ritual_get_21QQuick3DParticleShape6m_fill')
+
+  @m_type.GET
+  def _getM_type(self) -> ShapeType:
+    """
+    Reads Qt's data member 'QQuick3DParticleShape::ShapeType
+    QQuick3DParticleShape::m_type'.
+    """
+    #  reads the data member ShapeType QQuick3DParticleShape::m_type
+    return QQuick3DParticleShape.ShapeType(self.uglySide.call(
+        'ritual_get_21QQuick3DParticleShape6m_type',
+    ))
+
+  @m_extents.GET
+  def _getM_extents(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DParticleShape::m_extents' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DParticleShape. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DParticleShape::m_extents
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DParticleShape9m_extents',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_cachedPosition.GET
+  def _getM_cachedPosition(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleShape::m_cachedPosition' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleShape::m_cachedPosition
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DParticleShape16m_cachedPosition',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_cachedIndex.GET
+  def _getM_cachedIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleShape::m_cachedIndex'.
+    """
+    #  reads the data member int QQuick3DParticleShape::m_cachedIndex
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DParticleShape13m_cachedIndex',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -333,6 +408,75 @@ class QQuick3DParticleShape(QQuick3DParticleAbstractShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fill.SET
+  def _setM_fill(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleShape::m_fill'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_fill', value, bool)
+    #  writes the data member bool QQuick3DParticleShape::m_fill
+    self.uglySide.call('ritual_set_21QQuick3DParticleShape6m_fill', value)
+
+  @m_type.SET
+  def _setM_type(self, value: ShapeType) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleShape::ShapeType
+    QQuick3DParticleShape::m_type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticleShape.ShapeType):
+      raise TypeException('m_type', value, QQuick3DParticleShape.ShapeType)
+    #  writes the data member ShapeType QQuick3DParticleShape::m_type
+    self.uglySide.call(
+        'ritual_set_21QQuick3DParticleShape6m_type', value.value,
+    )
+
+  @m_extents.SET
+  def _setM_extents(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DParticleShape::m_extents'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_extents', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DParticleShape::m_extents
+    self.uglySide.call(
+        'ritual_set_21QQuick3DParticleShape9m_extents', self._valueOf(value),
+    )
+
+  @m_cachedPosition.SET
+  def _setM_cachedPosition(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleShape::m_cachedPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_cachedPosition', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleShape::m_cachedPosition
+    self.uglySide.call(
+        'ritual_set_21QQuick3DParticleShape16m_cachedPosition',
+        self._valueOf(value),
+    )
+
+  @m_cachedIndex.SET
+  def _setM_cachedIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleShape::m_cachedIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cachedIndex', value, int)
+    #  writes the data member int QQuick3DParticleShape::m_cachedIndex
+    self.uglySide.call(
+        'ritual_set_21QQuick3DParticleShape13m_cachedIndex', value,
+    )
 
   @overload(bool)
   def setFill(self, fill: bool) -> None:

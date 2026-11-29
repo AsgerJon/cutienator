@@ -12,3 +12,36 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN5QmlIR15InlineComponentD1Ev(QmlIR::InlineComponent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QmlIR::InlineComponent::InlineComponent()
+extern "C" Q_DECL_EXPORT
+QmlIR::InlineComponent *ritual_ZN5QmlIR15InlineComponentC1Ev() {
+  return new QmlIR::InlineComponent();
+}
+
+//  QmlIR::InlineComponent::InlineComponent(const QmlIR::InlineComponent
+//      &other)
+extern "C" Q_DECL_EXPORT
+QmlIR::InlineComponent *ritual_ZN5QmlIR15InlineComponentC1ERKS0_(
+    const QmlIR::InlineComponent *other) {
+  return new QmlIR::InlineComponent(*other);
+}
+
+//  reads the data member InlineComponent * QmlIR::InlineComponent::next
+extern "C" Q_DECL_EXPORT
+QmlIR::InlineComponent *ritual_get_5QmlIR15InlineComponent4next(
+    QmlIR::InlineComponent *self) {
+  return self->next;
+}
+
+//  writes the data member InlineComponent * QmlIR::InlineComponent::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR15InlineComponent4next(
+    QmlIR::InlineComponent *self,
+    QmlIR::InlineComponent *value) {
+  self->next = value;
+}

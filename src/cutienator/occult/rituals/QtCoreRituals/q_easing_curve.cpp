@@ -223,3 +223,27 @@ bool ritual_ZneRK12QEasingCurveS1_(
 
 #endif  // QT_CONFIG(easingcurve)
 #endif  // QT_CONFIG(easingcurve)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(easingcurve)
+#if QT_CONFIG(easingcurve)
+
+//  reads the data member QEasingCurvePrivate * QEasingCurve::d_ptr
+extern "C" Q_DECL_EXPORT
+QEasingCurvePrivate *ritual_get_12QEasingCurve5d_ptr(QEasingCurve *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QEasingCurvePrivate * QEasingCurve::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QEasingCurve5d_ptr(
+    QEasingCurve *self,
+    QEasingCurvePrivate *value) {
+  self->d_ptr = value;
+}
+
+#endif  // QT_CONFIG(easingcurve)
+#endif  // QT_CONFIG(easingcurve)

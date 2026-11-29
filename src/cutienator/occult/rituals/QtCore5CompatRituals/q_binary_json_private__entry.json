@@ -27,6 +27,12 @@
     "ritual_ZNK18QBinaryJsonPrivate5EntrygeE11QStringView": [
       "bool", "address", "text"
     ],
-    "ritual_ZN18QBinaryJsonPrivate5EntryD1Ev": ["nothing", "address"]
+    "ritual_ZN18QBinaryJsonPrivate5EntryD1Ev": ["nothing", "address"],
+    "ritual_ZN18QBinaryJsonPrivate5EntryC1Ev": ["address"],
+    "ritual_ZN18QBinaryJsonPrivate5EntryC1ERKS0_": ["address", "address"],
+    "ritual_get_18QBinaryJsonPrivate5Entry5value": ["address", "address"],
+    "ritual_set_18QBinaryJsonPrivate5Entry5value": [
+      "nothing", "address", "address"
+    ]
   }
 }

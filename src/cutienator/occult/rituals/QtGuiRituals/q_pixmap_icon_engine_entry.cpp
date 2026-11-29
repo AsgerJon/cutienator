@@ -59,3 +59,133 @@ void ritual_ZN22QPixmapIconEngineEntryD1Ev(QPixmapIconEngineEntry *self) {
 }
 
 #endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_ICON)
+#include <QtCore/qlist.h>
+
+//  QPixmapIconEngineEntry::QPixmapIconEngineEntry(const
+//      QPixmapIconEngineEntry &other)
+extern "C" Q_DECL_EXPORT
+QPixmapIconEngineEntry *ritual_ZN22QPixmapIconEngineEntryC1ERKS_(
+    const QPixmapIconEngineEntry *other) {
+  return new QPixmapIconEngineEntry(*other);
+}
+
+//  reads the data member QPixmap QPixmapIconEngineEntry::pixmap
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_22QPixmapIconEngineEntry6pixmap(
+    QPixmapIconEngineEntry *self) {
+  return &self->pixmap;
+}
+
+//  writes the data member QPixmap QPixmapIconEngineEntry::pixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPixmapIconEngineEntry6pixmap(
+    QPixmapIconEngineEntry *self,
+    const QPixmap *value) {
+  self->pixmap = *value;
+}
+
+//  reads the data member QString QPixmapIconEngineEntry::fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QPixmapIconEngineEntry8fileName(
+    QPixmapIconEngineEntry *self) {
+  return new QString(self->fileName);
+}
+
+//  writes the data member QString QPixmapIconEngineEntry::fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPixmapIconEngineEntry8fileName(
+    QPixmapIconEngineEntry *self,
+    const QString *value) {
+  self->fileName = *value;
+}
+
+//  reads the data member QSize QPixmapIconEngineEntry::size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QPixmapIconEngineEntry4size(
+    QPixmapIconEngineEntry *self) {
+  return &self->size;
+}
+
+//  writes the data member QSize QPixmapIconEngineEntry::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPixmapIconEngineEntry4size(
+    QPixmapIconEngineEntry *self,
+    const QSize *value) {
+  self->size = *value;
+}
+
+//  reads the data member QIcon::Mode QPixmapIconEngineEntry::mode
+extern "C" Q_DECL_EXPORT
+QIcon::Mode ritual_get_22QPixmapIconEngineEntry4mode(
+    QPixmapIconEngineEntry *self) {
+  return self->mode;
+}
+
+//  writes the data member QIcon::Mode QPixmapIconEngineEntry::mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPixmapIconEngineEntry4mode(
+    QPixmapIconEngineEntry *self,
+    QIcon::Mode value) {
+  self->mode = value;
+}
+
+//  reads the data member QIcon::State QPixmapIconEngineEntry::state
+extern "C" Q_DECL_EXPORT
+QIcon::State ritual_get_22QPixmapIconEngineEntry5state(
+    QPixmapIconEngineEntry *self) {
+  return self->state;
+}
+
+//  writes the data member QIcon::State QPixmapIconEngineEntry::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPixmapIconEngineEntry5state(
+    QPixmapIconEngineEntry *self,
+    QIcon::State value) {
+  self->state = value;
+}
+
+//  QList<QPixmapIconEngineEntry>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QPixmapIconEngineEntry> *ritual_list_make_QPixmapIconEngineEntry() {
+  return new QList<QPixmapIconEngineEntry>();
+}
+
+//  void QList<QPixmapIconEngineEntry>::append(const QPixmapIconEngineEntry
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QPixmapIconEngineEntry(
+    QList<QPixmapIconEngineEntry> *self,
+    const QPixmapIconEngineEntry *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QPixmapIconEngineEntry>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QPixmapIconEngineEntry(
+    const QList<QPixmapIconEngineEntry> *self) {
+  return self->size();
+}
+
+//  const QPixmapIconEngineEntry &QList<QPixmapIconEngineEntry>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QPixmapIconEngineEntry *ritual_list_at_QPixmapIconEngineEntry(
+    const QList<QPixmapIconEngineEntry> *self,
+    long long index) {
+  return new QPixmapIconEngineEntry(self->at(index));
+}
+
+//  QList<QPixmapIconEngineEntry>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QPixmapIconEngineEntry(
+    QList<QPixmapIconEngineEntry> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_ICON)

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,6 +48,9 @@ class DomDateTime(CuteMixin, metaclass=MetaCute):
   'clearElementYear', 'elementMonth', 'setElementMonth', 'hasElementMonth',
   'clearElementMonth', 'elementDay', 'setElementDay', 'hasElementDay',
   'clearElementDay'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's DomDateTime that Python can read are attributes, 7
+  in all: 'm_children', 'm_hour', 'm_minute', 'm_second', 'm_year',
+  'm_month', 'm_day'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +93,80 @@ class DomDateTime(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomDateTime, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_children = Field()
+  m_hour = Field()
+  m_minute = Field()
+  m_second = Field()
+  m_year = Field()
+  m_month = Field()
+  m_day = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomDateTime::m_children'.
+    """
+    #  reads the data member uint DomDateTime::m_children
+    return self.uglySide.call('ritual_get_11DomDateTime10m_children')
+
+  @m_hour.GET
+  def _getM_hour(self) -> int:
+    """
+    Reads Qt's data member 'int DomDateTime::m_hour'.
+    """
+    #  reads the data member int DomDateTime::m_hour
+    return self.uglySide.call('ritual_get_11DomDateTime6m_hour')
+
+  @m_minute.GET
+  def _getM_minute(self) -> int:
+    """
+    Reads Qt's data member 'int DomDateTime::m_minute'.
+    """
+    #  reads the data member int DomDateTime::m_minute
+    return self.uglySide.call('ritual_get_11DomDateTime8m_minute')
+
+  @m_second.GET
+  def _getM_second(self) -> int:
+    """
+    Reads Qt's data member 'int DomDateTime::m_second'.
+    """
+    #  reads the data member int DomDateTime::m_second
+    return self.uglySide.call('ritual_get_11DomDateTime8m_second')
+
+  @m_year.GET
+  def _getM_year(self) -> int:
+    """
+    Reads Qt's data member 'int DomDateTime::m_year'.
+    """
+    #  reads the data member int DomDateTime::m_year
+    return self.uglySide.call('ritual_get_11DomDateTime6m_year')
+
+  @m_month.GET
+  def _getM_month(self) -> int:
+    """
+    Reads Qt's data member 'int DomDateTime::m_month'.
+    """
+    #  reads the data member int DomDateTime::m_month
+    return self.uglySide.call('ritual_get_11DomDateTime7m_month')
+
+  @m_day.GET
+  def _getM_day(self) -> int:
+    """
+    Reads Qt's data member 'int DomDateTime::m_day'.
+    """
+    #  reads the data member int DomDateTime::m_day
+    return self.uglySide.call('ritual_get_11DomDateTime5m_day')
 
   def elementHour(self) -> int:
     """
@@ -206,6 +279,83 @@ class DomDateTime(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomDateTime::m_children'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomDateTime::m_children
+    self.uglySide.call('ritual_set_11DomDateTime10m_children', value)
+
+  @m_hour.SET
+  def _setM_hour(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomDateTime::m_hour'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hour', value, int)
+    #  writes the data member int DomDateTime::m_hour
+    self.uglySide.call('ritual_set_11DomDateTime6m_hour', value)
+
+  @m_minute.SET
+  def _setM_minute(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomDateTime::m_minute'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_minute', value, int)
+    #  writes the data member int DomDateTime::m_minute
+    self.uglySide.call('ritual_set_11DomDateTime8m_minute', value)
+
+  @m_second.SET
+  def _setM_second(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomDateTime::m_second'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_second', value, int)
+    #  writes the data member int DomDateTime::m_second
+    self.uglySide.call('ritual_set_11DomDateTime8m_second', value)
+
+  @m_year.SET
+  def _setM_year(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomDateTime::m_year'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_year', value, int)
+    #  writes the data member int DomDateTime::m_year
+    self.uglySide.call('ritual_set_11DomDateTime6m_year', value)
+
+  @m_month.SET
+  def _setM_month(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomDateTime::m_month'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_month', value, int)
+    #  writes the data member int DomDateTime::m_month
+    self.uglySide.call('ritual_set_11DomDateTime7m_month', value)
+
+  @m_day.SET
+  def _setM_day(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomDateTime::m_day'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_day', value, int)
+    #  writes the data member int DomDateTime::m_day
+    self.uglySide.call('ritual_set_11DomDateTime5m_day', value)
 
   @overload(int)
   def setElementHour(self, a: int) -> None:

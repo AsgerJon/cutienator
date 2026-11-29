@@ -52,3 +52,74 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN18QTextureFileReader4initEv(QTextureFileReader *self) {
   return self->init();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextureFileReader::QTextureFileReader(const QTextureFileReader &other)
+extern "C" Q_DECL_EXPORT
+QTextureFileReader *ritual_ZN18QTextureFileReaderC1ERKS_(
+    const QTextureFileReader *other) {
+  return new QTextureFileReader(*other);
+}
+
+//  reads the data member QIODevice * QTextureFileReader::m_device
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_18QTextureFileReader8m_device(
+    QTextureFileReader *self) {
+  return self->m_device;
+}
+
+//  writes the data member QIODevice * QTextureFileReader::m_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextureFileReader8m_device(
+    QTextureFileReader *self,
+    QIODevice *value) {
+  self->m_device = value;
+}
+
+//  reads the data member QString QTextureFileReader::m_fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QTextureFileReader10m_fileName(
+    QTextureFileReader *self) {
+  return new QString(self->m_fileName);
+}
+
+//  writes the data member QString QTextureFileReader::m_fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextureFileReader10m_fileName(
+    QTextureFileReader *self,
+    const QString *value) {
+  self->m_fileName = *value;
+}
+
+//  reads the data member QTextureFileHandler * QTextureFileReader::m_handler
+extern "C" Q_DECL_EXPORT
+QTextureFileHandler *ritual_get_18QTextureFileReader9m_handler(
+    QTextureFileReader *self) {
+  return self->m_handler;
+}
+
+//  writes the data member QTextureFileHandler *
+//      QTextureFileReader::m_handler
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextureFileReader9m_handler(
+    QTextureFileReader *self,
+    QTextureFileHandler *value) {
+  self->m_handler = value;
+}
+
+//  reads the data member bool QTextureFileReader::checked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QTextureFileReader7checked(QTextureFileReader *self) {
+  return self->checked;
+}
+
+//  writes the data member bool QTextureFileReader::checked
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextureFileReader7checked(
+    QTextureFileReader *self,
+    bool value) {
+  self->checked = value;
+}

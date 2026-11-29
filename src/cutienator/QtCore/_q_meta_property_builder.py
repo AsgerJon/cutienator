@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,7 +60,9 @@ class QMetaPropertyBuilder(CuteMixin, metaclass=MetaCute):
   'setDesignable', 'setScriptable', 'setStored', 'setUser', 'setStdCppSet',
   'setEnumOrFlag', 'setConstant', 'setFinal', 'setVirtual', 'setOverride',
   'setAlias', 'setBindable', 'setRequired', 'revision', 'setRevision'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QMetaPropertyBuilder that Python can read are attributes, 2 in all:
+  '_mobj', '_index'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,7 +76,7 @@ class QMetaPropertyBuilder(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 46 functions Qt declares: 1 cannot be called and cannot be called
+  1 of the 47 functions Qt declares: 1 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -113,12 +118,39 @@ class QMetaPropertyBuilder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetaPropertyBuilder, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _mobj = Field()
+  _index = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_mobj.GET
+  def _getMobj(self) -> Optional[QMetaObjectBuilder]:
+    """
+    Reads Qt's data member 'const QMetaObjectBuilder *
+    QMetaPropertyBuilder::_mobj'.
+    """
+    #  reads the data member const QMetaObjectBuilder *
+    #      QMetaPropertyBuilder::_mobj
+    address = self.uglySide.call('ritual_get_20QMetaPropertyBuilder5_mobj')
+    from . import QMetaObjectBuilder
+    return QMetaObjectBuilder._cuteAt(address)
+
+  @_index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaPropertyBuilder::_index'.
+    """
+    #  reads the data member int QMetaPropertyBuilder::_index
+    return self.uglySide.call('ritual_get_20QMetaPropertyBuilder6_index')
 
   def index(self) -> int:
     """
@@ -387,6 +419,33 @@ class QMetaPropertyBuilder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_mobj.SET
+  def _setMobj(self, value: QMetaObjectBuilder) -> None:
+    """
+    Writes Qt's data member 'const QMetaObjectBuilder *
+    QMetaPropertyBuilder::_mobj'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QMetaObjectBuilder
+    if not isinstance(value, (QMetaObjectBuilder, NoneType)):
+      raise TypeException('_mobj', value, QMetaObjectBuilder, NoneType)
+    #  writes the data member const QMetaObjectBuilder *
+    #      QMetaPropertyBuilder::_mobj
+    self.uglySide.call(
+        'ritual_set_20QMetaPropertyBuilder5_mobj', self._addressOf(value),
+    )
+
+  @_index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaPropertyBuilder::_index'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_index', value, int)
+    #  writes the data member int QMetaPropertyBuilder::_index
+    self.uglySide.call('ritual_set_20QMetaPropertyBuilder6_index', value)
 
   @overload(QMetaMethodBuilder)
   def setNotifySignal(self, value: QMetaMethodBuilder) -> None:
@@ -732,6 +791,18 @@ class QMetaPropertyBuilder(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMetaPropertyBuilder:
+    """
+    Gives a new QMetaPropertyBuilder made by Qt's copy constructor: a C++
+    QMetaPropertyBuilder of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMetaPropertyBuilder(self)
+
+  def __deepcopy__(self, memo: dict) -> QMetaPropertyBuilder:
+    """As '__copy__': C++ copies a QMetaPropertyBuilder whole."""
+    return QMetaPropertyBuilder(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -777,6 +848,29 @@ class QMetaPropertyBuilder(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMetaPropertyBuilder, lambda: Rituals.call(
         'ritual_ZN20QMetaPropertyBuilderC1EPK18QMetaObjectBuilderi',
         self._addressOf(mobj), index,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMetaPropertyBuilder) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMetaPropertyBuilder::QMetaPropertyBuilder(const QMetaPropertyBuilder
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetapropertybuilder.html#QMetaPropertyBuilder
+
+    Parameters
+    ----------
+
+    other : QMetaPropertyBuilder
+      Passed on as a value: Qt reads the C++ QMetaPropertyBuilder, which
+      stays Python's own.
+    """
+    #  QMetaPropertyBuilder::QMetaPropertyBuilder(const QMetaPropertyBuilder
+    #      &other)
+    self._noteCreation(QMetaPropertyBuilder, lambda: Rituals.call(
+        'ritual_ZN20QMetaPropertyBuilderC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

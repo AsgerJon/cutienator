@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import Http2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -44,8 +48,10 @@ class FrameReader(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Http2::FrameReader that has a ritual and that Python
   can call so far, 5 names in all: 'read', 'inboundFrame', 'readHeader',
-  'readPayload', 'discardPayload'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'readPayload', 'discardPayload'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's Http2::FrameReader that Python can
+  read are attributes, 2 in all: 'offset', 'frame'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +95,13 @@ class FrameReader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Http2::FrameReader, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  offset = Field()
+  frame = Field()
 
   #  Virtual Variables
 
@@ -96,9 +109,53 @@ class FrameReader(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @offset.GET
+  def _getOffset(self) -> int:
+    """
+    Reads Qt's data member 'quint32 Http2::FrameReader::offset'.
+    """
+    #  reads the data member quint32 Http2::FrameReader::offset
+    return self.uglySide.call('ritual_get_5Http211FrameReader6offset')
+
+  @frame.GET
+  def _getFrame(self) -> Http2.Frame:
+    """
+    Reads Qt's data member 'Http2::Frame Http2::FrameReader::frame' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Http2::FrameReader. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Frame Http2::FrameReader::frame
+    address = self.uglySide.call('ritual_get_5Http211FrameReader5frame')
+    return Http2.Frame._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @offset.SET
+  def _setOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 Http2::FrameReader::offset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('offset', value, int)
+    #  writes the data member quint32 Http2::FrameReader::offset
+    self.uglySide.call('ritual_set_5Http211FrameReader6offset', value)
+
+  @frame.SET
+  def _setFrame(self, value: Http2.Frame) -> None:
+    """
+    Writes Qt's data member 'Http2::Frame Http2::FrameReader::frame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Http2.Frame):
+      raise TypeException('frame', value, Http2.Frame)
+    #  writes the data member Frame Http2::FrameReader::frame
+    self.uglySide.call(
+        'ritual_set_5Http211FrameReader5frame', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,9 +165,54 @@ class FrameReader(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> FrameReader:
+    """
+    Gives a new Http2::FrameReader made by Qt's copy constructor: a C++
+    Http2::FrameReader of its own, which Python owns, holding what this one
+    holds.
+    """
+    return FrameReader(self)
+
+  def __deepcopy__(self, memo: dict) -> FrameReader:
+    """As '__copy__': C++ copies a Http2::FrameReader whole."""
+    return FrameReader(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'Http2::FrameReader::FrameReader()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/http2-framereader.html#FrameReader
+    """
+    #  Http2::FrameReader::FrameReader()
+    self._noteCreation(FrameReader, lambda: Rituals.call(
+        'ritual_ZN5Http211FrameReaderC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: FrameReader) -> None:
+    """
+    Notes what was given, for Qt's 'Http2::FrameReader::FrameReader(const
+    Http2::FrameReader &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/http2-framereader.html#FrameReader
+
+    Parameters
+    ----------
+
+    other : FrameReader
+      Passed on as a value: Qt reads the C++ Http2::FrameReader, which stays
+      Python's own.
+    """
+    #  Http2::FrameReader::FrameReader(const Http2::FrameReader &other)
+    self._noteCreation(FrameReader, lambda: Rituals.call(
+        'ritual_ZN5Http211FrameReaderC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

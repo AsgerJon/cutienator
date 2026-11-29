@@ -553,3 +553,91 @@ bool ritual_own_ZN14LogXLogYDomain10detachAxisEP13QAbstractAxis(
     QAbstractAxis *axis) {
   return self->LogXLogYDomain::detachAxis(axis);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal LogXLogYDomain::m_logLeftX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14LogXLogYDomain10m_logLeftX(LogXLogYDomain *self) {
+  return self->m_logLeftX;
+}
+
+//  writes the data member qreal LogXLogYDomain::m_logLeftX
+extern "C" Q_DECL_EXPORT
+void ritual_set_14LogXLogYDomain10m_logLeftX(
+    LogXLogYDomain *self,
+    qreal value) {
+  self->m_logLeftX = value;
+}
+
+//  reads the data member qreal LogXLogYDomain::m_logRightX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14LogXLogYDomain11m_logRightX(LogXLogYDomain *self) {
+  return self->m_logRightX;
+}
+
+//  writes the data member qreal LogXLogYDomain::m_logRightX
+extern "C" Q_DECL_EXPORT
+void ritual_set_14LogXLogYDomain11m_logRightX(
+    LogXLogYDomain *self,
+    qreal value) {
+  self->m_logRightX = value;
+}
+
+//  reads the data member qreal LogXLogYDomain::m_logBaseX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14LogXLogYDomain10m_logBaseX(LogXLogYDomain *self) {
+  return self->m_logBaseX;
+}
+
+//  writes the data member qreal LogXLogYDomain::m_logBaseX
+extern "C" Q_DECL_EXPORT
+void ritual_set_14LogXLogYDomain10m_logBaseX(
+    LogXLogYDomain *self,
+    qreal value) {
+  self->m_logBaseX = value;
+}
+
+//  reads the data member qreal LogXLogYDomain::m_logLeftY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14LogXLogYDomain10m_logLeftY(LogXLogYDomain *self) {
+  return self->m_logLeftY;
+}
+
+//  writes the data member qreal LogXLogYDomain::m_logLeftY
+extern "C" Q_DECL_EXPORT
+void ritual_set_14LogXLogYDomain10m_logLeftY(
+    LogXLogYDomain *self,
+    qreal value) {
+  self->m_logLeftY = value;
+}
+
+//  reads the data member qreal LogXLogYDomain::m_logRightY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14LogXLogYDomain11m_logRightY(LogXLogYDomain *self) {
+  return self->m_logRightY;
+}
+
+//  writes the data member qreal LogXLogYDomain::m_logRightY
+extern "C" Q_DECL_EXPORT
+void ritual_set_14LogXLogYDomain11m_logRightY(
+    LogXLogYDomain *self,
+    qreal value) {
+  self->m_logRightY = value;
+}
+
+//  reads the data member qreal LogXLogYDomain::m_logBaseY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14LogXLogYDomain10m_logBaseY(LogXLogYDomain *self) {
+  return self->m_logBaseY;
+}
+
+//  writes the data member qreal LogXLogYDomain::m_logBaseY
+extern "C" Q_DECL_EXPORT
+void ritual_set_14LogXLogYDomain10m_logBaseY(
+    LogXLogYDomain *self,
+    qreal value) {
+  self->m_logBaseY = value;
+}

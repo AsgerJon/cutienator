@@ -132,3 +132,29 @@ bool ritual_own_ZNK18QSvgTransformStyle9isDefaultEv(
     const QSvgTransformStyle *self) {
   return self->QSvgTransformStyle::isDefault();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSvgTransformStyle::QSvgTransformStyle(const QSvgTransformStyle &other)
+extern "C" Q_DECL_EXPORT
+QSvgTransformStyle *ritual_ZN18QSvgTransformStyleC1ERKS_(
+    const QSvgTransformStyle *other) {
+  return new CuteQSvgTransformStyle(*other);
+}
+
+//  reads the data member QTransform QSvgTransformStyle::m_transform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_18QSvgTransformStyle11m_transform(
+    QSvgTransformStyle *self) {
+  return &self->m_transform;
+}
+
+//  writes the data member QTransform QSvgTransformStyle::m_transform
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSvgTransformStyle11m_transform(
+    QSvgTransformStyle *self,
+    const QTransform *value) {
+  self->m_transform = *value;
+}

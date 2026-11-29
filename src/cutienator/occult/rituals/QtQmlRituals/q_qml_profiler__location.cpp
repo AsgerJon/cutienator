@@ -28,3 +28,48 @@ void ritual_ZN12QQmlProfiler8LocationD1Ev(QQmlProfiler::Location *self) {
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QQmlProfiler::Location::Location(const QQmlProfiler::Location &other)
+extern "C" Q_DECL_EXPORT
+QQmlProfiler::Location *ritual_ZN12QQmlProfiler8LocationC1ERKS0_(
+    const QQmlProfiler::Location *other) {
+  return new QQmlProfiler::Location(*other);
+}
+
+//  reads the data member QQmlSourceLocation QQmlProfiler::Location::location
+extern "C" Q_DECL_EXPORT
+QQmlSourceLocation *ritual_get_12QQmlProfiler8Location8location(
+    QQmlProfiler::Location *self) {
+  return &self->location;
+}
+
+//  writes the data member QQmlSourceLocation
+//      QQmlProfiler::Location::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlProfiler8Location8location(
+    QQmlProfiler::Location *self,
+    const QQmlSourceLocation *value) {
+  self->location = *value;
+}
+
+//  reads the data member QUrl QQmlProfiler::Location::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_12QQmlProfiler8Location3url(QQmlProfiler::Location *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl QQmlProfiler::Location::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlProfiler8Location3url(
+    QQmlProfiler::Location *self,
+    const QUrl *value) {
+  self->url = *value;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

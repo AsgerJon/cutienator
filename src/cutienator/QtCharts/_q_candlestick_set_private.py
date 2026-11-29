@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -50,7 +52,10 @@ class QCandlestickSetPrivate(QObject):
   Every function of Qt's QCandlestickSetPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'setTimestamp',
   'updatedLayout', 'updatedCandlestick', 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QCandlestickSetPrivate that Python can read are attributes, 9 in all:
+  'q_ptr', 'm_timestamp', 'm_open', 'm_high', 'm_low', 'm_close', 'm_brush',
+  'm_pen', 'm_series'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +157,120 @@ class QCandlestickSetPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCandlestickSetPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_timestamp = Field()
+  m_open = Field()
+  m_high = Field()
+  m_low = Field()
+  m_close = Field()
+  m_brush = Field()
+  m_pen = Field()
+  m_series = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QCandlestickSet]:
+    """
+    Reads Qt's data member 'QCandlestickSet * QCandlestickSetPrivate::q_ptr'.
+    """
+    #  reads the data member QCandlestickSet * QCandlestickSetPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_22QCandlestickSetPrivate5q_ptr')
+    from . import QCandlestickSet
+    return QCandlestickSet._cuteAt(address)
+
+  @m_timestamp.GET
+  def _getM_timestamp(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCandlestickSetPrivate::m_timestamp'.
+    """
+    #  reads the data member qreal QCandlestickSetPrivate::m_timestamp
+    return self.uglySide.call(
+        'ritual_get_22QCandlestickSetPrivate11m_timestamp',
+    )
+
+  @m_open.GET
+  def _getM_open(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCandlestickSetPrivate::m_open'.
+    """
+    #  reads the data member qreal QCandlestickSetPrivate::m_open
+    return self.uglySide.call('ritual_get_22QCandlestickSetPrivate6m_open')
+
+  @m_high.GET
+  def _getM_high(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCandlestickSetPrivate::m_high'.
+    """
+    #  reads the data member qreal QCandlestickSetPrivate::m_high
+    return self.uglySide.call('ritual_get_22QCandlestickSetPrivate6m_high')
+
+  @m_low.GET
+  def _getM_low(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCandlestickSetPrivate::m_low'.
+    """
+    #  reads the data member qreal QCandlestickSetPrivate::m_low
+    return self.uglySide.call('ritual_get_22QCandlestickSetPrivate5m_low')
+
+  @m_close.GET
+  def _getM_close(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCandlestickSetPrivate::m_close'.
+    """
+    #  reads the data member qreal QCandlestickSetPrivate::m_close
+    return self.uglySide.call('ritual_get_22QCandlestickSetPrivate7m_close')
+
+  @m_brush.GET
+  def _getM_brush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QCandlestickSetPrivate::m_brush' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCandlestickSetPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QBrush QCandlestickSetPrivate::m_brush
+    address = self.uglySide.call(
+        'ritual_get_22QCandlestickSetPrivate7m_brush',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_pen.GET
+  def _getM_pen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QCandlestickSetPrivate::m_pen' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCandlestickSetPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QPen QCandlestickSetPrivate::m_pen
+    address = self.uglySide.call('ritual_get_22QCandlestickSetPrivate5m_pen')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QCandlestickSeriesPrivate]:
+    """
+    Reads Qt's data member 'QCandlestickSeriesPrivate *
+    QCandlestickSetPrivate::m_series'.
+    """
+    #  reads the data member QCandlestickSeriesPrivate *
+    #      QCandlestickSetPrivate::m_series
+    address = self.uglySide.call(
+        'ritual_get_22QCandlestickSetPrivate8m_series',
+    )
+    from . import QCandlestickSeriesPrivate
+    return QCandlestickSeriesPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -184,6 +297,124 @@ class QCandlestickSetPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QCandlestickSet) -> None:
+    """
+    Writes Qt's data member 'QCandlestickSet *
+    QCandlestickSetPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCandlestickSet
+    if not isinstance(value, (QCandlestickSet, NoneType)):
+      raise TypeException('q_ptr', value, QCandlestickSet, NoneType)
+    #  writes the data member QCandlestickSet * QCandlestickSetPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_22QCandlestickSetPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_timestamp.SET
+  def _setM_timestamp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCandlestickSetPrivate::m_timestamp'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_timestamp', value, int, float)
+    #  writes the data member qreal QCandlestickSetPrivate::m_timestamp
+    self.uglySide.call(
+        'ritual_set_22QCandlestickSetPrivate11m_timestamp', value,
+    )
+
+  @m_open.SET
+  def _setM_open(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCandlestickSetPrivate::m_open'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_open', value, int, float)
+    #  writes the data member qreal QCandlestickSetPrivate::m_open
+    self.uglySide.call('ritual_set_22QCandlestickSetPrivate6m_open', value)
+
+  @m_high.SET
+  def _setM_high(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCandlestickSetPrivate::m_high'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_high', value, int, float)
+    #  writes the data member qreal QCandlestickSetPrivate::m_high
+    self.uglySide.call('ritual_set_22QCandlestickSetPrivate6m_high', value)
+
+  @m_low.SET
+  def _setM_low(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCandlestickSetPrivate::m_low'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_low', value, int, float)
+    #  writes the data member qreal QCandlestickSetPrivate::m_low
+    self.uglySide.call('ritual_set_22QCandlestickSetPrivate5m_low', value)
+
+  @m_close.SET
+  def _setM_close(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCandlestickSetPrivate::m_close'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_close', value, int, float)
+    #  writes the data member qreal QCandlestickSetPrivate::m_close
+    self.uglySide.call('ritual_set_22QCandlestickSetPrivate7m_close', value)
+
+  @m_brush.SET
+  def _setM_brush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QCandlestickSetPrivate::m_brush'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_brush', value, QBrush)
+    #  writes the data member QBrush QCandlestickSetPrivate::m_brush
+    self.uglySide.call(
+        'ritual_set_22QCandlestickSetPrivate7m_brush', self._valueOf(value),
+    )
+
+  @m_pen.SET
+  def _setM_pen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QCandlestickSetPrivate::m_pen'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_pen', value, QPen)
+    #  writes the data member QPen QCandlestickSetPrivate::m_pen
+    self.uglySide.call(
+        'ritual_set_22QCandlestickSetPrivate5m_pen', self._valueOf(value),
+    )
+
+  @m_series.SET
+  def _setM_series(self, value: QCandlestickSeriesPrivate) -> None:
+    """
+    Writes Qt's data member 'QCandlestickSeriesPrivate *
+    QCandlestickSetPrivate::m_series'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCandlestickSeriesPrivate
+    if not isinstance(value, (QCandlestickSeriesPrivate, NoneType)):
+      raise TypeException(
+          'm_series', value, QCandlestickSeriesPrivate, NoneType)
+    #  writes the data member QCandlestickSeriesPrivate *
+    #      QCandlestickSetPrivate::m_series
+    self.uglySide.call(
+        'ritual_set_22QCandlestickSetPrivate8m_series',
+        self._addressOf(value),
+    )
 
   @overload(float)
   def setTimestamp(self, timestamp: float) -> bool:

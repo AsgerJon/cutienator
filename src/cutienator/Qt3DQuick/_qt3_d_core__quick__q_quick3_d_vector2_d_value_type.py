@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,8 +53,9 @@ class QQuick3DVector2DValueType(CuteMixin, metaclass=MetaCute):
   a ritual and that Python can call so far, 15 names in all: 'create',
   'toString', 'x', 'y', 'setX', 'setY', 'dotProduct', 'times', 'plus',
   'minus', 'normalized', 'length', 'toVector3d', 'toVector4d', 'fuzzyEquals'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's Qt3DCore::Quick::QQuick3DVector2DValueType that Python can read are
+  attributes, 1 in all: 'v'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,7 +75,7 @@ class QQuick3DVector2DValueType(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 23 functions Qt declares: 3 not a gap.
+  3 of the 25 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -146,12 +150,36 @@ class QQuick3DVector2DValueType(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::Quick::QQuick3DVector2DValueType,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  v = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @v.GET
+  def _getV(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D
+    Qt3DCore::Quick::QQuick3DVector2DValueType::v' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DCore::Quick::QQuick3DVector2DValueType. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector2D
+    #      Qt3DCore::Quick::QQuick3DVector2DValueType::v
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Quick25QQuick3DVector2DValueType1v',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
 
   def toString(self) -> str:
     """
@@ -486,6 +514,23 @@ class QQuick3DVector2DValueType(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @v.SET
+  def _setV(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D
+    Qt3DCore::Quick::QQuick3DVector2DValueType::v'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('v', value, QVector2D)
+    #  writes the data member QVector2D
+    #      Qt3DCore::Quick::QQuick3DVector2DValueType::v
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Quick25QQuick3DVector2DValueType1v',
+        self._valueOf(value),
+    )
+
   @overload(float)
   def setX(self, x: float) -> None:
     """
@@ -534,9 +579,63 @@ class QQuick3DVector2DValueType(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuick3DVector2DValueType:
+    """
+    Gives a new Qt3DCore::Quick::QQuick3DVector2DValueType made by Qt's copy
+    constructor: a C++ Qt3DCore::Quick::QQuick3DVector2DValueType of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QQuick3DVector2DValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3DVector2DValueType:
+    """As '__copy__': C++ copies a Qt3DCore::Quick::QQuick3DVector2DValueType whole."""
+    return QQuick3DVector2DValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::Quick::QQuick3DVector2DValueType::QQuick3DVector2DValueType(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-qquick3dvector2dvaluetype.html
+    """
+    #  Qt3DCore::Quick::QQuick3DVector2DValueType::
+    #      QQuick3DVector2DValueType()
+    self._noteCreation(QQuick3DVector2DValueType, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore5Quick25QQuick3DVector2DValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3DVector2DValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::Quick::QQuick3DVector2DValueType::QQuick3DVector2DValueType(
+    const Qt3DCore::Quick::QQuick3DVector2DValueType &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-qquick3dvector2dvaluetype.html
+
+    Parameters
+    ----------
+
+    other : QQuick3DVector2DValueType
+      Passed on as a value: Qt reads the C++
+      Qt3DCore::Quick::QQuick3DVector2DValueType, which stays Python's own.
+    """
+    #  Qt3DCore::Quick::QQuick3DVector2DValueType::
+    #      QQuick3DVector2DValueType(const
+    #      Qt3DCore::Quick::QQuick3DVector2DValueType &other)
+    self._noteCreation(QQuick3DVector2DValueType, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore5Quick25QQuick3DVector2DValueTypeC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

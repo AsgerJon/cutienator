@@ -238,3 +238,270 @@ void ritual_own_ZN26QQuickPathAnimationUpdater8setValueEd(
 #endif  // QT_CONFIG(quick_path)
 
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#include <QtGui/qpainterpath.h>
+#include <QtQuick/6.12.0/QtQuick/private/qquickpath_p.h>
+#include <QtCore/qpoint.h>
+
+#if QT_CONFIG(quick_path)
+//  QQuickPathAnimationUpdater::QQuickPathAnimationUpdater(const
+//      QQuickPathAnimationUpdater &other)
+extern "C" Q_DECL_EXPORT
+QQuickPathAnimationUpdater *ritual_ZN26QQuickPathAnimationUpdaterC1ERKS_(
+    const QQuickPathAnimationUpdater *other) {
+  return new CuteQQuickPathAnimationUpdater(*other);
+}
+#endif  // QT_CONFIG(quick_path)
+
+//  reads the data member QQuickPath * QQuickPathAnimationUpdater::path
+extern "C" Q_DECL_EXPORT
+QQuickPath *ritual_get_26QQuickPathAnimationUpdater4path(
+    QQuickPathAnimationUpdater *self) {
+  return self->path;
+}
+
+//  writes the data member QQuickPath * QQuickPathAnimationUpdater::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater4path(
+    QQuickPathAnimationUpdater *self,
+    QQuickPath *value) {
+  self->path = value;
+}
+
+//  reads the data member QPainterPath
+//      QQuickPathAnimationUpdater::painterPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_26QQuickPathAnimationUpdater11painterPath(
+    QQuickPathAnimationUpdater *self) {
+  return &self->painterPath;
+}
+
+//  writes the data member QPainterPath
+//      QQuickPathAnimationUpdater::painterPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater11painterPath(
+    QQuickPathAnimationUpdater *self,
+    const QPainterPath *value) {
+  self->painterPath = *value;
+}
+
+//  reads the data member QQuickCachedBezier
+//      QQuickPathAnimationUpdater::prevBez
+extern "C" Q_DECL_EXPORT
+QQuickCachedBezier *ritual_get_26QQuickPathAnimationUpdater7prevBez(
+    QQuickPathAnimationUpdater *self) {
+  return &self->prevBez;
+}
+
+//  writes the data member QQuickCachedBezier
+//      QQuickPathAnimationUpdater::prevBez
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater7prevBez(
+    QQuickPathAnimationUpdater *self,
+    const QQuickCachedBezier *value) {
+  self->prevBez = *value;
+}
+
+//  reads the data member qreal QQuickPathAnimationUpdater::pathLength
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickPathAnimationUpdater10pathLength(
+    QQuickPathAnimationUpdater *self) {
+  return self->pathLength;
+}
+
+//  writes the data member qreal QQuickPathAnimationUpdater::pathLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater10pathLength(
+    QQuickPathAnimationUpdater *self,
+    qreal value) {
+  self->pathLength = value;
+}
+
+//  reads the data member QQuickItem * QQuickPathAnimationUpdater::target
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_26QQuickPathAnimationUpdater6target(
+    QQuickPathAnimationUpdater *self) {
+  return self->target;
+}
+
+//  writes the data member QQuickItem * QQuickPathAnimationUpdater::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater6target(
+    QQuickPathAnimationUpdater *self,
+    QQuickItem *value) {
+  self->target = value;
+}
+
+//  reads the data member bool QQuickPathAnimationUpdater::reverse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickPathAnimationUpdater7reverse(
+    QQuickPathAnimationUpdater *self) {
+  return self->reverse;
+}
+
+//  writes the data member bool QQuickPathAnimationUpdater::reverse
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater7reverse(
+    QQuickPathAnimationUpdater *self,
+    bool value) {
+  self->reverse = value;
+}
+
+//  reads the data member bool QQuickPathAnimationUpdater::fromIsSourced
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickPathAnimationUpdater13fromIsSourced(
+    QQuickPathAnimationUpdater *self) {
+  return self->fromIsSourced;
+}
+
+//  writes the data member bool QQuickPathAnimationUpdater::fromIsSourced
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater13fromIsSourced(
+    QQuickPathAnimationUpdater *self,
+    bool value) {
+  self->fromIsSourced = value;
+}
+
+//  reads the data member bool QQuickPathAnimationUpdater::fromIsDefined
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickPathAnimationUpdater13fromIsDefined(
+    QQuickPathAnimationUpdater *self) {
+  return self->fromIsDefined;
+}
+
+//  writes the data member bool QQuickPathAnimationUpdater::fromIsDefined
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater13fromIsDefined(
+    QQuickPathAnimationUpdater *self,
+    bool value) {
+  self->fromIsDefined = value;
+}
+
+//  reads the data member bool QQuickPathAnimationUpdater::toIsDefined
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickPathAnimationUpdater11toIsDefined(
+    QQuickPathAnimationUpdater *self) {
+  return self->toIsDefined;
+}
+
+//  writes the data member bool QQuickPathAnimationUpdater::toIsDefined
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater11toIsDefined(
+    QQuickPathAnimationUpdater *self,
+    bool value) {
+  self->toIsDefined = value;
+}
+
+//  reads the data member qreal QQuickPathAnimationUpdater::toX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickPathAnimationUpdater3toX(
+    QQuickPathAnimationUpdater *self) {
+  return self->toX;
+}
+
+//  writes the data member qreal QQuickPathAnimationUpdater::toX
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater3toX(
+    QQuickPathAnimationUpdater *self,
+    qreal value) {
+  self->toX = value;
+}
+
+//  reads the data member qreal QQuickPathAnimationUpdater::toY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickPathAnimationUpdater3toY(
+    QQuickPathAnimationUpdater *self) {
+  return self->toY;
+}
+
+//  writes the data member qreal QQuickPathAnimationUpdater::toY
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater3toY(
+    QQuickPathAnimationUpdater *self,
+    qreal value) {
+  self->toY = value;
+}
+
+//  reads the data member qreal QQuickPathAnimationUpdater::currentV
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickPathAnimationUpdater8currentV(
+    QQuickPathAnimationUpdater *self) {
+  return self->currentV;
+}
+
+//  writes the data member qreal QQuickPathAnimationUpdater::currentV
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater8currentV(
+    QQuickPathAnimationUpdater *self,
+    qreal value) {
+  self->currentV = value;
+}
+
+//  reads the data member QQuickPathAnimation::Orientation
+//      QQuickPathAnimationUpdater::orientation
+extern "C" Q_DECL_EXPORT
+QQuickPathAnimation::Orientation ritual_get_26QQuickPathAnimationUpdater11orientation(
+    QQuickPathAnimationUpdater *self) {
+  return self->orientation;
+}
+
+//  writes the data member QQuickPathAnimation::Orientation
+//      QQuickPathAnimationUpdater::orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater11orientation(
+    QQuickPathAnimationUpdater *self,
+    QQuickPathAnimation::Orientation value) {
+  self->orientation = value;
+}
+
+//  reads the data member QPointF QQuickPathAnimationUpdater::anchorPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_26QQuickPathAnimationUpdater11anchorPoint(
+    QQuickPathAnimationUpdater *self) {
+  return &self->anchorPoint;
+}
+
+//  writes the data member QPointF QQuickPathAnimationUpdater::anchorPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater11anchorPoint(
+    QQuickPathAnimationUpdater *self,
+    const QPointF *value) {
+  self->anchorPoint = *value;
+}
+
+//  reads the data member qreal QQuickPathAnimationUpdater::entryInterval
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickPathAnimationUpdater13entryInterval(
+    QQuickPathAnimationUpdater *self) {
+  return self->entryInterval;
+}
+
+//  writes the data member qreal QQuickPathAnimationUpdater::entryInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater13entryInterval(
+    QQuickPathAnimationUpdater *self,
+    qreal value) {
+  self->entryInterval = value;
+}
+
+//  reads the data member qreal QQuickPathAnimationUpdater::exitInterval
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickPathAnimationUpdater12exitInterval(
+    QQuickPathAnimationUpdater *self) {
+  return self->exitInterval;
+}
+
+//  writes the data member qreal QQuickPathAnimationUpdater::exitInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater12exitInterval(
+    QQuickPathAnimationUpdater *self,
+    qreal value) {
+  self->exitInterval = value;
+}
+
+#endif  // QT_CONFIG(quick_path)

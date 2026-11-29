@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QQuickLabsPlatformFontDialog(QQuickLabsPlatformDialog):
   'qmlExtendedNamespace', 'font', 'currentFont', 'setCurrentFont', 'options',
   'fontChanged', 'currentFontChanged', 'optionsChanged', 'useNativeDialog',
   'onCreate', 'onShow', 'accept'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QQuickLabsPlatformFontDialog that Python can read are attributes, 2 in
+  all: 'm_font', 'm_currentFont'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,12 +141,51 @@ class QQuickLabsPlatformFontDialog(QQuickLabsPlatformDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLabsPlatformFontDialog, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_font = Field()
+  m_currentFont = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_font.GET
+  def _getM_font(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QQuickLabsPlatformFontDialog::m_font' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickLabsPlatformFontDialog. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QFont QQuickLabsPlatformFontDialog::m_font
+    address = self.uglySide.call(
+        'ritual_get_28QQuickLabsPlatformFontDialog6m_font',
+    )
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_currentFont.GET
+  def _getM_currentFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont
+    QQuickLabsPlatformFontDialog::m_currentFont' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickLabsPlatformFontDialog. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QFont
+    #      QQuickLabsPlatformFontDialog::m_currentFont
+    address = self.uglySide.call(
+        'ritual_get_28QQuickLabsPlatformFontDialog13m_currentFont',
+    )
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -243,6 +286,38 @@ class QQuickLabsPlatformFontDialog(QQuickLabsPlatformDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_font.SET
+  def _setM_font(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QQuickLabsPlatformFontDialog::m_font'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_font', value, QFont)
+    #  writes the data member QFont QQuickLabsPlatformFontDialog::m_font
+    self.uglySide.call(
+        'ritual_set_28QQuickLabsPlatformFontDialog6m_font',
+        self._valueOf(value),
+    )
+
+  @m_currentFont.SET
+  def _setM_currentFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont
+    QQuickLabsPlatformFontDialog::m_currentFont'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_currentFont', value, QFont)
+    #  writes the data member QFont
+    #      QQuickLabsPlatformFontDialog::m_currentFont
+    self.uglySide.call(
+        'ritual_set_28QQuickLabsPlatformFontDialog13m_currentFont',
+        self._valueOf(value),
+    )
 
   @overload(QFont)
   def setCurrentFont(self, font: QFont) -> None:

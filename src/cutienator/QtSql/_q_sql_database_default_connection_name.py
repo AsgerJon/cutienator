@@ -9,6 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
@@ -27,9 +30,8 @@ class QSqlDatabaseDefaultConnectionName(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSqlDatabaseDefaultConnectionName that has a ritual
-  and that Python can call so far, 1 name in all: 'defaultConnectionName'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  and that Python can call so far, 1 name in all: 'defaultConnectionName'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,9 +118,64 @@ class QSqlDatabaseDefaultConnectionName(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSqlDatabaseDefaultConnectionName:
+    """
+    Gives a new QSqlDatabaseDefaultConnectionName made by Qt's copy
+    constructor: a C++ QSqlDatabaseDefaultConnectionName of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QSqlDatabaseDefaultConnectionName(self)
+
+  def __deepcopy__(self, memo: dict) -> QSqlDatabaseDefaultConnectionName:
+    """As '__copy__': C++ copies a QSqlDatabaseDefaultConnectionName whole."""
+    return QSqlDatabaseDefaultConnectionName(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSqlDatabaseDefaultConnectionName::QSqlDatabaseDefaultConnectionName()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsqldatabasedefaultconnectionname.html
+    """
+    #  QSqlDatabaseDefaultConnectionName::QSqlDatabaseDefaultConnectionName()
+    self._noteCreation(
+        QSqlDatabaseDefaultConnectionName, lambda: Rituals.call(
+            'ritual_ZN33QSqlDatabaseDefaultConnectionNameC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QSqlDatabaseDefaultConnectionName) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSqlDatabaseDefaultConnectionName::QSqlDatabaseDefaultConnectionName(
+    const QSqlDatabaseDefaultConnectionName &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsqldatabasedefaultconnectionname.html
+
+    Parameters
+    ----------
+
+    other : QSqlDatabaseDefaultConnectionName
+      Passed on as a value: Qt reads the C++
+      QSqlDatabaseDefaultConnectionName, which stays Python's own.
+    """
+    #  QSqlDatabaseDefaultConnectionName::
+    #      QSqlDatabaseDefaultConnectionName(const
+    #      QSqlDatabaseDefaultConnectionName &other)
+    self._noteCreation(
+        QSqlDatabaseDefaultConnectionName, lambda: Rituals.call(
+            'ritual_ZN33QSqlDatabaseDefaultConnectionNameC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

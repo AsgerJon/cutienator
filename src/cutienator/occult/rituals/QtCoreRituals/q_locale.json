@@ -341,6 +341,15 @@
     "ritual_list_drop_QLocale": ["nothing", "address"],
     "ritual_drop_QLocale__QLocale_Territory": ["nothing", "address"],
     "ritual_drop_QLocale__QList_Qt_DayOfWeek": ["nothing", "address"],
-    "ritual_drop_QLocale__QList_QLocale_Country": ["nothing", "address"]
+    "ritual_drop_QLocale__QList_QLocale_Country": ["nothing", "address"],
+    "ritual_list_make_QLocale__Country": ["address"],
+    "ritual_list_add_QLocale__Country": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_list_size_QLocale__Country": ["long long", "address"],
+    "ritual_list_at_QLocale__Country": [
+      "unsigned short", "address", "long long"
+    ],
+    "ritual_list_drop_QLocale__Country": ["nothing", "address"]
   }
 }

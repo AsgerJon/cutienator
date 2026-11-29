@@ -58,6 +58,38 @@
     ],
     "ritual_own_ZN20QQuickMaterialRipple10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickMaterialRipple8m_active": ["bool", "address"],
+    "ritual_set_20QQuickMaterialRipple8m_active": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickMaterialRipple9m_pressed": ["bool", "address"],
+    "ritual_set_20QQuickMaterialRipple9m_pressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickMaterialRipple7m_waves": ["int", "address"],
+    "ritual_set_20QQuickMaterialRipple7m_waves": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickMaterialRipple12m_enterDelay": ["int", "address"],
+    "ritual_set_20QQuickMaterialRipple12m_enterDelay": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickMaterialRipple9m_trigger": ["int", "address"],
+    "ritual_set_20QQuickMaterialRipple9m_trigger": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickMaterialRipple12m_clipRadius": ["double", "address"],
+    "ritual_set_20QQuickMaterialRipple12m_clipRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickMaterialRipple7m_color": ["address", "address"],
+    "ritual_set_20QQuickMaterialRipple7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickMaterialRipple8m_anchor": ["address", "address"],
+    "ritual_set_20QQuickMaterialRipple8m_anchor": [
+      "nothing", "address", "address"
     ]
   }
 }

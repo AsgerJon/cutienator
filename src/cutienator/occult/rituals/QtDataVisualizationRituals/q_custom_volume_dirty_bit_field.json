@@ -6,6 +6,49 @@
   ],
   "sigils": {
     "ritual_ZN26QCustomVolumeDirtyBitFieldC1Ev": ["address"],
-    "ritual_ZN26QCustomVolumeDirtyBitFieldD1Ev": ["nothing", "address"]
+    "ritual_ZN26QCustomVolumeDirtyBitFieldD1Ev": ["nothing", "address"],
+    "ritual_ZN26QCustomVolumeDirtyBitFieldC1ERKS_": ["address", "address"],
+    "ritual_get_26QCustomVolumeDirtyBitField22textureDimensionsDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_26QCustomVolumeDirtyBitField22textureDimensionsDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QCustomVolumeDirtyBitField11slicesDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_26QCustomVolumeDirtyBitField11slicesDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QCustomVolumeDirtyBitField15colorTableDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_26QCustomVolumeDirtyBitField15colorTableDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QCustomVolumeDirtyBitField16textureDataDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_26QCustomVolumeDirtyBitField16textureDataDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QCustomVolumeDirtyBitField18textureFormatDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_26QCustomVolumeDirtyBitField18textureFormatDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QCustomVolumeDirtyBitField10alphaDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_26QCustomVolumeDirtyBitField10alphaDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QCustomVolumeDirtyBitField11shaderDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_26QCustomVolumeDirtyBitField11shaderDirty": [
+      "nothing", "address", "bool"
+    ]
   }
 }

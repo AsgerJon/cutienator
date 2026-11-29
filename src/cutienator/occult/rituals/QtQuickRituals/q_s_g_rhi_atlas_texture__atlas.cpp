@@ -379,3 +379,56 @@ bool ritual_own_ZN18QSGRhiAtlasTexture5Atlas15generateTextureEv(
     QSGRhiAtlasTexture::Atlas *self) {
   return self->QSGRhiAtlasTexture::Atlas::generateTexture();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRhiTexture::Format
+//      QSGRhiAtlasTexture::Atlas::m_format
+extern "C" Q_DECL_EXPORT
+QRhiTexture::Format ritual_get_18QSGRhiAtlasTexture5Atlas8m_format(
+    QSGRhiAtlasTexture::Atlas *self) {
+  return self->m_format;
+}
+
+//  writes the data member QRhiTexture::Format
+//      QSGRhiAtlasTexture::Atlas::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture5Atlas8m_format(
+    QSGRhiAtlasTexture::Atlas *self,
+    QRhiTexture::Format value) {
+  self->m_format = value;
+}
+
+//  reads the data member int
+//      QSGRhiAtlasTexture::Atlas::m_atlas_transient_image_threshold
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSGRhiAtlasTexture5Atlas33m_atlas_transient_image_threshold(
+    QSGRhiAtlasTexture::Atlas *self) {
+  return self->m_atlas_transient_image_threshold;
+}
+
+//  writes the data member int
+//      QSGRhiAtlasTexture::Atlas::m_atlas_transient_image_threshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture5Atlas33m_atlas_transient_image_threshold(
+    QSGRhiAtlasTexture::Atlas *self,
+    int value) {
+  self->m_atlas_transient_image_threshold = value;
+}
+
+//  reads the data member uint QSGRhiAtlasTexture::Atlas::m_debug_overlay
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QSGRhiAtlasTexture5Atlas15m_debug_overlay(
+    QSGRhiAtlasTexture::Atlas *self) {
+  return self->m_debug_overlay;
+}
+
+//  writes the data member uint QSGRhiAtlasTexture::Atlas::m_debug_overlay
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture5Atlas15m_debug_overlay(
+    QSGRhiAtlasTexture::Atlas *self,
+    uint value) {
+  self->m_debug_overlay = value;
+}

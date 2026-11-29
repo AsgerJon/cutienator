@@ -20,6 +20,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -242,3 +243,17 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
         "Qt3DRender::RayCasting::QBoundingVolume::intersects(const QRay3D "
         "&ray, Vector3D *q, Vector3D *uvw) const': names 'Vector3D', which "
         "has no cute class yet.")
+
+
+#  Qt's 'QList<Qt3DRender::RayCasting::QBoundingVolume *>': the list of
+#  Qt3DRender::RayCasting::QBoundingVolume, which 'QList[QBoundingVolume]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  Qt3DRender::RayCasting::QBoundingVolume.
+QList.createKind(
+    QBoundingVolume, 'address',
+    make='ritual_list_make_Qt3DRender__RayCasting__QBoundingVolume_ptr',
+    add='ritual_list_add_Qt3DRender__RayCasting__QBoundingVolume_ptr',
+    size='ritual_list_size_Qt3DRender__RayCasting__QBoundingVolume_ptr',
+    at='ritual_list_at_Qt3DRender__RayCasting__QBoundingVolume_ptr',
+    drop='ritual_list_drop_Qt3DRender__RayCasting__QBoundingVolume_ptr',
+)

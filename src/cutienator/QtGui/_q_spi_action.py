@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSpiAction(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class QSpiAction(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSpiAction yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's QSpiAction yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QSpiAction that Python can read
+  are attributes, 3 in all: 'name', 'description', 'keyBinding'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +80,14 @@ class QSpiAction(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSpiAction, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  name = Field()
+  description = Field()
+  keyBinding = Field()
 
   #  Virtual Variables
 
@@ -79,9 +95,66 @@ class QSpiAction(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QSpiAction::name'.
+    """
+    #  reads the data member QString QSpiAction::name
+    return self.uglySide.call('ritual_get_10QSpiAction4name')
+
+  @description.GET
+  def _getDescription(self) -> str:
+    """
+    Reads Qt's data member 'QString QSpiAction::description'.
+    """
+    #  reads the data member QString QSpiAction::description
+    return self.uglySide.call('ritual_get_10QSpiAction11description')
+
+  @keyBinding.GET
+  def _getKeyBinding(self) -> str:
+    """
+    Reads Qt's data member 'QString QSpiAction::keyBinding'.
+    """
+    #  reads the data member QString QSpiAction::keyBinding
+    return self.uglySide.call('ritual_get_10QSpiAction10keyBinding')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSpiAction::name'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QSpiAction::name
+    self.uglySide.call('ritual_set_10QSpiAction4name', value)
+
+  @description.SET
+  def _setDescription(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSpiAction::description'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('description', value, str)
+    #  writes the data member QString QSpiAction::description
+    self.uglySide.call('ritual_set_10QSpiAction11description', value)
+
+  @keyBinding.SET
+  def _setKeyBinding(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSpiAction::keyBinding'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('keyBinding', value, str)
+    #  writes the data member QString QSpiAction::keyBinding
+    self.uglySide.call('ritual_set_10QSpiAction10keyBinding', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,9 +164,53 @@ class QSpiAction(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSpiAction:
+    """
+    Gives a new QSpiAction made by Qt's copy constructor: a C++ QSpiAction of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QSpiAction(self)
+
+  def __deepcopy__(self, memo: dict) -> QSpiAction:
+    """As '__copy__': C++ copies a QSpiAction whole."""
+    return QSpiAction(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSpiAction::QSpiAction()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspiaction.html#QSpiAction
+    """
+    #  QSpiAction::QSpiAction()
+    self._noteCreation(QSpiAction, lambda: Rituals.call(
+        'ritual_ZN10QSpiActionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSpiAction) -> None:
+    """
+    Notes what was given, for Qt's 'QSpiAction::QSpiAction(const QSpiAction
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspiaction.html#QSpiAction
+
+    Parameters
+    ----------
+
+    other : QSpiAction
+      Passed on as a value: Qt reads the C++ QSpiAction, which stays Python's
+      own.
+    """
+    #  QSpiAction::QSpiAction(const QSpiAction &other)
+    self._noteCreation(QSpiAction, lambda: Rituals.call(
+        'ritual_ZN10QSpiActionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

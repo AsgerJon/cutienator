@@ -26,3 +26,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QChannelMapperForeignD1Ev(QChannelMapperForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QChannelMapperForeign::QChannelMapperForeign()
+extern "C" Q_DECL_EXPORT
+QChannelMapperForeign *ritual_ZN21QChannelMapperForeignC1Ev() {
+  return new QChannelMapperForeign();
+}
+
+//  QChannelMapperForeign::QChannelMapperForeign(const QChannelMapperForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QChannelMapperForeign *ritual_ZN21QChannelMapperForeignC1ERKS_(
+    const QChannelMapperForeign *other) {
+  return new QChannelMapperForeign(*other);
+}

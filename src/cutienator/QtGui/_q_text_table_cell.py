@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
   'rowSpan', 'columnSpan', 'isValid', 'firstCursorPosition',
   'lastCursorPosition', 'firstPosition', 'lastPosition', '__eq__', '__ne__',
   'begin', 'end', 'tableCellFormatIndex'. It can be made from Python, in 3
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QTextTableCell that Python
+  can read are attributes, 2 in all: 'table', 'fragment'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +99,37 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextTableCell, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  table = Field()
+  fragment = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @table.GET
+  def _getTable(self) -> Optional[QTextTable]:
+    """
+    Reads Qt's data member 'const QTextTable * QTextTableCell::table'.
+    """
+    #  reads the data member const QTextTable * QTextTableCell::table
+    address = self.uglySide.call('ritual_get_14QTextTableCell5table')
+    from . import QTextTable
+    return QTextTable._cuteAt(address)
+
+  @fragment.GET
+  def _getFragment(self) -> int:
+    """
+    Reads Qt's data member 'int QTextTableCell::fragment'.
+    """
+    #  reads the data member int QTextTableCell::fragment
+    return self.uglySide.call('ritual_get_14QTextTableCell8fragment')
 
   def format(self) -> QTextCharFormat:
     """
@@ -273,6 +302,31 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @table.SET
+  def _setTable(self, value: QTextTable) -> None:
+    """
+    Writes Qt's data member 'const QTextTable * QTextTableCell::table'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextTable
+    if not isinstance(value, (QTextTable, NoneType)):
+      raise TypeException('table', value, QTextTable, NoneType)
+    #  writes the data member const QTextTable * QTextTableCell::table
+    self.uglySide.call(
+        'ritual_set_14QTextTableCell5table', self._addressOf(value),
+    )
+
+  @fragment.SET
+  def _setFragment(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextTableCell::fragment'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('fragment', value, int)
+    #  writes the data member int QTextTableCell::fragment
+    self.uglySide.call('ritual_set_14QTextTableCell8fragment', value)
+
   @overload(QTextCharFormat)
   def setFormat(self, format: QTextCharFormat) -> None:
     """
@@ -301,6 +355,18 @@ class QTextTableCell(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextTableCell:
+    """
+    Gives a new QTextTableCell made by Qt's copy constructor: a C++
+    QTextTableCell of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextTableCell(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextTableCell:
+    """As '__copy__': C++ copies a QTextTableCell whole."""
+    return QTextTableCell(self)
 
   @overload(THIS)
   def __eq__(self, other: QTextTableCell) -> bool:

@@ -92,3 +92,26 @@ bool ritual_take_QAccessibleValueChangeEvent(
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+
+//  reads the data member QVariant QAccessibleValueChangeEvent::m_value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_27QAccessibleValueChangeEvent7m_value(
+    QAccessibleValueChangeEvent *self) {
+  return &self->m_value;
+}
+
+//  writes the data member QVariant QAccessibleValueChangeEvent::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAccessibleValueChangeEvent7m_value(
+    QAccessibleValueChangeEvent *self,
+    const QVariant *value) {
+  self->m_value = *value;
+}
+
+#endif  // QT_CONFIG(accessibility)

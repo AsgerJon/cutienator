@@ -11,6 +11,10 @@
     "ritual_ZN9Qt3DInput21QuickInputNodeFactory12registerTypeEPKcS2_ii": [
       "nothing", "address", "chars", "chars", "int", "int"
     ],
-    "ritual_ZN9Qt3DInput21QuickInputNodeFactoryD1Ev": ["nothing", "address"]
+    "ritual_ZN9Qt3DInput21QuickInputNodeFactoryD1Ev": ["nothing", "address"],
+    "ritual_ZN9Qt3DInput21QuickInputNodeFactoryC1Ev": ["address"],
+    "ritual_ZN9Qt3DInput21QuickInputNodeFactoryC1ERKS0_": [
+      "address", "address"
+    ]
   }
 }

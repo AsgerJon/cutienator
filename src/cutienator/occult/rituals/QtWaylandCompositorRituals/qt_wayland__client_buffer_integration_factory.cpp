@@ -37,3 +37,27 @@ void ritual_ZN9QtWayland30ClientBufferIntegrationFactoryD1Ev(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+#include <QtWaylandCompositor/QtWaylandCompositor>
+
+//  QtWayland::ClientBufferIntegrationFactory::ClientBufferIntegrationFactory
+//      ()
+extern "C" Q_DECL_EXPORT
+QtWayland::ClientBufferIntegrationFactory *ritual_ZN9QtWayland30ClientBufferIntegrationFactoryC1Ev() {
+  return new QtWayland::ClientBufferIntegrationFactory();
+}
+
+//  QtWayland::ClientBufferIntegrationFactory::ClientBufferIntegrationFactory
+//      (const QtWayland::ClientBufferIntegrationFactory &other)
+extern "C" Q_DECL_EXPORT
+QtWayland::ClientBufferIntegrationFactory *ritual_ZN9QtWayland30ClientBufferIntegrationFactoryC1ERKS0_(
+    const QtWayland::ClientBufferIntegrationFactory *other) {
+  return new QtWayland::ClientBufferIntegrationFactory(*other);
+}
+
+#endif  // QT_CONFIG(opengl)

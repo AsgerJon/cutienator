@@ -187,3 +187,27 @@ void ritual_drop_QDomNodeList__QDomNodeList_const_reverse_iterator(
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+//  reads the data member QDomNodeListPrivate * QDomNodeList::impl
+extern "C" Q_DECL_EXPORT
+QDomNodeListPrivate *ritual_get_12QDomNodeList4impl(QDomNodeList *self) {
+  return self->impl;
+}
+
+//  writes the data member QDomNodeListPrivate * QDomNodeList::impl
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDomNodeList4impl(
+    QDomNodeList *self,
+    QDomNodeListPrivate *value) {
+  self->impl = value;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

@@ -8,6 +8,8 @@
     "ritual_ZN17QColorMaskForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QColorMaskForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN17QColorMaskForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN17QColorMaskForeignC1Ev": ["address"],
+    "ritual_ZN17QColorMaskForeignC1ERKS_": ["address", "address"]
   }
 }

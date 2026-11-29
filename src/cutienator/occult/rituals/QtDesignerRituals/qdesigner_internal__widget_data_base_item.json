@@ -184,6 +184,108 @@
     ],
     "ritual_own_ZN18qdesigner_internal18WidgetDataBaseItem10setExtendsERK7QString": [
       "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem6m_name": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem15m_baseClassName": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem15m_baseClassName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem7m_group": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem7m_group": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem9m_toolTip": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem9m_toolTip": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem11m_whatsThis": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem11m_whatsThis": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem13m_includeFile": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem13m_includeFile": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem12m_pluginPath": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem12m_pluginPath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem9m_extends": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem9m_extends": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem15m_addPageMethod": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem15m_addPageMethod": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem6m_icon": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem6m_icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem8m_compat": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem8m_compat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem11m_container": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem11m_container": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem8m_custom": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem8m_custom": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem10m_promoted": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem10m_promoted": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem23m_defaultPropertyValues": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem23m_defaultPropertyValues": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem11m_fakeSlots": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem11m_fakeSlots": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal18WidgetDataBaseItem13m_fakeSignals": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal18WidgetDataBaseItem13m_fakeSignals": [
+      "nothing", "address", "address"
     ]
   }
 }

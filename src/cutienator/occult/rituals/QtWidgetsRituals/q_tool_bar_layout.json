@@ -74,6 +74,38 @@
       "nothing", "address", "address"
     ],
     "ritual_own_ZNK14QToolBarLayout11minimumSizeEv": ["address", "address"],
-    "ritual_own_ZNK14QToolBarLayout8sizeHintEv": ["address", "address"]
+    "ritual_own_ZNK14QToolBarLayout8sizeHintEv": ["address", "address"],
+    "ritual_get_14QToolBarLayout8expanded": ["bool", "address"],
+    "ritual_set_14QToolBarLayout8expanded": ["nothing", "address", "bool"],
+    "ritual_get_14QToolBarLayout9animating": ["bool", "address"],
+    "ritual_set_14QToolBarLayout9animating": ["nothing", "address", "bool"],
+    "ritual_get_14QToolBarLayout5items": ["address", "address"],
+    "ritual_set_14QToolBarLayout5items": ["nothing", "address", "address"],
+    "ritual_get_14QToolBarLayout4hint": ["address", "address"],
+    "ritual_set_14QToolBarLayout4hint": ["nothing", "address", "address"],
+    "ritual_get_14QToolBarLayout7minSize": ["address", "address"],
+    "ritual_set_14QToolBarLayout7minSize": ["nothing", "address", "address"],
+    "ritual_get_14QToolBarLayout5dirty": ["bool", "address"],
+    "ritual_set_14QToolBarLayout5dirty": ["nothing", "address", "bool"],
+    "ritual_get_14QToolBarLayout9expanding": ["bool", "address"],
+    "ritual_set_14QToolBarLayout9expanding": ["nothing", "address", "bool"],
+    "ritual_get_14QToolBarLayout5empty": ["bool", "address"],
+    "ritual_set_14QToolBarLayout5empty": ["nothing", "address", "bool"],
+    "ritual_get_14QToolBarLayout10expandFlag": ["bool", "address"],
+    "ritual_set_14QToolBarLayout10expandFlag": ["nothing", "address", "bool"],
+    "ritual_get_14QToolBarLayout9geomArray": ["address", "address"],
+    "ritual_set_14QToolBarLayout9geomArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QToolBarLayout8handRect": ["address", "address"],
+    "ritual_set_14QToolBarLayout8handRect": ["nothing", "address", "address"],
+    "ritual_get_14QToolBarLayout9extension": ["address", "address"],
+    "ritual_set_14QToolBarLayout9extension": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QToolBarLayout9popupMenu": ["address", "address"],
+    "ritual_set_14QToolBarLayout9popupMenu": [
+      "nothing", "address", "address"
+    ]
   }
 }

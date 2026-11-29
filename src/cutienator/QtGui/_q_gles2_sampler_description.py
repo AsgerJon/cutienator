@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QGles2SamplerDescription(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,11 @@ class QGles2SamplerDescription(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGles2SamplerDescription yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QGles2SamplerDescription yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGles2SamplerDescription that Python can read are attributes, 4 in all:
+  'glslLocation', 'combinedBinding', 'tbinding', 'sbinding'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +84,15 @@ class QGles2SamplerDescription(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGles2SamplerDescription, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  glslLocation = Field()
+  combinedBinding = Field()
+  tbinding = Field()
+  sbinding = Field()
 
   #  Virtual Variables
 
@@ -82,9 +100,101 @@ class QGles2SamplerDescription(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @glslLocation.GET
+  def _getGlslLocation(self) -> int:
+    """
+    Reads Qt's data member 'int QGles2SamplerDescription::glslLocation'.
+    """
+    #  reads the data member int QGles2SamplerDescription::glslLocation
+    return self.uglySide.call(
+        'ritual_get_24QGles2SamplerDescription12glslLocation',
+    )
+
+  @combinedBinding.GET
+  def _getCombinedBinding(self) -> int:
+    """
+    Reads Qt's data member 'int QGles2SamplerDescription::combinedBinding'.
+    """
+    #  reads the data member int QGles2SamplerDescription::combinedBinding
+    return self.uglySide.call(
+        'ritual_get_24QGles2SamplerDescription15combinedBinding',
+    )
+
+  @tbinding.GET
+  def _getTbinding(self) -> int:
+    """
+    Reads Qt's data member 'int QGles2SamplerDescription::tbinding'.
+    """
+    #  reads the data member int QGles2SamplerDescription::tbinding
+    return self.uglySide.call(
+        'ritual_get_24QGles2SamplerDescription8tbinding',
+    )
+
+  @sbinding.GET
+  def _getSbinding(self) -> int:
+    """
+    Reads Qt's data member 'int QGles2SamplerDescription::sbinding'.
+    """
+    #  reads the data member int QGles2SamplerDescription::sbinding
+    return self.uglySide.call(
+        'ritual_get_24QGles2SamplerDescription8sbinding',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @glslLocation.SET
+  def _setGlslLocation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGles2SamplerDescription::glslLocation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('glslLocation', value, int)
+    #  writes the data member int QGles2SamplerDescription::glslLocation
+    self.uglySide.call(
+        'ritual_set_24QGles2SamplerDescription12glslLocation', value,
+    )
+
+  @combinedBinding.SET
+  def _setCombinedBinding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGles2SamplerDescription::combinedBinding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('combinedBinding', value, int)
+    #  writes the data member int QGles2SamplerDescription::combinedBinding
+    self.uglySide.call(
+        'ritual_set_24QGles2SamplerDescription15combinedBinding', value,
+    )
+
+  @tbinding.SET
+  def _setTbinding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGles2SamplerDescription::tbinding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tbinding', value, int)
+    #  writes the data member int QGles2SamplerDescription::tbinding
+    self.uglySide.call(
+        'ritual_set_24QGles2SamplerDescription8tbinding', value,
+    )
+
+  @sbinding.SET
+  def _setSbinding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGles2SamplerDescription::sbinding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sbinding', value, int)
+    #  writes the data member int QGles2SamplerDescription::sbinding
+    self.uglySide.call(
+        'ritual_set_24QGles2SamplerDescription8sbinding', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +204,59 @@ class QGles2SamplerDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGles2SamplerDescription:
+    """
+    Gives a new QGles2SamplerDescription made by Qt's copy constructor: a C++
+    QGles2SamplerDescription of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGles2SamplerDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QGles2SamplerDescription:
+    """As '__copy__': C++ copies a QGles2SamplerDescription whole."""
+    return QGles2SamplerDescription(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGles2SamplerDescription::QGles2SamplerDescription()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgles2samplerdescription.html
+    """
+    #  QGles2SamplerDescription::QGles2SamplerDescription()
+    self._noteCreation(QGles2SamplerDescription, lambda: Rituals.call(
+        'ritual_ZN24QGles2SamplerDescriptionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGles2SamplerDescription) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGles2SamplerDescription::QGles2SamplerDescription(const
+    QGles2SamplerDescription &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgles2samplerdescription.html
+
+    Parameters
+    ----------
+
+    other : QGles2SamplerDescription
+      Passed on as a value: Qt reads the C++ QGles2SamplerDescription, which
+      stays Python's own.
+    """
+    #  QGles2SamplerDescription::QGles2SamplerDescription(const
+    #      QGles2SamplerDescription &other)
+    self._noteCreation(QGles2SamplerDescription, lambda: Rituals.call(
+        'ritual_ZN24QGles2SamplerDescriptionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

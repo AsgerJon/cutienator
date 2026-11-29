@@ -14,10 +14,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
+from ..QtGui import QFont, QFontEngine
+from . import QCanvasPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -50,7 +56,10 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   'optimizeCacheAfterRendering', 'colorGlyphTexture',
   'prevColorGlyphTexture', 'setPrevColorGlyphTexture', 'fontKeyDataFor'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QCDistanceFieldGlyphCache that
+  Python can read are attributes, 5 in all: 'm_lastFontEngine',
+  'm_lastFontKeyData', 'm_rhi', 'm_colorCache', 'm_prevColorGlyphTexture';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,10 +79,10 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 18 functions Qt declares: 2 leans on 'QCRhiColorGlyphCache; 1
-  cannot be called and cannot be called through the meta-object and cannot be
-  copied; 1 Qt's library has no name for it, and its code in Qt's source does
-  not compile apart from its file.
+  5 of the 19 functions Qt declares: 2 cannot be called and cannot be called
+  through the meta-object and cannot be copied; 2 leans on
+  'QCRhiColorGlyphCache; 1 Qt's library has no name for it, and its code in
+  Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -109,7 +118,10 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QCDistanceFieldGlyphCache::FontKey yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QCDistanceFieldGlyphCache::FontKey that Python can read are attributes, 5
+    in all: 'faceId', 'style', 'weight', 'familyName', 'styleName'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -168,6 +180,17 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCDistanceFieldGlyphCache::FontKey, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    faceId = Field()
+    style = Field()
+    weight = Field()
+    familyName = Field()
+    styleName = Field()
 
     #  Virtual Variables
 
@@ -175,9 +198,150 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @faceId.GET
+    def _getFaceId(self) -> QFontEngine.FaceId:
+      """
+      Reads Qt's data member 'QFontEngine::FaceId
+      QCDistanceFieldGlyphCache::FontKey::faceId' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QCDistanceFieldGlyphCache::FontKey. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QFontEngine::FaceId
+      #      QCDistanceFieldGlyphCache::FontKey::faceId
+      address = self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache7FontKey6faceId',
+      )
+      return QFontEngine.FaceId._cuteInside(address, self)
+
+    @style.GET
+    def _getStyle(self) -> QFont.Style:
+      """
+      Reads Qt's data member 'QFont::Style
+      QCDistanceFieldGlyphCache::FontKey::style'.
+      """
+      #  reads the data member QFont::Style
+      #      QCDistanceFieldGlyphCache::FontKey::style
+      return QFont.Style(self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache7FontKey5style',
+      ))
+
+    @weight.GET
+    def _getWeight(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QCDistanceFieldGlyphCache::FontKey::weight'.
+      """
+      #  reads the data member int QCDistanceFieldGlyphCache::FontKey::weight
+      return self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache7FontKey6weight',
+      )
+
+    @familyName.GET
+    def _getFamilyName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QCDistanceFieldGlyphCache::FontKey::familyName'.
+      """
+      #  reads the data member QString
+      #      QCDistanceFieldGlyphCache::FontKey::familyName
+      return self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache7FontKey10familyName',
+      )
+
+    @styleName.GET
+    def _getStyleName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QCDistanceFieldGlyphCache::FontKey::styleName'.
+      """
+      #  reads the data member QString
+      #      QCDistanceFieldGlyphCache::FontKey::styleName
+      return self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache7FontKey9styleName',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @faceId.SET
+    def _setFaceId(self, value: QFontEngine.FaceId) -> None:
+      """
+      Writes Qt's data member 'QFontEngine::FaceId
+      QCDistanceFieldGlyphCache::FontKey::faceId'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QFontEngine.FaceId):
+        raise TypeException('faceId', value, QFontEngine.FaceId)
+      #  writes the data member QFontEngine::FaceId
+      #      QCDistanceFieldGlyphCache::FontKey::faceId
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache7FontKey6faceId',
+          self._valueOf(value),
+      )
+
+    @style.SET
+    def _setStyle(self, value: QFont.Style) -> None:
+      """
+      Writes Qt's data member 'QFont::Style
+      QCDistanceFieldGlyphCache::FontKey::style'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QFont.Style):
+        raise TypeException('style', value, QFont.Style)
+      #  writes the data member QFont::Style
+      #      QCDistanceFieldGlyphCache::FontKey::style
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache7FontKey5style',
+          value.value,
+      )
+
+    @weight.SET
+    def _setWeight(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QCDistanceFieldGlyphCache::FontKey::weight'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('weight', value, int)
+      #  writes the data member int
+      #      QCDistanceFieldGlyphCache::FontKey::weight
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache7FontKey6weight', value,
+      )
+
+    @familyName.SET
+    def _setFamilyName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QCDistanceFieldGlyphCache::FontKey::familyName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('familyName', value, str)
+      #  writes the data member QString
+      #      QCDistanceFieldGlyphCache::FontKey::familyName
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache7FontKey10familyName',
+          value,
+      )
+
+    @styleName.SET
+    def _setStyleName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QCDistanceFieldGlyphCache::FontKey::styleName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('styleName', value, str)
+      #  writes the data member QString
+      #      QCDistanceFieldGlyphCache::FontKey::styleName
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache7FontKey9styleName', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +350,18 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> FontKey:
+      """
+      Gives a new QCDistanceFieldGlyphCache::FontKey made by Qt's copy
+      constructor: a C++ QCDistanceFieldGlyphCache::FontKey of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QCDistanceFieldGlyphCache.FontKey(self)
+
+    def __deepcopy__(self, memo: dict) -> FontKey:
+      """As '__copy__': C++ copies a QCDistanceFieldGlyphCache::FontKey whole."""
+      return QCDistanceFieldGlyphCache.FontKey(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,6 +389,32 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
           QCDistanceFieldGlyphCache.FontKey, lambda: Rituals.call(
               'ritual_ZN25QCDistanceFieldGlyphCache7FontKeyC1ERK8QRawFont',
               self._valueOf(font),
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QCDistanceFieldGlyphCache.FontKey) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCDistanceFieldGlyphCache::FontKey::FontKey(const
+      QCDistanceFieldGlyphCache::FontKey &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcdistancefieldglyphcache-fontkey.html#FontKey
+
+      Parameters
+      ----------
+
+      other : QCDistanceFieldGlyphCache.FontKey
+        Passed on as a value: Qt reads the C++
+        QCDistanceFieldGlyphCache::FontKey, which stays Python's own.
+      """
+      #  QCDistanceFieldGlyphCache::FontKey::FontKey(const
+      #      QCDistanceFieldGlyphCache::FontKey &other)
+      self._noteCreation(
+          QCDistanceFieldGlyphCache.FontKey, lambda: Rituals.call(
+              'ritual_ZN25QCDistanceFieldGlyphCache7FontKeyC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -246,7 +448,15 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's QCDistanceFieldGlyphCache::FontKeyData yet. None can
     be made from Python: one comes out of a function of another class that
-    gives one back.
+    gives one back. The data members of Qt's
+    QCDistanceFieldGlyphCache::FontKeyData that Python can read are
+    attributes, 1 in all: 'prevTextureState'; see the section 'NAMESPACE'.
+
+    What has no ritual
+    ------------------
+
+    1 of the 1 functions Qt declares: 1 the compiler refuses its ritual as it
+    would be written here.
 
     What to expect
     --------------
@@ -259,6 +469,9 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       has it, and is passed on as nothing. Whether Qt can do with nothing
       there is as in C++.
     - Python never removes the C++ QCDistanceFieldGlyphCache::FontKeyData.
+    - Each name of Qt's QCDistanceFieldGlyphCache::FontKeyData that has no
+      cute function yet, '__init__', holds a function that raises
+      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,6 +491,13 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCDistanceFieldGlyphCache::FontKeyData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    prevTextureState = Field()
 
     #  Virtual Variables
 
@@ -285,9 +505,42 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @prevTextureState.GET
+    def _getPrevTextureState(self) -> Optional[QRhiTexture]:
+      """
+      Reads Qt's data member 'QRhiTexture *
+      QCDistanceFieldGlyphCache::FontKeyData::prevTextureState'.
+      """
+      #  reads the data member QRhiTexture *
+      #      QCDistanceFieldGlyphCache::FontKeyData::prevTextureState
+      address = self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache11FontKeyData16prevTexture'
+          'State',
+      )
+      from ..QtGui import QRhiTexture
+      return QRhiTexture._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @prevTextureState.SET
+    def _setPrevTextureState(self, value: QRhiTexture) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture *
+      QCDistanceFieldGlyphCache::FontKeyData::prevTextureState'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiTexture
+      if not isinstance(value, (QRhiTexture, NoneType)):
+        raise TypeException('prevTextureState', value, QRhiTexture, NoneType)
+      #  writes the data member QRhiTexture *
+      #      QCDistanceFieldGlyphCache::FontKeyData::prevTextureState
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache11FontKeyData16prevTexture'
+          'State',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,6 +553,22 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    def __init__(*__, **_) -> Never:
+      """
+      Qt's 'QCDistanceFieldGlyphCache::FontKeyData::FontKeyData()': the
+      compiler refuses its ritual as it would be written here: call to
+      implicitly-deleted default constructor of
+      'QCDistanceFieldGlyphCache::FontKeyData'.
+      """
+      raise NotImplementedError(
+          "'QCDistanceFieldGlyphCache.FontKeyData.__init__' has no cute "
+          "function yet. Qt's "
+          "'QCDistanceFieldGlyphCache::FontKeyData::FontKeyData()': the "
+          "compiler refuses its ritual as it would be written here: call to "
+          "implicitly-deleted default constructor of "
+          "'QCDistanceFieldGlyphCache::FontKeyData'.")
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,9 +604,12 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QCDistanceFieldGlyphCache::GlyphCacheKey yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QCDistanceFieldGlyphCache::GlyphCacheKey yet. It can
+    be made from Python, in 1 way; see '__init__'. The data members of Qt's
+    QCDistanceFieldGlyphCache::GlyphCacheKey that Python can read are
+    attributes, 9 in all: 'text', 'textAlign', 'wrapMode', 'textDirection',
+    'pixelSize', 'lineWidth', 'lineHeight', 'letterSpacing', 'wordSpacing';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -346,6 +618,16 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QCDistanceFieldGlyphCache::GlyphCacheKey by it, and has no other use
       for it.
+    - Qt's 'reads the data member FontKey
+      QCDistanceFieldGlyphCache::GlyphCacheKey::fontKey': names
+      'QCDistanceFieldGlyphCache::FontKey', which stands beside this class
+      inside 'QCDistanceFieldGlyphCache' and cannot be named from here.
+
+    What has no ritual
+    ------------------
+
+    1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
+    would be written here.
 
     What to expect
     --------------
@@ -386,6 +668,21 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCDistanceFieldGlyphCache::GlyphCacheKey,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    text = Field()
+    textAlign = Field()
+    wrapMode = Field()
+    textDirection = Field()
+    pixelSize = Field()
+    lineWidth = Field()
+    lineHeight = Field()
+    letterSpacing = Field()
+    wordSpacing = Field()
 
     #  Virtual Variables
 
@@ -393,9 +690,270 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @text.GET
+    def _getText(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QCDistanceFieldGlyphCache::GlyphCacheKey::text'.
+      """
+      #  reads the data member QString
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::text
+      return self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey4text',
+      )
+
+    @textAlign.GET
+    def _getTextAlign(self) -> QCanvasPainter.TextAlign:
+      """
+      Reads Qt's data member 'QCanvasPainter::TextAlign
+      QCDistanceFieldGlyphCache::GlyphCacheKey::textAlign'.
+      """
+      #  reads the data member QCanvasPainter::TextAlign
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::textAlign
+      return QCanvasPainter.TextAlign(self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey9textAlign',
+      ))
+
+    @wrapMode.GET
+    def _getWrapMode(self) -> QCanvasPainter.WrapMode:
+      """
+      Reads Qt's data member 'QCanvasPainter::WrapMode
+      QCDistanceFieldGlyphCache::GlyphCacheKey::wrapMode'.
+      """
+      #  reads the data member QCanvasPainter::WrapMode
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::wrapMode
+      return QCanvasPainter.WrapMode(self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey8wrapMode',
+      ))
+
+    @textDirection.GET
+    def _getTextDirection(self) -> QCanvasPainter.TextDirection:
+      """
+      Reads Qt's data member 'QCanvasPainter::TextDirection
+      QCDistanceFieldGlyphCache::GlyphCacheKey::textDirection'.
+      """
+      #  reads the data member QCanvasPainter::TextDirection
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::textDirection
+      return QCanvasPainter.TextDirection(self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey13textDirec'
+          'tion',
+      ))
+
+    @pixelSize.GET
+    def _getPixelSize(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QCDistanceFieldGlyphCache::GlyphCacheKey::pixelSize'.
+      """
+      #  reads the data member float
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::pixelSize
+      return self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey9pixelSize',
+      )
+
+    @lineWidth.GET
+    def _getLineWidth(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QCDistanceFieldGlyphCache::GlyphCacheKey::lineWidth'.
+      """
+      #  reads the data member float
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::lineWidth
+      return self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey9lineWidth',
+      )
+
+    @lineHeight.GET
+    def _getLineHeight(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QCDistanceFieldGlyphCache::GlyphCacheKey::lineHeight'.
+      """
+      #  reads the data member float
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::lineHeight
+      return self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey10lineHeigh'
+          't',
+      )
+
+    @letterSpacing.GET
+    def _getLetterSpacing(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QCDistanceFieldGlyphCache::GlyphCacheKey::letterSpacing'.
+      """
+      #  reads the data member float
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::letterSpacing
+      return self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey13letterSpa'
+          'cing',
+      )
+
+    @wordSpacing.GET
+    def _getWordSpacing(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QCDistanceFieldGlyphCache::GlyphCacheKey::wordSpacing'.
+      """
+      #  reads the data member float
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::wordSpacing
+      return self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey11wordSpaci'
+          'ng',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @text.SET
+    def _setText(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QCDistanceFieldGlyphCache::GlyphCacheKey::text'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('text', value, str)
+      #  writes the data member QString
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::text
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey4text',
+          value,
+      )
+
+    @textAlign.SET
+    def _setTextAlign(self, value: QCanvasPainter.TextAlign) -> None:
+      """
+      Writes Qt's data member 'QCanvasPainter::TextAlign
+      QCDistanceFieldGlyphCache::GlyphCacheKey::textAlign'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QCanvasPainter.TextAlign):
+        raise TypeException('textAlign', value, QCanvasPainter.TextAlign)
+      #  writes the data member QCanvasPainter::TextAlign
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::textAlign
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey9textAlign',
+          value.value,
+      )
+
+    @wrapMode.SET
+    def _setWrapMode(self, value: QCanvasPainter.WrapMode) -> None:
+      """
+      Writes Qt's data member 'QCanvasPainter::WrapMode
+      QCDistanceFieldGlyphCache::GlyphCacheKey::wrapMode'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QCanvasPainter.WrapMode):
+        raise TypeException('wrapMode', value, QCanvasPainter.WrapMode)
+      #  writes the data member QCanvasPainter::WrapMode
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::wrapMode
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey8wrapMode',
+          value.value,
+      )
+
+    @textDirection.SET
+    def _setTextDirection(self, value: QCanvasPainter.TextDirection) -> None:
+      """
+      Writes Qt's data member 'QCanvasPainter::TextDirection
+      QCDistanceFieldGlyphCache::GlyphCacheKey::textDirection'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QCanvasPainter.TextDirection):
+        raise TypeException(
+            'textDirection', value, QCanvasPainter.TextDirection)
+      #  writes the data member QCanvasPainter::TextDirection
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::textDirection
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey13textDirec'
+          'tion',
+          value.value,
+      )
+
+    @pixelSize.SET
+    def _setPixelSize(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QCDistanceFieldGlyphCache::GlyphCacheKey::pixelSize'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('pixelSize', value, int, float)
+      #  writes the data member float
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::pixelSize
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey9pixelSize',
+          value,
+      )
+
+    @lineWidth.SET
+    def _setLineWidth(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QCDistanceFieldGlyphCache::GlyphCacheKey::lineWidth'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('lineWidth', value, int, float)
+      #  writes the data member float
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::lineWidth
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey9lineWidth',
+          value,
+      )
+
+    @lineHeight.SET
+    def _setLineHeight(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QCDistanceFieldGlyphCache::GlyphCacheKey::lineHeight'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('lineHeight', value, int, float)
+      #  writes the data member float
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::lineHeight
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey10lineHeigh'
+          't',
+          value,
+      )
+
+    @letterSpacing.SET
+    def _setLetterSpacing(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QCDistanceFieldGlyphCache::GlyphCacheKey::letterSpacing'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('letterSpacing', value, int, float)
+      #  writes the data member float
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::letterSpacing
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey13letterSpa'
+          'cing',
+          value,
+      )
+
+    @wordSpacing.SET
+    def _setWordSpacing(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QCDistanceFieldGlyphCache::GlyphCacheKey::wordSpacing'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('wordSpacing', value, int, float)
+      #  writes the data member float
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey::wordSpacing
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey11wordSpaci'
+          'ng',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -405,9 +963,50 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> GlyphCacheKey:
+      """
+      Gives a new QCDistanceFieldGlyphCache::GlyphCacheKey made by Qt's copy
+      constructor: a C++ QCDistanceFieldGlyphCache::GlyphCacheKey of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QCDistanceFieldGlyphCache.GlyphCacheKey(self)
+
+    def __deepcopy__(self, memo: dict) -> GlyphCacheKey:
+      """As '__copy__': C++ copies a QCDistanceFieldGlyphCache::GlyphCacheKey whole."""
+      return QCDistanceFieldGlyphCache.GlyphCacheKey(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QCDistanceFieldGlyphCache.GlyphCacheKey,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCDistanceFieldGlyphCache::GlyphCacheKey::GlyphCacheKey(const
+      QCDistanceFieldGlyphCache::GlyphCacheKey &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcdistancefieldglyphcache-glyphcachekey.html
+
+      Parameters
+      ----------
+
+      other : QCDistanceFieldGlyphCache.GlyphCacheKey
+        Passed on as a value: Qt reads the C++
+        QCDistanceFieldGlyphCache::GlyphCacheKey, which stays Python's own.
+      """
+      #  QCDistanceFieldGlyphCache::GlyphCacheKey::GlyphCacheKey(const
+      #      QCDistanceFieldGlyphCache::GlyphCacheKey &other)
+      self._noteCreation(
+          QCDistanceFieldGlyphCache.GlyphCacheKey, lambda: Rituals.call(
+              'ritual_ZN25QCDistanceFieldGlyphCache13GlyphCacheKeyC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -443,9 +1042,11 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QCDistanceFieldGlyphCache::GlyphCacheValue yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QCDistanceFieldGlyphCache::GlyphCacheValue yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QCDistanceFieldGlyphCache::GlyphCacheValue that Python can read are
+    attributes, 3 in all: 'runs', 'rect', 'usageCounter'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -494,6 +1095,15 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCDistanceFieldGlyphCache::GlyphCacheValue,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    runs = Field()
+    rect = Field()
+    usageCounter = Field()
 
     #  Virtual Variables
 
@@ -501,9 +1111,109 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @runs.GET
+    def _getRuns(self) -> QList[QGlyphRun]:
+      """
+      Reads Qt's data member 'QList<QGlyphRun>
+      QCDistanceFieldGlyphCache::GlyphCacheValue::runs' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QCDistanceFieldGlyphCache::GlyphCacheValue. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QList<QGlyphRun>
+      #      QCDistanceFieldGlyphCache::GlyphCacheValue::runs
+      address = self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache15GlyphCacheValue4runs',
+      )
+      from ..QtGui import QGlyphRun
+      return QList[QGlyphRun]._cuteInside(address, self)
+
+    @rect.GET
+    def _getRect(self) -> QRectF:
+      """
+      Reads Qt's data member 'QRectF
+      QCDistanceFieldGlyphCache::GlyphCacheValue::rect' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QCDistanceFieldGlyphCache::GlyphCacheValue. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRectF
+      #      QCDistanceFieldGlyphCache::GlyphCacheValue::rect
+      address = self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache15GlyphCacheValue4rect',
+      )
+      from ..QtCore import QRectF
+      return QRectF._cuteInside(address, self)
+
+    @usageCounter.GET
+    def _getUsageCounter(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QCDistanceFieldGlyphCache::GlyphCacheValue::usageCounter'.
+      """
+      #  reads the data member int
+      #      QCDistanceFieldGlyphCache::GlyphCacheValue::usageCounter
+      return self.uglySide.call(
+          'ritual_get_25QCDistanceFieldGlyphCache15GlyphCacheValue12usageCo'
+          'unter',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @runs.SET
+    def _setRuns(self, value: QList[QGlyphRun]) -> None:
+      """
+      Writes Qt's data member 'QList<QGlyphRun>
+      QCDistanceFieldGlyphCache::GlyphCacheValue::runs'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QGlyphRun
+      if isinstance(value, (list, tuple)):
+        value = QList[QGlyphRun](value)
+      if not isinstance(value, QList[QGlyphRun]):
+        raise TypeException('runs', value, QList[QGlyphRun])
+      #  writes the data member QList<QGlyphRun>
+      #      QCDistanceFieldGlyphCache::GlyphCacheValue::runs
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache15GlyphCacheValue4runs',
+          self._valueOf(value),
+      )
+
+    @rect.SET
+    def _setRect(self, value: QRectF) -> None:
+      """
+      Writes Qt's data member 'QRectF
+      QCDistanceFieldGlyphCache::GlyphCacheValue::rect'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRectF
+      if not isinstance(value, QRectF):
+        raise TypeException('rect', value, QRectF)
+      #  writes the data member QRectF
+      #      QCDistanceFieldGlyphCache::GlyphCacheValue::rect
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache15GlyphCacheValue4rect',
+          self._valueOf(value),
+      )
+
+    @usageCounter.SET
+    def _setUsageCounter(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QCDistanceFieldGlyphCache::GlyphCacheValue::usageCounter'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('usageCounter', value, int)
+      #  writes the data member int
+      #      QCDistanceFieldGlyphCache::GlyphCacheValue::usageCounter
+      self.uglySide.call(
+          'ritual_set_25QCDistanceFieldGlyphCache15GlyphCacheValue12usageCo'
+          'unter',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -513,9 +1223,67 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> GlyphCacheValue:
+      """
+      Gives a new QCDistanceFieldGlyphCache::GlyphCacheValue made by Qt's
+      copy constructor: a C++ QCDistanceFieldGlyphCache::GlyphCacheValue of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QCDistanceFieldGlyphCache.GlyphCacheValue(self)
+
+    def __deepcopy__(self, memo: dict) -> GlyphCacheValue:
+      """As '__copy__': C++ copies a QCDistanceFieldGlyphCache::GlyphCacheValue whole."""
+      return QCDistanceFieldGlyphCache.GlyphCacheValue(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCDistanceFieldGlyphCache::GlyphCacheValue::GlyphCacheValue()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcdistancefieldglyphcache-glyphcachevalue.html
+      """
+      #  QCDistanceFieldGlyphCache::GlyphCacheValue::GlyphCacheValue()
+      self._noteCreation(
+          QCDistanceFieldGlyphCache.GlyphCacheValue, lambda: Rituals.call(
+              'ritual_ZN25QCDistanceFieldGlyphCache15GlyphCacheValueC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QCDistanceFieldGlyphCache.GlyphCacheValue,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCDistanceFieldGlyphCache::GlyphCacheValue::GlyphCacheValue(const
+      QCDistanceFieldGlyphCache::GlyphCacheValue &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcdistancefieldglyphcache-glyphcachevalue.html
+
+      Parameters
+      ----------
+
+      other : QCDistanceFieldGlyphCache.GlyphCacheValue
+        Passed on as a value: Qt reads the C++
+        QCDistanceFieldGlyphCache::GlyphCacheValue, which stays Python's own.
+      """
+      #  QCDistanceFieldGlyphCache::GlyphCacheValue::GlyphCacheValue(const
+      #      QCDistanceFieldGlyphCache::GlyphCacheValue &other)
+      self._noteCreation(
+          QCDistanceFieldGlyphCache.GlyphCacheValue, lambda: Rituals.call(
+              'ritual_ZN25QCDistanceFieldGlyphCache15GlyphCacheValueC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -554,12 +1322,89 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCDistanceFieldGlyphCache, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_lastFontEngine = Field()
+  m_lastFontKeyData = Field()
+  m_rhi = Field()
+  m_colorCache = Field()
+  m_prevColorGlyphTexture = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lastFontEngine.GET
+  def _getM_lastFontEngine(self) -> Optional[QFontEngine]:
+    """
+    Reads Qt's data member 'QFontEngine *
+    QCDistanceFieldGlyphCache::m_lastFontEngine'.
+    """
+    #  reads the data member QFontEngine *
+    #      QCDistanceFieldGlyphCache::m_lastFontEngine
+    address = self.uglySide.call(
+        'ritual_get_25QCDistanceFieldGlyphCache16m_lastFontEngine',
+    )
+    from ..QtGui import QFontEngine
+    return QFontEngine._cuteAt(address)
+
+  @m_lastFontKeyData.GET
+  def _getM_lastFontKeyData(self) -> Optional[FontKeyData]:
+    """
+    Reads Qt's data member 'QCDistanceFieldGlyphCache::FontKeyData *
+    QCDistanceFieldGlyphCache::m_lastFontKeyData'.
+    """
+    #  reads the data member FontKeyData *
+    #      QCDistanceFieldGlyphCache::m_lastFontKeyData
+    address = self.uglySide.call(
+        'ritual_get_25QCDistanceFieldGlyphCache17m_lastFontKeyData',
+    )
+    return QCDistanceFieldGlyphCache.FontKeyData._cuteAt(address)
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QCDistanceFieldGlyphCache::m_rhi'.
+    """
+    #  reads the data member QRhi * QCDistanceFieldGlyphCache::m_rhi
+    address = self.uglySide.call(
+        'ritual_get_25QCDistanceFieldGlyphCache5m_rhi',
+    )
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_colorCache.GET
+  def _getM_colorCache(self) -> Optional[QCRhiColorGlyphCache]:
+    """
+    Reads Qt's data member 'QCRhiColorGlyphCache *
+    QCDistanceFieldGlyphCache::m_colorCache'.
+    """
+    #  reads the data member QCRhiColorGlyphCache *
+    #      QCDistanceFieldGlyphCache::m_colorCache
+    address = self.uglySide.call(
+        'ritual_get_25QCDistanceFieldGlyphCache12m_colorCache',
+    )
+    from . import QCRhiColorGlyphCache
+    return QCRhiColorGlyphCache._cuteAt(address)
+
+  @m_prevColorGlyphTexture.GET
+  def _getM_prevColorGlyphTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture *
+    QCDistanceFieldGlyphCache::m_prevColorGlyphTexture'.
+    """
+    #  reads the data member QRhiTexture *
+    #      QCDistanceFieldGlyphCache::m_prevColorGlyphTexture
+    address = self.uglySide.call(
+        'ritual_get_25QCDistanceFieldGlyphCache23m_prevColorGlyphTexture',
+    )
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
 
   @overload(FontKeyData)
   @overload(NoneType)
@@ -683,6 +1528,91 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lastFontEngine.SET
+  def _setM_lastFontEngine(self, value: QFontEngine) -> None:
+    """
+    Writes Qt's data member 'QFontEngine *
+    QCDistanceFieldGlyphCache::m_lastFontEngine'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFontEngine
+    if not isinstance(value, (QFontEngine, NoneType)):
+      raise TypeException('m_lastFontEngine', value, QFontEngine, NoneType)
+    #  writes the data member QFontEngine *
+    #      QCDistanceFieldGlyphCache::m_lastFontEngine
+    self.uglySide.call(
+        'ritual_set_25QCDistanceFieldGlyphCache16m_lastFontEngine',
+        self._addressOf(value),
+    )
+
+  @m_lastFontKeyData.SET
+  def _setM_lastFontKeyData(self, value: FontKeyData) -> None:
+    """
+    Writes Qt's data member 'QCDistanceFieldGlyphCache::FontKeyData *
+    QCDistanceFieldGlyphCache::m_lastFontKeyData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QCDistanceFieldGlyphCache.FontKeyData, NoneType)):
+      raise TypeException(
+          'm_lastFontKeyData', value, QCDistanceFieldGlyphCache.FontKeyData, NoneType)
+    #  writes the data member FontKeyData *
+    #      QCDistanceFieldGlyphCache::m_lastFontKeyData
+    self.uglySide.call(
+        'ritual_set_25QCDistanceFieldGlyphCache17m_lastFontKeyData',
+        self._addressOf(value),
+    )
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QCDistanceFieldGlyphCache::m_rhi'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QCDistanceFieldGlyphCache::m_rhi
+    self.uglySide.call(
+        'ritual_set_25QCDistanceFieldGlyphCache5m_rhi',
+        self._addressOf(value),
+    )
+
+  @m_colorCache.SET
+  def _setM_colorCache(self, value: QCRhiColorGlyphCache) -> None:
+    """
+    Writes Qt's data member 'QCRhiColorGlyphCache *
+    QCDistanceFieldGlyphCache::m_colorCache'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QCRhiColorGlyphCache
+    if not isinstance(value, (QCRhiColorGlyphCache, NoneType)):
+      raise TypeException(
+          'm_colorCache', value, QCRhiColorGlyphCache, NoneType)
+    #  writes the data member QCRhiColorGlyphCache *
+    #      QCDistanceFieldGlyphCache::m_colorCache
+    self.uglySide.call(
+        'ritual_set_25QCDistanceFieldGlyphCache12m_colorCache',
+        self._addressOf(value),
+    )
+
+  @m_prevColorGlyphTexture.SET
+  def _setM_prevColorGlyphTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QCDistanceFieldGlyphCache::m_prevColorGlyphTexture'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException(
+          'm_prevColorGlyphTexture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture *
+    #      QCDistanceFieldGlyphCache::m_prevColorGlyphTexture
+    self.uglySide.call(
+        'ritual_set_25QCDistanceFieldGlyphCache23m_prevColorGlyphTexture',
+        self._addressOf(value),
+    )
 
   @overload(FontKeyData, QRhiTexture)
   @overload(FontKeyData, NoneType)
@@ -963,19 +1893,43 @@ class QCDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def generateFromShapedText(*__, **_) -> Never:
     """
-    Qt's 'FontKeyData
-    *QCDistanceFieldGlyphCache::generateFromShapedText(QFontEngine
-    *fontEngine, const quint32 *glyphIndexes, const QFixedPoint
-    *glyphPositions, int glyphCount, const QCState &state, float
-    devicePixelRatio, QCRhiDistanceFieldGlyphCache::VertexList *verts,
-    QCRhiDistanceFieldGlyphCache::IndexList *indices)': leans on
-    'QCRhiColorGlyphCache::ensureGlyph(QCRhiColorGlyphCache::GlyphKey const&,
-    QFontEngine*, QColor, QTransform const&)', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    - Qt's 'FontKeyData
+      *QCDistanceFieldGlyphCache::generateFromShapedText(QFontEngine
+      *fontEngine, const quint32 *glyphIndexes, const QList<QFixedPoint>
+      &glyphPositions, const QCState &state, float devicePixelRatio,
+      QCRhiDistanceFieldGlyphCache::VertexList *verts,
+      QCRhiDistanceFieldGlyphCache::IndexList *indices)': cannot be called
+      and cannot be called through the meta-object and cannot be copied: no
+      header file has its code, Qt's source does not mark it or its class for
+      use from outside Qt or writes it 'inline' or nowhere, and it is no
+      signal, slot or invokable function giving back nothing, of a class
+      built on QObject, and Qt's source has no code for it that could be told
+      from the rest.
+    - Qt's 'FontKeyData
+      *QCDistanceFieldGlyphCache::generateFromShapedText(QFontEngine
+      *fontEngine, const quint32 *glyphIndexes, const QFixedPoint
+      *glyphPositions, int glyphCount, const QCState &state, float
+      devicePixelRatio, QCRhiDistanceFieldGlyphCache::VertexList *verts,
+      QCRhiDistanceFieldGlyphCache::IndexList *indices)': leans on
+      'QCRhiColorGlyphCache::ensureGlyph(QCRhiColorGlyphCache::GlyphKey
+      const&, QFontEngine*, QColor, QTransform const&)', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
     """
     raise NotImplementedError(
         "'QCDistanceFieldGlyphCache.generateFromShapedText' has no cute "
         "function yet. Qt's 'FontKeyData "
+        "*QCDistanceFieldGlyphCache::generateFromShapedText(QFontEngine "
+        "*fontEngine, const quint32 *glyphIndexes, const QList<QFixedPoint> "
+        "&glyphPositions, const QCState &state, float devicePixelRatio, "
+        "QCRhiDistanceFieldGlyphCache::VertexList *verts, "
+        "QCRhiDistanceFieldGlyphCache::IndexList *indices)': cannot be "
+        "called and cannot be called through the meta-object and cannot be "
+        "copied: no header file has its code, Qt's source does not mark it "
+        "or its class for use from outside Qt or writes it 'inline' or "
+        "nowhere, and it is no signal, slot or invokable function giving "
+        "back nothing, of a class built on QObject, and Qt's source has no "
+        "code for it that could be told from the rest. Qt's 'FontKeyData "
         "*QCDistanceFieldGlyphCache::generateFromShapedText(QFontEngine "
         "*fontEngine, const quint32 *glyphIndexes, const QFixedPoint "
         "*glyphPositions, int glyphCount, const QCState &state, float "

@@ -99,3 +99,19 @@ void ritual_ZN13QPathSegments15addIntersectionEiRKNS_12IntersectionE(
     const QPathSegments::Intersection *intersection) {
   self->addIntersection(index, *intersection);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QPathSegments::m_pathId
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QPathSegments8m_pathId(QPathSegments *self) {
+  return self->m_pathId;
+}
+
+//  writes the data member int QPathSegments::m_pathId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPathSegments8m_pathId(QPathSegments *self, int value) {
+  self->m_pathId = value;
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class QQmlTypeCompiler(CuteMixin, metaclass=MetaCute):
   'imports', 'propertyCaches', 'memoryPool', 'newStringRef', 'stringPool',
   'customParserCache', 'bindingAsString', 'addImport', 'resolvedType',
   'qmlTypeForComponent'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQmlTypeCompiler that Python can read are attributes, 6 in all:
+  'resolvedTypes', 'errors', 'loader', 'document', 'customParsers',
+  'typeData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +85,9 @@ class QQmlTypeCompiler(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QQmlPropertyCacheVector *QQmlTypeCompiler::propertyCaches()
     const': takes in Python what 'QQmlPropertyCacheVector
     *QQmlTypeCompiler::propertyCaches()' takes.
+  - Qt's 'reads the data member const QV4::CompiledData::DependentTypesHasher
+    & QQmlTypeCompiler::dependencyHasher': gives 'std::function<QByteArray
+    ()>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -171,12 +179,96 @@ class QQmlTypeCompiler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTypeCompiler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  resolvedTypes = Field()
+  errors = Field()
+  loader = Field()
+  document = Field()
+  customParsers = Field()
+  typeData = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @resolvedTypes.GET
+  def _getResolvedTypes(
+      self,
+  ) -> Optional[QV4.CompiledData.ResolvedTypeReferenceMap]:
+    """
+    Reads Qt's data member 'QV4::CompiledData::ResolvedTypeReferenceMap *
+    QQmlTypeCompiler::resolvedTypes'.
+    """
+    #  reads the data member QV4::CompiledData::ResolvedTypeReferenceMap *
+    #      QQmlTypeCompiler::resolvedTypes
+    address = self.uglySide.call(
+        'ritual_get_16QQmlTypeCompiler13resolvedTypes',
+    )
+    return QV4.CompiledData.ResolvedTypeReferenceMap._cuteAt(address)
+
+  @errors.GET
+  def _getErrors(self) -> QList[QQmlError]:
+    """
+    Reads Qt's data member 'QList<QQmlError> QQmlTypeCompiler::errors' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlTypeCompiler. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QQmlError> QQmlTypeCompiler::errors
+    address = self.uglySide.call('ritual_get_16QQmlTypeCompiler6errors')
+    from . import QQmlError
+    return QList[QQmlError]._cuteInside(address, self)
+
+  @loader.GET
+  def _getLoader(self) -> Optional[QQmlTypeLoader]:
+    """
+    Reads Qt's data member 'QQmlTypeLoader * QQmlTypeCompiler::loader'.
+    """
+    #  reads the data member QQmlTypeLoader * QQmlTypeCompiler::loader
+    address = self.uglySide.call('ritual_get_16QQmlTypeCompiler6loader')
+    from . import QQmlTypeLoader
+    return QQmlTypeLoader._cuteAt(address)
+
+  @document.GET
+  def _getDocument(self) -> Optional[QmlIR.Document]:
+    """
+    Reads Qt's data member 'QmlIR::Document * QQmlTypeCompiler::document'.
+    """
+    #  reads the data member QmlIR::Document * QQmlTypeCompiler::document
+    address = self.uglySide.call('ritual_get_16QQmlTypeCompiler8document')
+    return QmlIR.Document._cuteAt(address)
+
+  @customParsers.GET
+  def _getCustomParsers(self) -> QHash[int, QQmlCustomParser]:
+    """
+    Reads Qt's data member 'QHash<int, QQmlCustomParser *>
+    QQmlTypeCompiler::customParsers' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlTypeCompiler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, QQmlCustomParser *>
+    #      QQmlTypeCompiler::customParsers
+    address = self.uglySide.call(
+        'ritual_get_16QQmlTypeCompiler13customParsers',
+    )
+    from . import QQmlCustomParser
+    return QHash[int, QQmlCustomParser]._cuteInside(address, self)
+
+  @typeData.GET
+  def _getTypeData(self) -> Optional[QQmlTypeData]:
+    """
+    Reads Qt's data member 'QQmlTypeData * QQmlTypeCompiler::typeData'.
+    """
+    #  reads the data member QQmlTypeData * QQmlTypeCompiler::typeData
+    address = self.uglySide.call('ritual_get_16QQmlTypeCompiler8typeData')
+    from . import QQmlTypeData
+    return QQmlTypeData._cuteAt(address)
 
   @overload(int)
   def objectAt(self, index: int) -> Optional[QmlIR.Object]:
@@ -570,6 +662,102 @@ class QQmlTypeCompiler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @resolvedTypes.SET
+  def _setResolvedTypes(
+      self,
+      value: QV4.CompiledData.ResolvedTypeReferenceMap,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::ResolvedTypeReferenceMap *
+    QQmlTypeCompiler::resolvedTypes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.CompiledData.ResolvedTypeReferenceMap, NoneType)):
+      raise TypeException(
+          'resolvedTypes', value, QV4.CompiledData.ResolvedTypeReferenceMap, NoneType)
+    #  writes the data member QV4::CompiledData::ResolvedTypeReferenceMap *
+    #      QQmlTypeCompiler::resolvedTypes
+    self.uglySide.call(
+        'ritual_set_16QQmlTypeCompiler13resolvedTypes',
+        self._addressOf(value),
+    )
+
+  @errors.SET
+  def _setErrors(self, value: QList[QQmlError]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlError> QQmlTypeCompiler::errors'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlError
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlError](value)
+    if not isinstance(value, QList[QQmlError]):
+      raise TypeException('errors', value, QList[QQmlError])
+    #  writes the data member QList<QQmlError> QQmlTypeCompiler::errors
+    self.uglySide.call(
+        'ritual_set_16QQmlTypeCompiler6errors', self._valueOf(value),
+    )
+
+  @loader.SET
+  def _setLoader(self, value: QQmlTypeLoader) -> None:
+    """
+    Writes Qt's data member 'QQmlTypeLoader * QQmlTypeCompiler::loader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlTypeLoader
+    if not isinstance(value, (QQmlTypeLoader, NoneType)):
+      raise TypeException('loader', value, QQmlTypeLoader, NoneType)
+    #  writes the data member QQmlTypeLoader * QQmlTypeCompiler::loader
+    self.uglySide.call(
+        'ritual_set_16QQmlTypeCompiler6loader', self._addressOf(value),
+    )
+
+  @document.SET
+  def _setDocument(self, value: QmlIR.Document) -> None:
+    """
+    Writes Qt's data member 'QmlIR::Document * QQmlTypeCompiler::document'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QmlIR.Document, NoneType)):
+      raise TypeException('document', value, QmlIR.Document, NoneType)
+    #  writes the data member QmlIR::Document * QQmlTypeCompiler::document
+    self.uglySide.call(
+        'ritual_set_16QQmlTypeCompiler8document', self._addressOf(value),
+    )
+
+  @customParsers.SET
+  def _setCustomParsers(self, value: QHash[int, QQmlCustomParser]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QQmlCustomParser *>
+    QQmlTypeCompiler::customParsers'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlCustomParser
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QQmlCustomParser](value)
+    if not isinstance(value, QHash[int, QQmlCustomParser]):
+      raise TypeException(
+          'customParsers', value, QHash[int, QQmlCustomParser])
+    #  writes the data member QHash<int, QQmlCustomParser *>
+    #      QQmlTypeCompiler::customParsers
+    self.uglySide.call(
+        'ritual_set_16QQmlTypeCompiler13customParsers', self._valueOf(value),
+    )
+
+  @typeData.SET
+  def _setTypeData(self, value: QQmlTypeData) -> None:
+    """
+    Writes Qt's data member 'QQmlTypeData * QQmlTypeCompiler::typeData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlTypeData
+    if not isinstance(value, (QQmlTypeData, NoneType)):
+      raise TypeException('typeData', value, QQmlTypeData, NoneType)
+    #  writes the data member QQmlTypeData * QQmlTypeCompiler::typeData
+    self.uglySide.call(
+        'ritual_set_16QQmlTypeCompiler8typeData', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

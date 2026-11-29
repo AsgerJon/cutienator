@@ -26,3 +26,38 @@ void ritual_ZN23QScxmlExecutableContent6AssignD1Ev(
     QScxmlExecutableContent::Assign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlExecutableContent::Assign::Assign()
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::Assign *ritual_ZN23QScxmlExecutableContent6AssignC1Ev() {
+  return new QScxmlExecutableContent::Assign();
+}
+
+//  QScxmlExecutableContent::Assign::Assign(const
+//      QScxmlExecutableContent::Assign &other)
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::Assign *ritual_ZN23QScxmlExecutableContent6AssignC1ERKS0_(
+    const QScxmlExecutableContent::Assign *other) {
+  return new QScxmlExecutableContent::Assign(*other);
+}
+
+//  reads the data member EvaluatorId
+//      QScxmlExecutableContent::Assign::expression
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::EvaluatorId ritual_get_23QScxmlExecutableContent6Assign10expression(
+    QScxmlExecutableContent::Assign *self) {
+  return self->expression;
+}
+
+//  writes the data member EvaluatorId
+//      QScxmlExecutableContent::Assign::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent6Assign10expression(
+    QScxmlExecutableContent::Assign *self,
+    QScxmlExecutableContent::EvaluatorId value) {
+  self->expression = value;
+}

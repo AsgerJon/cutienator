@@ -22,6 +22,12 @@
     "ritual_ZN3QV44Date6encodeERK9QDateTime": [
       "unsigned long long", "address"
     ],
-    "ritual_ZN3QV44DateD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV44DateD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV44DateC1Ev": ["address"],
+    "ritual_ZN3QV44DateC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV44Date7storage": ["unsigned long long", "address"],
+    "ritual_set_3QV44Date7storage": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

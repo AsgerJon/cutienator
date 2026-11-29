@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QMimeMagicResult(CuteMixin, metaclass=MetaCute):
@@ -30,8 +36,10 @@ class QMimeMagicResult(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMimeMagicResult that has a ritual and that Python
-  can call so far, 1 name in all: 'isValid'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'isValid'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QMimeMagicResult that Python
+  can read are attributes, 2 in all: 'candidate', 'accuracy'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,12 +83,35 @@ class QMimeMagicResult(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMimeMagicResult, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  candidate = Field()
+  accuracy = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @candidate.GET
+  def _getCandidate(self) -> str:
+    """
+    Reads Qt's data member 'QString QMimeMagicResult::candidate'.
+    """
+    #  reads the data member QString QMimeMagicResult::candidate
+    return self.uglySide.call('ritual_get_16QMimeMagicResult9candidate')
+
+  @accuracy.GET
+  def _getAccuracy(self) -> int:
+    """
+    Reads Qt's data member 'int QMimeMagicResult::accuracy'.
+    """
+    #  reads the data member int QMimeMagicResult::accuracy
+    return self.uglySide.call('ritual_get_16QMimeMagicResult8accuracy')
 
   def isValid(self) -> bool:
     """
@@ -95,6 +126,28 @@ class QMimeMagicResult(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @candidate.SET
+  def _setCandidate(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QMimeMagicResult::candidate'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('candidate', value, str)
+    #  writes the data member QString QMimeMagicResult::candidate
+    self.uglySide.call('ritual_set_16QMimeMagicResult9candidate', value)
+
+  @accuracy.SET
+  def _setAccuracy(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMimeMagicResult::accuracy'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('accuracy', value, int)
+    #  writes the data member int QMimeMagicResult::accuracy
+    self.uglySide.call('ritual_set_16QMimeMagicResult8accuracy', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,9 +156,56 @@ class QMimeMagicResult(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMimeMagicResult:
+    """
+    Gives a new QMimeMagicResult made by Qt's copy constructor: a C++
+    QMimeMagicResult of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMimeMagicResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QMimeMagicResult:
+    """As '__copy__': C++ copies a QMimeMagicResult whole."""
+    return QMimeMagicResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QMimeMagicResult::QMimeMagicResult()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimemagicresult.html#QMimeMagicResult
+    """
+    #  QMimeMagicResult::QMimeMagicResult()
+    self._noteCreation(QMimeMagicResult, lambda: Rituals.call(
+        'ritual_ZN16QMimeMagicResultC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMimeMagicResult) -> None:
+    """
+    Notes what was given, for Qt's 'QMimeMagicResult::QMimeMagicResult(const
+    QMimeMagicResult &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimemagicresult.html#QMimeMagicResult
+
+    Parameters
+    ----------
+
+    other : QMimeMagicResult
+      Passed on as a value: Qt reads the C++ QMimeMagicResult, which stays
+      Python's own.
+    """
+    #  QMimeMagicResult::QMimeMagicResult(const QMimeMagicResult &other)
+    self._noteCreation(QMimeMagicResult, lambda: Rituals.call(
+        'ritual_ZN16QMimeMagicResultC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

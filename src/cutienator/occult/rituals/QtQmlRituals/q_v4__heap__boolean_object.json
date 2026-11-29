@@ -8,6 +8,8 @@
     "ritual_ZN3QV44Heap13BooleanObject4initEv": ["nothing", "address"],
     "ritual_ZN3QV44Heap13BooleanObject4initEb": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_get_3QV44Heap13BooleanObject1b": ["bool", "address"],
+    "ritual_set_3QV44Heap13BooleanObject1b": ["nothing", "address", "bool"]
   }
 }

@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -49,14 +49,15 @@ class QImageCapture(QObject):
   -----------
 
   Every function of Qt's QImageCapture that has a ritual and that Python can
-  call so far, 33 names in all: 'metaObject', 'tr', 'isAvailable',
+  call so far, 34 names in all: 'metaObject', 'tr', 'isAvailable',
   'captureSession', 'error', 'errorString', 'isReadyForCapture',
-  'fileFormat', 'setFileFormat', 'fileFormatName', 'fileFormatDescription',
-  'resolution', 'setResolution', 'quality', 'setQuality', 'metaData',
-  'setMetaData', 'addMetaData', 'captureToFile', 'capture', 'errorChanged',
-  'errorOccurred', 'readyForCaptureChanged', 'metaDataChanged',
-  'fileFormatChanged', 'qualityChanged', 'resolutionChanged', 'imageExposed',
-  'imageCaptured', 'imageMetadataAvailable', 'imageAvailable', 'imageSaved',
+  'fileFormat', 'setFileFormat', 'supportedFormats', 'fileFormatName',
+  'fileFormatDescription', 'resolution', 'setResolution', 'quality',
+  'setQuality', 'metaData', 'setMetaData', 'addMetaData', 'captureToFile',
+  'capture', 'errorChanged', 'errorOccurred', 'readyForCaptureChanged',
+  'metaDataChanged', 'fileFormatChanged', 'qualityChanged',
+  'resolutionChanged', 'imageExposed', 'imageCaptured',
+  'imageMetadataAvailable', 'imageAvailable', 'imageSaved',
   'setCaptureSession'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -68,8 +69,6 @@ class QImageCapture(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QImageCapture::~QImageCapture()': the destructor: Python never
     removes a C++ QImageCapture.
-  - Qt's 'QList<FileFormat> QImageCapture::supportedFormats()': gives a type
-    Python has no way to take yet.
   - Qt's 'class QPlatformImageCapture
     *QImageCapture::platformImageCapture()': gives 'class
     QPlatformImageCapture', which has no cute class yet.
@@ -77,6 +76,8 @@ class QImageCapture(QObject):
     'QImageCapturePrivate', which has no cute class yet.
   - Qt's 'const QImageCapturePrivate *QImageCapture::d_func() const': gives
     'QImageCapturePrivate', which has no cute class yet.
+  - Qt's 'reads the data member QImageCapturePrivate * QImageCapture::d_ptr':
+    gives 'QImageCapturePrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -98,7 +99,7 @@ class QImageCapture(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QImageCapture that has no cute function yet,
-    'platformImageCapture', 'supportedFormats', holds a function that raises
+    'platformImageCapture', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -140,6 +141,19 @@ class QImageCapture(QObject):
     NormalQuality = Kee[int](2)
     HighQuality = Kee[int](3)
     VeryHighQuality = Kee[int](4)
+
+  #  Qt's 'QList<QImageCapture::FileFormat>': the list of
+  #  QImageCapture::FileFormat, which 'QList[FileFormat]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QImageCapture::FileFormat.
+  QList.createKind(
+      FileFormat, 'enum',
+      make='ritual_list_make_QImageCapture__FileFormat',
+      add='ritual_list_add_QImageCapture__FileFormat',
+      size='ritual_list_size_QImageCapture__FileFormat',
+      at='ritual_list_at_QImageCapture__FileFormat',
+      drop='ritual_list_drop_QImageCapture__FileFormat',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,6 +201,24 @@ class QImageCapture(QObject):
         'ritual_ZN13QImageCapture2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
+
+  @staticmethod
+  def supportedFormats() -> QList[FileFormat]:
+    """
+    Calls Qt's 'QList<FileFormat> QImageCapture::supportedFormats()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qimagecapture.html#supportedFormats
+
+    Returns
+    -------
+
+    QList[FileFormat]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<FileFormat> QImageCapture::supportedFormats()
+    address = Rituals.call('ritual_ZN13QImageCapture16supportedFormatsEv')
+    return QList[QImageCapture.FileFormat]._cuteOwning(address)
 
   @staticmethod
   @overload(FileFormat)
@@ -884,14 +916,3 @@ class QImageCapture(QObject):
         "Qt's 'class QPlatformImageCapture "
         "*QImageCapture::platformImageCapture()': gives 'class "
         "QPlatformImageCapture', which has no cute class yet.")
-
-  @staticmethod
-  def supportedFormats(*__, **_) -> Never:
-    """
-    Qt's 'QList<FileFormat> QImageCapture::supportedFormats()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QImageCapture.supportedFormats' has no cute function yet. Qt's "
-        "'QList<FileFormat> QImageCapture::supportedFormats()': gives a "
-        "type Python has no way to take yet.")

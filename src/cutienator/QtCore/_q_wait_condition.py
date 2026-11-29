@@ -48,6 +48,8 @@ class QWaitCondition(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QWaitCondition::~QWaitCondition()': the destructor: Python never
     removes a C++ QWaitCondition.
+  - Qt's 'reads the data member QWaitConditionPrivate * QWaitCondition::d':
+    gives 'QWaitConditionPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

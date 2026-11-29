@@ -133,3 +133,85 @@ void ritual_ZN19QIOOperationPrivate8setErrorEN12QIOOperation5ErrorE(
 }
 
 #endif  // QT_CONFIG(async_io)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(async_io)
+
+//  reads the data member qint64 QIOOperationPrivate::offset
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QIOOperationPrivate6offset(QIOOperationPrivate *self) {
+  return self->offset;
+}
+
+//  writes the data member qint64 QIOOperationPrivate::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QIOOperationPrivate6offset(
+    QIOOperationPrivate *self,
+    qint64 value) {
+  self->offset = value;
+}
+
+//  reads the data member qint64 QIOOperationPrivate::processed
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QIOOperationPrivate9processed(
+    QIOOperationPrivate *self) {
+  return self->processed;
+}
+
+//  writes the data member qint64 QIOOperationPrivate::processed
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QIOOperationPrivate9processed(
+    QIOOperationPrivate *self,
+    qint64 value) {
+  self->processed = value;
+}
+
+//  reads the data member QIOOperation::Error QIOOperationPrivate::error
+extern "C" Q_DECL_EXPORT
+QIOOperation::Error ritual_get_19QIOOperationPrivate5error(
+    QIOOperationPrivate *self) {
+  return self->error;
+}
+
+//  writes the data member QIOOperation::Error QIOOperationPrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QIOOperationPrivate5error(
+    QIOOperationPrivate *self,
+    QIOOperation::Error value) {
+  self->error = value;
+}
+
+//  reads the data member QIOOperation::Type QIOOperationPrivate::type
+extern "C" Q_DECL_EXPORT
+QIOOperation::Type ritual_get_19QIOOperationPrivate4type(
+    QIOOperationPrivate *self) {
+  return self->type;
+}
+
+//  writes the data member QIOOperation::Type QIOOperationPrivate::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QIOOperationPrivate4type(
+    QIOOperationPrivate *self,
+    QIOOperation::Type value) {
+  self->type = value;
+}
+
+//  reads the data member State QIOOperationPrivate::state
+extern "C" Q_DECL_EXPORT
+QIOOperationPrivate::State ritual_get_19QIOOperationPrivate5state(
+    QIOOperationPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member State QIOOperationPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QIOOperationPrivate5state(
+    QIOOperationPrivate *self,
+    QIOOperationPrivate::State value) {
+  self->state = value;
+}
+
+#endif  // QT_CONFIG(async_io)

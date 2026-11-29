@@ -184,3 +184,56 @@ void ritual_ZN18QBinaryJsonPrivate11MutableData7compactEv(
     QBinaryJsonPrivate::MutableData *self) {
   self->compact();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+
+//  reads the data member QAtomicInt QBinaryJsonPrivate::MutableData::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_18QBinaryJsonPrivate11MutableData3ref(
+    QBinaryJsonPrivate::MutableData *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QBinaryJsonPrivate::MutableData::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QBinaryJsonPrivate11MutableData3ref(
+    QBinaryJsonPrivate::MutableData *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member uint QBinaryJsonPrivate::MutableData::alloc
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QBinaryJsonPrivate11MutableData5alloc(
+    QBinaryJsonPrivate::MutableData *self) {
+  return self->alloc;
+}
+
+//  writes the data member uint QBinaryJsonPrivate::MutableData::alloc
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QBinaryJsonPrivate11MutableData5alloc(
+    QBinaryJsonPrivate::MutableData *self,
+    uint value) {
+  self->alloc = value;
+}
+
+//  reads the data member uint
+//      QBinaryJsonPrivate::MutableData::compactionCounter
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QBinaryJsonPrivate11MutableData17compactionCounter(
+    QBinaryJsonPrivate::MutableData *self) {
+  return self->compactionCounter;
+}
+
+//  writes the data member uint
+//      QBinaryJsonPrivate::MutableData::compactionCounter
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QBinaryJsonPrivate11MutableData17compactionCounter(
+    QBinaryJsonPrivate::MutableData *self,
+    uint value) {
+  self->compactionCounter = value;
+}

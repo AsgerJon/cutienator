@@ -8,6 +8,10 @@
     "ritual_ZNK32QQmlPendingGroupPropertyBindings28resolveMissingPropertyCachesEP23QQmlPropertyCacheVector": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN32QQmlPendingGroupPropertyBindingsD1Ev": ["nothing", "address"]
+    "ritual_ZN32QQmlPendingGroupPropertyBindingsD1Ev": ["nothing", "address"],
+    "ritual_ZN32QQmlPendingGroupPropertyBindingsC1Ev": ["address"],
+    "ritual_ZN32QQmlPendingGroupPropertyBindingsC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

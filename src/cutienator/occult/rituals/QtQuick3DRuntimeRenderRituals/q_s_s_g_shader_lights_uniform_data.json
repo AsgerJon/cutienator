@@ -5,6 +5,8 @@
     "xt_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN27QSSGShaderLightsUniformDataD1Ev": ["nothing", "address"]
+    "ritual_ZN27QSSGShaderLightsUniformDataD1Ev": ["nothing", "address"],
+    "ritual_ZN27QSSGShaderLightsUniformDataC1Ev": ["address"],
+    "ritual_ZN27QSSGShaderLightsUniformDataC1ERKS_": ["address", "address"]
   }
 }

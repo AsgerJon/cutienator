@@ -87,6 +87,42 @@
     "ritual_ZN17QQmlJSCompilePass5StateD1Ev": ["nothing", "address"],
     "ritual_drop_QQmlJSCompilePass_State__QQmlJSCompilePass_VirtualRegisters": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QQmlJSCompilePass5StateC1Ev": ["address"],
+    "ritual_ZN17QQmlJSCompilePass5StateC1ERKS0_": ["address", "address"],
+    "ritual_get_17QQmlJSCompilePass5State17m_changedRegister": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass5State17m_changedRegister": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass5State22m_changedRegisterIndex": [
+      "int", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass5State22m_changedRegisterIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQmlJSCompilePass5State24m_hasInternalSideEffects": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass5State24m_hasInternalSideEffects": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlJSCompilePass5State24m_hasExternalSideEffects": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass5State24m_hasExternalSideEffects": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlJSCompilePass5State10m_isRename": ["bool", "address"],
+    "ritual_set_17QQmlJSCompilePass5State10m_isRename": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlJSCompilePass5State14m_isShadowable": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass5State14m_isShadowable": [
+      "nothing", "address", "bool"
     ]
   }
 }

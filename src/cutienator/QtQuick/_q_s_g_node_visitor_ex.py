@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -56,9 +57,8 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGNodeVisitorEx that has a ritual and that Python
-  can call so far, 3 names in all: 'visit', 'endVisit', 'visitChildren'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  can call so far, 3 names in all: 'visit', 'endVisit', 'visitChildren'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -244,6 +244,20 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSGNodeVisitorEx::QSGNodeVisitorEx()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgnodevisitorex.html#QSGNodeVisitorEx
+    """
+    #  QSGNodeVisitorEx::QSGNodeVisitorEx()
+    self._noteCreation(QSGNodeVisitorEx, lambda: Rituals.call(
+        'ritual_ZN16QSGNodeVisitorExC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

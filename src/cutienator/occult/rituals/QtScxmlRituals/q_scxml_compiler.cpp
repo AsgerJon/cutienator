@@ -60,3 +60,28 @@ QList<QScxmlError> *ritual_ZNK14QScxmlCompiler6errorsEv(
     const QScxmlCompiler *self) {
   return new QList<QScxmlError>(self->errors());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlCompiler::QScxmlCompiler(const QScxmlCompiler &other)
+extern "C" Q_DECL_EXPORT
+QScxmlCompiler *ritual_ZN14QScxmlCompilerC1ERKS_(
+    const QScxmlCompiler *other) {
+  return new QScxmlCompiler(*other);
+}
+
+//  reads the data member QScxmlCompilerPrivate * QScxmlCompiler::d
+extern "C" Q_DECL_EXPORT
+QScxmlCompilerPrivate *ritual_get_14QScxmlCompiler1d(QScxmlCompiler *self) {
+  return self->d;
+}
+
+//  writes the data member QScxmlCompilerPrivate * QScxmlCompiler::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlCompiler1d(
+    QScxmlCompiler *self,
+    QScxmlCompilerPrivate *value) {
+  self->d = value;
+}

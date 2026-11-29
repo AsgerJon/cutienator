@@ -11,6 +11,18 @@
     "ritual_ZN10Qt3DRender6Render13RayCastingJob16markCastersDirtyEv": ["nothing", "address"],
     "ritual_ZN10Qt3DRender6Render13RayCastingJob9runHelperEv": ["bool", "address"],
     "ritual_take_Qt3DRender_Render_RayCastingJob": ["bool", "address", "chars", "address"],
-    "ritual_own_ZN10Qt3DRender6Render13RayCastingJob9runHelperEv": ["bool", "address"]
+    "ritual_own_ZN10Qt3DRender6Render13RayCastingJob9runHelperEv": ["bool", "address"],
+    "ritual_get_10Qt3DRender6Render13RayCastingJob14m_castersDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render13RayCastingJob14m_castersDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render13RayCastingJob19m_oneEnabledAtLeast": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render13RayCastingJob19m_oneEnabledAtLeast": [
+      "nothing", "address", "bool"
+    ]
   }
 }

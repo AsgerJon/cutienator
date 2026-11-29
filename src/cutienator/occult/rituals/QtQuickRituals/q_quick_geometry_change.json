@@ -52,6 +52,9 @@
     "ritual_ZNK20QQuickGeometryChange7matchesES_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN20QQuickGeometryChangeD1Ev": ["nothing", "address"]
+    "ritual_ZN20QQuickGeometryChangeD1Ev": ["nothing", "address"],
+    "ritual_ZN20QQuickGeometryChangeC1ERKS_": ["address", "address"],
+    "ritual_get_20QQuickGeometryChange4kind": ["int", "address"],
+    "ritual_set_20QQuickGeometryChange4kind": ["nothing", "address", "int"]
   }
 }

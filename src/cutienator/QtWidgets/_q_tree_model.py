@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,16 +56,19 @@ class QTreeModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QTreeModel that has a ritual and that Python can
-  call so far, 38 names in all: 'metaObject', 'view', 'clear',
+  call so far, 39 names in all: 'metaObject', 'view', 'clear',
   'setColumnCount', 'item', 'itemChanged', 'index', 'parent', 'rowCount',
   'columnCount', 'hasChildren', 'data', 'setData', 'clearItemData',
   'itemData', 'headerData', 'setHeaderData', 'flags', 'sort', 'ensureSorted',
   'insertRows', 'insertColumns', 'removeRows', 'mimeTypes', 'mimeData',
   'dropMimeData', 'supportedDropActions', 'supportedDragActions',
-  'internalMimeData', 'createIndexFromItem', 'beginInsertItems',
-  'endInsertItems', 'beginRemoveItems', 'endRemoveItems', 'timerEvent',
-  'executePendingSort', 'isChanging', 'd_func'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'internalMimeData', 'createIndexFromItem', 'emitDataChanged',
+  'beginInsertItems', 'endInsertItems', 'beginRemoveItems', 'endRemoveItems',
+  'timerEvent', 'executePendingSort', 'isChanging', 'd_func'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back. The data members of Qt's QTreeModel that Python can read are
+  attributes, 5 in all: 'rootItem', 'headerItem', 'cachedIndexes',
+  'iterators', 'skipPendingSort'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,9 +90,6 @@ class QTreeModel(QAbstractItemModel):
     *>::iterator &begin, const QList<QTreeWidgetItem *>::iterator &end,
     Qt::SortOrder order, QTreeWidgetItem *item)': names
     'QList<QTreeWidgetItem *>::iterator', which has no cute class yet.
-  - Qt's 'void QTreeModel::emitDataChanged(QTreeWidgetItem *item, int column,
-    const QList<int> &roles)': names 'QList<int>', which has no cute class
-    yet.
   - Qt's 'void QTreeModel::sortItems(QList<QTreeWidgetItem *> *items, int
     column, Qt::SortOrder order)': names 'QList<QTreeWidgetItem *>', which
     has no cute class yet.
@@ -112,7 +115,7 @@ class QTreeModel(QAbstractItemModel):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QTreeModel that has no cute function yet, '__init__',
-    'emitDataChanged', 'itemGreaterThan', 'itemLessThan', 'sortItems',
+    'itemGreaterThan', 'itemLessThan', 'sortItems',
     'sortedInsertionIterator', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -132,7 +135,9 @@ class QTreeModel(QAbstractItemModel):
     -----------
 
     No function of Qt's QTreeModel::SkipSorting yet. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QTreeModel::SkipSorting that Python can read are attributes, 2 in all:
+    'model', 'previous'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -189,12 +194,43 @@ class QTreeModel(QAbstractItemModel):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QTreeModel::SkipSorting, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    model = Field()
+    previous = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @model.GET
+    def _getModel(self) -> Optional[QTreeModel]:
+      """
+      Reads Qt's data member 'const QTreeModel *
+      QTreeModel::SkipSorting::model'.
+      """
+      #  reads the data member const QTreeModel *const
+      #      QTreeModel::SkipSorting::model
+      address = self.uglySide.call(
+          'ritual_get_10QTreeModel11SkipSorting5model',
+      )
+      return QTreeModel._cuteAt(address)
+
+    @previous.GET
+    def _getPrevious(self) -> bool:
+      """
+      Reads Qt's data member 'bool QTreeModel::SkipSorting::previous'.
+      """
+      #  reads the data member const bool QTreeModel::SkipSorting::previous
+      return self.uglySide.call(
+          'ritual_get_10QTreeModel11SkipSorting8previous',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,6 +243,18 @@ class QTreeModel(QAbstractItemModel):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SkipSorting:
+      """
+      Gives a new QTreeModel::SkipSorting made by Qt's copy constructor: a
+      C++ QTreeModel::SkipSorting of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QTreeModel.SkipSorting(self)
+
+    def __deepcopy__(self, memo: dict) -> SkipSorting:
+      """As '__copy__': C++ copies a QTreeModel::SkipSorting whole."""
+      return QTreeModel.SkipSorting(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,6 +281,29 @@ class QTreeModel(QAbstractItemModel):
       #  QTreeModel::SkipSorting::SkipSorting(const QTreeModel *m)
       self._noteCreation(QTreeModel.SkipSorting, lambda: Rituals.call(
           'ritual_ZN10QTreeModel11SkipSortingC1EPKS_', self._addressOf(m),
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QTreeModel.SkipSorting) -> None:
+      """
+      Notes what was given, for Qt's
+      'QTreeModel::SkipSorting::SkipSorting(const QTreeModel::SkipSorting
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtreemodel-skipsorting.html#SkipSorting
+
+      Parameters
+      ----------
+
+      other : QTreeModel.SkipSorting
+        Passed on as a value: Qt reads the C++ QTreeModel::SkipSorting, which
+        stays Python's own.
+      """
+      #  QTreeModel::SkipSorting::SkipSorting(const QTreeModel::SkipSorting
+      #      &other)
+      self._noteCreation(QTreeModel.SkipSorting, lambda: Rituals.call(
+          'ritual_ZN10QTreeModel11SkipSortingC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,12 +348,77 @@ class QTreeModel(QAbstractItemModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTreeModel, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  rootItem = Field()
+  headerItem = Field()
+  cachedIndexes = Field()
+  iterators = Field()
+  skipPendingSort = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rootItem.GET
+  def _getRootItem(self) -> Optional[QTreeWidgetItem]:
+    """
+    Reads Qt's data member 'QTreeWidgetItem * QTreeModel::rootItem'.
+    """
+    #  reads the data member QTreeWidgetItem * QTreeModel::rootItem
+    address = self.uglySide.call('ritual_get_10QTreeModel8rootItem')
+    from . import QTreeWidgetItem
+    return QTreeWidgetItem._cuteAt(address)
+
+  @headerItem.GET
+  def _getHeaderItem(self) -> Optional[QTreeWidgetItem]:
+    """
+    Reads Qt's data member 'QTreeWidgetItem * QTreeModel::headerItem'.
+    """
+    #  reads the data member QTreeWidgetItem * QTreeModel::headerItem
+    address = self.uglySide.call('ritual_get_10QTreeModel10headerItem')
+    from . import QTreeWidgetItem
+    return QTreeWidgetItem._cuteAt(address)
+
+  @cachedIndexes.GET
+  def _getCachedIndexes(self) -> QList[QModelIndex]:
+    """
+    Reads Qt's data member 'QModelIndexList QTreeModel::cachedIndexes' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTreeModel. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QModelIndexList QTreeModel::cachedIndexes
+    address = self.uglySide.call('ritual_get_10QTreeModel13cachedIndexes')
+    from ..QtCore import QModelIndex
+    return QList[QModelIndex]._cuteInside(address, self)
+
+  @iterators.GET
+  def _getIterators(self) -> QList[QTreeWidgetItemIterator]:
+    """
+    Reads Qt's data member 'QList<QTreeWidgetItemIterator *>
+    QTreeModel::iterators' in place: what it gives stands for the member
+    itself, and a change made through it changes this QTreeModel. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<QTreeWidgetItemIterator *>
+    #      QTreeModel::iterators
+    address = self.uglySide.call('ritual_get_10QTreeModel9iterators')
+    from . import QTreeWidgetItemIterator
+    return QList[QTreeWidgetItemIterator]._cuteInside(address, self)
+
+  @skipPendingSort.GET
+  def _getSkipPendingSort(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTreeModel::skipPendingSort'.
+    """
+    #  reads the data member bool QTreeModel::skipPendingSort
+    return self.uglySide.call('ritual_get_10QTreeModel15skipPendingSort')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -819,6 +955,79 @@ class QTreeModel(QAbstractItemModel):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rootItem.SET
+  def _setRootItem(self, value: QTreeWidgetItem) -> None:
+    """
+    Writes Qt's data member 'QTreeWidgetItem * QTreeModel::rootItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTreeWidgetItem
+    if not isinstance(value, (QTreeWidgetItem, NoneType)):
+      raise TypeException('rootItem', value, QTreeWidgetItem, NoneType)
+    #  writes the data member QTreeWidgetItem * QTreeModel::rootItem
+    self.uglySide.call(
+        'ritual_set_10QTreeModel8rootItem', self._addressOf(value),
+    )
+
+  @headerItem.SET
+  def _setHeaderItem(self, value: QTreeWidgetItem) -> None:
+    """
+    Writes Qt's data member 'QTreeWidgetItem * QTreeModel::headerItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTreeWidgetItem
+    if not isinstance(value, (QTreeWidgetItem, NoneType)):
+      raise TypeException('headerItem', value, QTreeWidgetItem, NoneType)
+    #  writes the data member QTreeWidgetItem * QTreeModel::headerItem
+    self.uglySide.call(
+        'ritual_set_10QTreeModel10headerItem', self._addressOf(value),
+    )
+
+  @cachedIndexes.SET
+  def _setCachedIndexes(self, value: QList[QModelIndex]) -> None:
+    """
+    Writes Qt's data member 'QModelIndexList QTreeModel::cachedIndexes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QModelIndex
+    if isinstance(value, (list, tuple)):
+      value = QList[QModelIndex](value)
+    if not isinstance(value, QList[QModelIndex]):
+      raise TypeException('cachedIndexes', value, QList[QModelIndex])
+    #  writes the data member QModelIndexList QTreeModel::cachedIndexes
+    self.uglySide.call(
+        'ritual_set_10QTreeModel13cachedIndexes', self._valueOf(value),
+    )
+
+  @iterators.SET
+  def _setIterators(self, value: QList[QTreeWidgetItemIterator]) -> None:
+    """
+    Writes Qt's data member 'QList<QTreeWidgetItemIterator *>
+    QTreeModel::iterators'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QTreeWidgetItemIterator
+    if isinstance(value, (list, tuple)):
+      value = QList[QTreeWidgetItemIterator](value)
+    if not isinstance(value, QList[QTreeWidgetItemIterator]):
+      raise TypeException('iterators', value, QList[QTreeWidgetItemIterator])
+    #  writes the data member QList<QTreeWidgetItemIterator *>
+    #      QTreeModel::iterators
+    self.uglySide.call(
+        'ritual_set_10QTreeModel9iterators', self._valueOf(value),
+    )
+
+  @skipPendingSort.SET
+  def _setSkipPendingSort(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTreeModel::skipPendingSort'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('skipPendingSort', value, bool)
+    #  writes the data member bool QTreeModel::skipPendingSort
+    self.uglySide.call('ritual_set_10QTreeModel15skipPendingSort', value)
+
   @overload(int)
   def setColumnCount(self, columns: int) -> None:
     """
@@ -1228,6 +1437,43 @@ class QTreeModel(QAbstractItemModel):
         self._valueOf(parent),
     )
 
+  @overload(QTreeWidgetItem, int, QList[int])
+  @overload(NoneType, int, QList[int])
+  def emitDataChanged(
+      self,
+      item: Optional[QTreeWidgetItem],
+      column: int,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QTreeModel::emitDataChanged(QTreeWidgetItem *item, int
+    column, const QList<int> &roles)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtreemodel.html#emitDataChanged
+
+    Parameters
+    ----------
+
+    item : Optional[QTreeWidgetItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    column : int
+      Passed on as it is.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QTreeModel::emitDataChanged(QTreeWidgetItem *item, int column,
+    #      const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN10QTreeModel15emitDataChangedEP15QTreeWidgetItemiRK5QList'
+        'IiE',
+        self._addressOf(item), column, self._valueOf(roles),
+    )
+
   @overload(QTreeWidgetItem, int, int)
   @overload(NoneType, int, int)
   def beginInsertItems(
@@ -1352,19 +1598,6 @@ class QTreeModel(QAbstractItemModel):
     address = self.uglySide.call('ritual_ZN10QTreeModel6d_funcEv')
     from . import QTreeModelPrivate
     return QTreeModelPrivate._cuteAt(address)
-
-  @staticmethod
-  def emitDataChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QTreeModel::emitDataChanged(QTreeWidgetItem *item, int column,
-    const QList<int> &roles)': names 'QList<int>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QTreeModel.emitDataChanged' has no cute function yet. Qt's 'void "
-        "QTreeModel::emitDataChanged(QTreeWidgetItem *item, int column, "
-        "const QList<int> &roles)': names 'QList<int>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def itemGreaterThan(*__, **_) -> Never:

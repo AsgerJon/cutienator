@@ -43,6 +43,18 @@
     ],
     "ritual_drop_QLottieShapeTransform__QLottieProperty_qreal": [
       "nothing", "address"
+    ],
+    "ritual_get_21QLottieShapeTransform8m_shearX": ["double", "address"],
+    "ritual_set_21QLottieShapeTransform8m_shearX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QLottieShapeTransform8m_shearY": ["double", "address"],
+    "ritual_set_21QLottieShapeTransform8m_shearY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QLottieShapeTransform12m_shearAngle": ["double", "address"],
+    "ritual_set_21QLottieShapeTransform12m_shearAngle": [
+      "nothing", "address", "double"
     ]
   }
 }

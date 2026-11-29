@@ -16,9 +16,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import QtSvg, QSvgNode, QSvgStructureNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -61,7 +64,12 @@ class QSvgDocument(QSvgStructureNode):
   'addNamedNode', 'namedNode', 'restartAnimation', 'currentElapsed',
   'animated', 'setAnimated', 'animationDuration', 'currentFrame',
   'setCurrentFrame', 'setFramesPerSecond', 'mapSourceToTarget'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSvgDocument that Python can read are attributes, 12 in all: 'm_size',
+  'm_widthPercent', 'm_heightPercent', 'm_calculatingImplicitViewBox',
+  'm_implicitViewBox', 'm_viewBox', 'm_preserveAspectRatio', 'm_namedNodes',
+  'm_animated', 'm_fps', 'm_states', 'm_options'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,12 +168,148 @@ class QSvgDocument(QSvgStructureNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgDocument, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_size = Field()
+  m_widthPercent = Field()
+  m_heightPercent = Field()
+  m_calculatingImplicitViewBox = Field()
+  m_implicitViewBox = Field()
+  m_viewBox = Field()
+  m_preserveAspectRatio = Field()
+  m_namedNodes = Field()
+  m_animated = Field()
+  m_fps = Field()
+  m_states = Field()
+  m_options = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSvgDocument::m_size' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgDocument. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QSvgDocument::m_size
+    address = self.uglySide.call('ritual_get_12QSvgDocument6m_size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_widthPercent.GET
+  def _getM_widthPercent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgDocument::m_widthPercent'.
+    """
+    #  reads the data member bool QSvgDocument::m_widthPercent
+    return self.uglySide.call('ritual_get_12QSvgDocument14m_widthPercent')
+
+  @m_heightPercent.GET
+  def _getM_heightPercent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgDocument::m_heightPercent'.
+    """
+    #  reads the data member bool QSvgDocument::m_heightPercent
+    return self.uglySide.call('ritual_get_12QSvgDocument15m_heightPercent')
+
+  @m_calculatingImplicitViewBox.GET
+  def _getM_calculatingImplicitViewBox(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgDocument::m_calculatingImplicitViewBox'.
+    """
+    #  reads the data member bool QSvgDocument::m_calculatingImplicitViewBox
+    return self.uglySide.call(
+        'ritual_get_12QSvgDocument28m_calculatingImplicitViewBox',
+    )
+
+  @m_implicitViewBox.GET
+  def _getM_implicitViewBox(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgDocument::m_implicitViewBox'.
+    """
+    #  reads the data member bool QSvgDocument::m_implicitViewBox
+    return self.uglySide.call('ritual_get_12QSvgDocument17m_implicitViewBox')
+
+  @m_viewBox.GET
+  def _getM_viewBox(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSvgDocument::m_viewBox' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgDocument. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QSvgDocument::m_viewBox
+    address = self.uglySide.call('ritual_get_12QSvgDocument9m_viewBox')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_preserveAspectRatio.GET
+  def _getM_preserveAspectRatio(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgDocument::m_preserveAspectRatio'.
+    """
+    #  reads the data member bool QSvgDocument::m_preserveAspectRatio
+    return self.uglySide.call(
+        'ritual_get_12QSvgDocument21m_preserveAspectRatio',
+    )
+
+  @m_namedNodes.GET
+  def _getM_namedNodes(self) -> QHash[str, QSvgNode]:
+    """
+    Reads Qt's data member 'QHash<QString, QSvgNode *>
+    QSvgDocument::m_namedNodes' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSvgDocument. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QHash<QString, QSvgNode *>
+    #      QSvgDocument::m_namedNodes
+    address = self.uglySide.call('ritual_get_12QSvgDocument12m_namedNodes')
+    return QHash[str, QSvgNode]._cuteInside(address, self)
+
+  @m_animated.GET
+  def _getM_animated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgDocument::m_animated'.
+    """
+    #  reads the data member bool QSvgDocument::m_animated
+    return self.uglySide.call('ritual_get_12QSvgDocument10m_animated')
+
+  @m_fps.GET
+  def _getM_fps(self) -> int:
+    """
+    Reads Qt's data member 'int QSvgDocument::m_fps'.
+    """
+    #  reads the data member int QSvgDocument::m_fps
+    return self.uglySide.call('ritual_get_12QSvgDocument5m_fps')
+
+  @m_states.GET
+  def _getM_states(self) -> QSvgExtraStates:
+    """
+    Reads Qt's data member 'QSvgExtraStates QSvgDocument::m_states' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSvgDocument. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSvgExtraStates QSvgDocument::m_states
+    address = self.uglySide.call('ritual_get_12QSvgDocument8m_states')
+    from . import QSvgExtraStates
+    return QSvgExtraStates._cuteInside(address, self)
+
+  @m_options.GET
+  def _getM_options(self) -> QtSvg.Options:
+    """
+    Reads Qt's data member 'QtSvg::Options QSvgDocument::m_options'.
+    """
+    #  reads the data member const QtSvg::Options QSvgDocument::m_options
+    return QtSvg.Options(self.uglySide.call(
+        'ritual_get_12QSvgDocument9m_options',
+    ))
 
   def type(self) -> QSvgNode.Type:
     """
@@ -467,6 +611,147 @@ class QSvgDocument(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSvgDocument::m_size'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QSvgDocument::m_size
+    self.uglySide.call(
+        'ritual_set_12QSvgDocument6m_size', self._valueOf(value),
+    )
+
+  @m_widthPercent.SET
+  def _setM_widthPercent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgDocument::m_widthPercent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_widthPercent', value, bool)
+    #  writes the data member bool QSvgDocument::m_widthPercent
+    self.uglySide.call('ritual_set_12QSvgDocument14m_widthPercent', value)
+
+  @m_heightPercent.SET
+  def _setM_heightPercent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgDocument::m_heightPercent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_heightPercent', value, bool)
+    #  writes the data member bool QSvgDocument::m_heightPercent
+    self.uglySide.call('ritual_set_12QSvgDocument15m_heightPercent', value)
+
+  @m_calculatingImplicitViewBox.SET
+  def _setM_calculatingImplicitViewBox(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSvgDocument::m_calculatingImplicitViewBox'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_calculatingImplicitViewBox', value, bool)
+    #  writes the data member bool QSvgDocument::m_calculatingImplicitViewBox
+    self.uglySide.call(
+        'ritual_set_12QSvgDocument28m_calculatingImplicitViewBox', value,
+    )
+
+  @m_implicitViewBox.SET
+  def _setM_implicitViewBox(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgDocument::m_implicitViewBox'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_implicitViewBox', value, bool)
+    #  writes the data member bool QSvgDocument::m_implicitViewBox
+    self.uglySide.call('ritual_set_12QSvgDocument17m_implicitViewBox', value)
+
+  @m_viewBox.SET
+  def _setM_viewBox(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSvgDocument::m_viewBox'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_viewBox', value, QRectF)
+    #  writes the data member QRectF QSvgDocument::m_viewBox
+    self.uglySide.call(
+        'ritual_set_12QSvgDocument9m_viewBox', self._valueOf(value),
+    )
+
+  @m_preserveAspectRatio.SET
+  def _setM_preserveAspectRatio(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgDocument::m_preserveAspectRatio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_preserveAspectRatio', value, bool)
+    #  writes the data member bool QSvgDocument::m_preserveAspectRatio
+    self.uglySide.call(
+        'ritual_set_12QSvgDocument21m_preserveAspectRatio', value,
+    )
+
+  @m_namedNodes.SET
+  def _setM_namedNodes(self, value: QHash[str, QSvgNode]) -> None:
+    """
+    Writes Qt's data member 'QHash<QString, QSvgNode *>
+    QSvgDocument::m_namedNodes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QSvgNode](value)
+    if not isinstance(value, QHash[str, QSvgNode]):
+      raise TypeException('m_namedNodes', value, QHash[str, QSvgNode])
+    #  writes the data member QHash<QString, QSvgNode *>
+    #      QSvgDocument::m_namedNodes
+    self.uglySide.call(
+        'ritual_set_12QSvgDocument12m_namedNodes', self._valueOf(value),
+    )
+
+  @m_animated.SET
+  def _setM_animated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgDocument::m_animated'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_animated', value, bool)
+    #  writes the data member bool QSvgDocument::m_animated
+    self.uglySide.call('ritual_set_12QSvgDocument10m_animated', value)
+
+  @m_fps.SET
+  def _setM_fps(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSvgDocument::m_fps'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fps', value, int)
+    #  writes the data member int QSvgDocument::m_fps
+    self.uglySide.call('ritual_set_12QSvgDocument5m_fps', value)
+
+  @m_states.SET
+  def _setM_states(self, value: QSvgExtraStates) -> None:
+    """
+    Writes Qt's data member 'QSvgExtraStates QSvgDocument::m_states'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgExtraStates
+    if not isinstance(value, QSvgExtraStates):
+      raise TypeException('m_states', value, QSvgExtraStates)
+    #  writes the data member QSvgExtraStates QSvgDocument::m_states
+    self.uglySide.call(
+        'ritual_set_12QSvgDocument8m_states', self._valueOf(value),
+    )
 
   @overload(int, bool)
   def setWidth(self, len: int, percent: bool) -> None:

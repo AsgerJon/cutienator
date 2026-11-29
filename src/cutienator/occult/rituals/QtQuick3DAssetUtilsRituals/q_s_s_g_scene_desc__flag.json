@@ -5,6 +5,12 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN13QSSGSceneDesc4FlagD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSSGSceneDesc4FlagD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSSGSceneDesc4FlagC1Ev": ["address"],
+    "ritual_ZN13QSSGSceneDesc4FlagC1ERKS0_": ["address", "address"],
+    "ritual_get_13QSSGSceneDesc4Flag2me": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc4Flag2me": ["nothing", "address", "address"],
+    "ritual_get_13QSSGSceneDesc4Flag5value": ["int", "address"],
+    "ritual_set_13QSSGSceneDesc4Flag5value": ["nothing", "address", "int"]
   }
 }

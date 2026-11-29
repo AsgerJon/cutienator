@@ -388,3 +388,31 @@ bool ritual_take_QQmlCameraPermission(
 
 #endif  // QT_CONFIG(permissions)
 #endif  // QT_CONFIG(permissions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(permissions)
+#if QT_CONFIG(permissions)
+#include <QtCore/qpermissions.h>
+
+//  reads the data member QCameraPermission
+//      QQmlCameraPermission::m_permission
+extern "C" Q_DECL_EXPORT
+QCameraPermission *ritual_get_20QQmlCameraPermission12m_permission(
+    QQmlCameraPermission *self) {
+  return &self->m_permission;
+}
+
+//  writes the data member QCameraPermission
+//      QQmlCameraPermission::m_permission
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlCameraPermission12m_permission(
+    QQmlCameraPermission *self,
+    const QCameraPermission *value) {
+  self->m_permission = *value;
+}
+
+#endif  // QT_CONFIG(permissions)
+#endif  // QT_CONFIG(permissions)

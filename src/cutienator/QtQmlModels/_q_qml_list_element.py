@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QMetaObject
 
@@ -48,7 +48,9 @@ class QQmlListElement(QObject):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 2 not a gap; 1 leans on 'QQmlListElement.
+  4 of the 7 functions Qt declares: 2 not a gap; 1 leans on 'QQmlListElement;
+  1 leans on 'vtable for QQmlListElement', which Qt's source does not mark
+  for use from outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -64,6 +66,9 @@ class QQmlListElement(QObject):
   - Qt tells when it has removed the C++ QQmlListElement. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QQmlListElement that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +128,19 @@ class QQmlListElement(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQmlListElement::QQmlListElement()': leans on 'vtable for
+    QQmlListElement', which Qt's source does not mark for use from outside Qt
+    and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQmlListElement.__init__' has no cute function yet. Qt's "
+        "'QQmlListElement::QQmlListElement()': leans on 'vtable for "
+        "QQmlListElement', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

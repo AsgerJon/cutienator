@@ -278,6 +278,18 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSslPreSharedKeyAuthenticator:
+    """
+    Gives a new QSslPreSharedKeyAuthenticator made by Qt's copy constructor:
+    a C++ QSslPreSharedKeyAuthenticator of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QSslPreSharedKeyAuthenticator(self)
+
+  def __deepcopy__(self, memo: dict) -> QSslPreSharedKeyAuthenticator:
+    """As '__copy__': C++ copies a QSslPreSharedKeyAuthenticator whole."""
+    return QSslPreSharedKeyAuthenticator(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QSslPreSharedKeyAuthenticator) -> bool:
     """

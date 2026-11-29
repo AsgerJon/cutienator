@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QWidgetItem(QLayoutItem):
   call so far, 12 names in all: 'sizeHint', 'minimumSize', 'maximumSize',
   'expandingDirections', 'isEmpty', 'setGeometry', 'geometry', 'widget',
   'hasHeightForWidth', 'heightForWidth', 'minimumHeightForWidth',
-  'controlTypes'. It can be made from Python, in 1 way; see '__init__'.
+  'controlTypes'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QWidgetItem that Python can read are attributes, 1 in
+  all: 'wid'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +100,28 @@ class QWidgetItem(QLayoutItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWidgetItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  wid = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @wid.GET
+  def _getWid(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QWidgetItem::wid'.
+    """
+    #  reads the data member QWidget * QWidgetItem::wid
+    address = self._callAs('QWidgetItem', 'ritual_get_11QWidgetItem3wid')
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   def sizeHint(self) -> QSize:
     """
@@ -307,6 +327,21 @@ class QWidgetItem(QLayoutItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @wid.SET
+  def _setWid(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QWidgetItem::wid'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('wid', value, QWidget, NoneType)
+    #  writes the data member QWidget * QWidgetItem::wid
+    self._callAs(
+        'QWidgetItem', 'ritual_set_11QWidgetItem3wid',
+        self._addressOf(value),
+    )
 
   @overload(QRect)
   def setGeometry(self, rect: QRect) -> None:

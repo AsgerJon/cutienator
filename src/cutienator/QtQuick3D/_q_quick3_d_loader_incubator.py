@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QQuick3DLoaderIncubator(QQmlIncubator):
 
   Every function of Qt's QQuick3DLoaderIncubator that has a ritual and that
   Python can call so far, 2 names in all: 'statusChanged', 'setInitialState'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuick3DLoaderIncubator that Python can read are attributes, 1 in all:
+  'm_loader'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -82,6 +86,12 @@ class QQuick3DLoaderIncubator(QQmlIncubator):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DLoaderIncubator, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_loader = Field()
 
   #  Virtual Variables
 
@@ -89,9 +99,40 @@ class QQuick3DLoaderIncubator(QQmlIncubator):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_loader.GET
+  def _getM_loader(self) -> Optional[QQuick3DLoader]:
+    """
+    Reads Qt's data member 'QQuick3DLoader *
+    QQuick3DLoaderIncubator::m_loader'.
+    """
+    #  reads the data member QQuick3DLoader *
+    #      QQuick3DLoaderIncubator::m_loader
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DLoaderIncubator8m_loader',
+    )
+    from . import QQuick3DLoader
+    return QQuick3DLoader._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_loader.SET
+  def _setM_loader(self, value: QQuick3DLoader) -> None:
+    """
+    Writes Qt's data member 'QQuick3DLoader *
+    QQuick3DLoaderIncubator::m_loader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DLoader
+    if not isinstance(value, (QQuick3DLoader, NoneType)):
+      raise TypeException('m_loader', value, QQuick3DLoader, NoneType)
+    #  writes the data member QQuick3DLoader *
+    #      QQuick3DLoaderIncubator::m_loader
+    self.uglySide.call(
+        'ritual_set_23QQuick3DLoaderIncubator8m_loader',
+        self._addressOf(value),
+    )
 
   @overload(QObject)
   @overload(NoneType)

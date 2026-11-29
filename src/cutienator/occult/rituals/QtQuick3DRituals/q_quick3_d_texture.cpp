@@ -1332,3 +1332,557 @@ void ritual_own_ZN15QQuick3DTexture19itemGeometryChangedEP10QQuickItem20QQuickGe
       *change,
       *geometry);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QUrl QQuick3DTexture::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_15QQuick3DTexture8m_source(QQuick3DTexture *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QQuick3DTexture::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture8m_source(
+    QQuick3DTexture *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QQuickItem * QQuick3DTexture::m_sourceItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_15QQuick3DTexture12m_sourceItem(
+    QQuick3DTexture *self) {
+  return self->m_sourceItem;
+}
+
+//  writes the data member QQuickItem * QQuick3DTexture::m_sourceItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture12m_sourceItem(
+    QQuick3DTexture *self,
+    QQuickItem *value) {
+  self->m_sourceItem = value;
+}
+
+//  reads the data member bool QQuick3DTexture::m_sourceItemReparented
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuick3DTexture22m_sourceItemReparented(
+    QQuick3DTexture *self) {
+  return self->m_sourceItemReparented;
+}
+
+//  writes the data member bool QQuick3DTexture::m_sourceItemReparented
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture22m_sourceItemReparented(
+    QQuick3DTexture *self,
+    bool value) {
+  self->m_sourceItemReparented = value;
+}
+
+//  reads the data member bool QQuick3DTexture::m_sourceItemRefed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuick3DTexture17m_sourceItemRefed(QQuick3DTexture *self) {
+  return self->m_sourceItemRefed;
+}
+
+//  writes the data member bool QQuick3DTexture::m_sourceItemRefed
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture17m_sourceItemRefed(
+    QQuick3DTexture *self,
+    bool value) {
+  self->m_sourceItemRefed = value;
+}
+
+//  reads the data member QSGLayer * QQuick3DTexture::m_layer
+extern "C" Q_DECL_EXPORT
+QSGLayer *ritual_get_15QQuick3DTexture7m_layer(QQuick3DTexture *self) {
+  return self->m_layer;
+}
+
+//  writes the data member QSGLayer * QQuick3DTexture::m_layer
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture7m_layer(
+    QQuick3DTexture *self,
+    QSGLayer *value) {
+  self->m_layer = value;
+}
+
+//  reads the data member float QQuick3DTexture::m_scaleU
+extern "C" Q_DECL_EXPORT
+float ritual_get_15QQuick3DTexture8m_scaleU(QQuick3DTexture *self) {
+  return self->m_scaleU;
+}
+
+//  writes the data member float QQuick3DTexture::m_scaleU
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture8m_scaleU(
+    QQuick3DTexture *self,
+    float value) {
+  self->m_scaleU = value;
+}
+
+//  reads the data member float QQuick3DTexture::m_scaleV
+extern "C" Q_DECL_EXPORT
+float ritual_get_15QQuick3DTexture8m_scaleV(QQuick3DTexture *self) {
+  return self->m_scaleV;
+}
+
+//  writes the data member float QQuick3DTexture::m_scaleV
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture8m_scaleV(
+    QQuick3DTexture *self,
+    float value) {
+  self->m_scaleV = value;
+}
+
+//  reads the data member MappingMode QQuick3DTexture::m_mappingMode
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture::MappingMode ritual_get_15QQuick3DTexture13m_mappingMode(
+    QQuick3DTexture *self) {
+  return self->m_mappingMode;
+}
+
+//  writes the data member MappingMode QQuick3DTexture::m_mappingMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture13m_mappingMode(
+    QQuick3DTexture *self,
+    QQuick3DTexture::MappingMode value) {
+  self->m_mappingMode = value;
+}
+
+//  reads the data member TilingMode QQuick3DTexture::m_tilingModeHorizontal
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture::TilingMode ritual_get_15QQuick3DTexture22m_tilingModeHorizontal(
+    QQuick3DTexture *self) {
+  return self->m_tilingModeHorizontal;
+}
+
+//  writes the data member TilingMode QQuick3DTexture::m_tilingModeHorizontal
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture22m_tilingModeHorizontal(
+    QQuick3DTexture *self,
+    QQuick3DTexture::TilingMode value) {
+  self->m_tilingModeHorizontal = value;
+}
+
+//  reads the data member TilingMode QQuick3DTexture::m_tilingModeVertical
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture::TilingMode ritual_get_15QQuick3DTexture20m_tilingModeVertical(
+    QQuick3DTexture *self) {
+  return self->m_tilingModeVertical;
+}
+
+//  writes the data member TilingMode QQuick3DTexture::m_tilingModeVertical
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture20m_tilingModeVertical(
+    QQuick3DTexture *self,
+    QQuick3DTexture::TilingMode value) {
+  self->m_tilingModeVertical = value;
+}
+
+//  reads the data member TilingMode QQuick3DTexture::m_tilingModeDepth
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture::TilingMode ritual_get_15QQuick3DTexture17m_tilingModeDepth(
+    QQuick3DTexture *self) {
+  return self->m_tilingModeDepth;
+}
+
+//  writes the data member TilingMode QQuick3DTexture::m_tilingModeDepth
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture17m_tilingModeDepth(
+    QQuick3DTexture *self,
+    QQuick3DTexture::TilingMode value) {
+  self->m_tilingModeDepth = value;
+}
+
+//  reads the data member float QQuick3DTexture::m_rotationUV
+extern "C" Q_DECL_EXPORT
+float ritual_get_15QQuick3DTexture12m_rotationUV(QQuick3DTexture *self) {
+  return self->m_rotationUV;
+}
+
+//  writes the data member float QQuick3DTexture::m_rotationUV
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture12m_rotationUV(
+    QQuick3DTexture *self,
+    float value) {
+  self->m_rotationUV = value;
+}
+
+//  reads the data member float QQuick3DTexture::m_positionU
+extern "C" Q_DECL_EXPORT
+float ritual_get_15QQuick3DTexture11m_positionU(QQuick3DTexture *self) {
+  return self->m_positionU;
+}
+
+//  writes the data member float QQuick3DTexture::m_positionU
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture11m_positionU(
+    QQuick3DTexture *self,
+    float value) {
+  self->m_positionU = value;
+}
+
+//  reads the data member float QQuick3DTexture::m_positionV
+extern "C" Q_DECL_EXPORT
+float ritual_get_15QQuick3DTexture11m_positionV(QQuick3DTexture *self) {
+  return self->m_positionV;
+}
+
+//  writes the data member float QQuick3DTexture::m_positionV
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture11m_positionV(
+    QQuick3DTexture *self,
+    float value) {
+  self->m_positionV = value;
+}
+
+//  reads the data member float QQuick3DTexture::m_pivotU
+extern "C" Q_DECL_EXPORT
+float ritual_get_15QQuick3DTexture8m_pivotU(QQuick3DTexture *self) {
+  return self->m_pivotU;
+}
+
+//  writes the data member float QQuick3DTexture::m_pivotU
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture8m_pivotU(
+    QQuick3DTexture *self,
+    float value) {
+  self->m_pivotU = value;
+}
+
+//  reads the data member float QQuick3DTexture::m_pivotV
+extern "C" Q_DECL_EXPORT
+float ritual_get_15QQuick3DTexture8m_pivotV(QQuick3DTexture *self) {
+  return self->m_pivotV;
+}
+
+//  writes the data member float QQuick3DTexture::m_pivotV
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture8m_pivotV(
+    QQuick3DTexture *self,
+    float value) {
+  self->m_pivotV = value;
+}
+
+//  reads the data member bool QQuick3DTexture::m_flipU
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuick3DTexture7m_flipU(QQuick3DTexture *self) {
+  return self->m_flipU;
+}
+
+//  writes the data member bool QQuick3DTexture::m_flipU
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture7m_flipU(
+    QQuick3DTexture *self,
+    bool value) {
+  self->m_flipU = value;
+}
+
+//  reads the data member bool QQuick3DTexture::m_flipV
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuick3DTexture7m_flipV(QQuick3DTexture *self) {
+  return self->m_flipV;
+}
+
+//  writes the data member bool QQuick3DTexture::m_flipV
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture7m_flipV(
+    QQuick3DTexture *self,
+    bool value) {
+  self->m_flipV = value;
+}
+
+//  reads the data member int QQuick3DTexture::m_indexUV
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQuick3DTexture9m_indexUV(QQuick3DTexture *self) {
+  return self->m_indexUV;
+}
+
+//  writes the data member int QQuick3DTexture::m_indexUV
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture9m_indexUV(
+    QQuick3DTexture *self,
+    int value) {
+  self->m_indexUV = value;
+}
+
+//  reads the data member Filter QQuick3DTexture::m_magFilter
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture::Filter ritual_get_15QQuick3DTexture11m_magFilter(
+    QQuick3DTexture *self) {
+  return self->m_magFilter;
+}
+
+//  writes the data member Filter QQuick3DTexture::m_magFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture11m_magFilter(
+    QQuick3DTexture *self,
+    QQuick3DTexture::Filter value) {
+  self->m_magFilter = value;
+}
+
+//  reads the data member Filter QQuick3DTexture::m_minFilter
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture::Filter ritual_get_15QQuick3DTexture11m_minFilter(
+    QQuick3DTexture *self) {
+  return self->m_minFilter;
+}
+
+//  writes the data member Filter QQuick3DTexture::m_minFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture11m_minFilter(
+    QQuick3DTexture *self,
+    QQuick3DTexture::Filter value) {
+  self->m_minFilter = value;
+}
+
+//  reads the data member Filter QQuick3DTexture::m_mipFilter
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture::Filter ritual_get_15QQuick3DTexture11m_mipFilter(
+    QQuick3DTexture *self) {
+  return self->m_mipFilter;
+}
+
+//  writes the data member Filter QQuick3DTexture::m_mipFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture11m_mipFilter(
+    QQuick3DTexture *self,
+    QQuick3DTexture::Filter value) {
+  self->m_mipFilter = value;
+}
+
+//  reads the data member DirtyFlags QQuick3DTexture::m_dirtyFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQuick3DTexture12m_dirtyFlags(QQuick3DTexture *self) {
+  return static_cast<int>(self->m_dirtyFlags.toInt());
+}
+
+//  writes the data member DirtyFlags QQuick3DTexture::m_dirtyFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture12m_dirtyFlags(
+    QQuick3DTexture *self,
+    int value) {
+  self->m_dirtyFlags = QFlags<QQuick3DTexture::DirtyFlag>::fromInt(value);
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuick3DTexture::m_textureProviderConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_15QQuick3DTexture27m_textureProviderConnection(
+    QQuick3DTexture *self) {
+  return &self->m_textureProviderConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuick3DTexture::m_textureProviderConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture27m_textureProviderConnection(
+    QQuick3DTexture *self,
+    const QMetaObject::Connection *value) {
+  self->m_textureProviderConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuick3DTexture::m_textureUpdateConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_15QQuick3DTexture25m_textureUpdateConnection(
+    QQuick3DTexture *self) {
+  return &self->m_textureUpdateConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuick3DTexture::m_textureUpdateConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture25m_textureUpdateConnection(
+    QQuick3DTexture *self,
+    const QMetaObject::Connection *value) {
+  self->m_textureUpdateConnection = *value;
+}
+
+//  reads the data member QQuick3DSceneManager *
+//      QQuick3DTexture::m_sceneManagerForLayer
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneManager *ritual_get_15QQuick3DTexture22m_sceneManagerForLayer(
+    QQuick3DTexture *self) {
+  return self->m_sceneManagerForLayer;
+}
+
+//  writes the data member QQuick3DSceneManager *
+//      QQuick3DTexture::m_sceneManagerForLayer
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture22m_sceneManagerForLayer(
+    QQuick3DTexture *self,
+    QQuick3DSceneManager *value) {
+  self->m_sceneManagerForLayer = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuick3DTexture::m_sceneManagerWindowChangeConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_15QQuick3DTexture36m_sceneManagerWindowChangeConnection(
+    QQuick3DTexture *self) {
+  return &self->m_sceneManagerWindowChangeConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuick3DTexture::m_sceneManagerWindowChangeConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture36m_sceneManagerWindowChangeConnection(
+    QQuick3DTexture *self,
+    const QMetaObject::Connection *value) {
+  self->m_sceneManagerWindowChangeConnection = *value;
+}
+
+//  reads the data member QQuickItem *
+//      QQuick3DTexture::m_initializedSourceItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_15QQuick3DTexture23m_initializedSourceItem(
+    QQuick3DTexture *self) {
+  return self->m_initializedSourceItem;
+}
+
+//  writes the data member QQuickItem *
+//      QQuick3DTexture::m_initializedSourceItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture23m_initializedSourceItem(
+    QQuick3DTexture *self,
+    QQuickItem *value) {
+  self->m_initializedSourceItem = value;
+}
+
+//  reads the data member QSizeF QQuick3DTexture::m_initializedSourceItemSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_15QQuick3DTexture27m_initializedSourceItemSize(
+    QQuick3DTexture *self) {
+  return &self->m_initializedSourceItemSize;
+}
+
+//  writes the data member QSizeF
+//      QQuick3DTexture::m_initializedSourceItemSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture27m_initializedSourceItemSize(
+    QQuick3DTexture *self,
+    const QSizeF *value) {
+  self->m_initializedSourceItemSize = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuick3DTexture::m_textureDataConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_15QQuick3DTexture23m_textureDataConnection(
+    QQuick3DTexture *self) {
+  return &self->m_textureDataConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuick3DTexture::m_textureDataConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture23m_textureDataConnection(
+    QQuick3DTexture *self,
+    const QMetaObject::Connection *value) {
+  self->m_textureDataConnection = *value;
+}
+
+//  reads the data member QQuick3DTextureData *
+//      QQuick3DTexture::m_textureData
+extern "C" Q_DECL_EXPORT
+QQuick3DTextureData *ritual_get_15QQuick3DTexture13m_textureData(
+    QQuick3DTexture *self) {
+  return self->m_textureData;
+}
+
+//  writes the data member QQuick3DTextureData *
+//      QQuick3DTexture::m_textureData
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture13m_textureData(
+    QQuick3DTexture *self,
+    QQuick3DTextureData *value) {
+  self->m_textureData = value;
+}
+
+//  reads the data member bool QQuick3DTexture::m_generateMipmaps
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuick3DTexture17m_generateMipmaps(QQuick3DTexture *self) {
+  return self->m_generateMipmaps;
+}
+
+//  writes the data member bool QQuick3DTexture::m_generateMipmaps
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture17m_generateMipmaps(
+    QQuick3DTexture *self,
+    bool value) {
+  self->m_generateMipmaps = value;
+}
+
+//  reads the data member bool QQuick3DTexture::m_autoOrientation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuick3DTexture17m_autoOrientation(QQuick3DTexture *self) {
+  return self->m_autoOrientation;
+}
+
+//  writes the data member bool QQuick3DTexture::m_autoOrientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture17m_autoOrientation(
+    QQuick3DTexture *self,
+    bool value) {
+  self->m_autoOrientation = value;
+}
+
+//  reads the data member QQuick3DRenderExtension *
+//      QQuick3DTexture::m_renderExtension
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderExtension *ritual_get_15QQuick3DTexture17m_renderExtension(
+    QQuick3DTexture *self) {
+  return self->m_renderExtension;
+}
+
+//  writes the data member QQuick3DRenderExtension *
+//      QQuick3DTexture::m_renderExtension
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuick3DTexture17m_renderExtension(
+    QQuick3DTexture *self,
+    QQuick3DRenderExtension *value) {
+  self->m_renderExtension = value;
+}
+
+//  QList<QQuick3DTexture *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DTexture *> *ritual_list_make_QQuick3DTexture_ptr() {
+  return new QList<QQuick3DTexture *>();
+}
+
+//  void QList<QQuick3DTexture *>::append(const QQuick3DTexture * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DTexture_ptr(
+    QList<QQuick3DTexture *> *self,
+    QQuick3DTexture *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DTexture *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DTexture_ptr(
+    const QList<QQuick3DTexture *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DTexture * &QList<QQuick3DTexture *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_list_at_QQuick3DTexture_ptr(
+    const QList<QQuick3DTexture *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DTexture *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DTexture_ptr(QList<QQuick3DTexture *> *self) {
+  delete self;
+}

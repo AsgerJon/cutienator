@@ -70,3 +70,43 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK12QVLABaseBase5emptyEv(const QVLABaseBase *self) {
   return self->empty();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qsizetype QVLABaseBase::a
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_12QVLABaseBase1a(QVLABaseBase *self) {
+  return self->a;
+}
+
+//  writes the data member qsizetype QVLABaseBase::a
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVLABaseBase1a(QVLABaseBase *self, qsizetype value) {
+  self->a = value;
+}
+
+//  reads the data member qsizetype QVLABaseBase::s
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_12QVLABaseBase1s(QVLABaseBase *self) {
+  return self->s;
+}
+
+//  writes the data member qsizetype QVLABaseBase::s
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVLABaseBase1s(QVLABaseBase *self, qsizetype value) {
+  self->s = value;
+}
+
+//  reads the data member void * QVLABaseBase::ptr
+extern "C" Q_DECL_EXPORT
+void *ritual_get_12QVLABaseBase3ptr(QVLABaseBase *self) {
+  return self->ptr;
+}
+
+//  writes the data member void * QVLABaseBase::ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVLABaseBase3ptr(QVLABaseBase *self, void *value) {
+  self->ptr = value;
+}

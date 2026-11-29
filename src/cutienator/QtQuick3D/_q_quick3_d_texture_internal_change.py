@@ -15,9 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 
 class QQuick3DTextureInternalChange(CuteMixin, metaclass=MetaCute):
@@ -33,9 +38,10 @@ class QQuick3DTextureInternalChange(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQuick3DTextureInternalChange yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QQuick3DTextureInternalChange yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQuick3DTextureInternalChange that Python can read are attributes, 1 in
+  all: 'type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +99,12 @@ class QQuick3DTextureInternalChange(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DTextureInternalChange, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  type = Field()
 
   #  Virtual Variables
 
@@ -100,9 +112,34 @@ class QQuick3DTextureInternalChange(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.GET
+  def _getType(self) -> Type:
+    """
+    Reads Qt's data member 'QQuick3DTextureInternalChange::Type
+    QQuick3DTextureInternalChange::type'.
+    """
+    #  reads the data member Type QQuick3DTextureInternalChange::type
+    return QQuick3DTextureInternalChange.Type(self.uglySide.call(
+        'ritual_get_29QQuick3DTextureInternalChange4type',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTextureInternalChange::Type
+    QQuick3DTextureInternalChange::type'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DTextureInternalChange.Type):
+      raise TypeException('type', value, QQuick3DTextureInternalChange.Type)
+    #  writes the data member Type QQuick3DTextureInternalChange::type
+    self.uglySide.call(
+        'ritual_set_29QQuick3DTextureInternalChange4type', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,9 +149,60 @@ class QQuick3DTextureInternalChange(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuick3DTextureInternalChange:
+    """
+    Gives a new QQuick3DTextureInternalChange made by Qt's copy constructor:
+    a C++ QQuick3DTextureInternalChange of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QQuick3DTextureInternalChange(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3DTextureInternalChange:
+    """As '__copy__': C++ copies a QQuick3DTextureInternalChange whole."""
+    return QQuick3DTextureInternalChange(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DTextureInternalChange::QQuick3DTextureInternalChange()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dtextureinternalchange.html
+    """
+    #  QQuick3DTextureInternalChange::QQuick3DTextureInternalChange()
+    self._noteCreation(QQuick3DTextureInternalChange, lambda: Rituals.call(
+        'ritual_ZN29QQuick3DTextureInternalChangeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3DTextureInternalChange) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DTextureInternalChange::QQuick3DTextureInternalChange(const
+    QQuick3DTextureInternalChange &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dtextureinternalchange.html
+
+    Parameters
+    ----------
+
+    other : QQuick3DTextureInternalChange
+      Passed on as a value: Qt reads the C++ QQuick3DTextureInternalChange,
+      which stays Python's own.
+    """
+    #  QQuick3DTextureInternalChange::QQuick3DTextureInternalChange(const
+    #      QQuick3DTextureInternalChange &other)
+    self._noteCreation(QQuick3DTextureInternalChange, lambda: Rituals.call(
+        'ritual_ZN29QQuick3DTextureInternalChangeC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

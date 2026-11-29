@@ -73,3 +73,21 @@ void ritual_own_ZN10Qt3DRender6Render9PointSize16updatePropertiesEPKNS_12QRender
     const Qt3DRender::QRenderState *node) {
   self->Qt3DRender::Render::PointSize::updateProperties(node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::PointSize::PointSize()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PointSize *ritual_ZN10Qt3DRender6Render9PointSizeC1Ev() {
+  return new CuteQt3DRender_Render_PointSize();
+}
+
+//  Qt3DRender::Render::PointSize::PointSize(const
+//      Qt3DRender::Render::PointSize &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PointSize *ritual_ZN10Qt3DRender6Render9PointSizeC1ERKS1_(
+    const Qt3DRender::Render::PointSize *other) {
+  return new CuteQt3DRender_Render_PointSize(*other);
+}

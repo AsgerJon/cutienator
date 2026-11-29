@@ -11,6 +11,57 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate12GestureEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate12GestureEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate12GestureEvent4type": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate12GestureEvent4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate12GestureEvent3pos": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate12GestureEvent3pos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate12GestureEvent9globalPos": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate12GestureEvent9globalPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate12GestureEvent5delta": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate12GestureEvent5delta": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate12GestureEvent11fingerCount": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate12GestureEvent11fingerCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate12GestureEvent9realValue": [
+      "double", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate12GestureEvent9realValue": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate12GestureEvent10sequenceId": [
+      "unsigned long", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate12GestureEvent10sequenceId": [
+      "nothing", "address", "unsigned long"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate12GestureEvent8intValue": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate12GestureEvent8intValue": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

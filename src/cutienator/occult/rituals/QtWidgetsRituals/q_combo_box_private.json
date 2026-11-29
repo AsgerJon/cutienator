@@ -88,6 +88,100 @@
       "nothing", "address", "text"
     ],
     "ritual_ZN16QComboBoxPrivate15disconnectModelEv": ["nothing", "address"],
-    "ritual_take_QComboBoxPrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_QComboBoxPrivate": ["bool", "address", "chars", "address"],
+    "ritual_get_16QComboBoxPrivate5model": ["address", "address"],
+    "ritual_set_16QComboBoxPrivate5model": ["nothing", "address", "address"],
+    "ritual_get_16QComboBoxPrivate8lineEdit": ["address", "address"],
+    "ritual_set_16QComboBoxPrivate8lineEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QComboBoxPrivate12currentIndex": ["address", "address"],
+    "ritual_set_16QComboBoxPrivate12currentIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QComboBoxPrivate4root": ["address", "address"],
+    "ritual_set_16QComboBoxPrivate4root": ["nothing", "address", "address"],
+    "ritual_get_16QComboBoxPrivate15placeholderText": ["text", "address"],
+    "ritual_set_16QComboBoxPrivate15placeholderText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QComboBoxPrivate11currentText": ["text", "address"],
+    "ritual_set_16QComboBoxPrivate11currentText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QComboBoxPrivate9hoverRect": ["address", "address"],
+    "ritual_set_16QComboBoxPrivate9hoverRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QComboBoxPrivate8iconSize": ["address", "address"],
+    "ritual_set_16QComboBoxPrivate8iconSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QComboBoxPrivate15minimumSizeHint": ["address", "address"],
+    "ritual_set_16QComboBoxPrivate15minimumSizeHint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QComboBoxPrivate8sizeHint": ["address", "address"],
+    "ritual_set_16QComboBoxPrivate8sizeHint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QComboBoxPrivate12insertPolicy": ["int", "address"],
+    "ritual_set_16QComboBoxPrivate12insertPolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QComboBoxPrivate16sizeAdjustPolicy": ["int", "address"],
+    "ritual_set_16QComboBoxPrivate16sizeAdjustPolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QComboBoxPrivate10arrowState": ["int", "address"],
+    "ritual_set_16QComboBoxPrivate10arrowState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QComboBoxPrivate12hoverControl": ["int", "address"],
+    "ritual_set_16QComboBoxPrivate12hoverControl": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QComboBoxPrivate16labelDrawingMode": ["int", "address"],
+    "ritual_set_16QComboBoxPrivate16labelDrawingMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QComboBoxPrivate21minimumContentsLength": [
+      "int", "address"
+    ],
+    "ritual_set_16QComboBoxPrivate21minimumContentsLength": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QComboBoxPrivate17indexBeforeChange": ["int", "address"],
+    "ritual_set_16QComboBoxPrivate17indexBeforeChange": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QComboBoxPrivate15maxVisibleItems": ["int", "address"],
+    "ritual_set_16QComboBoxPrivate15maxVisibleItems": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QComboBoxPrivate8maxCount": ["int", "address"],
+    "ritual_set_16QComboBoxPrivate8maxCount": ["nothing", "address", "int"],
+    "ritual_get_16QComboBoxPrivate11modelColumn": ["int", "address"],
+    "ritual_set_16QComboBoxPrivate11modelColumn": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QComboBoxPrivate16placeholderIndex": ["int", "address"],
+    "ritual_set_16QComboBoxPrivate16placeholderIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QComboBoxPrivate9shownOnce": ["bool", "address"],
+    "ritual_set_16QComboBoxPrivate9shownOnce": ["nothing", "address", "bool"],
+    "ritual_get_16QComboBoxPrivate17duplicatesEnabled": ["bool", "address"],
+    "ritual_set_16QComboBoxPrivate17duplicatesEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QComboBoxPrivate5frame": ["bool", "address"],
+    "ritual_set_16QComboBoxPrivate5frame": ["nothing", "address", "bool"],
+    "ritual_get_16QComboBoxPrivate9inserting": ["bool", "address"],
+    "ritual_set_16QComboBoxPrivate9inserting": ["nothing", "address", "bool"],
+    "ritual_get_16QComboBoxPrivate11hidingPopup": ["bool", "address"],
+    "ritual_set_16QComboBoxPrivate11hidingPopup": [
+      "nothing", "address", "bool"
+    ]
   }
 }

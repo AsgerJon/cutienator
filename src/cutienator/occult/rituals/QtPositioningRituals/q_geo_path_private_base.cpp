@@ -686,3 +686,37 @@ void ritual_own_ZN19QGeoPathPrivateBase9markDirtyEv(
     QGeoPathPrivateBase *self) {
   self->QGeoPathPrivateBase::markDirty();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<QGeoCoordinate> QGeoPathPrivateBase::m_path
+extern "C" Q_DECL_EXPORT
+QList<QGeoCoordinate> *ritual_get_19QGeoPathPrivateBase6m_path(
+    QGeoPathPrivateBase *self) {
+  return &self->m_path;
+}
+
+//  writes the data member QList<QGeoCoordinate> QGeoPathPrivateBase::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoPathPrivateBase6m_path(
+    QGeoPathPrivateBase *self,
+    const QList<QGeoCoordinate> *value) {
+  self->m_path = *value;
+}
+
+//  reads the data member QGeoRectangle QGeoPathPrivateBase::m_bbox
+extern "C" Q_DECL_EXPORT
+QGeoRectangle *ritual_get_19QGeoPathPrivateBase6m_bbox(
+    QGeoPathPrivateBase *self) {
+  return &self->m_bbox;
+}
+
+//  writes the data member QGeoRectangle QGeoPathPrivateBase::m_bbox
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoPathPrivateBase6m_bbox(
+    QGeoPathPrivateBase *self,
+    const QGeoRectangle *value) {
+  self->m_bbox = *value;
+}

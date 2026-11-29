@@ -197,6 +197,97 @@
     ],
     "ritual_drop_QDeclarativePlace__QQmlListProperty_QDeclarativeCategory": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_17QDeclarativePlace12m_categories": ["address", "address"],
+    "ritual_set_17QDeclarativePlace12m_categories": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDeclarativePlace10m_location": ["address", "address"],
+    "ritual_set_17QDeclarativePlace10m_location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDeclarativePlace13m_reviewModel": ["address", "address"],
+    "ritual_set_17QDeclarativePlace13m_reviewModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDeclarativePlace12m_imageModel": ["address", "address"],
+    "ritual_set_17QDeclarativePlace12m_imageModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDeclarativePlace16m_editorialModel": [
+      "address", "address"
+    ],
+    "ritual_set_17QDeclarativePlace16m_editorialModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDeclarativePlace20m_extendedAttributes": [
+      "address", "address"
+    ],
+    "ritual_set_17QDeclarativePlace20m_extendedAttributes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDeclarativePlace16m_contactDetails": [
+      "address", "address"
+    ],
+    "ritual_set_17QDeclarativePlace16m_contactDetails": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDeclarativePlace5m_src": ["address", "address"],
+    "ritual_set_17QDeclarativePlace5m_src": ["nothing", "address", "address"],
+    "ritual_get_17QDeclarativePlace7m_reply": ["address", "address"],
+    "ritual_set_17QDeclarativePlace7m_reply": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDeclarativePlace8m_plugin": ["address", "address"],
+    "ritual_set_17QDeclarativePlace8m_plugin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDeclarativePlace10m_complete": ["bool", "address"],
+    "ritual_set_17QDeclarativePlace10m_complete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QDeclarativePlace18m_prevPrimaryPhone": ["text", "address"],
+    "ritual_set_17QDeclarativePlace18m_prevPrimaryPhone": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QDeclarativePlace18m_prevPrimaryEmail": ["text", "address"],
+    "ritual_set_17QDeclarativePlace18m_prevPrimaryEmail": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QDeclarativePlace16m_prevPrimaryFax": ["text", "address"],
+    "ritual_set_17QDeclarativePlace16m_prevPrimaryFax": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QDeclarativePlace20m_prevPrimaryWebsite": [
+      "address", "address"
+    ],
+    "ritual_set_17QDeclarativePlace20m_prevPrimaryWebsite": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDeclarativePlace10m_favorite": ["address", "address"],
+    "ritual_set_17QDeclarativePlace10m_favorite": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDeclarativePlace8m_status": ["int", "address"],
+    "ritual_set_17QDeclarativePlace8m_status": ["nothing", "address", "int"],
+    "ritual_get_17QDeclarativePlace13m_errorString": ["text", "address"],
+    "ritual_set_17QDeclarativePlace13m_errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QDeclarativePlace23m_categoriesToBeDeleted": [
+      "address", "address"
+    ],
+    "ritual_set_17QDeclarativePlace23m_categoriesToBeDeleted": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QDeclarativePlace_ptr": ["address"],
+    "ritual_list_add_QDeclarativePlace_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QDeclarativePlace_ptr": ["long long", "address"],
+    "ritual_list_at_QDeclarativePlace_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QDeclarativePlace_ptr": ["nothing", "address"]
   }
 }

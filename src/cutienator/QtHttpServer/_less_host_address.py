@@ -14,9 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtNetwork import QHostAddress
@@ -40,8 +42,8 @@ class LessHostAddress(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's LessHostAddress that has a ritual and that Python
-  can call so far, 1 name in all: '__call__'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: '__call__'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,6 +106,18 @@ class LessHostAddress(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> LessHostAddress:
+    """
+    Gives a new LessHostAddress made by Qt's copy constructor: a C++
+    LessHostAddress of its own, which Python owns, holding what this one
+    holds.
+    """
+    return LessHostAddress(self)
+
+  def __deepcopy__(self, memo: dict) -> LessHostAddress:
+    """As '__copy__': C++ copies a LessHostAddress whole."""
+    return LessHostAddress(self)
+
   @overload(QHostAddress, QHostAddress)
   def __call__(self, lhs: QHostAddress, rhs: QHostAddress) -> bool:
     """
@@ -133,6 +147,41 @@ class LessHostAddress(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'LessHostAddress::LessHostAddress()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/lesshostaddress.html#LessHostAddress
+    """
+    #  LessHostAddress::LessHostAddress()
+    self._noteCreation(LessHostAddress, lambda: Rituals.call(
+        'ritual_ZN15LessHostAddressC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: LessHostAddress) -> None:
+    """
+    Notes what was given, for Qt's 'LessHostAddress::LessHostAddress(const
+    LessHostAddress &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/lesshostaddress.html#LessHostAddress
+
+    Parameters
+    ----------
+
+    other : LessHostAddress
+      Passed on as a value: Qt reads the C++ LessHostAddress, which stays
+      Python's own.
+    """
+    #  LessHostAddress::LessHostAddress(const LessHostAddress &other)
+    self._noteCreation(LessHostAddress, lambda: Rituals.call(
+        'ritual_ZN15LessHostAddressC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

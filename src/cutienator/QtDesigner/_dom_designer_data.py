@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,6 +45,9 @@ class DomDesignerData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's DomDesignerData that has a ritual and that Python
   can call so far, 4 names in all: 'read', 'write', 'elementProperty',
   'setElementProperty'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's DomDesignerData that Python can read are
+  attributes, 2 in all: 'm_children', 'm_property'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +90,40 @@ class DomDesignerData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomDesignerData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_children = Field()
+  m_property = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomDesignerData::m_children'.
+    """
+    #  reads the data member uint DomDesignerData::m_children
+    return self.uglySide.call('ritual_get_15DomDesignerData10m_children')
+
+  @m_property.GET
+  def _getM_property(self) -> QList[DomProperty]:
+    """
+    Reads Qt's data member 'QList<DomProperty *> DomDesignerData::m_property'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this DomDesignerData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<DomProperty *> DomDesignerData::m_property
+    address = self.uglySide.call('ritual_get_15DomDesignerData10m_property')
+    from . import DomProperty
+    return QList[DomProperty]._cuteInside(address, self)
 
   def elementProperty(self) -> QList[DomProperty]:
     """
@@ -116,6 +149,35 @@ class DomDesignerData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomDesignerData::m_children'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomDesignerData::m_children
+    self.uglySide.call('ritual_set_15DomDesignerData10m_children', value)
+
+  @m_property.SET
+  def _setM_property(self, value: QList[DomProperty]) -> None:
+    """
+    Writes Qt's data member 'QList<DomProperty *>
+    DomDesignerData::m_property'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomProperty
+    if isinstance(value, (list, tuple)):
+      value = QList[DomProperty](value)
+    if not isinstance(value, QList[DomProperty]):
+      raise TypeException('m_property', value, QList[DomProperty])
+    #  writes the data member QList<DomProperty *>
+    #      DomDesignerData::m_property
+    self.uglySide.call(
+        'ritual_set_15DomDesignerData10m_property', self._valueOf(value),
+    )
 
   @overload(QList[DomProperty])
   def setElementProperty(self, a: QList[DomProperty]) -> None:

@@ -5,6 +5,64 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN23QRasterPaintEngineState5FlagsD1Ev": ["nothing", "address"]
+    "ritual_ZN23QRasterPaintEngineState5FlagsD1Ev": ["nothing", "address"],
+    "ritual_ZN23QRasterPaintEngineState5FlagsC1Ev": ["address"],
+    "ritual_ZN23QRasterPaintEngineState5FlagsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QRasterPaintEngineState5Flags18has_clip_ownership": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRasterPaintEngineState5Flags18has_clip_ownership": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRasterPaintEngineState5Flags8fast_pen": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRasterPaintEngineState5Flags8fast_pen": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRasterPaintEngineState5Flags15non_complex_pen": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRasterPaintEngineState5Flags15non_complex_pen": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRasterPaintEngineState5Flags11antialiased": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRasterPaintEngineState5Flags11antialiased": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRasterPaintEngineState5Flags8bilinear": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRasterPaintEngineState5Flags8bilinear": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRasterPaintEngineState5Flags9fast_text": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRasterPaintEngineState5Flags9fast_text": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRasterPaintEngineState5Flags10tx_noshear": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRasterPaintEngineState5Flags10tx_noshear": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRasterPaintEngineState5Flags11fast_images": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRasterPaintEngineState5Flags11fast_images": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRasterPaintEngineState5Flags14cosmetic_brush": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRasterPaintEngineState5Flags14cosmetic_brush": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

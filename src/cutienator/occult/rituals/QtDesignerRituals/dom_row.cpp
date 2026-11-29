@@ -85,3 +85,33 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomRow_ptr(QList<DomRow *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomRow::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_6DomRow10m_children(DomRow *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomRow::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_6DomRow10m_children(DomRow *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomProperty *> DomRow::m_property
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_6DomRow10m_property(DomRow *self) {
+  return &self->m_property;
+}
+
+//  writes the data member QList<DomProperty *> DomRow::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_6DomRow10m_property(
+    DomRow *self,
+    const QList<DomProperty *> *value) {
+  self->m_property = *value;
+}

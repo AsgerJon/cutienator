@@ -409,3 +409,24 @@ bool ritual_take_QDesignerPluginManager(
     void *call) {
   return static_cast<CuteQDesignerPluginManager *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerPluginManagerPrivate *
+//      QDesignerPluginManager::m_d
+extern "C" Q_DECL_EXPORT
+QDesignerPluginManagerPrivate *ritual_get_22QDesignerPluginManager3m_d(
+    QDesignerPluginManager *self) {
+  return self->m_d;
+}
+
+//  writes the data member QDesignerPluginManagerPrivate *
+//      QDesignerPluginManager::m_d
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDesignerPluginManager3m_d(
+    QDesignerPluginManager *self,
+    QDesignerPluginManagerPrivate *value) {
+  self->m_d = value;
+}

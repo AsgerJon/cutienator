@@ -10,6 +10,11 @@
       "address", "address", "address"
     ],
     "ritual_ZNK5HPack11HeaderFieldeqERKS0_": ["bool", "address", "address"],
-    "ritual_ZN5HPack11HeaderFieldD1Ev": ["nothing", "address"]
+    "ritual_ZN5HPack11HeaderFieldD1Ev": ["nothing", "address"],
+    "ritual_ZN5HPack11HeaderFieldC1ERKS0_": ["address", "address"],
+    "ritual_get_5HPack11HeaderField4name": ["address", "address"],
+    "ritual_set_5HPack11HeaderField4name": ["nothing", "address", "address"],
+    "ritual_get_5HPack11HeaderField5value": ["address", "address"],
+    "ritual_set_5HPack11HeaderField5value": ["nothing", "address", "address"]
   }
 }

@@ -16,6 +16,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -225,6 +226,18 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRemoteObjectPendingCall:
+    """
+    Gives a new QRemoteObjectPendingCall made by Qt's copy constructor: a C++
+    QRemoteObjectPendingCall of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QRemoteObjectPendingCall(self)
+
+  def __deepcopy__(self, memo: dict) -> QRemoteObjectPendingCall:
+    """As '__copy__': C++ copies a QRemoteObjectPendingCall whole."""
+    return QRemoteObjectPendingCall(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,3 +348,19 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QRemoteObjectPendingCall15waitForFinishedEi',
         timeout,
     )
+
+
+#  Qt's 'QHash<int, QRemoteObjectPendingCall>': the QHash from a number to
+#  QRemoteObjectPendingCall, which 'QHash[int, QRemoteObjectPendingCall]'
+#  gives. It is completed here, in the file of the class of its values.
+QHash.createKind(
+    int, QRemoteObjectPendingCall, 'value',
+    make='ritual_map_make_QHash_int_QRemoteObjectPendingCall',
+    put='ritual_map_put_QHash_int_QRemoteObjectPendingCall',
+    size='ritual_map_size_QHash_int_QRemoteObjectPendingCall',
+    key='ritual_map_key_QHash_int_QRemoteObjectPendingCall',
+    value='ritual_map_value_QHash_int_QRemoteObjectPendingCall',
+    has='ritual_map_has_QHash_int_QRemoteObjectPendingCall',
+    get='ritual_map_get_QHash_int_QRemoteObjectPendingCall',
+    drop='ritual_map_drop_QHash_int_QRemoteObjectPendingCall',
+)

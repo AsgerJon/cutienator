@@ -44,6 +44,10 @@
     "ritual_ZN18qdesigner_internal10LayoutInfo11isEmptyItemEP11QLayoutItem": [
       "bool", "address"
     ],
-    "ritual_ZN18qdesigner_internal10LayoutInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN18qdesigner_internal10LayoutInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN18qdesigner_internal10LayoutInfoC1Ev": ["address"],
+    "ritual_ZN18qdesigner_internal10LayoutInfoC1ERKS0_": [
+      "address", "address"
+    ]
   }
 }

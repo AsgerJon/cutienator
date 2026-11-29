@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -49,8 +52,12 @@ class QHttp2ConfigurationPrivate(QSharedData):
   -----------
 
   Every function of Qt's QHttp2ConfigurationPrivate that has a ritual and
-  that Python can call so far, 1 name in all: 'get'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  that Python can call so far, 1 name in all: 'get'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QHttp2ConfigurationPrivate that Python can read are attributes, 7 in all:
+  'sessionWindowSize', 'streamWindowSize', 'maxFrameSize',
+  'maxConcurrentStreams', 'maxHeaderListSize', 'pushEnabled',
+  'huffmanCompressionEnabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -133,6 +140,18 @@ class QHttp2ConfigurationPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttp2ConfigurationPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  sessionWindowSize = Field()
+  streamWindowSize = Field()
+  maxFrameSize = Field()
+  maxConcurrentStreams = Field()
+  maxHeaderListSize = Field()
+  pushEnabled = Field()
+  huffmanCompressionEnabled = Field()
 
   #  Virtual Variables
 
@@ -140,9 +159,196 @@ class QHttp2ConfigurationPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sessionWindowSize.GET
+  def _getSessionWindowSize(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QHttp2ConfigurationPrivate::sessionWindowSize'.
+    """
+    #  reads the data member unsigned int
+    #      QHttp2ConfigurationPrivate::sessionWindowSize
+    return self.uglySide.call(
+        'ritual_get_26QHttp2ConfigurationPrivate17sessionWindowSize',
+    )
+
+  @streamWindowSize.GET
+  def _getStreamWindowSize(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QHttp2ConfigurationPrivate::streamWindowSize'.
+    """
+    #  reads the data member unsigned int
+    #      QHttp2ConfigurationPrivate::streamWindowSize
+    return self.uglySide.call(
+        'ritual_get_26QHttp2ConfigurationPrivate16streamWindowSize',
+    )
+
+  @maxFrameSize.GET
+  def _getMaxFrameSize(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QHttp2ConfigurationPrivate::maxFrameSize'.
+    """
+    #  reads the data member unsigned int
+    #      QHttp2ConfigurationPrivate::maxFrameSize
+    return self.uglySide.call(
+        'ritual_get_26QHttp2ConfigurationPrivate12maxFrameSize',
+    )
+
+  @maxConcurrentStreams.GET
+  def _getMaxConcurrentStreams(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QHttp2ConfigurationPrivate::maxConcurrentStreams'.
+    """
+    #  reads the data member unsigned int
+    #      QHttp2ConfigurationPrivate::maxConcurrentStreams
+    return self.uglySide.call(
+        'ritual_get_26QHttp2ConfigurationPrivate20maxConcurrentStreams',
+    )
+
+  @maxHeaderListSize.GET
+  def _getMaxHeaderListSize(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QHttp2ConfigurationPrivate::maxHeaderListSize'.
+    """
+    #  reads the data member quint32
+    #      QHttp2ConfigurationPrivate::maxHeaderListSize
+    return self.uglySide.call(
+        'ritual_get_26QHttp2ConfigurationPrivate17maxHeaderListSize',
+    )
+
+  @pushEnabled.GET
+  def _getPushEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttp2ConfigurationPrivate::pushEnabled'.
+    """
+    #  reads the data member bool QHttp2ConfigurationPrivate::pushEnabled
+    return self.uglySide.call(
+        'ritual_get_26QHttp2ConfigurationPrivate11pushEnabled',
+    )
+
+  @huffmanCompressionEnabled.GET
+  def _getHuffmanCompressionEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttp2ConfigurationPrivate::huffmanCompressionEnabled'.
+    """
+    #  reads the data member bool
+    #      QHttp2ConfigurationPrivate::huffmanCompressionEnabled
+    return self.uglySide.call(
+        'ritual_get_26QHttp2ConfigurationPrivate25huffmanCompressionEnabled',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sessionWindowSize.SET
+  def _setSessionWindowSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QHttp2ConfigurationPrivate::sessionWindowSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sessionWindowSize', value, int)
+    #  writes the data member unsigned int
+    #      QHttp2ConfigurationPrivate::sessionWindowSize
+    self.uglySide.call(
+        'ritual_set_26QHttp2ConfigurationPrivate17sessionWindowSize', value,
+    )
+
+  @streamWindowSize.SET
+  def _setStreamWindowSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QHttp2ConfigurationPrivate::streamWindowSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('streamWindowSize', value, int)
+    #  writes the data member unsigned int
+    #      QHttp2ConfigurationPrivate::streamWindowSize
+    self.uglySide.call(
+        'ritual_set_26QHttp2ConfigurationPrivate16streamWindowSize', value,
+    )
+
+  @maxFrameSize.SET
+  def _setMaxFrameSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QHttp2ConfigurationPrivate::maxFrameSize'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxFrameSize', value, int)
+    #  writes the data member unsigned int
+    #      QHttp2ConfigurationPrivate::maxFrameSize
+    self.uglySide.call(
+        'ritual_set_26QHttp2ConfigurationPrivate12maxFrameSize', value,
+    )
+
+  @maxConcurrentStreams.SET
+  def _setMaxConcurrentStreams(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QHttp2ConfigurationPrivate::maxConcurrentStreams'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxConcurrentStreams', value, int)
+    #  writes the data member unsigned int
+    #      QHttp2ConfigurationPrivate::maxConcurrentStreams
+    self.uglySide.call(
+        'ritual_set_26QHttp2ConfigurationPrivate20maxConcurrentStreams',
+        value,
+    )
+
+  @maxHeaderListSize.SET
+  def _setMaxHeaderListSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QHttp2ConfigurationPrivate::maxHeaderListSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxHeaderListSize', value, int)
+    #  writes the data member quint32
+    #      QHttp2ConfigurationPrivate::maxHeaderListSize
+    self.uglySide.call(
+        'ritual_set_26QHttp2ConfigurationPrivate17maxHeaderListSize', value,
+    )
+
+  @pushEnabled.SET
+  def _setPushEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttp2ConfigurationPrivate::pushEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pushEnabled', value, bool)
+    #  writes the data member bool QHttp2ConfigurationPrivate::pushEnabled
+    self.uglySide.call(
+        'ritual_set_26QHttp2ConfigurationPrivate11pushEnabled', value,
+    )
+
+  @huffmanCompressionEnabled.SET
+  def _setHuffmanCompressionEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttp2ConfigurationPrivate::huffmanCompressionEnabled'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('huffmanCompressionEnabled', value, bool)
+    #  writes the data member bool
+    #      QHttp2ConfigurationPrivate::huffmanCompressionEnabled
+    self.uglySide.call(
+        'ritual_set_26QHttp2ConfigurationPrivate25huffmanCompressionEnabled',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,9 +358,59 @@ class QHttp2ConfigurationPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHttp2ConfigurationPrivate:
+    """
+    Gives a new QHttp2ConfigurationPrivate made by Qt's copy constructor: a
+    C++ QHttp2ConfigurationPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QHttp2ConfigurationPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttp2ConfigurationPrivate:
+    """As '__copy__': C++ copies a QHttp2ConfigurationPrivate whole."""
+    return QHttp2ConfigurationPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHttp2ConfigurationPrivate::QHttp2ConfigurationPrivate()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttp2configurationprivate.html
+    """
+    #  QHttp2ConfigurationPrivate::QHttp2ConfigurationPrivate()
+    self._noteCreation(QHttp2ConfigurationPrivate, lambda: Rituals.call(
+        'ritual_ZN26QHttp2ConfigurationPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHttp2ConfigurationPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHttp2ConfigurationPrivate::QHttp2ConfigurationPrivate(const
+    QHttp2ConfigurationPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttp2configurationprivate.html
+
+    Parameters
+    ----------
+
+    other : QHttp2ConfigurationPrivate
+      Passed on as a value: Qt reads the C++ QHttp2ConfigurationPrivate,
+      which stays Python's own.
+    """
+    #  QHttp2ConfigurationPrivate::QHttp2ConfigurationPrivate(const
+    #      QHttp2ConfigurationPrivate &other)
+    self._noteCreation(QHttp2ConfigurationPrivate, lambda: Rituals.call(
+        'ritual_ZN26QHttp2ConfigurationPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,6 +7,48 @@
   "sigils": {
     "ritual_ZN19QGles2CommandBuffer17GraphicsPassState5BlendD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QGles2CommandBuffer17GraphicsPassState5BlendC1Ev": [
+      "address"
+    ],
+    "ritual_ZN19QGles2CommandBuffer17GraphicsPassState5BlendC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState5Blend8srcColor": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState5Blend8srcColor": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState5Blend8dstColor": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState5Blend8dstColor": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState5Blend8srcAlpha": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState5Blend8srcAlpha": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState5Blend8dstAlpha": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState5Blend8dstAlpha": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState5Blend7opColor": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState5Blend7opColor": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState5Blend7opAlpha": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState5Blend7opAlpha": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

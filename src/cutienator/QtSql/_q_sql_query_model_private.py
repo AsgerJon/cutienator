@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QAbstractItemModelPrivate
@@ -40,7 +42,9 @@ class QSqlQueryModelPrivate(QAbstractItemModelPrivate):
   Every function of Qt's QSqlQueryModelPrivate that has a ritual and that
   Python can call so far, 4 names in all: 'q_func', 'prefetch',
   'initColOffsets', 'columnInQuery'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QSqlQueryModelPrivate that Python
+  can read are attributes, 6 in all: 'query', 'error', 'bottom', 'rec',
+  'atEnd', 'nestedResetLevel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +89,93 @@ class QSqlQueryModelPrivate(QAbstractItemModelPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSqlQueryModelPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  query = Field()
+  error = Field()
+  bottom = Field()
+  rec = Field()
+  atEnd = Field()
+  nestedResetLevel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @query.GET
+  def _getQuery(self) -> QSqlQuery:
+    """
+    Reads Qt's data member 'QSqlQuery QSqlQueryModelPrivate::query' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSqlQueryModelPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSqlQuery QSqlQueryModelPrivate::query
+    address = self.uglySide.call('ritual_get_21QSqlQueryModelPrivate5query')
+    from . import QSqlQuery
+    return QSqlQuery._cuteInside(address, self)
+
+  @error.GET
+  def _getError(self) -> QSqlError:
+    """
+    Reads Qt's data member 'QSqlError QSqlQueryModelPrivate::error' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSqlQueryModelPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSqlError QSqlQueryModelPrivate::error
+    address = self.uglySide.call('ritual_get_21QSqlQueryModelPrivate5error')
+    from . import QSqlError
+    return QSqlError._cuteInside(address, self)
+
+  @bottom.GET
+  def _getBottom(self) -> QModelIndex:
+    """
+    Reads Qt's data member 'QModelIndex QSqlQueryModelPrivate::bottom' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSqlQueryModelPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QModelIndex QSqlQueryModelPrivate::bottom
+    address = self.uglySide.call('ritual_get_21QSqlQueryModelPrivate6bottom')
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteInside(address, self)
+
+  @rec.GET
+  def _getRec(self) -> QSqlRecord:
+    """
+    Reads Qt's data member 'QSqlRecord QSqlQueryModelPrivate::rec' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSqlQueryModelPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSqlRecord QSqlQueryModelPrivate::rec
+    address = self.uglySide.call('ritual_get_21QSqlQueryModelPrivate3rec')
+    from . import QSqlRecord
+    return QSqlRecord._cuteInside(address, self)
+
+  @atEnd.GET
+  def _getAtEnd(self) -> int:
+    """
+    Reads Qt's data member 'uint QSqlQueryModelPrivate::atEnd'.
+    """
+    #  reads the data member uint QSqlQueryModelPrivate::atEnd
+    return self.uglySide.call('ritual_get_21QSqlQueryModelPrivate5atEnd')
+
+  @nestedResetLevel.GET
+  def _getNestedResetLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QSqlQueryModelPrivate::nestedResetLevel'.
+    """
+    #  reads the data member int QSqlQueryModelPrivate::nestedResetLevel
+    return self.uglySide.call(
+        'ritual_get_21QSqlQueryModelPrivate16nestedResetLevel',
+    )
 
   @overload(int)
   def columnInQuery(self, modelColumn: int) -> int:
@@ -115,6 +200,86 @@ class QSqlQueryModelPrivate(QAbstractItemModelPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @query.SET
+  def _setQuery(self, value: QSqlQuery) -> None:
+    """
+    Writes Qt's data member 'QSqlQuery QSqlQueryModelPrivate::query'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSqlQuery
+    if not isinstance(value, QSqlQuery):
+      raise TypeException('query', value, QSqlQuery)
+    #  writes the data member QSqlQuery QSqlQueryModelPrivate::query
+    self.uglySide.call(
+        'ritual_set_21QSqlQueryModelPrivate5query', self._valueOf(value),
+    )
+
+  @error.SET
+  def _setError(self, value: QSqlError) -> None:
+    """
+    Writes Qt's data member 'QSqlError QSqlQueryModelPrivate::error'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSqlError
+    if not isinstance(value, QSqlError):
+      raise TypeException('error', value, QSqlError)
+    #  writes the data member QSqlError QSqlQueryModelPrivate::error
+    self.uglySide.call(
+        'ritual_set_21QSqlQueryModelPrivate5error', self._valueOf(value),
+    )
+
+  @bottom.SET
+  def _setBottom(self, value: QModelIndex) -> None:
+    """
+    Writes Qt's data member 'QModelIndex QSqlQueryModelPrivate::bottom'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QModelIndex
+    if not isinstance(value, QModelIndex):
+      raise TypeException('bottom', value, QModelIndex)
+    #  writes the data member QModelIndex QSqlQueryModelPrivate::bottom
+    self.uglySide.call(
+        'ritual_set_21QSqlQueryModelPrivate6bottom', self._valueOf(value),
+    )
+
+  @rec.SET
+  def _setRec(self, value: QSqlRecord) -> None:
+    """
+    Writes Qt's data member 'QSqlRecord QSqlQueryModelPrivate::rec'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSqlRecord
+    if not isinstance(value, QSqlRecord):
+      raise TypeException('rec', value, QSqlRecord)
+    #  writes the data member QSqlRecord QSqlQueryModelPrivate::rec
+    self.uglySide.call(
+        'ritual_set_21QSqlQueryModelPrivate3rec', self._valueOf(value),
+    )
+
+  @atEnd.SET
+  def _setAtEnd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSqlQueryModelPrivate::atEnd'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('atEnd', value, int)
+    #  writes the data member uint QSqlQueryModelPrivate::atEnd
+    self.uglySide.call('ritual_set_21QSqlQueryModelPrivate5atEnd', value)
+
+  @nestedResetLevel.SET
+  def _setNestedResetLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSqlQueryModelPrivate::nestedResetLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nestedResetLevel', value, int)
+    #  writes the data member int QSqlQueryModelPrivate::nestedResetLevel
+    self.uglySide.call(
+        'ritual_set_21QSqlQueryModelPrivate16nestedResetLevel', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

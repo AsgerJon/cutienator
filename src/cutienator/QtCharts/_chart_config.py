@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -36,8 +37,8 @@ class ChartConfig(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's ChartConfig that has a ritual and that Python can
-  call so far, 1 name in all: 'instance'. It can be made from Python, in 1
-  way; see '__init__'.
+  call so far, 1 name in all: 'instance'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,6 +118,17 @@ class ChartConfig(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ChartConfig:
+    """
+    Gives a new ChartConfig made by Qt's copy constructor: a C++ ChartConfig
+    of its own, which Python owns, holding what this one holds.
+    """
+    return ChartConfig(self)
+
+  def __deepcopy__(self, memo: dict) -> ChartConfig:
+    """As '__copy__': C++ copies a ChartConfig whole."""
+    return ChartConfig(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,6 +144,26 @@ class ChartConfig(CuteMixin, metaclass=MetaCute):
     #  ChartConfig::ChartConfig()
     self._noteCreation(ChartConfig, lambda: Rituals.call(
         'ritual_ZN11ChartConfigC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ChartConfig) -> None:
+    """
+    Notes what was given, for Qt's 'ChartConfig::ChartConfig(const
+    ChartConfig &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/chartconfig.html#ChartConfig
+
+    Parameters
+    ----------
+
+    other : ChartConfig
+      Passed on as a value: Qt reads the C++ ChartConfig, which stays
+      Python's own.
+    """
+    #  ChartConfig::ChartConfig(const ChartConfig &other)
+    self._noteCreation(ChartConfig, lambda: Rituals.call(
+        'ritual_ZN11ChartConfigC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

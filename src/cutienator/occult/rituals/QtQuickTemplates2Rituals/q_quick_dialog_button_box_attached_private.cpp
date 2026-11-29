@@ -90,3 +90,69 @@ void ritual_ZN36QQuickDialogButtonBoxAttachedPrivate12setButtonBoxEP21QQuickDial
 }
 
 #endif  // QT_CONFIG(quicktemplates2_container)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quicktemplates2_container)
+
+//  QQuickDialogButtonBoxAttachedPrivate::QQuickDialogButtonBoxAttachedPrivat
+//      e()
+extern "C" Q_DECL_EXPORT
+QQuickDialogButtonBoxAttachedPrivate *ritual_ZN36QQuickDialogButtonBoxAttachedPrivateC1Ev() {
+  return new QQuickDialogButtonBoxAttachedPrivate();
+}
+
+//  reads the data member QQuickDialogButtonBox *
+//      QQuickDialogButtonBoxAttachedPrivate::buttonBox
+extern "C" Q_DECL_EXPORT
+QQuickDialogButtonBox *ritual_get_36QQuickDialogButtonBoxAttachedPrivate9buttonBox(
+    QQuickDialogButtonBoxAttachedPrivate *self) {
+  return self->buttonBox;
+}
+
+//  writes the data member QQuickDialogButtonBox *
+//      QQuickDialogButtonBoxAttachedPrivate::buttonBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QQuickDialogButtonBoxAttachedPrivate9buttonBox(
+    QQuickDialogButtonBoxAttachedPrivate *self,
+    QQuickDialogButtonBox *value) {
+  self->buttonBox = value;
+}
+
+//  reads the data member QPlatformDialogHelper::ButtonRole
+//      QQuickDialogButtonBoxAttachedPrivate::buttonRole
+extern "C" Q_DECL_EXPORT
+QPlatformDialogHelper::ButtonRole ritual_get_36QQuickDialogButtonBoxAttachedPrivate10buttonRole(
+    QQuickDialogButtonBoxAttachedPrivate *self) {
+  return self->buttonRole;
+}
+
+//  writes the data member QPlatformDialogHelper::ButtonRole
+//      QQuickDialogButtonBoxAttachedPrivate::buttonRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QQuickDialogButtonBoxAttachedPrivate10buttonRole(
+    QQuickDialogButtonBoxAttachedPrivate *self,
+    QPlatformDialogHelper::ButtonRole value) {
+  self->buttonRole = value;
+}
+
+//  reads the data member QPlatformDialogHelper::StandardButton
+//      QQuickDialogButtonBoxAttachedPrivate::standardButton
+extern "C" Q_DECL_EXPORT
+QPlatformDialogHelper::StandardButton ritual_get_36QQuickDialogButtonBoxAttachedPrivate14standardButton(
+    QQuickDialogButtonBoxAttachedPrivate *self) {
+  return self->standardButton;
+}
+
+//  writes the data member QPlatformDialogHelper::StandardButton
+//      QQuickDialogButtonBoxAttachedPrivate::standardButton
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QQuickDialogButtonBoxAttachedPrivate14standardButton(
+    QQuickDialogButtonBoxAttachedPrivate *self,
+    QPlatformDialogHelper::StandardButton value) {
+  self->standardButton = value;
+}
+
+#endif  // QT_CONFIG(quicktemplates2_container)

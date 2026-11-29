@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -35,7 +37,9 @@ class QStyleOptionSpinBox(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQC2::QStyleOptionSpinBox yet. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQC2::QStyleOptionSpinBox that Python can read are attributes, 3 in all:
+  'buttonSymbols', 'stepEnabled', 'frame'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,6 +134,14 @@ class QStyleOptionSpinBox(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QStyleOptionSpinBox, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  buttonSymbols = Field()
+  stepEnabled = Field()
+  frame = Field()
 
   #  Virtual Variables
 
@@ -137,9 +149,84 @@ class QStyleOptionSpinBox(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @buttonSymbols.GET
+  def _getButtonSymbols(self) -> ButtonSymbols:
+    """
+    Reads Qt's data member 'QQC2::QStyleOptionSpinBox::ButtonSymbols
+    QQC2::QStyleOptionSpinBox::buttonSymbols'.
+    """
+    #  reads the data member ButtonSymbols
+    #      QQC2::QStyleOptionSpinBox::buttonSymbols
+    return QStyleOptionSpinBox.ButtonSymbols(self.uglySide.call(
+        'ritual_get_4QQC219QStyleOptionSpinBox13buttonSymbols',
+    ))
+
+  @stepEnabled.GET
+  def _getStepEnabled(self) -> StepEnabledFlag:
+    """
+    Reads Qt's data member 'QQC2::QStyleOptionSpinBox::StepEnabledFlag
+    QQC2::QStyleOptionSpinBox::stepEnabled'.
+    """
+    #  reads the data member StepEnabledFlag
+    #      QQC2::QStyleOptionSpinBox::stepEnabled
+    return QStyleOptionSpinBox.StepEnabledFlag(self.uglySide.call(
+        'ritual_get_4QQC219QStyleOptionSpinBox11stepEnabled',
+    ))
+
+  @frame.GET
+  def _getFrame(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQC2::QStyleOptionSpinBox::frame'.
+    """
+    #  reads the data member bool QQC2::QStyleOptionSpinBox::frame
+    return self.uglySide.call('ritual_get_4QQC219QStyleOptionSpinBox5frame')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @buttonSymbols.SET
+  def _setButtonSymbols(self, value: ButtonSymbols) -> None:
+    """
+    Writes Qt's data member 'QQC2::QStyleOptionSpinBox::ButtonSymbols
+    QQC2::QStyleOptionSpinBox::buttonSymbols'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionSpinBox.ButtonSymbols):
+      raise TypeException(
+          'buttonSymbols', value, QStyleOptionSpinBox.ButtonSymbols)
+    #  writes the data member ButtonSymbols
+    #      QQC2::QStyleOptionSpinBox::buttonSymbols
+    self.uglySide.call(
+        'ritual_set_4QQC219QStyleOptionSpinBox13buttonSymbols', value.value,
+    )
+
+  @stepEnabled.SET
+  def _setStepEnabled(self, value: StepEnabledFlag) -> None:
+    """
+    Writes Qt's data member 'QQC2::QStyleOptionSpinBox::StepEnabledFlag
+    QQC2::QStyleOptionSpinBox::stepEnabled'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionSpinBox.StepEnabledFlag):
+      raise TypeException(
+          'stepEnabled', value, QStyleOptionSpinBox.StepEnabledFlag)
+    #  writes the data member StepEnabledFlag
+    #      QQC2::QStyleOptionSpinBox::stepEnabled
+    self.uglySide.call(
+        'ritual_set_4QQC219QStyleOptionSpinBox11stepEnabled', value.value,
+    )
+
+  @frame.SET
+  def _setFrame(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQC2::QStyleOptionSpinBox::frame'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('frame', value, bool)
+    #  writes the data member bool QQC2::QStyleOptionSpinBox::frame
+    self.uglySide.call('ritual_set_4QQC219QStyleOptionSpinBox5frame', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +235,18 @@ class QStyleOptionSpinBox(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionSpinBox:
+    """
+    Gives a new QQC2::QStyleOptionSpinBox made by Qt's copy constructor: a
+    C++ QQC2::QStyleOptionSpinBox of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QStyleOptionSpinBox(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionSpinBox:
+    """As '__copy__': C++ copies a QQC2::QStyleOptionSpinBox whole."""
+    return QStyleOptionSpinBox(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

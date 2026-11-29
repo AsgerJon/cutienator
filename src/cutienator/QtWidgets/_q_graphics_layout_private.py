@@ -15,7 +15,10 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -57,7 +60,9 @@ class QGraphicsLayoutPrivate(QGraphicsLayoutItemPrivate):
   Every function of Qt's QGraphicsLayoutPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'q_func', 'reparentChildItems',
   'getMargin', 'visualDirection', 'addChildLayoutItem', 'activateRecursive'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QGraphicsLayoutPrivate that Python can read are attributes, 5 in all:
+  'left', 'top', 'right', 'bottom', 'activated'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +110,64 @@ class QGraphicsLayoutPrivate(QGraphicsLayoutItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsLayoutPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  left = Field()
+  top = Field()
+  right = Field()
+  bottom = Field()
+  activated = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @left.GET
+  def _getLeft(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphicsLayoutPrivate::left'.
+    """
+    #  reads the data member qreal QGraphicsLayoutPrivate::left
+    return self.uglySide.call('ritual_get_22QGraphicsLayoutPrivate4left')
+
+  @top.GET
+  def _getTop(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphicsLayoutPrivate::top'.
+    """
+    #  reads the data member qreal QGraphicsLayoutPrivate::top
+    return self.uglySide.call('ritual_get_22QGraphicsLayoutPrivate3top')
+
+  @right.GET
+  def _getRight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphicsLayoutPrivate::right'.
+    """
+    #  reads the data member qreal QGraphicsLayoutPrivate::right
+    return self.uglySide.call('ritual_get_22QGraphicsLayoutPrivate5right')
+
+  @bottom.GET
+  def _getBottom(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphicsLayoutPrivate::bottom'.
+    """
+    #  reads the data member qreal QGraphicsLayoutPrivate::bottom
+    return self.uglySide.call('ritual_get_22QGraphicsLayoutPrivate6bottom')
+
+  @activated.GET
+  def _getActivated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGraphicsLayoutPrivate::activated'.
+    """
+    #  reads the data member bool QGraphicsLayoutPrivate::activated
+    return self.uglySide.call(
+        'ritual_get_22QGraphicsLayoutPrivate9activated',
+    )
 
   def visualDirection(self) -> Qt.LayoutDirection:
     """
@@ -137,6 +194,63 @@ class QGraphicsLayoutPrivate(QGraphicsLayoutItemPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @left.SET
+  def _setLeft(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphicsLayoutPrivate::left'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('left', value, int, float)
+    #  writes the data member qreal QGraphicsLayoutPrivate::left
+    self.uglySide.call('ritual_set_22QGraphicsLayoutPrivate4left', value)
+
+  @top.SET
+  def _setTop(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphicsLayoutPrivate::top'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('top', value, int, float)
+    #  writes the data member qreal QGraphicsLayoutPrivate::top
+    self.uglySide.call('ritual_set_22QGraphicsLayoutPrivate3top', value)
+
+  @right.SET
+  def _setRight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphicsLayoutPrivate::right'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('right', value, int, float)
+    #  writes the data member qreal QGraphicsLayoutPrivate::right
+    self.uglySide.call('ritual_set_22QGraphicsLayoutPrivate5right', value)
+
+  @bottom.SET
+  def _setBottom(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphicsLayoutPrivate::bottom'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('bottom', value, int, float)
+    #  writes the data member qreal QGraphicsLayoutPrivate::bottom
+    self.uglySide.call('ritual_set_22QGraphicsLayoutPrivate6bottom', value)
+
+  @activated.SET
+  def _setActivated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGraphicsLayoutPrivate::activated'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('activated', value, bool)
+    #  writes the data member bool QGraphicsLayoutPrivate::activated
+    self.uglySide.call(
+        'ritual_set_22QGraphicsLayoutPrivate9activated', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +258,18 @@ class QGraphicsLayoutPrivate(QGraphicsLayoutItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGraphicsLayoutPrivate:
+    """
+    Gives a new QGraphicsLayoutPrivate made by Qt's copy constructor: a C++
+    QGraphicsLayoutPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGraphicsLayoutPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGraphicsLayoutPrivate:
+    """As '__copy__': C++ copies a QGraphicsLayoutPrivate whole."""
+    return QGraphicsLayoutPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,6 +288,29 @@ class QGraphicsLayoutPrivate(QGraphicsLayoutItemPrivate):
     #  QGraphicsLayoutPrivate::QGraphicsLayoutPrivate()
     self._noteCreation(QGraphicsLayoutPrivate, lambda: Rituals.call(
         'ritual_ZN22QGraphicsLayoutPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGraphicsLayoutPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGraphicsLayoutPrivate::QGraphicsLayoutPrivate(const
+    QGraphicsLayoutPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicslayoutprivate.html#QGraphicsLayoutPrivate
+
+    Parameters
+    ----------
+
+    other : QGraphicsLayoutPrivate
+      Passed on as a value: Qt reads the C++ QGraphicsLayoutPrivate, which
+      stays Python's own.
+    """
+    #  QGraphicsLayoutPrivate::QGraphicsLayoutPrivate(const
+    #      QGraphicsLayoutPrivate &other)
+    self._noteCreation(QGraphicsLayoutPrivate, lambda: Rituals.call(
+        'ritual_ZN22QGraphicsLayoutPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

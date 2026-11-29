@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class MeshVertexStream(CuteMixin, metaclass=MetaCute):
@@ -31,8 +37,10 @@ class MeshVertexStream(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGMesh::MeshVertexStream yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGMesh::MeshVertexStream yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGMesh::MeshVertexStream that Python can read are attributes, 2 in all:
+  'elementSize', 'stride'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -40,6 +48,9 @@ class MeshVertexStream(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGMesh::MeshVertexStream::~MeshVertexStream()': the destructor:
     Python removes its C++ QSSGMesh::MeshVertexStream by it, and has no other
     use for it.
+  - Qt's 'reads the data member const void *
+    QSSGMesh::MeshVertexStream::data': gives 'void', which has no cute class
+    yet.
 
   What to expect
   --------------
@@ -77,6 +88,13 @@ class MeshVertexStream(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGMesh::MeshVertexStream, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  elementSize = Field()
+  stride = Field()
 
   #  Virtual Variables
 
@@ -84,9 +102,55 @@ class MeshVertexStream(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @elementSize.GET
+  def _getElementSize(self) -> int:
+    """
+    Reads Qt's data member 'size_t QSSGMesh::MeshVertexStream::elementSize'.
+    """
+    #  reads the data member size_t QSSGMesh::MeshVertexStream::elementSize
+    return self.uglySide.call(
+        'ritual_get_8QSSGMesh16MeshVertexStream11elementSize',
+    )
+
+  @stride.GET
+  def _getStride(self) -> int:
+    """
+    Reads Qt's data member 'size_t QSSGMesh::MeshVertexStream::stride'.
+    """
+    #  reads the data member size_t QSSGMesh::MeshVertexStream::stride
+    return self.uglySide.call(
+        'ritual_get_8QSSGMesh16MeshVertexStream6stride',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @elementSize.SET
+  def _setElementSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QSSGMesh::MeshVertexStream::elementSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('elementSize', value, int)
+    #  writes the data member size_t QSSGMesh::MeshVertexStream::elementSize
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh16MeshVertexStream11elementSize', value,
+    )
+
+  @stride.SET
+  def _setStride(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QSSGMesh::MeshVertexStream::stride'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stride', value, int)
+    #  writes the data member size_t QSSGMesh::MeshVertexStream::stride
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh16MeshVertexStream6stride', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,9 +160,59 @@ class MeshVertexStream(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> MeshVertexStream:
+    """
+    Gives a new QSSGMesh::MeshVertexStream made by Qt's copy constructor: a
+    C++ QSSGMesh::MeshVertexStream of its own, which Python owns, holding
+    what this one holds.
+    """
+    return MeshVertexStream(self)
+
+  def __deepcopy__(self, memo: dict) -> MeshVertexStream:
+    """As '__copy__': C++ copies a QSSGMesh::MeshVertexStream whole."""
+    return MeshVertexStream(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGMesh::MeshVertexStream::MeshVertexStream()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmesh-meshvertexstream.html#MeshVertexStream
+    """
+    #  QSSGMesh::MeshVertexStream::MeshVertexStream()
+    self._noteCreation(MeshVertexStream, lambda: Rituals.call(
+        'ritual_ZN8QSSGMesh16MeshVertexStreamC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: MeshVertexStream) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGMesh::MeshVertexStream::MeshVertexStream(const
+    QSSGMesh::MeshVertexStream &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmesh-meshvertexstream.html#MeshVertexStream
+
+    Parameters
+    ----------
+
+    other : MeshVertexStream
+      Passed on as a value: Qt reads the C++ QSSGMesh::MeshVertexStream,
+      which stays Python's own.
+    """
+    #  QSSGMesh::MeshVertexStream::MeshVertexStream(const
+    #      QSSGMesh::MeshVertexStream &other)
+    self._noteCreation(MeshVertexStream, lambda: Rituals.call(
+        'ritual_ZN8QSSGMesh16MeshVertexStreamC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

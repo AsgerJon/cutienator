@@ -91,3 +91,26 @@ bool ritual_take_QAccessibleTextCursorEvent(
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+
+//  reads the data member int QAccessibleTextCursorEvent::m_cursorPosition
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QAccessibleTextCursorEvent16m_cursorPosition(
+    QAccessibleTextCursorEvent *self) {
+  return self->m_cursorPosition;
+}
+
+//  writes the data member int QAccessibleTextCursorEvent::m_cursorPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAccessibleTextCursorEvent16m_cursorPosition(
+    QAccessibleTextCursorEvent *self,
+    int value) {
+  self->m_cursorPosition = value;
+}
+
+#endif  // QT_CONFIG(accessibility)

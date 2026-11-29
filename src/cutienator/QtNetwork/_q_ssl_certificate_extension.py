@@ -180,6 +180,18 @@ class QSslCertificateExtension(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSslCertificateExtension:
+    """
+    Gives a new QSslCertificateExtension made by Qt's copy constructor: a C++
+    QSslCertificateExtension of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSslCertificateExtension(self)
+
+  def __deepcopy__(self, memo: dict) -> QSslCertificateExtension:
+    """As '__copy__': C++ copies a QSslCertificateExtension whole."""
+    return QSslCertificateExtension(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

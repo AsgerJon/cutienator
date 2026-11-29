@@ -239,3 +239,159 @@ bool ritual_take_QLocalSocketPrivate(
 
 #endif  // QT_CONFIG(localserver)
 #endif  // QT_CONFIG(localserver)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(localserver)
+#if QT_CONFIG(localserver)
+#include <QtCore/qstring.h>
+
+#if (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+//  reads the data member QSocketNotifier * QLocalSocketPrivate::delayConnect
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_get_19QLocalSocketPrivate12delayConnect(
+    QLocalSocketPrivate *self) {
+  return self->delayConnect;
+}
+#endif  // (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+
+#if (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+//  writes the data member QSocketNotifier *
+//      QLocalSocketPrivate::delayConnect
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QLocalSocketPrivate12delayConnect(
+    QLocalSocketPrivate *self,
+    QSocketNotifier *value) {
+  self->delayConnect = value;
+}
+#endif  // (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+
+#if (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+//  reads the data member QTimer * QLocalSocketPrivate::connectTimer
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_get_19QLocalSocketPrivate12connectTimer(
+    QLocalSocketPrivate *self) {
+  return self->connectTimer;
+}
+#endif  // (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+
+#if (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+//  writes the data member QTimer * QLocalSocketPrivate::connectTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QLocalSocketPrivate12connectTimer(
+    QLocalSocketPrivate *self,
+    QTimer *value) {
+  self->connectTimer = value;
+}
+#endif  // (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+
+#if (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+//  reads the data member QString QLocalSocketPrivate::connectingName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QLocalSocketPrivate14connectingName(
+    QLocalSocketPrivate *self) {
+  return new QString(self->connectingName);
+}
+#endif  // (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+
+#if (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+//  writes the data member QString QLocalSocketPrivate::connectingName
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QLocalSocketPrivate14connectingName(
+    QLocalSocketPrivate *self,
+    const QString *value) {
+  self->connectingName = *value;
+}
+#endif  // (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+
+#if (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+//  reads the data member int QLocalSocketPrivate::connectingSocket
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QLocalSocketPrivate16connectingSocket(
+    QLocalSocketPrivate *self) {
+  return self->connectingSocket;
+}
+#endif  // (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+
+#if (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+//  writes the data member int QLocalSocketPrivate::connectingSocket
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QLocalSocketPrivate16connectingSocket(
+    QLocalSocketPrivate *self,
+    int value) {
+  self->connectingSocket = value;
+}
+#endif  // (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+
+#if (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+//  reads the data member QIODevice::OpenMode
+//      QLocalSocketPrivate::connectingOpenMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QLocalSocketPrivate18connectingOpenMode(
+    QLocalSocketPrivate *self) {
+  return static_cast<int>(self->connectingOpenMode.toInt());
+}
+#endif  // (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+
+#if (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+//  writes the data member QIODevice::OpenMode
+//      QLocalSocketPrivate::connectingOpenMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QLocalSocketPrivate18connectingOpenMode(
+    QLocalSocketPrivate *self,
+    int value) {
+  self->connectingOpenMode = QFlags<QIODeviceBase::OpenModeFlag>::fromInt(value);
+}
+#endif  // (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+
+//  reads the data member QLocalSocket::LocalSocketState
+//      QLocalSocketPrivate::state
+extern "C" Q_DECL_EXPORT
+QLocalSocket::LocalSocketState ritual_get_19QLocalSocketPrivate5state(
+    QLocalSocketPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member QLocalSocket::LocalSocketState
+//      QLocalSocketPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QLocalSocketPrivate5state(
+    QLocalSocketPrivate *self,
+    QLocalSocket::LocalSocketState value) {
+  self->state = value;
+}
+
+//  reads the data member QString QLocalSocketPrivate::serverName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QLocalSocketPrivate10serverName(
+    QLocalSocketPrivate *self) {
+  return new QString(self->serverName);
+}
+
+//  writes the data member QString QLocalSocketPrivate::serverName
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QLocalSocketPrivate10serverName(
+    QLocalSocketPrivate *self,
+    const QString *value) {
+  self->serverName = *value;
+}
+
+//  reads the data member QString QLocalSocketPrivate::fullServerName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QLocalSocketPrivate14fullServerName(
+    QLocalSocketPrivate *self) {
+  return new QString(self->fullServerName);
+}
+
+//  writes the data member QString QLocalSocketPrivate::fullServerName
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QLocalSocketPrivate14fullServerName(
+    QLocalSocketPrivate *self,
+    const QString *value) {
+  self->fullServerName = *value;
+}
+
+#endif  // QT_CONFIG(localserver)
+#endif  // QT_CONFIG(localserver)

@@ -41,3 +41,13 @@ void ritual_ZN9QtPrivate8RefCount20initializeUnsharableEv(
     QtPrivate::RefCount *self) {
   self->initializeUnsharable();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtPrivate::RefCount::RefCount()
+extern "C" Q_DECL_EXPORT
+QtPrivate::RefCount *ritual_ZN9QtPrivate8RefCountC1Ev() {
+  return new QtPrivate::RefCount();
+}

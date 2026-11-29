@@ -37,6 +37,12 @@
     ],
     "ritual_own_ZN19QQmlJSOptimizations14endInstructionEN3QV44Moth5Instr4TypeE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_19QQmlJSOptimizations27m_objectAndArrayDefinitions": [
+      "address", "address"
+    ],
+    "ritual_set_19QQmlJSOptimizations27m_objectAndArrayDefinitions": [
+      "nothing", "address", "address"
     ]
   }
 }

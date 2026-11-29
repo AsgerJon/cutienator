@@ -15,10 +15,10 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap
+from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QVariant
   from . import QPlaceContentPrivate, QPlaceSupplier, QPlaceUser
@@ -44,10 +44,10 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlaceContent that has a ritual and that Python can
-  call so far, 14 names in all: 'swap', 'detach', '__eq__', '__ne__', 'type',
-  'value', 'setValue', 'supplier', 'setSupplier', 'user', 'setUser',
-  'attribution', 'setAttribution', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  call so far, 15 names in all: 'swap', 'detach', '__eq__', '__ne__', 'type',
+  'dataTags', 'value', 'setValue', 'supplier', 'setSupplier', 'user',
+  'setUser', 'attribution', 'setAttribution', 'd_func'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +60,6 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QPlaceContent &QPlaceContent::operator=(QPlaceContent &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QList<DataTag> QPlaceContent::dataTags() const': gives a type
-    Python has no way to take yet.
   - Qt's 'const QPlaceContentPrivate *QPlaceContent::d_func() const': takes
     in Python what 'QPlaceContentPrivate *QPlaceContent::d_func()' takes.
 
@@ -77,9 +75,6 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlaceContent back gives a copy the ritual made for
     Python, in a new cute QPlaceContent.
-  - Each name of Qt's QPlaceContent that has no cute function yet,
-    'dataTags', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QPlaceContent, each a class in here as in
@@ -118,6 +113,18 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
     ReviewType = Kee[int](2)
     EditorialType = Kee[int](3)
     CustomType = Kee[int](256)
+
+  #  Qt's 'QList<QPlaceContent::DataTag>': the list of
+  #  QPlaceContent::DataTag, which 'QList[DataTag]' gives. It is made here,
+  #  so that there is one as soon as there can be a QPlaceContent::DataTag.
+  QList.createKind(
+      DataTag, 'enum',
+      make='ritual_list_make_QPlaceContent__DataTag',
+      add='ritual_list_add_QPlaceContent__DataTag',
+      size='ritual_list_size_QPlaceContent__DataTag',
+      at='ritual_list_at_QPlaceContent__DataTag',
+      drop='ritual_list_drop_QPlaceContent__DataTag',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +178,22 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
     return QPlaceContent.Type(self.uglySide.call(
         'ritual_ZNK13QPlaceContent4typeEv',
     ))
+
+  def dataTags(self) -> QList[DataTag]:
+    """
+    Calls Qt's 'QList<DataTag> QPlaceContent::dataTags() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplacecontent.html#dataTags
+
+    Returns
+    -------
+
+    QList[DataTag]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<DataTag> QPlaceContent::dataTags() const
+    address = self.uglySide.call('ritual_ZNK13QPlaceContent8dataTagsEv')
+    return QList[QPlaceContent.DataTag]._cuteOwning(address)
 
   @overload(DataTag)
   def value(self, tag: DataTag) -> QVariant:
@@ -343,6 +366,17 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceContent:
+    """
+    Gives a new QPlaceContent made by Qt's copy constructor: a C++
+    QPlaceContent of its own, which Python owns, holding what this one holds.
+    """
+    return QPlaceContent(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceContent:
+    """As '__copy__': C++ copies a QPlaceContent whole."""
+    return QPlaceContent(self)
+
   @overload(THIS)
   def __eq__(self, other: QPlaceContent) -> bool:
     """
@@ -511,17 +545,6 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN13QPlaceContent6d_funcEv')
     from . import QPlaceContentPrivate
     return QPlaceContentPrivate._cuteAt(address)
-
-  @staticmethod
-  def dataTags(*__, **_) -> Never:
-    """
-    Qt's 'QList<DataTag> QPlaceContent::dataTags() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlaceContent.dataTags' has no cute function yet. Qt's "
-        "'QList<DataTag> QPlaceContent::dataTags() const': gives a type "
-        "Python has no way to take yet.")
 
 
 #  Qt's 'QMap<int, QPlaceContent>': the QMap from a number to QPlaceContent,

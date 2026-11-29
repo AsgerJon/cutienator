@@ -14,6 +14,84 @@
     ],
     "ritual_take_Qt3DExtras_QCuboidGeometryPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QCuboidGeometryPrivate9m_xExtent": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QCuboidGeometryPrivate9m_xExtent": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras22QCuboidGeometryPrivate9m_yExtent": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QCuboidGeometryPrivate9m_yExtent": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras22QCuboidGeometryPrivate9m_zExtent": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QCuboidGeometryPrivate9m_zExtent": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras22QCuboidGeometryPrivate18m_yzFaceResolution": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QCuboidGeometryPrivate18m_yzFaceResolution": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QCuboidGeometryPrivate18m_xzFaceResolution": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QCuboidGeometryPrivate18m_xzFaceResolution": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QCuboidGeometryPrivate18m_xyFaceResolution": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QCuboidGeometryPrivate18m_xyFaceResolution": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QCuboidGeometryPrivate19m_positionAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QCuboidGeometryPrivate19m_positionAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QCuboidGeometryPrivate17m_normalAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QCuboidGeometryPrivate17m_normalAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QCuboidGeometryPrivate19m_texCoordAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QCuboidGeometryPrivate19m_texCoordAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QCuboidGeometryPrivate18m_tangentAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QCuboidGeometryPrivate18m_tangentAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QCuboidGeometryPrivate16m_indexAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QCuboidGeometryPrivate16m_indexAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QCuboidGeometryPrivate14m_vertexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QCuboidGeometryPrivate14m_vertexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QCuboidGeometryPrivate13m_indexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QCuboidGeometryPrivate13m_indexBuffer": [
+      "nothing", "address", "address"
     ]
   }
 }

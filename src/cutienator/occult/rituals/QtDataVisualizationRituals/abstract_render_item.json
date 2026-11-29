@@ -18,6 +18,14 @@
     "ritual_ZNK18AbstractRenderItem8rotationEv": ["address", "address"],
     "ritual_ZN18AbstractRenderItem11setRotationERK11QQuaternion": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18AbstractRenderItem13m_translation": ["address", "address"],
+    "ritual_set_18AbstractRenderItem13m_translation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18AbstractRenderItem10m_rotation": ["address", "address"],
+    "ritual_set_18AbstractRenderItem10m_rotation": [
+      "nothing", "address", "address"
     ]
   }
 }

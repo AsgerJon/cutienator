@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -40,7 +41,7 @@ class QSSGFragmentShaderGenerator(QSSGStageGeneratorBase):
 
   Every function of Qt's QSSGFragmentShaderGenerator that has a ritual and
   that Python can call so far, 2 names in all: 'addShaderIncomingMap',
-  'addShaderOutgoingMap'. It can be made from Python, in 1 way; see
+  'addShaderOutgoingMap'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -105,6 +106,18 @@ class QSSGFragmentShaderGenerator(QSSGStageGeneratorBase):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGFragmentShaderGenerator:
+    """
+    Gives a new QSSGFragmentShaderGenerator made by Qt's copy constructor: a
+    C++ QSSGFragmentShaderGenerator of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSSGFragmentShaderGenerator(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGFragmentShaderGenerator:
+    """As '__copy__': C++ copies a QSSGFragmentShaderGenerator whole."""
+    return QSSGFragmentShaderGenerator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,6 +135,30 @@ class QSSGFragmentShaderGenerator(QSSGStageGeneratorBase):
     #  QSSGFragmentShaderGenerator::QSSGFragmentShaderGenerator()
     self._noteCreation(QSSGFragmentShaderGenerator, lambda: Rituals.call(
         'ritual_ZN27QSSGFragmentShaderGeneratorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGFragmentShaderGenerator) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGFragmentShaderGenerator::QSSGFragmentShaderGenerator(const
+    QSSGFragmentShaderGenerator &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgfragmentshadergenerator.html
+
+    Parameters
+    ----------
+
+    other : QSSGFragmentShaderGenerator
+      Passed on as a value: Qt reads the C++ QSSGFragmentShaderGenerator,
+      which stays Python's own.
+    """
+    #  QSSGFragmentShaderGenerator::QSSGFragmentShaderGenerator(const
+    #      QSSGFragmentShaderGenerator &other)
+    self._noteCreation(QSSGFragmentShaderGenerator, lambda: Rituals.call(
+        'ritual_ZN27QSSGFragmentShaderGeneratorC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

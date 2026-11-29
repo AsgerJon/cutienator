@@ -19,3 +19,92 @@ void ritual_ZN16QSGBatchRenderer16StencilClipState5resetEv(
     QSGBatchRenderer::StencilClipState *self) {
   self->reset();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool
+//      QSGBatchRenderer::StencilClipState::updateStencilBuffer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSGBatchRenderer16StencilClipState19updateStencilBuffer(
+    QSGBatchRenderer::StencilClipState *self) {
+  return self->updateStencilBuffer;
+}
+
+//  writes the data member bool
+//      QSGBatchRenderer::StencilClipState::updateStencilBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer16StencilClipState19updateStencilBuffer(
+    QSGBatchRenderer::StencilClipState *self,
+    bool value) {
+  self->updateStencilBuffer = value;
+}
+
+//  reads the data member QRhiShaderResourceBindings *
+//      QSGBatchRenderer::StencilClipState::srb
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_get_16QSGBatchRenderer16StencilClipState3srb(
+    QSGBatchRenderer::StencilClipState *self) {
+  return self->srb;
+}
+
+//  writes the data member QRhiShaderResourceBindings *
+//      QSGBatchRenderer::StencilClipState::srb
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer16StencilClipState3srb(
+    QSGBatchRenderer::StencilClipState *self,
+    QRhiShaderResourceBindings *value) {
+  self->srb = value;
+}
+
+//  reads the data member QRhiBuffer *
+//      QSGBatchRenderer::StencilClipState::vbuf
+extern "C" Q_DECL_EXPORT
+QRhiBuffer *ritual_get_16QSGBatchRenderer16StencilClipState4vbuf(
+    QSGBatchRenderer::StencilClipState *self) {
+  return self->vbuf;
+}
+
+//  writes the data member QRhiBuffer *
+//      QSGBatchRenderer::StencilClipState::vbuf
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer16StencilClipState4vbuf(
+    QSGBatchRenderer::StencilClipState *self,
+    QRhiBuffer *value) {
+  self->vbuf = value;
+}
+
+//  reads the data member QRhiBuffer *
+//      QSGBatchRenderer::StencilClipState::ibuf
+extern "C" Q_DECL_EXPORT
+QRhiBuffer *ritual_get_16QSGBatchRenderer16StencilClipState4ibuf(
+    QSGBatchRenderer::StencilClipState *self) {
+  return self->ibuf;
+}
+
+//  writes the data member QRhiBuffer *
+//      QSGBatchRenderer::StencilClipState::ibuf
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer16StencilClipState4ibuf(
+    QSGBatchRenderer::StencilClipState *self,
+    QRhiBuffer *value) {
+  self->ibuf = value;
+}
+
+//  reads the data member QRhiBuffer *
+//      QSGBatchRenderer::StencilClipState::ubuf
+extern "C" Q_DECL_EXPORT
+QRhiBuffer *ritual_get_16QSGBatchRenderer16StencilClipState4ubuf(
+    QSGBatchRenderer::StencilClipState *self) {
+  return self->ubuf;
+}
+
+//  writes the data member QRhiBuffer *
+//      QSGBatchRenderer::StencilClipState::ubuf
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer16StencilClipState4ubuf(
+    QSGBatchRenderer::StencilClipState *self,
+    QRhiBuffer *value) {
+  self->ubuf = value;
+}

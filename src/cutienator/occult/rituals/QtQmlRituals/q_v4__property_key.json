@@ -52,6 +52,10 @@
     ],
     "ritual_ZN3QV411PropertyKey18fromStringOrSymbolINS_4Heap6SymbolENS_10EngineBaseEEES0_PT0_PT_": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN3QV411PropertyKeyC1Ev": ["address"],
+    "ritual_ZN3QV411PropertyKeyC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV411PropertyKey3val": ["address", "address"],
+    "ritual_set_3QV411PropertyKey3val": ["nothing", "address", "address"]
   }
 }

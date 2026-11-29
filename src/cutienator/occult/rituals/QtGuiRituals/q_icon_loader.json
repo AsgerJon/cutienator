@@ -41,6 +41,31 @@
     "ritual_ZNK11QIconLoader18lookupFallbackIconERK7QString": [
       "address", "address", "text"
     ],
-    "ritual_ZN11QIconLoaderD1Ev": ["nothing", "address"]
+    "ritual_ZN11QIconLoaderD1Ev": ["nothing", "address"],
+    "ritual_ZN11QIconLoaderC1ERKS_": ["address", "address"],
+    "ritual_get_11QIconLoader10m_themeKey": ["unsigned int", "address"],
+    "ritual_set_11QIconLoader10m_themeKey": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QIconLoader13m_supportsSvg": ["bool", "address"],
+    "ritual_set_11QIconLoader13m_supportsSvg": ["nothing", "address", "bool"],
+    "ritual_get_11QIconLoader13m_initialized": ["bool", "address"],
+    "ritual_set_11QIconLoader13m_initialized": ["nothing", "address", "bool"],
+    "ritual_get_11QIconLoader11m_userTheme": ["text", "address"],
+    "ritual_set_11QIconLoader11m_userTheme": ["nothing", "address", "text"],
+    "ritual_get_11QIconLoader19m_userFallbackTheme": ["text", "address"],
+    "ritual_set_11QIconLoader19m_userFallbackTheme": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QIconLoader13m_systemTheme": ["text", "address"],
+    "ritual_set_11QIconLoader13m_systemTheme": ["nothing", "address", "text"],
+    "ritual_get_11QIconLoader10m_iconDirs": ["address", "address"],
+    "ritual_set_11QIconLoader10m_iconDirs": ["nothing", "address", "address"],
+    "ritual_get_11QIconLoader14m_fallbackDirs": ["address", "address"],
+    "ritual_set_11QIconLoader14m_fallbackDirs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QIconLoader10m_iconName": ["text", "address"],
+    "ritual_set_11QIconLoader10m_iconName": ["nothing", "address", "text"]
   }
 }

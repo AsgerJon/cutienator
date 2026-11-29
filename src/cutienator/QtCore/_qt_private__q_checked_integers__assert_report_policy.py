@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -37,9 +38,8 @@ class AssertReportPolicy(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::QCheckedIntegers::AssertReportPolicy that
-  has a ritual and that Python can call so far, 1 name in all: 'check'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  has a ritual and that Python can call so far, 1 name in all: 'check'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,9 +146,63 @@ class AssertReportPolicy(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> AssertReportPolicy:
+    """
+    Gives a new QtPrivate::QCheckedIntegers::AssertReportPolicy made by Qt's
+    copy constructor: a C++ QtPrivate::QCheckedIntegers::AssertReportPolicy
+    of its own, which Python owns, holding what this one holds.
+    """
+    return AssertReportPolicy(self)
+
+  def __deepcopy__(self, memo: dict) -> AssertReportPolicy:
+    """As '__copy__': C++ copies a QtPrivate::QCheckedIntegers::AssertReportPolicy whole."""
+    return AssertReportPolicy(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QCheckedIntegers::AssertReportPolicy::AssertReportPolicy()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qcheckedintegers-assertreportpolicy.html
+    """
+    #  QtPrivate::QCheckedIntegers::AssertReportPolicy::AssertReportPolicy()
+    self._noteCreation(AssertReportPolicy, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate16QCheckedIntegers18AssertReportPolicyC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: AssertReportPolicy) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QCheckedIntegers::AssertReportPolicy::AssertReportPolicy(
+    const QtPrivate::QCheckedIntegers::AssertReportPolicy &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qcheckedintegers-assertreportpolicy.html
+
+    Parameters
+    ----------
+
+    other : AssertReportPolicy
+      Passed on as a value: Qt reads the C++
+      QtPrivate::QCheckedIntegers::AssertReportPolicy, which stays Python's
+      own.
+    """
+    #  QtPrivate::QCheckedIntegers::AssertReportPolicy::
+    #      AssertReportPolicy(const
+    #      QtPrivate::QCheckedIntegers::AssertReportPolicy &other)
+    self._noteCreation(AssertReportPolicy, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate16QCheckedIntegers18AssertReportPolicyC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

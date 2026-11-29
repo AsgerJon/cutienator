@@ -25,6 +25,15 @@
     ],
     "ritual_drop_Qt3DRender_Render_PickingUtils_ViewportCameraAreaGatherer__std_vector_Qt3DRender_Render_PickingUtils_ViewportCameraAreaDetails": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render12PickingUtils26ViewportCameraAreaGathererC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils26ViewportCameraAreaGatherer14m_targetCamera": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils26ViewportCameraAreaGatherer14m_targetCamera": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QQuickImagineStyle(CuteMixin, metaclass=MetaCute):
   can call so far, 12 names in all: 'metaObject', 'tr',
   'qmlAttachedProperties', 'path', 'setPath', 'inheritPath', 'propagatePath',
   'resetPath', 'url', 'pathChanged', 'attachedParentChange', 'init'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickImagineStyle that Python can read are attributes, 2 in all:
+  'm_explicitPath', 'm_path'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -178,12 +182,37 @@ class QQuickImagineStyle(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickImagineStyle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_explicitPath = Field()
+  m_path = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_explicitPath.GET
+  def _getM_explicitPath(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImagineStyle::m_explicitPath'.
+    """
+    #  reads the data member bool QQuickImagineStyle::m_explicitPath
+    return self.uglySide.call(
+        'ritual_get_18QQuickImagineStyle14m_explicitPath',
+    )
+
+  @m_path.GET
+  def _getM_path(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickImagineStyle::m_path'.
+    """
+    #  reads the data member QString QQuickImagineStyle::m_path
+    return self.uglySide.call('ritual_get_18QQuickImagineStyle6m_path')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -240,6 +269,30 @@ class QQuickImagineStyle(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_explicitPath.SET
+  def _setM_explicitPath(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImagineStyle::m_explicitPath'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_explicitPath', value, bool)
+    #  writes the data member bool QQuickImagineStyle::m_explicitPath
+    self.uglySide.call(
+        'ritual_set_18QQuickImagineStyle14m_explicitPath', value,
+    )
+
+  @m_path.SET
+  def _setM_path(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickImagineStyle::m_path'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_path', value, str)
+    #  writes the data member QString QQuickImagineStyle::m_path
+    self.uglySide.call('ritual_set_18QQuickImagineStyle6m_path', value)
 
   @overload(str)
   def setPath(self, path: str) -> None:

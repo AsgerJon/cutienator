@@ -306,3 +306,189 @@ void ritual_drop_Qt3DRender_QRenderAspectPrivate__std_vector_Qt3DCore_QAspectJob
     std::vector<Qt3DCore::QAspectJobPtr> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qsceneimporter_p.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qrenderplugin_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member Render::NodeManagers *
+//      Qt3DRender::QRenderAspectPrivate::m_nodeManagers
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender20QRenderAspectPrivate14m_nodeManagers(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return self->m_nodeManagers;
+}
+
+//  writes the data member Render::NodeManagers *
+//      Qt3DRender::QRenderAspectPrivate::m_nodeManagers
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate14m_nodeManagers(
+    Qt3DRender::QRenderAspectPrivate *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_nodeManagers = value;
+}
+
+//  reads the data member Render::AbstractRenderer *
+//      Qt3DRender::QRenderAspectPrivate::m_renderer
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::AbstractRenderer *ritual_get_10Qt3DRender20QRenderAspectPrivate10m_renderer(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member Render::AbstractRenderer *
+//      Qt3DRender::QRenderAspectPrivate::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate10m_renderer(
+    Qt3DRender::QRenderAspectPrivate *self,
+    Qt3DRender::Render::AbstractRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::QRenderAspectPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender20QRenderAspectPrivate13m_initialized(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool
+//      Qt3DRender::QRenderAspectPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate13m_initialized(
+    Qt3DRender::QRenderAspectPrivate *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+//  reads the data member const bool
+//      Qt3DRender::QRenderAspectPrivate::m_renderAfterJobs
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender20QRenderAspectPrivate17m_renderAfterJobs(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return self->m_renderAfterJobs;
+}
+
+//  reads the data member bool
+//      Qt3DRender::QRenderAspectPrivate::m_sceneImportersLoaded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender20QRenderAspectPrivate22m_sceneImportersLoaded(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return self->m_sceneImportersLoaded;
+}
+
+//  writes the data member bool
+//      Qt3DRender::QRenderAspectPrivate::m_sceneImportersLoaded
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate22m_sceneImportersLoaded(
+    Qt3DRender::QRenderAspectPrivate *self,
+    bool value) {
+  self->m_sceneImportersLoaded = value;
+}
+
+//  reads the data member QList<QSceneImporter *>
+//      Qt3DRender::QRenderAspectPrivate::m_sceneImporters
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QSceneImporter *> *ritual_get_10Qt3DRender20QRenderAspectPrivate16m_sceneImporters(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return &self->m_sceneImporters;
+}
+
+//  writes the data member QList<QSceneImporter *>
+//      Qt3DRender::QRenderAspectPrivate::m_sceneImporters
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate16m_sceneImporters(
+    Qt3DRender::QRenderAspectPrivate *self,
+    const QList<Qt3DRender::QSceneImporter *> *value) {
+  self->m_sceneImporters = *value;
+}
+
+//  reads the data member QList<QString>
+//      Qt3DRender::QRenderAspectPrivate::m_loadedPlugins
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_10Qt3DRender20QRenderAspectPrivate15m_loadedPlugins(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return &self->m_loadedPlugins;
+}
+
+//  writes the data member QList<QString>
+//      Qt3DRender::QRenderAspectPrivate::m_loadedPlugins
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate15m_loadedPlugins(
+    Qt3DRender::QRenderAspectPrivate *self,
+    const QList<QString> *value) {
+  self->m_loadedPlugins = *value;
+}
+
+//  reads the data member QList<Render::QRenderPlugin *>
+//      Qt3DRender::QRenderAspectPrivate::m_renderPlugins
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::Render::QRenderPlugin *> *ritual_get_10Qt3DRender20QRenderAspectPrivate15m_renderPlugins(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return &self->m_renderPlugins;
+}
+
+//  writes the data member QList<Render::QRenderPlugin *>
+//      Qt3DRender::QRenderAspectPrivate::m_renderPlugins
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate15m_renderPlugins(
+    Qt3DRender::QRenderAspectPrivate *self,
+    const QList<Qt3DRender::Render::QRenderPlugin *> *value) {
+  self->m_renderPlugins = *value;
+}
+
+//  reads the data member Render::OffscreenSurfaceHelper *
+//      Qt3DRender::QRenderAspectPrivate::m_offscreenHelper
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::OffscreenSurfaceHelper *ritual_get_10Qt3DRender20QRenderAspectPrivate17m_offscreenHelper(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return self->m_offscreenHelper;
+}
+
+//  writes the data member Render::OffscreenSurfaceHelper *
+//      Qt3DRender::QRenderAspectPrivate::m_offscreenHelper
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate17m_offscreenHelper(
+    Qt3DRender::QRenderAspectPrivate *self,
+    Qt3DRender::Render::OffscreenSurfaceHelper *value) {
+  self->m_offscreenHelper = value;
+}
+
+//  reads the data member QScreen *
+//      Qt3DRender::QRenderAspectPrivate::m_screen
+extern "C" Q_DECL_EXPORT
+QScreen *ritual_get_10Qt3DRender20QRenderAspectPrivate8m_screen(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return self->m_screen;
+}
+
+//  writes the data member QScreen *
+//      Qt3DRender::QRenderAspectPrivate::m_screen
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate8m_screen(
+    Qt3DRender::QRenderAspectPrivate *self,
+    QScreen *value) {
+  self->m_screen = value;
+}
+
+//  reads the data member QRenderAspect::SubmissionType
+//      Qt3DRender::QRenderAspectPrivate::m_submissionType
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderAspect::SubmissionType ritual_get_10Qt3DRender20QRenderAspectPrivate16m_submissionType(
+    Qt3DRender::QRenderAspectPrivate *self) {
+  return self->m_submissionType;
+}
+
+//  writes the data member QRenderAspect::SubmissionType
+//      Qt3DRender::QRenderAspectPrivate::m_submissionType
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderAspectPrivate16m_submissionType(
+    Qt3DRender::QRenderAspectPrivate *self,
+    Qt3DRender::QRenderAspect::SubmissionType value) {
+  self->m_submissionType = value;
+}

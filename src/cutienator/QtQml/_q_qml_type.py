@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -151,7 +153,9 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QQmlType::SingletonInstanceInfo yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 1 way; see '__init__'. The data members of Qt's
+    QQmlType::SingletonInstanceInfo that Python can read are attributes, 2 in
+    all: 'typeName', 'url'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -197,6 +201,14 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlType::SingletonInstanceInfo, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    typeName = Field()
+    url = Field()
 
     #  Virtual Variables
 
@@ -204,9 +216,73 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @typeName.GET
+    def _getTypeName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QQmlType::SingletonInstanceInfo::typeName' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlType::SingletonInstanceInfo. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      QQmlType::SingletonInstanceInfo::typeName
+      address = self.uglySide.call(
+          'ritual_get_8QQmlType21SingletonInstanceInfo8typeName',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @url.GET
+    def _getUrl(self) -> QUrl:
+      """
+      Reads Qt's data member 'QUrl QQmlType::SingletonInstanceInfo::url' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQmlType::SingletonInstanceInfo. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QUrl QQmlType::SingletonInstanceInfo::url
+      address = self.uglySide.call(
+          'ritual_get_8QQmlType21SingletonInstanceInfo3url',
+      )
+      from ..QtCore import QUrl
+      return QUrl._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @typeName.SET
+    def _setTypeName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QQmlType::SingletonInstanceInfo::typeName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('typeName', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QQmlType::SingletonInstanceInfo::typeName
+      self.uglySide.call(
+          'ritual_set_8QQmlType21SingletonInstanceInfo8typeName',
+          self._valueOf(value),
+      )
+
+    @url.SET
+    def _setUrl(self, value: QUrl) -> None:
+      """
+      Writes Qt's data member 'QUrl QQmlType::SingletonInstanceInfo::url'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QUrl
+      if not isinstance(value, QUrl):
+        raise TypeException('url', value, QUrl)
+      #  writes the data member QUrl QQmlType::SingletonInstanceInfo::url
+      self.uglySide.call(
+          'ritual_set_8QQmlType21SingletonInstanceInfo3url',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1729,6 +1805,17 @@ class QQmlType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlType:
+    """
+    Gives a new QQmlType made by Qt's copy constructor: a C++ QQmlType of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QQmlType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlType:
+    """As '__copy__': C++ copies a QQmlType whole."""
+    return QQmlType(self)
 
   @overload(THIS)
   def __eq__(self, b: QQmlType) -> bool:

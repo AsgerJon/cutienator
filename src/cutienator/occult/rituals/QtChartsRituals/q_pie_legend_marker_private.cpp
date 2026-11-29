@@ -350,3 +350,56 @@ void ritual_own_ZN23QPieLegendMarkerPrivate7updatedEv(
 }
 
 #endif  // QT_CONFIG(charts_pie_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_pie_chart)
+
+//  reads the data member QPieLegendMarker * QPieLegendMarkerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QPieLegendMarker *ritual_get_23QPieLegendMarkerPrivate5q_ptr(
+    QPieLegendMarkerPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QPieLegendMarker * QPieLegendMarkerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPieLegendMarkerPrivate5q_ptr(
+    QPieLegendMarkerPrivate *self,
+    QPieLegendMarker *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QPieSeries * QPieLegendMarkerPrivate::m_series
+extern "C" Q_DECL_EXPORT
+QPieSeries *ritual_get_23QPieLegendMarkerPrivate8m_series(
+    QPieLegendMarkerPrivate *self) {
+  return self->m_series;
+}
+
+//  writes the data member QPieSeries * QPieLegendMarkerPrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPieLegendMarkerPrivate8m_series(
+    QPieLegendMarkerPrivate *self,
+    QPieSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member QPieSlice * QPieLegendMarkerPrivate::m_slice
+extern "C" Q_DECL_EXPORT
+QPieSlice *ritual_get_23QPieLegendMarkerPrivate7m_slice(
+    QPieLegendMarkerPrivate *self) {
+  return self->m_slice;
+}
+
+//  writes the data member QPieSlice * QPieLegendMarkerPrivate::m_slice
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPieLegendMarkerPrivate7m_slice(
+    QPieLegendMarkerPrivate *self,
+    QPieSlice *value) {
+  self->m_slice = value;
+}
+
+#endif  // QT_CONFIG(charts_pie_chart)

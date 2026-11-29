@@ -16,10 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -53,6 +56,9 @@ class QOpenGLEngineSharedShaders(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 6 names in all: 'snippetNameStr',
   'simpleProgram', 'blitProgram', 'findProgramInCache', 'shadersForContext',
   'cleanupCustomStage'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QOpenGLEngineSharedShaders that Python can read
+  are attributes, 3 in all: 'blitShaderProg', 'simpleShaderProg',
+  'cachedPrograms'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -236,6 +242,14 @@ class QOpenGLEngineSharedShaders(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLEngineSharedShaders, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  blitShaderProg = Field()
+  simpleShaderProg = Field()
+  cachedPrograms = Field()
 
   #  Virtual Variables
 
@@ -243,9 +257,112 @@ class QOpenGLEngineSharedShaders(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @blitShaderProg.GET
+  def _getBlitShaderProg(self) -> Optional[QOpenGLShaderProgram]:
+    """
+    Reads Qt's data member 'QOpenGLShaderProgram *
+    QOpenGLEngineSharedShaders::blitShaderProg'.
+    """
+    #  reads the data member QOpenGLShaderProgram *
+    #      QOpenGLEngineSharedShaders::blitShaderProg
+    address = self.uglySide.call(
+        'ritual_get_26QOpenGLEngineSharedShaders14blitShaderProg',
+    )
+    from . import QOpenGLShaderProgram
+    return QOpenGLShaderProgram._cuteAt(address)
+
+  @simpleShaderProg.GET
+  def _getSimpleShaderProg(self) -> Optional[QOpenGLShaderProgram]:
+    """
+    Reads Qt's data member 'QOpenGLShaderProgram *
+    QOpenGLEngineSharedShaders::simpleShaderProg'.
+    """
+    #  reads the data member QOpenGLShaderProgram *
+    #      QOpenGLEngineSharedShaders::simpleShaderProg
+    address = self.uglySide.call(
+        'ritual_get_26QOpenGLEngineSharedShaders16simpleShaderProg',
+    )
+    from . import QOpenGLShaderProgram
+    return QOpenGLShaderProgram._cuteAt(address)
+
+  @cachedPrograms.GET
+  def _getCachedPrograms(self) -> QList[QOpenGLEngineShaderProg]:
+    """
+    Reads Qt's data member 'QList<QOpenGLEngineShaderProg *>
+    QOpenGLEngineSharedShaders::cachedPrograms' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QOpenGLEngineSharedShaders. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QOpenGLEngineShaderProg *>
+    #      QOpenGLEngineSharedShaders::cachedPrograms
+    address = self.uglySide.call(
+        'ritual_get_26QOpenGLEngineSharedShaders14cachedPrograms',
+    )
+    from . import QOpenGLEngineShaderProg
+    return QList[QOpenGLEngineShaderProg]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @blitShaderProg.SET
+  def _setBlitShaderProg(self, value: QOpenGLShaderProgram) -> None:
+    """
+    Writes Qt's data member 'QOpenGLShaderProgram *
+    QOpenGLEngineSharedShaders::blitShaderProg'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLShaderProgram
+    if not isinstance(value, (QOpenGLShaderProgram, NoneType)):
+      raise TypeException(
+          'blitShaderProg', value, QOpenGLShaderProgram, NoneType)
+    #  writes the data member QOpenGLShaderProgram *
+    #      QOpenGLEngineSharedShaders::blitShaderProg
+    self.uglySide.call(
+        'ritual_set_26QOpenGLEngineSharedShaders14blitShaderProg',
+        self._addressOf(value),
+    )
+
+  @simpleShaderProg.SET
+  def _setSimpleShaderProg(self, value: QOpenGLShaderProgram) -> None:
+    """
+    Writes Qt's data member 'QOpenGLShaderProgram *
+    QOpenGLEngineSharedShaders::simpleShaderProg'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLShaderProgram
+    if not isinstance(value, (QOpenGLShaderProgram, NoneType)):
+      raise TypeException(
+          'simpleShaderProg', value, QOpenGLShaderProgram, NoneType)
+    #  writes the data member QOpenGLShaderProgram *
+    #      QOpenGLEngineSharedShaders::simpleShaderProg
+    self.uglySide.call(
+        'ritual_set_26QOpenGLEngineSharedShaders16simpleShaderProg',
+        self._addressOf(value),
+    )
+
+  @cachedPrograms.SET
+  def _setCachedPrograms(
+      self,
+      value: QList[QOpenGLEngineShaderProg],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QOpenGLEngineShaderProg *>
+    QOpenGLEngineSharedShaders::cachedPrograms'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLEngineShaderProg
+    if isinstance(value, (list, tuple)):
+      value = QList[QOpenGLEngineShaderProg](value)
+    if not isinstance(value, QList[QOpenGLEngineShaderProg]):
+      raise TypeException(
+          'cachedPrograms', value, QList[QOpenGLEngineShaderProg])
+    #  writes the data member QList<QOpenGLEngineShaderProg *>
+    #      QOpenGLEngineSharedShaders::cachedPrograms
+    self.uglySide.call(
+        'ritual_set_26QOpenGLEngineSharedShaders14cachedPrograms',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

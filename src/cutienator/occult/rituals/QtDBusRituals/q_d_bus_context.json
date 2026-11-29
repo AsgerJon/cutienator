@@ -18,6 +18,9 @@
     ],
     "ritual_ZNK12QDBusContext14sendErrorReplyEN10QDBusError9ErrorTypeERK7QString": [
       "nothing", "address", "int", "text"
-    ]
+    ],
+    "ritual_ZN12QDBusContextC1ERKS_": ["address", "address"],
+    "ritual_get_12QDBusContext5d_ptr": ["address", "address"],
+    "ritual_set_12QDBusContext5d_ptr": ["nothing", "address", "address"]
   }
 }

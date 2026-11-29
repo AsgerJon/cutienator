@@ -5,6 +5,8 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV44Heap15CallContextDataD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV44Heap15CallContextDataD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV44Heap15CallContextDataC1Ev": ["address"],
+    "ritual_ZN3QV44Heap15CallContextDataC1ERKS1_": ["address", "address"]
   }
 }

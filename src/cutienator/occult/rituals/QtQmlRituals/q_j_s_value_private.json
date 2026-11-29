@@ -78,6 +78,8 @@
     ],
     "ritual_ZN15QJSValuePrivate9doublePtrEy": [
       "address", "unsigned long long"
-    ]
+    ],
+    "ritual_ZN15QJSValuePrivateC1Ev": ["address"],
+    "ritual_ZN15QJSValuePrivateC1ERKS_": ["address", "address"]
   }
 }

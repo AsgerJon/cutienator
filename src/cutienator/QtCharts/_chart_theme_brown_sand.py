@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -36,7 +37,7 @@ class ChartThemeBrownSand(ChartTheme):
   -----------
 
   No function of Qt's ChartThemeBrownSand yet. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +101,18 @@ class ChartThemeBrownSand(ChartTheme):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ChartThemeBrownSand:
+    """
+    Gives a new ChartThemeBrownSand made by Qt's copy constructor: a C++
+    ChartThemeBrownSand of its own, which Python owns, holding what this one
+    holds.
+    """
+    return ChartThemeBrownSand(self)
+
+  def __deepcopy__(self, memo: dict) -> ChartThemeBrownSand:
+    """As '__copy__': C++ copies a ChartThemeBrownSand whole."""
+    return ChartThemeBrownSand(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +130,29 @@ class ChartThemeBrownSand(ChartTheme):
     #  ChartThemeBrownSand::ChartThemeBrownSand()
     self._noteCreation(ChartThemeBrownSand, lambda: Rituals.call(
         'ritual_ZN19ChartThemeBrownSandC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ChartThemeBrownSand) -> None:
+    """
+    Notes what was given, for Qt's
+    'ChartThemeBrownSand::ChartThemeBrownSand(const ChartThemeBrownSand
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/chartthemebrownsand.html#ChartThemeBrownSand
+
+    Parameters
+    ----------
+
+    other : ChartThemeBrownSand
+      Passed on as a value: Qt reads the C++ ChartThemeBrownSand, which stays
+      Python's own.
+    """
+    #  ChartThemeBrownSand::ChartThemeBrownSand(const ChartThemeBrownSand
+    #      &other)
+    self._noteCreation(ChartThemeBrownSand, lambda: Rituals.call(
+        'ritual_ZN19ChartThemeBrownSandC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

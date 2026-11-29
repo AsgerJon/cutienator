@@ -23,3 +23,64 @@ void ritual_ZN5HPack16PrefixTableEntryD1Ev(HPack::PrefixTableEntry *self) {
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  HPack::PrefixTableEntry::PrefixTableEntry(const HPack::PrefixTableEntry
+//      &other)
+extern "C" Q_DECL_EXPORT
+HPack::PrefixTableEntry *ritual_ZN5HPack16PrefixTableEntryC1ERKS0_(
+    const HPack::PrefixTableEntry *other) {
+  return new HPack::PrefixTableEntry(*other);
+}
+
+//  reads the data member quint32 HPack::PrefixTableEntry::bitLength
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5HPack16PrefixTableEntry9bitLength(
+    HPack::PrefixTableEntry *self) {
+  return self->bitLength;
+}
+
+//  writes the data member quint32 HPack::PrefixTableEntry::bitLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack16PrefixTableEntry9bitLength(
+    HPack::PrefixTableEntry *self,
+    quint32 value) {
+  self->bitLength = value;
+}
+
+//  reads the data member quint32 HPack::PrefixTableEntry::nextTable
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5HPack16PrefixTableEntry9nextTable(
+    HPack::PrefixTableEntry *self) {
+  return self->nextTable;
+}
+
+//  writes the data member quint32 HPack::PrefixTableEntry::nextTable
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack16PrefixTableEntry9nextTable(
+    HPack::PrefixTableEntry *self,
+    quint32 value) {
+  self->nextTable = value;
+}
+
+//  reads the data member quint32 HPack::PrefixTableEntry::byteValue
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5HPack16PrefixTableEntry9byteValue(
+    HPack::PrefixTableEntry *self) {
+  return self->byteValue;
+}
+
+//  writes the data member quint32 HPack::PrefixTableEntry::byteValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack16PrefixTableEntry9byteValue(
+    HPack::PrefixTableEntry *self,
+    quint32 value) {
+  self->byteValue = value;
+}
+
+#endif  // QT_CONFIG(http)

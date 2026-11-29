@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QMetaObject, QObject
 from . import QSoundEffect, QSoundEffectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -63,7 +65,12 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
   'setLoopCount', 'loopsRemaining', 'volume', 'setVolume', 'muted',
   'setMuted', 'play', 'stop', 'playing', 'setStatus', 'formatIsSupported',
   'setResolvedAudioDevice', 'resolveAudioDevice', 'setLoopsRemaining'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QtMultimediaPrivate::QSoundEffectPrivateWithPlayer that Python can read are
+  attributes, 11 in all: 'q_ptr', 'm_audioDevice', 'm_resolvedAudioDevice',
+  'm_voiceFinishedConnection', 'm_loopsRemaining', 'm_volume', 'm_muted',
+  'm_loopCount', 'm_playPending', 'm_status', 'm_defaultAudioDevice'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -177,12 +184,200 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  QtMultimediaPrivate::QSoundEffectPrivateWithPlayer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_audioDevice = Field()
+  m_resolvedAudioDevice = Field()
+  m_voiceFinishedConnection = Field()
+  m_loopsRemaining = Field()
+  m_volume = Field()
+  m_muted = Field()
+  m_loopCount = Field()
+  m_playPending = Field()
+  m_status = Field()
+  m_defaultAudioDevice = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QSoundEffect]:
+    """
+    Reads Qt's data member 'QSoundEffect *
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::q_ptr'.
+    """
+    #  reads the data member QSoundEffect *
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer5q_'
+        'ptr',
+    )
+    return QSoundEffect._cuteAt(address)
+
+  @m_audioDevice.GET
+  def _getM_audioDevice(self) -> QAudioDevice:
+    """
+    Reads Qt's data member 'QAudioDevice
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_audioDevice' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAudioDevice
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_audioDevice
+    address = self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer13m'
+        '_audioDevice',
+    )
+    from . import QAudioDevice
+    return QAudioDevice._cuteInside(address, self)
+
+  @m_resolvedAudioDevice.GET
+  def _getM_resolvedAudioDevice(self) -> QAudioDevice:
+    """
+    Reads Qt's data member 'QAudioDevice
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_resolvedAudioDevice'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAudioDevice
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::
+    #      m_resolvedAudioDevice
+    address = self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer21m'
+        '_resolvedAudioDevice',
+    )
+    from . import QAudioDevice
+    return QAudioDevice._cuteInside(address, self)
+
+  @m_voiceFinishedConnection.GET
+  def _getM_voiceFinishedConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_voiceFinishedConnection'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::
+    #      m_voiceFinishedConnection
+    address = self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer25m'
+        '_voiceFinishedConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_loopsRemaining.GET
+  def _getM_loopsRemaining(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_loopsRemaining'.
+    """
+    #  reads the data member int
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::
+    #      m_loopsRemaining
+    return self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer16m'
+        '_loopsRemaining',
+    )
+
+  @m_volume.GET
+  def _getM_volume(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_volume'.
+    """
+    #  reads the data member float
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_volume
+    return self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_'
+        'volume',
+    )
+
+  @m_muted.GET
+  def _getM_muted(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_muted'.
+    """
+    #  reads the data member bool
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_muted
+    return self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer7m_'
+        'muted',
+    )
+
+  @m_loopCount.GET
+  def _getM_loopCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_loopCount'.
+    """
+    #  reads the data member int
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_loopCount
+    return self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer11m'
+        '_loopCount',
+    )
+
+  @m_playPending.GET
+  def _getM_playPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_playPending'.
+    """
+    #  reads the data member bool
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_playPending
+    return self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer13m'
+        '_playPending',
+    )
+
+  @m_status.GET
+  def _getM_status(self) -> QSoundEffect.Status:
+    """
+    Reads Qt's data member 'QSoundEffect::Status
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_status'.
+    """
+    #  reads the data member QSoundEffect::Status
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_status
+    return QSoundEffect.Status(self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_'
+        'status',
+    ))
+
+  @m_defaultAudioDevice.GET
+  def _getM_defaultAudioDevice(self) -> QAudioDevice:
+    """
+    Reads Qt's data member 'QAudioDevice
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_defaultAudioDevice'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAudioDevice
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::
+    #      m_defaultAudioDevice
+    address = self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer20m'
+        '_defaultAudioDevice',
+    )
+    from . import QAudioDevice
+    return QAudioDevice._cuteInside(address, self)
 
   def audioDevice(self) -> QAudioDevice:
     """
@@ -309,6 +504,204 @@ class QSoundEffectPrivateWithPlayer(QObject, QSoundEffectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QSoundEffect) -> None:
+    """
+    Writes Qt's data member 'QSoundEffect *
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::q_ptr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSoundEffect, NoneType)):
+      raise TypeException('q_ptr', value, QSoundEffect, NoneType)
+    #  writes the data member QSoundEffect *
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::q_ptr
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer5q_'
+        'ptr',
+        self._addressOf(value),
+    )
+
+  @m_audioDevice.SET
+  def _setM_audioDevice(self, value: QAudioDevice) -> None:
+    """
+    Writes Qt's data member 'QAudioDevice
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_audioDevice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAudioDevice
+    if not isinstance(value, QAudioDevice):
+      raise TypeException('m_audioDevice', value, QAudioDevice)
+    #  writes the data member QAudioDevice
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_audioDevice
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer13m'
+        '_audioDevice',
+        self._valueOf(value),
+    )
+
+  @m_resolvedAudioDevice.SET
+  def _setM_resolvedAudioDevice(self, value: QAudioDevice) -> None:
+    """
+    Writes Qt's data member 'QAudioDevice
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_resolvedAudioDevice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAudioDevice
+    if not isinstance(value, QAudioDevice):
+      raise TypeException('m_resolvedAudioDevice', value, QAudioDevice)
+    #  writes the data member QAudioDevice
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::
+    #      m_resolvedAudioDevice
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer21m'
+        '_resolvedAudioDevice',
+        self._valueOf(value),
+    )
+
+  @m_voiceFinishedConnection.SET
+  def _setM_voiceFinishedConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_voiceFinishedConnection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_voiceFinishedConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::
+    #      m_voiceFinishedConnection
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer25m'
+        '_voiceFinishedConnection',
+        self._valueOf(value),
+    )
+
+  @m_loopsRemaining.SET
+  def _setM_loopsRemaining(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_loopsRemaining'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_loopsRemaining', value, int)
+    #  writes the data member int
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::
+    #      m_loopsRemaining
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer16m'
+        '_loopsRemaining',
+        value,
+    )
+
+  @m_volume.SET
+  def _setM_volume(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_volume'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_volume', value, int, float)
+    #  writes the data member float
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_volume
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_'
+        'volume',
+        value,
+    )
+
+  @m_muted.SET
+  def _setM_muted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_muted'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_muted', value, bool)
+    #  writes the data member bool
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_muted
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer7m_'
+        'muted',
+        value,
+    )
+
+  @m_loopCount.SET
+  def _setM_loopCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_loopCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_loopCount', value, int)
+    #  writes the data member int
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_loopCount
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer11m'
+        '_loopCount',
+        value,
+    )
+
+  @m_playPending.SET
+  def _setM_playPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_playPending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_playPending', value, bool)
+    #  writes the data member bool
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_playPending
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer13m'
+        '_playPending',
+        value,
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: QSoundEffect.Status) -> None:
+    """
+    Writes Qt's data member 'QSoundEffect::Status
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_status'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSoundEffect.Status):
+      raise TypeException('m_status', value, QSoundEffect.Status)
+    #  writes the data member QSoundEffect::Status
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_status
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_'
+        'status',
+        value.value,
+    )
+
+  @m_defaultAudioDevice.SET
+  def _setM_defaultAudioDevice(self, value: QAudioDevice) -> None:
+    """
+    Writes Qt's data member 'QAudioDevice
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_defaultAudioDevice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAudioDevice
+    if not isinstance(value, QAudioDevice):
+      raise TypeException('m_defaultAudioDevice', value, QAudioDevice)
+    #  writes the data member QAudioDevice
+    #      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::
+    #      m_defaultAudioDevice
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer20m'
+        '_defaultAudioDevice',
+        self._valueOf(value),
+    )
 
   @overload(QAudioDevice)
   def setAudioDevice(self, device: QAudioDevice) -> bool:

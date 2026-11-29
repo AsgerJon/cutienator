@@ -8,6 +8,10 @@
     "ritual_ZNK10QtTaskTree19QProcessTaskDeleterclEP8QProcess": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10QtTaskTree19QProcessTaskDeleterD1Ev": ["nothing", "address"]
+    "ritual_ZN10QtTaskTree19QProcessTaskDeleterD1Ev": ["nothing", "address"],
+    "ritual_ZN10QtTaskTree19QProcessTaskDeleterC1Ev": ["address"],
+    "ritual_ZN10QtTaskTree19QProcessTaskDeleterC1ERKS0_": [
+      "address", "address"
+    ]
   }
 }

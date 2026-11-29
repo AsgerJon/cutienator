@@ -13,3 +13,71 @@ void ritual_ZN8QSSGMesh4Mesh12TargetBufferD1Ev(
     QSSGMesh::Mesh::TargetBuffer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qlist.h>
+
+//  QSSGMesh::Mesh::TargetBuffer::TargetBuffer()
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::TargetBuffer *ritual_ZN8QSSGMesh4Mesh12TargetBufferC1Ev() {
+  return new QSSGMesh::Mesh::TargetBuffer();
+}
+
+//  QSSGMesh::Mesh::TargetBuffer::TargetBuffer(const
+//      QSSGMesh::Mesh::TargetBuffer &other)
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::TargetBuffer *ritual_ZN8QSSGMesh4Mesh12TargetBufferC1ERKS1_(
+    const QSSGMesh::Mesh::TargetBuffer *other) {
+  return new QSSGMesh::Mesh::TargetBuffer(*other);
+}
+
+//  reads the data member quint32 QSSGMesh::Mesh::TargetBuffer::numTargets
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QSSGMesh4Mesh12TargetBuffer10numTargets(
+    QSSGMesh::Mesh::TargetBuffer *self) {
+  return self->numTargets;
+}
+
+//  writes the data member quint32 QSSGMesh::Mesh::TargetBuffer::numTargets
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh12TargetBuffer10numTargets(
+    QSSGMesh::Mesh::TargetBuffer *self,
+    quint32 value) {
+  self->numTargets = value;
+}
+
+//  reads the data member QVector<VertexBufferEntry>
+//      QSSGMesh::Mesh::TargetBuffer::entries
+extern "C" Q_DECL_EXPORT
+QList<QSSGMesh::Mesh::VertexBufferEntry> *ritual_get_8QSSGMesh4Mesh12TargetBuffer7entries(
+    QSSGMesh::Mesh::TargetBuffer *self) {
+  return &self->entries;
+}
+
+//  writes the data member QVector<VertexBufferEntry>
+//      QSSGMesh::Mesh::TargetBuffer::entries
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh12TargetBuffer7entries(
+    QSSGMesh::Mesh::TargetBuffer *self,
+    const QList<QSSGMesh::Mesh::VertexBufferEntry> *value) {
+  self->entries = *value;
+}
+
+//  reads the data member QByteArray QSSGMesh::Mesh::TargetBuffer::data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_8QSSGMesh4Mesh12TargetBuffer4data(
+    QSSGMesh::Mesh::TargetBuffer *self) {
+  return &self->data;
+}
+
+//  writes the data member QByteArray QSSGMesh::Mesh::TargetBuffer::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh12TargetBuffer4data(
+    QSSGMesh::Mesh::TargetBuffer *self,
+    const QByteArray *value) {
+  self->data = *value;
+}

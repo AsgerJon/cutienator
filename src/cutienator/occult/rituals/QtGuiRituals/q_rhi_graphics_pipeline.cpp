@@ -533,3 +533,358 @@ QRhiResource::Type ritual_own_ZNK20QRhiGraphicsPipeline12resourceTypeEv(
     const QRhiGraphicsPipeline *self) {
   return self->QRhiGraphicsPipeline::resourceType();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Flags QRhiGraphicsPipeline::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QRhiGraphicsPipeline7m_flags(QRhiGraphicsPipeline *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member Flags QRhiGraphicsPipeline::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline7m_flags(
+    QRhiGraphicsPipeline *self,
+    int value) {
+  self->m_flags = QFlags<QRhiGraphicsPipeline::Flag>::fromInt(value);
+}
+
+//  reads the data member Topology QRhiGraphicsPipeline::m_topology
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline::Topology ritual_get_20QRhiGraphicsPipeline10m_topology(
+    QRhiGraphicsPipeline *self) {
+  return self->m_topology;
+}
+
+//  writes the data member Topology QRhiGraphicsPipeline::m_topology
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline10m_topology(
+    QRhiGraphicsPipeline *self,
+    QRhiGraphicsPipeline::Topology value) {
+  self->m_topology = value;
+}
+
+//  reads the data member CullMode QRhiGraphicsPipeline::m_cullMode
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline::CullMode ritual_get_20QRhiGraphicsPipeline10m_cullMode(
+    QRhiGraphicsPipeline *self) {
+  return self->m_cullMode;
+}
+
+//  writes the data member CullMode QRhiGraphicsPipeline::m_cullMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline10m_cullMode(
+    QRhiGraphicsPipeline *self,
+    QRhiGraphicsPipeline::CullMode value) {
+  self->m_cullMode = value;
+}
+
+//  reads the data member FrontFace QRhiGraphicsPipeline::m_frontFace
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline::FrontFace ritual_get_20QRhiGraphicsPipeline11m_frontFace(
+    QRhiGraphicsPipeline *self) {
+  return self->m_frontFace;
+}
+
+//  writes the data member FrontFace QRhiGraphicsPipeline::m_frontFace
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline11m_frontFace(
+    QRhiGraphicsPipeline *self,
+    QRhiGraphicsPipeline::FrontFace value) {
+  self->m_frontFace = value;
+}
+
+//  reads the data member bool QRhiGraphicsPipeline::m_depthTest
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QRhiGraphicsPipeline11m_depthTest(
+    QRhiGraphicsPipeline *self) {
+  return self->m_depthTest;
+}
+
+//  writes the data member bool QRhiGraphicsPipeline::m_depthTest
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline11m_depthTest(
+    QRhiGraphicsPipeline *self,
+    bool value) {
+  self->m_depthTest = value;
+}
+
+//  reads the data member bool QRhiGraphicsPipeline::m_depthWrite
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QRhiGraphicsPipeline12m_depthWrite(
+    QRhiGraphicsPipeline *self) {
+  return self->m_depthWrite;
+}
+
+//  writes the data member bool QRhiGraphicsPipeline::m_depthWrite
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline12m_depthWrite(
+    QRhiGraphicsPipeline *self,
+    bool value) {
+  self->m_depthWrite = value;
+}
+
+//  reads the data member bool QRhiGraphicsPipeline::m_depthClamp
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QRhiGraphicsPipeline12m_depthClamp(
+    QRhiGraphicsPipeline *self) {
+  return self->m_depthClamp;
+}
+
+//  writes the data member bool QRhiGraphicsPipeline::m_depthClamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline12m_depthClamp(
+    QRhiGraphicsPipeline *self,
+    bool value) {
+  self->m_depthClamp = value;
+}
+
+//  reads the data member CompareOp QRhiGraphicsPipeline::m_depthOp
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline::CompareOp ritual_get_20QRhiGraphicsPipeline9m_depthOp(
+    QRhiGraphicsPipeline *self) {
+  return self->m_depthOp;
+}
+
+//  writes the data member CompareOp QRhiGraphicsPipeline::m_depthOp
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline9m_depthOp(
+    QRhiGraphicsPipeline *self,
+    QRhiGraphicsPipeline::CompareOp value) {
+  self->m_depthOp = value;
+}
+
+//  reads the data member bool QRhiGraphicsPipeline::m_stencilTest
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QRhiGraphicsPipeline13m_stencilTest(
+    QRhiGraphicsPipeline *self) {
+  return self->m_stencilTest;
+}
+
+//  writes the data member bool QRhiGraphicsPipeline::m_stencilTest
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline13m_stencilTest(
+    QRhiGraphicsPipeline *self,
+    bool value) {
+  self->m_stencilTest = value;
+}
+
+//  reads the data member StencilOpState QRhiGraphicsPipeline::m_stencilFront
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline::StencilOpState *ritual_get_20QRhiGraphicsPipeline14m_stencilFront(
+    QRhiGraphicsPipeline *self) {
+  return &self->m_stencilFront;
+}
+
+//  writes the data member StencilOpState
+//      QRhiGraphicsPipeline::m_stencilFront
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline14m_stencilFront(
+    QRhiGraphicsPipeline *self,
+    const QRhiGraphicsPipeline::StencilOpState *value) {
+  self->m_stencilFront = *value;
+}
+
+//  reads the data member StencilOpState QRhiGraphicsPipeline::m_stencilBack
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline::StencilOpState *ritual_get_20QRhiGraphicsPipeline13m_stencilBack(
+    QRhiGraphicsPipeline *self) {
+  return &self->m_stencilBack;
+}
+
+//  writes the data member StencilOpState QRhiGraphicsPipeline::m_stencilBack
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline13m_stencilBack(
+    QRhiGraphicsPipeline *self,
+    const QRhiGraphicsPipeline::StencilOpState *value) {
+  self->m_stencilBack = *value;
+}
+
+//  reads the data member quint32 QRhiGraphicsPipeline::m_stencilReadMask
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_20QRhiGraphicsPipeline17m_stencilReadMask(
+    QRhiGraphicsPipeline *self) {
+  return self->m_stencilReadMask;
+}
+
+//  writes the data member quint32 QRhiGraphicsPipeline::m_stencilReadMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline17m_stencilReadMask(
+    QRhiGraphicsPipeline *self,
+    quint32 value) {
+  self->m_stencilReadMask = value;
+}
+
+//  reads the data member quint32 QRhiGraphicsPipeline::m_stencilWriteMask
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_20QRhiGraphicsPipeline18m_stencilWriteMask(
+    QRhiGraphicsPipeline *self) {
+  return self->m_stencilWriteMask;
+}
+
+//  writes the data member quint32 QRhiGraphicsPipeline::m_stencilWriteMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline18m_stencilWriteMask(
+    QRhiGraphicsPipeline *self,
+    quint32 value) {
+  self->m_stencilWriteMask = value;
+}
+
+//  reads the data member int QRhiGraphicsPipeline::m_sampleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QRhiGraphicsPipeline13m_sampleCount(
+    QRhiGraphicsPipeline *self) {
+  return self->m_sampleCount;
+}
+
+//  writes the data member int QRhiGraphicsPipeline::m_sampleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline13m_sampleCount(
+    QRhiGraphicsPipeline *self,
+    int value) {
+  self->m_sampleCount = value;
+}
+
+//  reads the data member float QRhiGraphicsPipeline::m_lineWidth
+extern "C" Q_DECL_EXPORT
+float ritual_get_20QRhiGraphicsPipeline11m_lineWidth(
+    QRhiGraphicsPipeline *self) {
+  return self->m_lineWidth;
+}
+
+//  writes the data member float QRhiGraphicsPipeline::m_lineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline11m_lineWidth(
+    QRhiGraphicsPipeline *self,
+    float value) {
+  self->m_lineWidth = value;
+}
+
+//  reads the data member int QRhiGraphicsPipeline::m_depthBias
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QRhiGraphicsPipeline11m_depthBias(
+    QRhiGraphicsPipeline *self) {
+  return self->m_depthBias;
+}
+
+//  writes the data member int QRhiGraphicsPipeline::m_depthBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline11m_depthBias(
+    QRhiGraphicsPipeline *self,
+    int value) {
+  self->m_depthBias = value;
+}
+
+//  reads the data member float QRhiGraphicsPipeline::m_slopeScaledDepthBias
+extern "C" Q_DECL_EXPORT
+float ritual_get_20QRhiGraphicsPipeline22m_slopeScaledDepthBias(
+    QRhiGraphicsPipeline *self) {
+  return self->m_slopeScaledDepthBias;
+}
+
+//  writes the data member float QRhiGraphicsPipeline::m_slopeScaledDepthBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline22m_slopeScaledDepthBias(
+    QRhiGraphicsPipeline *self,
+    float value) {
+  self->m_slopeScaledDepthBias = value;
+}
+
+//  reads the data member int QRhiGraphicsPipeline::m_patchControlPointCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QRhiGraphicsPipeline24m_patchControlPointCount(
+    QRhiGraphicsPipeline *self) {
+  return self->m_patchControlPointCount;
+}
+
+//  writes the data member int QRhiGraphicsPipeline::m_patchControlPointCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline24m_patchControlPointCount(
+    QRhiGraphicsPipeline *self,
+    int value) {
+  self->m_patchControlPointCount = value;
+}
+
+//  reads the data member PolygonMode QRhiGraphicsPipeline::m_polygonMode
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline::PolygonMode ritual_get_20QRhiGraphicsPipeline13m_polygonMode(
+    QRhiGraphicsPipeline *self) {
+  return self->m_polygonMode;
+}
+
+//  writes the data member PolygonMode QRhiGraphicsPipeline::m_polygonMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline13m_polygonMode(
+    QRhiGraphicsPipeline *self,
+    QRhiGraphicsPipeline::PolygonMode value) {
+  self->m_polygonMode = value;
+}
+
+//  reads the data member int QRhiGraphicsPipeline::m_multiViewCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QRhiGraphicsPipeline16m_multiViewCount(
+    QRhiGraphicsPipeline *self) {
+  return self->m_multiViewCount;
+}
+
+//  writes the data member int QRhiGraphicsPipeline::m_multiViewCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline16m_multiViewCount(
+    QRhiGraphicsPipeline *self,
+    int value) {
+  self->m_multiViewCount = value;
+}
+
+//  reads the data member QRhiVertexInputLayout
+//      QRhiGraphicsPipeline::m_vertexInputLayout
+extern "C" Q_DECL_EXPORT
+QRhiVertexInputLayout *ritual_get_20QRhiGraphicsPipeline19m_vertexInputLayout(
+    QRhiGraphicsPipeline *self) {
+  return &self->m_vertexInputLayout;
+}
+
+//  writes the data member QRhiVertexInputLayout
+//      QRhiGraphicsPipeline::m_vertexInputLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline19m_vertexInputLayout(
+    QRhiGraphicsPipeline *self,
+    const QRhiVertexInputLayout *value) {
+  self->m_vertexInputLayout = *value;
+}
+
+//  reads the data member QRhiShaderResourceBindings *
+//      QRhiGraphicsPipeline::m_shaderResourceBindings
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_get_20QRhiGraphicsPipeline24m_shaderResourceBindings(
+    QRhiGraphicsPipeline *self) {
+  return self->m_shaderResourceBindings;
+}
+
+//  writes the data member QRhiShaderResourceBindings *
+//      QRhiGraphicsPipeline::m_shaderResourceBindings
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline24m_shaderResourceBindings(
+    QRhiGraphicsPipeline *self,
+    QRhiShaderResourceBindings *value) {
+  self->m_shaderResourceBindings = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      QRhiGraphicsPipeline::m_renderPassDesc
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_20QRhiGraphicsPipeline16m_renderPassDesc(
+    QRhiGraphicsPipeline *self) {
+  return self->m_renderPassDesc;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      QRhiGraphicsPipeline::m_renderPassDesc
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRhiGraphicsPipeline16m_renderPassDesc(
+    QRhiGraphicsPipeline *self,
+    QRhiRenderPassDescriptor *value) {
+  self->m_renderPassDesc = value;
+}

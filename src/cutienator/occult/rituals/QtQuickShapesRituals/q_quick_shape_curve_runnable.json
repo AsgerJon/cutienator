@@ -22,6 +22,24 @@
     "ritual_cast_QQuickShapeCurveRunnable_QRunnable": ["address", "address"],
     "ritual_take_QQuickShapeCurveRunnable": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRunnable13isInitialized": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRunnable13isInitialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickShapeCurveRunnable7isAsync": ["bool", "address"],
+    "ritual_set_24QQuickShapeCurveRunnable7isAsync": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickShapeCurveRunnable6isDone": ["bool", "address"],
+    "ritual_set_24QQuickShapeCurveRunnable6isDone": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickShapeCurveRunnable8orphaned": ["bool", "address"],
+    "ritual_set_24QQuickShapeCurveRunnable8orphaned": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QQuickPathPolyline(QQuickCurve):
   Every function of Qt's QQuickPathPolyline that has a ritual and that Python
   can call so far, 8 names in all: 'metaObject', 'tr', 'path', 'setPath',
   'start', 'addToPath', 'pathChanged', 'startChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickPathPolyline that Python can read are attributes, 1 in all: 'm_path';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +156,31 @@ class QQuickPathPolyline(QQuickCurve):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathPolyline, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_path = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.GET
+  def _getM_path(self) -> QList[QPointF]:
+    """
+    Reads Qt's data member 'QList<QPointF> QQuickPathPolyline::m_path' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPathPolyline. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QPointF> QQuickPathPolyline::m_path
+    address = self.uglySide.call('ritual_get_18QQuickPathPolyline6m_path')
+    from ..QtCore import QPointF
+    return QList[QPointF]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -216,6 +239,22 @@ class QQuickPathPolyline(QQuickCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.SET
+  def _setM_path(self, value: QList[QPointF]) -> None:
+    """
+    Writes Qt's data member 'QList<QPointF> QQuickPathPolyline::m_path'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if isinstance(value, (list, tuple)):
+      value = QList[QPointF](value)
+    if not isinstance(value, QList[QPointF]):
+      raise TypeException('m_path', value, QList[QPointF])
+    #  writes the data member QList<QPointF> QQuickPathPolyline::m_path
+    self.uglySide.call(
+        'ritual_set_18QQuickPathPolyline6m_path', self._valueOf(value),
+    )
 
   @overload(QVariant)
   def setPath(self, path: QVariant) -> None:

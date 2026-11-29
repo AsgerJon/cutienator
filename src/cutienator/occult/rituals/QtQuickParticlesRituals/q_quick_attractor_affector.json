@@ -64,6 +64,28 @@
     ],
     "ritual_own_ZN23QQuickAttractorAffector14affectParticleEP18QQuickParticleDatad": [
       "bool", "address", "address", "double"
+    ],
+    "ritual_get_23QQuickAttractorAffector10m_strength": ["double", "address"],
+    "ritual_set_23QQuickAttractorAffector10m_strength": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QQuickAttractorAffector3m_x": ["double", "address"],
+    "ritual_set_23QQuickAttractorAffector3m_x": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QQuickAttractorAffector3m_y": ["double", "address"],
+    "ritual_set_23QQuickAttractorAffector3m_y": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QQuickAttractorAffector9m_physics": ["int", "address"],
+    "ritual_set_23QQuickAttractorAffector9m_physics": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuickAttractorAffector24m_proportionalToDistance": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuickAttractorAffector24m_proportionalToDistance": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -17,6 +17,22 @@
     "ritual_ZN22QQuickNativeIconLoader7setIconERK10QQuickIcon": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN22QQuickNativeIconLoader8loadIconEv": ["nothing", "address"]
+    "ritual_ZN22QQuickNativeIconLoader8loadIconEv": ["nothing", "address"],
+    "ritual_get_22QQuickNativeIconLoader8m_parent": ["address", "address"],
+    "ritual_set_22QQuickNativeIconLoader8m_parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickNativeIconLoader6m_slot": ["int", "address"],
+    "ritual_set_22QQuickNativeIconLoader6m_slot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickNativeIconLoader9m_enabled": ["bool", "address"],
+    "ritual_set_22QQuickNativeIconLoader9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickNativeIconLoader6m_icon": ["address", "address"],
+    "ritual_set_22QQuickNativeIconLoader6m_icon": [
+      "nothing", "address", "address"
+    ]
   }
 }

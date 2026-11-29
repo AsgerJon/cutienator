@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,8 +53,10 @@ class PhysicalDeviceProxyNodeFunctor(Qt3DCore.QBackendNodeMapper):
 
   Every function of Qt's Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor
   that has a ritual and that Python can call so far, 3 names in all:
-  'create', 'get', 'destroy'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'create', 'get', 'destroy'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's
+  Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor that Python can read are
+  attributes, 1 in all: 'm_manager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +106,35 @@ class PhysicalDeviceProxyNodeFunctor(Qt3DCore.QBackendNodeMapper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_manager = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.GET
+  def _getM_manager(
+      self,
+  ) -> Optional[Qt3DInput.Input.PhysicalDeviceProxyManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::PhysicalDeviceProxyManager *
+    Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor::m_manager'.
+    """
+    #  reads the data member PhysicalDeviceProxyManager *
+    #      Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor::m_manager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input30PhysicalDeviceProxyNodeFunctor9m_mana'
+        'ger',
+    )
+    return Qt3DInput.Input.PhysicalDeviceProxyManager._cuteAt(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def create(self, id: Qt3DCore.QNodeId) -> Optional[Qt3DCore.QBackendNode]:
@@ -180,6 +208,27 @@ class PhysicalDeviceProxyNodeFunctor(Qt3DCore.QBackendNodeMapper):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_manager.SET
+  def _setM_manager(
+      self,
+      value: Qt3DInput.Input.PhysicalDeviceProxyManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::PhysicalDeviceProxyManager *
+    Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor::m_manager'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.PhysicalDeviceProxyManager, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DInput.Input.PhysicalDeviceProxyManager, NoneType)
+    #  writes the data member PhysicalDeviceProxyManager *
+    #      Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor::m_manager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input30PhysicalDeviceProxyNodeFunctor9m_mana'
+        'ger',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,6 +236,18 @@ class PhysicalDeviceProxyNodeFunctor(Qt3DCore.QBackendNodeMapper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> PhysicalDeviceProxyNodeFunctor:
+    """
+    Gives a new Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor made by Qt's
+    copy constructor: a C++ Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor
+    of its own, which Python owns, holding what this one holds.
+    """
+    return PhysicalDeviceProxyNodeFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> PhysicalDeviceProxyNodeFunctor:
+    """As '__copy__': C++ copies a Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor whole."""
+    return PhysicalDeviceProxyNodeFunctor(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,6 +282,34 @@ class PhysicalDeviceProxyNodeFunctor(Qt3DCore.QBackendNodeMapper):
         'ritual_ZN9Qt3DInput5Input30PhysicalDeviceProxyNodeFunctorC1EPNS0_2'
         '6PhysicalDeviceProxyManagerE',
         self._addressOf(manager),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PhysicalDeviceProxyNodeFunctor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor::
+    PhysicalDeviceProxyNodeFunctor(const
+    Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-input-physicaldeviceproxynodefunctor.html
+
+    Parameters
+    ----------
+
+    other : PhysicalDeviceProxyNodeFunctor
+      Passed on as a value: Qt reads the C++
+      Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor, which stays Python's
+      own.
+    """
+    #  Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor::
+    #      PhysicalDeviceProxyNodeFunctor(const
+    #      Qt3DInput::Input::PhysicalDeviceProxyNodeFunctor &other)
+    self._noteCreation(PhysicalDeviceProxyNodeFunctor, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput5Input30PhysicalDeviceProxyNodeFunctorC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

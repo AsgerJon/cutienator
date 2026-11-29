@@ -3644,3 +3644,50 @@ QSize *ritual_own_ZNK17QAbstractItemView16viewportSizeHintEv(
 
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+
+//  QList<QAbstractItemView *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QAbstractItemView *> *ritual_list_make_QAbstractItemView_ptr() {
+  return new QList<QAbstractItemView *>();
+}
+
+//  void QList<QAbstractItemView *>::append(const QAbstractItemView * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QAbstractItemView_ptr(
+    QList<QAbstractItemView *> *self,
+    QAbstractItemView *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QAbstractItemView *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QAbstractItemView_ptr(
+    const QList<QAbstractItemView *> *self) {
+  return self->size();
+}
+
+//  const QAbstractItemView * &QList<QAbstractItemView *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QAbstractItemView *ritual_list_at_QAbstractItemView_ptr(
+    const QList<QAbstractItemView *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QAbstractItemView *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QAbstractItemView_ptr(
+    QList<QAbstractItemView *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(itemviews)

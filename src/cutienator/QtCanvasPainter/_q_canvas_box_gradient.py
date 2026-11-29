@@ -241,6 +241,18 @@ class QCanvasBoxGradient(QCanvasGradient):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanvasBoxGradient:
+    """
+    Gives a new QCanvasBoxGradient made by Qt's copy constructor: a C++
+    QCanvasBoxGradient of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCanvasBoxGradient(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasBoxGradient:
+    """As '__copy__': C++ copies a QCanvasBoxGradient whole."""
+    return QCanvasBoxGradient(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

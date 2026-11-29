@@ -58,6 +58,104 @@
     ],
     "ritual_own_ZN25QQuickDragAttachedPrivate17itemParentChangedEP10QQuickItemS1_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate11dragGrabber": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickDragAttachedPrivate11dragGrabber": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate12attachedItem": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickDragAttachedPrivate12attachedItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate8mimeData": ["address", "address"],
+    "ritual_set_25QQuickDragAttachedPrivate8mimeData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate14proposedAction": [
+      "int", "address"
+    ],
+    "ritual_set_25QQuickDragAttachedPrivate14proposedAction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate16supportedActions": [
+      "int", "address"
+    ],
+    "ritual_set_25QQuickDragAttachedPrivate16supportedActions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate6active": ["bool", "address"],
+    "ritual_set_25QQuickDragAttachedPrivate6active": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate9listening": ["bool", "address"],
+    "ritual_set_25QQuickDragAttachedPrivate9listening": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate7inEvent": ["bool", "address"],
+    "ritual_set_25QQuickDragAttachedPrivate7inEvent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate19executingNativeDrag": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickDragAttachedPrivate19executingNativeDrag": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate13dragRestarted": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickDragAttachedPrivate13dragRestarted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate9itemMoved": ["bool", "address"],
+    "ritual_set_25QQuickDragAttachedPrivate9itemMoved": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate11eventQueued": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickDragAttachedPrivate11eventQueued": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate15overrideActions": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickDragAttachedPrivate15overrideActions": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate7hotSpot": ["address", "address"],
+    "ritual_set_25QQuickDragAttachedPrivate7hotSpot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate11imageSource": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickDragAttachedPrivate11imageSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate15imageSourceSize": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickDragAttachedPrivate15imageSourceSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate4keys": ["address", "address"],
+    "ritual_set_25QQuickDragAttachedPrivate4keys": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate16externalMimeData": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickDragAttachedPrivate16externalMimeData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickDragAttachedPrivate8dragType": ["int", "address"],
+    "ritual_set_25QQuickDragAttachedPrivate8dragType": [
+      "nothing", "address", "int"
     ]
   }
 }

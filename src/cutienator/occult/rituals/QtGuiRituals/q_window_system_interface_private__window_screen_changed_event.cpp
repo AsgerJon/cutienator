@@ -23,3 +23,16 @@ void ritual_ZN29QWindowSystemInterfacePrivate24WindowScreenChangedEventD1Ev(
     QWindowSystemInterfacePrivate::WindowScreenChangedEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::WindowScreenChangedEvent::WindowScreenChan
+//      gedEvent(const
+//      QWindowSystemInterfacePrivate::WindowScreenChangedEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::WindowScreenChangedEvent *ritual_ZN29QWindowSystemInterfacePrivate24WindowScreenChangedEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::WindowScreenChangedEvent *other) {
+  return new QWindowSystemInterfacePrivate::WindowScreenChangedEvent(*other);
+}

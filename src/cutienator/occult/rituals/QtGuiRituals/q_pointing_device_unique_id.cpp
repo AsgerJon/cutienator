@@ -52,3 +52,30 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QPointingDeviceUniqueIdD1Ev(QPointingDeviceUniqueId *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPointingDeviceUniqueId::QPointingDeviceUniqueId(const
+//      QPointingDeviceUniqueId &other)
+extern "C" Q_DECL_EXPORT
+QPointingDeviceUniqueId *ritual_ZN23QPointingDeviceUniqueIdC1ERKS_(
+    const QPointingDeviceUniqueId *other) {
+  return new QPointingDeviceUniqueId(*other);
+}
+
+//  reads the data member qint64 QPointingDeviceUniqueId::m_numericId
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_23QPointingDeviceUniqueId11m_numericId(
+    QPointingDeviceUniqueId *self) {
+  return self->m_numericId;
+}
+
+//  writes the data member qint64 QPointingDeviceUniqueId::m_numericId
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPointingDeviceUniqueId11m_numericId(
+    QPointingDeviceUniqueId *self,
+    qint64 value) {
+  self->m_numericId = value;
+}

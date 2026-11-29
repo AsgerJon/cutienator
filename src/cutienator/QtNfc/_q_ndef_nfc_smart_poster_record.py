@@ -679,6 +679,18 @@ class QNdefNfcSmartPosterRecord(QNdefRecord):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNdefNfcSmartPosterRecord:
+    """
+    Gives a new QNdefNfcSmartPosterRecord made by Qt's copy constructor: a
+    C++ QNdefNfcSmartPosterRecord of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QNdefNfcSmartPosterRecord(self)
+
+  def __deepcopy__(self, memo: dict) -> QNdefNfcSmartPosterRecord:
+    """As '__copy__': C++ copies a QNdefNfcSmartPosterRecord whole."""
+    return QNdefNfcSmartPosterRecord(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

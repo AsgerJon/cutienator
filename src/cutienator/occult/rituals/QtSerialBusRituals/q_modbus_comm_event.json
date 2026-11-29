@@ -17,6 +17,13 @@
     "ritual_ZN16QModbusCommEventoRENS_11ReceiveFlagE": [
       "nothing", "address", "unsigned char"
     ],
-    "ritual_ZN16QModbusCommEventD1Ev": ["nothing", "address"]
+    "ritual_ZN16QModbusCommEventD1Ev": ["nothing", "address"],
+    "ritual_ZN16QModbusCommEventC1ERKS_": ["address", "address"],
+    "ritual_get_16QModbusCommEvent11m_eventByte": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_16QModbusCommEvent11m_eventByte": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

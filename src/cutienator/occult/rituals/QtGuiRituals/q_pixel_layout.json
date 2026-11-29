@@ -5,6 +5,44 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN12QPixelLayoutD1Ev": ["nothing", "address"]
+    "ritual_ZN12QPixelLayoutD1Ev": ["nothing", "address"],
+    "ritual_ZN12QPixelLayoutC1Ev": ["address"],
+    "ritual_ZN12QPixelLayoutC1ERKS_": ["address", "address"],
+    "ritual_get_12QPixelLayout15hasAlphaChannel": ["bool", "address"],
+    "ritual_set_12QPixelLayout15hasAlphaChannel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QPixelLayout13premultiplied": ["bool", "address"],
+    "ritual_set_12QPixelLayout13premultiplied": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QPixelLayout3bpp": ["int", "address"],
+    "ritual_set_12QPixelLayout3bpp": ["nothing", "address", "int"],
+    "ritual_get_12QPixelLayout6rbSwap": ["address", "address"],
+    "ritual_set_12QPixelLayout6rbSwap": ["nothing", "address", "address"],
+    "ritual_get_12QPixelLayout17convertToARGB32PM": ["address", "address"],
+    "ritual_set_12QPixelLayout17convertToARGB32PM": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QPixelLayout17convertToRGBA64PM": ["address", "address"],
+    "ritual_set_12QPixelLayout17convertToRGBA64PM": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QPixelLayout15fetchToARGB32PM": ["address", "address"],
+    "ritual_set_12QPixelLayout15fetchToARGB32PM": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QPixelLayout15fetchToRGBA64PM": ["address", "address"],
+    "ritual_set_12QPixelLayout15fetchToRGBA64PM": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QPixelLayout17storeFromARGB32PM": ["address", "address"],
+    "ritual_set_12QPixelLayout17storeFromARGB32PM": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QPixelLayout14storeFromRGB32": ["address", "address"],
+    "ritual_set_12QPixelLayout14storeFromRGB32": [
+      "nothing", "address", "address"
+    ]
   }
 }

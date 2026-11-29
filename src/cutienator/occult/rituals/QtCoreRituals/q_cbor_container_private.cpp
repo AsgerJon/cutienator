@@ -284,3 +284,41 @@ QCborValue *ritual_ZN21QCborContainerPrivate14findCborMapKeyIxEE10QCborValueRKS1
   return new QCborValue(
       QCborContainerPrivate::findCborMapKey<qint64>(*self, key));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QByteArray QCborContainerPrivate::data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_21QCborContainerPrivate4data(
+    QCborContainerPrivate *self) {
+  return &self->data;
+}
+
+//  writes the data member QByteArray QCborContainerPrivate::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCborContainerPrivate4data(
+    QCborContainerPrivate *self,
+    const QByteArray *value) {
+  self->data = *value;
+}
+
+//  reads the data member QList<QtCbor::Element>
+//      QCborContainerPrivate::elements
+extern "C" Q_DECL_EXPORT
+QList<QtCbor::Element> *ritual_get_21QCborContainerPrivate8elements(
+    QCborContainerPrivate *self) {
+  return &self->elements;
+}
+
+//  writes the data member QList<QtCbor::Element>
+//      QCborContainerPrivate::elements
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCborContainerPrivate8elements(
+    QCborContainerPrivate *self,
+    const QList<QtCbor::Element> *value) {
+  self->elements = *value;
+}

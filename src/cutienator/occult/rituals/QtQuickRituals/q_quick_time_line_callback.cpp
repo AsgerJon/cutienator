@@ -112,3 +112,50 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QQuickTimeLineCallbackD1Ev(QQuickTimeLineCallback *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Callback QQuickTimeLineCallback::d0
+extern "C" Q_DECL_EXPORT
+void *ritual_get_22QQuickTimeLineCallback2d0(QQuickTimeLineCallback *self) {
+  return reinterpret_cast<void *>(self->d0);
+}
+
+//  writes the data member Callback QQuickTimeLineCallback::d0
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTimeLineCallback2d0(
+    QQuickTimeLineCallback *self,
+    void *value) {
+  self->d0 = reinterpret_cast<QQuickTimeLineCallback::Callback>(value);
+}
+
+//  reads the data member void * QQuickTimeLineCallback::d1
+extern "C" Q_DECL_EXPORT
+void *ritual_get_22QQuickTimeLineCallback2d1(QQuickTimeLineCallback *self) {
+  return self->d1;
+}
+
+//  writes the data member void * QQuickTimeLineCallback::d1
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTimeLineCallback2d1(
+    QQuickTimeLineCallback *self,
+    void *value) {
+  self->d1 = value;
+}
+
+//  reads the data member QQuickTimeLineObject * QQuickTimeLineCallback::d2
+extern "C" Q_DECL_EXPORT
+QQuickTimeLineObject *ritual_get_22QQuickTimeLineCallback2d2(
+    QQuickTimeLineCallback *self) {
+  return self->d2;
+}
+
+//  writes the data member QQuickTimeLineObject * QQuickTimeLineCallback::d2
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTimeLineCallback2d2(
+    QQuickTimeLineCallback *self,
+    QQuickTimeLineObject *value) {
+  self->d2 = value;
+}

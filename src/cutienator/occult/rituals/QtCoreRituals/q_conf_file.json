@@ -12,6 +12,16 @@
     "ritual_list_size_QConfFile_ptr": ["long long", "address"],
     "ritual_list_at_QConfFile_ptr": ["address", "address", "long long"],
     "ritual_list_drop_QConfFile_ptr": ["nothing", "address"],
-    "ritual_drop_QConfFile__ParsedSettingsMap": ["nothing", "address"]
+    "ritual_drop_QConfFile__ParsedSettingsMap": ["nothing", "address"],
+    "ritual_get_9QConfFile4name": ["text", "address"],
+    "ritual_set_9QConfFile4name": ["nothing", "address", "text"],
+    "ritual_get_9QConfFile9timeStamp": ["address", "address"],
+    "ritual_set_9QConfFile9timeStamp": ["nothing", "address", "address"],
+    "ritual_get_9QConfFile4size": ["long long", "address"],
+    "ritual_set_9QConfFile4size": ["nothing", "address", "long long"],
+    "ritual_get_9QConfFile3ref": ["address", "address"],
+    "ritual_set_9QConfFile3ref": ["nothing", "address", "address"],
+    "ritual_get_9QConfFile9userPerms": ["bool", "address"],
+    "ritual_set_9QConfFile9userPerms": ["nothing", "address", "bool"]
   }
 }

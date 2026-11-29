@@ -43,6 +43,20 @@
     ],
     "ritual_own_ZN24QGraphicsLayoutStyleInfo10invalidateEv": [
       "nothing", "address"
+    ],
+    "ritual_get_24QGraphicsLayoutStyleInfo8m_layout": ["address", "address"],
+    "ritual_set_24QGraphicsLayoutStyleInfo8m_layout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QGraphicsLayoutStyleInfo7m_style": ["address", "address"],
+    "ritual_set_24QGraphicsLayoutStyleInfo7m_style": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QGraphicsLayoutStyleInfo13m_styleOption": [
+      "address", "address"
+    ],
+    "ritual_set_24QGraphicsLayoutStyleInfo13m_styleOption": [
+      "nothing", "address", "address"
     ]
   }
 }

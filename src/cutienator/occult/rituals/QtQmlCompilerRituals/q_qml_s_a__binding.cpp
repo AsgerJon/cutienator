@@ -195,3 +195,44 @@ bool ritual_ZN6QQmlSA7Binding18operatorEqualsImplERKS0_S2_(
     const QQmlSA::Binding *a1) {
   return QQmlSA::Binding::operatorEqualsImpl(*a0, *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQmlSA::Binding>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlSA::Binding> *ritual_list_make_QQmlSA__Binding() {
+  return new QList<QQmlSA::Binding>();
+}
+
+//  void QList<QQmlSA::Binding>::append(const QQmlSA::Binding &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlSA__Binding(
+    QList<QQmlSA::Binding> *self,
+    const QQmlSA::Binding *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlSA::Binding>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlSA__Binding(
+    const QList<QQmlSA::Binding> *self) {
+  return self->size();
+}
+
+//  const QQmlSA::Binding &QList<QQmlSA::Binding>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQmlSA::Binding *ritual_list_at_QQmlSA__Binding(
+    const QList<QQmlSA::Binding> *self,
+    long long index) {
+  return new QQmlSA::Binding(self->at(index));
+}
+
+//  QList<QQmlSA::Binding>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlSA__Binding(QList<QQmlSA::Binding> *self) {
+  delete self;
+}

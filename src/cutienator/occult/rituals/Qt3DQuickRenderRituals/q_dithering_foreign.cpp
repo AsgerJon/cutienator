@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QDitheringForeignD1Ev(QDitheringForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDitheringForeign::QDitheringForeign()
+extern "C" Q_DECL_EXPORT
+QDitheringForeign *ritual_ZN17QDitheringForeignC1Ev() {
+  return new QDitheringForeign();
+}
+
+//  QDitheringForeign::QDitheringForeign(const QDitheringForeign &other)
+extern "C" Q_DECL_EXPORT
+QDitheringForeign *ritual_ZN17QDitheringForeignC1ERKS_(
+    const QDitheringForeign *other) {
+  return new QDitheringForeign(*other);
+}

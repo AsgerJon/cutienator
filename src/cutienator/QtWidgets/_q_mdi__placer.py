@@ -20,6 +20,8 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from ..QtCore import QPoint, QRect, QSize
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -47,6 +49,13 @@ class Placer(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMdi::Placer::~Placer()': the destructor: Python never removes a
     C++ QMdi::Placer.
 
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -58,6 +67,9 @@ class Placer(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QMdi::Placer.
+  - Each name of Qt's QMdi::Placer that has no cute function yet, '__init__',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +159,19 @@ class Placer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QMdi::Placer::Placer()': the class is abstract, so C++ cannot make
+    one, and the C++ class of ours does not fill in every function it leaves
+    open.
+    """
+    raise NotImplementedError(
+        "'QMdi.Placer.__init__' has no cute function yet. Qt's "
+        "'QMdi::Placer::Placer()': the class is abstract, so C++ cannot "
+        "make one, and the C++ class of ours does not fill in every "
+        "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

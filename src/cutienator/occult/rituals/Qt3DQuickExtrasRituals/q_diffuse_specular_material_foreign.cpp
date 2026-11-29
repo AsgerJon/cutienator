@@ -20,3 +20,21 @@ void ritual_ZN31QDiffuseSpecularMaterialForeignD1Ev(
     QDiffuseSpecularMaterialForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDiffuseSpecularMaterialForeign::QDiffuseSpecularMaterialForeign()
+extern "C" Q_DECL_EXPORT
+QDiffuseSpecularMaterialForeign *ritual_ZN31QDiffuseSpecularMaterialForeignC1Ev() {
+  return new QDiffuseSpecularMaterialForeign();
+}
+
+//  QDiffuseSpecularMaterialForeign::QDiffuseSpecularMaterialForeign(const
+//      QDiffuseSpecularMaterialForeign &other)
+extern "C" Q_DECL_EXPORT
+QDiffuseSpecularMaterialForeign *ritual_ZN31QDiffuseSpecularMaterialForeignC1ERKS_(
+    const QDiffuseSpecularMaterialForeign *other) {
+  return new QDiffuseSpecularMaterialForeign(*other);
+}

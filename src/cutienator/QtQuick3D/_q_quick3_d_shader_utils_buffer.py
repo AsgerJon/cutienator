@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QQuick3DShaderUtilsBuffer(QQuick3DObject):
   'textureCoordOperation', 'setTextureCoordOperation', 'cloneCommand',
   'format', 'setFormat', 'bufferFlags', 'setBufferFlags', 'mapTextureFormat',
   'mapRenderTextureFormat', 'changed'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuick3DShaderUtilsBuffer that
+  Python can read are attributes, 2 in all: 'command', 'name'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -272,12 +276,47 @@ class QQuick3DShaderUtilsBuffer(QQuick3DObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DShaderUtilsBuffer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  command = Field()
+  name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @command.GET
+  def _getCommand(self) -> QSSGAllocateBuffer:
+    """
+    Reads Qt's data member 'QSSGAllocateBuffer
+    QQuick3DShaderUtilsBuffer::command' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DShaderUtilsBuffer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGAllocateBuffer
+    #      QQuick3DShaderUtilsBuffer::command
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DShaderUtilsBuffer7command',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGAllocateBuffer
+    return QSSGAllocateBuffer._cuteInside(address, self)
+
+  @name.GET
+  def _getName(self) -> Optional[QByteArray]:
+    """
+    Reads Qt's data member 'QByteArray & QQuick3DShaderUtilsBuffer::name'.
+    """
+    #  reads the data member QByteArray & QQuick3DShaderUtilsBuffer::name
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DShaderUtilsBuffer4name',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -394,6 +433,23 @@ class QQuick3DShaderUtilsBuffer(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @command.SET
+  def _setCommand(self, value: QSSGAllocateBuffer) -> None:
+    """
+    Writes Qt's data member 'QSSGAllocateBuffer
+    QQuick3DShaderUtilsBuffer::command'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGAllocateBuffer
+    if not isinstance(value, QSSGAllocateBuffer):
+      raise TypeException('command', value, QSSGAllocateBuffer)
+    #  writes the data member QSSGAllocateBuffer
+    #      QQuick3DShaderUtilsBuffer::command
+    self.uglySide.call(
+        'ritual_set_25QQuick3DShaderUtilsBuffer7command',
+        self._valueOf(value),
+    )
 
   @overload(TextureFilterOperation)
   def setTextureFilterOperation(self, op: TextureFilterOperation) -> None:

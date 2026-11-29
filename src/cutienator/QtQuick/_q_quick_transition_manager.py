@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,13 +52,18 @@ class QQuickTransitionManager(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickTransitionManager that has a ritual and that
   Python can call so far, 6 names in all: 'isRunning', 'transition',
   'cancel', 'finished', 'complete', 'setState'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QQuickTransitionManager
+  that Python can read are attributes, 1 in all: 'm_selfDeletable'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQuickTransitionManager::~QQuickTransitionManager()': the
     destructor: Python never removes a C++ QQuickTransitionManager.
+  - Qt's 'reads the data member QQuickTransitionManagerPrivate *
+    QQuickTransitionManager::d': gives 'QQuickTransitionManagerPrivate',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -110,12 +117,34 @@ class QQuickTransitionManager(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTransitionManager, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_selfDeletable = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selfDeletable.GET
+  def _getM_selfDeletable(self) -> SelfDeletable:
+    """
+    Reads Qt's data member 'SelfDeletable
+    QQuickTransitionManager::m_selfDeletable' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickTransitionManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member SelfDeletable
+    #      QQuickTransitionManager::m_selfDeletable
+    address = self.uglySide.call(
+        'ritual_get_23QQuickTransitionManager15m_selfDeletable',
+    )
+    from ..QtQml import SelfDeletable
+    return SelfDeletable._cuteInside(address, self)
 
   def isRunning(self) -> bool:
     """
@@ -132,6 +161,23 @@ class QQuickTransitionManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selfDeletable.SET
+  def _setM_selfDeletable(self, value: SelfDeletable) -> None:
+    """
+    Writes Qt's data member 'SelfDeletable
+    QQuickTransitionManager::m_selfDeletable'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import SelfDeletable
+    if not isinstance(value, SelfDeletable):
+      raise TypeException('m_selfDeletable', value, SelfDeletable)
+    #  writes the data member SelfDeletable
+    #      QQuickTransitionManager::m_selfDeletable
+    self.uglySide.call(
+        'ritual_set_23QQuickTransitionManager15m_selfDeletable',
+        self._valueOf(value),
+    )
 
   @overload(QQuickState)
   @overload(NoneType)

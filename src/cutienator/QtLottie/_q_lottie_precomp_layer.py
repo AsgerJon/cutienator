@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,8 @@ class QLottiePrecompLayer(QLottieLayer):
   Every function of Qt's QLottiePrecompLayer that has a ritual and that
   Python can call so far, 5 names in all: 'clone', 'updateProperties',
   'render', 'parse', 'refId'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QLottiePrecompLayer that Python can
+  read are attributes, 1 in all: 'm_refId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +105,26 @@ class QLottiePrecompLayer(QLottieLayer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottiePrecompLayer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_refId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_refId.GET
+  def _getM_refId(self) -> str:
+    """
+    Reads Qt's data member 'QString QLottiePrecompLayer::m_refId'.
+    """
+    #  reads the data member QString QLottiePrecompLayer::m_refId
+    return self.uglySide.call('ritual_get_19QLottiePrecompLayer7m_refId')
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -148,6 +165,17 @@ class QLottiePrecompLayer(QLottieLayer):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_refId.SET
+  def _setM_refId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QLottiePrecompLayer::m_refId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_refId', value, str)
+    #  writes the data member QString QLottiePrecompLayer::m_refId
+    self.uglySide.call('ritual_set_19QLottiePrecompLayer7m_refId', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +183,18 @@ class QLottiePrecompLayer(QLottieLayer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottiePrecompLayer:
+    """
+    Gives a new QLottiePrecompLayer made by Qt's copy constructor: a C++
+    QLottiePrecompLayer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLottiePrecompLayer(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottiePrecompLayer:
+    """As '__copy__': C++ copies a QLottiePrecompLayer whole."""
+    return QLottiePrecompLayer(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -203,3 +203,72 @@ void ritual_own_ZN8Qt3DCore19QBackendNodePrivate16componentRemovedEPNS_5QNodeE(
     Qt3DCore::QNode *frontend) {
   self->Qt3DCore::QBackendNodePrivate::componentRemoved(frontend);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  reads the data member QBackendNode * Qt3DCore::QBackendNodePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBackendNode *ritual_get_8Qt3DCore19QBackendNodePrivate5q_ptr(
+    Qt3DCore::QBackendNodePrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QBackendNode *
+//      Qt3DCore::QBackendNodePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore19QBackendNodePrivate5q_ptr(
+    Qt3DCore::QBackendNodePrivate *self,
+    Qt3DCore::QBackendNode *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QBackendNode::Mode
+//      Qt3DCore::QBackendNodePrivate::m_mode
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBackendNode::Mode ritual_get_8Qt3DCore19QBackendNodePrivate6m_mode(
+    Qt3DCore::QBackendNodePrivate *self) {
+  return self->m_mode;
+}
+
+//  writes the data member QBackendNode::Mode
+//      Qt3DCore::QBackendNodePrivate::m_mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore19QBackendNodePrivate6m_mode(
+    Qt3DCore::QBackendNodePrivate *self,
+    Qt3DCore::QBackendNode::Mode value) {
+  self->m_mode = value;
+}
+
+//  reads the data member QNodeId Qt3DCore::QBackendNodePrivate::m_peerId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_8Qt3DCore19QBackendNodePrivate8m_peerId(
+    Qt3DCore::QBackendNodePrivate *self) {
+  return &self->m_peerId;
+}
+
+//  writes the data member QNodeId Qt3DCore::QBackendNodePrivate::m_peerId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore19QBackendNodePrivate8m_peerId(
+    Qt3DCore::QBackendNodePrivate *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_peerId = *value;
+}
+
+//  reads the data member bool Qt3DCore::QBackendNodePrivate::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore19QBackendNodePrivate9m_enabled(
+    Qt3DCore::QBackendNodePrivate *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool Qt3DCore::QBackendNodePrivate::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore19QBackendNodePrivate9m_enabled(
+    Qt3DCore::QBackendNodePrivate *self,
+    bool value) {
+  self->m_enabled = value;
+}

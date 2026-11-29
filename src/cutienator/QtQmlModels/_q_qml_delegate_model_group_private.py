@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QQmlDelegateModelGroupPrivate(QObjectPrivate):
   Every function of Qt's QQmlDelegateModelGroupPrivate that has a ritual and
   that Python can call so far, 5 names in all: 'q_func', 'get',
   'isChangedConnected', 'emitModelUpdated', 'createdPackage'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlDelegateModelGroupPrivate that Python can read are attributes, 3 in
+  all: 'changeSet', 'name', 'defaultInclude'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -141,6 +145,14 @@ class QQmlDelegateModelGroupPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDelegateModelGroupPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  changeSet = Field()
+  name = Field()
+  defaultInclude = Field()
 
   #  Virtual Variables
 
@@ -148,9 +160,93 @@ class QQmlDelegateModelGroupPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @changeSet.GET
+  def _getChangeSet(self) -> QQmlChangeSet:
+    """
+    Reads Qt's data member 'QQmlChangeSet
+    QQmlDelegateModelGroupPrivate::changeSet' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlDelegateModelGroupPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QQmlChangeSet
+    #      QQmlDelegateModelGroupPrivate::changeSet
+    address = self.uglySide.call(
+        'ritual_get_29QQmlDelegateModelGroupPrivate9changeSet',
+    )
+    from . import QQmlChangeSet
+    return QQmlChangeSet._cuteInside(address, self)
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlDelegateModelGroupPrivate::name'.
+    """
+    #  reads the data member QString QQmlDelegateModelGroupPrivate::name
+    return self.uglySide.call(
+        'ritual_get_29QQmlDelegateModelGroupPrivate4name',
+    )
+
+  @defaultInclude.GET
+  def _getDefaultInclude(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlDelegateModelGroupPrivate::defaultInclude'.
+    """
+    #  reads the data member bool
+    #      QQmlDelegateModelGroupPrivate::defaultInclude
+    return self.uglySide.call(
+        'ritual_get_29QQmlDelegateModelGroupPrivate14defaultInclude',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @changeSet.SET
+  def _setChangeSet(self, value: QQmlChangeSet) -> None:
+    """
+    Writes Qt's data member 'QQmlChangeSet
+    QQmlDelegateModelGroupPrivate::changeSet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlChangeSet
+    if not isinstance(value, QQmlChangeSet):
+      raise TypeException('changeSet', value, QQmlChangeSet)
+    #  writes the data member QQmlChangeSet
+    #      QQmlDelegateModelGroupPrivate::changeSet
+    self.uglySide.call(
+        'ritual_set_29QQmlDelegateModelGroupPrivate9changeSet',
+        self._valueOf(value),
+    )
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlDelegateModelGroupPrivate::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QQmlDelegateModelGroupPrivate::name
+    self.uglySide.call(
+        'ritual_set_29QQmlDelegateModelGroupPrivate4name', value,
+    )
+
+  @defaultInclude.SET
+  def _setDefaultInclude(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlDelegateModelGroupPrivate::defaultInclude'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('defaultInclude', value, bool)
+    #  writes the data member bool
+    #      QQmlDelegateModelGroupPrivate::defaultInclude
+    self.uglySide.call(
+        'ritual_set_29QQmlDelegateModelGroupPrivate14defaultInclude', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

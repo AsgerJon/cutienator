@@ -22,3 +22,44 @@ void ritual_ZN21QHttpServerHttp2QueueD1Ev(QHttpServerHttp2Queue *self) {
 #endif  // QT_CONFIG(ssl)
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http) && QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http) && QT_CONFIG(ssl)
+#if QT_CONFIG(http)
+#if QT_CONFIG(ssl)
+
+//  QHttpServerHttp2Queue::QHttpServerHttp2Queue()
+extern "C" Q_DECL_EXPORT
+QHttpServerHttp2Queue *ritual_ZN21QHttpServerHttp2QueueC1Ev() {
+  return new QHttpServerHttp2Queue();
+}
+
+//  QHttpServerHttp2Queue::QHttpServerHttp2Queue(const QHttpServerHttp2Queue
+//      &other)
+extern "C" Q_DECL_EXPORT
+QHttpServerHttp2Queue *ritual_ZN21QHttpServerHttp2QueueC1ERKS_(
+    const QHttpServerHttp2Queue *other) {
+  return new QHttpServerHttp2Queue(*other);
+}
+
+//  reads the data member bool QHttpServerHttp2Queue::allEnqueued
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QHttpServerHttp2Queue11allEnqueued(
+    QHttpServerHttp2Queue *self) {
+  return self->allEnqueued;
+}
+
+//  writes the data member bool QHttpServerHttp2Queue::allEnqueued
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QHttpServerHttp2Queue11allEnqueued(
+    QHttpServerHttp2Queue *self,
+    bool value) {
+  self->allEnqueued = value;
+}
+
+#endif  // QT_CONFIG(ssl)
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http) && QT_CONFIG(ssl)

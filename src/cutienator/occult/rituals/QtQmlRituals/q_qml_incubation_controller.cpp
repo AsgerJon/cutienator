@@ -110,3 +110,22 @@ void ritual_own_ZN24QQmlIncubationController28incubatingObjectCountChangedEi(
   static_cast<OwnQQmlIncubationController *>(self)->OwnQQmlIncubationController::incubatingObjectCountChanged(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlEnginePrivate * QQmlIncubationController::d
+extern "C" Q_DECL_EXPORT
+QQmlEnginePrivate *ritual_get_24QQmlIncubationController1d(
+    QQmlIncubationController *self) {
+  return self->d;
+}
+
+//  writes the data member QQmlEnginePrivate * QQmlIncubationController::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlIncubationController1d(
+    QQmlIncubationController *self,
+    QQmlEnginePrivate *value) {
+  self->d = value;
+}

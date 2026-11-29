@@ -36,6 +36,11 @@
     "ritual_own_ZN22QPlatformAccessibility10initializeEv": [
       "nothing", "address"
     ],
-    "ritual_own_ZN22QPlatformAccessibility7cleanupEv": ["nothing", "address"]
+    "ritual_own_ZN22QPlatformAccessibility7cleanupEv": ["nothing", "address"],
+    "ritual_ZN22QPlatformAccessibilityC1ERKS_": ["address", "address"],
+    "ritual_get_22QPlatformAccessibility8m_active": ["bool", "address"],
+    "ritual_set_22QPlatformAccessibility8m_active": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -147,3 +147,95 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomItem_ptr(QList<DomItem *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int DomItem::m_attr_row
+extern "C" Q_DECL_EXPORT
+int ritual_get_7DomItem10m_attr_row(DomItem *self) {
+  return self->m_attr_row;
+}
+
+//  writes the data member int DomItem::m_attr_row
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomItem10m_attr_row(DomItem *self, int value) {
+  self->m_attr_row = value;
+}
+
+//  reads the data member bool DomItem::m_has_attr_row
+extern "C" Q_DECL_EXPORT
+bool ritual_get_7DomItem14m_has_attr_row(DomItem *self) {
+  return self->m_has_attr_row;
+}
+
+//  writes the data member bool DomItem::m_has_attr_row
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomItem14m_has_attr_row(DomItem *self, bool value) {
+  self->m_has_attr_row = value;
+}
+
+//  reads the data member int DomItem::m_attr_column
+extern "C" Q_DECL_EXPORT
+int ritual_get_7DomItem13m_attr_column(DomItem *self) {
+  return self->m_attr_column;
+}
+
+//  writes the data member int DomItem::m_attr_column
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomItem13m_attr_column(DomItem *self, int value) {
+  self->m_attr_column = value;
+}
+
+//  reads the data member bool DomItem::m_has_attr_column
+extern "C" Q_DECL_EXPORT
+bool ritual_get_7DomItem17m_has_attr_column(DomItem *self) {
+  return self->m_has_attr_column;
+}
+
+//  writes the data member bool DomItem::m_has_attr_column
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomItem17m_has_attr_column(DomItem *self, bool value) {
+  self->m_has_attr_column = value;
+}
+
+//  reads the data member uint DomItem::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_7DomItem10m_children(DomItem *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomItem::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomItem10m_children(DomItem *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomProperty *> DomItem::m_property
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_7DomItem10m_property(DomItem *self) {
+  return &self->m_property;
+}
+
+//  writes the data member QList<DomProperty *> DomItem::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomItem10m_property(
+    DomItem *self,
+    const QList<DomProperty *> *value) {
+  self->m_property = *value;
+}
+
+//  reads the data member QList<DomItem *> DomItem::m_item
+extern "C" Q_DECL_EXPORT
+QList<DomItem *> *ritual_get_7DomItem6m_item(DomItem *self) {
+  return &self->m_item;
+}
+
+//  writes the data member QList<DomItem *> DomItem::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomItem6m_item(
+    DomItem *self,
+    const QList<DomItem *> *value) {
+  self->m_item = *value;
+}

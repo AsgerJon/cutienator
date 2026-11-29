@@ -294,3 +294,41 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST19PatternPropertyList18lastSour
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::PatternPropertyList::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member PatternProperty *
+//      QQmlJS::AST::PatternPropertyList::property
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::PatternProperty *ritual_get_6QQmlJS3AST19PatternPropertyList8property(
+    QQmlJS::AST::PatternPropertyList *self) {
+  return self->property;
+}
+
+//  writes the data member PatternProperty *
+//      QQmlJS::AST::PatternPropertyList::property
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST19PatternPropertyList8property(
+    QQmlJS::AST::PatternPropertyList *self,
+    QQmlJS::AST::PatternProperty *value) {
+  self->property = value;
+}
+
+//  reads the data member PatternPropertyList *
+//      QQmlJS::AST::PatternPropertyList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::PatternPropertyList *ritual_get_6QQmlJS3AST19PatternPropertyList4next(
+    QQmlJS::AST::PatternPropertyList *self) {
+  return self->next;
+}
+
+//  writes the data member PatternPropertyList *
+//      QQmlJS::AST::PatternPropertyList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST19PatternPropertyList4next(
+    QQmlJS::AST::PatternPropertyList *self,
+    QQmlJS::AST::PatternPropertyList *value) {
+  self->next = value;
+}

@@ -19,7 +19,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus, QQmlPropertyValueSource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1008,3 +1008,17 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
         "QQmlProperties &modified, TransitionDirection direction, QObject "
         "*defaultTarget)': names 'QQuickStateActions', which has no cute "
         "class yet.")
+
+
+#  Qt's 'QList<QQuickAbstractAnimation *>': the list of
+#  QQuickAbstractAnimation, which 'QList[QQuickAbstractAnimation]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  QQuickAbstractAnimation.
+QList.createKind(
+    QQuickAbstractAnimation, 'address',
+    make='ritual_list_make_QQuickAbstractAnimation_ptr',
+    add='ritual_list_add_QQuickAbstractAnimation_ptr',
+    size='ritual_list_size_QQuickAbstractAnimation_ptr',
+    at='ritual_list_at_QQuickAbstractAnimation_ptr',
+    drop='ritual_list_drop_QQuickAbstractAnimation_ptr',
+)

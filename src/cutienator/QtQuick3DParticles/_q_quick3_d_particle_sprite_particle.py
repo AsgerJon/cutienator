@@ -15,12 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQuick3DRuntimeRender import QSSGRenderParticles
 from ..QtQuick3D import QQuick3DNode, QQuick3DObject
 from . import QQuick3DParticle
@@ -81,7 +84,12 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   'updateNodes', 'deleteNodes', 'markNodesDirty', 'updateNodeLayers',
   'mapFeatureLevel', 'updateParticleBuffer', 'updateAnimatedParticleBuffer',
   'updateSceneManager', 'updateFeatureLevel'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's
+  QQuick3DParticleSpriteParticle that Python can read are attributes, 13 in
+  all: 'm_spriteParticleData', 'm_nextEmitterIndex', 'm_featureLevel',
+  'n_noPerEmitterData', 'm_blendMode', 'm_sprite', 'm_colorTable',
+  'm_particleScale', 'm_billboard', 'm_useAnimatedParticle', 'm_lights',
+  'm_offset', 'm_castsReflections'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -181,7 +189,10 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     Every function of Qt's QQuick3DParticleSpriteParticle::ParticleUpdateNode
     that has a ritual and that Python can call so far, 1 name in all:
     'updateSpatialNode'. It can be made from Python, in 1 way; see
-    '__init__'.
+    '__init__'. The data members of Qt's
+    QQuick3DParticleSpriteParticle::ParticleUpdateNode that Python can read
+    are attributes, 2 in all: 'm_particle', 'm_nodeDirty'; see the section
+    'NAMESPACE'.
 
     What to expect
     --------------
@@ -239,6 +250,15 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QQuick3DParticleSpriteParticle::ParticleUpdateNode, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_particle = Field()
+    m_nodeDirty = Field()
 
     #  Virtual Variables
 
@@ -246,9 +266,71 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_particle.GET
+    def _getM_particle(self) -> Optional[QQuick3DParticleSpriteParticle]:
+      """
+      Reads Qt's data member 'QQuick3DParticleSpriteParticle *
+      QQuick3DParticleSpriteParticle::ParticleUpdateNode::m_particle'.
+      """
+      #  reads the data member QQuick3DParticleSpriteParticle *
+      #      QQuick3DParticleSpriteParticle::ParticleUpdateNode::m_particle
+      address = self.uglySide.call(
+          'ritual_get_30QQuick3DParticleSpriteParticle18ParticleUpdateNode1'
+          '0m_particle',
+      )
+      return QQuick3DParticleSpriteParticle._cuteAt(address)
+
+    @m_nodeDirty.GET
+    def _getM_nodeDirty(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuick3DParticleSpriteParticle::ParticleUpdateNode::m_nodeDirty'.
+      """
+      #  reads the data member bool
+      #      QQuick3DParticleSpriteParticle::ParticleUpdateNode::m_nodeDirty
+      return self.uglySide.call(
+          'ritual_get_30QQuick3DParticleSpriteParticle18ParticleUpdateNode1'
+          '1m_nodeDirty',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_particle.SET
+    def _setM_particle(self, value: QQuick3DParticleSpriteParticle) -> None:
+      """
+      Writes Qt's data member 'QQuick3DParticleSpriteParticle *
+      QQuick3DParticleSpriteParticle::ParticleUpdateNode::m_particle'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QQuick3DParticleSpriteParticle, NoneType)):
+        raise TypeException(
+            'm_particle', value, QQuick3DParticleSpriteParticle, NoneType)
+      #  writes the data member QQuick3DParticleSpriteParticle *
+      #      QQuick3DParticleSpriteParticle::ParticleUpdateNode::m_particle
+      self.uglySide.call(
+          'ritual_set_30QQuick3DParticleSpriteParticle18ParticleUpdateNode1'
+          '0m_particle',
+          self._addressOf(value),
+      )
+
+    @m_nodeDirty.SET
+    def _setM_nodeDirty(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuick3DParticleSpriteParticle::ParticleUpdateNode::m_nodeDirty'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('m_nodeDirty', value, bool)
+      #  writes the data member bool
+      #      QQuick3DParticleSpriteParticle::ParticleUpdateNode::m_nodeDirty
+      self.uglySide.call(
+          'ritual_set_30QQuick3DParticleSpriteParticle18ParticleUpdateNode1'
+          '1m_nodeDirty',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -368,8 +450,10 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     -----------
 
     No function of Qt's QQuick3DParticleSpriteParticle::PerEmitterData yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QQuick3DParticleSpriteParticle::PerEmitterData that Python can
+    read are attributes, 3 in all: 'particleCount', 'emitterIndex',
+    'emitter'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -379,6 +463,11 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
       the destructor: Python removes its C++
       QQuick3DParticleSpriteParticle::PerEmitterData by it, and has no other
       use for it.
+    - Qt's 'reads the data member ParticleUpdateNode *
+      QQuick3DParticleSpriteParticle::PerEmitterData::particleUpdateNode':
+      gives 'QQuick3DParticleSpriteParticle::ParticleUpdateNode', which
+      stands beside this class inside 'QQuick3DParticleSpriteParticle' and
+      cannot be named from here.
 
     What to expect
     --------------
@@ -420,6 +509,15 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QQuick3DParticleSpriteParticle::PerEmitterData, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    particleCount = Field()
+    emitterIndex = Field()
+    emitter = Field()
 
     #  Virtual Variables
 
@@ -427,9 +525,103 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @particleCount.GET
+    def _getParticleCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleSpriteParticle::PerEmitterData::particleCount'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleSpriteParticle::PerEmitterData::particleCount
+      return self.uglySide.call(
+          'ritual_get_30QQuick3DParticleSpriteParticle14PerEmitterData13par'
+          'ticleCount',
+      )
+
+    @emitterIndex.GET
+    def _getEmitterIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleSpriteParticle::PerEmitterData::emitterIndex'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleSpriteParticle::PerEmitterData::emitterIndex
+      return self.uglySide.call(
+          'ritual_get_30QQuick3DParticleSpriteParticle14PerEmitterData12emi'
+          'tterIndex',
+      )
+
+    @emitter.GET
+    def _getEmitter(self) -> Optional[QQuick3DParticleEmitter]:
+      """
+      Reads Qt's data member 'const QQuick3DParticleEmitter *
+      QQuick3DParticleSpriteParticle::PerEmitterData::emitter'.
+      """
+      #  reads the data member const QQuick3DParticleEmitter *
+      #      QQuick3DParticleSpriteParticle::PerEmitterData::emitter
+      address = self.uglySide.call(
+          'ritual_get_30QQuick3DParticleSpriteParticle14PerEmitterData7emit'
+          'ter',
+      )
+      from . import QQuick3DParticleEmitter
+      return QQuick3DParticleEmitter._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @particleCount.SET
+    def _setParticleCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleSpriteParticle::PerEmitterData::particleCount'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('particleCount', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleSpriteParticle::PerEmitterData::particleCount
+      self.uglySide.call(
+          'ritual_set_30QQuick3DParticleSpriteParticle14PerEmitterData13par'
+          'ticleCount',
+          value,
+      )
+
+    @emitterIndex.SET
+    def _setEmitterIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleSpriteParticle::PerEmitterData::emitterIndex'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('emitterIndex', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleSpriteParticle::PerEmitterData::emitterIndex
+      self.uglySide.call(
+          'ritual_set_30QQuick3DParticleSpriteParticle14PerEmitterData12emi'
+          'tterIndex',
+          value,
+      )
+
+    @emitter.SET
+    def _setEmitter(self, value: QQuick3DParticleEmitter) -> None:
+      """
+      Writes Qt's data member 'const QQuick3DParticleEmitter *
+      QQuick3DParticleSpriteParticle::PerEmitterData::emitter'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import QQuick3DParticleEmitter
+      if not isinstance(value, (QQuick3DParticleEmitter, NoneType)):
+        raise TypeException(
+            'emitter', value, QQuick3DParticleEmitter, NoneType)
+      #  writes the data member const QQuick3DParticleEmitter *
+      #      QQuick3DParticleSpriteParticle::PerEmitterData::emitter
+      self.uglySide.call(
+          'ritual_set_30QQuick3DParticleSpriteParticle14PerEmitterData7emit'
+          'ter',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -439,9 +631,69 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> PerEmitterData:
+      """
+      Gives a new QQuick3DParticleSpriteParticle::PerEmitterData made by Qt's
+      copy constructor: a C++ QQuick3DParticleSpriteParticle::PerEmitterData
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QQuick3DParticleSpriteParticle.PerEmitterData(self)
+
+    def __deepcopy__(self, memo: dict) -> PerEmitterData:
+      """As '__copy__': C++ copies a QQuick3DParticleSpriteParticle::PerEmitterData whole."""
+      return QQuick3DParticleSpriteParticle.PerEmitterData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleSpriteParticle::PerEmitterData::PerEmitterData()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlespriteparticle-peremitterdata.html
+      """
+      #  QQuick3DParticleSpriteParticle::PerEmitterData::PerEmitterData()
+      self._noteCreation(
+          QQuick3DParticleSpriteParticle.PerEmitterData, lambda: Rituals.call(
+              'ritual_ZN30QQuick3DParticleSpriteParticle14PerEmitterDataC1E'
+              'v',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuick3DParticleSpriteParticle.PerEmitterData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleSpriteParticle::PerEmitterData::PerEmitterData(const
+      QQuick3DParticleSpriteParticle::PerEmitterData &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlespriteparticle-peremitterdata.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DParticleSpriteParticle.PerEmitterData
+        Passed on as a value: Qt reads the C++
+        QQuick3DParticleSpriteParticle::PerEmitterData, which stays Python's
+        own.
+      """
+      #  QQuick3DParticleSpriteParticle::PerEmitterData::PerEmitterData(const
+      #      QQuick3DParticleSpriteParticle::PerEmitterData &other)
+      self._noteCreation(
+          QQuick3DParticleSpriteParticle.PerEmitterData, lambda: Rituals.call(
+              'ritual_ZN30QQuick3DParticleSpriteParticle14PerEmitterDataC1E'
+              'RKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,8 +730,11 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     -----------
 
     No function of Qt's QQuick3DParticleSpriteParticle::SpriteParticleData
-    yet. None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QQuick3DParticleSpriteParticle::SpriteParticleData that
+    Python can read are attributes, 7 in all: 'position', 'rotation',
+    'color', 'size', 'age', 'animationFrame', 'emitterIndex'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -529,6 +784,20 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QQuick3DParticleSpriteParticle::SpriteParticleData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    position = Field()
+    rotation = Field()
+    color = Field()
+    size = Field()
+    age = Field()
+    animationFrame = Field()
+    emitterIndex = Field()
 
     #  Virtual Variables
 
@@ -536,9 +805,239 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @position.GET
+    def _getPosition(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QQuick3DParticleSpriteParticle::SpriteParticleData::position' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuick3DParticleSpriteParticle::SpriteParticleData. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QVector3D
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData::position
+      address = self.uglySide.call(
+          'ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData8'
+          'position',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @rotation.GET
+    def _getRotation(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QQuick3DParticleSpriteParticle::SpriteParticleData::rotation' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuick3DParticleSpriteParticle::SpriteParticleData. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QVector3D
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData::rotation
+      address = self.uglySide.call(
+          'ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData8'
+          'rotation',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @color.GET
+    def _getColor(self) -> QVector4D:
+      """
+      Reads Qt's data member 'QVector4D
+      QQuick3DParticleSpriteParticle::SpriteParticleData::color' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuick3DParticleSpriteParticle::SpriteParticleData. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QVector4D
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData::color
+      address = self.uglySide.call(
+          'ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData5'
+          'color',
+      )
+      from ..QtGui import QVector4D
+      return QVector4D._cuteInside(address, self)
+
+    @size.GET
+    def _getSize(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DParticleSpriteParticle::SpriteParticleData::size'.
+      """
+      #  reads the data member float
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData::size
+      return self.uglySide.call(
+          'ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData4'
+          'size',
+      )
+
+    @age.GET
+    def _getAge(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DParticleSpriteParticle::SpriteParticleData::age'.
+      """
+      #  reads the data member float
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData::age
+      return self.uglySide.call(
+          'ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData3'
+          'age',
+      )
+
+    @animationFrame.GET
+    def _getAnimationFrame(self) -> float:
+      """
+      Reads Qt's data member 'float
+      QQuick3DParticleSpriteParticle::SpriteParticleData::animationFrame'.
+      """
+      #  reads the data member float
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData::
+      #      animationFrame
+      return self.uglySide.call(
+          'ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData1'
+          '4animationFrame',
+      )
+
+    @emitterIndex.GET
+    def _getEmitterIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleSpriteParticle::SpriteParticleData::emitterIndex'.
+      """
+      #  reads the data member int
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData::emitterIndex
+      return self.uglySide.call(
+          'ritual_get_30QQuick3DParticleSpriteParticle18SpriteParticleData1'
+          '2emitterIndex',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @position.SET
+    def _setPosition(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QQuick3DParticleSpriteParticle::SpriteParticleData::position'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('position', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData::position
+      self.uglySide.call(
+          'ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData8'
+          'position',
+          self._valueOf(value),
+      )
+
+    @rotation.SET
+    def _setRotation(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QQuick3DParticleSpriteParticle::SpriteParticleData::rotation'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('rotation', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData::rotation
+      self.uglySide.call(
+          'ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData8'
+          'rotation',
+          self._valueOf(value),
+      )
+
+    @color.SET
+    def _setColor(self, value: QVector4D) -> None:
+      """
+      Writes Qt's data member 'QVector4D
+      QQuick3DParticleSpriteParticle::SpriteParticleData::color'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector4D
+      if not isinstance(value, QVector4D):
+        raise TypeException('color', value, QVector4D)
+      #  writes the data member QVector4D
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData::color
+      self.uglySide.call(
+          'ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData5'
+          'color',
+          self._valueOf(value),
+      )
+
+    @size.SET
+    def _setSize(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DParticleSpriteParticle::SpriteParticleData::size'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('size', value, int, float)
+      #  writes the data member float
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData::size
+      self.uglySide.call(
+          'ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData4'
+          'size',
+          value,
+      )
+
+    @age.SET
+    def _setAge(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DParticleSpriteParticle::SpriteParticleData::age'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('age', value, int, float)
+      #  writes the data member float
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData::age
+      self.uglySide.call(
+          'ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData3'
+          'age',
+          value,
+      )
+
+    @animationFrame.SET
+    def _setAnimationFrame(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      QQuick3DParticleSpriteParticle::SpriteParticleData::animationFrame'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('animationFrame', value, int, float)
+      #  writes the data member float
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData::
+      #      animationFrame
+      self.uglySide.call(
+          'ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData1'
+          '4animationFrame',
+          value,
+      )
+
+    @emitterIndex.SET
+    def _setEmitterIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleSpriteParticle::SpriteParticleData::emitterIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('emitterIndex', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData::emitterIndex
+      self.uglySide.call(
+          'ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData1'
+          '2emitterIndex',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -548,9 +1047,73 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SpriteParticleData:
+      """
+      Gives a new QQuick3DParticleSpriteParticle::SpriteParticleData made by
+      Qt's copy constructor: a C++
+      QQuick3DParticleSpriteParticle::SpriteParticleData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuick3DParticleSpriteParticle.SpriteParticleData(self)
+
+    def __deepcopy__(self, memo: dict) -> SpriteParticleData:
+      """As '__copy__': C++ copies a QQuick3DParticleSpriteParticle::SpriteParticleData whole."""
+      return QQuick3DParticleSpriteParticle.SpriteParticleData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleSpriteParticle::SpriteParticleData::
+      SpriteParticleData()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlespriteparticle-spriteparticledata.html
+      """
+      #  QQuick3DParticleSpriteParticle::SpriteParticleData::
+      #      SpriteParticleData()
+      self._noteCreation(
+          QQuick3DParticleSpriteParticle.SpriteParticleData, lambda: Rituals.call(
+              'ritual_ZN30QQuick3DParticleSpriteParticle18SpriteParticleDat'
+              'aC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuick3DParticleSpriteParticle.SpriteParticleData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleSpriteParticle::SpriteParticleData::
+      SpriteParticleData(const
+      QQuick3DParticleSpriteParticle::SpriteParticleData &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlespriteparticle-spriteparticledata.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DParticleSpriteParticle.SpriteParticleData
+        Passed on as a value: Qt reads the C++
+        QQuick3DParticleSpriteParticle::SpriteParticleData, which stays
+        Python's own.
+      """
+      #  QQuick3DParticleSpriteParticle::SpriteParticleData::
+      #      SpriteParticleData(const
+      #      QQuick3DParticleSpriteParticle::SpriteParticleData &other)
+      self._noteCreation(
+          QQuick3DParticleSpriteParticle.SpriteParticleData, lambda: Rituals.call(
+              'ritual_ZN30QQuick3DParticleSpriteParticle18SpriteParticleDat'
+              'aC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -733,12 +1296,208 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleSpriteParticle, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_spriteParticleData = Field()
+  m_nextEmitterIndex = Field()
+  m_featureLevel = Field()
+  n_noPerEmitterData = Field()
+  m_blendMode = Field()
+  m_sprite = Field()
+  m_colorTable = Field()
+  m_particleScale = Field()
+  m_billboard = Field()
+  m_useAnimatedParticle = Field()
+  m_lights = Field()
+  m_offset = Field()
+  m_castsReflections = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_spriteParticleData.GET
+  def _getM_spriteParticleData(self) -> QList[SpriteParticleData]:
+    """
+    Reads Qt's data member
+    'QVector<QQuick3DParticleSpriteParticle::SpriteParticleData>
+    QQuick3DParticleSpriteParticle::m_spriteParticleData' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DParticleSpriteParticle. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector<SpriteParticleData>
+    #      QQuick3DParticleSpriteParticle::m_spriteParticleData
+    address = self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle20m_spriteParticleData',
+    )
+    return QList[QQuick3DParticleSpriteParticle.SpriteParticleData]._cuteInside(address, self)
+
+  @m_nextEmitterIndex.GET
+  def _getM_nextEmitterIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleSpriteParticle::m_nextEmitterIndex'.
+    """
+    #  reads the data member int
+    #      QQuick3DParticleSpriteParticle::m_nextEmitterIndex
+    return self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle18m_nextEmitterIndex',
+    )
+
+  @m_featureLevel.GET
+  def _getM_featureLevel(self) -> FeatureLevel:
+    """
+    Reads Qt's data member 'QQuick3DParticleSpriteParticle::FeatureLevel
+    QQuick3DParticleSpriteParticle::m_featureLevel'.
+    """
+    #  reads the data member FeatureLevel
+    #      QQuick3DParticleSpriteParticle::m_featureLevel
+    return QQuick3DParticleSpriteParticle.FeatureLevel(self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle14m_featureLevel',
+    ))
+
+  @n_noPerEmitterData.GET
+  def _getN_noPerEmitterData(self) -> PerEmitterData:
+    """
+    Reads Qt's data member 'QQuick3DParticleSpriteParticle::PerEmitterData
+    QQuick3DParticleSpriteParticle::n_noPerEmitterData' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DParticleSpriteParticle. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member PerEmitterData
+    #      QQuick3DParticleSpriteParticle::n_noPerEmitterData
+    address = self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle18n_noPerEmitterData',
+    )
+    return QQuick3DParticleSpriteParticle.PerEmitterData._cuteInside(address, self)
+
+  @m_blendMode.GET
+  def _getM_blendMode(self) -> BlendMode:
+    """
+    Reads Qt's data member 'QQuick3DParticleSpriteParticle::BlendMode
+    QQuick3DParticleSpriteParticle::m_blendMode'.
+    """
+    #  reads the data member BlendMode
+    #      QQuick3DParticleSpriteParticle::m_blendMode
+    return QQuick3DParticleSpriteParticle.BlendMode(self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle11m_blendMode',
+    ))
+
+  @m_sprite.GET
+  def _getM_sprite(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuick3DParticleSpriteParticle::m_sprite'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuick3DParticleSpriteParticle::m_sprite
+    address = self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle8m_sprite',
+    )
+    from ..QtQuick3D import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_colorTable.GET
+  def _getM_colorTable(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuick3DParticleSpriteParticle::m_colorTable'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuick3DParticleSpriteParticle::m_colorTable
+    address = self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle12m_colorTable',
+    )
+    from ..QtQuick3D import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_particleScale.GET
+  def _getM_particleScale(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleSpriteParticle::m_particleScale'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleSpriteParticle::m_particleScale
+    return self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle15m_particleScale',
+    )
+
+  @m_billboard.GET
+  def _getM_billboard(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DParticleSpriteParticle::m_billboard'.
+    """
+    #  reads the data member bool QQuick3DParticleSpriteParticle::m_billboard
+    return self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle11m_billboard',
+    )
+
+  @m_useAnimatedParticle.GET
+  def _getM_useAnimatedParticle(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DParticleSpriteParticle::m_useAnimatedParticle'.
+    """
+    #  reads the data member bool
+    #      QQuick3DParticleSpriteParticle::m_useAnimatedParticle
+    return self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle21m_useAnimatedParticle',
+    )
+
+  @m_lights.GET
+  def _getM_lights(self) -> QList[QQuick3DAbstractLight]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DAbstractLight *>
+    QQuick3DParticleSpriteParticle::m_lights' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleSpriteParticle. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector<QQuick3DAbstractLight *>
+    #      QQuick3DParticleSpriteParticle::m_lights
+    address = self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle8m_lights',
+    )
+    from ..QtQuick3D import QQuick3DAbstractLight
+    return QList[QQuick3DAbstractLight]._cuteInside(address, self)
+
+  @m_offset.GET
+  def _getM_offset(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleSpriteParticle::m_offset' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleSpriteParticle. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleSpriteParticle::m_offset
+    address = self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle8m_offset',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_castsReflections.GET
+  def _getM_castsReflections(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DParticleSpriteParticle::m_castsReflections'.
+    """
+    #  reads the data member bool
+    #      QQuick3DParticleSpriteParticle::m_castsReflections
+    return self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle18m_castsReflections',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -912,6 +1671,229 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_spriteParticleData.SET
+  def _setM_spriteParticleData(
+      self,
+      value: QList[SpriteParticleData],
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QVector<QQuick3DParticleSpriteParticle::SpriteParticleData>
+    QQuick3DParticleSpriteParticle::m_spriteParticleData'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticleSpriteParticle.SpriteParticleData](value)
+    if not isinstance(value, QList[QQuick3DParticleSpriteParticle.SpriteParticleData]):
+      raise TypeException(
+          'm_spriteParticleData', value, QList[QQuick3DParticleSpriteParticle.SpriteParticleData])
+    #  writes the data member QVector<SpriteParticleData>
+    #      QQuick3DParticleSpriteParticle::m_spriteParticleData
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle20m_spriteParticleData',
+        self._valueOf(value),
+    )
+
+  @m_nextEmitterIndex.SET
+  def _setM_nextEmitterIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleSpriteParticle::m_nextEmitterIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_nextEmitterIndex', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleSpriteParticle::m_nextEmitterIndex
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle18m_nextEmitterIndex',
+        value,
+    )
+
+  @m_featureLevel.SET
+  def _setM_featureLevel(self, value: FeatureLevel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSpriteParticle::FeatureLevel
+    QQuick3DParticleSpriteParticle::m_featureLevel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticleSpriteParticle.FeatureLevel):
+      raise TypeException(
+          'm_featureLevel', value, QQuick3DParticleSpriteParticle.FeatureLevel)
+    #  writes the data member FeatureLevel
+    #      QQuick3DParticleSpriteParticle::m_featureLevel
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle14m_featureLevel',
+        value.value,
+    )
+
+  @n_noPerEmitterData.SET
+  def _setN_noPerEmitterData(self, value: PerEmitterData) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSpriteParticle::PerEmitterData
+    QQuick3DParticleSpriteParticle::n_noPerEmitterData'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticleSpriteParticle.PerEmitterData):
+      raise TypeException(
+          'n_noPerEmitterData', value, QQuick3DParticleSpriteParticle.PerEmitterData)
+    #  writes the data member PerEmitterData
+    #      QQuick3DParticleSpriteParticle::n_noPerEmitterData
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle18n_noPerEmitterData',
+        self._valueOf(value),
+    )
+
+  @m_blendMode.SET
+  def _setM_blendMode(self, value: BlendMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSpriteParticle::BlendMode
+    QQuick3DParticleSpriteParticle::m_blendMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticleSpriteParticle.BlendMode):
+      raise TypeException(
+          'm_blendMode', value, QQuick3DParticleSpriteParticle.BlendMode)
+    #  writes the data member BlendMode
+    #      QQuick3DParticleSpriteParticle::m_blendMode
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle11m_blendMode',
+        value.value,
+    )
+
+  @m_sprite.SET
+  def _setM_sprite(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuick3DParticleSpriteParticle::m_sprite'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException('m_sprite', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuick3DParticleSpriteParticle::m_sprite
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle8m_sprite',
+        self._addressOf(value),
+    )
+
+  @m_colorTable.SET
+  def _setM_colorTable(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuick3DParticleSpriteParticle::m_colorTable'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException('m_colorTable', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuick3DParticleSpriteParticle::m_colorTable
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle12m_colorTable',
+        self._addressOf(value),
+    )
+
+  @m_particleScale.SET
+  def _setM_particleScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleSpriteParticle::m_particleScale'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_particleScale', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleSpriteParticle::m_particleScale
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle15m_particleScale',
+        value,
+    )
+
+  @m_billboard.SET
+  def _setM_billboard(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DParticleSpriteParticle::m_billboard'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_billboard', value, bool)
+    #  writes the data member bool
+    #      QQuick3DParticleSpriteParticle::m_billboard
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle11m_billboard', value,
+    )
+
+  @m_useAnimatedParticle.SET
+  def _setM_useAnimatedParticle(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DParticleSpriteParticle::m_useAnimatedParticle'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useAnimatedParticle', value, bool)
+    #  writes the data member bool
+    #      QQuick3DParticleSpriteParticle::m_useAnimatedParticle
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle21m_useAnimatedParticle',
+        value,
+    )
+
+  @m_lights.SET
+  def _setM_lights(self, value: QList[QQuick3DAbstractLight]) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DAbstractLight *>
+    QQuick3DParticleSpriteParticle::m_lights'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DAbstractLight
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DAbstractLight](value)
+    if not isinstance(value, QList[QQuick3DAbstractLight]):
+      raise TypeException('m_lights', value, QList[QQuick3DAbstractLight])
+    #  writes the data member QVector<QQuick3DAbstractLight *>
+    #      QQuick3DParticleSpriteParticle::m_lights
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle8m_lights',
+        self._valueOf(value),
+    )
+
+  @m_offset.SET
+  def _setM_offset(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleSpriteParticle::m_offset'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_offset', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleSpriteParticle::m_offset
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle8m_offset',
+        self._valueOf(value),
+    )
+
+  @m_castsReflections.SET
+  def _setM_castsReflections(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DParticleSpriteParticle::m_castsReflections'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_castsReflections', value, bool)
+    #  writes the data member bool
+    #      QQuick3DParticleSpriteParticle::m_castsReflections
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle18m_castsReflections',
+        value,
+    )
 
   @overload(BlendMode)
   def setBlendMode(self, blendMode: BlendMode) -> None:

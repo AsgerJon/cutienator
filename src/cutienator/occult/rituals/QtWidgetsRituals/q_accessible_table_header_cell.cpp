@@ -417,3 +417,47 @@ QAccessibleInterface *ritual_own_ZNK26QAccessibleTableHeaderCell5childEi(
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(accessibility) && QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility) && QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(accessibility)
+
+//  reads the data member int QAccessibleTableHeaderCell::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QAccessibleTableHeaderCell5index(
+    QAccessibleTableHeaderCell *self) {
+  return self->index;
+}
+
+//  writes the data member int QAccessibleTableHeaderCell::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAccessibleTableHeaderCell5index(
+    QAccessibleTableHeaderCell *self,
+    int value) {
+  self->index = value;
+}
+
+//  reads the data member Qt::Orientation
+//      QAccessibleTableHeaderCell::orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_26QAccessibleTableHeaderCell11orientation(
+    QAccessibleTableHeaderCell *self) {
+  return self->orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QAccessibleTableHeaderCell::orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAccessibleTableHeaderCell11orientation(
+    QAccessibleTableHeaderCell *self,
+    Qt::Orientation value) {
+  self->orientation = value;
+}
+
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(accessibility) && QT_CONFIG(itemviews)

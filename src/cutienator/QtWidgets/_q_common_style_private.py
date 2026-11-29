@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -66,7 +68,10 @@ class QCommonStylePrivate(QStylePrivate):
   'viewItemDrawText', 'viewItemLayout', 'viewItemSize', 'isViewItemCached',
   'toolButtonElideText', 'tabLayout', 'animation', 'startAnimation',
   'stopAnimation', 'removeAnimation', 'rtl'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QCommonStylePrivate that
+  Python can read are attributes, 6 in all: 'decorationRect', 'displayRect',
+  'checkRect', 'cachedOption', 'tabBarcloseButtonIcon', 'animationFps'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -170,12 +175,107 @@ class QCommonStylePrivate(QStylePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCommonStylePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  decorationRect = Field()
+  displayRect = Field()
+  checkRect = Field()
+  cachedOption = Field()
+  tabBarcloseButtonIcon = Field()
+  animationFps = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @decorationRect.GET
+  def _getDecorationRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QCommonStylePrivate::decorationRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCommonStylePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRect QCommonStylePrivate::decorationRect
+    address = self.uglySide.call(
+        'ritual_get_19QCommonStylePrivate14decorationRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @displayRect.GET
+  def _getDisplayRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QCommonStylePrivate::displayRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCommonStylePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect QCommonStylePrivate::displayRect
+    address = self.uglySide.call(
+        'ritual_get_19QCommonStylePrivate11displayRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @checkRect.GET
+  def _getCheckRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QCommonStylePrivate::checkRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCommonStylePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect QCommonStylePrivate::checkRect
+    address = self.uglySide.call(
+        'ritual_get_19QCommonStylePrivate9checkRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @cachedOption.GET
+  def _getCachedOption(self) -> Optional[QStyleOptionViewItem]:
+    """
+    Reads Qt's data member 'QStyleOptionViewItem *
+    QCommonStylePrivate::cachedOption'.
+    """
+    #  reads the data member QStyleOptionViewItem *
+    #      QCommonStylePrivate::cachedOption
+    address = self.uglySide.call(
+        'ritual_get_19QCommonStylePrivate12cachedOption',
+    )
+    from . import QStyleOptionViewItem
+    return QStyleOptionViewItem._cuteAt(address)
+
+  @tabBarcloseButtonIcon.GET
+  def _getTabBarcloseButtonIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QCommonStylePrivate::tabBarcloseButtonIcon'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QCommonStylePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QIcon QCommonStylePrivate::tabBarcloseButtonIcon
+    address = self.uglySide.call(
+        'ritual_get_19QCommonStylePrivate21tabBarcloseButtonIcon',
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @animationFps.GET
+  def _getAnimationFps(self) -> int:
+    """
+    Reads Qt's data member 'int QCommonStylePrivate::animationFps'.
+    """
+    #  reads the data member int QCommonStylePrivate::animationFps
+    return self.uglySide.call(
+        'ritual_get_19QCommonStylePrivate12animationFps',
+    )
 
   @overload(
       str, QTextOption, QFont, QRect, Qt.Alignment, Qt.TextElideMode, int,
@@ -406,6 +506,98 @@ class QCommonStylePrivate(QStylePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @decorationRect.SET
+  def _setDecorationRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QCommonStylePrivate::decorationRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('decorationRect', value, QRect)
+    #  writes the data member QRect QCommonStylePrivate::decorationRect
+    self.uglySide.call(
+        'ritual_set_19QCommonStylePrivate14decorationRect',
+        self._valueOf(value),
+    )
+
+  @displayRect.SET
+  def _setDisplayRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QCommonStylePrivate::displayRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('displayRect', value, QRect)
+    #  writes the data member QRect QCommonStylePrivate::displayRect
+    self.uglySide.call(
+        'ritual_set_19QCommonStylePrivate11displayRect',
+        self._valueOf(value),
+    )
+
+  @checkRect.SET
+  def _setCheckRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QCommonStylePrivate::checkRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('checkRect', value, QRect)
+    #  writes the data member QRect QCommonStylePrivate::checkRect
+    self.uglySide.call(
+        'ritual_set_19QCommonStylePrivate9checkRect', self._valueOf(value),
+    )
+
+  @cachedOption.SET
+  def _setCachedOption(self, value: QStyleOptionViewItem) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionViewItem *
+    QCommonStylePrivate::cachedOption'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QStyleOptionViewItem
+    if not isinstance(value, (QStyleOptionViewItem, NoneType)):
+      raise TypeException(
+          'cachedOption', value, QStyleOptionViewItem, NoneType)
+    #  writes the data member QStyleOptionViewItem *
+    #      QCommonStylePrivate::cachedOption
+    self.uglySide.call(
+        'ritual_set_19QCommonStylePrivate12cachedOption',
+        self._addressOf(value),
+    )
+
+  @tabBarcloseButtonIcon.SET
+  def _setTabBarcloseButtonIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon
+    QCommonStylePrivate::tabBarcloseButtonIcon'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('tabBarcloseButtonIcon', value, QIcon)
+    #  writes the data member QIcon
+    #      QCommonStylePrivate::tabBarcloseButtonIcon
+    self.uglySide.call(
+        'ritual_set_19QCommonStylePrivate21tabBarcloseButtonIcon',
+        self._valueOf(value),
+    )
+
+  @animationFps.SET
+  def _setAnimationFps(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCommonStylePrivate::animationFps'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('animationFps', value, int)
+    #  writes the data member int QCommonStylePrivate::animationFps
+    self.uglySide.call(
+        'ritual_set_19QCommonStylePrivate12animationFps', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

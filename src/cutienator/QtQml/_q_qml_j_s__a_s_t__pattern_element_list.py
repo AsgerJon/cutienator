@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,10 @@ class PatternElementList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::PatternElementList that has a ritual
   and that Python can call so far, 5 names in all: 'append', 'finish',
   'boundNames', 'firstSourceLocation', 'lastSourceLocation'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJS::AST::PatternElementList that Python can read are attributes, 4 in
+  all: 'elision', 'element', 'next', 'commaToken'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +93,76 @@ class PatternElementList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::PatternElementList, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  elision = Field()
+  element = Field()
+  next = Field()
+  commaToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @elision.GET
+  def _getElision(self) -> Optional[QQmlJS.AST.Elision]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::Elision *
+    QQmlJS::AST::PatternElementList::elision'.
+    """
+    #  reads the data member Elision *
+    #      QQmlJS::AST::PatternElementList::elision
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18PatternElementList7elision',
+    )
+    return QQmlJS.AST.Elision._cuteAt(address)
+
+  @element.GET
+  def _getElement(self) -> Optional[QQmlJS.AST.PatternElement]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::PatternElement *
+    QQmlJS::AST::PatternElementList::element'.
+    """
+    #  reads the data member PatternElement *
+    #      QQmlJS::AST::PatternElementList::element
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18PatternElementList7element',
+    )
+    return QQmlJS.AST.PatternElement._cuteAt(address)
+
+  @next.GET
+  def _getNext(self) -> Optional[PatternElementList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::PatternElementList *
+    QQmlJS::AST::PatternElementList::next'.
+    """
+    #  reads the data member PatternElementList *
+    #      QQmlJS::AST::PatternElementList::next
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18PatternElementList4next',
+    )
+    return PatternElementList._cuteAt(address)
+
+  @commaToken.GET
+  def _getCommaToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::PatternElementList::commaToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::PatternElementList. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::PatternElementList::commaToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18PatternElementList10commaToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -150,6 +219,71 @@ class PatternElementList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @elision.SET
+  def _setElision(self, value: QQmlJS.AST.Elision) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::Elision *
+    QQmlJS::AST::PatternElementList::elision'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.Elision, NoneType)):
+      raise TypeException('elision', value, QQmlJS.AST.Elision, NoneType)
+    #  writes the data member Elision *
+    #      QQmlJS::AST::PatternElementList::elision
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18PatternElementList7elision',
+        self._addressOf(value),
+    )
+
+  @element.SET
+  def _setElement(self, value: QQmlJS.AST.PatternElement) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::PatternElement *
+    QQmlJS::AST::PatternElementList::element'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.PatternElement, NoneType)):
+      raise TypeException(
+          'element', value, QQmlJS.AST.PatternElement, NoneType)
+    #  writes the data member PatternElement *
+    #      QQmlJS::AST::PatternElementList::element
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18PatternElementList7element',
+        self._addressOf(value),
+    )
+
+  @next.SET
+  def _setNext(self, value: PatternElementList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::PatternElementList *
+    QQmlJS::AST::PatternElementList::next'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (PatternElementList, NoneType)):
+      raise TypeException('next', value, PatternElementList, NoneType)
+    #  writes the data member PatternElementList *
+    #      QQmlJS::AST::PatternElementList::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18PatternElementList4next',
+        self._addressOf(value),
+    )
+
+  @commaToken.SET
+  def _setCommaToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::PatternElementList::commaToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('commaToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::PatternElementList::commaToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18PatternElementList10commaToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

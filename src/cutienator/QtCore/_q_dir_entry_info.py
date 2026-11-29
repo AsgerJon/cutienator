@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -48,7 +49,7 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDirEntryInfo that has a ritual and that Python can
   call so far, 2 names in all: 'fileName', 'filePath'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +65,7 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  23 of the 30 functions Qt declares: 16 leans on 'QFileSystemEngine; 4 leans
+  23 of the 31 functions Qt declares: 16 leans on 'QFileSystemEngine; 4 leans
   on 'QFileSystemEntry; 3 a template.
 
   What to expect
@@ -129,6 +130,17 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDirEntryInfo:
+    """
+    Gives a new QDirEntryInfo made by Qt's copy constructor: a C++
+    QDirEntryInfo of its own, which Python owns, holding what this one holds.
+    """
+    return QDirEntryInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QDirEntryInfo:
+    """As '__copy__': C++ copies a QDirEntryInfo whole."""
+    return QDirEntryInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +183,26 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDirEntryInfo, lambda: Rituals.call(
         'ritual_ZN13QDirEntryInfoC1EPK27QAbstractFileEngineIterator',
         self._addressOf(iterator),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDirEntryInfo) -> None:
+    """
+    Notes what was given, for Qt's 'QDirEntryInfo::QDirEntryInfo(const
+    QDirEntryInfo &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdirentryinfo.html#QDirEntryInfo
+
+    Parameters
+    ----------
+
+    other : QDirEntryInfo
+      Passed on as a value: Qt reads the C++ QDirEntryInfo, which stays
+      Python's own.
+    """
+    #  QDirEntryInfo::QDirEntryInfo(const QDirEntryInfo &other)
+    self._noteCreation(QDirEntryInfo, lambda: Rituals.call(
+        'ritual_ZN13QDirEntryInfoC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

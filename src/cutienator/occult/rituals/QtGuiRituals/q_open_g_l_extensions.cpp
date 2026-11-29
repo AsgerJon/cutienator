@@ -113,3 +113,18 @@ bool ritual_ZN17QOpenGLExtensions13isInitializedEPK23QOpenGLFunctionsPrivate(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  QOpenGLExtensions::QOpenGLExtensions(const QOpenGLExtensions &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLExtensions *ritual_ZN17QOpenGLExtensionsC1ERKS_(
+    const QOpenGLExtensions *other) {
+  return new QOpenGLExtensions(*other);
+}
+
+#endif  // QT_CONFIG(opengl)

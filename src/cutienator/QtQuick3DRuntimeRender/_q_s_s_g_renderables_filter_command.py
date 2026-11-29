@@ -15,8 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -49,7 +52,9 @@ class QSSGRenderablesFilterCommand(QSSGCommand):
 
   Every function of Qt's QSSGRenderablesFilterCommand that has a ritual and
   that Python can call so far, 1 name in all: 'addDebug'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGRenderablesFilterCommand that Python can read are attributes, 2 in all:
+  'layerMask', 'renderableTypes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,6 +114,13 @@ class QSSGRenderablesFilterCommand(QSSGCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderablesFilterCommand, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  layerMask = Field()
+  renderableTypes = Field()
 
   #  Virtual Variables
 
@@ -116,9 +128,60 @@ class QSSGRenderablesFilterCommand(QSSGCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @layerMask.GET
+  def _getLayerMask(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGRenderablesFilterCommand::layerMask'.
+    """
+    #  reads the data member quint32 QSSGRenderablesFilterCommand::layerMask
+    return self.uglySide.call(
+        'ritual_get_28QSSGRenderablesFilterCommand9layerMask',
+    )
+
+  @renderableTypes.GET
+  def _getRenderableTypes(self) -> int:
+    """
+    Reads Qt's data member 'QSSGRenderablesFilterCommand::RenderableTypeT
+    QSSGRenderablesFilterCommand::renderableTypes'.
+    """
+    #  reads the data member RenderableTypeT
+    #      QSSGRenderablesFilterCommand::renderableTypes
+    return self.uglySide.call(
+        'ritual_get_28QSSGRenderablesFilterCommand15renderableTypes',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @layerMask.SET
+  def _setLayerMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QSSGRenderablesFilterCommand::layerMask'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('layerMask', value, int)
+    #  writes the data member quint32 QSSGRenderablesFilterCommand::layerMask
+    self.uglySide.call(
+        'ritual_set_28QSSGRenderablesFilterCommand9layerMask', value,
+    )
+
+  @renderableTypes.SET
+  def _setRenderableTypes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderablesFilterCommand::RenderableTypeT
+    QSSGRenderablesFilterCommand::renderableTypes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('renderableTypes', value, int)
+    #  writes the data member RenderableTypeT
+    #      QSSGRenderablesFilterCommand::renderableTypes
+    self.uglySide.call(
+        'ritual_set_28QSSGRenderablesFilterCommand15renderableTypes', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +190,18 @@ class QSSGRenderablesFilterCommand(QSSGCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGRenderablesFilterCommand:
+    """
+    Gives a new QSSGRenderablesFilterCommand made by Qt's copy constructor: a
+    C++ QSSGRenderablesFilterCommand of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSSGRenderablesFilterCommand(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRenderablesFilterCommand:
+    """As '__copy__': C++ copies a QSSGRenderablesFilterCommand whole."""
+    return QSSGRenderablesFilterCommand(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,6 +220,30 @@ class QSSGRenderablesFilterCommand(QSSGCommand):
     #  QSSGRenderablesFilterCommand::QSSGRenderablesFilterCommand()
     self._noteCreation(QSSGRenderablesFilterCommand, lambda: Rituals.call(
         'ritual_ZN28QSSGRenderablesFilterCommandC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRenderablesFilterCommand) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderablesFilterCommand::QSSGRenderablesFilterCommand(const
+    QSSGRenderablesFilterCommand &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderablesfiltercommand.html
+
+    Parameters
+    ----------
+
+    other : QSSGRenderablesFilterCommand
+      Passed on as a value: Qt reads the C++ QSSGRenderablesFilterCommand,
+      which stays Python's own.
+    """
+    #  QSSGRenderablesFilterCommand::QSSGRenderablesFilterCommand(const
+    #      QSSGRenderablesFilterCommand &other)
+    self._noteCreation(QSSGRenderablesFilterCommand, lambda: Rituals.call(
+        'ritual_ZN28QSSGRenderablesFilterCommandC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

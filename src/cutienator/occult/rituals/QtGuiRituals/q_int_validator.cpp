@@ -304,3 +304,35 @@ bool ritual_take_QIntValidator(
 }
 
 #endif  // !defined(QT_NO_VALIDATOR)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_VALIDATOR)
+
+//  reads the data member int QIntValidator::b
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QIntValidator1b(QIntValidator *self) {
+  return self->b;
+}
+
+//  writes the data member int QIntValidator::b
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QIntValidator1b(QIntValidator *self, int value) {
+  self->b = value;
+}
+
+//  reads the data member int QIntValidator::t
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QIntValidator1t(QIntValidator *self) {
+  return self->t;
+}
+
+//  writes the data member int QIntValidator::t
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QIntValidator1t(QIntValidator *self, int value) {
+  self->t = value;
+}
+
+#endif  // !defined(QT_NO_VALIDATOR)

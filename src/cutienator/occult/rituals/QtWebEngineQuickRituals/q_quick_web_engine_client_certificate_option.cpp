@@ -104,3 +104,81 @@ QQuickWebEngineClientCertificateOption *ritual_ZN38QQuickWebEngineClientCertific
     int index) {
   return new QQuickWebEngineClientCertificateOption(selection, index);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QQuickWebEngineClientCertificateSelection *
+//      QQuickWebEngineClientCertificateOption::m_selection
+extern "C" Q_DECL_EXPORT
+QQuickWebEngineClientCertificateSelection *ritual_get_38QQuickWebEngineClientCertificateOption11m_selection(
+    QQuickWebEngineClientCertificateOption *self) {
+  return self->m_selection;
+}
+
+//  writes the data member QQuickWebEngineClientCertificateSelection *
+//      QQuickWebEngineClientCertificateOption::m_selection
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QQuickWebEngineClientCertificateOption11m_selection(
+    QQuickWebEngineClientCertificateOption *self,
+    QQuickWebEngineClientCertificateSelection *value) {
+  self->m_selection = value;
+}
+
+//  reads the data member int QQuickWebEngineClientCertificateOption::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_38QQuickWebEngineClientCertificateOption7m_index(
+    QQuickWebEngineClientCertificateOption *self) {
+  return self->m_index;
+}
+
+//  writes the data member int
+//      QQuickWebEngineClientCertificateOption::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QQuickWebEngineClientCertificateOption7m_index(
+    QQuickWebEngineClientCertificateOption *self,
+    int value) {
+  self->m_index = value;
+}
+
+//  QList<QQuickWebEngineClientCertificateOption *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickWebEngineClientCertificateOption *> *ritual_list_make_QQuickWebEngineClientCertificateOption_ptr() {
+  return new QList<QQuickWebEngineClientCertificateOption *>();
+}
+
+//  void QList<QQuickWebEngineClientCertificateOption *>::append(const
+//      QQuickWebEngineClientCertificateOption * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickWebEngineClientCertificateOption_ptr(
+    QList<QQuickWebEngineClientCertificateOption *> *self,
+    QQuickWebEngineClientCertificateOption *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickWebEngineClientCertificateOption *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickWebEngineClientCertificateOption_ptr(
+    const QList<QQuickWebEngineClientCertificateOption *> *self) {
+  return self->size();
+}
+
+//  const QQuickWebEngineClientCertificateOption *
+//      &QList<QQuickWebEngineClientCertificateOption *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuickWebEngineClientCertificateOption *ritual_list_at_QQuickWebEngineClientCertificateOption_ptr(
+    const QList<QQuickWebEngineClientCertificateOption *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickWebEngineClientCertificateOption *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickWebEngineClientCertificateOption_ptr(
+    QList<QQuickWebEngineClientCertificateOption *> *self) {
+  delete self;
+}

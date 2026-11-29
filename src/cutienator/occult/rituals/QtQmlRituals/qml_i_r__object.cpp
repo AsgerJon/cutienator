@@ -324,3 +324,186 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN5QmlIR6ObjectD1Ev(QmlIR::Object *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QmlIR::Object::Object()
+extern "C" Q_DECL_EXPORT
+QmlIR::Object *ritual_ZN5QmlIR6ObjectC1Ev() {
+  return new QmlIR::Object();
+}
+
+//  QmlIR::Object::Object(const QmlIR::Object &other)
+extern "C" Q_DECL_EXPORT
+QmlIR::Object *ritual_ZN5QmlIR6ObjectC1ERKS0_(const QmlIR::Object *other) {
+  return new QmlIR::Object(*other);
+}
+
+//  reads the data member quint32 QmlIR::Object::inheritedTypeNameIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5QmlIR6Object22inheritedTypeNameIndex(
+    QmlIR::Object *self) {
+  return self->inheritedTypeNameIndex;
+}
+
+//  writes the data member quint32 QmlIR::Object::inheritedTypeNameIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR6Object22inheritedTypeNameIndex(
+    QmlIR::Object *self,
+    quint32 value) {
+  self->inheritedTypeNameIndex = value;
+}
+
+//  reads the data member quint32 QmlIR::Object::idNameIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5QmlIR6Object11idNameIndex(QmlIR::Object *self) {
+  return self->idNameIndex;
+}
+
+//  writes the data member quint32 QmlIR::Object::idNameIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR6Object11idNameIndex(
+    QmlIR::Object *self,
+    quint32 value) {
+  self->idNameIndex = value;
+}
+
+//  reads the data member int QmlIR::Object::id
+extern "C" Q_DECL_EXPORT
+int ritual_get_5QmlIR6Object2id(QmlIR::Object *self) {
+  return self->id;
+}
+
+//  writes the data member int QmlIR::Object::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR6Object2id(QmlIR::Object *self, int value) {
+  self->id = value;
+}
+
+//  reads the data member int QmlIR::Object::indexOfDefaultPropertyOrAlias
+extern "C" Q_DECL_EXPORT
+int ritual_get_5QmlIR6Object29indexOfDefaultPropertyOrAlias(
+    QmlIR::Object *self) {
+  return self->indexOfDefaultPropertyOrAlias;
+}
+
+//  writes the data member int QmlIR::Object::indexOfDefaultPropertyOrAlias
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR6Object29indexOfDefaultPropertyOrAlias(
+    QmlIR::Object *self,
+    int value) {
+  self->indexOfDefaultPropertyOrAlias = value;
+}
+
+//  reads the data member bool QmlIR::Object::defaultPropertyIsAlias
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5QmlIR6Object22defaultPropertyIsAlias(QmlIR::Object *self) {
+  return self->defaultPropertyIsAlias;
+}
+
+//  writes the data member bool QmlIR::Object::defaultPropertyIsAlias
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR6Object22defaultPropertyIsAlias(
+    QmlIR::Object *self,
+    bool value) {
+  self->defaultPropertyIsAlias = value;
+}
+
+//  reads the data member quint32 QmlIR::Object::flags
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5QmlIR6Object5flags(QmlIR::Object *self) {
+  return self->flags;
+}
+
+//  writes the data member quint32 QmlIR::Object::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR6Object5flags(QmlIR::Object *self, quint32 value) {
+  self->flags = value;
+}
+
+//  reads the data member QV4::CompiledData::Location QmlIR::Object::location
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_get_5QmlIR6Object8location(
+    QmlIR::Object *self) {
+  return &self->location;
+}
+
+//  writes the data member QV4::CompiledData::Location
+//      QmlIR::Object::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR6Object8location(
+    QmlIR::Object *self,
+    const QV4::CompiledData::Location *value) {
+  self->location = *value;
+}
+
+//  reads the data member QV4::CompiledData::Location
+//      QmlIR::Object::locationOfIdProperty
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_get_5QmlIR6Object20locationOfIdProperty(
+    QmlIR::Object *self) {
+  return &self->locationOfIdProperty;
+}
+
+//  writes the data member QV4::CompiledData::Location
+//      QmlIR::Object::locationOfIdProperty
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR6Object20locationOfIdProperty(
+    QmlIR::Object *self,
+    const QV4::CompiledData::Location *value) {
+  self->locationOfIdProperty = *value;
+}
+
+//  reads the data member Object * QmlIR::Object::declarationsOverride
+extern "C" Q_DECL_EXPORT
+QmlIR::Object *ritual_get_5QmlIR6Object20declarationsOverride(
+    QmlIR::Object *self) {
+  return self->declarationsOverride;
+}
+
+//  writes the data member Object * QmlIR::Object::declarationsOverride
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR6Object20declarationsOverride(
+    QmlIR::Object *self,
+    QmlIR::Object *value) {
+  self->declarationsOverride = value;
+}
+
+//  QList<QmlIR::Object *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QmlIR::Object *> *ritual_list_make_QmlIR__Object_ptr() {
+  return new QList<QmlIR::Object *>();
+}
+
+//  void QList<QmlIR::Object *>::append(const QmlIR::Object * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QmlIR__Object_ptr(
+    QList<QmlIR::Object *> *self,
+    QmlIR::Object *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QmlIR::Object *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QmlIR__Object_ptr(
+    const QList<QmlIR::Object *> *self) {
+  return self->size();
+}
+
+//  const QmlIR::Object * &QList<QmlIR::Object *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QmlIR::Object *ritual_list_at_QmlIR__Object_ptr(
+    const QList<QmlIR::Object *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QmlIR::Object *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QmlIR__Object_ptr(QList<QmlIR::Object *> *self) {
+  delete self;
+}

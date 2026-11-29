@@ -25,6 +25,30 @@
     ],
     "ritual_drop_Qt3DRender_QImageTextureDataFunctor__Qt3DRender_QTextureImageDataPtr": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender24QImageTextureDataFunctor5m_url": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender24QImageTextureDataFunctor5m_url": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender24QImageTextureDataFunctor14m_lastModified": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender24QImageTextureDataFunctor14m_lastModified": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender24QImageTextureDataFunctor8m_status": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender24QImageTextureDataFunctor8m_status": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender24QImageTextureDataFunctor10m_mirrored": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender24QImageTextureDataFunctor10m_mirrored": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -51,7 +52,7 @@ class QQuickColorValueType(QColor):
   'hsvValue', 'hslHue', 'hslSaturation', 'hslLightness', 'isValid', 'rgba',
   'setR', 'setG', 'setB', 'setA', 'setHsvHue', 'setHsvSaturation',
   'setHsvValue', 'setHslHue', 'setHslSaturation', 'setHslLightness'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +68,7 @@ class QQuickColorValueType(QColor):
   What has no ritual
   ------------------
 
-  3 of the 37 functions Qt declares: 3 not a gap.
+  3 of the 38 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -571,6 +572,18 @@ class QQuickColorValueType(QColor):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickColorValueType:
+    """
+    Gives a new QQuickColorValueType made by Qt's copy constructor: a C++
+    QQuickColorValueType of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickColorValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickColorValueType:
+    """As '__copy__': C++ copies a QQuickColorValueType whole."""
+    return QQuickColorValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -588,6 +601,29 @@ class QQuickColorValueType(QColor):
     #  QQuickColorValueType::QQuickColorValueType()
     self._noteCreation(QQuickColorValueType, lambda: Rituals.call(
         'ritual_ZN20QQuickColorValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickColorValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickColorValueType::QQuickColorValueType(const QQuickColorValueType
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickcolorvaluetype.html#QQuickColorValueType
+
+    Parameters
+    ----------
+
+    other : QQuickColorValueType
+      Passed on as a value: Qt reads the C++ QQuickColorValueType, which
+      stays Python's own.
+    """
+    #  QQuickColorValueType::QQuickColorValueType(const QQuickColorValueType
+    #      &other)
+    self._noteCreation(QQuickColorValueType, lambda: Rituals.call(
+        'ritual_ZN20QQuickColorValueTypeC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QColor)

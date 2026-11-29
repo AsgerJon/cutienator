@@ -152,6 +152,18 @@ class QHelpSearchResult(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHelpSearchResult:
+    """
+    Gives a new QHelpSearchResult made by Qt's copy constructor: a C++
+    QHelpSearchResult of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHelpSearchResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QHelpSearchResult:
+    """As '__copy__': C++ copies a QHelpSearchResult whole."""
+    return QHelpSearchResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

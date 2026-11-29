@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QQuickPaletteColorProvider(CuteMixin, metaclass=MetaCute):
   'resetColor', 'fromQPalette', 'palette', 'paletteProvider',
   'setPaletteProvider', 'copyColorGroup', 'reset', 'inheritPalette',
   'doInheritPalette', 'updateInheritedPalette', 'ensureRequestedPalette'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickPaletteColorProvider that Python can read are attributes, 1 in all:
+  'm_resolvedPalette'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -84,12 +88,33 @@ class QQuickPaletteColorProvider(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPaletteColorProvider, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_resolvedPalette = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_resolvedPalette.GET
+  def _getM_resolvedPalette(self) -> QPalette:
+    """
+    Reads Qt's data member 'QPalette
+    QQuickPaletteColorProvider::m_resolvedPalette' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickPaletteColorProvider. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPalette
+    #      QQuickPaletteColorProvider::m_resolvedPalette
+    address = self.uglySide.call(
+        'ritual_get_26QQuickPaletteColorProvider17m_resolvedPalette',
+    )
+    return QPalette._cuteInside(address, self)
 
   @overload(QPalette.ColorGroup, QPalette.ColorRole)
   def color(
@@ -175,6 +200,22 @@ class QQuickPaletteColorProvider(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_resolvedPalette.SET
+  def _setM_resolvedPalette(self, value: QPalette) -> None:
+    """
+    Writes Qt's data member 'QPalette
+    QQuickPaletteColorProvider::m_resolvedPalette'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPalette):
+      raise TypeException('m_resolvedPalette', value, QPalette)
+    #  writes the data member QPalette
+    #      QQuickPaletteColorProvider::m_resolvedPalette
+    self.uglySide.call(
+        'ritual_set_26QQuickPaletteColorProvider17m_resolvedPalette',
+        self._valueOf(value),
+    )
 
   @overload(QPalette.ColorGroup, QPalette.ColorRole, QColor)
   def setColor(

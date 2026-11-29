@@ -15,15 +15,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtGui import QGradient
 from . import QSGCurveAbstractNode, QSGGeometry, QSGGradientCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QVector2D, QVector3D
@@ -57,14 +59,18 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
   -----------
 
   Every function of Qt's QSGCurveFillNode that has a ritual and that Python
-  can call so far, 26 names in all: 'metaObject', 'tr', 'setColor', 'color',
+  can call so far, 27 names in all: 'metaObject', 'tr', 'setColor', 'color',
   'setFillTextureProvider', 'fillTextureProvider', 'setFillGradient',
   'fillGradient', 'setGradientType', 'gradientType', 'setFillTransform',
-  'fillTransform', 'debug', 'setDebug', 'appendTriangle', 'cookGeometry',
-  'reserve', 'preprocess', 'boundsSize', 'setBoundsSize',
+  'fillTransform', 'debug', 'setDebug', 'appendTriangle', 'uncookedIndexes',
+  'cookGeometry', 'reserve', 'preprocess', 'boundsSize', 'setBoundsSize',
   'useStandardDerivatives', 'setUseStandardDerivatives',
   'handleTextureChanged', 'handleTextureProviderDestroyed', 'updateMaterial',
-  'attributes'. It can be made from Python, in 1 way; see '__init__'.
+  'attributes'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QSGCurveFillNode that Python can read are attributes,
+  9 in all: 'm_uncookedIndexes', 'm_fillGradient', 'm_textureProvider',
+  'm_boundsSize', 'm_fillTransform', 'm_color', 'm_gradientType', 'm_debug',
+  'm_useStandardDerivatives'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,8 +86,6 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
   - Qt's 'void QSGCurveFillNode::appendTriangle(const QVector2D &v1, const
     QVector2D &v2, const QVector2D &v3, std::function<QVector3D (QVector2D)>
     uvForPoint)': takes a type Python has no way to hand over yet.
-  - Qt's 'QList<quint32> QSGCurveFillNode::uncookedIndexes() const': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -102,9 +106,6 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
   - Qt tells when it has removed the C++ QSGCurveFillNode. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSGCurveFillNode that has no cute function yet,
-    'uncookedIndexes', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,12 +196,142 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGCurveFillNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_uncookedIndexes = Field()
+  m_fillGradient = Field()
+  m_textureProvider = Field()
+  m_boundsSize = Field()
+  m_fillTransform = Field()
+  m_color = Field()
+  m_gradientType = Field()
+  m_debug = Field()
+  m_useStandardDerivatives = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_uncookedIndexes.GET
+  def _getM_uncookedIndexes(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QList<quint32>
+    QSGCurveFillNode::m_uncookedIndexes' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSGCurveFillNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<quint32>
+    #      QSGCurveFillNode::m_uncookedIndexes
+    address = self.uglySide.call(
+        'ritual_get_16QSGCurveFillNode17m_uncookedIndexes',
+    )
+    return QList['quint32']._cuteInside(address, self)
+
+  @m_fillGradient.GET
+  def _getM_fillGradient(self) -> QSGGradientCache.GradientDesc:
+    """
+    Reads Qt's data member 'QSGGradientCache::GradientDesc
+    QSGCurveFillNode::m_fillGradient' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSGCurveFillNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSGGradientCache::GradientDesc
+    #      QSGCurveFillNode::m_fillGradient
+    address = self.uglySide.call(
+        'ritual_get_16QSGCurveFillNode14m_fillGradient',
+    )
+    return QSGGradientCache.GradientDesc._cuteInside(address, self)
+
+  @m_textureProvider.GET
+  def _getM_textureProvider(self) -> Optional[QSGTextureProvider]:
+    """
+    Reads Qt's data member 'QSGTextureProvider *
+    QSGCurveFillNode::m_textureProvider'.
+    """
+    #  reads the data member QSGTextureProvider *
+    #      QSGCurveFillNode::m_textureProvider
+    address = self.uglySide.call(
+        'ritual_get_16QSGCurveFillNode17m_textureProvider',
+    )
+    from . import QSGTextureProvider
+    return QSGTextureProvider._cuteAt(address)
+
+  @m_boundsSize.GET
+  def _getM_boundsSize(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D QSGCurveFillNode::m_boundsSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGCurveFillNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector2D QSGCurveFillNode::m_boundsSize
+    address = self.uglySide.call(
+        'ritual_get_16QSGCurveFillNode12m_boundsSize',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @m_fillTransform.GET
+  def _getM_fillTransform(self) -> QSGTransform:
+    """
+    Reads Qt's data member 'QSGTransform QSGCurveFillNode::m_fillTransform'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGCurveFillNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSGTransform QSGCurveFillNode::m_fillTransform
+    address = self.uglySide.call(
+        'ritual_get_16QSGCurveFillNode15m_fillTransform',
+    )
+    from . import QSGTransform
+    return QSGTransform._cuteInside(address, self)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGCurveFillNode::m_color' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSGCurveFillNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QSGCurveFillNode::m_color
+    address = self.uglySide.call('ritual_get_16QSGCurveFillNode7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_gradientType.GET
+  def _getM_gradientType(self) -> QGradient.Type:
+    """
+    Reads Qt's data member 'QGradient::Type
+    QSGCurveFillNode::m_gradientType'.
+    """
+    #  reads the data member QGradient::Type QSGCurveFillNode::m_gradientType
+    return QGradient.Type(self.uglySide.call(
+        'ritual_get_16QSGCurveFillNode14m_gradientType',
+    ))
+
+  @m_debug.GET
+  def _getM_debug(self) -> float:
+    """
+    Reads Qt's data member 'float QSGCurveFillNode::m_debug'.
+    """
+    #  reads the data member float QSGCurveFillNode::m_debug
+    return self.uglySide.call('ritual_get_16QSGCurveFillNode7m_debug')
+
+  @m_useStandardDerivatives.GET
+  def _getM_useStandardDerivatives(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGCurveFillNode::m_useStandardDerivatives'.
+    """
+    #  reads the data member bool QSGCurveFillNode::m_useStandardDerivatives
+    return self.uglySide.call(
+        'ritual_get_16QSGCurveFillNode24m_useStandardDerivatives',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -331,6 +462,25 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
     #  float QSGCurveFillNode::debug() const
     return self.uglySide.call('ritual_ZNK16QSGCurveFillNode5debugEv')
 
+  def uncookedIndexes(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<quint32> QSGCurveFillNode::uncookedIndexes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgcurvefillnode.html#uncookedIndexes
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<quint32> QSGCurveFillNode::uncookedIndexes() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QSGCurveFillNode15uncookedIndexesEv',
+    )
+    return QList['quint32']._cuteOwning(address)
+
   def boundsSize(self) -> QVector2D:
     """
     Calls Qt's 'QVector2D QSGCurveFillNode::boundsSize() const'.
@@ -365,6 +515,142 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_uncookedIndexes.SET
+  def _setM_uncookedIndexes(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QList<quint32>
+    QSGCurveFillNode::m_uncookedIndexes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('m_uncookedIndexes', value, QList['quint32'])
+    #  writes the data member QList<quint32>
+    #      QSGCurveFillNode::m_uncookedIndexes
+    self.uglySide.call(
+        'ritual_set_16QSGCurveFillNode17m_uncookedIndexes',
+        self._valueOf(value),
+    )
+
+  @m_fillGradient.SET
+  def _setM_fillGradient(self, value: QSGGradientCache.GradientDesc) -> None:
+    """
+    Writes Qt's data member 'QSGGradientCache::GradientDesc
+    QSGCurveFillNode::m_fillGradient'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGGradientCache.GradientDesc):
+      raise TypeException(
+          'm_fillGradient', value, QSGGradientCache.GradientDesc)
+    #  writes the data member QSGGradientCache::GradientDesc
+    #      QSGCurveFillNode::m_fillGradient
+    self.uglySide.call(
+        'ritual_set_16QSGCurveFillNode14m_fillGradient',
+        self._valueOf(value),
+    )
+
+  @m_textureProvider.SET
+  def _setM_textureProvider(self, value: QSGTextureProvider) -> None:
+    """
+    Writes Qt's data member 'QSGTextureProvider *
+    QSGCurveFillNode::m_textureProvider'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGTextureProvider
+    if not isinstance(value, (QSGTextureProvider, NoneType)):
+      raise TypeException(
+          'm_textureProvider', value, QSGTextureProvider, NoneType)
+    #  writes the data member QSGTextureProvider *
+    #      QSGCurveFillNode::m_textureProvider
+    self.uglySide.call(
+        'ritual_set_16QSGCurveFillNode17m_textureProvider',
+        self._addressOf(value),
+    )
+
+  @m_boundsSize.SET
+  def _setM_boundsSize(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D QSGCurveFillNode::m_boundsSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_boundsSize', value, QVector2D)
+    #  writes the data member QVector2D QSGCurveFillNode::m_boundsSize
+    self.uglySide.call(
+        'ritual_set_16QSGCurveFillNode12m_boundsSize', self._valueOf(value),
+    )
+
+  @m_fillTransform.SET
+  def _setM_fillTransform(self, value: QSGTransform) -> None:
+    """
+    Writes Qt's data member 'QSGTransform QSGCurveFillNode::m_fillTransform'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGTransform
+    if not isinstance(value, QSGTransform):
+      raise TypeException('m_fillTransform', value, QSGTransform)
+    #  writes the data member QSGTransform QSGCurveFillNode::m_fillTransform
+    self.uglySide.call(
+        'ritual_set_16QSGCurveFillNode15m_fillTransform',
+        self._valueOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGCurveFillNode::m_color'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QSGCurveFillNode::m_color
+    self.uglySide.call(
+        'ritual_set_16QSGCurveFillNode7m_color', self._valueOf(value),
+    )
+
+  @m_gradientType.SET
+  def _setM_gradientType(self, value: QGradient.Type) -> None:
+    """
+    Writes Qt's data member 'QGradient::Type
+    QSGCurveFillNode::m_gradientType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QGradient.Type):
+      raise TypeException('m_gradientType', value, QGradient.Type)
+    #  writes the data member QGradient::Type
+    #      QSGCurveFillNode::m_gradientType
+    self.uglySide.call(
+        'ritual_set_16QSGCurveFillNode14m_gradientType', value.value,
+    )
+
+  @m_debug.SET
+  def _setM_debug(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSGCurveFillNode::m_debug'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_debug', value, int, float)
+    #  writes the data member float QSGCurveFillNode::m_debug
+    self.uglySide.call('ritual_set_16QSGCurveFillNode7m_debug', value)
+
+  @m_useStandardDerivatives.SET
+  def _setM_useStandardDerivatives(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGCurveFillNode::m_useStandardDerivatives'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useStandardDerivatives', value, bool)
+    #  writes the data member bool QSGCurveFillNode::m_useStandardDerivatives
+    self.uglySide.call(
+        'ritual_set_16QSGCurveFillNode24m_useStandardDerivatives', value,
+    )
 
   @overload(QColor)
   def setColor(self, col: QColor) -> None:
@@ -750,14 +1036,3 @@ class QSGCurveFillNode(QObject, QSGCurveAbstractNode):
     """
     #  void QSGCurveFillNode::updateMaterial()
     self.uglySide.call('ritual_ZN16QSGCurveFillNode14updateMaterialEv')
-
-  @staticmethod
-  def uncookedIndexes(*__, **_) -> Never:
-    """
-    Qt's 'QList<quint32> QSGCurveFillNode::uncookedIndexes() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSGCurveFillNode.uncookedIndexes' has no cute function yet. Qt's "
-        "'QList<quint32> QSGCurveFillNode::uncookedIndexes() const': gives "
-        "a type Python has no way to take yet.")

@@ -15,7 +15,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QRemoteObjectPendingCall
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -322,3 +322,17 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
         'ritual_ZN31QRemoteObjectPendingCallWatcher8finishedEPS_',
         self._addressOf(self_),
     )
+
+
+#  Qt's 'QList<QRemoteObjectPendingCallWatcher *>': the list of
+#  QRemoteObjectPendingCallWatcher, which
+#  'QList[QRemoteObjectPendingCallWatcher]' gives. It is made here, so that
+#  there is one as soon as there can be a QRemoteObjectPendingCallWatcher.
+QList.createKind(
+    QRemoteObjectPendingCallWatcher, 'address',
+    make='ritual_list_make_QRemoteObjectPendingCallWatcher_ptr',
+    add='ritual_list_add_QRemoteObjectPendingCallWatcher_ptr',
+    size='ritual_list_size_QRemoteObjectPendingCallWatcher_ptr',
+    at='ritual_list_at_QRemoteObjectPendingCallWatcher_ptr',
+    drop='ritual_list_drop_QRemoteObjectPendingCallWatcher_ptr',
+)

@@ -15,6 +15,20 @@
     ],
     "ritual_take_QPageSetupDialogPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_23QPageSetupDialogPrivate7printer": ["address", "address"],
+    "ritual_set_23QPageSetupDialogPrivate7printer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QPageSetupDialogPrivate11ownsPrinter": ["bool", "address"],
+    "ritual_set_23QPageSetupDialogPrivate11ownsPrinter": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QPageSetupDialogPrivate25memberToDisconnectOnClose": [
+      "address", "address"
+    ],
+    "ritual_set_23QPageSetupDialogPrivate25memberToDisconnectOnClose": [
+      "nothing", "address", "address"
     ]
   }
 }

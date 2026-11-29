@@ -38,6 +38,36 @@
     ],
     "ritual_own_ZN9Qt3DInput5Input15AxisAccumulator16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input15AxisAccumulator14m_sourceAxisId": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input15AxisAccumulator14m_sourceAxisId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input15AxisAccumulator16m_sourceAxisType": [
+      "int", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input15AxisAccumulator16m_sourceAxisType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9Qt3DInput5Input15AxisAccumulator7m_scale": [
+      "float", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input15AxisAccumulator7m_scale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_9Qt3DInput5Input15AxisAccumulator7m_value": [
+      "float", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input15AxisAccumulator7m_value": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_9Qt3DInput5Input15AxisAccumulator10m_velocity": [
+      "float", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input15AxisAccumulator10m_velocity": [
+      "nothing", "address", "float"
     ]
   }
 }

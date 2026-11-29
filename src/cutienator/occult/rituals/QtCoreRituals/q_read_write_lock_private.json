@@ -21,6 +21,31 @@
     ],
     "ritual_ZN21QReadWriteLockPrivate13describeStateEPv": [
       "unsigned long long", "address"
+    ],
+    "ritual_get_21QReadWriteLockPrivate11readerCount": ["int", "address"],
+    "ritual_set_21QReadWriteLockPrivate11readerCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QReadWriteLockPrivate11writerCount": ["int", "address"],
+    "ritual_set_21QReadWriteLockPrivate11writerCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QReadWriteLockPrivate14waitingReaders": ["int", "address"],
+    "ritual_set_21QReadWriteLockPrivate14waitingReaders": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QReadWriteLockPrivate14waitingWriters": ["int", "address"],
+    "ritual_set_21QReadWriteLockPrivate14waitingWriters": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QReadWriteLockPrivate9recursive": ["bool", "address"],
+    "ritual_get_21QReadWriteLockPrivate2id": ["int", "address"],
+    "ritual_set_21QReadWriteLockPrivate2id": ["nothing", "address", "int"],
+    "ritual_get_21QReadWriteLockPrivate13currentWriter": [
+      "address", "address"
+    ],
+    "ritual_set_21QReadWriteLockPrivate13currentWriter": [
+      "nothing", "address", "address"
     ]
   }
 }

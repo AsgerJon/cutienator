@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -56,7 +57,7 @@ class QCocoaPrinterSupport(QPlatformPrinterSupport):
   Every function of Qt's QCocoaPrinterSupport that has a ritual and that
   Python can call so far, 4 names in all: 'createNativePrintEngine',
   'createPaintEngine', 'availablePrintDeviceIds', 'defaultPrintDeviceId'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -166,6 +167,18 @@ class QCocoaPrinterSupport(QPlatformPrinterSupport):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCocoaPrinterSupport:
+    """
+    Gives a new QCocoaPrinterSupport made by Qt's copy constructor: a C++
+    QCocoaPrinterSupport of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCocoaPrinterSupport(self)
+
+  def __deepcopy__(self, memo: dict) -> QCocoaPrinterSupport:
+    """As '__copy__': C++ copies a QCocoaPrinterSupport whole."""
+    return QCocoaPrinterSupport(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +196,29 @@ class QCocoaPrinterSupport(QPlatformPrinterSupport):
     #  QCocoaPrinterSupport::QCocoaPrinterSupport()
     self._noteCreation(QCocoaPrinterSupport, lambda: Rituals.call(
         'ritual_ZN20QCocoaPrinterSupportC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCocoaPrinterSupport) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCocoaPrinterSupport::QCocoaPrinterSupport(const QCocoaPrinterSupport
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcocoaprintersupport.html#QCocoaPrinterSupport
+
+    Parameters
+    ----------
+
+    other : QCocoaPrinterSupport
+      Passed on as a value: Qt reads the C++ QCocoaPrinterSupport, which
+      stays Python's own.
+    """
+    #  QCocoaPrinterSupport::QCocoaPrinterSupport(const QCocoaPrinterSupport
+    #      &other)
+    self._noteCreation(QCocoaPrinterSupport, lambda: Rituals.call(
+        'ritual_ZN20QCocoaPrinterSupportC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

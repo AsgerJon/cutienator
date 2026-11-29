@@ -15,8 +15,11 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -66,15 +69,17 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   -----------
 
   Every function of Qt's QQuickShapeCurveRenderer that has a ritual and that
-  Python can call so far, 25 names in all: 'beginSync', 'setPath',
+  Python can call so far, 26 names in all: 'beginSync', 'setPath',
   'setStrokeColor', 'setStrokeWidth', 'setCosmeticStroke', 'setFillColor',
-  'setFillRule', 'setJoinStyle', 'setCapStyle', 'setFillGradient',
-  'setStrokeGradient', 'setFillTextureProvider', 'setFillTransform',
-  'endSync', 'flags', 'handleSceneChange', 'updateNode', 'setRootNode',
-  'clearNodeReferences', 'debugVisualization', 'setDebugVisualization',
-  'maybeUpdateAsyncItem', 'addFillNodes', 'addTriangulatingStrokerNodes',
-  'addCurveStrokeNodes'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setFillRule', 'setJoinStyle', 'setCapStyle', 'setStrokeStyle',
+  'setFillGradient', 'setStrokeGradient', 'setFillTextureProvider',
+  'setFillTransform', 'endSync', 'flags', 'handleSceneChange', 'updateNode',
+  'setRootNode', 'clearNodeReferences', 'debugVisualization',
+  'setDebugVisualization', 'maybeUpdateAsyncItem', 'addFillNodes',
+  'addTriangulatingStrokerNodes', 'addCurveStrokeNodes'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQuickShapeCurveRenderer that Python can read are attributes, 2 in all:
+  'm_item', 'm_rootNode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,16 +87,18 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   - Qt's 'QQuickShapeCurveRenderer::~QQuickShapeCurveRenderer()': the
     destructor: Python removes its C++ QQuickShapeCurveRenderer by it, and
     has no other use for it.
-  - Qt's 'void QQuickShapeCurveRenderer::setStrokeStyle(int index,
-    QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
-    QList<qreal> &dashPattern)': names 'QList<qreal>', which has no cute
-    class yet.
   - Qt's 'void QQuickShapeCurveRenderer::setAsyncCallback(void (*)(void *)
     a0, void *a1)': takes a type Python has no way to hand over yet.
   - Qt's 'void QQuickShapeCurveRenderer::setUpRunner(PathData *pathData)':
     names 'QQuickShapeCurveRenderer::PathData', which has no cute class yet.
   - Qt's 'void QQuickShapeCurveRenderer::processPath(PathData *pathData)':
     names 'QQuickShapeCurveRenderer::PathData', which has no cute class yet.
+  - Qt's 'reads the data member void (*)(void *)
+    QQuickShapeCurveRenderer::m_asyncCallback': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member void *
+    QQuickShapeCurveRenderer::m_asyncCallbackData': gives 'void', which has
+    no cute class yet.
 
   What to expect
   --------------
@@ -313,12 +320,43 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeCurveRenderer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_item = Field()
+  m_rootNode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickShapeCurveRenderer::m_item'.
+    """
+    #  reads the data member QQuickItem * QQuickShapeCurveRenderer::m_item
+    address = self.uglySide.call(
+        'ritual_get_24QQuickShapeCurveRenderer6m_item',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_rootNode.GET
+  def _getM_rootNode(self) -> Optional[QSGNode]:
+    """
+    Reads Qt's data member 'QSGNode * QQuickShapeCurveRenderer::m_rootNode'.
+    """
+    #  reads the data member QSGNode * QQuickShapeCurveRenderer::m_rootNode
+    address = self.uglySide.call(
+        'ritual_get_24QQuickShapeCurveRenderer10m_rootNode',
+    )
+    from ..QtQuick import QSGNode
+    return QSGNode._cuteAt(address)
 
   def flags(self) -> QQuickAbstractPathRenderer.Flags:
     """
@@ -342,6 +380,36 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.SET
+  def _setM_item(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickShapeCurveRenderer::m_item'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_item', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickShapeCurveRenderer::m_item
+    self.uglySide.call(
+        'ritual_set_24QQuickShapeCurveRenderer6m_item',
+        self._addressOf(value),
+    )
+
+  @m_rootNode.SET
+  def _setM_rootNode(self, value: QSGNode) -> None:
+    """
+    Writes Qt's data member 'QSGNode * QQuickShapeCurveRenderer::m_rootNode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGNode
+    if not isinstance(value, (QSGNode, NoneType)):
+      raise TypeException('m_rootNode', value, QSGNode, NoneType)
+    #  writes the data member QSGNode * QQuickShapeCurveRenderer::m_rootNode
+    self.uglySide.call(
+        'ritual_set_24QQuickShapeCurveRenderer10m_rootNode',
+        self._addressOf(value, 'QSGNode'),
+    )
 
   @overload(int, QPainterPath)
   @overload(int, QPainterPath, QQuickShapePath.PathHints)
@@ -590,6 +658,48 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
           'hapePath8CapStyleE')
     self.uglySide.call(ritual, index, capStyle.value)
 
+  @overload(int, QQuickShapePath.StrokeStyle, float, QList[float])
+  def setStrokeStyle(
+      self,
+      index: int,
+      strokeStyle: QQuickShapePath.StrokeStyle,
+      dashOffset: float,
+      dashPattern: QList[float],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickShapeCurveRenderer::setStrokeStyle(int index,
+    QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
+    QList<qreal> &dashPattern)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapecurverenderer.html#setStrokeStyle
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    strokeStyle : QQuickShapePath.StrokeStyle
+      Passed on as its number.
+
+    dashOffset : float
+      Passed on as it is.
+
+    dashPattern : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQuickShapeCurveRenderer::setStrokeStyle(int index,
+    #      QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
+    #      QList<qreal> &dashPattern)
+    self.uglySide.call(
+        'ritual_ZN24QQuickShapeCurveRenderer14setStrokeStyleEiN15QQuickShap'
+        'ePath11StrokeStyleEdRK5QListIdE',
+        index, strokeStyle.value, dashOffset, self._valueOf(dashPattern),
+    )
+
   @overload(int, QQuickShapeGradient)
   @overload(int, NoneType)
   def setFillGradient(
@@ -755,6 +865,18 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickShapeCurveRenderer:
+    """
+    Gives a new QQuickShapeCurveRenderer made by Qt's copy constructor: a C++
+    QQuickShapeCurveRenderer of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickShapeCurveRenderer(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickShapeCurveRenderer:
+    """As '__copy__': C++ copies a QQuickShapeCurveRenderer whole."""
+    return QQuickShapeCurveRenderer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -781,6 +903,29 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     self._noteCreation(QQuickShapeCurveRenderer, lambda: Rituals.call(
         'ritual_ZN24QQuickShapeCurveRendererC1EP10QQuickItem',
         self._addressOf(item),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickShapeCurveRenderer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickShapeCurveRenderer::QQuickShapeCurveRenderer(const
+    QQuickShapeCurveRenderer &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapecurverenderer.html
+
+    Parameters
+    ----------
+
+    other : QQuickShapeCurveRenderer
+      Passed on as a value: Qt reads the C++ QQuickShapeCurveRenderer, which
+      stays Python's own.
+    """
+    #  QQuickShapeCurveRenderer::QQuickShapeCurveRenderer(const
+    #      QQuickShapeCurveRenderer &other)
+    self._noteCreation(QQuickShapeCurveRenderer, lambda: Rituals.call(
+        'ritual_ZN24QQuickShapeCurveRendererC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

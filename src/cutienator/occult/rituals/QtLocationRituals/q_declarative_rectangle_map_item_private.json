@@ -40,6 +40,9 @@
     ],
     "ritual_take_QDeclarativeRectangleMapItemPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_35QDeclarativeRectangleMapItemPrivate6m_rect": [
+      "address", "address"
     ]
   }
 }

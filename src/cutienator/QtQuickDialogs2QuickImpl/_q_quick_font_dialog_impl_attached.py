@@ -16,10 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
+from ..QtGui import QFontDatabase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -74,7 +77,11 @@ class QQuickFontDialogImplAttached(QObject):
   'updateStyles', 'updateSizes', '_q_familyChanged', '_q_styleChanged',
   '_q_sizeEdited', '_q_sizeChanged', '_q_updateSample',
   '_q_writingSystemChanged', 'searchListView', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickFontDialogImplAttached that Python can read are attributes, 8 in all:
+  'm_writingSystem', 'm_selectedFamily', 'm_selectedStyle', 'm_search',
+  'm_selectedSize', 'm_smoothlyScalable', 'm_ignoreFamilyUpdate',
+  'm_ignoreStyleUpdate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -171,12 +178,118 @@ class QQuickFontDialogImplAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFontDialogImplAttached, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_writingSystem = Field()
+  m_selectedFamily = Field()
+  m_selectedStyle = Field()
+  m_search = Field()
+  m_selectedSize = Field()
+  m_smoothlyScalable = Field()
+  m_ignoreFamilyUpdate = Field()
+  m_ignoreStyleUpdate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_writingSystem.GET
+  def _getM_writingSystem(self) -> QFontDatabase.WritingSystem:
+    """
+    Reads Qt's data member 'QFontDatabase::WritingSystem
+    QQuickFontDialogImplAttached::m_writingSystem'.
+    """
+    #  reads the data member QFontDatabase::WritingSystem
+    #      QQuickFontDialogImplAttached::m_writingSystem
+    return QFontDatabase.WritingSystem(self.uglySide.call(
+        'ritual_get_28QQuickFontDialogImplAttached15m_writingSystem',
+    ))
+
+  @m_selectedFamily.GET
+  def _getM_selectedFamily(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickFontDialogImplAttached::m_selectedFamily'.
+    """
+    #  reads the data member QString
+    #      QQuickFontDialogImplAttached::m_selectedFamily
+    return self.uglySide.call(
+        'ritual_get_28QQuickFontDialogImplAttached16m_selectedFamily',
+    )
+
+  @m_selectedStyle.GET
+  def _getM_selectedStyle(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickFontDialogImplAttached::m_selectedStyle'.
+    """
+    #  reads the data member QString
+    #      QQuickFontDialogImplAttached::m_selectedStyle
+    return self.uglySide.call(
+        'ritual_get_28QQuickFontDialogImplAttached15m_selectedStyle',
+    )
+
+  @m_search.GET
+  def _getM_search(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickFontDialogImplAttached::m_search'.
+    """
+    #  reads the data member QString QQuickFontDialogImplAttached::m_search
+    return self.uglySide.call(
+        'ritual_get_28QQuickFontDialogImplAttached8m_search',
+    )
+
+  @m_selectedSize.GET
+  def _getM_selectedSize(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickFontDialogImplAttached::m_selectedSize'.
+    """
+    #  reads the data member int QQuickFontDialogImplAttached::m_selectedSize
+    return self.uglySide.call(
+        'ritual_get_28QQuickFontDialogImplAttached14m_selectedSize',
+    )
+
+  @m_smoothlyScalable.GET
+  def _getM_smoothlyScalable(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickFontDialogImplAttached::m_smoothlyScalable'.
+    """
+    #  reads the data member bool
+    #      QQuickFontDialogImplAttached::m_smoothlyScalable
+    return self.uglySide.call(
+        'ritual_get_28QQuickFontDialogImplAttached18m_smoothlyScalable',
+    )
+
+  @m_ignoreFamilyUpdate.GET
+  def _getM_ignoreFamilyUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickFontDialogImplAttached::m_ignoreFamilyUpdate'.
+    """
+    #  reads the data member bool
+    #      QQuickFontDialogImplAttached::m_ignoreFamilyUpdate
+    return self.uglySide.call(
+        'ritual_get_28QQuickFontDialogImplAttached20m_ignoreFamilyUpdate',
+    )
+
+  @m_ignoreStyleUpdate.GET
+  def _getM_ignoreStyleUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickFontDialogImplAttached::m_ignoreStyleUpdate'.
+    """
+    #  reads the data member bool
+    #      QQuickFontDialogImplAttached::m_ignoreStyleUpdate
+    return self.uglySide.call(
+        'ritual_get_28QQuickFontDialogImplAttached19m_ignoreStyleUpdate',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -448,6 +561,129 @@ class QQuickFontDialogImplAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_writingSystem.SET
+  def _setM_writingSystem(self, value: QFontDatabase.WritingSystem) -> None:
+    """
+    Writes Qt's data member 'QFontDatabase::WritingSystem
+    QQuickFontDialogImplAttached::m_writingSystem'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QFontDatabase.WritingSystem):
+      raise TypeException(
+          'm_writingSystem', value, QFontDatabase.WritingSystem)
+    #  writes the data member QFontDatabase::WritingSystem
+    #      QQuickFontDialogImplAttached::m_writingSystem
+    self.uglySide.call(
+        'ritual_set_28QQuickFontDialogImplAttached15m_writingSystem',
+        value.value,
+    )
+
+  @m_selectedFamily.SET
+  def _setM_selectedFamily(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickFontDialogImplAttached::m_selectedFamily'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_selectedFamily', value, str)
+    #  writes the data member QString
+    #      QQuickFontDialogImplAttached::m_selectedFamily
+    self.uglySide.call(
+        'ritual_set_28QQuickFontDialogImplAttached16m_selectedFamily', value,
+    )
+
+  @m_selectedStyle.SET
+  def _setM_selectedStyle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickFontDialogImplAttached::m_selectedStyle'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_selectedStyle', value, str)
+    #  writes the data member QString
+    #      QQuickFontDialogImplAttached::m_selectedStyle
+    self.uglySide.call(
+        'ritual_set_28QQuickFontDialogImplAttached15m_selectedStyle', value,
+    )
+
+  @m_search.SET
+  def _setM_search(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickFontDialogImplAttached::m_search'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_search', value, str)
+    #  writes the data member QString QQuickFontDialogImplAttached::m_search
+    self.uglySide.call(
+        'ritual_set_28QQuickFontDialogImplAttached8m_search', value,
+    )
+
+  @m_selectedSize.SET
+  def _setM_selectedSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickFontDialogImplAttached::m_selectedSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectedSize', value, int)
+    #  writes the data member int
+    #      QQuickFontDialogImplAttached::m_selectedSize
+    self.uglySide.call(
+        'ritual_set_28QQuickFontDialogImplAttached14m_selectedSize', value,
+    )
+
+  @m_smoothlyScalable.SET
+  def _setM_smoothlyScalable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickFontDialogImplAttached::m_smoothlyScalable'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_smoothlyScalable', value, bool)
+    #  writes the data member bool
+    #      QQuickFontDialogImplAttached::m_smoothlyScalable
+    self.uglySide.call(
+        'ritual_set_28QQuickFontDialogImplAttached18m_smoothlyScalable',
+        value,
+    )
+
+  @m_ignoreFamilyUpdate.SET
+  def _setM_ignoreFamilyUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickFontDialogImplAttached::m_ignoreFamilyUpdate'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_ignoreFamilyUpdate', value, bool)
+    #  writes the data member bool
+    #      QQuickFontDialogImplAttached::m_ignoreFamilyUpdate
+    self.uglySide.call(
+        'ritual_set_28QQuickFontDialogImplAttached20m_ignoreFamilyUpdate',
+        value,
+    )
+
+  @m_ignoreStyleUpdate.SET
+  def _setM_ignoreStyleUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickFontDialogImplAttached::m_ignoreStyleUpdate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_ignoreStyleUpdate', value, bool)
+    #  writes the data member bool
+    #      QQuickFontDialogImplAttached::m_ignoreStyleUpdate
+    self.uglySide.call(
+        'ritual_set_28QQuickFontDialogImplAttached19m_ignoreStyleUpdate',
+        value,
+    )
 
   @overload(QQuickListView)
   @overload(NoneType)

@@ -133,3 +133,24 @@ void ritual_ZN26QQuickPaletteColorProvider22ensureRequestedPaletteEv(
     QQuickPaletteColorProvider *self) {
   self->ensureRequestedPalette();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPalette
+//      QQuickPaletteColorProvider::m_resolvedPalette
+extern "C" Q_DECL_EXPORT
+QPalette *ritual_get_26QQuickPaletteColorProvider17m_resolvedPalette(
+    QQuickPaletteColorProvider *self) {
+  return &self->m_resolvedPalette;
+}
+
+//  writes the data member QPalette
+//      QQuickPaletteColorProvider::m_resolvedPalette
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPaletteColorProvider17m_resolvedPalette(
+    QQuickPaletteColorProvider *self,
+    const QPalette *value) {
+  self->m_resolvedPalette = *value;
+}

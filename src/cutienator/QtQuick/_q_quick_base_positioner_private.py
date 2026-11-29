@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -61,7 +64,10 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
   'itemDestroyed', 'getLayoutDirection', 'getEffectiveLayoutDirection',
   'effectiveLayoutDirectionChange', 'padding', 'setTopPadding',
   'setLeftPadding', 'setRightPadding', 'setBottomPadding'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickBasePositionerPrivate that Python can read are attributes, 7 in all:
+  'spacing', 'type', 'transitioner', 'positioningDirty', 'doingPositioning',
+  'anchorConflict', 'layoutDirection'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,7 +116,12 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
     -----------
 
     No function of Qt's QQuickBasePositionerPrivate::ExtraData yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickBasePositionerPrivate::ExtraData that Python can read are
+    attributes, 9 in all: 'padding', 'topPadding', 'leftPadding',
+    'rightPadding', 'bottomPadding', 'explicitTopPadding',
+    'explicitLeftPadding', 'explicitRightPadding', 'explicitBottomPadding';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -159,6 +170,21 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickBasePositionerPrivate::ExtraData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    padding = Field()
+    topPadding = Field()
+    leftPadding = Field()
+    rightPadding = Field()
+    bottomPadding = Field()
+    explicitTopPadding = Field()
+    explicitLeftPadding = Field()
+    explicitRightPadding = Field()
+    explicitBottomPadding = Field()
 
     #  Virtual Variables
 
@@ -166,9 +192,271 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @padding.GET
+    def _getPadding(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickBasePositionerPrivate::ExtraData::padding'.
+      """
+      #  reads the data member qreal
+      #      QQuickBasePositionerPrivate::ExtraData::padding
+      return self.uglySide.call(
+          'ritual_get_27QQuickBasePositionerPrivate9ExtraData7padding',
+      )
+
+    @topPadding.GET
+    def _getTopPadding(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickBasePositionerPrivate::ExtraData::topPadding'.
+      """
+      #  reads the data member qreal
+      #      QQuickBasePositionerPrivate::ExtraData::topPadding
+      return self.uglySide.call(
+          'ritual_get_27QQuickBasePositionerPrivate9ExtraData10topPadding',
+      )
+
+    @leftPadding.GET
+    def _getLeftPadding(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickBasePositionerPrivate::ExtraData::leftPadding'.
+      """
+      #  reads the data member qreal
+      #      QQuickBasePositionerPrivate::ExtraData::leftPadding
+      return self.uglySide.call(
+          'ritual_get_27QQuickBasePositionerPrivate9ExtraData11leftPadding',
+      )
+
+    @rightPadding.GET
+    def _getRightPadding(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickBasePositionerPrivate::ExtraData::rightPadding'.
+      """
+      #  reads the data member qreal
+      #      QQuickBasePositionerPrivate::ExtraData::rightPadding
+      return self.uglySide.call(
+          'ritual_get_27QQuickBasePositionerPrivate9ExtraData12rightPadding',
+      )
+
+    @bottomPadding.GET
+    def _getBottomPadding(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickBasePositionerPrivate::ExtraData::bottomPadding'.
+      """
+      #  reads the data member qreal
+      #      QQuickBasePositionerPrivate::ExtraData::bottomPadding
+      return self.uglySide.call(
+          'ritual_get_27QQuickBasePositionerPrivate9ExtraData13bottomPaddin'
+          'g',
+      )
+
+    @explicitTopPadding.GET
+    def _getExplicitTopPadding(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickBasePositionerPrivate::ExtraData::explicitTopPadding'.
+      """
+      #  reads the data member bool
+      #      QQuickBasePositionerPrivate::ExtraData::explicitTopPadding
+      return self.uglySide.call(
+          'ritual_get_27QQuickBasePositionerPrivate9ExtraData18explicitTopP'
+          'adding',
+      )
+
+    @explicitLeftPadding.GET
+    def _getExplicitLeftPadding(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickBasePositionerPrivate::ExtraData::explicitLeftPadding'.
+      """
+      #  reads the data member bool
+      #      QQuickBasePositionerPrivate::ExtraData::explicitLeftPadding
+      return self.uglySide.call(
+          'ritual_get_27QQuickBasePositionerPrivate9ExtraData19explicitLeft'
+          'Padding',
+      )
+
+    @explicitRightPadding.GET
+    def _getExplicitRightPadding(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickBasePositionerPrivate::ExtraData::explicitRightPadding'.
+      """
+      #  reads the data member bool
+      #      QQuickBasePositionerPrivate::ExtraData::explicitRightPadding
+      return self.uglySide.call(
+          'ritual_get_27QQuickBasePositionerPrivate9ExtraData20explicitRigh'
+          'tPadding',
+      )
+
+    @explicitBottomPadding.GET
+    def _getExplicitBottomPadding(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickBasePositionerPrivate::ExtraData::explicitBottomPadding'.
+      """
+      #  reads the data member bool
+      #      QQuickBasePositionerPrivate::ExtraData::explicitBottomPadding
+      return self.uglySide.call(
+          'ritual_get_27QQuickBasePositionerPrivate9ExtraData21explicitBott'
+          'omPadding',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @padding.SET
+    def _setPadding(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickBasePositionerPrivate::ExtraData::padding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('padding', value, int, float)
+      #  writes the data member qreal
+      #      QQuickBasePositionerPrivate::ExtraData::padding
+      self.uglySide.call(
+          'ritual_set_27QQuickBasePositionerPrivate9ExtraData7padding',
+          value,
+      )
+
+    @topPadding.SET
+    def _setTopPadding(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickBasePositionerPrivate::ExtraData::topPadding'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('topPadding', value, int, float)
+      #  writes the data member qreal
+      #      QQuickBasePositionerPrivate::ExtraData::topPadding
+      self.uglySide.call(
+          'ritual_set_27QQuickBasePositionerPrivate9ExtraData10topPadding',
+          value,
+      )
+
+    @leftPadding.SET
+    def _setLeftPadding(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickBasePositionerPrivate::ExtraData::leftPadding'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('leftPadding', value, int, float)
+      #  writes the data member qreal
+      #      QQuickBasePositionerPrivate::ExtraData::leftPadding
+      self.uglySide.call(
+          'ritual_set_27QQuickBasePositionerPrivate9ExtraData11leftPadding',
+          value,
+      )
+
+    @rightPadding.SET
+    def _setRightPadding(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickBasePositionerPrivate::ExtraData::rightPadding'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('rightPadding', value, int, float)
+      #  writes the data member qreal
+      #      QQuickBasePositionerPrivate::ExtraData::rightPadding
+      self.uglySide.call(
+          'ritual_set_27QQuickBasePositionerPrivate9ExtraData12rightPadding',
+          value,
+      )
+
+    @bottomPadding.SET
+    def _setBottomPadding(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickBasePositionerPrivate::ExtraData::bottomPadding'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('bottomPadding', value, int, float)
+      #  writes the data member qreal
+      #      QQuickBasePositionerPrivate::ExtraData::bottomPadding
+      self.uglySide.call(
+          'ritual_set_27QQuickBasePositionerPrivate9ExtraData13bottomPaddin'
+          'g',
+          value,
+      )
+
+    @explicitTopPadding.SET
+    def _setExplicitTopPadding(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickBasePositionerPrivate::ExtraData::explicitTopPadding'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('explicitTopPadding', value, bool)
+      #  writes the data member bool
+      #      QQuickBasePositionerPrivate::ExtraData::explicitTopPadding
+      self.uglySide.call(
+          'ritual_set_27QQuickBasePositionerPrivate9ExtraData18explicitTopP'
+          'adding',
+          value,
+      )
+
+    @explicitLeftPadding.SET
+    def _setExplicitLeftPadding(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickBasePositionerPrivate::ExtraData::explicitLeftPadding'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('explicitLeftPadding', value, bool)
+      #  writes the data member bool
+      #      QQuickBasePositionerPrivate::ExtraData::explicitLeftPadding
+      self.uglySide.call(
+          'ritual_set_27QQuickBasePositionerPrivate9ExtraData19explicitLeft'
+          'Padding',
+          value,
+      )
+
+    @explicitRightPadding.SET
+    def _setExplicitRightPadding(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickBasePositionerPrivate::ExtraData::explicitRightPadding'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('explicitRightPadding', value, bool)
+      #  writes the data member bool
+      #      QQuickBasePositionerPrivate::ExtraData::explicitRightPadding
+      self.uglySide.call(
+          'ritual_set_27QQuickBasePositionerPrivate9ExtraData20explicitRigh'
+          'tPadding',
+          value,
+      )
+
+    @explicitBottomPadding.SET
+    def _setExplicitBottomPadding(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickBasePositionerPrivate::ExtraData::explicitBottomPadding'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('explicitBottomPadding', value, bool)
+      #  writes the data member bool
+      #      QQuickBasePositionerPrivate::ExtraData::explicitBottomPadding
+      self.uglySide.call(
+          'ritual_set_27QQuickBasePositionerPrivate9ExtraData21explicitBott'
+          'omPadding',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +465,18 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ExtraData:
+      """
+      Gives a new QQuickBasePositionerPrivate::ExtraData made by Qt's copy
+      constructor: a C++ QQuickBasePositionerPrivate::ExtraData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuickBasePositionerPrivate.ExtraData(self)
+
+    def __deepcopy__(self, memo: dict) -> ExtraData:
+      """As '__copy__': C++ copies a QQuickBasePositionerPrivate::ExtraData whole."""
+      return QQuickBasePositionerPrivate.ExtraData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,6 +496,32 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
       self._noteCreation(
           QQuickBasePositionerPrivate.ExtraData, lambda: Rituals.call(
               'ritual_ZN27QQuickBasePositionerPrivate9ExtraDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickBasePositionerPrivate.ExtraData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickBasePositionerPrivate::ExtraData::ExtraData(const
+      QQuickBasePositionerPrivate::ExtraData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickbasepositionerprivate-extradata.html
+
+      Parameters
+      ----------
+
+      other : QQuickBasePositionerPrivate.ExtraData
+        Passed on as a value: Qt reads the C++
+        QQuickBasePositionerPrivate::ExtraData, which stays Python's own.
+      """
+      #  QQuickBasePositionerPrivate::ExtraData::ExtraData(const
+      #      QQuickBasePositionerPrivate::ExtraData &other)
+      self._noteCreation(
+          QQuickBasePositionerPrivate.ExtraData, lambda: Rituals.call(
+              'ritual_ZN27QQuickBasePositionerPrivate9ExtraDataC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -362,12 +688,107 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickBasePositionerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  spacing = Field()
+  type = Field()
+  transitioner = Field()
+  positioningDirty = Field()
+  doingPositioning = Field()
+  anchorConflict = Field()
+  layoutDirection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @spacing.GET
+  def _getSpacing(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickBasePositionerPrivate::spacing'.
+    """
+    #  reads the data member qreal QQuickBasePositionerPrivate::spacing
+    return self.uglySide.call(
+        'ritual_get_27QQuickBasePositionerPrivate7spacing',
+    )
+
+  @type.GET
+  def _getType(self) -> QQuickBasePositioner.PositionerType:
+    """
+    Reads Qt's data member 'QQuickBasePositioner::PositionerType
+    QQuickBasePositionerPrivate::type'.
+    """
+    #  reads the data member QQuickBasePositioner::PositionerType
+    #      QQuickBasePositionerPrivate::type
+    return QQuickBasePositioner.PositionerType(self.uglySide.call(
+        'ritual_get_27QQuickBasePositionerPrivate4type',
+    ))
+
+  @transitioner.GET
+  def _getTransitioner(self) -> Optional[QQuickItemViewTransitioner]:
+    """
+    Reads Qt's data member 'QQuickItemViewTransitioner *
+    QQuickBasePositionerPrivate::transitioner'.
+    """
+    #  reads the data member QQuickItemViewTransitioner *
+    #      QQuickBasePositionerPrivate::transitioner
+    address = self.uglySide.call(
+        'ritual_get_27QQuickBasePositionerPrivate12transitioner',
+    )
+    from . import QQuickItemViewTransitioner
+    return QQuickItemViewTransitioner._cuteAt(address)
+
+  @positioningDirty.GET
+  def _getPositioningDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickBasePositionerPrivate::positioningDirty'.
+    """
+    #  reads the data member bool
+    #      QQuickBasePositionerPrivate::positioningDirty
+    return self.uglySide.call(
+        'ritual_get_27QQuickBasePositionerPrivate16positioningDirty',
+    )
+
+  @doingPositioning.GET
+  def _getDoingPositioning(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickBasePositionerPrivate::doingPositioning'.
+    """
+    #  reads the data member bool
+    #      QQuickBasePositionerPrivate::doingPositioning
+    return self.uglySide.call(
+        'ritual_get_27QQuickBasePositionerPrivate16doingPositioning',
+    )
+
+  @anchorConflict.GET
+  def _getAnchorConflict(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickBasePositionerPrivate::anchorConflict'.
+    """
+    #  reads the data member bool QQuickBasePositionerPrivate::anchorConflict
+    return self.uglySide.call(
+        'ritual_get_27QQuickBasePositionerPrivate14anchorConflict',
+    )
+
+  @layoutDirection.GET
+  def _getLayoutDirection(self) -> Qt.LayoutDirection:
+    """
+    Reads Qt's data member 'Qt::LayoutDirection
+    QQuickBasePositionerPrivate::layoutDirection'.
+    """
+    #  reads the data member Qt::LayoutDirection
+    #      QQuickBasePositionerPrivate::layoutDirection
+    return Qt.LayoutDirection(self.uglySide.call(
+        'ritual_get_27QQuickBasePositionerPrivate15layoutDirection',
+    ))
 
   def isLeftToRight(self) -> bool:
     """
@@ -396,6 +817,113 @@ class QQuickBasePositionerPrivate(QQuickImplicitSizeItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @spacing.SET
+  def _setSpacing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickBasePositionerPrivate::spacing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('spacing', value, int, float)
+    #  writes the data member qreal QQuickBasePositionerPrivate::spacing
+    self.uglySide.call(
+        'ritual_set_27QQuickBasePositionerPrivate7spacing', value,
+    )
+
+  @type.SET
+  def _setType(self, value: QQuickBasePositioner.PositionerType) -> None:
+    """
+    Writes Qt's data member 'QQuickBasePositioner::PositionerType
+    QQuickBasePositionerPrivate::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickBasePositioner.PositionerType):
+      raise TypeException('type', value, QQuickBasePositioner.PositionerType)
+    #  writes the data member QQuickBasePositioner::PositionerType
+    #      QQuickBasePositionerPrivate::type
+    self.uglySide.call(
+        'ritual_set_27QQuickBasePositionerPrivate4type', value.value,
+    )
+
+  @transitioner.SET
+  def _setTransitioner(self, value: QQuickItemViewTransitioner) -> None:
+    """
+    Writes Qt's data member 'QQuickItemViewTransitioner *
+    QQuickBasePositionerPrivate::transitioner'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickItemViewTransitioner
+    if not isinstance(value, (QQuickItemViewTransitioner, NoneType)):
+      raise TypeException(
+          'transitioner', value, QQuickItemViewTransitioner, NoneType)
+    #  writes the data member QQuickItemViewTransitioner *
+    #      QQuickBasePositionerPrivate::transitioner
+    self.uglySide.call(
+        'ritual_set_27QQuickBasePositionerPrivate12transitioner',
+        self._addressOf(value),
+    )
+
+  @positioningDirty.SET
+  def _setPositioningDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickBasePositionerPrivate::positioningDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('positioningDirty', value, bool)
+    #  writes the data member bool
+    #      QQuickBasePositionerPrivate::positioningDirty
+    self.uglySide.call(
+        'ritual_set_27QQuickBasePositionerPrivate16positioningDirty', value,
+    )
+
+  @doingPositioning.SET
+  def _setDoingPositioning(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickBasePositionerPrivate::doingPositioning'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('doingPositioning', value, bool)
+    #  writes the data member bool
+    #      QQuickBasePositionerPrivate::doingPositioning
+    self.uglySide.call(
+        'ritual_set_27QQuickBasePositionerPrivate16doingPositioning', value,
+    )
+
+  @anchorConflict.SET
+  def _setAnchorConflict(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickBasePositionerPrivate::anchorConflict'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('anchorConflict', value, bool)
+    #  writes the data member bool
+    #      QQuickBasePositionerPrivate::anchorConflict
+    self.uglySide.call(
+        'ritual_set_27QQuickBasePositionerPrivate14anchorConflict', value,
+    )
+
+  @layoutDirection.SET
+  def _setLayoutDirection(self, value: Qt.LayoutDirection) -> None:
+    """
+    Writes Qt's data member 'Qt::LayoutDirection
+    QQuickBasePositionerPrivate::layoutDirection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.LayoutDirection):
+      raise TypeException('layoutDirection', value, Qt.LayoutDirection)
+    #  writes the data member Qt::LayoutDirection
+    #      QQuickBasePositionerPrivate::layoutDirection
+    self.uglySide.call(
+        'ritual_set_27QQuickBasePositionerPrivate15layoutDirection',
+        value.value,
+    )
 
   def setPositioningDirty(self) -> None:
     """

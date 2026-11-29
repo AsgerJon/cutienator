@@ -538,3 +538,65 @@ QQuaternion *ritual_ZN11QQuaternion15fromEulerAnglesENS_11EulerAnglesIfEE(
 }
 
 #endif  // !defined(QT_NO_QUATERNION)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_QUATERNION)
+
+//  QQuaternion::QQuaternion(const QQuaternion &other)
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_ZN11QQuaternionC1ERKS_(const QQuaternion *other) {
+  return new QQuaternion(*other);
+}
+
+//  reads the data member float QQuaternion::wp
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuaternion2wp(QQuaternion *self) {
+  return self->wp;
+}
+
+//  writes the data member float QQuaternion::wp
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuaternion2wp(QQuaternion *self, float value) {
+  self->wp = value;
+}
+
+//  reads the data member float QQuaternion::xp
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuaternion2xp(QQuaternion *self) {
+  return self->xp;
+}
+
+//  writes the data member float QQuaternion::xp
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuaternion2xp(QQuaternion *self, float value) {
+  self->xp = value;
+}
+
+//  reads the data member float QQuaternion::yp
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuaternion2yp(QQuaternion *self) {
+  return self->yp;
+}
+
+//  writes the data member float QQuaternion::yp
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuaternion2yp(QQuaternion *self, float value) {
+  self->yp = value;
+}
+
+//  reads the data member float QQuaternion::zp
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuaternion2zp(QQuaternion *self) {
+  return self->zp;
+}
+
+//  writes the data member float QQuaternion::zp
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuaternion2zp(QQuaternion *self, float value) {
+  self->zp = value;
+}
+
+#endif  // !defined(QT_NO_QUATERNION)

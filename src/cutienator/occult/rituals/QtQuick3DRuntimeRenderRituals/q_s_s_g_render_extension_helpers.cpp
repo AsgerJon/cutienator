@@ -27,3 +27,15 @@ void ritual_ZN26QSSGRenderExtensionHelpersD1Ev(
     QSSGRenderExtensionHelpers *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderExtensionHelpers::QSSGRenderExtensionHelpers(const
+//      QSSGRenderExtensionHelpers &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderExtensionHelpers *ritual_ZN26QSSGRenderExtensionHelpersC1ERKS_(
+    const QSSGRenderExtensionHelpers *other) {
+  return new QSSGRenderExtensionHelpers(*other);
+}

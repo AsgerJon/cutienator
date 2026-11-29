@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
   can call so far, 12 names in all: 'metaObject', 'tr', 'event', 'isHovered',
   'isBlocking', 'setBlocking', 'hoveredChanged', 'blockingChanged',
   'componentComplete', 'wantsPointerEvent', 'handleEventPoint', 'setHovered'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuickHoverHandler that Python can read are attributes, 3 in all:
+  'm_hovered', 'm_hoveredTablet', 'm_blocking'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,12 +162,46 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickHoverHandler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_hovered = Field()
+  m_hoveredTablet = Field()
+  m_blocking = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hovered.GET
+  def _getM_hovered(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickHoverHandler::m_hovered'.
+    """
+    #  reads the data member bool QQuickHoverHandler::m_hovered
+    return self.uglySide.call('ritual_get_18QQuickHoverHandler9m_hovered')
+
+  @m_hoveredTablet.GET
+  def _getM_hoveredTablet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickHoverHandler::m_hoveredTablet'.
+    """
+    #  reads the data member bool QQuickHoverHandler::m_hoveredTablet
+    return self.uglySide.call(
+        'ritual_get_18QQuickHoverHandler15m_hoveredTablet',
+    )
+
+  @m_blocking.GET
+  def _getM_blocking(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickHoverHandler::m_blocking'.
+    """
+    #  reads the data member bool QQuickHoverHandler::m_blocking
+    return self.uglySide.call('ritual_get_18QQuickHoverHandler10m_blocking')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -206,6 +244,41 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hovered.SET
+  def _setM_hovered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickHoverHandler::m_hovered'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hovered', value, bool)
+    #  writes the data member bool QQuickHoverHandler::m_hovered
+    self.uglySide.call('ritual_set_18QQuickHoverHandler9m_hovered', value)
+
+  @m_hoveredTablet.SET
+  def _setM_hoveredTablet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickHoverHandler::m_hoveredTablet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hoveredTablet', value, bool)
+    #  writes the data member bool QQuickHoverHandler::m_hoveredTablet
+    self.uglySide.call(
+        'ritual_set_18QQuickHoverHandler15m_hoveredTablet', value,
+    )
+
+  @m_blocking.SET
+  def _setM_blocking(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickHoverHandler::m_blocking'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_blocking', value, bool)
+    #  writes the data member bool QQuickHoverHandler::m_blocking
+    self.uglySide.call('ritual_set_18QQuickHoverHandler10m_blocking', value)
 
   @overload(bool)
   def setBlocking(self, blocking: bool) -> None:

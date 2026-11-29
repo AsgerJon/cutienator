@@ -67,6 +67,488 @@
     ],
     "ritual_drop_QLocaleData__QSimpleParsedNumber_quint64": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QLocaleDataC1Ev": ["address"],
+    "ritual_ZN11QLocaleDataC1ERKS_": ["address", "address"],
+    "ritual_get_11QLocaleData13m_language_id": ["unsigned short", "address"],
+    "ritual_set_11QLocaleData13m_language_id": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData11m_script_id": ["unsigned short", "address"],
+    "ritual_set_11QLocaleData11m_script_id": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData14m_territory_id": ["unsigned short", "address"],
+    "ritual_set_11QLocaleData14m_territory_id": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData22m_startListPattern_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData22m_startListPattern_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData20m_midListPattern_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData20m_midListPattern_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData20m_endListPattern_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData20m_endListPattern_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData21m_pairListPattern_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData21m_pairListPattern_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData17m_listDelimit_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData17m_listDelimit_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData22m_decimalSeparator_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData22m_decimalSeparator_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData16m_groupDelim_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData16m_groupDelim_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData13m_percent_idx": ["unsigned short", "address"],
+    "ritual_set_11QLocaleData13m_percent_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData10m_zero_idx": ["unsigned short", "address"],
+    "ritual_set_11QLocaleData10m_zero_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData11m_minus_idx": ["unsigned short", "address"],
+    "ritual_set_11QLocaleData11m_minus_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData10m_plus_idx": ["unsigned short", "address"],
+    "ritual_set_11QLocaleData10m_plus_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData17m_exponential_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData17m_exponential_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData16m_quoteStart_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData16m_quoteStart_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData14m_quoteEnd_idx": ["unsigned short", "address"],
+    "ritual_set_11QLocaleData14m_quoteEnd_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData25m_quoteStartAlternate_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData25m_quoteStartAlternate_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData23m_quoteEndAlternate_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData23m_quoteEndAlternate_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData20m_longDateFormat_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData20m_longDateFormat_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData21m_shortDateFormat_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData21m_shortDateFormat_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData20m_longTimeFormat_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData20m_longTimeFormat_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData21m_shortTimeFormat_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData21m_shortTimeFormat_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData28m_longDayNamesStandalone_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData28m_longDayNamesStandalone_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData18m_longDayNames_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData18m_longDayNames_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData29m_shortDayNamesStandalone_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData29m_shortDayNamesStandalone_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData19m_shortDayNames_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData19m_shortDayNames_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData30m_narrowDayNamesStandalone_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData30m_narrowDayNamesStandalone_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData20m_narrowDayNames_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData20m_narrowDayNames_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData18m_anteMeridiem_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData18m_anteMeridiem_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData18m_postMeridiem_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData18m_postMeridiem_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData15m_byteCount_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData15m_byteCount_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData18m_byteAmountSI_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData18m_byteAmountSI_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData19m_byteAmountIEC_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData19m_byteAmountIEC_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData20m_currencySymbol_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData20m_currencySymbol_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData25m_currencyDisplayName_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData25m_currencyDisplayName_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData20m_currencyFormat_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData20m_currencyFormat_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData28m_currencyFormatNegative_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData28m_currencyFormatNegative_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData21m_endonymLanguage_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData21m_endonymLanguage_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData22m_endonymTerritory_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_11QLocaleData22m_endonymTerritory_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QLocaleData23m_startListPattern_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData23m_startListPattern_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData21m_midListPattern_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData21m_midListPattern_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData21m_endListPattern_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData21m_endListPattern_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData22m_pairListPattern_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData22m_pairListPattern_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData18m_listDelimit_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData18m_listDelimit_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData23m_decimalSeparator_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData23m_decimalSeparator_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData17m_groupDelim_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData17m_groupDelim_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData14m_percent_size": ["unsigned char", "address"],
+    "ritual_set_11QLocaleData14m_percent_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData11m_zero_size": ["unsigned char", "address"],
+    "ritual_set_11QLocaleData11m_zero_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData12m_minus_size": ["unsigned char", "address"],
+    "ritual_set_11QLocaleData12m_minus_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData11m_plus_size": ["unsigned char", "address"],
+    "ritual_set_11QLocaleData11m_plus_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData18m_exponential_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData18m_exponential_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData17m_quoteStart_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData17m_quoteStart_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData15m_quoteEnd_size": ["unsigned char", "address"],
+    "ritual_set_11QLocaleData15m_quoteEnd_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData26m_quoteStartAlternate_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData26m_quoteStartAlternate_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData24m_quoteEndAlternate_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData24m_quoteEndAlternate_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData21m_longDateFormat_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData21m_longDateFormat_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData22m_shortDateFormat_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData22m_shortDateFormat_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData21m_longTimeFormat_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData21m_longTimeFormat_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData22m_shortTimeFormat_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData22m_shortTimeFormat_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData29m_longDayNamesStandalone_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData29m_longDayNamesStandalone_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData19m_longDayNames_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData19m_longDayNames_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData30m_shortDayNamesStandalone_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData30m_shortDayNamesStandalone_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData20m_shortDayNames_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData20m_shortDayNames_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData31m_narrowDayNamesStandalone_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData31m_narrowDayNamesStandalone_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData21m_narrowDayNames_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData21m_narrowDayNames_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData19m_anteMeridiem_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData19m_anteMeridiem_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData19m_postMeridiem_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData19m_postMeridiem_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData16m_byteCount_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData16m_byteCount_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData19m_byteAmountSI_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData19m_byteAmountSI_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData20m_byteAmountIEC_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData20m_byteAmountIEC_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData21m_currencySymbol_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData21m_currencySymbol_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData26m_currencyDisplayName_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData26m_currencyDisplayName_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData21m_currencyFormat_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData21m_currencyFormat_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData29m_currencyFormatNegative_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData29m_currencyFormatNegative_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData22m_endonymLanguage_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData22m_endonymLanguage_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData23m_endonymTerritory_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData23m_endonymTerritory_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData17m_currency_digits": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData17m_currency_digits": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData19m_currency_rounding": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData19m_currency_rounding": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData19m_first_day_of_week": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData19m_first_day_of_week": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData15m_weekend_start": ["unsigned char", "address"],
+    "ritual_set_11QLocaleData15m_weekend_start": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData13m_weekend_end": ["unsigned char", "address"],
+    "ritual_set_11QLocaleData13m_weekend_end": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData16m_grouping_first": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData16m_grouping_first": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData17m_grouping_higher": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData17m_grouping_higher": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QLocaleData16m_grouping_least": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QLocaleData16m_grouping_least": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

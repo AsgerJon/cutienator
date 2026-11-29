@@ -43,3 +43,110 @@ void ritual_ZN31QGeoMappingManagerEnginePrivateD1Ev(
     QGeoMappingManagerEnginePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtLocation/6.12.0/QtLocation/private/qgeomaptype_p.h>
+#include <QtCore/qlocale.h>
+#include <QtLocation/6.12.0/QtLocation/private/qgeocameracapabilities_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QString
+//      QGeoMappingManagerEnginePrivate::managerName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_31QGeoMappingManagerEnginePrivate11managerName(
+    QGeoMappingManagerEnginePrivate *self) {
+  return new QString(self->managerName);
+}
+
+//  writes the data member QString
+//      QGeoMappingManagerEnginePrivate::managerName
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QGeoMappingManagerEnginePrivate11managerName(
+    QGeoMappingManagerEnginePrivate *self,
+    const QString *value) {
+  self->managerName = *value;
+}
+
+//  reads the data member QList<QGeoMapType>
+//      QGeoMappingManagerEnginePrivate::supportedMapTypes
+extern "C" Q_DECL_EXPORT
+QList<QGeoMapType> *ritual_get_31QGeoMappingManagerEnginePrivate17supportedMapTypes(
+    QGeoMappingManagerEnginePrivate *self) {
+  return &self->supportedMapTypes;
+}
+
+//  writes the data member QList<QGeoMapType>
+//      QGeoMappingManagerEnginePrivate::supportedMapTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QGeoMappingManagerEnginePrivate17supportedMapTypes(
+    QGeoMappingManagerEnginePrivate *self,
+    const QList<QGeoMapType> *value) {
+  self->supportedMapTypes = *value;
+}
+
+//  reads the data member QLocale QGeoMappingManagerEnginePrivate::locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_31QGeoMappingManagerEnginePrivate6locale(
+    QGeoMappingManagerEnginePrivate *self) {
+  return &self->locale;
+}
+
+//  writes the data member QLocale QGeoMappingManagerEnginePrivate::locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QGeoMappingManagerEnginePrivate6locale(
+    QGeoMappingManagerEnginePrivate *self,
+    const QLocale *value) {
+  self->locale = *value;
+}
+
+//  reads the data member QGeoCameraCapabilities
+//      QGeoMappingManagerEnginePrivate::capabilities_
+extern "C" Q_DECL_EXPORT
+QGeoCameraCapabilities *ritual_get_31QGeoMappingManagerEnginePrivate13capabilities_(
+    QGeoMappingManagerEnginePrivate *self) {
+  return &self->capabilities_;
+}
+
+//  writes the data member QGeoCameraCapabilities
+//      QGeoMappingManagerEnginePrivate::capabilities_
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QGeoMappingManagerEnginePrivate13capabilities_(
+    QGeoMappingManagerEnginePrivate *self,
+    const QGeoCameraCapabilities *value) {
+  self->capabilities_ = *value;
+}
+
+//  reads the data member bool QGeoMappingManagerEnginePrivate::initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QGeoMappingManagerEnginePrivate11initialized(
+    QGeoMappingManagerEnginePrivate *self) {
+  return self->initialized;
+}
+
+//  writes the data member bool QGeoMappingManagerEnginePrivate::initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QGeoMappingManagerEnginePrivate11initialized(
+    QGeoMappingManagerEnginePrivate *self,
+    bool value) {
+  self->initialized = value;
+}
+
+//  reads the data member int QGeoMappingManagerEnginePrivate::managerVersion
+extern "C" Q_DECL_EXPORT
+int ritual_get_31QGeoMappingManagerEnginePrivate14managerVersion(
+    QGeoMappingManagerEnginePrivate *self) {
+  return self->managerVersion;
+}
+
+//  writes the data member int
+//      QGeoMappingManagerEnginePrivate::managerVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QGeoMappingManagerEnginePrivate14managerVersion(
+    QGeoMappingManagerEnginePrivate *self,
+    int value) {
+  self->managerVersion = value;
+}

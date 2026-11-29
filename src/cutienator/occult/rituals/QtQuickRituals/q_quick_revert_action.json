@@ -12,6 +12,20 @@
     "ritual_ZN18QQuickRevertActionC1EP22QQuickStateActionEvent": [
       "address", "address"
     ],
-    "ritual_ZN18QQuickRevertActionD1Ev": ["nothing", "address"]
+    "ritual_ZN18QQuickRevertActionD1Ev": ["nothing", "address"],
+    "ritual_ZN18QQuickRevertActionC1ERKS_": ["address", "address"],
+    "ritual_get_18QQuickRevertAction8property": ["address", "address"],
+    "ritual_set_18QQuickRevertAction8property": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickRevertAction5event": ["address", "address"],
+    "ritual_set_18QQuickRevertAction5event": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQuickRevertAction": ["address"],
+    "ritual_list_add_QQuickRevertAction": ["nothing", "address", "address"],
+    "ritual_list_size_QQuickRevertAction": ["long long", "address"],
+    "ritual_list_at_QQuickRevertAction": ["address", "address", "long long"],
+    "ritual_list_drop_QQuickRevertAction": ["nothing", "address"]
   }
 }

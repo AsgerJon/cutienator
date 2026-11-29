@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -31,8 +32,8 @@ class QQuick3D(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuick3D that has a ritual and that Python can call
-  so far, 1 name in all: 'idealSurfaceFormat'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  so far, 1 name in all: 'idealSurfaceFormat'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,9 +122,53 @@ class QQuick3D(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuick3D:
+    """
+    Gives a new QQuick3D made by Qt's copy constructor: a C++ QQuick3D of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QQuick3D(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3D:
+    """As '__copy__': C++ copies a QQuick3D whole."""
+    return QQuick3D(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQuick3D::QQuick3D()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3d.html#QQuick3D
+    """
+    #  QQuick3D::QQuick3D()
+    self._noteCreation(QQuick3D, lambda: Rituals.call(
+        'ritual_ZN8QQuick3DC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3D) -> None:
+    """
+    Notes what was given, for Qt's 'QQuick3D::QQuick3D(const QQuick3D
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3d.html#QQuick3D
+
+    Parameters
+    ----------
+
+    other : QQuick3D
+      Passed on as a value: Qt reads the C++ QQuick3D, which stays Python's
+      own.
+    """
+    #  QQuick3D::QQuick3D(const QQuick3D &other)
+    self._noteCreation(QQuick3D, lambda: Rituals.call(
+        'ritual_ZN8QQuick3DC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

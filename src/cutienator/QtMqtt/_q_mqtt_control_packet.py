@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +47,9 @@ class QMqttControlPacket(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QMqttControlPacket that has a ritual and that Python
   can call so far, 9 names in all: 'clear', 'setHeader', 'header', 'append',
   'appendRaw', 'appendRawVariableInteger', 'serialize', 'serializePayload',
-  'payload'. It can be made from Python, in 3 ways; see '__init__'.
+  'payload'. It can be made from Python, in 4 ways; see '__init__'. The data
+  members of Qt's QMqttControlPacket that Python can read are attributes, 2
+  in all: 'm_header', 'm_payload'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,12 +129,40 @@ class QMqttControlPacket(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMqttControlPacket, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_header = Field()
+  m_payload = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_header.GET
+  def _getM_header(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QMqttControlPacket::m_header'.
+    """
+    #  reads the data member quint8 QMqttControlPacket::m_header
+    return self.uglySide.call('ritual_get_18QMqttControlPacket8m_header')
+
+  @m_payload.GET
+  def _getM_payload(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QMqttControlPacket::m_payload' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMqttControlPacket. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QMqttControlPacket::m_payload
+    address = self.uglySide.call('ritual_get_18QMqttControlPacket9m_payload')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def header(self) -> int:
     """
@@ -200,6 +233,31 @@ class QMqttControlPacket(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_header.SET
+  def _setM_header(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QMqttControlPacket::m_header'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_header', value, int)
+    #  writes the data member quint8 QMqttControlPacket::m_header
+    self.uglySide.call('ritual_set_18QMqttControlPacket8m_header', value)
+
+  @m_payload.SET
+  def _setM_payload(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QMqttControlPacket::m_payload'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_payload', value, QByteArray)
+    #  writes the data member QByteArray QMqttControlPacket::m_payload
+    self.uglySide.call(
+        'ritual_set_18QMqttControlPacket9m_payload', self._valueOf(value),
+    )
+
   @overload(int)
   def setHeader(self, h: int) -> None:
     """
@@ -223,6 +281,18 @@ class QMqttControlPacket(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMqttControlPacket:
+    """
+    Gives a new QMqttControlPacket made by Qt's copy constructor: a C++
+    QMqttControlPacket of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMqttControlPacket(self)
+
+  def __deepcopy__(self, memo: dict) -> QMqttControlPacket:
+    """As '__copy__': C++ copies a QMqttControlPacket whole."""
+    return QMqttControlPacket(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,6 +359,29 @@ class QMqttControlPacket(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMqttControlPacket, lambda: Rituals.call(
         'ritual_ZN18QMqttControlPacketC1EhRK10QByteArray',
         header, self._valueOf(pay),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMqttControlPacket) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMqttControlPacket::QMqttControlPacket(const QMqttControlPacket
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmqttcontrolpacket.html#QMqttControlPacket
+
+    Parameters
+    ----------
+
+    other : QMqttControlPacket
+      Passed on as a value: Qt reads the C++ QMqttControlPacket, which stays
+      Python's own.
+    """
+    #  QMqttControlPacket::QMqttControlPacket(const QMqttControlPacket
+    #      &other)
+    self._noteCreation(QMqttControlPacket, lambda: Rituals.call(
+        'ritual_ZN18QMqttControlPacketC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

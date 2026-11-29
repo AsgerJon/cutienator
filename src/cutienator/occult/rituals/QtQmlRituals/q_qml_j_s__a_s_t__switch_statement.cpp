@@ -266,3 +266,90 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST15SwitchStatement18lastSourceLo
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::SwitchStatement::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::SwitchStatement::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST15SwitchStatement10expression(
+    QQmlJS::AST::SwitchStatement *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::SwitchStatement::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15SwitchStatement10expression(
+    QQmlJS::AST::SwitchStatement *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member CaseBlock * QQmlJS::AST::SwitchStatement::block
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::CaseBlock *ritual_get_6QQmlJS3AST15SwitchStatement5block(
+    QQmlJS::AST::SwitchStatement *self) {
+  return self->block;
+}
+
+//  writes the data member CaseBlock * QQmlJS::AST::SwitchStatement::block
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15SwitchStatement5block(
+    QQmlJS::AST::SwitchStatement *self,
+    QQmlJS::AST::CaseBlock *value) {
+  self->block = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::SwitchStatement::switchToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15SwitchStatement11switchToken(
+    QQmlJS::AST::SwitchStatement *self) {
+  return &self->switchToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::SwitchStatement::switchToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15SwitchStatement11switchToken(
+    QQmlJS::AST::SwitchStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->switchToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::SwitchStatement::lparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15SwitchStatement11lparenToken(
+    QQmlJS::AST::SwitchStatement *self) {
+  return &self->lparenToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::SwitchStatement::lparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15SwitchStatement11lparenToken(
+    QQmlJS::AST::SwitchStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lparenToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::SwitchStatement::rparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15SwitchStatement11rparenToken(
+    QQmlJS::AST::SwitchStatement *self) {
+  return &self->rparenToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::SwitchStatement::rparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15SwitchStatement11rparenToken(
+    QQmlJS::AST::SwitchStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rparenToken = *value;
+}

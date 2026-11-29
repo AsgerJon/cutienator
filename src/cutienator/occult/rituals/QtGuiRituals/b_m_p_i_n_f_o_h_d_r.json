@@ -5,6 +5,66 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11BMP_INFOHDRD1Ev": ["nothing", "address"]
+    "ritual_ZN11BMP_INFOHDRD1Ev": ["nothing", "address"],
+    "ritual_ZN11BMP_INFOHDRC1Ev": ["address"],
+    "ritual_ZN11BMP_INFOHDRC1ERKS_": ["address", "address"],
+    "ritual_get_11BMP_INFOHDR6biSize": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR6biSize": ["nothing", "address", "int"],
+    "ritual_get_11BMP_INFOHDR7biWidth": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR7biWidth": ["nothing", "address", "int"],
+    "ritual_get_11BMP_INFOHDR8biHeight": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR8biHeight": ["nothing", "address", "int"],
+    "ritual_get_11BMP_INFOHDR8biPlanes": ["short", "address"],
+    "ritual_set_11BMP_INFOHDR8biPlanes": ["nothing", "address", "short"],
+    "ritual_get_11BMP_INFOHDR10biBitCount": ["short", "address"],
+    "ritual_set_11BMP_INFOHDR10biBitCount": ["nothing", "address", "short"],
+    "ritual_get_11BMP_INFOHDR13biCompression": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR13biCompression": ["nothing", "address", "int"],
+    "ritual_get_11BMP_INFOHDR11biSizeImage": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR11biSizeImage": ["nothing", "address", "int"],
+    "ritual_get_11BMP_INFOHDR15biXPelsPerMeter": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR15biXPelsPerMeter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11BMP_INFOHDR15biYPelsPerMeter": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR15biYPelsPerMeter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11BMP_INFOHDR9biClrUsed": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR9biClrUsed": ["nothing", "address", "int"],
+    "ritual_get_11BMP_INFOHDR14biClrImportant": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR14biClrImportant": ["nothing", "address", "int"],
+    "ritual_get_11BMP_INFOHDR9biRedMask": ["unsigned int", "address"],
+    "ritual_set_11BMP_INFOHDR9biRedMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11BMP_INFOHDR11biGreenMask": ["unsigned int", "address"],
+    "ritual_set_11BMP_INFOHDR11biGreenMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11BMP_INFOHDR10biBlueMask": ["unsigned int", "address"],
+    "ritual_set_11BMP_INFOHDR10biBlueMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11BMP_INFOHDR11biAlphaMask": ["unsigned int", "address"],
+    "ritual_set_11BMP_INFOHDR11biAlphaMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11BMP_INFOHDR8biCSType": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR8biCSType": ["nothing", "address", "int"],
+    "ritual_get_11BMP_INFOHDR10biGammaRed": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR10biGammaRed": ["nothing", "address", "int"],
+    "ritual_get_11BMP_INFOHDR12biGammaGreen": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR12biGammaGreen": ["nothing", "address", "int"],
+    "ritual_get_11BMP_INFOHDR11biGammaBlue": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR11biGammaBlue": ["nothing", "address", "int"],
+    "ritual_get_11BMP_INFOHDR8biIntent": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR8biIntent": ["nothing", "address", "int"],
+    "ritual_get_11BMP_INFOHDR13biProfileData": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR13biProfileData": ["nothing", "address", "int"],
+    "ritual_get_11BMP_INFOHDR13biProfileSize": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR13biProfileSize": ["nothing", "address", "int"],
+    "ritual_get_11BMP_INFOHDR10biReserved": ["int", "address"],
+    "ritual_set_11BMP_INFOHDR10biReserved": ["nothing", "address", "int"]
   }
 }

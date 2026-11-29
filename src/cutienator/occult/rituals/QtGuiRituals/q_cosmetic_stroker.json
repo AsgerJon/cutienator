@@ -17,6 +17,63 @@
     ],
     "ritual_ZN16QCosmeticStroker8clipLineERdS0_S0_S0_": [
       "bool", "address", "address", "address", "address", "address"
+    ],
+    "ritual_ZN16QCosmeticStrokerC1ERKS_": ["address", "address"],
+    "ritual_get_16QCosmeticStroker5state": ["address", "address"],
+    "ritual_set_16QCosmeticStroker5state": ["nothing", "address", "address"],
+    "ritual_get_16QCosmeticStroker10deviceRect": ["address", "address"],
+    "ritual_set_16QCosmeticStroker10deviceRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QCosmeticStroker4clip": ["address", "address"],
+    "ritual_set_16QCosmeticStroker4clip": ["nothing", "address", "address"],
+    "ritual_get_16QCosmeticStroker4xmin": ["double", "address"],
+    "ritual_set_16QCosmeticStroker4xmin": ["nothing", "address", "double"],
+    "ritual_get_16QCosmeticStroker4xmax": ["double", "address"],
+    "ritual_set_16QCosmeticStroker4xmax": ["nothing", "address", "double"],
+    "ritual_get_16QCosmeticStroker4ymin": ["double", "address"],
+    "ritual_set_16QCosmeticStroker4ymin": ["nothing", "address", "double"],
+    "ritual_get_16QCosmeticStroker4ymax": ["double", "address"],
+    "ritual_set_16QCosmeticStroker4ymax": ["nothing", "address", "double"],
+    "ritual_get_16QCosmeticStroker6stroke": ["address", "address"],
+    "ritual_set_16QCosmeticStroker6stroke": ["nothing", "address", "address"],
+    "ritual_get_16QCosmeticStroker8drawCaps": ["bool", "address"],
+    "ritual_set_16QCosmeticStroker8drawCaps": ["nothing", "address", "bool"],
+    "ritual_get_16QCosmeticStroker11patternSize": ["int", "address"],
+    "ritual_set_16QCosmeticStroker11patternSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QCosmeticStroker13patternLength": ["int", "address"],
+    "ritual_set_16QCosmeticStroker13patternLength": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QCosmeticStroker13patternOffset": ["int", "address"],
+    "ritual_set_16QCosmeticStroker13patternOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QCosmeticStroker12current_span": ["int", "address"],
+    "ritual_set_16QCosmeticStroker12current_span": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QCosmeticStroker5blend": ["address", "address"],
+    "ritual_set_16QCosmeticStroker5blend": ["nothing", "address", "address"],
+    "ritual_get_16QCosmeticStroker7opacity": ["int", "address"],
+    "ritual_set_16QCosmeticStroker7opacity": ["nothing", "address", "int"],
+    "ritual_get_16QCosmeticStroker5color": ["unsigned int", "address"],
+    "ritual_set_16QCosmeticStroker5color": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QCosmeticStroker3ppl": ["int", "address"],
+    "ritual_set_16QCosmeticStroker3ppl": ["nothing", "address", "int"],
+    "ritual_get_16QCosmeticStroker7lastDir": ["int", "address"],
+    "ritual_set_16QCosmeticStroker7lastDir": ["nothing", "address", "int"],
+    "ritual_get_16QCosmeticStroker9lastPixel": ["address", "address"],
+    "ritual_set_16QCosmeticStroker9lastPixel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QCosmeticStroker15lastAxisAligned": ["bool", "address"],
+    "ritual_set_16QCosmeticStroker15lastAxisAligned": [
+      "nothing", "address", "bool"
     ]
   }
 }

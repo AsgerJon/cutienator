@@ -96,3 +96,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QBasicTimer4stopEv(QBasicTimer *self) {
   self->stop();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt::TimerId QBasicTimer::m_id
+extern "C" Q_DECL_EXPORT
+Qt::TimerId ritual_get_11QBasicTimer4m_id(QBasicTimer *self) {
+  return self->m_id;
+}
+
+//  writes the data member Qt::TimerId QBasicTimer::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QBasicTimer4m_id(QBasicTimer *self, Qt::TimerId value) {
+  self->m_id = value;
+}

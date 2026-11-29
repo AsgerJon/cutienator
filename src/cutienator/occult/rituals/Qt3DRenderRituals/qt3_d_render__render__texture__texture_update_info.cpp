@@ -13,3 +13,74 @@ void ritual_ZN10Qt3DRender6Render7Texture17TextureUpdateInfoD1Ev(
     Qt3DRender::Render::Texture::TextureUpdateInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+
+//  Qt3DRender::Render::Texture::TextureUpdateInfo::TextureUpdateInfo()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Texture::TextureUpdateInfo *ritual_ZN10Qt3DRender6Render7Texture17TextureUpdateInfoC1Ev() {
+  return new Qt3DRender::Render::Texture::TextureUpdateInfo();
+}
+
+//  Qt3DRender::Render::Texture::TextureUpdateInfo::TextureUpdateInfo(const
+//      Qt3DRender::Render::Texture::TextureUpdateInfo &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Texture::TextureUpdateInfo *ritual_ZN10Qt3DRender6Render7Texture17TextureUpdateInfoC1ERKS2_(
+    const Qt3DRender::Render::Texture::TextureUpdateInfo *other) {
+  return new Qt3DRender::Render::Texture::TextureUpdateInfo(*other);
+}
+
+//  reads the data member TextureProperties
+//      Qt3DRender::Render::Texture::TextureUpdateInfo::properties
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TextureProperties *ritual_get_10Qt3DRender6Render7Texture17TextureUpdateInfo10properties(
+    Qt3DRender::Render::Texture::TextureUpdateInfo *self) {
+  return &self->properties;
+}
+
+//  writes the data member TextureProperties
+//      Qt3DRender::Render::Texture::TextureUpdateInfo::properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render7Texture17TextureUpdateInfo10properties(
+    Qt3DRender::Render::Texture::TextureUpdateInfo *self,
+    const Qt3DRender::Render::TextureProperties *value) {
+  self->properties = *value;
+}
+
+//  reads the data member QVariant
+//      Qt3DRender::Render::Texture::TextureUpdateInfo::handle
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_10Qt3DRender6Render7Texture17TextureUpdateInfo6handle(
+    Qt3DRender::Render::Texture::TextureUpdateInfo *self) {
+  return &self->handle;
+}
+
+//  writes the data member QVariant
+//      Qt3DRender::Render::Texture::TextureUpdateInfo::handle
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render7Texture17TextureUpdateInfo6handle(
+    Qt3DRender::Render::Texture::TextureUpdateInfo *self,
+    const QVariant *value) {
+  self->handle = *value;
+}
+
+//  reads the data member QAbstractTexture::HandleType
+//      Qt3DRender::Render::Texture::TextureUpdateInfo::handleType
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTexture::HandleType ritual_get_10Qt3DRender6Render7Texture17TextureUpdateInfo10handleType(
+    Qt3DRender::Render::Texture::TextureUpdateInfo *self) {
+  return self->handleType;
+}
+
+//  writes the data member QAbstractTexture::HandleType
+//      Qt3DRender::Render::Texture::TextureUpdateInfo::handleType
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render7Texture17TextureUpdateInfo10handleType(
+    Qt3DRender::Render::Texture::TextureUpdateInfo *self,
+    Qt3DRender::QAbstractTexture::HandleType value) {
+  self->handleType = value;
+}

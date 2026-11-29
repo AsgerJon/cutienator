@@ -15,6 +15,30 @@
     ],
     "ritual_take_QGeoTiledMapRootNode": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20QGeoTiledMapRootNode15isTextureLinear": ["bool", "address"],
+    "ritual_set_20QGeoTiledMapRootNode15isTextureLinear": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QGeoTiledMapRootNode8clipRect": ["address", "address"],
+    "ritual_set_20QGeoTiledMapRootNode8clipRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGeoTiledMapRootNode4root": ["address", "address"],
+    "ritual_set_20QGeoTiledMapRootNode4root": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGeoTiledMapRootNode5tiles": ["address", "address"],
+    "ritual_set_20QGeoTiledMapRootNode5tiles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGeoTiledMapRootNode8wrapLeft": ["address", "address"],
+    "ritual_set_20QGeoTiledMapRootNode8wrapLeft": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGeoTiledMapRootNode9wrapRight": ["address", "address"],
+    "ritual_set_20QGeoTiledMapRootNode9wrapRight": [
+      "nothing", "address", "address"
     ]
   }
 }

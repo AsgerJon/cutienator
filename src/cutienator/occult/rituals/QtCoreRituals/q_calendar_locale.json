@@ -11,6 +11,98 @@
     "ritual_ZNK15QCalendarLocale19standaloneMonthNameEN7QLocale10FormatTypeE": [
       "address", "address", "int"
     ],
-    "ritual_ZN15QCalendarLocaleD1Ev": ["nothing", "address"]
+    "ritual_ZN15QCalendarLocaleD1Ev": ["nothing", "address"],
+    "ritual_ZN15QCalendarLocaleC1Ev": ["address"],
+    "ritual_ZN15QCalendarLocaleC1ERKS_": ["address", "address"],
+    "ritual_get_15QCalendarLocale13m_language_id": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_15QCalendarLocale13m_language_id": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_15QCalendarLocale11m_script_id": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_15QCalendarLocale11m_script_id": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_15QCalendarLocale14m_territory_id": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_15QCalendarLocale14m_territory_id": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_15QCalendarLocale25m_longMonthStandalone_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_15QCalendarLocale25m_longMonthStandalone_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_15QCalendarLocale15m_longMonth_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_15QCalendarLocale15m_longMonth_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_15QCalendarLocale26m_shortMonthStandalone_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_15QCalendarLocale26m_shortMonthStandalone_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_15QCalendarLocale16m_shortMonth_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_15QCalendarLocale16m_shortMonth_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_15QCalendarLocale27m_narrowMonthStandalone_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_15QCalendarLocale27m_narrowMonthStandalone_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_15QCalendarLocale17m_narrowMonth_idx": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_15QCalendarLocale17m_narrowMonth_idx": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_15QCalendarLocale26m_longMonthStandalone_size": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_15QCalendarLocale26m_longMonthStandalone_size": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_15QCalendarLocale16m_longMonth_size": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_15QCalendarLocale16m_longMonth_size": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_15QCalendarLocale27m_shortMonthStandalone_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QCalendarLocale27m_shortMonthStandalone_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QCalendarLocale17m_shortMonth_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QCalendarLocale17m_shortMonth_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QCalendarLocale28m_narrowMonthStandalone_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QCalendarLocale28m_narrowMonthStandalone_size": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QCalendarLocale18m_narrowMonth_size": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QCalendarLocale18m_narrowMonth_size": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

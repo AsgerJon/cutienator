@@ -8,6 +8,10 @@
     "ritual_ZN31QMultiSampleAntiAliasingForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN31QMultiSampleAntiAliasingForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN31QMultiSampleAntiAliasingForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN31QMultiSampleAntiAliasingForeignC1Ev": ["address"],
+    "ritual_ZN31QMultiSampleAntiAliasingForeignC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

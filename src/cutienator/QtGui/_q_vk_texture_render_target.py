@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QRhiTextureRenderTarget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -39,13 +42,22 @@ class QVkTextureRenderTarget(QRhiTextureRenderTarget):
   Python can call so far, 6 names in all: 'destroy', 'pixelSize',
   'devicePixelRatio', 'sampleCount', 'newCompatibleRenderPassDescriptor',
   'create'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QVkTextureRenderTarget that Python can read are attributes, 2 in all: 'd',
+  'lastActiveFrameSlot'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVkTextureRenderTarget::~QVkTextureRenderTarget()': the destructor:
     Python never removes a C++ QVkTextureRenderTarget.
+  - Qt's 'reads the data member VkImageView QVkTextureRenderTarget::dsv':
+    gives 'VkImageView', which has no cute class yet.
+  - Qt's 'reads the data member VkImageView QVkTextureRenderTarget::resdsv':
+    gives 'VkImageView', which has no cute class yet.
+  - Qt's 'reads the data member VkImageView
+    QVkTextureRenderTarget::shadingRateMapView': gives 'VkImageView', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -90,12 +102,42 @@ class QVkTextureRenderTarget(QRhiTextureRenderTarget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVkTextureRenderTarget, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
+  lastActiveFrameSlot = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> QVkRenderTargetData:
+    """
+    Reads Qt's data member 'QVkRenderTargetData QVkTextureRenderTarget::d' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QVkTextureRenderTarget. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVkRenderTargetData QVkTextureRenderTarget::d
+    address = self.uglySide.call('ritual_get_22QVkTextureRenderTarget1d')
+    from . import QVkRenderTargetData
+    return QVkRenderTargetData._cuteInside(address, self)
+
+  @lastActiveFrameSlot.GET
+  def _getLastActiveFrameSlot(self) -> int:
+    """
+    Reads Qt's data member 'int QVkTextureRenderTarget::lastActiveFrameSlot'.
+    """
+    #  reads the data member int QVkTextureRenderTarget::lastActiveFrameSlot
+    return self.uglySide.call(
+        'ritual_get_22QVkTextureRenderTarget19lastActiveFrameSlot',
+    )
 
   def pixelSize(self) -> QSize:
     """
@@ -147,6 +189,34 @@ class QVkTextureRenderTarget(QRhiTextureRenderTarget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QVkRenderTargetData) -> None:
+    """
+    Writes Qt's data member 'QVkRenderTargetData QVkTextureRenderTarget::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVkRenderTargetData
+    if not isinstance(value, QVkRenderTargetData):
+      raise TypeException('d', value, QVkRenderTargetData)
+    #  writes the data member QVkRenderTargetData QVkTextureRenderTarget::d
+    self.uglySide.call(
+        'ritual_set_22QVkTextureRenderTarget1d', self._valueOf(value),
+    )
+
+  @lastActiveFrameSlot.SET
+  def _setLastActiveFrameSlot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QVkTextureRenderTarget::lastActiveFrameSlot'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastActiveFrameSlot', value, int)
+    #  writes the data member int QVkTextureRenderTarget::lastActiveFrameSlot
+    self.uglySide.call(
+        'ritual_set_22QVkTextureRenderTarget19lastActiveFrameSlot', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

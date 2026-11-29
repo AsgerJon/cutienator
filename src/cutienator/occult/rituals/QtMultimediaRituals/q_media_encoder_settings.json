@@ -67,6 +67,50 @@
     "ritual_ZNK21QMediaEncoderSettingsneERKS_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN21QMediaEncoderSettingsD1Ev": ["nothing", "address"]
+    "ritual_ZN21QMediaEncoderSettingsD1Ev": ["nothing", "address"],
+    "ritual_ZN21QMediaEncoderSettingsC1Ev": ["address"],
+    "ritual_ZN21QMediaEncoderSettingsC1ERKS_": ["address", "address"],
+    "ritual_get_21QMediaEncoderSettings14m_encodingMode": ["int", "address"],
+    "ritual_set_21QMediaEncoderSettings14m_encodingMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QMediaEncoderSettings9m_quality": ["int", "address"],
+    "ritual_set_21QMediaEncoderSettings9m_quality": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QMediaEncoderSettings8m_format": ["address", "address"],
+    "ritual_set_21QMediaEncoderSettings8m_format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QMediaEncoderSettings14m_audioBitrate": ["int", "address"],
+    "ritual_set_21QMediaEncoderSettings14m_audioBitrate": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QMediaEncoderSettings17m_audioSampleRate": [
+      "int", "address"
+    ],
+    "ritual_set_21QMediaEncoderSettings17m_audioSampleRate": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QMediaEncoderSettings15m_audioChannels": ["int", "address"],
+    "ritual_set_21QMediaEncoderSettings15m_audioChannels": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QMediaEncoderSettings17m_videoResolution": [
+      "address", "address"
+    ],
+    "ritual_set_21QMediaEncoderSettings17m_videoResolution": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QMediaEncoderSettings16m_videoFrameRate": [
+      "int", "address"
+    ],
+    "ritual_set_21QMediaEncoderSettings16m_videoFrameRate": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QMediaEncoderSettings14m_videoBitRate": ["int", "address"],
+    "ritual_set_21QMediaEncoderSettings14m_videoBitRate": [
+      "nothing", "address", "int"
+    ]
   }
 }

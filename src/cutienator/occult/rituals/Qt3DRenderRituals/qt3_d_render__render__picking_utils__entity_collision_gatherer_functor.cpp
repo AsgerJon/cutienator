@@ -45,3 +45,25 @@ void ritual_drop_Qt3DRender_Render_PickingUtils_EntityCollisionGathererFunctor__
     Qt3DRender::Render::PickingUtils::HitList *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor::EntityC
+//      ollisionGathererFunctor()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor *ritual_ZN10Qt3DRender6Render12PickingUtils30EntityCollisionGathererFunctorC1Ev() {
+  return new Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor();
+}
+
+//  Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor::EntityC
+//      ollisionGathererFunctor(const
+//      Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor
+//      &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor *ritual_ZN10Qt3DRender6Render12PickingUtils30EntityCollisionGathererFunctorC1ERKS2_(
+    const Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor *other) {
+  return new Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor(
+      *other);
+}

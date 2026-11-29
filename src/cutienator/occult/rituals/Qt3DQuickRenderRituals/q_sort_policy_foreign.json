@@ -8,6 +8,8 @@
     "ritual_ZN18QSortPolicyForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QSortPolicyForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN18QSortPolicyForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN18QSortPolicyForeignC1Ev": ["address"],
+    "ritual_ZN18QSortPolicyForeignC1ERKS_": ["address", "address"]
   }
 }

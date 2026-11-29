@@ -415,6 +415,18 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHttpServerConfiguration:
+    """
+    Gives a new QHttpServerConfiguration made by Qt's copy constructor: a C++
+    QHttpServerConfiguration of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QHttpServerConfiguration(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpServerConfiguration:
+    """As '__copy__': C++ copies a QHttpServerConfiguration whole."""
+    return QHttpServerConfiguration(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QHttpServerConfiguration) -> bool:
     """

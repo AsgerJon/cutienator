@@ -458,3 +458,302 @@ QImage *ritual_own_ZN17QRhiWidgetPrivate15grabFramebufferEv(
     QRhiWidgetPrivate *self) {
   return new QImage(self->QRhiWidgetPrivate::grabFramebuffer());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+#include <QtGui/6.12.0/QtGui/private/qbackingstorerhisupport_p.h>
+#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtCore/qlist.h>
+
+//  QRhiWidgetPrivate::QRhiWidgetPrivate()
+extern "C" Q_DECL_EXPORT
+QRhiWidgetPrivate *ritual_ZN17QRhiWidgetPrivateC1Ev() {
+  return new CuteQRhiWidgetPrivate();
+}
+
+//  reads the data member QRhi * QRhiWidgetPrivate::rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_17QRhiWidgetPrivate3rhi(QRhiWidgetPrivate *self) {
+  return self->rhi;
+}
+
+//  writes the data member QRhi * QRhiWidgetPrivate::rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate3rhi(
+    QRhiWidgetPrivate *self,
+    QRhi *value) {
+  self->rhi = value;
+}
+
+//  reads the data member bool QRhiWidgetPrivate::noSize
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QRhiWidgetPrivate6noSize(QRhiWidgetPrivate *self) {
+  return self->noSize;
+}
+
+//  writes the data member bool QRhiWidgetPrivate::noSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate6noSize(
+    QRhiWidgetPrivate *self,
+    bool value) {
+  self->noSize = value;
+}
+
+//  reads the data member QPlatformBackingStoreRhiConfig
+//      QRhiWidgetPrivate::config
+extern "C" Q_DECL_EXPORT
+QPlatformBackingStoreRhiConfig *ritual_get_17QRhiWidgetPrivate6config(
+    QRhiWidgetPrivate *self) {
+  return &self->config;
+}
+
+//  writes the data member QPlatformBackingStoreRhiConfig
+//      QRhiWidgetPrivate::config
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate6config(
+    QRhiWidgetPrivate *self,
+    const QPlatformBackingStoreRhiConfig *value) {
+  self->config = *value;
+}
+
+//  reads the data member QRhiWidget::TextureFormat
+//      QRhiWidgetPrivate::widgetTextureFormat
+extern "C" Q_DECL_EXPORT
+QRhiWidget::TextureFormat ritual_get_17QRhiWidgetPrivate19widgetTextureFormat(
+    QRhiWidgetPrivate *self) {
+  return self->widgetTextureFormat;
+}
+
+//  writes the data member QRhiWidget::TextureFormat
+//      QRhiWidgetPrivate::widgetTextureFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate19widgetTextureFormat(
+    QRhiWidgetPrivate *self,
+    QRhiWidget::TextureFormat value) {
+  self->widgetTextureFormat = value;
+}
+
+//  reads the data member QRhiTexture::Format
+//      QRhiWidgetPrivate::rhiTextureFormat
+extern "C" Q_DECL_EXPORT
+QRhiTexture::Format ritual_get_17QRhiWidgetPrivate16rhiTextureFormat(
+    QRhiWidgetPrivate *self) {
+  return self->rhiTextureFormat;
+}
+
+//  writes the data member QRhiTexture::Format
+//      QRhiWidgetPrivate::rhiTextureFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate16rhiTextureFormat(
+    QRhiWidgetPrivate *self,
+    QRhiTexture::Format value) {
+  self->rhiTextureFormat = value;
+}
+
+//  reads the data member int QRhiWidgetPrivate::samples
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QRhiWidgetPrivate7samples(QRhiWidgetPrivate *self) {
+  return self->samples;
+}
+
+//  writes the data member int QRhiWidgetPrivate::samples
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate7samples(
+    QRhiWidgetPrivate *self,
+    int value) {
+  self->samples = value;
+}
+
+//  reads the data member QSize QRhiWidgetPrivate::fixedSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_17QRhiWidgetPrivate9fixedSize(QRhiWidgetPrivate *self) {
+  return &self->fixedSize;
+}
+
+//  writes the data member QSize QRhiWidgetPrivate::fixedSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate9fixedSize(
+    QRhiWidgetPrivate *self,
+    const QSize *value) {
+  self->fixedSize = *value;
+}
+
+//  reads the data member bool QRhiWidgetPrivate::autoRenderTarget
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QRhiWidgetPrivate16autoRenderTarget(
+    QRhiWidgetPrivate *self) {
+  return self->autoRenderTarget;
+}
+
+//  writes the data member bool QRhiWidgetPrivate::autoRenderTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate16autoRenderTarget(
+    QRhiWidgetPrivate *self,
+    bool value) {
+  self->autoRenderTarget = value;
+}
+
+//  reads the data member bool QRhiWidgetPrivate::mirrorVertically
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QRhiWidgetPrivate16mirrorVertically(
+    QRhiWidgetPrivate *self) {
+  return self->mirrorVertically;
+}
+
+//  writes the data member bool QRhiWidgetPrivate::mirrorVertically
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate16mirrorVertically(
+    QRhiWidgetPrivate *self,
+    bool value) {
+  self->mirrorVertically = value;
+}
+
+//  reads the data member QBackingStoreRhiSupport
+//      QRhiWidgetPrivate::offscreenRenderer
+extern "C" Q_DECL_EXPORT
+QBackingStoreRhiSupport *ritual_get_17QRhiWidgetPrivate17offscreenRenderer(
+    QRhiWidgetPrivate *self) {
+  return &self->offscreenRenderer;
+}
+
+//  writes the data member QBackingStoreRhiSupport
+//      QRhiWidgetPrivate::offscreenRenderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate17offscreenRenderer(
+    QRhiWidgetPrivate *self,
+    const QBackingStoreRhiSupport *value) {
+  self->offscreenRenderer = *value;
+}
+
+//  reads the data member bool QRhiWidgetPrivate::textureInvalid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QRhiWidgetPrivate14textureInvalid(
+    QRhiWidgetPrivate *self) {
+  return self->textureInvalid;
+}
+
+//  writes the data member bool QRhiWidgetPrivate::textureInvalid
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate14textureInvalid(
+    QRhiWidgetPrivate *self,
+    bool value) {
+  self->textureInvalid = value;
+}
+
+//  reads the data member QRhiTexture * QRhiWidgetPrivate::colorTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_17QRhiWidgetPrivate12colorTexture(
+    QRhiWidgetPrivate *self) {
+  return self->colorTexture;
+}
+
+//  writes the data member QRhiTexture * QRhiWidgetPrivate::colorTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate12colorTexture(
+    QRhiWidgetPrivate *self,
+    QRhiTexture *value) {
+  self->colorTexture = value;
+}
+
+//  reads the data member QRhiRenderBuffer *
+//      QRhiWidgetPrivate::msaaColorBuffer
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_17QRhiWidgetPrivate15msaaColorBuffer(
+    QRhiWidgetPrivate *self) {
+  return self->msaaColorBuffer;
+}
+
+//  writes the data member QRhiRenderBuffer *
+//      QRhiWidgetPrivate::msaaColorBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate15msaaColorBuffer(
+    QRhiWidgetPrivate *self,
+    QRhiRenderBuffer *value) {
+  self->msaaColorBuffer = value;
+}
+
+//  reads the data member QRhiTexture * QRhiWidgetPrivate::resolveTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_17QRhiWidgetPrivate14resolveTexture(
+    QRhiWidgetPrivate *self) {
+  return self->resolveTexture;
+}
+
+//  writes the data member QRhiTexture * QRhiWidgetPrivate::resolveTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate14resolveTexture(
+    QRhiWidgetPrivate *self,
+    QRhiTexture *value) {
+  self->resolveTexture = value;
+}
+
+//  reads the data member QRhiRenderBuffer *
+//      QRhiWidgetPrivate::depthStencilBuffer
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_17QRhiWidgetPrivate18depthStencilBuffer(
+    QRhiWidgetPrivate *self) {
+  return self->depthStencilBuffer;
+}
+
+//  writes the data member QRhiRenderBuffer *
+//      QRhiWidgetPrivate::depthStencilBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate18depthStencilBuffer(
+    QRhiWidgetPrivate *self,
+    QRhiRenderBuffer *value) {
+  self->depthStencilBuffer = value;
+}
+
+//  reads the data member QRhiTextureRenderTarget *
+//      QRhiWidgetPrivate::renderTarget
+extern "C" Q_DECL_EXPORT
+QRhiTextureRenderTarget *ritual_get_17QRhiWidgetPrivate12renderTarget(
+    QRhiWidgetPrivate *self) {
+  return self->renderTarget;
+}
+
+//  writes the data member QRhiTextureRenderTarget *
+//      QRhiWidgetPrivate::renderTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate12renderTarget(
+    QRhiWidgetPrivate *self,
+    QRhiTextureRenderTarget *value) {
+  self->renderTarget = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      QRhiWidgetPrivate::renderPassDescriptor
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_17QRhiWidgetPrivate20renderPassDescriptor(
+    QRhiWidgetPrivate *self) {
+  return self->renderPassDescriptor;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      QRhiWidgetPrivate::renderPassDescriptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate20renderPassDescriptor(
+    QRhiWidgetPrivate *self,
+    QRhiRenderPassDescriptor *value) {
+  self->renderPassDescriptor = value;
+}
+
+//  reads the data member QVector<QRhiResource *>
+//      QRhiWidgetPrivate::pendingDeletes
+extern "C" Q_DECL_EXPORT
+QList<QRhiResource *> *ritual_get_17QRhiWidgetPrivate14pendingDeletes(
+    QRhiWidgetPrivate *self) {
+  return &self->pendingDeletes;
+}
+
+//  writes the data member QVector<QRhiResource *>
+//      QRhiWidgetPrivate::pendingDeletes
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QRhiWidgetPrivate14pendingDeletes(
+    QRhiWidgetPrivate *self,
+    const QList<QRhiResource *> *value) {
+  self->pendingDeletes = *value;
+}

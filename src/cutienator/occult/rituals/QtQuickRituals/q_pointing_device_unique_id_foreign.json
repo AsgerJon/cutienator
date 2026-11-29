@@ -11,6 +11,10 @@
     "ritual_ZN30QPointingDeviceUniqueIdForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN30QPointingDeviceUniqueIdForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN30QPointingDeviceUniqueIdForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN30QPointingDeviceUniqueIdForeignC1Ev": ["address"],
+    "ritual_ZN30QPointingDeviceUniqueIdForeignC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

@@ -40,9 +40,8 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcInterceptorChainPrivate that has a ritual and
-  that Python can call so far, 2 names in all: 'clear', 'hasHandlerFor'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  that Python can call so far, 2 names in all: 'clear', 'hasHandlerFor'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,6 +52,13 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGrpcInterceptorChainPrivate::~QGrpcInterceptorChainPrivate()': the
     destructor: Python removes its C++ QGrpcInterceptorChainPrivate by it,
     and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 6 functions Qt declares: 1 the compiler refuses code it writes
+  itself for the class, where the file stands, and names no line of the
+  ritual.
 
   What to expect
   --------------
@@ -98,6 +104,12 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
       a type Python has no way to hand over yet.
     - Qt's 'Entry &QGrpcInterceptorChainPrivate::Entry::operator=(Entry
       &&other)': assignment: Python binds a name and has no operator for it.
+    - Qt's 'reads the data member void *
+      QGrpcInterceptorChainPrivate::Entry::storage': gives 'void', which has
+      no cute class yet.
+    - Qt's 'reads the data member DeleterFn
+      QGrpcInterceptorChainPrivate::Entry::deleter': gives a type Python has
+      no way to take yet.
 
     What has no ritual
     ------------------
@@ -283,6 +295,21 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGrpcInterceptorChainPrivate::QGrpcInterceptorChainPrivate()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcinterceptorchainprivate.html
+    """
+    #  QGrpcInterceptorChainPrivate::QGrpcInterceptorChainPrivate()
+    self._noteCreation(QGrpcInterceptorChainPrivate, lambda: Rituals.call(
+        'ritual_ZN28QGrpcInterceptorChainPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -297,3 +297,77 @@ bool ritual_take_QDeclarativePluginParameter(
     void *call) {
   return static_cast<CuteQDeclarativePluginParameter *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QString QDeclarativePluginParameter::name_
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QDeclarativePluginParameter5name_(
+    QDeclarativePluginParameter *self) {
+  return new QString(self->name_);
+}
+
+//  writes the data member QString QDeclarativePluginParameter::name_
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativePluginParameter5name_(
+    QDeclarativePluginParameter *self,
+    const QString *value) {
+  self->name_ = *value;
+}
+
+//  reads the data member QVariant QDeclarativePluginParameter::value_
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_27QDeclarativePluginParameter6value_(
+    QDeclarativePluginParameter *self) {
+  return &self->value_;
+}
+
+//  writes the data member QVariant QDeclarativePluginParameter::value_
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativePluginParameter6value_(
+    QDeclarativePluginParameter *self,
+    const QVariant *value) {
+  self->value_ = *value;
+}
+
+//  QList<QDeclarativePluginParameter *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativePluginParameter *> *ritual_list_make_QDeclarativePluginParameter_ptr() {
+  return new QList<QDeclarativePluginParameter *>();
+}
+
+//  void QList<QDeclarativePluginParameter *>::append(const
+//      QDeclarativePluginParameter * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QDeclarativePluginParameter_ptr(
+    QList<QDeclarativePluginParameter *> *self,
+    QDeclarativePluginParameter *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QDeclarativePluginParameter *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QDeclarativePluginParameter_ptr(
+    const QList<QDeclarativePluginParameter *> *self) {
+  return self->size();
+}
+
+//  const QDeclarativePluginParameter * &QList<QDeclarativePluginParameter
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QDeclarativePluginParameter *ritual_list_at_QDeclarativePluginParameter_ptr(
+    const QList<QDeclarativePluginParameter *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QDeclarativePluginParameter *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QDeclarativePluginParameter_ptr(
+    QList<QDeclarativePluginParameter *> *self) {
+  delete self;
+}

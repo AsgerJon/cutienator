@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -90,7 +92,33 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   'calculatePolarBackgroundMargin', 'fixCameraTarget',
   'recalculateCustomItemScalingAndPos', 'getVisibleItemBounds'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's Abstract3DRenderer that Python can read
+  are attributes, 73 in all: 'm_hasNegativeValues', 'm_cachedTheme',
+  'm_drawer', 'm_viewport', 'm_cachedShadowQuality', 'm_autoScaleAdjustment',
+  'm_cachedSelectionMode', 'm_cachedOptimizationHint', 'm_textureHelper',
+  'm_depthTexture', 'm_cachedScene', 'm_selectionDirty', 'm_inputPosition',
+  'm_customItemDrawOrder', 'm_primarySubViewport', 'm_secondarySubViewport',
+  'm_devicePixelRatio', 'm_selectionLabelDirty', 'm_clickResolved',
+  'm_graphPositionQueryPending', 'm_graphPositionQueryResolved',
+  'm_clickedSeries', 'm_clickedType', 'm_selectedLabelIndex',
+  'm_selectedCustomItemIndex', 'm_queriedGraphPosition',
+  'm_graphPositionQuery', 'm_selectionLabel', 'm_selectionLabelItem',
+  'm_visibleSeriesCount', 'm_customItemShader', 'm_volumeTextureShader',
+  'm_volumeTextureLowDefShader', 'm_volumeTextureSliceShader',
+  'm_volumeSliceFrameShader', 'm_labelShader', 'm_cursorPositionShader',
+  'm_cursorPositionFrameBuffer', 'm_cursorPositionTexture',
+  'm_useOrthoProjection', 'm_xFlipped', 'm_yFlipped', 'm_zFlipped',
+  'm_yFlippedForGrid', 'm_backgroundObj', 'm_gridLineObj', 'm_labelObj',
+  'm_positionMapperObj', 'm_graphAspectRatio',
+  'm_graphHorizontalAspectRatio', 'm_polarGraph', 'm_radialLabelOffset',
+  'm_polarRadius', 'm_xRightAngleRotation', 'm_yRightAngleRotation',
+  'm_zRightAngleRotation', 'm_xRightAngleRotationNeg',
+  'm_yRightAngleRotationNeg', 'm_zRightAngleRotationNeg', 'm_xFlipRotation',
+  'm_zFlipRotation', 'm_requestedMargin', 'm_vBackgroundMargin',
+  'm_hBackgroundMargin', 'm_scaleXWithBackground', 'm_scaleYWithBackground',
+  'm_scaleZWithBackground', 'm_oldCameraTarget', 'm_reflectionEnabled',
+  'm_reflectivity', 'm_locale', 'm_funcs_2_1', 'm_isOpenGLES'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,6 +132,9 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   - Qt's 'void Abstract3DRenderer::updateSelectionState(SelectionState
     state)': names the enum 'Abstract3DRenderer::SelectionState', whose class
     cannot be named here.
+  - Qt's 'reads the data member SelectionState
+    Abstract3DRenderer::m_selectionState': gives the enum
+    'Abstract3DRenderer::SelectionState', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -584,12 +615,991 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Abstract3DRenderer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_hasNegativeValues = Field()
+  m_cachedTheme = Field()
+  m_drawer = Field()
+  m_viewport = Field()
+  m_cachedShadowQuality = Field()
+  m_autoScaleAdjustment = Field()
+  m_cachedSelectionMode = Field()
+  m_cachedOptimizationHint = Field()
+  m_textureHelper = Field()
+  m_depthTexture = Field()
+  m_cachedScene = Field()
+  m_selectionDirty = Field()
+  m_inputPosition = Field()
+  m_customItemDrawOrder = Field()
+  m_primarySubViewport = Field()
+  m_secondarySubViewport = Field()
+  m_devicePixelRatio = Field()
+  m_selectionLabelDirty = Field()
+  m_clickResolved = Field()
+  m_graphPositionQueryPending = Field()
+  m_graphPositionQueryResolved = Field()
+  m_clickedSeries = Field()
+  m_clickedType = Field()
+  m_selectedLabelIndex = Field()
+  m_selectedCustomItemIndex = Field()
+  m_queriedGraphPosition = Field()
+  m_graphPositionQuery = Field()
+  m_selectionLabel = Field()
+  m_selectionLabelItem = Field()
+  m_visibleSeriesCount = Field()
+  m_customItemShader = Field()
+  m_volumeTextureShader = Field()
+  m_volumeTextureLowDefShader = Field()
+  m_volumeTextureSliceShader = Field()
+  m_volumeSliceFrameShader = Field()
+  m_labelShader = Field()
+  m_cursorPositionShader = Field()
+  m_cursorPositionFrameBuffer = Field()
+  m_cursorPositionTexture = Field()
+  m_useOrthoProjection = Field()
+  m_xFlipped = Field()
+  m_yFlipped = Field()
+  m_zFlipped = Field()
+  m_yFlippedForGrid = Field()
+  m_backgroundObj = Field()
+  m_gridLineObj = Field()
+  m_labelObj = Field()
+  m_positionMapperObj = Field()
+  m_graphAspectRatio = Field()
+  m_graphHorizontalAspectRatio = Field()
+  m_polarGraph = Field()
+  m_radialLabelOffset = Field()
+  m_polarRadius = Field()
+  m_xRightAngleRotation = Field()
+  m_yRightAngleRotation = Field()
+  m_zRightAngleRotation = Field()
+  m_xRightAngleRotationNeg = Field()
+  m_yRightAngleRotationNeg = Field()
+  m_zRightAngleRotationNeg = Field()
+  m_xFlipRotation = Field()
+  m_zFlipRotation = Field()
+  m_requestedMargin = Field()
+  m_vBackgroundMargin = Field()
+  m_hBackgroundMargin = Field()
+  m_scaleXWithBackground = Field()
+  m_scaleYWithBackground = Field()
+  m_scaleZWithBackground = Field()
+  m_oldCameraTarget = Field()
+  m_reflectionEnabled = Field()
+  m_reflectivity = Field()
+  m_locale = Field()
+  m_funcs_2_1 = Field()
+  m_isOpenGLES = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hasNegativeValues.GET
+  def _getM_hasNegativeValues(self) -> bool:
+    """
+    Reads Qt's data member 'bool Abstract3DRenderer::m_hasNegativeValues'.
+    """
+    #  reads the data member bool Abstract3DRenderer::m_hasNegativeValues
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer19m_hasNegativeValues',
+    )
+
+  @m_cachedTheme.GET
+  def _getM_cachedTheme(self) -> Optional[Q3DTheme]:
+    """
+    Reads Qt's data member 'Q3DTheme * Abstract3DRenderer::m_cachedTheme'.
+    """
+    #  reads the data member Q3DTheme * Abstract3DRenderer::m_cachedTheme
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer13m_cachedTheme',
+    )
+    from . import Q3DTheme
+    return Q3DTheme._cuteAt(address)
+
+  @m_drawer.GET
+  def _getM_drawer(self) -> Optional[Drawer]:
+    """
+    Reads Qt's data member 'Drawer * Abstract3DRenderer::m_drawer'.
+    """
+    #  reads the data member Drawer * Abstract3DRenderer::m_drawer
+    address = self.uglySide.call('ritual_get_18Abstract3DRenderer8m_drawer')
+    from . import Drawer
+    return Drawer._cuteAt(address)
+
+  @m_viewport.GET
+  def _getM_viewport(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect Abstract3DRenderer::m_viewport' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Abstract3DRenderer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect Abstract3DRenderer::m_viewport
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer10m_viewport',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_cachedShadowQuality.GET
+  def _getM_cachedShadowQuality(self) -> QAbstract3DGraph.ShadowQuality:
+    """
+    Reads Qt's data member 'QAbstract3DGraph::ShadowQuality
+    Abstract3DRenderer::m_cachedShadowQuality'.
+    """
+    #  reads the data member QAbstract3DGraph::ShadowQuality
+    #      Abstract3DRenderer::m_cachedShadowQuality
+    return QAbstract3DGraph.ShadowQuality(self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer21m_cachedShadowQuality',
+    ))
+
+  @m_autoScaleAdjustment.GET
+  def _getM_autoScaleAdjustment(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat
+    Abstract3DRenderer::m_autoScaleAdjustment'.
+    """
+    #  reads the data member GLfloat
+    #      Abstract3DRenderer::m_autoScaleAdjustment
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer21m_autoScaleAdjustment',
+    )
+
+  @m_cachedSelectionMode.GET
+  def _getM_cachedSelectionMode(self) -> QAbstract3DGraph.SelectionFlags:
+    """
+    Reads Qt's data member 'QAbstract3DGraph::SelectionFlags
+    Abstract3DRenderer::m_cachedSelectionMode'.
+    """
+    #  reads the data member QAbstract3DGraph::SelectionFlags
+    #      Abstract3DRenderer::m_cachedSelectionMode
+    return QAbstract3DGraph.SelectionFlags(self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer21m_cachedSelectionMode',
+    ))
+
+  @m_cachedOptimizationHint.GET
+  def _getM_cachedOptimizationHint(
+      self,
+  ) -> QAbstract3DGraph.OptimizationHints:
+    """
+    Reads Qt's data member 'QAbstract3DGraph::OptimizationHints
+    Abstract3DRenderer::m_cachedOptimizationHint'.
+    """
+    #  reads the data member QAbstract3DGraph::OptimizationHints
+    #      Abstract3DRenderer::m_cachedOptimizationHint
+    return QAbstract3DGraph.OptimizationHints(self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer24m_cachedOptimizationHint',
+    ))
+
+  @m_textureHelper.GET
+  def _getM_textureHelper(self) -> Optional[TextureHelper]:
+    """
+    Reads Qt's data member 'TextureHelper *
+    Abstract3DRenderer::m_textureHelper'.
+    """
+    #  reads the data member TextureHelper *
+    #      Abstract3DRenderer::m_textureHelper
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer15m_textureHelper',
+    )
+    from . import TextureHelper
+    return TextureHelper._cuteAt(address)
+
+  @m_depthTexture.GET
+  def _getM_depthTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint Abstract3DRenderer::m_depthTexture'.
+    """
+    #  reads the data member GLuint Abstract3DRenderer::m_depthTexture
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer14m_depthTexture',
+    )
+
+  @m_cachedScene.GET
+  def _getM_cachedScene(self) -> Optional[Q3DScene]:
+    """
+    Reads Qt's data member 'Q3DScene * Abstract3DRenderer::m_cachedScene'.
+    """
+    #  reads the data member Q3DScene * Abstract3DRenderer::m_cachedScene
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer13m_cachedScene',
+    )
+    from . import Q3DScene
+    return Q3DScene._cuteAt(address)
+
+  @m_selectionDirty.GET
+  def _getM_selectionDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool Abstract3DRenderer::m_selectionDirty'.
+    """
+    #  reads the data member bool Abstract3DRenderer::m_selectionDirty
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer16m_selectionDirty',
+    )
+
+  @m_inputPosition.GET
+  def _getM_inputPosition(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint Abstract3DRenderer::m_inputPosition' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Abstract3DRenderer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint Abstract3DRenderer::m_inputPosition
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer15m_inputPosition',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_customItemDrawOrder.GET
+  def _getM_customItemDrawOrder(self) -> QList[QCustom3DItem]:
+    """
+    Reads Qt's data member 'QList<QCustom3DItem *>
+    Abstract3DRenderer::m_customItemDrawOrder' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Abstract3DRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QCustom3DItem *>
+    #      Abstract3DRenderer::m_customItemDrawOrder
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer21m_customItemDrawOrder',
+    )
+    from . import QCustom3DItem
+    return QList[QCustom3DItem]._cuteInside(address, self)
+
+  @m_primarySubViewport.GET
+  def _getM_primarySubViewport(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect Abstract3DRenderer::m_primarySubViewport'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Abstract3DRenderer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRect Abstract3DRenderer::m_primarySubViewport
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer20m_primarySubViewport',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_secondarySubViewport.GET
+  def _getM_secondarySubViewport(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect Abstract3DRenderer::m_secondarySubViewport'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Abstract3DRenderer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRect Abstract3DRenderer::m_secondarySubViewport
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer22m_secondarySubViewport',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_devicePixelRatio.GET
+  def _getM_devicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'float Abstract3DRenderer::m_devicePixelRatio'.
+    """
+    #  reads the data member float Abstract3DRenderer::m_devicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer18m_devicePixelRatio',
+    )
+
+  @m_selectionLabelDirty.GET
+  def _getM_selectionLabelDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool Abstract3DRenderer::m_selectionLabelDirty'.
+    """
+    #  reads the data member bool Abstract3DRenderer::m_selectionLabelDirty
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer21m_selectionLabelDirty',
+    )
+
+  @m_clickResolved.GET
+  def _getM_clickResolved(self) -> bool:
+    """
+    Reads Qt's data member 'bool Abstract3DRenderer::m_clickResolved'.
+    """
+    #  reads the data member bool Abstract3DRenderer::m_clickResolved
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer15m_clickResolved',
+    )
+
+  @m_graphPositionQueryPending.GET
+  def _getM_graphPositionQueryPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Abstract3DRenderer::m_graphPositionQueryPending'.
+    """
+    #  reads the data member bool
+    #      Abstract3DRenderer::m_graphPositionQueryPending
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer27m_graphPositionQueryPending',
+    )
+
+  @m_graphPositionQueryResolved.GET
+  def _getM_graphPositionQueryResolved(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Abstract3DRenderer::m_graphPositionQueryResolved'.
+    """
+    #  reads the data member bool
+    #      Abstract3DRenderer::m_graphPositionQueryResolved
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer28m_graphPositionQueryResolved',
+    )
+
+  @m_clickedSeries.GET
+  def _getM_clickedSeries(self) -> Optional[QAbstract3DSeries]:
+    """
+    Reads Qt's data member 'QAbstract3DSeries *
+    Abstract3DRenderer::m_clickedSeries'.
+    """
+    #  reads the data member QAbstract3DSeries *
+    #      Abstract3DRenderer::m_clickedSeries
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer15m_clickedSeries',
+    )
+    return QAbstract3DSeries._cuteAt(address)
+
+  @m_clickedType.GET
+  def _getM_clickedType(self) -> QAbstract3DGraph.ElementType:
+    """
+    Reads Qt's data member 'QAbstract3DGraph::ElementType
+    Abstract3DRenderer::m_clickedType'.
+    """
+    #  reads the data member QAbstract3DGraph::ElementType
+    #      Abstract3DRenderer::m_clickedType
+    return QAbstract3DGraph.ElementType(self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer13m_clickedType',
+    ))
+
+  @m_selectedLabelIndex.GET
+  def _getM_selectedLabelIndex(self) -> int:
+    """
+    Reads Qt's data member 'int Abstract3DRenderer::m_selectedLabelIndex'.
+    """
+    #  reads the data member int Abstract3DRenderer::m_selectedLabelIndex
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer20m_selectedLabelIndex',
+    )
+
+  @m_selectedCustomItemIndex.GET
+  def _getM_selectedCustomItemIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Abstract3DRenderer::m_selectedCustomItemIndex'.
+    """
+    #  reads the data member int
+    #      Abstract3DRenderer::m_selectedCustomItemIndex
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer25m_selectedCustomItemIndex',
+    )
+
+  @m_queriedGraphPosition.GET
+  def _getM_queriedGraphPosition(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Abstract3DRenderer::m_queriedGraphPosition' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Abstract3DRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      Abstract3DRenderer::m_queriedGraphPosition
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer22m_queriedGraphPosition',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_graphPositionQuery.GET
+  def _getM_graphPositionQuery(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint Abstract3DRenderer::m_graphPositionQuery'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Abstract3DRenderer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint Abstract3DRenderer::m_graphPositionQuery
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer20m_graphPositionQuery',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_selectionLabel.GET
+  def _getM_selectionLabel(self) -> str:
+    """
+    Reads Qt's data member 'QString Abstract3DRenderer::m_selectionLabel'.
+    """
+    #  reads the data member QString Abstract3DRenderer::m_selectionLabel
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer16m_selectionLabel',
+    )
+
+  @m_selectionLabelItem.GET
+  def _getM_selectionLabelItem(self) -> Optional[LabelItem]:
+    """
+    Reads Qt's data member 'LabelItem *
+    Abstract3DRenderer::m_selectionLabelItem'.
+    """
+    #  reads the data member LabelItem *
+    #      Abstract3DRenderer::m_selectionLabelItem
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer20m_selectionLabelItem',
+    )
+    from . import LabelItem
+    return LabelItem._cuteAt(address)
+
+  @m_visibleSeriesCount.GET
+  def _getM_visibleSeriesCount(self) -> int:
+    """
+    Reads Qt's data member 'int Abstract3DRenderer::m_visibleSeriesCount'.
+    """
+    #  reads the data member int Abstract3DRenderer::m_visibleSeriesCount
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer20m_visibleSeriesCount',
+    )
+
+  @m_customItemShader.GET
+  def _getM_customItemShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Abstract3DRenderer::m_customItemShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Abstract3DRenderer::m_customItemShader
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer18m_customItemShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_volumeTextureShader.GET
+  def _getM_volumeTextureShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Abstract3DRenderer::m_volumeTextureShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Abstract3DRenderer::m_volumeTextureShader
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer21m_volumeTextureShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_volumeTextureLowDefShader.GET
+  def _getM_volumeTextureLowDefShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Abstract3DRenderer::m_volumeTextureLowDefShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Abstract3DRenderer::m_volumeTextureLowDefShader
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer27m_volumeTextureLowDefShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_volumeTextureSliceShader.GET
+  def _getM_volumeTextureSliceShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Abstract3DRenderer::m_volumeTextureSliceShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Abstract3DRenderer::m_volumeTextureSliceShader
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer26m_volumeTextureSliceShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_volumeSliceFrameShader.GET
+  def _getM_volumeSliceFrameShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Abstract3DRenderer::m_volumeSliceFrameShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Abstract3DRenderer::m_volumeSliceFrameShader
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer24m_volumeSliceFrameShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_labelShader.GET
+  def _getM_labelShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Abstract3DRenderer::m_labelShader'.
+    """
+    #  reads the data member ShaderHelper * Abstract3DRenderer::m_labelShader
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer13m_labelShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_cursorPositionShader.GET
+  def _getM_cursorPositionShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Abstract3DRenderer::m_cursorPositionShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Abstract3DRenderer::m_cursorPositionShader
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer22m_cursorPositionShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_cursorPositionFrameBuffer.GET
+  def _getM_cursorPositionFrameBuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint
+    Abstract3DRenderer::m_cursorPositionFrameBuffer'.
+    """
+    #  reads the data member GLuint
+    #      Abstract3DRenderer::m_cursorPositionFrameBuffer
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer27m_cursorPositionFrameBuffer',
+    )
+
+  @m_cursorPositionTexture.GET
+  def _getM_cursorPositionTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint
+    Abstract3DRenderer::m_cursorPositionTexture'.
+    """
+    #  reads the data member GLuint
+    #      Abstract3DRenderer::m_cursorPositionTexture
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer23m_cursorPositionTexture',
+    )
+
+  @m_useOrthoProjection.GET
+  def _getM_useOrthoProjection(self) -> bool:
+    """
+    Reads Qt's data member 'bool Abstract3DRenderer::m_useOrthoProjection'.
+    """
+    #  reads the data member bool Abstract3DRenderer::m_useOrthoProjection
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer20m_useOrthoProjection',
+    )
+
+  @m_xFlipped.GET
+  def _getM_xFlipped(self) -> bool:
+    """
+    Reads Qt's data member 'bool Abstract3DRenderer::m_xFlipped'.
+    """
+    #  reads the data member bool Abstract3DRenderer::m_xFlipped
+    return self.uglySide.call('ritual_get_18Abstract3DRenderer10m_xFlipped')
+
+  @m_yFlipped.GET
+  def _getM_yFlipped(self) -> bool:
+    """
+    Reads Qt's data member 'bool Abstract3DRenderer::m_yFlipped'.
+    """
+    #  reads the data member bool Abstract3DRenderer::m_yFlipped
+    return self.uglySide.call('ritual_get_18Abstract3DRenderer10m_yFlipped')
+
+  @m_zFlipped.GET
+  def _getM_zFlipped(self) -> bool:
+    """
+    Reads Qt's data member 'bool Abstract3DRenderer::m_zFlipped'.
+    """
+    #  reads the data member bool Abstract3DRenderer::m_zFlipped
+    return self.uglySide.call('ritual_get_18Abstract3DRenderer10m_zFlipped')
+
+  @m_yFlippedForGrid.GET
+  def _getM_yFlippedForGrid(self) -> bool:
+    """
+    Reads Qt's data member 'bool Abstract3DRenderer::m_yFlippedForGrid'.
+    """
+    #  reads the data member bool Abstract3DRenderer::m_yFlippedForGrid
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer17m_yFlippedForGrid',
+    )
+
+  @m_backgroundObj.GET
+  def _getM_backgroundObj(self) -> Optional[ObjectHelper]:
+    """
+    Reads Qt's data member 'ObjectHelper *
+    Abstract3DRenderer::m_backgroundObj'.
+    """
+    #  reads the data member ObjectHelper *
+    #      Abstract3DRenderer::m_backgroundObj
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer15m_backgroundObj',
+    )
+    from . import ObjectHelper
+    return ObjectHelper._cuteAt(address)
+
+  @m_gridLineObj.GET
+  def _getM_gridLineObj(self) -> Optional[ObjectHelper]:
+    """
+    Reads Qt's data member 'ObjectHelper *
+    Abstract3DRenderer::m_gridLineObj'.
+    """
+    #  reads the data member ObjectHelper * Abstract3DRenderer::m_gridLineObj
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer13m_gridLineObj',
+    )
+    from . import ObjectHelper
+    return ObjectHelper._cuteAt(address)
+
+  @m_labelObj.GET
+  def _getM_labelObj(self) -> Optional[ObjectHelper]:
+    """
+    Reads Qt's data member 'ObjectHelper * Abstract3DRenderer::m_labelObj'.
+    """
+    #  reads the data member ObjectHelper * Abstract3DRenderer::m_labelObj
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer10m_labelObj',
+    )
+    from . import ObjectHelper
+    return ObjectHelper._cuteAt(address)
+
+  @m_positionMapperObj.GET
+  def _getM_positionMapperObj(self) -> Optional[ObjectHelper]:
+    """
+    Reads Qt's data member 'ObjectHelper *
+    Abstract3DRenderer::m_positionMapperObj'.
+    """
+    #  reads the data member ObjectHelper *
+    #      Abstract3DRenderer::m_positionMapperObj
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer19m_positionMapperObj',
+    )
+    from . import ObjectHelper
+    return ObjectHelper._cuteAt(address)
+
+  @m_graphAspectRatio.GET
+  def _getM_graphAspectRatio(self) -> float:
+    """
+    Reads Qt's data member 'float Abstract3DRenderer::m_graphAspectRatio'.
+    """
+    #  reads the data member float Abstract3DRenderer::m_graphAspectRatio
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer18m_graphAspectRatio',
+    )
+
+  @m_graphHorizontalAspectRatio.GET
+  def _getM_graphHorizontalAspectRatio(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Abstract3DRenderer::m_graphHorizontalAspectRatio'.
+    """
+    #  reads the data member float
+    #      Abstract3DRenderer::m_graphHorizontalAspectRatio
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer28m_graphHorizontalAspectRatio',
+    )
+
+  @m_polarGraph.GET
+  def _getM_polarGraph(self) -> bool:
+    """
+    Reads Qt's data member 'bool Abstract3DRenderer::m_polarGraph'.
+    """
+    #  reads the data member bool Abstract3DRenderer::m_polarGraph
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer12m_polarGraph',
+    )
+
+  @m_radialLabelOffset.GET
+  def _getM_radialLabelOffset(self) -> float:
+    """
+    Reads Qt's data member 'float Abstract3DRenderer::m_radialLabelOffset'.
+    """
+    #  reads the data member float Abstract3DRenderer::m_radialLabelOffset
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer19m_radialLabelOffset',
+    )
+
+  @m_polarRadius.GET
+  def _getM_polarRadius(self) -> float:
+    """
+    Reads Qt's data member 'float Abstract3DRenderer::m_polarRadius'.
+    """
+    #  reads the data member float Abstract3DRenderer::m_polarRadius
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer13m_polarRadius',
+    )
+
+  @m_xRightAngleRotation.GET
+  def _getM_xRightAngleRotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion
+    Abstract3DRenderer::m_xRightAngleRotation' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Abstract3DRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuaternion
+    #      Abstract3DRenderer::m_xRightAngleRotation
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer21m_xRightAngleRotation',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_yRightAngleRotation.GET
+  def _getM_yRightAngleRotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion
+    Abstract3DRenderer::m_yRightAngleRotation' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Abstract3DRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuaternion
+    #      Abstract3DRenderer::m_yRightAngleRotation
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer21m_yRightAngleRotation',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_zRightAngleRotation.GET
+  def _getM_zRightAngleRotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion
+    Abstract3DRenderer::m_zRightAngleRotation' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Abstract3DRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuaternion
+    #      Abstract3DRenderer::m_zRightAngleRotation
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer21m_zRightAngleRotation',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_xRightAngleRotationNeg.GET
+  def _getM_xRightAngleRotationNeg(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion
+    Abstract3DRenderer::m_xRightAngleRotationNeg' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Abstract3DRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuaternion
+    #      Abstract3DRenderer::m_xRightAngleRotationNeg
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer24m_xRightAngleRotationNeg',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_yRightAngleRotationNeg.GET
+  def _getM_yRightAngleRotationNeg(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion
+    Abstract3DRenderer::m_yRightAngleRotationNeg' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Abstract3DRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuaternion
+    #      Abstract3DRenderer::m_yRightAngleRotationNeg
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer24m_yRightAngleRotationNeg',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_zRightAngleRotationNeg.GET
+  def _getM_zRightAngleRotationNeg(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion
+    Abstract3DRenderer::m_zRightAngleRotationNeg' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Abstract3DRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuaternion
+    #      Abstract3DRenderer::m_zRightAngleRotationNeg
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer24m_zRightAngleRotationNeg',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_xFlipRotation.GET
+  def _getM_xFlipRotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion Abstract3DRenderer::m_xFlipRotation'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Abstract3DRenderer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQuaternion Abstract3DRenderer::m_xFlipRotation
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer15m_xFlipRotation',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_zFlipRotation.GET
+  def _getM_zFlipRotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion Abstract3DRenderer::m_zFlipRotation'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Abstract3DRenderer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQuaternion Abstract3DRenderer::m_zFlipRotation
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer15m_zFlipRotation',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_requestedMargin.GET
+  def _getM_requestedMargin(self) -> float:
+    """
+    Reads Qt's data member 'float Abstract3DRenderer::m_requestedMargin'.
+    """
+    #  reads the data member float Abstract3DRenderer::m_requestedMargin
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer17m_requestedMargin',
+    )
+
+  @m_vBackgroundMargin.GET
+  def _getM_vBackgroundMargin(self) -> float:
+    """
+    Reads Qt's data member 'float Abstract3DRenderer::m_vBackgroundMargin'.
+    """
+    #  reads the data member float Abstract3DRenderer::m_vBackgroundMargin
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer19m_vBackgroundMargin',
+    )
+
+  @m_hBackgroundMargin.GET
+  def _getM_hBackgroundMargin(self) -> float:
+    """
+    Reads Qt's data member 'float Abstract3DRenderer::m_hBackgroundMargin'.
+    """
+    #  reads the data member float Abstract3DRenderer::m_hBackgroundMargin
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer19m_hBackgroundMargin',
+    )
+
+  @m_scaleXWithBackground.GET
+  def _getM_scaleXWithBackground(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Abstract3DRenderer::m_scaleXWithBackground'.
+    """
+    #  reads the data member float Abstract3DRenderer::m_scaleXWithBackground
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer22m_scaleXWithBackground',
+    )
+
+  @m_scaleYWithBackground.GET
+  def _getM_scaleYWithBackground(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Abstract3DRenderer::m_scaleYWithBackground'.
+    """
+    #  reads the data member float Abstract3DRenderer::m_scaleYWithBackground
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer22m_scaleYWithBackground',
+    )
+
+  @m_scaleZWithBackground.GET
+  def _getM_scaleZWithBackground(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Abstract3DRenderer::m_scaleZWithBackground'.
+    """
+    #  reads the data member float Abstract3DRenderer::m_scaleZWithBackground
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer22m_scaleZWithBackground',
+    )
+
+  @m_oldCameraTarget.GET
+  def _getM_oldCameraTarget(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D Abstract3DRenderer::m_oldCameraTarget'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Abstract3DRenderer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D Abstract3DRenderer::m_oldCameraTarget
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer17m_oldCameraTarget',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_reflectionEnabled.GET
+  def _getM_reflectionEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool Abstract3DRenderer::m_reflectionEnabled'.
+    """
+    #  reads the data member bool Abstract3DRenderer::m_reflectionEnabled
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer19m_reflectionEnabled',
+    )
+
+  @m_reflectivity.GET
+  def _getM_reflectivity(self) -> float:
+    """
+    Reads Qt's data member 'qreal Abstract3DRenderer::m_reflectivity'.
+    """
+    #  reads the data member qreal Abstract3DRenderer::m_reflectivity
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer14m_reflectivity',
+    )
+
+  @m_locale.GET
+  def _getM_locale(self) -> QLocale:
+    """
+    Reads Qt's data member 'QLocale Abstract3DRenderer::m_locale' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Abstract3DRenderer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QLocale Abstract3DRenderer::m_locale
+    address = self.uglySide.call('ritual_get_18Abstract3DRenderer8m_locale')
+    from ..QtCore import QLocale
+    return QLocale._cuteInside(address, self)
+
+  @m_funcs_2_1.GET
+  def _getM_funcs_2_1(self) -> Optional[QOpenGLFunctions_2_1]:
+    """
+    Reads Qt's data member 'QOpenGLFunctions_2_1 *
+    Abstract3DRenderer::m_funcs_2_1'.
+    """
+    #  reads the data member QOpenGLFunctions_2_1 *
+    #      Abstract3DRenderer::m_funcs_2_1
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer11m_funcs_2_1',
+    )
+    from ..QtOpenGL import QOpenGLFunctions_2_1
+    return QOpenGLFunctions_2_1._cuteAt(address)
+
+  @m_isOpenGLES.GET
+  def _getM_isOpenGLES(self) -> bool:
+    """
+    Reads Qt's data member 'bool Abstract3DRenderer::m_isOpenGLES'.
+    """
+    #  reads the data member bool Abstract3DRenderer::m_isOpenGLES
+    return self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer12m_isOpenGLES',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -720,6 +1730,1125 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hasNegativeValues.SET
+  def _setM_hasNegativeValues(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Abstract3DRenderer::m_hasNegativeValues'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasNegativeValues', value, bool)
+    #  writes the data member bool Abstract3DRenderer::m_hasNegativeValues
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer19m_hasNegativeValues', value,
+    )
+
+  @m_cachedTheme.SET
+  def _setM_cachedTheme(self, value: Q3DTheme) -> None:
+    """
+    Writes Qt's data member 'Q3DTheme * Abstract3DRenderer::m_cachedTheme'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import Q3DTheme
+    if not isinstance(value, (Q3DTheme, NoneType)):
+      raise TypeException('m_cachedTheme', value, Q3DTheme, NoneType)
+    #  writes the data member Q3DTheme * Abstract3DRenderer::m_cachedTheme
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer13m_cachedTheme',
+        self._addressOf(value),
+    )
+
+  @m_drawer.SET
+  def _setM_drawer(self, value: Drawer) -> None:
+    """
+    Writes Qt's data member 'Drawer * Abstract3DRenderer::m_drawer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import Drawer
+    if not isinstance(value, (Drawer, NoneType)):
+      raise TypeException('m_drawer', value, Drawer, NoneType)
+    #  writes the data member Drawer * Abstract3DRenderer::m_drawer
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer8m_drawer', self._addressOf(value),
+    )
+
+  @m_viewport.SET
+  def _setM_viewport(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect Abstract3DRenderer::m_viewport'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_viewport', value, QRect)
+    #  writes the data member QRect Abstract3DRenderer::m_viewport
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer10m_viewport', self._valueOf(value),
+    )
+
+  @m_cachedShadowQuality.SET
+  def _setM_cachedShadowQuality(
+      self,
+      value: QAbstract3DGraph.ShadowQuality,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DGraph::ShadowQuality
+    Abstract3DRenderer::m_cachedShadowQuality'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstract3DGraph.ShadowQuality):
+      raise TypeException(
+          'm_cachedShadowQuality', value, QAbstract3DGraph.ShadowQuality)
+    #  writes the data member QAbstract3DGraph::ShadowQuality
+    #      Abstract3DRenderer::m_cachedShadowQuality
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer21m_cachedShadowQuality',
+        value.value,
+    )
+
+  @m_autoScaleAdjustment.SET
+  def _setM_autoScaleAdjustment(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat
+    Abstract3DRenderer::m_autoScaleAdjustment'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_autoScaleAdjustment', value, int, float)
+    #  writes the data member GLfloat
+    #      Abstract3DRenderer::m_autoScaleAdjustment
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer21m_autoScaleAdjustment', value,
+    )
+
+  @m_cachedSelectionMode.SET
+  def _setM_cachedSelectionMode(
+      self,
+      value: QAbstract3DGraph.SelectionFlags,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DGraph::SelectionFlags
+    Abstract3DRenderer::m_cachedSelectionMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstract3DGraph.SelectionFlags):
+      raise TypeException(
+          'm_cachedSelectionMode', value, QAbstract3DGraph.SelectionFlags)
+    #  writes the data member QAbstract3DGraph::SelectionFlags
+    #      Abstract3DRenderer::m_cachedSelectionMode
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer21m_cachedSelectionMode',
+        value.value,
+    )
+
+  @m_cachedOptimizationHint.SET
+  def _setM_cachedOptimizationHint(
+      self,
+      value: QAbstract3DGraph.OptimizationHints,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DGraph::OptimizationHints
+    Abstract3DRenderer::m_cachedOptimizationHint'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstract3DGraph.OptimizationHints):
+      raise TypeException(
+          'm_cachedOptimizationHint', value, QAbstract3DGraph.OptimizationHints)
+    #  writes the data member QAbstract3DGraph::OptimizationHints
+    #      Abstract3DRenderer::m_cachedOptimizationHint
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer24m_cachedOptimizationHint',
+        value.value,
+    )
+
+  @m_textureHelper.SET
+  def _setM_textureHelper(self, value: TextureHelper) -> None:
+    """
+    Writes Qt's data member 'TextureHelper *
+    Abstract3DRenderer::m_textureHelper'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import TextureHelper
+    if not isinstance(value, (TextureHelper, NoneType)):
+      raise TypeException('m_textureHelper', value, TextureHelper, NoneType)
+    #  writes the data member TextureHelper *
+    #      Abstract3DRenderer::m_textureHelper
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer15m_textureHelper',
+        self._addressOf(value),
+    )
+
+  @m_depthTexture.SET
+  def _setM_depthTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint Abstract3DRenderer::m_depthTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_depthTexture', value, int)
+    #  writes the data member GLuint Abstract3DRenderer::m_depthTexture
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer14m_depthTexture', value,
+    )
+
+  @m_cachedScene.SET
+  def _setM_cachedScene(self, value: Q3DScene) -> None:
+    """
+    Writes Qt's data member 'Q3DScene * Abstract3DRenderer::m_cachedScene'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import Q3DScene
+    if not isinstance(value, (Q3DScene, NoneType)):
+      raise TypeException('m_cachedScene', value, Q3DScene, NoneType)
+    #  writes the data member Q3DScene * Abstract3DRenderer::m_cachedScene
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer13m_cachedScene',
+        self._addressOf(value),
+    )
+
+  @m_selectionDirty.SET
+  def _setM_selectionDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Abstract3DRenderer::m_selectionDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_selectionDirty', value, bool)
+    #  writes the data member bool Abstract3DRenderer::m_selectionDirty
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer16m_selectionDirty', value,
+    )
+
+  @m_inputPosition.SET
+  def _setM_inputPosition(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint Abstract3DRenderer::m_inputPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_inputPosition', value, QPoint)
+    #  writes the data member QPoint Abstract3DRenderer::m_inputPosition
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer15m_inputPosition',
+        self._valueOf(value),
+    )
+
+  @m_customItemDrawOrder.SET
+  def _setM_customItemDrawOrder(self, value: QList[QCustom3DItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QCustom3DItem *>
+    Abstract3DRenderer::m_customItemDrawOrder'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QCustom3DItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QCustom3DItem](value)
+    if not isinstance(value, QList[QCustom3DItem]):
+      raise TypeException(
+          'm_customItemDrawOrder', value, QList[QCustom3DItem])
+    #  writes the data member QList<QCustom3DItem *>
+    #      Abstract3DRenderer::m_customItemDrawOrder
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer21m_customItemDrawOrder',
+        self._valueOf(value),
+    )
+
+  @m_primarySubViewport.SET
+  def _setM_primarySubViewport(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect Abstract3DRenderer::m_primarySubViewport'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_primarySubViewport', value, QRect)
+    #  writes the data member QRect Abstract3DRenderer::m_primarySubViewport
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer20m_primarySubViewport',
+        self._valueOf(value),
+    )
+
+  @m_secondarySubViewport.SET
+  def _setM_secondarySubViewport(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    Abstract3DRenderer::m_secondarySubViewport'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_secondarySubViewport', value, QRect)
+    #  writes the data member QRect
+    #      Abstract3DRenderer::m_secondarySubViewport
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer22m_secondarySubViewport',
+        self._valueOf(value),
+    )
+
+  @m_devicePixelRatio.SET
+  def _setM_devicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Abstract3DRenderer::m_devicePixelRatio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_devicePixelRatio', value, int, float)
+    #  writes the data member float Abstract3DRenderer::m_devicePixelRatio
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer18m_devicePixelRatio', value,
+    )
+
+  @m_selectionLabelDirty.SET
+  def _setM_selectionLabelDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Abstract3DRenderer::m_selectionLabelDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_selectionLabelDirty', value, bool)
+    #  writes the data member bool Abstract3DRenderer::m_selectionLabelDirty
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer21m_selectionLabelDirty', value,
+    )
+
+  @m_clickResolved.SET
+  def _setM_clickResolved(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Abstract3DRenderer::m_clickResolved'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_clickResolved', value, bool)
+    #  writes the data member bool Abstract3DRenderer::m_clickResolved
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer15m_clickResolved', value,
+    )
+
+  @m_graphPositionQueryPending.SET
+  def _setM_graphPositionQueryPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Abstract3DRenderer::m_graphPositionQueryPending'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_graphPositionQueryPending', value, bool)
+    #  writes the data member bool
+    #      Abstract3DRenderer::m_graphPositionQueryPending
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer27m_graphPositionQueryPending',
+        value,
+    )
+
+  @m_graphPositionQueryResolved.SET
+  def _setM_graphPositionQueryResolved(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Abstract3DRenderer::m_graphPositionQueryResolved'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_graphPositionQueryResolved', value, bool)
+    #  writes the data member bool
+    #      Abstract3DRenderer::m_graphPositionQueryResolved
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer28m_graphPositionQueryResolved',
+        value,
+    )
+
+  @m_clickedSeries.SET
+  def _setM_clickedSeries(self, value: QAbstract3DSeries) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DSeries *
+    Abstract3DRenderer::m_clickedSeries'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QAbstract3DSeries, NoneType)):
+      raise TypeException(
+          'm_clickedSeries', value, QAbstract3DSeries, NoneType)
+    #  writes the data member QAbstract3DSeries *
+    #      Abstract3DRenderer::m_clickedSeries
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer15m_clickedSeries',
+        self._addressOf(value),
+    )
+
+  @m_clickedType.SET
+  def _setM_clickedType(self, value: QAbstract3DGraph.ElementType) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DGraph::ElementType
+    Abstract3DRenderer::m_clickedType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstract3DGraph.ElementType):
+      raise TypeException(
+          'm_clickedType', value, QAbstract3DGraph.ElementType)
+    #  writes the data member QAbstract3DGraph::ElementType
+    #      Abstract3DRenderer::m_clickedType
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer13m_clickedType', value.value,
+    )
+
+  @m_selectedLabelIndex.SET
+  def _setM_selectedLabelIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Abstract3DRenderer::m_selectedLabelIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectedLabelIndex', value, int)
+    #  writes the data member int Abstract3DRenderer::m_selectedLabelIndex
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer20m_selectedLabelIndex', value,
+    )
+
+  @m_selectedCustomItemIndex.SET
+  def _setM_selectedCustomItemIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Abstract3DRenderer::m_selectedCustomItemIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectedCustomItemIndex', value, int)
+    #  writes the data member int
+    #      Abstract3DRenderer::m_selectedCustomItemIndex
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer25m_selectedCustomItemIndex', value,
+    )
+
+  @m_queriedGraphPosition.SET
+  def _setM_queriedGraphPosition(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Abstract3DRenderer::m_queriedGraphPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_queriedGraphPosition', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Abstract3DRenderer::m_queriedGraphPosition
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer22m_queriedGraphPosition',
+        self._valueOf(value),
+    )
+
+  @m_graphPositionQuery.SET
+  def _setM_graphPositionQuery(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    Abstract3DRenderer::m_graphPositionQuery'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_graphPositionQuery', value, QPoint)
+    #  writes the data member QPoint Abstract3DRenderer::m_graphPositionQuery
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer20m_graphPositionQuery',
+        self._valueOf(value),
+    )
+
+  @m_selectionLabel.SET
+  def _setM_selectionLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString Abstract3DRenderer::m_selectionLabel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_selectionLabel', value, str)
+    #  writes the data member QString Abstract3DRenderer::m_selectionLabel
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer16m_selectionLabel', value,
+    )
+
+  @m_selectionLabelItem.SET
+  def _setM_selectionLabelItem(self, value: LabelItem) -> None:
+    """
+    Writes Qt's data member 'LabelItem *
+    Abstract3DRenderer::m_selectionLabelItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import LabelItem
+    if not isinstance(value, (LabelItem, NoneType)):
+      raise TypeException('m_selectionLabelItem', value, LabelItem, NoneType)
+    #  writes the data member LabelItem *
+    #      Abstract3DRenderer::m_selectionLabelItem
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer20m_selectionLabelItem',
+        self._addressOf(value),
+    )
+
+  @m_visibleSeriesCount.SET
+  def _setM_visibleSeriesCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Abstract3DRenderer::m_visibleSeriesCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_visibleSeriesCount', value, int)
+    #  writes the data member int Abstract3DRenderer::m_visibleSeriesCount
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer20m_visibleSeriesCount', value,
+    )
+
+  @m_customItemShader.SET
+  def _setM_customItemShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Abstract3DRenderer::m_customItemShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_customItemShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Abstract3DRenderer::m_customItemShader
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer18m_customItemShader',
+        self._addressOf(value),
+    )
+
+  @m_volumeTextureShader.SET
+  def _setM_volumeTextureShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Abstract3DRenderer::m_volumeTextureShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_volumeTextureShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Abstract3DRenderer::m_volumeTextureShader
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer21m_volumeTextureShader',
+        self._addressOf(value),
+    )
+
+  @m_volumeTextureLowDefShader.SET
+  def _setM_volumeTextureLowDefShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Abstract3DRenderer::m_volumeTextureLowDefShader'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_volumeTextureLowDefShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Abstract3DRenderer::m_volumeTextureLowDefShader
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer27m_volumeTextureLowDefShader',
+        self._addressOf(value),
+    )
+
+  @m_volumeTextureSliceShader.SET
+  def _setM_volumeTextureSliceShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Abstract3DRenderer::m_volumeTextureSliceShader'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_volumeTextureSliceShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Abstract3DRenderer::m_volumeTextureSliceShader
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer26m_volumeTextureSliceShader',
+        self._addressOf(value),
+    )
+
+  @m_volumeSliceFrameShader.SET
+  def _setM_volumeSliceFrameShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Abstract3DRenderer::m_volumeSliceFrameShader'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_volumeSliceFrameShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Abstract3DRenderer::m_volumeSliceFrameShader
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer24m_volumeSliceFrameShader',
+        self._addressOf(value),
+    )
+
+  @m_labelShader.SET
+  def _setM_labelShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Abstract3DRenderer::m_labelShader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException('m_labelShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Abstract3DRenderer::m_labelShader
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer13m_labelShader',
+        self._addressOf(value),
+    )
+
+  @m_cursorPositionShader.SET
+  def _setM_cursorPositionShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Abstract3DRenderer::m_cursorPositionShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_cursorPositionShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Abstract3DRenderer::m_cursorPositionShader
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer22m_cursorPositionShader',
+        self._addressOf(value),
+    )
+
+  @m_cursorPositionFrameBuffer.SET
+  def _setM_cursorPositionFrameBuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    Abstract3DRenderer::m_cursorPositionFrameBuffer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cursorPositionFrameBuffer', value, int)
+    #  writes the data member GLuint
+    #      Abstract3DRenderer::m_cursorPositionFrameBuffer
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer27m_cursorPositionFrameBuffer',
+        value,
+    )
+
+  @m_cursorPositionTexture.SET
+  def _setM_cursorPositionTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    Abstract3DRenderer::m_cursorPositionTexture'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cursorPositionTexture', value, int)
+    #  writes the data member GLuint
+    #      Abstract3DRenderer::m_cursorPositionTexture
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer23m_cursorPositionTexture', value,
+    )
+
+  @m_useOrthoProjection.SET
+  def _setM_useOrthoProjection(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Abstract3DRenderer::m_useOrthoProjection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useOrthoProjection', value, bool)
+    #  writes the data member bool Abstract3DRenderer::m_useOrthoProjection
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer20m_useOrthoProjection', value,
+    )
+
+  @m_xFlipped.SET
+  def _setM_xFlipped(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Abstract3DRenderer::m_xFlipped'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_xFlipped', value, bool)
+    #  writes the data member bool Abstract3DRenderer::m_xFlipped
+    self.uglySide.call('ritual_set_18Abstract3DRenderer10m_xFlipped', value)
+
+  @m_yFlipped.SET
+  def _setM_yFlipped(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Abstract3DRenderer::m_yFlipped'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_yFlipped', value, bool)
+    #  writes the data member bool Abstract3DRenderer::m_yFlipped
+    self.uglySide.call('ritual_set_18Abstract3DRenderer10m_yFlipped', value)
+
+  @m_zFlipped.SET
+  def _setM_zFlipped(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Abstract3DRenderer::m_zFlipped'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_zFlipped', value, bool)
+    #  writes the data member bool Abstract3DRenderer::m_zFlipped
+    self.uglySide.call('ritual_set_18Abstract3DRenderer10m_zFlipped', value)
+
+  @m_yFlippedForGrid.SET
+  def _setM_yFlippedForGrid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Abstract3DRenderer::m_yFlippedForGrid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_yFlippedForGrid', value, bool)
+    #  writes the data member bool Abstract3DRenderer::m_yFlippedForGrid
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer17m_yFlippedForGrid', value,
+    )
+
+  @m_backgroundObj.SET
+  def _setM_backgroundObj(self, value: ObjectHelper) -> None:
+    """
+    Writes Qt's data member 'ObjectHelper *
+    Abstract3DRenderer::m_backgroundObj'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import ObjectHelper
+    if not isinstance(value, (ObjectHelper, NoneType)):
+      raise TypeException('m_backgroundObj', value, ObjectHelper, NoneType)
+    #  writes the data member ObjectHelper *
+    #      Abstract3DRenderer::m_backgroundObj
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer15m_backgroundObj',
+        self._addressOf(value),
+    )
+
+  @m_gridLineObj.SET
+  def _setM_gridLineObj(self, value: ObjectHelper) -> None:
+    """
+    Writes Qt's data member 'ObjectHelper *
+    Abstract3DRenderer::m_gridLineObj'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import ObjectHelper
+    if not isinstance(value, (ObjectHelper, NoneType)):
+      raise TypeException('m_gridLineObj', value, ObjectHelper, NoneType)
+    #  writes the data member ObjectHelper *
+    #      Abstract3DRenderer::m_gridLineObj
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer13m_gridLineObj',
+        self._addressOf(value),
+    )
+
+  @m_labelObj.SET
+  def _setM_labelObj(self, value: ObjectHelper) -> None:
+    """
+    Writes Qt's data member 'ObjectHelper * Abstract3DRenderer::m_labelObj'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ObjectHelper
+    if not isinstance(value, (ObjectHelper, NoneType)):
+      raise TypeException('m_labelObj', value, ObjectHelper, NoneType)
+    #  writes the data member ObjectHelper * Abstract3DRenderer::m_labelObj
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer10m_labelObj',
+        self._addressOf(value),
+    )
+
+  @m_positionMapperObj.SET
+  def _setM_positionMapperObj(self, value: ObjectHelper) -> None:
+    """
+    Writes Qt's data member 'ObjectHelper *
+    Abstract3DRenderer::m_positionMapperObj'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import ObjectHelper
+    if not isinstance(value, (ObjectHelper, NoneType)):
+      raise TypeException(
+          'm_positionMapperObj', value, ObjectHelper, NoneType)
+    #  writes the data member ObjectHelper *
+    #      Abstract3DRenderer::m_positionMapperObj
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer19m_positionMapperObj',
+        self._addressOf(value),
+    )
+
+  @m_graphAspectRatio.SET
+  def _setM_graphAspectRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Abstract3DRenderer::m_graphAspectRatio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_graphAspectRatio', value, int, float)
+    #  writes the data member float Abstract3DRenderer::m_graphAspectRatio
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer18m_graphAspectRatio', value,
+    )
+
+  @m_graphHorizontalAspectRatio.SET
+  def _setM_graphHorizontalAspectRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Abstract3DRenderer::m_graphHorizontalAspectRatio'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_graphHorizontalAspectRatio', value, int, float)
+    #  writes the data member float
+    #      Abstract3DRenderer::m_graphHorizontalAspectRatio
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer28m_graphHorizontalAspectRatio',
+        value,
+    )
+
+  @m_polarGraph.SET
+  def _setM_polarGraph(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Abstract3DRenderer::m_polarGraph'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_polarGraph', value, bool)
+    #  writes the data member bool Abstract3DRenderer::m_polarGraph
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer12m_polarGraph', value,
+    )
+
+  @m_radialLabelOffset.SET
+  def _setM_radialLabelOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Abstract3DRenderer::m_radialLabelOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_radialLabelOffset', value, int, float)
+    #  writes the data member float Abstract3DRenderer::m_radialLabelOffset
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer19m_radialLabelOffset', value,
+    )
+
+  @m_polarRadius.SET
+  def _setM_polarRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Abstract3DRenderer::m_polarRadius'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_polarRadius', value, int, float)
+    #  writes the data member float Abstract3DRenderer::m_polarRadius
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer13m_polarRadius', value,
+    )
+
+  @m_xRightAngleRotation.SET
+  def _setM_xRightAngleRotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion
+    Abstract3DRenderer::m_xRightAngleRotation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_xRightAngleRotation', value, QQuaternion)
+    #  writes the data member QQuaternion
+    #      Abstract3DRenderer::m_xRightAngleRotation
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer21m_xRightAngleRotation',
+        self._valueOf(value),
+    )
+
+  @m_yRightAngleRotation.SET
+  def _setM_yRightAngleRotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion
+    Abstract3DRenderer::m_yRightAngleRotation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_yRightAngleRotation', value, QQuaternion)
+    #  writes the data member QQuaternion
+    #      Abstract3DRenderer::m_yRightAngleRotation
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer21m_yRightAngleRotation',
+        self._valueOf(value),
+    )
+
+  @m_zRightAngleRotation.SET
+  def _setM_zRightAngleRotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion
+    Abstract3DRenderer::m_zRightAngleRotation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_zRightAngleRotation', value, QQuaternion)
+    #  writes the data member QQuaternion
+    #      Abstract3DRenderer::m_zRightAngleRotation
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer21m_zRightAngleRotation',
+        self._valueOf(value),
+    )
+
+  @m_xRightAngleRotationNeg.SET
+  def _setM_xRightAngleRotationNeg(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion
+    Abstract3DRenderer::m_xRightAngleRotationNeg'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_xRightAngleRotationNeg', value, QQuaternion)
+    #  writes the data member QQuaternion
+    #      Abstract3DRenderer::m_xRightAngleRotationNeg
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer24m_xRightAngleRotationNeg',
+        self._valueOf(value),
+    )
+
+  @m_yRightAngleRotationNeg.SET
+  def _setM_yRightAngleRotationNeg(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion
+    Abstract3DRenderer::m_yRightAngleRotationNeg'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_yRightAngleRotationNeg', value, QQuaternion)
+    #  writes the data member QQuaternion
+    #      Abstract3DRenderer::m_yRightAngleRotationNeg
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer24m_yRightAngleRotationNeg',
+        self._valueOf(value),
+    )
+
+  @m_zRightAngleRotationNeg.SET
+  def _setM_zRightAngleRotationNeg(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion
+    Abstract3DRenderer::m_zRightAngleRotationNeg'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_zRightAngleRotationNeg', value, QQuaternion)
+    #  writes the data member QQuaternion
+    #      Abstract3DRenderer::m_zRightAngleRotationNeg
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer24m_zRightAngleRotationNeg',
+        self._valueOf(value),
+    )
+
+  @m_xFlipRotation.SET
+  def _setM_xFlipRotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion
+    Abstract3DRenderer::m_xFlipRotation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_xFlipRotation', value, QQuaternion)
+    #  writes the data member QQuaternion Abstract3DRenderer::m_xFlipRotation
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer15m_xFlipRotation',
+        self._valueOf(value),
+    )
+
+  @m_zFlipRotation.SET
+  def _setM_zFlipRotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion
+    Abstract3DRenderer::m_zFlipRotation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_zFlipRotation', value, QQuaternion)
+    #  writes the data member QQuaternion Abstract3DRenderer::m_zFlipRotation
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer15m_zFlipRotation',
+        self._valueOf(value),
+    )
+
+  @m_requestedMargin.SET
+  def _setM_requestedMargin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Abstract3DRenderer::m_requestedMargin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_requestedMargin', value, int, float)
+    #  writes the data member float Abstract3DRenderer::m_requestedMargin
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer17m_requestedMargin', value,
+    )
+
+  @m_vBackgroundMargin.SET
+  def _setM_vBackgroundMargin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Abstract3DRenderer::m_vBackgroundMargin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_vBackgroundMargin', value, int, float)
+    #  writes the data member float Abstract3DRenderer::m_vBackgroundMargin
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer19m_vBackgroundMargin', value,
+    )
+
+  @m_hBackgroundMargin.SET
+  def _setM_hBackgroundMargin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Abstract3DRenderer::m_hBackgroundMargin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_hBackgroundMargin', value, int, float)
+    #  writes the data member float Abstract3DRenderer::m_hBackgroundMargin
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer19m_hBackgroundMargin', value,
+    )
+
+  @m_scaleXWithBackground.SET
+  def _setM_scaleXWithBackground(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Abstract3DRenderer::m_scaleXWithBackground'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleXWithBackground', value, int, float)
+    #  writes the data member float
+    #      Abstract3DRenderer::m_scaleXWithBackground
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer22m_scaleXWithBackground', value,
+    )
+
+  @m_scaleYWithBackground.SET
+  def _setM_scaleYWithBackground(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Abstract3DRenderer::m_scaleYWithBackground'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleYWithBackground', value, int, float)
+    #  writes the data member float
+    #      Abstract3DRenderer::m_scaleYWithBackground
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer22m_scaleYWithBackground', value,
+    )
+
+  @m_scaleZWithBackground.SET
+  def _setM_scaleZWithBackground(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Abstract3DRenderer::m_scaleZWithBackground'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleZWithBackground', value, int, float)
+    #  writes the data member float
+    #      Abstract3DRenderer::m_scaleZWithBackground
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer22m_scaleZWithBackground', value,
+    )
+
+  @m_oldCameraTarget.SET
+  def _setM_oldCameraTarget(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Abstract3DRenderer::m_oldCameraTarget'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_oldCameraTarget', value, QVector3D)
+    #  writes the data member QVector3D Abstract3DRenderer::m_oldCameraTarget
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer17m_oldCameraTarget',
+        self._valueOf(value),
+    )
+
+  @m_reflectionEnabled.SET
+  def _setM_reflectionEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Abstract3DRenderer::m_reflectionEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reflectionEnabled', value, bool)
+    #  writes the data member bool Abstract3DRenderer::m_reflectionEnabled
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer19m_reflectionEnabled', value,
+    )
+
+  @m_reflectivity.SET
+  def _setM_reflectivity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal Abstract3DRenderer::m_reflectivity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_reflectivity', value, int, float)
+    #  writes the data member qreal Abstract3DRenderer::m_reflectivity
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer14m_reflectivity', value,
+    )
+
+  @m_locale.SET
+  def _setM_locale(self, value: QLocale) -> None:
+    """
+    Writes Qt's data member 'QLocale Abstract3DRenderer::m_locale'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QLocale
+    if not isinstance(value, QLocale):
+      raise TypeException('m_locale', value, QLocale)
+    #  writes the data member QLocale Abstract3DRenderer::m_locale
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer8m_locale', self._valueOf(value),
+    )
+
+  @m_funcs_2_1.SET
+  def _setM_funcs_2_1(self, value: QOpenGLFunctions_2_1) -> None:
+    """
+    Writes Qt's data member 'QOpenGLFunctions_2_1 *
+    Abstract3DRenderer::m_funcs_2_1'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtOpenGL import QOpenGLFunctions_2_1
+    if not isinstance(value, (QOpenGLFunctions_2_1, NoneType)):
+      raise TypeException(
+          'm_funcs_2_1', value, QOpenGLFunctions_2_1, NoneType)
+    #  writes the data member QOpenGLFunctions_2_1 *
+    #      Abstract3DRenderer::m_funcs_2_1
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer11m_funcs_2_1',
+        self._addressOf(value),
+    )
+
+  @m_isOpenGLES.SET
+  def _setM_isOpenGLES(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Abstract3DRenderer::m_isOpenGLES'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isOpenGLES', value, bool)
+    #  writes the data member bool Abstract3DRenderer::m_isOpenGLES
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer12m_isOpenGLES', value,
+    )
 
   @overload(str)
   def setSelectionLabel(self, label: str) -> None:

@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QV4
 
 
@@ -36,8 +40,10 @@ class Alias(CuteMixin, metaclass=MetaCute):
   Python can call so far, 12 names in all: 'isReadOnly', 'setIsReadOnly',
   'nameIndex', 'setNameIndex', 'idIndex', 'setIdIndex', 'propertyNameIndex',
   'setPropertyNameIndex', 'location', 'setLocation', 'referenceLocation',
-  'setReferenceLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'setReferenceLocation'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QV4::CompiledData::Alias that Python
+  can read are attributes, 2 in all: 'm_location', 'm_referenceLocation'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,12 +87,48 @@ class Alias(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::CompiledData::Alias, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_location = Field()
+  m_referenceLocation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_location.GET
+  def _getM_location(self) -> QV4.CompiledData.Location:
+    """
+    Reads Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Alias::m_location' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::CompiledData::Alias. It keeps this object alive while it is held.
+    """
+    #  reads the data member Location QV4::CompiledData::Alias::m_location
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData5Alias10m_location',
+    )
+    return QV4.CompiledData.Location._cuteInside(address, self)
+
+  @m_referenceLocation.GET
+  def _getM_referenceLocation(self) -> QV4.CompiledData.Location:
+    """
+    Reads Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Alias::m_referenceLocation' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::CompiledData::Alias. It keeps this object alive while it is held.
+    """
+    #  reads the data member Location
+    #      QV4::CompiledData::Alias::m_referenceLocation
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData5Alias19m_referenceLocation',
+    )
+    return QV4.CompiledData.Location._cuteInside(address, self)
 
   def isReadOnly(self) -> bool:
     """
@@ -178,6 +220,41 @@ class Alias(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_location.SET
+  def _setM_location(self, value: QV4.CompiledData.Location) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Alias::m_location'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.Location):
+      raise TypeException('m_location', value, QV4.CompiledData.Location)
+    #  writes the data member Location QV4::CompiledData::Alias::m_location
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData5Alias10m_location',
+        self._valueOf(value),
+    )
+
+  @m_referenceLocation.SET
+  def _setM_referenceLocation(
+      self,
+      value: QV4.CompiledData.Location,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Alias::m_referenceLocation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.Location):
+      raise TypeException(
+          'm_referenceLocation', value, QV4.CompiledData.Location)
+    #  writes the data member Location
+    #      QV4::CompiledData::Alias::m_referenceLocation
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData5Alias19m_referenceLocation',
+        self._valueOf(value),
+    )
 
   @overload(bool)
   def setIsReadOnly(self, isReadOnly: bool) -> None:
@@ -317,9 +394,54 @@ class Alias(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Alias:
+    """
+    Gives a new QV4::CompiledData::Alias made by Qt's copy constructor: a C++
+    QV4::CompiledData::Alias of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Alias(self)
+
+  def __deepcopy__(self, memo: dict) -> Alias:
+    """As '__copy__': C++ copies a QV4::CompiledData::Alias whole."""
+    return Alias(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CompiledData::Alias::Alias()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-compileddata-alias.html#Alias
+    """
+    #  QV4::CompiledData::Alias::Alias()
+    self._noteCreation(Alias, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData5AliasC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Alias) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CompiledData::Alias::Alias(const
+    QV4::CompiledData::Alias &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-compileddata-alias.html#Alias
+
+    Parameters
+    ----------
+
+    other : Alias
+      Passed on as a value: Qt reads the C++ QV4::CompiledData::Alias, which
+      stays Python's own.
+    """
+    #  QV4::CompiledData::Alias::Alias(const QV4::CompiledData::Alias &other)
+    self._noteCreation(Alias, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData5AliasC1ERKS1_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

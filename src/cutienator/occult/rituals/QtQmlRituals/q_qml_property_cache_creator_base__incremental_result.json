@@ -7,6 +7,30 @@
   "sigils": {
     "ritual_ZN28QQmlPropertyCacheCreatorBase17IncrementalResultD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN28QQmlPropertyCacheCreatorBase17IncrementalResultC1Ev": [
+      "address"
+    ],
+    "ritual_ZN28QQmlPropertyCacheCreatorBase17IncrementalResultC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_28QQmlPropertyCacheCreatorBase17IncrementalResult5error": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlPropertyCacheCreatorBase17IncrementalResult5error": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlPropertyCacheCreatorBase17IncrementalResult9canResume": [
+      "bool", "address"
+    ],
+    "ritual_set_28QQmlPropertyCacheCreatorBase17IncrementalResult9canResume": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QQmlPropertyCacheCreatorBase17IncrementalResult13processedRoot": [
+      "int", "address"
+    ],
+    "ritual_set_28QQmlPropertyCacheCreatorBase17IncrementalResult13processedRoot": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -5,6 +5,30 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN13SatelliteInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN13SatelliteInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN13SatelliteInfoC1Ev": ["address"],
+    "ritual_ZN13SatelliteInfoC1ERKS_": ["address", "address"],
+    "ritual_get_13SatelliteInfo16satellitesInView": ["address", "address"],
+    "ritual_set_13SatelliteInfo16satellitesInView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13SatelliteInfo15satellitesInUse": ["address", "address"],
+    "ritual_set_13SatelliteInfo15satellitesInUse": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13SatelliteInfo8inUseIds": ["address", "address"],
+    "ritual_set_13SatelliteInfo8inUseIds": ["nothing", "address", "address"],
+    "ritual_get_13SatelliteInfo23satellitesInUseReceived": [
+      "bool", "address"
+    ],
+    "ritual_set_13SatelliteInfo23satellitesInUseReceived": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13SatelliteInfo11updatingGSV": ["bool", "address"],
+    "ritual_set_13SatelliteInfo11updatingGSV": ["nothing", "address", "bool"],
+    "ritual_get_13SatelliteInfo11validInView": ["bool", "address"],
+    "ritual_set_13SatelliteInfo11validInView": ["nothing", "address", "bool"],
+    "ritual_get_13SatelliteInfo10validInUse": ["bool", "address"],
+    "ritual_set_13SatelliteInfo10validInUse": ["nothing", "address", "bool"]
   }
 }

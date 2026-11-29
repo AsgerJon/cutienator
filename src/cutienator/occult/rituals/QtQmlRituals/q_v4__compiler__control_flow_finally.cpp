@@ -106,3 +106,41 @@ bool ritual_own_ZN3QV48Compiler18ControlFlowFinally14requiresUnwindEv(
     QV4::Compiler::ControlFlowFinally *self) {
   return self->QV4::Compiler::ControlFlowFinally::requiresUnwind();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlJS::AST::Finally *
+//      QV4::Compiler::ControlFlowFinally::finally
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Finally *ritual_get_3QV48Compiler18ControlFlowFinally7finally(
+    QV4::Compiler::ControlFlowFinally *self) {
+  return self->finally;
+}
+
+//  writes the data member QQmlJS::AST::Finally *
+//      QV4::Compiler::ControlFlowFinally::finally
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler18ControlFlowFinally7finally(
+    QV4::Compiler::ControlFlowFinally *self,
+    QQmlJS::AST::Finally *value) {
+  self->finally = value;
+}
+
+//  reads the data member bool
+//      QV4::Compiler::ControlFlowFinally::insideFinally
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler18ControlFlowFinally13insideFinally(
+    QV4::Compiler::ControlFlowFinally *self) {
+  return self->insideFinally;
+}
+
+//  writes the data member bool
+//      QV4::Compiler::ControlFlowFinally::insideFinally
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler18ControlFlowFinally13insideFinally(
+    QV4::Compiler::ControlFlowFinally *self,
+    bool value) {
+  self->insideFinally = value;
+}

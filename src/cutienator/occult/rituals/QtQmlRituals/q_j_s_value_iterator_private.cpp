@@ -104,3 +104,77 @@ void ritual_ZN23QJSValueIteratorPrivate4nextEv(
     QJSValueIteratorPrivate *self) {
   self->next();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+
+//  reads the data member QV4::ExecutionEngine *
+//      QJSValueIteratorPrivate::engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_23QJSValueIteratorPrivate6engine(
+    QJSValueIteratorPrivate *self) {
+  return self->engine;
+}
+
+//  writes the data member QV4::ExecutionEngine *
+//      QJSValueIteratorPrivate::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QJSValueIteratorPrivate6engine(
+    QJSValueIteratorPrivate *self,
+    QV4::ExecutionEngine *value) {
+  self->engine = value;
+}
+
+//  reads the data member QV4::PersistentValue
+//      QJSValueIteratorPrivate::object
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_23QJSValueIteratorPrivate6object(
+    QJSValueIteratorPrivate *self) {
+  return &self->object;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QJSValueIteratorPrivate::object
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QJSValueIteratorPrivate6object(
+    QJSValueIteratorPrivate *self,
+    const QV4::PersistentValue *value) {
+  self->object = *value;
+}
+
+//  reads the data member QV4::PersistentValue
+//      QJSValueIteratorPrivate::currentKey
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_23QJSValueIteratorPrivate10currentKey(
+    QJSValueIteratorPrivate *self) {
+  return &self->currentKey;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QJSValueIteratorPrivate::currentKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QJSValueIteratorPrivate10currentKey(
+    QJSValueIteratorPrivate *self,
+    const QV4::PersistentValue *value) {
+  self->currentKey = *value;
+}
+
+//  reads the data member QV4::PersistentValue
+//      QJSValueIteratorPrivate::nextKey
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_23QJSValueIteratorPrivate7nextKey(
+    QJSValueIteratorPrivate *self) {
+  return &self->nextKey;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QJSValueIteratorPrivate::nextKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QJSValueIteratorPrivate7nextKey(
+    QJSValueIteratorPrivate *self,
+    const QV4::PersistentValue *value) {
+  self->nextKey = *value;
+}

@@ -19,3 +19,30 @@ void ritual_ZN24QProximityReadingPrivateD1Ev(
     QProximityReadingPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QProximityReadingPrivate::QProximityReadingPrivate(const
+//      QProximityReadingPrivate &other)
+extern "C" Q_DECL_EXPORT
+QProximityReadingPrivate *ritual_ZN24QProximityReadingPrivateC1ERKS_(
+    const QProximityReadingPrivate *other) {
+  return new QProximityReadingPrivate(*other);
+}
+
+//  reads the data member bool QProximityReadingPrivate::close
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QProximityReadingPrivate5close(
+    QProximityReadingPrivate *self) {
+  return self->close;
+}
+
+//  writes the data member bool QProximityReadingPrivate::close
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QProximityReadingPrivate5close(
+    QProximityReadingPrivate *self,
+    bool value) {
+  self->close = value;
+}

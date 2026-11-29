@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -40,7 +41,7 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   'magnificationFilter', 'setMagnificationFilter', 'wrapModeX',
   'setWrapModeX', 'wrapModeY', 'setWrapModeY', 'wrapModeZ', 'setWrapModeZ',
   'comparisonFunction', 'setComparisonFunction', 'comparisonMode',
-  'setComparisonMode'. It can be made from Python, in 1 way; see '__init__'.
+  'setComparisonMode'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,7 +58,7 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 36 functions Qt declares: 2 the compiler refuses its ritual as it
+  2 of the 37 functions Qt declares: 2 the compiler refuses its ritual as it
   would be written here.
 
   What to expect
@@ -745,6 +746,18 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextureData:
+    """
+    Gives a new Qt3DRender::QTextureData made by Qt's copy constructor: a C++
+    Qt3DRender::QTextureData of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QTextureData(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextureData:
+    """As '__copy__': C++ copies a Qt3DRender::QTextureData whole."""
+    return QTextureData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -762,6 +775,29 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::QTextureData::QTextureData()
     self._noteCreation(QTextureData, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender12QTextureDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextureData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QTextureData::QTextureData(const Qt3DRender::QTextureData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtexturedata.html#QTextureData
+
+    Parameters
+    ----------
+
+    other : QTextureData
+      Passed on as a value: Qt reads the C++ Qt3DRender::QTextureData, which
+      stays Python's own.
+    """
+    #  Qt3DRender::QTextureData::QTextureData(const Qt3DRender::QTextureData
+    #      &other)
+    self._noteCreation(QTextureData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender12QTextureDataC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

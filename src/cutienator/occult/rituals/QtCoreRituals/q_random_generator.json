@@ -85,6 +85,10 @@
     ],
     "ritual_ZN16QRandomGenerator9fillRangeIyLb1EEvPT_l": [
       "nothing", "address", "address", "long long"
+    ],
+    "ritual_get_16QRandomGenerator4type": ["unsigned int", "address"],
+    "ritual_set_16QRandomGenerator4type": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

@@ -136,3 +136,109 @@ bool ritual_take_Qt3DAnimation_QChannelMappingPrivate(
     void *call) {
   return static_cast<CuteQt3DAnimation_QChannelMappingPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QString
+//      Qt3DAnimation::QChannelMappingPrivate::m_channelName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation22QChannelMappingPrivate13m_channelName(
+    Qt3DAnimation::QChannelMappingPrivate *self) {
+  return new QString(self->m_channelName);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::QChannelMappingPrivate::m_channelName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation22QChannelMappingPrivate13m_channelName(
+    Qt3DAnimation::QChannelMappingPrivate *self,
+    const QString *value) {
+  self->m_channelName = *value;
+}
+
+//  reads the data member Qt3DCore::QNode *
+//      Qt3DAnimation::QChannelMappingPrivate::m_target
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNode *ritual_get_13Qt3DAnimation22QChannelMappingPrivate8m_target(
+    Qt3DAnimation::QChannelMappingPrivate *self) {
+  return self->m_target;
+}
+
+//  writes the data member Qt3DCore::QNode *
+//      Qt3DAnimation::QChannelMappingPrivate::m_target
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation22QChannelMappingPrivate8m_target(
+    Qt3DAnimation::QChannelMappingPrivate *self,
+    Qt3DCore::QNode *value) {
+  self->m_target = value;
+}
+
+//  reads the data member QString
+//      Qt3DAnimation::QChannelMappingPrivate::m_property
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation22QChannelMappingPrivate10m_property(
+    Qt3DAnimation::QChannelMappingPrivate *self) {
+  return new QString(self->m_property);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::QChannelMappingPrivate::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation22QChannelMappingPrivate10m_property(
+    Qt3DAnimation::QChannelMappingPrivate *self,
+    const QString *value) {
+  self->m_property = *value;
+}
+
+//  reads the data member const char *
+//      Qt3DAnimation::QChannelMappingPrivate::m_propertyName
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_13Qt3DAnimation22QChannelMappingPrivate14m_propertyName(
+    Qt3DAnimation::QChannelMappingPrivate *self) {
+  return self->m_propertyName;
+}
+
+//  writes the data member const char *
+//      Qt3DAnimation::QChannelMappingPrivate::m_propertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation22QChannelMappingPrivate14m_propertyName(
+    Qt3DAnimation::QChannelMappingPrivate *self,
+    const char *value) {
+  self->m_propertyName = value;
+}
+
+//  reads the data member int Qt3DAnimation::QChannelMappingPrivate::m_type
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation22QChannelMappingPrivate6m_type(
+    Qt3DAnimation::QChannelMappingPrivate *self) {
+  return self->m_type;
+}
+
+//  writes the data member int Qt3DAnimation::QChannelMappingPrivate::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation22QChannelMappingPrivate6m_type(
+    Qt3DAnimation::QChannelMappingPrivate *self,
+    int value) {
+  self->m_type = value;
+}
+
+//  reads the data member int
+//      Qt3DAnimation::QChannelMappingPrivate::m_componentCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation22QChannelMappingPrivate16m_componentCount(
+    Qt3DAnimation::QChannelMappingPrivate *self) {
+  return self->m_componentCount;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::QChannelMappingPrivate::m_componentCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation22QChannelMappingPrivate16m_componentCount(
+    Qt3DAnimation::QChannelMappingPrivate *self,
+    int value) {
+  self->m_componentCount = value;
+}

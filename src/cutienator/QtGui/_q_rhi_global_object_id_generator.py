@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -34,8 +38,8 @@ class QRhiGlobalObjectIdGenerator(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QRhiGlobalObjectIdGenerator yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QRhiGlobalObjectIdGenerator yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,7 +51,7 @@ class QRhiGlobalObjectIdGenerator(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -108,9 +112,60 @@ class QRhiGlobalObjectIdGenerator(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiGlobalObjectIdGenerator:
+    """
+    Gives a new QRhiGlobalObjectIdGenerator made by Qt's copy constructor: a
+    C++ QRhiGlobalObjectIdGenerator of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QRhiGlobalObjectIdGenerator(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiGlobalObjectIdGenerator:
+    """As '__copy__': C++ copies a QRhiGlobalObjectIdGenerator whole."""
+    return QRhiGlobalObjectIdGenerator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiGlobalObjectIdGenerator::QRhiGlobalObjectIdGenerator()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiglobalobjectidgenerator.html
+    """
+    #  QRhiGlobalObjectIdGenerator::QRhiGlobalObjectIdGenerator()
+    self._noteCreation(QRhiGlobalObjectIdGenerator, lambda: Rituals.call(
+        'ritual_ZN27QRhiGlobalObjectIdGeneratorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiGlobalObjectIdGenerator) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiGlobalObjectIdGenerator::QRhiGlobalObjectIdGenerator(const
+    QRhiGlobalObjectIdGenerator &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiglobalobjectidgenerator.html
+
+    Parameters
+    ----------
+
+    other : QRhiGlobalObjectIdGenerator
+      Passed on as a value: Qt reads the C++ QRhiGlobalObjectIdGenerator,
+      which stays Python's own.
+    """
+    #  QRhiGlobalObjectIdGenerator::QRhiGlobalObjectIdGenerator(const
+    #      QRhiGlobalObjectIdGenerator &other)
+    self._noteCreation(QRhiGlobalObjectIdGenerator, lambda: Rituals.call(
+        'ritual_ZN27QRhiGlobalObjectIdGeneratorC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

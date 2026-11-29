@@ -18,6 +18,50 @@
     "ritual_own_ZN13DocumentModel4Send6asSendEv": ["address", "address"],
     "ritual_own_ZN13DocumentModel4Send6acceptEPNS_11NodeVisitorE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel4Send5event": ["text", "address"],
+    "ritual_set_13DocumentModel4Send5event": ["nothing", "address", "text"],
+    "ritual_get_13DocumentModel4Send9eventexpr": ["text", "address"],
+    "ritual_set_13DocumentModel4Send9eventexpr": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel4Send4type": ["text", "address"],
+    "ritual_set_13DocumentModel4Send4type": ["nothing", "address", "text"],
+    "ritual_get_13DocumentModel4Send8typeexpr": ["text", "address"],
+    "ritual_set_13DocumentModel4Send8typeexpr": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel4Send6target": ["text", "address"],
+    "ritual_set_13DocumentModel4Send6target": ["nothing", "address", "text"],
+    "ritual_get_13DocumentModel4Send10targetexpr": ["text", "address"],
+    "ritual_set_13DocumentModel4Send10targetexpr": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel4Send2id": ["text", "address"],
+    "ritual_set_13DocumentModel4Send2id": ["nothing", "address", "text"],
+    "ritual_get_13DocumentModel4Send10idLocation": ["text", "address"],
+    "ritual_set_13DocumentModel4Send10idLocation": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel4Send5delay": ["text", "address"],
+    "ritual_set_13DocumentModel4Send5delay": ["nothing", "address", "text"],
+    "ritual_get_13DocumentModel4Send9delayexpr": ["text", "address"],
+    "ritual_set_13DocumentModel4Send9delayexpr": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel4Send8namelist": ["address", "address"],
+    "ritual_set_13DocumentModel4Send8namelist": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel4Send6params": ["address", "address"],
+    "ritual_set_13DocumentModel4Send6params": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel4Send7content": ["text", "address"],
+    "ritual_set_13DocumentModel4Send7content": ["nothing", "address", "text"],
+    "ritual_get_13DocumentModel4Send11contentexpr": ["text", "address"],
+    "ritual_set_13DocumentModel4Send11contentexpr": [
+      "nothing", "address", "text"
     ]
   }
 }

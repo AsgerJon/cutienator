@@ -14,3 +14,22 @@ QQmlMetaTypeInterface *ritual_ZN21QQmlMetaTypeInterfaceC1E10QByteArray(
     const QByteArray *name) {
   return new QQmlMetaTypeInterface(*name);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray QQmlMetaTypeInterface::name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_21QQmlMetaTypeInterface4name(
+    QQmlMetaTypeInterface *self) {
+  return &self->name;
+}
+
+//  writes the data member QByteArray QQmlMetaTypeInterface::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlMetaTypeInterface4name(
+    QQmlMetaTypeInterface *self,
+    const QByteArray *value) {
+  self->name = *value;
+}

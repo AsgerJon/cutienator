@@ -259,3 +259,139 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN7QSGNode10preprocessEv(QSGNode *self) {
   self->QSGNode::preprocess();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QSGNode * QSGNode::m_parent
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_get_7QSGNode8m_parent(QSGNode *self) {
+  return self->m_parent;
+}
+
+//  writes the data member QSGNode * QSGNode::m_parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSGNode8m_parent(QSGNode *self, QSGNode *value) {
+  self->m_parent = value;
+}
+
+//  reads the data member NodeType QSGNode::m_type
+extern "C" Q_DECL_EXPORT
+QSGNode::NodeType ritual_get_7QSGNode6m_type(QSGNode *self) {
+  return self->m_type;
+}
+
+//  writes the data member NodeType QSGNode::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSGNode6m_type(QSGNode *self, QSGNode::NodeType value) {
+  self->m_type = value;
+}
+
+//  reads the data member QSGNode * QSGNode::m_firstChild
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_get_7QSGNode12m_firstChild(QSGNode *self) {
+  return self->m_firstChild;
+}
+
+//  writes the data member QSGNode * QSGNode::m_firstChild
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSGNode12m_firstChild(QSGNode *self, QSGNode *value) {
+  self->m_firstChild = value;
+}
+
+//  reads the data member QSGNode * QSGNode::m_lastChild
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_get_7QSGNode11m_lastChild(QSGNode *self) {
+  return self->m_lastChild;
+}
+
+//  writes the data member QSGNode * QSGNode::m_lastChild
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSGNode11m_lastChild(QSGNode *self, QSGNode *value) {
+  self->m_lastChild = value;
+}
+
+//  reads the data member QSGNode * QSGNode::m_nextSibling
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_get_7QSGNode13m_nextSibling(QSGNode *self) {
+  return self->m_nextSibling;
+}
+
+//  writes the data member QSGNode * QSGNode::m_nextSibling
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSGNode13m_nextSibling(QSGNode *self, QSGNode *value) {
+  self->m_nextSibling = value;
+}
+
+//  reads the data member QSGNode * QSGNode::m_previousSibling
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_get_7QSGNode17m_previousSibling(QSGNode *self) {
+  return self->m_previousSibling;
+}
+
+//  writes the data member QSGNode * QSGNode::m_previousSibling
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSGNode17m_previousSibling(QSGNode *self, QSGNode *value) {
+  self->m_previousSibling = value;
+}
+
+//  reads the data member int QSGNode::m_subtreeRenderableCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_7QSGNode24m_subtreeRenderableCount(QSGNode *self) {
+  return self->m_subtreeRenderableCount;
+}
+
+//  writes the data member int QSGNode::m_subtreeRenderableCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSGNode24m_subtreeRenderableCount(
+    QSGNode *self,
+    int value) {
+  self->m_subtreeRenderableCount = value;
+}
+
+//  reads the data member Flags QSGNode::m_nodeFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_7QSGNode11m_nodeFlags(QSGNode *self) {
+  return static_cast<int>(self->m_nodeFlags.toInt());
+}
+
+//  writes the data member Flags QSGNode::m_nodeFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSGNode11m_nodeFlags(QSGNode *self, int value) {
+  self->m_nodeFlags = QFlags<QSGNode::Flag>::fromInt(value);
+}
+
+//  QList<QSGNode *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSGNode *> *ritual_list_make_QSGNode_ptr() {
+  return new QList<QSGNode *>();
+}
+
+//  void QList<QSGNode *>::append(const QSGNode * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSGNode_ptr(QList<QSGNode *> *self, QSGNode *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSGNode *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSGNode_ptr(const QList<QSGNode *> *self) {
+  return self->size();
+}
+
+//  const QSGNode * &QList<QSGNode *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_list_at_QSGNode_ptr(
+    const QList<QSGNode *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSGNode *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSGNode_ptr(QList<QSGNode *> *self) {
+  delete self;
+}

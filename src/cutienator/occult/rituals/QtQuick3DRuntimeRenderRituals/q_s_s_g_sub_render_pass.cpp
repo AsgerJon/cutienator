@@ -34,3 +34,29 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QSSGSubRenderPassD1Ev(QSSGSubRenderPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGSubRenderPass::QSSGSubRenderPass(const QSSGSubRenderPass &other)
+extern "C" Q_DECL_EXPORT
+QSSGSubRenderPass *ritual_ZN17QSSGSubRenderPassC1ERKS_(
+    const QSSGSubRenderPass *other) {
+  return new QSSGSubRenderPass(*other);
+}
+
+//  reads the data member QSSGResourceId QSSGSubRenderPass::m_userPassId
+extern "C" Q_DECL_EXPORT
+QSSGResourceId ritual_get_17QSSGSubRenderPass12m_userPassId(
+    QSSGSubRenderPass *self) {
+  return self->m_userPassId;
+}
+
+//  writes the data member QSSGResourceId QSSGSubRenderPass::m_userPassId
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGSubRenderPass12m_userPassId(
+    QSSGSubRenderPass *self,
+    QSSGResourceId value) {
+  self->m_userPassId = value;
+}

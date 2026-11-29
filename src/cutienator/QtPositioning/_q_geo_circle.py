@@ -237,6 +237,17 @@ class QGeoCircle(QGeoShape):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoCircle:
+    """
+    Gives a new QGeoCircle made by Qt's copy constructor: a C++ QGeoCircle of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QGeoCircle(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoCircle:
+    """As '__copy__': C++ copies a QGeoCircle whole."""
+    return QGeoCircle(self)
+
   @overload(QDataStream)
   def __rlshift__(self, stream: QDataStream) -> Optional[QDataStream]:
     """

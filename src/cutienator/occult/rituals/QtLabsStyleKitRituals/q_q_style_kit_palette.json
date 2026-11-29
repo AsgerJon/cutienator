@@ -74,6 +74,16 @@
     ],
     "ritual_ZN17QQStyleKitPalette7markSetEN11QQuickTheme5ScopeE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_17QQStyleKitPalette17m_fallbackPalette": [
+      "address", "address"
+    ],
+    "ritual_set_17QQStyleKitPalette17m_fallbackPalette": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQStyleKitPalette9m_setMask": ["unsigned int", "address"],
+    "ritual_set_17QQStyleKitPalette9m_setMask": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

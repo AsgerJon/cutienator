@@ -44,6 +44,63 @@
     "ritual_ZN18QOpenGLQueryHelper14glQueryCounterEjj": [
       "nothing", "address", "unsigned int", "unsigned int"
     ],
-    "ritual_ZN18QOpenGLQueryHelperD1Ev": ["nothing", "address"]
+    "ritual_ZN18QOpenGLQueryHelperD1Ev": ["nothing", "address"],
+    "ritual_ZN18QOpenGLQueryHelperC1ERKS_": ["address", "address"],
+    "ritual_get_18QOpenGLQueryHelper17GetQueryObjectuiv": [
+      "address", "address"
+    ],
+    "ritual_set_18QOpenGLQueryHelper17GetQueryObjectuiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QOpenGLQueryHelper16GetQueryObjectiv": [
+      "address", "address"
+    ],
+    "ritual_set_18QOpenGLQueryHelper16GetQueryObjectiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QOpenGLQueryHelper10GetQueryiv": ["address", "address"],
+    "ritual_set_18QOpenGLQueryHelper10GetQueryiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QOpenGLQueryHelper8EndQuery": ["address", "address"],
+    "ritual_set_18QOpenGLQueryHelper8EndQuery": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QOpenGLQueryHelper10BeginQuery": ["address", "address"],
+    "ritual_set_18QOpenGLQueryHelper10BeginQuery": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QOpenGLQueryHelper7IsQuery": ["address", "address"],
+    "ritual_set_18QOpenGLQueryHelper7IsQuery": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QOpenGLQueryHelper13DeleteQueries": ["address", "address"],
+    "ritual_set_18QOpenGLQueryHelper13DeleteQueries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QOpenGLQueryHelper10GenQueries": ["address", "address"],
+    "ritual_set_18QOpenGLQueryHelper10GenQueries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QOpenGLQueryHelper13GetInteger64v": ["address", "address"],
+    "ritual_set_18QOpenGLQueryHelper13GetInteger64v": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QOpenGLQueryHelper19GetQueryObjectui64v": [
+      "address", "address"
+    ],
+    "ritual_set_18QOpenGLQueryHelper19GetQueryObjectui64v": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QOpenGLQueryHelper18GetQueryObjecti64v": [
+      "address", "address"
+    ],
+    "ritual_set_18QOpenGLQueryHelper18GetQueryObjecti64v": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QOpenGLQueryHelper12QueryCounter": ["address", "address"],
+    "ritual_set_18QOpenGLQueryHelper12QueryCounter": [
+      "nothing", "address", "address"
+    ]
   }
 }

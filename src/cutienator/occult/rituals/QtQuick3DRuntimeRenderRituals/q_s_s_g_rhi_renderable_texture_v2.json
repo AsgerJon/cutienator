@@ -43,6 +43,16 @@
     "ritual_ZN26QSSGRhiRenderableTextureV25resetEv": ["nothing", "address"],
     "ritual_ZN26QSSGRhiRenderableTextureV210invalidateEv": [
       "nothing", "address"
+    ],
+    "ritual_get_26QSSGRhiRenderableTextureV26rtName": ["address", "address"],
+    "ritual_set_26QSSGRhiRenderableTextureV26rtName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSSGRhiRenderableTextureV25dirty": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QSSGRhiRenderableTextureV25dirty": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

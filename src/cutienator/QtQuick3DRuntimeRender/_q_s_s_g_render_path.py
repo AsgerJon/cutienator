@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -35,7 +37,9 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGRenderPath that has a ritual and that Python can
   call so far, 5 names in all: 'isNull', 'isEmpty', 'path', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  '__ne__'. It can be made from Python, in 3 ways; see '__init__'. The data
+  members of Qt's QSSGRenderPath that Python can read are attributes, 3 in
+  all: 'm_path', 'm_lightmapKey', 'm_key'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,12 +83,44 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderPath, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_path = Field()
+  m_lightmapKey = Field()
+  m_key = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.GET
+  def _getM_path(self) -> str:
+    """
+    Reads Qt's data member 'QString QSSGRenderPath::m_path'.
+    """
+    #  reads the data member QString QSSGRenderPath::m_path
+    return self.uglySide.call('ritual_get_14QSSGRenderPath6m_path')
+
+  @m_lightmapKey.GET
+  def _getM_lightmapKey(self) -> str:
+    """
+    Reads Qt's data member 'QString QSSGRenderPath::m_lightmapKey'.
+    """
+    #  reads the data member QString QSSGRenderPath::m_lightmapKey
+    return self.uglySide.call('ritual_get_14QSSGRenderPath13m_lightmapKey')
+
+  @m_key.GET
+  def _getM_key(self) -> int:
+    """
+    Reads Qt's data member 'size_t QSSGRenderPath::m_key'.
+    """
+    #  reads the data member size_t QSSGRenderPath::m_key
+    return self.uglySide.call('ritual_get_14QSSGRenderPath5m_key')
 
   def isNull(self) -> bool:
     """
@@ -123,6 +159,39 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_path.SET
+  def _setM_path(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSSGRenderPath::m_path'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_path', value, str)
+    #  writes the data member QString QSSGRenderPath::m_path
+    self.uglySide.call('ritual_set_14QSSGRenderPath6m_path', value)
+
+  @m_lightmapKey.SET
+  def _setM_lightmapKey(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSSGRenderPath::m_lightmapKey'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_lightmapKey', value, str)
+    #  writes the data member QString QSSGRenderPath::m_lightmapKey
+    self.uglySide.call('ritual_set_14QSSGRenderPath13m_lightmapKey', value)
+
+  @m_key.SET
+  def _setM_key(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QSSGRenderPath::m_key'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_key', value, int)
+    #  writes the data member size_t QSSGRenderPath::m_key
+    self.uglySide.call('ritual_set_14QSSGRenderPath5m_key', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +199,18 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGRenderPath:
+    """
+    Gives a new QSSGRenderPath made by Qt's copy constructor: a C++
+    QSSGRenderPath of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGRenderPath(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRenderPath:
+    """As '__copy__': C++ copies a QSSGRenderPath whole."""
+    return QSSGRenderPath(self)
 
   @overload(THIS)
   def __eq__(self, p2: QSSGRenderPath) -> bool:
@@ -232,6 +313,26 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
     #      &lightmapKey)
     self._noteCreation(QSSGRenderPath, lambda: Rituals.call(
         'ritual_ZN14QSSGRenderPathC1ERK7QStringS2_', p, lightmapKey,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRenderPath) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGRenderPath::QSSGRenderPath(const
+    QSSGRenderPath &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderpath.html#QSSGRenderPath
+
+    Parameters
+    ----------
+
+    other : QSSGRenderPath
+      Passed on as a value: Qt reads the C++ QSSGRenderPath, which stays
+      Python's own.
+    """
+    #  QSSGRenderPath::QSSGRenderPath(const QSSGRenderPath &other)
+    self._noteCreation(QSSGRenderPath, lambda: Rituals.call(
+        'ritual_ZN14QSSGRenderPathC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

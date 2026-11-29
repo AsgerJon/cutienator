@@ -72,6 +72,66 @@
     ],
     "ritual_take_QDBusTrayIcon": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK13QDBusTrayIcon16supportsMessagesEv": ["bool", "address"],
-    "ritual_own_ZNK13QDBusTrayIcon8geometryEv": ["address", "address"]
+    "ritual_own_ZNK13QDBusTrayIcon8geometryEv": ["address", "address"],
+    "ritual_get_13QDBusTrayIcon16m_dbusConnection": ["address", "address"],
+    "ritual_set_13QDBusTrayIcon16m_dbusConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QDBusTrayIcon9m_adaptor": ["address", "address"],
+    "ritual_set_13QDBusTrayIcon9m_adaptor": ["nothing", "address", "address"],
+    "ritual_get_13QDBusTrayIcon13m_menuAdaptor": ["address", "address"],
+    "ritual_set_13QDBusTrayIcon13m_menuAdaptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QDBusTrayIcon6m_menu": ["address", "address"],
+    "ritual_set_13QDBusTrayIcon6m_menu": ["nothing", "address", "address"],
+    "ritual_get_13QDBusTrayIcon10m_notifier": ["address", "address"],
+    "ritual_set_13QDBusTrayIcon10m_notifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QDBusTrayIcon12m_instanceId": ["text", "address"],
+    "ritual_set_13QDBusTrayIcon12m_instanceId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QDBusTrayIcon10m_category": ["text", "address"],
+    "ritual_set_13QDBusTrayIcon10m_category": ["nothing", "address", "text"],
+    "ritual_get_13QDBusTrayIcon15m_defaultStatus": ["text", "address"],
+    "ritual_set_13QDBusTrayIcon15m_defaultStatus": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QDBusTrayIcon8m_status": ["text", "address"],
+    "ritual_set_13QDBusTrayIcon8m_status": ["nothing", "address", "text"],
+    "ritual_get_13QDBusTrayIcon9m_tooltip": ["text", "address"],
+    "ritual_set_13QDBusTrayIcon9m_tooltip": ["nothing", "address", "text"],
+    "ritual_get_13QDBusTrayIcon14m_messageTitle": ["text", "address"],
+    "ritual_set_13QDBusTrayIcon14m_messageTitle": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QDBusTrayIcon9m_message": ["text", "address"],
+    "ritual_set_13QDBusTrayIcon9m_message": ["nothing", "address", "text"],
+    "ritual_get_13QDBusTrayIcon6m_icon": ["address", "address"],
+    "ritual_set_13QDBusTrayIcon6m_icon": ["nothing", "address", "address"],
+    "ritual_get_13QDBusTrayIcon10m_tempIcon": ["address", "address"],
+    "ritual_set_13QDBusTrayIcon10m_tempIcon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QDBusTrayIcon10m_iconName": ["text", "address"],
+    "ritual_set_13QDBusTrayIcon10m_iconName": ["nothing", "address", "text"],
+    "ritual_get_13QDBusTrayIcon15m_attentionIcon": ["address", "address"],
+    "ritual_set_13QDBusTrayIcon15m_attentionIcon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QDBusTrayIcon19m_tempAttentionIcon": ["address", "address"],
+    "ritual_set_13QDBusTrayIcon19m_tempAttentionIcon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QDBusTrayIcon19m_attentionIconName": ["text", "address"],
+    "ritual_set_13QDBusTrayIcon19m_attentionIconName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QDBusTrayIcon12m_registered": ["bool", "address"],
+    "ritual_set_13QDBusTrayIcon12m_registered": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -34,8 +37,10 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSettingsGroup that has a ritual and that Python can
   call so far, 5 names in all: 'name', 'toString', 'isArray',
-  'arraySizeGuess', 'setArrayIndex'. It can be made from Python, in 3 ways;
-  see '__init__'.
+  'arraySizeGuess', 'setArrayIndex'. It can be made from Python, in 4 ways;
+  see '__init__'. The data members of Qt's QSettingsGroup that Python can
+  read are attributes, 3 in all: 'str', 'num', 'maxNum'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +90,44 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSettingsGroup, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  str = Field()
+  num = Field()
+  maxNum = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @str.GET
+  def _getStr(self) -> str:
+    """
+    Reads Qt's data member 'QString QSettingsGroup::str'.
+    """
+    #  reads the data member QString QSettingsGroup::str
+    return self.uglySide.call('ritual_get_14QSettingsGroup3str')
+
+  @num.GET
+  def _getNum(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QSettingsGroup::num'.
+    """
+    #  reads the data member qsizetype QSettingsGroup::num
+    return self.uglySide.call('ritual_get_14QSettingsGroup3num')
+
+  @maxNum.GET
+  def _getMaxNum(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QSettingsGroup::maxNum'.
+    """
+    #  reads the data member qsizetype QSettingsGroup::maxNum
+    return self.uglySide.call('ritual_get_14QSettingsGroup6maxNum')
 
   def name(self) -> str:
     """
@@ -144,6 +181,39 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @str.SET
+  def _setStr(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSettingsGroup::str'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('str', value, str)
+    #  writes the data member QString QSettingsGroup::str
+    self.uglySide.call('ritual_set_14QSettingsGroup3str', value)
+
+  @num.SET
+  def _setNum(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QSettingsGroup::num'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('num', value, int)
+    #  writes the data member qsizetype QSettingsGroup::num
+    self.uglySide.call('ritual_set_14QSettingsGroup3num', value)
+
+  @maxNum.SET
+  def _setMaxNum(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QSettingsGroup::maxNum'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxNum', value, int)
+    #  writes the data member qsizetype QSettingsGroup::maxNum
+    self.uglySide.call('ritual_set_14QSettingsGroup6maxNum', value)
+
   @overload(int)
   def setArrayIndex(self, i: int) -> None:
     """
@@ -167,6 +237,18 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSettingsGroup:
+    """
+    Gives a new QSettingsGroup made by Qt's copy constructor: a C++
+    QSettingsGroup of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSettingsGroup(self)
+
+  def __deepcopy__(self, memo: dict) -> QSettingsGroup:
+    """As '__copy__': C++ copies a QSettingsGroup whole."""
+    return QSettingsGroup(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,6 +306,26 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
     #  QSettingsGroup::QSettingsGroup(const QString &s, bool guessArraySize)
     self._noteCreation(QSettingsGroup, lambda: Rituals.call(
         'ritual_ZN14QSettingsGroupC1ERK7QStringb', s, guessArraySize,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSettingsGroup) -> None:
+    """
+    Notes what was given, for Qt's 'QSettingsGroup::QSettingsGroup(const
+    QSettingsGroup &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsettingsgroup.html#QSettingsGroup
+
+    Parameters
+    ----------
+
+    other : QSettingsGroup
+      Passed on as a value: Qt reads the C++ QSettingsGroup, which stays
+      Python's own.
+    """
+    #  QSettingsGroup::QSettingsGroup(const QSettingsGroup &other)
+    self._noteCreation(QSettingsGroup, lambda: Rituals.call(
+        'ritual_ZN14QSettingsGroupC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

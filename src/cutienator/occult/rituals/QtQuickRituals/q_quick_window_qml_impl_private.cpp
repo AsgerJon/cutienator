@@ -220,3 +220,156 @@ bool ritual_take_QQuickWindowQmlImplPrivate(
     void *call) {
   return static_cast<CuteQQuickWindowQmlImplPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member bool QQuickWindowQmlImplPrivate::componentComplete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickWindowQmlImplPrivate17componentComplete(
+    QQuickWindowQmlImplPrivate *self) {
+  return self->componentComplete;
+}
+
+//  writes the data member bool QQuickWindowQmlImplPrivate::componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickWindowQmlImplPrivate17componentComplete(
+    QQuickWindowQmlImplPrivate *self,
+    bool value) {
+  self->componentComplete = value;
+}
+
+//  reads the data member bool QQuickWindowQmlImplPrivate::visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickWindowQmlImplPrivate7visible(
+    QQuickWindowQmlImplPrivate *self) {
+  return self->visible;
+}
+
+//  writes the data member bool QQuickWindowQmlImplPrivate::visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickWindowQmlImplPrivate7visible(
+    QQuickWindowQmlImplPrivate *self,
+    bool value) {
+  self->visible = value;
+}
+
+//  reads the data member bool
+//      QQuickWindowQmlImplPrivate::visibleExplicitlySet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickWindowQmlImplPrivate20visibleExplicitlySet(
+    QQuickWindowQmlImplPrivate *self) {
+  return self->visibleExplicitlySet;
+}
+
+//  writes the data member bool
+//      QQuickWindowQmlImplPrivate::visibleExplicitlySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickWindowQmlImplPrivate20visibleExplicitlySet(
+    QQuickWindowQmlImplPrivate *self,
+    bool value) {
+  self->visibleExplicitlySet = value;
+}
+
+//  reads the data member bool
+//      QQuickWindowQmlImplPrivate::visibilityExplicitlySet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickWindowQmlImplPrivate23visibilityExplicitlySet(
+    QQuickWindowQmlImplPrivate *self) {
+  return self->visibilityExplicitlySet;
+}
+
+//  writes the data member bool
+//      QQuickWindowQmlImplPrivate::visibilityExplicitlySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickWindowQmlImplPrivate23visibilityExplicitlySet(
+    QQuickWindowQmlImplPrivate *self,
+    bool value) {
+  self->visibilityExplicitlySet = value;
+}
+
+//  reads the data member QV4::PersistentValue
+//      QQuickWindowQmlImplPrivate::rootItemMarker
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_26QQuickWindowQmlImplPrivate14rootItemMarker(
+    QQuickWindowQmlImplPrivate *self) {
+  return &self->rootItemMarker;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QQuickWindowQmlImplPrivate::rootItemMarker
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickWindowQmlImplPrivate14rootItemMarker(
+    QQuickWindowQmlImplPrivate *self,
+    const QV4::PersistentValue *value) {
+  self->rootItemMarker = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuickWindowQmlImplPrivate::itemParentWindowChangeListener
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_26QQuickWindowQmlImplPrivate30itemParentWindowChangeListener(
+    QQuickWindowQmlImplPrivate *self) {
+  return &self->itemParentWindowChangeListener;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuickWindowQmlImplPrivate::itemParentWindowChangeListener
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickWindowQmlImplPrivate30itemParentWindowChangeListener(
+    QQuickWindowQmlImplPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->itemParentWindowChangeListener = *value;
+}
+
+//  reads the data member QObject * QQuickWindowQmlImplPrivate::visualParent
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_26QQuickWindowQmlImplPrivate12visualParent(
+    QQuickWindowQmlImplPrivate *self) {
+  return self->visualParent;
+}
+
+//  writes the data member QObject * QQuickWindowQmlImplPrivate::visualParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickWindowQmlImplPrivate12visualParent(
+    QQuickWindowQmlImplPrivate *self,
+    QObject *value) {
+  self->visualParent = value;
+}
+
+//  reads the data member qreal QQuickWindowQmlImplPrivate::z
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickWindowQmlImplPrivate1z(
+    QQuickWindowQmlImplPrivate *self) {
+  return self->z;
+}
+
+//  writes the data member qreal QQuickWindowQmlImplPrivate::z
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickWindowQmlImplPrivate1z(
+    QQuickWindowQmlImplPrivate *self,
+    qreal value) {
+  self->z = value;
+}
+
+//  reads the data member QQuickScreenInfo *
+//      QQuickWindowQmlImplPrivate::screenInfo
+extern "C" Q_DECL_EXPORT
+QQuickScreenInfo *ritual_get_26QQuickWindowQmlImplPrivate10screenInfo(
+    QQuickWindowQmlImplPrivate *self) {
+  return self->screenInfo;
+}
+
+//  writes the data member QQuickScreenInfo *
+//      QQuickWindowQmlImplPrivate::screenInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickWindowQmlImplPrivate10screenInfo(
+    QQuickWindowQmlImplPrivate *self,
+    QQuickScreenInfo *value) {
+  self->screenInfo = value;
+}

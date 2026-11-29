@@ -125,3 +125,122 @@ void ritual_ZN26QRhiTextureCopyDescriptionD1Ev(
     QRhiTextureCopyDescription *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiTextureCopyDescription::QRhiTextureCopyDescription(const
+//      QRhiTextureCopyDescription &other)
+extern "C" Q_DECL_EXPORT
+QRhiTextureCopyDescription *ritual_ZN26QRhiTextureCopyDescriptionC1ERKS_(
+    const QRhiTextureCopyDescription *other) {
+  return new QRhiTextureCopyDescription(*other);
+}
+
+//  reads the data member QSize QRhiTextureCopyDescription::m_pixelSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_26QRhiTextureCopyDescription11m_pixelSize(
+    QRhiTextureCopyDescription *self) {
+  return &self->m_pixelSize;
+}
+
+//  writes the data member QSize QRhiTextureCopyDescription::m_pixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRhiTextureCopyDescription11m_pixelSize(
+    QRhiTextureCopyDescription *self,
+    const QSize *value) {
+  self->m_pixelSize = *value;
+}
+
+//  reads the data member int QRhiTextureCopyDescription::m_sourceLayer
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QRhiTextureCopyDescription13m_sourceLayer(
+    QRhiTextureCopyDescription *self) {
+  return self->m_sourceLayer;
+}
+
+//  writes the data member int QRhiTextureCopyDescription::m_sourceLayer
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRhiTextureCopyDescription13m_sourceLayer(
+    QRhiTextureCopyDescription *self,
+    int value) {
+  self->m_sourceLayer = value;
+}
+
+//  reads the data member int QRhiTextureCopyDescription::m_sourceLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QRhiTextureCopyDescription13m_sourceLevel(
+    QRhiTextureCopyDescription *self) {
+  return self->m_sourceLevel;
+}
+
+//  writes the data member int QRhiTextureCopyDescription::m_sourceLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRhiTextureCopyDescription13m_sourceLevel(
+    QRhiTextureCopyDescription *self,
+    int value) {
+  self->m_sourceLevel = value;
+}
+
+//  reads the data member QPoint QRhiTextureCopyDescription::m_sourceTopLeft
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_26QRhiTextureCopyDescription15m_sourceTopLeft(
+    QRhiTextureCopyDescription *self) {
+  return &self->m_sourceTopLeft;
+}
+
+//  writes the data member QPoint QRhiTextureCopyDescription::m_sourceTopLeft
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRhiTextureCopyDescription15m_sourceTopLeft(
+    QRhiTextureCopyDescription *self,
+    const QPoint *value) {
+  self->m_sourceTopLeft = *value;
+}
+
+//  reads the data member int QRhiTextureCopyDescription::m_destinationLayer
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QRhiTextureCopyDescription18m_destinationLayer(
+    QRhiTextureCopyDescription *self) {
+  return self->m_destinationLayer;
+}
+
+//  writes the data member int QRhiTextureCopyDescription::m_destinationLayer
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRhiTextureCopyDescription18m_destinationLayer(
+    QRhiTextureCopyDescription *self,
+    int value) {
+  self->m_destinationLayer = value;
+}
+
+//  reads the data member int QRhiTextureCopyDescription::m_destinationLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QRhiTextureCopyDescription18m_destinationLevel(
+    QRhiTextureCopyDescription *self) {
+  return self->m_destinationLevel;
+}
+
+//  writes the data member int QRhiTextureCopyDescription::m_destinationLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRhiTextureCopyDescription18m_destinationLevel(
+    QRhiTextureCopyDescription *self,
+    int value) {
+  self->m_destinationLevel = value;
+}
+
+//  reads the data member QPoint
+//      QRhiTextureCopyDescription::m_destinationTopLeft
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_26QRhiTextureCopyDescription20m_destinationTopLeft(
+    QRhiTextureCopyDescription *self) {
+  return &self->m_destinationTopLeft;
+}
+
+//  writes the data member QPoint
+//      QRhiTextureCopyDescription::m_destinationTopLeft
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRhiTextureCopyDescription20m_destinationTopLeft(
+    QRhiTextureCopyDescription *self,
+    const QPoint *value) {
+  self->m_destinationTopLeft = *value;
+}

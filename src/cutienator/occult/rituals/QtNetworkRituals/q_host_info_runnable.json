@@ -7,6 +7,21 @@
   "sigils": {
     "ritual_ZN17QHostInfoRunnableD1Ev": ["nothing", "address"],
     "ritual_ZN17QHostInfoRunnable3runEv": ["nothing", "address"],
-    "ritual_take_QHostInfoRunnable": ["bool", "address", "chars", "address"]
+    "ritual_take_QHostInfoRunnable": ["bool", "address", "chars", "address"],
+    "ritual_get_17QHostInfoRunnable12toBeLookedUp": ["text", "address"],
+    "ritual_set_17QHostInfoRunnable12toBeLookedUp": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QHostInfoRunnable2id": ["int", "address"],
+    "ritual_set_17QHostInfoRunnable2id": ["nothing", "address", "int"],
+    "ritual_list_make_QHostInfoRunnable_ptr": ["address"],
+    "ritual_list_add_QHostInfoRunnable_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QHostInfoRunnable_ptr": ["long long", "address"],
+    "ritual_list_at_QHostInfoRunnable_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QHostInfoRunnable_ptr": ["nothing", "address"]
   }
 }

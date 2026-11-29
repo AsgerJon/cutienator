@@ -15,6 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..occult import Rituals
 from . import QScxmlExecutableContent
 
@@ -42,8 +47,10 @@ class InstructionSequence(QScxmlExecutableContent.Instruction):
 
   Every function of Qt's QScxmlExecutableContent::InstructionSequence that
   has a ritual and that Python can call so far, 2 names in all: 'kind',
-  'size'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'size'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QScxmlExecutableContent::InstructionSequence that Python
+  can read are attributes, 1 in all: 'entryCount'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,12 +128,32 @@ class InstructionSequence(QScxmlExecutableContent.Instruction):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlExecutableContent::InstructionSequence,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  entryCount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @entryCount.GET
+  def _getEntryCount(self) -> int:
+    """
+    Reads Qt's data member 'qint32
+    QScxmlExecutableContent::InstructionSequence::entryCount'.
+    """
+    #  reads the data member qint32
+    #      QScxmlExecutableContent::InstructionSequence::entryCount
+    return self.uglySide.call(
+        'ritual_get_23QScxmlExecutableContent19InstructionSequence10entryCo'
+        'unt',
+    )
 
   def size(self) -> int:
     """
@@ -145,6 +172,23 @@ class InstructionSequence(QScxmlExecutableContent.Instruction):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @entryCount.SET
+  def _setEntryCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32
+    QScxmlExecutableContent::InstructionSequence::entryCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('entryCount', value, int)
+    #  writes the data member qint32
+    #      QScxmlExecutableContent::InstructionSequence::entryCount
+    self.uglySide.call(
+        'ritual_set_23QScxmlExecutableContent19InstructionSequence10entryCo'
+        'unt',
+        value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,9 +197,61 @@ class InstructionSequence(QScxmlExecutableContent.Instruction):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> InstructionSequence:
+    """
+    Gives a new QScxmlExecutableContent::InstructionSequence made by Qt's
+    copy constructor: a C++ QScxmlExecutableContent::InstructionSequence of
+    its own, which Python owns, holding what this one holds.
+    """
+    return InstructionSequence(self)
+
+  def __deepcopy__(self, memo: dict) -> InstructionSequence:
+    """As '__copy__': C++ copies a QScxmlExecutableContent::InstructionSequence whole."""
+    return InstructionSequence(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlExecutableContent::InstructionSequence::InstructionSequence()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-instructionsequence.html
+    """
+    #  QScxmlExecutableContent::InstructionSequence::InstructionSequence()
+    self._noteCreation(InstructionSequence, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent19InstructionSequenceC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: InstructionSequence) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlExecutableContent::InstructionSequence::InstructionSequence(const
+    QScxmlExecutableContent::InstructionSequence &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-instructionsequence.html
+
+    Parameters
+    ----------
+
+    other : InstructionSequence
+      Passed on as a value: Qt reads the C++
+      QScxmlExecutableContent::InstructionSequence, which stays Python's own.
+    """
+    #  QScxmlExecutableContent::InstructionSequence::InstructionSequence(
+    #      const QScxmlExecutableContent::InstructionSequence &other)
+    self._noteCreation(InstructionSequence, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent19InstructionSequenceC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -36,6 +36,15 @@
     ],
     "ritual_ZN3QV44Heap6Object14setUsedAsProtoEv": ["nothing", "address"],
     "ritual_ZNK3QV44Heap6Object9prototypeEv": ["address", "address"],
-    "ritual_cast_QV4_Heap_Object_QV4_Heap_ObjectData": ["address", "address"]
+    "ritual_cast_QV4_Heap_Object_QV4_Heap_ObjectData": ["address", "address"],
+    "ritual_list_make_QV4__Heap__Object_ptr": ["address"],
+    "ritual_list_add_QV4__Heap__Object_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QV4__Heap__Object_ptr": ["long long", "address"],
+    "ritual_list_at_QV4__Heap__Object_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QV4__Heap__Object_ptr": ["nothing", "address"]
   }
 }

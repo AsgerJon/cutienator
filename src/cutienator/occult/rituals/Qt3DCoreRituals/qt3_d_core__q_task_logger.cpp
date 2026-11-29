@@ -48,3 +48,63 @@ qint64 ritual_ZN8Qt3DCore11QTaskLogger7restartEv(
     Qt3DCore::QTaskLogger *self) {
   return self->restart();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DCore::QTaskLogger::QTaskLogger(const Qt3DCore::QTaskLogger &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QTaskLogger *ritual_ZN8Qt3DCore11QTaskLoggerC1ERKS0_(
+    const Qt3DCore::QTaskLogger *other) {
+  return new Qt3DCore::QTaskLogger(*other);
+}
+
+//  reads the data member QSystemInformationService *
+//      Qt3DCore::QTaskLogger::m_service
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QSystemInformationService *ritual_get_8Qt3DCore11QTaskLogger9m_service(
+    Qt3DCore::QTaskLogger *self) {
+  return self->m_service;
+}
+
+//  writes the data member QSystemInformationService *
+//      Qt3DCore::QTaskLogger::m_service
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore11QTaskLogger9m_service(
+    Qt3DCore::QTaskLogger *self,
+    Qt3DCore::QSystemInformationService *value) {
+  self->m_service = value;
+}
+
+//  reads the data member QSystemInformationServicePrivate::JobRunStats
+//      Qt3DCore::QTaskLogger::m_stats
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QSystemInformationServicePrivate::JobRunStats *ritual_get_8Qt3DCore11QTaskLogger7m_stats(
+    Qt3DCore::QTaskLogger *self) {
+  return &self->m_stats;
+}
+
+//  writes the data member QSystemInformationServicePrivate::JobRunStats
+//      Qt3DCore::QTaskLogger::m_stats
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore11QTaskLogger7m_stats(
+    Qt3DCore::QTaskLogger *self,
+    const Qt3DCore::QSystemInformationServicePrivate::JobRunStats *value) {
+  self->m_stats = *value;
+}
+
+//  reads the data member Type Qt3DCore::QTaskLogger::m_type
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QTaskLogger::Type ritual_get_8Qt3DCore11QTaskLogger6m_type(
+    Qt3DCore::QTaskLogger *self) {
+  return self->m_type;
+}
+
+//  writes the data member Type Qt3DCore::QTaskLogger::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore11QTaskLogger6m_type(
+    Qt3DCore::QTaskLogger *self,
+    Qt3DCore::QTaskLogger::Type value) {
+  self->m_type = value;
+}

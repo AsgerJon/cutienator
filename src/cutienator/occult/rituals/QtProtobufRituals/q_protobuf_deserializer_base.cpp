@@ -305,3 +305,41 @@ bool ritual_take_QProtobufDeserializerBase(
     void *call) {
   return static_cast<CuteQProtobufDeserializerBase *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+
+//  reads the data member QVariant
+//      QProtobufDeserializerBase::m_cachedPropertyValue
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_25QProtobufDeserializerBase21m_cachedPropertyValue(
+    QProtobufDeserializerBase *self) {
+  return &self->m_cachedPropertyValue;
+}
+
+//  writes the data member QVariant
+//      QProtobufDeserializerBase::m_cachedPropertyValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QProtobufDeserializerBase21m_cachedPropertyValue(
+    QProtobufDeserializerBase *self,
+    const QVariant *value) {
+  self->m_cachedPropertyValue = *value;
+}
+
+//  reads the data member int QProtobufDeserializerBase::m_cachedIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QProtobufDeserializerBase13m_cachedIndex(
+    QProtobufDeserializerBase *self) {
+  return self->m_cachedIndex;
+}
+
+//  writes the data member int QProtobufDeserializerBase::m_cachedIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QProtobufDeserializerBase13m_cachedIndex(
+    QProtobufDeserializerBase *self,
+    int value) {
+  self->m_cachedIndex = value;
+}

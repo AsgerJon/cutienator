@@ -16,6 +16,12 @@
     ],
     "ritual_cast_QV4_Heap_QQmlContextWrapper_QV4_Heap_QQmlContextWrapperData": [
       "address", "address"
+    ],
+    "ritual_get_3QV44Heap18QQmlContextWrapper7context": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap18QQmlContextWrapper7context": [
+      "nothing", "address", "address"
     ]
   }
 }

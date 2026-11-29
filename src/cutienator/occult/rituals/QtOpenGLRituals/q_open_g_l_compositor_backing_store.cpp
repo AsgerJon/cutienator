@@ -394,3 +394,162 @@ QPlatformBackingStore::FlushResult ritual_own_ZN29QOpenGLCompositorBackingStore8
 }
 
 #endif  // QT_CONFIG(egl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(egl)
+
+//  QOpenGLCompositorBackingStore::QOpenGLCompositorBackingStore(const
+//      QOpenGLCompositorBackingStore &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLCompositorBackingStore *ritual_ZN29QOpenGLCompositorBackingStoreC1ERKS_(
+    const QOpenGLCompositorBackingStore *other) {
+  return new CuteQOpenGLCompositorBackingStore(*other);
+}
+
+//  reads the data member QWindow * QOpenGLCompositorBackingStore::m_window
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_29QOpenGLCompositorBackingStore8m_window(
+    QOpenGLCompositorBackingStore *self) {
+  return self->m_window;
+}
+
+//  writes the data member QWindow * QOpenGLCompositorBackingStore::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpenGLCompositorBackingStore8m_window(
+    QOpenGLCompositorBackingStore *self,
+    QWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member QImage QOpenGLCompositorBackingStore::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_29QOpenGLCompositorBackingStore7m_image(
+    QOpenGLCompositorBackingStore *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage QOpenGLCompositorBackingStore::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpenGLCompositorBackingStore7m_image(
+    QOpenGLCompositorBackingStore *self,
+    const QImage *value) {
+  self->m_image = *value;
+}
+
+//  reads the data member QRegion QOpenGLCompositorBackingStore::m_dirty
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_29QOpenGLCompositorBackingStore7m_dirty(
+    QOpenGLCompositorBackingStore *self) {
+  return &self->m_dirty;
+}
+
+//  writes the data member QRegion QOpenGLCompositorBackingStore::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpenGLCompositorBackingStore7m_dirty(
+    QOpenGLCompositorBackingStore *self,
+    const QRegion *value) {
+  self->m_dirty = *value;
+}
+
+//  reads the data member uint QOpenGLCompositorBackingStore::m_bsTexture
+extern "C" Q_DECL_EXPORT
+uint ritual_get_29QOpenGLCompositorBackingStore11m_bsTexture(
+    QOpenGLCompositorBackingStore *self) {
+  return self->m_bsTexture;
+}
+
+//  writes the data member uint QOpenGLCompositorBackingStore::m_bsTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpenGLCompositorBackingStore11m_bsTexture(
+    QOpenGLCompositorBackingStore *self,
+    uint value) {
+  self->m_bsTexture = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QOpenGLCompositorBackingStore::m_bsTextureWrapper
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_29QOpenGLCompositorBackingStore18m_bsTextureWrapper(
+    QOpenGLCompositorBackingStore *self) {
+  return self->m_bsTextureWrapper;
+}
+
+//  writes the data member QRhiTexture *
+//      QOpenGLCompositorBackingStore::m_bsTextureWrapper
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpenGLCompositorBackingStore18m_bsTextureWrapper(
+    QOpenGLCompositorBackingStore *self,
+    QRhiTexture *value) {
+  self->m_bsTextureWrapper = value;
+}
+
+//  reads the data member QOpenGLContext *
+//      QOpenGLCompositorBackingStore::m_bsTextureContext
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_29QOpenGLCompositorBackingStore18m_bsTextureContext(
+    QOpenGLCompositorBackingStore *self) {
+  return self->m_bsTextureContext;
+}
+
+//  writes the data member QOpenGLContext *
+//      QOpenGLCompositorBackingStore::m_bsTextureContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpenGLCompositorBackingStore18m_bsTextureContext(
+    QOpenGLCompositorBackingStore *self,
+    QOpenGLContext *value) {
+  self->m_bsTextureContext = value;
+}
+
+//  reads the data member QPlatformTextureList *
+//      QOpenGLCompositorBackingStore::m_textures
+extern "C" Q_DECL_EXPORT
+QPlatformTextureList *ritual_get_29QOpenGLCompositorBackingStore10m_textures(
+    QOpenGLCompositorBackingStore *self) {
+  return self->m_textures;
+}
+
+//  writes the data member QPlatformTextureList *
+//      QOpenGLCompositorBackingStore::m_textures
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpenGLCompositorBackingStore10m_textures(
+    QOpenGLCompositorBackingStore *self,
+    QPlatformTextureList *value) {
+  self->m_textures = value;
+}
+
+//  reads the data member QPlatformTextureList *
+//      QOpenGLCompositorBackingStore::m_lockedWidgetTextures
+extern "C" Q_DECL_EXPORT
+QPlatformTextureList *ritual_get_29QOpenGLCompositorBackingStore22m_lockedWidgetTextures(
+    QOpenGLCompositorBackingStore *self) {
+  return self->m_lockedWidgetTextures;
+}
+
+//  writes the data member QPlatformTextureList *
+//      QOpenGLCompositorBackingStore::m_lockedWidgetTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpenGLCompositorBackingStore22m_lockedWidgetTextures(
+    QOpenGLCompositorBackingStore *self,
+    QPlatformTextureList *value) {
+  self->m_lockedWidgetTextures = value;
+}
+
+//  reads the data member QRhi * QOpenGLCompositorBackingStore::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_29QOpenGLCompositorBackingStore5m_rhi(
+    QOpenGLCompositorBackingStore *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QOpenGLCompositorBackingStore::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpenGLCompositorBackingStore5m_rhi(
+    QOpenGLCompositorBackingStore *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+#endif  // QT_CONFIG(egl)

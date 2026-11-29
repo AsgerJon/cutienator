@@ -421,3 +421,174 @@ bool ritual_ZNK20QWidgetResizeHandler10isResizingEv(
 
 #endif  // QT_CONFIG(resizehandler)
 #endif  // QT_CONFIG(resizehandler)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(resizehandler)
+#if QT_CONFIG(resizehandler)
+#include <QtCore/qpoint.h>
+
+//  reads the data member QWidget * QWidgetResizeHandler::widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_20QWidgetResizeHandler6widget(
+    QWidgetResizeHandler *self) {
+  return self->widget;
+}
+
+//  writes the data member QWidget * QWidgetResizeHandler::widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWidgetResizeHandler6widget(
+    QWidgetResizeHandler *self,
+    QWidget *value) {
+  self->widget = value;
+}
+
+//  reads the data member QWidget * QWidgetResizeHandler::childWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_20QWidgetResizeHandler11childWidget(
+    QWidgetResizeHandler *self) {
+  return self->childWidget;
+}
+
+//  writes the data member QWidget * QWidgetResizeHandler::childWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWidgetResizeHandler11childWidget(
+    QWidgetResizeHandler *self,
+    QWidget *value) {
+  self->childWidget = value;
+}
+
+//  reads the data member QPoint QWidgetResizeHandler::moveOffset
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_20QWidgetResizeHandler10moveOffset(
+    QWidgetResizeHandler *self) {
+  return &self->moveOffset;
+}
+
+//  writes the data member QPoint QWidgetResizeHandler::moveOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWidgetResizeHandler10moveOffset(
+    QWidgetResizeHandler *self,
+    const QPoint *value) {
+  self->moveOffset = *value;
+}
+
+//  reads the data member QPoint QWidgetResizeHandler::invertedMoveOffset
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_20QWidgetResizeHandler18invertedMoveOffset(
+    QWidgetResizeHandler *self) {
+  return &self->invertedMoveOffset;
+}
+
+//  writes the data member QPoint QWidgetResizeHandler::invertedMoveOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWidgetResizeHandler18invertedMoveOffset(
+    QWidgetResizeHandler *self,
+    const QPoint *value) {
+  self->invertedMoveOffset = *value;
+}
+
+//  reads the data member MousePosition QWidgetResizeHandler::mode
+extern "C" Q_DECL_EXPORT
+QWidgetResizeHandler::MousePosition ritual_get_20QWidgetResizeHandler4mode(
+    QWidgetResizeHandler *self) {
+  return self->mode;
+}
+
+//  writes the data member MousePosition QWidgetResizeHandler::mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWidgetResizeHandler4mode(
+    QWidgetResizeHandler *self,
+    QWidgetResizeHandler::MousePosition value) {
+  self->mode = value;
+}
+
+//  reads the data member int QWidgetResizeHandler::fw
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QWidgetResizeHandler2fw(QWidgetResizeHandler *self) {
+  return self->fw;
+}
+
+//  writes the data member int QWidgetResizeHandler::fw
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWidgetResizeHandler2fw(
+    QWidgetResizeHandler *self,
+    int value) {
+  self->fw = value;
+}
+
+//  reads the data member int QWidgetResizeHandler::extrahei
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QWidgetResizeHandler8extrahei(QWidgetResizeHandler *self) {
+  return self->extrahei;
+}
+
+//  writes the data member int QWidgetResizeHandler::extrahei
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWidgetResizeHandler8extrahei(
+    QWidgetResizeHandler *self,
+    int value) {
+  self->extrahei = value;
+}
+
+//  reads the data member int QWidgetResizeHandler::range
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QWidgetResizeHandler5range(QWidgetResizeHandler *self) {
+  return self->range;
+}
+
+//  writes the data member int QWidgetResizeHandler::range
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWidgetResizeHandler5range(
+    QWidgetResizeHandler *self,
+    int value) {
+  self->range = value;
+}
+
+//  reads the data member uint QWidgetResizeHandler::buttonDown
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QWidgetResizeHandler10buttonDown(
+    QWidgetResizeHandler *self) {
+  return self->buttonDown;
+}
+
+//  writes the data member uint QWidgetResizeHandler::buttonDown
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWidgetResizeHandler10buttonDown(
+    QWidgetResizeHandler *self,
+    uint value) {
+  self->buttonDown = value;
+}
+
+//  reads the data member uint QWidgetResizeHandler::active
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QWidgetResizeHandler6active(QWidgetResizeHandler *self) {
+  return self->active;
+}
+
+//  writes the data member uint QWidgetResizeHandler::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWidgetResizeHandler6active(
+    QWidgetResizeHandler *self,
+    uint value) {
+  self->active = value;
+}
+
+//  reads the data member uint QWidgetResizeHandler::enabled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QWidgetResizeHandler7enabled(QWidgetResizeHandler *self) {
+  return self->enabled;
+}
+
+//  writes the data member uint QWidgetResizeHandler::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWidgetResizeHandler7enabled(
+    QWidgetResizeHandler *self,
+    uint value) {
+  self->enabled = value;
+}
+
+#endif  // QT_CONFIG(resizehandler)
+#endif  // QT_CONFIG(resizehandler)

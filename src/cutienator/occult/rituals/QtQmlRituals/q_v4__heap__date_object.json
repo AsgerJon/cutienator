@@ -21,6 +21,10 @@
     "ritual_ZN3QV44Heap10DateObject9writeBackEi": ["bool", "address", "int"],
     "ritual_cast_QV4_Heap_DateObject_QV4_Heap_DateObjectData": [
       "address", "address"
+    ],
+    "ritual_get_3QV44Heap10DateObject6m_date": ["address", "address"],
+    "ritual_set_3QV44Heap10DateObject6m_date": [
+      "nothing", "address", "address"
     ]
   }
 }

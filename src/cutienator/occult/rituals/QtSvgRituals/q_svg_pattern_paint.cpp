@@ -92,3 +92,39 @@ QSvgPaintServer::Type ritual_own_ZNK16QSvgPatternPaint4typeEv(
     const QSvgPatternPaint *self) {
   return self->QSvgPatternPaint::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+
+//  reads the data member QSvgPattern * QSvgPatternPaint::m_pattern
+extern "C" Q_DECL_EXPORT
+QSvgPattern *ritual_get_16QSvgPatternPaint9m_pattern(
+    QSvgPatternPaint *self) {
+  return self->m_pattern;
+}
+
+//  writes the data member QSvgPattern * QSvgPatternPaint::m_pattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSvgPatternPaint9m_pattern(
+    QSvgPatternPaint *self,
+    QSvgPattern *value) {
+  self->m_pattern = value;
+}
+
+//  reads the data member QRectF QSvgPatternPaint::m_parentBound
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_16QSvgPatternPaint13m_parentBound(
+    QSvgPatternPaint *self) {
+  return &self->m_parentBound;
+}
+
+//  writes the data member QRectF QSvgPatternPaint::m_parentBound
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSvgPatternPaint13m_parentBound(
+    QSvgPatternPaint *self,
+    const QRectF *value) {
+  self->m_parentBound = *value;
+}

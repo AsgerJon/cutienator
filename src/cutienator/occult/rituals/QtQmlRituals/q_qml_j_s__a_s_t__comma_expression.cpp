@@ -266,3 +266,57 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST15CommaExpression18lastSourceLo
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::CommaExpression::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode * QQmlJS::AST::CommaExpression::left
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST15CommaExpression4left(
+    QQmlJS::AST::CommaExpression *self) {
+  return self->left;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::CommaExpression::left
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15CommaExpression4left(
+    QQmlJS::AST::CommaExpression *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->left = value;
+}
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::CommaExpression::right
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST15CommaExpression5right(
+    QQmlJS::AST::CommaExpression *self) {
+  return self->right;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::CommaExpression::right
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15CommaExpression5right(
+    QQmlJS::AST::CommaExpression *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->right = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::CommaExpression::commaToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15CommaExpression10commaToken(
+    QQmlJS::AST::CommaExpression *self) {
+  return &self->commaToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::CommaExpression::commaToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15CommaExpression10commaToken(
+    QQmlJS::AST::CommaExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->commaToken = *value;
+}

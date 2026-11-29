@@ -10,6 +10,21 @@
       "address", "address", "address", "address"
     ],
     "ritual_ZN15QSGRenderTargetC1EP12QPaintDevice": ["address", "address"],
-    "ritual_ZN15QSGRenderTargetD1Ev": ["nothing", "address"]
+    "ritual_ZN15QSGRenderTargetD1Ev": ["nothing", "address"],
+    "ritual_ZN15QSGRenderTargetC1ERKS_": ["address", "address"],
+    "ritual_get_15QSGRenderTarget2rt": ["address", "address"],
+    "ritual_set_15QSGRenderTarget2rt": ["nothing", "address", "address"],
+    "ritual_get_15QSGRenderTarget6rpDesc": ["address", "address"],
+    "ritual_set_15QSGRenderTarget6rpDesc": ["nothing", "address", "address"],
+    "ritual_get_15QSGRenderTarget2cb": ["address", "address"],
+    "ritual_set_15QSGRenderTarget2cb": ["nothing", "address", "address"],
+    "ritual_get_15QSGRenderTarget11paintDevice": ["address", "address"],
+    "ritual_set_15QSGRenderTarget11paintDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSGRenderTarget14multiViewCount": ["int", "address"],
+    "ritual_set_15QSGRenderTarget14multiViewCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

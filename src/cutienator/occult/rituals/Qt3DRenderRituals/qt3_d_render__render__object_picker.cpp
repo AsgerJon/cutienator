@@ -142,3 +142,71 @@ void ritual_own_ZN10Qt3DRender6Render12ObjectPicker16syncFromFrontEndEPKN8Qt3DCo
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int Qt3DRender::Render::ObjectPicker::m_priority
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render12ObjectPicker10m_priority(
+    Qt3DRender::Render::ObjectPicker *self) {
+  return self->m_priority;
+}
+
+//  writes the data member int Qt3DRender::Render::ObjectPicker::m_priority
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ObjectPicker10m_priority(
+    Qt3DRender::Render::ObjectPicker *self,
+    int value) {
+  self->m_priority = value;
+}
+
+//  reads the data member bool Qt3DRender::Render::ObjectPicker::m_isPressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render12ObjectPicker11m_isPressed(
+    Qt3DRender::Render::ObjectPicker *self) {
+  return self->m_isPressed;
+}
+
+//  writes the data member bool Qt3DRender::Render::ObjectPicker::m_isPressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ObjectPicker11m_isPressed(
+    Qt3DRender::Render::ObjectPicker *self,
+    bool value) {
+  self->m_isPressed = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::ObjectPicker::m_hoverEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render12ObjectPicker14m_hoverEnabled(
+    Qt3DRender::Render::ObjectPicker *self) {
+  return self->m_hoverEnabled;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::ObjectPicker::m_hoverEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ObjectPicker14m_hoverEnabled(
+    Qt3DRender::Render::ObjectPicker *self,
+    bool value) {
+  self->m_hoverEnabled = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::ObjectPicker::m_dragEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render12ObjectPicker13m_dragEnabled(
+    Qt3DRender::Render::ObjectPicker *self) {
+  return self->m_dragEnabled;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::ObjectPicker::m_dragEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ObjectPicker13m_dragEnabled(
+    Qt3DRender::Render::ObjectPicker *self,
+    bool value) {
+  self->m_dragEnabled = value;
+}

@@ -1117,3 +1117,92 @@ bool ritual_own_ZN20QTemporaryFileEngine5closeEv(
 #endif  // QT_CONFIG(temporaryfile)
 
 #endif  // QT_CONFIG(temporaryfile)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(temporaryfile)
+
+//  reads the data member const QString & QTemporaryFileEngine::templateName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QTemporaryFileEngine12templateName(
+    QTemporaryFileEngine *self) {
+  return new QString(self->templateName);
+}
+
+//  reads the data member quint32 QTemporaryFileEngine::fileMode
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_20QTemporaryFileEngine8fileMode(
+    QTemporaryFileEngine *self) {
+  return self->fileMode;
+}
+
+//  writes the data member quint32 QTemporaryFileEngine::fileMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTemporaryFileEngine8fileMode(
+    QTemporaryFileEngine *self,
+    quint32 value) {
+  self->fileMode = value;
+}
+
+//  reads the data member int QTemporaryFileEngine::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QTemporaryFileEngine5flags(QTemporaryFileEngine *self) {
+  return self->flags;
+}
+
+//  writes the data member int QTemporaryFileEngine::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTemporaryFileEngine5flags(
+    QTemporaryFileEngine *self,
+    int value) {
+  self->flags = value;
+}
+
+//  reads the data member bool QTemporaryFileEngine::filePathIsTemplate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QTemporaryFileEngine18filePathIsTemplate(
+    QTemporaryFileEngine *self) {
+  return self->filePathIsTemplate;
+}
+
+//  writes the data member bool QTemporaryFileEngine::filePathIsTemplate
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTemporaryFileEngine18filePathIsTemplate(
+    QTemporaryFileEngine *self,
+    bool value) {
+  self->filePathIsTemplate = value;
+}
+
+//  reads the data member bool QTemporaryFileEngine::filePathWasTemplate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QTemporaryFileEngine19filePathWasTemplate(
+    QTemporaryFileEngine *self) {
+  return self->filePathWasTemplate;
+}
+
+//  writes the data member bool QTemporaryFileEngine::filePathWasTemplate
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTemporaryFileEngine19filePathWasTemplate(
+    QTemporaryFileEngine *self,
+    bool value) {
+  self->filePathWasTemplate = value;
+}
+
+//  reads the data member bool QTemporaryFileEngine::unnamedFile
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QTemporaryFileEngine11unnamedFile(
+    QTemporaryFileEngine *self) {
+  return self->unnamedFile;
+}
+
+//  writes the data member bool QTemporaryFileEngine::unnamedFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTemporaryFileEngine11unnamedFile(
+    QTemporaryFileEngine *self,
+    bool value) {
+  self->unnamedFile = value;
+}
+
+#endif  // QT_CONFIG(temporaryfile)

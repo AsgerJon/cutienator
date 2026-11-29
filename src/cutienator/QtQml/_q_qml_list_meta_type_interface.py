@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QQmlListMetaTypeInterface(QtPrivate.QMetaTypeInterface):
   -----------
 
   No function of Qt's QQmlListMetaTypeInterface yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlListMetaTypeInterface that Python can read are attributes, 2 in all:
+  'name', 'valueType'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -80,6 +84,13 @@ class QQmlListMetaTypeInterface(QtPrivate.QMetaTypeInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlListMetaTypeInterface, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  name = Field()
+  valueType = Field()
 
   #  Virtual Variables
 
@@ -87,9 +98,68 @@ class QQmlListMetaTypeInterface(QtPrivate.QMetaTypeInterface):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QQmlListMetaTypeInterface::name' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlListMetaTypeInterface. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray QQmlListMetaTypeInterface::name
+    address = self.uglySide.call(
+        'ritual_get_25QQmlListMetaTypeInterface4name',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @valueType.GET
+  def _getValueType(self) -> Optional[QtPrivate.QMetaTypeInterface]:
+    """
+    Reads Qt's data member 'const QtPrivate::QMetaTypeInterface *
+    QQmlListMetaTypeInterface::valueType'.
+    """
+    #  reads the data member const QtPrivate::QMetaTypeInterface *
+    #      QQmlListMetaTypeInterface::valueType
+    address = self.uglySide.call(
+        'ritual_get_25QQmlListMetaTypeInterface9valueType',
+    )
+    return QtPrivate.QMetaTypeInterface._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QQmlListMetaTypeInterface::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('name', value, QByteArray)
+    #  writes the data member QByteArray QQmlListMetaTypeInterface::name
+    self.uglySide.call(
+        'ritual_set_25QQmlListMetaTypeInterface4name', self._valueOf(value),
+    )
+
+  @valueType.SET
+  def _setValueType(self, value: QtPrivate.QMetaTypeInterface) -> None:
+    """
+    Writes Qt's data member 'const QtPrivate::QMetaTypeInterface *
+    QQmlListMetaTypeInterface::valueType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtPrivate.QMetaTypeInterface, NoneType)):
+      raise TypeException(
+          'valueType', value, QtPrivate.QMetaTypeInterface, NoneType)
+    #  writes the data member const QtPrivate::QMetaTypeInterface *
+    #      QQmlListMetaTypeInterface::valueType
+    self.uglySide.call(
+        'ritual_set_25QQmlListMetaTypeInterface9valueType',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

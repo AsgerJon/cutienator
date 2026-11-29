@@ -13,3 +13,21 @@ void ritual_ZN26QQuick3DPhysicsMeshManagerD1Ev(
     QQuick3DPhysicsMeshManager *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DPhysicsMeshManager::QQuick3DPhysicsMeshManager()
+extern "C" Q_DECL_EXPORT
+QQuick3DPhysicsMeshManager *ritual_ZN26QQuick3DPhysicsMeshManagerC1Ev() {
+  return new QQuick3DPhysicsMeshManager();
+}
+
+//  QQuick3DPhysicsMeshManager::QQuick3DPhysicsMeshManager(const
+//      QQuick3DPhysicsMeshManager &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DPhysicsMeshManager *ritual_ZN26QQuick3DPhysicsMeshManagerC1ERKS_(
+    const QQuick3DPhysicsMeshManager *other) {
+  return new QQuick3DPhysicsMeshManager(*other);
+}

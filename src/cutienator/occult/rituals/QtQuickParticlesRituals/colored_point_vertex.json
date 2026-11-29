@@ -5,6 +5,36 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN18ColoredPointVertexD1Ev": ["nothing", "address"]
+    "ritual_ZN18ColoredPointVertexD1Ev": ["nothing", "address"],
+    "ritual_ZN18ColoredPointVertexC1Ev": ["address"],
+    "ritual_ZN18ColoredPointVertexC1ERKS_": ["address", "address"],
+    "ritual_get_18ColoredPointVertex1x": ["float", "address"],
+    "ritual_set_18ColoredPointVertex1x": ["nothing", "address", "float"],
+    "ritual_get_18ColoredPointVertex1y": ["float", "address"],
+    "ritual_set_18ColoredPointVertex1y": ["nothing", "address", "float"],
+    "ritual_get_18ColoredPointVertex1t": ["float", "address"],
+    "ritual_set_18ColoredPointVertex1t": ["nothing", "address", "float"],
+    "ritual_get_18ColoredPointVertex8lifeSpan": ["float", "address"],
+    "ritual_set_18ColoredPointVertex8lifeSpan": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_18ColoredPointVertex4size": ["float", "address"],
+    "ritual_set_18ColoredPointVertex4size": ["nothing", "address", "float"],
+    "ritual_get_18ColoredPointVertex7endSize": ["float", "address"],
+    "ritual_set_18ColoredPointVertex7endSize": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_18ColoredPointVertex2vx": ["float", "address"],
+    "ritual_set_18ColoredPointVertex2vx": ["nothing", "address", "float"],
+    "ritual_get_18ColoredPointVertex2vy": ["float", "address"],
+    "ritual_set_18ColoredPointVertex2vy": ["nothing", "address", "float"],
+    "ritual_get_18ColoredPointVertex2ax": ["float", "address"],
+    "ritual_set_18ColoredPointVertex2ax": ["nothing", "address", "float"],
+    "ritual_get_18ColoredPointVertex2ay": ["float", "address"],
+    "ritual_set_18ColoredPointVertex2ay": ["nothing", "address", "float"],
+    "ritual_get_18ColoredPointVertex5color": ["address", "address"],
+    "ritual_set_18ColoredPointVertex5color": [
+      "nothing", "address", "address"
+    ]
   }
 }

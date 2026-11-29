@@ -12,7 +12,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +54,8 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 11 names in all: 'defaultParameters', 'swap',
   'fromEncoded', 'isEmpty', 'isValid', 'error', 'errorString', 'isEqual',
   '__eq__', '__ne__', '__rlshift__'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QSslDiffieHellmanParameters that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -231,12 +234,32 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSslDiffieHellmanParameters, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QSslDiffieHellmanParametersPrivate]:
+    """
+    Reads Qt's data member 'QSslDiffieHellmanParametersPrivate *
+    QSslDiffieHellmanParameters::d'.
+    """
+    #  reads the data member QSslDiffieHellmanParametersPrivate *
+    #      QSslDiffieHellmanParameters::d
+    address = self.uglySide.call(
+        'ritual_get_27QSslDiffieHellmanParameters1d',
+    )
+    from . import QSslDiffieHellmanParametersPrivate
+    return QSslDiffieHellmanParametersPrivate._cuteAt(address)
 
   def isEmpty(self) -> bool:
     """
@@ -326,6 +349,23 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QSslDiffieHellmanParametersPrivate) -> None:
+    """
+    Writes Qt's data member 'QSslDiffieHellmanParametersPrivate *
+    QSslDiffieHellmanParameters::d'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSslDiffieHellmanParametersPrivate
+    if not isinstance(value, (QSslDiffieHellmanParametersPrivate, NoneType)):
+      raise TypeException(
+          'd', value, QSslDiffieHellmanParametersPrivate, NoneType)
+    #  writes the data member QSslDiffieHellmanParametersPrivate *
+    #      QSslDiffieHellmanParameters::d
+    self.uglySide.call(
+        'ritual_set_27QSslDiffieHellmanParameters1d', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,6 +373,18 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSslDiffieHellmanParameters:
+    """
+    Gives a new QSslDiffieHellmanParameters made by Qt's copy constructor: a
+    C++ QSslDiffieHellmanParameters of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSslDiffieHellmanParameters(self)
+
+  def __deepcopy__(self, memo: dict) -> QSslDiffieHellmanParameters:
+    """As '__copy__': C++ copies a QSslDiffieHellmanParameters whole."""
+    return QSslDiffieHellmanParameters(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QSslDiffieHellmanParameters) -> bool:

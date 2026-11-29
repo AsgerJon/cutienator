@@ -13,6 +13,18 @@
     ],
     "ritual_ZN21QGeoCoordinatePrivate3getEPK14QGeoCoordinate": [
       "address", "address"
+    ],
+    "ritual_get_21QGeoCoordinatePrivate3lat": ["double", "address"],
+    "ritual_set_21QGeoCoordinatePrivate3lat": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QGeoCoordinatePrivate3lng": ["double", "address"],
+    "ritual_set_21QGeoCoordinatePrivate3lng": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QGeoCoordinatePrivate3alt": ["double", "address"],
+    "ritual_set_21QGeoCoordinatePrivate3alt": [
+      "nothing", "address", "double"
     ]
   }
 }

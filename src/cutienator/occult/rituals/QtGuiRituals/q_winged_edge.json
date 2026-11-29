@@ -37,6 +37,10 @@
     ],
     "ritual_ZNK11QWingedEdge5deltaEiii": [
       "double", "address", "int", "int", "int"
+    ],
+    "ritual_get_11QWingedEdge13m_splitPoints": ["address", "address"],
+    "ritual_set_11QWingedEdge13m_splitPoints": [
+      "nothing", "address", "address"
     ]
   }
 }

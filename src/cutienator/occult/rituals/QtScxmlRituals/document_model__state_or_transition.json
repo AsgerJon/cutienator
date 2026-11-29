@@ -10,6 +10,19 @@
     ],
     "ritual_take_DocumentModel_StateOrTransition": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_list_make_DocumentModel__StateOrTransition_ptr": ["address"],
+    "ritual_list_add_DocumentModel__StateOrTransition_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_DocumentModel__StateOrTransition_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_DocumentModel__StateOrTransition_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_DocumentModel__StateOrTransition_ptr": [
+      "nothing", "address"
     ]
   }
 }

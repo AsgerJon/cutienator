@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -45,8 +48,10 @@ class QQmlDelegateModelGroupEmitter(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlDelegateModelGroupEmitter that has a ritual and
   that Python can call so far, 4 names in all: 'emitModelUpdated',
-  'createdPackage', 'initPackage', 'destroyingPackage'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'createdPackage', 'initPackage', 'destroyingPackage'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlDelegateModelGroupEmitter that Python can read are attributes, 1 in
+  all: 'emitterNode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -131,6 +136,12 @@ class QQmlDelegateModelGroupEmitter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDelegateModelGroupEmitter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  emitterNode = Field()
 
   #  Virtual Variables
 
@@ -138,9 +149,45 @@ class QQmlDelegateModelGroupEmitter(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @emitterNode.GET
+  def _getEmitterNode(self) -> QIntrusiveListNode:
+    """
+    Reads Qt's data member 'QIntrusiveListNode
+    QQmlDelegateModelGroupEmitter::emitterNode' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlDelegateModelGroupEmitter. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QIntrusiveListNode
+    #      QQmlDelegateModelGroupEmitter::emitterNode
+    address = self._callAs(
+        'QQmlDelegateModelGroupEmitter',
+        'ritual_get_29QQmlDelegateModelGroupEmitter11emitterNode',
+    )
+    from ..QtQml import QIntrusiveListNode
+    return QIntrusiveListNode._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @emitterNode.SET
+  def _setEmitterNode(self, value: QIntrusiveListNode) -> None:
+    """
+    Writes Qt's data member 'QIntrusiveListNode
+    QQmlDelegateModelGroupEmitter::emitterNode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QIntrusiveListNode
+    if not isinstance(value, QIntrusiveListNode):
+      raise TypeException('emitterNode', value, QIntrusiveListNode)
+    #  writes the data member QIntrusiveListNode
+    #      QQmlDelegateModelGroupEmitter::emitterNode
+    self._callAs(
+        'QQmlDelegateModelGroupEmitter',
+        'ritual_set_29QQmlDelegateModelGroupEmitter11emitterNode',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +200,21 @@ class QQmlDelegateModelGroupEmitter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlDelegateModelGroupEmitter::QQmlDelegateModelGroupEmitter()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatemodelgroupemitter.html
+    """
+    #  QQmlDelegateModelGroupEmitter::QQmlDelegateModelGroupEmitter()
+    self._noteCreation(QQmlDelegateModelGroupEmitter, lambda: Rituals.call(
+        'ritual_ZN29QQmlDelegateModelGroupEmitterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

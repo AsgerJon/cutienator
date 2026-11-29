@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QSGGuiThreadShaderEffectManager
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,8 +53,10 @@ class QSGRhiGuiThreadShaderEffectManager(QSGGuiThreadShaderEffectManager):
   Every function of Qt's QSGRhiGuiThreadShaderEffectManager that has a ritual
   and that Python can call so far, 5 names in all:
   'hasSeparateSamplerAndTextureObjects', 'log', 'status',
-  'prepareShaderCode', 'reflect'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'prepareShaderCode', 'reflect'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QSGRhiGuiThreadShaderEffectManager
+  that Python can read are attributes, 2 in all: 'm_status',
+  'm_fileSelector'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -86,12 +91,45 @@ class QSGRhiGuiThreadShaderEffectManager(QSGGuiThreadShaderEffectManager):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRhiGuiThreadShaderEffectManager, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_status = Field()
+  m_fileSelector = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_status.GET
+  def _getM_status(self) -> QSGGuiThreadShaderEffectManager.Status:
+    """
+    Reads Qt's data member 'QSGGuiThreadShaderEffectManager::Status
+    QSGRhiGuiThreadShaderEffectManager::m_status'.
+    """
+    #  reads the data member Status
+    #      QSGRhiGuiThreadShaderEffectManager::m_status
+    return QSGGuiThreadShaderEffectManager.Status(self.uglySide.call(
+        'ritual_get_34QSGRhiGuiThreadShaderEffectManager8m_status',
+    ))
+
+  @m_fileSelector.GET
+  def _getM_fileSelector(self) -> Optional[QFileSelector]:
+    """
+    Reads Qt's data member 'QFileSelector *
+    QSGRhiGuiThreadShaderEffectManager::m_fileSelector'.
+    """
+    #  reads the data member QFileSelector *
+    #      QSGRhiGuiThreadShaderEffectManager::m_fileSelector
+    address = self.uglySide.call(
+        'ritual_get_34QSGRhiGuiThreadShaderEffectManager14m_fileSelector',
+    )
+    from ..QtCore import QFileSelector
+    return QFileSelector._cuteAt(address)
 
   def hasSeparateSamplerAndTextureObjects(self) -> bool:
     """
@@ -157,6 +195,43 @@ class QSGRhiGuiThreadShaderEffectManager(QSGGuiThreadShaderEffectManager):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_status.SET
+  def _setM_status(
+      self,
+      value: QSGGuiThreadShaderEffectManager.Status,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSGGuiThreadShaderEffectManager::Status
+    QSGRhiGuiThreadShaderEffectManager::m_status'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGGuiThreadShaderEffectManager.Status):
+      raise TypeException(
+          'm_status', value, QSGGuiThreadShaderEffectManager.Status)
+    #  writes the data member Status
+    #      QSGRhiGuiThreadShaderEffectManager::m_status
+    self.uglySide.call(
+        'ritual_set_34QSGRhiGuiThreadShaderEffectManager8m_status',
+        value.value,
+    )
+
+  @m_fileSelector.SET
+  def _setM_fileSelector(self, value: QFileSelector) -> None:
+    """
+    Writes Qt's data member 'QFileSelector *
+    QSGRhiGuiThreadShaderEffectManager::m_fileSelector'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QFileSelector
+    if not isinstance(value, (QFileSelector, NoneType)):
+      raise TypeException('m_fileSelector', value, QFileSelector, NoneType)
+    #  writes the data member QFileSelector *
+    #      QSGRhiGuiThreadShaderEffectManager::m_fileSelector
+    self.uglySide.call(
+        'ritual_set_34QSGRhiGuiThreadShaderEffectManager14m_fileSelector',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,6 +243,23 @@ class QSGRhiGuiThreadShaderEffectManager(QSGGuiThreadShaderEffectManager):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGRhiGuiThreadShaderEffectManager::QSGRhiGuiThreadShaderEffectManager(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhiguithreadshadereffectmanager.html
+    """
+    #  QSGRhiGuiThreadShaderEffectManager::
+    #      QSGRhiGuiThreadShaderEffectManager()
+    self._noteCreation(
+        QSGRhiGuiThreadShaderEffectManager, lambda: Rituals.call(
+            'ritual_ZN34QSGRhiGuiThreadShaderEffectManagerC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

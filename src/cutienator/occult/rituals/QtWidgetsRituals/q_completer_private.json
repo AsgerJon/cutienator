@@ -28,6 +28,46 @@
       "nothing", "address", "address", "bool"
     ],
     "ritual_ZN17QCompleterPrivate3getEP10QCompleter": ["address", "address"],
-    "ritual_ZN17QCompleterPrivate3getEPK10QCompleter": ["address", "address"]
+    "ritual_ZN17QCompleterPrivate3getEPK10QCompleter": ["address", "address"],
+    "ritual_get_17QCompleterPrivate5proxy": ["address", "address"],
+    "ritual_set_17QCompleterPrivate5proxy": ["nothing", "address", "address"],
+    "ritual_get_17QCompleterPrivate5popup": ["address", "address"],
+    "ritual_set_17QCompleterPrivate5popup": ["nothing", "address", "address"],
+    "ritual_get_17QCompleterPrivate4mode": ["int", "address"],
+    "ritual_set_17QCompleterPrivate4mode": ["nothing", "address", "int"],
+    "ritual_get_17QCompleterPrivate10filterMode": ["int", "address"],
+    "ritual_set_17QCompleterPrivate10filterMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QCompleterPrivate6prefix": ["text", "address"],
+    "ritual_set_17QCompleterPrivate6prefix": ["nothing", "address", "text"],
+    "ritual_get_17QCompleterPrivate2cs": ["int", "address"],
+    "ritual_set_17QCompleterPrivate2cs": ["nothing", "address", "int"],
+    "ritual_get_17QCompleterPrivate4role": ["int", "address"],
+    "ritual_set_17QCompleterPrivate4role": ["nothing", "address", "int"],
+    "ritual_get_17QCompleterPrivate6column": ["int", "address"],
+    "ritual_set_17QCompleterPrivate6column": ["nothing", "address", "int"],
+    "ritual_get_17QCompleterPrivate15maxVisibleItems": ["int", "address"],
+    "ritual_set_17QCompleterPrivate15maxVisibleItems": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QCompleterPrivate7sorting": ["int", "address"],
+    "ritual_set_17QCompleterPrivate7sorting": ["nothing", "address", "int"],
+    "ritual_get_17QCompleterPrivate4wrap": ["bool", "address"],
+    "ritual_set_17QCompleterPrivate4wrap": ["nothing", "address", "bool"],
+    "ritual_get_17QCompleterPrivate11eatFocusOut": ["bool", "address"],
+    "ritual_set_17QCompleterPrivate11eatFocusOut": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QCompleterPrivate9popupRect": ["address", "address"],
+    "ritual_set_17QCompleterPrivate9popupRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QCompleterPrivate20hiddenBecauseNoMatch": [
+      "bool", "address"
+    ],
+    "ritual_set_17QCompleterPrivate20hiddenBecauseNoMatch": [
+      "nothing", "address", "bool"
+    ]
   }
 }

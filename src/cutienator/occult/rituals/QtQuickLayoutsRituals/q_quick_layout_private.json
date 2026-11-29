@@ -13,6 +13,32 @@
     ],
     "ritual_take_QQuickLayoutPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_19QQuickLayoutPrivate7m_dirty": ["unsigned int", "address"],
+    "ritual_set_19QQuickLayoutPrivate7m_dirty": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QQuickLayoutPrivate18m_dirtyArrangement": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QQuickLayoutPrivate18m_dirtyArrangement": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QQuickLayoutPrivate9m_isReady": ["unsigned int", "address"],
+    "ritual_set_19QQuickLayoutPrivate9m_isReady": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QQuickLayoutPrivate18m_disableRearrange": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QQuickLayoutPrivate18m_disableRearrange": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QQuickLayoutPrivate24m_hasItemChangeListeners": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QQuickLayoutPrivate24m_hasItemChangeListeners": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

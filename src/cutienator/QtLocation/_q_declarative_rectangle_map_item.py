@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -69,7 +71,10 @@ class QDeclarativeRectangleMapItem(QDeclarativeGeoMapItemBase):
   'setGeoShape', 'topLeftChanged', 'bottomRightChanged', 'colorChanged',
   'geometryChange', 'updatePolish', 'markSourceDirtyAndUpdate',
   'onLinePropertiesChanged', 'afterViewportChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativeRectangleMapItem that Python can read are attributes, 3 in all:
+  'm_rectangle', 'm_color', 'm_updatingGeometry'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -169,12 +174,64 @@ class QDeclarativeRectangleMapItem(QDeclarativeGeoMapItemBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeRectangleMapItem, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_rectangle = Field()
+  m_color = Field()
+  m_updatingGeometry = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rectangle.GET
+  def _getM_rectangle(self) -> QGeoRectangle:
+    """
+    Reads Qt's data member 'QGeoRectangle
+    QDeclarativeRectangleMapItem::m_rectangle' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeRectangleMapItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QGeoRectangle
+    #      QDeclarativeRectangleMapItem::m_rectangle
+    address = self.uglySide.call(
+        'ritual_get_28QDeclarativeRectangleMapItem11m_rectangle',
+    )
+    from ..QtPositioning import QGeoRectangle
+    return QGeoRectangle._cuteInside(address, self)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QDeclarativeRectangleMapItem::m_color' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativeRectangleMapItem. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QColor QDeclarativeRectangleMapItem::m_color
+    address = self.uglySide.call(
+        'ritual_get_28QDeclarativeRectangleMapItem7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_updatingGeometry.GET
+  def _getM_updatingGeometry(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDeclarativeRectangleMapItem::m_updatingGeometry'.
+    """
+    #  reads the data member bool
+    #      QDeclarativeRectangleMapItem::m_updatingGeometry
+    return self.uglySide.call(
+        'ritual_get_28QDeclarativeRectangleMapItem18m_updatingGeometry',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -267,6 +324,54 @@ class QDeclarativeRectangleMapItem(QDeclarativeGeoMapItemBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rectangle.SET
+  def _setM_rectangle(self, value: QGeoRectangle) -> None:
+    """
+    Writes Qt's data member 'QGeoRectangle
+    QDeclarativeRectangleMapItem::m_rectangle'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoRectangle
+    if not isinstance(value, QGeoRectangle):
+      raise TypeException('m_rectangle', value, QGeoRectangle)
+    #  writes the data member QGeoRectangle
+    #      QDeclarativeRectangleMapItem::m_rectangle
+    self.uglySide.call(
+        'ritual_set_28QDeclarativeRectangleMapItem11m_rectangle',
+        self._valueOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QDeclarativeRectangleMapItem::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QDeclarativeRectangleMapItem::m_color
+    self.uglySide.call(
+        'ritual_set_28QDeclarativeRectangleMapItem7m_color',
+        self._valueOf(value),
+    )
+
+  @m_updatingGeometry.SET
+  def _setM_updatingGeometry(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDeclarativeRectangleMapItem::m_updatingGeometry'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_updatingGeometry', value, bool)
+    #  writes the data member bool
+    #      QDeclarativeRectangleMapItem::m_updatingGeometry
+    self.uglySide.call(
+        'ritual_set_28QDeclarativeRectangleMapItem18m_updatingGeometry',
+        value,
+    )
 
   @overload(QDeclarativeGeoMap, QGeoMap)
   @overload(QDeclarativeGeoMap, NoneType)

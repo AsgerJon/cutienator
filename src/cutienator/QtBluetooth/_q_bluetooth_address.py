@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QBluetoothAddress that has a ritual and that Python
   can call so far, 9 names in all: 'isNull', 'clear', '__lt__', '__eq__',
   '__ne__', 'toUInt64', 'toString', '__rlshift__', 'streamingOperator'. It
-  can be made from Python, in 4 ways; see '__init__'.
+  can be made from Python, in 4 ways; see '__init__'. The data members of
+  Qt's QBluetoothAddress that Python can read are attributes, 1 in all:
+  'm_address'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,12 +131,26 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBluetoothAddress, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_address = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_address.GET
+  def _getM_address(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QBluetoothAddress::m_address'.
+    """
+    #  reads the data member quint64 QBluetoothAddress::m_address
+    return self.uglySide.call('ritual_get_17QBluetoothAddress9m_address')
 
   def isNull(self) -> bool:
     """
@@ -171,6 +189,17 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_address.SET
+  def _setM_address(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QBluetoothAddress::m_address'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_address', value, int)
+    #  writes the data member quint64 QBluetoothAddress::m_address
+    self.uglySide.call('ritual_set_17QBluetoothAddress9m_address', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +207,18 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QBluetoothAddress:
+    """
+    Gives a new QBluetoothAddress made by Qt's copy constructor: a C++
+    QBluetoothAddress of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QBluetoothAddress(self)
+
+  def __deepcopy__(self, memo: dict) -> QBluetoothAddress:
+    """As '__copy__': C++ copies a QBluetoothAddress whole."""
+    return QBluetoothAddress(self)
 
   @overload(THIS)
   def __lt__(self, b: QBluetoothAddress) -> bool:

@@ -63,3 +63,87 @@ void ritual_ZN24QQmlVMEVariantQObjectPtrD1Ev(
     QQmlVMEVariantQObjectPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQmlVMEVariantQObjectPtr::QQmlVMEVariantQObjectPtr(const
+//      QQmlVMEVariantQObjectPtr &other)
+extern "C" Q_DECL_EXPORT
+QQmlVMEVariantQObjectPtr *ritual_ZN24QQmlVMEVariantQObjectPtrC1ERKS_(
+    const QQmlVMEVariantQObjectPtr *other) {
+  return new QQmlVMEVariantQObjectPtr(*other);
+}
+
+//  reads the data member QQmlVMEMetaObject *
+//      QQmlVMEVariantQObjectPtr::m_target
+extern "C" Q_DECL_EXPORT
+QQmlVMEMetaObject *ritual_get_24QQmlVMEVariantQObjectPtr8m_target(
+    QQmlVMEVariantQObjectPtr *self) {
+  return self->m_target;
+}
+
+//  writes the data member QQmlVMEMetaObject *
+//      QQmlVMEVariantQObjectPtr::m_target
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlVMEVariantQObjectPtr8m_target(
+    QQmlVMEVariantQObjectPtr *self,
+    QQmlVMEMetaObject *value) {
+  self->m_target = value;
+}
+
+//  reads the data member int QQmlVMEVariantQObjectPtr::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQmlVMEVariantQObjectPtr7m_index(
+    QQmlVMEVariantQObjectPtr *self) {
+  return self->m_index;
+}
+
+//  writes the data member int QQmlVMEVariantQObjectPtr::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlVMEVariantQObjectPtr7m_index(
+    QQmlVMEVariantQObjectPtr *self,
+    int value) {
+  self->m_index = value;
+}
+
+//  QList<QQmlVMEVariantQObjectPtr *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlVMEVariantQObjectPtr *> *ritual_list_make_QQmlVMEVariantQObjectPtr_ptr() {
+  return new QList<QQmlVMEVariantQObjectPtr *>();
+}
+
+//  void QList<QQmlVMEVariantQObjectPtr *>::append(const
+//      QQmlVMEVariantQObjectPtr * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlVMEVariantQObjectPtr_ptr(
+    QList<QQmlVMEVariantQObjectPtr *> *self,
+    QQmlVMEVariantQObjectPtr *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQmlVMEVariantQObjectPtr *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlVMEVariantQObjectPtr_ptr(
+    const QList<QQmlVMEVariantQObjectPtr *> *self) {
+  return self->size();
+}
+
+//  const QQmlVMEVariantQObjectPtr * &QList<QQmlVMEVariantQObjectPtr
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQmlVMEVariantQObjectPtr *ritual_list_at_QQmlVMEVariantQObjectPtr_ptr(
+    const QList<QQmlVMEVariantQObjectPtr *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQmlVMEVariantQObjectPtr *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlVMEVariantQObjectPtr_ptr(
+    QList<QQmlVMEVariantQObjectPtr *> *self) {
+  delete self;
+}

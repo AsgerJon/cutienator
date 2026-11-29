@@ -36,6 +36,7 @@
     "ritual_own_ZNK16QPlatformMenuBar12parentWindowEv": [
       "address", "address"
     ],
-    "ritual_own_ZNK16QPlatformMenuBar10createMenuEv": ["address", "address"]
+    "ritual_own_ZNK16QPlatformMenuBar10createMenuEv": ["address", "address"],
+    "ritual_ZN16QPlatformMenuBarC1Ev": ["address"]
   }
 }

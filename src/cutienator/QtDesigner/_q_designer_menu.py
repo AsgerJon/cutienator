@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -87,7 +89,12 @@ class QDesignerMenu(QMenu):
   'hideSubMenu', 'canCreateSubMenu', 'findRootMenu', 'findActivatedMenu',
   'subMenuPixmapRect', 'hasSubMenuPixmap', 'selectCurrentAction',
   'hideSubMenuOnCursorKey', 'showSubMenuOnCursorKey'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QDesignerMenu
+  that Python can read are attributes, 11 in all: 'm_subMenuPixmap',
+  'm_startPosition', 'm_currentIndex', 'm_addItem', 'm_addSeparator',
+  'm_showSubMenuTimer', 'm_deactivateWindowTimer', 'm_adjustSizeTimer',
+  'm_editor', 'm_dragging', 'm_lastSubMenuIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -225,12 +232,149 @@ class QDesignerMenu(QMenu):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDesignerMenu, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_subMenuPixmap = Field()
+  m_startPosition = Field()
+  m_currentIndex = Field()
+  m_addItem = Field()
+  m_addSeparator = Field()
+  m_showSubMenuTimer = Field()
+  m_deactivateWindowTimer = Field()
+  m_adjustSizeTimer = Field()
+  m_editor = Field()
+  m_dragging = Field()
+  m_lastSubMenuIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_subMenuPixmap.GET
+  def _getM_subMenuPixmap(self) -> QPixmap:
+    """
+    Reads Qt's data member 'QPixmap QDesignerMenu::m_subMenuPixmap'.
+    """
+    #  reads the data member const QPixmap QDesignerMenu::m_subMenuPixmap
+    address = self.uglySide.call(
+        'ritual_get_13QDesignerMenu15m_subMenuPixmap',
+    )
+    from ..QtGui import QPixmap
+    return QPixmap._cuteOwning(address)
+
+  @m_startPosition.GET
+  def _getM_startPosition(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QDesignerMenu::m_startPosition' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QDesignerMenu. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint QDesignerMenu::m_startPosition
+    address = self.uglySide.call(
+        'ritual_get_13QDesignerMenu15m_startPosition',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_currentIndex.GET
+  def _getM_currentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QDesignerMenu::m_currentIndex'.
+    """
+    #  reads the data member int QDesignerMenu::m_currentIndex
+    return self.uglySide.call('ritual_get_13QDesignerMenu14m_currentIndex')
+
+  @m_addItem.GET
+  def _getM_addItem(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QDesignerMenu::m_addItem'.
+    """
+    #  reads the data member QAction * QDesignerMenu::m_addItem
+    address = self.uglySide.call('ritual_get_13QDesignerMenu9m_addItem')
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_addSeparator.GET
+  def _getM_addSeparator(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QDesignerMenu::m_addSeparator'.
+    """
+    #  reads the data member QAction * QDesignerMenu::m_addSeparator
+    address = self.uglySide.call(
+        'ritual_get_13QDesignerMenu14m_addSeparator',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_showSubMenuTimer.GET
+  def _getM_showSubMenuTimer(self) -> Optional[QTimer]:
+    """
+    Reads Qt's data member 'QTimer * QDesignerMenu::m_showSubMenuTimer'.
+    """
+    #  reads the data member QTimer * QDesignerMenu::m_showSubMenuTimer
+    address = self.uglySide.call(
+        'ritual_get_13QDesignerMenu18m_showSubMenuTimer',
+    )
+    from ..QtCore import QTimer
+    return QTimer._cuteAt(address)
+
+  @m_deactivateWindowTimer.GET
+  def _getM_deactivateWindowTimer(self) -> Optional[QTimer]:
+    """
+    Reads Qt's data member 'QTimer * QDesignerMenu::m_deactivateWindowTimer'.
+    """
+    #  reads the data member QTimer * QDesignerMenu::m_deactivateWindowTimer
+    address = self.uglySide.call(
+        'ritual_get_13QDesignerMenu23m_deactivateWindowTimer',
+    )
+    from ..QtCore import QTimer
+    return QTimer._cuteAt(address)
+
+  @m_adjustSizeTimer.GET
+  def _getM_adjustSizeTimer(self) -> Optional[QTimer]:
+    """
+    Reads Qt's data member 'QTimer * QDesignerMenu::m_adjustSizeTimer'.
+    """
+    #  reads the data member QTimer * QDesignerMenu::m_adjustSizeTimer
+    address = self.uglySide.call(
+        'ritual_get_13QDesignerMenu17m_adjustSizeTimer',
+    )
+    from ..QtCore import QTimer
+    return QTimer._cuteAt(address)
+
+  @m_editor.GET
+  def _getM_editor(self) -> Optional[qdesigner_internal.MenuActionLineEdit]:
+    """
+    Reads Qt's data member 'qdesigner_internal::MenuActionLineEdit *
+    QDesignerMenu::m_editor'.
+    """
+    #  reads the data member qdesigner_internal::MenuActionLineEdit *
+    #      QDesignerMenu::m_editor
+    address = self.uglySide.call('ritual_get_13QDesignerMenu8m_editor')
+    return qdesigner_internal.MenuActionLineEdit._cuteAt(address)
+
+  @m_dragging.GET
+  def _getM_dragging(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDesignerMenu::m_dragging'.
+    """
+    #  reads the data member bool QDesignerMenu::m_dragging
+    return self.uglySide.call('ritual_get_13QDesignerMenu10m_dragging')
+
+  @m_lastSubMenuIndex.GET
+  def _getM_lastSubMenuIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QDesignerMenu::m_lastSubMenuIndex'.
+    """
+    #  reads the data member int QDesignerMenu::m_lastSubMenuIndex
+    return self.uglySide.call(
+        'ritual_get_13QDesignerMenu18m_lastSubMenuIndex',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -540,6 +684,148 @@ class QDesignerMenu(QMenu):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_startPosition.SET
+  def _setM_startPosition(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QDesignerMenu::m_startPosition'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_startPosition', value, QPoint)
+    #  writes the data member QPoint QDesignerMenu::m_startPosition
+    self.uglySide.call(
+        'ritual_set_13QDesignerMenu15m_startPosition', self._valueOf(value),
+    )
+
+  @m_currentIndex.SET
+  def _setM_currentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDesignerMenu::m_currentIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentIndex', value, int)
+    #  writes the data member int QDesignerMenu::m_currentIndex
+    self.uglySide.call('ritual_set_13QDesignerMenu14m_currentIndex', value)
+
+  @m_addItem.SET
+  def _setM_addItem(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QDesignerMenu::m_addItem'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_addItem', value, QAction, NoneType)
+    #  writes the data member QAction * QDesignerMenu::m_addItem
+    self.uglySide.call(
+        'ritual_set_13QDesignerMenu9m_addItem', self._addressOf(value),
+    )
+
+  @m_addSeparator.SET
+  def _setM_addSeparator(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QDesignerMenu::m_addSeparator'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_addSeparator', value, QAction, NoneType)
+    #  writes the data member QAction * QDesignerMenu::m_addSeparator
+    self.uglySide.call(
+        'ritual_set_13QDesignerMenu14m_addSeparator', self._addressOf(value),
+    )
+
+  @m_showSubMenuTimer.SET
+  def _setM_showSubMenuTimer(self, value: QTimer) -> None:
+    """
+    Writes Qt's data member 'QTimer * QDesignerMenu::m_showSubMenuTimer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTimer
+    if not isinstance(value, (QTimer, NoneType)):
+      raise TypeException('m_showSubMenuTimer', value, QTimer, NoneType)
+    #  writes the data member QTimer * QDesignerMenu::m_showSubMenuTimer
+    self.uglySide.call(
+        'ritual_set_13QDesignerMenu18m_showSubMenuTimer',
+        self._addressOf(value),
+    )
+
+  @m_deactivateWindowTimer.SET
+  def _setM_deactivateWindowTimer(self, value: QTimer) -> None:
+    """
+    Writes Qt's data member 'QTimer *
+    QDesignerMenu::m_deactivateWindowTimer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTimer
+    if not isinstance(value, (QTimer, NoneType)):
+      raise TypeException('m_deactivateWindowTimer', value, QTimer, NoneType)
+    #  writes the data member QTimer * QDesignerMenu::m_deactivateWindowTimer
+    self.uglySide.call(
+        'ritual_set_13QDesignerMenu23m_deactivateWindowTimer',
+        self._addressOf(value),
+    )
+
+  @m_adjustSizeTimer.SET
+  def _setM_adjustSizeTimer(self, value: QTimer) -> None:
+    """
+    Writes Qt's data member 'QTimer * QDesignerMenu::m_adjustSizeTimer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTimer
+    if not isinstance(value, (QTimer, NoneType)):
+      raise TypeException('m_adjustSizeTimer', value, QTimer, NoneType)
+    #  writes the data member QTimer * QDesignerMenu::m_adjustSizeTimer
+    self.uglySide.call(
+        'ritual_set_13QDesignerMenu17m_adjustSizeTimer',
+        self._addressOf(value),
+    )
+
+  @m_editor.SET
+  def _setM_editor(
+      self,
+      value: qdesigner_internal.MenuActionLineEdit,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::MenuActionLineEdit *
+    QDesignerMenu::m_editor'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.MenuActionLineEdit, NoneType)):
+      raise TypeException(
+          'm_editor', value, qdesigner_internal.MenuActionLineEdit, NoneType)
+    #  writes the data member qdesigner_internal::MenuActionLineEdit *
+    #      QDesignerMenu::m_editor
+    self.uglySide.call(
+        'ritual_set_13QDesignerMenu8m_editor', self._addressOf(value),
+    )
+
+  @m_dragging.SET
+  def _setM_dragging(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDesignerMenu::m_dragging'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dragging', value, bool)
+    #  writes the data member bool QDesignerMenu::m_dragging
+    self.uglySide.call('ritual_set_13QDesignerMenu10m_dragging', value)
+
+  @m_lastSubMenuIndex.SET
+  def _setM_lastSubMenuIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDesignerMenu::m_lastSubMenuIndex'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastSubMenuIndex', value, int)
+    #  writes the data member int QDesignerMenu::m_lastSubMenuIndex
+    self.uglySide.call(
+        'ritual_set_13QDesignerMenu18m_lastSubMenuIndex', value,
+    )
 
   @overload(bool)
   def setVisible(self, visible: bool) -> None:

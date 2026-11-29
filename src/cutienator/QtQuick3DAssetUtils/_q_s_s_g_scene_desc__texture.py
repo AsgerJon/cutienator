@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -49,7 +50,7 @@ class Texture(QSSGSceneDesc.Node):
   -----------
 
   No function of Qt's QSSGSceneDesc::Texture yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,6 +113,18 @@ class Texture(QSSGSceneDesc.Node):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Texture:
+    """
+    Gives a new QSSGSceneDesc::Texture made by Qt's copy constructor: a C++
+    QSSGSceneDesc::Texture of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Texture(self)
+
+  def __deepcopy__(self, memo: dict) -> Texture:
+    """As '__copy__': C++ copies a QSSGSceneDesc::Texture whole."""
+    return Texture(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +162,26 @@ class Texture(QSSGSceneDesc.Node):
         'ritual_ZN13QSSGSceneDesc7TextureC1EN21QSSGRenderGraphObject4TypeER'
         'K10QByteArray',
         rt.value, self._valueOf(name),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Texture) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGSceneDesc::Texture::Texture(const
+    QSSGSceneDesc::Texture &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgscenedesc-texture.html#Texture
+
+    Parameters
+    ----------
+
+    other : Texture
+      Passed on as a value: Qt reads the C++ QSSGSceneDesc::Texture, which
+      stays Python's own.
+    """
+    #  QSSGSceneDesc::Texture::Texture(const QSSGSceneDesc::Texture &other)
+    self._noteCreation(Texture, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc7TextureC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

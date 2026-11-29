@@ -11,10 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -46,7 +49,11 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
   'childCount', 'childAtIndex', 'firstChild', 'lastChild', 'nextSibling',
   'previousSibling', 'type', 'clearDirty', 'markDirty', 'dirtyState',
   'isSubtreeBlocked', 'flags', 'setFlag', 'setFlags', 'preprocess', 'init',
-  'destroy'. It can be made from Python, in 3 ways; see '__init__'.
+  'destroy'. It can be made from Python, in 3 ways; see '__init__'. The data
+  members of Qt's QSGNode that Python can read are attributes, 8 in all:
+  'm_parent', 'm_type', 'm_firstChild', 'm_lastChild', 'm_nextSibling',
+  'm_previousSibling', 'm_subtreeRenderableCount', 'm_nodeFlags'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -161,12 +168,102 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGNode, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_parent = Field()
+  m_type = Field()
+  m_firstChild = Field()
+  m_lastChild = Field()
+  m_nextSibling = Field()
+  m_previousSibling = Field()
+  m_subtreeRenderableCount = Field()
+  m_nodeFlags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parent.GET
+  def _getM_parent(self) -> Optional[QSGNode]:
+    """
+    Reads Qt's data member 'QSGNode * QSGNode::m_parent'.
+    """
+    #  reads the data member QSGNode * QSGNode::m_parent
+    address = self._callAs('QSGNode', 'ritual_get_7QSGNode8m_parent')
+    return QSGNode._cuteAt(address)
+
+  @m_type.GET
+  def _getM_type(self) -> NodeType:
+    """
+    Reads Qt's data member 'QSGNode::NodeType QSGNode::m_type'.
+    """
+    #  reads the data member NodeType QSGNode::m_type
+    return QSGNode.NodeType(self._callAs(
+        'QSGNode', 'ritual_get_7QSGNode6m_type',
+    ))
+
+  @m_firstChild.GET
+  def _getM_firstChild(self) -> Optional[QSGNode]:
+    """
+    Reads Qt's data member 'QSGNode * QSGNode::m_firstChild'.
+    """
+    #  reads the data member QSGNode * QSGNode::m_firstChild
+    address = self._callAs('QSGNode', 'ritual_get_7QSGNode12m_firstChild')
+    return QSGNode._cuteAt(address)
+
+  @m_lastChild.GET
+  def _getM_lastChild(self) -> Optional[QSGNode]:
+    """
+    Reads Qt's data member 'QSGNode * QSGNode::m_lastChild'.
+    """
+    #  reads the data member QSGNode * QSGNode::m_lastChild
+    address = self._callAs('QSGNode', 'ritual_get_7QSGNode11m_lastChild')
+    return QSGNode._cuteAt(address)
+
+  @m_nextSibling.GET
+  def _getM_nextSibling(self) -> Optional[QSGNode]:
+    """
+    Reads Qt's data member 'QSGNode * QSGNode::m_nextSibling'.
+    """
+    #  reads the data member QSGNode * QSGNode::m_nextSibling
+    address = self._callAs('QSGNode', 'ritual_get_7QSGNode13m_nextSibling')
+    return QSGNode._cuteAt(address)
+
+  @m_previousSibling.GET
+  def _getM_previousSibling(self) -> Optional[QSGNode]:
+    """
+    Reads Qt's data member 'QSGNode * QSGNode::m_previousSibling'.
+    """
+    #  reads the data member QSGNode * QSGNode::m_previousSibling
+    address = self._callAs(
+        'QSGNode', 'ritual_get_7QSGNode17m_previousSibling',
+    )
+    return QSGNode._cuteAt(address)
+
+  @m_subtreeRenderableCount.GET
+  def _getM_subtreeRenderableCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSGNode::m_subtreeRenderableCount'.
+    """
+    #  reads the data member int QSGNode::m_subtreeRenderableCount
+    return self._callAs(
+        'QSGNode', 'ritual_get_7QSGNode24m_subtreeRenderableCount',
+    )
+
+  @m_nodeFlags.GET
+  def _getM_nodeFlags(self) -> Flags:
+    """
+    Reads Qt's data member 'QSGNode::Flags QSGNode::m_nodeFlags'.
+    """
+    #  reads the data member Flags QSGNode::m_nodeFlags
+    return QSGNode.Flags(self._callAs(
+        'QSGNode', 'ritual_get_7QSGNode11m_nodeFlags',
+    ))
 
   def parent(self) -> Optional[QSGNode]:
     """
@@ -357,6 +454,111 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parent.SET
+  def _setM_parent(self, value: QSGNode) -> None:
+    """
+    Writes Qt's data member 'QSGNode * QSGNode::m_parent'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGNode, NoneType)):
+      raise TypeException('m_parent', value, QSGNode, NoneType)
+    #  writes the data member QSGNode * QSGNode::m_parent
+    self._callAs(
+        'QSGNode', 'ritual_set_7QSGNode8m_parent',
+        self._addressOf(value, 'QSGNode'),
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: NodeType) -> None:
+    """
+    Writes Qt's data member 'QSGNode::NodeType QSGNode::m_type'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGNode.NodeType):
+      raise TypeException('m_type', value, QSGNode.NodeType)
+    #  writes the data member NodeType QSGNode::m_type
+    self._callAs('QSGNode', 'ritual_set_7QSGNode6m_type', value.value)
+
+  @m_firstChild.SET
+  def _setM_firstChild(self, value: QSGNode) -> None:
+    """
+    Writes Qt's data member 'QSGNode * QSGNode::m_firstChild'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGNode, NoneType)):
+      raise TypeException('m_firstChild', value, QSGNode, NoneType)
+    #  writes the data member QSGNode * QSGNode::m_firstChild
+    self._callAs(
+        'QSGNode', 'ritual_set_7QSGNode12m_firstChild',
+        self._addressOf(value, 'QSGNode'),
+    )
+
+  @m_lastChild.SET
+  def _setM_lastChild(self, value: QSGNode) -> None:
+    """
+    Writes Qt's data member 'QSGNode * QSGNode::m_lastChild'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGNode, NoneType)):
+      raise TypeException('m_lastChild', value, QSGNode, NoneType)
+    #  writes the data member QSGNode * QSGNode::m_lastChild
+    self._callAs(
+        'QSGNode', 'ritual_set_7QSGNode11m_lastChild',
+        self._addressOf(value, 'QSGNode'),
+    )
+
+  @m_nextSibling.SET
+  def _setM_nextSibling(self, value: QSGNode) -> None:
+    """
+    Writes Qt's data member 'QSGNode * QSGNode::m_nextSibling'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGNode, NoneType)):
+      raise TypeException('m_nextSibling', value, QSGNode, NoneType)
+    #  writes the data member QSGNode * QSGNode::m_nextSibling
+    self._callAs(
+        'QSGNode', 'ritual_set_7QSGNode13m_nextSibling',
+        self._addressOf(value, 'QSGNode'),
+    )
+
+  @m_previousSibling.SET
+  def _setM_previousSibling(self, value: QSGNode) -> None:
+    """
+    Writes Qt's data member 'QSGNode * QSGNode::m_previousSibling'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGNode, NoneType)):
+      raise TypeException('m_previousSibling', value, QSGNode, NoneType)
+    #  writes the data member QSGNode * QSGNode::m_previousSibling
+    self._callAs(
+        'QSGNode', 'ritual_set_7QSGNode17m_previousSibling',
+        self._addressOf(value, 'QSGNode'),
+    )
+
+  @m_subtreeRenderableCount.SET
+  def _setM_subtreeRenderableCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGNode::m_subtreeRenderableCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_subtreeRenderableCount', value, int)
+    #  writes the data member int QSGNode::m_subtreeRenderableCount
+    self._callAs(
+        'QSGNode', 'ritual_set_7QSGNode24m_subtreeRenderableCount', value,
+    )
+
+  @m_nodeFlags.SET
+  def _setM_nodeFlags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QSGNode::Flags QSGNode::m_nodeFlags'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGNode.Flags):
+      raise TypeException('m_nodeFlags', value, QSGNode.Flags)
+    #  writes the data member Flags QSGNode::m_nodeFlags
+    self._callAs('QSGNode', 'ritual_set_7QSGNode11m_nodeFlags', value.value)
 
   @overload(Flag)
   @overload(Flag, bool)
@@ -706,3 +908,16 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     """
     #  void QSGNode::destroy()
     self._callAs('QSGNode', 'ritual_ZN7QSGNode7destroyEv')
+
+
+#  Qt's 'QList<QSGNode *>': the list of QSGNode, which 'QList[QSGNode]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QSGNode.
+QList.createKind(
+    QSGNode, 'address',
+    make='ritual_list_make_QSGNode_ptr',
+    add='ritual_list_add_QSGNode_ptr',
+    size='ritual_list_size_QSGNode_ptr',
+    at='ritual_list_at_QSGNode_ptr',
+    drop='ritual_list_drop_QSGNode_ptr',
+)

@@ -27,6 +27,14 @@
     "ritual_ZN9ProxyInfo22disableAndDeleteObjectEP16ProxyReplicaInfo": [
       "nothing", "address", "address"
     ],
-    "ritual_take_ProxyInfo": ["bool", "address", "chars", "address"]
+    "ritual_take_ProxyInfo": ["bool", "address", "chars", "address"],
+    "ritual_get_9ProxyInfo9proxyNode": ["address", "address"],
+    "ritual_set_9ProxyInfo9proxyNode": ["nothing", "address", "address"],
+    "ritual_get_9ProxyInfo10parentNode": ["address", "address"],
+    "ritual_set_9ProxyInfo10parentNode": ["nothing", "address", "address"],
+    "ritual_get_9ProxyInfo15proxiedReplicas": ["address", "address"],
+    "ritual_set_9ProxyInfo15proxiedReplicas": [
+      "nothing", "address", "address"
+    ]
   }
 }

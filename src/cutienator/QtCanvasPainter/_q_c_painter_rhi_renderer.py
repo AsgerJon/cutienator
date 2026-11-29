@@ -16,9 +16,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtGui import QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -34,6 +37,10 @@ else:
   QMatrix4x4 = WAIT['QMatrix4x4']
   QSize = WAIT['QSize']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
   """
@@ -46,15 +53,27 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QCPainterRhiRenderer that has a ritual and that
   Python can call so far, 5 names in all: 'isValid', 'engine',
   'setCustomMatrix', 'resetDebugCounters', 'textureFormatInfo'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QCPainterRhiRenderer that Python can read are attributes, 10 in all: 'ctx',
+  'm_painter', 'm_e', 'm_canvases', 'logFillDrawCallCount',
+  'logStrokeDrawCallCount', 'logTextDrawCallCount', 'logFillTriCount',
+  'logStrokeTriCount', 'logTextTriCount'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member QCRHIContext * QCPainterRhiRenderer::rhiCtx':
+    gives 'QCRHIContext', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  69 of the 75 functions Qt declares: 59 Qt's library has no name for it, and
+  73 of the 79 functions Qt declares: 59 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 9 leans on
-  'QCPainterRhiRenderer; 1 the compiler refuses its ritual as it would be
-  written here.
+  'QCPainterRhiRenderer; 3 cannot be called and cannot be called through the
+  meta-object and cannot be copied; 1 the compiler refuses its ritual as it
+  would be written here; 1 the compiler refuses code it writes itself for the
+  class, where the file stands, and names no line of the ritual.
 
   What to expect
   --------------
@@ -170,12 +189,137 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCPainterRhiRenderer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ctx = Field()
+  m_painter = Field()
+  m_e = Field()
+  m_canvases = Field()
+  logFillDrawCallCount = Field()
+  logStrokeDrawCallCount = Field()
+  logTextDrawCallCount = Field()
+  logFillTriCount = Field()
+  logStrokeTriCount = Field()
+  logTextTriCount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ctx.GET
+  def _getCtx(self) -> Optional[QCContext]:
+    """
+    Reads Qt's data member 'QCContext * QCPainterRhiRenderer::ctx'.
+    """
+    #  reads the data member QCContext * QCPainterRhiRenderer::ctx
+    address = self.uglySide.call('ritual_get_20QCPainterRhiRenderer3ctx')
+    from . import QCContext
+    return QCContext._cuteAt(address)
+
+  @m_painter.GET
+  def _getM_painter(self) -> Optional[QCanvasPainter]:
+    """
+    Reads Qt's data member 'QCanvasPainter *
+    QCPainterRhiRenderer::m_painter'.
+    """
+    #  reads the data member QCanvasPainter * QCPainterRhiRenderer::m_painter
+    address = self.uglySide.call(
+        'ritual_get_20QCPainterRhiRenderer9m_painter',
+    )
+    from . import QCanvasPainter
+    return QCanvasPainter._cuteAt(address)
+
+  @m_e.GET
+  def _getM_e(self) -> Optional[QCPainterEngine]:
+    """
+    Reads Qt's data member 'QCPainterEngine * QCPainterRhiRenderer::m_e'.
+    """
+    #  reads the data member QCPainterEngine * QCPainterRhiRenderer::m_e
+    address = self.uglySide.call('ritual_get_20QCPainterRhiRenderer3m_e')
+    from . import QCPainterEngine
+    return QCPainterEngine._cuteAt(address)
+
+  @m_canvases.GET
+  def _getM_canvases(self) -> QList[QCRhiCanvas]:
+    """
+    Reads Qt's data member 'QVector<QCRhiCanvas>
+    QCPainterRhiRenderer::m_canvases' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QCPainterRhiRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QCRhiCanvas>
+    #      QCPainterRhiRenderer::m_canvases
+    address = self.uglySide.call(
+        'ritual_get_20QCPainterRhiRenderer10m_canvases',
+    )
+    from . import QCRhiCanvas
+    return QList[QCRhiCanvas]._cuteInside(address, self)
+
+  @logFillDrawCallCount.GET
+  def _getLogFillDrawCallCount(self) -> int:
+    """
+    Reads Qt's data member 'int QCPainterRhiRenderer::logFillDrawCallCount'.
+    """
+    #  reads the data member int QCPainterRhiRenderer::logFillDrawCallCount
+    return self.uglySide.call(
+        'ritual_get_20QCPainterRhiRenderer20logFillDrawCallCount',
+    )
+
+  @logStrokeDrawCallCount.GET
+  def _getLogStrokeDrawCallCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QCPainterRhiRenderer::logStrokeDrawCallCount'.
+    """
+    #  reads the data member int QCPainterRhiRenderer::logStrokeDrawCallCount
+    return self.uglySide.call(
+        'ritual_get_20QCPainterRhiRenderer22logStrokeDrawCallCount',
+    )
+
+  @logTextDrawCallCount.GET
+  def _getLogTextDrawCallCount(self) -> int:
+    """
+    Reads Qt's data member 'int QCPainterRhiRenderer::logTextDrawCallCount'.
+    """
+    #  reads the data member int QCPainterRhiRenderer::logTextDrawCallCount
+    return self.uglySide.call(
+        'ritual_get_20QCPainterRhiRenderer20logTextDrawCallCount',
+    )
+
+  @logFillTriCount.GET
+  def _getLogFillTriCount(self) -> int:
+    """
+    Reads Qt's data member 'int QCPainterRhiRenderer::logFillTriCount'.
+    """
+    #  reads the data member int QCPainterRhiRenderer::logFillTriCount
+    return self.uglySide.call(
+        'ritual_get_20QCPainterRhiRenderer15logFillTriCount',
+    )
+
+  @logStrokeTriCount.GET
+  def _getLogStrokeTriCount(self) -> int:
+    """
+    Reads Qt's data member 'int QCPainterRhiRenderer::logStrokeTriCount'.
+    """
+    #  reads the data member int QCPainterRhiRenderer::logStrokeTriCount
+    return self.uglySide.call(
+        'ritual_get_20QCPainterRhiRenderer17logStrokeTriCount',
+    )
+
+  @logTextTriCount.GET
+  def _getLogTextTriCount(self) -> int:
+    """
+    Reads Qt's data member 'int QCPainterRhiRenderer::logTextTriCount'.
+    """
+    #  reads the data member int QCPainterRhiRenderer::logTextTriCount
+    return self.uglySide.call(
+        'ritual_get_20QCPainterRhiRenderer15logTextTriCount',
+    )
 
   def isValid(self) -> bool:
     """
@@ -189,6 +333,150 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ctx.SET
+  def _setCtx(self, value: QCContext) -> None:
+    """
+    Writes Qt's data member 'QCContext * QCPainterRhiRenderer::ctx'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCContext
+    if not isinstance(value, (QCContext, NoneType)):
+      raise TypeException('ctx', value, QCContext, NoneType)
+    #  writes the data member QCContext * QCPainterRhiRenderer::ctx
+    self.uglySide.call(
+        'ritual_set_20QCPainterRhiRenderer3ctx', self._addressOf(value),
+    )
+
+  @m_painter.SET
+  def _setM_painter(self, value: QCanvasPainter) -> None:
+    """
+    Writes Qt's data member 'QCanvasPainter *
+    QCPainterRhiRenderer::m_painter'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCanvasPainter
+    if not isinstance(value, (QCanvasPainter, NoneType)):
+      raise TypeException('m_painter', value, QCanvasPainter, NoneType)
+    #  writes the data member QCanvasPainter *
+    #      QCPainterRhiRenderer::m_painter
+    self.uglySide.call(
+        'ritual_set_20QCPainterRhiRenderer9m_painter',
+        self._addressOf(value),
+    )
+
+  @m_e.SET
+  def _setM_e(self, value: QCPainterEngine) -> None:
+    """
+    Writes Qt's data member 'QCPainterEngine * QCPainterRhiRenderer::m_e'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCPainterEngine
+    if not isinstance(value, (QCPainterEngine, NoneType)):
+      raise TypeException('m_e', value, QCPainterEngine, NoneType)
+    #  writes the data member QCPainterEngine * QCPainterRhiRenderer::m_e
+    self.uglySide.call(
+        'ritual_set_20QCPainterRhiRenderer3m_e', self._addressOf(value),
+    )
+
+  @m_canvases.SET
+  def _setM_canvases(self, value: QList[QCRhiCanvas]) -> None:
+    """
+    Writes Qt's data member 'QVector<QCRhiCanvas>
+    QCPainterRhiRenderer::m_canvases'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCRhiCanvas
+    if isinstance(value, (list, tuple)):
+      value = QList[QCRhiCanvas](value)
+    if not isinstance(value, QList[QCRhiCanvas]):
+      raise TypeException('m_canvases', value, QList[QCRhiCanvas])
+    #  writes the data member QVector<QCRhiCanvas>
+    #      QCPainterRhiRenderer::m_canvases
+    self.uglySide.call(
+        'ritual_set_20QCPainterRhiRenderer10m_canvases',
+        self._valueOf(value),
+    )
+
+  @logFillDrawCallCount.SET
+  def _setLogFillDrawCallCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCPainterRhiRenderer::logFillDrawCallCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('logFillDrawCallCount', value, int)
+    #  writes the data member int QCPainterRhiRenderer::logFillDrawCallCount
+    self.uglySide.call(
+        'ritual_set_20QCPainterRhiRenderer20logFillDrawCallCount', value,
+    )
+
+  @logStrokeDrawCallCount.SET
+  def _setLogStrokeDrawCallCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QCPainterRhiRenderer::logStrokeDrawCallCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('logStrokeDrawCallCount', value, int)
+    #  writes the data member int
+    #      QCPainterRhiRenderer::logStrokeDrawCallCount
+    self.uglySide.call(
+        'ritual_set_20QCPainterRhiRenderer22logStrokeDrawCallCount', value,
+    )
+
+  @logTextDrawCallCount.SET
+  def _setLogTextDrawCallCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCPainterRhiRenderer::logTextDrawCallCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('logTextDrawCallCount', value, int)
+    #  writes the data member int QCPainterRhiRenderer::logTextDrawCallCount
+    self.uglySide.call(
+        'ritual_set_20QCPainterRhiRenderer20logTextDrawCallCount', value,
+    )
+
+  @logFillTriCount.SET
+  def _setLogFillTriCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCPainterRhiRenderer::logFillTriCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('logFillTriCount', value, int)
+    #  writes the data member int QCPainterRhiRenderer::logFillTriCount
+    self.uglySide.call(
+        'ritual_set_20QCPainterRhiRenderer15logFillTriCount', value,
+    )
+
+  @logStrokeTriCount.SET
+  def _setLogStrokeTriCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCPainterRhiRenderer::logStrokeTriCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('logStrokeTriCount', value, int)
+    #  writes the data member int QCPainterRhiRenderer::logStrokeTriCount
+    self.uglySide.call(
+        'ritual_set_20QCPainterRhiRenderer17logStrokeTriCount', value,
+    )
+
+  @logTextTriCount.SET
+  def _setLogTextTriCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCPainterRhiRenderer::logTextTriCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('logTextTriCount', value, int)
+    #  writes the data member int QCPainterRhiRenderer::logTextTriCount
+    self.uglySide.call(
+        'ritual_set_20QCPainterRhiRenderer15logTextTriCount', value,
+    )
 
   @overload(QMatrix4x4)
   def setCustomMatrix(self, matrix: QMatrix4x4) -> None:
@@ -819,16 +1107,38 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def populateFontFromShapedText(*__, **_) -> Never:
     """
-    Qt's 'int QCPainterRhiRenderer::populateFontFromShapedText(QFontEngine
-    *fontEngine, const quint32 *glyphIndexes, const QFixedPoint
-    *glyphPositions, int glyphCount, QCRhiDistanceFieldGlyphCache::VertexList
-    &vertices, QCRhiDistanceFieldGlyphCache::IndexList &indices)': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'QCRHIContext'.
+    - Qt's 'int QCPainterRhiRenderer::populateFontFromShapedText(QFontEngine
+      *fontEngine, const quint32 *glyphIndexes, const QList<QFixedPoint>
+      &glyphPositions, QCRhiDistanceFieldGlyphCache::VertexList &vertices,
+      QCRhiDistanceFieldGlyphCache::IndexList &indices)': cannot be called
+      and cannot be called through the meta-object and cannot be copied: no
+      header file has its code, Qt's source does not mark it or its class for
+      use from outside Qt or writes it 'inline' or nowhere, and it is no
+      signal, slot or invokable function giving back nothing, of a class
+      built on QObject, and Qt's source has no code for it that could be told
+      from the rest.
+    - Qt's 'int QCPainterRhiRenderer::populateFontFromShapedText(QFontEngine
+      *fontEngine, const quint32 *glyphIndexes, const QFixedPoint
+      *glyphPositions, int glyphCount,
+      QCRhiDistanceFieldGlyphCache::VertexList &vertices,
+      QCRhiDistanceFieldGlyphCache::IndexList &indices)': Qt's library has no
+      name for it, and its code in Qt's source does not compile apart from
+      its file: member access into incomplete type 'QCRHIContext'.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.populateFontFromShapedText' has no cute "
         "function yet. Qt's 'int "
+        "QCPainterRhiRenderer::populateFontFromShapedText(QFontEngine "
+        "*fontEngine, const quint32 *glyphIndexes, const QList<QFixedPoint> "
+        "&glyphPositions, QCRhiDistanceFieldGlyphCache::VertexList "
+        "&vertices, QCRhiDistanceFieldGlyphCache::IndexList &indices)': "
+        "cannot be called and cannot be called through the meta-object and "
+        "cannot be copied: no header file has its code, Qt's source does "
+        "not mark it or its class for use from outside Qt or writes it "
+        "'inline' or nowhere, and it is no signal, slot or invokable "
+        "function giving back nothing, of a class built on QObject, and "
+        "Qt's source has no code for it that could be told from the rest. "
+        "Qt's 'int "
         "QCPainterRhiRenderer::populateFontFromShapedText(QFontEngine "
         "*fontEngine, const quint32 *glyphIndexes, const QFixedPoint "
         "*glyphPositions, int glyphCount, "
@@ -1269,16 +1579,33 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def transferFillGeom(*__, **_) -> Never:
     """
-    Qt's 'int QCPainterRhiRenderer::transferFillGeom(QCRHICall *call, int
-    vertexCount, const QCVertex *vertices, int indexCount, int pathCount,
-    const QCPath *pathInfos)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: member access into
-    incomplete type 'QCRHICall'.
+    - Qt's 'int QCPainterRhiRenderer::transferFillGeom(QCRHICall *call, int
+      vertexCount, const QList<QCVertex> &vertices, int pathCount, const
+      QCPath *pathInfos)': cannot be called and cannot be called through the
+      meta-object and cannot be copied: no header file has its code, Qt's
+      source does not mark it or its class for use from outside Qt or writes
+      it 'inline' or nowhere, and it is no signal, slot or invokable function
+      giving back nothing, of a class built on QObject, and Qt's source has
+      no code for it that could be told from the rest.
+    - Qt's 'int QCPainterRhiRenderer::transferFillGeom(QCRHICall *call, int
+      vertexCount, const QCVertex *vertices, int indexCount, int pathCount,
+      const QCPath *pathInfos)': Qt's library has no name for it, and its
+      code in Qt's source does not compile apart from its file: member access
+      into incomplete type 'QCRHICall'.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.transferFillGeom' has no cute function yet. "
         "Qt's 'int QCPainterRhiRenderer::transferFillGeom(QCRHICall *call, "
-        "int vertexCount, const QCVertex *vertices, int indexCount, int "
+        "int vertexCount, const QList<QCVertex> &vertices, int pathCount, "
+        "const QCPath *pathInfos)': cannot be called and cannot be called "
+        "through the meta-object and cannot be copied: no header file has "
+        "its code, Qt's source does not mark it or its class for use from "
+        "outside Qt or writes it 'inline' or nowhere, and it is no signal, "
+        "slot or invokable function giving back nothing, of a class built "
+        "on QObject, and Qt's source has no code for it that could be told "
+        "from the rest. Qt's 'int "
+        "QCPainterRhiRenderer::transferFillGeom(QCRHICall *call, int "
+        "vertexCount, const QCVertex *vertices, int indexCount, int "
         "pathCount, const QCPath *pathInfos)': Qt's library has no name for "
         "it, and its code in Qt's source does not compile apart from its "
         "file: member access into incomplete type 'QCRHICall'.")
@@ -1303,19 +1630,36 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def transferStrokeGeom(*__, **_) -> Never:
     """
-    Qt's 'void QCPainterRhiRenderer::transferStrokeGeom(QCRHICall *call, int
-    vertexCount, const QCVertex *vertices, int pathCount, const QCPath
-    *pathInfos)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: member access into
-    incomplete type 'QCRHICall'.
+    - Qt's 'void QCPainterRhiRenderer::transferStrokeGeom(QCRHICall *call,
+      int vertexCount, const QList<QCVertex> &vertices, const QCPath
+      *pathInfos)': cannot be called and cannot be called through the
+      meta-object and cannot be copied: no header file has its code, Qt's
+      source does not mark it or its class for use from outside Qt or writes
+      it 'inline' or nowhere, and it is no signal, slot or invokable function
+      giving back nothing, of a class built on QObject, and Qt's source has
+      no code for it that could be told from the rest.
+    - Qt's 'void QCPainterRhiRenderer::transferStrokeGeom(QCRHICall *call,
+      int vertexCount, const QCVertex *vertices, int pathCount, const QCPath
+      *pathInfos)': Qt's library has no name for it, and its code in Qt's
+      source does not compile apart from its file: member access into
+      incomplete type 'QCRHICall'.
     """
     raise NotImplementedError(
         "'QCPainterRhiRenderer.transferStrokeGeom' has no cute function "
         "yet. Qt's 'void QCPainterRhiRenderer::transferStrokeGeom(QCRHICall "
-        "*call, int vertexCount, const QCVertex *vertices, int pathCount, "
-        "const QCPath *pathInfos)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'QCRHICall'.")
+        "*call, int vertexCount, const QList<QCVertex> &vertices, const "
+        "QCPath *pathInfos)': cannot be called and cannot be called through "
+        "the meta-object and cannot be copied: no header file has its code, "
+        "Qt's source does not mark it or its class for use from outside Qt "
+        "or writes it 'inline' or nowhere, and it is no signal, slot or "
+        "invokable function giving back nothing, of a class built on "
+        "QObject, and Qt's source has no code for it that could be told "
+        "from the rest. Qt's 'void "
+        "QCPainterRhiRenderer::transferStrokeGeom(QCRHICall *call, int "
+        "vertexCount, const QCVertex *vertices, int pathCount, const QCPath "
+        "*pathInfos)': Qt's library has no name for it, and its code in "
+        "Qt's source does not compile apart from its file: member access "
+        "into incomplete type 'QCRHICall'.")
 
   @staticmethod
   def uniformPtr(*__, **_) -> Never:

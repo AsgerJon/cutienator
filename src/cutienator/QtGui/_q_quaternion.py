@@ -12,6 +12,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,8 +56,9 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
   '__rmul__', '__mul__', '__neg__', '__truediv__', 'toVector4D',
   'getAxisAndAngle', 'fromAxisAndAngle', 'toEulerAngles', 'getEulerAngles',
   'fromEulerAngles', 'toAxes', 'fromAxes', 'getAxes', 'fromDirection',
-  'rotationTo', 'slerp', 'nlerp'. It can be made from Python, in 5 ways; see
-  '__init__'.
+  'rotationTo', 'slerp', 'nlerp'. It can be made from Python, in 6 ways; see
+  '__init__'. The data members of Qt's QQuaternion that Python can read are
+  attributes, 4 in all: 'wp', 'xp', 'yp', 'zp'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,7 +75,7 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 63 functions Qt declares: 2 the compiler refuses its ritual as it
+  3 of the 64 functions Qt declares: 2 the compiler refuses its ritual as it
   would be written here; 1 a template.
 
   What to expect
@@ -107,14 +110,23 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQuaternion::Axes yet. None can be made from Python:
-    one comes out of a function of another class that gives one back.
+    No function of Qt's QQuaternion::Axes yet. It can be made from Python, in
+    2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
     - Qt's 'QQuaternion::Axes::~Axes()': the destructor: Python removes its
       C++ QQuaternion::Axes by it, and has no other use for it.
+    - Qt's 'reads the data member Axis QQuaternion::Axes::x': names
+      'QQuaternion::Axis', which stands beside this class inside
+      'QQuaternion' and cannot be named from here.
+    - Qt's 'reads the data member Axis QQuaternion::Axes::y': names
+      'QQuaternion::Axis', which stands beside this class inside
+      'QQuaternion' and cannot be named from here.
+    - Qt's 'reads the data member Axis QQuaternion::Axes::z': names
+      'QQuaternion::Axis', which stands beside this class inside
+      'QQuaternion' and cannot be named from here.
 
     What to expect
     --------------
@@ -171,9 +183,54 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Axes:
+      """
+      Gives a new QQuaternion::Axes made by Qt's copy constructor: a C++
+      QQuaternion::Axes of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QQuaternion.Axes(self)
+
+    def __deepcopy__(self, memo: dict) -> Axes:
+      """As '__copy__': C++ copies a QQuaternion::Axes whole."""
+      return QQuaternion.Axes(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QQuaternion::Axes::Axes()', which is
+      called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qquaternion-axes.html#Axes
+      """
+      #  QQuaternion::Axes::Axes()
+      self._noteCreation(QQuaternion.Axes, lambda: Rituals.call(
+          'ritual_ZN11QQuaternion4AxesC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuaternion.Axes) -> None:
+      """
+      Notes what was given, for Qt's 'QQuaternion::Axes::Axes(const
+      QQuaternion::Axes &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qquaternion-axes.html#Axes
+
+      Parameters
+      ----------
+
+      other : QQuaternion.Axes
+        Passed on as a value: Qt reads the C++ QQuaternion::Axes, which stays
+        Python's own.
+      """
+      #  QQuaternion::Axes::Axes(const QQuaternion::Axes &other)
+      self._noteCreation(QQuaternion.Axes, lambda: Rituals.call(
+          'ritual_ZN11QQuaternion4AxesC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,9 +265,10 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QQuaternion::Axis that has a ritual and that
-    Python can call so far, 2 names in all: 'fromVector3D', 'toVector3D'.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    Python can call so far, 2 names in all: 'fromVector3D', 'toVector3D'. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQuaternion::Axis that Python can read are attributes, 3 in all:
+    'x', 'y', 'z'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -221,7 +279,7 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     What has no ritual
     ------------------
 
-    2 of the 5 functions Qt declares: 2 forbidden.
+    2 of the 7 functions Qt declares: 2 forbidden.
 
     What to expect
     --------------
@@ -295,12 +353,44 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuaternion::Axis, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    x = Field()
+    y = Field()
+    z = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @x.GET
+    def _getX(self) -> float:
+      """
+      Reads Qt's data member 'float QQuaternion::Axis::x'.
+      """
+      #  reads the data member float QQuaternion::Axis::x
+      return self.uglySide.call('ritual_get_11QQuaternion4Axis1x')
+
+    @y.GET
+    def _getY(self) -> float:
+      """
+      Reads Qt's data member 'float QQuaternion::Axis::y'.
+      """
+      #  reads the data member float QQuaternion::Axis::y
+      return self.uglySide.call('ritual_get_11QQuaternion4Axis1y')
+
+    @z.GET
+    def _getZ(self) -> float:
+      """
+      Reads Qt's data member 'float QQuaternion::Axis::z'.
+      """
+      #  reads the data member float QQuaternion::Axis::z
+      return self.uglySide.call('ritual_get_11QQuaternion4Axis1z')
 
     def toVector3D(self) -> QVector3D:
       """
@@ -325,6 +415,39 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @x.SET
+    def _setX(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QQuaternion::Axis::x'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('x', value, int, float)
+      #  writes the data member float QQuaternion::Axis::x
+      self.uglySide.call('ritual_set_11QQuaternion4Axis1x', value)
+
+    @y.SET
+    def _setY(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QQuaternion::Axis::y'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('y', value, int, float)
+      #  writes the data member float QQuaternion::Axis::y
+      self.uglySide.call('ritual_set_11QQuaternion4Axis1y', value)
+
+    @z.SET
+    def _setZ(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QQuaternion::Axis::z'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('z', value, int, float)
+      #  writes the data member float QQuaternion::Axis::z
+      self.uglySide.call('ritual_set_11QQuaternion4Axis1z', value)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,9 +456,54 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Axis:
+      """
+      Gives a new QQuaternion::Axis made by Qt's copy constructor: a C++
+      QQuaternion::Axis of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QQuaternion.Axis(self)
+
+    def __deepcopy__(self, memo: dict) -> Axis:
+      """As '__copy__': C++ copies a QQuaternion::Axis whole."""
+      return QQuaternion.Axis(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QQuaternion::Axis::Axis()', which is
+      called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qquaternion-axis.html#Axis
+      """
+      #  QQuaternion::Axis::Axis()
+      self._noteCreation(QQuaternion.Axis, lambda: Rituals.call(
+          'ritual_ZN11QQuaternion4AxisC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuaternion.Axis) -> None:
+      """
+      Notes what was given, for Qt's 'QQuaternion::Axis::Axis(const
+      QQuaternion::Axis &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qquaternion-axis.html#Axis
+
+      Parameters
+      ----------
+
+      other : QQuaternion.Axis
+        Passed on as a value: Qt reads the C++ QQuaternion::Axis, which stays
+        Python's own.
+      """
+      #  QQuaternion::Axis::Axis(const QQuaternion::Axis &other)
+      self._noteCreation(QQuaternion.Axis, lambda: Rituals.call(
+          'ritual_ZN11QQuaternion4AxisC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -727,12 +895,53 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuaternion, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  wp = Field()
+  xp = Field()
+  yp = Field()
+  zp = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @wp.GET
+  def _getWp(self) -> float:
+    """
+    Reads Qt's data member 'float QQuaternion::wp'.
+    """
+    #  reads the data member float QQuaternion::wp
+    return self.uglySide.call('ritual_get_11QQuaternion2wp')
+
+  @xp.GET
+  def _getXp(self) -> float:
+    """
+    Reads Qt's data member 'float QQuaternion::xp'.
+    """
+    #  reads the data member float QQuaternion::xp
+    return self.uglySide.call('ritual_get_11QQuaternion2xp')
+
+  @yp.GET
+  def _getYp(self) -> float:
+    """
+    Reads Qt's data member 'float QQuaternion::yp'.
+    """
+    #  reads the data member float QQuaternion::yp
+    return self.uglySide.call('ritual_get_11QQuaternion2yp')
+
+  @zp.GET
+  def _getZp(self) -> float:
+    """
+    Reads Qt's data member 'float QQuaternion::zp'.
+    """
+    #  reads the data member float QQuaternion::zp
+    return self.uglySide.call('ritual_get_11QQuaternion2zp')
 
   def isNull(self) -> bool:
     """
@@ -955,6 +1164,50 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @wp.SET
+  def _setWp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuaternion::wp'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('wp', value, int, float)
+    #  writes the data member float QQuaternion::wp
+    self.uglySide.call('ritual_set_11QQuaternion2wp', value)
+
+  @xp.SET
+  def _setXp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuaternion::xp'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('xp', value, int, float)
+    #  writes the data member float QQuaternion::xp
+    self.uglySide.call('ritual_set_11QQuaternion2xp', value)
+
+  @yp.SET
+  def _setYp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuaternion::yp'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('yp', value, int, float)
+    #  writes the data member float QQuaternion::yp
+    self.uglySide.call('ritual_set_11QQuaternion2yp', value)
+
+  @zp.SET
+  def _setZp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuaternion::zp'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('zp', value, int, float)
+    #  writes the data member float QQuaternion::zp
+    self.uglySide.call('ritual_set_11QQuaternion2zp', value)
+
   @overload(QVector3D)
   def setVector(self, vector: QVector3D) -> None:
     """
@@ -1068,6 +1321,17 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuaternion:
+    """
+    Gives a new QQuaternion made by Qt's copy constructor: a C++ QQuaternion
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QQuaternion(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuaternion:
+    """As '__copy__': C++ copies a QQuaternion whole."""
+    return QQuaternion(self)
 
   @overload(THIS)
   def __iadd__(self, quaternion: QQuaternion) -> QQuaternion:
@@ -1601,6 +1865,26 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     #  QQuaternion::QQuaternion(const QVector4D &vector)
     self._noteCreation(QQuaternion, lambda: Rituals.call(
         'ritual_ZN11QQuaternionC1ERK9QVector4D', self._valueOf(vector),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuaternion) -> None:
+    """
+    Notes what was given, for Qt's 'QQuaternion::QQuaternion(const
+    QQuaternion &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquaternion.html#QQuaternion
+
+    Parameters
+    ----------
+
+    other : QQuaternion
+      Passed on as a value: Qt reads the C++ QQuaternion, which stays
+      Python's own.
+    """
+    #  QQuaternion::QQuaternion(const QQuaternion &other)
+    self._noteCreation(QQuaternion, lambda: Rituals.call(
+        'ritual_ZN11QQuaternionC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

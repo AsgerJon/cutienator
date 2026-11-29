@@ -386,3 +386,81 @@ bool ritual_own_ZN18QQuickWorkerScript5eventEP6QEvent(
   return static_cast<OwnQQuickWorkerScript *>(self)->OwnQQuickWorkerScript::event(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QUrl QQuickWorkerScript::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_18QQuickWorkerScript8m_source(QQuickWorkerScript *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QQuickWorkerScript::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickWorkerScript8m_source(
+    QQuickWorkerScript *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QQuickWorkerScriptEngine *
+//      QQuickWorkerScript::m_engine
+extern "C" Q_DECL_EXPORT
+QQuickWorkerScriptEngine *ritual_get_18QQuickWorkerScript8m_engine(
+    QQuickWorkerScript *self) {
+  return self->m_engine;
+}
+
+//  writes the data member QQuickWorkerScriptEngine *
+//      QQuickWorkerScript::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickWorkerScript8m_engine(
+    QQuickWorkerScript *self,
+    QQuickWorkerScriptEngine *value) {
+  self->m_engine = value;
+}
+
+//  reads the data member int QQuickWorkerScript::m_scriptId
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickWorkerScript10m_scriptId(QQuickWorkerScript *self) {
+  return self->m_scriptId;
+}
+
+//  writes the data member int QQuickWorkerScript::m_scriptId
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickWorkerScript10m_scriptId(
+    QQuickWorkerScript *self,
+    int value) {
+  self->m_scriptId = value;
+}
+
+//  reads the data member bool QQuickWorkerScript::m_componentComplete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickWorkerScript19m_componentComplete(
+    QQuickWorkerScript *self) {
+  return self->m_componentComplete;
+}
+
+//  writes the data member bool QQuickWorkerScript::m_componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickWorkerScript19m_componentComplete(
+    QQuickWorkerScript *self,
+    bool value) {
+  self->m_componentComplete = value;
+}
+
+//  reads the data member bool QQuickWorkerScript::m_ready
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickWorkerScript7m_ready(QQuickWorkerScript *self) {
+  return self->m_ready;
+}
+
+//  writes the data member bool QQuickWorkerScript::m_ready
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickWorkerScript7m_ready(
+    QQuickWorkerScript *self,
+    bool value) {
+  self->m_ready = value;
+}

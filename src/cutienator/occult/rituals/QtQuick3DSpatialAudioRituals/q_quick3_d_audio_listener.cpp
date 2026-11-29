@@ -402,3 +402,22 @@ QSSGRenderGraphObject *ritual_own_ZN21QQuick3DAudioListener17updateSpatialNodeEP
   return static_cast<OwnQQuick3DAudioListener *>(self)->OwnQQuick3DAudioListener::updateSpatialNode(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAudioListener * QQuick3DAudioListener::m_listener
+extern "C" Q_DECL_EXPORT
+QAudioListener *ritual_get_21QQuick3DAudioListener10m_listener(
+    QQuick3DAudioListener *self) {
+  return self->m_listener;
+}
+
+//  writes the data member QAudioListener * QQuick3DAudioListener::m_listener
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DAudioListener10m_listener(
+    QQuick3DAudioListener *self,
+    QAudioListener *value) {
+  self->m_listener = value;
+}

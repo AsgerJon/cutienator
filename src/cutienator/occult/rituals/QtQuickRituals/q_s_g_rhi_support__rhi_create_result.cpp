@@ -13,3 +13,51 @@ void ritual_ZN13QSGRhiSupport15RhiCreateResultD1Ev(
     QSGRhiSupport::RhiCreateResult *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGRhiSupport::RhiCreateResult::RhiCreateResult()
+extern "C" Q_DECL_EXPORT
+QSGRhiSupport::RhiCreateResult *ritual_ZN13QSGRhiSupport15RhiCreateResultC1Ev() {
+  return new QSGRhiSupport::RhiCreateResult();
+}
+
+//  QSGRhiSupport::RhiCreateResult::RhiCreateResult(const
+//      QSGRhiSupport::RhiCreateResult &other)
+extern "C" Q_DECL_EXPORT
+QSGRhiSupport::RhiCreateResult *ritual_ZN13QSGRhiSupport15RhiCreateResultC1ERKS0_(
+    const QSGRhiSupport::RhiCreateResult *other) {
+  return new QSGRhiSupport::RhiCreateResult(*other);
+}
+
+//  reads the data member QRhi * QSGRhiSupport::RhiCreateResult::rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_13QSGRhiSupport15RhiCreateResult3rhi(
+    QSGRhiSupport::RhiCreateResult *self) {
+  return self->rhi;
+}
+
+//  writes the data member QRhi * QSGRhiSupport::RhiCreateResult::rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSGRhiSupport15RhiCreateResult3rhi(
+    QSGRhiSupport::RhiCreateResult *self,
+    QRhi *value) {
+  self->rhi = value;
+}
+
+//  reads the data member bool QSGRhiSupport::RhiCreateResult::own
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QSGRhiSupport15RhiCreateResult3own(
+    QSGRhiSupport::RhiCreateResult *self) {
+  return self->own;
+}
+
+//  writes the data member bool QSGRhiSupport::RhiCreateResult::own
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSGRhiSupport15RhiCreateResult3own(
+    QSGRhiSupport::RhiCreateResult *self,
+    bool value) {
+  self->own = value;
+}

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -47,9 +48,8 @@ class QQuick3DParticleShapeDataUtils(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuick3DParticleShapeDataUtils that has a ritual and
   that Python can call so far, 6 names in all: 'readValue', 'readString',
-  'readReal', 'readShapeHeader', 'writeShapeHeader', 'writeValue'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'readReal', 'readShapeHeader', 'writeShapeHeader', 'writeValue'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -293,9 +293,61 @@ class QQuick3DParticleShapeDataUtils(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuick3DParticleShapeDataUtils:
+    """
+    Gives a new QQuick3DParticleShapeDataUtils made by Qt's copy constructor:
+    a C++ QQuick3DParticleShapeDataUtils of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QQuick3DParticleShapeDataUtils(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3DParticleShapeDataUtils:
+    """As '__copy__': C++ copies a QQuick3DParticleShapeDataUtils whole."""
+    return QQuick3DParticleShapeDataUtils(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DParticleShapeDataUtils::QQuick3DParticleShapeDataUtils()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleshapedatautils.html
+    """
+    #  QQuick3DParticleShapeDataUtils::QQuick3DParticleShapeDataUtils()
+    self._noteCreation(QQuick3DParticleShapeDataUtils, lambda: Rituals.call(
+        'ritual_ZN30QQuick3DParticleShapeDataUtilsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3DParticleShapeDataUtils) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DParticleShapeDataUtils::QQuick3DParticleShapeDataUtils(const
+    QQuick3DParticleShapeDataUtils &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticleshapedatautils.html
+
+    Parameters
+    ----------
+
+    other : QQuick3DParticleShapeDataUtils
+      Passed on as a value: Qt reads the C++ QQuick3DParticleShapeDataUtils,
+      which stays Python's own.
+    """
+    #  QQuick3DParticleShapeDataUtils::QQuick3DParticleShapeDataUtils(const
+    #      QQuick3DParticleShapeDataUtils &other)
+    self._noteCreation(QQuick3DParticleShapeDataUtils, lambda: Rituals.call(
+        'ritual_ZN30QQuick3DParticleShapeDataUtilsC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

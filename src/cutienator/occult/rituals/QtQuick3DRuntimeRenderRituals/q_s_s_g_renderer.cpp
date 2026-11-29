@@ -248,3 +248,121 @@ void ritual_ZN12QSSGRenderer20unregisterItem2DDataER20QSSGRenderItem2DData(
     QSSGRenderItem2DData *data) {
   self->unregisterItem2DData(*data);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSSGRenderContextInterface *
+//      QSSGRenderer::m_contextInterface
+extern "C" Q_DECL_EXPORT
+QSSGRenderContextInterface *ritual_get_12QSSGRenderer18m_contextInterface(
+    QSSGRenderer *self) {
+  return self->m_contextInterface;
+}
+
+//  writes the data member QSSGRenderContextInterface *
+//      QSSGRenderer::m_contextInterface
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSSGRenderer18m_contextInterface(
+    QSSGRenderer *self,
+    QSSGRenderContextInterface *value) {
+  self->m_contextInterface = value;
+}
+
+//  reads the data member bool QSSGRenderer::m_globalPickingEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QSSGRenderer22m_globalPickingEnabled(QSSGRenderer *self) {
+  return self->m_globalPickingEnabled;
+}
+
+//  writes the data member bool QSSGRenderer::m_globalPickingEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSSGRenderer22m_globalPickingEnabled(
+    QSSGRenderer *self,
+    bool value) {
+  self->m_globalPickingEnabled = value;
+}
+
+//  reads the data member QSSGLayerRenderData * QSSGRenderer::m_currentLayer
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderData *ritual_get_12QSSGRenderer14m_currentLayer(
+    QSSGRenderer *self) {
+  return self->m_currentLayer;
+}
+
+//  writes the data member QSSGLayerRenderData * QSSGRenderer::m_currentLayer
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSSGRenderer14m_currentLayer(
+    QSSGRenderer *self,
+    QSSGLayerRenderData *value) {
+  self->m_currentLayer = value;
+}
+
+//  reads the data member quint32 QSSGRenderer::m_activeFrameRef
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_12QSSGRenderer16m_activeFrameRef(QSSGRenderer *self) {
+  return self->m_activeFrameRef;
+}
+
+//  writes the data member quint32 QSSGRenderer::m_activeFrameRef
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSSGRenderer16m_activeFrameRef(
+    QSSGRenderer *self,
+    quint32 value) {
+  self->m_activeFrameRef = value;
+}
+
+//  reads the data member quint32 QSSGRenderer::m_frameCount
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_12QSSGRenderer12m_frameCount(QSSGRenderer *self) {
+  return self->m_frameCount;
+}
+
+//  writes the data member quint32 QSSGRenderer::m_frameCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSSGRenderer12m_frameCount(
+    QSSGRenderer *self,
+    quint32 value) {
+  self->m_frameCount = value;
+}
+
+//  reads the data member QRect QSSGRenderer::m_viewport
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_12QSSGRenderer10m_viewport(QSSGRenderer *self) {
+  return &self->m_viewport;
+}
+
+//  writes the data member QRect QSSGRenderer::m_viewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSSGRenderer10m_viewport(
+    QSSGRenderer *self,
+    const QRect *value) {
+  self->m_viewport = *value;
+}
+
+//  reads the data member float QSSGRenderer::m_dpr
+extern "C" Q_DECL_EXPORT
+float ritual_get_12QSSGRenderer5m_dpr(QSSGRenderer *self) {
+  return self->m_dpr;
+}
+
+//  writes the data member float QSSGRenderer::m_dpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSSGRenderer5m_dpr(QSSGRenderer *self, float value) {
+  self->m_dpr = value;
+}
+
+//  reads the data member QRect QSSGRenderer::m_scissorRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_12QSSGRenderer13m_scissorRect(QSSGRenderer *self) {
+  return &self->m_scissorRect;
+}
+
+//  writes the data member QRect QSSGRenderer::m_scissorRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSSGRenderer13m_scissorRect(
+    QSSGRenderer *self,
+    const QRect *value) {
+  self->m_scissorRect = *value;
+}

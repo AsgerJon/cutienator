@@ -141,3 +141,65 @@ void ritual_own_ZN20QPlatformAudioOutput9setVolumeEf(
     float a0) {
   self->QPlatformAudioOutput::setVolume(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlatformAudioOutput::QPlatformAudioOutput(const QPlatformAudioOutput
+//      &other)
+extern "C" Q_DECL_EXPORT
+QPlatformAudioOutput *ritual_ZN20QPlatformAudioOutputC1ERKS_(
+    const QPlatformAudioOutput *other) {
+  return new CuteQPlatformAudioOutput(*other);
+}
+
+//  reads the data member QAudioOutput *const QPlatformAudioOutput::q
+extern "C" Q_DECL_EXPORT
+QAudioOutput *ritual_get_20QPlatformAudioOutput1q(
+    QPlatformAudioOutput *self) {
+  return self->q;
+}
+
+//  reads the data member QAudioDevice QPlatformAudioOutput::device
+extern "C" Q_DECL_EXPORT
+QAudioDevice *ritual_get_20QPlatformAudioOutput6device(
+    QPlatformAudioOutput *self) {
+  return &self->device;
+}
+
+//  writes the data member QAudioDevice QPlatformAudioOutput::device
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformAudioOutput6device(
+    QPlatformAudioOutput *self,
+    const QAudioDevice *value) {
+  self->device = *value;
+}
+
+//  reads the data member float QPlatformAudioOutput::volume
+extern "C" Q_DECL_EXPORT
+float ritual_get_20QPlatformAudioOutput6volume(QPlatformAudioOutput *self) {
+  return self->volume;
+}
+
+//  writes the data member float QPlatformAudioOutput::volume
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformAudioOutput6volume(
+    QPlatformAudioOutput *self,
+    float value) {
+  self->volume = value;
+}
+
+//  reads the data member bool QPlatformAudioOutput::muted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QPlatformAudioOutput5muted(QPlatformAudioOutput *self) {
+  return self->muted;
+}
+
+//  writes the data member bool QPlatformAudioOutput::muted
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformAudioOutput5muted(
+    QPlatformAudioOutput *self,
+    bool value) {
+  self->muted = value;
+}

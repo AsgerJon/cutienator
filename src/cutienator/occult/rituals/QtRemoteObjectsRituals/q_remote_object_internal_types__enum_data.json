@@ -7,6 +7,59 @@
   "sigils": {
     "ritual_ZN26QRemoteObjectInternalTypes8EnumDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QRemoteObjectInternalTypes8EnumDataC1Ev": ["address"],
+    "ritual_ZN26QRemoteObjectInternalTypes8EnumDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes8EnumData4name": [
+      "address", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes8EnumData4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes8EnumData6isFlag": [
+      "bool", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes8EnumData6isFlag": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes8EnumData8isScoped": [
+      "bool", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes8EnumData8isScoped": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes8EnumData8keyCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes8EnumData8keyCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes8EnumData4size": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes8EnumData4size": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes8EnumData6values": [
+      "address", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes8EnumData6values": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QRemoteObjectInternalTypes__EnumData": ["address"],
+    "ritual_list_add_QRemoteObjectInternalTypes__EnumData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QRemoteObjectInternalTypes__EnumData": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QRemoteObjectInternalTypes__EnumData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QRemoteObjectInternalTypes__EnumData": [
+      "nothing", "address"
     ]
   }
 }

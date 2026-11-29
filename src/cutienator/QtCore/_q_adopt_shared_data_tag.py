@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -28,7 +29,7 @@ class QAdoptSharedDataTag(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QAdoptSharedDataTag yet. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +93,18 @@ class QAdoptSharedDataTag(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAdoptSharedDataTag:
+    """
+    Gives a new QAdoptSharedDataTag made by Qt's copy constructor: a C++
+    QAdoptSharedDataTag of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QAdoptSharedDataTag(self)
+
+  def __deepcopy__(self, memo: dict) -> QAdoptSharedDataTag:
+    """As '__copy__': C++ copies a QAdoptSharedDataTag whole."""
+    return QAdoptSharedDataTag(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,6 +122,29 @@ class QAdoptSharedDataTag(CuteMixin, metaclass=MetaCute):
     #  QAdoptSharedDataTag::QAdoptSharedDataTag()
     self._noteCreation(QAdoptSharedDataTag, lambda: Rituals.call(
         'ritual_ZN19QAdoptSharedDataTagC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAdoptSharedDataTag) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAdoptSharedDataTag::QAdoptSharedDataTag(const QAdoptSharedDataTag
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qadoptshareddatatag.html#QAdoptSharedDataTag
+
+    Parameters
+    ----------
+
+    other : QAdoptSharedDataTag
+      Passed on as a value: Qt reads the C++ QAdoptSharedDataTag, which stays
+      Python's own.
+    """
+    #  QAdoptSharedDataTag::QAdoptSharedDataTag(const QAdoptSharedDataTag
+    #      &other)
+    self._noteCreation(QAdoptSharedDataTag, lambda: Rituals.call(
+        'ritual_ZN19QAdoptSharedDataTagC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

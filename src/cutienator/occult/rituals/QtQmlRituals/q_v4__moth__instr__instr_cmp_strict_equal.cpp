@@ -13,3 +13,36 @@ void ritual_ZN3QV44Moth5Instr20instr_CmpStrictEqualD1Ev(
     QV4::Moth::Instr::instr_CmpStrictEqual *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_CmpStrictEqual::instr_CmpStrictEqual()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_CmpStrictEqual *ritual_ZN3QV44Moth5Instr20instr_CmpStrictEqualC1Ev() {
+  return new QV4::Moth::Instr::instr_CmpStrictEqual();
+}
+
+//  QV4::Moth::Instr::instr_CmpStrictEqual::instr_CmpStrictEqual(const
+//      QV4::Moth::Instr::instr_CmpStrictEqual &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_CmpStrictEqual *ritual_ZN3QV44Moth5Instr20instr_CmpStrictEqualC1ERKS2_(
+    const QV4::Moth::Instr::instr_CmpStrictEqual *other) {
+  return new QV4::Moth::Instr::instr_CmpStrictEqual(*other);
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_CmpStrictEqual::lhs
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr20instr_CmpStrictEqual3lhs(
+    QV4::Moth::Instr::instr_CmpStrictEqual *self) {
+  return self->lhs;
+}
+
+//  writes the data member int QV4::Moth::Instr::instr_CmpStrictEqual::lhs
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr20instr_CmpStrictEqual3lhs(
+    QV4::Moth::Instr::instr_CmpStrictEqual *self,
+    int value) {
+  self->lhs = value;
+}

@@ -772,3 +772,153 @@ QString *ritual_ZN15QQmlTypePrivate7enumKeyILNS_5Enums7ScopingE1EEE7QStringRK14Q
       QQmlTypePrivate::Enums::Unscoped>(
           *d, typeLoader, index, value, ok));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qhashedstring_p.h>
+#include <QtCore/qmetatype.h>
+#include <QtCore/qtyperevision.h>
+
+//  reads the data member int QQmlTypePrivate::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQmlTypePrivate5index(QQmlTypePrivate *self) {
+  return self->index;
+}
+
+//  writes the data member int QQmlTypePrivate::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTypePrivate5index(QQmlTypePrivate *self, int value) {
+  self->index = value;
+}
+
+//  reads the data member QHashedString QQmlTypePrivate::module
+extern "C" Q_DECL_EXPORT
+QHashedString *ritual_get_15QQmlTypePrivate6module(QQmlTypePrivate *self) {
+  return &self->module;
+}
+
+//  writes the data member QHashedString QQmlTypePrivate::module
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTypePrivate6module(
+    QQmlTypePrivate *self,
+    const QHashedString *value) {
+  self->module = *value;
+}
+
+//  reads the data member QString QQmlTypePrivate::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QQmlTypePrivate4name(QQmlTypePrivate *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QQmlTypePrivate::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTypePrivate4name(
+    QQmlTypePrivate *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString QQmlTypePrivate::elementName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QQmlTypePrivate11elementName(QQmlTypePrivate *self) {
+  return new QString(self->elementName);
+}
+
+//  writes the data member QString QQmlTypePrivate::elementName
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTypePrivate11elementName(
+    QQmlTypePrivate *self,
+    const QString *value) {
+  self->elementName = *value;
+}
+
+//  reads the data member QMetaType QQmlTypePrivate::typeId
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_get_15QQmlTypePrivate6typeId(QQmlTypePrivate *self) {
+  return &self->typeId;
+}
+
+//  writes the data member QMetaType QQmlTypePrivate::typeId
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTypePrivate6typeId(
+    QQmlTypePrivate *self,
+    const QMetaType *value) {
+  self->typeId = *value;
+}
+
+//  reads the data member QMetaType QQmlTypePrivate::listId
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_get_15QQmlTypePrivate6listId(QQmlTypePrivate *self) {
+  return &self->listId;
+}
+
+//  writes the data member QMetaType QQmlTypePrivate::listId
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTypePrivate6listId(
+    QQmlTypePrivate *self,
+    const QMetaType *value) {
+  self->listId = *value;
+}
+
+//  reads the data member QQmlType::RegistrationType QQmlTypePrivate::regType
+extern "C" Q_DECL_EXPORT
+QQmlType::RegistrationType ritual_get_15QQmlTypePrivate7regType(
+    QQmlTypePrivate *self) {
+  return self->regType;
+}
+
+//  writes the data member QQmlType::RegistrationType
+//      QQmlTypePrivate::regType
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTypePrivate7regType(
+    QQmlTypePrivate *self,
+    QQmlType::RegistrationType value) {
+  self->regType = value;
+}
+
+//  reads the data member QTypeRevision QQmlTypePrivate::version
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_15QQmlTypePrivate7version(QQmlTypePrivate *self) {
+  return &self->version;
+}
+
+//  writes the data member QTypeRevision QQmlTypePrivate::version
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTypePrivate7version(
+    QQmlTypePrivate *self,
+    const QTypeRevision *value) {
+  self->version = *value;
+}
+
+//  reads the data member QTypeRevision QQmlTypePrivate::revision
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_15QQmlTypePrivate8revision(QQmlTypePrivate *self) {
+  return &self->revision;
+}
+
+//  writes the data member QTypeRevision QQmlTypePrivate::revision
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTypePrivate8revision(
+    QQmlTypePrivate *self,
+    const QTypeRevision *value) {
+  self->revision = *value;
+}
+
+//  reads the data member const QMetaObject * QQmlTypePrivate::baseMetaObject
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_15QQmlTypePrivate14baseMetaObject(
+    QQmlTypePrivate *self) {
+  return self->baseMetaObject;
+}
+
+//  writes the data member const QMetaObject *
+//      QQmlTypePrivate::baseMetaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTypePrivate14baseMetaObject(
+    QQmlTypePrivate *self,
+    const QMetaObject *value) {
+  self->baseMetaObject = value;
+}

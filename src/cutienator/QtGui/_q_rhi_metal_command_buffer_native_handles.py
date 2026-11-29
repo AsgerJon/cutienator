@@ -10,6 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from . import QRhiNativeHandles
 
 
@@ -30,9 +34,8 @@ class QRhiMetalCommandBufferNativeHandles(QRhiNativeHandles):
   What exists
   -----------
 
-  No function of Qt's QRhiMetalCommandBufferNativeHandles yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QRhiMetalCommandBufferNativeHandles yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -41,6 +44,12 @@ class QRhiMetalCommandBufferNativeHandles(QRhiNativeHandles):
     ~QRhiMetalCommandBufferNativeHandles()': the destructor: Python removes
     its C++ QRhiMetalCommandBufferNativeHandles by it, and has no other use
     for it.
+  - Qt's 'reads the data member MTLCommandBuffer *
+    QRhiMetalCommandBufferNativeHandles::commandBuffer': gives
+    'MTLCommandBuffer', which has no cute class yet.
+  - Qt's 'reads the data member MTLRenderCommandEncoder *
+    QRhiMetalCommandBufferNativeHandles::encoder': gives
+    'MTLRenderCommandEncoder', which has no cute class yet.
 
   What to expect
   --------------
@@ -98,9 +107,64 @@ class QRhiMetalCommandBufferNativeHandles(QRhiNativeHandles):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiMetalCommandBufferNativeHandles:
+    """
+    Gives a new QRhiMetalCommandBufferNativeHandles made by Qt's copy
+    constructor: a C++ QRhiMetalCommandBufferNativeHandles of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QRhiMetalCommandBufferNativeHandles(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiMetalCommandBufferNativeHandles:
+    """As '__copy__': C++ copies a QRhiMetalCommandBufferNativeHandles whole."""
+    return QRhiMetalCommandBufferNativeHandles(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QRhiMetalCommandBufferNativeHandles::
+    QRhiMetalCommandBufferNativeHandles()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhimetalcommandbuffernativehandles.html
+    """
+    #  QRhiMetalCommandBufferNativeHandles::
+    #      QRhiMetalCommandBufferNativeHandles()
+    self._noteCreation(
+        QRhiMetalCommandBufferNativeHandles, lambda: Rituals.call(
+            'ritual_ZN35QRhiMetalCommandBufferNativeHandlesC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiMetalCommandBufferNativeHandles) -> None:
+    """
+    Notes what was given, for Qt's 'QRhiMetalCommandBufferNativeHandles::
+    QRhiMetalCommandBufferNativeHandles(const
+    QRhiMetalCommandBufferNativeHandles &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhimetalcommandbuffernativehandles.html
+
+    Parameters
+    ----------
+
+    other : QRhiMetalCommandBufferNativeHandles
+      Passed on as a value: Qt reads the C++
+      QRhiMetalCommandBufferNativeHandles, which stays Python's own.
+    """
+    #  QRhiMetalCommandBufferNativeHandles::
+    #      QRhiMetalCommandBufferNativeHandles(const
+    #      QRhiMetalCommandBufferNativeHandles &other)
+    self._noteCreation(
+        QRhiMetalCommandBufferNativeHandles, lambda: Rituals.call(
+            'ritual_ZN35QRhiMetalCommandBufferNativeHandlesC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

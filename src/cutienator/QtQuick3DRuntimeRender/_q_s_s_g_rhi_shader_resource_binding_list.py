@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QSSGRhiShaderResourceBindingList(CuteMixin, metaclass=MetaCute):
   and that Python can call so far, 7 names in all: 'clear',
   'addUniformBuffer', 'addTexture', 'addImageLoad', 'addImageStore',
   'addImageLoadStore', 'addStorageBuffer'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's
+  QSSGRhiShaderResourceBindingList that Python can read are attributes, 2 in
+  all: 'p', 'h'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,6 +111,13 @@ class QSSGRhiShaderResourceBindingList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRhiShaderResourceBindingList, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  p = Field()
+  h = Field()
 
   #  Virtual Variables
 
@@ -114,9 +125,55 @@ class QSSGRhiShaderResourceBindingList(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @p.GET
+  def _getP(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRhiShaderResourceBindingList::p'.
+    """
+    #  reads the data member int QSSGRhiShaderResourceBindingList::p
+    return self.uglySide.call(
+        'ritual_get_32QSSGRhiShaderResourceBindingList1p',
+    )
+
+  @h.GET
+  def _getH(self) -> int:
+    """
+    Reads Qt's data member 'size_t QSSGRhiShaderResourceBindingList::h'.
+    """
+    #  reads the data member size_t QSSGRhiShaderResourceBindingList::h
+    return self.uglySide.call(
+        'ritual_get_32QSSGRhiShaderResourceBindingList1h',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @p.SET
+  def _setP(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRhiShaderResourceBindingList::p'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('p', value, int)
+    #  writes the data member int QSSGRhiShaderResourceBindingList::p
+    self.uglySide.call(
+        'ritual_set_32QSSGRhiShaderResourceBindingList1p', value,
+    )
+
+  @h.SET
+  def _setH(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QSSGRhiShaderResourceBindingList::h'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('h', value, int)
+    #  writes the data member size_t QSSGRhiShaderResourceBindingList::h
+    self.uglySide.call(
+        'ritual_set_32QSSGRhiShaderResourceBindingList1h', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +182,18 @@ class QSSGRhiShaderResourceBindingList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGRhiShaderResourceBindingList:
+    """
+    Gives a new QSSGRhiShaderResourceBindingList made by Qt's copy
+    constructor: a C++ QSSGRhiShaderResourceBindingList of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QSSGRhiShaderResourceBindingList(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRhiShaderResourceBindingList:
+    """As '__copy__': C++ copies a QSSGRhiShaderResourceBindingList whole."""
+    return QSSGRhiShaderResourceBindingList(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

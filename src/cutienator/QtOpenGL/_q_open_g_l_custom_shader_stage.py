@@ -62,6 +62,9 @@ class QOpenGLCustomShaderStage(CuteMixin, metaclass=MetaCute):
     'QOpenGLCustomShaderStagePrivate', which has no cute class yet.
   - Qt's 'QOpenGLCustomShaderStage::~QOpenGLCustomShaderStage()': the
     destructor: Python never removes a C++ QOpenGLCustomShaderStage.
+  - Qt's 'reads the data member QOpenGLCustomShaderStagePrivate *
+    QOpenGLCustomShaderStage::d_ptr': gives
+    'QOpenGLCustomShaderStagePrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

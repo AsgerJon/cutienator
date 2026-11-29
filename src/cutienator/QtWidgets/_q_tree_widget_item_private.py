@@ -14,21 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
+from . import QTreeWidgetItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-  from . import QTreeWidgetItem
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QTreeWidgetItem = WAIT['QTreeWidgetItem']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,8 +46,10 @@ class QTreeWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QTreeWidgetItemPrivate that has a ritual and that
   Python can call so far, 3 names in all: 'propagateDisabled',
-  'updateHiddenStatus', 'sortChildren'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'updateHiddenStatus', 'sortChildren'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QTreeWidgetItemPrivate that
+  Python can read are attributes, 7 in all: 'q', 'display', 'disabled',
+  'selected', 'hidden', 'rowGuess', 'policy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,6 +100,18 @@ class QTreeWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTreeWidgetItemPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q = Field()
+  display = Field()
+  disabled = Field()
+  selected = Field()
+  hidden = Field()
+  rowGuess = Field()
+  policy = Field()
 
   #  Virtual Variables
 
@@ -108,9 +119,166 @@ class QTreeWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q.GET
+  def _getQ(self) -> Optional[QTreeWidgetItem]:
+    """
+    Reads Qt's data member 'QTreeWidgetItem * QTreeWidgetItemPrivate::q'.
+    """
+    #  reads the data member QTreeWidgetItem * QTreeWidgetItemPrivate::q
+    address = self.uglySide.call('ritual_get_22QTreeWidgetItemPrivate1q')
+    return QTreeWidgetItem._cuteAt(address)
+
+  @display.GET
+  def _getDisplay(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QVariantList QTreeWidgetItemPrivate::display' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTreeWidgetItemPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariantList QTreeWidgetItemPrivate::display
+    address = self.uglySide.call(
+        'ritual_get_22QTreeWidgetItemPrivate7display',
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
+
+  @disabled.GET
+  def _getDisabled(self) -> int:
+    """
+    Reads Qt's data member 'uint QTreeWidgetItemPrivate::disabled'.
+    """
+    #  reads the data member uint QTreeWidgetItemPrivate::disabled
+    return self.uglySide.call('ritual_get_22QTreeWidgetItemPrivate8disabled')
+
+  @selected.GET
+  def _getSelected(self) -> int:
+    """
+    Reads Qt's data member 'uint QTreeWidgetItemPrivate::selected'.
+    """
+    #  reads the data member uint QTreeWidgetItemPrivate::selected
+    return self.uglySide.call('ritual_get_22QTreeWidgetItemPrivate8selected')
+
+  @hidden.GET
+  def _getHidden(self) -> int:
+    """
+    Reads Qt's data member 'uint QTreeWidgetItemPrivate::hidden'.
+    """
+    #  reads the data member uint QTreeWidgetItemPrivate::hidden
+    return self.uglySide.call('ritual_get_22QTreeWidgetItemPrivate6hidden')
+
+  @rowGuess.GET
+  def _getRowGuess(self) -> int:
+    """
+    Reads Qt's data member 'int QTreeWidgetItemPrivate::rowGuess'.
+    """
+    #  reads the data member int QTreeWidgetItemPrivate::rowGuess
+    return self.uglySide.call('ritual_get_22QTreeWidgetItemPrivate8rowGuess')
+
+  @policy.GET
+  def _getPolicy(self) -> QTreeWidgetItem.ChildIndicatorPolicy:
+    """
+    Reads Qt's data member 'QTreeWidgetItem::ChildIndicatorPolicy
+    QTreeWidgetItemPrivate::policy'.
+    """
+    #  reads the data member QTreeWidgetItem::ChildIndicatorPolicy
+    #      QTreeWidgetItemPrivate::policy
+    return QTreeWidgetItem.ChildIndicatorPolicy(self.uglySide.call(
+        'ritual_get_22QTreeWidgetItemPrivate6policy',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q.SET
+  def _setQ(self, value: QTreeWidgetItem) -> None:
+    """
+    Writes Qt's data member 'QTreeWidgetItem * QTreeWidgetItemPrivate::q'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QTreeWidgetItem, NoneType)):
+      raise TypeException('q', value, QTreeWidgetItem, NoneType)
+    #  writes the data member QTreeWidgetItem * QTreeWidgetItemPrivate::q
+    self.uglySide.call(
+        'ritual_set_22QTreeWidgetItemPrivate1q', self._addressOf(value),
+    )
+
+  @display.SET
+  def _setDisplay(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantList QTreeWidgetItemPrivate::display'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('display', value, QList[QVariant])
+    #  writes the data member QVariantList QTreeWidgetItemPrivate::display
+    self.uglySide.call(
+        'ritual_set_22QTreeWidgetItemPrivate7display', self._valueOf(value),
+    )
+
+  @disabled.SET
+  def _setDisabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTreeWidgetItemPrivate::disabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('disabled', value, int)
+    #  writes the data member uint QTreeWidgetItemPrivate::disabled
+    self.uglySide.call('ritual_set_22QTreeWidgetItemPrivate8disabled', value)
+
+  @selected.SET
+  def _setSelected(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTreeWidgetItemPrivate::selected'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('selected', value, int)
+    #  writes the data member uint QTreeWidgetItemPrivate::selected
+    self.uglySide.call('ritual_set_22QTreeWidgetItemPrivate8selected', value)
+
+  @hidden.SET
+  def _setHidden(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTreeWidgetItemPrivate::hidden'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hidden', value, int)
+    #  writes the data member uint QTreeWidgetItemPrivate::hidden
+    self.uglySide.call('ritual_set_22QTreeWidgetItemPrivate6hidden', value)
+
+  @rowGuess.SET
+  def _setRowGuess(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTreeWidgetItemPrivate::rowGuess'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('rowGuess', value, int)
+    #  writes the data member int QTreeWidgetItemPrivate::rowGuess
+    self.uglySide.call('ritual_set_22QTreeWidgetItemPrivate8rowGuess', value)
+
+  @policy.SET
+  def _setPolicy(self, value: QTreeWidgetItem.ChildIndicatorPolicy) -> None:
+    """
+    Writes Qt's data member 'QTreeWidgetItem::ChildIndicatorPolicy
+    QTreeWidgetItemPrivate::policy'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QTreeWidgetItem.ChildIndicatorPolicy):
+      raise TypeException(
+          'policy', value, QTreeWidgetItem.ChildIndicatorPolicy)
+    #  writes the data member QTreeWidgetItem::ChildIndicatorPolicy
+    #      QTreeWidgetItemPrivate::policy
+    self.uglySide.call(
+        'ritual_set_22QTreeWidgetItemPrivate6policy', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,6 +287,18 @@ class QTreeWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTreeWidgetItemPrivate:
+    """
+    Gives a new QTreeWidgetItemPrivate made by Qt's copy constructor: a C++
+    QTreeWidgetItemPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QTreeWidgetItemPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QTreeWidgetItemPrivate:
+    """As '__copy__': C++ copies a QTreeWidgetItemPrivate whole."""
+    return QTreeWidgetItemPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +326,29 @@ class QTreeWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTreeWidgetItemPrivate, lambda: Rituals.call(
         'ritual_ZN22QTreeWidgetItemPrivateC1EP15QTreeWidgetItem',
         self._addressOf(item),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTreeWidgetItemPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTreeWidgetItemPrivate::QTreeWidgetItemPrivate(const
+    QTreeWidgetItemPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtreewidgetitemprivate.html#QTreeWidgetItemPrivate
+
+    Parameters
+    ----------
+
+    other : QTreeWidgetItemPrivate
+      Passed on as a value: Qt reads the C++ QTreeWidgetItemPrivate, which
+      stays Python's own.
+    """
+    #  QTreeWidgetItemPrivate::QTreeWidgetItemPrivate(const
+    #      QTreeWidgetItemPrivate &other)
+    self._noteCreation(QTreeWidgetItemPrivate, lambda: Rituals.call(
+        'ritual_ZN22QTreeWidgetItemPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

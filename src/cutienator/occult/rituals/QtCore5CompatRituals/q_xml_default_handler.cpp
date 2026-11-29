@@ -1082,3 +1082,25 @@ bool ritual_own_ZN18QXmlDefaultHandler13resolveEntityERK7QStringS2_RP15QXmlInput
   return self->QXmlDefaultHandler::resolveEntity(
       *publicId, *systemId, *ret);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+//  reads the data member void * QXmlDefaultHandler::unusable
+extern "C" Q_DECL_EXPORT
+void *ritual_get_18QXmlDefaultHandler8unusable(QXmlDefaultHandler *self) {
+  return self->unusable;
+}
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+//  writes the data member void * QXmlDefaultHandler::unusable
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QXmlDefaultHandler8unusable(
+    QXmlDefaultHandler *self,
+    void *value) {
+  self->unusable = value;
+}
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)

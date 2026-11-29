@@ -11,6 +11,31 @@
     ],
     "ritual_ZN24QSSGRenderCustomMaterial8PropertyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN24QSSGRenderCustomMaterial8PropertyC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial8Property4name": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial8Property4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial8Property5value": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial8Property5value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial8Property14shaderDataType": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial8Property14shaderDataType": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial8Property3pid": ["int", "address"],
+    "ritual_set_24QSSGRenderCustomMaterial8Property3pid": [
+      "nothing", "address", "int"
     ]
   }
 }

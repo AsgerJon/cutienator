@@ -239,3 +239,105 @@ void ritual_own_ZN13DocumentModel11DataElement6acceptEPNS_11NodeVisitorE(
     DocumentModel::NodeVisitor *visitor) {
   self->DocumentModel::DataElement::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DocumentModel::DataElement::id
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel11DataElement2id(
+    DocumentModel::DataElement *self) {
+  return new QString(self->id);
+}
+
+//  writes the data member QString DocumentModel::DataElement::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel11DataElement2id(
+    DocumentModel::DataElement *self,
+    const QString *value) {
+  self->id = *value;
+}
+
+//  reads the data member QString DocumentModel::DataElement::src
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel11DataElement3src(
+    DocumentModel::DataElement *self) {
+  return new QString(self->src);
+}
+
+//  writes the data member QString DocumentModel::DataElement::src
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel11DataElement3src(
+    DocumentModel::DataElement *self,
+    const QString *value) {
+  self->src = *value;
+}
+
+//  reads the data member QString DocumentModel::DataElement::expr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel11DataElement4expr(
+    DocumentModel::DataElement *self) {
+  return new QString(self->expr);
+}
+
+//  writes the data member QString DocumentModel::DataElement::expr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel11DataElement4expr(
+    DocumentModel::DataElement *self,
+    const QString *value) {
+  self->expr = *value;
+}
+
+//  reads the data member QString DocumentModel::DataElement::content
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel11DataElement7content(
+    DocumentModel::DataElement *self) {
+  return new QString(self->content);
+}
+
+//  writes the data member QString DocumentModel::DataElement::content
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel11DataElement7content(
+    DocumentModel::DataElement *self,
+    const QString *value) {
+  self->content = *value;
+}
+
+//  QList<DocumentModel::DataElement *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::DataElement *> *ritual_list_make_DocumentModel__DataElement_ptr() {
+  return new QList<DocumentModel::DataElement *>();
+}
+
+//  void QList<DocumentModel::DataElement *>::append(const
+//      DocumentModel::DataElement * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_DocumentModel__DataElement_ptr(
+    QList<DocumentModel::DataElement *> *self,
+    DocumentModel::DataElement *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<DocumentModel::DataElement *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_DocumentModel__DataElement_ptr(
+    const QList<DocumentModel::DataElement *> *self) {
+  return self->size();
+}
+
+//  const DocumentModel::DataElement * &QList<DocumentModel::DataElement
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+DocumentModel::DataElement *ritual_list_at_DocumentModel__DataElement_ptr(
+    const QList<DocumentModel::DataElement *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<DocumentModel::DataElement *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_DocumentModel__DataElement_ptr(
+    QList<DocumentModel::DataElement *> *self) {
+  delete self;
+}

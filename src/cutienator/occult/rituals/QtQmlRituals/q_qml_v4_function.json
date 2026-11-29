@@ -15,6 +15,12 @@
     "ritual_ZNK14QQmlV4Function8v4engineEv": ["address", "address"],
     "ritual_ZN14QQmlV4FunctionC1EPN3QV48CallDataEPNS0_5ValueEPNS0_15ExecutionEngineE": [
       "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_14QQmlV4Function8callData": ["address", "address"],
+    "ritual_set_14QQmlV4Function8callData": ["nothing", "address", "address"],
+    "ritual_get_14QQmlV4Function6retVal": ["address", "address"],
+    "ritual_set_14QQmlV4Function6retVal": ["nothing", "address", "address"],
+    "ritual_get_14QQmlV4Function1e": ["address", "address"],
+    "ritual_set_14QQmlV4Function1e": ["nothing", "address", "address"]
   }
 }

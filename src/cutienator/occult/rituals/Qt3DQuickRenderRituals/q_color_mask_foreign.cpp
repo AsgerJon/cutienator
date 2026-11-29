@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QColorMaskForeignD1Ev(QColorMaskForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QColorMaskForeign::QColorMaskForeign()
+extern "C" Q_DECL_EXPORT
+QColorMaskForeign *ritual_ZN17QColorMaskForeignC1Ev() {
+  return new QColorMaskForeign();
+}
+
+//  QColorMaskForeign::QColorMaskForeign(const QColorMaskForeign &other)
+extern "C" Q_DECL_EXPORT
+QColorMaskForeign *ritual_ZN17QColorMaskForeignC1ERKS_(
+    const QColorMaskForeign *other) {
+  return new QColorMaskForeign(*other);
+}

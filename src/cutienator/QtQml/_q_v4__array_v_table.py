@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class ArrayVTable(CuteMixin, metaclass=MetaCute):
@@ -29,14 +35,46 @@ class ArrayVTable(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::ArrayVTable yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QV4::ArrayVTable yet. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QV4::ArrayVTable that Python
+  can read are attributes, 1 in all: 'type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::ArrayVTable::~ArrayVTable()': the destructor: Python removes
     its C++ QV4::ArrayVTable by it, and has no other use for it.
+  - Qt's 'reads the data member VTable QV4::ArrayVTable::vTable': a data
+    member of 'QV4::VTable', which has no cute class yet.
+  - Qt's 'reads the data member Heap::ArrayData *(*)(Object *, uint, bool)
+    QV4::ArrayVTable::reallocate': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member ReturnedValue (*)(const Heap::ArrayData *,
+    uint) QV4::ArrayVTable::get': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member bool (*)(Object *, uint, const Value &)
+    QV4::ArrayVTable::put': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member bool (*)(Object *, uint, const Value *, uint)
+    QV4::ArrayVTable::putArray': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member bool (*)(Object *, uint)
+    QV4::ArrayVTable::del': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(Object *, uint, PropertyAttributes)
+    QV4::ArrayVTable::setAttribute': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member void (*)(Object *, const Value *, uint)
+    QV4::ArrayVTable::push_front': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member ReturnedValue (*)(Object *)
+    QV4::ArrayVTable::pop_front': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member uint (*)(Object *, uint)
+    QV4::ArrayVTable::truncate': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member uint (*)(const Heap::ArrayData *)
+    QV4::ArrayVTable::length': gives a type Python has no way to take yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -74,6 +112,12 @@ class ArrayVTable(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::ArrayVTable, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  type = Field()
 
   #  Virtual Variables
 
@@ -81,9 +125,28 @@ class ArrayVTable(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.GET
+  def _getType(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::ArrayVTable::type'.
+    """
+    #  reads the data member uint QV4::ArrayVTable::type
+    return self.uglySide.call('ritual_get_3QV411ArrayVTable4type')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::ArrayVTable::type'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('type', value, int)
+    #  writes the data member uint QV4::ArrayVTable::type
+    self.uglySide.call('ritual_set_3QV411ArrayVTable4type', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +156,41 @@ class ArrayVTable(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ArrayVTable:
+    """
+    Gives a new QV4::ArrayVTable made by Qt's copy constructor: a C++
+    QV4::ArrayVTable of its own, which Python owns, holding what this one
+    holds.
+    """
+    return ArrayVTable(self)
+
+  def __deepcopy__(self, memo: dict) -> ArrayVTable:
+    """As '__copy__': C++ copies a QV4::ArrayVTable whole."""
+    return ArrayVTable(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: ArrayVTable) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::ArrayVTable::ArrayVTable(const
+    QV4::ArrayVTable &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-arrayvtable.html#ArrayVTable
+
+    Parameters
+    ----------
+
+    other : ArrayVTable
+      Passed on as a value: Qt reads the C++ QV4::ArrayVTable, which stays
+      Python's own.
+    """
+    #  QV4::ArrayVTable::ArrayVTable(const QV4::ArrayVTable &other)
+    self._noteCreation(ArrayVTable, lambda: Rituals.call(
+        'ritual_ZN3QV411ArrayVTableC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -22,6 +22,12 @@
     "ritual_take_QAccessibleEvent": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK16QAccessibleEvent19accessibleInterfaceEv": [
       "address", "address"
+    ],
+    "ritual_get_16QAccessibleEvent6m_type": ["int", "address"],
+    "ritual_set_16QAccessibleEvent6m_type": ["nothing", "address", "int"],
+    "ritual_get_16QAccessibleEvent8m_object": ["address", "address"],
+    "ritual_set_16QAccessibleEvent8m_object": [
+      "nothing", "address", "address"
     ]
   }
 }

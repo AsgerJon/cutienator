@@ -441,6 +441,18 @@ class QOpcUaApplicationRecordDataType(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaApplicationRecordDataType:
+    """
+    Gives a new QOpcUaApplicationRecordDataType made by Qt's copy
+    constructor: a C++ QOpcUaApplicationRecordDataType of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QOpcUaApplicationRecordDataType(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaApplicationRecordDataType:
+    """As '__copy__': C++ copies a QOpcUaApplicationRecordDataType whole."""
+    return QOpcUaApplicationRecordDataType(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaApplicationRecordDataType) -> bool:
     """

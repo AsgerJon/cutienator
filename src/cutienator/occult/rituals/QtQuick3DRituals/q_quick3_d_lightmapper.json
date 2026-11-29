@@ -100,6 +100,55 @@
     ],
     "ritual_ZN19QQuick3DLightmapper20texelsPerUnitChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QQuick3DLightmapperC1Ev": ["address"],
+    "ritual_get_19QQuick3DLightmapper18m_opacityThreshold": [
+      "float", "address"
+    ],
+    "ritual_set_19QQuick3DLightmapper18m_opacityThreshold": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DLightmapper6m_bias": ["float", "address"],
+    "ritual_set_19QQuick3DLightmapper6m_bias": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DLightmapper14m_adaptiveBias": ["bool", "address"],
+    "ritual_set_19QQuick3DLightmapper14m_adaptiveBias": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuick3DLightmapper15m_indirectLight": ["bool", "address"],
+    "ritual_set_19QQuick3DLightmapper15m_indirectLight": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuick3DLightmapper9m_samples": ["int", "address"],
+    "ritual_set_19QQuick3DLightmapper9m_samples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuick3DLightmapper15m_workgroupSize": ["int", "address"],
+    "ritual_set_19QQuick3DLightmapper15m_workgroupSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuick3DLightmapper9m_bounces": ["int", "address"],
+    "ritual_set_19QQuick3DLightmapper9m_bounces": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuick3DLightmapper16m_indirectFactor": [
+      "float", "address"
+    ],
+    "ritual_set_19QQuick3DLightmapper16m_indirectFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DLightmapper8m_source": ["address", "address"],
+    "ritual_set_19QQuick3DLightmapper8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DLightmapper14m_denoiseSigma": ["float", "address"],
+    "ritual_set_19QQuick3DLightmapper14m_denoiseSigma": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DLightmapper15m_texelsPerUnit": ["float", "address"],
+    "ritual_set_19QQuick3DLightmapper15m_texelsPerUnit": [
+      "nothing", "address", "float"
     ]
   }
 }

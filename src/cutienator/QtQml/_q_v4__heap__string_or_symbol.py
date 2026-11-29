@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -44,7 +46,10 @@ class StringOrSymbol(QV4.Heap.Base):
   Every function of Qt's QV4::Heap::StringOrSymbol that has a ritual and that
   Python can call so far, 6 names in all: 'init', 'markObjects', 'destroy',
   'toQString', 'createHashValue', 'hashValue'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QV4::Heap::StringOrSymbol that Python can read are
+  attributes, 3 in all: 'identifier', 'subtype', 'stringHash'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,6 +58,12 @@ class StringOrSymbol(QV4.Heap.Base):
     type Python has no way to hand over yet.
   - Qt's 'QStringPrivate &QV4::Heap::StringOrSymbol::text() const': gives
     'QArrayDataPointer<char16_t>', which has no cute class yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 9 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -66,8 +77,8 @@ class StringOrSymbol(QV4.Heap.Base):
     is as in C++.
   - Python never removes the C++ QV4::Heap::StringOrSymbol.
   - Each name of Qt's QV4::Heap::StringOrSymbol that has no cute function
-    yet, 'text', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    yet, '__init__', 'text', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Heap::StringOrSymbol, each a class in
@@ -140,12 +151,53 @@ class StringOrSymbol(QV4.Heap.Base):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::StringOrSymbol, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  identifier = Field()
+  subtype = Field()
+  stringHash = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @identifier.GET
+  def _getIdentifier(self) -> QV4.PropertyKey:
+    """
+    Reads Qt's data member 'QV4::PropertyKey
+    QV4::Heap::StringOrSymbol::identifier' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Heap::StringOrSymbol. It keeps this object alive while it is held.
+    """
+    #  reads the data member PropertyKey
+    #      QV4::Heap::StringOrSymbol::identifier
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap14StringOrSymbol10identifier',
+    )
+    return QV4.PropertyKey._cuteInside(address, self)
+
+  @subtype.GET
+  def _getSubtype(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::Heap::StringOrSymbol::subtype'.
+    """
+    #  reads the data member uint QV4::Heap::StringOrSymbol::subtype
+    return self.uglySide.call('ritual_get_3QV44Heap14StringOrSymbol7subtype')
+
+  @stringHash.GET
+  def _getStringHash(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::Heap::StringOrSymbol::stringHash'.
+    """
+    #  reads the data member uint QV4::Heap::StringOrSymbol::stringHash
+    return self.uglySide.call(
+        'ritual_get_3QV44Heap14StringOrSymbol10stringHash',
+    )
 
   def toQString(self) -> str:
     """
@@ -181,6 +233,46 @@ class StringOrSymbol(QV4.Heap.Base):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @identifier.SET
+  def _setIdentifier(self, value: QV4.PropertyKey) -> None:
+    """
+    Writes Qt's data member 'QV4::PropertyKey
+    QV4::Heap::StringOrSymbol::identifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PropertyKey):
+      raise TypeException('identifier', value, QV4.PropertyKey)
+    #  writes the data member PropertyKey
+    #      QV4::Heap::StringOrSymbol::identifier
+    self.uglySide.call(
+        'ritual_set_3QV44Heap14StringOrSymbol10identifier',
+        self._valueOf(value),
+    )
+
+  @subtype.SET
+  def _setSubtype(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::Heap::StringOrSymbol::subtype'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('subtype', value, int)
+    #  writes the data member uint QV4::Heap::StringOrSymbol::subtype
+    self.uglySide.call('ritual_set_3QV44Heap14StringOrSymbol7subtype', value)
+
+  @stringHash.SET
+  def _setStringHash(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::Heap::StringOrSymbol::stringHash'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stringHash', value, int)
+    #  writes the data member uint QV4::Heap::StringOrSymbol::stringHash
+    self.uglySide.call(
+        'ritual_set_3QV44Heap14StringOrSymbol10stringHash', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,6 +284,19 @@ class StringOrSymbol(QV4.Heap.Base):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::StringOrSymbol::StringOrSymbol()': the compiler refuses
+    its ritual as it would be written here: call to deleted function
+    'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.StringOrSymbol.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::StringOrSymbol::StringOrSymbol()': the compiler "
+        "refuses its ritual as it would be written here: call to deleted "
+        "function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

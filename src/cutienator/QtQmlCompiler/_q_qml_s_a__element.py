@@ -14,10 +14,8 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQmlSA
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class Element(CuteMixin, metaclass=MetaCute):
@@ -33,14 +31,14 @@ class Element(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::Element that has a ritual and that Python
-  can call so far, 29 names in all: 'scopeType', 'baseType', 'baseTypeName',
+  can call so far, 30 names in all: 'scopeType', 'baseType', 'baseTypeName',
   'parentScope', 'inherits', 'isFileRootComponent', 'isNull', 'internalId',
   'accessSemantics', 'isComposite', 'hasProperty', 'hasOwnProperty',
   'property', 'isPropertyRequired', 'defaultPropertyName', 'hasMethod',
   'ownMethods', 'sourceLocation', 'idSourceLocation', 'filePath',
   'hasPropertyBindings', 'hasOwnPropertyBindings', 'ownPropertyBindings',
-  '__bool__', 'name', '__eq__', '__ne__', 'hash', 'swap'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'propertyBindings', '__bool__', 'name', '__eq__', '__ne__', 'hash', 'swap'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +51,6 @@ class Element(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QQmlSA::Element::~Element()': the destructor: Python removes its
     C++ QQmlSA::Element by it, and has no other use for it.
-  - Qt's 'QList<Binding> QQmlSA::Element::propertyBindings(const QString
-    &propertyName) const': gives a type Python has no way to take yet.
   - Qt's 'bool QQmlSA::Element::operator!() const': an operator Python has no
     name for.
   - Qt's 'bool QQmlSA::Element::operatorEqualsImpl(const Element &a0, const
@@ -72,9 +68,6 @@ class Element(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlSA::Element back gives a copy the ritual made for
     Python, in a new cute QQmlSA::Element.
-  - Each name of Qt's QQmlSA::Element that has no cute function yet,
-    'propertyBindings', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -553,6 +546,35 @@ class Element(CuteMixin, metaclass=MetaCute):
     )
     return QQmlSA.Binding.Bindings._cuteOwning(address)
 
+  @overload(str)
+  def propertyBindings(self, propertyName: str) -> QList[QQmlSA.Binding]:
+    """
+    Calls Qt's 'QList<Binding> QQmlSA::Element::propertyBindings(const
+    QString &propertyName) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-element.html#propertyBindings
+
+    Parameters
+    ----------
+
+    propertyName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QList[QQmlSA.Binding]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Binding> QQmlSA::Element::propertyBindings(const QString
+    #      &propertyName) const
+    address = self.uglySide.call(
+        'ritual_ZNK6QQmlSA7Element16propertyBindingsERK7QString',
+        propertyName,
+    )
+    return QList[QQmlSA.Binding]._cuteOwning(address)
+
   def name(self) -> str:
     """
     Calls Qt's 'QString QQmlSA::Element::name() const'.
@@ -595,6 +617,18 @@ class Element(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Element:
+    """
+    Gives a new QQmlSA::Element made by Qt's copy constructor: a C++
+    QQmlSA::Element of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Element(self)
+
+  def __deepcopy__(self, memo: dict) -> Element:
+    """As '__copy__': C++ copies a QQmlSA::Element whole."""
+    return Element(self)
 
   def __bool__(self) -> bool:
     """
@@ -740,14 +774,3 @@ class Element(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN6QQmlSA7Element4swapERS0_', self._addressOf(other),
     )
-
-  @staticmethod
-  def propertyBindings(*__, **_) -> Never:
-    """
-    Qt's 'QList<Binding> QQmlSA::Element::propertyBindings(const QString
-    &propertyName) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.Element.propertyBindings' has no cute function yet. Qt's "
-        "'QList<Binding> QQmlSA::Element::propertyBindings(const QString "
-        "&propertyName) const': gives a type Python has no way to take yet.")

@@ -280,3 +280,150 @@ bool ritual_take_QCandlestickSetPrivate(
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_candlestick_chart)
+#include <QtGui/qbrush.h>
+#include <QtGui/qpen.h>
+
+//  reads the data member QCandlestickSet * QCandlestickSetPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QCandlestickSet *ritual_get_22QCandlestickSetPrivate5q_ptr(
+    QCandlestickSetPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QCandlestickSet * QCandlestickSetPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCandlestickSetPrivate5q_ptr(
+    QCandlestickSetPrivate *self,
+    QCandlestickSet *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member qreal QCandlestickSetPrivate::m_timestamp
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QCandlestickSetPrivate11m_timestamp(
+    QCandlestickSetPrivate *self) {
+  return self->m_timestamp;
+}
+
+//  writes the data member qreal QCandlestickSetPrivate::m_timestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCandlestickSetPrivate11m_timestamp(
+    QCandlestickSetPrivate *self,
+    qreal value) {
+  self->m_timestamp = value;
+}
+
+//  reads the data member qreal QCandlestickSetPrivate::m_open
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QCandlestickSetPrivate6m_open(
+    QCandlestickSetPrivate *self) {
+  return self->m_open;
+}
+
+//  writes the data member qreal QCandlestickSetPrivate::m_open
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCandlestickSetPrivate6m_open(
+    QCandlestickSetPrivate *self,
+    qreal value) {
+  self->m_open = value;
+}
+
+//  reads the data member qreal QCandlestickSetPrivate::m_high
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QCandlestickSetPrivate6m_high(
+    QCandlestickSetPrivate *self) {
+  return self->m_high;
+}
+
+//  writes the data member qreal QCandlestickSetPrivate::m_high
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCandlestickSetPrivate6m_high(
+    QCandlestickSetPrivate *self,
+    qreal value) {
+  self->m_high = value;
+}
+
+//  reads the data member qreal QCandlestickSetPrivate::m_low
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QCandlestickSetPrivate5m_low(
+    QCandlestickSetPrivate *self) {
+  return self->m_low;
+}
+
+//  writes the data member qreal QCandlestickSetPrivate::m_low
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCandlestickSetPrivate5m_low(
+    QCandlestickSetPrivate *self,
+    qreal value) {
+  self->m_low = value;
+}
+
+//  reads the data member qreal QCandlestickSetPrivate::m_close
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QCandlestickSetPrivate7m_close(
+    QCandlestickSetPrivate *self) {
+  return self->m_close;
+}
+
+//  writes the data member qreal QCandlestickSetPrivate::m_close
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCandlestickSetPrivate7m_close(
+    QCandlestickSetPrivate *self,
+    qreal value) {
+  self->m_close = value;
+}
+
+//  reads the data member QBrush QCandlestickSetPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_22QCandlestickSetPrivate7m_brush(
+    QCandlestickSetPrivate *self) {
+  return &self->m_brush;
+}
+
+//  writes the data member QBrush QCandlestickSetPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCandlestickSetPrivate7m_brush(
+    QCandlestickSetPrivate *self,
+    const QBrush *value) {
+  self->m_brush = *value;
+}
+
+//  reads the data member QPen QCandlestickSetPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_22QCandlestickSetPrivate5m_pen(
+    QCandlestickSetPrivate *self) {
+  return &self->m_pen;
+}
+
+//  writes the data member QPen QCandlestickSetPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCandlestickSetPrivate5m_pen(
+    QCandlestickSetPrivate *self,
+    const QPen *value) {
+  self->m_pen = *value;
+}
+
+//  reads the data member QCandlestickSeriesPrivate *
+//      QCandlestickSetPrivate::m_series
+extern "C" Q_DECL_EXPORT
+QCandlestickSeriesPrivate *ritual_get_22QCandlestickSetPrivate8m_series(
+    QCandlestickSetPrivate *self) {
+  return self->m_series;
+}
+
+//  writes the data member QCandlestickSeriesPrivate *
+//      QCandlestickSetPrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCandlestickSetPrivate8m_series(
+    QCandlestickSetPrivate *self,
+    QCandlestickSeriesPrivate *value) {
+  self->m_series = value;
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

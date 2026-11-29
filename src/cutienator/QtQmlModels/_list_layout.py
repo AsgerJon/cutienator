@@ -16,10 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQml import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -44,7 +47,9 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's ListLayout that has a ritual and that Python can
   call so far, 3 names in all: 'getExistingRole', 'roleCount', 'sync'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  ListLayout that Python can read are attributes, 3 in all: 'currentBlock',
+  'currentBlockOffset', 'roles'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,11 +62,13 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
   - Qt's 'const Role &ListLayout::createRole(const QString &key,
     Role::DataType type)': names the enum 'ListLayout::Role::DataType', whose
     class cannot be named here.
+  - Qt's 'ListLayout::ListLayout(const ListLayout &other)': takes in Python
+    what 'ListLayout::ListLayout(const ListLayout *other)' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 12 functions Qt declares: 1 Qt's library has no name for it, and
+  2 of the 13 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'ListLayout.
 
@@ -96,13 +103,17 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's ListLayout::Role yet. It can be made from Python, in
-    2 ways; see '__init__'.
+    2 ways; see '__init__'. The data members of Qt's ListLayout::Role that
+    Python can read are attributes, 6 in all: 'name', 'type', 'blockIndex',
+    'blockOffset', 'index', 'subLayout'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
     - Qt's 'ListLayout::Role::~Role()': the destructor: Python removes its
       C++ ListLayout::Role by it, and has no other use for it.
+    - Qt's 'ListLayout::Role::Role(const ListLayout::Role &other)': takes in
+      Python what 'ListLayout::Role::Role(const Role *other)' takes.
 
     What to expect
     --------------
@@ -161,6 +172,17 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's ListLayout::Role, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    name = Field()
+    type = Field()
+    blockIndex = Field()
+    blockOffset = Field()
+    index = Field()
+    subLayout = Field()
 
     #  Virtual Variables
 
@@ -168,9 +190,130 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString ListLayout::Role::name'.
+      """
+      #  reads the data member QString ListLayout::Role::name
+      return self.uglySide.call('ritual_get_10ListLayout4Role4name')
+
+    @type.GET
+    def _getType(self) -> DataType:
+      """
+      Reads Qt's data member 'ListLayout::Role::DataType
+      ListLayout::Role::type'.
+      """
+      #  reads the data member DataType ListLayout::Role::type
+      return ListLayout.Role.DataType(self.uglySide.call(
+          'ritual_get_10ListLayout4Role4type',
+      ))
+
+    @blockIndex.GET
+    def _getBlockIndex(self) -> int:
+      """
+      Reads Qt's data member 'int ListLayout::Role::blockIndex'.
+      """
+      #  reads the data member int ListLayout::Role::blockIndex
+      return self.uglySide.call('ritual_get_10ListLayout4Role10blockIndex')
+
+    @blockOffset.GET
+    def _getBlockOffset(self) -> int:
+      """
+      Reads Qt's data member 'int ListLayout::Role::blockOffset'.
+      """
+      #  reads the data member int ListLayout::Role::blockOffset
+      return self.uglySide.call('ritual_get_10ListLayout4Role11blockOffset')
+
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int ListLayout::Role::index'.
+      """
+      #  reads the data member int ListLayout::Role::index
+      return self.uglySide.call('ritual_get_10ListLayout4Role5index')
+
+    @subLayout.GET
+    def _getSubLayout(self) -> Optional[ListLayout]:
+      """
+      Reads Qt's data member 'ListLayout * ListLayout::Role::subLayout'.
+      """
+      #  reads the data member ListLayout * ListLayout::Role::subLayout
+      address = self.uglySide.call('ritual_get_10ListLayout4Role9subLayout')
+      return ListLayout._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString ListLayout::Role::name'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString ListLayout::Role::name
+      self.uglySide.call('ritual_set_10ListLayout4Role4name', value)
+
+    @type.SET
+    def _setType(self, value: DataType) -> None:
+      """
+      Writes Qt's data member 'ListLayout::Role::DataType
+      ListLayout::Role::type'. Anything but what the member holds is refused
+      with 'TypeException'.
+      """
+      if not isinstance(value, ListLayout.Role.DataType):
+        raise TypeException('type', value, ListLayout.Role.DataType)
+      #  writes the data member DataType ListLayout::Role::type
+      self.uglySide.call('ritual_set_10ListLayout4Role4type', value.value)
+
+    @blockIndex.SET
+    def _setBlockIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int ListLayout::Role::blockIndex'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('blockIndex', value, int)
+      #  writes the data member int ListLayout::Role::blockIndex
+      self.uglySide.call('ritual_set_10ListLayout4Role10blockIndex', value)
+
+    @blockOffset.SET
+    def _setBlockOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int ListLayout::Role::blockOffset'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('blockOffset', value, int)
+      #  writes the data member int ListLayout::Role::blockOffset
+      self.uglySide.call('ritual_set_10ListLayout4Role11blockOffset', value)
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int ListLayout::Role::index'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int ListLayout::Role::index
+      self.uglySide.call('ritual_set_10ListLayout4Role5index', value)
+
+    @subLayout.SET
+    def _setSubLayout(self, value: ListLayout) -> None:
+      """
+      Writes Qt's data member 'ListLayout * ListLayout::Role::subLayout'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (ListLayout, NoneType)):
+        raise TypeException('subLayout', value, ListLayout, NoneType)
+      #  writes the data member ListLayout * ListLayout::Role::subLayout
+      self.uglySide.call(
+          'ritual_set_10ListLayout4Role9subLayout', self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,6 +381,18 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<ListLayout::Role *>': the list of ListLayout::Role, which
+  #  'QList[Role]' gives. It is made here, so that there is one as soon as
+  #  there can be a ListLayout::Role.
+  QList.createKind(
+      Role, 'address',
+      make='ritual_list_make_ListLayout__Role_ptr',
+      add='ritual_list_add_ListLayout__Role_ptr',
+      size='ritual_list_size_ListLayout__Role_ptr',
+      at='ritual_list_at_ListLayout__Role_ptr',
+      drop='ritual_list_drop_ListLayout__Role_ptr',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,12 +442,48 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ListLayout, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  currentBlock = Field()
+  currentBlockOffset = Field()
+  roles = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentBlock.GET
+  def _getCurrentBlock(self) -> int:
+    """
+    Reads Qt's data member 'int ListLayout::currentBlock'.
+    """
+    #  reads the data member int ListLayout::currentBlock
+    return self.uglySide.call('ritual_get_10ListLayout12currentBlock')
+
+  @currentBlockOffset.GET
+  def _getCurrentBlockOffset(self) -> int:
+    """
+    Reads Qt's data member 'int ListLayout::currentBlockOffset'.
+    """
+    #  reads the data member int ListLayout::currentBlockOffset
+    return self.uglySide.call('ritual_get_10ListLayout18currentBlockOffset')
+
+  @roles.GET
+  def _getRoles(self) -> QList[Role]:
+    """
+    Reads Qt's data member 'QList<ListLayout::Role *> ListLayout::roles' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ListLayout. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<Role *> ListLayout::roles
+    address = self.uglySide.call('ritual_get_10ListLayout5roles')
+    return QList[ListLayout.Role]._cuteInside(address, self)
 
   @overload(int)
   def getExistingRole(self, index: int) -> Role:
@@ -389,6 +580,41 @@ class ListLayout(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentBlock.SET
+  def _setCurrentBlock(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int ListLayout::currentBlock'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentBlock', value, int)
+    #  writes the data member int ListLayout::currentBlock
+    self.uglySide.call('ritual_set_10ListLayout12currentBlock', value)
+
+  @currentBlockOffset.SET
+  def _setCurrentBlockOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int ListLayout::currentBlockOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentBlockOffset', value, int)
+    #  writes the data member int ListLayout::currentBlockOffset
+    self.uglySide.call('ritual_set_10ListLayout18currentBlockOffset', value)
+
+  @roles.SET
+  def _setRoles(self, value: QList[Role]) -> None:
+    """
+    Writes Qt's data member 'QList<ListLayout::Role *> ListLayout::roles'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[ListLayout.Role](value)
+    if not isinstance(value, QList[ListLayout.Role]):
+      raise TypeException('roles', value, QList[ListLayout.Role])
+    #  writes the data member QList<Role *> ListLayout::roles
+    self.uglySide.call('ritual_set_10ListLayout5roles', self._valueOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

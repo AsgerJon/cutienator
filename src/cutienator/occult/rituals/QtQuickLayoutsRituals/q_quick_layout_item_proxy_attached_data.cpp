@@ -396,3 +396,43 @@ void ritual_drop_QQuickLayoutItemProxyAttachedData__QQmlListProperty_QQuickLayou
     QQmlListProperty<QQuickLayoutItemProxy> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQuickLayoutItemProxy *>
+//      QQuickLayoutItemProxyAttachedData::proxies
+extern "C" Q_DECL_EXPORT
+QList<QQuickLayoutItemProxy *> *ritual_get_33QQuickLayoutItemProxyAttachedData7proxies(
+    QQuickLayoutItemProxyAttachedData *self) {
+  return &self->proxies;
+}
+
+//  writes the data member QList<QQuickLayoutItemProxy *>
+//      QQuickLayoutItemProxyAttachedData::proxies
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QQuickLayoutItemProxyAttachedData7proxies(
+    QQuickLayoutItemProxyAttachedData *self,
+    const QList<QQuickLayoutItemProxy *> *value) {
+  self->proxies = *value;
+}
+
+//  reads the data member QQuickLayoutItemProxy *
+//      QQuickLayoutItemProxyAttachedData::controllingProxy
+extern "C" Q_DECL_EXPORT
+QQuickLayoutItemProxy *ritual_get_33QQuickLayoutItemProxyAttachedData16controllingProxy(
+    QQuickLayoutItemProxyAttachedData *self) {
+  return self->controllingProxy;
+}
+
+//  writes the data member QQuickLayoutItemProxy *
+//      QQuickLayoutItemProxyAttachedData::controllingProxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QQuickLayoutItemProxyAttachedData16controllingProxy(
+    QQuickLayoutItemProxyAttachedData *self,
+    QQuickLayoutItemProxy *value) {
+  self->controllingProxy = value;
+}

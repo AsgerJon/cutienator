@@ -3078,3 +3078,47 @@ bool ritual_own_ZN20QOpenGLFunctions_1_025initializeOpenGLFunctionsEv(
 
 #endif  // !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
 #endif  // !QT_CONFIG(opengles2)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !QT_CONFIG(opengles2)
+#if !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
+
+//  reads the data member QOpenGLFunctions_1_0_CoreBackend *
+//      QOpenGLFunctions_1_0::d_1_0_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_0_CoreBackend *ritual_get_20QOpenGLFunctions_1_010d_1_0_Core(
+    QOpenGLFunctions_1_0 *self) {
+  return self->d_1_0_Core;
+}
+
+//  writes the data member QOpenGLFunctions_1_0_CoreBackend *
+//      QOpenGLFunctions_1_0::d_1_0_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLFunctions_1_010d_1_0_Core(
+    QOpenGLFunctions_1_0 *self,
+    QOpenGLFunctions_1_0_CoreBackend *value) {
+  self->d_1_0_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_1_0_DeprecatedBackend *
+//      QOpenGLFunctions_1_0::d_1_0_Deprecated
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_0_DeprecatedBackend *ritual_get_20QOpenGLFunctions_1_016d_1_0_Deprecated(
+    QOpenGLFunctions_1_0 *self) {
+  return self->d_1_0_Deprecated;
+}
+
+//  writes the data member QOpenGLFunctions_1_0_DeprecatedBackend *
+//      QOpenGLFunctions_1_0::d_1_0_Deprecated
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLFunctions_1_016d_1_0_Deprecated(
+    QOpenGLFunctions_1_0 *self,
+    QOpenGLFunctions_1_0_DeprecatedBackend *value) {
+  self->d_1_0_Deprecated = value;
+}
+
+#endif  // !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
+#endif  // !QT_CONFIG(opengles2)

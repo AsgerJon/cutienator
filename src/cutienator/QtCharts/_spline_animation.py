@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class SplineAnimation(XYAnimation):
   Every function of Qt's SplineAnimation that has a ritual and that Python
   can call so far, 4 names in all: 'setup', 'interpolated',
   'updateCurrentValue', 'updateState'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's SplineAnimation that Python can
+  read are attributes, 2 in all: 'm_item', 'm_valid'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +104,37 @@ class SplineAnimation(XYAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's SplineAnimation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_item = Field()
+  m_valid = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[SplineChartItem]:
+    """
+    Reads Qt's data member 'SplineChartItem * SplineAnimation::m_item'.
+    """
+    #  reads the data member SplineChartItem * SplineAnimation::m_item
+    address = self.uglySide.call('ritual_get_15SplineAnimation6m_item')
+    from . import SplineChartItem
+    return SplineChartItem._cuteAt(address)
+
+  @m_valid.GET
+  def _getM_valid(self) -> bool:
+    """
+    Reads Qt's data member 'bool SplineAnimation::m_valid'.
+    """
+    #  reads the data member bool SplineAnimation::m_valid
+    return self.uglySide.call('ritual_get_15SplineAnimation7m_valid')
 
   @overload(QVariant, QVariant, float)
   def interpolated(
@@ -155,6 +184,31 @@ class SplineAnimation(XYAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.SET
+  def _setM_item(self, value: SplineChartItem) -> None:
+    """
+    Writes Qt's data member 'SplineChartItem * SplineAnimation::m_item'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import SplineChartItem
+    if not isinstance(value, (SplineChartItem, NoneType)):
+      raise TypeException('m_item', value, SplineChartItem, NoneType)
+    #  writes the data member SplineChartItem * SplineAnimation::m_item
+    self.uglySide.call(
+        'ritual_set_15SplineAnimation6m_item', self._addressOf(value),
+    )
+
+  @m_valid.SET
+  def _setM_valid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool SplineAnimation::m_valid'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_valid', value, bool)
+    #  writes the data member bool SplineAnimation::m_valid
+    self.uglySide.call('ritual_set_15SplineAnimation7m_valid', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

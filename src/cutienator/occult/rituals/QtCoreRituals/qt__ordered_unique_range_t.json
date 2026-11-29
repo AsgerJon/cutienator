@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN2Qt20OrderedUniqueRange_tC1Ev": ["address"],
-    "ritual_ZN2Qt20OrderedUniqueRange_tD1Ev": ["nothing", "address"]
+    "ritual_ZN2Qt20OrderedUniqueRange_tD1Ev": ["nothing", "address"],
+    "ritual_ZN2Qt20OrderedUniqueRange_tC1ERKS0_": ["address", "address"]
   }
 }

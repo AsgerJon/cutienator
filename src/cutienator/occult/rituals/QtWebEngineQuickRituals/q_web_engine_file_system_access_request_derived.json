@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN40QWebEngineFileSystemAccessRequestDerivedD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN40QWebEngineFileSystemAccessRequestDerivedC1Ev": ["address"],
+    "ritual_ZN40QWebEngineFileSystemAccessRequestDerivedC1ERKS_": [
+      "address", "address"
     ]
   }
 }

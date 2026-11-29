@@ -111,3 +111,30 @@ void ritual_list_drop_QSslEllipticCurve(QList<QSslEllipticCurve> *self) {
 }
 
 #endif  // QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(ssl)
+
+//  QSslEllipticCurve::QSslEllipticCurve(const QSslEllipticCurve &other)
+extern "C" Q_DECL_EXPORT
+QSslEllipticCurve *ritual_ZN17QSslEllipticCurveC1ERKS_(
+    const QSslEllipticCurve *other) {
+  return new QSslEllipticCurve(*other);
+}
+
+//  reads the data member int QSslEllipticCurve::id
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QSslEllipticCurve2id(QSslEllipticCurve *self) {
+  return self->id;
+}
+
+//  writes the data member int QSslEllipticCurve::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslEllipticCurve2id(QSslEllipticCurve *self, int value) {
+  self->id = value;
+}
+
+#endif  // QT_CONFIG(ssl)

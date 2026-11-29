@@ -10,6 +10,15 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate10EnterEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate10EnterEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10EnterEvent8localPos": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10EnterEvent9globalPos": [
+      "address", "address"
     ]
   }
 }

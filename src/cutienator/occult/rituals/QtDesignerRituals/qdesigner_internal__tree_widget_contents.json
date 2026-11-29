@@ -22,6 +22,22 @@
     ],
     "ritual_ZN18qdesigner_internal18TreeWidgetContentsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18TreeWidgetContentsC1Ev": ["address"],
+    "ritual_ZN18qdesigner_internal18TreeWidgetContentsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal18TreeWidgetContents12m_headerItem": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal18TreeWidgetContents12m_headerItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal18TreeWidgetContents11m_rootItems": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal18TreeWidgetContents11m_rootItems": [
+      "nothing", "address", "address"
     ]
   }
 }

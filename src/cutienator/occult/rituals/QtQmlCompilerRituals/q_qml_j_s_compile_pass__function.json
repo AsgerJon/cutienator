@@ -5,6 +5,72 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QQmlJSCompilePass8FunctionD1Ev": ["nothing", "address"]
+    "ritual_ZN17QQmlJSCompilePass8FunctionD1Ev": ["nothing", "address"],
+    "ritual_ZN17QQmlJSCompilePass8FunctionC1Ev": ["address"],
+    "ritual_ZN17QQmlJSCompilePass8FunctionC1ERKS0_": ["address", "address"],
+    "ritual_get_17QQmlJSCompilePass8Function17addressableScopes": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass8Function17addressableScopes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass8Function13argumentTypes": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass8Function13argumentTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass8Function13registerTypes": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass8Function13registerTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass8Function10returnType": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass8Function10returnType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass8Function8qmlScope": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass8Function8qmlScope": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass8Function4code": ["address", "address"],
+    "ritual_set_17QQmlJSCompilePass8Function4code": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass8Function15sourceLocations": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass8Function15sourceLocations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass8Function15isSignalHandler": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass8Function15isSignalHandler": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlJSCompilePass8Function18isQPropertyBinding": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass8Function18isQPropertyBinding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlJSCompilePass8Function10isProperty": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass8Function10isProperty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlJSCompilePass8Function12isFullyTyped": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass8Function12isFullyTyped": [
+      "nothing", "address", "bool"
+    ]
   }
 }

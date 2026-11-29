@@ -1230,3 +1230,175 @@ void ritual_own_ZN29QDeclarativePlaceContentModel17componentCompleteEv(
     QDeclarativePlaceContentModel *self) {
   self->QDeclarativePlaceContentModel::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtLocation/qplacesupplier.h>
+#include <QtLocation/qplaceuser.h>
+#include <QtLocation/qplacecontentrequest.h>
+
+//  reads the data member QPlaceContent::Collection
+//      QDeclarativePlaceContentModel::m_content
+extern "C" Q_DECL_EXPORT
+QMap<int, QPlaceContent> *ritual_get_29QDeclarativePlaceContentModel9m_content(
+    QDeclarativePlaceContentModel *self) {
+  return &self->m_content;
+}
+
+//  writes the data member QPlaceContent::Collection
+//      QDeclarativePlaceContentModel::m_content
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativePlaceContentModel9m_content(
+    QDeclarativePlaceContentModel *self,
+    const QMap<int, QPlaceContent> *value) {
+  self->m_content = *value;
+}
+
+//  reads the data member QMap<QString, QPlaceSupplier>
+//      QDeclarativePlaceContentModel::m_suppliers
+extern "C" Q_DECL_EXPORT
+QMap<QString, QPlaceSupplier> *ritual_get_29QDeclarativePlaceContentModel11m_suppliers(
+    QDeclarativePlaceContentModel *self) {
+  return &self->m_suppliers;
+}
+
+//  writes the data member QMap<QString, QPlaceSupplier>
+//      QDeclarativePlaceContentModel::m_suppliers
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativePlaceContentModel11m_suppliers(
+    QDeclarativePlaceContentModel *self,
+    const QMap<QString, QPlaceSupplier> *value) {
+  self->m_suppliers = *value;
+}
+
+//  reads the data member QMap<QString, QPlaceUser>
+//      QDeclarativePlaceContentModel::m_users
+extern "C" Q_DECL_EXPORT
+QMap<QString, QPlaceUser> *ritual_get_29QDeclarativePlaceContentModel7m_users(
+    QDeclarativePlaceContentModel *self) {
+  return &self->m_users;
+}
+
+//  writes the data member QMap<QString, QPlaceUser>
+//      QDeclarativePlaceContentModel::m_users
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativePlaceContentModel7m_users(
+    QDeclarativePlaceContentModel *self,
+    const QMap<QString, QPlaceUser> *value) {
+  self->m_users = *value;
+}
+
+//  reads the data member QDeclarativePlace *
+//      QDeclarativePlaceContentModel::m_place
+extern "C" Q_DECL_EXPORT
+QDeclarativePlace *ritual_get_29QDeclarativePlaceContentModel7m_place(
+    QDeclarativePlaceContentModel *self) {
+  return self->m_place;
+}
+
+//  writes the data member QDeclarativePlace *
+//      QDeclarativePlaceContentModel::m_place
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativePlaceContentModel7m_place(
+    QDeclarativePlaceContentModel *self,
+    QDeclarativePlace *value) {
+  self->m_place = value;
+}
+
+//  reads the data member QPlaceContent::Type
+//      QDeclarativePlaceContentModel::m_type
+extern "C" Q_DECL_EXPORT
+QPlaceContent::Type ritual_get_29QDeclarativePlaceContentModel6m_type(
+    QDeclarativePlaceContentModel *self) {
+  return self->m_type;
+}
+
+//  writes the data member QPlaceContent::Type
+//      QDeclarativePlaceContentModel::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativePlaceContentModel6m_type(
+    QDeclarativePlaceContentModel *self,
+    QPlaceContent::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member int QDeclarativePlaceContentModel::m_batchSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QDeclarativePlaceContentModel11m_batchSize(
+    QDeclarativePlaceContentModel *self) {
+  return self->m_batchSize;
+}
+
+//  writes the data member int QDeclarativePlaceContentModel::m_batchSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativePlaceContentModel11m_batchSize(
+    QDeclarativePlaceContentModel *self,
+    int value) {
+  self->m_batchSize = value;
+}
+
+//  reads the data member int QDeclarativePlaceContentModel::m_contentCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QDeclarativePlaceContentModel14m_contentCount(
+    QDeclarativePlaceContentModel *self) {
+  return self->m_contentCount;
+}
+
+//  writes the data member int QDeclarativePlaceContentModel::m_contentCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativePlaceContentModel14m_contentCount(
+    QDeclarativePlaceContentModel *self,
+    int value) {
+  self->m_contentCount = value;
+}
+
+//  reads the data member QPlaceContentReply *
+//      QDeclarativePlaceContentModel::m_reply
+extern "C" Q_DECL_EXPORT
+QPlaceContentReply *ritual_get_29QDeclarativePlaceContentModel7m_reply(
+    QDeclarativePlaceContentModel *self) {
+  return self->m_reply;
+}
+
+//  writes the data member QPlaceContentReply *
+//      QDeclarativePlaceContentModel::m_reply
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativePlaceContentModel7m_reply(
+    QDeclarativePlaceContentModel *self,
+    QPlaceContentReply *value) {
+  self->m_reply = value;
+}
+
+//  reads the data member QPlaceContentRequest
+//      QDeclarativePlaceContentModel::m_nextRequest
+extern "C" Q_DECL_EXPORT
+QPlaceContentRequest *ritual_get_29QDeclarativePlaceContentModel13m_nextRequest(
+    QDeclarativePlaceContentModel *self) {
+  return &self->m_nextRequest;
+}
+
+//  writes the data member QPlaceContentRequest
+//      QDeclarativePlaceContentModel::m_nextRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativePlaceContentModel13m_nextRequest(
+    QDeclarativePlaceContentModel *self,
+    const QPlaceContentRequest *value) {
+  self->m_nextRequest = *value;
+}
+
+//  reads the data member bool QDeclarativePlaceContentModel::m_complete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QDeclarativePlaceContentModel10m_complete(
+    QDeclarativePlaceContentModel *self) {
+  return self->m_complete;
+}
+
+//  writes the data member bool QDeclarativePlaceContentModel::m_complete
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativePlaceContentModel10m_complete(
+    QDeclarativePlaceContentModel *self,
+    bool value) {
+  self->m_complete = value;
+}

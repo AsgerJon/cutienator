@@ -181,3 +181,58 @@ void ritual_own_ZN18qdesigner_internal19InsertWidgetCommand4undoEv(
     qdesigner_internal::InsertWidgetCommand *self) {
   self->qdesigner_internal::InsertWidgetCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerLayoutDecorationExtension::InsertMode
+//      qdesigner_internal::InsertWidgetCommand::m_insertMode
+extern "C" Q_DECL_EXPORT
+QDesignerLayoutDecorationExtension::InsertMode ritual_get_18qdesigner_internal19InsertWidgetCommand12m_insertMode(
+    qdesigner_internal::InsertWidgetCommand *self) {
+  return self->m_insertMode;
+}
+
+//  writes the data member QDesignerLayoutDecorationExtension::InsertMode
+//      qdesigner_internal::InsertWidgetCommand::m_insertMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19InsertWidgetCommand12m_insertMode(
+    qdesigner_internal::InsertWidgetCommand *self,
+    QDesignerLayoutDecorationExtension::InsertMode value) {
+  self->m_insertMode = value;
+}
+
+//  reads the data member LayoutHelper *
+//      qdesigner_internal::InsertWidgetCommand::m_layoutHelper
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::LayoutHelper *ritual_get_18qdesigner_internal19InsertWidgetCommand14m_layoutHelper(
+    qdesigner_internal::InsertWidgetCommand *self) {
+  return self->m_layoutHelper;
+}
+
+//  writes the data member LayoutHelper *
+//      qdesigner_internal::InsertWidgetCommand::m_layoutHelper
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19InsertWidgetCommand14m_layoutHelper(
+    qdesigner_internal::InsertWidgetCommand *self,
+    qdesigner_internal::LayoutHelper *value) {
+  self->m_layoutHelper = value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::InsertWidgetCommand::m_widgetWasManaged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal19InsertWidgetCommand18m_widgetWasManaged(
+    qdesigner_internal::InsertWidgetCommand *self) {
+  return self->m_widgetWasManaged;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::InsertWidgetCommand::m_widgetWasManaged
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19InsertWidgetCommand18m_widgetWasManaged(
+    qdesigner_internal::InsertWidgetCommand *self,
+    bool value) {
+  self->m_widgetWasManaged = value;
+}

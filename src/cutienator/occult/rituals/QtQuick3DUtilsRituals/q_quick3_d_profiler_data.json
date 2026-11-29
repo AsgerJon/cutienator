@@ -13,6 +13,27 @@
       "address", "long long", "int", "int", "long long", "long long",
       "address"
     ],
-    "ritual_ZN20QQuick3DProfilerDataD1Ev": ["nothing", "address"]
+    "ritual_ZN20QQuick3DProfilerDataD1Ev": ["nothing", "address"],
+    "ritual_ZN20QQuick3DProfilerDataC1ERKS_": ["address", "address"],
+    "ritual_get_20QQuick3DProfilerData4time": ["long long", "address"],
+    "ritual_set_20QQuick3DProfilerData4time": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QQuick3DProfilerData11messageType": ["int", "address"],
+    "ritual_set_20QQuick3DProfilerData11messageType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuick3DProfilerData10detailType": ["int", "address"],
+    "ritual_set_20QQuick3DProfilerData10detailType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuick3DProfilerData8subdata1": ["long long", "address"],
+    "ritual_set_20QQuick3DProfilerData8subdata1": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QQuick3DProfilerData8subdata2": ["long long", "address"],
+    "ritual_set_20QQuick3DProfilerData8subdata2": [
+      "nothing", "address", "long long"
+    ]
   }
 }

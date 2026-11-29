@@ -17,10 +17,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
 from . import QScxmlExecutableContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,7 +54,9 @@ class QScxmlInvokableServicePrivate(QObjectPrivate):
 
   Every function of Qt's QScxmlInvokableServicePrivate that has a ritual and
   that Python can call so far, 1 name in all: 'calculateId'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QScxmlInvokableServicePrivate that Python can read are attributes, 1 in
+  all: 'parentStateMachine'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +65,7 @@ class QScxmlInvokableServicePrivate(QObjectPrivate):
     QScxmlInvokableServicePrivate::calculateData(QScxmlStateMachine *parent,
     const QList<QScxmlExecutableContent::ParameterInfo> &parameters, const
     QList<QScxmlExecutableContent::StringId> &names, bool *ok) const': names
-    'QList<QScxmlExecutableContent::ParameterInfo>', which has no cute class
-    yet.
+    'QList<QScxmlExecutableContent::StringId>', which has no cute class yet.
 
   What to expect
   --------------
@@ -104,12 +107,32 @@ class QScxmlInvokableServicePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlInvokableServicePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  parentStateMachine = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parentStateMachine.GET
+  def _getParentStateMachine(self) -> Optional[QScxmlStateMachine]:
+    """
+    Reads Qt's data member 'QScxmlStateMachine *
+    QScxmlInvokableServicePrivate::parentStateMachine'.
+    """
+    #  reads the data member QScxmlStateMachine *
+    #      QScxmlInvokableServicePrivate::parentStateMachine
+    address = self.uglySide.call(
+        'ritual_get_29QScxmlInvokableServicePrivate18parentStateMachine',
+    )
+    from . import QScxmlStateMachine
+    return QScxmlStateMachine._cuteAt(address)
 
   @overload(QScxmlStateMachine, WAIT['QScxmlExecutableContent.InvokeInfo'])
   @overload(NoneType, WAIT['QScxmlExecutableContent.InvokeInfo'])
@@ -158,6 +181,24 @@ class QScxmlInvokableServicePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parentStateMachine.SET
+  def _setParentStateMachine(self, value: QScxmlStateMachine) -> None:
+    """
+    Writes Qt's data member 'QScxmlStateMachine *
+    QScxmlInvokableServicePrivate::parentStateMachine'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QScxmlStateMachine
+    if not isinstance(value, (QScxmlStateMachine, NoneType)):
+      raise TypeException(
+          'parentStateMachine', value, QScxmlStateMachine, NoneType)
+    #  writes the data member QScxmlStateMachine *
+    #      QScxmlInvokableServicePrivate::parentStateMachine
+    self.uglySide.call(
+        'ritual_set_29QScxmlInvokableServicePrivate18parentStateMachine',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,8 +268,7 @@ class QScxmlInvokableServicePrivate(QObjectPrivate):
     QScxmlInvokableServicePrivate::calculateData(QScxmlStateMachine *parent,
     const QList<QScxmlExecutableContent::ParameterInfo> &parameters, const
     QList<QScxmlExecutableContent::StringId> &names, bool *ok) const': names
-    'QList<QScxmlExecutableContent::ParameterInfo>', which has no cute class
-    yet.
+    'QList<QScxmlExecutableContent::StringId>', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QScxmlInvokableServicePrivate.calculateData' has no cute function "
@@ -237,5 +277,5 @@ class QScxmlInvokableServicePrivate(QObjectPrivate):
         "*parent, const QList<QScxmlExecutableContent::ParameterInfo> "
         "&parameters, const QList<QScxmlExecutableContent::StringId> "
         "&names, bool *ok) const': names "
-        "'QList<QScxmlExecutableContent::ParameterInfo>', which has no cute "
+        "'QList<QScxmlExecutableContent::StringId>', which has no cute "
         "class yet.")

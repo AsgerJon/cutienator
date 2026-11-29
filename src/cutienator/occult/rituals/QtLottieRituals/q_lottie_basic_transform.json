@@ -75,6 +75,28 @@
     ],
     "ritual_drop_QLottieBasicTransform__QLottieProperty2D_QPointF": [
       "nothing", "address"
+    ],
+    "ritual_get_21QLottieBasicTransform13m_anchorPoint": [
+      "address", "address"
+    ],
+    "ritual_set_21QLottieBasicTransform13m_anchorPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QLottieBasicTransform15m_splitPosition": [
+      "bool", "address"
+    ],
+    "ritual_set_21QLottieBasicTransform15m_splitPosition": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QLottieBasicTransform10m_position": ["address", "address"],
+    "ritual_set_21QLottieBasicTransform10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QLottieBasicTransform25m_hasLinkedLayerTransform": [
+      "bool", "address"
+    ],
+    "ritual_set_21QLottieBasicTransform25m_hasLinkedLayerTransform": [
+      "nothing", "address", "bool"
     ]
   }
 }

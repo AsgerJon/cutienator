@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,8 @@ class BarAnimation(ChartAnimation):
   Every function of Qt's BarAnimation that has a ritual and that Python can
   call so far, 5 names in all: 'metaObject', 'tr', 'interpolated',
   'updateCurrentValue', 'setup'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's BarAnimation that Python can read are
+  attributes, 1 in all: 'm_item'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +155,28 @@ class BarAnimation(ChartAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's BarAnimation, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_item = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[AbstractBarChartItem]:
+    """
+    Reads Qt's data member 'AbstractBarChartItem * BarAnimation::m_item'.
+    """
+    #  reads the data member AbstractBarChartItem * BarAnimation::m_item
+    address = self.uglySide.call('ritual_get_12BarAnimation6m_item')
+    from . import AbstractBarChartItem
+    return AbstractBarChartItem._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -224,6 +243,20 @@ class BarAnimation(ChartAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.SET
+  def _setM_item(self, value: AbstractBarChartItem) -> None:
+    """
+    Writes Qt's data member 'AbstractBarChartItem * BarAnimation::m_item'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import AbstractBarChartItem
+    if not isinstance(value, (AbstractBarChartItem, NoneType)):
+      raise TypeException('m_item', value, AbstractBarChartItem, NoneType)
+    #  writes the data member AbstractBarChartItem * BarAnimation::m_item
+    self.uglySide.call(
+        'ritual_set_12BarAnimation6m_item', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

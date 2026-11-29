@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -66,7 +68,9 @@ class QPlatformMediaCaptureSession(QObject):
   'setAudioBufferInput', 'setVideoPreview', 'setAudioOutput',
   'cameraChanged', 'screenCaptureChanged', 'windowCaptureChanged',
   'videoFrameInputChanged', 'imageCaptureChanged', 'encoderChanged'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlatformMediaCaptureSession that Python can read are attributes, 1 in all:
+  'm_session'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -301,12 +305,32 @@ class QPlatformMediaCaptureSession(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformMediaCaptureSession, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_session = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_session.GET
+  def _getM_session(self) -> Optional[QMediaCaptureSession]:
+    """
+    Reads Qt's data member 'QMediaCaptureSession *
+    QPlatformMediaCaptureSession::m_session'.
+    """
+    #  reads the data member QMediaCaptureSession *
+    #      QPlatformMediaCaptureSession::m_session
+    address = self.uglySide.call(
+        'ritual_get_28QPlatformMediaCaptureSession9m_session',
+    )
+    from . import QMediaCaptureSession
+    return QMediaCaptureSession._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -356,6 +380,23 @@ class QPlatformMediaCaptureSession(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_session.SET
+  def _setM_session(self, value: QMediaCaptureSession) -> None:
+    """
+    Writes Qt's data member 'QMediaCaptureSession *
+    QPlatformMediaCaptureSession::m_session'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QMediaCaptureSession
+    if not isinstance(value, (QMediaCaptureSession, NoneType)):
+      raise TypeException('m_session', value, QMediaCaptureSession, NoneType)
+    #  writes the data member QMediaCaptureSession *
+    #      QPlatformMediaCaptureSession::m_session
+    self.uglySide.call(
+        'ritual_set_28QPlatformMediaCaptureSession9m_session',
+        self._addressOf(value),
+    )
 
   @overload(QMediaCaptureSession)
   @overload(NoneType)

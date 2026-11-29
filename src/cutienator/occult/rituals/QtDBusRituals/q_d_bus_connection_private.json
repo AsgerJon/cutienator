@@ -92,6 +92,82 @@
     "ritual_ZN22QDBusConnectionPrivate1qEPS_": ["address", "address"],
     "ritual_take_QDBusConnectionPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate3ref": ["address", "address"],
+    "ritual_set_22QDBusConnectionPrivate3ref": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate12capabilities": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate12capabilities": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate4name": ["text", "address"],
+    "ritual_set_22QDBusConnectionPrivate4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QDBusConnectionPrivate11baseService": ["text", "address"],
+    "ritual_set_22QDBusConnectionPrivate11baseService": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QDBusConnectionPrivate21serverConnectionNames": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate21serverConnectionNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate4mode": ["int", "address"],
+    "ritual_set_22QDBusConnectionPrivate4mode": ["nothing", "address", "int"],
+    "ritual_get_22QDBusConnectionPrivate15pendingMessages": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate15pendingMessages": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate9lastError": ["address", "address"],
+    "ritual_set_22QDBusConnectionPrivate9lastError": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate12serviceNames": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate12serviceNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate8rootNode": ["address", "address"],
+    "ritual_set_22QDBusConnectionPrivate8rootNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate17cachedMetaObjects": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate17cachedMetaObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate12pendingCalls": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate12pendingCalls": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate30anonymousAuthenticationAllowed": [
+      "bool", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate30anonymousAuthenticationAllowed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QDBusConnectionPrivate15dispatchEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate15dispatchEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QDBusConnectionPrivate15isAuthenticated": [
+      "bool", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate15isAuthenticated": [
+      "nothing", "address", "bool"
     ]
   }
 }

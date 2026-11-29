@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QSGSoftwareRectangleNode(QSGRectangleNode):
 
   Every function of Qt's QSGSoftwareRectangleNode that has a ritual and that
   Python can call so far, 5 names in all: 'setRect', 'rect', 'setColor',
-  'color', 'paint'. It can be made from Python, in 1 way; see '__init__'.
+  'color', 'paint'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QSGSoftwareRectangleNode that Python can read are
+  attributes, 2 in all: 'm_rect', 'm_color'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -84,12 +88,49 @@ class QSGSoftwareRectangleNode(QSGRectangleNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSoftwareRectangleNode, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rect = Field()
+  m_color = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGSoftwareRectangleNode::m_rect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareRectangleNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF QSGSoftwareRectangleNode::m_rect
+    address = self.uglySide.call(
+        'ritual_get_24QSGSoftwareRectangleNode6m_rect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGSoftwareRectangleNode::m_color' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareRectangleNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QSGSoftwareRectangleNode::m_color
+    address = self.uglySide.call(
+        'ritual_get_24QSGSoftwareRectangleNode7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def rect(self) -> QRectF:
     """
@@ -135,6 +176,35 @@ class QSGSoftwareRectangleNode(QSGRectangleNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGSoftwareRectangleNode::m_rect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF QSGSoftwareRectangleNode::m_rect
+    self.uglySide.call(
+        'ritual_set_24QSGSoftwareRectangleNode6m_rect', self._valueOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGSoftwareRectangleNode::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QSGSoftwareRectangleNode::m_color
+    self.uglySide.call(
+        'ritual_set_24QSGSoftwareRectangleNode7m_color',
+        self._valueOf(value),
+    )
 
   @overload(QRectF)
   def setRect(self, rect: QRectF) -> None:

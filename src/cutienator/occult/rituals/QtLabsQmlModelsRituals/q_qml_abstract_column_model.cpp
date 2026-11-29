@@ -1439,3 +1439,77 @@ void ritual_drop_QQmlAbstractColumnModel__std_optional_QVariantList(
 }
 
 #endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_table_model)
+#include <QtLabsQmlModels/6.12.0/QtLabsQmlModels/private/qqmltablemodelcolumn_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQmlTableModelColumn *>
+//      QQmlAbstractColumnModel::mColumns
+extern "C" Q_DECL_EXPORT
+QList<QQmlTableModelColumn *> *ritual_get_23QQmlAbstractColumnModel8mColumns(
+    QQmlAbstractColumnModel *self) {
+  return &self->mColumns;
+}
+
+//  writes the data member QList<QQmlTableModelColumn *>
+//      QQmlAbstractColumnModel::mColumns
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlAbstractColumnModel8mColumns(
+    QQmlAbstractColumnModel *self,
+    const QList<QQmlTableModelColumn *> *value) {
+  self->mColumns = *value;
+}
+
+//  reads the data member bool QQmlAbstractColumnModel::mComponentCompleted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQmlAbstractColumnModel19mComponentCompleted(
+    QQmlAbstractColumnModel *self) {
+  return self->mComponentCompleted;
+}
+
+//  writes the data member bool QQmlAbstractColumnModel::mComponentCompleted
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlAbstractColumnModel19mComponentCompleted(
+    QQmlAbstractColumnModel *self,
+    bool value) {
+  self->mComponentCompleted = value;
+}
+
+//  reads the data member int QQmlAbstractColumnModel::mColumnCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQmlAbstractColumnModel12mColumnCount(
+    QQmlAbstractColumnModel *self) {
+  return self->mColumnCount;
+}
+
+//  writes the data member int QQmlAbstractColumnModel::mColumnCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlAbstractColumnModel12mColumnCount(
+    QQmlAbstractColumnModel *self,
+    int value) {
+  self->mColumnCount = value;
+}
+
+//  reads the data member QHash<int, QByteArray>
+//      QQmlAbstractColumnModel::mRoleNames
+extern "C" Q_DECL_EXPORT
+QHash<int, QByteArray> *ritual_get_23QQmlAbstractColumnModel10mRoleNames(
+    QQmlAbstractColumnModel *self) {
+  return &self->mRoleNames;
+}
+
+//  writes the data member QHash<int, QByteArray>
+//      QQmlAbstractColumnModel::mRoleNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlAbstractColumnModel10mRoleNames(
+    QQmlAbstractColumnModel *self,
+    const QHash<int, QByteArray> *value) {
+  self->mRoleNames = *value;
+}
+
+#endif  // QT_CONFIG(qml_table_model)

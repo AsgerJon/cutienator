@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
 from . import QList
 
@@ -31,7 +34,10 @@ class QConfFile(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QConfFile that has a ritual and that Python can call
   so far, 1 name in all: 'isWritable'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QConfFile that Python can read are attributes, 5 in all:
+  'name', 'timeStamp', 'size', 'ref', 'userPerms'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,12 +85,70 @@ class QConfFile(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QConfFile, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  name = Field()
+  timeStamp = Field()
+  size = Field()
+  ref = Field()
+  userPerms = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QConfFile::name'.
+    """
+    #  reads the data member QString QConfFile::name
+    return self.uglySide.call('ritual_get_9QConfFile4name')
+
+  @timeStamp.GET
+  def _getTimeStamp(self) -> QDateTime:
+    """
+    Reads Qt's data member 'QDateTime QConfFile::timeStamp' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QConfFile. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDateTime QConfFile::timeStamp
+    address = self.uglySide.call('ritual_get_9QConfFile9timeStamp')
+    from . import QDateTime
+    return QDateTime._cuteInside(address, self)
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QConfFile::size'.
+    """
+    #  reads the data member qint64 QConfFile::size
+    return self.uglySide.call('ritual_get_9QConfFile4size')
+
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QConfFile::ref' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QConfFile. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAtomicInt QConfFile::ref
+    address = self.uglySide.call('ritual_get_9QConfFile3ref')
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @userPerms.GET
+  def _getUserPerms(self) -> bool:
+    """
+    Reads Qt's data member 'bool QConfFile::userPerms'.
+    """
+    #  reads the data member bool QConfFile::userPerms
+    return self.uglySide.call('ritual_get_9QConfFile9userPerms')
 
   def isWritable(self) -> bool:
     """
@@ -98,6 +162,65 @@ class QConfFile(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QConfFile::name'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QConfFile::name
+    self.uglySide.call('ritual_set_9QConfFile4name', value)
+
+  @timeStamp.SET
+  def _setTimeStamp(self, value: QDateTime) -> None:
+    """
+    Writes Qt's data member 'QDateTime QConfFile::timeStamp'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QDateTime
+    if not isinstance(value, QDateTime):
+      raise TypeException('timeStamp', value, QDateTime)
+    #  writes the data member QDateTime QConfFile::timeStamp
+    self.uglySide.call(
+        'ritual_set_9QConfFile9timeStamp', self._valueOf(value),
+    )
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QConfFile::size'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member qint64 QConfFile::size
+    self.uglySide.call('ritual_set_9QConfFile4size', value)
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QConfFile::ref'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QConfFile::ref
+    self.uglySide.call('ritual_set_9QConfFile3ref', self._valueOf(value))
+
+  @userPerms.SET
+  def _setUserPerms(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QConfFile::userPerms'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('userPerms', value, bool)
+    #  writes the data member bool QConfFile::userPerms
+    self.uglySide.call('ritual_set_9QConfFile9userPerms', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

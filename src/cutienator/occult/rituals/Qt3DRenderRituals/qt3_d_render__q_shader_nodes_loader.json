@@ -27,6 +27,21 @@
     "ritual_ZN10Qt3DRender18QShaderNodesLoaderD1Ev": ["nothing", "address"],
     "ritual_drop_Qt3DRender_QShaderNodesLoader__QHash_QString_Qt3DRender_QShaderNode": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender18QShaderNodesLoaderC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender18QShaderNodesLoader8m_status": [
+      "char", "address"
+    ],
+    "ritual_set_10Qt3DRender18QShaderNodesLoader8m_status": [
+      "nothing", "address", "char"
+    ],
+    "ritual_get_10Qt3DRender18QShaderNodesLoader8m_device": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender18QShaderNodesLoader8m_device": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -273,3 +273,43 @@ QString *ritual_own_ZNK12QFSCompleter13pathFromIndexERK11QModelIndex(
 
 #endif  // QT_CONFIG(fscompleter)
 #endif  // QT_CONFIG(fscompleter)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(fscompleter)
+#if QT_CONFIG(fscompleter)
+
+//  reads the data member QAbstractProxyModel * QFSCompleter::proxyModel
+extern "C" Q_DECL_EXPORT
+QAbstractProxyModel *ritual_get_12QFSCompleter10proxyModel(
+    QFSCompleter *self) {
+  return self->proxyModel;
+}
+
+//  writes the data member QAbstractProxyModel * QFSCompleter::proxyModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFSCompleter10proxyModel(
+    QFSCompleter *self,
+    QAbstractProxyModel *value) {
+  self->proxyModel = value;
+}
+
+//  reads the data member QFileSystemModel * QFSCompleter::sourceModel
+extern "C" Q_DECL_EXPORT
+QFileSystemModel *ritual_get_12QFSCompleter11sourceModel(
+    QFSCompleter *self) {
+  return self->sourceModel;
+}
+
+//  writes the data member QFileSystemModel * QFSCompleter::sourceModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFSCompleter11sourceModel(
+    QFSCompleter *self,
+    QFileSystemModel *value) {
+  self->sourceModel = value;
+}
+
+#endif  // QT_CONFIG(fscompleter)
+#endif  // QT_CONFIG(fscompleter)

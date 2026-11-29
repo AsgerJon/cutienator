@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -53,7 +55,9 @@ class QWebViewPrivate(QObject):
   'title', 'url', 'loadProgress', 'isLoading', 'goBack', 'goForward', 'stop',
   'reload', 'loadHtml', 'setCookie', 'deleteCookie', 'deleteAllCookies',
   'nativeWindow'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QWebViewPrivate that Python can read are attributes, 1 in all: 'q_ptr'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -244,12 +248,28 @@ class QWebViewPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebViewPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QWebView]:
+    """
+    Reads Qt's data member 'QWebView * QWebViewPrivate::q_ptr'.
+    """
+    #  reads the data member QWebView * QWebViewPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_15QWebViewPrivate5q_ptr')
+    from . import QWebView
+    return QWebView._cuteAt(address)
 
   def settings(self) -> Optional[QWebViewSettingsPrivate]:
     """
@@ -375,6 +395,20 @@ class QWebViewPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QWebView) -> None:
+    """
+    Writes Qt's data member 'QWebView * QWebViewPrivate::q_ptr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QWebView
+    if not isinstance(value, (QWebView, NoneType)):
+      raise TypeException('q_ptr', value, QWebView, NoneType)
+    #  writes the data member QWebView * QWebViewPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_15QWebViewPrivate5q_ptr', self._addressOf(value),
+    )
 
   @overload(str)
   def setHttpUserAgent(self, httpUserAgent: str) -> None:

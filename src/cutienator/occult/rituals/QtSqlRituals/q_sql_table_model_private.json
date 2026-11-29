@@ -42,6 +42,50 @@
     ],
     "ritual_own_ZNK21QSqlTableModelPrivate11nameToIndexERK7QString": [
       "int", "address", "text"
+    ],
+    "ritual_get_21QSqlTableModelPrivate2db": ["address", "address"],
+    "ritual_set_21QSqlTableModelPrivate2db": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSqlTableModelPrivate10sortColumn": ["int", "address"],
+    "ritual_set_21QSqlTableModelPrivate10sortColumn": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSqlTableModelPrivate9sortOrder": ["int", "address"],
+    "ritual_set_21QSqlTableModelPrivate9sortOrder": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSqlTableModelPrivate8strategy": ["int", "address"],
+    "ritual_set_21QSqlTableModelPrivate8strategy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSqlTableModelPrivate17busyInsertingRows": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSqlTableModelPrivate17busyInsertingRows": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSqlTableModelPrivate9editQuery": ["address", "address"],
+    "ritual_set_21QSqlTableModelPrivate9editQuery": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSqlTableModelPrivate12primaryIndex": [
+      "address", "address"
+    ],
+    "ritual_set_21QSqlTableModelPrivate12primaryIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSqlTableModelPrivate9tableName": ["text", "address"],
+    "ritual_set_21QSqlTableModelPrivate9tableName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QSqlTableModelPrivate6filter": ["text", "address"],
+    "ritual_set_21QSqlTableModelPrivate6filter": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QSqlTableModelPrivate10autoColumn": ["text", "address"],
+    "ritual_set_21QSqlTableModelPrivate10autoColumn": [
+      "nothing", "address", "text"
     ]
   }
 }

@@ -105,3 +105,22 @@ void ritual_own_ZNK25QSvgAnimatedPropertyColor11interpolateEjd(
     qreal t) {
   self->QSvgAnimatedPropertyColor::interpolate(index, t);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<QColor> QSvgAnimatedPropertyColor::m_colors
+extern "C" Q_DECL_EXPORT
+QList<QColor> *ritual_get_25QSvgAnimatedPropertyColor8m_colors(
+    QSvgAnimatedPropertyColor *self) {
+  return &self->m_colors;
+}
+
+//  writes the data member QList<QColor> QSvgAnimatedPropertyColor::m_colors
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSvgAnimatedPropertyColor8m_colors(
+    QSvgAnimatedPropertyColor *self,
+    const QList<QColor> *value) {
+  self->m_colors = *value;
+}

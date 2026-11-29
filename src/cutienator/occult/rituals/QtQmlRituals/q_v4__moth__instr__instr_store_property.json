@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN3QV44Moth5Instr19instr_StorePropertyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Moth5Instr19instr_StorePropertyC1Ev": ["address"],
+    "ritual_ZN3QV44Moth5Instr19instr_StorePropertyC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr19instr_StoreProperty4name": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr19instr_StoreProperty4name": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Moth5Instr19instr_StoreProperty4base": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr19instr_StoreProperty4base": [
+      "nothing", "address", "int"
     ]
   }
 }

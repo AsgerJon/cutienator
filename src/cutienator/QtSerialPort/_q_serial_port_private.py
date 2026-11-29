@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +58,14 @@ class QSerialPortPrivate(QIODevicePrivate):
   '_qt_property_flowControl_offset', 'setBindableBreakEnabled',
   '_qt_property_isBreakEnabled_offset', 'isReadNotificationEnabled',
   'isWriteNotificationEnabled', 'writeToPort', 'handleException'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSerialPortPrivate that Python can read are attributes, 18 in all:
+  'readBufferMaxSize', 'writeBufferMaxSize', 'systemLocation',
+  'inputBaudRate', 'outputBaudRate', 'settingsRestoredOnClose',
+  'emittedReadyRead', 'descriptor', 'readNotifier', 'writeNotifier',
+  'exceptionNotifier', 'readPortNotifierCalled', 'readPortNotifierState',
+  'readPortNotifierStateSet', 'emittedBytesWritten', 'pendingBytesWritten',
+  'writeSequenceStarted', 'gotException'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +73,8 @@ class QSerialPortPrivate(QIODevicePrivate):
   - Qt's 'const QSerialPort *QSerialPortPrivate::q_func() const': takes in
     Python what 'QSerialPort *QSerialPortPrivate::q_func()' takes.
   - Qt's 'qint64 QSerialPortPrivate::readFromPort(char *data, qint64
-    maxSize)': names 'char', which has no cute class yet.
+    maxSize)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
 
   What has no ritual
   ------------------
@@ -202,12 +212,228 @@ class QSerialPortPrivate(QIODevicePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSerialPortPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  readBufferMaxSize = Field()
+  writeBufferMaxSize = Field()
+  systemLocation = Field()
+  inputBaudRate = Field()
+  outputBaudRate = Field()
+  settingsRestoredOnClose = Field()
+  emittedReadyRead = Field()
+  descriptor = Field()
+  readNotifier = Field()
+  writeNotifier = Field()
+  exceptionNotifier = Field()
+  readPortNotifierCalled = Field()
+  readPortNotifierState = Field()
+  readPortNotifierStateSet = Field()
+  emittedBytesWritten = Field()
+  pendingBytesWritten = Field()
+  writeSequenceStarted = Field()
+  gotException = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @readBufferMaxSize.GET
+  def _getReadBufferMaxSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QSerialPortPrivate::readBufferMaxSize'.
+    """
+    #  reads the data member qint64 QSerialPortPrivate::readBufferMaxSize
+    return self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate17readBufferMaxSize',
+    )
+
+  @writeBufferMaxSize.GET
+  def _getWriteBufferMaxSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QSerialPortPrivate::writeBufferMaxSize'.
+    """
+    #  reads the data member qint64 QSerialPortPrivate::writeBufferMaxSize
+    return self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate18writeBufferMaxSize',
+    )
+
+  @systemLocation.GET
+  def _getSystemLocation(self) -> str:
+    """
+    Reads Qt's data member 'QString QSerialPortPrivate::systemLocation'.
+    """
+    #  reads the data member QString QSerialPortPrivate::systemLocation
+    return self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate14systemLocation',
+    )
+
+  @inputBaudRate.GET
+  def _getInputBaudRate(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QSerialPortPrivate::inputBaudRate'.
+    """
+    #  reads the data member qint32 QSerialPortPrivate::inputBaudRate
+    return self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate13inputBaudRate',
+    )
+
+  @outputBaudRate.GET
+  def _getOutputBaudRate(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QSerialPortPrivate::outputBaudRate'.
+    """
+    #  reads the data member qint32 QSerialPortPrivate::outputBaudRate
+    return self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate14outputBaudRate',
+    )
+
+  @settingsRestoredOnClose.GET
+  def _getSettingsRestoredOnClose(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSerialPortPrivate::settingsRestoredOnClose'.
+    """
+    #  reads the data member bool QSerialPortPrivate::settingsRestoredOnClose
+    return self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate23settingsRestoredOnClose',
+    )
+
+  @emittedReadyRead.GET
+  def _getEmittedReadyRead(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSerialPortPrivate::emittedReadyRead'.
+    """
+    #  reads the data member bool QSerialPortPrivate::emittedReadyRead
+    return self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate16emittedReadyRead',
+    )
+
+  @descriptor.GET
+  def _getDescriptor(self) -> int:
+    """
+    Reads Qt's data member 'int QSerialPortPrivate::descriptor'.
+    """
+    #  reads the data member int QSerialPortPrivate::descriptor
+    return self.uglySide.call('ritual_get_18QSerialPortPrivate10descriptor')
+
+  @readNotifier.GET
+  def _getReadNotifier(self) -> Optional[QSocketNotifier]:
+    """
+    Reads Qt's data member 'QSocketNotifier *
+    QSerialPortPrivate::readNotifier'.
+    """
+    #  reads the data member QSocketNotifier *
+    #      QSerialPortPrivate::readNotifier
+    address = self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate12readNotifier',
+    )
+    from ..QtCore import QSocketNotifier
+    return QSocketNotifier._cuteAt(address)
+
+  @writeNotifier.GET
+  def _getWriteNotifier(self) -> Optional[QSocketNotifier]:
+    """
+    Reads Qt's data member 'QSocketNotifier *
+    QSerialPortPrivate::writeNotifier'.
+    """
+    #  reads the data member QSocketNotifier *
+    #      QSerialPortPrivate::writeNotifier
+    address = self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate13writeNotifier',
+    )
+    from ..QtCore import QSocketNotifier
+    return QSocketNotifier._cuteAt(address)
+
+  @exceptionNotifier.GET
+  def _getExceptionNotifier(self) -> Optional[QSocketNotifier]:
+    """
+    Reads Qt's data member 'QSocketNotifier *
+    QSerialPortPrivate::exceptionNotifier'.
+    """
+    #  reads the data member QSocketNotifier *
+    #      QSerialPortPrivate::exceptionNotifier
+    address = self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate17exceptionNotifier',
+    )
+    from ..QtCore import QSocketNotifier
+    return QSocketNotifier._cuteAt(address)
+
+  @readPortNotifierCalled.GET
+  def _getReadPortNotifierCalled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSerialPortPrivate::readPortNotifierCalled'.
+    """
+    #  reads the data member bool QSerialPortPrivate::readPortNotifierCalled
+    return self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate22readPortNotifierCalled',
+    )
+
+  @readPortNotifierState.GET
+  def _getReadPortNotifierState(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSerialPortPrivate::readPortNotifierState'.
+    """
+    #  reads the data member bool QSerialPortPrivate::readPortNotifierState
+    return self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate21readPortNotifierState',
+    )
+
+  @readPortNotifierStateSet.GET
+  def _getReadPortNotifierStateSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSerialPortPrivate::readPortNotifierStateSet'.
+    """
+    #  reads the data member bool
+    #      QSerialPortPrivate::readPortNotifierStateSet
+    return self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate24readPortNotifierStateSet',
+    )
+
+  @emittedBytesWritten.GET
+  def _getEmittedBytesWritten(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSerialPortPrivate::emittedBytesWritten'.
+    """
+    #  reads the data member bool QSerialPortPrivate::emittedBytesWritten
+    return self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate19emittedBytesWritten',
+    )
+
+  @pendingBytesWritten.GET
+  def _getPendingBytesWritten(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QSerialPortPrivate::pendingBytesWritten'.
+    """
+    #  reads the data member qint64 QSerialPortPrivate::pendingBytesWritten
+    return self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate19pendingBytesWritten',
+    )
+
+  @writeSequenceStarted.GET
+  def _getWriteSequenceStarted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSerialPortPrivate::writeSequenceStarted'.
+    """
+    #  reads the data member bool QSerialPortPrivate::writeSequenceStarted
+    return self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate20writeSequenceStarted',
+    )
+
+  @gotException.GET
+  def _getGotException(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSerialPortPrivate::gotException'.
+    """
+    #  reads the data member bool QSerialPortPrivate::gotException
+    return self.uglySide.call(
+        'ritual_get_18QSerialPortPrivate12gotException',
+    )
 
   def isReadNotificationEnabled(self) -> bool:
     """
@@ -236,6 +462,256 @@ class QSerialPortPrivate(QIODevicePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @readBufferMaxSize.SET
+  def _setReadBufferMaxSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QSerialPortPrivate::readBufferMaxSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('readBufferMaxSize', value, int)
+    #  writes the data member qint64 QSerialPortPrivate::readBufferMaxSize
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate17readBufferMaxSize', value,
+    )
+
+  @writeBufferMaxSize.SET
+  def _setWriteBufferMaxSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QSerialPortPrivate::writeBufferMaxSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('writeBufferMaxSize', value, int)
+    #  writes the data member qint64 QSerialPortPrivate::writeBufferMaxSize
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate18writeBufferMaxSize', value,
+    )
+
+  @systemLocation.SET
+  def _setSystemLocation(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSerialPortPrivate::systemLocation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('systemLocation', value, str)
+    #  writes the data member QString QSerialPortPrivate::systemLocation
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate14systemLocation', value,
+    )
+
+  @inputBaudRate.SET
+  def _setInputBaudRate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QSerialPortPrivate::inputBaudRate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inputBaudRate', value, int)
+    #  writes the data member qint32 QSerialPortPrivate::inputBaudRate
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate13inputBaudRate', value,
+    )
+
+  @outputBaudRate.SET
+  def _setOutputBaudRate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QSerialPortPrivate::outputBaudRate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('outputBaudRate', value, int)
+    #  writes the data member qint32 QSerialPortPrivate::outputBaudRate
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate14outputBaudRate', value,
+    )
+
+  @settingsRestoredOnClose.SET
+  def _setSettingsRestoredOnClose(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSerialPortPrivate::settingsRestoredOnClose'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('settingsRestoredOnClose', value, bool)
+    #  writes the data member bool
+    #      QSerialPortPrivate::settingsRestoredOnClose
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate23settingsRestoredOnClose', value,
+    )
+
+  @emittedReadyRead.SET
+  def _setEmittedReadyRead(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSerialPortPrivate::emittedReadyRead'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('emittedReadyRead', value, bool)
+    #  writes the data member bool QSerialPortPrivate::emittedReadyRead
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate16emittedReadyRead', value,
+    )
+
+  @descriptor.SET
+  def _setDescriptor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSerialPortPrivate::descriptor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('descriptor', value, int)
+    #  writes the data member int QSerialPortPrivate::descriptor
+    self.uglySide.call('ritual_set_18QSerialPortPrivate10descriptor', value)
+
+  @readNotifier.SET
+  def _setReadNotifier(self, value: QSocketNotifier) -> None:
+    """
+    Writes Qt's data member 'QSocketNotifier *
+    QSerialPortPrivate::readNotifier'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QSocketNotifier
+    if not isinstance(value, (QSocketNotifier, NoneType)):
+      raise TypeException('readNotifier', value, QSocketNotifier, NoneType)
+    #  writes the data member QSocketNotifier *
+    #      QSerialPortPrivate::readNotifier
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate12readNotifier',
+        self._addressOf(value),
+    )
+
+  @writeNotifier.SET
+  def _setWriteNotifier(self, value: QSocketNotifier) -> None:
+    """
+    Writes Qt's data member 'QSocketNotifier *
+    QSerialPortPrivate::writeNotifier'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QSocketNotifier
+    if not isinstance(value, (QSocketNotifier, NoneType)):
+      raise TypeException('writeNotifier', value, QSocketNotifier, NoneType)
+    #  writes the data member QSocketNotifier *
+    #      QSerialPortPrivate::writeNotifier
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate13writeNotifier',
+        self._addressOf(value),
+    )
+
+  @exceptionNotifier.SET
+  def _setExceptionNotifier(self, value: QSocketNotifier) -> None:
+    """
+    Writes Qt's data member 'QSocketNotifier *
+    QSerialPortPrivate::exceptionNotifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSocketNotifier
+    if not isinstance(value, (QSocketNotifier, NoneType)):
+      raise TypeException(
+          'exceptionNotifier', value, QSocketNotifier, NoneType)
+    #  writes the data member QSocketNotifier *
+    #      QSerialPortPrivate::exceptionNotifier
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate17exceptionNotifier',
+        self._addressOf(value),
+    )
+
+  @readPortNotifierCalled.SET
+  def _setReadPortNotifierCalled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSerialPortPrivate::readPortNotifierCalled'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('readPortNotifierCalled', value, bool)
+    #  writes the data member bool QSerialPortPrivate::readPortNotifierCalled
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate22readPortNotifierCalled', value,
+    )
+
+  @readPortNotifierState.SET
+  def _setReadPortNotifierState(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSerialPortPrivate::readPortNotifierState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('readPortNotifierState', value, bool)
+    #  writes the data member bool QSerialPortPrivate::readPortNotifierState
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate21readPortNotifierState', value,
+    )
+
+  @readPortNotifierStateSet.SET
+  def _setReadPortNotifierStateSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSerialPortPrivate::readPortNotifierStateSet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('readPortNotifierStateSet', value, bool)
+    #  writes the data member bool
+    #      QSerialPortPrivate::readPortNotifierStateSet
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate24readPortNotifierStateSet', value,
+    )
+
+  @emittedBytesWritten.SET
+  def _setEmittedBytesWritten(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSerialPortPrivate::emittedBytesWritten'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('emittedBytesWritten', value, bool)
+    #  writes the data member bool QSerialPortPrivate::emittedBytesWritten
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate19emittedBytesWritten', value,
+    )
+
+  @pendingBytesWritten.SET
+  def _setPendingBytesWritten(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QSerialPortPrivate::pendingBytesWritten'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pendingBytesWritten', value, int)
+    #  writes the data member qint64 QSerialPortPrivate::pendingBytesWritten
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate19pendingBytesWritten', value,
+    )
+
+  @writeSequenceStarted.SET
+  def _setWriteSequenceStarted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSerialPortPrivate::writeSequenceStarted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('writeSequenceStarted', value, bool)
+    #  writes the data member bool QSerialPortPrivate::writeSequenceStarted
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate20writeSequenceStarted', value,
+    )
+
+  @gotException.SET
+  def _setGotException(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSerialPortPrivate::gotException'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('gotException', value, bool)
+    #  writes the data member bool QSerialPortPrivate::gotException
+    self.uglySide.call(
+        'ritual_set_18QSerialPortPrivate12gotException', value,
+    )
 
   @overload(QSerialPortErrorInfo)
   def setError(self, errorInfo: QSerialPortErrorInfo) -> None:
@@ -463,9 +939,8 @@ class QSerialPortPrivate(QIODevicePrivate):
     address = self.uglySide.call('ritual_ZN18QSerialPortPrivate6q_funcEv')
     return QSerialPort._cuteAt(address)
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeToPort(self, data: Optional[str], maxSize: int) -> int:
+  @overload(bytes)
+  def writeToPort(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QSerialPortPrivate::writeToPort(const char *data,
     qint64 maxSize)'.
@@ -476,17 +951,14 @@ class QSerialPortPrivate(QIODevicePrivate):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    maxSize : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QSerialPortPrivate::writeToPort(const char *data, qint64
     #      maxSize)
     return self.uglySide.call(
-        'ritual_ZN18QSerialPortPrivate11writeToPortEPKcx',
-        self._bytesOf(data), maxSize,
+        'ritual_ZN18QSerialPortPrivate11writeToPortEPKcx', data, len(data),
     )
 
   def handleException(self) -> None:
@@ -677,12 +1149,14 @@ class QSerialPortPrivate(QIODevicePrivate):
   def readFromPort(*__, **_) -> Never:
     """
     Qt's 'qint64 QSerialPortPrivate::readFromPort(char *data, qint64
-    maxSize)': names 'char', which has no cute class yet.
+    maxSize)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QSerialPortPrivate.readFromPort' has no cute function yet. Qt's "
         "'qint64 QSerialPortPrivate::readFromPort(char *data, qint64 "
-        "maxSize)': names 'char', which has no cute class yet.")
+        "maxSize)': takes the address of numbers Qt writes, 'char', and "
+        "Python cannot know how many Qt writes there.")
 
   @staticmethod
   def readNotification(*__, **_) -> Never:

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,12 @@ class UiPublicMember(CuteMixin, metaclass=MetaCute):
   'isRequired', 'readonlyToken', 'isReadonly', 'finalToken', 'isFinal',
   'overrideToken', 'isOverride', 'virtualToken', 'isVirtual',
   'setAttributes', 'propertyToken', 'setPropertyToken'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJS::AST::UiPublicMember that Python can read are attributes, 12 in all:
+  'hasAttributes', 'typeModifier', 'memberType', 'name', 'parameters',
+  'typeModifierToken', 'typeToken', 'identifierToken', 'colonToken',
+  'semicolonToken', 'lparenToken', 'rparenToken'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,6 +60,12 @@ class UiPublicMember(CuteMixin, metaclass=MetaCute):
     'QQmlJS::AST::Statement', which has no cute class yet.
   - Qt's 'void QQmlJS::AST::UiPublicMember::accept0(BaseVisitor *visitor)':
     names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  - Qt's 'reads the data member Statement *
+    QQmlJS::AST::UiPublicMember::statement': gives 'QQmlJS::AST::Statement',
+    which has no cute class yet.
+  - Qt's 'reads the data member UiObjectMember *
+    QQmlJS::AST::UiPublicMember::binding': gives
+    'QQmlJS::AST::UiObjectMember', which has no cute class yet.
 
   What to expect
   --------------
@@ -87,12 +100,190 @@ class UiPublicMember(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiPublicMember, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  hasAttributes = Field()
+  typeModifier = Field()
+  memberType = Field()
+  name = Field()
+  parameters = Field()
+  typeModifierToken = Field()
+  typeToken = Field()
+  identifierToken = Field()
+  colonToken = Field()
+  semicolonToken = Field()
+  lparenToken = Field()
+  rparenToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hasAttributes.GET
+  def _getHasAttributes(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJS::AST::UiPublicMember::hasAttributes'.
+    """
+    #  reads the data member bool QQmlJS::AST::UiPublicMember::hasAttributes
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiPublicMember13hasAttributes',
+    )
+
+  @typeModifier.GET
+  def _getTypeModifier(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    QQmlJS::AST::UiPublicMember::typeModifier'.
+    """
+    #  reads the data member QStringView
+    #      QQmlJS::AST::UiPublicMember::typeModifier
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiPublicMember12typeModifier',
+    )
+
+  @memberType.GET
+  def _getMemberType(self) -> Optional[QQmlJS.AST.UiQualifiedId]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiQualifiedId *
+    QQmlJS::AST::UiPublicMember::memberType'.
+    """
+    #  reads the data member UiQualifiedId *
+    #      QQmlJS::AST::UiPublicMember::memberType
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiPublicMember10memberType',
+    )
+    return QQmlJS.AST.UiQualifiedId._cuteAt(address)
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QStringView QQmlJS::AST::UiPublicMember::name'.
+    """
+    #  reads the data member QStringView QQmlJS::AST::UiPublicMember::name
+    return self.uglySide.call('ritual_get_6QQmlJS3AST14UiPublicMember4name')
+
+  @parameters.GET
+  def _getParameters(self) -> Optional[QQmlJS.AST.UiParameterList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiParameterList *
+    QQmlJS::AST::UiPublicMember::parameters'.
+    """
+    #  reads the data member UiParameterList *
+    #      QQmlJS::AST::UiPublicMember::parameters
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiPublicMember10parameters',
+    )
+    return QQmlJS.AST.UiParameterList._cuteAt(address)
+
+  @typeModifierToken.GET
+  def _getTypeModifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPublicMember::typeModifierToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiPublicMember. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPublicMember::typeModifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiPublicMember17typeModifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @typeToken.GET
+  def _getTypeToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPublicMember::typeToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiPublicMember. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPublicMember::typeToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiPublicMember9typeToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @identifierToken.GET
+  def _getIdentifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPublicMember::identifierToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiPublicMember. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPublicMember::identifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiPublicMember15identifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @colonToken.GET
+  def _getColonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPublicMember::colonToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiPublicMember. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPublicMember::colonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiPublicMember10colonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @semicolonToken.GET
+  def _getSemicolonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPublicMember::semicolonToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiPublicMember. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPublicMember::semicolonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiPublicMember14semicolonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @lparenToken.GET
+  def _getLparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPublicMember::lparenToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiPublicMember. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPublicMember::lparenToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiPublicMember11lparenToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rparenToken.GET
+  def _getRparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPublicMember::rparenToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiPublicMember. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPublicMember::rparenToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiPublicMember11rparenToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -363,6 +554,192 @@ class UiPublicMember(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hasAttributes.SET
+  def _setHasAttributes(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlJS::AST::UiPublicMember::hasAttributes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasAttributes', value, bool)
+    #  writes the data member bool QQmlJS::AST::UiPublicMember::hasAttributes
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiPublicMember13hasAttributes', value,
+    )
+
+  @typeModifier.SET
+  def _setTypeModifier(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QQmlJS::AST::UiPublicMember::typeModifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('typeModifier', value, str)
+    #  writes the data member QStringView
+    #      QQmlJS::AST::UiPublicMember::typeModifier
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiPublicMember12typeModifier', value,
+    )
+
+  @memberType.SET
+  def _setMemberType(self, value: QQmlJS.AST.UiQualifiedId) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiQualifiedId *
+    QQmlJS::AST::UiPublicMember::memberType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiQualifiedId, NoneType)):
+      raise TypeException(
+          'memberType', value, QQmlJS.AST.UiQualifiedId, NoneType)
+    #  writes the data member UiQualifiedId *
+    #      QQmlJS::AST::UiPublicMember::memberType
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiPublicMember10memberType',
+        self._addressOf(value),
+    )
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView QQmlJS::AST::UiPublicMember::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QStringView QQmlJS::AST::UiPublicMember::name
+    self.uglySide.call('ritual_set_6QQmlJS3AST14UiPublicMember4name', value)
+
+  @parameters.SET
+  def _setParameters(self, value: QQmlJS.AST.UiParameterList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiParameterList *
+    QQmlJS::AST::UiPublicMember::parameters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiParameterList, NoneType)):
+      raise TypeException(
+          'parameters', value, QQmlJS.AST.UiParameterList, NoneType)
+    #  writes the data member UiParameterList *
+    #      QQmlJS::AST::UiPublicMember::parameters
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiPublicMember10parameters',
+        self._addressOf(value),
+    )
+
+  @typeModifierToken.SET
+  def _setTypeModifierToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPublicMember::typeModifierToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('typeModifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPublicMember::typeModifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiPublicMember17typeModifierToken',
+        self._valueOf(value),
+    )
+
+  @typeToken.SET
+  def _setTypeToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPublicMember::typeToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('typeToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPublicMember::typeToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiPublicMember9typeToken',
+        self._valueOf(value),
+    )
+
+  @identifierToken.SET
+  def _setIdentifierToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPublicMember::identifierToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('identifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPublicMember::identifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiPublicMember15identifierToken',
+        self._valueOf(value),
+    )
+
+  @colonToken.SET
+  def _setColonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPublicMember::colonToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('colonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPublicMember::colonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiPublicMember10colonToken',
+        self._valueOf(value),
+    )
+
+  @semicolonToken.SET
+  def _setSemicolonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPublicMember::semicolonToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('semicolonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPublicMember::semicolonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiPublicMember14semicolonToken',
+        self._valueOf(value),
+    )
+
+  @lparenToken.SET
+  def _setLparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPublicMember::lparenToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPublicMember::lparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiPublicMember11lparenToken',
+        self._valueOf(value),
+    )
+
+  @rparenToken.SET
+  def _setRparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPublicMember::rparenToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPublicMember::rparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiPublicMember11rparenToken',
+        self._valueOf(value),
+    )
 
   @overload(WAIT['QQmlJS.AST.UiPropertyAttributes'])
   @overload(NoneType)

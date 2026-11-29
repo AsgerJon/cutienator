@@ -92,3 +92,25 @@ QString *ritual_ZNK13QTemporaryDir8filePathERK7QString(
 }
 
 #endif  // QT_CONFIG(temporaryfile)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(temporaryfile)
+
+//  reads the data member QTemporaryDirPrivate * QTemporaryDir::d_ptr
+extern "C" Q_DECL_EXPORT
+QTemporaryDirPrivate *ritual_get_13QTemporaryDir5d_ptr(QTemporaryDir *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QTemporaryDirPrivate * QTemporaryDir::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QTemporaryDir5d_ptr(
+    QTemporaryDir *self,
+    QTemporaryDirPrivate *value) {
+  self->d_ptr = value;
+}
+
+#endif  // QT_CONFIG(temporaryfile)

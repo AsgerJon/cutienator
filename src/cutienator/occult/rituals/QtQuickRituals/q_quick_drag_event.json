@@ -57,6 +57,10 @@
     "ritual_ZN15QQuickDragEvent6acceptEv": ["nothing", "address"],
     "ritual_ZN15QQuickDragEvent6acceptEN2Qt10DropActionE": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_get_15QQuickDragEvent1d": ["address", "address"],
+    "ritual_set_15QQuickDragEvent1d": ["nothing", "address", "address"],
+    "ritual_get_15QQuickDragEvent5event": ["address", "address"],
+    "ritual_set_15QQuickDragEvent5event": ["nothing", "address", "address"]
   }
 }

@@ -4,6 +4,32 @@
     "QtCore/qplugin.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QPluginMetaData6HeaderD1Ev": ["nothing", "address"]
+    "ritual_ZN15QPluginMetaData6HeaderD1Ev": ["nothing", "address"],
+    "ritual_ZN15QPluginMetaData6HeaderC1Ev": ["address"],
+    "ritual_ZN15QPluginMetaData6HeaderC1ERKS0_": ["address", "address"],
+    "ritual_get_15QPluginMetaData6Header7version": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QPluginMetaData6Header7version": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QPluginMetaData6Header16qt_major_version": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QPluginMetaData6Header16qt_major_version": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QPluginMetaData6Header16qt_minor_version": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QPluginMetaData6Header16qt_minor_version": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QPluginMetaData6Header24plugin_arch_requirements": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QPluginMetaData6Header24plugin_arch_requirements": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

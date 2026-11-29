@@ -15,6 +15,42 @@
     ],
     "ritual_ZN21QSplitterLayoutStruct4pickERK5QSizeN2Qt11OrientationE": [
       "int", "address", "address", "int"
-    ]
+    ],
+    "ritual_ZN21QSplitterLayoutStructC1ERKS_": ["address", "address"],
+    "ritual_get_21QSplitterLayoutStruct4rect": ["address", "address"],
+    "ritual_set_21QSplitterLayoutStruct4rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSplitterLayoutStruct5sizer": ["int", "address"],
+    "ritual_set_21QSplitterLayoutStruct5sizer": ["nothing", "address", "int"],
+    "ritual_get_21QSplitterLayoutStruct9collapsed": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QSplitterLayoutStruct9collapsed": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QSplitterLayoutStruct11collapsible": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QSplitterLayoutStruct11collapsible": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QSplitterLayoutStruct6widget": ["address", "address"],
+    "ritual_set_21QSplitterLayoutStruct6widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSplitterLayoutStruct6handle": ["address", "address"],
+    "ritual_set_21QSplitterLayoutStruct6handle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QSplitterLayoutStruct_ptr": ["address"],
+    "ritual_list_add_QSplitterLayoutStruct_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSplitterLayoutStruct_ptr": ["long long", "address"],
+    "ritual_list_at_QSplitterLayoutStruct_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSplitterLayoutStruct_ptr": ["nothing", "address"]
   }
 }

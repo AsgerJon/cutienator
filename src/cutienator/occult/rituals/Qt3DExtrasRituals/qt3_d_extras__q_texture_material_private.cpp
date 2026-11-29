@@ -277,3 +277,313 @@ bool ritual_take_Qt3DExtras_QTextureMaterialPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_QTextureMaterialPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DRender::QEffect *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureEffect
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QEffect *ritual_get_10Qt3DExtras23QTextureMaterialPrivate15m_textureEffect(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_textureEffect;
+}
+
+//  writes the data member Qt3DRender::QEffect *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureEffect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate15m_textureEffect(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QEffect *value) {
+  self->m_textureEffect = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras23QTextureMaterialPrivate18m_textureParameter(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_textureParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate18m_textureParameter(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_textureParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureTransformParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras23QTextureMaterialPrivate27m_textureTransformParameter(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_textureTransformParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureTransformParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate27m_textureTransformParameter(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_textureTransformParameter = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureGL3Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras23QTextureMaterialPrivate21m_textureGL3Technique(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_textureGL3Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureGL3Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate21m_textureGL3Technique(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_textureGL3Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureGL2Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras23QTextureMaterialPrivate21m_textureGL2Technique(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_textureGL2Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureGL2Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate21m_textureGL2Technique(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_textureGL2Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureES2Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras23QTextureMaterialPrivate21m_textureES2Technique(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_textureES2Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureES2Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate21m_textureES2Technique(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_textureES2Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureRHITechnique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras23QTextureMaterialPrivate21m_textureRHITechnique(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_textureRHITechnique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureRHITechnique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate21m_textureRHITechnique(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_textureRHITechnique = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureGL3RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras23QTextureMaterialPrivate22m_textureGL3RenderPass(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_textureGL3RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureGL3RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate22m_textureGL3RenderPass(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_textureGL3RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureGL2RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras23QTextureMaterialPrivate22m_textureGL2RenderPass(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_textureGL2RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureGL2RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate22m_textureGL2RenderPass(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_textureGL2RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureES2RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras23QTextureMaterialPrivate22m_textureES2RenderPass(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_textureES2RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureES2RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate22m_textureES2RenderPass(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_textureES2RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureRHIRenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras23QTextureMaterialPrivate22m_textureRHIRenderPass(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_textureRHIRenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureRHIRenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate22m_textureRHIRenderPass(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_textureRHIRenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureGL3Shader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras23QTextureMaterialPrivate18m_textureGL3Shader(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_textureGL3Shader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureGL3Shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate18m_textureGL3Shader(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_textureGL3Shader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureGL2ES2Shader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras23QTextureMaterialPrivate21m_textureGL2ES2Shader(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_textureGL2ES2Shader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureGL2ES2Shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate21m_textureGL2ES2Shader(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_textureGL2ES2Shader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureRHIShader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras23QTextureMaterialPrivate18m_textureRHIShader(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_textureRHIShader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QTextureMaterialPrivate::m_textureRHIShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate18m_textureRHIShader(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_textureRHIShader = value;
+}
+
+//  reads the data member Qt3DRender::QNoDepthMask *
+//      Qt3DExtras::QTextureMaterialPrivate::m_noDepthMask
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QNoDepthMask *ritual_get_10Qt3DExtras23QTextureMaterialPrivate13m_noDepthMask(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_noDepthMask;
+}
+
+//  writes the data member Qt3DRender::QNoDepthMask *
+//      Qt3DExtras::QTextureMaterialPrivate::m_noDepthMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate13m_noDepthMask(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QNoDepthMask *value) {
+  self->m_noDepthMask = value;
+}
+
+//  reads the data member Qt3DRender::QBlendEquationArguments *
+//      Qt3DExtras::QTextureMaterialPrivate::m_blendState
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QBlendEquationArguments *ritual_get_10Qt3DExtras23QTextureMaterialPrivate12m_blendState(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_blendState;
+}
+
+//  writes the data member Qt3DRender::QBlendEquationArguments *
+//      Qt3DExtras::QTextureMaterialPrivate::m_blendState
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate12m_blendState(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QBlendEquationArguments *value) {
+  self->m_blendState = value;
+}
+
+//  reads the data member Qt3DRender::QBlendEquation *
+//      Qt3DExtras::QTextureMaterialPrivate::m_blendEquation
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QBlendEquation *ritual_get_10Qt3DExtras23QTextureMaterialPrivate15m_blendEquation(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_blendEquation;
+}
+
+//  writes the data member Qt3DRender::QBlendEquation *
+//      Qt3DExtras::QTextureMaterialPrivate::m_blendEquation
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate15m_blendEquation(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QBlendEquation *value) {
+  self->m_blendEquation = value;
+}
+
+//  reads the data member Qt3DRender::QFilterKey *
+//      Qt3DExtras::QTextureMaterialPrivate::m_filterKey
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QFilterKey *ritual_get_10Qt3DExtras23QTextureMaterialPrivate11m_filterKey(
+    Qt3DExtras::QTextureMaterialPrivate *self) {
+  return self->m_filterKey;
+}
+
+//  writes the data member Qt3DRender::QFilterKey *
+//      Qt3DExtras::QTextureMaterialPrivate::m_filterKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QTextureMaterialPrivate11m_filterKey(
+    Qt3DExtras::QTextureMaterialPrivate *self,
+    Qt3DRender::QFilterKey *value) {
+  self->m_filterKey = value;
+}

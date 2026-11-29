@@ -189,3 +189,56 @@ void ritual_own_ZN13QQmlIncubator15setInitialStateEP7QObject(
   static_cast<OwnQQmlIncubator *>(self)->OwnQQmlIncubator::setInitialState(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlIncubatorPrivate * QQmlIncubator::d
+extern "C" Q_DECL_EXPORT
+QQmlIncubatorPrivate *ritual_get_13QQmlIncubator1d(QQmlIncubator *self) {
+  return self->d;
+}
+
+//  writes the data member QQmlIncubatorPrivate * QQmlIncubator::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlIncubator1d(
+    QQmlIncubator *self,
+    QQmlIncubatorPrivate *value) {
+  self->d = value;
+}
+
+//  QList<QQmlIncubator *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlIncubator *> *ritual_list_make_QQmlIncubator_ptr() {
+  return new QList<QQmlIncubator *>();
+}
+
+//  void QList<QQmlIncubator *>::append(const QQmlIncubator * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlIncubator_ptr(
+    QList<QQmlIncubator *> *self,
+    QQmlIncubator *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQmlIncubator *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlIncubator_ptr(
+    const QList<QQmlIncubator *> *self) {
+  return self->size();
+}
+
+//  const QQmlIncubator * &QList<QQmlIncubator *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQmlIncubator *ritual_list_at_QQmlIncubator_ptr(
+    const QList<QQmlIncubator *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQmlIncubator *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlIncubator_ptr(QList<QQmlIncubator *> *self) {
+  delete self;
+}

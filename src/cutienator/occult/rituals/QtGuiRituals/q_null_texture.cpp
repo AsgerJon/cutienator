@@ -588,3 +588,31 @@ bool ritual_own_ZN12QNullTexture10createFromEN11QRhiTexture13NativeTextureE(
     const QRhiTexture::NativeTexture *src) {
   return self->QNullTexture::createFrom(*src);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QNullTexture::valid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QNullTexture5valid(QNullTexture *self) {
+  return self->valid;
+}
+
+//  writes the data member bool QNullTexture::valid
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QNullTexture5valid(QNullTexture *self, bool value) {
+  self->valid = value;
+}
+
+//  reads the data member uint QNullTexture::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QNullTexture10generation(QNullTexture *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QNullTexture::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QNullTexture10generation(QNullTexture *self, uint value) {
+  self->generation = value;
+}

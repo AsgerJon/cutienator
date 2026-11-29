@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -39,7 +40,7 @@ class QQuickDesignerCustomParser(QQmlCustomParser):
   -----------
 
   No function of Qt's QQuickDesignerCustomParser yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,6 +114,18 @@ class QQuickDesignerCustomParser(QQmlCustomParser):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickDesignerCustomParser:
+    """
+    Gives a new QQuickDesignerCustomParser made by Qt's copy constructor: a
+    C++ QQuickDesignerCustomParser of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQuickDesignerCustomParser(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickDesignerCustomParser:
+    """As '__copy__': C++ copies a QQuickDesignerCustomParser whole."""
+    return QQuickDesignerCustomParser(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +143,29 @@ class QQuickDesignerCustomParser(QQmlCustomParser):
     #  QQuickDesignerCustomParser::QQuickDesignerCustomParser()
     self._noteCreation(QQuickDesignerCustomParser, lambda: Rituals.call(
         'ritual_ZN26QQuickDesignerCustomParserC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickDesignerCustomParser) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickDesignerCustomParser::QQuickDesignerCustomParser(const
+    QQuickDesignerCustomParser &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdesignercustomparser.html
+
+    Parameters
+    ----------
+
+    other : QQuickDesignerCustomParser
+      Passed on as a value: Qt reads the C++ QQuickDesignerCustomParser,
+      which stays Python's own.
+    """
+    #  QQuickDesignerCustomParser::QQuickDesignerCustomParser(const
+    #      QQuickDesignerCustomParser &other)
+    self._noteCreation(QQuickDesignerCustomParser, lambda: Rituals.call(
+        'ritual_ZN26QQuickDesignerCustomParserC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

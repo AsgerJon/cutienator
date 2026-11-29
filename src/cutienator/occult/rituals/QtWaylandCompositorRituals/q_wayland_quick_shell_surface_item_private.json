@@ -35,6 +35,36 @@
     ],
     "ritual_own_ZN36QWaylandQuickShellSurfaceItemPrivate5lowerEv": [
       "nothing", "address"
+    ],
+    "ritual_get_36QWaylandQuickShellSurfaceItemPrivate18m_shellIntegration": [
+      "address", "address"
+    ],
+    "ritual_set_36QWaylandQuickShellSurfaceItemPrivate18m_shellIntegration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QWaylandQuickShellSurfaceItemPrivate10m_moveItem": [
+      "address", "address"
+    ],
+    "ritual_set_36QWaylandQuickShellSurfaceItemPrivate10m_moveItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QWaylandQuickShellSurfaceItemPrivate22m_autoCreatePopupItems": [
+      "bool", "address"
+    ],
+    "ritual_set_36QWaylandQuickShellSurfaceItemPrivate22m_autoCreatePopupItems": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_36QWaylandQuickShellSurfaceItemPrivate10staysOnTop": [
+      "bool", "address"
+    ],
+    "ritual_set_36QWaylandQuickShellSurfaceItemPrivate10staysOnTop": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_36QWaylandQuickShellSurfaceItemPrivate13staysOnBottom": [
+      "bool", "address"
+    ],
+    "ritual_set_36QWaylandQuickShellSurfaceItemPrivate13staysOnBottom": [
+      "nothing", "address", "bool"
     ]
   }
 }

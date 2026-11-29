@@ -61,6 +61,48 @@
     ],
     "ritual_own_ZNK19QGeoTiledMapPrivate11visibleAreaEv": [
       "address", "address"
+    ],
+    "ritual_get_19QGeoTiledMapPrivate7m_cache": ["address", "address"],
+    "ritual_set_19QGeoTiledMapPrivate7m_cache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoTiledMapPrivate14m_visibleTiles": [
+      "address", "address"
+    ],
+    "ritual_set_19QGeoTiledMapPrivate14m_visibleTiles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoTiledMapPrivate15m_prefetchTiles": [
+      "address", "address"
+    ],
+    "ritual_set_19QGeoTiledMapPrivate15m_prefetchTiles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoTiledMapPrivate10m_mapScene": ["address", "address"],
+    "ritual_set_19QGeoTiledMapPrivate10m_mapScene": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoTiledMapPrivate14m_tileRequests": [
+      "address", "address"
+    ],
+    "ritual_set_19QGeoTiledMapPrivate14m_tileRequests": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoTiledMapPrivate13m_visibleArea": ["address", "address"],
+    "ritual_set_19QGeoTiledMapPrivate13m_visibleArea": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoTiledMapPrivate14m_maxZoomLevel": ["int", "address"],
+    "ritual_set_19QGeoTiledMapPrivate14m_maxZoomLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QGeoTiledMapPrivate14m_minZoomLevel": ["int", "address"],
+    "ritual_set_19QGeoTiledMapPrivate14m_minZoomLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QGeoTiledMapPrivate15m_prefetchStyle": ["int", "address"],
+    "ritual_set_19QGeoTiledMapPrivate15m_prefetchStyle": [
+      "nothing", "address", "int"
     ]
   }
 }

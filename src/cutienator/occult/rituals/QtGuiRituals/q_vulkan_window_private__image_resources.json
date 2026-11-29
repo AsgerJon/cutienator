@@ -7,6 +7,46 @@
   "sigils": {
     "ritual_ZN20QVulkanWindowPrivate14ImageResourcesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QVulkanWindowPrivate14ImageResourcesC1Ev": ["address"],
+    "ritual_ZN20QVulkanWindowPrivate14ImageResourcesC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14ImageResources5image": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14ImageResources5image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14ImageResources9imageView": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14ImageResources9imageView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14ImageResources2fb": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14ImageResources2fb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14ImageResources15presTransCmdBuf": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14ImageResources15presTransCmdBuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14ImageResources9msaaImage": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14ImageResources9msaaImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14ImageResources13msaaImageView": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14ImageResources13msaaImageView": [
+      "nothing", "address", "address"
     ]
   }
 }

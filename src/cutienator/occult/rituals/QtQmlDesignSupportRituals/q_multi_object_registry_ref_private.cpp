@@ -95,3 +95,27 @@ void ritual_own_ZN30QMultiObjectRegistryRefPrivate20handleInitialObjectsEv(
     QMultiObjectRegistryRefPrivate *self) {
   self->QMultiObjectRegistryRefPrivate::handleInitialObjects();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QObject *>
+//      QMultiObjectRegistryRefPrivate::m_objects
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_30QMultiObjectRegistryRefPrivate9m_objects(
+    QMultiObjectRegistryRefPrivate *self) {
+  return &self->m_objects;
+}
+
+//  writes the data member QList<QObject *>
+//      QMultiObjectRegistryRefPrivate::m_objects
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QMultiObjectRegistryRefPrivate9m_objects(
+    QMultiObjectRegistryRefPrivate *self,
+    const QList<QObject *> *value) {
+  self->m_objects = *value;
+}

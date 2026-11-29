@@ -12,6 +12,13 @@
       "address", "address", "bool"
     ],
     "ritual_ZN27QSSGPickResultProcessResultC1Ev": ["address"],
-    "ritual_ZN27QSSGPickResultProcessResultD1Ev": ["nothing", "address"]
+    "ritual_ZN27QSSGPickResultProcessResultD1Ev": ["nothing", "address"],
+    "ritual_ZN27QSSGPickResultProcessResultC1ERKS_": ["address", "address"],
+    "ritual_get_27QSSGPickResultProcessResult17m_wasPickConsumed": [
+      "bool", "address"
+    ],
+    "ritual_set_27QSSGPickResultProcessResult17m_wasPickConsumed": [
+      "nothing", "address", "bool"
+    ]
   }
 }

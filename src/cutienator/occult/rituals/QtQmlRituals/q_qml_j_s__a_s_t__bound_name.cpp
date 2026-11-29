@@ -41,3 +41,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QQmlJS3AST9BoundNameD1Ev(QQmlJS::AST::BoundName *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJS::AST::BoundName::BoundName(const QQmlJS::AST::BoundName &other)
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::BoundName *ritual_ZN6QQmlJS3AST9BoundNameC1ERKS1_(
+    const QQmlJS::AST::BoundName *other) {
+  return new QQmlJS::AST::BoundName(*other);
+}
+
+//  reads the data member QString QQmlJS::AST::BoundName::id
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST9BoundName2id(QQmlJS::AST::BoundName *self) {
+  return new QString(self->id);
+}
+
+//  writes the data member QString QQmlJS::AST::BoundName::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST9BoundName2id(
+    QQmlJS::AST::BoundName *self,
+    const QString *value) {
+  self->id = *value;
+}
+
+//  reads the data member QQmlJS::SourceLocation
+//      QQmlJS::AST::BoundName::location
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST9BoundName8location(
+    QQmlJS::AST::BoundName *self) {
+  return &self->location;
+}
+
+//  writes the data member QQmlJS::SourceLocation
+//      QQmlJS::AST::BoundName::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST9BoundName8location(
+    QQmlJS::AST::BoundName *self,
+    const QQmlJS::SourceLocation *value) {
+  self->location = *value;
+}

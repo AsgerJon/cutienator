@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from . import QObjectPrivate
+from . import Qt, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,7 +53,9 @@ class QTimerPrivate(QObjectPrivate):
   '_qt_property_inter_offset', '_qt_property_intervalDuration_offset',
   '_qt_property_single_offset', '_qt_property_type_offset',
   '_qt_property_isActiveData_offset'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QTimerPrivate that Python can read
+  are attributes, 3 in all: 'id', 'q', 'isQTimer'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -168,12 +172,46 @@ class QTimerPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTimerPrivate, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  id = Field()
+  q = Field()
+  isQTimer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @id.GET
+  def _getId(self) -> Qt.TimerId:
+    """
+    Reads Qt's data member 'Qt::TimerId QTimerPrivate::id'.
+    """
+    #  reads the data member Qt::TimerId QTimerPrivate::id
+    return Qt.TimerId(self.uglySide.call('ritual_get_13QTimerPrivate2id'))
+
+  @q.GET
+  def _getQ(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QTimerPrivate::q'.
+    """
+    #  reads the data member QObject * QTimerPrivate::q
+    address = self.uglySide.call('ritual_get_13QTimerPrivate1q')
+    from . import QObject
+    return QObject._cuteAt(address)
+
+  @isQTimer.GET
+  def _getIsQTimer(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTimerPrivate::isQTimer'.
+    """
+    #  reads the data member const bool QTimerPrivate::isQTimer
+    return self.uglySide.call('ritual_get_13QTimerPrivate8isQTimer')
 
   def isActive(self) -> bool:
     """
@@ -187,6 +225,31 @@ class QTimerPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @id.SET
+  def _setId(self, value: Qt.TimerId) -> None:
+    """
+    Writes Qt's data member 'Qt::TimerId QTimerPrivate::id'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.TimerId):
+      raise TypeException('id', value, Qt.TimerId)
+    #  writes the data member Qt::TimerId QTimerPrivate::id
+    self.uglySide.call('ritual_set_13QTimerPrivate2id', value.value)
+
+  @q.SET
+  def _setQ(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QTimerPrivate::q'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('q', value, QObject, NoneType)
+    #  writes the data member QObject * QTimerPrivate::q
+    self.uglySide.call(
+        'ritual_set_13QTimerPrivate1q', self._addressOf(value, 'QObject'),
+    )
 
   @overload(int)
   def setInterval(self, msec: int) -> None:

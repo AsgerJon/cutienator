@@ -11,6 +11,13 @@
     "ritual_ZNK23QPlatformDragQtResponse10answerRectEv": [
       "address", "address"
     ],
-    "ritual_ZN23QPlatformDragQtResponseD1Ev": ["nothing", "address"]
+    "ritual_ZN23QPlatformDragQtResponseD1Ev": ["nothing", "address"],
+    "ritual_ZN23QPlatformDragQtResponseC1ERKS_": ["address", "address"],
+    "ritual_get_23QPlatformDragQtResponse13m_answer_rect": [
+      "address", "address"
+    ],
+    "ritual_set_23QPlatformDragQtResponse13m_answer_rect": [
+      "nothing", "address", "address"
+    ]
   }
 }

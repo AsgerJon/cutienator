@@ -7,6 +7,82 @@
   "sigils": {
     "ritual_ZN35QMqttServerConnectionPropertiesDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN35QMqttServerConnectionPropertiesDataC1Ev": ["address"],
+    "ritual_ZN35QMqttServerConnectionPropertiesDataC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_35QMqttServerConnectionPropertiesData7details": [
+      "int", "address"
+    ],
+    "ritual_set_35QMqttServerConnectionPropertiesData7details": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QMqttServerConnectionPropertiesData12reasonString": [
+      "text", "address"
+    ],
+    "ritual_set_35QMqttServerConnectionPropertiesData12reasonString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_35QMqttServerConnectionPropertiesData19responseInformation": [
+      "text", "address"
+    ],
+    "ritual_set_35QMqttServerConnectionPropertiesData19responseInformation": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_35QMqttServerConnectionPropertiesData15serverReference": [
+      "text", "address"
+    ],
+    "ritual_set_35QMqttServerConnectionPropertiesData15serverReference": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_35QMqttServerConnectionPropertiesData15serverKeepAlive": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_35QMqttServerConnectionPropertiesData15serverKeepAlive": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_35QMqttServerConnectionPropertiesData10maximumQoS": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_35QMqttServerConnectionPropertiesData10maximumQoS": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_35QMqttServerConnectionPropertiesData10reasonCode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_35QMqttServerConnectionPropertiesData10reasonCode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_35QMqttServerConnectionPropertiesData5valid": [
+      "bool", "address"
+    ],
+    "ritual_set_35QMqttServerConnectionPropertiesData5valid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QMqttServerConnectionPropertiesData15retainAvailable": [
+      "bool", "address"
+    ],
+    "ritual_set_35QMqttServerConnectionPropertiesData15retainAvailable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QMqttServerConnectionPropertiesData17wildcardSupported": [
+      "bool", "address"
+    ],
+    "ritual_set_35QMqttServerConnectionPropertiesData17wildcardSupported": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QMqttServerConnectionPropertiesData31subscriptionIdentifierSupported": [
+      "bool", "address"
+    ],
+    "ritual_set_35QMqttServerConnectionPropertiesData31subscriptionIdentifierSupported": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QMqttServerConnectionPropertiesData27sharedSubscriptionSupported": [
+      "bool", "address"
+    ],
+    "ritual_set_35QMqttServerConnectionPropertiesData27sharedSubscriptionSupported": [
+      "nothing", "address", "bool"
     ]
   }
 }

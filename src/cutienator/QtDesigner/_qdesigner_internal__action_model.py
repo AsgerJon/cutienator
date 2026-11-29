@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -65,7 +67,9 @@ class ActionModel(QStandardItemModel):
   'findAction', 'actionName', 'actionAt', 'indexOf', 'mimeData', 'mimeTypes',
   'dropMimeData', 'associatedWidgets', 'actionShortCut',
   'resourceImageDropped'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's qdesigner_internal::ActionModel that
+  Python can read are attributes, 2 in all: 'm_emptyIcon', 'm_core'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -303,12 +307,47 @@ class ActionModel(QStandardItemModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ActionModel, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_emptyIcon = Field()
+  m_core = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_emptyIcon.GET
+  def _getM_emptyIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon
+    qdesigner_internal::ActionModel::m_emptyIcon'.
+    """
+    #  reads the data member const QIcon
+    #      qdesigner_internal::ActionModel::m_emptyIcon
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal11ActionModel11m_emptyIcon',
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteOwning(address)
+
+  @m_core.GET
+  def _getM_core(self) -> Optional[QDesignerFormEditorInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::ActionModel::m_core'.
+    """
+    #  reads the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::ActionModel::m_core
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal11ActionModel6m_core',
+    )
+    from . import QDesignerFormEditorInterface
+    return QDesignerFormEditorInterface._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -502,6 +541,24 @@ class ActionModel(QStandardItemModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_core.SET
+  def _setM_core(self, value: QDesignerFormEditorInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::ActionModel::m_core'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormEditorInterface
+    if not isinstance(value, (QDesignerFormEditorInterface, NoneType)):
+      raise TypeException(
+          'm_core', value, QDesignerFormEditorInterface, NoneType)
+    #  writes the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::ActionModel::m_core
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal11ActionModel6m_core',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

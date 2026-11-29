@@ -5,6 +5,26 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QScreenDataD1Ev": ["nothing", "address"]
+    "ritual_ZN11QScreenDataD1Ev": ["nothing", "address"],
+    "ritual_ZN11QScreenDataC1Ev": ["address"],
+    "ritual_ZN11QScreenDataC1ERKS_": ["address", "address"],
+    "ritual_get_11QScreenData14platformScreen": ["address", "address"],
+    "ritual_set_11QScreenData14platformScreen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QScreenData11orientation": ["int", "address"],
+    "ritual_set_11QScreenData11orientation": ["nothing", "address", "int"],
+    "ritual_get_11QScreenData18primaryOrientation": ["int", "address"],
+    "ritual_set_11QScreenData18primaryOrientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QScreenData8geometry": ["address", "address"],
+    "ritual_set_11QScreenData8geometry": ["nothing", "address", "address"],
+    "ritual_get_11QScreenData17availableGeometry": ["address", "address"],
+    "ritual_set_11QScreenData17availableGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QScreenData11refreshRate": ["double", "address"],
+    "ritual_set_11QScreenData11refreshRate": ["nothing", "address", "double"]
   }
 }

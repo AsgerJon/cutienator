@@ -18,3 +18,37 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QSSGRenderMorphTargetD1Ev(QSSGRenderMorphTarget *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QSSGRenderMorphTarget::weight
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QSSGRenderMorphTarget6weight(
+    QSSGRenderMorphTarget *self) {
+  return self->weight;
+}
+
+//  writes the data member float QSSGRenderMorphTarget::weight
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderMorphTarget6weight(
+    QSSGRenderMorphTarget *self,
+    float value) {
+  self->weight = value;
+}
+
+//  reads the data member InputAttributes QSSGRenderMorphTarget::attributes
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSSGRenderMorphTarget10attributes(
+    QSSGRenderMorphTarget *self) {
+  return static_cast<int>(self->attributes.toInt());
+}
+
+//  writes the data member InputAttributes QSSGRenderMorphTarget::attributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderMorphTarget10attributes(
+    QSSGRenderMorphTarget *self,
+    int value) {
+  self->attributes = QFlags<QSSGRenderMorphTarget::InputAttribute>::fromInt(value);
+}

@@ -20,6 +20,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -39,23 +40,22 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DCore::QAbstractNodeFactory that has a ritual and
-  that Python can call so far, 2 names in all: 'createNode',
-  'registerNodeFactory'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  that Python can call so far, 3 names in all: 'createNode',
+  'registerNodeFactory', 'nodeFactories'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DCore::QAbstractNodeFactory::~QAbstractNodeFactory()': the
     destructor: Python never removes a C++ Qt3DCore::QAbstractNodeFactory.
-  - Qt's 'QList<QAbstractNodeFactory *>
-    Qt3DCore::QAbstractNodeFactory::nodeFactories()': gives a type Python has
-    no way to take yet.
 
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 a template.
+  2 of the 6 functions Qt declares: 1 a template; 1 the class is abstract, so
+  C++ cannot make one, and the C++ class of ours does not fill in every
+  function it leaves open.
 
   What to expect
   --------------
@@ -69,7 +69,7 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ Qt3DCore::QAbstractNodeFactory.
   - Each name of Qt's Qt3DCore::QAbstractNodeFactory that has no cute
-    function yet, 'nodeFactories', holds a function that raises
+    function yet, '__init__', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -102,6 +102,28 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8Qt3DCore20QAbstractNodeFactory19registerNodeFactoryEPS0_',
         CuteMixin._addressOf(factory),
     )
+
+  @staticmethod
+  def nodeFactories() -> QList[QAbstractNodeFactory]:
+    """
+    Calls Qt's 'QList<QAbstractNodeFactory *>
+    Qt3DCore::QAbstractNodeFactory::nodeFactories()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractnodefactory.html#nodeFactories
+
+    Returns
+    -------
+
+    QList[QAbstractNodeFactory]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAbstractNodeFactory *>
+    #      Qt3DCore::QAbstractNodeFactory::nodeFactories()
+    address = Rituals.call(
+        'ritual_ZN8Qt3DCore20QAbstractNodeFactory13nodeFactoriesEv',
+    )
+    return QList[QAbstractNodeFactory]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +171,19 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'Qt3DCore::QAbstractNodeFactory::QAbstractNodeFactory()': the class
+    is abstract, so C++ cannot make one, and the C++ class of ours does not
+    fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'Qt3DCore.QAbstractNodeFactory.__init__' has no cute function yet. "
+        "Qt's 'Qt3DCore::QAbstractNodeFactory::QAbstractNodeFactory()': the "
+        "class is abstract, so C++ cannot make one, and the C++ class of "
+        "ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,15 +235,16 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
     )
     return Qt3DCore.QNode._cuteAt(address)
 
-  @staticmethod
-  def nodeFactories(*__, **_) -> Never:
-    """
-    Qt's 'QList<QAbstractNodeFactory *>
-    Qt3DCore::QAbstractNodeFactory::nodeFactories()': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QAbstractNodeFactory.nodeFactories' has no cute function "
-        "yet. Qt's 'QList<QAbstractNodeFactory *> "
-        "Qt3DCore::QAbstractNodeFactory::nodeFactories()': gives a type "
-        "Python has no way to take yet.")
+
+#  Qt's 'QList<Qt3DCore::QAbstractNodeFactory *>': the list of
+#  Qt3DCore::QAbstractNodeFactory, which 'QList[QAbstractNodeFactory]' gives.
+#  It is made here, so that there is one as soon as there can be a
+#  Qt3DCore::QAbstractNodeFactory.
+QList.createKind(
+    QAbstractNodeFactory, 'address',
+    make='ritual_list_make_Qt3DCore__QAbstractNodeFactory_ptr',
+    add='ritual_list_add_Qt3DCore__QAbstractNodeFactory_ptr',
+    size='ritual_list_size_Qt3DCore__QAbstractNodeFactory_ptr',
+    at='ritual_list_at_Qt3DCore__QAbstractNodeFactory_ptr',
+    drop='ritual_list_drop_Qt3DCore__QAbstractNodeFactory_ptr',
+)

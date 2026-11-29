@@ -16,9 +16,13 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -54,8 +58,10 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 9 names in all: 'populateResetHashes',
   'object', 'getResetValue', 'doResetProperty', 'hasValidResetBinding',
   'getResetBinding', 'hasBindingForProperty', 'setPropertyBinding',
-  'keepBindingFromGettingDeleted'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'keepBindingFromGettingDeleted'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQuickDesignerCustomObjectData that
+  Python can read are attributes, 1 in all: 'm_object'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +73,7 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  10 of the 20 functions Qt declares: 7 leans on
+  10 of the 21 functions Qt declares: 7 leans on
   'QQuickDesignerCustomObjectData; 3 Qt's library has no name for it, and its
   code in Qt's source does not compile apart from its file.
 
@@ -84,8 +90,8 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
   - A function giving a QQuickDesignerCustomObjectData back gives a copy the
     ritual made for Python, in a new cute QQuickDesignerCustomObjectData.
   - Each name of Qt's QQuickDesignerCustomObjectData that has no cute
-    function yet, '__init__', 'get', 'handleDestroyed', 'registerData', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    function yet, 'get', 'handleDestroyed', 'registerData', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,12 +116,32 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickDesignerCustomObjectData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_object = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_object.GET
+  def _getM_object(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    QQuickDesignerCustomObjectData::m_object'.
+    """
+    #  reads the data member QObject *
+    #      QQuickDesignerCustomObjectData::m_object
+    address = self.uglySide.call(
+        'ritual_get_30QQuickDesignerCustomObjectData8m_object',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   def object(self) -> Optional[QObject]:
     """
@@ -277,6 +303,23 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_object.SET
+  def _setM_object(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    QQuickDesignerCustomObjectData::m_object'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_object', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      QQuickDesignerCustomObjectData::m_object
+    self.uglySide.call(
+        'ritual_set_30QQuickDesignerCustomObjectData8m_object',
+        self._addressOf(value, 'QObject'),
+    )
+
   @overload(QQmlContext, QByteArray, str)
   @overload(NoneType, QByteArray, str)
   def setPropertyBinding(
@@ -325,26 +368,46 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickDesignerCustomObjectData:
+    """
+    Gives a new QQuickDesignerCustomObjectData made by Qt's copy constructor:
+    a C++ QQuickDesignerCustomObjectData of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QQuickDesignerCustomObjectData(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickDesignerCustomObjectData:
+    """As '__copy__': C++ copies a QQuickDesignerCustomObjectData whole."""
+    return QQuickDesignerCustomObjectData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QQuickDesignerCustomObjectData) -> None:
     """
-    Qt's
-    'QQuickDesignerCustomObjectData::QQuickDesignerCustomObjectData(QObject
-    *object)': Qt's library has no name for it, and its code in Qt's source
-    does not compile apart from its file: use of undeclared identifier
-    's_designerObjectToDataHash'.
+    Notes what was given, for Qt's
+    'QQuickDesignerCustomObjectData::QQuickDesignerCustomObjectData(const
+    QQuickDesignerCustomObjectData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdesignercustomobjectdata.html
+
+    Parameters
+    ----------
+
+    other : QQuickDesignerCustomObjectData
+      Passed on as a value: Qt reads the C++ QQuickDesignerCustomObjectData,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QQuickDesignerCustomObjectData.__init__' has no cute function "
-        "yet. Qt's "
-        "'QQuickDesignerCustomObjectData::QQuickDesignerCustomObjectData(QOb"
-        "ject *object)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 's_designerObjectToDataHash'.")
+    #  QQuickDesignerCustomObjectData::QQuickDesignerCustomObjectData(const
+    #      QQuickDesignerCustomObjectData &other)
+    self._noteCreation(QQuickDesignerCustomObjectData, lambda: Rituals.call(
+        'ritual_ZN30QQuickDesignerCustomObjectDataC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

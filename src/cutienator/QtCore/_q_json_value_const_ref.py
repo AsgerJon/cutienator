@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
   'toObject', '__getitem__', '__eq__', '__ne__', 'concreteType',
   'concreteBool', 'concreteInt', 'concreteDouble', 'concreteString',
   'concreteStringView', 'concrete', 'objectKey', 'objectKeyView', 'rebind'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QJsonValueConstRef that Python can read are attributes, 2 in all:
+  'is_object', 'index'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -426,12 +430,35 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QJsonValueConstRef, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  is_object = Field()
+  index = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @is_object.GET
+  def _getIs_object(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QJsonValueConstRef::is_object'.
+    """
+    #  reads the data member quint64 QJsonValueConstRef::is_object
+    return self.uglySide.call('ritual_get_18QJsonValueConstRef9is_object')
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QJsonValueConstRef::index'.
+    """
+    #  reads the data member quint64 QJsonValueConstRef::index
+    return self.uglySide.call('ritual_get_18QJsonValueConstRef5index')
 
   def toVariant(self) -> QVariant:
     """
@@ -711,6 +738,28 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @is_object.SET
+  def _setIs_object(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QJsonValueConstRef::is_object'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('is_object', value, int)
+    #  writes the data member quint64 QJsonValueConstRef::is_object
+    self.uglySide.call('ritual_set_18QJsonValueConstRef9is_object', value)
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QJsonValueConstRef::index'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member quint64 QJsonValueConstRef::index
+    self.uglySide.call('ritual_set_18QJsonValueConstRef5index', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -718,6 +767,18 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QJsonValueConstRef:
+    """
+    Gives a new QJsonValueConstRef made by Qt's copy constructor: a C++
+    QJsonValueConstRef of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QJsonValueConstRef(self)
+
+  def __deepcopy__(self, memo: dict) -> QJsonValueConstRef:
+    """As '__copy__': C++ copies a QJsonValueConstRef whole."""
+    return QJsonValueConstRef(self)
 
   @overload(str)
   def __getitem__(self, key: str) -> QJsonValue:

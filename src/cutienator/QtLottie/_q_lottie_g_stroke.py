@@ -209,6 +209,18 @@ class QLottieGStroke(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLottieGStroke:
+    """
+    Gives a new QLottieGStroke made by Qt's copy constructor: a C++
+    QLottieGStroke of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLottieGStroke(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieGStroke:
+    """As '__copy__': C++ copies a QLottieGStroke whole."""
+    return QLottieGStroke(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

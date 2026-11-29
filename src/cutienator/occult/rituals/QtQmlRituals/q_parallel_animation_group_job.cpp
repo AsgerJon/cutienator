@@ -442,3 +442,45 @@ void ritual_own_ZNK26QParallelAnimationGroupJob14debugAnimationE6QDebug(
 
 #endif  // QT_CONFIG(qml_animation)
 #endif  // QT_CONFIG(qml_animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_animation)
+#if QT_CONFIG(qml_animation)
+
+//  reads the data member int QParallelAnimationGroupJob::m_previousLoop
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QParallelAnimationGroupJob14m_previousLoop(
+    QParallelAnimationGroupJob *self) {
+  return self->m_previousLoop;
+}
+
+//  writes the data member int QParallelAnimationGroupJob::m_previousLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QParallelAnimationGroupJob14m_previousLoop(
+    QParallelAnimationGroupJob *self,
+    int value) {
+  self->m_previousLoop = value;
+}
+
+//  reads the data member int
+//      QParallelAnimationGroupJob::m_previousCurrentTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QParallelAnimationGroupJob21m_previousCurrentTime(
+    QParallelAnimationGroupJob *self) {
+  return self->m_previousCurrentTime;
+}
+
+//  writes the data member int
+//      QParallelAnimationGroupJob::m_previousCurrentTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QParallelAnimationGroupJob21m_previousCurrentTime(
+    QParallelAnimationGroupJob *self,
+    int value) {
+  self->m_previousCurrentTime = value;
+}
+
+#endif  // QT_CONFIG(qml_animation)
+#endif  // QT_CONFIG(qml_animation)

@@ -642,3 +642,240 @@ QAbstractAxis *ritual_own_ZNK25QCandlestickSeriesPrivate17createDefaultAxisEN2Qt
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_candlestick_chart)
+#include <QtGui/qcolor.h>
+#include <QtGui/qbrush.h>
+#include <QtGui/qpen.h>
+
+//  reads the data member QList<QCandlestickSet *>
+//      QCandlestickSeriesPrivate::m_sets
+extern "C" Q_DECL_EXPORT
+QList<QCandlestickSet *> *ritual_get_25QCandlestickSeriesPrivate6m_sets(
+    QCandlestickSeriesPrivate *self) {
+  return &self->m_sets;
+}
+
+//  writes the data member QList<QCandlestickSet *>
+//      QCandlestickSeriesPrivate::m_sets
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCandlestickSeriesPrivate6m_sets(
+    QCandlestickSeriesPrivate *self,
+    const QList<QCandlestickSet *> *value) {
+  self->m_sets = *value;
+}
+
+//  reads the data member qreal
+//      QCandlestickSeriesPrivate::m_maximumColumnWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QCandlestickSeriesPrivate20m_maximumColumnWidth(
+    QCandlestickSeriesPrivate *self) {
+  return self->m_maximumColumnWidth;
+}
+
+//  writes the data member qreal
+//      QCandlestickSeriesPrivate::m_maximumColumnWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCandlestickSeriesPrivate20m_maximumColumnWidth(
+    QCandlestickSeriesPrivate *self,
+    qreal value) {
+  self->m_maximumColumnWidth = value;
+}
+
+//  reads the data member qreal
+//      QCandlestickSeriesPrivate::m_minimumColumnWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QCandlestickSeriesPrivate20m_minimumColumnWidth(
+    QCandlestickSeriesPrivate *self) {
+  return self->m_minimumColumnWidth;
+}
+
+//  writes the data member qreal
+//      QCandlestickSeriesPrivate::m_minimumColumnWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCandlestickSeriesPrivate20m_minimumColumnWidth(
+    QCandlestickSeriesPrivate *self,
+    qreal value) {
+  self->m_minimumColumnWidth = value;
+}
+
+//  reads the data member qreal QCandlestickSeriesPrivate::m_bodyWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QCandlestickSeriesPrivate11m_bodyWidth(
+    QCandlestickSeriesPrivate *self) {
+  return self->m_bodyWidth;
+}
+
+//  writes the data member qreal QCandlestickSeriesPrivate::m_bodyWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCandlestickSeriesPrivate11m_bodyWidth(
+    QCandlestickSeriesPrivate *self,
+    qreal value) {
+  self->m_bodyWidth = value;
+}
+
+//  reads the data member bool
+//      QCandlestickSeriesPrivate::m_bodyOutlineVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QCandlestickSeriesPrivate20m_bodyOutlineVisible(
+    QCandlestickSeriesPrivate *self) {
+  return self->m_bodyOutlineVisible;
+}
+
+//  writes the data member bool
+//      QCandlestickSeriesPrivate::m_bodyOutlineVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCandlestickSeriesPrivate20m_bodyOutlineVisible(
+    QCandlestickSeriesPrivate *self,
+    bool value) {
+  self->m_bodyOutlineVisible = value;
+}
+
+//  reads the data member qreal QCandlestickSeriesPrivate::m_capsWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QCandlestickSeriesPrivate11m_capsWidth(
+    QCandlestickSeriesPrivate *self) {
+  return self->m_capsWidth;
+}
+
+//  writes the data member qreal QCandlestickSeriesPrivate::m_capsWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCandlestickSeriesPrivate11m_capsWidth(
+    QCandlestickSeriesPrivate *self,
+    qreal value) {
+  self->m_capsWidth = value;
+}
+
+//  reads the data member bool QCandlestickSeriesPrivate::m_capsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QCandlestickSeriesPrivate13m_capsVisible(
+    QCandlestickSeriesPrivate *self) {
+  return self->m_capsVisible;
+}
+
+//  writes the data member bool QCandlestickSeriesPrivate::m_capsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCandlestickSeriesPrivate13m_capsVisible(
+    QCandlestickSeriesPrivate *self,
+    bool value) {
+  self->m_capsVisible = value;
+}
+
+//  reads the data member QColor QCandlestickSeriesPrivate::m_increasingColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_25QCandlestickSeriesPrivate17m_increasingColor(
+    QCandlestickSeriesPrivate *self) {
+  return &self->m_increasingColor;
+}
+
+//  writes the data member QColor
+//      QCandlestickSeriesPrivate::m_increasingColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCandlestickSeriesPrivate17m_increasingColor(
+    QCandlestickSeriesPrivate *self,
+    const QColor *value) {
+  self->m_increasingColor = *value;
+}
+
+//  reads the data member QColor QCandlestickSeriesPrivate::m_decreasingColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_25QCandlestickSeriesPrivate17m_decreasingColor(
+    QCandlestickSeriesPrivate *self) {
+  return &self->m_decreasingColor;
+}
+
+//  writes the data member QColor
+//      QCandlestickSeriesPrivate::m_decreasingColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCandlestickSeriesPrivate17m_decreasingColor(
+    QCandlestickSeriesPrivate *self,
+    const QColor *value) {
+  self->m_decreasingColor = *value;
+}
+
+//  reads the data member bool
+//      QCandlestickSeriesPrivate::m_customIncreasingColor
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QCandlestickSeriesPrivate23m_customIncreasingColor(
+    QCandlestickSeriesPrivate *self) {
+  return self->m_customIncreasingColor;
+}
+
+//  writes the data member bool
+//      QCandlestickSeriesPrivate::m_customIncreasingColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCandlestickSeriesPrivate23m_customIncreasingColor(
+    QCandlestickSeriesPrivate *self,
+    bool value) {
+  self->m_customIncreasingColor = value;
+}
+
+//  reads the data member bool
+//      QCandlestickSeriesPrivate::m_customDecreasingColor
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QCandlestickSeriesPrivate23m_customDecreasingColor(
+    QCandlestickSeriesPrivate *self) {
+  return self->m_customDecreasingColor;
+}
+
+//  writes the data member bool
+//      QCandlestickSeriesPrivate::m_customDecreasingColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCandlestickSeriesPrivate23m_customDecreasingColor(
+    QCandlestickSeriesPrivate *self,
+    bool value) {
+  self->m_customDecreasingColor = value;
+}
+
+//  reads the data member QBrush QCandlestickSeriesPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_25QCandlestickSeriesPrivate7m_brush(
+    QCandlestickSeriesPrivate *self) {
+  return &self->m_brush;
+}
+
+//  writes the data member QBrush QCandlestickSeriesPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCandlestickSeriesPrivate7m_brush(
+    QCandlestickSeriesPrivate *self,
+    const QBrush *value) {
+  self->m_brush = *value;
+}
+
+//  reads the data member QPen QCandlestickSeriesPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_25QCandlestickSeriesPrivate5m_pen(
+    QCandlestickSeriesPrivate *self) {
+  return &self->m_pen;
+}
+
+//  writes the data member QPen QCandlestickSeriesPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCandlestickSeriesPrivate5m_pen(
+    QCandlestickSeriesPrivate *self,
+    const QPen *value) {
+  self->m_pen = *value;
+}
+
+//  reads the data member CandlestickAnimation *
+//      QCandlestickSeriesPrivate::m_animation
+extern "C" Q_DECL_EXPORT
+CandlestickAnimation *ritual_get_25QCandlestickSeriesPrivate11m_animation(
+    QCandlestickSeriesPrivate *self) {
+  return self->m_animation;
+}
+
+//  writes the data member CandlestickAnimation *
+//      QCandlestickSeriesPrivate::m_animation
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCandlestickSeriesPrivate11m_animation(
+    QCandlestickSeriesPrivate *self,
+    CandlestickAnimation *value) {
+  self->m_animation = value;
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

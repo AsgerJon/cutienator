@@ -29,6 +29,12 @@
     ],
     "ritual_own_ZNK34QSGDistanceFieldStyledTextMaterial7compareEPK11QSGMaterial": [
       "int", "address", "address"
+    ],
+    "ritual_get_34QSGDistanceFieldStyledTextMaterial12m_styleColor": [
+      "address", "address"
+    ],
+    "ritual_set_34QSGDistanceFieldStyledTextMaterial12m_styleColor": [
+      "nothing", "address", "address"
     ]
   }
 }

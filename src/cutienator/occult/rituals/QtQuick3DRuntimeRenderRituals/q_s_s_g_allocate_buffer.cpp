@@ -59,3 +59,105 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QSSGAllocateBufferD1Ev(QSSGAllocateBuffer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray QSSGAllocateBuffer::m_name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QSSGAllocateBuffer6m_name(
+    QSSGAllocateBuffer *self) {
+  return &self->m_name;
+}
+
+//  writes the data member QByteArray QSSGAllocateBuffer::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGAllocateBuffer6m_name(
+    QSSGAllocateBuffer *self,
+    const QByteArray *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QSSGRenderTextureFormat
+//      QSSGAllocateBuffer::m_format
+extern "C" Q_DECL_EXPORT
+QSSGRenderTextureFormat *ritual_get_18QSSGAllocateBuffer8m_format(
+    QSSGAllocateBuffer *self) {
+  return &self->m_format;
+}
+
+//  writes the data member QSSGRenderTextureFormat
+//      QSSGAllocateBuffer::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGAllocateBuffer8m_format(
+    QSSGAllocateBuffer *self,
+    const QSSGRenderTextureFormat *value) {
+  self->m_format = *value;
+}
+
+//  reads the data member QSSGRenderTextureFilterOp
+//      QSSGAllocateBuffer::m_filterOp
+extern "C" Q_DECL_EXPORT
+QSSGRenderTextureFilterOp ritual_get_18QSSGAllocateBuffer10m_filterOp(
+    QSSGAllocateBuffer *self) {
+  return self->m_filterOp;
+}
+
+//  writes the data member QSSGRenderTextureFilterOp
+//      QSSGAllocateBuffer::m_filterOp
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGAllocateBuffer10m_filterOp(
+    QSSGAllocateBuffer *self,
+    QSSGRenderTextureFilterOp value) {
+  self->m_filterOp = value;
+}
+
+//  reads the data member QSSGRenderTextureCoordOp
+//      QSSGAllocateBuffer::m_texCoordOp
+extern "C" Q_DECL_EXPORT
+QSSGRenderTextureCoordOp ritual_get_18QSSGAllocateBuffer12m_texCoordOp(
+    QSSGAllocateBuffer *self) {
+  return self->m_texCoordOp;
+}
+
+//  writes the data member QSSGRenderTextureCoordOp
+//      QSSGAllocateBuffer::m_texCoordOp
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGAllocateBuffer12m_texCoordOp(
+    QSSGAllocateBuffer *self,
+    QSSGRenderTextureCoordOp value) {
+  self->m_texCoordOp = value;
+}
+
+//  reads the data member float QSSGAllocateBuffer::m_sizeMultiplier
+extern "C" Q_DECL_EXPORT
+float ritual_get_18QSSGAllocateBuffer16m_sizeMultiplier(
+    QSSGAllocateBuffer *self) {
+  return self->m_sizeMultiplier;
+}
+
+//  writes the data member float QSSGAllocateBuffer::m_sizeMultiplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGAllocateBuffer16m_sizeMultiplier(
+    QSSGAllocateBuffer *self,
+    float value) {
+  self->m_sizeMultiplier = value;
+}
+
+//  reads the data member QSSGAllocateBufferFlags
+//      QSSGAllocateBuffer::m_bufferFlags
+extern "C" Q_DECL_EXPORT
+QSSGAllocateBufferFlags *ritual_get_18QSSGAllocateBuffer13m_bufferFlags(
+    QSSGAllocateBuffer *self) {
+  return &self->m_bufferFlags;
+}
+
+//  writes the data member QSSGAllocateBufferFlags
+//      QSSGAllocateBuffer::m_bufferFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGAllocateBuffer13m_bufferFlags(
+    QSSGAllocateBuffer *self,
+    const QSSGAllocateBufferFlags *value) {
+  self->m_bufferFlags = *value;
+}

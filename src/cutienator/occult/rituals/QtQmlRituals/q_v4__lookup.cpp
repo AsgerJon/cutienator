@@ -468,3 +468,93 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV46LookupD1Ev(QV4::Lookup *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Lookup::Lookup()
+extern "C" Q_DECL_EXPORT
+QV4::Lookup *ritual_ZN3QV46LookupC1Ev() {
+  return new QV4::Lookup();
+}
+
+//  QV4::Lookup::Lookup(const QV4::Lookup &other)
+extern "C" Q_DECL_EXPORT
+QV4::Lookup *ritual_ZN3QV46LookupC1ERKS0_(const QV4::Lookup *other) {
+  return new QV4::Lookup(*other);
+}
+
+//  reads the data member Call QV4::Lookup::call
+extern "C" Q_DECL_EXPORT
+QV4::Lookup::Call ritual_get_3QV46Lookup4call(QV4::Lookup *self) {
+  return self->call;
+}
+
+//  writes the data member Call QV4::Lookup::call
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Lookup4call(
+    QV4::Lookup *self,
+    QV4::Lookup::Call value) {
+  self->call = value;
+}
+
+//  reads the data member quint16 QV4::Lookup::padding
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_3QV46Lookup7padding(QV4::Lookup *self) {
+  return self->padding;
+}
+
+//  writes the data member quint16 QV4::Lookup::padding
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Lookup7padding(QV4::Lookup *self, quint16 value) {
+  self->padding = value;
+}
+
+//  reads the data member uint QV4::Lookup::nameIndex
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV46Lookup9nameIndex(QV4::Lookup *self) {
+  return self->nameIndex;
+}
+
+//  writes the data member uint QV4::Lookup::nameIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Lookup9nameIndex(QV4::Lookup *self, uint value) {
+  self->nameIndex = value;
+}
+
+//  reads the data member uint QV4::Lookup::forCall
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV46Lookup7forCall(QV4::Lookup *self) {
+  return self->forCall;
+}
+
+//  writes the data member uint QV4::Lookup::forCall
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Lookup7forCall(QV4::Lookup *self, uint value) {
+  self->forCall = value;
+}
+
+//  reads the data member uint QV4::Lookup::asVariant
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV46Lookup9asVariant(QV4::Lookup *self) {
+  return self->asVariant;
+}
+
+//  writes the data member uint QV4::Lookup::asVariant
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Lookup9asVariant(QV4::Lookup *self, uint value) {
+  self->asVariant = value;
+}
+
+//  reads the data member uint QV4::Lookup::reserved
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV46Lookup8reserved(QV4::Lookup *self) {
+  return self->reserved;
+}
+
+//  writes the data member uint QV4::Lookup::reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Lookup8reserved(QV4::Lookup *self, uint value) {
+  self->reserved = value;
+}

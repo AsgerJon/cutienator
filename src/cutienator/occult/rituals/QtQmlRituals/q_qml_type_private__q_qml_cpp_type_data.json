@@ -5,6 +5,118 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QQmlTypePrivate15QQmlCppTypeDataD1Ev": ["nothing", "address"]
+    "ritual_ZN15QQmlTypePrivate15QQmlCppTypeDataD1Ev": ["nothing", "address"],
+    "ritual_ZN15QQmlTypePrivate15QQmlCppTypeDataC1Ev": ["address"],
+    "ritual_ZN15QQmlTypePrivate15QQmlCppTypeDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData14allocationSize": [
+      "int", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData14allocationSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData7newFunc": [
+      "address", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData7newFunc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData8userdata": [
+      "address", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData8userdata": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData16noCreationReason": [
+      "text", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData16noCreationReason": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData19createValueTypeFunc": [
+      "address", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData19createValueTypeFunc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData16parserStatusCast": [
+      "int", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData16parserStatusCast": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData7extFunc": [
+      "address", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData7extFunc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData13extMetaObject": [
+      "address", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData13extMetaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData12customParser": [
+      "address", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData12customParser": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData22attachedPropertiesFunc": [
+      "address", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData22attachedPropertiesFunc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData22attachedPropertiesType": [
+      "address", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData22attachedPropertiesType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData23propertyValueSourceCast": [
+      "int", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData23propertyValueSourceCast": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData28propertyValueInterceptorCast": [
+      "int", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData28propertyValueInterceptorCast": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData13finalizerCast": [
+      "int", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData13finalizerCast": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData27registerEnumClassesUnscoped": [
+      "bool", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData27registerEnumClassesUnscoped": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData29registerEnumsFromRelatedTypes": [
+      "bool", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData29registerEnumsFromRelatedTypes": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData18constructValueType": [
+      "bool", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData18constructValueType": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQmlTypePrivate15QQmlCppTypeData17populateValueType": [
+      "bool", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate15QQmlCppTypeData17populateValueType": [
+      "nothing", "address", "bool"
+    ]
   }
 }

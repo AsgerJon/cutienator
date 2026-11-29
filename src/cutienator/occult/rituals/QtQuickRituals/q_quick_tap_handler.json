@@ -82,6 +82,60 @@
     ],
     "ritual_own_ZN16QQuickTapHandler15wantsEventPointEPK13QPointerEventRK11QEventPoint": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_16QQuickTapHandler12m_lastTapPos": ["address", "address"],
+    "ritual_set_16QQuickTapHandler12m_lastTapPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickTapHandler18m_lastTapTimestamp": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_16QQuickTapHandler18m_lastTapTimestamp": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_16QQuickTapHandler11m_holdTimer": ["address", "address"],
+    "ritual_set_16QQuickTapHandler11m_holdTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickTapHandler24m_singleTapReleasedPoint": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickTapHandler24m_singleTapReleasedPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickTapHandler27m_preRenderSignalConnection": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickTapHandler27m_preRenderSignalConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickTapHandler25m_singleTapReleasedButton": [
+      "int", "address"
+    ],
+    "ritual_set_16QQuickTapHandler25m_singleTapReleasedButton": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickTapHandler10m_tapCount": ["int", "address"],
+    "ritual_set_16QQuickTapHandler10m_tapCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickTapHandler20m_longPressThreshold": ["int", "address"],
+    "ritual_set_16QQuickTapHandler20m_longPressThreshold": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickTapHandler15m_gesturePolicy": ["int", "address"],
+    "ritual_set_16QQuickTapHandler15m_gesturePolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickTapHandler18m_exclusiveSignals": ["int", "address"],
+    "ritual_set_16QQuickTapHandler18m_exclusiveSignals": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickTapHandler9m_pressed": ["bool", "address"],
+    "ritual_set_16QQuickTapHandler9m_pressed": ["nothing", "address", "bool"],
+    "ritual_get_16QQuickTapHandler13m_longPressed": ["bool", "address"],
+    "ritual_set_16QQuickTapHandler13m_longPressed": [
+      "nothing", "address", "bool"
     ]
   }
 }

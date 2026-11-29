@@ -86,3 +86,111 @@ void ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4SkinD1Ev(
     Qt3DAnimation::Animation::GLTFImporter::Skin *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  Qt3DAnimation::Animation::GLTFImporter::Skin::Skin(const
+//      Qt3DAnimation::Animation::GLTFImporter::Skin &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::GLTFImporter::Skin *ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4SkinC1ERKS2_(
+    const Qt3DAnimation::Animation::GLTFImporter::Skin *other) {
+  return new Qt3DAnimation::Animation::GLTFImporter::Skin(*other);
+}
+
+//  reads the data member QString
+//      Qt3DAnimation::Animation::GLTFImporter::Skin::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Skin4name(
+    Qt3DAnimation::Animation::GLTFImporter::Skin *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::Animation::GLTFImporter::Skin::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Skin4name(
+    Qt3DAnimation::Animation::GLTFImporter::Skin *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member int
+//      Qt3DAnimation::Animation::GLTFImporter::Skin::inverseBindAccessorInde
+//      x
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Skin24inverseBindAccessorIndex(
+    Qt3DAnimation::Animation::GLTFImporter::Skin *self) {
+  return self->inverseBindAccessorIndex;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::Animation::GLTFImporter::Skin::inverseBindAccessorInde
+//      x
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Skin24inverseBindAccessorIndex(
+    Qt3DAnimation::Animation::GLTFImporter::Skin *self,
+    int value) {
+  self->inverseBindAccessorIndex = value;
+}
+
+//  reads the data member QList<qsizetype>
+//      Qt3DAnimation::Animation::GLTFImporter::Skin::jointNodeIndices
+extern "C" Q_DECL_EXPORT
+QList<long long> *ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Skin16jointNodeIndices(
+    Qt3DAnimation::Animation::GLTFImporter::Skin *self) {
+  return &self->jointNodeIndices;
+}
+
+//  writes the data member QList<qsizetype>
+//      Qt3DAnimation::Animation::GLTFImporter::Skin::jointNodeIndices
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Skin16jointNodeIndices(
+    Qt3DAnimation::Animation::GLTFImporter::Skin *self,
+    const QList<long long> *value) {
+  self->jointNodeIndices = *value;
+}
+
+//  QList<Qt3DAnimation::Animation::GLTFImporter::Skin>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::GLTFImporter::Skin> *ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__Skin() {
+  return new QList<Qt3DAnimation::Animation::GLTFImporter::Skin>();
+}
+
+//  void QList<Qt3DAnimation::Animation::GLTFImporter::Skin>::append(const
+//      Qt3DAnimation::Animation::GLTFImporter::Skin &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__Skin(
+    QList<Qt3DAnimation::Animation::GLTFImporter::Skin> *self,
+    const Qt3DAnimation::Animation::GLTFImporter::Skin *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<Qt3DAnimation::Animation::GLTFImporter::Skin>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DAnimation__Animation__GLTFImporter__Skin(
+    const QList<Qt3DAnimation::Animation::GLTFImporter::Skin> *self) {
+  return self->size();
+}
+
+//  const Qt3DAnimation::Animation::GLTFImporter::Skin
+//      &QList<Qt3DAnimation::Animation::GLTFImporter::Skin>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::GLTFImporter::Skin *ritual_list_at_Qt3DAnimation__Animation__GLTFImporter__Skin(
+    const QList<Qt3DAnimation::Animation::GLTFImporter::Skin> *self,
+    long long index) {
+  return new Qt3DAnimation::Animation::GLTFImporter::Skin(self->at(index));
+}
+
+//  QList<Qt3DAnimation::Animation::GLTFImporter::Skin>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__Skin(
+    QList<Qt3DAnimation::Animation::GLTFImporter::Skin> *self) {
+  delete self;
+}

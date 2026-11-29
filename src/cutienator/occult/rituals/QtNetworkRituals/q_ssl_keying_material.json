@@ -39,6 +39,28 @@
     "ritual_list_add_QSslKeyingMaterial": ["nothing", "address", "address"],
     "ritual_list_size_QSslKeyingMaterial": ["long long", "address"],
     "ritual_list_at_QSslKeyingMaterial": ["address", "address", "long long"],
-    "ritual_list_drop_QSslKeyingMaterial": ["nothing", "address"]
+    "ritual_list_drop_QSslKeyingMaterial": ["nothing", "address"],
+    "ritual_get_18QSslKeyingMaterial7m_label": ["address", "address"],
+    "ritual_set_18QSslKeyingMaterial7m_label": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSslKeyingMaterial9m_context": ["address", "address"],
+    "ritual_set_18QSslKeyingMaterial9m_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSslKeyingMaterial7m_value": ["address", "address"],
+    "ritual_set_18QSslKeyingMaterial7m_value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSslKeyingMaterial15m_requestedSize": [
+      "long long", "address"
+    ],
+    "ritual_set_18QSslKeyingMaterial15m_requestedSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QSslKeyingMaterial10m_reserved": ["address", "address"],
+    "ritual_set_18QSslKeyingMaterial10m_reserved": [
+      "nothing", "address", "address"
+    ]
   }
 }

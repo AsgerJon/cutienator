@@ -1343,3 +1343,416 @@ void ritual_own_ZN21QQuickParticleEmitter5resetEv(
     QQuickParticleEmitter *self) {
   self->QQuickParticleEmitter::reset();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickParticleEmitter::m_particlesPerSecond
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickParticleEmitter20m_particlesPerSecond(
+    QQuickParticleEmitter *self) {
+  return self->m_particlesPerSecond;
+}
+
+//  writes the data member qreal QQuickParticleEmitter::m_particlesPerSecond
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter20m_particlesPerSecond(
+    QQuickParticleEmitter *self,
+    qreal value) {
+  self->m_particlesPerSecond = value;
+}
+
+//  reads the data member int QQuickParticleEmitter::m_particleDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickParticleEmitter18m_particleDuration(
+    QQuickParticleEmitter *self) {
+  return self->m_particleDuration;
+}
+
+//  writes the data member int QQuickParticleEmitter::m_particleDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter18m_particleDuration(
+    QQuickParticleEmitter *self,
+    int value) {
+  self->m_particleDuration = value;
+}
+
+//  reads the data member int
+//      QQuickParticleEmitter::m_particleDurationVariation
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickParticleEmitter27m_particleDurationVariation(
+    QQuickParticleEmitter *self) {
+  return self->m_particleDurationVariation;
+}
+
+//  writes the data member int
+//      QQuickParticleEmitter::m_particleDurationVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter27m_particleDurationVariation(
+    QQuickParticleEmitter *self,
+    int value) {
+  self->m_particleDurationVariation = value;
+}
+
+//  reads the data member bool QQuickParticleEmitter::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickParticleEmitter9m_enabled(
+    QQuickParticleEmitter *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuickParticleEmitter::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter9m_enabled(
+    QQuickParticleEmitter *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member QQuickParticleSystem *
+//      QQuickParticleEmitter::m_system
+extern "C" Q_DECL_EXPORT
+QQuickParticleSystem *ritual_get_21QQuickParticleEmitter8m_system(
+    QQuickParticleEmitter *self) {
+  return self->m_system;
+}
+
+//  writes the data member QQuickParticleSystem *
+//      QQuickParticleEmitter::m_system
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter8m_system(
+    QQuickParticleEmitter *self,
+    QQuickParticleSystem *value) {
+  self->m_system = value;
+}
+
+//  reads the data member QQuickParticleExtruder *
+//      QQuickParticleEmitter::m_extruder
+extern "C" Q_DECL_EXPORT
+QQuickParticleExtruder *ritual_get_21QQuickParticleEmitter10m_extruder(
+    QQuickParticleEmitter *self) {
+  return self->m_extruder;
+}
+
+//  writes the data member QQuickParticleExtruder *
+//      QQuickParticleEmitter::m_extruder
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter10m_extruder(
+    QQuickParticleEmitter *self,
+    QQuickParticleExtruder *value) {
+  self->m_extruder = value;
+}
+
+//  reads the data member QQuickParticleExtruder *
+//      QQuickParticleEmitter::m_defaultExtruder
+extern "C" Q_DECL_EXPORT
+QQuickParticleExtruder *ritual_get_21QQuickParticleEmitter17m_defaultExtruder(
+    QQuickParticleEmitter *self) {
+  return self->m_defaultExtruder;
+}
+
+//  writes the data member QQuickParticleExtruder *
+//      QQuickParticleEmitter::m_defaultExtruder
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter17m_defaultExtruder(
+    QQuickParticleEmitter *self,
+    QQuickParticleExtruder *value) {
+  self->m_defaultExtruder = value;
+}
+
+//  reads the data member QQuickDirection * QQuickParticleEmitter::m_velocity
+extern "C" Q_DECL_EXPORT
+QQuickDirection *ritual_get_21QQuickParticleEmitter10m_velocity(
+    QQuickParticleEmitter *self) {
+  return self->m_velocity;
+}
+
+//  writes the data member QQuickDirection *
+//      QQuickParticleEmitter::m_velocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter10m_velocity(
+    QQuickParticleEmitter *self,
+    QQuickDirection *value) {
+  self->m_velocity = value;
+}
+
+//  reads the data member QQuickDirection *
+//      QQuickParticleEmitter::m_acceleration
+extern "C" Q_DECL_EXPORT
+QQuickDirection *ritual_get_21QQuickParticleEmitter14m_acceleration(
+    QQuickParticleEmitter *self) {
+  return self->m_acceleration;
+}
+
+//  writes the data member QQuickDirection *
+//      QQuickParticleEmitter::m_acceleration
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter14m_acceleration(
+    QQuickParticleEmitter *self,
+    QQuickDirection *value) {
+  self->m_acceleration = value;
+}
+
+//  reads the data member qreal QQuickParticleEmitter::m_particleSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickParticleEmitter14m_particleSize(
+    QQuickParticleEmitter *self) {
+  return self->m_particleSize;
+}
+
+//  writes the data member qreal QQuickParticleEmitter::m_particleSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter14m_particleSize(
+    QQuickParticleEmitter *self,
+    qreal value) {
+  self->m_particleSize = value;
+}
+
+//  reads the data member qreal QQuickParticleEmitter::m_particleEndSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickParticleEmitter17m_particleEndSize(
+    QQuickParticleEmitter *self) {
+  return self->m_particleEndSize;
+}
+
+//  writes the data member qreal QQuickParticleEmitter::m_particleEndSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter17m_particleEndSize(
+    QQuickParticleEmitter *self,
+    qreal value) {
+  self->m_particleEndSize = value;
+}
+
+//  reads the data member qreal
+//      QQuickParticleEmitter::m_particleSizeVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickParticleEmitter23m_particleSizeVariation(
+    QQuickParticleEmitter *self) {
+  return self->m_particleSizeVariation;
+}
+
+//  writes the data member qreal
+//      QQuickParticleEmitter::m_particleSizeVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter23m_particleSizeVariation(
+    QQuickParticleEmitter *self,
+    qreal value) {
+  self->m_particleSizeVariation = value;
+}
+
+//  reads the data member int QQuickParticleEmitter::m_startTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickParticleEmitter11m_startTime(
+    QQuickParticleEmitter *self) {
+  return self->m_startTime;
+}
+
+//  writes the data member int QQuickParticleEmitter::m_startTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter11m_startTime(
+    QQuickParticleEmitter *self,
+    int value) {
+  self->m_startTime = value;
+}
+
+//  reads the data member bool QQuickParticleEmitter::m_overwrite
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickParticleEmitter11m_overwrite(
+    QQuickParticleEmitter *self) {
+  return self->m_overwrite;
+}
+
+//  writes the data member bool QQuickParticleEmitter::m_overwrite
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter11m_overwrite(
+    QQuickParticleEmitter *self,
+    bool value) {
+  self->m_overwrite = value;
+}
+
+//  reads the data member int QQuickParticleEmitter::m_pulseLeft
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickParticleEmitter11m_pulseLeft(
+    QQuickParticleEmitter *self) {
+  return self->m_pulseLeft;
+}
+
+//  writes the data member int QQuickParticleEmitter::m_pulseLeft
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter11m_pulseLeft(
+    QQuickParticleEmitter *self,
+    int value) {
+  self->m_pulseLeft = value;
+}
+
+//  reads the data member int QQuickParticleEmitter::m_maxParticleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickParticleEmitter18m_maxParticleCount(
+    QQuickParticleEmitter *self) {
+  return self->m_maxParticleCount;
+}
+
+//  writes the data member int QQuickParticleEmitter::m_maxParticleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter18m_maxParticleCount(
+    QQuickParticleEmitter *self,
+    int value) {
+  self->m_maxParticleCount = value;
+}
+
+//  reads the data member qreal
+//      QQuickParticleEmitter::m_velocity_from_movement
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickParticleEmitter24m_velocity_from_movement(
+    QQuickParticleEmitter *self) {
+  return self->m_velocity_from_movement;
+}
+
+//  writes the data member qreal
+//      QQuickParticleEmitter::m_velocity_from_movement
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter24m_velocity_from_movement(
+    QQuickParticleEmitter *self,
+    qreal value) {
+  self->m_velocity_from_movement = value;
+}
+
+//  reads the data member int QQuickParticleEmitter::m_emitCap
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickParticleEmitter9m_emitCap(
+    QQuickParticleEmitter *self) {
+  return self->m_emitCap;
+}
+
+//  writes the data member int QQuickParticleEmitter::m_emitCap
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter9m_emitCap(
+    QQuickParticleEmitter *self,
+    int value) {
+  self->m_emitCap = value;
+}
+
+//  reads the data member bool QQuickParticleEmitter::m_reset_last
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickParticleEmitter12m_reset_last(
+    QQuickParticleEmitter *self) {
+  return self->m_reset_last;
+}
+
+//  writes the data member bool QQuickParticleEmitter::m_reset_last
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter12m_reset_last(
+    QQuickParticleEmitter *self,
+    bool value) {
+  self->m_reset_last = value;
+}
+
+//  reads the data member qreal QQuickParticleEmitter::m_last_timestamp
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickParticleEmitter16m_last_timestamp(
+    QQuickParticleEmitter *self) {
+  return self->m_last_timestamp;
+}
+
+//  writes the data member qreal QQuickParticleEmitter::m_last_timestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter16m_last_timestamp(
+    QQuickParticleEmitter *self,
+    qreal value) {
+  self->m_last_timestamp = value;
+}
+
+//  reads the data member qreal QQuickParticleEmitter::m_last_emission
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickParticleEmitter15m_last_emission(
+    QQuickParticleEmitter *self) {
+  return self->m_last_emission;
+}
+
+//  writes the data member qreal QQuickParticleEmitter::m_last_emission
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter15m_last_emission(
+    QQuickParticleEmitter *self,
+    qreal value) {
+  self->m_last_emission = value;
+}
+
+//  reads the data member QPointF QQuickParticleEmitter::m_last_emitter
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_21QQuickParticleEmitter14m_last_emitter(
+    QQuickParticleEmitter *self) {
+  return &self->m_last_emitter;
+}
+
+//  writes the data member QPointF QQuickParticleEmitter::m_last_emitter
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter14m_last_emitter(
+    QQuickParticleEmitter *self,
+    const QPointF *value) {
+  self->m_last_emitter = *value;
+}
+
+//  reads the data member QPointF QQuickParticleEmitter::m_last_last_emitter
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_21QQuickParticleEmitter19m_last_last_emitter(
+    QQuickParticleEmitter *self) {
+  return &self->m_last_last_emitter;
+}
+
+//  writes the data member QPointF QQuickParticleEmitter::m_last_last_emitter
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter19m_last_last_emitter(
+    QQuickParticleEmitter *self,
+    const QPointF *value) {
+  self->m_last_last_emitter = *value;
+}
+
+//  reads the data member QString QQuickParticleEmitter::m_group
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QQuickParticleEmitter7m_group(
+    QQuickParticleEmitter *self) {
+  return new QString(self->m_group);
+}
+
+//  writes the data member QString QQuickParticleEmitter::m_group
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter7m_group(
+    QQuickParticleEmitter *self,
+    const QString *value) {
+  self->m_group = *value;
+}
+
+//  reads the data member bool
+//      QQuickParticleEmitter::m_groupIdNeedRecalculation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickParticleEmitter26m_groupIdNeedRecalculation(
+    QQuickParticleEmitter *self) {
+  return self->m_groupIdNeedRecalculation;
+}
+
+//  writes the data member bool
+//      QQuickParticleEmitter::m_groupIdNeedRecalculation
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter26m_groupIdNeedRecalculation(
+    QQuickParticleEmitter *self,
+    bool value) {
+  self->m_groupIdNeedRecalculation = value;
+}
+
+//  reads the data member QQuickParticleGroupData::ID
+//      QQuickParticleEmitter::m_groupId
+extern "C" Q_DECL_EXPORT
+QQuickParticleGroupData::ID ritual_get_21QQuickParticleEmitter9m_groupId(
+    QQuickParticleEmitter *self) {
+  return self->m_groupId;
+}
+
+//  writes the data member QQuickParticleGroupData::ID
+//      QQuickParticleEmitter::m_groupId
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticleEmitter9m_groupId(
+    QQuickParticleEmitter *self,
+    QQuickParticleGroupData::ID value) {
+  self->m_groupId = value;
+}

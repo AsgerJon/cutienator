@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QPickingProxyForeignD1Ev(QPickingProxyForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPickingProxyForeign::QPickingProxyForeign()
+extern "C" Q_DECL_EXPORT
+QPickingProxyForeign *ritual_ZN20QPickingProxyForeignC1Ev() {
+  return new QPickingProxyForeign();
+}
+
+//  QPickingProxyForeign::QPickingProxyForeign(const QPickingProxyForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QPickingProxyForeign *ritual_ZN20QPickingProxyForeignC1ERKS_(
+    const QPickingProxyForeign *other) {
+  return new QPickingProxyForeign(*other);
+}

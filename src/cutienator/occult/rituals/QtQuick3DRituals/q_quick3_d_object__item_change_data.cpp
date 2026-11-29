@@ -36,3 +36,79 @@ void ritual_ZN14QQuick3DObject14ItemChangeDataD1Ev(
     QQuick3DObject::ItemChangeData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DObject::ItemChangeData::ItemChangeData(const
+//      QQuick3DObject::ItemChangeData &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DObject::ItemChangeData *ritual_ZN14QQuick3DObject14ItemChangeDataC1ERKS0_(
+    const QQuick3DObject::ItemChangeData *other) {
+  return new QQuick3DObject::ItemChangeData(*other);
+}
+
+//  reads the data member QQuick3DObject *
+//      QQuick3DObject::ItemChangeData::item
+extern "C" Q_DECL_EXPORT
+QQuick3DObject *ritual_get_14QQuick3DObject14ItemChangeData4item(
+    QQuick3DObject::ItemChangeData *self) {
+  return self->item;
+}
+
+//  writes the data member QQuick3DObject *
+//      QQuick3DObject::ItemChangeData::item
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DObject14ItemChangeData4item(
+    QQuick3DObject::ItemChangeData *self,
+    QQuick3DObject *value) {
+  self->item = value;
+}
+
+//  reads the data member QQuick3DSceneManager *
+//      QQuick3DObject::ItemChangeData::sceneManager
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneManager *ritual_get_14QQuick3DObject14ItemChangeData12sceneManager(
+    QQuick3DObject::ItemChangeData *self) {
+  return self->sceneManager;
+}
+
+//  writes the data member QQuick3DSceneManager *
+//      QQuick3DObject::ItemChangeData::sceneManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DObject14ItemChangeData12sceneManager(
+    QQuick3DObject::ItemChangeData *self,
+    QQuick3DSceneManager *value) {
+  self->sceneManager = value;
+}
+
+//  reads the data member qreal QQuick3DObject::ItemChangeData::realValue
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QQuick3DObject14ItemChangeData9realValue(
+    QQuick3DObject::ItemChangeData *self) {
+  return self->realValue;
+}
+
+//  writes the data member qreal QQuick3DObject::ItemChangeData::realValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DObject14ItemChangeData9realValue(
+    QQuick3DObject::ItemChangeData *self,
+    qreal value) {
+  self->realValue = value;
+}
+
+//  reads the data member bool QQuick3DObject::ItemChangeData::boolValue
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuick3DObject14ItemChangeData9boolValue(
+    QQuick3DObject::ItemChangeData *self) {
+  return self->boolValue;
+}
+
+//  writes the data member bool QQuick3DObject::ItemChangeData::boolValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DObject14ItemChangeData9boolValue(
+    QQuick3DObject::ItemChangeData *self,
+    bool value) {
+  self->boolValue = value;
+}

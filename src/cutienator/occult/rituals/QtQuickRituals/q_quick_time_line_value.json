@@ -17,6 +17,9 @@
     "ritual_own_ZNK19QQuickTimeLineValue5valueEv": ["double", "address"],
     "ritual_own_ZN19QQuickTimeLineValue8setValueEd": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_ZN19QQuickTimeLineValueC1ERKS_": ["address", "address"],
+    "ritual_get_19QQuickTimeLineValue2_v": ["double", "address"],
+    "ritual_set_19QQuickTimeLineValue2_v": ["nothing", "address", "double"]
   }
 }

@@ -873,3 +873,96 @@ bool ritual_take_QQuickTableViewSectionDragHandler(
 
 #endif  // QT_CONFIG(quick_draganddrop)
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_tableview)
+#if QT_CONFIG(quick_draganddrop)
+#include <QtCore/qpoint.h>
+#include <QtCore/qsize.h>
+
+//  reads the data member int QQuickTableViewSectionDragHandler::m_source
+extern "C" Q_DECL_EXPORT
+int ritual_get_33QQuickTableViewSectionDragHandler8m_source(
+    QQuickTableViewSectionDragHandler *self) {
+  return self->m_source;
+}
+
+//  writes the data member int QQuickTableViewSectionDragHandler::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QQuickTableViewSectionDragHandler8m_source(
+    QQuickTableViewSectionDragHandler *self,
+    int value) {
+  self->m_source = value;
+}
+
+//  reads the data member int
+//      QQuickTableViewSectionDragHandler::m_destination
+extern "C" Q_DECL_EXPORT
+int ritual_get_33QQuickTableViewSectionDragHandler13m_destination(
+    QQuickTableViewSectionDragHandler *self) {
+  return self->m_destination;
+}
+
+//  writes the data member int
+//      QQuickTableViewSectionDragHandler::m_destination
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QQuickTableViewSectionDragHandler13m_destination(
+    QQuickTableViewSectionDragHandler *self,
+    int value) {
+  self->m_destination = value;
+}
+
+//  reads the data member Qt::Orientation
+//      QQuickTableViewSectionDragHandler::m_sectionOrientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_33QQuickTableViewSectionDragHandler20m_sectionOrientation(
+    QQuickTableViewSectionDragHandler *self) {
+  return self->m_sectionOrientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QQuickTableViewSectionDragHandler::m_sectionOrientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QQuickTableViewSectionDragHandler20m_sectionOrientation(
+    QQuickTableViewSectionDragHandler *self,
+    Qt::Orientation value) {
+  self->m_sectionOrientation = value;
+}
+
+//  reads the data member QPointF
+//      QQuickTableViewSectionDragHandler::m_dragPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_33QQuickTableViewSectionDragHandler11m_dragPoint(
+    QQuickTableViewSectionDragHandler *self) {
+  return &self->m_dragPoint;
+}
+
+//  writes the data member QPointF
+//      QQuickTableViewSectionDragHandler::m_dragPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QQuickTableViewSectionDragHandler11m_dragPoint(
+    QQuickTableViewSectionDragHandler *self,
+    const QPointF *value) {
+  self->m_dragPoint = *value;
+}
+
+//  reads the data member QSizeF QQuickTableViewSectionDragHandler::m_step
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_33QQuickTableViewSectionDragHandler6m_step(
+    QQuickTableViewSectionDragHandler *self) {
+  return &self->m_step;
+}
+
+//  writes the data member QSizeF QQuickTableViewSectionDragHandler::m_step
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QQuickTableViewSectionDragHandler6m_step(
+    QQuickTableViewSectionDragHandler *self,
+    const QSizeF *value) {
+  self->m_step = *value;
+}
+
+#endif  // QT_CONFIG(quick_draganddrop)
+#endif  // QT_CONFIG(quick_tableview)

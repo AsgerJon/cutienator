@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class ObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class ObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::ObjectOffsetStruct yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QV4::Heap::ObjectOffsetStruct yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,9 +100,60 @@ class ObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ObjectOffsetStruct:
+    """
+    Gives a new QV4::Heap::ObjectOffsetStruct made by Qt's copy constructor:
+    a C++ QV4::Heap::ObjectOffsetStruct of its own, which Python owns,
+    holding what this one holds.
+    """
+    return ObjectOffsetStruct(self)
+
+  def __deepcopy__(self, memo: dict) -> ObjectOffsetStruct:
+    """As '__copy__': C++ copies a QV4::Heap::ObjectOffsetStruct whole."""
+    return ObjectOffsetStruct(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::ObjectOffsetStruct::ObjectOffsetStruct()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-objectoffsetstruct.html
+    """
+    #  QV4::Heap::ObjectOffsetStruct::ObjectOffsetStruct()
+    self._noteCreation(ObjectOffsetStruct, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap18ObjectOffsetStructC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ObjectOffsetStruct) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::ObjectOffsetStruct::ObjectOffsetStruct(const
+    QV4::Heap::ObjectOffsetStruct &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-objectoffsetstruct.html
+
+    Parameters
+    ----------
+
+    other : ObjectOffsetStruct
+      Passed on as a value: Qt reads the C++ QV4::Heap::ObjectOffsetStruct,
+      which stays Python's own.
+    """
+    #  QV4::Heap::ObjectOffsetStruct::ObjectOffsetStruct(const
+    #      QV4::Heap::ObjectOffsetStruct &other)
+    self._noteCreation(ObjectOffsetStruct, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap18ObjectOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::ObjectOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

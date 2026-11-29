@@ -3575,3 +3575,293 @@ void ritual_own_ZN17QMainWindowLayout10timerEventEP11QTimerEvent(
 
 #endif  // QT_CONFIG(mainwindow)
 #endif  // QT_CONFIG(mainwindow)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mainwindow)
+#if QT_CONFIG(mainwindow)
+#include <QtCore/qlist.h>
+
+//  reads the data member QMainWindowLayoutState
+//      QMainWindowLayout::layoutState
+extern "C" Q_DECL_EXPORT
+QMainWindowLayoutState *ritual_get_17QMainWindowLayout11layoutState(
+    QMainWindowLayout *self) {
+  return &self->layoutState;
+}
+
+//  writes the data member QMainWindowLayoutState
+//      QMainWindowLayout::layoutState
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout11layoutState(
+    QMainWindowLayout *self,
+    const QMainWindowLayoutState *value) {
+  self->layoutState = *value;
+}
+
+//  reads the data member QMainWindowLayoutState
+//      QMainWindowLayout::savedState
+extern "C" Q_DECL_EXPORT
+QMainWindowLayoutState *ritual_get_17QMainWindowLayout10savedState(
+    QMainWindowLayout *self) {
+  return &self->savedState;
+}
+
+//  writes the data member QMainWindowLayoutState
+//      QMainWindowLayout::savedState
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout10savedState(
+    QMainWindowLayout *self,
+    const QMainWindowLayoutState *value) {
+  self->savedState = *value;
+}
+
+//  reads the data member QMainWindow::DockOptions
+//      QMainWindowLayout::dockOptions
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QMainWindowLayout11dockOptions(QMainWindowLayout *self) {
+  return static_cast<int>(self->dockOptions.toInt());
+}
+
+//  writes the data member QMainWindow::DockOptions
+//      QMainWindowLayout::dockOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout11dockOptions(
+    QMainWindowLayout *self,
+    int value) {
+  self->dockOptions = QFlags<QMainWindow::DockOption>::fromInt(value);
+}
+
+//  reads the data member QLayoutItem * QMainWindowLayout::statusbar
+extern "C" Q_DECL_EXPORT
+QLayoutItem *ritual_get_17QMainWindowLayout9statusbar(
+    QMainWindowLayout *self) {
+  return self->statusbar;
+}
+
+//  writes the data member QLayoutItem * QMainWindowLayout::statusbar
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout9statusbar(
+    QMainWindowLayout *self,
+    QLayoutItem *value) {
+  self->statusbar = value;
+}
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(tabbar)
+//  reads the data member bool QMainWindowLayout::_documentMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QMainWindowLayout13_documentMode(QMainWindowLayout *self) {
+  return self->_documentMode;
+}
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(dockwidget)
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(tabbar)
+//  writes the data member bool QMainWindowLayout::_documentMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout13_documentMode(
+    QMainWindowLayout *self,
+    bool value) {
+  self->_documentMode = value;
+}
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(dockwidget)
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(tabbar)
+//  reads the data member bool QMainWindowLayout::verticalTabsEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QMainWindowLayout19verticalTabsEnabled(
+    QMainWindowLayout *self) {
+  return self->verticalTabsEnabled;
+}
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(dockwidget)
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(tabbar)
+//  writes the data member bool QMainWindowLayout::verticalTabsEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout19verticalTabsEnabled(
+    QMainWindowLayout *self,
+    bool value) {
+  self->verticalTabsEnabled = value;
+}
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(dockwidget)
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(tabbar)
+//  reads the data member int QMainWindowLayout::sep
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QMainWindowLayout3sep(QMainWindowLayout *self) {
+  return self->sep;
+}
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(dockwidget)
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(tabbar)
+//  writes the data member int QMainWindowLayout::sep
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout3sep(QMainWindowLayout *self, int value) {
+  self->sep = value;
+}
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(dockwidget)
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(tabbar)
+#if QT_CONFIG(tabwidget)
+//  reads the data member QTabWidget::TabShape QMainWindowLayout::_tabShape
+extern "C" Q_DECL_EXPORT
+QTabWidget::TabShape ritual_get_17QMainWindowLayout9_tabShape(
+    QMainWindowLayout *self) {
+  return self->_tabShape;
+}
+#endif  // QT_CONFIG(tabwidget)
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(dockwidget)
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(tabbar)
+#if QT_CONFIG(tabwidget)
+//  writes the data member QTabWidget::TabShape QMainWindowLayout::_tabShape
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout9_tabShape(
+    QMainWindowLayout *self,
+    QTabWidget::TabShape value) {
+  self->_tabShape = value;
+}
+#endif  // QT_CONFIG(tabwidget)
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(dockwidget)
+
+//  reads the data member QSize QMainWindowLayout::szHint
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_17QMainWindowLayout6szHint(QMainWindowLayout *self) {
+  return &self->szHint;
+}
+
+//  writes the data member QSize QMainWindowLayout::szHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout6szHint(
+    QMainWindowLayout *self,
+    const QSize *value) {
+  self->szHint = *value;
+}
+
+//  reads the data member QSize QMainWindowLayout::minSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_17QMainWindowLayout7minSize(QMainWindowLayout *self) {
+  return &self->minSize;
+}
+
+//  writes the data member QSize QMainWindowLayout::minSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout7minSize(
+    QMainWindowLayout *self,
+    const QSize *value) {
+  self->minSize = *value;
+}
+
+//  reads the data member QList<int> QMainWindowLayout::currentGapPos
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_17QMainWindowLayout13currentGapPos(
+    QMainWindowLayout *self) {
+  return &self->currentGapPos;
+}
+
+//  writes the data member QList<int> QMainWindowLayout::currentGapPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout13currentGapPos(
+    QMainWindowLayout *self,
+    const QList<int> *value) {
+  self->currentGapPos = *value;
+}
+
+//  reads the data member QRect QMainWindowLayout::currentGapRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_17QMainWindowLayout14currentGapRect(
+    QMainWindowLayout *self) {
+  return &self->currentGapRect;
+}
+
+//  writes the data member QRect QMainWindowLayout::currentGapRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout14currentGapRect(
+    QMainWindowLayout *self,
+    const QRect *value) {
+  self->currentGapRect = *value;
+}
+
+//  reads the data member QWidget * QMainWindowLayout::pluggingWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_17QMainWindowLayout14pluggingWidget(
+    QMainWindowLayout *self) {
+  return self->pluggingWidget;
+}
+
+//  writes the data member QWidget * QMainWindowLayout::pluggingWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout14pluggingWidget(
+    QMainWindowLayout *self,
+    QWidget *value) {
+  self->pluggingWidget = value;
+}
+
+//  reads the data member bool QMainWindowLayout::isInApplyState
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QMainWindowLayout14isInApplyState(
+    QMainWindowLayout *self) {
+  return self->isInApplyState;
+}
+
+//  writes the data member bool QMainWindowLayout::isInApplyState
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout14isInApplyState(
+    QMainWindowLayout *self,
+    bool value) {
+  self->isInApplyState = value;
+}
+
+#if QT_CONFIG(draganddrop)
+//  reads the data member QLayoutItem * QMainWindowLayout::draggingWidget
+extern "C" Q_DECL_EXPORT
+QLayoutItem *ritual_get_17QMainWindowLayout14draggingWidget(
+    QMainWindowLayout *self) {
+  return self->draggingWidget;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  writes the data member QLayoutItem * QMainWindowLayout::draggingWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout14draggingWidget(
+    QMainWindowLayout *self,
+    QLayoutItem *value) {
+  self->draggingWidget = value;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+//  reads the data member bool QMainWindowLayout::isInRestoreState
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QMainWindowLayout16isInRestoreState(
+    QMainWindowLayout *self) {
+  return self->isInRestoreState;
+}
+
+//  writes the data member bool QMainWindowLayout::isInRestoreState
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout16isInRestoreState(
+    QMainWindowLayout *self,
+    bool value) {
+  self->isInRestoreState = value;
+}
+
+#endif  // QT_CONFIG(mainwindow)
+#endif  // QT_CONFIG(mainwindow)

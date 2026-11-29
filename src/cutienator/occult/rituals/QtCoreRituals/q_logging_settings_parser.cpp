@@ -307,3 +307,51 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QLoggingSettingsParserD1Ev(QLoggingSettingsParser *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLoggingSettingsParser::QLoggingSettingsParser()
+extern "C" Q_DECL_EXPORT
+QLoggingSettingsParser *ritual_ZN22QLoggingSettingsParserC1Ev() {
+  return new QLoggingSettingsParser();
+}
+
+//  QLoggingSettingsParser::QLoggingSettingsParser(const
+//      QLoggingSettingsParser &other)
+extern "C" Q_DECL_EXPORT
+QLoggingSettingsParser *ritual_ZN22QLoggingSettingsParserC1ERKS_(
+    const QLoggingSettingsParser *other) {
+  return new QLoggingSettingsParser(*other);
+}
+
+//  reads the data member bool QLoggingSettingsParser::m_inRulesSection
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QLoggingSettingsParser16m_inRulesSection(
+    QLoggingSettingsParser *self) {
+  return self->m_inRulesSection;
+}
+
+//  writes the data member bool QLoggingSettingsParser::m_inRulesSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QLoggingSettingsParser16m_inRulesSection(
+    QLoggingSettingsParser *self,
+    bool value) {
+  self->m_inRulesSection = value;
+}
+
+//  reads the data member QList<QLoggingRule> QLoggingSettingsParser::_rules
+extern "C" Q_DECL_EXPORT
+QList<QLoggingRule> *ritual_get_22QLoggingSettingsParser6_rules(
+    QLoggingSettingsParser *self) {
+  return &self->_rules;
+}
+
+//  writes the data member QList<QLoggingRule> QLoggingSettingsParser::_rules
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QLoggingSettingsParser6_rules(
+    QLoggingSettingsParser *self,
+    const QList<QLoggingRule> *value) {
+  self->_rules = *value;
+}

@@ -32,6 +32,11 @@
     ],
     "ritual_drop_QArrayData__std_pair_QArrayData_void": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN10QArrayDataC1Ev": ["address"],
+    "ritual_get_10QArrayData5flags": ["int", "address"],
+    "ritual_set_10QArrayData5flags": ["nothing", "address", "int"],
+    "ritual_get_10QArrayData5alloc": ["long long", "address"],
+    "ritual_set_10QArrayData5alloc": ["nothing", "address", "long long"]
   }
 }

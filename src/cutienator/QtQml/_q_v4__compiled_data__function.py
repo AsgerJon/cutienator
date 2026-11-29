@@ -16,8 +16,11 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,8 +47,10 @@ class Function(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 9 names in all:
   'lineAndStatementNumberOffset', 'labelInfosOffset', 'formalsTable',
   'lineAndStatementNumberTable', 'formalsBegin', 'formalsEnd', 'code',
-  'calculateSize', 'align'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'calculateSize', 'align'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QV4::CompiledData::Function that
+  Python can read are attributes, 4 in all: 'returnType', 'location',
+  'flags', 'padding1'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -173,12 +178,68 @@ class Function(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::CompiledData::Function, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  returnType = Field()
+  location = Field()
+  flags = Field()
+  padding1 = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @returnType.GET
+  def _getReturnType(self) -> QV4.CompiledData.ParameterType:
+    """
+    Reads Qt's data member 'QV4::CompiledData::ParameterType
+    QV4::CompiledData::Function::returnType' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::CompiledData::Function. It keeps this object alive while it is held.
+    """
+    #  reads the data member ParameterType
+    #      QV4::CompiledData::Function::returnType
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData8Function10returnType',
+    )
+    return QV4.CompiledData.ParameterType._cuteInside(address, self)
+
+  @location.GET
+  def _getLocation(self) -> QV4.CompiledData.Location:
+    """
+    Reads Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Function::location' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::CompiledData::Function. It keeps this object alive while it is held.
+    """
+    #  reads the data member Location QV4::CompiledData::Function::location
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData8Function8location',
+    )
+    return QV4.CompiledData.Location._cuteInside(address, self)
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QV4::CompiledData::Function::flags'.
+    """
+    #  reads the data member quint8 QV4::CompiledData::Function::flags
+    return self.uglySide.call('ritual_get_3QV412CompiledData8Function5flags')
+
+  @padding1.GET
+  def _getPadding1(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QV4::CompiledData::Function::padding1'.
+    """
+    #  reads the data member quint8 QV4::CompiledData::Function::padding1
+    return self.uglySide.call(
+        'ritual_get_3QV412CompiledData8Function8padding1',
+    )
 
   def lineAndStatementNumberOffset(self) -> int:
     """
@@ -319,6 +380,62 @@ class Function(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @returnType.SET
+  def _setReturnType(self, value: QV4.CompiledData.ParameterType) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::ParameterType
+    QV4::CompiledData::Function::returnType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.ParameterType):
+      raise TypeException(
+          'returnType', value, QV4.CompiledData.ParameterType)
+    #  writes the data member ParameterType
+    #      QV4::CompiledData::Function::returnType
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData8Function10returnType',
+        self._valueOf(value),
+    )
+
+  @location.SET
+  def _setLocation(self, value: QV4.CompiledData.Location) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Function::location'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.Location):
+      raise TypeException('location', value, QV4.CompiledData.Location)
+    #  writes the data member Location QV4::CompiledData::Function::location
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData8Function8location',
+        self._valueOf(value),
+    )
+
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QV4::CompiledData::Function::flags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member quint8 QV4::CompiledData::Function::flags
+    self.uglySide.call('ritual_set_3QV412CompiledData8Function5flags', value)
+
+  @padding1.SET
+  def _setPadding1(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QV4::CompiledData::Function::padding1'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('padding1', value, int)
+    #  writes the data member quint8 QV4::CompiledData::Function::padding1
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData8Function8padding1', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,9 +444,58 @@ class Function(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Function:
+    """
+    Gives a new QV4::CompiledData::Function made by Qt's copy constructor: a
+    C++ QV4::CompiledData::Function of its own, which Python owns, holding
+    what this one holds.
+    """
+    return Function(self)
+
+  def __deepcopy__(self, memo: dict) -> Function:
+    """As '__copy__': C++ copies a QV4::CompiledData::Function whole."""
+    return Function(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CompiledData::Function::Function()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-function.html#Function
+    """
+    #  QV4::CompiledData::Function::Function()
+    self._noteCreation(Function, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData8FunctionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Function) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::Function::Function(const QV4::CompiledData::Function
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-function.html#Function
+
+    Parameters
+    ----------
+
+    other : Function
+      Passed on as a value: Qt reads the C++ QV4::CompiledData::Function,
+      which stays Python's own.
+    """
+    #  QV4::CompiledData::Function::Function(const
+    #      QV4::CompiledData::Function &other)
+    self._noteCreation(Function, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData8FunctionC1ERKS1_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

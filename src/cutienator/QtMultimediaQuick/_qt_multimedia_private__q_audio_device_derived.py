@@ -15,6 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtMultimedia import QAudioDevice
 
 
@@ -36,9 +40,8 @@ class QAudioDeviceDerived(QAudioDevice):
   What exists
   -----------
 
-  No function of Qt's QtMultimediaPrivate::QAudioDeviceDerived yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QtMultimediaPrivate::QAudioDeviceDerived yet. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,7 +54,7 @@ class QAudioDeviceDerived(QAudioDevice):
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 3 not a gap.
+  3 of the 6 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -111,9 +114,61 @@ class QAudioDeviceDerived(QAudioDevice):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAudioDeviceDerived:
+    """
+    Gives a new QtMultimediaPrivate::QAudioDeviceDerived made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::QAudioDeviceDerived of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QAudioDeviceDerived(self)
+
+  def __deepcopy__(self, memo: dict) -> QAudioDeviceDerived:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::QAudioDeviceDerived whole."""
+    return QAudioDeviceDerived(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QAudioDeviceDerived::QAudioDeviceDerived()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qaudiodevicederived.html
+    """
+    #  QtMultimediaPrivate::QAudioDeviceDerived::QAudioDeviceDerived()
+    self._noteCreation(QAudioDeviceDerived, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate19QAudioDeviceDerivedC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAudioDeviceDerived) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QAudioDeviceDerived::QAudioDeviceDerived(const
+    QtMultimediaPrivate::QAudioDeviceDerived &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qaudiodevicederived.html
+
+    Parameters
+    ----------
+
+    other : QAudioDeviceDerived
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::QAudioDeviceDerived, which stays Python's own.
+    """
+    #  QtMultimediaPrivate::QAudioDeviceDerived::QAudioDeviceDerived(const
+    #      QtMultimediaPrivate::QAudioDeviceDerived &other)
+    self._noteCreation(QAudioDeviceDerived, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate19QAudioDeviceDerivedC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

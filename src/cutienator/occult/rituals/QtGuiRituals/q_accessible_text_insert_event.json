@@ -19,6 +19,14 @@
     ],
     "ritual_take_QAccessibleTextInsertEvent": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_26QAccessibleTextInsertEvent10m_position": ["int", "address"],
+    "ritual_set_26QAccessibleTextInsertEvent10m_position": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QAccessibleTextInsertEvent6m_text": ["text", "address"],
+    "ritual_set_26QAccessibleTextInsertEvent6m_text": [
+      "nothing", "address", "text"
     ]
   }
 }

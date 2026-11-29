@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class sockaddr_l2(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class sockaddr_l2(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's sockaddr_l2 yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's sockaddr_l2 yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's sockaddr_l2 that Python can read
+  are attributes, 4 in all: 'l2_family', 'l2_psm', 'l2_cid',
+  'l2_bdaddr_type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +81,15 @@ class sockaddr_l2(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's sockaddr_l2, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  l2_family = Field()
+  l2_psm = Field()
+  l2_cid = Field()
+  l2_bdaddr_type = Field()
 
   #  Virtual Variables
 
@@ -80,9 +97,85 @@ class sockaddr_l2(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @l2_family.GET
+  def _getL2_family(self) -> int:
+    """
+    Reads Qt's data member 'sa_family_t sockaddr_l2::l2_family'.
+    """
+    #  reads the data member sa_family_t sockaddr_l2::l2_family
+    return self.uglySide.call('ritual_get_11sockaddr_l29l2_family')
+
+  @l2_psm.GET
+  def _getL2_psm(self) -> int:
+    """
+    Reads Qt's data member 'unsigned short sockaddr_l2::l2_psm'.
+    """
+    #  reads the data member unsigned short sockaddr_l2::l2_psm
+    return self.uglySide.call('ritual_get_11sockaddr_l26l2_psm')
+
+  @l2_cid.GET
+  def _getL2_cid(self) -> int:
+    """
+    Reads Qt's data member 'unsigned short sockaddr_l2::l2_cid'.
+    """
+    #  reads the data member unsigned short sockaddr_l2::l2_cid
+    return self.uglySide.call('ritual_get_11sockaddr_l26l2_cid')
+
+  @l2_bdaddr_type.GET
+  def _getL2_bdaddr_type(self) -> int:
+    """
+    Reads Qt's data member 'quint8 sockaddr_l2::l2_bdaddr_type'.
+    """
+    #  reads the data member quint8 sockaddr_l2::l2_bdaddr_type
+    return self.uglySide.call('ritual_get_11sockaddr_l214l2_bdaddr_type')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @l2_family.SET
+  def _setL2_family(self, value: int) -> None:
+    """
+    Writes Qt's data member 'sa_family_t sockaddr_l2::l2_family'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('l2_family', value, int)
+    #  writes the data member sa_family_t sockaddr_l2::l2_family
+    self.uglySide.call('ritual_set_11sockaddr_l29l2_family', value)
+
+  @l2_psm.SET
+  def _setL2_psm(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned short sockaddr_l2::l2_psm'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('l2_psm', value, int)
+    #  writes the data member unsigned short sockaddr_l2::l2_psm
+    self.uglySide.call('ritual_set_11sockaddr_l26l2_psm', value)
+
+  @l2_cid.SET
+  def _setL2_cid(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned short sockaddr_l2::l2_cid'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('l2_cid', value, int)
+    #  writes the data member unsigned short sockaddr_l2::l2_cid
+    self.uglySide.call('ritual_set_11sockaddr_l26l2_cid', value)
+
+  @l2_bdaddr_type.SET
+  def _setL2_bdaddr_type(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 sockaddr_l2::l2_bdaddr_type'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('l2_bdaddr_type', value, int)
+    #  writes the data member quint8 sockaddr_l2::l2_bdaddr_type
+    self.uglySide.call('ritual_set_11sockaddr_l214l2_bdaddr_type', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,9 +185,53 @@ class sockaddr_l2(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> sockaddr_l2:
+    """
+    Gives a new sockaddr_l2 made by Qt's copy constructor: a C++ sockaddr_l2
+    of its own, which Python owns, holding what this one holds.
+    """
+    return sockaddr_l2(self)
+
+  def __deepcopy__(self, memo: dict) -> sockaddr_l2:
+    """As '__copy__': C++ copies a sockaddr_l2 whole."""
+    return sockaddr_l2(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'sockaddr_l2::sockaddr_l2()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/sockaddr_l2.html#sockaddr_l2
+    """
+    #  sockaddr_l2::sockaddr_l2()
+    self._noteCreation(sockaddr_l2, lambda: Rituals.call(
+        'ritual_ZN11sockaddr_l2C1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: sockaddr_l2) -> None:
+    """
+    Notes what was given, for Qt's 'sockaddr_l2::sockaddr_l2(const
+    sockaddr_l2 &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/sockaddr_l2.html#sockaddr_l2
+
+    Parameters
+    ----------
+
+    other : sockaddr_l2
+      Passed on as a value: Qt reads the C++ sockaddr_l2, which stays
+      Python's own.
+    """
+    #  sockaddr_l2::sockaddr_l2(const sockaddr_l2 &other)
+    self._noteCreation(sockaddr_l2, lambda: Rituals.call(
+        'ritual_ZN11sockaddr_l2C1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

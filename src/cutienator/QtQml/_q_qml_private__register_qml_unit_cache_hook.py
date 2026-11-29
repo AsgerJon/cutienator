@@ -9,7 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class RegisterQmlUnitCacheHook(CuteMixin, metaclass=MetaCute):
@@ -25,9 +31,10 @@ class RegisterQmlUnitCacheHook(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlPrivate::RegisterQmlUnitCacheHook yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QQmlPrivate::RegisterQmlUnitCacheHook yet. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlPrivate::RegisterQmlUnitCacheHook that Python can read are attributes,
+  1 in all: 'structVersion'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -36,6 +43,9 @@ class RegisterQmlUnitCacheHook(CuteMixin, metaclass=MetaCute):
     'QQmlPrivate::RegisterQmlUnitCacheHook::~RegisterQmlUnitCacheHook()': the
     destructor: Python removes its C++ QQmlPrivate::RegisterQmlUnitCacheHook
     by it, and has no other use for it.
+  - Qt's 'reads the data member QmlUnitCacheLookupFunction
+    QQmlPrivate::RegisterQmlUnitCacheHook::lookupCachedQmlUnit': gives a type
+    Python has no way to take yet.
 
   What to expect
   --------------
@@ -74,6 +84,13 @@ class RegisterQmlUnitCacheHook(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPrivate::RegisterQmlUnitCacheHook, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  structVersion = Field()
 
   #  Virtual Variables
 
@@ -81,9 +98,37 @@ class RegisterQmlUnitCacheHook(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @structVersion.GET
+  def _getStructVersion(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlPrivate::RegisterQmlUnitCacheHook::structVersion'.
+    """
+    #  reads the data member int
+    #      QQmlPrivate::RegisterQmlUnitCacheHook::structVersion
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate24RegisterQmlUnitCacheHook13structVersion',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @structVersion.SET
+  def _setStructVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQmlPrivate::RegisterQmlUnitCacheHook::structVersion'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('structVersion', value, int)
+    #  writes the data member int
+    #      QQmlPrivate::RegisterQmlUnitCacheHook::structVersion
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate24RegisterQmlUnitCacheHook13structVersion',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +138,61 @@ class RegisterQmlUnitCacheHook(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> RegisterQmlUnitCacheHook:
+    """
+    Gives a new QQmlPrivate::RegisterQmlUnitCacheHook made by Qt's copy
+    constructor: a C++ QQmlPrivate::RegisterQmlUnitCacheHook of its own,
+    which Python owns, holding what this one holds.
+    """
+    return RegisterQmlUnitCacheHook(self)
+
+  def __deepcopy__(self, memo: dict) -> RegisterQmlUnitCacheHook:
+    """As '__copy__': C++ copies a QQmlPrivate::RegisterQmlUnitCacheHook whole."""
+    return RegisterQmlUnitCacheHook(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::RegisterQmlUnitCacheHook::RegisterQmlUnitCacheHook()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-registerqmlunitcachehook.html
+    """
+    #  QQmlPrivate::RegisterQmlUnitCacheHook::RegisterQmlUnitCacheHook()
+    self._noteCreation(RegisterQmlUnitCacheHook, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate24RegisterQmlUnitCacheHookC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RegisterQmlUnitCacheHook) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::RegisterQmlUnitCacheHook::RegisterQmlUnitCacheHook(const
+    QQmlPrivate::RegisterQmlUnitCacheHook &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-registerqmlunitcachehook.html
+
+    Parameters
+    ----------
+
+    other : RegisterQmlUnitCacheHook
+      Passed on as a value: Qt reads the C++
+      QQmlPrivate::RegisterQmlUnitCacheHook, which stays Python's own.
+    """
+    #  QQmlPrivate::RegisterQmlUnitCacheHook::RegisterQmlUnitCacheHook(const
+    #      QQmlPrivate::RegisterQmlUnitCacheHook &other)
+    self._noteCreation(RegisterQmlUnitCacheHook, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate24RegisterQmlUnitCacheHookC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,6 +20,7 @@
     "ritual_own_ZNK18QTriangleMeshShape9shapeTypeEv": ["int", "address"],
     "ritual_own_ZNK18QTriangleMeshShape13isStaticShapeEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_ZN18QTriangleMeshShapeC1Ev": ["address"]
   }
 }

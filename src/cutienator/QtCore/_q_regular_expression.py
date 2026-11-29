@@ -691,6 +691,18 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRegularExpression:
+    """
+    Gives a new QRegularExpression made by Qt's copy constructor: a C++
+    QRegularExpression of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRegularExpression(self)
+
+  def __deepcopy__(self, memo: dict) -> QRegularExpression:
+    """As '__copy__': C++ copies a QRegularExpression whole."""
+    return QRegularExpression(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QRegularExpression) -> bool:
     """

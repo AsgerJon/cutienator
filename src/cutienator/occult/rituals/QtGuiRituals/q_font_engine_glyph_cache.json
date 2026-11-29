@@ -11,6 +11,19 @@
     "ritual_ZN21QFontEngineGlyphCacheD1Ev": ["nothing", "address"],
     "ritual_ZNK21QFontEngineGlyphCache11glyphFormatEv": ["int", "address"],
     "ritual_ZNK21QFontEngineGlyphCache9transformEv": ["address", "address"],
-    "ritual_ZNK21QFontEngineGlyphCache5colorEv": ["address", "address"]
+    "ritual_ZNK21QFontEngineGlyphCache5colorEv": ["address", "address"],
+    "ritual_ZN21QFontEngineGlyphCacheC1ERKS_": ["address", "address"],
+    "ritual_get_21QFontEngineGlyphCache8m_format": ["int", "address"],
+    "ritual_set_21QFontEngineGlyphCache8m_format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QFontEngineGlyphCache11m_transform": ["address", "address"],
+    "ritual_set_21QFontEngineGlyphCache11m_transform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QFontEngineGlyphCache7m_color": ["address", "address"],
+    "ritual_set_21QFontEngineGlyphCache7m_color": [
+      "nothing", "address", "address"
+    ]
   }
 }

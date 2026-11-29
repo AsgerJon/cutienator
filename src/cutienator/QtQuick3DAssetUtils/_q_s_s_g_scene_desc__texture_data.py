@@ -15,8 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -52,7 +55,9 @@ class TextureData(QSSGSceneDesc.Node):
   -----------
 
   No function of Qt's QSSGSceneDesc::TextureData yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGSceneDesc::TextureData that Python can read are attributes, 4 in all:
+  'data', 'sz', 'fmt', 'flgs'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,6 +115,15 @@ class TextureData(QSSGSceneDesc.Node):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGSceneDesc::TextureData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  data = Field()
+  sz = Field()
+  fmt = Field()
+  flgs = Field()
 
   #  Virtual Variables
 
@@ -117,9 +131,115 @@ class TextureData(QSSGSceneDesc.Node):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @data.GET
+  def _getData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGSceneDesc::TextureData::data' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGSceneDesc::TextureData. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray QSSGSceneDesc::TextureData::data
+    address = self.uglySide.call(
+        'ritual_get_13QSSGSceneDesc11TextureData4data',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @sz.GET
+  def _getSz(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSSGSceneDesc::TextureData::sz' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGSceneDesc::TextureData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSize QSSGSceneDesc::TextureData::sz
+    address = self.uglySide.call(
+        'ritual_get_13QSSGSceneDesc11TextureData2sz',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @fmt.GET
+  def _getFmt(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGSceneDesc::TextureData::fmt' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGSceneDesc::TextureData. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray QSSGSceneDesc::TextureData::fmt
+    address = self.uglySide.call(
+        'ritual_get_13QSSGSceneDesc11TextureData3fmt',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @flgs.GET
+  def _getFlgs(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QSSGSceneDesc::TextureData::flgs'.
+    """
+    #  reads the data member quint8 QSSGSceneDesc::TextureData::flgs
+    return self.uglySide.call('ritual_get_13QSSGSceneDesc11TextureData4flgs')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.SET
+  def _setData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGSceneDesc::TextureData::data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('data', value, QByteArray)
+    #  writes the data member QByteArray QSSGSceneDesc::TextureData::data
+    self.uglySide.call(
+        'ritual_set_13QSSGSceneDesc11TextureData4data', self._valueOf(value),
+    )
+
+  @sz.SET
+  def _setSz(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSSGSceneDesc::TextureData::sz'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('sz', value, QSize)
+    #  writes the data member QSize QSSGSceneDesc::TextureData::sz
+    self.uglySide.call(
+        'ritual_set_13QSSGSceneDesc11TextureData2sz', self._valueOf(value),
+    )
+
+  @fmt.SET
+  def _setFmt(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGSceneDesc::TextureData::fmt'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('fmt', value, QByteArray)
+    #  writes the data member QByteArray QSSGSceneDesc::TextureData::fmt
+    self.uglySide.call(
+        'ritual_set_13QSSGSceneDesc11TextureData3fmt', self._valueOf(value),
+    )
+
+  @flgs.SET
+  def _setFlgs(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QSSGSceneDesc::TextureData::flgs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flgs', value, int)
+    #  writes the data member quint8 QSSGSceneDesc::TextureData::flgs
+    self.uglySide.call('ritual_set_13QSSGSceneDesc11TextureData4flgs', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -128,6 +248,18 @@ class TextureData(QSSGSceneDesc.Node):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> TextureData:
+    """
+    Gives a new QSSGSceneDesc::TextureData made by Qt's copy constructor: a
+    C++ QSSGSceneDesc::TextureData of its own, which Python owns, holding
+    what this one holds.
+    """
+    return TextureData(self)
+
+  def __deepcopy__(self, memo: dict) -> TextureData:
+    """As '__copy__': C++ copies a QSSGSceneDesc::TextureData whole."""
+    return TextureData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,6 +317,30 @@ class TextureData(QSSGSceneDesc.Node):
         '_',
         self._valueOf(textureData), self._valueOf(size),
         self._valueOf(format), flags, self._valueOf(name),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: TextureData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGSceneDesc::TextureData::TextureData(const QSSGSceneDesc::TextureData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgscenedesc-texturedata.html#TextureData
+
+    Parameters
+    ----------
+
+    other : TextureData
+      Passed on as a value: Qt reads the C++ QSSGSceneDesc::TextureData,
+      which stays Python's own.
+    """
+    #  QSSGSceneDesc::TextureData::TextureData(const
+    #      QSSGSceneDesc::TextureData &other)
+    self._noteCreation(TextureData, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc11TextureDataC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

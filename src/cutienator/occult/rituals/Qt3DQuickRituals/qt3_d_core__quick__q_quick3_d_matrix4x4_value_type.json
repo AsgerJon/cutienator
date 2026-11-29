@@ -169,6 +169,16 @@
     ],
     "ritual_ZN8Qt3DCore5Quick26QQuick3DMatrix4x4ValueTypeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN8Qt3DCore5Quick26QQuick3DMatrix4x4ValueTypeC1Ev": ["address"],
+    "ritual_ZN8Qt3DCore5Quick26QQuick3DMatrix4x4ValueTypeC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_8Qt3DCore5Quick26QQuick3DMatrix4x4ValueType1v": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore5Quick26QQuick3DMatrix4x4ValueType1v": [
+      "nothing", "address", "address"
     ]
   }
 }

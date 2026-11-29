@@ -294,6 +294,17 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoMapType:
+    """
+    Gives a new QGeoMapType made by Qt's copy constructor: a C++ QGeoMapType
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QGeoMapType(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoMapType:
+    """As '__copy__': C++ copies a QGeoMapType whole."""
+    return QGeoMapType(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGeoMapType) -> bool:
     """

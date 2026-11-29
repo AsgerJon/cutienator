@@ -37,6 +37,12 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate21WindowSystemEventList6removeEPKNS_17WindowSystemEventE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate21WindowSystemEventList4impl": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate21WindowSystemEventList4impl": [
+      "nothing", "address", "address"
     ]
   }
 }

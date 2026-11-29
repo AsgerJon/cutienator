@@ -39,3 +39,24 @@ void ritual_ZN14CppQListBoxSetD1Ev(CppQListBoxSet *self) {
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_boxplot_chart)
+
+//  CppQListBoxSet::CppQListBoxSet()
+extern "C" Q_DECL_EXPORT
+CppQListBoxSet *ritual_ZN14CppQListBoxSetC1Ev() {
+  return new CppQListBoxSet();
+}
+
+//  CppQListBoxSet::CppQListBoxSet(const CppQListBoxSet &other)
+extern "C" Q_DECL_EXPORT
+CppQListBoxSet *ritual_ZN14CppQListBoxSetC1ERKS_(
+    const CppQListBoxSet *other) {
+  return new CppQListBoxSet(*other);
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

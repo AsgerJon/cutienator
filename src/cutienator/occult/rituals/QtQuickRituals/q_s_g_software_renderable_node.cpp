@@ -226,3 +226,175 @@ void ritual_list_drop_QSGSoftwareRenderableNode_ptr(
     QList<QSGSoftwareRenderableNode *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGSoftwareRenderableNode::QSGSoftwareRenderableNode(const
+//      QSGSoftwareRenderableNode &other)
+extern "C" Q_DECL_EXPORT
+QSGSoftwareRenderableNode *ritual_ZN25QSGSoftwareRenderableNodeC1ERKS_(
+    const QSGSoftwareRenderableNode *other) {
+  return new QSGSoftwareRenderableNode(*other);
+}
+
+//  reads the data member const NodeType
+//      QSGSoftwareRenderableNode::m_nodeType
+extern "C" Q_DECL_EXPORT
+QSGSoftwareRenderableNode::NodeType ritual_get_25QSGSoftwareRenderableNode10m_nodeType(
+    QSGSoftwareRenderableNode *self) {
+  return self->m_nodeType;
+}
+
+//  reads the data member bool QSGSoftwareRenderableNode::m_isOpaque
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QSGSoftwareRenderableNode10m_isOpaque(
+    QSGSoftwareRenderableNode *self) {
+  return self->m_isOpaque;
+}
+
+//  writes the data member bool QSGSoftwareRenderableNode::m_isOpaque
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGSoftwareRenderableNode10m_isOpaque(
+    QSGSoftwareRenderableNode *self,
+    bool value) {
+  self->m_isOpaque = value;
+}
+
+//  reads the data member bool QSGSoftwareRenderableNode::m_isDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QSGSoftwareRenderableNode9m_isDirty(
+    QSGSoftwareRenderableNode *self) {
+  return self->m_isDirty;
+}
+
+//  writes the data member bool QSGSoftwareRenderableNode::m_isDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGSoftwareRenderableNode9m_isDirty(
+    QSGSoftwareRenderableNode *self,
+    bool value) {
+  self->m_isDirty = value;
+}
+
+//  reads the data member QRegion QSGSoftwareRenderableNode::m_dirtyRegion
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_25QSGSoftwareRenderableNode13m_dirtyRegion(
+    QSGSoftwareRenderableNode *self) {
+  return &self->m_dirtyRegion;
+}
+
+//  writes the data member QRegion QSGSoftwareRenderableNode::m_dirtyRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGSoftwareRenderableNode13m_dirtyRegion(
+    QSGSoftwareRenderableNode *self,
+    const QRegion *value) {
+  self->m_dirtyRegion = *value;
+}
+
+//  reads the data member QRegion
+//      QSGSoftwareRenderableNode::m_previousDirtyRegion
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_25QSGSoftwareRenderableNode21m_previousDirtyRegion(
+    QSGSoftwareRenderableNode *self) {
+  return &self->m_previousDirtyRegion;
+}
+
+//  writes the data member QRegion
+//      QSGSoftwareRenderableNode::m_previousDirtyRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGSoftwareRenderableNode21m_previousDirtyRegion(
+    QSGSoftwareRenderableNode *self,
+    const QRegion *value) {
+  self->m_previousDirtyRegion = *value;
+}
+
+//  reads the data member QTransform QSGSoftwareRenderableNode::m_transform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_25QSGSoftwareRenderableNode11m_transform(
+    QSGSoftwareRenderableNode *self) {
+  return &self->m_transform;
+}
+
+//  writes the data member QTransform QSGSoftwareRenderableNode::m_transform
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGSoftwareRenderableNode11m_transform(
+    QSGSoftwareRenderableNode *self,
+    const QTransform *value) {
+  self->m_transform = *value;
+}
+
+//  reads the data member QRegion QSGSoftwareRenderableNode::m_clipRegion
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_25QSGSoftwareRenderableNode12m_clipRegion(
+    QSGSoftwareRenderableNode *self) {
+  return &self->m_clipRegion;
+}
+
+//  writes the data member QRegion QSGSoftwareRenderableNode::m_clipRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGSoftwareRenderableNode12m_clipRegion(
+    QSGSoftwareRenderableNode *self,
+    const QRegion *value) {
+  self->m_clipRegion = *value;
+}
+
+//  reads the data member bool QSGSoftwareRenderableNode::m_hasClipRegion
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QSGSoftwareRenderableNode15m_hasClipRegion(
+    QSGSoftwareRenderableNode *self) {
+  return self->m_hasClipRegion;
+}
+
+//  writes the data member bool QSGSoftwareRenderableNode::m_hasClipRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGSoftwareRenderableNode15m_hasClipRegion(
+    QSGSoftwareRenderableNode *self,
+    bool value) {
+  self->m_hasClipRegion = value;
+}
+
+//  reads the data member float QSGSoftwareRenderableNode::m_opacity
+extern "C" Q_DECL_EXPORT
+float ritual_get_25QSGSoftwareRenderableNode9m_opacity(
+    QSGSoftwareRenderableNode *self) {
+  return self->m_opacity;
+}
+
+//  writes the data member float QSGSoftwareRenderableNode::m_opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGSoftwareRenderableNode9m_opacity(
+    QSGSoftwareRenderableNode *self,
+    float value) {
+  self->m_opacity = value;
+}
+
+//  reads the data member QRect QSGSoftwareRenderableNode::m_boundingRectMin
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_25QSGSoftwareRenderableNode17m_boundingRectMin(
+    QSGSoftwareRenderableNode *self) {
+  return &self->m_boundingRectMin;
+}
+
+//  writes the data member QRect QSGSoftwareRenderableNode::m_boundingRectMin
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGSoftwareRenderableNode17m_boundingRectMin(
+    QSGSoftwareRenderableNode *self,
+    const QRect *value) {
+  self->m_boundingRectMin = *value;
+}
+
+//  reads the data member QRect QSGSoftwareRenderableNode::m_boundingRectMax
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_25QSGSoftwareRenderableNode17m_boundingRectMax(
+    QSGSoftwareRenderableNode *self) {
+  return &self->m_boundingRectMax;
+}
+
+//  writes the data member QRect QSGSoftwareRenderableNode::m_boundingRectMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGSoftwareRenderableNode17m_boundingRectMax(
+    QSGSoftwareRenderableNode *self,
+    const QRect *value) {
+  self->m_boundingRectMax = *value;
+}

@@ -14,6 +14,12 @@
     ],
     "ritual_ZN8Qt3DCore5Quick23QQmlAspectEnginePrivate18_q_continueExecuteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_8Qt3DCore5Quick23QQmlAspectEnginePrivate11m_component": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore5Quick23QQmlAspectEnginePrivate11m_component": [
+      "nothing", "address", "address"
     ]
   }
 }

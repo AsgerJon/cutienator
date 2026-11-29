@@ -69,3 +69,15 @@ const QPlaceProposedSearchResultPrivate *ritual_ZNK26QPlaceProposedSearchResult6
     const QPlaceProposedSearchResult *self) {
   return self->d_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlaceProposedSearchResult::QPlaceProposedSearchResult(const
+//      QPlaceProposedSearchResult &other)
+extern "C" Q_DECL_EXPORT
+QPlaceProposedSearchResult *ritual_ZN26QPlaceProposedSearchResultC1ERKS_(
+    const QPlaceProposedSearchResult *other) {
+  return new QPlaceProposedSearchResult(*other);
+}

@@ -133,3 +133,24 @@ bool ritual_take_Qt3DAnimation_QAbstractAnimationClipPrivate(
     void *call) {
   return static_cast<CuteQt3DAnimation_QAbstractAnimationClipPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float
+//      Qt3DAnimation::QAbstractAnimationClipPrivate::m_duration
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation29QAbstractAnimationClipPrivate10m_duration(
+    Qt3DAnimation::QAbstractAnimationClipPrivate *self) {
+  return self->m_duration;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QAbstractAnimationClipPrivate::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation29QAbstractAnimationClipPrivate10m_duration(
+    Qt3DAnimation::QAbstractAnimationClipPrivate *self,
+    float value) {
+  self->m_duration = value;
+}

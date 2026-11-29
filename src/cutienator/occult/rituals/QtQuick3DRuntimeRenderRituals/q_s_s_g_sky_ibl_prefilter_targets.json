@@ -5,6 +5,20 @@
     "ymaterialmanager_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN26QSSGSkyIblPrefilterTargetsD1Ev": ["nothing", "address"]
+    "ritual_ZN26QSSGSkyIblPrefilterTargetsD1Ev": ["nothing", "address"],
+    "ritual_ZN26QSSGSkyIblPrefilterTargetsC1Ev": ["address"],
+    "ritual_ZN26QSSGSkyIblPrefilterTargetsC1ERKS_": ["address", "address"],
+    "ritual_get_26QSSGSkyIblPrefilterTargets11mipmapCount": [
+      "int", "address"
+    ],
+    "ritual_set_26QSSGSkyIblPrefilterTargets11mipmapCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QSSGSkyIblPrefilterTargets14renderPassDesc": [
+      "address", "address"
+    ],
+    "ritual_set_26QSSGSkyIblPrefilterTargets14renderPassDesc": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -26,3 +26,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QPickEventForeignD1Ev(QPickEventForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPickEventForeign::QPickEventForeign()
+extern "C" Q_DECL_EXPORT
+QPickEventForeign *ritual_ZN17QPickEventForeignC1Ev() {
+  return new QPickEventForeign();
+}
+
+//  QPickEventForeign::QPickEventForeign(const QPickEventForeign &other)
+extern "C" Q_DECL_EXPORT
+QPickEventForeign *ritual_ZN17QPickEventForeignC1ERKS_(
+    const QPickEventForeign *other) {
+  return new QPickEventForeign(*other);
+}

@@ -82,3 +82,41 @@ bool ritual_take_Qt3DRender_QRasterModePrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QRasterModePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRasterMode::RasterMode
+//      Qt3DRender::QRasterModePrivate::m_rasterMode
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRasterMode::RasterMode ritual_get_10Qt3DRender18QRasterModePrivate12m_rasterMode(
+    Qt3DRender::QRasterModePrivate *self) {
+  return self->m_rasterMode;
+}
+
+//  writes the data member QRasterMode::RasterMode
+//      Qt3DRender::QRasterModePrivate::m_rasterMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QRasterModePrivate12m_rasterMode(
+    Qt3DRender::QRasterModePrivate *self,
+    Qt3DRender::QRasterMode::RasterMode value) {
+  self->m_rasterMode = value;
+}
+
+//  reads the data member QRasterMode::FaceMode
+//      Qt3DRender::QRasterModePrivate::m_faceMode
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRasterMode::FaceMode ritual_get_10Qt3DRender18QRasterModePrivate10m_faceMode(
+    Qt3DRender::QRasterModePrivate *self) {
+  return self->m_faceMode;
+}
+
+//  writes the data member QRasterMode::FaceMode
+//      Qt3DRender::QRasterModePrivate::m_faceMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QRasterModePrivate10m_faceMode(
+    Qt3DRender::QRasterModePrivate *self,
+    Qt3DRender::QRasterMode::FaceMode value) {
+  self->m_faceMode = value;
+}

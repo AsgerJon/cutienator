@@ -179,3 +179,135 @@ void ritual_ZN29QQuick3DParticleSystemLogging9resetDataEv(
     QQuick3DParticleSystemLogging *self) {
   self->resetData();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member int
+//      QQuick3DParticleSystemLogging::m_loggingInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QQuick3DParticleSystemLogging17m_loggingInterval(
+    QQuick3DParticleSystemLogging *self) {
+  return self->m_loggingInterval;
+}
+
+//  writes the data member int
+//      QQuick3DParticleSystemLogging::m_loggingInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleSystemLogging17m_loggingInterval(
+    QQuick3DParticleSystemLogging *self,
+    int value) {
+  self->m_loggingInterval = value;
+}
+
+//  reads the data member int QQuick3DParticleSystemLogging::m_updates
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QQuick3DParticleSystemLogging9m_updates(
+    QQuick3DParticleSystemLogging *self) {
+  return self->m_updates;
+}
+
+//  writes the data member int QQuick3DParticleSystemLogging::m_updates
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleSystemLogging9m_updates(
+    QQuick3DParticleSystemLogging *self,
+    int value) {
+  self->m_updates = value;
+}
+
+//  reads the data member int QQuick3DParticleSystemLogging::m_particlesMax
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QQuick3DParticleSystemLogging14m_particlesMax(
+    QQuick3DParticleSystemLogging *self) {
+  return self->m_particlesMax;
+}
+
+//  writes the data member int QQuick3DParticleSystemLogging::m_particlesMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleSystemLogging14m_particlesMax(
+    QQuick3DParticleSystemLogging *self,
+    int value) {
+  self->m_particlesMax = value;
+}
+
+//  reads the data member int QQuick3DParticleSystemLogging::m_particlesUsed
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QQuick3DParticleSystemLogging15m_particlesUsed(
+    QQuick3DParticleSystemLogging *self) {
+  return self->m_particlesUsed;
+}
+
+//  writes the data member int QQuick3DParticleSystemLogging::m_particlesUsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleSystemLogging15m_particlesUsed(
+    QQuick3DParticleSystemLogging *self,
+    int value) {
+  self->m_particlesUsed = value;
+}
+
+//  reads the data member float QQuick3DParticleSystemLogging::m_time
+extern "C" Q_DECL_EXPORT
+float ritual_get_29QQuick3DParticleSystemLogging6m_time(
+    QQuick3DParticleSystemLogging *self) {
+  return self->m_time;
+}
+
+//  writes the data member float QQuick3DParticleSystemLogging::m_time
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleSystemLogging6m_time(
+    QQuick3DParticleSystemLogging *self,
+    float value) {
+  self->m_time = value;
+}
+
+//  reads the data member float QQuick3DParticleSystemLogging::m_timeAverage
+extern "C" Q_DECL_EXPORT
+float ritual_get_29QQuick3DParticleSystemLogging13m_timeAverage(
+    QQuick3DParticleSystemLogging *self) {
+  return self->m_timeAverage;
+}
+
+//  writes the data member float QQuick3DParticleSystemLogging::m_timeAverage
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleSystemLogging13m_timeAverage(
+    QQuick3DParticleSystemLogging *self,
+    float value) {
+  self->m_timeAverage = value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleSystemLogging::m_timeDeviation
+extern "C" Q_DECL_EXPORT
+float ritual_get_29QQuick3DParticleSystemLogging15m_timeDeviation(
+    QQuick3DParticleSystemLogging *self) {
+  return self->m_timeDeviation;
+}
+
+//  writes the data member float
+//      QQuick3DParticleSystemLogging::m_timeDeviation
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleSystemLogging15m_timeDeviation(
+    QQuick3DParticleSystemLogging *self,
+    float value) {
+  self->m_timeDeviation = value;
+}
+
+//  reads the data member QList<float>
+//      QQuick3DParticleSystemLogging::m_totalTimesList
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_29QQuick3DParticleSystemLogging16m_totalTimesList(
+    QQuick3DParticleSystemLogging *self) {
+  return &self->m_totalTimesList;
+}
+
+//  writes the data member QList<float>
+//      QQuick3DParticleSystemLogging::m_totalTimesList
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleSystemLogging16m_totalTimesList(
+    QQuick3DParticleSystemLogging *self,
+    const QList<float> *value) {
+  self->m_totalTimesList = *value;
+}

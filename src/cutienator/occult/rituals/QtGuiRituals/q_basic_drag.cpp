@@ -650,3 +650,157 @@ void ritual_own_ZN10QBasicDrag7endDragEv(QBasicDrag *self) {
 
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(draganddrop)
+#if QT_CONFIG(draganddrop)
+
+//  reads the data member QWindow * QBasicDrag::m_sourceWindow
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_10QBasicDrag14m_sourceWindow(QBasicDrag *self) {
+  return self->m_sourceWindow;
+}
+
+//  writes the data member QWindow * QBasicDrag::m_sourceWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBasicDrag14m_sourceWindow(
+    QBasicDrag *self,
+    QWindow *value) {
+  self->m_sourceWindow = value;
+}
+
+#if !defined(QT_NO_CURSOR)
+//  reads the data member bool QBasicDrag::m_dndHasSetOverrideCursor
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QBasicDrag25m_dndHasSetOverrideCursor(QBasicDrag *self) {
+  return self->m_dndHasSetOverrideCursor;
+}
+#endif  // !defined(QT_NO_CURSOR)
+
+#if !defined(QT_NO_CURSOR)
+//  writes the data member bool QBasicDrag::m_dndHasSetOverrideCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBasicDrag25m_dndHasSetOverrideCursor(
+    QBasicDrag *self,
+    bool value) {
+  self->m_dndHasSetOverrideCursor = value;
+}
+#endif  // !defined(QT_NO_CURSOR)
+
+//  reads the data member QEventLoop * QBasicDrag::m_eventLoop
+extern "C" Q_DECL_EXPORT
+QEventLoop *ritual_get_10QBasicDrag11m_eventLoop(QBasicDrag *self) {
+  return self->m_eventLoop;
+}
+
+//  writes the data member QEventLoop * QBasicDrag::m_eventLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBasicDrag11m_eventLoop(
+    QBasicDrag *self,
+    QEventLoop *value) {
+  self->m_eventLoop = value;
+}
+
+//  reads the data member Qt::DropAction QBasicDrag::m_executed_drop_action
+extern "C" Q_DECL_EXPORT
+Qt::DropAction ritual_get_10QBasicDrag22m_executed_drop_action(
+    QBasicDrag *self) {
+  return self->m_executed_drop_action;
+}
+
+//  writes the data member Qt::DropAction QBasicDrag::m_executed_drop_action
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBasicDrag22m_executed_drop_action(
+    QBasicDrag *self,
+    Qt::DropAction value) {
+  self->m_executed_drop_action = value;
+}
+
+//  reads the data member bool QBasicDrag::m_can_drop
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QBasicDrag10m_can_drop(QBasicDrag *self) {
+  return self->m_can_drop;
+}
+
+//  writes the data member bool QBasicDrag::m_can_drop
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBasicDrag10m_can_drop(QBasicDrag *self, bool value) {
+  self->m_can_drop = value;
+}
+
+//  reads the data member bool QBasicDrag::m_dragEndRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QBasicDrag18m_dragEndRequested(QBasicDrag *self) {
+  return self->m_dragEndRequested;
+}
+
+//  writes the data member bool QBasicDrag::m_dragEndRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBasicDrag18m_dragEndRequested(
+    QBasicDrag *self,
+    bool value) {
+  self->m_dragEndRequested = value;
+}
+
+//  reads the data member QShapedPixmapWindow *
+//      QBasicDrag::m_drag_icon_window
+extern "C" Q_DECL_EXPORT
+QShapedPixmapWindow *ritual_get_10QBasicDrag18m_drag_icon_window(
+    QBasicDrag *self) {
+  return self->m_drag_icon_window;
+}
+
+//  writes the data member QShapedPixmapWindow *
+//      QBasicDrag::m_drag_icon_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBasicDrag18m_drag_icon_window(
+    QBasicDrag *self,
+    QShapedPixmapWindow *value) {
+  self->m_drag_icon_window = value;
+}
+
+//  reads the data member bool QBasicDrag::m_useCompositing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QBasicDrag16m_useCompositing(QBasicDrag *self) {
+  return self->m_useCompositing;
+}
+
+//  writes the data member bool QBasicDrag::m_useCompositing
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBasicDrag16m_useCompositing(
+    QBasicDrag *self,
+    bool value) {
+  self->m_useCompositing = value;
+}
+
+//  reads the data member QScreen * QBasicDrag::m_screen
+extern "C" Q_DECL_EXPORT
+QScreen *ritual_get_10QBasicDrag8m_screen(QBasicDrag *self) {
+  return self->m_screen;
+}
+
+//  writes the data member QScreen * QBasicDrag::m_screen
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBasicDrag8m_screen(QBasicDrag *self, QScreen *value) {
+  self->m_screen = value;
+}
+
+//  reads the data member QPoint QBasicDrag::m_lastPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_10QBasicDrag9m_lastPos(QBasicDrag *self) {
+  return &self->m_lastPos;
+}
+
+//  writes the data member QPoint QBasicDrag::m_lastPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBasicDrag9m_lastPos(
+    QBasicDrag *self,
+    const QPoint *value) {
+  self->m_lastPos = *value;
+}
+
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(draganddrop)

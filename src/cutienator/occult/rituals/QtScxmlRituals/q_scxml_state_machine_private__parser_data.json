@@ -5,5 +5,12 @@
     "Changes made here are lost."
   ],
   "sigils": {
+    "ritual_ZN25QScxmlStateMachinePrivate10ParserDataC1Ev": ["address"],
+    "ritual_get_25QScxmlStateMachinePrivate10ParserData8m_errors": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate10ParserData8m_errors": [
+      "nothing", "address", "address"
+    ]
   }
 }

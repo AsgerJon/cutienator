@@ -11,6 +11,8 @@
     "ritual_ZN28QTexture2DMultisampleForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN28QTexture2DMultisampleForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN28QTexture2DMultisampleForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN28QTexture2DMultisampleForeignC1Ev": ["address"],
+    "ritual_ZN28QTexture2DMultisampleForeignC1ERKS_": ["address", "address"]
   }
 }

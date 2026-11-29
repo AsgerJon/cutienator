@@ -9,7 +9,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -28,9 +33,10 @@ class BindingFunctionVTable(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtPrivate::BindingFunctionVTable yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QtPrivate::BindingFunctionVTable yet. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QtPrivate::BindingFunctionVTable that Python can read are attributes, 1 in
+  all: 'size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -42,7 +48,8 @@ class BindingFunctionVTable(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 a template.
+  2 of the 4 functions Qt declares: 1 a template; 1 the compiler refuses its
+  ritual as it would be written here.
 
   What to expect
   --------------
@@ -84,12 +91,30 @@ class BindingFunctionVTable(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::BindingFunctionVTable, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QtPrivate::BindingFunctionVTable::size'.
+    """
+    #  reads the data member const qsizetype
+    #      QtPrivate::BindingFunctionVTable::size
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate21BindingFunctionVTable4size',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,9 +128,46 @@ class BindingFunctionVTable(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> BindingFunctionVTable:
+    """
+    Gives a new QtPrivate::BindingFunctionVTable made by Qt's copy
+    constructor: a C++ QtPrivate::BindingFunctionVTable of its own, which
+    Python owns, holding what this one holds.
+    """
+    return BindingFunctionVTable(self)
+
+  def __deepcopy__(self, memo: dict) -> BindingFunctionVTable:
+    """As '__copy__': C++ copies a QtPrivate::BindingFunctionVTable whole."""
+    return BindingFunctionVTable(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: BindingFunctionVTable) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::BindingFunctionVTable::BindingFunctionVTable(const
+    QtPrivate::BindingFunctionVTable &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-bindingfunctionvtable.html
+
+    Parameters
+    ----------
+
+    other : BindingFunctionVTable
+      Passed on as a value: Qt reads the C++
+      QtPrivate::BindingFunctionVTable, which stays Python's own.
+    """
+    #  QtPrivate::BindingFunctionVTable::BindingFunctionVTable(const
+    #      QtPrivate::BindingFunctionVTable &other)
+    self._noteCreation(BindingFunctionVTable, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate21BindingFunctionVTableC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

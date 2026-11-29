@@ -16,11 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMap
 from ..QtWidgets import QDialog, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,7 +58,9 @@ class OrderDialog(QDialog):
   'setFormat', 'format', 'upButtonClicked', 'downButtonClicked',
   'pageListCurrentRowChanged', 'slotEnableButtonsAfterDnD', 'slotReset',
   'buildList', 'enableButtons'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's qdesigner_internal::OrderDialog that
+  Python can read are attributes, 2 in all: 'm_orderMap', 'm_format'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -219,12 +223,46 @@ class OrderDialog(QDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::OrderDialog, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_orderMap = Field()
+  m_format = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_orderMap.GET
+  def _getM_orderMap(self) -> QMap[int, QWidget]:
+    """
+    Reads Qt's data member 'QMap<int, QWidget *>
+    qdesigner_internal::OrderDialog::m_orderMap' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::OrderDialog. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMap<int, QWidget *>
+    #      qdesigner_internal::OrderDialog::m_orderMap
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal11OrderDialog10m_orderMap',
+    )
+    return QMap[int, QWidget]._cuteInside(address, self)
+
+  @m_format.GET
+  def _getM_format(self) -> Format:
+    """
+    Reads Qt's data member 'qdesigner_internal::OrderDialog::Format
+    qdesigner_internal::OrderDialog::m_format'.
+    """
+    #  reads the data member Format qdesigner_internal::OrderDialog::m_format
+    return OrderDialog.Format(self.uglySide.call(
+        'ritual_get_18qdesigner_internal11OrderDialog8m_format',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -290,6 +328,39 @@ class OrderDialog(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_orderMap.SET
+  def _setM_orderMap(self, value: QMap[int, QWidget]) -> None:
+    """
+    Writes Qt's data member 'QMap<int, QWidget *>
+    qdesigner_internal::OrderDialog::m_orderMap'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QMap[int, QWidget](value)
+    if not isinstance(value, QMap[int, QWidget]):
+      raise TypeException('m_orderMap', value, QMap[int, QWidget])
+    #  writes the data member QMap<int, QWidget *>
+    #      qdesigner_internal::OrderDialog::m_orderMap
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal11OrderDialog10m_orderMap',
+        self._valueOf(value),
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: Format) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::OrderDialog::Format
+    qdesigner_internal::OrderDialog::m_format'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, OrderDialog.Format):
+      raise TypeException('m_format', value, OrderDialog.Format)
+    #  writes the data member Format
+    #      qdesigner_internal::OrderDialog::m_format
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal11OrderDialog8m_format', value.value,
+    )
 
   @overload(QList[QWidget])
   def setPageList(self, pages: QList[QWidget]) -> None:

@@ -337,3 +337,143 @@ bool ritual_take_Qt3DExtras_DistanceFieldTextRendererPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_DistanceFieldTextRendererPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DRender::QGeometryRenderer *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_renderer
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QGeometryRenderer *ritual_get_10Qt3DExtras32DistanceFieldTextRendererPrivate10m_renderer(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member Qt3DRender::QGeometryRenderer *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32DistanceFieldTextRendererPrivate10m_renderer(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self,
+    Qt3DRender::QGeometryRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member Qt3DCore::QGeometry *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_geometry
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QGeometry *ritual_get_10Qt3DExtras32DistanceFieldTextRendererPrivate10m_geometry(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self) {
+  return self->m_geometry;
+}
+
+//  writes the data member Qt3DCore::QGeometry *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_geometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32DistanceFieldTextRendererPrivate10m_geometry(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self,
+    Qt3DCore::QGeometry *value) {
+  self->m_geometry = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_positionAttr
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras32DistanceFieldTextRendererPrivate14m_positionAttr(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self) {
+  return self->m_positionAttr;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_positionAttr
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32DistanceFieldTextRendererPrivate14m_positionAttr(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_positionAttr = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_texCoordAttr
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras32DistanceFieldTextRendererPrivate14m_texCoordAttr(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self) {
+  return self->m_texCoordAttr;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_texCoordAttr
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32DistanceFieldTextRendererPrivate14m_texCoordAttr(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_texCoordAttr = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_indexAttr
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras32DistanceFieldTextRendererPrivate11m_indexAttr(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self) {
+  return self->m_indexAttr;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_indexAttr
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32DistanceFieldTextRendererPrivate11m_indexAttr(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_indexAttr = value;
+}
+
+//  reads the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_vertexBuffer
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBuffer *ritual_get_10Qt3DExtras32DistanceFieldTextRendererPrivate14m_vertexBuffer(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self) {
+  return self->m_vertexBuffer;
+}
+
+//  writes the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_vertexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32DistanceFieldTextRendererPrivate14m_vertexBuffer(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self,
+    Qt3DCore::QBuffer *value) {
+  self->m_vertexBuffer = value;
+}
+
+//  reads the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_indexBuffer
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBuffer *ritual_get_10Qt3DExtras32DistanceFieldTextRendererPrivate13m_indexBuffer(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self) {
+  return self->m_indexBuffer;
+}
+
+//  writes the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_indexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32DistanceFieldTextRendererPrivate13m_indexBuffer(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self,
+    Qt3DCore::QBuffer *value) {
+  self->m_indexBuffer = value;
+}
+
+//  reads the data member QText2DMaterial *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_material
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::QText2DMaterial *ritual_get_10Qt3DExtras32DistanceFieldTextRendererPrivate10m_material(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self) {
+  return self->m_material;
+}
+
+//  writes the data member QText2DMaterial *
+//      Qt3DExtras::DistanceFieldTextRendererPrivate::m_material
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32DistanceFieldTextRendererPrivate10m_material(
+    Qt3DExtras::DistanceFieldTextRendererPrivate *self,
+    Qt3DExtras::QText2DMaterial *value) {
+  self->m_material = value;
+}

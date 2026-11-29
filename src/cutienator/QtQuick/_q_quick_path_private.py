@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -52,7 +54,12 @@ class QQuickPathPrivate(QObjectPrivate):
   can call so far, 8 names in all: 'q_func', 'get', 'appendPathElement',
   'removeLastPathElement', 'replacePathElement', 'clearPathElements',
   'enablePathElement', 'disablePathElement'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuickPathPrivate that Python
+  can read are attributes, 16 in all: '_path', '_pathElements',
+  '_pointCache', '_attributes', '_pathCurves', '_pathTexts', 'prevBez',
+  'pathLength', 'scale', 'closed', 'componentComplete', 'isShapePath',
+  'simplify', 'processPending', 'asynchronous', 'useCustomPath'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,6 +153,27 @@ class QQuickPathPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _path = Field()
+  _pathElements = Field()
+  _pointCache = Field()
+  _attributes = Field()
+  _pathCurves = Field()
+  _pathTexts = Field()
+  prevBez = Field()
+  pathLength = Field()
+  scale = Field()
+  closed = Field()
+  componentComplete = Field()
+  isShapePath = Field()
+  simplify = Field()
+  processPending = Field()
+  asynchronous = Field()
+  useCustomPath = Field()
 
   #  Virtual Variables
 
@@ -153,9 +181,417 @@ class QQuickPathPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @_path.GET
+  def _getPath(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath QQuickPathPrivate::_path' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickPathPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPainterPath QQuickPathPrivate::_path
+    address = self.uglySide.call('ritual_get_17QQuickPathPrivate5_path')
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @_pathElements.GET
+  def _getPathElements(self) -> QList[QQuickPathElement]:
+    """
+    Reads Qt's data member 'QList<QQuickPathElement *>
+    QQuickPathPrivate::_pathElements' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickPathPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickPathElement *>
+    #      QQuickPathPrivate::_pathElements
+    address = self.uglySide.call(
+        'ritual_get_17QQuickPathPrivate13_pathElements',
+    )
+    from . import QQuickPathElement
+    return QList[QQuickPathElement]._cuteInside(address, self)
+
+  @_pointCache.GET
+  def _getPointCache(self) -> QList[QPointF]:
+    """
+    Reads Qt's data member 'QList<QPointF> QQuickPathPrivate::_pointCache' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPathPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QPointF> QQuickPathPrivate::_pointCache
+    address = self.uglySide.call(
+        'ritual_get_17QQuickPathPrivate11_pointCache',
+    )
+    from ..QtCore import QPointF
+    return QList[QPointF]._cuteInside(address, self)
+
+  @_attributes.GET
+  def _getAttributes(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQuickPathPrivate::_attributes' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPathPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QQuickPathPrivate::_attributes
+    address = self.uglySide.call(
+        'ritual_get_17QQuickPathPrivate11_attributes',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @_pathCurves.GET
+  def _getPathCurves(self) -> QList[QQuickCurve]:
+    """
+    Reads Qt's data member 'QList<QQuickCurve *>
+    QQuickPathPrivate::_pathCurves' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickPathPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickCurve *>
+    #      QQuickPathPrivate::_pathCurves
+    address = self.uglySide.call(
+        'ritual_get_17QQuickPathPrivate11_pathCurves',
+    )
+    from . import QQuickCurve
+    return QList[QQuickCurve]._cuteInside(address, self)
+
+  @_pathTexts.GET
+  def _getPathTexts(self) -> QList[QQuickPathText]:
+    """
+    Reads Qt's data member 'QList<QQuickPathText *>
+    QQuickPathPrivate::_pathTexts' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickPathPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickPathText *>
+    #      QQuickPathPrivate::_pathTexts
+    address = self.uglySide.call(
+        'ritual_get_17QQuickPathPrivate10_pathTexts',
+    )
+    from . import QQuickPathText
+    return QList[QQuickPathText]._cuteInside(address, self)
+
+  @prevBez.GET
+  def _getPrevBez(self) -> QQuickCachedBezier:
+    """
+    Reads Qt's data member 'QQuickCachedBezier QQuickPathPrivate::prevBez' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPathPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQuickCachedBezier QQuickPathPrivate::prevBez
+    address = self.uglySide.call('ritual_get_17QQuickPathPrivate7prevBez')
+    from . import QQuickCachedBezier
+    return QQuickCachedBezier._cuteInside(address, self)
+
+  @pathLength.GET
+  def _getPathLength(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathPrivate::pathLength'.
+    """
+    #  reads the data member qreal QQuickPathPrivate::pathLength
+    return self.uglySide.call('ritual_get_17QQuickPathPrivate10pathLength')
+
+  @scale.GET
+  def _getScale(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QQuickPathPrivate::scale' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickPathPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSizeF QQuickPathPrivate::scale
+    address = self.uglySide.call('ritual_get_17QQuickPathPrivate5scale')
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @closed.GET
+  def _getClosed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathPrivate::closed'.
+    """
+    #  reads the data member bool QQuickPathPrivate::closed
+    return self.uglySide.call('ritual_get_17QQuickPathPrivate6closed')
+
+  @componentComplete.GET
+  def _getComponentComplete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathPrivate::componentComplete'.
+    """
+    #  reads the data member bool QQuickPathPrivate::componentComplete
+    return self.uglySide.call(
+        'ritual_get_17QQuickPathPrivate17componentComplete',
+    )
+
+  @isShapePath.GET
+  def _getIsShapePath(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathPrivate::isShapePath'.
+    """
+    #  reads the data member bool QQuickPathPrivate::isShapePath
+    return self.uglySide.call('ritual_get_17QQuickPathPrivate11isShapePath')
+
+  @simplify.GET
+  def _getSimplify(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathPrivate::simplify'.
+    """
+    #  reads the data member bool QQuickPathPrivate::simplify
+    return self.uglySide.call('ritual_get_17QQuickPathPrivate8simplify')
+
+  @processPending.GET
+  def _getProcessPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathPrivate::processPending'.
+    """
+    #  reads the data member bool QQuickPathPrivate::processPending
+    return self.uglySide.call(
+        'ritual_get_17QQuickPathPrivate14processPending',
+    )
+
+  @asynchronous.GET
+  def _getAsynchronous(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathPrivate::asynchronous'.
+    """
+    #  reads the data member bool QQuickPathPrivate::asynchronous
+    return self.uglySide.call('ritual_get_17QQuickPathPrivate12asynchronous')
+
+  @useCustomPath.GET
+  def _getUseCustomPath(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathPrivate::useCustomPath'.
+    """
+    #  reads the data member bool QQuickPathPrivate::useCustomPath
+    return self.uglySide.call(
+        'ritual_get_17QQuickPathPrivate13useCustomPath',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_path.SET
+  def _setPath(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath QQuickPathPrivate::_path'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('_path', value, QPainterPath)
+    #  writes the data member QPainterPath QQuickPathPrivate::_path
+    self.uglySide.call(
+        'ritual_set_17QQuickPathPrivate5_path', self._valueOf(value),
+    )
+
+  @_pathElements.SET
+  def _setPathElements(self, value: QList[QQuickPathElement]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickPathElement *>
+    QQuickPathPrivate::_pathElements'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickPathElement
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickPathElement](value)
+    if not isinstance(value, QList[QQuickPathElement]):
+      raise TypeException('_pathElements', value, QList[QQuickPathElement])
+    #  writes the data member QList<QQuickPathElement *>
+    #      QQuickPathPrivate::_pathElements
+    self.uglySide.call(
+        'ritual_set_17QQuickPathPrivate13_pathElements',
+        self._valueOf(value),
+    )
+
+  @_pointCache.SET
+  def _setPointCache(self, value: QList[QPointF]) -> None:
+    """
+    Writes Qt's data member 'QList<QPointF> QQuickPathPrivate::_pointCache'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if isinstance(value, (list, tuple)):
+      value = QList[QPointF](value)
+    if not isinstance(value, QList[QPointF]):
+      raise TypeException('_pointCache', value, QList[QPointF])
+    #  writes the data member QList<QPointF> QQuickPathPrivate::_pointCache
+    self.uglySide.call(
+        'ritual_set_17QQuickPathPrivate11_pointCache', self._valueOf(value),
+    )
+
+  @_attributes.SET
+  def _setAttributes(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQuickPathPrivate::_attributes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('_attributes', value, QStringList)
+    #  writes the data member QStringList QQuickPathPrivate::_attributes
+    self.uglySide.call(
+        'ritual_set_17QQuickPathPrivate11_attributes', self._valueOf(value),
+    )
+
+  @_pathCurves.SET
+  def _setPathCurves(self, value: QList[QQuickCurve]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickCurve *>
+    QQuickPathPrivate::_pathCurves'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickCurve
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickCurve](value)
+    if not isinstance(value, QList[QQuickCurve]):
+      raise TypeException('_pathCurves', value, QList[QQuickCurve])
+    #  writes the data member QList<QQuickCurve *>
+    #      QQuickPathPrivate::_pathCurves
+    self.uglySide.call(
+        'ritual_set_17QQuickPathPrivate11_pathCurves', self._valueOf(value),
+    )
+
+  @_pathTexts.SET
+  def _setPathTexts(self, value: QList[QQuickPathText]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickPathText *>
+    QQuickPathPrivate::_pathTexts'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickPathText
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickPathText](value)
+    if not isinstance(value, QList[QQuickPathText]):
+      raise TypeException('_pathTexts', value, QList[QQuickPathText])
+    #  writes the data member QList<QQuickPathText *>
+    #      QQuickPathPrivate::_pathTexts
+    self.uglySide.call(
+        'ritual_set_17QQuickPathPrivate10_pathTexts', self._valueOf(value),
+    )
+
+  @prevBez.SET
+  def _setPrevBez(self, value: QQuickCachedBezier) -> None:
+    """
+    Writes Qt's data member 'QQuickCachedBezier QQuickPathPrivate::prevBez'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickCachedBezier
+    if not isinstance(value, QQuickCachedBezier):
+      raise TypeException('prevBez', value, QQuickCachedBezier)
+    #  writes the data member QQuickCachedBezier QQuickPathPrivate::prevBez
+    self.uglySide.call(
+        'ritual_set_17QQuickPathPrivate7prevBez', self._valueOf(value),
+    )
+
+  @pathLength.SET
+  def _setPathLength(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathPrivate::pathLength'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('pathLength', value, int, float)
+    #  writes the data member qreal QQuickPathPrivate::pathLength
+    self.uglySide.call('ritual_set_17QQuickPathPrivate10pathLength', value)
+
+  @scale.SET
+  def _setScale(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QQuickPathPrivate::scale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('scale', value, QSizeF)
+    #  writes the data member QSizeF QQuickPathPrivate::scale
+    self.uglySide.call(
+        'ritual_set_17QQuickPathPrivate5scale', self._valueOf(value),
+    )
+
+  @closed.SET
+  def _setClosed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathPrivate::closed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('closed', value, bool)
+    #  writes the data member bool QQuickPathPrivate::closed
+    self.uglySide.call('ritual_set_17QQuickPathPrivate6closed', value)
+
+  @componentComplete.SET
+  def _setComponentComplete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathPrivate::componentComplete'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('componentComplete', value, bool)
+    #  writes the data member bool QQuickPathPrivate::componentComplete
+    self.uglySide.call(
+        'ritual_set_17QQuickPathPrivate17componentComplete', value,
+    )
+
+  @isShapePath.SET
+  def _setIsShapePath(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathPrivate::isShapePath'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isShapePath', value, bool)
+    #  writes the data member bool QQuickPathPrivate::isShapePath
+    self.uglySide.call('ritual_set_17QQuickPathPrivate11isShapePath', value)
+
+  @simplify.SET
+  def _setSimplify(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathPrivate::simplify'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('simplify', value, bool)
+    #  writes the data member bool QQuickPathPrivate::simplify
+    self.uglySide.call('ritual_set_17QQuickPathPrivate8simplify', value)
+
+  @processPending.SET
+  def _setProcessPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathPrivate::processPending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('processPending', value, bool)
+    #  writes the data member bool QQuickPathPrivate::processPending
+    self.uglySide.call(
+        'ritual_set_17QQuickPathPrivate14processPending', value,
+    )
+
+  @asynchronous.SET
+  def _setAsynchronous(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathPrivate::asynchronous'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('asynchronous', value, bool)
+    #  writes the data member bool QQuickPathPrivate::asynchronous
+    self.uglySide.call('ritual_set_17QQuickPathPrivate12asynchronous', value)
+
+  @useCustomPath.SET
+  def _setUseCustomPath(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathPrivate::useCustomPath'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('useCustomPath', value, bool)
+    #  writes the data member bool QQuickPathPrivate::useCustomPath
+    self.uglySide.call(
+        'ritual_set_17QQuickPathPrivate13useCustomPath', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

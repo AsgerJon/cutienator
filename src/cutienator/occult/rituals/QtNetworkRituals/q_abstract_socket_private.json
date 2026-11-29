@@ -138,6 +138,172 @@
     ],
     "ritual_own_ZN22QAbstractSocketPrivate13writeToSocketEv": [
       "bool", "address"
+    ],
+    "ritual_get_22QAbstractSocketPrivate16emittedReadyRead": [
+      "bool", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate16emittedReadyRead": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAbstractSocketPrivate19emittedBytesWritten": [
+      "bool", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate19emittedBytesWritten": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAbstractSocketPrivate11abortCalled": ["bool", "address"],
+    "ritual_set_22QAbstractSocketPrivate11abortCalled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAbstractSocketPrivate12pendingClose": ["bool", "address"],
+    "ritual_set_22QAbstractSocketPrivate12pendingClose": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAbstractSocketPrivate9pauseMode": ["int", "address"],
+    "ritual_set_22QAbstractSocketPrivate9pauseMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QAbstractSocketPrivate8hostName": ["text", "address"],
+    "ritual_set_22QAbstractSocketPrivate8hostName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QAbstractSocketPrivate4port": ["unsigned short", "address"],
+    "ritual_set_22QAbstractSocketPrivate4port": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_22QAbstractSocketPrivate4host": ["address", "address"],
+    "ritual_set_22QAbstractSocketPrivate4host": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractSocketPrivate9addresses": ["address", "address"],
+    "ritual_set_22QAbstractSocketPrivate9addresses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractSocketPrivate9localPort": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate9localPort": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_22QAbstractSocketPrivate8peerPort": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate8peerPort": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_22QAbstractSocketPrivate12localAddress": [
+      "address", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate12localAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractSocketPrivate11peerAddress": [
+      "address", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate11peerAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractSocketPrivate8peerName": ["text", "address"],
+    "ritual_set_22QAbstractSocketPrivate8peerName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QAbstractSocketPrivate12socketEngine": [
+      "address", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate12socketEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractSocketPrivate22cachedSocketDescriptor": [
+      "long long", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate22cachedSocketDescriptor": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_22QAbstractSocketPrivate5proxy": ["address", "address"],
+    "ritual_set_22QAbstractSocketPrivate5proxy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractSocketPrivate10proxyInUse": ["address", "address"],
+    "ritual_set_22QAbstractSocketPrivate10proxyInUse": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractSocketPrivate11protocolTag": ["text", "address"],
+    "ritual_set_22QAbstractSocketPrivate11protocolTag": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QAbstractSocketPrivate17readBufferMaxSize": [
+      "long long", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate17readBufferMaxSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_22QAbstractSocketPrivate10isBuffered": ["bool", "address"],
+    "ritual_set_22QAbstractSocketPrivate10isBuffered": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAbstractSocketPrivate14hasPendingData": [
+      "bool", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate14hasPendingData": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAbstractSocketPrivate18hasPendingDatagram": [
+      "bool", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate18hasPendingDatagram": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAbstractSocketPrivate25bytesWrittenEmissionCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate25bytesWrittenEmissionCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QAbstractSocketPrivate12connectTimer": [
+      "address", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate12connectTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractSocketPrivate12hostLookupId": ["int", "address"],
+    "ritual_set_22QAbstractSocketPrivate12hostLookupId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QAbstractSocketPrivate10socketType": ["int", "address"],
+    "ritual_set_22QAbstractSocketPrivate10socketType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QAbstractSocketPrivate5state": ["int", "address"],
+    "ritual_set_22QAbstractSocketPrivate5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QAbstractSocketPrivate11socketError": ["int", "address"],
+    "ritual_set_22QAbstractSocketPrivate11socketError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QAbstractSocketPrivate29preferredNetworkLayerProtocol": [
+      "int", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate29preferredNetworkLayerProtocol": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QAbstractSocketPrivate31prePauseReadSocketNotifierState": [
+      "bool", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate31prePauseReadSocketNotifierState": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAbstractSocketPrivate32prePauseWriteSocketNotifierState": [
+      "bool", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate32prePauseWriteSocketNotifierState": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QAbstractSocketPrivate36prePauseExceptionSocketNotifierState": [
+      "bool", "address"
+    ],
+    "ritual_set_22QAbstractSocketPrivate36prePauseExceptionSocketNotifierState": [
+      "nothing", "address", "bool"
     ]
   }
 }

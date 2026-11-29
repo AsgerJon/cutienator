@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN18QColorSpacePrivate15TransferElementD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QColorSpacePrivate15TransferElementC1Ev": ["address"],
+    "ritual_ZN18QColorSpacePrivate15TransferElementC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

@@ -70,6 +70,13 @@
     ],
     "ritual_drop_QShader__QShader_SeparateToCombinedImageSamplerMappingList": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_7QShader1d": ["address", "address"],
+    "ritual_set_7QShader1d": ["nothing", "address", "address"],
+    "ritual_list_make_QShader__Variant": ["address"],
+    "ritual_list_add_QShader__Variant": ["nothing", "address", "int"],
+    "ritual_list_size_QShader__Variant": ["long long", "address"],
+    "ritual_list_at_QShader__Variant": ["int", "address", "long long"],
+    "ritual_list_drop_QShader__Variant": ["nothing", "address"]
   }
 }

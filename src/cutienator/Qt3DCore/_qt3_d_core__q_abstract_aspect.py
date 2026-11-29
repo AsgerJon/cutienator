@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject, QStringList
+from ..QtCore import QList, QObject, QStringList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -581,3 +581,17 @@ class QAbstractAspect(QObject):
         "Qt3DCore::QAbstractAspect::scheduleSingleShotJob(const "
         "Qt3DCore::QAspectJobPtr &job)': names 'Qt3DCore::QAspectJobPtr', "
         "which has no cute class yet.")
+
+
+#  Qt's 'QList<Qt3DCore::QAbstractAspect *>': the list of
+#  Qt3DCore::QAbstractAspect, which 'QList[QAbstractAspect]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  Qt3DCore::QAbstractAspect.
+QList.createKind(
+    QAbstractAspect, 'address',
+    make='ritual_list_make_Qt3DCore__QAbstractAspect_ptr',
+    add='ritual_list_add_Qt3DCore__QAbstractAspect_ptr',
+    size='ritual_list_size_Qt3DCore__QAbstractAspect_ptr',
+    at='ritual_list_at_Qt3DCore__QAbstractAspect_ptr',
+    drop='ritual_list_drop_Qt3DCore__QAbstractAspect_ptr',
+)

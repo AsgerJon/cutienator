@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -32,7 +33,7 @@ class QModbusExceptionResponse(QModbusResponse):
 
   Every function of Qt's QModbusExceptionResponse that has a ritual and that
   Python can call so far, 2 names in all: 'setFunctionCode',
-  'setExceptionCode'. It can be made from Python, in 3 ways; see '__init__'.
+  'setExceptionCode'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,6 +155,18 @@ class QModbusExceptionResponse(QModbusResponse):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QModbusExceptionResponse:
+    """
+    Gives a new QModbusExceptionResponse made by Qt's copy constructor: a C++
+    QModbusExceptionResponse of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QModbusExceptionResponse(self)
+
+  def __deepcopy__(self, memo: dict) -> QModbusExceptionResponse:
+    """As '__copy__': C++ copies a QModbusExceptionResponse whole."""
+    return QModbusExceptionResponse(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +184,29 @@ class QModbusExceptionResponse(QModbusResponse):
     #  QModbusExceptionResponse::QModbusExceptionResponse()
     self._noteCreation(QModbusExceptionResponse, lambda: Rituals.call(
         'ritual_ZN24QModbusExceptionResponseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QModbusExceptionResponse) -> None:
+    """
+    Notes what was given, for Qt's
+    'QModbusExceptionResponse::QModbusExceptionResponse(const
+    QModbusExceptionResponse &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusexceptionresponse.html
+
+    Parameters
+    ----------
+
+    other : QModbusExceptionResponse
+      Passed on as a value: Qt reads the C++ QModbusExceptionResponse, which
+      stays Python's own.
+    """
+    #  QModbusExceptionResponse::QModbusExceptionResponse(const
+    #      QModbusExceptionResponse &other)
+    self._noteCreation(QModbusExceptionResponse, lambda: Rituals.call(
+        'ritual_ZN24QModbusExceptionResponseC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QModbusPdu)

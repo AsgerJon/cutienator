@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +52,10 @@ class CalculateBoundingVolumeJob(Qt3DCore.QAspectJob, Qt3DCore.BoundingVolumeJob
   Every function of Qt's Qt3DRender::Render::CalculateBoundingVolumeJob that
   has a ritual and that Python can call so far, 6 names in all: 'setRoot',
   'setManagers', 'setFrontEndNodeManager', 'run', 'postFrame', 'process'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::CalculateBoundingVolumeJob that Python can read are
+  attributes, 3 in all: 'm_manager', 'm_node', 'm_frontEndNodeManager'; see
+  the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -93,6 +98,15 @@ class CalculateBoundingVolumeJob(Qt3DCore.QAspectJob, Qt3DCore.BoundingVolumeJob
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::CalculateBoundingVolumeJob,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_manager = Field()
+  m_node = Field()
+  m_frontEndNodeManager = Field()
 
   #  Virtual Variables
 
@@ -100,9 +114,110 @@ class CalculateBoundingVolumeJob(Qt3DCore.QAspectJob, Qt3DCore.BoundingVolumeJob
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DRender.Render.NodeManagers]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::CalculateBoundingVolumeJob::m_manager'.
+    """
+    #  reads the data member NodeManagers *
+    #      Qt3DRender::Render::CalculateBoundingVolumeJob::m_manager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render26CalculateBoundingVolumeJob9m_manag'
+        'er',
+    )
+    return Qt3DRender.Render.NodeManagers._cuteAt(address)
+
+  @m_node.GET
+  def _getM_node(self) -> Optional[Qt3DRender.Render.Entity]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::Entity *
+    Qt3DRender::Render::CalculateBoundingVolumeJob::m_node'.
+    """
+    #  reads the data member Entity *
+    #      Qt3DRender::Render::CalculateBoundingVolumeJob::m_node
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render26CalculateBoundingVolumeJob6m_node',
+    )
+    return Qt3DRender.Render.Entity._cuteAt(address)
+
+  @m_frontEndNodeManager.GET
+  def _getM_frontEndNodeManager(
+      self,
+  ) -> Optional[Qt3DCore.QAbstractFrontEndNodeManager]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAbstractFrontEndNodeManager *
+    Qt3DRender::Render::CalculateBoundingVolumeJob::m_frontEndNodeManager'.
+    """
+    #  reads the data member Qt3DCore::QAbstractFrontEndNodeManager *
+    #      Qt3DRender::Render::CalculateBoundingVolumeJob::
+    #      m_frontEndNodeManager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render26CalculateBoundingVolumeJob21m_fron'
+        'tEndNodeManager',
+    )
+    return Qt3DCore.QAbstractFrontEndNodeManager._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.SET
+  def _setM_manager(self, value: Qt3DRender.Render.NodeManagers) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::CalculateBoundingVolumeJob::m_manager'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.NodeManagers, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DRender.Render.NodeManagers, NoneType)
+    #  writes the data member NodeManagers *
+    #      Qt3DRender::Render::CalculateBoundingVolumeJob::m_manager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render26CalculateBoundingVolumeJob9m_manag'
+        'er',
+        self._addressOf(value),
+    )
+
+  @m_node.SET
+  def _setM_node(self, value: Qt3DRender.Render.Entity) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::Entity *
+    Qt3DRender::Render::CalculateBoundingVolumeJob::m_node'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.Entity, NoneType)):
+      raise TypeException(
+          'm_node', value, Qt3DRender.Render.Entity, NoneType)
+    #  writes the data member Entity *
+    #      Qt3DRender::Render::CalculateBoundingVolumeJob::m_node
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render26CalculateBoundingVolumeJob6m_node',
+        self._addressOf(value),
+    )
+
+  @m_frontEndNodeManager.SET
+  def _setM_frontEndNodeManager(
+      self,
+      value: Qt3DCore.QAbstractFrontEndNodeManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAbstractFrontEndNodeManager *
+    Qt3DRender::Render::CalculateBoundingVolumeJob::m_frontEndNodeManager'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAbstractFrontEndNodeManager, NoneType)):
+      raise TypeException(
+          'm_frontEndNodeManager', value, Qt3DCore.QAbstractFrontEndNodeManager, NoneType)
+    #  writes the data member Qt3DCore::QAbstractFrontEndNodeManager *
+    #      Qt3DRender::Render::CalculateBoundingVolumeJob::
+    #      m_frontEndNodeManager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render26CalculateBoundingVolumeJob21m_fron'
+        'tEndNodeManager',
+        self._addressOf(value, 'Qt3DCore::QAbstractFrontEndNodeManager'),
+    )
 
   @overload(WAIT['Qt3DRender.Render.Entity'])
   @overload(NoneType)

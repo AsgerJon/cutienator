@@ -14,6 +14,15 @@
     "ritual_list_at_QXdgDBusImageStruct": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QXdgDBusImageStruct": ["nothing", "address"]
+    "ritual_list_drop_QXdgDBusImageStruct": ["nothing", "address"],
+    "ritual_ZN19QXdgDBusImageStructC1ERKS_": ["address", "address"],
+    "ritual_get_19QXdgDBusImageStruct5width": ["int", "address"],
+    "ritual_set_19QXdgDBusImageStruct5width": ["nothing", "address", "int"],
+    "ritual_get_19QXdgDBusImageStruct6height": ["int", "address"],
+    "ritual_set_19QXdgDBusImageStruct6height": ["nothing", "address", "int"],
+    "ritual_get_19QXdgDBusImageStruct4data": ["address", "address"],
+    "ritual_set_19QXdgDBusImageStruct4data": [
+      "nothing", "address", "address"
+    ]
   }
 }

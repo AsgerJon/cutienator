@@ -67,6 +67,40 @@
     ],
     "ritual_cast_QV4_Heap_ReferenceObject_QV4_Heap_ReferenceObjectData": [
       "address", "address"
+    ],
+    "ritual_get_3QV44Heap15ReferenceObject10m_function": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap15ReferenceObject10m_function": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap15ReferenceObject10m_property": ["int", "address"],
+    "ritual_set_3QV44Heap15ReferenceObject10m_property": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Heap15ReferenceObject16m_statementIndex": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_3QV44Heap15ReferenceObject16m_statementIndex": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_3QV44Heap15ReferenceObject7m_flags": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_3QV44Heap15ReferenceObject7m_flags": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV44Heap15ReferenceObject17referenceEndpoint": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap15ReferenceObject17referenceEndpoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap15ReferenceObject16bindableNotifier": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap15ReferenceObject16bindableNotifier": [
+      "nothing", "address", "address"
     ]
   }
 }

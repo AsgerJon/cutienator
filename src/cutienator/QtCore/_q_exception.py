@@ -138,6 +138,17 @@ class QException(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QException:
+    """
+    Gives a new QException made by Qt's copy constructor: a C++ QException of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QException(self)
+
+  def __deepcopy__(self, memo: dict) -> QException:
+    """As '__copy__': C++ copies a QException whole."""
+    return QException(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

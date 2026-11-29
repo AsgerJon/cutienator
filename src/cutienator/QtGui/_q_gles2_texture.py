@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 from . import QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,7 +42,11 @@ class QGles2Texture(QRhiTexture):
   Every function of Qt's QGles2Texture that has a ritual and that Python can
   call so far, 4 names in all: 'destroy', 'create', 'createFrom',
   'nativeTexture'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QGles2Texture that Python can read are attributes, 14 in all: 'texture',
+  'owns', 'target', 'glintformat', 'glsizedintformat', 'glformat', 'gltype',
+  'samplerState', 'specified', 'zeroInitialized', 'mipLevelCount', 'samples',
+  'usageState', 'generation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,8 +110,8 @@ class QGles2Texture(QRhiTexture):
     What exists
     -----------
 
-    No function of Qt's QGles2Texture::UsageState yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QGles2Texture::UsageState yet. It can be made from
+    Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -111,6 +119,9 @@ class QGles2Texture(QRhiTexture):
     - Qt's 'QGles2Texture::UsageState::~UsageState()': the destructor: Python
       removes its C++ QGles2Texture::UsageState by it, and has no other use
       for it.
+    - Qt's 'reads the data member Access QGles2Texture::UsageState::access':
+      gives the enum 'QGles2Texture::Access', whose class cannot be named
+      here.
 
     What to expect
     --------------
@@ -167,9 +178,60 @@ class QGles2Texture(QRhiTexture):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> UsageState:
+      """
+      Gives a new QGles2Texture::UsageState made by Qt's copy constructor: a
+      C++ QGles2Texture::UsageState of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QGles2Texture.UsageState(self)
+
+    def __deepcopy__(self, memo: dict) -> UsageState:
+      """As '__copy__': C++ copies a QGles2Texture::UsageState whole."""
+      return QGles2Texture.UsageState(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGles2Texture::UsageState::UsageState()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgles2texture-usagestate.html#UsageState
+      """
+      #  QGles2Texture::UsageState::UsageState()
+      self._noteCreation(QGles2Texture.UsageState, lambda: Rituals.call(
+          'ritual_ZN13QGles2Texture10UsageStateC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QGles2Texture.UsageState) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGles2Texture::UsageState::UsageState(const QGles2Texture::UsageState
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgles2texture-usagestate.html#UsageState
+
+      Parameters
+      ----------
+
+      other : QGles2Texture.UsageState
+        Passed on as a value: Qt reads the C++ QGles2Texture::UsageState,
+        which stays Python's own.
+      """
+      #  QGles2Texture::UsageState::UsageState(const
+      #      QGles2Texture::UsageState &other)
+      self._noteCreation(QGles2Texture.UsageState, lambda: Rituals.call(
+          'ritual_ZN13QGles2Texture10UsageStateC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,6 +275,25 @@ class QGles2Texture(QRhiTexture):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGles2Texture, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  texture = Field()
+  owns = Field()
+  target = Field()
+  glintformat = Field()
+  glsizedintformat = Field()
+  glformat = Field()
+  gltype = Field()
+  samplerState = Field()
+  specified = Field()
+  zeroInitialized = Field()
+  mipLevelCount = Field()
+  samples = Field()
+  usageState = Field()
+  generation = Field()
 
   #  Virtual Variables
 
@@ -220,9 +301,290 @@ class QGles2Texture(QRhiTexture):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @texture.GET
+  def _getTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint QGles2Texture::texture'.
+    """
+    #  reads the data member GLuint QGles2Texture::texture
+    return self.uglySide.call('ritual_get_13QGles2Texture7texture')
+
+  @owns.GET
+  def _getOwns(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGles2Texture::owns'.
+    """
+    #  reads the data member bool QGles2Texture::owns
+    return self.uglySide.call('ritual_get_13QGles2Texture4owns')
+
+  @target.GET
+  def _getTarget(self) -> int:
+    """
+    Reads Qt's data member 'GLenum QGles2Texture::target'.
+    """
+    #  reads the data member GLenum QGles2Texture::target
+    return self.uglySide.call('ritual_get_13QGles2Texture6target')
+
+  @glintformat.GET
+  def _getGlintformat(self) -> int:
+    """
+    Reads Qt's data member 'GLenum QGles2Texture::glintformat'.
+    """
+    #  reads the data member GLenum QGles2Texture::glintformat
+    return self.uglySide.call('ritual_get_13QGles2Texture11glintformat')
+
+  @glsizedintformat.GET
+  def _getGlsizedintformat(self) -> int:
+    """
+    Reads Qt's data member 'GLenum QGles2Texture::glsizedintformat'.
+    """
+    #  reads the data member GLenum QGles2Texture::glsizedintformat
+    return self.uglySide.call('ritual_get_13QGles2Texture16glsizedintformat')
+
+  @glformat.GET
+  def _getGlformat(self) -> int:
+    """
+    Reads Qt's data member 'GLenum QGles2Texture::glformat'.
+    """
+    #  reads the data member GLenum QGles2Texture::glformat
+    return self.uglySide.call('ritual_get_13QGles2Texture8glformat')
+
+  @gltype.GET
+  def _getGltype(self) -> int:
+    """
+    Reads Qt's data member 'GLenum QGles2Texture::gltype'.
+    """
+    #  reads the data member GLenum QGles2Texture::gltype
+    return self.uglySide.call('ritual_get_13QGles2Texture6gltype')
+
+  @samplerState.GET
+  def _getSamplerState(self) -> QGles2SamplerData:
+    """
+    Reads Qt's data member 'QGles2SamplerData QGles2Texture::samplerState' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGles2Texture. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QGles2SamplerData QGles2Texture::samplerState
+    address = self.uglySide.call('ritual_get_13QGles2Texture12samplerState')
+    from . import QGles2SamplerData
+    return QGles2SamplerData._cuteInside(address, self)
+
+  @specified.GET
+  def _getSpecified(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGles2Texture::specified'.
+    """
+    #  reads the data member bool QGles2Texture::specified
+    return self.uglySide.call('ritual_get_13QGles2Texture9specified')
+
+  @zeroInitialized.GET
+  def _getZeroInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGles2Texture::zeroInitialized'.
+    """
+    #  reads the data member bool QGles2Texture::zeroInitialized
+    return self.uglySide.call('ritual_get_13QGles2Texture15zeroInitialized')
+
+  @mipLevelCount.GET
+  def _getMipLevelCount(self) -> int:
+    """
+    Reads Qt's data member 'int QGles2Texture::mipLevelCount'.
+    """
+    #  reads the data member int QGles2Texture::mipLevelCount
+    return self.uglySide.call('ritual_get_13QGles2Texture13mipLevelCount')
+
+  @samples.GET
+  def _getSamples(self) -> int:
+    """
+    Reads Qt's data member 'int QGles2Texture::samples'.
+    """
+    #  reads the data member int QGles2Texture::samples
+    return self.uglySide.call('ritual_get_13QGles2Texture7samples')
+
+  @usageState.GET
+  def _getUsageState(self) -> UsageState:
+    """
+    Reads Qt's data member 'QGles2Texture::UsageState
+    QGles2Texture::usageState' in place: what it gives stands for the member
+    itself, and a change made through it changes this QGles2Texture. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member UsageState QGles2Texture::usageState
+    address = self.uglySide.call('ritual_get_13QGles2Texture10usageState')
+    return QGles2Texture.UsageState._cuteInside(address, self)
+
+  @generation.GET
+  def _getGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint QGles2Texture::generation'.
+    """
+    #  reads the data member uint QGles2Texture::generation
+    return self.uglySide.call('ritual_get_13QGles2Texture10generation')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @texture.SET
+  def _setTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint QGles2Texture::texture'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('texture', value, int)
+    #  writes the data member GLuint QGles2Texture::texture
+    self.uglySide.call('ritual_set_13QGles2Texture7texture', value)
+
+  @owns.SET
+  def _setOwns(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGles2Texture::owns'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('owns', value, bool)
+    #  writes the data member bool QGles2Texture::owns
+    self.uglySide.call('ritual_set_13QGles2Texture4owns', value)
+
+  @target.SET
+  def _setTarget(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLenum QGles2Texture::target'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('target', value, int)
+    #  writes the data member GLenum QGles2Texture::target
+    self.uglySide.call('ritual_set_13QGles2Texture6target', value)
+
+  @glintformat.SET
+  def _setGlintformat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLenum QGles2Texture::glintformat'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('glintformat', value, int)
+    #  writes the data member GLenum QGles2Texture::glintformat
+    self.uglySide.call('ritual_set_13QGles2Texture11glintformat', value)
+
+  @glsizedintformat.SET
+  def _setGlsizedintformat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLenum QGles2Texture::glsizedintformat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('glsizedintformat', value, int)
+    #  writes the data member GLenum QGles2Texture::glsizedintformat
+    self.uglySide.call('ritual_set_13QGles2Texture16glsizedintformat', value)
+
+  @glformat.SET
+  def _setGlformat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLenum QGles2Texture::glformat'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('glformat', value, int)
+    #  writes the data member GLenum QGles2Texture::glformat
+    self.uglySide.call('ritual_set_13QGles2Texture8glformat', value)
+
+  @gltype.SET
+  def _setGltype(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLenum QGles2Texture::gltype'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('gltype', value, int)
+    #  writes the data member GLenum QGles2Texture::gltype
+    self.uglySide.call('ritual_set_13QGles2Texture6gltype', value)
+
+  @samplerState.SET
+  def _setSamplerState(self, value: QGles2SamplerData) -> None:
+    """
+    Writes Qt's data member 'QGles2SamplerData QGles2Texture::samplerState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGles2SamplerData
+    if not isinstance(value, QGles2SamplerData):
+      raise TypeException('samplerState', value, QGles2SamplerData)
+    #  writes the data member QGles2SamplerData QGles2Texture::samplerState
+    self.uglySide.call(
+        'ritual_set_13QGles2Texture12samplerState', self._valueOf(value),
+    )
+
+  @specified.SET
+  def _setSpecified(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGles2Texture::specified'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('specified', value, bool)
+    #  writes the data member bool QGles2Texture::specified
+    self.uglySide.call('ritual_set_13QGles2Texture9specified', value)
+
+  @zeroInitialized.SET
+  def _setZeroInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGles2Texture::zeroInitialized'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('zeroInitialized', value, bool)
+    #  writes the data member bool QGles2Texture::zeroInitialized
+    self.uglySide.call('ritual_set_13QGles2Texture15zeroInitialized', value)
+
+  @mipLevelCount.SET
+  def _setMipLevelCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGles2Texture::mipLevelCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mipLevelCount', value, int)
+    #  writes the data member int QGles2Texture::mipLevelCount
+    self.uglySide.call('ritual_set_13QGles2Texture13mipLevelCount', value)
+
+  @samples.SET
+  def _setSamples(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGles2Texture::samples'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('samples', value, int)
+    #  writes the data member int QGles2Texture::samples
+    self.uglySide.call('ritual_set_13QGles2Texture7samples', value)
+
+  @usageState.SET
+  def _setUsageState(self, value: UsageState) -> None:
+    """
+    Writes Qt's data member 'QGles2Texture::UsageState
+    QGles2Texture::usageState'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QGles2Texture.UsageState):
+      raise TypeException('usageState', value, QGles2Texture.UsageState)
+    #  writes the data member UsageState QGles2Texture::usageState
+    self.uglySide.call(
+        'ritual_set_13QGles2Texture10usageState', self._valueOf(value),
+    )
+
+  @generation.SET
+  def _setGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QGles2Texture::generation'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('generation', value, int)
+    #  writes the data member uint QGles2Texture::generation
+    self.uglySide.call('ritual_set_13QGles2Texture10generation', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

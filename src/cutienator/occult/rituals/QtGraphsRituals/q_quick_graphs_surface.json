@@ -395,6 +395,96 @@
     ],
     "ritual_ZN19QQuickGraphsSurface12pickSurfacesE9QVector3DS0_RPNS_12SurfaceModelE": [
       "address", "address", "address", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface14m_isIndexDirty": ["bool", "address"],
+    "ritual_set_19QQuickGraphsSurface14m_isIndexDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickGraphsSurface16m_selectionDirty": ["bool", "address"],
+    "ritual_set_19QQuickGraphsSurface16m_selectionDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickGraphsSurface15m_changeTracker": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface15m_changeTracker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface15m_selectedPoint": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface15m_selectedPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface16m_selectedSeries": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface16m_selectedSeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface22m_flatShadingSupported": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface22m_flatShadingSupported": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickGraphsSurface14m_changedItems": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface14m_changedItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface13m_changedRows": ["address", "address"],
+    "ritual_set_19QQuickGraphsSurface13m_changedRows": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface20m_flipHorizontalGrid": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface20m_flipHorizontalGrid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickGraphsSurface17m_changedTextures": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface17m_changedTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface25m_isSeriesVisibilityDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface25m_isSeriesVisibilityDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickGraphsSurface9m_topGrid": ["address", "address"],
+    "ritual_set_19QQuickGraphsSurface9m_topGrid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface14m_topGridScale": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface14m_topGridScale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface17m_topGridRotation": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsSurface17m_topGridRotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface16m_dataDimensions": ["int", "address"],
+    "ritual_set_19QQuickGraphsSurface16m_dataDimensions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuickGraphsSurface12m_grabresult": ["address", "address"],
+    "ritual_set_19QQuickGraphsSurface12m_grabresult": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_QQuickGraphsSurface__QQmlListProperty_QSurface3DSeries": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QQuickGraphsSurface__QSurfaceDataArray": [
+      "nothing", "address"
     ]
   }
 }

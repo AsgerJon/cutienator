@@ -15,10 +15,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import QList
 from . import QtGraphicsAnchorLayout
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ParallelAnchorData(QtGraphicsAnchorLayout.AnchorData):
@@ -37,7 +45,10 @@ class ParallelAnchorData(QtGraphicsAnchorLayout.AnchorData):
   Every function of Qt's QtGraphicsAnchorLayout::ParallelAnchorData that has
   a ritual and that Python can call so far, 2 names in all:
   'updateChildrenSizes', 'secondForward'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QtGraphicsAnchorLayout::ParallelAnchorData that Python can
+  read are attributes, 4 in all: 'firstEdge', 'secondEdge',
+  'm_firstConstraints', 'm_secondConstraints'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -84,12 +95,85 @@ class ParallelAnchorData(QtGraphicsAnchorLayout.AnchorData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtGraphicsAnchorLayout::ParallelAnchorData,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  firstEdge = Field()
+  secondEdge = Field()
+  m_firstConstraints = Field()
+  m_secondConstraints = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @firstEdge.GET
+  def _getFirstEdge(self) -> Optional[QtGraphicsAnchorLayout.AnchorData]:
+    """
+    Reads Qt's data member 'QtGraphicsAnchorLayout::AnchorData *
+    QtGraphicsAnchorLayout::ParallelAnchorData::firstEdge'.
+    """
+    #  reads the data member AnchorData *
+    #      QtGraphicsAnchorLayout::ParallelAnchorData::firstEdge
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout18ParallelAnchorData9firstEdge',
+    )
+    return QtGraphicsAnchorLayout.AnchorData._cuteAt(address)
+
+  @secondEdge.GET
+  def _getSecondEdge(self) -> Optional[QtGraphicsAnchorLayout.AnchorData]:
+    """
+    Reads Qt's data member 'QtGraphicsAnchorLayout::AnchorData *
+    QtGraphicsAnchorLayout::ParallelAnchorData::secondEdge'.
+    """
+    #  reads the data member AnchorData *
+    #      QtGraphicsAnchorLayout::ParallelAnchorData::secondEdge
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout18ParallelAnchorData10secondEdg'
+        'e',
+    )
+    return QtGraphicsAnchorLayout.AnchorData._cuteAt(address)
+
+  @m_firstConstraints.GET
+  def _getM_firstConstraints(self) -> QList[QSimplexConstraint]:
+    """
+    Reads Qt's data member 'QList<QSimplexConstraint *>
+    QtGraphicsAnchorLayout::ParallelAnchorData::m_firstConstraints' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QtGraphicsAnchorLayout::ParallelAnchorData. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<QSimplexConstraint *>
+    #      QtGraphicsAnchorLayout::ParallelAnchorData::m_firstConstraints
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout18ParallelAnchorData18m_firstCo'
+        'nstraints',
+    )
+    from . import QSimplexConstraint
+    return QList[QSimplexConstraint]._cuteInside(address, self)
+
+  @m_secondConstraints.GET
+  def _getM_secondConstraints(self) -> QList[QSimplexConstraint]:
+    """
+    Reads Qt's data member 'QList<QSimplexConstraint *>
+    QtGraphicsAnchorLayout::ParallelAnchorData::m_secondConstraints' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QtGraphicsAnchorLayout::ParallelAnchorData. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSimplexConstraint *>
+    #      QtGraphicsAnchorLayout::ParallelAnchorData::m_secondConstraints
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout18ParallelAnchorData19m_secondC'
+        'onstraints',
+    )
+    from . import QSimplexConstraint
+    return QList[QSimplexConstraint]._cuteInside(address, self)
 
   def secondForward(self) -> bool:
     """
@@ -108,6 +192,86 @@ class ParallelAnchorData(QtGraphicsAnchorLayout.AnchorData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @firstEdge.SET
+  def _setFirstEdge(self, value: QtGraphicsAnchorLayout.AnchorData) -> None:
+    """
+    Writes Qt's data member 'QtGraphicsAnchorLayout::AnchorData *
+    QtGraphicsAnchorLayout::ParallelAnchorData::firstEdge'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtGraphicsAnchorLayout.AnchorData, NoneType)):
+      raise TypeException(
+          'firstEdge', value, QtGraphicsAnchorLayout.AnchorData, NoneType)
+    #  writes the data member AnchorData *
+    #      QtGraphicsAnchorLayout::ParallelAnchorData::firstEdge
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout18ParallelAnchorData9firstEdge',
+        self._addressOf(value),
+    )
+
+  @secondEdge.SET
+  def _setSecondEdge(self, value: QtGraphicsAnchorLayout.AnchorData) -> None:
+    """
+    Writes Qt's data member 'QtGraphicsAnchorLayout::AnchorData *
+    QtGraphicsAnchorLayout::ParallelAnchorData::secondEdge'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtGraphicsAnchorLayout.AnchorData, NoneType)):
+      raise TypeException(
+          'secondEdge', value, QtGraphicsAnchorLayout.AnchorData, NoneType)
+    #  writes the data member AnchorData *
+    #      QtGraphicsAnchorLayout::ParallelAnchorData::secondEdge
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout18ParallelAnchorData10secondEdg'
+        'e',
+        self._addressOf(value),
+    )
+
+  @m_firstConstraints.SET
+  def _setM_firstConstraints(self, value: QList[QSimplexConstraint]) -> None:
+    """
+    Writes Qt's data member 'QList<QSimplexConstraint *>
+    QtGraphicsAnchorLayout::ParallelAnchorData::m_firstConstraints'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSimplexConstraint
+    if isinstance(value, (list, tuple)):
+      value = QList[QSimplexConstraint](value)
+    if not isinstance(value, QList[QSimplexConstraint]):
+      raise TypeException(
+          'm_firstConstraints', value, QList[QSimplexConstraint])
+    #  writes the data member QList<QSimplexConstraint *>
+    #      QtGraphicsAnchorLayout::ParallelAnchorData::m_firstConstraints
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout18ParallelAnchorData18m_firstCo'
+        'nstraints',
+        self._valueOf(value),
+    )
+
+  @m_secondConstraints.SET
+  def _setM_secondConstraints(
+      self,
+      value: QList[QSimplexConstraint],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QSimplexConstraint *>
+    QtGraphicsAnchorLayout::ParallelAnchorData::m_secondConstraints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSimplexConstraint
+    if isinstance(value, (list, tuple)):
+      value = QList[QSimplexConstraint](value)
+    if not isinstance(value, QList[QSimplexConstraint]):
+      raise TypeException(
+          'm_secondConstraints', value, QList[QSimplexConstraint])
+    #  writes the data member QList<QSimplexConstraint *>
+    #      QtGraphicsAnchorLayout::ParallelAnchorData::m_secondConstraints
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout18ParallelAnchorData19m_secondC'
+        'onstraints',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

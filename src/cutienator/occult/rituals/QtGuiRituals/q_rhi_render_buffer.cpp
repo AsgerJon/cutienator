@@ -231,3 +231,81 @@ bool ritual_own_ZN16QRhiRenderBuffer10createFromENS_18NativeRenderBufferE(
     const QRhiRenderBuffer::NativeRenderBuffer *src) {
   return self->QRhiRenderBuffer::createFrom(*src);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Type QRhiRenderBuffer::m_type
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer::Type ritual_get_16QRhiRenderBuffer6m_type(
+    QRhiRenderBuffer *self) {
+  return self->m_type;
+}
+
+//  writes the data member Type QRhiRenderBuffer::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QRhiRenderBuffer6m_type(
+    QRhiRenderBuffer *self,
+    QRhiRenderBuffer::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member QSize QRhiRenderBuffer::m_pixelSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_16QRhiRenderBuffer11m_pixelSize(QRhiRenderBuffer *self) {
+  return &self->m_pixelSize;
+}
+
+//  writes the data member QSize QRhiRenderBuffer::m_pixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QRhiRenderBuffer11m_pixelSize(
+    QRhiRenderBuffer *self,
+    const QSize *value) {
+  self->m_pixelSize = *value;
+}
+
+//  reads the data member int QRhiRenderBuffer::m_sampleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QRhiRenderBuffer13m_sampleCount(QRhiRenderBuffer *self) {
+  return self->m_sampleCount;
+}
+
+//  writes the data member int QRhiRenderBuffer::m_sampleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QRhiRenderBuffer13m_sampleCount(
+    QRhiRenderBuffer *self,
+    int value) {
+  self->m_sampleCount = value;
+}
+
+//  reads the data member Flags QRhiRenderBuffer::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QRhiRenderBuffer7m_flags(QRhiRenderBuffer *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member Flags QRhiRenderBuffer::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QRhiRenderBuffer7m_flags(
+    QRhiRenderBuffer *self,
+    int value) {
+  self->m_flags = QFlags<QRhiRenderBuffer::Flag>::fromInt(value);
+}
+
+//  reads the data member QRhiTexture::Format
+//      QRhiRenderBuffer::m_backingFormatHint
+extern "C" Q_DECL_EXPORT
+QRhiTexture::Format ritual_get_16QRhiRenderBuffer19m_backingFormatHint(
+    QRhiRenderBuffer *self) {
+  return self->m_backingFormatHint;
+}
+
+//  writes the data member QRhiTexture::Format
+//      QRhiRenderBuffer::m_backingFormatHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QRhiRenderBuffer19m_backingFormatHint(
+    QRhiRenderBuffer *self,
+    QRhiTexture::Format value) {
+  self->m_backingFormatHint = value;
+}

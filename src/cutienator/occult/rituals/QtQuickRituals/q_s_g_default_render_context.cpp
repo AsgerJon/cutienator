@@ -955,3 +955,153 @@ void ritual_drop_QSGDefaultRenderContext__QSharedPointer_QSGDepthStencilBuffer(
     QSharedPointer<QSGDepthStencilBuffer> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member InitParams QSGDefaultRenderContext::m_initParams
+extern "C" Q_DECL_EXPORT
+QSGDefaultRenderContext::InitParams *ritual_get_23QSGDefaultRenderContext12m_initParams(
+    QSGDefaultRenderContext *self) {
+  return &self->m_initParams;
+}
+
+//  writes the data member InitParams QSGDefaultRenderContext::m_initParams
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultRenderContext12m_initParams(
+    QSGDefaultRenderContext *self,
+    const QSGDefaultRenderContext::InitParams *value) {
+  self->m_initParams = *value;
+}
+
+//  reads the data member QRhi * QSGDefaultRenderContext::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_23QSGDefaultRenderContext5m_rhi(
+    QSGDefaultRenderContext *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QSGDefaultRenderContext::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultRenderContext5m_rhi(
+    QSGDefaultRenderContext *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member int QSGDefaultRenderContext::m_maxTextureSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QSGDefaultRenderContext16m_maxTextureSize(
+    QSGDefaultRenderContext *self) {
+  return self->m_maxTextureSize;
+}
+
+//  writes the data member int QSGDefaultRenderContext::m_maxTextureSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultRenderContext16m_maxTextureSize(
+    QSGDefaultRenderContext *self,
+    int value) {
+  self->m_maxTextureSize = value;
+}
+
+//  reads the data member QSGRhiAtlasTexture::Manager *
+//      QSGDefaultRenderContext::m_rhiAtlasManager
+extern "C" Q_DECL_EXPORT
+QSGRhiAtlasTexture::Manager *ritual_get_23QSGDefaultRenderContext17m_rhiAtlasManager(
+    QSGDefaultRenderContext *self) {
+  return self->m_rhiAtlasManager;
+}
+
+//  writes the data member QSGRhiAtlasTexture::Manager *
+//      QSGDefaultRenderContext::m_rhiAtlasManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultRenderContext17m_rhiAtlasManager(
+    QSGDefaultRenderContext *self,
+    QSGRhiAtlasTexture::Manager *value) {
+  self->m_rhiAtlasManager = value;
+}
+
+//  reads the data member QRhiCommandBuffer *
+//      QSGDefaultRenderContext::m_currentFrameCommandBuffer
+extern "C" Q_DECL_EXPORT
+QRhiCommandBuffer *ritual_get_23QSGDefaultRenderContext27m_currentFrameCommandBuffer(
+    QSGDefaultRenderContext *self) {
+  return self->m_currentFrameCommandBuffer;
+}
+
+//  writes the data member QRhiCommandBuffer *
+//      QSGDefaultRenderContext::m_currentFrameCommandBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultRenderContext27m_currentFrameCommandBuffer(
+    QSGDefaultRenderContext *self,
+    QRhiCommandBuffer *value) {
+  self->m_currentFrameCommandBuffer = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      QSGDefaultRenderContext::m_currentFrameRenderPass
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_23QSGDefaultRenderContext24m_currentFrameRenderPass(
+    QSGDefaultRenderContext *self) {
+  return self->m_currentFrameRenderPass;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      QSGDefaultRenderContext::m_currentFrameRenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultRenderContext24m_currentFrameRenderPass(
+    QSGDefaultRenderContext *self,
+    QRhiRenderPassDescriptor *value) {
+  self->m_currentFrameRenderPass = value;
+}
+
+//  reads the data member qreal
+//      QSGDefaultRenderContext::m_currentDevicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QSGDefaultRenderContext25m_currentDevicePixelRatio(
+    QSGDefaultRenderContext *self) {
+  return self->m_currentDevicePixelRatio;
+}
+
+//  writes the data member qreal
+//      QSGDefaultRenderContext::m_currentDevicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultRenderContext25m_currentDevicePixelRatio(
+    QSGDefaultRenderContext *self,
+    qreal value) {
+  self->m_currentDevicePixelRatio = value;
+}
+
+//  reads the data member bool QSGDefaultRenderContext::m_useDepthBufferFor2D
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QSGDefaultRenderContext21m_useDepthBufferFor2D(
+    QSGDefaultRenderContext *self) {
+  return self->m_useDepthBufferFor2D;
+}
+
+//  writes the data member bool
+//      QSGDefaultRenderContext::m_useDepthBufferFor2D
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultRenderContext21m_useDepthBufferFor2D(
+    QSGDefaultRenderContext *self,
+    bool value) {
+  self->m_useDepthBufferFor2D = value;
+}
+
+//  reads the data member QRhiResourceUpdateBatch *
+//      QSGDefaultRenderContext::m_glyphCacheResourceUpdates
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatch *ritual_get_23QSGDefaultRenderContext27m_glyphCacheResourceUpdates(
+    QSGDefaultRenderContext *self) {
+  return self->m_glyphCacheResourceUpdates;
+}
+
+//  writes the data member QRhiResourceUpdateBatch *
+//      QSGDefaultRenderContext::m_glyphCacheResourceUpdates
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultRenderContext27m_glyphCacheResourceUpdates(
+    QSGDefaultRenderContext *self,
+    QRhiResourceUpdateBatch *value) {
+  self->m_glyphCacheResourceUpdates = value;
+}

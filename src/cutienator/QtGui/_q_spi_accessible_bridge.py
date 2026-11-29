@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QSpiAccessibleBridge(QObject, QPlatformAccessibility):
   Python can call so far, 8 names in all: 'metaObject', 'tr',
   'notifyAccessibilityUpdate', 'dBusConnection', 'instance',
   'enabledChanged', 'initializeConstantMappings', 'updateStatus'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSpiAccessibleBridge that Python can read are attributes, 1 in all:
+  'cache'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,6 +72,16 @@ class QSpiAccessibleBridge(QObject, QPlatformAccessibility):
     Python never removes a C++ QSpiAccessibleBridge.
   - Qt's 'const SpiRoleMapping &QSpiAccessibleBridge::spiRoleNames() const':
     gives 'QHash<QAccessible::Role, RoleNames>', which has no cute class yet.
+  - Qt's 'reads the data member QtGuiPrivate::DeviceEventControllerAdaptor *
+    QSpiAccessibleBridge::dec': gives
+    'QtGuiPrivate::DeviceEventControllerAdaptor', which has no cute class
+    yet.
+  - Qt's 'reads the data member AtSpiAdaptor *
+    QSpiAccessibleBridge::dbusAdaptor': gives 'AtSpiAdaptor', which has no
+    cute class yet.
+  - Qt's 'reads the data member QAtSpiDBusConnection *
+    QSpiAccessibleBridge::dbusConnection': gives 'QAtSpiDBusConnection',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -186,12 +200,28 @@ class QSpiAccessibleBridge(QObject, QPlatformAccessibility):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSpiAccessibleBridge, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  cache = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cache.GET
+  def _getCache(self) -> Optional[QSpiDBusCache]:
+    """
+    Reads Qt's data member 'QSpiDBusCache * QSpiAccessibleBridge::cache'.
+    """
+    #  reads the data member QSpiDBusCache * QSpiAccessibleBridge::cache
+    address = self.uglySide.call('ritual_get_20QSpiAccessibleBridge5cache')
+    from . import QSpiDBusCache
+    return QSpiDBusCache._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -239,6 +269,20 @@ class QSpiAccessibleBridge(QObject, QPlatformAccessibility):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cache.SET
+  def _setCache(self, value: QSpiDBusCache) -> None:
+    """
+    Writes Qt's data member 'QSpiDBusCache * QSpiAccessibleBridge::cache'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSpiDBusCache
+    if not isinstance(value, (QSpiDBusCache, NoneType)):
+      raise TypeException('cache', value, QSpiDBusCache, NoneType)
+    #  writes the data member QSpiDBusCache * QSpiAccessibleBridge::cache
+    self.uglySide.call(
+        'ritual_set_20QSpiAccessibleBridge5cache', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

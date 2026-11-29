@@ -53,6 +53,24 @@
     ],
     "ritual_drop_Qt3DAnimation_Animation_LerpClipBlend__Qt3DAnimation_Animation_ClipResults": [
       "nothing", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13LerpClipBlend13m_startClipId": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13LerpClipBlend13m_startClipId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13LerpClipBlend11m_endClipId": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13LerpClipBlend11m_endClipId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13LerpClipBlend13m_blendFactor": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13LerpClipBlend13m_blendFactor": [
+      "nothing", "address", "float"
     ]
   }
 }

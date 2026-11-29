@@ -18,6 +18,18 @@
     "ritual_ZN21QSystemSemaphorePosix15modifySemaphoreEP23QSystemSemaphorePrivatei": [
       "bool", "address", "address", "int"
     ],
-    "ritual_ZN21QSystemSemaphorePosixD1Ev": ["nothing", "address"]
+    "ritual_ZN21QSystemSemaphorePosixD1Ev": ["nothing", "address"],
+    "ritual_ZN21QSystemSemaphorePosixC1Ev": ["address"],
+    "ritual_ZN21QSystemSemaphorePosixC1ERKS_": ["address", "address"],
+    "ritual_get_21QSystemSemaphorePosix9semaphore": ["address", "address"],
+    "ritual_set_21QSystemSemaphorePosix9semaphore": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSystemSemaphorePosix16createdSemaphore": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSystemSemaphorePosix16createdSemaphore": [
+      "nothing", "address", "bool"
+    ]
   }
 }

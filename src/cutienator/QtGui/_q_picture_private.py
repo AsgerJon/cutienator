@@ -16,10 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -38,7 +41,11 @@ class QPicturePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QPicturePrivate yet. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QPicturePrivate that Python
+  can read are attributes, 13 in all: 'ref', 'pictbData', 'trecs',
+  'formatOk', 'formatMajor', 'formatMinor', 'brect', 'override_rect',
+  'in_memory_only', 'image_list', 'pixmap_list', 'brush_list', 'pen_list';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -163,6 +170,24 @@ class QPicturePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPicturePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ref = Field()
+  pictbData = Field()
+  trecs = Field()
+  formatOk = Field()
+  formatMajor = Field()
+  formatMinor = Field()
+  brect = Field()
+  override_rect = Field()
+  in_memory_only = Field()
+  image_list = Field()
+  pixmap_list = Field()
+  brush_list = Field()
+  pen_list = Field()
 
   #  Virtual Variables
 
@@ -170,9 +195,329 @@ class QPicturePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QPicturePrivate::ref' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QPicturePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QAtomicInt QPicturePrivate::ref
+    address = self.uglySide.call('ritual_get_15QPicturePrivate3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @pictbData.GET
+  def _getPictbData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QPicturePrivate::pictbData' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPicturePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QPicturePrivate::pictbData
+    address = self.uglySide.call('ritual_get_15QPicturePrivate9pictbData')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @trecs.GET
+  def _getTrecs(self) -> int:
+    """
+    Reads Qt's data member 'int QPicturePrivate::trecs'.
+    """
+    #  reads the data member int QPicturePrivate::trecs
+    return self.uglySide.call('ritual_get_15QPicturePrivate5trecs')
+
+  @formatOk.GET
+  def _getFormatOk(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPicturePrivate::formatOk'.
+    """
+    #  reads the data member bool QPicturePrivate::formatOk
+    return self.uglySide.call('ritual_get_15QPicturePrivate8formatOk')
+
+  @formatMajor.GET
+  def _getFormatMajor(self) -> int:
+    """
+    Reads Qt's data member 'int QPicturePrivate::formatMajor'.
+    """
+    #  reads the data member int QPicturePrivate::formatMajor
+    return self.uglySide.call('ritual_get_15QPicturePrivate11formatMajor')
+
+  @formatMinor.GET
+  def _getFormatMinor(self) -> int:
+    """
+    Reads Qt's data member 'int QPicturePrivate::formatMinor'.
+    """
+    #  reads the data member int QPicturePrivate::formatMinor
+    return self.uglySide.call('ritual_get_15QPicturePrivate11formatMinor')
+
+  @brect.GET
+  def _getBrect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QPicturePrivate::brect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QPicturePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QPicturePrivate::brect
+    address = self.uglySide.call('ritual_get_15QPicturePrivate5brect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @override_rect.GET
+  def _getOverride_rect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QPicturePrivate::override_rect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPicturePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect QPicturePrivate::override_rect
+    address = self.uglySide.call(
+        'ritual_get_15QPicturePrivate13override_rect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @in_memory_only.GET
+  def _getIn_memory_only(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPicturePrivate::in_memory_only'.
+    """
+    #  reads the data member bool QPicturePrivate::in_memory_only
+    return self.uglySide.call('ritual_get_15QPicturePrivate14in_memory_only')
+
+  @image_list.GET
+  def _getImage_list(self) -> QList[QImage]:
+    """
+    Reads Qt's data member 'QList<QImage> QPicturePrivate::image_list' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPicturePrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QImage> QPicturePrivate::image_list
+    address = self.uglySide.call('ritual_get_15QPicturePrivate10image_list')
+    from . import QImage
+    return QList[QImage]._cuteInside(address, self)
+
+  @pixmap_list.GET
+  def _getPixmap_list(self) -> QList[QPixmap]:
+    """
+    Reads Qt's data member 'QList<QPixmap> QPicturePrivate::pixmap_list' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPicturePrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QPixmap> QPicturePrivate::pixmap_list
+    address = self.uglySide.call('ritual_get_15QPicturePrivate11pixmap_list')
+    from . import QPixmap
+    return QList[QPixmap]._cuteInside(address, self)
+
+  @brush_list.GET
+  def _getBrush_list(self) -> QList[QBrush]:
+    """
+    Reads Qt's data member 'QList<QBrush> QPicturePrivate::brush_list' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPicturePrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QBrush> QPicturePrivate::brush_list
+    address = self.uglySide.call('ritual_get_15QPicturePrivate10brush_list')
+    from . import QBrush
+    return QList[QBrush]._cuteInside(address, self)
+
+  @pen_list.GET
+  def _getPen_list(self) -> QList[QPen]:
+    """
+    Reads Qt's data member 'QList<QPen> QPicturePrivate::pen_list' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPicturePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QPen> QPicturePrivate::pen_list
+    address = self.uglySide.call('ritual_get_15QPicturePrivate8pen_list')
+    from . import QPen
+    return QList[QPen]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QPicturePrivate::ref'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QPicturePrivate::ref
+    self.uglySide.call(
+        'ritual_set_15QPicturePrivate3ref', self._valueOf(value),
+    )
+
+  @pictbData.SET
+  def _setPictbData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QPicturePrivate::pictbData'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('pictbData', value, QByteArray)
+    #  writes the data member QByteArray QPicturePrivate::pictbData
+    self.uglySide.call(
+        'ritual_set_15QPicturePrivate9pictbData', self._valueOf(value),
+    )
+
+  @trecs.SET
+  def _setTrecs(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPicturePrivate::trecs'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('trecs', value, int)
+    #  writes the data member int QPicturePrivate::trecs
+    self.uglySide.call('ritual_set_15QPicturePrivate5trecs', value)
+
+  @formatOk.SET
+  def _setFormatOk(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPicturePrivate::formatOk'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('formatOk', value, bool)
+    #  writes the data member bool QPicturePrivate::formatOk
+    self.uglySide.call('ritual_set_15QPicturePrivate8formatOk', value)
+
+  @formatMajor.SET
+  def _setFormatMajor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPicturePrivate::formatMajor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('formatMajor', value, int)
+    #  writes the data member int QPicturePrivate::formatMajor
+    self.uglySide.call('ritual_set_15QPicturePrivate11formatMajor', value)
+
+  @formatMinor.SET
+  def _setFormatMinor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPicturePrivate::formatMinor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('formatMinor', value, int)
+    #  writes the data member int QPicturePrivate::formatMinor
+    self.uglySide.call('ritual_set_15QPicturePrivate11formatMinor', value)
+
+  @brect.SET
+  def _setBrect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QPicturePrivate::brect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('brect', value, QRect)
+    #  writes the data member QRect QPicturePrivate::brect
+    self.uglySide.call(
+        'ritual_set_15QPicturePrivate5brect', self._valueOf(value),
+    )
+
+  @override_rect.SET
+  def _setOverride_rect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QPicturePrivate::override_rect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('override_rect', value, QRect)
+    #  writes the data member QRect QPicturePrivate::override_rect
+    self.uglySide.call(
+        'ritual_set_15QPicturePrivate13override_rect', self._valueOf(value),
+    )
+
+  @in_memory_only.SET
+  def _setIn_memory_only(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPicturePrivate::in_memory_only'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('in_memory_only', value, bool)
+    #  writes the data member bool QPicturePrivate::in_memory_only
+    self.uglySide.call('ritual_set_15QPicturePrivate14in_memory_only', value)
+
+  @image_list.SET
+  def _setImage_list(self, value: QList[QImage]) -> None:
+    """
+    Writes Qt's data member 'QList<QImage> QPicturePrivate::image_list'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QImage
+    if isinstance(value, (list, tuple)):
+      value = QList[QImage](value)
+    if not isinstance(value, QList[QImage]):
+      raise TypeException('image_list', value, QList[QImage])
+    #  writes the data member QList<QImage> QPicturePrivate::image_list
+    self.uglySide.call(
+        'ritual_set_15QPicturePrivate10image_list', self._valueOf(value),
+    )
+
+  @pixmap_list.SET
+  def _setPixmap_list(self, value: QList[QPixmap]) -> None:
+    """
+    Writes Qt's data member 'QList<QPixmap> QPicturePrivate::pixmap_list'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPixmap
+    if isinstance(value, (list, tuple)):
+      value = QList[QPixmap](value)
+    if not isinstance(value, QList[QPixmap]):
+      raise TypeException('pixmap_list', value, QList[QPixmap])
+    #  writes the data member QList<QPixmap> QPicturePrivate::pixmap_list
+    self.uglySide.call(
+        'ritual_set_15QPicturePrivate11pixmap_list', self._valueOf(value),
+    )
+
+  @brush_list.SET
+  def _setBrush_list(self, value: QList[QBrush]) -> None:
+    """
+    Writes Qt's data member 'QList<QBrush> QPicturePrivate::brush_list'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QBrush
+    if isinstance(value, (list, tuple)):
+      value = QList[QBrush](value)
+    if not isinstance(value, QList[QBrush]):
+      raise TypeException('brush_list', value, QList[QBrush])
+    #  writes the data member QList<QBrush> QPicturePrivate::brush_list
+    self.uglySide.call(
+        'ritual_set_15QPicturePrivate10brush_list', self._valueOf(value),
+    )
+
+  @pen_list.SET
+  def _setPen_list(self, value: QList[QPen]) -> None:
+    """
+    Writes Qt's data member 'QList<QPen> QPicturePrivate::pen_list'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPen
+    if isinstance(value, (list, tuple)):
+      value = QList[QPen](value)
+    if not isinstance(value, QList[QPen]):
+      raise TypeException('pen_list', value, QList[QPen])
+    #  writes the data member QList<QPen> QPicturePrivate::pen_list
+    self.uglySide.call(
+        'ritual_set_15QPicturePrivate8pen_list', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +526,18 @@ class QPicturePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPicturePrivate:
+    """
+    Gives a new QPicturePrivate made by Qt's copy constructor: a C++
+    QPicturePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPicturePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPicturePrivate:
+    """As '__copy__': C++ copies a QPicturePrivate whole."""
+    return QPicturePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -641,3 +641,24 @@ QString *ritual_own_ZN18qdesigner_internal9DialogGui20getOpenImageFileNameEP7QWi
           selectedFilter,
           QFlags<QFileDialog::Option>::fromInt(options)));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QFileIconProvider *
+//      qdesigner_internal::DialogGui::m_iconProvider
+extern "C" Q_DECL_EXPORT
+QFileIconProvider *ritual_get_18qdesigner_internal9DialogGui14m_iconProvider(
+    qdesigner_internal::DialogGui *self) {
+  return self->m_iconProvider;
+}
+
+//  writes the data member QFileIconProvider *
+//      qdesigner_internal::DialogGui::m_iconProvider
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal9DialogGui14m_iconProvider(
+    qdesigner_internal::DialogGui *self,
+    QFileIconProvider *value) {
+  self->m_iconProvider = value;
+}

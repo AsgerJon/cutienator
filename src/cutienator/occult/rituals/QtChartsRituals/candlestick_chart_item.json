@@ -75,6 +75,36 @@
     ],
     "ritual_own_ZN20CandlestickChartItem19handleDomainUpdatedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_20CandlestickChartItem14m_boundingRect": [
+      "address", "address"
+    ],
+    "ritual_set_20CandlestickChartItem14m_boundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20CandlestickChartItem8m_series": ["address", "address"],
+    "ritual_set_20CandlestickChartItem8m_series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20CandlestickChartItem13m_seriesIndex": ["int", "address"],
+    "ritual_set_20CandlestickChartItem13m_seriesIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20CandlestickChartItem13m_seriesCount": ["int", "address"],
+    "ritual_set_20CandlestickChartItem13m_seriesCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20CandlestickChartItem12m_timestamps": ["address", "address"],
+    "ritual_set_20CandlestickChartItem12m_timestamps": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20CandlestickChartItem12m_timePeriod": ["double", "address"],
+    "ritual_set_20CandlestickChartItem12m_timePeriod": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20CandlestickChartItem11m_animation": ["address", "address"],
+    "ritual_set_20CandlestickChartItem11m_animation": [
+      "nothing", "address", "address"
     ]
   }
 }

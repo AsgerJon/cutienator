@@ -86,6 +86,18 @@
     "ritual_own_ZN17QFileInfoGatherer5eventEP6QEvent": [
       "bool", "address", "address"
     ],
-    "ritual_own_ZN17QFileInfoGatherer3runEv": ["nothing", "address"]
+    "ritual_own_ZN17QFileInfoGatherer3runEv": ["nothing", "address"],
+    "ritual_get_17QFileInfoGatherer9m_watcher": ["address", "address"],
+    "ritual_set_17QFileInfoGatherer9m_watcher": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QFileInfoGatherer14m_iconProvider": ["address", "address"],
+    "ritual_set_17QFileInfoGatherer14m_iconProvider": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QFileInfoGatherer10m_watching": ["bool", "address"],
+    "ritual_set_17QFileInfoGatherer10m_watching": [
+      "nothing", "address", "bool"
+    ]
   }
 }

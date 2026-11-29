@@ -82,6 +82,52 @@
     ],
     "ritual_own_ZN18qdesigner_internal6Layout12finishLayoutEbP7QLayout": [
       "nothing", "address", "bool", "address"
-    ]
+    ],
+    "ritual_get_18qdesigner_internal6Layout9m_widgets": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal6Layout9m_widgets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal6Layout14m_parentWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal6Layout14m_parentWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal6Layout12m_layoutBase": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal6Layout12m_layoutBase": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal6Layout12m_formWindow": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal6Layout12m_formWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal6Layout12m_layoutType": [
+      "int", "address"
+    ],
+    "ritual_get_18qdesigner_internal6Layout12m_startPoint": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal6Layout12m_startPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal6Layout13m_oldGeometry": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal6Layout13m_oldGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal6Layout22m_reparentLayoutWidget": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal6Layout22m_reparentLayoutWidget": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal6Layout9m_isBreak": ["bool", "address"]
   }
 }

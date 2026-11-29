@@ -42,3 +42,47 @@ void ritual_ZN3QV44Moth17BytecodeGenerator5LabelD1Ev(
     QV4::Moth::BytecodeGenerator::Label *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::BytecodeGenerator::Label::Label(const
+//      QV4::Moth::BytecodeGenerator::Label &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::BytecodeGenerator::Label *ritual_ZN3QV44Moth17BytecodeGenerator5LabelC1ERKS2_(
+    const QV4::Moth::BytecodeGenerator::Label *other) {
+  return new QV4::Moth::BytecodeGenerator::Label(*other);
+}
+
+//  reads the data member BytecodeGenerator *
+//      QV4::Moth::BytecodeGenerator::Label::generator
+extern "C" Q_DECL_EXPORT
+QV4::Moth::BytecodeGenerator *ritual_get_3QV44Moth17BytecodeGenerator5Label9generator(
+    QV4::Moth::BytecodeGenerator::Label *self) {
+  return self->generator;
+}
+
+//  writes the data member BytecodeGenerator *
+//      QV4::Moth::BytecodeGenerator::Label::generator
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator5Label9generator(
+    QV4::Moth::BytecodeGenerator::Label *self,
+    QV4::Moth::BytecodeGenerator *value) {
+  self->generator = value;
+}
+
+//  reads the data member int QV4::Moth::BytecodeGenerator::Label::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth17BytecodeGenerator5Label5index(
+    QV4::Moth::BytecodeGenerator::Label *self) {
+  return self->index;
+}
+
+//  writes the data member int QV4::Moth::BytecodeGenerator::Label::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator5Label5index(
+    QV4::Moth::BytecodeGenerator::Label *self,
+    int value) {
+  self->index = value;
+}

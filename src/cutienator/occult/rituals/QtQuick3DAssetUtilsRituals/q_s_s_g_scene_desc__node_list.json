@@ -8,6 +8,15 @@
     "ritual_ZN13QSSGSceneDesc8NodeListC1EPKPvx": [
       "address", "address", "long long"
     ],
-    "ritual_ZN13QSSGSceneDesc8NodeListD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSSGSceneDesc8NodeListD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSSGSceneDesc8NodeListC1ERKS0_": ["address", "address"],
+    "ritual_get_13QSSGSceneDesc8NodeList4head": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc8NodeList4head": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc8NodeList5count": ["long long", "address"],
+    "ritual_set_13QSSGSceneDesc8NodeList5count": [
+      "nothing", "address", "long long"
+    ]
   }
 }

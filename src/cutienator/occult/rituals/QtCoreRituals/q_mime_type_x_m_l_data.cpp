@@ -74,3 +74,100 @@ void ritual_ZN16QMimeTypeXMLDataD1Ev(QMimeTypeXMLData *self) {
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+#include <QtCore/qlist.h>
+
+//  QMimeTypeXMLData::QMimeTypeXMLData()
+extern "C" Q_DECL_EXPORT
+QMimeTypeXMLData *ritual_ZN16QMimeTypeXMLDataC1Ev() {
+  return new QMimeTypeXMLData();
+}
+
+//  QMimeTypeXMLData::QMimeTypeXMLData(const QMimeTypeXMLData &other)
+extern "C" Q_DECL_EXPORT
+QMimeTypeXMLData *ritual_ZN16QMimeTypeXMLDataC1ERKS_(
+    const QMimeTypeXMLData *other) {
+  return new QMimeTypeXMLData(*other);
+}
+
+//  reads the data member bool QMimeTypeXMLData::hasGlobDeleteAll
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QMimeTypeXMLData16hasGlobDeleteAll(
+    QMimeTypeXMLData *self) {
+  return self->hasGlobDeleteAll;
+}
+
+//  writes the data member bool QMimeTypeXMLData::hasGlobDeleteAll
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeTypeXMLData16hasGlobDeleteAll(
+    QMimeTypeXMLData *self,
+    bool value) {
+  self->hasGlobDeleteAll = value;
+}
+
+//  reads the data member QString QMimeTypeXMLData::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QMimeTypeXMLData4name(QMimeTypeXMLData *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QMimeTypeXMLData::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeTypeXMLData4name(
+    QMimeTypeXMLData *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString QMimeTypeXMLData::genericIconName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QMimeTypeXMLData15genericIconName(
+    QMimeTypeXMLData *self) {
+  return new QString(self->genericIconName);
+}
+
+//  writes the data member QString QMimeTypeXMLData::genericIconName
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeTypeXMLData15genericIconName(
+    QMimeTypeXMLData *self,
+    const QString *value) {
+  self->genericIconName = *value;
+}
+
+//  reads the data member QString QMimeTypeXMLData::iconName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QMimeTypeXMLData8iconName(QMimeTypeXMLData *self) {
+  return new QString(self->iconName);
+}
+
+//  writes the data member QString QMimeTypeXMLData::iconName
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeTypeXMLData8iconName(
+    QMimeTypeXMLData *self,
+    const QString *value) {
+  self->iconName = *value;
+}
+
+//  reads the data member QStringList QMimeTypeXMLData::globPatterns
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_16QMimeTypeXMLData12globPatterns(
+    QMimeTypeXMLData *self) {
+  return &self->globPatterns;
+}
+
+//  writes the data member QStringList QMimeTypeXMLData::globPatterns
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeTypeXMLData12globPatterns(
+    QMimeTypeXMLData *self,
+    const QList<QString> *value) {
+  self->globPatterns = *value;
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

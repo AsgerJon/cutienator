@@ -180,6 +180,18 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaLocalizedText:
+    """
+    Gives a new QOpcUaLocalizedText made by Qt's copy constructor: a C++
+    QOpcUaLocalizedText of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaLocalizedText(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaLocalizedText:
+    """As '__copy__': C++ copies a QOpcUaLocalizedText whole."""
+    return QOpcUaLocalizedText(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaLocalizedText) -> bool:
     """

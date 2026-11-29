@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,11 @@ class QSGSoftwareImageNode(QSGImageNode):
   'filtering', 'setMipmapFiltering', 'mipmapFiltering', 'setAnisotropyLevel',
   'anisotropyLevel', 'setTextureCoordinatesTransform',
   'textureCoordinatesTransform', 'setOwnsTexture', 'ownsTexture'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGSoftwareImageNode that Python can read are attributes, 8 in all:
+  'm_cachedPixmap', 'm_texture', 'm_rect', 'm_sourceRect', 'm_owns',
+  'm_filtering', 'm_transformMode', 'm_cachedMirroredPixmapIsDirty'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,12 +109,125 @@ class QSGSoftwareImageNode(QSGImageNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSoftwareImageNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_cachedPixmap = Field()
+  m_texture = Field()
+  m_rect = Field()
+  m_sourceRect = Field()
+  m_owns = Field()
+  m_filtering = Field()
+  m_transformMode = Field()
+  m_cachedMirroredPixmapIsDirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cachedPixmap.GET
+  def _getM_cachedPixmap(self) -> QPixmap:
+    """
+    Reads Qt's data member 'QPixmap QSGSoftwareImageNode::m_cachedPixmap' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareImageNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPixmap QSGSoftwareImageNode::m_cachedPixmap
+    address = self.uglySide.call(
+        'ritual_get_20QSGSoftwareImageNode14m_cachedPixmap',
+    )
+    from ..QtGui import QPixmap
+    return QPixmap._cuteInside(address, self)
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QSGTexture]:
+    """
+    Reads Qt's data member 'QSGTexture * QSGSoftwareImageNode::m_texture'.
+    """
+    #  reads the data member QSGTexture * QSGSoftwareImageNode::m_texture
+    address = self.uglySide.call(
+        'ritual_get_20QSGSoftwareImageNode9m_texture',
+    )
+    return QSGTexture._cuteAt(address)
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGSoftwareImageNode::m_rect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGSoftwareImageNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF QSGSoftwareImageNode::m_rect
+    address = self.uglySide.call('ritual_get_20QSGSoftwareImageNode6m_rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_sourceRect.GET
+  def _getM_sourceRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGSoftwareImageNode::m_sourceRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareImageNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF QSGSoftwareImageNode::m_sourceRect
+    address = self.uglySide.call(
+        'ritual_get_20QSGSoftwareImageNode12m_sourceRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_owns.GET
+  def _getM_owns(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGSoftwareImageNode::m_owns'.
+    """
+    #  reads the data member bool QSGSoftwareImageNode::m_owns
+    return self.uglySide.call('ritual_get_20QSGSoftwareImageNode6m_owns')
+
+  @m_filtering.GET
+  def _getM_filtering(self) -> QSGTexture.Filtering:
+    """
+    Reads Qt's data member 'QSGTexture::Filtering
+    QSGSoftwareImageNode::m_filtering'.
+    """
+    #  reads the data member QSGTexture::Filtering
+    #      QSGSoftwareImageNode::m_filtering
+    return QSGTexture.Filtering(self.uglySide.call(
+        'ritual_get_20QSGSoftwareImageNode11m_filtering',
+    ))
+
+  @m_transformMode.GET
+  def _getM_transformMode(
+      self,
+  ) -> QSGImageNode.TextureCoordinatesTransformMode:
+    """
+    Reads Qt's data member 'QSGImageNode::TextureCoordinatesTransformMode
+    QSGSoftwareImageNode::m_transformMode'.
+    """
+    #  reads the data member TextureCoordinatesTransformMode
+    #      QSGSoftwareImageNode::m_transformMode
+    return QSGImageNode.TextureCoordinatesTransformMode(self.uglySide.call(
+        'ritual_get_20QSGSoftwareImageNode15m_transformMode',
+    ))
+
+  @m_cachedMirroredPixmapIsDirty.GET
+  def _getM_cachedMirroredPixmapIsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSGSoftwareImageNode::m_cachedMirroredPixmapIsDirty'.
+    """
+    #  reads the data member bool
+    #      QSGSoftwareImageNode::m_cachedMirroredPixmapIsDirty
+    return self.uglySide.call(
+        'ritual_get_20QSGSoftwareImageNode29m_cachedMirroredPixmapIsDirty',
+    )
 
   def rect(self) -> QRectF:
     """
@@ -282,6 +401,125 @@ class QSGSoftwareImageNode(QSGImageNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cachedPixmap.SET
+  def _setM_cachedPixmap(self, value: QPixmap) -> None:
+    """
+    Writes Qt's data member 'QPixmap QSGSoftwareImageNode::m_cachedPixmap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPixmap
+    if not isinstance(value, QPixmap):
+      raise TypeException('m_cachedPixmap', value, QPixmap)
+    #  writes the data member QPixmap QSGSoftwareImageNode::m_cachedPixmap
+    self.uglySide.call(
+        'ritual_set_20QSGSoftwareImageNode14m_cachedPixmap',
+        self._valueOf(value),
+    )
+
+  @m_texture.SET
+  def _setM_texture(self, value: QSGTexture) -> None:
+    """
+    Writes Qt's data member 'QSGTexture * QSGSoftwareImageNode::m_texture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGTexture, NoneType)):
+      raise TypeException('m_texture', value, QSGTexture, NoneType)
+    #  writes the data member QSGTexture * QSGSoftwareImageNode::m_texture
+    self.uglySide.call(
+        'ritual_set_20QSGSoftwareImageNode9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGSoftwareImageNode::m_rect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF QSGSoftwareImageNode::m_rect
+    self.uglySide.call(
+        'ritual_set_20QSGSoftwareImageNode6m_rect', self._valueOf(value),
+    )
+
+  @m_sourceRect.SET
+  def _setM_sourceRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGSoftwareImageNode::m_sourceRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_sourceRect', value, QRectF)
+    #  writes the data member QRectF QSGSoftwareImageNode::m_sourceRect
+    self.uglySide.call(
+        'ritual_set_20QSGSoftwareImageNode12m_sourceRect',
+        self._valueOf(value),
+    )
+
+  @m_owns.SET
+  def _setM_owns(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGSoftwareImageNode::m_owns'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_owns', value, bool)
+    #  writes the data member bool QSGSoftwareImageNode::m_owns
+    self.uglySide.call('ritual_set_20QSGSoftwareImageNode6m_owns', value)
+
+  @m_filtering.SET
+  def _setM_filtering(self, value: QSGTexture.Filtering) -> None:
+    """
+    Writes Qt's data member 'QSGTexture::Filtering
+    QSGSoftwareImageNode::m_filtering'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGTexture.Filtering):
+      raise TypeException('m_filtering', value, QSGTexture.Filtering)
+    #  writes the data member QSGTexture::Filtering
+    #      QSGSoftwareImageNode::m_filtering
+    self.uglySide.call(
+        'ritual_set_20QSGSoftwareImageNode11m_filtering', value.value,
+    )
+
+  @m_transformMode.SET
+  def _setM_transformMode(
+      self,
+      value: QSGImageNode.TextureCoordinatesTransformMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSGImageNode::TextureCoordinatesTransformMode
+    QSGSoftwareImageNode::m_transformMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGImageNode.TextureCoordinatesTransformMode):
+      raise TypeException(
+          'm_transformMode', value, QSGImageNode.TextureCoordinatesTransformMode)
+    #  writes the data member TextureCoordinatesTransformMode
+    #      QSGSoftwareImageNode::m_transformMode
+    self.uglySide.call(
+        'ritual_set_20QSGSoftwareImageNode15m_transformMode', value.value,
+    )
+
+  @m_cachedMirroredPixmapIsDirty.SET
+  def _setM_cachedMirroredPixmapIsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGSoftwareImageNode::m_cachedMirroredPixmapIsDirty'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_cachedMirroredPixmapIsDirty', value, bool)
+    #  writes the data member bool
+    #      QSGSoftwareImageNode::m_cachedMirroredPixmapIsDirty
+    self.uglySide.call(
+        'ritual_set_20QSGSoftwareImageNode29m_cachedMirroredPixmapIsDirty',
+        value,
+    )
 
   @overload(QRectF)
   def setRect(self, rect: QRectF) -> None:

@@ -5,6 +5,21 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QQmlMetaTypeData4TypeD1Ev": ["nothing", "address"]
+    "ritual_ZN16QQmlMetaTypeData4TypeD1Ev": ["nothing", "address"],
+    "ritual_ZN16QQmlMetaTypeData4TypeC1Ev": ["address"],
+    "ritual_ZN16QQmlMetaTypeData4TypeC1ERKS0_": ["address", "address"],
+    "ritual_get_16QQmlMetaTypeData4Type4type": ["address", "address"],
+    "ritual_set_16QQmlMetaTypeData4Type4type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQmlMetaTypeData__Type": ["address"],
+    "ritual_list_add_QQmlMetaTypeData__Type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlMetaTypeData__Type": ["long long", "address"],
+    "ritual_list_at_QQmlMetaTypeData__Type": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlMetaTypeData__Type": ["nothing", "address"]
   }
 }

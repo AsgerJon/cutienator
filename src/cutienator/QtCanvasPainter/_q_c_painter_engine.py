@@ -12,10 +12,14 @@ QCPainterEngine binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,7 +58,7 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCPainterEngine that has a ritual and that Python
-  can call so far, 73 names in all: 'setCustomMatrix', 'endPaint', 'save',
+  can call so far, 74 names in all: 'setCustomMatrix', 'endPaint', 'save',
   'restore', 'setStrokeColor', 'setStrokePaint', 'setFillColor',
   'setFillPaint', 'setLineWidth', 'setLineCap', 'setLineJoin',
   'setGlobalAlpha', 'setGlobalBrightness', 'setGlobalContrast',
@@ -68,12 +72,14 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
   'setTextAntialias', 'setTextAlignment', 'setTextBaseline',
   'setTextDirection', 'textBoundingBox', 'resetDebugCounters',
   'debugCounters', 'setAntialias', 'setMiterLimit', 'cleanup',
-  'releaseUnusedResources', 'handleSetPathWinding', 'handleClosePath',
-  'handleMoveTo', 'handleAddPoint', 'tesselateBezier', 'enforceWinding',
-  'calculateJoins', 'addButtCapStart', 'addRoundCapStart', 'addButtCapEnd',
-  'addRoundCapEnd', 'addVert', 'ensureVertices', 'effectiveTextAlign',
-  'getFillPaint', 'updateStateFontVars'. It can be made from Python, in 1
-  way; see '__init__'.
+  'releaseUnusedResources', 'appendCommandsData', 'handleSetPathWinding',
+  'handleClosePath', 'handleMoveTo', 'handleAddPoint', 'tesselateBezier',
+  'enforceWinding', 'calculateJoins', 'addButtCapStart', 'addRoundCapStart',
+  'addButtCapEnd', 'addRoundCapEnd', 'addVert', 'ensureVertices',
+  'effectiveTextAlign', 'getFillPaint', 'updateStateFontVars'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QCPainterEngine that Python can read are attributes, 2 in all: 'ctx',
+  'state'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,18 +88,19 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
     enum 'QCCommand', whose class cannot be named here.
   - Qt's 'void QCPainterEngine::appendCommands(const QCCommand *commands, int
     cCount)': names 'QCCommand', which has no cute class yet.
-  - Qt's 'void QCPainterEngine::appendCommandsData(const float *commandsData,
-    int dCount, bool ignoreTransform)': names 'float', which has no cute
-    class yet.
   - Qt's 'QCPainterEngine::~QCPainterEngine()': the destructor: Python
     removes its C++ QCPainterEngine by it, and has no other use for it.
+  - Qt's 'reads the data member QCPainterRhiRenderer *
+    QCPainterEngine::m_renderer': gives 'QCPainterRhiRenderer', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
 
-  39 of the 118 functions Qt declares: 25 leans on 'QCPainterRhiRenderer; 12
+  40 of the 120 functions Qt declares: 25 leans on 'QCPainterRhiRenderer; 12
   Qt's library has no name for it, and its code in Qt's source does not
-  compile apart from its file; 2 leans on 'QCPainterEngine.
+  compile apart from its file; 2 leans on 'QCPainterEngine; 1 cannot be
+  called and cannot be called through the meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -109,17 +116,16 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
     Python, in a new cute QCPainterEngine.
   - Each name of Qt's QCPainterEngine that has no cute function yet,
     'addBevelJoin', 'addRoundJoin', 'appendCommand', 'appendCommands',
-    'appendCommandsData', 'appendPainterPath', 'beginPaint',
-    'commandsToPaths', 'createImage', 'deleteImage', 'drawImageId',
-    'drawImageIdAt', 'expandFill', 'expandStroke', 'fill',
-    'fillCachedPathUpdateRequired', 'fillForClear', 'fillPlainRect',
-    'fillShapedText', 'fillText', 'getStrokePaint', 'initialize',
-    'preparePainterPath', 'removePathGroup', 'renderFilledText', 'reset',
-    'resetClipRect', 'setAntialiasingEnabled', 'setClipRect',
-    'setDevicePixelRatio', 'setHighQualityStrokingEnabled', 'setStencilClip',
-    'setWindingEnforceEnabled', 'stroke', 'strokeCachedPathUpdateRequired',
-    'syncDebugCounters', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'appendPainterPath', 'beginPaint', 'commandsToPaths', 'createImage',
+    'deleteImage', 'drawImageId', 'drawImageIdAt', 'expandFill',
+    'expandStroke', 'fill', 'fillCachedPathUpdateRequired', 'fillForClear',
+    'fillPlainRect', 'fillShapedText', 'fillText', 'getStrokePaint',
+    'initialize', 'preparePainterPath', 'removePathGroup',
+    'renderFilledText', 'reset', 'resetClipRect', 'setAntialiasingEnabled',
+    'setClipRect', 'setDevicePixelRatio', 'setHighQualityStrokingEnabled',
+    'setStencilClip', 'setWindingEnforceEnabled', 'stroke',
+    'strokeCachedPathUpdateRequired', 'syncDebugCounters', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QCPainterEngine, each a class in here as in
@@ -158,12 +164,43 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCPainterEngine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ctx = Field()
+  state = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ctx.GET
+  def _getCtx(self) -> QCContext:
+    """
+    Reads Qt's data member 'QCContext QCPainterEngine::ctx' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCPainterEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCContext QCPainterEngine::ctx
+    address = self.uglySide.call('ritual_get_15QCPainterEngine3ctx')
+    from . import QCContext
+    return QCContext._cuteInside(address, self)
+
+  @state.GET
+  def _getState(self) -> QCState:
+    """
+    Reads Qt's data member 'QCState QCPainterEngine::state' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCPainterEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCState QCPainterEngine::state
+    address = self.uglySide.call('ritual_get_15QCPainterEngine5state')
+    from . import QCState
+    return QCState._cuteInside(address, self)
 
   def fillRule(self) -> QCanvasPainter.FillRule:
     """
@@ -257,6 +294,34 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ctx.SET
+  def _setCtx(self, value: QCContext) -> None:
+    """
+    Writes Qt's data member 'QCContext QCPainterEngine::ctx'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QCContext
+    if not isinstance(value, QCContext):
+      raise TypeException('ctx', value, QCContext)
+    #  writes the data member QCContext QCPainterEngine::ctx
+    self.uglySide.call(
+        'ritual_set_15QCPainterEngine3ctx', self._valueOf(value),
+    )
+
+  @state.SET
+  def _setState(self, value: QCState) -> None:
+    """
+    Writes Qt's data member 'QCState QCPainterEngine::state'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QCState
+    if not isinstance(value, QCState):
+      raise TypeException('state', value, QCState)
+    #  writes the data member QCState QCPainterEngine::state
+    self.uglySide.call(
+        'ritual_set_15QCPainterEngine5state', self._valueOf(value),
+    )
 
   @overload(QMatrix4x4)
   def setCustomMatrix(self, matrix: QMatrix4x4) -> None:
@@ -827,6 +892,18 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCPainterEngine:
+    """
+    Gives a new QCPainterEngine made by Qt's copy constructor: a C++
+    QCPainterEngine of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCPainterEngine(self)
+
+  def __deepcopy__(self, memo: dict) -> QCPainterEngine:
+    """As '__copy__': C++ copies a QCPainterEngine whole."""
+    return QCPainterEngine(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -843,6 +920,27 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
     #  QCPainterEngine::QCPainterEngine()
     self._noteCreation(QCPainterEngine, lambda: Rituals.call(
         'ritual_ZN15QCPainterEngineC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCPainterEngine) -> None:
+    """
+    Notes what was given, for Qt's 'QCPainterEngine::QCPainterEngine(const
+    QCPainterEngine &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcpainterengine.html#QCPainterEngine
+
+    Parameters
+    ----------
+
+    other : QCPainterEngine
+      Passed on as a value: Qt reads the C++ QCPainterEngine, which stays
+      Python's own.
+    """
+    #  QCPainterEngine::QCPainterEngine(const QCPainterEngine &other)
+    self._noteCreation(QCPainterEngine, lambda: Rituals.call(
+        'ritual_ZN15QCPainterEngineC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1544,6 +1642,42 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QCPainterEngine22releaseUnusedResourcesEv',
     )
 
+  @overload(list, int)
+  @overload(list, int, bool)
+  def appendCommandsData(
+      self,
+      commandsData: list,
+      dCount: int,
+      ignoreTransform: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void QCPainterEngine::appendCommandsData(const float
+    *commandsData, int dCount, bool ignoreTransform)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcpainterengine.html#appendCommandsData
+
+    Parameters
+    ----------
+
+    commandsData : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    dCount : int
+      Passed on as it is.
+
+    ignoreTransform : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void QCPainterEngine::appendCommandsData(const float *commandsData,
+    #      int dCount, bool ignoreTransform)
+    commandsData = (ctypes.c_float * len(commandsData))(*commandsData)
+    self.uglySide.call(
+        'ritual_ZN15QCPainterEngine18appendCommandsDataEPKfib',
+        ctypes.addressof(commandsData), dCount, ignoreTransform,
+    )
+
   @overload(QCanvasPainter.PathWinding)
   def handleSetPathWinding(
       self,
@@ -2095,19 +2229,6 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
         "int cCount)': names 'QCCommand', which has no cute class yet.")
 
   @staticmethod
-  def appendCommandsData(*__, **_) -> Never:
-    """
-    Qt's 'void QCPainterEngine::appendCommandsData(const float *commandsData,
-    int dCount, bool ignoreTransform)': names 'float', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QCPainterEngine.appendCommandsData' has no cute function yet. "
-        "Qt's 'void QCPainterEngine::appendCommandsData(const float "
-        "*commandsData, int dCount, bool ignoreTransform)': names 'float', "
-        "which has no cute class yet.")
-
-  @staticmethod
   def appendPainterPath(*__, **_) -> Never:
     """
     - Qt's 'void QCPainterEngine::appendPainterPath(const QCanvasPath &path,
@@ -2366,20 +2487,37 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def fillShapedText(*__, **_) -> Never:
     """
-    Qt's 'void QCPainterEngine::fillShapedText(QFontEngine *fontEngine, const
-    quint32 *glyphIndexes, const QFixedPoint *glyphPositions, int
-    glyphCount)': leans on
-    'QCPainterRhiRenderer::populateFontFromShapedText(QFontEngine*, unsigned
-    int const*, QFixedPoint const*, int,
-    QVarLengthArray<QCRhiDistanceFieldGlyphCache::TexturedPoint2D, 256ll>&,
-    QVarLengthArray<unsigned int, 384ll>&)', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    - Qt's 'void QCPainterEngine::fillShapedText(QFontEngine *fontEngine,
+      const quint32 *glyphIndexes, const QList<QFixedPoint>
+      &glyphPositions)': cannot be called and cannot be called through the
+      meta-object and cannot be copied: no header file has its code, Qt's
+      source does not mark it or its class for use from outside Qt or writes
+      it 'inline' or nowhere, and it is no signal, slot or invokable function
+      giving back nothing, of a class built on QObject, and Qt's source has
+      no code for it that could be told from the rest.
+    - Qt's 'void QCPainterEngine::fillShapedText(QFontEngine *fontEngine,
+      const quint32 *glyphIndexes, const QFixedPoint *glyphPositions, int
+      glyphCount)': leans on
+      'QCPainterRhiRenderer::populateFontFromShapedText(QFontEngine*,
+      unsigned int const*, QFixedPoint const*, int,
+      QVarLengthArray<QCRhiDistanceFieldGlyphCache::TexturedPoint2D, 256ll>&,
+      QVarLengthArray<unsigned int, 384ll>&)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QCPainterEngine.fillShapedText' has no cute function yet. Qt's "
         "'void QCPainterEngine::fillShapedText(QFontEngine *fontEngine, "
-        "const quint32 *glyphIndexes, const QFixedPoint *glyphPositions, "
-        "int glyphCount)': leans on "
+        "const quint32 *glyphIndexes, const QList<QFixedPoint> "
+        "&glyphPositions)': cannot be called and cannot be called through "
+        "the meta-object and cannot be copied: no header file has its code, "
+        "Qt's source does not mark it or its class for use from outside Qt "
+        "or writes it 'inline' or nowhere, and it is no signal, slot or "
+        "invokable function giving back nothing, of a class built on "
+        "QObject, and Qt's source has no code for it that could be told "
+        "from the rest. Qt's 'void "
+        "QCPainterEngine::fillShapedText(QFontEngine *fontEngine, const "
+        "quint32 *glyphIndexes, const QFixedPoint *glyphPositions, int "
+        "glyphCount)': leans on "
         "'QCPainterRhiRenderer::populateFontFromShapedText(QFontEngine*, "
         "unsigned int const*, QFixedPoint const*, int, "
         "QVarLengthArray<QCRhiDistanceFieldGlyphCache::TexturedPoint2D, "

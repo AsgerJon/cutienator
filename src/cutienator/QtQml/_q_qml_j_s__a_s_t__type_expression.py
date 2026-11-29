@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,6 +42,8 @@ class TypeExpression(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::TypeExpression that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::TypeExpression that Python can read
+  are attributes, 1 in all: 'm_type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +89,30 @@ class TypeExpression(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::TypeExpression, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_type = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Optional[QQmlJS.AST.Type]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::Type *
+    QQmlJS::AST::TypeExpression::m_type'.
+    """
+    #  reads the data member Type * QQmlJS::AST::TypeExpression::m_type
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14TypeExpression6m_type',
+    )
+    return QQmlJS.AST.Type._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -142,6 +164,21 @@ class TypeExpression(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: QQmlJS.AST.Type) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::Type *
+    QQmlJS::AST::TypeExpression::m_type'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.Type, NoneType)):
+      raise TypeException('m_type', value, QQmlJS.AST.Type, NoneType)
+    #  writes the data member Type * QQmlJS::AST::TypeExpression::m_type
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14TypeExpression6m_type',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

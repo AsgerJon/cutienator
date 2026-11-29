@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -59,7 +61,10 @@ class QQuick3DXrEyeCamera(QQuick3DCamera):
   'rightTangentChanged', 'upTangentChanged', 'downTangentChanged',
   'clipNearChanged', 'clipFarChanged', 'updateSpatialNode',
   'maybeUpdateProjection'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuick3DXrEyeCamera that Python can
+  read are attributes, 8 in all: 'm_projection', 'm_leftTangent',
+  'm_rightTangent', 'm_upTangent', 'm_downTangent', 'm_clipNear',
+  'm_clipFar', 'm_dirtyFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +160,107 @@ class QQuick3DXrEyeCamera(QQuick3DCamera):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrEyeCamera, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_projection = Field()
+  m_leftTangent = Field()
+  m_rightTangent = Field()
+  m_upTangent = Field()
+  m_downTangent = Field()
+  m_clipNear = Field()
+  m_clipFar = Field()
+  m_dirtyFlags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_projection.GET
+  def _getM_projection(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 QQuick3DXrEyeCamera::m_projection' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DXrEyeCamera. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMatrix4x4 QQuick3DXrEyeCamera::m_projection
+    address = self.uglySide.call(
+        'ritual_get_19QQuick3DXrEyeCamera12m_projection',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_leftTangent.GET
+  def _getM_leftTangent(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DXrEyeCamera::m_leftTangent'.
+    """
+    #  reads the data member float QQuick3DXrEyeCamera::m_leftTangent
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DXrEyeCamera13m_leftTangent',
+    )
+
+  @m_rightTangent.GET
+  def _getM_rightTangent(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DXrEyeCamera::m_rightTangent'.
+    """
+    #  reads the data member float QQuick3DXrEyeCamera::m_rightTangent
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DXrEyeCamera14m_rightTangent',
+    )
+
+  @m_upTangent.GET
+  def _getM_upTangent(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DXrEyeCamera::m_upTangent'.
+    """
+    #  reads the data member float QQuick3DXrEyeCamera::m_upTangent
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DXrEyeCamera11m_upTangent',
+    )
+
+  @m_downTangent.GET
+  def _getM_downTangent(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DXrEyeCamera::m_downTangent'.
+    """
+    #  reads the data member float QQuick3DXrEyeCamera::m_downTangent
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DXrEyeCamera13m_downTangent',
+    )
+
+  @m_clipNear.GET
+  def _getM_clipNear(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DXrEyeCamera::m_clipNear'.
+    """
+    #  reads the data member float QQuick3DXrEyeCamera::m_clipNear
+    return self.uglySide.call('ritual_get_19QQuick3DXrEyeCamera10m_clipNear')
+
+  @m_clipFar.GET
+  def _getM_clipFar(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DXrEyeCamera::m_clipFar'.
+    """
+    #  reads the data member float QQuick3DXrEyeCamera::m_clipFar
+    return self.uglySide.call('ritual_get_19QQuick3DXrEyeCamera9m_clipFar')
+
+  @m_dirtyFlags.GET
+  def _getM_dirtyFlags(self) -> int:
+    """
+    Reads Qt's data member 'QQuick3DXrEyeCamera::DirtyFlagT
+    QQuick3DXrEyeCamera::m_dirtyFlags'.
+    """
+    #  reads the data member DirtyFlagT QQuick3DXrEyeCamera::m_dirtyFlags
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DXrEyeCamera12m_dirtyFlags',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -249,6 +349,109 @@ class QQuick3DXrEyeCamera(QQuick3DCamera):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_projection.SET
+  def _setM_projection(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4 QQuick3DXrEyeCamera::m_projection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_projection', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4 QQuick3DXrEyeCamera::m_projection
+    self.uglySide.call(
+        'ritual_set_19QQuick3DXrEyeCamera12m_projection',
+        self._valueOf(value),
+    )
+
+  @m_leftTangent.SET
+  def _setM_leftTangent(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DXrEyeCamera::m_leftTangent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_leftTangent', value, int, float)
+    #  writes the data member float QQuick3DXrEyeCamera::m_leftTangent
+    self.uglySide.call(
+        'ritual_set_19QQuick3DXrEyeCamera13m_leftTangent', value,
+    )
+
+  @m_rightTangent.SET
+  def _setM_rightTangent(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DXrEyeCamera::m_rightTangent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rightTangent', value, int, float)
+    #  writes the data member float QQuick3DXrEyeCamera::m_rightTangent
+    self.uglySide.call(
+        'ritual_set_19QQuick3DXrEyeCamera14m_rightTangent', value,
+    )
+
+  @m_upTangent.SET
+  def _setM_upTangent(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DXrEyeCamera::m_upTangent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_upTangent', value, int, float)
+    #  writes the data member float QQuick3DXrEyeCamera::m_upTangent
+    self.uglySide.call(
+        'ritual_set_19QQuick3DXrEyeCamera11m_upTangent', value,
+    )
+
+  @m_downTangent.SET
+  def _setM_downTangent(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DXrEyeCamera::m_downTangent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_downTangent', value, int, float)
+    #  writes the data member float QQuick3DXrEyeCamera::m_downTangent
+    self.uglySide.call(
+        'ritual_set_19QQuick3DXrEyeCamera13m_downTangent', value,
+    )
+
+  @m_clipNear.SET
+  def _setM_clipNear(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DXrEyeCamera::m_clipNear'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_clipNear', value, int, float)
+    #  writes the data member float QQuick3DXrEyeCamera::m_clipNear
+    self.uglySide.call('ritual_set_19QQuick3DXrEyeCamera10m_clipNear', value)
+
+  @m_clipFar.SET
+  def _setM_clipFar(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DXrEyeCamera::m_clipFar'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_clipFar', value, int, float)
+    #  writes the data member float QQuick3DXrEyeCamera::m_clipFar
+    self.uglySide.call('ritual_set_19QQuick3DXrEyeCamera9m_clipFar', value)
+
+  @m_dirtyFlags.SET
+  def _setM_dirtyFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrEyeCamera::DirtyFlagT
+    QQuick3DXrEyeCamera::m_dirtyFlags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyFlags', value, int)
+    #  writes the data member DirtyFlagT QQuick3DXrEyeCamera::m_dirtyFlags
+    self.uglySide.call(
+        'ritual_set_19QQuick3DXrEyeCamera12m_dirtyFlags', value,
+    )
 
   @overload(float)
   def setLeftTangent(self, leftTangent: float) -> None:

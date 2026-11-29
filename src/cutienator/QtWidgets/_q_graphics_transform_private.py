@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QGraphicsTransformPrivate(QObjectPrivate):
 
   Every function of Qt's QGraphicsTransformPrivate that has a ritual and that
   Python can call so far, 3 names in all: 'q_func', 'setItem', 'updateItem'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QGraphicsTransformPrivate that Python can read are attributes, 1 in
+  all: 'item'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,6 +117,12 @@ class QGraphicsTransformPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsTransformPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  item = Field()
 
   #  Virtual Variables
 
@@ -120,9 +130,37 @@ class QGraphicsTransformPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @item.GET
+  def _getItem(self) -> Optional[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QGraphicsItem * QGraphicsTransformPrivate::item'.
+    """
+    #  reads the data member QGraphicsItem * QGraphicsTransformPrivate::item
+    address = self.uglySide.call(
+        'ritual_get_25QGraphicsTransformPrivate4item',
+    )
+    from . import QGraphicsItem
+    return QGraphicsItem._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @item.SET
+  def _setItem(self, value: QGraphicsItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsItem *
+    QGraphicsTransformPrivate::item'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if not isinstance(value, (QGraphicsItem, NoneType)):
+      raise TypeException('item', value, QGraphicsItem, NoneType)
+    #  writes the data member QGraphicsItem * QGraphicsTransformPrivate::item
+    self.uglySide.call(
+        'ritual_set_25QGraphicsTransformPrivate4item',
+        self._addressOf(value, 'QGraphicsItem'),
+    )
 
   @overload(QGraphicsItem)
   @overload(NoneType)

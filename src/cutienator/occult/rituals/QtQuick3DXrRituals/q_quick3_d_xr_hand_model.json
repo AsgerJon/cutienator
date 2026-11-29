@@ -20,6 +20,16 @@
     "ritual_ZN19QQuick3DXrHandModel18handTrackerChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19QQuick3DXrHandModel10updatePoseEv": ["nothing", "address"]
+    "ritual_ZN19QQuick3DXrHandModel10updatePoseEv": ["nothing", "address"],
+    "ritual_get_19QQuick3DXrHandModel13m_handTracker": ["address", "address"],
+    "ritual_set_19QQuick3DXrHandModel13m_handTracker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DXrHandModel13m_initialized": ["bool", "address"],
+    "ritual_set_19QQuick3DXrHandModel13m_initialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuick3DXrHandModel6m_hand": ["int", "address"],
+    "ritual_set_19QQuick3DXrHandModel6m_hand": ["nothing", "address", "int"]
   }
 }

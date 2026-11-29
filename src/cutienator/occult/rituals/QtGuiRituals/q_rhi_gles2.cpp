@@ -3686,3 +3686,500 @@ bool ritual_own_ZNK9QRhiGles212isDeviceLostEv(const QRhiGles2 *self) {
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+#include <QtGui/qsurfaceformat.h>
+#include <QtGui/6.12.0/QtGui/rhi/qrhi_platform.h>
+#include <optional>
+#include <QtCore/QByteArray>
+
+//  reads the data member QRhi::Flags QRhiGles2::rhiFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QRhiGles28rhiFlags(QRhiGles2 *self) {
+  return static_cast<int>(self->rhiFlags.toInt());
+}
+
+//  writes the data member QRhi::Flags QRhiGles2::rhiFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles28rhiFlags(QRhiGles2 *self, int value) {
+  self->rhiFlags = QFlags<QRhi::Flag>::fromInt(value);
+}
+
+//  reads the data member QOpenGLContext * QRhiGles2::ctx
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_9QRhiGles23ctx(QRhiGles2 *self) {
+  return self->ctx;
+}
+
+//  writes the data member QOpenGLContext * QRhiGles2::ctx
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles23ctx(QRhiGles2 *self, QOpenGLContext *value) {
+  self->ctx = value;
+}
+
+//  reads the data member bool QRhiGles2::importedContext
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QRhiGles215importedContext(QRhiGles2 *self) {
+  return self->importedContext;
+}
+
+//  writes the data member bool QRhiGles2::importedContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles215importedContext(QRhiGles2 *self, bool value) {
+  self->importedContext = value;
+}
+
+//  reads the data member QSurfaceFormat QRhiGles2::requestedFormat
+extern "C" Q_DECL_EXPORT
+QSurfaceFormat *ritual_get_9QRhiGles215requestedFormat(QRhiGles2 *self) {
+  return &self->requestedFormat;
+}
+
+//  writes the data member QSurfaceFormat QRhiGles2::requestedFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles215requestedFormat(
+    QRhiGles2 *self,
+    const QSurfaceFormat *value) {
+  self->requestedFormat = *value;
+}
+
+//  reads the data member QSurface * QRhiGles2::fallbackSurface
+extern "C" Q_DECL_EXPORT
+QSurface *ritual_get_9QRhiGles215fallbackSurface(QRhiGles2 *self) {
+  return self->fallbackSurface;
+}
+
+//  writes the data member QSurface * QRhiGles2::fallbackSurface
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles215fallbackSurface(
+    QRhiGles2 *self,
+    QSurface *value) {
+  self->fallbackSurface = value;
+}
+
+//  reads the data member QOpenGLContext * QRhiGles2::maybeShareContext
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_9QRhiGles217maybeShareContext(QRhiGles2 *self) {
+  return self->maybeShareContext;
+}
+
+//  writes the data member QOpenGLContext * QRhiGles2::maybeShareContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles217maybeShareContext(
+    QRhiGles2 *self,
+    QOpenGLContext *value) {
+  self->maybeShareContext = value;
+}
+
+//  reads the data member bool QRhiGles2::needsMakeCurrentDueToSwap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QRhiGles225needsMakeCurrentDueToSwap(QRhiGles2 *self) {
+  return self->needsMakeCurrentDueToSwap;
+}
+
+//  writes the data member bool QRhiGles2::needsMakeCurrentDueToSwap
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles225needsMakeCurrentDueToSwap(
+    QRhiGles2 *self,
+    bool value) {
+  self->needsMakeCurrentDueToSwap = value;
+}
+
+//  reads the data member QOpenGLExtensions * QRhiGles2::f
+extern "C" Q_DECL_EXPORT
+QOpenGLExtensions *ritual_get_9QRhiGles21f(QRhiGles2 *self) {
+  return self->f;
+}
+
+//  writes the data member QOpenGLExtensions * QRhiGles2::f
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles21f(QRhiGles2 *self, QOpenGLExtensions *value) {
+  self->f = value;
+}
+
+//  reads the data member void (*)(GLenum, GLenum) QRhiGles2::glPolygonMode
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles213glPolygonMode(QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glPolygonMode);
+}
+
+//  writes the data member void (*)(GLenum, GLenum) QRhiGles2::glPolygonMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles213glPolygonMode(QRhiGles2 *self, void *value) {
+  self->glPolygonMode = reinterpret_cast<void (*)(GLenum, GLenum)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLint, GLsizei, GLint,
+//      GLenum, GLenum, const void *) QRhiGles2::glTexImage1D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles212glTexImage1D(QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glTexImage1D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLint, GLsizei, GLint,
+//      GLenum, GLenum, const void *) QRhiGles2::glTexImage1D
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles212glTexImage1D(QRhiGles2 *self, void *value) {
+  self->glTexImage1D = reinterpret_cast<void (*)(GLenum, GLint, GLint, GLsizei, GLint, GLenum, GLenum, const void *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLenum, GLsizei)
+//      QRhiGles2::glTexStorage1D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles214glTexStorage1D(QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glTexStorage1D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLenum, GLsizei)
+//      QRhiGles2::glTexStorage1D
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles214glTexStorage1D(QRhiGles2 *self, void *value) {
+  self->glTexStorage1D = reinterpret_cast<void (*)(GLenum, GLint, GLenum, GLsizei)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLint, GLsizei, GLenum,
+//      GLenum, const GLvoid *) QRhiGles2::glTexSubImage1D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles215glTexSubImage1D(QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glTexSubImage1D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLint, GLsizei, GLenum,
+//      GLenum, const GLvoid *) QRhiGles2::glTexSubImage1D
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles215glTexSubImage1D(QRhiGles2 *self, void *value) {
+  self->glTexSubImage1D = reinterpret_cast<void (*)(GLenum, GLint, GLint, GLsizei, GLenum, GLenum, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
+//      GLsizei) QRhiGles2::glCopyTexSubImage1D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles219glCopyTexSubImage1D(QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glCopyTexSubImage1D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
+//      GLsizei) QRhiGles2::glCopyTexSubImage1D
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles219glCopyTexSubImage1D(
+    QRhiGles2 *self,
+    void *value) {
+  self->glCopyTexSubImage1D = reinterpret_cast<void (*)(GLenum, GLint, GLint, GLint, GLint, GLsizei)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLenum, GLsizei, GLint,
+//      GLsizei, const GLvoid *) QRhiGles2::glCompressedTexImage1D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles222glCompressedTexImage1D(QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glCompressedTexImage1D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLenum, GLsizei, GLint,
+//      GLsizei, const GLvoid *) QRhiGles2::glCompressedTexImage1D
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles222glCompressedTexImage1D(
+    QRhiGles2 *self,
+    void *value) {
+  self->glCompressedTexImage1D = reinterpret_cast<void (*)(GLenum, GLint, GLenum, GLsizei, GLint, GLsizei, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLint, GLsizei, GLenum,
+//      GLsizei, const GLvoid *) QRhiGles2::glCompressedTexSubImage1D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles225glCompressedTexSubImage1D(QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glCompressedTexSubImage1D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLint, GLsizei, GLenum,
+//      GLsizei, const GLvoid *) QRhiGles2::glCompressedTexSubImage1D
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles225glCompressedTexSubImage1D(
+    QRhiGles2 *self,
+    void *value) {
+  self->glCompressedTexSubImage1D = reinterpret_cast<void (*)(GLenum, GLint, GLint, GLsizei, GLenum, GLsizei, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLenum, GLenum, GLuint, GLint)
+//      QRhiGles2::glFramebufferTexture1D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles222glFramebufferTexture1D(QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glFramebufferTexture1D);
+}
+
+//  writes the data member void (*)(GLenum, GLenum, GLenum, GLuint, GLint)
+//      QRhiGles2::glFramebufferTexture1D
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles222glFramebufferTexture1D(
+    QRhiGles2 *self,
+    void *value) {
+  self->glFramebufferTexture1D = reinterpret_cast<void (*)(GLenum, GLenum, GLenum, GLuint, GLint)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLenum, GLuint, GLint, GLint,
+//      GLsizei) QRhiGles2::glFramebufferTextureMultiviewOVR
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles232glFramebufferTextureMultiviewOVR(
+    QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glFramebufferTextureMultiviewOVR);
+}
+
+//  writes the data member void (*)(GLenum, GLenum, GLuint, GLint, GLint,
+//      GLsizei) QRhiGles2::glFramebufferTextureMultiviewOVR
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles232glFramebufferTextureMultiviewOVR(
+    QRhiGles2 *self,
+    void *value) {
+  self->glFramebufferTextureMultiviewOVR = reinterpret_cast<void (*)(GLenum, GLenum, GLuint, GLint, GLint, GLsizei)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum) QRhiGles2::glQueryCounter
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles214glQueryCounter(QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glQueryCounter);
+}
+
+//  writes the data member void (*)(GLuint, GLenum) QRhiGles2::glQueryCounter
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles214glQueryCounter(QRhiGles2 *self, void *value) {
+  self->glQueryCounter = reinterpret_cast<void (*)(GLuint, GLenum)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, quint64 *)
+//      QRhiGles2::glGetQueryObjectui64v
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles221glGetQueryObjectui64v(QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glGetQueryObjectui64v);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, quint64 *)
+//      QRhiGles2::glGetQueryObjectui64v
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles221glGetQueryObjectui64v(
+    QRhiGles2 *self,
+    void *value) {
+  self->glGetQueryObjectui64v = reinterpret_cast<void (*)(GLuint, GLenum, quint64 *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLuint, GLsizei, const GLchar *)
+//      QRhiGles2::glObjectLabel
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles213glObjectLabel(QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glObjectLabel);
+}
+
+//  writes the data member void (*)(GLenum, GLuint, GLsizei, const GLchar *)
+//      QRhiGles2::glObjectLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles213glObjectLabel(QRhiGles2 *self, void *value) {
+  self->glObjectLabel = reinterpret_cast<void (*)(GLenum, GLuint, GLsizei, const GLchar *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLenum, GLenum, GLuint, GLint,
+//      GLsizei) QRhiGles2::glFramebufferTexture2DMultisampleEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles236glFramebufferTexture2DMultisampleEXT(
+    QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glFramebufferTexture2DMultisampleEXT);
+}
+
+//  writes the data member void (*)(GLenum, GLenum, GLenum, GLuint, GLint,
+//      GLsizei) QRhiGles2::glFramebufferTexture2DMultisampleEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles236glFramebufferTexture2DMultisampleEXT(
+    QRhiGles2 *self,
+    void *value) {
+  self->glFramebufferTexture2DMultisampleEXT = reinterpret_cast<void (*)(GLenum, GLenum, GLenum, GLuint, GLint, GLsizei)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLenum, GLuint, GLint, GLsizei,
+//      GLint, GLsizei)
+//      QRhiGles2::glFramebufferTextureMultisampleMultiviewOVR
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles243glFramebufferTextureMultisampleMultiviewOVR(
+    QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glFramebufferTextureMultisampleMultiviewOVR);
+}
+
+//  writes the data member void (*)(GLenum, GLenum, GLuint, GLint, GLsizei,
+//      GLint, GLsizei)
+//      QRhiGles2::glFramebufferTextureMultisampleMultiviewOVR
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles243glFramebufferTextureMultisampleMultiviewOVR(
+    QRhiGles2 *self,
+    void *value) {
+  self->glFramebufferTextureMultisampleMultiviewOVR = reinterpret_cast<void (*)(GLenum, GLenum, GLuint, GLint, GLsizei, GLint, GLsizei)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei, GLsizei)
+//      QRhiGles2::glRenderbufferStorageMultisampleEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles235glRenderbufferStorageMultisampleEXT(
+    QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glRenderbufferStorageMultisampleEXT);
+}
+
+//  writes the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+//      GLsizei) QRhiGles2::glRenderbufferStorageMultisampleEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles235glRenderbufferStorageMultisampleEXT(
+    QRhiGles2 *self,
+    void *value) {
+  self->glRenderbufferStorageMultisampleEXT = reinterpret_cast<void (*)(GLenum, GLsizei, GLenum, GLsizei, GLsizei)>(value);
+}
+
+//  reads the data member void (*)(GLenum, const void *, GLsizei, GLsizei)
+//      QRhiGles2::glMultiDrawArraysIndirect
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles225glMultiDrawArraysIndirect(QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glMultiDrawArraysIndirect);
+}
+
+//  writes the data member void (*)(GLenum, const void *, GLsizei, GLsizei)
+//      QRhiGles2::glMultiDrawArraysIndirect
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles225glMultiDrawArraysIndirect(
+    QRhiGles2 *self,
+    void *value) {
+  self->glMultiDrawArraysIndirect = reinterpret_cast<void (*)(GLenum, const void *, GLsizei, GLsizei)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLenum, const void *, GLsizei,
+//      GLsizei) QRhiGles2::glMultiDrawElementsIndirect
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiGles227glMultiDrawElementsIndirect(QRhiGles2 *self) {
+  return reinterpret_cast<void *>(self->glMultiDrawElementsIndirect);
+}
+
+//  writes the data member void (*)(GLenum, GLenum, const void *, GLsizei,
+//      GLsizei) QRhiGles2::glMultiDrawElementsIndirect
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles227glMultiDrawElementsIndirect(
+    QRhiGles2 *self,
+    void *value) {
+  self->glMultiDrawElementsIndirect = reinterpret_cast<void (*)(GLenum, GLenum, const void *, GLsizei, GLsizei)>(value);
+}
+
+//  reads the data member uint QRhiGles2::vao
+extern "C" Q_DECL_EXPORT
+uint ritual_get_9QRhiGles23vao(QRhiGles2 *self) {
+  return self->vao;
+}
+
+//  writes the data member uint QRhiGles2::vao
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles23vao(QRhiGles2 *self, uint value) {
+  self->vao = value;
+}
+
+//  reads the data member QGles2SwapChain * QRhiGles2::currentSwapChain
+extern "C" Q_DECL_EXPORT
+QGles2SwapChain *ritual_get_9QRhiGles216currentSwapChain(QRhiGles2 *self) {
+  return self->currentSwapChain;
+}
+
+//  writes the data member QGles2SwapChain * QRhiGles2::currentSwapChain
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles216currentSwapChain(
+    QRhiGles2 *self,
+    QGles2SwapChain *value) {
+  self->currentSwapChain = value;
+}
+
+//  reads the data member QList<int> QRhiGles2::supportedSampleCountList
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_9QRhiGles224supportedSampleCountList(
+    QRhiGles2 *self) {
+  return &self->supportedSampleCountList;
+}
+
+//  writes the data member QList<int> QRhiGles2::supportedSampleCountList
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles224supportedSampleCountList(
+    QRhiGles2 *self,
+    const QList<int> *value) {
+  self->supportedSampleCountList = *value;
+}
+
+//  reads the data member QRhiGles2NativeHandles
+//      QRhiGles2::nativeHandlesStruct
+extern "C" Q_DECL_EXPORT
+QRhiGles2NativeHandles *ritual_get_9QRhiGles219nativeHandlesStruct(
+    QRhiGles2 *self) {
+  return &self->nativeHandlesStruct;
+}
+
+//  writes the data member QRhiGles2NativeHandles
+//      QRhiGles2::nativeHandlesStruct
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles219nativeHandlesStruct(
+    QRhiGles2 *self,
+    const QRhiGles2NativeHandles *value) {
+  self->nativeHandlesStruct = *value;
+}
+
+//  reads the data member QRhiDriverInfo QRhiGles2::driverInfoStruct
+extern "C" Q_DECL_EXPORT
+QRhiDriverInfo *ritual_get_9QRhiGles216driverInfoStruct(QRhiGles2 *self) {
+  return &self->driverInfoStruct;
+}
+
+//  writes the data member QRhiDriverInfo QRhiGles2::driverInfoStruct
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles216driverInfoStruct(
+    QRhiGles2 *self,
+    const QRhiDriverInfo *value) {
+  self->driverInfoStruct = *value;
+}
+
+//  reads the data member bool QRhiGles2::contextLost
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QRhiGles211contextLost(QRhiGles2 *self) {
+  return self->contextLost;
+}
+
+//  writes the data member bool QRhiGles2::contextLost
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles211contextLost(QRhiGles2 *self, bool value) {
+  self->contextLost = value;
+}
+
+//  reads the data member uint QRhiGles2::frameNo
+extern "C" Q_DECL_EXPORT
+uint ritual_get_9QRhiGles27frameNo(QRhiGles2 *self) {
+  return self->frameNo;
+}
+
+//  writes the data member uint QRhiGles2::frameNo
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles27frameNo(QRhiGles2 *self, uint value) {
+  self->frameNo = value;
+}
+
+//  reads the data member QList<DeferredReleaseEntry> QRhiGles2::releaseQueue
+extern "C" Q_DECL_EXPORT
+QList<QRhiGles2::DeferredReleaseEntry> *ritual_get_9QRhiGles212releaseQueue(
+    QRhiGles2 *self) {
+  return &self->releaseQueue;
+}
+
+//  writes the data member QList<DeferredReleaseEntry>
+//      QRhiGles2::releaseQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles212releaseQueue(
+    QRhiGles2 *self,
+    const QList<QRhiGles2::DeferredReleaseEntry> *value) {
+  self->releaseQueue = *value;
+}
+
+//  a std::optional<QShaderVersion> a ritual of QRhiGles2 gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QRhiGles2__std_optional_QShaderVersion(
+    std::optional<QShaderVersion> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(opengl)

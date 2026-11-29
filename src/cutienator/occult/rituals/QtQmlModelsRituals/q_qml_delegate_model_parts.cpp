@@ -387,3 +387,46 @@ bool ritual_take_QQmlDelegateModelParts(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+#include <QtCore/qlist.h>
+
+//  reads the data member QQmlDelegateModel * QQmlDelegateModelParts::model
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModel *ritual_get_22QQmlDelegateModelParts5model(
+    QQmlDelegateModelParts *self) {
+  return self->model;
+}
+
+//  writes the data member QQmlDelegateModel * QQmlDelegateModelParts::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlDelegateModelParts5model(
+    QQmlDelegateModelParts *self,
+    QQmlDelegateModel *value) {
+  self->model = value;
+}
+
+//  reads the data member QList<QQmlPartsModel *>
+//      QQmlDelegateModelParts::models
+extern "C" Q_DECL_EXPORT
+QList<QQmlPartsModel *> *ritual_get_22QQmlDelegateModelParts6models(
+    QQmlDelegateModelParts *self) {
+  return &self->models;
+}
+
+//  writes the data member QList<QQmlPartsModel *>
+//      QQmlDelegateModelParts::models
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlDelegateModelParts6models(
+    QQmlDelegateModelParts *self,
+    const QList<QQmlPartsModel *> *value) {
+  self->models = *value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

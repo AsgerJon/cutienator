@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -42,7 +44,9 @@ class Assign(DocumentModel.Instruction):
 
   Every function of Qt's DocumentModel::Assign that has a ritual and that
   Python can call so far, 1 name in all: 'accept'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  DocumentModel::Assign that Python can read are attributes, 3 in all:
+  'location', 'expr', 'content'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -85,6 +89,14 @@ class Assign(DocumentModel.Instruction):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DocumentModel::Assign, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  location = Field()
+  expr = Field()
+  content = Field()
 
   #  Virtual Variables
 
@@ -92,9 +104,66 @@ class Assign(DocumentModel.Instruction):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @location.GET
+  def _getLocation(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Assign::location'.
+    """
+    #  reads the data member QString DocumentModel::Assign::location
+    return self.uglySide.call('ritual_get_13DocumentModel6Assign8location')
+
+  @expr.GET
+  def _getExpr(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Assign::expr'.
+    """
+    #  reads the data member QString DocumentModel::Assign::expr
+    return self.uglySide.call('ritual_get_13DocumentModel6Assign4expr')
+
+  @content.GET
+  def _getContent(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Assign::content'.
+    """
+    #  reads the data member QString DocumentModel::Assign::content
+    return self.uglySide.call('ritual_get_13DocumentModel6Assign7content')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @location.SET
+  def _setLocation(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Assign::location'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('location', value, str)
+    #  writes the data member QString DocumentModel::Assign::location
+    self.uglySide.call('ritual_set_13DocumentModel6Assign8location', value)
+
+  @expr.SET
+  def _setExpr(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Assign::expr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('expr', value, str)
+    #  writes the data member QString DocumentModel::Assign::expr
+    self.uglySide.call('ritual_set_13DocumentModel6Assign4expr', value)
+
+  @content.SET
+  def _setContent(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Assign::content'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('content', value, str)
+    #  writes the data member QString DocumentModel::Assign::content
+    self.uglySide.call('ritual_set_13DocumentModel6Assign7content', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

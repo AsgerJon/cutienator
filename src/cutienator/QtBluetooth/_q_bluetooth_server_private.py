@@ -14,12 +14,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QBluetooth, QBluetoothServer, QBluetoothServiceInfo
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QBluetoothServer
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QBluetoothServerPrivate(CuteMixin, metaclass=MetaCute):
@@ -31,9 +40,11 @@ class QBluetoothServerPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBluetoothServerPrivate that has a ritual and that
-  Python can call so far, 2 names in all: 'q_func', '_q_newConnection'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 2 names in all: 'q_func', '_q_newConnection'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QBluetoothServerPrivate that Python can read are attributes, 7 in all:
+  'socket', 'maxPendingConnections', 'securityFlags', 'serverType', 'q_ptr',
+  'm_lastError', 'socketNotifier'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,7 +56,7 @@ class QBluetoothServerPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 8 functions Qt declares: 2 cannot be called and cannot be called
+  5 of the 9 functions Qt declares: 2 cannot be called and cannot be called
   through the meta-object and cannot be copied; 2 Qt's library has no name
   for it, and its code in Qt's source does not compile apart from its file; 1
   leans on 'vtable for QBluetoothSocketPrivateBluez', which Qt's source does
@@ -63,9 +74,9 @@ class QBluetoothServerPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QBluetoothServerPrivate.
   - Each name of Qt's QBluetoothServerPrivate that has no cute function yet,
-    '__init__', 'createSocketForServer', 'setSocketSecurityLevel',
-    'socketSecurityLevel', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'createSocketForServer', 'setSocketSecurityLevel', 'socketSecurityLevel',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -85,6 +96,18 @@ class QBluetoothServerPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBluetoothServerPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  socket = Field()
+  maxPendingConnections = Field()
+  securityFlags = Field()
+  serverType = Field()
+  q_ptr = Field()
+  m_lastError = Field()
+  socketNotifier = Field()
 
   #  Virtual Variables
 
@@ -92,9 +115,208 @@ class QBluetoothServerPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @socket.GET
+  def _getSocket(self) -> Optional[QBluetoothSocket]:
+    """
+    Reads Qt's data member 'QBluetoothSocket *
+    QBluetoothServerPrivate::socket'.
+    """
+    #  reads the data member QBluetoothSocket *
+    #      QBluetoothServerPrivate::socket
+    address = self.uglySide.call(
+        'ritual_get_23QBluetoothServerPrivate6socket',
+    )
+    from . import QBluetoothSocket
+    return QBluetoothSocket._cuteAt(address)
+
+  @maxPendingConnections.GET
+  def _getMaxPendingConnections(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QBluetoothServerPrivate::maxPendingConnections'.
+    """
+    #  reads the data member int
+    #      QBluetoothServerPrivate::maxPendingConnections
+    return self.uglySide.call(
+        'ritual_get_23QBluetoothServerPrivate21maxPendingConnections',
+    )
+
+  @securityFlags.GET
+  def _getSecurityFlags(self) -> QBluetooth.SecurityFlags:
+    """
+    Reads Qt's data member 'QBluetooth::SecurityFlags
+    QBluetoothServerPrivate::securityFlags'.
+    """
+    #  reads the data member QBluetooth::SecurityFlags
+    #      QBluetoothServerPrivate::securityFlags
+    return QBluetooth.SecurityFlags(self.uglySide.call(
+        'ritual_get_23QBluetoothServerPrivate13securityFlags',
+    ))
+
+  @serverType.GET
+  def _getServerType(self) -> QBluetoothServiceInfo.Protocol:
+    """
+    Reads Qt's data member 'QBluetoothServiceInfo::Protocol
+    QBluetoothServerPrivate::serverType'.
+    """
+    #  reads the data member QBluetoothServiceInfo::Protocol
+    #      QBluetoothServerPrivate::serverType
+    return QBluetoothServiceInfo.Protocol(self.uglySide.call(
+        'ritual_get_23QBluetoothServerPrivate10serverType',
+    ))
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QBluetoothServer]:
+    """
+    Reads Qt's data member 'QBluetoothServer *
+    QBluetoothServerPrivate::q_ptr'.
+    """
+    #  reads the data member QBluetoothServer *
+    #      QBluetoothServerPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_23QBluetoothServerPrivate5q_ptr',
+    )
+    return QBluetoothServer._cuteAt(address)
+
+  @m_lastError.GET
+  def _getM_lastError(self) -> QBluetoothServer.Error:
+    """
+    Reads Qt's data member 'QBluetoothServer::Error
+    QBluetoothServerPrivate::m_lastError'.
+    """
+    #  reads the data member QBluetoothServer::Error
+    #      QBluetoothServerPrivate::m_lastError
+    return QBluetoothServer.Error(self.uglySide.call(
+        'ritual_get_23QBluetoothServerPrivate11m_lastError',
+    ))
+
+  @socketNotifier.GET
+  def _getSocketNotifier(self) -> Optional[QSocketNotifier]:
+    """
+    Reads Qt's data member 'QSocketNotifier *
+    QBluetoothServerPrivate::socketNotifier'.
+    """
+    #  reads the data member QSocketNotifier *
+    #      QBluetoothServerPrivate::socketNotifier
+    address = self.uglySide.call(
+        'ritual_get_23QBluetoothServerPrivate14socketNotifier',
+    )
+    from ..QtCore import QSocketNotifier
+    return QSocketNotifier._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @socket.SET
+  def _setSocket(self, value: QBluetoothSocket) -> None:
+    """
+    Writes Qt's data member 'QBluetoothSocket *
+    QBluetoothServerPrivate::socket'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QBluetoothSocket
+    if not isinstance(value, (QBluetoothSocket, NoneType)):
+      raise TypeException('socket', value, QBluetoothSocket, NoneType)
+    #  writes the data member QBluetoothSocket *
+    #      QBluetoothServerPrivate::socket
+    self.uglySide.call(
+        'ritual_set_23QBluetoothServerPrivate6socket',
+        self._addressOf(value),
+    )
+
+  @maxPendingConnections.SET
+  def _setMaxPendingConnections(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QBluetoothServerPrivate::maxPendingConnections'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxPendingConnections', value, int)
+    #  writes the data member int
+    #      QBluetoothServerPrivate::maxPendingConnections
+    self.uglySide.call(
+        'ritual_set_23QBluetoothServerPrivate21maxPendingConnections', value,
+    )
+
+  @securityFlags.SET
+  def _setSecurityFlags(self, value: QBluetooth.SecurityFlags) -> None:
+    """
+    Writes Qt's data member 'QBluetooth::SecurityFlags
+    QBluetoothServerPrivate::securityFlags'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QBluetooth.SecurityFlags):
+      raise TypeException('securityFlags', value, QBluetooth.SecurityFlags)
+    #  writes the data member QBluetooth::SecurityFlags
+    #      QBluetoothServerPrivate::securityFlags
+    self.uglySide.call(
+        'ritual_set_23QBluetoothServerPrivate13securityFlags', value.value,
+    )
+
+  @serverType.SET
+  def _setServerType(self, value: QBluetoothServiceInfo.Protocol) -> None:
+    """
+    Writes Qt's data member 'QBluetoothServiceInfo::Protocol
+    QBluetoothServerPrivate::serverType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QBluetoothServiceInfo.Protocol):
+      raise TypeException(
+          'serverType', value, QBluetoothServiceInfo.Protocol)
+    #  writes the data member QBluetoothServiceInfo::Protocol
+    #      QBluetoothServerPrivate::serverType
+    self.uglySide.call(
+        'ritual_set_23QBluetoothServerPrivate10serverType', value.value,
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QBluetoothServer) -> None:
+    """
+    Writes Qt's data member 'QBluetoothServer *
+    QBluetoothServerPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QBluetoothServer, NoneType)):
+      raise TypeException('q_ptr', value, QBluetoothServer, NoneType)
+    #  writes the data member QBluetoothServer *
+    #      QBluetoothServerPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_23QBluetoothServerPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_lastError.SET
+  def _setM_lastError(self, value: QBluetoothServer.Error) -> None:
+    """
+    Writes Qt's data member 'QBluetoothServer::Error
+    QBluetoothServerPrivate::m_lastError'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QBluetoothServer.Error):
+      raise TypeException('m_lastError', value, QBluetoothServer.Error)
+    #  writes the data member QBluetoothServer::Error
+    #      QBluetoothServerPrivate::m_lastError
+    self.uglySide.call(
+        'ritual_set_23QBluetoothServerPrivate11m_lastError', value.value,
+    )
+
+  @socketNotifier.SET
+  def _setSocketNotifier(self, value: QSocketNotifier) -> None:
+    """
+    Writes Qt's data member 'QSocketNotifier *
+    QBluetoothServerPrivate::socketNotifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSocketNotifier
+    if not isinstance(value, (QSocketNotifier, NoneType)):
+      raise TypeException('socketNotifier', value, QSocketNotifier, NoneType)
+    #  writes the data member QSocketNotifier *
+    #      QBluetoothServerPrivate::socketNotifier
+    self.uglySide.call(
+        'ritual_set_23QBluetoothServerPrivate14socketNotifier',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,28 +330,28 @@ class QBluetoothServerPrivate(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QBluetoothServerPrivate) -> None:
     """
-    Qt's 'QBluetoothServerPrivate::QBluetoothServerPrivate(
-    QBluetoothServiceInfo::Protocol serverType, QBluetoothServer *parent)':
-    cannot be called and cannot be called through the meta-object and cannot
-    be copied: no header file has its code, Qt's source does not mark it or
-    its class for use from outside Qt or writes it 'inline' or nowhere, and
-    it is no signal, slot or invokable function giving back nothing, of a
-    class built on QObject, and Qt's source has no code for it that could be
-    told from the rest.
+    Notes what was given, for Qt's
+    'QBluetoothServerPrivate::QBluetoothServerPrivate(const
+    QBluetoothServerPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothserverprivate.html
+
+    Parameters
+    ----------
+
+    other : QBluetoothServerPrivate
+      Passed on as a value: Qt reads the C++ QBluetoothServerPrivate, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QBluetoothServerPrivate.__init__' has no cute function yet. Qt's "
-        "'QBluetoothServerPrivate::QBluetoothServerPrivate(QBluetoothService"
-        "Info::Protocol serverType, QBluetoothServer *parent)': cannot be "
-        "called and cannot be called through the meta-object and cannot be "
-        "copied: no header file has its code, Qt's source does not mark it "
-        "or its class for use from outside Qt or writes it 'inline' or "
-        "nowhere, and it is no signal, slot or invokable function giving "
-        "back nothing, of a class built on QObject, and Qt's source has no "
-        "code for it that could be told from the rest.")
+    #  QBluetoothServerPrivate::QBluetoothServerPrivate(const
+    #      QBluetoothServerPrivate &other)
+    self._noteCreation(QBluetoothServerPrivate, lambda: Rituals.call(
+        'ritual_ZN23QBluetoothServerPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,7 +391,6 @@ class QBluetoothServerPrivate(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN23QBluetoothServerPrivate6q_funcEv',
     )
-    from . import QBluetoothServer
     return QBluetoothServer._cuteAt(address)
 
   def _q_newConnection(self) -> None:

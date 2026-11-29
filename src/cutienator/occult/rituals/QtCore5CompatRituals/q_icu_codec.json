@@ -7,6 +7,8 @@
   "sigils": {
     "ritual_ZNK9QIcuCodec4nameEv": ["address", "address"],
     "ritual_ZN9QIcuCodecD1Ev": ["nothing", "address"],
-    "ritual_own_ZNK9QIcuCodec4nameEv": ["address", "address"]
+    "ritual_own_ZNK9QIcuCodec4nameEv": ["address", "address"],
+    "ritual_get_9QIcuCodec6m_name": ["chars", "address"],
+    "ritual_set_9QIcuCodec6m_name": ["nothing", "address", "chars"]
   }
 }

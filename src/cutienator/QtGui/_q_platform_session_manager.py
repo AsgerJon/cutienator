@@ -11,6 +11,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -32,7 +34,10 @@ class QPlatformSessionManager(CuteMixin, metaclass=MetaCute):
   'setRestartHint', 'restartHint', 'setRestartCommand', 'restartCommand',
   'setDiscardCommand', 'discardCommand', 'setManagerProperty', 'isPhase2',
   'requestPhase2', 'appCommitData', 'appSaveState'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlatformSessionManager that Python can read are attributes, 5 in all:
+  'm_sessionId', 'm_sessionKey', 'm_restartCommand', 'm_discardCommand',
+  'm_restartHint'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -169,12 +174,84 @@ class QPlatformSessionManager(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformSessionManager, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sessionId = Field()
+  m_sessionKey = Field()
+  m_restartCommand = Field()
+  m_discardCommand = Field()
+  m_restartHint = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sessionId.GET
+  def _getM_sessionId(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlatformSessionManager::m_sessionId'.
+    """
+    #  reads the data member QString QPlatformSessionManager::m_sessionId
+    return self.uglySide.call(
+        'ritual_get_23QPlatformSessionManager11m_sessionId',
+    )
+
+  @m_sessionKey.GET
+  def _getM_sessionKey(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlatformSessionManager::m_sessionKey'.
+    """
+    #  reads the data member QString QPlatformSessionManager::m_sessionKey
+    return self.uglySide.call(
+        'ritual_get_23QPlatformSessionManager12m_sessionKey',
+    )
+
+  @m_restartCommand.GET
+  def _getM_restartCommand(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QPlatformSessionManager::m_restartCommand' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QPlatformSessionManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QPlatformSessionManager::m_restartCommand
+    address = self.uglySide.call(
+        'ritual_get_23QPlatformSessionManager16m_restartCommand',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_discardCommand.GET
+  def _getM_discardCommand(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QPlatformSessionManager::m_discardCommand' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QPlatformSessionManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QPlatformSessionManager::m_discardCommand
+    address = self.uglySide.call(
+        'ritual_get_23QPlatformSessionManager16m_discardCommand',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_restartHint.GET
+  def _getM_restartHint(self) -> QSessionManager.RestartHint:
+    """
+    Reads Qt's data member 'QSessionManager::RestartHint
+    QPlatformSessionManager::m_restartHint'.
+    """
+    #  reads the data member QSessionManager::RestartHint
+    #      QPlatformSessionManager::m_restartHint
+    return QSessionManager.RestartHint(self.uglySide.call(
+        'ritual_get_23QPlatformSessionManager13m_restartHint',
+    ))
 
   def sessionId(self) -> str:
     """
@@ -291,6 +368,84 @@ class QPlatformSessionManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sessionId.SET
+  def _setM_sessionId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlatformSessionManager::m_sessionId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_sessionId', value, str)
+    #  writes the data member QString QPlatformSessionManager::m_sessionId
+    self.uglySide.call(
+        'ritual_set_23QPlatformSessionManager11m_sessionId', value,
+    )
+
+  @m_sessionKey.SET
+  def _setM_sessionKey(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlatformSessionManager::m_sessionKey'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_sessionKey', value, str)
+    #  writes the data member QString QPlatformSessionManager::m_sessionKey
+    self.uglySide.call(
+        'ritual_set_23QPlatformSessionManager12m_sessionKey', value,
+    )
+
+  @m_restartCommand.SET
+  def _setM_restartCommand(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QPlatformSessionManager::m_restartCommand'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_restartCommand', value, QStringList)
+    #  writes the data member QStringList
+    #      QPlatformSessionManager::m_restartCommand
+    self.uglySide.call(
+        'ritual_set_23QPlatformSessionManager16m_restartCommand',
+        self._valueOf(value),
+    )
+
+  @m_discardCommand.SET
+  def _setM_discardCommand(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QPlatformSessionManager::m_discardCommand'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_discardCommand', value, QStringList)
+    #  writes the data member QStringList
+    #      QPlatformSessionManager::m_discardCommand
+    self.uglySide.call(
+        'ritual_set_23QPlatformSessionManager16m_discardCommand',
+        self._valueOf(value),
+    )
+
+  @m_restartHint.SET
+  def _setM_restartHint(self, value: QSessionManager.RestartHint) -> None:
+    """
+    Writes Qt's data member 'QSessionManager::RestartHint
+    QPlatformSessionManager::m_restartHint'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSessionManager.RestartHint):
+      raise TypeException(
+          'm_restartHint', value, QSessionManager.RestartHint)
+    #  writes the data member QSessionManager::RestartHint
+    #      QPlatformSessionManager::m_restartHint
+    self.uglySide.call(
+        'ritual_set_23QPlatformSessionManager13m_restartHint', value.value,
+    )
 
   @overload(QSessionManager.RestartHint)
   def setRestartHint(self, restartHint: QSessionManager.RestartHint) -> None:

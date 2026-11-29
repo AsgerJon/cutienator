@@ -111,3 +111,33 @@ bool ritual_take_QQmlPropertyBindingJSForBoundFunction(
     void *call) {
   return static_cast<CuteQQmlPropertyBindingJSForBoundFunction *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+
+//  QQmlPropertyBindingJSForBoundFunction::QQmlPropertyBindingJSForBoundFunct
+//      ion()
+extern "C" Q_DECL_EXPORT
+QQmlPropertyBindingJSForBoundFunction *ritual_ZN37QQmlPropertyBindingJSForBoundFunctionC1Ev() {
+  return new CuteQQmlPropertyBindingJSForBoundFunction();
+}
+
+//  reads the data member QV4::PersistentValue
+//      QQmlPropertyBindingJSForBoundFunction::m_boundFunction
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_37QQmlPropertyBindingJSForBoundFunction15m_boundFunction(
+    QQmlPropertyBindingJSForBoundFunction *self) {
+  return &self->m_boundFunction;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QQmlPropertyBindingJSForBoundFunction::m_boundFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QQmlPropertyBindingJSForBoundFunction15m_boundFunction(
+    QQmlPropertyBindingJSForBoundFunction *self,
+    const QV4::PersistentValue *value) {
+  self->m_boundFunction = *value;
+}

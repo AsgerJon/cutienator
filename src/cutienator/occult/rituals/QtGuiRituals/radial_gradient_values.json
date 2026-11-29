@@ -5,6 +5,24 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN20RadialGradientValuesD1Ev": ["nothing", "address"]
+    "ritual_ZN20RadialGradientValuesD1Ev": ["nothing", "address"],
+    "ritual_ZN20RadialGradientValuesC1Ev": ["address"],
+    "ritual_ZN20RadialGradientValuesC1ERKS_": ["address", "address"],
+    "ritual_get_20RadialGradientValues2dx": ["double", "address"],
+    "ritual_set_20RadialGradientValues2dx": ["nothing", "address", "double"],
+    "ritual_get_20RadialGradientValues2dy": ["double", "address"],
+    "ritual_set_20RadialGradientValues2dy": ["nothing", "address", "double"],
+    "ritual_get_20RadialGradientValues2dr": ["double", "address"],
+    "ritual_set_20RadialGradientValues2dr": ["nothing", "address", "double"],
+    "ritual_get_20RadialGradientValues5sqrfr": ["double", "address"],
+    "ritual_set_20RadialGradientValues5sqrfr": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20RadialGradientValues1a": ["double", "address"],
+    "ritual_set_20RadialGradientValues1a": ["nothing", "address", "double"],
+    "ritual_get_20RadialGradientValues8extended": ["bool", "address"],
+    "ritual_set_20RadialGradientValues8extended": [
+      "nothing", "address", "bool"
+    ]
   }
 }

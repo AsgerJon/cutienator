@@ -14,12 +14,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QList, QStringList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -41,10 +41,10 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DInput::QAbstractPhysicalDevice that has a ritual
-  and that Python can call so far, 11 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 12 names in all: 'metaObject', 'tr',
   'axisCount', 'buttonCount', 'axisNames', 'buttonNames', 'axisIdentifier',
-  'buttonIdentifier', 'addAxisSetting', 'removeAxisSetting', 'd_func'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'buttonIdentifier', 'addAxisSetting', 'removeAxisSetting', 'axisSettings',
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +57,6 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
   - Qt's 'Qt3DInput::QAbstractPhysicalDevice::~QAbstractPhysicalDevice()':
     the destructor: Python never removes a C++
     Qt3DInput::QAbstractPhysicalDevice.
-  - Qt's 'QList<QAxisSetting *>
-    Qt3DInput::QAbstractPhysicalDevice::axisSettings() const': gives a type
-    Python has no way to take yet.
   - Qt's 'const QAbstractPhysicalDevicePrivate
     *Qt3DInput::QAbstractPhysicalDevice::d_func() const': takes in Python
     what 'QAbstractPhysicalDevicePrivate
@@ -84,9 +81,6 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DInput::QAbstractPhysicalDevice.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DInput::QAbstractPhysicalDevice that has no cute
-    function yet, 'axisSettings', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,6 +357,27 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
           'ierERK7QString')
     return self.uglySide.call(ritual, name)
 
+  def axisSettings(self) -> QList[Qt3DInput.QAxisSetting]:
+    """
+    Calls Qt's 'QList<QAxisSetting *>
+    Qt3DInput::QAbstractPhysicalDevice::axisSettings() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qabstractphysicaldevice.html
+
+    Returns
+    -------
+
+    QList[Qt3DInput.QAxisSetting]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAxisSetting *>
+    #      Qt3DInput::QAbstractPhysicalDevice::axisSettings() const
+    address = self.uglySide.call(
+        'ritual_ZNK9Qt3DInput23QAbstractPhysicalDevice12axisSettingsEv',
+    )
+    return QList[Qt3DInput.QAxisSetting]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -541,16 +556,3 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
         'ritual_ZN9Qt3DInput23QAbstractPhysicalDevice6d_funcEv',
     )
     return Qt3DInput.QAbstractPhysicalDevicePrivate._cuteAt(address)
-
-  @staticmethod
-  def axisSettings(*__, **_) -> Never:
-    """
-    Qt's 'QList<QAxisSetting *>
-    Qt3DInput::QAbstractPhysicalDevice::axisSettings() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QAbstractPhysicalDevice.axisSettings' has no cute "
-        "function yet. Qt's 'QList<QAxisSetting *> "
-        "Qt3DInput::QAbstractPhysicalDevice::axisSettings() const': gives a "
-        "type Python has no way to take yet.")

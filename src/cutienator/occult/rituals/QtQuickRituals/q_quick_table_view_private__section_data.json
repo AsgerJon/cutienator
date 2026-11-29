@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN22QQuickTableViewPrivate11SectionDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QQuickTableViewPrivate11SectionDataC1Ev": ["address"],
+    "ritual_ZN22QQuickTableViewPrivate11SectionDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate11SectionData5index": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate11SectionData5index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate11SectionData9prevIndex": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate11SectionData9prevIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

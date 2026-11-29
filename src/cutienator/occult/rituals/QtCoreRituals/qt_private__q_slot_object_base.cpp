@@ -62,3 +62,28 @@ void ritual_ZN9QtPrivate15QSlotObjectBaseD1Ev(
     QtPrivate::QSlotObjectBase *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+//  reads the data member QAtomicInt QtPrivate::QSlotObjectBase::m_ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_9QtPrivate15QSlotObjectBase5m_ref(
+    QtPrivate::QSlotObjectBase *self) {
+  return &self->m_ref;
+}
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+//  writes the data member QAtomicInt QtPrivate::QSlotObjectBase::m_ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate15QSlotObjectBase5m_ref(
+    QtPrivate::QSlotObjectBase *self,
+    const QAtomicInt *value) {
+  self->m_ref = *value;
+}
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)

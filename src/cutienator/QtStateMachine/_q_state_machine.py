@@ -9,8 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -152,7 +155,10 @@ class QStateMachine(QState):
 
     Every function of Qt's QStateMachine::SignalEvent that has a ritual and
     that Python can call so far, 3 names in all: 'sender', 'signalIndex',
-    'arguments'. It can be made from Python, in 1 way; see '__init__'.
+    'arguments'. It can be made from Python, in 2 ways; see '__init__'. The
+    data members of Qt's QStateMachine::SignalEvent that Python can read are
+    attributes, 3 in all: 'm_sender', 'm_signalIndex', 'm_arguments'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -209,12 +215,61 @@ class QStateMachine(QState):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QStateMachine::SignalEvent, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_sender = Field()
+    m_signalIndex = Field()
+    m_arguments = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_sender.GET
+    def _getM_sender(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QObject *
+      QStateMachine::SignalEvent::m_sender'.
+      """
+      #  reads the data member QObject * QStateMachine::SignalEvent::m_sender
+      address = self.uglySide.call(
+          'ritual_get_13QStateMachine11SignalEvent8m_sender',
+      )
+      from ..QtCore import QObject
+      return QObject._cuteAt(address)
+
+    @m_signalIndex.GET
+    def _getM_signalIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QStateMachine::SignalEvent::m_signalIndex'.
+      """
+      #  reads the data member int QStateMachine::SignalEvent::m_signalIndex
+      return self.uglySide.call(
+          'ritual_get_13QStateMachine11SignalEvent13m_signalIndex',
+      )
+
+    @m_arguments.GET
+    def _getM_arguments(self) -> QList[QVariant]:
+      """
+      Reads Qt's data member 'QList<QVariant>
+      QStateMachine::SignalEvent::m_arguments' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QStateMachine::SignalEvent. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QList<QVariant>
+      #      QStateMachine::SignalEvent::m_arguments
+      address = self.uglySide.call(
+          'ritual_get_13QStateMachine11SignalEvent11m_arguments',
+      )
+      from ..QtCore import QVariant
+      return QList[QVariant]._cuteInside(address, self)
 
     def sender(self) -> Optional[QObject]:
       """
@@ -274,6 +329,56 @@ class QStateMachine(QState):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_sender.SET
+    def _setM_sender(self, value: QObject) -> None:
+      """
+      Writes Qt's data member 'QObject *
+      QStateMachine::SignalEvent::m_sender'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QObject
+      if not isinstance(value, (QObject, NoneType)):
+        raise TypeException('m_sender', value, QObject, NoneType)
+      #  writes the data member QObject *
+      #      QStateMachine::SignalEvent::m_sender
+      self.uglySide.call(
+          'ritual_set_13QStateMachine11SignalEvent8m_sender',
+          self._addressOf(value, 'QObject'),
+      )
+
+    @m_signalIndex.SET
+    def _setM_signalIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QStateMachine::SignalEvent::m_signalIndex'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_signalIndex', value, int)
+      #  writes the data member int QStateMachine::SignalEvent::m_signalIndex
+      self.uglySide.call(
+          'ritual_set_13QStateMachine11SignalEvent13m_signalIndex', value,
+      )
+
+    @m_arguments.SET
+    def _setM_arguments(self, value: QList[QVariant]) -> None:
+      """
+      Writes Qt's data member 'QList<QVariant>
+      QStateMachine::SignalEvent::m_arguments'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if isinstance(value, (list, tuple)):
+        value = QList[QVariant](value)
+      if not isinstance(value, QList[QVariant]):
+        raise TypeException('m_arguments', value, QList[QVariant])
+      #  writes the data member QList<QVariant>
+      #      QStateMachine::SignalEvent::m_arguments
+      self.uglySide.call(
+          'ritual_set_13QStateMachine11SignalEvent11m_arguments',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,6 +386,18 @@ class QStateMachine(QState):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SignalEvent:
+      """
+      Gives a new QStateMachine::SignalEvent made by Qt's copy constructor: a
+      C++ QStateMachine::SignalEvent of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QStateMachine.SignalEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> SignalEvent:
+      """As '__copy__': C++ copies a QStateMachine::SignalEvent whole."""
+      return QStateMachine.SignalEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,6 +444,30 @@ class QStateMachine(QState):
           self._valueOf(arguments),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QStateMachine.SignalEvent) -> None:
+      """
+      Notes what was given, for Qt's
+      'QStateMachine::SignalEvent::SignalEvent(const
+      QStateMachine::SignalEvent &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qstatemachine-signalevent.html#SignalEvent
+
+      Parameters
+      ----------
+
+      other : QStateMachine.SignalEvent
+        Passed on as a value: Qt reads the C++ QStateMachine::SignalEvent,
+        which stays Python's own.
+      """
+      #  QStateMachine::SignalEvent::SignalEvent(const
+      #      QStateMachine::SignalEvent &other)
+      self._noteCreation(QStateMachine.SignalEvent, lambda: Rituals.call(
+          'ritual_ZN13QStateMachine11SignalEventC1ERKS0_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,7 +506,9 @@ class QStateMachine(QState):
 
     Every function of Qt's QStateMachine::WrappedEvent that has a ritual and
     that Python can call so far, 2 names in all: 'object', 'event'. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QStateMachine::WrappedEvent that Python can read are attributes, 2 in
+    all: 'm_object', 'm_event'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -421,12 +564,45 @@ class QStateMachine(QState):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QStateMachine::WrappedEvent, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_object = Field()
+    m_event = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_object.GET
+    def _getM_object(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QObject *
+      QStateMachine::WrappedEvent::m_object'.
+      """
+      #  reads the data member QObject *
+      #      QStateMachine::WrappedEvent::m_object
+      address = self.uglySide.call(
+          'ritual_get_13QStateMachine12WrappedEvent8m_object',
+      )
+      from ..QtCore import QObject
+      return QObject._cuteAt(address)
+
+    @m_event.GET
+    def _getM_event(self) -> Optional[QEvent]:
+      """
+      Reads Qt's data member 'QEvent * QStateMachine::WrappedEvent::m_event'.
+      """
+      #  reads the data member QEvent * QStateMachine::WrappedEvent::m_event
+      address = self.uglySide.call(
+          'ritual_get_13QStateMachine12WrappedEvent7m_event',
+      )
+      return QEvent._cuteAt(address)
 
     def object(self) -> Optional[QObject]:
       """
@@ -473,6 +649,38 @@ class QStateMachine(QState):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_object.SET
+    def _setM_object(self, value: QObject) -> None:
+      """
+      Writes Qt's data member 'QObject *
+      QStateMachine::WrappedEvent::m_object'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QObject
+      if not isinstance(value, (QObject, NoneType)):
+        raise TypeException('m_object', value, QObject, NoneType)
+      #  writes the data member QObject *
+      #      QStateMachine::WrappedEvent::m_object
+      self.uglySide.call(
+          'ritual_set_13QStateMachine12WrappedEvent8m_object',
+          self._addressOf(value, 'QObject'),
+      )
+
+    @m_event.SET
+    def _setM_event(self, value: QEvent) -> None:
+      """
+      Writes Qt's data member 'QEvent *
+      QStateMachine::WrappedEvent::m_event'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QEvent, NoneType)):
+        raise TypeException('m_event', value, QEvent, NoneType)
+      #  writes the data member QEvent * QStateMachine::WrappedEvent::m_event
+      self.uglySide.call(
+          'ritual_set_13QStateMachine12WrappedEvent7m_event',
+          self._addressOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,6 +688,18 @@ class QStateMachine(QState):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> WrappedEvent:
+      """
+      Gives a new QStateMachine::WrappedEvent made by Qt's copy constructor:
+      a C++ QStateMachine::WrappedEvent of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QStateMachine.WrappedEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> WrappedEvent:
+      """As '__copy__': C++ copies a QStateMachine::WrappedEvent whole."""
+      return QStateMachine.WrappedEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -518,6 +738,30 @@ class QStateMachine(QState):
       self._noteCreation(QStateMachine.WrappedEvent, lambda: Rituals.call(
           'ritual_ZN13QStateMachine12WrappedEventC1EP7QObjectP6QEvent',
           self._addressOf(object, 'QObject'), self._addressOf(event),
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QStateMachine.WrappedEvent) -> None:
+      """
+      Notes what was given, for Qt's
+      'QStateMachine::WrappedEvent::WrappedEvent(const
+      QStateMachine::WrappedEvent &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qstatemachine-wrappedevent.html#WrappedEvent
+
+      Parameters
+      ----------
+
+      other : QStateMachine.WrappedEvent
+        Passed on as a value: Qt reads the C++ QStateMachine::WrappedEvent,
+        which stays Python's own.
+      """
+      #  QStateMachine::WrappedEvent::WrappedEvent(const
+      #      QStateMachine::WrappedEvent &other)
+      self._noteCreation(QStateMachine.WrappedEvent, lambda: Rituals.call(
+          'ritual_ZN13QStateMachine12WrappedEventC1ERKS0_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -29,6 +29,18 @@
     ],
     "ritual_own_ZN20QPlatformAudioOutput9setVolumeEf": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_ZN20QPlatformAudioOutputC1ERKS_": ["address", "address"],
+    "ritual_get_20QPlatformAudioOutput1q": ["address", "address"],
+    "ritual_get_20QPlatformAudioOutput6device": ["address", "address"],
+    "ritual_set_20QPlatformAudioOutput6device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPlatformAudioOutput6volume": ["float", "address"],
+    "ritual_set_20QPlatformAudioOutput6volume": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QPlatformAudioOutput5muted": ["bool", "address"],
+    "ritual_set_20QPlatformAudioOutput5muted": ["nothing", "address", "bool"]
   }
 }

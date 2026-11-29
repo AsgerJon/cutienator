@@ -49,6 +49,36 @@
     ],
     "ritual_take_QQuickTableViewSectionDragHandler": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_33QQuickTableViewSectionDragHandler8m_source": [
+      "int", "address"
+    ],
+    "ritual_set_33QQuickTableViewSectionDragHandler8m_source": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_33QQuickTableViewSectionDragHandler13m_destination": [
+      "int", "address"
+    ],
+    "ritual_set_33QQuickTableViewSectionDragHandler13m_destination": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_33QQuickTableViewSectionDragHandler20m_sectionOrientation": [
+      "int", "address"
+    ],
+    "ritual_set_33QQuickTableViewSectionDragHandler20m_sectionOrientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_33QQuickTableViewSectionDragHandler11m_dragPoint": [
+      "address", "address"
+    ],
+    "ritual_set_33QQuickTableViewSectionDragHandler11m_dragPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QQuickTableViewSectionDragHandler6m_step": [
+      "address", "address"
+    ],
+    "ritual_set_33QQuickTableViewSectionDragHandler6m_step": [
+      "nothing", "address", "address"
     ]
   }
 }

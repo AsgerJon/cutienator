@@ -17,6 +17,90 @@
     ],
     "ritual_take_Qt3DRender_QShaderProgramBuilderPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate15m_shaderProgram": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate15m_shaderProgram": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate15m_enabledLayers": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate15m_enabledLayers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate19m_vertexShaderGraph": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate19m_vertexShaderGraph": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate24m_tessControlShaderGraph": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate24m_tessControlShaderGraph": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate21m_tessEvalShaderGraph": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate21m_tessEvalShaderGraph": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate21m_geometryShaderGraph": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate21m_geometryShaderGraph": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate21m_fragmentShaderGraph": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate21m_fragmentShaderGraph": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate20m_computeShaderGraph": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate20m_computeShaderGraph": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate18m_vertexShaderCode": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate18m_vertexShaderCode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate23m_tessControlShaderCode": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate23m_tessControlShaderCode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate20m_tessEvalShaderCode": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate20m_tessEvalShaderCode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate20m_geometryShaderCode": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate20m_geometryShaderCode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate20m_fragmentShaderCode": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate20m_fragmentShaderCode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate19m_computeShaderCode": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate19m_computeShaderCode": [
+      "nothing", "address", "address"
     ]
   }
 }

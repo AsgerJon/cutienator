@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtQml import QQmlLocale
 
 
@@ -32,8 +36,8 @@ class QQmlLocaleEnums(QQmlLocale):
   What exists
   -----------
 
-  No function of Qt's QQmlLocaleEnums yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QQmlLocaleEnums yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class QQmlLocaleEnums(QQmlLocale):
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 3 not a gap.
+  3 of the 6 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,9 +105,56 @@ class QQmlLocaleEnums(QQmlLocale):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlLocaleEnums:
+    """
+    Gives a new QQmlLocaleEnums made by Qt's copy constructor: a C++
+    QQmlLocaleEnums of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlLocaleEnums(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlLocaleEnums:
+    """As '__copy__': C++ copies a QQmlLocaleEnums whole."""
+    return QQmlLocaleEnums(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlLocaleEnums::QQmlLocaleEnums()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmllocaleenums.html#QQmlLocaleEnums
+    """
+    #  QQmlLocaleEnums::QQmlLocaleEnums()
+    self._noteCreation(QQmlLocaleEnums, lambda: Rituals.call(
+        'ritual_ZN15QQmlLocaleEnumsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlLocaleEnums) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlLocaleEnums::QQmlLocaleEnums(const
+    QQmlLocaleEnums &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmllocaleenums.html#QQmlLocaleEnums
+
+    Parameters
+    ----------
+
+    other : QQmlLocaleEnums
+      Passed on as a value: Qt reads the C++ QQmlLocaleEnums, which stays
+      Python's own.
+    """
+    #  QQmlLocaleEnums::QQmlLocaleEnums(const QQmlLocaleEnums &other)
+    self._noteCreation(QQmlLocaleEnums, lambda: Rituals.call(
+        'ritual_ZN15QQmlLocaleEnumsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

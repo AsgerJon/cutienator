@@ -62,6 +62,18 @@
     ],
     "ritual_drop_QCss_StyleSelector__QList_QCss_Declaration": [
       "nothing", "address"
+    ],
+    "ritual_get_4QCss13StyleSelector11styleSheets": ["address", "address"],
+    "ritual_set_4QCss13StyleSelector11styleSheets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QCss13StyleSelector6medium": ["text", "address"],
+    "ritual_set_4QCss13StyleSelector6medium": ["nothing", "address", "text"],
+    "ritual_get_4QCss13StyleSelector19nameCaseSensitivity": [
+      "int", "address"
+    ],
+    "ritual_set_4QCss13StyleSelector19nameCaseSensitivity": [
+      "nothing", "address", "int"
     ]
   }
 }

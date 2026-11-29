@@ -1125,3 +1125,486 @@ void ritual_own_ZN23QQuick3DDefaultMaterial10itemChangeEN14QQuick3DObject10ItemC
       a0,
       *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Lighting QQuick3DDefaultMaterial::m_lighting
+extern "C" Q_DECL_EXPORT
+QQuick3DDefaultMaterial::Lighting ritual_get_23QQuick3DDefaultMaterial10m_lighting(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_lighting;
+}
+
+//  writes the data member Lighting QQuick3DDefaultMaterial::m_lighting
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial10m_lighting(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DDefaultMaterial::Lighting value) {
+  self->m_lighting = value;
+}
+
+//  reads the data member BlendMode QQuick3DDefaultMaterial::m_blendMode
+extern "C" Q_DECL_EXPORT
+QQuick3DDefaultMaterial::BlendMode ritual_get_23QQuick3DDefaultMaterial11m_blendMode(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_blendMode;
+}
+
+//  writes the data member BlendMode QQuick3DDefaultMaterial::m_blendMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial11m_blendMode(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DDefaultMaterial::BlendMode value) {
+  self->m_blendMode = value;
+}
+
+//  reads the data member QColor QQuick3DDefaultMaterial::m_diffuseColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_23QQuick3DDefaultMaterial14m_diffuseColor(
+    QQuick3DDefaultMaterial *self) {
+  return &self->m_diffuseColor;
+}
+
+//  writes the data member QColor QQuick3DDefaultMaterial::m_diffuseColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial14m_diffuseColor(
+    QQuick3DDefaultMaterial *self,
+    const QColor *value) {
+  self->m_diffuseColor = *value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_diffuseMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_23QQuick3DDefaultMaterial12m_diffuseMap(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_diffuseMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_diffuseMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial12m_diffuseMap(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_diffuseMap = value;
+}
+
+//  reads the data member QVector3D QQuick3DDefaultMaterial::m_emissiveFactor
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QQuick3DDefaultMaterial16m_emissiveFactor(
+    QQuick3DDefaultMaterial *self) {
+  return &self->m_emissiveFactor;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DDefaultMaterial::m_emissiveFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial16m_emissiveFactor(
+    QQuick3DDefaultMaterial *self,
+    const QVector3D *value) {
+  self->m_emissiveFactor = *value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_emissiveMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_23QQuick3DDefaultMaterial13m_emissiveMap(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_emissiveMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_emissiveMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial13m_emissiveMap(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_emissiveMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_specularReflectionMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_23QQuick3DDefaultMaterial23m_specularReflectionMap(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_specularReflectionMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_specularReflectionMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial23m_specularReflectionMap(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_specularReflectionMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_specularMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_23QQuick3DDefaultMaterial13m_specularMap(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_specularMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_specularMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial13m_specularMap(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_specularMap = value;
+}
+
+//  reads the data member SpecularModel
+//      QQuick3DDefaultMaterial::m_specularModel
+extern "C" Q_DECL_EXPORT
+QQuick3DDefaultMaterial::SpecularModel ritual_get_23QQuick3DDefaultMaterial15m_specularModel(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_specularModel;
+}
+
+//  writes the data member SpecularModel
+//      QQuick3DDefaultMaterial::m_specularModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial15m_specularModel(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DDefaultMaterial::SpecularModel value) {
+  self->m_specularModel = value;
+}
+
+//  reads the data member QColor QQuick3DDefaultMaterial::m_specularTint
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_23QQuick3DDefaultMaterial14m_specularTint(
+    QQuick3DDefaultMaterial *self) {
+  return &self->m_specularTint;
+}
+
+//  writes the data member QColor QQuick3DDefaultMaterial::m_specularTint
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial14m_specularTint(
+    QQuick3DDefaultMaterial *self,
+    const QColor *value) {
+  self->m_specularTint = *value;
+}
+
+//  reads the data member float QQuick3DDefaultMaterial::m_indexOfRefraction
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DDefaultMaterial19m_indexOfRefraction(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_indexOfRefraction;
+}
+
+//  writes the data member float QQuick3DDefaultMaterial::m_indexOfRefraction
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial19m_indexOfRefraction(
+    QQuick3DDefaultMaterial *self,
+    float value) {
+  self->m_indexOfRefraction = value;
+}
+
+//  reads the data member float QQuick3DDefaultMaterial::m_fresnelPower
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DDefaultMaterial14m_fresnelPower(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_fresnelPower;
+}
+
+//  writes the data member float QQuick3DDefaultMaterial::m_fresnelPower
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial14m_fresnelPower(
+    QQuick3DDefaultMaterial *self,
+    float value) {
+  self->m_fresnelPower = value;
+}
+
+//  reads the data member float QQuick3DDefaultMaterial::m_specularAmount
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DDefaultMaterial16m_specularAmount(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_specularAmount;
+}
+
+//  writes the data member float QQuick3DDefaultMaterial::m_specularAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial16m_specularAmount(
+    QQuick3DDefaultMaterial *self,
+    float value) {
+  self->m_specularAmount = value;
+}
+
+//  reads the data member float QQuick3DDefaultMaterial::m_specularRoughness
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DDefaultMaterial19m_specularRoughness(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_specularRoughness;
+}
+
+//  writes the data member float QQuick3DDefaultMaterial::m_specularRoughness
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial19m_specularRoughness(
+    QQuick3DDefaultMaterial *self,
+    float value) {
+  self->m_specularRoughness = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_roughnessMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_23QQuick3DDefaultMaterial14m_roughnessMap(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_roughnessMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_roughnessMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial14m_roughnessMap(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_roughnessMap = value;
+}
+
+//  reads the data member float QQuick3DDefaultMaterial::m_opacity
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DDefaultMaterial9m_opacity(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_opacity;
+}
+
+//  writes the data member float QQuick3DDefaultMaterial::m_opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial9m_opacity(
+    QQuick3DDefaultMaterial *self,
+    float value) {
+  self->m_opacity = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_opacityMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_23QQuick3DDefaultMaterial12m_opacityMap(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_opacityMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_opacityMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial12m_opacityMap(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_opacityMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_bumpMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_23QQuick3DDefaultMaterial9m_bumpMap(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_bumpMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_bumpMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial9m_bumpMap(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_bumpMap = value;
+}
+
+//  reads the data member float QQuick3DDefaultMaterial::m_bumpAmount
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DDefaultMaterial12m_bumpAmount(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_bumpAmount;
+}
+
+//  writes the data member float QQuick3DDefaultMaterial::m_bumpAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial12m_bumpAmount(
+    QQuick3DDefaultMaterial *self,
+    float value) {
+  self->m_bumpAmount = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_normalMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_23QQuick3DDefaultMaterial11m_normalMap(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_normalMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_normalMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial11m_normalMap(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_normalMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_translucencyMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_23QQuick3DDefaultMaterial17m_translucencyMap(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_translucencyMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DDefaultMaterial::m_translucencyMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial17m_translucencyMap(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_translucencyMap = value;
+}
+
+//  reads the data member float QQuick3DDefaultMaterial::m_translucentFalloff
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DDefaultMaterial20m_translucentFalloff(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_translucentFalloff;
+}
+
+//  writes the data member float
+//      QQuick3DDefaultMaterial::m_translucentFalloff
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial20m_translucentFalloff(
+    QQuick3DDefaultMaterial *self,
+    float value) {
+  self->m_translucentFalloff = value;
+}
+
+//  reads the data member float QQuick3DDefaultMaterial::m_diffuseLightWrap
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DDefaultMaterial18m_diffuseLightWrap(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_diffuseLightWrap;
+}
+
+//  writes the data member float QQuick3DDefaultMaterial::m_diffuseLightWrap
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial18m_diffuseLightWrap(
+    QQuick3DDefaultMaterial *self,
+    float value) {
+  self->m_diffuseLightWrap = value;
+}
+
+//  reads the data member bool QQuick3DDefaultMaterial::m_vertexColorsEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuick3DDefaultMaterial21m_vertexColorsEnabled(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_vertexColorsEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DDefaultMaterial::m_vertexColorsEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial21m_vertexColorsEnabled(
+    QQuick3DDefaultMaterial *self,
+    bool value) {
+  self->m_vertexColorsEnabled = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DDefaultMaterial::m_roughnessChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_23QQuick3DDefaultMaterial18m_roughnessChannel(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_roughnessChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DDefaultMaterial::m_roughnessChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial18m_roughnessChannel(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_roughnessChannel = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DDefaultMaterial::m_opacityChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_23QQuick3DDefaultMaterial16m_opacityChannel(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_opacityChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DDefaultMaterial::m_opacityChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial16m_opacityChannel(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_opacityChannel = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DDefaultMaterial::m_translucencyChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_23QQuick3DDefaultMaterial21m_translucencyChannel(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_translucencyChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DDefaultMaterial::m_translucencyChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial21m_translucencyChannel(
+    QQuick3DDefaultMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_translucencyChannel = value;
+}
+
+//  reads the data member float QQuick3DDefaultMaterial::m_pointSize
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DDefaultMaterial11m_pointSize(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_pointSize;
+}
+
+//  writes the data member float QQuick3DDefaultMaterial::m_pointSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial11m_pointSize(
+    QQuick3DDefaultMaterial *self,
+    float value) {
+  self->m_pointSize = value;
+}
+
+//  reads the data member float QQuick3DDefaultMaterial::m_lineWidth
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DDefaultMaterial11m_lineWidth(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_lineWidth;
+}
+
+//  writes the data member float QQuick3DDefaultMaterial::m_lineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial11m_lineWidth(
+    QQuick3DDefaultMaterial *self,
+    float value) {
+  self->m_lineWidth = value;
+}
+
+//  reads the data member quint32 QQuick3DDefaultMaterial::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_23QQuick3DDefaultMaterial17m_dirtyAttributes(
+    QQuick3DDefaultMaterial *self) {
+  return self->m_dirtyAttributes;
+}
+
+//  writes the data member quint32 QQuick3DDefaultMaterial::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DDefaultMaterial17m_dirtyAttributes(
+    QQuick3DDefaultMaterial *self,
+    quint32 value) {
+  self->m_dirtyAttributes = value;
+}

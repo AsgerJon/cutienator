@@ -286,6 +286,18 @@ class QMqttAuthenticationProperties(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMqttAuthenticationProperties:
+    """
+    Gives a new QMqttAuthenticationProperties made by Qt's copy constructor:
+    a C++ QMqttAuthenticationProperties of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QMqttAuthenticationProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> QMqttAuthenticationProperties:
+    """As '__copy__': C++ copies a QMqttAuthenticationProperties whole."""
+    return QMqttAuthenticationProperties(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

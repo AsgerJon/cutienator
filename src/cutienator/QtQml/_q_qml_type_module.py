@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +53,10 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
   call so far, 10 names in all: 'add', 'remove', 'lockLevel', 'setLockLevel',
   'module', 'majorVersion', 'addMinorVersion', 'minimumMinorVersion',
   'maximumMinorVersion', 'type'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlTypeModule that Python can read
+  are attributes, 5 in all: 'm_module', 'm_majorVersion',
+  'm_minMinorVersion', 'm_maxMinorVersion', 'm_lockLevel'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,12 +115,80 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTypeModule, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_module = Field()
+  m_majorVersion = Field()
+  m_minMinorVersion = Field()
+  m_maxMinorVersion = Field()
+  m_lockLevel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_module.GET
+  def _getM_module(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlTypeModule::m_module'.
+    """
+    #  reads the data member const QString QQmlTypeModule::m_module
+    return self.uglySide.call('ritual_get_14QQmlTypeModule8m_module')
+
+  @m_majorVersion.GET
+  def _getM_majorVersion(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QQmlTypeModule::m_majorVersion'.
+    """
+    #  reads the data member const quint8 QQmlTypeModule::m_majorVersion
+    return self.uglySide.call('ritual_get_14QQmlTypeModule14m_majorVersion')
+
+  @m_minMinorVersion.GET
+  def _getM_minMinorVersion(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QQmlTypeModule::m_minMinorVersion' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlTypeModule. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QAtomicInt QQmlTypeModule::m_minMinorVersion
+    address = self.uglySide.call(
+        'ritual_get_14QQmlTypeModule17m_minMinorVersion',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @m_maxMinorVersion.GET
+  def _getM_maxMinorVersion(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QQmlTypeModule::m_maxMinorVersion' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlTypeModule. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QAtomicInt QQmlTypeModule::m_maxMinorVersion
+    address = self.uglySide.call(
+        'ritual_get_14QQmlTypeModule17m_maxMinorVersion',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @m_lockLevel.GET
+  def _getM_lockLevel(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QQmlTypeModule::m_lockLevel' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlTypeModule. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAtomicInt QQmlTypeModule::m_lockLevel
+    address = self.uglySide.call('ritual_get_14QQmlTypeModule11m_lockLevel')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
 
   def lockLevel(self) -> LockLevel:
     """
@@ -260,6 +333,50 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_minMinorVersion.SET
+  def _setM_minMinorVersion(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QQmlTypeModule::m_minMinorVersion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('m_minMinorVersion', value, QAtomicInt)
+    #  writes the data member QAtomicInt QQmlTypeModule::m_minMinorVersion
+    self.uglySide.call(
+        'ritual_set_14QQmlTypeModule17m_minMinorVersion',
+        self._valueOf(value),
+    )
+
+  @m_maxMinorVersion.SET
+  def _setM_maxMinorVersion(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QQmlTypeModule::m_maxMinorVersion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('m_maxMinorVersion', value, QAtomicInt)
+    #  writes the data member QAtomicInt QQmlTypeModule::m_maxMinorVersion
+    self.uglySide.call(
+        'ritual_set_14QQmlTypeModule17m_maxMinorVersion',
+        self._valueOf(value),
+    )
+
+  @m_lockLevel.SET
+  def _setM_lockLevel(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QQmlTypeModule::m_lockLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('m_lockLevel', value, QAtomicInt)
+    #  writes the data member QAtomicInt QQmlTypeModule::m_lockLevel
+    self.uglySide.call(
+        'ritual_set_14QQmlTypeModule11m_lockLevel', self._valueOf(value),
+    )
 
   @overload(LockLevel)
   def setLockLevel(self, mode: LockLevel) -> bool:

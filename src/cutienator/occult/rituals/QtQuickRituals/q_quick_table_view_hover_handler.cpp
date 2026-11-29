@@ -560,3 +560,41 @@ bool ritual_take_QQuickTableViewHoverHandler(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_tableview)
+
+//  reads the data member int QQuickTableViewHoverHandler::m_row
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickTableViewHoverHandler5m_row(
+    QQuickTableViewHoverHandler *self) {
+  return self->m_row;
+}
+
+//  writes the data member int QQuickTableViewHoverHandler::m_row
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickTableViewHoverHandler5m_row(
+    QQuickTableViewHoverHandler *self,
+    int value) {
+  self->m_row = value;
+}
+
+//  reads the data member int QQuickTableViewHoverHandler::m_column
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickTableViewHoverHandler8m_column(
+    QQuickTableViewHoverHandler *self) {
+  return self->m_column;
+}
+
+//  writes the data member int QQuickTableViewHoverHandler::m_column
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickTableViewHoverHandler8m_column(
+    QQuickTableViewHoverHandler *self,
+    int value) {
+  self->m_column = value;
+}
+
+#endif  // QT_CONFIG(quick_tableview)

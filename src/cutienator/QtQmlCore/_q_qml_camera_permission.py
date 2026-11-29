@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,7 +39,8 @@ class QQmlCameraPermission(QObject):
   Every function of Qt's QQmlCameraPermission that has a ritual and that
   Python can call so far, 2 names in all: 'metaObject', 'status'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QQmlCameraPermission that Python can
+  read are attributes, 1 in all: 'm_permission'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,9 +53,9 @@ class QQmlCameraPermission(QObject):
   What has no ritual
   ------------------
 
-  5 of the 9 functions Qt declares: 2 not a gap; 2 leans on
-  'QQmlCameraPermission; 1 cannot be called and cannot be called through the
-  meta-object and cannot be copied.
+  6 of the 10 functions Qt declares: 3 leans on 'QQmlCameraPermission; 2 not
+  a gap; 1 cannot be called and cannot be called through the meta-object and
+  cannot be copied.
 
   What to expect
   --------------
@@ -68,7 +72,7 @@ class QQmlCameraPermission(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlCameraPermission that has no cute function yet,
-    'request', 'statusChanged', holds a function that raises
+    '__init__', 'request', 'statusChanged', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -94,12 +98,34 @@ class QQmlCameraPermission(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlCameraPermission, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_permission = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_permission.GET
+  def _getM_permission(self) -> QCameraPermission:
+    """
+    Reads Qt's data member 'QCameraPermission
+    QQmlCameraPermission::m_permission' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlCameraPermission. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCameraPermission
+    #      QQmlCameraPermission::m_permission
+    address = self.uglySide.call(
+        'ritual_get_20QQmlCameraPermission12m_permission',
+    )
+    from ..QtCore import QCameraPermission
+    return QCameraPermission._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -145,6 +171,23 @@ class QQmlCameraPermission(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_permission.SET
+  def _setM_permission(self, value: QCameraPermission) -> None:
+    """
+    Writes Qt's data member 'QCameraPermission
+    QQmlCameraPermission::m_permission'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QCameraPermission
+    if not isinstance(value, QCameraPermission):
+      raise TypeException('m_permission', value, QCameraPermission)
+    #  writes the data member QCameraPermission
+    #      QQmlCameraPermission::m_permission
+    self.uglySide.call(
+        'ritual_set_20QQmlCameraPermission12m_permission',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +199,21 @@ class QQmlCameraPermission(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQmlCameraPermission::QQmlCameraPermission()': leans on
+    'QQmlCameraPermission::qt_metacall(QMetaObject::Call, int, void**)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQmlCameraPermission.__init__' has no cute function yet. Qt's "
+        "'QQmlCameraPermission::QQmlCameraPermission()': leans on "
+        "'QQmlCameraPermission::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

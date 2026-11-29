@@ -106,3 +106,39 @@ bool ritual_own_ZN3QV48Compiler16ControlFlowCatch14requiresUnwindEv(
     QV4::Compiler::ControlFlowCatch *self) {
   return self->QV4::Compiler::ControlFlowCatch::requiresUnwind();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlJS::AST::Catch *
+//      QV4::Compiler::ControlFlowCatch::catchExpression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Catch *ritual_get_3QV48Compiler16ControlFlowCatch15catchExpression(
+    QV4::Compiler::ControlFlowCatch *self) {
+  return self->catchExpression;
+}
+
+//  writes the data member QQmlJS::AST::Catch *
+//      QV4::Compiler::ControlFlowCatch::catchExpression
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler16ControlFlowCatch15catchExpression(
+    QV4::Compiler::ControlFlowCatch *self,
+    QQmlJS::AST::Catch *value) {
+  self->catchExpression = value;
+}
+
+//  reads the data member bool QV4::Compiler::ControlFlowCatch::insideCatch
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler16ControlFlowCatch11insideCatch(
+    QV4::Compiler::ControlFlowCatch *self) {
+  return self->insideCatch;
+}
+
+//  writes the data member bool QV4::Compiler::ControlFlowCatch::insideCatch
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler16ControlFlowCatch11insideCatch(
+    QV4::Compiler::ControlFlowCatch *self,
+    bool value) {
+  self->insideCatch = value;
+}

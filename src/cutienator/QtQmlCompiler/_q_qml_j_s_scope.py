@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -93,7 +95,15 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   'idSourceLocation', 'isInCustomParserParent', 'sizeofQQmlSAElement',
   'addOwnPropertyBindingInQmlIROrder', 'hasEnforcesScopedEnumsFlag',
   'hasCreatableFlag', 'hasStructuredFlag'. It can be made from Python, in 3
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QQmlJSScope that Python can
+  read are attributes, 25 in all: 'm_properties', 'm_runtimeFunctionIndices',
+  'm_enumerations', 'm_annotations', 'm_filePath', 'm_resolvedFilePath',
+  'm_internalName', 'm_baseTypeNameOrError', 'm_scopeType', 'm_aliases',
+  'm_interfaceNames', 'm_ownDeferredNames', 'm_ownImmediateNames',
+  'm_defaultPropertyName', 'm_parentPropertyName', 'm_attachedTypeName',
+  'm_requiredPropertyNames', 'm_elementTypeName', 'm_extensionTypeName',
+  'm_flags', 'm_semantics', 'm_sourceLocation', 'm_idSourceLocation',
+  'm_moduleName', 'm_lineNumberInResolvedFile'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -323,9 +333,8 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlJSScope::AnnotatedScope yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQmlJSScope::AnnotatedScope yet. It can be made from
+    Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -333,6 +342,9 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     - Qt's 'QQmlJSScope::AnnotatedScope::~AnnotatedScope()': the destructor:
       Python removes its C++ QQmlJSScope::AnnotatedScope by it, and has no
       other use for it.
+    - Qt's 'reads the data member ExtensionKind
+      QQmlJSScope::AnnotatedScope::extensionSpecifier': gives the enum
+      'QQmlJSScope::ExtensionKind', whose class cannot be named here.
 
     What to expect
     --------------
@@ -389,9 +401,60 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> AnnotatedScope:
+      """
+      Gives a new QQmlJSScope::AnnotatedScope made by Qt's copy constructor:
+      a C++ QQmlJSScope::AnnotatedScope of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQmlJSScope.AnnotatedScope(self)
+
+    def __deepcopy__(self, memo: dict) -> AnnotatedScope:
+      """As '__copy__': C++ copies a QQmlJSScope::AnnotatedScope whole."""
+      return QQmlJSScope.AnnotatedScope(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSScope::AnnotatedScope::AnnotatedScope()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsscope-annotatedscope.html#AnnotatedScope
+      """
+      #  QQmlJSScope::AnnotatedScope::AnnotatedScope()
+      self._noteCreation(QQmlJSScope.AnnotatedScope, lambda: Rituals.call(
+          'ritual_ZN11QQmlJSScope14AnnotatedScopeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSScope.AnnotatedScope) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSScope::AnnotatedScope::AnnotatedScope(const
+      QQmlJSScope::AnnotatedScope &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsscope-annotatedscope.html#AnnotatedScope
+
+      Parameters
+      ----------
+
+      other : QQmlJSScope.AnnotatedScope
+        Passed on as a value: Qt reads the C++ QQmlJSScope::AnnotatedScope,
+        which stays Python's own.
+      """
+      #  QQmlJSScope::AnnotatedScope::AnnotatedScope(const
+      #      QQmlJSScope::AnnotatedScope &other)
+      self._noteCreation(QQmlJSScope.AnnotatedScope, lambda: Rituals.call(
+          'ritual_ZN11QQmlJSScope14AnnotatedScopeC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,9 +489,10 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlJSScope::JavaScriptIdentifier yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QQmlJSScope::JavaScriptIdentifier yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSScope::JavaScriptIdentifier that Python can read are attributes, 3
+    in all: 'kind', 'location', 'isConst'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -489,6 +553,15 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlJSScope::JavaScriptIdentifier, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    kind = Field()
+    location = Field()
+    isConst = Field()
 
     #  Virtual Variables
 
@@ -496,9 +569,94 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @kind.GET
+    def _getKind(self) -> Kind:
+      """
+      Reads Qt's data member 'QQmlJSScope::JavaScriptIdentifier::Kind
+      QQmlJSScope::JavaScriptIdentifier::kind'.
+      """
+      #  reads the data member Kind QQmlJSScope::JavaScriptIdentifier::kind
+      return QQmlJSScope.JavaScriptIdentifier.Kind(self.uglySide.call(
+          'ritual_get_11QQmlJSScope20JavaScriptIdentifier4kind',
+      ))
+
+    @location.GET
+    def _getLocation(self) -> QQmlJS.SourceLocation:
+      """
+      Reads Qt's data member 'QQmlJS::SourceLocation
+      QQmlJSScope::JavaScriptIdentifier::location' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlJSScope::JavaScriptIdentifier. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QQmlJS::SourceLocation
+      #      QQmlJSScope::JavaScriptIdentifier::location
+      address = self.uglySide.call(
+          'ritual_get_11QQmlJSScope20JavaScriptIdentifier8location',
+      )
+      return QQmlJS.SourceLocation._cuteInside(address, self)
+
+    @isConst.GET
+    def _getIsConst(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSScope::JavaScriptIdentifier::isConst'.
+      """
+      #  reads the data member bool
+      #      QQmlJSScope::JavaScriptIdentifier::isConst
+      return self.uglySide.call(
+          'ritual_get_11QQmlJSScope20JavaScriptIdentifier7isConst',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @kind.SET
+    def _setKind(self, value: Kind) -> None:
+      """
+      Writes Qt's data member 'QQmlJSScope::JavaScriptIdentifier::Kind
+      QQmlJSScope::JavaScriptIdentifier::kind'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQmlJSScope.JavaScriptIdentifier.Kind):
+        raise TypeException(
+            'kind', value, QQmlJSScope.JavaScriptIdentifier.Kind)
+      #  writes the data member Kind QQmlJSScope::JavaScriptIdentifier::kind
+      self.uglySide.call(
+          'ritual_set_11QQmlJSScope20JavaScriptIdentifier4kind', value.value,
+      )
+
+    @location.SET
+    def _setLocation(self, value: QQmlJS.SourceLocation) -> None:
+      """
+      Writes Qt's data member 'QQmlJS::SourceLocation
+      QQmlJSScope::JavaScriptIdentifier::location'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQmlJS.SourceLocation):
+        raise TypeException('location', value, QQmlJS.SourceLocation)
+      #  writes the data member QQmlJS::SourceLocation
+      #      QQmlJSScope::JavaScriptIdentifier::location
+      self.uglySide.call(
+          'ritual_set_11QQmlJSScope20JavaScriptIdentifier8location',
+          self._valueOf(value),
+      )
+
+    @isConst.SET
+    def _setIsConst(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSScope::JavaScriptIdentifier::isConst'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isConst', value, bool)
+      #  writes the data member bool
+      #      QQmlJSScope::JavaScriptIdentifier::isConst
+      self.uglySide.call(
+          'ritual_set_11QQmlJSScope20JavaScriptIdentifier7isConst', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -508,9 +666,63 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> JavaScriptIdentifier:
+      """
+      Gives a new QQmlJSScope::JavaScriptIdentifier made by Qt's copy
+      constructor: a C++ QQmlJSScope::JavaScriptIdentifier of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlJSScope.JavaScriptIdentifier(self)
+
+    def __deepcopy__(self, memo: dict) -> JavaScriptIdentifier:
+      """As '__copy__': C++ copies a QQmlJSScope::JavaScriptIdentifier whole."""
+      return QQmlJSScope.JavaScriptIdentifier(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSScope::JavaScriptIdentifier::JavaScriptIdentifier()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsscope-javascriptidentifier.html
+      """
+      #  QQmlJSScope::JavaScriptIdentifier::JavaScriptIdentifier()
+      self._noteCreation(
+          QQmlJSScope.JavaScriptIdentifier, lambda: Rituals.call(
+              'ritual_ZN11QQmlJSScope20JavaScriptIdentifierC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSScope.JavaScriptIdentifier) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSScope::JavaScriptIdentifier::JavaScriptIdentifier(const
+      QQmlJSScope::JavaScriptIdentifier &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsscope-javascriptidentifier.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSScope.JavaScriptIdentifier
+        Passed on as a value: Qt reads the C++
+        QQmlJSScope::JavaScriptIdentifier, which stays Python's own.
+      """
+      #  QQmlJSScope::JavaScriptIdentifier::JavaScriptIdentifier(const
+      #      QQmlJSScope::JavaScriptIdentifier &other)
+      self._noteCreation(
+          QQmlJSScope.JavaScriptIdentifier, lambda: Rituals.call(
+              'ritual_ZN11QQmlJSScope20JavaScriptIdentifierC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -585,12 +797,327 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSScope, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_properties = Field()
+  m_runtimeFunctionIndices = Field()
+  m_enumerations = Field()
+  m_annotations = Field()
+  m_filePath = Field()
+  m_resolvedFilePath = Field()
+  m_internalName = Field()
+  m_baseTypeNameOrError = Field()
+  m_scopeType = Field()
+  m_aliases = Field()
+  m_interfaceNames = Field()
+  m_ownDeferredNames = Field()
+  m_ownImmediateNames = Field()
+  m_defaultPropertyName = Field()
+  m_parentPropertyName = Field()
+  m_attachedTypeName = Field()
+  m_requiredPropertyNames = Field()
+  m_elementTypeName = Field()
+  m_extensionTypeName = Field()
+  m_flags = Field()
+  m_semantics = Field()
+  m_sourceLocation = Field()
+  m_idSourceLocation = Field()
+  m_moduleName = Field()
+  m_lineNumberInResolvedFile = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_properties.GET
+  def _getM_properties(self) -> QHash[str, QQmlJSMetaProperty]:
+    """
+    Reads Qt's data member 'QHash<QString, QQmlJSMetaProperty>
+    QQmlJSScope::m_properties' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlJSScope. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QHash<QString, QQmlJSMetaProperty>
+    #      QQmlJSScope::m_properties
+    address = self.uglySide.call('ritual_get_11QQmlJSScope12m_properties')
+    from . import QQmlJSMetaProperty
+    return QHash[str, QQmlJSMetaProperty]._cuteInside(address, self)
+
+  @m_runtimeFunctionIndices.GET
+  def _getM_runtimeFunctionIndices(
+      self,
+  ) -> QList[QQmlJSMetaMethod.AbsoluteFunctionIndex]:
+    """
+    Reads Qt's data member 'QList<QQmlJSMetaMethod::AbsoluteFunctionIndex>
+    QQmlJSScope::m_runtimeFunctionIndices' in place: what it gives stands for
+    the member itself, and a change made through it changes this QQmlJSScope.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlJSMetaMethod::AbsoluteFunctionIndex>
+    #      QQmlJSScope::m_runtimeFunctionIndices
+    address = self.uglySide.call(
+        'ritual_get_11QQmlJSScope24m_runtimeFunctionIndices',
+    )
+    return QList[QQmlJSMetaMethod.AbsoluteFunctionIndex]._cuteInside(address, self)
+
+  @m_enumerations.GET
+  def _getM_enumerations(self) -> QHash[str, QQmlJSMetaEnum]:
+    """
+    Reads Qt's data member 'QHash<QString, QQmlJSMetaEnum>
+    QQmlJSScope::m_enumerations' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQmlJSScope. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QString, QQmlJSMetaEnum>
+    #      QQmlJSScope::m_enumerations
+    address = self.uglySide.call('ritual_get_11QQmlJSScope14m_enumerations')
+    from . import QQmlJSMetaEnum
+    return QHash[str, QQmlJSMetaEnum]._cuteInside(address, self)
+
+  @m_annotations.GET
+  def _getM_annotations(self) -> QList[QQmlJSAnnotation]:
+    """
+    Reads Qt's data member 'QList<QQmlJSAnnotation>
+    QQmlJSScope::m_annotations' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlJSScope. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlJSAnnotation>
+    #      QQmlJSScope::m_annotations
+    address = self.uglySide.call('ritual_get_11QQmlJSScope13m_annotations')
+    from . import QQmlJSAnnotation
+    return QList[QQmlJSAnnotation]._cuteInside(address, self)
+
+  @m_filePath.GET
+  def _getM_filePath(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSScope::m_filePath'.
+    """
+    #  reads the data member QString QQmlJSScope::m_filePath
+    return self.uglySide.call('ritual_get_11QQmlJSScope10m_filePath')
+
+  @m_resolvedFilePath.GET
+  def _getM_resolvedFilePath(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSScope::m_resolvedFilePath'.
+    """
+    #  reads the data member QString QQmlJSScope::m_resolvedFilePath
+    return self.uglySide.call('ritual_get_11QQmlJSScope18m_resolvedFilePath')
+
+  @m_internalName.GET
+  def _getM_internalName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSScope::m_internalName'.
+    """
+    #  reads the data member QString QQmlJSScope::m_internalName
+    return self.uglySide.call('ritual_get_11QQmlJSScope14m_internalName')
+
+  @m_baseTypeNameOrError.GET
+  def _getM_baseTypeNameOrError(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSScope::m_baseTypeNameOrError'.
+    """
+    #  reads the data member QString QQmlJSScope::m_baseTypeNameOrError
+    return self.uglySide.call(
+        'ritual_get_11QQmlJSScope21m_baseTypeNameOrError',
+    )
+
+  @m_scopeType.GET
+  def _getM_scopeType(self) -> QQmlSA.ScopeType:
+    """
+    Reads Qt's data member 'QQmlJSScope::ScopeType QQmlJSScope::m_scopeType'.
+    """
+    #  reads the data member ScopeType QQmlJSScope::m_scopeType
+    return QQmlSA.ScopeType(self.uglySide.call(
+        'ritual_get_11QQmlJSScope11m_scopeType',
+    ))
+
+  @m_aliases.GET
+  def _getM_aliases(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlJSScope::m_aliases' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlJSScope. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList QQmlJSScope::m_aliases
+    address = self.uglySide.call('ritual_get_11QQmlJSScope9m_aliases')
+    return QStringList._cuteInside(address, self)
+
+  @m_interfaceNames.GET
+  def _getM_interfaceNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlJSScope::m_interfaceNames' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlJSScope. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QStringList QQmlJSScope::m_interfaceNames
+    address = self.uglySide.call(
+        'ritual_get_11QQmlJSScope16m_interfaceNames',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_ownDeferredNames.GET
+  def _getM_ownDeferredNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlJSScope::m_ownDeferredNames' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlJSScope. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QStringList QQmlJSScope::m_ownDeferredNames
+    address = self.uglySide.call(
+        'ritual_get_11QQmlJSScope18m_ownDeferredNames',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_ownImmediateNames.GET
+  def _getM_ownImmediateNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlJSScope::m_ownImmediateNames' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlJSScope. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QStringList QQmlJSScope::m_ownImmediateNames
+    address = self.uglySide.call(
+        'ritual_get_11QQmlJSScope19m_ownImmediateNames',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_defaultPropertyName.GET
+  def _getM_defaultPropertyName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSScope::m_defaultPropertyName'.
+    """
+    #  reads the data member QString QQmlJSScope::m_defaultPropertyName
+    return self.uglySide.call(
+        'ritual_get_11QQmlJSScope21m_defaultPropertyName',
+    )
+
+  @m_parentPropertyName.GET
+  def _getM_parentPropertyName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSScope::m_parentPropertyName'.
+    """
+    #  reads the data member QString QQmlJSScope::m_parentPropertyName
+    return self.uglySide.call(
+        'ritual_get_11QQmlJSScope20m_parentPropertyName',
+    )
+
+  @m_attachedTypeName.GET
+  def _getM_attachedTypeName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSScope::m_attachedTypeName'.
+    """
+    #  reads the data member QString QQmlJSScope::m_attachedTypeName
+    return self.uglySide.call('ritual_get_11QQmlJSScope18m_attachedTypeName')
+
+  @m_requiredPropertyNames.GET
+  def _getM_requiredPropertyNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlJSScope::m_requiredPropertyNames'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlJSScope. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QStringList QQmlJSScope::m_requiredPropertyNames
+    address = self.uglySide.call(
+        'ritual_get_11QQmlJSScope23m_requiredPropertyNames',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_elementTypeName.GET
+  def _getM_elementTypeName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSScope::m_elementTypeName'.
+    """
+    #  reads the data member QString QQmlJSScope::m_elementTypeName
+    return self.uglySide.call('ritual_get_11QQmlJSScope17m_elementTypeName')
+
+  @m_extensionTypeName.GET
+  def _getM_extensionTypeName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSScope::m_extensionTypeName'.
+    """
+    #  reads the data member QString QQmlJSScope::m_extensionTypeName
+    return self.uglySide.call(
+        'ritual_get_11QQmlJSScope19m_extensionTypeName',
+    )
+
+  @m_flags.GET
+  def _getM_flags(self) -> Flags:
+    """
+    Reads Qt's data member 'QQmlJSScope::Flags QQmlJSScope::m_flags'.
+    """
+    #  reads the data member Flags QQmlJSScope::m_flags
+    return QQmlJSScope.Flags(self.uglySide.call(
+        'ritual_get_11QQmlJSScope7m_flags',
+    ))
+
+  @m_semantics.GET
+  def _getM_semantics(self) -> QQmlSA.AccessSemantics:
+    """
+    Reads Qt's data member 'QQmlJSScope::AccessSemantics
+    QQmlJSScope::m_semantics'.
+    """
+    #  reads the data member AccessSemantics QQmlJSScope::m_semantics
+    return QQmlSA.AccessSemantics(self.uglySide.call(
+        'ritual_get_11QQmlJSScope11m_semantics',
+    ))
+
+  @m_sourceLocation.GET
+  def _getM_sourceLocation(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSScope::m_sourceLocation' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQmlJSScope. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJS::SourceLocation
+    #      QQmlJSScope::m_sourceLocation
+    address = self.uglySide.call(
+        'ritual_get_11QQmlJSScope16m_sourceLocation',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @m_idSourceLocation.GET
+  def _getM_idSourceLocation(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSScope::m_idSourceLocation' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQmlJSScope. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJS::SourceLocation
+    #      QQmlJSScope::m_idSourceLocation
+    address = self.uglySide.call(
+        'ritual_get_11QQmlJSScope18m_idSourceLocation',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @m_moduleName.GET
+  def _getM_moduleName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSScope::m_moduleName'.
+    """
+    #  reads the data member QString QQmlJSScope::m_moduleName
+    return self.uglySide.call('ritual_get_11QQmlJSScope12m_moduleName')
+
+  @m_lineNumberInResolvedFile.GET
+  def _getM_lineNumberInResolvedFile(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlJSScope::m_lineNumberInResolvedFile'.
+    """
+    #  reads the data member quint32 QQmlJSScope::m_lineNumberInResolvedFile
+    return self.uglySide.call(
+        'ritual_get_11QQmlJSScope26m_lineNumberInResolvedFile',
+    )
 
   def scopeType(self) -> QQmlSA.ScopeType:
     """
@@ -2015,6 +2542,360 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_properties.SET
+  def _setM_properties(self, value: QHash[str, QQmlJSMetaProperty]) -> None:
+    """
+    Writes Qt's data member 'QHash<QString, QQmlJSMetaProperty>
+    QQmlJSScope::m_properties'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQmlJSMetaProperty
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QQmlJSMetaProperty](value)
+    if not isinstance(value, QHash[str, QQmlJSMetaProperty]):
+      raise TypeException(
+          'm_properties', value, QHash[str, QQmlJSMetaProperty])
+    #  writes the data member QHash<QString, QQmlJSMetaProperty>
+    #      QQmlJSScope::m_properties
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope12m_properties', self._valueOf(value),
+    )
+
+  @m_runtimeFunctionIndices.SET
+  def _setM_runtimeFunctionIndices(
+      self,
+      value: QList[QQmlJSMetaMethod.AbsoluteFunctionIndex],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJSMetaMethod::AbsoluteFunctionIndex>
+    QQmlJSScope::m_runtimeFunctionIndices'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSMetaMethod.AbsoluteFunctionIndex](value)
+    if not isinstance(value, QList[QQmlJSMetaMethod.AbsoluteFunctionIndex]):
+      raise TypeException(
+          'm_runtimeFunctionIndices', value, QList[QQmlJSMetaMethod.AbsoluteFunctionIndex])
+    #  writes the data member QList<QQmlJSMetaMethod::AbsoluteFunctionIndex>
+    #      QQmlJSScope::m_runtimeFunctionIndices
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope24m_runtimeFunctionIndices',
+        self._valueOf(value),
+    )
+
+  @m_enumerations.SET
+  def _setM_enumerations(self, value: QHash[str, QQmlJSMetaEnum]) -> None:
+    """
+    Writes Qt's data member 'QHash<QString, QQmlJSMetaEnum>
+    QQmlJSScope::m_enumerations'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlJSMetaEnum
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QQmlJSMetaEnum](value)
+    if not isinstance(value, QHash[str, QQmlJSMetaEnum]):
+      raise TypeException(
+          'm_enumerations', value, QHash[str, QQmlJSMetaEnum])
+    #  writes the data member QHash<QString, QQmlJSMetaEnum>
+    #      QQmlJSScope::m_enumerations
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope14m_enumerations', self._valueOf(value),
+    )
+
+  @m_annotations.SET
+  def _setM_annotations(self, value: QList[QQmlJSAnnotation]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJSAnnotation>
+    QQmlJSScope::m_annotations'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlJSAnnotation
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSAnnotation](value)
+    if not isinstance(value, QList[QQmlJSAnnotation]):
+      raise TypeException('m_annotations', value, QList[QQmlJSAnnotation])
+    #  writes the data member QList<QQmlJSAnnotation>
+    #      QQmlJSScope::m_annotations
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope13m_annotations', self._valueOf(value),
+    )
+
+  @m_filePath.SET
+  def _setM_filePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSScope::m_filePath'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_filePath', value, str)
+    #  writes the data member QString QQmlJSScope::m_filePath
+    self.uglySide.call('ritual_set_11QQmlJSScope10m_filePath', value)
+
+  @m_resolvedFilePath.SET
+  def _setM_resolvedFilePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSScope::m_resolvedFilePath'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_resolvedFilePath', value, str)
+    #  writes the data member QString QQmlJSScope::m_resolvedFilePath
+    self.uglySide.call('ritual_set_11QQmlJSScope18m_resolvedFilePath', value)
+
+  @m_internalName.SET
+  def _setM_internalName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSScope::m_internalName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_internalName', value, str)
+    #  writes the data member QString QQmlJSScope::m_internalName
+    self.uglySide.call('ritual_set_11QQmlJSScope14m_internalName', value)
+
+  @m_baseTypeNameOrError.SET
+  def _setM_baseTypeNameOrError(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSScope::m_baseTypeNameOrError'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_baseTypeNameOrError', value, str)
+    #  writes the data member QString QQmlJSScope::m_baseTypeNameOrError
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope21m_baseTypeNameOrError', value,
+    )
+
+  @m_scopeType.SET
+  def _setM_scopeType(self, value: QQmlSA.ScopeType) -> None:
+    """
+    Writes Qt's data member 'QQmlJSScope::ScopeType
+    QQmlJSScope::m_scopeType'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQmlSA.ScopeType):
+      raise TypeException('m_scopeType', value, QQmlSA.ScopeType)
+    #  writes the data member ScopeType QQmlJSScope::m_scopeType
+    self.uglySide.call('ritual_set_11QQmlJSScope11m_scopeType', value.value)
+
+  @m_aliases.SET
+  def _setM_aliases(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQmlJSScope::m_aliases'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_aliases', value, QStringList)
+    #  writes the data member QStringList QQmlJSScope::m_aliases
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope9m_aliases', self._valueOf(value),
+    )
+
+  @m_interfaceNames.SET
+  def _setM_interfaceNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQmlJSScope::m_interfaceNames'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_interfaceNames', value, QStringList)
+    #  writes the data member QStringList QQmlJSScope::m_interfaceNames
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope16m_interfaceNames', self._valueOf(value),
+    )
+
+  @m_ownDeferredNames.SET
+  def _setM_ownDeferredNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQmlJSScope::m_ownDeferredNames'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_ownDeferredNames', value, QStringList)
+    #  writes the data member QStringList QQmlJSScope::m_ownDeferredNames
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope18m_ownDeferredNames', self._valueOf(value),
+    )
+
+  @m_ownImmediateNames.SET
+  def _setM_ownImmediateNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQmlJSScope::m_ownImmediateNames'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_ownImmediateNames', value, QStringList)
+    #  writes the data member QStringList QQmlJSScope::m_ownImmediateNames
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope19m_ownImmediateNames',
+        self._valueOf(value),
+    )
+
+  @m_defaultPropertyName.SET
+  def _setM_defaultPropertyName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSScope::m_defaultPropertyName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_defaultPropertyName', value, str)
+    #  writes the data member QString QQmlJSScope::m_defaultPropertyName
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope21m_defaultPropertyName', value,
+    )
+
+  @m_parentPropertyName.SET
+  def _setM_parentPropertyName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSScope::m_parentPropertyName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_parentPropertyName', value, str)
+    #  writes the data member QString QQmlJSScope::m_parentPropertyName
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope20m_parentPropertyName', value,
+    )
+
+  @m_attachedTypeName.SET
+  def _setM_attachedTypeName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSScope::m_attachedTypeName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attachedTypeName', value, str)
+    #  writes the data member QString QQmlJSScope::m_attachedTypeName
+    self.uglySide.call('ritual_set_11QQmlJSScope18m_attachedTypeName', value)
+
+  @m_requiredPropertyNames.SET
+  def _setM_requiredPropertyNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQmlJSScope::m_requiredPropertyNames'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_requiredPropertyNames', value, QStringList)
+    #  writes the data member QStringList
+    #      QQmlJSScope::m_requiredPropertyNames
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope23m_requiredPropertyNames',
+        self._valueOf(value),
+    )
+
+  @m_elementTypeName.SET
+  def _setM_elementTypeName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSScope::m_elementTypeName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_elementTypeName', value, str)
+    #  writes the data member QString QQmlJSScope::m_elementTypeName
+    self.uglySide.call('ritual_set_11QQmlJSScope17m_elementTypeName', value)
+
+  @m_extensionTypeName.SET
+  def _setM_extensionTypeName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSScope::m_extensionTypeName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_extensionTypeName', value, str)
+    #  writes the data member QString QQmlJSScope::m_extensionTypeName
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope19m_extensionTypeName', value,
+    )
+
+  @m_flags.SET
+  def _setM_flags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QQmlJSScope::Flags QQmlJSScope::m_flags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJSScope.Flags):
+      raise TypeException('m_flags', value, QQmlJSScope.Flags)
+    #  writes the data member Flags QQmlJSScope::m_flags
+    self.uglySide.call('ritual_set_11QQmlJSScope7m_flags', value.value)
+
+  @m_semantics.SET
+  def _setM_semantics(self, value: QQmlSA.AccessSemantics) -> None:
+    """
+    Writes Qt's data member 'QQmlJSScope::AccessSemantics
+    QQmlJSScope::m_semantics'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQmlSA.AccessSemantics):
+      raise TypeException('m_semantics', value, QQmlSA.AccessSemantics)
+    #  writes the data member AccessSemantics QQmlJSScope::m_semantics
+    self.uglySide.call('ritual_set_11QQmlJSScope11m_semantics', value.value)
+
+  @m_sourceLocation.SET
+  def _setM_sourceLocation(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSScope::m_sourceLocation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('m_sourceLocation', value, QQmlJS.SourceLocation)
+    #  writes the data member QQmlJS::SourceLocation
+    #      QQmlJSScope::m_sourceLocation
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope16m_sourceLocation', self._valueOf(value),
+    )
+
+  @m_idSourceLocation.SET
+  def _setM_idSourceLocation(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSScope::m_idSourceLocation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('m_idSourceLocation', value, QQmlJS.SourceLocation)
+    #  writes the data member QQmlJS::SourceLocation
+    #      QQmlJSScope::m_idSourceLocation
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope18m_idSourceLocation', self._valueOf(value),
+    )
+
+  @m_moduleName.SET
+  def _setM_moduleName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSScope::m_moduleName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_moduleName', value, str)
+    #  writes the data member QString QQmlJSScope::m_moduleName
+    self.uglySide.call('ritual_set_11QQmlJSScope12m_moduleName', value)
+
+  @m_lineNumberInResolvedFile.SET
+  def _setM_lineNumberInResolvedFile(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQmlJSScope::m_lineNumberInResolvedFile'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lineNumberInResolvedFile', value, int)
+    #  writes the data member quint32 QQmlJSScope::m_lineNumberInResolvedFile
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope26m_lineNumberInResolvedFile', value,
+    )
 
   @overload(QQmlSA.ScopeType)
   def setScopeType(self, type: QQmlSA.ScopeType) -> None:

@@ -15,12 +15,14 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDebug
 else:
@@ -43,9 +45,8 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGCommand that has a ritual and that Python can
-  call so far, 3 names in all: 'typeAsString', 'debugString', 'addDebug'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  call so far, 3 names in all: 'typeAsString', 'debugString', 'addDebug'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,6 +55,8 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
     'CommandType', whose class cannot be named here.
   - Qt's 'QSSGCommand::~QSSGCommand()': the destructor: Python removes its
     C++ QSSGCommand by it, and has no other use for it.
+  - Qt's 'reads the data member CommandType QSSGCommand::m_type': gives the
+    enum 'CommandType', whose class cannot be named here.
 
   What to expect
   --------------
@@ -67,9 +70,6 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGCommand back gives a copy the ritual made for
     Python, in a new cute QSSGCommand.
-  - Each name of Qt's QSSGCommand that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,20 +143,40 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGCommand:
+    """
+    Gives a new QSSGCommand made by Qt's copy constructor: a C++ QSSGCommand
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QSSGCommand(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGCommand:
+    """As '__copy__': C++ copies a QSSGCommand whole."""
+    return QSSGCommand(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QSSGCommand) -> None:
     """
-    Qt's 'QSSGCommand::QSSGCommand(CommandType inType)': names the enum
-    'CommandType', whose class cannot be named here.
+    Notes what was given, for Qt's 'QSSGCommand::QSSGCommand(const
+    QSSGCommand &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgcommand.html#QSSGCommand
+
+    Parameters
+    ----------
+
+    other : QSSGCommand
+      Passed on as a value: Qt reads the C++ QSSGCommand, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QSSGCommand.__init__' has no cute function yet. Qt's "
-        "'QSSGCommand::QSSGCommand(CommandType inType)': names the enum "
-        "'CommandType', whose class cannot be named here.")
+    #  QSSGCommand::QSSGCommand(const QSSGCommand &other)
+    self._noteCreation(QSSGCommand, lambda: Rituals.call(
+        'ritual_ZN11QSSGCommandC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

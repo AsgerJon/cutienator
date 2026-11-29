@@ -60,6 +60,14 @@
     "ritual_ZNK6QFixeddvEd": ["address", "address", "double"],
     "ritual_ZN6QFixedmLEd": ["nothing", "address", "double"],
     "ritual_ZNK6QFixedmlEd": ["address", "address", "double"],
-    "ritual_ZN6QFixedD1Ev": ["nothing", "address"]
+    "ritual_ZN6QFixedD1Ev": ["nothing", "address"],
+    "ritual_ZN6QFixedC1ERKS_": ["address", "address"],
+    "ritual_get_6QFixed3val": ["int", "address"],
+    "ritual_set_6QFixed3val": ["nothing", "address", "int"],
+    "ritual_list_make_QFixed": ["address"],
+    "ritual_list_add_QFixed": ["nothing", "address", "address"],
+    "ritual_list_size_QFixed": ["long long", "address"],
+    "ritual_list_at_QFixed": ["address", "address", "long long"],
+    "ritual_list_drop_QFixed": ["nothing", "address"]
   }
 }

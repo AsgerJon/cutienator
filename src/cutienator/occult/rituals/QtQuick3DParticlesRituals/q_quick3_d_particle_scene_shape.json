@@ -111,6 +111,56 @@
     ],
     "ritual_own_ZN26QQuick3DParticleSceneShape16getSurfaceNormalEi": [
       "address", "address", "int"
+    ],
+    "ritual_get_26QQuick3DParticleSceneShape13m_excludeList": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuick3DParticleSceneShape13m_excludeList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DParticleSceneShape10m_geometry": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuick3DParticleSceneShape10m_geometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DParticleSceneShape6m_root": ["address", "address"],
+    "ritual_set_26QQuick3DParticleSceneShape6m_root": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DParticleSceneShape7m_scene": ["address", "address"],
+    "ritual_set_26QQuick3DParticleSceneShape7m_scene": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DParticleSceneShape14m_cachedNormal": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuick3DParticleSceneShape14m_cachedNormal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DParticleSceneShape13m_sceneCenter": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuick3DParticleSceneShape13m_sceneCenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DParticleSceneShape14m_sceneExtents": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuick3DParticleSceneShape14m_sceneExtents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DParticleSceneShape17m_shapeResolution": [
+      "float", "address"
+    ],
+    "ritual_set_26QQuick3DParticleSceneShape17m_shapeResolution": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QQuick3DParticleSceneShape13m_cachedIndex": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuick3DParticleSceneShape13m_cachedIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

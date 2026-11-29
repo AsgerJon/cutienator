@@ -39,6 +39,12 @@
     ],
     "ritual_take_QDBusConnectionManager": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QDBusConnectionManager14connectionHash": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionManager14connectionHash": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -28,6 +28,21 @@
     ],
     "ritual_own_ZNK9Qt3DInput5Input18MouseDeviceFunctor7destroyEN8Qt3DCore7QNodeIdE": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN9Qt3DInput5Input18MouseDeviceFunctorC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input18MouseDeviceFunctor13m_inputAspect": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input18MouseDeviceFunctor13m_inputAspect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input18MouseDeviceFunctor9m_handler": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input18MouseDeviceFunctor9m_handler": [
+      "nothing", "address", "address"
     ]
   }
 }

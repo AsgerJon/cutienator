@@ -61,3 +61,42 @@ void ritual_ZN23QScxmlExecutableContent10StateTable5Array14const_iteratorD1Ev(
     QScxmlExecutableContent::StateTable::Array::const_iterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlExecutableContent::StateTable::Array::const_iterator::const_iterato
+//      r(const QScxmlExecutableContent::StateTable::Array::const_iterator
+//      &other)
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::StateTable::Array::const_iterator *ritual_ZN23QScxmlExecutableContent10StateTable5Array14const_iteratorC1ERKS2_(
+    const QScxmlExecutableContent::StateTable::Array::const_iterator *other) {
+  return new QScxmlExecutableContent::StateTable::Array::const_iterator(
+      *other);
+}
+
+//  reads the data member const Array &
+//      QScxmlExecutableContent::StateTable::Array::const_iterator::a
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::StateTable::Array *ritual_get_23QScxmlExecutableContent10StateTable5Array14const_iterator1a(
+    QScxmlExecutableContent::StateTable::Array::const_iterator *self) {
+  return new QScxmlExecutableContent::StateTable::Array(self->a);
+}
+
+//  reads the data member int
+//      QScxmlExecutableContent::StateTable::Array::const_iterator::pos
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QScxmlExecutableContent10StateTable5Array14const_iterator3pos(
+    QScxmlExecutableContent::StateTable::Array::const_iterator *self) {
+  return self->pos;
+}
+
+//  writes the data member int
+//      QScxmlExecutableContent::StateTable::Array::const_iterator::pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent10StateTable5Array14const_iterator3pos(
+    QScxmlExecutableContent::StateTable::Array::const_iterator *self,
+    int value) {
+  self->pos = value;
+}

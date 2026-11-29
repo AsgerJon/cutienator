@@ -182,6 +182,234 @@
     ],
     "ritual_take_QQuickMultiEffectPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate13m_initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate13m_initialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate12m_sourceItem": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate12m_sourceItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate14m_shaderSource": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate14m_shaderSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate14m_shaderEffect": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate14m_shaderEffect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate19m_dummyShaderSource": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate19m_dummyShaderSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate13m_blurEffects": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate13m_blurEffects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate20m_autoPaddingEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate20m_autoPaddingEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate13m_paddingRect": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate13m_paddingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate12m_brightness": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate12m_brightness": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate10m_contrast": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate10m_contrast": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate12m_saturation": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate12m_saturation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate14m_colorization": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate14m_colorization": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate19m_colorizationColor": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate19m_colorizationColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate13m_blurEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate13m_blurEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate6m_blur": ["double", "address"],
+    "ritual_set_24QQuickMultiEffectPrivate6m_blur": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate9m_blurMax": ["int", "address"],
+    "ritual_set_24QQuickMultiEffectPrivate9m_blurMax": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate16m_blurMultiplier": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate16m_blurMultiplier": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate15m_shadowEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate15m_shadowEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate15m_shadowOpacity": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate15m_shadowOpacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate12m_shadowBlur": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate12m_shadowBlur": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate24m_shadowHorizontalOffset": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate24m_shadowHorizontalOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate22m_shadowVerticalOffset": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate22m_shadowVerticalOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate13m_shadowColor": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate13m_shadowColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate13m_shadowScale": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate13m_shadowScale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate13m_maskEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate13m_maskEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate16m_maskSourceItem": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate16m_maskSourceItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate18m_maskThresholdMin": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate18m_maskThresholdMin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate17m_maskSpreadAtMin": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate17m_maskSpreadAtMin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate18m_maskThresholdMax": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate18m_maskThresholdMax": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate17m_maskSpreadAtMax": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate17m_maskSpreadAtMax": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate14m_maskInverted": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate14m_maskInverted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate11m_blurLevel": ["int", "address"],
+    "ritual_set_24QQuickMultiEffectPrivate11m_blurLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate12m_vertShader": [
+      "text", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate12m_vertShader": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate12m_fragShader": [
+      "text", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate12m_fragShader": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate19m_firstBlurItemSize": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate19m_firstBlurItemSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate13m_blurWeight1": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate13m_blurWeight1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate13m_blurWeight2": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate13m_blurWeight2": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate19m_shadowBlurWeight1": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate19m_shadowBlurWeight1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickMultiEffectPrivate19m_shadowBlurWeight2": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickMultiEffectPrivate19m_shadowBlurWeight2": [
+      "nothing", "address", "address"
     ]
   }
 }

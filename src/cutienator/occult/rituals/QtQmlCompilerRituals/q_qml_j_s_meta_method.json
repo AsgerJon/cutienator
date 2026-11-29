@@ -123,6 +123,82 @@
     ],
     "ritual_drop_QQmlJSMetaMethod__std_pair_QList_QQmlJSMetaParameter_iterator_QList_QQmlJSMetaParameter_iterator": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QQmlJSMetaMethodC1ERKS_": ["address", "address"],
+    "ritual_get_16QQmlJSMetaMethod6m_name": ["text", "address"],
+    "ritual_set_16QQmlJSMetaMethod6m_name": ["nothing", "address", "text"],
+    "ritual_get_16QQmlJSMetaMethod16m_sourceLocation": ["address", "address"],
+    "ritual_set_16QQmlJSMetaMethod16m_sourceLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlJSMetaMethod12m_returnType": ["address", "address"],
+    "ritual_set_16QQmlJSMetaMethod12m_returnType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlJSMetaMethod12m_parameters": ["address", "address"],
+    "ritual_set_16QQmlJSMetaMethod12m_parameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlJSMetaMethod13m_annotations": ["address", "address"],
+    "ritual_set_16QQmlJSMetaMethod13m_annotations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlJSMetaMethod12m_methodType": ["int", "address"],
+    "ritual_set_16QQmlJSMetaMethod12m_methodType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQmlJSMetaMethod14m_methodAccess": ["int", "address"],
+    "ritual_set_16QQmlJSMetaMethod14m_methodAccess": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQmlJSMetaMethod10m_revision": ["int", "address"],
+    "ritual_set_16QQmlJSMetaMethod10m_revision": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQmlJSMetaMethod23m_relativeFunctionIndex": [
+      "int", "address"
+    ],
+    "ritual_set_16QQmlJSMetaMethod23m_relativeFunctionIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQmlJSMetaMethod20m_otherFunctionIndex": ["int", "address"],
+    "ritual_set_16QQmlJSMetaMethod20m_otherFunctionIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQmlJSMetaMethod10m_isCloned": ["bool", "address"],
+    "ritual_set_16QQmlJSMetaMethod10m_isCloned": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQmlJSMetaMethod15m_isConstructor": ["bool", "address"],
+    "ritual_set_16QQmlJSMetaMethod15m_isConstructor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQmlJSMetaMethod22m_isJavaScriptFunction": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQmlJSMetaMethod22m_isJavaScriptFunction": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQmlJSMetaMethod35m_isImplicitQmlPropertyChangeSignal": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQmlJSMetaMethod35m_isImplicitQmlPropertyChangeSignal": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQmlJSMetaMethod9m_isConst": ["bool", "address"],
+    "ritual_set_16QQmlJSMetaMethod9m_isConst": ["nothing", "address", "bool"],
+    "ritual_list_make_QQmlJSMetaMethod__AbsoluteFunctionIndex": ["address"],
+    "ritual_list_add_QQmlJSMetaMethod__AbsoluteFunctionIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_QQmlJSMetaMethod__AbsoluteFunctionIndex": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlJSMetaMethod__AbsoluteFunctionIndex": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlJSMetaMethod__AbsoluteFunctionIndex": [
+      "nothing", "address"
     ]
   }
 }

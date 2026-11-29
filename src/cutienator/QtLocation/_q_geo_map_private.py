@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
 from . import QGeoMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -65,6 +67,11 @@ class QGeoMapPrivate(QObjectPrivate):
   'copyrightVisible', 'maximumCenterLatitudeAtZoom',
   'minimumCenterLatitudeAtZoom', 'setVisibleArea', 'visibleArea',
   'clampVisibleArea'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QGeoMapPrivate that Python can read are
+  attributes, 9 in all: 'm_viewportSize', 'm_geoProjection', 'm_cameraData',
+  'm_activeMapType', 'm_mapItems', 'm_cameraCapabilities',
+  'm_copyrightVisible', 'm_maximumViewportLatitude',
+  'm_minimumViewportLatitude'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -248,12 +255,143 @@ class QGeoMapPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoMapPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_viewportSize = Field()
+  m_geoProjection = Field()
+  m_cameraData = Field()
+  m_activeMapType = Field()
+  m_mapItems = Field()
+  m_cameraCapabilities = Field()
+  m_copyrightVisible = Field()
+  m_maximumViewportLatitude = Field()
+  m_minimumViewportLatitude = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_viewportSize.GET
+  def _getM_viewportSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QGeoMapPrivate::m_viewportSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGeoMapPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QGeoMapPrivate::m_viewportSize
+    address = self.uglySide.call(
+        'ritual_get_14QGeoMapPrivate14m_viewportSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_geoProjection.GET
+  def _getM_geoProjection(self) -> Optional[QGeoProjection]:
+    """
+    Reads Qt's data member 'QGeoProjection *
+    QGeoMapPrivate::m_geoProjection'.
+    """
+    #  reads the data member QGeoProjection * QGeoMapPrivate::m_geoProjection
+    address = self.uglySide.call(
+        'ritual_get_14QGeoMapPrivate15m_geoProjection',
+    )
+    from . import QGeoProjection
+    return QGeoProjection._cuteAt(address)
+
+  @m_cameraData.GET
+  def _getM_cameraData(self) -> QGeoCameraData:
+    """
+    Reads Qt's data member 'QGeoCameraData QGeoMapPrivate::m_cameraData' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoMapPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QGeoCameraData QGeoMapPrivate::m_cameraData
+    address = self.uglySide.call('ritual_get_14QGeoMapPrivate12m_cameraData')
+    from . import QGeoCameraData
+    return QGeoCameraData._cuteInside(address, self)
+
+  @m_activeMapType.GET
+  def _getM_activeMapType(self) -> QGeoMapType:
+    """
+    Reads Qt's data member 'QGeoMapType QGeoMapPrivate::m_activeMapType' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoMapPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QGeoMapType QGeoMapPrivate::m_activeMapType
+    address = self.uglySide.call(
+        'ritual_get_14QGeoMapPrivate15m_activeMapType',
+    )
+    from . import QGeoMapType
+    return QGeoMapType._cuteInside(address, self)
+
+  @m_mapItems.GET
+  def _getM_mapItems(self) -> QList[QDeclarativeGeoMapItemBase]:
+    """
+    Reads Qt's data member 'QList<QDeclarativeGeoMapItemBase *>
+    QGeoMapPrivate::m_mapItems' in place: what it gives stands for the member
+    itself, and a change made through it changes this QGeoMapPrivate. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QDeclarativeGeoMapItemBase *>
+    #      QGeoMapPrivate::m_mapItems
+    address = self.uglySide.call('ritual_get_14QGeoMapPrivate10m_mapItems')
+    from . import QDeclarativeGeoMapItemBase
+    return QList[QDeclarativeGeoMapItemBase]._cuteInside(address, self)
+
+  @m_cameraCapabilities.GET
+  def _getM_cameraCapabilities(self) -> QGeoCameraCapabilities:
+    """
+    Reads Qt's data member 'QGeoCameraCapabilities
+    QGeoMapPrivate::m_cameraCapabilities' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGeoMapPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGeoCameraCapabilities
+    #      QGeoMapPrivate::m_cameraCapabilities
+    address = self.uglySide.call(
+        'ritual_get_14QGeoMapPrivate20m_cameraCapabilities',
+    )
+    from . import QGeoCameraCapabilities
+    return QGeoCameraCapabilities._cuteInside(address, self)
+
+  @m_copyrightVisible.GET
+  def _getM_copyrightVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoMapPrivate::m_copyrightVisible'.
+    """
+    #  reads the data member bool QGeoMapPrivate::m_copyrightVisible
+    return self.uglySide.call(
+        'ritual_get_14QGeoMapPrivate18m_copyrightVisible',
+    )
+
+  @m_maximumViewportLatitude.GET
+  def _getM_maximumViewportLatitude(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QGeoMapPrivate::m_maximumViewportLatitude'.
+    """
+    #  reads the data member double QGeoMapPrivate::m_maximumViewportLatitude
+    return self.uglySide.call(
+        'ritual_get_14QGeoMapPrivate25m_maximumViewportLatitude',
+    )
+
+  @m_minimumViewportLatitude.GET
+  def _getM_minimumViewportLatitude(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QGeoMapPrivate::m_minimumViewportLatitude'.
+    """
+    #  reads the data member double QGeoMapPrivate::m_minimumViewportLatitude
+    return self.uglySide.call(
+        'ritual_get_14QGeoMapPrivate25m_minimumViewportLatitude',
+    )
 
   def cameraCapabilities(self) -> QGeoCameraCapabilities:
     """
@@ -443,6 +581,145 @@ class QGeoMapPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_viewportSize.SET
+  def _setM_viewportSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QGeoMapPrivate::m_viewportSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_viewportSize', value, QSize)
+    #  writes the data member QSize QGeoMapPrivate::m_viewportSize
+    self.uglySide.call(
+        'ritual_set_14QGeoMapPrivate14m_viewportSize', self._valueOf(value),
+    )
+
+  @m_geoProjection.SET
+  def _setM_geoProjection(self, value: QGeoProjection) -> None:
+    """
+    Writes Qt's data member 'QGeoProjection *
+    QGeoMapPrivate::m_geoProjection'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGeoProjection
+    if not isinstance(value, (QGeoProjection, NoneType)):
+      raise TypeException('m_geoProjection', value, QGeoProjection, NoneType)
+    #  writes the data member QGeoProjection *
+    #      QGeoMapPrivate::m_geoProjection
+    self.uglySide.call(
+        'ritual_set_14QGeoMapPrivate15m_geoProjection',
+        self._addressOf(value),
+    )
+
+  @m_cameraData.SET
+  def _setM_cameraData(self, value: QGeoCameraData) -> None:
+    """
+    Writes Qt's data member 'QGeoCameraData QGeoMapPrivate::m_cameraData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGeoCameraData
+    if not isinstance(value, QGeoCameraData):
+      raise TypeException('m_cameraData', value, QGeoCameraData)
+    #  writes the data member QGeoCameraData QGeoMapPrivate::m_cameraData
+    self.uglySide.call(
+        'ritual_set_14QGeoMapPrivate12m_cameraData', self._valueOf(value),
+    )
+
+  @m_activeMapType.SET
+  def _setM_activeMapType(self, value: QGeoMapType) -> None:
+    """
+    Writes Qt's data member 'QGeoMapType QGeoMapPrivate::m_activeMapType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGeoMapType
+    if not isinstance(value, QGeoMapType):
+      raise TypeException('m_activeMapType', value, QGeoMapType)
+    #  writes the data member QGeoMapType QGeoMapPrivate::m_activeMapType
+    self.uglySide.call(
+        'ritual_set_14QGeoMapPrivate15m_activeMapType', self._valueOf(value),
+    )
+
+  @m_mapItems.SET
+  def _setM_mapItems(self, value: QList[QDeclarativeGeoMapItemBase]) -> None:
+    """
+    Writes Qt's data member 'QList<QDeclarativeGeoMapItemBase *>
+    QGeoMapPrivate::m_mapItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoMapItemBase
+    if isinstance(value, (list, tuple)):
+      value = QList[QDeclarativeGeoMapItemBase](value)
+    if not isinstance(value, QList[QDeclarativeGeoMapItemBase]):
+      raise TypeException(
+          'm_mapItems', value, QList[QDeclarativeGeoMapItemBase])
+    #  writes the data member QList<QDeclarativeGeoMapItemBase *>
+    #      QGeoMapPrivate::m_mapItems
+    self.uglySide.call(
+        'ritual_set_14QGeoMapPrivate10m_mapItems', self._valueOf(value),
+    )
+
+  @m_cameraCapabilities.SET
+  def _setM_cameraCapabilities(self, value: QGeoCameraCapabilities) -> None:
+    """
+    Writes Qt's data member 'QGeoCameraCapabilities
+    QGeoMapPrivate::m_cameraCapabilities'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGeoCameraCapabilities
+    if not isinstance(value, QGeoCameraCapabilities):
+      raise TypeException(
+          'm_cameraCapabilities', value, QGeoCameraCapabilities)
+    #  writes the data member QGeoCameraCapabilities
+    #      QGeoMapPrivate::m_cameraCapabilities
+    self.uglySide.call(
+        'ritual_set_14QGeoMapPrivate20m_cameraCapabilities',
+        self._valueOf(value),
+    )
+
+  @m_copyrightVisible.SET
+  def _setM_copyrightVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoMapPrivate::m_copyrightVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_copyrightVisible', value, bool)
+    #  writes the data member bool QGeoMapPrivate::m_copyrightVisible
+    self.uglySide.call(
+        'ritual_set_14QGeoMapPrivate18m_copyrightVisible', value,
+    )
+
+  @m_maximumViewportLatitude.SET
+  def _setM_maximumViewportLatitude(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoMapPrivate::m_maximumViewportLatitude'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maximumViewportLatitude', value, int, float)
+    #  writes the data member double
+    #      QGeoMapPrivate::m_maximumViewportLatitude
+    self.uglySide.call(
+        'ritual_set_14QGeoMapPrivate25m_maximumViewportLatitude', value,
+    )
+
+  @m_minimumViewportLatitude.SET
+  def _setM_minimumViewportLatitude(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoMapPrivate::m_minimumViewportLatitude'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minimumViewportLatitude', value, int, float)
+    #  writes the data member double
+    #      QGeoMapPrivate::m_minimumViewportLatitude
+    self.uglySide.call(
+        'ritual_set_14QGeoMapPrivate25m_minimumViewportLatitude', value,
+    )
 
   @overload(QGeoCameraCapabilities)
   def setCameraCapabilities(

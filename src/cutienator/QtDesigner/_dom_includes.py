@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,6 +45,8 @@ class DomIncludes(CuteMixin, metaclass=MetaCute):
   Every function of Qt's DomIncludes that has a ritual and that Python can
   call so far, 4 names in all: 'read', 'write', 'elementInclude',
   'setElementInclude'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's DomIncludes that Python can read are attributes, 2
+  in all: 'm_children', 'm_include'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +89,40 @@ class DomIncludes(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomIncludes, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_children = Field()
+  m_include = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomIncludes::m_children'.
+    """
+    #  reads the data member uint DomIncludes::m_children
+    return self.uglySide.call('ritual_get_11DomIncludes10m_children')
+
+  @m_include.GET
+  def _getM_include(self) -> QList[DomInclude]:
+    """
+    Reads Qt's data member 'QList<DomInclude *> DomIncludes::m_include' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this DomIncludes. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<DomInclude *> DomIncludes::m_include
+    address = self.uglySide.call('ritual_get_11DomIncludes9m_include')
+    from . import DomInclude
+    return QList[DomInclude]._cuteInside(address, self)
 
   def elementInclude(self) -> QList[DomInclude]:
     """
@@ -112,6 +144,33 @@ class DomIncludes(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomIncludes::m_children'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomIncludes::m_children
+    self.uglySide.call('ritual_set_11DomIncludes10m_children', value)
+
+  @m_include.SET
+  def _setM_include(self, value: QList[DomInclude]) -> None:
+    """
+    Writes Qt's data member 'QList<DomInclude *> DomIncludes::m_include'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomInclude
+    if isinstance(value, (list, tuple)):
+      value = QList[DomInclude](value)
+    if not isinstance(value, QList[DomInclude]):
+      raise TypeException('m_include', value, QList[DomInclude])
+    #  writes the data member QList<DomInclude *> DomIncludes::m_include
+    self.uglySide.call(
+        'ritual_set_11DomIncludes9m_include', self._valueOf(value),
+    )
 
   @overload(QList[DomInclude])
   def setElementInclude(self, a: QList[DomInclude]) -> None:

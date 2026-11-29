@@ -644,3 +644,22 @@ void ritual_own_ZN24QQuickAnimatorController21animationStateChangedEP21QAbstract
       newState,
       oldState);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickWindow * QQuickAnimatorController::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_24QQuickAnimatorController8m_window(
+    QQuickAnimatorController *self) {
+  return self->m_window;
+}
+
+//  writes the data member QQuickWindow * QQuickAnimatorController::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickAnimatorController8m_window(
+    QQuickAnimatorController *self,
+    QQuickWindow *value) {
+  self->m_window = value;
+}

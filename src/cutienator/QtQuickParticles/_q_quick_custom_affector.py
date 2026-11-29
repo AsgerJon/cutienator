@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -59,7 +61,10 @@ class QQuickCustomAffector(QQuickParticleAffector):
   'positionChanged', 'velocityChanged', 'accelerationChanged',
   'relativeChanged', 'setPosition', 'setVelocity', 'setAcceleration',
   'setRelative', 'isAffectConnected', 'affectParticle', 'affectProperties'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuickCustomAffector that Python can read are attributes, 4 in all:
+  'm_position', 'm_velocity', 'm_acceleration', 'm_relative'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,12 +155,73 @@ class QQuickCustomAffector(QQuickParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickCustomAffector, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_position = Field()
+  m_velocity = Field()
+  m_acceleration = Field()
+  m_relative = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.GET
+  def _getM_position(self) -> Optional[QQuickDirection]:
+    """
+    Reads Qt's data member 'QQuickDirection *
+    QQuickCustomAffector::m_position'.
+    """
+    #  reads the data member QQuickDirection *
+    #      QQuickCustomAffector::m_position
+    address = self.uglySide.call(
+        'ritual_get_20QQuickCustomAffector10m_position',
+    )
+    from . import QQuickDirection
+    return QQuickDirection._cuteAt(address)
+
+  @m_velocity.GET
+  def _getM_velocity(self) -> Optional[QQuickDirection]:
+    """
+    Reads Qt's data member 'QQuickDirection *
+    QQuickCustomAffector::m_velocity'.
+    """
+    #  reads the data member QQuickDirection *
+    #      QQuickCustomAffector::m_velocity
+    address = self.uglySide.call(
+        'ritual_get_20QQuickCustomAffector10m_velocity',
+    )
+    from . import QQuickDirection
+    return QQuickDirection._cuteAt(address)
+
+  @m_acceleration.GET
+  def _getM_acceleration(self) -> Optional[QQuickDirection]:
+    """
+    Reads Qt's data member 'QQuickDirection *
+    QQuickCustomAffector::m_acceleration'.
+    """
+    #  reads the data member QQuickDirection *
+    #      QQuickCustomAffector::m_acceleration
+    address = self.uglySide.call(
+        'ritual_get_20QQuickCustomAffector14m_acceleration',
+    )
+    from . import QQuickDirection
+    return QQuickDirection._cuteAt(address)
+
+  @m_relative.GET
+  def _getM_relative(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickCustomAffector::m_relative'.
+    """
+    #  reads the data member bool QQuickCustomAffector::m_relative
+    return self.uglySide.call(
+        'ritual_get_20QQuickCustomAffector10m_relative',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -251,6 +317,70 @@ class QQuickCustomAffector(QQuickParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.SET
+  def _setM_position(self, value: QQuickDirection) -> None:
+    """
+    Writes Qt's data member 'QQuickDirection *
+    QQuickCustomAffector::m_position'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickDirection
+    if not isinstance(value, (QQuickDirection, NoneType)):
+      raise TypeException('m_position', value, QQuickDirection, NoneType)
+    #  writes the data member QQuickDirection *
+    #      QQuickCustomAffector::m_position
+    self.uglySide.call(
+        'ritual_set_20QQuickCustomAffector10m_position',
+        self._addressOf(value),
+    )
+
+  @m_velocity.SET
+  def _setM_velocity(self, value: QQuickDirection) -> None:
+    """
+    Writes Qt's data member 'QQuickDirection *
+    QQuickCustomAffector::m_velocity'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickDirection
+    if not isinstance(value, (QQuickDirection, NoneType)):
+      raise TypeException('m_velocity', value, QQuickDirection, NoneType)
+    #  writes the data member QQuickDirection *
+    #      QQuickCustomAffector::m_velocity
+    self.uglySide.call(
+        'ritual_set_20QQuickCustomAffector10m_velocity',
+        self._addressOf(value),
+    )
+
+  @m_acceleration.SET
+  def _setM_acceleration(self, value: QQuickDirection) -> None:
+    """
+    Writes Qt's data member 'QQuickDirection *
+    QQuickCustomAffector::m_acceleration'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickDirection
+    if not isinstance(value, (QQuickDirection, NoneType)):
+      raise TypeException('m_acceleration', value, QQuickDirection, NoneType)
+    #  writes the data member QQuickDirection *
+    #      QQuickCustomAffector::m_acceleration
+    self.uglySide.call(
+        'ritual_set_20QQuickCustomAffector14m_acceleration',
+        self._addressOf(value),
+    )
+
+  @m_relative.SET
+  def _setM_relative(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickCustomAffector::m_relative'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_relative', value, bool)
+    #  writes the data member bool QQuickCustomAffector::m_relative
+    self.uglySide.call(
+        'ritual_set_20QQuickCustomAffector10m_relative', value,
+    )
 
   @overload(QQuickDirection)
   @overload(NoneType)

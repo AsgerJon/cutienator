@@ -9,6 +9,13 @@
       "address", "address"
     ],
     "ritual_ZN23QQmlScriptStringScanner4scanEv": ["nothing", "address"],
-    "ritual_ZN23QQmlScriptStringScannerD1Ev": ["nothing", "address"]
+    "ritual_ZN23QQmlScriptStringScannerD1Ev": ["nothing", "address"],
+    "ritual_ZN23QQmlScriptStringScannerC1ERKS_": ["address", "address"],
+    "ritual_get_23QQmlScriptStringScanner10qmlObjects": [
+      "address", "address"
+    ],
+    "ritual_get_23QQmlScriptStringScanner14propertyCaches": [
+      "address", "address"
+    ]
   }
 }

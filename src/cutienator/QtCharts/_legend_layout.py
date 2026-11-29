@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,10 @@ class LegendLayout(QGraphicsLayout):
   call so far, 10 names in all: 'setGeometry', 'setOffset', 'offset',
   'invalidate', 'sizeHint', 'count', 'itemAt', 'removeAt',
   'setAttachedGeometry', 'setDettachedGeometry'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's LegendLayout that Python
+  can read are attributes, 9 in all: 'm_legend', 'm_offsetX', 'm_offsetY',
+  'm_minOffsetX', 'm_minOffsetY', 'm_maxOffsetX', 'm_maxOffsetY', 'm_width',
+  'm_height'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,12 +114,100 @@ class LegendLayout(QGraphicsLayout):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's LegendLayout, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_legend = Field()
+  m_offsetX = Field()
+  m_offsetY = Field()
+  m_minOffsetX = Field()
+  m_minOffsetY = Field()
+  m_maxOffsetX = Field()
+  m_maxOffsetY = Field()
+  m_width = Field()
+  m_height = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_legend.GET
+  def _getM_legend(self) -> Optional[QLegend]:
+    """
+    Reads Qt's data member 'QLegend * LegendLayout::m_legend'.
+    """
+    #  reads the data member QLegend * LegendLayout::m_legend
+    address = self.uglySide.call('ritual_get_12LegendLayout8m_legend')
+    from . import QLegend
+    return QLegend._cuteAt(address)
+
+  @m_offsetX.GET
+  def _getM_offsetX(self) -> float:
+    """
+    Reads Qt's data member 'qreal LegendLayout::m_offsetX'.
+    """
+    #  reads the data member qreal LegendLayout::m_offsetX
+    return self.uglySide.call('ritual_get_12LegendLayout9m_offsetX')
+
+  @m_offsetY.GET
+  def _getM_offsetY(self) -> float:
+    """
+    Reads Qt's data member 'qreal LegendLayout::m_offsetY'.
+    """
+    #  reads the data member qreal LegendLayout::m_offsetY
+    return self.uglySide.call('ritual_get_12LegendLayout9m_offsetY')
+
+  @m_minOffsetX.GET
+  def _getM_minOffsetX(self) -> float:
+    """
+    Reads Qt's data member 'qreal LegendLayout::m_minOffsetX'.
+    """
+    #  reads the data member qreal LegendLayout::m_minOffsetX
+    return self.uglySide.call('ritual_get_12LegendLayout12m_minOffsetX')
+
+  @m_minOffsetY.GET
+  def _getM_minOffsetY(self) -> float:
+    """
+    Reads Qt's data member 'qreal LegendLayout::m_minOffsetY'.
+    """
+    #  reads the data member qreal LegendLayout::m_minOffsetY
+    return self.uglySide.call('ritual_get_12LegendLayout12m_minOffsetY')
+
+  @m_maxOffsetX.GET
+  def _getM_maxOffsetX(self) -> float:
+    """
+    Reads Qt's data member 'qreal LegendLayout::m_maxOffsetX'.
+    """
+    #  reads the data member qreal LegendLayout::m_maxOffsetX
+    return self.uglySide.call('ritual_get_12LegendLayout12m_maxOffsetX')
+
+  @m_maxOffsetY.GET
+  def _getM_maxOffsetY(self) -> float:
+    """
+    Reads Qt's data member 'qreal LegendLayout::m_maxOffsetY'.
+    """
+    #  reads the data member qreal LegendLayout::m_maxOffsetY
+    return self.uglySide.call('ritual_get_12LegendLayout12m_maxOffsetY')
+
+  @m_width.GET
+  def _getM_width(self) -> float:
+    """
+    Reads Qt's data member 'qreal LegendLayout::m_width'.
+    """
+    #  reads the data member qreal LegendLayout::m_width
+    return self.uglySide.call('ritual_get_12LegendLayout7m_width')
+
+  @m_height.GET
+  def _getM_height(self) -> float:
+    """
+    Reads Qt's data member 'qreal LegendLayout::m_height'.
+    """
+    #  reads the data member qreal LegendLayout::m_height
+    return self.uglySide.call('ritual_get_12LegendLayout8m_height')
 
   def offset(self) -> QPointF:
     """
@@ -219,6 +312,108 @@ class LegendLayout(QGraphicsLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_legend.SET
+  def _setM_legend(self, value: QLegend) -> None:
+    """
+    Writes Qt's data member 'QLegend * LegendLayout::m_legend'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QLegend
+    if not isinstance(value, (QLegend, NoneType)):
+      raise TypeException('m_legend', value, QLegend, NoneType)
+    #  writes the data member QLegend * LegendLayout::m_legend
+    self.uglySide.call(
+        'ritual_set_12LegendLayout8m_legend', self._addressOf(value),
+    )
+
+  @m_offsetX.SET
+  def _setM_offsetX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LegendLayout::m_offsetX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_offsetX', value, int, float)
+    #  writes the data member qreal LegendLayout::m_offsetX
+    self.uglySide.call('ritual_set_12LegendLayout9m_offsetX', value)
+
+  @m_offsetY.SET
+  def _setM_offsetY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LegendLayout::m_offsetY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_offsetY', value, int, float)
+    #  writes the data member qreal LegendLayout::m_offsetY
+    self.uglySide.call('ritual_set_12LegendLayout9m_offsetY', value)
+
+  @m_minOffsetX.SET
+  def _setM_minOffsetX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LegendLayout::m_minOffsetX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minOffsetX', value, int, float)
+    #  writes the data member qreal LegendLayout::m_minOffsetX
+    self.uglySide.call('ritual_set_12LegendLayout12m_minOffsetX', value)
+
+  @m_minOffsetY.SET
+  def _setM_minOffsetY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LegendLayout::m_minOffsetY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minOffsetY', value, int, float)
+    #  writes the data member qreal LegendLayout::m_minOffsetY
+    self.uglySide.call('ritual_set_12LegendLayout12m_minOffsetY', value)
+
+  @m_maxOffsetX.SET
+  def _setM_maxOffsetX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LegendLayout::m_maxOffsetX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxOffsetX', value, int, float)
+    #  writes the data member qreal LegendLayout::m_maxOffsetX
+    self.uglySide.call('ritual_set_12LegendLayout12m_maxOffsetX', value)
+
+  @m_maxOffsetY.SET
+  def _setM_maxOffsetY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LegendLayout::m_maxOffsetY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxOffsetY', value, int, float)
+    #  writes the data member qreal LegendLayout::m_maxOffsetY
+    self.uglySide.call('ritual_set_12LegendLayout12m_maxOffsetY', value)
+
+  @m_width.SET
+  def _setM_width(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LegendLayout::m_width'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_width', value, int, float)
+    #  writes the data member qreal LegendLayout::m_width
+    self.uglySide.call('ritual_set_12LegendLayout7m_width', value)
+
+  @m_height.SET
+  def _setM_height(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LegendLayout::m_height'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_height', value, int, float)
+    #  writes the data member qreal LegendLayout::m_height
+    self.uglySide.call('ritual_set_12LegendLayout8m_height', value)
 
   @overload(QRectF)
   def setGeometry(self, rect: QRectF) -> None:

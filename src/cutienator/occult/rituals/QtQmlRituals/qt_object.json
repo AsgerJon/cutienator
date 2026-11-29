@@ -234,6 +234,12 @@
     "ritual_ZNK8QtObject8v4EngineEv": ["address", "address"],
     "ritual_ZNK8QtObject11getContextsEv": ["address", "address"],
     "ritual_drop_QtObject__QBindable_QString": ["nothing", "address"],
-    "ritual_drop_QtObject__QtObject_Contexts": ["nothing", "address"]
+    "ritual_drop_QtObject__QtObject_Contexts": ["nothing", "address"],
+    "ritual_get_8QtObject10m_platform": ["address", "address"],
+    "ritual_set_8QtObject10m_platform": ["nothing", "address", "address"],
+    "ritual_get_8QtObject13m_application": ["address", "address"],
+    "ritual_set_8QtObject13m_application": ["nothing", "address", "address"],
+    "ritual_get_8QtObject8m_engine": ["address", "address"],
+    "ritual_set_8QtObject8m_engine": ["nothing", "address", "address"]
   }
 }

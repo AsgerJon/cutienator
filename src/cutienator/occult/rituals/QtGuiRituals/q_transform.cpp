@@ -574,3 +574,67 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QTransform__QTransform_Affine(QTransform::Affine *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member uint QTransform::m_type
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10QTransform6m_type(QTransform *self) {
+  return self->m_type;
+}
+
+//  writes the data member uint QTransform::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTransform6m_type(QTransform *self, uint value) {
+  self->m_type = value;
+}
+
+//  reads the data member uint QTransform::m_dirty
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10QTransform7m_dirty(QTransform *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member uint QTransform::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTransform7m_dirty(QTransform *self, uint value) {
+  self->m_dirty = value;
+}
+
+//  QList<QTransform>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QTransform> *ritual_list_make_QTransform() {
+  return new QList<QTransform>();
+}
+
+//  void QList<QTransform>::append(const QTransform &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QTransform(
+    QList<QTransform> *self,
+    const QTransform *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QTransform>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QTransform(const QList<QTransform> *self) {
+  return self->size();
+}
+
+//  const QTransform &QList<QTransform>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_list_at_QTransform(
+    const QList<QTransform> *self,
+    long long index) {
+  return new QTransform(self->at(index));
+}
+
+//  QList<QTransform>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QTransform(QList<QTransform> *self) {
+  delete self;
+}

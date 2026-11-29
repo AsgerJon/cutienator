@@ -22,6 +22,7 @@
     "ritual_ZNK16QConicalGradient5angleEv": ["double", "address"],
     "ritual_ZN16QConicalGradient8setAngleEd": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_ZN16QConicalGradientC1ERKS_": ["address", "address"]
   }
 }

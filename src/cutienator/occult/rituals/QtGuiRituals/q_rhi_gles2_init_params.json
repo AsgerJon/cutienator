@@ -9,6 +9,25 @@
     "ritual_ZN19QRhiGles2InitParams18newFallbackSurfaceERK14QSurfaceFormat": [
       "address", "address"
     ],
-    "ritual_ZN19QRhiGles2InitParamsD1Ev": ["nothing", "address"]
+    "ritual_ZN19QRhiGles2InitParamsD1Ev": ["nothing", "address"],
+    "ritual_ZN19QRhiGles2InitParamsC1ERKS_": ["address", "address"],
+    "ritual_get_19QRhiGles2InitParams6format": ["address", "address"],
+    "ritual_set_19QRhiGles2InitParams6format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QRhiGles2InitParams15fallbackSurface": [
+      "address", "address"
+    ],
+    "ritual_set_19QRhiGles2InitParams15fallbackSurface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QRhiGles2InitParams6window": ["address", "address"],
+    "ritual_set_19QRhiGles2InitParams6window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QRhiGles2InitParams12shareContext": ["address", "address"],
+    "ritual_set_19QRhiGles2InitParams12shareContext": [
+      "nothing", "address", "address"
+    ]
   }
 }

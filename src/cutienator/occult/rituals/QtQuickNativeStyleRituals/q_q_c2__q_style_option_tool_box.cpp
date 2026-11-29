@@ -12,3 +12,82 @@
 #include <QtQuickNativeStyle/6.12.0/QtQuickNativeStyle/private/qqc2qstyleoption_p.h>
 
 #endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuickNativeStyle/QtQuickNativeStyle>
+#include <QtCore/qstring.h>
+#include <QtGui/qicon.h>
+
+//  QStyleOptionToolBox &QQC2::QStyleOptionToolBox::operator=(const
+//      QStyleOptionToolBox &a0)
+extern "C" Q_DECL_EXPORT
+QQC2::QStyleOptionToolBox *ritual_ZN4QQC219QStyleOptionToolBoxaSERKS0_(
+    QQC2::QStyleOptionToolBox *self,
+    const QQC2::QStyleOptionToolBox *a0) {
+  return &(self->operator=(*a0));
+}
+
+//  reads the data member QString QQC2::QStyleOptionToolBox::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_4QQC219QStyleOptionToolBox4text(
+    QQC2::QStyleOptionToolBox *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QQC2::QStyleOptionToolBox::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QQC219QStyleOptionToolBox4text(
+    QQC2::QStyleOptionToolBox *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QIcon QQC2::QStyleOptionToolBox::icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_4QQC219QStyleOptionToolBox4icon(
+    QQC2::QStyleOptionToolBox *self) {
+  return &self->icon;
+}
+
+//  writes the data member QIcon QQC2::QStyleOptionToolBox::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QQC219QStyleOptionToolBox4icon(
+    QQC2::QStyleOptionToolBox *self,
+    const QIcon *value) {
+  self->icon = *value;
+}
+
+//  reads the data member TabPosition QQC2::QStyleOptionToolBox::position
+extern "C" Q_DECL_EXPORT
+QQC2::QStyleOptionToolBox::TabPosition ritual_get_4QQC219QStyleOptionToolBox8position(
+    QQC2::QStyleOptionToolBox *self) {
+  return self->position;
+}
+
+//  writes the data member TabPosition QQC2::QStyleOptionToolBox::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QQC219QStyleOptionToolBox8position(
+    QQC2::QStyleOptionToolBox *self,
+    QQC2::QStyleOptionToolBox::TabPosition value) {
+  self->position = value;
+}
+
+//  reads the data member SelectedPosition
+//      QQC2::QStyleOptionToolBox::selectedPosition
+extern "C" Q_DECL_EXPORT
+QQC2::QStyleOptionToolBox::SelectedPosition ritual_get_4QQC219QStyleOptionToolBox16selectedPosition(
+    QQC2::QStyleOptionToolBox *self) {
+  return self->selectedPosition;
+}
+
+//  writes the data member SelectedPosition
+//      QQC2::QStyleOptionToolBox::selectedPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QQC219QStyleOptionToolBox16selectedPosition(
+    QQC2::QStyleOptionToolBox *self,
+    QQC2::QStyleOptionToolBox::SelectedPosition value) {
+  self->selectedPosition = value;
+}

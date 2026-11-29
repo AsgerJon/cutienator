@@ -45,6 +45,186 @@
     "ritual_ZNK19QTextHtmlParserNode17hasOnlyWhitespaceEv": [
       "bool", "address"
     ],
-    "ritual_ZN19QTextHtmlParserNodeD1Ev": ["nothing", "address"]
+    "ritual_ZN19QTextHtmlParserNodeD1Ev": ["nothing", "address"],
+    "ritual_ZN19QTextHtmlParserNodeC1ERKS_": ["address", "address"],
+    "ritual_get_19QTextHtmlParserNode3tag": ["text", "address"],
+    "ritual_set_19QTextHtmlParserNode3tag": ["nothing", "address", "text"],
+    "ritual_get_19QTextHtmlParserNode4text": ["text", "address"],
+    "ritual_set_19QTextHtmlParserNode4text": ["nothing", "address", "text"],
+    "ritual_get_19QTextHtmlParserNode10attributes": ["address", "address"],
+    "ritual_set_19QTextHtmlParserNode10attributes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QTextHtmlParserNode6parent": ["int", "address"],
+    "ritual_set_19QTextHtmlParserNode6parent": ["nothing", "address", "int"],
+    "ritual_get_19QTextHtmlParserNode8children": ["address", "address"],
+    "ritual_set_19QTextHtmlParserNode8children": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QTextHtmlParserNode2id": ["int", "address"],
+    "ritual_set_19QTextHtmlParserNode2id": ["nothing", "address", "int"],
+    "ritual_get_19QTextHtmlParserNode10charFormat": ["address", "address"],
+    "ritual_set_19QTextHtmlParserNode10charFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QTextHtmlParserNode11blockFormat": ["address", "address"],
+    "ritual_set_19QTextHtmlParserNode11blockFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QTextHtmlParserNode8cssFloat": ["unsigned int", "address"],
+    "ritual_set_19QTextHtmlParserNode8cssFloat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QTextHtmlParserNode15hasOwnListStyle": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QTextHtmlParserNode15hasOwnListStyle": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QTextHtmlParserNode20hasOwnLineHeightType": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QTextHtmlParserNode20hasOwnLineHeightType": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QTextHtmlParserNode23hasLineHeightMultiplier": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QTextHtmlParserNode23hasLineHeightMultiplier": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QTextHtmlParserNode16hasCssListIndent": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QTextHtmlParserNode16hasCssListIndent": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QTextHtmlParserNode16isEmptyParagraph": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QTextHtmlParserNode16isEmptyParagraph": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QTextHtmlParserNode11isTextFrame": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QTextHtmlParserNode11isTextFrame": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QTextHtmlParserNode11isRootFrame": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QTextHtmlParserNode11isRootFrame": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QTextHtmlParserNode11displayMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QTextHtmlParserNode11displayMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QTextHtmlParserNode7hasHref": ["unsigned int", "address"],
+    "ritual_set_19QTextHtmlParserNode7hasHref": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QTextHtmlParserNode9listStyle": ["int", "address"],
+    "ritual_set_19QTextHtmlParserNode9listStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QTextHtmlParserNode9listStart": ["int", "address"],
+    "ritual_set_19QTextHtmlParserNode9listStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QTextHtmlParserNode20textListNumberPrefix": [
+      "text", "address"
+    ],
+    "ritual_set_19QTextHtmlParserNode20textListNumberPrefix": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QTextHtmlParserNode20textListNumberSuffix": [
+      "text", "address"
+    ],
+    "ritual_set_19QTextHtmlParserNode20textListNumberSuffix": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QTextHtmlParserNode9imageName": ["text", "address"],
+    "ritual_set_19QTextHtmlParserNode9imageName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QTextHtmlParserNode8imageAlt": ["text", "address"],
+    "ritual_set_19QTextHtmlParserNode8imageAlt": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QTextHtmlParserNode10imageWidth": ["double", "address"],
+    "ritual_set_19QTextHtmlParserNode10imageWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QTextHtmlParserNode11imageHeight": ["double", "address"],
+    "ritual_set_19QTextHtmlParserNode11imageHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QTextHtmlParserNode5width": ["address", "address"],
+    "ritual_set_19QTextHtmlParserNode5width": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QTextHtmlParserNode6height": ["address", "address"],
+    "ritual_set_19QTextHtmlParserNode6height": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QTextHtmlParserNode11tableBorder": ["double", "address"],
+    "ritual_set_19QTextHtmlParserNode11tableBorder": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QTextHtmlParserNode16tableCellRowSpan": ["int", "address"],
+    "ritual_set_19QTextHtmlParserNode16tableCellRowSpan": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QTextHtmlParserNode16tableCellColSpan": ["int", "address"],
+    "ritual_set_19QTextHtmlParserNode16tableCellColSpan": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QTextHtmlParserNode16tableCellSpacing": [
+      "double", "address"
+    ],
+    "ritual_set_19QTextHtmlParserNode16tableCellSpacing": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QTextHtmlParserNode16tableCellPadding": [
+      "double", "address"
+    ],
+    "ritual_set_19QTextHtmlParserNode16tableCellPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QTextHtmlParserNode11borderBrush": ["address", "address"],
+    "ritual_set_19QTextHtmlParserNode11borderBrush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QTextHtmlParserNode11borderStyle": ["int", "address"],
+    "ritual_set_19QTextHtmlParserNode11borderStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QTextHtmlParserNode14borderCollapse": ["bool", "address"],
+    "ritual_set_19QTextHtmlParserNode14borderCollapse": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QTextHtmlParserNode9userState": ["int", "address"],
+    "ritual_set_19QTextHtmlParserNode9userState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QTextHtmlParserNode13cssListIndent": ["int", "address"],
+    "ritual_set_19QTextHtmlParserNode13cssListIndent": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QTextHtmlParserNode3wsm": ["int", "address"],
+    "ritual_set_19QTextHtmlParserNode3wsm": ["nothing", "address", "int"],
+    "ritual_list_make_QTextHtmlParserNode_ptr": ["address"],
+    "ritual_list_add_QTextHtmlParserNode_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QTextHtmlParserNode_ptr": ["long long", "address"],
+    "ritual_list_at_QTextHtmlParserNode_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QTextHtmlParserNode_ptr": ["nothing", "address"]
   }
 }

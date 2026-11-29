@@ -58,6 +58,72 @@
     ],
     "ritual_own_ZNK27QGraphicsProxyWidgetPrivate13isProxyWidgetEv": [
       "bool", "address"
+    ],
+    "ritual_get_27QGraphicsProxyWidgetPrivate14dragDropWidget": [
+      "address", "address"
+    ],
+    "ritual_set_27QGraphicsProxyWidgetPrivate14dragDropWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QGraphicsProxyWidgetPrivate14lastDropAction": [
+      "int", "address"
+    ],
+    "ritual_set_27QGraphicsProxyWidgetPrivate14lastDropAction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QGraphicsProxyWidgetPrivate13posChangeMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QGraphicsProxyWidgetPrivate13posChangeMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QGraphicsProxyWidgetPrivate14sizeChangeMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QGraphicsProxyWidgetPrivate14sizeChangeMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QGraphicsProxyWidgetPrivate17visibleChangeMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QGraphicsProxyWidgetPrivate17visibleChangeMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QGraphicsProxyWidgetPrivate17enabledChangeMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QGraphicsProxyWidgetPrivate17enabledChangeMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QGraphicsProxyWidgetPrivate15styleChangeMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QGraphicsProxyWidgetPrivate15styleChangeMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QGraphicsProxyWidgetPrivate17paletteChangeMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QGraphicsProxyWidgetPrivate17paletteChangeMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QGraphicsProxyWidgetPrivate17tooltipChangeMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QGraphicsProxyWidgetPrivate17tooltipChangeMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QGraphicsProxyWidgetPrivate22focusFromWidgetToProxy": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QGraphicsProxyWidgetPrivate22focusFromWidgetToProxy": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QGraphicsProxyWidgetPrivate18proxyIsGivingFocus": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QGraphicsProxyWidgetPrivate18proxyIsGivingFocus": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

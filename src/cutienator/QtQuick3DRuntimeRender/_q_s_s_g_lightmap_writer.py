@@ -57,6 +57,9 @@ class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QSSGLightmapWriter::writeMap(const QString &key,
     QSSGLightmapIODataTag tag, const QVariantMap &data)': names the enum
     'QSSGLightmapIODataTag', whose class cannot be named here.
+  - Qt's 'reads the data member struct QSSGLightmapIOPrivate *
+    QSSGLightmapWriter::d': gives 'struct QSSGLightmapIOPrivate', which has
+    no cute class yet.
 
   What has no ritual
   ------------------

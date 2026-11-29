@@ -79,3 +79,59 @@ void ritual_ZN9DomSpacer18setElementPropertyERK5QListIP11DomPropertyE(
     const QList<DomProperty *> *a) {
   self->setElementProperty(*a);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomSpacer::m_attr_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomSpacer11m_attr_name(DomSpacer *self) {
+  return new QString(self->m_attr_name);
+}
+
+//  writes the data member QString DomSpacer::m_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomSpacer11m_attr_name(
+    DomSpacer *self,
+    const QString *value) {
+  self->m_attr_name = *value;
+}
+
+//  reads the data member bool DomSpacer::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomSpacer15m_has_attr_name(DomSpacer *self) {
+  return self->m_has_attr_name;
+}
+
+//  writes the data member bool DomSpacer::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomSpacer15m_has_attr_name(DomSpacer *self, bool value) {
+  self->m_has_attr_name = value;
+}
+
+//  reads the data member uint DomSpacer::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_9DomSpacer10m_children(DomSpacer *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomSpacer::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomSpacer10m_children(DomSpacer *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomProperty *> DomSpacer::m_property
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_9DomSpacer10m_property(DomSpacer *self) {
+  return &self->m_property;
+}
+
+//  writes the data member QList<DomProperty *> DomSpacer::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomSpacer10m_property(
+    DomSpacer *self,
+    const QList<DomProperty *> *value) {
+  self->m_property = *value;
+}

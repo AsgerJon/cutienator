@@ -197,3 +197,42 @@ void ritual_drop_QQuick3DEffect__QQmlListProperty_QQuick3DShaderUtilsRenderPass(
     QQmlListProperty<QQuick3DShaderUtilsRenderPass> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dshaderutils_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member quint32 QQuick3DEffect::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_14QQuick3DEffect17m_dirtyAttributes(
+    QQuick3DEffect *self) {
+  return self->m_dirtyAttributes;
+}
+
+//  writes the data member quint32 QQuick3DEffect::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DEffect17m_dirtyAttributes(
+    QQuick3DEffect *self,
+    quint32 value) {
+  self->m_dirtyAttributes = value;
+}
+
+//  reads the data member QVector<QQuick3DShaderUtilsRenderPass *>
+//      QQuick3DEffect::m_passes
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DShaderUtilsRenderPass *> *ritual_get_14QQuick3DEffect8m_passes(
+    QQuick3DEffect *self) {
+  return &self->m_passes;
+}
+
+//  writes the data member QVector<QQuick3DShaderUtilsRenderPass *>
+//      QQuick3DEffect::m_passes
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DEffect8m_passes(
+    QQuick3DEffect *self,
+    const QList<QQuick3DShaderUtilsRenderPass *> *value) {
+  self->m_passes = *value;
+}

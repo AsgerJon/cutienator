@@ -10,6 +10,33 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate16ContextMenuEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate16ContextMenuEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent14mouseTriggered": [
+      "bool", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent14mouseTriggered": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent3pos": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent3pos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent9globalPos": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent9globalPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent9modifiers": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent9modifiers": [
+      "nothing", "address", "int"
     ]
   }
 }

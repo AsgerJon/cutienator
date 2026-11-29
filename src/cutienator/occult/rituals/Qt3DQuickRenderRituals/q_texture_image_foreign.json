@@ -8,6 +8,8 @@
     "ritual_ZN20QTextureImageForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN20QTextureImageForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN20QTextureImageForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN20QTextureImageForeignC1Ev": ["address"],
+    "ritual_ZN20QTextureImageForeignC1ERKS_": ["address", "address"]
   }
 }

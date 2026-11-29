@@ -156,6 +156,17 @@ class Node(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Node:
+    """
+    Gives a new icutils::Node made by Qt's copy constructor: a C++
+    icutils::Node of its own, which Python owns, holding what this one holds.
+    """
+    return Node(self)
+
+  def __deepcopy__(self, memo: dict) -> Node:
+    """As '__copy__': C++ copies a icutils::Node whole."""
+    return Node(self)
+
   @overload(THIS)
   def __eq__(self, other: Node) -> bool:
     """

@@ -60,6 +60,30 @@
     ],
     "ritual_take_QDialogButtonBoxPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_23QDialogButtonBoxPrivate11orientation": ["int", "address"],
+    "ritual_set_23QDialogButtonBoxPrivate11orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QDialogButtonBoxPrivate12layoutPolicy": ["int", "address"],
+    "ritual_set_23QDialogButtonBoxPrivate12layoutPolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QDialogButtonBoxPrivate12buttonLayout": [
+      "address", "address"
+    ],
+    "ritual_set_23QDialogButtonBoxPrivate12buttonLayout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QDialogButtonBoxPrivate6center": ["bool", "address"],
+    "ritual_set_23QDialogButtonBoxPrivate6center": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QDialogButtonBoxPrivate17ignoreShowAndHide": [
+      "bool", "address"
+    ],
+    "ritual_set_23QDialogButtonBoxPrivate17ignoreShowAndHide": [
+      "nothing", "address", "bool"
     ]
   }
 }

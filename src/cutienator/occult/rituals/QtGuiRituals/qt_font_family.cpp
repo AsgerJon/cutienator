@@ -42,3 +42,105 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN12QtFontFamily15ensurePopulatedEv(QtFontFamily *self) {
   return self->ensurePopulated();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QtFontFamily::QtFontFamily(const QtFontFamily &other)
+extern "C" Q_DECL_EXPORT
+QtFontFamily *ritual_ZN12QtFontFamilyC1ERKS_(const QtFontFamily *other) {
+  return new QtFontFamily(*other);
+}
+
+//  reads the data member bool QtFontFamily::populated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QtFontFamily9populated(QtFontFamily *self) {
+  return self->populated;
+}
+
+//  writes the data member bool QtFontFamily::populated
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtFontFamily9populated(QtFontFamily *self, bool value) {
+  self->populated = value;
+}
+
+//  reads the data member bool QtFontFamily::fixedPitch
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QtFontFamily10fixedPitch(QtFontFamily *self) {
+  return self->fixedPitch;
+}
+
+//  writes the data member bool QtFontFamily::fixedPitch
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtFontFamily10fixedPitch(QtFontFamily *self, bool value) {
+  self->fixedPitch = value;
+}
+
+//  reads the data member bool QtFontFamily::colorFont
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QtFontFamily9colorFont(QtFontFamily *self) {
+  return self->colorFont;
+}
+
+//  writes the data member bool QtFontFamily::colorFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtFontFamily9colorFont(QtFontFamily *self, bool value) {
+  self->colorFont = value;
+}
+
+//  reads the data member QString QtFontFamily::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QtFontFamily4name(QtFontFamily *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QtFontFamily::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtFontFamily4name(
+    QtFontFamily *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QStringList QtFontFamily::aliases
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_12QtFontFamily7aliases(QtFontFamily *self) {
+  return &self->aliases;
+}
+
+//  writes the data member QStringList QtFontFamily::aliases
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtFontFamily7aliases(
+    QtFontFamily *self,
+    const QList<QString> *value) {
+  self->aliases = *value;
+}
+
+//  reads the data member int QtFontFamily::count
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QtFontFamily5count(QtFontFamily *self) {
+  return self->count;
+}
+
+//  writes the data member int QtFontFamily::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtFontFamily5count(QtFontFamily *self, int value) {
+  self->count = value;
+}
+
+//  reads the data member QtFontFoundry ** QtFontFamily::foundries
+extern "C" Q_DECL_EXPORT
+QtFontFoundry **ritual_get_12QtFontFamily9foundries(QtFontFamily *self) {
+  return self->foundries;
+}
+
+//  writes the data member QtFontFoundry ** QtFontFamily::foundries
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtFontFamily9foundries(
+    QtFontFamily *self,
+    QtFontFoundry **value) {
+  self->foundries = value;
+}

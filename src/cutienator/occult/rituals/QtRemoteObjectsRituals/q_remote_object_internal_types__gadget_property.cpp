@@ -13,3 +13,97 @@ void ritual_ZN26QRemoteObjectInternalTypes14GadgetPropertyD1Ev(
     QRemoteObjectInternalTypes::GadgetProperty *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qlist.h>
+
+//  QRemoteObjectInternalTypes::GadgetProperty::GadgetProperty()
+extern "C" Q_DECL_EXPORT
+QRemoteObjectInternalTypes::GadgetProperty *ritual_ZN26QRemoteObjectInternalTypes14GadgetPropertyC1Ev() {
+  return new QRemoteObjectInternalTypes::GadgetProperty();
+}
+
+//  QRemoteObjectInternalTypes::GadgetProperty::GadgetProperty(const
+//      QRemoteObjectInternalTypes::GadgetProperty &other)
+extern "C" Q_DECL_EXPORT
+QRemoteObjectInternalTypes::GadgetProperty *ritual_ZN26QRemoteObjectInternalTypes14GadgetPropertyC1ERKS0_(
+    const QRemoteObjectInternalTypes::GadgetProperty *other) {
+  return new QRemoteObjectInternalTypes::GadgetProperty(*other);
+}
+
+//  reads the data member QByteArray
+//      QRemoteObjectInternalTypes::GadgetProperty::name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_26QRemoteObjectInternalTypes14GadgetProperty4name(
+    QRemoteObjectInternalTypes::GadgetProperty *self) {
+  return &self->name;
+}
+
+//  writes the data member QByteArray
+//      QRemoteObjectInternalTypes::GadgetProperty::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes14GadgetProperty4name(
+    QRemoteObjectInternalTypes::GadgetProperty *self,
+    const QByteArray *value) {
+  self->name = *value;
+}
+
+//  reads the data member QByteArray
+//      QRemoteObjectInternalTypes::GadgetProperty::type
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_26QRemoteObjectInternalTypes14GadgetProperty4type(
+    QRemoteObjectInternalTypes::GadgetProperty *self) {
+  return &self->type;
+}
+
+//  writes the data member QByteArray
+//      QRemoteObjectInternalTypes::GadgetProperty::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes14GadgetProperty4type(
+    QRemoteObjectInternalTypes::GadgetProperty *self,
+    const QByteArray *value) {
+  self->type = *value;
+}
+
+//  QList<QRemoteObjectInternalTypes::GadgetProperty>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRemoteObjectInternalTypes::GadgetProperty> *ritual_list_make_QRemoteObjectInternalTypes__GadgetProperty() {
+  return new QList<QRemoteObjectInternalTypes::GadgetProperty>();
+}
+
+//  void QList<QRemoteObjectInternalTypes::GadgetProperty>::append(const
+//      QRemoteObjectInternalTypes::GadgetProperty &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRemoteObjectInternalTypes__GadgetProperty(
+    QList<QRemoteObjectInternalTypes::GadgetProperty> *self,
+    const QRemoteObjectInternalTypes::GadgetProperty *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QRemoteObjectInternalTypes::GadgetProperty>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRemoteObjectInternalTypes__GadgetProperty(
+    const QList<QRemoteObjectInternalTypes::GadgetProperty> *self) {
+  return self->size();
+}
+
+//  const QRemoteObjectInternalTypes::GadgetProperty
+//      &QList<QRemoteObjectInternalTypes::GadgetProperty>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QRemoteObjectInternalTypes::GadgetProperty *ritual_list_at_QRemoteObjectInternalTypes__GadgetProperty(
+    const QList<QRemoteObjectInternalTypes::GadgetProperty> *self,
+    long long index) {
+  return new QRemoteObjectInternalTypes::GadgetProperty(self->at(index));
+}
+
+//  QList<QRemoteObjectInternalTypes::GadgetProperty>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRemoteObjectInternalTypes__GadgetProperty(
+    QList<QRemoteObjectInternalTypes::GadgetProperty> *self) {
+  delete self;
+}

@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -67,7 +69,11 @@ class QWebSocketServerPrivate(QObjectPrivate):
   'setError', 'startHandshakeTimeout', 'addPendingConnection',
   'setErrorFromSocketError', 'onSocketDisconnected',
   'finishHandshakeTimeout'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QWebSocketServerPrivate that Python
+  can read are attributes, 8 in all: 'm_pTcpServer', 'm_serverName',
+  'm_secureMode', 'm_supportedSubprotocols', 'm_error', 'm_errorString',
+  'm_maxPendingConnections', 'm_handshakeTimeout'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,8 +84,9 @@ class QWebSocketServerPrivate(QObjectPrivate):
   - Qt's 'QWebSocketServerPrivate::~QWebSocketServerPrivate()': the
     destructor: Python never removes a C++ QWebSocketServerPrivate.
   - Qt's 'QList<QWebSocketProtocol::Version>
-    QWebSocketServerPrivate::supportedVersions() const': gives a type Python
-    has no way to take yet.
+    QWebSocketServerPrivate::supportedVersions() const': gives a list of the
+    enum 'QWebSocketProtocol::Version', which no class declares, so no class
+    has the rituals of its list.
 
   What has no ritual
   ------------------
@@ -151,12 +158,119 @@ class QWebSocketServerPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebSocketServerPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_pTcpServer = Field()
+  m_serverName = Field()
+  m_secureMode = Field()
+  m_supportedSubprotocols = Field()
+  m_error = Field()
+  m_errorString = Field()
+  m_maxPendingConnections = Field()
+  m_handshakeTimeout = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pTcpServer.GET
+  def _getM_pTcpServer(self) -> Optional[QTcpServer]:
+    """
+    Reads Qt's data member 'QTcpServer *
+    QWebSocketServerPrivate::m_pTcpServer'.
+    """
+    #  reads the data member QTcpServer *
+    #      QWebSocketServerPrivate::m_pTcpServer
+    address = self.uglySide.call(
+        'ritual_get_23QWebSocketServerPrivate12m_pTcpServer',
+    )
+    from ..QtNetwork import QTcpServer
+    return QTcpServer._cuteAt(address)
+
+  @m_serverName.GET
+  def _getM_serverName(self) -> str:
+    """
+    Reads Qt's data member 'QString QWebSocketServerPrivate::m_serverName'.
+    """
+    #  reads the data member QString QWebSocketServerPrivate::m_serverName
+    return self.uglySide.call(
+        'ritual_get_23QWebSocketServerPrivate12m_serverName',
+    )
+
+  @m_secureMode.GET
+  def _getM_secureMode(self) -> SslMode:
+    """
+    Reads Qt's data member 'QWebSocketServerPrivate::SslMode
+    QWebSocketServerPrivate::m_secureMode'.
+    """
+    #  reads the data member SslMode QWebSocketServerPrivate::m_secureMode
+    return QWebSocketServerPrivate.SslMode(self.uglySide.call(
+        'ritual_get_23QWebSocketServerPrivate12m_secureMode',
+    ))
+
+  @m_supportedSubprotocols.GET
+  def _getM_supportedSubprotocols(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QWebSocketServerPrivate::m_supportedSubprotocols' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QWebSocketServerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QWebSocketServerPrivate::m_supportedSubprotocols
+    address = self.uglySide.call(
+        'ritual_get_23QWebSocketServerPrivate23m_supportedSubprotocols',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_error.GET
+  def _getM_error(self) -> QWebSocketProtocol.CloseCode:
+    """
+    Reads Qt's data member 'QWebSocketProtocol::CloseCode
+    QWebSocketServerPrivate::m_error'.
+    """
+    #  reads the data member QWebSocketProtocol::CloseCode
+    #      QWebSocketServerPrivate::m_error
+    return QWebSocketProtocol.CloseCode(self.uglySide.call(
+        'ritual_get_23QWebSocketServerPrivate7m_error',
+    ))
+
+  @m_errorString.GET
+  def _getM_errorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QWebSocketServerPrivate::m_errorString'.
+    """
+    #  reads the data member QString QWebSocketServerPrivate::m_errorString
+    return self.uglySide.call(
+        'ritual_get_23QWebSocketServerPrivate13m_errorString',
+    )
+
+  @m_maxPendingConnections.GET
+  def _getM_maxPendingConnections(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QWebSocketServerPrivate::m_maxPendingConnections'.
+    """
+    #  reads the data member int
+    #      QWebSocketServerPrivate::m_maxPendingConnections
+    return self.uglySide.call(
+        'ritual_get_23QWebSocketServerPrivate23m_maxPendingConnections',
+    )
+
+  @m_handshakeTimeout.GET
+  def _getM_handshakeTimeout(self) -> int:
+    """
+    Reads Qt's data member 'int QWebSocketServerPrivate::m_handshakeTimeout'.
+    """
+    #  reads the data member int QWebSocketServerPrivate::m_handshakeTimeout
+    return self.uglySide.call(
+        'ritual_get_23QWebSocketServerPrivate18m_handshakeTimeout',
+    )
 
   def errorString(self) -> str:
     """
@@ -411,6 +525,127 @@ class QWebSocketServerPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pTcpServer.SET
+  def _setM_pTcpServer(self, value: QTcpServer) -> None:
+    """
+    Writes Qt's data member 'QTcpServer *
+    QWebSocketServerPrivate::m_pTcpServer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QTcpServer
+    if not isinstance(value, (QTcpServer, NoneType)):
+      raise TypeException('m_pTcpServer', value, QTcpServer, NoneType)
+    #  writes the data member QTcpServer *
+    #      QWebSocketServerPrivate::m_pTcpServer
+    self.uglySide.call(
+        'ritual_set_23QWebSocketServerPrivate12m_pTcpServer',
+        self._addressOf(value),
+    )
+
+  @m_serverName.SET
+  def _setM_serverName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWebSocketServerPrivate::m_serverName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_serverName', value, str)
+    #  writes the data member QString QWebSocketServerPrivate::m_serverName
+    self.uglySide.call(
+        'ritual_set_23QWebSocketServerPrivate12m_serverName', value,
+    )
+
+  @m_secureMode.SET
+  def _setM_secureMode(self, value: SslMode) -> None:
+    """
+    Writes Qt's data member 'QWebSocketServerPrivate::SslMode
+    QWebSocketServerPrivate::m_secureMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QWebSocketServerPrivate.SslMode):
+      raise TypeException(
+          'm_secureMode', value, QWebSocketServerPrivate.SslMode)
+    #  writes the data member SslMode QWebSocketServerPrivate::m_secureMode
+    self.uglySide.call(
+        'ritual_set_23QWebSocketServerPrivate12m_secureMode', value.value,
+    )
+
+  @m_supportedSubprotocols.SET
+  def _setM_supportedSubprotocols(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QWebSocketServerPrivate::m_supportedSubprotocols'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_supportedSubprotocols', value, QStringList)
+    #  writes the data member QStringList
+    #      QWebSocketServerPrivate::m_supportedSubprotocols
+    self.uglySide.call(
+        'ritual_set_23QWebSocketServerPrivate23m_supportedSubprotocols',
+        self._valueOf(value),
+    )
+
+  @m_error.SET
+  def _setM_error(self, value: QWebSocketProtocol.CloseCode) -> None:
+    """
+    Writes Qt's data member 'QWebSocketProtocol::CloseCode
+    QWebSocketServerPrivate::m_error'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QWebSocketProtocol.CloseCode):
+      raise TypeException('m_error', value, QWebSocketProtocol.CloseCode)
+    #  writes the data member QWebSocketProtocol::CloseCode
+    #      QWebSocketServerPrivate::m_error
+    self.uglySide.call(
+        'ritual_set_23QWebSocketServerPrivate7m_error', value.value,
+    )
+
+  @m_errorString.SET
+  def _setM_errorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWebSocketServerPrivate::m_errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_errorString', value, str)
+    #  writes the data member QString QWebSocketServerPrivate::m_errorString
+    self.uglySide.call(
+        'ritual_set_23QWebSocketServerPrivate13m_errorString', value,
+    )
+
+  @m_maxPendingConnections.SET
+  def _setM_maxPendingConnections(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QWebSocketServerPrivate::m_maxPendingConnections'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxPendingConnections', value, int)
+    #  writes the data member int
+    #      QWebSocketServerPrivate::m_maxPendingConnections
+    self.uglySide.call(
+        'ritual_set_23QWebSocketServerPrivate23m_maxPendingConnections',
+        value,
+    )
+
+  @m_handshakeTimeout.SET
+  def _setM_handshakeTimeout(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QWebSocketServerPrivate::m_handshakeTimeout'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_handshakeTimeout', value, int)
+    #  writes the data member int QWebSocketServerPrivate::m_handshakeTimeout
+    self.uglySide.call(
+        'ritual_set_23QWebSocketServerPrivate18m_handshakeTimeout', value,
+    )
 
   @overload(QNetworkProxy)
   def setProxy(self, networkProxy: QNetworkProxy) -> None:
@@ -958,11 +1193,13 @@ class QWebSocketServerPrivate(QObjectPrivate):
   def supportedVersions(*__, **_) -> Never:
     """
     Qt's 'QList<QWebSocketProtocol::Version>
-    QWebSocketServerPrivate::supportedVersions() const': gives a type Python
-    has no way to take yet.
+    QWebSocketServerPrivate::supportedVersions() const': gives a list of the
+    enum 'QWebSocketProtocol::Version', which no class declares, so no class
+    has the rituals of its list.
     """
     raise NotImplementedError(
         "'QWebSocketServerPrivate.supportedVersions' has no cute function "
         "yet. Qt's 'QList<QWebSocketProtocol::Version> "
-        "QWebSocketServerPrivate::supportedVersions() const': gives a type "
-        "Python has no way to take yet.")
+        "QWebSocketServerPrivate::supportedVersions() const': gives a list "
+        "of the enum 'QWebSocketProtocol::Version', which no class "
+        "declares, so no class has the rituals of its list.")

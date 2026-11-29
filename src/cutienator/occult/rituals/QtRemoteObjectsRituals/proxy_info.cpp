@@ -547,3 +547,56 @@ extern "C" Q_DECL_EXPORT
 bool ritual_take_ProxyInfo(ProxyInfo *self, const char *key, void *call) {
   return static_cast<CuteProxyInfo *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QRemoteObjectNode * ProxyInfo::proxyNode
+extern "C" Q_DECL_EXPORT
+QRemoteObjectNode *ritual_get_9ProxyInfo9proxyNode(ProxyInfo *self) {
+  return self->proxyNode;
+}
+
+//  writes the data member QRemoteObjectNode * ProxyInfo::proxyNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_9ProxyInfo9proxyNode(
+    ProxyInfo *self,
+    QRemoteObjectNode *value) {
+  self->proxyNode = value;
+}
+
+//  reads the data member QRemoteObjectHostBase * ProxyInfo::parentNode
+extern "C" Q_DECL_EXPORT
+QRemoteObjectHostBase *ritual_get_9ProxyInfo10parentNode(ProxyInfo *self) {
+  return self->parentNode;
+}
+
+//  writes the data member QRemoteObjectHostBase * ProxyInfo::parentNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_9ProxyInfo10parentNode(
+    ProxyInfo *self,
+    QRemoteObjectHostBase *value) {
+  self->parentNode = value;
+}
+
+//  reads the data member QHash<QString, ProxyReplicaInfo *>
+//      ProxyInfo::proxiedReplicas
+extern "C" Q_DECL_EXPORT
+QHash<QString, ProxyReplicaInfo *> *ritual_get_9ProxyInfo15proxiedReplicas(
+    ProxyInfo *self) {
+  return &self->proxiedReplicas;
+}
+
+//  writes the data member QHash<QString, ProxyReplicaInfo *>
+//      ProxyInfo::proxiedReplicas
+extern "C" Q_DECL_EXPORT
+void ritual_set_9ProxyInfo15proxiedReplicas(
+    ProxyInfo *self,
+    const QHash<QString, ProxyReplicaInfo *> *value) {
+  self->proxiedReplicas = *value;
+}

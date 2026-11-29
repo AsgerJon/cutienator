@@ -9,9 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 
 class QCborError(CuteMixin, metaclass=MetaCute):
@@ -27,8 +32,9 @@ class QCborError(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborError that has a ritual and that Python can
-  call so far, 1 name in all: 'toString'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  call so far, 1 name in all: 'toString'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QCborError that Python can
+  read are attributes, 1 in all: 'c'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -41,7 +47,7 @@ class QCborError(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,12 +107,26 @@ class QCborError(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCborError, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  c = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @c.GET
+  def _getC(self) -> Code:
+    """
+    Reads Qt's data member 'QCborError::Code QCborError::c'.
+    """
+    #  reads the data member Code QCborError::c
+    return QCborError.Code(self.uglySide.call('ritual_get_10QCborError1c'))
 
   def toString(self) -> str:
     """
@@ -127,6 +147,17 @@ class QCborError(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @c.SET
+  def _setC(self, value: Code) -> None:
+    """
+    Writes Qt's data member 'QCborError::Code QCborError::c'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCborError.Code):
+      raise TypeException('c', value, QCborError.Code)
+    #  writes the data member Code QCborError::c
+    self.uglySide.call('ritual_set_10QCborError1c', value.value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,9 +166,53 @@ class QCborError(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCborError:
+    """
+    Gives a new QCborError made by Qt's copy constructor: a C++ QCborError of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QCborError(self)
+
+  def __deepcopy__(self, memo: dict) -> QCborError:
+    """As '__copy__': C++ copies a QCborError whole."""
+    return QCborError(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QCborError::QCborError()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborerror.html#QCborError
+    """
+    #  QCborError::QCborError()
+    self._noteCreation(QCborError, lambda: Rituals.call(
+        'ritual_ZN10QCborErrorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCborError) -> None:
+    """
+    Notes what was given, for Qt's 'QCborError::QCborError(const QCborError
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborerror.html#QCborError
+
+    Parameters
+    ----------
+
+    other : QCborError
+      Passed on as a value: Qt reads the C++ QCborError, which stays Python's
+      own.
+    """
+    #  QCborError::QCborError(const QCborError &other)
+    self._noteCreation(QCborError, lambda: Rituals.call(
+        'ritual_ZN10QCborErrorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

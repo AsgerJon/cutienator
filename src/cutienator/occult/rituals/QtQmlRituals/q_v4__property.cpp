@@ -110,3 +110,37 @@ QV4::Property *ritual_ZN3QV48PropertyC1EPNS_4Heap14FunctionObjectES3_(
     QV4::Heap::FunctionObject *setter) {
   return new QV4::Property(getter, setter);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
+
+//  reads the data member Value QV4::Property::value
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV48Property5value(QV4::Property *self) {
+  return &self->value;
+}
+
+//  writes the data member Value QV4::Property::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Property5value(
+    QV4::Property *self,
+    const QV4::Value *value) {
+  self->value = *value;
+}
+
+//  reads the data member Value QV4::Property::set
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV48Property3set(QV4::Property *self) {
+  return &self->set;
+}
+
+//  writes the data member Value QV4::Property::set
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Property3set(
+    QV4::Property *self,
+    const QV4::Value *value) {
+  self->set = *value;
+}

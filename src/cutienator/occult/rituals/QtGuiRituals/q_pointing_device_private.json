@@ -68,6 +68,34 @@
     ],
     "ritual_ZN22QPointingDevicePrivate18pointingDeviceByIdEx": [
       "address", "long long"
+    ],
+    "ritual_get_22QPointingDevicePrivate8uniqueId": ["address", "address"],
+    "ritual_set_22QPointingDevicePrivate8uniqueId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QPointingDevicePrivate6toolId": ["unsigned int", "address"],
+    "ritual_set_22QPointingDevicePrivate6toolId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QPointingDevicePrivate18maximumTouchPoints": [
+      "signed char", "address"
+    ],
+    "ritual_set_22QPointingDevicePrivate18maximumTouchPoints": [
+      "nothing", "address", "signed char"
+    ],
+    "ritual_get_22QPointingDevicePrivate11buttonCount": [
+      "signed char", "address"
+    ],
+    "ritual_set_22QPointingDevicePrivate11buttonCount": [
+      "nothing", "address", "signed char"
+    ],
+    "ritual_get_22QPointingDevicePrivate11pointerType": ["int", "address"],
+    "ritual_set_22QPointingDevicePrivate11pointerType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QPointingDevicePrivate13toolProximity": ["bool", "address"],
+    "ritual_set_22QPointingDevicePrivate13toolProximity": [
+      "nothing", "address", "bool"
     ]
   }
 }

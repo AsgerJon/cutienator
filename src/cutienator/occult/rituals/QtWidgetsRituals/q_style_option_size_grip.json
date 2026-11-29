@@ -10,6 +10,8 @@
       "address", "address", "address"
     ],
     "ritual_ZN20QStyleOptionSizeGripC1Ei": ["address", "int"],
-    "ritual_ZN20QStyleOptionSizeGripD1Ev": ["nothing", "address"]
+    "ritual_ZN20QStyleOptionSizeGripD1Ev": ["nothing", "address"],
+    "ritual_get_20QStyleOptionSizeGrip6corner": ["int", "address"],
+    "ritual_set_20QStyleOptionSizeGrip6corner": ["nothing", "address", "int"]
   }
 }

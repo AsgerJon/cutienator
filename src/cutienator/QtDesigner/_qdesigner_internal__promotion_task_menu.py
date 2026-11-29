@@ -16,11 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -61,7 +63,11 @@ class PromotionTaskMenu(QObject):
   'editPromotedWidgets', 'slotPromoteToCustomWidget',
   'slotDemoteFromCustomWidget', 'slotEditPromotedWidgets',
   'slotEditPromoteTo', 'slotEditSignalsSlots', 'promoteTo', 'formWindow'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::PromotionTaskMenu that Python can read are attributes,
+  7 in all: 'm_mode', 'm_promotionActions', 'm_globalEditAction',
+  'm_EditPromoteToAction', 'm_EditSignalsSlotsAction', 'm_promoteLabel',
+  'm_demoteLabel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -236,12 +242,124 @@ class PromotionTaskMenu(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::PromotionTaskMenu, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_mode = Field()
+  m_promotionActions = Field()
+  m_globalEditAction = Field()
+  m_EditPromoteToAction = Field()
+  m_EditSignalsSlotsAction = Field()
+  m_promoteLabel = Field()
+  m_demoteLabel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mode.GET
+  def _getM_mode(self) -> Mode:
+    """
+    Reads Qt's data member 'qdesigner_internal::PromotionTaskMenu::Mode
+    qdesigner_internal::PromotionTaskMenu::m_mode'.
+    """
+    #  reads the data member Mode
+    #      qdesigner_internal::PromotionTaskMenu::m_mode
+    return PromotionTaskMenu.Mode(self.uglySide.call(
+        'ritual_get_18qdesigner_internal17PromotionTaskMenu6m_mode',
+    ))
+
+  @m_promotionActions.GET
+  def _getM_promotionActions(self) -> QList[QAction]:
+    """
+    Reads Qt's data member 'QList<QAction *>
+    qdesigner_internal::PromotionTaskMenu::m_promotionActions' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::PromotionTaskMenu. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<QAction *>
+    #      qdesigner_internal::PromotionTaskMenu::m_promotionActions
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal17PromotionTaskMenu18m_promotionAct'
+        'ions',
+    )
+    from ..QtGui import QAction
+    return QList[QAction]._cuteInside(address, self)
+
+  @m_globalEditAction.GET
+  def _getM_globalEditAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::PromotionTaskMenu::m_globalEditAction'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::PromotionTaskMenu::m_globalEditAction
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal17PromotionTaskMenu18m_globalEditAc'
+        'tion',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_EditPromoteToAction.GET
+  def _getM_EditPromoteToAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::PromotionTaskMenu::m_EditPromoteToAction'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::PromotionTaskMenu::m_EditPromoteToAction
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal17PromotionTaskMenu21m_EditPromoteT'
+        'oAction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_EditSignalsSlotsAction.GET
+  def _getM_EditSignalsSlotsAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::PromotionTaskMenu::m_EditSignalsSlotsAction'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::PromotionTaskMenu::m_EditSignalsSlotsAction
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal17PromotionTaskMenu24m_EditSignalsS'
+        'lotsAction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_promoteLabel.GET
+  def _getM_promoteLabel(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::PromotionTaskMenu::m_promoteLabel'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::PromotionTaskMenu::m_promoteLabel
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal17PromotionTaskMenu14m_promoteLabel',
+    )
+
+  @m_demoteLabel.GET
+  def _getM_demoteLabel(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::PromotionTaskMenu::m_demoteLabel'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::PromotionTaskMenu::m_demoteLabel
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal17PromotionTaskMenu13m_demoteLabel',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -311,6 +429,129 @@ class PromotionTaskMenu(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mode.SET
+  def _setM_mode(self, value: Mode) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::PromotionTaskMenu::Mode
+    qdesigner_internal::PromotionTaskMenu::m_mode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, PromotionTaskMenu.Mode):
+      raise TypeException('m_mode', value, PromotionTaskMenu.Mode)
+    #  writes the data member Mode
+    #      qdesigner_internal::PromotionTaskMenu::m_mode
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal17PromotionTaskMenu6m_mode',
+        value.value,
+    )
+
+  @m_promotionActions.SET
+  def _setM_promotionActions(self, value: QList[QAction]) -> None:
+    """
+    Writes Qt's data member 'QList<QAction *>
+    qdesigner_internal::PromotionTaskMenu::m_promotionActions'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if isinstance(value, (list, tuple)):
+      value = QList[QAction](value)
+    if not isinstance(value, QList[QAction]):
+      raise TypeException('m_promotionActions', value, QList[QAction])
+    #  writes the data member QList<QAction *>
+    #      qdesigner_internal::PromotionTaskMenu::m_promotionActions
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal17PromotionTaskMenu18m_promotionAct'
+        'ions',
+        self._valueOf(value),
+    )
+
+  @m_globalEditAction.SET
+  def _setM_globalEditAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::PromotionTaskMenu::m_globalEditAction'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_globalEditAction', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::PromotionTaskMenu::m_globalEditAction
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal17PromotionTaskMenu18m_globalEditAc'
+        'tion',
+        self._addressOf(value),
+    )
+
+  @m_EditPromoteToAction.SET
+  def _setM_EditPromoteToAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::PromotionTaskMenu::m_EditPromoteToAction'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_EditPromoteToAction', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::PromotionTaskMenu::m_EditPromoteToAction
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal17PromotionTaskMenu21m_EditPromoteT'
+        'oAction',
+        self._addressOf(value),
+    )
+
+  @m_EditSignalsSlotsAction.SET
+  def _setM_EditSignalsSlotsAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::PromotionTaskMenu::m_EditSignalsSlotsAction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException(
+          'm_EditSignalsSlotsAction', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::PromotionTaskMenu::m_EditSignalsSlotsAction
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal17PromotionTaskMenu24m_EditSignalsS'
+        'lotsAction',
+        self._addressOf(value),
+    )
+
+  @m_promoteLabel.SET
+  def _setM_promoteLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::PromotionTaskMenu::m_promoteLabel'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_promoteLabel', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::PromotionTaskMenu::m_promoteLabel
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal17PromotionTaskMenu14m_promoteLabel',
+        value,
+    )
+
+  @m_demoteLabel.SET
+  def _setM_demoteLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::PromotionTaskMenu::m_demoteLabel'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_demoteLabel', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::PromotionTaskMenu::m_demoteLabel
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal17PromotionTaskMenu13m_demoteLabel',
+        value,
+    )
 
   @overload(Mode)
   def setMode(self, m: Mode) -> None:

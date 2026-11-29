@@ -16,10 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QHash, QList, QObject
 from ..QtQml import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -73,7 +75,11 @@ class QQmlDelegateModelItem(QObject):
   'addGroups', 'removeGroups', 'clearGroups', 'modelIndexChanged',
   'rowChanged', 'columnChanged', 'referenceSript', 'releaseScript'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QQmlDelegateModelItem that Python
+  can read are attributes, 11 in all: 'm_incubationTask', 'm_delegate',
+  'm_groups', 'm_index', 'm_row', 'm_column', 'm_objectStrongRef',
+  'm_objectWeakRef', 'm_scriptRef', 'm_useStructuredModelData',
+  'm_persistentIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,7 +149,9 @@ class QQmlDelegateModelItem(QObject):
     -----------
 
     No function of Qt's QQmlDelegateModelItem::ObjectReference yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 1 way; see '__init__'. The data members of Qt's
+    QQmlDelegateModelItem::ObjectReference that Python can read are
+    attributes, 1 in all: 'item'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -200,6 +208,13 @@ class QQmlDelegateModelItem(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlDelegateModelItem::ObjectReference, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    item = Field()
 
     #  Virtual Variables
 
@@ -207,9 +222,38 @@ class QQmlDelegateModelItem(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @item.GET
+    def _getItem(self) -> Optional[QQmlDelegateModelItem]:
+      """
+      Reads Qt's data member 'QQmlDelegateModelItem *
+      QQmlDelegateModelItem::ObjectReference::item'.
+      """
+      #  reads the data member QQmlDelegateModelItem *
+      #      QQmlDelegateModelItem::ObjectReference::item
+      address = self.uglySide.call(
+          'ritual_get_21QQmlDelegateModelItem15ObjectReference4item',
+      )
+      return QQmlDelegateModelItem._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.SET
+    def _setItem(self, value: QQmlDelegateModelItem) -> None:
+      """
+      Writes Qt's data member 'QQmlDelegateModelItem *
+      QQmlDelegateModelItem::ObjectReference::item'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QQmlDelegateModelItem, NoneType)):
+        raise TypeException('item', value, QQmlDelegateModelItem, NoneType)
+      #  writes the data member QQmlDelegateModelItem *
+      #      QQmlDelegateModelItem::ObjectReference::item
+      self.uglySide.call(
+          'ritual_set_21QQmlDelegateModelItem15ObjectReference4item',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,7 +444,9 @@ class QQmlDelegateModelItem(QObject):
 
     Every function of Qt's QQmlDelegateModelItem::ScriptReference that has a
     ritual and that Python can call so far, 1 name in all: 'data'. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 1 way; see '__init__'. The data members of Qt's
+    QQmlDelegateModelItem::ScriptReference that Python can read are
+    attributes, 1 in all: 'item'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -457,12 +503,32 @@ class QQmlDelegateModelItem(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlDelegateModelItem::ScriptReference, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    item = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.GET
+    def _getItem(self) -> Optional[QQmlDelegateModelItem]:
+      """
+      Reads Qt's data member 'QQmlDelegateModelItem *
+      QQmlDelegateModelItem::ScriptReference::item'.
+      """
+      #  reads the data member QQmlDelegateModelItem *
+      #      QQmlDelegateModelItem::ScriptReference::item
+      address = self.uglySide.call(
+          'ritual_get_21QQmlDelegateModelItem15ScriptReference4item',
+      )
+      return QQmlDelegateModelItem._cuteAt(address)
 
     def data(self) -> Optional[QQmlDelegateModelItem]:
       """
@@ -489,6 +555,22 @@ class QQmlDelegateModelItem(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.SET
+    def _setItem(self, value: QQmlDelegateModelItem) -> None:
+      """
+      Writes Qt's data member 'QQmlDelegateModelItem *
+      QQmlDelegateModelItem::ScriptReference::item'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QQmlDelegateModelItem, NoneType)):
+        raise TypeException('item', value, QQmlDelegateModelItem, NoneType)
+      #  writes the data member QQmlDelegateModelItem *
+      #      QQmlDelegateModelItem::ScriptReference::item
+      self.uglySide.call(
+          'ritual_set_21QQmlDelegateModelItem15ScriptReference4item',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -966,12 +1048,147 @@ class QQmlDelegateModelItem(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDelegateModelItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_incubationTask = Field()
+  m_delegate = Field()
+  m_groups = Field()
+  m_index = Field()
+  m_row = Field()
+  m_column = Field()
+  m_objectStrongRef = Field()
+  m_objectWeakRef = Field()
+  m_scriptRef = Field()
+  m_useStructuredModelData = Field()
+  m_persistentIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_incubationTask.GET
+  def _getM_incubationTask(self) -> Optional[QQDMIncubationTask]:
+    """
+    Reads Qt's data member 'QQDMIncubationTask *
+    QQmlDelegateModelItem::m_incubationTask'.
+    """
+    #  reads the data member QQDMIncubationTask *
+    #      QQmlDelegateModelItem::m_incubationTask
+    address = self.uglySide.call(
+        'ritual_get_21QQmlDelegateModelItem16m_incubationTask',
+    )
+    from . import QQDMIncubationTask
+    return QQDMIncubationTask._cuteAt(address)
+
+  @m_delegate.GET
+  def _getM_delegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQmlDelegateModelItem::m_delegate'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQmlDelegateModelItem::m_delegate
+    address = self.uglySide.call(
+        'ritual_get_21QQmlDelegateModelItem10m_delegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_groups.GET
+  def _getM_groups(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlDelegateModelItem::m_groups'.
+    """
+    #  reads the data member int QQmlDelegateModelItem::m_groups
+    return self.uglySide.call('ritual_get_21QQmlDelegateModelItem8m_groups')
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlDelegateModelItem::m_index'.
+    """
+    #  reads the data member int QQmlDelegateModelItem::m_index
+    return self.uglySide.call('ritual_get_21QQmlDelegateModelItem7m_index')
+
+  @m_row.GET
+  def _getM_row(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlDelegateModelItem::m_row'.
+    """
+    #  reads the data member int QQmlDelegateModelItem::m_row
+    return self.uglySide.call('ritual_get_21QQmlDelegateModelItem5m_row')
+
+  @m_column.GET
+  def _getM_column(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlDelegateModelItem::m_column'.
+    """
+    #  reads the data member int QQmlDelegateModelItem::m_column
+    return self.uglySide.call('ritual_get_21QQmlDelegateModelItem8m_column')
+
+  @m_objectStrongRef.GET
+  def _getM_objectStrongRef(self) -> int:
+    """
+    Reads Qt's data member 'quint16
+    QQmlDelegateModelItem::m_objectStrongRef'.
+    """
+    #  reads the data member quint16 QQmlDelegateModelItem::m_objectStrongRef
+    return self.uglySide.call(
+        'ritual_get_21QQmlDelegateModelItem17m_objectStrongRef',
+    )
+
+  @m_objectWeakRef.GET
+  def _getM_objectWeakRef(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QQmlDelegateModelItem::m_objectWeakRef'.
+    """
+    #  reads the data member quint16 QQmlDelegateModelItem::m_objectWeakRef
+    return self.uglySide.call(
+        'ritual_get_21QQmlDelegateModelItem15m_objectWeakRef',
+    )
+
+  @m_scriptRef.GET
+  def _getM_scriptRef(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QQmlDelegateModelItem::m_scriptRef'.
+    """
+    #  reads the data member quint16 QQmlDelegateModelItem::m_scriptRef
+    return self.uglySide.call(
+        'ritual_get_21QQmlDelegateModelItem11m_scriptRef',
+    )
+
+  @m_useStructuredModelData.GET
+  def _getM_useStructuredModelData(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlDelegateModelItem::m_useStructuredModelData'.
+    """
+    #  reads the data member bool
+    #      QQmlDelegateModelItem::m_useStructuredModelData
+    return self.uglySide.call(
+        'ritual_get_21QQmlDelegateModelItem24m_useStructuredModelData',
+    )
+
+  @m_persistentIndex.GET
+  def _getM_persistentIndex(self) -> QPersistentModelIndex:
+    """
+    Reads Qt's data member 'QPersistentModelIndex
+    QQmlDelegateModelItem::m_persistentIndex' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlDelegateModelItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPersistentModelIndex
+    #      QQmlDelegateModelItem::m_persistentIndex
+    address = self.uglySide.call(
+        'ritual_get_21QQmlDelegateModelItem17m_persistentIndex',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QPersistentModelIndex._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -1232,6 +1449,159 @@ class QQmlDelegateModelItem(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_incubationTask.SET
+  def _setM_incubationTask(self, value: QQDMIncubationTask) -> None:
+    """
+    Writes Qt's data member 'QQDMIncubationTask *
+    QQmlDelegateModelItem::m_incubationTask'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQDMIncubationTask
+    if not isinstance(value, (QQDMIncubationTask, NoneType)):
+      raise TypeException(
+          'm_incubationTask', value, QQDMIncubationTask, NoneType)
+    #  writes the data member QQDMIncubationTask *
+    #      QQmlDelegateModelItem::m_incubationTask
+    self.uglySide.call(
+        'ritual_set_21QQmlDelegateModelItem16m_incubationTask',
+        self._addressOf(value),
+    )
+
+  @m_delegate.SET
+  def _setM_delegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQmlDelegateModelItem::m_delegate'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('m_delegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQmlDelegateModelItem::m_delegate
+    self.uglySide.call(
+        'ritual_set_21QQmlDelegateModelItem10m_delegate',
+        self._addressOf(value),
+    )
+
+  @m_groups.SET
+  def _setM_groups(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlDelegateModelItem::m_groups'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_groups', value, int)
+    #  writes the data member int QQmlDelegateModelItem::m_groups
+    self.uglySide.call('ritual_set_21QQmlDelegateModelItem8m_groups', value)
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlDelegateModelItem::m_index'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int QQmlDelegateModelItem::m_index
+    self.uglySide.call('ritual_set_21QQmlDelegateModelItem7m_index', value)
+
+  @m_row.SET
+  def _setM_row(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlDelegateModelItem::m_row'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_row', value, int)
+    #  writes the data member int QQmlDelegateModelItem::m_row
+    self.uglySide.call('ritual_set_21QQmlDelegateModelItem5m_row', value)
+
+  @m_column.SET
+  def _setM_column(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlDelegateModelItem::m_column'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_column', value, int)
+    #  writes the data member int QQmlDelegateModelItem::m_column
+    self.uglySide.call('ritual_set_21QQmlDelegateModelItem8m_column', value)
+
+  @m_objectStrongRef.SET
+  def _setM_objectStrongRef(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16
+    QQmlDelegateModelItem::m_objectStrongRef'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_objectStrongRef', value, int)
+    #  writes the data member quint16
+    #      QQmlDelegateModelItem::m_objectStrongRef
+    self.uglySide.call(
+        'ritual_set_21QQmlDelegateModelItem17m_objectStrongRef', value,
+    )
+
+  @m_objectWeakRef.SET
+  def _setM_objectWeakRef(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QQmlDelegateModelItem::m_objectWeakRef'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_objectWeakRef', value, int)
+    #  writes the data member quint16 QQmlDelegateModelItem::m_objectWeakRef
+    self.uglySide.call(
+        'ritual_set_21QQmlDelegateModelItem15m_objectWeakRef', value,
+    )
+
+  @m_scriptRef.SET
+  def _setM_scriptRef(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QQmlDelegateModelItem::m_scriptRef'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_scriptRef', value, int)
+    #  writes the data member quint16 QQmlDelegateModelItem::m_scriptRef
+    self.uglySide.call(
+        'ritual_set_21QQmlDelegateModelItem11m_scriptRef', value,
+    )
+
+  @m_useStructuredModelData.SET
+  def _setM_useStructuredModelData(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlDelegateModelItem::m_useStructuredModelData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useStructuredModelData', value, bool)
+    #  writes the data member bool
+    #      QQmlDelegateModelItem::m_useStructuredModelData
+    self.uglySide.call(
+        'ritual_set_21QQmlDelegateModelItem24m_useStructuredModelData',
+        value,
+    )
+
+  @m_persistentIndex.SET
+  def _setM_persistentIndex(self, value: QPersistentModelIndex) -> None:
+    """
+    Writes Qt's data member 'QPersistentModelIndex
+    QQmlDelegateModelItem::m_persistentIndex'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if not isinstance(value, QPersistentModelIndex):
+      raise TypeException('m_persistentIndex', value, QPersistentModelIndex)
+    #  writes the data member QPersistentModelIndex
+    #      QQmlDelegateModelItem::m_persistentIndex
+    self.uglySide.call(
+        'ritual_set_21QQmlDelegateModelItem17m_persistentIndex',
+        self._valueOf(value),
+    )
 
   @overload(int, int, int)
   @overload(int, int, int, bool)
@@ -1871,4 +2241,20 @@ QList.createKind(
     size='ritual_list_size_QQmlDelegateModelItem_ptr',
     at='ritual_list_at_QQmlDelegateModelItem_ptr',
     drop='ritual_list_drop_QQmlDelegateModelItem_ptr',
+)
+
+
+#  Qt's 'QHash<int, QQmlDelegateModelItem *>': the QHash from a number to
+#  QQmlDelegateModelItem, which 'QHash[int, QQmlDelegateModelItem]' gives. It
+#  is completed here, in the file of the class of its values.
+QHash.createKind(
+    int, QQmlDelegateModelItem, 'address',
+    make='ritual_map_make_QHash_int_QQmlDelegateModelItem_ptr',
+    put='ritual_map_put_QHash_int_QQmlDelegateModelItem_ptr',
+    size='ritual_map_size_QHash_int_QQmlDelegateModelItem_ptr',
+    key='ritual_map_key_QHash_int_QQmlDelegateModelItem_ptr',
+    value='ritual_map_value_QHash_int_QQmlDelegateModelItem_ptr',
+    has='ritual_map_has_QHash_int_QQmlDelegateModelItem_ptr',
+    get='ritual_map_get_QHash_int_QQmlDelegateModelItem_ptr',
+    drop='ritual_map_drop_QHash_int_QQmlDelegateModelItem_ptr',
 )

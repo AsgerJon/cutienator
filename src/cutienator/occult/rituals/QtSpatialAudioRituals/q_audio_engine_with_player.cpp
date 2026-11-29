@@ -126,3 +126,52 @@ QAudioFormat *ritual_ZNK22QAudioEngineWithPlayer11audioFormatEv(
     const QAudioEngineWithPlayer *self) {
   return new QAudioFormat(self->audioFormat());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAudioDevice QAudioEngineWithPlayer::m_device
+extern "C" Q_DECL_EXPORT
+QAudioDevice *ritual_get_22QAudioEngineWithPlayer8m_device(
+    QAudioEngineWithPlayer *self) {
+  return &self->m_device;
+}
+
+//  writes the data member QAudioDevice QAudioEngineWithPlayer::m_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAudioEngineWithPlayer8m_device(
+    QAudioEngineWithPlayer *self,
+    const QAudioDevice *value) {
+  self->m_device = *value;
+}
+
+//  reads the data member QAudioFormat QAudioEngineWithPlayer::m_format
+extern "C" Q_DECL_EXPORT
+QAudioFormat *ritual_get_22QAudioEngineWithPlayer8m_format(
+    QAudioEngineWithPlayer *self) {
+  return &self->m_format;
+}
+
+//  writes the data member QAudioFormat QAudioEngineWithPlayer::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAudioEngineWithPlayer8m_format(
+    QAudioEngineWithPlayer *self,
+    const QAudioFormat *value) {
+  self->m_format = *value;
+}
+
+//  reads the data member bool QAudioEngineWithPlayer::m_paused
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAudioEngineWithPlayer8m_paused(
+    QAudioEngineWithPlayer *self) {
+  return self->m_paused;
+}
+
+//  writes the data member bool QAudioEngineWithPlayer::m_paused
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAudioEngineWithPlayer8m_paused(
+    QAudioEngineWithPlayer *self,
+    bool value) {
+  self->m_paused = value;
+}

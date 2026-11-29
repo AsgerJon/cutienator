@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QQuickRotationAnimator, QQuickTransformAnimatorJob
@@ -35,7 +37,9 @@ class QQuickRotationAnimatorJob(QQuickTransformAnimatorJob):
   Every function of Qt's QQuickRotationAnimatorJob that has a ritual and that
   Python can call so far, 4 names in all: 'updateCurrentTime', 'writeBack',
   'setDirection', 'direction'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickRotationAnimatorJob that Python
+  can read are attributes, 1 in all: 'm_direction'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -67,12 +71,30 @@ class QQuickRotationAnimatorJob(QQuickTransformAnimatorJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickRotationAnimatorJob, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_direction = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_direction.GET
+  def _getM_direction(self) -> QQuickRotationAnimator.RotationDirection:
+    """
+    Reads Qt's data member 'QQuickRotationAnimator::RotationDirection
+    QQuickRotationAnimatorJob::m_direction'.
+    """
+    #  reads the data member QQuickRotationAnimator::RotationDirection
+    #      QQuickRotationAnimatorJob::m_direction
+    return QQuickRotationAnimator.RotationDirection(self.uglySide.call(
+        'ritual_get_25QQuickRotationAnimatorJob11m_direction',
+    ))
 
   def direction(self) -> QQuickRotationAnimator.RotationDirection:
     """
@@ -99,6 +121,25 @@ class QQuickRotationAnimatorJob(QQuickTransformAnimatorJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_direction.SET
+  def _setM_direction(
+      self,
+      value: QQuickRotationAnimator.RotationDirection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickRotationAnimator::RotationDirection
+    QQuickRotationAnimatorJob::m_direction'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickRotationAnimator.RotationDirection):
+      raise TypeException(
+          'm_direction', value, QQuickRotationAnimator.RotationDirection)
+    #  writes the data member QQuickRotationAnimator::RotationDirection
+    #      QQuickRotationAnimatorJob::m_direction
+    self.uglySide.call(
+        'ritual_set_25QQuickRotationAnimatorJob11m_direction', value.value,
+    )
 
   @overload(QQuickRotationAnimator.RotationDirection)
   def setDirection(

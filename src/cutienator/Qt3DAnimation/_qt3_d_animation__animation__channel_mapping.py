@@ -17,7 +17,9 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -52,7 +54,11 @@ class ChannelMapping(Qt3DAnimation.Animation.BackendNode):
   'setComponentCount', 'componentCount', 'setCallback', 'callback',
   'setCallbackFlags', 'callbackFlags', 'setSkeletonId', 'skeletonId',
   'skeleton', 'setMappingType', 'mappingType'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's
+  Qt3DAnimation::Animation::ChannelMapping that Python can read are
+  attributes, 9 in all: 'm_channelName', 'm_targetId', 'm_type',
+  'm_componentCount', 'm_propertyName', 'm_callback', 'm_callbackFlags',
+  'm_skeletonId', 'm_mappingType'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -98,12 +104,151 @@ class ChannelMapping(Qt3DAnimation.Animation.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::ChannelMapping, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_channelName = Field()
+  m_targetId = Field()
+  m_type = Field()
+  m_componentCount = Field()
+  m_propertyName = Field()
+  m_callback = Field()
+  m_callbackFlags = Field()
+  m_skeletonId = Field()
+  m_mappingType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_channelName.GET
+  def _getM_channelName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    Qt3DAnimation::Animation::ChannelMapping::m_channelName'.
+    """
+    #  reads the data member QString
+    #      Qt3DAnimation::Animation::ChannelMapping::m_channelName
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation14ChannelMapping13m_channelNam'
+        'e',
+    )
+
+  @m_targetId.GET
+  def _getM_targetId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::ChannelMapping::m_targetId' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::ChannelMapping. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::ChannelMapping::m_targetId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation14ChannelMapping10m_targetId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_type.GET
+  def _getM_type(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DAnimation::Animation::ChannelMapping::m_type'.
+    """
+    #  reads the data member int
+    #      Qt3DAnimation::Animation::ChannelMapping::m_type
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation14ChannelMapping6m_type',
+    )
+
+  @m_componentCount.GET
+  def _getM_componentCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DAnimation::Animation::ChannelMapping::m_componentCount'.
+    """
+    #  reads the data member int
+    #      Qt3DAnimation::Animation::ChannelMapping::m_componentCount
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation14ChannelMapping16m_componentC'
+        'ount',
+    )
+
+  @m_propertyName.GET
+  def _getM_propertyName(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char *
+    Qt3DAnimation::Animation::ChannelMapping::m_propertyName'.
+    """
+    #  reads the data member const char *
+    #      Qt3DAnimation::Animation::ChannelMapping::m_propertyName
+    chars = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation14ChannelMapping14m_propertyNa'
+        'me',
+    )
+    return None if not chars else ctypes.string_at(chars).decode()
+
+  @m_callback.GET
+  def _getM_callback(self) -> Optional[Qt3DAnimation.QAnimationCallback]:
+    """
+    Reads Qt's data member 'Qt3DAnimation::QAnimationCallback *
+    Qt3DAnimation::Animation::ChannelMapping::m_callback'.
+    """
+    #  reads the data member QAnimationCallback *
+    #      Qt3DAnimation::Animation::ChannelMapping::m_callback
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation14ChannelMapping10m_callback',
+    )
+    return Qt3DAnimation.QAnimationCallback._cuteAt(address)
+
+  @m_callbackFlags.GET
+  def _getM_callbackFlags(self) -> Qt3DAnimation.QAnimationCallback.Flags:
+    """
+    Reads Qt's data member 'Qt3DAnimation::QAnimationCallback::Flags
+    Qt3DAnimation::Animation::ChannelMapping::m_callbackFlags'.
+    """
+    #  reads the data member QAnimationCallback::Flags
+    #      Qt3DAnimation::Animation::ChannelMapping::m_callbackFlags
+    return Qt3DAnimation.QAnimationCallback.Flags(self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation14ChannelMapping15m_callbackFl'
+        'ags',
+    ))
+
+  @m_skeletonId.GET
+  def _getM_skeletonId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::ChannelMapping::m_skeletonId' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::ChannelMapping. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::ChannelMapping::m_skeletonId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation14ChannelMapping12m_skeletonId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_mappingType.GET
+  def _getM_mappingType(self) -> MappingType:
+    """
+    Reads Qt's data member
+    'Qt3DAnimation::Animation::ChannelMapping::MappingType
+    Qt3DAnimation::Animation::ChannelMapping::m_mappingType'.
+    """
+    #  reads the data member MappingType
+    #      Qt3DAnimation::Animation::ChannelMapping::m_mappingType
+    return ChannelMapping.MappingType(self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation14ChannelMapping13m_mappingTyp'
+        'e',
+    ))
 
   def channelName(self) -> str:
     """
@@ -305,6 +450,160 @@ class ChannelMapping(Qt3DAnimation.Animation.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_channelName.SET
+  def _setM_channelName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Qt3DAnimation::Animation::ChannelMapping::m_channelName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_channelName', value, str)
+    #  writes the data member QString
+    #      Qt3DAnimation::Animation::ChannelMapping::m_channelName
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation14ChannelMapping13m_channelNam'
+        'e',
+        value,
+    )
+
+  @m_targetId.SET
+  def _setM_targetId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::ChannelMapping::m_targetId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_targetId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::ChannelMapping::m_targetId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation14ChannelMapping10m_targetId',
+        self._valueOf(value),
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DAnimation::Animation::ChannelMapping::m_type'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_type', value, int)
+    #  writes the data member int
+    #      Qt3DAnimation::Animation::ChannelMapping::m_type
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation14ChannelMapping6m_type', value,
+    )
+
+  @m_componentCount.SET
+  def _setM_componentCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DAnimation::Animation::ChannelMapping::m_componentCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_componentCount', value, int)
+    #  writes the data member int
+    #      Qt3DAnimation::Animation::ChannelMapping::m_componentCount
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation14ChannelMapping16m_componentC'
+        'ount',
+        value,
+    )
+
+  @m_propertyName.SET
+  def _setM_propertyName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char *
+    Qt3DAnimation::Animation::ChannelMapping::m_propertyName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_propertyName', value, str)
+    #  writes the data member const char *
+    #      Qt3DAnimation::Animation::ChannelMapping::m_propertyName
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation14ChannelMapping14m_propertyNa'
+        'me',
+        self._bytesOf(value),
+    )
+
+  @m_callback.SET
+  def _setM_callback(self, value: Qt3DAnimation.QAnimationCallback) -> None:
+    """
+    Writes Qt's data member 'Qt3DAnimation::QAnimationCallback *
+    Qt3DAnimation::Animation::ChannelMapping::m_callback'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DAnimation.QAnimationCallback, NoneType)):
+      raise TypeException(
+          'm_callback', value, Qt3DAnimation.QAnimationCallback, NoneType)
+    #  writes the data member QAnimationCallback *
+    #      Qt3DAnimation::Animation::ChannelMapping::m_callback
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation14ChannelMapping10m_callback',
+        self._addressOf(value),
+    )
+
+  @m_callbackFlags.SET
+  def _setM_callbackFlags(
+      self,
+      value: Qt3DAnimation.QAnimationCallback.Flags,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DAnimation::QAnimationCallback::Flags
+    Qt3DAnimation::Animation::ChannelMapping::m_callbackFlags'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DAnimation.QAnimationCallback.Flags):
+      raise TypeException(
+          'm_callbackFlags', value, Qt3DAnimation.QAnimationCallback.Flags)
+    #  writes the data member QAnimationCallback::Flags
+    #      Qt3DAnimation::Animation::ChannelMapping::m_callbackFlags
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation14ChannelMapping15m_callbackFl'
+        'ags',
+        value.value,
+    )
+
+  @m_skeletonId.SET
+  def _setM_skeletonId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::ChannelMapping::m_skeletonId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_skeletonId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::ChannelMapping::m_skeletonId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation14ChannelMapping12m_skeletonId',
+        self._valueOf(value),
+    )
+
+  @m_mappingType.SET
+  def _setM_mappingType(self, value: MappingType) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DAnimation::Animation::ChannelMapping::MappingType
+    Qt3DAnimation::Animation::ChannelMapping::m_mappingType'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, ChannelMapping.MappingType):
+      raise TypeException('m_mappingType', value, ChannelMapping.MappingType)
+    #  writes the data member MappingType
+    #      Qt3DAnimation::Animation::ChannelMapping::m_mappingType
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation14ChannelMapping13m_mappingTyp'
+        'e',
+        value.value,
+    )
 
   @overload(str)
   def setChannelName(self, channelName: str) -> None:

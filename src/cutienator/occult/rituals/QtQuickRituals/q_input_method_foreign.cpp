@@ -32,3 +32,25 @@ void ritual_ZN19QInputMethodForeignD1Ev(QInputMethodForeign *self) {
 }
 
 #endif  // QT_CONFIG(im)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(im)
+
+//  QInputMethodForeign::QInputMethodForeign()
+extern "C" Q_DECL_EXPORT
+QInputMethodForeign *ritual_ZN19QInputMethodForeignC1Ev() {
+  return new QInputMethodForeign();
+}
+
+//  QInputMethodForeign::QInputMethodForeign(const QInputMethodForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QInputMethodForeign *ritual_ZN19QInputMethodForeignC1ERKS_(
+    const QInputMethodForeign *other) {
+  return new QInputMethodForeign(*other);
+}
+
+#endif  // QT_CONFIG(im)

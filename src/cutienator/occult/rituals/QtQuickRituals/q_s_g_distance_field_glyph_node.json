@@ -74,6 +74,102 @@
     ],
     "ritual_own_ZN25QSGDistanceFieldGlyphNode7recycleEv": [
       "nothing", "address"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode15m_glyphNodeType": [
+      "int", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode15m_glyphNodeType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode7m_color": ["address", "address"],
+    "ritual_set_25QSGDistanceFieldGlyphNode7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode10m_baseLine": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode10m_baseLine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode9m_context": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode9m_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode10m_material": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode10m_material": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode18m_originalPosition": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode18m_originalPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode10m_position": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode8m_glyphs": ["address", "address"],
+    "ritual_set_25QSGDistanceFieldGlyphNode8m_glyphs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode13m_glyph_cache": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode13m_glyph_cache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode7m_style": ["int", "address"],
+    "ritual_set_25QSGDistanceFieldGlyphNode7m_style": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode12m_styleColor": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode12m_styleColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode18m_antialiasingMode": [
+      "int", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode18m_antialiasingMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode14m_boundingRect": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode14m_boundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode9m_texture": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode19m_renderTypeQuality": [
+      "int", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode19m_renderTypeQuality": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode15m_dirtyGeometry": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode15m_dirtyGeometry": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode15m_dirtyMaterial": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode15m_dirtyMaterial": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

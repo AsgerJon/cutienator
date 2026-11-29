@@ -2888,3 +2888,739 @@ bool ritual_take_QHeaderViewPrivate(
 
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+#include <QtCore/qsize.h>
+
+//  reads the data member int QHeaderViewPrivate::headerOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate12headerOffset(QHeaderViewPrivate *self) {
+  return self->headerOffset;
+}
+
+//  writes the data member int QHeaderViewPrivate::headerOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate12headerOffset(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->headerOffset = value;
+}
+
+//  reads the data member Qt::Orientation QHeaderViewPrivate::orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_18QHeaderViewPrivate11orientation(
+    QHeaderViewPrivate *self) {
+  return self->orientation;
+}
+
+//  writes the data member Qt::Orientation QHeaderViewPrivate::orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate11orientation(
+    QHeaderViewPrivate *self,
+    Qt::Orientation value) {
+  self->orientation = value;
+}
+
+//  reads the data member Qt::SortOrder
+//      QHeaderViewPrivate::sortIndicatorOrder
+extern "C" Q_DECL_EXPORT
+Qt::SortOrder ritual_get_18QHeaderViewPrivate18sortIndicatorOrder(
+    QHeaderViewPrivate *self) {
+  return self->sortIndicatorOrder;
+}
+
+//  writes the data member Qt::SortOrder
+//      QHeaderViewPrivate::sortIndicatorOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate18sortIndicatorOrder(
+    QHeaderViewPrivate *self,
+    Qt::SortOrder value) {
+  self->sortIndicatorOrder = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::sortIndicatorSection
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate20sortIndicatorSection(
+    QHeaderViewPrivate *self) {
+  return self->sortIndicatorSection;
+}
+
+//  writes the data member int QHeaderViewPrivate::sortIndicatorSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate20sortIndicatorSection(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->sortIndicatorSection = value;
+}
+
+//  reads the data member bool QHeaderViewPrivate::sortIndicatorShown
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QHeaderViewPrivate18sortIndicatorShown(
+    QHeaderViewPrivate *self) {
+  return self->sortIndicatorShown;
+}
+
+//  writes the data member bool QHeaderViewPrivate::sortIndicatorShown
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate18sortIndicatorShown(
+    QHeaderViewPrivate *self,
+    bool value) {
+  self->sortIndicatorShown = value;
+}
+
+//  reads the data member bool QHeaderViewPrivate::sortIndicatorClearable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QHeaderViewPrivate22sortIndicatorClearable(
+    QHeaderViewPrivate *self) {
+  return self->sortIndicatorClearable;
+}
+
+//  writes the data member bool QHeaderViewPrivate::sortIndicatorClearable
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate22sortIndicatorClearable(
+    QHeaderViewPrivate *self,
+    bool value) {
+  self->sortIndicatorClearable = value;
+}
+
+//  reads the data member QList<int> QHeaderViewPrivate::visualIndices
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_18QHeaderViewPrivate13visualIndices(
+    QHeaderViewPrivate *self) {
+  return &self->visualIndices;
+}
+
+//  writes the data member QList<int> QHeaderViewPrivate::visualIndices
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate13visualIndices(
+    QHeaderViewPrivate *self,
+    const QList<int> *value) {
+  self->visualIndices = *value;
+}
+
+//  reads the data member QList<int> QHeaderViewPrivate::logicalIndices
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_18QHeaderViewPrivate14logicalIndices(
+    QHeaderViewPrivate *self) {
+  return &self->logicalIndices;
+}
+
+//  writes the data member QList<int> QHeaderViewPrivate::logicalIndices
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate14logicalIndices(
+    QHeaderViewPrivate *self,
+    const QList<int> *value) {
+  self->logicalIndices = *value;
+}
+
+//  reads the data member QBitArray QHeaderViewPrivate::sectionSelected
+extern "C" Q_DECL_EXPORT
+QBitArray *ritual_get_18QHeaderViewPrivate15sectionSelected(
+    QHeaderViewPrivate *self) {
+  return &self->sectionSelected;
+}
+
+//  writes the data member QBitArray QHeaderViewPrivate::sectionSelected
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate15sectionSelected(
+    QHeaderViewPrivate *self,
+    const QBitArray *value) {
+  self->sectionSelected = *value;
+}
+
+//  reads the data member QSize QHeaderViewPrivate::cachedSizeHint
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_18QHeaderViewPrivate14cachedSizeHint(
+    QHeaderViewPrivate *self) {
+  return &self->cachedSizeHint;
+}
+
+//  writes the data member QSize QHeaderViewPrivate::cachedSizeHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate14cachedSizeHint(
+    QHeaderViewPrivate *self,
+    const QSize *value) {
+  self->cachedSizeHint = *value;
+}
+
+//  reads the data member int QHeaderViewPrivate::firstCascadingSection
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate21firstCascadingSection(
+    QHeaderViewPrivate *self) {
+  return self->firstCascadingSection;
+}
+
+//  writes the data member int QHeaderViewPrivate::firstCascadingSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate21firstCascadingSection(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->firstCascadingSection = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::lastCascadingSection
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate20lastCascadingSection(
+    QHeaderViewPrivate *self) {
+  return self->lastCascadingSection;
+}
+
+//  writes the data member int QHeaderViewPrivate::lastCascadingSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate20lastCascadingSection(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->lastCascadingSection = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::lastPos
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate7lastPos(QHeaderViewPrivate *self) {
+  return self->lastPos;
+}
+
+//  writes the data member int QHeaderViewPrivate::lastPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate7lastPos(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->lastPos = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::firstPos
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate8firstPos(QHeaderViewPrivate *self) {
+  return self->firstPos;
+}
+
+//  writes the data member int QHeaderViewPrivate::firstPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate8firstPos(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->firstPos = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::originalSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate12originalSize(QHeaderViewPrivate *self) {
+  return self->originalSize;
+}
+
+//  writes the data member int QHeaderViewPrivate::originalSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate12originalSize(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->originalSize = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::section
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate7section(QHeaderViewPrivate *self) {
+  return self->section;
+}
+
+//  writes the data member int QHeaderViewPrivate::section
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate7section(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->section = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::target
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate6target(QHeaderViewPrivate *self) {
+  return self->target;
+}
+
+//  writes the data member int QHeaderViewPrivate::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate6target(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->target = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::firstPressed
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate12firstPressed(QHeaderViewPrivate *self) {
+  return self->firstPressed;
+}
+
+//  writes the data member int QHeaderViewPrivate::firstPressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate12firstPressed(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->firstPressed = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::pressed
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate7pressed(QHeaderViewPrivate *self) {
+  return self->pressed;
+}
+
+//  writes the data member int QHeaderViewPrivate::pressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate7pressed(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->pressed = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::hover
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate5hover(QHeaderViewPrivate *self) {
+  return self->hover;
+}
+
+//  writes the data member int QHeaderViewPrivate::hover
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate5hover(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->hover = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::length
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate6length(QHeaderViewPrivate *self) {
+  return self->length;
+}
+
+//  writes the data member int QHeaderViewPrivate::length
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate6length(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->length = value;
+}
+
+//  reads the data member bool
+//      QHeaderViewPrivate::preventCursorChangeInSetOffset
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QHeaderViewPrivate30preventCursorChangeInSetOffset(
+    QHeaderViewPrivate *self) {
+  return self->preventCursorChangeInSetOffset;
+}
+
+//  writes the data member bool
+//      QHeaderViewPrivate::preventCursorChangeInSetOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate30preventCursorChangeInSetOffset(
+    QHeaderViewPrivate *self,
+    bool value) {
+  self->preventCursorChangeInSetOffset = value;
+}
+
+//  reads the data member bool QHeaderViewPrivate::movableSections
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QHeaderViewPrivate15movableSections(
+    QHeaderViewPrivate *self) {
+  return self->movableSections;
+}
+
+//  writes the data member bool QHeaderViewPrivate::movableSections
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate15movableSections(
+    QHeaderViewPrivate *self,
+    bool value) {
+  self->movableSections = value;
+}
+
+//  reads the data member bool QHeaderViewPrivate::clickableSections
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QHeaderViewPrivate17clickableSections(
+    QHeaderViewPrivate *self) {
+  return self->clickableSections;
+}
+
+//  writes the data member bool QHeaderViewPrivate::clickableSections
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate17clickableSections(
+    QHeaderViewPrivate *self,
+    bool value) {
+  self->clickableSections = value;
+}
+
+//  reads the data member bool QHeaderViewPrivate::highlightSelected
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QHeaderViewPrivate17highlightSelected(
+    QHeaderViewPrivate *self) {
+  return self->highlightSelected;
+}
+
+//  writes the data member bool QHeaderViewPrivate::highlightSelected
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate17highlightSelected(
+    QHeaderViewPrivate *self,
+    bool value) {
+  self->highlightSelected = value;
+}
+
+//  reads the data member bool QHeaderViewPrivate::stretchLastSection
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QHeaderViewPrivate18stretchLastSection(
+    QHeaderViewPrivate *self) {
+  return self->stretchLastSection;
+}
+
+//  writes the data member bool QHeaderViewPrivate::stretchLastSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate18stretchLastSection(
+    QHeaderViewPrivate *self,
+    bool value) {
+  self->stretchLastSection = value;
+}
+
+//  reads the data member bool QHeaderViewPrivate::cascadingResizing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QHeaderViewPrivate17cascadingResizing(
+    QHeaderViewPrivate *self) {
+  return self->cascadingResizing;
+}
+
+//  writes the data member bool QHeaderViewPrivate::cascadingResizing
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate17cascadingResizing(
+    QHeaderViewPrivate *self,
+    bool value) {
+  self->cascadingResizing = value;
+}
+
+//  reads the data member bool QHeaderViewPrivate::resizeRecursionBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QHeaderViewPrivate20resizeRecursionBlock(
+    QHeaderViewPrivate *self) {
+  return self->resizeRecursionBlock;
+}
+
+//  writes the data member bool QHeaderViewPrivate::resizeRecursionBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate20resizeRecursionBlock(
+    QHeaderViewPrivate *self,
+    bool value) {
+  self->resizeRecursionBlock = value;
+}
+
+//  reads the data member bool QHeaderViewPrivate::allowUserMoveOfSection0
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QHeaderViewPrivate23allowUserMoveOfSection0(
+    QHeaderViewPrivate *self) {
+  return self->allowUserMoveOfSection0;
+}
+
+//  writes the data member bool QHeaderViewPrivate::allowUserMoveOfSection0
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate23allowUserMoveOfSection0(
+    QHeaderViewPrivate *self,
+    bool value) {
+  self->allowUserMoveOfSection0 = value;
+}
+
+//  reads the data member bool QHeaderViewPrivate::customDefaultSectionSize
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QHeaderViewPrivate24customDefaultSectionSize(
+    QHeaderViewPrivate *self) {
+  return self->customDefaultSectionSize;
+}
+
+//  writes the data member bool QHeaderViewPrivate::customDefaultSectionSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate24customDefaultSectionSize(
+    QHeaderViewPrivate *self,
+    bool value) {
+  self->customDefaultSectionSize = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::stretchSections
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate15stretchSections(
+    QHeaderViewPrivate *self) {
+  return self->stretchSections;
+}
+
+//  writes the data member int QHeaderViewPrivate::stretchSections
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate15stretchSections(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->stretchSections = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::contentsSections
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate16contentsSections(
+    QHeaderViewPrivate *self) {
+  return self->contentsSections;
+}
+
+//  writes the data member int QHeaderViewPrivate::contentsSections
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate16contentsSections(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->contentsSections = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::defaultSectionSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate18defaultSectionSize(
+    QHeaderViewPrivate *self) {
+  return self->defaultSectionSize;
+}
+
+//  writes the data member int QHeaderViewPrivate::defaultSectionSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate18defaultSectionSize(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->defaultSectionSize = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::oldDefaultSectionSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate21oldDefaultSectionSize(
+    QHeaderViewPrivate *self) {
+  return self->oldDefaultSectionSize;
+}
+
+//  writes the data member int QHeaderViewPrivate::oldDefaultSectionSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate21oldDefaultSectionSize(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->oldDefaultSectionSize = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::minimumSectionSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate18minimumSectionSize(
+    QHeaderViewPrivate *self) {
+  return self->minimumSectionSize;
+}
+
+//  writes the data member int QHeaderViewPrivate::minimumSectionSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate18minimumSectionSize(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->minimumSectionSize = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::maximumSectionSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate18maximumSectionSize(
+    QHeaderViewPrivate *self) {
+  return self->maximumSectionSize;
+}
+
+//  writes the data member int QHeaderViewPrivate::maximumSectionSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate18maximumSectionSize(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->maximumSectionSize = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::lastSectionSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate15lastSectionSize(
+    QHeaderViewPrivate *self) {
+  return self->lastSectionSize;
+}
+
+//  writes the data member int QHeaderViewPrivate::lastSectionSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate15lastSectionSize(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->lastSectionSize = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::lastSectionLogicalIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate21lastSectionLogicalIdx(
+    QHeaderViewPrivate *self) {
+  return self->lastSectionLogicalIdx;
+}
+
+//  writes the data member int QHeaderViewPrivate::lastSectionLogicalIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate21lastSectionLogicalIdx(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->lastSectionLogicalIdx = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::sectionIndicatorOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate22sectionIndicatorOffset(
+    QHeaderViewPrivate *self) {
+  return self->sectionIndicatorOffset;
+}
+
+//  writes the data member int QHeaderViewPrivate::sectionIndicatorOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate22sectionIndicatorOffset(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->sectionIndicatorOffset = value;
+}
+
+//  reads the data member Qt::Alignment QHeaderViewPrivate::defaultAlignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate16defaultAlignment(
+    QHeaderViewPrivate *self) {
+  return static_cast<int>(self->defaultAlignment.toInt());
+}
+
+//  writes the data member Qt::Alignment QHeaderViewPrivate::defaultAlignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate16defaultAlignment(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->defaultAlignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+#if QT_CONFIG(label)
+//  reads the data member QLabel * QHeaderViewPrivate::sectionIndicator
+extern "C" Q_DECL_EXPORT
+QLabel *ritual_get_18QHeaderViewPrivate16sectionIndicator(
+    QHeaderViewPrivate *self) {
+  return self->sectionIndicator;
+}
+#endif  // QT_CONFIG(label)
+
+#if QT_CONFIG(label)
+//  writes the data member QLabel * QHeaderViewPrivate::sectionIndicator
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate16sectionIndicator(
+    QHeaderViewPrivate *self,
+    QLabel *value) {
+  self->sectionIndicator = value;
+}
+#endif  // QT_CONFIG(label)
+
+//  reads the data member QHeaderView::ResizeMode
+//      QHeaderViewPrivate::globalResizeMode
+extern "C" Q_DECL_EXPORT
+QHeaderView::ResizeMode ritual_get_18QHeaderViewPrivate16globalResizeMode(
+    QHeaderViewPrivate *self) {
+  return self->globalResizeMode;
+}
+
+//  writes the data member QHeaderView::ResizeMode
+//      QHeaderViewPrivate::globalResizeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate16globalResizeMode(
+    QHeaderViewPrivate *self,
+    QHeaderView::ResizeMode value) {
+  self->globalResizeMode = value;
+}
+
+//  reads the data member bool QHeaderViewPrivate::sectionStartposRecalc
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QHeaderViewPrivate21sectionStartposRecalc(
+    QHeaderViewPrivate *self) {
+  return self->sectionStartposRecalc;
+}
+
+//  writes the data member bool QHeaderViewPrivate::sectionStartposRecalc
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate21sectionStartposRecalc(
+    QHeaderViewPrivate *self,
+    bool value) {
+  self->sectionStartposRecalc = value;
+}
+
+//  reads the data member int QHeaderViewPrivate::resizeContentsPrecision
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QHeaderViewPrivate23resizeContentsPrecision(
+    QHeaderViewPrivate *self) {
+  return self->resizeContentsPrecision;
+}
+
+//  writes the data member int QHeaderViewPrivate::resizeContentsPrecision
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate23resizeContentsPrecision(
+    QHeaderViewPrivate *self,
+    int value) {
+  self->resizeContentsPrecision = value;
+}
+
+//  reads the data member QList<SectionItem> QHeaderViewPrivate::sectionItems
+extern "C" Q_DECL_EXPORT
+QList<QHeaderViewPrivate::SectionItem> *ritual_get_18QHeaderViewPrivate12sectionItems(
+    QHeaderViewPrivate *self) {
+  return &self->sectionItems;
+}
+
+//  writes the data member QList<SectionItem>
+//      QHeaderViewPrivate::sectionItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate12sectionItems(
+    QHeaderViewPrivate *self,
+    const QList<QHeaderViewPrivate::SectionItem> *value) {
+  self->sectionItems = *value;
+}
+
+//  reads the data member HeaderMode QHeaderViewPrivate::headerMode
+extern "C" Q_DECL_EXPORT
+HeaderMode ritual_get_18QHeaderViewPrivate10headerMode(
+    QHeaderViewPrivate *self) {
+  return self->headerMode;
+}
+
+//  writes the data member HeaderMode QHeaderViewPrivate::headerMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate10headerMode(
+    QHeaderViewPrivate *self,
+    HeaderMode value) {
+  self->headerMode = value;
+}
+
+//  reads the data member qsizetype
+//      QHeaderViewPrivate::countInNoSectionItemsMode
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_18QHeaderViewPrivate25countInNoSectionItemsMode(
+    QHeaderViewPrivate *self) {
+  return self->countInNoSectionItemsMode;
+}
+
+//  writes the data member qsizetype
+//      QHeaderViewPrivate::countInNoSectionItemsMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate25countInNoSectionItemsMode(
+    QHeaderViewPrivate *self,
+    qsizetype value) {
+  self->countInNoSectionItemsMode = value;
+}
+
+//  reads the data member QList<LayoutChangeItem>
+//      QHeaderViewPrivate::layoutChangePersistentSections
+extern "C" Q_DECL_EXPORT
+QList<QHeaderViewPrivate::LayoutChangeItem> *ritual_get_18QHeaderViewPrivate30layoutChangePersistentSections(
+    QHeaderViewPrivate *self) {
+  return &self->layoutChangePersistentSections;
+}
+
+//  writes the data member QList<LayoutChangeItem>
+//      QHeaderViewPrivate::layoutChangePersistentSections
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate30layoutChangePersistentSections(
+    QHeaderViewPrivate *self,
+    const QList<QHeaderViewPrivate::LayoutChangeItem> *value) {
+  self->layoutChangePersistentSections = *value;
+}
+
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(itemviews)

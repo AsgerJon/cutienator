@@ -13,6 +13,21 @@
     ],
     "ritual_ZN18QTextureGlyphCache24GlyphAndSubPixelPositionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QTextureGlyphCache24GlyphAndSubPixelPositionC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QTextureGlyphCache24GlyphAndSubPixelPosition5glyph": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QTextureGlyphCache24GlyphAndSubPixelPosition5glyph": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QTextureGlyphCache24GlyphAndSubPixelPosition16subPixelPosition": [
+      "address", "address"
+    ],
+    "ritual_set_18QTextureGlyphCache24GlyphAndSubPixelPosition16subPixelPosition": [
+      "nothing", "address", "address"
     ]
   }
 }

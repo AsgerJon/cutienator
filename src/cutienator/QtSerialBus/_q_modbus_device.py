@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -135,6 +135,19 @@ class QModbusDevice(QObject):
     ConnectingState = Kee[int](1)
     ConnectedState = Kee[int](2)
     ClosingState = Kee[int](3)
+
+  #  Qt's 'QList<QModbusDevice::IntermediateError>': the list of
+  #  QModbusDevice::IntermediateError, which 'QList[IntermediateError]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QModbusDevice::IntermediateError.
+  QList.createKind(
+      IntermediateError, 'enum',
+      make='ritual_list_make_QModbusDevice__IntermediateError',
+      add='ritual_list_add_QModbusDevice__IntermediateError',
+      size='ritual_list_size_QModbusDevice__IntermediateError',
+      at='ritual_list_at_QModbusDevice__IntermediateError',
+      drop='ritual_list_drop_QModbusDevice__IntermediateError',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

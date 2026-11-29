@@ -145,3 +145,24 @@ bool ritual_take_QNetworkReplyFileImplPrivate(
     void *call) {
   return static_cast<CuteQNetworkReplyFileImplPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QNetworkAccessManagerPrivate *
+//      QNetworkReplyFileImplPrivate::managerPrivate
+extern "C" Q_DECL_EXPORT
+QNetworkAccessManagerPrivate *ritual_get_28QNetworkReplyFileImplPrivate14managerPrivate(
+    QNetworkReplyFileImplPrivate *self) {
+  return self->managerPrivate;
+}
+
+//  writes the data member QNetworkAccessManagerPrivate *
+//      QNetworkReplyFileImplPrivate::managerPrivate
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkReplyFileImplPrivate14managerPrivate(
+    QNetworkReplyFileImplPrivate *self,
+    QNetworkAccessManagerPrivate *value) {
+  self->managerPrivate = value;
+}

@@ -22,6 +22,12 @@
     ],
     "ritual_drop_Qt3DAnimation_Animation_EvaluateBlendClipAnimatorJob__Qt3DAnimation_Animation_HBlendedClipAnimator": [
       "nothing", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation28EvaluateBlendClipAnimatorJob9m_handler": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation28EvaluateBlendClipAnimatorJob9m_handler": [
+      "nothing", "address", "address"
     ]
   }
 }

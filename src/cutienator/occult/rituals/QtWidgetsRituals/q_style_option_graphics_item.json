@@ -13,6 +13,21 @@
       "double", "address"
     ],
     "ritual_ZN24QStyleOptionGraphicsItemC1Ei": ["address", "int"],
-    "ritual_ZN24QStyleOptionGraphicsItemD1Ev": ["nothing", "address"]
+    "ritual_ZN24QStyleOptionGraphicsItemD1Ev": ["nothing", "address"],
+    "ritual_get_24QStyleOptionGraphicsItem11exposedRect": [
+      "address", "address"
+    ],
+    "ritual_set_24QStyleOptionGraphicsItem11exposedRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QStyleOptionGraphicsItem": ["address"],
+    "ritual_list_add_QStyleOptionGraphicsItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QStyleOptionGraphicsItem": ["long long", "address"],
+    "ritual_list_at_QStyleOptionGraphicsItem": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QStyleOptionGraphicsItem": ["nothing", "address"]
   }
 }

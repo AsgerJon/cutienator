@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,9 +55,13 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QGeoCameraTilesPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'updateMetadata', 'updateGeometry',
-  'createFrustum', 'frustumFootprint', 'clipFootprintToMap', 'get'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'createFrustum', 'frustumFootprint', 'clipFootprintToMap', 'get'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGeoCameraTilesPrivate that Python can read are attributes, 12 in all:
+  'm_pluginString', 'm_mapType', 'm_mapVersion', 'm_camera', 'm_screenSize',
+  'm_visibleArea', 'm_tileSize', 'm_intZoomLevel', 'm_sideLength',
+  'm_dirtyGeometry', 'm_dirtyMetadata', 'm_viewExpansion'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,7 +115,10 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QGeoCameraTilesPrivate::ClippedFootprint yet. It can
-    be made from Python, in 2 ways; see '__init__'.
+    be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QGeoCameraTilesPrivate::ClippedFootprint that Python can read are
+    attributes, 3 in all: 'left', 'mid', 'right'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -163,6 +173,15 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QGeoCameraTilesPrivate::ClippedFootprint,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    left = Field()
+    mid = Field()
+    right = Field()
 
     #  Virtual Variables
 
@@ -170,9 +189,117 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @left.GET
+    def _getLeft(self) -> QList[QDoubleVector3D]:
+      """
+      Reads Qt's data member 'PolygonVector
+      QGeoCameraTilesPrivate::ClippedFootprint::left' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QGeoCameraTilesPrivate::ClippedFootprint. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member PolygonVector
+      #      QGeoCameraTilesPrivate::ClippedFootprint::left
+      address = self.uglySide.call(
+          'ritual_get_22QGeoCameraTilesPrivate16ClippedFootprint4left',
+      )
+      from ..QtPositioning import QDoubleVector3D
+      return QList[QDoubleVector3D]._cuteInside(address, self)
+
+    @mid.GET
+    def _getMid(self) -> QList[QDoubleVector3D]:
+      """
+      Reads Qt's data member 'PolygonVector
+      QGeoCameraTilesPrivate::ClippedFootprint::mid' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QGeoCameraTilesPrivate::ClippedFootprint. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member PolygonVector
+      #      QGeoCameraTilesPrivate::ClippedFootprint::mid
+      address = self.uglySide.call(
+          'ritual_get_22QGeoCameraTilesPrivate16ClippedFootprint3mid',
+      )
+      from ..QtPositioning import QDoubleVector3D
+      return QList[QDoubleVector3D]._cuteInside(address, self)
+
+    @right.GET
+    def _getRight(self) -> QList[QDoubleVector3D]:
+      """
+      Reads Qt's data member 'PolygonVector
+      QGeoCameraTilesPrivate::ClippedFootprint::right' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QGeoCameraTilesPrivate::ClippedFootprint. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member PolygonVector
+      #      QGeoCameraTilesPrivate::ClippedFootprint::right
+      address = self.uglySide.call(
+          'ritual_get_22QGeoCameraTilesPrivate16ClippedFootprint5right',
+      )
+      from ..QtPositioning import QDoubleVector3D
+      return QList[QDoubleVector3D]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @left.SET
+    def _setLeft(self, value: QList[QDoubleVector3D]) -> None:
+      """
+      Writes Qt's data member 'PolygonVector
+      QGeoCameraTilesPrivate::ClippedFootprint::left'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtPositioning import QDoubleVector3D
+      if isinstance(value, (list, tuple)):
+        value = QList[QDoubleVector3D](value)
+      if not isinstance(value, QList[QDoubleVector3D]):
+        raise TypeException('left', value, QList[QDoubleVector3D])
+      #  writes the data member PolygonVector
+      #      QGeoCameraTilesPrivate::ClippedFootprint::left
+      self.uglySide.call(
+          'ritual_set_22QGeoCameraTilesPrivate16ClippedFootprint4left',
+          self._valueOf(value),
+      )
+
+    @mid.SET
+    def _setMid(self, value: QList[QDoubleVector3D]) -> None:
+      """
+      Writes Qt's data member 'PolygonVector
+      QGeoCameraTilesPrivate::ClippedFootprint::mid'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtPositioning import QDoubleVector3D
+      if isinstance(value, (list, tuple)):
+        value = QList[QDoubleVector3D](value)
+      if not isinstance(value, QList[QDoubleVector3D]):
+        raise TypeException('mid', value, QList[QDoubleVector3D])
+      #  writes the data member PolygonVector
+      #      QGeoCameraTilesPrivate::ClippedFootprint::mid
+      self.uglySide.call(
+          'ritual_set_22QGeoCameraTilesPrivate16ClippedFootprint3mid',
+          self._valueOf(value),
+      )
+
+    @right.SET
+    def _setRight(self, value: QList[QDoubleVector3D]) -> None:
+      """
+      Writes Qt's data member 'PolygonVector
+      QGeoCameraTilesPrivate::ClippedFootprint::right'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtPositioning import QDoubleVector3D
+      if isinstance(value, (list, tuple)):
+        value = QList[QDoubleVector3D](value)
+      if not isinstance(value, QList[QDoubleVector3D]):
+        raise TypeException('right', value, QList[QDoubleVector3D])
+      #  writes the data member PolygonVector
+      #      QGeoCameraTilesPrivate::ClippedFootprint::right
+      self.uglySide.call(
+          'ritual_set_22QGeoCameraTilesPrivate16ClippedFootprint5right',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +308,18 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ClippedFootprint:
+      """
+      Gives a new QGeoCameraTilesPrivate::ClippedFootprint made by Qt's copy
+      constructor: a C++ QGeoCameraTilesPrivate::ClippedFootprint of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QGeoCameraTilesPrivate.ClippedFootprint(self)
+
+    def __deepcopy__(self, memo: dict) -> ClippedFootprint:
+      """As '__copy__': C++ copies a QGeoCameraTilesPrivate::ClippedFootprint whole."""
+      return QGeoCameraTilesPrivate.ClippedFootprint(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,6 +389,35 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
               self._valueOf(right_),
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QGeoCameraTilesPrivate.ClippedFootprint,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGeoCameraTilesPrivate::ClippedFootprint::ClippedFootprint(const
+      QGeoCameraTilesPrivate::ClippedFootprint &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgeocameratilesprivate-clippedfootprint.html
+
+      Parameters
+      ----------
+
+      other : QGeoCameraTilesPrivate.ClippedFootprint
+        Passed on as a value: Qt reads the C++
+        QGeoCameraTilesPrivate::ClippedFootprint, which stays Python's own.
+      """
+      #  QGeoCameraTilesPrivate::ClippedFootprint::ClippedFootprint(const
+      #      QGeoCameraTilesPrivate::ClippedFootprint &other)
+      self._noteCreation(
+          QGeoCameraTilesPrivate.ClippedFootprint, lambda: Rituals.call(
+              'ritual_ZN22QGeoCameraTilesPrivate16ClippedFootprintC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,7 +453,7 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QGeoCameraTilesPrivate::TileMap that has a ritual
     and that Python can call so far, 1 name in all: 'add'. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -350,6 +518,18 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TileMap:
+      """
+      Gives a new QGeoCameraTilesPrivate::TileMap made by Qt's copy
+      constructor: a C++ QGeoCameraTilesPrivate::TileMap of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QGeoCameraTilesPrivate.TileMap(self)
+
+    def __deepcopy__(self, memo: dict) -> TileMap:
+      """As '__copy__': C++ copies a QGeoCameraTilesPrivate::TileMap whole."""
+      return QGeoCameraTilesPrivate.TileMap(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -368,6 +548,32 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QGeoCameraTilesPrivate.TileMap, lambda: Rituals.call(
               'ritual_ZN22QGeoCameraTilesPrivate7TileMapC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QGeoCameraTilesPrivate.TileMap) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGeoCameraTilesPrivate::TileMap::TileMap(const
+      QGeoCameraTilesPrivate::TileMap &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgeocameratilesprivate-tilemap.html#TileMap
+
+      Parameters
+      ----------
+
+      other : QGeoCameraTilesPrivate.TileMap
+        Passed on as a value: Qt reads the C++
+        QGeoCameraTilesPrivate::TileMap, which stays Python's own.
+      """
+      #  QGeoCameraTilesPrivate::TileMap::TileMap(const
+      #      QGeoCameraTilesPrivate::TileMap &other)
+      self._noteCreation(
+          QGeoCameraTilesPrivate.TileMap, lambda: Rituals.call(
+              'ritual_ZN22QGeoCameraTilesPrivate7TileMapC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,12 +673,169 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoCameraTilesPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_pluginString = Field()
+  m_mapType = Field()
+  m_mapVersion = Field()
+  m_camera = Field()
+  m_screenSize = Field()
+  m_visibleArea = Field()
+  m_tileSize = Field()
+  m_intZoomLevel = Field()
+  m_sideLength = Field()
+  m_dirtyGeometry = Field()
+  m_dirtyMetadata = Field()
+  m_viewExpansion = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pluginString.GET
+  def _getM_pluginString(self) -> str:
+    """
+    Reads Qt's data member 'QString QGeoCameraTilesPrivate::m_pluginString'.
+    """
+    #  reads the data member QString QGeoCameraTilesPrivate::m_pluginString
+    return self.uglySide.call(
+        'ritual_get_22QGeoCameraTilesPrivate14m_pluginString',
+    )
+
+  @m_mapType.GET
+  def _getM_mapType(self) -> QGeoMapType:
+    """
+    Reads Qt's data member 'QGeoMapType QGeoCameraTilesPrivate::m_mapType' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoCameraTilesPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QGeoMapType QGeoCameraTilesPrivate::m_mapType
+    address = self.uglySide.call(
+        'ritual_get_22QGeoCameraTilesPrivate9m_mapType',
+    )
+    from . import QGeoMapType
+    return QGeoMapType._cuteInside(address, self)
+
+  @m_mapVersion.GET
+  def _getM_mapVersion(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoCameraTilesPrivate::m_mapVersion'.
+    """
+    #  reads the data member int QGeoCameraTilesPrivate::m_mapVersion
+    return self.uglySide.call(
+        'ritual_get_22QGeoCameraTilesPrivate12m_mapVersion',
+    )
+
+  @m_camera.GET
+  def _getM_camera(self) -> QGeoCameraData:
+    """
+    Reads Qt's data member 'QGeoCameraData QGeoCameraTilesPrivate::m_camera'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoCameraTilesPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QGeoCameraData QGeoCameraTilesPrivate::m_camera
+    address = self.uglySide.call(
+        'ritual_get_22QGeoCameraTilesPrivate8m_camera',
+    )
+    from . import QGeoCameraData
+    return QGeoCameraData._cuteInside(address, self)
+
+  @m_screenSize.GET
+  def _getM_screenSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QGeoCameraTilesPrivate::m_screenSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoCameraTilesPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QGeoCameraTilesPrivate::m_screenSize
+    address = self.uglySide.call(
+        'ritual_get_22QGeoCameraTilesPrivate12m_screenSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_visibleArea.GET
+  def _getM_visibleArea(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QGeoCameraTilesPrivate::m_visibleArea' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoCameraTilesPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF QGeoCameraTilesPrivate::m_visibleArea
+    address = self.uglySide.call(
+        'ritual_get_22QGeoCameraTilesPrivate13m_visibleArea',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_tileSize.GET
+  def _getM_tileSize(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoCameraTilesPrivate::m_tileSize'.
+    """
+    #  reads the data member int QGeoCameraTilesPrivate::m_tileSize
+    return self.uglySide.call(
+        'ritual_get_22QGeoCameraTilesPrivate10m_tileSize',
+    )
+
+  @m_intZoomLevel.GET
+  def _getM_intZoomLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoCameraTilesPrivate::m_intZoomLevel'.
+    """
+    #  reads the data member int QGeoCameraTilesPrivate::m_intZoomLevel
+    return self.uglySide.call(
+        'ritual_get_22QGeoCameraTilesPrivate14m_intZoomLevel',
+    )
+
+  @m_sideLength.GET
+  def _getM_sideLength(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoCameraTilesPrivate::m_sideLength'.
+    """
+    #  reads the data member int QGeoCameraTilesPrivate::m_sideLength
+    return self.uglySide.call(
+        'ritual_get_22QGeoCameraTilesPrivate12m_sideLength',
+    )
+
+  @m_dirtyGeometry.GET
+  def _getM_dirtyGeometry(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoCameraTilesPrivate::m_dirtyGeometry'.
+    """
+    #  reads the data member bool QGeoCameraTilesPrivate::m_dirtyGeometry
+    return self.uglySide.call(
+        'ritual_get_22QGeoCameraTilesPrivate15m_dirtyGeometry',
+    )
+
+  @m_dirtyMetadata.GET
+  def _getM_dirtyMetadata(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoCameraTilesPrivate::m_dirtyMetadata'.
+    """
+    #  reads the data member bool QGeoCameraTilesPrivate::m_dirtyMetadata
+    return self.uglySide.call(
+        'ritual_get_22QGeoCameraTilesPrivate15m_dirtyMetadata',
+    )
+
+  @m_viewExpansion.GET
+  def _getM_viewExpansion(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoCameraTilesPrivate::m_viewExpansion'.
+    """
+    #  reads the data member double QGeoCameraTilesPrivate::m_viewExpansion
+    return self.uglySide.call(
+        'ritual_get_22QGeoCameraTilesPrivate15m_viewExpansion',
+    )
 
   @overload(float)
   def createFrustum(self, viewExpansion: float) -> Frustum:
@@ -575,6 +938,170 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_pluginString.SET
+  def _setM_pluginString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QGeoCameraTilesPrivate::m_pluginString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_pluginString', value, str)
+    #  writes the data member QString QGeoCameraTilesPrivate::m_pluginString
+    self.uglySide.call(
+        'ritual_set_22QGeoCameraTilesPrivate14m_pluginString', value,
+    )
+
+  @m_mapType.SET
+  def _setM_mapType(self, value: QGeoMapType) -> None:
+    """
+    Writes Qt's data member 'QGeoMapType QGeoCameraTilesPrivate::m_mapType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGeoMapType
+    if not isinstance(value, QGeoMapType):
+      raise TypeException('m_mapType', value, QGeoMapType)
+    #  writes the data member QGeoMapType QGeoCameraTilesPrivate::m_mapType
+    self.uglySide.call(
+        'ritual_set_22QGeoCameraTilesPrivate9m_mapType',
+        self._valueOf(value),
+    )
+
+  @m_mapVersion.SET
+  def _setM_mapVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoCameraTilesPrivate::m_mapVersion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mapVersion', value, int)
+    #  writes the data member int QGeoCameraTilesPrivate::m_mapVersion
+    self.uglySide.call(
+        'ritual_set_22QGeoCameraTilesPrivate12m_mapVersion', value,
+    )
+
+  @m_camera.SET
+  def _setM_camera(self, value: QGeoCameraData) -> None:
+    """
+    Writes Qt's data member 'QGeoCameraData
+    QGeoCameraTilesPrivate::m_camera'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGeoCameraData
+    if not isinstance(value, QGeoCameraData):
+      raise TypeException('m_camera', value, QGeoCameraData)
+    #  writes the data member QGeoCameraData QGeoCameraTilesPrivate::m_camera
+    self.uglySide.call(
+        'ritual_set_22QGeoCameraTilesPrivate8m_camera', self._valueOf(value),
+    )
+
+  @m_screenSize.SET
+  def _setM_screenSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QGeoCameraTilesPrivate::m_screenSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_screenSize', value, QSize)
+    #  writes the data member QSize QGeoCameraTilesPrivate::m_screenSize
+    self.uglySide.call(
+        'ritual_set_22QGeoCameraTilesPrivate12m_screenSize',
+        self._valueOf(value),
+    )
+
+  @m_visibleArea.SET
+  def _setM_visibleArea(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QGeoCameraTilesPrivate::m_visibleArea'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_visibleArea', value, QRectF)
+    #  writes the data member QRectF QGeoCameraTilesPrivate::m_visibleArea
+    self.uglySide.call(
+        'ritual_set_22QGeoCameraTilesPrivate13m_visibleArea',
+        self._valueOf(value),
+    )
+
+  @m_tileSize.SET
+  def _setM_tileSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoCameraTilesPrivate::m_tileSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tileSize', value, int)
+    #  writes the data member int QGeoCameraTilesPrivate::m_tileSize
+    self.uglySide.call(
+        'ritual_set_22QGeoCameraTilesPrivate10m_tileSize', value,
+    )
+
+  @m_intZoomLevel.SET
+  def _setM_intZoomLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoCameraTilesPrivate::m_intZoomLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_intZoomLevel', value, int)
+    #  writes the data member int QGeoCameraTilesPrivate::m_intZoomLevel
+    self.uglySide.call(
+        'ritual_set_22QGeoCameraTilesPrivate14m_intZoomLevel', value,
+    )
+
+  @m_sideLength.SET
+  def _setM_sideLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoCameraTilesPrivate::m_sideLength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sideLength', value, int)
+    #  writes the data member int QGeoCameraTilesPrivate::m_sideLength
+    self.uglySide.call(
+        'ritual_set_22QGeoCameraTilesPrivate12m_sideLength', value,
+    )
+
+  @m_dirtyGeometry.SET
+  def _setM_dirtyGeometry(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoCameraTilesPrivate::m_dirtyGeometry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirtyGeometry', value, bool)
+    #  writes the data member bool QGeoCameraTilesPrivate::m_dirtyGeometry
+    self.uglySide.call(
+        'ritual_set_22QGeoCameraTilesPrivate15m_dirtyGeometry', value,
+    )
+
+  @m_dirtyMetadata.SET
+  def _setM_dirtyMetadata(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoCameraTilesPrivate::m_dirtyMetadata'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirtyMetadata', value, bool)
+    #  writes the data member bool QGeoCameraTilesPrivate::m_dirtyMetadata
+    self.uglySide.call(
+        'ritual_set_22QGeoCameraTilesPrivate15m_dirtyMetadata', value,
+    )
+
+  @m_viewExpansion.SET
+  def _setM_viewExpansion(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoCameraTilesPrivate::m_viewExpansion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_viewExpansion', value, int, float)
+    #  writes the data member double QGeoCameraTilesPrivate::m_viewExpansion
+    self.uglySide.call(
+        'ritual_set_22QGeoCameraTilesPrivate15m_viewExpansion', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -583,9 +1110,59 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoCameraTilesPrivate:
+    """
+    Gives a new QGeoCameraTilesPrivate made by Qt's copy constructor: a C++
+    QGeoCameraTilesPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGeoCameraTilesPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoCameraTilesPrivate:
+    """As '__copy__': C++ copies a QGeoCameraTilesPrivate whole."""
+    return QGeoCameraTilesPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoCameraTilesPrivate::QGeoCameraTilesPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeocameratilesprivate.html#QGeoCameraTilesPrivate
+    """
+    #  QGeoCameraTilesPrivate::QGeoCameraTilesPrivate()
+    self._noteCreation(QGeoCameraTilesPrivate, lambda: Rituals.call(
+        'ritual_ZN22QGeoCameraTilesPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoCameraTilesPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoCameraTilesPrivate::QGeoCameraTilesPrivate(const
+    QGeoCameraTilesPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeocameratilesprivate.html#QGeoCameraTilesPrivate
+
+    Parameters
+    ----------
+
+    other : QGeoCameraTilesPrivate
+      Passed on as a value: Qt reads the C++ QGeoCameraTilesPrivate, which
+      stays Python's own.
+    """
+    #  QGeoCameraTilesPrivate::QGeoCameraTilesPrivate(const
+    #      QGeoCameraTilesPrivate &other)
+    self._noteCreation(QGeoCameraTilesPrivate, lambda: Rituals.call(
+        'ritual_ZN22QGeoCameraTilesPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

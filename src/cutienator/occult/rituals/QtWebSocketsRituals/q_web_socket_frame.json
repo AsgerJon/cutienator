@@ -53,6 +53,49 @@
       "nothing", "address", "int", "text"
     ],
     "ritual_ZN15QWebSocketFrame13checkValidityEv": ["bool", "address"],
-    "ritual_ZN15QWebSocketFrameD1Ev": ["nothing", "address"]
+    "ritual_ZN15QWebSocketFrameD1Ev": ["nothing", "address"],
+    "ritual_ZN15QWebSocketFrameC1ERKS_": ["address", "address"],
+    "ritual_get_15QWebSocketFrame13m_closeReason": ["text", "address"],
+    "ritual_set_15QWebSocketFrame13m_closeReason": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QWebSocketFrame9m_payload": ["address", "address"],
+    "ritual_set_15QWebSocketFrame9m_payload": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QWebSocketFrame8m_length": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_15QWebSocketFrame8m_length": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_15QWebSocketFrame6m_mask": ["unsigned int", "address"],
+    "ritual_set_15QWebSocketFrame6m_mask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QWebSocketFrame11m_closeCode": ["int", "address"],
+    "ritual_set_15QWebSocketFrame11m_closeCode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QWebSocketFrame8m_opCode": ["int", "address"],
+    "ritual_set_15QWebSocketFrame8m_opCode": ["nothing", "address", "int"],
+    "ritual_get_15QWebSocketFrame14m_isFinalFrame": ["bool", "address"],
+    "ritual_set_15QWebSocketFrame14m_isFinalFrame": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QWebSocketFrame6m_rsv1": ["bool", "address"],
+    "ritual_set_15QWebSocketFrame6m_rsv1": ["nothing", "address", "bool"],
+    "ritual_get_15QWebSocketFrame6m_rsv2": ["bool", "address"],
+    "ritual_set_15QWebSocketFrame6m_rsv2": ["nothing", "address", "bool"],
+    "ritual_get_15QWebSocketFrame6m_rsv3": ["bool", "address"],
+    "ritual_set_15QWebSocketFrame6m_rsv3": ["nothing", "address", "bool"],
+    "ritual_get_15QWebSocketFrame9m_isValid": ["bool", "address"],
+    "ritual_set_15QWebSocketFrame9m_isValid": ["nothing", "address", "bool"],
+    "ritual_get_15QWebSocketFrame21m_maxAllowedFrameSize": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_15QWebSocketFrame21m_maxAllowedFrameSize": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

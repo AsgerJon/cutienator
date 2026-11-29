@@ -830,3 +830,28 @@ void ritual_drop_QAccessibleWidget__QList_std_pair_QAccessibleInterface_QAccessi
 
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+
+//  reads the data member QAccessibleWidgetPrivate * QAccessibleWidget::d
+extern "C" Q_DECL_EXPORT
+QAccessibleWidgetPrivate *ritual_get_17QAccessibleWidget1d(
+    QAccessibleWidget *self) {
+  return self->d;
+}
+
+//  writes the data member QAccessibleWidgetPrivate * QAccessibleWidget::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QAccessibleWidget1d(
+    QAccessibleWidget *self,
+    QAccessibleWidgetPrivate *value) {
+  self->d = value;
+}
+
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(accessibility)

@@ -213,3 +213,101 @@ QDropEvent *ritual_own_ZNK10QDropEvent5cloneEv(const QDropEvent *self) {
 }
 
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(draganddrop)
+
+//  reads the data member QPointF QDropEvent::m_pos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_10QDropEvent5m_pos(QDropEvent *self) {
+  return &self->m_pos;
+}
+
+//  writes the data member QPointF QDropEvent::m_pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QDropEvent5m_pos(QDropEvent *self, const QPointF *value) {
+  self->m_pos = *value;
+}
+
+//  reads the data member Qt::MouseButtons QDropEvent::m_mouseState
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QDropEvent12m_mouseState(QDropEvent *self) {
+  return static_cast<int>(self->m_mouseState.toInt());
+}
+
+//  writes the data member Qt::MouseButtons QDropEvent::m_mouseState
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QDropEvent12m_mouseState(QDropEvent *self, int value) {
+  self->m_mouseState = QFlags<Qt::MouseButton>::fromInt(value);
+}
+
+//  reads the data member Qt::KeyboardModifiers QDropEvent::m_modState
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QDropEvent10m_modState(QDropEvent *self) {
+  return static_cast<int>(self->m_modState.toInt());
+}
+
+//  writes the data member Qt::KeyboardModifiers QDropEvent::m_modState
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QDropEvent10m_modState(QDropEvent *self, int value) {
+  self->m_modState = QFlags<Qt::KeyboardModifier>::fromInt(value);
+}
+
+//  reads the data member Qt::DropActions QDropEvent::m_actions
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QDropEvent9m_actions(QDropEvent *self) {
+  return static_cast<int>(self->m_actions.toInt());
+}
+
+//  writes the data member Qt::DropActions QDropEvent::m_actions
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QDropEvent9m_actions(QDropEvent *self, int value) {
+  self->m_actions = QFlags<Qt::DropAction>::fromInt(value);
+}
+
+//  reads the data member Qt::DropAction QDropEvent::m_dropAction
+extern "C" Q_DECL_EXPORT
+Qt::DropAction ritual_get_10QDropEvent12m_dropAction(QDropEvent *self) {
+  return self->m_dropAction;
+}
+
+//  writes the data member Qt::DropAction QDropEvent::m_dropAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QDropEvent12m_dropAction(
+    QDropEvent *self,
+    Qt::DropAction value) {
+  self->m_dropAction = value;
+}
+
+//  reads the data member Qt::DropAction QDropEvent::m_defaultAction
+extern "C" Q_DECL_EXPORT
+Qt::DropAction ritual_get_10QDropEvent15m_defaultAction(QDropEvent *self) {
+  return self->m_defaultAction;
+}
+
+//  writes the data member Qt::DropAction QDropEvent::m_defaultAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QDropEvent15m_defaultAction(
+    QDropEvent *self,
+    Qt::DropAction value) {
+  self->m_defaultAction = value;
+}
+
+//  reads the data member const QMimeData * QDropEvent::m_data
+extern "C" Q_DECL_EXPORT
+const QMimeData *ritual_get_10QDropEvent6m_data(QDropEvent *self) {
+  return self->m_data;
+}
+
+//  writes the data member const QMimeData * QDropEvent::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QDropEvent6m_data(
+    QDropEvent *self,
+    const QMimeData *value) {
+  self->m_data = value;
+}
+
+#endif  // QT_CONFIG(draganddrop)

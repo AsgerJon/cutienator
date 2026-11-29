@@ -26,6 +26,12 @@
     ],
     "ritual_ZN27QQStyleKitStyleAndThemeBase15palettesChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_27QQStyleKitStyleAndThemeBase17m_styleVariations": [
+      "address", "address"
+    ],
+    "ritual_set_27QQStyleKitStyleAndThemeBase17m_styleVariations": [
+      "nothing", "address", "address"
     ]
   }
 }

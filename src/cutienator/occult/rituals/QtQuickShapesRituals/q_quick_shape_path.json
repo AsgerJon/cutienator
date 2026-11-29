@@ -129,6 +129,11 @@
     "ritual_ZN15QQuickShapePath6d_funcEv": ["address", "address"],
     "ritual_ZNK15QQuickShapePath6d_funcEv": ["address", "address"],
     "ritual_take_QQuickShapePath": ["bool", "address", "chars", "address"],
-    "ritual_drop_QQuickShapePath__QList_qreal": ["nothing", "address"]
+    "ritual_drop_QQuickShapePath__QList_qreal": ["nothing", "address"],
+    "ritual_list_make_QQuickShapePath_ptr": ["address"],
+    "ritual_list_add_QQuickShapePath_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QQuickShapePath_ptr": ["long long", "address"],
+    "ritual_list_at_QQuickShapePath_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QQuickShapePath_ptr": ["nothing", "address"]
   }
 }

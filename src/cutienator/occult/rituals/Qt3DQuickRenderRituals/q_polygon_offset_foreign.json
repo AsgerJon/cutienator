@@ -8,6 +8,8 @@
     "ritual_ZN21QPolygonOffsetForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QPolygonOffsetForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN21QPolygonOffsetForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN21QPolygonOffsetForeignC1Ev": ["address"],
+    "ritual_ZN21QPolygonOffsetForeignC1ERKS_": ["address", "address"]
   }
 }

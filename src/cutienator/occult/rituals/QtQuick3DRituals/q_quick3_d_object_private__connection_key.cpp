@@ -21,3 +21,38 @@ void ritual_ZN21QQuick3DObjectPrivate13ConnectionKeyD1Ev(
     QQuick3DObjectPrivate::ConnectionKey *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DObjectPrivate::ConnectionKey::ConnectionKey()
+extern "C" Q_DECL_EXPORT
+QQuick3DObjectPrivate::ConnectionKey *ritual_ZN21QQuick3DObjectPrivate13ConnectionKeyC1Ev() {
+  return new QQuick3DObjectPrivate::ConnectionKey();
+}
+
+//  QQuick3DObjectPrivate::ConnectionKey::ConnectionKey(const
+//      QQuick3DObjectPrivate::ConnectionKey &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DObjectPrivate::ConnectionKey *ritual_ZN21QQuick3DObjectPrivate13ConnectionKeyC1ERKS0_(
+    const QQuick3DObjectPrivate::ConnectionKey *other) {
+  return new QQuick3DObjectPrivate::ConnectionKey(*other);
+}
+
+//  reads the data member QObject *
+//      QQuick3DObjectPrivate::ConnectionKey::context
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_21QQuick3DObjectPrivate13ConnectionKey7context(
+    QQuick3DObjectPrivate::ConnectionKey *self) {
+  return self->context;
+}
+
+//  writes the data member QObject *
+//      QQuick3DObjectPrivate::ConnectionKey::context
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate13ConnectionKey7context(
+    QQuick3DObjectPrivate::ConnectionKey *self,
+    QObject *value) {
+  self->context = value;
+}

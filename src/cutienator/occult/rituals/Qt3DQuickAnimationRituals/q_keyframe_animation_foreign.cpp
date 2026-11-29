@@ -27,3 +27,21 @@ void ritual_ZN25QKeyframeAnimationForeignD1Ev(
     QKeyframeAnimationForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QKeyframeAnimationForeign::QKeyframeAnimationForeign()
+extern "C" Q_DECL_EXPORT
+QKeyframeAnimationForeign *ritual_ZN25QKeyframeAnimationForeignC1Ev() {
+  return new QKeyframeAnimationForeign();
+}
+
+//  QKeyframeAnimationForeign::QKeyframeAnimationForeign(const
+//      QKeyframeAnimationForeign &other)
+extern "C" Q_DECL_EXPORT
+QKeyframeAnimationForeign *ritual_ZN25QKeyframeAnimationForeignC1ERKS_(
+    const QKeyframeAnimationForeign *other) {
+  return new QKeyframeAnimationForeign(*other);
+}

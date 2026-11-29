@@ -206,6 +206,17 @@ class QSqlError(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSqlError:
+    """
+    Gives a new QSqlError made by Qt's copy constructor: a C++ QSqlError of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QSqlError(self)
+
+  def __deepcopy__(self, memo: dict) -> QSqlError:
+    """As '__copy__': C++ copies a QSqlError whole."""
+    return QSqlError(self)
+
   @overload(THIS)
   def __eq__(self, other: QSqlError) -> bool:
     """

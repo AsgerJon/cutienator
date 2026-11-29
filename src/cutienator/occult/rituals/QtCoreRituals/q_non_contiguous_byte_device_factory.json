@@ -29,6 +29,10 @@
     "ritual_ZN31QNonContiguousByteDeviceFactoryD1Ev": ["nothing", "address"],
     "ritual_drop_QNonContiguousByteDeviceFactory__std_shared_ptr_QNonContiguousByteDevice": [
       "nothing", "address"
+    ],
+    "ritual_ZN31QNonContiguousByteDeviceFactoryC1Ev": ["address"],
+    "ritual_ZN31QNonContiguousByteDeviceFactoryC1ERKS_": [
+      "address", "address"
     ]
   }
 }

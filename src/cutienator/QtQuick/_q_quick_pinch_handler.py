@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -64,7 +66,10 @@ class QQuickPinchHandler(QQuickMultiPointHandler):
   'maximumScaleChanged', 'minimumRotationChanged', 'maximumRotationChanged',
   'updated', 'scaleChanged', 'rotationChanged', 'translationChanged',
   'wantsPointerEvent', 'onActiveChanged', 'handlePointerEventImpl'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickPinchHandler that Python can read are attributes, 3 in all:
+  'm_startDistance', 'm_accumulatedStartCentroidDistance',
+  'm_startTargetPos'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +160,58 @@ class QQuickPinchHandler(QQuickMultiPointHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPinchHandler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_startDistance = Field()
+  m_accumulatedStartCentroidDistance = Field()
+  m_startTargetPos = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_startDistance.GET
+  def _getM_startDistance(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPinchHandler::m_startDistance'.
+    """
+    #  reads the data member qreal QQuickPinchHandler::m_startDistance
+    return self.uglySide.call(
+        'ritual_get_18QQuickPinchHandler15m_startDistance',
+    )
+
+  @m_accumulatedStartCentroidDistance.GET
+  def _getM_accumulatedStartCentroidDistance(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickPinchHandler::m_accumulatedStartCentroidDistance'.
+    """
+    #  reads the data member qreal
+    #      QQuickPinchHandler::m_accumulatedStartCentroidDistance
+    return self.uglySide.call(
+        'ritual_get_18QQuickPinchHandler34m_accumulatedStartCentroidDistanc'
+        'e',
+    )
+
+  @m_startTargetPos.GET
+  def _getM_startTargetPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickPinchHandler::m_startTargetPos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPinchHandler. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuickPinchHandler::m_startTargetPos
+    address = self.uglySide.call(
+        'ritual_get_18QQuickPinchHandler16m_startTargetPos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -359,6 +410,52 @@ class QQuickPinchHandler(QQuickMultiPointHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_startDistance.SET
+  def _setM_startDistance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPinchHandler::m_startDistance'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_startDistance', value, int, float)
+    #  writes the data member qreal QQuickPinchHandler::m_startDistance
+    self.uglySide.call(
+        'ritual_set_18QQuickPinchHandler15m_startDistance', value,
+    )
+
+  @m_accumulatedStartCentroidDistance.SET
+  def _setM_accumulatedStartCentroidDistance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickPinchHandler::m_accumulatedStartCentroidDistance'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException(
+          'm_accumulatedStartCentroidDistance', value, int, float)
+    #  writes the data member qreal
+    #      QQuickPinchHandler::m_accumulatedStartCentroidDistance
+    self.uglySide.call(
+        'ritual_set_18QQuickPinchHandler34m_accumulatedStartCentroidDistanc'
+        'e',
+        value,
+    )
+
+  @m_startTargetPos.SET
+  def _setM_startTargetPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickPinchHandler::m_startTargetPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_startTargetPos', value, QPointF)
+    #  writes the data member QPointF QQuickPinchHandler::m_startTargetPos
+    self.uglySide.call(
+        'ritual_set_18QQuickPinchHandler16m_startTargetPos',
+        self._valueOf(value, 'QPointF'),
+    )
 
   @overload(QPointF)
   def setPersistentTranslation(self, trans: QPointF) -> None:

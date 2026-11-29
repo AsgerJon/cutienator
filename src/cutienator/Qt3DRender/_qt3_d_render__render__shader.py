@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,7 +57,10 @@ class Shader(Qt3DRender.Render.BackendNode):
   'syncFromFrontEnd', 'log', 'status', 'setFormat', 'format', 'isDirty',
   'unsetDirty', 'requiresFrontendSync', 'unsetRequiresFrontendSync',
   'setLog', 'setStatus', 'initializeFromReference', 'requestCacheRebuild'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::Shader that Python can read are attributes, 5 in all:
+  'm_log', 'm_requiresFrontendSync', 'm_status', 'm_format', 'm_dirty'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +109,76 @@ class Shader(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::Shader, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_log = Field()
+  m_requiresFrontendSync = Field()
+  m_status = Field()
+  m_format = Field()
+  m_dirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_log.GET
+  def _getM_log(self) -> str:
+    """
+    Reads Qt's data member 'QString Qt3DRender::Render::Shader::m_log'.
+    """
+    #  reads the data member QString Qt3DRender::Render::Shader::m_log
+    return self.uglySide.call('ritual_get_10Qt3DRender6Render6Shader5m_log')
+
+  @m_requiresFrontendSync.GET
+  def _getM_requiresFrontendSync(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::Shader::m_requiresFrontendSync'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::Shader::m_requiresFrontendSync
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Shader22m_requiresFrontendSync',
+    )
+
+  @m_status.GET
+  def _getM_status(self) -> Qt3DRender.QShaderProgram.Status:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderProgram::Status
+    Qt3DRender::Render::Shader::m_status'.
+    """
+    #  reads the data member QShaderProgram::Status
+    #      Qt3DRender::Render::Shader::m_status
+    return Qt3DRender.QShaderProgram.Status(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Shader8m_status',
+    ))
+
+  @m_format.GET
+  def _getM_format(self) -> Qt3DRender.QShaderProgram.Format:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderProgram::Format
+    Qt3DRender::Render::Shader::m_format'.
+    """
+    #  reads the data member QShaderProgram::Format
+    #      Qt3DRender::Render::Shader::m_format
+    return Qt3DRender.QShaderProgram.Format(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Shader8m_format',
+    ))
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DRender::Render::Shader::m_dirty'.
+    """
+    #  reads the data member bool Qt3DRender::Render::Shader::m_dirty
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Shader7m_dirty',
+    )
 
   def log(self) -> str:
     """
@@ -196,6 +265,78 @@ class Shader(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_log.SET
+  def _setM_log(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString Qt3DRender::Render::Shader::m_log'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_log', value, str)
+    #  writes the data member QString Qt3DRender::Render::Shader::m_log
+    self.uglySide.call('ritual_set_10Qt3DRender6Render6Shader5m_log', value)
+
+  @m_requiresFrontendSync.SET
+  def _setM_requiresFrontendSync(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::Shader::m_requiresFrontendSync'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_requiresFrontendSync', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::Shader::m_requiresFrontendSync
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render6Shader22m_requiresFrontendSync',
+        value,
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: Qt3DRender.QShaderProgram.Status) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderProgram::Status
+    Qt3DRender::Render::Shader::m_status'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QShaderProgram.Status):
+      raise TypeException(
+          'm_status', value, Qt3DRender.QShaderProgram.Status)
+    #  writes the data member QShaderProgram::Status
+    #      Qt3DRender::Render::Shader::m_status
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render6Shader8m_status', value.value,
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: Qt3DRender.QShaderProgram.Format) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderProgram::Format
+    Qt3DRender::Render::Shader::m_format'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QShaderProgram.Format):
+      raise TypeException(
+          'm_format', value, Qt3DRender.QShaderProgram.Format)
+    #  writes the data member QShaderProgram::Format
+    #      Qt3DRender::Render::Shader::m_format
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render6Shader8m_format', value.value,
+    )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DRender::Render::Shader::m_dirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool Qt3DRender::Render::Shader::m_dirty
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render6Shader7m_dirty', value,
+    )
 
   @overload(Qt3DRender.QShaderProgram.ShaderType, QByteArray)
   def setShaderCode(

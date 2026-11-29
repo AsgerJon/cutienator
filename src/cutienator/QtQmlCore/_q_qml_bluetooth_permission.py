@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..occult import Rituals
 from ..QtCore import Qt, QBluetoothPermission, QObject
 
@@ -37,7 +40,9 @@ class QQmlBluetoothPermission(QObject):
   Every function of Qt's QQmlBluetoothPermission that has a ritual and that
   Python can call so far, 4 names in all: 'metaObject', 'status',
   'qmlExtendedNamespace', 'communicationModes'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QQmlBluetoothPermission that Python can read are
+  attributes, 1 in all: 'm_permission'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,7 +57,7 @@ class QQmlBluetoothPermission(QObject):
   What has no ritual
   ------------------
 
-  7 of the 14 functions Qt declares: 3 leans on 'QQmlBluetoothPermission; 2
+  8 of the 15 functions Qt declares: 4 leans on 'QQmlBluetoothPermission; 2
   not a gap; 2 cannot be called and cannot be called through the meta-object
   and cannot be copied.
 
@@ -71,9 +76,9 @@ class QQmlBluetoothPermission(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlBluetoothPermission that has no cute function yet,
-    'communicationModesChanged', 'request', 'setCommunicationModes',
-    'statusChanged', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    '__init__', 'communicationModesChanged', 'request',
+    'setCommunicationModes', 'statusChanged', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -121,12 +126,33 @@ class QQmlBluetoothPermission(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlBluetoothPermission, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_permission = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_permission.GET
+  def _getM_permission(self) -> QBluetoothPermission:
+    """
+    Reads Qt's data member 'QBluetoothPermission
+    QQmlBluetoothPermission::m_permission' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlBluetoothPermission. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBluetoothPermission
+    #      QQmlBluetoothPermission::m_permission
+    address = self.uglySide.call(
+        'ritual_get_23QQmlBluetoothPermission12m_permission',
+    )
+    return QBluetoothPermission._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -195,6 +221,22 @@ class QQmlBluetoothPermission(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_permission.SET
+  def _setM_permission(self, value: QBluetoothPermission) -> None:
+    """
+    Writes Qt's data member 'QBluetoothPermission
+    QQmlBluetoothPermission::m_permission'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QBluetoothPermission):
+      raise TypeException('m_permission', value, QBluetoothPermission)
+    #  writes the data member QBluetoothPermission
+    #      QQmlBluetoothPermission::m_permission
+    self.uglySide.call(
+        'ritual_set_23QQmlBluetoothPermission12m_permission',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +248,21 @@ class QQmlBluetoothPermission(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQmlBluetoothPermission::QQmlBluetoothPermission()': leans on
+    'QQmlBluetoothPermission::qt_metacall(QMetaObject::Call, int, void**)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQmlBluetoothPermission.__init__' has no cute function yet. Qt's "
+        "'QQmlBluetoothPermission::QQmlBluetoothPermission()': leans on "
+        "'QQmlBluetoothPermission::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

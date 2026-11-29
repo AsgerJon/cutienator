@@ -15,8 +15,11 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -78,7 +81,7 @@ class QRhiVulkan(QRhiImplementation):
   -----------
 
   Every function of Qt's QRhiVulkan that has a ritual and that Python can
-  call so far, 62 names in all: 'create', 'destroy',
+  call so far, 63 names in all: 'create', 'destroy',
   'enumerateAdaptersBeforeCreate', 'createGraphicsPipeline',
   'createComputePipeline', 'createShaderResourceBindings', 'createBuffer',
   'createRenderBuffer', 'createTexture', 'createSampler',
@@ -89,17 +92,24 @@ class QRhiVulkan(QRhiImplementation):
   'drawIndexed', 'drawIndirect', 'drawIndexedIndirect', 'debugMarkBegin',
   'debugMarkEnd', 'debugMarkMsg', 'beginComputePass', 'endComputePass',
   'setComputePipeline', 'dispatch', 'nativeHandles', 'beginExternal',
-  'endExternal', 'lastCompletedGpuTime', 'supportedShadingRates',
-  'ubufAlignment', 'isYUpInFramebuffer', 'isYUpInNDC',
-  'isClipDepthZeroToOne', 'clipSpaceCorrMatrix', 'isTextureFormatSupported',
-  'isFeatureSupported', 'resourceLimit', 'driverInfo', 'statistics',
-  'makeThreadLocalNativeContextCurrent', 'setQueueSubmitParams',
-  'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
-  'setPipelineCacheData', 'enqueueTransitionPassResources',
-  'trackedRegisterBuffer', 'depthStencilExplicitBarrier',
-  'elapsedSecondsFromTimestamp', 'printDeviceLossErrorInfo'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'endExternal', 'lastCompletedGpuTime', 'supportedSampleCounts',
+  'supportedShadingRates', 'ubufAlignment', 'isYUpInFramebuffer',
+  'isYUpInNDC', 'isClipDepthZeroToOne', 'clipSpaceCorrMatrix',
+  'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
+  'driverInfo', 'statistics', 'makeThreadLocalNativeContextCurrent',
+  'setQueueSubmitParams', 'releaseCachedResources', 'isDeviceLost',
+  'pipelineCacheData', 'setPipelineCacheData',
+  'enqueueTransitionPassResources', 'trackedRegisterBuffer',
+  'depthStencilExplicitBarrier', 'elapsedSecondsFromTimestamp',
+  'printDeviceLossErrorInfo'. None can be made from Python: one comes out of
+  a function of another class that gives one back. The data members of Qt's
+  QRhiVulkan that Python can read are attributes, 19 in all: 'inst',
+  'maybeWindow', 'requestedDeviceExtensions', 'importedDevice',
+  'gfxQueueFamilyIdx', 'gfxQueueIdx', 'timestampValidBits',
+  'importedAllocator', 'rhiFlags', 'ubufAlign', 'texbufAlign', 'deviceLost',
+  'releaseCachedResourcesCalledBeforeFrameStart', 'timestampQueryPoolMap',
+  'clipCorrectMatrix', 'currentSwapChain', 'nativeHandlesStruct',
+  'driverInfoStruct', 'releaseQueue'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,8 +130,6 @@ class QRhiVulkan(QRhiImplementation):
     *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
     QRhiCommandBuffer::IndexFormat indexFormat)': names
     'QRhiCommandBuffer::VertexInput', which has no cute class yet.
-  - Qt's 'QList<int> QRhiVulkan::supportedSampleCounts() const': gives a type
-    Python has no way to take yet.
   - Qt's 'VkDeviceSize QRhiVulkan::subresUploadByteSize(const
     QRhiTextureSubresourceUploadDescription &subresDesc) const': gives a type
     Python has no way to take yet.
@@ -138,12 +146,73 @@ class QRhiVulkan(QRhiImplementation):
     Python has no way to hand over yet.
   - Qt's 'QRhiVulkan::~QRhiVulkan()': the destructor: Python removes its C++
     QRhiVulkan by it, and has no other use for it.
+  - Qt's 'reads the data member VkPhysicalDevice QRhiVulkan::physDev': gives
+    'VkPhysicalDevice', which has no cute class yet.
+  - Qt's 'reads the data member VkDevice QRhiVulkan::dev': gives 'VkDevice',
+    which has no cute class yet.
+  - Qt's 'reads the data member VkQueue QRhiVulkan::gfxQueue': gives
+    'VkQueue', which has no cute class yet.
+  - Qt's 'reads the data member QVkAllocator QRhiVulkan::allocator': gives
+    'void', which has no cute class yet.
+  - Qt's 'reads the data member QVulkanFunctions * QRhiVulkan::f': gives
+    'QVulkanFunctions', which has no cute class yet.
+  - Qt's 'reads the data member QVulkanDeviceFunctions * QRhiVulkan::df':
+    gives 'QVulkanDeviceFunctions', which has no cute class yet.
+  - Qt's 'reads the data member PFN_vkSetDebugUtilsObjectNameEXT
+    QRhiVulkan::vkSetDebugUtilsObjectNameEXT': gives a type Python has no way
+    to take yet.
+  - Qt's 'reads the data member PFN_vkCmdBeginDebugUtilsLabelEXT
+    QRhiVulkan::vkCmdBeginDebugUtilsLabelEXT': gives a type Python has no way
+    to take yet.
+  - Qt's 'reads the data member PFN_vkCmdEndDebugUtilsLabelEXT
+    QRhiVulkan::vkCmdEndDebugUtilsLabelEXT': gives a type Python has no way
+    to take yet.
+  - Qt's 'reads the data member PFN_vkCmdInsertDebugUtilsLabelEXT
+    QRhiVulkan::vkCmdInsertDebugUtilsLabelEXT': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member PFN_vkCreateSwapchainKHR
+    QRhiVulkan::vkCreateSwapchainKHR': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member PFN_vkDestroySwapchainKHR
+    QRhiVulkan::vkDestroySwapchainKHR': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member PFN_vkGetSwapchainImagesKHR
+    QRhiVulkan::vkGetSwapchainImagesKHR': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member PFN_vkAcquireNextImageKHR
+    QRhiVulkan::vkAcquireNextImageKHR': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member PFN_vkQueuePresentKHR
+    QRhiVulkan::vkQueuePresentKHR': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+    QRhiVulkan::vkGetPhysicalDeviceSurfaceCapabilitiesKHR': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member PFN_vkGetPhysicalDeviceSurfaceFormatsKHR
+    QRhiVulkan::vkGetPhysicalDeviceSurfaceFormatsKHR': gives a type Python
+    has no way to take yet.
+  - Qt's 'reads the data member PFN_vkGetPhysicalDeviceSurfacePresentModesKHR
+    QRhiVulkan::vkGetPhysicalDeviceSurfacePresentModesKHR': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member PFN_vkCreateRenderPass2KHR
+    QRhiVulkan::vkCreateRenderPass2KHR': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member PFN_vkGetDeviceFaultInfoEXT
+    QRhiVulkan::vkGetDeviceFaultInfoEXT': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member VkPipelineCache QRhiVulkan::pipelineCache':
+    gives 'VkPipelineCache', which has no cute class yet.
+  - Qt's 'reads the data member VkQueryPool QRhiVulkan::timestampQueryPool':
+    gives 'VkQueryPool', which has no cute class yet.
+  - Qt's 'reads the data member PFN_vkCmdSetFragmentShadingRateKHR
+    QRhiVulkan::vkCmdSetFragmentShadingRateKHR': gives a type Python has no
+    way to take yet.
 
   What has no ritual
   ------------------
 
-  34 of the 107 functions Qt declares: 31 Qt's library has no name for it,
-  and its code in Qt's source does not compile apart from its file; 3 leans
+  35 of the 108 functions Qt declares: 31 Qt's library has no name for it,
+  and its code in Qt's source does not compile apart from its file; 4 leans
   on 'QRhiVulkan.
 
   What to expect
@@ -193,8 +262,10 @@ class QRhiVulkan(QRhiImplementation):
     What exists
     -----------
 
-    No function of Qt's QRhiVulkan::BufferReadback yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QRhiVulkan::BufferReadback yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiVulkan::BufferReadback that Python can read are attributes, 3 in all:
+    'activeFrameSlot', 'result', 'byteSize'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -202,6 +273,12 @@ class QRhiVulkan(QRhiImplementation):
     - Qt's 'QRhiVulkan::BufferReadback::~BufferReadback()': the destructor:
       Python removes its C++ QRhiVulkan::BufferReadback by it, and has no
       other use for it.
+    - Qt's 'reads the data member VkBuffer
+      QRhiVulkan::BufferReadback::stagingBuf': gives 'VkBuffer', which has no
+      cute class yet.
+    - Qt's 'reads the data member QVkAlloc
+      QRhiVulkan::BufferReadback::stagingAlloc': gives 'void', which has no
+      cute class yet.
 
     What to expect
     --------------
@@ -239,6 +316,15 @@ class QRhiVulkan(QRhiImplementation):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiVulkan::BufferReadback, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    activeFrameSlot = Field()
+    result = Field()
+    byteSize = Field()
 
     #  Virtual Variables
 
@@ -246,9 +332,90 @@ class QRhiVulkan(QRhiImplementation):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @activeFrameSlot.GET
+    def _getActiveFrameSlot(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QRhiVulkan::BufferReadback::activeFrameSlot'.
+      """
+      #  reads the data member int
+      #      QRhiVulkan::BufferReadback::activeFrameSlot
+      return self.uglySide.call(
+          'ritual_get_10QRhiVulkan14BufferReadback15activeFrameSlot',
+      )
+
+    @result.GET
+    def _getResult(self) -> Optional[QRhiReadbackResult]:
+      """
+      Reads Qt's data member 'QRhiReadbackResult *
+      QRhiVulkan::BufferReadback::result'.
+      """
+      #  reads the data member QRhiReadbackResult *
+      #      QRhiVulkan::BufferReadback::result
+      address = self.uglySide.call(
+          'ritual_get_10QRhiVulkan14BufferReadback6result',
+      )
+      from . import QRhiReadbackResult
+      return QRhiReadbackResult._cuteAt(address)
+
+    @byteSize.GET
+    def _getByteSize(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QRhiVulkan::BufferReadback::byteSize'.
+      """
+      #  reads the data member quint32 QRhiVulkan::BufferReadback::byteSize
+      return self.uglySide.call(
+          'ritual_get_10QRhiVulkan14BufferReadback8byteSize',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @activeFrameSlot.SET
+    def _setActiveFrameSlot(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QRhiVulkan::BufferReadback::activeFrameSlot'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('activeFrameSlot', value, int)
+      #  writes the data member int
+      #      QRhiVulkan::BufferReadback::activeFrameSlot
+      self.uglySide.call(
+          'ritual_set_10QRhiVulkan14BufferReadback15activeFrameSlot', value,
+      )
+
+    @result.SET
+    def _setResult(self, value: QRhiReadbackResult) -> None:
+      """
+      Writes Qt's data member 'QRhiReadbackResult *
+      QRhiVulkan::BufferReadback::result'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QRhiReadbackResult
+      if not isinstance(value, (QRhiReadbackResult, NoneType)):
+        raise TypeException('result', value, QRhiReadbackResult, NoneType)
+      #  writes the data member QRhiReadbackResult *
+      #      QRhiVulkan::BufferReadback::result
+      self.uglySide.call(
+          'ritual_set_10QRhiVulkan14BufferReadback6result',
+          self._addressOf(value),
+      )
+
+    @byteSize.SET
+    def _setByteSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QRhiVulkan::BufferReadback::byteSize'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('byteSize', value, int)
+      #  writes the data member quint32 QRhiVulkan::BufferReadback::byteSize
+      self.uglySide.call(
+          'ritual_set_10QRhiVulkan14BufferReadback8byteSize', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,9 +425,60 @@ class QRhiVulkan(QRhiImplementation):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> BufferReadback:
+      """
+      Gives a new QRhiVulkan::BufferReadback made by Qt's copy constructor: a
+      C++ QRhiVulkan::BufferReadback of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QRhiVulkan.BufferReadback(self)
+
+    def __deepcopy__(self, memo: dict) -> BufferReadback:
+      """As '__copy__': C++ copies a QRhiVulkan::BufferReadback whole."""
+      return QRhiVulkan.BufferReadback(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiVulkan::BufferReadback::BufferReadback()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhivulkan-bufferreadback.html#BufferReadback
+      """
+      #  QRhiVulkan::BufferReadback::BufferReadback()
+      self._noteCreation(QRhiVulkan.BufferReadback, lambda: Rituals.call(
+          'ritual_ZN10QRhiVulkan14BufferReadbackC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiVulkan.BufferReadback) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiVulkan::BufferReadback::BufferReadback(const
+      QRhiVulkan::BufferReadback &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhivulkan-bufferreadback.html#BufferReadback
+
+      Parameters
+      ----------
+
+      other : QRhiVulkan.BufferReadback
+        Passed on as a value: Qt reads the C++ QRhiVulkan::BufferReadback,
+        which stays Python's own.
+      """
+      #  QRhiVulkan::BufferReadback::BufferReadback(const
+      #      QRhiVulkan::BufferReadback &other)
+      self._noteCreation(QRhiVulkan.BufferReadback, lambda: Rituals.call(
+          'ritual_ZN10QRhiVulkan14BufferReadbackC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,9 +513,10 @@ class QRhiVulkan(QRhiImplementation):
     What exists
     -----------
 
-    No function of Qt's QRhiVulkan::DeferredReleaseEntry yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QRhiVulkan::DeferredReleaseEntry yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiVulkan::DeferredReleaseEntry that Python can read are attributes, 2
+    in all: 'type', 'lastActiveFrameSlot'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -364,6 +583,14 @@ class QRhiVulkan(QRhiImplementation):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiVulkan::DeferredReleaseEntry, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    type = Field()
+    lastActiveFrameSlot = Field()
 
     #  Virtual Variables
 
@@ -371,9 +598,65 @@ class QRhiVulkan(QRhiImplementation):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.GET
+    def _getType(self) -> Type:
+      """
+      Reads Qt's data member 'QRhiVulkan::DeferredReleaseEntry::Type
+      QRhiVulkan::DeferredReleaseEntry::type'.
+      """
+      #  reads the data member Type QRhiVulkan::DeferredReleaseEntry::type
+      return QRhiVulkan.DeferredReleaseEntry.Type(self.uglySide.call(
+          'ritual_get_10QRhiVulkan20DeferredReleaseEntry4type',
+      ))
+
+    @lastActiveFrameSlot.GET
+    def _getLastActiveFrameSlot(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QRhiVulkan::DeferredReleaseEntry::lastActiveFrameSlot'.
+      """
+      #  reads the data member int
+      #      QRhiVulkan::DeferredReleaseEntry::lastActiveFrameSlot
+      return self.uglySide.call(
+          'ritual_get_10QRhiVulkan20DeferredReleaseEntry19lastActiveFrameSl'
+          'ot',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: Type) -> None:
+      """
+      Writes Qt's data member 'QRhiVulkan::DeferredReleaseEntry::Type
+      QRhiVulkan::DeferredReleaseEntry::type'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QRhiVulkan.DeferredReleaseEntry.Type):
+        raise TypeException(
+            'type', value, QRhiVulkan.DeferredReleaseEntry.Type)
+      #  writes the data member Type QRhiVulkan::DeferredReleaseEntry::type
+      self.uglySide.call(
+          'ritual_set_10QRhiVulkan20DeferredReleaseEntry4type', value.value,
+      )
+
+    @lastActiveFrameSlot.SET
+    def _setLastActiveFrameSlot(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QRhiVulkan::DeferredReleaseEntry::lastActiveFrameSlot'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lastActiveFrameSlot', value, int)
+      #  writes the data member int
+      #      QRhiVulkan::DeferredReleaseEntry::lastActiveFrameSlot
+      self.uglySide.call(
+          'ritual_set_10QRhiVulkan20DeferredReleaseEntry19lastActiveFrameSl'
+          'ot',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,9 +666,63 @@ class QRhiVulkan(QRhiImplementation):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> DeferredReleaseEntry:
+      """
+      Gives a new QRhiVulkan::DeferredReleaseEntry made by Qt's copy
+      constructor: a C++ QRhiVulkan::DeferredReleaseEntry of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QRhiVulkan.DeferredReleaseEntry(self)
+
+    def __deepcopy__(self, memo: dict) -> DeferredReleaseEntry:
+      """As '__copy__': C++ copies a QRhiVulkan::DeferredReleaseEntry whole."""
+      return QRhiVulkan.DeferredReleaseEntry(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiVulkan::DeferredReleaseEntry::DeferredReleaseEntry()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhivulkan-deferredreleaseentry.html
+      """
+      #  QRhiVulkan::DeferredReleaseEntry::DeferredReleaseEntry()
+      self._noteCreation(
+          QRhiVulkan.DeferredReleaseEntry, lambda: Rituals.call(
+              'ritual_ZN10QRhiVulkan20DeferredReleaseEntryC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiVulkan.DeferredReleaseEntry) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiVulkan::DeferredReleaseEntry::DeferredReleaseEntry(const
+      QRhiVulkan::DeferredReleaseEntry &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhivulkan-deferredreleaseentry.html
+
+      Parameters
+      ----------
+
+      other : QRhiVulkan.DeferredReleaseEntry
+        Passed on as a value: Qt reads the C++
+        QRhiVulkan::DeferredReleaseEntry, which stays Python's own.
+      """
+      #  QRhiVulkan::DeferredReleaseEntry::DeferredReleaseEntry(const
+      #      QRhiVulkan::DeferredReleaseEntry &other)
+      self._noteCreation(
+          QRhiVulkan.DeferredReleaseEntry, lambda: Rituals.call(
+              'ritual_ZN10QRhiVulkan20DeferredReleaseEntryC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,6 +744,19 @@ class QRhiVulkan(QRhiImplementation):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QRhiVulkan::DeferredReleaseEntry>': the list of
+  #  QRhiVulkan::DeferredReleaseEntry, which 'QList[DeferredReleaseEntry]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QRhiVulkan::DeferredReleaseEntry.
+  QList.createKind(
+      DeferredReleaseEntry, 'value',
+      make='ritual_list_make_QRhiVulkan__DeferredReleaseEntry',
+      add='ritual_list_add_QRhiVulkan__DeferredReleaseEntry',
+      size='ritual_list_size_QRhiVulkan__DeferredReleaseEntry',
+      at='ritual_list_at_QRhiVulkan__DeferredReleaseEntry',
+      drop='ritual_list_drop_QRhiVulkan__DeferredReleaseEntry',
+  )
+
   class DescriptorPoolData(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QRhiVulkan::DescriptorPoolData: a plain Python
@@ -421,7 +771,9 @@ class QRhiVulkan(QRhiImplementation):
     -----------
 
     No function of Qt's QRhiVulkan::DescriptorPoolData yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiVulkan::DescriptorPoolData that Python can read are attributes, 2 in
+    all: 'refCount', 'allocedDescSets'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -433,6 +785,9 @@ class QRhiVulkan(QRhiImplementation):
     - Qt's 'QRhiVulkan::DescriptorPoolData::~DescriptorPoolData()': the
       destructor: Python removes its C++ QRhiVulkan::DescriptorPoolData by
       it, and has no other use for it.
+    - Qt's 'reads the data member VkDescriptorPool
+      QRhiVulkan::DescriptorPoolData::pool': gives 'VkDescriptorPool', which
+      has no cute class yet.
 
     What to expect
     --------------
@@ -471,6 +826,14 @@ class QRhiVulkan(QRhiImplementation):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiVulkan::DescriptorPoolData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    refCount = Field()
+    allocedDescSets = Field()
 
     #  Virtual Variables
 
@@ -478,9 +841,60 @@ class QRhiVulkan(QRhiImplementation):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @refCount.GET
+    def _getRefCount(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiVulkan::DescriptorPoolData::refCount'.
+      """
+      #  reads the data member int QRhiVulkan::DescriptorPoolData::refCount
+      return self.uglySide.call(
+          'ritual_get_10QRhiVulkan18DescriptorPoolData8refCount',
+      )
+
+    @allocedDescSets.GET
+    def _getAllocedDescSets(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QRhiVulkan::DescriptorPoolData::allocedDescSets'.
+      """
+      #  reads the data member int
+      #      QRhiVulkan::DescriptorPoolData::allocedDescSets
+      return self.uglySide.call(
+          'ritual_get_10QRhiVulkan18DescriptorPoolData15allocedDescSets',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @refCount.SET
+    def _setRefCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiVulkan::DescriptorPoolData::refCount'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('refCount', value, int)
+      #  writes the data member int QRhiVulkan::DescriptorPoolData::refCount
+      self.uglySide.call(
+          'ritual_set_10QRhiVulkan18DescriptorPoolData8refCount', value,
+      )
+
+    @allocedDescSets.SET
+    def _setAllocedDescSets(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QRhiVulkan::DescriptorPoolData::allocedDescSets'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('allocedDescSets', value, int)
+      #  writes the data member int
+      #      QRhiVulkan::DescriptorPoolData::allocedDescSets
+      self.uglySide.call(
+          'ritual_set_10QRhiVulkan18DescriptorPoolData15allocedDescSets',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,6 +903,18 @@ class QRhiVulkan(QRhiImplementation):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> DescriptorPoolData:
+      """
+      Gives a new QRhiVulkan::DescriptorPoolData made by Qt's copy
+      constructor: a C++ QRhiVulkan::DescriptorPoolData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QRhiVulkan.DescriptorPoolData(self)
+
+    def __deepcopy__(self, memo: dict) -> DescriptorPoolData:
+      """As '__copy__': C++ copies a QRhiVulkan::DescriptorPoolData whole."""
+      return QRhiVulkan.DescriptorPoolData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -507,6 +933,31 @@ class QRhiVulkan(QRhiImplementation):
       #  QRhiVulkan::DescriptorPoolData::DescriptorPoolData()
       self._noteCreation(QRhiVulkan.DescriptorPoolData, lambda: Rituals.call(
           'ritual_ZN10QRhiVulkan18DescriptorPoolDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiVulkan.DescriptorPoolData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiVulkan::DescriptorPoolData::DescriptorPoolData(const
+      QRhiVulkan::DescriptorPoolData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhivulkan-descriptorpooldata.html
+
+      Parameters
+      ----------
+
+      other : QRhiVulkan.DescriptorPoolData
+        Passed on as a value: Qt reads the C++
+        QRhiVulkan::DescriptorPoolData, which stays Python's own.
+      """
+      #  QRhiVulkan::DescriptorPoolData::DescriptorPoolData(const
+      #      QRhiVulkan::DescriptorPoolData &other)
+      self._noteCreation(QRhiVulkan.DescriptorPoolData, lambda: Rituals.call(
+          'ritual_ZN10QRhiVulkan18DescriptorPoolDataC1ERKS0_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -543,7 +994,9 @@ class QRhiVulkan(QRhiImplementation):
     -----------
 
     No function of Qt's QRhiVulkan::OffscreenFrame yet. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiVulkan::OffscreenFrame that Python can read are attributes, 1 in all:
+    'active'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -601,6 +1054,13 @@ class QRhiVulkan(QRhiImplementation):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiVulkan::OffscreenFrame, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    active = Field()
 
     #  Virtual Variables
 
@@ -608,9 +1068,32 @@ class QRhiVulkan(QRhiImplementation):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @active.GET
+    def _getActive(self) -> bool:
+      """
+      Reads Qt's data member 'bool QRhiVulkan::OffscreenFrame::active'.
+      """
+      #  reads the data member bool QRhiVulkan::OffscreenFrame::active
+      return self.uglySide.call(
+          'ritual_get_10QRhiVulkan14OffscreenFrame6active',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @active.SET
+    def _setActive(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QRhiVulkan::OffscreenFrame::active'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('active', value, bool)
+      #  writes the data member bool QRhiVulkan::OffscreenFrame::active
+      self.uglySide.call(
+          'ritual_set_10QRhiVulkan14OffscreenFrame6active', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -619,6 +1102,18 @@ class QRhiVulkan(QRhiImplementation):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> OffscreenFrame:
+      """
+      Gives a new QRhiVulkan::OffscreenFrame made by Qt's copy constructor: a
+      C++ QRhiVulkan::OffscreenFrame of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QRhiVulkan.OffscreenFrame(self)
+
+    def __deepcopy__(self, memo: dict) -> OffscreenFrame:
+      """As '__copy__': C++ copies a QRhiVulkan::OffscreenFrame whole."""
+      return QRhiVulkan.OffscreenFrame(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -646,6 +1141,30 @@ class QRhiVulkan(QRhiImplementation):
       self._noteCreation(QRhiVulkan.OffscreenFrame, lambda: Rituals.call(
           'ritual_ZN10QRhiVulkan14OffscreenFrameC1EP18QRhiImplementation',
           self._addressOf(rhi),
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiVulkan.OffscreenFrame) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiVulkan::OffscreenFrame::OffscreenFrame(const
+      QRhiVulkan::OffscreenFrame &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhivulkan-offscreenframe.html#OffscreenFrame
+
+      Parameters
+      ----------
+
+      other : QRhiVulkan.OffscreenFrame
+        Passed on as a value: Qt reads the C++ QRhiVulkan::OffscreenFrame,
+        which stays Python's own.
+      """
+      #  QRhiVulkan::OffscreenFrame::OffscreenFrame(const
+      #      QRhiVulkan::OffscreenFrame &other)
+      self._noteCreation(QRhiVulkan.OffscreenFrame, lambda: Rituals.call(
+          'ritual_ZN10QRhiVulkan14OffscreenFrameC1ERKS0_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -681,9 +1200,11 @@ class QRhiVulkan(QRhiImplementation):
     What exists
     -----------
 
-    No function of Qt's QRhiVulkan::TextureReadback yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QRhiVulkan::TextureReadback yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiVulkan::TextureReadback that Python can read are attributes, 6 in
+    all: 'activeFrameSlot', 'desc', 'result', 'byteSize', 'rect', 'format';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -691,6 +1212,12 @@ class QRhiVulkan(QRhiImplementation):
     - Qt's 'QRhiVulkan::TextureReadback::~TextureReadback()': the destructor:
       Python removes its C++ QRhiVulkan::TextureReadback by it, and has no
       other use for it.
+    - Qt's 'reads the data member VkBuffer
+      QRhiVulkan::TextureReadback::stagingBuf': gives 'VkBuffer', which has
+      no cute class yet.
+    - Qt's 'reads the data member QVkAlloc
+      QRhiVulkan::TextureReadback::stagingAlloc': gives 'void', which has no
+      cute class yet.
 
     What to expect
     --------------
@@ -728,6 +1255,18 @@ class QRhiVulkan(QRhiImplementation):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiVulkan::TextureReadback, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    activeFrameSlot = Field()
+    desc = Field()
+    result = Field()
+    byteSize = Field()
+    rect = Field()
+    format = Field()
 
     #  Virtual Variables
 
@@ -735,9 +1274,182 @@ class QRhiVulkan(QRhiImplementation):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @activeFrameSlot.GET
+    def _getActiveFrameSlot(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QRhiVulkan::TextureReadback::activeFrameSlot'.
+      """
+      #  reads the data member int
+      #      QRhiVulkan::TextureReadback::activeFrameSlot
+      return self.uglySide.call(
+          'ritual_get_10QRhiVulkan15TextureReadback15activeFrameSlot',
+      )
+
+    @desc.GET
+    def _getDesc(self) -> QRhiReadbackDescription:
+      """
+      Reads Qt's data member 'QRhiReadbackDescription
+      QRhiVulkan::TextureReadback::desc' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QRhiVulkan::TextureReadback. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QRhiReadbackDescription
+      #      QRhiVulkan::TextureReadback::desc
+      address = self.uglySide.call(
+          'ritual_get_10QRhiVulkan15TextureReadback4desc',
+      )
+      from . import QRhiReadbackDescription
+      return QRhiReadbackDescription._cuteInside(address, self)
+
+    @result.GET
+    def _getResult(self) -> Optional[QRhiReadbackResult]:
+      """
+      Reads Qt's data member 'QRhiReadbackResult *
+      QRhiVulkan::TextureReadback::result'.
+      """
+      #  reads the data member QRhiReadbackResult *
+      #      QRhiVulkan::TextureReadback::result
+      address = self.uglySide.call(
+          'ritual_get_10QRhiVulkan15TextureReadback6result',
+      )
+      from . import QRhiReadbackResult
+      return QRhiReadbackResult._cuteAt(address)
+
+    @byteSize.GET
+    def _getByteSize(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QRhiVulkan::TextureReadback::byteSize'.
+      """
+      #  reads the data member quint32 QRhiVulkan::TextureReadback::byteSize
+      return self.uglySide.call(
+          'ritual_get_10QRhiVulkan15TextureReadback8byteSize',
+      )
+
+    @rect.GET
+    def _getRect(self) -> QRect:
+      """
+      Reads Qt's data member 'QRect QRhiVulkan::TextureReadback::rect' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QRhiVulkan::TextureReadback. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRect QRhiVulkan::TextureReadback::rect
+      address = self.uglySide.call(
+          'ritual_get_10QRhiVulkan15TextureReadback4rect',
+      )
+      from ..QtCore import QRect
+      return QRect._cuteInside(address, self)
+
+    @format.GET
+    def _getFormat(self) -> QRhiTexture.Format:
+      """
+      Reads Qt's data member 'QRhiTexture::Format
+      QRhiVulkan::TextureReadback::format'.
+      """
+      #  reads the data member QRhiTexture::Format
+      #      QRhiVulkan::TextureReadback::format
+      return QRhiTexture.Format(self.uglySide.call(
+          'ritual_get_10QRhiVulkan15TextureReadback6format',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @activeFrameSlot.SET
+    def _setActiveFrameSlot(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QRhiVulkan::TextureReadback::activeFrameSlot'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('activeFrameSlot', value, int)
+      #  writes the data member int
+      #      QRhiVulkan::TextureReadback::activeFrameSlot
+      self.uglySide.call(
+          'ritual_set_10QRhiVulkan15TextureReadback15activeFrameSlot', value,
+      )
+
+    @desc.SET
+    def _setDesc(self, value: QRhiReadbackDescription) -> None:
+      """
+      Writes Qt's data member 'QRhiReadbackDescription
+      QRhiVulkan::TextureReadback::desc'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QRhiReadbackDescription
+      if not isinstance(value, QRhiReadbackDescription):
+        raise TypeException('desc', value, QRhiReadbackDescription)
+      #  writes the data member QRhiReadbackDescription
+      #      QRhiVulkan::TextureReadback::desc
+      self.uglySide.call(
+          'ritual_set_10QRhiVulkan15TextureReadback4desc',
+          self._valueOf(value),
+      )
+
+    @result.SET
+    def _setResult(self, value: QRhiReadbackResult) -> None:
+      """
+      Writes Qt's data member 'QRhiReadbackResult *
+      QRhiVulkan::TextureReadback::result'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QRhiReadbackResult
+      if not isinstance(value, (QRhiReadbackResult, NoneType)):
+        raise TypeException('result', value, QRhiReadbackResult, NoneType)
+      #  writes the data member QRhiReadbackResult *
+      #      QRhiVulkan::TextureReadback::result
+      self.uglySide.call(
+          'ritual_set_10QRhiVulkan15TextureReadback6result',
+          self._addressOf(value),
+      )
+
+    @byteSize.SET
+    def _setByteSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QRhiVulkan::TextureReadback::byteSize'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('byteSize', value, int)
+      #  writes the data member quint32 QRhiVulkan::TextureReadback::byteSize
+      self.uglySide.call(
+          'ritual_set_10QRhiVulkan15TextureReadback8byteSize', value,
+      )
+
+    @rect.SET
+    def _setRect(self, value: QRect) -> None:
+      """
+      Writes Qt's data member 'QRect QRhiVulkan::TextureReadback::rect'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRect
+      if not isinstance(value, QRect):
+        raise TypeException('rect', value, QRect)
+      #  writes the data member QRect QRhiVulkan::TextureReadback::rect
+      self.uglySide.call(
+          'ritual_set_10QRhiVulkan15TextureReadback4rect',
+          self._valueOf(value),
+      )
+
+    @format.SET
+    def _setFormat(self, value: QRhiTexture.Format) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture::Format
+      QRhiVulkan::TextureReadback::format'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QRhiTexture.Format):
+        raise TypeException('format', value, QRhiTexture.Format)
+      #  writes the data member QRhiTexture::Format
+      #      QRhiVulkan::TextureReadback::format
+      self.uglySide.call(
+          'ritual_set_10QRhiVulkan15TextureReadback6format', value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -747,9 +1459,60 @@ class QRhiVulkan(QRhiImplementation):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TextureReadback:
+      """
+      Gives a new QRhiVulkan::TextureReadback made by Qt's copy constructor:
+      a C++ QRhiVulkan::TextureReadback of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QRhiVulkan.TextureReadback(self)
+
+    def __deepcopy__(self, memo: dict) -> TextureReadback:
+      """As '__copy__': C++ copies a QRhiVulkan::TextureReadback whole."""
+      return QRhiVulkan.TextureReadback(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiVulkan::TextureReadback::TextureReadback()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhivulkan-texturereadback.html#TextureReadback
+      """
+      #  QRhiVulkan::TextureReadback::TextureReadback()
+      self._noteCreation(QRhiVulkan.TextureReadback, lambda: Rituals.call(
+          'ritual_ZN10QRhiVulkan15TextureReadbackC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiVulkan.TextureReadback) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiVulkan::TextureReadback::TextureReadback(const
+      QRhiVulkan::TextureReadback &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhivulkan-texturereadback.html#TextureReadback
+
+      Parameters
+      ----------
+
+      other : QRhiVulkan.TextureReadback
+        Passed on as a value: Qt reads the C++ QRhiVulkan::TextureReadback,
+        which stays Python's own.
+      """
+      #  QRhiVulkan::TextureReadback::TextureReadback(const
+      #      QRhiVulkan::TextureReadback &other)
+      self._noteCreation(QRhiVulkan.TextureReadback, lambda: Rituals.call(
+          'ritual_ZN10QRhiVulkan15TextureReadbackC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -797,12 +1560,239 @@ class QRhiVulkan(QRhiImplementation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiVulkan, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  inst = Field()
+  maybeWindow = Field()
+  requestedDeviceExtensions = Field()
+  importedDevice = Field()
+  gfxQueueFamilyIdx = Field()
+  gfxQueueIdx = Field()
+  timestampValidBits = Field()
+  importedAllocator = Field()
+  rhiFlags = Field()
+  ubufAlign = Field()
+  texbufAlign = Field()
+  deviceLost = Field()
+  releaseCachedResourcesCalledBeforeFrameStart = Field()
+  timestampQueryPoolMap = Field()
+  clipCorrectMatrix = Field()
+  currentSwapChain = Field()
+  nativeHandlesStruct = Field()
+  driverInfoStruct = Field()
+  releaseQueue = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @inst.GET
+  def _getInst(self) -> Optional[QVulkanInstance]:
+    """
+    Reads Qt's data member 'QVulkanInstance * QRhiVulkan::inst'.
+    """
+    #  reads the data member QVulkanInstance * QRhiVulkan::inst
+    address = self.uglySide.call('ritual_get_10QRhiVulkan4inst')
+    from . import QVulkanInstance
+    return QVulkanInstance._cuteAt(address)
+
+  @maybeWindow.GET
+  def _getMaybeWindow(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow * QRhiVulkan::maybeWindow'.
+    """
+    #  reads the data member QWindow * QRhiVulkan::maybeWindow
+    address = self.uglySide.call('ritual_get_10QRhiVulkan11maybeWindow')
+    from . import QWindow
+    return QWindow._cuteAt(address)
+
+  @requestedDeviceExtensions.GET
+  def _getRequestedDeviceExtensions(self) -> QList[QByteArray]:
+    """
+    Reads Qt's data member 'QByteArrayList
+    QRhiVulkan::requestedDeviceExtensions' in place: what it gives stands for
+    the member itself, and a change made through it changes this QRhiVulkan.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArrayList
+    #      QRhiVulkan::requestedDeviceExtensions
+    address = self.uglySide.call(
+        'ritual_get_10QRhiVulkan25requestedDeviceExtensions',
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteInside(address, self)
+
+  @importedDevice.GET
+  def _getImportedDevice(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRhiVulkan::importedDevice'.
+    """
+    #  reads the data member bool QRhiVulkan::importedDevice
+    return self.uglySide.call('ritual_get_10QRhiVulkan14importedDevice')
+
+  @gfxQueueFamilyIdx.GET
+  def _getGfxQueueFamilyIdx(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QRhiVulkan::gfxQueueFamilyIdx'.
+    """
+    #  reads the data member quint32 QRhiVulkan::gfxQueueFamilyIdx
+    return self.uglySide.call('ritual_get_10QRhiVulkan17gfxQueueFamilyIdx')
+
+  @gfxQueueIdx.GET
+  def _getGfxQueueIdx(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QRhiVulkan::gfxQueueIdx'.
+    """
+    #  reads the data member quint32 QRhiVulkan::gfxQueueIdx
+    return self.uglySide.call('ritual_get_10QRhiVulkan11gfxQueueIdx')
+
+  @timestampValidBits.GET
+  def _getTimestampValidBits(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QRhiVulkan::timestampValidBits'.
+    """
+    #  reads the data member quint32 QRhiVulkan::timestampValidBits
+    return self.uglySide.call('ritual_get_10QRhiVulkan18timestampValidBits')
+
+  @importedAllocator.GET
+  def _getImportedAllocator(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRhiVulkan::importedAllocator'.
+    """
+    #  reads the data member bool QRhiVulkan::importedAllocator
+    return self.uglySide.call('ritual_get_10QRhiVulkan17importedAllocator')
+
+  @rhiFlags.GET
+  def _getRhiFlags(self) -> QRhi.Flags:
+    """
+    Reads Qt's data member 'QRhi::Flags QRhiVulkan::rhiFlags'.
+    """
+    #  reads the data member QRhi::Flags QRhiVulkan::rhiFlags
+    return QRhi.Flags(self.uglySide.call('ritual_get_10QRhiVulkan8rhiFlags'))
+
+  @ubufAlign.GET
+  def _getUbufAlign(self) -> int:
+    """
+    Reads Qt's data member 'VkDeviceSize QRhiVulkan::ubufAlign'.
+    """
+    #  reads the data member VkDeviceSize QRhiVulkan::ubufAlign
+    return self.uglySide.call('ritual_get_10QRhiVulkan9ubufAlign')
+
+  @texbufAlign.GET
+  def _getTexbufAlign(self) -> int:
+    """
+    Reads Qt's data member 'VkDeviceSize QRhiVulkan::texbufAlign'.
+    """
+    #  reads the data member VkDeviceSize QRhiVulkan::texbufAlign
+    return self.uglySide.call('ritual_get_10QRhiVulkan11texbufAlign')
+
+  @deviceLost.GET
+  def _getDeviceLost(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRhiVulkan::deviceLost'.
+    """
+    #  reads the data member bool QRhiVulkan::deviceLost
+    return self.uglySide.call('ritual_get_10QRhiVulkan10deviceLost')
+
+  @releaseCachedResourcesCalledBeforeFrameStart.GET
+  def _getReleaseCachedResourcesCalledBeforeFrameStart(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QRhiVulkan::releaseCachedResourcesCalledBeforeFrameStart'.
+    """
+    #  reads the data member bool
+    #      QRhiVulkan::releaseCachedResourcesCalledBeforeFrameStart
+    return self.uglySide.call(
+        'ritual_get_10QRhiVulkan44releaseCachedResourcesCalledBeforeFrameSt'
+        'art',
+    )
+
+  @timestampQueryPoolMap.GET
+  def _getTimestampQueryPoolMap(self) -> QBitArray:
+    """
+    Reads Qt's data member 'QBitArray QRhiVulkan::timestampQueryPoolMap' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRhiVulkan. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QBitArray QRhiVulkan::timestampQueryPoolMap
+    address = self.uglySide.call(
+        'ritual_get_10QRhiVulkan21timestampQueryPoolMap',
+    )
+    from ..QtCore import QBitArray
+    return QBitArray._cuteInside(address, self)
+
+  @clipCorrectMatrix.GET
+  def _getClipCorrectMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 QRhiVulkan::clipCorrectMatrix' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRhiVulkan. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QMatrix4x4 QRhiVulkan::clipCorrectMatrix
+    address = self.uglySide.call(
+        'ritual_get_10QRhiVulkan17clipCorrectMatrix',
+    )
+    from . import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @currentSwapChain.GET
+  def _getCurrentSwapChain(self) -> Optional[QVkSwapChain]:
+    """
+    Reads Qt's data member 'QVkSwapChain * QRhiVulkan::currentSwapChain'.
+    """
+    #  reads the data member QVkSwapChain * QRhiVulkan::currentSwapChain
+    address = self.uglySide.call('ritual_get_10QRhiVulkan16currentSwapChain')
+    from . import QVkSwapChain
+    return QVkSwapChain._cuteAt(address)
+
+  @nativeHandlesStruct.GET
+  def _getNativeHandlesStruct(self) -> QRhiVulkanNativeHandles:
+    """
+    Reads Qt's data member 'QRhiVulkanNativeHandles
+    QRhiVulkan::nativeHandlesStruct' in place: what it gives stands for the
+    member itself, and a change made through it changes this QRhiVulkan. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QRhiVulkanNativeHandles
+    #      QRhiVulkan::nativeHandlesStruct
+    address = self.uglySide.call(
+        'ritual_get_10QRhiVulkan19nativeHandlesStruct',
+    )
+    from . import QRhiVulkanNativeHandles
+    return QRhiVulkanNativeHandles._cuteInside(address, self)
+
+  @driverInfoStruct.GET
+  def _getDriverInfoStruct(self) -> QRhiDriverInfo:
+    """
+    Reads Qt's data member 'QRhiDriverInfo QRhiVulkan::driverInfoStruct' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRhiVulkan. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QRhiDriverInfo QRhiVulkan::driverInfoStruct
+    address = self.uglySide.call('ritual_get_10QRhiVulkan16driverInfoStruct')
+    from . import QRhiDriverInfo
+    return QRhiDriverInfo._cuteInside(address, self)
+
+  @releaseQueue.GET
+  def _getReleaseQueue(self) -> QList[DeferredReleaseEntry]:
+    """
+    Reads Qt's data member 'QList<QRhiVulkan::DeferredReleaseEntry>
+    QRhiVulkan::releaseQueue' in place: what it gives stands for the member
+    itself, and a change made through it changes this QRhiVulkan. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<DeferredReleaseEntry>
+    #      QRhiVulkan::releaseQueue
+    address = self.uglySide.call('ritual_get_10QRhiVulkan12releaseQueue')
+    return QList[QRhiVulkan.DeferredReleaseEntry]._cuteInside(address, self)
 
   @overload(QRhiNativeHandles)
   @overload(NoneType)
@@ -841,6 +1831,25 @@ class QRhiVulkan(QRhiImplementation):
     )
     from . import QRhiAdapter
     return QList[QRhiAdapter]._cuteOwning(address)
+
+  def supportedSampleCounts(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QRhiVulkan::supportedSampleCounts() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivulkan.html#supportedSampleCounts
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QRhiVulkan::supportedSampleCounts() const
+    address = self.uglySide.call(
+        'ritual_ZNK10QRhiVulkan21supportedSampleCountsEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   @overload(int)
   def supportedShadingRates(self, sampleCount: int) -> QList[QSize]:
@@ -1047,6 +2056,266 @@ class QRhiVulkan(QRhiImplementation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @inst.SET
+  def _setInst(self, value: QVulkanInstance) -> None:
+    """
+    Writes Qt's data member 'QVulkanInstance * QRhiVulkan::inst'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVulkanInstance
+    if not isinstance(value, (QVulkanInstance, NoneType)):
+      raise TypeException('inst', value, QVulkanInstance, NoneType)
+    #  writes the data member QVulkanInstance * QRhiVulkan::inst
+    self.uglySide.call(
+        'ritual_set_10QRhiVulkan4inst', self._addressOf(value),
+    )
+
+  @maybeWindow.SET
+  def _setMaybeWindow(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow * QRhiVulkan::maybeWindow'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QWindow
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('maybeWindow', value, QWindow, NoneType)
+    #  writes the data member QWindow * QRhiVulkan::maybeWindow
+    self.uglySide.call(
+        'ritual_set_10QRhiVulkan11maybeWindow', self._addressOf(value),
+    )
+
+  @requestedDeviceExtensions.SET
+  def _setRequestedDeviceExtensions(self, value: QList[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QByteArrayList
+    QRhiVulkan::requestedDeviceExtensions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QList[QByteArray](value)
+    if not isinstance(value, QList[QByteArray]):
+      raise TypeException(
+          'requestedDeviceExtensions', value, QList[QByteArray])
+    #  writes the data member QByteArrayList
+    #      QRhiVulkan::requestedDeviceExtensions
+    self.uglySide.call(
+        'ritual_set_10QRhiVulkan25requestedDeviceExtensions',
+        self._valueOf(value),
+    )
+
+  @importedDevice.SET
+  def _setImportedDevice(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRhiVulkan::importedDevice'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('importedDevice', value, bool)
+    #  writes the data member bool QRhiVulkan::importedDevice
+    self.uglySide.call('ritual_set_10QRhiVulkan14importedDevice', value)
+
+  @gfxQueueFamilyIdx.SET
+  def _setGfxQueueFamilyIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QRhiVulkan::gfxQueueFamilyIdx'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('gfxQueueFamilyIdx', value, int)
+    #  writes the data member quint32 QRhiVulkan::gfxQueueFamilyIdx
+    self.uglySide.call('ritual_set_10QRhiVulkan17gfxQueueFamilyIdx', value)
+
+  @gfxQueueIdx.SET
+  def _setGfxQueueIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QRhiVulkan::gfxQueueIdx'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('gfxQueueIdx', value, int)
+    #  writes the data member quint32 QRhiVulkan::gfxQueueIdx
+    self.uglySide.call('ritual_set_10QRhiVulkan11gfxQueueIdx', value)
+
+  @timestampValidBits.SET
+  def _setTimestampValidBits(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QRhiVulkan::timestampValidBits'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('timestampValidBits', value, int)
+    #  writes the data member quint32 QRhiVulkan::timestampValidBits
+    self.uglySide.call('ritual_set_10QRhiVulkan18timestampValidBits', value)
+
+  @importedAllocator.SET
+  def _setImportedAllocator(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRhiVulkan::importedAllocator'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('importedAllocator', value, bool)
+    #  writes the data member bool QRhiVulkan::importedAllocator
+    self.uglySide.call('ritual_set_10QRhiVulkan17importedAllocator', value)
+
+  @rhiFlags.SET
+  def _setRhiFlags(self, value: QRhi.Flags) -> None:
+    """
+    Writes Qt's data member 'QRhi::Flags QRhiVulkan::rhiFlags'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhi.Flags):
+      raise TypeException('rhiFlags', value, QRhi.Flags)
+    #  writes the data member QRhi::Flags QRhiVulkan::rhiFlags
+    self.uglySide.call('ritual_set_10QRhiVulkan8rhiFlags', value.value)
+
+  @ubufAlign.SET
+  def _setUbufAlign(self, value: int) -> None:
+    """
+    Writes Qt's data member 'VkDeviceSize QRhiVulkan::ubufAlign'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('ubufAlign', value, int)
+    #  writes the data member VkDeviceSize QRhiVulkan::ubufAlign
+    self.uglySide.call('ritual_set_10QRhiVulkan9ubufAlign', value)
+
+  @texbufAlign.SET
+  def _setTexbufAlign(self, value: int) -> None:
+    """
+    Writes Qt's data member 'VkDeviceSize QRhiVulkan::texbufAlign'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('texbufAlign', value, int)
+    #  writes the data member VkDeviceSize QRhiVulkan::texbufAlign
+    self.uglySide.call('ritual_set_10QRhiVulkan11texbufAlign', value)
+
+  @deviceLost.SET
+  def _setDeviceLost(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRhiVulkan::deviceLost'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('deviceLost', value, bool)
+    #  writes the data member bool QRhiVulkan::deviceLost
+    self.uglySide.call('ritual_set_10QRhiVulkan10deviceLost', value)
+
+  @releaseCachedResourcesCalledBeforeFrameStart.SET
+  def _setReleaseCachedResourcesCalledBeforeFrameStart(
+      self,
+      value: bool,
+  ) -> None:
+    """
+    Writes Qt's data member 'bool
+    QRhiVulkan::releaseCachedResourcesCalledBeforeFrameStart'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException(
+          'releaseCachedResourcesCalledBeforeFrameStart', value, bool)
+    #  writes the data member bool
+    #      QRhiVulkan::releaseCachedResourcesCalledBeforeFrameStart
+    self.uglySide.call(
+        'ritual_set_10QRhiVulkan44releaseCachedResourcesCalledBeforeFrameSt'
+        'art',
+        value,
+    )
+
+  @timestampQueryPoolMap.SET
+  def _setTimestampQueryPoolMap(self, value: QBitArray) -> None:
+    """
+    Writes Qt's data member 'QBitArray QRhiVulkan::timestampQueryPoolMap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QBitArray
+    if not isinstance(value, QBitArray):
+      raise TypeException('timestampQueryPoolMap', value, QBitArray)
+    #  writes the data member QBitArray QRhiVulkan::timestampQueryPoolMap
+    self.uglySide.call(
+        'ritual_set_10QRhiVulkan21timestampQueryPoolMap',
+        self._valueOf(value),
+    )
+
+  @clipCorrectMatrix.SET
+  def _setClipCorrectMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4 QRhiVulkan::clipCorrectMatrix'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('clipCorrectMatrix', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4 QRhiVulkan::clipCorrectMatrix
+    self.uglySide.call(
+        'ritual_set_10QRhiVulkan17clipCorrectMatrix', self._valueOf(value),
+    )
+
+  @currentSwapChain.SET
+  def _setCurrentSwapChain(self, value: QVkSwapChain) -> None:
+    """
+    Writes Qt's data member 'QVkSwapChain * QRhiVulkan::currentSwapChain'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVkSwapChain
+    if not isinstance(value, (QVkSwapChain, NoneType)):
+      raise TypeException('currentSwapChain', value, QVkSwapChain, NoneType)
+    #  writes the data member QVkSwapChain * QRhiVulkan::currentSwapChain
+    self.uglySide.call(
+        'ritual_set_10QRhiVulkan16currentSwapChain', self._addressOf(value),
+    )
+
+  @nativeHandlesStruct.SET
+  def _setNativeHandlesStruct(self, value: QRhiVulkanNativeHandles) -> None:
+    """
+    Writes Qt's data member 'QRhiVulkanNativeHandles
+    QRhiVulkan::nativeHandlesStruct'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRhiVulkanNativeHandles
+    if not isinstance(value, QRhiVulkanNativeHandles):
+      raise TypeException(
+          'nativeHandlesStruct', value, QRhiVulkanNativeHandles)
+    #  writes the data member QRhiVulkanNativeHandles
+    #      QRhiVulkan::nativeHandlesStruct
+    self.uglySide.call(
+        'ritual_set_10QRhiVulkan19nativeHandlesStruct', self._valueOf(value),
+    )
+
+  @driverInfoStruct.SET
+  def _setDriverInfoStruct(self, value: QRhiDriverInfo) -> None:
+    """
+    Writes Qt's data member 'QRhiDriverInfo QRhiVulkan::driverInfoStruct'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRhiDriverInfo
+    if not isinstance(value, QRhiDriverInfo):
+      raise TypeException('driverInfoStruct', value, QRhiDriverInfo)
+    #  writes the data member QRhiDriverInfo QRhiVulkan::driverInfoStruct
+    self.uglySide.call(
+        'ritual_set_10QRhiVulkan16driverInfoStruct', self._valueOf(value),
+    )
+
+  @releaseQueue.SET
+  def _setReleaseQueue(self, value: QList[DeferredReleaseEntry]) -> None:
+    """
+    Writes Qt's data member 'QList<QRhiVulkan::DeferredReleaseEntry>
+    QRhiVulkan::releaseQueue'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QRhiVulkan.DeferredReleaseEntry](value)
+    if not isinstance(value, QList[QRhiVulkan.DeferredReleaseEntry]):
+      raise TypeException(
+          'releaseQueue', value, QList[QRhiVulkan.DeferredReleaseEntry])
+    #  writes the data member QList<DeferredReleaseEntry>
+    #      QRhiVulkan::releaseQueue
+    self.uglySide.call(
+        'ritual_set_10QRhiVulkan12releaseQueue', self._valueOf(value),
+    )
 
   @overload(QRhiCommandBuffer, QRhiGraphicsPipeline)
   @overload(QRhiCommandBuffer, NoneType)
@@ -1344,16 +2613,24 @@ class QRhiVulkan(QRhiImplementation):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QRhiVulkan::QRhiVulkan(QRhiVulkanInitParams *params,
-    QRhiVulkanNativeHandles *importParams)': leans on
-    'QRhiVulkan::beginFrame(QRhiSwapChain*, QFlags<QRhi::BeginFrameFlag>)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    - Qt's 'QRhiVulkan::QRhiVulkan(QRhiVulkanInitParams *params,
+      QRhiVulkanNativeHandles *importParams)': leans on
+      'QRhiVulkan::beginFrame(QRhiSwapChain*, QFlags<QRhi::BeginFrameFlag>)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
+    - Qt's 'QRhiVulkan::QRhiVulkan(const QRhiVulkan &other)': leans on
+      'QRhiVulkan::beginFrame(QRhiSwapChain*, QFlags<QRhi::BeginFrameFlag>)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
     """
     raise NotImplementedError(
         "'QRhiVulkan.__init__' has no cute function yet. Qt's "
         "'QRhiVulkan::QRhiVulkan(QRhiVulkanInitParams *params, "
         "QRhiVulkanNativeHandles *importParams)': leans on "
+        "'QRhiVulkan::beginFrame(QRhiSwapChain*, "
+        "QFlags<QRhi::BeginFrameFlag>)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken. "
+        "Qt's 'QRhiVulkan::QRhiVulkan(const QRhiVulkan &other)': leans on "
         "'QRhiVulkan::beginFrame(QRhiSwapChain*, "
         "QFlags<QRhi::BeginFrameFlag>)', which Qt's source does not mark "
         "for use from outside Qt and has no code for that could be taken.")

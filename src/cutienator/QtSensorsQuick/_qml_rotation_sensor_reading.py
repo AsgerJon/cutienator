@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,8 @@ class QmlRotationSensorReading(QmlSensorReading):
   'xChanged', 'yChanged', 'zChanged', 'reading', 'readingUpdate',
   '_qt_property_m_x_offset', '_qt_property_m_y_offset',
   '_qt_property_m_z_offset'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QmlRotationSensorReading that Python
+  can read are attributes, 1 in all: 'm_sensor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -202,12 +205,32 @@ class QmlRotationSensorReading(QmlSensorReading):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlRotationSensorReading, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sensor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sensor.GET
+  def _getM_sensor(self) -> Optional[QRotationSensor]:
+    """
+    Reads Qt's data member 'QRotationSensor *
+    QmlRotationSensorReading::m_sensor'.
+    """
+    #  reads the data member QRotationSensor *
+    #      QmlRotationSensorReading::m_sensor
+    address = self.uglySide.call(
+        'ritual_get_24QmlRotationSensorReading8m_sensor',
+    )
+    from ..QtSensors import QRotationSensor
+    return QRotationSensor._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -283,6 +306,23 @@ class QmlRotationSensorReading(QmlSensorReading):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sensor.SET
+  def _setM_sensor(self, value: QRotationSensor) -> None:
+    """
+    Writes Qt's data member 'QRotationSensor *
+    QmlRotationSensorReading::m_sensor'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtSensors import QRotationSensor
+    if not isinstance(value, (QRotationSensor, NoneType)):
+      raise TypeException('m_sensor', value, QRotationSensor, NoneType)
+    #  writes the data member QRotationSensor *
+    #      QmlRotationSensorReading::m_sensor
+    self.uglySide.call(
+        'ritual_set_24QmlRotationSensorReading8m_sensor',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

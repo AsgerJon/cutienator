@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -44,17 +46,22 @@ class QGlyphLayout(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QGlyphLayout that has a ritual and that Python can
   call so far, 4 names in all: 'mid', 'effectiveAdvance', 'clear', 'copy'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QGlyphLayout that Python can read are attributes, 5 in all: 'offsets',
+  'advances', 'justifications', 'attributes', 'numGlyphs'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QGlyphLayout::QGlyphLayout(char *address, int totalGlyphs)': names
-    'char', which has no cute class yet.
+  - Qt's 'QGlyphLayout::QGlyphLayout(char *address, int totalGlyphs)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
   - Qt's 'char *QGlyphLayout::data()': gives 'char', which has no cute class
     yet.
-  - Qt's 'void QGlyphLayout::grow(char *address, int totalGlyphs)': names
-    'char', which has no cute class yet.
+  - Qt's 'void QGlyphLayout::grow(char *address, int totalGlyphs)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
   - Qt's 'QGlyphLayout::~QGlyphLayout()': the destructor: Python removes its
     C++ QGlyphLayout by it, and has no other use for it.
 
@@ -96,12 +103,82 @@ class QGlyphLayout(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGlyphLayout, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  offsets = Field()
+  advances = Field()
+  justifications = Field()
+  attributes = Field()
+  numGlyphs = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @offsets.GET
+  def _getOffsets(self) -> Optional[QFixedPoint]:
+    """
+    Reads Qt's data member 'QFixedPoint * QGlyphLayout::offsets'.
+    """
+    #  reads the data member QFixedPoint * QGlyphLayout::offsets
+    address = self._callAs(
+        'QGlyphLayout', 'ritual_get_12QGlyphLayout7offsets',
+    )
+    from . import QFixedPoint
+    return QFixedPoint._cuteAt(address)
+
+  @advances.GET
+  def _getAdvances(self) -> Optional[QFixed]:
+    """
+    Reads Qt's data member 'QFixed * QGlyphLayout::advances'.
+    """
+    #  reads the data member QFixed * QGlyphLayout::advances
+    address = self._callAs(
+        'QGlyphLayout', 'ritual_get_12QGlyphLayout8advances',
+    )
+    from . import QFixed
+    return QFixed._cuteAt(address)
+
+  @justifications.GET
+  def _getJustifications(self) -> Optional[QGlyphJustification]:
+    """
+    Reads Qt's data member 'QGlyphJustification *
+    QGlyphLayout::justifications'.
+    """
+    #  reads the data member QGlyphJustification *
+    #      QGlyphLayout::justifications
+    address = self._callAs(
+        'QGlyphLayout', 'ritual_get_12QGlyphLayout14justifications',
+    )
+    from . import QGlyphJustification
+    return QGlyphJustification._cuteAt(address)
+
+  @attributes.GET
+  def _getAttributes(self) -> Optional[QGlyphAttributes]:
+    """
+    Reads Qt's data member 'QGlyphAttributes * QGlyphLayout::attributes'.
+    """
+    #  reads the data member QGlyphAttributes * QGlyphLayout::attributes
+    address = self._callAs(
+        'QGlyphLayout', 'ritual_get_12QGlyphLayout10attributes',
+    )
+    from . import QGlyphAttributes
+    return QGlyphAttributes._cuteAt(address)
+
+  @numGlyphs.GET
+  def _getNumGlyphs(self) -> int:
+    """
+    Reads Qt's data member 'int QGlyphLayout::numGlyphs'.
+    """
+    #  reads the data member int QGlyphLayout::numGlyphs
+    return self._callAs(
+        'QGlyphLayout', 'ritual_get_12QGlyphLayout9numGlyphs',
+    )
 
   @overload(int)
   @overload(int, int)
@@ -162,6 +239,82 @@ class QGlyphLayout(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @offsets.SET
+  def _setOffsets(self, value: QFixedPoint) -> None:
+    """
+    Writes Qt's data member 'QFixedPoint * QGlyphLayout::offsets'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QFixedPoint
+    if not isinstance(value, (QFixedPoint, NoneType)):
+      raise TypeException('offsets', value, QFixedPoint, NoneType)
+    #  writes the data member QFixedPoint * QGlyphLayout::offsets
+    self._callAs(
+        'QGlyphLayout', 'ritual_set_12QGlyphLayout7offsets',
+        self._addressOf(value),
+    )
+
+  @advances.SET
+  def _setAdvances(self, value: QFixed) -> None:
+    """
+    Writes Qt's data member 'QFixed * QGlyphLayout::advances'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QFixed
+    if not isinstance(value, (QFixed, NoneType)):
+      raise TypeException('advances', value, QFixed, NoneType)
+    #  writes the data member QFixed * QGlyphLayout::advances
+    self._callAs(
+        'QGlyphLayout', 'ritual_set_12QGlyphLayout8advances',
+        self._addressOf(value),
+    )
+
+  @justifications.SET
+  def _setJustifications(self, value: QGlyphJustification) -> None:
+    """
+    Writes Qt's data member 'QGlyphJustification *
+    QGlyphLayout::justifications'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGlyphJustification
+    if not isinstance(value, (QGlyphJustification, NoneType)):
+      raise TypeException(
+          'justifications', value, QGlyphJustification, NoneType)
+    #  writes the data member QGlyphJustification *
+    #      QGlyphLayout::justifications
+    self._callAs(
+        'QGlyphLayout', 'ritual_set_12QGlyphLayout14justifications',
+        self._addressOf(value),
+    )
+
+  @attributes.SET
+  def _setAttributes(self, value: QGlyphAttributes) -> None:
+    """
+    Writes Qt's data member 'QGlyphAttributes * QGlyphLayout::attributes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGlyphAttributes
+    if not isinstance(value, (QGlyphAttributes, NoneType)):
+      raise TypeException('attributes', value, QGlyphAttributes, NoneType)
+    #  writes the data member QGlyphAttributes * QGlyphLayout::attributes
+    self._callAs(
+        'QGlyphLayout', 'ritual_set_12QGlyphLayout10attributes',
+        self._addressOf(value),
+    )
+
+  @numGlyphs.SET
+  def _setNumGlyphs(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGlyphLayout::numGlyphs'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('numGlyphs', value, int)
+    #  writes the data member int QGlyphLayout::numGlyphs
+    self._callAs(
+        'QGlyphLayout', 'ritual_set_12QGlyphLayout9numGlyphs', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,6 +322,17 @@ class QGlyphLayout(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGlyphLayout:
+    """
+    Gives a new QGlyphLayout made by Qt's copy constructor: a C++
+    QGlyphLayout of its own, which Python owns, holding what this one holds.
+    """
+    return QGlyphLayout(self)
+
+  def __deepcopy__(self, memo: dict) -> QGlyphLayout:
+    """As '__copy__': C++ copies a QGlyphLayout whole."""
+    return QGlyphLayout(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,6 +349,27 @@ class QGlyphLayout(CuteMixin, metaclass=MetaCute):
     #  QGlyphLayout::QGlyphLayout()
     self._noteCreation(QGlyphLayout, lambda: Rituals.call(
         'ritual_ZN12QGlyphLayoutC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGlyphLayout) -> None:
+    """
+    Notes what was given, for Qt's 'QGlyphLayout::QGlyphLayout(const
+    QGlyphLayout &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qglyphlayout.html#QGlyphLayout
+
+    Parameters
+    ----------
+
+    other : QGlyphLayout
+      Passed on as a value: Qt reads the C++ QGlyphLayout, which stays
+      Python's own.
+    """
+    #  QGlyphLayout::QGlyphLayout(const QGlyphLayout &other)
+    self._noteCreation(QGlyphLayout, lambda: Rituals.call(
+        'ritual_ZN12QGlyphLayoutC1ERKS_',
+        self._valueOf(other, 'QGlyphLayout'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,10 +449,12 @@ class QGlyphLayout(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def grow(*__, **_) -> Never:
     """
-    Qt's 'void QGlyphLayout::grow(char *address, int totalGlyphs)': names
-    'char', which has no cute class yet.
+    Qt's 'void QGlyphLayout::grow(char *address, int totalGlyphs)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
     """
     raise NotImplementedError(
         "'QGlyphLayout.grow' has no cute function yet. Qt's 'void "
-        "QGlyphLayout::grow(char *address, int totalGlyphs)': names 'char', "
-        "which has no cute class yet.")
+        "QGlyphLayout::grow(char *address, int totalGlyphs)': takes the "
+        "address of numbers Qt writes, 'char', and Python cannot know how "
+        "many Qt writes there.")

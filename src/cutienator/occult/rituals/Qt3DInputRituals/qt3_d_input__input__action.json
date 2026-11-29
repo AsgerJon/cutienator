@@ -22,6 +22,16 @@
     ],
     "ritual_drop_Qt3DInput_Input_Action__QList_Qt3DCore_QNodeId": [
       "nothing", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input6Action8m_inputs": ["address", "address"],
+    "ritual_set_9Qt3DInput5Input6Action8m_inputs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input6Action17m_actionTriggered": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input6Action17m_actionTriggered": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -18,6 +18,21 @@
     "ritual_ZN9CacheData14removeChildrenEii": [
       "nothing", "address", "int", "int"
     ],
-    "ritual_ZN9CacheData5clearEv": ["nothing", "address"]
+    "ritual_ZN9CacheData5clearEv": ["nothing", "address"],
+    "ritual_ZN9CacheDataC1ERKS_": ["address", "address"],
+    "ritual_get_9CacheData12replicaModel": ["address", "address"],
+    "ritual_set_9CacheData12replicaModel": ["nothing", "address", "address"],
+    "ritual_get_9CacheData6parent": ["address", "address"],
+    "ritual_set_9CacheData6parent": ["nothing", "address", "address"],
+    "ritual_get_9CacheData14cachedRowEntry": ["address", "address"],
+    "ritual_set_9CacheData14cachedRowEntry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9CacheData11hasChildren": ["bool", "address"],
+    "ritual_set_9CacheData11hasChildren": ["nothing", "address", "bool"],
+    "ritual_get_9CacheData11columnCount": ["int", "address"],
+    "ritual_set_9CacheData11columnCount": ["nothing", "address", "int"],
+    "ritual_get_9CacheData8rowCount": ["int", "address"],
+    "ritual_set_9CacheData8rowCount": ["nothing", "address", "int"]
   }
 }

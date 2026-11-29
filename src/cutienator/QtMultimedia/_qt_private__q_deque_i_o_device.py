@@ -46,7 +46,8 @@ class QDequeIODevice(QIODevice):
   ------------------------------------------
 
   - Qt's 'qint64 QtPrivate::QDequeIODevice::readData(char *data, qint64
-    maxlen)': names 'char', which has no cute class yet.
+    maxlen)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
 
   What to expect
   --------------
@@ -161,9 +162,8 @@ class QDequeIODevice(QIODevice):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QtPrivate::QDequeIODevice::writeData(const char *data,
     qint64 len)'.
@@ -174,15 +174,13 @@ class QDequeIODevice(QIODevice):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QtPrivate::QDequeIODevice::writeData(const char *data, qint64
     #      len)
     return self.uglySide.call(
         'ritual_ZN9QtPrivate14QDequeIODevice9writeDataEPKcx',
-        self._bytesOf(data), len,
+        data, len(data),
     )

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,6 +42,9 @@ class TypeAnnotation(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::TypeAnnotation that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::TypeAnnotation that Python can read
+  are attributes, 2 in all: 'type', 'colonToken'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +90,46 @@ class TypeAnnotation(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::TypeAnnotation, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  type = Field()
+  colonToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.GET
+  def _getType(self) -> Optional[QQmlJS.AST.Type]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::Type *
+    QQmlJS::AST::TypeAnnotation::type'.
+    """
+    #  reads the data member Type * QQmlJS::AST::TypeAnnotation::type
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14TypeAnnotation4type',
+    )
+    return QQmlJS.AST.Type._cuteAt(address)
+
+  @colonToken.GET
+  def _getColonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::TypeAnnotation::colonToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::TypeAnnotation. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::TypeAnnotation::colonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14TypeAnnotation10colonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -142,6 +181,37 @@ class TypeAnnotation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: QQmlJS.AST.Type) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::Type *
+    QQmlJS::AST::TypeAnnotation::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.Type, NoneType)):
+      raise TypeException('type', value, QQmlJS.AST.Type, NoneType)
+    #  writes the data member Type * QQmlJS::AST::TypeAnnotation::type
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14TypeAnnotation4type',
+        self._addressOf(value),
+    )
+
+  @colonToken.SET
+  def _setColonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::TypeAnnotation::colonToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('colonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::TypeAnnotation::colonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14TypeAnnotation10colonToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

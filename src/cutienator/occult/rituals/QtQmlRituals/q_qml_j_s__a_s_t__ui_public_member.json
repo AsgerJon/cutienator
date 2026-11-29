@@ -69,6 +69,86 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST14UiPublicMember18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14UiPublicMember13hasAttributes": [
+      "bool", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14UiPublicMember13hasAttributes": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_6QQmlJS3AST14UiPublicMember12typeModifier": [
+      "text", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14UiPublicMember12typeModifier": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS3AST14UiPublicMember10memberType": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14UiPublicMember10memberType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14UiPublicMember4name": ["text", "address"],
+    "ritual_set_6QQmlJS3AST14UiPublicMember4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS3AST14UiPublicMember9statement": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14UiPublicMember9statement": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14UiPublicMember7binding": ["address", "address"],
+    "ritual_set_6QQmlJS3AST14UiPublicMember7binding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14UiPublicMember10parameters": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14UiPublicMember10parameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14UiPublicMember17typeModifierToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14UiPublicMember17typeModifierToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14UiPublicMember9typeToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14UiPublicMember9typeToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14UiPublicMember15identifierToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14UiPublicMember15identifierToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14UiPublicMember10colonToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14UiPublicMember10colonToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14UiPublicMember14semicolonToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14UiPublicMember14semicolonToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14UiPublicMember11lparenToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14UiPublicMember11lparenToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14UiPublicMember11rparenToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14UiPublicMember11rparenToken": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -197,3 +197,46 @@ bool ritual_take_QGestureEvent(
 }
 
 #endif  // !defined(QT_NO_GESTURES)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_GESTURES)
+
+//  QGestureEvent::QGestureEvent(const QGestureEvent &other)
+extern "C" Q_DECL_EXPORT
+QGestureEvent *ritual_ZN13QGestureEventC1ERKS_(const QGestureEvent *other) {
+  return new CuteQGestureEvent(*other);
+}
+
+//  reads the data member QList<QGesture *> QGestureEvent::m_gestures
+extern "C" Q_DECL_EXPORT
+QList<QGesture *> *ritual_get_13QGestureEvent10m_gestures(
+    QGestureEvent *self) {
+  return &self->m_gestures;
+}
+
+//  writes the data member QList<QGesture *> QGestureEvent::m_gestures
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGestureEvent10m_gestures(
+    QGestureEvent *self,
+    const QList<QGesture *> *value) {
+  self->m_gestures = *value;
+}
+
+//  reads the data member QWidget * QGestureEvent::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_13QGestureEvent8m_widget(QGestureEvent *self) {
+  return self->m_widget;
+}
+
+//  writes the data member QWidget * QGestureEvent::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGestureEvent8m_widget(
+    QGestureEvent *self,
+    QWidget *value) {
+  self->m_widget = value;
+}
+
+#endif  // !defined(QT_NO_GESTURES)

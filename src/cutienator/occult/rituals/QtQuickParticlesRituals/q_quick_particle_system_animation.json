@@ -31,6 +31,12 @@
     ],
     "ritual_own_ZNK29QQuickParticleSystemAnimation8durationEv": [
       "int", "address"
+    ],
+    "ritual_get_29QQuickParticleSystemAnimation8m_system": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuickParticleSystemAnimation8m_system": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -1239,3 +1239,247 @@ void ritual_own_ZN22QQuickScrollBarPrivate12handleUngrabEv(
     QQuickScrollBarPrivate *self) {
   self->QQuickScrollBarPrivate::handleUngrab();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickScrollBarPrivate::QQuickScrollBarPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickScrollBarPrivate *ritual_ZN22QQuickScrollBarPrivateC1Ev() {
+  return new CuteQQuickScrollBarPrivate();
+}
+
+//  reads the data member QQuickIndicatorButton *
+//      QQuickScrollBarPrivate::decreaseVisual
+extern "C" Q_DECL_EXPORT
+QQuickIndicatorButton *ritual_get_22QQuickScrollBarPrivate14decreaseVisual(
+    QQuickScrollBarPrivate *self) {
+  return self->decreaseVisual;
+}
+
+//  writes the data member QQuickIndicatorButton *
+//      QQuickScrollBarPrivate::decreaseVisual
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate14decreaseVisual(
+    QQuickScrollBarPrivate *self,
+    QQuickIndicatorButton *value) {
+  self->decreaseVisual = value;
+}
+
+//  reads the data member QQuickIndicatorButton *
+//      QQuickScrollBarPrivate::increaseVisual
+extern "C" Q_DECL_EXPORT
+QQuickIndicatorButton *ritual_get_22QQuickScrollBarPrivate14increaseVisual(
+    QQuickScrollBarPrivate *self) {
+  return self->increaseVisual;
+}
+
+//  writes the data member QQuickIndicatorButton *
+//      QQuickScrollBarPrivate::increaseVisual
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate14increaseVisual(
+    QQuickScrollBarPrivate *self,
+    QQuickIndicatorButton *value) {
+  self->increaseVisual = value;
+}
+
+//  reads the data member qreal QQuickScrollBarPrivate::size
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickScrollBarPrivate4size(
+    QQuickScrollBarPrivate *self) {
+  return self->size;
+}
+
+//  writes the data member qreal QQuickScrollBarPrivate::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate4size(
+    QQuickScrollBarPrivate *self,
+    qreal value) {
+  self->size = value;
+}
+
+//  reads the data member qreal QQuickScrollBarPrivate::position
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickScrollBarPrivate8position(
+    QQuickScrollBarPrivate *self) {
+  return self->position;
+}
+
+//  writes the data member qreal QQuickScrollBarPrivate::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate8position(
+    QQuickScrollBarPrivate *self,
+    qreal value) {
+  self->position = value;
+}
+
+//  reads the data member qreal QQuickScrollBarPrivate::stepSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickScrollBarPrivate8stepSize(
+    QQuickScrollBarPrivate *self) {
+  return self->stepSize;
+}
+
+//  writes the data member qreal QQuickScrollBarPrivate::stepSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate8stepSize(
+    QQuickScrollBarPrivate *self,
+    qreal value) {
+  self->stepSize = value;
+}
+
+//  reads the data member qreal QQuickScrollBarPrivate::offset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickScrollBarPrivate6offset(
+    QQuickScrollBarPrivate *self) {
+  return self->offset;
+}
+
+//  writes the data member qreal QQuickScrollBarPrivate::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate6offset(
+    QQuickScrollBarPrivate *self,
+    qreal value) {
+  self->offset = value;
+}
+
+//  reads the data member qreal QQuickScrollBarPrivate::minimumSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickScrollBarPrivate11minimumSize(
+    QQuickScrollBarPrivate *self) {
+  return self->minimumSize;
+}
+
+//  writes the data member qreal QQuickScrollBarPrivate::minimumSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate11minimumSize(
+    QQuickScrollBarPrivate *self,
+    qreal value) {
+  self->minimumSize = value;
+}
+
+//  reads the data member bool QQuickScrollBarPrivate::active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickScrollBarPrivate6active(
+    QQuickScrollBarPrivate *self) {
+  return self->active;
+}
+
+//  writes the data member bool QQuickScrollBarPrivate::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate6active(
+    QQuickScrollBarPrivate *self,
+    bool value) {
+  self->active = value;
+}
+
+//  reads the data member bool QQuickScrollBarPrivate::pressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickScrollBarPrivate7pressed(
+    QQuickScrollBarPrivate *self) {
+  return self->pressed;
+}
+
+//  writes the data member bool QQuickScrollBarPrivate::pressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate7pressed(
+    QQuickScrollBarPrivate *self,
+    bool value) {
+  self->pressed = value;
+}
+
+//  reads the data member bool QQuickScrollBarPrivate::moving
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickScrollBarPrivate6moving(
+    QQuickScrollBarPrivate *self) {
+  return self->moving;
+}
+
+//  writes the data member bool QQuickScrollBarPrivate::moving
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate6moving(
+    QQuickScrollBarPrivate *self,
+    bool value) {
+  self->moving = value;
+}
+
+//  reads the data member bool QQuickScrollBarPrivate::interactive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickScrollBarPrivate11interactive(
+    QQuickScrollBarPrivate *self) {
+  return self->interactive;
+}
+
+//  writes the data member bool QQuickScrollBarPrivate::interactive
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate11interactive(
+    QQuickScrollBarPrivate *self,
+    bool value) {
+  self->interactive = value;
+}
+
+//  reads the data member bool QQuickScrollBarPrivate::explicitInteractive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickScrollBarPrivate19explicitInteractive(
+    QQuickScrollBarPrivate *self) {
+  return self->explicitInteractive;
+}
+
+//  writes the data member bool QQuickScrollBarPrivate::explicitInteractive
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate19explicitInteractive(
+    QQuickScrollBarPrivate *self,
+    bool value) {
+  self->explicitInteractive = value;
+}
+
+//  reads the data member Qt::Orientation QQuickScrollBarPrivate::orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_22QQuickScrollBarPrivate11orientation(
+    QQuickScrollBarPrivate *self) {
+  return self->orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QQuickScrollBarPrivate::orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate11orientation(
+    QQuickScrollBarPrivate *self,
+    Qt::Orientation value) {
+  self->orientation = value;
+}
+
+//  reads the data member QQuickScrollBar::SnapMode
+//      QQuickScrollBarPrivate::snapMode
+extern "C" Q_DECL_EXPORT
+QQuickScrollBar::SnapMode ritual_get_22QQuickScrollBarPrivate8snapMode(
+    QQuickScrollBarPrivate *self) {
+  return self->snapMode;
+}
+
+//  writes the data member QQuickScrollBar::SnapMode
+//      QQuickScrollBarPrivate::snapMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate8snapMode(
+    QQuickScrollBarPrivate *self,
+    QQuickScrollBar::SnapMode value) {
+  self->snapMode = value;
+}
+
+//  reads the data member QQuickScrollBar::Policy
+//      QQuickScrollBarPrivate::policy
+extern "C" Q_DECL_EXPORT
+QQuickScrollBar::Policy ritual_get_22QQuickScrollBarPrivate6policy(
+    QQuickScrollBarPrivate *self) {
+  return self->policy;
+}
+
+//  writes the data member QQuickScrollBar::Policy
+//      QQuickScrollBarPrivate::policy
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickScrollBarPrivate6policy(
+    QQuickScrollBarPrivate *self,
+    QQuickScrollBar::Policy value) {
+  self->policy = value;
+}

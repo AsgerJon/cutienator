@@ -8,6 +8,57 @@
     "ritual_ZN22QDBusConnectionPrivate10SignalHookC1Ev": ["address"],
     "ritual_ZN22QDBusConnectionPrivate10SignalHookD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QDBusConnectionPrivate10SignalHookC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate10SignalHook7service": [
+      "text", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate10SignalHook7service": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QDBusConnectionPrivate10SignalHook4path": [
+      "text", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate10SignalHook4path": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QDBusConnectionPrivate10SignalHook9signature": [
+      "text", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate10SignalHook9signature": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QDBusConnectionPrivate10SignalHook3obj": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate10SignalHook3obj": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate10SignalHook4midx": [
+      "int", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate10SignalHook4midx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QDBusConnectionPrivate10SignalHook6params": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate10SignalHook6params": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate10SignalHook13argumentMatch": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate10SignalHook13argumentMatch": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate10SignalHook9matchRule": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate10SignalHook9matchRule": [
+      "nothing", "address", "address"
     ]
   }
 }

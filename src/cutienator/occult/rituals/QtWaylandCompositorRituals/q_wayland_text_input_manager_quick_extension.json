@@ -37,6 +37,13 @@
     ],
     "ritual_drop_QWaylandTextInputManagerQuickExtension__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_ZN38QWaylandTextInputManagerQuickExtensionC1Ev": ["address"],
+    "ritual_get_38QWaylandTextInputManagerQuickExtension9m_objects": [
+      "address", "address"
+    ],
+    "ritual_set_38QWaylandTextInputManagerQuickExtension9m_objects": [
+      "nothing", "address", "address"
     ]
   }
 }

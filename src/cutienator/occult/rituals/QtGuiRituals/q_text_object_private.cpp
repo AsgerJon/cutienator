@@ -28,3 +28,38 @@ QTextObjectPrivate *ritual_ZN18QTextObjectPrivateC1EP13QTextDocument(
     QTextDocument *doc) {
   return new QTextObjectPrivate(doc);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTextDocumentPrivate *
+//      QTextObjectPrivate::pieceTable
+extern "C" Q_DECL_EXPORT
+QTextDocumentPrivate *ritual_get_18QTextObjectPrivate10pieceTable(
+    QTextObjectPrivate *self) {
+  return self->pieceTable;
+}
+
+//  writes the data member QTextDocumentPrivate *
+//      QTextObjectPrivate::pieceTable
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextObjectPrivate10pieceTable(
+    QTextObjectPrivate *self,
+    QTextDocumentPrivate *value) {
+  self->pieceTable = value;
+}
+
+//  reads the data member int QTextObjectPrivate::objectIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextObjectPrivate11objectIndex(QTextObjectPrivate *self) {
+  return self->objectIndex;
+}
+
+//  writes the data member int QTextObjectPrivate::objectIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextObjectPrivate11objectIndex(
+    QTextObjectPrivate *self,
+    int value) {
+  self->objectIndex = value;
+}

@@ -15,6 +15,10 @@
     "ritual_take_QToolBarChangeEvent": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK19QToolBarChangeEvent5cloneEv": ["address", "address"]
+    "ritual_own_ZNK19QToolBarChangeEvent5cloneEv": ["address", "address"],
+    "ritual_get_19QToolBarChangeEvent8m_toggle": ["bool", "address"],
+    "ritual_set_19QToolBarChangeEvent8m_toggle": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -15,9 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSessionManagerPrivate(QObjectPrivate):
@@ -32,7 +41,9 @@ class QSessionManagerPrivate(QObjectPrivate):
   -----------
 
   No function of Qt's QSessionManagerPrivate yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QSessionManagerPrivate
+  that Python can read are attributes, 1 in all: 'platformSessionManager';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,6 +81,12 @@ class QSessionManagerPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSessionManagerPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  platformSessionManager = Field()
 
   #  Virtual Variables
 
@@ -77,9 +94,44 @@ class QSessionManagerPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @platformSessionManager.GET
+  def _getPlatformSessionManager(self) -> Optional[QPlatformSessionManager]:
+    """
+    Reads Qt's data member 'QPlatformSessionManager *
+    QSessionManagerPrivate::platformSessionManager'.
+    """
+    #  reads the data member QPlatformSessionManager *
+    #      QSessionManagerPrivate::platformSessionManager
+    address = self.uglySide.call(
+        'ritual_get_22QSessionManagerPrivate22platformSessionManager',
+    )
+    from . import QPlatformSessionManager
+    return QPlatformSessionManager._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @platformSessionManager.SET
+  def _setPlatformSessionManager(
+      self,
+      value: QPlatformSessionManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'QPlatformSessionManager *
+    QSessionManagerPrivate::platformSessionManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QPlatformSessionManager
+    if not isinstance(value, (QPlatformSessionManager, NoneType)):
+      raise TypeException(
+          'platformSessionManager', value, QPlatformSessionManager, NoneType)
+    #  writes the data member QPlatformSessionManager *
+    #      QSessionManagerPrivate::platformSessionManager
+    self.uglySide.call(
+        'ritual_set_22QSessionManagerPrivate22platformSessionManager',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

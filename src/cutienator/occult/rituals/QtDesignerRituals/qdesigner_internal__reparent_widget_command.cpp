@@ -52,3 +52,79 @@ void ritual_own_ZN18qdesigner_internal21ReparentWidgetCommand4undoEv(
     qdesigner_internal::ReparentWidgetCommand *self) {
   self->qdesigner_internal::ReparentWidgetCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+#include <QtWidgets/qwidget.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QPoint
+//      qdesigner_internal::ReparentWidgetCommand::m_oldPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18qdesigner_internal21ReparentWidgetCommand8m_oldPos(
+    qdesigner_internal::ReparentWidgetCommand *self) {
+  return &self->m_oldPos;
+}
+
+//  writes the data member QPoint
+//      qdesigner_internal::ReparentWidgetCommand::m_oldPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21ReparentWidgetCommand8m_oldPos(
+    qdesigner_internal::ReparentWidgetCommand *self,
+    const QPoint *value) {
+  self->m_oldPos = *value;
+}
+
+//  reads the data member QPoint
+//      qdesigner_internal::ReparentWidgetCommand::m_newPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18qdesigner_internal21ReparentWidgetCommand8m_newPos(
+    qdesigner_internal::ReparentWidgetCommand *self) {
+  return &self->m_newPos;
+}
+
+//  writes the data member QPoint
+//      qdesigner_internal::ReparentWidgetCommand::m_newPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21ReparentWidgetCommand8m_newPos(
+    qdesigner_internal::ReparentWidgetCommand *self,
+    const QPoint *value) {
+  self->m_newPos = *value;
+}
+
+//  reads the data member QWidgetList
+//      qdesigner_internal::ReparentWidgetCommand::m_oldParentList
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_18qdesigner_internal21ReparentWidgetCommand15m_oldParentList(
+    qdesigner_internal::ReparentWidgetCommand *self) {
+  return &self->m_oldParentList;
+}
+
+//  writes the data member QWidgetList
+//      qdesigner_internal::ReparentWidgetCommand::m_oldParentList
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21ReparentWidgetCommand15m_oldParentList(
+    qdesigner_internal::ReparentWidgetCommand *self,
+    const QList<QWidget *> *value) {
+  self->m_oldParentList = *value;
+}
+
+//  reads the data member QWidgetList
+//      qdesigner_internal::ReparentWidgetCommand::m_oldParentZOrder
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_18qdesigner_internal21ReparentWidgetCommand17m_oldParentZOrder(
+    qdesigner_internal::ReparentWidgetCommand *self) {
+  return &self->m_oldParentZOrder;
+}
+
+//  writes the data member QWidgetList
+//      qdesigner_internal::ReparentWidgetCommand::m_oldParentZOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21ReparentWidgetCommand17m_oldParentZOrder(
+    qdesigner_internal::ReparentWidgetCommand *self,
+    const QList<QWidget *> *value) {
+  self->m_oldParentZOrder = *value;
+}

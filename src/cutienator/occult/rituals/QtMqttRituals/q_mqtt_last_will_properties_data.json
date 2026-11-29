@@ -5,6 +5,50 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN27QMqttLastWillPropertiesDataD1Ev": ["nothing", "address"]
+    "ritual_ZN27QMqttLastWillPropertiesDataD1Ev": ["nothing", "address"],
+    "ritual_ZN27QMqttLastWillPropertiesDataC1Ev": ["address"],
+    "ritual_ZN27QMqttLastWillPropertiesDataC1ERKS_": ["address", "address"],
+    "ritual_get_27QMqttLastWillPropertiesData11contentType": [
+      "text", "address"
+    ],
+    "ritual_set_27QMqttLastWillPropertiesData11contentType": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QMqttLastWillPropertiesData13responseTopic": [
+      "text", "address"
+    ],
+    "ritual_set_27QMqttLastWillPropertiesData13responseTopic": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QMqttLastWillPropertiesData15correlationData": [
+      "address", "address"
+    ],
+    "ritual_set_27QMqttLastWillPropertiesData15correlationData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QMqttLastWillPropertiesData14userProperties": [
+      "address", "address"
+    ],
+    "ritual_set_27QMqttLastWillPropertiesData14userProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QMqttLastWillPropertiesData17willDelayInterval": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QMqttLastWillPropertiesData17willDelayInterval": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QMqttLastWillPropertiesData21messageExpiryInterval": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QMqttLastWillPropertiesData21messageExpiryInterval": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QMqttLastWillPropertiesData15formatIndicator": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QMqttLastWillPropertiesData15formatIndicator": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

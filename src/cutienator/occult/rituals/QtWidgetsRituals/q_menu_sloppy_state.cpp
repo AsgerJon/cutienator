@@ -1164,3 +1164,265 @@ QMenu *ritual_ZNK16QMenuSloppyState7subMenuEv(const QMenuSloppyState *self) {
 
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(menu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(menu)
+#if QT_CONFIG(menu)
+
+//  reads the data member QMenu * QMenuSloppyState::m_menu
+extern "C" Q_DECL_EXPORT
+QMenu *ritual_get_16QMenuSloppyState6m_menu(QMenuSloppyState *self) {
+  return self->m_menu;
+}
+
+//  writes the data member QMenu * QMenuSloppyState::m_menu
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState6m_menu(
+    QMenuSloppyState *self,
+    QMenu *value) {
+  self->m_menu = value;
+}
+
+//  reads the data member QAction * QMenuSloppyState::m_reset_action
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_16QMenuSloppyState14m_reset_action(
+    QMenuSloppyState *self) {
+  return self->m_reset_action;
+}
+
+//  writes the data member QAction * QMenuSloppyState::m_reset_action
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState14m_reset_action(
+    QMenuSloppyState *self,
+    QAction *value) {
+  self->m_reset_action = value;
+}
+
+//  reads the data member QAction * QMenuSloppyState::m_origin_action
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_16QMenuSloppyState15m_origin_action(
+    QMenuSloppyState *self) {
+  return self->m_origin_action;
+}
+
+//  writes the data member QAction * QMenuSloppyState::m_origin_action
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState15m_origin_action(
+    QMenuSloppyState *self,
+    QAction *value) {
+  self->m_origin_action = value;
+}
+
+//  reads the data member QRectF QMenuSloppyState::m_action_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_16QMenuSloppyState13m_action_rect(
+    QMenuSloppyState *self) {
+  return &self->m_action_rect;
+}
+
+//  writes the data member QRectF QMenuSloppyState::m_action_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState13m_action_rect(
+    QMenuSloppyState *self,
+    const QRectF *value) {
+  self->m_action_rect = *value;
+}
+
+//  reads the data member QPointF QMenuSloppyState::m_previous_point
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16QMenuSloppyState16m_previous_point(
+    QMenuSloppyState *self) {
+  return &self->m_previous_point;
+}
+
+//  writes the data member QPointF QMenuSloppyState::m_previous_point
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState16m_previous_point(
+    QMenuSloppyState *self,
+    const QPointF *value) {
+  self->m_previous_point = *value;
+}
+
+//  reads the data member QMenuSloppyState * QMenuSloppyState::m_parent
+extern "C" Q_DECL_EXPORT
+QMenuSloppyState *ritual_get_16QMenuSloppyState8m_parent(
+    QMenuSloppyState *self) {
+  return self->m_parent;
+}
+
+//  writes the data member QMenuSloppyState * QMenuSloppyState::m_parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState8m_parent(
+    QMenuSloppyState *self,
+    QMenuSloppyState *value) {
+  self->m_parent = value;
+}
+
+//  reads the data member short QMenuSloppyState::m_uni_dir_discarded_count
+extern "C" Q_DECL_EXPORT
+short ritual_get_16QMenuSloppyState25m_uni_dir_discarded_count(
+    QMenuSloppyState *self) {
+  return self->m_uni_dir_discarded_count;
+}
+
+//  writes the data member short QMenuSloppyState::m_uni_dir_discarded_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState25m_uni_dir_discarded_count(
+    QMenuSloppyState *self,
+    short value) {
+  self->m_uni_dir_discarded_count = value;
+}
+
+//  reads the data member short QMenuSloppyState::m_uni_dir_fail_at_count
+extern "C" Q_DECL_EXPORT
+short ritual_get_16QMenuSloppyState23m_uni_dir_fail_at_count(
+    QMenuSloppyState *self) {
+  return self->m_uni_dir_fail_at_count;
+}
+
+//  writes the data member short QMenuSloppyState::m_uni_dir_fail_at_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState23m_uni_dir_fail_at_count(
+    QMenuSloppyState *self,
+    short value) {
+  self->m_uni_dir_fail_at_count = value;
+}
+
+//  reads the data member short QMenuSloppyState::m_timeout
+extern "C" Q_DECL_EXPORT
+short ritual_get_16QMenuSloppyState9m_timeout(QMenuSloppyState *self) {
+  return self->m_timeout;
+}
+
+//  writes the data member short QMenuSloppyState::m_timeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState9m_timeout(
+    QMenuSloppyState *self,
+    short value) {
+  self->m_timeout = value;
+}
+
+//  reads the data member bool QMenuSloppyState::m_init_guard
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QMenuSloppyState12m_init_guard(QMenuSloppyState *self) {
+  return self->m_init_guard;
+}
+
+//  writes the data member bool QMenuSloppyState::m_init_guard
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState12m_init_guard(
+    QMenuSloppyState *self,
+    bool value) {
+  self->m_init_guard = value;
+}
+
+//  reads the data member bool QMenuSloppyState::m_first_mouse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QMenuSloppyState13m_first_mouse(QMenuSloppyState *self) {
+  return self->m_first_mouse;
+}
+
+//  writes the data member bool QMenuSloppyState::m_first_mouse
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState13m_first_mouse(
+    QMenuSloppyState *self,
+    bool value) {
+  self->m_first_mouse = value;
+}
+
+//  reads the data member bool QMenuSloppyState::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QMenuSloppyState9m_enabled(QMenuSloppyState *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QMenuSloppyState::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState9m_enabled(
+    QMenuSloppyState *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member bool QMenuSloppyState::m_uni_directional
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QMenuSloppyState17m_uni_directional(
+    QMenuSloppyState *self) {
+  return self->m_uni_directional;
+}
+
+//  writes the data member bool QMenuSloppyState::m_uni_directional
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState17m_uni_directional(
+    QMenuSloppyState *self,
+    bool value) {
+  self->m_uni_directional = value;
+}
+
+//  reads the data member bool QMenuSloppyState::m_select_other_actions
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QMenuSloppyState22m_select_other_actions(
+    QMenuSloppyState *self) {
+  return self->m_select_other_actions;
+}
+
+//  writes the data member bool QMenuSloppyState::m_select_other_actions
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState22m_select_other_actions(
+    QMenuSloppyState *self,
+    bool value) {
+  self->m_select_other_actions = value;
+}
+
+//  reads the data member bool
+//      QMenuSloppyState::m_discard_state_when_entering_parent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QMenuSloppyState36m_discard_state_when_entering_parent(
+    QMenuSloppyState *self) {
+  return self->m_discard_state_when_entering_parent;
+}
+
+//  writes the data member bool
+//      QMenuSloppyState::m_discard_state_when_entering_parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState36m_discard_state_when_entering_parent(
+    QMenuSloppyState *self,
+    bool value) {
+  self->m_discard_state_when_entering_parent = value;
+}
+
+//  reads the data member bool QMenuSloppyState::m_dont_start_time_on_leave
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QMenuSloppyState26m_dont_start_time_on_leave(
+    QMenuSloppyState *self) {
+  return self->m_dont_start_time_on_leave;
+}
+
+//  writes the data member bool QMenuSloppyState::m_dont_start_time_on_leave
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState26m_dont_start_time_on_leave(
+    QMenuSloppyState *self,
+    bool value) {
+  self->m_dont_start_time_on_leave = value;
+}
+
+//  reads the data member bool QMenuSloppyState::m_use_reset_action
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QMenuSloppyState18m_use_reset_action(
+    QMenuSloppyState *self) {
+  return self->m_use_reset_action;
+}
+
+//  writes the data member bool QMenuSloppyState::m_use_reset_action
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMenuSloppyState18m_use_reset_action(
+    QMenuSloppyState *self,
+    bool value) {
+  self->m_use_reset_action = value;
+}
+
+#endif  // QT_CONFIG(menu)
+#endif  // QT_CONFIG(menu)

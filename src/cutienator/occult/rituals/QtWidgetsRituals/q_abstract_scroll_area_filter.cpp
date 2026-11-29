@@ -162,3 +162,28 @@ bool ritual_own_ZN25QAbstractScrollAreaFilter11eventFilterEP7QObjectP6QEvent(
 }
 
 #endif  // QT_CONFIG(scrollarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(scrollarea)
+
+//  reads the data member QAbstractScrollAreaPrivate *
+//      QAbstractScrollAreaFilter::d
+extern "C" Q_DECL_EXPORT
+QAbstractScrollAreaPrivate *ritual_get_25QAbstractScrollAreaFilter1d(
+    QAbstractScrollAreaFilter *self) {
+  return self->d;
+}
+
+//  writes the data member QAbstractScrollAreaPrivate *
+//      QAbstractScrollAreaFilter::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractScrollAreaFilter1d(
+    QAbstractScrollAreaFilter *self,
+    QAbstractScrollAreaPrivate *value) {
+  self->d = value;
+}
+
+#endif  // QT_CONFIG(scrollarea)

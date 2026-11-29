@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -37,8 +39,9 @@ class QTcpKeepAliveConfiguration(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QTcpKeepAliveConfiguration that has a ritual and
   that Python can call so far, 3 names in all: 'isEqual', '__eq__', '__ne__'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QTcpKeepAliveConfiguration that Python can read are attributes, 1 in
+  all: 'probeCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,6 +49,12 @@ class QTcpKeepAliveConfiguration(CuteMixin, metaclass=MetaCute):
   - Qt's 'QTcpKeepAliveConfiguration::~QTcpKeepAliveConfiguration()': the
     destructor: Python removes its C++ QTcpKeepAliveConfiguration by it, and
     has no other use for it.
+  - Qt's 'reads the data member std::chrono::duration<int>
+    QTcpKeepAliveConfiguration::idleTimeBeforeProbes': gives a type Python
+    has no way to take yet.
+  - Qt's 'reads the data member std::chrono::duration<int>
+    QTcpKeepAliveConfiguration::intervalBetweenProbes': gives a type Python
+    has no way to take yet.
 
   What to expect
   --------------
@@ -83,12 +92,28 @@ class QTcpKeepAliveConfiguration(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTcpKeepAliveConfiguration, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  probeCount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @probeCount.GET
+  def _getProbeCount(self) -> int:
+    """
+    Reads Qt's data member 'int QTcpKeepAliveConfiguration::probeCount'.
+    """
+    #  reads the data member int QTcpKeepAliveConfiguration::probeCount
+    return self.uglySide.call(
+        'ritual_get_26QTcpKeepAliveConfiguration10probeCount',
+    )
 
   @overload(THIS)
   def isEqual(self, other: QTcpKeepAliveConfiguration) -> bool:
@@ -117,6 +142,19 @@ class QTcpKeepAliveConfiguration(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @probeCount.SET
+  def _setProbeCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTcpKeepAliveConfiguration::probeCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('probeCount', value, int)
+    #  writes the data member int QTcpKeepAliveConfiguration::probeCount
+    self.uglySide.call(
+        'ritual_set_26QTcpKeepAliveConfiguration10probeCount', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +162,18 @@ class QTcpKeepAliveConfiguration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTcpKeepAliveConfiguration:
+    """
+    Gives a new QTcpKeepAliveConfiguration made by Qt's copy constructor: a
+    C++ QTcpKeepAliveConfiguration of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QTcpKeepAliveConfiguration(self)
+
+  def __deepcopy__(self, memo: dict) -> QTcpKeepAliveConfiguration:
+    """As '__copy__': C++ copies a QTcpKeepAliveConfiguration whole."""
+    return QTcpKeepAliveConfiguration(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QTcpKeepAliveConfiguration) -> bool:
@@ -192,6 +242,44 @@ class QTcpKeepAliveConfiguration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTcpKeepAliveConfiguration::QTcpKeepAliveConfiguration()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtcpkeepaliveconfiguration.html
+    """
+    #  QTcpKeepAliveConfiguration::QTcpKeepAliveConfiguration()
+    self._noteCreation(QTcpKeepAliveConfiguration, lambda: Rituals.call(
+        'ritual_ZN26QTcpKeepAliveConfigurationC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTcpKeepAliveConfiguration) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTcpKeepAliveConfiguration::QTcpKeepAliveConfiguration(const
+    QTcpKeepAliveConfiguration &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtcpkeepaliveconfiguration.html
+
+    Parameters
+    ----------
+
+    other : QTcpKeepAliveConfiguration
+      Passed on as a value: Qt reads the C++ QTcpKeepAliveConfiguration,
+      which stays Python's own.
+    """
+    #  QTcpKeepAliveConfiguration::QTcpKeepAliveConfiguration(const
+    #      QTcpKeepAliveConfiguration &other)
+    self._noteCreation(QTcpKeepAliveConfiguration, lambda: Rituals.call(
+        'ritual_ZN26QTcpKeepAliveConfigurationC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

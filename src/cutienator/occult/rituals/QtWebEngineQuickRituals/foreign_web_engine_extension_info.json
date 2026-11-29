@@ -8,6 +8,8 @@
     "ritual_ZN29ForeignWebEngineExtensionInfo20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN29ForeignWebEngineExtensionInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN29ForeignWebEngineExtensionInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN29ForeignWebEngineExtensionInfoC1Ev": ["address"],
+    "ritual_ZN29ForeignWebEngineExtensionInfoC1ERKS_": ["address", "address"]
   }
 }

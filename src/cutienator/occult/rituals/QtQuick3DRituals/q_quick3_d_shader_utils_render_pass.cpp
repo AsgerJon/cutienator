@@ -448,3 +448,43 @@ void ritual_drop_QQuick3DShaderUtilsRenderPass__QQmlListProperty_QQuick3DShaderU
     QQmlListProperty<QQuick3DShaderUtilsShader> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector<QQuick3DShaderUtilsRenderCommand *>
+//      QQuick3DShaderUtilsRenderPass::m_commands
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DShaderUtilsRenderCommand *> *ritual_get_29QQuick3DShaderUtilsRenderPass10m_commands(
+    QQuick3DShaderUtilsRenderPass *self) {
+  return &self->m_commands;
+}
+
+//  writes the data member QVector<QQuick3DShaderUtilsRenderCommand *>
+//      QQuick3DShaderUtilsRenderPass::m_commands
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DShaderUtilsRenderPass10m_commands(
+    QQuick3DShaderUtilsRenderPass *self,
+    const QList<QQuick3DShaderUtilsRenderCommand *> *value) {
+  self->m_commands = *value;
+}
+
+//  reads the data member QQuick3DShaderUtilsBuffer *
+//      QQuick3DShaderUtilsRenderPass::outputBuffer
+extern "C" Q_DECL_EXPORT
+QQuick3DShaderUtilsBuffer *ritual_get_29QQuick3DShaderUtilsRenderPass12outputBuffer(
+    QQuick3DShaderUtilsRenderPass *self) {
+  return self->outputBuffer;
+}
+
+//  writes the data member QQuick3DShaderUtilsBuffer *
+//      QQuick3DShaderUtilsRenderPass::outputBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DShaderUtilsRenderPass12outputBuffer(
+    QQuick3DShaderUtilsRenderPass *self,
+    QQuick3DShaderUtilsBuffer *value) {
+  self->outputBuffer = value;
+}

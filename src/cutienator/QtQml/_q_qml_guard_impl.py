@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,13 +47,20 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlGuardImpl that has a ritual and that Python can
   call so far, 4 names in all: 'addGuard', 'remGuard', 'setObject', 'isNull'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QQmlGuardImpl that Python can read are attributes, 2 in all: 'o',
+  'next'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlGuardImpl::~QQmlGuardImpl()': the destructor: Python never
     removes a C++ QQmlGuardImpl.
+  - Qt's 'reads the data member QQmlGuardImpl ** QQmlGuardImpl::prev': gives
+    a type Python has no way to take yet.
+  - Qt's 'reads the data member ObjectDestroyedFn
+    QQmlGuardImpl::objectDestroyed': gives a type Python has no way to take
+    yet.
 
   What to expect
   --------------
@@ -89,12 +98,38 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlGuardImpl, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  o = Field()
+  next = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @o.GET
+  def _getO(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QQmlGuardImpl::o'.
+    """
+    #  reads the data member QObject * QQmlGuardImpl::o
+    address = self.uglySide.call('ritual_get_13QQmlGuardImpl1o')
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @next.GET
+  def _getNext(self) -> Optional[QQmlGuardImpl]:
+    """
+    Reads Qt's data member 'QQmlGuardImpl * QQmlGuardImpl::next'.
+    """
+    #  reads the data member QQmlGuardImpl * QQmlGuardImpl::next
+    address = self.uglySide.call('ritual_get_13QQmlGuardImpl4next')
+    return QQmlGuardImpl._cuteAt(address)
 
   def isNull(self) -> bool:
     """
@@ -108,6 +143,33 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @o.SET
+  def _setO(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QQmlGuardImpl::o'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('o', value, QObject, NoneType)
+    #  writes the data member QObject * QQmlGuardImpl::o
+    self.uglySide.call(
+        'ritual_set_13QQmlGuardImpl1o', self._addressOf(value, 'QObject'),
+    )
+
+  @next.SET
+  def _setNext(self, value: QQmlGuardImpl) -> None:
+    """
+    Writes Qt's data member 'QQmlGuardImpl * QQmlGuardImpl::next'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlGuardImpl, NoneType)):
+      raise TypeException('next', value, QQmlGuardImpl, NoneType)
+    #  writes the data member QQmlGuardImpl * QQmlGuardImpl::next
+    self.uglySide.call(
+        'ritual_set_13QQmlGuardImpl4next', self._addressOf(value),
+    )
 
   @overload(QObject)
   @overload(NoneType)

@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QCameraLensData(CuteMixin, metaclass=MetaCute):
@@ -31,8 +37,10 @@ class QCameraLensData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::QCameraLensData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's Qt3DRender::QCameraLensData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::QCameraLensData that Python can read are attributes, 2 in all:
+  'projectionMatrix', 'exposure'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +85,13 @@ class QCameraLensData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QCameraLensData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  projectionMatrix = Field()
+  exposure = Field()
 
   #  Virtual Variables
 
@@ -84,9 +99,65 @@ class QCameraLensData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @projectionMatrix.GET
+  def _getProjectionMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4
+    Qt3DRender::QCameraLensData::projectionMatrix' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QCameraLensData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMatrix4x4
+    #      Qt3DRender::QCameraLensData::projectionMatrix
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender15QCameraLensData16projectionMatrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @exposure.GET
+  def _getExposure(self) -> float:
+    """
+    Reads Qt's data member 'float Qt3DRender::QCameraLensData::exposure'.
+    """
+    #  reads the data member float Qt3DRender::QCameraLensData::exposure
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender15QCameraLensData8exposure',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @projectionMatrix.SET
+  def _setProjectionMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    Qt3DRender::QCameraLensData::projectionMatrix'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('projectionMatrix', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      Qt3DRender::QCameraLensData::projectionMatrix
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender15QCameraLensData16projectionMatrix',
+        self._valueOf(value),
+    )
+
+  @exposure.SET
+  def _setExposure(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Qt3DRender::QCameraLensData::exposure'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('exposure', value, int, float)
+    #  writes the data member float Qt3DRender::QCameraLensData::exposure
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender15QCameraLensData8exposure', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,9 +167,60 @@ class QCameraLensData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCameraLensData:
+    """
+    Gives a new Qt3DRender::QCameraLensData made by Qt's copy constructor: a
+    C++ Qt3DRender::QCameraLensData of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QCameraLensData(self)
+
+  def __deepcopy__(self, memo: dict) -> QCameraLensData:
+    """As '__copy__': C++ copies a Qt3DRender::QCameraLensData whole."""
+    return QCameraLensData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QCameraLensData::QCameraLensData()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qcameralensdata.html#QCameraLensData
+    """
+    #  Qt3DRender::QCameraLensData::QCameraLensData()
+    self._noteCreation(QCameraLensData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender15QCameraLensDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCameraLensData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QCameraLensData::QCameraLensData(const
+    Qt3DRender::QCameraLensData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qcameralensdata.html#QCameraLensData
+
+    Parameters
+    ----------
+
+    other : QCameraLensData
+      Passed on as a value: Qt reads the C++ Qt3DRender::QCameraLensData,
+      which stays Python's own.
+    """
+    #  Qt3DRender::QCameraLensData::QCameraLensData(const
+    #      Qt3DRender::QCameraLensData &other)
+    self._noteCreation(QCameraLensData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender15QCameraLensDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -8,6 +8,50 @@
     "ritual_ZNK8QSSGMesh12MeshInternal6Subset12toMeshSubsetEv": [
       "address", "address"
     ],
-    "ritual_ZN8QSSGMesh12MeshInternal6SubsetD1Ev": ["nothing", "address"]
+    "ritual_ZN8QSSGMesh12MeshInternal6SubsetD1Ev": ["nothing", "address"],
+    "ritual_ZN8QSSGMesh12MeshInternal6SubsetC1Ev": ["address"],
+    "ritual_ZN8QSSGMesh12MeshInternal6SubsetC1ERKS1_": ["address", "address"],
+    "ritual_get_8QSSGMesh12MeshInternal6Subset12rawNameUtf16": [
+      "address", "address"
+    ],
+    "ritual_set_8QSSGMesh12MeshInternal6Subset12rawNameUtf16": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8QSSGMesh12MeshInternal6Subset10nameLength": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8QSSGMesh12MeshInternal6Subset10nameLength": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QSSGMesh12MeshInternal6Subset6bounds": [
+      "address", "address"
+    ],
+    "ritual_set_8QSSGMesh12MeshInternal6Subset6bounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8QSSGMesh12MeshInternal6Subset6offset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8QSSGMesh12MeshInternal6Subset6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QSSGMesh12MeshInternal6Subset5count": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8QSSGMesh12MeshInternal6Subset5count": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QSSGMesh12MeshInternal6Subset16lightmapSizeHint": [
+      "address", "address"
+    ],
+    "ritual_set_8QSSGMesh12MeshInternal6Subset16lightmapSizeHint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8QSSGMesh12MeshInternal6Subset8lodCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8QSSGMesh12MeshInternal6Subset8lodCount": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

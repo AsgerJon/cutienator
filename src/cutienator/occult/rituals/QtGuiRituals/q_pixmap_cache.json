@@ -22,6 +22,8 @@
     "ritual_ZN12QPixmapCache6removeERK7QString": ["nothing", "text"],
     "ritual_ZN12QPixmapCache6removeERKNS_3KeyE": ["nothing", "address"],
     "ritual_ZN12QPixmapCache5clearEv": ["nothing"],
-    "ritual_ZN12QPixmapCacheD1Ev": ["nothing", "address"]
+    "ritual_ZN12QPixmapCacheD1Ev": ["nothing", "address"],
+    "ritual_ZN12QPixmapCacheC1Ev": ["address"],
+    "ritual_ZN12QPixmapCacheC1ERKS_": ["address", "address"]
   }
 }

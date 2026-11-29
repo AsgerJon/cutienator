@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,8 +52,10 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 15 names in all: 'origin', 'setOrigin',
   'direction', 'setDirection', 'distance', 'setDistance', 'contains',
   'point', 'projectedDistance', 'project', 'transform', 'transformed',
-  '__eq__', '__ne__', 'isValid'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__eq__', '__ne__', 'isValid'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's Qt3DRender::RayCasting::QRay3D that
+  Python can read are attributes, 3 in all: 'm_origin', 'm_direction',
+  'm_distance'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +100,65 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::RayCasting::QRay3D, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_origin = Field()
+  m_direction = Field()
+  m_distance = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_origin.GET
+  def _getM_origin(self) -> QVector3D:
+    """
+    Reads Qt's data member 'Vector3D
+    Qt3DRender::RayCasting::QRay3D::m_origin' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::RayCasting::QRay3D. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Vector3D
+    #      Qt3DRender::RayCasting::QRay3D::m_origin
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender10RayCasting6QRay3D8m_origin',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_direction.GET
+  def _getM_direction(self) -> QVector3D:
+    """
+    Reads Qt's data member 'Vector3D
+    Qt3DRender::RayCasting::QRay3D::m_direction' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::RayCasting::QRay3D. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Vector3D
+    #      Qt3DRender::RayCasting::QRay3D::m_direction
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender10RayCasting6QRay3D11m_direction',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_distance.GET
+  def _getM_distance(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::RayCasting::QRay3D::m_distance'.
+    """
+    #  reads the data member float Qt3DRender::RayCasting::QRay3D::m_distance
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender10RayCasting6QRay3D10m_distance',
+    )
 
   def origin(self) -> QVector3D:
     """
@@ -355,6 +412,55 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_origin.SET
+  def _setM_origin(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'Vector3D
+    Qt3DRender::RayCasting::QRay3D::m_origin'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_origin', value, QVector3D)
+    #  writes the data member Vector3D
+    #      Qt3DRender::RayCasting::QRay3D::m_origin
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender10RayCasting6QRay3D8m_origin',
+        self._valueOf(value),
+    )
+
+  @m_direction.SET
+  def _setM_direction(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'Vector3D
+    Qt3DRender::RayCasting::QRay3D::m_direction'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_direction', value, QVector3D)
+    #  writes the data member Vector3D
+    #      Qt3DRender::RayCasting::QRay3D::m_direction
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender10RayCasting6QRay3D11m_direction',
+        self._valueOf(value),
+    )
+
+  @m_distance.SET
+  def _setM_distance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::RayCasting::QRay3D::m_distance'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_distance', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::RayCasting::QRay3D::m_distance
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender10RayCasting6QRay3D10m_distance', value,
+    )
+
   @overload(QVector3D)
   def setOrigin(self, value: QVector3D) -> None:
     """
@@ -428,6 +534,18 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRay3D:
+    """
+    Gives a new Qt3DRender::RayCasting::QRay3D made by Qt's copy constructor:
+    a C++ Qt3DRender::RayCasting::QRay3D of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QRay3D(self)
+
+  def __deepcopy__(self, memo: dict) -> QRay3D:
+    """As '__copy__': C++ copies a Qt3DRender::RayCasting::QRay3D whole."""
+    return QRay3D(self)
 
   @overload(THIS)
   def __eq__(self, other: QRay3D) -> bool:
@@ -552,6 +670,31 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRay3D, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender10RayCasting6QRay3DC1ERK9QVector3DS4_f',
         self._valueOf(origin), self._valueOf(direction), distance,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRay3D) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::RayCasting::QRay3D::QRay3D(const
+    Qt3DRender::RayCasting::QRay3D &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-raycasting-qray3d.html#QRay3D
+
+    Parameters
+    ----------
+
+    other : QRay3D
+      Passed on as a value: Qt reads the C++ Qt3DRender::RayCasting::QRay3D,
+      which stays Python's own.
+    """
+    #  Qt3DRender::RayCasting::QRay3D::QRay3D(const
+    #      Qt3DRender::RayCasting::QRay3D &other)
+    self._noteCreation(QRay3D, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender10RayCasting6QRay3DC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

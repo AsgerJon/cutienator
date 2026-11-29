@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -35,8 +39,10 @@ class QTextCodecData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QTextCodecData yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QTextCodecData yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QTextCodecData that Python
+  can read are attributes, 1 in all: 'allCodecs'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,7 +53,7 @@ class QTextCodecData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -89,6 +95,12 @@ class QTextCodecData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextCodecData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  allCodecs = Field()
 
   #  Virtual Variables
 
@@ -96,9 +108,38 @@ class QTextCodecData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @allCodecs.GET
+  def _getAllCodecs(self) -> QList[QTextCodec]:
+    """
+    Reads Qt's data member 'QList<QTextCodec *> QTextCodecData::allCodecs' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTextCodecData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QTextCodec *> QTextCodecData::allCodecs
+    address = self.uglySide.call('ritual_get_14QTextCodecData9allCodecs')
+    from . import QTextCodec
+    return QList[QTextCodec]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @allCodecs.SET
+  def _setAllCodecs(self, value: QList[QTextCodec]) -> None:
+    """
+    Writes Qt's data member 'QList<QTextCodec *> QTextCodecData::allCodecs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextCodec
+    if isinstance(value, (list, tuple)):
+      value = QList[QTextCodec](value)
+    if not isinstance(value, QList[QTextCodec]):
+      raise TypeException('allCodecs', value, QList[QTextCodec])
+    #  writes the data member QList<QTextCodec *> QTextCodecData::allCodecs
+    self.uglySide.call(
+        'ritual_set_14QTextCodecData9allCodecs', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +148,18 @@ class QTextCodecData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextCodecData:
+    """
+    Gives a new QTextCodecData made by Qt's copy constructor: a C++
+    QTextCodecData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextCodecData(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextCodecData:
+    """As '__copy__': C++ copies a QTextCodecData whole."""
+    return QTextCodecData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +176,26 @@ class QTextCodecData(CuteMixin, metaclass=MetaCute):
     #  QTextCodecData::QTextCodecData()
     self._noteCreation(QTextCodecData, lambda: Rituals.call(
         'ritual_ZN14QTextCodecDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextCodecData) -> None:
+    """
+    Notes what was given, for Qt's 'QTextCodecData::QTextCodecData(const
+    QTextCodecData &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextcodecdata.html#QTextCodecData
+
+    Parameters
+    ----------
+
+    other : QTextCodecData
+      Passed on as a value: Qt reads the C++ QTextCodecData, which stays
+      Python's own.
+    """
+    #  QTextCodecData::QTextCodecData(const QTextCodecData &other)
+    self._noteCreation(QTextCodecData, lambda: Rituals.call(
+        'ritual_ZN14QTextCodecDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -58,7 +60,9 @@ class QQmlTableModelColumn(CuteMixin, metaclass=MetaCute):
   'whatsThisChanged', 'fontChanged', 'textAlignmentChanged',
   'backgroundChanged', 'foregroundChanged', 'checkStateChanged',
   'accessibleTextChanged', 'accessibleDescriptionChanged', 'sizeHintChanged'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQmlTableModelColumn that Python can read are attributes, 1 in all:
+  'mGetters'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -168,12 +172,34 @@ class QQmlTableModelColumn(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTableModelColumn, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  mGetters = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mGetters.GET
+  def _getMGetters(self) -> QHash[str, QJSValue]:
+    """
+    Reads Qt's data member 'QHash<QString, QJSValue>
+    QQmlTableModelColumn::mGetters' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlTableModelColumn. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QString, QJSValue>
+    #      QQmlTableModelColumn::mGetters
+    address = self.uglySide.call(
+        'ritual_get_20QQmlTableModelColumn8mGetters',
+    )
+    from ..QtQml import QJSValue
+    return QHash[str, QJSValue]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -491,6 +517,24 @@ class QQmlTableModelColumn(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mGetters.SET
+  def _setMGetters(self, value: QHash[str, QJSValue]) -> None:
+    """
+    Writes Qt's data member 'QHash<QString, QJSValue>
+    QQmlTableModelColumn::mGetters'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQml import QJSValue
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QJSValue](value)
+    if not isinstance(value, QHash[str, QJSValue]):
+      raise TypeException('mGetters', value, QHash[str, QJSValue])
+    #  writes the data member QHash<QString, QJSValue>
+    #      QQmlTableModelColumn::mGetters
+    self.uglySide.call(
+        'ritual_set_20QQmlTableModelColumn8mGetters', self._valueOf(value),
+    )
 
   @overload(QJSValue)
   def setDisplay(self, stringOrFunction: QJSValue) -> None:
@@ -1072,3 +1116,16 @@ class QQmlTableModelColumn(CuteMixin, metaclass=MetaCute):
         "yet. Qt's 'const QHash<int, QString> "
         "QQmlTableModelColumn::supportedRoleNames()': gives a type Python "
         "has no way to take yet.")
+
+
+#  Qt's 'QList<QQmlTableModelColumn *>': the list of QQmlTableModelColumn,
+#  which 'QList[QQmlTableModelColumn]' gives. It is made here, so that there
+#  is one as soon as there can be a QQmlTableModelColumn.
+QList.createKind(
+    QQmlTableModelColumn, 'address',
+    make='ritual_list_make_QQmlTableModelColumn_ptr',
+    add='ritual_list_add_QQmlTableModelColumn_ptr',
+    size='ritual_list_size_QQmlTableModelColumn_ptr',
+    at='ritual_list_at_QQmlTableModelColumn_ptr',
+    drop='ritual_list_drop_QQmlTableModelColumn_ptr',
+)

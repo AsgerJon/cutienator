@@ -779,3 +779,174 @@ void ritual_drop_QDeclarativePositionSource__QBindable_QDeclarativePosition(
     QBindable<QDeclarativePosition *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qdeclarativepluginparameter_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QGeoPositionInfoSource *
+//      QDeclarativePositionSource::m_positionSource
+extern "C" Q_DECL_EXPORT
+QGeoPositionInfoSource *ritual_get_26QDeclarativePositionSource16m_positionSource(
+    QDeclarativePositionSource *self) {
+  return self->m_positionSource;
+}
+
+//  writes the data member QGeoPositionInfoSource *
+//      QDeclarativePositionSource::m_positionSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativePositionSource16m_positionSource(
+    QDeclarativePositionSource *self,
+    QGeoPositionInfoSource *value) {
+  self->m_positionSource = value;
+}
+
+//  reads the data member PositioningMethods
+//      QDeclarativePositionSource::m_preferredPositioningMethods
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QDeclarativePositionSource29m_preferredPositioningMethods(
+    QDeclarativePositionSource *self) {
+  return static_cast<int>(self->m_preferredPositioningMethods.toInt());
+}
+
+//  writes the data member PositioningMethods
+//      QDeclarativePositionSource::m_preferredPositioningMethods
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativePositionSource29m_preferredPositioningMethods(
+    QDeclarativePositionSource *self,
+    int value) {
+  self->m_preferredPositioningMethods = QFlags<QDeclarativePositionSource::PositioningMethod>::fromInt(value);
+}
+
+//  reads the data member int QDeclarativePositionSource::m_updateInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QDeclarativePositionSource16m_updateInterval(
+    QDeclarativePositionSource *self) {
+  return self->m_updateInterval;
+}
+
+//  writes the data member int QDeclarativePositionSource::m_updateInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativePositionSource16m_updateInterval(
+    QDeclarativePositionSource *self,
+    int value) {
+  self->m_updateInterval = value;
+}
+
+//  reads the data member QList<QDeclarativePluginParameter *>
+//      QDeclarativePositionSource::m_parameters
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativePluginParameter *> *ritual_get_26QDeclarativePositionSource12m_parameters(
+    QDeclarativePositionSource *self) {
+  return &self->m_parameters;
+}
+
+//  writes the data member QList<QDeclarativePluginParameter *>
+//      QDeclarativePositionSource::m_parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativePositionSource12m_parameters(
+    QDeclarativePositionSource *self,
+    const QList<QDeclarativePluginParameter *> *value) {
+  self->m_parameters = *value;
+}
+
+//  reads the data member quint8 QDeclarativePositionSource::m_singleUpdate
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_26QDeclarativePositionSource14m_singleUpdate(
+    QDeclarativePositionSource *self) {
+  return self->m_singleUpdate;
+}
+
+//  writes the data member quint8 QDeclarativePositionSource::m_singleUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativePositionSource14m_singleUpdate(
+    QDeclarativePositionSource *self,
+    quint8 value) {
+  self->m_singleUpdate = value;
+}
+
+//  reads the data member quint8 QDeclarativePositionSource::m_regularUpdates
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_26QDeclarativePositionSource16m_regularUpdates(
+    QDeclarativePositionSource *self) {
+  return self->m_regularUpdates;
+}
+
+//  writes the data member quint8
+//      QDeclarativePositionSource::m_regularUpdates
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativePositionSource16m_regularUpdates(
+    QDeclarativePositionSource *self,
+    quint8 value) {
+  self->m_regularUpdates = value;
+}
+
+//  reads the data member quint8
+//      QDeclarativePositionSource::m_componentComplete
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_26QDeclarativePositionSource19m_componentComplete(
+    QDeclarativePositionSource *self) {
+  return self->m_componentComplete;
+}
+
+//  writes the data member quint8
+//      QDeclarativePositionSource::m_componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativePositionSource19m_componentComplete(
+    QDeclarativePositionSource *self,
+    quint8 value) {
+  self->m_componentComplete = value;
+}
+
+//  reads the data member quint8
+//      QDeclarativePositionSource::m_parametersInitialized
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_26QDeclarativePositionSource23m_parametersInitialized(
+    QDeclarativePositionSource *self) {
+  return self->m_parametersInitialized;
+}
+
+//  writes the data member quint8
+//      QDeclarativePositionSource::m_parametersInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativePositionSource23m_parametersInitialized(
+    QDeclarativePositionSource *self,
+    quint8 value) {
+  self->m_parametersInitialized = value;
+}
+
+//  reads the data member quint8 QDeclarativePositionSource::m_startRequested
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_26QDeclarativePositionSource16m_startRequested(
+    QDeclarativePositionSource *self) {
+  return self->m_startRequested;
+}
+
+//  writes the data member quint8
+//      QDeclarativePositionSource::m_startRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativePositionSource16m_startRequested(
+    QDeclarativePositionSource *self,
+    quint8 value) {
+  self->m_startRequested = value;
+}
+
+//  reads the data member quint8
+//      QDeclarativePositionSource::m_defaultSourceUsed
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_26QDeclarativePositionSource19m_defaultSourceUsed(
+    QDeclarativePositionSource *self) {
+  return self->m_defaultSourceUsed;
+}
+
+//  writes the data member quint8
+//      QDeclarativePositionSource::m_defaultSourceUsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativePositionSource19m_defaultSourceUsed(
+    QDeclarativePositionSource *self,
+    quint8 value) {
+  self->m_defaultSourceUsed = value;
+}

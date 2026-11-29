@@ -8,6 +8,49 @@
       "nothing", "address", "float", "float", "unsigned char",
       "unsigned char", "unsigned char", "unsigned char"
     ],
-    "ritual_ZN11QSGGeometry14ColoredPoint2DD1Ev": ["nothing", "address"]
+    "ritual_ZN11QSGGeometry14ColoredPoint2DD1Ev": ["nothing", "address"],
+    "ritual_ZN11QSGGeometry14ColoredPoint2DC1Ev": ["address"],
+    "ritual_ZN11QSGGeometry14ColoredPoint2DC1ERKS0_": ["address", "address"],
+    "ritual_get_11QSGGeometry14ColoredPoint2D1x": ["float", "address"],
+    "ritual_set_11QSGGeometry14ColoredPoint2D1x": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_11QSGGeometry14ColoredPoint2D1y": ["float", "address"],
+    "ritual_set_11QSGGeometry14ColoredPoint2D1y": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_11QSGGeometry14ColoredPoint2D1r": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QSGGeometry14ColoredPoint2D1r": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QSGGeometry14ColoredPoint2D1g": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QSGGeometry14ColoredPoint2D1g": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QSGGeometry14ColoredPoint2D1b": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QSGGeometry14ColoredPoint2D1b": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_11QSGGeometry14ColoredPoint2D1a": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_11QSGGeometry14ColoredPoint2D1a": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_list_make_QSGGeometry__ColoredPoint2D": ["address"],
+    "ritual_list_add_QSGGeometry__ColoredPoint2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSGGeometry__ColoredPoint2D": ["long long", "address"],
+    "ritual_list_at_QSGGeometry__ColoredPoint2D": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSGGeometry__ColoredPoint2D": ["nothing", "address"]
   }
 }

@@ -39,6 +39,14 @@
     ],
     "ritual_own_ZN22QQuickFrictionAffector14affectParticleEP18QQuickParticleDatad": [
       "bool", "address", "address", "double"
+    ],
+    "ritual_get_22QQuickFrictionAffector8m_factor": ["double", "address"],
+    "ritual_set_22QQuickFrictionAffector8m_factor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFrictionAffector11m_threshold": ["double", "address"],
+    "ritual_set_22QQuickFrictionAffector11m_threshold": [
+      "nothing", "address", "double"
     ]
   }
 }

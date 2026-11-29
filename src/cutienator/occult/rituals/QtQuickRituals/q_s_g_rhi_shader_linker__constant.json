@@ -8,6 +8,24 @@
     "ritual_ZNK18QSGRhiShaderLinker8ConstanteqERKS0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN18QSGRhiShaderLinker8ConstantD1Ev": ["nothing", "address"]
+    "ritual_ZN18QSGRhiShaderLinker8ConstantD1Ev": ["nothing", "address"],
+    "ritual_ZN18QSGRhiShaderLinker8ConstantC1Ev": ["address"],
+    "ritual_ZN18QSGRhiShaderLinker8ConstantC1ERKS0_": ["address", "address"],
+    "ritual_get_18QSGRhiShaderLinker8Constant4size": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QSGRhiShaderLinker8Constant4size": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QSGRhiShaderLinker8Constant11specialType": [
+      "int", "address"
+    ],
+    "ritual_set_18QSGRhiShaderLinker8Constant11specialType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSGRhiShaderLinker8Constant5value": ["address", "address"],
+    "ritual_set_18QSGRhiShaderLinker8Constant5value": [
+      "nothing", "address", "address"
+    ]
   }
 }

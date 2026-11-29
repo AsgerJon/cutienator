@@ -1604,3 +1604,22 @@ void ritual_own_ZN18CartesianChartAxis31handleMinorGridLineColorChangedERK6QColo
     const QColor *color) {
   self->CartesianChartAxis::handleMinorGridLineColorChanged(*color);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF CartesianChartAxis::m_gridRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_18CartesianChartAxis10m_gridRect(
+    CartesianChartAxis *self) {
+  return &self->m_gridRect;
+}
+
+//  writes the data member QRectF CartesianChartAxis::m_gridRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_18CartesianChartAxis10m_gridRect(
+    CartesianChartAxis *self,
+    const QRectF *value) {
+  self->m_gridRect = *value;
+}

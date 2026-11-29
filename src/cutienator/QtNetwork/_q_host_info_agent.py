@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -43,9 +44,8 @@ class QHostInfoAgent(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHostInfoAgent that has a ritual and that Python can
-  call so far, 2 names in all: 'lookup', 'reverseLookup'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  call so far, 2 names in all: 'lookup', 'reverseLookup'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,7 +56,7 @@ class QHostInfoAgent(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 cannot be called and cannot be called
+  1 of the 6 functions Qt declares: 1 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -174,9 +174,54 @@ class QHostInfoAgent(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHostInfoAgent:
+    """
+    Gives a new QHostInfoAgent made by Qt's copy constructor: a C++
+    QHostInfoAgent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHostInfoAgent(self)
+
+  def __deepcopy__(self, memo: dict) -> QHostInfoAgent:
+    """As '__copy__': C++ copies a QHostInfoAgent whole."""
+    return QHostInfoAgent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QHostInfoAgent::QHostInfoAgent()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostinfoagent.html#QHostInfoAgent
+    """
+    #  QHostInfoAgent::QHostInfoAgent()
+    self._noteCreation(QHostInfoAgent, lambda: Rituals.call(
+        'ritual_ZN14QHostInfoAgentC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHostInfoAgent) -> None:
+    """
+    Notes what was given, for Qt's 'QHostInfoAgent::QHostInfoAgent(const
+    QHostInfoAgent &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostinfoagent.html#QHostInfoAgent
+
+    Parameters
+    ----------
+
+    other : QHostInfoAgent
+      Passed on as a value: Qt reads the C++ QHostInfoAgent, which stays
+      Python's own.
+    """
+    #  QHostInfoAgent::QHostInfoAgent(const QHostInfoAgent &other)
+    self._noteCreation(QHostInfoAgent, lambda: Rituals.call(
+        'ritual_ZN14QHostInfoAgentC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

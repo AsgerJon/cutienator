@@ -812,3 +812,24 @@ void ritual_own_ZN21QPlatformInputContext14setFocusObjectEP7QObject(
     QObject *object) {
   self->QPlatformInputContext::setFocusObject(object);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt::LayoutDirection
+//      QPlatformInputContext::m_inputDirection
+extern "C" Q_DECL_EXPORT
+Qt::LayoutDirection ritual_get_21QPlatformInputContext16m_inputDirection(
+    QPlatformInputContext *self) {
+  return self->m_inputDirection;
+}
+
+//  writes the data member Qt::LayoutDirection
+//      QPlatformInputContext::m_inputDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlatformInputContext16m_inputDirection(
+    QPlatformInputContext *self,
+    Qt::LayoutDirection value) {
+  self->m_inputDirection = value;
+}

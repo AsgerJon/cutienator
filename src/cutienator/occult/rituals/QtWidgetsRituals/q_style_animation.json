@@ -43,6 +43,18 @@
     "ritual_own_ZNK15QStyleAnimation14isUpdateNeededEv": ["bool", "address"],
     "ritual_own_ZN15QStyleAnimation17updateCurrentTimeEi": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_get_15QStyleAnimation6_delay": ["int", "address"],
+    "ritual_set_15QStyleAnimation6_delay": ["nothing", "address", "int"],
+    "ritual_get_15QStyleAnimation9_duration": ["int", "address"],
+    "ritual_set_15QStyleAnimation9_duration": ["nothing", "address", "int"],
+    "ritual_get_15QStyleAnimation10_startTime": ["address", "address"],
+    "ritual_set_15QStyleAnimation10_startTime": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QStyleAnimation4_fps": ["int", "address"],
+    "ritual_set_15QStyleAnimation4_fps": ["nothing", "address", "int"],
+    "ritual_get_15QStyleAnimation5_skip": ["int", "address"],
+    "ritual_set_15QStyleAnimation5_skip": ["nothing", "address", "int"]
   }
 }

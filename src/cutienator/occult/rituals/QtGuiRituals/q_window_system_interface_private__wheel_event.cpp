@@ -50,3 +50,168 @@ void ritual_ZN29QWindowSystemInterfacePrivate10WheelEventD1Ev(
     QWindowSystemInterfacePrivate::WheelEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::WheelEvent::WheelEvent(const
+//      QWindowSystemInterfacePrivate::WheelEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::WheelEvent *ritual_ZN29QWindowSystemInterfacePrivate10WheelEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::WheelEvent *other) {
+  return new QWindowSystemInterfacePrivate::WheelEvent(*other);
+}
+
+//  reads the data member QPoint
+//      QWindowSystemInterfacePrivate::WheelEvent::pixelDelta
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_29QWindowSystemInterfacePrivate10WheelEvent10pixelDelta(
+    QWindowSystemInterfacePrivate::WheelEvent *self) {
+  return &self->pixelDelta;
+}
+
+//  writes the data member QPoint
+//      QWindowSystemInterfacePrivate::WheelEvent::pixelDelta
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate10WheelEvent10pixelDelta(
+    QWindowSystemInterfacePrivate::WheelEvent *self,
+    const QPoint *value) {
+  self->pixelDelta = *value;
+}
+
+//  reads the data member QPoint
+//      QWindowSystemInterfacePrivate::WheelEvent::angleDelta
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_29QWindowSystemInterfacePrivate10WheelEvent10angleDelta(
+    QWindowSystemInterfacePrivate::WheelEvent *self) {
+  return &self->angleDelta;
+}
+
+//  writes the data member QPoint
+//      QWindowSystemInterfacePrivate::WheelEvent::angleDelta
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate10WheelEvent10angleDelta(
+    QWindowSystemInterfacePrivate::WheelEvent *self,
+    const QPoint *value) {
+  self->angleDelta = *value;
+}
+
+//  reads the data member int
+//      QWindowSystemInterfacePrivate::WheelEvent::qt4Delta
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QWindowSystemInterfacePrivate10WheelEvent8qt4Delta(
+    QWindowSystemInterfacePrivate::WheelEvent *self) {
+  return self->qt4Delta;
+}
+
+//  writes the data member int
+//      QWindowSystemInterfacePrivate::WheelEvent::qt4Delta
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate10WheelEvent8qt4Delta(
+    QWindowSystemInterfacePrivate::WheelEvent *self,
+    int value) {
+  self->qt4Delta = value;
+}
+
+//  reads the data member Qt::Orientation
+//      QWindowSystemInterfacePrivate::WheelEvent::qt4Orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_29QWindowSystemInterfacePrivate10WheelEvent14qt4Orientation(
+    QWindowSystemInterfacePrivate::WheelEvent *self) {
+  return self->qt4Orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QWindowSystemInterfacePrivate::WheelEvent::qt4Orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate10WheelEvent14qt4Orientation(
+    QWindowSystemInterfacePrivate::WheelEvent *self,
+    Qt::Orientation value) {
+  self->qt4Orientation = value;
+}
+
+//  reads the data member QPointF
+//      QWindowSystemInterfacePrivate::WheelEvent::localPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_29QWindowSystemInterfacePrivate10WheelEvent8localPos(
+    QWindowSystemInterfacePrivate::WheelEvent *self) {
+  return &self->localPos;
+}
+
+//  writes the data member QPointF
+//      QWindowSystemInterfacePrivate::WheelEvent::localPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate10WheelEvent8localPos(
+    QWindowSystemInterfacePrivate::WheelEvent *self,
+    const QPointF *value) {
+  self->localPos = *value;
+}
+
+//  reads the data member QPointF
+//      QWindowSystemInterfacePrivate::WheelEvent::globalPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_29QWindowSystemInterfacePrivate10WheelEvent9globalPos(
+    QWindowSystemInterfacePrivate::WheelEvent *self) {
+  return &self->globalPos;
+}
+
+//  writes the data member QPointF
+//      QWindowSystemInterfacePrivate::WheelEvent::globalPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate10WheelEvent9globalPos(
+    QWindowSystemInterfacePrivate::WheelEvent *self,
+    const QPointF *value) {
+  self->globalPos = *value;
+}
+
+//  reads the data member Qt::ScrollPhase
+//      QWindowSystemInterfacePrivate::WheelEvent::phase
+extern "C" Q_DECL_EXPORT
+Qt::ScrollPhase ritual_get_29QWindowSystemInterfacePrivate10WheelEvent5phase(
+    QWindowSystemInterfacePrivate::WheelEvent *self) {
+  return self->phase;
+}
+
+//  writes the data member Qt::ScrollPhase
+//      QWindowSystemInterfacePrivate::WheelEvent::phase
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate10WheelEvent5phase(
+    QWindowSystemInterfacePrivate::WheelEvent *self,
+    Qt::ScrollPhase value) {
+  self->phase = value;
+}
+
+//  reads the data member Qt::MouseEventSource
+//      QWindowSystemInterfacePrivate::WheelEvent::source
+extern "C" Q_DECL_EXPORT
+Qt::MouseEventSource ritual_get_29QWindowSystemInterfacePrivate10WheelEvent6source(
+    QWindowSystemInterfacePrivate::WheelEvent *self) {
+  return self->source;
+}
+
+//  writes the data member Qt::MouseEventSource
+//      QWindowSystemInterfacePrivate::WheelEvent::source
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate10WheelEvent6source(
+    QWindowSystemInterfacePrivate::WheelEvent *self,
+    Qt::MouseEventSource value) {
+  self->source = value;
+}
+
+//  reads the data member bool
+//      QWindowSystemInterfacePrivate::WheelEvent::inverted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QWindowSystemInterfacePrivate10WheelEvent8inverted(
+    QWindowSystemInterfacePrivate::WheelEvent *self) {
+  return self->inverted;
+}
+
+//  writes the data member bool
+//      QWindowSystemInterfacePrivate::WheelEvent::inverted
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate10WheelEvent8inverted(
+    QWindowSystemInterfacePrivate::WheelEvent *self,
+    bool value) {
+  self->inverted = value;
+}

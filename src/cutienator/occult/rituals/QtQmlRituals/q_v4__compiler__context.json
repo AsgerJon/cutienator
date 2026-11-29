@@ -35,6 +35,207 @@
     "ritual_ZNK3QV48Compiler7Context16canHaveTailCallsEv": [
       "bool", "address"
     ],
-    "ritual_ZNK3QV48Compiler7Context11isCaseBlockEv": ["bool", "address"]
+    "ritual_ZNK3QV48Compiler7Context11isCaseBlockEv": ["bool", "address"],
+    "ritual_get_3QV48Compiler7Context6parent": ["address", "address"],
+    "ritual_set_3QV48Compiler7Context6parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context4name": ["text", "address"],
+    "ritual_set_3QV48Compiler7Context4name": ["nothing", "address", "text"],
+    "ritual_get_3QV48Compiler7Context4line": ["int", "address"],
+    "ritual_set_3QV48Compiler7Context4line": ["nothing", "address", "int"],
+    "ritual_get_3QV48Compiler7Context6column": ["int", "address"],
+    "ritual_set_3QV48Compiler7Context6column": ["nothing", "address", "int"],
+    "ritual_get_3QV48Compiler7Context23registerCountInFunction": [
+      "int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context23registerCountInFunction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context13functionIndex": ["int", "address"],
+    "ritual_set_3QV48Compiler7Context13functionIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context10blockIndex": ["int", "address"],
+    "ritual_set_3QV48Compiler7Context10blockIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context7formals": ["address", "address"],
+    "ritual_set_3QV48Compiler7Context7formals": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context9arguments": ["address", "address"],
+    "ritual_set_3QV48Compiler7Context9arguments": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context10returnType": ["address", "address"],
+    "ritual_set_3QV48Compiler7Context10returnType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context6locals": ["address", "address"],
+    "ritual_set_3QV48Compiler7Context6locals": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context14moduleRequests": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context14moduleRequests": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context13importEntries": ["address", "address"],
+    "ritual_set_3QV48Compiler7Context13importEntries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context13exportEntries": ["address", "address"],
+    "ritual_set_3QV48Compiler7Context13exportEntries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context25localNameForDefaultExport": [
+      "text", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context25localNameForDefaultExport": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_3QV48Compiler7Context14nestedContexts": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context14nestedContexts": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context11controlFlow": ["address", "address"],
+    "ritual_set_3QV48Compiler7Context11controlFlow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context4code": ["address", "address"],
+    "ritual_set_3QV48Compiler7Context4code": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context29lineAndStatementNumberMapping": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context29lineAndStatementNumberMapping": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context10nRegisters": ["int", "address"],
+    "ritual_set_3QV48Compiler7Context10nRegisters": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context14registerOffset": ["int", "address"],
+    "ritual_set_3QV48Compiler7Context14registerOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context27sizeOfLocalTemporalDeadZone": [
+      "int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context27sizeOfLocalTemporalDeadZone": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context29firstTemporalDeadZoneRegister": [
+      "int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context29firstTemporalDeadZoneRegister": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context30sizeOfRegisterTemporalDeadZone": [
+      "int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context30sizeOfRegisterTemporalDeadZone": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context13hasDirectEval": ["bool", "address"],
+    "ritual_set_3QV48Compiler7Context13hasDirectEval": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context13allVarsEscape": ["bool", "address"],
+    "ritual_set_3QV48Compiler7Context13allVarsEscape": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context18hasNestedFunctions": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context18hasNestedFunctions": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context8isStrict": ["bool", "address"],
+    "ritual_set_3QV48Compiler7Context8isStrict": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context15isArrowFunction": ["bool", "address"],
+    "ritual_set_3QV48Compiler7Context15isArrowFunction": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context11isGenerator": ["bool", "address"],
+    "ritual_set_3QV48Compiler7Context11isGenerator": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context8usesThis": ["bool", "address"],
+    "ritual_set_3QV48Compiler7Context8usesThis": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context25innerFunctionAccessesThis": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context25innerFunctionAccessesThis": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context30innerFunctionAccessesNewTarget": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context30innerFunctionAccessesNewTarget": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context14returnsClosure": ["bool", "address"],
+    "ritual_set_3QV48Compiler7Context14returnsClosure": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context18argumentsCanEscape": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context18argumentsCanEscape": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context24requiresExecutionContext": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context24requiresExecutionContext": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context11isWithBlock": ["bool", "address"],
+    "ritual_set_3QV48Compiler7Context11isWithBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context12isCatchBlock": ["bool", "address"],
+    "ritual_set_3QV48Compiler7Context12isCatchBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context14caughtVariable": ["text", "address"],
+    "ritual_set_3QV48Compiler7Context14caughtVariable": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_3QV48Compiler7Context28lastBlockInitializerLocation": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context28lastBlockInitializerLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context19usesArgumentsObject": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context19usesArgumentsObject": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV48Compiler7Context11contextType": ["int", "address"],
+    "ritual_set_3QV48Compiler7Context11contextType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QV4__Compiler__Context_ptr": ["address"],
+    "ritual_list_add_QV4__Compiler__Context_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QV4__Compiler__Context_ptr": ["long long", "address"],
+    "ritual_list_at_QV4__Compiler__Context_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QV4__Compiler__Context_ptr": ["nothing", "address"]
   }
 }

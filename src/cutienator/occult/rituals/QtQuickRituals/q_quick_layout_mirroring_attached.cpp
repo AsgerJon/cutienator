@@ -451,3 +451,24 @@ void ritual_ZN29QQuickLayoutMirroringAttached22childrenInheritChangedEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickItemPrivate *
+//      QQuickLayoutMirroringAttached::itemPrivate
+extern "C" Q_DECL_EXPORT
+QQuickItemPrivate *ritual_get_29QQuickLayoutMirroringAttached11itemPrivate(
+    QQuickLayoutMirroringAttached *self) {
+  return self->itemPrivate;
+}
+
+//  writes the data member QQuickItemPrivate *
+//      QQuickLayoutMirroringAttached::itemPrivate
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickLayoutMirroringAttached11itemPrivate(
+    QQuickLayoutMirroringAttached *self,
+    QQuickItemPrivate *value) {
+  self->itemPrivate = value;
+}

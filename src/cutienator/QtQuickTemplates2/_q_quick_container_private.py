@@ -15,9 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
+from ..QtQuick import QQuickItemPrivate
 from . import QQuickControlPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,9 +59,12 @@ class QQuickContainerPrivate(QQuickControlPrivate):
   'reorderItems', 'maybeCullItem', 'maybeCullItems',
   '_q_currentIndexChanged', 'itemChildAdded', 'itemSiblingOrderChanged',
   'itemParentChanged', 'itemDestroyed', 'updateContentWidth',
-  'updateContentHeight', 'getContentWidth', 'getContentHeight'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'updateContentHeight', 'getContentWidth', 'getContentHeight'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickContainerPrivate that Python can read are attributes, 9 in all:
+  'hasContentWidth', 'hasContentHeight', 'contentWidth', 'contentHeight',
+  'contentData', 'contentModel', 'currentIndex', 'updatingCurrent',
+  'changeTypes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -198,12 +205,127 @@ class QQuickContainerPrivate(QQuickControlPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickContainerPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  hasContentWidth = Field()
+  hasContentHeight = Field()
+  contentWidth = Field()
+  contentHeight = Field()
+  contentData = Field()
+  contentModel = Field()
+  currentIndex = Field()
+  updatingCurrent = Field()
+  changeTypes = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hasContentWidth.GET
+  def _getHasContentWidth(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickContainerPrivate::hasContentWidth'.
+    """
+    #  reads the data member bool QQuickContainerPrivate::hasContentWidth
+    return self.uglySide.call(
+        'ritual_get_22QQuickContainerPrivate15hasContentWidth',
+    )
+
+  @hasContentHeight.GET
+  def _getHasContentHeight(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickContainerPrivate::hasContentHeight'.
+    """
+    #  reads the data member bool QQuickContainerPrivate::hasContentHeight
+    return self.uglySide.call(
+        'ritual_get_22QQuickContainerPrivate16hasContentHeight',
+    )
+
+  @contentWidth.GET
+  def _getContentWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickContainerPrivate::contentWidth'.
+    """
+    #  reads the data member qreal QQuickContainerPrivate::contentWidth
+    return self.uglySide.call(
+        'ritual_get_22QQuickContainerPrivate12contentWidth',
+    )
+
+  @contentHeight.GET
+  def _getContentHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickContainerPrivate::contentHeight'.
+    """
+    #  reads the data member qreal QQuickContainerPrivate::contentHeight
+    return self.uglySide.call(
+        'ritual_get_22QQuickContainerPrivate13contentHeight',
+    )
+
+  @contentData.GET
+  def _getContentData(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QObjectList QQuickContainerPrivate::contentData'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickContainerPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QObjectList QQuickContainerPrivate::contentData
+    address = self.uglySide.call(
+        'ritual_get_22QQuickContainerPrivate11contentData',
+    )
+    from ..QtCore import QObject
+    return QList[QObject]._cuteInside(address, self)
+
+  @contentModel.GET
+  def _getContentModel(self) -> Optional[QQmlObjectModel]:
+    """
+    Reads Qt's data member 'QQmlObjectModel *
+    QQuickContainerPrivate::contentModel'.
+    """
+    #  reads the data member QQmlObjectModel *
+    #      QQuickContainerPrivate::contentModel
+    address = self.uglySide.call(
+        'ritual_get_22QQuickContainerPrivate12contentModel',
+    )
+    from ..QtQmlModels import QQmlObjectModel
+    return QQmlObjectModel._cuteAt(address)
+
+  @currentIndex.GET
+  def _getCurrentIndex(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QQuickContainerPrivate::currentIndex'.
+    """
+    #  reads the data member qsizetype QQuickContainerPrivate::currentIndex
+    return self.uglySide.call(
+        'ritual_get_22QQuickContainerPrivate12currentIndex',
+    )
+
+  @updatingCurrent.GET
+  def _getUpdatingCurrent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickContainerPrivate::updatingCurrent'.
+    """
+    #  reads the data member bool QQuickContainerPrivate::updatingCurrent
+    return self.uglySide.call(
+        'ritual_get_22QQuickContainerPrivate15updatingCurrent',
+    )
+
+  @changeTypes.GET
+  def _getChangeTypes(self) -> QQuickItemPrivate.ChangeTypes:
+    """
+    Reads Qt's data member 'QQuickItemPrivate::ChangeTypes
+    QQuickContainerPrivate::changeTypes'.
+    """
+    #  reads the data member QQuickItemPrivate::ChangeTypes
+    #      QQuickContainerPrivate::changeTypes
+    return QQuickItemPrivate.ChangeTypes(self.uglySide.call(
+        'ritual_get_22QQuickContainerPrivate11changeTypes',
+    ))
 
   @overload(int)
   def itemAt(self, index: int) -> Optional[QQuickItem]:
@@ -262,6 +384,135 @@ class QQuickContainerPrivate(QQuickControlPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @hasContentWidth.SET
+  def _setHasContentWidth(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickContainerPrivate::hasContentWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasContentWidth', value, bool)
+    #  writes the data member bool QQuickContainerPrivate::hasContentWidth
+    self.uglySide.call(
+        'ritual_set_22QQuickContainerPrivate15hasContentWidth', value,
+    )
+
+  @hasContentHeight.SET
+  def _setHasContentHeight(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickContainerPrivate::hasContentHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasContentHeight', value, bool)
+    #  writes the data member bool QQuickContainerPrivate::hasContentHeight
+    self.uglySide.call(
+        'ritual_set_22QQuickContainerPrivate16hasContentHeight', value,
+    )
+
+  @contentWidth.SET
+  def _setContentWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickContainerPrivate::contentWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('contentWidth', value, int, float)
+    #  writes the data member qreal QQuickContainerPrivate::contentWidth
+    self.uglySide.call(
+        'ritual_set_22QQuickContainerPrivate12contentWidth', value,
+    )
+
+  @contentHeight.SET
+  def _setContentHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickContainerPrivate::contentHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('contentHeight', value, int, float)
+    #  writes the data member qreal QQuickContainerPrivate::contentHeight
+    self.uglySide.call(
+        'ritual_set_22QQuickContainerPrivate13contentHeight', value,
+    )
+
+  @contentData.SET
+  def _setContentData(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QObjectList
+    QQuickContainerPrivate::contentData'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('contentData', value, QList[QObject])
+    #  writes the data member QObjectList QQuickContainerPrivate::contentData
+    self.uglySide.call(
+        'ritual_set_22QQuickContainerPrivate11contentData',
+        self._valueOf(value),
+    )
+
+  @contentModel.SET
+  def _setContentModel(self, value: QQmlObjectModel) -> None:
+    """
+    Writes Qt's data member 'QQmlObjectModel *
+    QQuickContainerPrivate::contentModel'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQmlModels import QQmlObjectModel
+    if not isinstance(value, (QQmlObjectModel, NoneType)):
+      raise TypeException('contentModel', value, QQmlObjectModel, NoneType)
+    #  writes the data member QQmlObjectModel *
+    #      QQuickContainerPrivate::contentModel
+    self.uglySide.call(
+        'ritual_set_22QQuickContainerPrivate12contentModel',
+        self._addressOf(value),
+    )
+
+  @currentIndex.SET
+  def _setCurrentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QQuickContainerPrivate::currentIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentIndex', value, int)
+    #  writes the data member qsizetype QQuickContainerPrivate::currentIndex
+    self.uglySide.call(
+        'ritual_set_22QQuickContainerPrivate12currentIndex', value,
+    )
+
+  @updatingCurrent.SET
+  def _setUpdatingCurrent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickContainerPrivate::updatingCurrent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('updatingCurrent', value, bool)
+    #  writes the data member bool QQuickContainerPrivate::updatingCurrent
+    self.uglySide.call(
+        'ritual_set_22QQuickContainerPrivate15updatingCurrent', value,
+    )
+
+  @changeTypes.SET
+  def _setChangeTypes(self, value: QQuickItemPrivate.ChangeTypes) -> None:
+    """
+    Writes Qt's data member 'QQuickItemPrivate::ChangeTypes
+    QQuickContainerPrivate::changeTypes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickItemPrivate.ChangeTypes):
+      raise TypeException(
+          'changeTypes', value, QQuickItemPrivate.ChangeTypes)
+    #  writes the data member QQuickItemPrivate::ChangeTypes
+    #      QQuickContainerPrivate::changeTypes
+    self.uglySide.call(
+        'ritual_set_22QQuickContainerPrivate11changeTypes', value.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,6 +524,21 @@ class QQuickContainerPrivate(QQuickControlPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickContainerPrivate::QQuickContainerPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickcontainerprivate.html#QQuickContainerPrivate
+    """
+    #  QQuickContainerPrivate::QQuickContainerPrivate()
+    self._noteCreation(QQuickContainerPrivate, lambda: Rituals.call(
+        'ritual_ZN22QQuickContainerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

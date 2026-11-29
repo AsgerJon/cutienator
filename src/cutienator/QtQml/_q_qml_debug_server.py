@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QQmlDebugConnector
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QIODevice, QMetaObject
 else:
@@ -64,7 +64,9 @@ class QQmlDebugServer(QQmlDebugConnector):
   What has no ritual
   ------------------
 
-  2 of the 8 functions Qt declares: 2 not a gap.
+  3 of the 9 functions Qt declares: 2 not a gap; 1 the class is abstract, so
+  C++ cannot make one, and the C++ class of ours does not fill in every
+  function it leaves open.
 
   What to expect
   --------------
@@ -80,6 +82,9 @@ class QQmlDebugServer(QQmlDebugConnector):
   - Qt tells when it has removed the C++ QQmlDebugServer. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QQmlDebugServer that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,6 +227,19 @@ class QQmlDebugServer(QQmlDebugConnector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQmlDebugServer::QQmlDebugServer()': the class is abstract, so C++
+    cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QQmlDebugServer.__init__' has no cute function yet. Qt's "
+        "'QQmlDebugServer::QQmlDebugServer()': the class is abstract, so "
+        "C++ cannot make one, and the C++ class of ours does not fill in "
+        "every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

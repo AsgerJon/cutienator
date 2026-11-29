@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QQuickTimeLineObject
@@ -42,7 +45,9 @@ class QQuickTimeLineValue(QQuickTimeLineObject):
 
   Every function of Qt's QQuickTimeLineValue that has a ritual and that
   Python can call so far, 3 names in all: 'value', 'setValue', 'timeLine'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QQuickTimeLineValue that Python can read are attributes, 1 in all:
+  '_v'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,12 +121,26 @@ class QQuickTimeLineValue(QQuickTimeLineObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTimeLineValue, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _v = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_v.GET
+  def _getV(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTimeLineValue::_v'.
+    """
+    #  reads the data member qreal QQuickTimeLineValue::_v
+    return self.uglySide.call('ritual_get_19QQuickTimeLineValue2_v')
 
   def value(self) -> float:
     """
@@ -159,6 +178,17 @@ class QQuickTimeLineValue(QQuickTimeLineObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @_v.SET
+  def _setV(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTimeLineValue::_v'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_v', value, int, float)
+    #  writes the data member qreal QQuickTimeLineValue::_v
+    self.uglySide.call('ritual_set_19QQuickTimeLineValue2_v', value)
+
   @overload(float)
   def setValue(self, v: float) -> None:
     """
@@ -186,6 +216,18 @@ class QQuickTimeLineValue(QQuickTimeLineObject):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickTimeLineValue:
+    """
+    Gives a new QQuickTimeLineValue made by Qt's copy constructor: a C++
+    QQuickTimeLineValue of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickTimeLineValue(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickTimeLineValue:
+    """As '__copy__': C++ copies a QQuickTimeLineValue whole."""
+    return QQuickTimeLineValue(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,6 +252,29 @@ class QQuickTimeLineValue(QQuickTimeLineObject):
     #  QQuickTimeLineValue::QQuickTimeLineValue(qreal v)
     self._noteCreation(QQuickTimeLineValue, lambda: Rituals.call(
         'ritual_ZN19QQuickTimeLineValueC1Ed', v,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickTimeLineValue) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTimeLineValue::QQuickTimeLineValue(const QQuickTimeLineValue
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktimelinevalue.html#QQuickTimeLineValue
+
+    Parameters
+    ----------
+
+    other : QQuickTimeLineValue
+      Passed on as a value: Qt reads the C++ QQuickTimeLineValue, which stays
+      Python's own.
+    """
+    #  QQuickTimeLineValue::QQuickTimeLineValue(const QQuickTimeLineValue
+    #      &other)
+    self._noteCreation(QQuickTimeLineValue, lambda: Rituals.call(
+        'ritual_ZN19QQuickTimeLineValueC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

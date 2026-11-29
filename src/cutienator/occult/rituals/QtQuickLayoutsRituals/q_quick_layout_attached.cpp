@@ -758,3 +758,539 @@ QQuickItem *ritual_ZNK20QQuickLayoutAttached4itemEv(
     const QQuickLayoutAttached *self) {
   return self->item();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickLayoutAttached::m_minimumWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickLayoutAttached14m_minimumWidth(
+    QQuickLayoutAttached *self) {
+  return self->m_minimumWidth;
+}
+
+//  writes the data member qreal QQuickLayoutAttached::m_minimumWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached14m_minimumWidth(
+    QQuickLayoutAttached *self,
+    qreal value) {
+  self->m_minimumWidth = value;
+}
+
+//  reads the data member qreal QQuickLayoutAttached::m_minimumHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickLayoutAttached15m_minimumHeight(
+    QQuickLayoutAttached *self) {
+  return self->m_minimumHeight;
+}
+
+//  writes the data member qreal QQuickLayoutAttached::m_minimumHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached15m_minimumHeight(
+    QQuickLayoutAttached *self,
+    qreal value) {
+  self->m_minimumHeight = value;
+}
+
+//  reads the data member qreal QQuickLayoutAttached::m_preferredWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickLayoutAttached16m_preferredWidth(
+    QQuickLayoutAttached *self) {
+  return self->m_preferredWidth;
+}
+
+//  writes the data member qreal QQuickLayoutAttached::m_preferredWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached16m_preferredWidth(
+    QQuickLayoutAttached *self,
+    qreal value) {
+  self->m_preferredWidth = value;
+}
+
+//  reads the data member qreal QQuickLayoutAttached::m_preferredHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickLayoutAttached17m_preferredHeight(
+    QQuickLayoutAttached *self) {
+  return self->m_preferredHeight;
+}
+
+//  writes the data member qreal QQuickLayoutAttached::m_preferredHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached17m_preferredHeight(
+    QQuickLayoutAttached *self,
+    qreal value) {
+  self->m_preferredHeight = value;
+}
+
+//  reads the data member qreal QQuickLayoutAttached::m_maximumWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickLayoutAttached14m_maximumWidth(
+    QQuickLayoutAttached *self) {
+  return self->m_maximumWidth;
+}
+
+//  writes the data member qreal QQuickLayoutAttached::m_maximumWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached14m_maximumWidth(
+    QQuickLayoutAttached *self,
+    qreal value) {
+  self->m_maximumWidth = value;
+}
+
+//  reads the data member qreal QQuickLayoutAttached::m_maximumHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickLayoutAttached15m_maximumHeight(
+    QQuickLayoutAttached *self) {
+  return self->m_maximumHeight;
+}
+
+//  writes the data member qreal QQuickLayoutAttached::m_maximumHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached15m_maximumHeight(
+    QQuickLayoutAttached *self,
+    qreal value) {
+  self->m_maximumHeight = value;
+}
+
+//  reads the data member qreal QQuickLayoutAttached::m_defaultMargins
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickLayoutAttached16m_defaultMargins(
+    QQuickLayoutAttached *self) {
+  return self->m_defaultMargins;
+}
+
+//  writes the data member qreal QQuickLayoutAttached::m_defaultMargins
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached16m_defaultMargins(
+    QQuickLayoutAttached *self,
+    qreal value) {
+  self->m_defaultMargins = value;
+}
+
+//  reads the data member QMarginsF QQuickLayoutAttached::m_margins
+extern "C" Q_DECL_EXPORT
+QMarginsF *ritual_get_20QQuickLayoutAttached9m_margins(
+    QQuickLayoutAttached *self) {
+  return &self->m_margins;
+}
+
+//  writes the data member QMarginsF QQuickLayoutAttached::m_margins
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached9m_margins(
+    QQuickLayoutAttached *self,
+    const QMarginsF *value) {
+  self->m_margins = *value;
+}
+
+//  reads the data member qreal QQuickLayoutAttached::m_fallbackWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickLayoutAttached15m_fallbackWidth(
+    QQuickLayoutAttached *self) {
+  return self->m_fallbackWidth;
+}
+
+//  writes the data member qreal QQuickLayoutAttached::m_fallbackWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached15m_fallbackWidth(
+    QQuickLayoutAttached *self,
+    qreal value) {
+  self->m_fallbackWidth = value;
+}
+
+//  reads the data member qreal QQuickLayoutAttached::m_fallbackHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickLayoutAttached16m_fallbackHeight(
+    QQuickLayoutAttached *self) {
+  return self->m_fallbackHeight;
+}
+
+//  writes the data member qreal QQuickLayoutAttached::m_fallbackHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached16m_fallbackHeight(
+    QQuickLayoutAttached *self,
+    qreal value) {
+  self->m_fallbackHeight = value;
+}
+
+//  reads the data member int QQuickLayoutAttached::m_row
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickLayoutAttached5m_row(QQuickLayoutAttached *self) {
+  return self->m_row;
+}
+
+//  writes the data member int QQuickLayoutAttached::m_row
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached5m_row(
+    QQuickLayoutAttached *self,
+    int value) {
+  self->m_row = value;
+}
+
+//  reads the data member int QQuickLayoutAttached::m_column
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickLayoutAttached8m_column(QQuickLayoutAttached *self) {
+  return self->m_column;
+}
+
+//  writes the data member int QQuickLayoutAttached::m_column
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached8m_column(
+    QQuickLayoutAttached *self,
+    int value) {
+  self->m_column = value;
+}
+
+//  reads the data member int QQuickLayoutAttached::m_rowSpan
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickLayoutAttached9m_rowSpan(QQuickLayoutAttached *self) {
+  return self->m_rowSpan;
+}
+
+//  writes the data member int QQuickLayoutAttached::m_rowSpan
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached9m_rowSpan(
+    QQuickLayoutAttached *self,
+    int value) {
+  self->m_rowSpan = value;
+}
+
+//  reads the data member int QQuickLayoutAttached::m_columnSpan
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickLayoutAttached12m_columnSpan(
+    QQuickLayoutAttached *self) {
+  return self->m_columnSpan;
+}
+
+//  writes the data member int QQuickLayoutAttached::m_columnSpan
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached12m_columnSpan(
+    QQuickLayoutAttached *self,
+    int value) {
+  self->m_columnSpan = value;
+}
+
+//  reads the data member unsigned int QQuickLayoutAttached::m_fillWidth
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached11m_fillWidth(
+    QQuickLayoutAttached *self) {
+  return self->m_fillWidth;
+}
+
+//  writes the data member unsigned int QQuickLayoutAttached::m_fillWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached11m_fillWidth(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_fillWidth = value;
+}
+
+//  reads the data member unsigned int QQuickLayoutAttached::m_fillHeight
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached12m_fillHeight(
+    QQuickLayoutAttached *self) {
+  return self->m_fillHeight;
+}
+
+//  writes the data member unsigned int QQuickLayoutAttached::m_fillHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached12m_fillHeight(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_fillHeight = value;
+}
+
+//  reads the data member unsigned int QQuickLayoutAttached::m_isFillWidthSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached16m_isFillWidthSet(
+    QQuickLayoutAttached *self) {
+  return self->m_isFillWidthSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutAttached::m_isFillWidthSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached16m_isFillWidthSet(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_isFillWidthSet = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutAttached::m_isFillHeightSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached17m_isFillHeightSet(
+    QQuickLayoutAttached *self) {
+  return self->m_isFillHeightSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutAttached::m_isFillHeightSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached17m_isFillHeightSet(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_isFillHeightSet = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutAttached::m_isUseDefaultSizePolicySet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached27m_isUseDefaultSizePolicySet(
+    QQuickLayoutAttached *self) {
+  return self->m_isUseDefaultSizePolicySet;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutAttached::m_isUseDefaultSizePolicySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached27m_isUseDefaultSizePolicySet(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_isUseDefaultSizePolicySet = value;
+}
+
+//  reads the data member QQuickLayout::SizePolicy
+//      QQuickLayoutAttached::m_useDefaultSizePolicy
+extern "C" Q_DECL_EXPORT
+QQuickLayout::SizePolicy ritual_get_20QQuickLayoutAttached22m_useDefaultSizePolicy(
+    QQuickLayoutAttached *self) {
+  return self->m_useDefaultSizePolicy;
+}
+
+//  writes the data member QQuickLayout::SizePolicy
+//      QQuickLayoutAttached::m_useDefaultSizePolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached22m_useDefaultSizePolicy(
+    QQuickLayoutAttached *self,
+    QQuickLayout::SizePolicy value) {
+  self->m_useDefaultSizePolicy = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutAttached::m_isMinimumWidthSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached19m_isMinimumWidthSet(
+    QQuickLayoutAttached *self) {
+  return self->m_isMinimumWidthSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutAttached::m_isMinimumWidthSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached19m_isMinimumWidthSet(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_isMinimumWidthSet = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutAttached::m_isMinimumHeightSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached20m_isMinimumHeightSet(
+    QQuickLayoutAttached *self) {
+  return self->m_isMinimumHeightSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutAttached::m_isMinimumHeightSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached20m_isMinimumHeightSet(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_isMinimumHeightSet = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutAttached::m_isMaximumWidthSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached19m_isMaximumWidthSet(
+    QQuickLayoutAttached *self) {
+  return self->m_isMaximumWidthSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutAttached::m_isMaximumWidthSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached19m_isMaximumWidthSet(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_isMaximumWidthSet = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutAttached::m_isMaximumHeightSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached20m_isMaximumHeightSet(
+    QQuickLayoutAttached *self) {
+  return self->m_isMaximumHeightSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutAttached::m_isMaximumHeightSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached20m_isMaximumHeightSet(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_isMaximumHeightSet = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutAttached::m_changesNotificationEnabled
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached28m_changesNotificationEnabled(
+    QQuickLayoutAttached *self) {
+  return self->m_changesNotificationEnabled;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutAttached::m_changesNotificationEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached28m_changesNotificationEnabled(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_changesNotificationEnabled = value;
+}
+
+//  reads the data member unsigned int QQuickLayoutAttached::m_isMarginsSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached14m_isMarginsSet(
+    QQuickLayoutAttached *self) {
+  return self->m_isMarginsSet;
+}
+
+//  writes the data member unsigned int QQuickLayoutAttached::m_isMarginsSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached14m_isMarginsSet(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_isMarginsSet = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutAttached::m_isLeftMarginSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached17m_isLeftMarginSet(
+    QQuickLayoutAttached *self) {
+  return self->m_isLeftMarginSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutAttached::m_isLeftMarginSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached17m_isLeftMarginSet(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_isLeftMarginSet = value;
+}
+
+//  reads the data member unsigned int QQuickLayoutAttached::m_isTopMarginSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached16m_isTopMarginSet(
+    QQuickLayoutAttached *self) {
+  return self->m_isTopMarginSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutAttached::m_isTopMarginSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached16m_isTopMarginSet(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_isTopMarginSet = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutAttached::m_isRightMarginSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached18m_isRightMarginSet(
+    QQuickLayoutAttached *self) {
+  return self->m_isRightMarginSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutAttached::m_isRightMarginSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached18m_isRightMarginSet(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_isRightMarginSet = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutAttached::m_isBottomMarginSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached19m_isBottomMarginSet(
+    QQuickLayoutAttached *self) {
+  return self->m_isBottomMarginSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutAttached::m_isBottomMarginSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached19m_isBottomMarginSet(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_isBottomMarginSet = value;
+}
+
+//  reads the data member unsigned int QQuickLayoutAttached::m_isAlignmentSet
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickLayoutAttached16m_isAlignmentSet(
+    QQuickLayoutAttached *self) {
+  return self->m_isAlignmentSet;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutAttached::m_isAlignmentSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached16m_isAlignmentSet(
+    QQuickLayoutAttached *self,
+    unsigned int value) {
+  self->m_isAlignmentSet = value;
+}
+
+//  reads the data member Qt::Alignment QQuickLayoutAttached::m_alignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickLayoutAttached11m_alignment(
+    QQuickLayoutAttached *self) {
+  return static_cast<int>(self->m_alignment.toInt());
+}
+
+//  writes the data member Qt::Alignment QQuickLayoutAttached::m_alignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached11m_alignment(
+    QQuickLayoutAttached *self,
+    int value) {
+  self->m_alignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member int QQuickLayoutAttached::m_horizontalStretch
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickLayoutAttached19m_horizontalStretch(
+    QQuickLayoutAttached *self) {
+  return self->m_horizontalStretch;
+}
+
+//  writes the data member int QQuickLayoutAttached::m_horizontalStretch
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached19m_horizontalStretch(
+    QQuickLayoutAttached *self,
+    int value) {
+  self->m_horizontalStretch = value;
+}
+
+//  reads the data member int QQuickLayoutAttached::m_verticalStretch
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickLayoutAttached17m_verticalStretch(
+    QQuickLayoutAttached *self) {
+  return self->m_verticalStretch;
+}
+
+//  writes the data member int QQuickLayoutAttached::m_verticalStretch
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickLayoutAttached17m_verticalStretch(
+    QQuickLayoutAttached *self,
+    int value) {
+  self->m_verticalStretch = value;
+}

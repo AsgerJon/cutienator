@@ -14,7 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QSSGRenderPass
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class SkyboxCubeMapPass(QSSGRenderPass):
@@ -35,7 +45,9 @@ class SkyboxCubeMapPass(QSSGRenderPass):
   Every function of Qt's SkyboxCubeMapPass that has a ritual and that Python
   can call so far, 2 names in all: 'passType', 'resetForFrame'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's SkyboxCubeMapPass that Python can read
+  are attributes, 4 in all: 'layer', 'rpDesc', 'ps', 'skipTonemapping'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,8 +58,10 @@ class SkyboxCubeMapPass(QSSGRenderPass):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  4 of the 7 functions Qt declares: 2 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 2 leans on
+  'vtable for SkyboxCubeMapPass', which Qt's source does not mark for use
+  from outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -61,6 +75,9 @@ class SkyboxCubeMapPass(QSSGRenderPass):
     is as in C++.
   - A function giving a SkyboxCubeMapPass back gives a copy the ritual made
     for Python, in a new cute SkyboxCubeMapPass.
+  - Each name of Qt's SkyboxCubeMapPass that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -85,12 +102,67 @@ class SkyboxCubeMapPass(QSSGRenderPass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's SkyboxCubeMapPass, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  layer = Field()
+  rpDesc = Field()
+  ps = Field()
+  skipTonemapping = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @layer.GET
+  def _getLayer(self) -> Optional[QSSGRenderLayer]:
+    """
+    Reads Qt's data member 'QSSGRenderLayer * SkyboxCubeMapPass::layer'.
+    """
+    #  reads the data member QSSGRenderLayer * SkyboxCubeMapPass::layer
+    address = self.uglySide.call('ritual_get_17SkyboxCubeMapPass5layer')
+    from . import QSSGRenderLayer
+    return QSSGRenderLayer._cuteAt(address)
+
+  @rpDesc.GET
+  def _getRpDesc(self) -> Optional[QRhiRenderPassDescriptor]:
+    """
+    Reads Qt's data member 'QRhiRenderPassDescriptor *
+    SkyboxCubeMapPass::rpDesc'.
+    """
+    #  reads the data member QRhiRenderPassDescriptor *
+    #      SkyboxCubeMapPass::rpDesc
+    address = self.uglySide.call('ritual_get_17SkyboxCubeMapPass6rpDesc')
+    from ..QtGui import QRhiRenderPassDescriptor
+    return QRhiRenderPassDescriptor._cuteAt(address)
+
+  @ps.GET
+  def _getPs(self) -> QSSGRhiGraphicsPipelineState:
+    """
+    Reads Qt's data member 'QSSGRhiGraphicsPipelineState
+    SkyboxCubeMapPass::ps' in place: what it gives stands for the member
+    itself, and a change made through it changes this SkyboxCubeMapPass. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRhiGraphicsPipelineState
+    #      SkyboxCubeMapPass::ps
+    address = self.uglySide.call('ritual_get_17SkyboxCubeMapPass2ps')
+    from . import QSSGRhiGraphicsPipelineState
+    return QSSGRhiGraphicsPipelineState._cuteInside(address, self)
+
+  @skipTonemapping.GET
+  def _getSkipTonemapping(self) -> bool:
+    """
+    Reads Qt's data member 'bool SkyboxCubeMapPass::skipTonemapping'.
+    """
+    #  reads the data member bool SkyboxCubeMapPass::skipTonemapping
+    return self.uglySide.call(
+        'ritual_get_17SkyboxCubeMapPass15skipTonemapping',
+    )
 
   def passType(self) -> QSSGRenderPass.Type:
     """
@@ -115,6 +187,66 @@ class SkyboxCubeMapPass(QSSGRenderPass):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @layer.SET
+  def _setLayer(self, value: QSSGRenderLayer) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderLayer * SkyboxCubeMapPass::layer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderLayer
+    if not isinstance(value, (QSSGRenderLayer, NoneType)):
+      raise TypeException('layer', value, QSSGRenderLayer, NoneType)
+    #  writes the data member QSSGRenderLayer * SkyboxCubeMapPass::layer
+    self.uglySide.call(
+        'ritual_set_17SkyboxCubeMapPass5layer', self._addressOf(value),
+    )
+
+  @rpDesc.SET
+  def _setRpDesc(self, value: QRhiRenderPassDescriptor) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderPassDescriptor *
+    SkyboxCubeMapPass::rpDesc'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from ..QtGui import QRhiRenderPassDescriptor
+    if not isinstance(value, (QRhiRenderPassDescriptor, NoneType)):
+      raise TypeException(
+          'rpDesc', value, QRhiRenderPassDescriptor, NoneType)
+    #  writes the data member QRhiRenderPassDescriptor *
+    #      SkyboxCubeMapPass::rpDesc
+    self.uglySide.call(
+        'ritual_set_17SkyboxCubeMapPass6rpDesc', self._addressOf(value),
+    )
+
+  @ps.SET
+  def _setPs(self, value: QSSGRhiGraphicsPipelineState) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiGraphicsPipelineState
+    SkyboxCubeMapPass::ps'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QSSGRhiGraphicsPipelineState
+    if not isinstance(value, QSSGRhiGraphicsPipelineState):
+      raise TypeException('ps', value, QSSGRhiGraphicsPipelineState)
+    #  writes the data member QSSGRhiGraphicsPipelineState
+    #      SkyboxCubeMapPass::ps
+    self.uglySide.call(
+        'ritual_set_17SkyboxCubeMapPass2ps', self._valueOf(value),
+    )
+
+  @skipTonemapping.SET
+  def _setSkipTonemapping(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool SkyboxCubeMapPass::skipTonemapping'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('skipTonemapping', value, bool)
+    #  writes the data member bool SkyboxCubeMapPass::skipTonemapping
+    self.uglySide.call(
+        'ritual_set_17SkyboxCubeMapPass15skipTonemapping', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +258,27 @@ class SkyboxCubeMapPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'SkyboxCubeMapPass::SkyboxCubeMapPass()': leans on 'vtable for
+      SkyboxCubeMapPass', which Qt's source does not mark for use from
+      outside Qt and has no code for that could be taken.
+    - Qt's 'SkyboxCubeMapPass::SkyboxCubeMapPass(const SkyboxCubeMapPass
+      &other)': leans on 'vtable for SkyboxCubeMapPass', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
+    """
+    raise NotImplementedError(
+        "'SkyboxCubeMapPass.__init__' has no cute function yet. Qt's "
+        "'SkyboxCubeMapPass::SkyboxCubeMapPass()': leans on 'vtable for "
+        "SkyboxCubeMapPass', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken. Qt's "
+        "'SkyboxCubeMapPass::SkyboxCubeMapPass(const SkyboxCubeMapPass "
+        "&other)': leans on 'vtable for SkyboxCubeMapPass', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

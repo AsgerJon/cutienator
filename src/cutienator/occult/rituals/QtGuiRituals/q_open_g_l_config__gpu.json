@@ -17,6 +17,29 @@
       "address", "address"
     ],
     "ritual_ZN13QOpenGLConfig3Gpu11fromContextEv": ["address"],
-    "ritual_ZN13QOpenGLConfig3GpuD1Ev": ["nothing", "address"]
+    "ritual_ZN13QOpenGLConfig3GpuD1Ev": ["nothing", "address"],
+    "ritual_ZN13QOpenGLConfig3GpuC1ERKS0_": ["address", "address"],
+    "ritual_get_13QOpenGLConfig3Gpu8vendorId": ["unsigned int", "address"],
+    "ritual_set_13QOpenGLConfig3Gpu8vendorId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QOpenGLConfig3Gpu8deviceId": ["unsigned int", "address"],
+    "ritual_set_13QOpenGLConfig3Gpu8deviceId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QOpenGLConfig3Gpu13driverVersion": ["address", "address"],
+    "ritual_set_13QOpenGLConfig3Gpu13driverVersion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QOpenGLConfig3Gpu17driverDescription": [
+      "address", "address"
+    ],
+    "ritual_set_13QOpenGLConfig3Gpu17driverDescription": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QOpenGLConfig3Gpu8glVendor": ["address", "address"],
+    "ritual_set_13QOpenGLConfig3Gpu8glVendor": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -54,3 +54,21 @@ void ritual_ZN19QtMultimediaPrivate23QPlaybackOptionsDerivedD1Ev(
     QtMultimediaPrivate::QPlaybackOptionsDerived *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtMultimediaPrivate::QPlaybackOptionsDerived::QPlaybackOptionsDerived()
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QPlaybackOptionsDerived *ritual_ZN19QtMultimediaPrivate23QPlaybackOptionsDerivedC1Ev() {
+  return new QtMultimediaPrivate::QPlaybackOptionsDerived();
+}
+
+//  QtMultimediaPrivate::QPlaybackOptionsDerived::QPlaybackOptionsDerived(con
+//      st QtMultimediaPrivate::QPlaybackOptionsDerived &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QPlaybackOptionsDerived *ritual_ZN19QtMultimediaPrivate23QPlaybackOptionsDerivedC1ERKS0_(
+    const QtMultimediaPrivate::QPlaybackOptionsDerived *other) {
+  return new QtMultimediaPrivate::QPlaybackOptionsDerived(*other);
+}

@@ -15,6 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from . import QModbusServerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -22,6 +27,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QIODevice
   from . import QModbusRtuSerialServer
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QModbusRtuSerialServerPrivate(QModbusServerPrivate):
@@ -38,8 +47,11 @@ class QModbusRtuSerialServerPrivate(QModbusServerPrivate):
 
   Every function of Qt's QModbusRtuSerialServerPrivate that has a ritual and
   that Python can call so far, 4 names in all: 'q_func', 'setupSerialPort',
-  'setupEnvironment', 'device'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'setupEnvironment', 'device'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QModbusRtuSerialServerPrivate that
+  Python can read are attributes, 4 in all: 'm_requestBuffer',
+  'm_processesBroadcast', 'm_serialPort', 'm_interFrameTimer'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,12 +95,81 @@ class QModbusRtuSerialServerPrivate(QModbusServerPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QModbusRtuSerialServerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_requestBuffer = Field()
+  m_processesBroadcast = Field()
+  m_serialPort = Field()
+  m_interFrameTimer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_requestBuffer.GET
+  def _getM_requestBuffer(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QModbusRtuSerialServerPrivate::m_requestBuffer' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QModbusRtuSerialServerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      QModbusRtuSerialServerPrivate::m_requestBuffer
+    address = self.uglySide.call(
+        'ritual_get_29QModbusRtuSerialServerPrivate15m_requestBuffer',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_processesBroadcast.GET
+  def _getM_processesBroadcast(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QModbusRtuSerialServerPrivate::m_processesBroadcast'.
+    """
+    #  reads the data member bool
+    #      QModbusRtuSerialServerPrivate::m_processesBroadcast
+    return self.uglySide.call(
+        'ritual_get_29QModbusRtuSerialServerPrivate20m_processesBroadcast',
+    )
+
+  @m_serialPort.GET
+  def _getM_serialPort(self) -> Optional[QSerialPort]:
+    """
+    Reads Qt's data member 'QSerialPort *
+    QModbusRtuSerialServerPrivate::m_serialPort'.
+    """
+    #  reads the data member QSerialPort *
+    #      QModbusRtuSerialServerPrivate::m_serialPort
+    address = self.uglySide.call(
+        'ritual_get_29QModbusRtuSerialServerPrivate12m_serialPort',
+    )
+    from ..QtSerialPort import QSerialPort
+    return QSerialPort._cuteAt(address)
+
+  @m_interFrameTimer.GET
+  def _getM_interFrameTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer
+    QModbusRtuSerialServerPrivate::m_interFrameTimer' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QModbusRtuSerialServerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QElapsedTimer
+    #      QModbusRtuSerialServerPrivate::m_interFrameTimer
+    address = self.uglySide.call(
+        'ritual_get_29QModbusRtuSerialServerPrivate17m_interFrameTimer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
 
   def device(self) -> Optional[QIODevice]:
     """
@@ -116,6 +197,73 @@ class QModbusRtuSerialServerPrivate(QModbusServerPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_requestBuffer.SET
+  def _setM_requestBuffer(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QModbusRtuSerialServerPrivate::m_requestBuffer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_requestBuffer', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QModbusRtuSerialServerPrivate::m_requestBuffer
+    self.uglySide.call(
+        'ritual_set_29QModbusRtuSerialServerPrivate15m_requestBuffer',
+        self._valueOf(value),
+    )
+
+  @m_processesBroadcast.SET
+  def _setM_processesBroadcast(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QModbusRtuSerialServerPrivate::m_processesBroadcast'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_processesBroadcast', value, bool)
+    #  writes the data member bool
+    #      QModbusRtuSerialServerPrivate::m_processesBroadcast
+    self.uglySide.call(
+        'ritual_set_29QModbusRtuSerialServerPrivate20m_processesBroadcast',
+        value,
+    )
+
+  @m_serialPort.SET
+  def _setM_serialPort(self, value: QSerialPort) -> None:
+    """
+    Writes Qt's data member 'QSerialPort *
+    QModbusRtuSerialServerPrivate::m_serialPort'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtSerialPort import QSerialPort
+    if not isinstance(value, (QSerialPort, NoneType)):
+      raise TypeException('m_serialPort', value, QSerialPort, NoneType)
+    #  writes the data member QSerialPort *
+    #      QModbusRtuSerialServerPrivate::m_serialPort
+    self.uglySide.call(
+        'ritual_set_29QModbusRtuSerialServerPrivate12m_serialPort',
+        self._addressOf(value),
+    )
+
+  @m_interFrameTimer.SET
+  def _setM_interFrameTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QModbusRtuSerialServerPrivate::m_interFrameTimer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_interFrameTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer
+    #      QModbusRtuSerialServerPrivate::m_interFrameTimer
+    self.uglySide.call(
+        'ritual_set_29QModbusRtuSerialServerPrivate17m_interFrameTimer',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +275,21 @@ class QModbusRtuSerialServerPrivate(QModbusServerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QModbusRtuSerialServerPrivate::QModbusRtuSerialServerPrivate()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusrtuserialserverprivate.html
+    """
+    #  QModbusRtuSerialServerPrivate::QModbusRtuSerialServerPrivate()
+    self._noteCreation(QModbusRtuSerialServerPrivate, lambda: Rituals.call(
+        'ritual_ZN29QModbusRtuSerialServerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

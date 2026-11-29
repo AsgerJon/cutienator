@@ -16,6 +16,27 @@
     ],
     "ritual_ZN18qdesigner_internal18SelectSignalDialog6MethodD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18SelectSignalDialog6MethodC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal18SelectSignalDialog6Method9className": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal18SelectSignalDialog6Method9className": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal18SelectSignalDialog6Method9signature": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal18SelectSignalDialog6Method9signature": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal18SelectSignalDialog6Method14parameterNames": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal18SelectSignalDialog6Method14parameterNames": [
+      "nothing", "address", "address"
     ]
   }
 }

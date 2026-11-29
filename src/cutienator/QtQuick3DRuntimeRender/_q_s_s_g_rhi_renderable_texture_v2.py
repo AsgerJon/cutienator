@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtGui import QRhiTextureRenderTarget
@@ -50,7 +52,9 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 8 names in all: 'setDescription', 'setName',
   'getName', 'colorAttachmentCount', 'isValid', 'resetRenderTarget', 'reset',
   'invalidate'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QSSGRhiRenderableTextureV2 that Python can read are attributes, 2 in all:
+  'rtName', 'dirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,12 +121,45 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRhiRenderableTextureV2, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  rtName = Field()
+  dirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rtName.GET
+  def _getRtName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGRhiRenderableTextureV2::rtName' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRhiRenderableTextureV2. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray QSSGRhiRenderableTextureV2::rtName
+    address = self.uglySide.call(
+        'ritual_get_26QSSGRhiRenderableTextureV26rtName',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @dirty.GET
+  def _getDirty(self) -> int:
+    """
+    Reads Qt's data member 'QSSGRhiRenderableTextureV2::DirtyT
+    QSSGRhiRenderableTextureV2::dirty'.
+    """
+    #  reads the data member DirtyT QSSGRhiRenderableTextureV2::dirty
+    return self.uglySide.call(
+        'ritual_get_26QSSGRhiRenderableTextureV25dirty',
+    )
 
   def getName(self) -> QByteArray:
     """
@@ -173,6 +210,35 @@ class QSSGRhiRenderableTextureV2(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rtName.SET
+  def _setRtName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGRhiRenderableTextureV2::rtName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('rtName', value, QByteArray)
+    #  writes the data member QByteArray QSSGRhiRenderableTextureV2::rtName
+    self.uglySide.call(
+        'ritual_set_26QSSGRhiRenderableTextureV26rtName',
+        self._valueOf(value),
+    )
+
+  @dirty.SET
+  def _setDirty(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiRenderableTextureV2::DirtyT
+    QSSGRhiRenderableTextureV2::dirty'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dirty', value, int)
+    #  writes the data member DirtyT QSSGRhiRenderableTextureV2::dirty
+    self.uglySide.call(
+        'ritual_set_26QSSGRhiRenderableTextureV25dirty', value,
+    )
 
   @overload(QRhi, QRhiTextureRenderTargetDescription)
   @overload(NoneType, QRhiTextureRenderTargetDescription)

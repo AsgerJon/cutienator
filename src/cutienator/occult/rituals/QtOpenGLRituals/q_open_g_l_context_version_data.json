@@ -8,6 +8,14 @@
     "ritual_ZN25QOpenGLContextVersionDataD1Ev": ["nothing", "address"],
     "ritual_ZN25QOpenGLContextVersionData10forContextEP14QOpenGLContext": [
       "address", "address"
+    ],
+    "ritual_ZN25QOpenGLContextVersionDataC1Ev": ["address"],
+    "ritual_ZN25QOpenGLContextVersionDataC1ERKS_": ["address", "address"],
+    "ritual_get_25QOpenGLContextVersionData16functionsStorage": [
+      "address", "address"
+    ],
+    "ritual_set_25QOpenGLContextVersionData16functionsStorage": [
+      "nothing", "address", "address"
     ]
   }
 }

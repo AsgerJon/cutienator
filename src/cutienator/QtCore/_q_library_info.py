@@ -10,6 +10,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -38,7 +39,7 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QLibraryInfo that has a ritual and that Python can
   call so far, 8 names in all: 'build', 'isDebugBuild', 'isSharedBuild',
   'version', 'path', 'paths', 'location', 'platformPluginArguments'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,7 +50,7 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 13 functions Qt declares: 3 not a gap.
+  3 of the 14 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -291,6 +292,17 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLibraryInfo:
+    """
+    Gives a new QLibraryInfo made by Qt's copy constructor: a C++
+    QLibraryInfo of its own, which Python owns, holding what this one holds.
+    """
+    return QLibraryInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QLibraryInfo:
+    """As '__copy__': C++ copies a QLibraryInfo whole."""
+    return QLibraryInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,6 +318,26 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     #  QLibraryInfo::QLibraryInfo()
     self._noteCreation(QLibraryInfo, lambda: Rituals.call(
         'ritual_ZN12QLibraryInfoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLibraryInfo) -> None:
+    """
+    Notes what was given, for Qt's 'QLibraryInfo::QLibraryInfo(const
+    QLibraryInfo &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlibraryinfo.html#QLibraryInfo
+
+    Parameters
+    ----------
+
+    other : QLibraryInfo
+      Passed on as a value: Qt reads the C++ QLibraryInfo, which stays
+      Python's own.
+    """
+    #  QLibraryInfo::QLibraryInfo(const QLibraryInfo &other)
+    self._noteCreation(QLibraryInfo, lambda: Rituals.call(
+        'ritual_ZN12QLibraryInfoC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

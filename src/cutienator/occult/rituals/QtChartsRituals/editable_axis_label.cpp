@@ -1143,3 +1143,50 @@ QRectF *ritual_own_ZNK17EditableAxisLabel12boundingRectEv(
     const EditableAxisLabel *self) {
   return new QRectF(self->EditableAxisLabel::boundingRect());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString EditableAxisLabel::m_htmlBeforeEdit
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17EditableAxisLabel16m_htmlBeforeEdit(
+    EditableAxisLabel *self) {
+  return new QString(self->m_htmlBeforeEdit);
+}
+
+//  writes the data member QString EditableAxisLabel::m_htmlBeforeEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_17EditableAxisLabel16m_htmlBeforeEdit(
+    EditableAxisLabel *self,
+    const QString *value) {
+  self->m_htmlBeforeEdit = *value;
+}
+
+//  reads the data member bool EditableAxisLabel::m_editing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17EditableAxisLabel9m_editing(EditableAxisLabel *self) {
+  return self->m_editing;
+}
+
+//  writes the data member bool EditableAxisLabel::m_editing
+extern "C" Q_DECL_EXPORT
+void ritual_set_17EditableAxisLabel9m_editing(
+    EditableAxisLabel *self,
+    bool value) {
+  self->m_editing = value;
+}
+
+//  reads the data member bool EditableAxisLabel::m_editable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17EditableAxisLabel10m_editable(EditableAxisLabel *self) {
+  return self->m_editable;
+}
+
+//  writes the data member bool EditableAxisLabel::m_editable
+extern "C" Q_DECL_EXPORT
+void ritual_set_17EditableAxisLabel10m_editable(
+    EditableAxisLabel *self,
+    bool value) {
+  self->m_editable = value;
+}

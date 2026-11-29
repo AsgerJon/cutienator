@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -35,8 +36,8 @@ class ChartThemeDark(ChartTheme):
   What exists
   -----------
 
-  No function of Qt's ChartThemeDark yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's ChartThemeDark yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +100,18 @@ class ChartThemeDark(ChartTheme):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ChartThemeDark:
+    """
+    Gives a new ChartThemeDark made by Qt's copy constructor: a C++
+    ChartThemeDark of its own, which Python owns, holding what this one
+    holds.
+    """
+    return ChartThemeDark(self)
+
+  def __deepcopy__(self, memo: dict) -> ChartThemeDark:
+    """As '__copy__': C++ copies a ChartThemeDark whole."""
+    return ChartThemeDark(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +127,26 @@ class ChartThemeDark(ChartTheme):
     #  ChartThemeDark::ChartThemeDark()
     self._noteCreation(ChartThemeDark, lambda: Rituals.call(
         'ritual_ZN14ChartThemeDarkC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ChartThemeDark) -> None:
+    """
+    Notes what was given, for Qt's 'ChartThemeDark::ChartThemeDark(const
+    ChartThemeDark &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/chartthemedark.html#ChartThemeDark
+
+    Parameters
+    ----------
+
+    other : ChartThemeDark
+      Passed on as a value: Qt reads the C++ ChartThemeDark, which stays
+      Python's own.
+    """
+    #  ChartThemeDark::ChartThemeDark(const ChartThemeDark &other)
+    self._noteCreation(ChartThemeDark, lambda: Rituals.call(
+        'ritual_ZN14ChartThemeDarkC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

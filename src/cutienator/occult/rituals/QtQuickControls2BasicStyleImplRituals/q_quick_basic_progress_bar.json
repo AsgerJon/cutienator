@@ -37,6 +37,20 @@
     ],
     "ritual_own_ZN22QQuickBasicProgressBar10itemChangeEN10QQuickItem10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_22QQuickBasicProgressBar10m_progress": ["double", "address"],
+    "ritual_set_22QQuickBasicProgressBar10m_progress": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickBasicProgressBar15m_indeterminate": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickBasicProgressBar15m_indeterminate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickBasicProgressBar7m_color": ["address", "address"],
+    "ritual_set_22QQuickBasicProgressBar7m_color": [
+      "nothing", "address", "address"
     ]
   }
 }

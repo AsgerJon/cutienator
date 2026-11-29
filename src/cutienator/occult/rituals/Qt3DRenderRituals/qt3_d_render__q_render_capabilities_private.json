@@ -17,6 +17,156 @@
     ],
     "ritual_ZNK10Qt3DRender26QRenderCapabilitiesPrivate8toStringEv": [
       "text", "address"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate7m_valid": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate7m_valid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate5m_api": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate5m_api": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate9m_profile": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate9m_profile": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate14m_majorVersion": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate14m_majorVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate14m_minorVersion": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate14m_minorVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate12m_extensions": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate12m_extensions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate8m_vendor": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate8m_vendor": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate10m_renderer": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate10m_renderer": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate9m_version": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate9m_version": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate13m_glslVersion": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate13m_glslVersion": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate12m_maxSamples": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate12m_maxSamples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate16m_maxTextureSize": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate16m_maxTextureSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate17m_maxTextureUnits": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate17m_maxTextureUnits": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate18m_maxTextureLayers": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate18m_maxTextureLayers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate13m_supportsUBO": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate13m_supportsUBO": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate12m_maxUBOSize": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate12m_maxUBOSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate16m_maxUBOBindings": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate16m_maxUBOBindings": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate14m_supportsSSBO": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate14m_supportsSSBO": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate13m_maxSSBOSize": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate13m_maxSSBOSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate17m_maxSSBOBindings": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate17m_maxSSBOBindings": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate20m_supportsImageStore": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate20m_supportsImageStore": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate15m_maxImageUnits": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate15m_maxImageUnits": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate16m_supportCompute": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate16m_supportCompute": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate23m_maxComputeInvocations": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate23m_maxComputeInvocations": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCapabilitiesPrivate28m_maxComputeSharedMemorySize": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate28m_maxComputeSharedMemorySize": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QRhiShadingRateMap
 
@@ -36,7 +38,16 @@ class QMetalShadingRateMap(QRhiShadingRateMap):
   Every function of Qt's QMetalShadingRateMap that has a ritual and that
   Python can call so far, 2 names in all: 'destroy', 'createFrom'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QMetalShadingRateMap that Python
+  can read are attributes, 2 in all: 'generation', 'lastActiveFrameSlot'; see
+  the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member QMetalShadingRateMapData *
+    QMetalShadingRateMap::d': gives 'QMetalShadingRateMapData', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -82,6 +93,13 @@ class QMetalShadingRateMap(QRhiShadingRateMap):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetalShadingRateMap, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  generation = Field()
+  lastActiveFrameSlot = Field()
 
   #  Virtual Variables
 
@@ -89,9 +107,55 @@ class QMetalShadingRateMap(QRhiShadingRateMap):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @generation.GET
+  def _getGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint QMetalShadingRateMap::generation'.
+    """
+    #  reads the data member uint QMetalShadingRateMap::generation
+    return self.uglySide.call(
+        'ritual_get_20QMetalShadingRateMap10generation',
+    )
+
+  @lastActiveFrameSlot.GET
+  def _getLastActiveFrameSlot(self) -> int:
+    """
+    Reads Qt's data member 'int QMetalShadingRateMap::lastActiveFrameSlot'.
+    """
+    #  reads the data member int QMetalShadingRateMap::lastActiveFrameSlot
+    return self.uglySide.call(
+        'ritual_get_20QMetalShadingRateMap19lastActiveFrameSlot',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @generation.SET
+  def _setGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QMetalShadingRateMap::generation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('generation', value, int)
+    #  writes the data member uint QMetalShadingRateMap::generation
+    self.uglySide.call(
+        'ritual_set_20QMetalShadingRateMap10generation', value,
+    )
+
+  @lastActiveFrameSlot.SET
+  def _setLastActiveFrameSlot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetalShadingRateMap::lastActiveFrameSlot'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastActiveFrameSlot', value, int)
+    #  writes the data member int QMetalShadingRateMap::lastActiveFrameSlot
+    self.uglySide.call(
+        'ritual_set_20QMetalShadingRateMap19lastActiveFrameSlot', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

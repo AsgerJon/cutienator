@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -57,7 +60,9 @@ class QQmlFileSelectorInterceptor(QQmlAbstractUrlInterceptor):
 
   Every function of Qt's QQmlFileSelectorInterceptor that has a ritual and
   that Python can call so far, 1 name in all: 'intercept'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlFileSelectorInterceptor that Python can read are attributes, 1 in all:
+  'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,6 +119,12 @@ class QQmlFileSelectorInterceptor(QQmlAbstractUrlInterceptor):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlFileSelectorInterceptor, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
@@ -121,9 +132,39 @@ class QQmlFileSelectorInterceptor(QQmlAbstractUrlInterceptor):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.GET
+  def _getD(self) -> Optional[QQmlFileSelectorPrivate]:
+    """
+    Reads Qt's data member 'QQmlFileSelectorPrivate *
+    QQmlFileSelectorInterceptor::d'.
+    """
+    #  reads the data member QQmlFileSelectorPrivate *
+    #      QQmlFileSelectorInterceptor::d
+    address = self.uglySide.call(
+        'ritual_get_27QQmlFileSelectorInterceptor1d',
+    )
+    from . import QQmlFileSelectorPrivate
+    return QQmlFileSelectorPrivate._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QQmlFileSelectorPrivate) -> None:
+    """
+    Writes Qt's data member 'QQmlFileSelectorPrivate *
+    QQmlFileSelectorInterceptor::d'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlFileSelectorPrivate
+    if not isinstance(value, (QQmlFileSelectorPrivate, NoneType)):
+      raise TypeException('d', value, QQmlFileSelectorPrivate, NoneType)
+    #  writes the data member QQmlFileSelectorPrivate *
+    #      QQmlFileSelectorInterceptor::d
+    self.uglySide.call(
+        'ritual_set_27QQmlFileSelectorInterceptor1d', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,6 +173,18 @@ class QQmlFileSelectorInterceptor(QQmlAbstractUrlInterceptor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlFileSelectorInterceptor:
+    """
+    Gives a new QQmlFileSelectorInterceptor made by Qt's copy constructor: a
+    C++ QQmlFileSelectorInterceptor of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQmlFileSelectorInterceptor(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlFileSelectorInterceptor:
+    """As '__copy__': C++ copies a QQmlFileSelectorInterceptor whole."""
+    return QQmlFileSelectorInterceptor(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,6 +214,30 @@ class QQmlFileSelectorInterceptor(QQmlAbstractUrlInterceptor):
         'ritual_ZN27QQmlFileSelectorInterceptorC1EP23QQmlFileSelectorPrivat'
         'e',
         self._addressOf(pd),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlFileSelectorInterceptor) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlFileSelectorInterceptor::QQmlFileSelectorInterceptor(const
+    QQmlFileSelectorInterceptor &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlfileselectorinterceptor.html
+
+    Parameters
+    ----------
+
+    other : QQmlFileSelectorInterceptor
+      Passed on as a value: Qt reads the C++ QQmlFileSelectorInterceptor,
+      which stays Python's own.
+    """
+    #  QQmlFileSelectorInterceptor::QQmlFileSelectorInterceptor(const
+    #      QQmlFileSelectorInterceptor &other)
+    self._noteCreation(QQmlFileSelectorInterceptor, lambda: Rituals.call(
+        'ritual_ZN27QQmlFileSelectorInterceptorC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

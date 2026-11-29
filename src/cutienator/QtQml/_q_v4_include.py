@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,7 +58,9 @@ class QV4Include(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QV4Include that has a ritual and that Python can
   call so far, 6 names in all: 'method_include', 'ready', 'callback',
   'resultValue', 'populateResultValue', 'processScriptBlob'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's QV4Include
+  that Python can read are attributes, 3 in all: 'm_callbackFunction',
+  'm_resultObject', 'm_qmlContext'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -329,6 +334,14 @@ class QV4Include(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4Include, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_callbackFunction = Field()
+  m_resultObject = Field()
+  m_qmlContext = Field()
 
   #  Virtual Variables
 
@@ -336,9 +349,90 @@ class QV4Include(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_callbackFunction.GET
+  def _getM_callbackFunction(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QV4Include::m_callbackFunction' in place: what it gives stands for the
+    member itself, and a change made through it changes this QV4Include. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QV4Include::m_callbackFunction
+    address = self.uglySide.call(
+        'ritual_get_10QV4Include18m_callbackFunction',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @m_resultObject.GET
+  def _getM_resultObject(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue QV4Include::m_resultObject'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QV4Include. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QV4::PersistentValue QV4Include::m_resultObject
+    address = self.uglySide.call('ritual_get_10QV4Include14m_resultObject')
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @m_qmlContext.GET
+  def _getM_qmlContext(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue QV4Include::m_qmlContext' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QV4Include. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QV4::PersistentValue QV4Include::m_qmlContext
+    address = self.uglySide.call('ritual_get_10QV4Include12m_qmlContext')
+    return QV4.PersistentValue._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_callbackFunction.SET
+  def _setM_callbackFunction(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QV4Include::m_callbackFunction'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('m_callbackFunction', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QV4Include::m_callbackFunction
+    self.uglySide.call(
+        'ritual_set_10QV4Include18m_callbackFunction', self._valueOf(value),
+    )
+
+  @m_resultObject.SET
+  def _setM_resultObject(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QV4Include::m_resultObject'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('m_resultObject', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue QV4Include::m_resultObject
+    self.uglySide.call(
+        'ritual_set_10QV4Include14m_resultObject', self._valueOf(value),
+    )
+
+  @m_qmlContext.SET
+  def _setM_qmlContext(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue QV4Include::m_qmlContext'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('m_qmlContext', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue QV4Include::m_qmlContext
+    self.uglySide.call(
+        'ritual_set_10QV4Include12m_qmlContext', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,6 +441,17 @@ class QV4Include(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QV4Include:
+    """
+    Gives a new QV4Include made by Qt's copy constructor: a C++ QV4Include of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QV4Include(self)
+
+  def __deepcopy__(self, memo: dict) -> QV4Include:
+    """As '__copy__': C++ copies a QV4Include whole."""
+    return QV4Include(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,6 +502,26 @@ class QV4Include(CuteMixin, metaclass=MetaCute):
         '0QmlContextE',
         self._addressOf(result), self._addressOf(callbackFunction),
         self._addressOf(qmlContext),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QV4Include) -> None:
+    """
+    Notes what was given, for Qt's 'QV4Include::QV4Include(const QV4Include
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4include.html#QV4Include
+
+    Parameters
+    ----------
+
+    other : QV4Include
+      Passed on as a value: Qt reads the C++ QV4Include, which stays Python's
+      own.
+    """
+    #  QV4Include::QV4Include(const QV4Include &other)
+    self._noteCreation(QV4Include, lambda: Rituals.call(
+        'ritual_ZN10QV4IncludeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,6 +7,1303 @@
   "sigils": {
     "ritual_ZN28QOpenGLExtraFunctionsPrivate9FunctionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN28QOpenGLExtraFunctionsPrivate9FunctionsC1Ev": ["address"],
+    "ritual_ZN28QOpenGLExtraFunctionsPrivate9FunctionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10ReadBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions10ReadBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17DrawRangeElements": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17DrawRangeElements": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10TexImage3D": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions10TexImage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13TexSubImage3D": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13TexSubImage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17CopyTexSubImage3D": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17CopyTexSubImage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions20CompressedTexImage3D": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions20CompressedTexImage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions23CompressedTexSubImage3D": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions23CompressedTexSubImage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10GenQueries": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions10GenQueries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13DeleteQueries": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13DeleteQueries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions7IsQuery": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions7IsQuery": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10BeginQuery": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions10BeginQuery": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions8EndQuery": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions8EndQuery": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10GetQueryiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions10GetQueryiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17GetQueryObjectuiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17GetQueryObjectuiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions11UnmapBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions11UnmapBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17GetBufferPointerv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17GetBufferPointerv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions11DrawBuffers": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions11DrawBuffers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18UniformMatrix2x3fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18UniformMatrix2x3fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18UniformMatrix3x2fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18UniformMatrix3x2fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18UniformMatrix2x4fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18UniformMatrix2x4fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18UniformMatrix4x2fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18UniformMatrix4x2fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18UniformMatrix3x4fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18UniformMatrix3x4fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18UniformMatrix4x3fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18UniformMatrix4x3fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions15BlitFramebuffer": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions15BlitFramebuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions30RenderbufferStorageMultisample": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions30RenderbufferStorageMultisample": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions23FramebufferTextureLayer": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions23FramebufferTextureLayer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions14MapBufferRange": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions14MapBufferRange": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions22FlushMappedBufferRange": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions22FlushMappedBufferRange": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions15BindVertexArray": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions15BindVertexArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18DeleteVertexArrays": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18DeleteVertexArrays": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions15GenVertexArrays": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions15GenVertexArrays": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13IsVertexArray": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13IsVertexArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13GetIntegeri_v": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13GetIntegeri_v": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions22BeginTransformFeedback": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions22BeginTransformFeedback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions20EndTransformFeedback": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions20EndTransformFeedback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions15BindBufferRange": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions15BindBufferRange": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions14BindBufferBase": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions14BindBufferBase": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions25TransformFeedbackVaryings": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions25TransformFeedbackVaryings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions27GetTransformFeedbackVarying": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions27GetTransformFeedbackVarying": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions20VertexAttribIPointer": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions20VertexAttribIPointer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18GetVertexAttribIiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18GetVertexAttribIiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19GetVertexAttribIuiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19GetVertexAttribIuiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions15VertexAttribI4i": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions15VertexAttribI4i": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16VertexAttribI4ui": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16VertexAttribI4ui": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16VertexAttribI4iv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16VertexAttribI4iv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17VertexAttribI4uiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17VertexAttribI4uiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13GetUniformuiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13GetUniformuiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19GetFragDataLocation": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19GetFragDataLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10Uniform1ui": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions10Uniform1ui": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10Uniform2ui": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions10Uniform2ui": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10Uniform3ui": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions10Uniform3ui": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10Uniform4ui": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions10Uniform4ui": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions11Uniform1uiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions11Uniform1uiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions11Uniform2uiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions11Uniform2uiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions11Uniform3uiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions11Uniform3uiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions11Uniform4uiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions11Uniform4uiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13ClearBufferiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13ClearBufferiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions14ClearBufferuiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions14ClearBufferuiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13ClearBufferfv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13ClearBufferfv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13ClearBufferfi": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13ClearBufferfi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10GetStringi": [
+      "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17CopyBufferSubData": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17CopyBufferSubData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17GetUniformIndices": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17GetUniformIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19GetActiveUniformsiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19GetActiveUniformsiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions20GetUniformBlockIndex": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions20GetUniformBlockIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions23GetActiveUniformBlockiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions23GetActiveUniformBlockiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions25GetActiveUniformBlockName": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions25GetActiveUniformBlockName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19UniformBlockBinding": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19UniformBlockBinding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19DrawArraysInstanced": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19DrawArraysInstanced": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions21DrawElementsInstanced": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions21DrawElementsInstanced": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions9FenceSync": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions9FenceSync": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions6IsSync": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions6IsSync": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10DeleteSync": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions10DeleteSync": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions14ClientWaitSync": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions14ClientWaitSync": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions8WaitSync": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions8WaitSync": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13GetInteger64v": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13GetInteger64v": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions9GetSynciv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions9GetSynciv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions15GetInteger64i_v": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions15GetInteger64i_v": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions22GetBufferParameteri64v": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions22GetBufferParameteri64v": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions11GenSamplers": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions11GenSamplers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions14DeleteSamplers": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions14DeleteSamplers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions9IsSampler": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions9IsSampler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions11BindSampler": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions11BindSampler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17SamplerParameteri": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17SamplerParameteri": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18SamplerParameteriv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18SamplerParameteriv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17SamplerParameterf": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17SamplerParameterf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18SamplerParameterfv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18SamplerParameterfv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions21GetSamplerParameteriv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions21GetSamplerParameteriv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions21GetSamplerParameterfv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions21GetSamplerParameterfv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19VertexAttribDivisor": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19VertexAttribDivisor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions21BindTransformFeedback": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions21BindTransformFeedback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions24DeleteTransformFeedbacks": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions24DeleteTransformFeedbacks": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions21GenTransformFeedbacks": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions21GenTransformFeedbacks": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19IsTransformFeedback": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19IsTransformFeedback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions22PauseTransformFeedback": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions22PauseTransformFeedback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions23ResumeTransformFeedback": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions23ResumeTransformFeedback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16GetProgramBinary": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16GetProgramBinary": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13ProgramBinary": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13ProgramBinary": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17ProgramParameteri": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17ProgramParameteri": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions21InvalidateFramebuffer": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions21InvalidateFramebuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions24InvalidateSubFramebuffer": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions24InvalidateSubFramebuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions12TexStorage2D": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions12TexStorage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions12TexStorage3D": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions12TexStorage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19GetInternalformativ": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19GetInternalformativ": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions15DispatchCompute": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions15DispatchCompute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions23DispatchComputeIndirect": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions23DispatchComputeIndirect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18DrawArraysIndirect": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18DrawArraysIndirect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions20DrawElementsIndirect": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions20DrawElementsIndirect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions21FramebufferParameteri": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions21FramebufferParameteri": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions25GetFramebufferParameteriv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions25GetFramebufferParameteriv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions21GetProgramInterfaceiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions21GetProgramInterfaceiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions23GetProgramResourceIndex": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions23GetProgramResourceIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions22GetProgramResourceName": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions22GetProgramResourceName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions20GetProgramResourceiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions20GetProgramResourceiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions26GetProgramResourceLocation": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions26GetProgramResourceLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16UseProgramStages": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16UseProgramStages": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19ActiveShaderProgram": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19ActiveShaderProgram": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions20CreateShaderProgramv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions20CreateShaderProgramv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19BindProgramPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19BindProgramPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions22DeleteProgramPipelines": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions22DeleteProgramPipelines": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19GenProgramPipelines": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19GenProgramPipelines": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17IsProgramPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17IsProgramPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions20GetProgramPipelineiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions20GetProgramPipelineiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform1i": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform1i": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform2i": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform2i": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform3i": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform3i": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform4i": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform4i": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform1ui": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform1ui": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform2ui": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform2ui": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform3ui": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform3ui": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform4ui": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform4ui": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform1f": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform1f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform2f": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform2f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform3f": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform3f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform4f": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16ProgramUniform4f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform1iv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform1iv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform2iv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform2iv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform3iv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform3iv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform4iv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform4iv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18ProgramUniform1uiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18ProgramUniform1uiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18ProgramUniform2uiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18ProgramUniform2uiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18ProgramUniform3uiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18ProgramUniform3uiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18ProgramUniform4uiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18ProgramUniform4uiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform1fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform1fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform2fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform2fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform3fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform3fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform4fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17ProgramUniform4fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions23ProgramUniformMatrix2fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions23ProgramUniformMatrix2fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions23ProgramUniformMatrix3fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions23ProgramUniformMatrix3fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions23ProgramUniformMatrix4fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions23ProgramUniformMatrix4fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions25ProgramUniformMatrix2x3fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions25ProgramUniformMatrix2x3fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions25ProgramUniformMatrix3x2fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions25ProgramUniformMatrix3x2fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions25ProgramUniformMatrix2x4fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions25ProgramUniformMatrix2x4fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions25ProgramUniformMatrix4x2fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions25ProgramUniformMatrix4x2fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions25ProgramUniformMatrix3x4fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions25ProgramUniformMatrix3x4fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions25ProgramUniformMatrix4x3fv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions25ProgramUniformMatrix4x3fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions23ValidateProgramPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions23ValidateProgramPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions25GetProgramPipelineInfoLog": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions25GetProgramPipelineInfoLog": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16BindImageTexture": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16BindImageTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13GetBooleani_v": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13GetBooleani_v": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13MemoryBarrier": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13MemoryBarrier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions21MemoryBarrierByRegion": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions21MemoryBarrierByRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions23TexStorage2DMultisample": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions23TexStorage2DMultisample": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16GetMultisamplefv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16GetMultisamplefv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions11SampleMaski": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions11SampleMaski": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions22GetTexLevelParameteriv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions22GetTexLevelParameteriv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions22GetTexLevelParameterfv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions22GetTexLevelParameterfv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16BindVertexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16BindVertexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18VertexAttribFormat": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18VertexAttribFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19VertexAttribIFormat": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19VertexAttribIFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19VertexAttribBinding": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19VertexAttribBinding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions20VertexBindingDivisor": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions20VertexBindingDivisor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions12BlendBarrier": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions12BlendBarrier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions22BlendEquationSeparatei": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions22BlendEquationSeparatei": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions14BlendEquationi": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions14BlendEquationi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18BlendFuncSeparatei": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18BlendFuncSeparatei": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10BlendFunci": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions10BlendFunci": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10ColorMaski": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions10ColorMaski": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16CopyImageSubData": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16CopyImageSubData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions20DebugMessageCallback": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions20DebugMessageCallback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19DebugMessageControl": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19DebugMessageControl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18DebugMessageInsert": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18DebugMessageInsert": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions8Disablei": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions8Disablei": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions22DrawElementsBaseVertex": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions22DrawElementsBaseVertex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions31DrawElementsInstancedBaseVertex": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions31DrawElementsInstancedBaseVertex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions27DrawRangeElementsBaseVertex": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions27DrawRangeElementsBaseVertex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions7Enablei": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions7Enablei": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18FramebufferTexture": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18FramebufferTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18GetDebugMessageLog": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18GetDebugMessageLog": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions22GetGraphicsResetStatus": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions22GetGraphicsResetStatus": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions14GetObjectLabel": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions14GetObjectLabel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions17GetObjectPtrLabel": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions17GetObjectPtrLabel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions11GetPointerv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions11GetPointerv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions22GetSamplerParameterIiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions22GetSamplerParameterIiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions23GetSamplerParameterIuiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions23GetSamplerParameterIuiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions18GetTexParameterIiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions18GetTexParameterIiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19GetTexParameterIuiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19GetTexParameterIuiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13GetnUniformfv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13GetnUniformfv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13GetnUniformiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13GetnUniformiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions14GetnUniformuiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions14GetnUniformuiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions10IsEnabledi": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions10IsEnabledi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16MinSampleShading": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16MinSampleShading": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions11ObjectLabel": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions11ObjectLabel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions14ObjectPtrLabel": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions14ObjectPtrLabel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions15PatchParameteri": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions15PatchParameteri": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions13PopDebugGroup": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions13PopDebugGroup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions20PrimitiveBoundingBox": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions20PrimitiveBoundingBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions14PushDebugGroup": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions14PushDebugGroup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions11ReadnPixels": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions11ReadnPixels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions19SamplerParameterIiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions19SamplerParameterIiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions20SamplerParameterIuiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions20SamplerParameterIuiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions9TexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions9TexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions14TexBufferRange": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions14TexBufferRange": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions15TexParameterIiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions15TexParameterIiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions16TexParameterIuiv": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions16TexParameterIuiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGLExtraFunctionsPrivate9Functions23TexStorage3DMultisample": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions23TexStorage3DMultisample": [
+      "nothing", "address", "address"
     ]
   }
 }

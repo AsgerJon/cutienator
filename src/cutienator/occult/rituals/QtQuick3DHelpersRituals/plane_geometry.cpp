@@ -572,3 +572,146 @@ void ritual_drop_PlaneGeometry__PlaneGeometry_GeometryData(
     PlaneGeometry::GeometryData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float PlaneGeometry::m_width
+extern "C" Q_DECL_EXPORT
+float ritual_get_13PlaneGeometry7m_width(PlaneGeometry *self) {
+  return self->m_width;
+}
+
+//  writes the data member float PlaneGeometry::m_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PlaneGeometry7m_width(PlaneGeometry *self, float value) {
+  self->m_width = value;
+}
+
+//  reads the data member float PlaneGeometry::m_height
+extern "C" Q_DECL_EXPORT
+float ritual_get_13PlaneGeometry8m_height(PlaneGeometry *self) {
+  return self->m_height;
+}
+
+//  writes the data member float PlaneGeometry::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PlaneGeometry8m_height(PlaneGeometry *self, float value) {
+  self->m_height = value;
+}
+
+//  reads the data member QSize PlaneGeometry::m_meshResolution
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_13PlaneGeometry16m_meshResolution(PlaneGeometry *self) {
+  return &self->m_meshResolution;
+}
+
+//  writes the data member QSize PlaneGeometry::m_meshResolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PlaneGeometry16m_meshResolution(
+    PlaneGeometry *self,
+    const QSize *value) {
+  self->m_meshResolution = *value;
+}
+
+//  reads the data member Plane PlaneGeometry::m_plane
+extern "C" Q_DECL_EXPORT
+PlaneGeometry::Plane ritual_get_13PlaneGeometry7m_plane(
+    PlaneGeometry *self) {
+  return self->m_plane;
+}
+
+//  writes the data member Plane PlaneGeometry::m_plane
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PlaneGeometry7m_plane(
+    PlaneGeometry *self,
+    PlaneGeometry::Plane value) {
+  self->m_plane = value;
+}
+
+//  reads the data member bool PlaneGeometry::m_reversed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13PlaneGeometry10m_reversed(PlaneGeometry *self) {
+  return self->m_reversed;
+}
+
+//  writes the data member bool PlaneGeometry::m_reversed
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PlaneGeometry10m_reversed(
+    PlaneGeometry *self,
+    bool value) {
+  self->m_reversed = value;
+}
+
+//  reads the data member bool PlaneGeometry::m_mirrored
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13PlaneGeometry10m_mirrored(PlaneGeometry *self) {
+  return self->m_mirrored;
+}
+
+//  writes the data member bool PlaneGeometry::m_mirrored
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PlaneGeometry10m_mirrored(
+    PlaneGeometry *self,
+    bool value) {
+  self->m_mirrored = value;
+}
+
+//  reads the data member bool PlaneGeometry::m_asynchronous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13PlaneGeometry14m_asynchronous(PlaneGeometry *self) {
+  return self->m_asynchronous;
+}
+
+//  writes the data member bool PlaneGeometry::m_asynchronous
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PlaneGeometry14m_asynchronous(
+    PlaneGeometry *self,
+    bool value) {
+  self->m_asynchronous = value;
+}
+
+//  reads the data member Status PlaneGeometry::m_status
+extern "C" Q_DECL_EXPORT
+PlaneGeometry::Status ritual_get_13PlaneGeometry8m_status(
+    PlaneGeometry *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status PlaneGeometry::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PlaneGeometry8m_status(
+    PlaneGeometry *self,
+    PlaneGeometry::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member bool PlaneGeometry::m_geometryUpdateRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13PlaneGeometry25m_geometryUpdateRequested(
+    PlaneGeometry *self) {
+  return self->m_geometryUpdateRequested;
+}
+
+//  writes the data member bool PlaneGeometry::m_geometryUpdateRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PlaneGeometry25m_geometryUpdateRequested(
+    PlaneGeometry *self,
+    bool value) {
+  self->m_geometryUpdateRequested = value;
+}
+
+//  reads the data member bool PlaneGeometry::m_pendingAsyncUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13PlaneGeometry20m_pendingAsyncUpdate(PlaneGeometry *self) {
+  return self->m_pendingAsyncUpdate;
+}
+
+//  writes the data member bool PlaneGeometry::m_pendingAsyncUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_13PlaneGeometry20m_pendingAsyncUpdate(
+    PlaneGeometry *self,
+    bool value) {
+  self->m_pendingAsyncUpdate = value;
+}

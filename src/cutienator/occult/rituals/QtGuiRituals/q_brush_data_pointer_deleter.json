@@ -7,6 +7,8 @@
     "ritual_ZNK24QBrushDataPointerDeleterclEP10QBrushData": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN24QBrushDataPointerDeleterD1Ev": ["nothing", "address"]
+    "ritual_ZN24QBrushDataPointerDeleterD1Ev": ["nothing", "address"],
+    "ritual_ZN24QBrushDataPointerDeleterC1Ev": ["address"],
+    "ritual_ZN24QBrushDataPointerDeleterC1ERKS_": ["address", "address"]
   }
 }

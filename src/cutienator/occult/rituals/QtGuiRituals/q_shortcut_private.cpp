@@ -111,3 +111,101 @@ bool ritual_own_ZN16QShortcutPrivate15handleWhatsThisEv(
 }
 
 #endif  // QT_CONFIG(shortcut)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(shortcut)
+#include <QtGui/qkeysequence.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QKeySequence> QShortcutPrivate::sc_sequences
+extern "C" Q_DECL_EXPORT
+QList<QKeySequence> *ritual_get_16QShortcutPrivate12sc_sequences(
+    QShortcutPrivate *self) {
+  return &self->sc_sequences;
+}
+
+//  writes the data member QList<QKeySequence> QShortcutPrivate::sc_sequences
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QShortcutPrivate12sc_sequences(
+    QShortcutPrivate *self,
+    const QList<QKeySequence> *value) {
+  self->sc_sequences = *value;
+}
+
+//  reads the data member QString QShortcutPrivate::sc_whatsthis
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QShortcutPrivate12sc_whatsthis(
+    QShortcutPrivate *self) {
+  return new QString(self->sc_whatsthis);
+}
+
+//  writes the data member QString QShortcutPrivate::sc_whatsthis
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QShortcutPrivate12sc_whatsthis(
+    QShortcutPrivate *self,
+    const QString *value) {
+  self->sc_whatsthis = *value;
+}
+
+//  reads the data member Qt::ShortcutContext QShortcutPrivate::sc_context
+extern "C" Q_DECL_EXPORT
+Qt::ShortcutContext ritual_get_16QShortcutPrivate10sc_context(
+    QShortcutPrivate *self) {
+  return self->sc_context;
+}
+
+//  writes the data member Qt::ShortcutContext QShortcutPrivate::sc_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QShortcutPrivate10sc_context(
+    QShortcutPrivate *self,
+    Qt::ShortcutContext value) {
+  self->sc_context = value;
+}
+
+//  reads the data member bool QShortcutPrivate::sc_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QShortcutPrivate10sc_enabled(QShortcutPrivate *self) {
+  return self->sc_enabled;
+}
+
+//  writes the data member bool QShortcutPrivate::sc_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QShortcutPrivate10sc_enabled(
+    QShortcutPrivate *self,
+    bool value) {
+  self->sc_enabled = value;
+}
+
+//  reads the data member bool QShortcutPrivate::sc_autorepeat
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QShortcutPrivate13sc_autorepeat(QShortcutPrivate *self) {
+  return self->sc_autorepeat;
+}
+
+//  writes the data member bool QShortcutPrivate::sc_autorepeat
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QShortcutPrivate13sc_autorepeat(
+    QShortcutPrivate *self,
+    bool value) {
+  self->sc_autorepeat = value;
+}
+
+//  reads the data member QList<int> QShortcutPrivate::sc_ids
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_16QShortcutPrivate6sc_ids(QShortcutPrivate *self) {
+  return &self->sc_ids;
+}
+
+//  writes the data member QList<int> QShortcutPrivate::sc_ids
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QShortcutPrivate6sc_ids(
+    QShortcutPrivate *self,
+    const QList<int> *value) {
+  self->sc_ids = *value;
+}
+
+#endif  // QT_CONFIG(shortcut)

@@ -68,3 +68,75 @@ bool ritual_take_Qt3DInput_QButtonAxisInputPrivate(
     void *call) {
   return static_cast<CuteQt3DInput_QButtonAxisInputPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<int>
+//      Qt3DInput::QButtonAxisInputPrivate::m_buttons
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_9Qt3DInput23QButtonAxisInputPrivate9m_buttons(
+    Qt3DInput::QButtonAxisInputPrivate *self) {
+  return &self->m_buttons;
+}
+
+//  writes the data member QList<int>
+//      Qt3DInput::QButtonAxisInputPrivate::m_buttons
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput23QButtonAxisInputPrivate9m_buttons(
+    Qt3DInput::QButtonAxisInputPrivate *self,
+    const QList<int> *value) {
+  self->m_buttons = *value;
+}
+
+//  reads the data member float Qt3DInput::QButtonAxisInputPrivate::m_scale
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DInput23QButtonAxisInputPrivate7m_scale(
+    Qt3DInput::QButtonAxisInputPrivate *self) {
+  return self->m_scale;
+}
+
+//  writes the data member float Qt3DInput::QButtonAxisInputPrivate::m_scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput23QButtonAxisInputPrivate7m_scale(
+    Qt3DInput::QButtonAxisInputPrivate *self,
+    float value) {
+  self->m_scale = value;
+}
+
+//  reads the data member float
+//      Qt3DInput::QButtonAxisInputPrivate::m_acceleration
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DInput23QButtonAxisInputPrivate14m_acceleration(
+    Qt3DInput::QButtonAxisInputPrivate *self) {
+  return self->m_acceleration;
+}
+
+//  writes the data member float
+//      Qt3DInput::QButtonAxisInputPrivate::m_acceleration
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput23QButtonAxisInputPrivate14m_acceleration(
+    Qt3DInput::QButtonAxisInputPrivate *self,
+    float value) {
+  self->m_acceleration = value;
+}
+
+//  reads the data member float
+//      Qt3DInput::QButtonAxisInputPrivate::m_deceleration
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DInput23QButtonAxisInputPrivate14m_deceleration(
+    Qt3DInput::QButtonAxisInputPrivate *self) {
+  return self->m_deceleration;
+}
+
+//  writes the data member float
+//      Qt3DInput::QButtonAxisInputPrivate::m_deceleration
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput23QButtonAxisInputPrivate14m_deceleration(
+    Qt3DInput::QButtonAxisInputPrivate *self,
+    float value) {
+  self->m_deceleration = value;
+}

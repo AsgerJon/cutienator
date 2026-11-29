@@ -1326,3 +1326,79 @@ void ritual_own_ZN12PieChartItem7cleanupEv(PieChartItem *self) {
 }
 
 #endif  // QT_CONFIG(charts_pie_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_pie_chart)
+
+//  reads the data member QRectF PieChartItem::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_12PieChartItem6m_rect(PieChartItem *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF PieChartItem::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieChartItem6m_rect(
+    PieChartItem *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QPointF PieChartItem::m_pieCenter
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_12PieChartItem11m_pieCenter(PieChartItem *self) {
+  return &self->m_pieCenter;
+}
+
+//  writes the data member QPointF PieChartItem::m_pieCenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieChartItem11m_pieCenter(
+    PieChartItem *self,
+    const QPointF *value) {
+  self->m_pieCenter = *value;
+}
+
+//  reads the data member qreal PieChartItem::m_pieRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12PieChartItem11m_pieRadius(PieChartItem *self) {
+  return self->m_pieRadius;
+}
+
+//  writes the data member qreal PieChartItem::m_pieRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieChartItem11m_pieRadius(
+    PieChartItem *self,
+    qreal value) {
+  self->m_pieRadius = value;
+}
+
+//  reads the data member qreal PieChartItem::m_holeSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12PieChartItem10m_holeSize(PieChartItem *self) {
+  return self->m_holeSize;
+}
+
+//  writes the data member qreal PieChartItem::m_holeSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieChartItem10m_holeSize(PieChartItem *self, qreal value) {
+  self->m_holeSize = value;
+}
+
+//  reads the data member PieAnimation * PieChartItem::m_animation
+extern "C" Q_DECL_EXPORT
+PieAnimation *ritual_get_12PieChartItem11m_animation(PieChartItem *self) {
+  return self->m_animation;
+}
+
+//  writes the data member PieAnimation * PieChartItem::m_animation
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieChartItem11m_animation(
+    PieChartItem *self,
+    PieAnimation *value) {
+  self->m_animation = value;
+}
+
+#endif  // QT_CONFIG(charts_pie_chart)

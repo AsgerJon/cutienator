@@ -15,15 +15,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from . import QObjectPrivate
+from . import QObjectPrivate, QThread
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QBindingStatus, QObject, QThread
+  from . import QBindingStatus, QObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,7 +52,11 @@ class QThreadPrivate(QObjectPrivate):
   call so far, 8 names in all: 'q_func', 'wakeAll', 'cleanup', 'ref',
   'deref', 'bindingStatus', 'addObjectWithPendingBindingStatusChange',
   'removeObjectWithPendingBindingStatusChange'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QThreadPrivate that Python can read are attributes, 11 in
+  all: 'quitLockRef', 'threadState', 'exited', 'terminated', 'waiters',
+  'returnCode', 'stackSize', 'priority', 'serviceLevel', 'data',
+  'objectName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,6 +119,22 @@ class QThreadPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QThreadPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  quitLockRef = Field()
+  threadState = Field()
+  exited = Field()
+  terminated = Field()
+  waiters = Field()
+  returnCode = Field()
+  stackSize = Field()
+  priority = Field()
+  serviceLevel = Field()
+  data = Field()
+  objectName = Field()
 
   #  Virtual Variables
 
@@ -120,9 +142,248 @@ class QThreadPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @quitLockRef.GET
+  def _getQuitLockRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QThreadPrivate::quitLockRef' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QThreadPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAtomicInt QThreadPrivate::quitLockRef
+    address = self.uglySide.call('ritual_get_14QThreadPrivate11quitLockRef')
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @threadState.GET
+  def _getThreadState(self) -> State:
+    """
+    Reads Qt's data member 'QThreadPrivate::State
+    QThreadPrivate::threadState'.
+    """
+    #  reads the data member State QThreadPrivate::threadState
+    return QThreadPrivate.State(self.uglySide.call(
+        'ritual_get_14QThreadPrivate11threadState',
+    ))
+
+  @exited.GET
+  def _getExited(self) -> bool:
+    """
+    Reads Qt's data member 'bool QThreadPrivate::exited'.
+    """
+    #  reads the data member bool QThreadPrivate::exited
+    return self.uglySide.call('ritual_get_14QThreadPrivate6exited')
+
+  @terminated.GET
+  def _getTerminated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QThreadPrivate::terminated'.
+    """
+    #  reads the data member bool QThreadPrivate::terminated
+    return self.uglySide.call('ritual_get_14QThreadPrivate10terminated')
+
+  @waiters.GET
+  def _getWaiters(self) -> int:
+    """
+    Reads Qt's data member 'int QThreadPrivate::waiters'.
+    """
+    #  reads the data member int QThreadPrivate::waiters
+    return self.uglySide.call('ritual_get_14QThreadPrivate7waiters')
+
+  @returnCode.GET
+  def _getReturnCode(self) -> int:
+    """
+    Reads Qt's data member 'int QThreadPrivate::returnCode'.
+    """
+    #  reads the data member int QThreadPrivate::returnCode
+    return self.uglySide.call('ritual_get_14QThreadPrivate10returnCode')
+
+  @stackSize.GET
+  def _getStackSize(self) -> int:
+    """
+    Reads Qt's data member 'uint QThreadPrivate::stackSize'.
+    """
+    #  reads the data member uint QThreadPrivate::stackSize
+    return self.uglySide.call('ritual_get_14QThreadPrivate9stackSize')
+
+  @priority.GET
+  def _getPriority(self) -> int:
+    """
+    Reads Qt's data member 'std::underlying_type_t<QThread::Priority>
+    QThreadPrivate::priority'.
+    """
+    #  reads the data member std::underlying_type_t<QThread::Priority>
+    #      QThreadPrivate::priority
+    return self.uglySide.call('ritual_get_14QThreadPrivate8priority')
+
+  @serviceLevel.GET
+  def _getServiceLevel(self) -> QThread.QualityOfService:
+    """
+    Reads Qt's data member 'QThread::QualityOfService
+    QThreadPrivate::serviceLevel'.
+    """
+    #  reads the data member QThread::QualityOfService
+    #      QThreadPrivate::serviceLevel
+    return QThread.QualityOfService(self.uglySide.call(
+        'ritual_get_14QThreadPrivate12serviceLevel',
+    ))
+
+  @data.GET
+  def _getData(self) -> Optional[QThreadData]:
+    """
+    Reads Qt's data member 'QThreadData * QThreadPrivate::data'.
+    """
+    #  reads the data member QThreadData * QThreadPrivate::data
+    address = self.uglySide.call('ritual_get_14QThreadPrivate4data')
+    from . import QThreadData
+    return QThreadData._cuteAt(address)
+
+  @objectName.GET
+  def _getObjectName(self) -> str:
+    """
+    Reads Qt's data member 'QString QThreadPrivate::objectName'.
+    """
+    #  reads the data member QString QThreadPrivate::objectName
+    return self.uglySide.call('ritual_get_14QThreadPrivate10objectName')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @quitLockRef.SET
+  def _setQuitLockRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QThreadPrivate::quitLockRef'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('quitLockRef', value, QAtomicInt)
+    #  writes the data member QAtomicInt QThreadPrivate::quitLockRef
+    self.uglySide.call(
+        'ritual_set_14QThreadPrivate11quitLockRef', self._valueOf(value),
+    )
+
+  @threadState.SET
+  def _setThreadState(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QThreadPrivate::State
+    QThreadPrivate::threadState'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QThreadPrivate.State):
+      raise TypeException('threadState', value, QThreadPrivate.State)
+    #  writes the data member State QThreadPrivate::threadState
+    self.uglySide.call(
+        'ritual_set_14QThreadPrivate11threadState', value.value,
+    )
+
+  @exited.SET
+  def _setExited(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QThreadPrivate::exited'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('exited', value, bool)
+    #  writes the data member bool QThreadPrivate::exited
+    self.uglySide.call('ritual_set_14QThreadPrivate6exited', value)
+
+  @terminated.SET
+  def _setTerminated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QThreadPrivate::terminated'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('terminated', value, bool)
+    #  writes the data member bool QThreadPrivate::terminated
+    self.uglySide.call('ritual_set_14QThreadPrivate10terminated', value)
+
+  @waiters.SET
+  def _setWaiters(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QThreadPrivate::waiters'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('waiters', value, int)
+    #  writes the data member int QThreadPrivate::waiters
+    self.uglySide.call('ritual_set_14QThreadPrivate7waiters', value)
+
+  @returnCode.SET
+  def _setReturnCode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QThreadPrivate::returnCode'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('returnCode', value, int)
+    #  writes the data member int QThreadPrivate::returnCode
+    self.uglySide.call('ritual_set_14QThreadPrivate10returnCode', value)
+
+  @stackSize.SET
+  def _setStackSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QThreadPrivate::stackSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stackSize', value, int)
+    #  writes the data member uint QThreadPrivate::stackSize
+    self.uglySide.call('ritual_set_14QThreadPrivate9stackSize', value)
+
+  @priority.SET
+  def _setPriority(self, value: int) -> None:
+    """
+    Writes Qt's data member 'std::underlying_type_t<QThread::Priority>
+    QThreadPrivate::priority'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('priority', value, int)
+    #  writes the data member std::underlying_type_t<QThread::Priority>
+    #      QThreadPrivate::priority
+    self.uglySide.call('ritual_set_14QThreadPrivate8priority', value)
+
+  @serviceLevel.SET
+  def _setServiceLevel(self, value: QThread.QualityOfService) -> None:
+    """
+    Writes Qt's data member 'QThread::QualityOfService
+    QThreadPrivate::serviceLevel'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QThread.QualityOfService):
+      raise TypeException('serviceLevel', value, QThread.QualityOfService)
+    #  writes the data member QThread::QualityOfService
+    #      QThreadPrivate::serviceLevel
+    self.uglySide.call(
+        'ritual_set_14QThreadPrivate12serviceLevel', value.value,
+    )
+
+  @data.SET
+  def _setData(self, value: QThreadData) -> None:
+    """
+    Writes Qt's data member 'QThreadData * QThreadPrivate::data'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QThreadData
+    if not isinstance(value, (QThreadData, NoneType)):
+      raise TypeException('data', value, QThreadData, NoneType)
+    #  writes the data member QThreadData * QThreadPrivate::data
+    self.uglySide.call(
+        'ritual_set_14QThreadPrivate4data', self._addressOf(value),
+    )
+
+  @objectName.SET
+  def _setObjectName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QThreadPrivate::objectName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('objectName', value, str)
+    #  writes the data member QString QThreadPrivate::objectName
+    self.uglySide.call('ritual_set_14QThreadPrivate10objectName', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,7 +453,6 @@ class QThreadPrivate(QObjectPrivate):
     """
     #  QThread *QThreadPrivate::q_func()
     address = self.uglySide.call('ritual_ZN14QThreadPrivate6q_funcEv')
-    from . import QThread
     return QThread._cuteAt(address)
 
   def wakeAll(self) -> None:

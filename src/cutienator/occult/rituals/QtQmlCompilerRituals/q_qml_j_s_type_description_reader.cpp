@@ -308,3 +308,137 @@ void ritual_drop_QQmlJSTypeDescriptionReader__QList_QQmlJSScope_Export(
     QList<QQmlJSScope::Export> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QQmlJSTypeDescriptionReader::m_fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QQmlJSTypeDescriptionReader10m_fileName(
+    QQmlJSTypeDescriptionReader *self) {
+  return new QString(self->m_fileName);
+}
+
+//  writes the data member QString QQmlJSTypeDescriptionReader::m_fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlJSTypeDescriptionReader10m_fileName(
+    QQmlJSTypeDescriptionReader *self,
+    const QString *value) {
+  self->m_fileName = *value;
+}
+
+//  reads the data member QString QQmlJSTypeDescriptionReader::m_source
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QQmlJSTypeDescriptionReader8m_source(
+    QQmlJSTypeDescriptionReader *self) {
+  return new QString(self->m_source);
+}
+
+//  writes the data member QString QQmlJSTypeDescriptionReader::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlJSTypeDescriptionReader8m_source(
+    QQmlJSTypeDescriptionReader *self,
+    const QString *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QString QQmlJSTypeDescriptionReader::m_errorMessage
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QQmlJSTypeDescriptionReader14m_errorMessage(
+    QQmlJSTypeDescriptionReader *self) {
+  return new QString(self->m_errorMessage);
+}
+
+//  writes the data member QString
+//      QQmlJSTypeDescriptionReader::m_errorMessage
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlJSTypeDescriptionReader14m_errorMessage(
+    QQmlJSTypeDescriptionReader *self,
+    const QString *value) {
+  self->m_errorMessage = *value;
+}
+
+//  reads the data member QString
+//      QQmlJSTypeDescriptionReader::m_warningMessage
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QQmlJSTypeDescriptionReader16m_warningMessage(
+    QQmlJSTypeDescriptionReader *self) {
+  return new QString(self->m_warningMessage);
+}
+
+//  writes the data member QString
+//      QQmlJSTypeDescriptionReader::m_warningMessage
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlJSTypeDescriptionReader16m_warningMessage(
+    QQmlJSTypeDescriptionReader *self,
+    const QString *value) {
+  self->m_warningMessage = *value;
+}
+
+//  reads the data member QList<QQmlJSExportedScope> *
+//      QQmlJSTypeDescriptionReader::m_objects
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSExportedScope> *ritual_get_27QQmlJSTypeDescriptionReader9m_objects(
+    QQmlJSTypeDescriptionReader *self) {
+  return self->m_objects;
+}
+
+//  writes the data member QList<QQmlJSExportedScope> *
+//      QQmlJSTypeDescriptionReader::m_objects
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlJSTypeDescriptionReader9m_objects(
+    QQmlJSTypeDescriptionReader *self,
+    QList<QQmlJSExportedScope> *value) {
+  self->m_objects = value;
+}
+
+//  reads the data member QStringList *
+//      QQmlJSTypeDescriptionReader::m_dependencies
+extern "C" Q_DECL_EXPORT
+QStringList *ritual_get_27QQmlJSTypeDescriptionReader14m_dependencies(
+    QQmlJSTypeDescriptionReader *self) {
+  return self->m_dependencies;
+}
+
+//  writes the data member QStringList *
+//      QQmlJSTypeDescriptionReader::m_dependencies
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlJSTypeDescriptionReader14m_dependencies(
+    QQmlJSTypeDescriptionReader *self,
+    QStringList *value) {
+  self->m_dependencies = value;
+}
+
+//  reads the data member int QQmlJSTypeDescriptionReader::m_currentCtorIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQmlJSTypeDescriptionReader18m_currentCtorIndex(
+    QQmlJSTypeDescriptionReader *self) {
+  return self->m_currentCtorIndex;
+}
+
+//  writes the data member int
+//      QQmlJSTypeDescriptionReader::m_currentCtorIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlJSTypeDescriptionReader18m_currentCtorIndex(
+    QQmlJSTypeDescriptionReader *self,
+    int value) {
+  self->m_currentCtorIndex = value;
+}
+
+//  reads the data member int
+//      QQmlJSTypeDescriptionReader::m_currentMethodIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQmlJSTypeDescriptionReader20m_currentMethodIndex(
+    QQmlJSTypeDescriptionReader *self) {
+  return self->m_currentMethodIndex;
+}
+
+//  writes the data member int
+//      QQmlJSTypeDescriptionReader::m_currentMethodIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlJSTypeDescriptionReader20m_currentMethodIndex(
+    QQmlJSTypeDescriptionReader *self,
+    int value) {
+  self->m_currentMethodIndex = value;
+}

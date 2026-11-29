@@ -5,6 +5,24 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN7QCPointD1Ev": ["nothing", "address"]
+    "ritual_ZN7QCPointD1Ev": ["nothing", "address"],
+    "ritual_ZN7QCPointC1Ev": ["address"],
+    "ritual_ZN7QCPointC1ERKS_": ["address", "address"],
+    "ritual_get_7QCPoint1x": ["float", "address"],
+    "ritual_set_7QCPoint1x": ["nothing", "address", "float"],
+    "ritual_get_7QCPoint1y": ["float", "address"],
+    "ritual_set_7QCPoint1y": ["nothing", "address", "float"],
+    "ritual_get_7QCPoint2dx": ["float", "address"],
+    "ritual_set_7QCPoint2dx": ["nothing", "address", "float"],
+    "ritual_get_7QCPoint2dy": ["float", "address"],
+    "ritual_set_7QCPoint2dy": ["nothing", "address", "float"],
+    "ritual_get_7QCPoint3len": ["float", "address"],
+    "ritual_set_7QCPoint3len": ["nothing", "address", "float"],
+    "ritual_get_7QCPoint3dmx": ["float", "address"],
+    "ritual_set_7QCPoint3dmx": ["nothing", "address", "float"],
+    "ritual_get_7QCPoint3dmy": ["float", "address"],
+    "ritual_set_7QCPoint3dmy": ["nothing", "address", "float"],
+    "ritual_get_7QCPoint5flags": ["unsigned char", "address"],
+    "ritual_set_7QCPoint5flags": ["nothing", "address", "unsigned char"]
   }
 }

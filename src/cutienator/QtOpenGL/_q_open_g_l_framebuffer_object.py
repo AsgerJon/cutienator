@@ -19,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRect, QSize
   from ..QtGui import QImage
@@ -47,12 +47,12 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLFramebufferObject that has a ritual and that
-  Python can call so far, 21 names in all: 'd_func', 'addColorAttachment',
+  Python can call so far, 22 names in all: 'd_func', 'addColorAttachment',
   'format', 'isValid', 'isBound', 'bind', 'release', 'width', 'height',
-  'texture', 'takeTexture', 'size', 'sizes', 'toImage', 'attachment',
-  'setAttachment', 'handle', 'bindDefault', 'hasOpenGLFramebufferObjects',
-  'hasOpenGLFramebufferBlit', 'blitFramebuffer'. It can be made from Python,
-  in 6 ways; see '__init__'.
+  'texture', 'textures', 'takeTexture', 'size', 'sizes', 'toImage',
+  'attachment', 'setAttachment', 'handle', 'bindDefault',
+  'hasOpenGLFramebufferObjects', 'hasOpenGLFramebufferBlit',
+  'blitFramebuffer'. It can be made from Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,8 +63,6 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     takes.
   - Qt's 'QOpenGLFramebufferObject::~QOpenGLFramebufferObject()': the
     destructor: Python never removes a C++ QOpenGLFramebufferObject.
-  - Qt's 'QList<GLuint> QOpenGLFramebufferObject::textures() const': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -82,9 +80,6 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QOpenGLFramebufferObject.
-  - Each name of Qt's QOpenGLFramebufferObject that has no cute function yet,
-    'textures', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QOpenGLFramebufferObject, each a class in
@@ -527,6 +522,25 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK24QOpenGLFramebufferObject7textureEv',
     )
+
+  def textures(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<GLuint> QOpenGLFramebufferObject::textures() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglframebufferobject.html#textures
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<GLuint> QOpenGLFramebufferObject::textures() const
+    address = self.uglySide.call(
+        'ritual_ZNK24QOpenGLFramebufferObject8texturesEv',
+    )
+    return QList['quint32']._cuteOwning(address)
 
   def size(self) -> QSize:
     """
@@ -1068,14 +1082,3 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QOpenGLFramebufferObject11takeTextureEi',
         colorAttachmentIndex,
     )
-
-  @staticmethod
-  def textures(*__, **_) -> Never:
-    """
-    Qt's 'QList<GLuint> QOpenGLFramebufferObject::textures() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFramebufferObject.textures' has no cute function yet. Qt's "
-        "'QList<GLuint> QOpenGLFramebufferObject::textures() const': gives "
-        "a type Python has no way to take yet.")

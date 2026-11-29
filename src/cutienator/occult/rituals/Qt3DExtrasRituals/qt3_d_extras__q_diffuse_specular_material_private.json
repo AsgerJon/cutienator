@@ -28,6 +28,168 @@
     ],
     "ritual_take_Qt3DExtras_QDiffuseSpecularMaterialPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate8m_effect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate8m_effect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate18m_ambientParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate18m_ambientParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate18m_diffuseParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate18m_diffuseParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate19m_specularParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate19m_specularParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate25m_diffuseTextureParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate25m_diffuseTextureParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate26m_specularTextureParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate26m_specularTextureParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate20m_shininessParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate20m_shininessParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate24m_normalTextureParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate24m_normalTextureParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate23m_textureScaleParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate23m_textureScaleParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate14m_gl3Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate14m_gl3Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate14m_gl2Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate14m_gl2Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate14m_es2Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate14m_es2Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate14m_rhiTechnique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate14m_rhiTechnique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate15m_gl3RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate15m_gl3RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate15m_gl2RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate15m_gl2RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate15m_es2RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate15m_es2RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate15m_rhiRenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate15m_rhiRenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate11m_gl3Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate11m_gl3Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate18m_gl3ShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate18m_gl3ShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate14m_gl2es2Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate14m_gl2es2Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate21m_gl2es2ShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate21m_gl2es2ShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate11m_rhiShader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate11m_rhiShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate18m_rhiShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate18m_rhiShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate13m_noDepthMask": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate13m_noDepthMask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate12m_blendState": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate12m_blendState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate15m_blendEquation": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate15m_blendEquation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras31QDiffuseSpecularMaterialPrivate11m_filterKey": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate11m_filterKey": [
+      "nothing", "address", "address"
     ]
   }
 }

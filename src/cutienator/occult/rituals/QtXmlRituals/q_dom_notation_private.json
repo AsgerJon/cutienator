@@ -16,6 +16,10 @@
     "ritual_take_QDomNotationPrivate": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK19QDomNotationPrivate8nodeTypeEv": ["int", "address"]
+    "ritual_own_ZNK19QDomNotationPrivate8nodeTypeEv": ["int", "address"],
+    "ritual_get_19QDomNotationPrivate5m_sys": ["text", "address"],
+    "ritual_set_19QDomNotationPrivate5m_sys": ["nothing", "address", "text"],
+    "ritual_get_19QDomNotationPrivate5m_pub": ["text", "address"],
+    "ritual_set_19QDomNotationPrivate5m_pub": ["nothing", "address", "text"]
   }
 }

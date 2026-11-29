@@ -14,6 +14,17 @@
     "ritual_ZN29QQmlJavaScriptExpressionGuard6DeleteEv": [
       "nothing", "address"
     ],
-    "ritual_ZN29QQmlJavaScriptExpressionGuardD1Ev": ["nothing", "address"]
+    "ritual_ZN29QQmlJavaScriptExpressionGuardD1Ev": ["nothing", "address"],
+    "ritual_ZN29QQmlJavaScriptExpressionGuardC1ERKS_": ["address", "address"],
+    "ritual_get_29QQmlJavaScriptExpressionGuard10expression": [
+      "address", "address"
+    ],
+    "ritual_set_29QQmlJavaScriptExpressionGuard10expression": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QQmlJavaScriptExpressionGuard4next": ["address", "address"],
+    "ritual_set_29QQmlJavaScriptExpressionGuard4next": [
+      "nothing", "address", "address"
+    ]
   }
 }

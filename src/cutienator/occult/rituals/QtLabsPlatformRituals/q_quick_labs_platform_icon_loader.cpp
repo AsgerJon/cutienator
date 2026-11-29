@@ -162,3 +162,69 @@ void ritual_ZN28QQuickLabsPlatformIconLoader8loadIconEv(
     QQuickLabsPlatformIconLoader *self) {
   self->loadIcon();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QObject * QQuickLabsPlatformIconLoader::m_parent
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_28QQuickLabsPlatformIconLoader8m_parent(
+    QQuickLabsPlatformIconLoader *self) {
+  return self->m_parent;
+}
+
+//  writes the data member QObject * QQuickLabsPlatformIconLoader::m_parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLabsPlatformIconLoader8m_parent(
+    QQuickLabsPlatformIconLoader *self,
+    QObject *value) {
+  self->m_parent = value;
+}
+
+//  reads the data member int QQuickLabsPlatformIconLoader::m_slot
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickLabsPlatformIconLoader6m_slot(
+    QQuickLabsPlatformIconLoader *self) {
+  return self->m_slot;
+}
+
+//  writes the data member int QQuickLabsPlatformIconLoader::m_slot
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLabsPlatformIconLoader6m_slot(
+    QQuickLabsPlatformIconLoader *self,
+    int value) {
+  self->m_slot = value;
+}
+
+//  reads the data member bool QQuickLabsPlatformIconLoader::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickLabsPlatformIconLoader9m_enabled(
+    QQuickLabsPlatformIconLoader *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuickLabsPlatformIconLoader::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLabsPlatformIconLoader9m_enabled(
+    QQuickLabsPlatformIconLoader *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member QQuickLabsPlatformIcon
+//      QQuickLabsPlatformIconLoader::m_icon
+extern "C" Q_DECL_EXPORT
+QQuickLabsPlatformIcon *ritual_get_28QQuickLabsPlatformIconLoader6m_icon(
+    QQuickLabsPlatformIconLoader *self) {
+  return &self->m_icon;
+}
+
+//  writes the data member QQuickLabsPlatformIcon
+//      QQuickLabsPlatformIconLoader::m_icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLabsPlatformIconLoader6m_icon(
+    QQuickLabsPlatformIconLoader *self,
+    const QQuickLabsPlatformIcon *value) {
+  self->m_icon = *value;
+}

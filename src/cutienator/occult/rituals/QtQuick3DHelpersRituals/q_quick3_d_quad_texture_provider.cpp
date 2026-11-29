@@ -619,3 +619,101 @@ void ritual_own_ZN27QQuick3DQuadTextureProvider24markTrackedPropertyDirtyE13QMet
       *property,
       hint);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QUrl QQuick3DQuadTextureProvider::m_fragmentShader
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_27QQuick3DQuadTextureProvider16m_fragmentShader(
+    QQuick3DQuadTextureProvider *self) {
+  return &self->m_fragmentShader;
+}
+
+//  writes the data member QUrl QQuick3DQuadTextureProvider::m_fragmentShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DQuadTextureProvider16m_fragmentShader(
+    QQuick3DQuadTextureProvider *self,
+    const QUrl *value) {
+  self->m_fragmentShader = *value;
+}
+
+//  reads the data member QString
+//      QQuick3DQuadTextureProvider::m_fragmentShaderCode
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QQuick3DQuadTextureProvider20m_fragmentShaderCode(
+    QQuick3DQuadTextureProvider *self) {
+  return new QString(self->m_fragmentShaderCode);
+}
+
+//  writes the data member QString
+//      QQuick3DQuadTextureProvider::m_fragmentShaderCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DQuadTextureProvider20m_fragmentShaderCode(
+    QQuick3DQuadTextureProvider *self,
+    const QString *value) {
+  self->m_fragmentShaderCode = *value;
+}
+
+//  reads the data member int QQuick3DQuadTextureProvider::m_width
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuick3DQuadTextureProvider7m_width(
+    QQuick3DQuadTextureProvider *self) {
+  return self->m_width;
+}
+
+//  writes the data member int QQuick3DQuadTextureProvider::m_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DQuadTextureProvider7m_width(
+    QQuick3DQuadTextureProvider *self,
+    int value) {
+  self->m_width = value;
+}
+
+//  reads the data member int QQuick3DQuadTextureProvider::m_height
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuick3DQuadTextureProvider8m_height(
+    QQuick3DQuadTextureProvider *self) {
+  return self->m_height;
+}
+
+//  writes the data member int QQuick3DQuadTextureProvider::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DQuadTextureProvider8m_height(
+    QQuick3DQuadTextureProvider *self,
+    int value) {
+  self->m_height = value;
+}
+
+//  reads the data member QQuick3DTextureData::Format
+//      QQuick3DQuadTextureProvider::m_format
+extern "C" Q_DECL_EXPORT
+QQuick3DTextureData::Format ritual_get_27QQuick3DQuadTextureProvider8m_format(
+    QQuick3DQuadTextureProvider *self) {
+  return self->m_format;
+}
+
+//  writes the data member QQuick3DTextureData::Format
+//      QQuick3DQuadTextureProvider::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DQuadTextureProvider8m_format(
+    QQuick3DQuadTextureProvider *self,
+    QQuick3DTextureData::Format value) {
+  self->m_format = value;
+}
+
+//  reads the data member DirtyT QQuick3DQuadTextureProvider::m_dirtyFlag
+extern "C" Q_DECL_EXPORT
+QQuick3DQuadTextureProvider::DirtyT ritual_get_27QQuick3DQuadTextureProvider11m_dirtyFlag(
+    QQuick3DQuadTextureProvider *self) {
+  return self->m_dirtyFlag;
+}
+
+//  writes the data member DirtyT QQuick3DQuadTextureProvider::m_dirtyFlag
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DQuadTextureProvider11m_dirtyFlag(
+    QQuick3DQuadTextureProvider *self,
+    QQuick3DQuadTextureProvider::DirtyT value) {
+  self->m_dirtyFlag = value;
+}

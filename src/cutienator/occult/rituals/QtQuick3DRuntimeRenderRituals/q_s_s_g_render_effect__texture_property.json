@@ -7,6 +7,70 @@
   "sigils": {
     "ritual_ZN16QSSGRenderEffect15TexturePropertyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QSSGRenderEffect15TexturePropertyC1Ev": ["address"],
+    "ritual_ZN16QSSGRenderEffect15TexturePropertyC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QSSGRenderEffect15TextureProperty8texImage": [
+      "address", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect15TextureProperty8texImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderEffect15TextureProperty4name": [
+      "address", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect15TextureProperty4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderEffect15TextureProperty14shaderDataType": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect15TextureProperty14shaderDataType": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSSGRenderEffect15TextureProperty13minFilterType": [
+      "int", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect15TextureProperty13minFilterType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSSGRenderEffect15TextureProperty13magFilterType": [
+      "int", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect15TextureProperty13magFilterType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSSGRenderEffect15TextureProperty13mipFilterType": [
+      "int", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect15TextureProperty13mipFilterType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSSGRenderEffect15TextureProperty19horizontalClampType": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect15TextureProperty19horizontalClampType": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_16QSSGRenderEffect15TextureProperty17verticalClampType": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect15TextureProperty17verticalClampType": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_16QSSGRenderEffect15TextureProperty10zClampType": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect15TextureProperty10zClampType": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_16QSSGRenderEffect15TextureProperty9usageType": [
+      "int", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect15TextureProperty9usageType": [
+      "nothing", "address", "int"
     ]
   }
 }

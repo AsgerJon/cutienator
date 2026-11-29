@@ -22,6 +22,18 @@
     ],
     "ritual_ZN22QQuickShapePathPrivate3getEP15QQuickShapePath": [
       "address", "address"
+    ],
+    "ritual_get_22QQuickShapePathPrivate5dirty": ["int", "address"],
+    "ritual_set_22QQuickShapePathPrivate5dirty": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickShapePathPrivate3sfp": ["address", "address"],
+    "ritual_set_22QQuickShapePathPrivate3sfp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickShapePathPrivate9pathHints": ["int", "address"],
+    "ritual_set_22QQuickShapePathPrivate9pathHints": [
+      "nothing", "address", "int"
     ]
   }
 }

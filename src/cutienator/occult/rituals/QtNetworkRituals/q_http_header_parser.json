@@ -70,6 +70,39 @@
     "ritual_ZNK17QHttpHeaderParser15maxHeaderFieldsEv": [
       "long long", "address"
     ],
-    "ritual_ZN17QHttpHeaderParserD1Ev": ["nothing", "address"]
+    "ritual_ZN17QHttpHeaderParserD1Ev": ["nothing", "address"],
+    "ritual_ZN17QHttpHeaderParserC1ERKS_": ["address", "address"],
+    "ritual_get_17QHttpHeaderParser6fields": ["address", "address"],
+    "ritual_set_17QHttpHeaderParser6fields": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHttpHeaderParser12reasonPhrase": ["text", "address"],
+    "ritual_set_17QHttpHeaderParser12reasonPhrase": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QHttpHeaderParser10statusCode": ["int", "address"],
+    "ritual_set_17QHttpHeaderParser10statusCode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QHttpHeaderParser12majorVersion": ["int", "address"],
+    "ritual_set_17QHttpHeaderParser12majorVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QHttpHeaderParser12minorVersion": ["int", "address"],
+    "ritual_set_17QHttpHeaderParser12minorVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QHttpHeaderParser12maxFieldSize": ["long long", "address"],
+    "ritual_set_17QHttpHeaderParser12maxFieldSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QHttpHeaderParser12maxTotalSize": ["long long", "address"],
+    "ritual_set_17QHttpHeaderParser12maxTotalSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QHttpHeaderParser13maxFieldCount": ["long long", "address"],
+    "ritual_set_17QHttpHeaderParser13maxFieldCount": [
+      "nothing", "address", "long long"
+    ]
   }
 }

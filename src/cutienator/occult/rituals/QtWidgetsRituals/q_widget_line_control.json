@@ -327,6 +327,158 @@
     ],
     "ritual_own_ZN18QWidgetLineControl10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QWidgetLineControl6m_text": ["text", "address"],
+    "ritual_set_18QWidgetLineControl6m_text": ["nothing", "address", "text"],
+    "ritual_get_18QWidgetLineControl9m_palette": ["address", "address"],
+    "ritual_set_18QWidgetLineControl9m_palette": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QWidgetLineControl8m_cursor": ["int", "address"],
+    "ritual_set_18QWidgetLineControl8m_cursor": ["nothing", "address", "int"],
+    "ritual_get_18QWidgetLineControl15m_preeditCursor": ["int", "address"],
+    "ritual_set_18QWidgetLineControl15m_preeditCursor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QWidgetLineControl13m_cursorWidth": ["int", "address"],
+    "ritual_set_18QWidgetLineControl13m_cursorWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QWidgetLineControl17m_layoutDirection": ["int", "address"],
+    "ritual_set_18QWidgetLineControl17m_layoutDirection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QWidgetLineControl12m_hideCursor": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QWidgetLineControl12m_hideCursor": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QWidgetLineControl11m_separator": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QWidgetLineControl11m_separator": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QWidgetLineControl10m_readOnly": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QWidgetLineControl10m_readOnly": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QWidgetLineControl13m_dragEnabled": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QWidgetLineControl13m_dragEnabled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QWidgetLineControl10m_echoMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QWidgetLineControl10m_echoMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QWidgetLineControl11m_textDirty": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QWidgetLineControl11m_textDirty": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QWidgetLineControl10m_selDirty": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QWidgetLineControl10m_selDirty": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QWidgetLineControl12m_validInput": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QWidgetLineControl12m_validInput": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QWidgetLineControl13m_blinkStatus": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QWidgetLineControl13m_blinkStatus": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QWidgetLineControl14m_blinkEnabled": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QWidgetLineControl14m_blinkEnabled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QWidgetLineControl8m_ascent": ["int", "address"],
+    "ritual_set_18QWidgetLineControl8m_ascent": ["nothing", "address", "int"],
+    "ritual_get_18QWidgetLineControl11m_maxLength": ["int", "address"],
+    "ritual_set_18QWidgetLineControl11m_maxLength": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QWidgetLineControl15m_lastCursorPos": ["int", "address"],
+    "ritual_set_18QWidgetLineControl15m_lastCursorPos": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QWidgetLineControl14m_transactions": ["address", "address"],
+    "ritual_set_18QWidgetLineControl14m_transactions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QWidgetLineControl13m_tripleClick": ["address", "address"],
+    "ritual_set_18QWidgetLineControl13m_tripleClick": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QWidgetLineControl12m_cancelText": ["text", "address"],
+    "ritual_set_18QWidgetLineControl12m_cancelText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QWidgetLineControl11m_inputMask": ["text", "address"],
+    "ritual_set_18QWidgetLineControl11m_inputMask": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QWidgetLineControl7m_blank": ["address", "address"],
+    "ritual_set_18QWidgetLineControl7m_blank": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QWidgetLineControl15m_modifiedState": ["int", "address"],
+    "ritual_set_18QWidgetLineControl15m_modifiedState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QWidgetLineControl11m_undoState": ["int", "address"],
+    "ritual_set_18QWidgetLineControl11m_undoState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QWidgetLineControl10m_selstart": ["int", "address"],
+    "ritual_set_18QWidgetLineControl10m_selstart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QWidgetLineControl8m_selend": ["int", "address"],
+    "ritual_set_18QWidgetLineControl8m_selend": ["nothing", "address", "int"],
+    "ritual_get_18QWidgetLineControl21m_passwordEchoEditing": [
+      "bool", "address"
+    ],
+    "ritual_set_18QWidgetLineControl21m_passwordEchoEditing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QWidgetLineControl19m_passwordCharacter": [
+      "address", "address"
+    ],
+    "ritual_set_18QWidgetLineControl19m_passwordCharacter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QWidgetLineControl19m_passwordMaskDelay": [
+      "int", "address"
+    ],
+    "ritual_set_18QWidgetLineControl19m_passwordMaskDelay": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QWidgetLineControl16m_keyboardScheme": ["int", "address"],
+    "ritual_set_18QWidgetLineControl16m_keyboardScheme": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QWidgetLineControl18m_accessibleObject": [
+      "address", "address"
+    ],
+    "ritual_set_18QWidgetLineControl18m_accessibleObject": [
+      "nothing", "address", "address"
     ]
   }
 }

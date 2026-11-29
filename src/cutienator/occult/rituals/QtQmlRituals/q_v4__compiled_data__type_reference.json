@@ -8,6 +8,27 @@
     "ritual_ZN3QV412CompiledData13TypeReferenceC1ERKNS0_8LocationE": [
       "address", "address"
     ],
-    "ritual_ZN3QV412CompiledData13TypeReferenceD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412CompiledData13TypeReferenceD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412CompiledData13TypeReferenceC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData13TypeReference8location": [
+      "address", "address"
+    ],
+    "ritual_set_3QV412CompiledData13TypeReference8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData13TypeReference13needsCreation": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV412CompiledData13TypeReference13needsCreation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV412CompiledData13TypeReference17errorWhenNotFound": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV412CompiledData13TypeReference17errorWhenNotFound": [
+      "nothing", "address", "bool"
+    ]
   }
 }

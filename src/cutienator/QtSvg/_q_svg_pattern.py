@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class QSvgPattern(QSvgStructureNode):
   call so far, 10 names in all: 'drawCommand', 'shouldDrawNode',
   'patternImage', 'type', 'appliedTransform', 'transform', 'rect', 'viewBox',
   'contentUnits', 'calculateAppliedTransform'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QSvgPattern that Python can
+  read are attributes, 6 in all: 'm_appliedTransform', 'm_rect', 'm_viewBox',
+  'm_contentUnits', 'm_isRendering', 'm_transform'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,12 +111,92 @@ class QSvgPattern(QSvgStructureNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgPattern, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_appliedTransform = Field()
+  m_rect = Field()
+  m_viewBox = Field()
+  m_contentUnits = Field()
+  m_isRendering = Field()
+  m_transform = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_appliedTransform.GET
+  def _getM_appliedTransform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform QSvgPattern::m_appliedTransform' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgPattern. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QTransform QSvgPattern::m_appliedTransform
+    address = self.uglySide.call(
+        'ritual_get_11QSvgPattern18m_appliedTransform',
+    )
+    from ..QtGui import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @m_rect.GET
+  def _getM_rect(self) -> QSvgRectF:
+    """
+    Reads Qt's data member 'QSvgRectF QSvgPattern::m_rect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgPattern. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSvgRectF QSvgPattern::m_rect
+    address = self.uglySide.call('ritual_get_11QSvgPattern6m_rect')
+    from . import QSvgRectF
+    return QSvgRectF._cuteInside(address, self)
+
+  @m_viewBox.GET
+  def _getM_viewBox(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSvgPattern::m_viewBox' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgPattern. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QSvgPattern::m_viewBox
+    address = self.uglySide.call('ritual_get_11QSvgPattern9m_viewBox')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_contentUnits.GET
+  def _getM_contentUnits(self) -> QtSvg.UnitTypes:
+    """
+    Reads Qt's data member 'QtSvg::UnitTypes QSvgPattern::m_contentUnits'.
+    """
+    #  reads the data member QtSvg::UnitTypes QSvgPattern::m_contentUnits
+    return QtSvg.UnitTypes(self.uglySide.call(
+        'ritual_get_11QSvgPattern14m_contentUnits',
+    ))
+
+  @m_isRendering.GET
+  def _getM_isRendering(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgPattern::m_isRendering'.
+    """
+    #  reads the data member bool QSvgPattern::m_isRendering
+    return self.uglySide.call('ritual_get_11QSvgPattern13m_isRendering')
+
+  @m_transform.GET
+  def _getM_transform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform QSvgPattern::m_transform' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSvgPattern. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTransform QSvgPattern::m_transform
+    address = self.uglySide.call('ritual_get_11QSvgPattern11m_transform')
+    from ..QtGui import QTransform
+    return QTransform._cuteInside(address, self)
 
   @overload(QPainter, QSvgExtraStates)
   @overload(NoneType, QSvgExtraStates)
@@ -257,6 +342,86 @@ class QSvgPattern(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_appliedTransform.SET
+  def _setM_appliedTransform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform QSvgPattern::m_appliedTransform'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('m_appliedTransform', value, QTransform)
+    #  writes the data member QTransform QSvgPattern::m_appliedTransform
+    self.uglySide.call(
+        'ritual_set_11QSvgPattern18m_appliedTransform', self._valueOf(value),
+    )
+
+  @m_rect.SET
+  def _setM_rect(self, value: QSvgRectF) -> None:
+    """
+    Writes Qt's data member 'QSvgRectF QSvgPattern::m_rect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgRectF
+    if not isinstance(value, QSvgRectF):
+      raise TypeException('m_rect', value, QSvgRectF)
+    #  writes the data member QSvgRectF QSvgPattern::m_rect
+    self.uglySide.call(
+        'ritual_set_11QSvgPattern6m_rect', self._valueOf(value),
+    )
+
+  @m_viewBox.SET
+  def _setM_viewBox(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSvgPattern::m_viewBox'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_viewBox', value, QRectF)
+    #  writes the data member QRectF QSvgPattern::m_viewBox
+    self.uglySide.call(
+        'ritual_set_11QSvgPattern9m_viewBox', self._valueOf(value),
+    )
+
+  @m_contentUnits.SET
+  def _setM_contentUnits(self, value: QtSvg.UnitTypes) -> None:
+    """
+    Writes Qt's data member 'QtSvg::UnitTypes QSvgPattern::m_contentUnits'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtSvg.UnitTypes):
+      raise TypeException('m_contentUnits', value, QtSvg.UnitTypes)
+    #  writes the data member QtSvg::UnitTypes QSvgPattern::m_contentUnits
+    self.uglySide.call(
+        'ritual_set_11QSvgPattern14m_contentUnits', value.value,
+    )
+
+  @m_isRendering.SET
+  def _setM_isRendering(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgPattern::m_isRendering'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isRendering', value, bool)
+    #  writes the data member bool QSvgPattern::m_isRendering
+    self.uglySide.call('ritual_set_11QSvgPattern13m_isRendering', value)
+
+  @m_transform.SET
+  def _setM_transform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform QSvgPattern::m_transform'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('m_transform', value, QTransform)
+    #  writes the data member QTransform QSvgPattern::m_transform
+    self.uglySide.call(
+        'ritual_set_11QSvgPattern11m_transform', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

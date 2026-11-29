@@ -11,6 +11,17 @@
     ],
     "ritual_ZNK10QFontCache3KeyltERKS0_": ["bool", "address", "address"],
     "ritual_ZNK10QFontCache3KeyeqERKS0_": ["bool", "address", "address"],
-    "ritual_ZN10QFontCache3KeyD1Ev": ["nothing", "address"]
+    "ritual_ZN10QFontCache3KeyD1Ev": ["nothing", "address"],
+    "ritual_ZN10QFontCache3KeyC1ERKS0_": ["address", "address"],
+    "ritual_get_10QFontCache3Key3def": ["address", "address"],
+    "ritual_set_10QFontCache3Key3def": ["nothing", "address", "address"],
+    "ritual_get_10QFontCache3Key6script": ["unsigned char", "address"],
+    "ritual_set_10QFontCache3Key6script": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_10QFontCache3Key5multi": ["unsigned char", "address"],
+    "ritual_set_10QFontCache3Key5multi": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

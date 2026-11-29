@@ -15,7 +15,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QArrayData, QChar, QStringList
+from . import Qt, QArrayData, QChar, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -50,7 +50,7 @@ class QString(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QString that has a ritual and that Python can call
-  so far, 118 names in all: 'swap', 'maxSize', 'size', 'count', 'length',
+  so far, 124 names in all: 'swap', 'maxSize', 'size', 'count', 'length',
   'isEmpty', 'resize', 'resizeForOverwrite', 'fill', 'truncate', 'chop',
   'slice', 'capacity', 'reserve', 'squeeze', 'unicode', 'data', 'constData',
   'detach', 'isDetached', 'isSharedWith', 'clear', 'at', '__getitem__',
@@ -61,19 +61,20 @@ class QString(CuteMixin, metaclass=MetaCute):
   'simplified', 'toHtmlEscaped', 'insert', 'append', 'prepend', 'assign',
   '__iadd__', 'remove', 'removeAt', 'removeFirst', 'removeLast', 'replace',
   'split', 'normalized', 'repeated', 'nullTerminated', 'nullTerminate',
-  'toLatin1', 'toUtf8', 'toLocal8Bit', 'fromLatin1', 'fromUtf8',
-  'fromLocal8Bit', 'fromRawData', 'setRawData', 'setUnicode', 'compare',
-  'localeAwareCompare', 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong',
-  'toULong', 'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'setNum',
-  'number', 'begin', 'cbegin', 'constBegin', 'end', 'cend', 'constEnd',
-  'push_back', 'push_front', 'shrink_to_fit', 'erase', 'max_size', 'isNull',
+  'toLatin1', 'toUtf8', 'toLocal8Bit', 'toUcs4', 'fromLatin1', 'fromUtf8',
+  'fromLocal8Bit', 'fromUtf16', 'fromUcs4', 'fromRawData', 'setRawData',
+  'setUnicode', 'setUtf16', 'compare', 'localeAwareCompare', 'toShort',
+  'toUShort', 'toInt', 'toUInt', 'toLong', 'toULong', 'toLongLong',
+  'toULongLong', 'toFloat', 'toDouble', 'setNum', 'number', 'begin',
+  'cbegin', 'constBegin', 'end', 'cend', 'constEnd', 'push_back',
+  'push_front', 'shrink_to_fit', 'erase', 'max_size', 'isNull',
   'isRightToLeft', 'isValidUtf16', 'reallocData', 'reallocGrowData',
-  'compare_helper', 'localeAwareCompare_helper', 'sliced_helper',
-  'toLower_helper', 'toUpper_helper', 'toCaseFolded_helper',
+  'assign_helper', 'compare_helper', 'localeAwareCompare_helper',
+  'sliced_helper', 'toLower_helper', 'toUpper_helper', 'toCaseFolded_helper',
   'trimmed_helper', 'simplified_helper', 'toLatin1_helper',
   'toLatin1_helper_inplace', 'toUtf8_helper', 'toLocal8Bit_helper',
-  'toIntegral_helper', 'verify'. It can be made from Python, in 7 ways; see
-  '__init__'.
+  'toUcs4_helper', 'toIntegral_helper', 'verify'. It can be made from Python,
+  in 7 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,24 +153,16 @@ class QString(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'const ushort *QString::utf16() const': gives 'unsigned short',
     which has no cute class yet.
-  - Qt's 'QList<uint> QString::toUcs4() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'QString QString::fromUtf16(const char16_t *a0, qsizetype size)':
-    names 'char16_t', which has no cute class yet.
-  - Qt's 'QString QString::fromUcs4(const char32_t *a0, qsizetype size)':
-    names 'char32_t', which has no cute class yet.
-  - Qt's 'QString QString::fromRawData(const char16_t *unicode, qsizetype
-    size)': names 'char16_t', which has no cute class yet.
   - Qt's 'QString QString::fromUtf16(const ushort *str, qsizetype size)':
-    names 'ushort', which has no cute class yet.
-  - Qt's 'QString QString::fromUcs4(const uint *str, qsizetype size)': names
-    'uint', which has no cute class yet.
+    takes in Python what 'QString QString::fromUtf16(const char16_t *a0,
+    qsizetype size)' takes.
+  - Qt's 'QString QString::fromUcs4(const uint *str, qsizetype size)': takes
+    in Python what 'QString QString::fromUcs4(const char32_t *a0, qsizetype
+    size)' takes.
   - Qt's 'qsizetype QString::toWCharArray(wchar_t *array) const': names
     'wchar_t', which has no cute class yet.
   - Qt's 'QString QString::fromWCharArray(const wchar_t *string, qsizetype
     size)': names 'wchar_t', which has no cute class yet.
-  - Qt's 'QString &QString::setUtf16(const char16_t *utf16, qsizetype size)':
-    names 'char16_t', which has no cute class yet.
   - Qt's 'int QString::compare(QStringView s, Qt::CaseSensitivity cs) const':
     takes in Python what 'int QString::compare(const QString &s,
     Qt::CaseSensitivity cs) const' takes.
@@ -439,8 +432,6 @@ class QString(CuteMixin, metaclass=MetaCute):
     an operator Python has no name for.
   - Qt's 'QString::QString(DataPointer &&dd)': takes a type Python has no way
     to hand over yet.
-  - Qt's 'QString &QString::assign_helper(const char32_t *data, qsizetype
-    len)': names 'char32_t', which has no cute class yet.
   - Qt's 'QString QString::toLower_helper(QString &str)': takes in Python
     what 'QString QString::toLower_helper(const QString &str)' takes.
   - Qt's 'QString QString::toUpper_helper(QString &str)': takes in Python
@@ -452,8 +443,6 @@ class QString(CuteMixin, metaclass=MetaCute):
     what 'QString QString::trimmed_helper(const QString &str)' takes.
   - Qt's 'QString QString::simplified_helper(QString &str)': takes in Python
     what 'QString QString::simplified_helper(const QString &str)' takes.
-  - Qt's 'qsizetype QString::toUcs4_helper(const char16_t *uc, qsizetype
-    length, char32_t *out)': names 'char16_t', which has no cute class yet.
   - Qt's 'qulonglong QString::toIntegral_helper(QStringView string, bool *ok,
     uint base)': takes in Python what 'qlonglong
     QString::toIntegral_helper(QStringView string, bool *ok, int base)'
@@ -481,13 +470,13 @@ class QString(CuteMixin, metaclass=MetaCute):
   - A function giving a QString back gives a copy the ritual made for Python,
     in a new cute QString.
   - Each name of Qt's QString that has no cute function yet, 'arg',
-    'asprintf', 'assign_helper', 'assign_helper_char8', 'crbegin', 'crend',
-    'data_ptr', 'fromStdString', 'fromStdU16String', 'fromStdU32String',
-    'fromStdWString', 'fromUcs4', 'fromUtf16', 'fromWCharArray', 'rbegin',
-    'removeIf', 'removeIf_helper', 'rend', 'setUtf16', 'toStdString',
-    'toStdU16String', 'toStdU32String', 'toStdWString', 'toUcs4',
-    'toUcs4_helper', 'toWCharArray', 'tokenize', 'utf16', 'vasprintf', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'asprintf', 'assign_helper_char8', 'crbegin', 'crend', 'data_ptr',
+    'fromStdString', 'fromStdU16String', 'fromStdU32String',
+    'fromStdWString', 'fromWCharArray', 'rbegin', 'removeIf',
+    'removeIf_helper', 'rend', 'toStdString', 'toStdU16String',
+    'toStdU32String', 'toStdWString', 'toWCharArray', 'tokenize', 'utf16',
+    'vasprintf', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QString, each a class in here as in C++, and
@@ -560,9 +549,8 @@ class QString(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  @overload(str, int)
-  @overload(NoneType, int)
-  def fromLatin1(str: Optional[str], size: int) -> str:
+  @overload(bytes)
+  def fromLatin1(str: bytes) -> str:
     """
     Calls Qt's 'QString QString::fromLatin1(const char *str, qsizetype
     size)'.
@@ -572,11 +560,9 @@ class QString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    str : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is.
+    str : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     Returns
     -------
@@ -585,9 +571,7 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::fromLatin1(const char *str, qsizetype size)
-    return Rituals.call(
-        'ritual_ZN7QString10fromLatin1EPKcx', CuteMixin._bytesOf(str), size,
-    )
+    return Rituals.call('ritual_ZN7QString10fromLatin1EPKcx', str, len(str))
 
   @staticmethod
   @overload(QByteArrayView)
@@ -617,9 +601,8 @@ class QString(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  @overload(str, int)
-  @overload(NoneType, int)
-  def fromUtf8(utf8: Optional[str], size: int) -> str:
+  @overload(bytes)
+  def fromUtf8(utf8: bytes) -> str:
     """
     Calls Qt's 'QString QString::fromUtf8(const char *utf8, qsizetype size)'.
 
@@ -628,11 +611,9 @@ class QString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    utf8 : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is.
+    utf8 : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     Returns
     -------
@@ -641,9 +622,7 @@ class QString(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QString::fromUtf8(const char *utf8, qsizetype size)
-    return Rituals.call(
-        'ritual_ZN7QString8fromUtf8EPKcx', CuteMixin._bytesOf(utf8), size,
-    )
+    return Rituals.call('ritual_ZN7QString8fromUtf8EPKcx', utf8, len(utf8))
 
   @staticmethod
   @overload(QByteArrayView)
@@ -673,9 +652,8 @@ class QString(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  @overload(str, int)
-  @overload(NoneType, int)
-  def fromLocal8Bit(str: Optional[str], size: int) -> str:
+  @overload(bytes)
+  def fromLocal8Bit(str: bytes) -> str:
     """
     Calls Qt's 'QString QString::fromLocal8Bit(const char *str, qsizetype
     size)'.
@@ -685,8 +663,100 @@ class QString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    str : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+    str : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QString::fromLocal8Bit(const char *str, qsizetype size)
+    return Rituals.call(
+        'ritual_ZN7QString13fromLocal8BitEPKcx', str, len(str),
+    )
+
+  @staticmethod
+  @overload(list)
+  @overload(list, int)
+  def fromUtf16(unicode: list, size: int = -1) -> str:
+    """
+    Calls Qt's 'QString QString::fromUtf16(const char16_t *a0, qsizetype
+    size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#fromUtf16
+
+    Parameters
+    ----------
+
+    unicode : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    size : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QString::fromUtf16(const char16_t *a0, qsizetype size)
+    unicode = (ctypes.c_ushort * len(unicode))(*unicode)
+    return Rituals.call(
+        'ritual_ZN7QString9fromUtf16EPKDsx', ctypes.addressof(unicode), size,
+    )
+
+  @staticmethod
+  @overload(list)
+  @overload(list, int)
+  def fromUcs4(unicode: list, size: int = -1) -> str:
+    """
+    Calls Qt's 'QString QString::fromUcs4(const char32_t *a0, qsizetype
+    size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#fromUcs4
+
+    Parameters
+    ----------
+
+    unicode : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    size : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QString::fromUcs4(const char32_t *a0, qsizetype size)
+    unicode = (ctypes.c_uint * len(unicode))(*unicode)
+    return Rituals.call(
+        'ritual_ZN7QString8fromUcs4EPKDix', ctypes.addressof(unicode), size,
+    )
+
+  @staticmethod
+  @overload(list, int)
+  def fromRawData(unicode: list, size: int) -> str:
+    """
+    Calls Qt's 'QString QString::fromRawData(const char16_t *unicode,
+    qsizetype size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#fromRawData
+
+    Parameters
+    ----------
+
+    unicode : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
 
     size : int
       Passed on as it is.
@@ -697,10 +767,11 @@ class QString(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
-    #  QString QString::fromLocal8Bit(const char *str, qsizetype size)
+    #  QString QString::fromRawData(const char16_t *unicode, qsizetype size)
+    unicode = (ctypes.c_ushort * len(unicode))(*unicode)
     return Rituals.call(
-        'ritual_ZN7QString13fromLocal8BitEPKcx',
-        CuteMixin._bytesOf(str), size,
+        'ritual_ZN7QString11fromRawDataEPKDsx',
+        ctypes.addressof(unicode), size,
     )
 
   @staticmethod
@@ -1171,6 +1242,41 @@ class QString(CuteMixin, metaclass=MetaCute):
     )
     from . import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @staticmethod
+  @overload(list, int)
+  def toUcs4_helper(uc: list, length: int) -> Tuple[int, int]:
+    """
+    Calls Qt's 'qsizetype QString::toUcs4_helper(const char16_t *uc,
+    qsizetype length, char32_t *out)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toUcs4_helper
+
+    Parameters
+    ----------
+
+    uc : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    length : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'out'.
+    """
+    #  qsizetype QString::toUcs4_helper(const char16_t *uc, qsizetype length,
+    #      char32_t *out)
+    uc = (ctypes.c_ushort * len(uc))(*uc)
+    out = ctypes.c_uint()
+    given = Rituals.call(
+        'ritual_ZN7QString13toUcs4_helperEPKDsxPDi',
+        ctypes.addressof(uc), length, ctypes.addressof(out),
+    )
+    return given, out.value
 
   @staticmethod
   @overload(str, int)
@@ -2985,6 +3091,22 @@ class QString(CuteMixin, metaclass=MetaCute):
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
+  def toUcs4(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<uint> QString::toUcs4() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#toUcs4
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<uint> QString::toUcs4() const
+    address = self.uglySide.call('ritual_ZNK7QString6toUcs4Ev')
+    return QList['quint32']._cuteOwning(address)
+
   @overload(str)
   @overload(str, Qt.CaseSensitivity)
   def compare(
@@ -3643,6 +3765,37 @@ class QString(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN7QString10setUnicodeEPK5QCharx',
         self._addressOf(unicode), size,
+    )
+    return Rituals.takeText(address)
+
+  @overload(list, int)
+  def setUtf16(self, utf16: list, size: int) -> str:
+    """
+    Calls Qt's 'QString &QString::setUtf16(const char16_t *utf16, qsizetype
+    size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#setUtf16
+
+    Parameters
+    ----------
+
+    utf16 : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    size : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::setUtf16(const char16_t *utf16, qsizetype size)
+    utf16 = (ctypes.c_ushort * len(utf16))(*utf16)
+    address = self.uglySide.call(
+        'ritual_ZN7QString8setUtf16EPKDsx', ctypes.addressof(utf16), size,
     )
     return Rituals.takeText(address)
 
@@ -5697,6 +5850,38 @@ class QString(CuteMixin, metaclass=MetaCute):
     #  void QString::reallocGrowData(qsizetype n)
     self.uglySide.call('ritual_ZN7QString15reallocGrowDataEx', n)
 
+  @overload(list, int)
+  def assign_helper(self, data: list, len: int) -> str:
+    """
+    Calls Qt's 'QString &QString::assign_helper(const char32_t *data,
+    qsizetype len)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstring.html#assign_helper
+
+    Parameters
+    ----------
+
+    data : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    len : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back, read from its own QString.
+    """
+    #  QString &QString::assign_helper(const char32_t *data, qsizetype len)
+    data = (ctypes.c_uint * len(data))(*data)
+    address = self.uglySide.call(
+        'ritual_ZN7QString13assign_helperEPKDix',
+        ctypes.addressof(data), len,
+    )
+    return Rituals.takeText(address)
+
   @overload()
   @overload(int)
   @overload(int, int)
@@ -5735,17 +5920,6 @@ class QString(CuteMixin, metaclass=MetaCute):
         "'QString.asprintf' has no cute function yet. Qt's 'QString "
         "QString::asprintf(const char *format)': takes any number of "
         "arguments.")
-
-  @staticmethod
-  def assign_helper(*__, **_) -> Never:
-    """
-    Qt's 'QString &QString::assign_helper(const char32_t *data, qsizetype
-    len)': names 'char32_t', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QString.assign_helper' has no cute function yet. Qt's 'QString "
-        "&QString::assign_helper(const char32_t *data, qsizetype len)': "
-        "names 'char32_t', which has no cute class yet.")
 
   @staticmethod
   def assign_helper_char8(*__, **_) -> Never:
@@ -5840,36 +6014,6 @@ class QString(CuteMixin, metaclass=MetaCute):
         "'std::wstring', which has no cute class yet.")
 
   @staticmethod
-  def fromUcs4(*__, **_) -> Never:
-    """
-    - Qt's 'QString QString::fromUcs4(const char32_t *a0, qsizetype size)':
-      names 'char32_t', which has no cute class yet.
-    - Qt's 'QString QString::fromUcs4(const uint *str, qsizetype size)':
-      names 'uint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QString.fromUcs4' has no cute function yet. Qt's 'QString "
-        "QString::fromUcs4(const char32_t *a0, qsizetype size)': names "
-        "'char32_t', which has no cute class yet. Qt's 'QString "
-        "QString::fromUcs4(const uint *str, qsizetype size)': names 'uint', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def fromUtf16(*__, **_) -> Never:
-    """
-    - Qt's 'QString QString::fromUtf16(const char16_t *a0, qsizetype size)':
-      names 'char16_t', which has no cute class yet.
-    - Qt's 'QString QString::fromUtf16(const ushort *str, qsizetype size)':
-      names 'ushort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QString.fromUtf16' has no cute function yet. Qt's 'QString "
-        "QString::fromUtf16(const char16_t *a0, qsizetype size)': names "
-        "'char16_t', which has no cute class yet. Qt's 'QString "
-        "QString::fromUtf16(const ushort *str, qsizetype size)': names "
-        "'ushort', which has no cute class yet.")
-
-  @staticmethod
   def fromWCharArray(*__, **_) -> Never:
     """
     Qt's 'QString QString::fromWCharArray(const wchar_t *string, qsizetype
@@ -5929,19 +6073,6 @@ class QString(CuteMixin, metaclass=MetaCute):
         "Python has no way to take yet.")
 
   @staticmethod
-  def setUtf16(*__, **_) -> Never:
-    """
-    - Qt's 'QString &QString::setUtf16(const char16_t *utf16, qsizetype
-      size)': names 'char16_t', which has no cute class yet.
-    - Qt's 'QString::setUtf16': a template: a pattern and no single function.
-    """
-    raise NotImplementedError(
-        "'QString.setUtf16' has no cute function yet. Qt's 'QString "
-        "&QString::setUtf16(const char16_t *utf16, qsizetype size)': names "
-        "'char16_t', which has no cute class yet. Qt's 'QString::setUtf16': "
-        "a template: a pattern and no single function.")
-
-  @staticmethod
   def toStdString(*__, **_) -> Never:
     """
     Qt's 'std::string QString::toStdString() const': gives a type Python has
@@ -5984,28 +6115,6 @@ class QString(CuteMixin, metaclass=MetaCute):
         "'QString.toStdWString' has no cute function yet. Qt's "
         "'std::wstring QString::toStdWString() const': gives a type Python "
         "has no way to take yet.")
-
-  @staticmethod
-  def toUcs4(*__, **_) -> Never:
-    """
-    Qt's 'QList<uint> QString::toUcs4() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QString.toUcs4' has no cute function yet. Qt's 'QList<uint> "
-        "QString::toUcs4() const': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def toUcs4_helper(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QString::toUcs4_helper(const char16_t *uc, qsizetype
-    length, char32_t *out)': names 'char16_t', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QString.toUcs4_helper' has no cute function yet. Qt's 'qsizetype "
-        "QString::toUcs4_helper(const char16_t *uc, qsizetype length, "
-        "char32_t *out)': names 'char16_t', which has no cute class yet.")
 
   @staticmethod
   def toWCharArray(*__, **_) -> Never:

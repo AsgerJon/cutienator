@@ -5,6 +5,21 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN21QGraphicsSceneBspTree4NodeD1Ev": ["nothing", "address"]
+    "ritual_ZN21QGraphicsSceneBspTree4NodeD1Ev": ["nothing", "address"],
+    "ritual_ZN21QGraphicsSceneBspTree4NodeC1Ev": ["address"],
+    "ritual_ZN21QGraphicsSceneBspTree4NodeC1ERKS0_": ["address", "address"],
+    "ritual_get_21QGraphicsSceneBspTree4Node4type": ["int", "address"],
+    "ritual_set_21QGraphicsSceneBspTree4Node4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QGraphicsSceneBspTree__Node": ["address"],
+    "ritual_list_add_QGraphicsSceneBspTree__Node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QGraphicsSceneBspTree__Node": ["long long", "address"],
+    "ritual_list_at_QGraphicsSceneBspTree__Node": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QGraphicsSceneBspTree__Node": ["nothing", "address"]
   }
 }

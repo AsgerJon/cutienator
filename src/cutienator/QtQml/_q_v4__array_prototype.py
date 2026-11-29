@@ -53,9 +53,9 @@ class ArrayPrototype(QV4.ArrayObject):
   What has no ritual
   ------------------
 
-  9 of the 34 functions Qt declares: 7 leans on 'QV4; 2 Qt's library has no
+  10 of the 35 functions Qt declares: 7 leans on 'QV4; 2 Qt's library has no
   name for it, and its code in Qt's source does not compile apart from its
-  file.
+  file; 1 the compiler refuses its ritual as it would be written here.
 
   What to expect
   --------------
@@ -69,9 +69,10 @@ class ArrayPrototype(QV4.ArrayObject):
     is as in C++.
   - Python never removes the C++ QV4::ArrayPrototype.
   - Each name of Qt's QV4::ArrayPrototype that has no cute function yet,
-    'method_entries', 'method_from', 'method_indexOf', 'method_join',
-    'method_keys', 'method_of', 'method_sort', 'method_values', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'method_entries', 'method_from', 'method_indexOf',
+    'method_join', 'method_keys', 'method_of', 'method_sort',
+    'method_values', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1369,6 +1370,19 @@ class ArrayPrototype(QV4.ArrayObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::ArrayPrototype::ArrayPrototype()': the compiler refuses its
+    ritual as it would be written here: call to implicitly-deleted default
+    constructor of 'QV4::ArrayPrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.ArrayPrototype.__init__' has no cute function yet. Qt's "
+        "'QV4::ArrayPrototype::ArrayPrototype()': the compiler refuses its "
+        "ritual as it would be written here: call to implicitly-deleted "
+        "default constructor of 'QV4::ArrayPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

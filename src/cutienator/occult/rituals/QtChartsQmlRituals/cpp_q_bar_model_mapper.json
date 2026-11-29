@@ -11,6 +11,8 @@
     "ritual_ZN18CppQBarModelMapper24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18CppQBarModelMapperD1Ev": ["nothing", "address"]
+    "ritual_ZN18CppQBarModelMapperD1Ev": ["nothing", "address"],
+    "ritual_ZN18CppQBarModelMapperC1Ev": ["address"],
+    "ritual_ZN18CppQBarModelMapperC1ERKS_": ["address", "address"]
   }
 }

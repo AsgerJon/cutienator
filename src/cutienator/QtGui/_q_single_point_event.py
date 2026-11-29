@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,7 +53,11 @@ class QSinglePointEvent(QPointerEvent):
   can call so far, 11 names in all: 'clone', 'button', 'buttons', 'position',
   'scenePosition', 'globalPosition', 'isBeginEvent', 'isUpdateEvent',
   'isEndEvent', 'exclusivePointGrabber', 'setExclusivePointGrabber'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QSinglePointEvent that Python can read are attributes, 8 in all:
+  'm_button', 'm_mouseState', 'm_source', 'm_reserved', 'm_reserved2',
+  'm_doubleClick', 'm_phase', 'm_invertedScrolling'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +108,101 @@ class QSinglePointEvent(QPointerEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSinglePointEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_button = Field()
+  m_mouseState = Field()
+  m_source = Field()
+  m_reserved = Field()
+  m_reserved2 = Field()
+  m_doubleClick = Field()
+  m_phase = Field()
+  m_invertedScrolling = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_button.GET
+  def _getM_button(self) -> Qt.MouseButton:
+    """
+    Reads Qt's data member 'Qt::MouseButton QSinglePointEvent::m_button'.
+    """
+    #  reads the data member Qt::MouseButton QSinglePointEvent::m_button
+    return Qt.MouseButton(self.uglySide.call(
+        'ritual_get_17QSinglePointEvent8m_button',
+    ))
+
+  @m_mouseState.GET
+  def _getM_mouseState(self) -> Qt.MouseButtons:
+    """
+    Reads Qt's data member 'Qt::MouseButtons
+    QSinglePointEvent::m_mouseState'.
+    """
+    #  reads the data member Qt::MouseButtons QSinglePointEvent::m_mouseState
+    return Qt.MouseButtons(self.uglySide.call(
+        'ritual_get_17QSinglePointEvent12m_mouseState',
+    ))
+
+  @m_source.GET
+  def _getM_source(self) -> Qt.MouseEventSource:
+    """
+    Reads Qt's data member 'Qt::MouseEventSource
+    QSinglePointEvent::m_source'.
+    """
+    #  reads the data member Qt::MouseEventSource QSinglePointEvent::m_source
+    return Qt.MouseEventSource(self.uglySide.call(
+        'ritual_get_17QSinglePointEvent8m_source',
+    ))
+
+  @m_reserved.GET
+  def _getM_reserved(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QSinglePointEvent::m_reserved'.
+    """
+    #  reads the data member quint16 QSinglePointEvent::m_reserved
+    return self.uglySide.call('ritual_get_17QSinglePointEvent10m_reserved')
+
+  @m_reserved2.GET
+  def _getM_reserved2(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QSinglePointEvent::m_reserved2'.
+    """
+    #  reads the data member quint16 QSinglePointEvent::m_reserved2
+    return self.uglySide.call('ritual_get_17QSinglePointEvent11m_reserved2')
+
+  @m_doubleClick.GET
+  def _getM_doubleClick(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QSinglePointEvent::m_doubleClick'.
+    """
+    #  reads the data member quint16 QSinglePointEvent::m_doubleClick
+    return self.uglySide.call(
+        'ritual_get_17QSinglePointEvent13m_doubleClick',
+    )
+
+  @m_phase.GET
+  def _getM_phase(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QSinglePointEvent::m_phase'.
+    """
+    #  reads the data member quint16 QSinglePointEvent::m_phase
+    return self.uglySide.call('ritual_get_17QSinglePointEvent7m_phase')
+
+  @m_invertedScrolling.GET
+  def _getM_invertedScrolling(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QSinglePointEvent::m_invertedScrolling'.
+    """
+    #  reads the data member quint16 QSinglePointEvent::m_invertedScrolling
+    return self.uglySide.call(
+        'ritual_get_17QSinglePointEvent19m_invertedScrolling',
+    )
 
   def clone(self) -> Optional[QSinglePointEvent]:
     """
@@ -284,6 +379,108 @@ class QSinglePointEvent(QPointerEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_button.SET
+  def _setM_button(self, value: Qt.MouseButton) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseButton QSinglePointEvent::m_button'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseButton):
+      raise TypeException('m_button', value, Qt.MouseButton)
+    #  writes the data member Qt::MouseButton QSinglePointEvent::m_button
+    self.uglySide.call(
+        'ritual_set_17QSinglePointEvent8m_button', value.value,
+    )
+
+  @m_mouseState.SET
+  def _setM_mouseState(self, value: Qt.MouseButtons) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseButtons
+    QSinglePointEvent::m_mouseState'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseButtons):
+      raise TypeException('m_mouseState', value, Qt.MouseButtons)
+    #  writes the data member Qt::MouseButtons
+    #      QSinglePointEvent::m_mouseState
+    self.uglySide.call(
+        'ritual_set_17QSinglePointEvent12m_mouseState', value.value,
+    )
+
+  @m_source.SET
+  def _setM_source(self, value: Qt.MouseEventSource) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseEventSource
+    QSinglePointEvent::m_source'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseEventSource):
+      raise TypeException('m_source', value, Qt.MouseEventSource)
+    #  writes the data member Qt::MouseEventSource
+    #      QSinglePointEvent::m_source
+    self.uglySide.call(
+        'ritual_set_17QSinglePointEvent8m_source', value.value,
+    )
+
+  @m_reserved.SET
+  def _setM_reserved(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QSinglePointEvent::m_reserved'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_reserved', value, int)
+    #  writes the data member quint16 QSinglePointEvent::m_reserved
+    self.uglySide.call('ritual_set_17QSinglePointEvent10m_reserved', value)
+
+  @m_reserved2.SET
+  def _setM_reserved2(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QSinglePointEvent::m_reserved2'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_reserved2', value, int)
+    #  writes the data member quint16 QSinglePointEvent::m_reserved2
+    self.uglySide.call('ritual_set_17QSinglePointEvent11m_reserved2', value)
+
+  @m_doubleClick.SET
+  def _setM_doubleClick(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QSinglePointEvent::m_doubleClick'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_doubleClick', value, int)
+    #  writes the data member quint16 QSinglePointEvent::m_doubleClick
+    self.uglySide.call(
+        'ritual_set_17QSinglePointEvent13m_doubleClick', value,
+    )
+
+  @m_phase.SET
+  def _setM_phase(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QSinglePointEvent::m_phase'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_phase', value, int)
+    #  writes the data member quint16 QSinglePointEvent::m_phase
+    self.uglySide.call('ritual_set_17QSinglePointEvent7m_phase', value)
+
+  @m_invertedScrolling.SET
+  def _setM_invertedScrolling(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QSinglePointEvent::m_invertedScrolling'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_invertedScrolling', value, int)
+    #  writes the data member quint16 QSinglePointEvent::m_invertedScrolling
+    self.uglySide.call(
+        'ritual_set_17QSinglePointEvent19m_invertedScrolling', value,
+    )
 
   @overload(QObject)
   @overload(NoneType)

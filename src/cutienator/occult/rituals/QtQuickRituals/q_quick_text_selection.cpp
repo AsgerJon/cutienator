@@ -338,3 +338,83 @@ void ritual_own_ZN19QQuickTextSelection17componentCompleteEv(
     QQuickTextSelection *self) {
   self->QQuickTextSelection::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTextCursor QQuickTextSelection::m_cursor
+extern "C" Q_DECL_EXPORT
+QTextCursor *ritual_get_19QQuickTextSelection8m_cursor(
+    QQuickTextSelection *self) {
+  return &self->m_cursor;
+}
+
+//  writes the data member QTextCursor QQuickTextSelection::m_cursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickTextSelection8m_cursor(
+    QQuickTextSelection *self,
+    const QTextCursor *value) {
+  self->m_cursor = *value;
+}
+
+//  reads the data member QTextCharFormat QQuickTextSelection::m_charFormat
+extern "C" Q_DECL_EXPORT
+QTextCharFormat *ritual_get_19QQuickTextSelection12m_charFormat(
+    QQuickTextSelection *self) {
+  return &self->m_charFormat;
+}
+
+//  writes the data member QTextCharFormat QQuickTextSelection::m_charFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickTextSelection12m_charFormat(
+    QQuickTextSelection *self,
+    const QTextCharFormat *value) {
+  self->m_charFormat = *value;
+}
+
+//  reads the data member QTextBlockFormat QQuickTextSelection::m_blockFormat
+extern "C" Q_DECL_EXPORT
+QTextBlockFormat *ritual_get_19QQuickTextSelection13m_blockFormat(
+    QQuickTextSelection *self) {
+  return &self->m_blockFormat;
+}
+
+//  writes the data member QTextBlockFormat
+//      QQuickTextSelection::m_blockFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickTextSelection13m_blockFormat(
+    QQuickTextSelection *self,
+    const QTextBlockFormat *value) {
+  self->m_blockFormat = *value;
+}
+
+//  reads the data member QQuickTextDocument * QQuickTextSelection::m_doc
+extern "C" Q_DECL_EXPORT
+QQuickTextDocument *ritual_get_19QQuickTextSelection5m_doc(
+    QQuickTextSelection *self) {
+  return self->m_doc;
+}
+
+//  writes the data member QQuickTextDocument * QQuickTextSelection::m_doc
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickTextSelection5m_doc(
+    QQuickTextSelection *self,
+    QQuickTextDocument *value) {
+  self->m_doc = value;
+}
+
+//  reads the data member QQuickTextControl * QQuickTextSelection::m_control
+extern "C" Q_DECL_EXPORT
+QQuickTextControl *ritual_get_19QQuickTextSelection9m_control(
+    QQuickTextSelection *self) {
+  return self->m_control;
+}
+
+//  writes the data member QQuickTextControl * QQuickTextSelection::m_control
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickTextSelection9m_control(
+    QQuickTextSelection *self,
+    QQuickTextControl *value) {
+  self->m_control = value;
+}

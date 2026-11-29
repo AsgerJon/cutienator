@@ -748,3 +748,186 @@ void ritual_own_ZN27QQuickMaterialTextContainer17componentCompleteEv(
     QQuickMaterialTextContainer *self) {
   self->QQuickMaterialTextContainer::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QColor QQuickMaterialTextContainer::m_fillColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_27QQuickMaterialTextContainer11m_fillColor(
+    QQuickMaterialTextContainer *self) {
+  return &self->m_fillColor;
+}
+
+//  writes the data member QColor QQuickMaterialTextContainer::m_fillColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialTextContainer11m_fillColor(
+    QQuickMaterialTextContainer *self,
+    const QColor *value) {
+  self->m_fillColor = *value;
+}
+
+//  reads the data member QColor QQuickMaterialTextContainer::m_outlineColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_27QQuickMaterialTextContainer14m_outlineColor(
+    QQuickMaterialTextContainer *self) {
+  return &self->m_outlineColor;
+}
+
+//  writes the data member QColor QQuickMaterialTextContainer::m_outlineColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialTextContainer14m_outlineColor(
+    QQuickMaterialTextContainer *self,
+    const QColor *value) {
+  self->m_outlineColor = *value;
+}
+
+//  reads the data member QColor
+//      QQuickMaterialTextContainer::m_focusedOutlineColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_27QQuickMaterialTextContainer21m_focusedOutlineColor(
+    QQuickMaterialTextContainer *self) {
+  return &self->m_focusedOutlineColor;
+}
+
+//  writes the data member QColor
+//      QQuickMaterialTextContainer::m_focusedOutlineColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialTextContainer21m_focusedOutlineColor(
+    QQuickMaterialTextContainer *self,
+    const QColor *value) {
+  self->m_focusedOutlineColor = *value;
+}
+
+//  reads the data member qreal
+//      QQuickMaterialTextContainer::m_focusAnimationProgress
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QQuickMaterialTextContainer24m_focusAnimationProgress(
+    QQuickMaterialTextContainer *self) {
+  return self->m_focusAnimationProgress;
+}
+
+//  writes the data member qreal
+//      QQuickMaterialTextContainer::m_focusAnimationProgress
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialTextContainer24m_focusAnimationProgress(
+    QQuickMaterialTextContainer *self,
+    qreal value) {
+  self->m_focusAnimationProgress = value;
+}
+
+//  reads the data member qreal
+//      QQuickMaterialTextContainer::m_placeholderTextWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QQuickMaterialTextContainer22m_placeholderTextWidth(
+    QQuickMaterialTextContainer *self) {
+  return self->m_placeholderTextWidth;
+}
+
+//  writes the data member qreal
+//      QQuickMaterialTextContainer::m_placeholderTextWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialTextContainer22m_placeholderTextWidth(
+    QQuickMaterialTextContainer *self,
+    qreal value) {
+  self->m_placeholderTextWidth = value;
+}
+
+//  reads the data member bool QQuickMaterialTextContainer::m_filled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickMaterialTextContainer8m_filled(
+    QQuickMaterialTextContainer *self) {
+  return self->m_filled;
+}
+
+//  writes the data member bool QQuickMaterialTextContainer::m_filled
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialTextContainer8m_filled(
+    QQuickMaterialTextContainer *self,
+    bool value) {
+  self->m_filled = value;
+}
+
+//  reads the data member bool
+//      QQuickMaterialTextContainer::m_controlHasActiveFocus
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickMaterialTextContainer23m_controlHasActiveFocus(
+    QQuickMaterialTextContainer *self) {
+  return self->m_controlHasActiveFocus;
+}
+
+//  writes the data member bool
+//      QQuickMaterialTextContainer::m_controlHasActiveFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialTextContainer23m_controlHasActiveFocus(
+    QQuickMaterialTextContainer *self,
+    bool value) {
+  self->m_controlHasActiveFocus = value;
+}
+
+//  reads the data member bool QQuickMaterialTextContainer::m_controlHasText
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickMaterialTextContainer16m_controlHasText(
+    QQuickMaterialTextContainer *self) {
+  return self->m_controlHasText;
+}
+
+//  writes the data member bool QQuickMaterialTextContainer::m_controlHasText
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialTextContainer16m_controlHasText(
+    QQuickMaterialTextContainer *self,
+    bool value) {
+  self->m_controlHasText = value;
+}
+
+//  reads the data member bool
+//      QQuickMaterialTextContainer::m_placeholderHasText
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickMaterialTextContainer20m_placeholderHasText(
+    QQuickMaterialTextContainer *self) {
+  return self->m_placeholderHasText;
+}
+
+//  writes the data member bool
+//      QQuickMaterialTextContainer::m_placeholderHasText
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialTextContainer20m_placeholderHasText(
+    QQuickMaterialTextContainer *self,
+    bool value) {
+  self->m_placeholderHasText = value;
+}
+
+//  reads the data member int
+//      QQuickMaterialTextContainer::m_horizontalPadding
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickMaterialTextContainer19m_horizontalPadding(
+    QQuickMaterialTextContainer *self) {
+  return self->m_horizontalPadding;
+}
+
+//  writes the data member int
+//      QQuickMaterialTextContainer::m_horizontalPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialTextContainer19m_horizontalPadding(
+    QQuickMaterialTextContainer *self,
+    int value) {
+  self->m_horizontalPadding = value;
+}
+
+//  reads the data member PlaceHolderHAlignment
+//      QQuickMaterialTextContainer::m_placeholderTextHAlign
+extern "C" Q_DECL_EXPORT
+QQuickMaterialTextContainer::PlaceHolderHAlignment ritual_get_27QQuickMaterialTextContainer23m_placeholderTextHAlign(
+    QQuickMaterialTextContainer *self) {
+  return self->m_placeholderTextHAlign;
+}
+
+//  writes the data member PlaceHolderHAlignment
+//      QQuickMaterialTextContainer::m_placeholderTextHAlign
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialTextContainer23m_placeholderTextHAlign(
+    QQuickMaterialTextContainer *self,
+    QQuickMaterialTextContainer::PlaceHolderHAlignment value) {
+  self->m_placeholderTextHAlign = value;
+}

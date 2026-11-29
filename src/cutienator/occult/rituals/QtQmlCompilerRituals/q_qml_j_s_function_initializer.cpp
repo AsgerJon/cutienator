@@ -78,3 +78,39 @@ void ritual_ZN25QQmlJSFunctionInitializer17populateSignatureEPKN3QV48Compiler7Co
     QQmlJSCompilePass::Function *function) {
   self->populateSignature(context, ast, function);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QQmlJSTypeResolver *
+//      QQmlJSFunctionInitializer::m_typeResolver
+extern "C" Q_DECL_EXPORT
+const QQmlJSTypeResolver *ritual_get_25QQmlJSFunctionInitializer14m_typeResolver(
+    QQmlJSFunctionInitializer *self) {
+  return self->m_typeResolver;
+}
+
+//  writes the data member const QQmlJSTypeResolver *
+//      QQmlJSFunctionInitializer::m_typeResolver
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlJSFunctionInitializer14m_typeResolver(
+    QQmlJSFunctionInitializer *self,
+    const QQmlJSTypeResolver *value) {
+  self->m_typeResolver = value;
+}
+
+//  reads the data member QQmlJSLogger * QQmlJSFunctionInitializer::m_logger
+extern "C" Q_DECL_EXPORT
+QQmlJSLogger *ritual_get_25QQmlJSFunctionInitializer8m_logger(
+    QQmlJSFunctionInitializer *self) {
+  return self->m_logger;
+}
+
+//  writes the data member QQmlJSLogger * QQmlJSFunctionInitializer::m_logger
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlJSFunctionInitializer8m_logger(
+    QQmlJSFunctionInitializer *self,
+    QQmlJSLogger *value) {
+  self->m_logger = value;
+}

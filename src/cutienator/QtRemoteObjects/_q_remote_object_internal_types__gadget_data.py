@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class GadgetData(CuteMixin, metaclass=MetaCute):
@@ -32,9 +39,10 @@ class GadgetData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QRemoteObjectInternalTypes::GadgetData yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QRemoteObjectInternalTypes::GadgetData yet. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QRemoteObjectInternalTypes::GadgetData that Python can read are attributes,
+  2 in all: 'properties', 'enums'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +89,14 @@ class GadgetData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRemoteObjectInternalTypes::GadgetData, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  properties = Field()
+  enums = Field()
 
   #  Virtual Variables
 
@@ -88,9 +104,88 @@ class GadgetData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @properties.GET
+  def _getProperties(
+      self,
+  ) -> QList[QRemoteObjectInternalTypes.GadgetProperty]:
+    """
+    Reads Qt's data member 'QList<QRemoteObjectInternalTypes::GadgetProperty>
+    QRemoteObjectInternalTypes::GadgetData::properties' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QRemoteObjectInternalTypes::GadgetData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<GadgetProperty>
+    #      QRemoteObjectInternalTypes::GadgetData::properties
+    address = self.uglySide.call(
+        'ritual_get_26QRemoteObjectInternalTypes10GadgetData10properties',
+    )
+    return QList[QRemoteObjectInternalTypes.GadgetProperty]._cuteInside(address, self)
+
+  @enums.GET
+  def _getEnums(self) -> QList[QRemoteObjectInternalTypes.EnumData]:
+    """
+    Reads Qt's data member 'QList<QRemoteObjectInternalTypes::EnumData>
+    QRemoteObjectInternalTypes::GadgetData::enums' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRemoteObjectInternalTypes::GadgetData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<EnumData>
+    #      QRemoteObjectInternalTypes::GadgetData::enums
+    address = self.uglySide.call(
+        'ritual_get_26QRemoteObjectInternalTypes10GadgetData5enums',
+    )
+    return QList[QRemoteObjectInternalTypes.EnumData]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @properties.SET
+  def _setProperties(
+      self,
+      value: QList[QRemoteObjectInternalTypes.GadgetProperty],
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QList<QRemoteObjectInternalTypes::GadgetProperty>
+    QRemoteObjectInternalTypes::GadgetData::properties'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QRemoteObjectInternalTypes.GadgetProperty](value)
+    if not isinstance(value, QList[QRemoteObjectInternalTypes.GadgetProperty]):
+      raise TypeException(
+          'properties', value, QList[QRemoteObjectInternalTypes.GadgetProperty])
+    #  writes the data member QList<GadgetProperty>
+    #      QRemoteObjectInternalTypes::GadgetData::properties
+    self.uglySide.call(
+        'ritual_set_26QRemoteObjectInternalTypes10GadgetData10properties',
+        self._valueOf(value),
+    )
+
+  @enums.SET
+  def _setEnums(
+      self,
+      value: QList[QRemoteObjectInternalTypes.EnumData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QRemoteObjectInternalTypes::EnumData>
+    QRemoteObjectInternalTypes::GadgetData::enums'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QRemoteObjectInternalTypes.EnumData](value)
+    if not isinstance(value, QList[QRemoteObjectInternalTypes.EnumData]):
+      raise TypeException(
+          'enums', value, QList[QRemoteObjectInternalTypes.EnumData])
+    #  writes the data member QList<EnumData>
+    #      QRemoteObjectInternalTypes::GadgetData::enums
+    self.uglySide.call(
+        'ritual_set_26QRemoteObjectInternalTypes10GadgetData5enums',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,9 +195,61 @@ class GadgetData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> GadgetData:
+    """
+    Gives a new QRemoteObjectInternalTypes::GadgetData made by Qt's copy
+    constructor: a C++ QRemoteObjectInternalTypes::GadgetData of its own,
+    which Python owns, holding what this one holds.
+    """
+    return GadgetData(self)
+
+  def __deepcopy__(self, memo: dict) -> GadgetData:
+    """As '__copy__': C++ copies a QRemoteObjectInternalTypes::GadgetData whole."""
+    return GadgetData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRemoteObjectInternalTypes::GadgetData::GadgetData()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectinternaltypes-gadgetdata.html
+    """
+    #  QRemoteObjectInternalTypes::GadgetData::GadgetData()
+    self._noteCreation(GadgetData, lambda: Rituals.call(
+        'ritual_ZN26QRemoteObjectInternalTypes10GadgetDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: GadgetData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRemoteObjectInternalTypes::GadgetData::GadgetData(const
+    QRemoteObjectInternalTypes::GadgetData &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectinternaltypes-gadgetdata.html
+
+    Parameters
+    ----------
+
+    other : GadgetData
+      Passed on as a value: Qt reads the C++
+      QRemoteObjectInternalTypes::GadgetData, which stays Python's own.
+    """
+    #  QRemoteObjectInternalTypes::GadgetData::GadgetData(const
+    #      QRemoteObjectInternalTypes::GadgetData &other)
+    self._noteCreation(GadgetData, lambda: Rituals.call(
+        'ritual_ZN26QRemoteObjectInternalTypes10GadgetDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

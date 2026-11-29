@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,10 @@ class BoxWhiskersAnimation(ChartAnimation):
   Every function of Qt's BoxWhiskersAnimation that has a ritual and that
   Python can call so far, 7 names in all: 'metaObject', 'tr', 'interpolated',
   'updateCurrentValue', 'setup', 'setEndData', 'setStartData'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  BoxWhiskersAnimation that Python can read are attributes, 3 in all:
+  'm_box', 'm_changeAnimation', 'm_boxPlotAnimation'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -156,12 +161,54 @@ class BoxWhiskersAnimation(ChartAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's BoxWhiskersAnimation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_box = Field()
+  m_changeAnimation = Field()
+  m_boxPlotAnimation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_box.GET
+  def _getM_box(self) -> Optional[BoxWhiskers]:
+    """
+    Reads Qt's data member 'BoxWhiskers * BoxWhiskersAnimation::m_box'.
+    """
+    #  reads the data member BoxWhiskers * BoxWhiskersAnimation::m_box
+    address = self.uglySide.call('ritual_get_20BoxWhiskersAnimation5m_box')
+    from . import BoxWhiskers
+    return BoxWhiskers._cuteAt(address)
+
+  @m_changeAnimation.GET
+  def _getM_changeAnimation(self) -> bool:
+    """
+    Reads Qt's data member 'bool BoxWhiskersAnimation::m_changeAnimation'.
+    """
+    #  reads the data member bool BoxWhiskersAnimation::m_changeAnimation
+    return self.uglySide.call(
+        'ritual_get_20BoxWhiskersAnimation17m_changeAnimation',
+    )
+
+  @m_boxPlotAnimation.GET
+  def _getM_boxPlotAnimation(self) -> Optional[BoxPlotAnimation]:
+    """
+    Reads Qt's data member 'BoxPlotAnimation *
+    BoxWhiskersAnimation::m_boxPlotAnimation'.
+    """
+    #  reads the data member BoxPlotAnimation *
+    #      BoxWhiskersAnimation::m_boxPlotAnimation
+    address = self.uglySide.call(
+        'ritual_get_20BoxWhiskersAnimation18m_boxPlotAnimation',
+    )
+    from . import BoxPlotAnimation
+    return BoxPlotAnimation._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -234,6 +281,51 @@ class BoxWhiskersAnimation(ChartAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_box.SET
+  def _setM_box(self, value: BoxWhiskers) -> None:
+    """
+    Writes Qt's data member 'BoxWhiskers * BoxWhiskersAnimation::m_box'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import BoxWhiskers
+    if not isinstance(value, (BoxWhiskers, NoneType)):
+      raise TypeException('m_box', value, BoxWhiskers, NoneType)
+    #  writes the data member BoxWhiskers * BoxWhiskersAnimation::m_box
+    self.uglySide.call(
+        'ritual_set_20BoxWhiskersAnimation5m_box', self._addressOf(value),
+    )
+
+  @m_changeAnimation.SET
+  def _setM_changeAnimation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool BoxWhiskersAnimation::m_changeAnimation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_changeAnimation', value, bool)
+    #  writes the data member bool BoxWhiskersAnimation::m_changeAnimation
+    self.uglySide.call(
+        'ritual_set_20BoxWhiskersAnimation17m_changeAnimation', value,
+    )
+
+  @m_boxPlotAnimation.SET
+  def _setM_boxPlotAnimation(self, value: BoxPlotAnimation) -> None:
+    """
+    Writes Qt's data member 'BoxPlotAnimation *
+    BoxWhiskersAnimation::m_boxPlotAnimation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import BoxPlotAnimation
+    if not isinstance(value, (BoxPlotAnimation, NoneType)):
+      raise TypeException(
+          'm_boxPlotAnimation', value, BoxPlotAnimation, NoneType)
+    #  writes the data member BoxPlotAnimation *
+    #      BoxWhiskersAnimation::m_boxPlotAnimation
+    self.uglySide.call(
+        'ritual_set_20BoxWhiskersAnimation18m_boxPlotAnimation',
+        self._addressOf(value),
+    )
 
   @overload(BoxWhiskersData)
   def setEndData(self, endData: BoxWhiskersData) -> None:

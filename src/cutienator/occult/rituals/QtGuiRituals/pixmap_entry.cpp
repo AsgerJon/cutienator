@@ -149,3 +149,41 @@ void ritual_ZN11PixmapEntryD1Ev(PixmapEntry *self) {
 }
 
 #endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_ICON)
+
+#if !defined(QT_NO_ICON)
+//  PixmapEntry::PixmapEntry()
+extern "C" Q_DECL_EXPORT
+PixmapEntry *ritual_ZN11PixmapEntryC1Ev() {
+  return new PixmapEntry();
+}
+#endif  // !defined(QT_NO_ICON)
+
+#if !defined(QT_NO_ICON)
+//  PixmapEntry::PixmapEntry(const PixmapEntry &other)
+extern "C" Q_DECL_EXPORT
+PixmapEntry *ritual_ZN11PixmapEntryC1ERKS_(const PixmapEntry *other) {
+  return new PixmapEntry(*other);
+}
+#endif  // !defined(QT_NO_ICON)
+
+//  reads the data member QPixmap PixmapEntry::basePixmap
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_11PixmapEntry10basePixmap(PixmapEntry *self) {
+  return &self->basePixmap;
+}
+
+//  writes the data member QPixmap PixmapEntry::basePixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_11PixmapEntry10basePixmap(
+    PixmapEntry *self,
+    const QPixmap *value) {
+  self->basePixmap = *value;
+}
+
+#endif  // !defined(QT_NO_ICON)

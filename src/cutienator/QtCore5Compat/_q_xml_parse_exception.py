@@ -160,6 +160,18 @@ class QXmlParseException(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QXmlParseException:
+    """
+    Gives a new QXmlParseException made by Qt's copy constructor: a C++
+    QXmlParseException of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QXmlParseException(self)
+
+  def __deepcopy__(self, memo: dict) -> QXmlParseException:
+    """As '__copy__': C++ copies a QXmlParseException whole."""
+    return QXmlParseException(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

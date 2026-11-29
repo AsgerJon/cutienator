@@ -14,9 +14,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class Property(CuteMixin, metaclass=MetaCute):
@@ -31,8 +43,10 @@ class Property(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGSceneDesc::Property yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGSceneDesc::Property yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGSceneDesc::Property that Python can read are attributes, 4 in all:
+  'value', 'name', 'call', 'type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +104,15 @@ class Property(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGSceneDesc::Property, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  value = Field()
+  name = Field()
+  call = Field()
+  type = Field()
 
   #  Virtual Variables
 
@@ -97,9 +120,115 @@ class Property(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @value.GET
+  def _getValue(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QSSGSceneDesc::Property::value' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGSceneDesc::Property. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QSSGSceneDesc::Property::value
+    address = self.uglySide.call('ritual_get_13QSSGSceneDesc8Property5value')
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @name.GET
+  def _getName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGSceneDesc::Property::name' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGSceneDesc::Property. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray QSSGSceneDesc::Property::name
+    address = self.uglySide.call('ritual_get_13QSSGSceneDesc8Property4name')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @call.GET
+  def _getCall(self) -> Optional[QSSGSceneDesc.PropertyCall]:
+    """
+    Reads Qt's data member 'QSSGSceneDesc::PropertyCall *
+    QSSGSceneDesc::Property::call'.
+    """
+    #  reads the data member QSSGSceneDesc::PropertyCall *
+    #      QSSGSceneDesc::Property::call
+    address = self.uglySide.call('ritual_get_13QSSGSceneDesc8Property4call')
+    return QSSGSceneDesc.PropertyCall._cuteAt(address)
+
+  @type.GET
+  def _getType(self) -> Type:
+    """
+    Reads Qt's data member 'QSSGSceneDesc::Property::Type
+    QSSGSceneDesc::Property::type'.
+    """
+    #  reads the data member Type QSSGSceneDesc::Property::type
+    return Property.Type(self.uglySide.call(
+        'ritual_get_13QSSGSceneDesc8Property4type',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @value.SET
+  def _setValue(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QSSGSceneDesc::Property::value'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('value', value, QVariant)
+    #  writes the data member QVariant QSSGSceneDesc::Property::value
+    self.uglySide.call(
+        'ritual_set_13QSSGSceneDesc8Property5value', self._valueOf(value),
+    )
+
+  @name.SET
+  def _setName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGSceneDesc::Property::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('name', value, QByteArray)
+    #  writes the data member QByteArray QSSGSceneDesc::Property::name
+    self.uglySide.call(
+        'ritual_set_13QSSGSceneDesc8Property4name', self._valueOf(value),
+    )
+
+  @call.SET
+  def _setCall(self, value: QSSGSceneDesc.PropertyCall) -> None:
+    """
+    Writes Qt's data member 'QSSGSceneDesc::PropertyCall *
+    QSSGSceneDesc::Property::call'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSSGSceneDesc.PropertyCall, NoneType)):
+      raise TypeException(
+          'call', value, QSSGSceneDesc.PropertyCall, NoneType)
+    #  writes the data member QSSGSceneDesc::PropertyCall *
+    #      QSSGSceneDesc::Property::call
+    self.uglySide.call(
+        'ritual_set_13QSSGSceneDesc8Property4call', self._addressOf(value),
+    )
+
+  @type.SET
+  def _setType(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QSSGSceneDesc::Property::Type
+    QSSGSceneDesc::Property::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Property.Type):
+      raise TypeException('type', value, Property.Type)
+    #  writes the data member Type QSSGSceneDesc::Property::type
+    self.uglySide.call(
+        'ritual_set_13QSSGSceneDesc8Property4type', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,9 +238,57 @@ class Property(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Property:
+    """
+    Gives a new QSSGSceneDesc::Property made by Qt's copy constructor: a C++
+    QSSGSceneDesc::Property of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Property(self)
+
+  def __deepcopy__(self, memo: dict) -> Property:
+    """As '__copy__': C++ copies a QSSGSceneDesc::Property whole."""
+    return Property(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGSceneDesc::Property::Property()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgscenedesc-property.html#Property
+    """
+    #  QSSGSceneDesc::Property::Property()
+    self._noteCreation(Property, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc8PropertyC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Property) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGSceneDesc::Property::Property(const
+    QSSGSceneDesc::Property &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgscenedesc-property.html#Property
+
+    Parameters
+    ----------
+
+    other : Property
+      Passed on as a value: Qt reads the C++ QSSGSceneDesc::Property, which
+      stays Python's own.
+    """
+    #  QSSGSceneDesc::Property::Property(const QSSGSceneDesc::Property
+    #      &other)
+    self._noteCreation(Property, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc8PropertyC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

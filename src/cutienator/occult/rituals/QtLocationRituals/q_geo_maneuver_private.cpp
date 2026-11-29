@@ -301,3 +301,159 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QGeoManeuverPrivateD1Ev(QGeoManeuverPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoManeuverPrivate::QGeoManeuverPrivate()
+extern "C" Q_DECL_EXPORT
+QGeoManeuverPrivate *ritual_ZN19QGeoManeuverPrivateC1Ev() {
+  return new QGeoManeuverPrivate();
+}
+
+//  QGeoManeuverPrivate::QGeoManeuverPrivate(const QGeoManeuverPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QGeoManeuverPrivate *ritual_ZN19QGeoManeuverPrivateC1ERKS_(
+    const QGeoManeuverPrivate *other) {
+  return new QGeoManeuverPrivate(*other);
+}
+
+//  reads the data member QString QGeoManeuverPrivate::m_id
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QGeoManeuverPrivate4m_id(QGeoManeuverPrivate *self) {
+  return new QString(self->m_id);
+}
+
+//  writes the data member QString QGeoManeuverPrivate::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoManeuverPrivate4m_id(
+    QGeoManeuverPrivate *self,
+    const QString *value) {
+  self->m_id = *value;
+}
+
+//  reads the data member QGeoCoordinate QGeoManeuverPrivate::m_position
+extern "C" Q_DECL_EXPORT
+QGeoCoordinate *ritual_get_19QGeoManeuverPrivate10m_position(
+    QGeoManeuverPrivate *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QGeoCoordinate QGeoManeuverPrivate::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoManeuverPrivate10m_position(
+    QGeoManeuverPrivate *self,
+    const QGeoCoordinate *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QString QGeoManeuverPrivate::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QGeoManeuverPrivate6m_text(QGeoManeuverPrivate *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString QGeoManeuverPrivate::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoManeuverPrivate6m_text(
+    QGeoManeuverPrivate *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QGeoCoordinate QGeoManeuverPrivate::m_waypoint
+extern "C" Q_DECL_EXPORT
+QGeoCoordinate *ritual_get_19QGeoManeuverPrivate10m_waypoint(
+    QGeoManeuverPrivate *self) {
+  return &self->m_waypoint;
+}
+
+//  writes the data member QGeoCoordinate QGeoManeuverPrivate::m_waypoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoManeuverPrivate10m_waypoint(
+    QGeoManeuverPrivate *self,
+    const QGeoCoordinate *value) {
+  self->m_waypoint = *value;
+}
+
+//  reads the data member QVariantMap
+//      QGeoManeuverPrivate::m_extendedAttributes
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_19QGeoManeuverPrivate20m_extendedAttributes(
+    QGeoManeuverPrivate *self) {
+  return &self->m_extendedAttributes;
+}
+
+//  writes the data member QVariantMap
+//      QGeoManeuverPrivate::m_extendedAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoManeuverPrivate20m_extendedAttributes(
+    QGeoManeuverPrivate *self,
+    const QMap<QString, QVariant> *value) {
+  self->m_extendedAttributes = *value;
+}
+
+//  reads the data member qreal
+//      QGeoManeuverPrivate::m_distanceToNextInstruction
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QGeoManeuverPrivate27m_distanceToNextInstruction(
+    QGeoManeuverPrivate *self) {
+  return self->m_distanceToNextInstruction;
+}
+
+//  writes the data member qreal
+//      QGeoManeuverPrivate::m_distanceToNextInstruction
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoManeuverPrivate27m_distanceToNextInstruction(
+    QGeoManeuverPrivate *self,
+    qreal value) {
+  self->m_distanceToNextInstruction = value;
+}
+
+//  reads the data member QGeoManeuver::InstructionDirection
+//      QGeoManeuverPrivate::m_direction
+extern "C" Q_DECL_EXPORT
+QGeoManeuver::InstructionDirection ritual_get_19QGeoManeuverPrivate11m_direction(
+    QGeoManeuverPrivate *self) {
+  return self->m_direction;
+}
+
+//  writes the data member QGeoManeuver::InstructionDirection
+//      QGeoManeuverPrivate::m_direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoManeuverPrivate11m_direction(
+    QGeoManeuverPrivate *self,
+    QGeoManeuver::InstructionDirection value) {
+  self->m_direction = value;
+}
+
+//  reads the data member int QGeoManeuverPrivate::m_timeToNextInstruction
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QGeoManeuverPrivate23m_timeToNextInstruction(
+    QGeoManeuverPrivate *self) {
+  return self->m_timeToNextInstruction;
+}
+
+//  writes the data member int QGeoManeuverPrivate::m_timeToNextInstruction
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoManeuverPrivate23m_timeToNextInstruction(
+    QGeoManeuverPrivate *self,
+    int value) {
+  self->m_timeToNextInstruction = value;
+}
+
+//  reads the data member bool QGeoManeuverPrivate::m_valid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QGeoManeuverPrivate7m_valid(QGeoManeuverPrivate *self) {
+  return self->m_valid;
+}
+
+//  writes the data member bool QGeoManeuverPrivate::m_valid
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoManeuverPrivate7m_valid(
+    QGeoManeuverPrivate *self,
+    bool value) {
+  self->m_valid = value;
+}

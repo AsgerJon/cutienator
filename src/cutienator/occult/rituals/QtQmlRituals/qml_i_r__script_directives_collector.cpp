@@ -182,3 +182,66 @@ void ritual_own_ZN5QmlIR25ScriptDirectivesCollector12importModuleERK7QStringS3_S
       lineNumber,
       column);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QmlIR::ScriptDirectivesCollector::ScriptDirectivesCollector(const
+//      QmlIR::ScriptDirectivesCollector &other)
+extern "C" Q_DECL_EXPORT
+QmlIR::ScriptDirectivesCollector *ritual_ZN5QmlIR25ScriptDirectivesCollectorC1ERKS0_(
+    const QmlIR::ScriptDirectivesCollector *other) {
+  return new CuteQmlIR_ScriptDirectivesCollector(*other);
+}
+
+//  reads the data member QmlIR::Document *
+//      QmlIR::ScriptDirectivesCollector::document
+extern "C" Q_DECL_EXPORT
+QmlIR::Document *ritual_get_5QmlIR25ScriptDirectivesCollector8document(
+    QmlIR::ScriptDirectivesCollector *self) {
+  return self->document;
+}
+
+//  writes the data member QmlIR::Document *
+//      QmlIR::ScriptDirectivesCollector::document
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR25ScriptDirectivesCollector8document(
+    QmlIR::ScriptDirectivesCollector *self,
+    QmlIR::Document *value) {
+  self->document = value;
+}
+
+//  reads the data member QQmlJS::Engine *
+//      QmlIR::ScriptDirectivesCollector::engine
+extern "C" Q_DECL_EXPORT
+QQmlJS::Engine *ritual_get_5QmlIR25ScriptDirectivesCollector6engine(
+    QmlIR::ScriptDirectivesCollector *self) {
+  return self->engine;
+}
+
+//  writes the data member QQmlJS::Engine *
+//      QmlIR::ScriptDirectivesCollector::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR25ScriptDirectivesCollector6engine(
+    QmlIR::ScriptDirectivesCollector *self,
+    QQmlJS::Engine *value) {
+  self->engine = value;
+}
+
+//  reads the data member QV4::Compiler::JSUnitGenerator *
+//      QmlIR::ScriptDirectivesCollector::jsGenerator
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::JSUnitGenerator *ritual_get_5QmlIR25ScriptDirectivesCollector11jsGenerator(
+    QmlIR::ScriptDirectivesCollector *self) {
+  return self->jsGenerator;
+}
+
+//  writes the data member QV4::Compiler::JSUnitGenerator *
+//      QmlIR::ScriptDirectivesCollector::jsGenerator
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR25ScriptDirectivesCollector11jsGenerator(
+    QmlIR::ScriptDirectivesCollector *self,
+    QV4::Compiler::JSUnitGenerator *value) {
+  self->jsGenerator = value;
+}

@@ -190,3 +190,22 @@ void ritual_own_ZN16QQuickFontDialog6onShowEP21QPlatformDialogHelper(
   static_cast<OwnQQuickFontDialog *>(self)->OwnQQuickFontDialog::onShow(
       dialog);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QFont QQuickFontDialog::m_selectedFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_16QQuickFontDialog14m_selectedFont(
+    QQuickFontDialog *self) {
+  return &self->m_selectedFont;
+}
+
+//  writes the data member QFont QQuickFontDialog::m_selectedFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickFontDialog14m_selectedFont(
+    QQuickFontDialog *self,
+    const QFont *value) {
+  self->m_selectedFont = *value;
+}

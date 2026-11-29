@@ -11,6 +11,33 @@
     ],
     "ritual_ZN17QFormBuilderExtra16CustomWidgetDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QFormBuilderExtra16CustomWidgetDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QFormBuilderExtra16CustomWidgetData13addPageMethod": [
+      "text", "address"
+    ],
+    "ritual_set_17QFormBuilderExtra16CustomWidgetData13addPageMethod": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QFormBuilderExtra16CustomWidgetData6script": [
+      "text", "address"
+    ],
+    "ritual_set_17QFormBuilderExtra16CustomWidgetData6script": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QFormBuilderExtra16CustomWidgetData9baseClass": [
+      "text", "address"
+    ],
+    "ritual_set_17QFormBuilderExtra16CustomWidgetData9baseClass": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QFormBuilderExtra16CustomWidgetData11isContainer": [
+      "bool", "address"
+    ],
+    "ritual_set_17QFormBuilderExtra16CustomWidgetData11isContainer": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -2769,3 +2769,92 @@ void ritual_drop_QTableModel__QList_QTableWidgetItem_iterator(
 
 #endif  // QT_CONFIG(tablewidget)
 #endif  // QT_CONFIG(tablewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tablewidget)
+#if QT_CONFIG(tablewidget)
+
+//  reads the data member const QTableWidgetItem * QTableModel::prototype
+extern "C" Q_DECL_EXPORT
+const QTableWidgetItem *ritual_get_11QTableModel9prototype(
+    QTableModel *self) {
+  return self->prototype;
+}
+
+//  writes the data member const QTableWidgetItem * QTableModel::prototype
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTableModel9prototype(
+    QTableModel *self,
+    const QTableWidgetItem *value) {
+  self->prototype = value;
+}
+
+//  reads the data member QList<QTableWidgetItem *> QTableModel::tableItems
+extern "C" Q_DECL_EXPORT
+QList<QTableWidgetItem *> *ritual_get_11QTableModel10tableItems(
+    QTableModel *self) {
+  return &self->tableItems;
+}
+
+//  writes the data member QList<QTableWidgetItem *> QTableModel::tableItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTableModel10tableItems(
+    QTableModel *self,
+    const QList<QTableWidgetItem *> *value) {
+  self->tableItems = *value;
+}
+
+//  reads the data member QList<QTableWidgetItem *>
+//      QTableModel::verticalHeaderItems
+extern "C" Q_DECL_EXPORT
+QList<QTableWidgetItem *> *ritual_get_11QTableModel19verticalHeaderItems(
+    QTableModel *self) {
+  return &self->verticalHeaderItems;
+}
+
+//  writes the data member QList<QTableWidgetItem *>
+//      QTableModel::verticalHeaderItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTableModel19verticalHeaderItems(
+    QTableModel *self,
+    const QList<QTableWidgetItem *> *value) {
+  self->verticalHeaderItems = *value;
+}
+
+//  reads the data member QList<QTableWidgetItem *>
+//      QTableModel::horizontalHeaderItems
+extern "C" Q_DECL_EXPORT
+QList<QTableWidgetItem *> *ritual_get_11QTableModel21horizontalHeaderItems(
+    QTableModel *self) {
+  return &self->horizontalHeaderItems;
+}
+
+//  writes the data member QList<QTableWidgetItem *>
+//      QTableModel::horizontalHeaderItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTableModel21horizontalHeaderItems(
+    QTableModel *self,
+    const QList<QTableWidgetItem *> *value) {
+  self->horizontalHeaderItems = *value;
+}
+
+//  reads the data member QModelIndexList QTableModel::cachedIndexes
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_get_11QTableModel13cachedIndexes(
+    QTableModel *self) {
+  return &self->cachedIndexes;
+}
+
+//  writes the data member QModelIndexList QTableModel::cachedIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTableModel13cachedIndexes(
+    QTableModel *self,
+    const QList<QModelIndex> *value) {
+  self->cachedIndexes = *value;
+}
+
+#endif  // QT_CONFIG(tablewidget)
+#endif  // QT_CONFIG(tablewidget)

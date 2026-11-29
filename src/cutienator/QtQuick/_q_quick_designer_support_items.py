@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -58,8 +59,8 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 9 names in all: 'createPrimitive',
   'createComponent', 'tweakObjects', 'objectWasDeleted',
   'disableNativeTextRendering', 'disableTextCursor', 'disableTransition',
-  'disableBehaivour', 'stopUnifiedTimer'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'disableBehaivour', 'stopUnifiedTimer'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -376,9 +377,59 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickDesignerSupportItems:
+    """
+    Gives a new QQuickDesignerSupportItems made by Qt's copy constructor: a
+    C++ QQuickDesignerSupportItems of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQuickDesignerSupportItems(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickDesignerSupportItems:
+    """As '__copy__': C++ copies a QQuickDesignerSupportItems whole."""
+    return QQuickDesignerSupportItems(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickDesignerSupportItems::QQuickDesignerSupportItems()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdesignersupportitems.html
+    """
+    #  QQuickDesignerSupportItems::QQuickDesignerSupportItems()
+    self._noteCreation(QQuickDesignerSupportItems, lambda: Rituals.call(
+        'ritual_ZN26QQuickDesignerSupportItemsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickDesignerSupportItems) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickDesignerSupportItems::QQuickDesignerSupportItems(const
+    QQuickDesignerSupportItems &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdesignersupportitems.html
+
+    Parameters
+    ----------
+
+    other : QQuickDesignerSupportItems
+      Passed on as a value: Qt reads the C++ QQuickDesignerSupportItems,
+      which stays Python's own.
+    """
+    #  QQuickDesignerSupportItems::QQuickDesignerSupportItems(const
+    #      QQuickDesignerSupportItems &other)
+    self._noteCreation(QQuickDesignerSupportItems, lambda: Rituals.call(
+        'ritual_ZN26QQuickDesignerSupportItemsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

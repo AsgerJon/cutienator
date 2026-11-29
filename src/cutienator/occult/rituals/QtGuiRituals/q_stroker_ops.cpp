@@ -284,3 +284,116 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN11QStrokerOps3endEv(QStrokerOps *self) {
   self->QStrokerOps::end();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+#include <QtCore/qlist.h>
+
+//  void QStrokerOps::strokePolygon(const QList<QPointF> &points, bool
+//      implicit_close, void *data, const QTransform &matrix)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN11QStrokerOps13strokePolygonEPK7QPointFibPvRK10QTransform(
+    QStrokerOps *self,
+    const QList<QPointF> *points,
+    bool implicit_close,
+    void *data,
+    const QTransform *matrix) {
+  self->strokePolygon(
+      points->constData(), int(points->size()),
+      implicit_close,
+      data,
+      *matrix);
+}
+
+//  reads the data member QRectF QStrokerOps::m_clip_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_11QStrokerOps11m_clip_rect(QStrokerOps *self) {
+  return &self->m_clip_rect;
+}
+
+//  writes the data member QRectF QStrokerOps::m_clip_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QStrokerOps11m_clip_rect(
+    QStrokerOps *self,
+    const QRectF *value) {
+  self->m_clip_rect = *value;
+}
+
+//  reads the data member qfixed QStrokerOps::m_curveThreshold
+extern "C" Q_DECL_EXPORT
+qfixed ritual_get_11QStrokerOps16m_curveThreshold(QStrokerOps *self) {
+  return self->m_curveThreshold;
+}
+
+//  writes the data member qfixed QStrokerOps::m_curveThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QStrokerOps16m_curveThreshold(
+    QStrokerOps *self,
+    qfixed value) {
+  self->m_curveThreshold = value;
+}
+
+//  reads the data member qfixed QStrokerOps::m_dashThreshold
+extern "C" Q_DECL_EXPORT
+qfixed ritual_get_11QStrokerOps15m_dashThreshold(QStrokerOps *self) {
+  return self->m_dashThreshold;
+}
+
+//  writes the data member qfixed QStrokerOps::m_dashThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QStrokerOps15m_dashThreshold(
+    QStrokerOps *self,
+    qfixed value) {
+  self->m_dashThreshold = value;
+}
+
+//  reads the data member void * QStrokerOps::m_customData
+extern "C" Q_DECL_EXPORT
+void *ritual_get_11QStrokerOps12m_customData(QStrokerOps *self) {
+  return self->m_customData;
+}
+
+//  writes the data member void * QStrokerOps::m_customData
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QStrokerOps12m_customData(QStrokerOps *self, void *value) {
+  self->m_customData = value;
+}
+
+//  reads the data member qStrokerMoveToHook QStrokerOps::m_moveTo
+extern "C" Q_DECL_EXPORT
+void *ritual_get_11QStrokerOps8m_moveTo(QStrokerOps *self) {
+  return reinterpret_cast<void *>(self->m_moveTo);
+}
+
+//  writes the data member qStrokerMoveToHook QStrokerOps::m_moveTo
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QStrokerOps8m_moveTo(QStrokerOps *self, void *value) {
+  self->m_moveTo = reinterpret_cast<qStrokerMoveToHook>(value);
+}
+
+//  reads the data member qStrokerLineToHook QStrokerOps::m_lineTo
+extern "C" Q_DECL_EXPORT
+void *ritual_get_11QStrokerOps8m_lineTo(QStrokerOps *self) {
+  return reinterpret_cast<void *>(self->m_lineTo);
+}
+
+//  writes the data member qStrokerLineToHook QStrokerOps::m_lineTo
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QStrokerOps8m_lineTo(QStrokerOps *self, void *value) {
+  self->m_lineTo = reinterpret_cast<qStrokerLineToHook>(value);
+}
+
+//  reads the data member qStrokerCubicToHook QStrokerOps::m_cubicTo
+extern "C" Q_DECL_EXPORT
+void *ritual_get_11QStrokerOps9m_cubicTo(QStrokerOps *self) {
+  return reinterpret_cast<void *>(self->m_cubicTo);
+}
+
+//  writes the data member qStrokerCubicToHook QStrokerOps::m_cubicTo
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QStrokerOps9m_cubicTo(QStrokerOps *self, void *value) {
+  self->m_cubicTo = reinterpret_cast<qStrokerCubicToHook>(value);
+}

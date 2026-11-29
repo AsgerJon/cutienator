@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class QDeclarativeGeoServiceProviderRequirements(QObject):
   'tr', 'mappingRequirements', 'routingRequirements',
   'geocodingRequirements', 'placesRequirements', 'navigationRequirements',
   'matches', '__eq__', 'requirementsChanged'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's
+  QDeclarativeGeoServiceProviderRequirements that Python can read are
+  attributes, 5 in all: 'mapping_', 'routing_', 'geocoding_', 'places_',
+  'navigation_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -221,12 +226,94 @@ class QDeclarativeGeoServiceProviderRequirements(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoServiceProviderRequirements,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  mapping_ = Field()
+  routing_ = Field()
+  geocoding_ = Field()
+  places_ = Field()
+  navigation_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mapping_.GET
+  def _getMapping_(self) -> QDeclarativeGeoServiceProvider.MappingFeatures:
+    """
+    Reads Qt's data member 'QDeclarativeGeoServiceProvider::MappingFeatures
+    QDeclarativeGeoServiceProviderRequirements::mapping_'.
+    """
+    #  reads the data member QDeclarativeGeoServiceProvider::MappingFeatures
+    #      QDeclarativeGeoServiceProviderRequirements::mapping_
+    return QDeclarativeGeoServiceProvider.MappingFeatures(self.uglySide.call(
+        'ritual_get_42QDeclarativeGeoServiceProviderRequirements8mapping_',
+    ))
+
+  @routing_.GET
+  def _getRouting_(self) -> QDeclarativeGeoServiceProvider.RoutingFeatures:
+    """
+    Reads Qt's data member 'QDeclarativeGeoServiceProvider::RoutingFeatures
+    QDeclarativeGeoServiceProviderRequirements::routing_'.
+    """
+    #  reads the data member QDeclarativeGeoServiceProvider::RoutingFeatures
+    #      QDeclarativeGeoServiceProviderRequirements::routing_
+    return QDeclarativeGeoServiceProvider.RoutingFeatures(self.uglySide.call(
+        'ritual_get_42QDeclarativeGeoServiceProviderRequirements8routing_',
+    ))
+
+  @geocoding_.GET
+  def _getGeocoding_(
+      self,
+  ) -> QDeclarativeGeoServiceProvider.GeocodingFeatures:
+    """
+    Reads Qt's data member 'QDeclarativeGeoServiceProvider::GeocodingFeatures
+    QDeclarativeGeoServiceProviderRequirements::geocoding_'.
+    """
+    #  reads the data member
+    #      QDeclarativeGeoServiceProvider::GeocodingFeatures
+    #      QDeclarativeGeoServiceProviderRequirements::geocoding_
+    return QDeclarativeGeoServiceProvider.GeocodingFeatures(
+        self.uglySide.call(
+            'ritual_get_42QDeclarativeGeoServiceProviderRequirements10geoco'
+            'ding_',
+        ))
+
+  @places_.GET
+  def _getPlaces_(self) -> QDeclarativeGeoServiceProvider.PlacesFeatures:
+    """
+    Reads Qt's data member 'QDeclarativeGeoServiceProvider::PlacesFeatures
+    QDeclarativeGeoServiceProviderRequirements::places_'.
+    """
+    #  reads the data member QDeclarativeGeoServiceProvider::PlacesFeatures
+    #      QDeclarativeGeoServiceProviderRequirements::places_
+    return QDeclarativeGeoServiceProvider.PlacesFeatures(self.uglySide.call(
+        'ritual_get_42QDeclarativeGeoServiceProviderRequirements7places_',
+    ))
+
+  @navigation_.GET
+  def _getNavigation_(
+      self,
+  ) -> QDeclarativeGeoServiceProvider.NavigationFeatures:
+    """
+    Reads Qt's data member
+    'QDeclarativeGeoServiceProvider::NavigationFeatures
+    QDeclarativeGeoServiceProviderRequirements::navigation_'.
+    """
+    #  reads the data member
+    #      QDeclarativeGeoServiceProvider::NavigationFeatures
+    #      QDeclarativeGeoServiceProviderRequirements::navigation_
+    return QDeclarativeGeoServiceProvider.NavigationFeatures(
+        self.uglySide.call(
+            'ritual_get_42QDeclarativeGeoServiceProviderRequirements11navig'
+            'ation_',
+        ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -405,6 +492,112 @@ class QDeclarativeGeoServiceProviderRequirements(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mapping_.SET
+  def _setMapping_(
+      self,
+      value: QDeclarativeGeoServiceProvider.MappingFeatures,
+  ) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoServiceProvider::MappingFeatures
+    QDeclarativeGeoServiceProviderRequirements::mapping_'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativeGeoServiceProvider.MappingFeatures):
+      raise TypeException(
+          'mapping_', value, QDeclarativeGeoServiceProvider.MappingFeatures)
+    #  writes the data member QDeclarativeGeoServiceProvider::MappingFeatures
+    #      QDeclarativeGeoServiceProviderRequirements::mapping_
+    self.uglySide.call(
+        'ritual_set_42QDeclarativeGeoServiceProviderRequirements8mapping_',
+        value.value,
+    )
+
+  @routing_.SET
+  def _setRouting_(
+      self,
+      value: QDeclarativeGeoServiceProvider.RoutingFeatures,
+  ) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoServiceProvider::RoutingFeatures
+    QDeclarativeGeoServiceProviderRequirements::routing_'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativeGeoServiceProvider.RoutingFeatures):
+      raise TypeException(
+          'routing_', value, QDeclarativeGeoServiceProvider.RoutingFeatures)
+    #  writes the data member QDeclarativeGeoServiceProvider::RoutingFeatures
+    #      QDeclarativeGeoServiceProviderRequirements::routing_
+    self.uglySide.call(
+        'ritual_set_42QDeclarativeGeoServiceProviderRequirements8routing_',
+        value.value,
+    )
+
+  @geocoding_.SET
+  def _setGeocoding_(
+      self,
+      value: QDeclarativeGeoServiceProvider.GeocodingFeatures,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QDeclarativeGeoServiceProvider::GeocodingFeatures
+    QDeclarativeGeoServiceProviderRequirements::geocoding_'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativeGeoServiceProvider.GeocodingFeatures):
+      raise TypeException(
+          'geocoding_', value, QDeclarativeGeoServiceProvider.GeocodingFeatures)
+    #  writes the data member
+    #      QDeclarativeGeoServiceProvider::GeocodingFeatures
+    #      QDeclarativeGeoServiceProviderRequirements::geocoding_
+    self.uglySide.call(
+        'ritual_set_42QDeclarativeGeoServiceProviderRequirements10geocoding'
+        '_',
+        value.value,
+    )
+
+  @places_.SET
+  def _setPlaces_(
+      self,
+      value: QDeclarativeGeoServiceProvider.PlacesFeatures,
+  ) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoServiceProvider::PlacesFeatures
+    QDeclarativeGeoServiceProviderRequirements::places_'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativeGeoServiceProvider.PlacesFeatures):
+      raise TypeException(
+          'places_', value, QDeclarativeGeoServiceProvider.PlacesFeatures)
+    #  writes the data member QDeclarativeGeoServiceProvider::PlacesFeatures
+    #      QDeclarativeGeoServiceProviderRequirements::places_
+    self.uglySide.call(
+        'ritual_set_42QDeclarativeGeoServiceProviderRequirements7places_',
+        value.value,
+    )
+
+  @navigation_.SET
+  def _setNavigation_(
+      self,
+      value: QDeclarativeGeoServiceProvider.NavigationFeatures,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QDeclarativeGeoServiceProvider::NavigationFeatures
+    QDeclarativeGeoServiceProviderRequirements::navigation_'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativeGeoServiceProvider.NavigationFeatures):
+      raise TypeException(
+          'navigation_', value, QDeclarativeGeoServiceProvider.NavigationFeatures)
+    #  writes the data member
+    #      QDeclarativeGeoServiceProvider::NavigationFeatures
+    #      QDeclarativeGeoServiceProviderRequirements::navigation_
+    self.uglySide.call(
+        'ritual_set_42QDeclarativeGeoServiceProviderRequirements11navigatio'
+        'n_',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

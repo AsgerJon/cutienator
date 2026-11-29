@@ -11,6 +11,28 @@
     "ritual_ZN22QGraphicsEffectPrivateD1Ev": ["nothing", "address"],
     "ritual_ZN22QGraphicsEffectPrivate23setGraphicsEffectSourceEP21QGraphicsEffectSource": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_22QGraphicsEffectPrivate6source": ["address", "address"],
+    "ritual_set_22QGraphicsEffectPrivate6source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGraphicsEffectPrivate12boundingRect": [
+      "address", "address"
+    ],
+    "ritual_set_22QGraphicsEffectPrivate12boundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGraphicsEffectPrivate9isEnabled": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QGraphicsEffectPrivate9isEnabled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QGraphicsEffectPrivate7padding": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QGraphicsEffectPrivate7padding": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

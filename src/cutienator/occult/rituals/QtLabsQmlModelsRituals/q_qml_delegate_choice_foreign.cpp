@@ -28,3 +28,27 @@ void ritual_ZN25QQmlDelegateChoiceForeignD1Ev(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  QQmlDelegateChoiceForeign::QQmlDelegateChoiceForeign()
+extern "C" Q_DECL_EXPORT
+QQmlDelegateChoiceForeign *ritual_ZN25QQmlDelegateChoiceForeignC1Ev() {
+  return new QQmlDelegateChoiceForeign();
+}
+
+//  QQmlDelegateChoiceForeign::QQmlDelegateChoiceForeign(const
+//      QQmlDelegateChoiceForeign &other)
+extern "C" Q_DECL_EXPORT
+QQmlDelegateChoiceForeign *ritual_ZN25QQmlDelegateChoiceForeignC1ERKS_(
+    const QQmlDelegateChoiceForeign *other) {
+  return new QQmlDelegateChoiceForeign(*other);
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

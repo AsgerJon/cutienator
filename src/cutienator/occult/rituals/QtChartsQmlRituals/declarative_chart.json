@@ -281,6 +281,100 @@
     ],
     "ritual_drop_DeclarativeChart__QQmlListProperty_QAbstractAxis": [
       "nothing", "address"
+    ],
+    "ritual_get_16DeclarativeChart7m_chart": ["address", "address"],
+    "ritual_set_16DeclarativeChart7m_chart": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16DeclarativeChart7m_scene": ["address", "address"],
+    "ritual_set_16DeclarativeChart7m_scene": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16DeclarativeChart22m_mousePressScenePoint": [
+      "address", "address"
+    ],
+    "ritual_set_16DeclarativeChart22m_mousePressScenePoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16DeclarativeChart23m_mousePressScreenPoint": [
+      "address", "address"
+    ],
+    "ritual_set_16DeclarativeChart23m_mousePressScreenPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16DeclarativeChart25m_lastMouseMoveScenePoint": [
+      "address", "address"
+    ],
+    "ritual_set_16DeclarativeChart25m_lastMouseMoveScenePoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16DeclarativeChart26m_lastMouseMoveScreenPoint": [
+      "address", "address"
+    ],
+    "ritual_set_16DeclarativeChart26m_lastMouseMoveScreenPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16DeclarativeChart18m_mousePressButton": ["int", "address"],
+    "ritual_set_16DeclarativeChart18m_mousePressButton": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16DeclarativeChart19m_mousePressButtons": ["int", "address"],
+    "ritual_set_16DeclarativeChart19m_mousePressButtons": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16DeclarativeChart12m_sceneImage": ["address", "address"],
+    "ritual_set_16DeclarativeChart12m_sceneImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16DeclarativeChart17m_sceneImageDirty": ["bool", "address"],
+    "ritual_set_16DeclarativeChart17m_sceneImageDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16DeclarativeChart15m_updatePending": ["bool", "address"],
+    "ritual_set_16DeclarativeChart15m_updatePending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16DeclarativeChart15m_paintThreadId": ["address", "address"],
+    "ritual_set_16DeclarativeChart15m_paintThreadId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16DeclarativeChart13m_guiThreadId": ["address", "address"],
+    "ritual_set_16DeclarativeChart13m_guiThreadId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16DeclarativeChart9m_margins": ["address", "address"],
+    "ritual_set_16DeclarativeChart9m_margins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16DeclarativeChart17m_glXYDataManager": [
+      "address", "address"
+    ],
+    "ritual_set_16DeclarativeChart17m_glXYDataManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16DeclarativeChart22m_sceneImageNeedsClear": [
+      "bool", "address"
+    ],
+    "ritual_set_16DeclarativeChart22m_sceneImageNeedsClear": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16DeclarativeChart30m_pendingRenderNodeMouseEvents": [
+      "address", "address"
+    ],
+    "ritual_set_16DeclarativeChart30m_pendingRenderNodeMouseEvents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16DeclarativeChart38m_pendingRenderNodeMouseEventResponses": [
+      "address", "address"
+    ],
+    "ritual_set_16DeclarativeChart38m_pendingRenderNodeMouseEventResponses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16DeclarativeChart18m_adjustedPlotArea": [
+      "address", "address"
+    ],
+    "ritual_set_16DeclarativeChart18m_adjustedPlotArea": [
+      "nothing", "address", "address"
     ]
   }
 }

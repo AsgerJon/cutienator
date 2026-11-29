@@ -8,6 +8,8 @@
     "ritual_ZN27QLevelOfDetailSwitchForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN27QLevelOfDetailSwitchForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN27QLevelOfDetailSwitchForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN27QLevelOfDetailSwitchForeignC1Ev": ["address"],
+    "ritual_ZN27QLevelOfDetailSwitchForeignC1ERKS_": ["address", "address"]
   }
 }

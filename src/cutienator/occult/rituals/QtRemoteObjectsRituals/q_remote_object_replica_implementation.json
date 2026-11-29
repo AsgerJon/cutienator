@@ -94,6 +94,60 @@
     ],
     "ritual_own_ZN34QRemoteObjectReplicaImplementation20setDynamicMetaObjectEPK11QMetaObject": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_34QRemoteObjectReplicaImplementation12m_objectName": [
+      "text", "address"
+    ],
+    "ritual_set_34QRemoteObjectReplicaImplementation12m_objectName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_34QRemoteObjectReplicaImplementation12m_metaObject": [
+      "address", "address"
+    ],
+    "ritual_set_34QRemoteObjectReplicaImplementation12m_metaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QRemoteObjectReplicaImplementation12m_numSignals": [
+      "int", "address"
+    ],
+    "ritual_set_34QRemoteObjectReplicaImplementation12m_numSignals": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_34QRemoteObjectReplicaImplementation14m_methodOffset": [
+      "int", "address"
+    ],
+    "ritual_set_34QRemoteObjectReplicaImplementation14m_methodOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_34QRemoteObjectReplicaImplementation14m_signalOffset": [
+      "int", "address"
+    ],
+    "ritual_set_34QRemoteObjectReplicaImplementation14m_signalOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_34QRemoteObjectReplicaImplementation16m_propertyOffset": [
+      "int", "address"
+    ],
+    "ritual_set_34QRemoteObjectReplicaImplementation16m_propertyOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_34QRemoteObjectReplicaImplementation6m_node": [
+      "address", "address"
+    ],
+    "ritual_set_34QRemoteObjectReplicaImplementation6m_node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QRemoteObjectReplicaImplementation17m_objectSignature": [
+      "address", "address"
+    ],
+    "ritual_set_34QRemoteObjectReplicaImplementation17m_objectSignature": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QRemoteObjectReplicaImplementation7m_state": [
+      "address", "address"
+    ],
+    "ritual_set_34QRemoteObjectReplicaImplementation7m_state": [
+      "nothing", "address", "address"
     ]
   }
 }

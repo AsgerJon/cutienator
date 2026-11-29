@@ -378,3 +378,54 @@ void ritual_own_ZN18QQuickPinchHandler22handlePointerEventImplEP13QPointerEvent(
   static_cast<OwnQQuickPinchHandler *>(self)->OwnQQuickPinchHandler::handlePointerEventImpl(
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickPinchHandler::m_startDistance
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickPinchHandler15m_startDistance(
+    QQuickPinchHandler *self) {
+  return self->m_startDistance;
+}
+
+//  writes the data member qreal QQuickPinchHandler::m_startDistance
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPinchHandler15m_startDistance(
+    QQuickPinchHandler *self,
+    qreal value) {
+  self->m_startDistance = value;
+}
+
+//  reads the data member qreal
+//      QQuickPinchHandler::m_accumulatedStartCentroidDistance
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickPinchHandler34m_accumulatedStartCentroidDistance(
+    QQuickPinchHandler *self) {
+  return self->m_accumulatedStartCentroidDistance;
+}
+
+//  writes the data member qreal
+//      QQuickPinchHandler::m_accumulatedStartCentroidDistance
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPinchHandler34m_accumulatedStartCentroidDistance(
+    QQuickPinchHandler *self,
+    qreal value) {
+  self->m_accumulatedStartCentroidDistance = value;
+}
+
+//  reads the data member QPointF QQuickPinchHandler::m_startTargetPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_18QQuickPinchHandler16m_startTargetPos(
+    QQuickPinchHandler *self) {
+  return &self->m_startTargetPos;
+}
+
+//  writes the data member QPointF QQuickPinchHandler::m_startTargetPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPinchHandler16m_startTargetPos(
+    QQuickPinchHandler *self,
+    const QPointF *value) {
+  self->m_startTargetPos = *value;
+}

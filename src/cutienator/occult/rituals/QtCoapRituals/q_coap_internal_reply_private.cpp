@@ -32,3 +32,43 @@ extern "C" Q_DECL_EXPORT
 QCoapInternalReplyPrivate *ritual_ZN25QCoapInternalReplyPrivateC1Ev() {
   return new QCoapInternalReplyPrivate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtNetwork/qhostaddress.h>
+
+//  reads the data member QtCoap::ResponseCode
+//      QCoapInternalReplyPrivate::responseCode
+extern "C" Q_DECL_EXPORT
+QtCoap::ResponseCode ritual_get_25QCoapInternalReplyPrivate12responseCode(
+    QCoapInternalReplyPrivate *self) {
+  return self->responseCode;
+}
+
+//  writes the data member QtCoap::ResponseCode
+//      QCoapInternalReplyPrivate::responseCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCoapInternalReplyPrivate12responseCode(
+    QCoapInternalReplyPrivate *self,
+    QtCoap::ResponseCode value) {
+  self->responseCode = value;
+}
+
+//  reads the data member QHostAddress
+//      QCoapInternalReplyPrivate::senderAddress
+extern "C" Q_DECL_EXPORT
+QHostAddress *ritual_get_25QCoapInternalReplyPrivate13senderAddress(
+    QCoapInternalReplyPrivate *self) {
+  return &self->senderAddress;
+}
+
+//  writes the data member QHostAddress
+//      QCoapInternalReplyPrivate::senderAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCoapInternalReplyPrivate13senderAddress(
+    QCoapInternalReplyPrivate *self,
+    const QHostAddress *value) {
+  self->senderAddress = *value;
+}

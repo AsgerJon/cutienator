@@ -40,3 +40,30 @@ void ritual_ZN19QQmlAbstractBinding8RefCountD1Ev(
     QQmlAbstractBinding::RefCount *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlAbstractBinding::RefCount::RefCount(const
+//      QQmlAbstractBinding::RefCount &other)
+extern "C" Q_DECL_EXPORT
+QQmlAbstractBinding::RefCount *ritual_ZN19QQmlAbstractBinding8RefCountC1ERKS0_(
+    const QQmlAbstractBinding::RefCount *other) {
+  return new QQmlAbstractBinding::RefCount(*other);
+}
+
+//  reads the data member int QQmlAbstractBinding::RefCount::refCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQmlAbstractBinding8RefCount8refCount(
+    QQmlAbstractBinding::RefCount *self) {
+  return self->refCount;
+}
+
+//  writes the data member int QQmlAbstractBinding::RefCount::refCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlAbstractBinding8RefCount8refCount(
+    QQmlAbstractBinding::RefCount *self,
+    int value) {
+  self->refCount = value;
+}

@@ -26,6 +26,19 @@
     ],
     "ritual_own_ZNK8Qt3DCore19CoreSettingsFunctor7destroyENS_7QNodeIdE": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN8Qt3DCore19CoreSettingsFunctorC1ERKS0_": ["address", "address"],
+    "ritual_get_8Qt3DCore19CoreSettingsFunctor8m_aspect": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore19CoreSettingsFunctor8m_aspect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore19CoreSettingsFunctor10m_settings": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore19CoreSettingsFunctor10m_settings": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -111,6 +111,27 @@
     ],
     "ritual_ZN9QtPrivate15ResultStoreBase5clearI8QVariantEEvv": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QtPrivate15ResultStoreBaseC1ERKS0_": ["address", "address"],
+    "ritual_get_9QtPrivate15ResultStoreBase11insertIndex": ["int", "address"],
+    "ritual_set_9QtPrivate15ResultStoreBase11insertIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QtPrivate15ResultStoreBase11resultCount": ["int", "address"],
+    "ritual_set_9QtPrivate15ResultStoreBase11resultCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QtPrivate15ResultStoreBase12m_filterMode": [
+      "bool", "address"
+    ],
+    "ritual_set_9QtPrivate15ResultStoreBase12m_filterMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9QtPrivate15ResultStoreBase15filteredResults": [
+      "int", "address"
+    ],
+    "ritual_set_9QtPrivate15ResultStoreBase15filteredResults": [
+      "nothing", "address", "int"
     ]
   }
 }

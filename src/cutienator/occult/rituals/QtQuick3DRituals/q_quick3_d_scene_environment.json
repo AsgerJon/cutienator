@@ -340,6 +340,222 @@
     ],
     "ritual_drop_QQuick3DSceneEnvironment__QQmlListProperty_QQuick3DEffect": [
       "nothing", "address"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment9m_effects": ["address", "address"],
+    "ritual_set_24QQuick3DSceneEnvironment9m_effects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment18m_antialiasingMode": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment18m_antialiasingMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment21m_antialiasingQuality": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment21m_antialiasingQuality": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment16m_temporalAAMode": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment16m_temporalAAMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment19m_temporalAAEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment19m_temporalAAEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment20m_temporalAAStrength": [
+      "float", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment20m_temporalAAStrength": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment19m_specularAAEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment19m_specularAAEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment16m_backgroundMode": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment16m_backgroundMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment12m_clearColor": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment12m_clearColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment12m_aoStrength": [
+      "float", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment12m_aoStrength": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment12m_aoDistance": [
+      "float", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment12m_aoDistance": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment12m_aoSoftness": [
+      "float", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment12m_aoSoftness": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment8m_aoBias": ["float", "address"],
+    "ritual_set_24QQuick3DSceneEnvironment8m_aoBias": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment14m_aoSampleRate": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment14m_aoSampleRate": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment10m_aoDither": ["bool", "address"],
+    "ritual_set_24QQuick3DSceneEnvironment10m_aoDither": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment11m_aoEnabled": ["bool", "address"],
+    "ritual_set_24QQuick3DSceneEnvironment11m_aoEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment12m_lightProbe": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment12m_lightProbe": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment13m_skyMaterial": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment13m_skyMaterial": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment15m_probeExposure": [
+      "float", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment15m_probeExposure": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment14m_probeHorizon": [
+      "float", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment14m_probeHorizon": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment18m_probeOrientation": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment18m_probeOrientation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment18m_depthTestEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment18m_depthTestEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment21m_depthPrePassEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment21m_depthPrePassEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment13m_tonemapMode": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment13m_tonemapMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment18m_skyboxBlurAmount": [
+      "float", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment18m_skyboxBlurAmount": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment13m_lightmapper": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment13m_lightmapper": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment29m_lightmapperSignalConnection": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment29m_lightmapperSignalConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment15m_skyBoxCubeMap": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment15m_skyBoxCubeMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment15m_debugSettings": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment15m_debugSettings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment13m_scissorRect": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment13m_scissorRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment31m_debugSettingsSignalConnection": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment31m_debugSettingsSignalConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment13m_gridEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment13m_gridEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment11m_gridFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment11m_gridFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment11m_gridScale": [
+      "float", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment11m_gridScale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment5m_fog": ["address", "address"],
+    "ritual_set_24QQuick3DSceneEnvironment5m_fog": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment21m_fogSignalConnection": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment21m_fogSignalConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment11m_oitMethod": ["int", "address"],
+    "ritual_set_24QQuick3DSceneEnvironment11m_oitMethod": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuick3DSceneEnvironment12m_dirtyFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QQuick3DSceneEnvironment12m_dirtyFlags": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

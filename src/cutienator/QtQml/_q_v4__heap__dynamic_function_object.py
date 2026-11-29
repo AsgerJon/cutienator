@@ -18,6 +18,9 @@ from typing import TYPE_CHECKING
 from ..cute import WAIT
 from . import QV4
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
 
 class DynamicFunctionObject(QV4.Heap.FunctionObject, QV4.Heap.DynamicFunctionObjectData):
   """
@@ -46,6 +49,12 @@ class DynamicFunctionObject(QV4.Heap.FunctionObject, QV4.Heap.DynamicFunctionObj
     *engine, QV4::String *name, VTable::Call call)': takes a type Python has
     no way to hand over yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 2 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -57,6 +66,9 @@ class DynamicFunctionObject(QV4.Heap.FunctionObject, QV4.Heap.DynamicFunctionObj
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::DynamicFunctionObject.
+  - Each name of Qt's QV4::Heap::DynamicFunctionObject that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +119,20 @@ class DynamicFunctionObject(QV4.Heap.FunctionObject, QV4.Heap.DynamicFunctionObj
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::DynamicFunctionObject::DynamicFunctionObject()': the
+    compiler refuses its ritual as it would be written here: call to deleted
+    function 'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.DynamicFunctionObject.__init__' has no cute function "
+        "yet. Qt's "
+        "'QV4::Heap::DynamicFunctionObject::DynamicFunctionObject()': the "
+        "compiler refuses its ritual as it would be written here: call to "
+        "deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

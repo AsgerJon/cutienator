@@ -5,6 +5,32 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN18QDBusIntrospection6ObjectD1Ev": ["nothing", "address"]
+    "ritual_ZN18QDBusIntrospection6ObjectD1Ev": ["nothing", "address"],
+    "ritual_ZN18QDBusIntrospection6ObjectC1Ev": ["address"],
+    "ritual_ZN18QDBusIntrospection6ObjectC1ERKS0_": ["address", "address"],
+    "ritual_get_18QDBusIntrospection6Object8location": ["address", "address"],
+    "ritual_set_18QDBusIntrospection6Object8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDBusIntrospection6Object7service": ["text", "address"],
+    "ritual_set_18QDBusIntrospection6Object7service": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QDBusIntrospection6Object4path": ["text", "address"],
+    "ritual_set_18QDBusIntrospection6Object4path": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QDBusIntrospection6Object10interfaces": [
+      "address", "address"
+    ],
+    "ritual_set_18QDBusIntrospection6Object10interfaces": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDBusIntrospection6Object12childObjects": [
+      "address", "address"
+    ],
+    "ritual_set_18QDBusIntrospection6Object12childObjects": [
+      "nothing", "address", "address"
+    ]
   }
 }

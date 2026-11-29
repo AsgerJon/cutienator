@@ -252,3 +252,30 @@ void ritual_own_ZN23QImageTextureGlyphCache11fillTextureERKN18QTextureGlyphCache
     const QFixedPoint *subPixelPosition) {
   self->QImageTextureGlyphCache::fillTexture(*c, glyph, *subPixelPosition);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QImageTextureGlyphCache::QImageTextureGlyphCache(const
+//      QImageTextureGlyphCache &other)
+extern "C" Q_DECL_EXPORT
+QImageTextureGlyphCache *ritual_ZN23QImageTextureGlyphCacheC1ERKS_(
+    const QImageTextureGlyphCache *other) {
+  return new CuteQImageTextureGlyphCache(*other);
+}
+
+//  reads the data member QImage QImageTextureGlyphCache::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_23QImageTextureGlyphCache7m_image(
+    QImageTextureGlyphCache *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage QImageTextureGlyphCache::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QImageTextureGlyphCache7m_image(
+    QImageTextureGlyphCache *self,
+    const QImage *value) {
+  self->m_image = *value;
+}

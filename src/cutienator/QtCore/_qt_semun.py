@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
 
 
@@ -30,13 +33,20 @@ class qt_semun(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's qt_semun yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's qt_semun that Python can read are attributes, 1 in all: 'val'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'qt_semun::qt_semun()': one of Qt's own inner workings.
+  - Qt's 'qt_semun::qt_semun(const qt_semun &other)': one of Qt's own inner
+    workings.
   - Qt's 'qt_semun::~qt_semun()': the destructor: Python removes its C++
     qt_semun by it, and has no other use for it.
+  - Qt's 'reads the data member struct semid_ds * qt_semun::buf': gives
+    'struct semid_ds', which has no cute class yet.
 
   What to expect
   --------------
@@ -72,6 +82,12 @@ class qt_semun(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qt_semun, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  val = Field()
 
   #  Virtual Variables
 
@@ -79,9 +95,28 @@ class qt_semun(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @val.GET
+  def _getVal(self) -> int:
+    """
+    Reads Qt's data member 'int qt_semun::val'.
+    """
+    #  reads the data member int qt_semun::val
+    return self.uglySide.call('ritual_get_8qt_semun3val')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @val.SET
+  def _setVal(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int qt_semun::val'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('val', value, int)
+    #  writes the data member int qt_semun::val
+    self.uglySide.call('ritual_set_8qt_semun3val', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -31,3 +31,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QHashDummyValueD1Ev(QHashDummyValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QHashDummyValue::QHashDummyValue(const QHashDummyValue &other)
+extern "C" Q_DECL_EXPORT
+QHashDummyValue *ritual_ZN15QHashDummyValueC1ERKS_(
+    const QHashDummyValue *other) {
+  return new QHashDummyValue(*other);
+}

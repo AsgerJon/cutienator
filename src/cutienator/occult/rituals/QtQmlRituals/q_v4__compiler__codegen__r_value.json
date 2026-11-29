@@ -31,6 +31,12 @@
     "ritual_ZNK3QV48Compiler7Codegen6RValue13constantValueEv": [
       "unsigned long long", "address"
     ],
-    "ritual_ZN3QV48Compiler7Codegen6RValueD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV48Compiler7Codegen6RValueD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV48Compiler7Codegen6RValueC1Ev": ["address"],
+    "ritual_ZN3QV48Compiler7Codegen6RValueC1ERKS2_": ["address", "address"],
+    "ritual_get_3QV48Compiler7Codegen6RValue7codegen": ["address", "address"],
+    "ritual_set_3QV48Compiler7Codegen6RValue7codegen": [
+      "nothing", "address", "address"
+    ]
   }
 }

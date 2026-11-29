@@ -315,3 +315,23 @@ bool ritual_take_QGeoCodingManager(
     void *call) {
   return static_cast<CuteQGeoCodingManager *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoCodingManagerPrivate * QGeoCodingManager::d_ptr
+extern "C" Q_DECL_EXPORT
+QGeoCodingManagerPrivate *ritual_get_17QGeoCodingManager5d_ptr(
+    QGeoCodingManager *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QGeoCodingManagerPrivate *
+//      QGeoCodingManager::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGeoCodingManager5d_ptr(
+    QGeoCodingManager *self,
+    QGeoCodingManagerPrivate *value) {
+  self->d_ptr = value;
+}

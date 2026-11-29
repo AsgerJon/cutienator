@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN10Qt3DRender6Render15SeamlessCubemapD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render15SeamlessCubemapC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render15SeamlessCubemapC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

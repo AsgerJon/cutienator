@@ -19,6 +19,51 @@
     ],
     "ritual_ZN13Qt3DAnimation9Animation18ChannelNameAndTypeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation18ChannelNameAndTypeC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation18ChannelNameAndType9jointName": [
+      "text", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation18ChannelNameAndType9jointName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation18ChannelNameAndType4name": [
+      "text", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation18ChannelNameAndType4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation18ChannelNameAndType4type": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation18ChannelNameAndType4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation18ChannelNameAndType10jointIndex": [
+      "long long", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation18ChannelNameAndType10jointIndex": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation18ChannelNameAndType9mappingId": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation18ChannelNameAndType9mappingId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation18ChannelNameAndType23jointTransformComponent": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation18ChannelNameAndType23jointTransformComponent": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation18ChannelNameAndType14componentCount": [
+      "long long", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation18ChannelNameAndType14componentCount": [
+      "nothing", "address", "long long"
     ]
   }
 }

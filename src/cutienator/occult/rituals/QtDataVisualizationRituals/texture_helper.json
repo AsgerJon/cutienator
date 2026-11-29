@@ -23,6 +23,13 @@
     ],
     "ritual_ZN13TextureHelper29qt_gl_convertToGLFormatHelperEjj": [
       "unsigned int", "address", "unsigned int", "unsigned int"
+    ],
+    "ritual_ZN13TextureHelperC1ERKS_": ["address", "address"],
+    "ritual_get_13TextureHelper21m_openGlFunctions_2_1": [
+      "address", "address"
+    ],
+    "ritual_set_13TextureHelper21m_openGlFunctions_2_1": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,6 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtWebEngineCore import QWebEnginePermission
 
 
@@ -35,8 +39,8 @@ class QWebEnginePermissionDerived(QWebEnginePermission):
   What exists
   -----------
 
-  No function of Qt's QWebEnginePermissionDerived yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QWebEnginePermissionDerived yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +52,7 @@ class QWebEnginePermissionDerived(QWebEnginePermission):
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 3 not a gap.
+  3 of the 6 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -105,9 +109,60 @@ class QWebEnginePermissionDerived(QWebEnginePermission):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEnginePermissionDerived:
+    """
+    Gives a new QWebEnginePermissionDerived made by Qt's copy constructor: a
+    C++ QWebEnginePermissionDerived of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QWebEnginePermissionDerived(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEnginePermissionDerived:
+    """As '__copy__': C++ copies a QWebEnginePermissionDerived whole."""
+    return QWebEnginePermissionDerived(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEnginePermissionDerived::QWebEnginePermissionDerived()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginepermissionderived.html
+    """
+    #  QWebEnginePermissionDerived::QWebEnginePermissionDerived()
+    self._noteCreation(QWebEnginePermissionDerived, lambda: Rituals.call(
+        'ritual_ZN27QWebEnginePermissionDerivedC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWebEnginePermissionDerived) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEnginePermissionDerived::QWebEnginePermissionDerived(const
+    QWebEnginePermissionDerived &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginepermissionderived.html
+
+    Parameters
+    ----------
+
+    other : QWebEnginePermissionDerived
+      Passed on as a value: Qt reads the C++ QWebEnginePermissionDerived,
+      which stays Python's own.
+    """
+    #  QWebEnginePermissionDerived::QWebEnginePermissionDerived(const
+    #      QWebEnginePermissionDerived &other)
+    self._noteCreation(QWebEnginePermissionDerived, lambda: Rituals.call(
+        'ritual_ZN27QWebEnginePermissionDerivedC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

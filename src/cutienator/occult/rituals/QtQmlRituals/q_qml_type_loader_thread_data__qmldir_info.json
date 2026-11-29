@@ -7,6 +7,34 @@
   "sigils": {
     "ritual_ZN24QQmlTypeLoaderThreadData10QmldirInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN24QQmlTypeLoaderThreadData10QmldirInfoC1Ev": ["address"],
+    "ritual_ZN24QQmlTypeLoaderThreadData10QmldirInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_24QQmlTypeLoaderThreadData10QmldirInfo7version": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlTypeLoaderThreadData10QmldirInfo7version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlTypeLoaderThreadData10QmldirInfo14qmldirFilePath": [
+      "text", "address"
+    ],
+    "ritual_set_24QQmlTypeLoaderThreadData10QmldirInfo14qmldirFilePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QQmlTypeLoaderThreadData10QmldirInfo13qmldirPathUrl": [
+      "text", "address"
+    ],
+    "ritual_set_24QQmlTypeLoaderThreadData10QmldirInfo13qmldirPathUrl": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QQmlTypeLoaderThreadData10QmldirInfo4next": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlTypeLoaderThreadData10QmldirInfo4next": [
+      "nothing", "address", "address"
     ]
   }
 }

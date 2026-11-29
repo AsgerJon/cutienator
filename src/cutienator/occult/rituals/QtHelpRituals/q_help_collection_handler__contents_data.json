@@ -7,6 +7,41 @@
   "sigils": {
     "ritual_ZN22QHelpCollectionHandler12ContentsDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QHelpCollectionHandler12ContentsDataC1Ev": ["address"],
+    "ritual_ZN22QHelpCollectionHandler12ContentsDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QHelpCollectionHandler12ContentsData13namespaceName": [
+      "text", "address"
+    ],
+    "ritual_set_22QHelpCollectionHandler12ContentsData13namespaceName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QHelpCollectionHandler12ContentsData10folderName": [
+      "text", "address"
+    ],
+    "ritual_set_22QHelpCollectionHandler12ContentsData10folderName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QHelpCollectionHandler12ContentsData12contentsList": [
+      "address", "address"
+    ],
+    "ritual_set_22QHelpCollectionHandler12ContentsData12contentsList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QHelpCollectionHandler__ContentsData": ["address"],
+    "ritual_list_add_QHelpCollectionHandler__ContentsData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QHelpCollectionHandler__ContentsData": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QHelpCollectionHandler__ContentsData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QHelpCollectionHandler__ContentsData": [
+      "nothing", "address"
     ]
   }
 }

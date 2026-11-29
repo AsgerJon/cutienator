@@ -15,6 +15,18 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK22QLoggingSettingsParser5rulesEv": ["address", "address"],
-    "ritual_ZN22QLoggingSettingsParserD1Ev": ["nothing", "address"]
+    "ritual_ZN22QLoggingSettingsParserD1Ev": ["nothing", "address"],
+    "ritual_ZN22QLoggingSettingsParserC1Ev": ["address"],
+    "ritual_ZN22QLoggingSettingsParserC1ERKS_": ["address", "address"],
+    "ritual_get_22QLoggingSettingsParser16m_inRulesSection": [
+      "bool", "address"
+    ],
+    "ritual_set_22QLoggingSettingsParser16m_inRulesSection": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QLoggingSettingsParser6_rules": ["address", "address"],
+    "ritual_set_22QLoggingSettingsParser6_rules": [
+      "nothing", "address", "address"
+    ]
   }
 }

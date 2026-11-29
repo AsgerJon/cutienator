@@ -15,8 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,7 +57,18 @@ class LayoutProperties(CuteMixin, metaclass=MetaCute):
   Every function of Qt's qdesigner_internal::LayoutProperties that has a
   ritual and that Python can call so far, 4 names in all: 'clear',
   'visibleProperties', 'fromPropertySheet', 'toPropertySheet'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  qdesigner_internal::LayoutProperties that Python can read are attributes,
+  22 in all: 'm_objectName', 'm_objectNameChanged', 'm_sizeConstraint',
+  'm_sizeConstraintChanged', 'm_fieldGrowthPolicyChanged',
+  'm_fieldGrowthPolicy', 'm_rowWrapPolicyChanged', 'm_rowWrapPolicy',
+  'm_labelAlignmentChanged', 'm_labelAlignment', 'm_formAlignmentChanged',
+  'm_formAlignment', 'm_boxStretchChanged', 'm_boxStretch',
+  'm_gridRowStretchChanged', 'm_gridRowStretch',
+  'm_gridColumnStretchChanged', 'm_gridColumnStretch',
+  'm_gridRowMinimumHeightChanged', 'm_gridRowMinimumHeight',
+  'm_gridColumnMinimumWidthChanged', 'm_gridColumnMinimumWidth'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -180,12 +194,376 @@ class LayoutProperties(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::LayoutProperties, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_objectName = Field()
+  m_objectNameChanged = Field()
+  m_sizeConstraint = Field()
+  m_sizeConstraintChanged = Field()
+  m_fieldGrowthPolicyChanged = Field()
+  m_fieldGrowthPolicy = Field()
+  m_rowWrapPolicyChanged = Field()
+  m_rowWrapPolicy = Field()
+  m_labelAlignmentChanged = Field()
+  m_labelAlignment = Field()
+  m_formAlignmentChanged = Field()
+  m_formAlignment = Field()
+  m_boxStretchChanged = Field()
+  m_boxStretch = Field()
+  m_gridRowStretchChanged = Field()
+  m_gridRowStretch = Field()
+  m_gridColumnStretchChanged = Field()
+  m_gridColumnStretch = Field()
+  m_gridRowMinimumHeightChanged = Field()
+  m_gridRowMinimumHeight = Field()
+  m_gridColumnMinimumWidthChanged = Field()
+  m_gridColumnMinimumWidth = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_objectName.GET
+  def _getM_objectName(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_objectName' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::LayoutProperties. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_objectName
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties12m_objectName',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_objectNameChanged.GET
+  def _getM_objectNameChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_objectNameChanged'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::LayoutProperties::m_objectNameChanged
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties19m_objectNameCha'
+        'nged',
+    )
+
+  @m_sizeConstraint.GET
+  def _getM_sizeConstraint(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_sizeConstraint' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::LayoutProperties. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_sizeConstraint
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties16m_sizeConstrain'
+        't',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_sizeConstraintChanged.GET
+  def _getM_sizeConstraintChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_sizeConstraintChanged'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::LayoutProperties::m_sizeConstraintChanged
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties23m_sizeConstrain'
+        'tChanged',
+    )
+
+  @m_fieldGrowthPolicyChanged.GET
+  def _getM_fieldGrowthPolicyChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_fieldGrowthPolicyChanged'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::LayoutProperties::m_fieldGrowthPolicyChanged
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties26m_fieldGrowthPo'
+        'licyChanged',
+    )
+
+  @m_fieldGrowthPolicy.GET
+  def _getM_fieldGrowthPolicy(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_fieldGrowthPolicy' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::LayoutProperties. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_fieldGrowthPolicy
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties19m_fieldGrowthPo'
+        'licy',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_rowWrapPolicyChanged.GET
+  def _getM_rowWrapPolicyChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_rowWrapPolicyChanged'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::LayoutProperties::m_rowWrapPolicyChanged
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties22m_rowWrapPolicy'
+        'Changed',
+    )
+
+  @m_rowWrapPolicy.GET
+  def _getM_rowWrapPolicy(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_rowWrapPolicy' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::LayoutProperties. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_rowWrapPolicy
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties15m_rowWrapPolicy',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_labelAlignmentChanged.GET
+  def _getM_labelAlignmentChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_labelAlignmentChanged'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::LayoutProperties::m_labelAlignmentChanged
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties23m_labelAlignmen'
+        'tChanged',
+    )
+
+  @m_labelAlignment.GET
+  def _getM_labelAlignment(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_labelAlignment' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::LayoutProperties. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_labelAlignment
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties16m_labelAlignmen'
+        't',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_formAlignmentChanged.GET
+  def _getM_formAlignmentChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_formAlignmentChanged'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::LayoutProperties::m_formAlignmentChanged
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties22m_formAlignment'
+        'Changed',
+    )
+
+  @m_formAlignment.GET
+  def _getM_formAlignment(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_formAlignment' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::LayoutProperties. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_formAlignment
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties15m_formAlignment',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_boxStretchChanged.GET
+  def _getM_boxStretchChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_boxStretchChanged'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::LayoutProperties::m_boxStretchChanged
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties19m_boxStretchCha'
+        'nged',
+    )
+
+  @m_boxStretch.GET
+  def _getM_boxStretch(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_boxStretch' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::LayoutProperties. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_boxStretch
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties12m_boxStretch',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_gridRowStretchChanged.GET
+  def _getM_gridRowStretchChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_gridRowStretchChanged'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::LayoutProperties::m_gridRowStretchChanged
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties23m_gridRowStretc'
+        'hChanged',
+    )
+
+  @m_gridRowStretch.GET
+  def _getM_gridRowStretch(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_gridRowStretch' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::LayoutProperties. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_gridRowStretch
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties16m_gridRowStretc'
+        'h',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_gridColumnStretchChanged.GET
+  def _getM_gridColumnStretchChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_gridColumnStretchChanged'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::LayoutProperties::m_gridColumnStretchChanged
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties26m_gridColumnStr'
+        'etchChanged',
+    )
+
+  @m_gridColumnStretch.GET
+  def _getM_gridColumnStretch(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_gridColumnStretch' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::LayoutProperties. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_gridColumnStretch
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties19m_gridColumnStr'
+        'etch',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_gridRowMinimumHeightChanged.GET
+  def _getM_gridRowMinimumHeightChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_gridRowMinimumHeightChanged'.
+    """
+    #  reads the data member bool qdesigner_internal::LayoutProperties::
+    #      m_gridRowMinimumHeightChanged
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties29m_gridRowMinimu'
+        'mHeightChanged',
+    )
+
+  @m_gridRowMinimumHeight.GET
+  def _getM_gridRowMinimumHeight(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_gridRowMinimumHeight' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::LayoutProperties. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_gridRowMinimumHeight
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties22m_gridRowMinimu'
+        'mHeight',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_gridColumnMinimumWidthChanged.GET
+  def _getM_gridColumnMinimumWidthChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_gridColumnMinimumWidthChanged'.
+    """
+    #  reads the data member bool qdesigner_internal::LayoutProperties::
+    #      m_gridColumnMinimumWidthChanged
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties31m_gridColumnMin'
+        'imumWidthChanged',
+    )
+
+  @m_gridColumnMinimumWidth.GET
+  def _getM_gridColumnMinimumWidth(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_gridColumnMinimumWidth' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::LayoutProperties. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_gridColumnMinimumWidth
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16LayoutProperties24m_gridColumnMin'
+        'imumWidth',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
 
   @overload(QDesignerFormEditorInterface, QLayout)
   @overload(QDesignerFormEditorInterface, NoneType)
@@ -245,6 +623,387 @@ class LayoutProperties(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_objectName.SET
+  def _setM_objectName(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_objectName'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_objectName', value, QVariant)
+    #  writes the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_objectName
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties12m_objectName',
+        self._valueOf(value),
+    )
+
+  @m_objectNameChanged.SET
+  def _setM_objectNameChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_objectNameChanged'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_objectNameChanged', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::LayoutProperties::m_objectNameChanged
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties19m_objectNameCha'
+        'nged',
+        value,
+    )
+
+  @m_sizeConstraint.SET
+  def _setM_sizeConstraint(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_sizeConstraint'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_sizeConstraint', value, QVariant)
+    #  writes the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_sizeConstraint
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties16m_sizeConstrain'
+        't',
+        self._valueOf(value),
+    )
+
+  @m_sizeConstraintChanged.SET
+  def _setM_sizeConstraintChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_sizeConstraintChanged'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sizeConstraintChanged', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::LayoutProperties::m_sizeConstraintChanged
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties23m_sizeConstrain'
+        'tChanged',
+        value,
+    )
+
+  @m_fieldGrowthPolicyChanged.SET
+  def _setM_fieldGrowthPolicyChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_fieldGrowthPolicyChanged'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_fieldGrowthPolicyChanged', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::LayoutProperties::m_fieldGrowthPolicyChanged
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties26m_fieldGrowthPo'
+        'licyChanged',
+        value,
+    )
+
+  @m_fieldGrowthPolicy.SET
+  def _setM_fieldGrowthPolicy(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_fieldGrowthPolicy'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_fieldGrowthPolicy', value, QVariant)
+    #  writes the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_fieldGrowthPolicy
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties19m_fieldGrowthPo'
+        'licy',
+        self._valueOf(value),
+    )
+
+  @m_rowWrapPolicyChanged.SET
+  def _setM_rowWrapPolicyChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_rowWrapPolicyChanged'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_rowWrapPolicyChanged', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::LayoutProperties::m_rowWrapPolicyChanged
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties22m_rowWrapPolicy'
+        'Changed',
+        value,
+    )
+
+  @m_rowWrapPolicy.SET
+  def _setM_rowWrapPolicy(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_rowWrapPolicy'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_rowWrapPolicy', value, QVariant)
+    #  writes the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_rowWrapPolicy
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties15m_rowWrapPolicy',
+        self._valueOf(value),
+    )
+
+  @m_labelAlignmentChanged.SET
+  def _setM_labelAlignmentChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_labelAlignmentChanged'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_labelAlignmentChanged', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::LayoutProperties::m_labelAlignmentChanged
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties23m_labelAlignmen'
+        'tChanged',
+        value,
+    )
+
+  @m_labelAlignment.SET
+  def _setM_labelAlignment(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_labelAlignment'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_labelAlignment', value, QVariant)
+    #  writes the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_labelAlignment
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties16m_labelAlignmen'
+        't',
+        self._valueOf(value),
+    )
+
+  @m_formAlignmentChanged.SET
+  def _setM_formAlignmentChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_formAlignmentChanged'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_formAlignmentChanged', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::LayoutProperties::m_formAlignmentChanged
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties22m_formAlignment'
+        'Changed',
+        value,
+    )
+
+  @m_formAlignment.SET
+  def _setM_formAlignment(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_formAlignment'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_formAlignment', value, QVariant)
+    #  writes the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_formAlignment
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties15m_formAlignment',
+        self._valueOf(value),
+    )
+
+  @m_boxStretchChanged.SET
+  def _setM_boxStretchChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_boxStretchChanged'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_boxStretchChanged', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::LayoutProperties::m_boxStretchChanged
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties19m_boxStretchCha'
+        'nged',
+        value,
+    )
+
+  @m_boxStretch.SET
+  def _setM_boxStretch(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_boxStretch'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_boxStretch', value, QVariant)
+    #  writes the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_boxStretch
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties12m_boxStretch',
+        self._valueOf(value),
+    )
+
+  @m_gridRowStretchChanged.SET
+  def _setM_gridRowStretchChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_gridRowStretchChanged'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gridRowStretchChanged', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::LayoutProperties::m_gridRowStretchChanged
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties23m_gridRowStretc'
+        'hChanged',
+        value,
+    )
+
+  @m_gridRowStretch.SET
+  def _setM_gridRowStretch(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_gridRowStretch'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_gridRowStretch', value, QVariant)
+    #  writes the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_gridRowStretch
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties16m_gridRowStretc'
+        'h',
+        self._valueOf(value),
+    )
+
+  @m_gridColumnStretchChanged.SET
+  def _setM_gridColumnStretchChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_gridColumnStretchChanged'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gridColumnStretchChanged', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::LayoutProperties::m_gridColumnStretchChanged
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties26m_gridColumnStr'
+        'etchChanged',
+        value,
+    )
+
+  @m_gridColumnStretch.SET
+  def _setM_gridColumnStretch(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_gridColumnStretch'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_gridColumnStretch', value, QVariant)
+    #  writes the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_gridColumnStretch
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties19m_gridColumnStr'
+        'etch',
+        self._valueOf(value),
+    )
+
+  @m_gridRowMinimumHeightChanged.SET
+  def _setM_gridRowMinimumHeightChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_gridRowMinimumHeightChanged'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gridRowMinimumHeightChanged', value, bool)
+    #  writes the data member bool qdesigner_internal::LayoutProperties::
+    #      m_gridRowMinimumHeightChanged
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties29m_gridRowMinimu'
+        'mHeightChanged',
+        value,
+    )
+
+  @m_gridRowMinimumHeight.SET
+  def _setM_gridRowMinimumHeight(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_gridRowMinimumHeight'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_gridRowMinimumHeight', value, QVariant)
+    #  writes the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_gridRowMinimumHeight
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties22m_gridRowMinimu'
+        'mHeight',
+        self._valueOf(value),
+    )
+
+  @m_gridColumnMinimumWidthChanged.SET
+  def _setM_gridColumnMinimumWidthChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::LayoutProperties::m_gridColumnMinimumWidthChanged'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gridColumnMinimumWidthChanged', value, bool)
+    #  writes the data member bool qdesigner_internal::LayoutProperties::
+    #      m_gridColumnMinimumWidthChanged
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties31m_gridColumnMin'
+        'imumWidthChanged',
+        value,
+    )
+
+  @m_gridColumnMinimumWidth.SET
+  def _setM_gridColumnMinimumWidth(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    qdesigner_internal::LayoutProperties::m_gridColumnMinimumWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_gridColumnMinimumWidth', value, QVariant)
+    #  writes the data member QVariant
+    #      qdesigner_internal::LayoutProperties::m_gridColumnMinimumWidth
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16LayoutProperties24m_gridColumnMin'
+        'imumWidth',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,6 +1011,18 @@ class LayoutProperties(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> LayoutProperties:
+    """
+    Gives a new qdesigner_internal::LayoutProperties made by Qt's copy
+    constructor: a C++ qdesigner_internal::LayoutProperties of its own, which
+    Python owns, holding what this one holds.
+    """
+    return LayoutProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> LayoutProperties:
+    """As '__copy__': C++ copies a qdesigner_internal::LayoutProperties whole."""
+    return LayoutProperties(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,6 +1041,31 @@ class LayoutProperties(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::LayoutProperties::LayoutProperties()
     self._noteCreation(LayoutProperties, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal16LayoutPropertiesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: LayoutProperties) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::LayoutProperties::LayoutProperties(const
+    qdesigner_internal::LayoutProperties &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-layoutproperties.html
+
+    Parameters
+    ----------
+
+    other : LayoutProperties
+      Passed on as a value: Qt reads the C++
+      qdesigner_internal::LayoutProperties, which stays Python's own.
+    """
+    #  qdesigner_internal::LayoutProperties::LayoutProperties(const
+    #      qdesigner_internal::LayoutProperties &other)
+    self._noteCreation(LayoutProperties, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal16LayoutPropertiesC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

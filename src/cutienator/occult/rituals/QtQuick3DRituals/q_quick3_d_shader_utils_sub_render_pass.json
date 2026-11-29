@@ -47,6 +47,18 @@
     ],
     "ritual_own_ZN32QQuick3DShaderUtilsSubRenderPass12cloneCommandEv": [
       "address", "address"
+    ],
+    "ritual_get_32QQuick3DShaderUtilsSubRenderPass12m_renderPass": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuick3DShaderUtilsSubRenderPass12m_renderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuick3DShaderUtilsSubRenderPass25m_hasWarnedAboutInvalidId": [
+      "bool", "address"
+    ],
+    "ritual_set_32QQuick3DShaderUtilsSubRenderPass25m_hasWarnedAboutInvalidId": [
+      "nothing", "address", "bool"
     ]
   }
 }

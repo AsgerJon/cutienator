@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class QCanvasGridPatternPrivate(QCanvasBrushPrivate):
   Every function of Qt's QCanvasGridPatternPrivate that has a ritual and that
   Python can call so far, 7 names in all: 'clone', 'equals', 'createPaint',
   'get', 'create', 'getFromCanvasBrush', 'createGridPattern'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QCanvasGridPatternPrivate that Python can read are attributes, 11 in all:
+  'paint', 'lineColor', 'backgroundColor', 'x', 'y', 'width', 'height',
+  'feather', 'angle', 'lineWidth', 'changed'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -214,12 +219,146 @@ class QCanvasGridPatternPrivate(QCanvasBrushPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanvasGridPatternPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  paint = Field()
+  lineColor = Field()
+  backgroundColor = Field()
+  x = Field()
+  y = Field()
+  width = Field()
+  height = Field()
+  feather = Field()
+  angle = Field()
+  lineWidth = Field()
+  changed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @paint.GET
+  def _getPaint(self) -> QCPaint:
+    """
+    Reads Qt's data member 'QCPaint QCanvasGridPatternPrivate::paint' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCanvasGridPatternPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QCPaint QCanvasGridPatternPrivate::paint
+    address = self.uglySide.call(
+        'ritual_get_25QCanvasGridPatternPrivate5paint',
+    )
+    from . import QCPaint
+    return QCPaint._cuteInside(address, self)
+
+  @lineColor.GET
+  def _getLineColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QCanvasGridPatternPrivate::lineColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCanvasGridPatternPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QCanvasGridPatternPrivate::lineColor
+    address = self.uglySide.call(
+        'ritual_get_25QCanvasGridPatternPrivate9lineColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @backgroundColor.GET
+  def _getBackgroundColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QCanvasGridPatternPrivate::backgroundColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCanvasGridPatternPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      QCanvasGridPatternPrivate::backgroundColor
+    address = self.uglySide.call(
+        'ritual_get_25QCanvasGridPatternPrivate15backgroundColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasGridPatternPrivate::x'.
+    """
+    #  reads the data member qreal QCanvasGridPatternPrivate::x
+    return self.uglySide.call('ritual_get_25QCanvasGridPatternPrivate1x')
+
+  @y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasGridPatternPrivate::y'.
+    """
+    #  reads the data member qreal QCanvasGridPatternPrivate::y
+    return self.uglySide.call('ritual_get_25QCanvasGridPatternPrivate1y')
+
+  @width.GET
+  def _getWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasGridPatternPrivate::width'.
+    """
+    #  reads the data member qreal QCanvasGridPatternPrivate::width
+    return self.uglySide.call('ritual_get_25QCanvasGridPatternPrivate5width')
+
+  @height.GET
+  def _getHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasGridPatternPrivate::height'.
+    """
+    #  reads the data member qreal QCanvasGridPatternPrivate::height
+    return self.uglySide.call(
+        'ritual_get_25QCanvasGridPatternPrivate6height',
+    )
+
+  @feather.GET
+  def _getFeather(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasGridPatternPrivate::feather'.
+    """
+    #  reads the data member qreal QCanvasGridPatternPrivate::feather
+    return self.uglySide.call(
+        'ritual_get_25QCanvasGridPatternPrivate7feather',
+    )
+
+  @angle.GET
+  def _getAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasGridPatternPrivate::angle'.
+    """
+    #  reads the data member qreal QCanvasGridPatternPrivate::angle
+    return self.uglySide.call('ritual_get_25QCanvasGridPatternPrivate5angle')
+
+  @lineWidth.GET
+  def _getLineWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasGridPatternPrivate::lineWidth'.
+    """
+    #  reads the data member qreal QCanvasGridPatternPrivate::lineWidth
+    return self.uglySide.call(
+        'ritual_get_25QCanvasGridPatternPrivate9lineWidth',
+    )
+
+  @changed.GET
+  def _getChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCanvasGridPatternPrivate::changed'.
+    """
+    #  reads the data member bool QCanvasGridPatternPrivate::changed
+    return self.uglySide.call(
+        'ritual_get_25QCanvasGridPatternPrivate7changed',
+    )
 
   @overload(QCanvasBrushPrivate)
   def equals(self, other: QCanvasBrushPrivate) -> bool:
@@ -285,6 +424,148 @@ class QCanvasGridPatternPrivate(QCanvasBrushPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @paint.SET
+  def _setPaint(self, value: QCPaint) -> None:
+    """
+    Writes Qt's data member 'QCPaint QCanvasGridPatternPrivate::paint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCPaint
+    if not isinstance(value, QCPaint):
+      raise TypeException('paint', value, QCPaint)
+    #  writes the data member QCPaint QCanvasGridPatternPrivate::paint
+    self.uglySide.call(
+        'ritual_set_25QCanvasGridPatternPrivate5paint', self._valueOf(value),
+    )
+
+  @lineColor.SET
+  def _setLineColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QCanvasGridPatternPrivate::lineColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('lineColor', value, QColor)
+    #  writes the data member QColor QCanvasGridPatternPrivate::lineColor
+    self.uglySide.call(
+        'ritual_set_25QCanvasGridPatternPrivate9lineColor',
+        self._valueOf(value),
+    )
+
+  @backgroundColor.SET
+  def _setBackgroundColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QCanvasGridPatternPrivate::backgroundColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('backgroundColor', value, QColor)
+    #  writes the data member QColor
+    #      QCanvasGridPatternPrivate::backgroundColor
+    self.uglySide.call(
+        'ritual_set_25QCanvasGridPatternPrivate15backgroundColor',
+        self._valueOf(value),
+    )
+
+  @x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasGridPatternPrivate::x'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x', value, int, float)
+    #  writes the data member qreal QCanvasGridPatternPrivate::x
+    self.uglySide.call('ritual_set_25QCanvasGridPatternPrivate1x', value)
+
+  @y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasGridPatternPrivate::y'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y', value, int, float)
+    #  writes the data member qreal QCanvasGridPatternPrivate::y
+    self.uglySide.call('ritual_set_25QCanvasGridPatternPrivate1y', value)
+
+  @width.SET
+  def _setWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasGridPatternPrivate::width'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('width', value, int, float)
+    #  writes the data member qreal QCanvasGridPatternPrivate::width
+    self.uglySide.call('ritual_set_25QCanvasGridPatternPrivate5width', value)
+
+  @height.SET
+  def _setHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasGridPatternPrivate::height'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('height', value, int, float)
+    #  writes the data member qreal QCanvasGridPatternPrivate::height
+    self.uglySide.call(
+        'ritual_set_25QCanvasGridPatternPrivate6height', value,
+    )
+
+  @feather.SET
+  def _setFeather(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasGridPatternPrivate::feather'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('feather', value, int, float)
+    #  writes the data member qreal QCanvasGridPatternPrivate::feather
+    self.uglySide.call(
+        'ritual_set_25QCanvasGridPatternPrivate7feather', value,
+    )
+
+  @angle.SET
+  def _setAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasGridPatternPrivate::angle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('angle', value, int, float)
+    #  writes the data member qreal QCanvasGridPatternPrivate::angle
+    self.uglySide.call('ritual_set_25QCanvasGridPatternPrivate5angle', value)
+
+  @lineWidth.SET
+  def _setLineWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasGridPatternPrivate::lineWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('lineWidth', value, int, float)
+    #  writes the data member qreal QCanvasGridPatternPrivate::lineWidth
+    self.uglySide.call(
+        'ritual_set_25QCanvasGridPatternPrivate9lineWidth', value,
+    )
+
+  @changed.SET
+  def _setChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCanvasGridPatternPrivate::changed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('changed', value, bool)
+    #  writes the data member bool QCanvasGridPatternPrivate::changed
+    self.uglySide.call(
+        'ritual_set_25QCanvasGridPatternPrivate7changed', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,6 +573,18 @@ class QCanvasGridPatternPrivate(QCanvasBrushPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCanvasGridPatternPrivate:
+    """
+    Gives a new QCanvasGridPatternPrivate made by Qt's copy constructor: a
+    C++ QCanvasGridPatternPrivate of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QCanvasGridPatternPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasGridPatternPrivate:
+    """As '__copy__': C++ copies a QCanvasGridPatternPrivate whole."""
+    return QCanvasGridPatternPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

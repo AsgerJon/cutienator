@@ -60,6 +60,8 @@
     ],
     "ritual_ZN16QNetworkDatagram7destroyEP23QNetworkDatagramPrivate": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_16QNetworkDatagram1d": ["address", "address"],
+    "ritual_set_16QNetworkDatagram1d": ["nothing", "address", "address"]
   }
 }

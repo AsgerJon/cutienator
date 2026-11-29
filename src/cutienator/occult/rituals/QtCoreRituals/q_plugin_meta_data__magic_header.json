@@ -5,6 +5,13 @@
   ],
   "sigils": {
     "ritual_ZN15QPluginMetaData11MagicHeaderC1Ev": ["address"],
-    "ritual_ZN15QPluginMetaData11MagicHeaderD1Ev": ["nothing", "address"]
+    "ritual_ZN15QPluginMetaData11MagicHeaderD1Ev": ["nothing", "address"],
+    "ritual_ZN15QPluginMetaData11MagicHeaderC1ERKS0_": ["address", "address"],
+    "ritual_get_15QPluginMetaData11MagicHeader6header": [
+      "address", "address"
+    ],
+    "ritual_set_15QPluginMetaData11MagicHeader6header": [
+      "nothing", "address", "address"
+    ]
   }
 }

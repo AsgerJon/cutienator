@@ -26,3 +26,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QTechniqueFilterForeignD1Ev(QTechniqueFilterForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTechniqueFilterForeign::QTechniqueFilterForeign()
+extern "C" Q_DECL_EXPORT
+QTechniqueFilterForeign *ritual_ZN23QTechniqueFilterForeignC1Ev() {
+  return new QTechniqueFilterForeign();
+}
+
+//  QTechniqueFilterForeign::QTechniqueFilterForeign(const
+//      QTechniqueFilterForeign &other)
+extern "C" Q_DECL_EXPORT
+QTechniqueFilterForeign *ritual_ZN23QTechniqueFilterForeignC1ERKS_(
+    const QTechniqueFilterForeign *other) {
+  return new QTechniqueFilterForeign(*other);
+}

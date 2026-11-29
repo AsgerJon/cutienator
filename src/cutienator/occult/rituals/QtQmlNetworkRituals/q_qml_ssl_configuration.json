@@ -57,6 +57,28 @@
     "ritual_ZN20QQmlSslConfigurationD1Ev": ["nothing", "address"],
     "ritual_drop_QQmlSslConfiguration__QList_QSsl_SslOption": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QQmlSslConfigurationC1Ev": ["address"],
+    "ritual_ZN20QQmlSslConfigurationC1ERKS_": ["address", "address"],
+    "ritual_get_20QQmlSslConfiguration18m_certificateFiles": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlSslConfiguration18m_certificateFiles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlSslConfiguration9m_ciphers": ["text", "address"],
+    "ritual_set_20QQmlSslConfiguration9m_ciphers": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQmlSslConfiguration12m_sslOptions": ["address", "address"],
+    "ritual_set_20QQmlSslConfiguration12m_sslOptions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlSslConfiguration15m_configuration": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlSslConfiguration15m_configuration": [
+      "nothing", "address", "address"
     ]
   }
 }

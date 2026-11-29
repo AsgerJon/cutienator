@@ -8,6 +8,10 @@
     "ritual_ZN3QV47Runtime18DeleteName_NoThrow4callEPNS_15ExecutionEngineEi": [
       "unsigned int", "address", "int"
     ],
-    "ritual_ZN3QV47Runtime18DeleteName_NoThrowD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime18DeleteName_NoThrowD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime18DeleteName_NoThrowC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime18DeleteName_NoThrowC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

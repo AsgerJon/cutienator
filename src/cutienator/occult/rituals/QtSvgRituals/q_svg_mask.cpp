@@ -166,3 +166,33 @@ extern "C" Q_DECL_EXPORT
 QSvgNode::Type ritual_own_ZNK8QSvgMask4typeEv(const QSvgMask *self) {
   return self->QSvgMask::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSvgRectF QSvgMask::m_rect
+extern "C" Q_DECL_EXPORT
+QSvgRectF *ritual_get_8QSvgMask6m_rect(QSvgMask *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QSvgRectF QSvgMask::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgMask6m_rect(QSvgMask *self, const QSvgRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QtSvg::UnitTypes QSvgMask::m_contentUnits
+extern "C" Q_DECL_EXPORT
+QtSvg::UnitTypes ritual_get_8QSvgMask14m_contentUnits(QSvgMask *self) {
+  return self->m_contentUnits;
+}
+
+//  writes the data member QtSvg::UnitTypes QSvgMask::m_contentUnits
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgMask14m_contentUnits(
+    QSvgMask *self,
+    QtSvg::UnitTypes value) {
+  self->m_contentUnits = value;
+}

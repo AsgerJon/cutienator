@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,7 +36,9 @@ class QProximityReadingPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QProximityReadingPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QProximityReadingPrivate that Python can read are attributes, 1 in all:
+  'close'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +83,12 @@ class QProximityReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QProximityReadingPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  close = Field()
 
   #  Virtual Variables
 
@@ -85,9 +96,28 @@ class QProximityReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @close.GET
+  def _getClose(self) -> bool:
+    """
+    Reads Qt's data member 'bool QProximityReadingPrivate::close'.
+    """
+    #  reads the data member bool QProximityReadingPrivate::close
+    return self.uglySide.call('ritual_get_24QProximityReadingPrivate5close')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @close.SET
+  def _setClose(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QProximityReadingPrivate::close'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('close', value, bool)
+    #  writes the data member bool QProximityReadingPrivate::close
+    self.uglySide.call('ritual_set_24QProximityReadingPrivate5close', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +126,18 @@ class QProximityReadingPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QProximityReadingPrivate:
+    """
+    Gives a new QProximityReadingPrivate made by Qt's copy constructor: a C++
+    QProximityReadingPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QProximityReadingPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QProximityReadingPrivate:
+    """As '__copy__': C++ copies a QProximityReadingPrivate whole."""
+    return QProximityReadingPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +156,29 @@ class QProximityReadingPrivate(CuteMixin, metaclass=MetaCute):
     #  QProximityReadingPrivate::QProximityReadingPrivate()
     self._noteCreation(QProximityReadingPrivate, lambda: Rituals.call(
         'ritual_ZN24QProximityReadingPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QProximityReadingPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QProximityReadingPrivate::QProximityReadingPrivate(const
+    QProximityReadingPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qproximityreadingprivate.html
+
+    Parameters
+    ----------
+
+    other : QProximityReadingPrivate
+      Passed on as a value: Qt reads the C++ QProximityReadingPrivate, which
+      stays Python's own.
+    """
+    #  QProximityReadingPrivate::QProximityReadingPrivate(const
+    #      QProximityReadingPrivate &other)
+    self._noteCreation(QProximityReadingPrivate, lambda: Rituals.call(
+        'ritual_ZN24QProximityReadingPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

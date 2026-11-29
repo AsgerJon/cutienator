@@ -15,14 +15,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -43,10 +45,14 @@ class QChangeArbiter(QObject):
   -----------
 
   Every function of Qt's Qt3DCore::QChangeArbiter that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr',
+  Python can call so far, 10 names in all: 'metaObject', 'tr',
   'addDirtyFrontEndNode', 'addDirtyEntityComponentNodes',
-  'removeDirtyFrontEndNode', 'setScene', 'scene', 'receivedChange'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'removeDirtyFrontEndNode', 'takeDirtyFrontEndNodes',
+  'takeDirtyEntityComponentNodes', 'setScene', 'scene', 'receivedChange'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DCore::QChangeArbiter that Python can read are attributes, 3 in all:
+  'm_scene', 'm_dirtyFrontEndNodes', 'm_dirtyEntityComponentNodeChanges'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,11 +63,6 @@ class QChangeArbiter(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QChangeArbiter::~QChangeArbiter()': the destructor:
     Python never removes a C++ Qt3DCore::QChangeArbiter.
-  - Qt's 'QList<QNode *> Qt3DCore::QChangeArbiter::takeDirtyFrontEndNodes()':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<ComponentRelationshipChange>
-    Qt3DCore::QChangeArbiter::takeDirtyEntityComponentNodes()': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -82,9 +83,6 @@ class QChangeArbiter(QObject):
   - Qt tells when it has removed the C++ Qt3DCore::QChangeArbiter. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DCore::QChangeArbiter that has no cute function yet,
-    'takeDirtyEntityComponentNodes', 'takeDirtyFrontEndNodes', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,12 +151,66 @@ class QChangeArbiter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QChangeArbiter, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_scene = Field()
+  m_dirtyFrontEndNodes = Field()
+  m_dirtyEntityComponentNodeChanges = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scene.GET
+  def _getM_scene(self) -> Optional[Qt3DCore.QScene]:
+    """
+    Reads Qt's data member 'Qt3DCore::QScene *
+    Qt3DCore::QChangeArbiter::m_scene'.
+    """
+    #  reads the data member QScene * Qt3DCore::QChangeArbiter::m_scene
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore14QChangeArbiter7m_scene',
+    )
+    return Qt3DCore.QScene._cuteAt(address)
+
+  @m_dirtyFrontEndNodes.GET
+  def _getM_dirtyFrontEndNodes(self) -> QList[Qt3DCore.QNode]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNode *>
+    Qt3DCore::QChangeArbiter::m_dirtyFrontEndNodes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DCore::QChangeArbiter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QNode *>
+    #      Qt3DCore::QChangeArbiter::m_dirtyFrontEndNodes
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore14QChangeArbiter20m_dirtyFrontEndNodes',
+    )
+    return QList[Qt3DCore.QNode]._cuteInside(address, self)
+
+  @m_dirtyEntityComponentNodeChanges.GET
+  def _getM_dirtyEntityComponentNodeChanges(
+      self,
+  ) -> QList[Qt3DCore.ComponentRelationshipChange]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::ComponentRelationshipChange>
+    Qt3DCore::QChangeArbiter::m_dirtyEntityComponentNodeChanges' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DCore::QChangeArbiter. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<ComponentRelationshipChange>
+    #      Qt3DCore::QChangeArbiter::m_dirtyEntityComponentNodeChanges
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore14QChangeArbiter33m_dirtyEntityComponentNodeCh'
+        'anges',
+    )
+    return QList[Qt3DCore.ComponentRelationshipChange]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -204,6 +256,63 @@ class QChangeArbiter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scene.SET
+  def _setM_scene(self, value: Qt3DCore.QScene) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QScene *
+    Qt3DCore::QChangeArbiter::m_scene'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QScene, NoneType)):
+      raise TypeException('m_scene', value, Qt3DCore.QScene, NoneType)
+    #  writes the data member QScene * Qt3DCore::QChangeArbiter::m_scene
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore14QChangeArbiter7m_scene',
+        self._addressOf(value),
+    )
+
+  @m_dirtyFrontEndNodes.SET
+  def _setM_dirtyFrontEndNodes(self, value: QList[Qt3DCore.QNode]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNode *>
+    Qt3DCore::QChangeArbiter::m_dirtyFrontEndNodes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNode](value)
+    if not isinstance(value, QList[Qt3DCore.QNode]):
+      raise TypeException(
+          'm_dirtyFrontEndNodes', value, QList[Qt3DCore.QNode])
+    #  writes the data member QList<QNode *>
+    #      Qt3DCore::QChangeArbiter::m_dirtyFrontEndNodes
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore14QChangeArbiter20m_dirtyFrontEndNodes',
+        self._valueOf(value),
+    )
+
+  @m_dirtyEntityComponentNodeChanges.SET
+  def _setM_dirtyEntityComponentNodeChanges(
+      self,
+      value: QList[Qt3DCore.ComponentRelationshipChange],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::ComponentRelationshipChange>
+    Qt3DCore::QChangeArbiter::m_dirtyEntityComponentNodeChanges'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.ComponentRelationshipChange](value)
+    if not isinstance(value, QList[Qt3DCore.ComponentRelationshipChange]):
+      raise TypeException(
+          'm_dirtyEntityComponentNodeChanges', value, QList[Qt3DCore.ComponentRelationshipChange])
+    #  writes the data member QList<ComponentRelationshipChange>
+    #      Qt3DCore::QChangeArbiter::m_dirtyEntityComponentNodeChanges
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore14QChangeArbiter33m_dirtyEntityComponentNodeCh'
+        'anges',
+        self._valueOf(value),
+    )
 
   @overload(WAIT['Qt3DCore.QScene'])
   @overload(NoneType)
@@ -387,6 +496,50 @@ class QChangeArbiter(QObject):
         self._addressOf(node),
     )
 
+  def takeDirtyFrontEndNodes(self) -> QList[Qt3DCore.QNode]:
+    """
+    Calls Qt's 'QList<QNode *>
+    Qt3DCore::QChangeArbiter::takeDirtyFrontEndNodes()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qchangearbiter.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNode]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QNode *> Qt3DCore::QChangeArbiter::takeDirtyFrontEndNodes()
+    address = self.uglySide.call(
+        'ritual_ZN8Qt3DCore14QChangeArbiter22takeDirtyFrontEndNodesEv',
+    )
+    return QList[Qt3DCore.QNode]._cuteOwning(address)
+
+  def takeDirtyEntityComponentNodes(
+      self,
+  ) -> QList[Qt3DCore.ComponentRelationshipChange]:
+    """
+    Calls Qt's 'QList<ComponentRelationshipChange>
+    Qt3DCore::QChangeArbiter::takeDirtyEntityComponentNodes()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qchangearbiter.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.ComponentRelationshipChange]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<ComponentRelationshipChange>
+    #      Qt3DCore::QChangeArbiter::takeDirtyEntityComponentNodes()
+    address = self.uglySide.call(
+        'ritual_ZN8Qt3DCore14QChangeArbiter29takeDirtyEntityComponentNodesE'
+        'v',
+    )
+    return QList[Qt3DCore.ComponentRelationshipChange]._cuteOwning(address)
+
   def receivedChange(self) -> None:
     """
     Calls Qt's 'void Qt3DCore::QChangeArbiter::receivedChange()'.
@@ -398,28 +551,3 @@ class QChangeArbiter(QObject):
     self.uglySide.call(
         'ritual_ZN8Qt3DCore14QChangeArbiter14receivedChangeEv',
     )
-
-  @staticmethod
-  def takeDirtyEntityComponentNodes(*__, **_) -> Never:
-    """
-    Qt's 'QList<ComponentRelationshipChange>
-    Qt3DCore::QChangeArbiter::takeDirtyEntityComponentNodes()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QChangeArbiter.takeDirtyEntityComponentNodes' has no "
-        "cute function yet. Qt's 'QList<ComponentRelationshipChange> "
-        "Qt3DCore::QChangeArbiter::takeDirtyEntityComponentNodes()': gives "
-        "a type Python has no way to take yet.")
-
-  @staticmethod
-  def takeDirtyFrontEndNodes(*__, **_) -> Never:
-    """
-    Qt's 'QList<QNode *> Qt3DCore::QChangeArbiter::takeDirtyFrontEndNodes()':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QChangeArbiter.takeDirtyFrontEndNodes' has no cute "
-        "function yet. Qt's 'QList<QNode *> "
-        "Qt3DCore::QChangeArbiter::takeDirtyFrontEndNodes()': gives a type "
-        "Python has no way to take yet.")

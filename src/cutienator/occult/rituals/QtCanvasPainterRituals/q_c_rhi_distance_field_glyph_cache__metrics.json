@@ -10,6 +10,34 @@
     ],
     "ritual_ZN28QCRhiDistanceFieldGlyphCache7MetricsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN28QCRhiDistanceFieldGlyphCache7MetricsC1Ev": ["address"],
+    "ritual_ZN28QCRhiDistanceFieldGlyphCache7MetricsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache7Metrics5width": [
+      "double", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache7Metrics5width": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache7Metrics6height": [
+      "double", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache7Metrics6height": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache7Metrics9baselineX": [
+      "double", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache7Metrics9baselineX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache7Metrics9baselineY": [
+      "double", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache7Metrics9baselineY": [
+      "nothing", "address", "double"
     ]
   }
 }

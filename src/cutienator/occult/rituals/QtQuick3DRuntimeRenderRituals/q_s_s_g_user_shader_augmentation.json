@@ -11,6 +11,94 @@
     "ritual_ZNK26QSSGUserShaderAugmentation19hasPropertyUniformsEv": [
       "bool", "address"
     ],
-    "ritual_ZN26QSSGUserShaderAugmentationD1Ev": ["nothing", "address"]
+    "ritual_ZN26QSSGUserShaderAugmentationD1Ev": ["nothing", "address"],
+    "ritual_ZN26QSSGUserShaderAugmentationC1Ev": ["address"],
+    "ritual_ZN26QSSGUserShaderAugmentationC1ERKS_": ["address", "address"],
+    "ritual_get_26QSSGUserShaderAugmentation8preamble": [
+      "address", "address"
+    ],
+    "ritual_set_26QSSGUserShaderAugmentation8preamble": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation4body": ["address", "address"],
+    "ritual_set_26QSSGUserShaderAugmentation4body": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation14needsBaseColor": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGUserShaderAugmentation14needsBaseColor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation14needsRoughness": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGUserShaderAugmentation14needsRoughness": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation14needsMetalness": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGUserShaderAugmentation14needsMetalness": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation17needsDiffuseLight": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGUserShaderAugmentation17needsDiffuseLight": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation18needsSpecularLight": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGUserShaderAugmentation18needsSpecularLight": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation18needsEmissiveLight": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGUserShaderAugmentation18needsEmissiveLight": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation16needsWorldNormal": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGUserShaderAugmentation16needsWorldNormal": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation17needsWorldTangent": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGUserShaderAugmentation17needsWorldTangent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation18needsWorldBinormal": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGUserShaderAugmentation18needsWorldBinormal": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation7needsF0": ["bool", "address"],
+    "ritual_set_26QSSGUserShaderAugmentation7needsF0": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation8needsF90": ["bool", "address"],
+    "ritual_set_26QSSGUserShaderAugmentation8needsF90": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation7outputs": ["address", "address"],
+    "ritual_set_26QSSGUserShaderAugmentation7outputs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation16propertyUniforms": [
+      "address", "address"
+    ],
+    "ritual_set_26QSSGUserShaderAugmentation16propertyUniforms": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSSGUserShaderAugmentation7defines": ["address", "address"],
+    "ritual_set_26QSSGUserShaderAugmentation7defines": [
+      "nothing", "address", "address"
+    ]
   }
 }

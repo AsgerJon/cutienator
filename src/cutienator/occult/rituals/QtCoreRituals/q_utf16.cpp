@@ -40,3 +40,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QUtf16D1Ev(QUtf16 *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QUtf16::QUtf16()
+extern "C" Q_DECL_EXPORT
+QUtf16 *ritual_ZN6QUtf16C1Ev() {
+  return new QUtf16();
+}
+
+//  QUtf16::QUtf16(const QUtf16 &other)
+extern "C" Q_DECL_EXPORT
+QUtf16 *ritual_ZN6QUtf16C1ERKS_(const QUtf16 *other) {
+  return new QUtf16(*other);
+}

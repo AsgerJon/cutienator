@@ -19,6 +19,12 @@
     "ritual_take_QPlatformSurfaceEvent": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK21QPlatformSurfaceEvent5cloneEv": ["address", "address"]
+    "ritual_own_ZNK21QPlatformSurfaceEvent5cloneEv": ["address", "address"],
+    "ritual_get_21QPlatformSurfaceEvent18m_surfaceEventType": [
+      "int", "address"
+    ],
+    "ritual_set_21QPlatformSurfaceEvent18m_surfaceEventType": [
+      "nothing", "address", "int"
+    ]
   }
 }

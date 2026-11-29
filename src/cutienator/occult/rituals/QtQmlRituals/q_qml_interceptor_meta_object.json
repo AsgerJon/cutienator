@@ -47,6 +47,17 @@
     ],
     "ritual_own_ZN25QQmlInterceptorMetaObject19toDynamicMetaObjectEP7QObject": [
       "address", "address", "address"
+    ],
+    "ritual_ZN25QQmlInterceptorMetaObjectC1ERKS_": ["address", "address"],
+    "ritual_get_25QQmlInterceptorMetaObject5cache": ["address", "address"],
+    "ritual_set_25QQmlInterceptorMetaObject5cache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQmlInterceptorMetaObject12interceptors": [
+      "address", "address"
+    ],
+    "ritual_set_25QQmlInterceptorMetaObject12interceptors": [
+      "nothing", "address", "address"
     ]
   }
 }

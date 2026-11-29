@@ -270,3 +270,41 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST23PostDecrementExpression18last
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::PostDecrementExpression::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::PostDecrementExpression::base
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST23PostDecrementExpression4base(
+    QQmlJS::AST::PostDecrementExpression *self) {
+  return self->base;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::PostDecrementExpression::base
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST23PostDecrementExpression4base(
+    QQmlJS::AST::PostDecrementExpression *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->base = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::PostDecrementExpression::decrementToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST23PostDecrementExpression14decrementToken(
+    QQmlJS::AST::PostDecrementExpression *self) {
+  return &self->decrementToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::PostDecrementExpression::decrementToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST23PostDecrementExpression14decrementToken(
+    QQmlJS::AST::PostDecrementExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->decrementToken = *value;
+}

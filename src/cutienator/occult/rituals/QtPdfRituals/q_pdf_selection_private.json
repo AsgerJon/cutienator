@@ -9,6 +9,25 @@
     "ritual_ZN20QPdfSelectionPrivateC1ERK7QString5QListI9QPolygonFE6QRectFii": [
       "address", "text", "address", "address", "int", "int"
     ],
-    "ritual_ZN20QPdfSelectionPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN20QPdfSelectionPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN20QPdfSelectionPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_20QPdfSelectionPrivate4text": ["text", "address"],
+    "ritual_set_20QPdfSelectionPrivate4text": ["nothing", "address", "text"],
+    "ritual_get_20QPdfSelectionPrivate6bounds": ["address", "address"],
+    "ritual_set_20QPdfSelectionPrivate6bounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPdfSelectionPrivate12boundingRect": ["address", "address"],
+    "ritual_set_20QPdfSelectionPrivate12boundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPdfSelectionPrivate10startIndex": ["int", "address"],
+    "ritual_set_20QPdfSelectionPrivate10startIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QPdfSelectionPrivate8endIndex": ["int", "address"],
+    "ritual_set_20QPdfSelectionPrivate8endIndex": [
+      "nothing", "address", "int"
+    ]
   }
 }

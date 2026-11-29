@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -44,6 +46,9 @@ class StringLiteral(QQmlJS.AST.LeftHandSideExpression):
   Every function of Qt's QQmlJS::AST::StringLiteral that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::StringLiteral that Python can read
+  are attributes, 2 in all: 'value', 'literalToken'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +94,42 @@ class StringLiteral(QQmlJS.AST.LeftHandSideExpression):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::StringLiteral, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  value = Field()
+  literalToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @value.GET
+  def _getValue(self) -> str:
+    """
+    Reads Qt's data member 'QStringView QQmlJS::AST::StringLiteral::value'.
+    """
+    #  reads the data member QStringView QQmlJS::AST::StringLiteral::value
+    return self.uglySide.call('ritual_get_6QQmlJS3AST13StringLiteral5value')
+
+  @literalToken.GET
+  def _getLiteralToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::StringLiteral::literalToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::StringLiteral. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::StringLiteral::literalToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST13StringLiteral12literalToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -145,6 +180,33 @@ class StringLiteral(QQmlJS.AST.LeftHandSideExpression):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @value.SET
+  def _setValue(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView QQmlJS::AST::StringLiteral::value'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('value', value, str)
+    #  writes the data member QStringView QQmlJS::AST::StringLiteral::value
+    self.uglySide.call('ritual_set_6QQmlJS3AST13StringLiteral5value', value)
+
+  @literalToken.SET
+  def _setLiteralToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::StringLiteral::literalToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('literalToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::StringLiteral::literalToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST13StringLiteral12literalToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

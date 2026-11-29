@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QDomNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -59,7 +62,11 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
   'isElement', 'isEntityReference', 'isText', 'isEntity', 'isNotation',
   'isProcessingInstruction', 'isCharacterData', 'isComment', 'nodeType',
   'saveSubTree', 'save', 'afterSave', 'setLocation'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's QDomNodePrivate
+  that Python can read are attributes, 14 in all: 'ref', 'prev', 'next',
+  'ownerNode', 'first', 'last', 'name', 'value', 'prefix', 'namespaceURI',
+  'createdWithDom1Interface', 'hasParent', 'lineNumber', 'columnNumber'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -201,12 +208,155 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDomNodePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ref = Field()
+  prev = Field()
+  next = Field()
+  ownerNode = Field()
+  first = Field()
+  last = Field()
+  name = Field()
+  value = Field()
+  prefix = Field()
+  namespaceURI = Field()
+  createdWithDom1Interface = Field()
+  hasParent = Field()
+  lineNumber = Field()
+  columnNumber = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QDomNodePrivate::ref' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QDomNodePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QAtomicInt QDomNodePrivate::ref
+    address = self.uglySide.call('ritual_get_15QDomNodePrivate3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @prev.GET
+  def _getPrev(self) -> Optional[QDomNodePrivate]:
+    """
+    Reads Qt's data member 'QDomNodePrivate * QDomNodePrivate::prev'.
+    """
+    #  reads the data member QDomNodePrivate * QDomNodePrivate::prev
+    address = self.uglySide.call('ritual_get_15QDomNodePrivate4prev')
+    return QDomNodePrivate._cuteAt(address)
+
+  @next.GET
+  def _getNext(self) -> Optional[QDomNodePrivate]:
+    """
+    Reads Qt's data member 'QDomNodePrivate * QDomNodePrivate::next'.
+    """
+    #  reads the data member QDomNodePrivate * QDomNodePrivate::next
+    address = self.uglySide.call('ritual_get_15QDomNodePrivate4next')
+    return QDomNodePrivate._cuteAt(address)
+
+  @ownerNode.GET
+  def _getOwnerNode(self) -> Optional[QDomNodePrivate]:
+    """
+    Reads Qt's data member 'QDomNodePrivate * QDomNodePrivate::ownerNode'.
+    """
+    #  reads the data member QDomNodePrivate * QDomNodePrivate::ownerNode
+    address = self.uglySide.call('ritual_get_15QDomNodePrivate9ownerNode')
+    return QDomNodePrivate._cuteAt(address)
+
+  @first.GET
+  def _getFirst(self) -> Optional[QDomNodePrivate]:
+    """
+    Reads Qt's data member 'QDomNodePrivate * QDomNodePrivate::first'.
+    """
+    #  reads the data member QDomNodePrivate * QDomNodePrivate::first
+    address = self.uglySide.call('ritual_get_15QDomNodePrivate5first')
+    return QDomNodePrivate._cuteAt(address)
+
+  @last.GET
+  def _getLast(self) -> Optional[QDomNodePrivate]:
+    """
+    Reads Qt's data member 'QDomNodePrivate * QDomNodePrivate::last'.
+    """
+    #  reads the data member QDomNodePrivate * QDomNodePrivate::last
+    address = self.uglySide.call('ritual_get_15QDomNodePrivate4last')
+    return QDomNodePrivate._cuteAt(address)
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QDomNodePrivate::name'.
+    """
+    #  reads the data member QString QDomNodePrivate::name
+    return self.uglySide.call('ritual_get_15QDomNodePrivate4name')
+
+  @value.GET
+  def _getValue(self) -> str:
+    """
+    Reads Qt's data member 'QString QDomNodePrivate::value'.
+    """
+    #  reads the data member QString QDomNodePrivate::value
+    return self.uglySide.call('ritual_get_15QDomNodePrivate5value')
+
+  @prefix.GET
+  def _getPrefix(self) -> str:
+    """
+    Reads Qt's data member 'QString QDomNodePrivate::prefix'.
+    """
+    #  reads the data member QString QDomNodePrivate::prefix
+    return self.uglySide.call('ritual_get_15QDomNodePrivate6prefix')
+
+  @namespaceURI.GET
+  def _getNamespaceURI(self) -> str:
+    """
+    Reads Qt's data member 'QString QDomNodePrivate::namespaceURI'.
+    """
+    #  reads the data member QString QDomNodePrivate::namespaceURI
+    return self.uglySide.call('ritual_get_15QDomNodePrivate12namespaceURI')
+
+  @createdWithDom1Interface.GET
+  def _getCreatedWithDom1Interface(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDomNodePrivate::createdWithDom1Interface'.
+    """
+    #  reads the data member bool QDomNodePrivate::createdWithDom1Interface
+    return self.uglySide.call(
+        'ritual_get_15QDomNodePrivate24createdWithDom1Interface',
+    )
+
+  @hasParent.GET
+  def _getHasParent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDomNodePrivate::hasParent'.
+    """
+    #  reads the data member bool QDomNodePrivate::hasParent
+    return self.uglySide.call('ritual_get_15QDomNodePrivate9hasParent')
+
+  @lineNumber.GET
+  def _getLineNumber(self) -> int:
+    """
+    Reads Qt's data member 'int QDomNodePrivate::lineNumber'.
+    """
+    #  reads the data member int QDomNodePrivate::lineNumber
+    return self.uglySide.call('ritual_get_15QDomNodePrivate10lineNumber')
+
+  @columnNumber.GET
+  def _getColumnNumber(self) -> int:
+    """
+    Reads Qt's data member 'int QDomNodePrivate::columnNumber'.
+    """
+    #  reads the data member int QDomNodePrivate::columnNumber
+    return self.uglySide.call('ritual_get_15QDomNodePrivate12columnNumber')
 
   def nodeName(self) -> str:
     """
@@ -414,6 +564,175 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QDomNodePrivate::ref'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QDomNodePrivate::ref
+    self.uglySide.call(
+        'ritual_set_15QDomNodePrivate3ref', self._valueOf(value),
+    )
+
+  @prev.SET
+  def _setPrev(self, value: QDomNodePrivate) -> None:
+    """
+    Writes Qt's data member 'QDomNodePrivate * QDomNodePrivate::prev'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QDomNodePrivate, NoneType)):
+      raise TypeException('prev', value, QDomNodePrivate, NoneType)
+    #  writes the data member QDomNodePrivate * QDomNodePrivate::prev
+    self.uglySide.call(
+        'ritual_set_15QDomNodePrivate4prev', self._addressOf(value),
+    )
+
+  @next.SET
+  def _setNext(self, value: QDomNodePrivate) -> None:
+    """
+    Writes Qt's data member 'QDomNodePrivate * QDomNodePrivate::next'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QDomNodePrivate, NoneType)):
+      raise TypeException('next', value, QDomNodePrivate, NoneType)
+    #  writes the data member QDomNodePrivate * QDomNodePrivate::next
+    self.uglySide.call(
+        'ritual_set_15QDomNodePrivate4next', self._addressOf(value),
+    )
+
+  @ownerNode.SET
+  def _setOwnerNode(self, value: QDomNodePrivate) -> None:
+    """
+    Writes Qt's data member 'QDomNodePrivate * QDomNodePrivate::ownerNode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QDomNodePrivate, NoneType)):
+      raise TypeException('ownerNode', value, QDomNodePrivate, NoneType)
+    #  writes the data member QDomNodePrivate * QDomNodePrivate::ownerNode
+    self.uglySide.call(
+        'ritual_set_15QDomNodePrivate9ownerNode', self._addressOf(value),
+    )
+
+  @first.SET
+  def _setFirst(self, value: QDomNodePrivate) -> None:
+    """
+    Writes Qt's data member 'QDomNodePrivate * QDomNodePrivate::first'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QDomNodePrivate, NoneType)):
+      raise TypeException('first', value, QDomNodePrivate, NoneType)
+    #  writes the data member QDomNodePrivate * QDomNodePrivate::first
+    self.uglySide.call(
+        'ritual_set_15QDomNodePrivate5first', self._addressOf(value),
+    )
+
+  @last.SET
+  def _setLast(self, value: QDomNodePrivate) -> None:
+    """
+    Writes Qt's data member 'QDomNodePrivate * QDomNodePrivate::last'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QDomNodePrivate, NoneType)):
+      raise TypeException('last', value, QDomNodePrivate, NoneType)
+    #  writes the data member QDomNodePrivate * QDomNodePrivate::last
+    self.uglySide.call(
+        'ritual_set_15QDomNodePrivate4last', self._addressOf(value),
+    )
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDomNodePrivate::name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QDomNodePrivate::name
+    self.uglySide.call('ritual_set_15QDomNodePrivate4name', value)
+
+  @value.SET
+  def _setValue(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDomNodePrivate::value'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('value', value, str)
+    #  writes the data member QString QDomNodePrivate::value
+    self.uglySide.call('ritual_set_15QDomNodePrivate5value', value)
+
+  @prefix.SET
+  def _setPrefix(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDomNodePrivate::prefix'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('prefix', value, str)
+    #  writes the data member QString QDomNodePrivate::prefix
+    self.uglySide.call('ritual_set_15QDomNodePrivate6prefix', value)
+
+  @namespaceURI.SET
+  def _setNamespaceURI(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDomNodePrivate::namespaceURI'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('namespaceURI', value, str)
+    #  writes the data member QString QDomNodePrivate::namespaceURI
+    self.uglySide.call('ritual_set_15QDomNodePrivate12namespaceURI', value)
+
+  @createdWithDom1Interface.SET
+  def _setCreatedWithDom1Interface(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDomNodePrivate::createdWithDom1Interface'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('createdWithDom1Interface', value, bool)
+    #  writes the data member bool QDomNodePrivate::createdWithDom1Interface
+    self.uglySide.call(
+        'ritual_set_15QDomNodePrivate24createdWithDom1Interface', value,
+    )
+
+  @hasParent.SET
+  def _setHasParent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDomNodePrivate::hasParent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasParent', value, bool)
+    #  writes the data member bool QDomNodePrivate::hasParent
+    self.uglySide.call('ritual_set_15QDomNodePrivate9hasParent', value)
+
+  @lineNumber.SET
+  def _setLineNumber(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDomNodePrivate::lineNumber'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lineNumber', value, int)
+    #  writes the data member int QDomNodePrivate::lineNumber
+    self.uglySide.call('ritual_set_15QDomNodePrivate10lineNumber', value)
+
+  @columnNumber.SET
+  def _setColumnNumber(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDomNodePrivate::columnNumber'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('columnNumber', value, int)
+    #  writes the data member int QDomNodePrivate::columnNumber
+    self.uglySide.call('ritual_set_15QDomNodePrivate12columnNumber', value)
+
   @overload(str)
   def setNodeValue(self, v: str) -> None:
     """
@@ -517,6 +836,18 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomNodePrivate:
+    """
+    Gives a new QDomNodePrivate made by Qt's copy constructor: a C++
+    QDomNodePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDomNodePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomNodePrivate:
+    """As '__copy__': C++ copies a QDomNodePrivate whole."""
+    return QDomNodePrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -582,6 +913,27 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
     #  QDomNodePrivate::QDomNodePrivate(QDomNodePrivate *n, bool deep)
     self._noteCreation(QDomNodePrivate, lambda: Rituals.call(
         'ritual_ZN15QDomNodePrivateC1EPS_b', self._addressOf(n), deep,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDomNodePrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QDomNodePrivate::QDomNodePrivate(const
+    QDomNodePrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdomnodeprivate.html#QDomNodePrivate
+
+    Parameters
+    ----------
+
+    other : QDomNodePrivate
+      Passed on as a value: Qt reads the C++ QDomNodePrivate, which stays
+      Python's own.
+    """
+    #  QDomNodePrivate::QDomNodePrivate(const QDomNodePrivate &other)
+    self._noteCreation(QDomNodePrivate, lambda: Rituals.call(
+        'ritual_ZN15QDomNodePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -994,3 +1346,16 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK15QDomNodePrivate9afterSaveER11QTextStreamii',
         self._addressOf(s), depth, indent,
     )
+
+
+#  Qt's 'QList<QDomNodePrivate *>': the list of QDomNodePrivate, which
+#  'QList[QDomNodePrivate]' gives. It is made here, so that there is one as
+#  soon as there can be a QDomNodePrivate.
+QList.createKind(
+    QDomNodePrivate, 'address',
+    make='ritual_list_make_QDomNodePrivate_ptr',
+    add='ritual_list_add_QDomNodePrivate_ptr',
+    size='ritual_list_size_QDomNodePrivate_ptr',
+    at='ritual_list_at_QDomNodePrivate_ptr',
+    drop='ritual_list_drop_QDomNodePrivate_ptr',
+)

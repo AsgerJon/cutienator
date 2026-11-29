@@ -268,3 +268,168 @@ void ritual_ZN3QV48Compiler15JSUnitGeneratorD1Ev(
     QV4::Compiler::JSUnitGenerator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  QV4::Compiler::JSUnitGenerator::JSUnitGenerator(const
+//      QV4::Compiler::JSUnitGenerator &other)
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::JSUnitGenerator *ritual_ZN3QV48Compiler15JSUnitGeneratorC1ERKS1_(
+    const QV4::Compiler::JSUnitGenerator *other) {
+  return new QV4::Compiler::JSUnitGenerator(*other);
+}
+
+//  reads the data member StringTableGenerator
+//      QV4::Compiler::JSUnitGenerator::stringTable
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::StringTableGenerator *ritual_get_3QV48Compiler15JSUnitGenerator11stringTable(
+    QV4::Compiler::JSUnitGenerator *self) {
+  return &self->stringTable;
+}
+
+//  writes the data member StringTableGenerator
+//      QV4::Compiler::JSUnitGenerator::stringTable
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler15JSUnitGenerator11stringTable(
+    QV4::Compiler::JSUnitGenerator *self,
+    const QV4::Compiler::StringTableGenerator *value) {
+  self->stringTable = *value;
+}
+
+//  reads the data member QString
+//      QV4::Compiler::JSUnitGenerator::codeGeneratorName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_3QV48Compiler15JSUnitGenerator17codeGeneratorName(
+    QV4::Compiler::JSUnitGenerator *self) {
+  return new QString(self->codeGeneratorName);
+}
+
+//  writes the data member QString
+//      QV4::Compiler::JSUnitGenerator::codeGeneratorName
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler15JSUnitGenerator17codeGeneratorName(
+    QV4::Compiler::JSUnitGenerator *self,
+    const QString *value) {
+  self->codeGeneratorName = *value;
+}
+
+//  reads the data member Module * QV4::Compiler::JSUnitGenerator::module
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Module *ritual_get_3QV48Compiler15JSUnitGenerator6module(
+    QV4::Compiler::JSUnitGenerator *self) {
+  return self->module;
+}
+
+//  writes the data member Module * QV4::Compiler::JSUnitGenerator::module
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler15JSUnitGenerator6module(
+    QV4::Compiler::JSUnitGenerator *self,
+    QV4::Compiler::Module *value) {
+  self->module = value;
+}
+
+//  reads the data member QList<CompiledData::Lookup>
+//      QV4::Compiler::JSUnitGenerator::lookups
+extern "C" Q_DECL_EXPORT
+QList<QV4::CompiledData::Lookup> *ritual_get_3QV48Compiler15JSUnitGenerator7lookups(
+    QV4::Compiler::JSUnitGenerator *self) {
+  return &self->lookups;
+}
+
+//  writes the data member QList<CompiledData::Lookup>
+//      QV4::Compiler::JSUnitGenerator::lookups
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler15JSUnitGenerator7lookups(
+    QV4::Compiler::JSUnitGenerator *self,
+    const QList<QV4::CompiledData::Lookup> *value) {
+  self->lookups = *value;
+}
+
+//  reads the data member QList<CompiledData::RegExp>
+//      QV4::Compiler::JSUnitGenerator::regexps
+extern "C" Q_DECL_EXPORT
+QList<QV4::CompiledData::RegExp> *ritual_get_3QV48Compiler15JSUnitGenerator7regexps(
+    QV4::Compiler::JSUnitGenerator *self) {
+  return &self->regexps;
+}
+
+//  writes the data member QList<CompiledData::RegExp>
+//      QV4::Compiler::JSUnitGenerator::regexps
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler15JSUnitGenerator7regexps(
+    QV4::Compiler::JSUnitGenerator *self,
+    const QList<QV4::CompiledData::RegExp> *value) {
+  self->regexps = *value;
+}
+
+//  reads the data member QList<ReturnedValue>
+//      QV4::Compiler::JSUnitGenerator::constants
+extern "C" Q_DECL_EXPORT
+QList<unsigned long long> *ritual_get_3QV48Compiler15JSUnitGenerator9constants(
+    QV4::Compiler::JSUnitGenerator *self) {
+  return &self->constants;
+}
+
+//  writes the data member QList<ReturnedValue>
+//      QV4::Compiler::JSUnitGenerator::constants
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler15JSUnitGenerator9constants(
+    QV4::Compiler::JSUnitGenerator *self,
+    const QList<unsigned long long> *value) {
+  self->constants = *value;
+}
+
+//  reads the data member QByteArray
+//      QV4::Compiler::JSUnitGenerator::jsClassData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_3QV48Compiler15JSUnitGenerator11jsClassData(
+    QV4::Compiler::JSUnitGenerator *self) {
+  return &self->jsClassData;
+}
+
+//  writes the data member QByteArray
+//      QV4::Compiler::JSUnitGenerator::jsClassData
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler15JSUnitGenerator11jsClassData(
+    QV4::Compiler::JSUnitGenerator *self,
+    const QByteArray *value) {
+  self->jsClassData = *value;
+}
+
+//  reads the data member QList<int>
+//      QV4::Compiler::JSUnitGenerator::jsClassOffsets
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_3QV48Compiler15JSUnitGenerator14jsClassOffsets(
+    QV4::Compiler::JSUnitGenerator *self) {
+  return &self->jsClassOffsets;
+}
+
+//  writes the data member QList<int>
+//      QV4::Compiler::JSUnitGenerator::jsClassOffsets
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler15JSUnitGenerator14jsClassOffsets(
+    QV4::Compiler::JSUnitGenerator *self,
+    const QList<int> *value) {
+  self->jsClassOffsets = *value;
+}
+
+//  reads the data member QList<CompiledData::TranslationData>
+//      QV4::Compiler::JSUnitGenerator::translations
+extern "C" Q_DECL_EXPORT
+QList<QV4::CompiledData::TranslationData> *ritual_get_3QV48Compiler15JSUnitGenerator12translations(
+    QV4::Compiler::JSUnitGenerator *self) {
+  return &self->translations;
+}
+
+//  writes the data member QList<CompiledData::TranslationData>
+//      QV4::Compiler::JSUnitGenerator::translations
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler15JSUnitGenerator12translations(
+    QV4::Compiler::JSUnitGenerator *self,
+    const QList<QV4::CompiledData::TranslationData> *value) {
+  self->translations = *value;
+}

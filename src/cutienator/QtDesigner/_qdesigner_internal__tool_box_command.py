@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +55,10 @@ class ToolBoxCommand(qdesigner_internal.QDesignerFormWindowCommand):
 
   Every function of Qt's qdesigner_internal::ToolBoxCommand that has a ritual
   and that Python can call so far, 3 names in all: 'init', 'removePage',
-  'addPage'. It can be made from Python, in 1 way; see '__init__'.
+  'addPage'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's qdesigner_internal::ToolBoxCommand that Python can read are
+  attributes, 3 in all: 'm_index', 'm_itemText', 'm_itemIcon'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +102,14 @@ class ToolBoxCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ToolBoxCommand, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_index = Field()
+  m_itemText = Field()
+  m_itemIcon = Field()
 
   #  Virtual Variables
 
@@ -104,9 +117,94 @@ class ToolBoxCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int qdesigner_internal::ToolBoxCommand::m_index'.
+    """
+    #  reads the data member int qdesigner_internal::ToolBoxCommand::m_index
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ToolBoxCommand7m_index',
+    )
+
+  @m_itemText.GET
+  def _getM_itemText(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::ToolBoxCommand::m_itemText'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::ToolBoxCommand::m_itemText
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ToolBoxCommand10m_itemText',
+    )
+
+  @m_itemIcon.GET
+  def _getM_itemIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon
+    qdesigner_internal::ToolBoxCommand::m_itemIcon' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::ToolBoxCommand. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QIcon
+    #      qdesigner_internal::ToolBoxCommand::m_itemIcon
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ToolBoxCommand10m_itemIcon',
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    qdesigner_internal::ToolBoxCommand::m_index'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int qdesigner_internal::ToolBoxCommand::m_index
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14ToolBoxCommand7m_index', value,
+    )
+
+  @m_itemText.SET
+  def _setM_itemText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::ToolBoxCommand::m_itemText'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_itemText', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::ToolBoxCommand::m_itemText
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14ToolBoxCommand10m_itemText', value,
+    )
+
+  @m_itemIcon.SET
+  def _setM_itemIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon
+    qdesigner_internal::ToolBoxCommand::m_itemIcon'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('m_itemIcon', value, QIcon)
+    #  writes the data member QIcon
+    #      qdesigner_internal::ToolBoxCommand::m_itemIcon
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14ToolBoxCommand10m_itemIcon',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -91,3 +91,47 @@ QAccessibilityHintsPrivate *ritual_ZN26QAccessibilityHintsPrivate3getEP19QAccess
     QAccessibilityHints *q) {
   return QAccessibilityHintsPrivate::get(q);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAccessibilityHintsPrivate::QAccessibilityHintsPrivate()
+extern "C" Q_DECL_EXPORT
+QAccessibilityHintsPrivate *ritual_ZN26QAccessibilityHintsPrivateC1Ev() {
+  return new QAccessibilityHintsPrivate();
+}
+
+//  reads the data member Qt::ContrastPreference
+//      QAccessibilityHintsPrivate::m_contrastPreference
+extern "C" Q_DECL_EXPORT
+Qt::ContrastPreference ritual_get_26QAccessibilityHintsPrivate20m_contrastPreference(
+    QAccessibilityHintsPrivate *self) {
+  return self->m_contrastPreference;
+}
+
+//  writes the data member Qt::ContrastPreference
+//      QAccessibilityHintsPrivate::m_contrastPreference
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAccessibilityHintsPrivate20m_contrastPreference(
+    QAccessibilityHintsPrivate *self,
+    Qt::ContrastPreference value) {
+  self->m_contrastPreference = value;
+}
+
+//  reads the data member Qt::MotionPreference
+//      QAccessibilityHintsPrivate::m_motionPreference
+extern "C" Q_DECL_EXPORT
+Qt::MotionPreference ritual_get_26QAccessibilityHintsPrivate18m_motionPreference(
+    QAccessibilityHintsPrivate *self) {
+  return self->m_motionPreference;
+}
+
+//  writes the data member Qt::MotionPreference
+//      QAccessibilityHintsPrivate::m_motionPreference
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAccessibilityHintsPrivate18m_motionPreference(
+    QAccessibilityHintsPrivate *self,
+    Qt::MotionPreference value) {
+  self->m_motionPreference = value;
+}

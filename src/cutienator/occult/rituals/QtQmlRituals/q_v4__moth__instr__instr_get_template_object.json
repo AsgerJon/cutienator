@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN3QV44Moth5Instr23instr_GetTemplateObjectD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Moth5Instr23instr_GetTemplateObjectC1Ev": ["address"],
+    "ritual_ZN3QV44Moth5Instr23instr_GetTemplateObjectC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr23instr_GetTemplateObject5index": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr23instr_GetTemplateObject5index": [
+      "nothing", "address", "int"
     ]
   }
 }

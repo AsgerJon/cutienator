@@ -14,13 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from . import QSSGRenderImage, QSSGRenderImageTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -28,6 +33,10 @@ else:
   #  see 'WAIT'.
   QSSGRenderImage = WAIT['QSSGRenderImage']
   QSSGRenderImageTexture = WAIT['QSSGRenderImageTexture']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRenderableImage(CuteMixin, metaclass=MetaCute):
@@ -43,7 +52,9 @@ class QSSGRenderableImage(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGRenderableImage yet. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QSSGRenderableImage that
+  Python can read are attributes, 4 in all: 'm_imageNode', 'm_texture',
+  'm_nextImage', 'm_mapType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,6 +129,15 @@ class QSSGRenderableImage(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderableImage, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_imageNode = Field()
+  m_texture = Field()
+  m_nextImage = Field()
+  m_mapType = Field()
 
   #  Virtual Variables
 
@@ -125,9 +145,110 @@ class QSSGRenderableImage(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_imageNode.GET
+  def _getM_imageNode(self) -> Optional[QSSGRenderImage]:
+    """
+    Reads Qt's data member 'const QSSGRenderImage &
+    QSSGRenderableImage::m_imageNode'.
+    """
+    #  reads the data member const QSSGRenderImage &
+    #      QSSGRenderableImage::m_imageNode
+    address = self.uglySide.call(
+        'ritual_get_19QSSGRenderableImage11m_imageNode',
+    )
+    from . import QSSGRenderImage
+    return QSSGRenderImage._cuteAt(address)
+
+  @m_texture.GET
+  def _getM_texture(self) -> QSSGRenderImageTexture:
+    """
+    Reads Qt's data member 'QSSGRenderImageTexture
+    QSSGRenderableImage::m_texture' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGRenderableImage. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRenderImageTexture
+    #      QSSGRenderableImage::m_texture
+    address = self.uglySide.call(
+        'ritual_get_19QSSGRenderableImage9m_texture',
+    )
+    from . import QSSGRenderImageTexture
+    return QSSGRenderImageTexture._cuteInside(address, self)
+
+  @m_nextImage.GET
+  def _getM_nextImage(self) -> Optional[QSSGRenderableImage]:
+    """
+    Reads Qt's data member 'QSSGRenderableImage *
+    QSSGRenderableImage::m_nextImage'.
+    """
+    #  reads the data member QSSGRenderableImage *
+    #      QSSGRenderableImage::m_nextImage
+    address = self.uglySide.call(
+        'ritual_get_19QSSGRenderableImage11m_nextImage',
+    )
+    return QSSGRenderableImage._cuteAt(address)
+
+  @m_mapType.GET
+  def _getM_mapType(self) -> Type:
+    """
+    Reads Qt's data member 'QSSGRenderableImage::Type
+    QSSGRenderableImage::m_mapType'.
+    """
+    #  reads the data member Type QSSGRenderableImage::m_mapType
+    return QSSGRenderableImage.Type(self.uglySide.call(
+        'ritual_get_19QSSGRenderableImage9m_mapType',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.SET
+  def _setM_texture(self, value: QSSGRenderImageTexture) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderImageTexture
+    QSSGRenderableImage::m_texture'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRenderImageTexture
+    if not isinstance(value, QSSGRenderImageTexture):
+      raise TypeException('m_texture', value, QSSGRenderImageTexture)
+    #  writes the data member QSSGRenderImageTexture
+    #      QSSGRenderableImage::m_texture
+    self.uglySide.call(
+        'ritual_set_19QSSGRenderableImage9m_texture', self._valueOf(value),
+    )
+
+  @m_nextImage.SET
+  def _setM_nextImage(self, value: QSSGRenderableImage) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderableImage *
+    QSSGRenderableImage::m_nextImage'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSSGRenderableImage, NoneType)):
+      raise TypeException(
+          'm_nextImage', value, QSSGRenderableImage, NoneType)
+    #  writes the data member QSSGRenderableImage *
+    #      QSSGRenderableImage::m_nextImage
+    self.uglySide.call(
+        'ritual_set_19QSSGRenderableImage11m_nextImage',
+        self._addressOf(value),
+    )
+
+  @m_mapType.SET
+  def _setM_mapType(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderableImage::Type
+    QSSGRenderableImage::m_mapType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderableImage.Type):
+      raise TypeException('m_mapType', value, QSSGRenderableImage.Type)
+    #  writes the data member Type QSSGRenderableImage::m_mapType
+    self.uglySide.call(
+        'ritual_set_19QSSGRenderableImage9m_mapType', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,6 +257,18 @@ class QSSGRenderableImage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGRenderableImage:
+    """
+    Gives a new QSSGRenderableImage made by Qt's copy constructor: a C++
+    QSSGRenderableImage of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGRenderableImage(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRenderableImage:
+    """As '__copy__': C++ copies a QSSGRenderableImage whole."""
+    return QSSGRenderableImage(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,6 +312,29 @@ class QSSGRenderableImage(CuteMixin, metaclass=MetaCute):
         'SSGRenderImageTexture',
         inMapType.value, self._addressOf(inImageNode),
         self._valueOf(inTexture),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRenderableImage) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderableImage::QSSGRenderableImage(const QSSGRenderableImage
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderableimage.html#QSSGRenderableImage
+
+    Parameters
+    ----------
+
+    other : QSSGRenderableImage
+      Passed on as a value: Qt reads the C++ QSSGRenderableImage, which stays
+      Python's own.
+    """
+    #  QSSGRenderableImage::QSSGRenderableImage(const QSSGRenderableImage
+    #      &other)
+    self._noteCreation(QSSGRenderableImage, lambda: Rituals.call(
+        'ritual_ZN19QSSGRenderableImageC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

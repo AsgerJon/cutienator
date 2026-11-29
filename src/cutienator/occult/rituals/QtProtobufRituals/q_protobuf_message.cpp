@@ -168,3 +168,17 @@ const QProtobufMessagePrivate *ritual_ZNK16QProtobufMessage6d_funcEv(
     const QProtobufMessage *self) {
   return self->d_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtProtobuf/QProtobufMessagePointer>
+#include <QtCore/QString>
+
+//  a QProtobufMessagePointer a ritual of QProtobufMessage gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QProtobufMessage__QProtobufMessagePointer(
+    QProtobufMessagePointer *self) {
+  delete self;
+}

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,8 +57,10 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlPropertyValidator that has a ritual and that
   Python can call so far, 9 names in all: 'tr', 'rootPropertyCache',
   'documentSourceUrl', 'typeLoader', 'validateObjectBinding', 'canCoerce',
-  'recordError', 'stringAt', 'resolvedType'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'recordError', 'stringAt', 'resolvedType'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QQmlPropertyValidator that
+  Python can read are attributes, 4 in all: 'm_typeLoader', 'imports',
+  'qmlUnit', 'propertyCaches'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,11 +73,15 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlPropertyValidator::~QQmlPropertyValidator()': the destructor:
     Python removes its C++ QQmlPropertyValidator by it, and has no other use
     for it.
+  - Qt's 'reads the data member QList<QV4::CompiledData::BindingPropertyData>
+    *const QQmlPropertyValidator::bindingPropertyDataPerObject': gives
+    'QList<QV4::CompiledData::BindingPropertyData>', which has no cute class
+    yet.
 
   What has no ritual
   ------------------
 
-  3 of the 15 functions Qt declares: 1 Qt's library has no name for it, and
+  3 of the 16 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'QQmlValueTypeProvider; 1 leans on 'QQmlPropertyValidator.
 
@@ -89,8 +98,8 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlPropertyValidator back gives a copy the ritual
     made for Python, in a new cute QQmlPropertyValidator.
   - Each name of Qt's QQmlPropertyValidator that has no cute function yet,
-    '__init__', 'validate', 'validateLiteralBinding', 'validateObject', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'validate', 'validateLiteralBinding', 'validateObject', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,12 +173,76 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPropertyValidator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_typeLoader = Field()
+  imports = Field()
+  qmlUnit = Field()
+  propertyCaches = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_typeLoader.GET
+  def _getM_typeLoader(self) -> Optional[QQmlTypeLoader]:
+    """
+    Reads Qt's data member 'QQmlTypeLoader *
+    QQmlPropertyValidator::m_typeLoader'.
+    """
+    #  reads the data member QQmlTypeLoader *
+    #      QQmlPropertyValidator::m_typeLoader
+    address = self.uglySide.call(
+        'ritual_get_21QQmlPropertyValidator12m_typeLoader',
+    )
+    from . import QQmlTypeLoader
+    return QQmlTypeLoader._cuteAt(address)
+
+  @imports.GET
+  def _getImports(self) -> Optional[QQmlImports]:
+    """
+    Reads Qt's data member 'const QQmlImports *
+    QQmlPropertyValidator::imports'.
+    """
+    #  reads the data member const QQmlImports *
+    #      QQmlPropertyValidator::imports
+    address = self.uglySide.call(
+        'ritual_get_21QQmlPropertyValidator7imports',
+    )
+    from . import QQmlImports
+    return QQmlImports._cuteAt(address)
+
+  @qmlUnit.GET
+  def _getQmlUnit(self) -> Optional[QV4.CompiledData.Unit]:
+    """
+    Reads Qt's data member 'const QV4::CompiledData::Unit *
+    QQmlPropertyValidator::qmlUnit'.
+    """
+    #  reads the data member const QV4::CompiledData::Unit *
+    #      QQmlPropertyValidator::qmlUnit
+    address = self.uglySide.call(
+        'ritual_get_21QQmlPropertyValidator7qmlUnit',
+    )
+    return QV4.CompiledData.Unit._cuteAt(address)
+
+  @propertyCaches.GET
+  def _getPropertyCaches(self) -> Optional[QQmlPropertyCacheVector]:
+    """
+    Reads Qt's data member 'const QQmlPropertyCacheVector &
+    QQmlPropertyValidator::propertyCaches'.
+    """
+    #  reads the data member const QQmlPropertyCacheVector &
+    #      QQmlPropertyValidator::propertyCaches
+    address = self.uglySide.call(
+        'ritual_get_21QQmlPropertyValidator14propertyCaches',
+    )
+    from . import QQmlPropertyCacheVector
+    return QQmlPropertyCacheVector._cuteAt(address)
 
   def rootPropertyCache(self) -> QQmlPropertyCache.ConstPtr:
     """
@@ -445,6 +518,54 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_typeLoader.SET
+  def _setM_typeLoader(self, value: QQmlTypeLoader) -> None:
+    """
+    Writes Qt's data member 'QQmlTypeLoader *
+    QQmlPropertyValidator::m_typeLoader'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlTypeLoader
+    if not isinstance(value, (QQmlTypeLoader, NoneType)):
+      raise TypeException('m_typeLoader', value, QQmlTypeLoader, NoneType)
+    #  writes the data member QQmlTypeLoader *
+    #      QQmlPropertyValidator::m_typeLoader
+    self.uglySide.call(
+        'ritual_set_21QQmlPropertyValidator12m_typeLoader',
+        self._addressOf(value),
+    )
+
+  @imports.SET
+  def _setImports(self, value: QQmlImports) -> None:
+    """
+    Writes Qt's data member 'const QQmlImports *
+    QQmlPropertyValidator::imports'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlImports
+    if not isinstance(value, (QQmlImports, NoneType)):
+      raise TypeException('imports', value, QQmlImports, NoneType)
+    #  writes the data member const QQmlImports *
+    #      QQmlPropertyValidator::imports
+    self.uglySide.call(
+        'ritual_set_21QQmlPropertyValidator7imports', self._addressOf(value),
+    )
+
+  @qmlUnit.SET
+  def _setQmlUnit(self, value: QV4.CompiledData.Unit) -> None:
+    """
+    Writes Qt's data member 'const QV4::CompiledData::Unit *
+    QQmlPropertyValidator::qmlUnit'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.CompiledData.Unit, NoneType)):
+      raise TypeException('qmlUnit', value, QV4.CompiledData.Unit, NoneType)
+    #  writes the data member const QV4::CompiledData::Unit *
+    #      QQmlPropertyValidator::qmlUnit
+    self.uglySide.call(
+        'ritual_set_21QQmlPropertyValidator7qmlUnit', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,27 +574,44 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlPropertyValidator:
+    """
+    Gives a new QQmlPropertyValidator made by Qt's copy constructor: a C++
+    QQmlPropertyValidator of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQmlPropertyValidator(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlPropertyValidator:
+    """As '__copy__': C++ copies a QQmlPropertyValidator whole."""
+    return QQmlPropertyValidator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QQmlPropertyValidator) -> None:
     """
-    Qt's 'QQmlPropertyValidator::QQmlPropertyValidator(QQmlTypeLoader
-    *typeLoader, const QQmlImports *imports, const
-    QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit)':
-    names 'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no
-    cute class yet.
+    Notes what was given, for Qt's
+    'QQmlPropertyValidator::QQmlPropertyValidator(const QQmlPropertyValidator
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertyvalidator.html#QQmlPropertyValidator
+
+    Parameters
+    ----------
+
+    other : QQmlPropertyValidator
+      Passed on as a value: Qt reads the C++ QQmlPropertyValidator, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QQmlPropertyValidator.__init__' has no cute function yet. Qt's "
-        "'QQmlPropertyValidator::QQmlPropertyValidator(QQmlTypeLoader "
-        "*typeLoader, const QQmlImports *imports, const "
-        "QQmlRefPointer<QV4::CompiledData::CompilationUnit> "
-        "&compilationUnit)': names "
-        "'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no "
-        "cute class yet.")
+    #  QQmlPropertyValidator::QQmlPropertyValidator(const
+    #      QQmlPropertyValidator &other)
+    self._noteCreation(QQmlPropertyValidator, lambda: Rituals.call(
+        'ritual_ZN21QQmlPropertyValidatorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

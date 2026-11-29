@@ -61,3 +61,55 @@ void ritual_ZN26QQmlAdaptorModelEngineDataD1Ev(
 }
 
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+
+//  QQmlAdaptorModelEngineData::QQmlAdaptorModelEngineData(const
+//      QQmlAdaptorModelEngineData &other)
+extern "C" Q_DECL_EXPORT
+QQmlAdaptorModelEngineData *ritual_ZN26QQmlAdaptorModelEngineDataC1ERKS_(
+    const QQmlAdaptorModelEngineData *other) {
+  return new QQmlAdaptorModelEngineData(*other);
+}
+
+//  reads the data member QV4::ExecutionEngine *
+//      QQmlAdaptorModelEngineData::v4
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_26QQmlAdaptorModelEngineData2v4(
+    QQmlAdaptorModelEngineData *self) {
+  return self->v4;
+}
+
+//  writes the data member QV4::ExecutionEngine *
+//      QQmlAdaptorModelEngineData::v4
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQmlAdaptorModelEngineData2v4(
+    QQmlAdaptorModelEngineData *self,
+    QV4::ExecutionEngine *value) {
+  self->v4 = value;
+}
+
+//  reads the data member QV4::PersistentValue
+//      QQmlAdaptorModelEngineData::listItemProto
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_26QQmlAdaptorModelEngineData13listItemProto(
+    QQmlAdaptorModelEngineData *self) {
+  return &self->listItemProto;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QQmlAdaptorModelEngineData::listItemProto
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQmlAdaptorModelEngineData13listItemProto(
+    QQmlAdaptorModelEngineData *self,
+    const QV4::PersistentValue *value) {
+  self->listItemProto = *value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)

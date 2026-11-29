@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
@@ -22,7 +24,7 @@ from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDateTime, QMetaObject
   from ..QtPositioning import QGeoCoordinate, QGeoRectangle
@@ -55,21 +57,24 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QDeclarativeGeoRouteQuery that has a ritual and that
-  Python can call so far, 43 names in all: 'metaObject', 'tr', 'classBegin',
+  Python can call so far, 44 names in all: 'metaObject', 'tr', 'classBegin',
   'componentComplete', 'routeRequest', 'setNumberAlternativeRoutes',
-  'numberAlternativeRoutes', 'waypoints', 'setWaypoints', 'excludedAreas',
-  'setExcludedAreas', 'addWaypoint', 'removeWaypoint', 'clearWaypoints',
-  'addExcludedArea', 'removeExcludedArea', 'clearExcludedAreas',
-  'setFeatureWeight', 'featureWeight', 'resetFeatureWeights',
-  'setTravelModes', 'travelModes', 'setSegmentDetail', 'segmentDetail',
-  'setManeuverDetail', 'maneuverDetail', 'setRouteOptimizations',
-  'routeOptimizations', 'setDepartureTime', 'departureTime',
-  'numberAlternativeRoutesChanged', 'travelModesChanged',
+  'numberAlternativeRoutes', 'featureTypes', 'waypoints', 'setWaypoints',
+  'excludedAreas', 'setExcludedAreas', 'addWaypoint', 'removeWaypoint',
+  'clearWaypoints', 'addExcludedArea', 'removeExcludedArea',
+  'clearExcludedAreas', 'setFeatureWeight', 'featureWeight',
+  'resetFeatureWeights', 'setTravelModes', 'travelModes', 'setSegmentDetail',
+  'segmentDetail', 'setManeuverDetail', 'maneuverDetail',
+  'setRouteOptimizations', 'routeOptimizations', 'setDepartureTime',
+  'departureTime', 'numberAlternativeRoutesChanged', 'travelModesChanged',
   'routeOptimizationsChanged', 'waypointsChanged', 'excludedAreasChanged',
   'featureTypesChanged', 'maneuverDetailChanged', 'segmentDetailChanged',
   'queryDetailsChanged', 'departureTimeChanged',
   'excludedAreaCoordinateChanged', 'waypointChanged', 'doCoordinateChanged'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QDeclarativeGeoRouteQuery that Python can read are attributes, 5 in
+  all: 'request_', 'complete_', 'm_excludedAreaCoordinateChanged',
+  'm_waypointsChanged', 'm_waypoints'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,8 +85,6 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDeclarativeGeoRouteQuery::~QDeclarativeGeoRouteQuery()': the
     destructor: Python never removes a C++ QDeclarativeGeoRouteQuery.
-  - Qt's 'QList<int> QDeclarativeGeoRouteQuery::featureTypes() const': gives
-    a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -102,9 +105,6 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
   - Qt tells when it has removed the C++ QDeclarativeGeoRouteQuery. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QDeclarativeGeoRouteQuery that has no cute function
-    yet, 'featureTypes', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QDeclarativeGeoRouteQuery, each a class in
@@ -280,12 +280,89 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoRouteQuery, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  request_ = Field()
+  complete_ = Field()
+  m_excludedAreaCoordinateChanged = Field()
+  m_waypointsChanged = Field()
+  m_waypoints = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @request_.GET
+  def _getRequest_(self) -> QGeoRouteRequest:
+    """
+    Reads Qt's data member 'QGeoRouteRequest
+    QDeclarativeGeoRouteQuery::request_' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QDeclarativeGeoRouteQuery. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGeoRouteRequest
+    #      QDeclarativeGeoRouteQuery::request_
+    address = self.uglySide.call(
+        'ritual_get_25QDeclarativeGeoRouteQuery8request_',
+    )
+    from . import QGeoRouteRequest
+    return QGeoRouteRequest._cuteInside(address, self)
+
+  @complete_.GET
+  def _getComplete_(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeGeoRouteQuery::complete_'.
+    """
+    #  reads the data member bool QDeclarativeGeoRouteQuery::complete_
+    return self.uglySide.call(
+        'ritual_get_25QDeclarativeGeoRouteQuery9complete_',
+    )
+
+  @m_excludedAreaCoordinateChanged.GET
+  def _getM_excludedAreaCoordinateChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDeclarativeGeoRouteQuery::m_excludedAreaCoordinateChanged'.
+    """
+    #  reads the data member bool
+    #      QDeclarativeGeoRouteQuery::m_excludedAreaCoordinateChanged
+    return self.uglySide.call(
+        'ritual_get_25QDeclarativeGeoRouteQuery31m_excludedAreaCoordinateCh'
+        'anged',
+    )
+
+  @m_waypointsChanged.GET
+  def _getM_waypointsChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDeclarativeGeoRouteQuery::m_waypointsChanged'.
+    """
+    #  reads the data member bool
+    #      QDeclarativeGeoRouteQuery::m_waypointsChanged
+    return self.uglySide.call(
+        'ritual_get_25QDeclarativeGeoRouteQuery18m_waypointsChanged',
+    )
+
+  @m_waypoints.GET
+  def _getM_waypoints(self) -> QList[QGeoCoordinate]:
+    """
+    Reads Qt's data member 'QList<QGeoCoordinate>
+    QDeclarativeGeoRouteQuery::m_waypoints' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeGeoRouteQuery. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGeoCoordinate>
+    #      QDeclarativeGeoRouteQuery::m_waypoints
+    address = self.uglySide.call(
+        'ritual_get_25QDeclarativeGeoRouteQuery11m_waypoints',
+    )
+    from ..QtPositioning import QGeoCoordinate
+    return QList[QGeoCoordinate]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -343,6 +420,25 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
     return self.uglySide.call(
         'ritual_ZNK25QDeclarativeGeoRouteQuery23numberAlternativeRoutesEv',
     )
+
+  def featureTypes(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QDeclarativeGeoRouteQuery::featureTypes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativegeoroutequery.html#featureTypes
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QDeclarativeGeoRouteQuery::featureTypes() const
+    address = self.uglySide.call(
+        'ritual_ZNK25QDeclarativeGeoRouteQuery12featureTypesEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   def waypoints(self) -> QList[QGeoCoordinate]:
     """
@@ -489,6 +585,87 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @request_.SET
+  def _setRequest_(self, value: QGeoRouteRequest) -> None:
+    """
+    Writes Qt's data member 'QGeoRouteRequest
+    QDeclarativeGeoRouteQuery::request_'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGeoRouteRequest
+    if not isinstance(value, QGeoRouteRequest):
+      raise TypeException('request_', value, QGeoRouteRequest)
+    #  writes the data member QGeoRouteRequest
+    #      QDeclarativeGeoRouteQuery::request_
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeGeoRouteQuery8request_',
+        self._valueOf(value),
+    )
+
+  @complete_.SET
+  def _setComplete_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeGeoRouteQuery::complete_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('complete_', value, bool)
+    #  writes the data member bool QDeclarativeGeoRouteQuery::complete_
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeGeoRouteQuery9complete_', value,
+    )
+
+  @m_excludedAreaCoordinateChanged.SET
+  def _setM_excludedAreaCoordinateChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDeclarativeGeoRouteQuery::m_excludedAreaCoordinateChanged'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_excludedAreaCoordinateChanged', value, bool)
+    #  writes the data member bool
+    #      QDeclarativeGeoRouteQuery::m_excludedAreaCoordinateChanged
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeGeoRouteQuery31m_excludedAreaCoordinateCh'
+        'anged',
+        value,
+    )
+
+  @m_waypointsChanged.SET
+  def _setM_waypointsChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDeclarativeGeoRouteQuery::m_waypointsChanged'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_waypointsChanged', value, bool)
+    #  writes the data member bool
+    #      QDeclarativeGeoRouteQuery::m_waypointsChanged
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeGeoRouteQuery18m_waypointsChanged', value,
+    )
+
+  @m_waypoints.SET
+  def _setM_waypoints(self, value: QList[QGeoCoordinate]) -> None:
+    """
+    Writes Qt's data member 'QList<QGeoCoordinate>
+    QDeclarativeGeoRouteQuery::m_waypoints'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoCoordinate
+    if isinstance(value, (list, tuple)):
+      value = QList[QGeoCoordinate](value)
+    if not isinstance(value, QList[QGeoCoordinate]):
+      raise TypeException('m_waypoints', value, QList[QGeoCoordinate])
+    #  writes the data member QList<QGeoCoordinate>
+    #      QDeclarativeGeoRouteQuery::m_waypoints
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeGeoRouteQuery11m_waypoints',
+        self._valueOf(value),
+    )
 
   @overload(int)
   def setNumberAlternativeRoutes(self, numberAlternativeRoutes: int) -> None:
@@ -1144,14 +1321,3 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
     self.uglySide.call(
         'ritual_ZN25QDeclarativeGeoRouteQuery19doCoordinateChangedEv',
     )
-
-  @staticmethod
-  def featureTypes(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QDeclarativeGeoRouteQuery::featureTypes() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeGeoRouteQuery.featureTypes' has no cute function yet. "
-        "Qt's 'QList<int> QDeclarativeGeoRouteQuery::featureTypes() const': "
-        "gives a type Python has no way to take yet.")

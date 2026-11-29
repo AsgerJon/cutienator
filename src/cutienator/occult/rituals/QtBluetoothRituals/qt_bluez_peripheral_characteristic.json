@@ -28,6 +28,48 @@
     ],
     "ritual_drop_QtBluezPeripheralCharacteristic__InterfaceList": [
       "nothing", "address"
+    ],
+    "ritual_get_31QtBluezPeripheralCharacteristic9m_adaptor": [
+      "address", "address"
+    ],
+    "ritual_set_31QtBluezPeripheralCharacteristic9m_adaptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QtBluezPeripheralCharacteristic13m_servicePath": [
+      "text", "address"
+    ],
+    "ritual_set_31QtBluezPeripheralCharacteristic13m_servicePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_31QtBluezPeripheralCharacteristic11m_notifying": [
+      "bool", "address"
+    ],
+    "ritual_set_31QtBluezPeripheralCharacteristic11m_notifying": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QtBluezPeripheralCharacteristic7m_value": [
+      "address", "address"
+    ],
+    "ritual_set_31QtBluezPeripheralCharacteristic7m_value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QtBluezPeripheralCharacteristic7m_flags": [
+      "address", "address"
+    ],
+    "ritual_set_31QtBluezPeripheralCharacteristic7m_flags": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QtBluezPeripheralCharacteristic20m_minimumValueLength": [
+      "int", "address"
+    ],
+    "ritual_set_31QtBluezPeripheralCharacteristic20m_minimumValueLength": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QtBluezPeripheralCharacteristic20m_maximumValueLength": [
+      "int", "address"
+    ],
+    "ritual_set_31QtBluezPeripheralCharacteristic20m_maximumValueLength": [
+      "nothing", "address", "int"
     ]
   }
 }

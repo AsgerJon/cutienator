@@ -51,6 +51,9 @@ class QWaylandOutputMode(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWaylandOutputMode &QWaylandOutputMode::operator=(const
     QWaylandOutputMode &other)': assignment: Python binds a name and has no
     operator for it.
+  - Qt's 'reads the data member class QWaylandOutputModePrivate *const
+    QWaylandOutputMode::d': gives 'class QWaylandOutputModePrivate', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -163,6 +166,18 @@ class QWaylandOutputMode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QWaylandOutputMode:
+    """
+    Gives a new QWaylandOutputMode made by Qt's copy constructor: a C++
+    QWaylandOutputMode of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QWaylandOutputMode(self)
+
+  def __deepcopy__(self, memo: dict) -> QWaylandOutputMode:
+    """As '__copy__': C++ copies a QWaylandOutputMode whole."""
+    return QWaylandOutputMode(self)
 
   @overload(THIS)
   def __eq__(self, other: QWaylandOutputMode) -> bool:

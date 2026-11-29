@@ -10,6 +10,15 @@
       "address", "address", "address"
     ],
     "ritual_ZeqRK19RequiredPropertyKeyS1_": ["bool", "address", "address"],
-    "ritual_ZN19RequiredPropertyKeyD1Ev": ["nothing", "address"]
+    "ritual_ZN19RequiredPropertyKeyD1Ev": ["nothing", "address"],
+    "ritual_ZN19RequiredPropertyKeyC1ERKS_": ["address", "address"],
+    "ritual_get_19RequiredPropertyKey6object": ["address", "address"],
+    "ritual_set_19RequiredPropertyKey6object": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19RequiredPropertyKey4data": ["address", "address"],
+    "ritual_set_19RequiredPropertyKey4data": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -117,3 +117,41 @@ bool ritual_own_ZN10Qt3DRender6Render13RayCastingJob9runHelperEv(
     Qt3DRender::Render::RayCastingJob *self) {
   return self->Qt3DRender::Render::RayCastingJob::runHelper();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool
+//      Qt3DRender::Render::RayCastingJob::m_castersDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render13RayCastingJob14m_castersDirty(
+    Qt3DRender::Render::RayCastingJob *self) {
+  return self->m_castersDirty;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::RayCastingJob::m_castersDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13RayCastingJob14m_castersDirty(
+    Qt3DRender::Render::RayCastingJob *self,
+    bool value) {
+  self->m_castersDirty = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::RayCastingJob::m_oneEnabledAtLeast
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render13RayCastingJob19m_oneEnabledAtLeast(
+    Qt3DRender::Render::RayCastingJob *self) {
+  return self->m_oneEnabledAtLeast;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::RayCastingJob::m_oneEnabledAtLeast
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13RayCastingJob19m_oneEnabledAtLeast(
+    Qt3DRender::Render::RayCastingJob *self,
+    bool value) {
+  self->m_oneEnabledAtLeast = value;
+}

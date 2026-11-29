@@ -20,3 +20,19 @@ void ritual_ZN33QOperatingSystemVersionUnexportedD1Ev(
 }
 
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED) && !defined(Q_QDOC)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED) && !defined(Q_QDOC)
+
+//  QOperatingSystemVersionUnexported::QOperatingSystemVersionUnexported(cons
+//      t QOperatingSystemVersionUnexported &other)
+extern "C" Q_DECL_EXPORT
+QOperatingSystemVersionUnexported *ritual_ZN33QOperatingSystemVersionUnexportedC1ERKS_(
+    const QOperatingSystemVersionUnexported *other) {
+  return new QOperatingSystemVersionUnexported(*other);
+}
+
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED) && !defined(Q_QDOC)

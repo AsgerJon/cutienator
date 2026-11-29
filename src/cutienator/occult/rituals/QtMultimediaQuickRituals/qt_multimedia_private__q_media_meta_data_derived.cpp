@@ -13,3 +13,21 @@ void ritual_ZN19QtMultimediaPrivate21QMediaMetaDataDerivedD1Ev(
     QtMultimediaPrivate::QMediaMetaDataDerived *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtMultimediaPrivate::QMediaMetaDataDerived::QMediaMetaDataDerived()
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QMediaMetaDataDerived *ritual_ZN19QtMultimediaPrivate21QMediaMetaDataDerivedC1Ev() {
+  return new QtMultimediaPrivate::QMediaMetaDataDerived();
+}
+
+//  QtMultimediaPrivate::QMediaMetaDataDerived::QMediaMetaDataDerived(const
+//      QtMultimediaPrivate::QMediaMetaDataDerived &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QMediaMetaDataDerived *ritual_ZN19QtMultimediaPrivate21QMediaMetaDataDerivedC1ERKS0_(
+    const QtMultimediaPrivate::QMediaMetaDataDerived *other) {
+  return new QtMultimediaPrivate::QMediaMetaDataDerived(*other);
+}

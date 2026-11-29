@@ -35,6 +35,10 @@
     ],
     "ritual_ZN22QQStyleKitControlState15verticalChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_22QQStyleKitControlState13m_nestedState": ["int", "address"],
+    "ritual_set_22QQStyleKitControlState13m_nestedState": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -70,7 +72,9 @@ class QmlSensor(QObject, QQmlParserStatus):
   'maxBufferSizeChanged', 'efficientBufferSizeChanged', 'bufferSizeChanged',
   'createReading', 'updateReading', 'classBegin',
   '_qt_property_m_reading_offset'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QmlSensor that Python can read are
+  attributes, 2 in all: 'm_componentComplete', 'm_activateOnComplete'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -246,12 +250,35 @@ class QmlSensor(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlSensor, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_componentComplete = Field()
+  m_activateOnComplete = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_componentComplete.GET
+  def _getM_componentComplete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QmlSensor::m_componentComplete'.
+    """
+    #  reads the data member bool QmlSensor::m_componentComplete
+    return self.uglySide.call('ritual_get_9QmlSensor19m_componentComplete')
+
+  @m_activateOnComplete.GET
+  def _getM_activateOnComplete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QmlSensor::m_activateOnComplete'.
+    """
+    #  reads the data member bool QmlSensor::m_activateOnComplete
+    return self.uglySide.call('ritual_get_9QmlSensor20m_activateOnComplete')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -533,6 +560,28 @@ class QmlSensor(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_componentComplete.SET
+  def _setM_componentComplete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QmlSensor::m_componentComplete'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_componentComplete', value, bool)
+    #  writes the data member bool QmlSensor::m_componentComplete
+    self.uglySide.call('ritual_set_9QmlSensor19m_componentComplete', value)
+
+  @m_activateOnComplete.SET
+  def _setM_activateOnComplete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QmlSensor::m_activateOnComplete'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_activateOnComplete', value, bool)
+    #  writes the data member bool QmlSensor::m_activateOnComplete
+    self.uglySide.call('ritual_set_9QmlSensor20m_activateOnComplete', value)
 
   @overload(QByteArray)
   def setIdentifier(self, identifier: QByteArray) -> None:

@@ -5,6 +5,30 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV44Heap13ArrayDataDataD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV44Heap13ArrayDataDataD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV44Heap13ArrayDataDataC1Ev": ["address"],
+    "ritual_ZN3QV44Heap13ArrayDataDataC1ERKS1_": ["address", "address"],
+    "ritual_get_3QV44Heap13ArrayDataData4type": ["unsigned short", "address"],
+    "ritual_set_3QV44Heap13ArrayDataData4type": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_3QV44Heap13ArrayDataData6unused": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_3QV44Heap13ArrayDataData6unused": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_3QV44Heap13ArrayDataData6offset": ["unsigned int", "address"],
+    "ritual_set_3QV44Heap13ArrayDataData6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV44Heap13ArrayDataData5attrs": ["address", "address"],
+    "ritual_set_3QV44Heap13ArrayDataData5attrs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap13ArrayDataData6sparse": ["address", "address"],
+    "ritual_set_3QV44Heap13ArrayDataData6sparse": [
+      "nothing", "address", "address"
+    ]
   }
 }

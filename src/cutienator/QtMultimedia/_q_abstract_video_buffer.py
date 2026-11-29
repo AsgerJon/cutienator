@@ -10,9 +10,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from . import QVideoFrame
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -28,9 +32,8 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractVideoBuffer that has a ritual and that
-  Python can call so far, 3 names in all: 'map', 'unmap', 'format'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 3 names in all: 'map', 'unmap', 'format'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +70,10 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QAbstractVideoBuffer::MapData yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QAbstractVideoBuffer::MapData yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QAbstractVideoBuffer::MapData that Python can read are attributes, 1 in
+    all: 'planeCount'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -114,6 +118,13 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QAbstractVideoBuffer::MapData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    planeCount = Field()
 
     #  Virtual Variables
 
@@ -121,9 +132,33 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @planeCount.GET
+    def _getPlaneCount(self) -> int:
+      """
+      Reads Qt's data member 'int QAbstractVideoBuffer::MapData::planeCount'.
+      """
+      #  reads the data member int QAbstractVideoBuffer::MapData::planeCount
+      return self.uglySide.call(
+          'ritual_get_20QAbstractVideoBuffer7MapData10planeCount',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @planeCount.SET
+    def _setPlaneCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QAbstractVideoBuffer::MapData::planeCount'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('planeCount', value, int)
+      #  writes the data member int QAbstractVideoBuffer::MapData::planeCount
+      self.uglySide.call(
+          'ritual_set_20QAbstractVideoBuffer7MapData10planeCount', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -133,9 +168,61 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> MapData:
+      """
+      Gives a new QAbstractVideoBuffer::MapData made by Qt's copy
+      constructor: a C++ QAbstractVideoBuffer::MapData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QAbstractVideoBuffer.MapData(self)
+
+    def __deepcopy__(self, memo: dict) -> MapData:
+      """As '__copy__': C++ copies a QAbstractVideoBuffer::MapData whole."""
+      return QAbstractVideoBuffer.MapData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractVideoBuffer::MapData::MapData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstractvideobuffer-mapdata.html#MapData
+      """
+      #  QAbstractVideoBuffer::MapData::MapData()
+      self._noteCreation(QAbstractVideoBuffer.MapData, lambda: Rituals.call(
+          'ritual_ZN20QAbstractVideoBuffer7MapDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QAbstractVideoBuffer.MapData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractVideoBuffer::MapData::MapData(const
+      QAbstractVideoBuffer::MapData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstractvideobuffer-mapdata.html#MapData
+
+      Parameters
+      ----------
+
+      other : QAbstractVideoBuffer.MapData
+        Passed on as a value: Qt reads the C++ QAbstractVideoBuffer::MapData,
+        which stays Python's own.
+      """
+      #  QAbstractVideoBuffer::MapData::MapData(const
+      #      QAbstractVideoBuffer::MapData &other)
+      self._noteCreation(QAbstractVideoBuffer.MapData, lambda: Rituals.call(
+          'ritual_ZN20QAbstractVideoBuffer7MapDataC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,6 +330,21 @@ class QAbstractVideoBuffer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractVideoBuffer::QAbstractVideoBuffer()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractvideobuffer.html#QAbstractVideoBuffer
+    """
+    #  QAbstractVideoBuffer::QAbstractVideoBuffer()
+    self._noteCreation(QAbstractVideoBuffer, lambda: Rituals.call(
+        'ritual_ZN20QAbstractVideoBufferC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -28,7 +29,7 @@ class MultiValue_t(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QtGrpc::MultiValue_t yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,6 +92,18 @@ class MultiValue_t(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> MultiValue_t:
+    """
+    Gives a new QtGrpc::MultiValue_t made by Qt's copy constructor: a C++
+    QtGrpc::MultiValue_t of its own, which Python owns, holding what this one
+    holds.
+    """
+    return MultiValue_t(self)
+
+  def __deepcopy__(self, memo: dict) -> MultiValue_t:
+    """As '__copy__': C++ copies a QtGrpc::MultiValue_t whole."""
+    return MultiValue_t(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +120,27 @@ class MultiValue_t(CuteMixin, metaclass=MetaCute):
     #  QtGrpc::MultiValue_t::MultiValue_t()
     self._noteCreation(MultiValue_t, lambda: Rituals.call(
         'ritual_ZN6QtGrpc12MultiValue_tC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: MultiValue_t) -> None:
+    """
+    Notes what was given, for Qt's 'QtGrpc::MultiValue_t::MultiValue_t(const
+    QtGrpc::MultiValue_t &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtgrpc-multivalue_t.html#MultiValue_t
+
+    Parameters
+    ----------
+
+    other : MultiValue_t
+      Passed on as a value: Qt reads the C++ QtGrpc::MultiValue_t, which
+      stays Python's own.
+    """
+    #  QtGrpc::MultiValue_t::MultiValue_t(const QtGrpc::MultiValue_t &other)
+    self._noteCreation(MultiValue_t, lambda: Rituals.call(
+        'ritual_ZN6QtGrpc12MultiValue_tC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

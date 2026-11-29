@@ -52,6 +52,12 @@
     ],
     "ritual_own_ZN27QByteDeviceWrappingIoDevice8readDataEPcx": [
       "long long", "address", "address", "long long"
+    ],
+    "ritual_get_27QByteDeviceWrappingIoDevice10byteDevice": [
+      "address", "address"
+    ],
+    "ritual_set_27QByteDeviceWrappingIoDevice10byteDevice": [
+      "nothing", "address", "address"
     ]
   }
 }

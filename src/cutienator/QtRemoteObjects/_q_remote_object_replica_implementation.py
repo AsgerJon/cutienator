@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList, QMetaObject, QObject
@@ -60,7 +62,11 @@ class QRemoteObjectReplicaImplementation(QObject, QReplicaImplementationInterfac
   'waitForFinished', 'notifyAboutReply', 'configurePrivate',
   'emitInitialized', 'emitNotified', 'node', '_q_send', '_q_sendWithReply',
   'setDynamicMetaObject'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QRemoteObjectReplicaImplementation that Python can read are attributes, 9
+  in all: 'm_objectName', 'm_metaObject', 'm_numSignals', 'm_methodOffset',
+  'm_signalOffset', 'm_propertyOffset', 'm_node', 'm_objectSignature',
+  'm_state'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -193,12 +199,147 @@ class QRemoteObjectReplicaImplementation(QObject, QReplicaImplementationInterfac
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRemoteObjectReplicaImplementation, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_objectName = Field()
+  m_metaObject = Field()
+  m_numSignals = Field()
+  m_methodOffset = Field()
+  m_signalOffset = Field()
+  m_propertyOffset = Field()
+  m_node = Field()
+  m_objectSignature = Field()
+  m_state = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_objectName.GET
+  def _getM_objectName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QRemoteObjectReplicaImplementation::m_objectName'.
+    """
+    #  reads the data member QString
+    #      QRemoteObjectReplicaImplementation::m_objectName
+    return self.uglySide.call(
+        'ritual_get_34QRemoteObjectReplicaImplementation12m_objectName',
+    )
+
+  @m_metaObject.GET
+  def _getM_metaObject(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject *
+    QRemoteObjectReplicaImplementation::m_metaObject'.
+    """
+    #  reads the data member const QMetaObject *
+    #      QRemoteObjectReplicaImplementation::m_metaObject
+    address = self.uglySide.call(
+        'ritual_get_34QRemoteObjectReplicaImplementation12m_metaObject',
+    )
+    return QMetaObject._cuteAt(address)
+
+  @m_numSignals.GET
+  def _getM_numSignals(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QRemoteObjectReplicaImplementation::m_numSignals'.
+    """
+    #  reads the data member int
+    #      QRemoteObjectReplicaImplementation::m_numSignals
+    return self.uglySide.call(
+        'ritual_get_34QRemoteObjectReplicaImplementation12m_numSignals',
+    )
+
+  @m_methodOffset.GET
+  def _getM_methodOffset(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QRemoteObjectReplicaImplementation::m_methodOffset'.
+    """
+    #  reads the data member int
+    #      QRemoteObjectReplicaImplementation::m_methodOffset
+    return self.uglySide.call(
+        'ritual_get_34QRemoteObjectReplicaImplementation14m_methodOffset',
+    )
+
+  @m_signalOffset.GET
+  def _getM_signalOffset(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QRemoteObjectReplicaImplementation::m_signalOffset'.
+    """
+    #  reads the data member int
+    #      QRemoteObjectReplicaImplementation::m_signalOffset
+    return self.uglySide.call(
+        'ritual_get_34QRemoteObjectReplicaImplementation14m_signalOffset',
+    )
+
+  @m_propertyOffset.GET
+  def _getM_propertyOffset(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QRemoteObjectReplicaImplementation::m_propertyOffset'.
+    """
+    #  reads the data member int
+    #      QRemoteObjectReplicaImplementation::m_propertyOffset
+    return self.uglySide.call(
+        'ritual_get_34QRemoteObjectReplicaImplementation16m_propertyOffset',
+    )
+
+  @m_node.GET
+  def _getM_node(self) -> Optional[QRemoteObjectNode]:
+    """
+    Reads Qt's data member 'QRemoteObjectNode *
+    QRemoteObjectReplicaImplementation::m_node'.
+    """
+    #  reads the data member QRemoteObjectNode *
+    #      QRemoteObjectReplicaImplementation::m_node
+    address = self.uglySide.call(
+        'ritual_get_34QRemoteObjectReplicaImplementation6m_node',
+    )
+    from . import QRemoteObjectNode
+    return QRemoteObjectNode._cuteAt(address)
+
+  @m_objectSignature.GET
+  def _getM_objectSignature(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QRemoteObjectReplicaImplementation::m_objectSignature' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QRemoteObjectReplicaImplementation. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QByteArray
+    #      QRemoteObjectReplicaImplementation::m_objectSignature
+    address = self.uglySide.call(
+        'ritual_get_34QRemoteObjectReplicaImplementation17m_objectSignature',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_state.GET
+  def _getM_state(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt
+    QRemoteObjectReplicaImplementation::m_state' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRemoteObjectReplicaImplementation. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QAtomicInt
+    #      QRemoteObjectReplicaImplementation::m_state
+    address = self.uglySide.call(
+        'ritual_get_34QRemoteObjectReplicaImplementation7m_state',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
 
   def needsDynamicInitialization(self) -> bool:
     """
@@ -323,6 +464,153 @@ class QRemoteObjectReplicaImplementation(QObject, QReplicaImplementationInterfac
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_objectName.SET
+  def _setM_objectName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QRemoteObjectReplicaImplementation::m_objectName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_objectName', value, str)
+    #  writes the data member QString
+    #      QRemoteObjectReplicaImplementation::m_objectName
+    self.uglySide.call(
+        'ritual_set_34QRemoteObjectReplicaImplementation12m_objectName',
+        value,
+    )
+
+  @m_metaObject.SET
+  def _setM_metaObject(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject *
+    QRemoteObjectReplicaImplementation::m_metaObject'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('m_metaObject', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject *
+    #      QRemoteObjectReplicaImplementation::m_metaObject
+    self.uglySide.call(
+        'ritual_set_34QRemoteObjectReplicaImplementation12m_metaObject',
+        self._addressOf(value, 'QMetaObject'),
+    )
+
+  @m_numSignals.SET
+  def _setM_numSignals(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QRemoteObjectReplicaImplementation::m_numSignals'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_numSignals', value, int)
+    #  writes the data member int
+    #      QRemoteObjectReplicaImplementation::m_numSignals
+    self.uglySide.call(
+        'ritual_set_34QRemoteObjectReplicaImplementation12m_numSignals',
+        value,
+    )
+
+  @m_methodOffset.SET
+  def _setM_methodOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QRemoteObjectReplicaImplementation::m_methodOffset'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_methodOffset', value, int)
+    #  writes the data member int
+    #      QRemoteObjectReplicaImplementation::m_methodOffset
+    self.uglySide.call(
+        'ritual_set_34QRemoteObjectReplicaImplementation14m_methodOffset',
+        value,
+    )
+
+  @m_signalOffset.SET
+  def _setM_signalOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QRemoteObjectReplicaImplementation::m_signalOffset'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_signalOffset', value, int)
+    #  writes the data member int
+    #      QRemoteObjectReplicaImplementation::m_signalOffset
+    self.uglySide.call(
+        'ritual_set_34QRemoteObjectReplicaImplementation14m_signalOffset',
+        value,
+    )
+
+  @m_propertyOffset.SET
+  def _setM_propertyOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QRemoteObjectReplicaImplementation::m_propertyOffset'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_propertyOffset', value, int)
+    #  writes the data member int
+    #      QRemoteObjectReplicaImplementation::m_propertyOffset
+    self.uglySide.call(
+        'ritual_set_34QRemoteObjectReplicaImplementation16m_propertyOffset',
+        value,
+    )
+
+  @m_node.SET
+  def _setM_node(self, value: QRemoteObjectNode) -> None:
+    """
+    Writes Qt's data member 'QRemoteObjectNode *
+    QRemoteObjectReplicaImplementation::m_node'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QRemoteObjectNode
+    if not isinstance(value, (QRemoteObjectNode, NoneType)):
+      raise TypeException('m_node', value, QRemoteObjectNode, NoneType)
+    #  writes the data member QRemoteObjectNode *
+    #      QRemoteObjectReplicaImplementation::m_node
+    self.uglySide.call(
+        'ritual_set_34QRemoteObjectReplicaImplementation6m_node',
+        self._addressOf(value),
+    )
+
+  @m_objectSignature.SET
+  def _setM_objectSignature(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QRemoteObjectReplicaImplementation::m_objectSignature'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_objectSignature', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QRemoteObjectReplicaImplementation::m_objectSignature
+    self.uglySide.call(
+        'ritual_set_34QRemoteObjectReplicaImplementation17m_objectSignature',
+        self._valueOf(value),
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt
+    QRemoteObjectReplicaImplementation::m_state'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('m_state', value, QAtomicInt)
+    #  writes the data member QAtomicInt
+    #      QRemoteObjectReplicaImplementation::m_state
+    self.uglySide.call(
+        'ritual_set_34QRemoteObjectReplicaImplementation7m_state',
+        self._valueOf(value),
+    )
 
   @overload(int, QVariant)
   def setProperty(self, i: int, a1: QVariant) -> None:

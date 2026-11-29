@@ -56,6 +56,16 @@
     "ritual_ZN12QQmlProfiler8endRangeILN23QQmlProfilerDefinitions9RangeTypeE4EEEvv": [
       "nothing", "address"
     ],
-    "ritual_ZN12QQmlProfiler2idI7QObjectEEyPKT_": ["long long", "address"]
+    "ritual_ZN12QQmlProfiler2idI7QObjectEEyPKT_": ["long long", "address"],
+    "ritual_get_12QQmlProfiler15featuresEnabled": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_12QQmlProfiler15featuresEnabled": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_12QQmlProfiler7m_timer": ["address", "address"],
+    "ritual_set_12QQmlProfiler7m_timer": ["nothing", "address", "address"],
+    "ritual_get_12QQmlProfiler6m_data": ["address", "address"],
+    "ritual_set_12QQmlProfiler6m_data": ["nothing", "address", "address"]
   }
 }

@@ -15,16 +15,19 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtGui import QRhiTexture
 from . import QSGLayer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QRectF, QSize
-  from ..QtGui import QImage, QRhi, QRhiResourceUpdateBatch, QRhiTexture
+  from ..QtGui import QImage, QRhi, QRhiResourceUpdateBatch
   from . import QSGNode, QSGRenderContext
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -62,6 +65,13 @@ class QSGRhiLayer(QSGLayer):
   'normalizedTextureSubRect', 'setSamples', 'scheduleUpdate', 'toImage',
   'markDirtyTexture', 'invalidated', 'grab', 'releaseResources',
   'clearMainTexture'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QSGRhiLayer that Python can read are attributes,
+  23 in all: 'm_item', 'm_logicalRect', 'm_pixelSize', 'm_dpr', 'm_format',
+  'm_renderer', 'm_texture', 'm_prevTexture', 'm_msaaColorBuffer',
+  'm_secondaryTexture', 'm_rt', 'm_rtRp', 'm_context', 'm_rhi', 'm_samples',
+  'm_mipmap', 'm_live', 'm_recursive', 'm_dirtyTexture', 'm_multisampling',
+  'm_grab', 'm_mirrorHorizontal', 'm_mirrorVertical'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -165,12 +175,258 @@ class QSGRhiLayer(QSGLayer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRhiLayer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_item = Field()
+  m_logicalRect = Field()
+  m_pixelSize = Field()
+  m_dpr = Field()
+  m_format = Field()
+  m_renderer = Field()
+  m_texture = Field()
+  m_prevTexture = Field()
+  m_msaaColorBuffer = Field()
+  m_secondaryTexture = Field()
+  m_rt = Field()
+  m_rtRp = Field()
+  m_context = Field()
+  m_rhi = Field()
+  m_samples = Field()
+  m_mipmap = Field()
+  m_live = Field()
+  m_recursive = Field()
+  m_dirtyTexture = Field()
+  m_multisampling = Field()
+  m_grab = Field()
+  m_mirrorHorizontal = Field()
+  m_mirrorVertical = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QSGNode]:
+    """
+    Reads Qt's data member 'QSGNode * QSGRhiLayer::m_item'.
+    """
+    #  reads the data member QSGNode * QSGRhiLayer::m_item
+    address = self.uglySide.call('ritual_get_11QSGRhiLayer6m_item')
+    from . import QSGNode
+    return QSGNode._cuteAt(address)
+
+  @m_logicalRect.GET
+  def _getM_logicalRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGRhiLayer::m_logicalRect' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSGRhiLayer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QSGRhiLayer::m_logicalRect
+    address = self.uglySide.call('ritual_get_11QSGRhiLayer13m_logicalRect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_pixelSize.GET
+  def _getM_pixelSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGRhiLayer::m_pixelSize' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSGRhiLayer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QSGRhiLayer::m_pixelSize
+    address = self.uglySide.call('ritual_get_11QSGRhiLayer11m_pixelSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_dpr.GET
+  def _getM_dpr(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGRhiLayer::m_dpr'.
+    """
+    #  reads the data member qreal QSGRhiLayer::m_dpr
+    return self.uglySide.call('ritual_get_11QSGRhiLayer5m_dpr')
+
+  @m_format.GET
+  def _getM_format(self) -> QRhiTexture.Format:
+    """
+    Reads Qt's data member 'QRhiTexture::Format QSGRhiLayer::m_format'.
+    """
+    #  reads the data member QRhiTexture::Format QSGRhiLayer::m_format
+    return QRhiTexture.Format(self.uglySide.call(
+        'ritual_get_11QSGRhiLayer8m_format',
+    ))
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[QSGRenderer]:
+    """
+    Reads Qt's data member 'QSGRenderer * QSGRhiLayer::m_renderer'.
+    """
+    #  reads the data member QSGRenderer * QSGRhiLayer::m_renderer
+    address = self.uglySide.call('ritual_get_11QSGRhiLayer10m_renderer')
+    from . import QSGRenderer
+    return QSGRenderer._cuteAt(address)
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture * QSGRhiLayer::m_texture'.
+    """
+    #  reads the data member QRhiTexture * QSGRhiLayer::m_texture
+    address = self.uglySide.call('ritual_get_11QSGRhiLayer9m_texture')
+    return QRhiTexture._cuteAt(address)
+
+  @m_prevTexture.GET
+  def _getM_prevTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture * QSGRhiLayer::m_prevTexture'.
+    """
+    #  reads the data member QRhiTexture * QSGRhiLayer::m_prevTexture
+    address = self.uglySide.call('ritual_get_11QSGRhiLayer13m_prevTexture')
+    return QRhiTexture._cuteAt(address)
+
+  @m_msaaColorBuffer.GET
+  def _getM_msaaColorBuffer(self) -> Optional[QRhiRenderBuffer]:
+    """
+    Reads Qt's data member 'QRhiRenderBuffer *
+    QSGRhiLayer::m_msaaColorBuffer'.
+    """
+    #  reads the data member QRhiRenderBuffer *
+    #      QSGRhiLayer::m_msaaColorBuffer
+    address = self.uglySide.call(
+        'ritual_get_11QSGRhiLayer17m_msaaColorBuffer',
+    )
+    from ..QtGui import QRhiRenderBuffer
+    return QRhiRenderBuffer._cuteAt(address)
+
+  @m_secondaryTexture.GET
+  def _getM_secondaryTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture * QSGRhiLayer::m_secondaryTexture'.
+    """
+    #  reads the data member QRhiTexture * QSGRhiLayer::m_secondaryTexture
+    address = self.uglySide.call(
+        'ritual_get_11QSGRhiLayer18m_secondaryTexture',
+    )
+    return QRhiTexture._cuteAt(address)
+
+  @m_rt.GET
+  def _getM_rt(self) -> Optional[QRhiTextureRenderTarget]:
+    """
+    Reads Qt's data member 'QRhiTextureRenderTarget * QSGRhiLayer::m_rt'.
+    """
+    #  reads the data member QRhiTextureRenderTarget * QSGRhiLayer::m_rt
+    address = self.uglySide.call('ritual_get_11QSGRhiLayer4m_rt')
+    from ..QtGui import QRhiTextureRenderTarget
+    return QRhiTextureRenderTarget._cuteAt(address)
+
+  @m_rtRp.GET
+  def _getM_rtRp(self) -> Optional[QRhiRenderPassDescriptor]:
+    """
+    Reads Qt's data member 'QRhiRenderPassDescriptor * QSGRhiLayer::m_rtRp'.
+    """
+    #  reads the data member QRhiRenderPassDescriptor * QSGRhiLayer::m_rtRp
+    address = self.uglySide.call('ritual_get_11QSGRhiLayer6m_rtRp')
+    from ..QtGui import QRhiRenderPassDescriptor
+    return QRhiRenderPassDescriptor._cuteAt(address)
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QSGDefaultRenderContext]:
+    """
+    Reads Qt's data member 'QSGDefaultRenderContext *
+    QSGRhiLayer::m_context'.
+    """
+    #  reads the data member QSGDefaultRenderContext * QSGRhiLayer::m_context
+    address = self.uglySide.call('ritual_get_11QSGRhiLayer9m_context')
+    from . import QSGDefaultRenderContext
+    return QSGDefaultRenderContext._cuteAt(address)
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QSGRhiLayer::m_rhi'.
+    """
+    #  reads the data member QRhi * QSGRhiLayer::m_rhi
+    address = self.uglySide.call('ritual_get_11QSGRhiLayer5m_rhi')
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_samples.GET
+  def _getM_samples(self) -> int:
+    """
+    Reads Qt's data member 'int QSGRhiLayer::m_samples'.
+    """
+    #  reads the data member int QSGRhiLayer::m_samples
+    return self.uglySide.call('ritual_get_11QSGRhiLayer9m_samples')
+
+  @m_mipmap.GET
+  def _getM_mipmap(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGRhiLayer::m_mipmap'.
+    """
+    #  reads the data member uint QSGRhiLayer::m_mipmap
+    return self.uglySide.call('ritual_get_11QSGRhiLayer8m_mipmap')
+
+  @m_live.GET
+  def _getM_live(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGRhiLayer::m_live'.
+    """
+    #  reads the data member uint QSGRhiLayer::m_live
+    return self.uglySide.call('ritual_get_11QSGRhiLayer6m_live')
+
+  @m_recursive.GET
+  def _getM_recursive(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGRhiLayer::m_recursive'.
+    """
+    #  reads the data member uint QSGRhiLayer::m_recursive
+    return self.uglySide.call('ritual_get_11QSGRhiLayer11m_recursive')
+
+  @m_dirtyTexture.GET
+  def _getM_dirtyTexture(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGRhiLayer::m_dirtyTexture'.
+    """
+    #  reads the data member uint QSGRhiLayer::m_dirtyTexture
+    return self.uglySide.call('ritual_get_11QSGRhiLayer14m_dirtyTexture')
+
+  @m_multisampling.GET
+  def _getM_multisampling(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGRhiLayer::m_multisampling'.
+    """
+    #  reads the data member uint QSGRhiLayer::m_multisampling
+    return self.uglySide.call('ritual_get_11QSGRhiLayer15m_multisampling')
+
+  @m_grab.GET
+  def _getM_grab(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGRhiLayer::m_grab'.
+    """
+    #  reads the data member uint QSGRhiLayer::m_grab
+    return self.uglySide.call('ritual_get_11QSGRhiLayer6m_grab')
+
+  @m_mirrorHorizontal.GET
+  def _getM_mirrorHorizontal(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGRhiLayer::m_mirrorHorizontal'.
+    """
+    #  reads the data member uint QSGRhiLayer::m_mirrorHorizontal
+    return self.uglySide.call('ritual_get_11QSGRhiLayer18m_mirrorHorizontal')
+
+  @m_mirrorVertical.GET
+  def _getM_mirrorVertical(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGRhiLayer::m_mirrorVertical'.
+    """
+    #  reads the data member uint QSGRhiLayer::m_mirrorVertical
+    return self.uglySide.call('ritual_get_11QSGRhiLayer16m_mirrorVertical')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -264,7 +520,6 @@ class QSGRhiLayer(QSGLayer):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QSGRhiLayer10rhiTextureEv'
     address = self.uglySide.call(ritual)
-    from ..QtGui import QRhiTexture
     return QRhiTexture._cuteAt(address)
 
   def normalizedTextureSubRect(self) -> QRectF:
@@ -311,6 +566,301 @@ class QSGRhiLayer(QSGLayer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.SET
+  def _setM_item(self, value: QSGNode) -> None:
+    """
+    Writes Qt's data member 'QSGNode * QSGRhiLayer::m_item'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGNode
+    if not isinstance(value, (QSGNode, NoneType)):
+      raise TypeException('m_item', value, QSGNode, NoneType)
+    #  writes the data member QSGNode * QSGRhiLayer::m_item
+    self.uglySide.call(
+        'ritual_set_11QSGRhiLayer6m_item', self._addressOf(value, 'QSGNode'),
+    )
+
+  @m_logicalRect.SET
+  def _setM_logicalRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGRhiLayer::m_logicalRect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_logicalRect', value, QRectF)
+    #  writes the data member QRectF QSGRhiLayer::m_logicalRect
+    self.uglySide.call(
+        'ritual_set_11QSGRhiLayer13m_logicalRect', self._valueOf(value),
+    )
+
+  @m_pixelSize.SET
+  def _setM_pixelSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGRhiLayer::m_pixelSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_pixelSize', value, QSize)
+    #  writes the data member QSize QSGRhiLayer::m_pixelSize
+    self.uglySide.call(
+        'ritual_set_11QSGRhiLayer11m_pixelSize', self._valueOf(value),
+    )
+
+  @m_dpr.SET
+  def _setM_dpr(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSGRhiLayer::m_dpr'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dpr', value, int, float)
+    #  writes the data member qreal QSGRhiLayer::m_dpr
+    self.uglySide.call('ritual_set_11QSGRhiLayer5m_dpr', value)
+
+  @m_format.SET
+  def _setM_format(self, value: QRhiTexture.Format) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture::Format QSGRhiLayer::m_format'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiTexture.Format):
+      raise TypeException('m_format', value, QRhiTexture.Format)
+    #  writes the data member QRhiTexture::Format QSGRhiLayer::m_format
+    self.uglySide.call('ritual_set_11QSGRhiLayer8m_format', value.value)
+
+  @m_renderer.SET
+  def _setM_renderer(self, value: QSGRenderer) -> None:
+    """
+    Writes Qt's data member 'QSGRenderer * QSGRhiLayer::m_renderer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGRenderer
+    if not isinstance(value, (QSGRenderer, NoneType)):
+      raise TypeException('m_renderer', value, QSGRenderer, NoneType)
+    #  writes the data member QSGRenderer * QSGRhiLayer::m_renderer
+    self.uglySide.call(
+        'ritual_set_11QSGRhiLayer10m_renderer', self._addressOf(value),
+    )
+
+  @m_texture.SET
+  def _setM_texture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture * QSGRhiLayer::m_texture'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_texture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture * QSGRhiLayer::m_texture
+    self.uglySide.call(
+        'ritual_set_11QSGRhiLayer9m_texture', self._addressOf(value),
+    )
+
+  @m_prevTexture.SET
+  def _setM_prevTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture * QSGRhiLayer::m_prevTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_prevTexture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture * QSGRhiLayer::m_prevTexture
+    self.uglySide.call(
+        'ritual_set_11QSGRhiLayer13m_prevTexture', self._addressOf(value),
+    )
+
+  @m_msaaColorBuffer.SET
+  def _setM_msaaColorBuffer(self, value: QRhiRenderBuffer) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderBuffer *
+    QSGRhiLayer::m_msaaColorBuffer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiRenderBuffer
+    if not isinstance(value, (QRhiRenderBuffer, NoneType)):
+      raise TypeException(
+          'm_msaaColorBuffer', value, QRhiRenderBuffer, NoneType)
+    #  writes the data member QRhiRenderBuffer *
+    #      QSGRhiLayer::m_msaaColorBuffer
+    self.uglySide.call(
+        'ritual_set_11QSGRhiLayer17m_msaaColorBuffer',
+        self._addressOf(value),
+    )
+
+  @m_secondaryTexture.SET
+  def _setM_secondaryTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture * QSGRhiLayer::m_secondaryTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_secondaryTexture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture * QSGRhiLayer::m_secondaryTexture
+    self.uglySide.call(
+        'ritual_set_11QSGRhiLayer18m_secondaryTexture',
+        self._addressOf(value),
+    )
+
+  @m_rt.SET
+  def _setM_rt(self, value: QRhiTextureRenderTarget) -> None:
+    """
+    Writes Qt's data member 'QRhiTextureRenderTarget * QSGRhiLayer::m_rt'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTextureRenderTarget
+    if not isinstance(value, (QRhiTextureRenderTarget, NoneType)):
+      raise TypeException('m_rt', value, QRhiTextureRenderTarget, NoneType)
+    #  writes the data member QRhiTextureRenderTarget * QSGRhiLayer::m_rt
+    self.uglySide.call(
+        'ritual_set_11QSGRhiLayer4m_rt', self._addressOf(value),
+    )
+
+  @m_rtRp.SET
+  def _setM_rtRp(self, value: QRhiRenderPassDescriptor) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderPassDescriptor * QSGRhiLayer::m_rtRp'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiRenderPassDescriptor
+    if not isinstance(value, (QRhiRenderPassDescriptor, NoneType)):
+      raise TypeException(
+          'm_rtRp', value, QRhiRenderPassDescriptor, NoneType)
+    #  writes the data member QRhiRenderPassDescriptor * QSGRhiLayer::m_rtRp
+    self.uglySide.call(
+        'ritual_set_11QSGRhiLayer6m_rtRp', self._addressOf(value),
+    )
+
+  @m_context.SET
+  def _setM_context(self, value: QSGDefaultRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGDefaultRenderContext *
+    QSGRhiLayer::m_context'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QSGDefaultRenderContext
+    if not isinstance(value, (QSGDefaultRenderContext, NoneType)):
+      raise TypeException(
+          'm_context', value, QSGDefaultRenderContext, NoneType)
+    #  writes the data member QSGDefaultRenderContext *
+    #      QSGRhiLayer::m_context
+    self.uglySide.call(
+        'ritual_set_11QSGRhiLayer9m_context', self._addressOf(value),
+    )
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QSGRhiLayer::m_rhi'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QSGRhiLayer::m_rhi
+    self.uglySide.call(
+        'ritual_set_11QSGRhiLayer5m_rhi', self._addressOf(value),
+    )
+
+  @m_samples.SET
+  def _setM_samples(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGRhiLayer::m_samples'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_samples', value, int)
+    #  writes the data member int QSGRhiLayer::m_samples
+    self.uglySide.call('ritual_set_11QSGRhiLayer9m_samples', value)
+
+  @m_mipmap.SET
+  def _setM_mipmap(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGRhiLayer::m_mipmap'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mipmap', value, int)
+    #  writes the data member uint QSGRhiLayer::m_mipmap
+    self.uglySide.call('ritual_set_11QSGRhiLayer8m_mipmap', value)
+
+  @m_live.SET
+  def _setM_live(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGRhiLayer::m_live'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_live', value, int)
+    #  writes the data member uint QSGRhiLayer::m_live
+    self.uglySide.call('ritual_set_11QSGRhiLayer6m_live', value)
+
+  @m_recursive.SET
+  def _setM_recursive(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGRhiLayer::m_recursive'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_recursive', value, int)
+    #  writes the data member uint QSGRhiLayer::m_recursive
+    self.uglySide.call('ritual_set_11QSGRhiLayer11m_recursive', value)
+
+  @m_dirtyTexture.SET
+  def _setM_dirtyTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGRhiLayer::m_dirtyTexture'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyTexture', value, int)
+    #  writes the data member uint QSGRhiLayer::m_dirtyTexture
+    self.uglySide.call('ritual_set_11QSGRhiLayer14m_dirtyTexture', value)
+
+  @m_multisampling.SET
+  def _setM_multisampling(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGRhiLayer::m_multisampling'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_multisampling', value, int)
+    #  writes the data member uint QSGRhiLayer::m_multisampling
+    self.uglySide.call('ritual_set_11QSGRhiLayer15m_multisampling', value)
+
+  @m_grab.SET
+  def _setM_grab(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGRhiLayer::m_grab'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_grab', value, int)
+    #  writes the data member uint QSGRhiLayer::m_grab
+    self.uglySide.call('ritual_set_11QSGRhiLayer6m_grab', value)
+
+  @m_mirrorHorizontal.SET
+  def _setM_mirrorHorizontal(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGRhiLayer::m_mirrorHorizontal'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mirrorHorizontal', value, int)
+    #  writes the data member uint QSGRhiLayer::m_mirrorHorizontal
+    self.uglySide.call('ritual_set_11QSGRhiLayer18m_mirrorHorizontal', value)
+
+  @m_mirrorVertical.SET
+  def _setM_mirrorVertical(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGRhiLayer::m_mirrorVertical'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mirrorVertical', value, int)
+    #  writes the data member uint QSGRhiLayer::m_mirrorVertical
+    self.uglySide.call('ritual_set_11QSGRhiLayer16m_mirrorVertical', value)
 
   @overload(QSGNode)
   @overload(NoneType)

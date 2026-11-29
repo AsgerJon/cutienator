@@ -12,9 +12,12 @@ QCanvasPainterPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -22,10 +25,11 @@ from ..QtCore import QList
 from . import QCanvasPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRectF
-  from ..QtGui import QFont, QImage, QRhiTexture, QTransform, QVectorPath
+  from ..QtGui import QFixedPoint, QFont, QFontEngine, QImage, QRhiTexture
+  from ..QtGui import QTransform, QVectorPath
   from . import QCPainterEngine, QCanvasBoxShadow, QCanvasImage
   from . import QCanvasOffscreenCanvas
 else:
@@ -34,7 +38,9 @@ else:
   #  see 'WAIT'.
   QCanvasBoxShadow = WAIT['QCanvasBoxShadow']
   QCanvasOffscreenCanvas = WAIT['QCanvasOffscreenCanvas']
+  QFixedPoint = WAIT['QFixedPoint']
   QFont = WAIT['QFont']
+  QFontEngine = WAIT['QFontEngine']
   QImage = WAIT['QImage']
   QRectF = WAIT['QRectF']
   QRhiTexture = WAIT['QRhiTexture']
@@ -55,12 +61,15 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasPainterPrivate that has a ritual and that
-  Python can call so far, 14 names in all: 'engine', 'get',
+  Python can call so far, 15 names in all: 'engine', 'get',
   'generateImageKey', 'getQCanvasImage', 'handleCleanupTextures',
   'clearTextureCache', 'markTextureIdUsed', 'setStencilClip',
-  'setBrushTransform', 'setFont', 'fillText', 'textBoundingBox',
-  'drawBoxShadow', 'setAntialiasingEnabled'. It can be made from Python, in 1
-  way; see '__init__'.
+  'setBrushTransform', 'setFont', 'fillText', 'fillShapedText',
+  'textBoundingBox', 'drawBoxShadow', 'setAntialiasingEnabled'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QCanvasPainterPrivate that Python can read are attributes, 3 in all:
+  'm_imageTracker', 'm_maxTextures', 'm_trackingDisabled'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +79,9 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QCanvasPainterPrivate *QCanvasPainterPrivate::get(const
     QCanvasPainter *painter)': takes in Python what 'QCanvasPainterPrivate
     *QCanvasPainterPrivate::get(QCanvasPainter *painter)' takes.
-  - Qt's 'void QCanvasPainterPrivate::fillShapedText(QFontEngine *fontEngine,
-    const quint32 *glyphIndexes, const QFixedPoint *glyphPositions, int
-    glyphCount)': names 'quint32', which has no cute class yet.
+  - Qt's 'reads the data member QCPainterRhiRenderer *
+    QCanvasPainterPrivate::m_renderer': gives 'QCPainterRhiRenderer', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -85,9 +94,6 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QCanvasPainterPrivate.
-  - Each name of Qt's QCanvasPainterPrivate that has no cute function yet,
-    'fillShapedText', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,12 +147,56 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanvasPainterPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_imageTracker = Field()
+  m_maxTextures = Field()
+  m_trackingDisabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_imageTracker.GET
+  def _getM_imageTracker(self) -> QCanvasImageTracker:
+    """
+    Reads Qt's data member 'QCanvasImageTracker
+    QCanvasPainterPrivate::m_imageTracker' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QCanvasPainterPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCanvasImageTracker
+    #      QCanvasPainterPrivate::m_imageTracker
+    address = self.uglySide.call(
+        'ritual_get_21QCanvasPainterPrivate14m_imageTracker',
+    )
+    from . import QCanvasImageTracker
+    return QCanvasImageTracker._cuteInside(address, self)
+
+  @m_maxTextures.GET
+  def _getM_maxTextures(self) -> int:
+    """
+    Reads Qt's data member 'int QCanvasPainterPrivate::m_maxTextures'.
+    """
+    #  reads the data member int QCanvasPainterPrivate::m_maxTextures
+    return self.uglySide.call(
+        'ritual_get_21QCanvasPainterPrivate13m_maxTextures',
+    )
+
+  @m_trackingDisabled.GET
+  def _getM_trackingDisabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCanvasPainterPrivate::m_trackingDisabled'.
+    """
+    #  reads the data member bool QCanvasPainterPrivate::m_trackingDisabled
+    return self.uglySide.call(
+        'ritual_get_21QCanvasPainterPrivate18m_trackingDisabled',
+    )
 
   def engine(self) -> Optional[QCPainterEngine]:
     """
@@ -283,6 +333,49 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_imageTracker.SET
+  def _setM_imageTracker(self, value: QCanvasImageTracker) -> None:
+    """
+    Writes Qt's data member 'QCanvasImageTracker
+    QCanvasPainterPrivate::m_imageTracker'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QCanvasImageTracker
+    if not isinstance(value, QCanvasImageTracker):
+      raise TypeException('m_imageTracker', value, QCanvasImageTracker)
+    #  writes the data member QCanvasImageTracker
+    #      QCanvasPainterPrivate::m_imageTracker
+    self.uglySide.call(
+        'ritual_set_21QCanvasPainterPrivate14m_imageTracker',
+        self._valueOf(value),
+    )
+
+  @m_maxTextures.SET
+  def _setM_maxTextures(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCanvasPainterPrivate::m_maxTextures'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxTextures', value, int)
+    #  writes the data member int QCanvasPainterPrivate::m_maxTextures
+    self.uglySide.call(
+        'ritual_set_21QCanvasPainterPrivate13m_maxTextures', value,
+    )
+
+  @m_trackingDisabled.SET
+  def _setM_trackingDisabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCanvasPainterPrivate::m_trackingDisabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_trackingDisabled', value, bool)
+    #  writes the data member bool QCanvasPainterPrivate::m_trackingDisabled
+    self.uglySide.call(
+        'ritual_set_21QCanvasPainterPrivate18m_trackingDisabled', value,
+    )
 
   @overload(QList[QRectF])
   def setStencilClip(self, rects: QList[QRectF]) -> None:
@@ -671,6 +764,49 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
         text, self._valueOf(rect),
     )
 
+  @overload(QFontEngine, list, QList[QFixedPoint])
+  @overload(NoneType, list, QList[QFixedPoint])
+  def fillShapedText(
+      self,
+      fontEngine: Optional[QFontEngine],
+      glyphIndexes: list,
+      glyphPositions: QList[QFixedPoint],
+  ) -> None:
+    """
+    Calls Qt's 'void QCanvasPainterPrivate::fillShapedText(QFontEngine
+    *fontEngine, const quint32 *glyphIndexes, const QList<QFixedPoint>
+    &glyphPositions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvaspainterprivate.html#fillShapedText
+
+    Parameters
+    ----------
+
+    fontEngine : Optional[QFontEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    glyphIndexes : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    glyphPositions : QList[QFixedPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QCanvasPainterPrivate::fillShapedText(QFontEngine *fontEngine,
+    #      const quint32 *glyphIndexes, const QList<QFixedPoint>
+    #      &glyphPositions)
+    glyphIndexes = (ctypes.c_uint * len(glyphIndexes))(*glyphIndexes)
+    self.uglySide.call(
+        'ritual_listed_ZN21QCanvasPainterPrivate14fillShapedTextEP11QFontEn'
+        'ginePKjPK11QFixedPointi',
+        self._addressOf(fontEngine), ctypes.addressof(glyphIndexes),
+        self._valueOf(glyphPositions),
+    )
+
   @overload(QCanvasPainter, QCanvasBoxShadow)
   @overload(NoneType, QCanvasBoxShadow)
   def drawBoxShadow(
@@ -703,17 +839,3 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
         'K16QCanvasBoxShadow',
         self._addressOf(painter), self._valueOf(shadow),
     )
-
-  @staticmethod
-  def fillShapedText(*__, **_) -> Never:
-    """
-    Qt's 'void QCanvasPainterPrivate::fillShapedText(QFontEngine *fontEngine,
-    const quint32 *glyphIndexes, const QFixedPoint *glyphPositions, int
-    glyphCount)': names 'quint32', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCanvasPainterPrivate.fillShapedText' has no cute function yet. "
-        "Qt's 'void QCanvasPainterPrivate::fillShapedText(QFontEngine "
-        "*fontEngine, const quint32 *glyphIndexes, const QFixedPoint "
-        "*glyphPositions, int glyphCount)': names 'quint32', which has no "
-        "cute class yet.")

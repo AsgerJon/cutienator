@@ -8,6 +8,39 @@
     "ritual_ZN36QSslPreSharedKeyAuthenticatorPrivateC1Ev": ["address"],
     "ritual_ZN36QSslPreSharedKeyAuthenticatorPrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN36QSslPreSharedKeyAuthenticatorPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_36QSslPreSharedKeyAuthenticatorPrivate12identityHint": [
+      "address", "address"
+    ],
+    "ritual_set_36QSslPreSharedKeyAuthenticatorPrivate12identityHint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QSslPreSharedKeyAuthenticatorPrivate8identity": [
+      "address", "address"
+    ],
+    "ritual_set_36QSslPreSharedKeyAuthenticatorPrivate8identity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QSslPreSharedKeyAuthenticatorPrivate21maximumIdentityLength": [
+      "int", "address"
+    ],
+    "ritual_set_36QSslPreSharedKeyAuthenticatorPrivate21maximumIdentityLength": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_36QSslPreSharedKeyAuthenticatorPrivate12preSharedKey": [
+      "address", "address"
+    ],
+    "ritual_set_36QSslPreSharedKeyAuthenticatorPrivate12preSharedKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QSslPreSharedKeyAuthenticatorPrivate25maximumPreSharedKeyLength": [
+      "int", "address"
+    ],
+    "ritual_set_36QSslPreSharedKeyAuthenticatorPrivate25maximumPreSharedKeyLength": [
+      "nothing", "address", "int"
     ]
   }
 }

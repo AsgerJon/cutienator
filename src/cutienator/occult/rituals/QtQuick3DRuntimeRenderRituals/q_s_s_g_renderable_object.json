@@ -8,6 +8,58 @@
     "ritual_ZN20QSSGRenderableObjectC1ENS_4TypeE25QSSGRenderableObjectFlagsRK9QVector3DRK11QSSGBounds3fff": [
       "address", "unsigned char", "address", "address", "address", "float",
       "float", "float"
+    ],
+    "ritual_get_20QSSGRenderableObject6bounds": ["address", "address"],
+    "ritual_get_20QSSGRenderableObject12globalBounds": ["address", "address"],
+    "ritual_set_20QSSGRenderableObject12globalBounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGRenderableObject22globalBoundsInstancing": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGRenderableObject22globalBoundsInstancing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGRenderableObject15renderableFlags": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGRenderableObject15renderableFlags": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGRenderableObject16worldCenterPoint": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGRenderableObject16worldCenterPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGRenderableObject11depthBiasSq": ["float", "address"],
+    "ritual_set_20QSSGRenderableObject11depthBiasSq": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QSSGRenderableObject9camdistSq": ["float", "address"],
+    "ritual_set_20QSSGRenderableObject9camdistSq": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QSSGRenderableObject14depthWriteMode": ["int", "address"],
+    "ritual_set_20QSSGRenderableObject14depthWriteMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QSSGRenderableObject4type": ["unsigned char", "address"],
+    "ritual_get_20QSSGRenderableObject16instancingLodMin": [
+      "float", "address"
+    ],
+    "ritual_set_20QSSGRenderableObject16instancingLodMin": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QSSGRenderableObject16instancingLodMax": [
+      "float", "address"
+    ],
+    "ritual_set_20QSSGRenderableObject16instancingLodMax": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QSSGRenderableObject11isInstanced": ["bool", "address"],
+    "ritual_set_20QSSGRenderableObject11isInstanced": [
+      "nothing", "address", "bool"
     ]
   }
 }

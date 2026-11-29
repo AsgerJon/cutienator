@@ -139,3 +139,131 @@ QVector3D *ritual_ZNK23QSSGRenderInstanceTable22getShadowBoundsMaximumEv(
     const QSSGRenderInstanceTable *self) {
   return new QVector3D(self->getShadowBoundsMaximum());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QSSGRenderInstanceTable::instanceCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QSSGRenderInstanceTable13instanceCount(
+    QSSGRenderInstanceTable *self) {
+  return self->instanceCount;
+}
+
+//  writes the data member int QSSGRenderInstanceTable::instanceCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGRenderInstanceTable13instanceCount(
+    QSSGRenderInstanceTable *self,
+    int value) {
+  self->instanceCount = value;
+}
+
+//  reads the data member int QSSGRenderInstanceTable::instanceSerial
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QSSGRenderInstanceTable14instanceSerial(
+    QSSGRenderInstanceTable *self) {
+  return self->instanceSerial;
+}
+
+//  writes the data member int QSSGRenderInstanceTable::instanceSerial
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGRenderInstanceTable14instanceSerial(
+    QSSGRenderInstanceTable *self,
+    int value) {
+  self->instanceSerial = value;
+}
+
+//  reads the data member int QSSGRenderInstanceTable::instanceStride
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QSSGRenderInstanceTable14instanceStride(
+    QSSGRenderInstanceTable *self) {
+  return self->instanceStride;
+}
+
+//  writes the data member int QSSGRenderInstanceTable::instanceStride
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGRenderInstanceTable14instanceStride(
+    QSSGRenderInstanceTable *self,
+    int value) {
+  self->instanceStride = value;
+}
+
+//  reads the data member bool QSSGRenderInstanceTable::transparency
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QSSGRenderInstanceTable12transparency(
+    QSSGRenderInstanceTable *self) {
+  return self->transparency;
+}
+
+//  writes the data member bool QSSGRenderInstanceTable::transparency
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGRenderInstanceTable12transparency(
+    QSSGRenderInstanceTable *self,
+    bool value) {
+  self->transparency = value;
+}
+
+//  reads the data member bool QSSGRenderInstanceTable::depthSorting
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QSSGRenderInstanceTable12depthSorting(
+    QSSGRenderInstanceTable *self) {
+  return self->depthSorting;
+}
+
+//  writes the data member bool QSSGRenderInstanceTable::depthSorting
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGRenderInstanceTable12depthSorting(
+    QSSGRenderInstanceTable *self,
+    bool value) {
+  self->depthSorting = value;
+}
+
+//  reads the data member QVector3D
+//      QSSGRenderInstanceTable::shadowBoundsMinimum
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QSSGRenderInstanceTable19shadowBoundsMinimum(
+    QSSGRenderInstanceTable *self) {
+  return &self->shadowBoundsMinimum;
+}
+
+//  writes the data member QVector3D
+//      QSSGRenderInstanceTable::shadowBoundsMinimum
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGRenderInstanceTable19shadowBoundsMinimum(
+    QSSGRenderInstanceTable *self,
+    const QVector3D *value) {
+  self->shadowBoundsMinimum = *value;
+}
+
+//  reads the data member QVector3D
+//      QSSGRenderInstanceTable::shadowBoundsMaximum
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QSSGRenderInstanceTable19shadowBoundsMaximum(
+    QSSGRenderInstanceTable *self) {
+  return &self->shadowBoundsMaximum;
+}
+
+//  writes the data member QVector3D
+//      QSSGRenderInstanceTable::shadowBoundsMaximum
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGRenderInstanceTable19shadowBoundsMaximum(
+    QSSGRenderInstanceTable *self,
+    const QVector3D *value) {
+  self->shadowBoundsMaximum = *value;
+}
+
+//  reads the data member QByteArray QSSGRenderInstanceTable::table
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_23QSSGRenderInstanceTable5table(
+    QSSGRenderInstanceTable *self) {
+  return &self->table;
+}
+
+//  writes the data member QByteArray QSSGRenderInstanceTable::table
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGRenderInstanceTable5table(
+    QSSGRenderInstanceTable *self,
+    const QByteArray *value) {
+  self->table = *value;
+}

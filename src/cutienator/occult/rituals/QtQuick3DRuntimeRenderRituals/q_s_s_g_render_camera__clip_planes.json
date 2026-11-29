@@ -21,6 +21,7 @@
     "ritual_ZN16QSSGRenderCamera10ClipPlanes10setClipFarEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN16QSSGRenderCamera10ClipPlanesD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSSGRenderCamera10ClipPlanesD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSSGRenderCamera10ClipPlanesC1ERKS0_": ["address", "address"]
   }
 }

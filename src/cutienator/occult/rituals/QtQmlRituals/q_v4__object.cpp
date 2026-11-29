@@ -966,3 +966,18 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QV4_Object__QV4_ArrayData_Type(QV4::ArrayData::Type *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  bool QV4::Object::arrayPut(uint index, const QList<QV4::Value> &values)
+extern "C" Q_DECL_EXPORT
+bool ritual_listed_ZN3QV46Object8arrayPutEjPKNS_5ValueEj(
+    QV4::Object *self,
+    uint index,
+    const QList<QV4::Value> *values) {
+  return self->arrayPut(index, values->constData(), uint(values->size()));
+}

@@ -91,3 +91,66 @@ bool ritual_own_ZN18qdesigner_internal19QDesignerWidgetItem11eventFilterEP7QObje
       watched,
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const Qt::Orientations
+//      qdesigner_internal::QDesignerWidgetItem::m_orientations
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal19QDesignerWidgetItem14m_orientations(
+    qdesigner_internal::QDesignerWidgetItem *self) {
+  return static_cast<int>(self->m_orientations.toInt());
+}
+
+//  reads the data member QSize
+//      qdesigner_internal::QDesignerWidgetItem::m_nonLaidOutMinSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_18qdesigner_internal19QDesignerWidgetItem19m_nonLaidOutMinSize(
+    qdesigner_internal::QDesignerWidgetItem *self) {
+  return &self->m_nonLaidOutMinSize;
+}
+
+//  writes the data member QSize
+//      qdesigner_internal::QDesignerWidgetItem::m_nonLaidOutMinSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19QDesignerWidgetItem19m_nonLaidOutMinSize(
+    qdesigner_internal::QDesignerWidgetItem *self,
+    const QSize *value) {
+  self->m_nonLaidOutMinSize = *value;
+}
+
+//  reads the data member QSize
+//      qdesigner_internal::QDesignerWidgetItem::m_nonLaidOutSizeHint
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_18qdesigner_internal19QDesignerWidgetItem20m_nonLaidOutSizeHint(
+    qdesigner_internal::QDesignerWidgetItem *self) {
+  return &self->m_nonLaidOutSizeHint;
+}
+
+//  writes the data member QSize
+//      qdesigner_internal::QDesignerWidgetItem::m_nonLaidOutSizeHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19QDesignerWidgetItem20m_nonLaidOutSizeHint(
+    qdesigner_internal::QDesignerWidgetItem *self,
+    const QSize *value) {
+  self->m_nonLaidOutSizeHint = *value;
+}
+
+//  reads the data member const QLayout *
+//      qdesigner_internal::QDesignerWidgetItem::m_cachedContainingLayout
+extern "C" Q_DECL_EXPORT
+const QLayout *ritual_get_18qdesigner_internal19QDesignerWidgetItem24m_cachedContainingLayout(
+    qdesigner_internal::QDesignerWidgetItem *self) {
+  return self->m_cachedContainingLayout;
+}
+
+//  writes the data member const QLayout *
+//      qdesigner_internal::QDesignerWidgetItem::m_cachedContainingLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19QDesignerWidgetItem24m_cachedContainingLayout(
+    qdesigner_internal::QDesignerWidgetItem *self,
+    const QLayout *value) {
+  self->m_cachedContainingLayout = value;
+}

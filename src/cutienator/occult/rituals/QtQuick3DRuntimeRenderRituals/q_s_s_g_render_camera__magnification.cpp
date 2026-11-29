@@ -57,3 +57,15 @@ void ritual_ZN16QSSGRenderCamera13MagnificationD1Ev(
     QSSGRenderCamera::Magnification *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderCamera::Magnification::Magnification(const
+//      QSSGRenderCamera::Magnification &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderCamera::Magnification *ritual_ZN16QSSGRenderCamera13MagnificationC1ERKS0_(
+    const QSSGRenderCamera::Magnification *other) {
+  return new QSSGRenderCamera::Magnification(*other);
+}

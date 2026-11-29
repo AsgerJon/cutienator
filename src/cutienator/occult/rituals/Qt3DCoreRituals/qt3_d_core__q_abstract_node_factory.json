@@ -21,6 +21,19 @@
     ],
     "ritual_ZN8Qt3DCore20QAbstractNodeFactory10createNodeINS_7QEntityEEEPT_PKc": [
       "address", "chars"
+    ],
+    "ritual_list_make_Qt3DCore__QAbstractNodeFactory_ptr": ["address"],
+    "ritual_list_add_Qt3DCore__QAbstractNodeFactory_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DCore__QAbstractNodeFactory_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DCore__QAbstractNodeFactory_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DCore__QAbstractNodeFactory_ptr": [
+      "nothing", "address"
     ]
   }
 }

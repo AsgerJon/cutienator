@@ -161,3 +161,191 @@ QSvgStyleProperty::Type ritual_own_ZNK13QSvgFontStyle4typeEv(
     const QSvgFontStyle *self) {
   return self->QSvgFontStyle::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSvgFontStyle::QSvgFontStyle(const QSvgFontStyle &other)
+extern "C" Q_DECL_EXPORT
+QSvgFontStyle *ritual_ZN13QSvgFontStyleC1ERKS_(const QSvgFontStyle *other) {
+  return new CuteQSvgFontStyle(*other);
+}
+
+//  reads the data member QFont QSvgFontStyle::m_qfont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_13QSvgFontStyle7m_qfont(QSvgFontStyle *self) {
+  return &self->m_qfont;
+}
+
+//  writes the data member QFont QSvgFontStyle::m_qfont
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFontStyle7m_qfont(
+    QSvgFontStyle *self,
+    const QFont *value) {
+  self->m_qfont = *value;
+}
+
+//  reads the data member int QSvgFontStyle::m_weight
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QSvgFontStyle8m_weight(QSvgFontStyle *self) {
+  return self->m_weight;
+}
+
+//  writes the data member int QSvgFontStyle::m_weight
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFontStyle8m_weight(QSvgFontStyle *self, int value) {
+  self->m_weight = value;
+}
+
+//  reads the data member Qt::Alignment QSvgFontStyle::m_textAnchor
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QSvgFontStyle12m_textAnchor(QSvgFontStyle *self) {
+  return static_cast<int>(self->m_textAnchor.toInt());
+}
+
+//  writes the data member Qt::Alignment QSvgFontStyle::m_textAnchor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFontStyle12m_textAnchor(
+    QSvgFontStyle *self,
+    int value) {
+  self->m_textAnchor = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member QSvgFont * QSvgFontStyle::m_oldSvgFont
+extern "C" Q_DECL_EXPORT
+QSvgFont *ritual_get_13QSvgFontStyle12m_oldSvgFont(QSvgFontStyle *self) {
+  return self->m_oldSvgFont;
+}
+
+//  writes the data member QSvgFont * QSvgFontStyle::m_oldSvgFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFontStyle12m_oldSvgFont(
+    QSvgFontStyle *self,
+    QSvgFont *value) {
+  self->m_oldSvgFont = value;
+}
+
+//  reads the data member QFont QSvgFontStyle::m_oldQFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_13QSvgFontStyle10m_oldQFont(QSvgFontStyle *self) {
+  return &self->m_oldQFont;
+}
+
+//  writes the data member QFont QSvgFontStyle::m_oldQFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFontStyle10m_oldQFont(
+    QSvgFontStyle *self,
+    const QFont *value) {
+  self->m_oldQFont = *value;
+}
+
+//  reads the data member Qt::Alignment QSvgFontStyle::m_oldTextAnchor
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QSvgFontStyle15m_oldTextAnchor(QSvgFontStyle *self) {
+  return static_cast<int>(self->m_oldTextAnchor.toInt());
+}
+
+//  writes the data member Qt::Alignment QSvgFontStyle::m_oldTextAnchor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFontStyle15m_oldTextAnchor(
+    QSvgFontStyle *self,
+    int value) {
+  self->m_oldTextAnchor = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member int QSvgFontStyle::m_oldWeight
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QSvgFontStyle11m_oldWeight(QSvgFontStyle *self) {
+  return self->m_oldWeight;
+}
+
+//  writes the data member int QSvgFontStyle::m_oldWeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFontStyle11m_oldWeight(
+    QSvgFontStyle *self,
+    int value) {
+  self->m_oldWeight = value;
+}
+
+//  reads the data member uint QSvgFontStyle::m_familySet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QSvgFontStyle11m_familySet(QSvgFontStyle *self) {
+  return self->m_familySet;
+}
+
+//  writes the data member uint QSvgFontStyle::m_familySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFontStyle11m_familySet(
+    QSvgFontStyle *self,
+    uint value) {
+  self->m_familySet = value;
+}
+
+//  reads the data member uint QSvgFontStyle::m_sizeSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QSvgFontStyle9m_sizeSet(QSvgFontStyle *self) {
+  return self->m_sizeSet;
+}
+
+//  writes the data member uint QSvgFontStyle::m_sizeSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFontStyle9m_sizeSet(QSvgFontStyle *self, uint value) {
+  self->m_sizeSet = value;
+}
+
+//  reads the data member uint QSvgFontStyle::m_styleSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QSvgFontStyle10m_styleSet(QSvgFontStyle *self) {
+  return self->m_styleSet;
+}
+
+//  writes the data member uint QSvgFontStyle::m_styleSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFontStyle10m_styleSet(
+    QSvgFontStyle *self,
+    uint value) {
+  self->m_styleSet = value;
+}
+
+//  reads the data member uint QSvgFontStyle::m_variantSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QSvgFontStyle12m_variantSet(QSvgFontStyle *self) {
+  return self->m_variantSet;
+}
+
+//  writes the data member uint QSvgFontStyle::m_variantSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFontStyle12m_variantSet(
+    QSvgFontStyle *self,
+    uint value) {
+  self->m_variantSet = value;
+}
+
+//  reads the data member uint QSvgFontStyle::m_weightSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QSvgFontStyle11m_weightSet(QSvgFontStyle *self) {
+  return self->m_weightSet;
+}
+
+//  writes the data member uint QSvgFontStyle::m_weightSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFontStyle11m_weightSet(
+    QSvgFontStyle *self,
+    uint value) {
+  self->m_weightSet = value;
+}
+
+//  reads the data member uint QSvgFontStyle::m_textAnchorSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QSvgFontStyle15m_textAnchorSet(QSvgFontStyle *self) {
+  return self->m_textAnchorSet;
+}
+
+//  writes the data member uint QSvgFontStyle::m_textAnchorSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFontStyle15m_textAnchorSet(
+    QSvgFontStyle *self,
+    uint value) {
+  self->m_textAnchorSet = value;
+}

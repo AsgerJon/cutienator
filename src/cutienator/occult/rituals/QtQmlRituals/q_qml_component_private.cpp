@@ -407,3 +407,71 @@ void ritual_drop_QQmlComponentPrivate__QQmlRefPointer_QV4_ExecutableCompilationU
     QQmlRefPointer<QV4::ExecutableCompilationUnit> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlComponentPrivate::QQmlComponentPrivate()
+extern "C" Q_DECL_EXPORT
+QQmlComponentPrivate *ritual_ZN20QQmlComponentPrivateC1Ev() {
+  return new QQmlComponentPrivate();
+}
+
+//  reads the data member QQmlEngine * QQmlComponentPrivate::m_engine
+extern "C" Q_DECL_EXPORT
+QQmlEngine *ritual_get_20QQmlComponentPrivate8m_engine(
+    QQmlComponentPrivate *self) {
+  return self->m_engine;
+}
+
+//  writes the data member QQmlEngine * QQmlComponentPrivate::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlComponentPrivate8m_engine(
+    QQmlComponentPrivate *self,
+    QQmlEngine *value) {
+  self->m_engine = value;
+}
+
+//  reads the data member QUrl QQmlComponentPrivate::m_url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_20QQmlComponentPrivate5m_url(QQmlComponentPrivate *self) {
+  return &self->m_url;
+}
+
+//  writes the data member QUrl QQmlComponentPrivate::m_url
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlComponentPrivate5m_url(
+    QQmlComponentPrivate *self,
+    const QUrl *value) {
+  self->m_url = *value;
+}
+
+//  reads the data member qreal QQmlComponentPrivate::m_progress
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQmlComponentPrivate10m_progress(
+    QQmlComponentPrivate *self) {
+  return self->m_progress;
+}
+
+//  writes the data member qreal QQmlComponentPrivate::m_progress
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlComponentPrivate10m_progress(
+    QQmlComponentPrivate *self,
+    qreal value) {
+  self->m_progress = value;
+}
+
+//  reads the data member int QQmlComponentPrivate::m_start
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQmlComponentPrivate7m_start(QQmlComponentPrivate *self) {
+  return self->m_start;
+}
+
+//  writes the data member int QQmlComponentPrivate::m_start
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlComponentPrivate7m_start(
+    QQmlComponentPrivate *self,
+    int value) {
+  self->m_start = value;
+}

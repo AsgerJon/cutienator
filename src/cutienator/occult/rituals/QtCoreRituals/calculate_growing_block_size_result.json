@@ -5,6 +5,22 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN31CalculateGrowingBlockSizeResultD1Ev": ["nothing", "address"]
+    "ritual_ZN31CalculateGrowingBlockSizeResultD1Ev": ["nothing", "address"],
+    "ritual_ZN31CalculateGrowingBlockSizeResultC1Ev": ["address"],
+    "ritual_ZN31CalculateGrowingBlockSizeResultC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_31CalculateGrowingBlockSizeResult4size": [
+      "long long", "address"
+    ],
+    "ritual_set_31CalculateGrowingBlockSizeResult4size": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_31CalculateGrowingBlockSizeResult12elementCount": [
+      "long long", "address"
+    ],
+    "ritual_set_31CalculateGrowingBlockSizeResult12elementCount": [
+      "nothing", "address", "long long"
+    ]
   }
 }

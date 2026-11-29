@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
   'deletePassManager', 'analyze', 'visitor', 'resolver', 'analyzeWrite',
   'analyzeRead', 'analyzeCall', 'analyzeBinding',
   'addBindingSourceLocations'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlSA::PassManagerPrivate that Python
+  can read are attributes, 2 in all: 'm_visitor', 'm_typeResolver'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -283,6 +287,13 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlSA::PassManagerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_visitor = Field()
+  m_typeResolver = Field()
 
   #  Virtual Variables
 
@@ -290,9 +301,72 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_visitor.GET
+  def _getM_visitor(self) -> Optional[QQmlJSImportVisitor]:
+    """
+    Reads Qt's data member 'QQmlJSImportVisitor *
+    QQmlSA::PassManagerPrivate::m_visitor'.
+    """
+    #  reads the data member QQmlJSImportVisitor *
+    #      QQmlSA::PassManagerPrivate::m_visitor
+    address = self.uglySide.call(
+        'ritual_get_6QQmlSA18PassManagerPrivate9m_visitor',
+    )
+    from . import QQmlJSImportVisitor
+    return QQmlJSImportVisitor._cuteAt(address)
+
+  @m_typeResolver.GET
+  def _getM_typeResolver(self) -> Optional[QQmlJSTypeResolver]:
+    """
+    Reads Qt's data member 'QQmlJSTypeResolver *
+    QQmlSA::PassManagerPrivate::m_typeResolver'.
+    """
+    #  reads the data member QQmlJSTypeResolver *
+    #      QQmlSA::PassManagerPrivate::m_typeResolver
+    address = self.uglySide.call(
+        'ritual_get_6QQmlSA18PassManagerPrivate14m_typeResolver',
+    )
+    from . import QQmlJSTypeResolver
+    return QQmlJSTypeResolver._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_visitor.SET
+  def _setM_visitor(self, value: QQmlJSImportVisitor) -> None:
+    """
+    Writes Qt's data member 'QQmlJSImportVisitor *
+    QQmlSA::PassManagerPrivate::m_visitor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSImportVisitor
+    if not isinstance(value, (QQmlJSImportVisitor, NoneType)):
+      raise TypeException('m_visitor', value, QQmlJSImportVisitor, NoneType)
+    #  writes the data member QQmlJSImportVisitor *
+    #      QQmlSA::PassManagerPrivate::m_visitor
+    self.uglySide.call(
+        'ritual_set_6QQmlSA18PassManagerPrivate9m_visitor',
+        self._addressOf(value),
+    )
+
+  @m_typeResolver.SET
+  def _setM_typeResolver(self, value: QQmlJSTypeResolver) -> None:
+    """
+    Writes Qt's data member 'QQmlJSTypeResolver *
+    QQmlSA::PassManagerPrivate::m_typeResolver'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSTypeResolver
+    if not isinstance(value, (QQmlJSTypeResolver, NoneType)):
+      raise TypeException(
+          'm_typeResolver', value, QQmlJSTypeResolver, NoneType)
+    #  writes the data member QQmlJSTypeResolver *
+    #      QQmlSA::PassManagerPrivate::m_typeResolver
+    self.uglySide.call(
+        'ritual_set_6QQmlSA18PassManagerPrivate14m_typeResolver',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

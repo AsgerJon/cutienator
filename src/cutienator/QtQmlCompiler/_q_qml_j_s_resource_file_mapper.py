@@ -14,15 +14,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QFile
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -44,17 +45,17 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSResourceFileMapper that has a ritual and that
-  Python can call so far, 10 names in all: 'allQmlJSFilter',
+  Python can call so far, 11 names in all: 'allQmlJSFilter',
   'localFileFilter', 'resourceFileFilter', 'resourceQmlDirectoryFilter',
-  'isEmpty', 'isFile', 'filePaths', 'resourcePaths', 'entry',
-  'populateFromQrcFile'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'isEmpty', 'isFile', 'filter', 'filePaths', 'resourcePaths', 'entry',
+  'populateFromQrcFile'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QQmlJSResourceFileMapper that Python
+  can read are attributes, 1 in all: 'qrcPathToFileSystemPath'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QList<Entry> QQmlJSResourceFileMapper::filter(const Filter &filter)
-    const': gives a type Python has no way to take yet.
   - Qt's 'QQmlJSResourceFileMapper::~QQmlJSResourceFileMapper()': the
     destructor: Python removes its C++ QQmlJSResourceFileMapper by it, and
     has no other use for it.
@@ -71,9 +72,6 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlJSResourceFileMapper back gives a copy the ritual
     made for Python, in a new cute QQmlJSResourceFileMapper.
-  - Each name of Qt's QQmlJSResourceFileMapper that has no cute function yet,
-    'filter', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QQmlJSResourceFileMapper, each a class in
@@ -111,9 +109,10 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QQmlJSResourceFileMapper::Entry that has a ritual
-    and that Python can call so far, 1 name in all: 'isValid'. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    and that Python can call so far, 1 name in all: 'isValid'. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSResourceFileMapper::Entry that Python can read are attributes, 2 in
+    all: 'resourcePath', 'filePath'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -159,12 +158,44 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlJSResourceFileMapper::Entry, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    resourcePath = Field()
+    filePath = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @resourcePath.GET
+    def _getResourcePath(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlJSResourceFileMapper::Entry::resourcePath'.
+      """
+      #  reads the data member QString
+      #      QQmlJSResourceFileMapper::Entry::resourcePath
+      return self.uglySide.call(
+          'ritual_get_24QQmlJSResourceFileMapper5Entry12resourcePath',
+      )
+
+    @filePath.GET
+    def _getFilePath(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlJSResourceFileMapper::Entry::filePath'.
+      """
+      #  reads the data member QString
+      #      QQmlJSResourceFileMapper::Entry::filePath
+      return self.uglySide.call(
+          'ritual_get_24QQmlJSResourceFileMapper5Entry8filePath',
+      )
 
     def isValid(self) -> bool:
       """
@@ -182,6 +213,36 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @resourcePath.SET
+    def _setResourcePath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlJSResourceFileMapper::Entry::resourcePath'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('resourcePath', value, str)
+      #  writes the data member QString
+      #      QQmlJSResourceFileMapper::Entry::resourcePath
+      self.uglySide.call(
+          'ritual_set_24QQmlJSResourceFileMapper5Entry12resourcePath', value,
+      )
+
+    @filePath.SET
+    def _setFilePath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlJSResourceFileMapper::Entry::filePath'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('filePath', value, str)
+      #  writes the data member QString
+      #      QQmlJSResourceFileMapper::Entry::filePath
+      self.uglySide.call(
+          'ritual_set_24QQmlJSResourceFileMapper5Entry8filePath', value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,9 +251,63 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Entry:
+      """
+      Gives a new QQmlJSResourceFileMapper::Entry made by Qt's copy
+      constructor: a C++ QQmlJSResourceFileMapper::Entry of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlJSResourceFileMapper.Entry(self)
+
+    def __deepcopy__(self, memo: dict) -> Entry:
+      """As '__copy__': C++ copies a QQmlJSResourceFileMapper::Entry whole."""
+      return QQmlJSResourceFileMapper.Entry(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSResourceFileMapper::Entry::Entry()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsresourcefilemapper-entry.html#Entry
+      """
+      #  QQmlJSResourceFileMapper::Entry::Entry()
+      self._noteCreation(
+          QQmlJSResourceFileMapper.Entry, lambda: Rituals.call(
+              'ritual_ZN24QQmlJSResourceFileMapper5EntryC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSResourceFileMapper.Entry) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSResourceFileMapper::Entry::Entry(const
+      QQmlJSResourceFileMapper::Entry &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsresourcefilemapper-entry.html#Entry
+
+      Parameters
+      ----------
+
+      other : QQmlJSResourceFileMapper.Entry
+        Passed on as a value: Qt reads the C++
+        QQmlJSResourceFileMapper::Entry, which stays Python's own.
+      """
+      #  QQmlJSResourceFileMapper::Entry::Entry(const
+      #      QQmlJSResourceFileMapper::Entry &other)
+      self._noteCreation(
+          QQmlJSResourceFileMapper.Entry, lambda: Rituals.call(
+              'ritual_ZN24QQmlJSResourceFileMapper5EntryC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,6 +329,19 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QQmlJSResourceFileMapper::Entry>': the list of
+  #  QQmlJSResourceFileMapper::Entry, which 'QList[Entry]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QQmlJSResourceFileMapper::Entry.
+  QList.createKind(
+      Entry, 'value',
+      make='ritual_list_make_QQmlJSResourceFileMapper__Entry',
+      add='ritual_list_add_QQmlJSResourceFileMapper__Entry',
+      size='ritual_list_size_QQmlJSResourceFileMapper__Entry',
+      at='ritual_list_at_QQmlJSResourceFileMapper__Entry',
+      drop='ritual_list_drop_QQmlJSResourceFileMapper__Entry',
+  )
+
   class Filter(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QQmlJSResourceFileMapper::Filter: a plain Python
@@ -227,9 +355,10 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlJSResourceFileMapper::Filter yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QQmlJSResourceFileMapper::Filter yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSResourceFileMapper::Filter that Python can read are attributes, 2
+    in all: 'path', 'suffixes'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -237,6 +366,10 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     - Qt's 'QQmlJSResourceFileMapper::Filter::~Filter()': the destructor:
       Python removes its C++ QQmlJSResourceFileMapper::Filter by it, and has
       no other use for it.
+    - Qt's 'reads the data member FilterFlags
+      QQmlJSResourceFileMapper::Filter::flags': gives the enum
+      'QQmlJSResourceFileMapper::FilterMode', whose class cannot be named
+      here.
 
     What to expect
     --------------
@@ -275,6 +408,14 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlJSResourceFileMapper::Filter, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    path = Field()
+    suffixes = Field()
 
     #  Virtual Variables
 
@@ -282,9 +423,69 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @path.GET
+    def _getPath(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlJSResourceFileMapper::Filter::path'.
+      """
+      #  reads the data member QString QQmlJSResourceFileMapper::Filter::path
+      return self.uglySide.call(
+          'ritual_get_24QQmlJSResourceFileMapper6Filter4path',
+      )
+
+    @suffixes.GET
+    def _getSuffixes(self) -> QStringList:
+      """
+      Reads Qt's data member 'QStringList
+      QQmlJSResourceFileMapper::Filter::suffixes' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlJSResourceFileMapper::Filter. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QStringList
+      #      QQmlJSResourceFileMapper::Filter::suffixes
+      address = self.uglySide.call(
+          'ritual_get_24QQmlJSResourceFileMapper6Filter8suffixes',
+      )
+      return QStringList._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @path.SET
+    def _setPath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlJSResourceFileMapper::Filter::path'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('path', value, str)
+      #  writes the data member QString
+      #      QQmlJSResourceFileMapper::Filter::path
+      self.uglySide.call(
+          'ritual_set_24QQmlJSResourceFileMapper6Filter4path', value,
+      )
+
+    @suffixes.SET
+    def _setSuffixes(self, value: QStringList) -> None:
+      """
+      Writes Qt's data member 'QStringList
+      QQmlJSResourceFileMapper::Filter::suffixes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QStringList(value)
+      if not isinstance(value, QStringList):
+        raise TypeException('suffixes', value, QStringList)
+      #  writes the data member QStringList
+      #      QQmlJSResourceFileMapper::Filter::suffixes
+      self.uglySide.call(
+          'ritual_set_24QQmlJSResourceFileMapper6Filter8suffixes',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,9 +495,63 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Filter:
+      """
+      Gives a new QQmlJSResourceFileMapper::Filter made by Qt's copy
+      constructor: a C++ QQmlJSResourceFileMapper::Filter of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlJSResourceFileMapper.Filter(self)
+
+    def __deepcopy__(self, memo: dict) -> Filter:
+      """As '__copy__': C++ copies a QQmlJSResourceFileMapper::Filter whole."""
+      return QQmlJSResourceFileMapper.Filter(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSResourceFileMapper::Filter::Filter()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsresourcefilemapper-filter.html#Filter
+      """
+      #  QQmlJSResourceFileMapper::Filter::Filter()
+      self._noteCreation(
+          QQmlJSResourceFileMapper.Filter, lambda: Rituals.call(
+              'ritual_ZN24QQmlJSResourceFileMapper6FilterC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSResourceFileMapper.Filter) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSResourceFileMapper::Filter::Filter(const
+      QQmlJSResourceFileMapper::Filter &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsresourcefilemapper-filter.html#Filter
+
+      Parameters
+      ----------
+
+      other : QQmlJSResourceFileMapper.Filter
+        Passed on as a value: Qt reads the C++
+        QQmlJSResourceFileMapper::Filter, which stays Python's own.
+      """
+      #  QQmlJSResourceFileMapper::Filter::Filter(const
+      #      QQmlJSResourceFileMapper::Filter &other)
+      self._noteCreation(
+          QQmlJSResourceFileMapper.Filter, lambda: Rituals.call(
+              'ritual_ZN24QQmlJSResourceFileMapper6FilterC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,12 +710,34 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSResourceFileMapper, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  qrcPathToFileSystemPath = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qrcPathToFileSystemPath.GET
+  def _getQrcPathToFileSystemPath(self) -> QList[Entry]:
+    """
+    Reads Qt's data member 'QList<QQmlJSResourceFileMapper::Entry>
+    QQmlJSResourceFileMapper::qrcPathToFileSystemPath' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJSResourceFileMapper. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<Entry>
+    #      QQmlJSResourceFileMapper::qrcPathToFileSystemPath
+    address = self.uglySide.call(
+        'ritual_get_24QQmlJSResourceFileMapper23qrcPathToFileSystemPath',
+    )
+    return QList[QQmlJSResourceFileMapper.Entry]._cuteInside(address, self)
 
   def isEmpty(self) -> bool:
     """
@@ -494,6 +771,36 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK24QQmlJSResourceFileMapper6isFileE11QStringView',
         resourcePath,
     )
+
+  @overload(Filter)
+  def filter(self, filter: Filter) -> QList[Entry]:
+    """
+    Calls Qt's 'QList<Entry> QQmlJSResourceFileMapper::filter(const Filter
+    &filter) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsresourcefilemapper.html#filter
+
+    Parameters
+    ----------
+
+    filter : Filter
+      Passed on as a value: Qt reads the C++
+      QQmlJSResourceFileMapper::Filter, which stays Python's own.
+
+    Returns
+    -------
+
+    QList[Entry]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Entry> QQmlJSResourceFileMapper::filter(const Filter &filter)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK24QQmlJSResourceFileMapper6filterERKNS_6FilterE',
+        self._valueOf(filter),
+    )
+    return QList[QQmlJSResourceFileMapper.Entry]._cuteOwning(address)
 
   @overload(Filter)
   def filePaths(self, filter: Filter) -> QStringList:
@@ -589,6 +896,25 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @qrcPathToFileSystemPath.SET
+  def _setQrcPathToFileSystemPath(self, value: QList[Entry]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJSResourceFileMapper::Entry>
+    QQmlJSResourceFileMapper::qrcPathToFileSystemPath'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSResourceFileMapper.Entry](value)
+    if not isinstance(value, QList[QQmlJSResourceFileMapper.Entry]):
+      raise TypeException(
+          'qrcPathToFileSystemPath', value, QList[QQmlJSResourceFileMapper.Entry])
+    #  writes the data member QList<Entry>
+    #      QQmlJSResourceFileMapper::qrcPathToFileSystemPath
+    self.uglySide.call(
+        'ritual_set_24QQmlJSResourceFileMapper23qrcPathToFileSystemPath',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -596,6 +922,18 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlJSResourceFileMapper:
+    """
+    Gives a new QQmlJSResourceFileMapper made by Qt's copy constructor: a C++
+    QQmlJSResourceFileMapper of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQmlJSResourceFileMapper(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSResourceFileMapper:
+    """As '__copy__': C++ copies a QQmlJSResourceFileMapper whole."""
+    return QQmlJSResourceFileMapper(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -624,6 +962,29 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlJSResourceFileMapper, lambda: Rituals.call(
         'ritual_ZN24QQmlJSResourceFileMapperC1ERK5QListI7QStringE',
         self._valueOf(resourceFiles),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlJSResourceFileMapper) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJSResourceFileMapper::QQmlJSResourceFileMapper(const
+    QQmlJSResourceFileMapper &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsresourcefilemapper.html
+
+    Parameters
+    ----------
+
+    other : QQmlJSResourceFileMapper
+      Passed on as a value: Qt reads the C++ QQmlJSResourceFileMapper, which
+      stays Python's own.
+    """
+    #  QQmlJSResourceFileMapper::QQmlJSResourceFileMapper(const
+    #      QQmlJSResourceFileMapper &other)
+    self._noteCreation(QQmlJSResourceFileMapper, lambda: Rituals.call(
+        'ritual_ZN24QQmlJSResourceFileMapperC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -667,14 +1028,3 @@ class QQmlJSResourceFileMapper(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QQmlJSResourceFileMapper19populateFromQrcFileER5QFile',
         self._addressOf(file),
     )
-
-  @staticmethod
-  def filter(*__, **_) -> Never:
-    """
-    Qt's 'QList<Entry> QQmlJSResourceFileMapper::filter(const Filter &filter)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSResourceFileMapper.filter' has no cute function yet. Qt's "
-        "'QList<Entry> QQmlJSResourceFileMapper::filter(const Filter "
-        "&filter) const': gives a type Python has no way to take yet.")

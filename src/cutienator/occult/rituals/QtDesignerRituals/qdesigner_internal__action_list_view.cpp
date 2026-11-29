@@ -436,3 +436,24 @@ void ritual_own_ZN18qdesigner_internal14ActionListView9startDragE6QFlagsIN2Qt10D
   static_cast<Ownqdesigner_internal_ActionListView *>(self)->Ownqdesigner_internal_ActionListView::startDrag(
       QFlags<Qt::DropAction>::fromInt(supportedActions));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ActionModel *
+//      qdesigner_internal::ActionListView::m_model
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ActionModel *ritual_get_18qdesigner_internal14ActionListView7m_model(
+    qdesigner_internal::ActionListView *self) {
+  return self->m_model;
+}
+
+//  writes the data member ActionModel *
+//      qdesigner_internal::ActionListView::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ActionListView7m_model(
+    qdesigner_internal::ActionListView *self,
+    qdesigner_internal::ActionModel *value) {
+  self->m_model = value;
+}

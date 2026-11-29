@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QTcpSocketPrivate
@@ -39,7 +41,9 @@ class QSctpSocketPrivate(QTcpSocketPrivate):
   Every function of Qt's QSctpSocketPrivate that has a ritual and that Python
   can call so far, 4 names in all: 'q_func', 'canReadNotification',
   'writeToSocket', 'configureCreatedSocket'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QSctpSocketPrivate that
+  Python can read are attributes, 2 in all: 'incomingDatagram',
+  'maximumChannelCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +88,13 @@ class QSctpSocketPrivate(QTcpSocketPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSctpSocketPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  incomingDatagram = Field()
+  maximumChannelCount = Field()
 
   #  Virtual Variables
 
@@ -91,9 +102,63 @@ class QSctpSocketPrivate(QTcpSocketPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @incomingDatagram.GET
+  def _getIncomingDatagram(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSctpSocketPrivate::incomingDatagram'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSctpSocketPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QSctpSocketPrivate::incomingDatagram
+    address = self.uglySide.call(
+        'ritual_get_18QSctpSocketPrivate16incomingDatagram',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @maximumChannelCount.GET
+  def _getMaximumChannelCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSctpSocketPrivate::maximumChannelCount'.
+    """
+    #  reads the data member int QSctpSocketPrivate::maximumChannelCount
+    return self.uglySide.call(
+        'ritual_get_18QSctpSocketPrivate19maximumChannelCount',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @incomingDatagram.SET
+  def _setIncomingDatagram(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSctpSocketPrivate::incomingDatagram'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('incomingDatagram', value, QByteArray)
+    #  writes the data member QByteArray QSctpSocketPrivate::incomingDatagram
+    self.uglySide.call(
+        'ritual_set_18QSctpSocketPrivate16incomingDatagram',
+        self._valueOf(value),
+    )
+
+  @maximumChannelCount.SET
+  def _setMaximumChannelCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSctpSocketPrivate::maximumChannelCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumChannelCount', value, int)
+    #  writes the data member int QSctpSocketPrivate::maximumChannelCount
+    self.uglySide.call(
+        'ritual_set_18QSctpSocketPrivate19maximumChannelCount', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -64,6 +64,12 @@
     ],
     "ritual_own_ZNK18qdesigner_internal14WidgetDataBase13indexOfObjectEP7QObjectb": [
       "int", "address", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal14WidgetDataBase6m_core": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14WidgetDataBase6m_core": [
+      "nothing", "address", "address"
     ]
   }
 }

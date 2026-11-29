@@ -378,3 +378,24 @@ bool ritual_take_QBluetoothLocalDevice(
     void *call) {
   return static_cast<CuteQBluetoothLocalDevice *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QBluetoothLocalDevicePrivate *
+//      QBluetoothLocalDevice::d_ptr
+extern "C" Q_DECL_EXPORT
+QBluetoothLocalDevicePrivate *ritual_get_21QBluetoothLocalDevice5d_ptr(
+    QBluetoothLocalDevice *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QBluetoothLocalDevicePrivate *
+//      QBluetoothLocalDevice::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QBluetoothLocalDevice5d_ptr(
+    QBluetoothLocalDevice *self,
+    QBluetoothLocalDevicePrivate *value) {
+  self->d_ptr = value;
+}

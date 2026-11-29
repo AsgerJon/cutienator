@@ -1162,3 +1162,197 @@ bool ritual_own_ZNK27QGraphicsProxyWidgetPrivate13isProxyWidgetEv(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  reads the data member QWidget *
+//      QGraphicsProxyWidgetPrivate::dragDropWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_27QGraphicsProxyWidgetPrivate14dragDropWidget(
+    QGraphicsProxyWidgetPrivate *self) {
+  return self->dragDropWidget;
+}
+
+//  writes the data member QWidget *
+//      QGraphicsProxyWidgetPrivate::dragDropWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGraphicsProxyWidgetPrivate14dragDropWidget(
+    QGraphicsProxyWidgetPrivate *self,
+    QWidget *value) {
+  self->dragDropWidget = value;
+}
+
+//  reads the data member Qt::DropAction
+//      QGraphicsProxyWidgetPrivate::lastDropAction
+extern "C" Q_DECL_EXPORT
+Qt::DropAction ritual_get_27QGraphicsProxyWidgetPrivate14lastDropAction(
+    QGraphicsProxyWidgetPrivate *self) {
+  return self->lastDropAction;
+}
+
+//  writes the data member Qt::DropAction
+//      QGraphicsProxyWidgetPrivate::lastDropAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGraphicsProxyWidgetPrivate14lastDropAction(
+    QGraphicsProxyWidgetPrivate *self,
+    Qt::DropAction value) {
+  self->lastDropAction = value;
+}
+
+//  reads the data member quint32 QGraphicsProxyWidgetPrivate::posChangeMode
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_27QGraphicsProxyWidgetPrivate13posChangeMode(
+    QGraphicsProxyWidgetPrivate *self) {
+  return self->posChangeMode;
+}
+
+//  writes the data member quint32 QGraphicsProxyWidgetPrivate::posChangeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGraphicsProxyWidgetPrivate13posChangeMode(
+    QGraphicsProxyWidgetPrivate *self,
+    quint32 value) {
+  self->posChangeMode = value;
+}
+
+//  reads the data member quint32 QGraphicsProxyWidgetPrivate::sizeChangeMode
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_27QGraphicsProxyWidgetPrivate14sizeChangeMode(
+    QGraphicsProxyWidgetPrivate *self) {
+  return self->sizeChangeMode;
+}
+
+//  writes the data member quint32
+//      QGraphicsProxyWidgetPrivate::sizeChangeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGraphicsProxyWidgetPrivate14sizeChangeMode(
+    QGraphicsProxyWidgetPrivate *self,
+    quint32 value) {
+  self->sizeChangeMode = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsProxyWidgetPrivate::visibleChangeMode
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_27QGraphicsProxyWidgetPrivate17visibleChangeMode(
+    QGraphicsProxyWidgetPrivate *self) {
+  return self->visibleChangeMode;
+}
+
+//  writes the data member quint32
+//      QGraphicsProxyWidgetPrivate::visibleChangeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGraphicsProxyWidgetPrivate17visibleChangeMode(
+    QGraphicsProxyWidgetPrivate *self,
+    quint32 value) {
+  self->visibleChangeMode = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsProxyWidgetPrivate::enabledChangeMode
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_27QGraphicsProxyWidgetPrivate17enabledChangeMode(
+    QGraphicsProxyWidgetPrivate *self) {
+  return self->enabledChangeMode;
+}
+
+//  writes the data member quint32
+//      QGraphicsProxyWidgetPrivate::enabledChangeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGraphicsProxyWidgetPrivate17enabledChangeMode(
+    QGraphicsProxyWidgetPrivate *self,
+    quint32 value) {
+  self->enabledChangeMode = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsProxyWidgetPrivate::styleChangeMode
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_27QGraphicsProxyWidgetPrivate15styleChangeMode(
+    QGraphicsProxyWidgetPrivate *self) {
+  return self->styleChangeMode;
+}
+
+//  writes the data member quint32
+//      QGraphicsProxyWidgetPrivate::styleChangeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGraphicsProxyWidgetPrivate15styleChangeMode(
+    QGraphicsProxyWidgetPrivate *self,
+    quint32 value) {
+  self->styleChangeMode = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsProxyWidgetPrivate::paletteChangeMode
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_27QGraphicsProxyWidgetPrivate17paletteChangeMode(
+    QGraphicsProxyWidgetPrivate *self) {
+  return self->paletteChangeMode;
+}
+
+//  writes the data member quint32
+//      QGraphicsProxyWidgetPrivate::paletteChangeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGraphicsProxyWidgetPrivate17paletteChangeMode(
+    QGraphicsProxyWidgetPrivate *self,
+    quint32 value) {
+  self->paletteChangeMode = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsProxyWidgetPrivate::tooltipChangeMode
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_27QGraphicsProxyWidgetPrivate17tooltipChangeMode(
+    QGraphicsProxyWidgetPrivate *self) {
+  return self->tooltipChangeMode;
+}
+
+//  writes the data member quint32
+//      QGraphicsProxyWidgetPrivate::tooltipChangeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGraphicsProxyWidgetPrivate17tooltipChangeMode(
+    QGraphicsProxyWidgetPrivate *self,
+    quint32 value) {
+  self->tooltipChangeMode = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsProxyWidgetPrivate::focusFromWidgetToProxy
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_27QGraphicsProxyWidgetPrivate22focusFromWidgetToProxy(
+    QGraphicsProxyWidgetPrivate *self) {
+  return self->focusFromWidgetToProxy;
+}
+
+//  writes the data member quint32
+//      QGraphicsProxyWidgetPrivate::focusFromWidgetToProxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGraphicsProxyWidgetPrivate22focusFromWidgetToProxy(
+    QGraphicsProxyWidgetPrivate *self,
+    quint32 value) {
+  self->focusFromWidgetToProxy = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsProxyWidgetPrivate::proxyIsGivingFocus
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_27QGraphicsProxyWidgetPrivate18proxyIsGivingFocus(
+    QGraphicsProxyWidgetPrivate *self) {
+  return self->proxyIsGivingFocus;
+}
+
+//  writes the data member quint32
+//      QGraphicsProxyWidgetPrivate::proxyIsGivingFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QGraphicsProxyWidgetPrivate18proxyIsGivingFocus(
+    QGraphicsProxyWidgetPrivate *self,
+    quint32 value) {
+  self->proxyIsGivingFocus = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

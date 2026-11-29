@@ -16,10 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -74,9 +77,12 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
   'setArguments', 'metaObject', 'setMetaObject', 'metaMethod',
   'metaObjectOffset', 'setMetaObjectOffset', 'relativePropertyIndex',
   'flagsForProperty', 'load', 'name', 'markAsOverrideOf', 'resetProperty',
-  'propertyBindable', 'defaultSignalFlags', 'defaultSlotFlags'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'propertyBindable', 'defaultSignalFlags', 'defaultSlotFlags'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlPropertyData that Python can read are attributes, 8 in all: 'm_flags',
+  'm_coreIndex', 'm_notifyIndex', 'm_overrideIndex',
+  'm_metaObjectOffsetOrAliasTargetObjectId', 'm_revision', 'm_typeVersion',
+  'm_propType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,7 +105,7 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 81 functions Qt declares: 1 a template.
+  1 of the 83 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -160,8 +166,15 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
     'setIsRequired', 'setIsVMEFunction', 'setHasArguments', 'setIsSignal',
     'setIsVMESignal', 'setIsV4Function', 'setIsSignalHandler',
     'setIsOverridableSignal', 'setIsCloned', 'setIsConstructor',
-    'setHasMetaObject', 'setType'. It can be made from Python, in 1 way; see
-    '__init__'.
+    'setHasMetaObject', 'setType'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's QQmlPropertyData::Flags that Python
+    can read are attributes, 17 in all: 'otherBits', 'isConst',
+    'isDeepAliasORisVMEFunction', 'isWritableORhasArguments',
+    'isResettableORisSignal', 'isAliasORisVMESignal',
+    'isFinalORisV4Function', 'isSignalHandler', 'isOverridableSignal',
+    'isRequiredORisCloned', 'isConstructorORisBindable', 'isVirtual',
+    'doesOverride', 'isOverridden', 'hasMetaObject', 'type',
+    'overrideIndexIsProperty'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -225,6 +238,29 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlPropertyData::Flags, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    otherBits = Field()
+    isConst = Field()
+    isDeepAliasORisVMEFunction = Field()
+    isWritableORhasArguments = Field()
+    isResettableORisSignal = Field()
+    isAliasORisVMESignal = Field()
+    isFinalORisV4Function = Field()
+    isSignalHandler = Field()
+    isOverridableSignal = Field()
+    isRequiredORisCloned = Field()
+    isConstructorORisBindable = Field()
+    isVirtual = Field()
+    doesOverride = Field()
+    isOverridden = Field()
+    hasMetaObject = Field()
+    type = Field()
+    overrideIndexIsProperty = Field()
 
     #  Virtual Variables
 
@@ -232,9 +268,463 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @otherBits.GET
+    def _getOtherBits(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::otherBits'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::otherBits
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags9otherBits',
+      )
+
+    @isConst.GET
+    def _getIsConst(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int QQmlPropertyData::Flags::isConst'.
+      """
+      #  reads the data member unsigned int QQmlPropertyData::Flags::isConst
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags7isConst',
+      )
+
+    @isDeepAliasORisVMEFunction.GET
+    def _getIsDeepAliasORisVMEFunction(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isDeepAliasORisVMEFunction'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::isDeepAliasORisVMEFunction
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags26isDeepAliasORisVMEFunction',
+      )
+
+    @isWritableORhasArguments.GET
+    def _getIsWritableORhasArguments(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isWritableORhasArguments'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::isWritableORhasArguments
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags24isWritableORhasArguments',
+      )
+
+    @isResettableORisSignal.GET
+    def _getIsResettableORisSignal(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isResettableORisSignal'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::isResettableORisSignal
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags22isResettableORisSignal',
+      )
+
+    @isAliasORisVMESignal.GET
+    def _getIsAliasORisVMESignal(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isAliasORisVMESignal'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::isAliasORisVMESignal
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags20isAliasORisVMESignal',
+      )
+
+    @isFinalORisV4Function.GET
+    def _getIsFinalORisV4Function(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isFinalORisV4Function'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::isFinalORisV4Function
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags21isFinalORisV4Function',
+      )
+
+    @isSignalHandler.GET
+    def _getIsSignalHandler(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isSignalHandler'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::isSignalHandler
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags15isSignalHandler',
+      )
+
+    @isOverridableSignal.GET
+    def _getIsOverridableSignal(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isOverridableSignal'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::isOverridableSignal
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags19isOverridableSignal',
+      )
+
+    @isRequiredORisCloned.GET
+    def _getIsRequiredORisCloned(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isRequiredORisCloned'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::isRequiredORisCloned
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags20isRequiredORisCloned',
+      )
+
+    @isConstructorORisBindable.GET
+    def _getIsConstructorORisBindable(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isConstructorORisBindable'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::isConstructorORisBindable
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags25isConstructorORisBindable',
+      )
+
+    @isVirtual.GET
+    def _getIsVirtual(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isVirtual'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::isVirtual
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags9isVirtual',
+      )
+
+    @doesOverride.GET
+    def _getDoesOverride(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::doesOverride'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::doesOverride
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags12doesOverride',
+      )
+
+    @isOverridden.GET
+    def _getIsOverridden(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isOverridden'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::isOverridden
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags12isOverridden',
+      )
+
+    @hasMetaObject.GET
+    def _getHasMetaObject(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::hasMetaObject'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::hasMetaObject
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags13hasMetaObject',
+      )
+
+    @type.GET
+    def _getType(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int QQmlPropertyData::Flags::type'.
+      """
+      #  reads the data member unsigned int QQmlPropertyData::Flags::type
+      return self.uglySide.call('ritual_get_16QQmlPropertyData5Flags4type')
+
+    @overrideIndexIsProperty.GET
+    def _getOverrideIndexIsProperty(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::overrideIndexIsProperty'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlPropertyData::Flags::overrideIndexIsProperty
+      return self.uglySide.call(
+          'ritual_get_16QQmlPropertyData5Flags23overrideIndexIsProperty',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @otherBits.SET
+    def _setOtherBits(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::otherBits'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('otherBits', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::otherBits
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags9otherBits', value,
+      )
+
+    @isConst.SET
+    def _setIsConst(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isConst'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isConst', value, int)
+      #  writes the data member unsigned int QQmlPropertyData::Flags::isConst
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags7isConst', value,
+      )
+
+    @isDeepAliasORisVMEFunction.SET
+    def _setIsDeepAliasORisVMEFunction(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isDeepAliasORisVMEFunction'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isDeepAliasORisVMEFunction', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::isDeepAliasORisVMEFunction
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags26isDeepAliasORisVMEFunction',
+          value,
+      )
+
+    @isWritableORhasArguments.SET
+    def _setIsWritableORhasArguments(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isWritableORhasArguments'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isWritableORhasArguments', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::isWritableORhasArguments
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags24isWritableORhasArguments',
+          value,
+      )
+
+    @isResettableORisSignal.SET
+    def _setIsResettableORisSignal(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isResettableORisSignal'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isResettableORisSignal', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::isResettableORisSignal
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags22isResettableORisSignal',
+          value,
+      )
+
+    @isAliasORisVMESignal.SET
+    def _setIsAliasORisVMESignal(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isAliasORisVMESignal'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isAliasORisVMESignal', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::isAliasORisVMESignal
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags20isAliasORisVMESignal', value,
+      )
+
+    @isFinalORisV4Function.SET
+    def _setIsFinalORisV4Function(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isFinalORisV4Function'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isFinalORisV4Function', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::isFinalORisV4Function
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags21isFinalORisV4Function',
+          value,
+      )
+
+    @isSignalHandler.SET
+    def _setIsSignalHandler(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isSignalHandler'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isSignalHandler', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::isSignalHandler
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags15isSignalHandler', value,
+      )
+
+    @isOverridableSignal.SET
+    def _setIsOverridableSignal(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isOverridableSignal'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isOverridableSignal', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::isOverridableSignal
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags19isOverridableSignal', value,
+      )
+
+    @isRequiredORisCloned.SET
+    def _setIsRequiredORisCloned(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isRequiredORisCloned'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isRequiredORisCloned', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::isRequiredORisCloned
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags20isRequiredORisCloned', value,
+      )
+
+    @isConstructorORisBindable.SET
+    def _setIsConstructorORisBindable(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isConstructorORisBindable'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isConstructorORisBindable', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::isConstructorORisBindable
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags25isConstructorORisBindable',
+          value,
+      )
+
+    @isVirtual.SET
+    def _setIsVirtual(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isVirtual'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isVirtual', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::isVirtual
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags9isVirtual', value,
+      )
+
+    @doesOverride.SET
+    def _setDoesOverride(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::doesOverride'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('doesOverride', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::doesOverride
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags12doesOverride', value,
+      )
+
+    @isOverridden.SET
+    def _setIsOverridden(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::isOverridden'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isOverridden', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::isOverridden
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags12isOverridden', value,
+      )
+
+    @hasMetaObject.SET
+    def _setHasMetaObject(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::hasMetaObject'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('hasMetaObject', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::hasMetaObject
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags13hasMetaObject', value,
+      )
+
+    @type.SET
+    def _setType(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int QQmlPropertyData::Flags::type'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('type', value, int)
+      #  writes the data member unsigned int QQmlPropertyData::Flags::type
+      self.uglySide.call('ritual_set_16QQmlPropertyData5Flags4type', value)
+
+    @overrideIndexIsProperty.SET
+    def _setOverrideIndexIsProperty(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlPropertyData::Flags::overrideIndexIsProperty'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('overrideIndexIsProperty', value, int)
+      #  writes the data member unsigned int
+      #      QQmlPropertyData::Flags::overrideIndexIsProperty
+      self.uglySide.call(
+          'ritual_set_16QQmlPropertyData5Flags23overrideIndexIsProperty',
+          value,
+      )
 
     @overload(bool)
     def setIsConstant(self, b: bool) -> None:
@@ -664,6 +1154,18 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Flags:
+      """
+      Gives a new QQmlPropertyData::Flags made by Qt's copy constructor: a
+      C++ QQmlPropertyData::Flags of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QQmlPropertyData.Flags(self)
+
+    def __deepcopy__(self, memo: dict) -> Flags:
+      """As '__copy__': C++ copies a QQmlPropertyData::Flags whole."""
+      return QQmlPropertyData.Flags(self)
+
     @overload(THIS)
     def __eq__(self, other: QQmlPropertyData.Flags) -> bool:
       """
@@ -710,6 +1212,27 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
       #  QQmlPropertyData::Flags::Flags()
       self._noteCreation(QQmlPropertyData.Flags, lambda: Rituals.call(
           'ritual_ZN16QQmlPropertyData5FlagsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlPropertyData.Flags) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlPropertyData::Flags::Flags(const
+      QQmlPropertyData::Flags &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlpropertydata-flags.html#Flags
+
+      Parameters
+      ----------
+
+      other : QQmlPropertyData.Flags
+        Passed on as a value: Qt reads the C++ QQmlPropertyData::Flags, which
+        stays Python's own.
+      """
+      #  QQmlPropertyData::Flags::Flags(const QQmlPropertyData::Flags &other)
+      self._noteCreation(QQmlPropertyData.Flags, lambda: Rituals.call(
+          'ritual_ZN16QQmlPropertyData5FlagsC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -847,12 +1370,117 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPropertyData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_flags = Field()
+  m_coreIndex = Field()
+  m_notifyIndex = Field()
+  m_overrideIndex = Field()
+  m_metaObjectOffsetOrAliasTargetObjectId = Field()
+  m_revision = Field()
+  m_typeVersion = Field()
+  m_propType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_flags.GET
+  def _getM_flags(self) -> Flags:
+    """
+    Reads Qt's data member 'QQmlPropertyData::Flags
+    QQmlPropertyData::m_flags' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlPropertyData. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member Flags QQmlPropertyData::m_flags
+    address = self.uglySide.call('ritual_get_16QQmlPropertyData7m_flags')
+    return QQmlPropertyData.Flags._cuteInside(address, self)
+
+  @m_coreIndex.GET
+  def _getM_coreIndex(self) -> int:
+    """
+    Reads Qt's data member 'qint16 QQmlPropertyData::m_coreIndex'.
+    """
+    #  reads the data member qint16 QQmlPropertyData::m_coreIndex
+    return self.uglySide.call('ritual_get_16QQmlPropertyData11m_coreIndex')
+
+  @m_notifyIndex.GET
+  def _getM_notifyIndex(self) -> int:
+    """
+    Reads Qt's data member 'qint16 QQmlPropertyData::m_notifyIndex'.
+    """
+    #  reads the data member qint16 QQmlPropertyData::m_notifyIndex
+    return self.uglySide.call('ritual_get_16QQmlPropertyData13m_notifyIndex')
+
+  @m_overrideIndex.GET
+  def _getM_overrideIndex(self) -> int:
+    """
+    Reads Qt's data member 'qint16 QQmlPropertyData::m_overrideIndex'.
+    """
+    #  reads the data member qint16 QQmlPropertyData::m_overrideIndex
+    return self.uglySide.call(
+        'ritual_get_16QQmlPropertyData15m_overrideIndex',
+    )
+
+  @m_metaObjectOffsetOrAliasTargetObjectId.GET
+  def _getM_metaObjectOffsetOrAliasTargetObjectId(self) -> int:
+    """
+    Reads Qt's data member 'qint16
+    QQmlPropertyData::m_metaObjectOffsetOrAliasTargetObjectId'.
+    """
+    #  reads the data member qint16
+    #      QQmlPropertyData::m_metaObjectOffsetOrAliasTargetObjectId
+    return self.uglySide.call(
+        'ritual_get_16QQmlPropertyData39m_metaObjectOffsetOrAliasTargetObje'
+        'ctId',
+    )
+
+  @m_revision.GET
+  def _getM_revision(self) -> QTypeRevision:
+    """
+    Reads Qt's data member 'QTypeRevision QQmlPropertyData::m_revision' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlPropertyData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QTypeRevision QQmlPropertyData::m_revision
+    address = self.uglySide.call('ritual_get_16QQmlPropertyData10m_revision')
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteInside(address, self)
+
+  @m_typeVersion.GET
+  def _getM_typeVersion(self) -> QTypeRevision:
+    """
+    Reads Qt's data member 'QTypeRevision QQmlPropertyData::m_typeVersion' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlPropertyData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QTypeRevision QQmlPropertyData::m_typeVersion
+    address = self.uglySide.call(
+        'ritual_get_16QQmlPropertyData13m_typeVersion',
+    )
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteInside(address, self)
+
+  @m_propType.GET
+  def _getM_propType(self) -> QMetaType:
+    """
+    Reads Qt's data member 'QMetaType QQmlPropertyData::m_propType' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlPropertyData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMetaType QQmlPropertyData::m_propType
+    address = self.uglySide.call('ritual_get_16QQmlPropertyData10m_propType')
+    from ..QtCore import QMetaType
+    return QMetaType._cuteInside(address, self)
 
   def flags(self) -> Flags:
     """
@@ -1522,6 +2150,115 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_flags.SET
+  def _setM_flags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyData::Flags
+    QQmlPropertyData::m_flags'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQmlPropertyData.Flags):
+      raise TypeException('m_flags', value, QQmlPropertyData.Flags)
+    #  writes the data member Flags QQmlPropertyData::m_flags
+    self.uglySide.call(
+        'ritual_set_16QQmlPropertyData7m_flags', self._valueOf(value),
+    )
+
+  @m_coreIndex.SET
+  def _setM_coreIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint16 QQmlPropertyData::m_coreIndex'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_coreIndex', value, int)
+    #  writes the data member qint16 QQmlPropertyData::m_coreIndex
+    self.uglySide.call('ritual_set_16QQmlPropertyData11m_coreIndex', value)
+
+  @m_notifyIndex.SET
+  def _setM_notifyIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint16 QQmlPropertyData::m_notifyIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_notifyIndex', value, int)
+    #  writes the data member qint16 QQmlPropertyData::m_notifyIndex
+    self.uglySide.call('ritual_set_16QQmlPropertyData13m_notifyIndex', value)
+
+  @m_overrideIndex.SET
+  def _setM_overrideIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint16 QQmlPropertyData::m_overrideIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_overrideIndex', value, int)
+    #  writes the data member qint16 QQmlPropertyData::m_overrideIndex
+    self.uglySide.call(
+        'ritual_set_16QQmlPropertyData15m_overrideIndex', value,
+    )
+
+  @m_metaObjectOffsetOrAliasTargetObjectId.SET
+  def _setM_metaObjectOffsetOrAliasTargetObjectId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint16
+    QQmlPropertyData::m_metaObjectOffsetOrAliasTargetObjectId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException(
+          'm_metaObjectOffsetOrAliasTargetObjectId', value, int)
+    #  writes the data member qint16
+    #      QQmlPropertyData::m_metaObjectOffsetOrAliasTargetObjectId
+    self.uglySide.call(
+        'ritual_set_16QQmlPropertyData39m_metaObjectOffsetOrAliasTargetObje'
+        'ctId',
+        value,
+    )
+
+  @m_revision.SET
+  def _setM_revision(self, value: QTypeRevision) -> None:
+    """
+    Writes Qt's data member 'QTypeRevision QQmlPropertyData::m_revision'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTypeRevision
+    if not isinstance(value, QTypeRevision):
+      raise TypeException('m_revision', value, QTypeRevision)
+    #  writes the data member QTypeRevision QQmlPropertyData::m_revision
+    self.uglySide.call(
+        'ritual_set_16QQmlPropertyData10m_revision', self._valueOf(value),
+    )
+
+  @m_typeVersion.SET
+  def _setM_typeVersion(self, value: QTypeRevision) -> None:
+    """
+    Writes Qt's data member 'QTypeRevision QQmlPropertyData::m_typeVersion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTypeRevision
+    if not isinstance(value, QTypeRevision):
+      raise TypeException('m_typeVersion', value, QTypeRevision)
+    #  writes the data member QTypeRevision QQmlPropertyData::m_typeVersion
+    self.uglySide.call(
+        'ritual_set_16QQmlPropertyData13m_typeVersion', self._valueOf(value),
+    )
+
+  @m_propType.SET
+  def _setM_propType(self, value: QMetaType) -> None:
+    """
+    Writes Qt's data member 'QMetaType QQmlPropertyData::m_propType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaType
+    if not isinstance(value, QMetaType):
+      raise TypeException('m_propType', value, QMetaType)
+    #  writes the data member QMetaType QQmlPropertyData::m_propType
+    self.uglySide.call(
+        'ritual_set_16QQmlPropertyData10m_propType', self._valueOf(value),
+    )
+
   @overload(Flags)
   def setFlags(self, f: Flags) -> None:
     """
@@ -1827,6 +2564,18 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlPropertyData:
+    """
+    Gives a new QQmlPropertyData made by Qt's copy constructor: a C++
+    QQmlPropertyData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlPropertyData(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlPropertyData:
+    """As '__copy__': C++ copies a QQmlPropertyData whole."""
+    return QQmlPropertyData(self)
+
   @overload(THIS)
   def __eq__(self, other: QQmlPropertyData) -> bool:
     """
@@ -1859,6 +2608,41 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlPropertyData::QQmlPropertyData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertydata.html#QQmlPropertyData
+    """
+    #  QQmlPropertyData::QQmlPropertyData()
+    self._noteCreation(QQmlPropertyData, lambda: Rituals.call(
+        'ritual_ZN16QQmlPropertyDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlPropertyData) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlPropertyData::QQmlPropertyData(const
+    QQmlPropertyData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertydata.html#QQmlPropertyData
+
+    Parameters
+    ----------
+
+    other : QQmlPropertyData
+      Passed on as a value: Qt reads the C++ QQmlPropertyData, which stays
+      Python's own.
+    """
+    #  QQmlPropertyData::QQmlPropertyData(const QQmlPropertyData &other)
+    self._noteCreation(QQmlPropertyData, lambda: Rituals.call(
+        'ritual_ZN16QQmlPropertyDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2018,3 +2802,16 @@ class QQmlPropertyData(CuteMixin, metaclass=MetaCute):
         "'bool QQmlPropertyData::writeProperty(QObject *target, void "
         "*value, WriteFlags flags) const': names 'void', which has no cute "
         "class yet.")
+
+
+#  Qt's 'QList<QQmlPropertyData>': the list of QQmlPropertyData, which
+#  'QList[QQmlPropertyData]' gives. It is made here, so that there is one as
+#  soon as there can be a QQmlPropertyData.
+QList.createKind(
+    QQmlPropertyData, 'value',
+    make='ritual_list_make_QQmlPropertyData',
+    add='ritual_list_add_QQmlPropertyData',
+    size='ritual_list_size_QQmlPropertyData',
+    at='ritual_list_at_QQmlPropertyData',
+    drop='ritual_list_drop_QQmlPropertyData',
+)

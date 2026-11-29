@@ -17,6 +17,10 @@
     "ritual_ZN16QRhiRenderTargetC1EP18QRhiImplementation": [
       "address", "address"
     ],
-    "ritual_take_QRhiRenderTarget": ["bool", "address", "chars", "address"]
+    "ritual_take_QRhiRenderTarget": ["bool", "address", "chars", "address"],
+    "ritual_get_16QRhiRenderTarget16m_renderPassDesc": ["address", "address"],
+    "ritual_set_16QRhiRenderTarget16m_renderPassDesc": [
+      "nothing", "address", "address"
+    ]
   }
 }

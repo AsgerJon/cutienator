@@ -7,6 +7,7 @@ QGlyphRun binding of the Qt C++
 #  QtGui/qglyphrun.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtCore import QPointF, QRectF
   from . import QRawFont
@@ -28,6 +29,10 @@ else:
   QPointF = WAIT['QPointF']
   QRawFont = WAIT['QRawFont']
   QRectF = WAIT['QRectF']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QGlyphRun(CuteMixin, metaclass=MetaCute):
@@ -43,12 +48,13 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGlyphRun that has a ritual and that Python can call
-  so far, 25 names in all: 'swap', 'rawFont', 'setRawFont', 'positions',
-  'setPositions', 'clear', '__eq__', '__ne__', 'setOverline', 'overline',
-  'setUnderline', 'underline', 'setStrikeOut', 'strikeOut', 'setRightToLeft',
-  'isRightToLeft', 'setFlag', 'setFlags', 'flags', 'setBoundingRect',
-  'boundingRect', 'setSourceString', 'sourceString', 'isEmpty', 'detach'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  so far, 30 names in all: 'swap', 'rawFont', 'setRawFont', 'setRawData',
+  'glyphIndexes', 'setGlyphIndexes', 'positions', 'setPositions', 'clear',
+  '__eq__', '__ne__', 'setOverline', 'overline', 'setUnderline', 'underline',
+  'setStrikeOut', 'strikeOut', 'setRightToLeft', 'isRightToLeft', 'setFlag',
+  'setFlags', 'flags', 'setBoundingRect', 'boundingRect', 'stringIndexes',
+  'setStringIndexes', 'setSourceString', 'sourceString', 'isEmpty', 'detach'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,17 +65,6 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QGlyphRun::~QGlyphRun()': the destructor: Python removes its C++
     QGlyphRun by it, and has no other use for it.
-  - Qt's 'void QGlyphRun::setRawData(const quint32 *glyphIndexArray, const
-    QPointF *glyphPositionArray, int size)': names 'quint32', which has no
-    cute class yet.
-  - Qt's 'QList<quint32> QGlyphRun::glyphIndexes() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void QGlyphRun::setGlyphIndexes(const QList<quint32>
-    &glyphIndexes)': names 'QList<quint32>', which has no cute class yet.
-  - Qt's 'QList<qsizetype> QGlyphRun::stringIndexes() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void QGlyphRun::setStringIndexes(const QList<qsizetype>
-    &stringIndexes)': names 'QList<qsizetype>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -87,10 +82,6 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGlyphRun back gives a copy the ritual made for
     Python, in a new cute QGlyphRun.
-  - Each name of Qt's QGlyphRun that has no cute function yet,
-    'glyphIndexes', 'setGlyphIndexes', 'setRawData', 'setStringIndexes',
-    'stringIndexes', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QGlyphRun, each a class in here as in C++,
@@ -154,6 +145,22 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK9QGlyphRun7rawFontEv')
     from . import QRawFont
     return QRawFont._cuteOwning(address)
+
+  def glyphIndexes(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<quint32> QGlyphRun::glyphIndexes() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qglyphrun.html#glyphIndexes
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<quint32> QGlyphRun::glyphIndexes() const
+    address = self.uglySide.call('ritual_ZNK9QGlyphRun12glyphIndexesEv')
+    return QList['quint32']._cuteOwning(address)
 
   def positions(self) -> QList[QPointF]:
     """
@@ -242,6 +249,22 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
+  def stringIndexes(self) -> QList['qsizetype']:
+    """
+    Calls Qt's 'QList<qsizetype> QGlyphRun::stringIndexes() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qglyphrun.html#stringIndexes
+
+    Returns
+    -------
+
+    QList['qsizetype']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qsizetype> QGlyphRun::stringIndexes() const
+    address = self.uglySide.call('ritual_ZNK9QGlyphRun13stringIndexesEv')
+    return QList['qsizetype']._cuteOwning(address)
+
   def sourceString(self) -> str:
     """
     Calls Qt's 'QString QGlyphRun::sourceString() const'.
@@ -288,6 +311,65 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN9QGlyphRun10setRawFontERK8QRawFont',
         self._valueOf(rawFont),
+    )
+
+  @overload(list, QPointF, int)
+  @overload(list, NoneType, int)
+  def setRawData(
+      self,
+      glyphIndexArray: list,
+      glyphPositionArray: Optional[QPointF],
+      size: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QGlyphRun::setRawData(const quint32 *glyphIndexArray,
+    const QPointF *glyphPositionArray, int size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qglyphrun.html#setRawData
+
+    Parameters
+    ----------
+
+    glyphIndexArray : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    glyphPositionArray : Optional[QPointF]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    size : int
+      Passed on as it is.
+    """
+    #  void QGlyphRun::setRawData(const quint32 *glyphIndexArray, const
+    #      QPointF *glyphPositionArray, int size)
+    glyphIndexArray = (ctypes.c_uint * len(glyphIndexArray))(*glyphIndexArray)
+    self.uglySide.call(
+        'ritual_ZN9QGlyphRun10setRawDataEPKjPK7QPointFi',
+        ctypes.addressof(glyphIndexArray),
+        self._addressOf(glyphPositionArray, 'QPointF'), size,
+    )
+
+  @overload(QList['quint32'])
+  def setGlyphIndexes(self, glyphIndexes: QList['quint32']) -> None:
+    """
+    Calls Qt's 'void QGlyphRun::setGlyphIndexes(const QList<quint32>
+    &glyphIndexes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qglyphrun.html#setGlyphIndexes
+
+    Parameters
+    ----------
+
+    glyphIndexes : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QGlyphRun::setGlyphIndexes(const QList<quint32> &glyphIndexes)
+    self.uglySide.call(
+        'ritual_ZN9QGlyphRun15setGlyphIndexesERK5QListIjE',
+        self._valueOf(glyphIndexes),
     )
 
   @overload(QList[QPointF])
@@ -438,6 +520,29 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
         self._valueOf(boundingRect),
     )
 
+  @overload(QList['qsizetype'])
+  def setStringIndexes(self, stringIndexes: QList['qsizetype']) -> None:
+    """
+    Calls Qt's 'void QGlyphRun::setStringIndexes(const QList<qsizetype>
+    &stringIndexes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qglyphrun.html#setStringIndexes
+
+    Parameters
+    ----------
+
+    stringIndexes : QList['qsizetype']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QGlyphRun::setStringIndexes(const QList<qsizetype>
+    #      &stringIndexes)
+    self.uglySide.call(
+        'ritual_ZN9QGlyphRun16setStringIndexesERK5QListIxE',
+        self._valueOf(stringIndexes),
+    )
+
   @overload(str)
   def setSourceString(self, sourceString: str) -> None:
     """
@@ -464,6 +569,17 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGlyphRun:
+    """
+    Gives a new QGlyphRun made by Qt's copy constructor: a C++ QGlyphRun of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QGlyphRun(self)
+
+  def __deepcopy__(self, memo: dict) -> QGlyphRun:
+    """As '__copy__': C++ copies a QGlyphRun whole."""
+    return QGlyphRun(self)
 
   @overload(THIS)
   def __eq__(self, other: QGlyphRun) -> bool:
@@ -614,64 +730,6 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     """
     #  void QGlyphRun::detach()
     self.uglySide.call('ritual_ZN9QGlyphRun6detachEv')
-
-  @staticmethod
-  def glyphIndexes(*__, **_) -> Never:
-    """
-    Qt's 'QList<quint32> QGlyphRun::glyphIndexes() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGlyphRun.glyphIndexes' has no cute function yet. Qt's "
-        "'QList<quint32> QGlyphRun::glyphIndexes() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def setGlyphIndexes(*__, **_) -> Never:
-    """
-    Qt's 'void QGlyphRun::setGlyphIndexes(const QList<quint32>
-    &glyphIndexes)': names 'QList<quint32>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGlyphRun.setGlyphIndexes' has no cute function yet. Qt's 'void "
-        "QGlyphRun::setGlyphIndexes(const QList<quint32> &glyphIndexes)': "
-        "names 'QList<quint32>', which has no cute class yet.")
-
-  @staticmethod
-  def setRawData(*__, **_) -> Never:
-    """
-    Qt's 'void QGlyphRun::setRawData(const quint32 *glyphIndexArray, const
-    QPointF *glyphPositionArray, int size)': names 'quint32', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGlyphRun.setRawData' has no cute function yet. Qt's 'void "
-        "QGlyphRun::setRawData(const quint32 *glyphIndexArray, const "
-        "QPointF *glyphPositionArray, int size)': names 'quint32', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def setStringIndexes(*__, **_) -> Never:
-    """
-    Qt's 'void QGlyphRun::setStringIndexes(const QList<qsizetype>
-    &stringIndexes)': names 'QList<qsizetype>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGlyphRun.setStringIndexes' has no cute function yet. Qt's 'void "
-        "QGlyphRun::setStringIndexes(const QList<qsizetype> "
-        "&stringIndexes)': names 'QList<qsizetype>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def stringIndexes(*__, **_) -> Never:
-    """
-    Qt's 'QList<qsizetype> QGlyphRun::stringIndexes() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGlyphRun.stringIndexes' has no cute function yet. Qt's "
-        "'QList<qsizetype> QGlyphRun::stringIndexes() const': gives a type "
-        "Python has no way to take yet.")
 
 
 #  Qt's 'QList<QGlyphRun>': the list of QGlyphRun, which 'QList[QGlyphRun]'

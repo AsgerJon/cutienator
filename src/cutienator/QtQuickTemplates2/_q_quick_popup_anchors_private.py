@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -47,9 +49,10 @@ class QQuickPopupAnchorsPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QQuickPopupAnchorsPrivate that has a ritual and that
-  Python can call so far, 2 names in all: 'q_func', 'get'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Python can call so far, 2 names in all: 'q_func', 'get'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickPopupAnchorsPrivate that Python can read are attributes, 2 in all:
+  'popup', 'centerIn'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,6 +125,13 @@ class QQuickPopupAnchorsPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPopupAnchorsPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  popup = Field()
+  centerIn = Field()
 
   #  Virtual Variables
 
@@ -129,9 +139,66 @@ class QQuickPopupAnchorsPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @popup.GET
+  def _getPopup(self) -> Optional[QQuickPopup]:
+    """
+    Reads Qt's data member 'QQuickPopup * QQuickPopupAnchorsPrivate::popup'.
+    """
+    #  reads the data member QQuickPopup * QQuickPopupAnchorsPrivate::popup
+    address = self.uglySide.call(
+        'ritual_get_25QQuickPopupAnchorsPrivate5popup',
+    )
+    from . import QQuickPopup
+    return QQuickPopup._cuteAt(address)
+
+  @centerIn.GET
+  def _getCenterIn(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickPopupAnchorsPrivate::centerIn'.
+    """
+    #  reads the data member QQuickItem * QQuickPopupAnchorsPrivate::centerIn
+    address = self.uglySide.call(
+        'ritual_get_25QQuickPopupAnchorsPrivate8centerIn',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @popup.SET
+  def _setPopup(self, value: QQuickPopup) -> None:
+    """
+    Writes Qt's data member 'QQuickPopup * QQuickPopupAnchorsPrivate::popup'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickPopup
+    if not isinstance(value, (QQuickPopup, NoneType)):
+      raise TypeException('popup', value, QQuickPopup, NoneType)
+    #  writes the data member QQuickPopup * QQuickPopupAnchorsPrivate::popup
+    self.uglySide.call(
+        'ritual_set_25QQuickPopupAnchorsPrivate5popup',
+        self._addressOf(value),
+    )
+
+  @centerIn.SET
+  def _setCenterIn(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickPopupAnchorsPrivate::centerIn'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('centerIn', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickPopupAnchorsPrivate::centerIn
+    self.uglySide.call(
+        'ritual_set_25QQuickPopupAnchorsPrivate8centerIn',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +211,21 @@ class QQuickPopupAnchorsPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickPopupAnchorsPrivate::QQuickPopupAnchorsPrivate()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpopupanchorsprivate.html
+    """
+    #  QQuickPopupAnchorsPrivate::QQuickPopupAnchorsPrivate()
+    self._noteCreation(QQuickPopupAnchorsPrivate, lambda: Rituals.call(
+        'ritual_ZN25QQuickPopupAnchorsPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

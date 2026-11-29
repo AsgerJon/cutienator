@@ -20,6 +20,7 @@
     ],
     "ritual_own_ZN21QPanGestureRecognizer5resetEP8QGesture": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_21QPanGestureRecognizer12m_pointCount": ["int", "address"]
   }
 }

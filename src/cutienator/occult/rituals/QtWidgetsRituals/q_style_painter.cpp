@@ -105,3 +105,31 @@ extern "C" Q_DECL_EXPORT
 QStyle *ritual_ZNK13QStylePainter5styleEv(const QStylePainter *self) {
   return self->style();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QWidget * QStylePainter::widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_13QStylePainter6widget(QStylePainter *self) {
+  return self->widget;
+}
+
+//  writes the data member QWidget * QStylePainter::widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QStylePainter6widget(QStylePainter *self, QWidget *value) {
+  self->widget = value;
+}
+
+//  reads the data member QStyle * QStylePainter::wstyle
+extern "C" Q_DECL_EXPORT
+QStyle *ritual_get_13QStylePainter6wstyle(QStylePainter *self) {
+  return self->wstyle;
+}
+
+//  writes the data member QStyle * QStylePainter::wstyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QStylePainter6wstyle(QStylePainter *self, QStyle *value) {
+  self->wstyle = value;
+}

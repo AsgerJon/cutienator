@@ -16,13 +16,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,7 +49,15 @@ class ConstructorFunction(QV4.Heap.ScriptFunction, QV4.Heap.ConstructorFunctionD
   Every function of Qt's QV4::Heap::ConstructorFunction that has a ritual and
   that Python can call so far, 1 name in all: 'markObjects'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QV4::Heap::ConstructorFunction that Python
+  can read are attributes, 1 in all: 'isDerivedConstructor'; see the section
+  'NAMESPACE'.
+
+  What has no ritual
+  ------------------
+
+  1 of the 2 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -60,6 +70,9 @@ class ConstructorFunction(QV4.Heap.ScriptFunction, QV4.Heap.ConstructorFunctionD
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::ConstructorFunction.
+  - Each name of Qt's QV4::Heap::ConstructorFunction that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +136,12 @@ class ConstructorFunction(QV4.Heap.ScriptFunction, QV4.Heap.ConstructorFunctionD
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::ConstructorFunction, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  isDerivedConstructor = Field()
 
   #  Virtual Variables
 
@@ -130,9 +149,37 @@ class ConstructorFunction(QV4.Heap.ScriptFunction, QV4.Heap.ConstructorFunctionD
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @isDerivedConstructor.GET
+  def _getIsDerivedConstructor(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QV4::Heap::ConstructorFunction::isDerivedConstructor'.
+    """
+    #  reads the data member bool
+    #      QV4::Heap::ConstructorFunction::isDerivedConstructor
+    return self.uglySide.call(
+        'ritual_get_3QV44Heap19ConstructorFunction20isDerivedConstructor',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @isDerivedConstructor.SET
+  def _setIsDerivedConstructor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QV4::Heap::ConstructorFunction::isDerivedConstructor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isDerivedConstructor', value, bool)
+    #  writes the data member bool
+    #      QV4::Heap::ConstructorFunction::isDerivedConstructor
+    self.uglySide.call(
+        'ritual_set_3QV44Heap19ConstructorFunction20isDerivedConstructor',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,6 +192,19 @@ class ConstructorFunction(QV4.Heap.ScriptFunction, QV4.Heap.ConstructorFunctionD
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::ConstructorFunction::ConstructorFunction()': the
+    compiler refuses its ritual as it would be written here: call to deleted
+    function 'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.ConstructorFunction.__init__' has no cute function yet. "
+        "Qt's 'QV4::Heap::ConstructorFunction::ConstructorFunction()': the "
+        "compiler refuses its ritual as it would be written here: call to "
+        "deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

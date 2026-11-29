@@ -30,6 +30,10 @@
     ],
     "ritual_own_ZN21QQuick3DAudioListener17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
+    ],
+    "ritual_get_21QQuick3DAudioListener10m_listener": ["address", "address"],
+    "ritual_set_21QQuick3DAudioListener10m_listener": [
+      "nothing", "address", "address"
     ]
   }
 }

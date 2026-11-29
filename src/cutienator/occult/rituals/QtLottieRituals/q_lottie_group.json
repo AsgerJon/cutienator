@@ -32,6 +32,7 @@
     "ritual_own_ZNK12QLottieGroup11acceptsTrimEv": ["bool", "address"],
     "ritual_own_ZN12QLottieGroup9applyTrimERK15QLottieTrimPath": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN12QLottieGroupC1ERKS_": ["address", "address"]
   }
 }

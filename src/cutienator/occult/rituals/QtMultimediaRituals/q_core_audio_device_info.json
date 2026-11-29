@@ -8,6 +8,7 @@
     "ritual_ZN20QCoreAudioDeviceInfoC1ERK10QByteArrayN12QAudioDevice4ModeE": [
       "address", "address", "int"
     ],
-    "ritual_ZN20QCoreAudioDeviceInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN20QCoreAudioDeviceInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN20QCoreAudioDeviceInfoC1ERKS_": ["address", "address"]
   }
 }

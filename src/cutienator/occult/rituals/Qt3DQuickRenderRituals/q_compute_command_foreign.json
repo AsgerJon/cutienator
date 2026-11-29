@@ -8,6 +8,8 @@
     "ritual_ZN22QComputeCommandForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QComputeCommandForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN22QComputeCommandForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN22QComputeCommandForeignC1Ev": ["address"],
+    "ritual_ZN22QComputeCommandForeignC1ERKS_": ["address", "address"]
   }
 }

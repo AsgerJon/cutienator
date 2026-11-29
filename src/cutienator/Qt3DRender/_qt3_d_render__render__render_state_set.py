@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,8 +48,10 @@ class RenderStateSet(CuteMixin, metaclass=MetaCute):
   Every function of Qt's Qt3DRender::Render::RenderStateSet that has a ritual
   and that Python can call so far, 7 names in all: 'changeCost', 'stateMask',
   'merge', 'canAddStateOfType', 'contains', 'hasStateOfType',
-  'allowMultipleStatesOfType'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'allowMultipleStatesOfType'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's Qt3DRender::Render::RenderStateSet
+  that Python can read are attributes, 1 in all: 'm_stateMask'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +71,7 @@ class RenderStateSet(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 12 functions Qt declares: 1 a template.
+  1 of the 13 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -109,12 +113,30 @@ class RenderStateSet(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::RenderStateSet, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_stateMask = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_stateMask.GET
+  def _getM_stateMask(self) -> int:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::StateMaskSet
+    Qt3DRender::Render::RenderStateSet::m_stateMask'.
+    """
+    #  reads the data member StateMaskSet
+    #      Qt3DRender::Render::RenderStateSet::m_stateMask
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14RenderStateSet11m_stateMask',
+    )
 
   def stateMask(self) -> int:
     """
@@ -232,6 +254,21 @@ class RenderStateSet(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_stateMask.SET
+  def _setM_stateMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::StateMaskSet
+    Qt3DRender::Render::RenderStateSet::m_stateMask'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_stateMask', value, int)
+    #  writes the data member StateMaskSet
+    #      Qt3DRender::Render::RenderStateSet::m_stateMask
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14RenderStateSet11m_stateMask', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,6 +276,18 @@ class RenderStateSet(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> RenderStateSet:
+    """
+    Gives a new Qt3DRender::Render::RenderStateSet made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::RenderStateSet of its own, which
+    Python owns, holding what this one holds.
+    """
+    return RenderStateSet(self)
+
+  def __deepcopy__(self, memo: dict) -> RenderStateSet:
+    """As '__copy__': C++ copies a Qt3DRender::Render::RenderStateSet whole."""
+    return RenderStateSet(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,6 +306,31 @@ class RenderStateSet(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::RenderStateSet::RenderStateSet()
     self._noteCreation(RenderStateSet, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender6Render14RenderStateSetC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RenderStateSet) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::RenderStateSet::RenderStateSet(const
+    Qt3DRender::Render::RenderStateSet &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-renderstateset.html
+
+    Parameters
+    ----------
+
+    other : RenderStateSet
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::RenderStateSet, which stays Python's own.
+    """
+    #  Qt3DRender::Render::RenderStateSet::RenderStateSet(const
+    #      Qt3DRender::Render::RenderStateSet &other)
+    self._noteCreation(RenderStateSet, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render14RenderStateSetC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

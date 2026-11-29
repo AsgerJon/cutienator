@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QHash, QList, QObject
 from ..QtQml import QQmlIncubator
 from . import QQmlDelegateModel, QQmlInstanceModel
 
@@ -59,7 +61,7 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
   -----------
 
   Every function of Qt's QQmlTableInstanceModel that has a ritual and that
-  Python can call so far, 43 names in all: 'metaObject', 'tr',
+  Python can call so far, 44 names in all: 'metaObject', 'tr',
   'useImportVersion', 'count', 'rows', 'columns', 'isValid', 'canFetchMore',
   'fetchMore', 'model', 'setModel', 'delegate', 'setDelegate',
   'delegateModelAccess', 'setDelegateModelAccess', 'abstractItemModel',
@@ -70,9 +72,12 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
   'getModelItem', 'modelChanged', 'resolveDelegate', 'incubateModelItem',
   'incubatorStatusChanged', 'deleteIncubationTaskLater',
   'deleteAllFinishedIncubationTasks', 'resolveModelItem',
-  'modelAboutToBeResetCallback', 'forceSetModel', 'isDoneIncubating',
-  'deleteModelItemLater'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'dataChangedCallback', 'modelAboutToBeResetCallback', 'forceSetModel',
+  'isDoneIncubating', 'deleteModelItemLater'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's QQmlTableInstanceModel that
+  Python can read are attributes, 6 in all: 'm_delegateChooser',
+  'm_delegate', 'm_modelItems', 'm_reusableItemsPool', 'm_releasedItems',
+  'm_finishedIncubationTasks'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,9 +92,6 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     *modelItem, DestructionMode mode)': names the enum
     'QQmlTableInstanceModel::DestructionMode', whose class cannot be named
     here.
-  - Qt's 'void QQmlTableInstanceModel::dataChangedCallback(const QModelIndex
-    &begin, const QModelIndex &end, const QList<int> &roles)': names
-    'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -111,8 +113,8 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlTableInstanceModel that has no cute function yet,
-    'dataChangedCallback', 'destroyModelItem', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'destroyModelItem', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,12 +246,114 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTableInstanceModel, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_delegateChooser = Field()
+  m_delegate = Field()
+  m_modelItems = Field()
+  m_reusableItemsPool = Field()
+  m_releasedItems = Field()
+  m_finishedIncubationTasks = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_delegateChooser.GET
+  def _getM_delegateChooser(self) -> Optional[QQmlAbstractDelegateComponent]:
+    """
+    Reads Qt's data member 'QQmlAbstractDelegateComponent *
+    QQmlTableInstanceModel::m_delegateChooser'.
+    """
+    #  reads the data member QQmlAbstractDelegateComponent *
+    #      QQmlTableInstanceModel::m_delegateChooser
+    address = self.uglySide.call(
+        'ritual_get_22QQmlTableInstanceModel17m_delegateChooser',
+    )
+    from . import QQmlAbstractDelegateComponent
+    return QQmlAbstractDelegateComponent._cuteAt(address)
+
+  @m_delegate.GET
+  def _getM_delegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQmlTableInstanceModel::m_delegate'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQmlTableInstanceModel::m_delegate
+    address = self.uglySide.call(
+        'ritual_get_22QQmlTableInstanceModel10m_delegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_modelItems.GET
+  def _getM_modelItems(self) -> QHash[int, QQmlDelegateModelItem]:
+    """
+    Reads Qt's data member 'QHash<int, QQmlDelegateModelItem *>
+    QQmlTableInstanceModel::m_modelItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlTableInstanceModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, QQmlDelegateModelItem *>
+    #      QQmlTableInstanceModel::m_modelItems
+    address = self.uglySide.call(
+        'ritual_get_22QQmlTableInstanceModel12m_modelItems',
+    )
+    from . import QQmlDelegateModelItem
+    return QHash[int, QQmlDelegateModelItem]._cuteInside(address, self)
+
+  @m_reusableItemsPool.GET
+  def _getM_reusableItemsPool(self) -> QQmlReusableDelegateModelItemsPool:
+    """
+    Reads Qt's data member 'QQmlReusableDelegateModelItemsPool
+    QQmlTableInstanceModel::m_reusableItemsPool' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlTableInstanceModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlReusableDelegateModelItemsPool
+    #      QQmlTableInstanceModel::m_reusableItemsPool
+    address = self.uglySide.call(
+        'ritual_get_22QQmlTableInstanceModel19m_reusableItemsPool',
+    )
+    from . import QQmlReusableDelegateModelItemsPool
+    return QQmlReusableDelegateModelItemsPool._cuteInside(address, self)
+
+  @m_releasedItems.GET
+  def _getM_releasedItems(self) -> QList[QQmlDelegateModelItem]:
+    """
+    Reads Qt's data member 'QList<QQmlDelegateModelItem *>
+    QQmlTableInstanceModel::m_releasedItems' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlTableInstanceModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlDelegateModelItem *>
+    #      QQmlTableInstanceModel::m_releasedItems
+    address = self.uglySide.call(
+        'ritual_get_22QQmlTableInstanceModel15m_releasedItems',
+    )
+    from . import QQmlDelegateModelItem
+    return QList[QQmlDelegateModelItem]._cuteInside(address, self)
+
+  @m_finishedIncubationTasks.GET
+  def _getM_finishedIncubationTasks(self) -> QList[QQmlIncubator]:
+    """
+    Reads Qt's data member 'QList<QQmlIncubator *>
+    QQmlTableInstanceModel::m_finishedIncubationTasks' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlTableInstanceModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlIncubator *>
+    #      QQmlTableInstanceModel::m_finishedIncubationTasks
+    address = self.uglySide.call(
+        'ritual_get_22QQmlTableInstanceModel25m_finishedIncubationTasks',
+    )
+    return QList[QQmlIncubator]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -450,6 +554,130 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_delegateChooser.SET
+  def _setM_delegateChooser(
+      self,
+      value: QQmlAbstractDelegateComponent,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlAbstractDelegateComponent *
+    QQmlTableInstanceModel::m_delegateChooser'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlAbstractDelegateComponent
+    if not isinstance(value, (QQmlAbstractDelegateComponent, NoneType)):
+      raise TypeException(
+          'm_delegateChooser', value, QQmlAbstractDelegateComponent, NoneType)
+    #  writes the data member QQmlAbstractDelegateComponent *
+    #      QQmlTableInstanceModel::m_delegateChooser
+    self.uglySide.call(
+        'ritual_set_22QQmlTableInstanceModel17m_delegateChooser',
+        self._addressOf(value),
+    )
+
+  @m_delegate.SET
+  def _setM_delegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQmlTableInstanceModel::m_delegate'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('m_delegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQmlTableInstanceModel::m_delegate
+    self.uglySide.call(
+        'ritual_set_22QQmlTableInstanceModel10m_delegate',
+        self._addressOf(value),
+    )
+
+  @m_modelItems.SET
+  def _setM_modelItems(
+      self,
+      value: QHash[int, QQmlDelegateModelItem],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QQmlDelegateModelItem *>
+    QQmlTableInstanceModel::m_modelItems'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlDelegateModelItem
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QQmlDelegateModelItem](value)
+    if not isinstance(value, QHash[int, QQmlDelegateModelItem]):
+      raise TypeException(
+          'm_modelItems', value, QHash[int, QQmlDelegateModelItem])
+    #  writes the data member QHash<int, QQmlDelegateModelItem *>
+    #      QQmlTableInstanceModel::m_modelItems
+    self.uglySide.call(
+        'ritual_set_22QQmlTableInstanceModel12m_modelItems',
+        self._valueOf(value),
+    )
+
+  @m_reusableItemsPool.SET
+  def _setM_reusableItemsPool(
+      self,
+      value: QQmlReusableDelegateModelItemsPool,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlReusableDelegateModelItemsPool
+    QQmlTableInstanceModel::m_reusableItemsPool'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlReusableDelegateModelItemsPool
+    if not isinstance(value, QQmlReusableDelegateModelItemsPool):
+      raise TypeException(
+          'm_reusableItemsPool', value, QQmlReusableDelegateModelItemsPool)
+    #  writes the data member QQmlReusableDelegateModelItemsPool
+    #      QQmlTableInstanceModel::m_reusableItemsPool
+    self.uglySide.call(
+        'ritual_set_22QQmlTableInstanceModel19m_reusableItemsPool',
+        self._valueOf(value),
+    )
+
+  @m_releasedItems.SET
+  def _setM_releasedItems(self, value: QList[QQmlDelegateModelItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlDelegateModelItem *>
+    QQmlTableInstanceModel::m_releasedItems'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlDelegateModelItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlDelegateModelItem](value)
+    if not isinstance(value, QList[QQmlDelegateModelItem]):
+      raise TypeException(
+          'm_releasedItems', value, QList[QQmlDelegateModelItem])
+    #  writes the data member QList<QQmlDelegateModelItem *>
+    #      QQmlTableInstanceModel::m_releasedItems
+    self.uglySide.call(
+        'ritual_set_22QQmlTableInstanceModel15m_releasedItems',
+        self._valueOf(value),
+    )
+
+  @m_finishedIncubationTasks.SET
+  def _setM_finishedIncubationTasks(
+      self,
+      value: QList[QQmlIncubator],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlIncubator *>
+    QQmlTableInstanceModel::m_finishedIncubationTasks'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlIncubator](value)
+    if not isinstance(value, QList[QQmlIncubator]):
+      raise TypeException(
+          'm_finishedIncubationTasks', value, QList[QQmlIncubator])
+    #  writes the data member QList<QQmlIncubator *>
+    #      QQmlTableInstanceModel::m_finishedIncubationTasks
+    self.uglySide.call(
+        'ritual_set_22QQmlTableInstanceModel25m_finishedIncubationTasks',
+        self._valueOf(value),
+    )
 
   @overload(QVariant)
   def setModel(self, model: QVariant) -> None:
@@ -1251,6 +1479,44 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     from . import QQmlDelegateModelItem
     return QQmlDelegateModelItem._cuteAt(address)
 
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def dataChangedCallback(
+      self,
+      begin: QModelIndex,
+      end: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlTableInstanceModel::dataChangedCallback(const
+    QModelIndex &begin, const QModelIndex &end, const QList<int> &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltableinstancemodel.html#dataChangedCallback
+
+    Parameters
+    ----------
+
+    begin : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    end : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQmlTableInstanceModel::dataChangedCallback(const QModelIndex
+    #      &begin, const QModelIndex &end, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN22QQmlTableInstanceModel19dataChangedCallbackERK11QModelI'
+        'ndexS2_RK5QListIiE',
+        self._valueOf(begin), self._valueOf(end), self._valueOf(roles),
+    )
+
   def modelAboutToBeResetCallback(self) -> None:
     """
     Calls Qt's 'void QQmlTableInstanceModel::modelAboutToBeResetCallback()'.
@@ -1284,19 +1550,6 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
         'ritual_ZN22QQmlTableInstanceModel13forceSetModelERK8QVariant',
         self._valueOf(model),
     )
-
-  @staticmethod
-  def dataChangedCallback(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlTableInstanceModel::dataChangedCallback(const QModelIndex
-    &begin, const QModelIndex &end, const QList<int> &roles)': names
-    'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlTableInstanceModel.dataChangedCallback' has no cute function "
-        "yet. Qt's 'void QQmlTableInstanceModel::dataChangedCallback(const "
-        "QModelIndex &begin, const QModelIndex &end, const QList<int> "
-        "&roles)': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def destroyModelItem(*__, **_) -> Never:

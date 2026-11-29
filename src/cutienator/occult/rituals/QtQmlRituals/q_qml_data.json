@@ -99,6 +99,90 @@
     ],
     "ritual_ZN8QQmlData8growBitsEP7QObjecti": [
       "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_get_8QQmlData9ownMemory": ["unsigned int", "address"],
+    "ritual_set_8QQmlData9ownMemory": ["nothing", "address", "unsigned int"],
+    "ritual_get_8QQmlData14indestructible": ["unsigned int", "address"],
+    "ritual_set_8QQmlData14indestructible": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QQmlData25explicitIndestructibleSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8QQmlData25explicitIndestructibleSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QQmlData18hasTaintedV4Object": ["unsigned int", "address"],
+    "ritual_set_8QQmlData18hasTaintedV4Object": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QQmlData19isQueuedForDeletion": ["unsigned int", "address"],
+    "ritual_set_8QQmlData19isQueuedForDeletion": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QQmlData20rootObjectInCreation": ["unsigned int", "address"],
+    "ritual_set_8QQmlData20rootObjectInCreation": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QQmlData24hasInterceptorMetaObject": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8QQmlData24hasInterceptorMetaObject": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QQmlData16hasVMEMetaObject": ["unsigned int", "address"],
+    "ritual_set_8QQmlData16hasVMEMetaObject": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QQmlData15hasConstWrapper": ["unsigned int", "address"],
+    "ritual_set_8QQmlData15hasConstWrapper": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QQmlData5dummy": ["unsigned int", "address"],
+    "ritual_set_8QQmlData5dummy": ["nothing", "address", "unsigned int"],
+    "ritual_get_8QQmlData20bindingBitsArraySize": ["unsigned int", "address"],
+    "ritual_set_8QQmlData20bindingBitsArraySize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QQmlData7context": ["address", "address"],
+    "ritual_set_8QQmlData7context": ["nothing", "address", "address"],
+    "ritual_get_8QQmlData12outerContext": ["address", "address"],
+    "ritual_set_8QQmlData12outerContext": ["nothing", "address", "address"],
+    "ritual_get_8QQmlData8bindings": ["address", "address"],
+    "ritual_set_8QQmlData8bindings": ["nothing", "address", "address"],
+    "ritual_get_8QQmlData14signalHandlers": ["address", "address"],
+    "ritual_set_8QQmlData14signalHandlers": ["nothing", "address", "address"],
+    "ritual_get_8QQmlData17nextContextObject": ["address", "address"],
+    "ritual_set_8QQmlData17nextContextObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8QQmlData17prevContextObject": ["address", "address"],
+    "ritual_set_8QQmlData17prevContextObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8QQmlData10lineNumber": ["unsigned short", "address"],
+    "ritual_set_8QQmlData10lineNumber": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_8QQmlData12columnNumber": ["unsigned short", "address"],
+    "ritual_set_8QQmlData12columnNumber": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_8QQmlData10jsEngineId": ["unsigned int", "address"],
+    "ritual_set_8QQmlData10jsEngineId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QQmlData12deferredData": ["address", "address"],
+    "ritual_set_8QQmlData12deferredData": ["nothing", "address", "address"],
+    "ritual_get_8QQmlData13cuObjectIndex": ["int", "address"],
+    "ritual_set_8QQmlData13cuObjectIndex": ["nothing", "address", "int"],
+    "ritual_get_8QQmlData9jsWrapper": ["address", "address"],
+    "ritual_set_8QQmlData9jsWrapper": ["nothing", "address", "address"],
+    "ritual_get_8QQmlData13propertyCache": ["address", "address"],
+    "ritual_set_8QQmlData13propertyCache": ["nothing", "address", "address"],
+    "ritual_get_8QQmlData6guards": ["address", "address"],
+    "ritual_set_8QQmlData6guards": ["nothing", "address", "address"],
+    "ritual_get_8QQmlData12extendedData": ["address", "address"],
+    "ritual_set_8QQmlData12extendedData": ["nothing", "address", "address"]
   }
 }

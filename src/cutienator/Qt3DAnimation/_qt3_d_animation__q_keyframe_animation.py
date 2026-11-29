@@ -14,12 +14,12 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractAnimation, QObject
+from ..QtCore import QAbstractAnimation, QList, QObject
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEasingCurve, QMetaObject
 else:
@@ -46,11 +46,12 @@ class QKeyframeAnimation(QAbstractAnimation):
   -----------
 
   Every function of Qt's Qt3DAnimation::QKeyframeAnimation that has a ritual
-  and that Python can call so far, 21 names in all: 'metaObject', 'tr',
-  'target', 'easing', 'targetName', 'startMode', 'endMode', 'addKeyframe',
-  'removeKeyframe', 'setTarget', 'setEasing', 'setTargetName',
-  'setStartMode', 'setEndMode', 'targetChanged', 'easingChanged',
-  'targetNameChanged', 'startModeChanged', 'endModeChanged',
+  and that Python can call so far, 26 names in all: 'metaObject', 'tr',
+  'framePositions', 'keyframeList', 'target', 'easing', 'targetName',
+  'startMode', 'endMode', 'setKeyframes', 'addKeyframe', 'removeKeyframe',
+  'setFramePositions', 'setTarget', 'setEasing', 'setTargetName',
+  'setStartMode', 'setEndMode', 'framePositionsChanged', 'targetChanged',
+  'easingChanged', 'targetNameChanged', 'startModeChanged', 'endModeChanged',
   'updateAnimation', 'd_func'. It can be made from Python, in 1 way; see
   '__init__'.
 
@@ -62,20 +63,6 @@ class QKeyframeAnimation(QAbstractAnimation):
   - Qt's 'int
     Qt3DAnimation::QKeyframeAnimation::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QList<float> Qt3DAnimation::QKeyframeAnimation::framePositions()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QList<Qt3DCore::QTransform *>
-    Qt3DAnimation::QKeyframeAnimation::keyframeList() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void Qt3DAnimation::QKeyframeAnimation::setKeyframes(const
-    QList<Qt3DCore::QTransform *> &keyframes)': names
-    'QList<Qt3DCore::QTransform *>', which has no cute class yet.
-  - Qt's 'void Qt3DAnimation::QKeyframeAnimation::setFramePositions(const
-    QList<float> &positions)': names 'QList<float>', which has no cute class
-    yet.
-  - Qt's 'void Qt3DAnimation::QKeyframeAnimation::framePositionsChanged(const
-    QList<float> &positions)': names 'QList<float>', which has no cute class
-    yet.
   - Qt's 'const QKeyframeAnimationPrivate
     *Qt3DAnimation::QKeyframeAnimation::d_func() const': takes in Python what
     'QKeyframeAnimationPrivate *Qt3DAnimation::QKeyframeAnimation::d_func()'
@@ -100,10 +87,6 @@ class QKeyframeAnimation(QAbstractAnimation):
   - Qt tells when it has removed the C++ Qt3DAnimation::QKeyframeAnimation.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DAnimation::QKeyframeAnimation that has no cute
-    function yet, 'framePositions', 'framePositionsChanged', 'keyframeList',
-    'setFramePositions', 'setKeyframes', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DAnimation::QKeyframeAnimation, each a
@@ -212,6 +195,47 @@ class QKeyframeAnimation(QAbstractAnimation):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def framePositions(self) -> QList['float']:
+    """
+    Calls Qt's 'QList<float>
+    Qt3DAnimation::QKeyframeAnimation::framePositions() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qkeyframeanimation.html
+
+    Returns
+    -------
+
+    QList['float']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<float> Qt3DAnimation::QKeyframeAnimation::framePositions() const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation18QKeyframeAnimation14framePositionsEv',
+    )
+    return QList['float']._cuteOwning(address)
+
+  def keyframeList(self) -> QList[Qt3DCore.QTransform]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QTransform *>
+    Qt3DAnimation::QKeyframeAnimation::keyframeList() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qkeyframeanimation.html#keyframeList
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QTransform]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QTransform *>
+    #      Qt3DAnimation::QKeyframeAnimation::keyframeList() const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation18QKeyframeAnimation12keyframeListEv',
+    )
+    return QList[Qt3DCore.QTransform]._cuteOwning(address)
+
   def target(self) -> Optional[Qt3DCore.QTransform]:
     """
     Calls Qt's 'Qt3DCore::QTransform
@@ -319,6 +343,57 @@ class QKeyframeAnimation(QAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[WAIT['Qt3DCore.QTransform']])
+  def setKeyframes(self, keyframes: QList[Qt3DCore.QTransform]) -> None:
+    """
+    Calls Qt's 'void Qt3DAnimation::QKeyframeAnimation::setKeyframes(const
+    QList<Qt3DCore::QTransform *> &keyframes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qkeyframeanimation.html#setKeyframes
+
+    Parameters
+    ----------
+
+    keyframes : QList[Qt3DCore.QTransform]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DAnimation::QKeyframeAnimation::setKeyframes(const
+    #      QList<Qt3DCore::QTransform *> &keyframes)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation18QKeyframeAnimation12setKeyframesERK5QLis'
+        'tIPN8Qt3DCore10QTransformEE',
+        self._valueOf(keyframes),
+    )
+
+  @overload(QList['float'])
+  def setFramePositions(self, positions: QList['float']) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DAnimation::QKeyframeAnimation::setFramePositions(const QList<float>
+    &positions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qkeyframeanimation.html
+
+    Parameters
+    ----------
+
+    positions : QList['float']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DAnimation::QKeyframeAnimation::setFramePositions(const
+    #      QList<float> &positions)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation18QKeyframeAnimation17setFramePositionsERK'
+        '5QListIfE',
+        self._valueOf(positions),
+    )
 
   @overload(WAIT['Qt3DCore.QTransform'])
   @overload(NoneType)
@@ -546,6 +621,32 @@ class QKeyframeAnimation(QAbstractAnimation):
         self._addressOf(keyframe),
     )
 
+  @overload(QList['float'])
+  def framePositionsChanged(self, positions: QList['float']) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DAnimation::QKeyframeAnimation::framePositionsChanged(const
+    QList<float> &positions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qkeyframeanimation.html
+
+    Parameters
+    ----------
+
+    positions : QList['float']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DAnimation::QKeyframeAnimation::framePositionsChanged(const
+    #      QList<float> &positions)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation18QKeyframeAnimation21framePositionsChange'
+        'dERK5QListIfE',
+        self._valueOf(positions),
+    )
+
   @overload(WAIT['Qt3DCore.QTransform'])
   @overload(NoneType)
   def targetChanged(self, target: Optional[Qt3DCore.QTransform]) -> None:
@@ -710,70 +811,3 @@ class QKeyframeAnimation(QAbstractAnimation):
         'ritual_ZN13Qt3DAnimation18QKeyframeAnimation6d_funcEv',
     )
     return Qt3DAnimation.QKeyframeAnimationPrivate._cuteAt(address)
-
-  @staticmethod
-  def framePositions(*__, **_) -> Never:
-    """
-    Qt's 'QList<float> Qt3DAnimation::QKeyframeAnimation::framePositions()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QKeyframeAnimation.framePositions' has no cute "
-        "function yet. Qt's 'QList<float> "
-        "Qt3DAnimation::QKeyframeAnimation::framePositions() const': gives "
-        "a type Python has no way to take yet.")
-
-  @staticmethod
-  def framePositionsChanged(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DAnimation::QKeyframeAnimation::framePositionsChanged(const
-    QList<float> &positions)': names 'QList<float>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QKeyframeAnimation.framePositionsChanged' has no "
-        "cute function yet. Qt's 'void "
-        "Qt3DAnimation::QKeyframeAnimation::framePositionsChanged(const "
-        "QList<float> &positions)': names 'QList<float>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def keyframeList(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DCore::QTransform *>
-    Qt3DAnimation::QKeyframeAnimation::keyframeList() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QKeyframeAnimation.keyframeList' has no cute "
-        "function yet. Qt's 'QList<Qt3DCore::QTransform *> "
-        "Qt3DAnimation::QKeyframeAnimation::keyframeList() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def setFramePositions(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DAnimation::QKeyframeAnimation::setFramePositions(const
-    QList<float> &positions)': names 'QList<float>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QKeyframeAnimation.setFramePositions' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DAnimation::QKeyframeAnimation::setFramePositions(const "
-        "QList<float> &positions)': names 'QList<float>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def setKeyframes(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DAnimation::QKeyframeAnimation::setKeyframes(const
-    QList<Qt3DCore::QTransform *> &keyframes)': names
-    'QList<Qt3DCore::QTransform *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QKeyframeAnimation.setKeyframes' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DAnimation::QKeyframeAnimation::setKeyframes(const "
-        "QList<Qt3DCore::QTransform *> &keyframes)': names "
-        "'QList<Qt3DCore::QTransform *>', which has no cute class yet.")

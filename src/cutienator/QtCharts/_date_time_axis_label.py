@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class DateTimeAxisLabel(EditableAxisLabel):
   can call so far, 10 names in all: 'metaObject', 'tr', 'keyPressEvent',
   'value', 'setValue', 'setFormat', 'setInitialEditValue', 'finishEditing',
   'resetBeforeEditValue', 'dateTimeChanged'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's DateTimeAxisLabel that Python
+  can read are attributes, 3 in all: 'm_dateTime', 'm_dateTimeBeforeEdit',
+  'm_format'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +159,59 @@ class DateTimeAxisLabel(EditableAxisLabel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DateTimeAxisLabel, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_dateTime = Field()
+  m_dateTimeBeforeEdit = Field()
+  m_format = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dateTime.GET
+  def _getM_dateTime(self) -> QDateTime:
+    """
+    Reads Qt's data member 'QDateTime DateTimeAxisLabel::m_dateTime' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this DateTimeAxisLabel. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QDateTime DateTimeAxisLabel::m_dateTime
+    address = self.uglySide.call(
+        'ritual_get_17DateTimeAxisLabel10m_dateTime',
+    )
+    from ..QtCore import QDateTime
+    return QDateTime._cuteInside(address, self)
+
+  @m_dateTimeBeforeEdit.GET
+  def _getM_dateTimeBeforeEdit(self) -> QDateTime:
+    """
+    Reads Qt's data member 'QDateTime
+    DateTimeAxisLabel::m_dateTimeBeforeEdit' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    DateTimeAxisLabel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDateTime
+    #      DateTimeAxisLabel::m_dateTimeBeforeEdit
+    address = self.uglySide.call(
+        'ritual_get_17DateTimeAxisLabel20m_dateTimeBeforeEdit',
+    )
+    from ..QtCore import QDateTime
+    return QDateTime._cuteInside(address, self)
+
+  @m_format.GET
+  def _getM_format(self) -> str:
+    """
+    Reads Qt's data member 'QString DateTimeAxisLabel::m_format'.
+    """
+    #  reads the data member QString DateTimeAxisLabel::m_format
+    return self.uglySide.call('ritual_get_17DateTimeAxisLabel8m_format')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -202,6 +253,48 @@ class DateTimeAxisLabel(EditableAxisLabel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dateTime.SET
+  def _setM_dateTime(self, value: QDateTime) -> None:
+    """
+    Writes Qt's data member 'QDateTime DateTimeAxisLabel::m_dateTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QDateTime
+    if not isinstance(value, QDateTime):
+      raise TypeException('m_dateTime', value, QDateTime)
+    #  writes the data member QDateTime DateTimeAxisLabel::m_dateTime
+    self.uglySide.call(
+        'ritual_set_17DateTimeAxisLabel10m_dateTime', self._valueOf(value),
+    )
+
+  @m_dateTimeBeforeEdit.SET
+  def _setM_dateTimeBeforeEdit(self, value: QDateTime) -> None:
+    """
+    Writes Qt's data member 'QDateTime
+    DateTimeAxisLabel::m_dateTimeBeforeEdit'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QDateTime
+    if not isinstance(value, QDateTime):
+      raise TypeException('m_dateTimeBeforeEdit', value, QDateTime)
+    #  writes the data member QDateTime
+    #      DateTimeAxisLabel::m_dateTimeBeforeEdit
+    self.uglySide.call(
+        'ritual_set_17DateTimeAxisLabel20m_dateTimeBeforeEdit',
+        self._valueOf(value),
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DateTimeAxisLabel::m_format'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_format', value, str)
+    #  writes the data member QString DateTimeAxisLabel::m_format
+    self.uglySide.call('ritual_set_17DateTimeAxisLabel8m_format', value)
 
   @overload(QDateTime)
   def setValue(self, value: QDateTime) -> None:

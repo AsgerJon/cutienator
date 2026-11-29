@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -35,8 +36,8 @@ class ChartThemeQt(ChartTheme):
   What exists
   -----------
 
-  No function of Qt's ChartThemeQt yet. It can be made from Python, in 1 way;
-  see '__init__'.
+  No function of Qt's ChartThemeQt yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,6 +99,17 @@ class ChartThemeQt(ChartTheme):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ChartThemeQt:
+    """
+    Gives a new ChartThemeQt made by Qt's copy constructor: a C++
+    ChartThemeQt of its own, which Python owns, holding what this one holds.
+    """
+    return ChartThemeQt(self)
+
+  def __deepcopy__(self, memo: dict) -> ChartThemeQt:
+    """As '__copy__': C++ copies a ChartThemeQt whole."""
+    return ChartThemeQt(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,6 +125,26 @@ class ChartThemeQt(ChartTheme):
     #  ChartThemeQt::ChartThemeQt()
     self._noteCreation(ChartThemeQt, lambda: Rituals.call(
         'ritual_ZN12ChartThemeQtC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ChartThemeQt) -> None:
+    """
+    Notes what was given, for Qt's 'ChartThemeQt::ChartThemeQt(const
+    ChartThemeQt &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/chartthemeqt.html#ChartThemeQt
+
+    Parameters
+    ----------
+
+    other : ChartThemeQt
+      Passed on as a value: Qt reads the C++ ChartThemeQt, which stays
+      Python's own.
+    """
+    #  ChartThemeQt::ChartThemeQt(const ChartThemeQt &other)
+    self._noteCreation(ChartThemeQt, lambda: Rituals.call(
+        'ritual_ZN12ChartThemeQtC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -239,3 +239,24 @@ int ritual_own_ZNK33QQuickShapeRadialGradientMaterial7compareEPK11QSGMaterial(
     const QSGMaterial *other) {
   return self->QQuickShapeRadialGradientMaterial::compare(other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickShapeGenericStrokeFillNode *
+//      QQuickShapeRadialGradientMaterial::m_node
+extern "C" Q_DECL_EXPORT
+QQuickShapeGenericStrokeFillNode *ritual_get_33QQuickShapeRadialGradientMaterial6m_node(
+    QQuickShapeRadialGradientMaterial *self) {
+  return self->m_node;
+}
+
+//  writes the data member QQuickShapeGenericStrokeFillNode *
+//      QQuickShapeRadialGradientMaterial::m_node
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QQuickShapeRadialGradientMaterial6m_node(
+    QQuickShapeRadialGradientMaterial *self,
+    QQuickShapeGenericStrokeFillNode *value) {
+  self->m_node = value;
+}

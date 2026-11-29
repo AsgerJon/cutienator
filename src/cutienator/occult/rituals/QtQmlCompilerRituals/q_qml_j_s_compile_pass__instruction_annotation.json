@@ -7,6 +7,46 @@
   "sigils": {
     "ritual_ZN17QQmlJSCompilePass21InstructionAnnotationD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QQmlJSCompilePass21InstructionAnnotationC1Ev": ["address"],
+    "ritual_ZN17QQmlJSCompilePass21InstructionAnnotationC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass21InstructionAnnotation15changedRegister": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass21InstructionAnnotation15changedRegister": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass21InstructionAnnotation20changedRegisterIndex": [
+      "int", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass21InstructionAnnotation20changedRegisterIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQmlJSCompilePass21InstructionAnnotation22hasInternalSideEffects": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass21InstructionAnnotation22hasInternalSideEffects": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlJSCompilePass21InstructionAnnotation22hasExternalSideEffects": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass21InstructionAnnotation22hasExternalSideEffects": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlJSCompilePass21InstructionAnnotation8isRename": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass21InstructionAnnotation8isRename": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlJSCompilePass21InstructionAnnotation12isShadowable": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass21InstructionAnnotation12isShadowable": [
+      "nothing", "address", "bool"
     ]
   }
 }

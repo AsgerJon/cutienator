@@ -169,3 +169,38 @@ void ritual_drop_QQmlScriptData__QQmlRefPointer_QV4_CompiledData_CompilationUnit
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+#include <QtCore/qstring.h>
+
+//  reads the data member QUrl QQmlScriptData::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_14QQmlScriptData3url(QQmlScriptData *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl QQmlScriptData::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlScriptData3url(
+    QQmlScriptData *self,
+    const QUrl *value) {
+  self->url = *value;
+}
+
+//  reads the data member QString QQmlScriptData::urlString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QQmlScriptData9urlString(QQmlScriptData *self) {
+  return new QString(self->urlString);
+}
+
+//  writes the data member QString QQmlScriptData::urlString
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlScriptData9urlString(
+    QQmlScriptData *self,
+    const QString *value) {
+  self->urlString = *value;
+}

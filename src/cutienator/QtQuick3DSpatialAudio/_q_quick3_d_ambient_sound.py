@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..QtCore import QObject
@@ -29,6 +31,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QUrl = WAIT['QUrl']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuick3DAmbientSound(QObject):
@@ -47,7 +53,9 @@ class QQuick3DAmbientSound(QObject):
   'source', 'setVolume', 'volume', 'loops', 'setLoops', 'autoPlay',
   'setAutoPlay', 'play', 'pause', 'stop', 'sourceChanged', 'volumeChanged',
   'loopsChanged', 'autoPlayChanged'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QQuick3DAmbientSound that Python can read are attributes, 1 in all:
+  'm_sound'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,12 +126,28 @@ class QQuick3DAmbientSound(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DAmbientSound, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sound = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sound.GET
+  def _getM_sound(self) -> Optional[QAmbientSound]:
+    """
+    Reads Qt's data member 'QAmbientSound * QQuick3DAmbientSound::m_sound'.
+    """
+    #  reads the data member QAmbientSound * QQuick3DAmbientSound::m_sound
+    address = self.uglySide.call('ritual_get_20QQuick3DAmbientSound7m_sound')
+    from ..QtSpatialAudio import QAmbientSound
+    return QAmbientSound._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -193,6 +217,20 @@ class QQuick3DAmbientSound(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sound.SET
+  def _setM_sound(self, value: QAmbientSound) -> None:
+    """
+    Writes Qt's data member 'QAmbientSound * QQuick3DAmbientSound::m_sound'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtSpatialAudio import QAmbientSound
+    if not isinstance(value, (QAmbientSound, NoneType)):
+      raise TypeException('m_sound', value, QAmbientSound, NoneType)
+    #  writes the data member QAmbientSound * QQuick3DAmbientSound::m_sound
+    self.uglySide.call(
+        'ritual_set_20QQuick3DAmbientSound7m_sound', self._addressOf(value),
+    )
 
   @overload(QUrl)
   def setSource(self, source: QUrl) -> None:

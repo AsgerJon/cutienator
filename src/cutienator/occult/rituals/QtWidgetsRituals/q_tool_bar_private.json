@@ -26,6 +26,44 @@
     "ritual_ZN15QToolBarPrivate4plugERK5QRect": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QToolBarPrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_QToolBarPrivate": ["bool", "address", "chars", "address"],
+    "ritual_get_15QToolBarPrivate16explicitIconSize": ["bool", "address"],
+    "ritual_set_15QToolBarPrivate16explicitIconSize": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QToolBarPrivate23explicitToolButtonStyle": [
+      "bool", "address"
+    ],
+    "ritual_set_15QToolBarPrivate23explicitToolButtonStyle": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QToolBarPrivate7movable": ["bool", "address"],
+    "ritual_set_15QToolBarPrivate7movable": ["nothing", "address", "bool"],
+    "ritual_get_15QToolBarPrivate9floatable": ["bool", "address"],
+    "ritual_set_15QToolBarPrivate9floatable": ["nothing", "address", "bool"],
+    "ritual_get_15QToolBarPrivate12allowedAreas": ["int", "address"],
+    "ritual_set_15QToolBarPrivate12allowedAreas": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QToolBarPrivate11orientation": ["int", "address"],
+    "ritual_set_15QToolBarPrivate11orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QToolBarPrivate15toolButtonStyle": ["int", "address"],
+    "ritual_set_15QToolBarPrivate15toolButtonStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QToolBarPrivate8iconSize": ["address", "address"],
+    "ritual_set_15QToolBarPrivate8iconSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QToolBarPrivate16toggleViewAction": ["address", "address"],
+    "ritual_set_15QToolBarPrivate16toggleViewAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QToolBarPrivate6layout": ["address", "address"],
+    "ritual_set_15QToolBarPrivate6layout": ["nothing", "address", "address"],
+    "ritual_get_15QToolBarPrivate5state": ["address", "address"],
+    "ritual_set_15QToolBarPrivate5state": ["nothing", "address", "address"]
   }
 }

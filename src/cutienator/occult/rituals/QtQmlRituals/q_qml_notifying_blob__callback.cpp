@@ -107,3 +107,61 @@ void ritual_own_ZN17QQmlNotifyingBlob8Callback8progressEPS_d(
     qreal a1) {
   self->QQmlNotifyingBlob::Callback::progress(a0, a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQmlNotifyingBlob::Callback::Callback()
+extern "C" Q_DECL_EXPORT
+QQmlNotifyingBlob::Callback *ritual_ZN17QQmlNotifyingBlob8CallbackC1Ev() {
+  return new CuteQQmlNotifyingBlob_Callback();
+}
+
+//  QQmlNotifyingBlob::Callback::Callback(const QQmlNotifyingBlob::Callback
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlNotifyingBlob::Callback *ritual_ZN17QQmlNotifyingBlob8CallbackC1ERKS0_(
+    const QQmlNotifyingBlob::Callback *other) {
+  return new CuteQQmlNotifyingBlob_Callback(*other);
+}
+
+//  QList<QQmlNotifyingBlob::Callback *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlNotifyingBlob::Callback *> *ritual_list_make_QQmlNotifyingBlob__Callback_ptr() {
+  return new QList<QQmlNotifyingBlob::Callback *>();
+}
+
+//  void QList<QQmlNotifyingBlob::Callback *>::append(const
+//      QQmlNotifyingBlob::Callback * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlNotifyingBlob__Callback_ptr(
+    QList<QQmlNotifyingBlob::Callback *> *self,
+    QQmlNotifyingBlob::Callback *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQmlNotifyingBlob::Callback *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlNotifyingBlob__Callback_ptr(
+    const QList<QQmlNotifyingBlob::Callback *> *self) {
+  return self->size();
+}
+
+//  const QQmlNotifyingBlob::Callback * &QList<QQmlNotifyingBlob::Callback
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQmlNotifyingBlob::Callback *ritual_list_at_QQmlNotifyingBlob__Callback_ptr(
+    const QList<QQmlNotifyingBlob::Callback *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQmlNotifyingBlob::Callback *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlNotifyingBlob__Callback_ptr(
+    QList<QQmlNotifyingBlob::Callback *> *self) {
+  delete self;
+}

@@ -406,3 +406,20 @@ QMatchData *ritual_own_ZN18QSortedModelEngine6filterERK7QStringRK11QModelIndexi(
 
 #endif  // QT_CONFIG(completer)
 #endif  // QT_CONFIG(completer)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(completer)
+#if QT_CONFIG(completer)
+
+//  QSortedModelEngine::QSortedModelEngine(const QSortedModelEngine &other)
+extern "C" Q_DECL_EXPORT
+QSortedModelEngine *ritual_ZN18QSortedModelEngineC1ERKS_(
+    const QSortedModelEngine *other) {
+  return new CuteQSortedModelEngine(*other);
+}
+
+#endif  // QT_CONFIG(completer)
+#endif  // QT_CONFIG(completer)

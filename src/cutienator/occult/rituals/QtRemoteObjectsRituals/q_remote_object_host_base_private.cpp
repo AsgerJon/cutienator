@@ -560,3 +560,40 @@ bool ritual_take_QRemoteObjectHostBasePrivate(
     void *call) {
   return static_cast<CuteQRemoteObjectHostBasePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRemoteObjectSourceIo *
+//      QRemoteObjectHostBasePrivate::remoteObjectIo
+extern "C" Q_DECL_EXPORT
+QRemoteObjectSourceIo *ritual_get_28QRemoteObjectHostBasePrivate14remoteObjectIo(
+    QRemoteObjectHostBasePrivate *self) {
+  return self->remoteObjectIo;
+}
+
+//  writes the data member QRemoteObjectSourceIo *
+//      QRemoteObjectHostBasePrivate::remoteObjectIo
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QRemoteObjectHostBasePrivate14remoteObjectIo(
+    QRemoteObjectHostBasePrivate *self,
+    QRemoteObjectSourceIo *value) {
+  self->remoteObjectIo = value;
+}
+
+//  reads the data member ProxyInfo * QRemoteObjectHostBasePrivate::proxyInfo
+extern "C" Q_DECL_EXPORT
+ProxyInfo *ritual_get_28QRemoteObjectHostBasePrivate9proxyInfo(
+    QRemoteObjectHostBasePrivate *self) {
+  return self->proxyInfo;
+}
+
+//  writes the data member ProxyInfo *
+//      QRemoteObjectHostBasePrivate::proxyInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QRemoteObjectHostBasePrivate9proxyInfo(
+    QRemoteObjectHostBasePrivate *self,
+    ProxyInfo *value) {
+  self->proxyInfo = value;
+}

@@ -16,9 +16,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import Qt
 from . import QPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -44,31 +47,23 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTriangulatingStroker that has a ritual and that
-  Python can call so far, 5 names in all: 'process', 'vertexCount',
-  'setInvScale', 'emitLineSegment', 'normalVector'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 11 names in all: 'process', 'vertexCount',
+  'setInvScale', 'emitLineSegment', 'moveTo', 'lineTo', 'cubicTo', 'join',
+  'normalVector', 'endCap', 'endCapOrJoinClosed'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QTriangulatingStroker
+  that Python can read are attributes, 14 in all: 'm_cx', 'm_cy', 'm_nvx',
+  'm_nvy', 'm_width', 'm_miter_limit', 'm_roundness', 'm_sin_theta',
+  'm_cos_theta', 'm_inv_scale', 'm_curvyness_mul', 'm_curvyness_add',
+  'm_join_style', 'm_cap_style'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const float *QTriangulatingStroker::vertices() const': gives
     'float', which has no cute class yet.
-  - Qt's 'void QTriangulatingStroker::moveTo(const qreal *pts)': names
-    'qreal', which has no cute class yet.
-  - Qt's 'void QTriangulatingStroker::lineTo(const qreal *pts)': names
-    'qreal', which has no cute class yet.
-  - Qt's 'void QTriangulatingStroker::cubicTo(const qreal *pts)': names
-    'qreal', which has no cute class yet.
-  - Qt's 'void QTriangulatingStroker::join(const qreal *pts)': names 'qreal',
-    which has no cute class yet.
-  - Qt's 'void QTriangulatingStroker::endCap(const qreal *pts)': names
-    'qreal', which has no cute class yet.
   - Qt's 'void QTriangulatingStroker::arcPoints(float cx, float cy, float
     fromX, float fromY, float toX, float toY, QVarLengthArray<float>
     &points)': names 'QVarLengthArray<float>', which has no cute class yet.
-  - Qt's 'void QTriangulatingStroker::endCapOrJoinClosed(const qreal *start,
-    const qreal *cur, bool implicitClose, bool endsAtStart)': names 'qreal',
-    which has no cute class yet.
 
   What to expect
   --------------
@@ -82,9 +77,8 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QTriangulatingStroker.
   - Each name of Qt's QTriangulatingStroker that has no cute function yet,
-    'arcPoints', 'cubicTo', 'endCap', 'endCapOrJoinClosed', 'join', 'lineTo',
-    'moveTo', 'vertices', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'arcPoints', 'vertices', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,12 +98,165 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTriangulatingStroker, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_cx = Field()
+  m_cy = Field()
+  m_nvx = Field()
+  m_nvy = Field()
+  m_width = Field()
+  m_miter_limit = Field()
+  m_roundness = Field()
+  m_sin_theta = Field()
+  m_cos_theta = Field()
+  m_inv_scale = Field()
+  m_curvyness_mul = Field()
+  m_curvyness_add = Field()
+  m_join_style = Field()
+  m_cap_style = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cx.GET
+  def _getM_cx(self) -> float:
+    """
+    Reads Qt's data member 'float QTriangulatingStroker::m_cx'.
+    """
+    #  reads the data member float QTriangulatingStroker::m_cx
+    return self.uglySide.call('ritual_get_21QTriangulatingStroker4m_cx')
+
+  @m_cy.GET
+  def _getM_cy(self) -> float:
+    """
+    Reads Qt's data member 'float QTriangulatingStroker::m_cy'.
+    """
+    #  reads the data member float QTriangulatingStroker::m_cy
+    return self.uglySide.call('ritual_get_21QTriangulatingStroker4m_cy')
+
+  @m_nvx.GET
+  def _getM_nvx(self) -> float:
+    """
+    Reads Qt's data member 'float QTriangulatingStroker::m_nvx'.
+    """
+    #  reads the data member float QTriangulatingStroker::m_nvx
+    return self.uglySide.call('ritual_get_21QTriangulatingStroker5m_nvx')
+
+  @m_nvy.GET
+  def _getM_nvy(self) -> float:
+    """
+    Reads Qt's data member 'float QTriangulatingStroker::m_nvy'.
+    """
+    #  reads the data member float QTriangulatingStroker::m_nvy
+    return self.uglySide.call('ritual_get_21QTriangulatingStroker5m_nvy')
+
+  @m_width.GET
+  def _getM_width(self) -> float:
+    """
+    Reads Qt's data member 'float QTriangulatingStroker::m_width'.
+    """
+    #  reads the data member float QTriangulatingStroker::m_width
+    return self.uglySide.call('ritual_get_21QTriangulatingStroker7m_width')
+
+  @m_miter_limit.GET
+  def _getM_miter_limit(self) -> float:
+    """
+    Reads Qt's data member 'qreal QTriangulatingStroker::m_miter_limit'.
+    """
+    #  reads the data member qreal QTriangulatingStroker::m_miter_limit
+    return self.uglySide.call(
+        'ritual_get_21QTriangulatingStroker13m_miter_limit',
+    )
+
+  @m_roundness.GET
+  def _getM_roundness(self) -> int:
+    """
+    Reads Qt's data member 'int QTriangulatingStroker::m_roundness'.
+    """
+    #  reads the data member int QTriangulatingStroker::m_roundness
+    return self.uglySide.call(
+        'ritual_get_21QTriangulatingStroker11m_roundness',
+    )
+
+  @m_sin_theta.GET
+  def _getM_sin_theta(self) -> float:
+    """
+    Reads Qt's data member 'qreal QTriangulatingStroker::m_sin_theta'.
+    """
+    #  reads the data member qreal QTriangulatingStroker::m_sin_theta
+    return self.uglySide.call(
+        'ritual_get_21QTriangulatingStroker11m_sin_theta',
+    )
+
+  @m_cos_theta.GET
+  def _getM_cos_theta(self) -> float:
+    """
+    Reads Qt's data member 'qreal QTriangulatingStroker::m_cos_theta'.
+    """
+    #  reads the data member qreal QTriangulatingStroker::m_cos_theta
+    return self.uglySide.call(
+        'ritual_get_21QTriangulatingStroker11m_cos_theta',
+    )
+
+  @m_inv_scale.GET
+  def _getM_inv_scale(self) -> float:
+    """
+    Reads Qt's data member 'qreal QTriangulatingStroker::m_inv_scale'.
+    """
+    #  reads the data member qreal QTriangulatingStroker::m_inv_scale
+    return self.uglySide.call(
+        'ritual_get_21QTriangulatingStroker11m_inv_scale',
+    )
+
+  @m_curvyness_mul.GET
+  def _getM_curvyness_mul(self) -> float:
+    """
+    Reads Qt's data member 'float QTriangulatingStroker::m_curvyness_mul'.
+    """
+    #  reads the data member float QTriangulatingStroker::m_curvyness_mul
+    return self.uglySide.call(
+        'ritual_get_21QTriangulatingStroker15m_curvyness_mul',
+    )
+
+  @m_curvyness_add.GET
+  def _getM_curvyness_add(self) -> float:
+    """
+    Reads Qt's data member 'float QTriangulatingStroker::m_curvyness_add'.
+    """
+    #  reads the data member float QTriangulatingStroker::m_curvyness_add
+    return self.uglySide.call(
+        'ritual_get_21QTriangulatingStroker15m_curvyness_add',
+    )
+
+  @m_join_style.GET
+  def _getM_join_style(self) -> Qt.PenJoinStyle:
+    """
+    Reads Qt's data member 'Qt::PenJoinStyle
+    QTriangulatingStroker::m_join_style'.
+    """
+    #  reads the data member Qt::PenJoinStyle
+    #      QTriangulatingStroker::m_join_style
+    return Qt.PenJoinStyle(self.uglySide.call(
+        'ritual_get_21QTriangulatingStroker12m_join_style',
+    ))
+
+  @m_cap_style.GET
+  def _getM_cap_style(self) -> Qt.PenCapStyle:
+    """
+    Reads Qt's data member 'Qt::PenCapStyle
+    QTriangulatingStroker::m_cap_style'.
+    """
+    #  reads the data member Qt::PenCapStyle
+    #      QTriangulatingStroker::m_cap_style
+    return Qt.PenCapStyle(self.uglySide.call(
+        'ritual_get_21QTriangulatingStroker11m_cap_style',
+    ))
 
   def vertexCount(self) -> int:
     """
@@ -126,6 +273,182 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cx.SET
+  def _setM_cx(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QTriangulatingStroker::m_cx'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_cx', value, int, float)
+    #  writes the data member float QTriangulatingStroker::m_cx
+    self.uglySide.call('ritual_set_21QTriangulatingStroker4m_cx', value)
+
+  @m_cy.SET
+  def _setM_cy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QTriangulatingStroker::m_cy'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_cy', value, int, float)
+    #  writes the data member float QTriangulatingStroker::m_cy
+    self.uglySide.call('ritual_set_21QTriangulatingStroker4m_cy', value)
+
+  @m_nvx.SET
+  def _setM_nvx(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QTriangulatingStroker::m_nvx'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_nvx', value, int, float)
+    #  writes the data member float QTriangulatingStroker::m_nvx
+    self.uglySide.call('ritual_set_21QTriangulatingStroker5m_nvx', value)
+
+  @m_nvy.SET
+  def _setM_nvy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QTriangulatingStroker::m_nvy'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_nvy', value, int, float)
+    #  writes the data member float QTriangulatingStroker::m_nvy
+    self.uglySide.call('ritual_set_21QTriangulatingStroker5m_nvy', value)
+
+  @m_width.SET
+  def _setM_width(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QTriangulatingStroker::m_width'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_width', value, int, float)
+    #  writes the data member float QTriangulatingStroker::m_width
+    self.uglySide.call('ritual_set_21QTriangulatingStroker7m_width', value)
+
+  @m_miter_limit.SET
+  def _setM_miter_limit(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QTriangulatingStroker::m_miter_limit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_miter_limit', value, int, float)
+    #  writes the data member qreal QTriangulatingStroker::m_miter_limit
+    self.uglySide.call(
+        'ritual_set_21QTriangulatingStroker13m_miter_limit', value,
+    )
+
+  @m_roundness.SET
+  def _setM_roundness(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTriangulatingStroker::m_roundness'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_roundness', value, int)
+    #  writes the data member int QTriangulatingStroker::m_roundness
+    self.uglySide.call(
+        'ritual_set_21QTriangulatingStroker11m_roundness', value,
+    )
+
+  @m_sin_theta.SET
+  def _setM_sin_theta(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QTriangulatingStroker::m_sin_theta'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_sin_theta', value, int, float)
+    #  writes the data member qreal QTriangulatingStroker::m_sin_theta
+    self.uglySide.call(
+        'ritual_set_21QTriangulatingStroker11m_sin_theta', value,
+    )
+
+  @m_cos_theta.SET
+  def _setM_cos_theta(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QTriangulatingStroker::m_cos_theta'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_cos_theta', value, int, float)
+    #  writes the data member qreal QTriangulatingStroker::m_cos_theta
+    self.uglySide.call(
+        'ritual_set_21QTriangulatingStroker11m_cos_theta', value,
+    )
+
+  @m_inv_scale.SET
+  def _setM_inv_scale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QTriangulatingStroker::m_inv_scale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_inv_scale', value, int, float)
+    #  writes the data member qreal QTriangulatingStroker::m_inv_scale
+    self.uglySide.call(
+        'ritual_set_21QTriangulatingStroker11m_inv_scale', value,
+    )
+
+  @m_curvyness_mul.SET
+  def _setM_curvyness_mul(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QTriangulatingStroker::m_curvyness_mul'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_curvyness_mul', value, int, float)
+    #  writes the data member float QTriangulatingStroker::m_curvyness_mul
+    self.uglySide.call(
+        'ritual_set_21QTriangulatingStroker15m_curvyness_mul', value,
+    )
+
+  @m_curvyness_add.SET
+  def _setM_curvyness_add(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QTriangulatingStroker::m_curvyness_add'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_curvyness_add', value, int, float)
+    #  writes the data member float QTriangulatingStroker::m_curvyness_add
+    self.uglySide.call(
+        'ritual_set_21QTriangulatingStroker15m_curvyness_add', value,
+    )
+
+  @m_join_style.SET
+  def _setM_join_style(self, value: Qt.PenJoinStyle) -> None:
+    """
+    Writes Qt's data member 'Qt::PenJoinStyle
+    QTriangulatingStroker::m_join_style'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.PenJoinStyle):
+      raise TypeException('m_join_style', value, Qt.PenJoinStyle)
+    #  writes the data member Qt::PenJoinStyle
+    #      QTriangulatingStroker::m_join_style
+    self.uglySide.call(
+        'ritual_set_21QTriangulatingStroker12m_join_style', value.value,
+    )
+
+  @m_cap_style.SET
+  def _setM_cap_style(self, value: Qt.PenCapStyle) -> None:
+    """
+    Writes Qt's data member 'Qt::PenCapStyle
+    QTriangulatingStroker::m_cap_style'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.PenCapStyle):
+      raise TypeException('m_cap_style', value, Qt.PenCapStyle)
+    #  writes the data member Qt::PenCapStyle
+    #      QTriangulatingStroker::m_cap_style
+    self.uglySide.call(
+        'ritual_set_21QTriangulatingStroker11m_cap_style', value.value,
+    )
 
   @overload(float)
   def setInvScale(self, invScale: float) -> None:
@@ -270,6 +593,87 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
         x, y, nx, ny,
     )
 
+  @overload(list)
+  def moveTo(self, pts: list) -> None:
+    """
+    Calls Qt's 'void QTriangulatingStroker::moveTo(const qreal *pts)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtriangulatingstroker.html#moveTo
+
+    Parameters
+    ----------
+
+    pts : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QTriangulatingStroker::moveTo(const qreal *pts)
+    pts = (ctypes.c_double * len(pts))(*pts)
+    self.uglySide.call(
+        'ritual_ZN21QTriangulatingStroker6moveToEPKd', ctypes.addressof(pts),
+    )
+
+  @overload(list)
+  def lineTo(self, pts: list) -> None:
+    """
+    Calls Qt's 'void QTriangulatingStroker::lineTo(const qreal *pts)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtriangulatingstroker.html#lineTo
+
+    Parameters
+    ----------
+
+    pts : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QTriangulatingStroker::lineTo(const qreal *pts)
+    pts = (ctypes.c_double * len(pts))(*pts)
+    self.uglySide.call(
+        'ritual_ZN21QTriangulatingStroker6lineToEPKd', ctypes.addressof(pts),
+    )
+
+  @overload(list)
+  def cubicTo(self, pts: list) -> None:
+    """
+    Calls Qt's 'void QTriangulatingStroker::cubicTo(const qreal *pts)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtriangulatingstroker.html#cubicTo
+
+    Parameters
+    ----------
+
+    pts : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QTriangulatingStroker::cubicTo(const qreal *pts)
+    pts = (ctypes.c_double * len(pts))(*pts)
+    self.uglySide.call(
+        'ritual_ZN21QTriangulatingStroker7cubicToEPKd',
+        ctypes.addressof(pts),
+    )
+
+  @overload(list)
+  def join(self, pts: list) -> None:
+    """
+    Calls Qt's 'void QTriangulatingStroker::join(const qreal *pts)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtriangulatingstroker.html#join
+
+    Parameters
+    ----------
+
+    pts : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QTriangulatingStroker::join(const qreal *pts)
+    pts = (ctypes.c_double * len(pts))(*pts)
+    self.uglySide.call(
+        'ritual_ZN21QTriangulatingStroker4joinEPKd', ctypes.addressof(pts),
+    )
+
   @overload(float, float, float, float)
   def normalVector(
       self,
@@ -316,6 +720,68 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     )
     return nx.value, ny.value
 
+  @overload(list)
+  def endCap(self, pts: list) -> None:
+    """
+    Calls Qt's 'void QTriangulatingStroker::endCap(const qreal *pts)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtriangulatingstroker.html#endCap
+
+    Parameters
+    ----------
+
+    pts : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QTriangulatingStroker::endCap(const qreal *pts)
+    pts = (ctypes.c_double * len(pts))(*pts)
+    self.uglySide.call(
+        'ritual_ZN21QTriangulatingStroker6endCapEPKd', ctypes.addressof(pts),
+    )
+
+  @overload(list, list, bool, bool)
+  def endCapOrJoinClosed(
+      self,
+      start: list,
+      cur: list,
+      implicitClose: bool,
+      endsAtStart: bool,
+  ) -> None:
+    """
+    Calls Qt's 'void QTriangulatingStroker::endCapOrJoinClosed(const qreal
+    *start, const qreal *cur, bool implicitClose, bool endsAtStart)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtriangulatingstroker.html#endCapOrJoinClosed
+
+    Parameters
+    ----------
+
+    start : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    cur : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    implicitClose : bool
+      Passed on as it is.
+
+    endsAtStart : bool
+      Passed on as it is.
+    """
+    #  void QTriangulatingStroker::endCapOrJoinClosed(const qreal *start,
+    #      const qreal *cur, bool implicitClose, bool endsAtStart)
+    start = (ctypes.c_double * len(start))(*start)
+    cur = (ctypes.c_double * len(cur))(*cur)
+    self.uglySide.call(
+        'ritual_ZN21QTriangulatingStroker18endCapOrJoinClosedEPKdS1_bb',
+        ctypes.addressof(start), ctypes.addressof(cur), implicitClose,
+        endsAtStart,
+    )
+
   @staticmethod
   def arcPoints(*__, **_) -> Never:
     """
@@ -329,74 +795,6 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
         "fromX, float fromY, float toX, float toY, QVarLengthArray<float> "
         "&points)': names 'QVarLengthArray<float>', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def cubicTo(*__, **_) -> Never:
-    """
-    Qt's 'void QTriangulatingStroker::cubicTo(const qreal *pts)': names
-    'qreal', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTriangulatingStroker.cubicTo' has no cute function yet. Qt's "
-        "'void QTriangulatingStroker::cubicTo(const qreal *pts)': names "
-        "'qreal', which has no cute class yet.")
-
-  @staticmethod
-  def endCap(*__, **_) -> Never:
-    """
-    Qt's 'void QTriangulatingStroker::endCap(const qreal *pts)': names
-    'qreal', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTriangulatingStroker.endCap' has no cute function yet. Qt's "
-        "'void QTriangulatingStroker::endCap(const qreal *pts)': names "
-        "'qreal', which has no cute class yet.")
-
-  @staticmethod
-  def endCapOrJoinClosed(*__, **_) -> Never:
-    """
-    Qt's 'void QTriangulatingStroker::endCapOrJoinClosed(const qreal *start,
-    const qreal *cur, bool implicitClose, bool endsAtStart)': names 'qreal',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTriangulatingStroker.endCapOrJoinClosed' has no cute function "
-        "yet. Qt's 'void QTriangulatingStroker::endCapOrJoinClosed(const "
-        "qreal *start, const qreal *cur, bool implicitClose, bool "
-        "endsAtStart)': names 'qreal', which has no cute class yet.")
-
-  @staticmethod
-  def join(*__, **_) -> Never:
-    """
-    Qt's 'void QTriangulatingStroker::join(const qreal *pts)': names 'qreal',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTriangulatingStroker.join' has no cute function yet. Qt's 'void "
-        "QTriangulatingStroker::join(const qreal *pts)': names 'qreal', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def lineTo(*__, **_) -> Never:
-    """
-    Qt's 'void QTriangulatingStroker::lineTo(const qreal *pts)': names
-    'qreal', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTriangulatingStroker.lineTo' has no cute function yet. Qt's "
-        "'void QTriangulatingStroker::lineTo(const qreal *pts)': names "
-        "'qreal', which has no cute class yet.")
-
-  @staticmethod
-  def moveTo(*__, **_) -> Never:
-    """
-    Qt's 'void QTriangulatingStroker::moveTo(const qreal *pts)': names
-    'qreal', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTriangulatingStroker.moveTo' has no cute function yet. Qt's "
-        "'void QTriangulatingStroker::moveTo(const qreal *pts)': names "
-        "'qreal', which has no cute class yet.")
 
   @staticmethod
   def vertices(*__, **_) -> Never:

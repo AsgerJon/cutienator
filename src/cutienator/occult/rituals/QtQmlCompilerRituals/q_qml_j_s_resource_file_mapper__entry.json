@@ -8,6 +8,35 @@
     "ritual_ZNK24QQmlJSResourceFileMapper5Entry7isValidEv": [
       "bool", "address"
     ],
-    "ritual_ZN24QQmlJSResourceFileMapper5EntryD1Ev": ["nothing", "address"]
+    "ritual_ZN24QQmlJSResourceFileMapper5EntryD1Ev": ["nothing", "address"],
+    "ritual_ZN24QQmlJSResourceFileMapper5EntryC1Ev": ["address"],
+    "ritual_ZN24QQmlJSResourceFileMapper5EntryC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_24QQmlJSResourceFileMapper5Entry12resourcePath": [
+      "text", "address"
+    ],
+    "ritual_set_24QQmlJSResourceFileMapper5Entry12resourcePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QQmlJSResourceFileMapper5Entry8filePath": [
+      "text", "address"
+    ],
+    "ritual_set_24QQmlJSResourceFileMapper5Entry8filePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_list_make_QQmlJSResourceFileMapper__Entry": ["address"],
+    "ritual_list_add_QQmlJSResourceFileMapper__Entry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlJSResourceFileMapper__Entry": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlJSResourceFileMapper__Entry": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlJSResourceFileMapper__Entry": [
+      "nothing", "address"
+    ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -103,7 +105,18 @@ class QDeclarativeGeoMap(QQuickItem):
   'onAttachedCopyrightNoticeVisibilityChanged', 'onCameraDataChanged',
   'setupMapView', 'populateMap', 'attachCopyrightNotice',
   'detachCopyrightNotice', 'mapMargins'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QDeclarativeGeoMap that
+  Python can read are attributes, 34 in all: 'm_window', 'm_plugin',
+  'm_mappingManager', 'm_activeMapType', 'm_supportedMapTypes', 'm_mapViews',
+  'm_errorString', 'm_error', 'm_visibleRegion', 'm_color', 'm_cameraData',
+  'm_componentCompleted', 'm_pendingFitViewport', 'm_copyrightsVisible',
+  'm_maximumViewportLatitude', 'm_minimumViewportLatitude', 'm_initialized',
+  'm_sgNodeHasChanged', 'm_cameraCapabilities', 'm_minimumZoomLevel',
+  'm_maximumZoomLevel', 'm_userMinimumZoomLevel', 'm_userMaximumZoomLevel',
+  'm_minimumTilt', 'm_maximumTilt', 'm_userMinimumTilt', 'm_userMaximumTilt',
+  'm_minimumFieldOfView', 'm_maximumFieldOfView', 'm_userMinimumFieldOfView',
+  'm_userMaximumFieldOfView', 'm_copyNoticesVisible', 'm_maxChildZ',
+  'm_visibleArea'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -208,12 +221,449 @@ class QDeclarativeGeoMap(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoMap, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_window = Field()
+  m_plugin = Field()
+  m_mappingManager = Field()
+  m_activeMapType = Field()
+  m_supportedMapTypes = Field()
+  m_mapViews = Field()
+  m_errorString = Field()
+  m_error = Field()
+  m_visibleRegion = Field()
+  m_color = Field()
+  m_cameraData = Field()
+  m_componentCompleted = Field()
+  m_pendingFitViewport = Field()
+  m_copyrightsVisible = Field()
+  m_maximumViewportLatitude = Field()
+  m_minimumViewportLatitude = Field()
+  m_initialized = Field()
+  m_sgNodeHasChanged = Field()
+  m_cameraCapabilities = Field()
+  m_minimumZoomLevel = Field()
+  m_maximumZoomLevel = Field()
+  m_userMinimumZoomLevel = Field()
+  m_userMaximumZoomLevel = Field()
+  m_minimumTilt = Field()
+  m_maximumTilt = Field()
+  m_userMinimumTilt = Field()
+  m_userMaximumTilt = Field()
+  m_minimumFieldOfView = Field()
+  m_maximumFieldOfView = Field()
+  m_userMinimumFieldOfView = Field()
+  m_userMaximumFieldOfView = Field()
+  m_copyNoticesVisible = Field()
+  m_maxChildZ = Field()
+  m_visibleArea = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QQuickWindow * QDeclarativeGeoMap::m_window'.
+    """
+    #  reads the data member QQuickWindow * QDeclarativeGeoMap::m_window
+    address = self.uglySide.call('ritual_get_18QDeclarativeGeoMap8m_window')
+    from ..QtQuick import QQuickWindow
+    return QQuickWindow._cuteAt(address)
+
+  @m_plugin.GET
+  def _getM_plugin(self) -> Optional[QDeclarativeGeoServiceProvider]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoServiceProvider *
+    QDeclarativeGeoMap::m_plugin'.
+    """
+    #  reads the data member QDeclarativeGeoServiceProvider *
+    #      QDeclarativeGeoMap::m_plugin
+    address = self.uglySide.call('ritual_get_18QDeclarativeGeoMap8m_plugin')
+    from . import QDeclarativeGeoServiceProvider
+    return QDeclarativeGeoServiceProvider._cuteAt(address)
+
+  @m_mappingManager.GET
+  def _getM_mappingManager(self) -> Optional[QGeoMappingManager]:
+    """
+    Reads Qt's data member 'QGeoMappingManager *
+    QDeclarativeGeoMap::m_mappingManager'.
+    """
+    #  reads the data member QGeoMappingManager *
+    #      QDeclarativeGeoMap::m_mappingManager
+    address = self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap16m_mappingManager',
+    )
+    from . import QGeoMappingManager
+    return QGeoMappingManager._cuteAt(address)
+
+  @m_activeMapType.GET
+  def _getM_activeMapType(self) -> QGeoMapType:
+    """
+    Reads Qt's data member 'QGeoMapType QDeclarativeGeoMap::m_activeMapType'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativeGeoMap. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QGeoMapType QDeclarativeGeoMap::m_activeMapType
+    address = self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap15m_activeMapType',
+    )
+    from . import QGeoMapType
+    return QGeoMapType._cuteInside(address, self)
+
+  @m_supportedMapTypes.GET
+  def _getM_supportedMapTypes(self) -> QList[QGeoMapType]:
+    """
+    Reads Qt's data member 'QList<QGeoMapType>
+    QDeclarativeGeoMap::m_supportedMapTypes' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeGeoMap. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGeoMapType>
+    #      QDeclarativeGeoMap::m_supportedMapTypes
+    address = self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap19m_supportedMapTypes',
+    )
+    from . import QGeoMapType
+    return QList[QGeoMapType]._cuteInside(address, self)
+
+  @m_mapViews.GET
+  def _getM_mapViews(self) -> QList[QDeclarativeGeoMapItemView]:
+    """
+    Reads Qt's data member 'QList<QDeclarativeGeoMapItemView *>
+    QDeclarativeGeoMap::m_mapViews' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QDeclarativeGeoMap. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QDeclarativeGeoMapItemView *>
+    #      QDeclarativeGeoMap::m_mapViews
+    address = self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap10m_mapViews',
+    )
+    from . import QDeclarativeGeoMapItemView
+    return QList[QDeclarativeGeoMapItemView]._cuteInside(address, self)
+
+  @m_errorString.GET
+  def _getM_errorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QDeclarativeGeoMap::m_errorString'.
+    """
+    #  reads the data member QString QDeclarativeGeoMap::m_errorString
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap13m_errorString',
+    )
+
+  @m_error.GET
+  def _getM_error(self) -> QGeoServiceProvider.Error:
+    """
+    Reads Qt's data member 'QGeoServiceProvider::Error
+    QDeclarativeGeoMap::m_error'.
+    """
+    #  reads the data member QGeoServiceProvider::Error
+    #      QDeclarativeGeoMap::m_error
+    return QGeoServiceProvider.Error(self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap7m_error',
+    ))
+
+  @m_visibleRegion.GET
+  def _getM_visibleRegion(self) -> QGeoRectangle:
+    """
+    Reads Qt's data member 'QGeoRectangle
+    QDeclarativeGeoMap::m_visibleRegion' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QDeclarativeGeoMap. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGeoRectangle
+    #      QDeclarativeGeoMap::m_visibleRegion
+    address = self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap15m_visibleRegion',
+    )
+    from ..QtPositioning import QGeoRectangle
+    return QGeoRectangle._cuteInside(address, self)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QDeclarativeGeoMap::m_color' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QDeclarativeGeoMap. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QDeclarativeGeoMap::m_color
+    address = self.uglySide.call('ritual_get_18QDeclarativeGeoMap7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_cameraData.GET
+  def _getM_cameraData(self) -> QGeoCameraData:
+    """
+    Reads Qt's data member 'QGeoCameraData QDeclarativeGeoMap::m_cameraData'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativeGeoMap. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QGeoCameraData QDeclarativeGeoMap::m_cameraData
+    address = self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap12m_cameraData',
+    )
+    from . import QGeoCameraData
+    return QGeoCameraData._cuteInside(address, self)
+
+  @m_componentCompleted.GET
+  def _getM_componentCompleted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeGeoMap::m_componentCompleted'.
+    """
+    #  reads the data member bool QDeclarativeGeoMap::m_componentCompleted
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap20m_componentCompleted',
+    )
+
+  @m_pendingFitViewport.GET
+  def _getM_pendingFitViewport(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeGeoMap::m_pendingFitViewport'.
+    """
+    #  reads the data member bool QDeclarativeGeoMap::m_pendingFitViewport
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap20m_pendingFitViewport',
+    )
+
+  @m_copyrightsVisible.GET
+  def _getM_copyrightsVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeGeoMap::m_copyrightsVisible'.
+    """
+    #  reads the data member bool QDeclarativeGeoMap::m_copyrightsVisible
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap19m_copyrightsVisible',
+    )
+
+  @m_maximumViewportLatitude.GET
+  def _getM_maximumViewportLatitude(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QDeclarativeGeoMap::m_maximumViewportLatitude'.
+    """
+    #  reads the data member double
+    #      QDeclarativeGeoMap::m_maximumViewportLatitude
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap25m_maximumViewportLatitude',
+    )
+
+  @m_minimumViewportLatitude.GET
+  def _getM_minimumViewportLatitude(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QDeclarativeGeoMap::m_minimumViewportLatitude'.
+    """
+    #  reads the data member double
+    #      QDeclarativeGeoMap::m_minimumViewportLatitude
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap25m_minimumViewportLatitude',
+    )
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeGeoMap::m_initialized'.
+    """
+    #  reads the data member bool QDeclarativeGeoMap::m_initialized
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap13m_initialized',
+    )
+
+  @m_sgNodeHasChanged.GET
+  def _getM_sgNodeHasChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeGeoMap::m_sgNodeHasChanged'.
+    """
+    #  reads the data member bool QDeclarativeGeoMap::m_sgNodeHasChanged
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap18m_sgNodeHasChanged',
+    )
+
+  @m_cameraCapabilities.GET
+  def _getM_cameraCapabilities(self) -> QGeoCameraCapabilities:
+    """
+    Reads Qt's data member 'QGeoCameraCapabilities
+    QDeclarativeGeoMap::m_cameraCapabilities' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeGeoMap. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGeoCameraCapabilities
+    #      QDeclarativeGeoMap::m_cameraCapabilities
+    address = self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap20m_cameraCapabilities',
+    )
+    from . import QGeoCameraCapabilities
+    return QGeoCameraCapabilities._cuteInside(address, self)
+
+  @m_minimumZoomLevel.GET
+  def _getM_minimumZoomLevel(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDeclarativeGeoMap::m_minimumZoomLevel'.
+    """
+    #  reads the data member qreal QDeclarativeGeoMap::m_minimumZoomLevel
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap18m_minimumZoomLevel',
+    )
+
+  @m_maximumZoomLevel.GET
+  def _getM_maximumZoomLevel(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDeclarativeGeoMap::m_maximumZoomLevel'.
+    """
+    #  reads the data member qreal QDeclarativeGeoMap::m_maximumZoomLevel
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap18m_maximumZoomLevel',
+    )
+
+  @m_userMinimumZoomLevel.GET
+  def _getM_userMinimumZoomLevel(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QDeclarativeGeoMap::m_userMinimumZoomLevel'.
+    """
+    #  reads the data member qreal QDeclarativeGeoMap::m_userMinimumZoomLevel
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap22m_userMinimumZoomLevel',
+    )
+
+  @m_userMaximumZoomLevel.GET
+  def _getM_userMaximumZoomLevel(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QDeclarativeGeoMap::m_userMaximumZoomLevel'.
+    """
+    #  reads the data member qreal QDeclarativeGeoMap::m_userMaximumZoomLevel
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap22m_userMaximumZoomLevel',
+    )
+
+  @m_minimumTilt.GET
+  def _getM_minimumTilt(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDeclarativeGeoMap::m_minimumTilt'.
+    """
+    #  reads the data member qreal QDeclarativeGeoMap::m_minimumTilt
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap13m_minimumTilt',
+    )
+
+  @m_maximumTilt.GET
+  def _getM_maximumTilt(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDeclarativeGeoMap::m_maximumTilt'.
+    """
+    #  reads the data member qreal QDeclarativeGeoMap::m_maximumTilt
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap13m_maximumTilt',
+    )
+
+  @m_userMinimumTilt.GET
+  def _getM_userMinimumTilt(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDeclarativeGeoMap::m_userMinimumTilt'.
+    """
+    #  reads the data member qreal QDeclarativeGeoMap::m_userMinimumTilt
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap17m_userMinimumTilt',
+    )
+
+  @m_userMaximumTilt.GET
+  def _getM_userMaximumTilt(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDeclarativeGeoMap::m_userMaximumTilt'.
+    """
+    #  reads the data member qreal QDeclarativeGeoMap::m_userMaximumTilt
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap17m_userMaximumTilt',
+    )
+
+  @m_minimumFieldOfView.GET
+  def _getM_minimumFieldOfView(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDeclarativeGeoMap::m_minimumFieldOfView'.
+    """
+    #  reads the data member qreal QDeclarativeGeoMap::m_minimumFieldOfView
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap20m_minimumFieldOfView',
+    )
+
+  @m_maximumFieldOfView.GET
+  def _getM_maximumFieldOfView(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDeclarativeGeoMap::m_maximumFieldOfView'.
+    """
+    #  reads the data member qreal QDeclarativeGeoMap::m_maximumFieldOfView
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap20m_maximumFieldOfView',
+    )
+
+  @m_userMinimumFieldOfView.GET
+  def _getM_userMinimumFieldOfView(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QDeclarativeGeoMap::m_userMinimumFieldOfView'.
+    """
+    #  reads the data member qreal
+    #      QDeclarativeGeoMap::m_userMinimumFieldOfView
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap24m_userMinimumFieldOfView',
+    )
+
+  @m_userMaximumFieldOfView.GET
+  def _getM_userMaximumFieldOfView(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QDeclarativeGeoMap::m_userMaximumFieldOfView'.
+    """
+    #  reads the data member qreal
+    #      QDeclarativeGeoMap::m_userMaximumFieldOfView
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap24m_userMaximumFieldOfView',
+    )
+
+  @m_copyNoticesVisible.GET
+  def _getM_copyNoticesVisible(self) -> int:
+    """
+    Reads Qt's data member 'int QDeclarativeGeoMap::m_copyNoticesVisible'.
+    """
+    #  reads the data member int QDeclarativeGeoMap::m_copyNoticesVisible
+    return self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap20m_copyNoticesVisible',
+    )
+
+  @m_maxChildZ.GET
+  def _getM_maxChildZ(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDeclarativeGeoMap::m_maxChildZ'.
+    """
+    #  reads the data member qreal QDeclarativeGeoMap::m_maxChildZ
+    return self.uglySide.call('ritual_get_18QDeclarativeGeoMap11m_maxChildZ')
+
+  @m_visibleArea.GET
+  def _getM_visibleArea(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QDeclarativeGeoMap::m_visibleArea' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativeGeoMap. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF QDeclarativeGeoMap::m_visibleArea
+    address = self.uglySide.call(
+        'ritual_get_18QDeclarativeGeoMap13m_visibleArea',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -665,6 +1115,500 @@ class QDeclarativeGeoMap(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_window.SET
+  def _setM_window(self, value: QQuickWindow) -> None:
+    """
+    Writes Qt's data member 'QQuickWindow * QDeclarativeGeoMap::m_window'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickWindow
+    if not isinstance(value, (QQuickWindow, NoneType)):
+      raise TypeException('m_window', value, QQuickWindow, NoneType)
+    #  writes the data member QQuickWindow * QDeclarativeGeoMap::m_window
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap8m_window', self._addressOf(value),
+    )
+
+  @m_plugin.SET
+  def _setM_plugin(self, value: QDeclarativeGeoServiceProvider) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoServiceProvider *
+    QDeclarativeGeoMap::m_plugin'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoServiceProvider
+    if not isinstance(value, (QDeclarativeGeoServiceProvider, NoneType)):
+      raise TypeException(
+          'm_plugin', value, QDeclarativeGeoServiceProvider, NoneType)
+    #  writes the data member QDeclarativeGeoServiceProvider *
+    #      QDeclarativeGeoMap::m_plugin
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap8m_plugin', self._addressOf(value),
+    )
+
+  @m_mappingManager.SET
+  def _setM_mappingManager(self, value: QGeoMappingManager) -> None:
+    """
+    Writes Qt's data member 'QGeoMappingManager *
+    QDeclarativeGeoMap::m_mappingManager'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGeoMappingManager
+    if not isinstance(value, (QGeoMappingManager, NoneType)):
+      raise TypeException(
+          'm_mappingManager', value, QGeoMappingManager, NoneType)
+    #  writes the data member QGeoMappingManager *
+    #      QDeclarativeGeoMap::m_mappingManager
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap16m_mappingManager',
+        self._addressOf(value),
+    )
+
+  @m_activeMapType.SET
+  def _setM_activeMapType(self, value: QGeoMapType) -> None:
+    """
+    Writes Qt's data member 'QGeoMapType
+    QDeclarativeGeoMap::m_activeMapType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGeoMapType
+    if not isinstance(value, QGeoMapType):
+      raise TypeException('m_activeMapType', value, QGeoMapType)
+    #  writes the data member QGeoMapType QDeclarativeGeoMap::m_activeMapType
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap15m_activeMapType',
+        self._valueOf(value),
+    )
+
+  @m_supportedMapTypes.SET
+  def _setM_supportedMapTypes(self, value: QList[QGeoMapType]) -> None:
+    """
+    Writes Qt's data member 'QList<QGeoMapType>
+    QDeclarativeGeoMap::m_supportedMapTypes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGeoMapType
+    if isinstance(value, (list, tuple)):
+      value = QList[QGeoMapType](value)
+    if not isinstance(value, QList[QGeoMapType]):
+      raise TypeException('m_supportedMapTypes', value, QList[QGeoMapType])
+    #  writes the data member QList<QGeoMapType>
+    #      QDeclarativeGeoMap::m_supportedMapTypes
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap19m_supportedMapTypes',
+        self._valueOf(value),
+    )
+
+  @m_mapViews.SET
+  def _setM_mapViews(self, value: QList[QDeclarativeGeoMapItemView]) -> None:
+    """
+    Writes Qt's data member 'QList<QDeclarativeGeoMapItemView *>
+    QDeclarativeGeoMap::m_mapViews'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoMapItemView
+    if isinstance(value, (list, tuple)):
+      value = QList[QDeclarativeGeoMapItemView](value)
+    if not isinstance(value, QList[QDeclarativeGeoMapItemView]):
+      raise TypeException(
+          'm_mapViews', value, QList[QDeclarativeGeoMapItemView])
+    #  writes the data member QList<QDeclarativeGeoMapItemView *>
+    #      QDeclarativeGeoMap::m_mapViews
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap10m_mapViews', self._valueOf(value),
+    )
+
+  @m_errorString.SET
+  def _setM_errorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDeclarativeGeoMap::m_errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_errorString', value, str)
+    #  writes the data member QString QDeclarativeGeoMap::m_errorString
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap13m_errorString', value,
+    )
+
+  @m_error.SET
+  def _setM_error(self, value: QGeoServiceProvider.Error) -> None:
+    """
+    Writes Qt's data member 'QGeoServiceProvider::Error
+    QDeclarativeGeoMap::m_error'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoServiceProvider.Error):
+      raise TypeException('m_error', value, QGeoServiceProvider.Error)
+    #  writes the data member QGeoServiceProvider::Error
+    #      QDeclarativeGeoMap::m_error
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap7m_error', value.value,
+    )
+
+  @m_visibleRegion.SET
+  def _setM_visibleRegion(self, value: QGeoRectangle) -> None:
+    """
+    Writes Qt's data member 'QGeoRectangle
+    QDeclarativeGeoMap::m_visibleRegion'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoRectangle
+    if not isinstance(value, QGeoRectangle):
+      raise TypeException('m_visibleRegion', value, QGeoRectangle)
+    #  writes the data member QGeoRectangle
+    #      QDeclarativeGeoMap::m_visibleRegion
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap15m_visibleRegion',
+        self._valueOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QDeclarativeGeoMap::m_color'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QDeclarativeGeoMap::m_color
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap7m_color', self._valueOf(value),
+    )
+
+  @m_cameraData.SET
+  def _setM_cameraData(self, value: QGeoCameraData) -> None:
+    """
+    Writes Qt's data member 'QGeoCameraData
+    QDeclarativeGeoMap::m_cameraData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGeoCameraData
+    if not isinstance(value, QGeoCameraData):
+      raise TypeException('m_cameraData', value, QGeoCameraData)
+    #  writes the data member QGeoCameraData QDeclarativeGeoMap::m_cameraData
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap12m_cameraData',
+        self._valueOf(value),
+    )
+
+  @m_componentCompleted.SET
+  def _setM_componentCompleted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeGeoMap::m_componentCompleted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_componentCompleted', value, bool)
+    #  writes the data member bool QDeclarativeGeoMap::m_componentCompleted
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap20m_componentCompleted', value,
+    )
+
+  @m_pendingFitViewport.SET
+  def _setM_pendingFitViewport(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeGeoMap::m_pendingFitViewport'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pendingFitViewport', value, bool)
+    #  writes the data member bool QDeclarativeGeoMap::m_pendingFitViewport
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap20m_pendingFitViewport', value,
+    )
+
+  @m_copyrightsVisible.SET
+  def _setM_copyrightsVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeGeoMap::m_copyrightsVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_copyrightsVisible', value, bool)
+    #  writes the data member bool QDeclarativeGeoMap::m_copyrightsVisible
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap19m_copyrightsVisible', value,
+    )
+
+  @m_maximumViewportLatitude.SET
+  def _setM_maximumViewportLatitude(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QDeclarativeGeoMap::m_maximumViewportLatitude'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maximumViewportLatitude', value, int, float)
+    #  writes the data member double
+    #      QDeclarativeGeoMap::m_maximumViewportLatitude
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap25m_maximumViewportLatitude', value,
+    )
+
+  @m_minimumViewportLatitude.SET
+  def _setM_minimumViewportLatitude(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QDeclarativeGeoMap::m_minimumViewportLatitude'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minimumViewportLatitude', value, int, float)
+    #  writes the data member double
+    #      QDeclarativeGeoMap::m_minimumViewportLatitude
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap25m_minimumViewportLatitude', value,
+    )
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeGeoMap::m_initialized'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool QDeclarativeGeoMap::m_initialized
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap13m_initialized', value,
+    )
+
+  @m_sgNodeHasChanged.SET
+  def _setM_sgNodeHasChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeGeoMap::m_sgNodeHasChanged'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sgNodeHasChanged', value, bool)
+    #  writes the data member bool QDeclarativeGeoMap::m_sgNodeHasChanged
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap18m_sgNodeHasChanged', value,
+    )
+
+  @m_cameraCapabilities.SET
+  def _setM_cameraCapabilities(self, value: QGeoCameraCapabilities) -> None:
+    """
+    Writes Qt's data member 'QGeoCameraCapabilities
+    QDeclarativeGeoMap::m_cameraCapabilities'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGeoCameraCapabilities
+    if not isinstance(value, QGeoCameraCapabilities):
+      raise TypeException(
+          'm_cameraCapabilities', value, QGeoCameraCapabilities)
+    #  writes the data member QGeoCameraCapabilities
+    #      QDeclarativeGeoMap::m_cameraCapabilities
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap20m_cameraCapabilities',
+        self._valueOf(value),
+    )
+
+  @m_minimumZoomLevel.SET
+  def _setM_minimumZoomLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDeclarativeGeoMap::m_minimumZoomLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minimumZoomLevel', value, int, float)
+    #  writes the data member qreal QDeclarativeGeoMap::m_minimumZoomLevel
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap18m_minimumZoomLevel', value,
+    )
+
+  @m_maximumZoomLevel.SET
+  def _setM_maximumZoomLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDeclarativeGeoMap::m_maximumZoomLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maximumZoomLevel', value, int, float)
+    #  writes the data member qreal QDeclarativeGeoMap::m_maximumZoomLevel
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap18m_maximumZoomLevel', value,
+    )
+
+  @m_userMinimumZoomLevel.SET
+  def _setM_userMinimumZoomLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QDeclarativeGeoMap::m_userMinimumZoomLevel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_userMinimumZoomLevel', value, int, float)
+    #  writes the data member qreal
+    #      QDeclarativeGeoMap::m_userMinimumZoomLevel
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap22m_userMinimumZoomLevel', value,
+    )
+
+  @m_userMaximumZoomLevel.SET
+  def _setM_userMaximumZoomLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QDeclarativeGeoMap::m_userMaximumZoomLevel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_userMaximumZoomLevel', value, int, float)
+    #  writes the data member qreal
+    #      QDeclarativeGeoMap::m_userMaximumZoomLevel
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap22m_userMaximumZoomLevel', value,
+    )
+
+  @m_minimumTilt.SET
+  def _setM_minimumTilt(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDeclarativeGeoMap::m_minimumTilt'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minimumTilt', value, int, float)
+    #  writes the data member qreal QDeclarativeGeoMap::m_minimumTilt
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap13m_minimumTilt', value,
+    )
+
+  @m_maximumTilt.SET
+  def _setM_maximumTilt(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDeclarativeGeoMap::m_maximumTilt'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maximumTilt', value, int, float)
+    #  writes the data member qreal QDeclarativeGeoMap::m_maximumTilt
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap13m_maximumTilt', value,
+    )
+
+  @m_userMinimumTilt.SET
+  def _setM_userMinimumTilt(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDeclarativeGeoMap::m_userMinimumTilt'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_userMinimumTilt', value, int, float)
+    #  writes the data member qreal QDeclarativeGeoMap::m_userMinimumTilt
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap17m_userMinimumTilt', value,
+    )
+
+  @m_userMaximumTilt.SET
+  def _setM_userMaximumTilt(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDeclarativeGeoMap::m_userMaximumTilt'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_userMaximumTilt', value, int, float)
+    #  writes the data member qreal QDeclarativeGeoMap::m_userMaximumTilt
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap17m_userMaximumTilt', value,
+    )
+
+  @m_minimumFieldOfView.SET
+  def _setM_minimumFieldOfView(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDeclarativeGeoMap::m_minimumFieldOfView'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minimumFieldOfView', value, int, float)
+    #  writes the data member qreal QDeclarativeGeoMap::m_minimumFieldOfView
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap20m_minimumFieldOfView', value,
+    )
+
+  @m_maximumFieldOfView.SET
+  def _setM_maximumFieldOfView(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDeclarativeGeoMap::m_maximumFieldOfView'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maximumFieldOfView', value, int, float)
+    #  writes the data member qreal QDeclarativeGeoMap::m_maximumFieldOfView
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap20m_maximumFieldOfView', value,
+    )
+
+  @m_userMinimumFieldOfView.SET
+  def _setM_userMinimumFieldOfView(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QDeclarativeGeoMap::m_userMinimumFieldOfView'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_userMinimumFieldOfView', value, int, float)
+    #  writes the data member qreal
+    #      QDeclarativeGeoMap::m_userMinimumFieldOfView
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap24m_userMinimumFieldOfView', value,
+    )
+
+  @m_userMaximumFieldOfView.SET
+  def _setM_userMaximumFieldOfView(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QDeclarativeGeoMap::m_userMaximumFieldOfView'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_userMaximumFieldOfView', value, int, float)
+    #  writes the data member qreal
+    #      QDeclarativeGeoMap::m_userMaximumFieldOfView
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap24m_userMaximumFieldOfView', value,
+    )
+
+  @m_copyNoticesVisible.SET
+  def _setM_copyNoticesVisible(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDeclarativeGeoMap::m_copyNoticesVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_copyNoticesVisible', value, int)
+    #  writes the data member int QDeclarativeGeoMap::m_copyNoticesVisible
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap20m_copyNoticesVisible', value,
+    )
+
+  @m_maxChildZ.SET
+  def _setM_maxChildZ(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDeclarativeGeoMap::m_maxChildZ'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxChildZ', value, int, float)
+    #  writes the data member qreal QDeclarativeGeoMap::m_maxChildZ
+    self.uglySide.call('ritual_set_18QDeclarativeGeoMap11m_maxChildZ', value)
+
+  @m_visibleArea.SET
+  def _setM_visibleArea(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QDeclarativeGeoMap::m_visibleArea'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_visibleArea', value, QRectF)
+    #  writes the data member QRectF QDeclarativeGeoMap::m_visibleArea
+    self.uglySide.call(
+        'ritual_set_18QDeclarativeGeoMap13m_visibleArea',
+        self._valueOf(value),
+    )
 
   @overload(QDeclarativeGeoServiceProvider)
   @overload(NoneType)

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList, QObject
@@ -59,7 +61,11 @@ class QQmlPartsModel(QQmlInstanceModel, QQmlDelegateModelGroupEmitter):
   'variantValue', 'watchedRoles', 'setWatchedRoles', 'incubationStatus',
   'indexOf', 'emitModelUpdated', 'createdPackage', 'initPackage',
   'destroyingPackage', 'filterGroupChanged'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QQmlPartsModel that Python can read are attributes, 7 in
+  all: 'm_model', 'm_part', 'm_filterGroup', 'm_watchedRoles',
+  'm_pendingPackageInitializations', 'm_inheritGroup',
+  'm_modelUpdatePending'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,12 +132,98 @@ class QQmlPartsModel(QQmlInstanceModel, QQmlDelegateModelGroupEmitter):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPartsModel, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_model = Field()
+  m_part = Field()
+  m_filterGroup = Field()
+  m_watchedRoles = Field()
+  m_pendingPackageInitializations = Field()
+  m_inheritGroup = Field()
+  m_modelUpdatePending = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[QQmlDelegateModel]:
+    """
+    Reads Qt's data member 'QQmlDelegateModel * QQmlPartsModel::m_model'.
+    """
+    #  reads the data member QQmlDelegateModel * QQmlPartsModel::m_model
+    address = self.uglySide.call('ritual_get_14QQmlPartsModel7m_model')
+    from . import QQmlDelegateModel
+    return QQmlDelegateModel._cuteAt(address)
+
+  @m_part.GET
+  def _getM_part(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlPartsModel::m_part'.
+    """
+    #  reads the data member QString QQmlPartsModel::m_part
+    return self.uglySide.call('ritual_get_14QQmlPartsModel6m_part')
+
+  @m_filterGroup.GET
+  def _getM_filterGroup(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlPartsModel::m_filterGroup'.
+    """
+    #  reads the data member QString QQmlPartsModel::m_filterGroup
+    return self.uglySide.call('ritual_get_14QQmlPartsModel13m_filterGroup')
+
+  @m_watchedRoles.GET
+  def _getM_watchedRoles(self) -> QList[QByteArray]:
+    """
+    Reads Qt's data member 'QList<QByteArray> QQmlPartsModel::m_watchedRoles'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlPartsModel. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QByteArray> QQmlPartsModel::m_watchedRoles
+    address = self.uglySide.call(
+        'ritual_get_14QQmlPartsModel14m_watchedRoles',
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteInside(address, self)
+
+  @m_pendingPackageInitializations.GET
+  def _getM_pendingPackageInitializations(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QQmlPartsModel::m_pendingPackageInitializations' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlPartsModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<int>
+    #      QQmlPartsModel::m_pendingPackageInitializations
+    address = self.uglySide.call(
+        'ritual_get_14QQmlPartsModel31m_pendingPackageInitializations',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_inheritGroup.GET
+  def _getM_inheritGroup(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlPartsModel::m_inheritGroup'.
+    """
+    #  reads the data member bool QQmlPartsModel::m_inheritGroup
+    return self.uglySide.call('ritual_get_14QQmlPartsModel14m_inheritGroup')
+
+  @m_modelUpdatePending.GET
+  def _getM_modelUpdatePending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlPartsModel::m_modelUpdatePending'.
+    """
+    #  reads the data member bool QQmlPartsModel::m_modelUpdatePending
+    return self.uglySide.call(
+        'ritual_get_14QQmlPartsModel20m_modelUpdatePending',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -249,6 +341,103 @@ class QQmlPartsModel(QQmlInstanceModel, QQmlDelegateModelGroupEmitter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_model.SET
+  def _setM_model(self, value: QQmlDelegateModel) -> None:
+    """
+    Writes Qt's data member 'QQmlDelegateModel * QQmlPartsModel::m_model'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlDelegateModel
+    if not isinstance(value, (QQmlDelegateModel, NoneType)):
+      raise TypeException('m_model', value, QQmlDelegateModel, NoneType)
+    #  writes the data member QQmlDelegateModel * QQmlPartsModel::m_model
+    self.uglySide.call(
+        'ritual_set_14QQmlPartsModel7m_model', self._addressOf(value),
+    )
+
+  @m_part.SET
+  def _setM_part(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlPartsModel::m_part'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_part', value, str)
+    #  writes the data member QString QQmlPartsModel::m_part
+    self.uglySide.call('ritual_set_14QQmlPartsModel6m_part', value)
+
+  @m_filterGroup.SET
+  def _setM_filterGroup(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlPartsModel::m_filterGroup'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_filterGroup', value, str)
+    #  writes the data member QString QQmlPartsModel::m_filterGroup
+    self.uglySide.call('ritual_set_14QQmlPartsModel13m_filterGroup', value)
+
+  @m_watchedRoles.SET
+  def _setM_watchedRoles(self, value: QList[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QList<QByteArray>
+    QQmlPartsModel::m_watchedRoles'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QList[QByteArray](value)
+    if not isinstance(value, QList[QByteArray]):
+      raise TypeException('m_watchedRoles', value, QList[QByteArray])
+    #  writes the data member QList<QByteArray>
+    #      QQmlPartsModel::m_watchedRoles
+    self.uglySide.call(
+        'ritual_set_14QQmlPartsModel14m_watchedRoles', self._valueOf(value),
+    )
+
+  @m_pendingPackageInitializations.SET
+  def _setM_pendingPackageInitializations(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QQmlPartsModel::m_pendingPackageInitializations'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException(
+          'm_pendingPackageInitializations', value, QList[int])
+    #  writes the data member QList<int>
+    #      QQmlPartsModel::m_pendingPackageInitializations
+    self.uglySide.call(
+        'ritual_set_14QQmlPartsModel31m_pendingPackageInitializations',
+        self._valueOf(value),
+    )
+
+  @m_inheritGroup.SET
+  def _setM_inheritGroup(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlPartsModel::m_inheritGroup'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_inheritGroup', value, bool)
+    #  writes the data member bool QQmlPartsModel::m_inheritGroup
+    self.uglySide.call('ritual_set_14QQmlPartsModel14m_inheritGroup', value)
+
+  @m_modelUpdatePending.SET
+  def _setM_modelUpdatePending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlPartsModel::m_modelUpdatePending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_modelUpdatePending', value, bool)
+    #  writes the data member bool QQmlPartsModel::m_modelUpdatePending
+    self.uglySide.call(
+        'ritual_set_14QQmlPartsModel20m_modelUpdatePending', value,
+    )
 
   @overload(QList[QByteArray])
   def setWatchedRoles(self, roles: QList[QByteArray]) -> None:
@@ -618,3 +807,16 @@ class QQmlPartsModel(QQmlInstanceModel, QQmlDelegateModelGroupEmitter):
         "on 'QQmlPartsModel::staticMetaObject', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
+
+
+#  Qt's 'QList<QQmlPartsModel *>': the list of QQmlPartsModel, which
+#  'QList[QQmlPartsModel]' gives. It is made here, so that there is one as
+#  soon as there can be a QQmlPartsModel.
+QList.createKind(
+    QQmlPartsModel, 'address',
+    make='ritual_list_make_QQmlPartsModel_ptr',
+    add='ritual_list_add_QQmlPartsModel_ptr',
+    size='ritual_list_size_QQmlPartsModel_ptr',
+    at='ritual_list_at_QQmlPartsModel_ptr',
+    drop='ritual_list_drop_QQmlPartsModel_ptr',
+)

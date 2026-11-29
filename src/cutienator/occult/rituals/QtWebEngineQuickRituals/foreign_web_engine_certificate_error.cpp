@@ -20,3 +20,21 @@ void ritual_ZN32ForeignWebEngineCertificateErrorD1Ev(
     ForeignWebEngineCertificateError *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ForeignWebEngineCertificateError::ForeignWebEngineCertificateError()
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineCertificateError *ritual_ZN32ForeignWebEngineCertificateErrorC1Ev() {
+  return new ForeignWebEngineCertificateError();
+}
+
+//  ForeignWebEngineCertificateError::ForeignWebEngineCertificateError(const
+//      ForeignWebEngineCertificateError &other)
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineCertificateError *ritual_ZN32ForeignWebEngineCertificateErrorC1ERKS_(
+    const ForeignWebEngineCertificateError *other) {
+  return new ForeignWebEngineCertificateError(*other);
+}

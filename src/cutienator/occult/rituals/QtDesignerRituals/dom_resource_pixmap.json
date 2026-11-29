@@ -38,6 +38,26 @@
     ],
     "ritual_ZN17DomResourcePixmap19clearAttributeAliasEv": [
       "nothing", "address"
+    ],
+    "ritual_get_17DomResourcePixmap6m_text": ["text", "address"],
+    "ritual_set_17DomResourcePixmap6m_text": ["nothing", "address", "text"],
+    "ritual_get_17DomResourcePixmap15m_attr_resource": ["text", "address"],
+    "ritual_set_17DomResourcePixmap15m_attr_resource": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17DomResourcePixmap19m_has_attr_resource": [
+      "bool", "address"
+    ],
+    "ritual_set_17DomResourcePixmap19m_has_attr_resource": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17DomResourcePixmap12m_attr_alias": ["text", "address"],
+    "ritual_set_17DomResourcePixmap12m_attr_alias": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17DomResourcePixmap16m_has_attr_alias": ["bool", "address"],
+    "ritual_set_17DomResourcePixmap16m_has_attr_alias": [
+      "nothing", "address", "bool"
     ]
   }
 }

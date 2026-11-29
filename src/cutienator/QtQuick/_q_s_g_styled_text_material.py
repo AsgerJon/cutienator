@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QSGMaterial, QSGRendererInterface, QSGTextMaskMaterial
@@ -53,7 +55,9 @@ class QSGStyledTextMaterial(QSGTextMaskMaterial):
   Python can call so far, 7 names in all: 'setStyleShift', 'styleShift',
   'setStyleColor', 'styleColor', 'type', 'createShader', 'compare'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QSGStyledTextMaterial that Python
+  can read are attributes, 2 in all: 'm_styleShift', 'm_styleColor'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +108,49 @@ class QSGStyledTextMaterial(QSGTextMaskMaterial):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGStyledTextMaterial, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_styleShift = Field()
+  m_styleColor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_styleShift.GET
+  def _getM_styleShift(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D QSGStyledTextMaterial::m_styleShift' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGStyledTextMaterial. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector2D QSGStyledTextMaterial::m_styleShift
+    address = self.uglySide.call(
+        'ritual_get_21QSGStyledTextMaterial12m_styleShift',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @m_styleColor.GET
+  def _getM_styleColor(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D QSGStyledTextMaterial::m_styleColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGStyledTextMaterial. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector4D QSGStyledTextMaterial::m_styleColor
+    address = self.uglySide.call(
+        'ritual_get_21QSGStyledTextMaterial12m_styleColor',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
 
   def styleShift(self) -> QVector2D:
     """
@@ -235,6 +276,36 @@ class QSGStyledTextMaterial(QSGTextMaskMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_styleShift.SET
+  def _setM_styleShift(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D QSGStyledTextMaterial::m_styleShift'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_styleShift', value, QVector2D)
+    #  writes the data member QVector2D QSGStyledTextMaterial::m_styleShift
+    self.uglySide.call(
+        'ritual_set_21QSGStyledTextMaterial12m_styleShift',
+        self._valueOf(value),
+    )
+
+  @m_styleColor.SET
+  def _setM_styleColor(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D QSGStyledTextMaterial::m_styleColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_styleColor', value, QVector4D)
+    #  writes the data member QVector4D QSGStyledTextMaterial::m_styleColor
+    self.uglySide.call(
+        'ritual_set_21QSGStyledTextMaterial12m_styleColor',
+        self._valueOf(value),
+    )
 
   @overload(QVector2D)
   def setStyleShift(self, shift: QVector2D) -> None:

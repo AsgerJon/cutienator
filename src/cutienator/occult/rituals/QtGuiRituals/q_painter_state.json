@@ -10,6 +10,95 @@
     "ritual_ZN13QPainterStateD1Ev": ["nothing", "address"],
     "ritual_ZN13QPainterState4initEP8QPainter": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN13QPainterStateC1ERKS_": ["address", "address"],
+    "ritual_get_13QPainterState11brushOrigin": ["address", "address"],
+    "ritual_set_13QPainterState11brushOrigin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPainterState4font": ["address", "address"],
+    "ritual_set_13QPainterState4font": ["nothing", "address", "address"],
+    "ritual_get_13QPainterState10deviceFont": ["address", "address"],
+    "ritual_set_13QPainterState10deviceFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPainterState3pen": ["address", "address"],
+    "ritual_set_13QPainterState3pen": ["nothing", "address", "address"],
+    "ritual_get_13QPainterState5brush": ["address", "address"],
+    "ritual_set_13QPainterState5brush": ["nothing", "address", "address"],
+    "ritual_get_13QPainterState7bgBrush": ["address", "address"],
+    "ritual_set_13QPainterState7bgBrush": ["nothing", "address", "address"],
+    "ritual_get_13QPainterState10clipRegion": ["address", "address"],
+    "ritual_set_13QPainterState10clipRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPainterState8clipPath": ["address", "address"],
+    "ritual_set_13QPainterState8clipPath": ["nothing", "address", "address"],
+    "ritual_get_13QPainterState13clipOperation": ["int", "address"],
+    "ritual_set_13QPainterState13clipOperation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QPainterState11renderHints": ["int", "address"],
+    "ritual_set_13QPainterState11renderHints": ["nothing", "address", "int"],
+    "ritual_get_13QPainterState8clipInfo": ["address", "address"],
+    "ritual_set_13QPainterState8clipInfo": ["nothing", "address", "address"],
+    "ritual_get_13QPainterState11worldMatrix": ["address", "address"],
+    "ritual_set_13QPainterState11worldMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPainterState6matrix": ["address", "address"],
+    "ritual_set_13QPainterState6matrix": ["nothing", "address", "address"],
+    "ritual_get_13QPainterState17redirectionMatrix": ["address", "address"],
+    "ritual_set_13QPainterState17redirectionMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPainterState2wx": ["int", "address"],
+    "ritual_set_13QPainterState2wx": ["nothing", "address", "int"],
+    "ritual_get_13QPainterState2wy": ["int", "address"],
+    "ritual_set_13QPainterState2wy": ["nothing", "address", "int"],
+    "ritual_get_13QPainterState2ww": ["int", "address"],
+    "ritual_set_13QPainterState2ww": ["nothing", "address", "int"],
+    "ritual_get_13QPainterState2wh": ["int", "address"],
+    "ritual_set_13QPainterState2wh": ["nothing", "address", "int"],
+    "ritual_get_13QPainterState2vx": ["int", "address"],
+    "ritual_set_13QPainterState2vx": ["nothing", "address", "int"],
+    "ritual_get_13QPainterState2vy": ["int", "address"],
+    "ritual_set_13QPainterState2vy": ["nothing", "address", "int"],
+    "ritual_get_13QPainterState2vw": ["int", "address"],
+    "ritual_set_13QPainterState2vw": ["nothing", "address", "int"],
+    "ritual_get_13QPainterState2vh": ["int", "address"],
+    "ritual_set_13QPainterState2vh": ["nothing", "address", "int"],
+    "ritual_get_13QPainterState7opacity": ["double", "address"],
+    "ritual_set_13QPainterState7opacity": ["nothing", "address", "double"],
+    "ritual_get_13QPainterState3WxF": ["unsigned int", "address"],
+    "ritual_set_13QPainterState3WxF": ["nothing", "address", "unsigned int"],
+    "ritual_get_13QPainterState3VxF": ["unsigned int", "address"],
+    "ritual_set_13QPainterState3VxF": ["nothing", "address", "unsigned int"],
+    "ritual_get_13QPainterState11clipEnabled": ["unsigned int", "address"],
+    "ritual_set_13QPainterState11clipEnabled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QPainterState6bgMode": ["int", "address"],
+    "ritual_set_13QPainterState6bgMode": ["nothing", "address", "int"],
+    "ritual_get_13QPainterState7painter": ["address", "address"],
+    "ritual_set_13QPainterState7painter": ["nothing", "address", "address"],
+    "ritual_get_13QPainterState15layoutDirection": ["int", "address"],
+    "ritual_set_13QPainterState15layoutDirection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QPainterState16composition_mode": ["int", "address"],
+    "ritual_set_13QPainterState16composition_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QPainterState18emulationSpecifier": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13QPainterState18emulationSpecifier": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QPainterState11changeFlags": ["unsigned int", "address"],
+    "ritual_set_13QPainterState11changeFlags": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

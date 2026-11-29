@@ -457,6 +457,18 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanvasBoxShadow:
+    """
+    Gives a new QCanvasBoxShadow made by Qt's copy constructor: a C++
+    QCanvasBoxShadow of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCanvasBoxShadow(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasBoxShadow:
+    """As '__copy__': C++ copies a QCanvasBoxShadow whole."""
+    return QCanvasBoxShadow(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QCanvasBoxShadow) -> bool:
     """

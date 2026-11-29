@@ -647,3 +647,37 @@ void ritual_own_ZN23QScatter3DSeriesPrivate15createItemLabelEv(
     QScatter3DSeriesPrivate *self) {
   self->QScatter3DSeriesPrivate::createItemLabel();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QScatter3DSeriesPrivate::m_selectedItem
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QScatter3DSeriesPrivate14m_selectedItem(
+    QScatter3DSeriesPrivate *self) {
+  return self->m_selectedItem;
+}
+
+//  writes the data member int QScatter3DSeriesPrivate::m_selectedItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScatter3DSeriesPrivate14m_selectedItem(
+    QScatter3DSeriesPrivate *self,
+    int value) {
+  self->m_selectedItem = value;
+}
+
+//  reads the data member float QScatter3DSeriesPrivate::m_itemSize
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QScatter3DSeriesPrivate10m_itemSize(
+    QScatter3DSeriesPrivate *self) {
+  return self->m_itemSize;
+}
+
+//  writes the data member float QScatter3DSeriesPrivate::m_itemSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScatter3DSeriesPrivate10m_itemSize(
+    QScatter3DSeriesPrivate *self,
+    float value) {
+  self->m_itemSize = value;
+}

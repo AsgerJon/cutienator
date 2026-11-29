@@ -19,3 +19,26 @@ const Qt3DRender::QTextureDataPrivate *ritual_ZNK10Qt3DRender12QTextureData6d_fu
     const Qt3DRender::QTextureData *self) {
   return self->d_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/QList>
+#include <Qt3DRender/Qt3DRender>
+
+//  Qt3DRender::QTextureData::QTextureData(const Qt3DRender::QTextureData
+//      &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureData *ritual_ZN10Qt3DRender12QTextureDataC1ERKS0_(
+    const Qt3DRender::QTextureData *other) {
+  return new Qt3DRender::QTextureData(*other);
+}
+
+//  a QList<Qt3DRender::QTextureImageDataPtr> a ritual of
+//      Qt3DRender::QTextureData gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QTextureData__QList_Qt3DRender_QTextureImageDataPtr(
+    QList<Qt3DRender::QTextureImageDataPtr> *self) {
+  delete self;
+}

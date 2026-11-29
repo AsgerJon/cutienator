@@ -8,6 +8,39 @@
     "ritual_ZN23QRemoteObjectSourceBase7PrivateC1EP21QRemoteObjectSourceIoP23QRemoteObjectRootSource": [
       "address", "address", "address"
     ],
-    "ritual_ZN23QRemoteObjectSourceBase7PrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN23QRemoteObjectSourceBase7PrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN23QRemoteObjectSourceBase7PrivateC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QRemoteObjectSourceBase7Private10m_sourceIo": [
+      "address", "address"
+    ],
+    "ritual_set_23QRemoteObjectSourceBase7Private10m_sourceIo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRemoteObjectSourceBase7Private11m_listeners": [
+      "address", "address"
+    ],
+    "ritual_set_23QRemoteObjectSourceBase7Private11m_listeners": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRemoteObjectSourceBase7Private5codec": [
+      "address", "address"
+    ],
+    "ritual_set_23QRemoteObjectSourceBase7Private5codec": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRemoteObjectSourceBase7Private9isDynamic": [
+      "bool", "address"
+    ],
+    "ritual_set_23QRemoteObjectSourceBase7Private9isDynamic": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QRemoteObjectSourceBase7Private4root": [
+      "address", "address"
+    ],
+    "ritual_set_23QRemoteObjectSourceBase7Private4root": [
+      "nothing", "address", "address"
+    ]
   }
 }

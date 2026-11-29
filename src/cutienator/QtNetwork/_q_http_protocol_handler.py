@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QAbstractProtocolHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -39,7 +42,9 @@ class QHttpProtocolHandler(QAbstractProtocolHandler):
   Every function of Qt's QHttpProtocolHandler that has a ritual and that
   Python can call so far, 3 names in all: '_q_receiveReply', '_q_readyRead',
   'sendRequest'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QHttpProtocolHandler that Python can read are attributes, 1 in all:
+  'm_header'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,7 +56,7 @@ class QHttpProtocolHandler(QAbstractProtocolHandler):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 leans on 'Http2.
+  2 of the 6 functions Qt declares: 2 leans on 'Http2.
 
   What to expect
   --------------
@@ -92,6 +97,12 @@ class QHttpProtocolHandler(QAbstractProtocolHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpProtocolHandler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_header = Field()
 
   #  Virtual Variables
 
@@ -99,9 +110,38 @@ class QHttpProtocolHandler(QAbstractProtocolHandler):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_header.GET
+  def _getM_header(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QHttpProtocolHandler::m_header' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHttpProtocolHandler. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QHttpProtocolHandler::m_header
+    address = self.uglySide.call(
+        'ritual_get_20QHttpProtocolHandler8m_header',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_header.SET
+  def _setM_header(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QHttpProtocolHandler::m_header'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_header', value, QByteArray)
+    #  writes the data member QByteArray QHttpProtocolHandler::m_header
+    self.uglySide.call(
+        'ritual_set_20QHttpProtocolHandler8m_header', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,16 +158,26 @@ class QHttpProtocolHandler(QAbstractProtocolHandler):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's
-    'QHttpProtocolHandler::QHttpProtocolHandler(QHttpNetworkConnectionChannel
-    *channel)': leans on 'Http2::is_protocol_upgraded(QHttpNetworkReply
-    const&)', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    - Qt's 'QHttpProtocolHandler::QHttpProtocolHandler(
+      QHttpNetworkConnectionChannel *channel)': leans on
+      'Http2::is_protocol_upgraded(QHttpNetworkReply const&)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
+    - Qt's 'QHttpProtocolHandler::QHttpProtocolHandler(const
+      QHttpProtocolHandler &other)': leans on
+      'Http2::is_protocol_upgraded(QHttpNetworkReply const&)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     """
     raise NotImplementedError(
         "'QHttpProtocolHandler.__init__' has no cute function yet. Qt's "
         "'QHttpProtocolHandler::QHttpProtocolHandler(QHttpNetworkConnectionC"
         "hannel *channel)': leans on "
+        "'Http2::is_protocol_upgraded(QHttpNetworkReply const&)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
+        "'QHttpProtocolHandler::QHttpProtocolHandler(const "
+        "QHttpProtocolHandler &other)': leans on "
         "'Http2::is_protocol_upgraded(QHttpNetworkReply const&)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")

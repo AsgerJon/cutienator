@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -39,10 +39,10 @@ class QAspectEngine(QObject):
   -----------
 
   Every function of Qt's Qt3DCore::QAspectEngine that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'setRunMode',
-  'runMode', 'registerAspect', 'unregisterAspect', 'aspect',
-  'executeCommand', 'processFrame', 'lookupNode', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'setRunMode',
+  'runMode', 'registerAspect', 'unregisterAspect', 'aspects', 'aspect',
+  'executeCommand', 'processFrame', 'lookupNode', 'lookupNodes', 'd_func'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,11 +57,6 @@ class QAspectEngine(QObject):
     takes a type Python has no way to hand over yet.
   - Qt's 'QEntityPtr Qt3DCore::QAspectEngine::rootEntity() const': gives a
     type Python has no way to take yet.
-  - Qt's 'QList<QAbstractAspect *> Qt3DCore::QAspectEngine::aspects() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<QNode *> Qt3DCore::QAspectEngine::lookupNodes(const
-    QList<QNodeId> &ids) const': names 'QList<Qt3DCore::QNodeId>', which has
-    no cute class yet.
   - Qt's 'const QAspectEnginePrivate *Qt3DCore::QAspectEngine::d_func()
     const': takes in Python what 'QAspectEnginePrivate
     *Qt3DCore::QAspectEngine::d_func()' takes.
@@ -86,8 +81,8 @@ class QAspectEngine(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DCore::QAspectEngine that has no cute function yet,
-    'aspects', 'lookupNodes', 'rootEntity', 'setRootEntity', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'rootEntity', 'setRootEntity', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DCore::QAspectEngine, each a class in here
@@ -216,6 +211,26 @@ class QAspectEngine(QObject):
         'ritual_ZNK8Qt3DCore13QAspectEngine7runModeEv',
     ))
 
+  def aspects(self) -> QList[Qt3DCore.QAbstractAspect]:
+    """
+    Calls Qt's 'QList<QAbstractAspect *> Qt3DCore::QAspectEngine::aspects()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qaspectengine.html#aspects
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QAbstractAspect]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAbstractAspect *> Qt3DCore::QAspectEngine::aspects() const
+    address = self.uglySide.call(
+        'ritual_ZNK8Qt3DCore13QAspectEngine7aspectsEv',
+    )
+    return QList[Qt3DCore.QAbstractAspect]._cuteOwning(address)
+
   @overload(str)
   def aspect(self, name: str) -> Optional[Qt3DCore.QAbstractAspect]:
     """
@@ -273,6 +288,41 @@ class QAspectEngine(QObject):
         self._valueOf(id),
     )
     return Qt3DCore.QNode._cuteAt(address)
+
+  @overload(QList[WAIT['Qt3DCore.QNodeId']])
+  def lookupNodes(
+      self,
+      ids: QList[Qt3DCore.QNodeId],
+  ) -> QList[Qt3DCore.QNode]:
+    """
+    Calls Qt's 'QList<QNode *> Qt3DCore::QAspectEngine::lookupNodes(const
+    QList<QNodeId> &ids) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qaspectengine.html#lookupNodes
+
+    Parameters
+    ----------
+
+    ids : QList[Qt3DCore.QNodeId]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNode]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QNode *> Qt3DCore::QAspectEngine::lookupNodes(const
+    #      QList<QNodeId> &ids) const
+    address = self.uglySide.call(
+        'ritual_ZNK8Qt3DCore13QAspectEngine11lookupNodesERK5QListINS_7QNode'
+        'IdEE',
+        self._valueOf(ids),
+    )
+    return QList[Qt3DCore.QNode]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -509,30 +559,6 @@ class QAspectEngine(QObject):
         'ritual_ZN8Qt3DCore13QAspectEngine6d_funcEv',
     )
     return Qt3DCore.QAspectEnginePrivate._cuteAt(address)
-
-  @staticmethod
-  def aspects(*__, **_) -> Never:
-    """
-    Qt's 'QList<QAbstractAspect *> Qt3DCore::QAspectEngine::aspects() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QAspectEngine.aspects' has no cute function yet. Qt's "
-        "'QList<QAbstractAspect *> Qt3DCore::QAspectEngine::aspects() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def lookupNodes(*__, **_) -> Never:
-    """
-    Qt's 'QList<QNode *> Qt3DCore::QAspectEngine::lookupNodes(const
-    QList<QNodeId> &ids) const': names 'QList<Qt3DCore::QNodeId>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QAspectEngine.lookupNodes' has no cute function yet. "
-        "Qt's 'QList<QNode *> Qt3DCore::QAspectEngine::lookupNodes(const "
-        "QList<QNodeId> &ids) const': names 'QList<Qt3DCore::QNodeId>', "
-        "which has no cute class yet.")
 
   @staticmethod
   def rootEntity(*__, **_) -> Never:

@@ -24,6 +24,16 @@
     "ritual_own_ZNK11QTouchEvent5cloneEv": ["address", "address"],
     "ritual_own_ZNK11QTouchEvent12isBeginEventEv": ["bool", "address"],
     "ritual_own_ZNK11QTouchEvent13isUpdateEventEv": ["bool", "address"],
-    "ritual_own_ZNK11QTouchEvent10isEndEventEv": ["bool", "address"]
+    "ritual_own_ZNK11QTouchEvent10isEndEventEv": ["bool", "address"],
+    "ritual_get_11QTouchEvent8m_target": ["address", "address"],
+    "ritual_set_11QTouchEvent8m_target": ["nothing", "address", "address"],
+    "ritual_get_11QTouchEvent18m_touchPointStates": ["int", "address"],
+    "ritual_set_11QTouchEvent18m_touchPointStates": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QTouchEvent10m_reserved": ["unsigned int", "address"],
+    "ritual_set_11QTouchEvent10m_reserved": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

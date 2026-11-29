@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +51,9 @@ class CoreSettingsFunctor(Qt3DCore.QBackendNodeMapper):
 
   Every function of Qt's Qt3DCore::CoreSettingsFunctor that has a ritual and
   that Python can call so far, 3 names in all: 'create', 'get', 'destroy'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's Qt3DCore::CoreSettingsFunctor that Python can read are attributes, 2
+  in all: 'm_aspect', 'm_settings'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,12 +98,45 @@ class CoreSettingsFunctor(Qt3DCore.QBackendNodeMapper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::CoreSettingsFunctor, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_aspect = Field()
+  m_settings = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_aspect.GET
+  def _getM_aspect(self) -> Optional[Qt3DCore.QCoreAspect]:
+    """
+    Reads Qt's data member 'Qt3DCore::QCoreAspect *
+    Qt3DCore::CoreSettingsFunctor::m_aspect'.
+    """
+    #  reads the data member QCoreAspect *
+    #      Qt3DCore::CoreSettingsFunctor::m_aspect
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore19CoreSettingsFunctor8m_aspect',
+    )
+    return Qt3DCore.QCoreAspect._cuteAt(address)
+
+  @m_settings.GET
+  def _getM_settings(self) -> Optional[Qt3DCore.CoreSettings]:
+    """
+    Reads Qt's data member 'Qt3DCore::CoreSettings *
+    Qt3DCore::CoreSettingsFunctor::m_settings'.
+    """
+    #  reads the data member CoreSettings *
+    #      Qt3DCore::CoreSettingsFunctor::m_settings
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore19CoreSettingsFunctor10m_settings',
+    )
+    return Qt3DCore.CoreSettings._cuteAt(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def create(self, id: Qt3DCore.QNodeId) -> Optional[Qt3DCore.QBackendNode]:
@@ -168,6 +206,39 @@ class CoreSettingsFunctor(Qt3DCore.QBackendNodeMapper):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_aspect.SET
+  def _setM_aspect(self, value: Qt3DCore.QCoreAspect) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QCoreAspect *
+    Qt3DCore::CoreSettingsFunctor::m_aspect'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QCoreAspect, NoneType)):
+      raise TypeException('m_aspect', value, Qt3DCore.QCoreAspect, NoneType)
+    #  writes the data member QCoreAspect *
+    #      Qt3DCore::CoreSettingsFunctor::m_aspect
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore19CoreSettingsFunctor8m_aspect',
+        self._addressOf(value),
+    )
+
+  @m_settings.SET
+  def _setM_settings(self, value: Qt3DCore.CoreSettings) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::CoreSettings *
+    Qt3DCore::CoreSettingsFunctor::m_settings'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.CoreSettings, NoneType)):
+      raise TypeException(
+          'm_settings', value, Qt3DCore.CoreSettings, NoneType)
+    #  writes the data member CoreSettings *
+    #      Qt3DCore::CoreSettingsFunctor::m_settings
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore19CoreSettingsFunctor10m_settings',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +246,18 @@ class CoreSettingsFunctor(Qt3DCore.QBackendNodeMapper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> CoreSettingsFunctor:
+    """
+    Gives a new Qt3DCore::CoreSettingsFunctor made by Qt's copy constructor:
+    a C++ Qt3DCore::CoreSettingsFunctor of its own, which Python owns,
+    holding what this one holds.
+    """
+    return CoreSettingsFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> CoreSettingsFunctor:
+    """As '__copy__': C++ copies a Qt3DCore::CoreSettingsFunctor whole."""
+    return CoreSettingsFunctor(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,6 +286,30 @@ class CoreSettingsFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(CoreSettingsFunctor, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore19CoreSettingsFunctorC1EPNS_11QCoreAspectE',
         self._addressOf(aspect),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CoreSettingsFunctor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::CoreSettingsFunctor::CoreSettingsFunctor(const
+    Qt3DCore::CoreSettingsFunctor &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-coresettingsfunctor.html
+
+    Parameters
+    ----------
+
+    other : CoreSettingsFunctor
+      Passed on as a value: Qt reads the C++ Qt3DCore::CoreSettingsFunctor,
+      which stays Python's own.
+    """
+    #  Qt3DCore::CoreSettingsFunctor::CoreSettingsFunctor(const
+    #      Qt3DCore::CoreSettingsFunctor &other)
+    self._noteCreation(CoreSettingsFunctor, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore19CoreSettingsFunctorC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

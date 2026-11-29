@@ -23,6 +23,63 @@
     "ritual_ZNK11QLocaleData11NumericData17fractionalIsGroupEv": [
       "bool", "address"
     ],
-    "ritual_ZN11QLocaleData11NumericDataD1Ev": ["nothing", "address"]
+    "ritual_ZN11QLocaleData11NumericDataD1Ev": ["nothing", "address"],
+    "ritual_ZN11QLocaleData11NumericDataC1ERKS0_": ["address", "address"],
+    "ritual_get_11QLocaleData11NumericData10sysDecimal": ["text", "address"],
+    "ritual_set_11QLocaleData11NumericData10sysDecimal": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QLocaleData11NumericData8sysGroup": ["text", "address"],
+    "ritual_set_11QLocaleData11NumericData8sysGroup": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QLocaleData11NumericData8sysMinus": ["text", "address"],
+    "ritual_set_11QLocaleData11NumericData8sysMinus": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QLocaleData11NumericData7sysPlus": ["text", "address"],
+    "ritual_set_11QLocaleData11NumericData7sysPlus": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QLocaleData11NumericData7decimal": ["text", "address"],
+    "ritual_set_11QLocaleData11NumericData7decimal": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QLocaleData11NumericData5group": ["text", "address"],
+    "ritual_set_11QLocaleData11NumericData5group": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QLocaleData11NumericData5minus": ["text", "address"],
+    "ritual_set_11QLocaleData11NumericData5minus": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QLocaleData11NumericData4plus": ["text", "address"],
+    "ritual_set_11QLocaleData11NumericData4plus": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QLocaleData11NumericData8exponent": ["text", "address"],
+    "ritual_set_11QLocaleData11NumericData8exponent": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QLocaleData11NumericData8grouping": ["address", "address"],
+    "ritual_get_11QLocaleData11NumericData7zeroUcs": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QLocaleData11NumericData7zeroUcs": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QLocaleData11NumericData7zeroLen": [
+      "signed char", "address"
+    ],
+    "ritual_set_11QLocaleData11NumericData7zeroLen": [
+      "nothing", "address", "signed char"
+    ],
+    "ritual_get_11QLocaleData11NumericData16exponentCyrillic": [
+      "bool", "address"
+    ],
+    "ritual_set_11QLocaleData11NumericData16exponentCyrillic": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11QLocaleData11NumericData3isC": ["bool", "address"]
   }
 }

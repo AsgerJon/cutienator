@@ -381,3 +381,127 @@ bool ritual_own_ZNK26QSGDistanceFieldGlyphCache8isActiveEv(
     const QSGDistanceFieldGlyphCache *self) {
   return self->QSGDistanceFieldGlyphCache::isActive();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool
+//      QSGDistanceFieldGlyphCache::m_doubleGlyphResolution
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSGDistanceFieldGlyphCache23m_doubleGlyphResolution(
+    QSGDistanceFieldGlyphCache *self) {
+  return self->m_doubleGlyphResolution;
+}
+
+//  writes the data member bool
+//      QSGDistanceFieldGlyphCache::m_doubleGlyphResolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGDistanceFieldGlyphCache23m_doubleGlyphResolution(
+    QSGDistanceFieldGlyphCache *self,
+    bool value) {
+  self->m_doubleGlyphResolution = value;
+}
+
+//  reads the data member int QSGDistanceFieldGlyphCache::m_renderTypeQuality
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QSGDistanceFieldGlyphCache19m_renderTypeQuality(
+    QSGDistanceFieldGlyphCache *self) {
+  return self->m_renderTypeQuality;
+}
+
+//  writes the data member int
+//      QSGDistanceFieldGlyphCache::m_renderTypeQuality
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGDistanceFieldGlyphCache19m_renderTypeQuality(
+    QSGDistanceFieldGlyphCache *self,
+    int value) {
+  self->m_renderTypeQuality = value;
+}
+
+//  reads the data member QRawFont
+//      QSGDistanceFieldGlyphCache::m_referenceFont
+extern "C" Q_DECL_EXPORT
+QRawFont *ritual_get_26QSGDistanceFieldGlyphCache15m_referenceFont(
+    QSGDistanceFieldGlyphCache *self) {
+  return &self->m_referenceFont;
+}
+
+//  writes the data member QRawFont
+//      QSGDistanceFieldGlyphCache::m_referenceFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGDistanceFieldGlyphCache15m_referenceFont(
+    QSGDistanceFieldGlyphCache *self,
+    const QRawFont *value) {
+  self->m_referenceFont = *value;
+}
+
+//  reads the data member int QSGDistanceFieldGlyphCache::m_glyphCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QSGDistanceFieldGlyphCache12m_glyphCount(
+    QSGDistanceFieldGlyphCache *self) {
+  return self->m_glyphCount;
+}
+
+//  writes the data member int QSGDistanceFieldGlyphCache::m_glyphCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGDistanceFieldGlyphCache12m_glyphCount(
+    QSGDistanceFieldGlyphCache *self,
+    int value) {
+  self->m_glyphCount = value;
+}
+
+//  reads the data member QList<Texture>
+//      QSGDistanceFieldGlyphCache::m_textures
+extern "C" Q_DECL_EXPORT
+QList<QSGDistanceFieldGlyphCache::Texture> *ritual_get_26QSGDistanceFieldGlyphCache10m_textures(
+    QSGDistanceFieldGlyphCache *self) {
+  return &self->m_textures;
+}
+
+//  writes the data member QList<Texture>
+//      QSGDistanceFieldGlyphCache::m_textures
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGDistanceFieldGlyphCache10m_textures(
+    QSGDistanceFieldGlyphCache *self,
+    const QList<QSGDistanceFieldGlyphCache::Texture> *value) {
+  self->m_textures = *value;
+}
+
+//  QList<QSGDistanceFieldGlyphCache *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSGDistanceFieldGlyphCache *> *ritual_list_make_QSGDistanceFieldGlyphCache_ptr() {
+  return new QList<QSGDistanceFieldGlyphCache *>();
+}
+
+//  void QList<QSGDistanceFieldGlyphCache *>::append(const
+//      QSGDistanceFieldGlyphCache * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSGDistanceFieldGlyphCache_ptr(
+    QList<QSGDistanceFieldGlyphCache *> *self,
+    QSGDistanceFieldGlyphCache *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSGDistanceFieldGlyphCache *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSGDistanceFieldGlyphCache_ptr(
+    const QList<QSGDistanceFieldGlyphCache *> *self) {
+  return self->size();
+}
+
+//  const QSGDistanceFieldGlyphCache * &QList<QSGDistanceFieldGlyphCache
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSGDistanceFieldGlyphCache *ritual_list_at_QSGDistanceFieldGlyphCache_ptr(
+    const QList<QSGDistanceFieldGlyphCache *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSGDistanceFieldGlyphCache *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSGDistanceFieldGlyphCache_ptr(
+    QList<QSGDistanceFieldGlyphCache *> *self) {
+  delete self;
+}

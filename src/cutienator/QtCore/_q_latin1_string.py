@@ -12,6 +12,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   'mid', 'left', 'right', 'sliced', 'chopped', 'slice', 'chop', 'truncate',
   'trimmed', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
   'verify', 'compare_helper', 'equal_helper'. It can be made from Python, in
-  6 ways; see '__init__'.
+  7 ways; see '__init__'. The data members of Qt's QLatin1String that Python
+  can read are attributes, 2 in all: 'm_size', 'm_data'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -182,7 +186,7 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 163 functions Qt declares: 3 a template.
+  3 of the 164 functions Qt declares: 3 a template.
 
   What to expect
   --------------
@@ -244,9 +248,8 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  @overload(THIS, str, int)
-  @overload(THIS, NoneType, int)
-  def compare_helper(s1: QLatin1String, s2: Optional[str], len: int) -> int:
+  @overload(THIS, bytes)
+  def compare_helper(s1: QLatin1String, s2: bytes) -> int:
     """
     Calls Qt's 'int QLatin1String::compare_helper(const QLatin1StringView
     &s1, const char *s2, qsizetype len)'.
@@ -260,17 +263,15 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLatin1String, which stays
       Python's own.
 
-    s2 : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    s2 : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  int QLatin1String::compare_helper(const QLatin1StringView &s1, const
     #      char *s2, qsizetype len)
     return Rituals.call(
         'ritual_ZN13QLatin1String14compare_helperERKS_PKcx',
-        CuteMixin._valueOf(s1), CuteMixin._bytesOf(s2), len,
+        CuteMixin._valueOf(s1), s2, len(s2),
     )
 
   @staticmethod
@@ -318,9 +319,8 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  @overload(THIS, str, int)
-  @overload(THIS, NoneType, int)
-  def equal_helper(s1: QLatin1String, s2: Optional[str], len: int) -> bool:
+  @overload(THIS, bytes)
+  def equal_helper(s1: QLatin1String, s2: bytes) -> bool:
     """
     Calls Qt's 'bool QLatin1String::equal_helper(QLatin1StringView s1, const
     char *s2, qsizetype len)'.
@@ -334,17 +334,15 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLatin1String, which stays
       Python's own.
 
-    s2 : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    s2 : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  bool QLatin1String::equal_helper(QLatin1StringView s1, const char *s2,
     #      qsizetype len)
     return Rituals.call(
         'ritual_ZN13QLatin1String12equal_helperES_PKcx',
-        CuteMixin._valueOf(s1), CuteMixin._bytesOf(s2), len,
+        CuteMixin._valueOf(s1), s2, len(s2),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,12 +363,36 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLatin1String, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_size = Field()
+  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QLatin1String::m_size'.
+    """
+    #  reads the data member qsizetype QLatin1String::m_size
+    return self.uglySide.call('ritual_get_13QLatin1String6m_size')
+
+  @m_data.GET
+  def _getM_data(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char * QLatin1String::m_data'.
+    """
+    #  reads the data member const char * QLatin1String::m_data
+    chars = self.uglySide.call('ritual_get_13QLatin1String6m_data')
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def toString(self) -> str:
     """
@@ -1946,6 +1968,30 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_size.SET
+  def _setM_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QLatin1String::m_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_size', value, int)
+    #  writes the data member qsizetype QLatin1String::m_size
+    self.uglySide.call('ritual_set_13QLatin1String6m_size', value)
+
+  @m_data.SET
+  def _setM_data(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char * QLatin1String::m_data'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_data', value, str)
+    #  writes the data member const char * QLatin1String::m_data
+    self.uglySide.call(
+        'ritual_set_13QLatin1String6m_data', self._bytesOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1953,6 +1999,17 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLatin1String:
+    """
+    Gives a new QLatin1String made by Qt's copy constructor: a C++
+    QLatin1String of its own, which Python owns, holding what this one holds.
+    """
+    return QLatin1String(self)
+
+  def __deepcopy__(self, memo: dict) -> QLatin1String:
+    """As '__copy__': C++ copies a QLatin1String whole."""
+    return QLatin1String(self)
 
   @overload(int)
   def __getitem__(self, i: int) -> QLatin1Char:
@@ -2787,6 +2844,26 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
     #  QLatin1String::QLatin1String(QByteArrayView s)
     self._noteCreation(QLatin1String, lambda: Rituals.call(
         'ritual_ZN13QLatin1StringC1E14QByteArrayView', self._valueOf(s),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLatin1String) -> None:
+    """
+    Notes what was given, for Qt's 'QLatin1String::QLatin1String(const
+    QLatin1String &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1string.html#QLatin1String
+
+    Parameters
+    ----------
+
+    other : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+    """
+    #  QLatin1String::QLatin1String(const QLatin1String &other)
+    self._noteCreation(QLatin1String, lambda: Rituals.call(
+        'ritual_ZN13QLatin1StringC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

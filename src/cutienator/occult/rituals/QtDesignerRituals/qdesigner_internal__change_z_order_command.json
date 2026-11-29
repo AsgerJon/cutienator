@@ -25,6 +25,12 @@
     ],
     "ritual_own_ZN18qdesigner_internal19ChangeZOrderCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal19ChangeZOrderCommand17m_oldParentZOrder": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal19ChangeZOrderCommand17m_oldParentZOrder": [
+      "nothing", "address", "address"
     ]
   }
 }

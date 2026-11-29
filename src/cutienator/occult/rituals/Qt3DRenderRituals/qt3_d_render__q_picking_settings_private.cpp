@@ -68,3 +68,75 @@ bool ritual_take_Qt3DRender_QPickingSettingsPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QPickingSettingsPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPickingSettings::PickMethod
+//      Qt3DRender::QPickingSettingsPrivate::m_pickMethod
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QPickingSettings::PickMethod ritual_get_10Qt3DRender23QPickingSettingsPrivate12m_pickMethod(
+    Qt3DRender::QPickingSettingsPrivate *self) {
+  return self->m_pickMethod;
+}
+
+//  writes the data member QPickingSettings::PickMethod
+//      Qt3DRender::QPickingSettingsPrivate::m_pickMethod
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QPickingSettingsPrivate12m_pickMethod(
+    Qt3DRender::QPickingSettingsPrivate *self,
+    Qt3DRender::QPickingSettings::PickMethod value) {
+  self->m_pickMethod = value;
+}
+
+//  reads the data member QPickingSettings::PickResultMode
+//      Qt3DRender::QPickingSettingsPrivate::m_pickResultMode
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QPickingSettings::PickResultMode ritual_get_10Qt3DRender23QPickingSettingsPrivate16m_pickResultMode(
+    Qt3DRender::QPickingSettingsPrivate *self) {
+  return self->m_pickResultMode;
+}
+
+//  writes the data member QPickingSettings::PickResultMode
+//      Qt3DRender::QPickingSettingsPrivate::m_pickResultMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QPickingSettingsPrivate16m_pickResultMode(
+    Qt3DRender::QPickingSettingsPrivate *self,
+    Qt3DRender::QPickingSettings::PickResultMode value) {
+  self->m_pickResultMode = value;
+}
+
+//  reads the data member QPickingSettings::FaceOrientationPickingMode
+//      Qt3DRender::QPickingSettingsPrivate::m_faceOrientationPickingMode
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QPickingSettings::FaceOrientationPickingMode ritual_get_10Qt3DRender23QPickingSettingsPrivate28m_faceOrientationPickingMode(
+    Qt3DRender::QPickingSettingsPrivate *self) {
+  return self->m_faceOrientationPickingMode;
+}
+
+//  writes the data member QPickingSettings::FaceOrientationPickingMode
+//      Qt3DRender::QPickingSettingsPrivate::m_faceOrientationPickingMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QPickingSettingsPrivate28m_faceOrientationPickingMode(
+    Qt3DRender::QPickingSettingsPrivate *self,
+    Qt3DRender::QPickingSettings::FaceOrientationPickingMode value) {
+  self->m_faceOrientationPickingMode = value;
+}
+
+//  reads the data member float
+//      Qt3DRender::QPickingSettingsPrivate::m_worldSpaceTolerance
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender23QPickingSettingsPrivate21m_worldSpaceTolerance(
+    Qt3DRender::QPickingSettingsPrivate *self) {
+  return self->m_worldSpaceTolerance;
+}
+
+//  writes the data member float
+//      Qt3DRender::QPickingSettingsPrivate::m_worldSpaceTolerance
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QPickingSettingsPrivate21m_worldSpaceTolerance(
+    Qt3DRender::QPickingSettingsPrivate *self,
+    float value) {
+  self->m_worldSpaceTolerance = value;
+}

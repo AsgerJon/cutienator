@@ -210,6 +210,18 @@ class QOpcUaReadItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaReadItem:
+    """
+    Gives a new QOpcUaReadItem made by Qt's copy constructor: a C++
+    QOpcUaReadItem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaReadItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaReadItem:
+    """As '__copy__': C++ copies a QOpcUaReadItem whole."""
+    return QOpcUaReadItem(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaReadItem) -> bool:
     """

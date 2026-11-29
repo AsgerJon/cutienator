@@ -159,3 +159,51 @@ void ritual_ZN31QAbstractOpenGLFunctionsPrivateD1Ev(
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_OPENGL)
+
+//  QAbstractOpenGLFunctionsPrivate::QAbstractOpenGLFunctionsPrivate(const
+//      QAbstractOpenGLFunctionsPrivate &other)
+extern "C" Q_DECL_EXPORT
+QAbstractOpenGLFunctionsPrivate *ritual_ZN31QAbstractOpenGLFunctionsPrivateC1ERKS_(
+    const QAbstractOpenGLFunctionsPrivate *other) {
+  return new QAbstractOpenGLFunctionsPrivate(*other);
+}
+
+//  reads the data member QOpenGLContext *
+//      QAbstractOpenGLFunctionsPrivate::owningContext
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_31QAbstractOpenGLFunctionsPrivate13owningContext(
+    QAbstractOpenGLFunctionsPrivate *self) {
+  return self->owningContext;
+}
+
+//  writes the data member QOpenGLContext *
+//      QAbstractOpenGLFunctionsPrivate::owningContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QAbstractOpenGLFunctionsPrivate13owningContext(
+    QAbstractOpenGLFunctionsPrivate *self,
+    QOpenGLContext *value) {
+  self->owningContext = value;
+}
+
+//  reads the data member bool QAbstractOpenGLFunctionsPrivate::initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QAbstractOpenGLFunctionsPrivate11initialized(
+    QAbstractOpenGLFunctionsPrivate *self) {
+  return self->initialized;
+}
+
+//  writes the data member bool QAbstractOpenGLFunctionsPrivate::initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QAbstractOpenGLFunctionsPrivate11initialized(
+    QAbstractOpenGLFunctionsPrivate *self,
+    bool value) {
+  self->initialized = value;
+}
+
+#endif  // !defined(QT_NO_OPENGL)

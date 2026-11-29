@@ -32,6 +32,8 @@
     ],
     "ritual_ZN21QTextDocumentFragment12fromMarkdownERK7QString6QFlagsIN13QTextDocument15MarkdownFeatureEE": [
       "address", "text", "int"
-    ]
+    ],
+    "ritual_get_21QTextDocumentFragment1d": ["address", "address"],
+    "ritual_set_21QTextDocumentFragment1d": ["nothing", "address", "address"]
   }
 }

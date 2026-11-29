@@ -97,3 +97,72 @@ void ritual_ZN19QVideoTextureHelper18TextureDescriptionD1Ev(
     QVideoTextureHelper::TextureDescription *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QVideoTextureHelper::TextureDescription::TextureDescription()
+extern "C" Q_DECL_EXPORT
+QVideoTextureHelper::TextureDescription *ritual_ZN19QVideoTextureHelper18TextureDescriptionC1Ev() {
+  return new QVideoTextureHelper::TextureDescription();
+}
+
+//  QVideoTextureHelper::TextureDescription::TextureDescription(const
+//      QVideoTextureHelper::TextureDescription &other)
+extern "C" Q_DECL_EXPORT
+QVideoTextureHelper::TextureDescription *ritual_ZN19QVideoTextureHelper18TextureDescriptionC1ERKS0_(
+    const QVideoTextureHelper::TextureDescription *other) {
+  return new QVideoTextureHelper::TextureDescription(*other);
+}
+
+//  reads the data member int
+//      QVideoTextureHelper::TextureDescription::nplanes
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QVideoTextureHelper18TextureDescription7nplanes(
+    QVideoTextureHelper::TextureDescription *self) {
+  return self->nplanes;
+}
+
+//  writes the data member int
+//      QVideoTextureHelper::TextureDescription::nplanes
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoTextureHelper18TextureDescription7nplanes(
+    QVideoTextureHelper::TextureDescription *self,
+    int value) {
+  self->nplanes = value;
+}
+
+//  reads the data member int
+//      QVideoTextureHelper::TextureDescription::strideFactor
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QVideoTextureHelper18TextureDescription12strideFactor(
+    QVideoTextureHelper::TextureDescription *self) {
+  return self->strideFactor;
+}
+
+//  writes the data member int
+//      QVideoTextureHelper::TextureDescription::strideFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoTextureHelper18TextureDescription12strideFactor(
+    QVideoTextureHelper::TextureDescription *self,
+    int value) {
+  self->strideFactor = value;
+}
+
+//  reads the data member BytesRequired
+//      QVideoTextureHelper::TextureDescription::bytesRequired
+extern "C" Q_DECL_EXPORT
+void *ritual_get_19QVideoTextureHelper18TextureDescription13bytesRequired(
+    QVideoTextureHelper::TextureDescription *self) {
+  return reinterpret_cast<void *>(self->bytesRequired);
+}
+
+//  writes the data member BytesRequired
+//      QVideoTextureHelper::TextureDescription::bytesRequired
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoTextureHelper18TextureDescription13bytesRequired(
+    QVideoTextureHelper::TextureDescription *self,
+    void *value) {
+  self->bytesRequired = reinterpret_cast<QVideoTextureHelper::TextureDescription::BytesRequired>(value);
+}

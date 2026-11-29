@@ -20,3 +20,21 @@ void ritual_ZN24QEnvironmentLightForeignD1Ev(
     QEnvironmentLightForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QEnvironmentLightForeign::QEnvironmentLightForeign()
+extern "C" Q_DECL_EXPORT
+QEnvironmentLightForeign *ritual_ZN24QEnvironmentLightForeignC1Ev() {
+  return new QEnvironmentLightForeign();
+}
+
+//  QEnvironmentLightForeign::QEnvironmentLightForeign(const
+//      QEnvironmentLightForeign &other)
+extern "C" Q_DECL_EXPORT
+QEnvironmentLightForeign *ritual_ZN24QEnvironmentLightForeignC1ERKS_(
+    const QEnvironmentLightForeign *other) {
+  return new QEnvironmentLightForeign(*other);
+}

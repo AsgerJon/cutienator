@@ -10,6 +10,39 @@
     ],
     "ritual_ZN23QScxmlExecutableContent10StateTable10TransitionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QScxmlExecutableContent10StateTable10TransitionC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable10Transition6events": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable10Transition6events": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable10Transition9condition": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable10Transition9condition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable10Transition6source": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable10Transition6source": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable10Transition7targets": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable10Transition7targets": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable10Transition22transitionInstructions": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable10Transition22transitionInstructions": [
+      "nothing", "address", "int"
     ]
   }
 }

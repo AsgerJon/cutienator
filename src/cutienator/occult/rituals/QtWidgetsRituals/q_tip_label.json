@@ -55,6 +55,16 @@
     ],
     "ritual_ZN9QTipLabel25styleSheetParentDestroyedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_9QTipLabel16styleSheetParent": ["address", "address"],
+    "ritual_set_9QTipLabel16styleSheetParent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QTipLabel6widget": ["address", "address"],
+    "ritual_set_9QTipLabel6widget": ["nothing", "address", "address"],
+    "ritual_get_9QTipLabel4rect": ["address", "address"],
+    "ritual_set_9QTipLabel4rect": ["nothing", "address", "address"],
+    "ritual_get_9QTipLabel9fadingOut": ["bool", "address"],
+    "ritual_set_9QTipLabel9fadingOut": ["nothing", "address", "bool"]
   }
 }

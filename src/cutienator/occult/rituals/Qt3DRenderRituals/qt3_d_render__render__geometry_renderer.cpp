@@ -236,3 +236,260 @@ void ritual_drop_Qt3DRender_Render_GeometryRenderer__Qt3DCore_QGeometryFactoryPt
     Qt3DCore::QGeometryFactoryPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::GeometryRenderer::m_geometryId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render16GeometryRenderer12m_geometryId(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return &self->m_geometryId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::GeometryRenderer::m_geometryId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer12m_geometryId(
+    Qt3DRender::Render::GeometryRenderer *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_geometryId = *value;
+}
+
+//  reads the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_instanceCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render16GeometryRenderer15m_instanceCount(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return self->m_instanceCount;
+}
+
+//  writes the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_instanceCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer15m_instanceCount(
+    Qt3DRender::Render::GeometryRenderer *self,
+    int value) {
+  self->m_instanceCount = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_vertexCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render16GeometryRenderer13m_vertexCount(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return self->m_vertexCount;
+}
+
+//  writes the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_vertexCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer13m_vertexCount(
+    Qt3DRender::Render::GeometryRenderer *self,
+    int value) {
+  self->m_vertexCount = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_indexOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render16GeometryRenderer13m_indexOffset(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return self->m_indexOffset;
+}
+
+//  writes the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_indexOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer13m_indexOffset(
+    Qt3DRender::Render::GeometryRenderer *self,
+    int value) {
+  self->m_indexOffset = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_firstInstance
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render16GeometryRenderer15m_firstInstance(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return self->m_firstInstance;
+}
+
+//  writes the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_firstInstance
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer15m_firstInstance(
+    Qt3DRender::Render::GeometryRenderer *self,
+    int value) {
+  self->m_firstInstance = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_firstVertex
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render16GeometryRenderer13m_firstVertex(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return self->m_firstVertex;
+}
+
+//  writes the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_firstVertex
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer13m_firstVertex(
+    Qt3DRender::Render::GeometryRenderer *self,
+    int value) {
+  self->m_firstVertex = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_indexBufferByteOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render16GeometryRenderer23m_indexBufferByteOffset(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return self->m_indexBufferByteOffset;
+}
+
+//  writes the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_indexBufferByteOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer23m_indexBufferByteOffset(
+    Qt3DRender::Render::GeometryRenderer *self,
+    int value) {
+  self->m_indexBufferByteOffset = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_restartIndexValue
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render16GeometryRenderer19m_restartIndexValue(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return self->m_restartIndexValue;
+}
+
+//  writes the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_restartIndexValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer19m_restartIndexValue(
+    Qt3DRender::Render::GeometryRenderer *self,
+    int value) {
+  self->m_restartIndexValue = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_verticesPerPatch
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render16GeometryRenderer18m_verticesPerPatch(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return self->m_verticesPerPatch;
+}
+
+//  writes the data member int
+//      Qt3DRender::Render::GeometryRenderer::m_verticesPerPatch
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer18m_verticesPerPatch(
+    Qt3DRender::Render::GeometryRenderer *self,
+    int value) {
+  self->m_verticesPerPatch = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::GeometryRenderer::m_primitiveRestartEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render16GeometryRenderer25m_primitiveRestartEnabled(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return self->m_primitiveRestartEnabled;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::GeometryRenderer::m_primitiveRestartEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer25m_primitiveRestartEnabled(
+    Qt3DRender::Render::GeometryRenderer *self,
+    bool value) {
+  self->m_primitiveRestartEnabled = value;
+}
+
+//  reads the data member QGeometryRenderer::PrimitiveType
+//      Qt3DRender::Render::GeometryRenderer::m_primitiveType
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QGeometryRenderer::PrimitiveType ritual_get_10Qt3DRender6Render16GeometryRenderer15m_primitiveType(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return self->m_primitiveType;
+}
+
+//  writes the data member QGeometryRenderer::PrimitiveType
+//      Qt3DRender::Render::GeometryRenderer::m_primitiveType
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer15m_primitiveType(
+    Qt3DRender::Render::GeometryRenderer *self,
+    Qt3DRender::QGeometryRenderer::PrimitiveType value) {
+  self->m_primitiveType = value;
+}
+
+//  reads the data member bool Qt3DRender::Render::GeometryRenderer::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render16GeometryRenderer7m_dirty(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool Qt3DRender::Render::GeometryRenderer::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer7m_dirty(
+    Qt3DRender::Render::GeometryRenderer *self,
+    bool value) {
+  self->m_dirty = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::GeometryRenderer::m_hasView
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render16GeometryRenderer9m_hasView(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return self->m_hasView;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::GeometryRenderer::m_hasView
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer9m_hasView(
+    Qt3DRender::Render::GeometryRenderer *self,
+    bool value) {
+  self->m_hasView = value;
+}
+
+//  reads the data member GeometryRendererManager *
+//      Qt3DRender::Render::GeometryRenderer::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::GeometryRendererManager *ritual_get_10Qt3DRender6Render16GeometryRenderer9m_manager(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return self->m_manager;
+}
+
+//  writes the data member GeometryRendererManager *
+//      Qt3DRender::Render::GeometryRenderer::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer9m_manager(
+    Qt3DRender::Render::GeometryRenderer *self,
+    Qt3DRender::Render::GeometryRendererManager *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member float
+//      Qt3DRender::Render::GeometryRenderer::m_sortIndex
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render16GeometryRenderer11m_sortIndex(
+    Qt3DRender::Render::GeometryRenderer *self) {
+  return self->m_sortIndex;
+}
+
+//  writes the data member float
+//      Qt3DRender::Render::GeometryRenderer::m_sortIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16GeometryRenderer11m_sortIndex(
+    Qt3DRender::Render::GeometryRenderer *self,
+    float value) {
+  self->m_sortIndex = value;
+}

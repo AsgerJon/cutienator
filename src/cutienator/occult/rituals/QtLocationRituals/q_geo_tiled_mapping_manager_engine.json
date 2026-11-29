@@ -95,6 +95,18 @@
     ],
     "ritual_drop_QGeoTiledMappingManagerEngine__QSharedPointer_QGeoTileTexture": [
       "nothing", "address"
+    ],
+    "ritual_get_29QGeoTiledMappingManagerEngine15m_prefetchStyle": [
+      "int", "address"
+    ],
+    "ritual_set_29QGeoTiledMappingManagerEngine15m_prefetchStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QGeoTiledMappingManagerEngine5d_ptr": [
+      "address", "address"
+    ],
+    "ritual_set_29QGeoTiledMappingManagerEngine5d_ptr": [
+      "nothing", "address", "address"
     ]
   }
 }

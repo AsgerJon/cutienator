@@ -617,3 +617,374 @@ void ritual_own_ZNK18QSmoothedAnimation14debugAnimationE6QDebug(
   static_cast<const OwnQSmoothedAnimation *>(self)->OwnQSmoothedAnimation::debugAnimation(
       *d);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/QtQml>
+
+//  reads the data member qreal QSmoothedAnimation::to
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation2to(QSmoothedAnimation *self) {
+  return self->to;
+}
+
+//  writes the data member qreal QSmoothedAnimation::to
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation2to(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->to = value;
+}
+
+//  reads the data member qreal QSmoothedAnimation::velocity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation8velocity(QSmoothedAnimation *self) {
+  return self->velocity;
+}
+
+//  writes the data member qreal QSmoothedAnimation::velocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation8velocity(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->velocity = value;
+}
+
+//  reads the data member int QSmoothedAnimation::userDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSmoothedAnimation12userDuration(QSmoothedAnimation *self) {
+  return self->userDuration;
+}
+
+//  writes the data member int QSmoothedAnimation::userDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation12userDuration(
+    QSmoothedAnimation *self,
+    int value) {
+  self->userDuration = value;
+}
+
+//  reads the data member int QSmoothedAnimation::maximumEasingTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSmoothedAnimation17maximumEasingTime(
+    QSmoothedAnimation *self) {
+  return self->maximumEasingTime;
+}
+
+//  writes the data member int QSmoothedAnimation::maximumEasingTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation17maximumEasingTime(
+    QSmoothedAnimation *self,
+    int value) {
+  self->maximumEasingTime = value;
+}
+
+//  reads the data member QQuickSmoothedAnimation::ReversingMode
+//      QSmoothedAnimation::reversingMode
+extern "C" Q_DECL_EXPORT
+QQuickSmoothedAnimation::ReversingMode ritual_get_18QSmoothedAnimation13reversingMode(
+    QSmoothedAnimation *self) {
+  return self->reversingMode;
+}
+
+//  writes the data member QQuickSmoothedAnimation::ReversingMode
+//      QSmoothedAnimation::reversingMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation13reversingMode(
+    QSmoothedAnimation *self,
+    QQuickSmoothedAnimation::ReversingMode value) {
+  self->reversingMode = value;
+}
+
+//  reads the data member qreal QSmoothedAnimation::initialVelocity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation15initialVelocity(
+    QSmoothedAnimation *self) {
+  return self->initialVelocity;
+}
+
+//  writes the data member qreal QSmoothedAnimation::initialVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation15initialVelocity(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->initialVelocity = value;
+}
+
+//  reads the data member qreal QSmoothedAnimation::trackVelocity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation13trackVelocity(
+    QSmoothedAnimation *self) {
+  return self->trackVelocity;
+}
+
+//  writes the data member qreal QSmoothedAnimation::trackVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation13trackVelocity(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->trackVelocity = value;
+}
+
+//  reads the data member QQmlProperty QSmoothedAnimation::target
+extern "C" Q_DECL_EXPORT
+QQmlProperty *ritual_get_18QSmoothedAnimation6target(
+    QSmoothedAnimation *self) {
+  return &self->target;
+}
+
+//  writes the data member QQmlProperty QSmoothedAnimation::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation6target(
+    QSmoothedAnimation *self,
+    const QQmlProperty *value) {
+  self->target = *value;
+}
+
+//  reads the data member qreal QSmoothedAnimation::initialValue
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation12initialValue(
+    QSmoothedAnimation *self) {
+  return self->initialValue;
+}
+
+//  writes the data member qreal QSmoothedAnimation::initialValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation12initialValue(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->initialValue = value;
+}
+
+//  reads the data member bool QSmoothedAnimation::invert
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSmoothedAnimation6invert(QSmoothedAnimation *self) {
+  return self->invert;
+}
+
+//  writes the data member bool QSmoothedAnimation::invert
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation6invert(
+    QSmoothedAnimation *self,
+    bool value) {
+  self->invert = value;
+}
+
+//  reads the data member int QSmoothedAnimation::finalDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSmoothedAnimation13finalDuration(
+    QSmoothedAnimation *self) {
+  return self->finalDuration;
+}
+
+//  writes the data member int QSmoothedAnimation::finalDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation13finalDuration(
+    QSmoothedAnimation *self,
+    int value) {
+  self->finalDuration = value;
+}
+
+//  reads the data member qreal QSmoothedAnimation::a
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation1a(QSmoothedAnimation *self) {
+  return self->a;
+}
+
+//  writes the data member qreal QSmoothedAnimation::a
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation1a(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->a = value;
+}
+
+//  reads the data member qreal QSmoothedAnimation::d
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation1d(QSmoothedAnimation *self) {
+  return self->d;
+}
+
+//  writes the data member qreal QSmoothedAnimation::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation1d(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->d = value;
+}
+
+//  reads the data member qreal QSmoothedAnimation::tf
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation2tf(QSmoothedAnimation *self) {
+  return self->tf;
+}
+
+//  writes the data member qreal QSmoothedAnimation::tf
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation2tf(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->tf = value;
+}
+
+//  reads the data member qreal QSmoothedAnimation::tp
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation2tp(QSmoothedAnimation *self) {
+  return self->tp;
+}
+
+//  writes the data member qreal QSmoothedAnimation::tp
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation2tp(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->tp = value;
+}
+
+//  reads the data member qreal QSmoothedAnimation::td
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation2td(QSmoothedAnimation *self) {
+  return self->td;
+}
+
+//  writes the data member qreal QSmoothedAnimation::td
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation2td(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->td = value;
+}
+
+//  reads the data member qreal QSmoothedAnimation::vp
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation2vp(QSmoothedAnimation *self) {
+  return self->vp;
+}
+
+//  writes the data member qreal QSmoothedAnimation::vp
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation2vp(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->vp = value;
+}
+
+//  reads the data member qreal QSmoothedAnimation::sp
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation2sp(QSmoothedAnimation *self) {
+  return self->sp;
+}
+
+//  writes the data member qreal QSmoothedAnimation::sp
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation2sp(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->sp = value;
+}
+
+//  reads the data member qreal QSmoothedAnimation::sd
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation2sd(QSmoothedAnimation *self) {
+  return self->sd;
+}
+
+//  writes the data member qreal QSmoothedAnimation::sd
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation2sd(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->sd = value;
+}
+
+//  reads the data member qreal QSmoothedAnimation::vi
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation2vi(QSmoothedAnimation *self) {
+  return self->vi;
+}
+
+//  writes the data member qreal QSmoothedAnimation::vi
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation2vi(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->vi = value;
+}
+
+//  reads the data member qreal QSmoothedAnimation::s
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSmoothedAnimation1s(QSmoothedAnimation *self) {
+  return self->s;
+}
+
+//  writes the data member qreal QSmoothedAnimation::s
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation1s(
+    QSmoothedAnimation *self,
+    qreal value) {
+  self->s = value;
+}
+
+//  reads the data member int QSmoothedAnimation::lastTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSmoothedAnimation8lastTime(QSmoothedAnimation *self) {
+  return self->lastTime;
+}
+
+//  writes the data member int QSmoothedAnimation::lastTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation8lastTime(
+    QSmoothedAnimation *self,
+    int value) {
+  self->lastTime = value;
+}
+
+//  reads the data member bool QSmoothedAnimation::skipUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSmoothedAnimation10skipUpdate(QSmoothedAnimation *self) {
+  return self->skipUpdate;
+}
+
+//  writes the data member bool QSmoothedAnimation::skipUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation10skipUpdate(
+    QSmoothedAnimation *self,
+    bool value) {
+  self->skipUpdate = value;
+}
+
+//  reads the data member QSmoothedAnimationTimer *
+//      QSmoothedAnimation::delayedStopTimer
+extern "C" Q_DECL_EXPORT
+QSmoothedAnimationTimer *ritual_get_18QSmoothedAnimation16delayedStopTimer(
+    QSmoothedAnimation *self) {
+  return self->delayedStopTimer;
+}
+
+//  writes the data member QSmoothedAnimationTimer *
+//      QSmoothedAnimation::delayedStopTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation16delayedStopTimer(
+    QSmoothedAnimation *self,
+    QSmoothedAnimationTimer *value) {
+  self->delayedStopTimer = value;
+}
+
+//  reads the data member QQuickSmoothedAnimationPrivate *
+//      QSmoothedAnimation::animationTemplate
+extern "C" Q_DECL_EXPORT
+QQuickSmoothedAnimationPrivate *ritual_get_18QSmoothedAnimation17animationTemplate(
+    QSmoothedAnimation *self) {
+  return self->animationTemplate;
+}
+
+//  writes the data member QQuickSmoothedAnimationPrivate *
+//      QSmoothedAnimation::animationTemplate
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSmoothedAnimation17animationTemplate(
+    QSmoothedAnimation *self,
+    QQuickSmoothedAnimationPrivate *value) {
+  self->animationTemplate = value;
+}

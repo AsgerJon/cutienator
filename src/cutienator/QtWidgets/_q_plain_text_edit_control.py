@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt
@@ -58,7 +60,9 @@ class QPlainTextEditControl(QWidgetTextControl):
   'insertFromMimeData', 'hitTest', 'blockBoundingRect', 'anchorAt',
   'cursorRect', 'ensureCursorVisible', 'firstVisibleBlock', 'loadResource'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QPlainTextEditControl that
+  Python can read are attributes, 2 in all: 'textEdit', 'topBlock'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,12 +119,40 @@ class QPlainTextEditControl(QWidgetTextControl):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlainTextEditControl, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  textEdit = Field()
+  topBlock = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @textEdit.GET
+  def _getTextEdit(self) -> Optional[QPlainTextEdit]:
+    """
+    Reads Qt's data member 'QPlainTextEdit *
+    QPlainTextEditControl::textEdit'.
+    """
+    #  reads the data member QPlainTextEdit * QPlainTextEditControl::textEdit
+    address = self.uglySide.call(
+        'ritual_get_21QPlainTextEditControl8textEdit',
+    )
+    from . import QPlainTextEdit
+    return QPlainTextEdit._cuteAt(address)
+
+  @topBlock.GET
+  def _getTopBlock(self) -> int:
+    """
+    Reads Qt's data member 'int QPlainTextEditControl::topBlock'.
+    """
+    #  reads the data member int QPlainTextEditControl::topBlock
+    return self.uglySide.call('ritual_get_21QPlainTextEditControl8topBlock')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -373,6 +405,34 @@ class QPlainTextEditControl(QWidgetTextControl):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @textEdit.SET
+  def _setTextEdit(self, value: QPlainTextEdit) -> None:
+    """
+    Writes Qt's data member 'QPlainTextEdit *
+    QPlainTextEditControl::textEdit'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPlainTextEdit
+    if not isinstance(value, (QPlainTextEdit, NoneType)):
+      raise TypeException('textEdit', value, QPlainTextEdit, NoneType)
+    #  writes the data member QPlainTextEdit *
+    #      QPlainTextEditControl::textEdit
+    self.uglySide.call(
+        'ritual_set_21QPlainTextEditControl8textEdit',
+        self._addressOf(value),
+    )
+
+  @topBlock.SET
+  def _setTopBlock(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPlainTextEditControl::topBlock'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('topBlock', value, int)
+    #  writes the data member int QPlainTextEditControl::topBlock
+    self.uglySide.call('ritual_set_21QPlainTextEditControl8topBlock', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

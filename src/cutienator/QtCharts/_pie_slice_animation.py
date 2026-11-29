@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class PieSliceAnimation(ChartAnimation):
   Every function of Qt's PieSliceAnimation that has a ritual and that Python
   can call so far, 5 names in all: 'setValue', 'updateValue',
   'currentSliceValue', 'interpolated', 'updateCurrentValue'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  PieSliceAnimation that Python can read are attributes, 2 in all:
+  'm_sliceItem', 'm_currentValue'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +108,46 @@ class PieSliceAnimation(ChartAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's PieSliceAnimation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sliceItem = Field()
+  m_currentValue = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sliceItem.GET
+  def _getM_sliceItem(self) -> Optional[PieSliceItem]:
+    """
+    Reads Qt's data member 'PieSliceItem * PieSliceAnimation::m_sliceItem'.
+    """
+    #  reads the data member PieSliceItem * PieSliceAnimation::m_sliceItem
+    address = self.uglySide.call(
+        'ritual_get_17PieSliceAnimation11m_sliceItem',
+    )
+    from . import PieSliceItem
+    return PieSliceItem._cuteAt(address)
+
+  @m_currentValue.GET
+  def _getM_currentValue(self) -> PieSliceData:
+    """
+    Reads Qt's data member 'PieSliceData PieSliceAnimation::m_currentValue'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this PieSliceAnimation. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member PieSliceData PieSliceAnimation::m_currentValue
+    address = self.uglySide.call(
+        'ritual_get_17PieSliceAnimation14m_currentValue',
+    )
+    from . import PieSliceData
+    return PieSliceData._cuteInside(address, self)
 
   @overload(QVariant, QVariant, float)
   def interpolated(
@@ -160,6 +198,36 @@ class PieSliceAnimation(ChartAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sliceItem.SET
+  def _setM_sliceItem(self, value: PieSliceItem) -> None:
+    """
+    Writes Qt's data member 'PieSliceItem * PieSliceAnimation::m_sliceItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import PieSliceItem
+    if not isinstance(value, (PieSliceItem, NoneType)):
+      raise TypeException('m_sliceItem', value, PieSliceItem, NoneType)
+    #  writes the data member PieSliceItem * PieSliceAnimation::m_sliceItem
+    self.uglySide.call(
+        'ritual_set_17PieSliceAnimation11m_sliceItem',
+        self._addressOf(value),
+    )
+
+  @m_currentValue.SET
+  def _setM_currentValue(self, value: PieSliceData) -> None:
+    """
+    Writes Qt's data member 'PieSliceData PieSliceAnimation::m_currentValue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import PieSliceData
+    if not isinstance(value, PieSliceData):
+      raise TypeException('m_currentValue', value, PieSliceData)
+    #  writes the data member PieSliceData PieSliceAnimation::m_currentValue
+    self.uglySide.call(
+        'ritual_set_17PieSliceAnimation14m_currentValue',
+        self._valueOf(value),
+    )
 
   @overload(PieSliceData, PieSliceData)
   def setValue(

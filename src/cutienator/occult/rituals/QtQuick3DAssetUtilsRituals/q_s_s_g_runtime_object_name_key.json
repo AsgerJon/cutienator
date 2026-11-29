@@ -8,6 +8,16 @@
     "ritual_ZeqRK24QSSGRuntimeObjectNameKeyS1_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN24QSSGRuntimeObjectNameKeyD1Ev": ["nothing", "address"]
+    "ritual_ZN24QSSGRuntimeObjectNameKeyD1Ev": ["nothing", "address"],
+    "ritual_ZN24QSSGRuntimeObjectNameKeyC1Ev": ["address"],
+    "ritual_ZN24QSSGRuntimeObjectNameKeyC1ERKS_": ["address", "address"],
+    "ritual_get_24QSSGRuntimeObjectNameKey4name": ["text", "address"],
+    "ritual_set_24QSSGRuntimeObjectNameKey4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QSSGRuntimeObjectNameKey4path": ["text", "address"],
+    "ritual_set_24QSSGRuntimeObjectNameKey4path": [
+      "nothing", "address", "text"
+    ]
   }
 }

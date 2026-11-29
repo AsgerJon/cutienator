@@ -20,3 +20,109 @@ void ritual_ZN33QWebEngineNewWindowRequestPrivateD1Ev(
     QWebEngineNewWindowRequestPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+#include <QtCore/qurl.h>
+
+//  QWebEngineNewWindowRequestPrivate::QWebEngineNewWindowRequestPrivate()
+extern "C" Q_DECL_EXPORT
+QWebEngineNewWindowRequestPrivate *ritual_ZN33QWebEngineNewWindowRequestPrivateC1Ev() {
+  return new QWebEngineNewWindowRequestPrivate();
+}
+
+//  QWebEngineNewWindowRequestPrivate::QWebEngineNewWindowRequestPrivate(cons
+//      t QWebEngineNewWindowRequestPrivate &other)
+extern "C" Q_DECL_EXPORT
+QWebEngineNewWindowRequestPrivate *ritual_ZN33QWebEngineNewWindowRequestPrivateC1ERKS_(
+    const QWebEngineNewWindowRequestPrivate *other) {
+  return new QWebEngineNewWindowRequestPrivate(*other);
+}
+
+//  reads the data member QWebEngineNewWindowRequest::DestinationType
+//      QWebEngineNewWindowRequestPrivate::destination
+extern "C" Q_DECL_EXPORT
+QWebEngineNewWindowRequest::DestinationType ritual_get_33QWebEngineNewWindowRequestPrivate11destination(
+    QWebEngineNewWindowRequestPrivate *self) {
+  return self->destination;
+}
+
+//  writes the data member QWebEngineNewWindowRequest::DestinationType
+//      QWebEngineNewWindowRequestPrivate::destination
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QWebEngineNewWindowRequestPrivate11destination(
+    QWebEngineNewWindowRequestPrivate *self,
+    QWebEngineNewWindowRequest::DestinationType value) {
+  self->destination = value;
+}
+
+//  reads the data member QRect
+//      QWebEngineNewWindowRequestPrivate::requestedGeometry
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_33QWebEngineNewWindowRequestPrivate17requestedGeometry(
+    QWebEngineNewWindowRequestPrivate *self) {
+  return &self->requestedGeometry;
+}
+
+//  writes the data member QRect
+//      QWebEngineNewWindowRequestPrivate::requestedGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QWebEngineNewWindowRequestPrivate17requestedGeometry(
+    QWebEngineNewWindowRequestPrivate *self,
+    const QRect *value) {
+  self->requestedGeometry = *value;
+}
+
+//  reads the data member QUrl
+//      QWebEngineNewWindowRequestPrivate::requestedUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_33QWebEngineNewWindowRequestPrivate12requestedUrl(
+    QWebEngineNewWindowRequestPrivate *self) {
+  return &self->requestedUrl;
+}
+
+//  writes the data member QUrl
+//      QWebEngineNewWindowRequestPrivate::requestedUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QWebEngineNewWindowRequestPrivate12requestedUrl(
+    QWebEngineNewWindowRequestPrivate *self,
+    const QUrl *value) {
+  self->requestedUrl = *value;
+}
+
+//  reads the data member bool
+//      QWebEngineNewWindowRequestPrivate::isUserInitiated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_33QWebEngineNewWindowRequestPrivate15isUserInitiated(
+    QWebEngineNewWindowRequestPrivate *self) {
+  return self->isUserInitiated;
+}
+
+//  writes the data member bool
+//      QWebEngineNewWindowRequestPrivate::isUserInitiated
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QWebEngineNewWindowRequestPrivate15isUserInitiated(
+    QWebEngineNewWindowRequestPrivate *self,
+    bool value) {
+  self->isUserInitiated = value;
+}
+
+//  reads the data member bool
+//      QWebEngineNewWindowRequestPrivate::isRequestHandled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_33QWebEngineNewWindowRequestPrivate16isRequestHandled(
+    QWebEngineNewWindowRequestPrivate *self) {
+  return self->isRequestHandled;
+}
+
+//  writes the data member bool
+//      QWebEngineNewWindowRequestPrivate::isRequestHandled
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QWebEngineNewWindowRequestPrivate16isRequestHandled(
+    QWebEngineNewWindowRequestPrivate *self,
+    bool value) {
+  self->isRequestHandled = value;
+}

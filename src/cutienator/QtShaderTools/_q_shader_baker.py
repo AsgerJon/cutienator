@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtGui import QShader, QShaderDescription
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -41,8 +42,8 @@ class QShaderBaker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QShaderBaker that has a ritual and that Python can
-  call so far, 14 names in all: 'setSourceFileName', 'setSourceDevice',
-  'setSourceString', 'setPreamble',
+  call so far, 15 names in all: 'setSourceFileName', 'setSourceDevice',
+  'setSourceString', 'setGeneratedShaderVariants', 'setPreamble',
   'setBatchableVertexShaderExtraInputLocation', 'setPerTargetCompilation',
   'setBreakOnShaderTranslationError', 'setTessellationMode',
   'setTessellationOutputVertexCount', 'setMultiViewCount', 'setSpirvOptions',
@@ -57,9 +58,8 @@ class QShaderBaker(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QShaderBaker::setGeneratedShaders(const QList<GeneratedShader>
     &v)': names 'QList<QShaderBaker::GeneratedShader>', which has no cute
     class yet.
-  - Qt's 'void QShaderBaker::setGeneratedShaderVariants(const
-    QList<QShader::Variant> &v)': names 'QList<QShader::Variant>', which has
-    no cute class yet.
+  - Qt's 'reads the data member QShaderBakerPrivate * QShaderBaker::d': gives
+    'QShaderBakerPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -78,8 +78,8 @@ class QShaderBaker(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QShaderBaker.
   - Each name of Qt's QShaderBaker that has no cute function yet,
-    'setGeneratedShaderVariants', 'setGeneratedShaders', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'setGeneratedShaders', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QShaderBaker, each a class in here as in C++,
@@ -271,6 +271,31 @@ class QShaderBaker(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QShaderBaker15setSourceStringERK10QByteArrayN7QShader5S'
         'tageERK7QString',
         self._valueOf(sourceString), stage.value, fileName,
+    )
+
+  @overload(QList[QShader.Variant])
+  def setGeneratedShaderVariants(self, v: QList[QShader.Variant]) -> None:
+    """
+    Calls Qt's 'void QShaderBaker::setGeneratedShaderVariants(const
+    QList<QShader::Variant> &v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderbaker.html#setGeneratedShaderVariants
+
+    Parameters
+    ----------
+
+    v : QList[QShader.Variant]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QShaderBaker::setGeneratedShaderVariants(const
+    #      QList<QShader::Variant> &v)
+    self.uglySide.call(
+        'ritual_ZN12QShaderBaker26setGeneratedShaderVariantsERK5QListIN7QSh'
+        'ader7VariantEE',
+        self._valueOf(v),
     )
 
   @overload(QByteArray)
@@ -522,19 +547,6 @@ class QShaderBaker(CuteMixin, metaclass=MetaCute):
     #  QShader QShaderBaker::bake()
     address = self.uglySide.call('ritual_ZN12QShaderBaker4bakeEv')
     return QShader._cuteOwning(address)
-
-  @staticmethod
-  def setGeneratedShaderVariants(*__, **_) -> Never:
-    """
-    Qt's 'void QShaderBaker::setGeneratedShaderVariants(const
-    QList<QShader::Variant> &v)': names 'QList<QShader::Variant>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QShaderBaker.setGeneratedShaderVariants' has no cute function "
-        "yet. Qt's 'void QShaderBaker::setGeneratedShaderVariants(const "
-        "QList<QShader::Variant> &v)': names 'QList<QShader::Variant>', "
-        "which has no cute class yet.")
 
   @staticmethod
   def setGeneratedShaders(*__, **_) -> Never:

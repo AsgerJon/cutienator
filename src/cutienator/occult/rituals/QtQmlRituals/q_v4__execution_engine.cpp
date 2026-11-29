@@ -2203,3 +2203,376 @@ QQmlTypeLoader *ritual_ZN3QV415ExecutionEngine10typeLoaderI14QQmlTypeLoaderEEPT_
     QV4::ExecutionEngine *self) {
   return self->typeLoader<QQmlTypeLoader>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4global_p.h>
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member ExecutableAllocator *
+//      QV4::ExecutionEngine::executableAllocator
+extern "C" Q_DECL_EXPORT
+QV4::ExecutableAllocator *ritual_get_3QV415ExecutionEngine19executableAllocator(
+    QV4::ExecutionEngine *self) {
+  return self->executableAllocator;
+}
+
+//  writes the data member ExecutableAllocator *
+//      QV4::ExecutionEngine::executableAllocator
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine19executableAllocator(
+    QV4::ExecutionEngine *self,
+    QV4::ExecutableAllocator *value) {
+  self->executableAllocator = value;
+}
+
+//  reads the data member ExecutableAllocator *
+//      QV4::ExecutionEngine::regExpAllocator
+extern "C" Q_DECL_EXPORT
+QV4::ExecutableAllocator *ritual_get_3QV415ExecutionEngine15regExpAllocator(
+    QV4::ExecutionEngine *self) {
+  return self->regExpAllocator;
+}
+
+//  writes the data member ExecutableAllocator *
+//      QV4::ExecutionEngine::regExpAllocator
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine15regExpAllocator(
+    QV4::ExecutionEngine *self,
+    QV4::ExecutableAllocator *value) {
+  self->regExpAllocator = value;
+}
+
+//  reads the data member WTF::BumpPointerAllocator *
+//      QV4::ExecutionEngine::bumperPointerAllocator
+extern "C" Q_DECL_EXPORT
+WTF::BumpPointerAllocator *ritual_get_3QV415ExecutionEngine22bumperPointerAllocator(
+    QV4::ExecutionEngine *self) {
+  return self->bumperPointerAllocator;
+}
+
+//  writes the data member WTF::BumpPointerAllocator *
+//      QV4::ExecutionEngine::bumperPointerAllocator
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine22bumperPointerAllocator(
+    QV4::ExecutionEngine *self,
+    WTF::BumpPointerAllocator *value) {
+  self->bumperPointerAllocator = value;
+}
+
+//  reads the data member WTF::PageAllocation * QV4::ExecutionEngine::jsStack
+extern "C" Q_DECL_EXPORT
+WTF::PageAllocation *ritual_get_3QV415ExecutionEngine7jsStack(
+    QV4::ExecutionEngine *self) {
+  return self->jsStack;
+}
+
+//  writes the data member WTF::PageAllocation *
+//      QV4::ExecutionEngine::jsStack
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine7jsStack(
+    QV4::ExecutionEngine *self,
+    WTF::PageAllocation *value) {
+  self->jsStack = value;
+}
+
+//  reads the data member WTF::PageAllocation * QV4::ExecutionEngine::gcStack
+extern "C" Q_DECL_EXPORT
+WTF::PageAllocation *ritual_get_3QV415ExecutionEngine7gcStack(
+    QV4::ExecutionEngine *self) {
+  return self->gcStack;
+}
+
+//  writes the data member WTF::PageAllocation *
+//      QV4::ExecutionEngine::gcStack
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine7gcStack(
+    QV4::ExecutionEngine *self,
+    WTF::PageAllocation *value) {
+  self->gcStack = value;
+}
+
+//  reads the data member Function * QV4::ExecutionEngine::globalCode
+extern "C" Q_DECL_EXPORT
+QV4::Function *ritual_get_3QV415ExecutionEngine10globalCode(
+    QV4::ExecutionEngine *self) {
+  return self->globalCode;
+}
+
+//  writes the data member Function * QV4::ExecutionEngine::globalCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine10globalCode(
+    QV4::ExecutionEngine *self,
+    QV4::Function *value) {
+  self->globalCode = value;
+}
+
+//  reads the data member QJSEngine * QV4::ExecutionEngine::publicEngine
+extern "C" Q_DECL_EXPORT
+QJSEngine *ritual_get_3QV415ExecutionEngine12publicEngine(
+    QV4::ExecutionEngine *self) {
+  return self->publicEngine;
+}
+
+//  writes the data member QJSEngine * QV4::ExecutionEngine::publicEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine12publicEngine(
+    QV4::ExecutionEngine *self,
+    QJSEngine *value) {
+  self->publicEngine = value;
+}
+
+//  reads the data member Value * QV4::ExecutionEngine::jsObjects
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV415ExecutionEngine9jsObjects(
+    QV4::ExecutionEngine *self) {
+  return self->jsObjects;
+}
+
+//  writes the data member Value * QV4::ExecutionEngine::jsObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine9jsObjects(
+    QV4::ExecutionEngine *self,
+    QV4::Value *value) {
+  self->jsObjects = value;
+}
+
+//  reads the data member FunctionObject *
+//      QV4::ExecutionEngine::typedArrayCtors
+extern "C" Q_DECL_EXPORT
+QV4::FunctionObject *ritual_get_3QV415ExecutionEngine15typedArrayCtors(
+    QV4::ExecutionEngine *self) {
+  return self->typedArrayCtors;
+}
+
+//  writes the data member FunctionObject *
+//      QV4::ExecutionEngine::typedArrayCtors
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine15typedArrayCtors(
+    QV4::ExecutionEngine *self,
+    QV4::FunctionObject *value) {
+  self->typedArrayCtors = value;
+}
+
+//  reads the data member Object * QV4::ExecutionEngine::typedArrayPrototype
+extern "C" Q_DECL_EXPORT
+QV4::Object *ritual_get_3QV415ExecutionEngine19typedArrayPrototype(
+    QV4::ExecutionEngine *self) {
+  return self->typedArrayPrototype;
+}
+
+//  writes the data member Object * QV4::ExecutionEngine::typedArrayPrototype
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine19typedArrayPrototype(
+    QV4::ExecutionEngine *self,
+    QV4::Object *value) {
+  self->typedArrayPrototype = value;
+}
+
+#if QT_CONFIG(qml_network)
+//  reads the data member QNetworkAccessManager *
+//      QV4::ExecutionEngine::networkAccessManager
+extern "C" Q_DECL_EXPORT
+QNetworkAccessManager *ritual_get_3QV415ExecutionEngine20networkAccessManager(
+    QV4::ExecutionEngine *self) {
+  return self->networkAccessManager;
+}
+#endif  // QT_CONFIG(qml_network)
+
+#if QT_CONFIG(qml_network)
+//  writes the data member QNetworkAccessManager *
+//      QV4::ExecutionEngine::networkAccessManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine20networkAccessManager(
+    QV4::ExecutionEngine *self,
+    QNetworkAccessManager *value) {
+  self->networkAccessManager = value;
+}
+#endif  // QT_CONFIG(qml_network)
+
+//  reads the data member Value * QV4::ExecutionEngine::jsStrings
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV415ExecutionEngine9jsStrings(
+    QV4::ExecutionEngine *self) {
+  return self->jsStrings;
+}
+
+//  writes the data member Value * QV4::ExecutionEngine::jsStrings
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine9jsStrings(
+    QV4::ExecutionEngine *self,
+    QV4::Value *value) {
+  self->jsStrings = value;
+}
+
+//  reads the data member Value * QV4::ExecutionEngine::jsSymbols
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV415ExecutionEngine9jsSymbols(
+    QV4::ExecutionEngine *self) {
+  return self->jsSymbols;
+}
+
+//  writes the data member Value * QV4::ExecutionEngine::jsSymbols
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine9jsSymbols(
+    QV4::ExecutionEngine *self,
+    QV4::Value *value) {
+  self->jsSymbols = value;
+}
+
+//  reads the data member quint32 QV4::ExecutionEngine::m_engineId
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV415ExecutionEngine10m_engineId(
+    QV4::ExecutionEngine *self) {
+  return self->m_engineId;
+}
+
+//  writes the data member quint32 QV4::ExecutionEngine::m_engineId
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine10m_engineId(
+    QV4::ExecutionEngine *self,
+    quint32 value) {
+  self->m_engineId = value;
+}
+
+//  reads the data member MultiplyWrappedQObjectMap *
+//      QV4::ExecutionEngine::m_multiplyWrappedQObjects
+extern "C" Q_DECL_EXPORT
+QV4::MultiplyWrappedQObjectMap *ritual_get_3QV415ExecutionEngine25m_multiplyWrappedQObjects(
+    QV4::ExecutionEngine *self) {
+  return self->m_multiplyWrappedQObjects;
+}
+
+//  writes the data member MultiplyWrappedQObjectMap *
+//      QV4::ExecutionEngine::m_multiplyWrappedQObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine25m_multiplyWrappedQObjects(
+    QV4::ExecutionEngine *self,
+    QV4::MultiplyWrappedQObjectMap *value) {
+  self->m_multiplyWrappedQObjects = value;
+}
+
+#if QT_CONFIG(qml_jit)
+//  reads the data member const bool
+//      QV4::ExecutionEngine::m_canAllocateExecutableMemory
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV415ExecutionEngine29m_canAllocateExecutableMemory(
+    QV4::ExecutionEngine *self) {
+  return self->m_canAllocateExecutableMemory;
+}
+#endif  // QT_CONFIG(qml_jit)
+
+//  reads the data member quintptr QV4::ExecutionEngine::protoIdCount
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_3QV415ExecutionEngine12protoIdCount(
+    QV4::ExecutionEngine *self) {
+  return self->protoIdCount;
+}
+
+//  writes the data member quintptr QV4::ExecutionEngine::protoIdCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine12protoIdCount(
+    QV4::ExecutionEngine *self,
+    quintptr value) {
+  self->protoIdCount = value;
+}
+
+//  reads the data member StackTrace
+//      QV4::ExecutionEngine::exceptionStackTrace
+extern "C" Q_DECL_EXPORT
+QList<QV4::StackFrame> *ritual_get_3QV415ExecutionEngine19exceptionStackTrace(
+    QV4::ExecutionEngine *self) {
+  return &self->exceptionStackTrace;
+}
+
+//  writes the data member StackTrace
+//      QV4::ExecutionEngine::exceptionStackTrace
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine19exceptionStackTrace(
+    QV4::ExecutionEngine *self,
+    const QList<QV4::StackFrame> *value) {
+  self->exceptionStackTrace = *value;
+}
+
+//  reads the data member double QV4::ExecutionEngine::localTZA
+extern "C" Q_DECL_EXPORT
+double ritual_get_3QV415ExecutionEngine8localTZA(
+    QV4::ExecutionEngine *self) {
+  return self->localTZA;
+}
+
+//  writes the data member double QV4::ExecutionEngine::localTZA
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine8localTZA(
+    QV4::ExecutionEngine *self,
+    double value) {
+  self->localTZA = value;
+}
+
+#if QT_CONFIG(qml_xml_http_request)
+//  reads the data member void * QV4::ExecutionEngine::m_xmlHttpRequestData
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV415ExecutionEngine20m_xmlHttpRequestData(
+    QV4::ExecutionEngine *self) {
+  return self->m_xmlHttpRequestData;
+}
+#endif  // QT_CONFIG(qml_xml_http_request)
+
+#if QT_CONFIG(qml_xml_http_request)
+//  writes the data member void * QV4::ExecutionEngine::m_xmlHttpRequestData
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine20m_xmlHttpRequestData(
+    QV4::ExecutionEngine *self,
+    void *value) {
+  self->m_xmlHttpRequestData = value;
+}
+#endif  // QT_CONFIG(qml_xml_http_request)
+
+//  reads the data member QQmlEngine * QV4::ExecutionEngine::m_qmlEngine
+extern "C" Q_DECL_EXPORT
+QQmlEngine *ritual_get_3QV415ExecutionEngine11m_qmlEngine(
+    QV4::ExecutionEngine *self) {
+  return self->m_qmlEngine;
+}
+
+//  writes the data member QQmlEngine * QV4::ExecutionEngine::m_qmlEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine11m_qmlEngine(
+    QV4::ExecutionEngine *self,
+    QQmlEngine *value) {
+  self->m_qmlEngine = value;
+}
+
+//  reads the data member QElapsedTimer QV4::ExecutionEngine::m_time
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_3QV415ExecutionEngine6m_time(
+    QV4::ExecutionEngine *self) {
+  return &self->m_time;
+}
+
+//  writes the data member QElapsedTimer QV4::ExecutionEngine::m_time
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine6m_time(
+    QV4::ExecutionEngine *self,
+    const QElapsedTimer *value) {
+  self->m_time = *value;
+}
+
+//  reads the data member QList<Deletable *>
+//      QV4::ExecutionEngine::m_extensionData
+extern "C" Q_DECL_EXPORT
+QList<QV4::ExecutionEngine::Deletable *> *ritual_get_3QV415ExecutionEngine15m_extensionData(
+    QV4::ExecutionEngine *self) {
+  return &self->m_extensionData;
+}
+
+//  writes the data member QList<Deletable *>
+//      QV4::ExecutionEngine::m_extensionData
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415ExecutionEngine15m_extensionData(
+    QV4::ExecutionEngine *self,
+    const QList<QV4::ExecutionEngine::Deletable *> *value) {
+  self->m_extensionData = *value;
+}

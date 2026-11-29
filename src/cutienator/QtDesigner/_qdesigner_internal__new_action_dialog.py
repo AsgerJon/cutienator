@@ -16,13 +16,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..QtWidgets import QDialog
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class NewActionDialog(QDialog):
@@ -43,7 +50,10 @@ class NewActionDialog(QDialog):
   'focusCheckable', 'focusMenuRole', 'onEditActionTextTextEdited',
   'onEditObjectNameTextEdited', 'slotEditToolTip', 'slotResetKeySequence'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's
+  qdesigner_internal::NewActionDialog that Python can read are attributes, 2
+  in all: 'm_actionEditor', 'm_autoUpdateObjectName'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,12 +116,45 @@ class NewActionDialog(QDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::NewActionDialog, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_actionEditor = Field()
+  m_autoUpdateObjectName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_actionEditor.GET
+  def _getM_actionEditor(self) -> Optional[qdesigner_internal.ActionEditor]:
+    """
+    Reads Qt's data member 'qdesigner_internal::ActionEditor *
+    qdesigner_internal::NewActionDialog::m_actionEditor'.
+    """
+    #  reads the data member ActionEditor *
+    #      qdesigner_internal::NewActionDialog::m_actionEditor
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal15NewActionDialog14m_actionEditor',
+    )
+    return qdesigner_internal.ActionEditor._cuteAt(address)
+
+  @m_autoUpdateObjectName.GET
+  def _getM_autoUpdateObjectName(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::NewActionDialog::m_autoUpdateObjectName'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::NewActionDialog::m_autoUpdateObjectName
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal15NewActionDialog22m_autoUpdateObje'
+        'ctName',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -139,6 +182,43 @@ class NewActionDialog(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_actionEditor.SET
+  def _setM_actionEditor(
+      self,
+      value: qdesigner_internal.ActionEditor,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::ActionEditor *
+    qdesigner_internal::NewActionDialog::m_actionEditor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.ActionEditor, NoneType)):
+      raise TypeException(
+          'm_actionEditor', value, qdesigner_internal.ActionEditor, NoneType)
+    #  writes the data member ActionEditor *
+    #      qdesigner_internal::NewActionDialog::m_actionEditor
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal15NewActionDialog14m_actionEditor',
+        self._addressOf(value),
+    )
+
+  @m_autoUpdateObjectName.SET
+  def _setM_autoUpdateObjectName(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::NewActionDialog::m_autoUpdateObjectName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoUpdateObjectName', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::NewActionDialog::m_autoUpdateObjectName
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal15NewActionDialog22m_autoUpdateObje'
+        'ctName',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

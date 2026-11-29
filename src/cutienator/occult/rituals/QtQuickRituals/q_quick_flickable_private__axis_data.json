@@ -20,6 +20,208 @@
     ],
     "ritual_ZN22QQuickFlickablePrivate8AxisData14updateVelocityEv": [
       "nothing", "address"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData18transitionToBounds": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData18transitionToBounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData8viewSize": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData8viewSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData8pressPos": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData8pressPos": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData7lastPos": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData7lastPos": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData15dragStartOffset": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData15dragStartOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData12dragMinBound": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData12dragMinBound": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData12dragMaxBound": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData12dragMaxBound": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData17previousDragDelta": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData17previousDragDelta": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData8velocity": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData8velocity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData11flickTarget": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData11flickTarget": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData11startMargin": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData11startMargin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData9endMargin": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData9endMargin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData6origin": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData6origin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData9overshoot": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData9overshoot": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData12transitionTo": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData12transitionTo": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData23continuousFlickVelocity": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData23continuousFlickVelocity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData12velocityTime": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData12velocityTime": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData5vTime": ["int", "address"],
+    "ritual_set_22QQuickFlickablePrivate8AxisData5vTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData14smoothVelocity": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData14smoothVelocity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData5atEnd": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData5atEnd": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData11atBeginning": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData11atBeginning": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData15transitionToSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData15transitionToSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData8fixingUp": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData8fixingUp": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData11inOvershoot": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData11inOvershoot": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData9inRebound": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData9inRebound": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData6moving": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData6moving": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData8flicking": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData8flicking": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData21flickingWhenDragBegan": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData21flickingWhenDragBegan": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData8dragging": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData8dragging": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData14extentsChanged": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData14extentsChanged": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData13explicitValue": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData13explicitValue": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData42contentPositionChangedExternallyDuringDrag": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData42contentPositionChangedExternallyDuringDrag": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData14minExtentDirty": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData14minExtentDirty": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8AxisData14maxExtentDirty": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8AxisData14maxExtentDirty": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

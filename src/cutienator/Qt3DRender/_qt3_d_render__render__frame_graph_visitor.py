@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +47,9 @@ class FrameGraphVisitor(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DRender::Render::FrameGraphVisitor that has a
   ritual and that Python can call so far, 1 name in all: 'visit'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::FrameGraphVisitor that Python can read are attributes,
+  1 in all: 'm_manager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,7 +61,7 @@ class FrameGraphVisitor(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 2 takes or gives a type that cannot be
+  2 of the 6 functions Qt declares: 2 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -99,6 +104,13 @@ class FrameGraphVisitor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::FrameGraphVisitor, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_manager = Field()
 
   #  Virtual Variables
 
@@ -106,9 +118,42 @@ class FrameGraphVisitor(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DRender.Render.FrameGraphManager]:
+    """
+    Reads Qt's data member 'const Qt3DRender::Render::FrameGraphManager *
+    Qt3DRender::Render::FrameGraphVisitor::m_manager'.
+    """
+    #  reads the data member const FrameGraphManager *
+    #      Qt3DRender::Render::FrameGraphVisitor::m_manager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render17FrameGraphVisitor9m_manager',
+    )
+    return Qt3DRender.Render.FrameGraphManager._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.SET
+  def _setM_manager(
+      self,
+      value: Qt3DRender.Render.FrameGraphManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'const Qt3DRender::Render::FrameGraphManager *
+    Qt3DRender::Render::FrameGraphVisitor::m_manager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.FrameGraphManager, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DRender.Render.FrameGraphManager, NoneType)
+    #  writes the data member const FrameGraphManager *
+    #      Qt3DRender::Render::FrameGraphVisitor::m_manager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render17FrameGraphVisitor9m_manager',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +162,18 @@ class FrameGraphVisitor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> FrameGraphVisitor:
+    """
+    Gives a new Qt3DRender::Render::FrameGraphVisitor made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::FrameGraphVisitor of its own,
+    which Python owns, holding what this one holds.
+    """
+    return FrameGraphVisitor(self)
+
+  def __deepcopy__(self, memo: dict) -> FrameGraphVisitor:
+    """As '__copy__': C++ copies a Qt3DRender::Render::FrameGraphVisitor whole."""
+    return FrameGraphVisitor(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +206,31 @@ class FrameGraphVisitor(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10Qt3DRender6Render17FrameGraphVisitorC1EPKNS0_17FrameGra'
         'phManagerE',
         self._addressOf(nodeManager),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: FrameGraphVisitor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::FrameGraphVisitor::FrameGraphVisitor(const
+    Qt3DRender::Render::FrameGraphVisitor &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-framegraphvisitor.html
+
+    Parameters
+    ----------
+
+    other : FrameGraphVisitor
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::FrameGraphVisitor, which stays Python's own.
+    """
+    #  Qt3DRender::Render::FrameGraphVisitor::FrameGraphVisitor(const
+    #      Qt3DRender::Render::FrameGraphVisitor &other)
+    self._noteCreation(FrameGraphVisitor, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render17FrameGraphVisitorC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

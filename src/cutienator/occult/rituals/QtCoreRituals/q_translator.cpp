@@ -345,3 +345,47 @@ bool ritual_own_ZNK11QTranslator7isEmptyEv(const QTranslator *self) {
 }
 
 #endif  // !defined(QT_NO_TRANSLATION)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_TRANSLATION)
+#include <QtCore/qlist.h>
+
+//  QList<QTranslator *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QTranslator *> *ritual_list_make_QTranslator_ptr() {
+  return new QList<QTranslator *>();
+}
+
+//  void QList<QTranslator *>::append(const QTranslator * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QTranslator_ptr(
+    QList<QTranslator *> *self,
+    QTranslator *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QTranslator *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QTranslator_ptr(
+    const QList<QTranslator *> *self) {
+  return self->size();
+}
+
+//  const QTranslator * &QList<QTranslator *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QTranslator *ritual_list_at_QTranslator_ptr(
+    const QList<QTranslator *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QTranslator *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QTranslator_ptr(QList<QTranslator *> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_TRANSLATION)

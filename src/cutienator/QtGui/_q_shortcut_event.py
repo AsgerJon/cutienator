@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QShortcutEvent(QEvent):
 
   Every function of Qt's QShortcutEvent that has a ritual and that Python can
   call so far, 4 names in all: 'clone', 'key', 'shortcutId', 'isAmbiguous'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QShortcutEvent that Python can read are attributes, 3 in all:
+  'm_sequence', 'm_shortcutId', 'm_ambiguous'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +105,49 @@ class QShortcutEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QShortcutEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sequence = Field()
+  m_shortcutId = Field()
+  m_ambiguous = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sequence.GET
+  def _getM_sequence(self) -> QKeySequence:
+    """
+    Reads Qt's data member 'QKeySequence QShortcutEvent::m_sequence' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QShortcutEvent. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QKeySequence QShortcutEvent::m_sequence
+    address = self.uglySide.call('ritual_get_14QShortcutEvent10m_sequence')
+    from . import QKeySequence
+    return QKeySequence._cuteInside(address, self)
+
+  @m_shortcutId.GET
+  def _getM_shortcutId(self) -> int:
+    """
+    Reads Qt's data member 'int QShortcutEvent::m_shortcutId'.
+    """
+    #  reads the data member int QShortcutEvent::m_shortcutId
+    return self.uglySide.call('ritual_get_14QShortcutEvent12m_shortcutId')
+
+  @m_ambiguous.GET
+  def _getM_ambiguous(self) -> bool:
+    """
+    Reads Qt's data member 'bool QShortcutEvent::m_ambiguous'.
+    """
+    #  reads the data member bool QShortcutEvent::m_ambiguous
+    return self.uglySide.call('ritual_get_14QShortcutEvent11m_ambiguous')
 
   def clone(self) -> Optional[QShortcutEvent]:
     """
@@ -166,6 +207,42 @@ class QShortcutEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sequence.SET
+  def _setM_sequence(self, value: QKeySequence) -> None:
+    """
+    Writes Qt's data member 'QKeySequence QShortcutEvent::m_sequence'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QKeySequence
+    if not isinstance(value, QKeySequence):
+      raise TypeException('m_sequence', value, QKeySequence)
+    #  writes the data member QKeySequence QShortcutEvent::m_sequence
+    self.uglySide.call(
+        'ritual_set_14QShortcutEvent10m_sequence', self._valueOf(value),
+    )
+
+  @m_shortcutId.SET
+  def _setM_shortcutId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QShortcutEvent::m_shortcutId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_shortcutId', value, int)
+    #  writes the data member int QShortcutEvent::m_shortcutId
+    self.uglySide.call('ritual_set_14QShortcutEvent12m_shortcutId', value)
+
+  @m_ambiguous.SET
+  def _setM_ambiguous(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QShortcutEvent::m_ambiguous'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_ambiguous', value, bool)
+    #  writes the data member bool QShortcutEvent::m_ambiguous
+    self.uglySide.call('ritual_set_14QShortcutEvent11m_ambiguous', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

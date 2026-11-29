@@ -14,13 +14,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
 from ..QtQml import QQmlJS
-from . import QQmlSA, QQmlJSImporter
+from . import QQmlSA, QQmlJSImporter, QQmlJSScope
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -52,7 +55,7 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   -----------
 
   Every function of Qt's QQmlJSImportVisitor that has a ritual and that
-  Python can call so far, 38 names in all: 'logger', 'imports',
+  Python can call so far, 41 names in all: 'logger', 'imports',
   'addressableScopes', 'implicitImportDirectory', 'importer',
   'seenModuleQualifiers', 'visit', 'endVisit', 'throwRecursionDepthError',
   'createAttachedAndGroupedScopes', 'openAttachedAndGroupedScopes',
@@ -65,9 +68,16 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   'rootScopeIsValid', 'isImportPrefix', 'importBaseModules',
   'resolveAliases', 'populatePropertyAliases', 'resolveGroupProperties',
   'handleIdDeclaration', 'handleLiteralBinding',
-  'visitFunctionExpressionHelper', 'addImportWithLocation',
-  'populateCurrentScope', 'enterRootScope'. It can be made from Python, in 1
-  way; see '__init__'.
+  'visitFunctionExpressionHelper', 'processImportWarnings',
+  'addImportWithLocation', 'populateCurrentScope', 'enterRootScope',
+  'importFromHost', 'importFromQrc'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QQmlJSImportVisitor that Python
+  can read are attributes, 13 in all: 'm_implicitImportDirectory',
+  'm_qmldirFiles', 'm_importer', 'm_logger', 'm_nextIsInlineComponent',
+  'm_rootIsSingleton', 'm_scopesById', 'm_rootScopeImports', 'm_bindings',
+  'm_thisScriptBindingIsJavaScript', 'm_pendingMethodAnnotations',
+  'm_pendingSignalHandler', 'm_seenModuleQualifiers'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -140,18 +150,6 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     &signalScope, const QQmlJS::SourceLocation &location, const QString
     &handlerName, const QStringList &handlerParameters)': names
     'QQmlJSScope::ConstPtr', which has no cute class yet.
-  - Qt's 'void QQmlJSImportVisitor::processImportWarnings(const QString
-    &what, const QList<QQmlJS::DiagnosticMessage> &warnings, const
-    QQmlJS::SourceLocation &srcLocation)': names
-    'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.
-  - Qt's 'QList<QQmlJS::DiagnosticMessage>
-    QQmlJSImportVisitor::importFromHost(const QString &path, const QString
-    &prefix, const QQmlJS::SourceLocation &location)': gives a type Python
-    has no way to take yet.
-  - Qt's 'QList<QQmlJS::DiagnosticMessage>
-    QQmlJSImportVisitor::importFromQrc(const QString &path, const QString
-    &prefix, const QQmlJS::SourceLocation &location)': gives a type Python
-    has no way to take yet.
 
   What has no ritual
   ------------------
@@ -173,8 +171,7 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     'addFunctionOrExpression', 'breakInheritanceCycles', 'checkCustomParser',
     'checkDeprecation', 'checkForComponentTypeWithProperties',
     'checkGroupedAndAttachedScopes', 'checkSignal', 'checkTypeResolved',
-    'importFromHost', 'importFromQrc', 'knownUnresolvedTypes',
-    'parseBindingExpression', 'processImportWarnings', 'qmlTypes', 'result',
+    'knownUnresolvedTypes', 'parseBindingExpression', 'qmlTypes', 'result',
     'safeInsertJSIdentifier', 'scopesBylocation', 'setScopeName',
     'signalHandlers', 'synthesizeCompilationUnitRuntimeFunctionIndices',
     'warnMissingPropertyForBinding', 'warnUnresolvedType', holds a function
@@ -198,9 +195,10 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     What exists
     -----------
 
-    No function of Qt's QQmlJSImportVisitor::UnfinishedBinding yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QQmlJSImportVisitor::UnfinishedBinding yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSImportVisitor::UnfinishedBinding that Python can read are
+    attributes, 1 in all: 'specifier'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -249,6 +247,13 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlJSImportVisitor::UnfinishedBinding, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    specifier = Field()
 
     #  Virtual Variables
 
@@ -256,9 +261,41 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @specifier.GET
+    def _getSpecifier(self) -> QQmlJSScope.BindingTargetSpecifier:
+      """
+      Reads Qt's data member 'QQmlJSScope::BindingTargetSpecifier
+      QQmlJSImportVisitor::UnfinishedBinding::specifier'.
+      """
+      #  reads the data member QQmlJSScope::BindingTargetSpecifier
+      #      QQmlJSImportVisitor::UnfinishedBinding::specifier
+      return QQmlJSScope.BindingTargetSpecifier(self.uglySide.call(
+          'ritual_get_19QQmlJSImportVisitor17UnfinishedBinding9specifier',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @specifier.SET
+    def _setSpecifier(
+        self,
+        value: QQmlJSScope.BindingTargetSpecifier,
+    ) -> None:
+      """
+      Writes Qt's data member 'QQmlJSScope::BindingTargetSpecifier
+      QQmlJSImportVisitor::UnfinishedBinding::specifier'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQmlJSScope.BindingTargetSpecifier):
+        raise TypeException(
+            'specifier', value, QQmlJSScope.BindingTargetSpecifier)
+      #  writes the data member QQmlJSScope::BindingTargetSpecifier
+      #      QQmlJSImportVisitor::UnfinishedBinding::specifier
+      self.uglySide.call(
+          'ritual_set_19QQmlJSImportVisitor17UnfinishedBinding9specifier',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,9 +305,63 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> UnfinishedBinding:
+      """
+      Gives a new QQmlJSImportVisitor::UnfinishedBinding made by Qt's copy
+      constructor: a C++ QQmlJSImportVisitor::UnfinishedBinding of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlJSImportVisitor.UnfinishedBinding(self)
+
+    def __deepcopy__(self, memo: dict) -> UnfinishedBinding:
+      """As '__copy__': C++ copies a QQmlJSImportVisitor::UnfinishedBinding whole."""
+      return QQmlJSImportVisitor.UnfinishedBinding(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSImportVisitor::UnfinishedBinding::UnfinishedBinding()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsimportvisitor-unfinishedbinding.html
+      """
+      #  QQmlJSImportVisitor::UnfinishedBinding::UnfinishedBinding()
+      self._noteCreation(
+          QQmlJSImportVisitor.UnfinishedBinding, lambda: Rituals.call(
+              'ritual_ZN19QQmlJSImportVisitor17UnfinishedBindingC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSImportVisitor.UnfinishedBinding) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSImportVisitor::UnfinishedBinding::UnfinishedBinding(const
+      QQmlJSImportVisitor::UnfinishedBinding &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsimportvisitor-unfinishedbinding.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSImportVisitor.UnfinishedBinding
+        Passed on as a value: Qt reads the C++
+        QQmlJSImportVisitor::UnfinishedBinding, which stays Python's own.
+      """
+      #  QQmlJSImportVisitor::UnfinishedBinding::UnfinishedBinding(const
+      #      QQmlJSImportVisitor::UnfinishedBinding &other)
+      self._noteCreation(
+          QQmlJSImportVisitor.UnfinishedBinding, lambda: Rituals.call(
+              'ritual_ZN19QQmlJSImportVisitor17UnfinishedBindingC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,6 +382,19 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlJSImportVisitor::UnfinishedBinding>': the list of
+  #  QQmlJSImportVisitor::UnfinishedBinding, which 'QList[UnfinishedBinding]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QQmlJSImportVisitor::UnfinishedBinding.
+  QList.createKind(
+      UnfinishedBinding, 'value',
+      make='ritual_list_make_QQmlJSImportVisitor__UnfinishedBinding',
+      add='ritual_list_add_QQmlJSImportVisitor__UnfinishedBinding',
+      size='ritual_list_size_QQmlJSImportVisitor__UnfinishedBinding',
+      at='ritual_list_at_QQmlJSImportVisitor__UnfinishedBinding',
+      drop='ritual_list_drop_QQmlJSImportVisitor__UnfinishedBinding',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -396,12 +500,204 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSImportVisitor, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_implicitImportDirectory = Field()
+  m_qmldirFiles = Field()
+  m_importer = Field()
+  m_logger = Field()
+  m_nextIsInlineComponent = Field()
+  m_rootIsSingleton = Field()
+  m_scopesById = Field()
+  m_rootScopeImports = Field()
+  m_bindings = Field()
+  m_thisScriptBindingIsJavaScript = Field()
+  m_pendingMethodAnnotations = Field()
+  m_pendingSignalHandler = Field()
+  m_seenModuleQualifiers = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_implicitImportDirectory.GET
+  def _getM_implicitImportDirectory(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlJSImportVisitor::m_implicitImportDirectory'.
+    """
+    #  reads the data member QString
+    #      QQmlJSImportVisitor::m_implicitImportDirectory
+    return self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor25m_implicitImportDirectory',
+    )
+
+  @m_qmldirFiles.GET
+  def _getM_qmldirFiles(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlJSImportVisitor::m_qmldirFiles'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlJSImportVisitor. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QQmlJSImportVisitor::m_qmldirFiles
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor13m_qmldirFiles',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_importer.GET
+  def _getM_importer(self) -> Optional[QQmlJSImporter]:
+    """
+    Reads Qt's data member 'QQmlJSImporter *
+    QQmlJSImportVisitor::m_importer'.
+    """
+    #  reads the data member QQmlJSImporter * QQmlJSImportVisitor::m_importer
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor10m_importer',
+    )
+    return QQmlJSImporter._cuteAt(address)
+
+  @m_logger.GET
+  def _getM_logger(self) -> Optional[QQmlJSLogger]:
+    """
+    Reads Qt's data member 'QQmlJSLogger * QQmlJSImportVisitor::m_logger'.
+    """
+    #  reads the data member QQmlJSLogger * QQmlJSImportVisitor::m_logger
+    address = self.uglySide.call('ritual_get_19QQmlJSImportVisitor8m_logger')
+    from . import QQmlJSLogger
+    return QQmlJSLogger._cuteAt(address)
+
+  @m_nextIsInlineComponent.GET
+  def _getM_nextIsInlineComponent(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlJSImportVisitor::m_nextIsInlineComponent'.
+    """
+    #  reads the data member bool
+    #      QQmlJSImportVisitor::m_nextIsInlineComponent
+    return self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor23m_nextIsInlineComponent',
+    )
+
+  @m_rootIsSingleton.GET
+  def _getM_rootIsSingleton(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSImportVisitor::m_rootIsSingleton'.
+    """
+    #  reads the data member bool QQmlJSImportVisitor::m_rootIsSingleton
+    return self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor17m_rootIsSingleton',
+    )
+
+  @m_scopesById.GET
+  def _getM_scopesById(self) -> QQmlJSScopesById:
+    """
+    Reads Qt's data member 'QQmlJSScopesById
+    QQmlJSImportVisitor::m_scopesById' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJSImportVisitor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJSScopesById
+    #      QQmlJSImportVisitor::m_scopesById
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor12m_scopesById',
+    )
+    from . import QQmlJSScopesById
+    return QQmlJSScopesById._cuteInside(address, self)
+
+  @m_rootScopeImports.GET
+  def _getM_rootScopeImports(self) -> QQmlJSImporter.ImportedTypes:
+    """
+    Reads Qt's data member 'QQmlJSImporter::ImportedTypes
+    QQmlJSImportVisitor::m_rootScopeImports' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJSImportVisitor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJSImporter::ImportedTypes
+    #      QQmlJSImportVisitor::m_rootScopeImports
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor18m_rootScopeImports',
+    )
+    return QQmlJSImporter.ImportedTypes._cuteInside(address, self)
+
+  @m_bindings.GET
+  def _getM_bindings(self) -> QList[UnfinishedBinding]:
+    """
+    Reads Qt's data member 'QList<QQmlJSImportVisitor::UnfinishedBinding>
+    QQmlJSImportVisitor::m_bindings' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJSImportVisitor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<UnfinishedBinding>
+    #      QQmlJSImportVisitor::m_bindings
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor10m_bindings',
+    )
+    return QList[QQmlJSImportVisitor.UnfinishedBinding]._cuteInside(address, self)
+
+  @m_thisScriptBindingIsJavaScript.GET
+  def _getM_thisScriptBindingIsJavaScript(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlJSImportVisitor::m_thisScriptBindingIsJavaScript'.
+    """
+    #  reads the data member bool
+    #      QQmlJSImportVisitor::m_thisScriptBindingIsJavaScript
+    return self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor31m_thisScriptBindingIsJavaScript',
+    )
+
+  @m_pendingMethodAnnotations.GET
+  def _getM_pendingMethodAnnotations(self) -> QList[QQmlJSAnnotation]:
+    """
+    Reads Qt's data member 'QList<QQmlJSAnnotation>
+    QQmlJSImportVisitor::m_pendingMethodAnnotations' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJSImportVisitor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlJSAnnotation>
+    #      QQmlJSImportVisitor::m_pendingMethodAnnotations
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor26m_pendingMethodAnnotations',
+    )
+    from . import QQmlJSAnnotation
+    return QList[QQmlJSAnnotation]._cuteInside(address, self)
+
+  @m_pendingSignalHandler.GET
+  def _getM_pendingSignalHandler(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSImportVisitor::m_pendingSignalHandler' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJSImportVisitor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJS::SourceLocation
+    #      QQmlJSImportVisitor::m_pendingSignalHandler
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor22m_pendingSignalHandler',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @m_seenModuleQualifiers.GET
+  def _getM_seenModuleQualifiers(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QQmlJSImportVisitor::m_seenModuleQualifiers' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJSImportVisitor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QQmlJSImportVisitor::m_seenModuleQualifiers
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor22m_seenModuleQualifiers',
+    )
+    return QStringList._cuteInside(address, self)
 
   def logger(self) -> Optional[QQmlJSLogger]:
     """
@@ -516,6 +812,224 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_implicitImportDirectory.SET
+  def _setM_implicitImportDirectory(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlJSImportVisitor::m_implicitImportDirectory'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_implicitImportDirectory', value, str)
+    #  writes the data member QString
+    #      QQmlJSImportVisitor::m_implicitImportDirectory
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor25m_implicitImportDirectory', value,
+    )
+
+  @m_qmldirFiles.SET
+  def _setM_qmldirFiles(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQmlJSImportVisitor::m_qmldirFiles'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_qmldirFiles', value, QStringList)
+    #  writes the data member QStringList QQmlJSImportVisitor::m_qmldirFiles
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor13m_qmldirFiles',
+        self._valueOf(value),
+    )
+
+  @m_importer.SET
+  def _setM_importer(self, value: QQmlJSImporter) -> None:
+    """
+    Writes Qt's data member 'QQmlJSImporter *
+    QQmlJSImportVisitor::m_importer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJSImporter, NoneType)):
+      raise TypeException('m_importer', value, QQmlJSImporter, NoneType)
+    #  writes the data member QQmlJSImporter *
+    #      QQmlJSImportVisitor::m_importer
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor10m_importer',
+        self._addressOf(value),
+    )
+
+  @m_logger.SET
+  def _setM_logger(self, value: QQmlJSLogger) -> None:
+    """
+    Writes Qt's data member 'QQmlJSLogger * QQmlJSImportVisitor::m_logger'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSLogger
+    if not isinstance(value, (QQmlJSLogger, NoneType)):
+      raise TypeException('m_logger', value, QQmlJSLogger, NoneType)
+    #  writes the data member QQmlJSLogger * QQmlJSImportVisitor::m_logger
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor8m_logger', self._addressOf(value),
+    )
+
+  @m_nextIsInlineComponent.SET
+  def _setM_nextIsInlineComponent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlJSImportVisitor::m_nextIsInlineComponent'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_nextIsInlineComponent', value, bool)
+    #  writes the data member bool
+    #      QQmlJSImportVisitor::m_nextIsInlineComponent
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor23m_nextIsInlineComponent', value,
+    )
+
+  @m_rootIsSingleton.SET
+  def _setM_rootIsSingleton(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSImportVisitor::m_rootIsSingleton'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_rootIsSingleton', value, bool)
+    #  writes the data member bool QQmlJSImportVisitor::m_rootIsSingleton
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor17m_rootIsSingleton', value,
+    )
+
+  @m_scopesById.SET
+  def _setM_scopesById(self, value: QQmlJSScopesById) -> None:
+    """
+    Writes Qt's data member 'QQmlJSScopesById
+    QQmlJSImportVisitor::m_scopesById'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlJSScopesById
+    if not isinstance(value, QQmlJSScopesById):
+      raise TypeException('m_scopesById', value, QQmlJSScopesById)
+    #  writes the data member QQmlJSScopesById
+    #      QQmlJSImportVisitor::m_scopesById
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor12m_scopesById',
+        self._valueOf(value),
+    )
+
+  @m_rootScopeImports.SET
+  def _setM_rootScopeImports(
+      self,
+      value: QQmlJSImporter.ImportedTypes,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlJSImporter::ImportedTypes
+    QQmlJSImportVisitor::m_rootScopeImports'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJSImporter.ImportedTypes):
+      raise TypeException(
+          'm_rootScopeImports', value, QQmlJSImporter.ImportedTypes)
+    #  writes the data member QQmlJSImporter::ImportedTypes
+    #      QQmlJSImportVisitor::m_rootScopeImports
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor18m_rootScopeImports',
+        self._valueOf(value),
+    )
+
+  @m_bindings.SET
+  def _setM_bindings(self, value: QList[UnfinishedBinding]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJSImportVisitor::UnfinishedBinding>
+    QQmlJSImportVisitor::m_bindings'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSImportVisitor.UnfinishedBinding](value)
+    if not isinstance(value, QList[QQmlJSImportVisitor.UnfinishedBinding]):
+      raise TypeException(
+          'm_bindings', value, QList[QQmlJSImportVisitor.UnfinishedBinding])
+    #  writes the data member QList<UnfinishedBinding>
+    #      QQmlJSImportVisitor::m_bindings
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor10m_bindings', self._valueOf(value),
+    )
+
+  @m_thisScriptBindingIsJavaScript.SET
+  def _setM_thisScriptBindingIsJavaScript(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlJSImportVisitor::m_thisScriptBindingIsJavaScript'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_thisScriptBindingIsJavaScript', value, bool)
+    #  writes the data member bool
+    #      QQmlJSImportVisitor::m_thisScriptBindingIsJavaScript
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor31m_thisScriptBindingIsJavaScript',
+        value,
+    )
+
+  @m_pendingMethodAnnotations.SET
+  def _setM_pendingMethodAnnotations(
+      self,
+      value: QList[QQmlJSAnnotation],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJSAnnotation>
+    QQmlJSImportVisitor::m_pendingMethodAnnotations'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSAnnotation
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSAnnotation](value)
+    if not isinstance(value, QList[QQmlJSAnnotation]):
+      raise TypeException(
+          'm_pendingMethodAnnotations', value, QList[QQmlJSAnnotation])
+    #  writes the data member QList<QQmlJSAnnotation>
+    #      QQmlJSImportVisitor::m_pendingMethodAnnotations
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor26m_pendingMethodAnnotations',
+        self._valueOf(value),
+    )
+
+  @m_pendingSignalHandler.SET
+  def _setM_pendingSignalHandler(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSImportVisitor::m_pendingSignalHandler'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException(
+          'm_pendingSignalHandler', value, QQmlJS.SourceLocation)
+    #  writes the data member QQmlJS::SourceLocation
+    #      QQmlJSImportVisitor::m_pendingSignalHandler
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor22m_pendingSignalHandler',
+        self._valueOf(value),
+    )
+
+  @m_seenModuleQualifiers.SET
+  def _setM_seenModuleQualifiers(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQmlJSImportVisitor::m_seenModuleQualifiers'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_seenModuleQualifiers', value, QStringList)
+    #  writes the data member QStringList
+    #      QQmlJSImportVisitor::m_seenModuleQualifiers
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor22m_seenModuleQualifiers',
+        self._valueOf(value),
+    )
 
   def setAllBindings(self) -> None:
     """
@@ -2368,6 +2882,48 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
         self._addressOf(fexpr),
     )
 
+  @overload(
+      str, QList[WAIT['QQmlJS.DiagnosticMessage']],
+      WAIT['QQmlJS.SourceLocation'],
+  )
+  def processImportWarnings(
+      self,
+      what: str,
+      warnings: QList[QQmlJS.DiagnosticMessage],
+      srcLocation: QQmlJS.SourceLocation,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlJSImportVisitor::processImportWarnings(const QString
+    &what, const QList<QQmlJS::DiagnosticMessage> &warnings, const
+    QQmlJS::SourceLocation &srcLocation)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsimportvisitor.html#processImportWarnings
+
+    Parameters
+    ----------
+
+    what : str
+      Passed on as it is: a QString is made of it for the call.
+
+    warnings : QList[QQmlJS.DiagnosticMessage]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    srcLocation : QQmlJS.SourceLocation
+      Passed on as a value: Qt reads the C++ QQmlJS::SourceLocation, which
+      stays Python's own.
+    """
+    #  void QQmlJSImportVisitor::processImportWarnings(const QString &what,
+    #      const QList<QQmlJS::DiagnosticMessage> &warnings, const
+    #      QQmlJS::SourceLocation &srcLocation)
+    self.uglySide.call(
+        'ritual_ZN19QQmlJSImportVisitor21processImportWarningsERK7QStringRK'
+        '5QListIN6QQmlJS17DiagnosticMessageEERKNS4_14SourceLocationE',
+        what, self._valueOf(warnings), self._valueOf(srcLocation),
+    )
+
   @overload(str, WAIT['QQmlJS.SourceLocation'], bool)
   def addImportWithLocation(
       self,
@@ -2474,6 +3030,94 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
         'RK7QStringRKN6QQmlJS14SourceLocationE',
         type.value, name, self._valueOf(location),
     )
+
+  @overload(str, str, WAIT['QQmlJS.SourceLocation'])
+  def importFromHost(
+      self,
+      path: str,
+      prefix: str,
+      location: QQmlJS.SourceLocation,
+  ) -> QList[QQmlJS.DiagnosticMessage]:
+    """
+    Calls Qt's 'QList<QQmlJS::DiagnosticMessage>
+    QQmlJSImportVisitor::importFromHost(const QString &path, const QString
+    &prefix, const QQmlJS::SourceLocation &location)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsimportvisitor.html#importFromHost
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    prefix : str
+      Passed on as it is: a QString is made of it for the call.
+
+    location : QQmlJS.SourceLocation
+      Passed on as a value: Qt reads the C++ QQmlJS::SourceLocation, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    QList[QQmlJS.DiagnosticMessage]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QQmlJS::DiagnosticMessage>
+    #      QQmlJSImportVisitor::importFromHost(const QString &path, const
+    #      QString &prefix, const QQmlJS::SourceLocation &location)
+    address = self.uglySide.call(
+        'ritual_ZN19QQmlJSImportVisitor14importFromHostERK7QStringS2_RKN6QQ'
+        'mlJS14SourceLocationE',
+        path, prefix, self._valueOf(location),
+    )
+    return QList[QQmlJS.DiagnosticMessage]._cuteOwning(address)
+
+  @overload(str, str, WAIT['QQmlJS.SourceLocation'])
+  def importFromQrc(
+      self,
+      path: str,
+      prefix: str,
+      location: QQmlJS.SourceLocation,
+  ) -> QList[QQmlJS.DiagnosticMessage]:
+    """
+    Calls Qt's 'QList<QQmlJS::DiagnosticMessage>
+    QQmlJSImportVisitor::importFromQrc(const QString &path, const QString
+    &prefix, const QQmlJS::SourceLocation &location)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsimportvisitor.html#importFromQrc
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    prefix : str
+      Passed on as it is: a QString is made of it for the call.
+
+    location : QQmlJS.SourceLocation
+      Passed on as a value: Qt reads the C++ QQmlJS::SourceLocation, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    QList[QQmlJS.DiagnosticMessage]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QQmlJS::DiagnosticMessage>
+    #      QQmlJSImportVisitor::importFromQrc(const QString &path, const
+    #      QString &prefix, const QQmlJS::SourceLocation &location)
+    address = self.uglySide.call(
+        'ritual_ZN19QQmlJSImportVisitor13importFromQrcERK7QStringS2_RKN6QQm'
+        'lJS14SourceLocationE',
+        path, prefix, self._valueOf(location),
+    )
+    return QList[QQmlJS.DiagnosticMessage]._cuteOwning(address)
 
   @staticmethod
   def addFunctionOrExpression(*__, **_) -> Never:
@@ -2589,36 +3233,6 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
         "and no single function.")
 
   @staticmethod
-  def importFromHost(*__, **_) -> Never:
-    """
-    Qt's 'QList<QQmlJS::DiagnosticMessage>
-    QQmlJSImportVisitor::importFromHost(const QString &path, const QString
-    &prefix, const QQmlJS::SourceLocation &location)': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImportVisitor.importFromHost' has no cute function yet. "
-        "Qt's 'QList<QQmlJS::DiagnosticMessage> "
-        "QQmlJSImportVisitor::importFromHost(const QString &path, const "
-        "QString &prefix, const QQmlJS::SourceLocation &location)': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def importFromQrc(*__, **_) -> Never:
-    """
-    Qt's 'QList<QQmlJS::DiagnosticMessage>
-    QQmlJSImportVisitor::importFromQrc(const QString &path, const QString
-    &prefix, const QQmlJS::SourceLocation &location)': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImportVisitor.importFromQrc' has no cute function yet. Qt's "
-        "'QList<QQmlJS::DiagnosticMessage> "
-        "QQmlJSImportVisitor::importFromQrc(const QString &path, const "
-        "QString &prefix, const QQmlJS::SourceLocation &location)': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
   def knownUnresolvedTypes(*__, **_) -> Never:
     """
     Qt's 'QDuplicateTracker<QQmlJSScope::ConstPtr>
@@ -2650,21 +3264,6 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
         "QQmlJS::AST::UiPublicMember *associatedPropertyDefinition)': gives "
         "the enum 'QQmlJSImportVisitor::BindingExpressionParseResult', "
         "whose class cannot be named here.")
-
-  @staticmethod
-  def processImportWarnings(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSImportVisitor::processImportWarnings(const QString
-    &what, const QList<QQmlJS::DiagnosticMessage> &warnings, const
-    QQmlJS::SourceLocation &srcLocation)': names
-    'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImportVisitor.processImportWarnings' has no cute function "
-        "yet. Qt's 'void QQmlJSImportVisitor::processImportWarnings(const "
-        "QString &what, const QList<QQmlJS::DiagnosticMessage> &warnings, "
-        "const QQmlJS::SourceLocation &srcLocation)': names "
-        "'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.")
 
   @staticmethod
   def qmlTypes(*__, **_) -> Never:

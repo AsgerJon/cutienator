@@ -25,6 +25,24 @@
     ],
     "ritual_ZN23QMediaFrameInputPrivate31updateCaptureSessionConnectionsEP20QMediaCaptureSessionS1_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_23QMediaFrameInputPrivate16m_captureSession": [
+      "address", "address"
+    ],
+    "ritual_set_23QMediaFrameInputPrivate16m_captureSession": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QMediaFrameInputPrivate19m_canSendMediaFrame": [
+      "bool", "address"
+    ],
+    "ritual_set_23QMediaFrameInputPrivate19m_canSendMediaFrame": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QMediaFrameInputPrivate29m_postponeReadyToSendCheckRun": [
+      "bool", "address"
+    ],
+    "ritual_set_23QMediaFrameInputPrivate29m_postponeReadyToSendCheckRun": [
+      "nothing", "address", "bool"
     ]
   }
 }

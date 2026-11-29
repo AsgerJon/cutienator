@@ -7,6 +7,34 @@
   "sigils": {
     "ritual_ZN26QQStyleKitPropertyResolver15PropertyPathIdsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QQStyleKitPropertyResolver15PropertyPathIdsC1Ev": ["address"],
+    "ritual_ZN26QQStyleKitPropertyResolver15PropertyPathIdsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_26QQStyleKitPropertyResolver15PropertyPathIds8property": [
+      "address", "address"
+    ],
+    "ritual_set_26QQStyleKitPropertyResolver15PropertyPathIds8property": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQStyleKitPropertyResolver15PropertyPathIds11alternative": [
+      "address", "address"
+    ],
+    "ritual_set_26QQStyleKitPropertyResolver15PropertyPathIds11alternative": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQStyleKitPropertyResolver15PropertyPathIds15subTypeProperty": [
+      "address", "address"
+    ],
+    "ritual_set_26QQStyleKitPropertyResolver15PropertyPathIds15subTypeProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQStyleKitPropertyResolver15PropertyPathIds18subTypeAlternative": [
+      "address", "address"
+    ],
+    "ritual_set_26QQStyleKitPropertyResolver15PropertyPathIds18subTypeAlternative": [
+      "nothing", "address", "address"
     ]
   }
 }

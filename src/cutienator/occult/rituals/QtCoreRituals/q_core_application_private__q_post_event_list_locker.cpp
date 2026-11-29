@@ -18,3 +18,34 @@ void ritual_ZN23QCoreApplicationPrivate20QPostEventListLocker6unlockEv(
 }
 
 #endif  // !defined(QT_NO_QOBJECT)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_QOBJECT)
+
+//  QCoreApplicationPrivate::QPostEventListLocker::QPostEventListLocker()
+extern "C" Q_DECL_EXPORT
+QCoreApplicationPrivate::QPostEventListLocker *ritual_ZN23QCoreApplicationPrivate20QPostEventListLockerC1Ev() {
+  return new QCoreApplicationPrivate::QPostEventListLocker();
+}
+
+//  reads the data member QThreadData *
+//      QCoreApplicationPrivate::QPostEventListLocker::threadData
+extern "C" Q_DECL_EXPORT
+QThreadData *ritual_get_23QCoreApplicationPrivate20QPostEventListLocker10threadData(
+    QCoreApplicationPrivate::QPostEventListLocker *self) {
+  return self->threadData;
+}
+
+//  writes the data member QThreadData *
+//      QCoreApplicationPrivate::QPostEventListLocker::threadData
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCoreApplicationPrivate20QPostEventListLocker10threadData(
+    QCoreApplicationPrivate::QPostEventListLocker *self,
+    QThreadData *value) {
+  self->threadData = value;
+}
+
+#endif  // !defined(QT_NO_QOBJECT)

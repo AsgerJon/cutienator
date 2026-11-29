@@ -18,3 +18,96 @@ void ritual_ZN19QQuickGraphsSurface9ChangeRowD1Ev(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+#include <QtCore/qlist.h>
+
+//  QQuickGraphsSurface::ChangeRow::ChangeRow()
+extern "C" Q_DECL_EXPORT
+QQuickGraphsSurface::ChangeRow *ritual_ZN19QQuickGraphsSurface9ChangeRowC1Ev() {
+  return new QQuickGraphsSurface::ChangeRow();
+}
+
+//  QQuickGraphsSurface::ChangeRow::ChangeRow(const
+//      QQuickGraphsSurface::ChangeRow &other)
+extern "C" Q_DECL_EXPORT
+QQuickGraphsSurface::ChangeRow *ritual_ZN19QQuickGraphsSurface9ChangeRowC1ERKS0_(
+    const QQuickGraphsSurface::ChangeRow *other) {
+  return new QQuickGraphsSurface::ChangeRow(*other);
+}
+
+//  reads the data member QSurface3DSeries *
+//      QQuickGraphsSurface::ChangeRow::series
+extern "C" Q_DECL_EXPORT
+QSurface3DSeries *ritual_get_19QQuickGraphsSurface9ChangeRow6series(
+    QQuickGraphsSurface::ChangeRow *self) {
+  return self->series;
+}
+
+//  writes the data member QSurface3DSeries *
+//      QQuickGraphsSurface::ChangeRow::series
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface9ChangeRow6series(
+    QQuickGraphsSurface::ChangeRow *self,
+    QSurface3DSeries *value) {
+  self->series = value;
+}
+
+//  reads the data member qsizetype QQuickGraphsSurface::ChangeRow::row
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_19QQuickGraphsSurface9ChangeRow3row(
+    QQuickGraphsSurface::ChangeRow *self) {
+  return self->row;
+}
+
+//  writes the data member qsizetype QQuickGraphsSurface::ChangeRow::row
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface9ChangeRow3row(
+    QQuickGraphsSurface::ChangeRow *self,
+    qsizetype value) {
+  self->row = value;
+}
+
+//  QList<QQuickGraphsSurface::ChangeRow>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsSurface::ChangeRow> *ritual_list_make_QQuickGraphsSurface__ChangeRow() {
+  return new QList<QQuickGraphsSurface::ChangeRow>();
+}
+
+//  void QList<QQuickGraphsSurface::ChangeRow>::append(const
+//      QQuickGraphsSurface::ChangeRow &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickGraphsSurface__ChangeRow(
+    QList<QQuickGraphsSurface::ChangeRow> *self,
+    const QQuickGraphsSurface::ChangeRow *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickGraphsSurface::ChangeRow>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickGraphsSurface__ChangeRow(
+    const QList<QQuickGraphsSurface::ChangeRow> *self) {
+  return self->size();
+}
+
+//  const QQuickGraphsSurface::ChangeRow
+//      &QList<QQuickGraphsSurface::ChangeRow>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickGraphsSurface::ChangeRow *ritual_list_at_QQuickGraphsSurface__ChangeRow(
+    const QList<QQuickGraphsSurface::ChangeRow> *self,
+    long long index) {
+  return new QQuickGraphsSurface::ChangeRow(self->at(index));
+}
+
+//  QList<QQuickGraphsSurface::ChangeRow>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickGraphsSurface__ChangeRow(
+    QList<QQuickGraphsSurface::ChangeRow> *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))

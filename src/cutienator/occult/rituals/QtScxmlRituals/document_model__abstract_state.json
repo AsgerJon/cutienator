@@ -13,6 +13,24 @@
     ],
     "ritual_own_ZN13DocumentModel13AbstractState15asAbstractStateEv": [
       "address", "address"
+    ],
+    "ritual_ZN13DocumentModel13AbstractStateC1Ev": ["address"],
+    "ritual_get_13DocumentModel13AbstractState2id": ["text", "address"],
+    "ritual_set_13DocumentModel13AbstractState2id": [
+      "nothing", "address", "text"
+    ],
+    "ritual_list_make_DocumentModel__AbstractState_ptr": ["address"],
+    "ritual_list_add_DocumentModel__AbstractState_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_DocumentModel__AbstractState_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_DocumentModel__AbstractState_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_DocumentModel__AbstractState_ptr": [
+      "nothing", "address"
     ]
   }
 }

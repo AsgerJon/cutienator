@@ -55,6 +55,9 @@ class QCommandLineParser(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QCommandLineParser::~QCommandLineParser()': the destructor: Python
     never removes a C++ QCommandLineParser.
+  - Qt's 'reads the data member QCommandLineParserPrivate *const
+    QCommandLineParser::d': gives 'QCommandLineParserPrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------

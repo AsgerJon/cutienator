@@ -329,3 +329,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QTextTableCellFormatD1Ev(QTextTableCellFormat *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextTableCellFormat::QTextTableCellFormat(const QTextTableCellFormat
+//      &other)
+extern "C" Q_DECL_EXPORT
+QTextTableCellFormat *ritual_ZN20QTextTableCellFormatC1ERKS_(
+    const QTextTableCellFormat *other) {
+  return new QTextTableCellFormat(*other);
+}

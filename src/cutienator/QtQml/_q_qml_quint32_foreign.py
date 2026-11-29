@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQmlQuint32Foreign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QQmlQuint32Foreign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlQuint32Foreign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QQmlQuint32Foreign yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,7 +47,7 @@ class QQmlQuint32Foreign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -100,9 +104,59 @@ class QQmlQuint32Foreign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlQuint32Foreign:
+    """
+    Gives a new QQmlQuint32Foreign made by Qt's copy constructor: a C++
+    QQmlQuint32Foreign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlQuint32Foreign(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlQuint32Foreign:
+    """As '__copy__': C++ copies a QQmlQuint32Foreign whole."""
+    return QQmlQuint32Foreign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlQuint32Foreign::QQmlQuint32Foreign()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlquint32foreign.html#QQmlQuint32Foreign
+    """
+    #  QQmlQuint32Foreign::QQmlQuint32Foreign()
+    self._noteCreation(QQmlQuint32Foreign, lambda: Rituals.call(
+        'ritual_ZN18QQmlQuint32ForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlQuint32Foreign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlQuint32Foreign::QQmlQuint32Foreign(const QQmlQuint32Foreign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlquint32foreign.html#QQmlQuint32Foreign
+
+    Parameters
+    ----------
+
+    other : QQmlQuint32Foreign
+      Passed on as a value: Qt reads the C++ QQmlQuint32Foreign, which stays
+      Python's own.
+    """
+    #  QQmlQuint32Foreign::QQmlQuint32Foreign(const QQmlQuint32Foreign
+    #      &other)
+    self._noteCreation(QQmlQuint32Foreign, lambda: Rituals.call(
+        'ritual_ZN18QQmlQuint32ForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -11,6 +11,42 @@
     "ritual_ZNK15QtParseTemporal14ParsedTemporal4timeE5QTime": [
       "address", "address", "address"
     ],
-    "ritual_ZN15QtParseTemporal14ParsedTemporalD1Ev": ["nothing", "address"]
+    "ritual_ZN15QtParseTemporal14ParsedTemporalD1Ev": ["nothing", "address"],
+    "ritual_ZN15QtParseTemporal14ParsedTemporalC1Ev": ["address"],
+    "ritual_ZN15QtParseTemporal14ParsedTemporalC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_15QtParseTemporal14ParsedTemporal6millis": ["int", "address"],
+    "ritual_set_15QtParseTemporal14ParsedTemporal6millis": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QtParseTemporal14ParsedTemporal6second": ["int", "address"],
+    "ritual_set_15QtParseTemporal14ParsedTemporal6second": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QtParseTemporal14ParsedTemporal6minute": ["int", "address"],
+    "ritual_set_15QtParseTemporal14ParsedTemporal6minute": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QtParseTemporal14ParsedTemporal4hour": ["int", "address"],
+    "ritual_set_15QtParseTemporal14ParsedTemporal4hour": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QtParseTemporal14ParsedTemporal9dayOfWeek": [
+      "int", "address"
+    ],
+    "ritual_set_15QtParseTemporal14ParsedTemporal9dayOfWeek": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QtParseTemporal14ParsedTemporal10dayOfMonth": [
+      "int", "address"
+    ],
+    "ritual_set_15QtParseTemporal14ParsedTemporal10dayOfMonth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QtParseTemporal14ParsedTemporal5month": ["int", "address"],
+    "ritual_set_15QtParseTemporal14ParsedTemporal5month": [
+      "nothing", "address", "int"
+    ]
   }
 }

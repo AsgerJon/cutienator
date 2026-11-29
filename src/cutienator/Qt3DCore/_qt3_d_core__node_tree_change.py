@@ -14,9 +14,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class NodeTreeChange(CuteMixin, metaclass=MetaCute):
@@ -31,8 +44,10 @@ class NodeTreeChange(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DCore::NodeTreeChange yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's Qt3DCore::NodeTreeChange yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DCore::NodeTreeChange that Python can read are attributes, 4 in all:
+  'id', 'metaObj', 'type', 'node'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +105,15 @@ class NodeTreeChange(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::NodeTreeChange, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  id = Field()
+  metaObj = Field()
+  type = Field()
+  node = Field()
 
   #  Virtual Variables
 
@@ -97,9 +121,117 @@ class NodeTreeChange(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @id.GET
+  def _getId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId Qt3DCore::NodeTreeChange::id'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DCore::NodeTreeChange. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId Qt3DCore::NodeTreeChange::id
+    address = self.uglySide.call('ritual_get_8Qt3DCore14NodeTreeChange2id')
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @metaObj.GET
+  def _getMetaObj(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject *
+    Qt3DCore::NodeTreeChange::metaObj'.
+    """
+    #  reads the data member const QMetaObject *
+    #      Qt3DCore::NodeTreeChange::metaObj
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore14NodeTreeChange7metaObj',
+    )
+    from ..QtCore import QMetaObject
+    return QMetaObject._cuteAt(address)
+
+  @type.GET
+  def _getType(self) -> NodeTreeChangeType:
+    """
+    Reads Qt's data member 'Qt3DCore::NodeTreeChange::NodeTreeChangeType
+    Qt3DCore::NodeTreeChange::type'.
+    """
+    #  reads the data member NodeTreeChangeType
+    #      Qt3DCore::NodeTreeChange::type
+    return NodeTreeChange.NodeTreeChangeType(self.uglySide.call(
+        'ritual_get_8Qt3DCore14NodeTreeChange4type',
+    ))
+
+  @node.GET
+  def _getNode(self) -> Optional[Qt3DCore.QNode]:
+    """
+    Reads Qt's data member 'Qt3DCore::QNode *
+    Qt3DCore::NodeTreeChange::node'.
+    """
+    #  reads the data member Qt3DCore::QNode * Qt3DCore::NodeTreeChange::node
+    address = self.uglySide.call('ritual_get_8Qt3DCore14NodeTreeChange4node')
+    return Qt3DCore.QNode._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @id.SET
+  def _setId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId Qt3DCore::NodeTreeChange::id'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('id', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId Qt3DCore::NodeTreeChange::id
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore14NodeTreeChange2id', self._valueOf(value),
+    )
+
+  @metaObj.SET
+  def _setMetaObj(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject *
+    Qt3DCore::NodeTreeChange::metaObj'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaObject
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('metaObj', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject *
+    #      Qt3DCore::NodeTreeChange::metaObj
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore14NodeTreeChange7metaObj',
+        self._addressOf(value, 'QMetaObject'),
+    )
+
+  @type.SET
+  def _setType(self, value: NodeTreeChangeType) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::NodeTreeChange::NodeTreeChangeType
+    Qt3DCore::NodeTreeChange::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, NodeTreeChange.NodeTreeChangeType):
+      raise TypeException('type', value, NodeTreeChange.NodeTreeChangeType)
+    #  writes the data member NodeTreeChangeType
+    #      Qt3DCore::NodeTreeChange::type
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore14NodeTreeChange4type', value.value,
+    )
+
+  @node.SET
+  def _setNode(self, value: Qt3DCore.QNode) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNode *
+    Qt3DCore::NodeTreeChange::node'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QNode, NoneType)):
+      raise TypeException('node', value, Qt3DCore.QNode, NoneType)
+    #  writes the data member Qt3DCore::QNode *
+    #      Qt3DCore::NodeTreeChange::node
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore14NodeTreeChange4node', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,9 +241,59 @@ class NodeTreeChange(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> NodeTreeChange:
+    """
+    Gives a new Qt3DCore::NodeTreeChange made by Qt's copy constructor: a C++
+    Qt3DCore::NodeTreeChange of its own, which Python owns, holding what this
+    one holds.
+    """
+    return NodeTreeChange(self)
+
+  def __deepcopy__(self, memo: dict) -> NodeTreeChange:
+    """As '__copy__': C++ copies a Qt3DCore::NodeTreeChange whole."""
+    return NodeTreeChange(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::NodeTreeChange::NodeTreeChange()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-nodetreechange.html#NodeTreeChange
+    """
+    #  Qt3DCore::NodeTreeChange::NodeTreeChange()
+    self._noteCreation(NodeTreeChange, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore14NodeTreeChangeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: NodeTreeChange) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::NodeTreeChange::NodeTreeChange(const Qt3DCore::NodeTreeChange
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-nodetreechange.html#NodeTreeChange
+
+    Parameters
+    ----------
+
+    other : NodeTreeChange
+      Passed on as a value: Qt reads the C++ Qt3DCore::NodeTreeChange, which
+      stays Python's own.
+    """
+    #  Qt3DCore::NodeTreeChange::NodeTreeChange(const
+    #      Qt3DCore::NodeTreeChange &other)
+    self._noteCreation(NodeTreeChange, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore14NodeTreeChangeC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,3 +314,17 @@ class NodeTreeChange(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<Qt3DCore::NodeTreeChange>': the list of
+#  Qt3DCore::NodeTreeChange, which 'QList[NodeTreeChange]' gives. It is made
+#  here, so that there is one as soon as there can be a
+#  Qt3DCore::NodeTreeChange.
+QList.createKind(
+    NodeTreeChange, 'value',
+    make='ritual_list_make_Qt3DCore__NodeTreeChange',
+    add='ritual_list_add_Qt3DCore__NodeTreeChange',
+    size='ritual_list_size_Qt3DCore__NodeTreeChange',
+    at='ritual_list_at_Qt3DCore__NodeTreeChange',
+    drop='ritual_list_drop_Qt3DCore__NodeTreeChange',
+)

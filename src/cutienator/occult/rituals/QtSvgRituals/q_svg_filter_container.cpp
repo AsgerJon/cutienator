@@ -197,3 +197,70 @@ QSvgNode::Type ritual_own_ZNK19QSvgFilterContainer4typeEv(
     const QSvgFilterContainer *self) {
   return self->QSvgFilterContainer::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSvgRectF QSvgFilterContainer::m_rect
+extern "C" Q_DECL_EXPORT
+QSvgRectF *ritual_get_19QSvgFilterContainer6m_rect(
+    QSvgFilterContainer *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QSvgRectF QSvgFilterContainer::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSvgFilterContainer6m_rect(
+    QSvgFilterContainer *self,
+    const QSvgRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QtSvg::UnitTypes QSvgFilterContainer::m_filterUnits
+extern "C" Q_DECL_EXPORT
+QtSvg::UnitTypes ritual_get_19QSvgFilterContainer13m_filterUnits(
+    QSvgFilterContainer *self) {
+  return self->m_filterUnits;
+}
+
+//  writes the data member QtSvg::UnitTypes
+//      QSvgFilterContainer::m_filterUnits
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSvgFilterContainer13m_filterUnits(
+    QSvgFilterContainer *self,
+    QtSvg::UnitTypes value) {
+  self->m_filterUnits = value;
+}
+
+//  reads the data member QtSvg::UnitTypes
+//      QSvgFilterContainer::m_primitiveUnits
+extern "C" Q_DECL_EXPORT
+QtSvg::UnitTypes ritual_get_19QSvgFilterContainer16m_primitiveUnits(
+    QSvgFilterContainer *self) {
+  return self->m_primitiveUnits;
+}
+
+//  writes the data member QtSvg::UnitTypes
+//      QSvgFilterContainer::m_primitiveUnits
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSvgFilterContainer16m_primitiveUnits(
+    QSvgFilterContainer *self,
+    QtSvg::UnitTypes value) {
+  self->m_primitiveUnits = value;
+}
+
+//  reads the data member bool QSvgFilterContainer::m_supported
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSvgFilterContainer11m_supported(
+    QSvgFilterContainer *self) {
+  return self->m_supported;
+}
+
+//  writes the data member bool QSvgFilterContainer::m_supported
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSvgFilterContainer11m_supported(
+    QSvgFilterContainer *self,
+    bool value) {
+  self->m_supported = value;
+}

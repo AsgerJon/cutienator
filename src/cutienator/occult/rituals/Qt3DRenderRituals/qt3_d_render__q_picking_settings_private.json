@@ -8,6 +8,30 @@
     "ritual_ZN10Qt3DRender23QPickingSettingsPrivateC1Ev": ["address"],
     "ritual_take_Qt3DRender_QPickingSettingsPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender23QPickingSettingsPrivate12m_pickMethod": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QPickingSettingsPrivate12m_pickMethod": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QPickingSettingsPrivate16m_pickResultMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QPickingSettingsPrivate16m_pickResultMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QPickingSettingsPrivate28m_faceOrientationPickingMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QPickingSettingsPrivate28m_faceOrientationPickingMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QPickingSettingsPrivate21m_worldSpaceTolerance": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender23QPickingSettingsPrivate21m_worldSpaceTolerance": [
+      "nothing", "address", "float"
     ]
   }
 }

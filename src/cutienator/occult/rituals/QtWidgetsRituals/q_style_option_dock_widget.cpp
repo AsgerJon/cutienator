@@ -36,3 +36,84 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QStyleOptionDockWidgetD1Ev(QStyleOptionDockWidget *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QString QStyleOptionDockWidget::title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QStyleOptionDockWidget5title(
+    QStyleOptionDockWidget *self) {
+  return new QString(self->title);
+}
+
+//  writes the data member QString QStyleOptionDockWidget::title
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionDockWidget5title(
+    QStyleOptionDockWidget *self,
+    const QString *value) {
+  self->title = *value;
+}
+
+//  reads the data member bool QStyleOptionDockWidget::closable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QStyleOptionDockWidget8closable(
+    QStyleOptionDockWidget *self) {
+  return self->closable;
+}
+
+//  writes the data member bool QStyleOptionDockWidget::closable
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionDockWidget8closable(
+    QStyleOptionDockWidget *self,
+    bool value) {
+  self->closable = value;
+}
+
+//  reads the data member bool QStyleOptionDockWidget::movable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QStyleOptionDockWidget7movable(
+    QStyleOptionDockWidget *self) {
+  return self->movable;
+}
+
+//  writes the data member bool QStyleOptionDockWidget::movable
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionDockWidget7movable(
+    QStyleOptionDockWidget *self,
+    bool value) {
+  self->movable = value;
+}
+
+//  reads the data member bool QStyleOptionDockWidget::floatable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QStyleOptionDockWidget9floatable(
+    QStyleOptionDockWidget *self) {
+  return self->floatable;
+}
+
+//  writes the data member bool QStyleOptionDockWidget::floatable
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionDockWidget9floatable(
+    QStyleOptionDockWidget *self,
+    bool value) {
+  self->floatable = value;
+}
+
+//  reads the data member bool QStyleOptionDockWidget::verticalTitleBar
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QStyleOptionDockWidget16verticalTitleBar(
+    QStyleOptionDockWidget *self) {
+  return self->verticalTitleBar;
+}
+
+//  writes the data member bool QStyleOptionDockWidget::verticalTitleBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionDockWidget16verticalTitleBar(
+    QStyleOptionDockWidget *self,
+    bool value) {
+  self->verticalTitleBar = value;
+}

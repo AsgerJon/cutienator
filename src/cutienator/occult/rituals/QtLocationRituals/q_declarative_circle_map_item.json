@@ -99,6 +99,20 @@
     ],
     "ritual_own_ZN25QDeclarativeCircleMapItem20afterViewportChangedERK26QGeoMapViewportChangeEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_25QDeclarativeCircleMapItem8m_circle": ["address", "address"],
+    "ritual_set_25QDeclarativeCircleMapItem8m_circle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QDeclarativeCircleMapItem7m_color": ["address", "address"],
+    "ritual_set_25QDeclarativeCircleMapItem7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QDeclarativeCircleMapItem18m_updatingGeometry": [
+      "bool", "address"
+    ],
+    "ritual_set_25QDeclarativeCircleMapItem18m_updatingGeometry": [
+      "nothing", "address", "bool"
     ]
   }
 }

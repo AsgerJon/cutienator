@@ -38,6 +38,12 @@
     "ritual_ZNK24QHttpServerRequestFilter19maxRequestPerPeriodEv": [
       "unsigned int", "address"
     ],
-    "ritual_ZN24QHttpServerRequestFilterD1Ev": ["nothing", "address"]
+    "ritual_ZN24QHttpServerRequestFilterD1Ev": ["nothing", "address"],
+    "ritual_ZN24QHttpServerRequestFilterC1Ev": ["address"],
+    "ritual_ZN24QHttpServerRequestFilterC1ERKS_": ["address", "address"],
+    "ritual_get_24QHttpServerRequestFilter8m_config": ["address", "address"],
+    "ritual_set_24QHttpServerRequestFilter8m_config": [
+      "nothing", "address", "address"
+    ]
   }
 }

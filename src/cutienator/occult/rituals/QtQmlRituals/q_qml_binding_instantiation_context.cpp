@@ -131,3 +131,100 @@ void ritual_ZN31QQmlBindingInstantiationContextD1Ev(
     QQmlBindingInstantiationContext *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlBindingInstantiationContext::QQmlBindingInstantiationContext(const
+//      QQmlBindingInstantiationContext &other)
+extern "C" Q_DECL_EXPORT
+QQmlBindingInstantiationContext *ritual_ZN31QQmlBindingInstantiationContextC1ERKS_(
+    const QQmlBindingInstantiationContext *other) {
+  return new QQmlBindingInstantiationContext(*other);
+}
+
+//  reads the data member int
+//      QQmlBindingInstantiationContext::referencingObjectIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_31QQmlBindingInstantiationContext22referencingObjectIndex(
+    QQmlBindingInstantiationContext *self) {
+  return self->referencingObjectIndex;
+}
+
+//  writes the data member int
+//      QQmlBindingInstantiationContext::referencingObjectIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlBindingInstantiationContext22referencingObjectIndex(
+    QQmlBindingInstantiationContext *self,
+    int value) {
+  self->referencingObjectIndex = value;
+}
+
+//  reads the data member const QV4::CompiledData::Binding *
+//      QQmlBindingInstantiationContext::instantiatingBinding
+extern "C" Q_DECL_EXPORT
+const QV4::CompiledData::Binding *ritual_get_31QQmlBindingInstantiationContext20instantiatingBinding(
+    QQmlBindingInstantiationContext *self) {
+  return self->instantiatingBinding;
+}
+
+//  writes the data member const QV4::CompiledData::Binding *
+//      QQmlBindingInstantiationContext::instantiatingBinding
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlBindingInstantiationContext20instantiatingBinding(
+    QQmlBindingInstantiationContext *self,
+    const QV4::CompiledData::Binding *value) {
+  self->instantiatingBinding = value;
+}
+
+//  reads the data member QString
+//      QQmlBindingInstantiationContext::instantiatingPropertyName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_31QQmlBindingInstantiationContext25instantiatingPropertyName(
+    QQmlBindingInstantiationContext *self) {
+  return new QString(self->instantiatingPropertyName);
+}
+
+//  writes the data member QString
+//      QQmlBindingInstantiationContext::instantiatingPropertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlBindingInstantiationContext25instantiatingPropertyName(
+    QQmlBindingInstantiationContext *self,
+    const QString *value) {
+  self->instantiatingPropertyName = *value;
+}
+
+//  reads the data member QQmlPropertyCache::ConstPtr
+//      QQmlBindingInstantiationContext::referencingObjectPropertyCache
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCache::ConstPtr *ritual_get_31QQmlBindingInstantiationContext30referencingObjectPropertyCache(
+    QQmlBindingInstantiationContext *self) {
+  return &self->referencingObjectPropertyCache;
+}
+
+//  writes the data member QQmlPropertyCache::ConstPtr
+//      QQmlBindingInstantiationContext::referencingObjectPropertyCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlBindingInstantiationContext30referencingObjectPropertyCache(
+    QQmlBindingInstantiationContext *self,
+    const QQmlPropertyCache::ConstPtr *value) {
+  self->referencingObjectPropertyCache = *value;
+}
+
+//  reads the data member const QQmlPropertyData *
+//      QQmlBindingInstantiationContext::instantiatingProperty
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyData *ritual_get_31QQmlBindingInstantiationContext21instantiatingProperty(
+    QQmlBindingInstantiationContext *self) {
+  return self->instantiatingProperty;
+}
+
+//  writes the data member const QQmlPropertyData *
+//      QQmlBindingInstantiationContext::instantiatingProperty
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlBindingInstantiationContext21instantiatingProperty(
+    QQmlBindingInstantiationContext *self,
+    const QQmlPropertyData *value) {
+  self->instantiatingProperty = value;
+}

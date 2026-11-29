@@ -123,3 +123,75 @@ bool ritual_take_QMetalShaderResourceBindings(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+
+//  reads the data member int QMetalShaderResourceBindings::maxBinding
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QMetalShaderResourceBindings10maxBinding(
+    QMetalShaderResourceBindings *self) {
+  return self->maxBinding;
+}
+
+//  writes the data member int QMetalShaderResourceBindings::maxBinding
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QMetalShaderResourceBindings10maxBinding(
+    QMetalShaderResourceBindings *self,
+    int value) {
+  self->maxBinding = value;
+}
+
+//  reads the data member QMetalGraphicsPipeline *
+//      QMetalShaderResourceBindings::lastUsedGraphicsPipeline
+extern "C" Q_DECL_EXPORT
+QMetalGraphicsPipeline *ritual_get_28QMetalShaderResourceBindings24lastUsedGraphicsPipeline(
+    QMetalShaderResourceBindings *self) {
+  return self->lastUsedGraphicsPipeline;
+}
+
+//  writes the data member QMetalGraphicsPipeline *
+//      QMetalShaderResourceBindings::lastUsedGraphicsPipeline
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QMetalShaderResourceBindings24lastUsedGraphicsPipeline(
+    QMetalShaderResourceBindings *self,
+    QMetalGraphicsPipeline *value) {
+  self->lastUsedGraphicsPipeline = value;
+}
+
+//  reads the data member QMetalComputePipeline *
+//      QMetalShaderResourceBindings::lastUsedComputePipeline
+extern "C" Q_DECL_EXPORT
+QMetalComputePipeline *ritual_get_28QMetalShaderResourceBindings23lastUsedComputePipeline(
+    QMetalShaderResourceBindings *self) {
+  return self->lastUsedComputePipeline;
+}
+
+//  writes the data member QMetalComputePipeline *
+//      QMetalShaderResourceBindings::lastUsedComputePipeline
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QMetalShaderResourceBindings23lastUsedComputePipeline(
+    QMetalShaderResourceBindings *self,
+    QMetalComputePipeline *value) {
+  self->lastUsedComputePipeline = value;
+}
+
+//  reads the data member uint QMetalShaderResourceBindings::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_28QMetalShaderResourceBindings10generation(
+    QMetalShaderResourceBindings *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QMetalShaderResourceBindings::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QMetalShaderResourceBindings10generation(
+    QMetalShaderResourceBindings *self,
+    uint value) {
+  self->generation = value;
+}
+
+#endif  // QT_CONFIG(metal)

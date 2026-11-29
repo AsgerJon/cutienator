@@ -8,6 +8,8 @@
     "ritual_ZN20QDebugOverlayForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN20QDebugOverlayForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN20QDebugOverlayForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN20QDebugOverlayForeignC1Ev": ["address"],
+    "ritual_ZN20QDebugOverlayForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -8,6 +8,8 @@
     "ritual_ZN16QGeoShapeForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN16QGeoShapeForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN16QGeoShapeForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN16QGeoShapeForeignC1Ev": ["address"],
+    "ritual_ZN16QGeoShapeForeignC1ERKS_": ["address", "address"]
   }
 }

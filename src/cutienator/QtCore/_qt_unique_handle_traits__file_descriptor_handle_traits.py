@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -37,8 +38,8 @@ class FileDescriptorHandleTraits(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtUniqueHandleTraits::FileDescriptorHandleTraits
   that has a ritual and that Python can call so far, 2 names in all:
-  'invalidValue', 'close'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'invalidValue', 'close'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,9 +147,66 @@ class FileDescriptorHandleTraits(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> FileDescriptorHandleTraits:
+    """
+    Gives a new QtUniqueHandleTraits::FileDescriptorHandleTraits made by Qt's
+    copy constructor: a C++ QtUniqueHandleTraits::FileDescriptorHandleTraits
+    of its own, which Python owns, holding what this one holds.
+    """
+    return FileDescriptorHandleTraits(self)
+
+  def __deepcopy__(self, memo: dict) -> FileDescriptorHandleTraits:
+    """As '__copy__': C++ copies a QtUniqueHandleTraits::FileDescriptorHandleTraits whole."""
+    return FileDescriptorHandleTraits(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtUniqueHandleTraits::FileDescriptorHandleTraits::
+    FileDescriptorHandleTraits()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtuniquehandletraits-filedescriptorhandletraits.html
+    """
+    #  QtUniqueHandleTraits::FileDescriptorHandleTraits::
+    #      FileDescriptorHandleTraits()
+    self._noteCreation(FileDescriptorHandleTraits, lambda: Rituals.call(
+        'ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraitsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: FileDescriptorHandleTraits) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtUniqueHandleTraits::FileDescriptorHandleTraits::
+    FileDescriptorHandleTraits(const
+    QtUniqueHandleTraits::FileDescriptorHandleTraits &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtuniquehandletraits-filedescriptorhandletraits.html
+
+    Parameters
+    ----------
+
+    other : FileDescriptorHandleTraits
+      Passed on as a value: Qt reads the C++
+      QtUniqueHandleTraits::FileDescriptorHandleTraits, which stays Python's
+      own.
+    """
+    #  QtUniqueHandleTraits::FileDescriptorHandleTraits::
+    #      FileDescriptorHandleTraits(const
+    #      QtUniqueHandleTraits::FileDescriptorHandleTraits &other)
+    self._noteCreation(FileDescriptorHandleTraits, lambda: Rituals.call(
+        'ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraitsC1ERKS0'
+        '_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

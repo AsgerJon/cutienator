@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -49,7 +51,11 @@ class QSGTexturePrivate(QObjectPrivate):
   Every function of Qt's QSGTexturePrivate that has a ritual and that Python
   can call so far, 4 names in all: 'q_func', 'get',
   'resetDirtySamplerOptions', 'hasDirtySamplerOptions'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGTexturePrivate that Python can read are attributes, 8 in all:
+  'wrapChanged', 'filteringChanged', 'anisotropyChanged', 'horizontalWrap',
+  'verticalWrap', 'mipmapMode', 'filterMode', 'anisotropyLevel'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,12 +129,97 @@ class QSGTexturePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGTexturePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  wrapChanged = Field()
+  filteringChanged = Field()
+  anisotropyChanged = Field()
+  horizontalWrap = Field()
+  verticalWrap = Field()
+  mipmapMode = Field()
+  filterMode = Field()
+  anisotropyLevel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @wrapChanged.GET
+  def _getWrapChanged(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGTexturePrivate::wrapChanged'.
+    """
+    #  reads the data member uint QSGTexturePrivate::wrapChanged
+    return self.uglySide.call('ritual_get_17QSGTexturePrivate11wrapChanged')
+
+  @filteringChanged.GET
+  def _getFilteringChanged(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGTexturePrivate::filteringChanged'.
+    """
+    #  reads the data member uint QSGTexturePrivate::filteringChanged
+    return self.uglySide.call(
+        'ritual_get_17QSGTexturePrivate16filteringChanged',
+    )
+
+  @anisotropyChanged.GET
+  def _getAnisotropyChanged(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGTexturePrivate::anisotropyChanged'.
+    """
+    #  reads the data member uint QSGTexturePrivate::anisotropyChanged
+    return self.uglySide.call(
+        'ritual_get_17QSGTexturePrivate17anisotropyChanged',
+    )
+
+  @horizontalWrap.GET
+  def _getHorizontalWrap(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGTexturePrivate::horizontalWrap'.
+    """
+    #  reads the data member uint QSGTexturePrivate::horizontalWrap
+    return self.uglySide.call(
+        'ritual_get_17QSGTexturePrivate14horizontalWrap',
+    )
+
+  @verticalWrap.GET
+  def _getVerticalWrap(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGTexturePrivate::verticalWrap'.
+    """
+    #  reads the data member uint QSGTexturePrivate::verticalWrap
+    return self.uglySide.call('ritual_get_17QSGTexturePrivate12verticalWrap')
+
+  @mipmapMode.GET
+  def _getMipmapMode(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGTexturePrivate::mipmapMode'.
+    """
+    #  reads the data member uint QSGTexturePrivate::mipmapMode
+    return self.uglySide.call('ritual_get_17QSGTexturePrivate10mipmapMode')
+
+  @filterMode.GET
+  def _getFilterMode(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGTexturePrivate::filterMode'.
+    """
+    #  reads the data member uint QSGTexturePrivate::filterMode
+    return self.uglySide.call('ritual_get_17QSGTexturePrivate10filterMode')
+
+  @anisotropyLevel.GET
+  def _getAnisotropyLevel(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGTexturePrivate::anisotropyLevel'.
+    """
+    #  reads the data member uint QSGTexturePrivate::anisotropyLevel
+    return self.uglySide.call(
+        'ritual_get_17QSGTexturePrivate15anisotropyLevel',
+    )
 
   def hasDirtySamplerOptions(self) -> bool:
     """
@@ -145,6 +236,102 @@ class QSGTexturePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @wrapChanged.SET
+  def _setWrapChanged(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGTexturePrivate::wrapChanged'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('wrapChanged', value, int)
+    #  writes the data member uint QSGTexturePrivate::wrapChanged
+    self.uglySide.call('ritual_set_17QSGTexturePrivate11wrapChanged', value)
+
+  @filteringChanged.SET
+  def _setFilteringChanged(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGTexturePrivate::filteringChanged'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('filteringChanged', value, int)
+    #  writes the data member uint QSGTexturePrivate::filteringChanged
+    self.uglySide.call(
+        'ritual_set_17QSGTexturePrivate16filteringChanged', value,
+    )
+
+  @anisotropyChanged.SET
+  def _setAnisotropyChanged(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGTexturePrivate::anisotropyChanged'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('anisotropyChanged', value, int)
+    #  writes the data member uint QSGTexturePrivate::anisotropyChanged
+    self.uglySide.call(
+        'ritual_set_17QSGTexturePrivate17anisotropyChanged', value,
+    )
+
+  @horizontalWrap.SET
+  def _setHorizontalWrap(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGTexturePrivate::horizontalWrap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('horizontalWrap', value, int)
+    #  writes the data member uint QSGTexturePrivate::horizontalWrap
+    self.uglySide.call(
+        'ritual_set_17QSGTexturePrivate14horizontalWrap', value,
+    )
+
+  @verticalWrap.SET
+  def _setVerticalWrap(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGTexturePrivate::verticalWrap'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('verticalWrap', value, int)
+    #  writes the data member uint QSGTexturePrivate::verticalWrap
+    self.uglySide.call('ritual_set_17QSGTexturePrivate12verticalWrap', value)
+
+  @mipmapMode.SET
+  def _setMipmapMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGTexturePrivate::mipmapMode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mipmapMode', value, int)
+    #  writes the data member uint QSGTexturePrivate::mipmapMode
+    self.uglySide.call('ritual_set_17QSGTexturePrivate10mipmapMode', value)
+
+  @filterMode.SET
+  def _setFilterMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGTexturePrivate::filterMode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('filterMode', value, int)
+    #  writes the data member uint QSGTexturePrivate::filterMode
+    self.uglySide.call('ritual_set_17QSGTexturePrivate10filterMode', value)
+
+  @anisotropyLevel.SET
+  def _setAnisotropyLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGTexturePrivate::anisotropyLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('anisotropyLevel', value, int)
+    #  writes the data member uint QSGTexturePrivate::anisotropyLevel
+    self.uglySide.call(
+        'ritual_set_17QSGTexturePrivate15anisotropyLevel', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

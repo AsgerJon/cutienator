@@ -42,3 +42,81 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QGeoCachedTileDiskD1Ev(QGeoCachedTileDisk *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtLocation/6.12.0/QtLocation/private/qgeotilespec_p.h>
+#include <QtCore/qstring.h>
+
+//  QGeoCachedTileDisk::QGeoCachedTileDisk()
+extern "C" Q_DECL_EXPORT
+QGeoCachedTileDisk *ritual_ZN18QGeoCachedTileDiskC1Ev() {
+  return new QGeoCachedTileDisk();
+}
+
+//  QGeoCachedTileDisk::QGeoCachedTileDisk(const QGeoCachedTileDisk &other)
+extern "C" Q_DECL_EXPORT
+QGeoCachedTileDisk *ritual_ZN18QGeoCachedTileDiskC1ERKS_(
+    const QGeoCachedTileDisk *other) {
+  return new QGeoCachedTileDisk(*other);
+}
+
+//  reads the data member QGeoTileSpec QGeoCachedTileDisk::spec
+extern "C" Q_DECL_EXPORT
+QGeoTileSpec *ritual_get_18QGeoCachedTileDisk4spec(
+    QGeoCachedTileDisk *self) {
+  return &self->spec;
+}
+
+//  writes the data member QGeoTileSpec QGeoCachedTileDisk::spec
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoCachedTileDisk4spec(
+    QGeoCachedTileDisk *self,
+    const QGeoTileSpec *value) {
+  self->spec = *value;
+}
+
+//  reads the data member QString QGeoCachedTileDisk::filename
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QGeoCachedTileDisk8filename(QGeoCachedTileDisk *self) {
+  return new QString(self->filename);
+}
+
+//  writes the data member QString QGeoCachedTileDisk::filename
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoCachedTileDisk8filename(
+    QGeoCachedTileDisk *self,
+    const QString *value) {
+  self->filename = *value;
+}
+
+//  reads the data member QString QGeoCachedTileDisk::format
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QGeoCachedTileDisk6format(QGeoCachedTileDisk *self) {
+  return new QString(self->format);
+}
+
+//  writes the data member QString QGeoCachedTileDisk::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoCachedTileDisk6format(
+    QGeoCachedTileDisk *self,
+    const QString *value) {
+  self->format = *value;
+}
+
+//  reads the data member QGeoFileTileCache * QGeoCachedTileDisk::cache
+extern "C" Q_DECL_EXPORT
+QGeoFileTileCache *ritual_get_18QGeoCachedTileDisk5cache(
+    QGeoCachedTileDisk *self) {
+  return self->cache;
+}
+
+//  writes the data member QGeoFileTileCache * QGeoCachedTileDisk::cache
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoCachedTileDisk5cache(
+    QGeoCachedTileDisk *self,
+    QGeoFileTileCache *value) {
+  self->cache = value;
+}

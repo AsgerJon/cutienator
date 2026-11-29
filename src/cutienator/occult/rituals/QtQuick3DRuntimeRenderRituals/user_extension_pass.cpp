@@ -101,3 +101,40 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17UserExtensionPassD1Ev(UserExtensionPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrenderextensions.h>
+#include <QtCore/qlist.h>
+
+//  UserExtensionPass::UserExtensionPass()
+extern "C" Q_DECL_EXPORT
+UserExtensionPass *ritual_ZN17UserExtensionPassC1Ev() {
+  return new UserExtensionPass();
+}
+
+//  UserExtensionPass::UserExtensionPass(const UserExtensionPass &other)
+extern "C" Q_DECL_EXPORT
+UserExtensionPass *ritual_ZN17UserExtensionPassC1ERKS_(
+    const UserExtensionPass *other) {
+  return new UserExtensionPass(*other);
+}
+
+//  reads the data member QList<QSSGRenderExtension *>
+//      UserExtensionPass::extensions
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderExtension *> *ritual_get_17UserExtensionPass10extensions(
+    UserExtensionPass *self) {
+  return &self->extensions;
+}
+
+//  writes the data member QList<QSSGRenderExtension *>
+//      UserExtensionPass::extensions
+extern "C" Q_DECL_EXPORT
+void ritual_set_17UserExtensionPass10extensions(
+    UserExtensionPass *self,
+    const QList<QSSGRenderExtension *> *value) {
+  self->extensions = *value;
+}

@@ -174,6 +174,170 @@
     ],
     "ritual_ZN17Scatter3DRenderer30selectionColorToSeriesAndIndexERK9QVector4DRiRP17QAbstract3DSeries": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_get_17Scatter3DRenderer14m_selectedItem": ["address", "address"],
+    "ritual_set_17Scatter3DRenderer14m_selectedItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Scatter3DRenderer14m_updateLabels": ["bool", "address"],
+    "ritual_set_17Scatter3DRenderer14m_updateLabels": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17Scatter3DRenderer11m_dotShader": ["address", "address"],
+    "ritual_set_17Scatter3DRenderer11m_dotShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Scatter3DRenderer19m_dotGradientShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer19m_dotGradientShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Scatter3DRenderer34m_staticSelectedItemGradientShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer34m_staticSelectedItemGradientShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Scatter3DRenderer26m_staticSelectedItemShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer26m_staticSelectedItemShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Scatter3DRenderer13m_pointShader": ["address", "address"],
+    "ritual_set_17Scatter3DRenderer13m_pointShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Scatter3DRenderer13m_depthShader": ["address", "address"],
+    "ritual_set_17Scatter3DRenderer13m_depthShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Scatter3DRenderer17m_selectionShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer17m_selectionShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Scatter3DRenderer18m_backgroundShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer18m_backgroundShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Scatter3DRenderer27m_staticGradientPointShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer27m_staticGradientPointShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Scatter3DRenderer12m_bgrTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer12m_bgrTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17Scatter3DRenderer18m_selectionTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer18m_selectionTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17Scatter3DRenderer18m_depthFrameBuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer18m_depthFrameBuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17Scatter3DRenderer22m_selectionFrameBuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer22m_selectionFrameBuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17Scatter3DRenderer22m_selectionDepthBuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer22m_selectionDepthBuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17Scatter3DRenderer23m_shadowQualityToShader": [
+      "float", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer23m_shadowQualityToShader": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17Scatter3DRenderer25m_shadowQualityMultiplier": [
+      "int", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer25m_shadowQualityMultiplier": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17Scatter3DRenderer8m_scaleX": ["float", "address"],
+    "ritual_set_17Scatter3DRenderer8m_scaleX": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17Scatter3DRenderer8m_scaleY": ["float", "address"],
+    "ritual_set_17Scatter3DRenderer8m_scaleY": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17Scatter3DRenderer8m_scaleZ": ["float", "address"],
+    "ritual_set_17Scatter3DRenderer8m_scaleZ": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17Scatter3DRenderer19m_selectedItemIndex": ["int", "address"],
+    "ritual_set_17Scatter3DRenderer19m_selectedItemIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17Scatter3DRenderer21m_selectedSeriesCache": [
+      "address", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer21m_selectedSeriesCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Scatter3DRenderer24m_oldSelectedSeriesCache": [
+      "address", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer24m_oldSelectedSeriesCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Scatter3DRenderer14m_dotSizeScale": ["float", "address"],
+    "ritual_set_17Scatter3DRenderer14m_dotSizeScale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17Scatter3DRenderer17m_dummyRenderItem": [
+      "address", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer17m_dummyRenderItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Scatter3DRenderer13m_maxItemSize": ["float", "address"],
+    "ritual_set_17Scatter3DRenderer13m_maxItemSize": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17Scatter3DRenderer14m_clickedIndex": ["int", "address"],
+    "ritual_set_17Scatter3DRenderer14m_clickedIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17Scatter3DRenderer17m_havePointSeries": ["bool", "address"],
+    "ritual_set_17Scatter3DRenderer17m_havePointSeries": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17Scatter3DRenderer16m_haveMeshSeries": ["bool", "address"],
+    "ritual_set_17Scatter3DRenderer16m_haveMeshSeries": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17Scatter3DRenderer28m_haveUniformColorMeshSeries": [
+      "bool", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer28m_haveUniformColorMeshSeries": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17Scatter3DRenderer24m_haveGradientMeshSeries": [
+      "bool", "address"
+    ],
+    "ritual_set_17Scatter3DRenderer24m_haveGradientMeshSeries": [
+      "nothing", "address", "bool"
     ]
   }
 }

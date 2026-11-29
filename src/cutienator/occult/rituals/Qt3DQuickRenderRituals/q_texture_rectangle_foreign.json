@@ -11,6 +11,8 @@
     "ritual_ZN24QTextureRectangleForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN24QTextureRectangleForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN24QTextureRectangleForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN24QTextureRectangleForeignC1Ev": ["address"],
+    "ritual_ZN24QTextureRectangleForeignC1ERKS_": ["address", "address"]
   }
 }

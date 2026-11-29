@@ -14,6 +14,36 @@
     "ritual_ZN22QSpline3DSeriesPrivateD1Ev": ["nothing", "address"],
     "ritual_take_QSpline3DSeriesPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QSpline3DSeriesPrivate15m_splineVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_22QSpline3DSeriesPrivate15m_splineVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QSpline3DSeriesPrivate9m_tension": ["double", "address"],
+    "ritual_set_22QSpline3DSeriesPrivate9m_tension": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QSpline3DSeriesPrivate10m_knotting": ["double", "address"],
+    "ritual_set_22QSpline3DSeriesPrivate10m_knotting": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QSpline3DSeriesPrivate9m_looping": ["bool", "address"],
+    "ritual_set_22QSpline3DSeriesPrivate9m_looping": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QSpline3DSeriesPrivate13m_splineColor": [
+      "address", "address"
+    ],
+    "ritual_set_22QSpline3DSeriesPrivate13m_splineColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSpline3DSeriesPrivate12m_resolution": [
+      "long long", "address"
+    ],
+    "ritual_set_22QSpline3DSeriesPrivate12m_resolution": [
+      "nothing", "address", "long long"
     ]
   }
 }

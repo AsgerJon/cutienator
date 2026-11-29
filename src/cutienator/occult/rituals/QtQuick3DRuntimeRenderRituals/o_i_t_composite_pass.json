@@ -10,6 +10,20 @@
     "ritual_ZN16OITCompositePass9setMethodEN15QSSGRenderLayer9OITMethodE": [
       "nothing", "address", "unsigned char"
     ],
-    "ritual_ZN16OITCompositePassD1Ev": ["nothing", "address"]
+    "ritual_ZN16OITCompositePassD1Ev": ["nothing", "address"],
+    "ritual_get_16OITCompositePass6method": ["unsigned char", "address"],
+    "ritual_set_16OITCompositePass6method": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_16OITCompositePass12compositeSrb": ["address", "address"],
+    "ritual_set_16OITCompositePass12compositeSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16OITCompositePass2ps": ["address", "address"],
+    "ritual_set_16OITCompositePass2ps": ["nothing", "address", "address"],
+    "ritual_get_16OITCompositePass14shaderFeatures": ["address", "address"],
+    "ritual_set_16OITCompositePass14shaderFeatures": [
+      "nothing", "address", "address"
+    ]
   }
 }

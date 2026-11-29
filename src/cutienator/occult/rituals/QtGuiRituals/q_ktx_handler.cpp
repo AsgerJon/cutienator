@@ -144,3 +144,19 @@ void ritual_drop_QKtxHandler__std_optional_QMap_QByteArray_QByteArray(
     std::optional<QMap<QByteArray, QByteArray>> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QKtxHandler::inverseEndian
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QKtxHandler13inverseEndian(QKtxHandler *self) {
+  return self->inverseEndian;
+}
+
+//  writes the data member bool QKtxHandler::inverseEndian
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QKtxHandler13inverseEndian(QKtxHandler *self, bool value) {
+  self->inverseEndian = value;
+}

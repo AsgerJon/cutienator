@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QHashCombineCommutativeMixer(CuteMixin, metaclass=MetaCute):
@@ -26,9 +30,8 @@ class QHashCombineCommutativeMixer(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtPrivate::QHashCombineCommutativeMixer yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QtPrivate::QHashCombineCommutativeMixer yet. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,9 +99,63 @@ class QHashCombineCommutativeMixer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHashCombineCommutativeMixer:
+    """
+    Gives a new QtPrivate::QHashCombineCommutativeMixer made by Qt's copy
+    constructor: a C++ QtPrivate::QHashCombineCommutativeMixer of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QHashCombineCommutativeMixer(self)
+
+  def __deepcopy__(self, memo: dict) -> QHashCombineCommutativeMixer:
+    """As '__copy__': C++ copies a QtPrivate::QHashCombineCommutativeMixer whole."""
+    return QHashCombineCommutativeMixer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QHashCombineCommutativeMixer::QHashCombineCommutativeMixer(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qhashcombinecommutativemixer.html
+    """
+    #  QtPrivate::QHashCombineCommutativeMixer::
+    #      QHashCombineCommutativeMixer()
+    self._noteCreation(QHashCombineCommutativeMixer, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate28QHashCombineCommutativeMixerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHashCombineCommutativeMixer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QHashCombineCommutativeMixer::QHashCombineCommutativeMixer(
+    const QtPrivate::QHashCombineCommutativeMixer &other)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qhashcombinecommutativemixer.html
+
+    Parameters
+    ----------
+
+    other : QHashCombineCommutativeMixer
+      Passed on as a value: Qt reads the C++
+      QtPrivate::QHashCombineCommutativeMixer, which stays Python's own.
+    """
+    #  QtPrivate::QHashCombineCommutativeMixer::
+    #      QHashCombineCommutativeMixer(const
+    #      QtPrivate::QHashCombineCommutativeMixer &other)
+    self._noteCreation(QHashCombineCommutativeMixer, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate28QHashCombineCommutativeMixerC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

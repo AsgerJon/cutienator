@@ -67,6 +67,46 @@
     ],
     "ritual_drop_HPack_FieldLookupTable__std_vector_HPack_HeaderField_const_iterator": [
       "nothing", "address"
+    ],
+    "ritual_get_5HPack16FieldLookupTable12maxTableSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_5HPack16FieldLookupTable12maxTableSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5HPack16FieldLookupTable13tableCapacity": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_5HPack16FieldLookupTable13tableCapacity": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5HPack16FieldLookupTable8useIndex": ["bool", "address"],
+    "ritual_set_5HPack16FieldLookupTable8useIndex": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_5HPack16FieldLookupTable8nDynamic": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_5HPack16FieldLookupTable8nDynamic": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5HPack16FieldLookupTable5begin": ["unsigned int", "address"],
+    "ritual_set_5HPack16FieldLookupTable5begin": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5HPack16FieldLookupTable3end": ["unsigned int", "address"],
+    "ritual_set_5HPack16FieldLookupTable3end": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5HPack16FieldLookupTable8dataSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_5HPack16FieldLookupTable8dataSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5HPack16FieldLookupTable8dummyDst": ["address", "address"],
+    "ritual_set_5HPack16FieldLookupTable8dummyDst": [
+      "nothing", "address", "address"
     ]
   }
 }

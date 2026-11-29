@@ -13,6 +13,10 @@
     ],
     "ritual_ZN33QStencilOperationArgumentsForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QStencilOperationArgumentsForeignC1Ev": ["address"],
+    "ritual_ZN33QStencilOperationArgumentsForeignC1ERKS_": [
+      "address", "address"
     ]
   }
 }

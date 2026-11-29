@@ -106,6 +106,54 @@
     ],
     "ritual_own_ZN33QDeclarativeGeoMapCopyrightNotice17mouseReleaseEventEP11QMouseEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_33QDeclarativeGeoMapCopyrightNotice16m_copyrightsHtml": [
+      "address", "address"
+    ],
+    "ritual_set_33QDeclarativeGeoMapCopyrightNotice16m_copyrightsHtml": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QDeclarativeGeoMapCopyrightNotice6m_html": [
+      "text", "address"
+    ],
+    "ritual_set_33QDeclarativeGeoMapCopyrightNotice6m_html": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QDeclarativeGeoMapCopyrightNotice17m_copyrightsImage": [
+      "address", "address"
+    ],
+    "ritual_set_33QDeclarativeGeoMapCopyrightNotice17m_copyrightsImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QDeclarativeGeoMapCopyrightNotice14m_activeAnchor": [
+      "text", "address"
+    ],
+    "ritual_set_33QDeclarativeGeoMapCopyrightNotice14m_activeAnchor": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QDeclarativeGeoMapCopyrightNotice19m_copyrightsVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_33QDeclarativeGeoMapCopyrightNotice19m_copyrightsVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_33QDeclarativeGeoMapCopyrightNotice17m_backgroundColor": [
+      "address", "address"
+    ],
+    "ritual_set_33QDeclarativeGeoMapCopyrightNotice17m_backgroundColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QDeclarativeGeoMapCopyrightNotice12m_styleSheet": [
+      "text", "address"
+    ],
+    "ritual_set_33QDeclarativeGeoMapCopyrightNotice12m_styleSheet": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QDeclarativeGeoMapCopyrightNotice23m_userDefinedStyleSheet": [
+      "bool", "address"
+    ],
+    "ritual_set_33QDeclarativeGeoMapCopyrightNotice23m_userDefinedStyleSheet": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN14QRecursionNodeC1Ev": ["address"],
-    "ritual_ZN14QRecursionNodeD1Ev": ["nothing", "address"]
+    "ritual_ZN14QRecursionNodeD1Ev": ["nothing", "address"],
+    "ritual_ZN14QRecursionNodeC1ERKS_": ["address", "address"]
   }
 }

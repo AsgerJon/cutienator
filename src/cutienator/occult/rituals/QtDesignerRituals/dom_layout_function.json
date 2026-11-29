@@ -32,6 +32,22 @@
     ],
     "ritual_ZN17DomLayoutFunction20clearAttributeMarginEv": [
       "nothing", "address"
+    ],
+    "ritual_get_17DomLayoutFunction14m_attr_spacing": ["text", "address"],
+    "ritual_set_17DomLayoutFunction14m_attr_spacing": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17DomLayoutFunction18m_has_attr_spacing": ["bool", "address"],
+    "ritual_set_17DomLayoutFunction18m_has_attr_spacing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17DomLayoutFunction13m_attr_margin": ["text", "address"],
+    "ritual_set_17DomLayoutFunction13m_attr_margin": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17DomLayoutFunction17m_has_attr_margin": ["bool", "address"],
+    "ritual_set_17DomLayoutFunction17m_has_attr_margin": [
+      "nothing", "address", "bool"
     ]
   }
 }

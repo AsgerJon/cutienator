@@ -48,3 +48,49 @@ void ritual_ZN34QWebSocketCorsAuthenticatorPrivateD1Ev(
     QWebSocketCorsAuthenticatorPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWebSocketCorsAuthenticatorPrivate::QWebSocketCorsAuthenticatorPrivate(co
+//      nst QWebSocketCorsAuthenticatorPrivate &other)
+extern "C" Q_DECL_EXPORT
+QWebSocketCorsAuthenticatorPrivate *ritual_ZN34QWebSocketCorsAuthenticatorPrivateC1ERKS_(
+    const QWebSocketCorsAuthenticatorPrivate *other) {
+  return new QWebSocketCorsAuthenticatorPrivate(*other);
+}
+
+//  reads the data member QString
+//      QWebSocketCorsAuthenticatorPrivate::m_origin
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_34QWebSocketCorsAuthenticatorPrivate8m_origin(
+    QWebSocketCorsAuthenticatorPrivate *self) {
+  return new QString(self->m_origin);
+}
+
+//  writes the data member QString
+//      QWebSocketCorsAuthenticatorPrivate::m_origin
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QWebSocketCorsAuthenticatorPrivate8m_origin(
+    QWebSocketCorsAuthenticatorPrivate *self,
+    const QString *value) {
+  self->m_origin = *value;
+}
+
+//  reads the data member bool
+//      QWebSocketCorsAuthenticatorPrivate::m_isAllowed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_34QWebSocketCorsAuthenticatorPrivate11m_isAllowed(
+    QWebSocketCorsAuthenticatorPrivate *self) {
+  return self->m_isAllowed;
+}
+
+//  writes the data member bool
+//      QWebSocketCorsAuthenticatorPrivate::m_isAllowed
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QWebSocketCorsAuthenticatorPrivate11m_isAllowed(
+    QWebSocketCorsAuthenticatorPrivate *self,
+    bool value) {
+  self->m_isAllowed = value;
+}

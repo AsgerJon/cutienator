@@ -459,3 +459,25 @@ QAnyStringView * ritual_ZN14QAnyStringViewC2ILb0EEE20QBasicUtf8StringViewIXT_EE(
     const QBasicUtf8StringView<false> *v) {
   return new QAnyStringView(*v);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAnyStringView::QAnyStringView(const QAnyStringView &other)
+extern "C" Q_DECL_EXPORT
+QAnyStringView *ritual_ZN14QAnyStringViewC1ERKS_(const QString *other) {
+  return new QAnyStringView(QAnyStringView(*other));
+}
+
+//  reads the data member size_t QAnyStringView::m_size
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_14QAnyStringView6m_size(QAnyStringView *self) {
+  return self->m_size;
+}
+
+//  writes the data member size_t QAnyStringView::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QAnyStringView6m_size(QAnyStringView *self, size_t value) {
+  self->m_size = value;
+}

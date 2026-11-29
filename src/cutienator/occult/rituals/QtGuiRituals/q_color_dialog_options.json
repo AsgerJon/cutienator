@@ -40,6 +40,8 @@
       "nothing", "address"
     ],
     "ritual_ZN19QColorDialogOptions12customColorsEv": ["address"],
-    "ritual_ZN19QColorDialogOptions14standardColorsEv": ["address"]
+    "ritual_ZN19QColorDialogOptions14standardColorsEv": ["address"],
+    "ritual_get_19QColorDialogOptions1d": ["address", "address"],
+    "ritual_set_19QColorDialogOptions1d": ["nothing", "address", "address"]
   }
 }

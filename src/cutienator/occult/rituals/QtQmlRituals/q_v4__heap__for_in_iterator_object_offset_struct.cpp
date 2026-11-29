@@ -14,3 +14,39 @@ void ritual_ZN3QV44Heap31ForInIteratorObjectOffsetStructD1Ev(
     QV4::Heap::ForInIteratorObjectOffsetStruct *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::ForInIteratorObjectOffsetStruct::ForInIteratorObjectOffsetStru
+//      ct()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ForInIteratorObjectOffsetStruct *ritual_ZN3QV44Heap31ForInIteratorObjectOffsetStructC1Ev() {
+  return new QV4::Heap::ForInIteratorObjectOffsetStruct();
+}
+
+//  QV4::Heap::ForInIteratorObjectOffsetStruct::ForInIteratorObjectOffsetStru
+//      ct(const QV4::Heap::ForInIteratorObjectOffsetStruct &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ForInIteratorObjectOffsetStruct *ritual_ZN3QV44Heap31ForInIteratorObjectOffsetStructC1ERKS1_(
+    const QV4::Heap::ForInIteratorObjectOffsetStruct *other) {
+  return new QV4::Heap::ForInIteratorObjectOffsetStruct(*other);
+}
+
+//  reads the data member OwnPropertyKeyIterator *
+//      QV4::Heap::ForInIteratorObjectOffsetStruct::iterator
+extern "C" Q_DECL_EXPORT
+QV4::OwnPropertyKeyIterator *ritual_get_3QV44Heap31ForInIteratorObjectOffsetStruct8iterator(
+    QV4::Heap::ForInIteratorObjectOffsetStruct *self) {
+  return self->iterator;
+}
+
+//  writes the data member OwnPropertyKeyIterator *
+//      QV4::Heap::ForInIteratorObjectOffsetStruct::iterator
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap31ForInIteratorObjectOffsetStruct8iterator(
+    QV4::Heap::ForInIteratorObjectOffsetStruct *self,
+    QV4::OwnPropertyKeyIterator *value) {
+  self->iterator = value;
+}

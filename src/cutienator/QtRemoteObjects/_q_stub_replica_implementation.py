@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +57,9 @@ class QStubReplicaImplementation(QReplicaImplementationInterface):
   Every function of Qt's QStubReplicaImplementation that has a ritual and
   that Python can call so far, 8 names in all: 'getProperty', 'setProperty',
   'isInitialized', 'state', 'waitForSource', 'node', '_q_send',
-  '_q_sendWithReply'. It can be made from Python, in 1 way; see '__init__'.
+  '_q_sendWithReply'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QStubReplicaImplementation that Python can read
+  are attributes, 1 in all: 'm_propertyStorage'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +106,34 @@ class QStubReplicaImplementation(QReplicaImplementationInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStubReplicaImplementation, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_propertyStorage = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_propertyStorage.GET
+  def _getM_propertyStorage(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QVariantList
+    QStubReplicaImplementation::m_propertyStorage' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QStubReplicaImplementation. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariantList
+    #      QStubReplicaImplementation::m_propertyStorage
+    address = self.uglySide.call(
+        'ritual_get_26QStubReplicaImplementation17m_propertyStorage',
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
 
   @overload(int)
   def getProperty(self, i: int) -> QVariant:
@@ -194,6 +221,25 @@ class QStubReplicaImplementation(QReplicaImplementationInterface):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_propertyStorage.SET
+  def _setM_propertyStorage(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantList
+    QStubReplicaImplementation::m_propertyStorage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('m_propertyStorage', value, QList[QVariant])
+    #  writes the data member QVariantList
+    #      QStubReplicaImplementation::m_propertyStorage
+    self.uglySide.call(
+        'ritual_set_26QStubReplicaImplementation17m_propertyStorage',
+        self._valueOf(value),
+    )
+
   @overload(int, QVariant)
   def setProperty(self, i: int, prop: QVariant) -> None:
     """
@@ -228,6 +274,18 @@ class QStubReplicaImplementation(QReplicaImplementationInterface):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QStubReplicaImplementation:
+    """
+    Gives a new QStubReplicaImplementation made by Qt's copy constructor: a
+    C++ QStubReplicaImplementation of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QStubReplicaImplementation(self)
+
+  def __deepcopy__(self, memo: dict) -> QStubReplicaImplementation:
+    """As '__copy__': C++ copies a QStubReplicaImplementation whole."""
+    return QStubReplicaImplementation(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,6 +303,29 @@ class QStubReplicaImplementation(QReplicaImplementationInterface):
     #  QStubReplicaImplementation::QStubReplicaImplementation()
     self._noteCreation(QStubReplicaImplementation, lambda: Rituals.call(
         'ritual_ZN26QStubReplicaImplementationC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QStubReplicaImplementation) -> None:
+    """
+    Notes what was given, for Qt's
+    'QStubReplicaImplementation::QStubReplicaImplementation(const
+    QStubReplicaImplementation &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstubreplicaimplementation.html
+
+    Parameters
+    ----------
+
+    other : QStubReplicaImplementation
+      Passed on as a value: Qt reads the C++ QStubReplicaImplementation,
+      which stays Python's own.
+    """
+    #  QStubReplicaImplementation::QStubReplicaImplementation(const
+    #      QStubReplicaImplementation &other)
+    self._noteCreation(QStubReplicaImplementation, lambda: Rituals.call(
+        'ritual_ZN26QStubReplicaImplementationC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

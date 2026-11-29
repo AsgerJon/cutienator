@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,7 +52,10 @@ class ResourceAccessor(Qt3DRender.Render.RenderBackendResourceAccessor):
   -----------
 
   No function of Qt's Qt3DRender::Render::ResourceAccessor yet. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::ResourceAccessor that Python can read are attributes, 4
+  in all: 'm_renderer', 'm_textureManager', 'm_attachmentManager',
+  'm_entityManager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +105,15 @@ class ResourceAccessor(Qt3DRender.Render.RenderBackendResourceAccessor):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::ResourceAccessor, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_renderer = Field()
+  m_textureManager = Field()
+  m_attachmentManager = Field()
+  m_entityManager = Field()
 
   #  Virtual Variables
 
@@ -106,9 +121,147 @@ class ResourceAccessor(Qt3DRender.Render.RenderBackendResourceAccessor):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[Qt3DRender.Render.AbstractRenderer]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::AbstractRenderer *
+    Qt3DRender::Render::ResourceAccessor::m_renderer'.
+    """
+    #  reads the data member AbstractRenderer *
+    #      Qt3DRender::Render::ResourceAccessor::m_renderer
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render16ResourceAccessor10m_renderer',
+    )
+    return Qt3DRender.Render.AbstractRenderer._cuteAt(address)
+
+  @m_textureManager.GET
+  def _getM_textureManager(
+      self,
+  ) -> Optional[Qt3DRender.Render.TextureManager]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::TextureManager *
+    Qt3DRender::Render::ResourceAccessor::m_textureManager'.
+    """
+    #  reads the data member TextureManager *
+    #      Qt3DRender::Render::ResourceAccessor::m_textureManager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render16ResourceAccessor16m_textureManager',
+    )
+    return Qt3DRender.Render.TextureManager._cuteAt(address)
+
+  @m_attachmentManager.GET
+  def _getM_attachmentManager(
+      self,
+  ) -> Optional[Qt3DRender.Render.AttachmentManager]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::AttachmentManager *
+    Qt3DRender::Render::ResourceAccessor::m_attachmentManager'.
+    """
+    #  reads the data member AttachmentManager *
+    #      Qt3DRender::Render::ResourceAccessor::m_attachmentManager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render16ResourceAccessor19m_attachmentMana'
+        'ger',
+    )
+    return Qt3DRender.Render.AttachmentManager._cuteAt(address)
+
+  @m_entityManager.GET
+  def _getM_entityManager(self) -> Optional[Qt3DRender.Render.EntityManager]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::EntityManager *
+    Qt3DRender::Render::ResourceAccessor::m_entityManager'.
+    """
+    #  reads the data member EntityManager *
+    #      Qt3DRender::Render::ResourceAccessor::m_entityManager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render16ResourceAccessor15m_entityManager',
+    )
+    return Qt3DRender.Render.EntityManager._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderer.SET
+  def _setM_renderer(
+      self,
+      value: Qt3DRender.Render.AbstractRenderer,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::AbstractRenderer *
+    Qt3DRender::Render::ResourceAccessor::m_renderer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.AbstractRenderer, NoneType)):
+      raise TypeException(
+          'm_renderer', value, Qt3DRender.Render.AbstractRenderer, NoneType)
+    #  writes the data member AbstractRenderer *
+    #      Qt3DRender::Render::ResourceAccessor::m_renderer
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render16ResourceAccessor10m_renderer',
+        self._addressOf(value),
+    )
+
+  @m_textureManager.SET
+  def _setM_textureManager(
+      self,
+      value: Qt3DRender.Render.TextureManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::TextureManager *
+    Qt3DRender::Render::ResourceAccessor::m_textureManager'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.TextureManager, NoneType)):
+      raise TypeException(
+          'm_textureManager', value, Qt3DRender.Render.TextureManager, NoneType)
+    #  writes the data member TextureManager *
+    #      Qt3DRender::Render::ResourceAccessor::m_textureManager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render16ResourceAccessor16m_textureManager',
+        self._addressOf(value),
+    )
+
+  @m_attachmentManager.SET
+  def _setM_attachmentManager(
+      self,
+      value: Qt3DRender.Render.AttachmentManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::AttachmentManager *
+    Qt3DRender::Render::ResourceAccessor::m_attachmentManager'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.AttachmentManager, NoneType)):
+      raise TypeException(
+          'm_attachmentManager', value, Qt3DRender.Render.AttachmentManager, NoneType)
+    #  writes the data member AttachmentManager *
+    #      Qt3DRender::Render::ResourceAccessor::m_attachmentManager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render16ResourceAccessor19m_attachmentMana'
+        'ger',
+        self._addressOf(value),
+    )
+
+  @m_entityManager.SET
+  def _setM_entityManager(
+      self,
+      value: Qt3DRender.Render.EntityManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::EntityManager *
+    Qt3DRender::Render::ResourceAccessor::m_entityManager'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.EntityManager, NoneType)):
+      raise TypeException(
+          'm_entityManager', value, Qt3DRender.Render.EntityManager, NoneType)
+    #  writes the data member EntityManager *
+    #      Qt3DRender::Render::ResourceAccessor::m_entityManager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render16ResourceAccessor15m_entityManager',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +270,18 @@ class ResourceAccessor(Qt3DRender.Render.RenderBackendResourceAccessor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ResourceAccessor:
+    """
+    Gives a new Qt3DRender::Render::ResourceAccessor made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::ResourceAccessor of its own, which
+    Python owns, holding what this one holds.
+    """
+    return ResourceAccessor(self)
+
+  def __deepcopy__(self, memo: dict) -> ResourceAccessor:
+    """As '__copy__': C++ copies a Qt3DRender::Render::ResourceAccessor whole."""
+    return ResourceAccessor(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -159,6 +324,31 @@ class ResourceAccessor(Qt3DRender.Render.RenderBackendResourceAccessor):
         'ritual_ZN10Qt3DRender6Render16ResourceAccessorC1EPNS0_16AbstractRe'
         'ndererEPNS0_12NodeManagersE',
         self._addressOf(renderer), self._addressOf(mgr),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ResourceAccessor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::ResourceAccessor::ResourceAccessor(const
+    Qt3DRender::Render::ResourceAccessor &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-resourceaccessor.html
+
+    Parameters
+    ----------
+
+    other : ResourceAccessor
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::ResourceAccessor, which stays Python's own.
+    """
+    #  Qt3DRender::Render::ResourceAccessor::ResourceAccessor(const
+    #      Qt3DRender::Render::ResourceAccessor &other)
+    self._noteCreation(ResourceAccessor, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render16ResourceAccessorC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

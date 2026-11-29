@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class CreateSubmenuCommand(qdesigner_internal.QDesignerFormWindowCommand):
 
   Every function of Qt's qdesigner_internal::CreateSubmenuCommand that has a
   ritual and that Python can call so far, 3 names in all: 'init', 'redo',
-  'undo'. It can be made from Python, in 1 way; see '__init__'.
+  'undo'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's qdesigner_internal::CreateSubmenuCommand that Python can
+  read are attributes, 3 in all: 'm_action', 'm_menu', 'm_objectToSelect';
+  see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -89,6 +94,15 @@ class CreateSubmenuCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::CreateSubmenuCommand, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_action = Field()
+  m_menu = Field()
+  m_objectToSelect = Field()
 
   #  Virtual Variables
 
@@ -96,9 +110,104 @@ class CreateSubmenuCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_action.GET
+  def _getM_action(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::CreateSubmenuCommand::m_action'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::CreateSubmenuCommand::m_action
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20CreateSubmenuCommand8m_action',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_menu.GET
+  def _getM_menu(self) -> Optional[QDesignerMenu]:
+    """
+    Reads Qt's data member 'QDesignerMenu *
+    qdesigner_internal::CreateSubmenuCommand::m_menu'.
+    """
+    #  reads the data member QDesignerMenu *
+    #      qdesigner_internal::CreateSubmenuCommand::m_menu
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20CreateSubmenuCommand6m_menu',
+    )
+    from . import QDesignerMenu
+    return QDesignerMenu._cuteAt(address)
+
+  @m_objectToSelect.GET
+  def _getM_objectToSelect(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    qdesigner_internal::CreateSubmenuCommand::m_objectToSelect'.
+    """
+    #  reads the data member QObject *
+    #      qdesigner_internal::CreateSubmenuCommand::m_objectToSelect
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20CreateSubmenuCommand16m_objectToS'
+        'elect',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_action.SET
+  def _setM_action(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::CreateSubmenuCommand::m_action'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_action', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::CreateSubmenuCommand::m_action
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20CreateSubmenuCommand8m_action',
+        self._addressOf(value),
+    )
+
+  @m_menu.SET
+  def _setM_menu(self, value: QDesignerMenu) -> None:
+    """
+    Writes Qt's data member 'QDesignerMenu *
+    qdesigner_internal::CreateSubmenuCommand::m_menu'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QDesignerMenu
+    if not isinstance(value, (QDesignerMenu, NoneType)):
+      raise TypeException('m_menu', value, QDesignerMenu, NoneType)
+    #  writes the data member QDesignerMenu *
+    #      qdesigner_internal::CreateSubmenuCommand::m_menu
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20CreateSubmenuCommand6m_menu',
+        self._addressOf(value),
+    )
+
+  @m_objectToSelect.SET
+  def _setM_objectToSelect(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    qdesigner_internal::CreateSubmenuCommand::m_objectToSelect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_objectToSelect', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      qdesigner_internal::CreateSubmenuCommand::m_objectToSelect
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20CreateSubmenuCommand16m_objectToS'
+        'elect',
+        self._addressOf(value, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

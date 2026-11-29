@@ -274,3 +274,22 @@ void ritual_own_ZNK22QMapQuickItemMatrix4x47applyToEP10QMatrix4x4(
     QMatrix4x4 *matrix) {
   self->QMapQuickItemMatrix4x4::applyTo(matrix);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMatrix4x4 QMapQuickItemMatrix4x4::m_matrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_22QMapQuickItemMatrix4x48m_matrix(
+    QMapQuickItemMatrix4x4 *self) {
+  return &self->m_matrix;
+}
+
+//  writes the data member QMatrix4x4 QMapQuickItemMatrix4x4::m_matrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QMapQuickItemMatrix4x48m_matrix(
+    QMapQuickItemMatrix4x4 *self,
+    const QMatrix4x4 *value) {
+  self->m_matrix = *value;
+}

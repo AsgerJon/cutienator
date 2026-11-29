@@ -181,3 +181,113 @@ void ritual_drop_Qt3DRender_Render_FrameGraphNode__QList_Qt3DRender_Render_Frame
     QList<Qt3DRender::Render::FrameGraphNode *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member FrameGraphNodeType
+//      Qt3DRender::Render::FrameGraphNode::m_nodeType
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::FrameGraphNode::FrameGraphNodeType ritual_get_10Qt3DRender6Render14FrameGraphNode10m_nodeType(
+    Qt3DRender::Render::FrameGraphNode *self) {
+  return self->m_nodeType;
+}
+
+//  writes the data member FrameGraphNodeType
+//      Qt3DRender::Render::FrameGraphNode::m_nodeType
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render14FrameGraphNode10m_nodeType(
+    Qt3DRender::Render::FrameGraphNode *self,
+    Qt3DRender::Render::FrameGraphNode::FrameGraphNodeType value) {
+  self->m_nodeType = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::FrameGraphNode::m_parentId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render14FrameGraphNode10m_parentId(
+    Qt3DRender::Render::FrameGraphNode *self) {
+  return &self->m_parentId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::FrameGraphNode::m_parentId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render14FrameGraphNode10m_parentId(
+    Qt3DRender::Render::FrameGraphNode *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_parentId = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::FrameGraphNode::m_childrenIds
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render14FrameGraphNode13m_childrenIds(
+    Qt3DRender::Render::FrameGraphNode *self) {
+  return &self->m_childrenIds;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::FrameGraphNode::m_childrenIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render14FrameGraphNode13m_childrenIds(
+    Qt3DRender::Render::FrameGraphNode *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_childrenIds = *value;
+}
+
+//  reads the data member FrameGraphManager *
+//      Qt3DRender::Render::FrameGraphNode::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::FrameGraphManager *ritual_get_10Qt3DRender6Render14FrameGraphNode9m_manager(
+    Qt3DRender::Render::FrameGraphNode *self) {
+  return self->m_manager;
+}
+
+//  writes the data member FrameGraphManager *
+//      Qt3DRender::Render::FrameGraphNode::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render14FrameGraphNode9m_manager(
+    Qt3DRender::Render::FrameGraphNode *self,
+    Qt3DRender::Render::FrameGraphManager *value) {
+  self->m_manager = value;
+}
+
+//  QList<Qt3DRender::Render::FrameGraphNode *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::Render::FrameGraphNode *> *ritual_list_make_Qt3DRender__Render__FrameGraphNode_ptr() {
+  return new QList<Qt3DRender::Render::FrameGraphNode *>();
+}
+
+//  void QList<Qt3DRender::Render::FrameGraphNode *>::append(const
+//      Qt3DRender::Render::FrameGraphNode * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__Render__FrameGraphNode_ptr(
+    QList<Qt3DRender::Render::FrameGraphNode *> *self,
+    Qt3DRender::Render::FrameGraphNode *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DRender::Render::FrameGraphNode *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__Render__FrameGraphNode_ptr(
+    const QList<Qt3DRender::Render::FrameGraphNode *> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::Render::FrameGraphNode *
+//      &QList<Qt3DRender::Render::FrameGraphNode *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::FrameGraphNode *ritual_list_at_Qt3DRender__Render__FrameGraphNode_ptr(
+    const QList<Qt3DRender::Render::FrameGraphNode *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DRender::Render::FrameGraphNode *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__Render__FrameGraphNode_ptr(
+    QList<Qt3DRender::Render::FrameGraphNode *> *self) {
+  delete self;
+}

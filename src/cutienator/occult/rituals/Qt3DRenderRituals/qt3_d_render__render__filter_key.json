@@ -31,6 +31,16 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render9FilterKey16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render9FilterKey7m_value": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9FilterKey7m_value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9FilterKey6m_name": ["text", "address"],
+    "ritual_set_10Qt3DRender6Render9FilterKey6m_name": [
+      "nothing", "address", "text"
     ]
   }
 }

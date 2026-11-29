@@ -151,3 +151,40 @@ QByteArray *ritual_own_ZNK18QItemEditorFactory17valuePropertyNameEi(
 
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QItemEditorFactory::QItemEditorFactory(const QItemEditorFactory &other)
+extern "C" Q_DECL_EXPORT
+QItemEditorFactory *ritual_ZN18QItemEditorFactoryC1ERKS_(
+    const QItemEditorFactory *other) {
+  return new CuteQItemEditorFactory(*other);
+}
+
+//  reads the data member QHash<int, QItemEditorCreatorBase *>
+//      QItemEditorFactory::creatorMap
+extern "C" Q_DECL_EXPORT
+QHash<int, QItemEditorCreatorBase *> *ritual_get_18QItemEditorFactory10creatorMap(
+    QItemEditorFactory *self) {
+  return &self->creatorMap;
+}
+
+//  writes the data member QHash<int, QItemEditorCreatorBase *>
+//      QItemEditorFactory::creatorMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QItemEditorFactory10creatorMap(
+    QItemEditorFactory *self,
+    const QHash<int, QItemEditorCreatorBase *> *value) {
+  self->creatorMap = *value;
+}
+
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(itemviews)

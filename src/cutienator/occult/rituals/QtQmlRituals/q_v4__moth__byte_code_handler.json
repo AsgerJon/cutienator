@@ -423,6 +423,16 @@
     ],
     "ritual_take_QV4_Moth_ByteCodeHandler": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_3QV44Moth15ByteCodeHandler14_currentOffset": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth15ByteCodeHandler14_currentOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Moth15ByteCodeHandler11_nextOffset": ["int", "address"],
+    "ritual_set_3QV44Moth15ByteCodeHandler11_nextOffset": [
+      "nothing", "address", "int"
     ]
   }
 }

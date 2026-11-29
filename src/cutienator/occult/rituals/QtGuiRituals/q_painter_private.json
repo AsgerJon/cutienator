@@ -34,6 +34,42 @@
     ],
     "ritual_ZN15QPainterPrivate19setEngineDirtyFlagsE5QSpanIK6QFlagsIN12QPaintEngine9DirtyFlagEELm18446744073709551615EE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_15QPainterPrivate5q_ptr": ["address", "address"],
+    "ritual_set_15QPainterPrivate5q_ptr": ["nothing", "address", "address"],
+    "ritual_get_15QPainterPrivate9invMatrix": ["address", "address"],
+    "ritual_set_15QPainterPrivate9invMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPainterPrivate5txinv": ["unsigned int", "address"],
+    "ritual_set_15QPainterPrivate5txinv": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QPainterPrivate12inDestructor": ["unsigned int", "address"],
+    "ritual_set_15QPainterPrivate12inDestructor": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QPainterPrivate8refcount": ["unsigned int", "address"],
+    "ritual_set_15QPainterPrivate8refcount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QPainterPrivate6device": ["address", "address"],
+    "ritual_set_15QPainterPrivate6device": ["nothing", "address", "address"],
+    "ritual_get_15QPainterPrivate15original_device": ["address", "address"],
+    "ritual_set_15QPainterPrivate15original_device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPainterPrivate13helper_device": ["address", "address"],
+    "ritual_set_15QPainterPrivate13helper_device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPainterPrivate8extended": ["address", "address"],
+    "ritual_set_15QPainterPrivate8extended": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPainterPrivate10colorBrush": ["address", "address"],
+    "ritual_set_15QPainterPrivate10colorBrush": [
+      "nothing", "address", "address"
     ]
   }
 }

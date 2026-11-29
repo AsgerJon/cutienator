@@ -96,6 +96,7 @@
     ],
     "ritual_ZN13QMetaSequence13fromContainerI5QListI10QByteArrayEEES_v": [
       "address"
-    ]
+    ],
+    "ritual_ZN13QMetaSequenceC1ERKS_": ["address", "address"]
   }
 }

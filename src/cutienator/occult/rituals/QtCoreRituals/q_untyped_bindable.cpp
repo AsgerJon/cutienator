@@ -151,3 +151,46 @@ QUntypedBindable *ritual_ZN16QUntypedBindableC2I9QPropertyI7QStringEEEPT_(
     QProperty<QString> *p) {
   return new QUntypedBindable(p);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QUntypedBindable::QUntypedBindable(const QUntypedBindable &other)
+extern "C" Q_DECL_EXPORT
+QUntypedBindable *ritual_ZN16QUntypedBindableC1ERKS_(
+    const QUntypedBindable *other) {
+  return new QUntypedBindable(*other);
+}
+
+//  reads the data member QUntypedPropertyData * QUntypedBindable::data
+extern "C" Q_DECL_EXPORT
+QUntypedPropertyData *ritual_get_16QUntypedBindable4data(
+    QUntypedBindable *self) {
+  return self->data;
+}
+
+//  writes the data member QUntypedPropertyData * QUntypedBindable::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QUntypedBindable4data(
+    QUntypedBindable *self,
+    QUntypedPropertyData *value) {
+  self->data = value;
+}
+
+//  reads the data member const QtPrivate::QBindableInterface *
+//      QUntypedBindable::iface
+extern "C" Q_DECL_EXPORT
+const QtPrivate::QBindableInterface *ritual_get_16QUntypedBindable5iface(
+    QUntypedBindable *self) {
+  return self->iface;
+}
+
+//  writes the data member const QtPrivate::QBindableInterface *
+//      QUntypedBindable::iface
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QUntypedBindable5iface(
+    QUntypedBindable *self,
+    const QtPrivate::QBindableInterface *value) {
+  self->iface = value;
+}

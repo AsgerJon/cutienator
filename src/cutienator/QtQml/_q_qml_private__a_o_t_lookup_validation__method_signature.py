@@ -9,7 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QQmlPrivate
 
 
 class MethodSignature(CuteMixin, metaclass=MetaCute):
@@ -27,8 +34,10 @@ class MethodSignature(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQmlPrivate::AOTLookupValidation::MethodSignature yet.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QQmlPrivate::AOTLookupValidation::MethodSignature that Python can read
+  are attributes, 2 in all: 'relativeIndex', 'isSignal'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +88,14 @@ class MethodSignature(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  QQmlPrivate::AOTLookupValidation::MethodSignature, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  relativeIndex = Field()
+  isSignal = Field()
 
   #  Virtual Variables
 
@@ -86,9 +103,73 @@ class MethodSignature(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @relativeIndex.GET
+  def _getRelativeIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlPrivate::AOTLookupValidation::MethodSignature::relativeIndex'.
+    """
+    #  reads the data member int
+    #      QQmlPrivate::AOTLookupValidation::MethodSignature::relativeIndex
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate19AOTLookupValidation15MethodSignature13re'
+        'lativeIndex',
+    )
+
+  @isSignal.GET
+  def _getIsSignal(self) -> QQmlPrivate.AOTLookupValidation.IsSignal:
+    """
+    Reads Qt's data member 'QQmlPrivate::AOTLookupValidation::IsSignal
+    QQmlPrivate::AOTLookupValidation::MethodSignature::isSignal'.
+    """
+    #  reads the data member IsSignal
+    #      QQmlPrivate::AOTLookupValidation::MethodSignature::isSignal
+    return QQmlPrivate.AOTLookupValidation.IsSignal(self.uglySide.call(
+        'ritual_get_11QQmlPrivate19AOTLookupValidation15MethodSignature8isS'
+        'ignal',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @relativeIndex.SET
+  def _setRelativeIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQmlPrivate::AOTLookupValidation::MethodSignature::relativeIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('relativeIndex', value, int)
+    #  writes the data member int
+    #      QQmlPrivate::AOTLookupValidation::MethodSignature::relativeIndex
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate19AOTLookupValidation15MethodSignature13re'
+        'lativeIndex',
+        value,
+    )
+
+  @isSignal.SET
+  def _setIsSignal(
+      self,
+      value: QQmlPrivate.AOTLookupValidation.IsSignal,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlPrivate::AOTLookupValidation::IsSignal
+    QQmlPrivate::AOTLookupValidation::MethodSignature::isSignal'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlPrivate.AOTLookupValidation.IsSignal):
+      raise TypeException(
+          'isSignal', value, QQmlPrivate.AOTLookupValidation.IsSignal)
+    #  writes the data member IsSignal
+    #      QQmlPrivate::AOTLookupValidation::MethodSignature::isSignal
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate19AOTLookupValidation15MethodSignature8isS'
+        'ignal',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,9 +179,65 @@ class MethodSignature(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> MethodSignature:
+    """
+    Gives a new QQmlPrivate::AOTLookupValidation::MethodSignature made by
+    Qt's copy constructor: a C++
+    QQmlPrivate::AOTLookupValidation::MethodSignature of its own, which
+    Python owns, holding what this one holds.
+    """
+    return MethodSignature(self)
+
+  def __deepcopy__(self, memo: dict) -> MethodSignature:
+    """As '__copy__': C++ copies a QQmlPrivate::AOTLookupValidation::MethodSignature whole."""
+    return MethodSignature(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::AOTLookupValidation::MethodSignature::MethodSignature()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotlookupvalidation-methodsignature.html
+    """
+    #  QQmlPrivate::AOTLookupValidation::MethodSignature::MethodSignature()
+    self._noteCreation(MethodSignature, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate19AOTLookupValidation15MethodSignatureC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: MethodSignature) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::AOTLookupValidation::MethodSignature::MethodSignature(const
+    QQmlPrivate::AOTLookupValidation::MethodSignature &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotlookupvalidation-methodsignature.html
+
+    Parameters
+    ----------
+
+    other : MethodSignature
+      Passed on as a value: Qt reads the C++
+      QQmlPrivate::AOTLookupValidation::MethodSignature, which stays Python's
+      own.
+    """
+    #  QQmlPrivate::AOTLookupValidation::MethodSignature::
+    #      MethodSignature(const
+    #      QQmlPrivate::AOTLookupValidation::MethodSignature &other)
+    self._noteCreation(MethodSignature, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate19AOTLookupValidation15MethodSignatureC1ERKS'
+        '1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,6 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLVersionFunctionsBackend
@@ -36,9 +39,8 @@ class QOpenGLFunctions_4_5_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
   -----------
 
   Every function of Qt's QOpenGLFunctions_4_5_DeprecatedBackend that has a
-  ritual and that Python can call so far, 1 name in all: 'versionStatus'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  ritual and that Python can call so far, 1 name in all: 'versionStatus'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,7 +53,7 @@ class QOpenGLFunctions_4_5_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
+  2 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'QOpenGLFunctions_4_5_DeprecatedBackend.
 
@@ -69,8 +71,8 @@ class QOpenGLFunctions_4_5_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
     copy the ritual made for Python, in a new cute
     QOpenGLFunctions_4_5_DeprecatedBackend.
   - Each name of Qt's QOpenGLFunctions_4_5_DeprecatedBackend that has no cute
-    function yet, '__init__', 'init', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, 'init', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The classes Qt writes inside QOpenGLFunctions_4_5_DeprecatedBackend,
@@ -91,8 +93,7 @@ class QOpenGLFunctions_4_5_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
     -----------
 
     No function of Qt's QOpenGLFunctions_4_5_DeprecatedBackend::Functions
-    yet. None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    yet. It can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -101,6 +102,46 @@ class QOpenGLFunctions_4_5_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
       the destructor: Python removes its C++
       QOpenGLFunctions_4_5_DeprecatedBackend::Functions by it, and has no
       other use for it.
+    - Qt's 'reads the data member void (*)(GLenum, GLboolean, GLenum, GLenum,
+      GLsizei, GLvoid *)
+      QOpenGLFunctions_4_5_DeprecatedBackend::Functions::GetnMinmax': gives a
+      type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLboolean, GLenum, GLenum,
+      GLsizei, GLvoid *)
+      QOpenGLFunctions_4_5_DeprecatedBackend::Functions::GetnHistogram':
+      gives a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLenum, GLsizei,
+      GLvoid *, GLsizei, GLvoid *, GLvoid *)
+      QOpenGLFunctions_4_5_DeprecatedBackend::Functions::
+      GetnSeparableFilter': gives a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLenum, GLsizei,
+      GLvoid *) QOpenGLFunctions_4_5_DeprecatedBackend::Functions::
+      GetnConvolutionFilter': gives a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLenum, GLsizei,
+      GLvoid *)
+      QOpenGLFunctions_4_5_DeprecatedBackend::Functions::GetnColorTable':
+      gives a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLsizei, GLubyte *)
+      QOpenGLFunctions_4_5_DeprecatedBackend::Functions::GetnPolygonStipple':
+      gives a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLushort *)
+      QOpenGLFunctions_4_5_DeprecatedBackend::Functions::GetnPixelMapusv':
+      gives a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLuint *)
+      QOpenGLFunctions_4_5_DeprecatedBackend::Functions::GetnPixelMapuiv':
+      gives a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLfloat *)
+      QOpenGLFunctions_4_5_DeprecatedBackend::Functions::GetnPixelMapfv':
+      gives a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLsizei, GLint *)
+      QOpenGLFunctions_4_5_DeprecatedBackend::Functions::GetnMapiv': gives a
+      type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLsizei, GLfloat
+      *) QOpenGLFunctions_4_5_DeprecatedBackend::Functions::GetnMapfv': gives
+      a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLsizei, GLdouble
+      *) QOpenGLFunctions_4_5_DeprecatedBackend::Functions::GetnMapdv': gives
+      a type Python has no way to take yet.
 
     What to expect
     --------------
@@ -161,9 +202,70 @@ class QOpenGLFunctions_4_5_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Functions:
+      """
+      Gives a new QOpenGLFunctions_4_5_DeprecatedBackend::Functions made by
+      Qt's copy constructor: a C++
+      QOpenGLFunctions_4_5_DeprecatedBackend::Functions of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QOpenGLFunctions_4_5_DeprecatedBackend.Functions(self)
+
+    def __deepcopy__(self, memo: dict) -> Functions:
+      """As '__copy__': C++ copies a QOpenGLFunctions_4_5_DeprecatedBackend::Functions whole."""
+      return QOpenGLFunctions_4_5_DeprecatedBackend.Functions(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QOpenGLFunctions_4_5_DeprecatedBackend::Functions::Functions()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopenglfunctions_4_5_deprecatedbackend-functions.html
+      """
+      #  QOpenGLFunctions_4_5_DeprecatedBackend::Functions::Functions()
+      self._noteCreation(
+          QOpenGLFunctions_4_5_DeprecatedBackend.Functions, lambda: Rituals.call(
+              'ritual_ZN38QOpenGLFunctions_4_5_DeprecatedBackend9FunctionsC'
+              '1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QOpenGLFunctions_4_5_DeprecatedBackend.Functions,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QOpenGLFunctions_4_5_DeprecatedBackend::Functions::Functions(const
+      QOpenGLFunctions_4_5_DeprecatedBackend::Functions &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopenglfunctions_4_5_deprecatedbackend-functions.html
+
+      Parameters
+      ----------
+
+      other : QOpenGLFunctions_4_5_DeprecatedBackend.Functions
+        Passed on as a value: Qt reads the C++
+        QOpenGLFunctions_4_5_DeprecatedBackend::Functions, which stays
+        Python's own.
+      """
+      #  QOpenGLFunctions_4_5_DeprecatedBackend::Functions::Functions(const
+      #      QOpenGLFunctions_4_5_DeprecatedBackend::Functions &other)
+      self._noteCreation(
+          QOpenGLFunctions_4_5_DeprecatedBackend.Functions, lambda: Rituals.call(
+              'ritual_ZN38QOpenGLFunctions_4_5_DeprecatedBackend9FunctionsC'
+              '1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,26 +351,48 @@ class QOpenGLFunctions_4_5_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpenGLFunctions_4_5_DeprecatedBackend:
+    """
+    Gives a new QOpenGLFunctions_4_5_DeprecatedBackend made by Qt's copy
+    constructor: a C++ QOpenGLFunctions_4_5_DeprecatedBackend of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QOpenGLFunctions_4_5_DeprecatedBackend(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLFunctions_4_5_DeprecatedBackend:
+    """As '__copy__': C++ copies a QOpenGLFunctions_4_5_DeprecatedBackend whole."""
+    return QOpenGLFunctions_4_5_DeprecatedBackend(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QOpenGLFunctions_4_5_DeprecatedBackend) -> None:
     """
-    Qt's 'QOpenGLFunctions_4_5_DeprecatedBackend::
-    QOpenGLFunctions_4_5_DeprecatedBackend(QOpenGLContext *c)': leans on
-    'QOpenGLFunctions_4_5_DeprecatedBackend::init()', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    Notes what was given, for Qt's 'QOpenGLFunctions_4_5_DeprecatedBackend::
+    QOpenGLFunctions_4_5_DeprecatedBackend(const
+    QOpenGLFunctions_4_5_DeprecatedBackend &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_4_5_deprecatedbackend.html
+
+    Parameters
+    ----------
+
+    other : QOpenGLFunctions_4_5_DeprecatedBackend
+      Passed on as a value: Qt reads the C++
+      QOpenGLFunctions_4_5_DeprecatedBackend, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_4_5_DeprecatedBackend.__init__' has no cute "
-        "function yet. Qt's "
-        "'QOpenGLFunctions_4_5_DeprecatedBackend::QOpenGLFunctions_4_5_Depre"
-        "catedBackend(QOpenGLContext *c)': leans on "
-        "'QOpenGLFunctions_4_5_DeprecatedBackend::init()', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+    #  QOpenGLFunctions_4_5_DeprecatedBackend::
+    #      QOpenGLFunctions_4_5_DeprecatedBackend(const
+    #      QOpenGLFunctions_4_5_DeprecatedBackend &other)
+    self._noteCreation(
+        QOpenGLFunctions_4_5_DeprecatedBackend, lambda: Rituals.call(
+            'ritual_ZN38QOpenGLFunctions_4_5_DeprecatedBackendC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

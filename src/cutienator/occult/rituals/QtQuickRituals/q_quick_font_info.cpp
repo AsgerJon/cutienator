@@ -317,3 +317,37 @@ bool ritual_take_QQuickFontInfo(
     void *call) {
   return static_cast<CuteQQuickFontInfo *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qfontinfo.h>
+
+//  reads the data member QFont QQuickFontInfo::m_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_14QQuickFontInfo6m_font(QQuickFontInfo *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QFont QQuickFontInfo::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickFontInfo6m_font(
+    QQuickFontInfo *self,
+    const QFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member QFontInfo QQuickFontInfo::m_info
+extern "C" Q_DECL_EXPORT
+QFontInfo *ritual_get_14QQuickFontInfo6m_info(QQuickFontInfo *self) {
+  return &self->m_info;
+}
+
+//  writes the data member QFontInfo QQuickFontInfo::m_info
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickFontInfo6m_info(
+    QQuickFontInfo *self,
+    const QFontInfo *value) {
+  self->m_info = *value;
+}

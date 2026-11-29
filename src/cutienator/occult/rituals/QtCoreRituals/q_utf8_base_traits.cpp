@@ -163,3 +163,20 @@ void ritual_ZN15QUtf8BaseTraits12advanceUtf16ERPKDsx(
     qsizetype n) {
   QUtf8BaseTraits::advanceUtf16(*ptr, n);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QUtf8BaseTraits::QUtf8BaseTraits()
+extern "C" Q_DECL_EXPORT
+QUtf8BaseTraits *ritual_ZN15QUtf8BaseTraitsC1Ev() {
+  return new QUtf8BaseTraits();
+}
+
+//  QUtf8BaseTraits::QUtf8BaseTraits(const QUtf8BaseTraits &other)
+extern "C" Q_DECL_EXPORT
+QUtf8BaseTraits *ritual_ZN15QUtf8BaseTraitsC1ERKS_(
+    const QUtf8BaseTraits *other) {
+  return new QUtf8BaseTraits(*other);
+}

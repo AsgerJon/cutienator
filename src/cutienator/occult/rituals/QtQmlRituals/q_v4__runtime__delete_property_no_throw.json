@@ -10,6 +10,10 @@
     ],
     "ritual_ZN3QV47Runtime22DeleteProperty_NoThrowD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV47Runtime22DeleteProperty_NoThrowC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime22DeleteProperty_NoThrowC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

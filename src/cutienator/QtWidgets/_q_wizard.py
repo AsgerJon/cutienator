@@ -14,11 +14,11 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QDialog, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QSize, QVariant
   from ..QtGui import QPaintEvent, QPixmap, QResizeEvent
@@ -52,18 +52,19 @@ class QWizard(QDialog):
   -----------
 
   Every function of Qt's QWizard that has a ritual and that Python can call
-  so far, 51 names in all: 'metaObject', 'tr', 'addPage', 'setPage',
-  'removePage', 'page', 'hasVisitedPage', 'setStartId', 'startId',
-  'currentPage', 'currentId', 'validateCurrentPage', 'nextId', 'setField',
-  'field', 'setWizardStyle', 'wizardStyle', 'setOption', 'testOption',
-  'setOptions', 'options', 'setButtonText', 'buttonText', 'setButton',
-  'button', 'setTitleFormat', 'titleFormat', 'setSubTitleFormat',
-  'subTitleFormat', 'setPixmap', 'pixmap', 'setSideWidget', 'sideWidget',
-  'setDefaultProperty', 'setVisible', 'sizeHint', 'currentIdChanged',
-  'helpRequested', 'customButtonClicked', 'pageAdded', 'pageRemoved', 'back',
-  'next', 'setCurrentId', 'restart', 'event', 'resizeEvent', 'paintEvent',
-  'done', 'initializePage', 'cleanupPage'. It can be made from Python, in 1
-  way; see '__init__'.
+  so far, 54 names in all: 'metaObject', 'tr', 'addPage', 'setPage',
+  'removePage', 'page', 'hasVisitedPage', 'visitedIds', 'pageIds',
+  'setStartId', 'startId', 'currentPage', 'currentId', 'validateCurrentPage',
+  'nextId', 'setField', 'field', 'setWizardStyle', 'wizardStyle',
+  'setOption', 'testOption', 'setOptions', 'options', 'setButtonText',
+  'buttonText', 'setButtonLayout', 'setButton', 'button', 'setTitleFormat',
+  'titleFormat', 'setSubTitleFormat', 'subTitleFormat', 'setPixmap',
+  'pixmap', 'setSideWidget', 'sideWidget', 'setDefaultProperty',
+  'setVisible', 'sizeHint', 'currentIdChanged', 'helpRequested',
+  'customButtonClicked', 'pageAdded', 'pageRemoved', 'back', 'next',
+  'setCurrentId', 'restart', 'event', 'resizeEvent', 'paintEvent', 'done',
+  'initializePage', 'cleanupPage'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,12 +75,6 @@ class QWizard(QDialog):
     one of Qt's own inner workings.
   - Qt's 'QWizard::~QWizard()': the destructor: Python never removes a C++
     QWizard.
-  - Qt's 'QList<int> QWizard::visitedIds() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'QList<int> QWizard::pageIds() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'void QWizard::setButtonLayout(const QList<WizardButton> &layout)':
-    names 'QList<QWizard::WizardButton>', which has no cute class yet.
   - Qt's 'QWizardPrivate *QWizard::d_func()': gives 'QWizardPrivate', which
     has no cute class yet.
   - Qt's 'const QWizardPrivate *QWizard::d_func() const': gives
@@ -103,9 +98,6 @@ class QWizard(QDialog):
   - Qt tells when it has removed the C++ QWizard. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QWizard that has no cute function yet, 'pageIds',
-    'setButtonLayout', 'visitedIds', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QWizard, each a class in here as in C++, and
@@ -178,6 +170,18 @@ class QWizard(QDialog):
     MacStyle = Kee[int](2)
     AeroStyle = Kee[int](3)
     NStyles = Kee[int](4)
+
+  #  Qt's 'QList<QWizard::WizardButton>': the list of QWizard::WizardButton,
+  #  which 'QList[WizardButton]' gives. It is made here, so that there is one
+  #  as soon as there can be a QWizard::WizardButton.
+  QList.createKind(
+      WizardButton, 'enum',
+      make='ritual_list_make_QWizard__WizardButton',
+      add='ritual_list_add_QWizard__WizardButton',
+      size='ritual_list_size_QWizard__WizardButton',
+      at='ritual_list_at_QWizard__WizardButton',
+      drop='ritual_list_drop_QWizard__WizardButton',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,6 +343,38 @@ class QWizard(QDialog):
     """
     #  bool QWizard::hasVisitedPage(int id) const
     return self.uglySide.call('ritual_ZNK7QWizard14hasVisitedPageEi', id)
+
+  def visitedIds(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QWizard::visitedIds() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwizard.html#visitedIds
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QWizard::visitedIds() const
+    address = self.uglySide.call('ritual_ZNK7QWizard10visitedIdsEv')
+    return QList[int]._cuteOwning(address)
+
+  def pageIds(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QWizard::pageIds() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwizard.html#pageIds
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QWizard::pageIds() const
+    address = self.uglySide.call('ritual_ZNK7QWizard7pageIdsEv')
+    return QList[int]._cuteOwning(address)
 
   def startId(self) -> int:
     """
@@ -766,6 +802,28 @@ class QWizard(QDialog):
     self.uglySide.call(
         'ritual_ZN7QWizard13setButtonTextENS_12WizardButtonERK7QString',
         which.value, text,
+    )
+
+  @overload(QList[WizardButton])
+  def setButtonLayout(self, layout: QList[WizardButton]) -> None:
+    """
+    Calls Qt's 'void QWizard::setButtonLayout(const QList<WizardButton>
+    &layout)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwizard.html#setButtonLayout
+
+    Parameters
+    ----------
+
+    layout : QList[WizardButton]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QWizard::setButtonLayout(const QList<WizardButton> &layout)
+    self.uglySide.call(
+        'ritual_ZN7QWizard15setButtonLayoutERK5QListINS_12WizardButtonEE',
+        self._valueOf(layout),
     )
 
   @overload(WizardButton, QAbstractButton)
@@ -1286,36 +1344,3 @@ class QWizard(QDialog):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QWizard11cleanupPageEi'
     self.uglySide.call(ritual, id)
-
-  @staticmethod
-  def pageIds(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QWizard::pageIds() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWizard.pageIds' has no cute function yet. Qt's 'QList<int> "
-        "QWizard::pageIds() const': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
-  def setButtonLayout(*__, **_) -> Never:
-    """
-    Qt's 'void QWizard::setButtonLayout(const QList<WizardButton> &layout)':
-    names 'QList<QWizard::WizardButton>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWizard.setButtonLayout' has no cute function yet. Qt's 'void "
-        "QWizard::setButtonLayout(const QList<WizardButton> &layout)': "
-        "names 'QList<QWizard::WizardButton>', which has no cute class yet.")
-
-  @staticmethod
-  def visitedIds(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QWizard::visitedIds() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWizard.visitedIds' has no cute function yet. Qt's 'QList<int> "
-        "QWizard::visitedIds() const': gives a type Python has no way to "
-        "take yet.")

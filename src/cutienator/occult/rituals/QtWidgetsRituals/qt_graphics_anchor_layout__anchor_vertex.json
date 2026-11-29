@@ -20,6 +20,40 @@
     ],
     "ritual_own_ZNK22QtGraphicsAnchorLayout12AnchorVertex8toStringEv": [
       "text", "address"
+    ],
+    "ritual_ZN22QtGraphicsAnchorLayout12AnchorVertexC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout12AnchorVertex6m_item": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout12AnchorVertex6m_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout12AnchorVertex6m_edge": [
+      "int", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout12AnchorVertex6m_edge": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout12AnchorVertex8distance": [
+      "double", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout12AnchorVertex8distance": [
+      "nothing", "address", "double"
+    ],
+    "ritual_list_make_QtGraphicsAnchorLayout__AnchorVertex_ptr": ["address"],
+    "ritual_list_add_QtGraphicsAnchorLayout__AnchorVertex_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QtGraphicsAnchorLayout__AnchorVertex_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QtGraphicsAnchorLayout__AnchorVertex_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QtGraphicsAnchorLayout__AnchorVertex_ptr": [
+      "nothing", "address"
     ]
   }
 }

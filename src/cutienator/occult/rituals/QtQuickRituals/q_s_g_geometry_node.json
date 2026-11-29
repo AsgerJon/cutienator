@@ -26,6 +26,22 @@
     "ritual_ZN15QSGGeometryNodeC1ER22QSGGeometryNodePrivate": [
       "address", "address"
     ],
-    "ritual_take_QSGGeometryNode": ["bool", "address", "chars", "address"]
+    "ritual_take_QSGGeometryNode": ["bool", "address", "chars", "address"],
+    "ritual_get_15QSGGeometryNode14m_render_order": ["int", "address"],
+    "ritual_set_15QSGGeometryNode14m_render_order": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QSGGeometryNode10m_material": ["address", "address"],
+    "ritual_set_15QSGGeometryNode10m_material": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSGGeometryNode17m_opaque_material": ["address", "address"],
+    "ritual_set_15QSGGeometryNode17m_opaque_material": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSGGeometryNode9m_opacity": ["double", "address"],
+    "ritual_set_15QSGGeometryNode9m_opacity": [
+      "nothing", "address", "double"
+    ]
   }
 }

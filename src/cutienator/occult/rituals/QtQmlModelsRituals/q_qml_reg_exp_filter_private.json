@@ -6,6 +6,11 @@
   ],
   "sigils": {
     "ritual_ZN23QQmlRegExpFilterPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK23QQmlRegExpFilterPrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK23QQmlRegExpFilterPrivate6q_funcEv": ["address", "address"],
+    "ritual_ZN23QQmlRegExpFilterPrivateC1Ev": ["address"],
+    "ritual_get_23QQmlRegExpFilterPrivate6regExp": ["address", "address"],
+    "ritual_set_23QQmlRegExpFilterPrivate6regExp": [
+      "nothing", "address", "address"
+    ]
   }
 }

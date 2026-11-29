@@ -46,3 +46,21 @@ void ritual_ZN6QQmlSA21SourceLocationPrivateD1Ev(
     QQmlSA::SourceLocationPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlSA::SourceLocationPrivate::SourceLocationPrivate()
+extern "C" Q_DECL_EXPORT
+QQmlSA::SourceLocationPrivate *ritual_ZN6QQmlSA21SourceLocationPrivateC1Ev() {
+  return new QQmlSA::SourceLocationPrivate();
+}
+
+//  QQmlSA::SourceLocationPrivate::SourceLocationPrivate(const
+//      QQmlSA::SourceLocationPrivate &other)
+extern "C" Q_DECL_EXPORT
+QQmlSA::SourceLocationPrivate *ritual_ZN6QQmlSA21SourceLocationPrivateC1ERKS0_(
+    const QQmlSA::SourceLocationPrivate *other) {
+  return new QQmlSA::SourceLocationPrivate(*other);
+}

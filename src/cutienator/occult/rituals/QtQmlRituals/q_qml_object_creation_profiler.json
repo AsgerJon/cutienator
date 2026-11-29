@@ -11,6 +11,13 @@
     "ritual_ZN26QQmlObjectCreationProfilerD1Ev": ["nothing", "address"],
     "ritual_ZN26QQmlObjectCreationProfiler6updateEPN3QV425ExecutableCompilationUnitEPKNS0_12CompiledData6ObjectERK7QStringRK4QUrl": [
       "nothing", "address", "address", "address", "text", "address"
+    ],
+    "ritual_ZN26QQmlObjectCreationProfilerC1ERKS_": ["address", "address"],
+    "ritual_get_26QQmlObjectCreationProfiler8profiler": [
+      "address", "address"
+    ],
+    "ritual_set_26QQmlObjectCreationProfiler8profiler": [
+      "nothing", "address", "address"
     ]
   }
 }

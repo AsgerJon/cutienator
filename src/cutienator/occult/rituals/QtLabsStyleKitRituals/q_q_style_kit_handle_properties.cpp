@@ -89,3 +89,41 @@ void ritual_ZN26QQStyleKitHandleProperties13secondChangedEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQStyleKitDelegateProperties *
+//      QQStyleKitHandleProperties::m_first
+extern "C" Q_DECL_EXPORT
+QQStyleKitDelegateProperties *ritual_get_26QQStyleKitHandleProperties7m_first(
+    QQStyleKitHandleProperties *self) {
+  return self->m_first;
+}
+
+//  writes the data member QQStyleKitDelegateProperties *
+//      QQStyleKitHandleProperties::m_first
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQStyleKitHandleProperties7m_first(
+    QQStyleKitHandleProperties *self,
+    QQStyleKitDelegateProperties *value) {
+  self->m_first = value;
+}
+
+//  reads the data member QQStyleKitDelegateProperties *
+//      QQStyleKitHandleProperties::m_second
+extern "C" Q_DECL_EXPORT
+QQStyleKitDelegateProperties *ritual_get_26QQStyleKitHandleProperties8m_second(
+    QQStyleKitHandleProperties *self) {
+  return self->m_second;
+}
+
+//  writes the data member QQStyleKitDelegateProperties *
+//      QQStyleKitHandleProperties::m_second
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQStyleKitHandleProperties8m_second(
+    QQStyleKitHandleProperties *self,
+    QQStyleKitDelegateProperties *value) {
+  self->m_second = value;
+}

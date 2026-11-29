@@ -15,14 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class AttachmentPack(CuteMixin, metaclass=MetaCute):
@@ -40,16 +46,11 @@ class AttachmentPack(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DRender::Render::AttachmentPack that has a ritual
   and that Python can call so far, 1 name in all: 'getDrawBufferIndex'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Qt3DRender::Render::AttachmentPack::AttachmentPack(const
-    RenderTarget *target, AttachmentManager *attachmentManager, const
-    QList<QRenderTargetOutput::AttachmentPoint> &drawBuffers)': names
-    'QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint>', which has no
-    cute class yet.
   - Qt's 'const std::vector<Attachment>
     &Qt3DRender::Render::AttachmentPack::attachments() const': gives
     'std::vector<Qt3DRender::Render::Attachment>', which has no cute class
@@ -147,6 +148,18 @@ class AttachmentPack(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> AttachmentPack:
+    """
+    Gives a new Qt3DRender::Render::AttachmentPack made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::AttachmentPack of its own, which
+    Python owns, holding what this one holds.
+    """
+    return AttachmentPack(self)
+
+  def __deepcopy__(self, memo: dict) -> AttachmentPack:
+    """As '__copy__': C++ copies a Qt3DRender::Render::AttachmentPack whole."""
+    return AttachmentPack(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +177,91 @@ class AttachmentPack(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::AttachmentPack::AttachmentPack()
     self._noteCreation(AttachmentPack, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender6Render14AttachmentPackC1Ev',
+    ))
+
+  @overload(
+      WAIT['Qt3DRender.Render.RenderTarget'],
+      WAIT['Qt3DRender.Render.AttachmentManager'],
+      QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint],
+  )
+  @overload(
+      WAIT['Qt3DRender.Render.RenderTarget'], NoneType,
+      QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint],
+  )
+  @overload(
+      NoneType, WAIT['Qt3DRender.Render.AttachmentManager'],
+      QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint],
+  )
+  @overload(
+      NoneType, NoneType,
+      QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint],
+  )
+  def __init__(
+      self,
+      target: Optional[Qt3DRender.Render.RenderTarget],
+      attachmentManager: Optional[Qt3DRender.Render.AttachmentManager],
+      drawBuffers: QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::AttachmentPack::AttachmentPack(const RenderTarget
+    *target, AttachmentManager *attachmentManager, const
+    QList<QRenderTargetOutput::AttachmentPoint> &drawBuffers)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-attachmentpack.html
+
+    Parameters
+    ----------
+
+    target : Optional[Qt3DRender.Render.RenderTarget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    attachmentManager : Optional[Qt3DRender.Render.AttachmentManager]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    drawBuffers : QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  Qt3DRender::Render::AttachmentPack::AttachmentPack(const RenderTarget
+    #      *target, AttachmentManager *attachmentManager, const
+    #      QList<QRenderTargetOutput::AttachmentPoint> &drawBuffers)
+    self._noteCreation(AttachmentPack, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render14AttachmentPackC1EPKNS0_12RenderTarge'
+        'tEPNS0_17AttachmentManagerERK5QListINS_19QRenderTargetOutput15Atta'
+        'chmentPointEE',
+        self._addressOf(target), self._addressOf(attachmentManager),
+        self._valueOf(drawBuffers),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: AttachmentPack) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::AttachmentPack::AttachmentPack(const
+    Qt3DRender::Render::AttachmentPack &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-attachmentpack.html
+
+    Parameters
+    ----------
+
+    other : AttachmentPack
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::AttachmentPack, which stays Python's own.
+    """
+    #  Qt3DRender::Render::AttachmentPack::AttachmentPack(const
+    #      Qt3DRender::Render::AttachmentPack &other)
+    self._noteCreation(AttachmentPack, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render14AttachmentPackC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

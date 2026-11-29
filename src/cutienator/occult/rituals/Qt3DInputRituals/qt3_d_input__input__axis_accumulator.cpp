@@ -210,3 +210,87 @@ void ritual_own_ZN9Qt3DInput5Input15AxisAccumulator16syncFromFrontEndEPKN8Qt3DCo
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::AxisAccumulator::m_sourceAxisId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_9Qt3DInput5Input15AxisAccumulator14m_sourceAxisId(
+    Qt3DInput::Input::AxisAccumulator *self) {
+  return &self->m_sourceAxisId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::AxisAccumulator::m_sourceAxisId
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input15AxisAccumulator14m_sourceAxisId(
+    Qt3DInput::Input::AxisAccumulator *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_sourceAxisId = *value;
+}
+
+//  reads the data member QAxisAccumulator::SourceAxisType
+//      Qt3DInput::Input::AxisAccumulator::m_sourceAxisType
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QAxisAccumulator::SourceAxisType ritual_get_9Qt3DInput5Input15AxisAccumulator16m_sourceAxisType(
+    Qt3DInput::Input::AxisAccumulator *self) {
+  return self->m_sourceAxisType;
+}
+
+//  writes the data member QAxisAccumulator::SourceAxisType
+//      Qt3DInput::Input::AxisAccumulator::m_sourceAxisType
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input15AxisAccumulator16m_sourceAxisType(
+    Qt3DInput::Input::AxisAccumulator *self,
+    Qt3DInput::QAxisAccumulator::SourceAxisType value) {
+  self->m_sourceAxisType = value;
+}
+
+//  reads the data member float Qt3DInput::Input::AxisAccumulator::m_scale
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DInput5Input15AxisAccumulator7m_scale(
+    Qt3DInput::Input::AxisAccumulator *self) {
+  return self->m_scale;
+}
+
+//  writes the data member float Qt3DInput::Input::AxisAccumulator::m_scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input15AxisAccumulator7m_scale(
+    Qt3DInput::Input::AxisAccumulator *self,
+    float value) {
+  self->m_scale = value;
+}
+
+//  reads the data member float Qt3DInput::Input::AxisAccumulator::m_value
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DInput5Input15AxisAccumulator7m_value(
+    Qt3DInput::Input::AxisAccumulator *self) {
+  return self->m_value;
+}
+
+//  writes the data member float Qt3DInput::Input::AxisAccumulator::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input15AxisAccumulator7m_value(
+    Qt3DInput::Input::AxisAccumulator *self,
+    float value) {
+  self->m_value = value;
+}
+
+//  reads the data member float Qt3DInput::Input::AxisAccumulator::m_velocity
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DInput5Input15AxisAccumulator10m_velocity(
+    Qt3DInput::Input::AxisAccumulator *self) {
+  return self->m_velocity;
+}
+
+//  writes the data member float
+//      Qt3DInput::Input::AxisAccumulator::m_velocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input15AxisAccumulator10m_velocity(
+    Qt3DInput::Input::AxisAccumulator *self,
+    float value) {
+  self->m_velocity = value;
+}

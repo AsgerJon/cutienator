@@ -388,3 +388,205 @@ void ritual_own_ZN28QSGSoftwareInternalImageNode10preprocessEv(
     QSGSoftwareInternalImageNode *self) {
   self->QSGSoftwareInternalImageNode::preprocess();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qpixmap.h>
+
+//  reads the data member QRectF QSGSoftwareInternalImageNode::m_targetRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_28QSGSoftwareInternalImageNode12m_targetRect(
+    QSGSoftwareInternalImageNode *self) {
+  return &self->m_targetRect;
+}
+
+//  writes the data member QRectF QSGSoftwareInternalImageNode::m_targetRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGSoftwareInternalImageNode12m_targetRect(
+    QSGSoftwareInternalImageNode *self,
+    const QRectF *value) {
+  self->m_targetRect = *value;
+}
+
+//  reads the data member QRectF
+//      QSGSoftwareInternalImageNode::m_innerTargetRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_28QSGSoftwareInternalImageNode17m_innerTargetRect(
+    QSGSoftwareInternalImageNode *self) {
+  return &self->m_innerTargetRect;
+}
+
+//  writes the data member QRectF
+//      QSGSoftwareInternalImageNode::m_innerTargetRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGSoftwareInternalImageNode17m_innerTargetRect(
+    QSGSoftwareInternalImageNode *self,
+    const QRectF *value) {
+  self->m_innerTargetRect = *value;
+}
+
+//  reads the data member QRectF
+//      QSGSoftwareInternalImageNode::m_innerSourceRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_28QSGSoftwareInternalImageNode17m_innerSourceRect(
+    QSGSoftwareInternalImageNode *self) {
+  return &self->m_innerSourceRect;
+}
+
+//  writes the data member QRectF
+//      QSGSoftwareInternalImageNode::m_innerSourceRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGSoftwareInternalImageNode17m_innerSourceRect(
+    QSGSoftwareInternalImageNode *self,
+    const QRectF *value) {
+  self->m_innerSourceRect = *value;
+}
+
+//  reads the data member QRectF
+//      QSGSoftwareInternalImageNode::m_subSourceRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_28QSGSoftwareInternalImageNode15m_subSourceRect(
+    QSGSoftwareInternalImageNode *self) {
+  return &self->m_subSourceRect;
+}
+
+//  writes the data member QRectF
+//      QSGSoftwareInternalImageNode::m_subSourceRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGSoftwareInternalImageNode15m_subSourceRect(
+    QSGSoftwareInternalImageNode *self,
+    const QRectF *value) {
+  self->m_subSourceRect = *value;
+}
+
+//  reads the data member QPixmap
+//      QSGSoftwareInternalImageNode::m_cachedMirroredPixmap
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_28QSGSoftwareInternalImageNode22m_cachedMirroredPixmap(
+    QSGSoftwareInternalImageNode *self) {
+  return &self->m_cachedMirroredPixmap;
+}
+
+//  writes the data member QPixmap
+//      QSGSoftwareInternalImageNode::m_cachedMirroredPixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGSoftwareInternalImageNode22m_cachedMirroredPixmap(
+    QSGSoftwareInternalImageNode *self,
+    const QPixmap *value) {
+  self->m_cachedMirroredPixmap = *value;
+}
+
+//  reads the data member bool
+//      QSGSoftwareInternalImageNode::m_mirrorHorizontally
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QSGSoftwareInternalImageNode20m_mirrorHorizontally(
+    QSGSoftwareInternalImageNode *self) {
+  return self->m_mirrorHorizontally;
+}
+
+//  writes the data member bool
+//      QSGSoftwareInternalImageNode::m_mirrorHorizontally
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGSoftwareInternalImageNode20m_mirrorHorizontally(
+    QSGSoftwareInternalImageNode *self,
+    bool value) {
+  self->m_mirrorHorizontally = value;
+}
+
+//  reads the data member bool
+//      QSGSoftwareInternalImageNode::m_mirrorVertically
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QSGSoftwareInternalImageNode18m_mirrorVertically(
+    QSGSoftwareInternalImageNode *self) {
+  return self->m_mirrorVertically;
+}
+
+//  writes the data member bool
+//      QSGSoftwareInternalImageNode::m_mirrorVertically
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGSoftwareInternalImageNode18m_mirrorVertically(
+    QSGSoftwareInternalImageNode *self,
+    bool value) {
+  self->m_mirrorVertically = value;
+}
+
+//  reads the data member bool QSGSoftwareInternalImageNode::m_textureIsLayer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QSGSoftwareInternalImageNode16m_textureIsLayer(
+    QSGSoftwareInternalImageNode *self) {
+  return self->m_textureIsLayer;
+}
+
+//  writes the data member bool
+//      QSGSoftwareInternalImageNode::m_textureIsLayer
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGSoftwareInternalImageNode16m_textureIsLayer(
+    QSGSoftwareInternalImageNode *self,
+    bool value) {
+  self->m_textureIsLayer = value;
+}
+
+//  reads the data member bool QSGSoftwareInternalImageNode::m_smooth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QSGSoftwareInternalImageNode8m_smooth(
+    QSGSoftwareInternalImageNode *self) {
+  return self->m_smooth;
+}
+
+//  writes the data member bool QSGSoftwareInternalImageNode::m_smooth
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGSoftwareInternalImageNode8m_smooth(
+    QSGSoftwareInternalImageNode *self,
+    bool value) {
+  self->m_smooth = value;
+}
+
+//  reads the data member bool QSGSoftwareInternalImageNode::m_tileHorizontal
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QSGSoftwareInternalImageNode16m_tileHorizontal(
+    QSGSoftwareInternalImageNode *self) {
+  return self->m_tileHorizontal;
+}
+
+//  writes the data member bool
+//      QSGSoftwareInternalImageNode::m_tileHorizontal
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGSoftwareInternalImageNode16m_tileHorizontal(
+    QSGSoftwareInternalImageNode *self,
+    bool value) {
+  self->m_tileHorizontal = value;
+}
+
+//  reads the data member bool QSGSoftwareInternalImageNode::m_tileVertical
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QSGSoftwareInternalImageNode14m_tileVertical(
+    QSGSoftwareInternalImageNode *self) {
+  return self->m_tileVertical;
+}
+
+//  writes the data member bool QSGSoftwareInternalImageNode::m_tileVertical
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGSoftwareInternalImageNode14m_tileVertical(
+    QSGSoftwareInternalImageNode *self,
+    bool value) {
+  self->m_tileVertical = value;
+}
+
+//  reads the data member bool
+//      QSGSoftwareInternalImageNode::m_cachedMirroredPixmapIsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QSGSoftwareInternalImageNode29m_cachedMirroredPixmapIsDirty(
+    QSGSoftwareInternalImageNode *self) {
+  return self->m_cachedMirroredPixmapIsDirty;
+}
+
+//  writes the data member bool
+//      QSGSoftwareInternalImageNode::m_cachedMirroredPixmapIsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSGSoftwareInternalImageNode29m_cachedMirroredPixmapIsDirty(
+    QSGSoftwareInternalImageNode *self,
+    bool value) {
+  self->m_cachedMirroredPixmapIsDirty = value;
+}

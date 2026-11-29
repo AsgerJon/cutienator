@@ -68,6 +68,23 @@
     "ritual_ZN4QCss14ValueExtractor10sizeValuesERKNS_11DeclarationEP5QSize": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN4QCss14ValueExtractorD1Ev": ["nothing", "address"]
+    "ritual_ZN4QCss14ValueExtractorD1Ev": ["nothing", "address"],
+    "ritual_ZN4QCss14ValueExtractorC1ERKS0_": ["address", "address"],
+    "ritual_get_4QCss14ValueExtractor12declarations": ["address", "address"],
+    "ritual_set_4QCss14ValueExtractor12declarations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QCss14ValueExtractor1f": ["address", "address"],
+    "ritual_set_4QCss14ValueExtractor1f": ["nothing", "address", "address"],
+    "ritual_get_4QCss14ValueExtractor10adjustment": ["int", "address"],
+    "ritual_set_4QCss14ValueExtractor10adjustment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QCss14ValueExtractor13fontExtracted": ["int", "address"],
+    "ritual_set_4QCss14ValueExtractor13fontExtracted": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QCss14ValueExtractor3pal": ["address", "address"],
+    "ritual_set_4QCss14ValueExtractor3pal": ["nothing", "address", "address"]
   }
 }

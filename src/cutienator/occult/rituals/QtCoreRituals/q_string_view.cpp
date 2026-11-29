@@ -1505,3 +1505,48 @@ qsizetype ritual_ZNK11QStringView11lastIndexOfI23QRegularExpressionMatchLb0EEExR
   return self->lastIndexOf<QRegularExpressionMatch>(*re, rmatch);
 }
 #endif  // QT_CONFIG(regularexpression)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QStringView::QStringView(const QStringView &other)
+extern "C" Q_DECL_EXPORT
+QStringView *ritual_ZN11QStringViewC1ERKS_(const QString *other) {
+  return new QStringView(QStringView(*other));
+}
+
+#if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
+//  reads the data member qsizetype QStringView::m_size
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_11QStringView6m_size(QStringView *self) {
+  return self->m_size;
+}
+#endif
+
+#if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
+//  writes the data member qsizetype QStringView::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QStringView6m_size(QStringView *self, qsizetype value) {
+  self->m_size = value;
+}
+#endif
+
+#if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
+//  reads the data member const storage_type * QStringView::m_data
+extern "C" Q_DECL_EXPORT
+const QStringView::storage_type *ritual_get_11QStringView6m_data(
+    QStringView *self) {
+  return self->m_data;
+}
+#endif
+
+#if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
+//  writes the data member const storage_type * QStringView::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QStringView6m_data(
+    QStringView *self,
+    const QStringView::storage_type *value) {
+  self->m_data = value;
+}
+#endif

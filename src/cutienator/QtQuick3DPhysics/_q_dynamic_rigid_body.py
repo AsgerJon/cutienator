@@ -15,10 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QAbstractPhysicsBody
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,7 +53,7 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
   -----------
 
   Every function of Qt's QDynamicRigidBody that has a ritual and that Python
-  can call so far, 57 names in all: 'metaObject', 'tr', 'mass', 'setMass',
+  can call so far, 59 names in all: 'metaObject', 'tr', 'mass', 'setMass',
   'density', 'setDensity', 'isKinematic', 'setIsKinematic', 'linearAxisLock',
   'setLinearAxisLock', 'angularAxisLock', 'setAngularAxisLock',
   'gravityEnabled', 'setGravityEnabled', 'applyCentralForce', 'applyForce',
@@ -58,17 +61,24 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
   'setAngularVelocity', 'setLinearVelocity', 'reset', 'updateDefaultDensity',
   'massMode', 'inertiaTensor', 'setInertiaTensor', 'centerOfMassPosition',
   'setCenterOfMassPosition', 'centerOfMassRotation',
-  'setCenterOfMassRotation', 'setKinematicPosition', 'kinematicPosition',
-  'setKinematicRotation', 'kinematicRotation', 'setKinematicEulerRotation',
-  'kinematicEulerRotation', 'setKinematicPivot', 'kinematicPivot',
-  'setIsSleeping', 'isSleeping', 'massChanged', 'densityChanged',
-  'isKinematicChanged', 'linearAxisLockChanged', 'angularAxisLockChanged',
-  'gravityEnabledChanged', 'massModeChanged', 'inertiaTensorChanged',
-  'centerOfMassPositionChanged', 'centerOfMassRotationChanged',
-  'inertiaMatrixChanged', 'kinematicPositionChanged',
-  'kinematicRotationChanged', 'kinematicEulerRotationChanged',
-  'kinematicPivotChanged', 'isSleepingChanged'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'setCenterOfMassRotation', 'readInertiaMatrix', 'setInertiaMatrix',
+  'setKinematicPosition', 'kinematicPosition', 'setKinematicRotation',
+  'kinematicRotation', 'setKinematicEulerRotation', 'kinematicEulerRotation',
+  'setKinematicPivot', 'kinematicPivot', 'setIsSleeping', 'isSleeping',
+  'massChanged', 'densityChanged', 'isKinematicChanged',
+  'linearAxisLockChanged', 'angularAxisLockChanged', 'gravityEnabledChanged',
+  'massModeChanged', 'inertiaTensorChanged', 'centerOfMassPositionChanged',
+  'centerOfMassRotationChanged', 'inertiaMatrixChanged',
+  'kinematicPositionChanged', 'kinematicRotationChanged',
+  'kinematicEulerRotationChanged', 'kinematicPivotChanged',
+  'isSleepingChanged'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QDynamicRigidBody that Python can read are
+  attributes, 15 in all: 'm_mass', 'm_density', 'm_centerOfMassPosition',
+  'm_centerOfMassRotation', 'm_inertiaMatrixList', 'm_inertiaTensor',
+  'm_isKinematic', 'm_linearAxisLock', 'm_angularAxisLock',
+  'm_gravityEnabled', 'm_massMode', 'm_kinematicPosition',
+  'm_kinematicRotation', 'm_kinematicPivot', 'm_isSleeping'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,10 +93,6 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
     gives 'QQueue<QPhysicsCommand *>', which has no cute class yet.
   - Qt's 'void QDynamicRigidBody::setMassMode(const MassMode newMassMode)':
     takes a type Python has no way to hand over yet.
-  - Qt's 'const QList<float> &QDynamicRigidBody::readInertiaMatrix() const':
-    gives 'QList<float>', which has no cute class yet.
-  - Qt's 'void QDynamicRigidBody::setInertiaMatrix(const QList<float>
-    &newInertiaMatrix)': names 'QList<float>', which has no cute class yet.
   - Qt's 'const QMatrix3x3 &QDynamicRigidBody::inertiaMatrix() const': gives
     'QGenericMatrix<3, 3, float>', which has no cute class yet.
   - Qt's 'QAbstractPhysXNode *QDynamicRigidBody::createPhysXBackend()': gives
@@ -112,9 +118,8 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QDynamicRigidBody that has no cute function yet,
-    'commandQueue', 'inertiaMatrix', 'readInertiaMatrix', 'setInertiaMatrix',
-    'setMassMode', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'commandQueue', 'inertiaMatrix', 'setMassMode', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDynamicRigidBody, each a class in here as in
@@ -209,12 +214,217 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDynamicRigidBody, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_mass = Field()
+  m_density = Field()
+  m_centerOfMassPosition = Field()
+  m_centerOfMassRotation = Field()
+  m_inertiaMatrixList = Field()
+  m_inertiaTensor = Field()
+  m_isKinematic = Field()
+  m_linearAxisLock = Field()
+  m_angularAxisLock = Field()
+  m_gravityEnabled = Field()
+  m_massMode = Field()
+  m_kinematicPosition = Field()
+  m_kinematicRotation = Field()
+  m_kinematicPivot = Field()
+  m_isSleeping = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mass.GET
+  def _getM_mass(self) -> float:
+    """
+    Reads Qt's data member 'float QDynamicRigidBody::m_mass'.
+    """
+    #  reads the data member float QDynamicRigidBody::m_mass
+    return self.uglySide.call('ritual_get_17QDynamicRigidBody6m_mass')
+
+  @m_density.GET
+  def _getM_density(self) -> float:
+    """
+    Reads Qt's data member 'float QDynamicRigidBody::m_density'.
+    """
+    #  reads the data member float QDynamicRigidBody::m_density
+    return self.uglySide.call('ritual_get_17QDynamicRigidBody9m_density')
+
+  @m_centerOfMassPosition.GET
+  def _getM_centerOfMassPosition(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QDynamicRigidBody::m_centerOfMassPosition' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDynamicRigidBody. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QDynamicRigidBody::m_centerOfMassPosition
+    address = self.uglySide.call(
+        'ritual_get_17QDynamicRigidBody22m_centerOfMassPosition',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_centerOfMassRotation.GET
+  def _getM_centerOfMassRotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion
+    QDynamicRigidBody::m_centerOfMassRotation' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDynamicRigidBody. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuaternion
+    #      QDynamicRigidBody::m_centerOfMassRotation
+    address = self.uglySide.call(
+        'ritual_get_17QDynamicRigidBody22m_centerOfMassRotation',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_inertiaMatrixList.GET
+  def _getM_inertiaMatrixList(self) -> QList['float']:
+    """
+    Reads Qt's data member 'QList<float>
+    QDynamicRigidBody::m_inertiaMatrixList' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDynamicRigidBody. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<float>
+    #      QDynamicRigidBody::m_inertiaMatrixList
+    address = self.uglySide.call(
+        'ritual_get_17QDynamicRigidBody19m_inertiaMatrixList',
+    )
+    return QList['float']._cuteInside(address, self)
+
+  @m_inertiaTensor.GET
+  def _getM_inertiaTensor(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QDynamicRigidBody::m_inertiaTensor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDynamicRigidBody. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QDynamicRigidBody::m_inertiaTensor
+    address = self.uglySide.call(
+        'ritual_get_17QDynamicRigidBody15m_inertiaTensor',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_isKinematic.GET
+  def _getM_isKinematic(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDynamicRigidBody::m_isKinematic'.
+    """
+    #  reads the data member bool QDynamicRigidBody::m_isKinematic
+    return self.uglySide.call(
+        'ritual_get_17QDynamicRigidBody13m_isKinematic',
+    )
+
+  @m_linearAxisLock.GET
+  def _getM_linearAxisLock(self) -> AxisLock:
+    """
+    Reads Qt's data member 'QDynamicRigidBody::AxisLock
+    QDynamicRigidBody::m_linearAxisLock'.
+    """
+    #  reads the data member AxisLock QDynamicRigidBody::m_linearAxisLock
+    return QDynamicRigidBody.AxisLock(self.uglySide.call(
+        'ritual_get_17QDynamicRigidBody16m_linearAxisLock',
+    ))
+
+  @m_angularAxisLock.GET
+  def _getM_angularAxisLock(self) -> AxisLock:
+    """
+    Reads Qt's data member 'QDynamicRigidBody::AxisLock
+    QDynamicRigidBody::m_angularAxisLock'.
+    """
+    #  reads the data member AxisLock QDynamicRigidBody::m_angularAxisLock
+    return QDynamicRigidBody.AxisLock(self.uglySide.call(
+        'ritual_get_17QDynamicRigidBody17m_angularAxisLock',
+    ))
+
+  @m_gravityEnabled.GET
+  def _getM_gravityEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDynamicRigidBody::m_gravityEnabled'.
+    """
+    #  reads the data member bool QDynamicRigidBody::m_gravityEnabled
+    return self.uglySide.call(
+        'ritual_get_17QDynamicRigidBody16m_gravityEnabled',
+    )
+
+  @m_massMode.GET
+  def _getM_massMode(self) -> MassMode:
+    """
+    Reads Qt's data member 'QDynamicRigidBody::MassMode
+    QDynamicRigidBody::m_massMode'.
+    """
+    #  reads the data member MassMode QDynamicRigidBody::m_massMode
+    return QDynamicRigidBody.MassMode(self.uglySide.call(
+        'ritual_get_17QDynamicRigidBody10m_massMode',
+    ))
+
+  @m_kinematicPosition.GET
+  def _getM_kinematicPosition(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QDynamicRigidBody::m_kinematicPosition'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDynamicRigidBody. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QDynamicRigidBody::m_kinematicPosition
+    address = self.uglySide.call(
+        'ritual_get_17QDynamicRigidBody19m_kinematicPosition',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_kinematicRotation.GET
+  def _getM_kinematicRotation(self) -> RotationData:
+    """
+    Reads Qt's data member 'RotationData
+    QDynamicRigidBody::m_kinematicRotation' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDynamicRigidBody. It keeps this object alive while it is held.
+    """
+    #  reads the data member RotationData
+    #      QDynamicRigidBody::m_kinematicRotation
+    address = self.uglySide.call(
+        'ritual_get_17QDynamicRigidBody19m_kinematicRotation',
+    )
+    from ..QtQuick3DUtils import RotationData
+    return RotationData._cuteInside(address, self)
+
+  @m_kinematicPivot.GET
+  def _getM_kinematicPivot(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QDynamicRigidBody::m_kinematicPivot' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDynamicRigidBody. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QDynamicRigidBody::m_kinematicPivot
+    address = self.uglySide.call(
+        'ritual_get_17QDynamicRigidBody16m_kinematicPivot',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_isSleeping.GET
+  def _getM_isSleeping(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDynamicRigidBody::m_isSleeping'.
+    """
+    #  reads the data member bool QDynamicRigidBody::m_isSleeping
+    return self.uglySide.call('ritual_get_17QDynamicRigidBody12m_isSleeping')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -393,6 +603,26 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
+  def readInertiaMatrix(self) -> QList['float']:
+    """
+    Calls Qt's 'const QList<float> &QDynamicRigidBody::readInertiaMatrix()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdynamicrigidbody.html#readInertiaMatrix
+
+    Returns
+    -------
+
+    QList['float']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QList<float> &QDynamicRigidBody::readInertiaMatrix() const
+    address = self.uglySide.call(
+        'ritual_ZNK17QDynamicRigidBody17readInertiaMatrixEv',
+    )
+    return QList['float']._cuteOwning(address)
+
   def kinematicPosition(self) -> QVector3D:
     """
     Calls Qt's 'QVector3D QDynamicRigidBody::kinematicPosition() const'.
@@ -485,6 +715,225 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mass.SET
+  def _setM_mass(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QDynamicRigidBody::m_mass'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_mass', value, int, float)
+    #  writes the data member float QDynamicRigidBody::m_mass
+    self.uglySide.call('ritual_set_17QDynamicRigidBody6m_mass', value)
+
+  @m_density.SET
+  def _setM_density(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QDynamicRigidBody::m_density'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_density', value, int, float)
+    #  writes the data member float QDynamicRigidBody::m_density
+    self.uglySide.call('ritual_set_17QDynamicRigidBody9m_density', value)
+
+  @m_centerOfMassPosition.SET
+  def _setM_centerOfMassPosition(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QDynamicRigidBody::m_centerOfMassPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_centerOfMassPosition', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QDynamicRigidBody::m_centerOfMassPosition
+    self.uglySide.call(
+        'ritual_set_17QDynamicRigidBody22m_centerOfMassPosition',
+        self._valueOf(value),
+    )
+
+  @m_centerOfMassRotation.SET
+  def _setM_centerOfMassRotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion
+    QDynamicRigidBody::m_centerOfMassRotation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_centerOfMassRotation', value, QQuaternion)
+    #  writes the data member QQuaternion
+    #      QDynamicRigidBody::m_centerOfMassRotation
+    self.uglySide.call(
+        'ritual_set_17QDynamicRigidBody22m_centerOfMassRotation',
+        self._valueOf(value),
+    )
+
+  @m_inertiaMatrixList.SET
+  def _setM_inertiaMatrixList(self, value: QList['float']) -> None:
+    """
+    Writes Qt's data member 'QList<float>
+    QDynamicRigidBody::m_inertiaMatrixList'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['float'](value)
+    if not isinstance(value, QList['float']):
+      raise TypeException('m_inertiaMatrixList', value, QList['float'])
+    #  writes the data member QList<float>
+    #      QDynamicRigidBody::m_inertiaMatrixList
+    self.uglySide.call(
+        'ritual_set_17QDynamicRigidBody19m_inertiaMatrixList',
+        self._valueOf(value),
+    )
+
+  @m_inertiaTensor.SET
+  def _setM_inertiaTensor(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QDynamicRigidBody::m_inertiaTensor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_inertiaTensor', value, QVector3D)
+    #  writes the data member QVector3D QDynamicRigidBody::m_inertiaTensor
+    self.uglySide.call(
+        'ritual_set_17QDynamicRigidBody15m_inertiaTensor',
+        self._valueOf(value),
+    )
+
+  @m_isKinematic.SET
+  def _setM_isKinematic(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDynamicRigidBody::m_isKinematic'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isKinematic', value, bool)
+    #  writes the data member bool QDynamicRigidBody::m_isKinematic
+    self.uglySide.call(
+        'ritual_set_17QDynamicRigidBody13m_isKinematic', value,
+    )
+
+  @m_linearAxisLock.SET
+  def _setM_linearAxisLock(self, value: AxisLock) -> None:
+    """
+    Writes Qt's data member 'QDynamicRigidBody::AxisLock
+    QDynamicRigidBody::m_linearAxisLock'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDynamicRigidBody.AxisLock):
+      raise TypeException(
+          'm_linearAxisLock', value, QDynamicRigidBody.AxisLock)
+    #  writes the data member AxisLock QDynamicRigidBody::m_linearAxisLock
+    self.uglySide.call(
+        'ritual_set_17QDynamicRigidBody16m_linearAxisLock', value.value,
+    )
+
+  @m_angularAxisLock.SET
+  def _setM_angularAxisLock(self, value: AxisLock) -> None:
+    """
+    Writes Qt's data member 'QDynamicRigidBody::AxisLock
+    QDynamicRigidBody::m_angularAxisLock'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDynamicRigidBody.AxisLock):
+      raise TypeException(
+          'm_angularAxisLock', value, QDynamicRigidBody.AxisLock)
+    #  writes the data member AxisLock QDynamicRigidBody::m_angularAxisLock
+    self.uglySide.call(
+        'ritual_set_17QDynamicRigidBody17m_angularAxisLock', value.value,
+    )
+
+  @m_gravityEnabled.SET
+  def _setM_gravityEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDynamicRigidBody::m_gravityEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gravityEnabled', value, bool)
+    #  writes the data member bool QDynamicRigidBody::m_gravityEnabled
+    self.uglySide.call(
+        'ritual_set_17QDynamicRigidBody16m_gravityEnabled', value,
+    )
+
+  @m_massMode.SET
+  def _setM_massMode(self, value: MassMode) -> None:
+    """
+    Writes Qt's data member 'QDynamicRigidBody::MassMode
+    QDynamicRigidBody::m_massMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QDynamicRigidBody.MassMode):
+      raise TypeException('m_massMode', value, QDynamicRigidBody.MassMode)
+    #  writes the data member MassMode QDynamicRigidBody::m_massMode
+    self.uglySide.call(
+        'ritual_set_17QDynamicRigidBody10m_massMode', value.value,
+    )
+
+  @m_kinematicPosition.SET
+  def _setM_kinematicPosition(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QDynamicRigidBody::m_kinematicPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_kinematicPosition', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QDynamicRigidBody::m_kinematicPosition
+    self.uglySide.call(
+        'ritual_set_17QDynamicRigidBody19m_kinematicPosition',
+        self._valueOf(value),
+    )
+
+  @m_kinematicRotation.SET
+  def _setM_kinematicRotation(self, value: RotationData) -> None:
+    """
+    Writes Qt's data member 'RotationData
+    QDynamicRigidBody::m_kinematicRotation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import RotationData
+    if not isinstance(value, RotationData):
+      raise TypeException('m_kinematicRotation', value, RotationData)
+    #  writes the data member RotationData
+    #      QDynamicRigidBody::m_kinematicRotation
+    self.uglySide.call(
+        'ritual_set_17QDynamicRigidBody19m_kinematicRotation',
+        self._valueOf(value),
+    )
+
+  @m_kinematicPivot.SET
+  def _setM_kinematicPivot(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QDynamicRigidBody::m_kinematicPivot'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_kinematicPivot', value, QVector3D)
+    #  writes the data member QVector3D QDynamicRigidBody::m_kinematicPivot
+    self.uglySide.call(
+        'ritual_set_17QDynamicRigidBody16m_kinematicPivot',
+        self._valueOf(value),
+    )
+
+  @m_isSleeping.SET
+  def _setM_isSleeping(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDynamicRigidBody::m_isSleeping'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isSleeping', value, bool)
+    #  writes the data member bool QDynamicRigidBody::m_isSleeping
+    self.uglySide.call('ritual_set_17QDynamicRigidBody12m_isSleeping', value)
 
   @overload(float)
   def setMass(self, mass: float) -> None:
@@ -720,6 +1169,30 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
         'ritual_ZN17QDynamicRigidBody23setCenterOfMassRotationERK11QQuatern'
         'ion',
         self._valueOf(newCenterOfMassRotation),
+    )
+
+  @overload(QList['float'])
+  def setInertiaMatrix(self, newInertiaMatrix: QList['float']) -> None:
+    """
+    Calls Qt's 'void QDynamicRigidBody::setInertiaMatrix(const QList<float>
+    &newInertiaMatrix)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdynamicrigidbody.html#setInertiaMatrix
+
+    Parameters
+    ----------
+
+    newInertiaMatrix : QList['float']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QDynamicRigidBody::setInertiaMatrix(const QList<float>
+    #      &newInertiaMatrix)
+    self.uglySide.call(
+        'ritual_ZN17QDynamicRigidBody16setInertiaMatrixERK5QListIfE',
+        self._valueOf(newInertiaMatrix),
     )
 
   @overload(QVector3D)
@@ -1353,29 +1826,6 @@ class QDynamicRigidBody(QAbstractPhysicsBody):
         "'QDynamicRigidBody.inertiaMatrix' has no cute function yet. Qt's "
         "'const QMatrix3x3 &QDynamicRigidBody::inertiaMatrix() const': "
         "gives 'QGenericMatrix<3, 3, float>', which has no cute class yet.")
-
-  @staticmethod
-  def readInertiaMatrix(*__, **_) -> Never:
-    """
-    Qt's 'const QList<float> &QDynamicRigidBody::readInertiaMatrix() const':
-    gives 'QList<float>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDynamicRigidBody.readInertiaMatrix' has no cute function yet. "
-        "Qt's 'const QList<float> &QDynamicRigidBody::readInertiaMatrix() "
-        "const': gives 'QList<float>', which has no cute class yet.")
-
-  @staticmethod
-  def setInertiaMatrix(*__, **_) -> Never:
-    """
-    Qt's 'void QDynamicRigidBody::setInertiaMatrix(const QList<float>
-    &newInertiaMatrix)': names 'QList<float>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDynamicRigidBody.setInertiaMatrix' has no cute function yet. "
-        "Qt's 'void QDynamicRigidBody::setInertiaMatrix(const QList<float> "
-        "&newInertiaMatrix)': names 'QList<float>', which has no cute class "
-        "yet.")
 
   @staticmethod
   def setMassMode(*__, **_) -> Never:

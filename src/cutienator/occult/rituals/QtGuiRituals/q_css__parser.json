@@ -139,6 +139,19 @@
       "bool", "address", "int", "address"
     ],
     "ritual_ZN4QCss6Parser11recordErrorEv": ["bool", "address"],
-    "ritual_ZN4QCss6ParserD1Ev": ["nothing", "address"]
+    "ritual_ZN4QCss6ParserD1Ev": ["nothing", "address"],
+    "ritual_ZN4QCss6ParserC1ERKS0_": ["address", "address"],
+    "ritual_get_4QCss6Parser7symbols": ["address", "address"],
+    "ritual_set_4QCss6Parser7symbols": ["nothing", "address", "address"],
+    "ritual_get_4QCss6Parser5index": ["int", "address"],
+    "ritual_set_4QCss6Parser5index": ["nothing", "address", "int"],
+    "ritual_get_4QCss6Parser10errorIndex": ["int", "address"],
+    "ritual_set_4QCss6Parser10errorIndex": ["nothing", "address", "int"],
+    "ritual_get_4QCss6Parser18hasEscapeSequences": ["bool", "address"],
+    "ritual_set_4QCss6Parser18hasEscapeSequences": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_4QCss6Parser10sourcePath": ["text", "address"],
+    "ritual_set_4QCss6Parser10sourcePath": ["nothing", "address", "text"]
   }
 }

@@ -40,3 +40,50 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QPlaceUserPrivateD1Ev(QPlaceUserPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QPlaceUserPrivate::QPlaceUserPrivate()
+extern "C" Q_DECL_EXPORT
+QPlaceUserPrivate *ritual_ZN17QPlaceUserPrivateC1Ev() {
+  return new QPlaceUserPrivate();
+}
+
+//  QPlaceUserPrivate::QPlaceUserPrivate(const QPlaceUserPrivate &other)
+extern "C" Q_DECL_EXPORT
+QPlaceUserPrivate *ritual_ZN17QPlaceUserPrivateC1ERKS_(
+    const QPlaceUserPrivate *other) {
+  return new QPlaceUserPrivate(*other);
+}
+
+//  reads the data member QString QPlaceUserPrivate::userId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QPlaceUserPrivate6userId(QPlaceUserPrivate *self) {
+  return new QString(self->userId);
+}
+
+//  writes the data member QString QPlaceUserPrivate::userId
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPlaceUserPrivate6userId(
+    QPlaceUserPrivate *self,
+    const QString *value) {
+  self->userId = *value;
+}
+
+//  reads the data member QString QPlaceUserPrivate::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QPlaceUserPrivate4name(QPlaceUserPrivate *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QPlaceUserPrivate::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPlaceUserPrivate4name(
+    QPlaceUserPrivate *self,
+    const QString *value) {
+  self->name = *value;
+}

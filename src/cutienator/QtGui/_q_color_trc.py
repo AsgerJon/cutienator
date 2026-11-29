@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QColorTrc(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QColorTrc that has a ritual and that Python can call
   so far, 12 names in all: 'isIdentity', 'isValid', 'apply', 'applyExtended',
   'applyInverse', 'applyInverseExtended', 'table', 'fun', 'hdr', 'type',
-  '__eq__', '__ne__'. It can be made from Python, in 4 ways; see '__init__'.
+  '__eq__', '__ne__'. It can be made from Python, in 5 ways; see '__init__'.
+  The data members of Qt's QColorTrc that Python can read are attributes, 4
+  in all: 'm_type', 'm_fun', 'm_table', 'm_hdr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,12 +124,67 @@ class QColorTrc(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColorTrc, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_type = Field()
+  m_fun = Field()
+  m_table = Field()
+  m_hdr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'QColorTrc::Type QColorTrc::m_type'.
+    """
+    #  reads the data member Type QColorTrc::m_type
+    return QColorTrc.Type(self.uglySide.call('ritual_get_9QColorTrc6m_type'))
+
+  @m_fun.GET
+  def _getM_fun(self) -> QColorTransferFunction:
+    """
+    Reads Qt's data member 'QColorTransferFunction QColorTrc::m_fun' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QColorTrc. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColorTransferFunction QColorTrc::m_fun
+    address = self.uglySide.call('ritual_get_9QColorTrc5m_fun')
+    from . import QColorTransferFunction
+    return QColorTransferFunction._cuteInside(address, self)
+
+  @m_table.GET
+  def _getM_table(self) -> QColorTransferTable:
+    """
+    Reads Qt's data member 'QColorTransferTable QColorTrc::m_table' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QColorTrc. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColorTransferTable QColorTrc::m_table
+    address = self.uglySide.call('ritual_get_9QColorTrc7m_table')
+    from . import QColorTransferTable
+    return QColorTransferTable._cuteInside(address, self)
+
+  @m_hdr.GET
+  def _getM_hdr(self) -> QColorTransferGenericFunction:
+    """
+    Reads Qt's data member 'QColorTransferGenericFunction QColorTrc::m_hdr'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QColorTrc. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColorTransferGenericFunction QColorTrc::m_hdr
+    address = self.uglySide.call('ritual_get_9QColorTrc5m_hdr')
+    from . import QColorTransferGenericFunction
+    return QColorTransferGenericFunction._cuteInside(address, self)
 
   def isIdentity(self) -> bool:
     """
@@ -286,6 +345,53 @@ class QColorTrc(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_type.SET
+  def _setM_type(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QColorTrc::Type QColorTrc::m_type'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QColorTrc.Type):
+      raise TypeException('m_type', value, QColorTrc.Type)
+    #  writes the data member Type QColorTrc::m_type
+    self.uglySide.call('ritual_set_9QColorTrc6m_type', value.value)
+
+  @m_fun.SET
+  def _setM_fun(self, value: QColorTransferFunction) -> None:
+    """
+    Writes Qt's data member 'QColorTransferFunction QColorTrc::m_fun'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QColorTransferFunction
+    if not isinstance(value, QColorTransferFunction):
+      raise TypeException('m_fun', value, QColorTransferFunction)
+    #  writes the data member QColorTransferFunction QColorTrc::m_fun
+    self.uglySide.call('ritual_set_9QColorTrc5m_fun', self._valueOf(value))
+
+  @m_table.SET
+  def _setM_table(self, value: QColorTransferTable) -> None:
+    """
+    Writes Qt's data member 'QColorTransferTable QColorTrc::m_table'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QColorTransferTable
+    if not isinstance(value, QColorTransferTable):
+      raise TypeException('m_table', value, QColorTransferTable)
+    #  writes the data member QColorTransferTable QColorTrc::m_table
+    self.uglySide.call('ritual_set_9QColorTrc7m_table', self._valueOf(value))
+
+  @m_hdr.SET
+  def _setM_hdr(self, value: QColorTransferGenericFunction) -> None:
+    """
+    Writes Qt's data member 'QColorTransferGenericFunction QColorTrc::m_hdr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QColorTransferGenericFunction
+    if not isinstance(value, QColorTransferGenericFunction):
+      raise TypeException('m_hdr', value, QColorTransferGenericFunction)
+    #  writes the data member QColorTransferGenericFunction QColorTrc::m_hdr
+    self.uglySide.call('ritual_set_9QColorTrc5m_hdr', self._valueOf(value))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,6 +399,17 @@ class QColorTrc(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QColorTrc:
+    """
+    Gives a new QColorTrc made by Qt's copy constructor: a C++ QColorTrc of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QColorTrc(self)
+
+  def __deepcopy__(self, memo: dict) -> QColorTrc:
+    """As '__copy__': C++ copies a QColorTrc whole."""
+    return QColorTrc(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QColorTrc) -> bool:
@@ -430,6 +547,26 @@ class QColorTrc(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QColorTrc, lambda: Rituals.call(
         'ritual_ZN9QColorTrcC1ERK29QColorTransferGenericFunction',
         self._valueOf(hdr),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QColorTrc) -> None:
+    """
+    Notes what was given, for Qt's 'QColorTrc::QColorTrc(const QColorTrc
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolortrc.html#QColorTrc
+
+    Parameters
+    ----------
+
+    other : QColorTrc
+      Passed on as a value: Qt reads the C++ QColorTrc, which stays Python's
+      own.
+    """
+    #  QColorTrc::QColorTrc(const QColorTrc &other)
+    self._noteCreation(QColorTrc, lambda: Rituals.call(
+        'ritual_ZN9QColorTrcC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

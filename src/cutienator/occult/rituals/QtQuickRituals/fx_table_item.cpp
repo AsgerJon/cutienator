@@ -228,3 +228,30 @@ bool ritual_own_ZNK11FxTableItem8containsEdd(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_tableview)
+#include <QtCore/qpoint.h>
+
+//  FxTableItem::FxTableItem(const FxTableItem &other)
+extern "C" Q_DECL_EXPORT
+FxTableItem *ritual_ZN11FxTableItemC1ERKS_(const FxTableItem *other) {
+  return new CuteFxTableItem(*other);
+}
+
+//  reads the data member QPoint FxTableItem::cell
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_11FxTableItem4cell(FxTableItem *self) {
+  return &self->cell;
+}
+
+//  writes the data member QPoint FxTableItem::cell
+extern "C" Q_DECL_EXPORT
+void ritual_set_11FxTableItem4cell(FxTableItem *self, const QPoint *value) {
+  self->cell = *value;
+}
+
+#endif  // QT_CONFIG(quick_tableview)

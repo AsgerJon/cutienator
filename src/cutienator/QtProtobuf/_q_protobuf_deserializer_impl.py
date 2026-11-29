@@ -15,12 +15,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from . import QAbstractProtobufSerializer, QProtobufDeserializerBase
+from . import QtProtobuf, QAbstractProtobufSerializer
+from . import QProtobufDeserializerBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QByteArrayView
 else:
@@ -28,6 +31,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArrayView = WAIT['QByteArrayView']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QProtobufDeserializerImpl(QProtobufDeserializerBase):
@@ -45,7 +52,9 @@ class QProtobufDeserializerImpl(QProtobufDeserializerBase):
   Every function of Qt's QProtobufDeserializerImpl that has a ritual and that
   Python can call so far, 4 names in all: 'reset', 'setError', 'skipVarint',
   'setUnexpectedEndOfStreamError'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QProtobufDeserializerImpl that Python can read are attributes, 3 in
+  all: 'm_it', 'm_wireType', 'm_parent'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -89,6 +98,14 @@ class QProtobufDeserializerImpl(QProtobufDeserializerBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QProtobufDeserializerImpl, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_it = Field()
+  m_wireType = Field()
+  m_parent = Field()
 
   #  Virtual Variables
 
@@ -96,9 +113,100 @@ class QProtobufDeserializerImpl(QProtobufDeserializerBase):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_it.GET
+  def _getM_it(self) -> QProtobufSelfcheckIterator:
+    """
+    Reads Qt's data member 'QProtobufSelfcheckIterator
+    QProtobufDeserializerImpl::m_it' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QProtobufDeserializerImpl. It keeps this object alive while it is held.
+    """
+    #  reads the data member QProtobufSelfcheckIterator
+    #      QProtobufDeserializerImpl::m_it
+    address = self.uglySide.call(
+        'ritual_get_25QProtobufDeserializerImpl4m_it',
+    )
+    from . import QProtobufSelfcheckIterator
+    return QProtobufSelfcheckIterator._cuteInside(address, self)
+
+  @m_wireType.GET
+  def _getM_wireType(self) -> QtProtobuf.WireTypes:
+    """
+    Reads Qt's data member 'QtProtobuf::WireTypes
+    QProtobufDeserializerImpl::m_wireType'.
+    """
+    #  reads the data member QtProtobuf::WireTypes
+    #      QProtobufDeserializerImpl::m_wireType
+    return QtProtobuf.WireTypes(self.uglySide.call(
+        'ritual_get_25QProtobufDeserializerImpl10m_wireType',
+    ))
+
+  @m_parent.GET
+  def _getM_parent(self) -> Optional[QProtobufSerializerPrivate]:
+    """
+    Reads Qt's data member 'QProtobufSerializerPrivate *
+    QProtobufDeserializerImpl::m_parent'.
+    """
+    #  reads the data member QProtobufSerializerPrivate *
+    #      QProtobufDeserializerImpl::m_parent
+    address = self.uglySide.call(
+        'ritual_get_25QProtobufDeserializerImpl8m_parent',
+    )
+    from . import QProtobufSerializerPrivate
+    return QProtobufSerializerPrivate._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_it.SET
+  def _setM_it(self, value: QProtobufSelfcheckIterator) -> None:
+    """
+    Writes Qt's data member 'QProtobufSelfcheckIterator
+    QProtobufDeserializerImpl::m_it'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QProtobufSelfcheckIterator
+    if not isinstance(value, QProtobufSelfcheckIterator):
+      raise TypeException('m_it', value, QProtobufSelfcheckIterator)
+    #  writes the data member QProtobufSelfcheckIterator
+    #      QProtobufDeserializerImpl::m_it
+    self.uglySide.call(
+        'ritual_set_25QProtobufDeserializerImpl4m_it', self._valueOf(value),
+    )
+
+  @m_wireType.SET
+  def _setM_wireType(self, value: QtProtobuf.WireTypes) -> None:
+    """
+    Writes Qt's data member 'QtProtobuf::WireTypes
+    QProtobufDeserializerImpl::m_wireType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtProtobuf.WireTypes):
+      raise TypeException('m_wireType', value, QtProtobuf.WireTypes)
+    #  writes the data member QtProtobuf::WireTypes
+    #      QProtobufDeserializerImpl::m_wireType
+    self.uglySide.call(
+        'ritual_set_25QProtobufDeserializerImpl10m_wireType', value.value,
+    )
+
+  @m_parent.SET
+  def _setM_parent(self, value: QProtobufSerializerPrivate) -> None:
+    """
+    Writes Qt's data member 'QProtobufSerializerPrivate *
+    QProtobufDeserializerImpl::m_parent'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QProtobufSerializerPrivate
+    if not isinstance(value, (QProtobufSerializerPrivate, NoneType)):
+      raise TypeException(
+          'm_parent', value, QProtobufSerializerPrivate, NoneType)
+    #  writes the data member QProtobufSerializerPrivate *
+    #      QProtobufDeserializerImpl::m_parent
+    self.uglySide.call(
+        'ritual_set_25QProtobufDeserializerImpl8m_parent',
+        self._addressOf(value),
+    )
 
   @overload(QAbstractProtobufSerializer.Error, str)
   def setError(

@@ -11,6 +11,8 @@
     "ritual_ZN22QPointingDeviceForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QPointingDeviceForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN22QPointingDeviceForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN22QPointingDeviceForeignC1Ev": ["address"],
+    "ritual_ZN22QPointingDeviceForeignC1ERKS_": ["address", "address"]
   }
 }

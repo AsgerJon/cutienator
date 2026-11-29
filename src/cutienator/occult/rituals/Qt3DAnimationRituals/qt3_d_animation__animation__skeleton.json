@@ -44,6 +44,18 @@
     ],
     "ritual_drop_Qt3DAnimation_Animation_Skeleton__QVector_Qt3DCore_Sqt": [
       "nothing", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation8Skeleton12m_jointNames": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation8Skeleton12m_jointNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation8Skeleton17m_jointLocalPoses": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation8Skeleton17m_jointLocalPoses": [
+      "nothing", "address", "address"
     ]
   }
 }

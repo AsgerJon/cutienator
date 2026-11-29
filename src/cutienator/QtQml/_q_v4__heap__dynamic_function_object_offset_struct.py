@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class DynamicFunctionObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
@@ -32,9 +36,8 @@ class DynamicFunctionObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::DynamicFunctionObjectOffsetStruct yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QV4::Heap::DynamicFunctionObjectOffsetStruct yet. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,6 +46,9 @@ class DynamicFunctionObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     ~DynamicFunctionObjectOffsetStruct()': the destructor: Python removes its
     C++ QV4::Heap::DynamicFunctionObjectOffsetStruct by it, and has no other
     use for it.
+  - Qt's 'reads the data member VTable::Call
+    QV4::Heap::DynamicFunctionObjectOffsetStruct::jsCall': gives a type
+    Python has no way to take yet.
 
   What to expect
   --------------
@@ -102,9 +108,67 @@ class DynamicFunctionObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> DynamicFunctionObjectOffsetStruct:
+    """
+    Gives a new QV4::Heap::DynamicFunctionObjectOffsetStruct made by Qt's
+    copy constructor: a C++ QV4::Heap::DynamicFunctionObjectOffsetStruct of
+    its own, which Python owns, holding what this one holds.
+    """
+    return DynamicFunctionObjectOffsetStruct(self)
+
+  def __deepcopy__(self, memo: dict) -> DynamicFunctionObjectOffsetStruct:
+    """As '__copy__': C++ copies a QV4::Heap::DynamicFunctionObjectOffsetStruct whole."""
+    return DynamicFunctionObjectOffsetStruct(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::DynamicFunctionObjectOffsetStruct::
+    DynamicFunctionObjectOffsetStruct()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-dynamicfunctionobjectoffsetstruct.html
+    """
+    #  QV4::Heap::DynamicFunctionObjectOffsetStruct::
+    #      DynamicFunctionObjectOffsetStruct()
+    self._noteCreation(
+        DynamicFunctionObjectOffsetStruct, lambda: Rituals.call(
+            'ritual_ZN3QV44Heap33DynamicFunctionObjectOffsetStructC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: DynamicFunctionObjectOffsetStruct) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::DynamicFunctionObjectOffsetStruct::
+    DynamicFunctionObjectOffsetStruct(const
+    QV4::Heap::DynamicFunctionObjectOffsetStruct &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-dynamicfunctionobjectoffsetstruct.html
+
+    Parameters
+    ----------
+
+    other : DynamicFunctionObjectOffsetStruct
+      Passed on as a value: Qt reads the C++
+      QV4::Heap::DynamicFunctionObjectOffsetStruct, which stays Python's own.
+    """
+    #  QV4::Heap::DynamicFunctionObjectOffsetStruct::
+    #      DynamicFunctionObjectOffsetStruct(const
+    #      QV4::Heap::DynamicFunctionObjectOffsetStruct &other)
+    self._noteCreation(
+        DynamicFunctionObjectOffsetStruct, lambda: Rituals.call(
+            'ritual_ZN3QV44Heap33DynamicFunctionObjectOffsetStructC1ERKS1_',
+            self._valueOf(other,
+            'QV4::Heap::DynamicFunctionObjectOffsetStruct'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

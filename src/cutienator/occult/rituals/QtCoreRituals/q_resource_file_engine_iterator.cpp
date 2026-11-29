@@ -259,3 +259,37 @@ QFileInfo *ritual_own_ZNK27QResourceFileEngineIterator15currentFileInfoEv(
     const QResourceFileEngineIterator *self) {
   return new QFileInfo(self->QResourceFileEngineIterator::currentFileInfo());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringList QResourceFileEngineIterator::entries
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_27QResourceFileEngineIterator7entries(
+    QResourceFileEngineIterator *self) {
+  return &self->entries;
+}
+
+//  writes the data member QStringList QResourceFileEngineIterator::entries
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QResourceFileEngineIterator7entries(
+    QResourceFileEngineIterator *self,
+    const QList<QString> *value) {
+  self->entries = *value;
+}
+
+//  reads the data member int QResourceFileEngineIterator::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QResourceFileEngineIterator5index(
+    QResourceFileEngineIterator *self) {
+  return self->index;
+}
+
+//  writes the data member int QResourceFileEngineIterator::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QResourceFileEngineIterator5index(
+    QResourceFileEngineIterator *self,
+    int value) {
+  self->index = value;
+}

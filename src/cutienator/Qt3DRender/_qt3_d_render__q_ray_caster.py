@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QVector3D
@@ -45,10 +46,10 @@ class QRayCaster(Qt3DRender.QAbstractRayCaster):
   -----------
 
   Every function of Qt's Qt3DRender::QRayCaster that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'origin',
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'origin',
   'direction', 'length', 'setOrigin', 'setDirection', 'setLength', 'trigger',
-  'originChanged', 'directionChanged', 'lengthChanged'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'pick', 'originChanged', 'directionChanged', 'lengthChanged'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +60,6 @@ class QRayCaster(Qt3DRender.QAbstractRayCaster):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QRayCaster::~QRayCaster()': the destructor: Python
     never removes a C++ Qt3DRender::QRayCaster.
-  - Qt's 'Qt3DRender::QAbstractRayCaster::Hits
-    Qt3DRender::QRayCaster::pick(const QVector3D &origin, const QVector3D
-    &direction, float length)': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -82,9 +80,6 @@ class QRayCaster(Qt3DRender.QAbstractRayCaster):
   - Qt tells when it has removed the C++ Qt3DRender::QRayCaster. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QRayCaster that has no cute function yet,
-    'pick', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -432,6 +427,49 @@ class QRayCaster(Qt3DRender.QAbstractRayCaster):
         self._valueOf(origin), self._valueOf(direction), length,
     )
 
+  @overload(QVector3D, QVector3D, float)
+  def pick(
+      self,
+      origin: QVector3D,
+      direction: QVector3D,
+      length: float,
+  ) -> QList[Qt3DRender.QRayCasterHit]:
+    """
+    Calls Qt's 'Qt3DRender::QAbstractRayCaster::Hits
+    Qt3DRender::QRayCaster::pick(const QVector3D &origin, const QVector3D
+    &direction, float length)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qraycaster.html#pick
+
+    Parameters
+    ----------
+
+    origin : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    direction : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    length : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QRayCasterHit]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  Qt3DRender::QAbstractRayCaster::Hits
+    #      Qt3DRender::QRayCaster::pick(const QVector3D &origin, const
+    #      QVector3D &direction, float length)
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender10QRayCaster4pickERK9QVector3DS3_f',
+        self._valueOf(origin), self._valueOf(direction), length,
+    )
+    return QList[Qt3DRender.QRayCasterHit]._cuteOwning(address)
+
   @overload(QVector3D)
   def originChanged(self, origin: QVector3D) -> None:
     """
@@ -495,17 +533,3 @@ class QRayCaster(Qt3DRender.QAbstractRayCaster):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender10QRayCaster13lengthChangedEf', length,
     )
-
-  @staticmethod
-  def pick(*__, **_) -> Never:
-    """
-    Qt's 'Qt3DRender::QAbstractRayCaster::Hits
-    Qt3DRender::QRayCaster::pick(const QVector3D &origin, const QVector3D
-    &direction, float length)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QRayCaster.pick' has no cute function yet. Qt's "
-        "'Qt3DRender::QAbstractRayCaster::Hits "
-        "Qt3DRender::QRayCaster::pick(const QVector3D &origin, const "
-        "QVector3D &direction, float length)': gives a type Python has no "
-        "way to take yet.")

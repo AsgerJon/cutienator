@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
@@ -30,7 +33,9 @@ class QShaderVersion(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QShaderVersion that has a ritual and that Python can
   call so far, 4 names in all: 'version', 'setVersion', 'flags', 'setFlags'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QShaderVersion that Python can read are attributes, 2 in all:
+  'm_version', 'm_flags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,12 +98,37 @@ class QShaderVersion(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QShaderVersion, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_version = Field()
+  m_flags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_version.GET
+  def _getM_version(self) -> int:
+    """
+    Reads Qt's data member 'int QShaderVersion::m_version'.
+    """
+    #  reads the data member int QShaderVersion::m_version
+    return self.uglySide.call('ritual_get_14QShaderVersion9m_version')
+
+  @m_flags.GET
+  def _getM_flags(self) -> Flags:
+    """
+    Reads Qt's data member 'QShaderVersion::Flags QShaderVersion::m_flags'.
+    """
+    #  reads the data member Flags QShaderVersion::m_flags
+    return QShaderVersion.Flags(self.uglySide.call(
+        'ritual_get_14QShaderVersion7m_flags',
+    ))
 
   def version(self) -> int:
     """
@@ -129,6 +159,28 @@ class QShaderVersion(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_version.SET
+  def _setM_version(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QShaderVersion::m_version'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_version', value, int)
+    #  writes the data member int QShaderVersion::m_version
+    self.uglySide.call('ritual_set_14QShaderVersion9m_version', value)
+
+  @m_flags.SET
+  def _setM_flags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QShaderVersion::Flags QShaderVersion::m_flags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QShaderVersion.Flags):
+      raise TypeException('m_flags', value, QShaderVersion.Flags)
+    #  writes the data member Flags QShaderVersion::m_flags
+    self.uglySide.call('ritual_set_14QShaderVersion7m_flags', value.value)
 
   @overload(int)
   def setVersion(self, v: int) -> None:
@@ -172,6 +224,18 @@ class QShaderVersion(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QShaderVersion:
+    """
+    Gives a new QShaderVersion made by Qt's copy constructor: a C++
+    QShaderVersion of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QShaderVersion(self)
+
+  def __deepcopy__(self, memo: dict) -> QShaderVersion:
+    """As '__copy__': C++ copies a QShaderVersion whole."""
+    return QShaderVersion(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,6 +274,26 @@ class QShaderVersion(CuteMixin, metaclass=MetaCute):
     #  QShaderVersion::QShaderVersion(int v, Flags f)
     self._noteCreation(QShaderVersion, lambda: Rituals.call(
         'ritual_ZN14QShaderVersionC1Ei6QFlagsINS_4FlagEE', v, f.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QShaderVersion) -> None:
+    """
+    Notes what was given, for Qt's 'QShaderVersion::QShaderVersion(const
+    QShaderVersion &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qshaderversion.html#QShaderVersion
+
+    Parameters
+    ----------
+
+    other : QShaderVersion
+      Passed on as a value: Qt reads the C++ QShaderVersion, which stays
+      Python's own.
+    """
+    #  QShaderVersion::QShaderVersion(const QShaderVersion &other)
+    self._noteCreation(QShaderVersion, lambda: Rituals.call(
+        'ritual_ZN14QShaderVersionC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -22,6 +22,10 @@
     "ritual_ZN15QQStyleKitTheme19updateThemePalettesEv": [
       "nothing", "address"
     ],
-    "ritual_ZN15QQStyleKitTheme16updateThemeFontsEv": ["nothing", "address"]
+    "ritual_ZN15QQStyleKitTheme16updateThemeFontsEv": ["nothing", "address"],
+    "ritual_get_15QQStyleKitTheme11m_completed": ["bool", "address"],
+    "ritual_set_15QQStyleKitTheme11m_completed": [
+      "nothing", "address", "bool"
+    ]
   }
 }

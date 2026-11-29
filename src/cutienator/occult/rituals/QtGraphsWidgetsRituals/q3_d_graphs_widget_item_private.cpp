@@ -309,3 +309,40 @@ const Q3DGraphsWidgetItem *ritual_ZNK26Q3DGraphsWidgetItemPrivate6q_funcEv(
     const Q3DGraphsWidgetItemPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QQuickWidget * Q3DGraphsWidgetItemPrivate::m_widget
+extern "C" Q_DECL_EXPORT
+QQuickWidget *ritual_get_26Q3DGraphsWidgetItemPrivate8m_widget(
+    Q3DGraphsWidgetItemPrivate *self) {
+  return self->m_widget;
+}
+
+//  writes the data member QQuickWidget *
+//      Q3DGraphsWidgetItemPrivate::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_26Q3DGraphsWidgetItemPrivate8m_widget(
+    Q3DGraphsWidgetItemPrivate *self,
+    QQuickWidget *value) {
+  self->m_widget = value;
+}
+
+//  reads the data member QString Q3DGraphsWidgetItemPrivate::m_graphType
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26Q3DGraphsWidgetItemPrivate11m_graphType(
+    Q3DGraphsWidgetItemPrivate *self) {
+  return new QString(self->m_graphType);
+}
+
+//  writes the data member QString Q3DGraphsWidgetItemPrivate::m_graphType
+extern "C" Q_DECL_EXPORT
+void ritual_set_26Q3DGraphsWidgetItemPrivate11m_graphType(
+    Q3DGraphsWidgetItemPrivate *self,
+    const QString *value) {
+  self->m_graphType = *value;
+}

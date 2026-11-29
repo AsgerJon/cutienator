@@ -43,6 +43,14 @@
     ],
     "ritual_own_ZNK27QQuickDefaultTextureFactory5imageEv": [
       "address", "address"
+    ],
+    "ritual_get_27QQuickDefaultTextureFactory2im": ["address", "address"],
+    "ritual_set_27QQuickDefaultTextureFactory2im": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickDefaultTextureFactory4size": ["address", "address"],
+    "ritual_set_27QQuickDefaultTextureFactory4size": [
+      "nothing", "address", "address"
     ]
   }
 }

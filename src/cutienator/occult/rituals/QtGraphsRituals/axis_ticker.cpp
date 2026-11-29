@@ -2167,3 +2167,217 @@ void ritual_own_ZN10AxisTicker14geometryChangeERK6QRectFS2_(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  reads the data member QVector3D AxisTicker::m_iResolution
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10AxisTicker13m_iResolution(AxisTicker *self) {
+  return &self->m_iResolution;
+}
+
+//  writes the data member QVector3D AxisTicker::m_iResolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker13m_iResolution(
+    AxisTicker *self,
+    const QVector3D *value) {
+  self->m_iResolution = *value;
+}
+
+//  reads the data member qreal AxisTicker::m_smoothing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10AxisTicker11m_smoothing(AxisTicker *self) {
+  return self->m_smoothing;
+}
+
+//  writes the data member qreal AxisTicker::m_smoothing
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker11m_smoothing(AxisTicker *self, qreal value) {
+  self->m_smoothing = value;
+}
+
+//  reads the data member int AxisTicker::m_origo
+extern "C" Q_DECL_EXPORT
+int ritual_get_10AxisTicker7m_origo(AxisTicker *self) {
+  return self->m_origo;
+}
+
+//  writes the data member int AxisTicker::m_origo
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker7m_origo(AxisTicker *self, int value) {
+  self->m_origo = value;
+}
+
+//  reads the data member bool AxisTicker::m_subTicksVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10AxisTicker17m_subTicksVisible(AxisTicker *self) {
+  return self->m_subTicksVisible;
+}
+
+//  writes the data member bool AxisTicker::m_subTicksVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker17m_subTicksVisible(
+    AxisTicker *self,
+    bool value) {
+  self->m_subTicksVisible = value;
+}
+
+//  reads the data member qreal AxisTicker::m_spacing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10AxisTicker9m_spacing(AxisTicker *self) {
+  return self->m_spacing;
+}
+
+//  writes the data member qreal AxisTicker::m_spacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker9m_spacing(AxisTicker *self, qreal value) {
+  self->m_spacing = value;
+}
+
+//  reads the data member qreal AxisTicker::m_displacement
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10AxisTicker14m_displacement(AxisTicker *self) {
+  return self->m_displacement;
+}
+
+//  writes the data member qreal AxisTicker::m_displacement
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker14m_displacement(AxisTicker *self, qreal value) {
+  self->m_displacement = value;
+}
+
+//  reads the data member QColor AxisTicker::m_subTickColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_10AxisTicker14m_subTickColor(AxisTicker *self) {
+  return &self->m_subTickColor;
+}
+
+//  writes the data member QColor AxisTicker::m_subTickColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker14m_subTickColor(
+    AxisTicker *self,
+    const QColor *value) {
+  self->m_subTickColor = *value;
+}
+
+//  reads the data member QColor AxisTicker::m_tickColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_10AxisTicker11m_tickColor(AxisTicker *self) {
+  return &self->m_tickColor;
+}
+
+//  writes the data member QColor AxisTicker::m_tickColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker11m_tickColor(
+    AxisTicker *self,
+    const QColor *value) {
+  self->m_tickColor = *value;
+}
+
+//  reads the data member qreal AxisTicker::m_subTickLineWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10AxisTicker18m_subTickLineWidth(AxisTicker *self) {
+  return self->m_subTickLineWidth;
+}
+
+//  writes the data member qreal AxisTicker::m_subTickLineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker18m_subTickLineWidth(
+    AxisTicker *self,
+    qreal value) {
+  self->m_subTickLineWidth = value;
+}
+
+//  reads the data member qreal AxisTicker::m_tickLineWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10AxisTicker15m_tickLineWidth(AxisTicker *self) {
+  return self->m_tickLineWidth;
+}
+
+//  writes the data member qreal AxisTicker::m_tickLineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker15m_tickLineWidth(
+    AxisTicker *self,
+    qreal value) {
+  self->m_tickLineWidth = value;
+}
+
+//  reads the data member qreal AxisTicker::m_subTickScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10AxisTicker14m_subTickScale(AxisTicker *self) {
+  return self->m_subTickScale;
+}
+
+//  writes the data member qreal AxisTicker::m_subTickScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker14m_subTickScale(AxisTicker *self, qreal value) {
+  self->m_subTickScale = value;
+}
+
+//  reads the data member qreal AxisTicker::m_subTickLength
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10AxisTicker15m_subTickLength(AxisTicker *self) {
+  return self->m_subTickLength;
+}
+
+//  writes the data member qreal AxisTicker::m_subTickLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker15m_subTickLength(
+    AxisTicker *self,
+    qreal value) {
+  self->m_subTickLength = value;
+}
+
+//  reads the data member bool AxisTicker::m_isHorizontal
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10AxisTicker14m_isHorizontal(AxisTicker *self) {
+  return self->m_isHorizontal;
+}
+
+//  writes the data member bool AxisTicker::m_isHorizontal
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker14m_isHorizontal(AxisTicker *self, bool value) {
+  self->m_isHorizontal = value;
+}
+
+//  reads the data member bool AxisTicker::m_flipped
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10AxisTicker9m_flipped(AxisTicker *self) {
+  return self->m_flipped;
+}
+
+//  writes the data member bool AxisTicker::m_flipped
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker9m_flipped(AxisTicker *self, bool value) {
+  self->m_flipped = value;
+}
+
+//  reads the data member bool AxisTicker::m_isLogarithmic
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10AxisTicker15m_isLogarithmic(AxisTicker *self) {
+  return self->m_isLogarithmic;
+}
+
+//  writes the data member bool AxisTicker::m_isLogarithmic
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker15m_isLogarithmic(AxisTicker *self, bool value) {
+  self->m_isLogarithmic = value;
+}
+
+//  reads the data member qreal AxisTicker::m_base
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10AxisTicker6m_base(AxisTicker *self) {
+  return self->m_base;
+}
+
+//  writes the data member qreal AxisTicker::m_base
+extern "C" Q_DECL_EXPORT
+void ritual_set_10AxisTicker6m_base(AxisTicker *self, qreal value) {
+  self->m_base = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))

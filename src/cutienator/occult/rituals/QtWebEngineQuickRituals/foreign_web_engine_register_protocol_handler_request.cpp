@@ -23,3 +23,23 @@ void ritual_ZN46ForeignWebEngineRegisterProtocolHandlerRequestD1Ev(
     ForeignWebEngineRegisterProtocolHandlerRequest *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ForeignWebEngineRegisterProtocolHandlerRequest::ForeignWebEngineRegisterP
+//      rotocolHandlerRequest()
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineRegisterProtocolHandlerRequest *ritual_ZN46ForeignWebEngineRegisterProtocolHandlerRequestC1Ev() {
+  return new ForeignWebEngineRegisterProtocolHandlerRequest();
+}
+
+//  ForeignWebEngineRegisterProtocolHandlerRequest::ForeignWebEngineRegisterP
+//      rotocolHandlerRequest(const
+//      ForeignWebEngineRegisterProtocolHandlerRequest &other)
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineRegisterProtocolHandlerRequest *ritual_ZN46ForeignWebEngineRegisterProtocolHandlerRequestC1ERKS_(
+    const ForeignWebEngineRegisterProtocolHandlerRequest *other) {
+  return new ForeignWebEngineRegisterProtocolHandlerRequest(*other);
+}

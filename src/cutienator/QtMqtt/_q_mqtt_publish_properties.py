@@ -14,11 +14,10 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QMqtt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray
   from . import QMqttUserProperties
 else:
@@ -42,11 +41,12 @@ class QMqttPublishProperties(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMqttPublishProperties that has a ritual and that
-  Python can call so far, 15 names in all: 'availableProperties',
+  Python can call so far, 17 names in all: 'availableProperties',
   'payloadFormatIndicator', 'setPayloadFormatIndicator',
   'messageExpiryInterval', 'setMessageExpiryInterval', 'topicAlias',
   'setTopicAlias', 'responseTopic', 'setResponseTopic', 'correlationData',
-  'setCorrelationData', 'userProperties', 'setUserProperties', 'contentType',
+  'setCorrelationData', 'userProperties', 'setUserProperties',
+  'subscriptionIdentifiers', 'setSubscriptionIdentifiers', 'contentType',
   'setContentType'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -58,11 +58,6 @@ class QMqttPublishProperties(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMqttPublishProperties::~QMqttPublishProperties()': the destructor:
     Python removes its C++ QMqttPublishProperties by it, and has no other use
     for it.
-  - Qt's 'QList<quint32> QMqttPublishProperties::subscriptionIdentifiers()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QMqttPublishProperties::setSubscriptionIdentifiers(const
-    QList<quint32> &ids)': names 'QList<quint32>', which has no cute class
-    yet.
 
   What to expect
   --------------
@@ -76,9 +71,6 @@ class QMqttPublishProperties(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMqttPublishProperties back gives a copy the ritual
     made for Python, in a new cute QMqttPublishProperties.
-  - Each name of Qt's QMqttPublishProperties that has no cute function yet,
-    'setSubscriptionIdentifiers', 'subscriptionIdentifiers', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QMqttPublishProperties, each a class in here
@@ -259,6 +251,26 @@ class QMqttPublishProperties(CuteMixin, metaclass=MetaCute):
     from . import QMqttUserProperties
     return QMqttUserProperties._cuteOwning(address)
 
+  def subscriptionIdentifiers(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<quint32>
+    QMqttPublishProperties::subscriptionIdentifiers() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmqttpublishproperties.html
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<quint32> QMqttPublishProperties::subscriptionIdentifiers() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QMqttPublishProperties23subscriptionIdentifiersEv',
+    )
+    return QList['quint32']._cuteOwning(address)
+
   def contentType(self) -> str:
     """
     Calls Qt's 'QString QMqttPublishProperties::contentType() const'.
@@ -418,6 +430,31 @@ class QMqttPublishProperties(CuteMixin, metaclass=MetaCute):
         self._valueOf(properties),
     )
 
+  @overload(QList['quint32'])
+  def setSubscriptionIdentifiers(self, ids: QList['quint32']) -> None:
+    """
+    Calls Qt's 'void QMqttPublishProperties::setSubscriptionIdentifiers(const
+    QList<quint32> &ids)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmqttpublishproperties.html
+
+    Parameters
+    ----------
+
+    ids : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QMqttPublishProperties::setSubscriptionIdentifiers(const
+    #      QList<quint32> &ids)
+    self.uglySide.call(
+        'ritual_ZN22QMqttPublishProperties26setSubscriptionIdentifiersERK5Q'
+        'ListIjE',
+        self._valueOf(ids),
+    )
+
   @overload(str)
   def setContentType(self, type: str) -> None:
     """
@@ -445,6 +482,18 @@ class QMqttPublishProperties(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMqttPublishProperties:
+    """
+    Gives a new QMqttPublishProperties made by Qt's copy constructor: a C++
+    QMqttPublishProperties of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QMqttPublishProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> QMqttPublishProperties:
+    """As '__copy__': C++ copies a QMqttPublishProperties whole."""
+    return QMqttPublishProperties(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -507,29 +556,3 @@ class QMqttPublishProperties(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def setSubscriptionIdentifiers(*__, **_) -> Never:
-    """
-    Qt's 'void QMqttPublishProperties::setSubscriptionIdentifiers(const
-    QList<quint32> &ids)': names 'QList<quint32>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QMqttPublishProperties.setSubscriptionIdentifiers' has no cute "
-        "function yet. Qt's 'void "
-        "QMqttPublishProperties::setSubscriptionIdentifiers(const "
-        "QList<quint32> &ids)': names 'QList<quint32>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def subscriptionIdentifiers(*__, **_) -> Never:
-    """
-    Qt's 'QList<quint32> QMqttPublishProperties::subscriptionIdentifiers()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QMqttPublishProperties.subscriptionIdentifiers' has no cute "
-        "function yet. Qt's 'QList<quint32> "
-        "QMqttPublishProperties::subscriptionIdentifiers() const': gives a "
-        "type Python has no way to take yet.")

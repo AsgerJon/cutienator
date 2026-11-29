@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QList
 from . import QSSGRenderPass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,7 +52,9 @@ class ReflectionMapPass(QSSGRenderPass):
   Every function of Qt's ReflectionMapPass that has a ritual and that Python
   can call so far, 3 names in all: 'renderPrep', 'passType', 'resetForFrame'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's ReflectionMapPass that Python
+  can read are attributes, 3 in all: 'reflectionPassObjects', 'ps',
+  'm_includeSTO'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +65,9 @@ class ReflectionMapPass(QSSGRenderPass):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'ReflectionMapPass.
+  3 of the 7 functions Qt declares: 2 leans on 'ReflectionMapPass; 1 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file.
 
   What to expect
   --------------
@@ -103,12 +108,58 @@ class ReflectionMapPass(QSSGRenderPass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ReflectionMapPass, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  reflectionPassObjects = Field()
+  ps = Field()
+  m_includeSTO = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @reflectionPassObjects.GET
+  def _getReflectionPassObjects(self) -> QList[QSSGRenderableObjectHandle]:
+    """
+    Reads Qt's data member 'QSSGRenderableObjectList
+    ReflectionMapPass::reflectionPassObjects' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    ReflectionMapPass. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRenderableObjectList
+    #      ReflectionMapPass::reflectionPassObjects
+    address = self.uglySide.call(
+        'ritual_get_17ReflectionMapPass21reflectionPassObjects',
+    )
+    from . import QSSGRenderableObjectHandle
+    return QList[QSSGRenderableObjectHandle]._cuteInside(address, self)
+
+  @ps.GET
+  def _getPs(self) -> QSSGRhiGraphicsPipelineState:
+    """
+    Reads Qt's data member 'QSSGRhiGraphicsPipelineState
+    ReflectionMapPass::ps' in place: what it gives stands for the member
+    itself, and a change made through it changes this ReflectionMapPass. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRhiGraphicsPipelineState
+    #      ReflectionMapPass::ps
+    address = self.uglySide.call('ritual_get_17ReflectionMapPass2ps')
+    from . import QSSGRhiGraphicsPipelineState
+    return QSSGRhiGraphicsPipelineState._cuteInside(address, self)
+
+  @m_includeSTO.GET
+  def _getM_includeSTO(self) -> bool:
+    """
+    Reads Qt's data member 'bool ReflectionMapPass::m_includeSTO'.
+    """
+    #  reads the data member bool ReflectionMapPass::m_includeSTO
+    return self.uglySide.call('ritual_get_17ReflectionMapPass12m_includeSTO')
 
   def passType(self) -> QSSGRenderPass.Type:
     """
@@ -133,6 +184,56 @@ class ReflectionMapPass(QSSGRenderPass):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @reflectionPassObjects.SET
+  def _setReflectionPassObjects(
+      self,
+      value: QList[QSSGRenderableObjectHandle],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderableObjectList
+    ReflectionMapPass::reflectionPassObjects'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderableObjectHandle
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderableObjectHandle](value)
+    if not isinstance(value, QList[QSSGRenderableObjectHandle]):
+      raise TypeException(
+          'reflectionPassObjects', value, QList[QSSGRenderableObjectHandle])
+    #  writes the data member QSSGRenderableObjectList
+    #      ReflectionMapPass::reflectionPassObjects
+    self.uglySide.call(
+        'ritual_set_17ReflectionMapPass21reflectionPassObjects',
+        self._valueOf(value),
+    )
+
+  @ps.SET
+  def _setPs(self, value: QSSGRhiGraphicsPipelineState) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiGraphicsPipelineState
+    ReflectionMapPass::ps'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QSSGRhiGraphicsPipelineState
+    if not isinstance(value, QSSGRhiGraphicsPipelineState):
+      raise TypeException('ps', value, QSSGRhiGraphicsPipelineState)
+    #  writes the data member QSSGRhiGraphicsPipelineState
+    #      ReflectionMapPass::ps
+    self.uglySide.call(
+        'ritual_set_17ReflectionMapPass2ps', self._valueOf(value),
+    )
+
+  @m_includeSTO.SET
+  def _setM_includeSTO(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ReflectionMapPass::m_includeSTO'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_includeSTO', value, bool)
+    #  writes the data member bool ReflectionMapPass::m_includeSTO
+    self.uglySide.call('ritual_set_17ReflectionMapPass12m_includeSTO', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,13 +249,22 @@ class ReflectionMapPass(QSSGRenderPass):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'ReflectionMapPass::ReflectionMapPass()': leans on
-    'ReflectionMapPass::renderPass(QSSGRenderer&)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    - Qt's 'ReflectionMapPass::ReflectionMapPass()': leans on
+      'ReflectionMapPass::renderPass(QSSGRenderer&)', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
+    - Qt's 'ReflectionMapPass::ReflectionMapPass(const ReflectionMapPass
+      &other)': leans on 'ReflectionMapPass::renderPass(QSSGRenderer&)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
     """
     raise NotImplementedError(
         "'ReflectionMapPass.__init__' has no cute function yet. Qt's "
         "'ReflectionMapPass::ReflectionMapPass()': leans on "
+        "'ReflectionMapPass::renderPass(QSSGRenderer&)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken. Qt's 'ReflectionMapPass::ReflectionMapPass(const "
+        "ReflectionMapPass &other)': leans on "
         "'ReflectionMapPass::renderPass(QSSGRenderer&)', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")

@@ -108,3 +108,56 @@ void ritual_ZN28QTextDocumentFragmentPrivateD1Ev(
     QTextDocumentFragmentPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+
+//  reads the data member QAtomicInt QTextDocumentFragmentPrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_28QTextDocumentFragmentPrivate3ref(
+    QTextDocumentFragmentPrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QTextDocumentFragmentPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QTextDocumentFragmentPrivate3ref(
+    QTextDocumentFragmentPrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member QTextDocument * QTextDocumentFragmentPrivate::doc
+extern "C" Q_DECL_EXPORT
+QTextDocument *ritual_get_28QTextDocumentFragmentPrivate3doc(
+    QTextDocumentFragmentPrivate *self) {
+  return self->doc;
+}
+
+//  writes the data member QTextDocument * QTextDocumentFragmentPrivate::doc
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QTextDocumentFragmentPrivate3doc(
+    QTextDocumentFragmentPrivate *self,
+    QTextDocument *value) {
+  self->doc = value;
+}
+
+//  reads the data member uint
+//      QTextDocumentFragmentPrivate::importedFromPlainText
+extern "C" Q_DECL_EXPORT
+uint ritual_get_28QTextDocumentFragmentPrivate21importedFromPlainText(
+    QTextDocumentFragmentPrivate *self) {
+  return self->importedFromPlainText;
+}
+
+//  writes the data member uint
+//      QTextDocumentFragmentPrivate::importedFromPlainText
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QTextDocumentFragmentPrivate21importedFromPlainText(
+    QTextDocumentFragmentPrivate *self,
+    uint value) {
+  self->importedFromPlainText = value;
+}

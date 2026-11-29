@@ -9,6 +9,21 @@
     "ritual_ZNK14QCameraPrivate6q_funcEv": ["address", "address"],
     "ritual_ZN14QCameraPrivate4initERK13QCameraDevice": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN14QCameraPrivateC1Ev": ["address"],
+    "ritual_get_14QCameraPrivate14captureSession": ["address", "address"],
+    "ritual_set_14QCameraPrivate14captureSession": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QCameraPrivate7control": ["address", "address"],
+    "ritual_set_14QCameraPrivate7control": ["nothing", "address", "address"],
+    "ritual_get_14QCameraPrivate12cameraDevice": ["address", "address"],
+    "ritual_set_14QCameraPrivate12cameraDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QCameraPrivate12cameraFormat": ["address", "address"],
+    "ritual_set_14QCameraPrivate12cameraFormat": [
+      "nothing", "address", "address"
     ]
   }
 }

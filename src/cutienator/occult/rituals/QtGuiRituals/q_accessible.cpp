@@ -155,3 +155,58 @@ void ritual_drop_QAccessible__std_pair_int_int(std::pair<int, int> *self) {
 
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+#include <QtCore/qlist.h>
+
+//  QAccessible::QAccessible(const QAccessible &other)
+extern "C" Q_DECL_EXPORT
+QAccessible *ritual_ZN11QAccessibleC1ERKS_(const QAccessible *other) {
+  return new QAccessible(*other);
+}
+
+//  QList<QAccessible::Attribute>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QAccessible::Attribute> *ritual_list_make_QAccessible__Attribute() {
+  return new QList<QAccessible::Attribute>();
+}
+
+//  void QList<QAccessible::Attribute>::append(const QAccessible::Attribute
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QAccessible__Attribute(
+    QList<QAccessible::Attribute> *self,
+    QAccessible::Attribute element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QAccessible::Attribute>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QAccessible__Attribute(
+    const QList<QAccessible::Attribute> *self) {
+  return self->size();
+}
+
+//  const QAccessible::Attribute &QList<QAccessible::Attribute>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QAccessible::Attribute ritual_list_at_QAccessible__Attribute(
+    const QList<QAccessible::Attribute> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QAccessible::Attribute>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QAccessible__Attribute(
+    QList<QAccessible::Attribute> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(accessibility)

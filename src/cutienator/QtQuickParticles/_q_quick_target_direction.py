@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -58,7 +60,11 @@ class QQuickTargetDirection(QQuickDirection):
   'magnitudeVariationChanged', 'targetItemChanged', 'setTargetX',
   'setTargetY', 'setTargetVariation', 'setMagnitude',
   'setProportionalMagnitude', 'setMagnitudeVariation', 'setTargetItem'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickTargetDirection that Python can read are attributes, 7 in all:
+  'm_targetX', 'm_targetY', 'm_targetVariation', 'm_proportionalMagnitude',
+  'm_magnitude', 'm_magnitudeVariation', 'm_targetItem'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -149,12 +155,97 @@ class QQuickTargetDirection(QQuickDirection):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTargetDirection, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_targetX = Field()
+  m_targetY = Field()
+  m_targetVariation = Field()
+  m_proportionalMagnitude = Field()
+  m_magnitude = Field()
+  m_magnitudeVariation = Field()
+  m_targetItem = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_targetX.GET
+  def _getM_targetX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTargetDirection::m_targetX'.
+    """
+    #  reads the data member qreal QQuickTargetDirection::m_targetX
+    return self.uglySide.call('ritual_get_21QQuickTargetDirection9m_targetX')
+
+  @m_targetY.GET
+  def _getM_targetY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTargetDirection::m_targetY'.
+    """
+    #  reads the data member qreal QQuickTargetDirection::m_targetY
+    return self.uglySide.call('ritual_get_21QQuickTargetDirection9m_targetY')
+
+  @m_targetVariation.GET
+  def _getM_targetVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTargetDirection::m_targetVariation'.
+    """
+    #  reads the data member qreal QQuickTargetDirection::m_targetVariation
+    return self.uglySide.call(
+        'ritual_get_21QQuickTargetDirection17m_targetVariation',
+    )
+
+  @m_proportionalMagnitude.GET
+  def _getM_proportionalMagnitude(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTargetDirection::m_proportionalMagnitude'.
+    """
+    #  reads the data member bool
+    #      QQuickTargetDirection::m_proportionalMagnitude
+    return self.uglySide.call(
+        'ritual_get_21QQuickTargetDirection23m_proportionalMagnitude',
+    )
+
+  @m_magnitude.GET
+  def _getM_magnitude(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTargetDirection::m_magnitude'.
+    """
+    #  reads the data member qreal QQuickTargetDirection::m_magnitude
+    return self.uglySide.call(
+        'ritual_get_21QQuickTargetDirection11m_magnitude',
+    )
+
+  @m_magnitudeVariation.GET
+  def _getM_magnitudeVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickTargetDirection::m_magnitudeVariation'.
+    """
+    #  reads the data member qreal
+    #      QQuickTargetDirection::m_magnitudeVariation
+    return self.uglySide.call(
+        'ritual_get_21QQuickTargetDirection20m_magnitudeVariation',
+    )
+
+  @m_targetItem.GET
+  def _getM_targetItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickTargetDirection::m_targetItem'.
+    """
+    #  reads the data member QQuickItem * QQuickTargetDirection::m_targetItem
+    address = self.uglySide.call(
+        'ritual_get_21QQuickTargetDirection12m_targetItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -268,6 +359,101 @@ class QQuickTargetDirection(QQuickDirection):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_targetX.SET
+  def _setM_targetX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTargetDirection::m_targetX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_targetX', value, int, float)
+    #  writes the data member qreal QQuickTargetDirection::m_targetX
+    self.uglySide.call('ritual_set_21QQuickTargetDirection9m_targetX', value)
+
+  @m_targetY.SET
+  def _setM_targetY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTargetDirection::m_targetY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_targetY', value, int, float)
+    #  writes the data member qreal QQuickTargetDirection::m_targetY
+    self.uglySide.call('ritual_set_21QQuickTargetDirection9m_targetY', value)
+
+  @m_targetVariation.SET
+  def _setM_targetVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTargetDirection::m_targetVariation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_targetVariation', value, int, float)
+    #  writes the data member qreal QQuickTargetDirection::m_targetVariation
+    self.uglySide.call(
+        'ritual_set_21QQuickTargetDirection17m_targetVariation', value,
+    )
+
+  @m_proportionalMagnitude.SET
+  def _setM_proportionalMagnitude(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTargetDirection::m_proportionalMagnitude'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_proportionalMagnitude', value, bool)
+    #  writes the data member bool
+    #      QQuickTargetDirection::m_proportionalMagnitude
+    self.uglySide.call(
+        'ritual_set_21QQuickTargetDirection23m_proportionalMagnitude', value,
+    )
+
+  @m_magnitude.SET
+  def _setM_magnitude(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTargetDirection::m_magnitude'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_magnitude', value, int, float)
+    #  writes the data member qreal QQuickTargetDirection::m_magnitude
+    self.uglySide.call(
+        'ritual_set_21QQuickTargetDirection11m_magnitude', value,
+    )
+
+  @m_magnitudeVariation.SET
+  def _setM_magnitudeVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickTargetDirection::m_magnitudeVariation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_magnitudeVariation', value, int, float)
+    #  writes the data member qreal
+    #      QQuickTargetDirection::m_magnitudeVariation
+    self.uglySide.call(
+        'ritual_set_21QQuickTargetDirection20m_magnitudeVariation', value,
+    )
+
+  @m_targetItem.SET
+  def _setM_targetItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickTargetDirection::m_targetItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_targetItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickTargetDirection::m_targetItem
+    self.uglySide.call(
+        'ritual_set_21QQuickTargetDirection12m_targetItem',
+        self._addressOf(value),
+    )
 
   @overload(float)
   def setTargetX(self, arg: float) -> None:

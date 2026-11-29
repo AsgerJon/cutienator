@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -42,7 +44,9 @@ class Script(DocumentModel.Instruction):
 
   Every function of Qt's DocumentModel::Script that has a ritual and that
   Python can call so far, 2 names in all: 'asScript', 'accept'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  DocumentModel::Script that Python can read are attributes, 2 in all: 'src',
+  'content'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -85,6 +89,13 @@ class Script(DocumentModel.Instruction):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DocumentModel::Script, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  src = Field()
+  content = Field()
 
   #  Virtual Variables
 
@@ -92,9 +103,47 @@ class Script(DocumentModel.Instruction):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @src.GET
+  def _getSrc(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Script::src'.
+    """
+    #  reads the data member QString DocumentModel::Script::src
+    return self.uglySide.call('ritual_get_13DocumentModel6Script3src')
+
+  @content.GET
+  def _getContent(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Script::content'.
+    """
+    #  reads the data member QString DocumentModel::Script::content
+    return self.uglySide.call('ritual_get_13DocumentModel6Script7content')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @src.SET
+  def _setSrc(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Script::src'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('src', value, str)
+    #  writes the data member QString DocumentModel::Script::src
+    self.uglySide.call('ritual_set_13DocumentModel6Script3src', value)
+
+  @content.SET
+  def _setContent(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Script::content'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('content', value, str)
+    #  writes the data member QString DocumentModel::Script::content
+    self.uglySide.call('ritual_set_13DocumentModel6Script7content', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

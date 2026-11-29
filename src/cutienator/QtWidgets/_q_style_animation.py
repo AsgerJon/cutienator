@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -52,6 +54,9 @@ class QStyleAnimation(QAbstractAnimation):
   'setDuration', 'delay', 'setDelay', 'startTime', 'setStartTime',
   'frameRate', 'setFrameRate', 'updateTarget', 'start', 'isUpdateNeeded',
   'updateCurrentTime'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QStyleAnimation that Python can read are
+  attributes, 5 in all: '_delay', '_duration', '_startTime', '_fps', '_skip';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -182,12 +187,70 @@ class QStyleAnimation(QAbstractAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleAnimation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _delay = Field()
+  _duration = Field()
+  _startTime = Field()
+  _fps = Field()
+  _skip = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_delay.GET
+  def _getDelay(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleAnimation::_delay'.
+    """
+    #  reads the data member int QStyleAnimation::_delay
+    return self.uglySide.call('ritual_get_15QStyleAnimation6_delay')
+
+  @_duration.GET
+  def _getDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleAnimation::_duration'.
+    """
+    #  reads the data member int QStyleAnimation::_duration
+    return self.uglySide.call('ritual_get_15QStyleAnimation9_duration')
+
+  @_startTime.GET
+  def _getStartTime(self) -> QTime:
+    """
+    Reads Qt's data member 'QTime QStyleAnimation::_startTime' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QStyleAnimation. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QTime QStyleAnimation::_startTime
+    address = self.uglySide.call('ritual_get_15QStyleAnimation10_startTime')
+    from ..QtCore import QTime
+    return QTime._cuteInside(address, self)
+
+  @_fps.GET
+  def _getFps(self) -> FrameRate:
+    """
+    Reads Qt's data member 'QStyleAnimation::FrameRate
+    QStyleAnimation::_fps'.
+    """
+    #  reads the data member FrameRate QStyleAnimation::_fps
+    return QStyleAnimation.FrameRate(self.uglySide.call(
+        'ritual_get_15QStyleAnimation4_fps',
+    ))
+
+  @_skip.GET
+  def _getSkip(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleAnimation::_skip'.
+    """
+    #  reads the data member int QStyleAnimation::_skip
+    return self.uglySide.call('ritual_get_15QStyleAnimation5_skip')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -296,6 +359,65 @@ class QStyleAnimation(QAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_delay.SET
+  def _setDelay(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleAnimation::_delay'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_delay', value, int)
+    #  writes the data member int QStyleAnimation::_delay
+    self.uglySide.call('ritual_set_15QStyleAnimation6_delay', value)
+
+  @_duration.SET
+  def _setDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleAnimation::_duration'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_duration', value, int)
+    #  writes the data member int QStyleAnimation::_duration
+    self.uglySide.call('ritual_set_15QStyleAnimation9_duration', value)
+
+  @_startTime.SET
+  def _setStartTime(self, value: QTime) -> None:
+    """
+    Writes Qt's data member 'QTime QStyleAnimation::_startTime'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTime
+    if not isinstance(value, QTime):
+      raise TypeException('_startTime', value, QTime)
+    #  writes the data member QTime QStyleAnimation::_startTime
+    self.uglySide.call(
+        'ritual_set_15QStyleAnimation10_startTime', self._valueOf(value),
+    )
+
+  @_fps.SET
+  def _setFps(self, value: FrameRate) -> None:
+    """
+    Writes Qt's data member 'QStyleAnimation::FrameRate
+    QStyleAnimation::_fps'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QStyleAnimation.FrameRate):
+      raise TypeException('_fps', value, QStyleAnimation.FrameRate)
+    #  writes the data member FrameRate QStyleAnimation::_fps
+    self.uglySide.call('ritual_set_15QStyleAnimation4_fps', value.value)
+
+  @_skip.SET
+  def _setSkip(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleAnimation::_skip'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_skip', value, int)
+    #  writes the data member int QStyleAnimation::_skip
+    self.uglySide.call('ritual_set_15QStyleAnimation5_skip', value)
 
   @overload(int)
   def setDuration(self, duration: int) -> None:

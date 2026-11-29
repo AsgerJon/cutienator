@@ -10,6 +10,33 @@
     ],
     "ritual_ZN10Qt3DRender6Render16CoordinateReaderD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render16CoordinateReaderC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render16CoordinateReader9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render16CoordinateReader9m_manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render16CoordinateReader11m_attribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render16CoordinateReader11m_attribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render16CoordinateReader8m_buffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render16CoordinateReader8m_buffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render16CoordinateReader12m_bufferInfo": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render16CoordinateReader12m_bufferInfo": [
+      "nothing", "address", "address"
     ]
   }
 }

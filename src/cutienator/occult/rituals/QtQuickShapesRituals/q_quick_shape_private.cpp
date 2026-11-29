@@ -462,3 +462,305 @@ qreal ritual_own_ZNK18QQuickShapePrivate17getImplicitHeightEv(
     const QQuickShapePrivate *self) {
   return self->QQuickShapePrivate::getImplicitHeight();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qelapsedtimer.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member int QQuickShapePrivate::effectRefCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickShapePrivate14effectRefCount(
+    QQuickShapePrivate *self) {
+  return self->effectRefCount;
+}
+
+//  writes the data member int QQuickShapePrivate::effectRefCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate14effectRefCount(
+    QQuickShapePrivate *self,
+    int value) {
+  self->effectRefCount = value;
+}
+
+//  reads the data member QList<QQuickShapePath *> QQuickShapePrivate::sp
+extern "C" Q_DECL_EXPORT
+QList<QQuickShapePath *> *ritual_get_18QQuickShapePrivate2sp(
+    QQuickShapePrivate *self) {
+  return &self->sp;
+}
+
+//  writes the data member QList<QQuickShapePath *> QQuickShapePrivate::sp
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate2sp(
+    QQuickShapePrivate *self,
+    const QList<QQuickShapePath *> *value) {
+  self->sp = *value;
+}
+
+//  reads the data member QElapsedTimer QQuickShapePrivate::syncTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_18QQuickShapePrivate9syncTimer(
+    QQuickShapePrivate *self) {
+  return &self->syncTimer;
+}
+
+//  writes the data member QElapsedTimer QQuickShapePrivate::syncTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate9syncTimer(
+    QQuickShapePrivate *self,
+    const QElapsedTimer *value) {
+  self->syncTimer = *value;
+}
+
+//  reads the data member QQuickAbstractPathRenderer *
+//      QQuickShapePrivate::renderer
+extern "C" Q_DECL_EXPORT
+QQuickAbstractPathRenderer *ritual_get_18QQuickShapePrivate8renderer(
+    QQuickShapePrivate *self) {
+  return self->renderer;
+}
+
+//  writes the data member QQuickAbstractPathRenderer *
+//      QQuickShapePrivate::renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate8renderer(
+    QQuickShapePrivate *self,
+    QQuickAbstractPathRenderer *value) {
+  self->renderer = value;
+}
+
+//  reads the data member int QQuickShapePrivate::syncTimingTotalDirty
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickShapePrivate20syncTimingTotalDirty(
+    QQuickShapePrivate *self) {
+  return self->syncTimingTotalDirty;
+}
+
+//  writes the data member int QQuickShapePrivate::syncTimingTotalDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate20syncTimingTotalDirty(
+    QQuickShapePrivate *self,
+    int value) {
+  self->syncTimingTotalDirty = value;
+}
+
+//  reads the data member int QQuickShapePrivate::syncTimeCounter
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickShapePrivate15syncTimeCounter(
+    QQuickShapePrivate *self) {
+  return self->syncTimeCounter;
+}
+
+//  writes the data member int QQuickShapePrivate::syncTimeCounter
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate15syncTimeCounter(
+    QQuickShapePrivate *self,
+    int value) {
+  self->syncTimeCounter = value;
+}
+
+//  reads the data member QQuickShape::Status QQuickShapePrivate::status
+extern "C" Q_DECL_EXPORT
+QQuickShape::Status ritual_get_18QQuickShapePrivate6status(
+    QQuickShapePrivate *self) {
+  return self->status;
+}
+
+//  writes the data member QQuickShape::Status QQuickShapePrivate::status
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate6status(
+    QQuickShapePrivate *self,
+    QQuickShape::Status value) {
+  self->status = value;
+}
+
+//  reads the data member QQuickShape::RendererType
+//      QQuickShapePrivate::rendererType
+extern "C" Q_DECL_EXPORT
+QQuickShape::RendererType ritual_get_18QQuickShapePrivate12rendererType(
+    QQuickShapePrivate *self) {
+  return self->rendererType;
+}
+
+//  writes the data member QQuickShape::RendererType
+//      QQuickShapePrivate::rendererType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate12rendererType(
+    QQuickShapePrivate *self,
+    QQuickShape::RendererType value) {
+  self->rendererType = value;
+}
+
+//  reads the data member QQuickShape::RendererType
+//      QQuickShapePrivate::preferredType
+extern "C" Q_DECL_EXPORT
+QQuickShape::RendererType ritual_get_18QQuickShapePrivate13preferredType(
+    QQuickShapePrivate *self) {
+  return self->preferredType;
+}
+
+//  writes the data member QQuickShape::RendererType
+//      QQuickShapePrivate::preferredType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate13preferredType(
+    QQuickShapePrivate *self,
+    QQuickShape::RendererType value) {
+  self->preferredType = value;
+}
+
+//  reads the data member QQuickShape::ContainsMode
+//      QQuickShapePrivate::containsMode
+extern "C" Q_DECL_EXPORT
+QQuickShape::ContainsMode ritual_get_18QQuickShapePrivate12containsMode(
+    QQuickShapePrivate *self) {
+  return self->containsMode;
+}
+
+//  writes the data member QQuickShape::ContainsMode
+//      QQuickShapePrivate::containsMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate12containsMode(
+    QQuickShapePrivate *self,
+    QQuickShape::ContainsMode value) {
+  self->containsMode = value;
+}
+
+//  reads the data member QQuickShape::FillMode QQuickShapePrivate::fillMode
+extern "C" Q_DECL_EXPORT
+QQuickShape::FillMode ritual_get_18QQuickShapePrivate8fillMode(
+    QQuickShapePrivate *self) {
+  return self->fillMode;
+}
+
+//  writes the data member QQuickShape::FillMode QQuickShapePrivate::fillMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate8fillMode(
+    QQuickShapePrivate *self,
+    QQuickShape::FillMode value) {
+  self->fillMode = value;
+}
+
+//  reads the data member QQuickShape::HAlignment
+//      QQuickShapePrivate::horizontalAlignment
+extern "C" Q_DECL_EXPORT
+QQuickShape::HAlignment ritual_get_18QQuickShapePrivate19horizontalAlignment(
+    QQuickShapePrivate *self) {
+  return self->horizontalAlignment;
+}
+
+//  writes the data member QQuickShape::HAlignment
+//      QQuickShapePrivate::horizontalAlignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate19horizontalAlignment(
+    QQuickShapePrivate *self,
+    QQuickShape::HAlignment value) {
+  self->horizontalAlignment = value;
+}
+
+//  reads the data member QQuickShape::VAlignment
+//      QQuickShapePrivate::verticalAlignment
+extern "C" Q_DECL_EXPORT
+QQuickShape::VAlignment ritual_get_18QQuickShapePrivate17verticalAlignment(
+    QQuickShapePrivate *self) {
+  return self->verticalAlignment;
+}
+
+//  writes the data member QQuickShape::VAlignment
+//      QQuickShapePrivate::verticalAlignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate17verticalAlignment(
+    QQuickShapePrivate *self,
+    QQuickShape::VAlignment value) {
+  self->verticalAlignment = value;
+}
+
+//  reads the data member bool QQuickShapePrivate::spChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickShapePrivate9spChanged(QQuickShapePrivate *self) {
+  return self->spChanged;
+}
+
+//  writes the data member bool QQuickShapePrivate::spChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate9spChanged(
+    QQuickShapePrivate *self,
+    bool value) {
+  self->spChanged = value;
+}
+
+//  reads the data member bool QQuickShapePrivate::rendererChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickShapePrivate15rendererChanged(
+    QQuickShapePrivate *self) {
+  return self->rendererChanged;
+}
+
+//  writes the data member bool QQuickShapePrivate::rendererChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate15rendererChanged(
+    QQuickShapePrivate *self,
+    bool value) {
+  self->rendererChanged = value;
+}
+
+//  reads the data member bool QQuickShapePrivate::async
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickShapePrivate5async(QQuickShapePrivate *self) {
+  return self->async;
+}
+
+//  writes the data member bool QQuickShapePrivate::async
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate5async(
+    QQuickShapePrivate *self,
+    bool value) {
+  self->async = value;
+}
+
+//  reads the data member bool QQuickShapePrivate::enableVendorExts
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickShapePrivate16enableVendorExts(
+    QQuickShapePrivate *self) {
+  return self->enableVendorExts;
+}
+
+//  writes the data member bool QQuickShapePrivate::enableVendorExts
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate16enableVendorExts(
+    QQuickShapePrivate *self,
+    bool value) {
+  self->enableVendorExts = value;
+}
+
+//  reads the data member bool QQuickShapePrivate::syncTimingActive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickShapePrivate16syncTimingActive(
+    QQuickShapePrivate *self) {
+  return self->syncTimingActive;
+}
+
+//  writes the data member bool QQuickShapePrivate::syncTimingActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate16syncTimingActive(
+    QQuickShapePrivate *self,
+    bool value) {
+  self->syncTimingActive = value;
+}
+
+//  reads the data member qreal QQuickShapePrivate::triangulationScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickShapePrivate18triangulationScale(
+    QQuickShapePrivate *self) {
+  return self->triangulationScale;
+}
+
+//  writes the data member qreal QQuickShapePrivate::triangulationScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickShapePrivate18triangulationScale(
+    QQuickShapePrivate *self,
+    qreal value) {
+  self->triangulationScale = value;
+}

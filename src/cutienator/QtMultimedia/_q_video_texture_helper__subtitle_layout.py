@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -47,8 +50,10 @@ class SubtitleLayout(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QVideoTextureHelper::SubtitleLayout that has a
   ritual and that Python can call so far, 3 names in all: 'update', 'draw',
-  'toImage'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'toImage'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QVideoTextureHelper::SubtitleLayout that Python can read
+  are attributes, 2 in all: 'videoSize', 'bounds'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -80,12 +85,53 @@ class SubtitleLayout(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVideoTextureHelper::SubtitleLayout, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  videoSize = Field()
+  bounds = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @videoSize.GET
+  def _getVideoSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    QVideoTextureHelper::SubtitleLayout::videoSize' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QVideoTextureHelper::SubtitleLayout. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSize
+    #      QVideoTextureHelper::SubtitleLayout::videoSize
+    address = self.uglySide.call(
+        'ritual_get_19QVideoTextureHelper14SubtitleLayout9videoSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @bounds.GET
+  def _getBounds(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QVideoTextureHelper::SubtitleLayout::bounds' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QVideoTextureHelper::SubtitleLayout. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QRectF
+    #      QVideoTextureHelper::SubtitleLayout::bounds
+    address = self.uglySide.call(
+        'ritual_get_19QVideoTextureHelper14SubtitleLayout6bounds',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def toImage(self) -> QImage:
     """
@@ -111,6 +157,40 @@ class SubtitleLayout(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @videoSize.SET
+  def _setVideoSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    QVideoTextureHelper::SubtitleLayout::videoSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('videoSize', value, QSize)
+    #  writes the data member QSize
+    #      QVideoTextureHelper::SubtitleLayout::videoSize
+    self.uglySide.call(
+        'ritual_set_19QVideoTextureHelper14SubtitleLayout9videoSize',
+        self._valueOf(value),
+    )
+
+  @bounds.SET
+  def _setBounds(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QVideoTextureHelper::SubtitleLayout::bounds'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('bounds', value, QRectF)
+    #  writes the data member QRectF
+    #      QVideoTextureHelper::SubtitleLayout::bounds
+    self.uglySide.call(
+        'ritual_set_19QVideoTextureHelper14SubtitleLayout6bounds',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,6 +202,21 @@ class SubtitleLayout(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVideoTextureHelper::SubtitleLayout::SubtitleLayout()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvideotexturehelper-subtitlelayout.html
+    """
+    #  QVideoTextureHelper::SubtitleLayout::SubtitleLayout()
+    self._noteCreation(SubtitleLayout, lambda: Rituals.call(
+        'ritual_ZN19QVideoTextureHelper14SubtitleLayoutC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

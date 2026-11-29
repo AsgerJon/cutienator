@@ -195,3 +195,25 @@ extern "C" Q_DECL_EXPORT
 QMetaEnum * ritual_ZN9QMetaEnum8fromTypeIN2Qt14ConnectionTypeEEES_v() {
   return new QMetaEnum(QMetaEnum::fromType<Qt::ConnectionType>());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMetaEnum::QMetaEnum(const QMetaEnum &other)
+extern "C" Q_DECL_EXPORT
+QMetaEnum *ritual_ZN9QMetaEnumC1ERKS_(const QMetaEnum *other) {
+  return new QMetaEnum(*other);
+}
+
+//  reads the data member const QMetaObject * QMetaEnum::mobj
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_9QMetaEnum4mobj(QMetaEnum *self) {
+  return self->mobj;
+}
+
+//  writes the data member const QMetaObject * QMetaEnum::mobj
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QMetaEnum4mobj(QMetaEnum *self, const QMetaObject *value) {
+  self->mobj = value;
+}

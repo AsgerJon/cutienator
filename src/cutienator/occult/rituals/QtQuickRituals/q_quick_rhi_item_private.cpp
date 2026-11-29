@@ -360,3 +360,167 @@ bool ritual_take_QQuickRhiItemPrivate(
     void *call) {
   return static_cast<CuteQQuickRhiItemPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+
+//  QQuickRhiItemPrivate::QQuickRhiItemPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickRhiItemPrivate *ritual_ZN20QQuickRhiItemPrivateC1Ev() {
+  return new CuteQQuickRhiItemPrivate();
+}
+
+//  reads the data member QQuickRhiItemNode * QQuickRhiItemPrivate::node
+extern "C" Q_DECL_EXPORT
+QQuickRhiItemNode *ritual_get_20QQuickRhiItemPrivate4node(
+    QQuickRhiItemPrivate *self) {
+  return self->node;
+}
+
+//  writes the data member QQuickRhiItemNode * QQuickRhiItemPrivate::node
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickRhiItemPrivate4node(
+    QQuickRhiItemPrivate *self,
+    QQuickRhiItemNode *value) {
+  self->node = value;
+}
+
+//  reads the data member QQuickRhiItem::TextureFormat
+//      QQuickRhiItemPrivate::itemTextureFormat
+extern "C" Q_DECL_EXPORT
+QQuickRhiItem::TextureFormat ritual_get_20QQuickRhiItemPrivate17itemTextureFormat(
+    QQuickRhiItemPrivate *self) {
+  return self->itemTextureFormat;
+}
+
+//  writes the data member QQuickRhiItem::TextureFormat
+//      QQuickRhiItemPrivate::itemTextureFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickRhiItemPrivate17itemTextureFormat(
+    QQuickRhiItemPrivate *self,
+    QQuickRhiItem::TextureFormat value) {
+  self->itemTextureFormat = value;
+}
+
+//  reads the data member QRhiTexture::Format
+//      QQuickRhiItemPrivate::rhiTextureFormat
+extern "C" Q_DECL_EXPORT
+QRhiTexture::Format ritual_get_20QQuickRhiItemPrivate16rhiTextureFormat(
+    QQuickRhiItemPrivate *self) {
+  return self->rhiTextureFormat;
+}
+
+//  writes the data member QRhiTexture::Format
+//      QQuickRhiItemPrivate::rhiTextureFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickRhiItemPrivate16rhiTextureFormat(
+    QQuickRhiItemPrivate *self,
+    QRhiTexture::Format value) {
+  self->rhiTextureFormat = value;
+}
+
+//  reads the data member int QQuickRhiItemPrivate::samples
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickRhiItemPrivate7samples(QQuickRhiItemPrivate *self) {
+  return self->samples;
+}
+
+//  writes the data member int QQuickRhiItemPrivate::samples
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickRhiItemPrivate7samples(
+    QQuickRhiItemPrivate *self,
+    int value) {
+  self->samples = value;
+}
+
+//  reads the data member bool QQuickRhiItemPrivate::autoRenderTarget
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickRhiItemPrivate16autoRenderTarget(
+    QQuickRhiItemPrivate *self) {
+  return self->autoRenderTarget;
+}
+
+//  writes the data member bool QQuickRhiItemPrivate::autoRenderTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickRhiItemPrivate16autoRenderTarget(
+    QQuickRhiItemPrivate *self,
+    bool value) {
+  self->autoRenderTarget = value;
+}
+
+//  reads the data member bool QQuickRhiItemPrivate::mirrorVertically
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickRhiItemPrivate16mirrorVertically(
+    QQuickRhiItemPrivate *self) {
+  return self->mirrorVertically;
+}
+
+//  writes the data member bool QQuickRhiItemPrivate::mirrorVertically
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickRhiItemPrivate16mirrorVertically(
+    QQuickRhiItemPrivate *self,
+    bool value) {
+  self->mirrorVertically = value;
+}
+
+//  reads the data member bool QQuickRhiItemPrivate::blend
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickRhiItemPrivate5blend(QQuickRhiItemPrivate *self) {
+  return self->blend;
+}
+
+//  writes the data member bool QQuickRhiItemPrivate::blend
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickRhiItemPrivate5blend(
+    QQuickRhiItemPrivate *self,
+    bool value) {
+  self->blend = value;
+}
+
+//  reads the data member int QQuickRhiItemPrivate::fixedTextureWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickRhiItemPrivate17fixedTextureWidth(
+    QQuickRhiItemPrivate *self) {
+  return self->fixedTextureWidth;
+}
+
+//  writes the data member int QQuickRhiItemPrivate::fixedTextureWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickRhiItemPrivate17fixedTextureWidth(
+    QQuickRhiItemPrivate *self,
+    int value) {
+  self->fixedTextureWidth = value;
+}
+
+//  reads the data member int QQuickRhiItemPrivate::fixedTextureHeight
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickRhiItemPrivate18fixedTextureHeight(
+    QQuickRhiItemPrivate *self) {
+  return self->fixedTextureHeight;
+}
+
+//  writes the data member int QQuickRhiItemPrivate::fixedTextureHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickRhiItemPrivate18fixedTextureHeight(
+    QQuickRhiItemPrivate *self,
+    int value) {
+  self->fixedTextureHeight = value;
+}
+
+//  reads the data member QSize QQuickRhiItemPrivate::effectiveTextureSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_20QQuickRhiItemPrivate20effectiveTextureSize(
+    QQuickRhiItemPrivate *self) {
+  return &self->effectiveTextureSize;
+}
+
+//  writes the data member QSize QQuickRhiItemPrivate::effectiveTextureSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickRhiItemPrivate20effectiveTextureSize(
+    QQuickRhiItemPrivate *self,
+    const QSize *value) {
+  self->effectiveTextureSize = *value;
+}

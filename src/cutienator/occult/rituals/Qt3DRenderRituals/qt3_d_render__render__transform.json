@@ -10,6 +10,42 @@
     "ritual_ZNK10Qt3DRender6Render9Transform10viewMatrixEv": [
       "address",
       "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9Transform15m_hasViewMatrix": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Transform15m_hasViewMatrix": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render9Transform12m_viewMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Transform12m_viewMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9Transform17m_transformMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Transform17m_transformMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9Transform10m_rotation": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Transform10m_rotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9Transform7m_scale": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Transform7m_scale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9Transform13m_translation": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Transform13m_translation": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -41,3 +41,13 @@ void ritual_own_ZN21QQmlPropertyBindingJS17expressionChangedEv(
     QQmlPropertyBindingJS *self) {
   self->QQmlPropertyBindingJS::expressionChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlPropertyBindingJS::QQmlPropertyBindingJS()
+extern "C" Q_DECL_EXPORT
+QQmlPropertyBindingJS *ritual_ZN21QQmlPropertyBindingJSC1Ev() {
+  return new QQmlPropertyBindingJS();
+}

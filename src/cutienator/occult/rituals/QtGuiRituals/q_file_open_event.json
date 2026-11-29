@@ -16,6 +16,10 @@
       "bool", "address", "address", "int"
     ],
     "ritual_take_QFileOpenEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK14QFileOpenEvent5cloneEv": ["address", "address"]
+    "ritual_own_ZNK14QFileOpenEvent5cloneEv": ["address", "address"],
+    "ritual_get_14QFileOpenEvent6m_file": ["text", "address"],
+    "ritual_set_14QFileOpenEvent6m_file": ["nothing", "address", "text"],
+    "ritual_get_14QFileOpenEvent5m_url": ["address", "address"],
+    "ritual_set_14QFileOpenEvent5m_url": ["nothing", "address", "address"]
   }
 }

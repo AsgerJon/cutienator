@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +42,12 @@ class FunctionExpression(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::FunctionExpression that has a ritual
   and that Python can call so far, 3 names in all: 'firstSourceLocation',
   'lastSourceLocation', 'asFunctionDefinition'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's
+  QQmlJS::AST::FunctionExpression that Python can read are attributes, 13 in
+  all: 'name', 'isArrowFunction', 'isGenerator', 'formals', 'body',
+  'typeAnnotation', 'functionToken', 'starToken', 'identifierToken',
+  'lparenToken', 'rparenToken', 'lbraceToken', 'rbraceToken'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +94,217 @@ class FunctionExpression(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::FunctionExpression, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  name = Field()
+  isArrowFunction = Field()
+  isGenerator = Field()
+  formals = Field()
+  body = Field()
+  typeAnnotation = Field()
+  functionToken = Field()
+  starToken = Field()
+  identifierToken = Field()
+  lparenToken = Field()
+  rparenToken = Field()
+  lbraceToken = Field()
+  rbraceToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    QQmlJS::AST::FunctionExpression::name'.
+    """
+    #  reads the data member QStringView
+    #      QQmlJS::AST::FunctionExpression::name
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18FunctionExpression4name',
+    )
+
+  @isArrowFunction.GET
+  def _getIsArrowFunction(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlJS::AST::FunctionExpression::isArrowFunction'.
+    """
+    #  reads the data member bool
+    #      QQmlJS::AST::FunctionExpression::isArrowFunction
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18FunctionExpression15isArrowFunction',
+    )
+
+  @isGenerator.GET
+  def _getIsGenerator(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlJS::AST::FunctionExpression::isGenerator'.
+    """
+    #  reads the data member bool
+    #      QQmlJS::AST::FunctionExpression::isGenerator
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18FunctionExpression11isGenerator',
+    )
+
+  @formals.GET
+  def _getFormals(self) -> Optional[QQmlJS.AST.FormalParameterList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::FormalParameterList *
+    QQmlJS::AST::FunctionExpression::formals'.
+    """
+    #  reads the data member FormalParameterList *
+    #      QQmlJS::AST::FunctionExpression::formals
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18FunctionExpression7formals',
+    )
+    return QQmlJS.AST.FormalParameterList._cuteAt(address)
+
+  @body.GET
+  def _getBody(self) -> Optional[QQmlJS.AST.StatementList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::StatementList *
+    QQmlJS::AST::FunctionExpression::body'.
+    """
+    #  reads the data member StatementList *
+    #      QQmlJS::AST::FunctionExpression::body
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18FunctionExpression4body',
+    )
+    return QQmlJS.AST.StatementList._cuteAt(address)
+
+  @typeAnnotation.GET
+  def _getTypeAnnotation(self) -> Optional[QQmlJS.AST.TypeAnnotation]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::TypeAnnotation *
+    QQmlJS::AST::FunctionExpression::typeAnnotation'.
+    """
+    #  reads the data member TypeAnnotation *
+    #      QQmlJS::AST::FunctionExpression::typeAnnotation
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18FunctionExpression14typeAnnotation',
+    )
+    return QQmlJS.AST.TypeAnnotation._cuteAt(address)
+
+  @functionToken.GET
+  def _getFunctionToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FunctionExpression::functionToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::FunctionExpression. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::FunctionExpression::functionToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18FunctionExpression13functionToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @starToken.GET
+  def _getStarToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FunctionExpression::starToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::FunctionExpression. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::FunctionExpression::starToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18FunctionExpression9starToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @identifierToken.GET
+  def _getIdentifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FunctionExpression::identifierToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::FunctionExpression. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::FunctionExpression::identifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18FunctionExpression15identifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @lparenToken.GET
+  def _getLparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FunctionExpression::lparenToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::FunctionExpression. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::FunctionExpression::lparenToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18FunctionExpression11lparenToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rparenToken.GET
+  def _getRparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FunctionExpression::rparenToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::FunctionExpression. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::FunctionExpression::rparenToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18FunctionExpression11rparenToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @lbraceToken.GET
+  def _getLbraceToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FunctionExpression::lbraceToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::FunctionExpression. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::FunctionExpression::lbraceToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18FunctionExpression11lbraceToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rbraceToken.GET
+  def _getRbraceToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FunctionExpression::rbraceToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::FunctionExpression. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::FunctionExpression::rbraceToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18FunctionExpression11rbraceToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -149,6 +361,213 @@ class FunctionExpression(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QQmlJS::AST::FunctionExpression::name'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QStringView
+    #      QQmlJS::AST::FunctionExpression::name
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18FunctionExpression4name', value,
+    )
+
+  @isArrowFunction.SET
+  def _setIsArrowFunction(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlJS::AST::FunctionExpression::isArrowFunction'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isArrowFunction', value, bool)
+    #  writes the data member bool
+    #      QQmlJS::AST::FunctionExpression::isArrowFunction
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18FunctionExpression15isArrowFunction', value,
+    )
+
+  @isGenerator.SET
+  def _setIsGenerator(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlJS::AST::FunctionExpression::isGenerator'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isGenerator', value, bool)
+    #  writes the data member bool
+    #      QQmlJS::AST::FunctionExpression::isGenerator
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18FunctionExpression11isGenerator', value,
+    )
+
+  @formals.SET
+  def _setFormals(self, value: QQmlJS.AST.FormalParameterList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::FormalParameterList *
+    QQmlJS::AST::FunctionExpression::formals'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.FormalParameterList, NoneType)):
+      raise TypeException(
+          'formals', value, QQmlJS.AST.FormalParameterList, NoneType)
+    #  writes the data member FormalParameterList *
+    #      QQmlJS::AST::FunctionExpression::formals
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18FunctionExpression7formals',
+        self._addressOf(value),
+    )
+
+  @body.SET
+  def _setBody(self, value: QQmlJS.AST.StatementList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::StatementList *
+    QQmlJS::AST::FunctionExpression::body'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.StatementList, NoneType)):
+      raise TypeException('body', value, QQmlJS.AST.StatementList, NoneType)
+    #  writes the data member StatementList *
+    #      QQmlJS::AST::FunctionExpression::body
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18FunctionExpression4body',
+        self._addressOf(value),
+    )
+
+  @typeAnnotation.SET
+  def _setTypeAnnotation(self, value: QQmlJS.AST.TypeAnnotation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::TypeAnnotation *
+    QQmlJS::AST::FunctionExpression::typeAnnotation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.TypeAnnotation, NoneType)):
+      raise TypeException(
+          'typeAnnotation', value, QQmlJS.AST.TypeAnnotation, NoneType)
+    #  writes the data member TypeAnnotation *
+    #      QQmlJS::AST::FunctionExpression::typeAnnotation
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18FunctionExpression14typeAnnotation',
+        self._addressOf(value),
+    )
+
+  @functionToken.SET
+  def _setFunctionToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FunctionExpression::functionToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('functionToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::FunctionExpression::functionToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18FunctionExpression13functionToken',
+        self._valueOf(value),
+    )
+
+  @starToken.SET
+  def _setStarToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FunctionExpression::starToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('starToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::FunctionExpression::starToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18FunctionExpression9starToken',
+        self._valueOf(value),
+    )
+
+  @identifierToken.SET
+  def _setIdentifierToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FunctionExpression::identifierToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('identifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::FunctionExpression::identifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18FunctionExpression15identifierToken',
+        self._valueOf(value),
+    )
+
+  @lparenToken.SET
+  def _setLparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FunctionExpression::lparenToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::FunctionExpression::lparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18FunctionExpression11lparenToken',
+        self._valueOf(value),
+    )
+
+  @rparenToken.SET
+  def _setRparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FunctionExpression::rparenToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::FunctionExpression::rparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18FunctionExpression11rparenToken',
+        self._valueOf(value),
+    )
+
+  @lbraceToken.SET
+  def _setLbraceToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FunctionExpression::lbraceToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lbraceToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::FunctionExpression::lbraceToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18FunctionExpression11lbraceToken',
+        self._valueOf(value),
+    )
+
+  @rbraceToken.SET
+  def _setRbraceToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FunctionExpression::rbraceToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rbraceToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::FunctionExpression::rbraceToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18FunctionExpression11rbraceToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

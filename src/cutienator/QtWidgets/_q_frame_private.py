@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QWidgetPrivate
@@ -39,7 +41,10 @@ class QFramePrivate(QWidgetPrivate):
   Every function of Qt's QFramePrivate that has a ritual and that Python can
   call so far, 4 names in all: 'q_func', 'updateFrameWidth',
   'updateStyledFrameWidths', 'init'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QFramePrivate that Python can read
+  are attributes, 9 in all: 'frect', 'frameStyle', 'lineWidth',
+  'midLineWidth', 'frameWidth', 'leftFrameWidth', 'rightFrameWidth',
+  'topFrameWidth', 'bottomFrameWidth'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +89,20 @@ class QFramePrivate(QWidgetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFramePrivate, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  frect = Field()
+  frameStyle = Field()
+  lineWidth = Field()
+  midLineWidth = Field()
+  frameWidth = Field()
+  leftFrameWidth = Field()
+  rightFrameWidth = Field()
+  topFrameWidth = Field()
+  bottomFrameWidth = Field()
 
   #  Virtual Variables
 
@@ -91,9 +110,187 @@ class QFramePrivate(QWidgetPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @frect.GET
+  def _getFrect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QFramePrivate::frect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QFramePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QFramePrivate::frect
+    address = self.uglySide.call('ritual_get_13QFramePrivate5frect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @frameStyle.GET
+  def _getFrameStyle(self) -> int:
+    """
+    Reads Qt's data member 'int QFramePrivate::frameStyle'.
+    """
+    #  reads the data member int QFramePrivate::frameStyle
+    return self.uglySide.call('ritual_get_13QFramePrivate10frameStyle')
+
+  @lineWidth.GET
+  def _getLineWidth(self) -> int:
+    """
+    Reads Qt's data member 'short QFramePrivate::lineWidth'.
+    """
+    #  reads the data member short QFramePrivate::lineWidth
+    return self.uglySide.call('ritual_get_13QFramePrivate9lineWidth')
+
+  @midLineWidth.GET
+  def _getMidLineWidth(self) -> int:
+    """
+    Reads Qt's data member 'short QFramePrivate::midLineWidth'.
+    """
+    #  reads the data member short QFramePrivate::midLineWidth
+    return self.uglySide.call('ritual_get_13QFramePrivate12midLineWidth')
+
+  @frameWidth.GET
+  def _getFrameWidth(self) -> int:
+    """
+    Reads Qt's data member 'short QFramePrivate::frameWidth'.
+    """
+    #  reads the data member short QFramePrivate::frameWidth
+    return self.uglySide.call('ritual_get_13QFramePrivate10frameWidth')
+
+  @leftFrameWidth.GET
+  def _getLeftFrameWidth(self) -> int:
+    """
+    Reads Qt's data member 'short QFramePrivate::leftFrameWidth'.
+    """
+    #  reads the data member short QFramePrivate::leftFrameWidth
+    return self.uglySide.call('ritual_get_13QFramePrivate14leftFrameWidth')
+
+  @rightFrameWidth.GET
+  def _getRightFrameWidth(self) -> int:
+    """
+    Reads Qt's data member 'short QFramePrivate::rightFrameWidth'.
+    """
+    #  reads the data member short QFramePrivate::rightFrameWidth
+    return self.uglySide.call('ritual_get_13QFramePrivate15rightFrameWidth')
+
+  @topFrameWidth.GET
+  def _getTopFrameWidth(self) -> int:
+    """
+    Reads Qt's data member 'short QFramePrivate::topFrameWidth'.
+    """
+    #  reads the data member short QFramePrivate::topFrameWidth
+    return self.uglySide.call('ritual_get_13QFramePrivate13topFrameWidth')
+
+  @bottomFrameWidth.GET
+  def _getBottomFrameWidth(self) -> int:
+    """
+    Reads Qt's data member 'short QFramePrivate::bottomFrameWidth'.
+    """
+    #  reads the data member short QFramePrivate::bottomFrameWidth
+    return self.uglySide.call('ritual_get_13QFramePrivate16bottomFrameWidth')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @frect.SET
+  def _setFrect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QFramePrivate::frect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('frect', value, QRect)
+    #  writes the data member QRect QFramePrivate::frect
+    self.uglySide.call(
+        'ritual_set_13QFramePrivate5frect', self._valueOf(value),
+    )
+
+  @frameStyle.SET
+  def _setFrameStyle(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFramePrivate::frameStyle'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('frameStyle', value, int)
+    #  writes the data member int QFramePrivate::frameStyle
+    self.uglySide.call('ritual_set_13QFramePrivate10frameStyle', value)
+
+  @lineWidth.SET
+  def _setLineWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QFramePrivate::lineWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lineWidth', value, int)
+    #  writes the data member short QFramePrivate::lineWidth
+    self.uglySide.call('ritual_set_13QFramePrivate9lineWidth', value)
+
+  @midLineWidth.SET
+  def _setMidLineWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QFramePrivate::midLineWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('midLineWidth', value, int)
+    #  writes the data member short QFramePrivate::midLineWidth
+    self.uglySide.call('ritual_set_13QFramePrivate12midLineWidth', value)
+
+  @frameWidth.SET
+  def _setFrameWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QFramePrivate::frameWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('frameWidth', value, int)
+    #  writes the data member short QFramePrivate::frameWidth
+    self.uglySide.call('ritual_set_13QFramePrivate10frameWidth', value)
+
+  @leftFrameWidth.SET
+  def _setLeftFrameWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QFramePrivate::leftFrameWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('leftFrameWidth', value, int)
+    #  writes the data member short QFramePrivate::leftFrameWidth
+    self.uglySide.call('ritual_set_13QFramePrivate14leftFrameWidth', value)
+
+  @rightFrameWidth.SET
+  def _setRightFrameWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QFramePrivate::rightFrameWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('rightFrameWidth', value, int)
+    #  writes the data member short QFramePrivate::rightFrameWidth
+    self.uglySide.call('ritual_set_13QFramePrivate15rightFrameWidth', value)
+
+  @topFrameWidth.SET
+  def _setTopFrameWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QFramePrivate::topFrameWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('topFrameWidth', value, int)
+    #  writes the data member short QFramePrivate::topFrameWidth
+    self.uglySide.call('ritual_set_13QFramePrivate13topFrameWidth', value)
+
+  @bottomFrameWidth.SET
+  def _setBottomFrameWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QFramePrivate::bottomFrameWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bottomFrameWidth', value, int)
+    #  writes the data member short QFramePrivate::bottomFrameWidth
+    self.uglySide.call('ritual_set_13QFramePrivate16bottomFrameWidth', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

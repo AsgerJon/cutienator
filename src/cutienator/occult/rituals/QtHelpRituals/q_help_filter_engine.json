@@ -60,6 +60,8 @@
     "ritual_take_QHelpFilterEngine": ["bool", "address", "chars", "address"],
     "ritual_drop_QHelpFilterEngine__QMap_QString_QString": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_17QHelpFilterEngine1d": ["address", "address"],
+    "ritual_set_17QHelpFilterEngine1d": ["nothing", "address", "address"]
   }
 }

@@ -14,20 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from . import QSGTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-  from . import QSGTexture
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QSGTexture = WAIT['QSGTexture']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,8 +44,11 @@ class QSGSamplerDescription(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGSamplerDescription that has a ritual and that
-  Python can call so far, 1 name in all: 'fromTexture'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'fromTexture'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSGSamplerDescription that Python can read are attributes, 5 in all:
+  'filtering', 'mipmapFiltering', 'horizontalWrap', 'verticalWrap',
+  'anisotropylevel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,6 +126,16 @@ class QSGSamplerDescription(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSamplerDescription, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  filtering = Field()
+  mipmapFiltering = Field()
+  horizontalWrap = Field()
+  verticalWrap = Field()
+  anisotropylevel = Field()
 
   #  Virtual Variables
 
@@ -133,9 +143,145 @@ class QSGSamplerDescription(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @filtering.GET
+  def _getFiltering(self) -> QSGTexture.Filtering:
+    """
+    Reads Qt's data member 'QSGTexture::Filtering
+    QSGSamplerDescription::filtering'.
+    """
+    #  reads the data member QSGTexture::Filtering
+    #      QSGSamplerDescription::filtering
+    return QSGTexture.Filtering(self.uglySide.call(
+        'ritual_get_21QSGSamplerDescription9filtering',
+    ))
+
+  @mipmapFiltering.GET
+  def _getMipmapFiltering(self) -> QSGTexture.Filtering:
+    """
+    Reads Qt's data member 'QSGTexture::Filtering
+    QSGSamplerDescription::mipmapFiltering'.
+    """
+    #  reads the data member QSGTexture::Filtering
+    #      QSGSamplerDescription::mipmapFiltering
+    return QSGTexture.Filtering(self.uglySide.call(
+        'ritual_get_21QSGSamplerDescription15mipmapFiltering',
+    ))
+
+  @horizontalWrap.GET
+  def _getHorizontalWrap(self) -> QSGTexture.WrapMode:
+    """
+    Reads Qt's data member 'QSGTexture::WrapMode
+    QSGSamplerDescription::horizontalWrap'.
+    """
+    #  reads the data member QSGTexture::WrapMode
+    #      QSGSamplerDescription::horizontalWrap
+    return QSGTexture.WrapMode(self.uglySide.call(
+        'ritual_get_21QSGSamplerDescription14horizontalWrap',
+    ))
+
+  @verticalWrap.GET
+  def _getVerticalWrap(self) -> QSGTexture.WrapMode:
+    """
+    Reads Qt's data member 'QSGTexture::WrapMode
+    QSGSamplerDescription::verticalWrap'.
+    """
+    #  reads the data member QSGTexture::WrapMode
+    #      QSGSamplerDescription::verticalWrap
+    return QSGTexture.WrapMode(self.uglySide.call(
+        'ritual_get_21QSGSamplerDescription12verticalWrap',
+    ))
+
+  @anisotropylevel.GET
+  def _getAnisotropylevel(self) -> QSGTexture.AnisotropyLevel:
+    """
+    Reads Qt's data member 'QSGTexture::AnisotropyLevel
+    QSGSamplerDescription::anisotropylevel'.
+    """
+    #  reads the data member QSGTexture::AnisotropyLevel
+    #      QSGSamplerDescription::anisotropylevel
+    return QSGTexture.AnisotropyLevel(self.uglySide.call(
+        'ritual_get_21QSGSamplerDescription15anisotropylevel',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @filtering.SET
+  def _setFiltering(self, value: QSGTexture.Filtering) -> None:
+    """
+    Writes Qt's data member 'QSGTexture::Filtering
+    QSGSamplerDescription::filtering'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGTexture.Filtering):
+      raise TypeException('filtering', value, QSGTexture.Filtering)
+    #  writes the data member QSGTexture::Filtering
+    #      QSGSamplerDescription::filtering
+    self.uglySide.call(
+        'ritual_set_21QSGSamplerDescription9filtering', value.value,
+    )
+
+  @mipmapFiltering.SET
+  def _setMipmapFiltering(self, value: QSGTexture.Filtering) -> None:
+    """
+    Writes Qt's data member 'QSGTexture::Filtering
+    QSGSamplerDescription::mipmapFiltering'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGTexture.Filtering):
+      raise TypeException('mipmapFiltering', value, QSGTexture.Filtering)
+    #  writes the data member QSGTexture::Filtering
+    #      QSGSamplerDescription::mipmapFiltering
+    self.uglySide.call(
+        'ritual_set_21QSGSamplerDescription15mipmapFiltering', value.value,
+    )
+
+  @horizontalWrap.SET
+  def _setHorizontalWrap(self, value: QSGTexture.WrapMode) -> None:
+    """
+    Writes Qt's data member 'QSGTexture::WrapMode
+    QSGSamplerDescription::horizontalWrap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGTexture.WrapMode):
+      raise TypeException('horizontalWrap', value, QSGTexture.WrapMode)
+    #  writes the data member QSGTexture::WrapMode
+    #      QSGSamplerDescription::horizontalWrap
+    self.uglySide.call(
+        'ritual_set_21QSGSamplerDescription14horizontalWrap', value.value,
+    )
+
+  @verticalWrap.SET
+  def _setVerticalWrap(self, value: QSGTexture.WrapMode) -> None:
+    """
+    Writes Qt's data member 'QSGTexture::WrapMode
+    QSGSamplerDescription::verticalWrap'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGTexture.WrapMode):
+      raise TypeException('verticalWrap', value, QSGTexture.WrapMode)
+    #  writes the data member QSGTexture::WrapMode
+    #      QSGSamplerDescription::verticalWrap
+    self.uglySide.call(
+        'ritual_set_21QSGSamplerDescription12verticalWrap', value.value,
+    )
+
+  @anisotropylevel.SET
+  def _setAnisotropylevel(self, value: QSGTexture.AnisotropyLevel) -> None:
+    """
+    Writes Qt's data member 'QSGTexture::AnisotropyLevel
+    QSGSamplerDescription::anisotropylevel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGTexture.AnisotropyLevel):
+      raise TypeException(
+          'anisotropylevel', value, QSGTexture.AnisotropyLevel)
+    #  writes the data member QSGTexture::AnisotropyLevel
+    #      QSGSamplerDescription::anisotropylevel
+    self.uglySide.call(
+        'ritual_set_21QSGSamplerDescription15anisotropylevel', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,9 +291,59 @@ class QSGSamplerDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSGSamplerDescription:
+    """
+    Gives a new QSGSamplerDescription made by Qt's copy constructor: a C++
+    QSGSamplerDescription of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSGSamplerDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGSamplerDescription:
+    """As '__copy__': C++ copies a QSGSamplerDescription whole."""
+    return QSGSamplerDescription(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGSamplerDescription::QSGSamplerDescription()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgsamplerdescription.html#QSGSamplerDescription
+    """
+    #  QSGSamplerDescription::QSGSamplerDescription()
+    self._noteCreation(QSGSamplerDescription, lambda: Rituals.call(
+        'ritual_ZN21QSGSamplerDescriptionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGSamplerDescription) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGSamplerDescription::QSGSamplerDescription(const QSGSamplerDescription
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgsamplerdescription.html#QSGSamplerDescription
+
+    Parameters
+    ----------
+
+    other : QSGSamplerDescription
+      Passed on as a value: Qt reads the C++ QSGSamplerDescription, which
+      stays Python's own.
+    """
+    #  QSGSamplerDescription::QSGSamplerDescription(const
+    #      QSGSamplerDescription &other)
+    self._noteCreation(QSGSamplerDescription, lambda: Rituals.call(
+        'ritual_ZN21QSGSamplerDescriptionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -47,8 +47,7 @@ class QPlatformMenuBar(QObject):
   Every function of Qt's QPlatformMenuBar that has a ritual and that Python
   can call so far, 9 names in all: 'metaObject', 'tr', 'insertMenu',
   'removeMenu', 'syncMenu', 'handleReparent', 'parentWindow', 'menuForTag',
-  'createMenu'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'createMenu'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +60,7 @@ class QPlatformMenuBar(QObject):
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 not a gap.
+  2 of the 14 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -309,6 +308,20 @@ class QPlatformMenuBar(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QPlatformMenuBar::QPlatformMenuBar()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformmenubar.html#QPlatformMenuBar
+    """
+    #  QPlatformMenuBar::QPlatformMenuBar()
+    self._noteCreation(QPlatformMenuBar, lambda: Rituals.call(
+        'ritual_ZN16QPlatformMenuBarC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

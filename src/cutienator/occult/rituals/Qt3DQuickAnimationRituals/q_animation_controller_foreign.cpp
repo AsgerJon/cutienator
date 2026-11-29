@@ -27,3 +27,21 @@ void ritual_ZN27QAnimationControllerForeignD1Ev(
     QAnimationControllerForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAnimationControllerForeign::QAnimationControllerForeign()
+extern "C" Q_DECL_EXPORT
+QAnimationControllerForeign *ritual_ZN27QAnimationControllerForeignC1Ev() {
+  return new QAnimationControllerForeign();
+}
+
+//  QAnimationControllerForeign::QAnimationControllerForeign(const
+//      QAnimationControllerForeign &other)
+extern "C" Q_DECL_EXPORT
+QAnimationControllerForeign *ritual_ZN27QAnimationControllerForeignC1ERKS_(
+    const QAnimationControllerForeign *other) {
+  return new QAnimationControllerForeign(*other);
+}

@@ -14,6 +14,24 @@
     "ritual_ZNK10Qt3DRender6Render28MaterialParameterGathererJob15techniqueFilterEv": ["address", "address"],
     "ritual_ZNK10Qt3DRender6Render28MaterialParameterGathererJob16renderPassFilterEv": ["address", "address"],
     "ritual_ZN10Qt3DRender6Render28MaterialParameterGathererJob3runEv": ["nothing", "address"],
-    "ritual_take_Qt3DRender_Render_MaterialParameterGathererJob": ["bool", "address", "chars", "address"]
+    "ritual_take_Qt3DRender_Render_MaterialParameterGathererJob": ["bool", "address", "chars", "address"],
+    "ritual_get_10Qt3DRender6Render28MaterialParameterGathererJob9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render28MaterialParameterGathererJob9m_manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render28MaterialParameterGathererJob17m_techniqueFilter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render28MaterialParameterGathererJob17m_techniqueFilter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render28MaterialParameterGathererJob18m_renderPassFilter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render28MaterialParameterGathererJob18m_renderPassFilter": [
+      "nothing", "address", "address"
+    ]
   }
 }

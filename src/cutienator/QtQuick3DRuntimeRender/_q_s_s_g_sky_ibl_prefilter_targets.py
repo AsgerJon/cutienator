@@ -15,7 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGSkyIblPrefilterTargets(CuteMixin, metaclass=MetaCute):
@@ -31,8 +44,10 @@ class QSSGSkyIblPrefilterTargets(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGSkyIblPrefilterTargets yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGSkyIblPrefilterTargets yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGSkyIblPrefilterTargets that Python can read are attributes, 2 in all:
+  'mipmapCount', 'renderPassDesc'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +92,13 @@ class QSSGSkyIblPrefilterTargets(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGSkyIblPrefilterTargets, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  mipmapCount = Field()
+  renderPassDesc = Field()
 
   #  Virtual Variables
 
@@ -84,9 +106,64 @@ class QSSGSkyIblPrefilterTargets(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mipmapCount.GET
+  def _getMipmapCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGSkyIblPrefilterTargets::mipmapCount'.
+    """
+    #  reads the data member int QSSGSkyIblPrefilterTargets::mipmapCount
+    return self.uglySide.call(
+        'ritual_get_26QSSGSkyIblPrefilterTargets11mipmapCount',
+    )
+
+  @renderPassDesc.GET
+  def _getRenderPassDesc(self) -> Optional[QRhiRenderPassDescriptor]:
+    """
+    Reads Qt's data member 'QRhiRenderPassDescriptor *
+    QSSGSkyIblPrefilterTargets::renderPassDesc'.
+    """
+    #  reads the data member QRhiRenderPassDescriptor *
+    #      QSSGSkyIblPrefilterTargets::renderPassDesc
+    address = self.uglySide.call(
+        'ritual_get_26QSSGSkyIblPrefilterTargets14renderPassDesc',
+    )
+    from ..QtGui import QRhiRenderPassDescriptor
+    return QRhiRenderPassDescriptor._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mipmapCount.SET
+  def _setMipmapCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGSkyIblPrefilterTargets::mipmapCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mipmapCount', value, int)
+    #  writes the data member int QSSGSkyIblPrefilterTargets::mipmapCount
+    self.uglySide.call(
+        'ritual_set_26QSSGSkyIblPrefilterTargets11mipmapCount', value,
+    )
+
+  @renderPassDesc.SET
+  def _setRenderPassDesc(self, value: QRhiRenderPassDescriptor) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderPassDescriptor *
+    QSSGSkyIblPrefilterTargets::renderPassDesc'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiRenderPassDescriptor
+    if not isinstance(value, (QRhiRenderPassDescriptor, NoneType)):
+      raise TypeException(
+          'renderPassDesc', value, QRhiRenderPassDescriptor, NoneType)
+    #  writes the data member QRhiRenderPassDescriptor *
+    #      QSSGSkyIblPrefilterTargets::renderPassDesc
+    self.uglySide.call(
+        'ritual_set_26QSSGSkyIblPrefilterTargets14renderPassDesc',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,9 +173,59 @@ class QSSGSkyIblPrefilterTargets(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGSkyIblPrefilterTargets:
+    """
+    Gives a new QSSGSkyIblPrefilterTargets made by Qt's copy constructor: a
+    C++ QSSGSkyIblPrefilterTargets of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSSGSkyIblPrefilterTargets(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGSkyIblPrefilterTargets:
+    """As '__copy__': C++ copies a QSSGSkyIblPrefilterTargets whole."""
+    return QSSGSkyIblPrefilterTargets(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGSkyIblPrefilterTargets::QSSGSkyIblPrefilterTargets()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgskyiblprefiltertargets.html
+    """
+    #  QSSGSkyIblPrefilterTargets::QSSGSkyIblPrefilterTargets()
+    self._noteCreation(QSSGSkyIblPrefilterTargets, lambda: Rituals.call(
+        'ritual_ZN26QSSGSkyIblPrefilterTargetsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGSkyIblPrefilterTargets) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGSkyIblPrefilterTargets::QSSGSkyIblPrefilterTargets(const
+    QSSGSkyIblPrefilterTargets &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgskyiblprefiltertargets.html
+
+    Parameters
+    ----------
+
+    other : QSSGSkyIblPrefilterTargets
+      Passed on as a value: Qt reads the C++ QSSGSkyIblPrefilterTargets,
+      which stays Python's own.
+    """
+    #  QSSGSkyIblPrefilterTargets::QSSGSkyIblPrefilterTargets(const
+    #      QSSGSkyIblPrefilterTargets &other)
+    self._noteCreation(QSSGSkyIblPrefilterTargets, lambda: Rituals.call(
+        'ritual_ZN26QSSGSkyIblPrefilterTargetsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

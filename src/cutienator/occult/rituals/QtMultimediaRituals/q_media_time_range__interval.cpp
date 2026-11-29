@@ -82,3 +82,85 @@ void ritual_ZN15QMediaTimeRange8IntervalD1Ev(
     QMediaTimeRange::Interval *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QMediaTimeRange::Interval::Interval(const QMediaTimeRange::Interval
+//      &other)
+extern "C" Q_DECL_EXPORT
+QMediaTimeRange::Interval *ritual_ZN15QMediaTimeRange8IntervalC1ERKS0_(
+    const QMediaTimeRange::Interval *other) {
+  return new QMediaTimeRange::Interval(*other);
+}
+
+//  reads the data member qint64 QMediaTimeRange::Interval::s
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_15QMediaTimeRange8Interval1s(
+    QMediaTimeRange::Interval *self) {
+  return self->s;
+}
+
+//  writes the data member qint64 QMediaTimeRange::Interval::s
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMediaTimeRange8Interval1s(
+    QMediaTimeRange::Interval *self,
+    qint64 value) {
+  self->s = value;
+}
+
+//  reads the data member qint64 QMediaTimeRange::Interval::e
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_15QMediaTimeRange8Interval1e(
+    QMediaTimeRange::Interval *self) {
+  return self->e;
+}
+
+//  writes the data member qint64 QMediaTimeRange::Interval::e
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMediaTimeRange8Interval1e(
+    QMediaTimeRange::Interval *self,
+    qint64 value) {
+  self->e = value;
+}
+
+//  QList<QMediaTimeRange::Interval>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QMediaTimeRange::Interval> *ritual_list_make_QMediaTimeRange__Interval() {
+  return new QList<QMediaTimeRange::Interval>();
+}
+
+//  void QList<QMediaTimeRange::Interval>::append(const
+//      QMediaTimeRange::Interval &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QMediaTimeRange__Interval(
+    QList<QMediaTimeRange::Interval> *self,
+    const QMediaTimeRange::Interval *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QMediaTimeRange::Interval>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QMediaTimeRange__Interval(
+    const QList<QMediaTimeRange::Interval> *self) {
+  return self->size();
+}
+
+//  const QMediaTimeRange::Interval
+//      &QList<QMediaTimeRange::Interval>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QMediaTimeRange::Interval *ritual_list_at_QMediaTimeRange__Interval(
+    const QList<QMediaTimeRange::Interval> *self,
+    long long index) {
+  return new QMediaTimeRange::Interval(self->at(index));
+}
+
+//  QList<QMediaTimeRange::Interval>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QMediaTimeRange__Interval(
+    QList<QMediaTimeRange::Interval> *self) {
+  delete self;
+}

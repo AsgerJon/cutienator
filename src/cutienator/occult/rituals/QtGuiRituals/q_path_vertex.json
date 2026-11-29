@@ -7,6 +7,13 @@
   "sigils": {
     "ritual_ZN11QPathVertexC1ERK7QPointFi": ["address", "address", "int"],
     "ritual_ZNK11QPathVertexcv7QPointFEv": ["address", "address"],
-    "ritual_ZN11QPathVertexD1Ev": ["nothing", "address"]
+    "ritual_ZN11QPathVertexD1Ev": ["nothing", "address"],
+    "ritual_ZN11QPathVertexC1ERKS_": ["address", "address"],
+    "ritual_get_11QPathVertex4edge": ["int", "address"],
+    "ritual_set_11QPathVertex4edge": ["nothing", "address", "int"],
+    "ritual_get_11QPathVertex1x": ["double", "address"],
+    "ritual_set_11QPathVertex1x": ["nothing", "address", "double"],
+    "ritual_get_11QPathVertex1y": ["double", "address"],
+    "ritual_set_11QPathVertex1y": ["nothing", "address", "double"]
   }
 }

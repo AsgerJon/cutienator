@@ -61,6 +61,10 @@
     "ritual_take_QWaylandKeymap": ["bool", "address", "chars", "address"],
     "ritual_drop_QWaylandKeymap__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_14QWaylandKeymap10m_children": ["address", "address"],
+    "ritual_set_14QWaylandKeymap10m_children": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -106,6 +106,48 @@
     ],
     "ritual_drop_QQuickLabsPlatformDialog__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_24QQuickLabsPlatformDialog9m_visible": ["bool", "address"],
+    "ritual_set_24QQuickLabsPlatformDialog9m_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickLabsPlatformDialog10m_complete": ["bool", "address"],
+    "ritual_set_24QQuickLabsPlatformDialog10m_complete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickLabsPlatformDialog8m_result": ["int", "address"],
+    "ritual_set_24QQuickLabsPlatformDialog8m_result": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickLabsPlatformDialog14m_parentWindow": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickLabsPlatformDialog14m_parentWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickLabsPlatformDialog7m_title": ["text", "address"],
+    "ritual_set_24QQuickLabsPlatformDialog7m_title": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QQuickLabsPlatformDialog7m_flags": ["int", "address"],
+    "ritual_set_24QQuickLabsPlatformDialog7m_flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickLabsPlatformDialog10m_modality": ["int", "address"],
+    "ritual_set_24QQuickLabsPlatformDialog10m_modality": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickLabsPlatformDialog6m_type": ["int", "address"],
+    "ritual_set_24QQuickLabsPlatformDialog6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickLabsPlatformDialog6m_data": ["address", "address"],
+    "ritual_set_24QQuickLabsPlatformDialog6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickLabsPlatformDialog8m_handle": ["address", "address"],
+    "ritual_set_24QQuickLabsPlatformDialog8m_handle": [
+      "nothing", "address", "address"
     ]
   }
 }

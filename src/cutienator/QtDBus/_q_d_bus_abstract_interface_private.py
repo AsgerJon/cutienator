@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,7 +53,11 @@ class QDBusAbstractInterfacePrivate(QObjectPrivate):
   Every function of Qt's QDBusAbstractInterfacePrivate that has a ritual and
   that Python can call so far, 5 names in all: 'q_func', 'canMakeCalls',
   'setProperty', 'connectionPrivate', '_q_serviceOwnerChanged'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDBusAbstractInterfacePrivate that Python can read are attributes, 9 in
+  all: 'connection', 'service', 'currentOwner', 'path', 'interface',
+  'lastError', 'timeout', 'interactiveAuthorizationAllowed', 'isValid'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +111,136 @@ class QDBusAbstractInterfacePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusAbstractInterfacePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  connection = Field()
+  service = Field()
+  currentOwner = Field()
+  path = Field()
+  interface = Field()
+  lastError = Field()
+  timeout = Field()
+  interactiveAuthorizationAllowed = Field()
+  isValid = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @connection.GET
+  def _getConnection(self) -> QDBusConnection:
+    """
+    Reads Qt's data member 'QDBusConnection
+    QDBusAbstractInterfacePrivate::connection' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDBusAbstractInterfacePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QDBusConnection
+    #      QDBusAbstractInterfacePrivate::connection
+    address = self.uglySide.call(
+        'ritual_get_29QDBusAbstractInterfacePrivate10connection',
+    )
+    from . import QDBusConnection
+    return QDBusConnection._cuteInside(address, self)
+
+  @service.GET
+  def _getService(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusAbstractInterfacePrivate::service'.
+    """
+    #  reads the data member QString QDBusAbstractInterfacePrivate::service
+    return self.uglySide.call(
+        'ritual_get_29QDBusAbstractInterfacePrivate7service',
+    )
+
+  @currentOwner.GET
+  def _getCurrentOwner(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QDBusAbstractInterfacePrivate::currentOwner'.
+    """
+    #  reads the data member QString
+    #      QDBusAbstractInterfacePrivate::currentOwner
+    return self.uglySide.call(
+        'ritual_get_29QDBusAbstractInterfacePrivate12currentOwner',
+    )
+
+  @path.GET
+  def _getPath(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusAbstractInterfacePrivate::path'.
+    """
+    #  reads the data member QString QDBusAbstractInterfacePrivate::path
+    return self.uglySide.call(
+        'ritual_get_29QDBusAbstractInterfacePrivate4path',
+    )
+
+  @interface.GET
+  def _getInterface(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QDBusAbstractInterfacePrivate::interface'.
+    """
+    #  reads the data member QString QDBusAbstractInterfacePrivate::interface
+    return self.uglySide.call(
+        'ritual_get_29QDBusAbstractInterfacePrivate9interface',
+    )
+
+  @lastError.GET
+  def _getLastError(self) -> QDBusError:
+    """
+    Reads Qt's data member 'QDBusError
+    QDBusAbstractInterfacePrivate::lastError' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDBusAbstractInterfacePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QDBusError
+    #      QDBusAbstractInterfacePrivate::lastError
+    address = self.uglySide.call(
+        'ritual_get_29QDBusAbstractInterfacePrivate9lastError',
+    )
+    from . import QDBusError
+    return QDBusError._cuteInside(address, self)
+
+  @timeout.GET
+  def _getTimeout(self) -> int:
+    """
+    Reads Qt's data member 'int QDBusAbstractInterfacePrivate::timeout'.
+    """
+    #  reads the data member int QDBusAbstractInterfacePrivate::timeout
+    return self.uglySide.call(
+        'ritual_get_29QDBusAbstractInterfacePrivate7timeout',
+    )
+
+  @interactiveAuthorizationAllowed.GET
+  def _getInteractiveAuthorizationAllowed(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDBusAbstractInterfacePrivate::interactiveAuthorizationAllowed'.
+    """
+    #  reads the data member bool
+    #      QDBusAbstractInterfacePrivate::interactiveAuthorizationAllowed
+    return self.uglySide.call(
+        'ritual_get_29QDBusAbstractInterfacePrivate31interactiveAuthorizati'
+        'onAllowed',
+    )
+
+  @isValid.GET
+  def _getIsValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDBusAbstractInterfacePrivate::isValid'.
+    """
+    #  reads the data member bool QDBusAbstractInterfacePrivate::isValid
+    return self.uglySide.call(
+        'ritual_get_29QDBusAbstractInterfacePrivate7isValid',
+    )
 
   def canMakeCalls(self) -> bool:
     """
@@ -150,6 +280,139 @@ class QDBusAbstractInterfacePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @connection.SET
+  def _setConnection(self, value: QDBusConnection) -> None:
+    """
+    Writes Qt's data member 'QDBusConnection
+    QDBusAbstractInterfacePrivate::connection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDBusConnection
+    if not isinstance(value, QDBusConnection):
+      raise TypeException('connection', value, QDBusConnection)
+    #  writes the data member QDBusConnection
+    #      QDBusAbstractInterfacePrivate::connection
+    self.uglySide.call(
+        'ritual_set_29QDBusAbstractInterfacePrivate10connection',
+        self._valueOf(value),
+    )
+
+  @service.SET
+  def _setService(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusAbstractInterfacePrivate::service'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('service', value, str)
+    #  writes the data member QString QDBusAbstractInterfacePrivate::service
+    self.uglySide.call(
+        'ritual_set_29QDBusAbstractInterfacePrivate7service', value,
+    )
+
+  @currentOwner.SET
+  def _setCurrentOwner(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDBusAbstractInterfacePrivate::currentOwner'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('currentOwner', value, str)
+    #  writes the data member QString
+    #      QDBusAbstractInterfacePrivate::currentOwner
+    self.uglySide.call(
+        'ritual_set_29QDBusAbstractInterfacePrivate12currentOwner', value,
+    )
+
+  @path.SET
+  def _setPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusAbstractInterfacePrivate::path'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('path', value, str)
+    #  writes the data member QString QDBusAbstractInterfacePrivate::path
+    self.uglySide.call(
+        'ritual_set_29QDBusAbstractInterfacePrivate4path', value,
+    )
+
+  @interface.SET
+  def _setInterface(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDBusAbstractInterfacePrivate::interface'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('interface', value, str)
+    #  writes the data member QString
+    #      QDBusAbstractInterfacePrivate::interface
+    self.uglySide.call(
+        'ritual_set_29QDBusAbstractInterfacePrivate9interface', value,
+    )
+
+  @lastError.SET
+  def _setLastError(self, value: QDBusError) -> None:
+    """
+    Writes Qt's data member 'QDBusError
+    QDBusAbstractInterfacePrivate::lastError'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDBusError
+    if not isinstance(value, QDBusError):
+      raise TypeException('lastError', value, QDBusError)
+    #  writes the data member QDBusError
+    #      QDBusAbstractInterfacePrivate::lastError
+    self.uglySide.call(
+        'ritual_set_29QDBusAbstractInterfacePrivate9lastError',
+        self._valueOf(value),
+    )
+
+  @timeout.SET
+  def _setTimeout(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDBusAbstractInterfacePrivate::timeout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('timeout', value, int)
+    #  writes the data member int QDBusAbstractInterfacePrivate::timeout
+    self.uglySide.call(
+        'ritual_set_29QDBusAbstractInterfacePrivate7timeout', value,
+    )
+
+  @interactiveAuthorizationAllowed.SET
+  def _setInteractiveAuthorizationAllowed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDBusAbstractInterfacePrivate::interactiveAuthorizationAllowed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('interactiveAuthorizationAllowed', value, bool)
+    #  writes the data member bool
+    #      QDBusAbstractInterfacePrivate::interactiveAuthorizationAllowed
+    self.uglySide.call(
+        'ritual_set_29QDBusAbstractInterfacePrivate31interactiveAuthorizati'
+        'onAllowed',
+        value,
+    )
+
+  @isValid.SET
+  def _setIsValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDBusAbstractInterfacePrivate::isValid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isValid', value, bool)
+    #  writes the data member bool QDBusAbstractInterfacePrivate::isValid
+    self.uglySide.call(
+        'ritual_set_29QDBusAbstractInterfacePrivate7isValid', value,
+    )
 
   @overload(QMetaProperty, QVariant)
   def setProperty(self, mp: QMetaProperty, value: QVariant) -> bool:

@@ -68,7 +68,7 @@ class QAbstractItemView(QAbstractScrollArea):
   -----------
 
   Every function of Qt's QAbstractItemView that has a ritual and that Python
-  can call so far, 134 names in all: 'metaObject', 'tr', 'setModel', 'model',
+  can call so far, 135 names in all: 'metaObject', 'tr', 'setModel', 'model',
   'setSelectionModel', 'selectionModel', 'setItemDelegate', 'itemDelegate',
   'setSelectionMode', 'selectionMode', 'setSelectionBehavior',
   'selectionBehavior', 'currentIndex', 'rootIndex', 'setEditTriggers',
@@ -90,7 +90,7 @@ class QAbstractItemView(QAbstractScrollArea):
   'setItemDelegateForColumn', 'itemDelegateForColumn',
   'itemDelegateForIndex', 'inputMethodQuery', 'reset', 'setRootIndex',
   'doItemsLayout', 'selectAll', 'edit', 'clearSelection', 'setCurrentIndex',
-  'scrollToTop', 'scrollToBottom', 'update', 'rowsInserted',
+  'scrollToTop', 'scrollToBottom', 'update', 'dataChanged', 'rowsInserted',
   'rowsAboutToBeRemoved', 'selectionChanged', 'currentChanged',
   'updateEditorData', 'updateEditorGeometries', 'updateGeometries',
   'verticalScrollbarAction', 'horizontalScrollbarAction',
@@ -120,9 +120,6 @@ class QAbstractItemView(QAbstractScrollArea):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractItemView::~QAbstractItemView()': the destructor: Python
     never removes a C++ QAbstractItemView.
-  - Qt's 'void QAbstractItemView::dataChanged(const QModelIndex &topLeft,
-    const QModelIndex &bottomRight, const QList<int> &roles)': names
-    'QList<int>', which has no cute class yet.
   - Qt's 'QModelIndex QAbstractItemView::moveCursor(CursorAction
     cursorAction, Qt::KeyboardModifiers modifiers)': names the enum
     'QAbstractItemView::CursorAction', whose class cannot be named here.
@@ -159,9 +156,9 @@ class QAbstractItemView(QAbstractScrollArea):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractItemView that has no cute function yet,
-    '__init__', 'dataChanged', 'dropIndicatorPosition', 'moveCursor',
-    'setState', 'state', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    '__init__', 'dropIndicatorPosition', 'moveCursor', 'setState', 'state',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QAbstractItemView, each a class in here as in
@@ -2515,6 +2512,44 @@ class QAbstractItemView(QAbstractScrollArea):
         self._valueOf(index),
     )
 
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def dataChanged(
+      self,
+      topLeft: QModelIndex,
+      bottomRight: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractItemView::dataChanged(const QModelIndex
+    &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractitemview.html#dataChanged
+
+    Parameters
+    ----------
+
+    topLeft : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    bottomRight : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QAbstractItemView::dataChanged(const QModelIndex &topLeft, const
+    #      QModelIndex &bottomRight, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN17QAbstractItemView11dataChangedERK11QModelIndexS2_RK5QLi'
+        'stIiE',
+        self._valueOf(topLeft), self._valueOf(bottomRight),
+        self._valueOf(roles),
+    )
+
   @overload(QModelIndex, int, int)
   def rowsInserted(self, parent: QModelIndex, start: int, end: int) -> None:
     """
@@ -3574,19 +3609,6 @@ class QAbstractItemView(QAbstractScrollArea):
     return QAbstractItemViewPrivate._cuteAt(address)
 
   @staticmethod
-  def dataChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractItemView::dataChanged(const QModelIndex &topLeft,
-    const QModelIndex &bottomRight, const QList<int> &roles)': names
-    'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemView.dataChanged' has no cute function yet. Qt's "
-        "'void QAbstractItemView::dataChanged(const QModelIndex &topLeft, "
-        "const QModelIndex &bottomRight, const QList<int> &roles)': names "
-        "'QList<int>', which has no cute class yet.")
-
-  @staticmethod
   def dropIndicatorPosition(*__, **_) -> Never:
     """
     Qt's 'DropIndicatorPosition QAbstractItemView::dropIndicatorPosition()
@@ -3635,3 +3657,16 @@ class QAbstractItemView(QAbstractScrollArea):
         "'QAbstractItemView.state' has no cute function yet. Qt's 'State "
         "QAbstractItemView::state() const': gives the enum "
         "'QAbstractItemView::State', whose class cannot be named here.")
+
+
+#  Qt's 'QList<QAbstractItemView *>': the list of QAbstractItemView, which
+#  'QList[QAbstractItemView]' gives. It is made here, so that there is one as
+#  soon as there can be a QAbstractItemView.
+QList.createKind(
+    QAbstractItemView, 'address',
+    make='ritual_list_make_QAbstractItemView_ptr',
+    add='ritual_list_add_QAbstractItemView_ptr',
+    size='ritual_list_size_QAbstractItemView_ptr',
+    at='ritual_list_at_QAbstractItemView_ptr',
+    drop='ritual_list_drop_QAbstractItemView_ptr',
+)

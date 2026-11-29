@@ -155,6 +155,114 @@
     ],
     "ritual_own_ZN34QQuick3DParticleModelBlendParticle17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle12m_centerData": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle12m_centerData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle17m_randomParticles": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle17m_randomParticles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle18m_nextEmitterIndex": [
+      "int", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle18m_nextEmitterIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle10m_delegate": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle10m_delegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle7m_model": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle7m_model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle15m_modelGeometry": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle15m_modelGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle9m_endNode": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle9m_endNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle17m_endNodePosition": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle17m_endNodePosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle17m_endNodeRotation": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle17m_endNodeRotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle14m_endNodeScale": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle14m_endNodeScale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle19m_endRotationMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle19m_endRotationMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle15m_particleCount": [
+      "int", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle15m_particleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle16m_modelBlendMode": [
+      "int", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle16m_modelBlendMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle9m_endTime": [
+      "int", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle9m_endTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle13m_dataChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle13m_dataChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle10m_emitMode": [
+      "int", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle10m_emitMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle16m_activationNode": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle16m_activationNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle19m_maxTriangleRadius": [
+      "float", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle19m_maxTriangleRadius": [
+      "nothing", "address", "float"
     ]
   }
 }

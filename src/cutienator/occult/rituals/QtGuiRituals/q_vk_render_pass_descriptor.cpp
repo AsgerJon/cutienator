@@ -284,3 +284,162 @@ const QRhiNativeHandles *ritual_own_ZN23QVkRenderPassDescriptor13nativeHandlesEv
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+#include <QtGui/6.12.0/QtGui/rhi/qrhi_platform.h>
+#include <QtCore/qlist.h>
+#include <QtCore/QVector>
+
+//  reads the data member VkRenderPass QVkRenderPassDescriptor::rp
+extern "C" Q_DECL_EXPORT
+VkRenderPass ritual_get_23QVkRenderPassDescriptor2rp(
+    QVkRenderPassDescriptor *self) {
+  return self->rp;
+}
+
+//  writes the data member VkRenderPass QVkRenderPassDescriptor::rp
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QVkRenderPassDescriptor2rp(
+    QVkRenderPassDescriptor *self,
+    VkRenderPass value) {
+  self->rp = value;
+}
+
+//  reads the data member bool QVkRenderPassDescriptor::ownsRp
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QVkRenderPassDescriptor6ownsRp(
+    QVkRenderPassDescriptor *self) {
+  return self->ownsRp;
+}
+
+//  writes the data member bool QVkRenderPassDescriptor::ownsRp
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QVkRenderPassDescriptor6ownsRp(
+    QVkRenderPassDescriptor *self,
+    bool value) {
+  self->ownsRp = value;
+}
+
+//  reads the data member bool QVkRenderPassDescriptor::hasDepthStencil
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QVkRenderPassDescriptor15hasDepthStencil(
+    QVkRenderPassDescriptor *self) {
+  return self->hasDepthStencil;
+}
+
+//  writes the data member bool QVkRenderPassDescriptor::hasDepthStencil
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QVkRenderPassDescriptor15hasDepthStencil(
+    QVkRenderPassDescriptor *self,
+    bool value) {
+  self->hasDepthStencil = value;
+}
+
+//  reads the data member bool
+//      QVkRenderPassDescriptor::hasDepthStencilResolve
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QVkRenderPassDescriptor22hasDepthStencilResolve(
+    QVkRenderPassDescriptor *self) {
+  return self->hasDepthStencilResolve;
+}
+
+//  writes the data member bool
+//      QVkRenderPassDescriptor::hasDepthStencilResolve
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QVkRenderPassDescriptor22hasDepthStencilResolve(
+    QVkRenderPassDescriptor *self,
+    bool value) {
+  self->hasDepthStencilResolve = value;
+}
+
+//  reads the data member bool QVkRenderPassDescriptor::hasShadingRateMap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QVkRenderPassDescriptor17hasShadingRateMap(
+    QVkRenderPassDescriptor *self) {
+  return self->hasShadingRateMap;
+}
+
+//  writes the data member bool QVkRenderPassDescriptor::hasShadingRateMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QVkRenderPassDescriptor17hasShadingRateMap(
+    QVkRenderPassDescriptor *self,
+    bool value) {
+  self->hasShadingRateMap = value;
+}
+
+//  reads the data member uint32_t QVkRenderPassDescriptor::multiViewCount
+extern "C" Q_DECL_EXPORT
+uint32_t ritual_get_23QVkRenderPassDescriptor14multiViewCount(
+    QVkRenderPassDescriptor *self) {
+  return self->multiViewCount;
+}
+
+//  writes the data member uint32_t QVkRenderPassDescriptor::multiViewCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QVkRenderPassDescriptor14multiViewCount(
+    QVkRenderPassDescriptor *self,
+    uint32_t value) {
+  self->multiViewCount = value;
+}
+
+//  reads the data member QVector<quint32>
+//      QVkRenderPassDescriptor::serializedFormatData
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_23QVkRenderPassDescriptor20serializedFormatData(
+    QVkRenderPassDescriptor *self) {
+  return &self->serializedFormatData;
+}
+
+//  writes the data member QVector<quint32>
+//      QVkRenderPassDescriptor::serializedFormatData
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QVkRenderPassDescriptor20serializedFormatData(
+    QVkRenderPassDescriptor *self,
+    const QList<unsigned int> *value) {
+  self->serializedFormatData = *value;
+}
+
+//  reads the data member QRhiVulkanRenderPassNativeHandles
+//      QVkRenderPassDescriptor::nativeHandlesStruct
+extern "C" Q_DECL_EXPORT
+QRhiVulkanRenderPassNativeHandles *ritual_get_23QVkRenderPassDescriptor19nativeHandlesStruct(
+    QVkRenderPassDescriptor *self) {
+  return &self->nativeHandlesStruct;
+}
+
+//  writes the data member QRhiVulkanRenderPassNativeHandles
+//      QVkRenderPassDescriptor::nativeHandlesStruct
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QVkRenderPassDescriptor19nativeHandlesStruct(
+    QVkRenderPassDescriptor *self,
+    const QRhiVulkanRenderPassNativeHandles *value) {
+  self->nativeHandlesStruct = *value;
+}
+
+//  reads the data member int QVkRenderPassDescriptor::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QVkRenderPassDescriptor19lastActiveFrameSlot(
+    QVkRenderPassDescriptor *self) {
+  return self->lastActiveFrameSlot;
+}
+
+//  writes the data member int QVkRenderPassDescriptor::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QVkRenderPassDescriptor19lastActiveFrameSlot(
+    QVkRenderPassDescriptor *self,
+    int value) {
+  self->lastActiveFrameSlot = value;
+}
+
+//  a QVector<quint32> a ritual of QVkRenderPassDescriptor gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QVkRenderPassDescriptor__QVector_quint32(
+    QVector<quint32> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(vulkan)

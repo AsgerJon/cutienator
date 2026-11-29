@@ -949,3 +949,136 @@ qreal ritual_own_ZNK28QQuickDialogButtonBoxPrivate16getContentHeightEv(
 }
 
 #endif  // QT_CONFIG(quicktemplates2_container)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quicktemplates2_container)
+
+//  QQuickDialogButtonBoxPrivate::QQuickDialogButtonBoxPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickDialogButtonBoxPrivate *ritual_ZN28QQuickDialogButtonBoxPrivateC1Ev() {
+  return new CuteQQuickDialogButtonBoxPrivate();
+}
+
+//  reads the data member Qt::Alignment
+//      QQuickDialogButtonBoxPrivate::alignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickDialogButtonBoxPrivate9alignment(
+    QQuickDialogButtonBoxPrivate *self) {
+  return static_cast<int>(self->alignment.toInt());
+}
+
+//  writes the data member Qt::Alignment
+//      QQuickDialogButtonBoxPrivate::alignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickDialogButtonBoxPrivate9alignment(
+    QQuickDialogButtonBoxPrivate *self,
+    int value) {
+  self->alignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member QQuickDialogButtonBox::Position
+//      QQuickDialogButtonBoxPrivate::position
+extern "C" Q_DECL_EXPORT
+QQuickDialogButtonBox::Position ritual_get_28QQuickDialogButtonBoxPrivate8position(
+    QQuickDialogButtonBoxPrivate *self) {
+  return self->position;
+}
+
+//  writes the data member QQuickDialogButtonBox::Position
+//      QQuickDialogButtonBoxPrivate::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickDialogButtonBoxPrivate8position(
+    QQuickDialogButtonBoxPrivate *self,
+    QQuickDialogButtonBox::Position value) {
+  self->position = value;
+}
+
+//  reads the data member QPlatformDialogHelper::StandardButtons
+//      QQuickDialogButtonBoxPrivate::standardButtons
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickDialogButtonBoxPrivate15standardButtons(
+    QQuickDialogButtonBoxPrivate *self) {
+  return static_cast<int>(self->standardButtons.toInt());
+}
+
+//  writes the data member QPlatformDialogHelper::StandardButtons
+//      QQuickDialogButtonBoxPrivate::standardButtons
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickDialogButtonBoxPrivate15standardButtons(
+    QQuickDialogButtonBoxPrivate *self,
+    int value) {
+  self->standardButtons = QFlags<QPlatformDialogHelper::StandardButton>::fromInt(value);
+}
+
+//  reads the data member QPlatformDialogHelper::StandardButton
+//      QQuickDialogButtonBoxPrivate::defaultStandardButton
+extern "C" Q_DECL_EXPORT
+QPlatformDialogHelper::StandardButton ritual_get_28QQuickDialogButtonBoxPrivate21defaultStandardButton(
+    QQuickDialogButtonBoxPrivate *self) {
+  return self->defaultStandardButton;
+}
+
+//  writes the data member QPlatformDialogHelper::StandardButton
+//      QQuickDialogButtonBoxPrivate::defaultStandardButton
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickDialogButtonBoxPrivate21defaultStandardButton(
+    QQuickDialogButtonBoxPrivate *self,
+    QPlatformDialogHelper::StandardButton value) {
+  self->defaultStandardButton = value;
+}
+
+//  reads the data member QPlatformDialogHelper::ButtonLayout
+//      QQuickDialogButtonBoxPrivate::buttonLayout
+extern "C" Q_DECL_EXPORT
+QPlatformDialogHelper::ButtonLayout ritual_get_28QQuickDialogButtonBoxPrivate12buttonLayout(
+    QQuickDialogButtonBoxPrivate *self) {
+  return self->buttonLayout;
+}
+
+//  writes the data member QPlatformDialogHelper::ButtonLayout
+//      QQuickDialogButtonBoxPrivate::buttonLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickDialogButtonBoxPrivate12buttonLayout(
+    QQuickDialogButtonBoxPrivate *self,
+    QPlatformDialogHelper::ButtonLayout value) {
+  self->buttonLayout = value;
+}
+
+//  reads the data member QQuickAbstractButton *
+//      QQuickDialogButtonBoxPrivate::defaultButton
+extern "C" Q_DECL_EXPORT
+QQuickAbstractButton *ritual_get_28QQuickDialogButtonBoxPrivate13defaultButton(
+    QQuickDialogButtonBoxPrivate *self) {
+  return self->defaultButton;
+}
+
+//  writes the data member QQuickAbstractButton *
+//      QQuickDialogButtonBoxPrivate::defaultButton
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickDialogButtonBoxPrivate13defaultButton(
+    QQuickDialogButtonBoxPrivate *self,
+    QQuickAbstractButton *value) {
+  self->defaultButton = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QQuickDialogButtonBoxPrivate::delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_28QQuickDialogButtonBoxPrivate8delegate(
+    QQuickDialogButtonBoxPrivate *self) {
+  return self->delegate;
+}
+
+//  writes the data member QQmlComponent *
+//      QQuickDialogButtonBoxPrivate::delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickDialogButtonBoxPrivate8delegate(
+    QQuickDialogButtonBoxPrivate *self,
+    QQmlComponent *value) {
+  self->delegate = value;
+}
+
+#endif  // QT_CONFIG(quicktemplates2_container)

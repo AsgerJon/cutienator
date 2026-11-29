@@ -338,3 +338,47 @@ void ritual_drop_Qt3DRender_QAbstractTextureImage__Qt3DRender_QTextureImageDataG
     Qt3DRender::QTextureImageDataGeneratorPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<Qt3DRender::QAbstractTextureImage *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QAbstractTextureImage *> *ritual_list_make_Qt3DRender__QAbstractTextureImage_ptr() {
+  return new QList<Qt3DRender::QAbstractTextureImage *>();
+}
+
+//  void QList<Qt3DRender::QAbstractTextureImage *>::append(const
+//      Qt3DRender::QAbstractTextureImage * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__QAbstractTextureImage_ptr(
+    QList<Qt3DRender::QAbstractTextureImage *> *self,
+    Qt3DRender::QAbstractTextureImage *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DRender::QAbstractTextureImage *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__QAbstractTextureImage_ptr(
+    const QList<Qt3DRender::QAbstractTextureImage *> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::QAbstractTextureImage *
+//      &QList<Qt3DRender::QAbstractTextureImage *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTextureImage *ritual_list_at_Qt3DRender__QAbstractTextureImage_ptr(
+    const QList<Qt3DRender::QAbstractTextureImage *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DRender::QAbstractTextureImage *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__QAbstractTextureImage_ptr(
+    QList<Qt3DRender::QAbstractTextureImage *> *self) {
+  delete self;
+}

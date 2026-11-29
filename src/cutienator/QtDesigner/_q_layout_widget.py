@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,10 @@ class QLayoutWidget(QWidget):
   'setLayoutLeftMargin', 'layoutTopMargin', 'setLayoutTopMargin',
   'layoutRightMargin', 'setLayoutRightMargin', 'layoutBottomMargin',
   'setLayoutBottomMargin', 'formWindow', 'event', 'paintEvent'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QLayoutWidget that Python can read are attributes, 5 in all:
+  'm_formWindow', 'm_leftMargin', 'm_topMargin', 'm_rightMargin',
+  'm_bottomMargin'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,12 +151,66 @@ class QLayoutWidget(QWidget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLayoutWidget, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_formWindow = Field()
+  m_leftMargin = Field()
+  m_topMargin = Field()
+  m_rightMargin = Field()
+  m_bottomMargin = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_formWindow.GET
+  def _getM_formWindow(self) -> Optional[QDesignerFormWindowInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormWindowInterface *
+    QLayoutWidget::m_formWindow'.
+    """
+    #  reads the data member QDesignerFormWindowInterface *
+    #      QLayoutWidget::m_formWindow
+    address = self.uglySide.call('ritual_get_13QLayoutWidget12m_formWindow')
+    from . import QDesignerFormWindowInterface
+    return QDesignerFormWindowInterface._cuteAt(address)
+
+  @m_leftMargin.GET
+  def _getM_leftMargin(self) -> int:
+    """
+    Reads Qt's data member 'int QLayoutWidget::m_leftMargin'.
+    """
+    #  reads the data member int QLayoutWidget::m_leftMargin
+    return self.uglySide.call('ritual_get_13QLayoutWidget12m_leftMargin')
+
+  @m_topMargin.GET
+  def _getM_topMargin(self) -> int:
+    """
+    Reads Qt's data member 'int QLayoutWidget::m_topMargin'.
+    """
+    #  reads the data member int QLayoutWidget::m_topMargin
+    return self.uglySide.call('ritual_get_13QLayoutWidget11m_topMargin')
+
+  @m_rightMargin.GET
+  def _getM_rightMargin(self) -> int:
+    """
+    Reads Qt's data member 'int QLayoutWidget::m_rightMargin'.
+    """
+    #  reads the data member int QLayoutWidget::m_rightMargin
+    return self.uglySide.call('ritual_get_13QLayoutWidget13m_rightMargin')
+
+  @m_bottomMargin.GET
+  def _getM_bottomMargin(self) -> int:
+    """
+    Reads Qt's data member 'int QLayoutWidget::m_bottomMargin'.
+    """
+    #  reads the data member int QLayoutWidget::m_bottomMargin
+    return self.uglySide.call('ritual_get_13QLayoutWidget14m_bottomMargin')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -238,6 +297,67 @@ class QLayoutWidget(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_formWindow.SET
+  def _setM_formWindow(self, value: QDesignerFormWindowInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormWindowInterface *
+    QLayoutWidget::m_formWindow'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDesignerFormWindowInterface
+    if not isinstance(value, (QDesignerFormWindowInterface, NoneType)):
+      raise TypeException(
+          'm_formWindow', value, QDesignerFormWindowInterface, NoneType)
+    #  writes the data member QDesignerFormWindowInterface *
+    #      QLayoutWidget::m_formWindow
+    self.uglySide.call(
+        'ritual_set_13QLayoutWidget12m_formWindow', self._addressOf(value),
+    )
+
+  @m_leftMargin.SET
+  def _setM_leftMargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLayoutWidget::m_leftMargin'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_leftMargin', value, int)
+    #  writes the data member int QLayoutWidget::m_leftMargin
+    self.uglySide.call('ritual_set_13QLayoutWidget12m_leftMargin', value)
+
+  @m_topMargin.SET
+  def _setM_topMargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLayoutWidget::m_topMargin'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_topMargin', value, int)
+    #  writes the data member int QLayoutWidget::m_topMargin
+    self.uglySide.call('ritual_set_13QLayoutWidget11m_topMargin', value)
+
+  @m_rightMargin.SET
+  def _setM_rightMargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLayoutWidget::m_rightMargin'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rightMargin', value, int)
+    #  writes the data member int QLayoutWidget::m_rightMargin
+    self.uglySide.call('ritual_set_13QLayoutWidget13m_rightMargin', value)
+
+  @m_bottomMargin.SET
+  def _setM_bottomMargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLayoutWidget::m_bottomMargin'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_bottomMargin', value, int)
+    #  writes the data member int QLayoutWidget::m_bottomMargin
+    self.uglySide.call('ritual_set_13QLayoutWidget14m_bottomMargin', value)
 
   @overload(int)
   def setLayoutLeftMargin(self, layoutMargin: int) -> None:

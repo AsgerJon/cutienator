@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,7 +41,9 @@ class QQStyleKitAttached(QObject):
   can call so far, 8 names in all: 'metaObject', 'style', 'styleUrl',
   'debug', 'styleLoaded', 'styleChanged', 'styleUrlChanged',
   'transitionsEnabledChanged'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  a function of another class that gives one back. The data members of Qt's
+  QQStyleKitAttached that Python can read are attributes, 2 in all:
+  'm_ownsStyle', 'm_styleUrl'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +103,42 @@ class QQStyleKitAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQStyleKitAttached, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_ownsStyle = Field()
+  m_styleUrl = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_ownsStyle.GET
+  def _getM_ownsStyle(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQStyleKitAttached::m_ownsStyle'.
+    """
+    #  reads the data member bool QQStyleKitAttached::m_ownsStyle
+    return self.uglySide.call('ritual_get_18QQStyleKitAttached11m_ownsStyle')
+
+  @m_styleUrl.GET
+  def _getM_styleUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQStyleKitAttached::m_styleUrl' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQStyleKitAttached. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QQStyleKitAttached::m_styleUrl
+    address = self.uglySide.call(
+        'ritual_get_18QQStyleKitAttached10m_styleUrl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -193,6 +228,31 @@ class QQStyleKitAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_ownsStyle.SET
+  def _setM_ownsStyle(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQStyleKitAttached::m_ownsStyle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_ownsStyle', value, bool)
+    #  writes the data member bool QQStyleKitAttached::m_ownsStyle
+    self.uglySide.call('ritual_set_18QQStyleKitAttached11m_ownsStyle', value)
+
+  @m_styleUrl.SET
+  def _setM_styleUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQStyleKitAttached::m_styleUrl'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_styleUrl', value, QUrl)
+    #  writes the data member QUrl QQStyleKitAttached::m_styleUrl
+    self.uglySide.call(
+        'ritual_set_18QQStyleKitAttached10m_styleUrl', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

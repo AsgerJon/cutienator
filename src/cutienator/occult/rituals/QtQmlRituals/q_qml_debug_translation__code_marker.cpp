@@ -51,3 +51,71 @@ void ritual_ZN20QQmlDebugTranslation10CodeMarkerD1Ev(
 }
 
 #endif  // QT_CONFIG(qml_debug)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_debug)
+#include <QtCore/qurl.h>
+
+//  QQmlDebugTranslation::CodeMarker::CodeMarker()
+extern "C" Q_DECL_EXPORT
+QQmlDebugTranslation::CodeMarker *ritual_ZN20QQmlDebugTranslation10CodeMarkerC1Ev() {
+  return new QQmlDebugTranslation::CodeMarker();
+}
+
+//  QQmlDebugTranslation::CodeMarker::CodeMarker(const
+//      QQmlDebugTranslation::CodeMarker &other)
+extern "C" Q_DECL_EXPORT
+QQmlDebugTranslation::CodeMarker *ritual_ZN20QQmlDebugTranslation10CodeMarkerC1ERKS0_(
+    const QQmlDebugTranslation::CodeMarker *other) {
+  return new QQmlDebugTranslation::CodeMarker(*other);
+}
+
+//  reads the data member QUrl QQmlDebugTranslation::CodeMarker::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_20QQmlDebugTranslation10CodeMarker3url(
+    QQmlDebugTranslation::CodeMarker *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl QQmlDebugTranslation::CodeMarker::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlDebugTranslation10CodeMarker3url(
+    QQmlDebugTranslation::CodeMarker *self,
+    const QUrl *value) {
+  self->url = *value;
+}
+
+//  reads the data member int QQmlDebugTranslation::CodeMarker::line
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQmlDebugTranslation10CodeMarker4line(
+    QQmlDebugTranslation::CodeMarker *self) {
+  return self->line;
+}
+
+//  writes the data member int QQmlDebugTranslation::CodeMarker::line
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlDebugTranslation10CodeMarker4line(
+    QQmlDebugTranslation::CodeMarker *self,
+    int value) {
+  self->line = value;
+}
+
+//  reads the data member int QQmlDebugTranslation::CodeMarker::column
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQmlDebugTranslation10CodeMarker6column(
+    QQmlDebugTranslation::CodeMarker *self) {
+  return self->column;
+}
+
+//  writes the data member int QQmlDebugTranslation::CodeMarker::column
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlDebugTranslation10CodeMarker6column(
+    QQmlDebugTranslation::CodeMarker *self,
+    int value) {
+  self->column = value;
+}
+
+#endif  // QT_CONFIG(qml_debug)

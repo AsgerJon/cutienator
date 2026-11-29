@@ -418,3 +418,22 @@ void ritual_ZN20QAudioEngineThreaded17updateRoomEffectsEv(
     QAudioEngineThreaded *self) {
   self->updateRoomEffects();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAudioDevice QAudioEngineThreaded::m_device
+extern "C" Q_DECL_EXPORT
+QAudioDevice *ritual_get_20QAudioEngineThreaded8m_device(
+    QAudioEngineThreaded *self) {
+  return &self->m_device;
+}
+
+//  writes the data member QAudioDevice QAudioEngineThreaded::m_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAudioEngineThreaded8m_device(
+    QAudioEngineThreaded *self,
+    const QAudioDevice *value) {
+  self->m_device = *value;
+}

@@ -17,6 +17,18 @@
     "ritual_ZN27QQuickContext2DRenderThreadD1Ev": ["nothing", "address"],
     "ritual_take_QQuickContext2DRenderThread": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_27QQuickContext2DRenderThread8m_engine": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickContext2DRenderThread8m_engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickContext2DRenderThread19m_eventLoopQuitHack": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickContext2DRenderThread19m_eventLoopQuitHack": [
+      "nothing", "address", "address"
     ]
   }
 }

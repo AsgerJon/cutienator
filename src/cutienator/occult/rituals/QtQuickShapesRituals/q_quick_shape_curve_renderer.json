@@ -140,6 +140,29 @@
     ],
     "ritual_own_ZN24QQuickShapeCurveRenderer10updateNodeEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN24QQuickShapeCurveRendererC1ERKS_": ["address", "address"],
+    "ritual_get_24QQuickShapeCurveRenderer6m_item": ["address", "address"],
+    "ritual_set_24QQuickShapeCurveRenderer6m_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer10m_rootNode": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer10m_rootNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer15m_asyncCallback": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer15m_asyncCallback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShapeCurveRenderer19m_asyncCallbackData": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShapeCurveRenderer19m_asyncCallbackData": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..QtCore import QHash, QList
@@ -43,7 +45,10 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlCustomParser that has a ritual and that Python
   can call so far, 7 names in all: 'clearErrors', 'flags', 'errors', 'error',
   'evaluateEnum', 'resolveType', 'typeLoader'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QQmlCustomParser that Python can read are attributes, 4 in
+  all: 'exceptions', 'engine', 'validator', 'm_flags'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -133,12 +138,67 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlCustomParser, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  exceptions = Field()
+  engine = Field()
+  validator = Field()
+  m_flags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @exceptions.GET
+  def _getExceptions(self) -> QList[QQmlError]:
+    """
+    Reads Qt's data member 'QList<QQmlError> QQmlCustomParser::exceptions' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlCustomParser. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QQmlError> QQmlCustomParser::exceptions
+    address = self.uglySide.call('ritual_get_16QQmlCustomParser10exceptions')
+    from . import QQmlError
+    return QList[QQmlError]._cuteInside(address, self)
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QQmlEnginePrivate]:
+    """
+    Reads Qt's data member 'QQmlEnginePrivate * QQmlCustomParser::engine'.
+    """
+    #  reads the data member QQmlEnginePrivate * QQmlCustomParser::engine
+    address = self.uglySide.call('ritual_get_16QQmlCustomParser6engine')
+    from . import QQmlEnginePrivate
+    return QQmlEnginePrivate._cuteAt(address)
+
+  @validator.GET
+  def _getValidator(self) -> Optional[QQmlPropertyValidator]:
+    """
+    Reads Qt's data member 'const QQmlPropertyValidator *
+    QQmlCustomParser::validator'.
+    """
+    #  reads the data member const QQmlPropertyValidator *
+    #      QQmlCustomParser::validator
+    address = self.uglySide.call('ritual_get_16QQmlCustomParser9validator')
+    from . import QQmlPropertyValidator
+    return QQmlPropertyValidator._cuteAt(address)
+
+  @m_flags.GET
+  def _getM_flags(self) -> Flags:
+    """
+    Reads Qt's data member 'QQmlCustomParser::Flags
+    QQmlCustomParser::m_flags'.
+    """
+    #  reads the data member Flags QQmlCustomParser::m_flags
+    return QQmlCustomParser.Flags(self.uglySide.call(
+        'ritual_get_16QQmlCustomParser7m_flags',
+    ))
 
   def flags(self) -> Flags:
     """
@@ -254,6 +314,65 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @exceptions.SET
+  def _setExceptions(self, value: QList[QQmlError]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlError> QQmlCustomParser::exceptions'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlError
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlError](value)
+    if not isinstance(value, QList[QQmlError]):
+      raise TypeException('exceptions', value, QList[QQmlError])
+    #  writes the data member QList<QQmlError> QQmlCustomParser::exceptions
+    self.uglySide.call(
+        'ritual_set_16QQmlCustomParser10exceptions', self._valueOf(value),
+    )
+
+  @engine.SET
+  def _setEngine(self, value: QQmlEnginePrivate) -> None:
+    """
+    Writes Qt's data member 'QQmlEnginePrivate * QQmlCustomParser::engine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlEnginePrivate
+    if not isinstance(value, (QQmlEnginePrivate, NoneType)):
+      raise TypeException('engine', value, QQmlEnginePrivate, NoneType)
+    #  writes the data member QQmlEnginePrivate * QQmlCustomParser::engine
+    self.uglySide.call(
+        'ritual_set_16QQmlCustomParser6engine', self._addressOf(value),
+    )
+
+  @validator.SET
+  def _setValidator(self, value: QQmlPropertyValidator) -> None:
+    """
+    Writes Qt's data member 'const QQmlPropertyValidator *
+    QQmlCustomParser::validator'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlPropertyValidator
+    if not isinstance(value, (QQmlPropertyValidator, NoneType)):
+      raise TypeException(
+          'validator', value, QQmlPropertyValidator, NoneType)
+    #  writes the data member const QQmlPropertyValidator *
+    #      QQmlCustomParser::validator
+    self.uglySide.call(
+        'ritual_set_16QQmlCustomParser9validator', self._addressOf(value),
+    )
+
+  @m_flags.SET
+  def _setM_flags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QQmlCustomParser::Flags
+    QQmlCustomParser::m_flags'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQmlCustomParser.Flags):
+      raise TypeException('m_flags', value, QQmlCustomParser.Flags)
+    #  writes the data member Flags QQmlCustomParser::m_flags
+    self.uglySide.call('ritual_set_16QQmlCustomParser7m_flags', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

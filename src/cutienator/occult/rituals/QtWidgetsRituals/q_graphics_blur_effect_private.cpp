@@ -43,3 +43,30 @@ void ritual_ZN26QGraphicsBlurEffectPrivateD1Ev(
 
 #endif  // QT_CONFIG(graphicseffect)
 #endif  // QT_CONFIG(graphicseffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicseffect)
+#if QT_CONFIG(graphicseffect)
+
+//  reads the data member QPixmapBlurFilter *
+//      QGraphicsBlurEffectPrivate::filter
+extern "C" Q_DECL_EXPORT
+QPixmapBlurFilter *ritual_get_26QGraphicsBlurEffectPrivate6filter(
+    QGraphicsBlurEffectPrivate *self) {
+  return self->filter;
+}
+
+//  writes the data member QPixmapBlurFilter *
+//      QGraphicsBlurEffectPrivate::filter
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsBlurEffectPrivate6filter(
+    QGraphicsBlurEffectPrivate *self,
+    QPixmapBlurFilter *value) {
+  self->filter = value;
+}
+
+#endif  // QT_CONFIG(graphicseffect)
+#endif  // QT_CONFIG(graphicseffect)

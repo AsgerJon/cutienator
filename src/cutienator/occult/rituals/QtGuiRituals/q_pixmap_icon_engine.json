@@ -71,6 +71,10 @@
     ],
     "ritual_own_ZN17QPixmapIconEngine6isNullEv": ["bool", "address"],
     "ritual_own_ZNK17QPixmapIconEngine3keyEv": ["text", "address"],
-    "ritual_own_ZNK17QPixmapIconEngine5cloneEv": ["address", "address"]
+    "ritual_own_ZNK17QPixmapIconEngine5cloneEv": ["address", "address"],
+    "ritual_get_17QPixmapIconEngine7pixmaps": ["address", "address"],
+    "ritual_set_17QPixmapIconEngine7pixmaps": [
+      "nothing", "address", "address"
+    ]
   }
 }

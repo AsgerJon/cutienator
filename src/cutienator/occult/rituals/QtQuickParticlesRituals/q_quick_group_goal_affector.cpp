@@ -123,3 +123,37 @@ bool ritual_own_ZN23QQuickGroupGoalAffector14affectParticleEP18QQuickParticleDat
       d,
       dt);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QQuickGroupGoalAffector::m_goalState
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QQuickGroupGoalAffector11m_goalState(
+    QQuickGroupGoalAffector *self) {
+  return new QString(self->m_goalState);
+}
+
+//  writes the data member QString QQuickGroupGoalAffector::m_goalState
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickGroupGoalAffector11m_goalState(
+    QQuickGroupGoalAffector *self,
+    const QString *value) {
+  self->m_goalState = *value;
+}
+
+//  reads the data member bool QQuickGroupGoalAffector::m_jump
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuickGroupGoalAffector6m_jump(
+    QQuickGroupGoalAffector *self) {
+  return self->m_jump;
+}
+
+//  writes the data member bool QQuickGroupGoalAffector::m_jump
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickGroupGoalAffector6m_jump(
+    QQuickGroupGoalAffector *self,
+    bool value) {
+  self->m_jump = value;
+}

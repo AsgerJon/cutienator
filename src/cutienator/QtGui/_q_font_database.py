@@ -9,16 +9,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QChar, QStringList
+from ..QtCore import QChar, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray
   from . import QFont, QFontInfo
 else:
@@ -43,7 +42,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFontDatabase that has a ritual and that Python can
-  call so far, 29 names in all: 'families', 'styles', 'styleString', 'font',
+  call so far, 33 names in all: 'standardSizes', 'writingSystems',
+  'families', 'styles', 'pointSizes', 'smoothSizes', 'styleString', 'font',
   'isBitmapScalable', 'isSmoothlyScalable', 'isScalable', 'isFixedPitch',
   'italic', 'bold', 'weight', 'hasFamily', 'isPrivateFamily',
   'writingSystemName', 'writingSystemSample', 'addApplicationFont',
@@ -53,28 +53,18 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
   'setApplicationFallbackFontFamilies', 'applicationFallbackFontFamilies',
   'addApplicationEmojiFontFamily', 'removeApplicationEmojiFontFamily',
   'setApplicationEmojiFontFamilies', 'applicationEmojiFontFamilies',
-  'systemFont'. It can be made from Python, in 1 way; see '__init__'.
+  'systemFont'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QList<int> QFontDatabase::standardSizes()': gives a type Python has
-    no way to take yet.
-  - Qt's 'QList<WritingSystem> QFontDatabase::writingSystems()': gives a type
-    Python has no way to take yet.
-  - Qt's 'QList<WritingSystem> QFontDatabase::writingSystems(const QString
-    &family)': gives a type Python has no way to take yet.
-  - Qt's 'QList<int> QFontDatabase::pointSizes(const QString &family, const
-    QString &style)': gives a type Python has no way to take yet.
-  - Qt's 'QList<int> QFontDatabase::smoothSizes(const QString &family, const
-    QString &style)': gives a type Python has no way to take yet.
   - Qt's 'QFontDatabase::~QFontDatabase()': the destructor: Python removes
     its C++ QFontDatabase by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  3 of the 40 functions Qt declares: 3 not a gap.
+  3 of the 41 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -88,9 +78,6 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QFontDatabase back gives a copy the ritual made for
     Python, in a new cute QFontDatabase.
-  - Each name of Qt's QFontDatabase that has no cute function yet,
-    'pointSizes', 'smoothSizes', 'standardSizes', 'writingSystems', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QFontDatabase, each a class in here as in
@@ -150,9 +137,85 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     Nko = Kee[int](33)
     WritingSystemsCount = Kee[int](34)
 
+  #  Qt's 'QList<QFontDatabase::WritingSystem>': the list of
+  #  QFontDatabase::WritingSystem, which 'QList[WritingSystem]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QFontDatabase::WritingSystem.
+  QList.createKind(
+      WritingSystem, 'enum',
+      make='ritual_list_make_QFontDatabase__WritingSystem',
+      add='ritual_list_add_QFontDatabase__WritingSystem',
+      size='ritual_list_size_QFontDatabase__WritingSystem',
+      at='ritual_list_at_QFontDatabase__WritingSystem',
+      drop='ritual_list_drop_QFontDatabase__WritingSystem',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def standardSizes() -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QFontDatabase::standardSizes()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontdatabase.html#standardSizes
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QFontDatabase::standardSizes()
+    address = Rituals.call('ritual_ZN13QFontDatabase13standardSizesEv')
+    return QList[int]._cuteOwning(address)
+
+  @staticmethod
+  @overload()
+  def writingSystems() -> QList[WritingSystem]:
+    """
+    Calls Qt's 'QList<WritingSystem> QFontDatabase::writingSystems()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontdatabase.html#writingSystems
+
+    Returns
+    -------
+
+    QList[WritingSystem]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<WritingSystem> QFontDatabase::writingSystems()
+    address = Rituals.call('ritual_ZN13QFontDatabase14writingSystemsEv')
+    return QList[QFontDatabase.WritingSystem]._cuteOwning(address)
+
+  @staticmethod
+  @overload(str)
+  def writingSystems(family: str) -> QList[WritingSystem]:
+    """
+    Calls Qt's 'QList<WritingSystem> QFontDatabase::writingSystems(const
+    QString &family)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontdatabase.html#writingSystems
+
+    Parameters
+    ----------
+
+    family : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QList[WritingSystem]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<WritingSystem> QFontDatabase::writingSystems(const QString
+    #      &family)
+    address = Rituals.call(
+        'ritual_ZN13QFontDatabase14writingSystemsERK7QString', family,
+    )
+    return QList[QFontDatabase.WritingSystem]._cuteOwning(address)
 
   @staticmethod
   @overload()
@@ -211,6 +274,70 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13QFontDatabase6stylesERK7QString', family,
     )
     return QStringList._cuteOwning(address)
+
+  @staticmethod
+  @overload(str)
+  @overload(str, str)
+  def pointSizes(family: str, style: str = '') -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QFontDatabase::pointSizes(const QString &family,
+    const QString &style)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontdatabase.html#pointSizes
+
+    Parameters
+    ----------
+
+    family : str
+      Passed on as it is: a QString is made of it for the call.
+
+    style : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QFontDatabase::pointSizes(const QString &family, const
+    #      QString &style)
+    address = Rituals.call(
+        'ritual_ZN13QFontDatabase10pointSizesERK7QStringS2_', family, style,
+    )
+    return QList[int]._cuteOwning(address)
+
+  @staticmethod
+  @overload(str, str)
+  def smoothSizes(family: str, style: str) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QFontDatabase::smoothSizes(const QString &family,
+    const QString &style)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontdatabase.html#smoothSizes
+
+    Parameters
+    ----------
+
+    family : str
+      Passed on as it is: a QString is made of it for the call.
+
+    style : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QFontDatabase::smoothSizes(const QString &family, const
+    #      QString &style)
+    address = Rituals.call(
+        'ritual_ZN13QFontDatabase11smoothSizesERK7QStringS2_', family, style,
+    )
+    return QList[int]._cuteOwning(address)
 
   @staticmethod
   @overload(QFont)
@@ -966,6 +1093,17 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFontDatabase:
+    """
+    Gives a new QFontDatabase made by Qt's copy constructor: a C++
+    QFontDatabase of its own, which Python owns, holding what this one holds.
+    """
+    return QFontDatabase(self)
+
+  def __deepcopy__(self, memo: dict) -> QFontDatabase:
+    """As '__copy__': C++ copies a QFontDatabase whole."""
+    return QFontDatabase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -981,6 +1119,26 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #  QFontDatabase::QFontDatabase()
     self._noteCreation(QFontDatabase, lambda: Rituals.call(
         'ritual_ZN13QFontDatabaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QFontDatabase) -> None:
+    """
+    Notes what was given, for Qt's 'QFontDatabase::QFontDatabase(const
+    QFontDatabase &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontdatabase.html#QFontDatabase
+
+    Parameters
+    ----------
+
+    other : QFontDatabase
+      Passed on as a value: Qt reads the C++ QFontDatabase, which stays
+      Python's own.
+    """
+    #  QFontDatabase::QFontDatabase(const QFontDatabase &other)
+    self._noteCreation(QFontDatabase, lambda: Rituals.call(
+        'ritual_ZN13QFontDatabaseC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1002,52 +1160,3 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def pointSizes(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QFontDatabase::pointSizes(const QString &family, const
-    QString &style)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFontDatabase.pointSizes' has no cute function yet. Qt's "
-        "'QList<int> QFontDatabase::pointSizes(const QString &family, const "
-        "QString &style)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def smoothSizes(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QFontDatabase::smoothSizes(const QString &family, const
-    QString &style)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFontDatabase.smoothSizes' has no cute function yet. Qt's "
-        "'QList<int> QFontDatabase::smoothSizes(const QString &family, "
-        "const QString &style)': gives a type Python has no way to take yet."
-    )
-
-  @staticmethod
-  def standardSizes(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QFontDatabase::standardSizes()': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFontDatabase.standardSizes' has no cute function yet. Qt's "
-        "'QList<int> QFontDatabase::standardSizes()': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
-  def writingSystems(*__, **_) -> Never:
-    """
-    - Qt's 'QList<WritingSystem> QFontDatabase::writingSystems()': gives a
-      type Python has no way to take yet.
-    - Qt's 'QList<WritingSystem> QFontDatabase::writingSystems(const QString
-      &family)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFontDatabase.writingSystems' has no cute function yet. Qt's "
-        "'QList<WritingSystem> QFontDatabase::writingSystems()': gives a "
-        "type Python has no way to take yet. Qt's 'QList<WritingSystem> "
-        "QFontDatabase::writingSystems(const QString &family)': gives a "
-        "type Python has no way to take yet.")

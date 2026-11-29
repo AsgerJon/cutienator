@@ -7,6 +7,82 @@
   "sigils": {
     "ritual_ZN25QCanvasCustomBrushPrivate14CommonUniformsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QCanvasCustomBrushPrivate14CommonUniformsC1Ev": ["address"],
+    "ritual_ZN25QCanvasCustomBrushPrivate14CommonUniformsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms9alphaMult": [
+      "float", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms9alphaMult": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms9strokeThr": [
+      "float", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms9strokeThr": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms12fontAlphaMin": [
+      "float", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms12fontAlphaMin": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms12fontAlphaMax": [
+      "float", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms12fontAlphaMax": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms7texType": [
+      "int", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms7texType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms4type": [
+      "int", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms11globalAlpha": [
+      "float", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms11globalAlpha": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms9unusedInt": [
+      "int", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms9unusedInt": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms5iTime": [
+      "float", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms5iTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms10alphaIsRed": [
+      "int", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms10alphaIsRed": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms7unused1": [
+      "int", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms7unused1": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate14CommonUniforms7unused3": [
+      "float", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms7unused3": [
+      "nothing", "address", "float"
     ]
   }
 }

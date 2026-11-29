@@ -5,6 +5,60 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16DeformableVertexD1Ev": ["nothing", "address"]
+    "ritual_ZN16DeformableVertexD1Ev": ["nothing", "address"],
+    "ritual_ZN16DeformableVertexC1Ev": ["address"],
+    "ritual_ZN16DeformableVertexC1ERKS_": ["address", "address"],
+    "ritual_get_16DeformableVertex1x": ["float", "address"],
+    "ritual_set_16DeformableVertex1x": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex1y": ["float", "address"],
+    "ritual_set_16DeformableVertex1y": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex8rotation": ["float", "address"],
+    "ritual_set_16DeformableVertex8rotation": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex16rotationVelocity": ["float", "address"],
+    "ritual_set_16DeformableVertex16rotationVelocity": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16DeformableVertex1t": ["float", "address"],
+    "ritual_set_16DeformableVertex1t": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex8lifeSpan": ["float", "address"],
+    "ritual_set_16DeformableVertex8lifeSpan": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex4size": ["float", "address"],
+    "ritual_set_16DeformableVertex4size": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex7endSize": ["float", "address"],
+    "ritual_set_16DeformableVertex7endSize": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex2vx": ["float", "address"],
+    "ritual_set_16DeformableVertex2vx": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex2vy": ["float", "address"],
+    "ritual_set_16DeformableVertex2vy": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex2ax": ["float", "address"],
+    "ritual_set_16DeformableVertex2ax": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex2ay": ["float", "address"],
+    "ritual_set_16DeformableVertex2ay": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex5color": ["address", "address"],
+    "ritual_set_16DeformableVertex5color": ["nothing", "address", "address"],
+    "ritual_get_16DeformableVertex2xx": ["float", "address"],
+    "ritual_set_16DeformableVertex2xx": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex2xy": ["float", "address"],
+    "ritual_set_16DeformableVertex2xy": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex2yx": ["float", "address"],
+    "ritual_set_16DeformableVertex2yx": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex2yy": ["float", "address"],
+    "ritual_set_16DeformableVertex2yy": ["nothing", "address", "float"],
+    "ritual_get_16DeformableVertex2tx": ["unsigned char", "address"],
+    "ritual_set_16DeformableVertex2tx": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_16DeformableVertex2ty": ["unsigned char", "address"],
+    "ritual_set_16DeformableVertex2ty": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_16DeformableVertex10autoRotate": ["unsigned char", "address"],
+    "ritual_set_16DeformableVertex10autoRotate": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_16DeformableVertex8_padding": ["unsigned char", "address"],
+    "ritual_set_16DeformableVertex8_padding": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

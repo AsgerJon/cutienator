@@ -15,16 +15,21 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from . import QCss
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QSize
-  from . import QBrush, QFont, QIcon, QTextLength
+  from . import QBrush, QFont, QIcon, QPalette, QTextLength
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -32,6 +37,7 @@ else:
   QBrush = WAIT['QBrush']
   QFont = WAIT['QFont']
   QIcon = WAIT['QIcon']
+  QPalette = WAIT['QPalette']
   QSize = WAIT['QSize']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -54,16 +60,15 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QCss::ValueExtractor that has a ritual and that
   Python can call so far, 11 names in all: 'extractFont', 'extractGeometry',
   'extractBox', 'extractPalette', 'extractStyleFeatures', 'extractIcon',
-  'lengthValues', 'textLength', 'lengthValue', 'sizeValue', 'sizeValues'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'lengthValues', 'textLength', 'lengthValue', 'sizeValue', 'sizeValues'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QCss::ValueExtractor that Python can read are attributes, 5 in all:
+  'declarations', 'f', 'adjustment', 'fontExtracted', 'pal'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QCss::ValueExtractor::ValueExtractor(const QList<Declaration>
-    &declarations, const QPalette &a1)': names 'QList<QCss::Declaration>',
-    which has no cute class yet.
   - Qt's 'bool QCss::ValueExtractor::extractBackground(QBrush *a0, QString
     *a1, Repeat *a2, Qt::Alignment *a3, QCss::Origin *a4, QCss::Attachment
     *a5, QCss::Origin *a6) const': names 'QCss::Repeat', which has no cute
@@ -99,9 +104,9 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
   - A function giving a QCss::ValueExtractor back gives a copy the ritual
     made for Python, in a new cute QCss::ValueExtractor.
   - Each name of Qt's QCss::ValueExtractor that has no cute function yet,
-    '__init__', 'borderValue', 'extractBackground', 'extractBorder',
-    'extractImage', 'extractOutline', 'extractPosition', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'borderValue', 'extractBackground', 'extractBorder', 'extractImage',
+    'extractOutline', 'extractPosition', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,12 +131,80 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCss::ValueExtractor, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  declarations = Field()
+  f = Field()
+  adjustment = Field()
+  fontExtracted = Field()
+  pal = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @declarations.GET
+  def _getDeclarations(self) -> QList[QCss.Declaration]:
+    """
+    Reads Qt's data member 'QList<QCss::Declaration>
+    QCss::ValueExtractor::declarations' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QCss::ValueExtractor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Declaration>
+    #      QCss::ValueExtractor::declarations
+    address = self.uglySide.call(
+        'ritual_get_4QCss14ValueExtractor12declarations',
+    )
+    return QList[QCss.Declaration]._cuteInside(address, self)
+
+  @f.GET
+  def _getF(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QCss::ValueExtractor::f' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCss::ValueExtractor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFont QCss::ValueExtractor::f
+    address = self.uglySide.call('ritual_get_4QCss14ValueExtractor1f')
+    from . import QFont
+    return QFont._cuteInside(address, self)
+
+  @adjustment.GET
+  def _getAdjustment(self) -> int:
+    """
+    Reads Qt's data member 'int QCss::ValueExtractor::adjustment'.
+    """
+    #  reads the data member int QCss::ValueExtractor::adjustment
+    return self.uglySide.call('ritual_get_4QCss14ValueExtractor10adjustment')
+
+  @fontExtracted.GET
+  def _getFontExtracted(self) -> int:
+    """
+    Reads Qt's data member 'int QCss::ValueExtractor::fontExtracted'.
+    """
+    #  reads the data member int QCss::ValueExtractor::fontExtracted
+    return self.uglySide.call(
+        'ritual_get_4QCss14ValueExtractor13fontExtracted',
+    )
+
+  @pal.GET
+  def _getPal(self) -> QPalette:
+    """
+    Reads Qt's data member 'QPalette QCss::ValueExtractor::pal' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCss::ValueExtractor. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPalette QCss::ValueExtractor::pal
+    address = self.uglySide.call('ritual_get_4QCss14ValueExtractor3pal')
+    from . import QPalette
+    return QPalette._cuteInside(address, self)
 
   @overload(QBrush, QBrush, QBrush, QBrush, QBrush, QBrush)
   @overload(QBrush, QBrush, QBrush, QBrush, QBrush, NoneType)
@@ -304,6 +377,76 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @declarations.SET
+  def _setDeclarations(self, value: QList[QCss.Declaration]) -> None:
+    """
+    Writes Qt's data member 'QList<QCss::Declaration>
+    QCss::ValueExtractor::declarations'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QCss.Declaration](value)
+    if not isinstance(value, QList[QCss.Declaration]):
+      raise TypeException('declarations', value, QList[QCss.Declaration])
+    #  writes the data member QList<Declaration>
+    #      QCss::ValueExtractor::declarations
+    self.uglySide.call(
+        'ritual_set_4QCss14ValueExtractor12declarations',
+        self._valueOf(value),
+    )
+
+  @f.SET
+  def _setF(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QCss::ValueExtractor::f'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('f', value, QFont)
+    #  writes the data member QFont QCss::ValueExtractor::f
+    self.uglySide.call(
+        'ritual_set_4QCss14ValueExtractor1f', self._valueOf(value),
+    )
+
+  @adjustment.SET
+  def _setAdjustment(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCss::ValueExtractor::adjustment'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('adjustment', value, int)
+    #  writes the data member int QCss::ValueExtractor::adjustment
+    self.uglySide.call('ritual_set_4QCss14ValueExtractor10adjustment', value)
+
+  @fontExtracted.SET
+  def _setFontExtracted(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCss::ValueExtractor::fontExtracted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('fontExtracted', value, int)
+    #  writes the data member int QCss::ValueExtractor::fontExtracted
+    self.uglySide.call(
+        'ritual_set_4QCss14ValueExtractor13fontExtracted', value,
+    )
+
+  @pal.SET
+  def _setPal(self, value: QPalette) -> None:
+    """
+    Writes Qt's data member 'QPalette QCss::ValueExtractor::pal'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPalette
+    if not isinstance(value, QPalette):
+      raise TypeException('pal', value, QPalette)
+    #  writes the data member QPalette QCss::ValueExtractor::pal
+    self.uglySide.call(
+        'ritual_set_4QCss14ValueExtractor3pal', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,22 +455,82 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ValueExtractor:
+    """
+    Gives a new QCss::ValueExtractor made by Qt's copy constructor: a C++
+    QCss::ValueExtractor of its own, which Python owns, holding what this one
+    holds.
+    """
+    return ValueExtractor(self)
+
+  def __deepcopy__(self, memo: dict) -> ValueExtractor:
+    """As '__copy__': C++ copies a QCss::ValueExtractor whole."""
+    return ValueExtractor(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QList[WAIT['QCss.Declaration']])
+  @overload(QList[WAIT['QCss.Declaration']], QPalette)
+  def __init__(
+      self,
+      declarations: QList[QCss.Declaration],
+      pal: Optional[QPalette] = None,
+  ) -> None:
     """
-    Qt's 'QCss::ValueExtractor::ValueExtractor(const QList<Declaration>
-    &declarations, const QPalette &a1)': names 'QList<QCss::Declaration>',
-    which has no cute class yet.
+    Notes what was given, for Qt's
+    'QCss::ValueExtractor::ValueExtractor(const QList<Declaration>
+    &declarations, const QPalette &a1)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-valueextractor.html#ValueExtractor
+
+    Parameters
+    ----------
+
+    declarations : QList[QCss.Declaration]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    pal : Optional[QPalette]
+      Passed on as a value: Qt reads the C++ QPalette, which stays Python's
+      own. May be left out, as in Qt: a new 'QPalette()' is then passed on.
     """
-    raise NotImplementedError(
-        "'QCss.ValueExtractor.__init__' has no cute function yet. Qt's "
-        "'QCss::ValueExtractor::ValueExtractor(const QList<Declaration> "
-        "&declarations, const QPalette &a1)': names "
-        "'QList<QCss::Declaration>', which has no cute class yet.")
+    #  QCss::ValueExtractor::ValueExtractor(const QList<Declaration>
+    #      &declarations, const QPalette &a1)
+    if pal is None:
+      from . import QPalette
+      pal = QPalette()
+    self._noteCreation(ValueExtractor, lambda: Rituals.call(
+        'ritual_ZN4QCss14ValueExtractorC1ERK5QListINS_11DeclarationEERK8QPa'
+        'lette',
+        self._valueOf(declarations), self._valueOf(pal),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ValueExtractor) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCss::ValueExtractor::ValueExtractor(const QCss::ValueExtractor
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-valueextractor.html#ValueExtractor
+
+    Parameters
+    ----------
+
+    other : ValueExtractor
+      Passed on as a value: Qt reads the C++ QCss::ValueExtractor, which
+      stays Python's own.
+    """
+    #  QCss::ValueExtractor::ValueExtractor(const QCss::ValueExtractor
+    #      &other)
+    self._noteCreation(ValueExtractor, lambda: Rituals.call(
+        'ritual_ZN4QCss14ValueExtractorC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

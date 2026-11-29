@@ -87,3 +87,148 @@ void ritual_ZN24QSGMaterialShaderPrivateD1Ev(
     QSGMaterialShaderPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  QSGMaterialShaderPrivate::QSGMaterialShaderPrivate(const
+//      QSGMaterialShaderPrivate &other)
+extern "C" Q_DECL_EXPORT
+QSGMaterialShaderPrivate *ritual_ZN24QSGMaterialShaderPrivateC1ERKS_(
+    const QSGMaterialShaderPrivate *other) {
+  return new QSGMaterialShaderPrivate(*other);
+}
+
+//  reads the data member QSGMaterialShader * QSGMaterialShaderPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QSGMaterialShader *ritual_get_24QSGMaterialShaderPrivate5q_ptr(
+    QSGMaterialShaderPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QSGMaterialShader *
+//      QSGMaterialShaderPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGMaterialShaderPrivate5q_ptr(
+    QSGMaterialShaderPrivate *self,
+    QSGMaterialShader *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QSGMaterialShader::Flags
+//      QSGMaterialShaderPrivate::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QSGMaterialShaderPrivate5flags(
+    QSGMaterialShaderPrivate *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member QSGMaterialShader::Flags
+//      QSGMaterialShaderPrivate::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGMaterialShaderPrivate5flags(
+    QSGMaterialShaderPrivate *self,
+    int value) {
+  self->flags = QFlags<QSGMaterialShader::Flag>::fromInt(value);
+}
+
+//  reads the data member int QSGMaterialShaderPrivate::ubufBinding
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QSGMaterialShaderPrivate11ubufBinding(
+    QSGMaterialShaderPrivate *self) {
+  return self->ubufBinding;
+}
+
+//  writes the data member int QSGMaterialShaderPrivate::ubufBinding
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGMaterialShaderPrivate11ubufBinding(
+    QSGMaterialShaderPrivate *self,
+    int value) {
+  self->ubufBinding = value;
+}
+
+//  reads the data member int QSGMaterialShaderPrivate::ubufSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QSGMaterialShaderPrivate8ubufSize(
+    QSGMaterialShaderPrivate *self) {
+  return self->ubufSize;
+}
+
+//  writes the data member int QSGMaterialShaderPrivate::ubufSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGMaterialShaderPrivate8ubufSize(
+    QSGMaterialShaderPrivate *self,
+    int value) {
+  self->ubufSize = value;
+}
+
+//  reads the data member QRhiShaderResourceBinding::StageFlags
+//      QSGMaterialShaderPrivate::ubufStages
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QSGMaterialShaderPrivate10ubufStages(
+    QSGMaterialShaderPrivate *self) {
+  return static_cast<int>(self->ubufStages.toInt());
+}
+
+//  writes the data member QRhiShaderResourceBinding::StageFlags
+//      QSGMaterialShaderPrivate::ubufStages
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGMaterialShaderPrivate10ubufStages(
+    QSGMaterialShaderPrivate *self,
+    int value) {
+  self->ubufStages = QFlags<QRhiShaderResourceBinding::StageFlag>::fromInt(value);
+}
+
+//  reads the data member ShaderStageData *
+//      QSGMaterialShaderPrivate::vertexShader
+extern "C" Q_DECL_EXPORT
+QSGMaterialShaderPrivate::ShaderStageData *ritual_get_24QSGMaterialShaderPrivate12vertexShader(
+    QSGMaterialShaderPrivate *self) {
+  return self->vertexShader;
+}
+
+//  writes the data member ShaderStageData *
+//      QSGMaterialShaderPrivate::vertexShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGMaterialShaderPrivate12vertexShader(
+    QSGMaterialShaderPrivate *self,
+    QSGMaterialShaderPrivate::ShaderStageData *value) {
+  self->vertexShader = value;
+}
+
+//  reads the data member ShaderStageData *
+//      QSGMaterialShaderPrivate::fragmentShader
+extern "C" Q_DECL_EXPORT
+QSGMaterialShaderPrivate::ShaderStageData *ritual_get_24QSGMaterialShaderPrivate14fragmentShader(
+    QSGMaterialShaderPrivate *self) {
+  return self->fragmentShader;
+}
+
+//  writes the data member ShaderStageData *
+//      QSGMaterialShaderPrivate::fragmentShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGMaterialShaderPrivate14fragmentShader(
+    QSGMaterialShaderPrivate *self,
+    QSGMaterialShaderPrivate::ShaderStageData *value) {
+  self->fragmentShader = value;
+}
+
+//  reads the data member QByteArray
+//      QSGMaterialShaderPrivate::masterUniformData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_24QSGMaterialShaderPrivate17masterUniformData(
+    QSGMaterialShaderPrivate *self) {
+  return &self->masterUniformData;
+}
+
+//  writes the data member QByteArray
+//      QSGMaterialShaderPrivate::masterUniformData
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGMaterialShaderPrivate17masterUniformData(
+    QSGMaterialShaderPrivate *self,
+    const QByteArray *value) {
+  self->masterUniformData = *value;
+}

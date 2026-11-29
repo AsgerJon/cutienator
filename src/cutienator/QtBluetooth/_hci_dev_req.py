@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class hci_dev_req(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,9 @@ class hci_dev_req(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's hci_dev_req yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's hci_dev_req yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's hci_dev_req that Python can read
+  are attributes, 2 in all: 'dev_id', 'dev_opt'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +80,13 @@ class hci_dev_req(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's hci_dev_req, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  dev_id = Field()
+  dev_opt = Field()
 
   #  Virtual Variables
 
@@ -80,9 +94,47 @@ class hci_dev_req(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @dev_id.GET
+  def _getDev_id(self) -> int:
+    """
+    Reads Qt's data member 'quint16 hci_dev_req::dev_id'.
+    """
+    #  reads the data member quint16 hci_dev_req::dev_id
+    return self.uglySide.call('ritual_get_11hci_dev_req6dev_id')
+
+  @dev_opt.GET
+  def _getDev_opt(self) -> int:
+    """
+    Reads Qt's data member 'quint32 hci_dev_req::dev_opt'.
+    """
+    #  reads the data member quint32 hci_dev_req::dev_opt
+    return self.uglySide.call('ritual_get_11hci_dev_req7dev_opt')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dev_id.SET
+  def _setDev_id(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 hci_dev_req::dev_id'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dev_id', value, int)
+    #  writes the data member quint16 hci_dev_req::dev_id
+    self.uglySide.call('ritual_set_11hci_dev_req6dev_id', value)
+
+  @dev_opt.SET
+  def _setDev_opt(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 hci_dev_req::dev_opt'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dev_opt', value, int)
+    #  writes the data member quint32 hci_dev_req::dev_opt
+    self.uglySide.call('ritual_set_11hci_dev_req7dev_opt', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,9 +144,53 @@ class hci_dev_req(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> hci_dev_req:
+    """
+    Gives a new hci_dev_req made by Qt's copy constructor: a C++ hci_dev_req
+    of its own, which Python owns, holding what this one holds.
+    """
+    return hci_dev_req(self)
+
+  def __deepcopy__(self, memo: dict) -> hci_dev_req:
+    """As '__copy__': C++ copies a hci_dev_req whole."""
+    return hci_dev_req(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'hci_dev_req::hci_dev_req()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/hci_dev_req.html#hci_dev_req
+    """
+    #  hci_dev_req::hci_dev_req()
+    self._noteCreation(hci_dev_req, lambda: Rituals.call(
+        'ritual_ZN11hci_dev_reqC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: hci_dev_req) -> None:
+    """
+    Notes what was given, for Qt's 'hci_dev_req::hci_dev_req(const
+    hci_dev_req &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/hci_dev_req.html#hci_dev_req
+
+    Parameters
+    ----------
+
+    other : hci_dev_req
+      Passed on as a value: Qt reads the C++ hci_dev_req, which stays
+      Python's own.
+    """
+    #  hci_dev_req::hci_dev_req(const hci_dev_req &other)
+    self._noteCreation(hci_dev_req, lambda: Rituals.call(
+        'ritual_ZN11hci_dev_reqC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

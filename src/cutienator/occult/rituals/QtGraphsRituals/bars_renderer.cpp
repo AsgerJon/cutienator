@@ -1432,3 +1432,83 @@ void ritual_drop_BarsRenderer__BarsRenderer_PaintSnapshot(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_bar))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_bar))
+
+//  reads the data member QGraphsView * BarsRenderer::m_graph
+extern "C" Q_DECL_EXPORT
+QGraphsView *ritual_get_12BarsRenderer7m_graph(BarsRenderer *self) {
+  return self->m_graph;
+}
+
+//  writes the data member QGraphsView * BarsRenderer::m_graph
+extern "C" Q_DECL_EXPORT
+void ritual_set_12BarsRenderer7m_graph(
+    BarsRenderer *self,
+    QGraphsView *value) {
+  self->m_graph = value;
+}
+
+//  reads the data member QQuickTapHandler * BarsRenderer::m_tapHandler
+extern "C" Q_DECL_EXPORT
+QQuickTapHandler *ritual_get_12BarsRenderer12m_tapHandler(
+    BarsRenderer *self) {
+  return self->m_tapHandler;
+}
+
+//  writes the data member QQuickTapHandler * BarsRenderer::m_tapHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_12BarsRenderer12m_tapHandler(
+    BarsRenderer *self,
+    QQuickTapHandler *value) {
+  self->m_tapHandler = value;
+}
+
+//  reads the data member QBarSeries * BarsRenderer::m_currentHoverSeries
+extern "C" Q_DECL_EXPORT
+QBarSeries *ritual_get_12BarsRenderer20m_currentHoverSeries(
+    BarsRenderer *self) {
+  return self->m_currentHoverSeries;
+}
+
+//  writes the data member QBarSeries * BarsRenderer::m_currentHoverSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_12BarsRenderer20m_currentHoverSeries(
+    BarsRenderer *self,
+    QBarSeries *value) {
+  self->m_currentHoverSeries = value;
+}
+
+//  reads the data member qsizetype BarsRenderer::m_colorIndex
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_12BarsRenderer12m_colorIndex(BarsRenderer *self) {
+  return self->m_colorIndex;
+}
+
+//  writes the data member qsizetype BarsRenderer::m_colorIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_12BarsRenderer12m_colorIndex(
+    BarsRenderer *self,
+    qsizetype value) {
+  self->m_colorIndex = value;
+}
+
+//  reads the data member float BarsRenderer::m_barMargin
+extern "C" Q_DECL_EXPORT
+float ritual_get_12BarsRenderer11m_barMargin(BarsRenderer *self) {
+  return self->m_barMargin;
+}
+
+//  writes the data member float BarsRenderer::m_barMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_12BarsRenderer11m_barMargin(
+    BarsRenderer *self,
+    float value) {
+  self->m_barMargin = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_bar))

@@ -74,3 +74,21 @@ bool ritual_own_ZN25QWindowSystemEventHandler9sendEventEPN29QWindowSystemInterfa
     QWindowSystemInterfacePrivate::WindowSystemEvent *event) {
   return self->QWindowSystemEventHandler::sendEvent(event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemEventHandler::QWindowSystemEventHandler()
+extern "C" Q_DECL_EXPORT
+QWindowSystemEventHandler *ritual_ZN25QWindowSystemEventHandlerC1Ev() {
+  return new CuteQWindowSystemEventHandler();
+}
+
+//  QWindowSystemEventHandler::QWindowSystemEventHandler(const
+//      QWindowSystemEventHandler &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemEventHandler *ritual_ZN25QWindowSystemEventHandlerC1ERKS_(
+    const QWindowSystemEventHandler *other) {
+  return new CuteQWindowSystemEventHandler(*other);
+}

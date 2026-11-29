@@ -11,6 +11,8 @@
     "ritual_ZN17CppQXYModelMapper24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17CppQXYModelMapperD1Ev": ["nothing", "address"]
+    "ritual_ZN17CppQXYModelMapperD1Ev": ["nothing", "address"],
+    "ritual_ZN17CppQXYModelMapperC1Ev": ["address"],
+    "ritual_ZN17CppQXYModelMapperC1ERKS_": ["address", "address"]
   }
 }

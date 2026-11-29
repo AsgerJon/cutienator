@@ -9,10 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class CompareAgainstLiteralZero(CuteMixin, metaclass=MetaCute):
@@ -28,9 +29,8 @@ class CompareAgainstLiteralZero(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtPrivate::CompareAgainstLiteralZero yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QtPrivate::CompareAgainstLiteralZero yet. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,7 +43,7 @@ class CompareAgainstLiteralZero(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 3 functions Qt declares: 1 takes or gives a type that cannot be
+  2 of the 4 functions Qt declares: 1 takes or gives a type that cannot be
   passed yet; 1 a template.
 
   What to expect
@@ -59,9 +59,6 @@ class CompareAgainstLiteralZero(CuteMixin, metaclass=MetaCute):
   - A function giving a QtPrivate::CompareAgainstLiteralZero back gives a
     copy the ritual made for Python, in a new cute
     QtPrivate::CompareAgainstLiteralZero.
-  - Each name of Qt's QtPrivate::CompareAgainstLiteralZero that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,27 +102,46 @@ class CompareAgainstLiteralZero(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CompareAgainstLiteralZero:
+    """
+    Gives a new QtPrivate::CompareAgainstLiteralZero made by Qt's copy
+    constructor: a C++ QtPrivate::CompareAgainstLiteralZero of its own, which
+    Python owns, holding what this one holds.
+    """
+    return CompareAgainstLiteralZero(self)
+
+  def __deepcopy__(self, memo: dict) -> CompareAgainstLiteralZero:
+    """As '__copy__': C++ copies a QtPrivate::CompareAgainstLiteralZero whole."""
+    return CompareAgainstLiteralZero(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: CompareAgainstLiteralZero) -> None:
     """
-    - Qt's 'QtPrivate::CompareAgainstLiteralZero::CompareAgainstLiteralZero(
-      SafeZero a0)': takes or gives a type that cannot be passed yet: void
-      (QtPrivate::CompareAgainstLiteralZero::*)().
-    - Qt's 'QtPrivate::CompareAgainstLiteralZero::CompareAgainstLiteralZero':
-      a template: a pattern and no single function.
+    Notes what was given, for Qt's
+    'QtPrivate::CompareAgainstLiteralZero::CompareAgainstLiteralZero(const
+    QtPrivate::CompareAgainstLiteralZero &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-compareagainstliteralzero.html
+
+    Parameters
+    ----------
+
+    other : CompareAgainstLiteralZero
+      Passed on as a value: Qt reads the C++
+      QtPrivate::CompareAgainstLiteralZero, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QtPrivate.CompareAgainstLiteralZero.__init__' has no cute "
-        "function yet. Qt's "
-        "'QtPrivate::CompareAgainstLiteralZero::CompareAgainstLiteralZero(Sa"
-        "feZero a0)': takes or gives a type that cannot be passed yet: void "
-        "(QtPrivate::CompareAgainstLiteralZero::*)(). Qt's "
-        "'QtPrivate::CompareAgainstLiteralZero::CompareAgainstLiteralZero': "
-        "a template: a pattern and no single function.")
+    #  QtPrivate::CompareAgainstLiteralZero::CompareAgainstLiteralZero(const
+    #      QtPrivate::CompareAgainstLiteralZero &other)
+    self._noteCreation(CompareAgainstLiteralZero, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate25CompareAgainstLiteralZeroC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

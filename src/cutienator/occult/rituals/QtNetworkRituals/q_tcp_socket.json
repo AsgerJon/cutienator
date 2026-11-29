@@ -25,6 +25,11 @@
     ],
     "ritual_ZN10QTcpSocket6d_funcEv": ["address", "address"],
     "ritual_ZNK10QTcpSocket6d_funcEv": ["address", "address"],
-    "ritual_take_QTcpSocket": ["bool", "address", "chars", "address"]
+    "ritual_take_QTcpSocket": ["bool", "address", "chars", "address"],
+    "ritual_list_make_QTcpSocket_ptr": ["address"],
+    "ritual_list_add_QTcpSocket_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QTcpSocket_ptr": ["long long", "address"],
+    "ritual_list_at_QTcpSocket_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QTcpSocket_ptr": ["nothing", "address"]
   }
 }

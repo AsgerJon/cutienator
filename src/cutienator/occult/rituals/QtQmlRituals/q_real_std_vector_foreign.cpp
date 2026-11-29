@@ -38,3 +38,25 @@ void ritual_ZN21QRealStdVectorForeignD1Ev(QRealStdVectorForeign *self) {
 }
 
 #endif  // !(defined(QT_COORD_TYPE))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(defined(QT_COORD_TYPE))
+
+//  QRealStdVectorForeign::QRealStdVectorForeign()
+extern "C" Q_DECL_EXPORT
+QRealStdVectorForeign *ritual_ZN21QRealStdVectorForeignC1Ev() {
+  return new QRealStdVectorForeign();
+}
+
+//  QRealStdVectorForeign::QRealStdVectorForeign(const QRealStdVectorForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QRealStdVectorForeign *ritual_ZN21QRealStdVectorForeignC1ERKS_(
+    const QRealStdVectorForeign *other) {
+  return new QRealStdVectorForeign(*other);
+}
+
+#endif  // !(defined(QT_COORD_TYPE))

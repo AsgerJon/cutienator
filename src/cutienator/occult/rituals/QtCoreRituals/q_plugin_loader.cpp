@@ -321,3 +321,37 @@ bool ritual_take_QPluginLoader(
 }
 
 #endif  // QT_CONFIG(library)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(library)
+
+//  reads the data member QLibraryPrivate * QPluginLoader::d
+extern "C" Q_DECL_EXPORT
+QLibraryPrivate *ritual_get_13QPluginLoader1d(QPluginLoader *self) {
+  return self->d;
+}
+
+//  writes the data member QLibraryPrivate * QPluginLoader::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPluginLoader1d(
+    QPluginLoader *self,
+    QLibraryPrivate *value) {
+  self->d = value;
+}
+
+//  reads the data member bool QPluginLoader::did_load
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QPluginLoader8did_load(QPluginLoader *self) {
+  return self->did_load;
+}
+
+//  writes the data member bool QPluginLoader::did_load
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPluginLoader8did_load(QPluginLoader *self, bool value) {
+  self->did_load = value;
+}
+
+#endif  // QT_CONFIG(library)

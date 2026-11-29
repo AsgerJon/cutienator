@@ -16,6 +16,12 @@
     ],
     "ritual_take_QAccessibleStateChangeEvent": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_27QAccessibleStateChangeEvent15m_changedStates": [
+      "address", "address"
+    ],
+    "ritual_set_27QAccessibleStateChangeEvent15m_changedStates": [
+      "nothing", "address", "address"
     ]
   }
 }

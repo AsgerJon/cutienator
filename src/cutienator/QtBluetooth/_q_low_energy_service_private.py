@@ -14,18 +14,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
-from ..QtCore import QObject
-from . import QLowEnergyService
+from ..occult import Rituals
+from ..QtCore import QList, QObject
+from . import QLowEnergyCharacteristic, QLowEnergyService
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QMetaObject
-  from . import QLowEnergyCharacteristic, QLowEnergyDescriptor
+  from . import QLowEnergyDescriptor
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,7 +55,10 @@ class QLowEnergyServicePrivate(QObject):
   'errorOccurred', 'characteristicChanged', 'characteristicRead',
   'characteristicWritten', 'descriptorRead', 'descriptorWritten'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QLowEnergyServicePrivate that Python can
+  read are attributes, 8 in all: 'startHandle', 'endHandle', 'uuid',
+  'includedServices', 'type', 'state', 'lastError', 'mode'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,9 +126,11 @@ class QLowEnergyServicePrivate(QObject):
     What exists
     -----------
 
-    No function of Qt's QLowEnergyServicePrivate::CharData yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QLowEnergyServicePrivate::CharData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QLowEnergyServicePrivate::CharData that Python can read are attributes, 4
+    in all: 'valueHandle', 'uuid', 'properties', 'value'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -167,6 +176,16 @@ class QLowEnergyServicePrivate(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QLowEnergyServicePrivate::CharData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    valueHandle = Field()
+    uuid = Field()
+    properties = Field()
+    value = Field()
 
     #  Virtual Variables
 
@@ -174,9 +193,137 @@ class QLowEnergyServicePrivate(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @valueHandle.GET
+    def _getValueHandle(self) -> int:
+      """
+      Reads Qt's data member 'QLowEnergyHandle
+      QLowEnergyServicePrivate::CharData::valueHandle'.
+      """
+      #  reads the data member QLowEnergyHandle
+      #      QLowEnergyServicePrivate::CharData::valueHandle
+      return self.uglySide.call(
+          'ritual_get_24QLowEnergyServicePrivate8CharData11valueHandle',
+      )
+
+    @uuid.GET
+    def _getUuid(self) -> QBluetoothUuid:
+      """
+      Reads Qt's data member 'QBluetoothUuid
+      QLowEnergyServicePrivate::CharData::uuid' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QLowEnergyServicePrivate::CharData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QBluetoothUuid
+      #      QLowEnergyServicePrivate::CharData::uuid
+      address = self.uglySide.call(
+          'ritual_get_24QLowEnergyServicePrivate8CharData4uuid',
+      )
+      from . import QBluetoothUuid
+      return QBluetoothUuid._cuteInside(address, self)
+
+    @properties.GET
+    def _getProperties(self) -> QLowEnergyCharacteristic.PropertyTypes:
+      """
+      Reads Qt's data member 'QLowEnergyCharacteristic::PropertyTypes
+      QLowEnergyServicePrivate::CharData::properties'.
+      """
+      #  reads the data member QLowEnergyCharacteristic::PropertyTypes
+      #      QLowEnergyServicePrivate::CharData::properties
+      return QLowEnergyCharacteristic.PropertyTypes(self.uglySide.call(
+          'ritual_get_24QLowEnergyServicePrivate8CharData10properties',
+      ))
+
+    @value.GET
+    def _getValue(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QLowEnergyServicePrivate::CharData::value' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QLowEnergyServicePrivate::CharData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      QLowEnergyServicePrivate::CharData::value
+      address = self.uglySide.call(
+          'ritual_get_24QLowEnergyServicePrivate8CharData5value',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @valueHandle.SET
+    def _setValueHandle(self, value: int) -> None:
+      """
+      Writes Qt's data member 'QLowEnergyHandle
+      QLowEnergyServicePrivate::CharData::valueHandle'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('valueHandle', value, int)
+      #  writes the data member QLowEnergyHandle
+      #      QLowEnergyServicePrivate::CharData::valueHandle
+      self.uglySide.call(
+          'ritual_set_24QLowEnergyServicePrivate8CharData11valueHandle',
+          value,
+      )
+
+    @uuid.SET
+    def _setUuid(self, value: QBluetoothUuid) -> None:
+      """
+      Writes Qt's data member 'QBluetoothUuid
+      QLowEnergyServicePrivate::CharData::uuid'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QBluetoothUuid
+      if not isinstance(value, QBluetoothUuid):
+        raise TypeException('uuid', value, QBluetoothUuid)
+      #  writes the data member QBluetoothUuid
+      #      QLowEnergyServicePrivate::CharData::uuid
+      self.uglySide.call(
+          'ritual_set_24QLowEnergyServicePrivate8CharData4uuid',
+          self._valueOf(value),
+      )
+
+    @properties.SET
+    def _setProperties(
+        self,
+        value: QLowEnergyCharacteristic.PropertyTypes,
+    ) -> None:
+      """
+      Writes Qt's data member 'QLowEnergyCharacteristic::PropertyTypes
+      QLowEnergyServicePrivate::CharData::properties'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QLowEnergyCharacteristic.PropertyTypes):
+        raise TypeException(
+            'properties', value, QLowEnergyCharacteristic.PropertyTypes)
+      #  writes the data member QLowEnergyCharacteristic::PropertyTypes
+      #      QLowEnergyServicePrivate::CharData::properties
+      self.uglySide.call(
+          'ritual_set_24QLowEnergyServicePrivate8CharData10properties',
+          value.value,
+      )
+
+    @value.SET
+    def _setValue(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QLowEnergyServicePrivate::CharData::value'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('value', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QLowEnergyServicePrivate::CharData::value
+      self.uglySide.call(
+          'ritual_set_24QLowEnergyServicePrivate8CharData5value',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,9 +333,63 @@ class QLowEnergyServicePrivate(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> CharData:
+      """
+      Gives a new QLowEnergyServicePrivate::CharData made by Qt's copy
+      constructor: a C++ QLowEnergyServicePrivate::CharData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QLowEnergyServicePrivate.CharData(self)
+
+    def __deepcopy__(self, memo: dict) -> CharData:
+      """As '__copy__': C++ copies a QLowEnergyServicePrivate::CharData whole."""
+      return QLowEnergyServicePrivate.CharData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLowEnergyServicePrivate::CharData::CharData()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlowenergyserviceprivate-chardata.html#CharData
+      """
+      #  QLowEnergyServicePrivate::CharData::CharData()
+      self._noteCreation(
+          QLowEnergyServicePrivate.CharData, lambda: Rituals.call(
+              'ritual_ZN24QLowEnergyServicePrivate8CharDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QLowEnergyServicePrivate.CharData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLowEnergyServicePrivate::CharData::CharData(const
+      QLowEnergyServicePrivate::CharData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlowenergyserviceprivate-chardata.html#CharData
+
+      Parameters
+      ----------
+
+      other : QLowEnergyServicePrivate.CharData
+        Passed on as a value: Qt reads the C++
+        QLowEnergyServicePrivate::CharData, which stays Python's own.
+      """
+      #  QLowEnergyServicePrivate::CharData::CharData(const
+      #      QLowEnergyServicePrivate::CharData &other)
+      self._noteCreation(
+          QLowEnergyServicePrivate.CharData, lambda: Rituals.call(
+              'ritual_ZN24QLowEnergyServicePrivate8CharDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,9 +424,10 @@ class QLowEnergyServicePrivate(QObject):
     What exists
     -----------
 
-    No function of Qt's QLowEnergyServicePrivate::DescData yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QLowEnergyServicePrivate::DescData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QLowEnergyServicePrivate::DescData that Python can read are attributes, 2
+    in all: 'value', 'uuid'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -271,6 +473,14 @@ class QLowEnergyServicePrivate(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QLowEnergyServicePrivate::DescData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    value = Field()
+    uuid = Field()
 
     #  Virtual Variables
 
@@ -278,9 +488,77 @@ class QLowEnergyServicePrivate(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @value.GET
+    def _getValue(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QLowEnergyServicePrivate::DescData::value' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QLowEnergyServicePrivate::DescData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      QLowEnergyServicePrivate::DescData::value
+      address = self.uglySide.call(
+          'ritual_get_24QLowEnergyServicePrivate8DescData5value',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @uuid.GET
+    def _getUuid(self) -> QBluetoothUuid:
+      """
+      Reads Qt's data member 'QBluetoothUuid
+      QLowEnergyServicePrivate::DescData::uuid' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QLowEnergyServicePrivate::DescData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QBluetoothUuid
+      #      QLowEnergyServicePrivate::DescData::uuid
+      address = self.uglySide.call(
+          'ritual_get_24QLowEnergyServicePrivate8DescData4uuid',
+      )
+      from . import QBluetoothUuid
+      return QBluetoothUuid._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @value.SET
+    def _setValue(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QLowEnergyServicePrivate::DescData::value'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('value', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QLowEnergyServicePrivate::DescData::value
+      self.uglySide.call(
+          'ritual_set_24QLowEnergyServicePrivate8DescData5value',
+          self._valueOf(value),
+      )
+
+    @uuid.SET
+    def _setUuid(self, value: QBluetoothUuid) -> None:
+      """
+      Writes Qt's data member 'QBluetoothUuid
+      QLowEnergyServicePrivate::DescData::uuid'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QBluetoothUuid
+      if not isinstance(value, QBluetoothUuid):
+        raise TypeException('uuid', value, QBluetoothUuid)
+      #  writes the data member QBluetoothUuid
+      #      QLowEnergyServicePrivate::DescData::uuid
+      self.uglySide.call(
+          'ritual_set_24QLowEnergyServicePrivate8DescData4uuid',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,9 +568,63 @@ class QLowEnergyServicePrivate(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> DescData:
+      """
+      Gives a new QLowEnergyServicePrivate::DescData made by Qt's copy
+      constructor: a C++ QLowEnergyServicePrivate::DescData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QLowEnergyServicePrivate.DescData(self)
+
+    def __deepcopy__(self, memo: dict) -> DescData:
+      """As '__copy__': C++ copies a QLowEnergyServicePrivate::DescData whole."""
+      return QLowEnergyServicePrivate.DescData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLowEnergyServicePrivate::DescData::DescData()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlowenergyserviceprivate-descdata.html#DescData
+      """
+      #  QLowEnergyServicePrivate::DescData::DescData()
+      self._noteCreation(
+          QLowEnergyServicePrivate.DescData, lambda: Rituals.call(
+              'ritual_ZN24QLowEnergyServicePrivate8DescDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QLowEnergyServicePrivate.DescData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLowEnergyServicePrivate::DescData::DescData(const
+      QLowEnergyServicePrivate::DescData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlowenergyserviceprivate-descdata.html#DescData
+
+      Parameters
+      ----------
+
+      other : QLowEnergyServicePrivate.DescData
+        Passed on as a value: Qt reads the C++
+        QLowEnergyServicePrivate::DescData, which stays Python's own.
+      """
+      #  QLowEnergyServicePrivate::DescData::DescData(const
+      #      QLowEnergyServicePrivate::DescData &other)
+      self._noteCreation(
+          QLowEnergyServicePrivate.DescData, lambda: Rituals.call(
+              'ritual_ZN24QLowEnergyServicePrivate8DescDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -336,12 +668,128 @@ class QLowEnergyServicePrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLowEnergyServicePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  startHandle = Field()
+  endHandle = Field()
+  uuid = Field()
+  includedServices = Field()
+  type = Field()
+  state = Field()
+  lastError = Field()
+  mode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @startHandle.GET
+  def _getStartHandle(self) -> int:
+    """
+    Reads Qt's data member 'QLowEnergyHandle
+    QLowEnergyServicePrivate::startHandle'.
+    """
+    #  reads the data member QLowEnergyHandle
+    #      QLowEnergyServicePrivate::startHandle
+    return self.uglySide.call(
+        'ritual_get_24QLowEnergyServicePrivate11startHandle',
+    )
+
+  @endHandle.GET
+  def _getEndHandle(self) -> int:
+    """
+    Reads Qt's data member 'QLowEnergyHandle
+    QLowEnergyServicePrivate::endHandle'.
+    """
+    #  reads the data member QLowEnergyHandle
+    #      QLowEnergyServicePrivate::endHandle
+    return self.uglySide.call(
+        'ritual_get_24QLowEnergyServicePrivate9endHandle',
+    )
+
+  @uuid.GET
+  def _getUuid(self) -> QBluetoothUuid:
+    """
+    Reads Qt's data member 'QBluetoothUuid QLowEnergyServicePrivate::uuid' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QLowEnergyServicePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QBluetoothUuid QLowEnergyServicePrivate::uuid
+    address = self.uglySide.call(
+        'ritual_get_24QLowEnergyServicePrivate4uuid',
+    )
+    from . import QBluetoothUuid
+    return QBluetoothUuid._cuteInside(address, self)
+
+  @includedServices.GET
+  def _getIncludedServices(self) -> QList[QBluetoothUuid]:
+    """
+    Reads Qt's data member 'QList<QBluetoothUuid>
+    QLowEnergyServicePrivate::includedServices' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QLowEnergyServicePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QBluetoothUuid>
+    #      QLowEnergyServicePrivate::includedServices
+    address = self.uglySide.call(
+        'ritual_get_24QLowEnergyServicePrivate16includedServices',
+    )
+    from . import QBluetoothUuid
+    return QList[QBluetoothUuid]._cuteInside(address, self)
+
+  @type.GET
+  def _getType(self) -> QLowEnergyService.ServiceTypes:
+    """
+    Reads Qt's data member 'QLowEnergyService::ServiceTypes
+    QLowEnergyServicePrivate::type'.
+    """
+    #  reads the data member QLowEnergyService::ServiceTypes
+    #      QLowEnergyServicePrivate::type
+    return QLowEnergyService.ServiceTypes(self.uglySide.call(
+        'ritual_get_24QLowEnergyServicePrivate4type',
+    ))
+
+  @state.GET
+  def _getState(self) -> QLowEnergyService.ServiceState:
+    """
+    Reads Qt's data member 'QLowEnergyService::ServiceState
+    QLowEnergyServicePrivate::state'.
+    """
+    #  reads the data member QLowEnergyService::ServiceState
+    #      QLowEnergyServicePrivate::state
+    return QLowEnergyService.ServiceState(self.uglySide.call(
+        'ritual_get_24QLowEnergyServicePrivate5state',
+    ))
+
+  @lastError.GET
+  def _getLastError(self) -> QLowEnergyService.ServiceError:
+    """
+    Reads Qt's data member 'QLowEnergyService::ServiceError
+    QLowEnergyServicePrivate::lastError'.
+    """
+    #  reads the data member QLowEnergyService::ServiceError
+    #      QLowEnergyServicePrivate::lastError
+    return QLowEnergyService.ServiceError(self.uglySide.call(
+        'ritual_get_24QLowEnergyServicePrivate9lastError',
+    ))
+
+  @mode.GET
+  def _getMode(self) -> QLowEnergyService.DiscoveryMode:
+    """
+    Reads Qt's data member 'QLowEnergyService::DiscoveryMode
+    QLowEnergyServicePrivate::mode'.
+    """
+    #  reads the data member QLowEnergyService::DiscoveryMode
+    #      QLowEnergyServicePrivate::mode
+    return QLowEnergyService.DiscoveryMode(self.uglySide.call(
+        'ritual_get_24QLowEnergyServicePrivate4mode',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -368,6 +816,129 @@ class QLowEnergyServicePrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @startHandle.SET
+  def _setStartHandle(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyHandle
+    QLowEnergyServicePrivate::startHandle'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('startHandle', value, int)
+    #  writes the data member QLowEnergyHandle
+    #      QLowEnergyServicePrivate::startHandle
+    self.uglySide.call(
+        'ritual_set_24QLowEnergyServicePrivate11startHandle', value,
+    )
+
+  @endHandle.SET
+  def _setEndHandle(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyHandle
+    QLowEnergyServicePrivate::endHandle'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('endHandle', value, int)
+    #  writes the data member QLowEnergyHandle
+    #      QLowEnergyServicePrivate::endHandle
+    self.uglySide.call(
+        'ritual_set_24QLowEnergyServicePrivate9endHandle', value,
+    )
+
+  @uuid.SET
+  def _setUuid(self, value: QBluetoothUuid) -> None:
+    """
+    Writes Qt's data member 'QBluetoothUuid QLowEnergyServicePrivate::uuid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QBluetoothUuid
+    if not isinstance(value, QBluetoothUuid):
+      raise TypeException('uuid', value, QBluetoothUuid)
+    #  writes the data member QBluetoothUuid QLowEnergyServicePrivate::uuid
+    self.uglySide.call(
+        'ritual_set_24QLowEnergyServicePrivate4uuid', self._valueOf(value),
+    )
+
+  @includedServices.SET
+  def _setIncludedServices(self, value: QList[QBluetoothUuid]) -> None:
+    """
+    Writes Qt's data member 'QList<QBluetoothUuid>
+    QLowEnergyServicePrivate::includedServices'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QBluetoothUuid
+    if isinstance(value, (list, tuple)):
+      value = QList[QBluetoothUuid](value)
+    if not isinstance(value, QList[QBluetoothUuid]):
+      raise TypeException('includedServices', value, QList[QBluetoothUuid])
+    #  writes the data member QList<QBluetoothUuid>
+    #      QLowEnergyServicePrivate::includedServices
+    self.uglySide.call(
+        'ritual_set_24QLowEnergyServicePrivate16includedServices',
+        self._valueOf(value),
+    )
+
+  @type.SET
+  def _setType(self, value: QLowEnergyService.ServiceTypes) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyService::ServiceTypes
+    QLowEnergyServicePrivate::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QLowEnergyService.ServiceTypes):
+      raise TypeException('type', value, QLowEnergyService.ServiceTypes)
+    #  writes the data member QLowEnergyService::ServiceTypes
+    #      QLowEnergyServicePrivate::type
+    self.uglySide.call(
+        'ritual_set_24QLowEnergyServicePrivate4type', value.value,
+    )
+
+  @state.SET
+  def _setState(self, value: QLowEnergyService.ServiceState) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyService::ServiceState
+    QLowEnergyServicePrivate::state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QLowEnergyService.ServiceState):
+      raise TypeException('state', value, QLowEnergyService.ServiceState)
+    #  writes the data member QLowEnergyService::ServiceState
+    #      QLowEnergyServicePrivate::state
+    self.uglySide.call(
+        'ritual_set_24QLowEnergyServicePrivate5state', value.value,
+    )
+
+  @lastError.SET
+  def _setLastError(self, value: QLowEnergyService.ServiceError) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyService::ServiceError
+    QLowEnergyServicePrivate::lastError'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QLowEnergyService.ServiceError):
+      raise TypeException('lastError', value, QLowEnergyService.ServiceError)
+    #  writes the data member QLowEnergyService::ServiceError
+    #      QLowEnergyServicePrivate::lastError
+    self.uglySide.call(
+        'ritual_set_24QLowEnergyServicePrivate9lastError', value.value,
+    )
+
+  @mode.SET
+  def _setMode(self, value: QLowEnergyService.DiscoveryMode) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyService::DiscoveryMode
+    QLowEnergyServicePrivate::mode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QLowEnergyService.DiscoveryMode):
+      raise TypeException('mode', value, QLowEnergyService.DiscoveryMode)
+    #  writes the data member QLowEnergyService::DiscoveryMode
+    #      QLowEnergyServicePrivate::mode
+    self.uglySide.call(
+        'ritual_set_24QLowEnergyServicePrivate4mode', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

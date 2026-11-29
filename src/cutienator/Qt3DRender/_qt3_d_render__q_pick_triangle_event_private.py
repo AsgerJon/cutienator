@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -43,7 +45,10 @@ class QPickTriangleEventPrivate(Qt3DRender.QPickEventPrivate):
 
   Every function of Qt's Qt3DRender::QPickTriangleEventPrivate that has a
   ritual and that Python can call so far, 2 names in all: 'get', 'clone'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QPickTriangleEventPrivate that Python can read are attributes,
+  5 in all: 'm_triangleIndex', 'm_vertex1Index', 'm_vertex2Index',
+  'm_vertex3Index', 'm_uvw'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -113,12 +118,89 @@ class QPickTriangleEventPrivate(Qt3DRender.QPickEventPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QPickTriangleEventPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_triangleIndex = Field()
+  m_vertex1Index = Field()
+  m_vertex2Index = Field()
+  m_vertex3Index = Field()
+  m_uvw = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_triangleIndex.GET
+  def _getM_triangleIndex(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    Qt3DRender::QPickTriangleEventPrivate::m_triangleIndex'.
+    """
+    #  reads the data member uint
+    #      Qt3DRender::QPickTriangleEventPrivate::m_triangleIndex
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender25QPickTriangleEventPrivate15m_triangleInde'
+        'x',
+    )
+
+  @m_vertex1Index.GET
+  def _getM_vertex1Index(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    Qt3DRender::QPickTriangleEventPrivate::m_vertex1Index'.
+    """
+    #  reads the data member uint
+    #      Qt3DRender::QPickTriangleEventPrivate::m_vertex1Index
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender25QPickTriangleEventPrivate14m_vertex1Index',
+    )
+
+  @m_vertex2Index.GET
+  def _getM_vertex2Index(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    Qt3DRender::QPickTriangleEventPrivate::m_vertex2Index'.
+    """
+    #  reads the data member uint
+    #      Qt3DRender::QPickTriangleEventPrivate::m_vertex2Index
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender25QPickTriangleEventPrivate14m_vertex2Index',
+    )
+
+  @m_vertex3Index.GET
+  def _getM_vertex3Index(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    Qt3DRender::QPickTriangleEventPrivate::m_vertex3Index'.
+    """
+    #  reads the data member uint
+    #      Qt3DRender::QPickTriangleEventPrivate::m_vertex3Index
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender25QPickTriangleEventPrivate14m_vertex3Index',
+    )
+
+  @m_uvw.GET
+  def _getM_uvw(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DRender::QPickTriangleEventPrivate::m_uvw' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QPickTriangleEventPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DRender::QPickTriangleEventPrivate::m_uvw
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender25QPickTriangleEventPrivate5m_uvw',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
 
   def clone(self) -> Optional[Qt3DRender.QPickTriangleEvent]:
     """
@@ -145,6 +227,88 @@ class QPickTriangleEventPrivate(Qt3DRender.QPickEventPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_triangleIndex.SET
+  def _setM_triangleIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    Qt3DRender::QPickTriangleEventPrivate::m_triangleIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_triangleIndex', value, int)
+    #  writes the data member uint
+    #      Qt3DRender::QPickTriangleEventPrivate::m_triangleIndex
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender25QPickTriangleEventPrivate15m_triangleInde'
+        'x',
+        value,
+    )
+
+  @m_vertex1Index.SET
+  def _setM_vertex1Index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    Qt3DRender::QPickTriangleEventPrivate::m_vertex1Index'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_vertex1Index', value, int)
+    #  writes the data member uint
+    #      Qt3DRender::QPickTriangleEventPrivate::m_vertex1Index
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender25QPickTriangleEventPrivate14m_vertex1Index',
+        value,
+    )
+
+  @m_vertex2Index.SET
+  def _setM_vertex2Index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    Qt3DRender::QPickTriangleEventPrivate::m_vertex2Index'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_vertex2Index', value, int)
+    #  writes the data member uint
+    #      Qt3DRender::QPickTriangleEventPrivate::m_vertex2Index
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender25QPickTriangleEventPrivate14m_vertex2Index',
+        value,
+    )
+
+  @m_vertex3Index.SET
+  def _setM_vertex3Index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    Qt3DRender::QPickTriangleEventPrivate::m_vertex3Index'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_vertex3Index', value, int)
+    #  writes the data member uint
+    #      Qt3DRender::QPickTriangleEventPrivate::m_vertex3Index
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender25QPickTriangleEventPrivate14m_vertex3Index',
+        value,
+    )
+
+  @m_uvw.SET
+  def _setM_uvw(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DRender::QPickTriangleEventPrivate::m_uvw'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_uvw', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DRender::QPickTriangleEventPrivate::m_uvw
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender25QPickTriangleEventPrivate5m_uvw',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

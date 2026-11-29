@@ -83,3 +83,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QSSGRenderFlagD1Ev(QSSGRenderFlag *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderFlag::QSSGRenderFlag(const QSSGRenderFlag &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderFlag *ritual_ZN14QSSGRenderFlagC1ERKS_(
+    const QSSGRenderFlag *other) {
+  return new QSSGRenderFlag(*other);
+}
+
+//  reads the data member quint32 QSSGRenderFlag::m_value
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_14QSSGRenderFlag7m_value(QSSGRenderFlag *self) {
+  return self->m_value;
+}
+
+//  writes the data member quint32 QSSGRenderFlag::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGRenderFlag7m_value(
+    QSSGRenderFlag *self,
+    quint32 value) {
+  self->m_value = value;
+}

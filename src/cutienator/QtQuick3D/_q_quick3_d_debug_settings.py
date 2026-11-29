@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -58,7 +60,14 @@ class QQuick3DDebugSettings(QObject):
   'drawShadowReceivingBoundsChanged', 'drawCascadesChanged',
   'drawSceneCascadeIntersectionChanged', 'disableShadowCameraUpdateChanged',
   'drawCulledObjectsChanged', 'changed', 'update'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DDebugSettings that Python can read are attributes, 10 in all:
+  'm_materialOverride', 'm_wireframeEnabled',
+  'm_drawDirectionalLightShadowBoxes', 'm_drawPointLightShadowBoxes',
+  'm_drawShadowCastingBounds', 'm_drawShadowReceivingBounds',
+  'm_drawCascades', 'm_drawSceneCascadeIntersection',
+  'm_disableShadowCameraUpdate', 'm_drawCulledObjects'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -172,12 +181,143 @@ class QQuick3DDebugSettings(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DDebugSettings, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_materialOverride = Field()
+  m_wireframeEnabled = Field()
+  m_drawDirectionalLightShadowBoxes = Field()
+  m_drawPointLightShadowBoxes = Field()
+  m_drawShadowCastingBounds = Field()
+  m_drawShadowReceivingBounds = Field()
+  m_drawCascades = Field()
+  m_drawSceneCascadeIntersection = Field()
+  m_disableShadowCameraUpdate = Field()
+  m_drawCulledObjects = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_materialOverride.GET
+  def _getM_materialOverride(self) -> QQuick3DMaterialOverrides:
+    """
+    Reads Qt's data member 'QQuick3DDebugSettings::QQuick3DMaterialOverrides
+    QQuick3DDebugSettings::m_materialOverride'.
+    """
+    #  reads the data member QQuick3DMaterialOverrides
+    #      QQuick3DDebugSettings::m_materialOverride
+    return QQuick3DDebugSettings.QQuick3DMaterialOverrides(
+        self.uglySide.call(
+            'ritual_get_21QQuick3DDebugSettings18m_materialOverride',
+        ))
+
+  @m_wireframeEnabled.GET
+  def _getM_wireframeEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DDebugSettings::m_wireframeEnabled'.
+    """
+    #  reads the data member bool QQuick3DDebugSettings::m_wireframeEnabled
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DDebugSettings18m_wireframeEnabled',
+    )
+
+  @m_drawDirectionalLightShadowBoxes.GET
+  def _getM_drawDirectionalLightShadowBoxes(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DDebugSettings::m_drawDirectionalLightShadowBoxes'.
+    """
+    #  reads the data member bool
+    #      QQuick3DDebugSettings::m_drawDirectionalLightShadowBoxes
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DDebugSettings33m_drawDirectionalLightShadowBo'
+        'xes',
+    )
+
+  @m_drawPointLightShadowBoxes.GET
+  def _getM_drawPointLightShadowBoxes(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DDebugSettings::m_drawPointLightShadowBoxes'.
+    """
+    #  reads the data member bool
+    #      QQuick3DDebugSettings::m_drawPointLightShadowBoxes
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DDebugSettings27m_drawPointLightShadowBoxes',
+    )
+
+  @m_drawShadowCastingBounds.GET
+  def _getM_drawShadowCastingBounds(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DDebugSettings::m_drawShadowCastingBounds'.
+    """
+    #  reads the data member bool
+    #      QQuick3DDebugSettings::m_drawShadowCastingBounds
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DDebugSettings25m_drawShadowCastingBounds',
+    )
+
+  @m_drawShadowReceivingBounds.GET
+  def _getM_drawShadowReceivingBounds(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DDebugSettings::m_drawShadowReceivingBounds'.
+    """
+    #  reads the data member bool
+    #      QQuick3DDebugSettings::m_drawShadowReceivingBounds
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DDebugSettings27m_drawShadowReceivingBounds',
+    )
+
+  @m_drawCascades.GET
+  def _getM_drawCascades(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DDebugSettings::m_drawCascades'.
+    """
+    #  reads the data member bool QQuick3DDebugSettings::m_drawCascades
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DDebugSettings14m_drawCascades',
+    )
+
+  @m_drawSceneCascadeIntersection.GET
+  def _getM_drawSceneCascadeIntersection(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DDebugSettings::m_drawSceneCascadeIntersection'.
+    """
+    #  reads the data member bool
+    #      QQuick3DDebugSettings::m_drawSceneCascadeIntersection
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DDebugSettings30m_drawSceneCascadeIntersection',
+    )
+
+  @m_disableShadowCameraUpdate.GET
+  def _getM_disableShadowCameraUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DDebugSettings::m_disableShadowCameraUpdate'.
+    """
+    #  reads the data member bool
+    #      QQuick3DDebugSettings::m_disableShadowCameraUpdate
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DDebugSettings27m_disableShadowCameraUpdate',
+    )
+
+  @m_drawCulledObjects.GET
+  def _getM_drawCulledObjects(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DDebugSettings::m_drawCulledObjects'.
+    """
+    #  reads the data member bool QQuick3DDebugSettings::m_drawCulledObjects
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DDebugSettings19m_drawCulledObjects',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -341,6 +481,160 @@ class QQuick3DDebugSettings(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_materialOverride.SET
+  def _setM_materialOverride(self, value: QQuick3DMaterialOverrides) -> None:
+    """
+    Writes Qt's data member 'QQuick3DDebugSettings::QQuick3DMaterialOverrides
+    QQuick3DDebugSettings::m_materialOverride'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DDebugSettings.QQuick3DMaterialOverrides):
+      raise TypeException(
+          'm_materialOverride', value, QQuick3DDebugSettings.QQuick3DMaterialOverrides)
+    #  writes the data member QQuick3DMaterialOverrides
+    #      QQuick3DDebugSettings::m_materialOverride
+    self.uglySide.call(
+        'ritual_set_21QQuick3DDebugSettings18m_materialOverride',
+        value.value,
+    )
+
+  @m_wireframeEnabled.SET
+  def _setM_wireframeEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DDebugSettings::m_wireframeEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_wireframeEnabled', value, bool)
+    #  writes the data member bool QQuick3DDebugSettings::m_wireframeEnabled
+    self.uglySide.call(
+        'ritual_set_21QQuick3DDebugSettings18m_wireframeEnabled', value,
+    )
+
+  @m_drawDirectionalLightShadowBoxes.SET
+  def _setM_drawDirectionalLightShadowBoxes(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DDebugSettings::m_drawDirectionalLightShadowBoxes'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_drawDirectionalLightShadowBoxes', value, bool)
+    #  writes the data member bool
+    #      QQuick3DDebugSettings::m_drawDirectionalLightShadowBoxes
+    self.uglySide.call(
+        'ritual_set_21QQuick3DDebugSettings33m_drawDirectionalLightShadowBo'
+        'xes',
+        value,
+    )
+
+  @m_drawPointLightShadowBoxes.SET
+  def _setM_drawPointLightShadowBoxes(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DDebugSettings::m_drawPointLightShadowBoxes'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_drawPointLightShadowBoxes', value, bool)
+    #  writes the data member bool
+    #      QQuick3DDebugSettings::m_drawPointLightShadowBoxes
+    self.uglySide.call(
+        'ritual_set_21QQuick3DDebugSettings27m_drawPointLightShadowBoxes',
+        value,
+    )
+
+  @m_drawShadowCastingBounds.SET
+  def _setM_drawShadowCastingBounds(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DDebugSettings::m_drawShadowCastingBounds'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_drawShadowCastingBounds', value, bool)
+    #  writes the data member bool
+    #      QQuick3DDebugSettings::m_drawShadowCastingBounds
+    self.uglySide.call(
+        'ritual_set_21QQuick3DDebugSettings25m_drawShadowCastingBounds',
+        value,
+    )
+
+  @m_drawShadowReceivingBounds.SET
+  def _setM_drawShadowReceivingBounds(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DDebugSettings::m_drawShadowReceivingBounds'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_drawShadowReceivingBounds', value, bool)
+    #  writes the data member bool
+    #      QQuick3DDebugSettings::m_drawShadowReceivingBounds
+    self.uglySide.call(
+        'ritual_set_21QQuick3DDebugSettings27m_drawShadowReceivingBounds',
+        value,
+    )
+
+  @m_drawCascades.SET
+  def _setM_drawCascades(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DDebugSettings::m_drawCascades'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_drawCascades', value, bool)
+    #  writes the data member bool QQuick3DDebugSettings::m_drawCascades
+    self.uglySide.call(
+        'ritual_set_21QQuick3DDebugSettings14m_drawCascades', value,
+    )
+
+  @m_drawSceneCascadeIntersection.SET
+  def _setM_drawSceneCascadeIntersection(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DDebugSettings::m_drawSceneCascadeIntersection'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_drawSceneCascadeIntersection', value, bool)
+    #  writes the data member bool
+    #      QQuick3DDebugSettings::m_drawSceneCascadeIntersection
+    self.uglySide.call(
+        'ritual_set_21QQuick3DDebugSettings30m_drawSceneCascadeIntersection',
+        value,
+    )
+
+  @m_disableShadowCameraUpdate.SET
+  def _setM_disableShadowCameraUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DDebugSettings::m_disableShadowCameraUpdate'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_disableShadowCameraUpdate', value, bool)
+    #  writes the data member bool
+    #      QQuick3DDebugSettings::m_disableShadowCameraUpdate
+    self.uglySide.call(
+        'ritual_set_21QQuick3DDebugSettings27m_disableShadowCameraUpdate',
+        value,
+    )
+
+  @m_drawCulledObjects.SET
+  def _setM_drawCulledObjects(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DDebugSettings::m_drawCulledObjects'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_drawCulledObjects', value, bool)
+    #  writes the data member bool QQuick3DDebugSettings::m_drawCulledObjects
+    self.uglySide.call(
+        'ritual_set_21QQuick3DDebugSettings19m_drawCulledObjects', value,
+    )
 
   @overload(QQuick3DMaterialOverrides)
   def setMaterialOverride(

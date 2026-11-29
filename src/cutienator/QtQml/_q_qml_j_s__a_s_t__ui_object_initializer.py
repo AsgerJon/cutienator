@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,6 +42,9 @@ class UiObjectInitializer(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::UiObjectInitializer that has a ritual
   and that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::UiObjectInitializer that Python can
+  read are attributes, 3 in all: 'lbraceToken', 'members', 'rbraceToken'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +91,65 @@ class UiObjectInitializer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiObjectInitializer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  lbraceToken = Field()
+  members = Field()
+  rbraceToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lbraceToken.GET
+  def _getLbraceToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiObjectInitializer::lbraceToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiObjectInitializer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiObjectInitializer::lbraceToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST19UiObjectInitializer11lbraceToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @members.GET
+  def _getMembers(self) -> Optional[QQmlJS.AST.UiObjectMemberList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiObjectMemberList *
+    QQmlJS::AST::UiObjectInitializer::members'.
+    """
+    #  reads the data member UiObjectMemberList *
+    #      QQmlJS::AST::UiObjectInitializer::members
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST19UiObjectInitializer7members',
+    )
+    return QQmlJS.AST.UiObjectMemberList._cuteAt(address)
+
+  @rbraceToken.GET
+  def _getRbraceToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiObjectInitializer::rbraceToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiObjectInitializer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiObjectInitializer::rbraceToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST19UiObjectInitializer11rbraceToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -148,6 +206,55 @@ class UiObjectInitializer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lbraceToken.SET
+  def _setLbraceToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiObjectInitializer::lbraceToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lbraceToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiObjectInitializer::lbraceToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST19UiObjectInitializer11lbraceToken',
+        self._valueOf(value),
+    )
+
+  @members.SET
+  def _setMembers(self, value: QQmlJS.AST.UiObjectMemberList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiObjectMemberList *
+    QQmlJS::AST::UiObjectInitializer::members'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiObjectMemberList, NoneType)):
+      raise TypeException(
+          'members', value, QQmlJS.AST.UiObjectMemberList, NoneType)
+    #  writes the data member UiObjectMemberList *
+    #      QQmlJS::AST::UiObjectInitializer::members
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST19UiObjectInitializer7members',
+        self._addressOf(value),
+    )
+
+  @rbraceToken.SET
+  def _setRbraceToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiObjectInitializer::rbraceToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rbraceToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiObjectInitializer::rbraceToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST19UiObjectInitializer11rbraceToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

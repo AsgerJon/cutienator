@@ -107,6 +107,24 @@
     ],
     "ritual_own_ZN28QDeclarativeRectangleMapItem20afterViewportChangedERK26QGeoMapViewportChangeEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_28QDeclarativeRectangleMapItem11m_rectangle": [
+      "address", "address"
+    ],
+    "ritual_set_28QDeclarativeRectangleMapItem11m_rectangle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QDeclarativeRectangleMapItem7m_color": [
+      "address", "address"
+    ],
+    "ritual_set_28QDeclarativeRectangleMapItem7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QDeclarativeRectangleMapItem18m_updatingGeometry": [
+      "bool", "address"
+    ],
+    "ritual_set_28QDeclarativeRectangleMapItem18m_updatingGeometry": [
+      "nothing", "address", "bool"
     ]
   }
 }

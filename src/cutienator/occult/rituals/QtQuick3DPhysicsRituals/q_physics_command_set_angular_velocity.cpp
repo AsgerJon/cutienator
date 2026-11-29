@@ -46,3 +46,26 @@ void ritual_ZN33QPhysicsCommandSetAngularVelocity7executeERK17QDynamicRigidBodyR
     physx::PxRigidBody *body) {
   self->execute(*rigidBody, *body);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  reads the data member QVector3D
+//      QPhysicsCommandSetAngularVelocity::angularVelocity
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_33QPhysicsCommandSetAngularVelocity15angularVelocity(
+    QPhysicsCommandSetAngularVelocity *self) {
+  return &self->angularVelocity;
+}
+
+//  writes the data member QVector3D
+//      QPhysicsCommandSetAngularVelocity::angularVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QPhysicsCommandSetAngularVelocity15angularVelocity(
+    QPhysicsCommandSetAngularVelocity *self,
+    const QVector3D *value) {
+  self->angularVelocity = *value;
+}

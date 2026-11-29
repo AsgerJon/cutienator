@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from . import QMdi
 
 
@@ -33,8 +37,8 @@ class SimpleCascader(QMdi.Rearranger):
   -----------
 
   Every function of Qt's QMdi::SimpleCascader that has a ritual and that
-  Python can call so far, 1 name in all: 'type'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'type'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,9 +124,58 @@ class SimpleCascader(QMdi.Rearranger):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> SimpleCascader:
+    """
+    Gives a new QMdi::SimpleCascader made by Qt's copy constructor: a C++
+    QMdi::SimpleCascader of its own, which Python owns, holding what this one
+    holds.
+    """
+    return SimpleCascader(self)
+
+  def __deepcopy__(self, memo: dict) -> SimpleCascader:
+    """As '__copy__': C++ copies a QMdi::SimpleCascader whole."""
+    return SimpleCascader(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QMdi::SimpleCascader::SimpleCascader()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdi-simplecascader.html#SimpleCascader
+    """
+    #  QMdi::SimpleCascader::SimpleCascader()
+    self._noteCreation(SimpleCascader, lambda: Rituals.call(
+        'ritual_ZN4QMdi14SimpleCascaderC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: SimpleCascader) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMdi::SimpleCascader::SimpleCascader(const QMdi::SimpleCascader
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdi-simplecascader.html#SimpleCascader
+
+    Parameters
+    ----------
+
+    other : SimpleCascader
+      Passed on as a value: Qt reads the C++ QMdi::SimpleCascader, which
+      stays Python's own.
+    """
+    #  QMdi::SimpleCascader::SimpleCascader(const QMdi::SimpleCascader
+    #      &other)
+    self._noteCreation(SimpleCascader, lambda: Rituals.call(
+        'ritual_ZN4QMdi14SimpleCascaderC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

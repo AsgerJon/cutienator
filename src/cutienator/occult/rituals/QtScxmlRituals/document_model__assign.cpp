@@ -239,3 +239,52 @@ void ritual_own_ZN13DocumentModel6Assign6acceptEPNS_11NodeVisitorE(
     DocumentModel::NodeVisitor *visitor) {
   self->DocumentModel::Assign::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DocumentModel::Assign::location
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel6Assign8location(
+    DocumentModel::Assign *self) {
+  return new QString(self->location);
+}
+
+//  writes the data member QString DocumentModel::Assign::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Assign8location(
+    DocumentModel::Assign *self,
+    const QString *value) {
+  self->location = *value;
+}
+
+//  reads the data member QString DocumentModel::Assign::expr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel6Assign4expr(
+    DocumentModel::Assign *self) {
+  return new QString(self->expr);
+}
+
+//  writes the data member QString DocumentModel::Assign::expr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Assign4expr(
+    DocumentModel::Assign *self,
+    const QString *value) {
+  self->expr = *value;
+}
+
+//  reads the data member QString DocumentModel::Assign::content
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel6Assign7content(
+    DocumentModel::Assign *self) {
+  return new QString(self->content);
+}
+
+//  writes the data member QString DocumentModel::Assign::content
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Assign7content(
+    DocumentModel::Assign *self,
+    const QString *value) {
+  self->content = *value;
+}

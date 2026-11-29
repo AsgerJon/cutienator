@@ -377,3 +377,97 @@ bool ritual_take_QQuick3DWindowAttachment(
     void *call) {
   return static_cast<CuteQQuick3DWindowAttachment *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendergraphobject.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderlayer_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSSGRenderRoot *
+//      QQuick3DWindowAttachment::m_rootNode
+extern "C" Q_DECL_EXPORT
+QSSGRenderRoot *ritual_get_24QQuick3DWindowAttachment10m_rootNode(
+    QQuick3DWindowAttachment *self) {
+  return self->m_rootNode;
+}
+
+//  writes the data member QSSGRenderRoot *
+//      QQuick3DWindowAttachment::m_rootNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DWindowAttachment10m_rootNode(
+    QQuick3DWindowAttachment *self,
+    QSSGRenderRoot *value) {
+  self->m_rootNode = value;
+}
+
+//  reads the data member QList<QQuick3DSceneManager *>
+//      QQuick3DWindowAttachment::sceneManagers
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DSceneManager *> *ritual_get_24QQuick3DWindowAttachment13sceneManagers(
+    QQuick3DWindowAttachment *self) {
+  return &self->sceneManagers;
+}
+
+//  writes the data member QList<QQuick3DSceneManager *>
+//      QQuick3DWindowAttachment::sceneManagers
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DWindowAttachment13sceneManagers(
+    QQuick3DWindowAttachment *self,
+    const QList<QQuick3DSceneManager *> *value) {
+  self->sceneManagers = *value;
+}
+
+//  reads the data member QList<QQuick3DSceneManager *>
+//      QQuick3DWindowAttachment::sceneManagerCleanupQueue
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DSceneManager *> *ritual_get_24QQuick3DWindowAttachment24sceneManagerCleanupQueue(
+    QQuick3DWindowAttachment *self) {
+  return &self->sceneManagerCleanupQueue;
+}
+
+//  writes the data member QList<QQuick3DSceneManager *>
+//      QQuick3DWindowAttachment::sceneManagerCleanupQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DWindowAttachment24sceneManagerCleanupQueue(
+    QQuick3DWindowAttachment *self,
+    const QList<QQuick3DSceneManager *> *value) {
+  self->sceneManagerCleanupQueue = *value;
+}
+
+//  reads the data member QList<QSSGRenderGraphObject *>
+//      QQuick3DWindowAttachment::pendingResourceCleanupQueue
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderGraphObject *> *ritual_get_24QQuick3DWindowAttachment27pendingResourceCleanupQueue(
+    QQuick3DWindowAttachment *self) {
+  return &self->pendingResourceCleanupQueue;
+}
+
+//  writes the data member QList<QSSGRenderGraphObject *>
+//      QQuick3DWindowAttachment::pendingResourceCleanupQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DWindowAttachment27pendingResourceCleanupQueue(
+    QQuick3DWindowAttachment *self,
+    const QList<QSSGRenderGraphObject *> *value) {
+  self->pendingResourceCleanupQueue = *value;
+}
+
+//  reads the data member QList<QSSGRenderLayer *>
+//      QQuick3DWindowAttachment::pendingLayerCleanupQueue
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderLayer *> *ritual_get_24QQuick3DWindowAttachment24pendingLayerCleanupQueue(
+    QQuick3DWindowAttachment *self) {
+  return &self->pendingLayerCleanupQueue;
+}
+
+//  writes the data member QList<QSSGRenderLayer *>
+//      QQuick3DWindowAttachment::pendingLayerCleanupQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DWindowAttachment24pendingLayerCleanupQueue(
+    QQuick3DWindowAttachment *self,
+    const QList<QSSGRenderLayer *> *value) {
+  self->pendingLayerCleanupQueue = *value;
+}

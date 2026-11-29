@@ -45,3 +45,42 @@ void ritual_drop_Qt3DRender_Render_PickingUtils_PointCollisionGathererFunctor__Q
     Qt3DRender::Render::PickingUtils::HitList *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor::PointCol
+//      lisionGathererFunctor()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor *ritual_ZN10Qt3DRender6Render12PickingUtils29PointCollisionGathererFunctorC1Ev() {
+  return new Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor();
+}
+
+//  Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor::PointCol
+//      lisionGathererFunctor(const
+//      Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor
+//      &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor *ritual_ZN10Qt3DRender6Render12PickingUtils29PointCollisionGathererFunctorC1ERKS2_(
+    const Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor *other) {
+  return new Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor(
+      *other);
+}
+
+//  reads the data member float Qt3DRender::Render::PickingUtils::PointCollis
+//      ionGathererFunctor::m_pickWorldSpaceTolerance
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render12PickingUtils29PointCollisionGathererFunctor25m_pickWorldSpaceTolerance(
+    Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor *self) {
+  return self->m_pickWorldSpaceTolerance;
+}
+
+//  writes the data member float Qt3DRender::Render::PickingUtils::PointColli
+//      sionGathererFunctor::m_pickWorldSpaceTolerance
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils29PointCollisionGathererFunctor25m_pickWorldSpaceTolerance(
+    Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor *self,
+    float value) {
+  self->m_pickWorldSpaceTolerance = value;
+}

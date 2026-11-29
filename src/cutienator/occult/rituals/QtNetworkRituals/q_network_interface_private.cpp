@@ -219,3 +219,137 @@ void ritual_list_drop_QNetworkInterfacePrivate_ptr(
 }
 
 #endif  // !defined(QT_NO_NETWORKINTERFACE)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_NETWORKINTERFACE)
+
+//  reads the data member int QNetworkInterfacePrivate::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QNetworkInterfacePrivate5index(
+    QNetworkInterfacePrivate *self) {
+  return self->index;
+}
+
+//  writes the data member int QNetworkInterfacePrivate::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNetworkInterfacePrivate5index(
+    QNetworkInterfacePrivate *self,
+    int value) {
+  self->index = value;
+}
+
+//  reads the data member int QNetworkInterfacePrivate::mtu
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QNetworkInterfacePrivate3mtu(
+    QNetworkInterfacePrivate *self) {
+  return self->mtu;
+}
+
+//  writes the data member int QNetworkInterfacePrivate::mtu
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNetworkInterfacePrivate3mtu(
+    QNetworkInterfacePrivate *self,
+    int value) {
+  self->mtu = value;
+}
+
+//  reads the data member QNetworkInterface::InterfaceFlags
+//      QNetworkInterfacePrivate::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QNetworkInterfacePrivate5flags(
+    QNetworkInterfacePrivate *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member QNetworkInterface::InterfaceFlags
+//      QNetworkInterfacePrivate::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNetworkInterfacePrivate5flags(
+    QNetworkInterfacePrivate *self,
+    int value) {
+  self->flags = QFlags<QNetworkInterface::InterfaceFlag>::fromInt(value);
+}
+
+//  reads the data member QNetworkInterface::InterfaceType
+//      QNetworkInterfacePrivate::type
+extern "C" Q_DECL_EXPORT
+QNetworkInterface::InterfaceType ritual_get_24QNetworkInterfacePrivate4type(
+    QNetworkInterfacePrivate *self) {
+  return self->type;
+}
+
+//  writes the data member QNetworkInterface::InterfaceType
+//      QNetworkInterfacePrivate::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNetworkInterfacePrivate4type(
+    QNetworkInterfacePrivate *self,
+    QNetworkInterface::InterfaceType value) {
+  self->type = value;
+}
+
+//  reads the data member QString QNetworkInterfacePrivate::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QNetworkInterfacePrivate4name(
+    QNetworkInterfacePrivate *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QNetworkInterfacePrivate::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNetworkInterfacePrivate4name(
+    QNetworkInterfacePrivate *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString QNetworkInterfacePrivate::friendlyName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QNetworkInterfacePrivate12friendlyName(
+    QNetworkInterfacePrivate *self) {
+  return new QString(self->friendlyName);
+}
+
+//  writes the data member QString QNetworkInterfacePrivate::friendlyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNetworkInterfacePrivate12friendlyName(
+    QNetworkInterfacePrivate *self,
+    const QString *value) {
+  self->friendlyName = *value;
+}
+
+//  reads the data member QString QNetworkInterfacePrivate::hardwareAddress
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QNetworkInterfacePrivate15hardwareAddress(
+    QNetworkInterfacePrivate *self) {
+  return new QString(self->hardwareAddress);
+}
+
+//  writes the data member QString QNetworkInterfacePrivate::hardwareAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNetworkInterfacePrivate15hardwareAddress(
+    QNetworkInterfacePrivate *self,
+    const QString *value) {
+  self->hardwareAddress = *value;
+}
+
+//  reads the data member QList<QNetworkAddressEntry>
+//      QNetworkInterfacePrivate::addressEntries
+extern "C" Q_DECL_EXPORT
+QList<QNetworkAddressEntry> *ritual_get_24QNetworkInterfacePrivate14addressEntries(
+    QNetworkInterfacePrivate *self) {
+  return &self->addressEntries;
+}
+
+//  writes the data member QList<QNetworkAddressEntry>
+//      QNetworkInterfacePrivate::addressEntries
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNetworkInterfacePrivate14addressEntries(
+    QNetworkInterfacePrivate *self,
+    const QList<QNetworkAddressEntry> *value) {
+  self->addressEntries = *value;
+}
+
+#endif  // !defined(QT_NO_NETWORKINTERFACE)

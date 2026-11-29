@@ -43,6 +43,16 @@
     ],
     "ritual_own_ZN14QQuickContents16itemChildRemovedEP10QQuickItemS1_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_14QQuickContents12inDestructor": ["bool", "address"],
+    "ritual_set_14QQuickContents12inDestructor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QQuickContents6m_item": ["address", "address"],
+    "ritual_set_14QQuickContents6m_item": ["nothing", "address", "address"],
+    "ritual_get_14QQuickContents10m_contents": ["address", "address"],
+    "ritual_set_14QQuickContents10m_contents": [
+      "nothing", "address", "address"
     ]
   }
 }

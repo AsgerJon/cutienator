@@ -28,3 +28,33 @@ const QQmlValueFilter *ritual_ZNK22QQmlValueFilterPrivate6q_funcEv(
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+#include <QtCore/qvariant.h>
+
+//  QQmlValueFilterPrivate::QQmlValueFilterPrivate()
+extern "C" Q_DECL_EXPORT
+QQmlValueFilterPrivate *ritual_ZN22QQmlValueFilterPrivateC1Ev() {
+  return new QQmlValueFilterPrivate();
+}
+
+//  reads the data member QVariant QQmlValueFilterPrivate::m_value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_22QQmlValueFilterPrivate7m_value(
+    QQmlValueFilterPrivate *self) {
+  return &self->m_value;
+}
+
+//  writes the data member QVariant QQmlValueFilterPrivate::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlValueFilterPrivate7m_value(
+    QQmlValueFilterPrivate *self,
+    const QVariant *value) {
+  self->m_value = *value;
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

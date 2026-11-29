@@ -12,3 +12,72 @@ void ritual_ZN25QRhiShaderResourceBinding4Data17StorageBufferDataD1Ev(
     QRhiShaderResourceBinding::Data::StorageBufferData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiShaderResourceBinding::Data::StorageBufferData::StorageBufferData()
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBinding::Data::StorageBufferData *ritual_ZN25QRhiShaderResourceBinding4Data17StorageBufferDataC1Ev() {
+  return new QRhiShaderResourceBinding::Data::StorageBufferData();
+}
+
+//  QRhiShaderResourceBinding::Data::StorageBufferData::StorageBufferData(con
+//      st QRhiShaderResourceBinding::Data::StorageBufferData &other)
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBinding::Data::StorageBufferData *ritual_ZN25QRhiShaderResourceBinding4Data17StorageBufferDataC1ERKS1_(
+    const QRhiShaderResourceBinding::Data::StorageBufferData *other) {
+  return new QRhiShaderResourceBinding::Data::StorageBufferData(*other);
+}
+
+//  reads the data member QRhiBuffer *
+//      QRhiShaderResourceBinding::Data::StorageBufferData::buf
+extern "C" Q_DECL_EXPORT
+QRhiBuffer *ritual_get_25QRhiShaderResourceBinding4Data17StorageBufferData3buf(
+    QRhiShaderResourceBinding::Data::StorageBufferData *self) {
+  return self->buf;
+}
+
+//  writes the data member QRhiBuffer *
+//      QRhiShaderResourceBinding::Data::StorageBufferData::buf
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRhiShaderResourceBinding4Data17StorageBufferData3buf(
+    QRhiShaderResourceBinding::Data::StorageBufferData *self,
+    QRhiBuffer *value) {
+  self->buf = value;
+}
+
+//  reads the data member quint32
+//      QRhiShaderResourceBinding::Data::StorageBufferData::offset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_25QRhiShaderResourceBinding4Data17StorageBufferData6offset(
+    QRhiShaderResourceBinding::Data::StorageBufferData *self) {
+  return self->offset;
+}
+
+//  writes the data member quint32
+//      QRhiShaderResourceBinding::Data::StorageBufferData::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRhiShaderResourceBinding4Data17StorageBufferData6offset(
+    QRhiShaderResourceBinding::Data::StorageBufferData *self,
+    quint32 value) {
+  self->offset = value;
+}
+
+//  reads the data member quint32
+//      QRhiShaderResourceBinding::Data::StorageBufferData::maybeSize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_25QRhiShaderResourceBinding4Data17StorageBufferData9maybeSize(
+    QRhiShaderResourceBinding::Data::StorageBufferData *self) {
+  return self->maybeSize;
+}
+
+//  writes the data member quint32
+//      QRhiShaderResourceBinding::Data::StorageBufferData::maybeSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRhiShaderResourceBinding4Data17StorageBufferData9maybeSize(
+    QRhiShaderResourceBinding::Data::StorageBufferData *self,
+    quint32 value) {
+  self->maybeSize = value;
+}

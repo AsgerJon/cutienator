@@ -26,6 +26,10 @@
     ],
     "ritual_own_ZN16QQuickFusionDial5paintEP8QPainter": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickFusionDial11m_highlight": ["bool", "address"],
+    "ritual_set_16QQuickFusionDial11m_highlight": [
+      "nothing", "address", "bool"
     ]
   }
 }

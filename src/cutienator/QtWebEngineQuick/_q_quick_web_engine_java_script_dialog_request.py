@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -50,7 +52,10 @@ class QQuickWebEngineJavaScriptDialogRequest(QObject):
   'tr', 'message', 'defaultText', 'title', 'type', 'securityOrigin',
   'isAccepted', 'setAccepted', 'dialogAccept', 'dialogReject'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QQuickWebEngineJavaScriptDialogRequest
+  that Python can read are attributes, 6 in all: 'm_message',
+  'm_defaultPrompt', 'm_title', 'm_type', 'm_securityOrigin', 'm_accepted';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -187,12 +192,105 @@ class QQuickWebEngineJavaScriptDialogRequest(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWebEngineJavaScriptDialogRequest, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_message = Field()
+  m_defaultPrompt = Field()
+  m_title = Field()
+  m_type = Field()
+  m_securityOrigin = Field()
+  m_accepted = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_message.GET
+  def _getM_message(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickWebEngineJavaScriptDialogRequest::m_message'.
+    """
+    #  reads the data member QString
+    #      QQuickWebEngineJavaScriptDialogRequest::m_message
+    return self.uglySide.call(
+        'ritual_get_38QQuickWebEngineJavaScriptDialogRequest9m_message',
+    )
+
+  @m_defaultPrompt.GET
+  def _getM_defaultPrompt(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickWebEngineJavaScriptDialogRequest::m_defaultPrompt'.
+    """
+    #  reads the data member QString
+    #      QQuickWebEngineJavaScriptDialogRequest::m_defaultPrompt
+    return self.uglySide.call(
+        'ritual_get_38QQuickWebEngineJavaScriptDialogRequest15m_defaultProm'
+        'pt',
+    )
+
+  @m_title.GET
+  def _getM_title(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickWebEngineJavaScriptDialogRequest::m_title'.
+    """
+    #  reads the data member QString
+    #      QQuickWebEngineJavaScriptDialogRequest::m_title
+    return self.uglySide.call(
+        'ritual_get_38QQuickWebEngineJavaScriptDialogRequest7m_title',
+    )
+
+  @m_type.GET
+  def _getM_type(self) -> DialogType:
+    """
+    Reads Qt's data member
+    'QQuickWebEngineJavaScriptDialogRequest::DialogType
+    QQuickWebEngineJavaScriptDialogRequest::m_type'.
+    """
+    #  reads the data member DialogType
+    #      QQuickWebEngineJavaScriptDialogRequest::m_type
+    return QQuickWebEngineJavaScriptDialogRequest.DialogType(
+        self.uglySide.call(
+            'ritual_get_38QQuickWebEngineJavaScriptDialogRequest6m_type',
+        ))
+
+  @m_securityOrigin.GET
+  def _getM_securityOrigin(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    QQuickWebEngineJavaScriptDialogRequest::m_securityOrigin' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickWebEngineJavaScriptDialogRequest. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl
+    #      QQuickWebEngineJavaScriptDialogRequest::m_securityOrigin
+    address = self.uglySide.call(
+        'ritual_get_38QQuickWebEngineJavaScriptDialogRequest16m_securityOri'
+        'gin',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_accepted.GET
+  def _getM_accepted(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickWebEngineJavaScriptDialogRequest::m_accepted'.
+    """
+    #  reads the data member bool
+    #      QQuickWebEngineJavaScriptDialogRequest::m_accepted
+    return self.uglySide.call(
+        'ritual_get_38QQuickWebEngineJavaScriptDialogRequest10m_accepted',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -334,6 +432,106 @@ class QQuickWebEngineJavaScriptDialogRequest(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_message.SET
+  def _setM_message(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickWebEngineJavaScriptDialogRequest::m_message'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_message', value, str)
+    #  writes the data member QString
+    #      QQuickWebEngineJavaScriptDialogRequest::m_message
+    self.uglySide.call(
+        'ritual_set_38QQuickWebEngineJavaScriptDialogRequest9m_message',
+        value,
+    )
+
+  @m_defaultPrompt.SET
+  def _setM_defaultPrompt(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickWebEngineJavaScriptDialogRequest::m_defaultPrompt'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_defaultPrompt', value, str)
+    #  writes the data member QString
+    #      QQuickWebEngineJavaScriptDialogRequest::m_defaultPrompt
+    self.uglySide.call(
+        'ritual_set_38QQuickWebEngineJavaScriptDialogRequest15m_defaultProm'
+        'pt',
+        value,
+    )
+
+  @m_title.SET
+  def _setM_title(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickWebEngineJavaScriptDialogRequest::m_title'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_title', value, str)
+    #  writes the data member QString
+    #      QQuickWebEngineJavaScriptDialogRequest::m_title
+    self.uglySide.call(
+        'ritual_set_38QQuickWebEngineJavaScriptDialogRequest7m_title', value,
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: DialogType) -> None:
+    """
+    Writes Qt's data member
+    'QQuickWebEngineJavaScriptDialogRequest::DialogType
+    QQuickWebEngineJavaScriptDialogRequest::m_type'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickWebEngineJavaScriptDialogRequest.DialogType):
+      raise TypeException(
+          'm_type', value, QQuickWebEngineJavaScriptDialogRequest.DialogType)
+    #  writes the data member DialogType
+    #      QQuickWebEngineJavaScriptDialogRequest::m_type
+    self.uglySide.call(
+        'ritual_set_38QQuickWebEngineJavaScriptDialogRequest6m_type',
+        value.value,
+    )
+
+  @m_securityOrigin.SET
+  def _setM_securityOrigin(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    QQuickWebEngineJavaScriptDialogRequest::m_securityOrigin'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_securityOrigin', value, QUrl)
+    #  writes the data member QUrl
+    #      QQuickWebEngineJavaScriptDialogRequest::m_securityOrigin
+    self.uglySide.call(
+        'ritual_set_38QQuickWebEngineJavaScriptDialogRequest16m_securityOri'
+        'gin',
+        self._valueOf(value),
+    )
+
+  @m_accepted.SET
+  def _setM_accepted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickWebEngineJavaScriptDialogRequest::m_accepted'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_accepted', value, bool)
+    #  writes the data member bool
+    #      QQuickWebEngineJavaScriptDialogRequest::m_accepted
+    self.uglySide.call(
+        'ritual_set_38QQuickWebEngineJavaScriptDialogRequest10m_accepted',
+        value,
+    )
 
   @overload(bool)
   def setAccepted(self, accepted: bool) -> None:

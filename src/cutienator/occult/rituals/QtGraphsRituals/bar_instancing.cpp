@@ -392,3 +392,80 @@ bool ritual_take_BarInstancing(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  reads the data member QByteArray BarInstancing::m_instanceData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_13BarInstancing14m_instanceData(BarInstancing *self) {
+  return &self->m_instanceData;
+}
+
+//  writes the data member QByteArray BarInstancing::m_instanceData
+extern "C" Q_DECL_EXPORT
+void ritual_set_13BarInstancing14m_instanceData(
+    BarInstancing *self,
+    const QByteArray *value) {
+  self->m_instanceData = *value;
+}
+
+//  reads the data member QList<BarItemHolder *> BarInstancing::m_dataArray
+extern "C" Q_DECL_EXPORT
+QList<BarItemHolder *> *ritual_get_13BarInstancing11m_dataArray(
+    BarInstancing *self) {
+  return &self->m_dataArray;
+}
+
+//  writes the data member QList<BarItemHolder *> BarInstancing::m_dataArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_13BarInstancing11m_dataArray(
+    BarInstancing *self,
+    const QList<BarItemHolder *> *value) {
+  self->m_dataArray = *value;
+}
+
+//  reads the data member int BarInstancing::m_instanceCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_13BarInstancing15m_instanceCount(BarInstancing *self) {
+  return self->m_instanceCount;
+}
+
+//  writes the data member int BarInstancing::m_instanceCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_13BarInstancing15m_instanceCount(
+    BarInstancing *self,
+    int value) {
+  self->m_instanceCount = value;
+}
+
+//  reads the data member bool BarInstancing::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13BarInstancing7m_dirty(BarInstancing *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool BarInstancing::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_13BarInstancing7m_dirty(BarInstancing *self, bool value) {
+  self->m_dirty = value;
+}
+
+//  reads the data member bool BarInstancing::m_transparency
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13BarInstancing14m_transparency(BarInstancing *self) {
+  return self->m_transparency;
+}
+
+//  writes the data member bool BarInstancing::m_transparency
+extern "C" Q_DECL_EXPORT
+void ritual_set_13BarInstancing14m_transparency(
+    BarInstancing *self,
+    bool value) {
+  self->m_transparency = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))

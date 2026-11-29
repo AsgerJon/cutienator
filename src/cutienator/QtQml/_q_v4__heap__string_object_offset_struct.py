@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class StringObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class StringObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::StringObjectOffsetStruct yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QV4::Heap::StringObjectOffsetStruct yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,9 +101,61 @@ class StringObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> StringObjectOffsetStruct:
+    """
+    Gives a new QV4::Heap::StringObjectOffsetStruct made by Qt's copy
+    constructor: a C++ QV4::Heap::StringObjectOffsetStruct of its own, which
+    Python owns, holding what this one holds.
+    """
+    return StringObjectOffsetStruct(self)
+
+  def __deepcopy__(self, memo: dict) -> StringObjectOffsetStruct:
+    """As '__copy__': C++ copies a QV4::Heap::StringObjectOffsetStruct whole."""
+    return StringObjectOffsetStruct(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::StringObjectOffsetStruct::StringObjectOffsetStruct()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-stringobjectoffsetstruct.html
+    """
+    #  QV4::Heap::StringObjectOffsetStruct::StringObjectOffsetStruct()
+    self._noteCreation(StringObjectOffsetStruct, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap24StringObjectOffsetStructC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: StringObjectOffsetStruct) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::StringObjectOffsetStruct::StringObjectOffsetStruct(const
+    QV4::Heap::StringObjectOffsetStruct &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-stringobjectoffsetstruct.html
+
+    Parameters
+    ----------
+
+    other : StringObjectOffsetStruct
+      Passed on as a value: Qt reads the C++
+      QV4::Heap::StringObjectOffsetStruct, which stays Python's own.
+    """
+    #  QV4::Heap::StringObjectOffsetStruct::StringObjectOffsetStruct(const
+    #      QV4::Heap::StringObjectOffsetStruct &other)
+    self._noteCreation(StringObjectOffsetStruct, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap24StringObjectOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::StringObjectOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

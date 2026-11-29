@@ -10,6 +10,13 @@
     ],
     "ritual_ZN6QQmlJS3AST9BoundNameC1Ev": ["address"],
     "ritual_ZNK6QQmlJS3AST9BoundName10isInjectedEv": ["bool", "address"],
-    "ritual_ZN6QQmlJS3AST9BoundNameD1Ev": ["nothing", "address"]
+    "ritual_ZN6QQmlJS3AST9BoundNameD1Ev": ["nothing", "address"],
+    "ritual_ZN6QQmlJS3AST9BoundNameC1ERKS1_": ["address", "address"],
+    "ritual_get_6QQmlJS3AST9BoundName2id": ["text", "address"],
+    "ritual_set_6QQmlJS3AST9BoundName2id": ["nothing", "address", "text"],
+    "ritual_get_6QQmlJS3AST9BoundName8location": ["address", "address"],
+    "ritual_set_6QQmlJS3AST9BoundName8location": [
+      "nothing", "address", "address"
+    ]
   }
 }

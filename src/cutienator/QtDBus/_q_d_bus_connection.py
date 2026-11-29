@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -58,7 +60,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
   'registerService', 'unregisterService', 'interface', 'connectToBus',
   'connectToPeer', 'disconnectFromBus', 'disconnectFromPeer',
   'localMachineId', 'sessionBus', 'systemBus'. It can be made from Python, in
-  3 ways; see '__init__'.
+  3 ways; see '__init__'. The data members of Qt's QDBusConnection that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -387,12 +390,28 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusConnection, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QDBusConnectionPrivate]:
+    """
+    Reads Qt's data member 'QDBusConnectionPrivate * QDBusConnection::d'.
+    """
+    #  reads the data member QDBusConnectionPrivate * QDBusConnection::d
+    address = self.uglySide.call('ritual_get_15QDBusConnection1d')
+    from . import QDBusConnectionPrivate
+    return QDBusConnectionPrivate._cuteAt(address)
 
   def isConnected(self) -> bool:
     """
@@ -737,6 +756,20 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QDBusConnectionPrivate) -> None:
+    """
+    Writes Qt's data member 'QDBusConnectionPrivate * QDBusConnection::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDBusConnectionPrivate
+    if not isinstance(value, (QDBusConnectionPrivate, NoneType)):
+      raise TypeException('d', value, QDBusConnectionPrivate, NoneType)
+    #  writes the data member QDBusConnectionPrivate * QDBusConnection::d
+    self.uglySide.call(
+        'ritual_set_15QDBusConnection1d', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -744,6 +777,18 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDBusConnection:
+    """
+    Gives a new QDBusConnection made by Qt's copy constructor: a C++
+    QDBusConnection of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDBusConnection(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusConnection:
+    """As '__copy__': C++ copies a QDBusConnection whole."""
+    return QDBusConnection(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

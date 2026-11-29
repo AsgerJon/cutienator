@@ -16,6 +16,18 @@
     ],
     "ritual_own_ZN30QQuick3DParticleSpriteParticle18ParticleUpdateNode17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle18ParticleUpdateNode10m_particle": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle18ParticleUpdateNode10m_particle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle18ParticleUpdateNode11m_nodeDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle18ParticleUpdateNode11m_nodeDirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

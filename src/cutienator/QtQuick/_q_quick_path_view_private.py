@@ -16,18 +16,20 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from . import QQuickItemPrivate
+from ..QtCore import QList
+from . import QQuickItemPrivate, QQuickPathView
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QPointF, QRectF
   from ..QtGui import QInputEvent, QMouseEvent
-  from . import QQuickGeometryChange, QQuickItem, QQuickPathView
-  from . import QQuickPathViewAttached
+  from . import QQuickGeometryChange, QQuickItem, QQuickPathViewAttached
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -65,7 +67,21 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
   'createHighlight', 'isValid', 'handleMousePressEvent', 'calcCurrentIndex',
   'fixOffset', 'setOffset', 'setAdjustedOffset', 'snapToIndex', 'pointNear',
   'computeCurrentTime', 'setDragging'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQuickPathViewPrivate that Python can read are attributes,
+  51 in all: 'path', 'currentIndex', 'currentItemOffset', 'startPc',
+  'startPoint', 'startPos', 'offset', 'offsetAdj', 'mappedRange',
+  'mappedCache', 'stealMouse', 'ownModel', 'interactive',
+  'haveHighlightRange', 'autoHighlight', 'highlightUp', 'layoutScheduled',
+  'moving', 'flicking', 'dragging', 'inRequest', 'delegateValidated',
+  'inRefill', 'timer', 'lastPosTime', 'lastPos', 'dragMargin',
+  'deceleration', 'maximumFlickVelocity', 'flickDuration', 'pathItems',
+  'requestedIndex', 'cacheSize', 'requestedCacheSize', 'requestedZ', 'items',
+  'itemCache', 'modelVariant', 'moveReason', 'movementDirection',
+  'moveDirection', 'attType', 'highlightComponent', 'highlightItem',
+  'highlightPosition', 'highlightRangeStart', 'highlightRangeEnd',
+  'highlightRangeMode', 'highlightMoveDuration', 'modelCount', 'snapMode';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -161,12 +177,613 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathViewPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  path = Field()
+  currentIndex = Field()
+  currentItemOffset = Field()
+  startPc = Field()
+  startPoint = Field()
+  startPos = Field()
+  offset = Field()
+  offsetAdj = Field()
+  mappedRange = Field()
+  mappedCache = Field()
+  stealMouse = Field()
+  ownModel = Field()
+  interactive = Field()
+  haveHighlightRange = Field()
+  autoHighlight = Field()
+  highlightUp = Field()
+  layoutScheduled = Field()
+  moving = Field()
+  flicking = Field()
+  dragging = Field()
+  inRequest = Field()
+  delegateValidated = Field()
+  inRefill = Field()
+  timer = Field()
+  lastPosTime = Field()
+  lastPos = Field()
+  dragMargin = Field()
+  deceleration = Field()
+  maximumFlickVelocity = Field()
+  flickDuration = Field()
+  pathItems = Field()
+  requestedIndex = Field()
+  cacheSize = Field()
+  requestedCacheSize = Field()
+  requestedZ = Field()
+  items = Field()
+  itemCache = Field()
+  modelVariant = Field()
+  moveReason = Field()
+  movementDirection = Field()
+  moveDirection = Field()
+  attType = Field()
+  highlightComponent = Field()
+  highlightItem = Field()
+  highlightPosition = Field()
+  highlightRangeStart = Field()
+  highlightRangeEnd = Field()
+  highlightRangeMode = Field()
+  highlightMoveDuration = Field()
+  modelCount = Field()
+  snapMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @path.GET
+  def _getPath(self) -> Optional[QQuickPath]:
+    """
+    Reads Qt's data member 'QQuickPath * QQuickPathViewPrivate::path'.
+    """
+    #  reads the data member QQuickPath * QQuickPathViewPrivate::path
+    address = self.uglySide.call('ritual_get_21QQuickPathViewPrivate4path')
+    from . import QQuickPath
+    return QQuickPath._cuteAt(address)
+
+  @currentIndex.GET
+  def _getCurrentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickPathViewPrivate::currentIndex'.
+    """
+    #  reads the data member int QQuickPathViewPrivate::currentIndex
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate12currentIndex',
+    )
+
+  @currentItemOffset.GET
+  def _getCurrentItemOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathViewPrivate::currentItemOffset'.
+    """
+    #  reads the data member qreal QQuickPathViewPrivate::currentItemOffset
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate17currentItemOffset',
+    )
+
+  @startPc.GET
+  def _getStartPc(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathViewPrivate::startPc'.
+    """
+    #  reads the data member qreal QQuickPathViewPrivate::startPc
+    return self.uglySide.call('ritual_get_21QQuickPathViewPrivate7startPc')
+
+  @startPoint.GET
+  def _getStartPoint(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickPathViewPrivate::startPoint' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPathViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuickPathViewPrivate::startPoint
+    address = self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate10startPoint',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @startPos.GET
+  def _getStartPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickPathViewPrivate::startPos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPathViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuickPathViewPrivate::startPos
+    address = self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate8startPos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @offset.GET
+  def _getOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathViewPrivate::offset'.
+    """
+    #  reads the data member qreal QQuickPathViewPrivate::offset
+    return self.uglySide.call('ritual_get_21QQuickPathViewPrivate6offset')
+
+  @offsetAdj.GET
+  def _getOffsetAdj(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathViewPrivate::offsetAdj'.
+    """
+    #  reads the data member qreal QQuickPathViewPrivate::offsetAdj
+    return self.uglySide.call('ritual_get_21QQuickPathViewPrivate9offsetAdj')
+
+  @mappedRange.GET
+  def _getMappedRange(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathViewPrivate::mappedRange'.
+    """
+    #  reads the data member qreal QQuickPathViewPrivate::mappedRange
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate11mappedRange',
+    )
+
+  @mappedCache.GET
+  def _getMappedCache(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathViewPrivate::mappedCache'.
+    """
+    #  reads the data member qreal QQuickPathViewPrivate::mappedCache
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate11mappedCache',
+    )
+
+  @stealMouse.GET
+  def _getStealMouse(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewPrivate::stealMouse'.
+    """
+    #  reads the data member bool QQuickPathViewPrivate::stealMouse
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate10stealMouse',
+    )
+
+  @ownModel.GET
+  def _getOwnModel(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewPrivate::ownModel'.
+    """
+    #  reads the data member bool QQuickPathViewPrivate::ownModel
+    return self.uglySide.call('ritual_get_21QQuickPathViewPrivate8ownModel')
+
+  @interactive.GET
+  def _getInteractive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewPrivate::interactive'.
+    """
+    #  reads the data member bool QQuickPathViewPrivate::interactive
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate11interactive',
+    )
+
+  @haveHighlightRange.GET
+  def _getHaveHighlightRange(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewPrivate::haveHighlightRange'.
+    """
+    #  reads the data member bool QQuickPathViewPrivate::haveHighlightRange
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate18haveHighlightRange',
+    )
+
+  @autoHighlight.GET
+  def _getAutoHighlight(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewPrivate::autoHighlight'.
+    """
+    #  reads the data member bool QQuickPathViewPrivate::autoHighlight
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate13autoHighlight',
+    )
+
+  @highlightUp.GET
+  def _getHighlightUp(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewPrivate::highlightUp'.
+    """
+    #  reads the data member bool QQuickPathViewPrivate::highlightUp
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate11highlightUp',
+    )
+
+  @layoutScheduled.GET
+  def _getLayoutScheduled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewPrivate::layoutScheduled'.
+    """
+    #  reads the data member bool QQuickPathViewPrivate::layoutScheduled
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate15layoutScheduled',
+    )
+
+  @moving.GET
+  def _getMoving(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewPrivate::moving'.
+    """
+    #  reads the data member bool QQuickPathViewPrivate::moving
+    return self.uglySide.call('ritual_get_21QQuickPathViewPrivate6moving')
+
+  @flicking.GET
+  def _getFlicking(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewPrivate::flicking'.
+    """
+    #  reads the data member bool QQuickPathViewPrivate::flicking
+    return self.uglySide.call('ritual_get_21QQuickPathViewPrivate8flicking')
+
+  @dragging.GET
+  def _getDragging(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewPrivate::dragging'.
+    """
+    #  reads the data member bool QQuickPathViewPrivate::dragging
+    return self.uglySide.call('ritual_get_21QQuickPathViewPrivate8dragging')
+
+  @inRequest.GET
+  def _getInRequest(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewPrivate::inRequest'.
+    """
+    #  reads the data member bool QQuickPathViewPrivate::inRequest
+    return self.uglySide.call('ritual_get_21QQuickPathViewPrivate9inRequest')
+
+  @delegateValidated.GET
+  def _getDelegateValidated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewPrivate::delegateValidated'.
+    """
+    #  reads the data member bool QQuickPathViewPrivate::delegateValidated
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate17delegateValidated',
+    )
+
+  @inRefill.GET
+  def _getInRefill(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewPrivate::inRefill'.
+    """
+    #  reads the data member bool QQuickPathViewPrivate::inRefill
+    return self.uglySide.call('ritual_get_21QQuickPathViewPrivate8inRefill')
+
+  @timer.GET
+  def _getTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QQuickPathViewPrivate::timer' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPathViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QElapsedTimer QQuickPathViewPrivate::timer
+    address = self.uglySide.call('ritual_get_21QQuickPathViewPrivate5timer')
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @lastPosTime.GET
+  def _getLastPosTime(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QQuickPathViewPrivate::lastPosTime'.
+    """
+    #  reads the data member qint64 QQuickPathViewPrivate::lastPosTime
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate11lastPosTime',
+    )
+
+  @lastPos.GET
+  def _getLastPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickPathViewPrivate::lastPos' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickPathViewPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QPointF QQuickPathViewPrivate::lastPos
+    address = self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate7lastPos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @dragMargin.GET
+  def _getDragMargin(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathViewPrivate::dragMargin'.
+    """
+    #  reads the data member qreal QQuickPathViewPrivate::dragMargin
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate10dragMargin',
+    )
+
+  @deceleration.GET
+  def _getDeceleration(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathViewPrivate::deceleration'.
+    """
+    #  reads the data member qreal QQuickPathViewPrivate::deceleration
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate12deceleration',
+    )
+
+  @maximumFlickVelocity.GET
+  def _getMaximumFlickVelocity(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickPathViewPrivate::maximumFlickVelocity'.
+    """
+    #  reads the data member qreal
+    #      QQuickPathViewPrivate::maximumFlickVelocity
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate20maximumFlickVelocity',
+    )
+
+  @flickDuration.GET
+  def _getFlickDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickPathViewPrivate::flickDuration'.
+    """
+    #  reads the data member int QQuickPathViewPrivate::flickDuration
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate13flickDuration',
+    )
+
+  @pathItems.GET
+  def _getPathItems(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickPathViewPrivate::pathItems'.
+    """
+    #  reads the data member int QQuickPathViewPrivate::pathItems
+    return self.uglySide.call('ritual_get_21QQuickPathViewPrivate9pathItems')
+
+  @requestedIndex.GET
+  def _getRequestedIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickPathViewPrivate::requestedIndex'.
+    """
+    #  reads the data member int QQuickPathViewPrivate::requestedIndex
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate14requestedIndex',
+    )
+
+  @cacheSize.GET
+  def _getCacheSize(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickPathViewPrivate::cacheSize'.
+    """
+    #  reads the data member int QQuickPathViewPrivate::cacheSize
+    return self.uglySide.call('ritual_get_21QQuickPathViewPrivate9cacheSize')
+
+  @requestedCacheSize.GET
+  def _getRequestedCacheSize(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickPathViewPrivate::requestedCacheSize'.
+    """
+    #  reads the data member int QQuickPathViewPrivate::requestedCacheSize
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate18requestedCacheSize',
+    )
+
+  @requestedZ.GET
+  def _getRequestedZ(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathViewPrivate::requestedZ'.
+    """
+    #  reads the data member qreal QQuickPathViewPrivate::requestedZ
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate10requestedZ',
+    )
+
+  @items.GET
+  def _getItems(self) -> QList[QQuickItem]:
+    """
+    Reads Qt's data member 'QList<QQuickItem *> QQuickPathViewPrivate::items'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPathViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QQuickItem *> QQuickPathViewPrivate::items
+    address = self.uglySide.call('ritual_get_21QQuickPathViewPrivate5items')
+    from . import QQuickItem
+    return QList[QQuickItem]._cuteInside(address, self)
+
+  @itemCache.GET
+  def _getItemCache(self) -> QList[QQuickItem]:
+    """
+    Reads Qt's data member 'QList<QQuickItem *>
+    QQuickPathViewPrivate::itemCache' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickPathViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickItem *>
+    #      QQuickPathViewPrivate::itemCache
+    address = self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate9itemCache',
+    )
+    from . import QQuickItem
+    return QList[QQuickItem]._cuteInside(address, self)
+
+  @modelVariant.GET
+  def _getModelVariant(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQuickPathViewPrivate::modelVariant' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPathViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariant QQuickPathViewPrivate::modelVariant
+    address = self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate12modelVariant',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @moveReason.GET
+  def _getMoveReason(self) -> MovementReason:
+    """
+    Reads Qt's data member 'QQuickPathViewPrivate::MovementReason
+    QQuickPathViewPrivate::moveReason'.
+    """
+    #  reads the data member MovementReason QQuickPathViewPrivate::moveReason
+    return QQuickPathViewPrivate.MovementReason(self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate10moveReason',
+    ))
+
+  @movementDirection.GET
+  def _getMovementDirection(self) -> QQuickPathView.MovementDirection:
+    """
+    Reads Qt's data member 'QQuickPathView::MovementDirection
+    QQuickPathViewPrivate::movementDirection'.
+    """
+    #  reads the data member QQuickPathView::MovementDirection
+    #      QQuickPathViewPrivate::movementDirection
+    return QQuickPathView.MovementDirection(self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate17movementDirection',
+    ))
+
+  @moveDirection.GET
+  def _getMoveDirection(self) -> QQuickPathView.MovementDirection:
+    """
+    Reads Qt's data member 'QQuickPathView::MovementDirection
+    QQuickPathViewPrivate::moveDirection'.
+    """
+    #  reads the data member QQuickPathView::MovementDirection
+    #      QQuickPathViewPrivate::moveDirection
+    return QQuickPathView.MovementDirection(self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate13moveDirection',
+    ))
+
+  @attType.GET
+  def _getAttType(self) -> Optional[QQmlOpenMetaObjectType]:
+    """
+    Reads Qt's data member 'QQmlOpenMetaObjectType *
+    QQuickPathViewPrivate::attType'.
+    """
+    #  reads the data member QQmlOpenMetaObjectType *
+    #      QQuickPathViewPrivate::attType
+    address = self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate7attType',
+    )
+    from ..QtQml import QQmlOpenMetaObjectType
+    return QQmlOpenMetaObjectType._cuteAt(address)
+
+  @highlightComponent.GET
+  def _getHighlightComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQuickPathViewPrivate::highlightComponent'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQuickPathViewPrivate::highlightComponent
+    address = self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate18highlightComponent',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @highlightItem.GET
+  def _getHighlightItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickPathViewPrivate::highlightItem'.
+    """
+    #  reads the data member QQuickItem *
+    #      QQuickPathViewPrivate::highlightItem
+    address = self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate13highlightItem',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @highlightPosition.GET
+  def _getHighlightPosition(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathViewPrivate::highlightPosition'.
+    """
+    #  reads the data member qreal QQuickPathViewPrivate::highlightPosition
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate17highlightPosition',
+    )
+
+  @highlightRangeStart.GET
+  def _getHighlightRangeStart(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickPathViewPrivate::highlightRangeStart'.
+    """
+    #  reads the data member qreal QQuickPathViewPrivate::highlightRangeStart
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate19highlightRangeStart',
+    )
+
+  @highlightRangeEnd.GET
+  def _getHighlightRangeEnd(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathViewPrivate::highlightRangeEnd'.
+    """
+    #  reads the data member qreal QQuickPathViewPrivate::highlightRangeEnd
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate17highlightRangeEnd',
+    )
+
+  @highlightRangeMode.GET
+  def _getHighlightRangeMode(self) -> QQuickPathView.HighlightRangeMode:
+    """
+    Reads Qt's data member 'QQuickPathView::HighlightRangeMode
+    QQuickPathViewPrivate::highlightRangeMode'.
+    """
+    #  reads the data member QQuickPathView::HighlightRangeMode
+    #      QQuickPathViewPrivate::highlightRangeMode
+    return QQuickPathView.HighlightRangeMode(self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate18highlightRangeMode',
+    ))
+
+  @highlightMoveDuration.GET
+  def _getHighlightMoveDuration(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickPathViewPrivate::highlightMoveDuration'.
+    """
+    #  reads the data member int QQuickPathViewPrivate::highlightMoveDuration
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate21highlightMoveDuration',
+    )
+
+  @modelCount.GET
+  def _getModelCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickPathViewPrivate::modelCount'.
+    """
+    #  reads the data member int QQuickPathViewPrivate::modelCount
+    return self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate10modelCount',
+    )
+
+  @snapMode.GET
+  def _getSnapMode(self) -> QQuickPathView.SnapMode:
+    """
+    Reads Qt's data member 'QQuickPathView::SnapMode
+    QQuickPathViewPrivate::snapMode'.
+    """
+    #  reads the data member QQuickPathView::SnapMode
+    #      QQuickPathViewPrivate::snapMode
+    return QQuickPathView.SnapMode(self.uglySide.call(
+        'ritual_get_21QQuickPathViewPrivate8snapMode',
+    ))
 
   @overload(float)
   def positionOfIndex(self, index: float) -> float:
@@ -298,6 +915,709 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @path.SET
+  def _setPath(self, value: QQuickPath) -> None:
+    """
+    Writes Qt's data member 'QQuickPath * QQuickPathViewPrivate::path'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickPath
+    if not isinstance(value, (QQuickPath, NoneType)):
+      raise TypeException('path', value, QQuickPath, NoneType)
+    #  writes the data member QQuickPath * QQuickPathViewPrivate::path
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate4path', self._addressOf(value),
+    )
+
+  @currentIndex.SET
+  def _setCurrentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickPathViewPrivate::currentIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentIndex', value, int)
+    #  writes the data member int QQuickPathViewPrivate::currentIndex
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate12currentIndex', value,
+    )
+
+  @currentItemOffset.SET
+  def _setCurrentItemOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathViewPrivate::currentItemOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('currentItemOffset', value, int, float)
+    #  writes the data member qreal QQuickPathViewPrivate::currentItemOffset
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate17currentItemOffset', value,
+    )
+
+  @startPc.SET
+  def _setStartPc(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathViewPrivate::startPc'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('startPc', value, int, float)
+    #  writes the data member qreal QQuickPathViewPrivate::startPc
+    self.uglySide.call('ritual_set_21QQuickPathViewPrivate7startPc', value)
+
+  @startPoint.SET
+  def _setStartPoint(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickPathViewPrivate::startPoint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('startPoint', value, QPointF)
+    #  writes the data member QPointF QQuickPathViewPrivate::startPoint
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate10startPoint',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @startPos.SET
+  def _setStartPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickPathViewPrivate::startPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('startPos', value, QPointF)
+    #  writes the data member QPointF QQuickPathViewPrivate::startPos
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate8startPos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @offset.SET
+  def _setOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathViewPrivate::offset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('offset', value, int, float)
+    #  writes the data member qreal QQuickPathViewPrivate::offset
+    self.uglySide.call('ritual_set_21QQuickPathViewPrivate6offset', value)
+
+  @offsetAdj.SET
+  def _setOffsetAdj(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathViewPrivate::offsetAdj'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('offsetAdj', value, int, float)
+    #  writes the data member qreal QQuickPathViewPrivate::offsetAdj
+    self.uglySide.call('ritual_set_21QQuickPathViewPrivate9offsetAdj', value)
+
+  @mappedRange.SET
+  def _setMappedRange(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathViewPrivate::mappedRange'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('mappedRange', value, int, float)
+    #  writes the data member qreal QQuickPathViewPrivate::mappedRange
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate11mappedRange', value,
+    )
+
+  @mappedCache.SET
+  def _setMappedCache(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathViewPrivate::mappedCache'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('mappedCache', value, int, float)
+    #  writes the data member qreal QQuickPathViewPrivate::mappedCache
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate11mappedCache', value,
+    )
+
+  @stealMouse.SET
+  def _setStealMouse(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewPrivate::stealMouse'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('stealMouse', value, bool)
+    #  writes the data member bool QQuickPathViewPrivate::stealMouse
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate10stealMouse', value,
+    )
+
+  @ownModel.SET
+  def _setOwnModel(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewPrivate::ownModel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ownModel', value, bool)
+    #  writes the data member bool QQuickPathViewPrivate::ownModel
+    self.uglySide.call('ritual_set_21QQuickPathViewPrivate8ownModel', value)
+
+  @interactive.SET
+  def _setInteractive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewPrivate::interactive'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('interactive', value, bool)
+    #  writes the data member bool QQuickPathViewPrivate::interactive
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate11interactive', value,
+    )
+
+  @haveHighlightRange.SET
+  def _setHaveHighlightRange(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewPrivate::haveHighlightRange'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('haveHighlightRange', value, bool)
+    #  writes the data member bool QQuickPathViewPrivate::haveHighlightRange
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate18haveHighlightRange', value,
+    )
+
+  @autoHighlight.SET
+  def _setAutoHighlight(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewPrivate::autoHighlight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoHighlight', value, bool)
+    #  writes the data member bool QQuickPathViewPrivate::autoHighlight
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate13autoHighlight', value,
+    )
+
+  @highlightUp.SET
+  def _setHighlightUp(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewPrivate::highlightUp'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('highlightUp', value, bool)
+    #  writes the data member bool QQuickPathViewPrivate::highlightUp
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate11highlightUp', value,
+    )
+
+  @layoutScheduled.SET
+  def _setLayoutScheduled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewPrivate::layoutScheduled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('layoutScheduled', value, bool)
+    #  writes the data member bool QQuickPathViewPrivate::layoutScheduled
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate15layoutScheduled', value,
+    )
+
+  @moving.SET
+  def _setMoving(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewPrivate::moving'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('moving', value, bool)
+    #  writes the data member bool QQuickPathViewPrivate::moving
+    self.uglySide.call('ritual_set_21QQuickPathViewPrivate6moving', value)
+
+  @flicking.SET
+  def _setFlicking(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewPrivate::flicking'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('flicking', value, bool)
+    #  writes the data member bool QQuickPathViewPrivate::flicking
+    self.uglySide.call('ritual_set_21QQuickPathViewPrivate8flicking', value)
+
+  @dragging.SET
+  def _setDragging(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewPrivate::dragging'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('dragging', value, bool)
+    #  writes the data member bool QQuickPathViewPrivate::dragging
+    self.uglySide.call('ritual_set_21QQuickPathViewPrivate8dragging', value)
+
+  @inRequest.SET
+  def _setInRequest(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewPrivate::inRequest'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inRequest', value, bool)
+    #  writes the data member bool QQuickPathViewPrivate::inRequest
+    self.uglySide.call('ritual_set_21QQuickPathViewPrivate9inRequest', value)
+
+  @delegateValidated.SET
+  def _setDelegateValidated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewPrivate::delegateValidated'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('delegateValidated', value, bool)
+    #  writes the data member bool QQuickPathViewPrivate::delegateValidated
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate17delegateValidated', value,
+    )
+
+  @inRefill.SET
+  def _setInRefill(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewPrivate::inRefill'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inRefill', value, bool)
+    #  writes the data member bool QQuickPathViewPrivate::inRefill
+    self.uglySide.call('ritual_set_21QQuickPathViewPrivate8inRefill', value)
+
+  @timer.SET
+  def _setTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer QQuickPathViewPrivate::timer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('timer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QQuickPathViewPrivate::timer
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate5timer', self._valueOf(value),
+    )
+
+  @lastPosTime.SET
+  def _setLastPosTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QQuickPathViewPrivate::lastPosTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastPosTime', value, int)
+    #  writes the data member qint64 QQuickPathViewPrivate::lastPosTime
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate11lastPosTime', value,
+    )
+
+  @lastPos.SET
+  def _setLastPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickPathViewPrivate::lastPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('lastPos', value, QPointF)
+    #  writes the data member QPointF QQuickPathViewPrivate::lastPos
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate7lastPos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @dragMargin.SET
+  def _setDragMargin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathViewPrivate::dragMargin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('dragMargin', value, int, float)
+    #  writes the data member qreal QQuickPathViewPrivate::dragMargin
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate10dragMargin', value,
+    )
+
+  @deceleration.SET
+  def _setDeceleration(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathViewPrivate::deceleration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('deceleration', value, int, float)
+    #  writes the data member qreal QQuickPathViewPrivate::deceleration
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate12deceleration', value,
+    )
+
+  @maximumFlickVelocity.SET
+  def _setMaximumFlickVelocity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickPathViewPrivate::maximumFlickVelocity'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('maximumFlickVelocity', value, int, float)
+    #  writes the data member qreal
+    #      QQuickPathViewPrivate::maximumFlickVelocity
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate20maximumFlickVelocity', value,
+    )
+
+  @flickDuration.SET
+  def _setFlickDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickPathViewPrivate::flickDuration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flickDuration', value, int)
+    #  writes the data member int QQuickPathViewPrivate::flickDuration
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate13flickDuration', value,
+    )
+
+  @pathItems.SET
+  def _setPathItems(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickPathViewPrivate::pathItems'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pathItems', value, int)
+    #  writes the data member int QQuickPathViewPrivate::pathItems
+    self.uglySide.call('ritual_set_21QQuickPathViewPrivate9pathItems', value)
+
+  @requestedIndex.SET
+  def _setRequestedIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickPathViewPrivate::requestedIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('requestedIndex', value, int)
+    #  writes the data member int QQuickPathViewPrivate::requestedIndex
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate14requestedIndex', value,
+    )
+
+  @cacheSize.SET
+  def _setCacheSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickPathViewPrivate::cacheSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cacheSize', value, int)
+    #  writes the data member int QQuickPathViewPrivate::cacheSize
+    self.uglySide.call('ritual_set_21QQuickPathViewPrivate9cacheSize', value)
+
+  @requestedCacheSize.SET
+  def _setRequestedCacheSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickPathViewPrivate::requestedCacheSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('requestedCacheSize', value, int)
+    #  writes the data member int QQuickPathViewPrivate::requestedCacheSize
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate18requestedCacheSize', value,
+    )
+
+  @requestedZ.SET
+  def _setRequestedZ(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathViewPrivate::requestedZ'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('requestedZ', value, int, float)
+    #  writes the data member qreal QQuickPathViewPrivate::requestedZ
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate10requestedZ', value,
+    )
+
+  @items.SET
+  def _setItems(self, value: QList[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickItem *>
+    QQuickPathViewPrivate::items'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickItem](value)
+    if not isinstance(value, QList[QQuickItem]):
+      raise TypeException('items', value, QList[QQuickItem])
+    #  writes the data member QList<QQuickItem *>
+    #      QQuickPathViewPrivate::items
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate5items', self._valueOf(value),
+    )
+
+  @itemCache.SET
+  def _setItemCache(self, value: QList[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickItem *>
+    QQuickPathViewPrivate::itemCache'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickItem](value)
+    if not isinstance(value, QList[QQuickItem]):
+      raise TypeException('itemCache', value, QList[QQuickItem])
+    #  writes the data member QList<QQuickItem *>
+    #      QQuickPathViewPrivate::itemCache
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate9itemCache', self._valueOf(value),
+    )
+
+  @modelVariant.SET
+  def _setModelVariant(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QQuickPathViewPrivate::modelVariant'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('modelVariant', value, QVariant)
+    #  writes the data member QVariant QQuickPathViewPrivate::modelVariant
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate12modelVariant',
+        self._valueOf(value),
+    )
+
+  @moveReason.SET
+  def _setMoveReason(self, value: MovementReason) -> None:
+    """
+    Writes Qt's data member 'QQuickPathViewPrivate::MovementReason
+    QQuickPathViewPrivate::moveReason'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickPathViewPrivate.MovementReason):
+      raise TypeException(
+          'moveReason', value, QQuickPathViewPrivate.MovementReason)
+    #  writes the data member MovementReason
+    #      QQuickPathViewPrivate::moveReason
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate10moveReason', value.value,
+    )
+
+  @movementDirection.SET
+  def _setMovementDirection(
+      self,
+      value: QQuickPathView.MovementDirection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickPathView::MovementDirection
+    QQuickPathViewPrivate::movementDirection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickPathView.MovementDirection):
+      raise TypeException(
+          'movementDirection', value, QQuickPathView.MovementDirection)
+    #  writes the data member QQuickPathView::MovementDirection
+    #      QQuickPathViewPrivate::movementDirection
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate17movementDirection', value.value,
+    )
+
+  @moveDirection.SET
+  def _setMoveDirection(
+      self,
+      value: QQuickPathView.MovementDirection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickPathView::MovementDirection
+    QQuickPathViewPrivate::moveDirection'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickPathView.MovementDirection):
+      raise TypeException(
+          'moveDirection', value, QQuickPathView.MovementDirection)
+    #  writes the data member QQuickPathView::MovementDirection
+    #      QQuickPathViewPrivate::moveDirection
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate13moveDirection', value.value,
+    )
+
+  @attType.SET
+  def _setAttType(self, value: QQmlOpenMetaObjectType) -> None:
+    """
+    Writes Qt's data member 'QQmlOpenMetaObjectType *
+    QQuickPathViewPrivate::attType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlOpenMetaObjectType
+    if not isinstance(value, (QQmlOpenMetaObjectType, NoneType)):
+      raise TypeException('attType', value, QQmlOpenMetaObjectType, NoneType)
+    #  writes the data member QQmlOpenMetaObjectType *
+    #      QQuickPathViewPrivate::attType
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate7attType', self._addressOf(value),
+    )
+
+  @highlightComponent.SET
+  def _setHighlightComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQuickPathViewPrivate::highlightComponent'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'highlightComponent', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQuickPathViewPrivate::highlightComponent
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate18highlightComponent',
+        self._addressOf(value),
+    )
+
+  @highlightItem.SET
+  def _setHighlightItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickPathViewPrivate::highlightItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('highlightItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickPathViewPrivate::highlightItem
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate13highlightItem',
+        self._addressOf(value),
+    )
+
+  @highlightPosition.SET
+  def _setHighlightPosition(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathViewPrivate::highlightPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('highlightPosition', value, int, float)
+    #  writes the data member qreal QQuickPathViewPrivate::highlightPosition
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate17highlightPosition', value,
+    )
+
+  @highlightRangeStart.SET
+  def _setHighlightRangeStart(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickPathViewPrivate::highlightRangeStart'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('highlightRangeStart', value, int, float)
+    #  writes the data member qreal
+    #      QQuickPathViewPrivate::highlightRangeStart
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate19highlightRangeStart', value,
+    )
+
+  @highlightRangeEnd.SET
+  def _setHighlightRangeEnd(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathViewPrivate::highlightRangeEnd'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('highlightRangeEnd', value, int, float)
+    #  writes the data member qreal QQuickPathViewPrivate::highlightRangeEnd
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate17highlightRangeEnd', value,
+    )
+
+  @highlightRangeMode.SET
+  def _setHighlightRangeMode(
+      self,
+      value: QQuickPathView.HighlightRangeMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickPathView::HighlightRangeMode
+    QQuickPathViewPrivate::highlightRangeMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickPathView.HighlightRangeMode):
+      raise TypeException(
+          'highlightRangeMode', value, QQuickPathView.HighlightRangeMode)
+    #  writes the data member QQuickPathView::HighlightRangeMode
+    #      QQuickPathViewPrivate::highlightRangeMode
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate18highlightRangeMode',
+        value.value,
+    )
+
+  @highlightMoveDuration.SET
+  def _setHighlightMoveDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickPathViewPrivate::highlightMoveDuration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('highlightMoveDuration', value, int)
+    #  writes the data member int
+    #      QQuickPathViewPrivate::highlightMoveDuration
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate21highlightMoveDuration', value,
+    )
+
+  @modelCount.SET
+  def _setModelCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickPathViewPrivate::modelCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('modelCount', value, int)
+    #  writes the data member int QQuickPathViewPrivate::modelCount
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate10modelCount', value,
+    )
+
+  @snapMode.SET
+  def _setSnapMode(self, value: QQuickPathView.SnapMode) -> None:
+    """
+    Writes Qt's data member 'QQuickPathView::SnapMode
+    QQuickPathViewPrivate::snapMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickPathView.SnapMode):
+      raise TypeException('snapMode', value, QQuickPathView.SnapMode)
+    #  writes the data member QQuickPathView::SnapMode
+    #      QQuickPathViewPrivate::snapMode
+    self.uglySide.call(
+        'ritual_set_21QQuickPathViewPrivate8snapMode', value.value,
+    )
+
   @overload(float)
   def setOffset(self, offset: float) -> None:
     """
@@ -414,7 +1734,6 @@ class QQuickPathViewPrivate(QQuickItemPrivate):
     """
     #  QQuickPathView *QQuickPathViewPrivate::q_func()
     address = self.uglySide.call('ritual_ZN21QQuickPathViewPrivate6q_funcEv')
-    from . import QQuickPathView
     return QQuickPathView._cuteAt(address)
 
   def init(self) -> None:

@@ -20,3 +20,21 @@ void ritual_ZN24QDirectionalLightForeignD1Ev(
     QDirectionalLightForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDirectionalLightForeign::QDirectionalLightForeign()
+extern "C" Q_DECL_EXPORT
+QDirectionalLightForeign *ritual_ZN24QDirectionalLightForeignC1Ev() {
+  return new QDirectionalLightForeign();
+}
+
+//  QDirectionalLightForeign::QDirectionalLightForeign(const
+//      QDirectionalLightForeign &other)
+extern "C" Q_DECL_EXPORT
+QDirectionalLightForeign *ritual_ZN24QDirectionalLightForeignC1ERKS_(
+    const QDirectionalLightForeign *other) {
+  return new QDirectionalLightForeign(*other);
+}

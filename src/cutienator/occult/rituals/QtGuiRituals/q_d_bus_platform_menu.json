@@ -110,6 +110,34 @@
     ],
     "ritual_own_ZNK17QDBusPlatformMenu14menuItemForTagEy": [
       "address", "address", "unsigned long long"
+    ],
+    "ritual_get_17QDBusPlatformMenu6m_text": ["text", "address"],
+    "ritual_set_17QDBusPlatformMenu6m_text": ["nothing", "address", "text"],
+    "ritual_get_17QDBusPlatformMenu6m_icon": ["address", "address"],
+    "ritual_set_17QDBusPlatformMenu6m_icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDBusPlatformMenu11m_isEnabled": ["bool", "address"],
+    "ritual_set_17QDBusPlatformMenu11m_isEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QDBusPlatformMenu11m_isVisible": ["bool", "address"],
+    "ritual_set_17QDBusPlatformMenu11m_isVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QDBusPlatformMenu10m_revision": ["unsigned int", "address"],
+    "ritual_set_17QDBusPlatformMenu10m_revision": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QDBusPlatformMenu7m_items": ["address", "address"],
+    "ritual_set_17QDBusPlatformMenu7m_items": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDBusPlatformMenu20m_containingMenuItem": [
+      "address", "address"
+    ],
+    "ritual_set_17QDBusPlatformMenu20m_containingMenuItem": [
+      "nothing", "address", "address"
     ]
   }
 }

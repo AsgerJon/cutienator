@@ -35,3 +35,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QSSGBindBufferD1Ev(QSSGBindBuffer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray QSSGBindBuffer::m_bufferName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_14QSSGBindBuffer12m_bufferName(QSSGBindBuffer *self) {
+  return &self->m_bufferName;
+}
+
+//  writes the data member QByteArray QSSGBindBuffer::m_bufferName
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGBindBuffer12m_bufferName(
+    QSSGBindBuffer *self,
+    const QByteArray *value) {
+  self->m_bufferName = *value;
+}

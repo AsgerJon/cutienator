@@ -229,6 +229,84 @@
     ],
     "ritual_drop_QQuick3DParticleSpriteParticle__QQmlListProperty_QQuick3DAbstractLight": [
       "nothing", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle20m_spriteParticleData": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle20m_spriteParticleData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle18m_nextEmitterIndex": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle18m_nextEmitterIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle14m_featureLevel": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle14m_featureLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle18n_noPerEmitterData": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle18n_noPerEmitterData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle11m_blendMode": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle11m_blendMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle8m_sprite": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle8m_sprite": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle12m_colorTable": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle12m_colorTable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle15m_particleScale": [
+      "float", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle15m_particleScale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle11m_billboard": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle11m_billboard": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle21m_useAnimatedParticle": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle21m_useAnimatedParticle": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle8m_lights": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle8m_lights": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle8m_offset": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle8m_offset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteParticle18m_castsReflections": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteParticle18m_castsReflections": [
+      "nothing", "address", "bool"
     ]
   }
 }

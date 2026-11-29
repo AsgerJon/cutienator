@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,6 +42,9 @@ class DebuggerStatement(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::DebuggerStatement that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::DebuggerStatement that Python can
+  read are attributes, 2 in all: 'debuggerToken', 'semicolonToken'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,12 +98,51 @@ class DebuggerStatement(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::DebuggerStatement, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  debuggerToken = Field()
+  semicolonToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @debuggerToken.GET
+  def _getDebuggerToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DebuggerStatement::debuggerToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::DebuggerStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::DebuggerStatement::debuggerToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17DebuggerStatement13debuggerToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @semicolonToken.GET
+  def _getSemicolonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DebuggerStatement::semicolonToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::DebuggerStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::DebuggerStatement::semicolonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17DebuggerStatement14semicolonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -154,6 +198,38 @@ class DebuggerStatement(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @debuggerToken.SET
+  def _setDebuggerToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DebuggerStatement::debuggerToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('debuggerToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::DebuggerStatement::debuggerToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17DebuggerStatement13debuggerToken',
+        self._valueOf(value),
+    )
+
+  @semicolonToken.SET
+  def _setSemicolonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::DebuggerStatement::semicolonToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('semicolonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::DebuggerStatement::semicolonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17DebuggerStatement14semicolonToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

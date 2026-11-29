@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -23,6 +26,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QMediaRecorder
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QMediaRecorderPrivate(CuteMixin, metaclass=MetaCute):
@@ -39,8 +46,11 @@ class QMediaRecorderPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QMediaRecorderPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func',
-  'msgFailedStartRecording'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'msgFailedStartRecording'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QMediaRecorderPrivate that Python can
+  read are attributes, 7 in all: 'captureSession', 'control',
+  'initErrorMessage', 'autoStop', 'settingsChanged', 'encoderSettings',
+  'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,6 +116,18 @@ class QMediaRecorderPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMediaRecorderPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  captureSession = Field()
+  control = Field()
+  initErrorMessage = Field()
+  autoStop = Field()
+  settingsChanged = Field()
+  encoderSettings = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
@@ -113,9 +135,194 @@ class QMediaRecorderPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @captureSession.GET
+  def _getCaptureSession(self) -> Optional[QMediaCaptureSession]:
+    """
+    Reads Qt's data member 'QMediaCaptureSession *
+    QMediaRecorderPrivate::captureSession'.
+    """
+    #  reads the data member QMediaCaptureSession *
+    #      QMediaRecorderPrivate::captureSession
+    address = self.uglySide.call(
+        'ritual_get_21QMediaRecorderPrivate14captureSession',
+    )
+    from . import QMediaCaptureSession
+    return QMediaCaptureSession._cuteAt(address)
+
+  @control.GET
+  def _getControl(self) -> Optional[QPlatformMediaRecorder]:
+    """
+    Reads Qt's data member 'QPlatformMediaRecorder *
+    QMediaRecorderPrivate::control'.
+    """
+    #  reads the data member QPlatformMediaRecorder *
+    #      QMediaRecorderPrivate::control
+    address = self.uglySide.call(
+        'ritual_get_21QMediaRecorderPrivate7control',
+    )
+    from . import QPlatformMediaRecorder
+    return QPlatformMediaRecorder._cuteAt(address)
+
+  @initErrorMessage.GET
+  def _getInitErrorMessage(self) -> str:
+    """
+    Reads Qt's data member 'QString QMediaRecorderPrivate::initErrorMessage'.
+    """
+    #  reads the data member QString QMediaRecorderPrivate::initErrorMessage
+    return self.uglySide.call(
+        'ritual_get_21QMediaRecorderPrivate16initErrorMessage',
+    )
+
+  @autoStop.GET
+  def _getAutoStop(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMediaRecorderPrivate::autoStop'.
+    """
+    #  reads the data member bool QMediaRecorderPrivate::autoStop
+    return self.uglySide.call('ritual_get_21QMediaRecorderPrivate8autoStop')
+
+  @settingsChanged.GET
+  def _getSettingsChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMediaRecorderPrivate::settingsChanged'.
+    """
+    #  reads the data member bool QMediaRecorderPrivate::settingsChanged
+    return self.uglySide.call(
+        'ritual_get_21QMediaRecorderPrivate15settingsChanged',
+    )
+
+  @encoderSettings.GET
+  def _getEncoderSettings(self) -> QMediaEncoderSettings:
+    """
+    Reads Qt's data member 'QMediaEncoderSettings
+    QMediaRecorderPrivate::encoderSettings' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QMediaRecorderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMediaEncoderSettings
+    #      QMediaRecorderPrivate::encoderSettings
+    address = self.uglySide.call(
+        'ritual_get_21QMediaRecorderPrivate15encoderSettings',
+    )
+    from . import QMediaEncoderSettings
+    return QMediaEncoderSettings._cuteInside(address, self)
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QMediaRecorder]:
+    """
+    Reads Qt's data member 'QMediaRecorder * QMediaRecorderPrivate::q_ptr'.
+    """
+    #  reads the data member QMediaRecorder * QMediaRecorderPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_21QMediaRecorderPrivate5q_ptr')
+    from . import QMediaRecorder
+    return QMediaRecorder._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @captureSession.SET
+  def _setCaptureSession(self, value: QMediaCaptureSession) -> None:
+    """
+    Writes Qt's data member 'QMediaCaptureSession *
+    QMediaRecorderPrivate::captureSession'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QMediaCaptureSession
+    if not isinstance(value, (QMediaCaptureSession, NoneType)):
+      raise TypeException(
+          'captureSession', value, QMediaCaptureSession, NoneType)
+    #  writes the data member QMediaCaptureSession *
+    #      QMediaRecorderPrivate::captureSession
+    self.uglySide.call(
+        'ritual_set_21QMediaRecorderPrivate14captureSession',
+        self._addressOf(value),
+    )
+
+  @control.SET
+  def _setControl(self, value: QPlatformMediaRecorder) -> None:
+    """
+    Writes Qt's data member 'QPlatformMediaRecorder *
+    QMediaRecorderPrivate::control'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPlatformMediaRecorder
+    if not isinstance(value, (QPlatformMediaRecorder, NoneType)):
+      raise TypeException('control', value, QPlatformMediaRecorder, NoneType)
+    #  writes the data member QPlatformMediaRecorder *
+    #      QMediaRecorderPrivate::control
+    self.uglySide.call(
+        'ritual_set_21QMediaRecorderPrivate7control', self._addressOf(value),
+    )
+
+  @initErrorMessage.SET
+  def _setInitErrorMessage(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QMediaRecorderPrivate::initErrorMessage'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('initErrorMessage', value, str)
+    #  writes the data member QString QMediaRecorderPrivate::initErrorMessage
+    self.uglySide.call(
+        'ritual_set_21QMediaRecorderPrivate16initErrorMessage', value,
+    )
+
+  @autoStop.SET
+  def _setAutoStop(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMediaRecorderPrivate::autoStop'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoStop', value, bool)
+    #  writes the data member bool QMediaRecorderPrivate::autoStop
+    self.uglySide.call('ritual_set_21QMediaRecorderPrivate8autoStop', value)
+
+  @settingsChanged.SET
+  def _setSettingsChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMediaRecorderPrivate::settingsChanged'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('settingsChanged', value, bool)
+    #  writes the data member bool QMediaRecorderPrivate::settingsChanged
+    self.uglySide.call(
+        'ritual_set_21QMediaRecorderPrivate15settingsChanged', value,
+    )
+
+  @encoderSettings.SET
+  def _setEncoderSettings(self, value: QMediaEncoderSettings) -> None:
+    """
+    Writes Qt's data member 'QMediaEncoderSettings
+    QMediaRecorderPrivate::encoderSettings'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QMediaEncoderSettings
+    if not isinstance(value, QMediaEncoderSettings):
+      raise TypeException('encoderSettings', value, QMediaEncoderSettings)
+    #  writes the data member QMediaEncoderSettings
+    #      QMediaRecorderPrivate::encoderSettings
+    self.uglySide.call(
+        'ritual_set_21QMediaRecorderPrivate15encoderSettings',
+        self._valueOf(value),
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QMediaRecorder) -> None:
+    """
+    Writes Qt's data member 'QMediaRecorder * QMediaRecorderPrivate::q_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMediaRecorder
+    if not isinstance(value, (QMediaRecorder, NoneType)):
+      raise TypeException('q_ptr', value, QMediaRecorder, NoneType)
+    #  writes the data member QMediaRecorder * QMediaRecorderPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_21QMediaRecorderPrivate5q_ptr', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +331,18 @@ class QMediaRecorderPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMediaRecorderPrivate:
+    """
+    Gives a new QMediaRecorderPrivate made by Qt's copy constructor: a C++
+    QMediaRecorderPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QMediaRecorderPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QMediaRecorderPrivate:
+    """As '__copy__': C++ copies a QMediaRecorderPrivate whole."""
+    return QMediaRecorderPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +361,29 @@ class QMediaRecorderPrivate(CuteMixin, metaclass=MetaCute):
     #  QMediaRecorderPrivate::QMediaRecorderPrivate()
     self._noteCreation(QMediaRecorderPrivate, lambda: Rituals.call(
         'ritual_ZN21QMediaRecorderPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMediaRecorderPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMediaRecorderPrivate::QMediaRecorderPrivate(const QMediaRecorderPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmediarecorderprivate.html#QMediaRecorderPrivate
+
+    Parameters
+    ----------
+
+    other : QMediaRecorderPrivate
+      Passed on as a value: Qt reads the C++ QMediaRecorderPrivate, which
+      stays Python's own.
+    """
+    #  QMediaRecorderPrivate::QMediaRecorderPrivate(const
+    #      QMediaRecorderPrivate &other)
+    self._noteCreation(QMediaRecorderPrivate, lambda: Rituals.call(
+        'ritual_ZN21QMediaRecorderPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

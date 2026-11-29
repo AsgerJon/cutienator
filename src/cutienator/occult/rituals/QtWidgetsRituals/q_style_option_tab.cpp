@@ -38,3 +38,196 @@ void ritual_ZN15QStyleOptionTabD1Ev(QStyleOptionTab *self) {
 }
 
 #endif  // QT_CONFIG(tabbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tabbar)
+#include <QtCore/qstring.h>
+#include <QtGui/qicon.h>
+#include <QtCore/qsize.h>
+
+//  reads the data member QTabBar::Shape QStyleOptionTab::shape
+extern "C" Q_DECL_EXPORT
+QTabBar::Shape ritual_get_15QStyleOptionTab5shape(QStyleOptionTab *self) {
+  return self->shape;
+}
+
+//  writes the data member QTabBar::Shape QStyleOptionTab::shape
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleOptionTab5shape(
+    QStyleOptionTab *self,
+    QTabBar::Shape value) {
+  self->shape = value;
+}
+
+//  reads the data member QString QStyleOptionTab::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QStyleOptionTab4text(QStyleOptionTab *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QStyleOptionTab::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleOptionTab4text(
+    QStyleOptionTab *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QIcon QStyleOptionTab::icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_15QStyleOptionTab4icon(QStyleOptionTab *self) {
+  return &self->icon;
+}
+
+//  writes the data member QIcon QStyleOptionTab::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleOptionTab4icon(
+    QStyleOptionTab *self,
+    const QIcon *value) {
+  self->icon = *value;
+}
+
+//  reads the data member int QStyleOptionTab::row
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QStyleOptionTab3row(QStyleOptionTab *self) {
+  return self->row;
+}
+
+//  writes the data member int QStyleOptionTab::row
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleOptionTab3row(QStyleOptionTab *self, int value) {
+  self->row = value;
+}
+
+//  reads the data member TabPosition QStyleOptionTab::position
+extern "C" Q_DECL_EXPORT
+QStyleOptionTab::TabPosition ritual_get_15QStyleOptionTab8position(
+    QStyleOptionTab *self) {
+  return self->position;
+}
+
+//  writes the data member TabPosition QStyleOptionTab::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleOptionTab8position(
+    QStyleOptionTab *self,
+    QStyleOptionTab::TabPosition value) {
+  self->position = value;
+}
+
+//  reads the data member SelectedPosition QStyleOptionTab::selectedPosition
+extern "C" Q_DECL_EXPORT
+QStyleOptionTab::SelectedPosition ritual_get_15QStyleOptionTab16selectedPosition(
+    QStyleOptionTab *self) {
+  return self->selectedPosition;
+}
+
+//  writes the data member SelectedPosition QStyleOptionTab::selectedPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleOptionTab16selectedPosition(
+    QStyleOptionTab *self,
+    QStyleOptionTab::SelectedPosition value) {
+  self->selectedPosition = value;
+}
+
+//  reads the data member CornerWidgets QStyleOptionTab::cornerWidgets
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QStyleOptionTab13cornerWidgets(QStyleOptionTab *self) {
+  return static_cast<int>(self->cornerWidgets.toInt());
+}
+
+//  writes the data member CornerWidgets QStyleOptionTab::cornerWidgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleOptionTab13cornerWidgets(
+    QStyleOptionTab *self,
+    int value) {
+  self->cornerWidgets = QFlags<QStyleOptionTab::CornerWidget>::fromInt(value);
+}
+
+//  reads the data member QSize QStyleOptionTab::iconSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_15QStyleOptionTab8iconSize(QStyleOptionTab *self) {
+  return &self->iconSize;
+}
+
+//  writes the data member QSize QStyleOptionTab::iconSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleOptionTab8iconSize(
+    QStyleOptionTab *self,
+    const QSize *value) {
+  self->iconSize = *value;
+}
+
+//  reads the data member bool QStyleOptionTab::documentMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QStyleOptionTab12documentMode(QStyleOptionTab *self) {
+  return self->documentMode;
+}
+
+//  writes the data member bool QStyleOptionTab::documentMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleOptionTab12documentMode(
+    QStyleOptionTab *self,
+    bool value) {
+  self->documentMode = value;
+}
+
+//  reads the data member QSize QStyleOptionTab::leftButtonSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_15QStyleOptionTab14leftButtonSize(QStyleOptionTab *self) {
+  return &self->leftButtonSize;
+}
+
+//  writes the data member QSize QStyleOptionTab::leftButtonSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleOptionTab14leftButtonSize(
+    QStyleOptionTab *self,
+    const QSize *value) {
+  self->leftButtonSize = *value;
+}
+
+//  reads the data member QSize QStyleOptionTab::rightButtonSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_15QStyleOptionTab15rightButtonSize(QStyleOptionTab *self) {
+  return &self->rightButtonSize;
+}
+
+//  writes the data member QSize QStyleOptionTab::rightButtonSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleOptionTab15rightButtonSize(
+    QStyleOptionTab *self,
+    const QSize *value) {
+  self->rightButtonSize = *value;
+}
+
+//  reads the data member TabFeatures QStyleOptionTab::features
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QStyleOptionTab8features(QStyleOptionTab *self) {
+  return static_cast<int>(self->features.toInt());
+}
+
+//  writes the data member TabFeatures QStyleOptionTab::features
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleOptionTab8features(
+    QStyleOptionTab *self,
+    int value) {
+  self->features = QFlags<QStyleOptionTab::TabFeature>::fromInt(value);
+}
+
+//  reads the data member int QStyleOptionTab::tabIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QStyleOptionTab8tabIndex(QStyleOptionTab *self) {
+  return self->tabIndex;
+}
+
+//  writes the data member int QStyleOptionTab::tabIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStyleOptionTab8tabIndex(
+    QStyleOptionTab *self,
+    int value) {
+  self->tabIndex = value;
+}
+
+#endif  // QT_CONFIG(tabbar)

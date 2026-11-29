@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,6 +42,9 @@ class UiArrayBinding(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::UiArrayBinding that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::UiArrayBinding that Python can read
+  are attributes, 5 in all: 'qualifiedId', 'members', 'colonToken',
+  'lbracketToken', 'rbracketToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +90,93 @@ class UiArrayBinding(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiArrayBinding, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  qualifiedId = Field()
+  members = Field()
+  colonToken = Field()
+  lbracketToken = Field()
+  rbracketToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qualifiedId.GET
+  def _getQualifiedId(self) -> Optional[QQmlJS.AST.UiQualifiedId]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiQualifiedId *
+    QQmlJS::AST::UiArrayBinding::qualifiedId'.
+    """
+    #  reads the data member UiQualifiedId *
+    #      QQmlJS::AST::UiArrayBinding::qualifiedId
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiArrayBinding11qualifiedId',
+    )
+    return QQmlJS.AST.UiQualifiedId._cuteAt(address)
+
+  @members.GET
+  def _getMembers(self) -> Optional[QQmlJS.AST.UiArrayMemberList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiArrayMemberList *
+    QQmlJS::AST::UiArrayBinding::members'.
+    """
+    #  reads the data member UiArrayMemberList *
+    #      QQmlJS::AST::UiArrayBinding::members
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiArrayBinding7members',
+    )
+    return QQmlJS.AST.UiArrayMemberList._cuteAt(address)
+
+  @colonToken.GET
+  def _getColonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiArrayBinding::colonToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiArrayBinding. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiArrayBinding::colonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiArrayBinding10colonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @lbracketToken.GET
+  def _getLbracketToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiArrayBinding::lbracketToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiArrayBinding. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiArrayBinding::lbracketToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiArrayBinding13lbracketToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rbracketToken.GET
+  def _getRbracketToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiArrayBinding::rbracketToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiArrayBinding. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiArrayBinding::rbracketToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14UiArrayBinding13rbracketToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -142,6 +228,88 @@ class UiArrayBinding(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qualifiedId.SET
+  def _setQualifiedId(self, value: QQmlJS.AST.UiQualifiedId) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiQualifiedId *
+    QQmlJS::AST::UiArrayBinding::qualifiedId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiQualifiedId, NoneType)):
+      raise TypeException(
+          'qualifiedId', value, QQmlJS.AST.UiQualifiedId, NoneType)
+    #  writes the data member UiQualifiedId *
+    #      QQmlJS::AST::UiArrayBinding::qualifiedId
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiArrayBinding11qualifiedId',
+        self._addressOf(value),
+    )
+
+  @members.SET
+  def _setMembers(self, value: QQmlJS.AST.UiArrayMemberList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiArrayMemberList *
+    QQmlJS::AST::UiArrayBinding::members'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiArrayMemberList, NoneType)):
+      raise TypeException(
+          'members', value, QQmlJS.AST.UiArrayMemberList, NoneType)
+    #  writes the data member UiArrayMemberList *
+    #      QQmlJS::AST::UiArrayBinding::members
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiArrayBinding7members',
+        self._addressOf(value),
+    )
+
+  @colonToken.SET
+  def _setColonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiArrayBinding::colonToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('colonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiArrayBinding::colonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiArrayBinding10colonToken',
+        self._valueOf(value),
+    )
+
+  @lbracketToken.SET
+  def _setLbracketToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiArrayBinding::lbracketToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lbracketToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiArrayBinding::lbracketToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiArrayBinding13lbracketToken',
+        self._valueOf(value),
+    )
+
+  @rbracketToken.SET
+  def _setRbracketToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiArrayBinding::rbracketToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rbracketToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiArrayBinding::rbracketToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14UiArrayBinding13rbracketToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObject, QStringList
+from ..QtCore import QList, QMap, QObject, QStringList
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -60,7 +62,10 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
   'setLocales', 'isAttached', 'setAllowExperimental', 'allowExperimental',
   'nameChanged', 'localesChanged', 'attached', 'preferredChanged',
   'allowExperimentalChanged', 'parametersReady', 'tryAttach'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativeGeoServiceProvider that Python can read are attributes, 6 in
+  all: 'name_', 'parameters_', 'complete_', 'experimental_', 'locales_',
+  'prefer_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -306,12 +311,104 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoServiceProvider, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  name_ = Field()
+  parameters_ = Field()
+  complete_ = Field()
+  experimental_ = Field()
+  locales_ = Field()
+  prefer_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name_.GET
+  def _getName_(self) -> str:
+    """
+    Reads Qt's data member 'QString QDeclarativeGeoServiceProvider::name_'.
+    """
+    #  reads the data member QString QDeclarativeGeoServiceProvider::name_
+    return self.uglySide.call(
+        'ritual_get_30QDeclarativeGeoServiceProvider5name_',
+    )
+
+  @parameters_.GET
+  def _getParameters_(self) -> QList[QDeclarativePluginParameter]:
+    """
+    Reads Qt's data member 'QList<QDeclarativePluginParameter *>
+    QDeclarativeGeoServiceProvider::parameters_' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativeGeoServiceProvider. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QDeclarativePluginParameter *>
+    #      QDeclarativeGeoServiceProvider::parameters_
+    address = self.uglySide.call(
+        'ritual_get_30QDeclarativeGeoServiceProvider11parameters_',
+    )
+    from ..QtPositioningQuick import QDeclarativePluginParameter
+    return QList[QDeclarativePluginParameter]._cuteInside(address, self)
+
+  @complete_.GET
+  def _getComplete_(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeGeoServiceProvider::complete_'.
+    """
+    #  reads the data member bool QDeclarativeGeoServiceProvider::complete_
+    return self.uglySide.call(
+        'ritual_get_30QDeclarativeGeoServiceProvider9complete_',
+    )
+
+  @experimental_.GET
+  def _getExperimental_(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDeclarativeGeoServiceProvider::experimental_'.
+    """
+    #  reads the data member bool
+    #      QDeclarativeGeoServiceProvider::experimental_
+    return self.uglySide.call(
+        'ritual_get_30QDeclarativeGeoServiceProvider13experimental_',
+    )
+
+  @locales_.GET
+  def _getLocales_(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QDeclarativeGeoServiceProvider::locales_' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeGeoServiceProvider. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList
+    #      QDeclarativeGeoServiceProvider::locales_
+    address = self.uglySide.call(
+        'ritual_get_30QDeclarativeGeoServiceProvider8locales_',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @prefer_.GET
+  def _getPrefer_(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QDeclarativeGeoServiceProvider::prefer_' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeGeoServiceProvider. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList
+    #      QDeclarativeGeoServiceProvider::prefer_
+    address = self.uglySide.call(
+        'ritual_get_30QDeclarativeGeoServiceProvider7prefer_',
+    )
+    return QStringList._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -490,6 +587,106 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name_.SET
+  def _setName_(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDeclarativeGeoServiceProvider::name_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name_', value, str)
+    #  writes the data member QString QDeclarativeGeoServiceProvider::name_
+    self.uglySide.call(
+        'ritual_set_30QDeclarativeGeoServiceProvider5name_', value,
+    )
+
+  @parameters_.SET
+  def _setParameters_(
+      self,
+      value: QList[QDeclarativePluginParameter],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QDeclarativePluginParameter *>
+    QDeclarativeGeoServiceProvider::parameters_'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioningQuick import QDeclarativePluginParameter
+    if isinstance(value, (list, tuple)):
+      value = QList[QDeclarativePluginParameter](value)
+    if not isinstance(value, QList[QDeclarativePluginParameter]):
+      raise TypeException(
+          'parameters_', value, QList[QDeclarativePluginParameter])
+    #  writes the data member QList<QDeclarativePluginParameter *>
+    #      QDeclarativeGeoServiceProvider::parameters_
+    self.uglySide.call(
+        'ritual_set_30QDeclarativeGeoServiceProvider11parameters_',
+        self._valueOf(value),
+    )
+
+  @complete_.SET
+  def _setComplete_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeGeoServiceProvider::complete_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('complete_', value, bool)
+    #  writes the data member bool QDeclarativeGeoServiceProvider::complete_
+    self.uglySide.call(
+        'ritual_set_30QDeclarativeGeoServiceProvider9complete_', value,
+    )
+
+  @experimental_.SET
+  def _setExperimental_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDeclarativeGeoServiceProvider::experimental_'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('experimental_', value, bool)
+    #  writes the data member bool
+    #      QDeclarativeGeoServiceProvider::experimental_
+    self.uglySide.call(
+        'ritual_set_30QDeclarativeGeoServiceProvider13experimental_', value,
+    )
+
+  @locales_.SET
+  def _setLocales_(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QDeclarativeGeoServiceProvider::locales_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('locales_', value, QStringList)
+    #  writes the data member QStringList
+    #      QDeclarativeGeoServiceProvider::locales_
+    self.uglySide.call(
+        'ritual_set_30QDeclarativeGeoServiceProvider8locales_',
+        self._valueOf(value),
+    )
+
+  @prefer_.SET
+  def _setPrefer_(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QDeclarativeGeoServiceProvider::prefer_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('prefer_', value, QStringList)
+    #  writes the data member QStringList
+    #      QDeclarativeGeoServiceProvider::prefer_
+    self.uglySide.call(
+        'ritual_set_30QDeclarativeGeoServiceProvider7prefer_',
+        self._valueOf(value),
+    )
 
   @overload(str)
   def setName(self, name: str) -> None:

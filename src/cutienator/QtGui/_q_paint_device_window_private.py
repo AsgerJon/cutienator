@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,6 +48,8 @@ class QPaintDeviceWindowPrivate(QWindowPrivate):
   Python can call so far, 9 names in all: 'q_func', 'handleResizeEvent',
   'beginPaint', 'endPaint', 'flush', 'paint', 'doFlush', 'handleUpdateEvent',
   'markWindowAsDirty'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QPaintDeviceWindowPrivate that Python can read are
+  attributes, 1 in all: 'dirtyRegion'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,6 +126,12 @@ class QPaintDeviceWindowPrivate(QWindowPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPaintDeviceWindowPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  dirtyRegion = Field()
 
   #  Virtual Variables
 
@@ -129,9 +139,39 @@ class QPaintDeviceWindowPrivate(QWindowPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @dirtyRegion.GET
+  def _getDirtyRegion(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QPaintDeviceWindowPrivate::dirtyRegion'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QPaintDeviceWindowPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRegion QPaintDeviceWindowPrivate::dirtyRegion
+    address = self.uglySide.call(
+        'ritual_get_25QPaintDeviceWindowPrivate11dirtyRegion',
+    )
+    from . import QRegion
+    return QRegion._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dirtyRegion.SET
+  def _setDirtyRegion(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion QPaintDeviceWindowPrivate::dirtyRegion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('dirtyRegion', value, QRegion)
+    #  writes the data member QRegion QPaintDeviceWindowPrivate::dirtyRegion
+    self.uglySide.call(
+        'ritual_set_25QPaintDeviceWindowPrivate11dirtyRegion',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

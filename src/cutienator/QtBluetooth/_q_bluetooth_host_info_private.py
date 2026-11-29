@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,7 +36,9 @@ class QBluetoothHostInfoPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QBluetoothHostInfoPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QBluetoothHostInfoPrivate that Python can read are attributes, 2 in all:
+  'm_address', 'm_name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +83,13 @@ class QBluetoothHostInfoPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBluetoothHostInfoPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_address = Field()
+  m_name = Field()
 
   #  Virtual Variables
 
@@ -85,9 +97,65 @@ class QBluetoothHostInfoPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_address.GET
+  def _getM_address(self) -> QBluetoothAddress:
+    """
+    Reads Qt's data member 'QBluetoothAddress
+    QBluetoothHostInfoPrivate::m_address' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QBluetoothHostInfoPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBluetoothAddress
+    #      QBluetoothHostInfoPrivate::m_address
+    address = self.uglySide.call(
+        'ritual_get_25QBluetoothHostInfoPrivate9m_address',
+    )
+    from . import QBluetoothAddress
+    return QBluetoothAddress._cuteInside(address, self)
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QBluetoothHostInfoPrivate::m_name'.
+    """
+    #  reads the data member QString QBluetoothHostInfoPrivate::m_name
+    return self.uglySide.call(
+        'ritual_get_25QBluetoothHostInfoPrivate6m_name',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_address.SET
+  def _setM_address(self, value: QBluetoothAddress) -> None:
+    """
+    Writes Qt's data member 'QBluetoothAddress
+    QBluetoothHostInfoPrivate::m_address'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QBluetoothAddress
+    if not isinstance(value, QBluetoothAddress):
+      raise TypeException('m_address', value, QBluetoothAddress)
+    #  writes the data member QBluetoothAddress
+    #      QBluetoothHostInfoPrivate::m_address
+    self.uglySide.call(
+        'ritual_set_25QBluetoothHostInfoPrivate9m_address',
+        self._valueOf(value),
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QBluetoothHostInfoPrivate::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QBluetoothHostInfoPrivate::m_name
+    self.uglySide.call(
+        'ritual_set_25QBluetoothHostInfoPrivate6m_name', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +164,18 @@ class QBluetoothHostInfoPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QBluetoothHostInfoPrivate:
+    """
+    Gives a new QBluetoothHostInfoPrivate made by Qt's copy constructor: a
+    C++ QBluetoothHostInfoPrivate of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QBluetoothHostInfoPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QBluetoothHostInfoPrivate:
+    """As '__copy__': C++ copies a QBluetoothHostInfoPrivate whole."""
+    return QBluetoothHostInfoPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +194,29 @@ class QBluetoothHostInfoPrivate(CuteMixin, metaclass=MetaCute):
     #  QBluetoothHostInfoPrivate::QBluetoothHostInfoPrivate()
     self._noteCreation(QBluetoothHostInfoPrivate, lambda: Rituals.call(
         'ritual_ZN25QBluetoothHostInfoPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QBluetoothHostInfoPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QBluetoothHostInfoPrivate::QBluetoothHostInfoPrivate(const
+    QBluetoothHostInfoPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothhostinfoprivate.html
+
+    Parameters
+    ----------
+
+    other : QBluetoothHostInfoPrivate
+      Passed on as a value: Qt reads the C++ QBluetoothHostInfoPrivate, which
+      stays Python's own.
+    """
+    #  QBluetoothHostInfoPrivate::QBluetoothHostInfoPrivate(const
+    #      QBluetoothHostInfoPrivate &other)
+    self._noteCreation(QBluetoothHostInfoPrivate, lambda: Rituals.call(
+        'ritual_ZN25QBluetoothHostInfoPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

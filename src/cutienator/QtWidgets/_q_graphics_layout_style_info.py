@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,7 +53,10 @@ class QGraphicsLayoutStyleInfo(QAbstractLayoutStyleInfo):
   Every function of Qt's QGraphicsLayoutStyleInfo that has a ritual and that
   Python can call so far, 7 names in all: 'combinedLayoutSpacing',
   'perItemSpacing', 'spacing', 'windowMargin', 'invalidate', 'widget',
-  'style'. It can be made from Python, in 1 way; see '__init__'.
+  'style'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QGraphicsLayoutStyleInfo that Python can read are
+  attributes, 3 in all: 'm_layout', 'm_style', 'm_styleOption'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +105,62 @@ class QGraphicsLayoutStyleInfo(QAbstractLayoutStyleInfo):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsLayoutStyleInfo, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_layout = Field()
+  m_style = Field()
+  m_styleOption = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_layout.GET
+  def _getM_layout(self) -> Optional[QGraphicsLayoutPrivate]:
+    """
+    Reads Qt's data member 'const QGraphicsLayoutPrivate *
+    QGraphicsLayoutStyleInfo::m_layout'.
+    """
+    #  reads the data member const QGraphicsLayoutPrivate *
+    #      QGraphicsLayoutStyleInfo::m_layout
+    address = self.uglySide.call(
+        'ritual_get_24QGraphicsLayoutStyleInfo8m_layout',
+    )
+    from . import QGraphicsLayoutPrivate
+    return QGraphicsLayoutPrivate._cuteAt(address)
+
+  @m_style.GET
+  def _getM_style(self) -> Optional[QStyle]:
+    """
+    Reads Qt's data member 'QStyle * QGraphicsLayoutStyleInfo::m_style'.
+    """
+    #  reads the data member QStyle * QGraphicsLayoutStyleInfo::m_style
+    address = self.uglySide.call(
+        'ritual_get_24QGraphicsLayoutStyleInfo7m_style',
+    )
+    from . import QStyle
+    return QStyle._cuteAt(address)
+
+  @m_styleOption.GET
+  def _getM_styleOption(self) -> QStyleOption:
+    """
+    Reads Qt's data member 'QStyleOption
+    QGraphicsLayoutStyleInfo::m_styleOption' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGraphicsLayoutStyleInfo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStyleOption
+    #      QGraphicsLayoutStyleInfo::m_styleOption
+    address = self.uglySide.call(
+        'ritual_get_24QGraphicsLayoutStyleInfo13m_styleOption',
+    )
+    from . import QStyleOption
+    return QStyleOption._cuteInside(address, self)
 
   @overload(
       QLayoutPolicy.ControlTypes, QLayoutPolicy.ControlTypes, Qt.Orientation,
@@ -291,6 +346,56 @@ class QGraphicsLayoutStyleInfo(QAbstractLayoutStyleInfo):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_layout.SET
+  def _setM_layout(self, value: QGraphicsLayoutPrivate) -> None:
+    """
+    Writes Qt's data member 'const QGraphicsLayoutPrivate *
+    QGraphicsLayoutStyleInfo::m_layout'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGraphicsLayoutPrivate
+    if not isinstance(value, (QGraphicsLayoutPrivate, NoneType)):
+      raise TypeException(
+          'm_layout', value, QGraphicsLayoutPrivate, NoneType)
+    #  writes the data member const QGraphicsLayoutPrivate *
+    #      QGraphicsLayoutStyleInfo::m_layout
+    self.uglySide.call(
+        'ritual_set_24QGraphicsLayoutStyleInfo8m_layout',
+        self._addressOf(value),
+    )
+
+  @m_style.SET
+  def _setM_style(self, value: QStyle) -> None:
+    """
+    Writes Qt's data member 'QStyle * QGraphicsLayoutStyleInfo::m_style'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QStyle
+    if not isinstance(value, (QStyle, NoneType)):
+      raise TypeException('m_style', value, QStyle, NoneType)
+    #  writes the data member QStyle * QGraphicsLayoutStyleInfo::m_style
+    self.uglySide.call(
+        'ritual_set_24QGraphicsLayoutStyleInfo7m_style',
+        self._addressOf(value),
+    )
+
+  @m_styleOption.SET
+  def _setM_styleOption(self, value: QStyleOption) -> None:
+    """
+    Writes Qt's data member 'QStyleOption
+    QGraphicsLayoutStyleInfo::m_styleOption'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QStyleOption
+    if not isinstance(value, QStyleOption):
+      raise TypeException('m_styleOption', value, QStyleOption)
+    #  writes the data member QStyleOption
+    #      QGraphicsLayoutStyleInfo::m_styleOption
+    self.uglySide.call(
+        'ritual_set_24QGraphicsLayoutStyleInfo13m_styleOption',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -399,3 +399,25 @@ bool ritual_own_ZN10QBlittable16drawCachedGlyphsEPK17QPaintEngineStateN11QFontEn
 }
 
 #endif  // !defined(QT_NO_BLITTABLE)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_BLITTABLE)
+
+//  reads the data member QBlittablePrivate * QBlittable::d_ptr
+extern "C" Q_DECL_EXPORT
+QBlittablePrivate *ritual_get_10QBlittable5d_ptr(QBlittable *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QBlittablePrivate * QBlittable::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBlittable5d_ptr(
+    QBlittable *self,
+    QBlittablePrivate *value) {
+  self->d_ptr = value;
+}
+
+#endif  // !defined(QT_NO_BLITTABLE)

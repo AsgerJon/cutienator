@@ -46,6 +46,36 @@
     ],
     "ritual_drop_Qt3DRender_Render_LoadSceneJob__QList_Qt3DRender_QSceneImporter": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12LoadSceneJob8m_source": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12LoadSceneJob8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12LoadSceneJob6m_data": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12LoadSceneJob6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12LoadSceneJob16m_sceneComponent": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12LoadSceneJob16m_sceneComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12LoadSceneJob10m_managers": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12LoadSceneJob10m_managers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12LoadSceneJob16m_sceneImporters": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12LoadSceneJob16m_sceneImporters": [
+      "nothing", "address", "address"
     ]
   }
 }

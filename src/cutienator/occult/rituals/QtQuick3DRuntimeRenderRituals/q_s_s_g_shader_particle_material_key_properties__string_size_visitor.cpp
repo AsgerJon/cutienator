@@ -14,3 +14,41 @@ void ritual_ZN39QSSGShaderParticleMaterialKeyProperties17StringSizeVisitorD1Ev(
     QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor::StringSizeVis
+//      itor()
+extern "C" Q_DECL_EXPORT
+QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor *ritual_ZN39QSSGShaderParticleMaterialKeyProperties17StringSizeVisitorC1Ev() {
+  return new QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor();
+}
+
+//  QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor::StringSizeVis
+//      itor(const QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor *ritual_ZN39QSSGShaderParticleMaterialKeyProperties17StringSizeVisitorC1ERKS0_(
+    const QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor *other) {
+  return new QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor(
+      *other);
+}
+
+//  reads the data member qsizetype
+//      QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor::size
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_39QSSGShaderParticleMaterialKeyProperties17StringSizeVisitor4size(
+    QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor *self) {
+  return self->size;
+}
+
+//  writes the data member qsizetype
+//      QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QSSGShaderParticleMaterialKeyProperties17StringSizeVisitor4size(
+    QSSGShaderParticleMaterialKeyProperties::StringSizeVisitor *self,
+    qsizetype value) {
+  self->size = value;
+}

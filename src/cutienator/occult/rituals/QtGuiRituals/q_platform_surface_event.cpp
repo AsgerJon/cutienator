@@ -110,3 +110,24 @@ QPlatformSurfaceEvent *ritual_own_ZNK21QPlatformSurfaceEvent5cloneEv(
     const QPlatformSurfaceEvent *self) {
   return self->QPlatformSurfaceEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SurfaceEventType
+//      QPlatformSurfaceEvent::m_surfaceEventType
+extern "C" Q_DECL_EXPORT
+QPlatformSurfaceEvent::SurfaceEventType ritual_get_21QPlatformSurfaceEvent18m_surfaceEventType(
+    QPlatformSurfaceEvent *self) {
+  return self->m_surfaceEventType;
+}
+
+//  writes the data member SurfaceEventType
+//      QPlatformSurfaceEvent::m_surfaceEventType
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlatformSurfaceEvent18m_surfaceEventType(
+    QPlatformSurfaceEvent *self,
+    QPlatformSurfaceEvent::SurfaceEventType value) {
+  self->m_surfaceEventType = value;
+}

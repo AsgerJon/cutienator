@@ -6,6 +6,11 @@
     "ritual_ZN15QDBusReadLockerC1E12ThreadActionP22QDBusConnectionPrivate": [
       "address", "int", "address"
     ],
-    "ritual_ZN15QDBusReadLockerD1Ev": ["nothing", "address"]
+    "ritual_ZN15QDBusReadLockerD1Ev": ["nothing", "address"],
+    "ritual_ZN15QDBusReadLockerC1ERKS_": ["address", "address"],
+    "ritual_get_15QDBusReadLocker4self": ["address", "address"],
+    "ritual_set_15QDBusReadLocker4self": ["nothing", "address", "address"],
+    "ritual_get_15QDBusReadLocker6action": ["int", "address"],
+    "ritual_set_15QDBusReadLocker6action": ["nothing", "address", "int"]
   }
 }

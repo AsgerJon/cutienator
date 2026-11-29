@@ -7,6 +7,18 @@
   "sigils": {
     "ritual_ZN23QtParseQtTemporalFormat20ParsedDateTimeFormatD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QtParseQtTemporalFormat20ParsedDateTimeFormatC1Ev": [
+      "address"
+    ],
+    "ritual_ZN23QtParseQtTemporalFormat20ParsedDateTimeFormatC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QtParseQtTemporalFormat20ParsedDateTimeFormat6fields": [
+      "address", "address"
+    ],
+    "ritual_set_23QtParseQtTemporalFormat20ParsedDateTimeFormat6fields": [
+      "nothing", "address", "address"
     ]
   }
 }

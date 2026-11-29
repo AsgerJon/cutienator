@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -53,6 +55,9 @@ class QBlendStyleAnimation(QStyleAnimation):
   Python can call so far, 8 names in all: 'metaObject', 'tr', 'startImage',
   'setStartImage', 'endImage', 'setEndImage', 'currentImage',
   'updateCurrentTime'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QBlendStyleAnimation that Python can read are
+  attributes, 4 in all: '_type', '_start', '_end', '_current'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +160,73 @@ class QBlendStyleAnimation(QStyleAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBlendStyleAnimation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _type = Field()
+  _start = Field()
+  _end = Field()
+  _current = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_type.GET
+  def _getType(self) -> Type:
+    """
+    Reads Qt's data member 'QBlendStyleAnimation::Type
+    QBlendStyleAnimation::_type'.
+    """
+    #  reads the data member Type QBlendStyleAnimation::_type
+    return QBlendStyleAnimation.Type(self.uglySide.call(
+        'ritual_get_20QBlendStyleAnimation5_type',
+    ))
+
+  @_start.GET
+  def _getStart(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QBlendStyleAnimation::_start' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QBlendStyleAnimation. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage QBlendStyleAnimation::_start
+    address = self.uglySide.call('ritual_get_20QBlendStyleAnimation6_start')
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @_end.GET
+  def _getEnd(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QBlendStyleAnimation::_end' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QBlendStyleAnimation. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage QBlendStyleAnimation::_end
+    address = self.uglySide.call('ritual_get_20QBlendStyleAnimation4_end')
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @_current.GET
+  def _getCurrent(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QBlendStyleAnimation::_current' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QBlendStyleAnimation. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage QBlendStyleAnimation::_current
+    address = self.uglySide.call(
+        'ritual_get_20QBlendStyleAnimation8_current',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -245,6 +311,62 @@ class QBlendStyleAnimation(QStyleAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_type.SET
+  def _setType(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QBlendStyleAnimation::Type
+    QBlendStyleAnimation::_type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QBlendStyleAnimation.Type):
+      raise TypeException('_type', value, QBlendStyleAnimation.Type)
+    #  writes the data member Type QBlendStyleAnimation::_type
+    self.uglySide.call(
+        'ritual_set_20QBlendStyleAnimation5_type', value.value,
+    )
+
+  @_start.SET
+  def _setStart(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QBlendStyleAnimation::_start'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('_start', value, QImage)
+    #  writes the data member QImage QBlendStyleAnimation::_start
+    self.uglySide.call(
+        'ritual_set_20QBlendStyleAnimation6_start', self._valueOf(value),
+    )
+
+  @_end.SET
+  def _setEnd(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QBlendStyleAnimation::_end'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('_end', value, QImage)
+    #  writes the data member QImage QBlendStyleAnimation::_end
+    self.uglySide.call(
+        'ritual_set_20QBlendStyleAnimation4_end', self._valueOf(value),
+    )
+
+  @_current.SET
+  def _setCurrent(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QBlendStyleAnimation::_current'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('_current', value, QImage)
+    #  writes the data member QImage QBlendStyleAnimation::_current
+    self.uglySide.call(
+        'ritual_set_20QBlendStyleAnimation8_current', self._valueOf(value),
+    )
 
   @overload(QImage)
   def setStartImage(self, image: QImage) -> None:

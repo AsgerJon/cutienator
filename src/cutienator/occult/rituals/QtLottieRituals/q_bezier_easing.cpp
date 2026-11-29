@@ -48,3 +48,33 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QBezierEasingD1Ev(QBezierEasing *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBezierEasing::QBezierEasing()
+extern "C" Q_DECL_EXPORT
+QBezierEasing *ritual_ZN13QBezierEasingC1Ev() {
+  return new QBezierEasing();
+}
+
+//  QBezierEasing::QBezierEasing(const QBezierEasing &other)
+extern "C" Q_DECL_EXPORT
+QBezierEasing *ritual_ZN13QBezierEasingC1ERKS_(const QBezierEasing *other) {
+  return new QBezierEasing(*other);
+}
+
+//  reads the data member QBezier QBezierEasing::mBezier
+extern "C" Q_DECL_EXPORT
+QBezier *ritual_get_13QBezierEasing7mBezier(QBezierEasing *self) {
+  return &self->mBezier;
+}
+
+//  writes the data member QBezier QBezierEasing::mBezier
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QBezierEasing7mBezier(
+    QBezierEasing *self,
+    const QBezier *value) {
+  self->mBezier = *value;
+}

@@ -51,6 +51,34 @@
     ],
     "ritual_drop_QV4_ResolvedTypeReference__QQmlRefPointer_QV4_CompiledData_CompilationUnit": [
       "nothing", "address"
+    ],
+    "ritual_get_3QV421ResolvedTypeReference6m_type": ["address", "address"],
+    "ritual_set_3QV421ResolvedTypeReference6m_type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV421ResolvedTypeReference19m_typePropertyCache": [
+      "address", "address"
+    ],
+    "ritual_set_3QV421ResolvedTypeReference19m_typePropertyCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV421ResolvedTypeReference9m_version": [
+      "address", "address"
+    ],
+    "ritual_set_3QV421ResolvedTypeReference9m_version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV421ResolvedTypeReference20m_isFullyDynamicType": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV421ResolvedTypeReference20m_isFullyDynamicType": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV421ResolvedTypeReference17m_isSelfReference": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV421ResolvedTypeReference17m_isSelfReference": [
+      "nothing", "address", "bool"
     ]
   }
 }

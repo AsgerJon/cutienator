@@ -39,3 +39,49 @@ void ritual_ZN29QQmlJavaScriptExpressionGuardD1Ev(
     QQmlJavaScriptExpressionGuard *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJavaScriptExpressionGuard::QQmlJavaScriptExpressionGuard(const
+//      QQmlJavaScriptExpressionGuard &other)
+extern "C" Q_DECL_EXPORT
+QQmlJavaScriptExpressionGuard *ritual_ZN29QQmlJavaScriptExpressionGuardC1ERKS_(
+    const QQmlJavaScriptExpressionGuard *other) {
+  return new QQmlJavaScriptExpressionGuard(*other);
+}
+
+//  reads the data member QQmlJavaScriptExpression *
+//      QQmlJavaScriptExpressionGuard::expression
+extern "C" Q_DECL_EXPORT
+QQmlJavaScriptExpression *ritual_get_29QQmlJavaScriptExpressionGuard10expression(
+    QQmlJavaScriptExpressionGuard *self) {
+  return self->expression;
+}
+
+//  writes the data member QQmlJavaScriptExpression *
+//      QQmlJavaScriptExpressionGuard::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQmlJavaScriptExpressionGuard10expression(
+    QQmlJavaScriptExpressionGuard *self,
+    QQmlJavaScriptExpression *value) {
+  self->expression = value;
+}
+
+//  reads the data member QQmlJavaScriptExpressionGuard *
+//      QQmlJavaScriptExpressionGuard::next
+extern "C" Q_DECL_EXPORT
+QQmlJavaScriptExpressionGuard *ritual_get_29QQmlJavaScriptExpressionGuard4next(
+    QQmlJavaScriptExpressionGuard *self) {
+  return self->next;
+}
+
+//  writes the data member QQmlJavaScriptExpressionGuard *
+//      QQmlJavaScriptExpressionGuard::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQmlJavaScriptExpressionGuard4next(
+    QQmlJavaScriptExpressionGuard *self,
+    QQmlJavaScriptExpressionGuard *value) {
+  self->next = value;
+}

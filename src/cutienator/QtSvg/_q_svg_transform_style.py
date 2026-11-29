@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +59,9 @@ class QSvgTransformStyle(QSvgStyleProperty):
 
   Every function of Qt's QSvgTransformStyle that has a ritual and that Python
   can call so far, 5 names in all: 'apply', 'revert', 'type', 'qtransform',
-  'isDefault'. It can be made from Python, in 1 way; see '__init__'.
+  'isDefault'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QSvgTransformStyle that Python can read are
+  attributes, 1 in all: 'm_transform'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +116,33 @@ class QSvgTransformStyle(QSvgStyleProperty):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgTransformStyle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_transform = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_transform.GET
+  def _getM_transform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform QSvgTransformStyle::m_transform' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgTransformStyle. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QTransform QSvgTransformStyle::m_transform
+    address = self.uglySide.call(
+        'ritual_get_18QSvgTransformStyle11m_transform',
+    )
+    from ..QtGui import QTransform
+    return QTransform._cuteInside(address, self)
 
   def type(self) -> QSvgStyleProperty.Type:
     """
@@ -173,6 +199,20 @@ class QSvgTransformStyle(QSvgStyleProperty):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_transform.SET
+  def _setM_transform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform QSvgTransformStyle::m_transform'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('m_transform', value, QTransform)
+    #  writes the data member QTransform QSvgTransformStyle::m_transform
+    self.uglySide.call(
+        'ritual_set_18QSvgTransformStyle11m_transform', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,6 +220,18 @@ class QSvgTransformStyle(QSvgStyleProperty):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSvgTransformStyle:
+    """
+    Gives a new QSvgTransformStyle made by Qt's copy constructor: a C++
+    QSvgTransformStyle of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSvgTransformStyle(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgTransformStyle:
+    """As '__copy__': C++ copies a QSvgTransformStyle whole."""
+    return QSvgTransformStyle(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +258,29 @@ class QSvgTransformStyle(QSvgStyleProperty):
     self._noteCreation(QSvgTransformStyle, lambda: Rituals.call(
         'ritual_ZN18QSvgTransformStyleC1ERK10QTransform',
         self._valueOf(transform),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgTransformStyle) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSvgTransformStyle::QSvgTransformStyle(const QSvgTransformStyle
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgtransformstyle.html#QSvgTransformStyle
+
+    Parameters
+    ----------
+
+    other : QSvgTransformStyle
+      Passed on as a value: Qt reads the C++ QSvgTransformStyle, which stays
+      Python's own.
+    """
+    #  QSvgTransformStyle::QSvgTransformStyle(const QSvgTransformStyle
+    #      &other)
+    self._noteCreation(QSvgTransformStyle, lambda: Rituals.call(
+        'ritual_ZN18QSvgTransformStyleC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

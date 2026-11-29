@@ -30,3 +30,53 @@ QtFontStyle *ritual_ZN13QtFontFoundry5styleERKN11QtFontStyle3KeyERK7QStringNS_19
     QtFontFoundry::StyleRetrievalFlags flags) {
   return self->style(*a0, *a1, flags);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtFontFoundry::QtFontFoundry(const QtFontFoundry &other)
+extern "C" Q_DECL_EXPORT
+QtFontFoundry *ritual_ZN13QtFontFoundryC1ERKS_(const QtFontFoundry *other) {
+  return new QtFontFoundry(*other);
+}
+
+//  reads the data member QString QtFontFoundry::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QtFontFoundry4name(QtFontFoundry *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QtFontFoundry::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QtFontFoundry4name(
+    QtFontFoundry *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member int QtFontFoundry::count
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QtFontFoundry5count(QtFontFoundry *self) {
+  return self->count;
+}
+
+//  writes the data member int QtFontFoundry::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QtFontFoundry5count(QtFontFoundry *self, int value) {
+  self->count = value;
+}
+
+//  reads the data member QtFontStyle ** QtFontFoundry::styles
+extern "C" Q_DECL_EXPORT
+QtFontStyle **ritual_get_13QtFontFoundry6styles(QtFontFoundry *self) {
+  return self->styles;
+}
+
+//  writes the data member QtFontStyle ** QtFontFoundry::styles
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QtFontFoundry6styles(
+    QtFontFoundry *self,
+    QtFontStyle **value) {
+  self->styles = value;
+}

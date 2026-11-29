@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags
 from ..occult import Rituals
@@ -34,7 +36,9 @@ class QSSGRenderMorphTarget(QSSGRenderGraphObject):
   -----------
 
   No function of Qt's QSSGRenderMorphTarget yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QSSGRenderMorphTarget
+  that Python can read are attributes, 2 in all: 'weight', 'attributes'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +97,13 @@ class QSSGRenderMorphTarget(QSSGRenderGraphObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderMorphTarget, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  weight = Field()
+  attributes = Field()
 
   #  Virtual Variables
 
@@ -100,9 +111,56 @@ class QSSGRenderMorphTarget(QSSGRenderGraphObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @weight.GET
+  def _getWeight(self) -> float:
+    """
+    Reads Qt's data member 'float QSSGRenderMorphTarget::weight'.
+    """
+    #  reads the data member float QSSGRenderMorphTarget::weight
+    return self.uglySide.call('ritual_get_21QSSGRenderMorphTarget6weight')
+
+  @attributes.GET
+  def _getAttributes(self) -> InputAttributes:
+    """
+    Reads Qt's data member 'QSSGRenderMorphTarget::InputAttributes
+    QSSGRenderMorphTarget::attributes'.
+    """
+    #  reads the data member InputAttributes
+    #      QSSGRenderMorphTarget::attributes
+    return QSSGRenderMorphTarget.InputAttributes(self.uglySide.call(
+        'ritual_get_21QSSGRenderMorphTarget10attributes',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @weight.SET
+  def _setWeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSSGRenderMorphTarget::weight'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('weight', value, int, float)
+    #  writes the data member float QSSGRenderMorphTarget::weight
+    self.uglySide.call('ritual_set_21QSSGRenderMorphTarget6weight', value)
+
+  @attributes.SET
+  def _setAttributes(self, value: InputAttributes) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderMorphTarget::InputAttributes
+    QSSGRenderMorphTarget::attributes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderMorphTarget.InputAttributes):
+      raise TypeException(
+          'attributes', value, QSSGRenderMorphTarget.InputAttributes)
+    #  writes the data member InputAttributes
+    #      QSSGRenderMorphTarget::attributes
+    self.uglySide.call(
+        'ritual_set_21QSSGRenderMorphTarget10attributes', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

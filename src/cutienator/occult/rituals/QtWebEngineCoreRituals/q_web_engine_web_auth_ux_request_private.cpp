@@ -21,3 +21,51 @@ void ritual_ZN33QWebEngineWebAuthUxRequestPrivateD1Ev(
     QWebEngineWebAuthUxRequestPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWebEngineWebAuthUxRequestPrivate::QWebEngineWebAuthUxRequestPrivate(cons
+//      t QWebEngineWebAuthUxRequestPrivate &other)
+extern "C" Q_DECL_EXPORT
+QWebEngineWebAuthUxRequestPrivate *ritual_ZN33QWebEngineWebAuthUxRequestPrivateC1ERKS_(
+    const QWebEngineWebAuthUxRequestPrivate *other) {
+  return new QWebEngineWebAuthUxRequestPrivate(*other);
+}
+
+//  reads the data member QWebEngineWebAuthUxRequest::WebAuthUxState
+//      QWebEngineWebAuthUxRequestPrivate::m_currentState
+extern "C" Q_DECL_EXPORT
+QWebEngineWebAuthUxRequest::WebAuthUxState ritual_get_33QWebEngineWebAuthUxRequestPrivate14m_currentState(
+    QWebEngineWebAuthUxRequestPrivate *self) {
+  return self->m_currentState;
+}
+
+//  writes the data member QWebEngineWebAuthUxRequest::WebAuthUxState
+//      QWebEngineWebAuthUxRequestPrivate::m_currentState
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QWebEngineWebAuthUxRequestPrivate14m_currentState(
+    QWebEngineWebAuthUxRequestPrivate *self,
+    QWebEngineWebAuthUxRequest::WebAuthUxState value) {
+  self->m_currentState = value;
+}
+
+//  reads the data member
+//      QtWebEngineCore::AuthenticatorRequestDialogController *
+//      QWebEngineWebAuthUxRequestPrivate::webAuthDialogController
+extern "C" Q_DECL_EXPORT
+QtWebEngineCore::AuthenticatorRequestDialogController *ritual_get_33QWebEngineWebAuthUxRequestPrivate23webAuthDialogController(
+    QWebEngineWebAuthUxRequestPrivate *self) {
+  return self->webAuthDialogController;
+}
+
+//  writes the data member
+//      QtWebEngineCore::AuthenticatorRequestDialogController *
+//      QWebEngineWebAuthUxRequestPrivate::webAuthDialogController
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QWebEngineWebAuthUxRequestPrivate23webAuthDialogController(
+    QWebEngineWebAuthUxRequestPrivate *self,
+    QtWebEngineCore::AuthenticatorRequestDialogController *value) {
+  self->webAuthDialogController = value;
+}

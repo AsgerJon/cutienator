@@ -118,6 +118,58 @@
     "ritual_own_ZN8AxisGrid17componentCompleteEv": ["nothing", "address"],
     "ritual_own_ZN8AxisGrid14geometryChangeERK6QRectFS2_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_8AxisGrid11m_smoothing": ["double", "address"],
+    "ritual_set_8AxisGrid11m_smoothing": ["nothing", "address", "double"],
+    "ritual_get_8AxisGrid13m_iResolution": ["address", "address"],
+    "ritual_set_8AxisGrid13m_iResolution": ["nothing", "address", "address"],
+    "ritual_get_8AxisGrid7m_origo": ["int", "address"],
+    "ritual_set_8AxisGrid7m_origo": ["nothing", "address", "int"],
+    "ritual_get_8AxisGrid16m_gridVisibility": ["address", "address"],
+    "ritual_set_8AxisGrid16m_gridVisibility": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8AxisGrid11m_gridWidth": ["double", "address"],
+    "ritual_set_8AxisGrid11m_gridWidth": ["nothing", "address", "double"],
+    "ritual_get_8AxisGrid12m_gridHeight": ["double", "address"],
+    "ritual_set_8AxisGrid12m_gridHeight": ["nothing", "address", "double"],
+    "ritual_get_8AxisGrid14m_gridMovement": ["address", "address"],
+    "ritual_set_8AxisGrid14m_gridMovement": ["nothing", "address", "address"],
+    "ritual_get_8AxisGrid14m_subGridColor": ["address", "address"],
+    "ritual_set_8AxisGrid14m_subGridColor": ["nothing", "address", "address"],
+    "ritual_get_8AxisGrid11m_gridColor": ["address", "address"],
+    "ritual_set_8AxisGrid11m_gridColor": ["nothing", "address", "address"],
+    "ritual_get_8AxisGrid25m_plotAreaBackgroundColor": ["address", "address"],
+    "ritual_set_8AxisGrid25m_plotAreaBackgroundColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8AxisGrid18m_subGridLineWidth": ["double", "address"],
+    "ritual_set_8AxisGrid18m_subGridLineWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_8AxisGrid15m_gridLineWidth": ["double", "address"],
+    "ritual_set_8AxisGrid15m_gridLineWidth": ["nothing", "address", "double"],
+    "ritual_get_8AxisGrid22m_verticalSubGridScale": ["double", "address"],
+    "ritual_set_8AxisGrid22m_verticalSubGridScale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_8AxisGrid24m_horizontalSubGridScale": ["double", "address"],
+    "ritual_set_8AxisGrid24m_horizontalSubGridScale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_8AxisGrid23m_isVerticalLogarithmic": ["bool", "address"],
+    "ritual_set_8AxisGrid23m_isVerticalLogarithmic": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8AxisGrid25m_isHorizontalLogarithmic": ["bool", "address"],
+    "ritual_set_8AxisGrid25m_isHorizontalLogarithmic": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8AxisGrid14m_verticalBase": ["double", "address"],
+    "ritual_set_8AxisGrid14m_verticalBase": ["nothing", "address", "double"],
+    "ritual_get_8AxisGrid16m_horizontalBase": ["double", "address"],
+    "ritual_set_8AxisGrid16m_horizontalBase": [
+      "nothing", "address", "double"
     ]
   }
 }

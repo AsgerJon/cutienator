@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -45,7 +46,7 @@ class QGeoPathEager(QGeoPath):
   What exists
   -----------
 
-  No function of Qt's QGeoPathEager yet. It can be made from Python, in 4
+  No function of Qt's QGeoPathEager yet. It can be made from Python, in 5
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -57,7 +58,7 @@ class QGeoPathEager(QGeoPath):
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -120,6 +121,17 @@ class QGeoPathEager(QGeoPath):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoPathEager:
+    """
+    Gives a new QGeoPathEager made by Qt's copy constructor: a C++
+    QGeoPathEager of its own, which Python owns, holding what this one holds.
+    """
+    return QGeoPathEager(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoPathEager:
+    """As '__copy__': C++ copies a QGeoPathEager whole."""
+    return QGeoPathEager(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +179,26 @@ class QGeoPathEager(QGeoPath):
     self._noteCreation(QGeoPathEager, lambda: Rituals.call(
         'ritual_ZN13QGeoPathEagerC1ERK5QListI14QGeoCoordinateERKd',
         self._valueOf(path), width,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoPathEager) -> None:
+    """
+    Notes what was given, for Qt's 'QGeoPathEager::QGeoPathEager(const
+    QGeoPathEager &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeopatheager.html#QGeoPathEager
+
+    Parameters
+    ----------
+
+    other : QGeoPathEager
+      Passed on as a value: Qt reads the C++ QGeoPathEager, which stays
+      Python's own.
+    """
+    #  QGeoPathEager::QGeoPathEager(const QGeoPathEager &other)
+    self._noteCreation(QGeoPathEager, lambda: Rituals.call(
+        'ritual_ZN13QGeoPathEagerC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QGeoPath)

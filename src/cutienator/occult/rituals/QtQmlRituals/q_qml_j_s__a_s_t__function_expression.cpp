@@ -298,3 +298,224 @@ QQmlJS::AST::FunctionExpression *ritual_own_ZN6QQmlJS3AST18FunctionExpression20a
     QQmlJS::AST::FunctionExpression *self) {
   return self->QQmlJS::AST::FunctionExpression::asFunctionDefinition();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringView QQmlJS::AST::FunctionExpression::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST18FunctionExpression4name(
+    QQmlJS::AST::FunctionExpression *self) {
+  return new QString(self->name.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::FunctionExpression::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18FunctionExpression4name(
+    QQmlJS::AST::FunctionExpression *self,
+    const QString *value) {
+  self->name = QStringView(*value);
+}
+
+//  reads the data member bool
+//      QQmlJS::AST::FunctionExpression::isArrowFunction
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlJS3AST18FunctionExpression15isArrowFunction(
+    QQmlJS::AST::FunctionExpression *self) {
+  return self->isArrowFunction;
+}
+
+//  writes the data member bool
+//      QQmlJS::AST::FunctionExpression::isArrowFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18FunctionExpression15isArrowFunction(
+    QQmlJS::AST::FunctionExpression *self,
+    bool value) {
+  self->isArrowFunction = value;
+}
+
+//  reads the data member bool QQmlJS::AST::FunctionExpression::isGenerator
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlJS3AST18FunctionExpression11isGenerator(
+    QQmlJS::AST::FunctionExpression *self) {
+  return self->isGenerator;
+}
+
+//  writes the data member bool QQmlJS::AST::FunctionExpression::isGenerator
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18FunctionExpression11isGenerator(
+    QQmlJS::AST::FunctionExpression *self,
+    bool value) {
+  self->isGenerator = value;
+}
+
+//  reads the data member FormalParameterList *
+//      QQmlJS::AST::FunctionExpression::formals
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::FormalParameterList *ritual_get_6QQmlJS3AST18FunctionExpression7formals(
+    QQmlJS::AST::FunctionExpression *self) {
+  return self->formals;
+}
+
+//  writes the data member FormalParameterList *
+//      QQmlJS::AST::FunctionExpression::formals
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18FunctionExpression7formals(
+    QQmlJS::AST::FunctionExpression *self,
+    QQmlJS::AST::FormalParameterList *value) {
+  self->formals = value;
+}
+
+//  reads the data member StatementList *
+//      QQmlJS::AST::FunctionExpression::body
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::StatementList *ritual_get_6QQmlJS3AST18FunctionExpression4body(
+    QQmlJS::AST::FunctionExpression *self) {
+  return self->body;
+}
+
+//  writes the data member StatementList *
+//      QQmlJS::AST::FunctionExpression::body
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18FunctionExpression4body(
+    QQmlJS::AST::FunctionExpression *self,
+    QQmlJS::AST::StatementList *value) {
+  self->body = value;
+}
+
+//  reads the data member TypeAnnotation *
+//      QQmlJS::AST::FunctionExpression::typeAnnotation
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::TypeAnnotation *ritual_get_6QQmlJS3AST18FunctionExpression14typeAnnotation(
+    QQmlJS::AST::FunctionExpression *self) {
+  return self->typeAnnotation;
+}
+
+//  writes the data member TypeAnnotation *
+//      QQmlJS::AST::FunctionExpression::typeAnnotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18FunctionExpression14typeAnnotation(
+    QQmlJS::AST::FunctionExpression *self,
+    QQmlJS::AST::TypeAnnotation *value) {
+  self->typeAnnotation = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::FunctionExpression::functionToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST18FunctionExpression13functionToken(
+    QQmlJS::AST::FunctionExpression *self) {
+  return &self->functionToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::FunctionExpression::functionToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18FunctionExpression13functionToken(
+    QQmlJS::AST::FunctionExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->functionToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::FunctionExpression::starToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST18FunctionExpression9starToken(
+    QQmlJS::AST::FunctionExpression *self) {
+  return &self->starToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::FunctionExpression::starToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18FunctionExpression9starToken(
+    QQmlJS::AST::FunctionExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->starToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::FunctionExpression::identifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST18FunctionExpression15identifierToken(
+    QQmlJS::AST::FunctionExpression *self) {
+  return &self->identifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::FunctionExpression::identifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18FunctionExpression15identifierToken(
+    QQmlJS::AST::FunctionExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->identifierToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::FunctionExpression::lparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST18FunctionExpression11lparenToken(
+    QQmlJS::AST::FunctionExpression *self) {
+  return &self->lparenToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::FunctionExpression::lparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18FunctionExpression11lparenToken(
+    QQmlJS::AST::FunctionExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lparenToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::FunctionExpression::rparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST18FunctionExpression11rparenToken(
+    QQmlJS::AST::FunctionExpression *self) {
+  return &self->rparenToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::FunctionExpression::rparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18FunctionExpression11rparenToken(
+    QQmlJS::AST::FunctionExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rparenToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::FunctionExpression::lbraceToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST18FunctionExpression11lbraceToken(
+    QQmlJS::AST::FunctionExpression *self) {
+  return &self->lbraceToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::FunctionExpression::lbraceToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18FunctionExpression11lbraceToken(
+    QQmlJS::AST::FunctionExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lbraceToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::FunctionExpression::rbraceToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST18FunctionExpression11rbraceToken(
+    QQmlJS::AST::FunctionExpression *self) {
+  return &self->rbraceToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::FunctionExpression::rbraceToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18FunctionExpression11rbraceToken(
+    QQmlJS::AST::FunctionExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rbraceToken = *value;
+}

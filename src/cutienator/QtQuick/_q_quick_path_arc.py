@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class QQuickPathArc(QQuickCurve):
   'setDirection', 'xAxisRotation', 'setXAxisRotation', 'addToPath',
   'radiusXChanged', 'radiusYChanged', 'useLargeArcChanged',
   'directionChanged', 'xAxisRotationChanged'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QQuickPathArc that Python
+  can read are attributes, 5 in all: '_radiusX', '_radiusY', '_useLargeArc',
+  '_direction', '_xAxisRotation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -166,12 +170,65 @@ class QQuickPathArc(QQuickCurve):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathArc, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  _radiusX = Field()
+  _radiusY = Field()
+  _useLargeArc = Field()
+  _direction = Field()
+  _xAxisRotation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_radiusX.GET
+  def _getRadiusX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathArc::_radiusX'.
+    """
+    #  reads the data member qreal QQuickPathArc::_radiusX
+    return self.uglySide.call('ritual_get_13QQuickPathArc8_radiusX')
+
+  @_radiusY.GET
+  def _getRadiusY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathArc::_radiusY'.
+    """
+    #  reads the data member qreal QQuickPathArc::_radiusY
+    return self.uglySide.call('ritual_get_13QQuickPathArc8_radiusY')
+
+  @_useLargeArc.GET
+  def _getUseLargeArc(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathArc::_useLargeArc'.
+    """
+    #  reads the data member bool QQuickPathArc::_useLargeArc
+    return self.uglySide.call('ritual_get_13QQuickPathArc12_useLargeArc')
+
+  @_direction.GET
+  def _getDirection(self) -> ArcDirection:
+    """
+    Reads Qt's data member 'QQuickPathArc::ArcDirection
+    QQuickPathArc::_direction'.
+    """
+    #  reads the data member ArcDirection QQuickPathArc::_direction
+    return QQuickPathArc.ArcDirection(self.uglySide.call(
+        'ritual_get_13QQuickPathArc10_direction',
+    ))
+
+  @_xAxisRotation.GET
+  def _getXAxisRotation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathArc::_xAxisRotation'.
+    """
+    #  reads the data member qreal QQuickPathArc::_xAxisRotation
+    return self.uglySide.call('ritual_get_13QQuickPathArc14_xAxisRotation')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -249,6 +306,62 @@ class QQuickPathArc(QQuickCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_radiusX.SET
+  def _setRadiusX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathArc::_radiusX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_radiusX', value, int, float)
+    #  writes the data member qreal QQuickPathArc::_radiusX
+    self.uglySide.call('ritual_set_13QQuickPathArc8_radiusX', value)
+
+  @_radiusY.SET
+  def _setRadiusY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathArc::_radiusY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_radiusY', value, int, float)
+    #  writes the data member qreal QQuickPathArc::_radiusY
+    self.uglySide.call('ritual_set_13QQuickPathArc8_radiusY', value)
+
+  @_useLargeArc.SET
+  def _setUseLargeArc(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathArc::_useLargeArc'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_useLargeArc', value, bool)
+    #  writes the data member bool QQuickPathArc::_useLargeArc
+    self.uglySide.call('ritual_set_13QQuickPathArc12_useLargeArc', value)
+
+  @_direction.SET
+  def _setDirection(self, value: ArcDirection) -> None:
+    """
+    Writes Qt's data member 'QQuickPathArc::ArcDirection
+    QQuickPathArc::_direction'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQuickPathArc.ArcDirection):
+      raise TypeException('_direction', value, QQuickPathArc.ArcDirection)
+    #  writes the data member ArcDirection QQuickPathArc::_direction
+    self.uglySide.call('ritual_set_13QQuickPathArc10_direction', value.value)
+
+  @_xAxisRotation.SET
+  def _setXAxisRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathArc::_xAxisRotation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_xAxisRotation', value, int, float)
+    #  writes the data member qreal QQuickPathArc::_xAxisRotation
+    self.uglySide.call('ritual_set_13QQuickPathArc14_xAxisRotation', value)
 
   @overload(float)
   def setRadiusX(self, radius: float) -> None:

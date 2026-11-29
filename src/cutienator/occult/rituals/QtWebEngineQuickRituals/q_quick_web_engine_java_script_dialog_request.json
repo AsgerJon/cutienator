@@ -55,6 +55,42 @@
     ],
     "ritual_take_QQuickWebEngineJavaScriptDialogRequest": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_38QQuickWebEngineJavaScriptDialogRequest9m_message": [
+      "text", "address"
+    ],
+    "ritual_set_38QQuickWebEngineJavaScriptDialogRequest9m_message": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_38QQuickWebEngineJavaScriptDialogRequest15m_defaultPrompt": [
+      "text", "address"
+    ],
+    "ritual_set_38QQuickWebEngineJavaScriptDialogRequest15m_defaultPrompt": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_38QQuickWebEngineJavaScriptDialogRequest7m_title": [
+      "text", "address"
+    ],
+    "ritual_set_38QQuickWebEngineJavaScriptDialogRequest7m_title": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_38QQuickWebEngineJavaScriptDialogRequest6m_type": [
+      "int", "address"
+    ],
+    "ritual_set_38QQuickWebEngineJavaScriptDialogRequest6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_38QQuickWebEngineJavaScriptDialogRequest16m_securityOrigin": [
+      "address", "address"
+    ],
+    "ritual_set_38QQuickWebEngineJavaScriptDialogRequest16m_securityOrigin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QQuickWebEngineJavaScriptDialogRequest10m_accepted": [
+      "bool", "address"
+    ],
+    "ritual_set_38QQuickWebEngineJavaScriptDialogRequest10m_accepted": [
+      "nothing", "address", "bool"
     ]
   }
 }

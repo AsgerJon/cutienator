@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QDesignerDialog(QDialog):
 
   Every function of Qt's QDesignerDialog that has a ritual and that Python
   can call so far, 4 names in all: 'metaObject', 'tr', 'minimumSizeHint',
-  'paintEvent'. It can be made from Python, in 1 way; see '__init__'.
+  'paintEvent'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QDesignerDialog that Python can read are attributes, 1
+  in all: 'm_formWindow'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,12 +146,31 @@ class QDesignerDialog(QDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDesignerDialog, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_formWindow = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_formWindow.GET
+  def _getM_formWindow(self) -> Optional[qdesigner_internal.FormWindowBase]:
+    """
+    Reads Qt's data member 'qdesigner_internal::FormWindowBase *
+    QDesignerDialog::m_formWindow'.
+    """
+    #  reads the data member qdesigner_internal::FormWindowBase *
+    #      QDesignerDialog::m_formWindow
+    address = self.uglySide.call(
+        'ritual_get_15QDesignerDialog12m_formWindow',
+    )
+    return qdesigner_internal.FormWindowBase._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -191,6 +214,25 @@ class QDesignerDialog(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_formWindow.SET
+  def _setM_formWindow(
+      self,
+      value: qdesigner_internal.FormWindowBase,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::FormWindowBase *
+    QDesignerDialog::m_formWindow'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.FormWindowBase, NoneType)):
+      raise TypeException(
+          'm_formWindow', value, qdesigner_internal.FormWindowBase, NoneType)
+    #  writes the data member qdesigner_internal::FormWindowBase *
+    #      QDesignerDialog::m_formWindow
+    self.uglySide.call(
+        'ritual_set_15QDesignerDialog12m_formWindow', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

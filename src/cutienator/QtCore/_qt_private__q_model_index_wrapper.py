@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QModelIndexWrapper(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtPrivate::QModelIndexWrapper that has a ritual and
   that Python can call so far, 2 names in all: '__eq__', '__ne__'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QtPrivate::QModelIndexWrapper that Python can read are attributes, 1 in
+  all: 'index'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,6 +109,12 @@ class QModelIndexWrapper(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::QModelIndexWrapper, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  index = Field()
 
   #  Virtual Variables
 
@@ -112,9 +122,41 @@ class QModelIndexWrapper(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @index.GET
+  def _getIndex(self) -> QModelIndex:
+    """
+    Reads Qt's data member 'QModelIndex QtPrivate::QModelIndexWrapper::index'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QtPrivate::QModelIndexWrapper. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QModelIndex QtPrivate::QModelIndexWrapper::index
+    address = self.uglySide.call(
+        'ritual_get_9QtPrivate18QModelIndexWrapper5index',
+    )
+    from . import QModelIndex
+    return QModelIndex._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.SET
+  def _setIndex(self, value: QModelIndex) -> None:
+    """
+    Writes Qt's data member 'QModelIndex
+    QtPrivate::QModelIndexWrapper::index'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QModelIndex
+    if not isinstance(value, QModelIndex):
+      raise TypeException('index', value, QModelIndex)
+    #  writes the data member QModelIndex
+    #      QtPrivate::QModelIndexWrapper::index
+    self.uglySide.call(
+        'ritual_set_9QtPrivate18QModelIndexWrapper5index',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +165,18 @@ class QModelIndexWrapper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QModelIndexWrapper:
+    """
+    Gives a new QtPrivate::QModelIndexWrapper made by Qt's copy constructor:
+    a C++ QtPrivate::QModelIndexWrapper of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QModelIndexWrapper(self)
+
+  def __deepcopy__(self, memo: dict) -> QModelIndexWrapper:
+    """As '__copy__': C++ copies a QtPrivate::QModelIndexWrapper whole."""
+    return QModelIndexWrapper(self)
 
   @overload(THIS)
   def __eq__(self, r: QModelIndexWrapper) -> bool:
@@ -258,6 +312,30 @@ class QModelIndexWrapper(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QModelIndexWrapper, lambda: Rituals.call(
         'ritual_ZN9QtPrivate18QModelIndexWrapperC1ERK11QModelIndex',
         self._valueOf(i),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QModelIndexWrapper) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QModelIndexWrapper::QModelIndexWrapper(const
+    QtPrivate::QModelIndexWrapper &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qmodelindexwrapper.html
+
+    Parameters
+    ----------
+
+    other : QModelIndexWrapper
+      Passed on as a value: Qt reads the C++ QtPrivate::QModelIndexWrapper,
+      which stays Python's own.
+    """
+    #  QtPrivate::QModelIndexWrapper::QModelIndexWrapper(const
+    #      QtPrivate::QModelIndexWrapper &other)
+    self._noteCreation(QModelIndexWrapper, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate18QModelIndexWrapperC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

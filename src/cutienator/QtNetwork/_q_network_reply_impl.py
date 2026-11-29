@@ -66,7 +66,8 @@ class QNetworkReplyImpl(QNetworkReply):
   - Qt's 'QNetworkReplyImpl::~QNetworkReplyImpl()': the destructor: Python
     never removes a C++ QNetworkReplyImpl.
   - Qt's 'qint64 QNetworkReplyImpl::readData(char *data, qint64 maxlen)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
   - Qt's 'const QNetworkReplyImplPrivate *QNetworkReplyImpl::d_func() const':
     takes in Python what 'QNetworkReplyImplPrivate
     *QNetworkReplyImpl::d_func()' takes.

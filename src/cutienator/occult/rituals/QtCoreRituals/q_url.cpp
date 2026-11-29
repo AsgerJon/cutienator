@@ -578,3 +578,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QUrl(QList<QUrl> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QUrlPrivate * QUrl::d
+extern "C" Q_DECL_EXPORT
+QUrlPrivate *ritual_get_4QUrl1d(QUrl *self) {
+  return self->d;
+}
+
+//  writes the data member QUrlPrivate * QUrl::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QUrl1d(QUrl *self, QUrlPrivate *value) {
+  self->d = value;
+}

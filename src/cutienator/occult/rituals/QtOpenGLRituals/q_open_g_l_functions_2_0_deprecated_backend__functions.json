@@ -7,6 +7,228 @@
   "sigils": {
     "ritual_ZN38QOpenGLFunctions_2_0_DeprecatedBackend9FunctionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN38QOpenGLFunctions_2_0_DeprecatedBackend9FunctionsC1Ev": [
+      "address"
+    ],
+    "ritual_ZN38QOpenGLFunctions_2_0_DeprecatedBackend9FunctionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16VertexAttrib4usv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16VertexAttrib4usv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16VertexAttrib4uiv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16VertexAttrib4uiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16VertexAttrib4ubv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16VertexAttrib4ubv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib4sv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib4sv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib4s": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib4s": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib4iv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib4iv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib4fv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib4fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib4f": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib4f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib4dv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib4dv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib4d": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib4d": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib4bv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib4bv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions17VertexAttrib4Nusv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions17VertexAttrib4Nusv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions17VertexAttrib4Nuiv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions17VertexAttrib4Nuiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions17VertexAttrib4Nubv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions17VertexAttrib4Nubv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16VertexAttrib4Nub": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16VertexAttrib4Nub": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16VertexAttrib4Nsv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16VertexAttrib4Nsv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16VertexAttrib4Niv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16VertexAttrib4Niv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16VertexAttrib4Nbv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions16VertexAttrib4Nbv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib3sv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib3sv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib3s": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib3s": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib3fv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib3fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib3f": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib3f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib3dv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib3dv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib3d": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib3d": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib2sv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib2sv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib2s": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib2s": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib2fv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib2fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib2f": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib2f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib2dv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib2dv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib2d": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib2d": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib1sv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib1sv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib1s": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib1s": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib1fv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib1fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib1f": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib1f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib1dv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions15VertexAttrib1dv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib1d": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib1d": [
+      "nothing", "address", "address"
     ]
   }
 }

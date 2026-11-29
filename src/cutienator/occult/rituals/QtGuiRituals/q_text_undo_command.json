@@ -8,6 +8,49 @@
     "ritual_ZN16QTextUndoCommand8tryMergeERKS_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN16QTextUndoCommandD1Ev": ["nothing", "address"]
+    "ritual_ZN16QTextUndoCommandD1Ev": ["nothing", "address"],
+    "ritual_ZN16QTextUndoCommandC1Ev": ["address"],
+    "ritual_ZN16QTextUndoCommandC1ERKS_": ["address", "address"],
+    "ritual_get_16QTextUndoCommand7command": ["unsigned short", "address"],
+    "ritual_set_16QTextUndoCommand7command": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_16QTextUndoCommand10block_part": ["unsigned int", "address"],
+    "ritual_set_16QTextUndoCommand10block_part": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QTextUndoCommand9block_end": ["unsigned int", "address"],
+    "ritual_set_16QTextUndoCommand9block_end": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QTextUndoCommand13block_padding": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QTextUndoCommand13block_padding": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QTextUndoCommand9operation": ["unsigned char", "address"],
+    "ritual_set_16QTextUndoCommand9operation": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_16QTextUndoCommand6format": ["int", "address"],
+    "ritual_set_16QTextUndoCommand6format": ["nothing", "address", "int"],
+    "ritual_get_16QTextUndoCommand6strPos": ["unsigned int", "address"],
+    "ritual_set_16QTextUndoCommand6strPos": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QTextUndoCommand3pos": ["unsigned int", "address"],
+    "ritual_set_16QTextUndoCommand3pos": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QTextUndoCommand8revision": ["unsigned int", "address"],
+    "ritual_set_16QTextUndoCommand8revision": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_list_make_QTextUndoCommand": ["address"],
+    "ritual_list_add_QTextUndoCommand": ["nothing", "address", "address"],
+    "ritual_list_size_QTextUndoCommand": ["long long", "address"],
+    "ritual_list_at_QTextUndoCommand": ["address", "address", "long long"],
+    "ritual_list_drop_QTextUndoCommand": ["nothing", "address"]
   }
 }

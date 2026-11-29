@@ -931,3 +931,69 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN14QQuick3DItem2D12markAllDirtyEv(QQuick3DItem2D *self) {
   self->QQuick3DItem2D::markAllDirty();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/qquickitem.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector<QQuickItem *> QQuick3DItem2D::m_sourceItems
+extern "C" Q_DECL_EXPORT
+QList<QQuickItem *> *ritual_get_14QQuick3DItem2D13m_sourceItems(
+    QQuick3DItem2D *self) {
+  return &self->m_sourceItems;
+}
+
+//  writes the data member QVector<QQuickItem *>
+//      QQuick3DItem2D::m_sourceItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DItem2D13m_sourceItems(
+    QQuick3DItem2D *self,
+    const QList<QQuickItem *> *value) {
+  self->m_sourceItems = *value;
+}
+
+//  reads the data member QQuickWindow * QQuick3DItem2D::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_14QQuick3DItem2D8m_window(QQuick3DItem2D *self) {
+  return self->m_window;
+}
+
+//  writes the data member QQuickWindow * QQuick3DItem2D::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DItem2D8m_window(
+    QQuick3DItem2D *self,
+    QQuickWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member QQuickItem * QQuick3DItem2D::m_contentItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_14QQuick3DItem2D13m_contentItem(
+    QQuick3DItem2D *self) {
+  return self->m_contentItem;
+}
+
+//  writes the data member QQuickItem * QQuick3DItem2D::m_contentItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DItem2D13m_contentItem(
+    QQuick3DItem2D *self,
+    QQuickItem *value) {
+  self->m_contentItem = value;
+}
+
+//  reads the data member bool QQuick3DItem2D::m_pickingDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuick3DItem2D14m_pickingDirty(QQuick3DItem2D *self) {
+  return self->m_pickingDirty;
+}
+
+//  writes the data member bool QQuick3DItem2D::m_pickingDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DItem2D14m_pickingDirty(
+    QQuick3DItem2D *self,
+    bool value) {
+  self->m_pickingDirty = value;
+}

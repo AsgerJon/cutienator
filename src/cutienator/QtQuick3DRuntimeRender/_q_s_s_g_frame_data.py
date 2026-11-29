@@ -10,8 +10,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +50,9 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGFrameData that has a ritual and that Python can
   call so far, 6 names in all: 'scheduleRenderResults', 'getRenderResult',
   'getPipelineState', 'contextInterface', 'clear', 'getCurrent'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QSSGFrameData that Python can read are attributes, 1 in all: 'm_ctx'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +66,8 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGCameraId QSSGFrameData::activeCamera() const': gives the enum
     'QSSGCameraId', whose class cannot be named here.
   - Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(quint32 layerMask,
-    TypeMask typeMask) const': gives a type Python has no way to take yet.
+    TypeMask typeMask) const': gives a list of the enum 'QSSGNodeId', which
+    no class declares, so no class has the rituals of its list.
   - Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(QSSGCameraId cameraId,
     TypeMask typeMask) const': names the enum 'QSSGCameraId', whose class
     cannot be named here.
@@ -134,8 +140,10 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGFrameData::Result yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QSSGFrameData::Result yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGFrameData::Result that Python can read are attributes, 2 in all:
+    'texture', 'buffer'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -179,6 +187,13 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGFrameData::Result, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    texture = Field()
+    buffer = Field()
 
     #  Virtual Variables
 
@@ -186,9 +201,66 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @texture.GET
+    def _getTexture(self) -> Optional[QRhiTexture]:
+      """
+      Reads Qt's data member 'QRhiTexture * QSSGFrameData::Result::texture'.
+      """
+      #  reads the data member QRhiTexture * QSSGFrameData::Result::texture
+      address = self.uglySide.call(
+          'ritual_get_13QSSGFrameData6Result7texture',
+      )
+      from ..QtGui import QRhiTexture
+      return QRhiTexture._cuteAt(address)
+
+    @buffer.GET
+    def _getBuffer(self) -> Optional[QRhiRenderBuffer]:
+      """
+      Reads Qt's data member 'QRhiRenderBuffer *
+      QSSGFrameData::Result::buffer'.
+      """
+      #  reads the data member QRhiRenderBuffer *
+      #      QSSGFrameData::Result::buffer
+      address = self.uglySide.call(
+          'ritual_get_13QSSGFrameData6Result6buffer',
+      )
+      from ..QtGui import QRhiRenderBuffer
+      return QRhiRenderBuffer._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @texture.SET
+    def _setTexture(self, value: QRhiTexture) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture * QSSGFrameData::Result::texture'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiTexture
+      if not isinstance(value, (QRhiTexture, NoneType)):
+        raise TypeException('texture', value, QRhiTexture, NoneType)
+      #  writes the data member QRhiTexture * QSSGFrameData::Result::texture
+      self.uglySide.call(
+          'ritual_set_13QSSGFrameData6Result7texture',
+          self._addressOf(value),
+      )
+
+    @buffer.SET
+    def _setBuffer(self, value: QRhiRenderBuffer) -> None:
+      """
+      Writes Qt's data member 'QRhiRenderBuffer *
+      QSSGFrameData::Result::buffer'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiRenderBuffer
+      if not isinstance(value, (QRhiRenderBuffer, NoneType)):
+        raise TypeException('buffer', value, QRhiRenderBuffer, NoneType)
+      #  writes the data member QRhiRenderBuffer *
+      #      QSSGFrameData::Result::buffer
+      self.uglySide.call(
+          'ritual_set_13QSSGFrameData6Result6buffer', self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,9 +270,54 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Result:
+      """
+      Gives a new QSSGFrameData::Result made by Qt's copy constructor: a C++
+      QSSGFrameData::Result of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QSSGFrameData.Result(self)
+
+    def __deepcopy__(self, memo: dict) -> Result:
+      """As '__copy__': C++ copies a QSSGFrameData::Result whole."""
+      return QSSGFrameData.Result(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QSSGFrameData::Result::Result()', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qssgframedata-result.html#Result
+      """
+      #  QSSGFrameData::Result::Result()
+      self._noteCreation(QSSGFrameData.Result, lambda: Rituals.call(
+          'ritual_ZN13QSSGFrameData6ResultC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGFrameData.Result) -> None:
+      """
+      Notes what was given, for Qt's 'QSSGFrameData::Result::Result(const
+      QSSGFrameData::Result &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qssgframedata-result.html#Result
+
+      Parameters
+      ----------
+
+      other : QSSGFrameData.Result
+        Passed on as a value: Qt reads the C++ QSSGFrameData::Result, which
+        stays Python's own.
+      """
+      #  QSSGFrameData::Result::Result(const QSSGFrameData::Result &other)
+      self._noteCreation(QSSGFrameData.Result, lambda: Rituals.call(
+          'ritual_ZN13QSSGFrameData6ResultC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,12 +361,30 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGFrameData, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_ctx = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_ctx.GET
+  def _getM_ctx(self) -> Optional[QSSGRenderContextInterface]:
+    """
+    Reads Qt's data member 'QSSGRenderContextInterface *
+    QSSGFrameData::m_ctx'.
+    """
+    #  reads the data member QSSGRenderContextInterface *
+    #      QSSGFrameData::m_ctx
+    address = self.uglySide.call('ritual_get_13QSSGFrameData5m_ctx')
+    from . import QSSGRenderContextInterface
+    return QSSGRenderContextInterface._cuteAt(address)
 
   @overload(RenderResult)
   def getRenderResult(self, id: RenderResult) -> Result:
@@ -345,6 +480,23 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_ctx.SET
+  def _setM_ctx(self, value: QSSGRenderContextInterface) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderContextInterface *
+    QSSGFrameData::m_ctx'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    from . import QSSGRenderContextInterface
+    if not isinstance(value, (QSSGRenderContextInterface, NoneType)):
+      raise TypeException(
+          'm_ctx', value, QSSGRenderContextInterface, NoneType)
+    #  writes the data member QSSGRenderContextInterface *
+    #      QSSGFrameData::m_ctx
+    self.uglySide.call(
+        'ritual_set_13QSSGFrameData5m_ctx', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -352,6 +504,17 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGFrameData:
+    """
+    Gives a new QSSGFrameData made by Qt's copy constructor: a C++
+    QSSGFrameData of its own, which Python owns, holding what this one holds.
+    """
+    return QSSGFrameData(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGFrameData:
+    """As '__copy__': C++ copies a QSSGFrameData whole."""
+    return QSSGFrameData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -391,6 +554,26 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGFrameData, lambda: Rituals.call(
         'ritual_ZN13QSSGFrameDataC1EP26QSSGRenderContextInterface',
         self._addressOf(ctx),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGFrameData) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGFrameData::QSSGFrameData(const
+    QSSGFrameData &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgframedata.html#QSSGFrameData
+
+    Parameters
+    ----------
+
+    other : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own.
+    """
+    #  QSSGFrameData::QSSGFrameData(const QSSGFrameData &other)
+    self._noteCreation(QSSGFrameData, lambda: Rituals.call(
+        'ritual_ZN13QSSGFrameDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -472,7 +655,8 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
   def getLayerNodes(*__, **_) -> Never:
     """
     - Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(quint32 layerMask,
-      TypeMask typeMask) const': gives a type Python has no way to take yet.
+      TypeMask typeMask) const': gives a list of the enum 'QSSGNodeId', which
+      no class declares, so no class has the rituals of its list.
     - Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(QSSGCameraId
       cameraId, TypeMask typeMask) const': names the enum 'QSSGCameraId',
       whose class cannot be named here.
@@ -480,8 +664,8 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     raise NotImplementedError(
         "'QSSGFrameData.getLayerNodes' has no cute function yet. Qt's "
         "'QSSGNodeIdList QSSGFrameData::getLayerNodes(quint32 layerMask, "
-        "TypeMask typeMask) const': gives a type Python has no way to take "
-        "yet. Qt's 'QSSGNodeIdList "
-        "QSSGFrameData::getLayerNodes(QSSGCameraId cameraId, TypeMask "
-        "typeMask) const': names the enum 'QSSGCameraId', whose class "
-        "cannot be named here.")
+        "TypeMask typeMask) const': gives a list of the enum 'QSSGNodeId', "
+        "which no class declares, so no class has the rituals of its list. "
+        "Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(QSSGCameraId "
+        "cameraId, TypeMask typeMask) const': names the enum "
+        "'QSSGCameraId', whose class cannot be named here.")

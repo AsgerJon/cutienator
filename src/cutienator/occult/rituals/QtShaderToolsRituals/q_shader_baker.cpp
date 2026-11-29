@@ -168,3 +168,21 @@ extern "C" Q_DECL_EXPORT
 QString *ritual_ZNK12QShaderBaker12errorMessageEv(const QShaderBaker *self) {
   return new QString(self->errorMessage());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QShaderBakerPrivate * QShaderBaker::d
+extern "C" Q_DECL_EXPORT
+QShaderBakerPrivate *ritual_get_12QShaderBaker1d(QShaderBaker *self) {
+  return self->d;
+}
+
+//  writes the data member QShaderBakerPrivate * QShaderBaker::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QShaderBaker1d(
+    QShaderBaker *self,
+    QShaderBakerPrivate *value) {
+  self->d = value;
+}

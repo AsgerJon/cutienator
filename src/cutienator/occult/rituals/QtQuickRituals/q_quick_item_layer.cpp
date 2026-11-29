@@ -792,3 +792,247 @@ void ritual_own_ZN15QQuickItemLayer21itemVisibilityChangedEP10QQuickItem(
 }
 
 #endif  // QT_CONFIG(quick_shadereffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_shadereffect)
+
+//  reads the data member QQuickItem * QQuickItemLayer::m_item
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_15QQuickItemLayer6m_item(QQuickItemLayer *self) {
+  return self->m_item;
+}
+
+//  writes the data member QQuickItem * QQuickItemLayer::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer6m_item(
+    QQuickItemLayer *self,
+    QQuickItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member bool QQuickItemLayer::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuickItemLayer9m_enabled(QQuickItemLayer *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuickItemLayer::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer9m_enabled(
+    QQuickItemLayer *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member bool QQuickItemLayer::m_mipmap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuickItemLayer8m_mipmap(QQuickItemLayer *self) {
+  return self->m_mipmap;
+}
+
+//  writes the data member bool QQuickItemLayer::m_mipmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer8m_mipmap(
+    QQuickItemLayer *self,
+    bool value) {
+  self->m_mipmap = value;
+}
+
+//  reads the data member bool QQuickItemLayer::m_smooth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuickItemLayer8m_smooth(QQuickItemLayer *self) {
+  return self->m_smooth;
+}
+
+//  writes the data member bool QQuickItemLayer::m_smooth
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer8m_smooth(
+    QQuickItemLayer *self,
+    bool value) {
+  self->m_smooth = value;
+}
+
+//  reads the data member bool QQuickItemLayer::m_live
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuickItemLayer6m_live(QQuickItemLayer *self) {
+  return self->m_live;
+}
+
+//  writes the data member bool QQuickItemLayer::m_live
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer6m_live(QQuickItemLayer *self, bool value) {
+  self->m_live = value;
+}
+
+//  reads the data member bool QQuickItemLayer::m_componentComplete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuickItemLayer19m_componentComplete(
+    QQuickItemLayer *self) {
+  return self->m_componentComplete;
+}
+
+//  writes the data member bool QQuickItemLayer::m_componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer19m_componentComplete(
+    QQuickItemLayer *self,
+    bool value) {
+  self->m_componentComplete = value;
+}
+
+//  reads the data member QQuickShaderEffectSource::WrapMode
+//      QQuickItemLayer::m_wrapMode
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffectSource::WrapMode ritual_get_15QQuickItemLayer10m_wrapMode(
+    QQuickItemLayer *self) {
+  return self->m_wrapMode;
+}
+
+//  writes the data member QQuickShaderEffectSource::WrapMode
+//      QQuickItemLayer::m_wrapMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer10m_wrapMode(
+    QQuickItemLayer *self,
+    QQuickShaderEffectSource::WrapMode value) {
+  self->m_wrapMode = value;
+}
+
+//  reads the data member QQuickShaderEffectSource::Format
+//      QQuickItemLayer::m_format
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffectSource::Format ritual_get_15QQuickItemLayer8m_format(
+    QQuickItemLayer *self) {
+  return self->m_format;
+}
+
+//  writes the data member QQuickShaderEffectSource::Format
+//      QQuickItemLayer::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer8m_format(
+    QQuickItemLayer *self,
+    QQuickShaderEffectSource::Format value) {
+  self->m_format = value;
+}
+
+//  reads the data member QSize QQuickItemLayer::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_15QQuickItemLayer6m_size(QQuickItemLayer *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QQuickItemLayer::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer6m_size(
+    QQuickItemLayer *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member QRectF QQuickItemLayer::m_sourceRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_15QQuickItemLayer12m_sourceRect(QQuickItemLayer *self) {
+  return &self->m_sourceRect;
+}
+
+//  writes the data member QRectF QQuickItemLayer::m_sourceRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer12m_sourceRect(
+    QQuickItemLayer *self,
+    const QRectF *value) {
+  self->m_sourceRect = *value;
+}
+
+//  reads the data member QByteArray QQuickItemLayer::m_name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_15QQuickItemLayer6m_name(QQuickItemLayer *self) {
+  return &self->m_name;
+}
+
+//  writes the data member QByteArray QQuickItemLayer::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer6m_name(
+    QQuickItemLayer *self,
+    const QByteArray *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QQmlComponent * QQuickItemLayer::m_effectComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QQuickItemLayer17m_effectComponent(
+    QQuickItemLayer *self) {
+  return self->m_effectComponent;
+}
+
+//  writes the data member QQmlComponent * QQuickItemLayer::m_effectComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer17m_effectComponent(
+    QQuickItemLayer *self,
+    QQmlComponent *value) {
+  self->m_effectComponent = value;
+}
+
+//  reads the data member QQuickItem * QQuickItemLayer::m_effect
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_15QQuickItemLayer8m_effect(QQuickItemLayer *self) {
+  return self->m_effect;
+}
+
+//  writes the data member QQuickItem * QQuickItemLayer::m_effect
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer8m_effect(
+    QQuickItemLayer *self,
+    QQuickItem *value) {
+  self->m_effect = value;
+}
+
+//  reads the data member QQuickShaderEffectSource *
+//      QQuickItemLayer::m_effectSource
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffectSource *ritual_get_15QQuickItemLayer14m_effectSource(
+    QQuickItemLayer *self) {
+  return self->m_effectSource;
+}
+
+//  writes the data member QQuickShaderEffectSource *
+//      QQuickItemLayer::m_effectSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer14m_effectSource(
+    QQuickItemLayer *self,
+    QQuickShaderEffectSource *value) {
+  self->m_effectSource = value;
+}
+
+//  reads the data member QQuickShaderEffectSource::TextureMirroring
+//      QQuickItemLayer::m_textureMirroring
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffectSource::TextureMirroring ritual_get_15QQuickItemLayer18m_textureMirroring(
+    QQuickItemLayer *self) {
+  return self->m_textureMirroring;
+}
+
+//  writes the data member QQuickShaderEffectSource::TextureMirroring
+//      QQuickItemLayer::m_textureMirroring
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer18m_textureMirroring(
+    QQuickItemLayer *self,
+    QQuickShaderEffectSource::TextureMirroring value) {
+  self->m_textureMirroring = value;
+}
+
+//  reads the data member int QQuickItemLayer::m_samples
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQuickItemLayer9m_samples(QQuickItemLayer *self) {
+  return self->m_samples;
+}
+
+//  writes the data member int QQuickItemLayer::m_samples
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickItemLayer9m_samples(
+    QQuickItemLayer *self,
+    int value) {
+  self->m_samples = value;
+}
+
+#endif  // QT_CONFIG(quick_shadereffect)

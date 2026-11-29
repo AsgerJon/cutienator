@@ -24,6 +24,10 @@
     "ritual_ZN10QHstsStore11evictPolicyERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN10QHstsStore13endHstsGroupsEv": ["nothing", "address"]
+    "ritual_ZN10QHstsStore13endHstsGroupsEv": ["nothing", "address"],
+    "ritual_get_10QHstsStore16observedPolicies": ["address", "address"],
+    "ritual_set_10QHstsStore16observedPolicies": [
+      "nothing", "address", "address"
+    ]
   }
 }

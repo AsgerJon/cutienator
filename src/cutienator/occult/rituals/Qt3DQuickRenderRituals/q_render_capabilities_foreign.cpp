@@ -27,3 +27,21 @@ void ritual_ZN26QRenderCapabilitiesForeignD1Ev(
     QRenderCapabilitiesForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRenderCapabilitiesForeign::QRenderCapabilitiesForeign()
+extern "C" Q_DECL_EXPORT
+QRenderCapabilitiesForeign *ritual_ZN26QRenderCapabilitiesForeignC1Ev() {
+  return new QRenderCapabilitiesForeign();
+}
+
+//  QRenderCapabilitiesForeign::QRenderCapabilitiesForeign(const
+//      QRenderCapabilitiesForeign &other)
+extern "C" Q_DECL_EXPORT
+QRenderCapabilitiesForeign *ritual_ZN26QRenderCapabilitiesForeignC1ERKS_(
+    const QRenderCapabilitiesForeign *other) {
+  return new QRenderCapabilitiesForeign(*other);
+}

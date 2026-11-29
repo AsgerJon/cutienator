@@ -592,6 +592,18 @@ class QTextureFileData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextureFileData:
+    """
+    Gives a new QTextureFileData made by Qt's copy constructor: a C++
+    QTextureFileData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextureFileData(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextureFileData:
+    """As '__copy__': C++ copies a QTextureFileData whole."""
+    return QTextureFileData(self)
+
   @overload(QDebug)
   def __rlshift__(self, dbg: QDebug) -> QDebug:
     """

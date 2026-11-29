@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +44,10 @@ class QSystemSemaphorePrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSystemSemaphorePrivate that has a ritual and that
   Python can call so far, 7 names in all: 'setUnixErrorString', 'setError',
   'clearError', 'constructBackend', 'destructBackend', 'handle',
-  'cleanHandle'. It can be made from Python, in 1 way; see '__init__'.
+  'cleanHandle'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QSystemSemaphorePrivate that Python can read are
+  attributes, 4 in all: 'nativeKey', 'errorString', 'initialValue', 'error';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,7 +90,9 @@ class QSystemSemaphorePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QSystemSemaphorePrivate::Backend yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 1 way; see '__init__'. The data members of Qt's
+    QSystemSemaphorePrivate::Backend that Python can read are attributes, 3
+    in all: 'posix', 'sysv', 'win32'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -123,6 +130,15 @@ class QSystemSemaphorePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSystemSemaphorePrivate::Backend, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    posix = Field()
+    sysv = Field()
+    win32 = Field()
 
     #  Virtual Variables
 
@@ -130,9 +146,111 @@ class QSystemSemaphorePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @posix.GET
+    def _getPosix(self) -> QSystemSemaphorePosix:
+      """
+      Reads Qt's data member 'QSystemSemaphorePosix
+      QSystemSemaphorePrivate::Backend::posix' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QSystemSemaphorePrivate::Backend. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QSystemSemaphorePosix
+      #      QSystemSemaphorePrivate::Backend::posix
+      address = self.uglySide.call(
+          'ritual_get_23QSystemSemaphorePrivate7Backend5posix',
+      )
+      from . import QSystemSemaphorePosix
+      return QSystemSemaphorePosix._cuteInside(address, self)
+
+    @sysv.GET
+    def _getSysv(self) -> QSystemSemaphoreSystemV:
+      """
+      Reads Qt's data member 'QSystemSemaphoreSystemV
+      QSystemSemaphorePrivate::Backend::sysv' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QSystemSemaphorePrivate::Backend. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QSystemSemaphoreSystemV
+      #      QSystemSemaphorePrivate::Backend::sysv
+      address = self.uglySide.call(
+          'ritual_get_23QSystemSemaphorePrivate7Backend4sysv',
+      )
+      from . import QSystemSemaphoreSystemV
+      return QSystemSemaphoreSystemV._cuteInside(address, self)
+
+    @win32.GET
+    def _getWin32(self) -> QSystemSemaphoreWin32:
+      """
+      Reads Qt's data member 'QSystemSemaphoreWin32
+      QSystemSemaphorePrivate::Backend::win32' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QSystemSemaphorePrivate::Backend. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QSystemSemaphoreWin32
+      #      QSystemSemaphorePrivate::Backend::win32
+      address = self.uglySide.call(
+          'ritual_get_23QSystemSemaphorePrivate7Backend5win32',
+      )
+      from . import QSystemSemaphoreWin32
+      return QSystemSemaphoreWin32._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @posix.SET
+    def _setPosix(self, value: QSystemSemaphorePosix) -> None:
+      """
+      Writes Qt's data member 'QSystemSemaphorePosix
+      QSystemSemaphorePrivate::Backend::posix'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSystemSemaphorePosix
+      if not isinstance(value, QSystemSemaphorePosix):
+        raise TypeException('posix', value, QSystemSemaphorePosix)
+      #  writes the data member QSystemSemaphorePosix
+      #      QSystemSemaphorePrivate::Backend::posix
+      self.uglySide.call(
+          'ritual_set_23QSystemSemaphorePrivate7Backend5posix',
+          self._valueOf(value),
+      )
+
+    @sysv.SET
+    def _setSysv(self, value: QSystemSemaphoreSystemV) -> None:
+      """
+      Writes Qt's data member 'QSystemSemaphoreSystemV
+      QSystemSemaphorePrivate::Backend::sysv'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSystemSemaphoreSystemV
+      if not isinstance(value, QSystemSemaphoreSystemV):
+        raise TypeException('sysv', value, QSystemSemaphoreSystemV)
+      #  writes the data member QSystemSemaphoreSystemV
+      #      QSystemSemaphorePrivate::Backend::sysv
+      self.uglySide.call(
+          'ritual_set_23QSystemSemaphorePrivate7Backend4sysv',
+          self._valueOf(value),
+      )
+
+    @win32.SET
+    def _setWin32(self, value: QSystemSemaphoreWin32) -> None:
+      """
+      Writes Qt's data member 'QSystemSemaphoreWin32
+      QSystemSemaphorePrivate::Backend::win32'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSystemSemaphoreWin32
+      if not isinstance(value, QSystemSemaphoreWin32):
+        raise TypeException('win32', value, QSystemSemaphoreWin32)
+      #  writes the data member QSystemSemaphoreWin32
+      #      QSystemSemaphorePrivate::Backend::win32
+      self.uglySide.call(
+          'ritual_set_23QSystemSemaphorePrivate7Backend5win32',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +323,15 @@ class QSystemSemaphorePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSystemSemaphorePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  nativeKey = Field()
+  errorString = Field()
+  initialValue = Field()
+  error = Field()
 
   #  Virtual Variables
 
@@ -212,9 +339,113 @@ class QSystemSemaphorePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @nativeKey.GET
+  def _getNativeKey(self) -> QNativeIpcKey:
+    """
+    Reads Qt's data member 'QNativeIpcKey QSystemSemaphorePrivate::nativeKey'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSystemSemaphorePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QNativeIpcKey QSystemSemaphorePrivate::nativeKey
+    address = self.uglySide.call(
+        'ritual_get_23QSystemSemaphorePrivate9nativeKey',
+    )
+    return QNativeIpcKey._cuteInside(address, self)
+
+  @errorString.GET
+  def _getErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QSystemSemaphorePrivate::errorString'.
+    """
+    #  reads the data member QString QSystemSemaphorePrivate::errorString
+    return self.uglySide.call(
+        'ritual_get_23QSystemSemaphorePrivate11errorString',
+    )
+
+  @initialValue.GET
+  def _getInitialValue(self) -> int:
+    """
+    Reads Qt's data member 'int QSystemSemaphorePrivate::initialValue'.
+    """
+    #  reads the data member int QSystemSemaphorePrivate::initialValue
+    return self.uglySide.call(
+        'ritual_get_23QSystemSemaphorePrivate12initialValue',
+    )
+
+  @error.GET
+  def _getError(self) -> QSystemSemaphore.SystemSemaphoreError:
+    """
+    Reads Qt's data member 'QSystemSemaphore::SystemSemaphoreError
+    QSystemSemaphorePrivate::error'.
+    """
+    #  reads the data member QSystemSemaphore::SystemSemaphoreError
+    #      QSystemSemaphorePrivate::error
+    return QSystemSemaphore.SystemSemaphoreError(self.uglySide.call(
+        'ritual_get_23QSystemSemaphorePrivate5error',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nativeKey.SET
+  def _setNativeKey(self, value: QNativeIpcKey) -> None:
+    """
+    Writes Qt's data member 'QNativeIpcKey
+    QSystemSemaphorePrivate::nativeKey'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QNativeIpcKey):
+      raise TypeException('nativeKey', value, QNativeIpcKey)
+    #  writes the data member QNativeIpcKey
+    #      QSystemSemaphorePrivate::nativeKey
+    self.uglySide.call(
+        'ritual_set_23QSystemSemaphorePrivate9nativeKey',
+        self._valueOf(value),
+    )
+
+  @errorString.SET
+  def _setErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSystemSemaphorePrivate::errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString', value, str)
+    #  writes the data member QString QSystemSemaphorePrivate::errorString
+    self.uglySide.call(
+        'ritual_set_23QSystemSemaphorePrivate11errorString', value,
+    )
+
+  @initialValue.SET
+  def _setInitialValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSystemSemaphorePrivate::initialValue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('initialValue', value, int)
+    #  writes the data member int QSystemSemaphorePrivate::initialValue
+    self.uglySide.call(
+        'ritual_set_23QSystemSemaphorePrivate12initialValue', value,
+    )
+
+  @error.SET
+  def _setError(self, value: QSystemSemaphore.SystemSemaphoreError) -> None:
+    """
+    Writes Qt's data member 'QSystemSemaphore::SystemSemaphoreError
+    QSystemSemaphorePrivate::error'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSystemSemaphore.SystemSemaphoreError):
+      raise TypeException(
+          'error', value, QSystemSemaphore.SystemSemaphoreError)
+    #  writes the data member QSystemSemaphore::SystemSemaphoreError
+    #      QSystemSemaphorePrivate::error
+    self.uglySide.call(
+        'ritual_set_23QSystemSemaphorePrivate5error', value.value,
+    )
 
   @overload(QLatin1String)
   def setUnixErrorString(self, function: QLatin1String) -> None:

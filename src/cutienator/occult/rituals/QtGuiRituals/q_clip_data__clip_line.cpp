@@ -12,3 +12,48 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QClipData8ClipLineD1Ev(QClipData::ClipLine *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QClipData::ClipLine::ClipLine()
+extern "C" Q_DECL_EXPORT
+QClipData::ClipLine *ritual_ZN9QClipData8ClipLineC1Ev() {
+  return new QClipData::ClipLine();
+}
+
+//  QClipData::ClipLine::ClipLine(const QClipData::ClipLine &other)
+extern "C" Q_DECL_EXPORT
+QClipData::ClipLine *ritual_ZN9QClipData8ClipLineC1ERKS0_(
+    const QClipData::ClipLine *other) {
+  return new QClipData::ClipLine(*other);
+}
+
+//  reads the data member int QClipData::ClipLine::count
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QClipData8ClipLine5count(QClipData::ClipLine *self) {
+  return self->count;
+}
+
+//  writes the data member int QClipData::ClipLine::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData8ClipLine5count(
+    QClipData::ClipLine *self,
+    int value) {
+  self->count = value;
+}
+
+//  reads the data member QT_FT_Span * QClipData::ClipLine::spans
+extern "C" Q_DECL_EXPORT
+QT_FT_Span *ritual_get_9QClipData8ClipLine5spans(QClipData::ClipLine *self) {
+  return self->spans;
+}
+
+//  writes the data member QT_FT_Span * QClipData::ClipLine::spans
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData8ClipLine5spans(
+    QClipData::ClipLine *self,
+    QT_FT_Span *value) {
+  self->spans = value;
+}

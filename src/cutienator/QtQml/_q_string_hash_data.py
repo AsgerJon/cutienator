@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,7 +35,9 @@ class QStringHashData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QStringHashData that has a ritual and that Python
   can call so far, 2 names in all: 'rehashToBits', 'rehashToSize'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QStringHashData that Python can read are attributes, 3 in all:
+  'numBuckets', 'size', 'numBits'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,6 +47,8 @@ class QStringHashData(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QStringHashData::rehashNode(QStringHashNode **newBuckets, int
     nb, QStringHashNode *node)': takes a type Python has no way to hand over
     yet.
+  - Qt's 'reads the data member QStringHashNode ** QStringHashData::buckets':
+    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -82,6 +88,14 @@ class QStringHashData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStringHashData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  numBuckets = Field()
+  size = Field()
+  numBits = Field()
 
   #  Virtual Variables
 
@@ -89,9 +103,66 @@ class QStringHashData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @numBuckets.GET
+  def _getNumBuckets(self) -> int:
+    """
+    Reads Qt's data member 'int QStringHashData::numBuckets'.
+    """
+    #  reads the data member int QStringHashData::numBuckets
+    return self.uglySide.call('ritual_get_15QStringHashData10numBuckets')
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'int QStringHashData::size'.
+    """
+    #  reads the data member int QStringHashData::size
+    return self.uglySide.call('ritual_get_15QStringHashData4size')
+
+  @numBits.GET
+  def _getNumBits(self) -> int:
+    """
+    Reads Qt's data member 'short QStringHashData::numBits'.
+    """
+    #  reads the data member short QStringHashData::numBits
+    return self.uglySide.call('ritual_get_15QStringHashData7numBits')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @numBuckets.SET
+  def _setNumBuckets(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStringHashData::numBuckets'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('numBuckets', value, int)
+    #  writes the data member int QStringHashData::numBuckets
+    self.uglySide.call('ritual_set_15QStringHashData10numBuckets', value)
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStringHashData::size'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member int QStringHashData::size
+    self.uglySide.call('ritual_set_15QStringHashData4size', value)
+
+  @numBits.SET
+  def _setNumBits(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QStringHashData::numBits'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('numBits', value, int)
+    #  writes the data member short QStringHashData::numBits
+    self.uglySide.call('ritual_set_15QStringHashData7numBits', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

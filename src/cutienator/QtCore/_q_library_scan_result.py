@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QLibraryScanResult(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class QLibraryScanResult(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QLibraryScanResult yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QLibraryScanResult yet. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QLibraryScanResult that
+  Python can read are attributes, 2 in all: 'pos', 'length'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +82,13 @@ class QLibraryScanResult(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLibraryScanResult, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  pos = Field()
+  length = Field()
 
   #  Virtual Variables
 
@@ -81,9 +96,47 @@ class QLibraryScanResult(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @pos.GET
+  def _getPos(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QLibraryScanResult::pos'.
+    """
+    #  reads the data member qsizetype QLibraryScanResult::pos
+    return self.uglySide.call('ritual_get_18QLibraryScanResult3pos')
+
+  @length.GET
+  def _getLength(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QLibraryScanResult::length'.
+    """
+    #  reads the data member qsizetype QLibraryScanResult::length
+    return self.uglySide.call('ritual_get_18QLibraryScanResult6length')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pos.SET
+  def _setPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QLibraryScanResult::pos'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pos', value, int)
+    #  writes the data member qsizetype QLibraryScanResult::pos
+    self.uglySide.call('ritual_set_18QLibraryScanResult3pos', value)
+
+  @length.SET
+  def _setLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QLibraryScanResult::length'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('length', value, int)
+    #  writes the data member qsizetype QLibraryScanResult::length
+    self.uglySide.call('ritual_set_18QLibraryScanResult6length', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +146,59 @@ class QLibraryScanResult(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLibraryScanResult:
+    """
+    Gives a new QLibraryScanResult made by Qt's copy constructor: a C++
+    QLibraryScanResult of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLibraryScanResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QLibraryScanResult:
+    """As '__copy__': C++ copies a QLibraryScanResult whole."""
+    return QLibraryScanResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QLibraryScanResult::QLibraryScanResult()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlibraryscanresult.html#QLibraryScanResult
+    """
+    #  QLibraryScanResult::QLibraryScanResult()
+    self._noteCreation(QLibraryScanResult, lambda: Rituals.call(
+        'ritual_ZN18QLibraryScanResultC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLibraryScanResult) -> None:
+    """
+    Notes what was given, for Qt's
+    'QLibraryScanResult::QLibraryScanResult(const QLibraryScanResult
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlibraryscanresult.html#QLibraryScanResult
+
+    Parameters
+    ----------
+
+    other : QLibraryScanResult
+      Passed on as a value: Qt reads the C++ QLibraryScanResult, which stays
+      Python's own.
+    """
+    #  QLibraryScanResult::QLibraryScanResult(const QLibraryScanResult
+    #      &other)
+    self._noteCreation(QLibraryScanResult, lambda: Rituals.call(
+        'ritual_ZN18QLibraryScanResultC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

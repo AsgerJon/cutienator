@@ -6,6 +6,17 @@
   ],
   "sigils": {
     "ritual_ZN23Scatter3DChangeBitFieldC1Ev": ["address"],
-    "ritual_ZN23Scatter3DChangeBitFieldD1Ev": ["nothing", "address"]
+    "ritual_ZN23Scatter3DChangeBitFieldD1Ev": ["nothing", "address"],
+    "ritual_ZN23Scatter3DChangeBitFieldC1ERKS_": ["address", "address"],
+    "ritual_get_23Scatter3DChangeBitField19selectedItemChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_23Scatter3DChangeBitField19selectedItemChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23Scatter3DChangeBitField11itemChanged": ["bool", "address"],
+    "ritual_set_23Scatter3DChangeBitField11itemChanged": [
+      "nothing", "address", "bool"
+    ]
   }
 }

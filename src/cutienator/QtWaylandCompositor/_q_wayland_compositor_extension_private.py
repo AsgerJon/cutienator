@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QWaylandCompositorExtensionPrivate(QObjectPrivate):
 
   Every function of Qt's QWaylandCompositorExtensionPrivate that has a ritual
   and that Python can call so far, 2 names in all: 'q_func', 'get'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QWaylandCompositorExtensionPrivate that Python can read are attributes, 2
+  in all: 'extension_container', 'initialized'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -128,6 +132,13 @@ class QWaylandCompositorExtensionPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWaylandCompositorExtensionPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  extension_container = Field()
+  initialized = Field()
 
   #  Virtual Variables
 
@@ -135,9 +146,71 @@ class QWaylandCompositorExtensionPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @extension_container.GET
+  def _getExtension_container(self) -> Optional[QWaylandObject]:
+    """
+    Reads Qt's data member 'QWaylandObject *
+    QWaylandCompositorExtensionPrivate::extension_container'.
+    """
+    #  reads the data member QWaylandObject *
+    #      QWaylandCompositorExtensionPrivate::extension_container
+    address = self.uglySide.call(
+        'ritual_get_34QWaylandCompositorExtensionPrivate19extension_contain'
+        'er',
+    )
+    from . import QWaylandObject
+    return QWaylandObject._cuteAt(address)
+
+  @initialized.GET
+  def _getInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWaylandCompositorExtensionPrivate::initialized'.
+    """
+    #  reads the data member bool
+    #      QWaylandCompositorExtensionPrivate::initialized
+    return self.uglySide.call(
+        'ritual_get_34QWaylandCompositorExtensionPrivate11initialized',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @extension_container.SET
+  def _setExtension_container(self, value: QWaylandObject) -> None:
+    """
+    Writes Qt's data member 'QWaylandObject *
+    QWaylandCompositorExtensionPrivate::extension_container'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QWaylandObject
+    if not isinstance(value, (QWaylandObject, NoneType)):
+      raise TypeException(
+          'extension_container', value, QWaylandObject, NoneType)
+    #  writes the data member QWaylandObject *
+    #      QWaylandCompositorExtensionPrivate::extension_container
+    self.uglySide.call(
+        'ritual_set_34QWaylandCompositorExtensionPrivate19extension_contain'
+        'er',
+        self._addressOf(value),
+    )
+
+  @initialized.SET
+  def _setInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWaylandCompositorExtensionPrivate::initialized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('initialized', value, bool)
+    #  writes the data member bool
+    #      QWaylandCompositorExtensionPrivate::initialized
+    self.uglySide.call(
+        'ritual_set_34QWaylandCompositorExtensionPrivate11initialized',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

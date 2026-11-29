@@ -277,3 +277,45 @@ void ritual_own_ZN10QRhiBuffer38fullDynamicBufferUpdateForCurrentFrameEPKvj(
     quint32 size) {
   self->QRhiBuffer::fullDynamicBufferUpdateForCurrentFrame(data, size);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Type QRhiBuffer::m_type
+extern "C" Q_DECL_EXPORT
+QRhiBuffer::Type ritual_get_10QRhiBuffer6m_type(QRhiBuffer *self) {
+  return self->m_type;
+}
+
+//  writes the data member Type QRhiBuffer::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiBuffer6m_type(
+    QRhiBuffer *self,
+    QRhiBuffer::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member UsageFlags QRhiBuffer::m_usage
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QRhiBuffer7m_usage(QRhiBuffer *self) {
+  return static_cast<int>(self->m_usage.toInt());
+}
+
+//  writes the data member UsageFlags QRhiBuffer::m_usage
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiBuffer7m_usage(QRhiBuffer *self, int value) {
+  self->m_usage = QFlags<QRhiBuffer::UsageFlag>::fromInt(value);
+}
+
+//  reads the data member quint32 QRhiBuffer::m_size
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_10QRhiBuffer6m_size(QRhiBuffer *self) {
+  return self->m_size;
+}
+
+//  writes the data member quint32 QRhiBuffer::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiBuffer6m_size(QRhiBuffer *self, quint32 value) {
+  self->m_size = value;
+}

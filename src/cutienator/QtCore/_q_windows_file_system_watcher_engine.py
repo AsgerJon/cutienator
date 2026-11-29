@@ -15,11 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QFileSystemWatcherEngine, QObject, QStringList
+from . import QFileDevice, QFileSystemWatcherEngine, QList, QObject
+from . import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -46,7 +50,9 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
   Every function of Qt's QWindowsFileSystemWatcherEngine that has a ritual
   and that Python can call so far, 5 names in all: 'metaObject', 'tr',
   'driveLockForRemoval', 'driveLockForRemovalFailed', 'driveRemoved'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QWindowsFileSystemWatcherEngine that Python can read are attributes, 1 in
+  all: 'threads'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,6 +71,9 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
   - Qt's 'QStringList QWindowsFileSystemWatcherEngine::removePaths(const
     QStringList &paths, QStringList *files, QStringList *directories)': names
     'QStringList', which has no cute class yet.
+  - Qt's 'reads the data member QWindowsRemovableDriveListener *
+    QWindowsFileSystemWatcherEngine::m_driveListener': gives
+    'QWindowsRemovableDriveListener', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -105,7 +114,9 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     -----------
 
     No function of Qt's QWindowsFileSystemWatcherEngine::Handle yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowsFileSystemWatcherEngine::Handle that Python can read are
+    attributes, 1 in all: 'flags'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -114,6 +125,9 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
       destructor: Python removes its C++
       QWindowsFileSystemWatcherEngine::Handle by it, and has no other use for
       it.
+    - Qt's 'reads the data member Qt::HANDLE
+      QWindowsFileSystemWatcherEngine::Handle::handle': gives 'void', which
+      has no cute class yet.
 
     What to expect
     --------------
@@ -154,6 +168,13 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowsFileSystemWatcherEngine::Handle, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    flags = Field()
 
     #  Virtual Variables
 
@@ -161,9 +182,36 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @flags.GET
+    def _getFlags(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QWindowsFileSystemWatcherEngine::Handle::flags'.
+      """
+      #  reads the data member uint
+      #      QWindowsFileSystemWatcherEngine::Handle::flags
+      return self.uglySide.call(
+          'ritual_get_31QWindowsFileSystemWatcherEngine6Handle5flags',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @flags.SET
+    def _setFlags(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QWindowsFileSystemWatcherEngine::Handle::flags'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('flags', value, int)
+      #  writes the data member uint
+      #      QWindowsFileSystemWatcherEngine::Handle::flags
+      self.uglySide.call(
+          'ritual_set_31QWindowsFileSystemWatcherEngine6Handle5flags', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,6 +220,18 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Handle:
+      """
+      Gives a new QWindowsFileSystemWatcherEngine::Handle made by Qt's copy
+      constructor: a C++ QWindowsFileSystemWatcherEngine::Handle of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QWindowsFileSystemWatcherEngine.Handle(self)
+
+    def __deepcopy__(self, memo: dict) -> Handle:
+      """As '__copy__': C++ copies a QWindowsFileSystemWatcherEngine::Handle whole."""
+      return QWindowsFileSystemWatcherEngine.Handle(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,6 +251,35 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
       self._noteCreation(
           QWindowsFileSystemWatcherEngine.Handle, lambda: Rituals.call(
               'ritual_ZN31QWindowsFileSystemWatcherEngine6HandleC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowsFileSystemWatcherEngine.Handle,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowsFileSystemWatcherEngine::Handle::Handle(const
+      QWindowsFileSystemWatcherEngine::Handle &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsfilesystemwatcherengine-handle.html
+
+      Parameters
+      ----------
+
+      other : QWindowsFileSystemWatcherEngine.Handle
+        Passed on as a value: Qt reads the C++
+        QWindowsFileSystemWatcherEngine::Handle, which stays Python's own.
+      """
+      #  QWindowsFileSystemWatcherEngine::Handle::Handle(const
+      #      QWindowsFileSystemWatcherEngine::Handle &other)
+      self._noteCreation(
+          QWindowsFileSystemWatcherEngine.Handle, lambda: Rituals.call(
+              'ritual_ZN31QWindowsFileSystemWatcherEngine6HandleC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,9 +317,11 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     -----------
 
     Every function of Qt's QWindowsFileSystemWatcherEngine::PathInfo that has
-    a ritual and that Python can call so far, 1 name in all: '__ne__'. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    a ritual and that Python can call so far, 1 name in all: '__ne__'. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWindowsFileSystemWatcherEngine::PathInfo that Python can read are
+    attributes, 7 in all: 'absolutePath', 'path', 'isDir', 'ownerId',
+    'groupId', 'permissions', 'lastModified'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -289,6 +380,19 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWindowsFileSystemWatcherEngine::PathInfo,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    absolutePath = Field()
+    path = Field()
+    isDir = Field()
+    ownerId = Field()
+    groupId = Field()
+    permissions = Field()
+    lastModified = Field()
 
     #  Virtual Variables
 
@@ -296,9 +400,217 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @absolutePath.GET
+    def _getAbsolutePath(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QWindowsFileSystemWatcherEngine::PathInfo::absolutePath'.
+      """
+      #  reads the data member QString
+      #      QWindowsFileSystemWatcherEngine::PathInfo::absolutePath
+      return self.uglySide.call(
+          'ritual_get_31QWindowsFileSystemWatcherEngine8PathInfo12absoluteP'
+          'ath',
+      )
+
+    @path.GET
+    def _getPath(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QWindowsFileSystemWatcherEngine::PathInfo::path'.
+      """
+      #  reads the data member QString
+      #      QWindowsFileSystemWatcherEngine::PathInfo::path
+      return self.uglySide.call(
+          'ritual_get_31QWindowsFileSystemWatcherEngine8PathInfo4path',
+      )
+
+    @isDir.GET
+    def _getIsDir(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QWindowsFileSystemWatcherEngine::PathInfo::isDir'.
+      """
+      #  reads the data member bool
+      #      QWindowsFileSystemWatcherEngine::PathInfo::isDir
+      return self.uglySide.call(
+          'ritual_get_31QWindowsFileSystemWatcherEngine8PathInfo5isDir',
+      )
+
+    @ownerId.GET
+    def _getOwnerId(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QWindowsFileSystemWatcherEngine::PathInfo::ownerId'.
+      """
+      #  reads the data member uint
+      #      QWindowsFileSystemWatcherEngine::PathInfo::ownerId
+      return self.uglySide.call(
+          'ritual_get_31QWindowsFileSystemWatcherEngine8PathInfo7ownerId',
+      )
+
+    @groupId.GET
+    def _getGroupId(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QWindowsFileSystemWatcherEngine::PathInfo::groupId'.
+      """
+      #  reads the data member uint
+      #      QWindowsFileSystemWatcherEngine::PathInfo::groupId
+      return self.uglySide.call(
+          'ritual_get_31QWindowsFileSystemWatcherEngine8PathInfo7groupId',
+      )
+
+    @permissions.GET
+    def _getPermissions(self) -> QFileDevice.Permissions:
+      """
+      Reads Qt's data member 'QFile::Permissions
+      QWindowsFileSystemWatcherEngine::PathInfo::permissions'.
+      """
+      #  reads the data member QFile::Permissions
+      #      QWindowsFileSystemWatcherEngine::PathInfo::permissions
+      return QFileDevice.Permissions(self.uglySide.call(
+          'ritual_get_31QWindowsFileSystemWatcherEngine8PathInfo11permissio'
+          'ns',
+      ))
+
+    @lastModified.GET
+    def _getLastModified(self) -> QDateTime:
+      """
+      Reads Qt's data member 'QDateTime
+      QWindowsFileSystemWatcherEngine::PathInfo::lastModified' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QWindowsFileSystemWatcherEngine::PathInfo. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QDateTime
+      #      QWindowsFileSystemWatcherEngine::PathInfo::lastModified
+      address = self.uglySide.call(
+          'ritual_get_31QWindowsFileSystemWatcherEngine8PathInfo12lastModif'
+          'ied',
+      )
+      from . import QDateTime
+      return QDateTime._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @absolutePath.SET
+    def _setAbsolutePath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QWindowsFileSystemWatcherEngine::PathInfo::absolutePath'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('absolutePath', value, str)
+      #  writes the data member QString
+      #      QWindowsFileSystemWatcherEngine::PathInfo::absolutePath
+      self.uglySide.call(
+          'ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo12absoluteP'
+          'ath',
+          value,
+      )
+
+    @path.SET
+    def _setPath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QWindowsFileSystemWatcherEngine::PathInfo::path'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('path', value, str)
+      #  writes the data member QString
+      #      QWindowsFileSystemWatcherEngine::PathInfo::path
+      self.uglySide.call(
+          'ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo4path',
+          value,
+      )
+
+    @isDir.SET
+    def _setIsDir(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QWindowsFileSystemWatcherEngine::PathInfo::isDir'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isDir', value, bool)
+      #  writes the data member bool
+      #      QWindowsFileSystemWatcherEngine::PathInfo::isDir
+      self.uglySide.call(
+          'ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo5isDir',
+          value,
+      )
+
+    @ownerId.SET
+    def _setOwnerId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QWindowsFileSystemWatcherEngine::PathInfo::ownerId'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('ownerId', value, int)
+      #  writes the data member uint
+      #      QWindowsFileSystemWatcherEngine::PathInfo::ownerId
+      self.uglySide.call(
+          'ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo7ownerId',
+          value,
+      )
+
+    @groupId.SET
+    def _setGroupId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QWindowsFileSystemWatcherEngine::PathInfo::groupId'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('groupId', value, int)
+      #  writes the data member uint
+      #      QWindowsFileSystemWatcherEngine::PathInfo::groupId
+      self.uglySide.call(
+          'ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo7groupId',
+          value,
+      )
+
+    @permissions.SET
+    def _setPermissions(self, value: QFileDevice.Permissions) -> None:
+      """
+      Writes Qt's data member 'QFile::Permissions
+      QWindowsFileSystemWatcherEngine::PathInfo::permissions'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QFileDevice.Permissions):
+        raise TypeException('permissions', value, QFileDevice.Permissions)
+      #  writes the data member QFile::Permissions
+      #      QWindowsFileSystemWatcherEngine::PathInfo::permissions
+      self.uglySide.call(
+          'ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo11permissio'
+          'ns',
+          value.value,
+      )
+
+    @lastModified.SET
+    def _setLastModified(self, value: QDateTime) -> None:
+      """
+      Writes Qt's data member 'QDateTime
+      QWindowsFileSystemWatcherEngine::PathInfo::lastModified'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import QDateTime
+      if not isinstance(value, QDateTime):
+        raise TypeException('lastModified', value, QDateTime)
+      #  writes the data member QDateTime
+      #      QWindowsFileSystemWatcherEngine::PathInfo::lastModified
+      self.uglySide.call(
+          'ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo12lastModif'
+          'ied',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,6 +619,18 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PathInfo:
+      """
+      Gives a new QWindowsFileSystemWatcherEngine::PathInfo made by Qt's copy
+      constructor: a C++ QWindowsFileSystemWatcherEngine::PathInfo of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QWindowsFileSystemWatcherEngine.PathInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> PathInfo:
+      """As '__copy__': C++ copies a QWindowsFileSystemWatcherEngine::PathInfo whole."""
+      return QWindowsFileSystemWatcherEngine.PathInfo(self)
 
     @overload(QFileInfo)
     def __ne__(self, fileInfo: QFileInfo) -> bool:
@@ -345,6 +669,51 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowsFileSystemWatcherEngine::PathInfo::PathInfo()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsfilesystemwatcherengine-pathinfo.html
+      """
+      #  QWindowsFileSystemWatcherEngine::PathInfo::PathInfo()
+      self._noteCreation(
+          QWindowsFileSystemWatcherEngine.PathInfo, lambda: Rituals.call(
+              'ritual_ZN31QWindowsFileSystemWatcherEngine8PathInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWindowsFileSystemWatcherEngine.PathInfo,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWindowsFileSystemWatcherEngine::PathInfo::PathInfo(const
+      QWindowsFileSystemWatcherEngine::PathInfo &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwindowsfilesystemwatcherengine-pathinfo.html
+
+      Parameters
+      ----------
+
+      other : QWindowsFileSystemWatcherEngine.PathInfo
+        Passed on as a value: Qt reads the C++
+        QWindowsFileSystemWatcherEngine::PathInfo, which stays Python's own.
+      """
+      #  QWindowsFileSystemWatcherEngine::PathInfo::PathInfo(const
+      #      QWindowsFileSystemWatcherEngine::PathInfo &other)
+      self._noteCreation(
+          QWindowsFileSystemWatcherEngine.PathInfo, lambda: Rituals.call(
+              'ritual_ZN31QWindowsFileSystemWatcherEngine8PathInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -433,12 +802,35 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWindowsFileSystemWatcherEngine, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  threads = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @threads.GET
+  def _getThreads(self) -> QList[QWindowsFileSystemWatcherEngineThread]:
+    """
+    Reads Qt's data member 'QList<QWindowsFileSystemWatcherEngineThread *>
+    QWindowsFileSystemWatcherEngine::threads' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QWindowsFileSystemWatcherEngine. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QWindowsFileSystemWatcherEngineThread *>
+    #      QWindowsFileSystemWatcherEngine::threads
+    address = self.uglySide.call(
+        'ritual_get_31QWindowsFileSystemWatcherEngine7threads',
+    )
+    from . import QWindowsFileSystemWatcherEngineThread
+    return QList[QWindowsFileSystemWatcherEngineThread]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -465,6 +857,29 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @threads.SET
+  def _setThreads(
+      self,
+      value: QList[QWindowsFileSystemWatcherEngineThread],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QWindowsFileSystemWatcherEngineThread *>
+    QWindowsFileSystemWatcherEngine::threads'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWindowsFileSystemWatcherEngineThread
+    if isinstance(value, (list, tuple)):
+      value = QList[QWindowsFileSystemWatcherEngineThread](value)
+    if not isinstance(value, QList[QWindowsFileSystemWatcherEngineThread]):
+      raise TypeException(
+          'threads', value, QList[QWindowsFileSystemWatcherEngineThread])
+    #  writes the data member QList<QWindowsFileSystemWatcherEngineThread *>
+    #      QWindowsFileSystemWatcherEngine::threads
+    self.uglySide.call(
+        'ritual_set_31QWindowsFileSystemWatcherEngine7threads',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -753,6 +753,17 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFontMetrics:
+    """
+    Gives a new QFontMetrics made by Qt's copy constructor: a C++
+    QFontMetrics of its own, which Python owns, holding what this one holds.
+    """
+    return QFontMetrics(self)
+
+  def __deepcopy__(self, memo: dict) -> QFontMetrics:
+    """As '__copy__': C++ copies a QFontMetrics whole."""
+    return QFontMetrics(self)
+
   @overload(THIS)
   def __eq__(self, other: QFontMetrics) -> bool:
     """

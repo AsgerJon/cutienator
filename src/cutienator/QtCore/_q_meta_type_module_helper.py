@@ -34,7 +34,7 @@ class QMetaTypeModuleHelper(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 4 functions Qt declares: 4 the compiler refuses its ritual as it
+  6 of the 6 functions Qt declares: 6 the compiler refuses its ritual as it
   would be written here.
 
   What to expect
@@ -49,8 +49,8 @@ class QMetaTypeModuleHelper(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QMetaTypeModuleHelper.
   - Each name of Qt's QMetaTypeModuleHelper that has no cute function yet,
-    'convert_dummy', 'interfaceForType_dummy', 'makePair', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'convert_dummy', 'interfaceForType_dummy', 'makePair', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,6 +92,25 @@ class QMetaTypeModuleHelper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'QMetaTypeModuleHelper::QMetaTypeModuleHelper(const
+      QMetaTypeModuleHelper &other)': the compiler refuses its ritual as it
+      would be written here: templates must have C++ linkage.
+    - Qt's 'QMetaTypeModuleHelper::QMetaTypeModuleHelper()': the compiler
+      refuses its ritual as it would be written here: templates must have C++
+      linkage.
+    """
+    raise NotImplementedError(
+        "'QMetaTypeModuleHelper.__init__' has no cute function yet. Qt's "
+        "'QMetaTypeModuleHelper::QMetaTypeModuleHelper(const "
+        "QMetaTypeModuleHelper &other)': the compiler refuses its ritual as "
+        "it would be written here: templates must have C++ linkage. Qt's "
+        "'QMetaTypeModuleHelper::QMetaTypeModuleHelper()': the compiler "
+        "refuses its ritual as it would be written here: templates must "
+        "have C++ linkage.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -55,24 +55,20 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
   -----------
 
   Every function of Qt's QRemoteObjectPackets::QDataStreamCodec that has a
-  ritual and that Python can call so far, 17 names in all:
-  'serializeInitPacket', 'serializeInitDynamicPacket',
-  'serializePropertyChangePacket', 'deserializePropertyChangePacket',
-  'serializeProperty', 'serializePingPacket', 'serializePongPacket',
-  'serializeInvokePacket', 'serializeInvokeReplyPacket',
-  'serializeHandshakePacket', 'serializeRemoveObjectPacket',
-  'serializeAddObjectPacket', 'deserializeAddObjectPacket',
-  'deserializeInvokeReplyPacket', 'getPayload', 'reset',
-  'serializeProperties'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  ritual and that Python can call so far, 18 names in all:
+  'serializeObjectListPacket', 'serializeInitPacket',
+  'serializeInitDynamicPacket', 'serializePropertyChangePacket',
+  'deserializePropertyChangePacket', 'serializeProperty',
+  'serializePingPacket', 'serializePongPacket', 'serializeInvokePacket',
+  'serializeInvokeReplyPacket', 'serializeHandshakePacket',
+  'serializeRemoveObjectPacket', 'serializeAddObjectPacket',
+  'deserializeAddObjectPacket', 'deserializeInvokeReplyPacket', 'getPayload',
+  'reset', 'serializeProperties'. None can be made from Python: one comes out
+  of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void
-    QRemoteObjectPackets::QDataStreamCodec::serializeObjectListPacket(const
-    ObjectInfoList &a0)': names 'QRemoteObjectPackets::ObjectInfoList', which
-    has no cute class yet.
   - Qt's 'void
     QRemoteObjectPackets::QDataStreamCodec::deserializeObjectListPacket(
     QDataStream &in, ObjectInfoList &a1)': names
@@ -90,11 +86,11 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 1 Qt's library has no name for it, and
+  3 of the 24 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'qRegisterNormalizedMetaType_QRemoteObjectPackets__QRO_(QByteArray
   const&)', which Qt's source does not mark for use from outside Qt and has
-  no code for that could be taken.
+  no code for that could be taken; 1 leans on 'QRemoteObjectPackets.
 
   What to expect
   --------------
@@ -108,8 +104,8 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     is as in C++.
   - Python never removes the C++ QRemoteObjectPackets::QDataStreamCodec.
   - Each name of Qt's QRemoteObjectPackets::QDataStreamCodec that has no cute
-    function yet, 'serializeDefinition', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'serializeDefinition', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +148,22 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QRemoteObjectPackets::QDataStreamCodec::QDataStreamCodec()': leans
+    on 'QRemoteObjectPackets::encodeVariant(QVariant const&)', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
+    """
+    raise NotImplementedError(
+        "'QRemoteObjectPackets.QDataStreamCodec.__init__' has no cute "
+        "function yet. Qt's "
+        "'QRemoteObjectPackets::QDataStreamCodec::QDataStreamCodec()': "
+        "leans on 'QRemoteObjectPackets::encodeVariant(QVariant const&)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +183,36 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[WAIT['QRemoteObjectPackets.ObjectInfo']])
+  def serializeObjectListPacket(
+      self,
+      objects: QList[QRemoteObjectPackets.ObjectInfo],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QRemoteObjectPackets::QDataStreamCodec::serializeObjectListPacket(const
+    ObjectInfoList &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectpackets-qdatastreamcodec.html
+
+    Parameters
+    ----------
+
+    objects : QList[QRemoteObjectPackets.ObjectInfo]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void
+    #      QRemoteObjectPackets::QDataStreamCodec::serializeObjectListPacket(
+    #      const ObjectInfoList &a0)
+    self.uglySide.call(
+        'ritual_ZN20QRemoteObjectPackets16QDataStreamCodec25serializeObject'
+        'ListPacketERK5QListINS_10ObjectInfoEE',
+        self._valueOf(objects),
+    )
 
   @overload(QRemoteObjectRootSource)
   @overload(NoneType)

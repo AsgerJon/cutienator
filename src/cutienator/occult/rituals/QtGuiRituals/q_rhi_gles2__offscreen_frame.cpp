@@ -60,3 +60,26 @@ QRhiGles2::OffscreenFrame *ritual_ZN9QRhiGles214OffscreenFrameC1EP18QRhiImplemen
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member bool QRhiGles2::OffscreenFrame::active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QRhiGles214OffscreenFrame6active(
+    QRhiGles2::OffscreenFrame *self) {
+  return self->active;
+}
+
+//  writes the data member bool QRhiGles2::OffscreenFrame::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles214OffscreenFrame6active(
+    QRhiGles2::OffscreenFrame *self,
+    bool value) {
+  self->active = value;
+}
+
+#endif  // QT_CONFIG(opengl)

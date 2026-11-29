@@ -5,6 +5,21 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19AliasToRequiredInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN19AliasToRequiredInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN19AliasToRequiredInfoC1Ev": ["address"],
+    "ritual_ZN19AliasToRequiredInfoC1ERKS_": ["address", "address"],
+    "ritual_get_19AliasToRequiredInfo12propertyName": ["text", "address"],
+    "ritual_set_19AliasToRequiredInfo12propertyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19AliasToRequiredInfo7fileUrl": ["address", "address"],
+    "ritual_set_19AliasToRequiredInfo7fileUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_AliasToRequiredInfo": ["address"],
+    "ritual_list_add_AliasToRequiredInfo": ["nothing", "address", "address"],
+    "ritual_list_size_AliasToRequiredInfo": ["long long", "address"],
+    "ritual_list_at_AliasToRequiredInfo": ["address", "address", "long long"],
+    "ritual_list_drop_AliasToRequiredInfo": ["nothing", "address"]
   }
 }

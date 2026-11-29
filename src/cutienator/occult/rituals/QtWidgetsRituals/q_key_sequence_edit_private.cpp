@@ -474,3 +474,114 @@ bool ritual_take_QKeySequenceEditPrivate(
 
 #endif  // QT_CONFIG(keysequenceedit)
 #endif  // QT_CONFIG(keysequenceedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(keysequenceedit)
+#if QT_CONFIG(keysequenceedit)
+#include <QtGui/qkeysequence.h>
+#include <QtCore/qnamespace.h>
+#include <QtCore/qlist.h>
+
+//  QKeySequenceEditPrivate::QKeySequenceEditPrivate()
+extern "C" Q_DECL_EXPORT
+QKeySequenceEditPrivate *ritual_ZN23QKeySequenceEditPrivateC1Ev() {
+  return new CuteQKeySequenceEditPrivate();
+}
+
+//  reads the data member QLineEdit * QKeySequenceEditPrivate::lineEdit
+extern "C" Q_DECL_EXPORT
+QLineEdit *ritual_get_23QKeySequenceEditPrivate8lineEdit(
+    QKeySequenceEditPrivate *self) {
+  return self->lineEdit;
+}
+
+//  writes the data member QLineEdit * QKeySequenceEditPrivate::lineEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QKeySequenceEditPrivate8lineEdit(
+    QKeySequenceEditPrivate *self,
+    QLineEdit *value) {
+  self->lineEdit = value;
+}
+
+//  reads the data member QKeySequence QKeySequenceEditPrivate::keySequence
+extern "C" Q_DECL_EXPORT
+QKeySequence *ritual_get_23QKeySequenceEditPrivate11keySequence(
+    QKeySequenceEditPrivate *self) {
+  return &self->keySequence;
+}
+
+//  writes the data member QKeySequence QKeySequenceEditPrivate::keySequence
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QKeySequenceEditPrivate11keySequence(
+    QKeySequenceEditPrivate *self,
+    const QKeySequence *value) {
+  self->keySequence = *value;
+}
+
+//  reads the data member int QKeySequenceEditPrivate::keyNum
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QKeySequenceEditPrivate6keyNum(
+    QKeySequenceEditPrivate *self) {
+  return self->keyNum;
+}
+
+//  writes the data member int QKeySequenceEditPrivate::keyNum
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QKeySequenceEditPrivate6keyNum(
+    QKeySequenceEditPrivate *self,
+    int value) {
+  self->keyNum = value;
+}
+
+//  reads the data member int QKeySequenceEditPrivate::maximumSequenceLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QKeySequenceEditPrivate21maximumSequenceLength(
+    QKeySequenceEditPrivate *self) {
+  return self->maximumSequenceLength;
+}
+
+//  writes the data member int QKeySequenceEditPrivate::maximumSequenceLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QKeySequenceEditPrivate21maximumSequenceLength(
+    QKeySequenceEditPrivate *self,
+    int value) {
+  self->maximumSequenceLength = value;
+}
+
+//  reads the data member int QKeySequenceEditPrivate::prevKey
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QKeySequenceEditPrivate7prevKey(
+    QKeySequenceEditPrivate *self) {
+  return self->prevKey;
+}
+
+//  writes the data member int QKeySequenceEditPrivate::prevKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QKeySequenceEditPrivate7prevKey(
+    QKeySequenceEditPrivate *self,
+    int value) {
+  self->prevKey = value;
+}
+
+//  reads the data member QList<QKeyCombination>
+//      QKeySequenceEditPrivate::finishingKeyCombinations
+extern "C" Q_DECL_EXPORT
+QList<QKeyCombination> *ritual_get_23QKeySequenceEditPrivate24finishingKeyCombinations(
+    QKeySequenceEditPrivate *self) {
+  return &self->finishingKeyCombinations;
+}
+
+//  writes the data member QList<QKeyCombination>
+//      QKeySequenceEditPrivate::finishingKeyCombinations
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QKeySequenceEditPrivate24finishingKeyCombinations(
+    QKeySequenceEditPrivate *self,
+    const QList<QKeyCombination> *value) {
+  self->finishingKeyCombinations = *value;
+}
+
+#endif  // QT_CONFIG(keysequenceedit)
+#endif  // QT_CONFIG(keysequenceedit)

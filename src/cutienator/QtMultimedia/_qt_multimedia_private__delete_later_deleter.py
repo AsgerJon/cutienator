@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -49,9 +51,8 @@ class DeleteLaterDeleter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtMultimediaPrivate::DeleteLaterDeleter that has a
-  ritual and that Python can call so far, 1 name in all: '__call__'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  ritual and that Python can call so far, 1 name in all: '__call__'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,6 +120,18 @@ class DeleteLaterDeleter(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> DeleteLaterDeleter:
+    """
+    Gives a new QtMultimediaPrivate::DeleteLaterDeleter made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::DeleteLaterDeleter of its own,
+    which Python owns, holding what this one holds.
+    """
+    return DeleteLaterDeleter(self)
+
+  def __deepcopy__(self, memo: dict) -> DeleteLaterDeleter:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::DeleteLaterDeleter whole."""
+    return DeleteLaterDeleter(self)
+
   @overload(QObject)
   @overload(NoneType)
   def __call__(self, ptr: Optional[QObject]) -> None:
@@ -146,6 +159,46 @@ class DeleteLaterDeleter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::DeleteLaterDeleter::DeleteLaterDeleter()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-deletelaterdeleter.html
+    """
+    #  QtMultimediaPrivate::DeleteLaterDeleter::DeleteLaterDeleter()
+    self._noteCreation(DeleteLaterDeleter, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate18DeleteLaterDeleterC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DeleteLaterDeleter) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::DeleteLaterDeleter::DeleteLaterDeleter(const
+    QtMultimediaPrivate::DeleteLaterDeleter &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-deletelaterdeleter.html
+
+    Parameters
+    ----------
+
+    other : DeleteLaterDeleter
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::DeleteLaterDeleter, which stays Python's own.
+    """
+    #  QtMultimediaPrivate::DeleteLaterDeleter::DeleteLaterDeleter(const
+    #      QtMultimediaPrivate::DeleteLaterDeleter &other)
+    self._noteCreation(DeleteLaterDeleter, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate18DeleteLaterDeleterC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

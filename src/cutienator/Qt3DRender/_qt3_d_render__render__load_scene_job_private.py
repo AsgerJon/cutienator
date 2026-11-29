@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +47,10 @@ class LoadSceneJobPrivate(Qt3DCore.QAspectJobPrivate):
 
   Every function of Qt's Qt3DRender::Render::LoadSceneJobPrivate that has a
   ritual and that Python can call so far, 2 names in all: 'postFrame',
-  'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  'q_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DRender::Render::LoadSceneJobPrivate that Python can
+  read are attributes, 2 in all: 'm_status', 'q_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +98,14 @@ class LoadSceneJobPrivate(Qt3DCore.QAspectJobPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::LoadSceneJobPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_status = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
@@ -100,9 +113,67 @@ class LoadSceneJobPrivate(Qt3DCore.QAspectJobPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_status.GET
+  def _getM_status(self) -> Qt3DRender.QSceneLoader.Status:
+    """
+    Reads Qt's data member 'Qt3DRender::QSceneLoader::Status
+    Qt3DRender::Render::LoadSceneJobPrivate::m_status'.
+    """
+    #  reads the data member QSceneLoader::Status
+    #      Qt3DRender::Render::LoadSceneJobPrivate::m_status
+    return Qt3DRender.QSceneLoader.Status(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render19LoadSceneJobPrivate8m_status',
+    ))
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[Qt3DRender.Render.LoadSceneJob]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::LoadSceneJob *
+    Qt3DRender::Render::LoadSceneJobPrivate::q_ptr'.
+    """
+    #  reads the data member LoadSceneJob *
+    #      Qt3DRender::Render::LoadSceneJobPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render19LoadSceneJobPrivate5q_ptr',
+    )
+    return Qt3DRender.Render.LoadSceneJob._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_status.SET
+  def _setM_status(self, value: Qt3DRender.QSceneLoader.Status) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QSceneLoader::Status
+    Qt3DRender::Render::LoadSceneJobPrivate::m_status'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QSceneLoader.Status):
+      raise TypeException('m_status', value, Qt3DRender.QSceneLoader.Status)
+    #  writes the data member QSceneLoader::Status
+    #      Qt3DRender::Render::LoadSceneJobPrivate::m_status
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render19LoadSceneJobPrivate8m_status',
+        value.value,
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: Qt3DRender.Render.LoadSceneJob) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::LoadSceneJob *
+    Qt3DRender::Render::LoadSceneJobPrivate::q_ptr'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.LoadSceneJob, NoneType)):
+      raise TypeException(
+          'q_ptr', value, Qt3DRender.Render.LoadSceneJob, NoneType)
+    #  writes the data member LoadSceneJob *
+    #      Qt3DRender::Render::LoadSceneJobPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render19LoadSceneJobPrivate5q_ptr',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

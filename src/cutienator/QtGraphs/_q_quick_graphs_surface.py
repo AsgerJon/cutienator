@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
@@ -95,7 +98,14 @@ class QQuickGraphsSurface(QQuickGraphsItem):
   'handlePointerChanged', 'changePointerMeshTypeForSeries',
   'changePointerForSeries', 'changeSlicePointerMeshTypeForSeries',
   'changeSlicePointerForSeries', 'getMeshFileName', 'intersectWithAABB'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickGraphsSurface that Python can read are attributes, 16 in all:
+  'm_isIndexDirty', 'm_selectionDirty', 'm_changeTracker', 'm_selectedPoint',
+  'm_selectedSeries', 'm_flatShadingSupported', 'm_changedItems',
+  'm_changedRows', 'm_flipHorizontalGrid', 'm_changedTextures',
+  'm_isSeriesVisibilityDirty', 'm_topGrid', 'm_topGridScale',
+  'm_topGridRotation', 'm_dataDimensions', 'm_grabresult'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -225,9 +235,10 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     What exists
     -----------
 
-    No function of Qt's QQuickGraphsSurface::ChangeItem yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQuickGraphsSurface::ChangeItem yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickGraphsSurface::ChangeItem that Python can read are attributes, 2 in
+    all: 'series', 'point'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -273,6 +284,14 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickGraphsSurface::ChangeItem, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    series = Field()
+    point = Field()
 
     #  Virtual Variables
 
@@ -280,9 +299,71 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @series.GET
+    def _getSeries(self) -> Optional[QSurface3DSeries]:
+      """
+      Reads Qt's data member 'QSurface3DSeries *
+      QQuickGraphsSurface::ChangeItem::series'.
+      """
+      #  reads the data member QSurface3DSeries *
+      #      QQuickGraphsSurface::ChangeItem::series
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsSurface10ChangeItem6series',
+      )
+      from . import QSurface3DSeries
+      return QSurface3DSeries._cuteAt(address)
+
+    @point.GET
+    def _getPoint(self) -> QPoint:
+      """
+      Reads Qt's data member 'QPoint QQuickGraphsSurface::ChangeItem::point'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickGraphsSurface::ChangeItem. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPoint QQuickGraphsSurface::ChangeItem::point
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsSurface10ChangeItem5point',
+      )
+      from ..QtCore import QPoint
+      return QPoint._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @series.SET
+    def _setSeries(self, value: QSurface3DSeries) -> None:
+      """
+      Writes Qt's data member 'QSurface3DSeries *
+      QQuickGraphsSurface::ChangeItem::series'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSurface3DSeries
+      if not isinstance(value, (QSurface3DSeries, NoneType)):
+        raise TypeException('series', value, QSurface3DSeries, NoneType)
+      #  writes the data member QSurface3DSeries *
+      #      QQuickGraphsSurface::ChangeItem::series
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsSurface10ChangeItem6series',
+          self._addressOf(value),
+      )
+
+    @point.SET
+    def _setPoint(self, value: QPoint) -> None:
+      """
+      Writes Qt's data member 'QPoint
+      QQuickGraphsSurface::ChangeItem::point'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPoint
+      if not isinstance(value, QPoint):
+        raise TypeException('point', value, QPoint)
+      #  writes the data member QPoint QQuickGraphsSurface::ChangeItem::point
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsSurface10ChangeItem5point',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,9 +373,63 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ChangeItem:
+      """
+      Gives a new QQuickGraphsSurface::ChangeItem made by Qt's copy
+      constructor: a C++ QQuickGraphsSurface::ChangeItem of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickGraphsSurface.ChangeItem(self)
+
+    def __deepcopy__(self, memo: dict) -> ChangeItem:
+      """As '__copy__': C++ copies a QQuickGraphsSurface::ChangeItem whole."""
+      return QQuickGraphsSurface.ChangeItem(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsSurface::ChangeItem::ChangeItem()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphssurface-changeitem.html#ChangeItem
+      """
+      #  QQuickGraphsSurface::ChangeItem::ChangeItem()
+      self._noteCreation(
+          QQuickGraphsSurface.ChangeItem, lambda: Rituals.call(
+              'ritual_ZN19QQuickGraphsSurface10ChangeItemC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickGraphsSurface.ChangeItem) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsSurface::ChangeItem::ChangeItem(const
+      QQuickGraphsSurface::ChangeItem &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphssurface-changeitem.html#ChangeItem
+
+      Parameters
+      ----------
+
+      other : QQuickGraphsSurface.ChangeItem
+        Passed on as a value: Qt reads the C++
+        QQuickGraphsSurface::ChangeItem, which stays Python's own.
+      """
+      #  QQuickGraphsSurface::ChangeItem::ChangeItem(const
+      #      QQuickGraphsSurface::ChangeItem &other)
+      self._noteCreation(
+          QQuickGraphsSurface.ChangeItem, lambda: Rituals.call(
+              'ritual_ZN19QQuickGraphsSurface10ChangeItemC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,6 +451,19 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QQuickGraphsSurface::ChangeItem>': the list of
+  #  QQuickGraphsSurface::ChangeItem, which 'QList[ChangeItem]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QQuickGraphsSurface::ChangeItem.
+  QList.createKind(
+      ChangeItem, 'value',
+      make='ritual_list_make_QQuickGraphsSurface__ChangeItem',
+      add='ritual_list_add_QQuickGraphsSurface__ChangeItem',
+      size='ritual_list_size_QQuickGraphsSurface__ChangeItem',
+      at='ritual_list_at_QQuickGraphsSurface__ChangeItem',
+      drop='ritual_list_drop_QQuickGraphsSurface__ChangeItem',
+  )
+
   class ChangeRow(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QQuickGraphsSurface::ChangeRow: a plain Python
@@ -329,9 +477,10 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     What exists
     -----------
 
-    No function of Qt's QQuickGraphsSurface::ChangeRow yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQuickGraphsSurface::ChangeRow yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickGraphsSurface::ChangeRow that Python can read are attributes, 2 in
+    all: 'series', 'row'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -377,6 +526,14 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickGraphsSurface::ChangeRow, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    series = Field()
+    row = Field()
 
     #  Virtual Variables
 
@@ -384,9 +541,64 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @series.GET
+    def _getSeries(self) -> Optional[QSurface3DSeries]:
+      """
+      Reads Qt's data member 'QSurface3DSeries *
+      QQuickGraphsSurface::ChangeRow::series'.
+      """
+      #  reads the data member QSurface3DSeries *
+      #      QQuickGraphsSurface::ChangeRow::series
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsSurface9ChangeRow6series',
+      )
+      from . import QSurface3DSeries
+      return QSurface3DSeries._cuteAt(address)
+
+    @row.GET
+    def _getRow(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype QQuickGraphsSurface::ChangeRow::row'.
+      """
+      #  reads the data member qsizetype QQuickGraphsSurface::ChangeRow::row
+      return self.uglySide.call(
+          'ritual_get_19QQuickGraphsSurface9ChangeRow3row',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @series.SET
+    def _setSeries(self, value: QSurface3DSeries) -> None:
+      """
+      Writes Qt's data member 'QSurface3DSeries *
+      QQuickGraphsSurface::ChangeRow::series'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSurface3DSeries
+      if not isinstance(value, (QSurface3DSeries, NoneType)):
+        raise TypeException('series', value, QSurface3DSeries, NoneType)
+      #  writes the data member QSurface3DSeries *
+      #      QQuickGraphsSurface::ChangeRow::series
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsSurface9ChangeRow6series',
+          self._addressOf(value),
+      )
+
+    @row.SET
+    def _setRow(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype
+      QQuickGraphsSurface::ChangeRow::row'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('row', value, int)
+      #  writes the data member qsizetype QQuickGraphsSurface::ChangeRow::row
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsSurface9ChangeRow3row', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -396,9 +608,61 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ChangeRow:
+      """
+      Gives a new QQuickGraphsSurface::ChangeRow made by Qt's copy
+      constructor: a C++ QQuickGraphsSurface::ChangeRow of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickGraphsSurface.ChangeRow(self)
+
+    def __deepcopy__(self, memo: dict) -> ChangeRow:
+      """As '__copy__': C++ copies a QQuickGraphsSurface::ChangeRow whole."""
+      return QQuickGraphsSurface.ChangeRow(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsSurface::ChangeRow::ChangeRow()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphssurface-changerow.html#ChangeRow
+      """
+      #  QQuickGraphsSurface::ChangeRow::ChangeRow()
+      self._noteCreation(QQuickGraphsSurface.ChangeRow, lambda: Rituals.call(
+          'ritual_ZN19QQuickGraphsSurface9ChangeRowC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickGraphsSurface.ChangeRow) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsSurface::ChangeRow::ChangeRow(const
+      QQuickGraphsSurface::ChangeRow &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphssurface-changerow.html#ChangeRow
+
+      Parameters
+      ----------
+
+      other : QQuickGraphsSurface.ChangeRow
+        Passed on as a value: Qt reads the C++
+        QQuickGraphsSurface::ChangeRow, which stays Python's own.
+      """
+      #  QQuickGraphsSurface::ChangeRow::ChangeRow(const
+      #      QQuickGraphsSurface::ChangeRow &other)
+      self._noteCreation(QQuickGraphsSurface.ChangeRow, lambda: Rituals.call(
+          'ritual_ZN19QQuickGraphsSurface9ChangeRowC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -419,6 +683,19 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuickGraphsSurface::ChangeRow>': the list of
+  #  QQuickGraphsSurface::ChangeRow, which 'QList[ChangeRow]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QQuickGraphsSurface::ChangeRow.
+  QList.createKind(
+      ChangeRow, 'value',
+      make='ritual_list_make_QQuickGraphsSurface__ChangeRow',
+      add='ritual_list_add_QQuickGraphsSurface__ChangeRow',
+      size='ritual_list_size_QQuickGraphsSurface__ChangeRow',
+      at='ritual_list_at_QQuickGraphsSurface__ChangeRow',
+      drop='ritual_list_drop_QQuickGraphsSurface__ChangeRow',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -506,12 +783,241 @@ class QQuickGraphsSurface(QQuickGraphsItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGraphsSurface, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_isIndexDirty = Field()
+  m_selectionDirty = Field()
+  m_changeTracker = Field()
+  m_selectedPoint = Field()
+  m_selectedSeries = Field()
+  m_flatShadingSupported = Field()
+  m_changedItems = Field()
+  m_changedRows = Field()
+  m_flipHorizontalGrid = Field()
+  m_changedTextures = Field()
+  m_isSeriesVisibilityDirty = Field()
+  m_topGrid = Field()
+  m_topGridScale = Field()
+  m_topGridRotation = Field()
+  m_dataDimensions = Field()
+  m_grabresult = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_isIndexDirty.GET
+  def _getM_isIndexDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsSurface::m_isIndexDirty'.
+    """
+    #  reads the data member bool QQuickGraphsSurface::m_isIndexDirty
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface14m_isIndexDirty',
+    )
+
+  @m_selectionDirty.GET
+  def _getM_selectionDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsSurface::m_selectionDirty'.
+    """
+    #  reads the data member bool QQuickGraphsSurface::m_selectionDirty
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface16m_selectionDirty',
+    )
+
+  @m_changeTracker.GET
+  def _getM_changeTracker(self) -> Surface3DChangeBitField:
+    """
+    Reads Qt's data member 'Surface3DChangeBitField
+    QQuickGraphsSurface::m_changeTracker' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickGraphsSurface. It keeps this object alive while it is held.
+    """
+    #  reads the data member Surface3DChangeBitField
+    #      QQuickGraphsSurface::m_changeTracker
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface15m_changeTracker',
+    )
+    from . import Surface3DChangeBitField
+    return Surface3DChangeBitField._cuteInside(address, self)
+
+  @m_selectedPoint.GET
+  def _getM_selectedPoint(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QQuickGraphsSurface::m_selectedPoint' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsSurface. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint QQuickGraphsSurface::m_selectedPoint
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface15m_selectedPoint',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_selectedSeries.GET
+  def _getM_selectedSeries(self) -> Optional[QSurface3DSeries]:
+    """
+    Reads Qt's data member 'QSurface3DSeries *
+    QQuickGraphsSurface::m_selectedSeries'.
+    """
+    #  reads the data member QSurface3DSeries *
+    #      QQuickGraphsSurface::m_selectedSeries
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface16m_selectedSeries',
+    )
+    from . import QSurface3DSeries
+    return QSurface3DSeries._cuteAt(address)
+
+  @m_flatShadingSupported.GET
+  def _getM_flatShadingSupported(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickGraphsSurface::m_flatShadingSupported'.
+    """
+    #  reads the data member bool QQuickGraphsSurface::m_flatShadingSupported
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface22m_flatShadingSupported',
+    )
+
+  @m_changedItems.GET
+  def _getM_changedItems(self) -> QList[ChangeItem]:
+    """
+    Reads Qt's data member 'QList<QQuickGraphsSurface::ChangeItem>
+    QQuickGraphsSurface::m_changedItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickGraphsSurface. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ChangeItem>
+    #      QQuickGraphsSurface::m_changedItems
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface14m_changedItems',
+    )
+    return QList[QQuickGraphsSurface.ChangeItem]._cuteInside(address, self)
+
+  @m_changedRows.GET
+  def _getM_changedRows(self) -> QList[ChangeRow]:
+    """
+    Reads Qt's data member 'QList<QQuickGraphsSurface::ChangeRow>
+    QQuickGraphsSurface::m_changedRows' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickGraphsSurface. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ChangeRow>
+    #      QQuickGraphsSurface::m_changedRows
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface13m_changedRows',
+    )
+    return QList[QQuickGraphsSurface.ChangeRow]._cuteInside(address, self)
+
+  @m_flipHorizontalGrid.GET
+  def _getM_flipHorizontalGrid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsSurface::m_flipHorizontalGrid'.
+    """
+    #  reads the data member bool QQuickGraphsSurface::m_flipHorizontalGrid
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface20m_flipHorizontalGrid',
+    )
+
+  @m_changedTextures.GET
+  def _getM_changedTextures(self) -> QList[QSurface3DSeries]:
+    """
+    Reads Qt's data member 'QList<QSurface3DSeries *>
+    QQuickGraphsSurface::m_changedTextures' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickGraphsSurface. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSurface3DSeries *>
+    #      QQuickGraphsSurface::m_changedTextures
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface17m_changedTextures',
+    )
+    from . import QSurface3DSeries
+    return QList[QSurface3DSeries]._cuteInside(address, self)
+
+  @m_isSeriesVisibilityDirty.GET
+  def _getM_isSeriesVisibilityDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickGraphsSurface::m_isSeriesVisibilityDirty'.
+    """
+    #  reads the data member bool
+    #      QQuickGraphsSurface::m_isSeriesVisibilityDirty
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface25m_isSeriesVisibilityDirty',
+    )
+
+  @m_topGrid.GET
+  def _getM_topGrid(self) -> Optional[QQuick3DModel]:
+    """
+    Reads Qt's data member 'QQuick3DModel * QQuickGraphsSurface::m_topGrid'.
+    """
+    #  reads the data member QQuick3DModel * QQuickGraphsSurface::m_topGrid
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface9m_topGrid',
+    )
+    from ..QtQuick3D import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @m_topGridScale.GET
+  def _getM_topGridScale(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuickGraphsSurface::m_topGridScale'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuickGraphsSurface::m_topGridScale
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface14m_topGridScale',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_topGridRotation.GET
+  def _getM_topGridRotation(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuickGraphsSurface::m_topGridRotation'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuickGraphsSurface::m_topGridRotation
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface17m_topGridRotation',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_dataDimensions.GET
+  def _getM_dataDimensions(self) -> DataDimensions:
+    """
+    Reads Qt's data member 'QQuickGraphsSurface::DataDimensions
+    QQuickGraphsSurface::m_dataDimensions'.
+    """
+    #  reads the data member DataDimensions
+    #      QQuickGraphsSurface::m_dataDimensions
+    return QQuickGraphsSurface.DataDimensions(self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface16m_dataDimensions',
+    ))
+
+  @m_grabresult.GET
+  def _getM_grabresult(self) -> Optional[QImage]:
+    """
+    Reads Qt's data member 'QImage * QQuickGraphsSurface::m_grabresult'.
+    """
+    #  reads the data member QImage * QQuickGraphsSurface::m_grabresult
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsSurface12m_grabresult',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -802,6 +1308,262 @@ class QQuickGraphsSurface(QQuickGraphsItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_isIndexDirty.SET
+  def _setM_isIndexDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsSurface::m_isIndexDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isIndexDirty', value, bool)
+    #  writes the data member bool QQuickGraphsSurface::m_isIndexDirty
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface14m_isIndexDirty', value,
+    )
+
+  @m_selectionDirty.SET
+  def _setM_selectionDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsSurface::m_selectionDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_selectionDirty', value, bool)
+    #  writes the data member bool QQuickGraphsSurface::m_selectionDirty
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface16m_selectionDirty', value,
+    )
+
+  @m_changeTracker.SET
+  def _setM_changeTracker(self, value: Surface3DChangeBitField) -> None:
+    """
+    Writes Qt's data member 'Surface3DChangeBitField
+    QQuickGraphsSurface::m_changeTracker'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import Surface3DChangeBitField
+    if not isinstance(value, Surface3DChangeBitField):
+      raise TypeException('m_changeTracker', value, Surface3DChangeBitField)
+    #  writes the data member Surface3DChangeBitField
+    #      QQuickGraphsSurface::m_changeTracker
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface15m_changeTracker',
+        self._valueOf(value),
+    )
+
+  @m_selectedPoint.SET
+  def _setM_selectedPoint(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QQuickGraphsSurface::m_selectedPoint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_selectedPoint', value, QPoint)
+    #  writes the data member QPoint QQuickGraphsSurface::m_selectedPoint
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface15m_selectedPoint',
+        self._valueOf(value),
+    )
+
+  @m_selectedSeries.SET
+  def _setM_selectedSeries(self, value: QSurface3DSeries) -> None:
+    """
+    Writes Qt's data member 'QSurface3DSeries *
+    QQuickGraphsSurface::m_selectedSeries'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSurface3DSeries
+    if not isinstance(value, (QSurface3DSeries, NoneType)):
+      raise TypeException(
+          'm_selectedSeries', value, QSurface3DSeries, NoneType)
+    #  writes the data member QSurface3DSeries *
+    #      QQuickGraphsSurface::m_selectedSeries
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface16m_selectedSeries',
+        self._addressOf(value),
+    )
+
+  @m_flatShadingSupported.SET
+  def _setM_flatShadingSupported(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickGraphsSurface::m_flatShadingSupported'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_flatShadingSupported', value, bool)
+    #  writes the data member bool
+    #      QQuickGraphsSurface::m_flatShadingSupported
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface22m_flatShadingSupported', value,
+    )
+
+  @m_changedItems.SET
+  def _setM_changedItems(self, value: QList[ChangeItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickGraphsSurface::ChangeItem>
+    QQuickGraphsSurface::m_changedItems'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickGraphsSurface.ChangeItem](value)
+    if not isinstance(value, QList[QQuickGraphsSurface.ChangeItem]):
+      raise TypeException(
+          'm_changedItems', value, QList[QQuickGraphsSurface.ChangeItem])
+    #  writes the data member QList<ChangeItem>
+    #      QQuickGraphsSurface::m_changedItems
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface14m_changedItems',
+        self._valueOf(value),
+    )
+
+  @m_changedRows.SET
+  def _setM_changedRows(self, value: QList[ChangeRow]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickGraphsSurface::ChangeRow>
+    QQuickGraphsSurface::m_changedRows'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickGraphsSurface.ChangeRow](value)
+    if not isinstance(value, QList[QQuickGraphsSurface.ChangeRow]):
+      raise TypeException(
+          'm_changedRows', value, QList[QQuickGraphsSurface.ChangeRow])
+    #  writes the data member QList<ChangeRow>
+    #      QQuickGraphsSurface::m_changedRows
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface13m_changedRows',
+        self._valueOf(value),
+    )
+
+  @m_flipHorizontalGrid.SET
+  def _setM_flipHorizontalGrid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsSurface::m_flipHorizontalGrid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_flipHorizontalGrid', value, bool)
+    #  writes the data member bool QQuickGraphsSurface::m_flipHorizontalGrid
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface20m_flipHorizontalGrid', value,
+    )
+
+  @m_changedTextures.SET
+  def _setM_changedTextures(self, value: QList[QSurface3DSeries]) -> None:
+    """
+    Writes Qt's data member 'QList<QSurface3DSeries *>
+    QQuickGraphsSurface::m_changedTextures'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSurface3DSeries
+    if isinstance(value, (list, tuple)):
+      value = QList[QSurface3DSeries](value)
+    if not isinstance(value, QList[QSurface3DSeries]):
+      raise TypeException(
+          'm_changedTextures', value, QList[QSurface3DSeries])
+    #  writes the data member QList<QSurface3DSeries *>
+    #      QQuickGraphsSurface::m_changedTextures
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface17m_changedTextures',
+        self._valueOf(value),
+    )
+
+  @m_isSeriesVisibilityDirty.SET
+  def _setM_isSeriesVisibilityDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickGraphsSurface::m_isSeriesVisibilityDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isSeriesVisibilityDirty', value, bool)
+    #  writes the data member bool
+    #      QQuickGraphsSurface::m_isSeriesVisibilityDirty
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface25m_isSeriesVisibilityDirty', value,
+    )
+
+  @m_topGrid.SET
+  def _setM_topGrid(self, value: QQuick3DModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DModel * QQuickGraphsSurface::m_topGrid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DModel
+    if not isinstance(value, (QQuick3DModel, NoneType)):
+      raise TypeException('m_topGrid', value, QQuick3DModel, NoneType)
+    #  writes the data member QQuick3DModel * QQuickGraphsSurface::m_topGrid
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface9m_topGrid', self._addressOf(value),
+    )
+
+  @m_topGridScale.SET
+  def _setM_topGridScale(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuickGraphsSurface::m_topGridScale'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_topGridScale', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuickGraphsSurface::m_topGridScale
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface14m_topGridScale',
+        self._addressOf(value),
+    )
+
+  @m_topGridRotation.SET
+  def _setM_topGridRotation(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuickGraphsSurface::m_topGridRotation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_topGridRotation', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuickGraphsSurface::m_topGridRotation
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface17m_topGridRotation',
+        self._addressOf(value),
+    )
+
+  @m_dataDimensions.SET
+  def _setM_dataDimensions(self, value: DataDimensions) -> None:
+    """
+    Writes Qt's data member 'QQuickGraphsSurface::DataDimensions
+    QQuickGraphsSurface::m_dataDimensions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickGraphsSurface.DataDimensions):
+      raise TypeException(
+          'm_dataDimensions', value, QQuickGraphsSurface.DataDimensions)
+    #  writes the data member DataDimensions
+    #      QQuickGraphsSurface::m_dataDimensions
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface16m_dataDimensions', value.value,
+    )
+
+  @m_grabresult.SET
+  def _setM_grabresult(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage * QQuickGraphsSurface::m_grabresult'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, (QImage, NoneType)):
+      raise TypeException('m_grabresult', value, QImage, NoneType)
+    #  writes the data member QImage * QQuickGraphsSurface::m_grabresult
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsSurface12m_grabresult',
+        self._addressOf(value),
+    )
 
   @overload(QValue3DAxis)
   @overload(NoneType)

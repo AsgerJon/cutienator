@@ -17,6 +17,9 @@ from typing import TYPE_CHECKING
 
 from . import QV4
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
 
 class ExecutionContextSizeStruct(QV4.Heap.Base, QV4.Heap.ExecutionContextOffsetStruct):
   """
@@ -38,6 +41,12 @@ class ExecutionContextSizeStruct(QV4.Heap.Base, QV4.Heap.ExecutionContextOffsetS
   made from Python: one comes out of a function of another class that gives
   one back.
 
+  What has no ritual
+  ------------------
+
+  1 of the 1 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -49,6 +58,9 @@ class ExecutionContextSizeStruct(QV4.Heap.Base, QV4.Heap.ExecutionContextOffsetS
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::ExecutionContextSizeStruct.
+  - Each name of Qt's QV4::Heap::ExecutionContextSizeStruct that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +112,21 @@ class ExecutionContextSizeStruct(QV4.Heap.Base, QV4.Heap.ExecutionContextOffsetS
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's
+    'QV4::Heap::ExecutionContextSizeStruct::ExecutionContextSizeStruct()':
+    the compiler refuses its ritual as it would be written here: call to
+    deleted function 'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.ExecutionContextSizeStruct.__init__' has no cute "
+        "function yet. Qt's "
+        "'QV4::Heap::ExecutionContextSizeStruct::ExecutionContextSizeStruct("
+        ")': the compiler refuses its ritual as it would be written here: "
+        "call to deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

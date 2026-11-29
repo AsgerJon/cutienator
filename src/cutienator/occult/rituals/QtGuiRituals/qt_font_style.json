@@ -9,6 +9,25 @@
     "ritual_ZN11QtFontStyleD1Ev": ["nothing", "address"],
     "ritual_ZN11QtFontStyle9pixelSizeEtb": [
       "address", "address", "unsigned short", "bool"
-    ]
+    ],
+    "ritual_ZN11QtFontStyleC1ERKS_": ["address", "address"],
+    "ritual_get_11QtFontStyle3key": ["address", "address"],
+    "ritual_set_11QtFontStyle3key": ["nothing", "address", "address"],
+    "ritual_get_11QtFontStyle14bitmapScalable": ["bool", "address"],
+    "ritual_set_11QtFontStyle14bitmapScalable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11QtFontStyle14smoothScalable": ["bool", "address"],
+    "ritual_set_11QtFontStyle14smoothScalable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11QtFontStyle5count": ["int", "address"],
+    "ritual_set_11QtFontStyle5count": ["nothing", "address", "int"],
+    "ritual_get_11QtFontStyle10pixelSizes": ["address", "address"],
+    "ritual_set_11QtFontStyle10pixelSizes": ["nothing", "address", "address"],
+    "ritual_get_11QtFontStyle9styleName": ["text", "address"],
+    "ritual_set_11QtFontStyle9styleName": ["nothing", "address", "text"],
+    "ritual_get_11QtFontStyle11antialiased": ["bool", "address"],
+    "ritual_set_11QtFontStyle11antialiased": ["nothing", "address", "bool"]
   }
 }

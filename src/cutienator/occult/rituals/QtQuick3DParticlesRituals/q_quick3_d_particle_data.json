@@ -5,6 +5,75 @@
     "_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QQuick3DParticleDataD1Ev": ["nothing", "address"]
+    "ritual_ZN20QQuick3DParticleDataD1Ev": ["nothing", "address"],
+    "ritual_ZN20QQuick3DParticleDataC1Ev": ["address"],
+    "ritual_ZN20QQuick3DParticleDataC1ERKS_": ["address", "address"],
+    "ritual_get_20QQuick3DParticleData13startPosition": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DParticleData13startPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DParticleData13startVelocity": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DParticleData13startVelocity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DParticleData13surfaceNormal": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DParticleData13surfaceNormal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DParticleData13startRotation": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DParticleData13startRotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DParticleData21startRotationVelocity": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DParticleData21startRotationVelocity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DParticleData10startColor": ["address", "address"],
+    "ritual_set_20QQuick3DParticleData10startColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DParticleData9startTime": ["float", "address"],
+    "ritual_set_20QQuick3DParticleData9startTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QQuick3DParticleData8lifetime": ["float", "address"],
+    "ritual_set_20QQuick3DParticleData8lifetime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QQuick3DParticleData9startSize": ["float", "address"],
+    "ritual_set_20QQuick3DParticleData9startSize": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QQuick3DParticleData7endSize": ["float", "address"],
+    "ritual_set_20QQuick3DParticleData7endSize": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QQuick3DParticleData13animationTime": ["float", "address"],
+    "ritual_set_20QQuick3DParticleData13animationTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QQuick3DParticleData5index": ["int", "address"],
+    "ritual_set_20QQuick3DParticleData5index": ["nothing", "address", "int"],
+    "ritual_get_20QQuick3DParticleData8reversed": ["bool", "address"],
+    "ritual_set_20QQuick3DParticleData8reversed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QQuick3DParticleData": ["address"],
+    "ritual_list_add_QQuick3DParticleData": ["nothing", "address", "address"],
+    "ritual_list_size_QQuick3DParticleData": ["long long", "address"],
+    "ritual_list_at_QQuick3DParticleData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DParticleData": ["nothing", "address"]
   }
 }

@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN9QtPrivate25QBindingStatusAccessTokenD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QtPrivate25QBindingStatusAccessTokenC1Ev": ["address"],
+    "ritual_ZN9QtPrivate25QBindingStatusAccessTokenC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

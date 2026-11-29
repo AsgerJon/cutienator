@@ -462,3 +462,28 @@ bool ritual_take_QKqueueFileSystemWatcherEngine(
 
 #endif  // QT_CONFIG(filesystemwatcher)
 #endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_UNIX) && !defined(Q_OS_MACOS) && !QT_CONFIG(inotify) && (defined(Q_OS_DARWIN) || defined(Q_OS_FREEBSD) || defined(Q_OS_NETBSD) || defined(Q_OS_OPENBSD))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(filesystemwatcher) && defined(Q_OS_UNIX) && !defined(Q_OS_MACOS) && !QT_CONFIG(inotify) && (defined(Q_OS_DARWIN) || defined(Q_OS_FREEBSD) || defined(Q_OS_NETBSD) || defined(Q_OS_OPENBSD))
+#if QT_CONFIG(filesystemwatcher)
+
+//  reads the data member int QKqueueFileSystemWatcherEngine::kqfd
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QKqueueFileSystemWatcherEngine4kqfd(
+    QKqueueFileSystemWatcherEngine *self) {
+  return self->kqfd;
+}
+
+//  writes the data member int QKqueueFileSystemWatcherEngine::kqfd
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QKqueueFileSystemWatcherEngine4kqfd(
+    QKqueueFileSystemWatcherEngine *self,
+    int value) {
+  self->kqfd = value;
+}
+
+#endif  // QT_CONFIG(filesystemwatcher)
+#endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_UNIX) && !defined(Q_OS_MACOS) && !QT_CONFIG(inotify) && (defined(Q_OS_DARWIN) || defined(Q_OS_FREEBSD) || defined(Q_OS_NETBSD) || defined(Q_OS_OPENBSD))

@@ -214,3 +214,20 @@ unsigned int ritual_ZN15QStringHashBase6hashOfI13QLatin1StringEEjRKT_(
     const QLatin1StringView *key) {
   return QStringHashBase::hashOf<QLatin1StringView>(*key);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QStringHashBase::QStringHashBase()
+extern "C" Q_DECL_EXPORT
+QStringHashBase *ritual_ZN15QStringHashBaseC1Ev() {
+  return new QStringHashBase();
+}
+
+//  QStringHashBase::QStringHashBase(const QStringHashBase &other)
+extern "C" Q_DECL_EXPORT
+QStringHashBase *ritual_ZN15QStringHashBaseC1ERKS_(
+    const QStringHashBase *other) {
+  return new QStringHashBase(*other);
+}

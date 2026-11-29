@@ -16,10 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQml import QQmlJS, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -106,7 +109,10 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
   'generate_UMinus', 'generate_UNot', 'generate_UPlus', 'generate_UShr',
   'generate_UShrConst', 'generate_UnwindDispatch', 'generate_UnwindToLabel',
   'generate_Yield', 'generate_YieldStar'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQmlJSCompilePass that Python can read are attributes, 5 in
+  all: 'm_jsUnitGenerator', 'm_typeResolver', 'm_pool', 'm_logger',
+  'm_function'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -173,9 +179,11 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     What exists
     -----------
 
-    No function of Qt's QQmlJSCompilePass::BasicBlock yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQmlJSCompilePass::BasicBlock yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSCompilePass::BasicBlock that Python can read are attributes, 6 in
+    all: 'jumpOrigins', 'readRegisters', 'jumpTarget', 'jumpIsUnconditional',
+    'isReturnBlock', 'isThrowBlock'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -220,6 +228,18 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlJSCompilePass::BasicBlock, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    jumpOrigins = Field()
+    readRegisters = Field()
+    jumpTarget = Field()
+    jumpIsUnconditional = Field()
+    isReturnBlock = Field()
+    isThrowBlock = Field()
 
     #  Virtual Variables
 
@@ -227,9 +247,183 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @jumpOrigins.GET
+    def _getJumpOrigins(self) -> QList[int]:
+      """
+      Reads Qt's data member 'QList<int>
+      QQmlJSCompilePass::BasicBlock::jumpOrigins' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlJSCompilePass::BasicBlock. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QList<int>
+      #      QQmlJSCompilePass::BasicBlock::jumpOrigins
+      address = self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass10BasicBlock11jumpOrigins',
+      )
+      return QList[int]._cuteInside(address, self)
+
+    @readRegisters.GET
+    def _getReadRegisters(self) -> QList[int]:
+      """
+      Reads Qt's data member 'QList<int>
+      QQmlJSCompilePass::BasicBlock::readRegisters' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlJSCompilePass::BasicBlock. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QList<int>
+      #      QQmlJSCompilePass::BasicBlock::readRegisters
+      address = self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass10BasicBlock13readRegisters',
+      )
+      return QList[int]._cuteInside(address, self)
+
+    @jumpTarget.GET
+    def _getJumpTarget(self) -> int:
+      """
+      Reads Qt's data member 'int QQmlJSCompilePass::BasicBlock::jumpTarget'.
+      """
+      #  reads the data member int QQmlJSCompilePass::BasicBlock::jumpTarget
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass10BasicBlock10jumpTarget',
+      )
+
+    @jumpIsUnconditional.GET
+    def _getJumpIsUnconditional(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::BasicBlock::jumpIsUnconditional'.
+      """
+      #  reads the data member bool
+      #      QQmlJSCompilePass::BasicBlock::jumpIsUnconditional
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass10BasicBlock19jumpIsUnconditional',
+      )
+
+    @isReturnBlock.GET
+    def _getIsReturnBlock(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::BasicBlock::isReturnBlock'.
+      """
+      #  reads the data member bool
+      #      QQmlJSCompilePass::BasicBlock::isReturnBlock
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass10BasicBlock13isReturnBlock',
+      )
+
+    @isThrowBlock.GET
+    def _getIsThrowBlock(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::BasicBlock::isThrowBlock'.
+      """
+      #  reads the data member bool
+      #      QQmlJSCompilePass::BasicBlock::isThrowBlock
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass10BasicBlock12isThrowBlock',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @jumpOrigins.SET
+    def _setJumpOrigins(self, value: QList[int]) -> None:
+      """
+      Writes Qt's data member 'QList<int>
+      QQmlJSCompilePass::BasicBlock::jumpOrigins'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[int](value)
+      if not isinstance(value, QList[int]):
+        raise TypeException('jumpOrigins', value, QList[int])
+      #  writes the data member QList<int>
+      #      QQmlJSCompilePass::BasicBlock::jumpOrigins
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass10BasicBlock11jumpOrigins',
+          self._valueOf(value),
+      )
+
+    @readRegisters.SET
+    def _setReadRegisters(self, value: QList[int]) -> None:
+      """
+      Writes Qt's data member 'QList<int>
+      QQmlJSCompilePass::BasicBlock::readRegisters'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[int](value)
+      if not isinstance(value, QList[int]):
+        raise TypeException('readRegisters', value, QList[int])
+      #  writes the data member QList<int>
+      #      QQmlJSCompilePass::BasicBlock::readRegisters
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass10BasicBlock13readRegisters',
+          self._valueOf(value),
+      )
+
+    @jumpTarget.SET
+    def _setJumpTarget(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlJSCompilePass::BasicBlock::jumpTarget'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('jumpTarget', value, int)
+      #  writes the data member int QQmlJSCompilePass::BasicBlock::jumpTarget
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass10BasicBlock10jumpTarget', value,
+      )
+
+    @jumpIsUnconditional.SET
+    def _setJumpIsUnconditional(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::BasicBlock::jumpIsUnconditional'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('jumpIsUnconditional', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::BasicBlock::jumpIsUnconditional
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass10BasicBlock19jumpIsUnconditional',
+          value,
+      )
+
+    @isReturnBlock.SET
+    def _setIsReturnBlock(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::BasicBlock::isReturnBlock'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isReturnBlock', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::BasicBlock::isReturnBlock
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass10BasicBlock13isReturnBlock', value,
+      )
+
+    @isThrowBlock.SET
+    def _setIsThrowBlock(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::BasicBlock::isThrowBlock'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isThrowBlock', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::BasicBlock::isThrowBlock
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass10BasicBlock12isThrowBlock', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,9 +433,61 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> BasicBlock:
+      """
+      Gives a new QQmlJSCompilePass::BasicBlock made by Qt's copy
+      constructor: a C++ QQmlJSCompilePass::BasicBlock of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlJSCompilePass.BasicBlock(self)
+
+    def __deepcopy__(self, memo: dict) -> BasicBlock:
+      """As '__copy__': C++ copies a QQmlJSCompilePass::BasicBlock whole."""
+      return QQmlJSCompilePass.BasicBlock(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSCompilePass::BasicBlock::BasicBlock()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljscompilepass-basicblock.html#BasicBlock
+      """
+      #  QQmlJSCompilePass::BasicBlock::BasicBlock()
+      self._noteCreation(QQmlJSCompilePass.BasicBlock, lambda: Rituals.call(
+          'ritual_ZN17QQmlJSCompilePass10BasicBlockC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSCompilePass.BasicBlock) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSCompilePass::BasicBlock::BasicBlock(const
+      QQmlJSCompilePass::BasicBlock &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljscompilepass-basicblock.html#BasicBlock
+
+      Parameters
+      ----------
+
+      other : QQmlJSCompilePass.BasicBlock
+        Passed on as a value: Qt reads the C++ QQmlJSCompilePass::BasicBlock,
+        which stays Python's own.
+      """
+      #  QQmlJSCompilePass::BasicBlock::BasicBlock(const
+      #      QQmlJSCompilePass::BasicBlock &other)
+      self._noteCreation(QQmlJSCompilePass.BasicBlock, lambda: Rituals.call(
+          'ritual_ZN17QQmlJSCompilePass10BasicBlockC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,9 +523,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     What exists
     -----------
 
-    No function of Qt's QQmlJSCompilePass::BlocksAndAnnotations yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QQmlJSCompilePass::BlocksAndAnnotations yet. It can
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -348,9 +593,66 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> BlocksAndAnnotations:
+      """
+      Gives a new QQmlJSCompilePass::BlocksAndAnnotations made by Qt's copy
+      constructor: a C++ QQmlJSCompilePass::BlocksAndAnnotations of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlJSCompilePass.BlocksAndAnnotations(self)
+
+    def __deepcopy__(self, memo: dict) -> BlocksAndAnnotations:
+      """As '__copy__': C++ copies a QQmlJSCompilePass::BlocksAndAnnotations whole."""
+      return QQmlJSCompilePass.BlocksAndAnnotations(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSCompilePass::BlocksAndAnnotations::BlocksAndAnnotations()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljscompilepass-blocksandannotations.html
+      """
+      #  QQmlJSCompilePass::BlocksAndAnnotations::BlocksAndAnnotations()
+      self._noteCreation(
+          QQmlJSCompilePass.BlocksAndAnnotations, lambda: Rituals.call(
+              'ritual_ZN17QQmlJSCompilePass20BlocksAndAnnotationsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlJSCompilePass.BlocksAndAnnotations,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSCompilePass::BlocksAndAnnotations::BlocksAndAnnotations(const
+      QQmlJSCompilePass::BlocksAndAnnotations &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljscompilepass-blocksandannotations.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSCompilePass.BlocksAndAnnotations
+        Passed on as a value: Qt reads the C++
+        QQmlJSCompilePass::BlocksAndAnnotations, which stays Python's own.
+      """
+      #  QQmlJSCompilePass::BlocksAndAnnotations::BlocksAndAnnotations(const
+      #      QQmlJSCompilePass::BlocksAndAnnotations &other)
+      self._noteCreation(
+          QQmlJSCompilePass.BlocksAndAnnotations, lambda: Rituals.call(
+              'ritual_ZN17QQmlJSCompilePass20BlocksAndAnnotationsC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,9 +687,13 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     What exists
     -----------
 
-    No function of Qt's QQmlJSCompilePass::Function yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQmlJSCompilePass::Function yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSCompilePass::Function that Python can read are attributes, 11 in
+    all: 'addressableScopes', 'argumentTypes', 'registerTypes', 'returnType',
+    'qmlScope', 'code', 'sourceLocations', 'isSignalHandler',
+    'isQPropertyBinding', 'isProperty', 'isFullyTyped'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -395,6 +701,9 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     - Qt's 'QQmlJSCompilePass::Function::~Function()': the destructor: Python
       removes its C++ QQmlJSCompilePass::Function by it, and has no other use
       for it.
+    - Qt's 'writes the data member const SourceLocationTable *
+      QQmlJSCompilePass::Function::sourceLocations': names
+      'QQmlJSCompilePass::SourceLocationTable', which has no cute class yet.
 
     What to expect
     --------------
@@ -432,6 +741,23 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlJSCompilePass::Function, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    addressableScopes = Field()
+    argumentTypes = Field()
+    registerTypes = Field()
+    returnType = Field()
+    qmlScope = Field()
+    code = Field()
+    sourceLocations = Field()
+    isSignalHandler = Field()
+    isQPropertyBinding = Field()
+    isProperty = Field()
+    isFullyTyped = Field()
 
     #  Virtual Variables
 
@@ -439,9 +765,334 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @addressableScopes.GET
+    def _getAddressableScopes(self) -> QQmlJSScopesById:
+      """
+      Reads Qt's data member 'QQmlJSScopesById
+      QQmlJSCompilePass::Function::addressableScopes' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlJSCompilePass::Function. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QQmlJSScopesById
+      #      QQmlJSCompilePass::Function::addressableScopes
+      address = self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass8Function17addressableScopes',
+      )
+      from . import QQmlJSScopesById
+      return QQmlJSScopesById._cuteInside(address, self)
+
+    @argumentTypes.GET
+    def _getArgumentTypes(self) -> QList[QQmlJSRegisterContent]:
+      """
+      Reads Qt's data member 'QList<QQmlJSRegisterContent>
+      QQmlJSCompilePass::Function::argumentTypes' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlJSCompilePass::Function. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QList<QQmlJSRegisterContent>
+      #      QQmlJSCompilePass::Function::argumentTypes
+      address = self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass8Function13argumentTypes',
+      )
+      from . import QQmlJSRegisterContent
+      return QList[QQmlJSRegisterContent]._cuteInside(address, self)
+
+    @registerTypes.GET
+    def _getRegisterTypes(self) -> QList[QQmlJSRegisterContent]:
+      """
+      Reads Qt's data member 'QList<QQmlJSRegisterContent>
+      QQmlJSCompilePass::Function::registerTypes' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlJSCompilePass::Function. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QList<QQmlJSRegisterContent>
+      #      QQmlJSCompilePass::Function::registerTypes
+      address = self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass8Function13registerTypes',
+      )
+      from . import QQmlJSRegisterContent
+      return QList[QQmlJSRegisterContent]._cuteInside(address, self)
+
+    @returnType.GET
+    def _getReturnType(self) -> QQmlJSRegisterContent:
+      """
+      Reads Qt's data member 'QQmlJSRegisterContent
+      QQmlJSCompilePass::Function::returnType' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QQmlJSCompilePass::Function. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QQmlJSRegisterContent
+      #      QQmlJSCompilePass::Function::returnType
+      address = self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass8Function10returnType',
+      )
+      from . import QQmlJSRegisterContent
+      return QQmlJSRegisterContent._cuteInside(address, self)
+
+    @qmlScope.GET
+    def _getQmlScope(self) -> QQmlJSRegisterContent:
+      """
+      Reads Qt's data member 'QQmlJSRegisterContent
+      QQmlJSCompilePass::Function::qmlScope' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QQmlJSCompilePass::Function. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QQmlJSRegisterContent
+      #      QQmlJSCompilePass::Function::qmlScope
+      address = self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass8Function8qmlScope',
+      )
+      from . import QQmlJSRegisterContent
+      return QQmlJSRegisterContent._cuteInside(address, self)
+
+    @code.GET
+    def _getCode(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray QQmlJSCompilePass::Function::code'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQmlJSCompilePass::Function. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray QQmlJSCompilePass::Function::code
+      address = self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass8Function4code',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @sourceLocations.GET
+    def _getSourceLocations(
+        self,
+    ) -> Optional[QV4.Compiler.Context.SourceLocationTable]:
+      """
+      Reads Qt's data member 'const QQmlJSCompilePass::SourceLocationTable *
+      QQmlJSCompilePass::Function::sourceLocations'.
+      """
+      #  reads the data member const SourceLocationTable *
+      #      QQmlJSCompilePass::Function::sourceLocations
+      address = self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass8Function15sourceLocations',
+      )
+      return QV4.Compiler.Context.SourceLocationTable._cuteAt(address)
+
+    @isSignalHandler.GET
+    def _getIsSignalHandler(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::Function::isSignalHandler'.
+      """
+      #  reads the data member bool
+      #      QQmlJSCompilePass::Function::isSignalHandler
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass8Function15isSignalHandler',
+      )
+
+    @isQPropertyBinding.GET
+    def _getIsQPropertyBinding(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::Function::isQPropertyBinding'.
+      """
+      #  reads the data member bool
+      #      QQmlJSCompilePass::Function::isQPropertyBinding
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass8Function18isQPropertyBinding',
+      )
+
+    @isProperty.GET
+    def _getIsProperty(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQmlJSCompilePass::Function::isProperty'.
+      """
+      #  reads the data member bool QQmlJSCompilePass::Function::isProperty
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass8Function10isProperty',
+      )
+
+    @isFullyTyped.GET
+    def _getIsFullyTyped(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::Function::isFullyTyped'.
+      """
+      #  reads the data member bool QQmlJSCompilePass::Function::isFullyTyped
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass8Function12isFullyTyped',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @addressableScopes.SET
+    def _setAddressableScopes(self, value: QQmlJSScopesById) -> None:
+      """
+      Writes Qt's data member 'QQmlJSScopesById
+      QQmlJSCompilePass::Function::addressableScopes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQmlJSScopesById
+      if not isinstance(value, QQmlJSScopesById):
+        raise TypeException('addressableScopes', value, QQmlJSScopesById)
+      #  writes the data member QQmlJSScopesById
+      #      QQmlJSCompilePass::Function::addressableScopes
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass8Function17addressableScopes',
+          self._valueOf(value),
+      )
+
+    @argumentTypes.SET
+    def _setArgumentTypes(self, value: QList[QQmlJSRegisterContent]) -> None:
+      """
+      Writes Qt's data member 'QList<QQmlJSRegisterContent>
+      QQmlJSCompilePass::Function::argumentTypes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQmlJSRegisterContent
+      if isinstance(value, (list, tuple)):
+        value = QList[QQmlJSRegisterContent](value)
+      if not isinstance(value, QList[QQmlJSRegisterContent]):
+        raise TypeException(
+            'argumentTypes', value, QList[QQmlJSRegisterContent])
+      #  writes the data member QList<QQmlJSRegisterContent>
+      #      QQmlJSCompilePass::Function::argumentTypes
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass8Function13argumentTypes',
+          self._valueOf(value),
+      )
+
+    @registerTypes.SET
+    def _setRegisterTypes(self, value: QList[QQmlJSRegisterContent]) -> None:
+      """
+      Writes Qt's data member 'QList<QQmlJSRegisterContent>
+      QQmlJSCompilePass::Function::registerTypes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQmlJSRegisterContent
+      if isinstance(value, (list, tuple)):
+        value = QList[QQmlJSRegisterContent](value)
+      if not isinstance(value, QList[QQmlJSRegisterContent]):
+        raise TypeException(
+            'registerTypes', value, QList[QQmlJSRegisterContent])
+      #  writes the data member QList<QQmlJSRegisterContent>
+      #      QQmlJSCompilePass::Function::registerTypes
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass8Function13registerTypes',
+          self._valueOf(value),
+      )
+
+    @returnType.SET
+    def _setReturnType(self, value: QQmlJSRegisterContent) -> None:
+      """
+      Writes Qt's data member 'QQmlJSRegisterContent
+      QQmlJSCompilePass::Function::returnType'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QQmlJSRegisterContent
+      if not isinstance(value, QQmlJSRegisterContent):
+        raise TypeException('returnType', value, QQmlJSRegisterContent)
+      #  writes the data member QQmlJSRegisterContent
+      #      QQmlJSCompilePass::Function::returnType
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass8Function10returnType',
+          self._valueOf(value),
+      )
+
+    @qmlScope.SET
+    def _setQmlScope(self, value: QQmlJSRegisterContent) -> None:
+      """
+      Writes Qt's data member 'QQmlJSRegisterContent
+      QQmlJSCompilePass::Function::qmlScope'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QQmlJSRegisterContent
+      if not isinstance(value, QQmlJSRegisterContent):
+        raise TypeException('qmlScope', value, QQmlJSRegisterContent)
+      #  writes the data member QQmlJSRegisterContent
+      #      QQmlJSCompilePass::Function::qmlScope
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass8Function8qmlScope',
+          self._valueOf(value),
+      )
+
+    @code.SET
+    def _setCode(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray QQmlJSCompilePass::Function::code'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('code', value, QByteArray)
+      #  writes the data member QByteArray QQmlJSCompilePass::Function::code
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass8Function4code',
+          self._valueOf(value),
+      )
+
+    @isSignalHandler.SET
+    def _setIsSignalHandler(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::Function::isSignalHandler'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isSignalHandler', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::Function::isSignalHandler
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass8Function15isSignalHandler', value,
+      )
+
+    @isQPropertyBinding.SET
+    def _setIsQPropertyBinding(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::Function::isQPropertyBinding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isQPropertyBinding', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::Function::isQPropertyBinding
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass8Function18isQPropertyBinding',
+          value,
+      )
+
+    @isProperty.SET
+    def _setIsProperty(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQmlJSCompilePass::Function::isProperty'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isProperty', value, bool)
+      #  writes the data member bool QQmlJSCompilePass::Function::isProperty
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass8Function10isProperty', value,
+      )
+
+    @isFullyTyped.SET
+    def _setIsFullyTyped(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::Function::isFullyTyped'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isFullyTyped', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::Function::isFullyTyped
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass8Function12isFullyTyped', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -451,9 +1102,60 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Function:
+      """
+      Gives a new QQmlJSCompilePass::Function made by Qt's copy constructor:
+      a C++ QQmlJSCompilePass::Function of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQmlJSCompilePass.Function(self)
+
+    def __deepcopy__(self, memo: dict) -> Function:
+      """As '__copy__': C++ copies a QQmlJSCompilePass::Function whole."""
+      return QQmlJSCompilePass.Function(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSCompilePass::Function::Function()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljscompilepass-function.html#Function
+      """
+      #  QQmlJSCompilePass::Function::Function()
+      self._noteCreation(QQmlJSCompilePass.Function, lambda: Rituals.call(
+          'ritual_ZN17QQmlJSCompilePass8FunctionC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSCompilePass.Function) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSCompilePass::Function::Function(const
+      QQmlJSCompilePass::Function &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljscompilepass-function.html#Function
+
+      Parameters
+      ----------
+
+      other : QQmlJSCompilePass.Function
+        Passed on as a value: Qt reads the C++ QQmlJSCompilePass::Function,
+        which stays Python's own.
+      """
+      #  QQmlJSCompilePass::Function::Function(const
+      #      QQmlJSCompilePass::Function &other)
+      self._noteCreation(QQmlJSCompilePass.Function, lambda: Rituals.call(
+          'ritual_ZN17QQmlJSCompilePass8FunctionC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,9 +1191,12 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     What exists
     -----------
 
-    No function of Qt's QQmlJSCompilePass::InstructionAnnotation yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QQmlJSCompilePass::InstructionAnnotation yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSCompilePass::InstructionAnnotation that Python can read are
+    attributes, 6 in all: 'changedRegister', 'changedRegisterIndex',
+    'hasInternalSideEffects', 'hasExternalSideEffects', 'isRename',
+    'isShadowable'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -541,6 +1246,18 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlJSCompilePass::InstructionAnnotation,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    changedRegister = Field()
+    changedRegisterIndex = Field()
+    hasInternalSideEffects = Field()
+    hasExternalSideEffects = Field()
+    isRename = Field()
+    isShadowable = Field()
 
     #  Virtual Variables
 
@@ -548,9 +1265,193 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @changedRegister.GET
+    def _getChangedRegister(self) -> QQmlJSRegisterContent:
+      """
+      Reads Qt's data member 'QQmlJSRegisterContent
+      QQmlJSCompilePass::InstructionAnnotation::changedRegister' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQmlJSCompilePass::InstructionAnnotation. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QQmlJSRegisterContent
+      #      QQmlJSCompilePass::InstructionAnnotation::changedRegister
+      address = self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass21InstructionAnnotation15changedRe'
+          'gister',
+      )
+      from . import QQmlJSRegisterContent
+      return QQmlJSRegisterContent._cuteInside(address, self)
+
+    @changedRegisterIndex.GET
+    def _getChangedRegisterIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlJSCompilePass::InstructionAnnotation::changedRegisterIndex'.
+      """
+      #  reads the data member int
+      #      QQmlJSCompilePass::InstructionAnnotation::changedRegisterIndex
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass21InstructionAnnotation20changedRe'
+          'gisterIndex',
+      )
+
+    @hasInternalSideEffects.GET
+    def _getHasInternalSideEffects(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::InstructionAnnotation::hasInternalSideEffects'.
+      """
+      #  reads the data member bool
+      #      QQmlJSCompilePass::InstructionAnnotation::hasInternalSideEffects
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass21InstructionAnnotation22hasIntern'
+          'alSideEffects',
+      )
+
+    @hasExternalSideEffects.GET
+    def _getHasExternalSideEffects(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::InstructionAnnotation::hasExternalSideEffects'.
+      """
+      #  reads the data member bool
+      #      QQmlJSCompilePass::InstructionAnnotation::hasExternalSideEffects
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass21InstructionAnnotation22hasExtern'
+          'alSideEffects',
+      )
+
+    @isRename.GET
+    def _getIsRename(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::InstructionAnnotation::isRename'.
+      """
+      #  reads the data member bool
+      #      QQmlJSCompilePass::InstructionAnnotation::isRename
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass21InstructionAnnotation8isRename',
+      )
+
+    @isShadowable.GET
+    def _getIsShadowable(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::InstructionAnnotation::isShadowable'.
+      """
+      #  reads the data member bool
+      #      QQmlJSCompilePass::InstructionAnnotation::isShadowable
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass21InstructionAnnotation12isShadowa'
+          'ble',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @changedRegister.SET
+    def _setChangedRegister(self, value: QQmlJSRegisterContent) -> None:
+      """
+      Writes Qt's data member 'QQmlJSRegisterContent
+      QQmlJSCompilePass::InstructionAnnotation::changedRegister'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from . import QQmlJSRegisterContent
+      if not isinstance(value, QQmlJSRegisterContent):
+        raise TypeException('changedRegister', value, QQmlJSRegisterContent)
+      #  writes the data member QQmlJSRegisterContent
+      #      QQmlJSCompilePass::InstructionAnnotation::changedRegister
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass21InstructionAnnotation15changedRe'
+          'gister',
+          self._valueOf(value),
+      )
+
+    @changedRegisterIndex.SET
+    def _setChangedRegisterIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlJSCompilePass::InstructionAnnotation::changedRegisterIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('changedRegisterIndex', value, int)
+      #  writes the data member int
+      #      QQmlJSCompilePass::InstructionAnnotation::changedRegisterIndex
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass21InstructionAnnotation20changedRe'
+          'gisterIndex',
+          value,
+      )
+
+    @hasInternalSideEffects.SET
+    def _setHasInternalSideEffects(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::InstructionAnnotation::hasInternalSideEffects'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasInternalSideEffects', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::InstructionAnnotation::hasInternalSideEffects
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass21InstructionAnnotation22hasIntern'
+          'alSideEffects',
+          value,
+      )
+
+    @hasExternalSideEffects.SET
+    def _setHasExternalSideEffects(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::InstructionAnnotation::hasExternalSideEffects'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasExternalSideEffects', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::InstructionAnnotation::hasExternalSideEffects
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass21InstructionAnnotation22hasExtern'
+          'alSideEffects',
+          value,
+      )
+
+    @isRename.SET
+    def _setIsRename(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::InstructionAnnotation::isRename'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isRename', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::InstructionAnnotation::isRename
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass21InstructionAnnotation8isRename',
+          value,
+      )
+
+    @isShadowable.SET
+    def _setIsShadowable(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::InstructionAnnotation::isShadowable'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isShadowable', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::InstructionAnnotation::isShadowable
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass21InstructionAnnotation12isShadowa'
+          'ble',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -560,9 +1461,66 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> InstructionAnnotation:
+      """
+      Gives a new QQmlJSCompilePass::InstructionAnnotation made by Qt's copy
+      constructor: a C++ QQmlJSCompilePass::InstructionAnnotation of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlJSCompilePass.InstructionAnnotation(self)
+
+    def __deepcopy__(self, memo: dict) -> InstructionAnnotation:
+      """As '__copy__': C++ copies a QQmlJSCompilePass::InstructionAnnotation whole."""
+      return QQmlJSCompilePass.InstructionAnnotation(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSCompilePass::InstructionAnnotation::InstructionAnnotation()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljscompilepass-instructionannotation.html
+      """
+      #  QQmlJSCompilePass::InstructionAnnotation::InstructionAnnotation()
+      self._noteCreation(
+          QQmlJSCompilePass.InstructionAnnotation, lambda: Rituals.call(
+              'ritual_ZN17QQmlJSCompilePass21InstructionAnnotationC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlJSCompilePass.InstructionAnnotation,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSCompilePass::InstructionAnnotation::InstructionAnnotation(const
+      QQmlJSCompilePass::InstructionAnnotation &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljscompilepass-instructionannotation.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSCompilePass.InstructionAnnotation
+        Passed on as a value: Qt reads the C++
+        QQmlJSCompilePass::InstructionAnnotation, which stays Python's own.
+      """
+      #  QQmlJSCompilePass::InstructionAnnotation::InstructionAnnotation(
+      #      const QQmlJSCompilePass::InstructionAnnotation &other)
+      self._noteCreation(
+          QQmlJSCompilePass.InstructionAnnotation, lambda: Rituals.call(
+              'ritual_ZN17QQmlJSCompilePass21InstructionAnnotationC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -598,9 +1556,11 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     What exists
     -----------
 
-    No function of Qt's QQmlJSCompilePass::ObjectOrArrayDefinition yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QQmlJSCompilePass::ObjectOrArrayDefinition yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQmlJSCompilePass::ObjectOrArrayDefinition that Python can read are
+    attributes, 4 in all: 'instructionOffset', 'internalClassId', 'argc',
+    'argv'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -650,6 +1610,16 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlJSCompilePass::ObjectOrArrayDefinition,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    instructionOffset = Field()
+    internalClassId = Field()
+    argc = Field()
+    argv = Field()
 
     #  Virtual Variables
 
@@ -657,9 +1627,125 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @instructionOffset.GET
+    def _getInstructionOffset(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlJSCompilePass::ObjectOrArrayDefinition::instructionOffset'.
+      """
+      #  reads the data member int
+      #      QQmlJSCompilePass::ObjectOrArrayDefinition::instructionOffset
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass23ObjectOrArrayDefinition17instruc'
+          'tionOffset',
+      )
+
+    @internalClassId.GET
+    def _getInternalClassId(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlJSCompilePass::ObjectOrArrayDefinition::internalClassId'.
+      """
+      #  reads the data member int
+      #      QQmlJSCompilePass::ObjectOrArrayDefinition::internalClassId
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass23ObjectOrArrayDefinition15interna'
+          'lClassId',
+      )
+
+    @argc.GET
+    def _getArgc(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlJSCompilePass::ObjectOrArrayDefinition::argc'.
+      """
+      #  reads the data member int
+      #      QQmlJSCompilePass::ObjectOrArrayDefinition::argc
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass23ObjectOrArrayDefinition4argc',
+      )
+
+    @argv.GET
+    def _getArgv(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlJSCompilePass::ObjectOrArrayDefinition::argv'.
+      """
+      #  reads the data member int
+      #      QQmlJSCompilePass::ObjectOrArrayDefinition::argv
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass23ObjectOrArrayDefinition4argv',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @instructionOffset.SET
+    def _setInstructionOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlJSCompilePass::ObjectOrArrayDefinition::instructionOffset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('instructionOffset', value, int)
+      #  writes the data member int
+      #      QQmlJSCompilePass::ObjectOrArrayDefinition::instructionOffset
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass23ObjectOrArrayDefinition17instruc'
+          'tionOffset',
+          value,
+      )
+
+    @internalClassId.SET
+    def _setInternalClassId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlJSCompilePass::ObjectOrArrayDefinition::internalClassId'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('internalClassId', value, int)
+      #  writes the data member int
+      #      QQmlJSCompilePass::ObjectOrArrayDefinition::internalClassId
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass23ObjectOrArrayDefinition15interna'
+          'lClassId',
+          value,
+      )
+
+    @argc.SET
+    def _setArgc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlJSCompilePass::ObjectOrArrayDefinition::argc'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argc', value, int)
+      #  writes the data member int
+      #      QQmlJSCompilePass::ObjectOrArrayDefinition::argc
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass23ObjectOrArrayDefinition4argc',
+          value,
+      )
+
+    @argv.SET
+    def _setArgv(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlJSCompilePass::ObjectOrArrayDefinition::argv'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('argv', value, int)
+      #  writes the data member int
+      #      QQmlJSCompilePass::ObjectOrArrayDefinition::argv
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass23ObjectOrArrayDefinition4argv',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -669,9 +1755,69 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ObjectOrArrayDefinition:
+      """
+      Gives a new QQmlJSCompilePass::ObjectOrArrayDefinition made by Qt's
+      copy constructor: a C++ QQmlJSCompilePass::ObjectOrArrayDefinition of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QQmlJSCompilePass.ObjectOrArrayDefinition(self)
+
+    def __deepcopy__(self, memo: dict) -> ObjectOrArrayDefinition:
+      """As '__copy__': C++ copies a QQmlJSCompilePass::ObjectOrArrayDefinition whole."""
+      return QQmlJSCompilePass.ObjectOrArrayDefinition(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSCompilePass::ObjectOrArrayDefinition::ObjectOrArrayDefinition(
+      )', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljscompilepass-objectorarraydefinition.html
+      """
+      #  QQmlJSCompilePass::ObjectOrArrayDefinition::
+      #      ObjectOrArrayDefinition()
+      self._noteCreation(
+          QQmlJSCompilePass.ObjectOrArrayDefinition, lambda: Rituals.call(
+              'ritual_ZN17QQmlJSCompilePass23ObjectOrArrayDefinitionC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlJSCompilePass.ObjectOrArrayDefinition,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSCompilePass::ObjectOrArrayDefinition::ObjectOrArrayDefinition(
+      const QQmlJSCompilePass::ObjectOrArrayDefinition &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljscompilepass-objectorarraydefinition.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSCompilePass.ObjectOrArrayDefinition
+        Passed on as a value: Qt reads the C++
+        QQmlJSCompilePass::ObjectOrArrayDefinition, which stays Python's own.
+      """
+      #  QQmlJSCompilePass::ObjectOrArrayDefinition::
+      #      ObjectOrArrayDefinition(const
+      #      QQmlJSCompilePass::ObjectOrArrayDefinition &other)
+      self._noteCreation(
+          QQmlJSCompilePass.ObjectOrArrayDefinition, lambda: Rituals.call(
+              'ritual_ZN17QQmlJSCompilePass23ObjectOrArrayDefinitionC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -692,6 +1838,20 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlJSCompilePass::ObjectOrArrayDefinition>': the list of
+  #  QQmlJSCompilePass::ObjectOrArrayDefinition, which
+  #  'QList[ObjectOrArrayDefinition]' gives. It is made here, so that there
+  #  is one as soon as there can be a
+  #  QQmlJSCompilePass::ObjectOrArrayDefinition.
+  QList.createKind(
+      ObjectOrArrayDefinition, 'value',
+      make='ritual_list_make_QQmlJSCompilePass__ObjectOrArrayDefinition',
+      add='ritual_list_add_QQmlJSCompilePass__ObjectOrArrayDefinition',
+      size='ritual_list_size_QQmlJSCompilePass__ObjectOrArrayDefinition',
+      at='ritual_list_at_QQmlJSCompilePass__ObjectOrArrayDefinition',
+      drop='ritual_list_drop_QQmlJSCompilePass__ObjectOrArrayDefinition',
+  )
 
   class State(CuteMixin, metaclass=MetaCute):
     """
@@ -715,8 +1875,12 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     'hasInternalSideEffects', 'hasExternalSideEffects', 'resetSideEffects',
     'applyExternalSideEffects', 'setHasInternalSideEffects',
     'setHasExternalSideEffects', 'isRename', 'setIsRename', 'isShadowable',
-    'setIsShadowable', 'renameSourceRegisterIndex'. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    'setIsShadowable', 'renameSourceRegisterIndex'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSCompilePass::State that Python can read are attributes, 6 in all:
+    'm_changedRegister', 'm_changedRegisterIndex',
+    'm_hasInternalSideEffects', 'm_hasExternalSideEffects', 'm_isRename',
+    'm_isShadowable'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -779,12 +1943,96 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlJSCompilePass::State, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_changedRegister = Field()
+    m_changedRegisterIndex = Field()
+    m_hasInternalSideEffects = Field()
+    m_hasExternalSideEffects = Field()
+    m_isRename = Field()
+    m_isShadowable = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_changedRegister.GET
+    def _getM_changedRegister(self) -> QQmlJSRegisterContent:
+      """
+      Reads Qt's data member 'QQmlJSRegisterContent
+      QQmlJSCompilePass::State::m_changedRegister' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlJSCompilePass::State. It keeps this object alive while it is held.
+      """
+      #  reads the data member QQmlJSRegisterContent
+      #      QQmlJSCompilePass::State::m_changedRegister
+      address = self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass5State17m_changedRegister',
+      )
+      from . import QQmlJSRegisterContent
+      return QQmlJSRegisterContent._cuteInside(address, self)
+
+    @m_changedRegisterIndex.GET
+    def _getM_changedRegisterIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlJSCompilePass::State::m_changedRegisterIndex'.
+      """
+      #  reads the data member int
+      #      QQmlJSCompilePass::State::m_changedRegisterIndex
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass5State22m_changedRegisterIndex',
+      )
+
+    @m_hasInternalSideEffects.GET
+    def _getM_hasInternalSideEffects(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::State::m_hasInternalSideEffects'.
+      """
+      #  reads the data member bool
+      #      QQmlJSCompilePass::State::m_hasInternalSideEffects
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass5State24m_hasInternalSideEffects',
+      )
+
+    @m_hasExternalSideEffects.GET
+    def _getM_hasExternalSideEffects(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::State::m_hasExternalSideEffects'.
+      """
+      #  reads the data member bool
+      #      QQmlJSCompilePass::State::m_hasExternalSideEffects
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass5State24m_hasExternalSideEffects',
+      )
+
+    @m_isRename.GET
+    def _getM_isRename(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQmlJSCompilePass::State::m_isRename'.
+      """
+      #  reads the data member bool QQmlJSCompilePass::State::m_isRename
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass5State10m_isRename',
+      )
+
+    @m_isShadowable.GET
+    def _getM_isShadowable(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQmlJSCompilePass::State::m_isShadowable'.
+      """
+      #  reads the data member bool QQmlJSCompilePass::State::m_isShadowable
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass5State14m_isShadowable',
+      )
 
     def accumulatorIn(self) -> QQmlJSRegisterContent:
       """
@@ -1057,6 +2305,99 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_changedRegister.SET
+    def _setM_changedRegister(self, value: QQmlJSRegisterContent) -> None:
+      """
+      Writes Qt's data member 'QQmlJSRegisterContent
+      QQmlJSCompilePass::State::m_changedRegister'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQmlJSRegisterContent
+      if not isinstance(value, QQmlJSRegisterContent):
+        raise TypeException(
+            'm_changedRegister', value, QQmlJSRegisterContent)
+      #  writes the data member QQmlJSRegisterContent
+      #      QQmlJSCompilePass::State::m_changedRegister
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass5State17m_changedRegister',
+          self._valueOf(value),
+      )
+
+    @m_changedRegisterIndex.SET
+    def _setM_changedRegisterIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlJSCompilePass::State::m_changedRegisterIndex'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_changedRegisterIndex', value, int)
+      #  writes the data member int
+      #      QQmlJSCompilePass::State::m_changedRegisterIndex
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass5State22m_changedRegisterIndex',
+          value,
+      )
+
+    @m_hasInternalSideEffects.SET
+    def _setM_hasInternalSideEffects(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::State::m_hasInternalSideEffects'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('m_hasInternalSideEffects', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::State::m_hasInternalSideEffects
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass5State24m_hasInternalSideEffects',
+          value,
+      )
+
+    @m_hasExternalSideEffects.SET
+    def _setM_hasExternalSideEffects(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::State::m_hasExternalSideEffects'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('m_hasExternalSideEffects', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::State::m_hasExternalSideEffects
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass5State24m_hasExternalSideEffects',
+          value,
+      )
+
+    @m_isRename.SET
+    def _setM_isRename(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQmlJSCompilePass::State::m_isRename'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('m_isRename', value, bool)
+      #  writes the data member bool QQmlJSCompilePass::State::m_isRename
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass5State10m_isRename', value,
+      )
+
+    @m_isShadowable.SET
+    def _setM_isShadowable(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::State::m_isShadowable'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('m_isShadowable', value, bool)
+      #  writes the data member bool QQmlJSCompilePass::State::m_isShadowable
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass5State14m_isShadowable', value,
+      )
+
     @overload(int, QQmlJSRegisterContent)
     def setRegister(
         self,
@@ -1162,9 +2503,57 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> State:
+      """
+      Gives a new QQmlJSCompilePass::State made by Qt's copy constructor: a
+      C++ QQmlJSCompilePass::State of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQmlJSCompilePass.State(self)
+
+    def __deepcopy__(self, memo: dict) -> State:
+      """As '__copy__': C++ copies a QQmlJSCompilePass::State whole."""
+      return QQmlJSCompilePass.State(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlJSCompilePass::State::State()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljscompilepass-state.html#State
+      """
+      #  QQmlJSCompilePass::State::State()
+      self._noteCreation(QQmlJSCompilePass.State, lambda: Rituals.call(
+          'ritual_ZN17QQmlJSCompilePass5StateC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSCompilePass.State) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlJSCompilePass::State::State(const
+      QQmlJSCompilePass::State &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljscompilepass-state.html#State
+
+      Parameters
+      ----------
+
+      other : QQmlJSCompilePass.State
+        Passed on as a value: Qt reads the C++ QQmlJSCompilePass::State,
+        which stays Python's own.
+      """
+      #  QQmlJSCompilePass::State::State(const QQmlJSCompilePass::State
+      #      &other)
+      self._noteCreation(QQmlJSCompilePass.State, lambda: Rituals.call(
+          'ritual_ZN17QQmlJSCompilePass5StateC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1344,9 +2733,11 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     -----------
 
     Every function of Qt's QQmlJSCompilePass::VirtualRegister that has a
-    ritual and that Python can call so far, 1 name in all: '__eq__'. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    ritual and that Python can call so far, 1 name in all: '__eq__'. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSCompilePass::VirtualRegister that Python can read are attributes, 4
+    in all: 'content', 'canMove', 'affectedBySideEffects', 'isShadowable';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1392,6 +2783,16 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlJSCompilePass::VirtualRegister, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    content = Field()
+    canMove = Field()
+    affectedBySideEffects = Field()
+    isShadowable = Field()
 
     #  Virtual Variables
 
@@ -1399,9 +2800,128 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @content.GET
+    def _getContent(self) -> QQmlJSRegisterContent:
+      """
+      Reads Qt's data member 'QQmlJSRegisterContent
+      QQmlJSCompilePass::VirtualRegister::content' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlJSCompilePass::VirtualRegister. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QQmlJSRegisterContent
+      #      QQmlJSCompilePass::VirtualRegister::content
+      address = self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass15VirtualRegister7content',
+      )
+      from . import QQmlJSRegisterContent
+      return QQmlJSRegisterContent._cuteInside(address, self)
+
+    @canMove.GET
+    def _getCanMove(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::VirtualRegister::canMove'.
+      """
+      #  reads the data member bool
+      #      QQmlJSCompilePass::VirtualRegister::canMove
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass15VirtualRegister7canMove',
+      )
+
+    @affectedBySideEffects.GET
+    def _getAffectedBySideEffects(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::VirtualRegister::affectedBySideEffects'.
+      """
+      #  reads the data member bool
+      #      QQmlJSCompilePass::VirtualRegister::affectedBySideEffects
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass15VirtualRegister21affectedBySideE'
+          'ffects',
+      )
+
+    @isShadowable.GET
+    def _getIsShadowable(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSCompilePass::VirtualRegister::isShadowable'.
+      """
+      #  reads the data member bool
+      #      QQmlJSCompilePass::VirtualRegister::isShadowable
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSCompilePass15VirtualRegister12isShadowable',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @content.SET
+    def _setContent(self, value: QQmlJSRegisterContent) -> None:
+      """
+      Writes Qt's data member 'QQmlJSRegisterContent
+      QQmlJSCompilePass::VirtualRegister::content'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQmlJSRegisterContent
+      if not isinstance(value, QQmlJSRegisterContent):
+        raise TypeException('content', value, QQmlJSRegisterContent)
+      #  writes the data member QQmlJSRegisterContent
+      #      QQmlJSCompilePass::VirtualRegister::content
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass15VirtualRegister7content',
+          self._valueOf(value),
+      )
+
+    @canMove.SET
+    def _setCanMove(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::VirtualRegister::canMove'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('canMove', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::VirtualRegister::canMove
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass15VirtualRegister7canMove', value,
+      )
+
+    @affectedBySideEffects.SET
+    def _setAffectedBySideEffects(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::VirtualRegister::affectedBySideEffects'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('affectedBySideEffects', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::VirtualRegister::affectedBySideEffects
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass15VirtualRegister21affectedBySideE'
+          'ffects',
+          value,
+      )
+
+    @isShadowable.SET
+    def _setIsShadowable(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSCompilePass::VirtualRegister::isShadowable'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isShadowable', value, bool)
+      #  writes the data member bool
+      #      QQmlJSCompilePass::VirtualRegister::isShadowable
+      self.uglySide.call(
+          'ritual_set_17QQmlJSCompilePass15VirtualRegister12isShadowable',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1410,6 +2930,18 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> VirtualRegister:
+      """
+      Gives a new QQmlJSCompilePass::VirtualRegister made by Qt's copy
+      constructor: a C++ QQmlJSCompilePass::VirtualRegister of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlJSCompilePass.VirtualRegister(self)
+
+    def __deepcopy__(self, memo: dict) -> VirtualRegister:
+      """As '__copy__': C++ copies a QQmlJSCompilePass::VirtualRegister whole."""
+      return QQmlJSCompilePass.VirtualRegister(self)
 
     @overload(THIS)
     def __eq__(self, b: QQmlJSCompilePass.VirtualRegister) -> bool:
@@ -1445,6 +2977,48 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSCompilePass::VirtualRegister::VirtualRegister()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljscompilepass-virtualregister.html
+      """
+      #  QQmlJSCompilePass::VirtualRegister::VirtualRegister()
+      self._noteCreation(
+          QQmlJSCompilePass.VirtualRegister, lambda: Rituals.call(
+              'ritual_ZN17QQmlJSCompilePass15VirtualRegisterC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSCompilePass.VirtualRegister) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSCompilePass::VirtualRegister::VirtualRegister(const
+      QQmlJSCompilePass::VirtualRegister &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljscompilepass-virtualregister.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSCompilePass.VirtualRegister
+        Passed on as a value: Qt reads the C++
+        QQmlJSCompilePass::VirtualRegister, which stays Python's own.
+      """
+      #  QQmlJSCompilePass::VirtualRegister::VirtualRegister(const
+      #      QQmlJSCompilePass::VirtualRegister &other)
+      self._noteCreation(
+          QQmlJSCompilePass.VirtualRegister, lambda: Rituals.call(
+              'ritual_ZN17QQmlJSCompilePass15VirtualRegisterC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1513,12 +3087,83 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSCompilePass, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_jsUnitGenerator = Field()
+  m_typeResolver = Field()
+  m_pool = Field()
+  m_logger = Field()
+  m_function = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_jsUnitGenerator.GET
+  def _getM_jsUnitGenerator(self) -> Optional[QV4.Compiler.JSUnitGenerator]:
+    """
+    Reads Qt's data member 'const QV4::Compiler::JSUnitGenerator *
+    QQmlJSCompilePass::m_jsUnitGenerator'.
+    """
+    #  reads the data member const QV4::Compiler::JSUnitGenerator *
+    #      QQmlJSCompilePass::m_jsUnitGenerator
+    address = self.uglySide.call(
+        'ritual_get_17QQmlJSCompilePass17m_jsUnitGenerator',
+    )
+    return QV4.Compiler.JSUnitGenerator._cuteAt(address)
+
+  @m_typeResolver.GET
+  def _getM_typeResolver(self) -> Optional[QQmlJSTypeResolver]:
+    """
+    Reads Qt's data member 'const QQmlJSTypeResolver *
+    QQmlJSCompilePass::m_typeResolver'.
+    """
+    #  reads the data member const QQmlJSTypeResolver *
+    #      QQmlJSCompilePass::m_typeResolver
+    address = self.uglySide.call(
+        'ritual_get_17QQmlJSCompilePass14m_typeResolver',
+    )
+    from . import QQmlJSTypeResolver
+    return QQmlJSTypeResolver._cuteAt(address)
+
+  @m_pool.GET
+  def _getM_pool(self) -> Optional[QQmlJSRegisterContentPool]:
+    """
+    Reads Qt's data member 'QQmlJSRegisterContentPool *
+    QQmlJSCompilePass::m_pool'.
+    """
+    #  reads the data member QQmlJSRegisterContentPool *
+    #      QQmlJSCompilePass::m_pool
+    address = self.uglySide.call('ritual_get_17QQmlJSCompilePass6m_pool')
+    from . import QQmlJSRegisterContentPool
+    return QQmlJSRegisterContentPool._cuteAt(address)
+
+  @m_logger.GET
+  def _getM_logger(self) -> Optional[QQmlJSLogger]:
+    """
+    Reads Qt's data member 'QQmlJSLogger * QQmlJSCompilePass::m_logger'.
+    """
+    #  reads the data member QQmlJSLogger * QQmlJSCompilePass::m_logger
+    address = self.uglySide.call('ritual_get_17QQmlJSCompilePass8m_logger')
+    from . import QQmlJSLogger
+    return QQmlJSLogger._cuteAt(address)
+
+  @m_function.GET
+  def _getM_function(self) -> Optional[Function]:
+    """
+    Reads Qt's data member 'const QQmlJSCompilePass::Function *
+    QQmlJSCompilePass::m_function'.
+    """
+    #  reads the data member const Function * QQmlJSCompilePass::m_function
+    address = self.uglySide.call(
+        'ritual_get_17QQmlJSCompilePass10m_function',
+    )
+    return QQmlJSCompilePass.Function._cuteAt(address)
 
   def firstRegisterIndex(self) -> int:
     """
@@ -1711,6 +3356,90 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_jsUnitGenerator.SET
+  def _setM_jsUnitGenerator(
+      self,
+      value: QV4.Compiler.JSUnitGenerator,
+  ) -> None:
+    """
+    Writes Qt's data member 'const QV4::Compiler::JSUnitGenerator *
+    QQmlJSCompilePass::m_jsUnitGenerator'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Compiler.JSUnitGenerator, NoneType)):
+      raise TypeException(
+          'm_jsUnitGenerator', value, QV4.Compiler.JSUnitGenerator, NoneType)
+    #  writes the data member const QV4::Compiler::JSUnitGenerator *
+    #      QQmlJSCompilePass::m_jsUnitGenerator
+    self.uglySide.call(
+        'ritual_set_17QQmlJSCompilePass17m_jsUnitGenerator',
+        self._addressOf(value),
+    )
+
+  @m_typeResolver.SET
+  def _setM_typeResolver(self, value: QQmlJSTypeResolver) -> None:
+    """
+    Writes Qt's data member 'const QQmlJSTypeResolver *
+    QQmlJSCompilePass::m_typeResolver'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlJSTypeResolver
+    if not isinstance(value, (QQmlJSTypeResolver, NoneType)):
+      raise TypeException(
+          'm_typeResolver', value, QQmlJSTypeResolver, NoneType)
+    #  writes the data member const QQmlJSTypeResolver *
+    #      QQmlJSCompilePass::m_typeResolver
+    self.uglySide.call(
+        'ritual_set_17QQmlJSCompilePass14m_typeResolver',
+        self._addressOf(value),
+    )
+
+  @m_pool.SET
+  def _setM_pool(self, value: QQmlJSRegisterContentPool) -> None:
+    """
+    Writes Qt's data member 'QQmlJSRegisterContentPool *
+    QQmlJSCompilePass::m_pool'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQmlJSRegisterContentPool
+    if not isinstance(value, (QQmlJSRegisterContentPool, NoneType)):
+      raise TypeException(
+          'm_pool', value, QQmlJSRegisterContentPool, NoneType)
+    #  writes the data member QQmlJSRegisterContentPool *
+    #      QQmlJSCompilePass::m_pool
+    self.uglySide.call(
+        'ritual_set_17QQmlJSCompilePass6m_pool', self._addressOf(value),
+    )
+
+  @m_logger.SET
+  def _setM_logger(self, value: QQmlJSLogger) -> None:
+    """
+    Writes Qt's data member 'QQmlJSLogger * QQmlJSCompilePass::m_logger'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSLogger
+    if not isinstance(value, (QQmlJSLogger, NoneType)):
+      raise TypeException('m_logger', value, QQmlJSLogger, NoneType)
+    #  writes the data member QQmlJSLogger * QQmlJSCompilePass::m_logger
+    self.uglySide.call(
+        'ritual_set_17QQmlJSCompilePass8m_logger', self._addressOf(value),
+    )
+
+  @m_function.SET
+  def _setM_function(self, value: Function) -> None:
+    """
+    Writes Qt's data member 'const QQmlJSCompilePass::Function *
+    QQmlJSCompilePass::m_function'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJSCompilePass.Function, NoneType)):
+      raise TypeException(
+          'm_function', value, QQmlJSCompilePass.Function, NoneType)
+    #  writes the data member const Function * QQmlJSCompilePass::m_function
+    self.uglySide.call(
+        'ritual_set_17QQmlJSCompilePass10m_function', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

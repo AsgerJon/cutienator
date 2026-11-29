@@ -19,6 +19,8 @@
     "ritual_ZNK10QmlCompass13createReadingEv": ["address", "address"],
     "ritual_take_QmlCompass": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK10QmlCompass6sensorEv": ["address", "address"],
-    "ritual_own_ZNK10QmlCompass13createReadingEv": ["address", "address"]
+    "ritual_own_ZNK10QmlCompass13createReadingEv": ["address", "address"],
+    "ritual_get_10QmlCompass8m_sensor": ["address", "address"],
+    "ritual_set_10QmlCompass8m_sensor": ["nothing", "address", "address"]
   }
 }

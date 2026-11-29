@@ -13,6 +13,7 @@
     "ritual_ZNK23QSSGAllocateBufferFlags15isSceneLifetimeEv": [
       "bool", "address"
     ],
-    "ritual_ZN23QSSGAllocateBufferFlagsD1Ev": ["nothing", "address"]
+    "ritual_ZN23QSSGAllocateBufferFlagsD1Ev": ["nothing", "address"],
+    "ritual_ZN23QSSGAllocateBufferFlagsC1ERKS_": ["address", "address"]
   }
 }

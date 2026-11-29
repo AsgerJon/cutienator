@@ -36,3 +36,70 @@ void ritual_ZN18qdesigner_internal9SelectionD1Ev(
     qdesigner_internal::Selection *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtWidgets/qwidget.h>
+
+//  qdesigner_internal::Selection::Selection()
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::Selection *ritual_ZN18qdesigner_internal9SelectionC1Ev() {
+  return new qdesigner_internal::Selection();
+}
+
+//  qdesigner_internal::Selection::Selection(const
+//      qdesigner_internal::Selection &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::Selection *ritual_ZN18qdesigner_internal9SelectionC1ERKS0_(
+    const qdesigner_internal::Selection *other) {
+  return new qdesigner_internal::Selection(*other);
+}
+
+//  reads the data member QWidgetList qdesigner_internal::Selection::managed
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_18qdesigner_internal9Selection7managed(
+    qdesigner_internal::Selection *self) {
+  return &self->managed;
+}
+
+//  writes the data member QWidgetList qdesigner_internal::Selection::managed
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal9Selection7managed(
+    qdesigner_internal::Selection *self,
+    const QList<QWidget *> *value) {
+  self->managed = *value;
+}
+
+//  reads the data member QWidgetList
+//      qdesigner_internal::Selection::unmanaged
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_18qdesigner_internal9Selection9unmanaged(
+    qdesigner_internal::Selection *self) {
+  return &self->unmanaged;
+}
+
+//  writes the data member QWidgetList
+//      qdesigner_internal::Selection::unmanaged
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal9Selection9unmanaged(
+    qdesigner_internal::Selection *self,
+    const QList<QWidget *> *value) {
+  self->unmanaged = *value;
+}
+
+//  reads the data member QObjectList qdesigner_internal::Selection::objects
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_18qdesigner_internal9Selection7objects(
+    qdesigner_internal::Selection *self) {
+  return &self->objects;
+}
+
+//  writes the data member QObjectList qdesigner_internal::Selection::objects
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal9Selection7objects(
+    qdesigner_internal::Selection *self,
+    const QList<QObject *> *value) {
+  self->objects = *value;
+}

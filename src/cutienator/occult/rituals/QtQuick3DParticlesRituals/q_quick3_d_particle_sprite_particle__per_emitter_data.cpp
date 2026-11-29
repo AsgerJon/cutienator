@@ -13,3 +13,89 @@ void ritual_ZN30QQuick3DParticleSpriteParticle14PerEmitterDataD1Ev(
     QQuick3DParticleSpriteParticle::PerEmitterData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DParticleSpriteParticle::PerEmitterData::PerEmitterData()
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSpriteParticle::PerEmitterData *ritual_ZN30QQuick3DParticleSpriteParticle14PerEmitterDataC1Ev() {
+  return new QQuick3DParticleSpriteParticle::PerEmitterData();
+}
+
+//  QQuick3DParticleSpriteParticle::PerEmitterData::PerEmitterData(const
+//      QQuick3DParticleSpriteParticle::PerEmitterData &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSpriteParticle::PerEmitterData *ritual_ZN30QQuick3DParticleSpriteParticle14PerEmitterDataC1ERKS0_(
+    const QQuick3DParticleSpriteParticle::PerEmitterData *other) {
+  return new QQuick3DParticleSpriteParticle::PerEmitterData(*other);
+}
+
+//  reads the data member ParticleUpdateNode *
+//      QQuick3DParticleSpriteParticle::PerEmitterData::particleUpdateNode
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSpriteParticle::ParticleUpdateNode *ritual_get_30QQuick3DParticleSpriteParticle14PerEmitterData18particleUpdateNode(
+    QQuick3DParticleSpriteParticle::PerEmitterData *self) {
+  return self->particleUpdateNode;
+}
+
+//  writes the data member ParticleUpdateNode *
+//      QQuick3DParticleSpriteParticle::PerEmitterData::particleUpdateNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle14PerEmitterData18particleUpdateNode(
+    QQuick3DParticleSpriteParticle::PerEmitterData *self,
+    QQuick3DParticleSpriteParticle::ParticleUpdateNode *value) {
+  self->particleUpdateNode = value;
+}
+
+//  reads the data member int
+//      QQuick3DParticleSpriteParticle::PerEmitterData::particleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DParticleSpriteParticle14PerEmitterData13particleCount(
+    QQuick3DParticleSpriteParticle::PerEmitterData *self) {
+  return self->particleCount;
+}
+
+//  writes the data member int
+//      QQuick3DParticleSpriteParticle::PerEmitterData::particleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle14PerEmitterData13particleCount(
+    QQuick3DParticleSpriteParticle::PerEmitterData *self,
+    int value) {
+  self->particleCount = value;
+}
+
+//  reads the data member int
+//      QQuick3DParticleSpriteParticle::PerEmitterData::emitterIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DParticleSpriteParticle14PerEmitterData12emitterIndex(
+    QQuick3DParticleSpriteParticle::PerEmitterData *self) {
+  return self->emitterIndex;
+}
+
+//  writes the data member int
+//      QQuick3DParticleSpriteParticle::PerEmitterData::emitterIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle14PerEmitterData12emitterIndex(
+    QQuick3DParticleSpriteParticle::PerEmitterData *self,
+    int value) {
+  self->emitterIndex = value;
+}
+
+//  reads the data member const QQuick3DParticleEmitter *
+//      QQuick3DParticleSpriteParticle::PerEmitterData::emitter
+extern "C" Q_DECL_EXPORT
+const QQuick3DParticleEmitter *ritual_get_30QQuick3DParticleSpriteParticle14PerEmitterData7emitter(
+    QQuick3DParticleSpriteParticle::PerEmitterData *self) {
+  return self->emitter;
+}
+
+//  writes the data member const QQuick3DParticleEmitter *
+//      QQuick3DParticleSpriteParticle::PerEmitterData::emitter
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle14PerEmitterData7emitter(
+    QQuick3DParticleSpriteParticle::PerEmitterData *self,
+    const QQuick3DParticleEmitter *value) {
+  self->emitter = value;
+}

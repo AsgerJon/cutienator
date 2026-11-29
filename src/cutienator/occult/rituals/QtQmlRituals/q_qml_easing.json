@@ -19,6 +19,7 @@
     "ritual_ZNK10QQmlEasing16valueForProgressENS_4TypeEd": [
       "double", "address", "int", "double"
     ],
-    "ritual_take_QQmlEasing": ["bool", "address", "chars", "address"]
+    "ritual_take_QQmlEasing": ["bool", "address", "chars", "address"],
+    "ritual_ZN10QQmlEasingC1Ev": ["address"]
   }
 }

@@ -8,6 +8,7 @@
     "ritual_ZN19QQuickTextInterface10invalidateEv": ["nothing", "address"],
     "ritual_take_QQuickTextInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN19QQuickTextInterfaceC1Ev": ["address"]
   }
 }

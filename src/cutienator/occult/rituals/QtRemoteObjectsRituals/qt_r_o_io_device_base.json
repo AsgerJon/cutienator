@@ -64,6 +64,13 @@
     "ritual_own_ZNK16QtROIoDeviceBase14bytesAvailableEv": [
       "long long", "address"
     ],
-    "ritual_drop_QtROIoDeviceBase__QSet_QString": ["nothing", "address"]
+    "ritual_drop_QtROIoDeviceBase__QSet_QString": ["nothing", "address"],
+    "ritual_list_make_QtROIoDeviceBase_ptr": ["address"],
+    "ritual_list_add_QtROIoDeviceBase_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QtROIoDeviceBase_ptr": ["long long", "address"],
+    "ritual_list_at_QtROIoDeviceBase_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QtROIoDeviceBase_ptr": ["nothing", "address"]
   }
 }

@@ -13,3 +13,21 @@ void ritual_ZN23QScxmlExecutableContent11InstructionD1Ev(
     QScxmlExecutableContent::Instruction *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlExecutableContent::Instruction::Instruction()
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::Instruction *ritual_ZN23QScxmlExecutableContent11InstructionC1Ev() {
+  return new QScxmlExecutableContent::Instruction();
+}
+
+//  QScxmlExecutableContent::Instruction::Instruction(const
+//      QScxmlExecutableContent::Instruction &other)
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::Instruction *ritual_ZN23QScxmlExecutableContent11InstructionC1ERKS0_(
+    const QScxmlExecutableContent::Instruction *other) {
+  return new QScxmlExecutableContent::Instruction(*other);
+}

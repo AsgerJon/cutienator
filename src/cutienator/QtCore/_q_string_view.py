@@ -11,6 +11,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,23 +50,24 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStringView that has a ritual and that Python can
-  call so far, 54 names in all: 'lengthHelperPointer', 'toString', 'maxSize',
-  'size', '__getitem__', 'toLatin1', 'toUtf8', 'toLocal8Bit', 'at', 'mid',
-  'left', 'right', 'first', 'last', 'sliced', 'chopped', 'truncate', 'chop',
-  'trimmed', 'slice', 'compare', 'localeAwareCompare', 'startsWith',
+  call so far, 55 names in all: 'lengthHelperPointer', 'toString', 'maxSize',
+  'size', '__getitem__', 'toLatin1', 'toUtf8', 'toLocal8Bit', 'toUcs4', 'at',
+  'mid', 'left', 'right', 'first', 'last', 'sliced', 'chopped', 'truncate',
+  'chop', 'trimmed', 'slice', 'compare', 'localeAwareCompare', 'startsWith',
   'endsWith', 'indexOf', 'contains', 'count', 'lastIndexOf', 'isRightToLeft',
   'isValidUtf16', 'isUpper', 'isLower', 'toShort', 'toUShort', 'toInt',
   'toUInt', 'toLong', 'toULong', 'toLongLong', 'toULongLong', 'toFloat',
   'toDouble', 'split', 'empty', 'front', 'back', 'max_size', 'isNull',
   'isEmpty', 'length', 'verify', 'compare_single_char_helper',
-  'equal_helper', 'compare_helper'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'equal_helper', 'compare_helper'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QStringView that Python can read
+  are attributes, 1 in all: 'm_size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const storage_type *QStringView::castHelper(const storage_type
-    *str)': names 'QStringView::storage_type', which has no cute class yet.
+    *str)': gives 'unsigned short', which has no cute class yet.
   - Qt's 'QStringView::QStringView(std::nullptr_t a0)': takes in Python what
     'QStringView::QStringView()' takes.
   - Qt's 'const_pointer QStringView::data() const': gives 'value_type', which
@@ -73,8 +76,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     which has no cute class yet.
   - Qt's 'const storage_type *QStringView::utf16() const': gives 'unsigned
     short', which has no cute class yet.
-  - Qt's 'QList<uint> QStringView::toUcs4() const': gives a type Python has
-    no way to take yet.
   - Qt's 'int QStringView::compare(QUtf8StringView other, Qt::CaseSensitivity
     cs) const': takes a type Python has no way to hand over yet.
   - Qt's 'qsizetype QStringView::toWCharArray(wchar_t *array) const': names
@@ -211,11 +212,13 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     an operator between other classes, written inside this one.
   - Qt's 'QStringView::~QStringView()': the destructor: Python removes its
     C++ QStringView by it, and has no other use for it.
+  - Qt's 'reads the data member const storage_type * QStringView::m_data':
+    gives 'unsigned short', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  12 of the 171 functions Qt declares: 12 a template.
+  12 of the 172 functions Qt declares: 12 a template.
 
   What to expect
   --------------
@@ -232,8 +235,8 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QStringView that has no cute function yet, 'arg',
     'begin', 'castHelper', 'cbegin', 'cend', 'constBegin', 'constData',
     'constEnd', 'crbegin', 'crend', 'data', 'end', 'fromArray', 'rbegin',
-    'rend', 'toUcs4', 'toWCharArray', 'tokenize', 'utf16', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'rend', 'toWCharArray', 'tokenize', 'utf16', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,9 +278,8 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     return Rituals.call('ritual_ZN11QStringView7maxSizeEv')
 
   @staticmethod
-  @overload(str, str, int)
-  @overload(str, NoneType, int)
-  def equal_helper(sv: str, data: Optional[str], len: int) -> bool:
+  @overload(str, bytes)
+  def equal_helper(sv: str, data: bytes) -> bool:
     """
     Calls Qt's 'bool QStringView::equal_helper(QStringView sv, const char
     *data, qsizetype len)'.
@@ -290,23 +292,19 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     sv : str
       Passed on as it is: a QString is made of it for the call.
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  bool QStringView::equal_helper(QStringView sv, const char *data,
     #      qsizetype len)
     return Rituals.call(
-        'ritual_ZN11QStringView12equal_helperES_PKcx',
-        sv, CuteMixin._bytesOf(data), len,
+        'ritual_ZN11QStringView12equal_helperES_PKcx', sv, data, len(data),
     )
 
   @staticmethod
-  @overload(str, str, int)
-  @overload(str, NoneType, int)
-  def compare_helper(sv: str, data: Optional[str], len: int) -> int:
+  @overload(str, bytes)
+  def compare_helper(sv: str, data: bytes) -> int:
     """
     Calls Qt's 'int QStringView::compare_helper(QStringView sv, const char
     *data, qsizetype len)'.
@@ -319,17 +317,14 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     sv : str
       Passed on as it is: a QString is made of it for the call.
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  int QStringView::compare_helper(QStringView sv, const char *data,
     #      qsizetype len)
     return Rituals.call(
-        'ritual_ZN11QStringView14compare_helperES_PKcx',
-        sv, CuteMixin._bytesOf(data), len,
+        'ritual_ZN11QStringView14compare_helperES_PKcx', sv, data, len(data),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,6 +335,12 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QStringView'
 
+  #  What C++ makes a QStringView of, unasked, where a QStringView is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QStringView is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('str',)
+
   #  Qt's '~QStringView()'. Naming it makes this a value class: Python owns
   #  every C++ QStringView behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN11QStringViewD1Ev'
@@ -349,12 +350,26 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStringView, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QStringView::m_size'.
+    """
+    #  reads the data member qsizetype QStringView::m_size
+    return self.uglySide.call('ritual_get_11QStringView6m_size')
 
   def toString(self) -> str:
     """
@@ -430,6 +445,22 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK11QStringView11toLocal8BitEv')
     from . import QByteArray
     return QByteArray._cuteOwning(address)
+
+  def toUcs4(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<uint> QStringView::toUcs4() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#toUcs4
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<uint> QStringView::toUcs4() const
+    address = self.uglySide.call('ritual_ZNK11QStringView6toUcs4Ev')
+    return QList['quint32']._cuteOwning(address)
 
   @overload(int)
   def at(self, n: int) -> QChar:
@@ -2156,6 +2187,17 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_size.SET
+  def _setM_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QStringView::m_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_size', value, int)
+    #  writes the data member qsizetype QStringView::m_size
+    self.uglySide.call('ritual_set_11QStringView6m_size', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2203,6 +2245,25 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     #  QStringView::QStringView()
     self._noteCreation(QStringView, lambda: Rituals.call(
         'ritual_ZN11QStringViewC1Ev',
+    ))
+
+  @overload(str)
+  def __init__(self, other: str) -> None:
+    """
+    Notes what was given, for Qt's 'QStringView::QStringView(const
+    QStringView &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringview.html#QStringView
+
+    Parameters
+    ----------
+
+    other : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  QStringView::QStringView(const QStringView &other)
+    self._noteCreation(QStringView, lambda: Rituals.call(
+        'ritual_ZN11QStringViewC1ERKS_', other,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2353,16 +2414,16 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   def castHelper(*__, **_) -> Never:
     """
     - Qt's 'const storage_type *QStringView::castHelper(const storage_type
-      *str)': names 'QStringView::storage_type', which has no cute class yet.
+      *str)': gives 'unsigned short', which has no cute class yet.
     - Qt's 'QStringView::castHelper': a template: a pattern and no single
       function.
     """
     raise NotImplementedError(
         "'QStringView.castHelper' has no cute function yet. Qt's 'const "
         "storage_type *QStringView::castHelper(const storage_type *str)': "
-        "names 'QStringView::storage_type', which has no cute class yet. "
-        "Qt's 'QStringView::castHelper': a template: a pattern and no "
-        "single function.")
+        "gives 'unsigned short', which has no cute class yet. Qt's "
+        "'QStringView::castHelper': a template: a pattern and no single "
+        "function.")
 
   @staticmethod
   def cbegin(*__, **_) -> Never:
@@ -2495,17 +2556,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
         "'QStringView.rend' has no cute function yet. Qt's "
         "'const_reverse_iterator QStringView::rend() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def toUcs4(*__, **_) -> Never:
-    """
-    Qt's 'QList<uint> QStringView::toUcs4() const': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QStringView.toUcs4' has no cute function yet. Qt's 'QList<uint> "
-        "QStringView::toUcs4() const': gives a type Python has no way to "
-        "take yet.")
 
   @staticmethod
   def toWCharArray(*__, **_) -> Never:

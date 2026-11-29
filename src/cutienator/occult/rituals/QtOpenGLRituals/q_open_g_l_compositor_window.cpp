@@ -239,3 +239,17 @@ void ritual_list_drop_QOpenGLCompositorWindow_ptr(
 }
 
 #endif  // QT_CONFIG(egl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(egl)
+
+//  QOpenGLCompositorWindow::QOpenGLCompositorWindow()
+extern "C" Q_DECL_EXPORT
+QOpenGLCompositorWindow *ritual_ZN23QOpenGLCompositorWindowC1Ev() {
+  return new CuteQOpenGLCompositorWindow();
+}
+
+#endif  // QT_CONFIG(egl)

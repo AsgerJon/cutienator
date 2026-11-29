@@ -10,6 +10,10 @@
     ],
     "ritual_ZN3QV47Runtime24IteratorNextForYieldStarD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV47Runtime24IteratorNextForYieldStarC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime24IteratorNextForYieldStarC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

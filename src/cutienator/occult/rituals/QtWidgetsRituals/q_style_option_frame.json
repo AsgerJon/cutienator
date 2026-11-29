@@ -8,6 +8,18 @@
     "ritual_ZN17QStyleOptionFrameC1ERKS_": ["address", "address"],
     "ritual_ZN17QStyleOptionFrameaSERKS_": ["address", "address", "address"],
     "ritual_ZN17QStyleOptionFrameC1Ei": ["address", "int"],
-    "ritual_ZN17QStyleOptionFrameD1Ev": ["nothing", "address"]
+    "ritual_ZN17QStyleOptionFrameD1Ev": ["nothing", "address"],
+    "ritual_get_17QStyleOptionFrame9lineWidth": ["int", "address"],
+    "ritual_set_17QStyleOptionFrame9lineWidth": ["nothing", "address", "int"],
+    "ritual_get_17QStyleOptionFrame12midLineWidth": ["int", "address"],
+    "ritual_set_17QStyleOptionFrame12midLineWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QStyleOptionFrame8features": ["int", "address"],
+    "ritual_set_17QStyleOptionFrame8features": ["nothing", "address", "int"],
+    "ritual_get_17QStyleOptionFrame10frameShape": ["int", "address"],
+    "ritual_set_17QStyleOptionFrame10frameShape": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -21,3 +21,21 @@ void ritual_ZN3QV47Runtime16PushBlockContextD1Ev(
     QV4::Runtime::PushBlockContext *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Runtime::PushBlockContext::PushBlockContext()
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::PushBlockContext *ritual_ZN3QV47Runtime16PushBlockContextC1Ev() {
+  return new QV4::Runtime::PushBlockContext();
+}
+
+//  QV4::Runtime::PushBlockContext::PushBlockContext(const
+//      QV4::Runtime::PushBlockContext &other)
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::PushBlockContext *ritual_ZN3QV47Runtime16PushBlockContextC1ERKS1_(
+    const QV4::Runtime::PushBlockContext *other) {
+  return new QV4::Runtime::PushBlockContext(*other);
+}

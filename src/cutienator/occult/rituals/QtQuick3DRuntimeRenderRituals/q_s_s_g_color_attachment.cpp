@@ -48,3 +48,30 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QSSGColorAttachmentD1Ev(QSSGColorAttachment *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGColorAttachment::QSSGColorAttachment(const QSSGColorAttachment
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGColorAttachment *ritual_ZN19QSSGColorAttachmentC1ERKS_(
+    const QSSGColorAttachment *other) {
+  return new QSSGColorAttachment(*other);
+}
+
+//  reads the data member QByteArray QSSGColorAttachment::m_name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QSSGColorAttachment6m_name(
+    QSSGColorAttachment *self) {
+  return &self->m_name;
+}
+
+//  writes the data member QByteArray QSSGColorAttachment::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGColorAttachment6m_name(
+    QSSGColorAttachment *self,
+    const QByteArray *value) {
+  self->m_name = *value;
+}

@@ -173,6 +173,17 @@ class QScxmlError(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QScxmlError:
+    """
+    Gives a new QScxmlError made by Qt's copy constructor: a C++ QScxmlError
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QScxmlError(self)
+
+  def __deepcopy__(self, memo: dict) -> QScxmlError:
+    """As '__copy__': C++ copies a QScxmlError whole."""
+    return QScxmlError(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -68,3 +68,37 @@ bool ritual_take_Qt3DRender_QDepthRangePrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QDepthRangePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member double Qt3DRender::QDepthRangePrivate::m_nearValue
+extern "C" Q_DECL_EXPORT
+double ritual_get_10Qt3DRender18QDepthRangePrivate11m_nearValue(
+    Qt3DRender::QDepthRangePrivate *self) {
+  return self->m_nearValue;
+}
+
+//  writes the data member double Qt3DRender::QDepthRangePrivate::m_nearValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QDepthRangePrivate11m_nearValue(
+    Qt3DRender::QDepthRangePrivate *self,
+    double value) {
+  self->m_nearValue = value;
+}
+
+//  reads the data member double Qt3DRender::QDepthRangePrivate::m_farValue
+extern "C" Q_DECL_EXPORT
+double ritual_get_10Qt3DRender18QDepthRangePrivate10m_farValue(
+    Qt3DRender::QDepthRangePrivate *self) {
+  return self->m_farValue;
+}
+
+//  writes the data member double Qt3DRender::QDepthRangePrivate::m_farValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QDepthRangePrivate10m_farValue(
+    Qt3DRender::QDepthRangePrivate *self,
+    double value) {
+  self->m_farValue = value;
+}

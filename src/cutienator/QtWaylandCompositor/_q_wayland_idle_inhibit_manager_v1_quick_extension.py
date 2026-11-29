@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QWaylandIdleInhibitManagerV1
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,8 +51,10 @@ class QWaylandIdleInhibitManagerV1QuickExtension(QWaylandIdleInhibitManagerV1):
 
   Every function of Qt's QWaylandIdleInhibitManagerV1QuickExtension that has
   a ritual and that Python can call so far, 4 names in all: 'metaObject',
-  'tr', 'classBegin', 'componentComplete'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'tr', 'classBegin', 'componentComplete'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's
+  QWaylandIdleInhibitManagerV1QuickExtension that Python can read are
+  attributes, 1 in all: 'm_objects'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,7 +71,7 @@ class QWaylandIdleInhibitManagerV1QuickExtension(QWaylandIdleInhibitManagerV1):
   What has no ritual
   ------------------
 
-  2 of the 9 functions Qt declares: 2 not a gap.
+  2 of the 10 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -146,12 +151,36 @@ class QWaylandIdleInhibitManagerV1QuickExtension(QWaylandIdleInhibitManagerV1):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWaylandIdleInhibitManagerV1QuickExtension,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_objects = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_objects.GET
+  def _getM_objects(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QWaylandIdleInhibitManagerV1QuickExtension::m_objects' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QWaylandIdleInhibitManagerV1QuickExtension. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QWaylandIdleInhibitManagerV1QuickExtension::m_objects
+    address = self.uglySide.call(
+        'ritual_get_42QWaylandIdleInhibitManagerV1QuickExtension9m_objects',
+    )
+    from ..QtCore import QObject
+    return QList[QObject]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -181,6 +210,25 @@ class QWaylandIdleInhibitManagerV1QuickExtension(QWaylandIdleInhibitManagerV1):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_objects.SET
+  def _setM_objects(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QWaylandIdleInhibitManagerV1QuickExtension::m_objects'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('m_objects', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QWaylandIdleInhibitManagerV1QuickExtension::m_objects
+    self.uglySide.call(
+        'ritual_set_42QWaylandIdleInhibitManagerV1QuickExtension9m_objects',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,6 +240,24 @@ class QWaylandIdleInhibitManagerV1QuickExtension(QWaylandIdleInhibitManagerV1):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWaylandIdleInhibitManagerV1QuickExtension::
+    QWaylandIdleInhibitManagerV1QuickExtension()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandidleinhibitmanagerv1quickextension.html
+    """
+    #  QWaylandIdleInhibitManagerV1QuickExtension::
+    #      QWaylandIdleInhibitManagerV1QuickExtension()
+    self._noteCreation(
+        QWaylandIdleInhibitManagerV1QuickExtension, lambda: Rituals.call(
+            'ritual_ZN42QWaylandIdleInhibitManagerV1QuickExtensionC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -182,3 +182,13 @@ void *ritual_own_ZNK20QSGRendererInterface11getResourceEP12QQuickWindowNS_8Resou
     QSGRendererInterface::Resource resource) {
   return self->QSGRendererInterface::getResource(window, resource);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGRendererInterface::QSGRendererInterface()
+extern "C" Q_DECL_EXPORT
+QSGRendererInterface *ritual_ZN20QSGRendererInterfaceC1Ev() {
+  return new CuteQSGRendererInterface();
+}

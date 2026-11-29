@@ -696,3 +696,13 @@ void ritual_own_ZN24QPlatformNativeInterface17setWindowPropertyEP15QPlatformWind
     const QVariant *value) {
   self->QPlatformNativeInterface::setWindowProperty(window, *name, *value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlatformNativeInterface::QPlatformNativeInterface()
+extern "C" Q_DECL_EXPORT
+QPlatformNativeInterface *ritual_ZN24QPlatformNativeInterfaceC1Ev() {
+  return new CuteQPlatformNativeInterface();
+}

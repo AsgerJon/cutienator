@@ -221,3 +221,39 @@ int ritual_ZNK20QQuick3DSGRenderNode5flagsEv(
     const QQuick3DSGRenderNode *self) {
   return static_cast<int>(self->flags().toInt());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickWindow * QQuick3DSGRenderNode::window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_20QQuick3DSGRenderNode6window(
+    QQuick3DSGRenderNode *self) {
+  return self->window;
+}
+
+//  writes the data member QQuickWindow * QQuick3DSGRenderNode::window
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSGRenderNode6window(
+    QQuick3DSGRenderNode *self,
+    QQuickWindow *value) {
+  self->window = value;
+}
+
+//  reads the data member QQuick3DSceneRenderer *
+//      QQuick3DSGRenderNode::renderer
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneRenderer *ritual_get_20QQuick3DSGRenderNode8renderer(
+    QQuick3DSGRenderNode *self) {
+  return self->renderer;
+}
+
+//  writes the data member QQuick3DSceneRenderer *
+//      QQuick3DSGRenderNode::renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSGRenderNode8renderer(
+    QQuick3DSGRenderNode *self,
+    QQuick3DSceneRenderer *value) {
+  self->renderer = value;
+}

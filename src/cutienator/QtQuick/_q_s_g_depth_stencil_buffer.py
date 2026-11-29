@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +50,9 @@ class QSGDepthStencilBuffer(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSGDepthStencilBuffer yet. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QSGDepthStencilBuffer
+  that Python can read are attributes, 2 in all: 'ds', 'rc'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,6 +103,13 @@ class QSGDepthStencilBuffer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGDepthStencilBuffer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ds = Field()
+  rc = Field()
 
   #  Virtual Variables
 
@@ -105,9 +117,61 @@ class QSGDepthStencilBuffer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ds.GET
+  def _getDs(self) -> Optional[QRhiRenderBuffer]:
+    """
+    Reads Qt's data member 'QRhiRenderBuffer * QSGDepthStencilBuffer::ds'.
+    """
+    #  reads the data member QRhiRenderBuffer * QSGDepthStencilBuffer::ds
+    address = self.uglySide.call('ritual_get_21QSGDepthStencilBuffer2ds')
+    from ..QtGui import QRhiRenderBuffer
+    return QRhiRenderBuffer._cuteAt(address)
+
+  @rc.GET
+  def _getRc(self) -> Optional[QSGDefaultRenderContext]:
+    """
+    Reads Qt's data member 'QSGDefaultRenderContext *
+    QSGDepthStencilBuffer::rc'.
+    """
+    #  reads the data member QSGDefaultRenderContext *
+    #      QSGDepthStencilBuffer::rc
+    address = self.uglySide.call('ritual_get_21QSGDepthStencilBuffer2rc')
+    from . import QSGDefaultRenderContext
+    return QSGDefaultRenderContext._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ds.SET
+  def _setDs(self, value: QRhiRenderBuffer) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderBuffer * QSGDepthStencilBuffer::ds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiRenderBuffer
+    if not isinstance(value, (QRhiRenderBuffer, NoneType)):
+      raise TypeException('ds', value, QRhiRenderBuffer, NoneType)
+    #  writes the data member QRhiRenderBuffer * QSGDepthStencilBuffer::ds
+    self.uglySide.call(
+        'ritual_set_21QSGDepthStencilBuffer2ds', self._addressOf(value),
+    )
+
+  @rc.SET
+  def _setRc(self, value: QSGDefaultRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGDefaultRenderContext *
+    QSGDepthStencilBuffer::rc'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QSGDefaultRenderContext
+    if not isinstance(value, (QSGDefaultRenderContext, NoneType)):
+      raise TypeException('rc', value, QSGDefaultRenderContext, NoneType)
+    #  writes the data member QSGDefaultRenderContext *
+    #      QSGDepthStencilBuffer::rc
+    self.uglySide.call(
+        'ritual_set_21QSGDepthStencilBuffer2rc', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,6 +180,18 @@ class QSGDepthStencilBuffer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSGDepthStencilBuffer:
+    """
+    Gives a new QSGDepthStencilBuffer made by Qt's copy constructor: a C++
+    QSGDepthStencilBuffer of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSGDepthStencilBuffer(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGDepthStencilBuffer:
+    """As '__copy__': C++ copies a QSGDepthStencilBuffer whole."""
+    return QSGDepthStencilBuffer(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,6 +234,29 @@ class QSGDepthStencilBuffer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSGDepthStencilBuffer, lambda: Rituals.call(
         'ritual_ZN21QSGDepthStencilBufferC1EP16QRhiRenderBuffer',
         self._addressOf(ds),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGDepthStencilBuffer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGDepthStencilBuffer::QSGDepthStencilBuffer(const QSGDepthStencilBuffer
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdepthstencilbuffer.html#QSGDepthStencilBuffer
+
+    Parameters
+    ----------
+
+    other : QSGDepthStencilBuffer
+      Passed on as a value: Qt reads the C++ QSGDepthStencilBuffer, which
+      stays Python's own.
+    """
+    #  QSGDepthStencilBuffer::QSGDepthStencilBuffer(const
+    #      QSGDepthStencilBuffer &other)
+    self._noteCreation(QSGDepthStencilBuffer, lambda: Rituals.call(
+        'ritual_ZN21QSGDepthStencilBufferC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

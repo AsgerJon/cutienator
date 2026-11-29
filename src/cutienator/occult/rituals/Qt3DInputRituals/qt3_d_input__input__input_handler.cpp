@@ -1439,3 +1439,376 @@ void ritual_drop_Qt3DInput_Input_InputHandler__QList_Qt3DInput_QInputDeviceInteg
     QList<Qt3DInput::QInputDeviceIntegration *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DInput/6.12.0/Qt3DInput/private/qinputdeviceintegration_p.h>
+
+//  Qt3DInput::Input::InputHandler::InputHandler(const
+//      Qt3DInput::Input::InputHandler &other)
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::InputHandler *ritual_ZN9Qt3DInput5Input12InputHandlerC1ERKS1_(
+    const Qt3DInput::Input::InputHandler *other) {
+  return new Qt3DInput::Input::InputHandler(*other);
+}
+
+//  reads the data member Qt3DCore::QScene *
+//      Qt3DInput::Input::InputHandler::m_scene
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QScene *ritual_get_9Qt3DInput5Input12InputHandler7m_scene(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_scene;
+}
+
+//  writes the data member Qt3DCore::QScene *
+//      Qt3DInput::Input::InputHandler::m_scene
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler7m_scene(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DCore::QScene *value) {
+  self->m_scene = value;
+}
+
+//  reads the data member KeyboardDeviceManager *
+//      Qt3DInput::Input::InputHandler::m_keyboardDeviceManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::KeyboardDeviceManager *ritual_get_9Qt3DInput5Input12InputHandler23m_keyboardDeviceManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_keyboardDeviceManager;
+}
+
+//  writes the data member KeyboardDeviceManager *
+//      Qt3DInput::Input::InputHandler::m_keyboardDeviceManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler23m_keyboardDeviceManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::KeyboardDeviceManager *value) {
+  self->m_keyboardDeviceManager = value;
+}
+
+//  reads the data member KeyboardInputManager *
+//      Qt3DInput::Input::InputHandler::m_keyboardInputManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::KeyboardInputManager *ritual_get_9Qt3DInput5Input12InputHandler22m_keyboardInputManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_keyboardInputManager;
+}
+
+//  writes the data member KeyboardInputManager *
+//      Qt3DInput::Input::InputHandler::m_keyboardInputManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler22m_keyboardInputManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::KeyboardInputManager *value) {
+  self->m_keyboardInputManager = value;
+}
+
+//  reads the data member MouseDeviceManager *
+//      Qt3DInput::Input::InputHandler::m_mouseDeviceManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::MouseDeviceManager *ritual_get_9Qt3DInput5Input12InputHandler20m_mouseDeviceManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_mouseDeviceManager;
+}
+
+//  writes the data member MouseDeviceManager *
+//      Qt3DInput::Input::InputHandler::m_mouseDeviceManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler20m_mouseDeviceManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::MouseDeviceManager *value) {
+  self->m_mouseDeviceManager = value;
+}
+
+//  reads the data member MouseInputManager *
+//      Qt3DInput::Input::InputHandler::m_mouseInputManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::MouseInputManager *ritual_get_9Qt3DInput5Input12InputHandler19m_mouseInputManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_mouseInputManager;
+}
+
+//  writes the data member MouseInputManager *
+//      Qt3DInput::Input::InputHandler::m_mouseInputManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler19m_mouseInputManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::MouseInputManager *value) {
+  self->m_mouseInputManager = value;
+}
+
+//  reads the data member AxisManager *
+//      Qt3DInput::Input::InputHandler::m_axisManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::AxisManager *ritual_get_9Qt3DInput5Input12InputHandler13m_axisManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_axisManager;
+}
+
+//  writes the data member AxisManager *
+//      Qt3DInput::Input::InputHandler::m_axisManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler13m_axisManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::AxisManager *value) {
+  self->m_axisManager = value;
+}
+
+//  reads the data member AxisAccumulatorManager *
+//      Qt3DInput::Input::InputHandler::m_axisAccumulatorManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::AxisAccumulatorManager *ritual_get_9Qt3DInput5Input12InputHandler24m_axisAccumulatorManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_axisAccumulatorManager;
+}
+
+//  writes the data member AxisAccumulatorManager *
+//      Qt3DInput::Input::InputHandler::m_axisAccumulatorManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler24m_axisAccumulatorManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::AxisAccumulatorManager *value) {
+  self->m_axisAccumulatorManager = value;
+}
+
+//  reads the data member ActionManager *
+//      Qt3DInput::Input::InputHandler::m_actionManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::ActionManager *ritual_get_9Qt3DInput5Input12InputHandler15m_actionManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_actionManager;
+}
+
+//  writes the data member ActionManager *
+//      Qt3DInput::Input::InputHandler::m_actionManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler15m_actionManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::ActionManager *value) {
+  self->m_actionManager = value;
+}
+
+//  reads the data member AxisSettingManager *
+//      Qt3DInput::Input::InputHandler::m_axisSettingManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::AxisSettingManager *ritual_get_9Qt3DInput5Input12InputHandler20m_axisSettingManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_axisSettingManager;
+}
+
+//  writes the data member AxisSettingManager *
+//      Qt3DInput::Input::InputHandler::m_axisSettingManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler20m_axisSettingManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::AxisSettingManager *value) {
+  self->m_axisSettingManager = value;
+}
+
+//  reads the data member ActionInputManager *
+//      Qt3DInput::Input::InputHandler::m_actionInputManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::ActionInputManager *ritual_get_9Qt3DInput5Input12InputHandler20m_actionInputManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_actionInputManager;
+}
+
+//  writes the data member ActionInputManager *
+//      Qt3DInput::Input::InputHandler::m_actionInputManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler20m_actionInputManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::ActionInputManager *value) {
+  self->m_actionInputManager = value;
+}
+
+//  reads the data member AnalogAxisInputManager *
+//      Qt3DInput::Input::InputHandler::m_analogAxisInputManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::AnalogAxisInputManager *ritual_get_9Qt3DInput5Input12InputHandler24m_analogAxisInputManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_analogAxisInputManager;
+}
+
+//  writes the data member AnalogAxisInputManager *
+//      Qt3DInput::Input::InputHandler::m_analogAxisInputManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler24m_analogAxisInputManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::AnalogAxisInputManager *value) {
+  self->m_analogAxisInputManager = value;
+}
+
+//  reads the data member ButtonAxisInputManager *
+//      Qt3DInput::Input::InputHandler::m_buttonAxisInputManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::ButtonAxisInputManager *ritual_get_9Qt3DInput5Input12InputHandler24m_buttonAxisInputManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_buttonAxisInputManager;
+}
+
+//  writes the data member ButtonAxisInputManager *
+//      Qt3DInput::Input::InputHandler::m_buttonAxisInputManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler24m_buttonAxisInputManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::ButtonAxisInputManager *value) {
+  self->m_buttonAxisInputManager = value;
+}
+
+//  reads the data member InputChordManager *
+//      Qt3DInput::Input::InputHandler::m_inputChordManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::InputChordManager *ritual_get_9Qt3DInput5Input12InputHandler19m_inputChordManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_inputChordManager;
+}
+
+//  writes the data member InputChordManager *
+//      Qt3DInput::Input::InputHandler::m_inputChordManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler19m_inputChordManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::InputChordManager *value) {
+  self->m_inputChordManager = value;
+}
+
+//  reads the data member InputSequenceManager *
+//      Qt3DInput::Input::InputHandler::m_inputSequenceManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::InputSequenceManager *ritual_get_9Qt3DInput5Input12InputHandler22m_inputSequenceManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_inputSequenceManager;
+}
+
+//  writes the data member InputSequenceManager *
+//      Qt3DInput::Input::InputHandler::m_inputSequenceManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler22m_inputSequenceManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::InputSequenceManager *value) {
+  self->m_inputSequenceManager = value;
+}
+
+//  reads the data member LogicalDeviceManager *
+//      Qt3DInput::Input::InputHandler::m_logicalDeviceManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::LogicalDeviceManager *ritual_get_9Qt3DInput5Input12InputHandler22m_logicalDeviceManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_logicalDeviceManager;
+}
+
+//  writes the data member LogicalDeviceManager *
+//      Qt3DInput::Input::InputHandler::m_logicalDeviceManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler22m_logicalDeviceManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::LogicalDeviceManager *value) {
+  self->m_logicalDeviceManager = value;
+}
+
+//  reads the data member GenericDeviceBackendNodeManager *
+//      Qt3DInput::Input::InputHandler::m_genericPhysicalDeviceBackendNodeMan
+//      ager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::GenericDeviceBackendNodeManager *ritual_get_9Qt3DInput5Input12InputHandler41m_genericPhysicalDeviceBackendNodeManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_genericPhysicalDeviceBackendNodeManager;
+}
+
+//  writes the data member GenericDeviceBackendNodeManager *
+//      Qt3DInput::Input::InputHandler::m_genericPhysicalDeviceBackendNodeMan
+//      ager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler41m_genericPhysicalDeviceBackendNodeManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::GenericDeviceBackendNodeManager *value) {
+  self->m_genericPhysicalDeviceBackendNodeManager = value;
+}
+
+//  reads the data member PhysicalDeviceProxyManager *
+//      Qt3DInput::Input::InputHandler::m_physicalDeviceProxyManager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::PhysicalDeviceProxyManager *ritual_get_9Qt3DInput5Input12InputHandler28m_physicalDeviceProxyManager(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_physicalDeviceProxyManager;
+}
+
+//  writes the data member PhysicalDeviceProxyManager *
+//      Qt3DInput::Input::InputHandler::m_physicalDeviceProxyManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler28m_physicalDeviceProxyManager(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::PhysicalDeviceProxyManager *value) {
+  self->m_physicalDeviceProxyManager = value;
+}
+
+//  reads the data member QList<Qt3DInput::QInputDeviceIntegration *>
+//      Qt3DInput::Input::InputHandler::m_inputDeviceIntegrations
+extern "C" Q_DECL_EXPORT
+QList<Qt3DInput::QInputDeviceIntegration *> *ritual_get_9Qt3DInput5Input12InputHandler25m_inputDeviceIntegrations(
+    Qt3DInput::Input::InputHandler *self) {
+  return &self->m_inputDeviceIntegrations;
+}
+
+//  writes the data member QList<Qt3DInput::QInputDeviceIntegration *>
+//      Qt3DInput::Input::InputHandler::m_inputDeviceIntegrations
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler25m_inputDeviceIntegrations(
+    Qt3DInput::Input::InputHandler *self,
+    const QList<Qt3DInput::QInputDeviceIntegration *> *value) {
+  self->m_inputDeviceIntegrations = *value;
+}
+
+//  reads the data member InputSettings *
+//      Qt3DInput::Input::InputHandler::m_settings
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::InputSettings *ritual_get_9Qt3DInput5Input12InputHandler10m_settings(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_settings;
+}
+
+//  writes the data member InputSettings *
+//      Qt3DInput::Input::InputHandler::m_settings
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler10m_settings(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DInput::Input::InputSettings *value) {
+  self->m_settings = value;
+}
+
+//  reads the data member Qt3DCore::QEventFilterService *
+//      Qt3DInput::Input::InputHandler::m_service
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEventFilterService *ritual_get_9Qt3DInput5Input12InputHandler9m_service(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_service;
+}
+
+//  writes the data member Qt3DCore::QEventFilterService *
+//      Qt3DInput::Input::InputHandler::m_service
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler9m_service(
+    Qt3DInput::Input::InputHandler *self,
+    Qt3DCore::QEventFilterService *value) {
+  self->m_service = value;
+}
+
+//  reads the data member QObject *
+//      Qt3DInput::Input::InputHandler::m_lastEventSource
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_9Qt3DInput5Input12InputHandler17m_lastEventSource(
+    Qt3DInput::Input::InputHandler *self) {
+  return self->m_lastEventSource;
+}
+
+//  writes the data member QObject *
+//      Qt3DInput::Input::InputHandler::m_lastEventSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12InputHandler17m_lastEventSource(
+    Qt3DInput::Input::InputHandler *self,
+    QObject *value) {
+  self->m_lastEventSource = value;
+}

@@ -58,3 +58,103 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12DepthMapPassD1Ev(DepthMapPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderableobjects_p.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+#include <QtCore/qlist.h>
+
+//  DepthMapPass::DepthMapPass()
+extern "C" Q_DECL_EXPORT
+DepthMapPass *ritual_ZN12DepthMapPassC1Ev() {
+  return new DepthMapPass();
+}
+
+//  DepthMapPass::DepthMapPass(const DepthMapPass &other)
+extern "C" Q_DECL_EXPORT
+DepthMapPass *ritual_ZN12DepthMapPassC1ERKS_(const DepthMapPass *other) {
+  return new DepthMapPass(*other);
+}
+
+//  reads the data member QSSGRenderableObjectList
+//      DepthMapPass::sortedOpaqueObjects
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderableObjectHandle> *ritual_get_12DepthMapPass19sortedOpaqueObjects(
+    DepthMapPass *self) {
+  return &self->sortedOpaqueObjects;
+}
+
+//  writes the data member QSSGRenderableObjectList
+//      DepthMapPass::sortedOpaqueObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_12DepthMapPass19sortedOpaqueObjects(
+    DepthMapPass *self,
+    const QList<QSSGRenderableObjectHandle> *value) {
+  self->sortedOpaqueObjects = *value;
+}
+
+//  reads the data member QSSGRenderableObjectList
+//      DepthMapPass::sortedTransparentObjects
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderableObjectHandle> *ritual_get_12DepthMapPass24sortedTransparentObjects(
+    DepthMapPass *self) {
+  return &self->sortedTransparentObjects;
+}
+
+//  writes the data member QSSGRenderableObjectList
+//      DepthMapPass::sortedTransparentObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_12DepthMapPass24sortedTransparentObjects(
+    DepthMapPass *self,
+    const QList<QSSGRenderableObjectHandle> *value) {
+  self->sortedTransparentObjects = *value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState DepthMapPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_12DepthMapPass2ps(
+    DepthMapPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState DepthMapPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_12DepthMapPass2ps(
+    DepthMapPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member QSSGRhiRenderableTexture *
+//      DepthMapPass::rhiDepthTexture
+extern "C" Q_DECL_EXPORT
+QSSGRhiRenderableTexture *ritual_get_12DepthMapPass15rhiDepthTexture(
+    DepthMapPass *self) {
+  return self->rhiDepthTexture;
+}
+
+//  writes the data member QSSGRhiRenderableTexture *
+//      DepthMapPass::rhiDepthTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_12DepthMapPass15rhiDepthTexture(
+    DepthMapPass *self,
+    QSSGRhiRenderableTexture *value) {
+  self->rhiDepthTexture = value;
+}
+
+//  reads the data member bool DepthMapPass::m_multisampling
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12DepthMapPass15m_multisampling(DepthMapPass *self) {
+  return self->m_multisampling;
+}
+
+//  writes the data member bool DepthMapPass::m_multisampling
+extern "C" Q_DECL_EXPORT
+void ritual_set_12DepthMapPass15m_multisampling(
+    DepthMapPass *self,
+    bool value) {
+  self->m_multisampling = value;
+}

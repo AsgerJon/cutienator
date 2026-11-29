@@ -529,3 +529,28 @@ QAccessibleInterface *ritual_own_ZNK17QAccessibleObject7childAtEii(
 
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+
+//  reads the data member QAccessibleObjectPrivate * QAccessibleObject::d
+extern "C" Q_DECL_EXPORT
+QAccessibleObjectPrivate *ritual_get_17QAccessibleObject1d(
+    QAccessibleObject *self) {
+  return self->d;
+}
+
+//  writes the data member QAccessibleObjectPrivate * QAccessibleObject::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QAccessibleObject1d(
+    QAccessibleObject *self,
+    QAccessibleObjectPrivate *value) {
+  self->d = value;
+}
+
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(accessibility)

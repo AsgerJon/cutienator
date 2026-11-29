@@ -109,3 +109,22 @@ QArrayDataPointer<char> *ritual_ZN3QV44Heap17SharedArrayBuffer16arrayDataPointer
     QV4::Heap::SharedArrayBuffer *self) {
   return &(self->arrayDataPointer());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QV4::Heap::SharedArrayBuffer::isShared
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV44Heap17SharedArrayBuffer8isShared(
+    QV4::Heap::SharedArrayBuffer *self) {
+  return self->isShared;
+}
+
+//  writes the data member bool QV4::Heap::SharedArrayBuffer::isShared
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap17SharedArrayBuffer8isShared(
+    QV4::Heap::SharedArrayBuffer *self,
+    bool value) {
+  self->isShared = value;
+}

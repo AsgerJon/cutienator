@@ -152,3 +152,97 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QColorVectorD1Ev(QColorVector *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QColorVector::QColorVector(const QColorVector &other)
+extern "C" Q_DECL_EXPORT
+QColorVector *ritual_ZN12QColorVectorC1ERKS_(const QColorVector *other) {
+  return new QColorVector(*other);
+}
+
+//  reads the data member float QColorVector::x
+extern "C" Q_DECL_EXPORT
+float ritual_get_12QColorVector1x(QColorVector *self) {
+  return self->x;
+}
+
+//  writes the data member float QColorVector::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QColorVector1x(QColorVector *self, float value) {
+  self->x = value;
+}
+
+//  reads the data member float QColorVector::y
+extern "C" Q_DECL_EXPORT
+float ritual_get_12QColorVector1y(QColorVector *self) {
+  return self->y;
+}
+
+//  writes the data member float QColorVector::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QColorVector1y(QColorVector *self, float value) {
+  self->y = value;
+}
+
+//  reads the data member float QColorVector::z
+extern "C" Q_DECL_EXPORT
+float ritual_get_12QColorVector1z(QColorVector *self) {
+  return self->z;
+}
+
+//  writes the data member float QColorVector::z
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QColorVector1z(QColorVector *self, float value) {
+  self->z = value;
+}
+
+//  reads the data member float QColorVector::w
+extern "C" Q_DECL_EXPORT
+float ritual_get_12QColorVector1w(QColorVector *self) {
+  return self->w;
+}
+
+//  writes the data member float QColorVector::w
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QColorVector1w(QColorVector *self, float value) {
+  self->w = value;
+}
+
+//  QList<QColorVector>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QColorVector> *ritual_list_make_QColorVector() {
+  return new QList<QColorVector>();
+}
+
+//  void QList<QColorVector>::append(const QColorVector &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QColorVector(
+    QList<QColorVector> *self,
+    const QColorVector *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QColorVector>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QColorVector(const QList<QColorVector> *self) {
+  return self->size();
+}
+
+//  const QColorVector &QList<QColorVector>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QColorVector *ritual_list_at_QColorVector(
+    const QList<QColorVector> *self,
+    long long index) {
+  return new QColorVector(self->at(index));
+}
+
+//  QList<QColorVector>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QColorVector(QList<QColorVector> *self) {
+  delete self;
+}

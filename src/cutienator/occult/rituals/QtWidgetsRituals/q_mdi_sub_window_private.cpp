@@ -1524,3 +1524,529 @@ bool ritual_take_QMdiSubWindowPrivate(
 
 #endif  // QT_CONFIG(mdiarea)
 #endif  // QT_CONFIG(mdiarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+#include <QtCore/qrect.h>
+#include <QtGui/qfont.h>
+#include <QtGui/qicon.h>
+
+#if QT_CONFIG(rubberband)
+//  reads the data member QRubberBand * QMdiSubWindowPrivate::rubberBand
+extern "C" Q_DECL_EXPORT
+QRubberBand *ritual_get_20QMdiSubWindowPrivate10rubberBand(
+    QMdiSubWindowPrivate *self) {
+  return self->rubberBand;
+}
+#endif  // QT_CONFIG(rubberband)
+
+#if QT_CONFIG(rubberband)
+//  writes the data member QRubberBand * QMdiSubWindowPrivate::rubberBand
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate10rubberBand(
+    QMdiSubWindowPrivate *self,
+    QRubberBand *value) {
+  self->rubberBand = value;
+}
+#endif  // QT_CONFIG(rubberband)
+
+//  reads the data member QPoint QMdiSubWindowPrivate::mousePressPosition
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_20QMdiSubWindowPrivate18mousePressPosition(
+    QMdiSubWindowPrivate *self) {
+  return &self->mousePressPosition;
+}
+
+//  writes the data member QPoint QMdiSubWindowPrivate::mousePressPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate18mousePressPosition(
+    QMdiSubWindowPrivate *self,
+    const QPoint *value) {
+  self->mousePressPosition = *value;
+}
+
+//  reads the data member QRect QMdiSubWindowPrivate::oldGeometry
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_20QMdiSubWindowPrivate11oldGeometry(
+    QMdiSubWindowPrivate *self) {
+  return &self->oldGeometry;
+}
+
+//  writes the data member QRect QMdiSubWindowPrivate::oldGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate11oldGeometry(
+    QMdiSubWindowPrivate *self,
+    const QRect *value) {
+  self->oldGeometry = *value;
+}
+
+//  reads the data member QSize QMdiSubWindowPrivate::internalMinimumSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_20QMdiSubWindowPrivate19internalMinimumSize(
+    QMdiSubWindowPrivate *self) {
+  return &self->internalMinimumSize;
+}
+
+//  writes the data member QSize QMdiSubWindowPrivate::internalMinimumSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate19internalMinimumSize(
+    QMdiSubWindowPrivate *self,
+    const QSize *value) {
+  self->internalMinimumSize = *value;
+}
+
+//  reads the data member QSize QMdiSubWindowPrivate::userMinimumSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_20QMdiSubWindowPrivate15userMinimumSize(
+    QMdiSubWindowPrivate *self) {
+  return &self->userMinimumSize;
+}
+
+//  writes the data member QSize QMdiSubWindowPrivate::userMinimumSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate15userMinimumSize(
+    QMdiSubWindowPrivate *self,
+    const QSize *value) {
+  self->userMinimumSize = *value;
+}
+
+//  reads the data member QSize QMdiSubWindowPrivate::restoreSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_20QMdiSubWindowPrivate11restoreSize(
+    QMdiSubWindowPrivate *self) {
+  return &self->restoreSize;
+}
+
+//  writes the data member QSize QMdiSubWindowPrivate::restoreSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate11restoreSize(
+    QMdiSubWindowPrivate *self,
+    const QSize *value) {
+  self->restoreSize = *value;
+}
+
+//  reads the data member bool QMdiSubWindowPrivate::resizeEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QMdiSubWindowPrivate13resizeEnabled(
+    QMdiSubWindowPrivate *self) {
+  return self->resizeEnabled;
+}
+
+//  writes the data member bool QMdiSubWindowPrivate::resizeEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate13resizeEnabled(
+    QMdiSubWindowPrivate *self,
+    bool value) {
+  self->resizeEnabled = value;
+}
+
+//  reads the data member bool QMdiSubWindowPrivate::moveEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QMdiSubWindowPrivate11moveEnabled(
+    QMdiSubWindowPrivate *self) {
+  return self->moveEnabled;
+}
+
+//  writes the data member bool QMdiSubWindowPrivate::moveEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate11moveEnabled(
+    QMdiSubWindowPrivate *self,
+    bool value) {
+  self->moveEnabled = value;
+}
+
+//  reads the data member bool QMdiSubWindowPrivate::isInInteractiveMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QMdiSubWindowPrivate19isInInteractiveMode(
+    QMdiSubWindowPrivate *self) {
+  return self->isInInteractiveMode;
+}
+
+//  writes the data member bool QMdiSubWindowPrivate::isInInteractiveMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate19isInInteractiveMode(
+    QMdiSubWindowPrivate *self,
+    bool value) {
+  self->isInInteractiveMode = value;
+}
+
+#if QT_CONFIG(rubberband)
+//  reads the data member bool QMdiSubWindowPrivate::isInRubberBandMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QMdiSubWindowPrivate18isInRubberBandMode(
+    QMdiSubWindowPrivate *self) {
+  return self->isInRubberBandMode;
+}
+#endif  // QT_CONFIG(rubberband)
+
+#if QT_CONFIG(rubberband)
+//  writes the data member bool QMdiSubWindowPrivate::isInRubberBandMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate18isInRubberBandMode(
+    QMdiSubWindowPrivate *self,
+    bool value) {
+  self->isInRubberBandMode = value;
+}
+#endif  // QT_CONFIG(rubberband)
+
+//  reads the data member bool QMdiSubWindowPrivate::isShadeMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QMdiSubWindowPrivate11isShadeMode(
+    QMdiSubWindowPrivate *self) {
+  return self->isShadeMode;
+}
+
+//  writes the data member bool QMdiSubWindowPrivate::isShadeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate11isShadeMode(
+    QMdiSubWindowPrivate *self,
+    bool value) {
+  self->isShadeMode = value;
+}
+
+//  reads the data member bool QMdiSubWindowPrivate::ignoreWindowTitleChange
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QMdiSubWindowPrivate23ignoreWindowTitleChange(
+    QMdiSubWindowPrivate *self) {
+  return self->ignoreWindowTitleChange;
+}
+
+//  writes the data member bool QMdiSubWindowPrivate::ignoreWindowTitleChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate23ignoreWindowTitleChange(
+    QMdiSubWindowPrivate *self,
+    bool value) {
+  self->ignoreWindowTitleChange = value;
+}
+
+//  reads the data member bool
+//      QMdiSubWindowPrivate::ignoreNextActivationEvent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QMdiSubWindowPrivate25ignoreNextActivationEvent(
+    QMdiSubWindowPrivate *self) {
+  return self->ignoreNextActivationEvent;
+}
+
+//  writes the data member bool
+//      QMdiSubWindowPrivate::ignoreNextActivationEvent
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate25ignoreNextActivationEvent(
+    QMdiSubWindowPrivate *self,
+    bool value) {
+  self->ignoreNextActivationEvent = value;
+}
+
+//  reads the data member bool QMdiSubWindowPrivate::activationEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QMdiSubWindowPrivate17activationEnabled(
+    QMdiSubWindowPrivate *self) {
+  return self->activationEnabled;
+}
+
+//  writes the data member bool QMdiSubWindowPrivate::activationEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate17activationEnabled(
+    QMdiSubWindowPrivate *self,
+    bool value) {
+  self->activationEnabled = value;
+}
+
+//  reads the data member bool
+//      QMdiSubWindowPrivate::isShadeRequestFromMinimizeMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QMdiSubWindowPrivate30isShadeRequestFromMinimizeMode(
+    QMdiSubWindowPrivate *self) {
+  return self->isShadeRequestFromMinimizeMode;
+}
+
+//  writes the data member bool
+//      QMdiSubWindowPrivate::isShadeRequestFromMinimizeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate30isShadeRequestFromMinimizeMode(
+    QMdiSubWindowPrivate *self,
+    bool value) {
+  self->isShadeRequestFromMinimizeMode = value;
+}
+
+//  reads the data member bool QMdiSubWindowPrivate::isMaximizeMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QMdiSubWindowPrivate14isMaximizeMode(
+    QMdiSubWindowPrivate *self) {
+  return self->isMaximizeMode;
+}
+
+//  writes the data member bool QMdiSubWindowPrivate::isMaximizeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate14isMaximizeMode(
+    QMdiSubWindowPrivate *self,
+    bool value) {
+  self->isMaximizeMode = value;
+}
+
+//  reads the data member bool QMdiSubWindowPrivate::isWidgetHiddenByUs
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QMdiSubWindowPrivate18isWidgetHiddenByUs(
+    QMdiSubWindowPrivate *self) {
+  return self->isWidgetHiddenByUs;
+}
+
+//  writes the data member bool QMdiSubWindowPrivate::isWidgetHiddenByUs
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate18isWidgetHiddenByUs(
+    QMdiSubWindowPrivate *self,
+    bool value) {
+  self->isWidgetHiddenByUs = value;
+}
+
+//  reads the data member bool QMdiSubWindowPrivate::isActive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QMdiSubWindowPrivate8isActive(QMdiSubWindowPrivate *self) {
+  return self->isActive;
+}
+
+//  writes the data member bool QMdiSubWindowPrivate::isActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate8isActive(
+    QMdiSubWindowPrivate *self,
+    bool value) {
+  self->isActive = value;
+}
+
+//  reads the data member bool QMdiSubWindowPrivate::isExplicitlyDeactivated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QMdiSubWindowPrivate23isExplicitlyDeactivated(
+    QMdiSubWindowPrivate *self) {
+  return self->isExplicitlyDeactivated;
+}
+
+//  writes the data member bool QMdiSubWindowPrivate::isExplicitlyDeactivated
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate23isExplicitlyDeactivated(
+    QMdiSubWindowPrivate *self,
+    bool value) {
+  self->isExplicitlyDeactivated = value;
+}
+
+//  reads the data member int QMdiSubWindowPrivate::keyboardSingleStep
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QMdiSubWindowPrivate18keyboardSingleStep(
+    QMdiSubWindowPrivate *self) {
+  return self->keyboardSingleStep;
+}
+
+//  writes the data member int QMdiSubWindowPrivate::keyboardSingleStep
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate18keyboardSingleStep(
+    QMdiSubWindowPrivate *self,
+    int value) {
+  self->keyboardSingleStep = value;
+}
+
+//  reads the data member int QMdiSubWindowPrivate::keyboardPageStep
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QMdiSubWindowPrivate16keyboardPageStep(
+    QMdiSubWindowPrivate *self) {
+  return self->keyboardPageStep;
+}
+
+//  writes the data member int QMdiSubWindowPrivate::keyboardPageStep
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate16keyboardPageStep(
+    QMdiSubWindowPrivate *self,
+    int value) {
+  self->keyboardPageStep = value;
+}
+
+//  reads the data member Operation QMdiSubWindowPrivate::currentOperation
+extern "C" Q_DECL_EXPORT
+QMdiSubWindowPrivate::Operation ritual_get_20QMdiSubWindowPrivate16currentOperation(
+    QMdiSubWindowPrivate *self) {
+  return self->currentOperation;
+}
+
+//  writes the data member Operation QMdiSubWindowPrivate::currentOperation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate16currentOperation(
+    QMdiSubWindowPrivate *self,
+    QMdiSubWindowPrivate::Operation value) {
+  self->currentOperation = value;
+}
+
+//  reads the data member QStyle::SubControl
+//      QMdiSubWindowPrivate::hoveredSubControl
+extern "C" Q_DECL_EXPORT
+QStyle::SubControl ritual_get_20QMdiSubWindowPrivate17hoveredSubControl(
+    QMdiSubWindowPrivate *self) {
+  return self->hoveredSubControl;
+}
+
+//  writes the data member QStyle::SubControl
+//      QMdiSubWindowPrivate::hoveredSubControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate17hoveredSubControl(
+    QMdiSubWindowPrivate *self,
+    QStyle::SubControl value) {
+  self->hoveredSubControl = value;
+}
+
+//  reads the data member QStyle::SubControl
+//      QMdiSubWindowPrivate::activeSubControl
+extern "C" Q_DECL_EXPORT
+QStyle::SubControl ritual_get_20QMdiSubWindowPrivate16activeSubControl(
+    QMdiSubWindowPrivate *self) {
+  return self->activeSubControl;
+}
+
+//  writes the data member QStyle::SubControl
+//      QMdiSubWindowPrivate::activeSubControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate16activeSubControl(
+    QMdiSubWindowPrivate *self,
+    QStyle::SubControl value) {
+  self->activeSubControl = value;
+}
+
+//  reads the data member Qt::FocusReason QMdiSubWindowPrivate::focusInReason
+extern "C" Q_DECL_EXPORT
+Qt::FocusReason ritual_get_20QMdiSubWindowPrivate13focusInReason(
+    QMdiSubWindowPrivate *self) {
+  return self->focusInReason;
+}
+
+//  writes the data member Qt::FocusReason
+//      QMdiSubWindowPrivate::focusInReason
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate13focusInReason(
+    QMdiSubWindowPrivate *self,
+    Qt::FocusReason value) {
+  self->focusInReason = value;
+}
+
+//  reads the data member QMdiSubWindow::SubWindowOptions
+//      QMdiSubWindowPrivate::options
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QMdiSubWindowPrivate7options(QMdiSubWindowPrivate *self) {
+  return static_cast<int>(self->options.toInt());
+}
+
+//  writes the data member QMdiSubWindow::SubWindowOptions
+//      QMdiSubWindowPrivate::options
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate7options(
+    QMdiSubWindowPrivate *self,
+    int value) {
+  self->options = QFlags<QMdiSubWindow::SubWindowOption>::fromInt(value);
+}
+
+//  reads the data member QString QMdiSubWindowPrivate::lastChildWindowTitle
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QMdiSubWindowPrivate20lastChildWindowTitle(
+    QMdiSubWindowPrivate *self) {
+  return new QString(self->lastChildWindowTitle);
+}
+
+//  writes the data member QString QMdiSubWindowPrivate::lastChildWindowTitle
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate20lastChildWindowTitle(
+    QMdiSubWindowPrivate *self,
+    const QString *value) {
+  self->lastChildWindowTitle = *value;
+}
+
+//  reads the data member QPalette QMdiSubWindowPrivate::titleBarPalette
+extern "C" Q_DECL_EXPORT
+QPalette *ritual_get_20QMdiSubWindowPrivate15titleBarPalette(
+    QMdiSubWindowPrivate *self) {
+  return &self->titleBarPalette;
+}
+
+//  writes the data member QPalette QMdiSubWindowPrivate::titleBarPalette
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate15titleBarPalette(
+    QMdiSubWindowPrivate *self,
+    const QPalette *value) {
+  self->titleBarPalette = *value;
+}
+
+//  reads the data member QString QMdiSubWindowPrivate::windowTitle
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QMdiSubWindowPrivate11windowTitle(
+    QMdiSubWindowPrivate *self) {
+  return new QString(self->windowTitle);
+}
+
+//  writes the data member QString QMdiSubWindowPrivate::windowTitle
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate11windowTitle(
+    QMdiSubWindowPrivate *self,
+    const QString *value) {
+  self->windowTitle = *value;
+}
+
+//  reads the data member QFont QMdiSubWindowPrivate::font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_20QMdiSubWindowPrivate4font(QMdiSubWindowPrivate *self) {
+  return &self->font;
+}
+
+//  writes the data member QFont QMdiSubWindowPrivate::font
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate4font(
+    QMdiSubWindowPrivate *self,
+    const QFont *value) {
+  self->font = *value;
+}
+
+//  reads the data member QIcon QMdiSubWindowPrivate::menuIcon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_20QMdiSubWindowPrivate8menuIcon(
+    QMdiSubWindowPrivate *self) {
+  return &self->menuIcon;
+}
+
+//  writes the data member QIcon QMdiSubWindowPrivate::menuIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate8menuIcon(
+    QMdiSubWindowPrivate *self,
+    const QIcon *value) {
+  self->menuIcon = *value;
+}
+
+//  reads the data member QStyleOptionTitleBar
+//      QMdiSubWindowPrivate::cachedStyleOptions
+extern "C" Q_DECL_EXPORT
+QStyleOptionTitleBar *ritual_get_20QMdiSubWindowPrivate18cachedStyleOptions(
+    QMdiSubWindowPrivate *self) {
+  return &self->cachedStyleOptions;
+}
+
+//  writes the data member QStyleOptionTitleBar
+//      QMdiSubWindowPrivate::cachedStyleOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate18cachedStyleOptions(
+    QMdiSubWindowPrivate *self,
+    const QStyleOptionTitleBar *value) {
+  self->cachedStyleOptions = *value;
+}
+
+//  reads the data member QString QMdiSubWindowPrivate::originalTitle
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QMdiSubWindowPrivate13originalTitle(
+    QMdiSubWindowPrivate *self) {
+  return new QString(self->originalTitle);
+}
+
+//  writes the data member QString QMdiSubWindowPrivate::originalTitle
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMdiSubWindowPrivate13originalTitle(
+    QMdiSubWindowPrivate *self,
+    const QString *value) {
+  self->originalTitle = *value;
+}
+
+#endif  // QT_CONFIG(mdiarea)
+#endif  // QT_CONFIG(mdiarea)

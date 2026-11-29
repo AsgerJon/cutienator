@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -31,6 +34,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QModelIndex = WAIT['QModelIndex']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class SelectSignalDialog(QDialog):
@@ -50,6 +57,9 @@ class SelectSignalDialog(QDialog):
   ritual and that Python can call so far, 4 names in all: 'metaObject',
   'currentChanged', 'activated', 'methodFromIndex'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's qdesigner_internal::SelectSignalDialog that Python
+  can read are attributes, 2 in all: 'm_okButton', 'm_model'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,6 +72,9 @@ class SelectSignalDialog(QDialog):
   - Qt's 'qdesigner_internal::SelectSignalDialog::~SelectSignalDialog()': the
     destructor: Python never removes a C++
     qdesigner_internal::SelectSignalDialog.
+  - Qt's 'reads the data member ::Ui::SelectSignalDialog *
+    qdesigner_internal::SelectSignalDialog::m_ui': gives
+    '::Ui::SelectSignalDialog', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -110,7 +123,10 @@ class SelectSignalDialog(QDialog):
 
     Every function of Qt's qdesigner_internal::SelectSignalDialog::Method
     that has a ritual and that Python can call so far, 1 name in all:
-    'isValid'. It can be made from Python, in 2 ways; see '__init__'.
+    'isValid'. It can be made from Python, in 3 ways; see '__init__'. The
+    data members of Qt's qdesigner_internal::SelectSignalDialog::Method that
+    Python can read are attributes, 3 in all: 'className', 'signature',
+    'parameterNames'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -160,12 +176,64 @@ class SelectSignalDialog(QDialog):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  qdesigner_internal::SelectSignalDialog::Method, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    className = Field()
+    signature = Field()
+    parameterNames = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @className.GET
+    def _getClassName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      qdesigner_internal::SelectSignalDialog::Method::className'.
+      """
+      #  reads the data member QString
+      #      qdesigner_internal::SelectSignalDialog::Method::className
+      return self.uglySide.call(
+          'ritual_get_18qdesigner_internal18SelectSignalDialog6Method9class'
+          'Name',
+      )
+
+    @signature.GET
+    def _getSignature(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      qdesigner_internal::SelectSignalDialog::Method::signature'.
+      """
+      #  reads the data member QString
+      #      qdesigner_internal::SelectSignalDialog::Method::signature
+      return self.uglySide.call(
+          'ritual_get_18qdesigner_internal18SelectSignalDialog6Method9signa'
+          'ture',
+      )
+
+    @parameterNames.GET
+    def _getParameterNames(self) -> QStringList:
+      """
+      Reads Qt's data member 'QStringList
+      qdesigner_internal::SelectSignalDialog::Method::parameterNames' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this qdesigner_internal::SelectSignalDialog::Method.
+      It keeps this object alive while it is held.
+      """
+      #  reads the data member QStringList
+      #      qdesigner_internal::SelectSignalDialog::Method::parameterNames
+      address = self.uglySide.call(
+          'ritual_get_18qdesigner_internal18SelectSignalDialog6Method14para'
+          'meterNames',
+      )
+      return QStringList._cuteInside(address, self)
 
     def isValid(self) -> bool:
       """
@@ -185,6 +253,59 @@ class SelectSignalDialog(QDialog):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @className.SET
+    def _setClassName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      qdesigner_internal::SelectSignalDialog::Method::className'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('className', value, str)
+      #  writes the data member QString
+      #      qdesigner_internal::SelectSignalDialog::Method::className
+      self.uglySide.call(
+          'ritual_set_18qdesigner_internal18SelectSignalDialog6Method9class'
+          'Name',
+          value,
+      )
+
+    @signature.SET
+    def _setSignature(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      qdesigner_internal::SelectSignalDialog::Method::signature'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('signature', value, str)
+      #  writes the data member QString
+      #      qdesigner_internal::SelectSignalDialog::Method::signature
+      self.uglySide.call(
+          'ritual_set_18qdesigner_internal18SelectSignalDialog6Method9signa'
+          'ture',
+          value,
+      )
+
+    @parameterNames.SET
+    def _setParameterNames(self, value: QStringList) -> None:
+      """
+      Writes Qt's data member 'QStringList
+      qdesigner_internal::SelectSignalDialog::Method::parameterNames'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QStringList(value)
+      if not isinstance(value, QStringList):
+        raise TypeException('parameterNames', value, QStringList)
+      #  writes the data member QStringList
+      #      qdesigner_internal::SelectSignalDialog::Method::parameterNames
+      self.uglySide.call(
+          'ritual_set_18qdesigner_internal18SelectSignalDialog6Method14para'
+          'meterNames',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,6 +313,18 @@ class SelectSignalDialog(QDialog):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Method:
+      """
+      Gives a new qdesigner_internal::SelectSignalDialog::Method made by Qt's
+      copy constructor: a C++ qdesigner_internal::SelectSignalDialog::Method
+      of its own, which Python owns, holding what this one holds.
+      """
+      return SelectSignalDialog.Method(self)
+
+    def __deepcopy__(self, memo: dict) -> Method:
+      """As '__copy__': C++ copies a qdesigner_internal::SelectSignalDialog::Method whole."""
+      return SelectSignalDialog.Method(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,6 +378,32 @@ class SelectSignalDialog(QDialog):
           c, s, self._valueOf(p),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: SelectSignalDialog.Method) -> None:
+      """
+      Notes what was given, for Qt's
+      'qdesigner_internal::SelectSignalDialog::Method::Method(const
+      qdesigner_internal::SelectSignalDialog::Method &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdesigner_internal-selectsignaldialog-method.html
+
+      Parameters
+      ----------
+
+      other : SelectSignalDialog.Method
+        Passed on as a value: Qt reads the C++
+        qdesigner_internal::SelectSignalDialog::Method, which stays Python's
+        own.
+      """
+      #  qdesigner_internal::SelectSignalDialog::Method::Method(const
+      #      qdesigner_internal::SelectSignalDialog::Method &other)
+      self._noteCreation(SelectSignalDialog.Method, lambda: Rituals.call(
+          'ritual_ZN18qdesigner_internal18SelectSignalDialog6MethodC1ERKS1_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,12 +446,48 @@ class SelectSignalDialog(QDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::SelectSignalDialog, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_okButton = Field()
+  m_model = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_okButton.GET
+  def _getM_okButton(self) -> Optional[QPushButton]:
+    """
+    Reads Qt's data member 'QPushButton *
+    qdesigner_internal::SelectSignalDialog::m_okButton'.
+    """
+    #  reads the data member QPushButton *
+    #      qdesigner_internal::SelectSignalDialog::m_okButton
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18SelectSignalDialog10m_okButton',
+    )
+    from ..QtWidgets import QPushButton
+    return QPushButton._cuteAt(address)
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[QStandardItemModel]:
+    """
+    Reads Qt's data member 'QStandardItemModel *
+    qdesigner_internal::SelectSignalDialog::m_model'.
+    """
+    #  reads the data member QStandardItemModel *
+    #      qdesigner_internal::SelectSignalDialog::m_model
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18SelectSignalDialog7m_model',
+    )
+    from ..QtGui import QStandardItemModel
+    return QStandardItemModel._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -353,6 +548,40 @@ class SelectSignalDialog(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_okButton.SET
+  def _setM_okButton(self, value: QPushButton) -> None:
+    """
+    Writes Qt's data member 'QPushButton *
+    qdesigner_internal::SelectSignalDialog::m_okButton'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QPushButton
+    if not isinstance(value, (QPushButton, NoneType)):
+      raise TypeException('m_okButton', value, QPushButton, NoneType)
+    #  writes the data member QPushButton *
+    #      qdesigner_internal::SelectSignalDialog::m_okButton
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18SelectSignalDialog10m_okButton',
+        self._addressOf(value),
+    )
+
+  @m_model.SET
+  def _setM_model(self, value: QStandardItemModel) -> None:
+    """
+    Writes Qt's data member 'QStandardItemModel *
+    qdesigner_internal::SelectSignalDialog::m_model'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QStandardItemModel
+    if not isinstance(value, (QStandardItemModel, NoneType)):
+      raise TypeException('m_model', value, QStandardItemModel, NoneType)
+    #  writes the data member QStandardItemModel *
+    #      qdesigner_internal::SelectSignalDialog::m_model
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18SelectSignalDialog7m_model',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

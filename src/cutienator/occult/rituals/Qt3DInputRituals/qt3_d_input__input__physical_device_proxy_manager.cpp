@@ -42,3 +42,24 @@ void ritual_drop_Qt3DInput_Input_PhysicalDeviceProxyManager__QList_Qt3DCore_QNod
     QList<Qt3DCore::QNodeId> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::PhysicalDeviceProxyManager::m_pendingProxies
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_9Qt3DInput5Input26PhysicalDeviceProxyManager16m_pendingProxies(
+    Qt3DInput::Input::PhysicalDeviceProxyManager *self) {
+  return &self->m_pendingProxies;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::PhysicalDeviceProxyManager::m_pendingProxies
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input26PhysicalDeviceProxyManager16m_pendingProxies(
+    Qt3DInput::Input::PhysicalDeviceProxyManager *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_pendingProxies = *value;
+}

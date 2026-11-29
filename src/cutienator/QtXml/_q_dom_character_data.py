@@ -182,6 +182,18 @@ class QDomCharacterData(QDomNode):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomCharacterData:
+    """
+    Gives a new QDomCharacterData made by Qt's copy constructor: a C++
+    QDomCharacterData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDomCharacterData(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomCharacterData:
+    """As '__copy__': C++ copies a QDomCharacterData whole."""
+    return QDomCharacterData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

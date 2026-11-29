@@ -8,6 +8,24 @@
     "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
   ],
   "sigils": {
-    "ritual_ZN14GradientHolderD1Ev": ["nothing", "address"]
+    "ritual_ZN14GradientHolderD1Ev": ["nothing", "address"],
+    "ritual_ZN14GradientHolderC1Ev": ["address"],
+    "ritual_ZN14GradientHolderC1ERKS_": ["address", "address"],
+    "ritual_get_14GradientHolder14m_baseGradient": ["address", "address"],
+    "ritual_set_14GradientHolder14m_baseGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14GradientHolder25m_singleHighlightGradient": [
+      "address", "address"
+    ],
+    "ritual_set_14GradientHolder25m_singleHighlightGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14GradientHolder24m_multiHighlightGradient": [
+      "address", "address"
+    ],
+    "ritual_set_14GradientHolder24m_multiHighlightGradient": [
+      "nothing", "address", "address"
+    ]
   }
 }

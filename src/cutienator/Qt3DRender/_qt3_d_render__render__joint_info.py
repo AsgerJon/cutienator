@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +46,10 @@ class JointInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's Qt3DRender::Render::JointInfo yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::JointInfo that Python can read are attributes, 3 in
+  all: 'inverseBindPose', 'globalPose', 'parentIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,6 +94,14 @@ class JointInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::JointInfo, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  inverseBindPose = Field()
+  globalPose = Field()
+  parentIndex = Field()
 
   #  Virtual Variables
 
@@ -95,9 +109,100 @@ class JointInfo(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @inverseBindPose.GET
+  def _getInverseBindPose(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4
+    Qt3DRender::Render::JointInfo::inverseBindPose' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::JointInfo. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMatrix4x4
+    #      Qt3DRender::Render::JointInfo::inverseBindPose
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9JointInfo15inverseBindPose',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @globalPose.GET
+  def _getGlobalPose(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4
+    Qt3DRender::Render::JointInfo::globalPose' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::Render::JointInfo. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMatrix4x4
+    #      Qt3DRender::Render::JointInfo::globalPose
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9JointInfo10globalPose',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @parentIndex.GET
+  def _getParentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DRender::Render::JointInfo::parentIndex'.
+    """
+    #  reads the data member int Qt3DRender::Render::JointInfo::parentIndex
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9JointInfo11parentIndex',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @inverseBindPose.SET
+  def _setInverseBindPose(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    Qt3DRender::Render::JointInfo::inverseBindPose'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('inverseBindPose', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      Qt3DRender::Render::JointInfo::inverseBindPose
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9JointInfo15inverseBindPose',
+        self._valueOf(value),
+    )
+
+  @globalPose.SET
+  def _setGlobalPose(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    Qt3DRender::Render::JointInfo::globalPose'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('globalPose', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      Qt3DRender::Render::JointInfo::globalPose
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9JointInfo10globalPose',
+        self._valueOf(value),
+    )
+
+  @parentIndex.SET
+  def _setParentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DRender::Render::JointInfo::parentIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('parentIndex', value, int)
+    #  writes the data member int Qt3DRender::Render::JointInfo::parentIndex
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9JointInfo11parentIndex', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +211,18 @@ class JointInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> JointInfo:
+    """
+    Gives a new Qt3DRender::Render::JointInfo made by Qt's copy constructor:
+    a C++ Qt3DRender::Render::JointInfo of its own, which Python owns,
+    holding what this one holds.
+    """
+    return JointInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> JointInfo:
+    """As '__copy__': C++ copies a Qt3DRender::Render::JointInfo whole."""
+    return JointInfo(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +273,30 @@ class JointInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(JointInfo, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender6Render9JointInfoC1EPNS0_5JointEi',
         self._addressOf(joint), parentJointIndex,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: JointInfo) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::JointInfo::JointInfo(const
+    Qt3DRender::Render::JointInfo &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-jointinfo.html#JointInfo
+
+    Parameters
+    ----------
+
+    other : JointInfo
+      Passed on as a value: Qt reads the C++ Qt3DRender::Render::JointInfo,
+      which stays Python's own.
+    """
+    #  Qt3DRender::Render::JointInfo::JointInfo(const
+    #      Qt3DRender::Render::JointInfo &other)
+    self._noteCreation(JointInfo, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render9JointInfoC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

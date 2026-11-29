@@ -12,3 +12,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11CommonUtilsD1Ev(CommonUtils *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  CommonUtils::CommonUtils()
+extern "C" Q_DECL_EXPORT
+CommonUtils *ritual_ZN11CommonUtilsC1Ev() {
+  return new CommonUtils();
+}
+
+//  CommonUtils::CommonUtils(const CommonUtils &other)
+extern "C" Q_DECL_EXPORT
+CommonUtils *ritual_ZN11CommonUtilsC1ERKS_(const CommonUtils *other) {
+  return new CommonUtils(*other);
+}

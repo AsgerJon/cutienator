@@ -352,3 +352,21 @@ void ritual_drop_QLottieFill__QLottieProperty_qreal(
     QLottieProperty<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt::FillRule QLottieFill::m_fillRule
+extern "C" Q_DECL_EXPORT
+Qt::FillRule ritual_get_11QLottieFill10m_fillRule(QLottieFill *self) {
+  return self->m_fillRule;
+}
+
+//  writes the data member Qt::FillRule QLottieFill::m_fillRule
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieFill10m_fillRule(
+    QLottieFill *self,
+    Qt::FillRule value) {
+  self->m_fillRule = value;
+}

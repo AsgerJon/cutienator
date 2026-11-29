@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import DocumentModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,7 +45,9 @@ class DoneData(DocumentModel.Node):
 
   Every function of Qt's DocumentModel::DoneData that has a ritual and that
   Python can call so far, 1 name in all: 'accept'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  DocumentModel::DoneData that Python can read are attributes, 3 in all:
+  'contents', 'expr', 'params'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -85,6 +90,14 @@ class DoneData(DocumentModel.Node):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DocumentModel::DoneData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  contents = Field()
+  expr = Field()
+  params = Field()
 
   #  Virtual Variables
 
@@ -92,9 +105,77 @@ class DoneData(DocumentModel.Node):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @contents.GET
+  def _getContents(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::DoneData::contents'.
+    """
+    #  reads the data member QString DocumentModel::DoneData::contents
+    return self.uglySide.call('ritual_get_13DocumentModel8DoneData8contents')
+
+  @expr.GET
+  def _getExpr(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::DoneData::expr'.
+    """
+    #  reads the data member QString DocumentModel::DoneData::expr
+    return self.uglySide.call('ritual_get_13DocumentModel8DoneData4expr')
+
+  @params.GET
+  def _getParams(self) -> QList[DocumentModel.Param]:
+    """
+    Reads Qt's data member 'QList<DocumentModel::Param *>
+    DocumentModel::DoneData::params' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    DocumentModel::DoneData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Param *> DocumentModel::DoneData::params
+    address = self.uglySide.call(
+        'ritual_get_13DocumentModel8DoneData6params',
+    )
+    return QList[DocumentModel.Param]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @contents.SET
+  def _setContents(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::DoneData::contents'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('contents', value, str)
+    #  writes the data member QString DocumentModel::DoneData::contents
+    self.uglySide.call('ritual_set_13DocumentModel8DoneData8contents', value)
+
+  @expr.SET
+  def _setExpr(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::DoneData::expr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('expr', value, str)
+    #  writes the data member QString DocumentModel::DoneData::expr
+    self.uglySide.call('ritual_set_13DocumentModel8DoneData4expr', value)
+
+  @params.SET
+  def _setParams(self, value: QList[DocumentModel.Param]) -> None:
+    """
+    Writes Qt's data member 'QList<DocumentModel::Param *>
+    DocumentModel::DoneData::params'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[DocumentModel.Param](value)
+    if not isinstance(value, QList[DocumentModel.Param]):
+      raise TypeException('params', value, QList[DocumentModel.Param])
+    #  writes the data member QList<Param *> DocumentModel::DoneData::params
+    self.uglySide.call(
+        'ritual_set_13DocumentModel8DoneData6params', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

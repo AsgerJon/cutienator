@@ -103,6 +103,77 @@
     ],
     "ritual_ZN17QQmlEnginePrivate17singletonInstanceIP7QObjectEET_RK8QQmlType": [
       "address", "address", "address"
+    ],
+    "ritual_ZN17QQmlEnginePrivateC1Ev": ["address"],
+    "ritual_get_17QQmlEnginePrivate15propertyCapture": ["address", "address"],
+    "ritual_set_17QQmlEnginePrivate15propertyCapture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlEnginePrivate11rootContext": ["address", "address"],
+    "ritual_set_17QQmlEnginePrivate11rootContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlEnginePrivate8profiler": ["address", "address"],
+    "ritual_set_17QQmlEnginePrivate8profiler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlEnginePrivate22outputWarningsToMsgLog": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlEnginePrivate22outputWarningsToMsgLog": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlEnginePrivate15erroredBindings": ["address", "address"],
+    "ritual_set_17QQmlEnginePrivate15erroredBindings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlEnginePrivate19inProgressCreations": ["int", "address"],
+    "ritual_set_17QQmlEnginePrivate19inProgressCreations": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQmlEnginePrivate18workerScriptEngine": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlEnginePrivate18workerScriptEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlEnginePrivate7baseUrl": ["address", "address"],
+    "ritual_set_17QQmlEnginePrivate7baseUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlEnginePrivate19activeObjectCreator": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlEnginePrivate19activeObjectCreator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlEnginePrivate23scarceResourcesRefCount": [
+      "int", "address"
+    ],
+    "ritual_set_17QQmlEnginePrivate23scarceResourcesRefCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQmlEnginePrivate18offlineStoragePath": ["text", "address"],
+    "ritual_set_17QQmlEnginePrivate18offlineStoragePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QQmlEnginePrivate14incubatorCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QQmlEnginePrivate14incubatorCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QQmlEnginePrivate20incubationController": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlEnginePrivate20incubationController": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlEnginePrivate24cachedValueTypeInstances": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlEnginePrivate24cachedValueTypeInstances": [
+      "nothing", "address", "address"
     ]
   }
 }

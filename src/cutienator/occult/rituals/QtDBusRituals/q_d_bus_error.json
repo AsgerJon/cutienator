@@ -23,6 +23,14 @@
     "ritual_ZNK10QDBusError7messageEv": ["text", "address"],
     "ritual_ZNK10QDBusError7isValidEv": ["bool", "address"],
     "ritual_ZN10QDBusError11errorStringENS_9ErrorTypeE": ["text", "int"],
-    "ritual_ZN10QDBusErrorD1Ev": ["nothing", "address"]
+    "ritual_ZN10QDBusErrorD1Ev": ["nothing", "address"],
+    "ritual_get_10QDBusError4code": ["int", "address"],
+    "ritual_set_10QDBusError4code": ["nothing", "address", "int"],
+    "ritual_get_10QDBusError3msg": ["text", "address"],
+    "ritual_set_10QDBusError3msg": ["nothing", "address", "text"],
+    "ritual_get_10QDBusError2nm": ["text", "address"],
+    "ritual_set_10QDBusError2nm": ["nothing", "address", "text"],
+    "ritual_get_10QDBusError6unused": ["address", "address"],
+    "ritual_set_10QDBusError6unused": ["nothing", "address", "address"]
   }
 }

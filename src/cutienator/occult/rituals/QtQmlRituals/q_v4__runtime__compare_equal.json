@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime12CompareEqual4callERKNS_5ValueES4_": [
       "unsigned int", "address", "address"
     ],
-    "ritual_ZN3QV47Runtime12CompareEqualD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime12CompareEqualD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime12CompareEqualC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime12CompareEqualC1ERKS1_": ["address", "address"]
   }
 }

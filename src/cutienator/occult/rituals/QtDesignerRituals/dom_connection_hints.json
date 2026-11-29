@@ -16,6 +16,16 @@
     "ritual_ZNK18DomConnectionHints11elementHintEv": ["address", "address"],
     "ritual_ZN18DomConnectionHints14setElementHintERK5QListIP17DomConnectionHintE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18DomConnectionHints10m_children": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18DomConnectionHints10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18DomConnectionHints6m_hint": ["address", "address"],
+    "ritual_set_18DomConnectionHints6m_hint": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class DomConnections(CuteMixin, metaclass=MetaCute):
   Every function of Qt's DomConnections that has a ritual and that Python can
   call so far, 4 names in all: 'read', 'write', 'elementConnection',
   'setElementConnection'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's DomConnections that Python can read
+  are attributes, 2 in all: 'm_children', 'm_connection'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +90,41 @@ class DomConnections(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomConnections, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_children = Field()
+  m_connection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomConnections::m_children'.
+    """
+    #  reads the data member uint DomConnections::m_children
+    return self.uglySide.call('ritual_get_14DomConnections10m_children')
+
+  @m_connection.GET
+  def _getM_connection(self) -> QList[DomConnection]:
+    """
+    Reads Qt's data member 'QList<DomConnection *>
+    DomConnections::m_connection' in place: what it gives stands for the
+    member itself, and a change made through it changes this DomConnections.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DomConnection *>
+    #      DomConnections::m_connection
+    address = self.uglySide.call('ritual_get_14DomConnections12m_connection')
+    from . import DomConnection
+    return QList[DomConnection]._cuteInside(address, self)
 
   def elementConnection(self) -> QList[DomConnection]:
     """
@@ -117,6 +150,35 @@ class DomConnections(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomConnections::m_children'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomConnections::m_children
+    self.uglySide.call('ritual_set_14DomConnections10m_children', value)
+
+  @m_connection.SET
+  def _setM_connection(self, value: QList[DomConnection]) -> None:
+    """
+    Writes Qt's data member 'QList<DomConnection *>
+    DomConnections::m_connection'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomConnection
+    if isinstance(value, (list, tuple)):
+      value = QList[DomConnection](value)
+    if not isinstance(value, QList[DomConnection]):
+      raise TypeException('m_connection', value, QList[DomConnection])
+    #  writes the data member QList<DomConnection *>
+    #      DomConnections::m_connection
+    self.uglySide.call(
+        'ritual_set_14DomConnections12m_connection', self._valueOf(value),
+    )
 
   @overload(QList[DomConnection])
   def setElementConnection(self, a: QList[DomConnection]) -> None:

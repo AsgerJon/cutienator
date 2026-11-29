@@ -15,7 +15,7 @@ from ..cute import WAIT
 from . import QQmlTypesExtensionInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QQmlEngine
 else:
@@ -52,6 +52,13 @@ class QQmlExtensionInterface(QQmlTypesExtensionInterface):
   - Qt's 'QQmlExtensionInterface::~QQmlExtensionInterface()': the destructor:
     Python never removes a C++ QQmlExtensionInterface.
 
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -63,6 +70,9 @@ class QQmlExtensionInterface(QQmlTypesExtensionInterface):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlExtensionInterface.
+  - Each name of Qt's QQmlExtensionInterface that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,6 +125,19 @@ class QQmlExtensionInterface(QQmlTypesExtensionInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQmlExtensionInterface::QQmlExtensionInterface()': the class is
+    abstract, so C++ cannot make one, and the C++ class of ours does not fill
+    in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QQmlExtensionInterface.__init__' has no cute function yet. Qt's "
+        "'QQmlExtensionInterface::QQmlExtensionInterface()': the class is "
+        "abstract, so C++ cannot make one, and the C++ class of ours does "
+        "not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,8 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -29,8 +32,10 @@ class QHelpSearchQuery(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QHelpSearchQuery yet. It can be made from Python, in 2
-  ways; see '__init__'.
+  No function of Qt's QHelpSearchQuery yet. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QHelpSearchQuery that Python
+  can read are attributes, 2 in all: 'fieldName', 'wordList'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +95,13 @@ class QHelpSearchQuery(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHelpSearchQuery, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  fieldName = Field()
+  wordList = Field()
 
   #  Virtual Variables
 
@@ -97,9 +109,61 @@ class QHelpSearchQuery(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fieldName.GET
+  def _getFieldName(self) -> FieldName:
+    """
+    Reads Qt's data member 'QHelpSearchQuery::FieldName
+    QHelpSearchQuery::fieldName'.
+    """
+    #  reads the data member FieldName QHelpSearchQuery::fieldName
+    return QHelpSearchQuery.FieldName(self.uglySide.call(
+        'ritual_get_16QHelpSearchQuery9fieldName',
+    ))
+
+  @wordList.GET
+  def _getWordList(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QHelpSearchQuery::wordList' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QHelpSearchQuery. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList QHelpSearchQuery::wordList
+    address = self.uglySide.call('ritual_get_16QHelpSearchQuery8wordList')
+    return QStringList._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fieldName.SET
+  def _setFieldName(self, value: FieldName) -> None:
+    """
+    Writes Qt's data member 'QHelpSearchQuery::FieldName
+    QHelpSearchQuery::fieldName'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QHelpSearchQuery.FieldName):
+      raise TypeException('fieldName', value, QHelpSearchQuery.FieldName)
+    #  writes the data member FieldName QHelpSearchQuery::fieldName
+    self.uglySide.call(
+        'ritual_set_16QHelpSearchQuery9fieldName', value.value,
+    )
+
+  @wordList.SET
+  def _setWordList(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QHelpSearchQuery::wordList'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('wordList', value, QStringList)
+    #  writes the data member QStringList QHelpSearchQuery::wordList
+    self.uglySide.call(
+        'ritual_set_16QHelpSearchQuery8wordList', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +172,18 @@ class QHelpSearchQuery(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHelpSearchQuery:
+    """
+    Gives a new QHelpSearchQuery made by Qt's copy constructor: a C++
+    QHelpSearchQuery of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHelpSearchQuery(self)
+
+  def __deepcopy__(self, memo: dict) -> QHelpSearchQuery:
+    """As '__copy__': C++ copies a QHelpSearchQuery whole."""
+    return QHelpSearchQuery(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +229,27 @@ class QHelpSearchQuery(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHelpSearchQuery, lambda: Rituals.call(
         'ritual_ZN16QHelpSearchQueryC1ENS_9FieldNameERK5QListI7QStringE',
         field.value, self._valueOf(wordList_),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHelpSearchQuery) -> None:
+    """
+    Notes what was given, for Qt's 'QHelpSearchQuery::QHelpSearchQuery(const
+    QHelpSearchQuery &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhelpsearchquery.html#QHelpSearchQuery
+
+    Parameters
+    ----------
+
+    other : QHelpSearchQuery
+      Passed on as a value: Qt reads the C++ QHelpSearchQuery, which stays
+      Python's own.
+    """
+    #  QHelpSearchQuery::QHelpSearchQuery(const QHelpSearchQuery &other)
+    self._noteCreation(QHelpSearchQuery, lambda: Rituals.call(
+        'ritual_ZN16QHelpSearchQueryC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

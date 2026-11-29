@@ -258,9 +258,8 @@ class QPicture(QPaintDevice):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def setData(self, data: Optional[str], size: int) -> None:
+  @overload(bytes)
+  def setData(self, data: bytes) -> None:
     """
     Calls Qt's 'void QPicture::setData(const char *data, uint size)'.
 
@@ -269,16 +268,12 @@ class QPicture(QPaintDevice):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void QPicture::setData(const char *data, uint size)
-    self.uglySide.call(
-        'ritual_ZN8QPicture7setDataEPKcj', self._bytesOf(data), size,
-    )
+    self.uglySide.call('ritual_ZN8QPicture7setDataEPKcj', data, len(data))
 
   @overload(QRect)
   def setBoundingRect(self, r: QRect) -> None:
@@ -305,6 +300,17 @@ class QPicture(QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPicture:
+    """
+    Gives a new QPicture made by Qt's copy constructor: a C++ QPicture of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QPicture(self)
+
+  def __deepcopy__(self, memo: dict) -> QPicture:
+    """As '__copy__': C++ copies a QPicture whole."""
+    return QPicture(self)
 
   @overload(QDataStream)
   def __rlshift__(self, in_: QDataStream) -> Optional[QDataStream]:

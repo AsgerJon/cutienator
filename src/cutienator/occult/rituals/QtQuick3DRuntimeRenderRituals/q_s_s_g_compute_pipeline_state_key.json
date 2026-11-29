@@ -8,6 +8,18 @@
     "ritual_ZN27QSSGComputePipelineStateKey6createERK7QShaderPK26QRhiShaderResourceBindings": [
       "address", "address", "address"
     ],
-    "ritual_ZN27QSSGComputePipelineStateKeyD1Ev": ["nothing", "address"]
+    "ritual_ZN27QSSGComputePipelineStateKeyD1Ev": ["nothing", "address"],
+    "ritual_ZN27QSSGComputePipelineStateKeyC1Ev": ["address"],
+    "ritual_ZN27QSSGComputePipelineStateKeyC1ERKS_": ["address", "address"],
+    "ritual_get_27QSSGComputePipelineStateKey6shader": ["address", "address"],
+    "ritual_set_27QSSGComputePipelineStateKey6shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QSSGComputePipelineStateKey20srbLayoutDescription": [
+      "address", "address"
+    ],
+    "ritual_set_27QSSGComputePipelineStateKey20srbLayoutDescription": [
+      "nothing", "address", "address"
+    ]
   }
 }

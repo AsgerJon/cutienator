@@ -14,6 +14,46 @@
     ],
     "ritual_ZN25QQuickEllipseShapePrivate13RoundedCornerD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QQuickEllipseShapePrivate13RoundedCornerC1Ev": ["address"],
+    "ritual_ZN25QQuickEllipseShapePrivate13RoundedCornerC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QQuickEllipseShapePrivate13RoundedCorner1A": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickEllipseShapePrivate13RoundedCorner1A": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickEllipseShapePrivate13RoundedCorner1B": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickEllipseShapePrivate13RoundedCorner1B": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickEllipseShapePrivate13RoundedCorner1C": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickEllipseShapePrivate13RoundedCorner1C": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickEllipseShapePrivate13RoundedCorner5alpha": [
+      "double", "address"
+    ],
+    "ritual_set_25QQuickEllipseShapePrivate13RoundedCorner5alpha": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QQuickEllipseShapePrivate13RoundedCorner6radius": [
+      "double", "address"
+    ],
+    "ritual_set_25QQuickEllipseShapePrivate13RoundedCorner6radius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QQuickEllipseShapePrivate13RoundedCorner4diff": [
+      "double", "address"
+    ],
+    "ritual_set_25QQuickEllipseShapePrivate13RoundedCorner4diff": [
+      "nothing", "address", "double"
     ]
   }
 }

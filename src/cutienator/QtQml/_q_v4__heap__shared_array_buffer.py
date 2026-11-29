@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QV4
@@ -49,7 +51,9 @@ class SharedArrayBuffer(QV4.Heap.Object):
   'setSharedArrayBuffer', 'isSharedArrayBuffer', 'constArrayData',
   'arrayDataLength', 'hasSharedArrayData', 'hasDetachedArrayData',
   'detachArrayData', 'arrayDataNeedsDetach'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QV4::Heap::SharedArrayBuffer that Python can read are
+  attributes, 1 in all: 'isShared'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +67,12 @@ class SharedArrayBuffer(QV4.Heap.Object):
     &QV4::Heap::SharedArrayBuffer::arrayDataPointer()': gives
     'QArrayDataPointer<char>', which has no cute class yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 15 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -75,8 +85,8 @@ class SharedArrayBuffer(QV4.Heap.Object):
     is as in C++.
   - Python never removes the C++ QV4::Heap::SharedArrayBuffer.
   - Each name of Qt's QV4::Heap::SharedArrayBuffer that has no cute function
-    yet, 'arrayDataPointer', 'constArrayDataPointer', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'arrayDataPointer', 'constArrayDataPointer', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,12 +106,28 @@ class SharedArrayBuffer(QV4.Heap.Object):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::SharedArrayBuffer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  isShared = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @isShared.GET
+  def _getIsShared(self) -> bool:
+    """
+    Reads Qt's data member 'bool QV4::Heap::SharedArrayBuffer::isShared'.
+    """
+    #  reads the data member bool QV4::Heap::SharedArrayBuffer::isShared
+    return self.uglySide.call(
+        'ritual_get_3QV44Heap17SharedArrayBuffer8isShared',
+    )
 
   def isSharedArrayBuffer(self) -> bool:
     """
@@ -191,6 +217,19 @@ class SharedArrayBuffer(QV4.Heap.Object):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @isShared.SET
+  def _setIsShared(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QV4::Heap::SharedArrayBuffer::isShared'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isShared', value, bool)
+    #  writes the data member bool QV4::Heap::SharedArrayBuffer::isShared
+    self.uglySide.call(
+        'ritual_set_3QV44Heap17SharedArrayBuffer8isShared', value,
+    )
+
   @overload(bool)
   def setSharedArrayBuffer(self, shared: bool) -> None:
     """
@@ -223,6 +262,19 @@ class SharedArrayBuffer(QV4.Heap.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::SharedArrayBuffer::SharedArrayBuffer()': the compiler
+    refuses its ritual as it would be written here: call to deleted function
+    'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.SharedArrayBuffer.__init__' has no cute function yet. "
+        "Qt's 'QV4::Heap::SharedArrayBuffer::SharedArrayBuffer()': the "
+        "compiler refuses its ritual as it would be written here: call to "
+        "deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

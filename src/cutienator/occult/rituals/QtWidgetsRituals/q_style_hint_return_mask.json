@@ -5,6 +5,11 @@
   ],
   "sigils": {
     "ritual_ZN20QStyleHintReturnMaskC1Ev": ["address"],
-    "ritual_ZN20QStyleHintReturnMaskD1Ev": ["nothing", "address"]
+    "ritual_ZN20QStyleHintReturnMaskD1Ev": ["nothing", "address"],
+    "ritual_ZN20QStyleHintReturnMaskC1ERKS_": ["address", "address"],
+    "ritual_get_20QStyleHintReturnMask6region": ["address", "address"],
+    "ritual_set_20QStyleHintReturnMask6region": [
+      "nothing", "address", "address"
+    ]
   }
 }

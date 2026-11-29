@@ -43,6 +43,9 @@
     ],
     "ritual_take_QDeclarativePolygonMapItemPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_33QDeclarativePolygonMapItemPrivate6m_poly": [
+      "address", "address"
     ]
   }
 }

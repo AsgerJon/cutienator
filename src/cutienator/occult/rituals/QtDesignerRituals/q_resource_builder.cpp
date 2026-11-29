@@ -251,3 +251,14 @@ bool ritual_own_ZNK16QResourceBuilder14isResourceTypeERK8QVariant(
     const QVariant *value) {
   return self->QResourceBuilder::isResourceType(*value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QResourceBuilder::QResourceBuilder(const QResourceBuilder &other)
+extern "C" Q_DECL_EXPORT
+QResourceBuilder *ritual_ZN16QResourceBuilderC1ERKS_(
+    const QResourceBuilder *other) {
+  return new CuteQResourceBuilder(*other);
+}

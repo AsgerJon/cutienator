@@ -49,3 +49,49 @@ bool ritual_ZNK3QV419ExecutableAllocator12ChunkOfPages8containsEPNS0_10Allocatio
     QV4::ExecutableAllocator::Allocation *alloc) {
   return self->contains(alloc);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::ExecutableAllocator::ChunkOfPages::ChunkOfPages(const
+//      QV4::ExecutableAllocator::ChunkOfPages &other)
+extern "C" Q_DECL_EXPORT
+QV4::ExecutableAllocator::ChunkOfPages *ritual_ZN3QV419ExecutableAllocator12ChunkOfPagesC1ERKS1_(
+    const QV4::ExecutableAllocator::ChunkOfPages *other) {
+  return new QV4::ExecutableAllocator::ChunkOfPages(*other);
+}
+
+//  reads the data member WTF::PageAllocation *
+//      QV4::ExecutableAllocator::ChunkOfPages::pages
+extern "C" Q_DECL_EXPORT
+WTF::PageAllocation *ritual_get_3QV419ExecutableAllocator12ChunkOfPages5pages(
+    QV4::ExecutableAllocator::ChunkOfPages *self) {
+  return self->pages;
+}
+
+//  writes the data member WTF::PageAllocation *
+//      QV4::ExecutableAllocator::ChunkOfPages::pages
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV419ExecutableAllocator12ChunkOfPages5pages(
+    QV4::ExecutableAllocator::ChunkOfPages *self,
+    WTF::PageAllocation *value) {
+  self->pages = value;
+}
+
+//  reads the data member Allocation *
+//      QV4::ExecutableAllocator::ChunkOfPages::firstAllocation
+extern "C" Q_DECL_EXPORT
+QV4::ExecutableAllocator::Allocation *ritual_get_3QV419ExecutableAllocator12ChunkOfPages15firstAllocation(
+    QV4::ExecutableAllocator::ChunkOfPages *self) {
+  return self->firstAllocation;
+}
+
+//  writes the data member Allocation *
+//      QV4::ExecutableAllocator::ChunkOfPages::firstAllocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV419ExecutableAllocator12ChunkOfPages15firstAllocation(
+    QV4::ExecutableAllocator::ChunkOfPages *self,
+    QV4::ExecutableAllocator::Allocation *value) {
+  self->firstAllocation = value;
+}

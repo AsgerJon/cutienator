@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +45,9 @@ class JSCallData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::JSCallData that has a ritual and that Python
   can call so far, 1 name in all: 'callData'. It can be made from Python, in
-  2 ways; see '__init__'.
+  3 ways; see '__init__'. The data members of Qt's QV4::JSCallData that
+  Python can read are attributes, 3 in all: 'thisObject', 'args', 'argc'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +97,46 @@ class JSCallData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::JSCallData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  thisObject = Field()
+  args = Field()
+  argc = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @thisObject.GET
+  def _getThisObject(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'const QV4::Value * QV4::JSCallData::thisObject'.
+    """
+    #  reads the data member const Value * QV4::JSCallData::thisObject
+    address = self.uglySide.call('ritual_get_3QV410JSCallData10thisObject')
+    return QV4.Value._cuteAt(address)
+
+  @args.GET
+  def _getArgs(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'const QV4::Value * QV4::JSCallData::args'.
+    """
+    #  reads the data member const Value * QV4::JSCallData::args
+    address = self.uglySide.call('ritual_get_3QV410JSCallData4args')
+    return QV4.Value._cuteAt(address)
+
+  @argc.GET
+  def _getArgc(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::JSCallData::argc'.
+    """
+    #  reads the data member const int QV4::JSCallData::argc
+    return self.uglySide.call('ritual_get_3QV410JSCallData4argc')
 
   @overload(WAIT['QV4.Scope'])
   @overload(WAIT['QV4.Scope'], WAIT['QV4.FunctionObject'])
@@ -144,6 +183,32 @@ class JSCallData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @thisObject.SET
+  def _setThisObject(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'const QV4::Value * QV4::JSCallData::thisObject'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('thisObject', value, QV4.Value, NoneType)
+    #  writes the data member const Value * QV4::JSCallData::thisObject
+    self.uglySide.call(
+        'ritual_set_3QV410JSCallData10thisObject', self._addressOf(value),
+    )
+
+  @args.SET
+  def _setArgs(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'const QV4::Value * QV4::JSCallData::args'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('args', value, QV4.Value, NoneType)
+    #  writes the data member const Value * QV4::JSCallData::args
+    self.uglySide.call(
+        'ritual_set_3QV410JSCallData4args', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,6 +216,18 @@ class JSCallData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> JSCallData:
+    """
+    Gives a new QV4::JSCallData made by Qt's copy constructor: a C++
+    QV4::JSCallData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return JSCallData(self)
+
+  def __deepcopy__(self, memo: dict) -> JSCallData:
+    """As '__copy__': C++ copies a QV4::JSCallData whole."""
+    return JSCallData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,6 +290,26 @@ class JSCallData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(JSCallData, lambda: Rituals.call(
         'ritual_ZN3QV410JSCallDataC1ERKNS_15JSCallArgumentsE',
         self._valueOf(args),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: JSCallData) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::JSCallData::JSCallData(const
+    QV4::JSCallData &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-jscalldata.html#JSCallData
+
+    Parameters
+    ----------
+
+    other : JSCallData
+      Passed on as a value: Qt reads the C++ QV4::JSCallData, which stays
+      Python's own.
+    """
+    #  QV4::JSCallData::JSCallData(const QV4::JSCallData &other)
+    self._noteCreation(JSCallData, lambda: Rituals.call(
+        'ritual_ZN3QV410JSCallDataC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

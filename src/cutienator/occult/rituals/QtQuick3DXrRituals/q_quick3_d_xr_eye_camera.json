@@ -74,6 +74,40 @@
     ],
     "ritual_own_ZN19QQuick3DXrEyeCamera17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
+    ],
+    "ritual_get_19QQuick3DXrEyeCamera12m_projection": ["address", "address"],
+    "ritual_set_19QQuick3DXrEyeCamera12m_projection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DXrEyeCamera13m_leftTangent": ["float", "address"],
+    "ritual_set_19QQuick3DXrEyeCamera13m_leftTangent": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DXrEyeCamera14m_rightTangent": ["float", "address"],
+    "ritual_set_19QQuick3DXrEyeCamera14m_rightTangent": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DXrEyeCamera11m_upTangent": ["float", "address"],
+    "ritual_set_19QQuick3DXrEyeCamera11m_upTangent": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DXrEyeCamera13m_downTangent": ["float", "address"],
+    "ritual_set_19QQuick3DXrEyeCamera13m_downTangent": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DXrEyeCamera10m_clipNear": ["float", "address"],
+    "ritual_set_19QQuick3DXrEyeCamera10m_clipNear": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DXrEyeCamera9m_clipFar": ["float", "address"],
+    "ritual_set_19QQuick3DXrEyeCamera9m_clipFar": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuick3DXrEyeCamera12m_dirtyFlags": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_19QQuick3DXrEyeCamera12m_dirtyFlags": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

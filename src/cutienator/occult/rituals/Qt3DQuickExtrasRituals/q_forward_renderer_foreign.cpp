@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QForwardRendererForeignD1Ev(QForwardRendererForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QForwardRendererForeign::QForwardRendererForeign()
+extern "C" Q_DECL_EXPORT
+QForwardRendererForeign *ritual_ZN23QForwardRendererForeignC1Ev() {
+  return new QForwardRendererForeign();
+}
+
+//  QForwardRendererForeign::QForwardRendererForeign(const
+//      QForwardRendererForeign &other)
+extern "C" Q_DECL_EXPORT
+QForwardRendererForeign *ritual_ZN23QForwardRendererForeignC1ERKS_(
+    const QForwardRendererForeign *other) {
+  return new QForwardRendererForeign(*other);
+}

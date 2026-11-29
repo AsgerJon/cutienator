@@ -20,6 +20,12 @@
     "ritual_ZNK7DomSize13elementHeightEv": ["int", "address"],
     "ritual_ZN7DomSize16setElementHeightEi": ["nothing", "address", "int"],
     "ritual_ZNK7DomSize16hasElementHeightEv": ["bool", "address"],
-    "ritual_ZN7DomSize18clearElementHeightEv": ["nothing", "address"]
+    "ritual_ZN7DomSize18clearElementHeightEv": ["nothing", "address"],
+    "ritual_get_7DomSize10m_children": ["unsigned int", "address"],
+    "ritual_set_7DomSize10m_children": ["nothing", "address", "unsigned int"],
+    "ritual_get_7DomSize7m_width": ["int", "address"],
+    "ritual_set_7DomSize7m_width": ["nothing", "address", "int"],
+    "ritual_get_7DomSize8m_height": ["int", "address"],
+    "ritual_set_7DomSize8m_height": ["nothing", "address", "int"]
   }
 }

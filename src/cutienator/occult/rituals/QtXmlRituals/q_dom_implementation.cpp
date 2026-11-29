@@ -117,3 +117,30 @@ QDomImplementation *ritual_ZN18QDomImplementationC1EP25QDomImplementationPrivate
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+//  reads the data member QDomImplementationPrivate *
+//      QDomImplementation::impl
+extern "C" Q_DECL_EXPORT
+QDomImplementationPrivate *ritual_get_18QDomImplementation4impl(
+    QDomImplementation *self) {
+  return self->impl;
+}
+
+//  writes the data member QDomImplementationPrivate *
+//      QDomImplementation::impl
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDomImplementation4impl(
+    QDomImplementation *self,
+    QDomImplementationPrivate *value) {
+  self->impl = value;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

@@ -13,3 +13,57 @@ void ritual_ZN24QSSGGlobalRenderNodeData18InstanceTransformsD1Ev(
     QSSGGlobalRenderNodeData::InstanceTransforms *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qmatrix4x4.h>
+
+//  QSSGGlobalRenderNodeData::InstanceTransforms::InstanceTransforms()
+extern "C" Q_DECL_EXPORT
+QSSGGlobalRenderNodeData::InstanceTransforms *ritual_ZN24QSSGGlobalRenderNodeData18InstanceTransformsC1Ev() {
+  return new QSSGGlobalRenderNodeData::InstanceTransforms();
+}
+
+//  QSSGGlobalRenderNodeData::InstanceTransforms::InstanceTransforms(const
+//      QSSGGlobalRenderNodeData::InstanceTransforms &other)
+extern "C" Q_DECL_EXPORT
+QSSGGlobalRenderNodeData::InstanceTransforms *ritual_ZN24QSSGGlobalRenderNodeData18InstanceTransformsC1ERKS0_(
+    const QSSGGlobalRenderNodeData::InstanceTransforms *other) {
+  return new QSSGGlobalRenderNodeData::InstanceTransforms(*other);
+}
+
+//  reads the data member QMatrix4x4
+//      QSSGGlobalRenderNodeData::InstanceTransforms::local
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_24QSSGGlobalRenderNodeData18InstanceTransforms5local(
+    QSSGGlobalRenderNodeData::InstanceTransforms *self) {
+  return &self->local;
+}
+
+//  writes the data member QMatrix4x4
+//      QSSGGlobalRenderNodeData::InstanceTransforms::local
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGGlobalRenderNodeData18InstanceTransforms5local(
+    QSSGGlobalRenderNodeData::InstanceTransforms *self,
+    const QMatrix4x4 *value) {
+  self->local = *value;
+}
+
+//  reads the data member QMatrix4x4
+//      QSSGGlobalRenderNodeData::InstanceTransforms::global
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_24QSSGGlobalRenderNodeData18InstanceTransforms6global(
+    QSSGGlobalRenderNodeData::InstanceTransforms *self) {
+  return &self->global;
+}
+
+//  writes the data member QMatrix4x4
+//      QSSGGlobalRenderNodeData::InstanceTransforms::global
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGGlobalRenderNodeData18InstanceTransforms6global(
+    QSSGGlobalRenderNodeData::InstanceTransforms *self,
+    const QMatrix4x4 *value) {
+  self->global = *value;
+}

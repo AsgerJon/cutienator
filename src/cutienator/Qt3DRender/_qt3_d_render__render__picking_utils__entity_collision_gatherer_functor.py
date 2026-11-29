@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import WAIT
+from ..occult import Rituals
 from . import Qt3DRender
 
 
@@ -44,9 +48,8 @@ class EntityCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractColl
   -----------
 
   No function of Qt's
-  Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor yet. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,9 +128,71 @@ class EntityCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractColl
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> EntityCollisionGathererFunctor:
+    """
+    Gives a new
+    Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor made by
+    Qt's copy constructor: a C++
+    Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor of its
+    own, which Python owns, holding what this one holds.
+    """
+    return EntityCollisionGathererFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> EntityCollisionGathererFunctor:
+    """As '__copy__': C++ copies a Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor whole."""
+    return EntityCollisionGathererFunctor(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor::
+    EntityCollisionGathererFunctor()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-pickingutils-entitycollisiongathererfunctor.html
+    """
+    #  Qt3DRender::Render::PickingUtils::
+    #      EntityCollisionGathererFunctor::EntityCollisionGathererFunctor()
+    self._noteCreation(EntityCollisionGathererFunctor, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render12PickingUtils30EntityCollisionGathere'
+        'rFunctorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: EntityCollisionGathererFunctor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor::
+    EntityCollisionGathererFunctor(const
+    Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-pickingutils-entitycollisiongathererfunctor.html
+
+    Parameters
+    ----------
+
+    other : EntityCollisionGathererFunctor
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor, which
+      stays Python's own.
+    """
+    #  Qt3DRender::Render::PickingUtils::
+    #      EntityCollisionGathererFunctor::EntityCollisionGathererFunctor(
+    #      const
+    #      Qt3DRender::Render::PickingUtils::EntityCollisionGathererFunctor
+    #      &other)
+    self._noteCreation(EntityCollisionGathererFunctor, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render12PickingUtils30EntityCollisionGathere'
+        'rFunctorC1ERKS2_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

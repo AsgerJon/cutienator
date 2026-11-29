@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -60,7 +62,10 @@ class QQuick3DWindowAttachment(QObject):
   'registerSceneManager', 'unregisterSceneManager', 'queueForCleanup',
   'releaseCachedResources', 'renderContextInterfaceChanged',
   'onReleaseCachedResources', 'onInvalidated'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QQuick3DWindowAttachment
+  that Python can read are attributes, 5 in all: 'm_rootNode',
+  'sceneManagers', 'sceneManagerCleanupQueue', 'pendingResourceCleanupQueue',
+  'pendingLayerCleanupQueue'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -188,12 +193,103 @@ class QQuick3DWindowAttachment(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DWindowAttachment, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rootNode = Field()
+  sceneManagers = Field()
+  sceneManagerCleanupQueue = Field()
+  pendingResourceCleanupQueue = Field()
+  pendingLayerCleanupQueue = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rootNode.GET
+  def _getM_rootNode(self) -> Optional[QSSGRenderRoot]:
+    """
+    Reads Qt's data member 'QSSGRenderRoot *
+    QQuick3DWindowAttachment::m_rootNode'.
+    """
+    #  reads the data member QSSGRenderRoot *
+    #      QQuick3DWindowAttachment::m_rootNode
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DWindowAttachment10m_rootNode',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGRenderRoot
+    return QSSGRenderRoot._cuteAt(address)
+
+  @sceneManagers.GET
+  def _getSceneManagers(self) -> QList[QQuick3DSceneManager]:
+    """
+    Reads Qt's data member 'QList<QQuick3DSceneManager *>
+    QQuick3DWindowAttachment::sceneManagers' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DWindowAttachment. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DSceneManager *>
+    #      QQuick3DWindowAttachment::sceneManagers
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DWindowAttachment13sceneManagers',
+    )
+    from . import QQuick3DSceneManager
+    return QList[QQuick3DSceneManager]._cuteInside(address, self)
+
+  @sceneManagerCleanupQueue.GET
+  def _getSceneManagerCleanupQueue(self) -> QList[QQuick3DSceneManager]:
+    """
+    Reads Qt's data member 'QList<QQuick3DSceneManager *>
+    QQuick3DWindowAttachment::sceneManagerCleanupQueue' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DWindowAttachment. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QQuick3DSceneManager *>
+    #      QQuick3DWindowAttachment::sceneManagerCleanupQueue
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DWindowAttachment24sceneManagerCleanupQueue',
+    )
+    from . import QQuick3DSceneManager
+    return QList[QQuick3DSceneManager]._cuteInside(address, self)
+
+  @pendingResourceCleanupQueue.GET
+  def _getPendingResourceCleanupQueue(self) -> QList[QSSGRenderGraphObject]:
+    """
+    Reads Qt's data member 'QList<QSSGRenderGraphObject *>
+    QQuick3DWindowAttachment::pendingResourceCleanupQueue' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DWindowAttachment. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QSSGRenderGraphObject *>
+    #      QQuick3DWindowAttachment::pendingResourceCleanupQueue
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DWindowAttachment27pendingResourceCleanupQueue',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+    return QList[QSSGRenderGraphObject]._cuteInside(address, self)
+
+  @pendingLayerCleanupQueue.GET
+  def _getPendingLayerCleanupQueue(self) -> QList[QSSGRenderLayer]:
+    """
+    Reads Qt's data member 'QList<QSSGRenderLayer *>
+    QQuick3DWindowAttachment::pendingLayerCleanupQueue' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DWindowAttachment. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QSSGRenderLayer *>
+    #      QQuick3DWindowAttachment::pendingLayerCleanupQueue
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DWindowAttachment24pendingLayerCleanupQueue',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGRenderLayer
+    return QList[QSSGRenderLayer]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -262,6 +358,112 @@ class QQuick3DWindowAttachment(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rootNode.SET
+  def _setM_rootNode(self, value: QSSGRenderRoot) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderRoot *
+    QQuick3DWindowAttachment::m_rootNode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGRenderRoot
+    if not isinstance(value, (QSSGRenderRoot, NoneType)):
+      raise TypeException('m_rootNode', value, QSSGRenderRoot, NoneType)
+    #  writes the data member QSSGRenderRoot *
+    #      QQuick3DWindowAttachment::m_rootNode
+    self.uglySide.call(
+        'ritual_set_24QQuick3DWindowAttachment10m_rootNode',
+        self._addressOf(value),
+    )
+
+  @sceneManagers.SET
+  def _setSceneManagers(self, value: QList[QQuick3DSceneManager]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DSceneManager *>
+    QQuick3DWindowAttachment::sceneManagers'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DSceneManager
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DSceneManager](value)
+    if not isinstance(value, QList[QQuick3DSceneManager]):
+      raise TypeException(
+          'sceneManagers', value, QList[QQuick3DSceneManager])
+    #  writes the data member QList<QQuick3DSceneManager *>
+    #      QQuick3DWindowAttachment::sceneManagers
+    self.uglySide.call(
+        'ritual_set_24QQuick3DWindowAttachment13sceneManagers',
+        self._valueOf(value),
+    )
+
+  @sceneManagerCleanupQueue.SET
+  def _setSceneManagerCleanupQueue(
+      self,
+      value: QList[QQuick3DSceneManager],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DSceneManager *>
+    QQuick3DWindowAttachment::sceneManagerCleanupQueue'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DSceneManager
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DSceneManager](value)
+    if not isinstance(value, QList[QQuick3DSceneManager]):
+      raise TypeException(
+          'sceneManagerCleanupQueue', value, QList[QQuick3DSceneManager])
+    #  writes the data member QList<QQuick3DSceneManager *>
+    #      QQuick3DWindowAttachment::sceneManagerCleanupQueue
+    self.uglySide.call(
+        'ritual_set_24QQuick3DWindowAttachment24sceneManagerCleanupQueue',
+        self._valueOf(value),
+    )
+
+  @pendingResourceCleanupQueue.SET
+  def _setPendingResourceCleanupQueue(
+      self,
+      value: QList[QSSGRenderGraphObject],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QSSGRenderGraphObject *>
+    QQuick3DWindowAttachment::pendingResourceCleanupQueue'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderGraphObject](value)
+    if not isinstance(value, QList[QSSGRenderGraphObject]):
+      raise TypeException(
+          'pendingResourceCleanupQueue', value, QList[QSSGRenderGraphObject])
+    #  writes the data member QList<QSSGRenderGraphObject *>
+    #      QQuick3DWindowAttachment::pendingResourceCleanupQueue
+    self.uglySide.call(
+        'ritual_set_24QQuick3DWindowAttachment27pendingResourceCleanupQueue',
+        self._valueOf(value),
+    )
+
+  @pendingLayerCleanupQueue.SET
+  def _setPendingLayerCleanupQueue(
+      self,
+      value: QList[QSSGRenderLayer],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QSSGRenderLayer *>
+    QQuick3DWindowAttachment::pendingLayerCleanupQueue'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGRenderLayer
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderLayer](value)
+    if not isinstance(value, QList[QSSGRenderLayer]):
+      raise TypeException(
+          'pendingLayerCleanupQueue', value, QList[QSSGRenderLayer])
+    #  writes the data member QList<QSSGRenderLayer *>
+    #      QQuick3DWindowAttachment::pendingLayerCleanupQueue
+    self.uglySide.call(
+        'ritual_set_24QQuick3DWindowAttachment24pendingLayerCleanupQueue',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

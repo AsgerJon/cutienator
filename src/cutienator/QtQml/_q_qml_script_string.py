@@ -212,6 +212,18 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlScriptString:
+    """
+    Gives a new QQmlScriptString made by Qt's copy constructor: a C++
+    QQmlScriptString of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlScriptString(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlScriptString:
+    """As '__copy__': C++ copies a QQmlScriptString whole."""
+    return QQmlScriptString(self)
+
   @overload(THIS)
   def __eq__(self, other: QQmlScriptString) -> bool:
     """

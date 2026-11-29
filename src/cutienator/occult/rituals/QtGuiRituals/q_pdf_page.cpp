@@ -97,3 +97,101 @@ void ritual_ZN8QPdfPageD1Ev(QPdfPage *self) {
 }
 
 #endif  // !defined(QT_NO_PDF)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_PDF)
+#include <QtCore/qsize.h>
+#include <QtCore/qlist.h>
+
+//  QPdfPage::QPdfPage(const QPdfPage &other)
+extern "C" Q_DECL_EXPORT
+QPdfPage *ritual_ZN8QPdfPageC1ERKS_(const QPdfPage *other) {
+  return new QPdfPage(*other);
+}
+
+//  reads the data member QList<uint> QPdfPage::images
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_8QPdfPage6images(QPdfPage *self) {
+  return &self->images;
+}
+
+//  writes the data member QList<uint> QPdfPage::images
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QPdfPage6images(
+    QPdfPage *self,
+    const QList<unsigned int> *value) {
+  self->images = *value;
+}
+
+//  reads the data member QList<uint> QPdfPage::graphicStates
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_8QPdfPage13graphicStates(QPdfPage *self) {
+  return &self->graphicStates;
+}
+
+//  writes the data member QList<uint> QPdfPage::graphicStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QPdfPage13graphicStates(
+    QPdfPage *self,
+    const QList<unsigned int> *value) {
+  self->graphicStates = *value;
+}
+
+//  reads the data member QList<uint> QPdfPage::patterns
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_8QPdfPage8patterns(QPdfPage *self) {
+  return &self->patterns;
+}
+
+//  writes the data member QList<uint> QPdfPage::patterns
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QPdfPage8patterns(
+    QPdfPage *self,
+    const QList<unsigned int> *value) {
+  self->patterns = *value;
+}
+
+//  reads the data member QList<uint> QPdfPage::fonts
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_8QPdfPage5fonts(QPdfPage *self) {
+  return &self->fonts;
+}
+
+//  writes the data member QList<uint> QPdfPage::fonts
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QPdfPage5fonts(
+    QPdfPage *self,
+    const QList<unsigned int> *value) {
+  self->fonts = *value;
+}
+
+//  reads the data member QList<uint> QPdfPage::annotations
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_8QPdfPage11annotations(QPdfPage *self) {
+  return &self->annotations;
+}
+
+//  writes the data member QList<uint> QPdfPage::annotations
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QPdfPage11annotations(
+    QPdfPage *self,
+    const QList<unsigned int> *value) {
+  self->annotations = *value;
+}
+
+//  reads the data member QSize QPdfPage::pageSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_8QPdfPage8pageSize(QPdfPage *self) {
+  return &self->pageSize;
+}
+
+//  writes the data member QSize QPdfPage::pageSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QPdfPage8pageSize(QPdfPage *self, const QSize *value) {
+  self->pageSize = *value;
+}
+
+#endif  // !defined(QT_NO_PDF)

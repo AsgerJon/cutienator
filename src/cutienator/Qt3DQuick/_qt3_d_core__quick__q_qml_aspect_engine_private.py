@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -24,6 +26,10 @@ from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlAspectEnginePrivate(QObjectPrivate):
@@ -42,6 +48,9 @@ class QQmlAspectEnginePrivate(QObjectPrivate):
   Every function of Qt's Qt3DCore::Quick::QQmlAspectEnginePrivate that has a
   ritual and that Python can call so far, 2 names in all: 'q_func',
   '_q_continueExecute'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DCore::Quick::QQmlAspectEnginePrivate that
+  Python can read are attributes, 1 in all: 'm_component'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +90,13 @@ class QQmlAspectEnginePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::Quick::QQmlAspectEnginePrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_component = Field()
 
   #  Virtual Variables
 
@@ -88,9 +104,40 @@ class QQmlAspectEnginePrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_component.GET
+  def _getM_component(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    Qt3DCore::Quick::QQmlAspectEnginePrivate::m_component'.
+    """
+    #  reads the data member QQmlComponent *
+    #      Qt3DCore::Quick::QQmlAspectEnginePrivate::m_component
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Quick23QQmlAspectEnginePrivate11m_component',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_component.SET
+  def _setM_component(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    Qt3DCore::Quick::QQmlAspectEnginePrivate::m_component'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('m_component', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      Qt3DCore::Quick::QQmlAspectEnginePrivate::m_component
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Quick23QQmlAspectEnginePrivate11m_component',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN3QV44Moth5Instr18instr_GetExceptionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Moth5Instr18instr_GetExceptionC1Ev": ["address"],
+    "ritual_ZN3QV44Moth5Instr18instr_GetExceptionC1ERKS2_": [
+      "address", "address"
     ]
   }
 }

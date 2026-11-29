@@ -15,21 +15,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+from . import QAbstract3DInputHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-  from . import QAbstract3DInputHandler
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QAbstract3DInputHandler = WAIT['QAbstract3DInputHandler']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,7 +47,11 @@ class QAbstract3DInputHandlerPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QAbstract3DInputHandlerPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QAbstract3DInputHandlerPrivate that Python can read are attributes, 7 in
+  all: 'q_ptr', 'm_prevDistance', 'm_previousInputPos', 'm_inputView',
+  'm_inputPosition', 'm_scene', 'm_isDefaultHandler'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,6 +118,18 @@ class QAbstract3DInputHandlerPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstract3DInputHandlerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_prevDistance = Field()
+  m_previousInputPos = Field()
+  m_inputView = Field()
+  m_inputPosition = Field()
+  m_scene = Field()
+  m_isDefaultHandler = Field()
 
   #  Virtual Variables
 
@@ -124,9 +137,224 @@ class QAbstract3DInputHandlerPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QAbstract3DInputHandler]:
+    """
+    Reads Qt's data member 'QAbstract3DInputHandler *
+    QAbstract3DInputHandlerPrivate::q_ptr'.
+    """
+    #  reads the data member QAbstract3DInputHandler *
+    #      QAbstract3DInputHandlerPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_30QAbstract3DInputHandlerPrivate5q_ptr',
+    )
+    return QAbstract3DInputHandler._cuteAt(address)
+
+  @m_prevDistance.GET
+  def _getM_prevDistance(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QAbstract3DInputHandlerPrivate::m_prevDistance'.
+    """
+    #  reads the data member int
+    #      QAbstract3DInputHandlerPrivate::m_prevDistance
+    return self.uglySide.call(
+        'ritual_get_30QAbstract3DInputHandlerPrivate14m_prevDistance',
+    )
+
+  @m_previousInputPos.GET
+  def _getM_previousInputPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    QAbstract3DInputHandlerPrivate::m_previousInputPos' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QAbstract3DInputHandlerPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QPoint
+    #      QAbstract3DInputHandlerPrivate::m_previousInputPos
+    address = self.uglySide.call(
+        'ritual_get_30QAbstract3DInputHandlerPrivate18m_previousInputPos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_inputView.GET
+  def _getM_inputView(self) -> QAbstract3DInputHandler.InputView:
+    """
+    Reads Qt's data member 'QAbstract3DInputHandler::InputView
+    QAbstract3DInputHandlerPrivate::m_inputView'.
+    """
+    #  reads the data member QAbstract3DInputHandler::InputView
+    #      QAbstract3DInputHandlerPrivate::m_inputView
+    return QAbstract3DInputHandler.InputView(self.uglySide.call(
+        'ritual_get_30QAbstract3DInputHandlerPrivate11m_inputView',
+    ))
+
+  @m_inputPosition.GET
+  def _getM_inputPosition(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    QAbstract3DInputHandlerPrivate::m_inputPosition' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstract3DInputHandlerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint
+    #      QAbstract3DInputHandlerPrivate::m_inputPosition
+    address = self.uglySide.call(
+        'ritual_get_30QAbstract3DInputHandlerPrivate15m_inputPosition',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_scene.GET
+  def _getM_scene(self) -> Optional[Q3DScene]:
+    """
+    Reads Qt's data member 'Q3DScene *
+    QAbstract3DInputHandlerPrivate::m_scene'.
+    """
+    #  reads the data member Q3DScene *
+    #      QAbstract3DInputHandlerPrivate::m_scene
+    address = self.uglySide.call(
+        'ritual_get_30QAbstract3DInputHandlerPrivate7m_scene',
+    )
+    from . import Q3DScene
+    return Q3DScene._cuteAt(address)
+
+  @m_isDefaultHandler.GET
+  def _getM_isDefaultHandler(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstract3DInputHandlerPrivate::m_isDefaultHandler'.
+    """
+    #  reads the data member bool
+    #      QAbstract3DInputHandlerPrivate::m_isDefaultHandler
+    return self.uglySide.call(
+        'ritual_get_30QAbstract3DInputHandlerPrivate18m_isDefaultHandler',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QAbstract3DInputHandler) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DInputHandler *
+    QAbstract3DInputHandlerPrivate::q_ptr'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QAbstract3DInputHandler, NoneType)):
+      raise TypeException('q_ptr', value, QAbstract3DInputHandler, NoneType)
+    #  writes the data member QAbstract3DInputHandler *
+    #      QAbstract3DInputHandlerPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_30QAbstract3DInputHandlerPrivate5q_ptr',
+        self._addressOf(value),
+    )
+
+  @m_prevDistance.SET
+  def _setM_prevDistance(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAbstract3DInputHandlerPrivate::m_prevDistance'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_prevDistance', value, int)
+    #  writes the data member int
+    #      QAbstract3DInputHandlerPrivate::m_prevDistance
+    self.uglySide.call(
+        'ritual_set_30QAbstract3DInputHandlerPrivate14m_prevDistance', value,
+    )
+
+  @m_previousInputPos.SET
+  def _setM_previousInputPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QAbstract3DInputHandlerPrivate::m_previousInputPos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_previousInputPos', value, QPoint)
+    #  writes the data member QPoint
+    #      QAbstract3DInputHandlerPrivate::m_previousInputPos
+    self.uglySide.call(
+        'ritual_set_30QAbstract3DInputHandlerPrivate18m_previousInputPos',
+        self._valueOf(value),
+    )
+
+  @m_inputView.SET
+  def _setM_inputView(
+      self,
+      value: QAbstract3DInputHandler.InputView,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DInputHandler::InputView
+    QAbstract3DInputHandlerPrivate::m_inputView'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstract3DInputHandler.InputView):
+      raise TypeException(
+          'm_inputView', value, QAbstract3DInputHandler.InputView)
+    #  writes the data member QAbstract3DInputHandler::InputView
+    #      QAbstract3DInputHandlerPrivate::m_inputView
+    self.uglySide.call(
+        'ritual_set_30QAbstract3DInputHandlerPrivate11m_inputView',
+        value.value,
+    )
+
+  @m_inputPosition.SET
+  def _setM_inputPosition(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QAbstract3DInputHandlerPrivate::m_inputPosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_inputPosition', value, QPoint)
+    #  writes the data member QPoint
+    #      QAbstract3DInputHandlerPrivate::m_inputPosition
+    self.uglySide.call(
+        'ritual_set_30QAbstract3DInputHandlerPrivate15m_inputPosition',
+        self._valueOf(value),
+    )
+
+  @m_scene.SET
+  def _setM_scene(self, value: Q3DScene) -> None:
+    """
+    Writes Qt's data member 'Q3DScene *
+    QAbstract3DInputHandlerPrivate::m_scene'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import Q3DScene
+    if not isinstance(value, (Q3DScene, NoneType)):
+      raise TypeException('m_scene', value, Q3DScene, NoneType)
+    #  writes the data member Q3DScene *
+    #      QAbstract3DInputHandlerPrivate::m_scene
+    self.uglySide.call(
+        'ritual_set_30QAbstract3DInputHandlerPrivate7m_scene',
+        self._addressOf(value),
+    )
+
+  @m_isDefaultHandler.SET
+  def _setM_isDefaultHandler(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstract3DInputHandlerPrivate::m_isDefaultHandler'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isDefaultHandler', value, bool)
+    #  writes the data member bool
+    #      QAbstract3DInputHandlerPrivate::m_isDefaultHandler
+    self.uglySide.call(
+        'ritual_set_30QAbstract3DInputHandlerPrivate18m_isDefaultHandler',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,6 +363,18 @@ class QAbstract3DInputHandlerPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QAbstract3DInputHandlerPrivate:
+    """
+    Gives a new QAbstract3DInputHandlerPrivate made by Qt's copy constructor:
+    a C++ QAbstract3DInputHandlerPrivate of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QAbstract3DInputHandlerPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QAbstract3DInputHandlerPrivate:
+    """As '__copy__': C++ copies a QAbstract3DInputHandlerPrivate whole."""
+    return QAbstract3DInputHandlerPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +404,31 @@ class QAbstract3DInputHandlerPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN30QAbstract3DInputHandlerPrivateC1EP23QAbstract3DInputHan'
         'dler',
         self._addressOf(q),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAbstract3DInputHandlerPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstract3DInputHandlerPrivate::QAbstract3DInputHandlerPrivate(const
+    QAbstract3DInputHandlerPrivate &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstract3dinputhandlerprivate.html
+
+    Parameters
+    ----------
+
+    other : QAbstract3DInputHandlerPrivate
+      Passed on as a value: Qt reads the C++ QAbstract3DInputHandlerPrivate,
+      which stays Python's own.
+    """
+    #  QAbstract3DInputHandlerPrivate::QAbstract3DInputHandlerPrivate(const
+    #      QAbstract3DInputHandlerPrivate &other)
+    self._noteCreation(QAbstract3DInputHandlerPrivate, lambda: Rituals.call(
+        'ritual_ZN30QAbstract3DInputHandlerPrivateC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QRhiSampler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -34,6 +37,14 @@ class QMetalSampler(QRhiSampler):
   Every function of Qt's QMetalSampler that has a ritual and that Python can
   call so far, 2 names in all: 'destroy', 'create'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QMetalSampler that Python can read are attributes,
+  2 in all: 'generation', 'lastActiveFrameSlot'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member QMetalSamplerData * QMetalSampler::d': gives
+    'QMetalSamplerData', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -79,6 +90,13 @@ class QMetalSampler(QRhiSampler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetalSampler, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  generation = Field()
+  lastActiveFrameSlot = Field()
 
   #  Virtual Variables
 
@@ -86,9 +104,51 @@ class QMetalSampler(QRhiSampler):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @generation.GET
+  def _getGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint QMetalSampler::generation'.
+    """
+    #  reads the data member uint QMetalSampler::generation
+    return self.uglySide.call('ritual_get_13QMetalSampler10generation')
+
+  @lastActiveFrameSlot.GET
+  def _getLastActiveFrameSlot(self) -> int:
+    """
+    Reads Qt's data member 'int QMetalSampler::lastActiveFrameSlot'.
+    """
+    #  reads the data member int QMetalSampler::lastActiveFrameSlot
+    return self.uglySide.call(
+        'ritual_get_13QMetalSampler19lastActiveFrameSlot',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @generation.SET
+  def _setGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QMetalSampler::generation'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('generation', value, int)
+    #  writes the data member uint QMetalSampler::generation
+    self.uglySide.call('ritual_set_13QMetalSampler10generation', value)
+
+  @lastActiveFrameSlot.SET
+  def _setLastActiveFrameSlot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetalSampler::lastActiveFrameSlot'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastActiveFrameSlot', value, int)
+    #  writes the data member int QMetalSampler::lastActiveFrameSlot
+    self.uglySide.call(
+        'ritual_set_13QMetalSampler19lastActiveFrameSlot', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

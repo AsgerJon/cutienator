@@ -49,6 +49,18 @@
     ],
     "ritual_own_ZNK26QParallelAnimationGroupJob14debugAnimationE6QDebug": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_26QParallelAnimationGroupJob14m_previousLoop": [
+      "int", "address"
+    ],
+    "ritual_set_26QParallelAnimationGroupJob14m_previousLoop": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QParallelAnimationGroupJob21m_previousCurrentTime": [
+      "int", "address"
+    ],
+    "ritual_set_26QParallelAnimationGroupJob21m_previousCurrentTime": [
+      "nothing", "address", "int"
     ]
   }
 }

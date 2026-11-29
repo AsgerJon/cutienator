@@ -791,3 +791,67 @@ QRectF *ritual_own_ZNK32QGraphicsItemEffectSourcePrivate12boundingRectEN2Qt16Coo
 #endif  // QT_CONFIG(graphicseffect)
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicseffect)
+#include <QtGui/qtransform.h>
+
+//  reads the data member QGraphicsItem *
+//      QGraphicsItemEffectSourcePrivate::item
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_get_32QGraphicsItemEffectSourcePrivate4item(
+    QGraphicsItemEffectSourcePrivate *self) {
+  return self->item;
+}
+
+//  writes the data member QGraphicsItem *
+//      QGraphicsItemEffectSourcePrivate::item
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QGraphicsItemEffectSourcePrivate4item(
+    QGraphicsItemEffectSourcePrivate *self,
+    QGraphicsItem *value) {
+  self->item = value;
+}
+
+//  reads the data member QGraphicsItemPaintInfo *
+//      QGraphicsItemEffectSourcePrivate::info
+extern "C" Q_DECL_EXPORT
+QGraphicsItemPaintInfo *ritual_get_32QGraphicsItemEffectSourcePrivate4info(
+    QGraphicsItemEffectSourcePrivate *self) {
+  return self->info;
+}
+
+//  writes the data member QGraphicsItemPaintInfo *
+//      QGraphicsItemEffectSourcePrivate::info
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QGraphicsItemEffectSourcePrivate4info(
+    QGraphicsItemEffectSourcePrivate *self,
+    QGraphicsItemPaintInfo *value) {
+  self->info = value;
+}
+
+//  reads the data member QTransform
+//      QGraphicsItemEffectSourcePrivate::lastEffectTransform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_32QGraphicsItemEffectSourcePrivate19lastEffectTransform(
+    QGraphicsItemEffectSourcePrivate *self) {
+  return &self->lastEffectTransform;
+}
+
+//  writes the data member QTransform
+//      QGraphicsItemEffectSourcePrivate::lastEffectTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QGraphicsItemEffectSourcePrivate19lastEffectTransform(
+    QGraphicsItemEffectSourcePrivate *self,
+    const QTransform *value) {
+  self->lastEffectTransform = *value;
+}
+
+#endif  // QT_CONFIG(graphicseffect)
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

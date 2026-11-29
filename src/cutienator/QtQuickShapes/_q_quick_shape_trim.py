@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QQuickShapeTrim(QObject):
   Every function of Qt's QQuickShapeTrim that has a ritual and that Python
   can call so far, 11 names in all: 'metaObject', 'tr', 'start', 'setStart',
   'end', 'setEnd', 'offset', 'setOffset', 'startChanged', 'endChanged',
-  'offsetChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'offsetChanged'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickShapeTrim that Python can read are attributes, 3
+  in all: 'm_start', 'm_end', 'm_offset'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,12 +147,44 @@ class QQuickShapeTrim(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeTrim, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_start = Field()
+  m_end = Field()
+  m_offset = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_start.GET
+  def _getM_start(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickShapeTrim::m_start'.
+    """
+    #  reads the data member qreal QQuickShapeTrim::m_start
+    return self.uglySide.call('ritual_get_15QQuickShapeTrim7m_start')
+
+  @m_end.GET
+  def _getM_end(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickShapeTrim::m_end'.
+    """
+    #  reads the data member qreal QQuickShapeTrim::m_end
+    return self.uglySide.call('ritual_get_15QQuickShapeTrim5m_end')
+
+  @m_offset.GET
+  def _getM_offset(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickShapeTrim::m_offset'.
+    """
+    #  reads the data member qreal QQuickShapeTrim::m_offset
+    return self.uglySide.call('ritual_get_15QQuickShapeTrim8m_offset')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -198,6 +234,39 @@ class QQuickShapeTrim(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_start.SET
+  def _setM_start(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickShapeTrim::m_start'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_start', value, int, float)
+    #  writes the data member qreal QQuickShapeTrim::m_start
+    self.uglySide.call('ritual_set_15QQuickShapeTrim7m_start', value)
+
+  @m_end.SET
+  def _setM_end(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickShapeTrim::m_end'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_end', value, int, float)
+    #  writes the data member qreal QQuickShapeTrim::m_end
+    self.uglySide.call('ritual_set_15QQuickShapeTrim5m_end', value)
+
+  @m_offset.SET
+  def _setM_offset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickShapeTrim::m_offset'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_offset', value, int, float)
+    #  writes the data member qreal QQuickShapeTrim::m_offset
+    self.uglySide.call('ritual_set_15QQuickShapeTrim8m_offset', value)
 
   @overload(float)
   def setStart(self, t: float) -> None:

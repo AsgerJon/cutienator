@@ -640,3 +640,166 @@ void ritual_own_ZN22QSSGStageGeneratorBase20addShaderOutgoingMapEv(
     QSSGStageGeneratorBase *self) {
   self->QSSGStageGeneratorBase::addShaderOutgoingMap();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QSSGStageGeneratorBase::QSSGStageGeneratorBase(const
+//      QSSGStageGeneratorBase &other)
+extern "C" Q_DECL_EXPORT
+QSSGStageGeneratorBase *ritual_ZN22QSSGStageGeneratorBaseC1ERKS_(
+    const QSSGStageGeneratorBase *other) {
+  return new CuteQSSGStageGeneratorBase(*other);
+}
+
+//  reads the data member TStrTableStrMap *
+//      QSSGStageGeneratorBase::m_outgoing
+extern "C" Q_DECL_EXPORT
+QSSGStageGeneratorBase::TStrTableStrMap *ritual_get_22QSSGStageGeneratorBase10m_outgoing(
+    QSSGStageGeneratorBase *self) {
+  return self->m_outgoing;
+}
+
+//  writes the data member TStrTableStrMap *
+//      QSSGStageGeneratorBase::m_outgoing
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase10m_outgoing(
+    QSSGStageGeneratorBase *self,
+    QSSGStageGeneratorBase::TStrTableStrMap *value) {
+  self->m_outgoing = value;
+}
+
+//  reads the data member TStrTableStrMap *
+//      QSSGStageGeneratorBase::m_flatOutgoing
+extern "C" Q_DECL_EXPORT
+QSSGStageGeneratorBase::TStrTableStrMap *ritual_get_22QSSGStageGeneratorBase14m_flatOutgoing(
+    QSSGStageGeneratorBase *self) {
+  return self->m_flatOutgoing;
+}
+
+//  writes the data member TStrTableStrMap *
+//      QSSGStageGeneratorBase::m_flatOutgoing
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase14m_flatOutgoing(
+    QSSGStageGeneratorBase *self,
+    QSSGStageGeneratorBase::TStrTableStrMap *value) {
+  self->m_flatOutgoing = value;
+}
+
+//  reads the data member QList<QByteArray>
+//      QSSGStageGeneratorBase::m_prefixes
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_22QSSGStageGeneratorBase10m_prefixes(
+    QSSGStageGeneratorBase *self) {
+  return &self->m_prefixes;
+}
+
+//  writes the data member QList<QByteArray>
+//      QSSGStageGeneratorBase::m_prefixes
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase10m_prefixes(
+    QSSGStageGeneratorBase *self,
+    const QList<QByteArray> *value) {
+  self->m_prefixes = *value;
+}
+
+//  reads the data member QByteArray QSSGStageGeneratorBase::m_codeBuilder
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_22QSSGStageGeneratorBase13m_codeBuilder(
+    QSSGStageGeneratorBase *self) {
+  return &self->m_codeBuilder;
+}
+
+//  writes the data member QByteArray QSSGStageGeneratorBase::m_codeBuilder
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase13m_codeBuilder(
+    QSSGStageGeneratorBase *self,
+    const QByteArray *value) {
+  self->m_codeBuilder = *value;
+}
+
+//  reads the data member QByteArray QSSGStageGeneratorBase::m_finalBuilder
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_22QSSGStageGeneratorBase14m_finalBuilder(
+    QSSGStageGeneratorBase *self) {
+  return &self->m_finalBuilder;
+}
+
+//  writes the data member QByteArray QSSGStageGeneratorBase::m_finalBuilder
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase14m_finalBuilder(
+    QSSGStageGeneratorBase *self,
+    const QByteArray *value) {
+  self->m_finalBuilder = *value;
+}
+
+//  reads the data member QSSGShaderGeneratorStage
+//      QSSGStageGeneratorBase::m_stage
+extern "C" Q_DECL_EXPORT
+QSSGShaderGeneratorStage ritual_get_22QSSGStageGeneratorBase7m_stage(
+    QSSGStageGeneratorBase *self) {
+  return self->m_stage;
+}
+
+//  writes the data member QSSGShaderGeneratorStage
+//      QSSGStageGeneratorBase::m_stage
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase7m_stage(
+    QSSGStageGeneratorBase *self,
+    QSSGShaderGeneratorStage value) {
+  self->m_stage = value;
+}
+
+//  reads the data member QSSGShaderGeneratorStageFlags
+//      QSSGStageGeneratorBase::m_enabledStages
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QSSGStageGeneratorBase15m_enabledStages(
+    QSSGStageGeneratorBase *self) {
+  return static_cast<int>(self->m_enabledStages.toInt());
+}
+
+//  writes the data member QSSGShaderGeneratorStageFlags
+//      QSSGStageGeneratorBase::m_enabledStages
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase15m_enabledStages(
+    QSSGStageGeneratorBase *self,
+    int value) {
+  self->m_enabledStages = QFlags<QSSGShaderGeneratorStage>::fromInt(value);
+}
+
+//  reads the data member QList<QByteArray>
+//      QSSGStageGeneratorBase::m_addedFunctions
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_22QSSGStageGeneratorBase16m_addedFunctions(
+    QSSGStageGeneratorBase *self) {
+  return &self->m_addedFunctions;
+}
+
+//  writes the data member QList<QByteArray>
+//      QSSGStageGeneratorBase::m_addedFunctions
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase16m_addedFunctions(
+    QSSGStageGeneratorBase *self,
+    const QList<QByteArray> *value) {
+  self->m_addedFunctions = *value;
+}
+
+//  reads the data member QSSGShaderResourceMergeContext *
+//      QSSGStageGeneratorBase::m_mergeContext
+extern "C" Q_DECL_EXPORT
+QSSGShaderResourceMergeContext *ritual_get_22QSSGStageGeneratorBase14m_mergeContext(
+    QSSGStageGeneratorBase *self) {
+  return self->m_mergeContext;
+}
+
+//  writes the data member QSSGShaderResourceMergeContext *
+//      QSSGStageGeneratorBase::m_mergeContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase14m_mergeContext(
+    QSSGStageGeneratorBase *self,
+    QSSGShaderResourceMergeContext *value) {
+  self->m_mergeContext = value;
+}

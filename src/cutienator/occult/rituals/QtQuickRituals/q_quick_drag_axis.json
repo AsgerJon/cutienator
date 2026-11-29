@@ -46,6 +46,28 @@
     "ritual_ZN14QQuickDragAxis14enabledChangedEv": ["nothing", "address"],
     "ritual_ZN14QQuickDragAxis18activeValueChangedEd": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_get_14QQuickDragAxis9m_minimum": ["double", "address"],
+    "ritual_set_14QQuickDragAxis9m_minimum": ["nothing", "address", "double"],
+    "ritual_get_14QQuickDragAxis9m_maximum": ["double", "address"],
+    "ritual_set_14QQuickDragAxis9m_maximum": ["nothing", "address", "double"],
+    "ritual_get_14QQuickDragAxis12m_startValue": ["double", "address"],
+    "ritual_set_14QQuickDragAxis12m_startValue": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QQuickDragAxis13m_activeValue": ["double", "address"],
+    "ritual_set_14QQuickDragAxis13m_activeValue": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QQuickDragAxis18m_accumulatedValue": ["double", "address"],
+    "ritual_set_14QQuickDragAxis18m_accumulatedValue": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QQuickDragAxis14m_propertyName": ["text", "address"],
+    "ritual_set_14QQuickDragAxis14m_propertyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QQuickDragAxis9m_enabled": ["bool", "address"],
+    "ritual_set_14QQuickDragAxis9m_enabled": ["nothing", "address", "bool"]
   }
 }

@@ -1804,3 +1804,535 @@ void ritual_own_ZN18QDeclarativeGeoMap14geometryChangeERK6QRectFS2_(
       *newGeometry,
       *oldGeometry);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtLocation/6.12.0/QtLocation/private/qdeclarativegeomapitemview_p.h>
+#include <QtPositioning/qgeorectangle.h>
+
+//  reads the data member QQuickWindow * QDeclarativeGeoMap::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_18QDeclarativeGeoMap8m_window(
+    QDeclarativeGeoMap *self) {
+  return self->m_window;
+}
+
+//  writes the data member QQuickWindow * QDeclarativeGeoMap::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap8m_window(
+    QDeclarativeGeoMap *self,
+    QQuickWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativeGeoMap::m_plugin
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoServiceProvider *ritual_get_18QDeclarativeGeoMap8m_plugin(
+    QDeclarativeGeoMap *self) {
+  return self->m_plugin;
+}
+
+//  writes the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativeGeoMap::m_plugin
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap8m_plugin(
+    QDeclarativeGeoMap *self,
+    QDeclarativeGeoServiceProvider *value) {
+  self->m_plugin = value;
+}
+
+//  reads the data member QGeoMappingManager *
+//      QDeclarativeGeoMap::m_mappingManager
+extern "C" Q_DECL_EXPORT
+QGeoMappingManager *ritual_get_18QDeclarativeGeoMap16m_mappingManager(
+    QDeclarativeGeoMap *self) {
+  return self->m_mappingManager;
+}
+
+//  writes the data member QGeoMappingManager *
+//      QDeclarativeGeoMap::m_mappingManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap16m_mappingManager(
+    QDeclarativeGeoMap *self,
+    QGeoMappingManager *value) {
+  self->m_mappingManager = value;
+}
+
+//  reads the data member QGeoMapType QDeclarativeGeoMap::m_activeMapType
+extern "C" Q_DECL_EXPORT
+QGeoMapType *ritual_get_18QDeclarativeGeoMap15m_activeMapType(
+    QDeclarativeGeoMap *self) {
+  return &self->m_activeMapType;
+}
+
+//  writes the data member QGeoMapType QDeclarativeGeoMap::m_activeMapType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap15m_activeMapType(
+    QDeclarativeGeoMap *self,
+    const QGeoMapType *value) {
+  self->m_activeMapType = *value;
+}
+
+//  reads the data member QList<QGeoMapType>
+//      QDeclarativeGeoMap::m_supportedMapTypes
+extern "C" Q_DECL_EXPORT
+QList<QGeoMapType> *ritual_get_18QDeclarativeGeoMap19m_supportedMapTypes(
+    QDeclarativeGeoMap *self) {
+  return &self->m_supportedMapTypes;
+}
+
+//  writes the data member QList<QGeoMapType>
+//      QDeclarativeGeoMap::m_supportedMapTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap19m_supportedMapTypes(
+    QDeclarativeGeoMap *self,
+    const QList<QGeoMapType> *value) {
+  self->m_supportedMapTypes = *value;
+}
+
+//  reads the data member QList<QDeclarativeGeoMapItemView *>
+//      QDeclarativeGeoMap::m_mapViews
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativeGeoMapItemView *> *ritual_get_18QDeclarativeGeoMap10m_mapViews(
+    QDeclarativeGeoMap *self) {
+  return &self->m_mapViews;
+}
+
+//  writes the data member QList<QDeclarativeGeoMapItemView *>
+//      QDeclarativeGeoMap::m_mapViews
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap10m_mapViews(
+    QDeclarativeGeoMap *self,
+    const QList<QDeclarativeGeoMapItemView *> *value) {
+  self->m_mapViews = *value;
+}
+
+//  reads the data member QString QDeclarativeGeoMap::m_errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QDeclarativeGeoMap13m_errorString(
+    QDeclarativeGeoMap *self) {
+  return new QString(self->m_errorString);
+}
+
+//  writes the data member QString QDeclarativeGeoMap::m_errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap13m_errorString(
+    QDeclarativeGeoMap *self,
+    const QString *value) {
+  self->m_errorString = *value;
+}
+
+//  reads the data member QGeoServiceProvider::Error
+//      QDeclarativeGeoMap::m_error
+extern "C" Q_DECL_EXPORT
+QGeoServiceProvider::Error ritual_get_18QDeclarativeGeoMap7m_error(
+    QDeclarativeGeoMap *self) {
+  return self->m_error;
+}
+
+//  writes the data member QGeoServiceProvider::Error
+//      QDeclarativeGeoMap::m_error
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap7m_error(
+    QDeclarativeGeoMap *self,
+    QGeoServiceProvider::Error value) {
+  self->m_error = value;
+}
+
+//  reads the data member QGeoRectangle QDeclarativeGeoMap::m_visibleRegion
+extern "C" Q_DECL_EXPORT
+QGeoRectangle *ritual_get_18QDeclarativeGeoMap15m_visibleRegion(
+    QDeclarativeGeoMap *self) {
+  return &self->m_visibleRegion;
+}
+
+//  writes the data member QGeoRectangle QDeclarativeGeoMap::m_visibleRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap15m_visibleRegion(
+    QDeclarativeGeoMap *self,
+    const QGeoRectangle *value) {
+  self->m_visibleRegion = *value;
+}
+
+//  reads the data member QColor QDeclarativeGeoMap::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_18QDeclarativeGeoMap7m_color(QDeclarativeGeoMap *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QDeclarativeGeoMap::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap7m_color(
+    QDeclarativeGeoMap *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QGeoCameraData QDeclarativeGeoMap::m_cameraData
+extern "C" Q_DECL_EXPORT
+QGeoCameraData *ritual_get_18QDeclarativeGeoMap12m_cameraData(
+    QDeclarativeGeoMap *self) {
+  return &self->m_cameraData;
+}
+
+//  writes the data member QGeoCameraData QDeclarativeGeoMap::m_cameraData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap12m_cameraData(
+    QDeclarativeGeoMap *self,
+    const QGeoCameraData *value) {
+  self->m_cameraData = *value;
+}
+
+//  reads the data member bool QDeclarativeGeoMap::m_componentCompleted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QDeclarativeGeoMap20m_componentCompleted(
+    QDeclarativeGeoMap *self) {
+  return self->m_componentCompleted;
+}
+
+//  writes the data member bool QDeclarativeGeoMap::m_componentCompleted
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap20m_componentCompleted(
+    QDeclarativeGeoMap *self,
+    bool value) {
+  self->m_componentCompleted = value;
+}
+
+//  reads the data member bool QDeclarativeGeoMap::m_pendingFitViewport
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QDeclarativeGeoMap20m_pendingFitViewport(
+    QDeclarativeGeoMap *self) {
+  return self->m_pendingFitViewport;
+}
+
+//  writes the data member bool QDeclarativeGeoMap::m_pendingFitViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap20m_pendingFitViewport(
+    QDeclarativeGeoMap *self,
+    bool value) {
+  self->m_pendingFitViewport = value;
+}
+
+//  reads the data member bool QDeclarativeGeoMap::m_copyrightsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QDeclarativeGeoMap19m_copyrightsVisible(
+    QDeclarativeGeoMap *self) {
+  return self->m_copyrightsVisible;
+}
+
+//  writes the data member bool QDeclarativeGeoMap::m_copyrightsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap19m_copyrightsVisible(
+    QDeclarativeGeoMap *self,
+    bool value) {
+  self->m_copyrightsVisible = value;
+}
+
+//  reads the data member double
+//      QDeclarativeGeoMap::m_maximumViewportLatitude
+extern "C" Q_DECL_EXPORT
+double ritual_get_18QDeclarativeGeoMap25m_maximumViewportLatitude(
+    QDeclarativeGeoMap *self) {
+  return self->m_maximumViewportLatitude;
+}
+
+//  writes the data member double
+//      QDeclarativeGeoMap::m_maximumViewportLatitude
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap25m_maximumViewportLatitude(
+    QDeclarativeGeoMap *self,
+    double value) {
+  self->m_maximumViewportLatitude = value;
+}
+
+//  reads the data member double
+//      QDeclarativeGeoMap::m_minimumViewportLatitude
+extern "C" Q_DECL_EXPORT
+double ritual_get_18QDeclarativeGeoMap25m_minimumViewportLatitude(
+    QDeclarativeGeoMap *self) {
+  return self->m_minimumViewportLatitude;
+}
+
+//  writes the data member double
+//      QDeclarativeGeoMap::m_minimumViewportLatitude
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap25m_minimumViewportLatitude(
+    QDeclarativeGeoMap *self,
+    double value) {
+  self->m_minimumViewportLatitude = value;
+}
+
+//  reads the data member bool QDeclarativeGeoMap::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QDeclarativeGeoMap13m_initialized(
+    QDeclarativeGeoMap *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool QDeclarativeGeoMap::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap13m_initialized(
+    QDeclarativeGeoMap *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+//  reads the data member bool QDeclarativeGeoMap::m_sgNodeHasChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QDeclarativeGeoMap18m_sgNodeHasChanged(
+    QDeclarativeGeoMap *self) {
+  return self->m_sgNodeHasChanged;
+}
+
+//  writes the data member bool QDeclarativeGeoMap::m_sgNodeHasChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap18m_sgNodeHasChanged(
+    QDeclarativeGeoMap *self,
+    bool value) {
+  self->m_sgNodeHasChanged = value;
+}
+
+//  reads the data member QGeoCameraCapabilities
+//      QDeclarativeGeoMap::m_cameraCapabilities
+extern "C" Q_DECL_EXPORT
+QGeoCameraCapabilities *ritual_get_18QDeclarativeGeoMap20m_cameraCapabilities(
+    QDeclarativeGeoMap *self) {
+  return &self->m_cameraCapabilities;
+}
+
+//  writes the data member QGeoCameraCapabilities
+//      QDeclarativeGeoMap::m_cameraCapabilities
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap20m_cameraCapabilities(
+    QDeclarativeGeoMap *self,
+    const QGeoCameraCapabilities *value) {
+  self->m_cameraCapabilities = *value;
+}
+
+//  reads the data member qreal QDeclarativeGeoMap::m_minimumZoomLevel
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QDeclarativeGeoMap18m_minimumZoomLevel(
+    QDeclarativeGeoMap *self) {
+  return self->m_minimumZoomLevel;
+}
+
+//  writes the data member qreal QDeclarativeGeoMap::m_minimumZoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap18m_minimumZoomLevel(
+    QDeclarativeGeoMap *self,
+    qreal value) {
+  self->m_minimumZoomLevel = value;
+}
+
+//  reads the data member qreal QDeclarativeGeoMap::m_maximumZoomLevel
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QDeclarativeGeoMap18m_maximumZoomLevel(
+    QDeclarativeGeoMap *self) {
+  return self->m_maximumZoomLevel;
+}
+
+//  writes the data member qreal QDeclarativeGeoMap::m_maximumZoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap18m_maximumZoomLevel(
+    QDeclarativeGeoMap *self,
+    qreal value) {
+  self->m_maximumZoomLevel = value;
+}
+
+//  reads the data member qreal QDeclarativeGeoMap::m_userMinimumZoomLevel
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QDeclarativeGeoMap22m_userMinimumZoomLevel(
+    QDeclarativeGeoMap *self) {
+  return self->m_userMinimumZoomLevel;
+}
+
+//  writes the data member qreal QDeclarativeGeoMap::m_userMinimumZoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap22m_userMinimumZoomLevel(
+    QDeclarativeGeoMap *self,
+    qreal value) {
+  self->m_userMinimumZoomLevel = value;
+}
+
+//  reads the data member qreal QDeclarativeGeoMap::m_userMaximumZoomLevel
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QDeclarativeGeoMap22m_userMaximumZoomLevel(
+    QDeclarativeGeoMap *self) {
+  return self->m_userMaximumZoomLevel;
+}
+
+//  writes the data member qreal QDeclarativeGeoMap::m_userMaximumZoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap22m_userMaximumZoomLevel(
+    QDeclarativeGeoMap *self,
+    qreal value) {
+  self->m_userMaximumZoomLevel = value;
+}
+
+//  reads the data member qreal QDeclarativeGeoMap::m_minimumTilt
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QDeclarativeGeoMap13m_minimumTilt(
+    QDeclarativeGeoMap *self) {
+  return self->m_minimumTilt;
+}
+
+//  writes the data member qreal QDeclarativeGeoMap::m_minimumTilt
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap13m_minimumTilt(
+    QDeclarativeGeoMap *self,
+    qreal value) {
+  self->m_minimumTilt = value;
+}
+
+//  reads the data member qreal QDeclarativeGeoMap::m_maximumTilt
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QDeclarativeGeoMap13m_maximumTilt(
+    QDeclarativeGeoMap *self) {
+  return self->m_maximumTilt;
+}
+
+//  writes the data member qreal QDeclarativeGeoMap::m_maximumTilt
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap13m_maximumTilt(
+    QDeclarativeGeoMap *self,
+    qreal value) {
+  self->m_maximumTilt = value;
+}
+
+//  reads the data member qreal QDeclarativeGeoMap::m_userMinimumTilt
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QDeclarativeGeoMap17m_userMinimumTilt(
+    QDeclarativeGeoMap *self) {
+  return self->m_userMinimumTilt;
+}
+
+//  writes the data member qreal QDeclarativeGeoMap::m_userMinimumTilt
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap17m_userMinimumTilt(
+    QDeclarativeGeoMap *self,
+    qreal value) {
+  self->m_userMinimumTilt = value;
+}
+
+//  reads the data member qreal QDeclarativeGeoMap::m_userMaximumTilt
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QDeclarativeGeoMap17m_userMaximumTilt(
+    QDeclarativeGeoMap *self) {
+  return self->m_userMaximumTilt;
+}
+
+//  writes the data member qreal QDeclarativeGeoMap::m_userMaximumTilt
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap17m_userMaximumTilt(
+    QDeclarativeGeoMap *self,
+    qreal value) {
+  self->m_userMaximumTilt = value;
+}
+
+//  reads the data member qreal QDeclarativeGeoMap::m_minimumFieldOfView
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QDeclarativeGeoMap20m_minimumFieldOfView(
+    QDeclarativeGeoMap *self) {
+  return self->m_minimumFieldOfView;
+}
+
+//  writes the data member qreal QDeclarativeGeoMap::m_minimumFieldOfView
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap20m_minimumFieldOfView(
+    QDeclarativeGeoMap *self,
+    qreal value) {
+  self->m_minimumFieldOfView = value;
+}
+
+//  reads the data member qreal QDeclarativeGeoMap::m_maximumFieldOfView
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QDeclarativeGeoMap20m_maximumFieldOfView(
+    QDeclarativeGeoMap *self) {
+  return self->m_maximumFieldOfView;
+}
+
+//  writes the data member qreal QDeclarativeGeoMap::m_maximumFieldOfView
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap20m_maximumFieldOfView(
+    QDeclarativeGeoMap *self,
+    qreal value) {
+  self->m_maximumFieldOfView = value;
+}
+
+//  reads the data member qreal QDeclarativeGeoMap::m_userMinimumFieldOfView
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QDeclarativeGeoMap24m_userMinimumFieldOfView(
+    QDeclarativeGeoMap *self) {
+  return self->m_userMinimumFieldOfView;
+}
+
+//  writes the data member qreal QDeclarativeGeoMap::m_userMinimumFieldOfView
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap24m_userMinimumFieldOfView(
+    QDeclarativeGeoMap *self,
+    qreal value) {
+  self->m_userMinimumFieldOfView = value;
+}
+
+//  reads the data member qreal QDeclarativeGeoMap::m_userMaximumFieldOfView
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QDeclarativeGeoMap24m_userMaximumFieldOfView(
+    QDeclarativeGeoMap *self) {
+  return self->m_userMaximumFieldOfView;
+}
+
+//  writes the data member qreal QDeclarativeGeoMap::m_userMaximumFieldOfView
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap24m_userMaximumFieldOfView(
+    QDeclarativeGeoMap *self,
+    qreal value) {
+  self->m_userMaximumFieldOfView = value;
+}
+
+//  reads the data member int QDeclarativeGeoMap::m_copyNoticesVisible
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QDeclarativeGeoMap20m_copyNoticesVisible(
+    QDeclarativeGeoMap *self) {
+  return self->m_copyNoticesVisible;
+}
+
+//  writes the data member int QDeclarativeGeoMap::m_copyNoticesVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap20m_copyNoticesVisible(
+    QDeclarativeGeoMap *self,
+    int value) {
+  self->m_copyNoticesVisible = value;
+}
+
+//  reads the data member qreal QDeclarativeGeoMap::m_maxChildZ
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QDeclarativeGeoMap11m_maxChildZ(
+    QDeclarativeGeoMap *self) {
+  return self->m_maxChildZ;
+}
+
+//  writes the data member qreal QDeclarativeGeoMap::m_maxChildZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap11m_maxChildZ(
+    QDeclarativeGeoMap *self,
+    qreal value) {
+  self->m_maxChildZ = value;
+}
+
+//  reads the data member QRectF QDeclarativeGeoMap::m_visibleArea
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_18QDeclarativeGeoMap13m_visibleArea(
+    QDeclarativeGeoMap *self) {
+  return &self->m_visibleArea;
+}
+
+//  writes the data member QRectF QDeclarativeGeoMap::m_visibleArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDeclarativeGeoMap13m_visibleArea(
+    QDeclarativeGeoMap *self,
+    const QRectF *value) {
+  self->m_visibleArea = *value;
+}

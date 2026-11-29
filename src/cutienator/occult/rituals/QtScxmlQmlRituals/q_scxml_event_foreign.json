@@ -11,6 +11,8 @@
     "ritual_ZN18QScxmlEventForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QScxmlEventForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN18QScxmlEventForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN18QScxmlEventForeignC1Ev": ["address"],
+    "ritual_ZN18QScxmlEventForeignC1ERKS_": ["address", "address"]
   }
 }

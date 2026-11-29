@@ -101,6 +101,12 @@
     ],
     "ritual_own_ZNK18QQuickLabelPrivate14defaultPaletteEv": [
       "address", "address"
+    ],
+    "ritual_get_18QQuickLabelPrivate18resizingBackground": [
+      "bool", "address"
+    ],
+    "ritual_set_18QQuickLabelPrivate18resizingBackground": [
+      "nothing", "address", "bool"
     ]
   }
 }

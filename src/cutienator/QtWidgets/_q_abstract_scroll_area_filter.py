@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -48,7 +50,8 @@ class QAbstractScrollAreaFilter(QObject):
   Every function of Qt's QAbstractScrollAreaFilter that has a ritual and that
   Python can call so far, 2 names in all: 'metaObject', 'eventFilter'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QAbstractScrollAreaFilter that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +105,30 @@ class QAbstractScrollAreaFilter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractScrollAreaFilter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QAbstractScrollAreaPrivate]:
+    """
+    Reads Qt's data member 'QAbstractScrollAreaPrivate *
+    QAbstractScrollAreaFilter::d'.
+    """
+    #  reads the data member QAbstractScrollAreaPrivate *
+    #      QAbstractScrollAreaFilter::d
+    address = self.uglySide.call('ritual_get_25QAbstractScrollAreaFilter1d')
+    from . import QAbstractScrollAreaPrivate
+    return QAbstractScrollAreaPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -134,6 +155,22 @@ class QAbstractScrollAreaFilter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QAbstractScrollAreaPrivate) -> None:
+    """
+    Writes Qt's data member 'QAbstractScrollAreaPrivate *
+    QAbstractScrollAreaFilter::d'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractScrollAreaPrivate
+    if not isinstance(value, (QAbstractScrollAreaPrivate, NoneType)):
+      raise TypeException('d', value, QAbstractScrollAreaPrivate, NoneType)
+    #  writes the data member QAbstractScrollAreaPrivate *
+    #      QAbstractScrollAreaFilter::d
+    self.uglySide.call(
+        'ritual_set_25QAbstractScrollAreaFilter1d', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1180,3 +1180,43 @@ bool ritual_take_qdesigner_internal_OrderDialog(
     void *call) {
   return static_cast<Cuteqdesigner_internal_OrderDialog *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QMap<int, QWidget *>
+//      qdesigner_internal::OrderDialog::m_orderMap
+extern "C" Q_DECL_EXPORT
+QMap<int, QWidget *> *ritual_get_18qdesigner_internal11OrderDialog10m_orderMap(
+    qdesigner_internal::OrderDialog *self) {
+  return &self->m_orderMap;
+}
+
+//  writes the data member QMap<int, QWidget *>
+//      qdesigner_internal::OrderDialog::m_orderMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal11OrderDialog10m_orderMap(
+    qdesigner_internal::OrderDialog *self,
+    const QMap<int, QWidget *> *value) {
+  self->m_orderMap = *value;
+}
+
+//  reads the data member Format qdesigner_internal::OrderDialog::m_format
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::OrderDialog::Format ritual_get_18qdesigner_internal11OrderDialog8m_format(
+    qdesigner_internal::OrderDialog *self) {
+  return self->m_format;
+}
+
+//  writes the data member Format qdesigner_internal::OrderDialog::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal11OrderDialog8m_format(
+    qdesigner_internal::OrderDialog *self,
+    qdesigner_internal::OrderDialog::Format value) {
+  self->m_format = value;
+}

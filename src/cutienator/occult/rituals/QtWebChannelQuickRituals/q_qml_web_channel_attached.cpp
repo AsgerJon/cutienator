@@ -264,3 +264,22 @@ bool ritual_take_QQmlWebChannelAttached(
     void *call) {
   return static_cast<CuteQQmlWebChannelAttached *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QQmlWebChannelAttached::m_id
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQmlWebChannelAttached4m_id(
+    QQmlWebChannelAttached *self) {
+  return new QString(self->m_id);
+}
+
+//  writes the data member QString QQmlWebChannelAttached::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlWebChannelAttached4m_id(
+    QQmlWebChannelAttached *self,
+    const QString *value) {
+  self->m_id = *value;
+}

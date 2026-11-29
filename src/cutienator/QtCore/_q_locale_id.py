@@ -16,8 +16,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -37,8 +40,10 @@ class QLocaleId(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QLocaleId that has a ritual and that Python can call
   so far, 6 names in all: '__eq__', '__ne__', 'isValid', 'matchesAll',
-  'acceptLanguage', 'acceptScriptTerritory'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'acceptLanguage', 'acceptScriptTerritory'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QLocaleId that Python can
+  read are attributes, 3 in all: 'language_id', 'script_id', 'territory_id';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,7 +54,7 @@ class QLocaleId(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 11 functions Qt declares: 2 Qt's library has no name for it, and
+  4 of the 13 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'qt_splitLocaleName(QStringView, QStringView*, QStringView*,
   QStringView*)', which Qt's source does not mark for use from outside Qt and
@@ -92,12 +97,44 @@ class QLocaleId(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLocaleId, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  language_id = Field()
+  script_id = Field()
+  territory_id = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @language_id.GET
+  def _getLanguage_id(self) -> int:
+    """
+    Reads Qt's data member 'ushort QLocaleId::language_id'.
+    """
+    #  reads the data member ushort QLocaleId::language_id
+    return self.uglySide.call('ritual_get_9QLocaleId11language_id')
+
+  @script_id.GET
+  def _getScript_id(self) -> int:
+    """
+    Reads Qt's data member 'ushort QLocaleId::script_id'.
+    """
+    #  reads the data member ushort QLocaleId::script_id
+    return self.uglySide.call('ritual_get_9QLocaleId9script_id')
+
+  @territory_id.GET
+  def _getTerritory_id(self) -> int:
+    """
+    Reads Qt's data member 'ushort QLocaleId::territory_id'.
+    """
+    #  reads the data member ushort QLocaleId::territory_id
+    return self.uglySide.call('ritual_get_9QLocaleId12territory_id')
 
   def isValid(self) -> bool:
     """
@@ -159,6 +196,39 @@ class QLocaleId(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @language_id.SET
+  def _setLanguage_id(self, value: int) -> None:
+    """
+    Writes Qt's data member 'ushort QLocaleId::language_id'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('language_id', value, int)
+    #  writes the data member ushort QLocaleId::language_id
+    self.uglySide.call('ritual_set_9QLocaleId11language_id', value)
+
+  @script_id.SET
+  def _setScript_id(self, value: int) -> None:
+    """
+    Writes Qt's data member 'ushort QLocaleId::script_id'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('script_id', value, int)
+    #  writes the data member ushort QLocaleId::script_id
+    self.uglySide.call('ritual_set_9QLocaleId9script_id', value)
+
+  @territory_id.SET
+  def _setTerritory_id(self, value: int) -> None:
+    """
+    Writes Qt's data member 'ushort QLocaleId::territory_id'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('territory_id', value, int)
+    #  writes the data member ushort QLocaleId::territory_id
+    self.uglySide.call('ritual_set_9QLocaleId12territory_id', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +236,17 @@ class QLocaleId(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLocaleId:
+    """
+    Gives a new QLocaleId made by Qt's copy constructor: a C++ QLocaleId of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QLocaleId(self)
+
+  def __deepcopy__(self, memo: dict) -> QLocaleId:
+    """As '__copy__': C++ copies a QLocaleId whole."""
+    return QLocaleId(self)
 
   @overload(THIS)
   def __eq__(self, other: QLocaleId) -> bool:
@@ -226,6 +307,39 @@ class QLocaleId(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QLocaleId::QLocaleId()', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocaleid.html#QLocaleId
+    """
+    #  QLocaleId::QLocaleId()
+    self._noteCreation(QLocaleId, lambda: Rituals.call(
+        'ritual_ZN9QLocaleIdC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLocaleId) -> None:
+    """
+    Notes what was given, for Qt's 'QLocaleId::QLocaleId(const QLocaleId
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocaleid.html#QLocaleId
+
+    Parameters
+    ----------
+
+    other : QLocaleId
+      Passed on as a value: Qt reads the C++ QLocaleId, which stays Python's
+      own.
+    """
+    #  QLocaleId::QLocaleId(const QLocaleId &other)
+    self._noteCreation(QLocaleId, lambda: Rituals.call(
+        'ritual_ZN9QLocaleIdC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

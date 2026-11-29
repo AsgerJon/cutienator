@@ -64,6 +64,18 @@
     ],
     "ritual_ZNK32QQuick3DXrSpatialAnchorListModel19matchesAnchorFilterEP23QQuick3DXrSpatialAnchor": [
       "bool", "address", "address"
+    ],
+    "ritual_get_32QQuick3DXrSpatialAnchorListModel12m_filterMode": [
+      "int", "address"
+    ],
+    "ritual_set_32QQuick3DXrSpatialAnchorListModel12m_filterMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QQuick3DXrSpatialAnchorListModel13m_classFilter": [
+      "int", "address"
+    ],
+    "ritual_set_32QQuick3DXrSpatialAnchorListModel13m_classFilter": [
+      "nothing", "address", "int"
     ]
   }
 }

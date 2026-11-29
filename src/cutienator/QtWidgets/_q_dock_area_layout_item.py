@@ -16,11 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -53,7 +55,10 @@ class QDockAreaLayoutItem(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDockAreaLayoutItem that has a ritual and that
   Python can call so far, 2 names in all: 'skip', 'expansive'. It can be made
-  from Python, in 4 ways; see '__init__'.
+  from Python, in 4 ways; see '__init__'. The data members of Qt's
+  QDockAreaLayoutItem that Python can read are attributes, 6 in all:
+  'widgetItem', 'subinfo', 'placeHolderItem', 'pos', 'size', 'flags'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,12 +129,85 @@ class QDockAreaLayoutItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDockAreaLayoutItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  widgetItem = Field()
+  subinfo = Field()
+  placeHolderItem = Field()
+  pos = Field()
+  size = Field()
+  flags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @widgetItem.GET
+  def _getWidgetItem(self) -> Optional[QLayoutItem]:
+    """
+    Reads Qt's data member 'QLayoutItem * QDockAreaLayoutItem::widgetItem'.
+    """
+    #  reads the data member QLayoutItem * QDockAreaLayoutItem::widgetItem
+    address = self.uglySide.call(
+        'ritual_get_19QDockAreaLayoutItem10widgetItem',
+    )
+    from . import QLayoutItem
+    return QLayoutItem._cuteAt(address)
+
+  @subinfo.GET
+  def _getSubinfo(self) -> Optional[QDockAreaLayoutInfo]:
+    """
+    Reads Qt's data member 'QDockAreaLayoutInfo *
+    QDockAreaLayoutItem::subinfo'.
+    """
+    #  reads the data member QDockAreaLayoutInfo *
+    #      QDockAreaLayoutItem::subinfo
+    address = self.uglySide.call('ritual_get_19QDockAreaLayoutItem7subinfo')
+    from . import QDockAreaLayoutInfo
+    return QDockAreaLayoutInfo._cuteAt(address)
+
+  @placeHolderItem.GET
+  def _getPlaceHolderItem(self) -> Optional[QPlaceHolderItem]:
+    """
+    Reads Qt's data member 'QPlaceHolderItem *
+    QDockAreaLayoutItem::placeHolderItem'.
+    """
+    #  reads the data member QPlaceHolderItem *
+    #      QDockAreaLayoutItem::placeHolderItem
+    address = self.uglySide.call(
+        'ritual_get_19QDockAreaLayoutItem15placeHolderItem',
+    )
+    from . import QPlaceHolderItem
+    return QPlaceHolderItem._cuteAt(address)
+
+  @pos.GET
+  def _getPos(self) -> int:
+    """
+    Reads Qt's data member 'int QDockAreaLayoutItem::pos'.
+    """
+    #  reads the data member int QDockAreaLayoutItem::pos
+    return self.uglySide.call('ritual_get_19QDockAreaLayoutItem3pos')
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'int QDockAreaLayoutItem::size'.
+    """
+    #  reads the data member int QDockAreaLayoutItem::size
+    return self.uglySide.call('ritual_get_19QDockAreaLayoutItem4size')
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'uint QDockAreaLayoutItem::flags'.
+    """
+    #  reads the data member uint QDockAreaLayoutItem::flags
+    return self.uglySide.call('ritual_get_19QDockAreaLayoutItem5flags')
 
   def skip(self) -> bool:
     """
@@ -164,6 +242,88 @@ class QDockAreaLayoutItem(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @widgetItem.SET
+  def _setWidgetItem(self, value: QLayoutItem) -> None:
+    """
+    Writes Qt's data member 'QLayoutItem * QDockAreaLayoutItem::widgetItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLayoutItem
+    if not isinstance(value, (QLayoutItem, NoneType)):
+      raise TypeException('widgetItem', value, QLayoutItem, NoneType)
+    #  writes the data member QLayoutItem * QDockAreaLayoutItem::widgetItem
+    self.uglySide.call(
+        'ritual_set_19QDockAreaLayoutItem10widgetItem',
+        self._addressOf(value, 'QLayoutItem'),
+    )
+
+  @subinfo.SET
+  def _setSubinfo(self, value: QDockAreaLayoutInfo) -> None:
+    """
+    Writes Qt's data member 'QDockAreaLayoutInfo *
+    QDockAreaLayoutItem::subinfo'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDockAreaLayoutInfo
+    if not isinstance(value, (QDockAreaLayoutInfo, NoneType)):
+      raise TypeException('subinfo', value, QDockAreaLayoutInfo, NoneType)
+    #  writes the data member QDockAreaLayoutInfo *
+    #      QDockAreaLayoutItem::subinfo
+    self.uglySide.call(
+        'ritual_set_19QDockAreaLayoutItem7subinfo', self._addressOf(value),
+    )
+
+  @placeHolderItem.SET
+  def _setPlaceHolderItem(self, value: QPlaceHolderItem) -> None:
+    """
+    Writes Qt's data member 'QPlaceHolderItem *
+    QDockAreaLayoutItem::placeHolderItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QPlaceHolderItem
+    if not isinstance(value, (QPlaceHolderItem, NoneType)):
+      raise TypeException(
+          'placeHolderItem', value, QPlaceHolderItem, NoneType)
+    #  writes the data member QPlaceHolderItem *
+    #      QDockAreaLayoutItem::placeHolderItem
+    self.uglySide.call(
+        'ritual_set_19QDockAreaLayoutItem15placeHolderItem',
+        self._addressOf(value),
+    )
+
+  @pos.SET
+  def _setPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDockAreaLayoutItem::pos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pos', value, int)
+    #  writes the data member int QDockAreaLayoutItem::pos
+    self.uglySide.call('ritual_set_19QDockAreaLayoutItem3pos', value)
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDockAreaLayoutItem::size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member int QDockAreaLayoutItem::size
+    self.uglySide.call('ritual_set_19QDockAreaLayoutItem4size', value)
+
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QDockAreaLayoutItem::flags'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member uint QDockAreaLayoutItem::flags
+    self.uglySide.call('ritual_set_19QDockAreaLayoutItem5flags', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +331,18 @@ class QDockAreaLayoutItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDockAreaLayoutItem:
+    """
+    Gives a new QDockAreaLayoutItem made by Qt's copy constructor: a C++
+    QDockAreaLayoutItem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDockAreaLayoutItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QDockAreaLayoutItem:
+    """As '__copy__': C++ copies a QDockAreaLayoutItem whole."""
+    return QDockAreaLayoutItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,3 +520,16 @@ class QDockAreaLayoutItem(CuteMixin, metaclass=MetaCute):
         "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")
+
+
+#  Qt's 'QList<QDockAreaLayoutItem>': the list of QDockAreaLayoutItem, which
+#  'QList[QDockAreaLayoutItem]' gives. It is made here, so that there is one
+#  as soon as there can be a QDockAreaLayoutItem.
+QList.createKind(
+    QDockAreaLayoutItem, 'value',
+    make='ritual_list_make_QDockAreaLayoutItem',
+    add='ritual_list_add_QDockAreaLayoutItem',
+    size='ritual_list_size_QDockAreaLayoutItem',
+    at='ritual_list_at_QDockAreaLayoutItem',
+    drop='ritual_list_drop_QDockAreaLayoutItem',
+)

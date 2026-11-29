@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -60,8 +63,10 @@ class QGraphicsGridLayoutEngineItem(QGridLayoutItem):
   Every function of Qt's QGraphicsGridLayoutEngineItem that has a ritual and
   that Python can call so far, 7 names in all: 'sizePolicy', 'sizeHint',
   'setGeometry', 'hasDynamicConstraint', 'dynamicConstraintOrientation',
-  'isEmpty', 'layoutItem'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'isEmpty', 'layoutItem'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QGraphicsGridLayoutEngineItem that
+  Python can read are attributes, 1 in all: 'q_layoutItem'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +119,32 @@ class QGraphicsGridLayoutEngineItem(QGridLayoutItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsGridLayoutEngineItem, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  q_layoutItem = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_layoutItem.GET
+  def _getQ_layoutItem(self) -> Optional[QGraphicsLayoutItem]:
+    """
+    Reads Qt's data member 'QGraphicsLayoutItem *
+    QGraphicsGridLayoutEngineItem::q_layoutItem'.
+    """
+    #  reads the data member QGraphicsLayoutItem *
+    #      QGraphicsGridLayoutEngineItem::q_layoutItem
+    address = self.uglySide.call(
+        'ritual_get_29QGraphicsGridLayoutEngineItem12q_layoutItem',
+    )
+    from . import QGraphicsLayoutItem
+    return QGraphicsLayoutItem._cuteAt(address)
 
   @overload(Qt.Orientation)
   def sizePolicy(self, orientation: Qt.Orientation) -> QLayoutPolicy.Policy:
@@ -281,6 +306,24 @@ class QGraphicsGridLayoutEngineItem(QGridLayoutItem):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_layoutItem.SET
+  def _setQ_layoutItem(self, value: QGraphicsLayoutItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsLayoutItem *
+    QGraphicsGridLayoutEngineItem::q_layoutItem'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsLayoutItem
+    if not isinstance(value, (QGraphicsLayoutItem, NoneType)):
+      raise TypeException(
+          'q_layoutItem', value, QGraphicsLayoutItem, NoneType)
+    #  writes the data member QGraphicsLayoutItem *
+    #      QGraphicsGridLayoutEngineItem::q_layoutItem
+    self.uglySide.call(
+        'ritual_set_29QGraphicsGridLayoutEngineItem12q_layoutItem',
+        self._addressOf(value, 'QGraphicsLayoutItem'),
+    )
+
   @overload(QRectF)
   def setGeometry(self, rect: QRectF) -> None:
     """
@@ -313,6 +356,18 @@ class QGraphicsGridLayoutEngineItem(QGridLayoutItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGraphicsGridLayoutEngineItem:
+    """
+    Gives a new QGraphicsGridLayoutEngineItem made by Qt's copy constructor:
+    a C++ QGraphicsGridLayoutEngineItem of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QGraphicsGridLayoutEngineItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QGraphicsGridLayoutEngineItem:
+    """As '__copy__': C++ copies a QGraphicsGridLayoutEngineItem whole."""
+    return QGraphicsGridLayoutEngineItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,6 +430,30 @@ class QGraphicsGridLayoutEngineItem(QGridLayoutItem):
         'iii6QFlagsIN2Qt13AlignmentFlagEE',
         self._addressOf(item, 'QGraphicsLayoutItem'), row, columns, rowSpan,
         columnSpan, alignment.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGraphicsGridLayoutEngineItem) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGraphicsGridLayoutEngineItem::QGraphicsGridLayoutEngineItem(const
+    QGraphicsGridLayoutEngineItem &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsgridlayoutengineitem.html
+
+    Parameters
+    ----------
+
+    other : QGraphicsGridLayoutEngineItem
+      Passed on as a value: Qt reads the C++ QGraphicsGridLayoutEngineItem,
+      which stays Python's own.
+    """
+    #  QGraphicsGridLayoutEngineItem::QGraphicsGridLayoutEngineItem(const
+    #      QGraphicsGridLayoutEngineItem &other)
+    self._noteCreation(QGraphicsGridLayoutEngineItem, lambda: Rituals.call(
+        'ritual_ZN29QGraphicsGridLayoutEngineItemC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

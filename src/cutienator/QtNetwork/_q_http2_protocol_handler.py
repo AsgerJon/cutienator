@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -56,6 +58,9 @@ class QHttp2ProtocolHandler(QObject, QAbstractProtocolHandler):
   '_q_readyRead', '_q_receiveReply', 'sendRequest', 'tryRemoveReply',
   'sendDATA', 'clearStreamState', 'closeSession'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QHttp2ProtocolHandler that Python can read are
+  attributes, 2 in all: 'h2Connection', 'waitingForSettingsACK'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,12 +126,45 @@ class QHttp2ProtocolHandler(QObject, QAbstractProtocolHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttp2ProtocolHandler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  h2Connection = Field()
+  waitingForSettingsACK = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @h2Connection.GET
+  def _getH2Connection(self) -> Optional[QHttp2Connection]:
+    """
+    Reads Qt's data member 'QHttp2Connection *
+    QHttp2ProtocolHandler::h2Connection'.
+    """
+    #  reads the data member QHttp2Connection *
+    #      QHttp2ProtocolHandler::h2Connection
+    address = self.uglySide.call(
+        'ritual_get_21QHttp2ProtocolHandler12h2Connection',
+    )
+    from . import QHttp2Connection
+    return QHttp2Connection._cuteAt(address)
+
+  @waitingForSettingsACK.GET
+  def _getWaitingForSettingsACK(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttp2ProtocolHandler::waitingForSettingsACK'.
+    """
+    #  reads the data member bool
+    #      QHttp2ProtocolHandler::waitingForSettingsACK
+    return self.uglySide.call(
+        'ritual_get_21QHttp2ProtocolHandler21waitingForSettingsACK',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -165,6 +203,38 @@ class QHttp2ProtocolHandler(QObject, QAbstractProtocolHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @h2Connection.SET
+  def _setH2Connection(self, value: QHttp2Connection) -> None:
+    """
+    Writes Qt's data member 'QHttp2Connection *
+    QHttp2ProtocolHandler::h2Connection'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QHttp2Connection
+    if not isinstance(value, (QHttp2Connection, NoneType)):
+      raise TypeException('h2Connection', value, QHttp2Connection, NoneType)
+    #  writes the data member QHttp2Connection *
+    #      QHttp2ProtocolHandler::h2Connection
+    self.uglySide.call(
+        'ritual_set_21QHttp2ProtocolHandler12h2Connection',
+        self._addressOf(value),
+    )
+
+  @waitingForSettingsACK.SET
+  def _setWaitingForSettingsACK(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttp2ProtocolHandler::waitingForSettingsACK'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('waitingForSettingsACK', value, bool)
+    #  writes the data member bool
+    #      QHttp2ProtocolHandler::waitingForSettingsACK
+    self.uglySide.call(
+        'ritual_set_21QHttp2ProtocolHandler21waitingForSettingsACK', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

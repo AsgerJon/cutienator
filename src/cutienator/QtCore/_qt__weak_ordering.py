@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -31,7 +33,9 @@ class weak_ordering(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt::weak_ordering that has a ritual and that Python
   can call so far, 6 names in all: '__eq__', '__ne__', '__lt__', '__le__',
-  '__gt__', '__ge__'. It can be made from Python, in 1 way; see '__init__'.
+  '__gt__', '__ge__'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's Qt::weak_ordering that Python can read are
+  attributes, 1 in all: 'm_order'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,6 +105,12 @@ class weak_ordering(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt::weak_ordering, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_order = Field()
 
   #  Virtual Variables
 
@@ -108,9 +118,32 @@ class weak_ordering(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_order.GET
+  def _getM_order(self) -> int:
+    """
+    Reads Qt's data member 'QtPrivate::CompareUnderlyingType
+    Qt::weak_ordering::m_order'.
+    """
+    #  reads the data member QtPrivate::CompareUnderlyingType
+    #      Qt::weak_ordering::m_order
+    return self.uglySide.call('ritual_get_2Qt13weak_ordering7m_order')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_order.SET
+  def _setM_order(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QtPrivate::CompareUnderlyingType
+    Qt::weak_ordering::m_order'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_order', value, int)
+    #  writes the data member QtPrivate::CompareUnderlyingType
+    #      Qt::weak_ordering::m_order
+    self.uglySide.call('ritual_set_2Qt13weak_ordering7m_order', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,6 +152,18 @@ class weak_ordering(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> weak_ordering:
+    """
+    Gives a new Qt::weak_ordering made by Qt's copy constructor: a C++
+    Qt::weak_ordering of its own, which Python owns, holding what this one
+    holds.
+    """
+    return weak_ordering(self)
+
+  def __deepcopy__(self, memo: dict) -> weak_ordering:
+    """As '__copy__': C++ copies a Qt::weak_ordering whole."""
+    return weak_ordering(self)
 
   @overload(WAIT['QtPrivate.CompareAgainstLiteralZero'])
   def __eq__(self, a1: QtPrivate.CompareAgainstLiteralZero) -> bool:
@@ -415,6 +460,27 @@ class weak_ordering(CuteMixin, metaclass=MetaCute):
     #  Qt::weak_ordering::weak_ordering(QtPrivate::Ordering order)
     self._noteCreation(weak_ordering, lambda: Rituals.call(
         'ritual_ZN2Qt13weak_orderingC1EN9QtPrivate8OrderingE', order.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: weak_ordering) -> None:
+    """
+    Notes what was given, for Qt's 'Qt::weak_ordering::weak_ordering(const
+    Qt::weak_ordering &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt-weak_ordering.html#weak_ordering
+
+    Parameters
+    ----------
+
+    other : weak_ordering
+      Passed on as a value: Qt reads the C++ Qt::weak_ordering, which stays
+      Python's own.
+    """
+    #  Qt::weak_ordering::weak_ordering(const Qt::weak_ordering &other)
+    self._noteCreation(weak_ordering, lambda: Rituals.call(
+        'ritual_ZN2Qt13weak_orderingC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

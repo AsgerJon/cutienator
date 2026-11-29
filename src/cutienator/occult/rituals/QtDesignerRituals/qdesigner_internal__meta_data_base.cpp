@@ -426,3 +426,24 @@ void ritual_own_ZN18qdesigner_internal12MetaDataBase6removeEP7QObject(
     QObject *object) {
   self->qdesigner_internal::MetaDataBase::remove(object);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::MetaDataBase::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal12MetaDataBase6m_core(
+    qdesigner_internal::MetaDataBase *self) {
+  return self->m_core;
+}
+
+//  writes the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::MetaDataBase::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12MetaDataBase6m_core(
+    qdesigner_internal::MetaDataBase *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = value;
+}

@@ -21,3 +21,32 @@ void ritual_ZN3QV44Heap23ReferenceObjectEndpointD1Ev(
     QV4::Heap::ReferenceObjectEndpoint *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::ReferenceObjectEndpoint::ReferenceObjectEndpoint(const
+//      QV4::Heap::ReferenceObjectEndpoint &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ReferenceObjectEndpoint *ritual_ZN3QV44Heap23ReferenceObjectEndpointC1ERKS1_(
+    const QV4::Heap::ReferenceObjectEndpoint *other) {
+  return new QV4::Heap::ReferenceObjectEndpoint(*other);
+}
+
+//  reads the data member ReferenceObject *
+//      QV4::Heap::ReferenceObjectEndpoint::reference
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ReferenceObject *ritual_get_3QV44Heap23ReferenceObjectEndpoint9reference(
+    QV4::Heap::ReferenceObjectEndpoint *self) {
+  return self->reference;
+}
+
+//  writes the data member ReferenceObject *
+//      QV4::Heap::ReferenceObjectEndpoint::reference
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap23ReferenceObjectEndpoint9reference(
+    QV4::Heap::ReferenceObjectEndpoint *self,
+    QV4::Heap::ReferenceObject *value) {
+  self->reference = value;
+}

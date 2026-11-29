@@ -18,6 +18,81 @@
     "ritual_ZN28QSSGRenderSkyMaterialManager22runEnvironmentMipChainERKNS_10FrameStateEP17QRhiCommandBuffer": ["nothing", "address", "address", "address"],
     "ritual_ZN28QSSGRenderSkyMaterialManager17runPrefilterCycleEP21QSSGRenderSkyMaterialRKNS_10FrameStateEP17QRhiCommandBufferRP23QRhiResourceUpdateBatch": ["bool", "address", "address", "address", "address", "address"],
     "ritual_ZN28QSSGRenderSkyMaterialManager18initializeTailMipsERKNS_10FrameStateEP17QRhiCommandBuffer": ["nothing", "address", "address", "address"],
-    "ritual_ZN28QSSGRenderSkyMaterialManager19clearPrefilterCacheEv": ["nothing", "address"]
+    "ritual_ZN28QSSGRenderSkyMaterialManager19clearPrefilterCacheEv": ["nothing", "address"],
+    "ritual_get_28QSSGRenderSkyMaterialManager9m_context": [
+      "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager15m_skyIblTexture": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager15m_skyIblTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager12m_envCubeMap": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager12m_envCubeMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager20m_prefilteredCubeMap": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager20m_prefilteredCubeMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager13m_cubeMapSize": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager13m_cubeMapSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager21m_prefilteredMipCount": [
+      "int", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager21m_prefilteredMipCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager23m_prefilterAccumulators": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager23m_prefilterAccumulators": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager20m_finalizeIblPending": [
+      "bool", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager20m_finalizeIblPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager20m_accumulatedSamples": [
+      "int", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager20m_accumulatedSamples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager21m_accumIblSampleCount": [
+      "int", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager21m_accumIblSampleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager21m_haveConvergedResult": [
+      "bool", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager21m_haveConvergedResult": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager24m_envTailMipsInitialized": [
+      "bool", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager24m_envTailMipsInitialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager32m_prefilteredTailMipsInitialized": [
+      "bool", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager32m_prefilteredTailMipsInitialized": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class MenuActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
   Every function of Qt's qdesigner_internal::MenuActionCommand that has a
   ritual and that Python can call so far, 3 names in all: 'init',
   'insertMenu', 'removeMenu'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's qdesigner_internal::MenuActionCommand
+  that Python can read are attributes, 5 in all: 'm_action',
+  'm_actionBefore', 'm_menuParent', 'm_associatedWidget', 'm_objectToSelect';
+  see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -88,6 +93,17 @@ class MenuActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::MenuActionCommand, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_action = Field()
+  m_actionBefore = Field()
+  m_menuParent = Field()
+  m_associatedWidget = Field()
+  m_objectToSelect = Field()
 
   #  Virtual Variables
 
@@ -95,9 +111,168 @@ class MenuActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_action.GET
+  def _getM_action(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::MenuActionCommand::m_action'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::MenuActionCommand::m_action
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal17MenuActionCommand8m_action',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionBefore.GET
+  def _getM_actionBefore(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::MenuActionCommand::m_actionBefore'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::MenuActionCommand::m_actionBefore
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal17MenuActionCommand14m_actionBefore',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_menuParent.GET
+  def _getM_menuParent(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::MenuActionCommand::m_menuParent'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::MenuActionCommand::m_menuParent
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal17MenuActionCommand12m_menuParent',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_associatedWidget.GET
+  def _getM_associatedWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::MenuActionCommand::m_associatedWidget'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::MenuActionCommand::m_associatedWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal17MenuActionCommand18m_associatedWi'
+        'dget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_objectToSelect.GET
+  def _getM_objectToSelect(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::MenuActionCommand::m_objectToSelect'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::MenuActionCommand::m_objectToSelect
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal17MenuActionCommand16m_objectToSele'
+        'ct',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_action.SET
+  def _setM_action(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::MenuActionCommand::m_action'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_action', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::MenuActionCommand::m_action
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal17MenuActionCommand8m_action',
+        self._addressOf(value),
+    )
+
+  @m_actionBefore.SET
+  def _setM_actionBefore(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::MenuActionCommand::m_actionBefore'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionBefore', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::MenuActionCommand::m_actionBefore
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal17MenuActionCommand14m_actionBefore',
+        self._addressOf(value),
+    )
+
+  @m_menuParent.SET
+  def _setM_menuParent(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::MenuActionCommand::m_menuParent'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_menuParent', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::MenuActionCommand::m_menuParent
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal17MenuActionCommand12m_menuParent',
+        self._addressOf(value),
+    )
+
+  @m_associatedWidget.SET
+  def _setM_associatedWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::MenuActionCommand::m_associatedWidget'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_associatedWidget', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::MenuActionCommand::m_associatedWidget
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal17MenuActionCommand18m_associatedWi'
+        'dget',
+        self._addressOf(value),
+    )
+
+  @m_objectToSelect.SET
+  def _setM_objectToSelect(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::MenuActionCommand::m_objectToSelect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_objectToSelect', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::MenuActionCommand::m_objectToSelect
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal17MenuActionCommand16m_objectToSele'
+        'ct',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

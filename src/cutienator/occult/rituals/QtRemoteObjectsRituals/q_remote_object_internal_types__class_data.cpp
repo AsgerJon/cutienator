@@ -59,3 +59,137 @@ void ritual_ZN26QRemoteObjectInternalTypes9ClassDataD1Ev(
     QRemoteObjectInternalTypes::ClassData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qlist.h>
+
+//  QRemoteObjectInternalTypes::ClassData::ClassData(const
+//      QRemoteObjectInternalTypes::ClassData &other)
+extern "C" Q_DECL_EXPORT
+QRemoteObjectInternalTypes::ClassData *ritual_ZN26QRemoteObjectInternalTypes9ClassDataC1ERKS0_(
+    const QRemoteObjectInternalTypes::ClassData *other) {
+  return new QRemoteObjectInternalTypes::ClassData(*other);
+}
+
+//  reads the data member QByteArray
+//      QRemoteObjectInternalTypes::ClassData::type
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_26QRemoteObjectInternalTypes9ClassData4type(
+    QRemoteObjectInternalTypes::ClassData *self) {
+  return &self->type;
+}
+
+//  writes the data member QByteArray
+//      QRemoteObjectInternalTypes::ClassData::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes9ClassData4type(
+    QRemoteObjectInternalTypes::ClassData *self,
+    const QByteArray *value) {
+  self->type = *value;
+}
+
+//  reads the data member QList<ClassProperty>
+//      QRemoteObjectInternalTypes::ClassData::properties
+extern "C" Q_DECL_EXPORT
+QList<QRemoteObjectInternalTypes::ClassProperty> *ritual_get_26QRemoteObjectInternalTypes9ClassData10properties(
+    QRemoteObjectInternalTypes::ClassData *self) {
+  return &self->properties;
+}
+
+//  writes the data member QList<ClassProperty>
+//      QRemoteObjectInternalTypes::ClassData::properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes9ClassData10properties(
+    QRemoteObjectInternalTypes::ClassData *self,
+    const QList<QRemoteObjectInternalTypes::ClassProperty> *value) {
+  self->properties = *value;
+}
+
+//  reads the data member QList<ClassSignal>
+//      QRemoteObjectInternalTypes::ClassData::_signals
+extern "C" Q_DECL_EXPORT
+QList<QRemoteObjectInternalTypes::ClassSignal> *ritual_get_26QRemoteObjectInternalTypes9ClassData8_signals(
+    QRemoteObjectInternalTypes::ClassData *self) {
+  return &self->_signals;
+}
+
+//  writes the data member QList<ClassSignal>
+//      QRemoteObjectInternalTypes::ClassData::_signals
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes9ClassData8_signals(
+    QRemoteObjectInternalTypes::ClassData *self,
+    const QList<QRemoteObjectInternalTypes::ClassSignal> *value) {
+  self->_signals = *value;
+}
+
+//  reads the data member QList<ClassSlot>
+//      QRemoteObjectInternalTypes::ClassData::_slots
+extern "C" Q_DECL_EXPORT
+QList<QRemoteObjectInternalTypes::ClassSlot> *ritual_get_26QRemoteObjectInternalTypes9ClassData6_slots(
+    QRemoteObjectInternalTypes::ClassData *self) {
+  return &self->_slots;
+}
+
+//  writes the data member QList<ClassSlot>
+//      QRemoteObjectInternalTypes::ClassData::_slots
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes9ClassData6_slots(
+    QRemoteObjectInternalTypes::ClassData *self,
+    const QList<QRemoteObjectInternalTypes::ClassSlot> *value) {
+  self->_slots = *value;
+}
+
+//  reads the data member QList<EnumData>
+//      QRemoteObjectInternalTypes::ClassData::enums
+extern "C" Q_DECL_EXPORT
+QList<QRemoteObjectInternalTypes::EnumData> *ritual_get_26QRemoteObjectInternalTypes9ClassData5enums(
+    QRemoteObjectInternalTypes::ClassData *self) {
+  return &self->enums;
+}
+
+//  writes the data member QList<EnumData>
+//      QRemoteObjectInternalTypes::ClassData::enums
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes9ClassData5enums(
+    QRemoteObjectInternalTypes::ClassData *self,
+    const QList<QRemoteObjectInternalTypes::EnumData> *value) {
+  self->enums = *value;
+}
+
+//  reads the data member bool
+//      QRemoteObjectInternalTypes::ClassData::isSource
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QRemoteObjectInternalTypes9ClassData8isSource(
+    QRemoteObjectInternalTypes::ClassData *self) {
+  return self->isSource;
+}
+
+//  writes the data member bool
+//      QRemoteObjectInternalTypes::ClassData::isSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes9ClassData8isSource(
+    QRemoteObjectInternalTypes::ClassData *self,
+    bool value) {
+  self->isSource = value;
+}
+
+//  reads the data member const QMetaObject *
+//      QRemoteObjectInternalTypes::ClassData::baseMeta
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_26QRemoteObjectInternalTypes9ClassData8baseMeta(
+    QRemoteObjectInternalTypes::ClassData *self) {
+  return self->baseMeta;
+}
+
+//  writes the data member const QMetaObject *
+//      QRemoteObjectInternalTypes::ClassData::baseMeta
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes9ClassData8baseMeta(
+    QRemoteObjectInternalTypes::ClassData *self,
+    const QMetaObject *value) {
+  self->baseMeta = value;
+}

@@ -10,6 +10,7 @@
     "ritual_ZN23QSensorChangesInterfaceD1Ev": ["nothing", "address"],
     "ritual_take_QSensorChangesInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN23QSensorChangesInterfaceC1Ev": ["address"]
   }
 }

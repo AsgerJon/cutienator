@@ -12,8 +12,10 @@ QUtf8BaseTraits binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -40,32 +42,23 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QUtf8BaseTraits that has a ritual and that Python
-  can call so far, 2 names in all: 'peekByte', 'availableBytes'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  can call so far, 4 names in all: 'peekByte', 'availableBytes', 'peekUtf16',
+  'availableUtf16'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'uchar QUtf8BaseTraits::peekByte(const uchar *ptr, qsizetype n)':
-    names 'uchar', which has no cute class yet.
   - Qt's 'uchar QUtf8BaseTraits::peekByte(const qchar8_t *ptr, qsizetype n)':
     names 'qchar8_t', which has no cute class yet.
-  - Qt's 'qptrdiff QUtf8BaseTraits::availableBytes(const uchar *ptr, const
-    uchar *end)': names 'uchar', which has no cute class yet.
   - Qt's 'qptrdiff QUtf8BaseTraits::availableBytes(const qchar8_t *ptr, const
     qchar8_t *end)': names 'qchar8_t', which has no cute class yet.
-  - Qt's 'char16_t QUtf8BaseTraits::peekUtf16(const char16_t *ptr, qsizetype
-    n)': names 'char16_t', which has no cute class yet.
-  - Qt's 'qptrdiff QUtf8BaseTraits::availableUtf16(const char16_t *ptr, const
-    char16_t *end)': names 'char16_t', which has no cute class yet.
   - Qt's 'QUtf8BaseTraits::~QUtf8BaseTraits()': the destructor: Python
     removes its C++ QUtf8BaseTraits by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  10 of the 19 functions Qt declares: 10 takes or gives a type that cannot be
+  10 of the 21 functions Qt declares: 10 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -82,8 +75,8 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     Python, in a new cute QUtf8BaseTraits.
   - Each name of Qt's QUtf8BaseTraits that has no cute function yet,
     'advanceByte', 'advanceUtf16', 'appendByte', 'appendUcs4', 'appendUtf16',
-    'availableUtf16', 'peekUtf16', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +111,32 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(list)
+  @overload(list, int)
+  def peekByte(ptr: list, n: int = 0) -> int:
+    """
+    Calls Qt's 'uchar QUtf8BaseTraits::peekByte(const uchar *ptr, qsizetype
+    n)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qutf8basetraits.html#peekByte
+
+    Parameters
+    ----------
+
+    ptr : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    n : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  uchar QUtf8BaseTraits::peekByte(const uchar *ptr, qsizetype n)
+    ptr = (ctypes.c_ubyte * len(ptr))(*ptr)
+    return Rituals.call(
+        'ritual_ZN15QUtf8BaseTraits8peekByteEPKhx', ctypes.addressof(ptr), n,
+    )
+
+  @staticmethod
   @overload(str, str)
   @overload(str, NoneType)
   @overload(NoneType, str)
@@ -144,6 +163,93 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN15QUtf8BaseTraits14availableBytesEPKcS1_',
         CuteMixin._bytesOf(ptr), CuteMixin._bytesOf(end),
+    )
+
+  @staticmethod
+  @overload(list, list)
+  def availableBytes(ptr: list, end: list) -> int:
+    """
+    Calls Qt's 'qptrdiff QUtf8BaseTraits::availableBytes(const uchar *ptr,
+    const uchar *end)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qutf8basetraits.html#availableBytes
+
+    Parameters
+    ----------
+
+    ptr : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    end : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  qptrdiff QUtf8BaseTraits::availableBytes(const uchar *ptr, const uchar
+    #      *end)
+    ptr = (ctypes.c_ubyte * len(ptr))(*ptr)
+    end = (ctypes.c_ubyte * len(end))(*end)
+    return Rituals.call(
+        'ritual_ZN15QUtf8BaseTraits14availableBytesEPKhS1_',
+        ctypes.addressof(ptr), ctypes.addressof(end),
+    )
+
+  @staticmethod
+  @overload(list)
+  @overload(list, int)
+  def peekUtf16(ptr: list, n: int = 0) -> int:
+    """
+    Calls Qt's 'char16_t QUtf8BaseTraits::peekUtf16(const char16_t *ptr,
+    qsizetype n)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qutf8basetraits.html#peekUtf16
+
+    Parameters
+    ----------
+
+    ptr : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    n : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  char16_t QUtf8BaseTraits::peekUtf16(const char16_t *ptr, qsizetype n)
+    ptr = (ctypes.c_ushort * len(ptr))(*ptr)
+    return Rituals.call(
+        'ritual_ZN15QUtf8BaseTraits9peekUtf16EPKDsx',
+        ctypes.addressof(ptr), n,
+    )
+
+  @staticmethod
+  @overload(list, list)
+  def availableUtf16(ptr: list, end: list) -> int:
+    """
+    Calls Qt's 'qptrdiff QUtf8BaseTraits::availableUtf16(const char16_t *ptr,
+    const char16_t *end)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qutf8basetraits.html#availableUtf16
+
+    Parameters
+    ----------
+
+    ptr : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    end : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  qptrdiff QUtf8BaseTraits::availableUtf16(const char16_t *ptr, const
+    #      char16_t *end)
+    ptr = (ctypes.c_ushort * len(ptr))(*ptr)
+    end = (ctypes.c_ushort * len(end))(*end)
+    return Rituals.call(
+        'ritual_ZN15QUtf8BaseTraits14availableUtf16EPKDsS1_',
+        ctypes.addressof(ptr), ctypes.addressof(end),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,9 +289,56 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QUtf8BaseTraits:
+    """
+    Gives a new QUtf8BaseTraits made by Qt's copy constructor: a C++
+    QUtf8BaseTraits of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QUtf8BaseTraits(self)
+
+  def __deepcopy__(self, memo: dict) -> QUtf8BaseTraits:
+    """As '__copy__': C++ copies a QUtf8BaseTraits whole."""
+    return QUtf8BaseTraits(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QUtf8BaseTraits::QUtf8BaseTraits()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qutf8basetraits.html#QUtf8BaseTraits
+    """
+    #  QUtf8BaseTraits::QUtf8BaseTraits()
+    self._noteCreation(QUtf8BaseTraits, lambda: Rituals.call(
+        'ritual_ZN15QUtf8BaseTraitsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QUtf8BaseTraits) -> None:
+    """
+    Notes what was given, for Qt's 'QUtf8BaseTraits::QUtf8BaseTraits(const
+    QUtf8BaseTraits &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qutf8basetraits.html#QUtf8BaseTraits
+
+    Parameters
+    ----------
+
+    other : QUtf8BaseTraits
+      Passed on as a value: Qt reads the C++ QUtf8BaseTraits, which stays
+      Python's own.
+    """
+    #  QUtf8BaseTraits::QUtf8BaseTraits(const QUtf8BaseTraits &other)
+    self._noteCreation(QUtf8BaseTraits, lambda: Rituals.call(
+        'ritual_ZN15QUtf8BaseTraitsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,26 +437,3 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
         "or gives a type that cannot be passed yet: char16_t *&. Qt's 'void "
         "QUtf8BaseTraits::appendUtf16(char32_t *&ptr, char16_t uc)': takes "
         "or gives a type that cannot be passed yet: char32_t *&.")
-
-  @staticmethod
-  def availableUtf16(*__, **_) -> Never:
-    """
-    Qt's 'qptrdiff QUtf8BaseTraits::availableUtf16(const char16_t *ptr, const
-    char16_t *end)': names 'char16_t', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QUtf8BaseTraits.availableUtf16' has no cute function yet. Qt's "
-        "'qptrdiff QUtf8BaseTraits::availableUtf16(const char16_t *ptr, "
-        "const char16_t *end)': names 'char16_t', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def peekUtf16(*__, **_) -> Never:
-    """
-    Qt's 'char16_t QUtf8BaseTraits::peekUtf16(const char16_t *ptr, qsizetype
-    n)': names 'char16_t', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QUtf8BaseTraits.peekUtf16' has no cute function yet. Qt's "
-        "'char16_t QUtf8BaseTraits::peekUtf16(const char16_t *ptr, "
-        "qsizetype n)': names 'char16_t', which has no cute class yet.")

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +54,10 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
   'releaseAll', 'unregisterManagedTexture', 'registerManagedTexture',
   'maxUserPassSlots', 'acquireUserPassSlot', 'resetForFrame', 'derefTexture',
   'refTexture'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QSSGUserRenderPassManager that Python can read are attributes, 3 in all:
+  'm_scheduledUserPasses', 'm_userPassSlotsUsed', 'm_passlistDirty'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -132,12 +137,58 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGUserRenderPassManager, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_scheduledUserPasses = Field()
+  m_userPassSlotsUsed = Field()
+  m_passlistDirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scheduledUserPasses.GET
+  def _getM_scheduledUserPasses(self) -> QList[QSSGRenderUserPass]:
+    """
+    Reads Qt's data member 'QSSGUserRenderPassManager::UserPassSet
+    QSSGUserRenderPassManager::m_scheduledUserPasses' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGUserRenderPassManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member UserPassSet
+    #      QSSGUserRenderPassManager::m_scheduledUserPasses
+    address = self.uglySide.call(
+        'ritual_get_25QSSGUserRenderPassManager21m_scheduledUserPasses',
+    )
+    from . import QSSGRenderUserPass
+    return QList[QSSGRenderUserPass]._cuteInside(address, self)
+
+  @m_userPassSlotsUsed.GET
+  def _getM_userPassSlotsUsed(self) -> int:
+    """
+    Reads Qt's data member 'size_t
+    QSSGUserRenderPassManager::m_userPassSlotsUsed'.
+    """
+    #  reads the data member size_t
+    #      QSSGUserRenderPassManager::m_userPassSlotsUsed
+    return self.uglySide.call(
+        'ritual_get_25QSSGUserRenderPassManager19m_userPassSlotsUsed',
+    )
+
+  @m_passlistDirty.GET
+  def _getM_passlistDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGUserRenderPassManager::m_passlistDirty'.
+    """
+    #  reads the data member bool QSSGUserRenderPassManager::m_passlistDirty
+    return self.uglySide.call(
+        'ritual_get_25QSSGUserRenderPassManager15m_passlistDirty',
+    )
 
   def scheduledUserPasses(self) -> QList[QSSGRenderUserPass]:
     """
@@ -164,6 +215,58 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scheduledUserPasses.SET
+  def _setM_scheduledUserPasses(
+      self,
+      value: QList[QSSGRenderUserPass],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGUserRenderPassManager::UserPassSet
+    QSSGUserRenderPassManager::m_scheduledUserPasses'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderUserPass
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderUserPass](value)
+    if not isinstance(value, QList[QSSGRenderUserPass]):
+      raise TypeException(
+          'm_scheduledUserPasses', value, QList[QSSGRenderUserPass])
+    #  writes the data member UserPassSet
+    #      QSSGUserRenderPassManager::m_scheduledUserPasses
+    self.uglySide.call(
+        'ritual_set_25QSSGUserRenderPassManager21m_scheduledUserPasses',
+        self._valueOf(value),
+    )
+
+  @m_userPassSlotsUsed.SET
+  def _setM_userPassSlotsUsed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t
+    QSSGUserRenderPassManager::m_userPassSlotsUsed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_userPassSlotsUsed', value, int)
+    #  writes the data member size_t
+    #      QSSGUserRenderPassManager::m_userPassSlotsUsed
+    self.uglySide.call(
+        'ritual_set_25QSSGUserRenderPassManager19m_userPassSlotsUsed', value,
+    )
+
+  @m_passlistDirty.SET
+  def _setM_passlistDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGUserRenderPassManager::m_passlistDirty'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_passlistDirty', value, bool)
+    #  writes the data member bool QSSGUserRenderPassManager::m_passlistDirty
+    self.uglySide.call(
+        'ritual_set_25QSSGUserRenderPassManager15m_passlistDirty', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

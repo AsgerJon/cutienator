@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -372,3 +372,16 @@ class QQuickTransform(QObject):
     address = self.uglySide.call('ritual_ZN15QQuickTransform6d_funcEv')
     from . import QQuickTransformPrivate
     return QQuickTransformPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<QQuickTransform *>': the list of QQuickTransform, which
+#  'QList[QQuickTransform]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuickTransform.
+QList.createKind(
+    QQuickTransform, 'address',
+    make='ritual_list_make_QQuickTransform_ptr',
+    add='ritual_list_add_QQuickTransform_ptr',
+    size='ritual_list_size_QQuickTransform_ptr',
+    at='ritual_list_at_QQuickTransform_ptr',
+    drop='ritual_list_drop_QQuickTransform_ptr',
+)

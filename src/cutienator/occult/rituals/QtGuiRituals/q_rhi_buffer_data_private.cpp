@@ -12,3 +12,53 @@ extern "C" Q_DECL_EXPORT
 QRhiBufferDataPrivate *ritual_ZN21QRhiBufferDataPrivateC1Ev() {
   return new QRhiBufferDataPrivate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  reads the data member int QRhiBufferDataPrivate::ref
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QRhiBufferDataPrivate3ref(QRhiBufferDataPrivate *self) {
+  return self->ref;
+}
+
+//  writes the data member int QRhiBufferDataPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QRhiBufferDataPrivate3ref(
+    QRhiBufferDataPrivate *self,
+    int value) {
+  self->ref = value;
+}
+
+//  reads the data member quint32 QRhiBufferDataPrivate::size
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QRhiBufferDataPrivate4size(
+    QRhiBufferDataPrivate *self) {
+  return self->size;
+}
+
+//  writes the data member quint32 QRhiBufferDataPrivate::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QRhiBufferDataPrivate4size(
+    QRhiBufferDataPrivate *self,
+    quint32 value) {
+  self->size = value;
+}
+
+//  reads the data member QByteArray QRhiBufferDataPrivate::largeData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_21QRhiBufferDataPrivate9largeData(
+    QRhiBufferDataPrivate *self) {
+  return &self->largeData;
+}
+
+//  writes the data member QByteArray QRhiBufferDataPrivate::largeData
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QRhiBufferDataPrivate9largeData(
+    QRhiBufferDataPrivate *self,
+    const QByteArray *value) {
+  self->largeData = *value;
+}

@@ -18,6 +18,7 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -40,8 +41,8 @@ class AotStats(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlJS::AotStats that has a ritual and that Python
   can call so far, 5 names in all: 'registerFile', 'addEntry', 'insert',
-  'saveToDisk', 'toJsonDocument'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'saveToDisk', 'toJsonDocument'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -159,9 +160,54 @@ class AotStats(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> AotStats:
+    """
+    Gives a new QQmlJS::AotStats made by Qt's copy constructor: a C++
+    QQmlJS::AotStats of its own, which Python owns, holding what this one
+    holds.
+    """
+    return AotStats(self)
+
+  def __deepcopy__(self, memo: dict) -> AotStats:
+    """As '__copy__': C++ copies a QQmlJS::AotStats whole."""
+    return AotStats(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlJS::AotStats::AotStats()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljs-aotstats.html#AotStats
+    """
+    #  QQmlJS::AotStats::AotStats()
+    self._noteCreation(AotStats, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS8AotStatsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: AotStats) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlJS::AotStats::AotStats(const
+    QQmlJS::AotStats &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljs-aotstats.html#AotStats
+
+    Parameters
+    ----------
+
+    other : AotStats
+      Passed on as a value: Qt reads the C++ QQmlJS::AotStats, which stays
+      Python's own.
+    """
+    #  QQmlJS::AotStats::AotStats(const QQmlJS::AotStats &other)
+    self._noteCreation(AotStats, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS8AotStatsC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,6 +15,65 @@
     ],
     "ritual_ZNK24QFileIconProviderPrivate7getIconERK9QFileInfo": [
       "address", "address", "address"
+    ],
+    "ritual_get_24QFileIconProviderPrivate8homePath": ["text", "address"],
+    "ritual_get_24QFileIconProviderPrivate4file": ["address", "address"],
+    "ritual_set_24QFileIconProviderPrivate4file": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QFileIconProviderPrivate8fileLink": ["address", "address"],
+    "ritual_set_24QFileIconProviderPrivate8fileLink": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QFileIconProviderPrivate9directory": ["address", "address"],
+    "ritual_set_24QFileIconProviderPrivate9directory": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QFileIconProviderPrivate13directoryLink": [
+      "address", "address"
+    ],
+    "ritual_set_24QFileIconProviderPrivate13directoryLink": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QFileIconProviderPrivate8harddisk": ["address", "address"],
+    "ritual_set_24QFileIconProviderPrivate8harddisk": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QFileIconProviderPrivate6floppy": ["address", "address"],
+    "ritual_set_24QFileIconProviderPrivate6floppy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QFileIconProviderPrivate5cdrom": ["address", "address"],
+    "ritual_set_24QFileIconProviderPrivate5cdrom": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QFileIconProviderPrivate3ram": ["address", "address"],
+    "ritual_set_24QFileIconProviderPrivate3ram": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QFileIconProviderPrivate7network": ["address", "address"],
+    "ritual_set_24QFileIconProviderPrivate7network": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QFileIconProviderPrivate8computer": ["address", "address"],
+    "ritual_set_24QFileIconProviderPrivate8computer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QFileIconProviderPrivate7desktop": ["address", "address"],
+    "ritual_set_24QFileIconProviderPrivate7desktop": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QFileIconProviderPrivate8trashcan": ["address", "address"],
+    "ritual_set_24QFileIconProviderPrivate8trashcan": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QFileIconProviderPrivate7generic": ["address", "address"],
+    "ritual_set_24QFileIconProviderPrivate7generic": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QFileIconProviderPrivate4home": ["address", "address"],
+    "ritual_set_24QFileIconProviderPrivate4home": [
+      "nothing", "address", "address"
     ]
   }
 }

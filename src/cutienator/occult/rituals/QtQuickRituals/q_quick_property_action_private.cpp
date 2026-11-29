@@ -150,3 +150,90 @@ bool ritual_take_QQuickPropertyActionPrivate(
     void *call) {
   return static_cast<CuteQQuickPropertyActionPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QObject * QQuickPropertyActionPrivate::target
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_27QQuickPropertyActionPrivate6target(
+    QQuickPropertyActionPrivate *self) {
+  return self->target;
+}
+
+//  writes the data member QObject * QQuickPropertyActionPrivate::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPropertyActionPrivate6target(
+    QQuickPropertyActionPrivate *self,
+    QObject *value) {
+  self->target = value;
+}
+
+//  reads the data member QString QQuickPropertyActionPrivate::propertyName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QQuickPropertyActionPrivate12propertyName(
+    QQuickPropertyActionPrivate *self) {
+  return new QString(self->propertyName);
+}
+
+//  writes the data member QString QQuickPropertyActionPrivate::propertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPropertyActionPrivate12propertyName(
+    QQuickPropertyActionPrivate *self,
+    const QString *value) {
+  self->propertyName = *value;
+}
+
+//  reads the data member QString QQuickPropertyActionPrivate::properties
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QQuickPropertyActionPrivate10properties(
+    QQuickPropertyActionPrivate *self) {
+  return new QString(self->properties);
+}
+
+//  writes the data member QString QQuickPropertyActionPrivate::properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPropertyActionPrivate10properties(
+    QQuickPropertyActionPrivate *self,
+    const QString *value) {
+  self->properties = *value;
+}
+
+//  reads the data member QList<QObject *>
+//      QQuickPropertyActionPrivate::targets
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_27QQuickPropertyActionPrivate7targets(
+    QQuickPropertyActionPrivate *self) {
+  return &self->targets;
+}
+
+//  writes the data member QList<QObject *>
+//      QQuickPropertyActionPrivate::targets
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPropertyActionPrivate7targets(
+    QQuickPropertyActionPrivate *self,
+    const QList<QObject *> *value) {
+  self->targets = *value;
+}
+
+//  reads the data member QList<QObject *>
+//      QQuickPropertyActionPrivate::exclude
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_27QQuickPropertyActionPrivate7exclude(
+    QQuickPropertyActionPrivate *self) {
+  return &self->exclude;
+}
+
+//  writes the data member QList<QObject *>
+//      QQuickPropertyActionPrivate::exclude
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPropertyActionPrivate7exclude(
+    QQuickPropertyActionPrivate *self,
+    const QList<QObject *> *value) {
+  self->exclude = *value;
+}

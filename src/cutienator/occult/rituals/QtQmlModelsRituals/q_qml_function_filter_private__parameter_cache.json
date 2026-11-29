@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN25QQmlFunctionFilterPrivate14ParameterCacheD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QQmlFunctionFilterPrivate14ParameterCacheC1Ev": ["address"],
+    "ritual_ZN25QQmlFunctionFilterPrivate14ParameterCacheC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QQmlFunctionFilterPrivate14ParameterCache10paramsInfo": [
+      "address", "address"
+    ],
+    "ritual_set_25QQmlFunctionFilterPrivate14ParameterCache10paramsInfo": [
+      "nothing", "address", "address"
     ]
   }
 }

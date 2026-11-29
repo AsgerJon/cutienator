@@ -159,3 +159,128 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QColorTransferFunctionD1Ev(QColorTransferFunction *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QColorTransferFunction::QColorTransferFunction(const
+//      QColorTransferFunction &other)
+extern "C" Q_DECL_EXPORT
+QColorTransferFunction *ritual_ZN22QColorTransferFunctionC1ERKS_(
+    const QColorTransferFunction *other) {
+  return new QColorTransferFunction(*other);
+}
+
+//  reads the data member float QColorTransferFunction::m_a
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QColorTransferFunction3m_a(QColorTransferFunction *self) {
+  return self->m_a;
+}
+
+//  writes the data member float QColorTransferFunction::m_a
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QColorTransferFunction3m_a(
+    QColorTransferFunction *self,
+    float value) {
+  self->m_a = value;
+}
+
+//  reads the data member float QColorTransferFunction::m_b
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QColorTransferFunction3m_b(QColorTransferFunction *self) {
+  return self->m_b;
+}
+
+//  writes the data member float QColorTransferFunction::m_b
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QColorTransferFunction3m_b(
+    QColorTransferFunction *self,
+    float value) {
+  self->m_b = value;
+}
+
+//  reads the data member float QColorTransferFunction::m_c
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QColorTransferFunction3m_c(QColorTransferFunction *self) {
+  return self->m_c;
+}
+
+//  writes the data member float QColorTransferFunction::m_c
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QColorTransferFunction3m_c(
+    QColorTransferFunction *self,
+    float value) {
+  self->m_c = value;
+}
+
+//  reads the data member float QColorTransferFunction::m_d
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QColorTransferFunction3m_d(QColorTransferFunction *self) {
+  return self->m_d;
+}
+
+//  writes the data member float QColorTransferFunction::m_d
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QColorTransferFunction3m_d(
+    QColorTransferFunction *self,
+    float value) {
+  self->m_d = value;
+}
+
+//  reads the data member float QColorTransferFunction::m_e
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QColorTransferFunction3m_e(QColorTransferFunction *self) {
+  return self->m_e;
+}
+
+//  writes the data member float QColorTransferFunction::m_e
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QColorTransferFunction3m_e(
+    QColorTransferFunction *self,
+    float value) {
+  self->m_e = value;
+}
+
+//  reads the data member float QColorTransferFunction::m_f
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QColorTransferFunction3m_f(QColorTransferFunction *self) {
+  return self->m_f;
+}
+
+//  writes the data member float QColorTransferFunction::m_f
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QColorTransferFunction3m_f(
+    QColorTransferFunction *self,
+    float value) {
+  self->m_f = value;
+}
+
+//  reads the data member float QColorTransferFunction::m_g
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QColorTransferFunction3m_g(QColorTransferFunction *self) {
+  return self->m_g;
+}
+
+//  writes the data member float QColorTransferFunction::m_g
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QColorTransferFunction3m_g(
+    QColorTransferFunction *self,
+    float value) {
+  self->m_g = value;
+}
+
+//  reads the data member Hints QColorTransferFunction::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QColorTransferFunction7m_flags(
+    QColorTransferFunction *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member Hints QColorTransferFunction::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QColorTransferFunction7m_flags(
+    QColorTransferFunction *self,
+    int value) {
+  self->m_flags = QFlags<QColorTransferFunction::Hint>::fromInt(value);
+}

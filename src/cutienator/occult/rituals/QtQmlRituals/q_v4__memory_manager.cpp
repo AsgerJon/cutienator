@@ -295,3 +295,313 @@ QV4::Heap::String *ritual_ZN3QV413MemoryManager19allocWithStringDataINS_6StringE
   return self->allocWithStringData<QV4::String, const QString &>(
       unmanagedSize, *arg1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4vtable_p.h>
+#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
+#include <QtCore/qlist.h>
+
+//  Heap::Object *QV4::MemoryManager::allocObjectWithMemberData(const
+//      QList<QV4::VTable> &vtable)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::Object *ritual_listed_ZN3QV413MemoryManager25allocObjectWithMemberDataEPKNS_6VTableEj(
+    QV4::MemoryManager *self,
+    const QList<QV4::VTable> *vtable) {
+  return self->allocObjectWithMemberData(
+      vtable->constData(), uint(vtable->size()));
+}
+
+//  reads the data member QV4::ExecutionEngine * QV4::MemoryManager::engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_3QV413MemoryManager6engine(
+    QV4::MemoryManager *self) {
+  return self->engine;
+}
+
+//  writes the data member QV4::ExecutionEngine * QV4::MemoryManager::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager6engine(
+    QV4::MemoryManager *self,
+    QV4::ExecutionEngine *value) {
+  self->engine = value;
+}
+
+//  reads the data member BlockAllocator QV4::MemoryManager::blockAllocator
+extern "C" Q_DECL_EXPORT
+QV4::BlockAllocator *ritual_get_3QV413MemoryManager14blockAllocator(
+    QV4::MemoryManager *self) {
+  return &self->blockAllocator;
+}
+
+//  writes the data member BlockAllocator QV4::MemoryManager::blockAllocator
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager14blockAllocator(
+    QV4::MemoryManager *self,
+    const QV4::BlockAllocator *value) {
+  self->blockAllocator = *value;
+}
+
+//  reads the data member BlockAllocator QV4::MemoryManager::icAllocator
+extern "C" Q_DECL_EXPORT
+QV4::BlockAllocator *ritual_get_3QV413MemoryManager11icAllocator(
+    QV4::MemoryManager *self) {
+  return &self->icAllocator;
+}
+
+//  writes the data member BlockAllocator QV4::MemoryManager::icAllocator
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager11icAllocator(
+    QV4::MemoryManager *self,
+    const QV4::BlockAllocator *value) {
+  self->icAllocator = *value;
+}
+
+//  reads the data member HugeItemAllocator
+//      QV4::MemoryManager::hugeItemAllocator
+extern "C" Q_DECL_EXPORT
+QV4::HugeItemAllocator *ritual_get_3QV413MemoryManager17hugeItemAllocator(
+    QV4::MemoryManager *self) {
+  return &self->hugeItemAllocator;
+}
+
+//  writes the data member HugeItemAllocator
+//      QV4::MemoryManager::hugeItemAllocator
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager17hugeItemAllocator(
+    QV4::MemoryManager *self,
+    const QV4::HugeItemAllocator *value) {
+  self->hugeItemAllocator = *value;
+}
+
+//  reads the data member PersistentValueStorage *
+//      QV4::MemoryManager::m_persistentValues
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValueStorage *ritual_get_3QV413MemoryManager18m_persistentValues(
+    QV4::MemoryManager *self) {
+  return self->m_persistentValues;
+}
+
+//  writes the data member PersistentValueStorage *
+//      QV4::MemoryManager::m_persistentValues
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager18m_persistentValues(
+    QV4::MemoryManager *self,
+    QV4::PersistentValueStorage *value) {
+  self->m_persistentValues = value;
+}
+
+//  reads the data member PersistentValueStorage *
+//      QV4::MemoryManager::m_weakValues
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValueStorage *ritual_get_3QV413MemoryManager12m_weakValues(
+    QV4::MemoryManager *self) {
+  return self->m_weakValues;
+}
+
+//  writes the data member PersistentValueStorage *
+//      QV4::MemoryManager::m_weakValues
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager12m_weakValues(
+    QV4::MemoryManager *self,
+    QV4::PersistentValueStorage *value) {
+  self->m_weakValues = value;
+}
+
+//  reads the data member QList<Value *>
+//      QV4::MemoryManager::m_pendingFreedObjectWrapperValue
+extern "C" Q_DECL_EXPORT
+QList<QV4::Value *> *ritual_get_3QV413MemoryManager32m_pendingFreedObjectWrapperValue(
+    QV4::MemoryManager *self) {
+  return &self->m_pendingFreedObjectWrapperValue;
+}
+
+//  writes the data member QList<Value *>
+//      QV4::MemoryManager::m_pendingFreedObjectWrapperValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager32m_pendingFreedObjectWrapperValue(
+    QV4::MemoryManager *self,
+    const QList<QV4::Value *> *value) {
+  self->m_pendingFreedObjectWrapperValue = *value;
+}
+
+//  reads the data member Heap::MapObject * QV4::MemoryManager::weakMaps
+extern "C" Q_DECL_EXPORT
+QV4::Heap::MapObject *ritual_get_3QV413MemoryManager8weakMaps(
+    QV4::MemoryManager *self) {
+  return self->weakMaps;
+}
+
+//  writes the data member Heap::MapObject * QV4::MemoryManager::weakMaps
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager8weakMaps(
+    QV4::MemoryManager *self,
+    QV4::Heap::MapObject *value) {
+  self->weakMaps = value;
+}
+
+//  reads the data member Heap::SetObject * QV4::MemoryManager::weakSets
+extern "C" Q_DECL_EXPORT
+QV4::Heap::SetObject *ritual_get_3QV413MemoryManager8weakSets(
+    QV4::MemoryManager *self) {
+  return self->weakSets;
+}
+
+//  writes the data member Heap::SetObject * QV4::MemoryManager::weakSets
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager8weakSets(
+    QV4::MemoryManager *self,
+    QV4::Heap::SetObject *value) {
+  self->weakSets = value;
+}
+
+//  reads the data member ObjectsForCompilationUnit *
+//      QV4::MemoryManager::m_recordedObjects
+extern "C" Q_DECL_EXPORT
+QV4::MemoryManager::ObjectsForCompilationUnit *ritual_get_3QV413MemoryManager17m_recordedObjects(
+    QV4::MemoryManager *self) {
+  return self->m_recordedObjects;
+}
+
+//  writes the data member ObjectsForCompilationUnit *
+//      QV4::MemoryManager::m_recordedObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager17m_recordedObjects(
+    QV4::MemoryManager *self,
+    QV4::MemoryManager::ObjectsForCompilationUnit *value) {
+  self->m_recordedObjects = value;
+}
+
+//  reads the data member std::size_t QV4::MemoryManager::unmanagedHeapSize
+extern "C" Q_DECL_EXPORT
+std::size_t ritual_get_3QV413MemoryManager17unmanagedHeapSize(
+    QV4::MemoryManager *self) {
+  return self->unmanagedHeapSize;
+}
+
+//  writes the data member std::size_t QV4::MemoryManager::unmanagedHeapSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager17unmanagedHeapSize(
+    QV4::MemoryManager *self,
+    std::size_t value) {
+  self->unmanagedHeapSize = value;
+}
+
+//  reads the data member std::size_t
+//      QV4::MemoryManager::unmanagedHeapSizeGCLimit
+extern "C" Q_DECL_EXPORT
+std::size_t ritual_get_3QV413MemoryManager24unmanagedHeapSizeGCLimit(
+    QV4::MemoryManager *self) {
+  return self->unmanagedHeapSizeGCLimit;
+}
+
+//  writes the data member std::size_t
+//      QV4::MemoryManager::unmanagedHeapSizeGCLimit
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager24unmanagedHeapSizeGCLimit(
+    QV4::MemoryManager *self,
+    std::size_t value) {
+  self->unmanagedHeapSizeGCLimit = value;
+}
+
+//  reads the data member std::size_t
+//      QV4::MemoryManager::usedSlotsAfterLastFullSweep
+extern "C" Q_DECL_EXPORT
+std::size_t ritual_get_3QV413MemoryManager27usedSlotsAfterLastFullSweep(
+    QV4::MemoryManager *self) {
+  return self->usedSlotsAfterLastFullSweep;
+}
+
+//  writes the data member std::size_t
+//      QV4::MemoryManager::usedSlotsAfterLastFullSweep
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager27usedSlotsAfterLastFullSweep(
+    QV4::MemoryManager *self,
+    std::size_t value) {
+  self->usedSlotsAfterLastFullSweep = value;
+}
+
+//  reads the data member Blockness QV4::MemoryManager::gcBlocked
+extern "C" Q_DECL_EXPORT
+QV4::MemoryManager::Blockness ritual_get_3QV413MemoryManager9gcBlocked(
+    QV4::MemoryManager *self) {
+  return self->gcBlocked;
+}
+
+//  writes the data member Blockness QV4::MemoryManager::gcBlocked
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager9gcBlocked(
+    QV4::MemoryManager *self,
+    QV4::MemoryManager::Blockness value) {
+  self->gcBlocked = value;
+}
+
+//  reads the data member bool QV4::MemoryManager::aggressiveGC
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV413MemoryManager12aggressiveGC(QV4::MemoryManager *self) {
+  return self->aggressiveGC;
+}
+
+//  writes the data member bool QV4::MemoryManager::aggressiveGC
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager12aggressiveGC(
+    QV4::MemoryManager *self,
+    bool value) {
+  self->aggressiveGC = value;
+}
+
+//  reads the data member bool QV4::MemoryManager::crossValidateIncrementalGC
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV413MemoryManager26crossValidateIncrementalGC(
+    QV4::MemoryManager *self) {
+  return self->crossValidateIncrementalGC;
+}
+
+//  writes the data member bool
+//      QV4::MemoryManager::crossValidateIncrementalGC
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager26crossValidateIncrementalGC(
+    QV4::MemoryManager *self,
+    bool value) {
+  self->crossValidateIncrementalGC = value;
+}
+
+#if defined(MM_STATS) || !defined(QT_NO_DEBUG)
+//  reads the data member int QV4::MemoryManager::allocationCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV413MemoryManager15allocationCount(
+    QV4::MemoryManager *self) {
+  return self->allocationCount;
+}
+#endif  // defined(MM_STATS) || !defined(QT_NO_DEBUG)
+
+#if defined(MM_STATS) || !defined(QT_NO_DEBUG)
+//  writes the data member int QV4::MemoryManager::allocationCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager15allocationCount(
+    QV4::MemoryManager *self,
+    int value) {
+  self->allocationCount = value;
+}
+#endif  // defined(MM_STATS) || !defined(QT_NO_DEBUG)
+
+#if defined(MM_STATS) || !defined(QT_NO_DEBUG)
+//  reads the data member size_t QV4::MemoryManager::lastAllocRequestedSlots
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_3QV413MemoryManager23lastAllocRequestedSlots(
+    QV4::MemoryManager *self) {
+  return self->lastAllocRequestedSlots;
+}
+#endif  // defined(MM_STATS) || !defined(QT_NO_DEBUG)
+
+#if defined(MM_STATS) || !defined(QT_NO_DEBUG)
+//  writes the data member size_t QV4::MemoryManager::lastAllocRequestedSlots
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager23lastAllocRequestedSlots(
+    QV4::MemoryManager *self,
+    size_t value) {
+  self->lastAllocRequestedSlots = value;
+}
+#endif  // defined(MM_STATS) || !defined(QT_NO_DEBUG)

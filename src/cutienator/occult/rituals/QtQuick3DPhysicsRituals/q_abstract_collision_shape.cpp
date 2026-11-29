@@ -428,3 +428,54 @@ bool ritual_take_QAbstractCollisionShape(
     void *call) {
   return static_cast<CuteQAbstractCollisionShape *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  reads the data member bool QAbstractCollisionShape::m_scaleDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QAbstractCollisionShape12m_scaleDirty(
+    QAbstractCollisionShape *self) {
+  return self->m_scaleDirty;
+}
+
+//  writes the data member bool QAbstractCollisionShape::m_scaleDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractCollisionShape12m_scaleDirty(
+    QAbstractCollisionShape *self,
+    bool value) {
+  self->m_scaleDirty = value;
+}
+
+//  reads the data member QVector3D QAbstractCollisionShape::m_prevScale
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QAbstractCollisionShape11m_prevScale(
+    QAbstractCollisionShape *self) {
+  return &self->m_prevScale;
+}
+
+//  writes the data member QVector3D QAbstractCollisionShape::m_prevScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractCollisionShape11m_prevScale(
+    QAbstractCollisionShape *self,
+    const QVector3D *value) {
+  self->m_prevScale = *value;
+}
+
+//  reads the data member bool QAbstractCollisionShape::m_enableDebugDraw
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QAbstractCollisionShape17m_enableDebugDraw(
+    QAbstractCollisionShape *self) {
+  return self->m_enableDebugDraw;
+}
+
+//  writes the data member bool QAbstractCollisionShape::m_enableDebugDraw
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractCollisionShape17m_enableDebugDraw(
+    QAbstractCollisionShape *self,
+    bool value) {
+  self->m_enableDebugDraw = value;
+}

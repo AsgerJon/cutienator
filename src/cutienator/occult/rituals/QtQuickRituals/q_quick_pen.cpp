@@ -114,3 +114,55 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QQuickPen19pixelAlignedChangedEv(QQuickPen *self) {
   self->pixelAlignedChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickPen::m_width
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_9QQuickPen7m_width(QQuickPen *self) {
+  return self->m_width;
+}
+
+//  writes the data member qreal QQuickPen::m_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuickPen7m_width(QQuickPen *self, qreal value) {
+  self->m_width = value;
+}
+
+//  reads the data member QColor QQuickPen::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_9QQuickPen7m_color(QQuickPen *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuickPen::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuickPen7m_color(QQuickPen *self, const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member bool QQuickPen::m_aligned
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QQuickPen9m_aligned(QQuickPen *self) {
+  return self->m_aligned;
+}
+
+//  writes the data member bool QQuickPen::m_aligned
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuickPen9m_aligned(QQuickPen *self, bool value) {
+  self->m_aligned = value;
+}
+
+//  reads the data member bool QQuickPen::m_valid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QQuickPen7m_valid(QQuickPen *self) {
+  return self->m_valid;
+}
+
+//  writes the data member bool QQuickPen::m_valid
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuickPen7m_valid(QQuickPen *self, bool value) {
+  self->m_valid = value;
+}

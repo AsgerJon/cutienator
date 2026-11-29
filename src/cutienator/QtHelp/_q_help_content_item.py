@@ -48,6 +48,9 @@ class QHelpContentItem(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QHelpContentItem::~QHelpContentItem()': the destructor: Python
     never removes a C++ QHelpContentItem.
+  - Qt's 'reads the data member QHelpContentItemPrivate *
+    QHelpContentItem::d': gives 'QHelpContentItemPrivate', which has no cute
+    class yet.
 
   What has no ritual
   ------------------

@@ -241,3 +241,38 @@ void ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueTypeD1Ev(
     Qt3DCore::Quick::QQuick3DColorValueType *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qcolor.h>
+
+//  Qt3DCore::Quick::QQuick3DColorValueType::QQuick3DColorValueType()
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QQuick3DColorValueType *ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueTypeC1Ev() {
+  return new Qt3DCore::Quick::QQuick3DColorValueType();
+}
+
+//  Qt3DCore::Quick::QQuick3DColorValueType::QQuick3DColorValueType(const
+//      Qt3DCore::Quick::QQuick3DColorValueType &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QQuick3DColorValueType *ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueTypeC1ERKS1_(
+    const Qt3DCore::Quick::QQuick3DColorValueType *other) {
+  return new Qt3DCore::Quick::QQuick3DColorValueType(*other);
+}
+
+//  reads the data member QColor Qt3DCore::Quick::QQuick3DColorValueType::v
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_8Qt3DCore5Quick22QQuick3DColorValueType1v(
+    Qt3DCore::Quick::QQuick3DColorValueType *self) {
+  return &self->v;
+}
+
+//  writes the data member QColor Qt3DCore::Quick::QQuick3DColorValueType::v
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Quick22QQuick3DColorValueType1v(
+    Qt3DCore::Quick::QQuick3DColorValueType *self,
+    const QColor *value) {
+  self->v = *value;
+}

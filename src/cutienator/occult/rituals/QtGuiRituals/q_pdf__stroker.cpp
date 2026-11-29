@@ -140,3 +140,78 @@ void ritual_ZN4QPdf7Stroker6setPenERK4QPen6QFlagsIN8QPainter10RenderHintEE(
 #endif  // !defined(QT_NO_PDF)
 
 #endif  // !defined(QT_NO_PDF)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_PDF)
+#include <QtGui/qtransform.h>
+
+//  reads the data member ByteStream * QPdf::Stroker::stream
+extern "C" Q_DECL_EXPORT
+QPdf::ByteStream *ritual_get_4QPdf7Stroker6stream(QPdf::Stroker *self) {
+  return self->stream;
+}
+
+//  writes the data member ByteStream * QPdf::Stroker::stream
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QPdf7Stroker6stream(
+    QPdf::Stroker *self,
+    QPdf::ByteStream *value) {
+  self->stream = value;
+}
+
+//  reads the data member bool QPdf::Stroker::first
+extern "C" Q_DECL_EXPORT
+bool ritual_get_4QPdf7Stroker5first(QPdf::Stroker *self) {
+  return self->first;
+}
+
+//  writes the data member bool QPdf::Stroker::first
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QPdf7Stroker5first(QPdf::Stroker *self, bool value) {
+  self->first = value;
+}
+
+//  reads the data member QTransform QPdf::Stroker::matrix
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_4QPdf7Stroker6matrix(QPdf::Stroker *self) {
+  return &self->matrix;
+}
+
+//  writes the data member QTransform QPdf::Stroker::matrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QPdf7Stroker6matrix(
+    QPdf::Stroker *self,
+    const QTransform *value) {
+  self->matrix = *value;
+}
+
+//  reads the data member bool QPdf::Stroker::cosmeticPen
+extern "C" Q_DECL_EXPORT
+bool ritual_get_4QPdf7Stroker11cosmeticPen(QPdf::Stroker *self) {
+  return self->cosmeticPen;
+}
+
+//  writes the data member bool QPdf::Stroker::cosmeticPen
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QPdf7Stroker11cosmeticPen(QPdf::Stroker *self, bool value) {
+  self->cosmeticPen = value;
+}
+
+//  reads the data member QStrokerOps * QPdf::Stroker::stroker
+extern "C" Q_DECL_EXPORT
+QStrokerOps *ritual_get_4QPdf7Stroker7stroker(QPdf::Stroker *self) {
+  return self->stroker;
+}
+
+//  writes the data member QStrokerOps * QPdf::Stroker::stroker
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QPdf7Stroker7stroker(
+    QPdf::Stroker *self,
+    QStrokerOps *value) {
+  self->stroker = value;
+}
+
+#endif  // !defined(QT_NO_PDF)

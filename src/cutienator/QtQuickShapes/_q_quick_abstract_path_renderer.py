@@ -20,6 +20,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..QtCore import QList
 from . import QQuickShapePath
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,10 +55,10 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickAbstractPathRenderer that has a ritual and
-  that Python can call so far, 18 names in all: 'beginSync', 'endSync',
+  that Python can call so far, 19 names in all: 'beginSync', 'endSync',
   'flags', 'setPath', 'setStrokeColor', 'setStrokeWidth',
-  'setCosmeticStroke', 'setJoinStyle', 'setCapStyle', 'setFillColor',
-  'setFillRule', 'setFillGradient', 'setStrokeGradient',
+  'setCosmeticStroke', 'setJoinStyle', 'setCapStyle', 'setStrokeStyle',
+  'setFillColor', 'setFillRule', 'setFillGradient', 'setStrokeGradient',
   'setFillTextureProvider', 'setFillTransform', 'setTriangulationScale',
   'handleSceneChange', 'updateNode'. None can be made from Python: one comes
   out of a function of another class that gives one back.
@@ -69,10 +70,13 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     destructor: Python never removes a C++ QQuickAbstractPathRenderer.
   - Qt's 'void QQuickAbstractPathRenderer::setAsyncCallback(void (*)(void *)
     a0, void *a1)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuickAbstractPathRenderer::setStrokeStyle(int index,
-    QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
-    QList<qreal> &dashPattern)': names 'QList<qreal>', which has no cute
-    class yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 23 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
 
   What to expect
   --------------
@@ -86,7 +90,7 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQuickAbstractPathRenderer.
   - Each name of Qt's QQuickAbstractPathRenderer that has no cute function
-    yet, 'setAsyncCallback', 'setStrokeStyle', holds a function that raises
+    yet, '__init__', 'setAsyncCallback', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -542,6 +546,48 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
         index, capStyle.value,
     )
 
+  @overload(int, QQuickShapePath.StrokeStyle, float, QList[float])
+  def setStrokeStyle(
+      self,
+      index: int,
+      strokeStyle: QQuickShapePath.StrokeStyle,
+      dashOffset: float,
+      dashPattern: QList[float],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickAbstractPathRenderer::setStrokeStyle(int index,
+    QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
+    QList<qreal> &dashPattern)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#setStrokeStyle
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    strokeStyle : QQuickShapePath.StrokeStyle
+      Passed on as its number.
+
+    dashOffset : float
+      Passed on as it is.
+
+    dashPattern : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQuickAbstractPathRenderer::setStrokeStyle(int index,
+    #      QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
+    #      QList<qreal> &dashPattern)
+    self.uglySide.call(
+        'ritual_ZN26QQuickAbstractPathRenderer14setStrokeStyleEiN15QQuickSh'
+        'apePath11StrokeStyleEdRK5QListIdE',
+        index, strokeStyle.value, dashOffset, self._valueOf(dashPattern),
+    )
+
   @overload(int, QColor)
   def setFillColor(self, index: int, color: QColor) -> None:
     """
@@ -761,6 +807,19 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQuickAbstractPathRenderer::QQuickAbstractPathRenderer()': the
+    class is abstract, so C++ cannot make one, and the C++ class of ours does
+    not fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QQuickAbstractPathRenderer.__init__' has no cute function yet. "
+        "Qt's 'QQuickAbstractPathRenderer::QQuickAbstractPathRenderer()': "
+        "the class is abstract, so C++ cannot make one, and the C++ class "
+        "of ours does not fill in every function it leaves open.")
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -876,18 +935,3 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
         "yet. Qt's 'void QQuickAbstractPathRenderer::setAsyncCallback(void "
         "(*)(void *) a0, void *a1)': takes a type Python has no way to hand "
         "over yet.")
-
-  @staticmethod
-  def setStrokeStyle(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickAbstractPathRenderer::setStrokeStyle(int index,
-    QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
-    QList<qreal> &dashPattern)': names 'QList<qreal>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickAbstractPathRenderer.setStrokeStyle' has no cute function "
-        "yet. Qt's 'void QQuickAbstractPathRenderer::setStrokeStyle(int "
-        "index, QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, "
-        "const QList<qreal> &dashPattern)': names 'QList<qreal>', which has "
-        "no cute class yet.")

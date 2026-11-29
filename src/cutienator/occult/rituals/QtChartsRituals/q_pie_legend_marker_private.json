@@ -39,6 +39,18 @@
     ],
     "ritual_own_ZN23QPieLegendMarkerPrivate7updatedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_23QPieLegendMarkerPrivate5q_ptr": ["address", "address"],
+    "ritual_set_23QPieLegendMarkerPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QPieLegendMarkerPrivate8m_series": ["address", "address"],
+    "ritual_set_23QPieLegendMarkerPrivate8m_series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QPieLegendMarkerPrivate7m_slice": ["address", "address"],
+    "ritual_set_23QPieLegendMarkerPrivate7m_slice": [
+      "nothing", "address", "address"
     ]
   }
 }

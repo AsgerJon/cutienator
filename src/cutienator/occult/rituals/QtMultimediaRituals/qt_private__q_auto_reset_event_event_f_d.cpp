@@ -84,3 +84,26 @@ void ritual_ZN9QtPrivate22QAutoResetEventEventFD9activatedEv(
 }
 
 #endif  // defined(Q_OS_LINUX) || defined(Q_OS_ANDROID) || defined(Q_OS_HARMONY)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_LINUX) || defined(Q_OS_ANDROID) || defined(Q_OS_HARMONY)
+
+//  reads the data member int QtPrivate::QAutoResetEventEventFD::m_fd
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QtPrivate22QAutoResetEventEventFD4m_fd(
+    QtPrivate::QAutoResetEventEventFD *self) {
+  return self->m_fd;
+}
+
+//  writes the data member int QtPrivate::QAutoResetEventEventFD::m_fd
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate22QAutoResetEventEventFD4m_fd(
+    QtPrivate::QAutoResetEventEventFD *self,
+    int value) {
+  self->m_fd = value;
+}
+
+#endif  // defined(Q_OS_LINUX) || defined(Q_OS_ANDROID) || defined(Q_OS_HARMONY)

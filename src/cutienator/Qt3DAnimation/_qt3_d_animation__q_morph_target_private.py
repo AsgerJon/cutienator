@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate, QStringList
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -40,7 +42,10 @@ class QMorphTargetPrivate(QObjectPrivate):
 
   Every function of Qt's Qt3DAnimation::QMorphTargetPrivate that has a ritual
   and that Python can call so far, 2 names in all: 'updateAttributeNames',
-  'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  'q_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DAnimation::QMorphTargetPrivate that Python can read are
+  attributes, 2 in all: 'm_attributeNames', 'm_targetAttributes'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +84,13 @@ class QMorphTargetPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::QMorphTargetPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_attributeNames = Field()
+  m_targetAttributes = Field()
 
   #  Virtual Variables
 
@@ -86,9 +98,83 @@ class QMorphTargetPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_attributeNames.GET
+  def _getM_attributeNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    Qt3DAnimation::QMorphTargetPrivate::m_attributeNames' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::QMorphTargetPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QStringList
+    #      Qt3DAnimation::QMorphTargetPrivate::m_attributeNames
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation19QMorphTargetPrivate16m_attributeNames',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_targetAttributes.GET
+  def _getM_targetAttributes(self) -> QList[Qt3DCore.QAttribute]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QAttribute *>
+    Qt3DAnimation::QMorphTargetPrivate::m_targetAttributes' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::QMorphTargetPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<Qt3DCore::QAttribute *>
+    #      Qt3DAnimation::QMorphTargetPrivate::m_targetAttributes
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation19QMorphTargetPrivate18m_targetAttribute'
+        's',
+    )
+    return QList[Qt3DCore.QAttribute]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attributeNames.SET
+  def _setM_attributeNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    Qt3DAnimation::QMorphTargetPrivate::m_attributeNames'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_attributeNames', value, QStringList)
+    #  writes the data member QStringList
+    #      Qt3DAnimation::QMorphTargetPrivate::m_attributeNames
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation19QMorphTargetPrivate16m_attributeNames',
+        self._valueOf(value),
+    )
+
+  @m_targetAttributes.SET
+  def _setM_targetAttributes(
+      self,
+      value: QList[Qt3DCore.QAttribute],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QAttribute *>
+    Qt3DAnimation::QMorphTargetPrivate::m_targetAttributes'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QAttribute](value)
+    if not isinstance(value, QList[Qt3DCore.QAttribute]):
+      raise TypeException(
+          'm_targetAttributes', value, QList[Qt3DCore.QAttribute])
+    #  writes the data member QList<Qt3DCore::QAttribute *>
+    #      Qt3DAnimation::QMorphTargetPrivate::m_targetAttributes
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation19QMorphTargetPrivate18m_targetAttribute'
+        's',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -142,3 +142,149 @@ void ritual_ZN16QQuickWheelEvent11setAcceptedEb(
 }
 
 #endif  // QT_CONFIG(wheelevent)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wheelevent)
+
+//  reads the data member const QPointingDevice * QQuickWheelEvent::_device
+extern "C" Q_DECL_EXPORT
+const QPointingDevice *ritual_get_16QQuickWheelEvent7_device(
+    QQuickWheelEvent *self) {
+  return self->_device;
+}
+
+//  writes the data member const QPointingDevice * QQuickWheelEvent::_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickWheelEvent7_device(
+    QQuickWheelEvent *self,
+    const QPointingDevice *value) {
+  self->_device = value;
+}
+
+//  reads the data member qreal QQuickWheelEvent::_x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickWheelEvent2_x(QQuickWheelEvent *self) {
+  return self->_x;
+}
+
+//  writes the data member qreal QQuickWheelEvent::_x
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickWheelEvent2_x(QQuickWheelEvent *self, qreal value) {
+  self->_x = value;
+}
+
+//  reads the data member qreal QQuickWheelEvent::_y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickWheelEvent2_y(QQuickWheelEvent *self) {
+  return self->_y;
+}
+
+//  writes the data member qreal QQuickWheelEvent::_y
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickWheelEvent2_y(QQuickWheelEvent *self, qreal value) {
+  self->_y = value;
+}
+
+//  reads the data member QPoint QQuickWheelEvent::_angleDelta
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_16QQuickWheelEvent11_angleDelta(QQuickWheelEvent *self) {
+  return &self->_angleDelta;
+}
+
+//  writes the data member QPoint QQuickWheelEvent::_angleDelta
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickWheelEvent11_angleDelta(
+    QQuickWheelEvent *self,
+    const QPoint *value) {
+  self->_angleDelta = *value;
+}
+
+//  reads the data member QPoint QQuickWheelEvent::_pixelDelta
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_16QQuickWheelEvent11_pixelDelta(QQuickWheelEvent *self) {
+  return &self->_pixelDelta;
+}
+
+//  writes the data member QPoint QQuickWheelEvent::_pixelDelta
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickWheelEvent11_pixelDelta(
+    QQuickWheelEvent *self,
+    const QPoint *value) {
+  self->_pixelDelta = *value;
+}
+
+//  reads the data member Qt::MouseButtons QQuickWheelEvent::_buttons
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuickWheelEvent8_buttons(QQuickWheelEvent *self) {
+  return static_cast<int>(self->_buttons.toInt());
+}
+
+//  writes the data member Qt::MouseButtons QQuickWheelEvent::_buttons
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickWheelEvent8_buttons(
+    QQuickWheelEvent *self,
+    int value) {
+  self->_buttons = QFlags<Qt::MouseButton>::fromInt(value);
+}
+
+//  reads the data member Qt::KeyboardModifiers QQuickWheelEvent::_modifiers
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuickWheelEvent10_modifiers(QQuickWheelEvent *self) {
+  return static_cast<int>(self->_modifiers.toInt());
+}
+
+//  writes the data member Qt::KeyboardModifiers QQuickWheelEvent::_modifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickWheelEvent10_modifiers(
+    QQuickWheelEvent *self,
+    int value) {
+  self->_modifiers = QFlags<Qt::KeyboardModifier>::fromInt(value);
+}
+
+//  reads the data member Qt::ScrollPhase QQuickWheelEvent::_phase
+extern "C" Q_DECL_EXPORT
+Qt::ScrollPhase ritual_get_16QQuickWheelEvent6_phase(
+    QQuickWheelEvent *self) {
+  return self->_phase;
+}
+
+//  writes the data member Qt::ScrollPhase QQuickWheelEvent::_phase
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickWheelEvent6_phase(
+    QQuickWheelEvent *self,
+    Qt::ScrollPhase value) {
+  self->_phase = value;
+}
+
+//  reads the data member bool QQuickWheelEvent::_inverted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickWheelEvent9_inverted(QQuickWheelEvent *self) {
+  return self->_inverted;
+}
+
+//  writes the data member bool QQuickWheelEvent::_inverted
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickWheelEvent9_inverted(
+    QQuickWheelEvent *self,
+    bool value) {
+  self->_inverted = value;
+}
+
+//  reads the data member bool QQuickWheelEvent::_accepted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickWheelEvent9_accepted(QQuickWheelEvent *self) {
+  return self->_accepted;
+}
+
+//  writes the data member bool QQuickWheelEvent::_accepted
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickWheelEvent9_accepted(
+    QQuickWheelEvent *self,
+    bool value) {
+  self->_accepted = value;
+}
+
+#endif  // QT_CONFIG(wheelevent)

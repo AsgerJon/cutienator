@@ -183,3 +183,59 @@ void ritual_own_ZN13QQmlValueType15objectDestroyedEP7QObject(
     QObject *a0) {
   self->QQmlValueType::objectDestroyed(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlValueType::QQmlValueType(const QQmlValueType &other)
+extern "C" Q_DECL_EXPORT
+QQmlValueType *ritual_ZN13QQmlValueTypeC1ERKS_(const QQmlValueType *other) {
+  return new CuteQQmlValueType(*other);
+}
+
+//  reads the data member QMetaType QQmlValueType::m_metaType
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_get_13QQmlValueType10m_metaType(QQmlValueType *self) {
+  return &self->m_metaType;
+}
+
+//  writes the data member QMetaType QQmlValueType::m_metaType
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlValueType10m_metaType(
+    QQmlValueType *self,
+    const QMetaType *value) {
+  self->m_metaType = *value;
+}
+
+//  reads the data member const QMetaObject *
+//      QQmlValueType::m_staticMetaObject
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_13QQmlValueType18m_staticMetaObject(
+    QQmlValueType *self) {
+  return self->m_staticMetaObject;
+}
+
+//  writes the data member const QMetaObject *
+//      QQmlValueType::m_staticMetaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlValueType18m_staticMetaObject(
+    QQmlValueType *self,
+    const QMetaObject *value) {
+  self->m_staticMetaObject = value;
+}
+
+//  reads the data member QMetaObject * QQmlValueType::m_dynamicMetaObject
+extern "C" Q_DECL_EXPORT
+QMetaObject *ritual_get_13QQmlValueType19m_dynamicMetaObject(
+    QQmlValueType *self) {
+  return self->m_dynamicMetaObject;
+}
+
+//  writes the data member QMetaObject * QQmlValueType::m_dynamicMetaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlValueType19m_dynamicMetaObject(
+    QQmlValueType *self,
+    QMetaObject *value) {
+  self->m_dynamicMetaObject = value;
+}

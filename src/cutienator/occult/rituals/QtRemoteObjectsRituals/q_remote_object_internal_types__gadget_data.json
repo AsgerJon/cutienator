@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN26QRemoteObjectInternalTypes10GadgetDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QRemoteObjectInternalTypes10GadgetDataC1Ev": ["address"],
+    "ritual_ZN26QRemoteObjectInternalTypes10GadgetDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes10GadgetData10properties": [
+      "address", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes10GadgetData10properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes10GadgetData5enums": [
+      "address", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes10GadgetData5enums": [
+      "nothing", "address", "address"
     ]
   }
 }

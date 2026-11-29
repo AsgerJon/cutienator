@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +51,10 @@ class FieldLookupTable(CuteMixin, metaclass=MetaCute):
   'dynamicDataCapacity', 'maxDynamicDataCapacity', 'clearDynamicTable',
   'indexIsValid', 'indexOf', 'field', 'fieldName', 'fieldValue',
   'setMaxDynamicTableSize', 'front', 'back'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's HPack::FieldLookupTable that
+  Python can read are attributes, 8 in all: 'maxTableSize', 'tableCapacity',
+  'useIndex', 'nDynamic', 'begin', 'end', 'dataSize', 'dummyDst'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,12 +117,100 @@ class FieldLookupTable(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's HPack::FieldLookupTable, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  maxTableSize = Field()
+  tableCapacity = Field()
+  useIndex = Field()
+  nDynamic = Field()
+  begin = Field()
+  end = Field()
+  dataSize = Field()
+  dummyDst = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @maxTableSize.GET
+  def _getMaxTableSize(self) -> int:
+    """
+    Reads Qt's data member 'quint32 HPack::FieldLookupTable::maxTableSize'.
+    """
+    #  reads the data member quint32 HPack::FieldLookupTable::maxTableSize
+    return self.uglySide.call(
+        'ritual_get_5HPack16FieldLookupTable12maxTableSize',
+    )
+
+  @tableCapacity.GET
+  def _getTableCapacity(self) -> int:
+    """
+    Reads Qt's data member 'quint32 HPack::FieldLookupTable::tableCapacity'.
+    """
+    #  reads the data member quint32 HPack::FieldLookupTable::tableCapacity
+    return self.uglySide.call(
+        'ritual_get_5HPack16FieldLookupTable13tableCapacity',
+    )
+
+  @useIndex.GET
+  def _getUseIndex(self) -> bool:
+    """
+    Reads Qt's data member 'bool HPack::FieldLookupTable::useIndex'.
+    """
+    #  reads the data member bool HPack::FieldLookupTable::useIndex
+    return self.uglySide.call('ritual_get_5HPack16FieldLookupTable8useIndex')
+
+  @nDynamic.GET
+  def _getNDynamic(self) -> int:
+    """
+    Reads Qt's data member 'quint32 HPack::FieldLookupTable::nDynamic'.
+    """
+    #  reads the data member quint32 HPack::FieldLookupTable::nDynamic
+    return self.uglySide.call('ritual_get_5HPack16FieldLookupTable8nDynamic')
+
+  @begin.GET
+  def _getBegin(self) -> int:
+    """
+    Reads Qt's data member 'quint32 HPack::FieldLookupTable::begin'.
+    """
+    #  reads the data member quint32 HPack::FieldLookupTable::begin
+    return self.uglySide.call('ritual_get_5HPack16FieldLookupTable5begin')
+
+  @end.GET
+  def _getEnd(self) -> int:
+    """
+    Reads Qt's data member 'quint32 HPack::FieldLookupTable::end'.
+    """
+    #  reads the data member quint32 HPack::FieldLookupTable::end
+    return self.uglySide.call('ritual_get_5HPack16FieldLookupTable3end')
+
+  @dataSize.GET
+  def _getDataSize(self) -> int:
+    """
+    Reads Qt's data member 'quint32 HPack::FieldLookupTable::dataSize'.
+    """
+    #  reads the data member quint32 HPack::FieldLookupTable::dataSize
+    return self.uglySide.call('ritual_get_5HPack16FieldLookupTable8dataSize')
+
+  @dummyDst.GET
+  def _getDummyDst(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray HPack::FieldLookupTable::dummyDst' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this HPack::FieldLookupTable. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray HPack::FieldLookupTable::dummyDst
+    address = self.uglySide.call(
+        'ritual_get_5HPack16FieldLookupTable8dummyDst',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def numberOfEntries(self) -> int:
     """
@@ -394,6 +487,101 @@ class FieldLookupTable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @maxTableSize.SET
+  def _setMaxTableSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 HPack::FieldLookupTable::maxTableSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxTableSize', value, int)
+    #  writes the data member quint32 HPack::FieldLookupTable::maxTableSize
+    self.uglySide.call(
+        'ritual_set_5HPack16FieldLookupTable12maxTableSize', value,
+    )
+
+  @tableCapacity.SET
+  def _setTableCapacity(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 HPack::FieldLookupTable::tableCapacity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tableCapacity', value, int)
+    #  writes the data member quint32 HPack::FieldLookupTable::tableCapacity
+    self.uglySide.call(
+        'ritual_set_5HPack16FieldLookupTable13tableCapacity', value,
+    )
+
+  @useIndex.SET
+  def _setUseIndex(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool HPack::FieldLookupTable::useIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('useIndex', value, bool)
+    #  writes the data member bool HPack::FieldLookupTable::useIndex
+    self.uglySide.call('ritual_set_5HPack16FieldLookupTable8useIndex', value)
+
+  @nDynamic.SET
+  def _setNDynamic(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 HPack::FieldLookupTable::nDynamic'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nDynamic', value, int)
+    #  writes the data member quint32 HPack::FieldLookupTable::nDynamic
+    self.uglySide.call('ritual_set_5HPack16FieldLookupTable8nDynamic', value)
+
+  @begin.SET
+  def _setBegin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 HPack::FieldLookupTable::begin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('begin', value, int)
+    #  writes the data member quint32 HPack::FieldLookupTable::begin
+    self.uglySide.call('ritual_set_5HPack16FieldLookupTable5begin', value)
+
+  @end.SET
+  def _setEnd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 HPack::FieldLookupTable::end'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('end', value, int)
+    #  writes the data member quint32 HPack::FieldLookupTable::end
+    self.uglySide.call('ritual_set_5HPack16FieldLookupTable3end', value)
+
+  @dataSize.SET
+  def _setDataSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 HPack::FieldLookupTable::dataSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dataSize', value, int)
+    #  writes the data member quint32 HPack::FieldLookupTable::dataSize
+    self.uglySide.call('ritual_set_5HPack16FieldLookupTable8dataSize', value)
+
+  @dummyDst.SET
+  def _setDummyDst(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray HPack::FieldLookupTable::dummyDst'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('dummyDst', value, QByteArray)
+    #  writes the data member QByteArray HPack::FieldLookupTable::dummyDst
+    self.uglySide.call(
+        'ritual_set_5HPack16FieldLookupTable8dummyDst', self._valueOf(value),
+    )
 
   @overload(int)
   def setMaxDynamicTableSize(self, size: int) -> None:

@@ -12,11 +12,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt
+from . import Qt, QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -59,9 +61,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   'indexOfProperty', 'indexOfClassInfo', 'constructor', 'method',
   'enumerator', 'property', 'classInfo', 'userProperty', 'checkConnectArgs',
   'normalizedSignature', 'normalizedType', 'connect', 'disconnect',
-  'disconnectOne', 'connectSlotsByName', 'invokeMethod', 'newInstance'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'disconnectOne', 'connectSlotsByName', 'invokeMethod', 'newInstance'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,10 +91,10 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     parameterCount, const void *const *params, const char *const *names,
     const QtPrivate::QMetaTypeInterface *const *metaTypes)': names 'void
     *const', which has no cute class yet.
-  - Qt's 'QObject *QMetaObject::newInstanceImpl(const QMetaObject *mobj,
-    qsizetype parameterCount, const void **parameters, const char
-    **typeNames, const QtPrivate::QMetaTypeInterface **metaTypes)': takes a
-    type Python has no way to hand over yet.
+  - Qt's 'QObject *QMetaObject::newInstanceImpl(const QList<QMetaObject>
+    &mobj, const void **parameters, const char **typeNames, const
+    QtPrivate::QMetaTypeInterface **metaTypes)': takes a type Python has no
+    way to hand over yet.
   - Qt's 'QMetaObject::Connection QMetaObject::connectImpl(const QObject
     *sender, const QMetaMethod &signal, const QObject *receiver, void
     **slotPtr, QtPrivate::QSlotObjectBase *slot, Qt::ConnectionType type)':
@@ -104,7 +105,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  15 of the 67 functions Qt declares: 15 a template.
+  15 of the 69 functions Qt declares: 15 a template.
 
   What to expect
   --------------
@@ -181,6 +182,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       type Python has no way to hand over yet.
     - Qt's 'Connection &QMetaObject::Connection::operator=(Connection
       &&other)': assignment: Python binds a name and has no operator for it.
+    - Qt's 'reads the data member void * QMetaObject::Connection::d_ptr':
+      gives 'void', which has no cute class yet.
 
     What to expect
     --------------
@@ -248,6 +251,18 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Connection:
+      """
+      Gives a new QMetaObject::Connection made by Qt's copy constructor: a
+      C++ QMetaObject::Connection of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QMetaObject.Connection(self)
+
+    def __deepcopy__(self, memo: dict) -> Connection:
+      """As '__copy__': C++ copies a QMetaObject::Connection whole."""
+      return QMetaObject.Connection(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,6 +344,19 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
           self._addressOf(other),
       )
 
+  #  Qt's 'QList<QMetaObject::Connection>': the list of
+  #  QMetaObject::Connection, which 'QList[Connection]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QMetaObject::Connection.
+  QList.createKind(
+      Connection, 'value',
+      make='ritual_list_make_QMetaObject__Connection',
+      add='ritual_list_add_QMetaObject__Connection',
+      size='ritual_list_size_QMetaObject__Connection',
+      at='ritual_list_at_QMetaObject__Connection',
+      drop='ritual_list_drop_QMetaObject__Connection',
+  )
+
   class Data(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QMetaObject::Data: a plain Python object standing
@@ -341,14 +369,34 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QMetaObject::Data yet. None can be made from Python:
-    one comes out of a function of another class that gives one back.
+    No function of Qt's QMetaObject::Data yet. It can be made from Python, in
+    2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
     - Qt's 'QMetaObject::Data::~Data()': the destructor: Python removes its
       C++ QMetaObject::Data by it, and has no other use for it.
+    - Qt's 'reads the data member SuperData QMetaObject::Data::superdata':
+      names 'QMetaObject::SuperData', which stands beside this class inside
+      'QMetaObject' and cannot be named from here.
+    - Qt's 'reads the data member const uint *
+      QMetaObject::Data::stringdata': gives 'unsigned int', which has no cute
+      class yet.
+    - Qt's 'reads the data member const uint * QMetaObject::Data::data':
+      gives 'unsigned int', which has no cute class yet.
+    - Qt's 'reads the data member StaticMetacallFunction
+      QMetaObject::Data::static_metacall': gives a type Python has no way to
+      take yet.
+    - Qt's 'reads the data member const SuperData *
+      QMetaObject::Data::relatedMetaObjects': gives 'QMetaObject::SuperData',
+      which stands beside this class inside 'QMetaObject' and cannot be named
+      from here.
+    - Qt's 'reads the data member const QtPrivate::QMetaTypeInterface *const
+      * QMetaObject::Data::metaTypes': gives 'QtPrivate::QMetaTypeInterface
+      *const', which has no cute class yet.
+    - Qt's 'reads the data member void * QMetaObject::Data::extradata': gives
+      'void', which has no cute class yet.
 
     What to expect
     --------------
@@ -405,9 +453,54 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Data:
+      """
+      Gives a new QMetaObject::Data made by Qt's copy constructor: a C++
+      QMetaObject::Data of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QMetaObject.Data(self)
+
+    def __deepcopy__(self, memo: dict) -> Data:
+      """As '__copy__': C++ copies a QMetaObject::Data whole."""
+      return QMetaObject.Data(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QMetaObject::Data::Data()', which is
+      called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaobject-data.html#Data
+      """
+      #  QMetaObject::Data::Data()
+      self._noteCreation(QMetaObject.Data, lambda: Rituals.call(
+          'ritual_ZN11QMetaObject4DataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QMetaObject.Data) -> None:
+      """
+      Notes what was given, for Qt's 'QMetaObject::Data::Data(const
+      QMetaObject::Data &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qmetaobject-data.html#Data
+
+      Parameters
+      ----------
+
+      other : QMetaObject.Data
+        Passed on as a value: Qt reads the C++ QMetaObject::Data, which stays
+        Python's own.
+      """
+      #  QMetaObject::Data::Data(const QMetaObject::Data &other)
+      self._noteCreation(QMetaObject.Data, lambda: Rituals.call(
+          'ritual_ZN11QMetaObject4DataC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -442,7 +535,9 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QMetaObject::SuperData yet. It can be made from
-    Python, in 2 ways; see '__init__'.
+    Python, in 3 ways; see '__init__'. The data members of Qt's
+    QMetaObject::SuperData that Python can read are attributes, 1 in all:
+    'direct'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -462,7 +557,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     What has no ritual
     ------------------
 
-    1 of the 8 functions Qt declares: 1 a template.
+    1 of the 9 functions Qt declares: 1 a template.
 
     What to expect
     --------------
@@ -515,6 +610,12 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QMetaObject::SuperData, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    direct = Field()
 
     #  Virtual Variables
 
@@ -522,9 +623,38 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @direct.GET
+    def _getDirect(self) -> Optional[QMetaObject]:
+      """
+      Reads Qt's data member 'const QMetaObject *
+      QMetaObject::SuperData::direct'.
+      """
+      #  reads the data member const QMetaObject *
+      #      QMetaObject::SuperData::direct
+      address = self.uglySide.call(
+          'ritual_get_11QMetaObject9SuperData6direct',
+      )
+      return QMetaObject._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @direct.SET
+    def _setDirect(self, value: QMetaObject) -> None:
+      """
+      Writes Qt's data member 'const QMetaObject *
+      QMetaObject::SuperData::direct'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, (QMetaObject, NoneType)):
+        raise TypeException('direct', value, QMetaObject, NoneType)
+      #  writes the data member const QMetaObject *
+      #      QMetaObject::SuperData::direct
+      self.uglySide.call(
+          'ritual_set_11QMetaObject9SuperData6direct',
+          self._addressOf(value, 'QMetaObject'),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -533,6 +663,18 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SuperData:
+      """
+      Gives a new QMetaObject::SuperData made by Qt's copy constructor: a C++
+      QMetaObject::SuperData of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QMetaObject.SuperData(self)
+
+    def __deepcopy__(self, memo: dict) -> SuperData:
+      """As '__copy__': C++ copies a QMetaObject::SuperData whole."""
+      return QMetaObject.SuperData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -573,6 +715,28 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QMetaObject.SuperData, lambda: Rituals.call(
           'ritual_ZN11QMetaObject9SuperDataC1EPKS_',
           self._addressOf(mo, 'QMetaObject'),
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QMetaObject.SuperData) -> None:
+      """
+      Notes what was given, for Qt's 'QMetaObject::SuperData::SuperData(const
+      QMetaObject::SuperData &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmetaobject-superdata.html#SuperData
+
+      Parameters
+      ----------
+
+      other : QMetaObject.SuperData
+        Passed on as a value: Qt reads the C++ QMetaObject::SuperData, which
+        stays Python's own.
+      """
+      #  QMetaObject::SuperData::SuperData(const QMetaObject::SuperData
+      #      &other)
+      self._noteCreation(QMetaObject.SuperData, lambda: Rituals.call(
+          'ritual_ZN11QMetaObject9SuperDataC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2037,9 +2201,53 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMetaObject:
+    """
+    Gives a new QMetaObject made by Qt's copy constructor: a C++ QMetaObject
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QMetaObject(self)
+
+  def __deepcopy__(self, memo: dict) -> QMetaObject:
+    """As '__copy__': C++ copies a QMetaObject whole."""
+    return QMetaObject(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QMetaObject::QMetaObject()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#QMetaObject
+    """
+    #  QMetaObject::QMetaObject()
+    self._noteCreation(QMetaObject, lambda: Rituals.call(
+        'ritual_ZN11QMetaObjectC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMetaObject) -> None:
+    """
+    Notes what was given, for Qt's 'QMetaObject::QMetaObject(const
+    QMetaObject &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#QMetaObject
+
+    Parameters
+    ----------
+
+    other : QMetaObject
+      Passed on as a value: Qt reads the C++ QMetaObject, which stays
+      Python's own.
+    """
+    #  QMetaObject::QMetaObject(const QMetaObject &other)
+    self._noteCreation(QMetaObject, lambda: Rituals.call(
+        'ritual_ZN11QMetaObjectC1ERKS_', self._valueOf(other, 'QMetaObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2154,17 +2362,17 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def newInstanceImpl(*__, **_) -> Never:
     """
-    Qt's 'QObject *QMetaObject::newInstanceImpl(const QMetaObject *mobj,
-    qsizetype parameterCount, const void **parameters, const char
-    **typeNames, const QtPrivate::QMetaTypeInterface **metaTypes)': takes a
-    type Python has no way to hand over yet.
+    Qt's 'QObject *QMetaObject::newInstanceImpl(const QList<QMetaObject>
+    &mobj, const void **parameters, const char **typeNames, const
+    QtPrivate::QMetaTypeInterface **metaTypes)': takes a type Python has no
+    way to hand over yet.
     """
     raise NotImplementedError(
         "'QMetaObject.newInstanceImpl' has no cute function yet. Qt's "
-        "'QObject *QMetaObject::newInstanceImpl(const QMetaObject *mobj, "
-        "qsizetype parameterCount, const void **parameters, const char "
-        "**typeNames, const QtPrivate::QMetaTypeInterface **metaTypes)': "
-        "takes a type Python has no way to hand over yet.")
+        "'QObject *QMetaObject::newInstanceImpl(const QList<QMetaObject> "
+        "&mobj, const void **parameters, const char **typeNames, const "
+        "QtPrivate::QMetaTypeInterface **metaTypes)': takes a type Python "
+        "has no way to hand over yet.")
 
   @staticmethod
   def staticMetaObject(*__, **_) -> Never:
@@ -2187,3 +2395,32 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         "'QMetaObject.static_metacall' has no cute function yet. Qt's 'int "
         "QMetaObject::static_metacall(Call a0, int a1, void **a2) const': "
         "takes a type Python has no way to hand over yet.")
+
+
+#  Qt's 'QList<QMetaObject>': the list of QMetaObject, which
+#  'QList[QMetaObject]' gives. It is made here, so that there is one as soon
+#  as there can be a QMetaObject.
+QList.createKind(
+    QMetaObject, 'value',
+    make='ritual_list_make_QMetaObject',
+    add='ritual_list_add_QMetaObject',
+    size='ritual_list_size_QMetaObject',
+    at='ritual_list_at_QMetaObject',
+    drop='ritual_list_drop_QMetaObject',
+)
+
+
+#  Qt's 'QHash<QString, QMetaObject *>': the QHash from text to QMetaObject,
+#  which 'QHash[str, QMetaObject]' gives. It is completed here, in the file
+#  of the class of its values.
+QHash.createKind(
+    str, QMetaObject, 'address',
+    make='ritual_map_make_QHash_QString_QMetaObject_ptr',
+    put='ritual_map_put_QHash_QString_QMetaObject_ptr',
+    size='ritual_map_size_QHash_QString_QMetaObject_ptr',
+    key='ritual_map_key_QHash_QString_QMetaObject_ptr',
+    value='ritual_map_value_QHash_QString_QMetaObject_ptr',
+    has='ritual_map_has_QHash_QString_QMetaObject_ptr',
+    get='ritual_map_get_QHash_QString_QMetaObject_ptr',
+    drop='ritual_map_drop_QHash_QString_QMetaObject_ptr',
+)

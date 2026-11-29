@@ -20,6 +20,42 @@
     ],
     "ritual_take_Qt3DRender_QRenderSurfaceSelectorPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender29QRenderSurfaceSelectorPrivate9m_surface": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender29QRenderSurfaceSelectorPrivate9m_surface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender29QRenderSurfaceSelectorPrivate26m_externalRenderTargetSize": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender29QRenderSurfaceSelectorPrivate26m_externalRenderTargetSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender29QRenderSurfaceSelectorPrivate19m_surfacePixelRatio": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender29QRenderSurfaceSelectorPrivate19m_surfacePixelRatio": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender29QRenderSurfaceSelectorPrivate12m_heightConn": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender29QRenderSurfaceSelectorPrivate12m_heightConn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender29QRenderSurfaceSelectorPrivate11m_widthConn": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender29QRenderSurfaceSelectorPrivate11m_widthConn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender29QRenderSurfaceSelectorPrivate12m_screenConn": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender29QRenderSurfaceSelectorPrivate12m_screenConn": [
+      "nothing", "address", "address"
     ]
   }
 }

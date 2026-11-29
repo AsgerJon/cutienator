@@ -30,3 +30,50 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV415JSCallArgumentsD1Ev(QV4::JSCallArguments *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::JSCallArguments::JSCallArguments(const QV4::JSCallArguments &other)
+extern "C" Q_DECL_EXPORT
+QV4::JSCallArguments *ritual_ZN3QV415JSCallArgumentsC1ERKS0_(
+    const QV4::JSCallArguments *other) {
+  return new QV4::JSCallArguments(*other);
+}
+
+//  reads the data member Value * QV4::JSCallArguments::thisObject
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV415JSCallArguments10thisObject(
+    QV4::JSCallArguments *self) {
+  return self->thisObject;
+}
+
+//  writes the data member Value * QV4::JSCallArguments::thisObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415JSCallArguments10thisObject(
+    QV4::JSCallArguments *self,
+    QV4::Value *value) {
+  self->thisObject = value;
+}
+
+//  reads the data member Value * QV4::JSCallArguments::args
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV415JSCallArguments4args(
+    QV4::JSCallArguments *self) {
+  return self->args;
+}
+
+//  writes the data member Value * QV4::JSCallArguments::args
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415JSCallArguments4args(
+    QV4::JSCallArguments *self,
+    QV4::Value *value) {
+  self->args = value;
+}
+
+//  reads the data member const int QV4::JSCallArguments::argc
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV415JSCallArguments4argc(QV4::JSCallArguments *self) {
+  return self->argc;
+}

@@ -77,3 +77,26 @@ void ritual_ZN15SymbolsResolver20checkLibrariesLoadedEPNS_13SymbolsMarkerES1_(
 }
 
 #endif  // (defined(Q_OS_LINUX) || defined(Q_OS_ANDROID)) && QT_CONFIG(library)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (defined(Q_OS_LINUX) || defined(Q_OS_ANDROID)) && QT_CONFIG(library)
+
+//  reads the data member const char * SymbolsResolver::m_libLoggingName
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_15SymbolsResolver16m_libLoggingName(
+    SymbolsResolver *self) {
+  return self->m_libLoggingName;
+}
+
+//  writes the data member const char * SymbolsResolver::m_libLoggingName
+extern "C" Q_DECL_EXPORT
+void ritual_set_15SymbolsResolver16m_libLoggingName(
+    SymbolsResolver *self,
+    const char *value) {
+  self->m_libLoggingName = value;
+}
+
+#endif  // (defined(Q_OS_LINUX) || defined(Q_OS_ANDROID)) && QT_CONFIG(library)

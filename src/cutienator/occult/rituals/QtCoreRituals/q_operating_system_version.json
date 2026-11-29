@@ -18,6 +18,7 @@
       "bool", "address", "address"
     ],
     "ritual_ZN23QOperatingSystemVersionC1Ev": ["address"],
-    "ritual_ZN23QOperatingSystemVersionD1Ev": ["nothing", "address"]
+    "ritual_ZN23QOperatingSystemVersionD1Ev": ["nothing", "address"],
+    "ritual_ZN23QOperatingSystemVersionC1ERKS_": ["address", "address"]
   }
 }

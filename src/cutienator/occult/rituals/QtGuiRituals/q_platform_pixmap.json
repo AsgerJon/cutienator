@@ -104,6 +104,26 @@
     "ritual_own_ZNK15QPlatformPixmap7toImageERK5QRect": [
       "address", "address", "address"
     ],
-    "ritual_own_ZN15QPlatformPixmap6bufferEv": ["address", "address"]
+    "ritual_own_ZN15QPlatformPixmap6bufferEv": ["address", "address"],
+    "ritual_get_15QPlatformPixmap1w": ["int", "address"],
+    "ritual_set_15QPlatformPixmap1w": ["nothing", "address", "int"],
+    "ritual_get_15QPlatformPixmap1h": ["int", "address"],
+    "ritual_set_15QPlatformPixmap1h": ["nothing", "address", "int"],
+    "ritual_get_15QPlatformPixmap1d": ["int", "address"],
+    "ritual_set_15QPlatformPixmap1d": ["nothing", "address", "int"],
+    "ritual_get_15QPlatformPixmap7is_null": ["bool", "address"],
+    "ritual_set_15QPlatformPixmap7is_null": ["nothing", "address", "bool"],
+    "ritual_get_15QPlatformPixmap9detach_no": ["int", "address"],
+    "ritual_set_15QPlatformPixmap9detach_no": ["nothing", "address", "int"],
+    "ritual_get_15QPlatformPixmap4type": ["int", "address"],
+    "ritual_set_15QPlatformPixmap4type": ["nothing", "address", "int"],
+    "ritual_get_15QPlatformPixmap2id": ["int", "address"],
+    "ritual_set_15QPlatformPixmap2id": ["nothing", "address", "int"],
+    "ritual_get_15QPlatformPixmap6ser_no": ["int", "address"],
+    "ritual_set_15QPlatformPixmap6ser_no": ["nothing", "address", "int"],
+    "ritual_get_15QPlatformPixmap9is_cached": ["unsigned int", "address"],
+    "ritual_set_15QPlatformPixmap9is_cached": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

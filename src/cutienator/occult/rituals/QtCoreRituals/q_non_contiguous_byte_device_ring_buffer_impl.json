@@ -58,6 +58,12 @@
     ],
     "ritual_own_ZNK38QNonContiguousByteDeviceRingBufferImpl3posEv": [
       "long long", "address"
+    ],
+    "ritual_get_38QNonContiguousByteDeviceRingBufferImpl15currentPosition": [
+      "long long", "address"
+    ],
+    "ritual_set_38QNonContiguousByteDeviceRingBufferImpl15currentPosition": [
+      "nothing", "address", "long long"
     ]
   }
 }

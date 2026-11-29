@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QSSGRenderPass
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
 
 
 class DebugDrawPass(QSSGRenderPass):
@@ -35,7 +41,8 @@ class DebugDrawPass(QSSGRenderPass):
   Every function of Qt's DebugDrawPass that has a ritual and that Python can
   call so far, 2 names in all: 'passType', 'resetForFrame'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's DebugDrawPass that Python can read are
+  attributes, 1 in all: 'ps'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,8 +53,10 @@ class DebugDrawPass(QSSGRenderPass):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  4 of the 7 functions Qt declares: 2 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 2 leans on
+  'vtable for DebugDrawPass', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -61,6 +70,9 @@ class DebugDrawPass(QSSGRenderPass):
     is as in C++.
   - A function giving a DebugDrawPass back gives a copy the ritual made for
     Python, in a new cute DebugDrawPass.
+  - Each name of Qt's DebugDrawPass that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -85,12 +97,31 @@ class DebugDrawPass(QSSGRenderPass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DebugDrawPass, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  ps = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ps.GET
+  def _getPs(self) -> QSSGRhiGraphicsPipelineState:
+    """
+    Reads Qt's data member 'QSSGRhiGraphicsPipelineState DebugDrawPass::ps'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this DebugDrawPass. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSSGRhiGraphicsPipelineState DebugDrawPass::ps
+    address = self.uglySide.call('ritual_get_13DebugDrawPass2ps')
+    from . import QSSGRhiGraphicsPipelineState
+    return QSSGRhiGraphicsPipelineState._cuteInside(address, self)
 
   def passType(self) -> QSSGRenderPass.Type:
     """
@@ -115,6 +146,18 @@ class DebugDrawPass(QSSGRenderPass):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ps.SET
+  def _setPs(self, value: QSSGRhiGraphicsPipelineState) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiGraphicsPipelineState DebugDrawPass::ps'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRhiGraphicsPipelineState
+    if not isinstance(value, QSSGRhiGraphicsPipelineState):
+      raise TypeException('ps', value, QSSGRhiGraphicsPipelineState)
+    #  writes the data member QSSGRhiGraphicsPipelineState DebugDrawPass::ps
+    self.uglySide.call('ritual_set_13DebugDrawPass2ps', self._valueOf(value))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +169,25 @@ class DebugDrawPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'DebugDrawPass::DebugDrawPass()': leans on 'vtable for
+      DebugDrawPass', which Qt's source does not mark for use from outside Qt
+      and has no code for that could be taken.
+    - Qt's 'DebugDrawPass::DebugDrawPass(const DebugDrawPass &other)': leans
+      on 'vtable for DebugDrawPass', which Qt's source does not mark for use
+      from outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'DebugDrawPass.__init__' has no cute function yet. Qt's "
+        "'DebugDrawPass::DebugDrawPass()': leans on 'vtable for "
+        "DebugDrawPass', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken. Qt's "
+        "'DebugDrawPass::DebugDrawPass(const DebugDrawPass &other)': leans "
+        "on 'vtable for DebugDrawPass', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

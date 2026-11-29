@@ -37,6 +37,12 @@
     ],
     "ritual_own_ZN44QQuick3DShaderUtilsRenderPassColorAttachment12cloneCommandEv": [
       "address", "address"
+    ],
+    "ritual_get_44QQuick3DShaderUtilsRenderPassColorAttachment6m_name": [
+      "address", "address"
+    ],
+    "ritual_set_44QQuick3DShaderUtilsRenderPassColorAttachment6m_name": [
+      "nothing", "address", "address"
     ]
   }
 }

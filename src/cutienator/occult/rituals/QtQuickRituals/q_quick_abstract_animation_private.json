@@ -32,6 +32,70 @@
     ],
     "ritual_own_ZN30QQuickAbstractAnimationPrivate17animationFinishedEP21QAbstractAnimationJob": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickAbstractAnimationPrivate7running": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickAbstractAnimationPrivate7running": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickAbstractAnimationPrivate6paused": ["bool", "address"],
+    "ritual_set_30QQuickAbstractAnimationPrivate6paused": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickAbstractAnimationPrivate14alwaysRunToEnd": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickAbstractAnimationPrivate14alwaysRunToEnd": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickAbstractAnimationPrivate17componentComplete": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickAbstractAnimationPrivate17componentComplete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickAbstractAnimationPrivate29avoidPropertyValueSourceStart": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickAbstractAnimationPrivate29avoidPropertyValueSourceStart": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickAbstractAnimationPrivate18disableUserControl": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickAbstractAnimationPrivate18disableUserControl": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickAbstractAnimationPrivate23needsDeferredSetRunning": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickAbstractAnimationPrivate23needsDeferredSetRunning": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickAbstractAnimationPrivate9loopCount": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuickAbstractAnimationPrivate9loopCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuickAbstractAnimationPrivate15defaultProperty": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickAbstractAnimationPrivate15defaultProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickAbstractAnimationPrivate5group": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickAbstractAnimationPrivate5group": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickAbstractAnimationPrivate17animationInstance": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickAbstractAnimationPrivate17animationInstance": [
+      "nothing", "address", "address"
     ]
   }
 }

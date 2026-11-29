@@ -64,6 +64,65 @@
     "ritual_own_ZNK15QSGPlainTexture10rhiTextureEv": ["address", "address"],
     "ritual_own_ZN15QSGPlainTexture23commitTextureOperationsEP4QRhiP23QRhiResourceUpdateBatch": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_15QSGPlainTexture7m_image": ["address", "address"],
+    "ritual_set_15QSGPlainTexture7m_image": ["nothing", "address", "address"],
+    "ritual_get_15QSGPlainTexture14m_texture_size": ["address", "address"],
+    "ritual_set_15QSGPlainTexture14m_texture_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSGPlainTexture14m_texture_rect": ["address", "address"],
+    "ritual_set_15QSGPlainTexture14m_texture_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSGPlainTexture9m_texture": ["address", "address"],
+    "ritual_set_15QSGPlainTexture9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSGPlainTexture11m_has_alpha": ["unsigned int", "address"],
+    "ritual_set_15QSGPlainTexture11m_has_alpha": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSGPlainTexture15m_dirty_texture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSGPlainTexture15m_dirty_texture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSGPlainTexture20m_dirty_bind_options": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSGPlainTexture20m_dirty_bind_options": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSGPlainTexture14m_owns_texture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSGPlainTexture14m_owns_texture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSGPlainTexture19m_mipmaps_generated": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSGPlainTexture19m_mipmaps_generated": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSGPlainTexture14m_retain_image": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSGPlainTexture14m_retain_image": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSGPlainTexture15m_mipmap_warned": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSGPlainTexture15m_mipmap_warned": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_list_make_QSGPlainTexture_ptr": ["address"],
+    "ritual_list_add_QSGPlainTexture_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QSGPlainTexture_ptr": ["long long", "address"],
+    "ritual_list_at_QSGPlainTexture_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QSGPlainTexture_ptr": ["nothing", "address"]
   }
 }

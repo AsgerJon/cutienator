@@ -14,10 +14,11 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtGui import QPagedPaintDevice, QPaintDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRectF
   from ..QtGui import QPaintEngine
@@ -47,7 +48,7 @@ class QPrinter(QPagedPaintDevice):
   -----------
 
   Every function of Qt's QPrinter that has a ritual and that Python can call
-  so far, 52 names in all: 'd_func', 'devType', 'setOutputFormat',
+  so far, 53 names in all: 'd_func', 'devType', 'setOutputFormat',
   'outputFormat', 'setPdfVersion', 'pdfVersion', 'setPrinterName',
   'printerName', 'isValid', 'setOutputFileName', 'outputFileName',
   'setPrintProgram', 'printProgram', 'setDocName', 'docName', 'setCreator',
@@ -55,11 +56,12 @@ class QPrinter(QPagedPaintDevice):
   'setColorMode', 'colorMode', 'setCollateCopies', 'collateCopies',
   'setFullPage', 'fullPage', 'setCopyCount', 'copyCount',
   'supportsMultipleCopies', 'setPaperSource', 'paperSource', 'setDuplex',
-  'duplex', 'setFontEmbeddingEnabled', 'fontEmbeddingEnabled', 'paperRect',
-  'pageRect', 'printerSelectionOption', 'setPrinterSelectionOption',
-  'newPage', 'abort', 'printerState', 'paintEngine', 'printEngine',
-  'setFromTo', 'fromPage', 'toPage', 'setPrintRange', 'printRange', 'metric',
-  'setEngines'. It can be made from Python, in 2 ways; see '__init__'.
+  'duplex', 'supportedResolutions', 'setFontEmbeddingEnabled',
+  'fontEmbeddingEnabled', 'paperRect', 'pageRect', 'printerSelectionOption',
+  'setPrinterSelectionOption', 'newPage', 'abort', 'printerState',
+  'paintEngine', 'printEngine', 'setFromTo', 'fromPage', 'toPage',
+  'setPrintRange', 'printRange', 'metric', 'setEngines'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +70,6 @@ class QPrinter(QPagedPaintDevice):
     what 'QPrinterPrivate *QPrinter::d_func()' takes.
   - Qt's 'QPrinter::~QPrinter()': the destructor: Python never removes a C++
     QPrinter.
-  - Qt's 'QList<int> QPrinter::supportedResolutions() const': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -86,9 +86,6 @@ class QPrinter(QPagedPaintDevice):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPrinter.
-  - Each name of Qt's QPrinter that has no cute function yet,
-    'supportedResolutions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPrinter, each a class in here as in C++, and
@@ -190,6 +187,30 @@ class QPrinter(QPagedPaintDevice):
     Didot = Kee[int](4)
     Cicero = Kee[int](5)
     DevicePixel = Kee[int](6)
+
+  #  Qt's 'QList<QPrinter::DuplexMode>': the list of QPrinter::DuplexMode,
+  #  which 'QList[DuplexMode]' gives. It is made here, so that there is one
+  #  as soon as there can be a QPrinter::DuplexMode.
+  QList.createKind(
+      DuplexMode, 'enum',
+      make='ritual_list_make_QPrinter__DuplexMode',
+      add='ritual_list_add_QPrinter__DuplexMode',
+      size='ritual_list_size_QPrinter__DuplexMode',
+      at='ritual_list_at_QPrinter__DuplexMode',
+      drop='ritual_list_drop_QPrinter__DuplexMode',
+  )
+
+  #  Qt's 'QList<QPrinter::ColorMode>': the list of QPrinter::ColorMode,
+  #  which 'QList[ColorMode]' gives. It is made here, so that there is one as
+  #  soon as there can be a QPrinter::ColorMode.
+  QList.createKind(
+      ColorMode, 'enum',
+      make='ritual_list_make_QPrinter__ColorMode',
+      add='ritual_list_add_QPrinter__ColorMode',
+      size='ritual_list_size_QPrinter__ColorMode',
+      at='ritual_list_at_QPrinter__ColorMode',
+      drop='ritual_list_drop_QPrinter__ColorMode',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -475,6 +496,24 @@ class QPrinter(QPagedPaintDevice):
     return QPrinter.DuplexMode(self.uglySide.call(
         'ritual_ZNK8QPrinter6duplexEv',
     ))
+
+  def supportedResolutions(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QPrinter::supportedResolutions() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprinter.html#supportedResolutions
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QPrinter::supportedResolutions() const
+    address = self.uglySide.call(
+        'ritual_ZNK8QPrinter20supportedResolutionsEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   def fontEmbeddingEnabled(self) -> bool:
     """
@@ -1168,14 +1207,3 @@ class QPrinter(QPagedPaintDevice):
     """
     #  bool QPrinter::abort()
     return self.uglySide.call('ritual_ZN8QPrinter5abortEv')
-
-  @staticmethod
-  def supportedResolutions(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QPrinter::supportedResolutions() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPrinter.supportedResolutions' has no cute function yet. Qt's "
-        "'QList<int> QPrinter::supportedResolutions() const': gives a type "
-        "Python has no way to take yet.")

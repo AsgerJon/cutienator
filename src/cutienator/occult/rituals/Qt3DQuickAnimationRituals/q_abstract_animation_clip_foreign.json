@@ -11,6 +11,8 @@
     "ritual_ZN29QAbstractAnimationClipForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN29QAbstractAnimationClipForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN29QAbstractAnimationClipForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN29QAbstractAnimationClipForeignC1Ev": ["address"],
+    "ritual_ZN29QAbstractAnimationClipForeignC1ERKS_": ["address", "address"]
   }
 }

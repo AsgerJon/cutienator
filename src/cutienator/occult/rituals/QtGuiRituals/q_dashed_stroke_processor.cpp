@@ -71,3 +71,22 @@ qreal *ritual_ZNK22QDashedStrokeProcessor6pointsEv(
     const QDashedStrokeProcessor *self) {
   return self->points();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QDashedStrokeProcessor::m_inv_scale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QDashedStrokeProcessor11m_inv_scale(
+    QDashedStrokeProcessor *self) {
+  return self->m_inv_scale;
+}
+
+//  writes the data member qreal QDashedStrokeProcessor::m_inv_scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDashedStrokeProcessor11m_inv_scale(
+    QDashedStrokeProcessor *self,
+    qreal value) {
+  self->m_inv_scale = value;
+}

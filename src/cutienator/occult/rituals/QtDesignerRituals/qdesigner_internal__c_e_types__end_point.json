@@ -19,6 +19,21 @@
     ],
     "ritual_ZN18qdesigner_internal7CETypes8EndPointD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal7CETypes8EndPointC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal7CETypes8EndPoint3con": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal7CETypes8EndPoint3con": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal7CETypes8EndPoint4type": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal7CETypes8EndPoint4type": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -13,3 +13,21 @@ void ritual_ZN3QV44Heap14QmlContextDataD1Ev(
     QV4::Heap::QmlContextData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::QmlContextData::QmlContextData()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::QmlContextData *ritual_ZN3QV44Heap14QmlContextDataC1Ev() {
+  return new QV4::Heap::QmlContextData();
+}
+
+//  QV4::Heap::QmlContextData::QmlContextData(const QV4::Heap::QmlContextData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::QmlContextData *ritual_ZN3QV44Heap14QmlContextDataC1ERKS1_(
+    const QV4::Heap::QmlContextData *other) {
+  return new QV4::Heap::QmlContextData(*other);
+}

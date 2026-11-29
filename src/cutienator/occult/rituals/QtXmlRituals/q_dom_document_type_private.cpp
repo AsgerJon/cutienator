@@ -1018,3 +1018,92 @@ QDomNode::NodeType ritual_own_ZNK23QDomDocumentTypePrivate8nodeTypeEv(
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+//  reads the data member QDomNamedNodeMapPrivate *
+//      QDomDocumentTypePrivate::entities
+extern "C" Q_DECL_EXPORT
+QDomNamedNodeMapPrivate *ritual_get_23QDomDocumentTypePrivate8entities(
+    QDomDocumentTypePrivate *self) {
+  return self->entities;
+}
+
+//  writes the data member QDomNamedNodeMapPrivate *
+//      QDomDocumentTypePrivate::entities
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDomDocumentTypePrivate8entities(
+    QDomDocumentTypePrivate *self,
+    QDomNamedNodeMapPrivate *value) {
+  self->entities = value;
+}
+
+//  reads the data member QDomNamedNodeMapPrivate *
+//      QDomDocumentTypePrivate::notations
+extern "C" Q_DECL_EXPORT
+QDomNamedNodeMapPrivate *ritual_get_23QDomDocumentTypePrivate9notations(
+    QDomDocumentTypePrivate *self) {
+  return self->notations;
+}
+
+//  writes the data member QDomNamedNodeMapPrivate *
+//      QDomDocumentTypePrivate::notations
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDomDocumentTypePrivate9notations(
+    QDomDocumentTypePrivate *self,
+    QDomNamedNodeMapPrivate *value) {
+  self->notations = value;
+}
+
+//  reads the data member QString QDomDocumentTypePrivate::publicId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QDomDocumentTypePrivate8publicId(
+    QDomDocumentTypePrivate *self) {
+  return new QString(self->publicId);
+}
+
+//  writes the data member QString QDomDocumentTypePrivate::publicId
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDomDocumentTypePrivate8publicId(
+    QDomDocumentTypePrivate *self,
+    const QString *value) {
+  self->publicId = *value;
+}
+
+//  reads the data member QString QDomDocumentTypePrivate::systemId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QDomDocumentTypePrivate8systemId(
+    QDomDocumentTypePrivate *self) {
+  return new QString(self->systemId);
+}
+
+//  writes the data member QString QDomDocumentTypePrivate::systemId
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDomDocumentTypePrivate8systemId(
+    QDomDocumentTypePrivate *self,
+    const QString *value) {
+  self->systemId = *value;
+}
+
+//  reads the data member QString QDomDocumentTypePrivate::internalSubset
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QDomDocumentTypePrivate14internalSubset(
+    QDomDocumentTypePrivate *self) {
+  return new QString(self->internalSubset);
+}
+
+//  writes the data member QString QDomDocumentTypePrivate::internalSubset
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDomDocumentTypePrivate14internalSubset(
+    QDomDocumentTypePrivate *self,
+    const QString *value) {
+  self->internalSubset = *value;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

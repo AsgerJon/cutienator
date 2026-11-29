@@ -10,6 +10,18 @@
     "ritual_ZN17QEventLoopPrivateC1Ev": ["address"],
     "ritual_ZN17QEventLoopPrivateD1Ev": ["nothing", "address"],
     "ritual_ZN17QEventLoopPrivate3refEv": ["nothing", "address"],
-    "ritual_ZN17QEventLoopPrivate5derefEv": ["nothing", "address"]
+    "ritual_ZN17QEventLoopPrivate5derefEv": ["nothing", "address"],
+    "ritual_get_17QEventLoopPrivate11quitLockRef": ["address", "address"],
+    "ritual_set_17QEventLoopPrivate11quitLockRef": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QEventLoopPrivate4exit": ["address", "address"],
+    "ritual_set_17QEventLoopPrivate4exit": ["nothing", "address", "address"],
+    "ritual_get_17QEventLoopPrivate10returnCode": ["address", "address"],
+    "ritual_set_17QEventLoopPrivate10returnCode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QEventLoopPrivate6inExec": ["bool", "address"],
+    "ritual_set_17QEventLoopPrivate6inExec": ["nothing", "address", "bool"]
   }
 }

@@ -63,6 +63,24 @@
     ],
     "ritual_drop_QMimeXMLProvider__QMimeTypePrivate_LocaleHash": [
       "nothing", "address"
+    ],
+    "ritual_get_16QMimeXMLProvider17m_nameMimeTypeMap": [
+      "address", "address"
+    ],
+    "ritual_set_16QMimeXMLProvider17m_nameMimeTypeMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QMimeXMLProvider15m_mimeTypeGlobs": ["address", "address"],
+    "ritual_set_16QMimeXMLProvider15m_mimeTypeGlobs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QMimeXMLProvider15m_magicMatchers": ["address", "address"],
+    "ritual_set_16QMimeXMLProvider15m_magicMatchers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QMimeXMLProvider10m_allFiles": ["address", "address"],
+    "ritual_set_16QMimeXMLProvider10m_allFiles": [
+      "nothing", "address", "address"
     ]
   }
 }

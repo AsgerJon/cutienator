@@ -8,6 +8,7 @@
     "ritual_ZN17QSSGCameraHelpers23getViewProjectionMatrixE12QSSGCameraIdPK10QMatrix4x4": [
       "address", "address", "address"
     ],
-    "ritual_ZN17QSSGCameraHelpersD1Ev": ["nothing", "address"]
+    "ritual_ZN17QSSGCameraHelpersD1Ev": ["nothing", "address"],
+    "ritual_ZN17QSSGCameraHelpersC1ERKS_": ["address", "address"]
   }
 }

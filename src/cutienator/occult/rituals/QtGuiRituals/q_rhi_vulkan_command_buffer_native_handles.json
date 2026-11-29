@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN36QRhiVulkanCommandBufferNativeHandlesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN36QRhiVulkanCommandBufferNativeHandlesC1Ev": ["address"],
+    "ritual_ZN36QRhiVulkanCommandBufferNativeHandlesC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_36QRhiVulkanCommandBufferNativeHandles13commandBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_36QRhiVulkanCommandBufferNativeHandles13commandBuffer": [
+      "nothing", "address", "address"
     ]
   }
 }

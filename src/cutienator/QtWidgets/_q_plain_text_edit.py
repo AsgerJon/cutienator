@@ -14,13 +14,13 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from ..QtGui import QAbstractTextDocumentLayout, QTextCursor, QTextDocument
 from ..QtGui import QTextOption
-from . import QAbstractScrollArea, QWidget
+from . import QAbstractScrollArea, QTextEdit, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QMimeData, QPoint, QPointF, QRect
   from ..QtCore import QRectF, QRegularExpression, QTimerEvent, QUrl
@@ -78,7 +78,7 @@ class QPlainTextEdit(QAbstractScrollArea):
   -----------
 
   Every function of Qt's QPlainTextEdit that has a ritual and that Python can
-  call so far, 107 names in all: 'metaObject', 'tr', 'd_func', 'setDocument',
+  call so far, 109 names in all: 'metaObject', 'tr', 'd_func', 'setDocument',
   'document', 'setPlaceholderText', 'placeholderText', 'setTextCursor',
   'textCursor', 'isReadOnly', 'setReadOnly', 'setTextInteractionFlags',
   'textInteractionFlags', 'mergeCurrentCharFormat', 'setCurrentCharFormat',
@@ -91,11 +91,11 @@ class QPlainTextEdit(QAbstractScrollArea):
   'loadResource', 'createStandardContextMenu', 'cursorForPosition',
   'cursorRect', 'anchorAt', 'overwriteMode', 'setOverwriteMode',
   'tabStopDistance', 'setTabStopDistance', 'cursorWidth', 'setCursorWidth',
-  'moveCursor', 'canPaste', 'print', 'blockCount', 'inputMethodQuery',
-  'setPlainText', 'cut', 'copy', 'paste', 'undo', 'redo', 'clear',
-  'selectAll', 'insertPlainText', 'appendPlainText', 'appendHtml',
-  'centerCursor', 'zoomIn', 'zoomOut', 'textChanged', 'undoAvailable',
-  'redoAvailable', 'copyAvailable', 'selectionChanged',
+  'setExtraSelections', 'extraSelections', 'moveCursor', 'canPaste', 'print',
+  'blockCount', 'inputMethodQuery', 'setPlainText', 'cut', 'copy', 'paste',
+  'undo', 'redo', 'clear', 'selectAll', 'insertPlainText', 'appendPlainText',
+  'appendHtml', 'centerCursor', 'zoomIn', 'zoomOut', 'textChanged',
+  'undoAvailable', 'redoAvailable', 'copyAvailable', 'selectionChanged',
   'cursorPositionChanged', 'updateRequest', 'blockCountChanged',
   'modificationChanged', 'event', 'timerEvent', 'keyPressEvent',
   'keyReleaseEvent', 'resizeEvent', 'paintEvent', 'mousePressEvent',
@@ -120,11 +120,6 @@ class QPlainTextEdit(QAbstractScrollArea):
     in Python what 'QPlainTextEditPrivate *QPlainTextEdit::d_func()' takes.
   - Qt's 'QPlainTextEdit::~QPlainTextEdit()': the destructor: Python never
     removes a C++ QPlainTextEdit.
-  - Qt's 'void QPlainTextEdit::setExtraSelections(const
-    QList<QTextEdit::ExtraSelection> &selections)': names
-    'QList<QTextEdit::ExtraSelection>', which has no cute class yet.
-  - Qt's 'QList<QTextEdit::ExtraSelection> QPlainTextEdit::extraSelections()
-    const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -145,9 +140,6 @@ class QPlainTextEdit(QAbstractScrollArea):
   - Qt tells when it has removed the C++ QPlainTextEdit. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QPlainTextEdit that has no cute function yet,
-    'extraSelections', 'setExtraSelections', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPlainTextEdit, each a class in here as in
@@ -648,6 +640,27 @@ class QPlainTextEdit(QAbstractScrollArea):
     """
     #  int QPlainTextEdit::cursorWidth() const
     return self.uglySide.call('ritual_ZNK14QPlainTextEdit11cursorWidthEv')
+
+  def extraSelections(self) -> QList[QTextEdit.ExtraSelection]:
+    """
+    Calls Qt's 'QList<QTextEdit::ExtraSelection>
+    QPlainTextEdit::extraSelections() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaintextedit.html#extraSelections
+
+    Returns
+    -------
+
+    QList[QTextEdit.ExtraSelection]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QTextEdit::ExtraSelection> QPlainTextEdit::extraSelections()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK14QPlainTextEdit15extraSelectionsEv',
+    )
+    return QList[QTextEdit.ExtraSelection]._cuteOwning(address)
 
   def canPaste(self) -> bool:
     """
@@ -1252,6 +1265,34 @@ class QPlainTextEdit(QAbstractScrollArea):
     """
     #  void QPlainTextEdit::setCursorWidth(int width)
     self.uglySide.call('ritual_ZN14QPlainTextEdit14setCursorWidthEi', width)
+
+  @overload(QList[QTextEdit.ExtraSelection])
+  def setExtraSelections(
+      self,
+      selections: QList[QTextEdit.ExtraSelection],
+  ) -> None:
+    """
+    Calls Qt's 'void QPlainTextEdit::setExtraSelections(const
+    QList<QTextEdit::ExtraSelection> &selections)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaintextedit.html#setExtraSelections
+
+    Parameters
+    ----------
+
+    selections : QList[QTextEdit.ExtraSelection]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPlainTextEdit::setExtraSelections(const
+    #      QList<QTextEdit::ExtraSelection> &selections)
+    self.uglySide.call(
+        'ritual_ZN14QPlainTextEdit18setExtraSelectionsERK5QListIN9QTextEdit'
+        '14ExtraSelectionEE',
+        self._valueOf(selections),
+    )
 
   @overload(str)
   def setPlainText(self, text: str) -> None:
@@ -2503,28 +2544,3 @@ class QPlainTextEdit(QAbstractScrollArea):
     """
     #  void QPlainTextEdit::zoomInF(float range)
     self.uglySide.call('ritual_ZN14QPlainTextEdit7zoomInFEf', range)
-
-  @staticmethod
-  def extraSelections(*__, **_) -> Never:
-    """
-    Qt's 'QList<QTextEdit::ExtraSelection> QPlainTextEdit::extraSelections()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlainTextEdit.extraSelections' has no cute function yet. Qt's "
-        "'QList<QTextEdit::ExtraSelection> "
-        "QPlainTextEdit::extraSelections() const': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
-  def setExtraSelections(*__, **_) -> Never:
-    """
-    Qt's 'void QPlainTextEdit::setExtraSelections(const
-    QList<QTextEdit::ExtraSelection> &selections)': names
-    'QList<QTextEdit::ExtraSelection>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlainTextEdit.setExtraSelections' has no cute function yet. Qt's "
-        "'void QPlainTextEdit::setExtraSelections(const "
-        "QList<QTextEdit::ExtraSelection> &selections)': names "
-        "'QList<QTextEdit::ExtraSelection>', which has no cute class yet.")

@@ -14,8 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..occult import Rituals
+from ..QtCore import QList
 from . import QSqlResultPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,8 +47,10 @@ class QSqlCachedResultPrivate(QSqlResultPrivate):
 
   Every function of Qt's QSqlCachedResultPrivate that has a ritual and that
   Python can call so far, 7 names in all: 'q_func', 'canSeek', 'cacheCount',
-  'init', 'cleanup', 'nextIndex', 'revertLast'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'init', 'cleanup', 'nextIndex', 'revertLast'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QSqlCachedResultPrivate
+  that Python can read are attributes, 4 in all: 'cache', 'rowCacheEnd',
+  'colCount', 'atEnd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,6 +61,12 @@ class QSqlCachedResultPrivate(QSqlResultPrivate):
   - Qt's 'QSqlCachedResultPrivate::~QSqlCachedResultPrivate()': the
     destructor: Python removes its C++ QSqlCachedResultPrivate by it, and has
     no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 11 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -96,12 +109,65 @@ class QSqlCachedResultPrivate(QSqlResultPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSqlCachedResultPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  cache = Field()
+  rowCacheEnd = Field()
+  colCount = Field()
+  atEnd = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cache.GET
+  def _getCache(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QSqlCachedResult::ValueCache
+    QSqlCachedResultPrivate::cache' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSqlCachedResultPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSqlCachedResult::ValueCache
+    #      QSqlCachedResultPrivate::cache
+    address = self.uglySide.call(
+        'ritual_get_23QSqlCachedResultPrivate5cache',
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
+
+  @rowCacheEnd.GET
+  def _getRowCacheEnd(self) -> int:
+    """
+    Reads Qt's data member 'int QSqlCachedResultPrivate::rowCacheEnd'.
+    """
+    #  reads the data member int QSqlCachedResultPrivate::rowCacheEnd
+    return self.uglySide.call(
+        'ritual_get_23QSqlCachedResultPrivate11rowCacheEnd',
+    )
+
+  @colCount.GET
+  def _getColCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSqlCachedResultPrivate::colCount'.
+    """
+    #  reads the data member int QSqlCachedResultPrivate::colCount
+    return self.uglySide.call(
+        'ritual_get_23QSqlCachedResultPrivate8colCount',
+    )
+
+  @atEnd.GET
+  def _getAtEnd(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSqlCachedResultPrivate::atEnd'.
+    """
+    #  reads the data member bool QSqlCachedResultPrivate::atEnd
+    return self.uglySide.call('ritual_get_23QSqlCachedResultPrivate5atEnd')
 
   @overload(int)
   def canSeek(self, i: int) -> bool:
@@ -138,6 +204,61 @@ class QSqlCachedResultPrivate(QSqlResultPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @cache.SET
+  def _setCache(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QSqlCachedResult::ValueCache
+    QSqlCachedResultPrivate::cache'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('cache', value, QList[QVariant])
+    #  writes the data member QSqlCachedResult::ValueCache
+    #      QSqlCachedResultPrivate::cache
+    self.uglySide.call(
+        'ritual_set_23QSqlCachedResultPrivate5cache', self._valueOf(value),
+    )
+
+  @rowCacheEnd.SET
+  def _setRowCacheEnd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSqlCachedResultPrivate::rowCacheEnd'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('rowCacheEnd', value, int)
+    #  writes the data member int QSqlCachedResultPrivate::rowCacheEnd
+    self.uglySide.call(
+        'ritual_set_23QSqlCachedResultPrivate11rowCacheEnd', value,
+    )
+
+  @colCount.SET
+  def _setColCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSqlCachedResultPrivate::colCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('colCount', value, int)
+    #  writes the data member int QSqlCachedResultPrivate::colCount
+    self.uglySide.call(
+        'ritual_set_23QSqlCachedResultPrivate8colCount', value,
+    )
+
+  @atEnd.SET
+  def _setAtEnd(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSqlCachedResultPrivate::atEnd'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('atEnd', value, bool)
+    #  writes the data member bool QSqlCachedResultPrivate::atEnd
+    self.uglySide.call('ritual_set_23QSqlCachedResultPrivate5atEnd', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,9 +267,44 @@ class QSqlCachedResultPrivate(QSqlResultPrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSqlCachedResultPrivate:
+    """
+    Gives a new QSqlCachedResultPrivate made by Qt's copy constructor: a C++
+    QSqlCachedResultPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSqlCachedResultPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QSqlCachedResultPrivate:
+    """As '__copy__': C++ copies a QSqlCachedResultPrivate whole."""
+    return QSqlCachedResultPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QSqlCachedResultPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSqlCachedResultPrivate::QSqlCachedResultPrivate(const
+    QSqlCachedResultPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsqlcachedresultprivate.html
+
+    Parameters
+    ----------
+
+    other : QSqlCachedResultPrivate
+      Passed on as a value: Qt reads the C++ QSqlCachedResultPrivate, which
+      stays Python's own.
+    """
+    #  QSqlCachedResultPrivate::QSqlCachedResultPrivate(const
+    #      QSqlCachedResultPrivate &other)
+    self._noteCreation(QSqlCachedResultPrivate, lambda: Rituals.call(
+        'ritual_ZN23QSqlCachedResultPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

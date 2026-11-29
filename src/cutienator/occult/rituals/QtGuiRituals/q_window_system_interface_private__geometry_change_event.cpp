@@ -68,3 +68,49 @@ void ritual_ZN29QWindowSystemInterfacePrivate19GeometryChangeEventD1Ev(
     QWindowSystemInterfacePrivate::GeometryChangeEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::GeometryChangeEvent::GeometryChangeEvent(c
+//      onst QWindowSystemInterfacePrivate::GeometryChangeEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::GeometryChangeEvent *ritual_ZN29QWindowSystemInterfacePrivate19GeometryChangeEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::GeometryChangeEvent *other) {
+  return new QWindowSystemInterfacePrivate::GeometryChangeEvent(*other);
+}
+
+//  reads the data member QRect
+//      QWindowSystemInterfacePrivate::GeometryChangeEvent::requestedGeometry
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_29QWindowSystemInterfacePrivate19GeometryChangeEvent17requestedGeometry(
+    QWindowSystemInterfacePrivate::GeometryChangeEvent *self) {
+  return &self->requestedGeometry;
+}
+
+//  writes the data member QRect
+//      QWindowSystemInterfacePrivate::GeometryChangeEvent::requestedGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate19GeometryChangeEvent17requestedGeometry(
+    QWindowSystemInterfacePrivate::GeometryChangeEvent *self,
+    const QRect *value) {
+  self->requestedGeometry = *value;
+}
+
+//  reads the data member QRect
+//      QWindowSystemInterfacePrivate::GeometryChangeEvent::newGeometry
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_29QWindowSystemInterfacePrivate19GeometryChangeEvent11newGeometry(
+    QWindowSystemInterfacePrivate::GeometryChangeEvent *self) {
+  return &self->newGeometry;
+}
+
+//  writes the data member QRect
+//      QWindowSystemInterfacePrivate::GeometryChangeEvent::newGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate19GeometryChangeEvent11newGeometry(
+    QWindowSystemInterfacePrivate::GeometryChangeEvent *self,
+    const QRect *value) {
+  self->newGeometry = *value;
+}

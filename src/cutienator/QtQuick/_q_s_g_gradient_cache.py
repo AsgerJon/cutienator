@@ -16,9 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
+from ..QtGui import QGradient
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -48,7 +52,9 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSGGradientCache that has a ritual and that Python
   can call so far, 3 names in all: 'cacheForRhi', 'get', 'setTextureData'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGGradientCache that Python can read are attributes, 2 in all:
+  'm_textures', 'm_freeIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,9 +92,10 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QSGGradientCache::GradientDesc that has a ritual
-    and that Python can call so far, 1 name in all: 'compare'. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    and that Python can call so far, 1 name in all: 'compare'. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGGradientCache::GradientDesc that Python can read are attributes, 5 in
+    all: 'spread', 'a', 'b', 'v0', 'v1'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -134,12 +141,85 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSGGradientCache::GradientDesc, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    spread = Field()
+    a = Field()
+    b = Field()
+    v0 = Field()
+    v1 = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @spread.GET
+    def _getSpread(self) -> QGradient.Spread:
+      """
+      Reads Qt's data member 'QGradient::Spread
+      QSGGradientCache::GradientDesc::spread'.
+      """
+      #  reads the data member QGradient::Spread
+      #      QSGGradientCache::GradientDesc::spread
+      return QGradient.Spread(self.uglySide.call(
+          'ritual_get_16QSGGradientCache12GradientDesc6spread',
+      ))
+
+    @a.GET
+    def _getA(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF QSGGradientCache::GradientDesc::a' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QSGGradientCache::GradientDesc. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF QSGGradientCache::GradientDesc::a
+      address = self.uglySide.call(
+          'ritual_get_16QSGGradientCache12GradientDesc1a',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @b.GET
+    def _getB(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF QSGGradientCache::GradientDesc::b' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QSGGradientCache::GradientDesc. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF QSGGradientCache::GradientDesc::b
+      address = self.uglySide.call(
+          'ritual_get_16QSGGradientCache12GradientDesc1b',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @v0.GET
+    def _getV0(self) -> float:
+      """
+      Reads Qt's data member 'qreal QSGGradientCache::GradientDesc::v0'.
+      """
+      #  reads the data member qreal QSGGradientCache::GradientDesc::v0
+      return self.uglySide.call(
+          'ritual_get_16QSGGradientCache12GradientDesc2v0',
+      )
+
+    @v1.GET
+    def _getV1(self) -> float:
+      """
+      Reads Qt's data member 'qreal QSGGradientCache::GradientDesc::v1'.
+      """
+      #  reads the data member qreal QSGGradientCache::GradientDesc::v1
+      return self.uglySide.call(
+          'ritual_get_16QSGGradientCache12GradientDesc2v1',
+      )
 
     @overload(THIS)
     def compare(self, other: QSGGradientCache.GradientDesc) -> int:
@@ -168,6 +248,77 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @spread.SET
+    def _setSpread(self, value: QGradient.Spread) -> None:
+      """
+      Writes Qt's data member 'QGradient::Spread
+      QSGGradientCache::GradientDesc::spread'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QGradient.Spread):
+        raise TypeException('spread', value, QGradient.Spread)
+      #  writes the data member QGradient::Spread
+      #      QSGGradientCache::GradientDesc::spread
+      self.uglySide.call(
+          'ritual_set_16QSGGradientCache12GradientDesc6spread', value.value,
+      )
+
+    @a.SET
+    def _setA(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF QSGGradientCache::GradientDesc::a'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('a', value, QPointF)
+      #  writes the data member QPointF QSGGradientCache::GradientDesc::a
+      self.uglySide.call(
+          'ritual_set_16QSGGradientCache12GradientDesc1a',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @b.SET
+    def _setB(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF QSGGradientCache::GradientDesc::b'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('b', value, QPointF)
+      #  writes the data member QPointF QSGGradientCache::GradientDesc::b
+      self.uglySide.call(
+          'ritual_set_16QSGGradientCache12GradientDesc1b',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @v0.SET
+    def _setV0(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QSGGradientCache::GradientDesc::v0'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('v0', value, int, float)
+      #  writes the data member qreal QSGGradientCache::GradientDesc::v0
+      self.uglySide.call(
+          'ritual_set_16QSGGradientCache12GradientDesc2v0', value,
+      )
+
+    @v1.SET
+    def _setV1(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QSGGradientCache::GradientDesc::v1'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('v1', value, int, float)
+      #  writes the data member qreal QSGGradientCache::GradientDesc::v1
+      self.uglySide.call(
+          'ritual_set_16QSGGradientCache12GradientDesc2v1', value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,9 +327,61 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> GradientDesc:
+      """
+      Gives a new QSGGradientCache::GradientDesc made by Qt's copy
+      constructor: a C++ QSGGradientCache::GradientDesc of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSGGradientCache.GradientDesc(self)
+
+    def __deepcopy__(self, memo: dict) -> GradientDesc:
+      """As '__copy__': C++ copies a QSGGradientCache::GradientDesc whole."""
+      return QSGGradientCache.GradientDesc(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGGradientCache::GradientDesc::GradientDesc()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsggradientcache-gradientdesc.html#GradientDesc
+      """
+      #  QSGGradientCache::GradientDesc::GradientDesc()
+      self._noteCreation(QSGGradientCache.GradientDesc, lambda: Rituals.call(
+          'ritual_ZN16QSGGradientCache12GradientDescC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGGradientCache.GradientDesc) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGGradientCache::GradientDesc::GradientDesc(const
+      QSGGradientCache::GradientDesc &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsggradientcache-gradientdesc.html#GradientDesc
+
+      Parameters
+      ----------
+
+      other : QSGGradientCache.GradientDesc
+        Passed on as a value: Qt reads the C++
+        QSGGradientCache::GradientDesc, which stays Python's own.
+      """
+      #  QSGGradientCache::GradientDesc::GradientDesc(const
+      #      QSGGradientCache::GradientDesc &other)
+      self._noteCreation(QSGGradientCache.GradientDesc, lambda: Rituals.call(
+          'ritual_ZN16QSGGradientCache12GradientDescC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,6 +450,13 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGGradientCache, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_textures = Field()
+  m_freeIndex = Field()
 
   #  Virtual Variables
 
@@ -254,9 +464,60 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_textures.GET
+  def _getM_textures(self) -> QList[QSGPlainTexture]:
+    """
+    Reads Qt's data member 'QList<QSGPlainTexture *>
+    QSGGradientCache::m_textures' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSGGradientCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSGPlainTexture *>
+    #      QSGGradientCache::m_textures
+    address = self.uglySide.call('ritual_get_16QSGGradientCache10m_textures')
+    from . import QSGPlainTexture
+    return QList[QSGPlainTexture]._cuteInside(address, self)
+
+  @m_freeIndex.GET
+  def _getM_freeIndex(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QSGGradientCache::m_freeIndex'.
+    """
+    #  reads the data member qsizetype QSGGradientCache::m_freeIndex
+    return self.uglySide.call('ritual_get_16QSGGradientCache11m_freeIndex')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_textures.SET
+  def _setM_textures(self, value: QList[QSGPlainTexture]) -> None:
+    """
+    Writes Qt's data member 'QList<QSGPlainTexture *>
+    QSGGradientCache::m_textures'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGPlainTexture
+    if isinstance(value, (list, tuple)):
+      value = QList[QSGPlainTexture](value)
+    if not isinstance(value, QList[QSGPlainTexture]):
+      raise TypeException('m_textures', value, QList[QSGPlainTexture])
+    #  writes the data member QList<QSGPlainTexture *>
+    #      QSGGradientCache::m_textures
+    self.uglySide.call(
+        'ritual_set_16QSGGradientCache10m_textures', self._valueOf(value),
+    )
+
+  @m_freeIndex.SET
+  def _setM_freeIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QSGGradientCache::m_freeIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_freeIndex', value, int)
+    #  writes the data member qsizetype QSGGradientCache::m_freeIndex
+    self.uglySide.call('ritual_set_16QSGGradientCache11m_freeIndex', value)
 
   @overload(QSGPlainTexture, QSGGradientCacheKey)
   @overload(NoneType, QSGGradientCacheKey)

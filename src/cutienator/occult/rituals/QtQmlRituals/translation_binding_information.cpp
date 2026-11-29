@@ -102,3 +102,109 @@ void ritual_ZN29TranslationBindingInformationD1Ev(
 
 #endif  // QT_CONFIG(translation)
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+#if QT_CONFIG(translation)
+#include <QtCore/qstring.h>
+#include <QtQml/6.12.0/QtQml/private/qqmltranslation_p.h>
+
+//  TranslationBindingInformation::TranslationBindingInformation()
+extern "C" Q_DECL_EXPORT
+TranslationBindingInformation *ritual_ZN29TranslationBindingInformationC1Ev() {
+  return new TranslationBindingInformation();
+}
+
+//  TranslationBindingInformation::TranslationBindingInformation(const
+//      TranslationBindingInformation &other)
+extern "C" Q_DECL_EXPORT
+TranslationBindingInformation *ritual_ZN29TranslationBindingInformationC1ERKS_(
+    const TranslationBindingInformation *other) {
+  return new TranslationBindingInformation(*other);
+}
+
+//  reads the data member QObject *
+//      TranslationBindingInformation::scopeObject
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_29TranslationBindingInformation11scopeObject(
+    TranslationBindingInformation *self) {
+  return self->scopeObject;
+}
+
+//  writes the data member QObject *
+//      TranslationBindingInformation::scopeObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_29TranslationBindingInformation11scopeObject(
+    TranslationBindingInformation *self,
+    QObject *value) {
+  self->scopeObject = value;
+}
+
+//  reads the data member QString TranslationBindingInformation::propertyName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29TranslationBindingInformation12propertyName(
+    TranslationBindingInformation *self) {
+  return new QString(self->propertyName);
+}
+
+//  writes the data member QString
+//      TranslationBindingInformation::propertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_29TranslationBindingInformation12propertyName(
+    TranslationBindingInformation *self,
+    const QString *value) {
+  self->propertyName = *value;
+}
+
+//  reads the data member QQmlTranslation
+//      TranslationBindingInformation::translation
+extern "C" Q_DECL_EXPORT
+QQmlTranslation *ritual_get_29TranslationBindingInformation11translation(
+    TranslationBindingInformation *self) {
+  return &self->translation;
+}
+
+//  writes the data member QQmlTranslation
+//      TranslationBindingInformation::translation
+extern "C" Q_DECL_EXPORT
+void ritual_set_29TranslationBindingInformation11translation(
+    TranslationBindingInformation *self,
+    const QQmlTranslation *value) {
+  self->translation = *value;
+}
+
+//  reads the data member quint32 TranslationBindingInformation::line
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_29TranslationBindingInformation4line(
+    TranslationBindingInformation *self) {
+  return self->line;
+}
+
+//  writes the data member quint32 TranslationBindingInformation::line
+extern "C" Q_DECL_EXPORT
+void ritual_set_29TranslationBindingInformation4line(
+    TranslationBindingInformation *self,
+    quint32 value) {
+  self->line = value;
+}
+
+//  reads the data member quint32 TranslationBindingInformation::column
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_29TranslationBindingInformation6column(
+    TranslationBindingInformation *self) {
+  return self->column;
+}
+
+//  writes the data member quint32 TranslationBindingInformation::column
+extern "C" Q_DECL_EXPORT
+void ritual_set_29TranslationBindingInformation6column(
+    TranslationBindingInformation *self,
+    quint32 value) {
+  self->column = value;
+}
+
+#endif  // QT_CONFIG(translation)
+#endif  // !(!QT_CONFIG(qml_debug))

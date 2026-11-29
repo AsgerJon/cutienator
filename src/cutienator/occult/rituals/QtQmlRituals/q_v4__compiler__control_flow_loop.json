@@ -12,6 +12,12 @@
     ],
     "ritual_own_ZNK3QV48Compiler15ControlFlowLoop5labelEv": [
       "text", "address"
+    ],
+    "ritual_get_3QV48Compiler15ControlFlowLoop9loopLabel": [
+      "text", "address"
+    ],
+    "ritual_set_3QV48Compiler15ControlFlowLoop9loopLabel": [
+      "nothing", "address", "text"
     ]
   }
 }

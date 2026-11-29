@@ -38,6 +38,60 @@
     "ritual_ZN18QMetaObjectPrivate11firstMethodEPK11QMetaObject14QByteArrayView": [
       "address", "address", "address"
     ],
-    "ritual_ZN18QMetaObjectPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN18QMetaObjectPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN18QMetaObjectPrivateC1Ev": ["address"],
+    "ritual_ZN18QMetaObjectPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_18QMetaObjectPrivate8revision": ["int", "address"],
+    "ritual_set_18QMetaObjectPrivate8revision": ["nothing", "address", "int"],
+    "ritual_get_18QMetaObjectPrivate9className": ["int", "address"],
+    "ritual_set_18QMetaObjectPrivate9className": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QMetaObjectPrivate14classInfoCount": ["int", "address"],
+    "ritual_set_18QMetaObjectPrivate14classInfoCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QMetaObjectPrivate13classInfoData": ["int", "address"],
+    "ritual_set_18QMetaObjectPrivate13classInfoData": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QMetaObjectPrivate11methodCount": ["int", "address"],
+    "ritual_set_18QMetaObjectPrivate11methodCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QMetaObjectPrivate10methodData": ["int", "address"],
+    "ritual_set_18QMetaObjectPrivate10methodData": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QMetaObjectPrivate13propertyCount": ["int", "address"],
+    "ritual_set_18QMetaObjectPrivate13propertyCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QMetaObjectPrivate12propertyData": ["int", "address"],
+    "ritual_set_18QMetaObjectPrivate12propertyData": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QMetaObjectPrivate15enumeratorCount": ["int", "address"],
+    "ritual_set_18QMetaObjectPrivate15enumeratorCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QMetaObjectPrivate14enumeratorData": ["int", "address"],
+    "ritual_set_18QMetaObjectPrivate14enumeratorData": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QMetaObjectPrivate16constructorCount": ["int", "address"],
+    "ritual_set_18QMetaObjectPrivate16constructorCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QMetaObjectPrivate15constructorData": ["int", "address"],
+    "ritual_set_18QMetaObjectPrivate15constructorData": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QMetaObjectPrivate5flags": ["int", "address"],
+    "ritual_set_18QMetaObjectPrivate5flags": ["nothing", "address", "int"],
+    "ritual_get_18QMetaObjectPrivate11signalCount": ["int", "address"],
+    "ritual_set_18QMetaObjectPrivate11signalCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

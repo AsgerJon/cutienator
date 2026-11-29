@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObjectPrivate
@@ -49,7 +51,10 @@ class QSystemTrayIconPrivate(QObjectPrivate):
   Every function of Qt's QSystemTrayIconPrivate that has a ritual and that
   Python can call so far, 4 names in all: 'q_func', '_q_emitActivated',
   'remove_sys_qpa', 'addPlatformMenu'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QSystemTrayIconPrivate that Python can read are attributes,
+  4 in all: 'icon', 'toolTip', 'qpa_sys', 'visible'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,6 +62,12 @@ class QSystemTrayIconPrivate(QObjectPrivate):
   - Qt's 'const QSystemTrayIcon *QSystemTrayIconPrivate::q_func() const':
     takes in Python what 'QSystemTrayIcon *QSystemTrayIconPrivate::q_func()'
     takes.
+  - Qt's 'reads the data member QSystemTrayIconSys *
+    QSystemTrayIconPrivate::sys': gives 'QSystemTrayIconSys', which has no
+    cute class yet.
+  - Qt's 'reads the data member QSystemTrayWatcher *
+    QSystemTrayIconPrivate::trayWatcher': gives 'QSystemTrayWatcher', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -101,6 +112,15 @@ class QSystemTrayIconPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSystemTrayIconPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  icon = Field()
+  toolTip = Field()
+  qpa_sys = Field()
+  visible = Field()
 
   #  Virtual Variables
 
@@ -108,9 +128,104 @@ class QSystemTrayIconPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @icon.GET
+  def _getIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QSystemTrayIconPrivate::icon' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSystemTrayIconPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QIcon QSystemTrayIconPrivate::icon
+    address = self.uglySide.call('ritual_get_22QSystemTrayIconPrivate4icon')
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @toolTip.GET
+  def _getToolTip(self) -> str:
+    """
+    Reads Qt's data member 'QString QSystemTrayIconPrivate::toolTip'.
+    """
+    #  reads the data member QString QSystemTrayIconPrivate::toolTip
+    return self.uglySide.call('ritual_get_22QSystemTrayIconPrivate7toolTip')
+
+  @qpa_sys.GET
+  def _getQpa_sys(self) -> Optional[QPlatformSystemTrayIcon]:
+    """
+    Reads Qt's data member 'QPlatformSystemTrayIcon *
+    QSystemTrayIconPrivate::qpa_sys'.
+    """
+    #  reads the data member QPlatformSystemTrayIcon *
+    #      QSystemTrayIconPrivate::qpa_sys
+    address = self.uglySide.call(
+        'ritual_get_22QSystemTrayIconPrivate7qpa_sys',
+    )
+    return QPlatformSystemTrayIcon._cuteAt(address)
+
+  @visible.GET
+  def _getVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSystemTrayIconPrivate::visible'.
+    """
+    #  reads the data member bool QSystemTrayIconPrivate::visible
+    return self.uglySide.call('ritual_get_22QSystemTrayIconPrivate7visible')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @icon.SET
+  def _setIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QSystemTrayIconPrivate::icon'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('icon', value, QIcon)
+    #  writes the data member QIcon QSystemTrayIconPrivate::icon
+    self.uglySide.call(
+        'ritual_set_22QSystemTrayIconPrivate4icon', self._valueOf(value),
+    )
+
+  @toolTip.SET
+  def _setToolTip(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSystemTrayIconPrivate::toolTip'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('toolTip', value, str)
+    #  writes the data member QString QSystemTrayIconPrivate::toolTip
+    self.uglySide.call('ritual_set_22QSystemTrayIconPrivate7toolTip', value)
+
+  @qpa_sys.SET
+  def _setQpa_sys(self, value: QPlatformSystemTrayIcon) -> None:
+    """
+    Writes Qt's data member 'QPlatformSystemTrayIcon *
+    QSystemTrayIconPrivate::qpa_sys'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QPlatformSystemTrayIcon, NoneType)):
+      raise TypeException(
+          'qpa_sys', value, QPlatformSystemTrayIcon, NoneType)
+    #  writes the data member QPlatformSystemTrayIcon *
+    #      QSystemTrayIconPrivate::qpa_sys
+    self.uglySide.call(
+        'ritual_set_22QSystemTrayIconPrivate7qpa_sys',
+        self._addressOf(value),
+    )
+
+  @visible.SET
+  def _setVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSystemTrayIconPrivate::visible'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('visible', value, bool)
+    #  writes the data member bool QSystemTrayIconPrivate::visible
+    self.uglySide.call('ritual_set_22QSystemTrayIconPrivate7visible', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

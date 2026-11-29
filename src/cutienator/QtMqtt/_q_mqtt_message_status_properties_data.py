@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from ..QtCore import QSharedData
+from . import QMqtt
 
 
 class QMqttMessageStatusPropertiesData(QSharedData):
@@ -35,9 +42,11 @@ class QMqttMessageStatusPropertiesData(QSharedData):
   What exists
   -----------
 
-  No function of Qt's QMqttMessageStatusPropertiesData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QMqttMessageStatusPropertiesData yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QMqttMessageStatusPropertiesData that Python can read are attributes, 3 in
+  all: 'userProperties', 'reasonString', 'reasonCode'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +93,14 @@ class QMqttMessageStatusPropertiesData(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMqttMessageStatusPropertiesData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  userProperties = Field()
+  reasonString = Field()
+  reasonCode = Field()
 
   #  Virtual Variables
 
@@ -91,9 +108,98 @@ class QMqttMessageStatusPropertiesData(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @userProperties.GET
+  def _getUserProperties(self) -> QMqttUserProperties:
+    """
+    Reads Qt's data member 'QMqttUserProperties
+    QMqttMessageStatusPropertiesData::userProperties' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QMqttMessageStatusPropertiesData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMqttUserProperties
+    #      QMqttMessageStatusPropertiesData::userProperties
+    address = self.uglySide.call(
+        'ritual_get_32QMqttMessageStatusPropertiesData14userProperties',
+    )
+    from . import QMqttUserProperties
+    return QMqttUserProperties._cuteInside(address, self)
+
+  @reasonString.GET
+  def _getReasonString(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QMqttMessageStatusPropertiesData::reasonString'.
+    """
+    #  reads the data member QString
+    #      QMqttMessageStatusPropertiesData::reasonString
+    return self.uglySide.call(
+        'ritual_get_32QMqttMessageStatusPropertiesData12reasonString',
+    )
+
+  @reasonCode.GET
+  def _getReasonCode(self) -> QMqtt.ReasonCode:
+    """
+    Reads Qt's data member 'QMqtt::ReasonCode
+    QMqttMessageStatusPropertiesData::reasonCode'.
+    """
+    #  reads the data member QMqtt::ReasonCode
+    #      QMqttMessageStatusPropertiesData::reasonCode
+    return QMqtt.ReasonCode(self.uglySide.call(
+        'ritual_get_32QMqttMessageStatusPropertiesData10reasonCode',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @userProperties.SET
+  def _setUserProperties(self, value: QMqttUserProperties) -> None:
+    """
+    Writes Qt's data member 'QMqttUserProperties
+    QMqttMessageStatusPropertiesData::userProperties'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QMqttUserProperties
+    if not isinstance(value, QMqttUserProperties):
+      raise TypeException('userProperties', value, QMqttUserProperties)
+    #  writes the data member QMqttUserProperties
+    #      QMqttMessageStatusPropertiesData::userProperties
+    self.uglySide.call(
+        'ritual_set_32QMqttMessageStatusPropertiesData14userProperties',
+        self._valueOf(value),
+    )
+
+  @reasonString.SET
+  def _setReasonString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QMqttMessageStatusPropertiesData::reasonString'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('reasonString', value, str)
+    #  writes the data member QString
+    #      QMqttMessageStatusPropertiesData::reasonString
+    self.uglySide.call(
+        'ritual_set_32QMqttMessageStatusPropertiesData12reasonString', value,
+    )
+
+  @reasonCode.SET
+  def _setReasonCode(self, value: QMqtt.ReasonCode) -> None:
+    """
+    Writes Qt's data member 'QMqtt::ReasonCode
+    QMqttMessageStatusPropertiesData::reasonCode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMqtt.ReasonCode):
+      raise TypeException('reasonCode', value, QMqtt.ReasonCode)
+    #  writes the data member QMqtt::ReasonCode
+    #      QMqttMessageStatusPropertiesData::reasonCode
+    self.uglySide.call(
+        'ritual_set_32QMqttMessageStatusPropertiesData10reasonCode',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,9 +209,64 @@ class QMqttMessageStatusPropertiesData(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMqttMessageStatusPropertiesData:
+    """
+    Gives a new QMqttMessageStatusPropertiesData made by Qt's copy
+    constructor: a C++ QMqttMessageStatusPropertiesData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QMqttMessageStatusPropertiesData(self)
+
+  def __deepcopy__(self, memo: dict) -> QMqttMessageStatusPropertiesData:
+    """As '__copy__': C++ copies a QMqttMessageStatusPropertiesData whole."""
+    return QMqttMessageStatusPropertiesData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMqttMessageStatusPropertiesData::QMqttMessageStatusPropertiesData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmqttmessagestatuspropertiesdata.html
+    """
+    #  QMqttMessageStatusPropertiesData::QMqttMessageStatusPropertiesData()
+    self._noteCreation(
+        QMqttMessageStatusPropertiesData, lambda: Rituals.call(
+            'ritual_ZN32QMqttMessageStatusPropertiesDataC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QMqttMessageStatusPropertiesData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMqttMessageStatusPropertiesData::QMqttMessageStatusPropertiesData(const
+    QMqttMessageStatusPropertiesData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmqttmessagestatuspropertiesdata.html
+
+    Parameters
+    ----------
+
+    other : QMqttMessageStatusPropertiesData
+      Passed on as a value: Qt reads the C++
+      QMqttMessageStatusPropertiesData, which stays Python's own.
+    """
+    #  QMqttMessageStatusPropertiesData::
+    #      QMqttMessageStatusPropertiesData(const
+    #      QMqttMessageStatusPropertiesData &other)
+    self._noteCreation(
+        QMqttMessageStatusPropertiesData, lambda: Rituals.call(
+            'ritual_ZN32QMqttMessageStatusPropertiesDataC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

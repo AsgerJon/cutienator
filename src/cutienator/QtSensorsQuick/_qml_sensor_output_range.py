@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QmlSensorOutputRange(QObject):
   Every function of Qt's QmlSensorOutputRange that has a ritual and that
   Python can call so far, 8 names in all: 'metaObject', 'tr', 'minimum',
   'setMinimum', 'maximum', 'setMaximum', 'accuracy', 'setAccuracy'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QmlSensorOutputRange that Python can read are attributes, 3 in all: 'min',
+  'max', 'acc'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +148,44 @@ class QmlSensorOutputRange(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlSensorOutputRange, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  min = Field()
+  max = Field()
+  acc = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @min.GET
+  def _getMin(self) -> float:
+    """
+    Reads Qt's data member 'qreal QmlSensorOutputRange::min'.
+    """
+    #  reads the data member qreal QmlSensorOutputRange::min
+    return self.uglySide.call('ritual_get_20QmlSensorOutputRange3min')
+
+  @max.GET
+  def _getMax(self) -> float:
+    """
+    Reads Qt's data member 'qreal QmlSensorOutputRange::max'.
+    """
+    #  reads the data member qreal QmlSensorOutputRange::max
+    return self.uglySide.call('ritual_get_20QmlSensorOutputRange3max')
+
+  @acc.GET
+  def _getAcc(self) -> float:
+    """
+    Reads Qt's data member 'qreal QmlSensorOutputRange::acc'.
+    """
+    #  reads the data member qreal QmlSensorOutputRange::acc
+    return self.uglySide.call('ritual_get_20QmlSensorOutputRange3acc')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -202,6 +238,39 @@ class QmlSensorOutputRange(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @min.SET
+  def _setMin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QmlSensorOutputRange::min'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('min', value, int, float)
+    #  writes the data member qreal QmlSensorOutputRange::min
+    self.uglySide.call('ritual_set_20QmlSensorOutputRange3min', value)
+
+  @max.SET
+  def _setMax(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QmlSensorOutputRange::max'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('max', value, int, float)
+    #  writes the data member qreal QmlSensorOutputRange::max
+    self.uglySide.call('ritual_set_20QmlSensorOutputRange3max', value)
+
+  @acc.SET
+  def _setAcc(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QmlSensorOutputRange::acc'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('acc', value, int, float)
+    #  writes the data member qreal QmlSensorOutputRange::acc
+    self.uglySide.call('ritual_set_20QmlSensorOutputRange3acc', value)
 
   @overload(float)
   def setMinimum(self, mini: float) -> None:

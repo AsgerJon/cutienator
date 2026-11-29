@@ -151,6 +151,108 @@
     ],
     "ritual_own_ZN18qdesigner_internal12ActionEditor14unmanageActionEP7QAction": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor6m_core": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor6m_core": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor14m_actionGroups": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor14m_actionGroups": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor12m_actionView": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor12m_actionView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor11m_actionNew": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor11m_actionNew": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor12m_actionEdit": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor12m_actionEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor22m_actionNavigateToSlot": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor22m_actionNavigateToSlot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor12m_actionCopy": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor12m_actionCopy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor11m_actionCut": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor11m_actionCut": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor13m_actionPaste": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor13m_actionPaste": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor17m_actionSelectAll": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor17m_actionSelectAll": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor14m_actionDelete": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor14m_actionDelete": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor15m_viewModeGroup": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor15m_viewModeGroup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor16m_iconViewAction": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor16m_iconViewAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor16m_listViewAction": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor16m_listViewAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor8m_filter": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor8m_filter": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor14m_filterWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor14m_filterWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ActionEditor20m_withinSelectAction": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ActionEditor20m_withinSelectAction": [
+      "nothing", "address", "bool"
     ]
   }
 }

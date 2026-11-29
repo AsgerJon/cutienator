@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -37,7 +39,10 @@ class QStyleOptionComboBox(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQC2::QStyleOptionComboBox yet. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQC2::QStyleOptionComboBox that Python can read are attributes, 6 in all:
+  'editable', 'popupRect', 'frame', 'currentText', 'currentIcon', 'iconSize';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,6 +117,17 @@ class QStyleOptionComboBox(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QStyleOptionComboBox, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  editable = Field()
+  popupRect = Field()
+  frame = Field()
+  currentText = Field()
+  currentIcon = Field()
+  iconSize = Field()
 
   #  Virtual Variables
 
@@ -119,9 +135,165 @@ class QStyleOptionComboBox(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @editable.GET
+  def _getEditable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQC2::QStyleOptionComboBox::editable'.
+    """
+    #  reads the data member bool QQC2::QStyleOptionComboBox::editable
+    return self.uglySide.call(
+        'ritual_get_4QQC220QStyleOptionComboBox8editable',
+    )
+
+  @popupRect.GET
+  def _getPopupRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QQC2::QStyleOptionComboBox::popupRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQC2::QStyleOptionComboBox. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRect QQC2::QStyleOptionComboBox::popupRect
+    address = self.uglySide.call(
+        'ritual_get_4QQC220QStyleOptionComboBox9popupRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @frame.GET
+  def _getFrame(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQC2::QStyleOptionComboBox::frame'.
+    """
+    #  reads the data member bool QQC2::QStyleOptionComboBox::frame
+    return self.uglySide.call('ritual_get_4QQC220QStyleOptionComboBox5frame')
+
+  @currentText.GET
+  def _getCurrentText(self) -> str:
+    """
+    Reads Qt's data member 'QString QQC2::QStyleOptionComboBox::currentText'.
+    """
+    #  reads the data member QString QQC2::QStyleOptionComboBox::currentText
+    return self.uglySide.call(
+        'ritual_get_4QQC220QStyleOptionComboBox11currentText',
+    )
+
+  @currentIcon.GET
+  def _getCurrentIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QQC2::QStyleOptionComboBox::currentIcon' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQC2::QStyleOptionComboBox. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QIcon QQC2::QStyleOptionComboBox::currentIcon
+    address = self.uglySide.call(
+        'ritual_get_4QQC220QStyleOptionComboBox11currentIcon',
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @iconSize.GET
+  def _getIconSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQC2::QStyleOptionComboBox::iconSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQC2::QStyleOptionComboBox. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QQC2::QStyleOptionComboBox::iconSize
+    address = self.uglySide.call(
+        'ritual_get_4QQC220QStyleOptionComboBox8iconSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @editable.SET
+  def _setEditable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQC2::QStyleOptionComboBox::editable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('editable', value, bool)
+    #  writes the data member bool QQC2::QStyleOptionComboBox::editable
+    self.uglySide.call(
+        'ritual_set_4QQC220QStyleOptionComboBox8editable', value,
+    )
+
+  @popupRect.SET
+  def _setPopupRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QQC2::QStyleOptionComboBox::popupRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('popupRect', value, QRect)
+    #  writes the data member QRect QQC2::QStyleOptionComboBox::popupRect
+    self.uglySide.call(
+        'ritual_set_4QQC220QStyleOptionComboBox9popupRect',
+        self._valueOf(value),
+    )
+
+  @frame.SET
+  def _setFrame(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQC2::QStyleOptionComboBox::frame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('frame', value, bool)
+    #  writes the data member bool QQC2::QStyleOptionComboBox::frame
+    self.uglySide.call('ritual_set_4QQC220QStyleOptionComboBox5frame', value)
+
+  @currentText.SET
+  def _setCurrentText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQC2::QStyleOptionComboBox::currentText'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('currentText', value, str)
+    #  writes the data member QString QQC2::QStyleOptionComboBox::currentText
+    self.uglySide.call(
+        'ritual_set_4QQC220QStyleOptionComboBox11currentText', value,
+    )
+
+  @currentIcon.SET
+  def _setCurrentIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QQC2::QStyleOptionComboBox::currentIcon'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('currentIcon', value, QIcon)
+    #  writes the data member QIcon QQC2::QStyleOptionComboBox::currentIcon
+    self.uglySide.call(
+        'ritual_set_4QQC220QStyleOptionComboBox11currentIcon',
+        self._valueOf(value),
+    )
+
+  @iconSize.SET
+  def _setIconSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQC2::QStyleOptionComboBox::iconSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('iconSize', value, QSize)
+    #  writes the data member QSize QQC2::QStyleOptionComboBox::iconSize
+    self.uglySide.call(
+        'ritual_set_4QQC220QStyleOptionComboBox8iconSize',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +302,18 @@ class QStyleOptionComboBox(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionComboBox:
+    """
+    Gives a new QQC2::QStyleOptionComboBox made by Qt's copy constructor: a
+    C++ QQC2::QStyleOptionComboBox of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QStyleOptionComboBox(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionComboBox:
+    """As '__copy__': C++ copies a QQC2::QStyleOptionComboBox whole."""
+    return QStyleOptionComboBox(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

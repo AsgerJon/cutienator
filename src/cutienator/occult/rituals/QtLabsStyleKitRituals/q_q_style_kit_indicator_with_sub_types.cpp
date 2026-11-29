@@ -164,3 +164,58 @@ void ritual_ZN31QQStyleKitIndicatorWithSubTypes13secondChangedEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQStyleKitDelegateProperties *
+//      QQStyleKitIndicatorWithSubTypes::m_foreground
+extern "C" Q_DECL_EXPORT
+QQStyleKitDelegateProperties *ritual_get_31QQStyleKitIndicatorWithSubTypes12m_foreground(
+    QQStyleKitIndicatorWithSubTypes *self) {
+  return self->m_foreground;
+}
+
+//  writes the data member QQStyleKitDelegateProperties *
+//      QQStyleKitIndicatorWithSubTypes::m_foreground
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQStyleKitIndicatorWithSubTypes12m_foreground(
+    QQStyleKitIndicatorWithSubTypes *self,
+    QQStyleKitDelegateProperties *value) {
+  self->m_foreground = value;
+}
+
+//  reads the data member QQStyleKitIndicatorProperties *
+//      QQStyleKitIndicatorWithSubTypes::m_first
+extern "C" Q_DECL_EXPORT
+QQStyleKitIndicatorProperties *ritual_get_31QQStyleKitIndicatorWithSubTypes7m_first(
+    QQStyleKitIndicatorWithSubTypes *self) {
+  return self->m_first;
+}
+
+//  writes the data member QQStyleKitIndicatorProperties *
+//      QQStyleKitIndicatorWithSubTypes::m_first
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQStyleKitIndicatorWithSubTypes7m_first(
+    QQStyleKitIndicatorWithSubTypes *self,
+    QQStyleKitIndicatorProperties *value) {
+  self->m_first = value;
+}
+
+//  reads the data member QQStyleKitIndicatorProperties *
+//      QQStyleKitIndicatorWithSubTypes::m_second
+extern "C" Q_DECL_EXPORT
+QQStyleKitIndicatorProperties *ritual_get_31QQStyleKitIndicatorWithSubTypes8m_second(
+    QQStyleKitIndicatorWithSubTypes *self) {
+  return self->m_second;
+}
+
+//  writes the data member QQStyleKitIndicatorProperties *
+//      QQStyleKitIndicatorWithSubTypes::m_second
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQStyleKitIndicatorWithSubTypes8m_second(
+    QQStyleKitIndicatorWithSubTypes *self,
+    QQStyleKitIndicatorProperties *value) {
+  self->m_second = value;
+}

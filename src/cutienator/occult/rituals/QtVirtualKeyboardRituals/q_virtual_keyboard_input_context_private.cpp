@@ -669,3 +669,414 @@ bool ritual_take_QVirtualKeyboardInputContextPrivate(
     void *call) {
   return static_cast<CuteQVirtualKeyboardInputContextPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qevent.h>
+
+//  reads the data member QVirtualKeyboardInputContext *
+//      QVirtualKeyboardInputContextPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QVirtualKeyboardInputContext *ritual_get_35QVirtualKeyboardInputContextPrivate5q_ptr(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QVirtualKeyboardInputContext *
+//      QVirtualKeyboardInputContextPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate5q_ptr(
+    QVirtualKeyboardInputContextPrivate *self,
+    QVirtualKeyboardInputContext *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QtVirtualKeyboard::PlatformInputContext *
+//      QVirtualKeyboardInputContextPrivate::platformInputContext
+extern "C" Q_DECL_EXPORT
+QtVirtualKeyboard::PlatformInputContext *ritual_get_35QVirtualKeyboardInputContextPrivate20platformInputContext(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return self->platformInputContext;
+}
+
+//  writes the data member QtVirtualKeyboard::PlatformInputContext *
+//      QVirtualKeyboardInputContextPrivate::platformInputContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate20platformInputContext(
+    QVirtualKeyboardInputContextPrivate *self,
+    QtVirtualKeyboard::PlatformInputContext *value) {
+  self->platformInputContext = value;
+}
+
+//  reads the data member QVirtualKeyboardInputEngine *
+//      QVirtualKeyboardInputContextPrivate::inputEngine
+extern "C" Q_DECL_EXPORT
+QVirtualKeyboardInputEngine *ritual_get_35QVirtualKeyboardInputContextPrivate11inputEngine(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return self->inputEngine;
+}
+
+//  writes the data member QVirtualKeyboardInputEngine *
+//      QVirtualKeyboardInputContextPrivate::inputEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate11inputEngine(
+    QVirtualKeyboardInputContextPrivate *self,
+    QVirtualKeyboardInputEngine *value) {
+  self->inputEngine = value;
+}
+
+//  reads the data member QtVirtualKeyboard::ShiftHandler *
+//      QVirtualKeyboardInputContextPrivate::_shiftHandler
+extern "C" Q_DECL_EXPORT
+QtVirtualKeyboard::ShiftHandler *ritual_get_35QVirtualKeyboardInputContextPrivate13_shiftHandler(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return self->_shiftHandler;
+}
+
+//  writes the data member QtVirtualKeyboard::ShiftHandler *
+//      QVirtualKeyboardInputContextPrivate::_shiftHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate13_shiftHandler(
+    QVirtualKeyboardInputContextPrivate *self,
+    QtVirtualKeyboard::ShiftHandler *value) {
+  self->_shiftHandler = value;
+}
+
+//  reads the data member QRectF
+//      QVirtualKeyboardInputContextPrivate::keyboardRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_35QVirtualKeyboardInputContextPrivate12keyboardRect(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return &self->keyboardRect;
+}
+
+//  writes the data member QRectF
+//      QVirtualKeyboardInputContextPrivate::keyboardRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate12keyboardRect(
+    QVirtualKeyboardInputContextPrivate *self,
+    const QRectF *value) {
+  self->keyboardRect = *value;
+}
+
+//  reads the data member QRectF
+//      QVirtualKeyboardInputContextPrivate::previewRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_35QVirtualKeyboardInputContextPrivate11previewRect(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return &self->previewRect;
+}
+
+//  writes the data member QRectF
+//      QVirtualKeyboardInputContextPrivate::previewRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate11previewRect(
+    QVirtualKeyboardInputContextPrivate *self,
+    const QRectF *value) {
+  self->previewRect = *value;
+}
+
+//  reads the data member bool
+//      QVirtualKeyboardInputContextPrivate::_previewVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_35QVirtualKeyboardInputContextPrivate15_previewVisible(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return self->_previewVisible;
+}
+
+//  writes the data member bool
+//      QVirtualKeyboardInputContextPrivate::_previewVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate15_previewVisible(
+    QVirtualKeyboardInputContextPrivate *self,
+    bool value) {
+  self->_previewVisible = value;
+}
+
+//  reads the data member bool QVirtualKeyboardInputContextPrivate::animating
+extern "C" Q_DECL_EXPORT
+bool ritual_get_35QVirtualKeyboardInputContextPrivate9animating(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return self->animating;
+}
+
+//  writes the data member bool
+//      QVirtualKeyboardInputContextPrivate::animating
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate9animating(
+    QVirtualKeyboardInputContextPrivate *self,
+    bool value) {
+  self->animating = value;
+}
+
+//  reads the data member bool QVirtualKeyboardInputContextPrivate::_focus
+extern "C" Q_DECL_EXPORT
+bool ritual_get_35QVirtualKeyboardInputContextPrivate6_focus(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return self->_focus;
+}
+
+//  writes the data member bool QVirtualKeyboardInputContextPrivate::_focus
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate6_focus(
+    QVirtualKeyboardInputContextPrivate *self,
+    bool value) {
+  self->_focus = value;
+}
+
+//  reads the data member StateFlags
+//      QVirtualKeyboardInputContextPrivate::stateFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_35QVirtualKeyboardInputContextPrivate10stateFlags(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return static_cast<int>(self->stateFlags.toInt());
+}
+
+//  writes the data member StateFlags
+//      QVirtualKeyboardInputContextPrivate::stateFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate10stateFlags(
+    QVirtualKeyboardInputContextPrivate *self,
+    int value) {
+  self->stateFlags = QFlags<QVirtualKeyboardInputContextPrivate::State>::fromInt(value);
+}
+
+//  reads the data member int
+//      QVirtualKeyboardInputContextPrivate::cursorPosition
+extern "C" Q_DECL_EXPORT
+int ritual_get_35QVirtualKeyboardInputContextPrivate14cursorPosition(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return self->cursorPosition;
+}
+
+//  writes the data member int
+//      QVirtualKeyboardInputContextPrivate::cursorPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate14cursorPosition(
+    QVirtualKeyboardInputContextPrivate *self,
+    int value) {
+  self->cursorPosition = value;
+}
+
+//  reads the data member int
+//      QVirtualKeyboardInputContextPrivate::anchorPosition
+extern "C" Q_DECL_EXPORT
+int ritual_get_35QVirtualKeyboardInputContextPrivate14anchorPosition(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return self->anchorPosition;
+}
+
+//  writes the data member int
+//      QVirtualKeyboardInputContextPrivate::anchorPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate14anchorPosition(
+    QVirtualKeyboardInputContextPrivate *self,
+    int value) {
+  self->anchorPosition = value;
+}
+
+//  reads the data member int
+//      QVirtualKeyboardInputContextPrivate::forceAnchorPosition
+extern "C" Q_DECL_EXPORT
+int ritual_get_35QVirtualKeyboardInputContextPrivate19forceAnchorPosition(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return self->forceAnchorPosition;
+}
+
+//  writes the data member int
+//      QVirtualKeyboardInputContextPrivate::forceAnchorPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate19forceAnchorPosition(
+    QVirtualKeyboardInputContextPrivate *self,
+    int value) {
+  self->forceAnchorPosition = value;
+}
+
+//  reads the data member int
+//      QVirtualKeyboardInputContextPrivate::_forceCursorPosition
+extern "C" Q_DECL_EXPORT
+int ritual_get_35QVirtualKeyboardInputContextPrivate20_forceCursorPosition(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return self->_forceCursorPosition;
+}
+
+//  writes the data member int
+//      QVirtualKeyboardInputContextPrivate::_forceCursorPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate20_forceCursorPosition(
+    QVirtualKeyboardInputContextPrivate *self,
+    int value) {
+  self->_forceCursorPosition = value;
+}
+
+//  reads the data member Qt::InputMethodHints
+//      QVirtualKeyboardInputContextPrivate::inputMethodHints
+extern "C" Q_DECL_EXPORT
+int ritual_get_35QVirtualKeyboardInputContextPrivate16inputMethodHints(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return static_cast<int>(self->inputMethodHints.toInt());
+}
+
+//  writes the data member Qt::InputMethodHints
+//      QVirtualKeyboardInputContextPrivate::inputMethodHints
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate16inputMethodHints(
+    QVirtualKeyboardInputContextPrivate *self,
+    int value) {
+  self->inputMethodHints = QFlags<Qt::InputMethodHint>::fromInt(value);
+}
+
+//  reads the data member QString
+//      QVirtualKeyboardInputContextPrivate::preeditText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_35QVirtualKeyboardInputContextPrivate11preeditText(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return new QString(self->preeditText);
+}
+
+//  writes the data member QString
+//      QVirtualKeyboardInputContextPrivate::preeditText
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate11preeditText(
+    QVirtualKeyboardInputContextPrivate *self,
+    const QString *value) {
+  self->preeditText = *value;
+}
+
+//  reads the data member QList<QInputMethodEvent::Attribute>
+//      QVirtualKeyboardInputContextPrivate::preeditTextAttributes
+extern "C" Q_DECL_EXPORT
+QList<QInputMethodEvent::Attribute> *ritual_get_35QVirtualKeyboardInputContextPrivate21preeditTextAttributes(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return &self->preeditTextAttributes;
+}
+
+//  writes the data member QList<QInputMethodEvent::Attribute>
+//      QVirtualKeyboardInputContextPrivate::preeditTextAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate21preeditTextAttributes(
+    QVirtualKeyboardInputContextPrivate *self,
+    const QList<QInputMethodEvent::Attribute> *value) {
+  self->preeditTextAttributes = *value;
+}
+
+//  reads the data member QString
+//      QVirtualKeyboardInputContextPrivate::surroundingText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_35QVirtualKeyboardInputContextPrivate15surroundingText(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return new QString(self->surroundingText);
+}
+
+//  writes the data member QString
+//      QVirtualKeyboardInputContextPrivate::surroundingText
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate15surroundingText(
+    QVirtualKeyboardInputContextPrivate *self,
+    const QString *value) {
+  self->surroundingText = *value;
+}
+
+//  reads the data member QString
+//      QVirtualKeyboardInputContextPrivate::selectedText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_35QVirtualKeyboardInputContextPrivate12selectedText(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return new QString(self->selectedText);
+}
+
+//  writes the data member QString
+//      QVirtualKeyboardInputContextPrivate::selectedText
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate12selectedText(
+    QVirtualKeyboardInputContextPrivate *self,
+    const QString *value) {
+  self->selectedText = *value;
+}
+
+//  reads the data member QRectF
+//      QVirtualKeyboardInputContextPrivate::anchorRectangle
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_35QVirtualKeyboardInputContextPrivate15anchorRectangle(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return &self->anchorRectangle;
+}
+
+//  writes the data member QRectF
+//      QVirtualKeyboardInputContextPrivate::anchorRectangle
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate15anchorRectangle(
+    QVirtualKeyboardInputContextPrivate *self,
+    const QRectF *value) {
+  self->anchorRectangle = *value;
+}
+
+//  reads the data member QRectF
+//      QVirtualKeyboardInputContextPrivate::cursorRectangle
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_35QVirtualKeyboardInputContextPrivate15cursorRectangle(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return &self->cursorRectangle;
+}
+
+//  writes the data member QRectF
+//      QVirtualKeyboardInputContextPrivate::cursorRectangle
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate15cursorRectangle(
+    QVirtualKeyboardInputContextPrivate *self,
+    const QRectF *value) {
+  self->cursorRectangle = *value;
+}
+
+//  reads the data member bool
+//      QVirtualKeyboardInputContextPrivate::selectionControlVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_35QVirtualKeyboardInputContextPrivate23selectionControlVisible(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return self->selectionControlVisible;
+}
+
+//  writes the data member bool
+//      QVirtualKeyboardInputContextPrivate::selectionControlVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate23selectionControlVisible(
+    QVirtualKeyboardInputContextPrivate *self,
+    bool value) {
+  self->selectionControlVisible = value;
+}
+
+//  reads the data member bool
+//      QVirtualKeyboardInputContextPrivate::anchorRectIntersectsClipRect
+extern "C" Q_DECL_EXPORT
+bool ritual_get_35QVirtualKeyboardInputContextPrivate28anchorRectIntersectsClipRect(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return self->anchorRectIntersectsClipRect;
+}
+
+//  writes the data member bool
+//      QVirtualKeyboardInputContextPrivate::anchorRectIntersectsClipRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate28anchorRectIntersectsClipRect(
+    QVirtualKeyboardInputContextPrivate *self,
+    bool value) {
+  self->anchorRectIntersectsClipRect = value;
+}
+
+//  reads the data member bool
+//      QVirtualKeyboardInputContextPrivate::cursorRectIntersectsClipRect
+extern "C" Q_DECL_EXPORT
+bool ritual_get_35QVirtualKeyboardInputContextPrivate28cursorRectIntersectsClipRect(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return self->cursorRectIntersectsClipRect;
+}
+
+//  writes the data member bool
+//      QVirtualKeyboardInputContextPrivate::cursorRectIntersectsClipRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate28cursorRectIntersectsClipRect(
+    QVirtualKeyboardInputContextPrivate *self,
+    bool value) {
+  self->cursorRectIntersectsClipRect = value;
+}

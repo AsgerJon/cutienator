@@ -18,6 +18,446 @@
     "ritual_ZN3QV44Moth5InstrD1Ev": ["nothing", "address"],
     "ritual_ZN3QV44Moth5Instr4packEPhNS1_4TypeE": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_ZN3QV44Moth5InstrC1Ev": ["address"],
+    "ritual_ZN3QV44Moth5InstrC1ERKS1_": ["address", "address"],
+    "ritual_get_3QV44Moth5Instr3Nop": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr3Nop": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr3Ret": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr3Ret": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr9LoadConst": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9LoadConst": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr8LoadZero": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr8LoadZero": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr8LoadTrue": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr8LoadTrue": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr9LoadFalse": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9LoadFalse": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr8LoadNull": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr8LoadNull": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr13LoadUndefined": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr13LoadUndefined": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr7LoadInt": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr7LoadInt": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr17LoadRuntimeString": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr17LoadRuntimeString": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr9MoveConst": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9MoveConst": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr7LoadReg": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr7LoadReg": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr8StoreReg": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr8StoreReg": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr7MoveReg": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr7MoveReg": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr10LoadImport": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr10LoadImport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr9LoadLocal": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9LoadLocal": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr10StoreLocal": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr10StoreLocal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr15LoadScopedLocal": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr15LoadScopedLocal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr16StoreScopedLocal": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr16StoreScopedLocal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr10MoveRegExp": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr10MoveRegExp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr11LoadClosure": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr11LoadClosure": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr8LoadName": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr8LoadName": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr16LoadGlobalLookup": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr16LoadGlobalLookup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr28LoadQmlContextPropertyLookup": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr28LoadQmlContextPropertyLookup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr15StoreNameSloppy": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr15StoreNameSloppy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr15StoreNameStrict": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr15StoreNameStrict": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr11LoadElement": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr11LoadElement": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr12StoreElement": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr12StoreElement": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr12LoadProperty": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr12LoadProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr20LoadOptionalProperty": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr20LoadOptionalProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr9GetLookup": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9GetLookup": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr17GetOptionalLookup": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr17GetOptionalLookup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr13StoreProperty": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr13StoreProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr9SetLookup": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9SetLookup": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr17LoadSuperProperty": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr17LoadSuperProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr18StoreSuperProperty": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr18StoreSuperProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr19ConvertThisToObject": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr19ConvertThisToObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr8ToObject": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr8ToObject": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr4Jump": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr4Jump": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr8JumpTrue": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr8JumpTrue": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr9JumpFalse": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9JumpFalse": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr15JumpNoException": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr15JumpNoException": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr16JumpNotUndefined": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr16JumpNotUndefined": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr14CheckException": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr14CheckException": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr9CmpEqNull": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9CmpEqNull": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr9CmpNeNull": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9CmpNeNull": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr8CmpEqInt": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr8CmpEqInt": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr8CmpNeInt": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr8CmpNeInt": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr5CmpEq": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr5CmpEq": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr5CmpNe": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr5CmpNe": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr5CmpGt": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr5CmpGt": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr5CmpGe": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr5CmpGe": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr5CmpLt": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr5CmpLt": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr5CmpLe": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr5CmpLe": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr14CmpStrictEqual": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr14CmpStrictEqual": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr17CmpStrictNotEqual": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr17CmpStrictNotEqual": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr5CmpIn": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr5CmpIn": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr13CmpInstanceOf": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr13CmpInstanceOf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr4UNot": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr4UNot": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr5UPlus": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr5UPlus": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr6UMinus": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr6UMinus": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr6UCompl": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr6UCompl": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr9Increment": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9Increment": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr9Decrement": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9Decrement": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr3Add": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr3Add": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr6BitAnd": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr6BitAnd": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr5BitOr": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr5BitOr": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr6BitXor": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr6BitXor": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr4UShr": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr4UShr": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr3Shr": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr3Shr": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr3Shl": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr3Shl": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr11BitAndConst": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr11BitAndConst": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr10BitOrConst": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr10BitOrConst": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr11BitXorConst": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr11BitXorConst": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr9UShrConst": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9UShrConst": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr8ShrConst": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr8ShrConst": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr8ShlConst": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr8ShlConst": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr3Exp": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr3Exp": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr3Mul": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr3Mul": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr3Div": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr3Div": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr3Mod": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr3Mod": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr3Sub": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr3Sub": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr2As": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr2As": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr9CallValue": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9CallValue": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr16CallWithReceiver": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr16CallWithReceiver": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr12CallProperty": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr12CallProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr18CallPropertyLookup": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr18CallPropertyLookup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr8CallName": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr8CallName": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr22CallPossiblyDirectEval": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr22CallPossiblyDirectEval": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr16CallGlobalLookup": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr16CallGlobalLookup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr28CallQmlContextPropertyLookup": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr28CallQmlContextPropertyLookup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr14CallWithSpread": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr14CallWithSpread": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr9Construct": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9Construct": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr19ConstructWithSpread": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr19ConstructWithSpread": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr16SetUnwindHandler": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr16SetUnwindHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr14UnwindDispatch": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr14UnwindDispatch": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr13UnwindToLabel": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr13UnwindToLabel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr21DeadTemporalZoneCheck": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr21DeadTemporalZoneCheck": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr14ThrowException": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr14ThrowException": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr12GetException": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr12GetException": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr12SetException": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr12SetException": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr17CreateCallContext": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr17CreateCallContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr16PushCatchContext": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr16PushCatchContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr15PushWithContext": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr15PushWithContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr16PushBlockContext": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr16PushBlockContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr17CloneBlockContext": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr17CloneBlockContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr10PopContext": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr10PopContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr11GetIterator": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr11GetIterator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr12IteratorNext": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr12IteratorNext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr13IteratorClose": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr13IteratorClose": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr22DestructureRestElement": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr22DestructureRestElement": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr14DeleteProperty": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr14DeleteProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr10DeleteName": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr10DeleteName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr10TypeofName": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr10TypeofName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr11TypeofValue": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr11TypeofValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr10DeclareVar": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr10DeclareVar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr11DefineArray": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr11DefineArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr19DefineObjectLiteral": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr19DefineObjectLiteral": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr27CreateMappedArgumentsObject": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr27CreateMappedArgumentsObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr29CreateUnmappedArgumentsObject": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr29CreateUnmappedArgumentsObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr19CreateRestParameter": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr19CreateRestParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr5Yield": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr5Yield": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr9YieldStar": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr9YieldStar": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr6Resume": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr6Resume": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr24IteratorNextForYieldStar": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr24IteratorNextForYieldStar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr11CreateClass": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr11CreateClass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr20LoadSuperConstructor": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr20LoadSuperConstructor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr17PushScriptContext": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr17PushScriptContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr16PopScriptContext": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr16PopScriptContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr31InitializeBlockDeadTemporalZone": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr31InitializeBlockDeadTemporalZone": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr22ThrowOnNullOrUndefined": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr22ThrowOnNullOrUndefined": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr17GetTemplateObject": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr17GetTemplateObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr8TailCall": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr8TailCall": ["nothing", "address", "address"],
+    "ritual_get_3QV44Moth5Instr5Debug": ["address", "address"],
+    "ritual_set_3QV44Moth5Instr5Debug": ["nothing", "address", "address"]
   }
 }

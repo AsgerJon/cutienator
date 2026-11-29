@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtGui import QCss
 from . import QSvgCssValues
 
@@ -53,7 +57,9 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSvgCssHandler that has a ritual and that Python can
   call so far, 6 names in all: 'createAnimation', 'collectAnimations',
   'parseStyleSheet', 'parseDecltoString', 'parseCSStoXMLAttrs',
-  'styleLookup'. It can be made from Python, in 1 way; see '__init__'.
+  'styleLookup'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QSvgCssHandler that Python can read are attributes, 1
+  in all: 'm_selector'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +70,6 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
     QSvgCssHandler::createEasing(QSvgCssValues::EasingFunction
     easingFunction, const QSvgCssValues::EasingValues &values)': names
     'QSvgCssValues::EasingValues', which has no cute class yet.
-  - Qt's 'void QSvgCssHandler::parseCSStoXMLAttrs(const
-    QList<QCss::Declaration> &declarations, QXmlStreamAttributes &attributes)
-    const': names 'QList<QCss::Declaration>', which has no cute class yet.
   - Qt's 'QSvgCssEasingPtr
     QSvgCssHandler::createEasingFromKeyword(QSvgCssValues::EasingFunction
     easingFunction)': gives a type Python has no way to take yet.
@@ -144,6 +147,12 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgCssHandler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_selector = Field()
 
   #  Virtual Variables
 
@@ -151,9 +160,33 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_selector.GET
+  def _getM_selector(self) -> Optional[QSvgStyleSelector]:
+    """
+    Reads Qt's data member 'QSvgStyleSelector * QSvgCssHandler::m_selector'.
+    """
+    #  reads the data member QSvgStyleSelector * QSvgCssHandler::m_selector
+    address = self.uglySide.call('ritual_get_14QSvgCssHandler10m_selector')
+    from . import QSvgStyleSelector
+    return QSvgStyleSelector._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selector.SET
+  def _setM_selector(self, value: QSvgStyleSelector) -> None:
+    """
+    Writes Qt's data member 'QSvgStyleSelector * QSvgCssHandler::m_selector'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgStyleSelector
+    if not isinstance(value, (QSvgStyleSelector, NoneType)):
+      raise TypeException('m_selector', value, QSvgStyleSelector, NoneType)
+    #  writes the data member QSvgStyleSelector * QSvgCssHandler::m_selector
+    self.uglySide.call(
+        'ritual_set_14QSvgCssHandler10m_selector', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,6 +195,18 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSvgCssHandler:
+    """
+    Gives a new QSvgCssHandler made by Qt's copy constructor: a C++
+    QSvgCssHandler of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSvgCssHandler(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgCssHandler:
+    """As '__copy__': C++ copies a QSvgCssHandler whole."""
+    return QSvgCssHandler(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +223,26 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
     #  QSvgCssHandler::QSvgCssHandler()
     self._noteCreation(QSvgCssHandler, lambda: Rituals.call(
         'ritual_ZN14QSvgCssHandlerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgCssHandler) -> None:
+    """
+    Notes what was given, for Qt's 'QSvgCssHandler::QSvgCssHandler(const
+    QSvgCssHandler &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgcsshandler.html#QSvgCssHandler
+
+    Parameters
+    ----------
+
+    other : QSvgCssHandler
+      Passed on as a value: Qt reads the C++ QSvgCssHandler, which stays
+      Python's own.
+    """
+    #  QSvgCssHandler::QSvgCssHandler(const QSvgCssHandler &other)
+    self._noteCreation(QSvgCssHandler, lambda: Rituals.call(
+        'ritual_ZN14QSvgCssHandlerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,6 +333,40 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
     #  void QSvgCssHandler::parseStyleSheet(const QStringView str)
     self.uglySide.call(
         'ritual_ZN14QSvgCssHandler15parseStyleSheetE11QStringView', str,
+    )
+
+  @overload(QList[WAIT['QCss.Declaration']], QXmlStreamAttributes)
+  def parseCSStoXMLAttrs(
+      self,
+      declarations: QList[QCss.Declaration],
+      attributes: QXmlStreamAttributes,
+  ) -> None:
+    """
+    Calls Qt's 'void QSvgCssHandler::parseCSStoXMLAttrs(const
+    QList<QCss::Declaration> &declarations, QXmlStreamAttributes &attributes)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgcsshandler.html#parseCSStoXMLAttrs
+
+    Parameters
+    ----------
+
+    declarations : QList[QCss.Declaration]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    attributes : QXmlStreamAttributes
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  void QSvgCssHandler::parseCSStoXMLAttrs(const QList<QCss::Declaration>
+    #      &declarations, QXmlStreamAttributes &attributes) const
+    self.uglySide.call(
+        'ritual_ZNK14QSvgCssHandler18parseCSStoXMLAttrsERK5QListIN4QCss11De'
+        'clarationEER20QXmlStreamAttributes',
+        self._valueOf(declarations), self._addressOf(attributes),
     )
 
   @overload(str, QXmlStreamAttributes)

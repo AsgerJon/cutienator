@@ -60,6 +60,10 @@
     ],
     "ritual_drop_QPlatformAudioSource__std_optional_QPlatformAudioEndpointBase_NativePeriodFrames": [
       "nothing", "address"
+    ],
+    "ritual_get_20QPlatformAudioSource11elapsedTime": ["address", "address"],
+    "ritual_set_20QPlatformAudioSource11elapsedTime": [
+      "nothing", "address", "address"
     ]
   }
 }

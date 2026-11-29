@@ -95,6 +95,21 @@
     ],
     "ritual_own_ZN18QPlatformVideoSink19onVideoFrameChangedERK11QVideoFrame": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QPlatformVideoSink6m_sink": ["address", "address"],
+    "ritual_get_18QPlatformVideoSink12m_nativeSize": ["address", "address"],
+    "ritual_set_18QPlatformVideoSink12m_nativeSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QPlatformVideoSink14m_subtitleText": ["text", "address"],
+    "ritual_set_18QPlatformVideoSink14m_subtitleText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QPlatformVideoSink19m_currentVideoFrame": [
+      "address", "address"
+    ],
+    "ritual_set_18QPlatformVideoSink19m_currentVideoFrame": [
+      "nothing", "address", "address"
     ]
   }
 }

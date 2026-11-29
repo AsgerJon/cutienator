@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -35,7 +38,9 @@ class QIRProximityReadingPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QIRProximityReadingPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QIRProximityReadingPrivate that Python can read are attributes, 1 in all:
+  'reflectance'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +85,12 @@ class QIRProximityReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QIRProximityReadingPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  reflectance = Field()
 
   #  Virtual Variables
 
@@ -87,9 +98,32 @@ class QIRProximityReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @reflectance.GET
+  def _getReflectance(self) -> float:
+    """
+    Reads Qt's data member 'qreal QIRProximityReadingPrivate::reflectance'.
+    """
+    #  reads the data member qreal QIRProximityReadingPrivate::reflectance
+    return self.uglySide.call(
+        'ritual_get_26QIRProximityReadingPrivate11reflectance',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @reflectance.SET
+  def _setReflectance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QIRProximityReadingPrivate::reflectance'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('reflectance', value, int, float)
+    #  writes the data member qreal QIRProximityReadingPrivate::reflectance
+    self.uglySide.call(
+        'ritual_set_26QIRProximityReadingPrivate11reflectance', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,6 +132,18 @@ class QIRProximityReadingPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QIRProximityReadingPrivate:
+    """
+    Gives a new QIRProximityReadingPrivate made by Qt's copy constructor: a
+    C++ QIRProximityReadingPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QIRProximityReadingPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QIRProximityReadingPrivate:
+    """As '__copy__': C++ copies a QIRProximityReadingPrivate whole."""
+    return QIRProximityReadingPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,6 +162,29 @@ class QIRProximityReadingPrivate(CuteMixin, metaclass=MetaCute):
     #  QIRProximityReadingPrivate::QIRProximityReadingPrivate()
     self._noteCreation(QIRProximityReadingPrivate, lambda: Rituals.call(
         'ritual_ZN26QIRProximityReadingPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QIRProximityReadingPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QIRProximityReadingPrivate::QIRProximityReadingPrivate(const
+    QIRProximityReadingPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qirproximityreadingprivate.html
+
+    Parameters
+    ----------
+
+    other : QIRProximityReadingPrivate
+      Passed on as a value: Qt reads the C++ QIRProximityReadingPrivate,
+      which stays Python's own.
+    """
+    #  QIRProximityReadingPrivate::QIRProximityReadingPrivate(const
+    #      QIRProximityReadingPrivate &other)
+    self._noteCreation(QIRProximityReadingPrivate, lambda: Rituals.call(
+        'ritual_ZN26QIRProximityReadingPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

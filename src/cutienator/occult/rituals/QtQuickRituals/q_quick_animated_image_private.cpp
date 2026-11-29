@@ -518,3 +518,205 @@ bool ritual_take_QQuickAnimatedImagePrivate(
 
 #endif  // QT_CONFIG(quick_animatedimage)
 #endif  // QT_CONFIG(quick_animatedimage)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_animatedimage)
+#if QT_CONFIG(quick_animatedimage)
+#include <QtQuick/6.12.0/QtQuick/private/qquickpixmap_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member qreal QQuickAnimatedImagePrivate::speed
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickAnimatedImagePrivate5speed(
+    QQuickAnimatedImagePrivate *self) {
+  return self->speed;
+}
+
+//  writes the data member qreal QQuickAnimatedImagePrivate::speed
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickAnimatedImagePrivate5speed(
+    QQuickAnimatedImagePrivate *self,
+    qreal value) {
+  self->speed = value;
+}
+
+//  reads the data member QMovie * QQuickAnimatedImagePrivate::movie
+extern "C" Q_DECL_EXPORT
+QMovie *ritual_get_26QQuickAnimatedImagePrivate5movie(
+    QQuickAnimatedImagePrivate *self) {
+  return self->movie;
+}
+
+//  writes the data member QMovie * QQuickAnimatedImagePrivate::movie
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickAnimatedImagePrivate5movie(
+    QQuickAnimatedImagePrivate *self,
+    QMovie *value) {
+  self->movie = value;
+}
+
+//  reads the data member int QQuickAnimatedImagePrivate::presetCurrentFrame
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuickAnimatedImagePrivate18presetCurrentFrame(
+    QQuickAnimatedImagePrivate *self) {
+  return self->presetCurrentFrame;
+}
+
+//  writes the data member int QQuickAnimatedImagePrivate::presetCurrentFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickAnimatedImagePrivate18presetCurrentFrame(
+    QQuickAnimatedImagePrivate *self,
+    int value) {
+  self->presetCurrentFrame = value;
+}
+
+//  reads the data member QMap<int, QQuickPixmap *>
+//      QQuickAnimatedImagePrivate::frameMap
+extern "C" Q_DECL_EXPORT
+QMap<int, QQuickPixmap *> *ritual_get_26QQuickAnimatedImagePrivate8frameMap(
+    QQuickAnimatedImagePrivate *self) {
+  return &self->frameMap;
+}
+
+//  writes the data member QMap<int, QQuickPixmap *>
+//      QQuickAnimatedImagePrivate::frameMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickAnimatedImagePrivate8frameMap(
+    QQuickAnimatedImagePrivate *self,
+    const QMap<int, QQuickPixmap *> *value) {
+  self->frameMap = *value;
+}
+
+#if QT_CONFIG(qml_network)
+//  reads the data member QNetworkReply * QQuickAnimatedImagePrivate::reply
+extern "C" Q_DECL_EXPORT
+QNetworkReply *ritual_get_26QQuickAnimatedImagePrivate5reply(
+    QQuickAnimatedImagePrivate *self) {
+  return self->reply;
+}
+#endif  // QT_CONFIG(qml_network)
+
+#if QT_CONFIG(qml_network)
+//  writes the data member QNetworkReply * QQuickAnimatedImagePrivate::reply
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickAnimatedImagePrivate5reply(
+    QQuickAnimatedImagePrivate *self,
+    QNetworkReply *value) {
+  self->reply = value;
+}
+#endif  // QT_CONFIG(qml_network)
+
+//  reads the data member bool QQuickAnimatedImagePrivate::playing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickAnimatedImagePrivate7playing(
+    QQuickAnimatedImagePrivate *self) {
+  return self->playing;
+}
+
+//  writes the data member bool QQuickAnimatedImagePrivate::playing
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickAnimatedImagePrivate7playing(
+    QQuickAnimatedImagePrivate *self,
+    bool value) {
+  self->playing = value;
+}
+
+//  reads the data member bool QQuickAnimatedImagePrivate::paused
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickAnimatedImagePrivate6paused(
+    QQuickAnimatedImagePrivate *self) {
+  return self->paused;
+}
+
+//  writes the data member bool QQuickAnimatedImagePrivate::paused
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickAnimatedImagePrivate6paused(
+    QQuickAnimatedImagePrivate *self,
+    bool value) {
+  self->paused = value;
+}
+
+//  reads the data member bool QQuickAnimatedImagePrivate::oldPlaying
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickAnimatedImagePrivate10oldPlaying(
+    QQuickAnimatedImagePrivate *self) {
+  return self->oldPlaying;
+}
+
+//  writes the data member bool QQuickAnimatedImagePrivate::oldPlaying
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickAnimatedImagePrivate10oldPlaying(
+    QQuickAnimatedImagePrivate *self,
+    bool value) {
+  self->oldPlaying = value;
+}
+
+//  reads the data member QQuickAnimatedImage::FinishBehavior
+//      QQuickAnimatedImagePrivate::finishBehavior
+extern "C" Q_DECL_EXPORT
+QQuickAnimatedImage::FinishBehavior ritual_get_26QQuickAnimatedImagePrivate14finishBehavior(
+    QQuickAnimatedImagePrivate *self) {
+  return self->finishBehavior;
+}
+
+//  writes the data member QQuickAnimatedImage::FinishBehavior
+//      QQuickAnimatedImagePrivate::finishBehavior
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickAnimatedImagePrivate14finishBehavior(
+    QQuickAnimatedImagePrivate *self,
+    QQuickAnimatedImage::FinishBehavior value) {
+  self->finishBehavior = value;
+}
+
+//  reads the data member int QQuickAnimatedImagePrivate::loops
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuickAnimatedImagePrivate5loops(
+    QQuickAnimatedImagePrivate *self) {
+  return self->loops;
+}
+
+//  writes the data member int QQuickAnimatedImagePrivate::loops
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickAnimatedImagePrivate5loops(
+    QQuickAnimatedImagePrivate *self,
+    int value) {
+  self->loops = value;
+}
+
+//  reads the data member int QQuickAnimatedImagePrivate::currentLoop
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuickAnimatedImagePrivate11currentLoop(
+    QQuickAnimatedImagePrivate *self) {
+  return self->currentLoop;
+}
+
+//  writes the data member int QQuickAnimatedImagePrivate::currentLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickAnimatedImagePrivate11currentLoop(
+    QQuickAnimatedImagePrivate *self,
+    int value) {
+  self->currentLoop = value;
+}
+
+//  reads the data member int QQuickAnimatedImagePrivate::lastFrameNumber
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuickAnimatedImagePrivate15lastFrameNumber(
+    QQuickAnimatedImagePrivate *self) {
+  return self->lastFrameNumber;
+}
+
+//  writes the data member int QQuickAnimatedImagePrivate::lastFrameNumber
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickAnimatedImagePrivate15lastFrameNumber(
+    QQuickAnimatedImagePrivate *self,
+    int value) {
+  self->lastFrameNumber = value;
+}
+
+#endif  // QT_CONFIG(quick_animatedimage)
+#endif  // QT_CONFIG(quick_animatedimage)

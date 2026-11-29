@@ -334,3 +334,41 @@ void ritual_ZN27QQStyleKitVariationAttached18controlTypeChangedEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringList
+//      QQStyleKitVariationAttached::m_variations
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_27QQStyleKitVariationAttached12m_variations(
+    QQStyleKitVariationAttached *self) {
+  return &self->m_variations;
+}
+
+//  writes the data member QStringList
+//      QQStyleKitVariationAttached::m_variations
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQStyleKitVariationAttached12m_variations(
+    QQStyleKitVariationAttached *self,
+    const QList<QString> *value) {
+  self->m_variations = *value;
+}
+
+//  reads the data member QQStyleKitExtendableControlType
+//      QQStyleKitVariationAttached::m_controlType
+extern "C" Q_DECL_EXPORT
+QQStyleKitExtendableControlType ritual_get_27QQStyleKitVariationAttached13m_controlType(
+    QQStyleKitVariationAttached *self) {
+  return self->m_controlType;
+}
+
+//  writes the data member QQStyleKitExtendableControlType
+//      QQStyleKitVariationAttached::m_controlType
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQStyleKitVariationAttached13m_controlType(
+    QQStyleKitVariationAttached *self,
+    QQStyleKitExtendableControlType value) {
+  self->m_controlType = value;
+}

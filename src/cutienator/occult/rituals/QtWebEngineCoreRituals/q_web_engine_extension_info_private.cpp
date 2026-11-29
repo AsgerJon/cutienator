@@ -173,3 +173,53 @@ void ritual_drop_QWebEngineExtensionInfoPrivate__std_string(
 }
 
 #endif  // QT_CONFIG(webengine_extensions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(webengine_extensions)
+
+//  QWebEngineExtensionInfoPrivate::QWebEngineExtensionInfoPrivate(const
+//      QWebEngineExtensionInfoPrivate &other)
+extern "C" Q_DECL_EXPORT
+QWebEngineExtensionInfoPrivate *ritual_ZN30QWebEngineExtensionInfoPrivateC1ERKS_(
+    const QWebEngineExtensionInfoPrivate *other) {
+  return new QWebEngineExtensionInfoPrivate(*other);
+}
+
+//  reads the data member ExtensionData
+//      QWebEngineExtensionInfoPrivate::m_data
+extern "C" Q_DECL_EXPORT
+QWebEngineExtensionInfoPrivate::ExtensionData *ritual_get_30QWebEngineExtensionInfoPrivate6m_data(
+    QWebEngineExtensionInfoPrivate *self) {
+  return &self->m_data;
+}
+
+//  writes the data member ExtensionData
+//      QWebEngineExtensionInfoPrivate::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QWebEngineExtensionInfoPrivate6m_data(
+    QWebEngineExtensionInfoPrivate *self,
+    const QWebEngineExtensionInfoPrivate::ExtensionData *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QtWebEngineCore::ExtensionManager *
+//      QWebEngineExtensionInfoPrivate::m_manager
+extern "C" Q_DECL_EXPORT
+QtWebEngineCore::ExtensionManager *ritual_get_30QWebEngineExtensionInfoPrivate9m_manager(
+    QWebEngineExtensionInfoPrivate *self) {
+  return self->m_manager;
+}
+
+//  writes the data member QtWebEngineCore::ExtensionManager *
+//      QWebEngineExtensionInfoPrivate::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QWebEngineExtensionInfoPrivate9m_manager(
+    QWebEngineExtensionInfoPrivate *self,
+    QtWebEngineCore::ExtensionManager *value) {
+  self->m_manager = value;
+}
+
+#endif  // QT_CONFIG(webengine_extensions)

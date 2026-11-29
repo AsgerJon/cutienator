@@ -122,3 +122,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QTextImageFormatD1Ev(QTextImageFormat *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextImageFormat::QTextImageFormat(const QTextImageFormat &other)
+extern "C" Q_DECL_EXPORT
+QTextImageFormat *ritual_ZN16QTextImageFormatC1ERKS_(
+    const QTextImageFormat *other) {
+  return new QTextImageFormat(*other);
+}

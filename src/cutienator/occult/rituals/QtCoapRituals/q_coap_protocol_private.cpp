@@ -624,3 +624,99 @@ void ritual_drop_QCoapProtocolPrivate__QList_QSharedPointer_QCoapInternalReply(
     QList<QSharedPointer<QCoapInternalReply>> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quint16 QCoapProtocolPrivate::blockSize
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_20QCoapProtocolPrivate9blockSize(
+    QCoapProtocolPrivate *self) {
+  return self->blockSize;
+}
+
+//  writes the data member quint16 QCoapProtocolPrivate::blockSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCoapProtocolPrivate9blockSize(
+    QCoapProtocolPrivate *self,
+    quint16 value) {
+  self->blockSize = value;
+}
+
+//  reads the data member uint QCoapProtocolPrivate::maximumRetransmitCount
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QCoapProtocolPrivate22maximumRetransmitCount(
+    QCoapProtocolPrivate *self) {
+  return self->maximumRetransmitCount;
+}
+
+//  writes the data member uint QCoapProtocolPrivate::maximumRetransmitCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCoapProtocolPrivate22maximumRetransmitCount(
+    QCoapProtocolPrivate *self,
+    uint value) {
+  self->maximumRetransmitCount = value;
+}
+
+//  reads the data member uint QCoapProtocolPrivate::ackTimeout
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QCoapProtocolPrivate10ackTimeout(
+    QCoapProtocolPrivate *self) {
+  return self->ackTimeout;
+}
+
+//  writes the data member uint QCoapProtocolPrivate::ackTimeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCoapProtocolPrivate10ackTimeout(
+    QCoapProtocolPrivate *self,
+    uint value) {
+  self->ackTimeout = value;
+}
+
+//  reads the data member uint
+//      QCoapProtocolPrivate::maximumServerResponseDelay
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QCoapProtocolPrivate26maximumServerResponseDelay(
+    QCoapProtocolPrivate *self) {
+  return self->maximumServerResponseDelay;
+}
+
+//  writes the data member uint
+//      QCoapProtocolPrivate::maximumServerResponseDelay
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCoapProtocolPrivate26maximumServerResponseDelay(
+    QCoapProtocolPrivate *self,
+    uint value) {
+  self->maximumServerResponseDelay = value;
+}
+
+//  reads the data member int QCoapProtocolPrivate::minimumTokenSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QCoapProtocolPrivate16minimumTokenSize(
+    QCoapProtocolPrivate *self) {
+  return self->minimumTokenSize;
+}
+
+//  writes the data member int QCoapProtocolPrivate::minimumTokenSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCoapProtocolPrivate16minimumTokenSize(
+    QCoapProtocolPrivate *self,
+    int value) {
+  self->minimumTokenSize = value;
+}
+
+//  reads the data member double QCoapProtocolPrivate::ackRandomFactor
+extern "C" Q_DECL_EXPORT
+double ritual_get_20QCoapProtocolPrivate15ackRandomFactor(
+    QCoapProtocolPrivate *self) {
+  return self->ackRandomFactor;
+}
+
+//  writes the data member double QCoapProtocolPrivate::ackRandomFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCoapProtocolPrivate15ackRandomFactor(
+    QCoapProtocolPrivate *self,
+    double value) {
+  self->ackRandomFactor = value;
+}

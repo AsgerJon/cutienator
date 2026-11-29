@@ -15,19 +15,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from . import QQuickVectorImage
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
-
-  from . import QQuickVectorImage
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QQuickVectorImage = WAIT['QQuickVectorImage']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,7 +40,11 @@ class QQuickVectorImagePrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickVectorImagePrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'get'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickVectorImagePrivate that Python can read are attributes, 9 in all:
+  'sourceFile', 'rootItem', 'fillMode', 'preferredRendererType',
+  'assumeTrustedSource', 'm_asyncShapes', 'asynchronous',
+  'retainWhileLoading', 'animations'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,6 +52,9 @@ class QQuickVectorImagePrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QQuickVectorImage *QQuickVectorImagePrivate::q_func() const':
     takes in Python what 'QQuickVectorImage
     *QQuickVectorImagePrivate::q_func()' takes.
+  - Qt's 'reads the data member QQuickVectorImageIncubator *
+    QQuickVectorImagePrivate::incubator': gives 'QQuickVectorImageIncubator',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -132,6 +135,20 @@ class QQuickVectorImagePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickVectorImagePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  sourceFile = Field()
+  rootItem = Field()
+  fillMode = Field()
+  preferredRendererType = Field()
+  assumeTrustedSource = Field()
+  m_asyncShapes = Field()
+  asynchronous = Field()
+  retainWhileLoading = Field()
+  animations = Field()
 
   #  Virtual Variables
 
@@ -139,9 +156,258 @@ class QQuickVectorImagePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sourceFile.GET
+  def _getSourceFile(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickVectorImagePrivate::sourceFile' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickVectorImagePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QQuickVectorImagePrivate::sourceFile
+    address = self.uglySide.call(
+        'ritual_get_24QQuickVectorImagePrivate10sourceFile',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @rootItem.GET
+  def _getRootItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickVectorImagePrivate::rootItem'.
+    """
+    #  reads the data member QQuickItem * QQuickVectorImagePrivate::rootItem
+    address = self.uglySide.call(
+        'ritual_get_24QQuickVectorImagePrivate8rootItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @fillMode.GET
+  def _getFillMode(self) -> QQuickVectorImage.FillMode:
+    """
+    Reads Qt's data member 'QQuickVectorImage::FillMode
+    QQuickVectorImagePrivate::fillMode'.
+    """
+    #  reads the data member QQuickVectorImage::FillMode
+    #      QQuickVectorImagePrivate::fillMode
+    return QQuickVectorImage.FillMode(self.uglySide.call(
+        'ritual_get_24QQuickVectorImagePrivate8fillMode',
+    ))
+
+  @preferredRendererType.GET
+  def _getPreferredRendererType(self) -> QQuickVectorImage.RendererType:
+    """
+    Reads Qt's data member 'QQuickVectorImage::RendererType
+    QQuickVectorImagePrivate::preferredRendererType'.
+    """
+    #  reads the data member QQuickVectorImage::RendererType
+    #      QQuickVectorImagePrivate::preferredRendererType
+    return QQuickVectorImage.RendererType(self.uglySide.call(
+        'ritual_get_24QQuickVectorImagePrivate21preferredRendererType',
+    ))
+
+  @assumeTrustedSource.GET
+  def _getAssumeTrustedSource(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickVectorImagePrivate::assumeTrustedSource'.
+    """
+    #  reads the data member bool
+    #      QQuickVectorImagePrivate::assumeTrustedSource
+    return self.uglySide.call(
+        'ritual_get_24QQuickVectorImagePrivate19assumeTrustedSource',
+    )
+
+  @m_asyncShapes.GET
+  def _getM_asyncShapes(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickVectorImagePrivate::m_asyncShapes'.
+    """
+    #  reads the data member bool QQuickVectorImagePrivate::m_asyncShapes
+    return self.uglySide.call(
+        'ritual_get_24QQuickVectorImagePrivate13m_asyncShapes',
+    )
+
+  @asynchronous.GET
+  def _getAsynchronous(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickVectorImagePrivate::asynchronous'.
+    """
+    #  reads the data member bool QQuickVectorImagePrivate::asynchronous
+    return self.uglySide.call(
+        'ritual_get_24QQuickVectorImagePrivate12asynchronous',
+    )
+
+  @retainWhileLoading.GET
+  def _getRetainWhileLoading(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickVectorImagePrivate::retainWhileLoading'.
+    """
+    #  reads the data member bool
+    #      QQuickVectorImagePrivate::retainWhileLoading
+    return self.uglySide.call(
+        'ritual_get_24QQuickVectorImagePrivate18retainWhileLoading',
+    )
+
+  @animations.GET
+  def _getAnimations(self) -> Optional[QQuickVectorImageAnimations]:
+    """
+    Reads Qt's data member 'QQuickVectorImageAnimations *
+    QQuickVectorImagePrivate::animations'.
+    """
+    #  reads the data member QQuickVectorImageAnimations *
+    #      QQuickVectorImagePrivate::animations
+    address = self.uglySide.call(
+        'ritual_get_24QQuickVectorImagePrivate10animations',
+    )
+    from . import QQuickVectorImageAnimations
+    return QQuickVectorImageAnimations._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sourceFile.SET
+  def _setSourceFile(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickVectorImagePrivate::sourceFile'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('sourceFile', value, QUrl)
+    #  writes the data member QUrl QQuickVectorImagePrivate::sourceFile
+    self.uglySide.call(
+        'ritual_set_24QQuickVectorImagePrivate10sourceFile',
+        self._valueOf(value),
+    )
+
+  @rootItem.SET
+  def _setRootItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickVectorImagePrivate::rootItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('rootItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickVectorImagePrivate::rootItem
+    self.uglySide.call(
+        'ritual_set_24QQuickVectorImagePrivate8rootItem',
+        self._addressOf(value),
+    )
+
+  @fillMode.SET
+  def _setFillMode(self, value: QQuickVectorImage.FillMode) -> None:
+    """
+    Writes Qt's data member 'QQuickVectorImage::FillMode
+    QQuickVectorImagePrivate::fillMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickVectorImage.FillMode):
+      raise TypeException('fillMode', value, QQuickVectorImage.FillMode)
+    #  writes the data member QQuickVectorImage::FillMode
+    #      QQuickVectorImagePrivate::fillMode
+    self.uglySide.call(
+        'ritual_set_24QQuickVectorImagePrivate8fillMode', value.value,
+    )
+
+  @preferredRendererType.SET
+  def _setPreferredRendererType(
+      self,
+      value: QQuickVectorImage.RendererType,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickVectorImage::RendererType
+    QQuickVectorImagePrivate::preferredRendererType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickVectorImage.RendererType):
+      raise TypeException(
+          'preferredRendererType', value, QQuickVectorImage.RendererType)
+    #  writes the data member QQuickVectorImage::RendererType
+    #      QQuickVectorImagePrivate::preferredRendererType
+    self.uglySide.call(
+        'ritual_set_24QQuickVectorImagePrivate21preferredRendererType',
+        value.value,
+    )
+
+  @assumeTrustedSource.SET
+  def _setAssumeTrustedSource(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickVectorImagePrivate::assumeTrustedSource'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('assumeTrustedSource', value, bool)
+    #  writes the data member bool
+    #      QQuickVectorImagePrivate::assumeTrustedSource
+    self.uglySide.call(
+        'ritual_set_24QQuickVectorImagePrivate19assumeTrustedSource', value,
+    )
+
+  @m_asyncShapes.SET
+  def _setM_asyncShapes(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickVectorImagePrivate::m_asyncShapes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_asyncShapes', value, bool)
+    #  writes the data member bool QQuickVectorImagePrivate::m_asyncShapes
+    self.uglySide.call(
+        'ritual_set_24QQuickVectorImagePrivate13m_asyncShapes', value,
+    )
+
+  @asynchronous.SET
+  def _setAsynchronous(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickVectorImagePrivate::asynchronous'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('asynchronous', value, bool)
+    #  writes the data member bool QQuickVectorImagePrivate::asynchronous
+    self.uglySide.call(
+        'ritual_set_24QQuickVectorImagePrivate12asynchronous', value,
+    )
+
+  @retainWhileLoading.SET
+  def _setRetainWhileLoading(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickVectorImagePrivate::retainWhileLoading'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('retainWhileLoading', value, bool)
+    #  writes the data member bool
+    #      QQuickVectorImagePrivate::retainWhileLoading
+    self.uglySide.call(
+        'ritual_set_24QQuickVectorImagePrivate18retainWhileLoading', value,
+    )
+
+  @animations.SET
+  def _setAnimations(self, value: QQuickVectorImageAnimations) -> None:
+    """
+    Writes Qt's data member 'QQuickVectorImageAnimations *
+    QQuickVectorImagePrivate::animations'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickVectorImageAnimations
+    if not isinstance(value, (QQuickVectorImageAnimations, NoneType)):
+      raise TypeException(
+          'animations', value, QQuickVectorImageAnimations, NoneType)
+    #  writes the data member QQuickVectorImageAnimations *
+    #      QQuickVectorImagePrivate::animations
+    self.uglySide.call(
+        'ritual_set_24QQuickVectorImagePrivate10animations',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,7 +474,6 @@ class QQuickVectorImagePrivate(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN24QQuickVectorImagePrivate6q_funcEv',
     )
-    from . import QQuickVectorImage
     return QQuickVectorImage._cuteAt(address)
 
   @staticmethod

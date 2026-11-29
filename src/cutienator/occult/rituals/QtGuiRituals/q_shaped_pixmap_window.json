@@ -37,6 +37,18 @@
     ],
     "ritual_own_ZN19QShapedPixmapWindow10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QShapedPixmapWindow8m_pixmap": ["address", "address"],
+    "ritual_set_19QShapedPixmapWindow8m_pixmap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QShapedPixmapWindow9m_hotSpot": ["address", "address"],
+    "ritual_set_19QShapedPixmapWindow9m_hotSpot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QShapedPixmapWindow16m_useCompositing": ["bool", "address"],
+    "ritual_set_19QShapedPixmapWindow16m_useCompositing": [
+      "nothing", "address", "bool"
     ]
   }
 }

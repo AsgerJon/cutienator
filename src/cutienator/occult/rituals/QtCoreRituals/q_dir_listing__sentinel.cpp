@@ -23,3 +23,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QDirListing8sentinelD1Ev(QDirListing::sentinel *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDirListing::sentinel::sentinel()
+extern "C" Q_DECL_EXPORT
+QDirListing::sentinel *ritual_ZN11QDirListing8sentinelC1Ev() {
+  return new QDirListing::sentinel();
+}
+
+//  QDirListing::sentinel::sentinel(const QDirListing::sentinel &other)
+extern "C" Q_DECL_EXPORT
+QDirListing::sentinel *ritual_ZN11QDirListing8sentinelC1ERKS0_(
+    const QDirListing::sentinel *other) {
+  return new QDirListing::sentinel(*other);
+}

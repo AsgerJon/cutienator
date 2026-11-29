@@ -23,6 +23,73 @@
     "ritual_ZN18QSSGRenderUserPass18setDependencyIndexEj": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_ZN18QSSGRenderUserPass13resetCommandsEv": ["nothing", "address"]
+    "ritual_ZN18QSSGRenderUserPass13resetCommandsEv": ["nothing", "address"],
+    "ritual_get_18QSSGRenderUserPass8commands": ["address", "address"],
+    "ritual_set_18QSSGRenderUserPass8commands": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGRenderUserPass3key": ["text", "address"],
+    "ritual_set_18QSSGRenderUserPass3key": ["nothing", "address", "text"],
+    "ritual_get_18QSSGRenderUserPass10clearColor": ["address", "address"],
+    "ritual_set_18QSSGRenderUserPass10clearColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGRenderUserPass17renderTargetFlags": ["int", "address"],
+    "ritual_set_18QSSGRenderUserPass17renderTargetFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSSGRenderUserPass12materialMode": ["int", "address"],
+    "ritual_set_18QSSGRenderUserPass12materialMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSSGRenderUserPass16overrideMaterial": [
+      "address", "address"
+    ],
+    "ritual_set_18QSSGRenderUserPass16overrideMaterial": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGRenderUserPass18shaderAugmentation": [
+      "address", "address"
+    ],
+    "ritual_set_18QSSGRenderUserPass18shaderAugmentation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGRenderUserPass22depthStencilClearValue": [
+      "address", "address"
+    ],
+    "ritual_set_18QSSGRenderUserPass22depthStencilClearValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGRenderUserPass8passMode": ["int", "address"],
+    "ritual_set_18QSSGRenderUserPass8passMode": ["nothing", "address", "int"],
+    "ritual_get_18QSSGRenderUserPass4role": ["unsigned char", "address"],
+    "ritual_set_18QSSGRenderUserPass4role": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18QSSGRenderUserPass12m_dirtyFlags": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_18QSSGRenderUserPass12m_dirtyFlags": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18QSSGRenderUserPass7m_state": ["unsigned char", "address"],
+    "ritual_set_18QSSGRenderUserPass7m_state": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18QSSGRenderUserPass17m_dependencyIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QSSGRenderUserPass17m_dependencyIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_list_make_QSSGRenderUserPass_ptr": ["address"],
+    "ritual_list_add_QSSGRenderUserPass_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSSGRenderUserPass_ptr": ["long long", "address"],
+    "ritual_list_at_QSSGRenderUserPass_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSSGRenderUserPass_ptr": ["nothing", "address"]
   }
 }

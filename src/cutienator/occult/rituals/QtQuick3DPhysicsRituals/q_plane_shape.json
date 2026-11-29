@@ -20,6 +20,10 @@
     "ritual_ZN11QPlaneShape19updatePhysXGeometryEv": ["nothing", "address"],
     "ritual_take_QPlaneShape": ["bool", "address", "chars", "address"],
     "ritual_own_ZN11QPlaneShape16getPhysXGeometryEv": ["address", "address"],
-    "ritual_own_ZNK11QPlaneShape13isStaticShapeEv": ["bool", "address"]
+    "ritual_own_ZNK11QPlaneShape13isStaticShapeEv": ["bool", "address"],
+    "ritual_get_11QPlaneShape15m_planeGeometry": ["address", "address"],
+    "ritual_set_11QPlaneShape15m_planeGeometry": [
+      "nothing", "address", "address"
+    ]
   }
 }

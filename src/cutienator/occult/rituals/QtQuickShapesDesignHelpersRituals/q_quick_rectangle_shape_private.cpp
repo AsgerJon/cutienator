@@ -461,3 +461,689 @@ bool ritual_take_QQuickRectangleShapePrivate(
     void *call) {
   return static_cast<CuteQQuickRectangleShapePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickShapePath *
+//      QQuickRectangleShapePrivate::shapePath
+extern "C" Q_DECL_EXPORT
+QQuickShapePath *ritual_get_27QQuickRectangleShapePrivate9shapePath(
+    QQuickRectangleShapePrivate *self) {
+  return self->shapePath;
+}
+
+//  writes the data member QQuickShapePath *
+//      QQuickRectangleShapePrivate::shapePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate9shapePath(
+    QQuickRectangleShapePrivate *self,
+    QQuickShapePath *value) {
+  self->shapePath = value;
+}
+
+//  reads the data member QQuickPathLine *
+//      QQuickRectangleShapePrivate::topPathLine
+extern "C" Q_DECL_EXPORT
+QQuickPathLine *ritual_get_27QQuickRectangleShapePrivate11topPathLine(
+    QQuickRectangleShapePrivate *self) {
+  return self->topPathLine;
+}
+
+//  writes the data member QQuickPathLine *
+//      QQuickRectangleShapePrivate::topPathLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate11topPathLine(
+    QQuickRectangleShapePrivate *self,
+    QQuickPathLine *value) {
+  self->topPathLine = value;
+}
+
+//  reads the data member QQuickPathMove *
+//      QQuickRectangleShapePrivate::topPathMove
+extern "C" Q_DECL_EXPORT
+QQuickPathMove *ritual_get_27QQuickRectangleShapePrivate11topPathMove(
+    QQuickRectangleShapePrivate *self) {
+  return self->topPathMove;
+}
+
+//  writes the data member QQuickPathMove *
+//      QQuickRectangleShapePrivate::topPathMove
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate11topPathMove(
+    QQuickRectangleShapePrivate *self,
+    QQuickPathMove *value) {
+  self->topPathMove = value;
+}
+
+//  reads the data member QQuickPathArc *
+//      QQuickRectangleShapePrivate::topRightPathArc
+extern "C" Q_DECL_EXPORT
+QQuickPathArc *ritual_get_27QQuickRectangleShapePrivate15topRightPathArc(
+    QQuickRectangleShapePrivate *self) {
+  return self->topRightPathArc;
+}
+
+//  writes the data member QQuickPathArc *
+//      QQuickRectangleShapePrivate::topRightPathArc
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate15topRightPathArc(
+    QQuickRectangleShapePrivate *self,
+    QQuickPathArc *value) {
+  self->topRightPathArc = value;
+}
+
+//  reads the data member QQuickPathLine *
+//      QQuickRectangleShapePrivate::rightPathLine
+extern "C" Q_DECL_EXPORT
+QQuickPathLine *ritual_get_27QQuickRectangleShapePrivate13rightPathLine(
+    QQuickRectangleShapePrivate *self) {
+  return self->rightPathLine;
+}
+
+//  writes the data member QQuickPathLine *
+//      QQuickRectangleShapePrivate::rightPathLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate13rightPathLine(
+    QQuickRectangleShapePrivate *self,
+    QQuickPathLine *value) {
+  self->rightPathLine = value;
+}
+
+//  reads the data member QQuickPathMove *
+//      QQuickRectangleShapePrivate::rightPathMove
+extern "C" Q_DECL_EXPORT
+QQuickPathMove *ritual_get_27QQuickRectangleShapePrivate13rightPathMove(
+    QQuickRectangleShapePrivate *self) {
+  return self->rightPathMove;
+}
+
+//  writes the data member QQuickPathMove *
+//      QQuickRectangleShapePrivate::rightPathMove
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate13rightPathMove(
+    QQuickRectangleShapePrivate *self,
+    QQuickPathMove *value) {
+  self->rightPathMove = value;
+}
+
+//  reads the data member QQuickPathArc *
+//      QQuickRectangleShapePrivate::bottomRightPathArc
+extern "C" Q_DECL_EXPORT
+QQuickPathArc *ritual_get_27QQuickRectangleShapePrivate18bottomRightPathArc(
+    QQuickRectangleShapePrivate *self) {
+  return self->bottomRightPathArc;
+}
+
+//  writes the data member QQuickPathArc *
+//      QQuickRectangleShapePrivate::bottomRightPathArc
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate18bottomRightPathArc(
+    QQuickRectangleShapePrivate *self,
+    QQuickPathArc *value) {
+  self->bottomRightPathArc = value;
+}
+
+//  reads the data member QQuickPathLine *
+//      QQuickRectangleShapePrivate::bottomPathLine
+extern "C" Q_DECL_EXPORT
+QQuickPathLine *ritual_get_27QQuickRectangleShapePrivate14bottomPathLine(
+    QQuickRectangleShapePrivate *self) {
+  return self->bottomPathLine;
+}
+
+//  writes the data member QQuickPathLine *
+//      QQuickRectangleShapePrivate::bottomPathLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate14bottomPathLine(
+    QQuickRectangleShapePrivate *self,
+    QQuickPathLine *value) {
+  self->bottomPathLine = value;
+}
+
+//  reads the data member QQuickPathMove *
+//      QQuickRectangleShapePrivate::bottomPathMove
+extern "C" Q_DECL_EXPORT
+QQuickPathMove *ritual_get_27QQuickRectangleShapePrivate14bottomPathMove(
+    QQuickRectangleShapePrivate *self) {
+  return self->bottomPathMove;
+}
+
+//  writes the data member QQuickPathMove *
+//      QQuickRectangleShapePrivate::bottomPathMove
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate14bottomPathMove(
+    QQuickRectangleShapePrivate *self,
+    QQuickPathMove *value) {
+  self->bottomPathMove = value;
+}
+
+//  reads the data member QQuickPathArc *
+//      QQuickRectangleShapePrivate::bottomLeftPathArc
+extern "C" Q_DECL_EXPORT
+QQuickPathArc *ritual_get_27QQuickRectangleShapePrivate17bottomLeftPathArc(
+    QQuickRectangleShapePrivate *self) {
+  return self->bottomLeftPathArc;
+}
+
+//  writes the data member QQuickPathArc *
+//      QQuickRectangleShapePrivate::bottomLeftPathArc
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate17bottomLeftPathArc(
+    QQuickRectangleShapePrivate *self,
+    QQuickPathArc *value) {
+  self->bottomLeftPathArc = value;
+}
+
+//  reads the data member QQuickPathLine *
+//      QQuickRectangleShapePrivate::leftPathLine
+extern "C" Q_DECL_EXPORT
+QQuickPathLine *ritual_get_27QQuickRectangleShapePrivate12leftPathLine(
+    QQuickRectangleShapePrivate *self) {
+  return self->leftPathLine;
+}
+
+//  writes the data member QQuickPathLine *
+//      QQuickRectangleShapePrivate::leftPathLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate12leftPathLine(
+    QQuickRectangleShapePrivate *self,
+    QQuickPathLine *value) {
+  self->leftPathLine = value;
+}
+
+//  reads the data member QQuickPathArc *
+//      QQuickRectangleShapePrivate::topLeftPathArc
+extern "C" Q_DECL_EXPORT
+QQuickPathArc *ritual_get_27QQuickRectangleShapePrivate14topLeftPathArc(
+    QQuickRectangleShapePrivate *self) {
+  return self->topLeftPathArc;
+}
+
+//  writes the data member QQuickPathArc *
+//      QQuickRectangleShapePrivate::topLeftPathArc
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate14topLeftPathArc(
+    QQuickRectangleShapePrivate *self,
+    QQuickPathArc *value) {
+  self->topLeftPathArc = value;
+}
+
+//  reads the data member int QQuickRectangleShapePrivate::radius
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickRectangleShapePrivate6radius(
+    QQuickRectangleShapePrivate *self) {
+  return self->radius;
+}
+
+//  writes the data member int QQuickRectangleShapePrivate::radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate6radius(
+    QQuickRectangleShapePrivate *self,
+    int value) {
+  self->radius = value;
+}
+
+//  reads the data member int QQuickRectangleShapePrivate::topLeftRadius
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickRectangleShapePrivate13topLeftRadius(
+    QQuickRectangleShapePrivate *self) {
+  return self->topLeftRadius;
+}
+
+//  writes the data member int QQuickRectangleShapePrivate::topLeftRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate13topLeftRadius(
+    QQuickRectangleShapePrivate *self,
+    int value) {
+  self->topLeftRadius = value;
+}
+
+//  reads the data member int QQuickRectangleShapePrivate::topRightRadius
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickRectangleShapePrivate14topRightRadius(
+    QQuickRectangleShapePrivate *self) {
+  return self->topRightRadius;
+}
+
+//  writes the data member int QQuickRectangleShapePrivate::topRightRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate14topRightRadius(
+    QQuickRectangleShapePrivate *self,
+    int value) {
+  self->topRightRadius = value;
+}
+
+//  reads the data member int QQuickRectangleShapePrivate::bottomLeftRadius
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickRectangleShapePrivate16bottomLeftRadius(
+    QQuickRectangleShapePrivate *self) {
+  return self->bottomLeftRadius;
+}
+
+//  writes the data member int QQuickRectangleShapePrivate::bottomLeftRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate16bottomLeftRadius(
+    QQuickRectangleShapePrivate *self,
+    int value) {
+  self->bottomLeftRadius = value;
+}
+
+//  reads the data member int QQuickRectangleShapePrivate::bottomRightRadius
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickRectangleShapePrivate17bottomRightRadius(
+    QQuickRectangleShapePrivate *self) {
+  return self->bottomRightRadius;
+}
+
+//  writes the data member int QQuickRectangleShapePrivate::bottomRightRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate17bottomRightRadius(
+    QQuickRectangleShapePrivate *self,
+    int value) {
+  self->bottomRightRadius = value;
+}
+
+//  reads the data member int
+//      QQuickRectangleShapePrivate::effectiveTopLeftRadius
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickRectangleShapePrivate22effectiveTopLeftRadius(
+    QQuickRectangleShapePrivate *self) {
+  return self->effectiveTopLeftRadius;
+}
+
+//  writes the data member int
+//      QQuickRectangleShapePrivate::effectiveTopLeftRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate22effectiveTopLeftRadius(
+    QQuickRectangleShapePrivate *self,
+    int value) {
+  self->effectiveTopLeftRadius = value;
+}
+
+//  reads the data member int
+//      QQuickRectangleShapePrivate::effectiveTopRightRadius
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickRectangleShapePrivate23effectiveTopRightRadius(
+    QQuickRectangleShapePrivate *self) {
+  return self->effectiveTopRightRadius;
+}
+
+//  writes the data member int
+//      QQuickRectangleShapePrivate::effectiveTopRightRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate23effectiveTopRightRadius(
+    QQuickRectangleShapePrivate *self,
+    int value) {
+  self->effectiveTopRightRadius = value;
+}
+
+//  reads the data member int
+//      QQuickRectangleShapePrivate::effectiveBottomLeftRadius
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickRectangleShapePrivate25effectiveBottomLeftRadius(
+    QQuickRectangleShapePrivate *self) {
+  return self->effectiveBottomLeftRadius;
+}
+
+//  writes the data member int
+//      QQuickRectangleShapePrivate::effectiveBottomLeftRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate25effectiveBottomLeftRadius(
+    QQuickRectangleShapePrivate *self,
+    int value) {
+  self->effectiveBottomLeftRadius = value;
+}
+
+//  reads the data member int
+//      QQuickRectangleShapePrivate::effectiveBottomRightRadius
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickRectangleShapePrivate26effectiveBottomRightRadius(
+    QQuickRectangleShapePrivate *self) {
+  return self->effectiveBottomRightRadius;
+}
+
+//  writes the data member int
+//      QQuickRectangleShapePrivate::effectiveBottomRightRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate26effectiveBottomRightRadius(
+    QQuickRectangleShapePrivate *self,
+    int value) {
+  self->effectiveBottomRightRadius = value;
+}
+
+//  reads the data member bool
+//      QQuickRectangleShapePrivate::explicitTopLeftRadius
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate21explicitTopLeftRadius(
+    QQuickRectangleShapePrivate *self) {
+  return self->explicitTopLeftRadius;
+}
+
+//  writes the data member bool
+//      QQuickRectangleShapePrivate::explicitTopLeftRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate21explicitTopLeftRadius(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->explicitTopLeftRadius = value;
+}
+
+//  reads the data member bool
+//      QQuickRectangleShapePrivate::explicitTopRightRadius
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate22explicitTopRightRadius(
+    QQuickRectangleShapePrivate *self) {
+  return self->explicitTopRightRadius;
+}
+
+//  writes the data member bool
+//      QQuickRectangleShapePrivate::explicitTopRightRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate22explicitTopRightRadius(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->explicitTopRightRadius = value;
+}
+
+//  reads the data member bool
+//      QQuickRectangleShapePrivate::explicitBottomLeftRadius
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate24explicitBottomLeftRadius(
+    QQuickRectangleShapePrivate *self) {
+  return self->explicitBottomLeftRadius;
+}
+
+//  writes the data member bool
+//      QQuickRectangleShapePrivate::explicitBottomLeftRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate24explicitBottomLeftRadius(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->explicitBottomLeftRadius = value;
+}
+
+//  reads the data member bool
+//      QQuickRectangleShapePrivate::explicitBottomRightRadius
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate25explicitBottomRightRadius(
+    QQuickRectangleShapePrivate *self) {
+  return self->explicitBottomRightRadius;
+}
+
+//  writes the data member bool
+//      QQuickRectangleShapePrivate::explicitBottomRightRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate25explicitBottomRightRadius(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->explicitBottomRightRadius = value;
+}
+
+//  reads the data member bool QQuickRectangleShapePrivate::drawTop
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate7drawTop(
+    QQuickRectangleShapePrivate *self) {
+  return self->drawTop;
+}
+
+//  writes the data member bool QQuickRectangleShapePrivate::drawTop
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate7drawTop(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->drawTop = value;
+}
+
+//  reads the data member bool QQuickRectangleShapePrivate::drawRight
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate9drawRight(
+    QQuickRectangleShapePrivate *self) {
+  return self->drawRight;
+}
+
+//  writes the data member bool QQuickRectangleShapePrivate::drawRight
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate9drawRight(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->drawRight = value;
+}
+
+//  reads the data member bool QQuickRectangleShapePrivate::drawBottom
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate10drawBottom(
+    QQuickRectangleShapePrivate *self) {
+  return self->drawBottom;
+}
+
+//  writes the data member bool QQuickRectangleShapePrivate::drawBottom
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate10drawBottom(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->drawBottom = value;
+}
+
+//  reads the data member bool QQuickRectangleShapePrivate::drawLeft
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate8drawLeft(
+    QQuickRectangleShapePrivate *self) {
+  return self->drawLeft;
+}
+
+//  writes the data member bool QQuickRectangleShapePrivate::drawLeft
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate8drawLeft(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->drawLeft = value;
+}
+
+//  reads the data member bool QQuickRectangleShapePrivate::bevel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate5bevel(
+    QQuickRectangleShapePrivate *self) {
+  return self->bevel;
+}
+
+//  writes the data member bool QQuickRectangleShapePrivate::bevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate5bevel(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->bevel = value;
+}
+
+//  reads the data member bool QQuickRectangleShapePrivate::topLeftBevel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate12topLeftBevel(
+    QQuickRectangleShapePrivate *self) {
+  return self->topLeftBevel;
+}
+
+//  writes the data member bool QQuickRectangleShapePrivate::topLeftBevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate12topLeftBevel(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->topLeftBevel = value;
+}
+
+//  reads the data member bool QQuickRectangleShapePrivate::topRightBevel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate13topRightBevel(
+    QQuickRectangleShapePrivate *self) {
+  return self->topRightBevel;
+}
+
+//  writes the data member bool QQuickRectangleShapePrivate::topRightBevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate13topRightBevel(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->topRightBevel = value;
+}
+
+//  reads the data member bool QQuickRectangleShapePrivate::bottomLeftBevel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate15bottomLeftBevel(
+    QQuickRectangleShapePrivate *self) {
+  return self->bottomLeftBevel;
+}
+
+//  writes the data member bool QQuickRectangleShapePrivate::bottomLeftBevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate15bottomLeftBevel(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->bottomLeftBevel = value;
+}
+
+//  reads the data member bool QQuickRectangleShapePrivate::bottomRightBevel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate16bottomRightBevel(
+    QQuickRectangleShapePrivate *self) {
+  return self->bottomRightBevel;
+}
+
+//  writes the data member bool QQuickRectangleShapePrivate::bottomRightBevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate16bottomRightBevel(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->bottomRightBevel = value;
+}
+
+//  reads the data member bool
+//      QQuickRectangleShapePrivate::explicitTopLeftBevel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate20explicitTopLeftBevel(
+    QQuickRectangleShapePrivate *self) {
+  return self->explicitTopLeftBevel;
+}
+
+//  writes the data member bool
+//      QQuickRectangleShapePrivate::explicitTopLeftBevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate20explicitTopLeftBevel(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->explicitTopLeftBevel = value;
+}
+
+//  reads the data member bool
+//      QQuickRectangleShapePrivate::explicitTopRightBevel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate21explicitTopRightBevel(
+    QQuickRectangleShapePrivate *self) {
+  return self->explicitTopRightBevel;
+}
+
+//  writes the data member bool
+//      QQuickRectangleShapePrivate::explicitTopRightBevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate21explicitTopRightBevel(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->explicitTopRightBevel = value;
+}
+
+//  reads the data member bool
+//      QQuickRectangleShapePrivate::explicitBottomLeftBevel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate23explicitBottomLeftBevel(
+    QQuickRectangleShapePrivate *self) {
+  return self->explicitBottomLeftBevel;
+}
+
+//  writes the data member bool
+//      QQuickRectangleShapePrivate::explicitBottomLeftBevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate23explicitBottomLeftBevel(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->explicitBottomLeftBevel = value;
+}
+
+//  reads the data member bool
+//      QQuickRectangleShapePrivate::explicitBottomRightBevel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickRectangleShapePrivate24explicitBottomRightBevel(
+    QQuickRectangleShapePrivate *self) {
+  return self->explicitBottomRightBevel;
+}
+
+//  writes the data member bool
+//      QQuickRectangleShapePrivate::explicitBottomRightBevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate24explicitBottomRightBevel(
+    QQuickRectangleShapePrivate *self,
+    bool value) {
+  self->explicitBottomRightBevel = value;
+}
+
+//  reads the data member qreal QQuickRectangleShapePrivate::borderOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QQuickRectangleShapePrivate12borderOffset(
+    QQuickRectangleShapePrivate *self) {
+  return self->borderOffset;
+}
+
+//  writes the data member qreal QQuickRectangleShapePrivate::borderOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate12borderOffset(
+    QQuickRectangleShapePrivate *self,
+    qreal value) {
+  self->borderOffset = value;
+}
+
+//  reads the data member qreal
+//      QQuickRectangleShapePrivate::borderRadiusAdjustment
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QQuickRectangleShapePrivate22borderRadiusAdjustment(
+    QQuickRectangleShapePrivate *self) {
+  return self->borderRadiusAdjustment;
+}
+
+//  writes the data member qreal
+//      QQuickRectangleShapePrivate::borderRadiusAdjustment
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate22borderRadiusAdjustment(
+    QQuickRectangleShapePrivate *self,
+    qreal value) {
+  self->borderRadiusAdjustment = value;
+}
+
+//  reads the data member Edge QQuickRectangleShapePrivate::firstVisibleEdge
+extern "C" Q_DECL_EXPORT
+QQuickRectangleShapePrivate::Edge ritual_get_27QQuickRectangleShapePrivate16firstVisibleEdge(
+    QQuickRectangleShapePrivate *self) {
+  return self->firstVisibleEdge;
+}
+
+//  writes the data member Edge QQuickRectangleShapePrivate::firstVisibleEdge
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate16firstVisibleEdge(
+    QQuickRectangleShapePrivate *self,
+    QQuickRectangleShapePrivate::Edge value) {
+  self->firstVisibleEdge = value;
+}
+
+//  reads the data member QQuickRectangleShape::BorderMode
+//      QQuickRectangleShapePrivate::borderMode
+extern "C" Q_DECL_EXPORT
+QQuickRectangleShape::BorderMode ritual_get_27QQuickRectangleShapePrivate10borderMode(
+    QQuickRectangleShapePrivate *self) {
+  return self->borderMode;
+}
+
+//  writes the data member QQuickRectangleShape::BorderMode
+//      QQuickRectangleShapePrivate::borderMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickRectangleShapePrivate10borderMode(
+    QQuickRectangleShapePrivate *self,
+    QQuickRectangleShape::BorderMode value) {
+  self->borderMode = value;
+}

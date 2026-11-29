@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN23QtROIoDeviceBasePrivate6streamEv": ["address", "address"],
     "ritual_ZN23QtROIoDeviceBasePrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK23QtROIoDeviceBasePrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK23QtROIoDeviceBasePrivate6q_funcEv": ["address", "address"],
+    "ritual_get_23QtROIoDeviceBasePrivate11m_isClosing": ["bool", "address"],
+    "ritual_set_23QtROIoDeviceBasePrivate11m_isClosing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QtROIoDeviceBasePrivate13m_curReadSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QtROIoDeviceBasePrivate13m_curReadSize": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

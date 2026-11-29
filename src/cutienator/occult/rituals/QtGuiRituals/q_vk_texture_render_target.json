@@ -29,6 +29,30 @@
     ],
     "ritual_own_ZNK22QVkTextureRenderTarget11sampleCountEv": [
       "int", "address"
+    ],
+    "ritual_get_22QVkTextureRenderTarget1d": ["address", "address"],
+    "ritual_set_22QVkTextureRenderTarget1d": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QVkTextureRenderTarget3dsv": ["address", "address"],
+    "ritual_set_22QVkTextureRenderTarget3dsv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QVkTextureRenderTarget6resdsv": ["address", "address"],
+    "ritual_set_22QVkTextureRenderTarget6resdsv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QVkTextureRenderTarget18shadingRateMapView": [
+      "address", "address"
+    ],
+    "ritual_set_22QVkTextureRenderTarget18shadingRateMapView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QVkTextureRenderTarget19lastActiveFrameSlot": [
+      "int", "address"
+    ],
+    "ritual_set_22QVkTextureRenderTarget19lastActiveFrameSlot": [
+      "nothing", "address", "int"
     ]
   }
 }

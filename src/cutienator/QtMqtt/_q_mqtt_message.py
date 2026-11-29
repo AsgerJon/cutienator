@@ -202,6 +202,17 @@ class QMqttMessage(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMqttMessage:
+    """
+    Gives a new QMqttMessage made by Qt's copy constructor: a C++
+    QMqttMessage of its own, which Python owns, holding what this one holds.
+    """
+    return QMqttMessage(self)
+
+  def __deepcopy__(self, memo: dict) -> QMqttMessage:
+    """As '__copy__': C++ copies a QMqttMessage whole."""
+    return QMqttMessage(self)
+
   @overload(THIS)
   def __eq__(self, other: QMqttMessage) -> bool:
     """

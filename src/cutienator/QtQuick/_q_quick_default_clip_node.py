@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class QQuickDefaultClipNode(QSGClipNode):
   Every function of Qt's QQuickDefaultClipNode that has a ritual and that
   Python can call so far, 6 names in all: 'setRect', 'rect', 'setRadius',
   'radius', 'update', 'updateGeometry'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuickDefaultClipNode that Python
+  can read are attributes, 4 in all: 'm_rect', 'm_radius',
+  'm_dirty_geometry', 'm_reserved'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -93,12 +97,62 @@ class QQuickDefaultClipNode(QSGClipNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickDefaultClipNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rect = Field()
+  m_radius = Field()
+  m_dirty_geometry = Field()
+  m_reserved = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QQuickDefaultClipNode::m_rect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickDefaultClipNode. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QRectF QQuickDefaultClipNode::m_rect
+    address = self.uglySide.call('ritual_get_21QQuickDefaultClipNode6m_rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_radius.GET
+  def _getM_radius(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickDefaultClipNode::m_radius'.
+    """
+    #  reads the data member qreal QQuickDefaultClipNode::m_radius
+    return self.uglySide.call('ritual_get_21QQuickDefaultClipNode8m_radius')
+
+  @m_dirty_geometry.GET
+  def _getM_dirty_geometry(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickDefaultClipNode::m_dirty_geometry'.
+    """
+    #  reads the data member uint QQuickDefaultClipNode::m_dirty_geometry
+    return self.uglySide.call(
+        'ritual_get_21QQuickDefaultClipNode16m_dirty_geometry',
+    )
+
+  @m_reserved.GET
+  def _getM_reserved(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickDefaultClipNode::m_reserved'.
+    """
+    #  reads the data member uint QQuickDefaultClipNode::m_reserved
+    return self.uglySide.call(
+        'ritual_get_21QQuickDefaultClipNode10m_reserved',
+    )
 
   def rect(self) -> QRectF:
     """
@@ -129,6 +183,57 @@ class QQuickDefaultClipNode(QSGClipNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QQuickDefaultClipNode::m_rect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF QQuickDefaultClipNode::m_rect
+    self.uglySide.call(
+        'ritual_set_21QQuickDefaultClipNode6m_rect', self._valueOf(value),
+    )
+
+  @m_radius.SET
+  def _setM_radius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickDefaultClipNode::m_radius'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_radius', value, int, float)
+    #  writes the data member qreal QQuickDefaultClipNode::m_radius
+    self.uglySide.call('ritual_set_21QQuickDefaultClipNode8m_radius', value)
+
+  @m_dirty_geometry.SET
+  def _setM_dirty_geometry(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickDefaultClipNode::m_dirty_geometry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirty_geometry', value, int)
+    #  writes the data member uint QQuickDefaultClipNode::m_dirty_geometry
+    self.uglySide.call(
+        'ritual_set_21QQuickDefaultClipNode16m_dirty_geometry', value,
+    )
+
+  @m_reserved.SET
+  def _setM_reserved(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickDefaultClipNode::m_reserved'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_reserved', value, int)
+    #  writes the data member uint QQuickDefaultClipNode::m_reserved
+    self.uglySide.call(
+        'ritual_set_21QQuickDefaultClipNode10m_reserved', value,
+    )
 
   @overload(QRectF)
   def setRect(self, rect: QRectF) -> None:

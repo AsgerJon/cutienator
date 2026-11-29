@@ -86,3 +86,37 @@ void ritual_ZN19QQuickMnemonicLabel14updateMnemonicEv(
     QQuickMnemonicLabel *self) {
   self->updateMnemonic();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickMnemonicLabel::m_mnemonicVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickMnemonicLabel17m_mnemonicVisible(
+    QQuickMnemonicLabel *self) {
+  return self->m_mnemonicVisible;
+}
+
+//  writes the data member bool QQuickMnemonicLabel::m_mnemonicVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMnemonicLabel17m_mnemonicVisible(
+    QQuickMnemonicLabel *self,
+    bool value) {
+  self->m_mnemonicVisible = value;
+}
+
+//  reads the data member QString QQuickMnemonicLabel::m_fullText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQuickMnemonicLabel10m_fullText(
+    QQuickMnemonicLabel *self) {
+  return new QString(self->m_fullText);
+}
+
+//  writes the data member QString QQuickMnemonicLabel::m_fullText
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickMnemonicLabel10m_fullText(
+    QQuickMnemonicLabel *self,
+    const QString *value) {
+  self->m_fullText = *value;
+}

@@ -37,3 +37,27 @@ void ritual_ZN19QtMultimediaPrivate28QGStreamerVideoSourceForeignD1Ev(
 }
 
 #endif  // QT_CONFIG(gstreamer_qt_api)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(gstreamer_qt_api)
+
+//  QtMultimediaPrivate::QGStreamerVideoSourceForeign::QGStreamerVideoSourceF
+//      oreign()
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QGStreamerVideoSourceForeign *ritual_ZN19QtMultimediaPrivate28QGStreamerVideoSourceForeignC1Ev() {
+  return new QtMultimediaPrivate::QGStreamerVideoSourceForeign();
+}
+
+//  QtMultimediaPrivate::QGStreamerVideoSourceForeign::QGStreamerVideoSourceF
+//      oreign(const QtMultimediaPrivate::QGStreamerVideoSourceForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QGStreamerVideoSourceForeign *ritual_ZN19QtMultimediaPrivate28QGStreamerVideoSourceForeignC1ERKS0_(
+    const QtMultimediaPrivate::QGStreamerVideoSourceForeign *other) {
+  return new QtMultimediaPrivate::QGStreamerVideoSourceForeign(*other);
+}
+
+#endif  // QT_CONFIG(gstreamer_qt_api)

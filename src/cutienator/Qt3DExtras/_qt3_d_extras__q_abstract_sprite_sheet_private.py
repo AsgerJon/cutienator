@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,10 @@ class QAbstractSpriteSheetPrivate(Qt3DCore.QNodePrivate):
   ritual and that Python can call so far, 7 names in all: 'init',
   'updateTexture', 'updateIndex', 'maxIndex', 'updateSizes',
   'updateTransform', 'q_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's
+  Qt3DExtras::QAbstractSpriteSheetPrivate that Python can read are
+  attributes, 3 in all: 'm_texture', 'm_textureSize', 'm_currentIndex'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,12 +126,65 @@ class QAbstractSpriteSheetPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DExtras::QAbstractSpriteSheetPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_texture = Field()
+  m_textureSize = Field()
+  m_currentIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[Qt3DRender.QAbstractTexture]:
+    """
+    Reads Qt's data member 'Qt3DRender::QAbstractTexture *
+    Qt3DExtras::QAbstractSpriteSheetPrivate::m_texture'.
+    """
+    #  reads the data member Qt3DRender::QAbstractTexture *
+    #      Qt3DExtras::QAbstractSpriteSheetPrivate::m_texture
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras27QAbstractSpriteSheetPrivate9m_texture',
+    )
+    return Qt3DRender.QAbstractTexture._cuteAt(address)
+
+  @m_textureSize.GET
+  def _getM_textureSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    Qt3DExtras::QAbstractSpriteSheetPrivate::m_textureSize' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DExtras::QAbstractSpriteSheetPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize
+    #      Qt3DExtras::QAbstractSpriteSheetPrivate::m_textureSize
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras27QAbstractSpriteSheetPrivate13m_textureSiz'
+        'e',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_currentIndex.GET
+  def _getM_currentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DExtras::QAbstractSpriteSheetPrivate::m_currentIndex'.
+    """
+    #  reads the data member int
+    #      Qt3DExtras::QAbstractSpriteSheetPrivate::m_currentIndex
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras27QAbstractSpriteSheetPrivate14m_currentInd'
+        'ex',
+    )
 
   def maxIndex(self) -> int:
     """
@@ -144,6 +202,58 @@ class QAbstractSpriteSheetPrivate(Qt3DCore.QNodePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.SET
+  def _setM_texture(self, value: Qt3DRender.QAbstractTexture) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QAbstractTexture *
+    Qt3DExtras::QAbstractSpriteSheetPrivate::m_texture'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QAbstractTexture, NoneType)):
+      raise TypeException(
+          'm_texture', value, Qt3DRender.QAbstractTexture, NoneType)
+    #  writes the data member Qt3DRender::QAbstractTexture *
+    #      Qt3DExtras::QAbstractSpriteSheetPrivate::m_texture
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras27QAbstractSpriteSheetPrivate9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_textureSize.SET
+  def _setM_textureSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    Qt3DExtras::QAbstractSpriteSheetPrivate::m_textureSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_textureSize', value, QSize)
+    #  writes the data member QSize
+    #      Qt3DExtras::QAbstractSpriteSheetPrivate::m_textureSize
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras27QAbstractSpriteSheetPrivate13m_textureSiz'
+        'e',
+        self._valueOf(value),
+    )
+
+  @m_currentIndex.SET
+  def _setM_currentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DExtras::QAbstractSpriteSheetPrivate::m_currentIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentIndex', value, int)
+    #  writes the data member int
+    #      Qt3DExtras::QAbstractSpriteSheetPrivate::m_currentIndex
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras27QAbstractSpriteSheetPrivate14m_currentInd'
+        'ex',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

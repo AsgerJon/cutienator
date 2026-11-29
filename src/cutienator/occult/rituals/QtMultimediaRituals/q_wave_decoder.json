@@ -55,6 +55,18 @@
     ],
     "ritual_own_ZN12QWaveDecoder8readDataEPcx": [
       "long long", "address", "address", "long long"
-    ]
+    ],
+    "ritual_get_12QWaveDecoder10haveFormat": ["bool", "address"],
+    "ritual_set_12QWaveDecoder10haveFormat": ["nothing", "address", "bool"],
+    "ritual_get_12QWaveDecoder10haveHeader": ["bool", "address"],
+    "ritual_set_12QWaveDecoder10haveHeader": ["nothing", "address", "bool"],
+    "ritual_get_12QWaveDecoder8dataSize": ["long long", "address"],
+    "ritual_set_12QWaveDecoder8dataSize": ["nothing", "address", "long long"],
+    "ritual_get_12QWaveDecoder6device": ["address", "address"],
+    "ritual_set_12QWaveDecoder6device": ["nothing", "address", "address"],
+    "ritual_get_12QWaveDecoder6format": ["address", "address"],
+    "ritual_set_12QWaveDecoder6format": ["nothing", "address", "address"],
+    "ritual_get_12QWaveDecoder10m_byteSwap": ["bool", "address"],
+    "ritual_set_12QWaveDecoder10m_byteSwap": ["nothing", "address", "bool"]
   }
 }

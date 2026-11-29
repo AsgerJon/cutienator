@@ -27,6 +27,7 @@
     ],
     "ritual_own_ZNK21QQuickLayoutStyleInfo14hasChangedCoreEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_ZN21QQuickLayoutStyleInfoC1ERKS_": ["address", "address"]
   }
 }

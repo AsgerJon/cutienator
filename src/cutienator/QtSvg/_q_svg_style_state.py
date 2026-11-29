@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QtSvg
 
 
 class QSvgStyleState(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,11 @@ class QSvgStyleState(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSvgStyleState yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QSvgStyleState yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QSvgStyleState that Python
+  can read are attributes, 9 in all: 'fill', 'stroke', 'fillOpacity',
+  'strokeOpacity', 'opacity', 'transform', 'offsetDistance', 'offsetRotate',
+  'offsetRotateType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +84,20 @@ class QSvgStyleState(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgStyleState, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  fill = Field()
+  stroke = Field()
+  fillOpacity = Field()
+  strokeOpacity = Field()
+  opacity = Field()
+  transform = Field()
+  offsetDistance = Field()
+  offsetRotate = Field()
+  offsetRotateType = Field()
 
   #  Virtual Variables
 
@@ -81,9 +105,209 @@ class QSvgStyleState(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fill.GET
+  def _getFill(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QSvgStyleState::fill' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgStyleState. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBrush QSvgStyleState::fill
+    address = self.uglySide.call('ritual_get_14QSvgStyleState4fill')
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @stroke.GET
+  def _getStroke(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QSvgStyleState::stroke' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgStyleState. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPen QSvgStyleState::stroke
+    address = self.uglySide.call('ritual_get_14QSvgStyleState6stroke')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @fillOpacity.GET
+  def _getFillOpacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgStyleState::fillOpacity'.
+    """
+    #  reads the data member qreal QSvgStyleState::fillOpacity
+    return self.uglySide.call('ritual_get_14QSvgStyleState11fillOpacity')
+
+  @strokeOpacity.GET
+  def _getStrokeOpacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgStyleState::strokeOpacity'.
+    """
+    #  reads the data member qreal QSvgStyleState::strokeOpacity
+    return self.uglySide.call('ritual_get_14QSvgStyleState13strokeOpacity')
+
+  @opacity.GET
+  def _getOpacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgStyleState::opacity'.
+    """
+    #  reads the data member qreal QSvgStyleState::opacity
+    return self.uglySide.call('ritual_get_14QSvgStyleState7opacity')
+
+  @transform.GET
+  def _getTransform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform QSvgStyleState::transform' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSvgStyleState. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTransform QSvgStyleState::transform
+    address = self.uglySide.call('ritual_get_14QSvgStyleState9transform')
+    from ..QtGui import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @offsetDistance.GET
+  def _getOffsetDistance(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgStyleState::offsetDistance'.
+    """
+    #  reads the data member qreal QSvgStyleState::offsetDistance
+    return self.uglySide.call('ritual_get_14QSvgStyleState14offsetDistance')
+
+  @offsetRotate.GET
+  def _getOffsetRotate(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgStyleState::offsetRotate'.
+    """
+    #  reads the data member qreal QSvgStyleState::offsetRotate
+    return self.uglySide.call('ritual_get_14QSvgStyleState12offsetRotate')
+
+  @offsetRotateType.GET
+  def _getOffsetRotateType(self) -> QtSvg.OffsetRotateType:
+    """
+    Reads Qt's data member 'QtSvg::OffsetRotateType
+    QSvgStyleState::offsetRotateType'.
+    """
+    #  reads the data member QtSvg::OffsetRotateType
+    #      QSvgStyleState::offsetRotateType
+    return QtSvg.OffsetRotateType(self.uglySide.call(
+        'ritual_get_14QSvgStyleState16offsetRotateType',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fill.SET
+  def _setFill(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QSvgStyleState::fill'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('fill', value, QBrush)
+    #  writes the data member QBrush QSvgStyleState::fill
+    self.uglySide.call(
+        'ritual_set_14QSvgStyleState4fill', self._valueOf(value),
+    )
+
+  @stroke.SET
+  def _setStroke(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QSvgStyleState::stroke'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('stroke', value, QPen)
+    #  writes the data member QPen QSvgStyleState::stroke
+    self.uglySide.call(
+        'ritual_set_14QSvgStyleState6stroke', self._valueOf(value),
+    )
+
+  @fillOpacity.SET
+  def _setFillOpacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgStyleState::fillOpacity'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('fillOpacity', value, int, float)
+    #  writes the data member qreal QSvgStyleState::fillOpacity
+    self.uglySide.call('ritual_set_14QSvgStyleState11fillOpacity', value)
+
+  @strokeOpacity.SET
+  def _setStrokeOpacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgStyleState::strokeOpacity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('strokeOpacity', value, int, float)
+    #  writes the data member qreal QSvgStyleState::strokeOpacity
+    self.uglySide.call('ritual_set_14QSvgStyleState13strokeOpacity', value)
+
+  @opacity.SET
+  def _setOpacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgStyleState::opacity'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('opacity', value, int, float)
+    #  writes the data member qreal QSvgStyleState::opacity
+    self.uglySide.call('ritual_set_14QSvgStyleState7opacity', value)
+
+  @transform.SET
+  def _setTransform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform QSvgStyleState::transform'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('transform', value, QTransform)
+    #  writes the data member QTransform QSvgStyleState::transform
+    self.uglySide.call(
+        'ritual_set_14QSvgStyleState9transform', self._valueOf(value),
+    )
+
+  @offsetDistance.SET
+  def _setOffsetDistance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgStyleState::offsetDistance'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('offsetDistance', value, int, float)
+    #  writes the data member qreal QSvgStyleState::offsetDistance
+    self.uglySide.call('ritual_set_14QSvgStyleState14offsetDistance', value)
+
+  @offsetRotate.SET
+  def _setOffsetRotate(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgStyleState::offsetRotate'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('offsetRotate', value, int, float)
+    #  writes the data member qreal QSvgStyleState::offsetRotate
+    self.uglySide.call('ritual_set_14QSvgStyleState12offsetRotate', value)
+
+  @offsetRotateType.SET
+  def _setOffsetRotateType(self, value: QtSvg.OffsetRotateType) -> None:
+    """
+    Writes Qt's data member 'QtSvg::OffsetRotateType
+    QSvgStyleState::offsetRotateType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtSvg.OffsetRotateType):
+      raise TypeException('offsetRotateType', value, QtSvg.OffsetRotateType)
+    #  writes the data member QtSvg::OffsetRotateType
+    #      QSvgStyleState::offsetRotateType
+    self.uglySide.call(
+        'ritual_set_14QSvgStyleState16offsetRotateType', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +317,54 @@ class QSvgStyleState(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSvgStyleState:
+    """
+    Gives a new QSvgStyleState made by Qt's copy constructor: a C++
+    QSvgStyleState of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSvgStyleState(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgStyleState:
+    """As '__copy__': C++ copies a QSvgStyleState whole."""
+    return QSvgStyleState(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSvgStyleState::QSvgStyleState()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgstylestate.html#QSvgStyleState
+    """
+    #  QSvgStyleState::QSvgStyleState()
+    self._noteCreation(QSvgStyleState, lambda: Rituals.call(
+        'ritual_ZN14QSvgStyleStateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgStyleState) -> None:
+    """
+    Notes what was given, for Qt's 'QSvgStyleState::QSvgStyleState(const
+    QSvgStyleState &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgstylestate.html#QSvgStyleState
+
+    Parameters
+    ----------
+
+    other : QSvgStyleState
+      Passed on as a value: Qt reads the C++ QSvgStyleState, which stays
+      Python's own.
+    """
+    #  QSvgStyleState::QSvgStyleState(const QSvgStyleState &other)
+    self._noteCreation(QSvgStyleState, lambda: Rituals.call(
+        'ritual_ZN14QSvgStyleStateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

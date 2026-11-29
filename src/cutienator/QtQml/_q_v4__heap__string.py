@@ -60,6 +60,12 @@ class String(QV4.Heap.StringOrSymbol):
   - Qt's 'const VTable *QV4::Heap::String::vtable() const': gives
     'QV4::VTable', which has no cute class yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 11 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -72,8 +78,8 @@ class String(QV4.Heap.StringOrSymbol):
     is as in C++.
   - Python never removes the C++ QV4::Heap::String.
   - Each name of Qt's QV4::Heap::String that has no cute function yet,
-    'vtable', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    '__init__', 'vtable', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -246,6 +252,17 @@ class String(QV4.Heap.StringOrSymbol):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::String::String()': the compiler refuses its ritual as it
+    would be written here: call to deleted function 'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.String.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::String::String()': the compiler refuses its ritual as "
+        "it would be written here: call to deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

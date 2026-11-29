@@ -12,9 +12,13 @@ Http2::FrameWriter binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,10 +49,12 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Http2::FrameWriter that has a ritual and that Python
-  can call so far, 10 names in all: 'outboundFrame', 'start',
+  can call so far, 11 names in all: 'outboundFrame', 'start',
   'setPayloadSize', 'setType', 'setFlags', 'addFlag', 'append', 'write',
-  'writeHEADERS', 'updatePayloadSize'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'writeHEADERS', 'writeDATA', 'updatePayloadSize'. It can be made from
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  Http2::FrameWriter that Python can read are attributes, 1 in all: 'frame';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,18 +63,13 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
     a type Python has no way to hand over yet.
   - Qt's 'void Http2::FrameWriter::append(const payload_type &payload)':
     names 'Http2::FrameWriter::payload_type', which has no cute class yet.
-  - Qt's 'void Http2::FrameWriter::append(const uchar *begin, const uchar
-    *end)': names 'uchar', which has no cute class yet.
-  - Qt's 'bool Http2::FrameWriter::writeDATA(QIODevice &socket, quint32
-    sizeLimit, const uchar *src, quint32 size)': names 'uchar', which has no
-    cute class yet.
   - Qt's 'Http2::FrameWriter::~FrameWriter()': the destructor: Python removes
     its C++ Http2::FrameWriter by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  1 of the 20 functions Qt declares: 1 a template.
+  1 of the 21 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -83,8 +84,8 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
   - A function giving a Http2::FrameWriter back gives a copy the ritual made
     for Python, in a new cute Http2::FrameWriter.
   - Each name of Qt's Http2::FrameWriter that has no cute function yet,
-    'setOutboundFrame', 'writeDATA', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setOutboundFrame', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,12 +110,30 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Http2::FrameWriter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  frame = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @frame.GET
+  def _getFrame(self) -> Http2.Frame:
+    """
+    Reads Qt's data member 'Http2::Frame Http2::FrameWriter::frame' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Http2::FrameWriter. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Frame Http2::FrameWriter::frame
+    address = self.uglySide.call('ritual_get_5Http211FrameWriter5frame')
+    return Http2.Frame._cuteInside(address, self)
 
   @overload(QIODevice)
   def write(self, socket: QIODevice) -> bool:
@@ -139,6 +158,19 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @frame.SET
+  def _setFrame(self, value: Http2.Frame) -> None:
+    """
+    Writes Qt's data member 'Http2::Frame Http2::FrameWriter::frame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Http2.Frame):
+      raise TypeException('frame', value, Http2.Frame)
+    #  writes the data member Frame Http2::FrameWriter::frame
+    self.uglySide.call(
+        'ritual_set_5Http211FrameWriter5frame', self._valueOf(value),
+    )
 
   @overload(int)
   def setPayloadSize(self, size: int) -> None:
@@ -204,6 +236,18 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> FrameWriter:
+    """
+    Gives a new Http2::FrameWriter made by Qt's copy constructor: a C++
+    Http2::FrameWriter of its own, which Python owns, holding what this one
+    holds.
+    """
+    return FrameWriter(self)
+
+  def __deepcopy__(self, memo: dict) -> FrameWriter:
+    """As '__copy__': C++ copies a Http2::FrameWriter whole."""
+    return FrameWriter(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,6 +297,26 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN5Http211FrameWriterC1ENS_9FrameTypeE6QFlagsINS_9FrameFlag'
         'EEj',
         type.value, flags.value, streamID,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: FrameWriter) -> None:
+    """
+    Notes what was given, for Qt's 'Http2::FrameWriter::FrameWriter(const
+    Http2::FrameWriter &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/http2-framewriter.html#FrameWriter
+
+    Parameters
+    ----------
+
+    other : FrameWriter
+      Passed on as a value: Qt reads the C++ Http2::FrameWriter, which stays
+      Python's own.
+    """
+    #  Http2::FrameWriter::FrameWriter(const Http2::FrameWriter &other)
+    self._noteCreation(FrameWriter, lambda: Rituals.call(
+        'ritual_ZN5Http211FrameWriterC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,6 +465,33 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
         self._valueOf(payload),
     )
 
+  @overload(list, list)
+  def append(self, begin: list, end: list) -> None:
+    """
+    Calls Qt's 'void Http2::FrameWriter::append(const uchar *begin, const
+    uchar *end)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/http2-framewriter.html#append
+
+    Parameters
+    ----------
+
+    begin : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    end : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void Http2::FrameWriter::append(const uchar *begin, const uchar *end)
+    begin = (ctypes.c_ubyte * len(begin))(*begin)
+    end = (ctypes.c_ubyte * len(end))(*end)
+    self.uglySide.call(
+        'ritual_ZN5Http211FrameWriter6appendEPKhS2_',
+        ctypes.addressof(begin), ctypes.addressof(end),
+    )
+
   @overload(QIODevice, int)
   def writeHEADERS(self, socket: QIODevice, sizeLimit: int) -> bool:
     """
@@ -427,6 +518,45 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
         self._addressOf(socket), sizeLimit,
     )
 
+  @overload(QIODevice, int, list, int)
+  def writeDATA(
+      self,
+      socket: QIODevice,
+      sizeLimit: int,
+      src: list,
+      size: int,
+  ) -> bool:
+    """
+    Calls Qt's 'bool Http2::FrameWriter::writeDATA(QIODevice &socket, quint32
+    sizeLimit, const uchar *src, quint32 size)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/http2-framewriter.html#writeDATA
+
+    Parameters
+    ----------
+
+    socket : QIODevice
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    sizeLimit : int
+      Passed on as it is.
+
+    src : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    size : int
+      Passed on as it is.
+    """
+    #  bool Http2::FrameWriter::writeDATA(QIODevice &socket, quint32
+    #      sizeLimit, const uchar *src, quint32 size)
+    src = (ctypes.c_ubyte * len(src))(*src)
+    return self.uglySide.call(
+        'ritual_ZN5Http211FrameWriter9writeDATAER9QIODevicejPKhj',
+        self._addressOf(socket), sizeLimit, ctypes.addressof(src), size,
+    )
+
   def updatePayloadSize(self) -> None:
     """
     Calls Qt's 'void Http2::FrameWriter::updatePayloadSize()'.
@@ -447,16 +577,3 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
         "'Http2.FrameWriter.setOutboundFrame' has no cute function yet. "
         "Qt's 'void Http2::FrameWriter::setOutboundFrame(Frame "
         "&&newFrame)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def writeDATA(*__, **_) -> Never:
-    """
-    Qt's 'bool Http2::FrameWriter::writeDATA(QIODevice &socket, quint32
-    sizeLimit, const uchar *src, quint32 size)': names 'uchar', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'Http2.FrameWriter.writeDATA' has no cute function yet. Qt's 'bool "
-        "Http2::FrameWriter::writeDATA(QIODevice &socket, quint32 "
-        "sizeLimit, const uchar *src, quint32 size)': names 'uchar', which "
-        "has no cute class yet.")

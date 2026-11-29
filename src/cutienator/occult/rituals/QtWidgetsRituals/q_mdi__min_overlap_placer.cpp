@@ -286,3 +286,27 @@ void ritual_ZN4QMdi16MinOverlapPlacerD1Ev(QMdi::MinOverlapPlacer *self) {
 
 #endif  // QT_CONFIG(mdiarea)
 #endif  // QT_CONFIG(mdiarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+
+//  QMdi::MinOverlapPlacer::MinOverlapPlacer()
+extern "C" Q_DECL_EXPORT
+QMdi::MinOverlapPlacer *ritual_ZN4QMdi16MinOverlapPlacerC1Ev() {
+  return new QMdi::MinOverlapPlacer();
+}
+
+//  QMdi::MinOverlapPlacer::MinOverlapPlacer(const QMdi::MinOverlapPlacer
+//      &other)
+extern "C" Q_DECL_EXPORT
+QMdi::MinOverlapPlacer *ritual_ZN4QMdi16MinOverlapPlacerC1ERKS0_(
+    const QMdi::MinOverlapPlacer *other) {
+  return new QMdi::MinOverlapPlacer(*other);
+}
+
+#endif  // QT_CONFIG(mdiarea)
+#endif  // QT_CONFIG(mdiarea)

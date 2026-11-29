@@ -85,6 +85,11 @@
     ],
     "ritual_ZNK10QSGTexture15nativeInterfaceIN16QNativeInterface15QSGMetalTextureENS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v": [
       "address", "address"
-    ]
+    ],
+    "ritual_list_make_QSGTexture_ptr": ["address"],
+    "ritual_list_add_QSGTexture_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QSGTexture_ptr": ["long long", "address"],
+    "ritual_list_at_QSGTexture_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QSGTexture_ptr": ["nothing", "address"]
   }
 }

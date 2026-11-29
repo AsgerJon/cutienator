@@ -16,8 +16,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSSGMeshProcessingOptions(CuteMixin, metaclass=MetaCute):
@@ -33,9 +36,10 @@ class QSSGMeshProcessingOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGMeshProcessingOptions that has a ritual and that
-  Python can call so far, 1 name in all: 'isCompatible'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Python can call so far, 1 name in all: 'isCompatible'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGMeshProcessingOptions that Python can read are attributes, 2 in all:
+  'lightmapPath', 'lightmapKey'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,12 +84,39 @@ class QSSGMeshProcessingOptions(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGMeshProcessingOptions, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  lightmapPath = Field()
+  lightmapKey = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lightmapPath.GET
+  def _getLightmapPath(self) -> str:
+    """
+    Reads Qt's data member 'QString QSSGMeshProcessingOptions::lightmapPath'.
+    """
+    #  reads the data member QString QSSGMeshProcessingOptions::lightmapPath
+    return self.uglySide.call(
+        'ritual_get_25QSSGMeshProcessingOptions12lightmapPath',
+    )
+
+  @lightmapKey.GET
+  def _getLightmapKey(self) -> str:
+    """
+    Reads Qt's data member 'QString QSSGMeshProcessingOptions::lightmapKey'.
+    """
+    #  reads the data member QString QSSGMeshProcessingOptions::lightmapKey
+    return self.uglySide.call(
+        'ritual_get_25QSSGMeshProcessingOptions11lightmapKey',
+    )
 
   @overload(THIS)
   def isCompatible(self, other: QSSGMeshProcessingOptions) -> bool:
@@ -114,6 +145,33 @@ class QSSGMeshProcessingOptions(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @lightmapPath.SET
+  def _setLightmapPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QSSGMeshProcessingOptions::lightmapPath'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('lightmapPath', value, str)
+    #  writes the data member QString QSSGMeshProcessingOptions::lightmapPath
+    self.uglySide.call(
+        'ritual_set_25QSSGMeshProcessingOptions12lightmapPath', value,
+    )
+
+  @lightmapKey.SET
+  def _setLightmapKey(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSSGMeshProcessingOptions::lightmapKey'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('lightmapKey', value, str)
+    #  writes the data member QString QSSGMeshProcessingOptions::lightmapKey
+    self.uglySide.call(
+        'ritual_set_25QSSGMeshProcessingOptions11lightmapKey', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,9 +180,59 @@ class QSSGMeshProcessingOptions(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGMeshProcessingOptions:
+    """
+    Gives a new QSSGMeshProcessingOptions made by Qt's copy constructor: a
+    C++ QSSGMeshProcessingOptions of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QSSGMeshProcessingOptions(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGMeshProcessingOptions:
+    """As '__copy__': C++ copies a QSSGMeshProcessingOptions whole."""
+    return QSSGMeshProcessingOptions(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGMeshProcessingOptions::QSSGMeshProcessingOptions()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmeshprocessingoptions.html
+    """
+    #  QSSGMeshProcessingOptions::QSSGMeshProcessingOptions()
+    self._noteCreation(QSSGMeshProcessingOptions, lambda: Rituals.call(
+        'ritual_ZN25QSSGMeshProcessingOptionsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGMeshProcessingOptions) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGMeshProcessingOptions::QSSGMeshProcessingOptions(const
+    QSSGMeshProcessingOptions &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmeshprocessingoptions.html
+
+    Parameters
+    ----------
+
+    other : QSSGMeshProcessingOptions
+      Passed on as a value: Qt reads the C++ QSSGMeshProcessingOptions, which
+      stays Python's own.
+    """
+    #  QSSGMeshProcessingOptions::QSSGMeshProcessingOptions(const
+    #      QSSGMeshProcessingOptions &other)
+    self._noteCreation(QSSGMeshProcessingOptions, lambda: Rituals.call(
+        'ritual_ZN25QSSGMeshProcessingOptionsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

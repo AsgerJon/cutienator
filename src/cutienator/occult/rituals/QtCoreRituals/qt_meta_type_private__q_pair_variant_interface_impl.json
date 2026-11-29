@@ -37,6 +37,39 @@
     ],
     "ritual_ZN17QtMetaTypePrivate25QPairVariantInterfaceImpl13getSecondImplISt4pairI7QString8QVariantEEEvPKPKvPv": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN17QtMetaTypePrivate25QPairVariantInterfaceImplC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl5_pair": [
+      "address", "address"
+    ],
+    "ritual_set_17QtMetaTypePrivate25QPairVariantInterfaceImpl5_pair": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl15_metaType_first": [
+      "address", "address"
+    ],
+    "ritual_set_17QtMetaTypePrivate25QPairVariantInterfaceImpl15_metaType_first": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl16_metaType_second": [
+      "address", "address"
+    ],
+    "ritual_set_17QtMetaTypePrivate25QPairVariantInterfaceImpl16_metaType_second": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl9_getFirst": [
+      "address", "address"
+    ],
+    "ritual_set_17QtMetaTypePrivate25QPairVariantInterfaceImpl9_getFirst": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl10_getSecond": [
+      "address", "address"
+    ],
+    "ritual_set_17QtMetaTypePrivate25QPairVariantInterfaceImpl10_getSecond": [
+      "nothing", "address", "address"
     ]
   }
 }

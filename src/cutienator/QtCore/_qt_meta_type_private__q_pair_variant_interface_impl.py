@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,7 +36,10 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QtMetaTypePrivate::QPairVariantInterfaceImpl yet. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QtMetaTypePrivate::QPairVariantInterfaceImpl that Python can read are
+  attributes, 2 in all: '_metaType_first', '_metaType_second'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,11 +52,20 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
     ~QPairVariantInterfaceImpl()': the destructor: Python removes its C++
     QtMetaTypePrivate::QPairVariantInterfaceImpl by it, and has no other use
     for it.
+  - Qt's 'reads the data member const void *
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::_pair': gives 'void', which
+    has no cute class yet.
+  - Qt's 'reads the data member getFunc
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::_getFirst': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member getFunc
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::_getSecond': gives a type
+    Python has no way to take yet.
 
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 3 a template.
+  3 of the 8 functions Qt declares: 3 a template.
 
   What to expect
   --------------
@@ -95,6 +110,14 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtMetaTypePrivate::QPairVariantInterfaceImpl,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  _metaType_first = Field()
+  _metaType_second = Field()
 
   #  Virtual Variables
 
@@ -102,9 +125,81 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @_metaType_first.GET
+  def _getMetaType_first(self) -> QMetaType:
+    """
+    Reads Qt's data member 'QMetaType
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::_metaType_first' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QtMetaTypePrivate::QPairVariantInterfaceImpl. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QMetaType
+    #      QtMetaTypePrivate::QPairVariantInterfaceImpl::_metaType_first
+    address = self.uglySide.call(
+        'ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl15_metaTy'
+        'pe_first',
+    )
+    from . import QMetaType
+    return QMetaType._cuteInside(address, self)
+
+  @_metaType_second.GET
+  def _getMetaType_second(self) -> QMetaType:
+    """
+    Reads Qt's data member 'QMetaType
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::_metaType_second' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QtMetaTypePrivate::QPairVariantInterfaceImpl. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QMetaType
+    #      QtMetaTypePrivate::QPairVariantInterfaceImpl::_metaType_second
+    address = self.uglySide.call(
+        'ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl16_metaTy'
+        'pe_second',
+    )
+    from . import QMetaType
+    return QMetaType._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_metaType_first.SET
+  def _setMetaType_first(self, value: QMetaType) -> None:
+    """
+    Writes Qt's data member 'QMetaType
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::_metaType_first'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMetaType
+    if not isinstance(value, QMetaType):
+      raise TypeException('_metaType_first', value, QMetaType)
+    #  writes the data member QMetaType
+    #      QtMetaTypePrivate::QPairVariantInterfaceImpl::_metaType_first
+    self.uglySide.call(
+        'ritual_set_17QtMetaTypePrivate25QPairVariantInterfaceImpl15_metaTy'
+        'pe_first',
+        self._valueOf(value),
+    )
+
+  @_metaType_second.SET
+  def _setMetaType_second(self, value: QMetaType) -> None:
+    """
+    Writes Qt's data member 'QMetaType
+    QtMetaTypePrivate::QPairVariantInterfaceImpl::_metaType_second'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMetaType
+    if not isinstance(value, QMetaType):
+      raise TypeException('_metaType_second', value, QMetaType)
+    #  writes the data member QMetaType
+    #      QtMetaTypePrivate::QPairVariantInterfaceImpl::_metaType_second
+    self.uglySide.call(
+        'ritual_set_17QtMetaTypePrivate25QPairVariantInterfaceImpl16_metaTy'
+        'pe_second',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,6 +208,18 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPairVariantInterfaceImpl:
+    """
+    Gives a new QtMetaTypePrivate::QPairVariantInterfaceImpl made by Qt's
+    copy constructor: a C++ QtMetaTypePrivate::QPairVariantInterfaceImpl of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QPairVariantInterfaceImpl(self)
+
+  def __deepcopy__(self, memo: dict) -> QPairVariantInterfaceImpl:
+    """As '__copy__': C++ copies a QtMetaTypePrivate::QPairVariantInterfaceImpl whole."""
+    return QPairVariantInterfaceImpl(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,6 +239,32 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
     #      QPairVariantInterfaceImpl()
     self._noteCreation(QPairVariantInterfaceImpl, lambda: Rituals.call(
         'ritual_ZN17QtMetaTypePrivate25QPairVariantInterfaceImplC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPairVariantInterfaceImpl) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMetaTypePrivate::QPairVariantInterfaceImpl::QPairVariantInterfaceImpl(
+    const QtMetaTypePrivate::QPairVariantInterfaceImpl &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetatypeprivate-qpairvariantinterfaceimpl.html
+
+    Parameters
+    ----------
+
+    other : QPairVariantInterfaceImpl
+      Passed on as a value: Qt reads the C++
+      QtMetaTypePrivate::QPairVariantInterfaceImpl, which stays Python's own.
+    """
+    #  QtMetaTypePrivate::QPairVariantInterfaceImpl::
+    #      QPairVariantInterfaceImpl(const
+    #      QtMetaTypePrivate::QPairVariantInterfaceImpl &other)
+    self._noteCreation(QPairVariantInterfaceImpl, lambda: Rituals.call(
+        'ritual_ZN17QtMetaTypePrivate25QPairVariantInterfaceImplC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

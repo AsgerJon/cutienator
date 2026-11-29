@@ -26,3 +26,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QMaterialForeignD1Ev(QMaterialForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMaterialForeign::QMaterialForeign()
+extern "C" Q_DECL_EXPORT
+QMaterialForeign *ritual_ZN16QMaterialForeignC1Ev() {
+  return new QMaterialForeign();
+}
+
+//  QMaterialForeign::QMaterialForeign(const QMaterialForeign &other)
+extern "C" Q_DECL_EXPORT
+QMaterialForeign *ritual_ZN16QMaterialForeignC1ERKS_(
+    const QMaterialForeign *other) {
+  return new QMaterialForeign(*other);
+}

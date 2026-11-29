@@ -132,3 +132,13 @@ bool ritual_take_QXmlErrorHandler(
     void *call) {
   return static_cast<CuteQXmlErrorHandler *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QXmlErrorHandler::QXmlErrorHandler()
+extern "C" Q_DECL_EXPORT
+QXmlErrorHandler *ritual_ZN16QXmlErrorHandlerC1Ev() {
+  return new CuteQXmlErrorHandler();
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QVkShadingRateMap(QRhiShadingRateMap):
 
   Every function of Qt's QVkShadingRateMap that has a ritual and that Python
   can call so far, 2 names in all: 'destroy', 'createFrom'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QVkShadingRateMap that Python can read are attributes, 1 in all: 'texture';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,6 +102,12 @@ class QVkShadingRateMap(QRhiShadingRateMap):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVkShadingRateMap, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  texture = Field()
 
   #  Virtual Variables
 
@@ -105,9 +115,33 @@ class QVkShadingRateMap(QRhiShadingRateMap):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @texture.GET
+  def _getTexture(self) -> Optional[QVkTexture]:
+    """
+    Reads Qt's data member 'QVkTexture * QVkShadingRateMap::texture'.
+    """
+    #  reads the data member QVkTexture * QVkShadingRateMap::texture
+    address = self.uglySide.call('ritual_get_17QVkShadingRateMap7texture')
+    from . import QVkTexture
+    return QVkTexture._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @texture.SET
+  def _setTexture(self, value: QVkTexture) -> None:
+    """
+    Writes Qt's data member 'QVkTexture * QVkShadingRateMap::texture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVkTexture
+    if not isinstance(value, (QVkTexture, NoneType)):
+      raise TypeException('texture', value, QVkTexture, NoneType)
+    #  writes the data member QVkTexture * QVkShadingRateMap::texture
+    self.uglySide.call(
+        'ritual_set_17QVkShadingRateMap7texture', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

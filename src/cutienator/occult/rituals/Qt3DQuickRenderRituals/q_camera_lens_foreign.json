@@ -8,6 +8,8 @@
     "ritual_ZN18QCameraLensForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QCameraLensForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN18QCameraLensForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN18QCameraLensForeignC1Ev": ["address"],
+    "ritual_ZN18QCameraLensForeignC1ERKS_": ["address", "address"]
   }
 }

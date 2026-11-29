@@ -9,6 +9,27 @@
     "ritual_ZN22QQuickTableViewPrivate9EdgeRange13containsIndexEN2Qt4EdgeEi": [
       "bool", "address", "int", "int"
     ],
-    "ritual_ZN22QQuickTableViewPrivate9EdgeRangeD1Ev": ["nothing", "address"]
+    "ritual_ZN22QQuickTableViewPrivate9EdgeRangeD1Ev": ["nothing", "address"],
+    "ritual_ZN22QQuickTableViewPrivate9EdgeRangeC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate9EdgeRange10startIndex": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate9EdgeRange10startIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate9EdgeRange8endIndex": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate9EdgeRange8endIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate9EdgeRange4size": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate9EdgeRange4size": [
+      "nothing", "address", "double"
+    ]
   }
 }

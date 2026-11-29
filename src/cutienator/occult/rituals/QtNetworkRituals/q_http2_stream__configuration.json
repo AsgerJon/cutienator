@@ -5,6 +5,20 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN12QHttp2Stream13ConfigurationD1Ev": ["nothing", "address"]
+    "ritual_ZN12QHttp2Stream13ConfigurationD1Ev": ["nothing", "address"],
+    "ritual_ZN12QHttp2Stream13ConfigurationC1Ev": ["address"],
+    "ritual_ZN12QHttp2Stream13ConfigurationC1ERKS0_": ["address", "address"],
+    "ritual_get_12QHttp2Stream13Configuration17useDownloadBuffer": [
+      "bool", "address"
+    ],
+    "ritual_set_12QHttp2Stream13Configuration17useDownloadBuffer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QHttp2Stream13Configuration15useHeaderBuffer": [
+      "bool", "address"
+    ],
+    "ritual_set_12QHttp2Stream13Configuration15useHeaderBuffer": [
+      "nothing", "address", "bool"
+    ]
   }
 }

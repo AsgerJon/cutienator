@@ -26,6 +26,16 @@
     "ritual_take_QSslServerPrivate": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK17QSslServerPrivate23totalPendingConnectionsEv": [
       "int", "address"
+    ],
+    "ritual_get_17QSslServerPrivate16sslConfiguration": [
+      "address", "address"
+    ],
+    "ritual_set_17QSslServerPrivate16sslConfiguration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSslServerPrivate16handshakeTimeout": ["int", "address"],
+    "ritual_set_17QSslServerPrivate16handshakeTimeout": [
+      "nothing", "address", "int"
     ]
   }
 }

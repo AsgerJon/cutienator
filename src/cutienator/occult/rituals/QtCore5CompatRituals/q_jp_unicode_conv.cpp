@@ -11306,3 +11306,32 @@ uint ritual_own_ZNK14QJpUnicodeConv17unicodeToJisx0212Ejj(
 
 #endif  // QT_CONFIG(big_codecs)
 #endif  // QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+#if QT_CONFIG(big_codecs)
+
+//  QJpUnicodeConv::QJpUnicodeConv(const QJpUnicodeConv &other)
+extern "C" Q_DECL_EXPORT
+QJpUnicodeConv *ritual_ZN14QJpUnicodeConvC1ERKS_(
+    const QJpUnicodeConv *other) {
+  return new CuteQJpUnicodeConv(*other);
+}
+
+//  reads the data member int QJpUnicodeConv::rule
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QJpUnicodeConv4rule(QJpUnicodeConv *self) {
+  return self->rule;
+}
+
+//  writes the data member int QJpUnicodeConv::rule
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QJpUnicodeConv4rule(QJpUnicodeConv *self, int value) {
+  self->rule = value;
+}
+
+#endif  // QT_CONFIG(big_codecs)
+#endif  // QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)

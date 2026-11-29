@@ -50,6 +50,20 @@
     "ritual_list_add_DomConnection_ptr": ["nothing", "address", "address"],
     "ritual_list_size_DomConnection_ptr": ["long long", "address"],
     "ritual_list_at_DomConnection_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_DomConnection_ptr": ["nothing", "address"]
+    "ritual_list_drop_DomConnection_ptr": ["nothing", "address"],
+    "ritual_get_13DomConnection10m_children": ["unsigned int", "address"],
+    "ritual_set_13DomConnection10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13DomConnection8m_sender": ["text", "address"],
+    "ritual_set_13DomConnection8m_sender": ["nothing", "address", "text"],
+    "ritual_get_13DomConnection8m_signal": ["text", "address"],
+    "ritual_set_13DomConnection8m_signal": ["nothing", "address", "text"],
+    "ritual_get_13DomConnection10m_receiver": ["text", "address"],
+    "ritual_set_13DomConnection10m_receiver": ["nothing", "address", "text"],
+    "ritual_get_13DomConnection6m_slot": ["text", "address"],
+    "ritual_set_13DomConnection6m_slot": ["nothing", "address", "text"],
+    "ritual_get_13DomConnection7m_hints": ["address", "address"],
+    "ritual_set_13DomConnection7m_hints": ["nothing", "address", "address"]
   }
 }

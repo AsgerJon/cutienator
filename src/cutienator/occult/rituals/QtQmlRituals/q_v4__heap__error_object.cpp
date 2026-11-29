@@ -162,3 +162,37 @@ QV4::Heap::ErrorObjectData *ritual_cast_QV4_Heap_ErrorObject_QV4_Heap_ErrorObjec
     QV4::Heap::ErrorObject *self) {
   return static_cast<QV4::Heap::ErrorObjectData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member StackTrace * QV4::Heap::ErrorObject::stackTrace
+extern "C" Q_DECL_EXPORT
+QV4::StackTrace *ritual_get_3QV44Heap11ErrorObject10stackTrace(
+    QV4::Heap::ErrorObject *self) {
+  return self->stackTrace;
+}
+
+//  writes the data member StackTrace * QV4::Heap::ErrorObject::stackTrace
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap11ErrorObject10stackTrace(
+    QV4::Heap::ErrorObject *self,
+    QV4::StackTrace *value) {
+  self->stackTrace = value;
+}
+
+//  reads the data member ErrorType QV4::Heap::ErrorObject::errorType
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ErrorObject::ErrorType ritual_get_3QV44Heap11ErrorObject9errorType(
+    QV4::Heap::ErrorObject *self) {
+  return self->errorType;
+}
+
+//  writes the data member ErrorType QV4::Heap::ErrorObject::errorType
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap11ErrorObject9errorType(
+    QV4::Heap::ErrorObject *self,
+    QV4::Heap::ErrorObject::ErrorType value) {
+  self->errorType = value;
+}

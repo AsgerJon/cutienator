@@ -10,6 +10,24 @@
     ],
     "ritual_ZN33QWebChannelPropertyChangeNotifier6notifyEP17QPropertyObserverP20QUntypedPropertyData": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_33QWebChannelPropertyChangeNotifier9publisher": [
+      "address", "address"
+    ],
+    "ritual_set_33QWebChannelPropertyChangeNotifier9publisher": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QWebChannelPropertyChangeNotifier6object": [
+      "address", "address"
+    ],
+    "ritual_set_33QWebChannelPropertyChangeNotifier6object": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QWebChannelPropertyChangeNotifier13propertyIndex": [
+      "int", "address"
+    ],
+    "ritual_set_33QWebChannelPropertyChangeNotifier13propertyIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

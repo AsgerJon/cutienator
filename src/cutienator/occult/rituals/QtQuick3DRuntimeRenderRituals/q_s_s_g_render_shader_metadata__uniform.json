@@ -8,6 +8,40 @@
     "ritual_ZN24QSSGRenderShaderMetadata7Uniform19conditionFromStringERK7QString": [
       "int", "text"
     ],
-    "ritual_ZN24QSSGRenderShaderMetadata7UniformD1Ev": ["nothing", "address"]
+    "ritual_ZN24QSSGRenderShaderMetadata7UniformD1Ev": ["nothing", "address"],
+    "ritual_ZN24QSSGRenderShaderMetadata7UniformC1Ev": ["address"],
+    "ritual_ZN24QSSGRenderShaderMetadata7UniformC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata7Uniform4type": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata7Uniform4type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata7Uniform9condition": [
+      "int", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata7Uniform9condition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata7Uniform4name": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata7Uniform4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata7Uniform13conditionName": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata7Uniform13conditionName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata7Uniform9multiview": [
+      "bool", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata7Uniform9multiview": [
+      "nothing", "address", "bool"
+    ]
   }
 }

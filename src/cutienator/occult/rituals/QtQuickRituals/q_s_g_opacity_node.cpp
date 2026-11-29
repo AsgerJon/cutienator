@@ -113,3 +113,35 @@ bool ritual_own_ZNK14QSGOpacityNode16isSubtreeBlockedEv(
     const QSGOpacityNode *self) {
   return self->QSGOpacityNode::isSubtreeBlocked();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QSGOpacityNode::m_opacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QSGOpacityNode9m_opacity(QSGOpacityNode *self) {
+  return self->m_opacity;
+}
+
+//  writes the data member qreal QSGOpacityNode::m_opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSGOpacityNode9m_opacity(
+    QSGOpacityNode *self,
+    qreal value) {
+  self->m_opacity = value;
+}
+
+//  reads the data member qreal QSGOpacityNode::m_combined_opacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QSGOpacityNode18m_combined_opacity(QSGOpacityNode *self) {
+  return self->m_combined_opacity;
+}
+
+//  writes the data member qreal QSGOpacityNode::m_combined_opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSGOpacityNode18m_combined_opacity(
+    QSGOpacityNode *self,
+    qreal value) {
+  self->m_combined_opacity = value;
+}

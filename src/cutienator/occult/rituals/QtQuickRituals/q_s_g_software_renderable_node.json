@@ -70,6 +70,62 @@
     "ritual_list_at_QSGSoftwareRenderableNode_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QSGSoftwareRenderableNode_ptr": ["nothing", "address"]
+    "ritual_list_drop_QSGSoftwareRenderableNode_ptr": ["nothing", "address"],
+    "ritual_ZN25QSGSoftwareRenderableNodeC1ERKS_": ["address", "address"],
+    "ritual_get_25QSGSoftwareRenderableNode10m_nodeType": ["int", "address"],
+    "ritual_get_25QSGSoftwareRenderableNode10m_isOpaque": ["bool", "address"],
+    "ritual_set_25QSGSoftwareRenderableNode10m_isOpaque": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode9m_isDirty": ["bool", "address"],
+    "ritual_set_25QSGSoftwareRenderableNode9m_isDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode13m_dirtyRegion": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode13m_dirtyRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode21m_previousDirtyRegion": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode21m_previousDirtyRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode11m_transform": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode11m_transform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode12m_clipRegion": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode12m_clipRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode15m_hasClipRegion": [
+      "bool", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode15m_hasClipRegion": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode9m_opacity": ["float", "address"],
+    "ritual_set_25QSGSoftwareRenderableNode9m_opacity": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode17m_boundingRectMin": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode17m_boundingRectMin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGSoftwareRenderableNode17m_boundingRectMax": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwareRenderableNode17m_boundingRectMax": [
+      "nothing", "address", "address"
+    ]
   }
 }

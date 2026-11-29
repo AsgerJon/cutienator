@@ -30,6 +30,26 @@
     ],
     "ritual_ZN9Qt3DLogic5Logic7Manager12setDeltaTimeEf": [
       "nothing", "address", "float"
+    ],
+    "ritual_get_9Qt3DLogic5Logic7Manager19m_logicComponentIds": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DLogic5Logic7Manager19m_logicComponentIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DLogic5Logic7Manager13m_logicAspect": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DLogic5Logic7Manager13m_logicAspect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DLogic5Logic7Manager10m_executor": ["address", "address"],
+    "ritual_set_9Qt3DLogic5Logic7Manager10m_executor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DLogic5Logic7Manager4m_dt": ["float", "address"],
+    "ritual_set_9Qt3DLogic5Logic7Manager4m_dt": [
+      "nothing", "address", "float"
     ]
   }
 }

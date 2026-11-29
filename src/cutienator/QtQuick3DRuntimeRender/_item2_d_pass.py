@@ -16,6 +16,9 @@ from typing import TYPE_CHECKING
 
 from . import QSSGRenderPass
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
 
 class Item2DPass(QSSGRenderPass):
   """
@@ -46,9 +49,9 @@ class Item2DPass(QSSGRenderPass):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QSSGRenderItem2DData.
+  4 of the 7 functions Qt declares: 3 leans on 'QSSGRenderItem2DData; 1 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file.
 
   What to expect
   --------------
@@ -61,6 +64,9 @@ class Item2DPass(QSSGRenderPass):
     is as in C++.
   - A function giving a Item2DPass back gives a copy the ritual made for
     Python, in a new cute Item2DPass.
+  - Each name of Qt's Item2DPass that has no cute function yet, '__init__',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +131,29 @@ class Item2DPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'Item2DPass::Item2DPass()': leans on
+      'QSSGRenderItem2DData::getModelViewProjection(QSSGRenderItem2D const&)
+      const', which Qt's source does not mark for use from outside Qt and has
+      no code for that could be taken.
+    - Qt's 'Item2DPass::Item2DPass(const Item2DPass &other)': leans on
+      'QSSGRenderItem2DData::getModelViewProjection(QSSGRenderItem2D const&)
+      const', which Qt's source does not mark for use from outside Qt and has
+      no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'Item2DPass.__init__' has no cute function yet. Qt's "
+        "'Item2DPass::Item2DPass()': leans on "
+        "'QSSGRenderItem2DData::getModelViewProjection(QSSGRenderItem2D "
+        "const&) const', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken. Qt's "
+        "'Item2DPass::Item2DPass(const Item2DPass &other)': leans on "
+        "'QSSGRenderItem2DData::getModelViewProjection(QSSGRenderItem2D "
+        "const&) const', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

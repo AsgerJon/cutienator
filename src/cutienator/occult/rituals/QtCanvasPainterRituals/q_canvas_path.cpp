@@ -497,3 +497,21 @@ const QCanvasPathPrivate *ritual_ZNK11QCanvasPath6d_funcEv(
     const QCanvasPath *self) {
   return self->d_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QCanvasPathPrivate * QCanvasPath::d_ptr
+extern "C" Q_DECL_EXPORT
+QCanvasPathPrivate *ritual_get_11QCanvasPath5d_ptr(QCanvasPath *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QCanvasPathPrivate * QCanvasPath::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QCanvasPath5d_ptr(
+    QCanvasPath *self,
+    QCanvasPathPrivate *value) {
+  self->d_ptr = value;
+}

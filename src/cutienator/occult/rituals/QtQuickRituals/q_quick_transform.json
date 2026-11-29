@@ -34,6 +34,11 @@
     ],
     "ritual_ZN15QQuickTransform6d_funcEv": ["address", "address"],
     "ritual_ZNK15QQuickTransform6d_funcEv": ["address", "address"],
-    "ritual_take_QQuickTransform": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickTransform": ["bool", "address", "chars", "address"],
+    "ritual_list_make_QQuickTransform_ptr": ["address"],
+    "ritual_list_add_QQuickTransform_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QQuickTransform_ptr": ["long long", "address"],
+    "ritual_list_at_QQuickTransform_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QQuickTransform_ptr": ["nothing", "address"]
   }
 }

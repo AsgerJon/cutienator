@@ -16,11 +16,14 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
 from . import Abstract3DRenderer, QAbstract3DAxis, QAbstract3DGraph
+from . import Surface3DController
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -61,23 +64,36 @@ class Surface3DRenderer(Abstract3DRenderer):
   -----------
 
   Every function of Qt's Surface3DRenderer that has a ritual and that Python
-  can call so far, 50 names in all: 'metaObject', 'tr', 'updateData',
+  can call so far, 52 names in all: 'metaObject', 'tr', 'updateData',
   'updateSeries', 'updateSurfaceTextures', 'createNewCache', 'cleanCache',
-  'updateSelectionMode', 'updateScene', 'updateSlicingActive',
-  'updateSelectedPoint', 'updateFlipHorizontalGrid', 'clickedPosition',
-  'resetClickedStatus', 'convertPositionToTranslation', 'updateAxisLabels',
-  'updateAxisTitleVisibility', 'updateMargin', 'render', 'contextCleanup',
-  'initializeOpenGL', 'fixCameraTarget', 'getVisibleItemBounds',
-  'flatShadingSupportedChanged', 'checkFlatSupport', 'updateObjects',
-  'updateSliceDataModel', 'mapCoordsToSampleSpace', 'updateSliceObject',
-  'updateShadowQuality', 'updateTextures', 'initShaders',
-  'loadBackgroundMesh', 'drawSlicedScene', 'drawScene', 'drawLabels',
-  'calculateSceneScalingFactors', 'initBackgroundShaders',
+  'updateSelectionMode', 'updateRows', 'updateItems', 'updateScene',
+  'updateSlicingActive', 'updateSelectedPoint', 'updateFlipHorizontalGrid',
+  'clickedPosition', 'resetClickedStatus', 'convertPositionToTranslation',
+  'updateAxisLabels', 'updateAxisTitleVisibility', 'updateMargin', 'render',
+  'contextCleanup', 'initializeOpenGL', 'fixCameraTarget',
+  'getVisibleItemBounds', 'flatShadingSupportedChanged', 'checkFlatSupport',
+  'updateObjects', 'updateSliceDataModel', 'mapCoordsToSampleSpace',
+  'updateSliceObject', 'updateShadowQuality', 'updateTextures',
+  'initShaders', 'loadBackgroundMesh', 'drawSlicedScene', 'drawScene',
+  'drawLabels', 'calculateSceneScalingFactors', 'initBackgroundShaders',
   'initSelectionShaders', 'initSurfaceShaders', 'initSelectionBuffer',
   'initDepthShader', 'updateSelectionTextures', 'createSelectionTexture',
   'idToRGBA', 'fillIdCorner', 'surfacePointSelected', 'updateSelectionPoint',
   'selectionIdToSurfacePoint', 'updateDepthBuffer'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's Surface3DRenderer that Python can read are
+  attributes, 30 in all: 'm_cachedIsSlicingActivated', 'm_depthShader',
+  'm_backgroundShader', 'm_surfaceFlatShader', 'm_surfaceSmoothShader',
+  'm_surfaceTexturedSmoothShader', 'm_surfaceTexturedFlatShader',
+  'm_surfaceGridShader', 'm_surfaceSliceFlatShader',
+  'm_surfaceSliceSmoothShader', 'm_selectionShader', 'm_heightNormalizer',
+  'm_scaleX', 'm_scaleY', 'm_scaleZ', 'm_depthFrameBuffer',
+  'm_selectionFrameBuffer', 'm_selectionDepthBuffer',
+  'm_selectionResultTexture', 'm_shadowQualityToShader', 'm_flatSupported',
+  'm_selectionActive', 'm_dummyRenderItem', 'm_shadowQualityMultiplier',
+  'm_selectedPoint', 'm_selectedSeries', 'm_clickedPosition',
+  'm_selectionTexturesDirty', 'm_noShadowTexture', 'm_flipHorizontalGrid';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +104,6 @@ class Surface3DRenderer(Abstract3DRenderer):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Surface3DRenderer::~Surface3DRenderer()': the destructor: Python
     never removes a C++ Surface3DRenderer.
-  - Qt's 'void Surface3DRenderer::updateRows(const
-    QList<Surface3DController::ChangeRow> &rows)': names
-    'QList<Surface3DController::ChangeRow>', which has no cute class yet.
-  - Qt's 'void Surface3DRenderer::updateItems(const
-    QList<Surface3DController::ChangeItem> &points)': names
-    'QList<Surface3DController::ChangeItem>', which has no cute class yet.
   - Qt's 'void Surface3DRenderer::findMatchingRow(float z, int &sample, int
     direction, QSurfaceDataArray &dataArray)': names 'QSurfaceDataArray',
     which has no cute class yet.
@@ -126,8 +136,8 @@ class Surface3DRenderer(Abstract3DRenderer):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Surface3DRenderer that has no cute function yet,
     '__init__', 'calculateSampleRect', 'findMatchingColumn',
-    'findMatchingRow', 'updateItems', 'updateRows', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'findMatchingRow', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,12 +205,410 @@ class Surface3DRenderer(Abstract3DRenderer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Surface3DRenderer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_cachedIsSlicingActivated = Field()
+  m_depthShader = Field()
+  m_backgroundShader = Field()
+  m_surfaceFlatShader = Field()
+  m_surfaceSmoothShader = Field()
+  m_surfaceTexturedSmoothShader = Field()
+  m_surfaceTexturedFlatShader = Field()
+  m_surfaceGridShader = Field()
+  m_surfaceSliceFlatShader = Field()
+  m_surfaceSliceSmoothShader = Field()
+  m_selectionShader = Field()
+  m_heightNormalizer = Field()
+  m_scaleX = Field()
+  m_scaleY = Field()
+  m_scaleZ = Field()
+  m_depthFrameBuffer = Field()
+  m_selectionFrameBuffer = Field()
+  m_selectionDepthBuffer = Field()
+  m_selectionResultTexture = Field()
+  m_shadowQualityToShader = Field()
+  m_flatSupported = Field()
+  m_selectionActive = Field()
+  m_dummyRenderItem = Field()
+  m_shadowQualityMultiplier = Field()
+  m_selectedPoint = Field()
+  m_selectedSeries = Field()
+  m_clickedPosition = Field()
+  m_selectionTexturesDirty = Field()
+  m_noShadowTexture = Field()
+  m_flipHorizontalGrid = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cachedIsSlicingActivated.GET
+  def _getM_cachedIsSlicingActivated(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Surface3DRenderer::m_cachedIsSlicingActivated'.
+    """
+    #  reads the data member bool
+    #      Surface3DRenderer::m_cachedIsSlicingActivated
+    return self.uglySide.call(
+        'ritual_get_17Surface3DRenderer26m_cachedIsSlicingActivated',
+    )
+
+  @m_depthShader.GET
+  def _getM_depthShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper * Surface3DRenderer::m_depthShader'.
+    """
+    #  reads the data member ShaderHelper * Surface3DRenderer::m_depthShader
+    address = self.uglySide.call(
+        'ritual_get_17Surface3DRenderer13m_depthShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_backgroundShader.GET
+  def _getM_backgroundShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_backgroundShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Surface3DRenderer::m_backgroundShader
+    address = self.uglySide.call(
+        'ritual_get_17Surface3DRenderer18m_backgroundShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_surfaceFlatShader.GET
+  def _getM_surfaceFlatShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_surfaceFlatShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Surface3DRenderer::m_surfaceFlatShader
+    address = self.uglySide.call(
+        'ritual_get_17Surface3DRenderer19m_surfaceFlatShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_surfaceSmoothShader.GET
+  def _getM_surfaceSmoothShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_surfaceSmoothShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Surface3DRenderer::m_surfaceSmoothShader
+    address = self.uglySide.call(
+        'ritual_get_17Surface3DRenderer21m_surfaceSmoothShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_surfaceTexturedSmoothShader.GET
+  def _getM_surfaceTexturedSmoothShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_surfaceTexturedSmoothShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Surface3DRenderer::m_surfaceTexturedSmoothShader
+    address = self.uglySide.call(
+        'ritual_get_17Surface3DRenderer29m_surfaceTexturedSmoothShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_surfaceTexturedFlatShader.GET
+  def _getM_surfaceTexturedFlatShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_surfaceTexturedFlatShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Surface3DRenderer::m_surfaceTexturedFlatShader
+    address = self.uglySide.call(
+        'ritual_get_17Surface3DRenderer27m_surfaceTexturedFlatShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_surfaceGridShader.GET
+  def _getM_surfaceGridShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_surfaceGridShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Surface3DRenderer::m_surfaceGridShader
+    address = self.uglySide.call(
+        'ritual_get_17Surface3DRenderer19m_surfaceGridShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_surfaceSliceFlatShader.GET
+  def _getM_surfaceSliceFlatShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_surfaceSliceFlatShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Surface3DRenderer::m_surfaceSliceFlatShader
+    address = self.uglySide.call(
+        'ritual_get_17Surface3DRenderer24m_surfaceSliceFlatShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_surfaceSliceSmoothShader.GET
+  def _getM_surfaceSliceSmoothShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_surfaceSliceSmoothShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Surface3DRenderer::m_surfaceSliceSmoothShader
+    address = self.uglySide.call(
+        'ritual_get_17Surface3DRenderer26m_surfaceSliceSmoothShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_selectionShader.GET
+  def _getM_selectionShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_selectionShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Surface3DRenderer::m_selectionShader
+    address = self.uglySide.call(
+        'ritual_get_17Surface3DRenderer17m_selectionShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_heightNormalizer.GET
+  def _getM_heightNormalizer(self) -> float:
+    """
+    Reads Qt's data member 'float Surface3DRenderer::m_heightNormalizer'.
+    """
+    #  reads the data member float Surface3DRenderer::m_heightNormalizer
+    return self.uglySide.call(
+        'ritual_get_17Surface3DRenderer18m_heightNormalizer',
+    )
+
+  @m_scaleX.GET
+  def _getM_scaleX(self) -> float:
+    """
+    Reads Qt's data member 'float Surface3DRenderer::m_scaleX'.
+    """
+    #  reads the data member float Surface3DRenderer::m_scaleX
+    return self.uglySide.call('ritual_get_17Surface3DRenderer8m_scaleX')
+
+  @m_scaleY.GET
+  def _getM_scaleY(self) -> float:
+    """
+    Reads Qt's data member 'float Surface3DRenderer::m_scaleY'.
+    """
+    #  reads the data member float Surface3DRenderer::m_scaleY
+    return self.uglySide.call('ritual_get_17Surface3DRenderer8m_scaleY')
+
+  @m_scaleZ.GET
+  def _getM_scaleZ(self) -> float:
+    """
+    Reads Qt's data member 'float Surface3DRenderer::m_scaleZ'.
+    """
+    #  reads the data member float Surface3DRenderer::m_scaleZ
+    return self.uglySide.call('ritual_get_17Surface3DRenderer8m_scaleZ')
+
+  @m_depthFrameBuffer.GET
+  def _getM_depthFrameBuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint Surface3DRenderer::m_depthFrameBuffer'.
+    """
+    #  reads the data member GLuint Surface3DRenderer::m_depthFrameBuffer
+    return self.uglySide.call(
+        'ritual_get_17Surface3DRenderer18m_depthFrameBuffer',
+    )
+
+  @m_selectionFrameBuffer.GET
+  def _getM_selectionFrameBuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint
+    Surface3DRenderer::m_selectionFrameBuffer'.
+    """
+    #  reads the data member GLuint Surface3DRenderer::m_selectionFrameBuffer
+    return self.uglySide.call(
+        'ritual_get_17Surface3DRenderer22m_selectionFrameBuffer',
+    )
+
+  @m_selectionDepthBuffer.GET
+  def _getM_selectionDepthBuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint
+    Surface3DRenderer::m_selectionDepthBuffer'.
+    """
+    #  reads the data member GLuint Surface3DRenderer::m_selectionDepthBuffer
+    return self.uglySide.call(
+        'ritual_get_17Surface3DRenderer22m_selectionDepthBuffer',
+    )
+
+  @m_selectionResultTexture.GET
+  def _getM_selectionResultTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint
+    Surface3DRenderer::m_selectionResultTexture'.
+    """
+    #  reads the data member GLuint
+    #      Surface3DRenderer::m_selectionResultTexture
+    return self.uglySide.call(
+        'ritual_get_17Surface3DRenderer24m_selectionResultTexture',
+    )
+
+  @m_shadowQualityToShader.GET
+  def _getM_shadowQualityToShader(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat
+    Surface3DRenderer::m_shadowQualityToShader'.
+    """
+    #  reads the data member GLfloat
+    #      Surface3DRenderer::m_shadowQualityToShader
+    return self.uglySide.call(
+        'ritual_get_17Surface3DRenderer23m_shadowQualityToShader',
+    )
+
+  @m_flatSupported.GET
+  def _getM_flatSupported(self) -> bool:
+    """
+    Reads Qt's data member 'bool Surface3DRenderer::m_flatSupported'.
+    """
+    #  reads the data member bool Surface3DRenderer::m_flatSupported
+    return self.uglySide.call(
+        'ritual_get_17Surface3DRenderer15m_flatSupported',
+    )
+
+  @m_selectionActive.GET
+  def _getM_selectionActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool Surface3DRenderer::m_selectionActive'.
+    """
+    #  reads the data member bool Surface3DRenderer::m_selectionActive
+    return self.uglySide.call(
+        'ritual_get_17Surface3DRenderer17m_selectionActive',
+    )
+
+  @m_dummyRenderItem.GET
+  def _getM_dummyRenderItem(self) -> AbstractRenderItem:
+    """
+    Reads Qt's data member 'AbstractRenderItem
+    Surface3DRenderer::m_dummyRenderItem' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Surface3DRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member AbstractRenderItem
+    #      Surface3DRenderer::m_dummyRenderItem
+    address = self.uglySide.call(
+        'ritual_get_17Surface3DRenderer17m_dummyRenderItem',
+    )
+    from . import AbstractRenderItem
+    return AbstractRenderItem._cuteInside(address, self)
+
+  @m_shadowQualityMultiplier.GET
+  def _getM_shadowQualityMultiplier(self) -> int:
+    """
+    Reads Qt's data member 'GLint
+    Surface3DRenderer::m_shadowQualityMultiplier'.
+    """
+    #  reads the data member GLint
+    #      Surface3DRenderer::m_shadowQualityMultiplier
+    return self.uglySide.call(
+        'ritual_get_17Surface3DRenderer25m_shadowQualityMultiplier',
+    )
+
+  @m_selectedPoint.GET
+  def _getM_selectedPoint(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint Surface3DRenderer::m_selectedPoint' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Surface3DRenderer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint Surface3DRenderer::m_selectedPoint
+    address = self.uglySide.call(
+        'ritual_get_17Surface3DRenderer15m_selectedPoint',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_selectedSeries.GET
+  def _getM_selectedSeries(self) -> Optional[QSurface3DSeries]:
+    """
+    Reads Qt's data member 'QSurface3DSeries *
+    Surface3DRenderer::m_selectedSeries'.
+    """
+    #  reads the data member QSurface3DSeries *
+    #      Surface3DRenderer::m_selectedSeries
+    address = self.uglySide.call(
+        'ritual_get_17Surface3DRenderer16m_selectedSeries',
+    )
+    from . import QSurface3DSeries
+    return QSurface3DSeries._cuteAt(address)
+
+  @m_clickedPosition.GET
+  def _getM_clickedPosition(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint Surface3DRenderer::m_clickedPosition' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Surface3DRenderer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint Surface3DRenderer::m_clickedPosition
+    address = self.uglySide.call(
+        'ritual_get_17Surface3DRenderer17m_clickedPosition',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_selectionTexturesDirty.GET
+  def _getM_selectionTexturesDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Surface3DRenderer::m_selectionTexturesDirty'.
+    """
+    #  reads the data member bool Surface3DRenderer::m_selectionTexturesDirty
+    return self.uglySide.call(
+        'ritual_get_17Surface3DRenderer24m_selectionTexturesDirty',
+    )
+
+  @m_noShadowTexture.GET
+  def _getM_noShadowTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint Surface3DRenderer::m_noShadowTexture'.
+    """
+    #  reads the data member GLuint Surface3DRenderer::m_noShadowTexture
+    return self.uglySide.call(
+        'ritual_get_17Surface3DRenderer17m_noShadowTexture',
+    )
+
+  @m_flipHorizontalGrid.GET
+  def _getM_flipHorizontalGrid(self) -> bool:
+    """
+    Reads Qt's data member 'bool Surface3DRenderer::m_flipHorizontalGrid'.
+    """
+    #  reads the data member bool Surface3DRenderer::m_flipHorizontalGrid
+    return self.uglySide.call(
+        'ritual_get_17Surface3DRenderer20m_flipHorizontalGrid',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -245,6 +653,464 @@ class Surface3DRenderer(Abstract3DRenderer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cachedIsSlicingActivated.SET
+  def _setM_cachedIsSlicingActivated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Surface3DRenderer::m_cachedIsSlicingActivated'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_cachedIsSlicingActivated', value, bool)
+    #  writes the data member bool
+    #      Surface3DRenderer::m_cachedIsSlicingActivated
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer26m_cachedIsSlicingActivated', value,
+    )
+
+  @m_depthShader.SET
+  def _setM_depthShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_depthShader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException('m_depthShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper * Surface3DRenderer::m_depthShader
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer13m_depthShader',
+        self._addressOf(value),
+    )
+
+  @m_backgroundShader.SET
+  def _setM_backgroundShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_backgroundShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_backgroundShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Surface3DRenderer::m_backgroundShader
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer18m_backgroundShader',
+        self._addressOf(value),
+    )
+
+  @m_surfaceFlatShader.SET
+  def _setM_surfaceFlatShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_surfaceFlatShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_surfaceFlatShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Surface3DRenderer::m_surfaceFlatShader
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer19m_surfaceFlatShader',
+        self._addressOf(value),
+    )
+
+  @m_surfaceSmoothShader.SET
+  def _setM_surfaceSmoothShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_surfaceSmoothShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_surfaceSmoothShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Surface3DRenderer::m_surfaceSmoothShader
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer21m_surfaceSmoothShader',
+        self._addressOf(value),
+    )
+
+  @m_surfaceTexturedSmoothShader.SET
+  def _setM_surfaceTexturedSmoothShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_surfaceTexturedSmoothShader'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_surfaceTexturedSmoothShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Surface3DRenderer::m_surfaceTexturedSmoothShader
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer29m_surfaceTexturedSmoothShader',
+        self._addressOf(value),
+    )
+
+  @m_surfaceTexturedFlatShader.SET
+  def _setM_surfaceTexturedFlatShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_surfaceTexturedFlatShader'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_surfaceTexturedFlatShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Surface3DRenderer::m_surfaceTexturedFlatShader
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer27m_surfaceTexturedFlatShader',
+        self._addressOf(value),
+    )
+
+  @m_surfaceGridShader.SET
+  def _setM_surfaceGridShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_surfaceGridShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_surfaceGridShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Surface3DRenderer::m_surfaceGridShader
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer19m_surfaceGridShader',
+        self._addressOf(value),
+    )
+
+  @m_surfaceSliceFlatShader.SET
+  def _setM_surfaceSliceFlatShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_surfaceSliceFlatShader'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_surfaceSliceFlatShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Surface3DRenderer::m_surfaceSliceFlatShader
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer24m_surfaceSliceFlatShader',
+        self._addressOf(value),
+    )
+
+  @m_surfaceSliceSmoothShader.SET
+  def _setM_surfaceSliceSmoothShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_surfaceSliceSmoothShader'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_surfaceSliceSmoothShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Surface3DRenderer::m_surfaceSliceSmoothShader
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer26m_surfaceSliceSmoothShader',
+        self._addressOf(value),
+    )
+
+  @m_selectionShader.SET
+  def _setM_selectionShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Surface3DRenderer::m_selectionShader'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException('m_selectionShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Surface3DRenderer::m_selectionShader
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer17m_selectionShader',
+        self._addressOf(value),
+    )
+
+  @m_heightNormalizer.SET
+  def _setM_heightNormalizer(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Surface3DRenderer::m_heightNormalizer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_heightNormalizer', value, int, float)
+    #  writes the data member float Surface3DRenderer::m_heightNormalizer
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer18m_heightNormalizer', value,
+    )
+
+  @m_scaleX.SET
+  def _setM_scaleX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Surface3DRenderer::m_scaleX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleX', value, int, float)
+    #  writes the data member float Surface3DRenderer::m_scaleX
+    self.uglySide.call('ritual_set_17Surface3DRenderer8m_scaleX', value)
+
+  @m_scaleY.SET
+  def _setM_scaleY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Surface3DRenderer::m_scaleY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleY', value, int, float)
+    #  writes the data member float Surface3DRenderer::m_scaleY
+    self.uglySide.call('ritual_set_17Surface3DRenderer8m_scaleY', value)
+
+  @m_scaleZ.SET
+  def _setM_scaleZ(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Surface3DRenderer::m_scaleZ'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleZ', value, int, float)
+    #  writes the data member float Surface3DRenderer::m_scaleZ
+    self.uglySide.call('ritual_set_17Surface3DRenderer8m_scaleZ', value)
+
+  @m_depthFrameBuffer.SET
+  def _setM_depthFrameBuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint Surface3DRenderer::m_depthFrameBuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_depthFrameBuffer', value, int)
+    #  writes the data member GLuint Surface3DRenderer::m_depthFrameBuffer
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer18m_depthFrameBuffer', value,
+    )
+
+  @m_selectionFrameBuffer.SET
+  def _setM_selectionFrameBuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    Surface3DRenderer::m_selectionFrameBuffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionFrameBuffer', value, int)
+    #  writes the data member GLuint
+    #      Surface3DRenderer::m_selectionFrameBuffer
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer22m_selectionFrameBuffer', value,
+    )
+
+  @m_selectionDepthBuffer.SET
+  def _setM_selectionDepthBuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    Surface3DRenderer::m_selectionDepthBuffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionDepthBuffer', value, int)
+    #  writes the data member GLuint
+    #      Surface3DRenderer::m_selectionDepthBuffer
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer22m_selectionDepthBuffer', value,
+    )
+
+  @m_selectionResultTexture.SET
+  def _setM_selectionResultTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    Surface3DRenderer::m_selectionResultTexture'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionResultTexture', value, int)
+    #  writes the data member GLuint
+    #      Surface3DRenderer::m_selectionResultTexture
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer24m_selectionResultTexture', value,
+    )
+
+  @m_shadowQualityToShader.SET
+  def _setM_shadowQualityToShader(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat
+    Surface3DRenderer::m_shadowQualityToShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shadowQualityToShader', value, int, float)
+    #  writes the data member GLfloat
+    #      Surface3DRenderer::m_shadowQualityToShader
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer23m_shadowQualityToShader', value,
+    )
+
+  @m_flatSupported.SET
+  def _setM_flatSupported(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Surface3DRenderer::m_flatSupported'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_flatSupported', value, bool)
+    #  writes the data member bool Surface3DRenderer::m_flatSupported
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer15m_flatSupported', value,
+    )
+
+  @m_selectionActive.SET
+  def _setM_selectionActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Surface3DRenderer::m_selectionActive'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_selectionActive', value, bool)
+    #  writes the data member bool Surface3DRenderer::m_selectionActive
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer17m_selectionActive', value,
+    )
+
+  @m_dummyRenderItem.SET
+  def _setM_dummyRenderItem(self, value: AbstractRenderItem) -> None:
+    """
+    Writes Qt's data member 'AbstractRenderItem
+    Surface3DRenderer::m_dummyRenderItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import AbstractRenderItem
+    if not isinstance(value, AbstractRenderItem):
+      raise TypeException('m_dummyRenderItem', value, AbstractRenderItem)
+    #  writes the data member AbstractRenderItem
+    #      Surface3DRenderer::m_dummyRenderItem
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer17m_dummyRenderItem',
+        self._valueOf(value),
+    )
+
+  @m_shadowQualityMultiplier.SET
+  def _setM_shadowQualityMultiplier(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLint
+    Surface3DRenderer::m_shadowQualityMultiplier'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_shadowQualityMultiplier', value, int)
+    #  writes the data member GLint
+    #      Surface3DRenderer::m_shadowQualityMultiplier
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer25m_shadowQualityMultiplier', value,
+    )
+
+  @m_selectedPoint.SET
+  def _setM_selectedPoint(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint Surface3DRenderer::m_selectedPoint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_selectedPoint', value, QPoint)
+    #  writes the data member QPoint Surface3DRenderer::m_selectedPoint
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer15m_selectedPoint',
+        self._valueOf(value),
+    )
+
+  @m_selectedSeries.SET
+  def _setM_selectedSeries(self, value: QSurface3DSeries) -> None:
+    """
+    Writes Qt's data member 'QSurface3DSeries *
+    Surface3DRenderer::m_selectedSeries'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSurface3DSeries
+    if not isinstance(value, (QSurface3DSeries, NoneType)):
+      raise TypeException(
+          'm_selectedSeries', value, QSurface3DSeries, NoneType)
+    #  writes the data member QSurface3DSeries *
+    #      Surface3DRenderer::m_selectedSeries
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer16m_selectedSeries',
+        self._addressOf(value),
+    )
+
+  @m_clickedPosition.SET
+  def _setM_clickedPosition(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint Surface3DRenderer::m_clickedPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_clickedPosition', value, QPoint)
+    #  writes the data member QPoint Surface3DRenderer::m_clickedPosition
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer17m_clickedPosition',
+        self._valueOf(value),
+    )
+
+  @m_selectionTexturesDirty.SET
+  def _setM_selectionTexturesDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Surface3DRenderer::m_selectionTexturesDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_selectionTexturesDirty', value, bool)
+    #  writes the data member bool
+    #      Surface3DRenderer::m_selectionTexturesDirty
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer24m_selectionTexturesDirty', value,
+    )
+
+  @m_noShadowTexture.SET
+  def _setM_noShadowTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint Surface3DRenderer::m_noShadowTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_noShadowTexture', value, int)
+    #  writes the data member GLuint Surface3DRenderer::m_noShadowTexture
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer17m_noShadowTexture', value,
+    )
+
+  @m_flipHorizontalGrid.SET
+  def _setM_flipHorizontalGrid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Surface3DRenderer::m_flipHorizontalGrid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_flipHorizontalGrid', value, bool)
+    #  writes the data member bool Surface3DRenderer::m_flipHorizontalGrid
+    self.uglySide.call(
+        'ritual_set_17Surface3DRenderer20m_flipHorizontalGrid', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -451,6 +1317,57 @@ class Surface3DRenderer(Abstract3DRenderer):
           'ritual_own_ZN17Surface3DRenderer19updateSelectionModeE6QFlagsIN1'
           '6QAbstract3DGraph13SelectionFlagEE')
     self.uglySide.call(ritual, mode.value)
+
+  @overload(QList[Surface3DController.ChangeRow])
+  def updateRows(self, rows: QList[Surface3DController.ChangeRow]) -> None:
+    """
+    Calls Qt's 'void Surface3DRenderer::updateRows(const
+    QList<Surface3DController::ChangeRow> &rows)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/surface3drenderer.html#updateRows
+
+    Parameters
+    ----------
+
+    rows : QList[Surface3DController.ChangeRow]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Surface3DRenderer::updateRows(const
+    #      QList<Surface3DController::ChangeRow> &rows)
+    self.uglySide.call(
+        'ritual_ZN17Surface3DRenderer10updateRowsERK5QListIN19Surface3DCont'
+        'roller9ChangeRowEE',
+        self._valueOf(rows),
+    )
+
+  @overload(QList[Surface3DController.ChangeItem])
+  def updateItems(
+      self,
+      points: QList[Surface3DController.ChangeItem],
+  ) -> None:
+    """
+    Calls Qt's 'void Surface3DRenderer::updateItems(const
+    QList<Surface3DController::ChangeItem> &points)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/surface3drenderer.html#updateItems
+
+    Parameters
+    ----------
+
+    points : QList[Surface3DController.ChangeItem]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Surface3DRenderer::updateItems(const
+    #      QList<Surface3DController::ChangeItem> &points)
+    self.uglySide.call(
+        'ritual_ZN17Surface3DRenderer11updateItemsERK5QListIN19Surface3DCon'
+        'troller10ChangeItemEE',
+        self._valueOf(points),
+    )
 
   @overload(Q3DScene)
   @overload(NoneType)
@@ -1467,31 +2384,3 @@ class Surface3DRenderer(Abstract3DRenderer):
         "'void Surface3DRenderer::findMatchingRow(float z, int &sample, int "
         "direction, QSurfaceDataArray &dataArray)': names "
         "'QSurfaceDataArray', which has no cute class yet.")
-
-  @staticmethod
-  def updateItems(*__, **_) -> Never:
-    """
-    Qt's 'void Surface3DRenderer::updateItems(const
-    QList<Surface3DController::ChangeItem> &points)': names
-    'QList<Surface3DController::ChangeItem>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Surface3DRenderer.updateItems' has no cute function yet. Qt's "
-        "'void Surface3DRenderer::updateItems(const "
-        "QList<Surface3DController::ChangeItem> &points)': names "
-        "'QList<Surface3DController::ChangeItem>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def updateRows(*__, **_) -> Never:
-    """
-    Qt's 'void Surface3DRenderer::updateRows(const
-    QList<Surface3DController::ChangeRow> &rows)': names
-    'QList<Surface3DController::ChangeRow>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Surface3DRenderer.updateRows' has no cute function yet. Qt's "
-        "'void Surface3DRenderer::updateRows(const "
-        "QList<Surface3DController::ChangeRow> &rows)': names "
-        "'QList<Surface3DController::ChangeRow>', which has no cute class "
-        "yet.")

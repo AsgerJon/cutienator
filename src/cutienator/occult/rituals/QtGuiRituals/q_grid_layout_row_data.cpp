@@ -142,3 +142,97 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QGridLayoutRowDataD1Ev(QGridLayoutRowData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbitarray.h>
+#include <QtCore/qlist.h>
+
+//  QGridLayoutRowData::QGridLayoutRowData()
+extern "C" Q_DECL_EXPORT
+QGridLayoutRowData *ritual_ZN18QGridLayoutRowDataC1Ev() {
+  return new QGridLayoutRowData();
+}
+
+//  QGridLayoutRowData::QGridLayoutRowData(const QGridLayoutRowData &other)
+extern "C" Q_DECL_EXPORT
+QGridLayoutRowData *ritual_ZN18QGridLayoutRowDataC1ERKS_(
+    const QGridLayoutRowData *other) {
+  return new QGridLayoutRowData(*other);
+}
+
+//  reads the data member QBitArray QGridLayoutRowData::ignore
+extern "C" Q_DECL_EXPORT
+QBitArray *ritual_get_18QGridLayoutRowData6ignore(QGridLayoutRowData *self) {
+  return &self->ignore;
+}
+
+//  writes the data member QBitArray QGridLayoutRowData::ignore
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGridLayoutRowData6ignore(
+    QGridLayoutRowData *self,
+    const QBitArray *value) {
+  self->ignore = *value;
+}
+
+//  reads the data member QList<QGridLayoutBox> QGridLayoutRowData::boxes
+extern "C" Q_DECL_EXPORT
+QList<QGridLayoutBox> *ritual_get_18QGridLayoutRowData5boxes(
+    QGridLayoutRowData *self) {
+  return &self->boxes;
+}
+
+//  writes the data member QList<QGridLayoutBox> QGridLayoutRowData::boxes
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGridLayoutRowData5boxes(
+    QGridLayoutRowData *self,
+    const QList<QGridLayoutBox> *value) {
+  self->boxes = *value;
+}
+
+//  reads the data member QList<int> QGridLayoutRowData::stretches
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_18QGridLayoutRowData9stretches(
+    QGridLayoutRowData *self) {
+  return &self->stretches;
+}
+
+//  writes the data member QList<int> QGridLayoutRowData::stretches
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGridLayoutRowData9stretches(
+    QGridLayoutRowData *self,
+    const QList<int> *value) {
+  self->stretches = *value;
+}
+
+//  reads the data member QList<qreal> QGridLayoutRowData::spacings
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_18QGridLayoutRowData8spacings(
+    QGridLayoutRowData *self) {
+  return &self->spacings;
+}
+
+//  writes the data member QList<qreal> QGridLayoutRowData::spacings
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGridLayoutRowData8spacings(
+    QGridLayoutRowData *self,
+    const QList<double> *value) {
+  self->spacings = *value;
+}
+
+//  reads the data member bool QGridLayoutRowData::hasIgnoreFlag
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QGridLayoutRowData13hasIgnoreFlag(
+    QGridLayoutRowData *self) {
+  return self->hasIgnoreFlag;
+}
+
+//  writes the data member bool QGridLayoutRowData::hasIgnoreFlag
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGridLayoutRowData13hasIgnoreFlag(
+    QGridLayoutRowData *self,
+    bool value) {
+  self->hasIgnoreFlag = value;
+}

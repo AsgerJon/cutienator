@@ -48,3 +48,61 @@ void ritual_ZN17QQmlTypeNameCache6ResultD1Ev(
     QQmlTypeNameCache::Result *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlTypeNameCache::Result::Result(const QQmlTypeNameCache::Result &other)
+extern "C" Q_DECL_EXPORT
+QQmlTypeNameCache::Result *ritual_ZN17QQmlTypeNameCache6ResultC1ERKS0_(
+    const QQmlTypeNameCache::Result *other) {
+  return new QQmlTypeNameCache::Result(*other);
+}
+
+//  reads the data member QQmlType QQmlTypeNameCache::Result::type
+extern "C" Q_DECL_EXPORT
+QQmlType *ritual_get_17QQmlTypeNameCache6Result4type(
+    QQmlTypeNameCache::Result *self) {
+  return &self->type;
+}
+
+//  writes the data member QQmlType QQmlTypeNameCache::Result::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlTypeNameCache6Result4type(
+    QQmlTypeNameCache::Result *self,
+    const QQmlType *value) {
+  self->type = *value;
+}
+
+//  reads the data member const QQmlImportRef *
+//      QQmlTypeNameCache::Result::importNamespace
+extern "C" Q_DECL_EXPORT
+const QQmlImportRef *ritual_get_17QQmlTypeNameCache6Result15importNamespace(
+    QQmlTypeNameCache::Result *self) {
+  return self->importNamespace;
+}
+
+//  writes the data member const QQmlImportRef *
+//      QQmlTypeNameCache::Result::importNamespace
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlTypeNameCache6Result15importNamespace(
+    QQmlTypeNameCache::Result *self,
+    const QQmlImportRef *value) {
+  self->importNamespace = value;
+}
+
+//  reads the data member int QQmlTypeNameCache::Result::scriptIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQmlTypeNameCache6Result11scriptIndex(
+    QQmlTypeNameCache::Result *self) {
+  return self->scriptIndex;
+}
+
+//  writes the data member int QQmlTypeNameCache::Result::scriptIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlTypeNameCache6Result11scriptIndex(
+    QQmlTypeNameCache::Result *self,
+    int value) {
+  self->scriptIndex = value;
+}

@@ -43,6 +43,8 @@
     "ritual_ZNK3QV419MetaTypesStackFrame11callContextEv": [
       "address", "address"
     ],
-    "ritual_ZN3QV419MetaTypesStackFrameD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV419MetaTypesStackFrameD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV419MetaTypesStackFrameC1Ev": ["address"],
+    "ritual_ZN3QV419MetaTypesStackFrameC1ERKS0_": ["address", "address"]
   }
 }

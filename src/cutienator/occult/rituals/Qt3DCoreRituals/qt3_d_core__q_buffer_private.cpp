@@ -113,3 +113,71 @@ void ritual_own_ZN8Qt3DCore14QBufferPrivate6updateEv(
     Qt3DCore::QBufferPrivate *self) {
   self->Qt3DCore::QBufferPrivate::update();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray Qt3DCore::QBufferPrivate::m_data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_8Qt3DCore14QBufferPrivate6m_data(
+    Qt3DCore::QBufferPrivate *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QByteArray Qt3DCore::QBufferPrivate::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QBufferPrivate6m_data(
+    Qt3DCore::QBufferPrivate *self,
+    const QByteArray *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QBuffer::UsageType
+//      Qt3DCore::QBufferPrivate::m_usage
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBuffer::UsageType ritual_get_8Qt3DCore14QBufferPrivate7m_usage(
+    Qt3DCore::QBufferPrivate *self) {
+  return self->m_usage;
+}
+
+//  writes the data member QBuffer::UsageType
+//      Qt3DCore::QBufferPrivate::m_usage
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QBufferPrivate7m_usage(
+    Qt3DCore::QBufferPrivate *self,
+    Qt3DCore::QBuffer::UsageType value) {
+  self->m_usage = value;
+}
+
+//  reads the data member QBuffer::AccessType
+//      Qt3DCore::QBufferPrivate::m_access
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBuffer::AccessType ritual_get_8Qt3DCore14QBufferPrivate8m_access(
+    Qt3DCore::QBufferPrivate *self) {
+  return self->m_access;
+}
+
+//  writes the data member QBuffer::AccessType
+//      Qt3DCore::QBufferPrivate::m_access
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QBufferPrivate8m_access(
+    Qt3DCore::QBufferPrivate *self,
+    Qt3DCore::QBuffer::AccessType value) {
+  self->m_access = value;
+}
+
+//  reads the data member bool Qt3DCore::QBufferPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore14QBufferPrivate7m_dirty(
+    Qt3DCore::QBufferPrivate *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool Qt3DCore::QBufferPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QBufferPrivate7m_dirty(
+    Qt3DCore::QBufferPrivate *self,
+    bool value) {
+  self->m_dirty = value;
+}

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -29,6 +31,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QtBluezPeripheralApplication(QObject):
@@ -47,7 +53,10 @@ class QtBluezPeripheralApplication(QObject):
   'registrationNeeded', 'errorOccurred', 'registered',
   'remoteDeviceAccessEvent', 'characteristicValueUpdatedByRemote',
   'descriptorValueUpdatedByRemote'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QtBluezPeripheralApplication that Python can read are attributes, 4 in
+  all: 'm_objectPath', 'm_objectManager', 'm_gattManager',
+  'm_applicationRegistered'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,12 +132,78 @@ class QtBluezPeripheralApplication(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtBluezPeripheralApplication, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_objectPath = Field()
+  m_objectManager = Field()
+  m_gattManager = Field()
+  m_applicationRegistered = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_objectPath.GET
+  def _getM_objectPath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QtBluezPeripheralApplication::m_objectPath'.
+    """
+    #  reads the data member QString
+    #      QtBluezPeripheralApplication::m_objectPath
+    return self.uglySide.call(
+        'ritual_get_28QtBluezPeripheralApplication12m_objectPath',
+    )
+
+  @m_objectManager.GET
+  def _getM_objectManager(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerAdaptor]:
+    """
+    Reads Qt's data member
+    'QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerAdaptor *
+    QtBluezPeripheralApplication::m_objectManager'.
+    """
+    #  reads the data member
+    #      QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerAdaptor *
+    #      QtBluezPeripheralApplication::m_objectManager
+    address = self.uglySide.call(
+        'ritual_get_28QtBluezPeripheralApplication15m_objectManager',
+    )
+    return QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerAdaptor._cuteAt(address)
+
+  @m_gattManager.GET
+  def _getM_gattManager(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgBluezGattManager1Interface]:
+    """
+    Reads Qt's data member 'QtBluetoothPrivate::OrgBluezGattManager1Interface
+    * QtBluezPeripheralApplication::m_gattManager'.
+    """
+    #  reads the data member
+    #      QtBluetoothPrivate::OrgBluezGattManager1Interface *
+    #      QtBluezPeripheralApplication::m_gattManager
+    address = self.uglySide.call(
+        'ritual_get_28QtBluezPeripheralApplication13m_gattManager',
+    )
+    return QtBluetoothPrivate.OrgBluezGattManager1Interface._cuteAt(address)
+
+  @m_applicationRegistered.GET
+  def _getM_applicationRegistered(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QtBluezPeripheralApplication::m_applicationRegistered'.
+    """
+    #  reads the data member bool
+    #      QtBluezPeripheralApplication::m_applicationRegistered
+    return self.uglySide.call(
+        'ritual_get_28QtBluezPeripheralApplication23m_applicationRegistered',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -155,6 +230,81 @@ class QtBluezPeripheralApplication(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_objectPath.SET
+  def _setM_objectPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QtBluezPeripheralApplication::m_objectPath'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_objectPath', value, str)
+    #  writes the data member QString
+    #      QtBluezPeripheralApplication::m_objectPath
+    self.uglySide.call(
+        'ritual_set_28QtBluezPeripheralApplication12m_objectPath', value,
+    )
+
+  @m_objectManager.SET
+  def _setM_objectManager(
+      self,
+      value: QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerAdaptor,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerAdaptor *
+    QtBluezPeripheralApplication::m_objectManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerAdaptor, NoneType)):
+      raise TypeException(
+          'm_objectManager', value, QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerAdaptor, NoneType)
+    #  writes the data member
+    #      QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerAdaptor *
+    #      QtBluezPeripheralApplication::m_objectManager
+    self.uglySide.call(
+        'ritual_set_28QtBluezPeripheralApplication15m_objectManager',
+        self._addressOf(value),
+    )
+
+  @m_gattManager.SET
+  def _setM_gattManager(
+      self,
+      value: QtBluetoothPrivate.OrgBluezGattManager1Interface,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QtBluetoothPrivate::OrgBluezGattManager1Interface *
+    QtBluezPeripheralApplication::m_gattManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtBluetoothPrivate.OrgBluezGattManager1Interface, NoneType)):
+      raise TypeException(
+          'm_gattManager', value, QtBluetoothPrivate.OrgBluezGattManager1Interface, NoneType)
+    #  writes the data member
+    #      QtBluetoothPrivate::OrgBluezGattManager1Interface *
+    #      QtBluezPeripheralApplication::m_gattManager
+    self.uglySide.call(
+        'ritual_set_28QtBluezPeripheralApplication13m_gattManager',
+        self._addressOf(value),
+    )
+
+  @m_applicationRegistered.SET
+  def _setM_applicationRegistered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QtBluezPeripheralApplication::m_applicationRegistered'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_applicationRegistered', value, bool)
+    #  writes the data member bool
+    #      QtBluezPeripheralApplication::m_applicationRegistered
+    self.uglySide.call(
+        'ritual_set_28QtBluezPeripheralApplication23m_applicationRegistered',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

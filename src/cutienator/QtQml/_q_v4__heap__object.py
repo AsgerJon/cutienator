@@ -18,6 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,6 +56,12 @@ class Object(QV4.Heap.Base, QV4.Heap.ObjectData):
   - Qt's 'const VTable *QV4::Heap::Object::vtable() const': gives
     'QV4::VTable', which has no cute class yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 14 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -67,8 +74,8 @@ class Object(QV4.Heap.Base, QV4.Heap.ObjectData):
     is as in C++.
   - Python never removes the C++ QV4::Heap::Object.
   - Each name of Qt's QV4::Heap::Object that has no cute function yet,
-    'vtable', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    '__init__', 'vtable', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,6 +428,17 @@ class Object(QV4.Heap.Base, QV4.Heap.ObjectData):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::Object::Object()': the compiler refuses its ritual as it
+    would be written here: call to deleted function 'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.Object.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::Object::Object()': the compiler refuses its ritual as "
+        "it would be written here: call to deleted function 'operator new'.")
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -488,3 +506,16 @@ class Object(QV4.Heap.Base, QV4.Heap.ObjectData):
         "'QV4.Heap.Object.vtable' has no cute function yet. Qt's 'const "
         "VTable *QV4::Heap::Object::vtable() const': gives 'QV4::VTable', "
         "which has no cute class yet.")
+
+
+#  Qt's 'QList<QV4::Heap::Object *>': the list of QV4::Heap::Object, which
+#  'QList[Object]' gives. It is made here, so that there is one as soon as
+#  there can be a QV4::Heap::Object.
+QList.createKind(
+    Object, 'address',
+    make='ritual_list_make_QV4__Heap__Object_ptr',
+    add='ritual_list_add_QV4__Heap__Object_ptr',
+    size='ritual_list_size_QV4__Heap__Object_ptr',
+    at='ritual_list_at_QV4__Heap__Object_ptr',
+    drop='ritual_list_drop_QV4__Heap__Object_ptr',
+)

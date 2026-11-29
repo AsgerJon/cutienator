@@ -47,6 +47,7 @@
     ],
     "ritual_drop_QPlatformVideoSource__std_optional_int": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN20QPlatformVideoSourceC1Ev": ["address"]
   }
 }

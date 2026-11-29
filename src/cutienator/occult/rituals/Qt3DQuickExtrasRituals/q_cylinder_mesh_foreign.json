@@ -8,6 +8,8 @@
     "ritual_ZN20QCylinderMeshForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN20QCylinderMeshForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN20QCylinderMeshForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN20QCylinderMeshForeignC1Ev": ["address"],
+    "ritual_ZN20QCylinderMeshForeignC1ERKS_": ["address", "address"]
   }
 }

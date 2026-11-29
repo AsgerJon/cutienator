@@ -13,3 +13,66 @@ void ritual_ZN3QV44Heap19ArgumentsObjectDataD1Ev(
     QV4::Heap::ArgumentsObjectData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::ArgumentsObjectData::ArgumentsObjectData()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ArgumentsObjectData *ritual_ZN3QV44Heap19ArgumentsObjectDataC1Ev() {
+  return new QV4::Heap::ArgumentsObjectData();
+}
+
+//  QV4::Heap::ArgumentsObjectData::ArgumentsObjectData(const
+//      QV4::Heap::ArgumentsObjectData &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ArgumentsObjectData *ritual_ZN3QV44Heap19ArgumentsObjectDataC1ERKS1_(
+    const QV4::Heap::ArgumentsObjectData *other) {
+  return new QV4::Heap::ArgumentsObjectData(*other);
+}
+
+//  reads the data member bool QV4::Heap::ArgumentsObjectData::fullyCreated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV44Heap19ArgumentsObjectData12fullyCreated(
+    QV4::Heap::ArgumentsObjectData *self) {
+  return self->fullyCreated;
+}
+
+//  writes the data member bool QV4::Heap::ArgumentsObjectData::fullyCreated
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap19ArgumentsObjectData12fullyCreated(
+    QV4::Heap::ArgumentsObjectData *self,
+    bool value) {
+  self->fullyCreated = value;
+}
+
+//  reads the data member uint QV4::Heap::ArgumentsObjectData::argCount
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV44Heap19ArgumentsObjectData8argCount(
+    QV4::Heap::ArgumentsObjectData *self) {
+  return self->argCount;
+}
+
+//  writes the data member uint QV4::Heap::ArgumentsObjectData::argCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap19ArgumentsObjectData8argCount(
+    QV4::Heap::ArgumentsObjectData *self,
+    uint value) {
+  self->argCount = value;
+}
+
+//  reads the data member quint64 QV4::Heap::ArgumentsObjectData::mapped
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_3QV44Heap19ArgumentsObjectData6mapped(
+    QV4::Heap::ArgumentsObjectData *self) {
+  return self->mapped;
+}
+
+//  writes the data member quint64 QV4::Heap::ArgumentsObjectData::mapped
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap19ArgumentsObjectData6mapped(
+    QV4::Heap::ArgumentsObjectData *self,
+    quint64 value) {
+  self->mapped = value;
+}

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -40,7 +41,7 @@ class QEglImageFunctions(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtMultimediaPrivate::QEglImageFunctions that has a
   ritual and that Python can call so far, 2 names in all: 'instance',
-  'isValid'. It can be made from Python, in 1 way; see '__init__'.
+  'isValid'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,6 +54,9 @@ class QEglImageFunctions(CuteMixin, metaclass=MetaCute):
     the destructor: Python removes its C++
     QtMultimediaPrivate::QEglImageFunctions by it, and has no other use for
     it.
+  - Qt's 'reads the data member PFNGLEGLIMAGETARGETTEXTURE2DOESPROC
+    QtMultimediaPrivate::QEglImageFunctions::m_glEGLImageTargetTexture2DOES':
+    gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -151,6 +155,18 @@ class QEglImageFunctions(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QEglImageFunctions:
+    """
+    Gives a new QtMultimediaPrivate::QEglImageFunctions made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::QEglImageFunctions of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QEglImageFunctions(self)
+
+  def __deepcopy__(self, memo: dict) -> QEglImageFunctions:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::QEglImageFunctions whole."""
+    return QEglImageFunctions(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,6 +184,31 @@ class QEglImageFunctions(CuteMixin, metaclass=MetaCute):
     #  QtMultimediaPrivate::QEglImageFunctions::QEglImageFunctions()
     self._noteCreation(QEglImageFunctions, lambda: Rituals.call(
         'ritual_ZN19QtMultimediaPrivate18QEglImageFunctionsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QEglImageFunctions) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QEglImageFunctions::QEglImageFunctions(const
+    QtMultimediaPrivate::QEglImageFunctions &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qeglimagefunctions.html
+
+    Parameters
+    ----------
+
+    other : QEglImageFunctions
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::QEglImageFunctions, which stays Python's own.
+    """
+    #  QtMultimediaPrivate::QEglImageFunctions::QEglImageFunctions(const
+    #      QtMultimediaPrivate::QEglImageFunctions &other)
+    self._noteCreation(QEglImageFunctions, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate18QEglImageFunctionsC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,10 @@ class QDesignerPropertyEditor(QDesignerPropertyEditorInterface):
   'removeDynamicProperty', 'editorOpened', 'editorClosed',
   'updatePropertySheet', 'reloadResourceProperties', 'slotPropertyChanged',
   'emitPropertyValueChanged'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  a function of another class that gives one back. The data members of Qt's
+  qdesigner_internal::QDesignerPropertyEditor that Python can read are
+  attributes, 1 in all: 'm_propertyChangedForwardingBlocked'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -181,12 +186,33 @@ class QDesignerPropertyEditor(QDesignerPropertyEditorInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::QDesignerPropertyEditor,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_propertyChangedForwardingBlocked = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_propertyChangedForwardingBlocked.GET
+  def _getM_propertyChangedForwardingBlocked(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::QDesignerPropertyEditor::m_propertyChangedForwardingBlocked'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::QDesignerPropertyEditor::
+    #      m_propertyChangedForwardingBlocked
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal23QDesignerPropertyEditor34m_proper'
+        'tyChangedForwardingBlocked',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -215,6 +241,24 @@ class QDesignerPropertyEditor(QDesignerPropertyEditorInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_propertyChangedForwardingBlocked.SET
+  def _setM_propertyChangedForwardingBlocked(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::QDesignerPropertyEditor::m_propertyChangedForwardingBlocked'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_propertyChangedForwardingBlocked', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::QDesignerPropertyEditor::
+    #      m_propertyChangedForwardingBlocked
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal23QDesignerPropertyEditor34m_proper'
+        'tyChangedForwardingBlocked',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1115,3 +1115,41 @@ bool ritual_take_qdesigner_internal_PlainTextEditorDialog(
     void *call) {
   return static_cast<Cuteqdesigner_internal_PlainTextEditorDialog *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPlainTextEdit *
+//      qdesigner_internal::PlainTextEditorDialog::m_editor
+extern "C" Q_DECL_EXPORT
+QPlainTextEdit *ritual_get_18qdesigner_internal21PlainTextEditorDialog8m_editor(
+    qdesigner_internal::PlainTextEditorDialog *self) {
+  return self->m_editor;
+}
+
+//  writes the data member QPlainTextEdit *
+//      qdesigner_internal::PlainTextEditorDialog::m_editor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21PlainTextEditorDialog8m_editor(
+    qdesigner_internal::PlainTextEditorDialog *self,
+    QPlainTextEdit *value) {
+  self->m_editor = value;
+}
+
+//  reads the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::PlainTextEditorDialog::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal21PlainTextEditorDialog6m_core(
+    qdesigner_internal::PlainTextEditorDialog *self) {
+  return self->m_core;
+}
+
+//  writes the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::PlainTextEditorDialog::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21PlainTextEditorDialog6m_core(
+    qdesigner_internal::PlainTextEditorDialog *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = value;
+}

@@ -71,3 +71,357 @@ void ritual_ZN26QScrollerPropertiesPrivateD1Ev(
 }
 
 #endif  // QT_CONFIG(scroller)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(scroller)
+#include <QtCore/qeasingcurve.h>
+
+//  QScrollerPropertiesPrivate::QScrollerPropertiesPrivate()
+extern "C" Q_DECL_EXPORT
+QScrollerPropertiesPrivate *ritual_ZN26QScrollerPropertiesPrivateC1Ev() {
+  return new QScrollerPropertiesPrivate();
+}
+
+//  QScrollerPropertiesPrivate::QScrollerPropertiesPrivate(const
+//      QScrollerPropertiesPrivate &other)
+extern "C" Q_DECL_EXPORT
+QScrollerPropertiesPrivate *ritual_ZN26QScrollerPropertiesPrivateC1ERKS_(
+    const QScrollerPropertiesPrivate *other) {
+  return new QScrollerPropertiesPrivate(*other);
+}
+
+//  reads the data member qreal
+//      QScrollerPropertiesPrivate::mousePressEventDelay
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate20mousePressEventDelay(
+    QScrollerPropertiesPrivate *self) {
+  return self->mousePressEventDelay;
+}
+
+//  writes the data member qreal
+//      QScrollerPropertiesPrivate::mousePressEventDelay
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate20mousePressEventDelay(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->mousePressEventDelay = value;
+}
+
+//  reads the data member qreal QScrollerPropertiesPrivate::dragStartDistance
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate17dragStartDistance(
+    QScrollerPropertiesPrivate *self) {
+  return self->dragStartDistance;
+}
+
+//  writes the data member qreal
+//      QScrollerPropertiesPrivate::dragStartDistance
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate17dragStartDistance(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->dragStartDistance = value;
+}
+
+//  reads the data member qreal
+//      QScrollerPropertiesPrivate::dragVelocitySmoothingFactor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate27dragVelocitySmoothingFactor(
+    QScrollerPropertiesPrivate *self) {
+  return self->dragVelocitySmoothingFactor;
+}
+
+//  writes the data member qreal
+//      QScrollerPropertiesPrivate::dragVelocitySmoothingFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate27dragVelocitySmoothingFactor(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->dragVelocitySmoothingFactor = value;
+}
+
+//  reads the data member qreal QScrollerPropertiesPrivate::axisLockThreshold
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate17axisLockThreshold(
+    QScrollerPropertiesPrivate *self) {
+  return self->axisLockThreshold;
+}
+
+//  writes the data member qreal
+//      QScrollerPropertiesPrivate::axisLockThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate17axisLockThreshold(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->axisLockThreshold = value;
+}
+
+//  reads the data member QEasingCurve
+//      QScrollerPropertiesPrivate::scrollingCurve
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_26QScrollerPropertiesPrivate14scrollingCurve(
+    QScrollerPropertiesPrivate *self) {
+  return &self->scrollingCurve;
+}
+
+//  writes the data member QEasingCurve
+//      QScrollerPropertiesPrivate::scrollingCurve
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate14scrollingCurve(
+    QScrollerPropertiesPrivate *self,
+    const QEasingCurve *value) {
+  self->scrollingCurve = *value;
+}
+
+//  reads the data member qreal
+//      QScrollerPropertiesPrivate::decelerationFactor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate18decelerationFactor(
+    QScrollerPropertiesPrivate *self) {
+  return self->decelerationFactor;
+}
+
+//  writes the data member qreal
+//      QScrollerPropertiesPrivate::decelerationFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate18decelerationFactor(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->decelerationFactor = value;
+}
+
+//  reads the data member qreal QScrollerPropertiesPrivate::minimumVelocity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate15minimumVelocity(
+    QScrollerPropertiesPrivate *self) {
+  return self->minimumVelocity;
+}
+
+//  writes the data member qreal QScrollerPropertiesPrivate::minimumVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate15minimumVelocity(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->minimumVelocity = value;
+}
+
+//  reads the data member qreal QScrollerPropertiesPrivate::maximumVelocity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate15maximumVelocity(
+    QScrollerPropertiesPrivate *self) {
+  return self->maximumVelocity;
+}
+
+//  writes the data member qreal QScrollerPropertiesPrivate::maximumVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate15maximumVelocity(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->maximumVelocity = value;
+}
+
+//  reads the data member qreal
+//      QScrollerPropertiesPrivate::maximumClickThroughVelocity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate27maximumClickThroughVelocity(
+    QScrollerPropertiesPrivate *self) {
+  return self->maximumClickThroughVelocity;
+}
+
+//  writes the data member qreal
+//      QScrollerPropertiesPrivate::maximumClickThroughVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate27maximumClickThroughVelocity(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->maximumClickThroughVelocity = value;
+}
+
+//  reads the data member qreal
+//      QScrollerPropertiesPrivate::acceleratingFlickMaximumTime
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate28acceleratingFlickMaximumTime(
+    QScrollerPropertiesPrivate *self) {
+  return self->acceleratingFlickMaximumTime;
+}
+
+//  writes the data member qreal
+//      QScrollerPropertiesPrivate::acceleratingFlickMaximumTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate28acceleratingFlickMaximumTime(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->acceleratingFlickMaximumTime = value;
+}
+
+//  reads the data member qreal
+//      QScrollerPropertiesPrivate::acceleratingFlickSpeedupFactor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate30acceleratingFlickSpeedupFactor(
+    QScrollerPropertiesPrivate *self) {
+  return self->acceleratingFlickSpeedupFactor;
+}
+
+//  writes the data member qreal
+//      QScrollerPropertiesPrivate::acceleratingFlickSpeedupFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate30acceleratingFlickSpeedupFactor(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->acceleratingFlickSpeedupFactor = value;
+}
+
+//  reads the data member qreal QScrollerPropertiesPrivate::snapPositionRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate17snapPositionRatio(
+    QScrollerPropertiesPrivate *self) {
+  return self->snapPositionRatio;
+}
+
+//  writes the data member qreal
+//      QScrollerPropertiesPrivate::snapPositionRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate17snapPositionRatio(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->snapPositionRatio = value;
+}
+
+//  reads the data member qreal QScrollerPropertiesPrivate::snapTime
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate8snapTime(
+    QScrollerPropertiesPrivate *self) {
+  return self->snapTime;
+}
+
+//  writes the data member qreal QScrollerPropertiesPrivate::snapTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate8snapTime(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->snapTime = value;
+}
+
+//  reads the data member qreal
+//      QScrollerPropertiesPrivate::overshootDragResistanceFactor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate29overshootDragResistanceFactor(
+    QScrollerPropertiesPrivate *self) {
+  return self->overshootDragResistanceFactor;
+}
+
+//  writes the data member qreal
+//      QScrollerPropertiesPrivate::overshootDragResistanceFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate29overshootDragResistanceFactor(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->overshootDragResistanceFactor = value;
+}
+
+//  reads the data member qreal
+//      QScrollerPropertiesPrivate::overshootDragDistanceFactor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate27overshootDragDistanceFactor(
+    QScrollerPropertiesPrivate *self) {
+  return self->overshootDragDistanceFactor;
+}
+
+//  writes the data member qreal
+//      QScrollerPropertiesPrivate::overshootDragDistanceFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate27overshootDragDistanceFactor(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->overshootDragDistanceFactor = value;
+}
+
+//  reads the data member qreal
+//      QScrollerPropertiesPrivate::overshootScrollDistanceFactor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate29overshootScrollDistanceFactor(
+    QScrollerPropertiesPrivate *self) {
+  return self->overshootScrollDistanceFactor;
+}
+
+//  writes the data member qreal
+//      QScrollerPropertiesPrivate::overshootScrollDistanceFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate29overshootScrollDistanceFactor(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->overshootScrollDistanceFactor = value;
+}
+
+//  reads the data member qreal
+//      QScrollerPropertiesPrivate::overshootScrollTime
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QScrollerPropertiesPrivate19overshootScrollTime(
+    QScrollerPropertiesPrivate *self) {
+  return self->overshootScrollTime;
+}
+
+//  writes the data member qreal
+//      QScrollerPropertiesPrivate::overshootScrollTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate19overshootScrollTime(
+    QScrollerPropertiesPrivate *self,
+    qreal value) {
+  self->overshootScrollTime = value;
+}
+
+//  reads the data member QScrollerProperties::OvershootPolicy
+//      QScrollerPropertiesPrivate::hOvershootPolicy
+extern "C" Q_DECL_EXPORT
+QScrollerProperties::OvershootPolicy ritual_get_26QScrollerPropertiesPrivate16hOvershootPolicy(
+    QScrollerPropertiesPrivate *self) {
+  return self->hOvershootPolicy;
+}
+
+//  writes the data member QScrollerProperties::OvershootPolicy
+//      QScrollerPropertiesPrivate::hOvershootPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate16hOvershootPolicy(
+    QScrollerPropertiesPrivate *self,
+    QScrollerProperties::OvershootPolicy value) {
+  self->hOvershootPolicy = value;
+}
+
+//  reads the data member QScrollerProperties::OvershootPolicy
+//      QScrollerPropertiesPrivate::vOvershootPolicy
+extern "C" Q_DECL_EXPORT
+QScrollerProperties::OvershootPolicy ritual_get_26QScrollerPropertiesPrivate16vOvershootPolicy(
+    QScrollerPropertiesPrivate *self) {
+  return self->vOvershootPolicy;
+}
+
+//  writes the data member QScrollerProperties::OvershootPolicy
+//      QScrollerPropertiesPrivate::vOvershootPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate16vOvershootPolicy(
+    QScrollerPropertiesPrivate *self,
+    QScrollerProperties::OvershootPolicy value) {
+  self->vOvershootPolicy = value;
+}
+
+//  reads the data member QScrollerProperties::FrameRates
+//      QScrollerPropertiesPrivate::frameRate
+extern "C" Q_DECL_EXPORT
+QScrollerProperties::FrameRates ritual_get_26QScrollerPropertiesPrivate9frameRate(
+    QScrollerPropertiesPrivate *self) {
+  return self->frameRate;
+}
+
+//  writes the data member QScrollerProperties::FrameRates
+//      QScrollerPropertiesPrivate::frameRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QScrollerPropertiesPrivate9frameRate(
+    QScrollerPropertiesPrivate *self,
+    QScrollerProperties::FrameRates value) {
+  self->frameRate = value;
+}
+
+#endif  // QT_CONFIG(scroller)

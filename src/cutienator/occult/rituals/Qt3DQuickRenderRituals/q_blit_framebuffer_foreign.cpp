@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QBlitFramebufferForeignD1Ev(QBlitFramebufferForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBlitFramebufferForeign::QBlitFramebufferForeign()
+extern "C" Q_DECL_EXPORT
+QBlitFramebufferForeign *ritual_ZN23QBlitFramebufferForeignC1Ev() {
+  return new QBlitFramebufferForeign();
+}
+
+//  QBlitFramebufferForeign::QBlitFramebufferForeign(const
+//      QBlitFramebufferForeign &other)
+extern "C" Q_DECL_EXPORT
+QBlitFramebufferForeign *ritual_ZN23QBlitFramebufferForeignC1ERKS_(
+    const QBlitFramebufferForeign *other) {
+  return new QBlitFramebufferForeign(*other);
+}

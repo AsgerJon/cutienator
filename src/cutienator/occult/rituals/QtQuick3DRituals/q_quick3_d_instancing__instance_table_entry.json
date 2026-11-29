@@ -19,6 +19,40 @@
     ],
     "ritual_ZN18QQuick3DInstancing18InstanceTableEntryD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QQuick3DInstancing18InstanceTableEntryC1Ev": ["address"],
+    "ritual_ZN18QQuick3DInstancing18InstanceTableEntryC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QQuick3DInstancing18InstanceTableEntry4row0": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuick3DInstancing18InstanceTableEntry4row0": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuick3DInstancing18InstanceTableEntry4row1": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuick3DInstancing18InstanceTableEntry4row1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuick3DInstancing18InstanceTableEntry4row2": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuick3DInstancing18InstanceTableEntry4row2": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuick3DInstancing18InstanceTableEntry5color": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuick3DInstancing18InstanceTableEntry5color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuick3DInstancing18InstanceTableEntry12instanceData": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuick3DInstancing18InstanceTableEntry12instanceData": [
+      "nothing", "address", "address"
     ]
   }
 }

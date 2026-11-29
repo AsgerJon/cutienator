@@ -393,3 +393,28 @@ bool ritual_own_ZNK18QPulseAudioDevices14hasCallbackApiEv(
 }
 
 #endif  // QT_CONFIG(pulseaudio) && __has_include(<pulse/pulseaudio.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(pulseaudio)
+
+//  reads the data member QPulseAudioContextManager *
+//      QPulseAudioDevices::pulseEngine
+extern "C" Q_DECL_EXPORT
+QPulseAudioContextManager *ritual_get_18QPulseAudioDevices11pulseEngine(
+    QPulseAudioDevices *self) {
+  return self->pulseEngine;
+}
+
+//  writes the data member QPulseAudioContextManager *
+//      QPulseAudioDevices::pulseEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPulseAudioDevices11pulseEngine(
+    QPulseAudioDevices *self,
+    QPulseAudioContextManager *value) {
+  self->pulseEngine = value;
+}
+
+#endif  // QT_CONFIG(pulseaudio)

@@ -32,3 +32,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QMetaClassInfoD1Ev(QMetaClassInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMetaClassInfo::QMetaClassInfo(const QMetaClassInfo &other)
+extern "C" Q_DECL_EXPORT
+QMetaClassInfo *ritual_ZN14QMetaClassInfoC1ERKS_(
+    const QMetaClassInfo *other) {
+  return new QMetaClassInfo(*other);
+}
+
+//  reads the data member const QMetaObject * QMetaClassInfo::mobj
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_14QMetaClassInfo4mobj(QMetaClassInfo *self) {
+  return self->mobj;
+}
+
+//  writes the data member const QMetaObject * QMetaClassInfo::mobj
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QMetaClassInfo4mobj(
+    QMetaClassInfo *self,
+    const QMetaObject *value) {
+  self->mobj = value;
+}

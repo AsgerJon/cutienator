@@ -8,6 +8,62 @@
     "ritual_ZN24QQuickPaintedItemPrivateC1Ev": ["address"],
     "ritual_take_QQuickPaintedItemPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QQuickPaintedItemPrivate12contentsSize": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickPaintedItemPrivate12contentsSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickPaintedItemPrivate13contentsScale": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickPaintedItemPrivate13contentsScale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickPaintedItemPrivate9fillColor": ["address", "address"],
+    "ritual_set_24QQuickPaintedItemPrivate9fillColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickPaintedItemPrivate12renderTarget": ["int", "address"],
+    "ritual_set_24QQuickPaintedItemPrivate12renderTarget": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickPaintedItemPrivate16performanceHints": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuickPaintedItemPrivate16performanceHints": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickPaintedItemPrivate11textureSize": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickPaintedItemPrivate11textureSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickPaintedItemPrivate9dirtyRect": ["address", "address"],
+    "ritual_set_24QQuickPaintedItemPrivate9dirtyRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickPaintedItemPrivate14opaquePainting": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickPaintedItemPrivate14opaquePainting": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickPaintedItemPrivate6mipmap": ["bool", "address"],
+    "ritual_set_24QQuickPaintedItemPrivate6mipmap": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickPaintedItemPrivate15textureProvider": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickPaintedItemPrivate15textureProvider": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickPaintedItemPrivate4node": ["address", "address"],
+    "ritual_set_24QQuickPaintedItemPrivate4node": [
+      "nothing", "address", "address"
     ]
   }
 }

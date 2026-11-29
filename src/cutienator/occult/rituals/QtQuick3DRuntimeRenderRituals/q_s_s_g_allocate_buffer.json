@@ -14,6 +14,32 @@
     "ritual_ZNK18QSSGAllocateBuffer8addDebugER6QDebug": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN18QSSGAllocateBufferD1Ev": ["nothing", "address"]
+    "ritual_ZN18QSSGAllocateBufferD1Ev": ["nothing", "address"],
+    "ritual_get_18QSSGAllocateBuffer6m_name": ["address", "address"],
+    "ritual_set_18QSSGAllocateBuffer6m_name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGAllocateBuffer8m_format": ["address", "address"],
+    "ritual_set_18QSSGAllocateBuffer8m_format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGAllocateBuffer10m_filterOp": ["int", "address"],
+    "ritual_set_18QSSGAllocateBuffer10m_filterOp": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSSGAllocateBuffer12m_texCoordOp": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_18QSSGAllocateBuffer12m_texCoordOp": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18QSSGAllocateBuffer16m_sizeMultiplier": ["float", "address"],
+    "ritual_set_18QSSGAllocateBuffer16m_sizeMultiplier": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_18QSSGAllocateBuffer13m_bufferFlags": ["address", "address"],
+    "ritual_set_18QSSGAllocateBuffer13m_bufferFlags": [
+      "nothing", "address", "address"
+    ]
   }
 }

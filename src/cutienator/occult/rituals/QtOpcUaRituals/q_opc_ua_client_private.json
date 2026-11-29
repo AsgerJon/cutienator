@@ -43,6 +43,60 @@
     ],
     "ritual_ZNK19QOpcUaClientPrivate16pkiConfigurationEv": [
       "address", "address"
+    ],
+    "ritual_get_19QOpcUaClientPrivate20m_connectionSettings": [
+      "address", "address"
+    ],
+    "ritual_set_19QOpcUaClientPrivate20m_connectionSettings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QOpcUaClientPrivate27m_authenticationInformation": [
+      "address", "address"
+    ],
+    "ritual_set_19QOpcUaClientPrivate27m_authenticationInformation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QOpcUaClientPrivate21m_applicationIdentity": [
+      "address", "address"
+    ],
+    "ritual_set_19QOpcUaClientPrivate21m_applicationIdentity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QOpcUaClientPrivate11m_pkiConfig": ["address", "address"],
+    "ritual_set_19QOpcUaClientPrivate11m_pkiConfig": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QOpcUaClientPrivate7m_state": ["int", "address"],
+    "ritual_set_19QOpcUaClientPrivate7m_state": ["nothing", "address", "int"],
+    "ritual_get_19QOpcUaClientPrivate7m_error": ["int", "address"],
+    "ritual_set_19QOpcUaClientPrivate7m_error": ["nothing", "address", "int"],
+    "ritual_get_19QOpcUaClientPrivate10m_endpoint": ["address", "address"],
+    "ritual_set_19QOpcUaClientPrivate10m_endpoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QOpcUaClientPrivate32m_enableNamespaceArrayAutoupdate": [
+      "bool", "address"
+    ],
+    "ritual_set_19QOpcUaClientPrivate32m_enableNamespaceArrayAutoupdate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QOpcUaClientPrivate16m_namespaceArray": [
+      "address", "address"
+    ],
+    "ritual_set_19QOpcUaClientPrivate16m_namespaceArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QOpcUaClientPrivate33m_namespaceArrayAutoupdateEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_19QOpcUaClientPrivate33m_namespaceArrayAutoupdateEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QOpcUaClientPrivate30m_namespaceArrayUpdateInterval": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QOpcUaClientPrivate30m_namespaceArrayUpdateInterval": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSSGRenderInstanceTableEntry(CuteMixin, metaclass=MetaCute):
@@ -31,8 +37,11 @@ class QSSGRenderInstanceTableEntry(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGRenderInstanceTableEntry yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGRenderInstanceTableEntry yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGRenderInstanceTableEntry that Python can read are attributes, 5 in all:
+  'row0', 'row1', 'row2', 'color', 'instanceData'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +86,16 @@ class QSSGRenderInstanceTableEntry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderInstanceTableEntry, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  row0 = Field()
+  row1 = Field()
+  row2 = Field()
+  color = Field()
+  instanceData = Field()
 
   #  Virtual Variables
 
@@ -84,9 +103,163 @@ class QSSGRenderInstanceTableEntry(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @row0.GET
+  def _getRow0(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D QSSGRenderInstanceTableEntry::row0' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRenderInstanceTableEntry. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVector4D QSSGRenderInstanceTableEntry::row0
+    address = self.uglySide.call(
+        'ritual_get_28QSSGRenderInstanceTableEntry4row0',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @row1.GET
+  def _getRow1(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D QSSGRenderInstanceTableEntry::row1' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRenderInstanceTableEntry. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVector4D QSSGRenderInstanceTableEntry::row1
+    address = self.uglySide.call(
+        'ritual_get_28QSSGRenderInstanceTableEntry4row1',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @row2.GET
+  def _getRow2(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D QSSGRenderInstanceTableEntry::row2' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRenderInstanceTableEntry. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVector4D QSSGRenderInstanceTableEntry::row2
+    address = self.uglySide.call(
+        'ritual_get_28QSSGRenderInstanceTableEntry4row2',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @color.GET
+  def _getColor(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D QSSGRenderInstanceTableEntry::color' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRenderInstanceTableEntry. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVector4D QSSGRenderInstanceTableEntry::color
+    address = self.uglySide.call(
+        'ritual_get_28QSSGRenderInstanceTableEntry5color',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @instanceData.GET
+  def _getInstanceData(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D
+    QSSGRenderInstanceTableEntry::instanceData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGRenderInstanceTableEntry. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector4D
+    #      QSSGRenderInstanceTableEntry::instanceData
+    address = self.uglySide.call(
+        'ritual_get_28QSSGRenderInstanceTableEntry12instanceData',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @row0.SET
+  def _setRow0(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D QSSGRenderInstanceTableEntry::row0'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('row0', value, QVector4D)
+    #  writes the data member QVector4D QSSGRenderInstanceTableEntry::row0
+    self.uglySide.call(
+        'ritual_set_28QSSGRenderInstanceTableEntry4row0',
+        self._valueOf(value),
+    )
+
+  @row1.SET
+  def _setRow1(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D QSSGRenderInstanceTableEntry::row1'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('row1', value, QVector4D)
+    #  writes the data member QVector4D QSSGRenderInstanceTableEntry::row1
+    self.uglySide.call(
+        'ritual_set_28QSSGRenderInstanceTableEntry4row1',
+        self._valueOf(value),
+    )
+
+  @row2.SET
+  def _setRow2(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D QSSGRenderInstanceTableEntry::row2'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('row2', value, QVector4D)
+    #  writes the data member QVector4D QSSGRenderInstanceTableEntry::row2
+    self.uglySide.call(
+        'ritual_set_28QSSGRenderInstanceTableEntry4row2',
+        self._valueOf(value),
+    )
+
+  @color.SET
+  def _setColor(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D QSSGRenderInstanceTableEntry::color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('color', value, QVector4D)
+    #  writes the data member QVector4D QSSGRenderInstanceTableEntry::color
+    self.uglySide.call(
+        'ritual_set_28QSSGRenderInstanceTableEntry5color',
+        self._valueOf(value),
+    )
+
+  @instanceData.SET
+  def _setInstanceData(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D
+    QSSGRenderInstanceTableEntry::instanceData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('instanceData', value, QVector4D)
+    #  writes the data member QVector4D
+    #      QSSGRenderInstanceTableEntry::instanceData
+    self.uglySide.call(
+        'ritual_set_28QSSGRenderInstanceTableEntry12instanceData',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,9 +269,60 @@ class QSSGRenderInstanceTableEntry(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRenderInstanceTableEntry:
+    """
+    Gives a new QSSGRenderInstanceTableEntry made by Qt's copy constructor: a
+    C++ QSSGRenderInstanceTableEntry of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSSGRenderInstanceTableEntry(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRenderInstanceTableEntry:
+    """As '__copy__': C++ copies a QSSGRenderInstanceTableEntry whole."""
+    return QSSGRenderInstanceTableEntry(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderInstanceTableEntry::QSSGRenderInstanceTableEntry()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderinstancetableentry.html
+    """
+    #  QSSGRenderInstanceTableEntry::QSSGRenderInstanceTableEntry()
+    self._noteCreation(QSSGRenderInstanceTableEntry, lambda: Rituals.call(
+        'ritual_ZN28QSSGRenderInstanceTableEntryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRenderInstanceTableEntry) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderInstanceTableEntry::QSSGRenderInstanceTableEntry(const
+    QSSGRenderInstanceTableEntry &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderinstancetableentry.html
+
+    Parameters
+    ----------
+
+    other : QSSGRenderInstanceTableEntry
+      Passed on as a value: Qt reads the C++ QSSGRenderInstanceTableEntry,
+      which stays Python's own.
+    """
+    #  QSSGRenderInstanceTableEntry::QSSGRenderInstanceTableEntry(const
+    #      QSSGRenderInstanceTableEntry &other)
+    self._noteCreation(QSSGRenderInstanceTableEntry, lambda: Rituals.call(
+        'ritual_ZN28QSSGRenderInstanceTableEntryC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

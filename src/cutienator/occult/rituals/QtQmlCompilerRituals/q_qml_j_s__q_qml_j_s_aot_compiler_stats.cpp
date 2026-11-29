@@ -64,3 +64,21 @@ void ritual_ZN6QQmlJS22QQmlJSAotCompilerStatsD1Ev(
     QQmlJS::QQmlJSAotCompilerStats *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJS::QQmlJSAotCompilerStats::QQmlJSAotCompilerStats()
+extern "C" Q_DECL_EXPORT
+QQmlJS::QQmlJSAotCompilerStats *ritual_ZN6QQmlJS22QQmlJSAotCompilerStatsC1Ev() {
+  return new QQmlJS::QQmlJSAotCompilerStats();
+}
+
+//  QQmlJS::QQmlJSAotCompilerStats::QQmlJSAotCompilerStats(const
+//      QQmlJS::QQmlJSAotCompilerStats &other)
+extern "C" Q_DECL_EXPORT
+QQmlJS::QQmlJSAotCompilerStats *ritual_ZN6QQmlJS22QQmlJSAotCompilerStatsC1ERKS0_(
+    const QQmlJS::QQmlJSAotCompilerStats *other) {
+  return new QQmlJS::QQmlJSAotCompilerStats(*other);
+}

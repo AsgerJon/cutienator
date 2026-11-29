@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -45,9 +46,8 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtROClientFactory that has a ritual and that Python
-  can call so far, 3 names in all: 'instance', 'create', 'isValid'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  can call so far, 3 names in all: 'instance', 'create', 'isValid'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +58,7 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 1 a template; 1 leans on 'TcpClientIo.
+  2 of the 7 functions Qt declares: 1 a template; 1 leans on 'TcpClientIo.
 
   What to expect
   --------------
@@ -73,8 +73,8 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
   - A function giving a QtROClientFactory back gives a copy the ritual made
     for Python, in a new cute QtROClientFactory.
   - Each name of Qt's QtROClientFactory that has no cute function yet,
-    '__init__', 'registerType', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'registerType', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,22 +136,43 @@ class QtROClientFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QtROClientFactory:
+    """
+    Gives a new QtROClientFactory made by Qt's copy constructor: a C++
+    QtROClientFactory of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QtROClientFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> QtROClientFactory:
+    """As '__copy__': C++ copies a QtROClientFactory whole."""
+    return QtROClientFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QtROClientFactory) -> None:
     """
-    Qt's 'QtROClientFactory::QtROClientFactory()': leans on
-    'TcpClientIo::staticMetaObject', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QtROClientFactory::QtROClientFactory(const QtROClientFactory &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtroclientfactory.html#QtROClientFactory
+
+    Parameters
+    ----------
+
+    other : QtROClientFactory
+      Passed on as a value: Qt reads the C++ QtROClientFactory, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QtROClientFactory.__init__' has no cute function yet. Qt's "
-        "'QtROClientFactory::QtROClientFactory()': leans on "
-        "'TcpClientIo::staticMetaObject', which Qt's source does not mark "
-        "for use from outside Qt and has no code for that could be taken.")
+    #  QtROClientFactory::QtROClientFactory(const QtROClientFactory &other)
+    self._noteCreation(QtROClientFactory, lambda: Rituals.call(
+        'ritual_ZN17QtROClientFactoryC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

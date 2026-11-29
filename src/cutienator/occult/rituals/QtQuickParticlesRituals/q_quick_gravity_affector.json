@@ -42,6 +42,26 @@
     ],
     "ritual_own_ZN21QQuickGravityAffector14affectParticleEP18QQuickParticleDatad": [
       "bool", "address", "address", "double"
+    ],
+    "ritual_get_21QQuickGravityAffector11m_magnitude": ["double", "address"],
+    "ritual_set_21QQuickGravityAffector11m_magnitude": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickGravityAffector7m_angle": ["double", "address"],
+    "ritual_set_21QQuickGravityAffector7m_angle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickGravityAffector12m_needRecalc": ["bool", "address"],
+    "ritual_set_21QQuickGravityAffector12m_needRecalc": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickGravityAffector4m_dx": ["double", "address"],
+    "ritual_set_21QQuickGravityAffector4m_dx": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickGravityAffector4m_dy": ["double", "address"],
+    "ritual_set_21QQuickGravityAffector4m_dy": [
+      "nothing", "address", "double"
     ]
   }
 }

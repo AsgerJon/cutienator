@@ -33,6 +33,29 @@
     "ritual_own_ZN20QTemporaryFileEngine11setFileNameERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_own_ZN20QTemporaryFileEngine5closeEv": ["bool", "address"]
+    "ritual_own_ZN20QTemporaryFileEngine5closeEv": ["bool", "address"],
+    "ritual_get_20QTemporaryFileEngine12templateName": ["text", "address"],
+    "ritual_get_20QTemporaryFileEngine8fileMode": ["unsigned int", "address"],
+    "ritual_set_20QTemporaryFileEngine8fileMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QTemporaryFileEngine5flags": ["int", "address"],
+    "ritual_set_20QTemporaryFileEngine5flags": ["nothing", "address", "int"],
+    "ritual_get_20QTemporaryFileEngine18filePathIsTemplate": [
+      "bool", "address"
+    ],
+    "ritual_set_20QTemporaryFileEngine18filePathIsTemplate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QTemporaryFileEngine19filePathWasTemplate": [
+      "bool", "address"
+    ],
+    "ritual_set_20QTemporaryFileEngine19filePathWasTemplate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QTemporaryFileEngine11unnamedFile": ["bool", "address"],
+    "ritual_set_20QTemporaryFileEngine11unnamedFile": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -47,3 +47,22 @@ void ritual_ZN38QPhysicsCommandSetMassAndInertiaMatrix7executeERK17QDynamicRigid
     physx::PxRigidBody *body) {
   self->execute(*rigidBody, *body);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QPhysicsCommandSetMassAndInertiaMatrix::mass
+extern "C" Q_DECL_EXPORT
+float ritual_get_38QPhysicsCommandSetMassAndInertiaMatrix4mass(
+    QPhysicsCommandSetMassAndInertiaMatrix *self) {
+  return self->mass;
+}
+
+//  writes the data member float QPhysicsCommandSetMassAndInertiaMatrix::mass
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QPhysicsCommandSetMassAndInertiaMatrix4mass(
+    QPhysicsCommandSetMassAndInertiaMatrix *self,
+    float value) {
+  self->mass = value;
+}

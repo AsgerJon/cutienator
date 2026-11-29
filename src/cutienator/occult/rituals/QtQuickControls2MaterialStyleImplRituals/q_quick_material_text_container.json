@@ -110,6 +110,70 @@
     ],
     "ritual_own_ZN27QQuickMaterialTextContainer17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_27QQuickMaterialTextContainer11m_fillColor": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickMaterialTextContainer11m_fillColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickMaterialTextContainer14m_outlineColor": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickMaterialTextContainer14m_outlineColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickMaterialTextContainer21m_focusedOutlineColor": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickMaterialTextContainer21m_focusedOutlineColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickMaterialTextContainer24m_focusAnimationProgress": [
+      "double", "address"
+    ],
+    "ritual_set_27QQuickMaterialTextContainer24m_focusAnimationProgress": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_27QQuickMaterialTextContainer22m_placeholderTextWidth": [
+      "double", "address"
+    ],
+    "ritual_set_27QQuickMaterialTextContainer22m_placeholderTextWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_27QQuickMaterialTextContainer8m_filled": ["bool", "address"],
+    "ritual_set_27QQuickMaterialTextContainer8m_filled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickMaterialTextContainer23m_controlHasActiveFocus": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickMaterialTextContainer23m_controlHasActiveFocus": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickMaterialTextContainer16m_controlHasText": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickMaterialTextContainer16m_controlHasText": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickMaterialTextContainer20m_placeholderHasText": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickMaterialTextContainer20m_placeholderHasText": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickMaterialTextContainer19m_horizontalPadding": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickMaterialTextContainer19m_horizontalPadding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickMaterialTextContainer23m_placeholderTextHAlign": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickMaterialTextContainer23m_placeholderTextHAlign": [
+      "nothing", "address", "int"
     ]
   }
 }

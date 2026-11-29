@@ -50,3 +50,81 @@ void *ritual_ZN6QQmlJS10MemoryPool15allocate_helperEm(
     size_t size) {
   return self->allocate_helper(size);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member int QQmlJS::MemoryPool::_allocatedBlocks
+extern "C" Q_DECL_EXPORT
+int ritual_get_6QQmlJS10MemoryPool16_allocatedBlocks(
+    QQmlJS::MemoryPool *self) {
+  return self->_allocatedBlocks;
+}
+
+//  writes the data member int QQmlJS::MemoryPool::_allocatedBlocks
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS10MemoryPool16_allocatedBlocks(
+    QQmlJS::MemoryPool *self,
+    int value) {
+  self->_allocatedBlocks = value;
+}
+
+//  reads the data member int QQmlJS::MemoryPool::_blockCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_6QQmlJS10MemoryPool11_blockCount(QQmlJS::MemoryPool *self) {
+  return self->_blockCount;
+}
+
+//  writes the data member int QQmlJS::MemoryPool::_blockCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS10MemoryPool11_blockCount(
+    QQmlJS::MemoryPool *self,
+    int value) {
+  self->_blockCount = value;
+}
+
+//  reads the data member char * QQmlJS::MemoryPool::_ptr
+extern "C" Q_DECL_EXPORT
+char *ritual_get_6QQmlJS10MemoryPool4_ptr(QQmlJS::MemoryPool *self) {
+  return self->_ptr;
+}
+
+//  writes the data member char * QQmlJS::MemoryPool::_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS10MemoryPool4_ptr(
+    QQmlJS::MemoryPool *self,
+    char *value) {
+  self->_ptr = value;
+}
+
+//  reads the data member char * QQmlJS::MemoryPool::_end
+extern "C" Q_DECL_EXPORT
+char *ritual_get_6QQmlJS10MemoryPool4_end(QQmlJS::MemoryPool *self) {
+  return self->_end;
+}
+
+//  writes the data member char * QQmlJS::MemoryPool::_end
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS10MemoryPool4_end(
+    QQmlJS::MemoryPool *self,
+    char *value) {
+  self->_end = value;
+}
+
+//  reads the data member QStringList QQmlJS::MemoryPool::strings
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_6QQmlJS10MemoryPool7strings(
+    QQmlJS::MemoryPool *self) {
+  return &self->strings;
+}
+
+//  writes the data member QStringList QQmlJS::MemoryPool::strings
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS10MemoryPool7strings(
+    QQmlJS::MemoryPool *self,
+    const QList<QString> *value) {
+  self->strings = *value;
+}

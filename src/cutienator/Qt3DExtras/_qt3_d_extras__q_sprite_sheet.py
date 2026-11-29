@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -39,9 +40,9 @@ class QSpriteSheet(Qt3DExtras.QAbstractSpriteSheet):
   -----------
 
   Every function of Qt's Qt3DExtras::QSpriteSheet that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'tr', 'addSprite',
-  'removeSprite', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'sprites',
+  'addSprite', 'removeSprite', 'setSprites', 'spritesChanged', 'd_func'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,13 +53,6 @@ class QSpriteSheet(Qt3DExtras.QAbstractSpriteSheet):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QSpriteSheet::~QSpriteSheet()': the destructor: Python
     never removes a C++ Qt3DExtras::QSpriteSheet.
-  - Qt's 'QList<QSpriteSheetItem *> Qt3DExtras::QSpriteSheet::sprites()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void Qt3DExtras::QSpriteSheet::setSprites(QList<QSpriteSheetItem *>
-    sprites)': takes a type Python has no way to hand over yet.
-  - Qt's 'void
-    Qt3DExtras::QSpriteSheet::spritesChanged(QList<QSpriteSheetItem *>
-    sprites)': takes a type Python has no way to hand over yet.
   - Qt's 'const QSpriteSheetPrivate *Qt3DExtras::QSpriteSheet::d_func()
     const': takes in Python what 'QSpriteSheetPrivate
     *Qt3DExtras::QSpriteSheet::d_func()' takes.
@@ -82,9 +76,6 @@ class QSpriteSheet(Qt3DExtras.QAbstractSpriteSheet):
   - Qt tells when it has removed the C++ Qt3DExtras::QSpriteSheet. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DExtras::QSpriteSheet that has no cute function yet,
-    'setSprites', 'sprites', 'spritesChanged', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,9 +173,54 @@ class QSpriteSheet(Qt3DExtras.QAbstractSpriteSheet):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def sprites(self) -> QList[Qt3DExtras.QSpriteSheetItem]:
+    """
+    Calls Qt's 'QList<QSpriteSheetItem *> Qt3DExtras::QSpriteSheet::sprites()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qspritesheet.html#sprites
+
+    Returns
+    -------
+
+    QList[Qt3DExtras.QSpriteSheetItem]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QSpriteSheetItem *> Qt3DExtras::QSpriteSheet::sprites() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DExtras12QSpriteSheet7spritesEv',
+    )
+    return QList[Qt3DExtras.QSpriteSheetItem]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[WAIT['Qt3DExtras.QSpriteSheetItem']])
+  def setSprites(self, sprites: QList[Qt3DExtras.QSpriteSheetItem]) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DExtras::QSpriteSheet::setSprites(QList<QSpriteSheetItem *> sprites)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qspritesheet.html#setSprites
+
+    Parameters
+    ----------
+
+    sprites : QList[Qt3DExtras.QSpriteSheetItem]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DExtras::QSpriteSheet::setSprites(QList<QSpriteSheetItem *>
+    #      sprites)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DExtras12QSpriteSheet10setSpritesE5QListIPNS_16QSpri'
+        'teSheetItemEE',
+        self._valueOf(sprites),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,6 +375,35 @@ class QSpriteSheet(Qt3DExtras.QAbstractSpriteSheet):
         self._addressOf(sprite),
     )
 
+  @overload(QList[WAIT['Qt3DExtras.QSpriteSheetItem']])
+  def spritesChanged(
+      self,
+      sprites: QList[Qt3DExtras.QSpriteSheetItem],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DExtras::QSpriteSheet::spritesChanged(QList<QSpriteSheetItem *>
+    sprites)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qspritesheet.html#spritesChanged
+
+    Parameters
+    ----------
+
+    sprites : QList[Qt3DExtras.QSpriteSheetItem]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DExtras::QSpriteSheet::spritesChanged(QList<QSpriteSheetItem
+    #      *> sprites)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DExtras12QSpriteSheet14spritesChangedE5QListIPNS_16Q'
+        'SpriteSheetItemEE',
+        self._valueOf(sprites),
+    )
+
   def d_func(self) -> Optional[Qt3DExtras.QSpriteSheetPrivate]:
     """
     Calls Qt's 'QSpriteSheetPrivate *Qt3DExtras::QSpriteSheet::d_func()'.
@@ -358,39 +423,3 @@ class QSpriteSheet(Qt3DExtras.QAbstractSpriteSheet):
         'ritual_ZN10Qt3DExtras12QSpriteSheet6d_funcEv',
     )
     return Qt3DExtras.QSpriteSheetPrivate._cuteAt(address)
-
-  @staticmethod
-  def setSprites(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DExtras::QSpriteSheet::setSprites(QList<QSpriteSheetItem *>
-    sprites)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.QSpriteSheet.setSprites' has no cute function yet. "
-        "Qt's 'void "
-        "Qt3DExtras::QSpriteSheet::setSprites(QList<QSpriteSheetItem *> "
-        "sprites)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def sprites(*__, **_) -> Never:
-    """
-    Qt's 'QList<QSpriteSheetItem *> Qt3DExtras::QSpriteSheet::sprites()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.QSpriteSheet.sprites' has no cute function yet. Qt's "
-        "'QList<QSpriteSheetItem *> Qt3DExtras::QSpriteSheet::sprites() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def spritesChanged(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DExtras::QSpriteSheet::spritesChanged(QList<QSpriteSheetItem *>
-    sprites)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.QSpriteSheet.spritesChanged' has no cute function yet. "
-        "Qt's 'void "
-        "Qt3DExtras::QSpriteSheet::spritesChanged(QList<QSpriteSheetItem *> "
-        "sprites)': takes a type Python has no way to hand over yet.")

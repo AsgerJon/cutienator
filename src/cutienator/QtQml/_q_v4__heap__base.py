@@ -22,7 +22,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -57,7 +57,8 @@ class Base(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 16 functions Qt declares: 1 forbidden.
+  2 of the 17 functions Qt declares: 1 forbidden; 1 the class keeps 'new' to
+  itself, so no ritual can make one.
 
   What to expect
   --------------
@@ -70,6 +71,9 @@ class Base(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::Base.
+  - Each name of Qt's QV4::Heap::Base that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +179,17 @@ class Base(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::Base::Base()': the class keeps 'new' to itself, so no
+    ritual can make one.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.Base.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::Base::Base()': the class keeps 'new' to itself, so no "
+        "ritual can make one.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

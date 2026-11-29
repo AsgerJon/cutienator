@@ -1065,3 +1065,158 @@ qreal ritual_own_ZNK22QQuickContainerPrivate16getContentHeightEv(
 }
 
 #endif  // QT_CONFIG(quicktemplates2_container)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quicktemplates2_container)
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  QQuickContainerPrivate::QQuickContainerPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickContainerPrivate *ritual_ZN22QQuickContainerPrivateC1Ev() {
+  return new CuteQQuickContainerPrivate();
+}
+
+//  reads the data member bool QQuickContainerPrivate::hasContentWidth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickContainerPrivate15hasContentWidth(
+    QQuickContainerPrivate *self) {
+  return self->hasContentWidth;
+}
+
+//  writes the data member bool QQuickContainerPrivate::hasContentWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContainerPrivate15hasContentWidth(
+    QQuickContainerPrivate *self,
+    bool value) {
+  self->hasContentWidth = value;
+}
+
+//  reads the data member bool QQuickContainerPrivate::hasContentHeight
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickContainerPrivate16hasContentHeight(
+    QQuickContainerPrivate *self) {
+  return self->hasContentHeight;
+}
+
+//  writes the data member bool QQuickContainerPrivate::hasContentHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContainerPrivate16hasContentHeight(
+    QQuickContainerPrivate *self,
+    bool value) {
+  self->hasContentHeight = value;
+}
+
+//  reads the data member qreal QQuickContainerPrivate::contentWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickContainerPrivate12contentWidth(
+    QQuickContainerPrivate *self) {
+  return self->contentWidth;
+}
+
+//  writes the data member qreal QQuickContainerPrivate::contentWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContainerPrivate12contentWidth(
+    QQuickContainerPrivate *self,
+    qreal value) {
+  self->contentWidth = value;
+}
+
+//  reads the data member qreal QQuickContainerPrivate::contentHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickContainerPrivate13contentHeight(
+    QQuickContainerPrivate *self) {
+  return self->contentHeight;
+}
+
+//  writes the data member qreal QQuickContainerPrivate::contentHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContainerPrivate13contentHeight(
+    QQuickContainerPrivate *self,
+    qreal value) {
+  self->contentHeight = value;
+}
+
+//  reads the data member QObjectList QQuickContainerPrivate::contentData
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_22QQuickContainerPrivate11contentData(
+    QQuickContainerPrivate *self) {
+  return &self->contentData;
+}
+
+//  writes the data member QObjectList QQuickContainerPrivate::contentData
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContainerPrivate11contentData(
+    QQuickContainerPrivate *self,
+    const QList<QObject *> *value) {
+  self->contentData = *value;
+}
+
+//  reads the data member QQmlObjectModel *
+//      QQuickContainerPrivate::contentModel
+extern "C" Q_DECL_EXPORT
+QQmlObjectModel *ritual_get_22QQuickContainerPrivate12contentModel(
+    QQuickContainerPrivate *self) {
+  return self->contentModel;
+}
+
+//  writes the data member QQmlObjectModel *
+//      QQuickContainerPrivate::contentModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContainerPrivate12contentModel(
+    QQuickContainerPrivate *self,
+    QQmlObjectModel *value) {
+  self->contentModel = value;
+}
+
+//  reads the data member qsizetype QQuickContainerPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_22QQuickContainerPrivate12currentIndex(
+    QQuickContainerPrivate *self) {
+  return self->currentIndex;
+}
+
+//  writes the data member qsizetype QQuickContainerPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContainerPrivate12currentIndex(
+    QQuickContainerPrivate *self,
+    qsizetype value) {
+  self->currentIndex = value;
+}
+
+//  reads the data member bool QQuickContainerPrivate::updatingCurrent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickContainerPrivate15updatingCurrent(
+    QQuickContainerPrivate *self) {
+  return self->updatingCurrent;
+}
+
+//  writes the data member bool QQuickContainerPrivate::updatingCurrent
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContainerPrivate15updatingCurrent(
+    QQuickContainerPrivate *self,
+    bool value) {
+  self->updatingCurrent = value;
+}
+
+//  reads the data member QQuickItemPrivate::ChangeTypes
+//      QQuickContainerPrivate::changeTypes
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickContainerPrivate11changeTypes(
+    QQuickContainerPrivate *self) {
+  return static_cast<int>(self->changeTypes.toInt());
+}
+
+//  writes the data member QQuickItemPrivate::ChangeTypes
+//      QQuickContainerPrivate::changeTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContainerPrivate11changeTypes(
+    QQuickContainerPrivate *self,
+    int value) {
+  self->changeTypes = QFlags<QQuickItemPrivate::ChangeType>::fromInt(value);
+}
+
+#endif  // QT_CONFIG(quicktemplates2_container)

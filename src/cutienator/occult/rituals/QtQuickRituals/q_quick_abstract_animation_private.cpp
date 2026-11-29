@@ -212,3 +212,187 @@ void ritual_own_ZN30QQuickAbstractAnimationPrivate17animationFinishedEP21QAbstra
     QAbstractAnimationJob *a0) {
   self->QQuickAbstractAnimationPrivate::animationFinished(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickAbstractAnimationPrivate::running
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickAbstractAnimationPrivate7running(
+    QQuickAbstractAnimationPrivate *self) {
+  return self->running;
+}
+
+//  writes the data member bool QQuickAbstractAnimationPrivate::running
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAbstractAnimationPrivate7running(
+    QQuickAbstractAnimationPrivate *self,
+    bool value) {
+  self->running = value;
+}
+
+//  reads the data member bool QQuickAbstractAnimationPrivate::paused
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickAbstractAnimationPrivate6paused(
+    QQuickAbstractAnimationPrivate *self) {
+  return self->paused;
+}
+
+//  writes the data member bool QQuickAbstractAnimationPrivate::paused
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAbstractAnimationPrivate6paused(
+    QQuickAbstractAnimationPrivate *self,
+    bool value) {
+  self->paused = value;
+}
+
+//  reads the data member bool QQuickAbstractAnimationPrivate::alwaysRunToEnd
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickAbstractAnimationPrivate14alwaysRunToEnd(
+    QQuickAbstractAnimationPrivate *self) {
+  return self->alwaysRunToEnd;
+}
+
+//  writes the data member bool
+//      QQuickAbstractAnimationPrivate::alwaysRunToEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAbstractAnimationPrivate14alwaysRunToEnd(
+    QQuickAbstractAnimationPrivate *self,
+    bool value) {
+  self->alwaysRunToEnd = value;
+}
+
+//  reads the data member bool
+//      QQuickAbstractAnimationPrivate::componentComplete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickAbstractAnimationPrivate17componentComplete(
+    QQuickAbstractAnimationPrivate *self) {
+  return self->componentComplete;
+}
+
+//  writes the data member bool
+//      QQuickAbstractAnimationPrivate::componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAbstractAnimationPrivate17componentComplete(
+    QQuickAbstractAnimationPrivate *self,
+    bool value) {
+  self->componentComplete = value;
+}
+
+//  reads the data member bool
+//      QQuickAbstractAnimationPrivate::avoidPropertyValueSourceStart
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickAbstractAnimationPrivate29avoidPropertyValueSourceStart(
+    QQuickAbstractAnimationPrivate *self) {
+  return self->avoidPropertyValueSourceStart;
+}
+
+//  writes the data member bool
+//      QQuickAbstractAnimationPrivate::avoidPropertyValueSourceStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAbstractAnimationPrivate29avoidPropertyValueSourceStart(
+    QQuickAbstractAnimationPrivate *self,
+    bool value) {
+  self->avoidPropertyValueSourceStart = value;
+}
+
+//  reads the data member bool
+//      QQuickAbstractAnimationPrivate::disableUserControl
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickAbstractAnimationPrivate18disableUserControl(
+    QQuickAbstractAnimationPrivate *self) {
+  return self->disableUserControl;
+}
+
+//  writes the data member bool
+//      QQuickAbstractAnimationPrivate::disableUserControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAbstractAnimationPrivate18disableUserControl(
+    QQuickAbstractAnimationPrivate *self,
+    bool value) {
+  self->disableUserControl = value;
+}
+
+//  reads the data member bool
+//      QQuickAbstractAnimationPrivate::needsDeferredSetRunning
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickAbstractAnimationPrivate23needsDeferredSetRunning(
+    QQuickAbstractAnimationPrivate *self) {
+  return self->needsDeferredSetRunning;
+}
+
+//  writes the data member bool
+//      QQuickAbstractAnimationPrivate::needsDeferredSetRunning
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAbstractAnimationPrivate23needsDeferredSetRunning(
+    QQuickAbstractAnimationPrivate *self,
+    bool value) {
+  self->needsDeferredSetRunning = value;
+}
+
+//  reads the data member int QQuickAbstractAnimationPrivate::loopCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuickAbstractAnimationPrivate9loopCount(
+    QQuickAbstractAnimationPrivate *self) {
+  return self->loopCount;
+}
+
+//  writes the data member int QQuickAbstractAnimationPrivate::loopCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAbstractAnimationPrivate9loopCount(
+    QQuickAbstractAnimationPrivate *self,
+    int value) {
+  self->loopCount = value;
+}
+
+//  reads the data member QQmlProperty
+//      QQuickAbstractAnimationPrivate::defaultProperty
+extern "C" Q_DECL_EXPORT
+QQmlProperty *ritual_get_30QQuickAbstractAnimationPrivate15defaultProperty(
+    QQuickAbstractAnimationPrivate *self) {
+  return &self->defaultProperty;
+}
+
+//  writes the data member QQmlProperty
+//      QQuickAbstractAnimationPrivate::defaultProperty
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAbstractAnimationPrivate15defaultProperty(
+    QQuickAbstractAnimationPrivate *self,
+    const QQmlProperty *value) {
+  self->defaultProperty = *value;
+}
+
+//  reads the data member QQuickAnimationGroup *
+//      QQuickAbstractAnimationPrivate::group
+extern "C" Q_DECL_EXPORT
+QQuickAnimationGroup *ritual_get_30QQuickAbstractAnimationPrivate5group(
+    QQuickAbstractAnimationPrivate *self) {
+  return self->group;
+}
+
+//  writes the data member QQuickAnimationGroup *
+//      QQuickAbstractAnimationPrivate::group
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAbstractAnimationPrivate5group(
+    QQuickAbstractAnimationPrivate *self,
+    QQuickAnimationGroup *value) {
+  self->group = value;
+}
+
+//  reads the data member QAbstractAnimationJob *
+//      QQuickAbstractAnimationPrivate::animationInstance
+extern "C" Q_DECL_EXPORT
+QAbstractAnimationJob *ritual_get_30QQuickAbstractAnimationPrivate17animationInstance(
+    QQuickAbstractAnimationPrivate *self) {
+  return self->animationInstance;
+}
+
+//  writes the data member QAbstractAnimationJob *
+//      QQuickAbstractAnimationPrivate::animationInstance
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAbstractAnimationPrivate17animationInstance(
+    QQuickAbstractAnimationPrivate *self,
+    QAbstractAnimationJob *value) {
+  self->animationInstance = value;
+}

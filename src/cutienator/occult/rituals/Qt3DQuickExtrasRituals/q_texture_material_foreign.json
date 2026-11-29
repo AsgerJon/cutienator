@@ -8,6 +8,8 @@
     "ritual_ZN23QTextureMaterialForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN23QTextureMaterialForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN23QTextureMaterialForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN23QTextureMaterialForeignC1Ev": ["address"],
+    "ritual_ZN23QTextureMaterialForeignC1ERKS_": ["address", "address"]
   }
 }

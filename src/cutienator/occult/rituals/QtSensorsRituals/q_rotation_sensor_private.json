@@ -5,6 +5,10 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN22QRotationSensorPrivateC1Ev": ["address"]
+    "ritual_ZN22QRotationSensorPrivateC1Ev": ["address"],
+    "ritual_get_22QRotationSensorPrivate4hasZ": ["bool", "address"],
+    "ritual_set_22QRotationSensorPrivate4hasZ": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -412,6 +412,18 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHttpServerRequest:
+    """
+    Gives a new QHttpServerRequest made by Qt's copy constructor: a C++
+    QHttpServerRequest of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHttpServerRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpServerRequest:
+    """As '__copy__': C++ copies a QHttpServerRequest whole."""
+    return QHttpServerRequest(self)
+
   @overload(QDebug)
   def __rlshift__(self, debug: QDebug) -> QDebug:
     """

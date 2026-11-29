@@ -190,3 +190,39 @@ void ritual_own_ZN18qdesigner_internal13LayoutCommand4undoEv(
     qdesigner_internal::LayoutCommand *self) {
   self->qdesigner_internal::LayoutCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QWidgetList
+//      qdesigner_internal::LayoutCommand::m_widgets
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_18qdesigner_internal13LayoutCommand9m_widgets(
+    qdesigner_internal::LayoutCommand *self) {
+  return &self->m_widgets;
+}
+
+//  writes the data member QWidgetList
+//      qdesigner_internal::LayoutCommand::m_widgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13LayoutCommand9m_widgets(
+    qdesigner_internal::LayoutCommand *self,
+    const QList<QWidget *> *value) {
+  self->m_widgets = *value;
+}
+
+//  reads the data member bool qdesigner_internal::LayoutCommand::m_setup
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal13LayoutCommand7m_setup(
+    qdesigner_internal::LayoutCommand *self) {
+  return self->m_setup;
+}
+
+//  writes the data member bool qdesigner_internal::LayoutCommand::m_setup
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13LayoutCommand7m_setup(
+    qdesigner_internal::LayoutCommand *self,
+    bool value) {
+  self->m_setup = value;
+}

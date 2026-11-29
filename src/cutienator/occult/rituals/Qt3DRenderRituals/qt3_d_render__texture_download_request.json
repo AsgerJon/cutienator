@@ -16,6 +16,21 @@
     ],
     "ritual_own_ZN10Qt3DRender22TextureDownloadRequest11onCompletedEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender22TextureDownloadRequestC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender22TextureDownloadRequest8m_engine": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender22TextureDownloadRequest8m_engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender22TextureDownloadRequest11m_texNodeId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender22TextureDownloadRequest11m_texNodeId": [
+      "nothing", "address", "address"
     ]
   }
 }

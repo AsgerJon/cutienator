@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTextDocumentFragment that has a ritual and that
   Python can call so far, 8 names in all: 'isEmpty', 'toPlainText',
   'toRawText', 'toHtml', 'toMarkdown', 'fromPlainText', 'fromHtml',
-  'fromMarkdown'. It can be made from Python, in 4 ways; see '__init__'.
+  'fromMarkdown'. It can be made from Python, in 4 ways; see '__init__'. The
+  data members of Qt's QTextDocumentFragment that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -208,12 +212,30 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextDocumentFragment, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QTextDocumentFragmentPrivate]:
+    """
+    Reads Qt's data member 'QTextDocumentFragmentPrivate *
+    QTextDocumentFragment::d'.
+    """
+    #  reads the data member QTextDocumentFragmentPrivate *
+    #      QTextDocumentFragment::d
+    address = self.uglySide.call('ritual_get_21QTextDocumentFragment1d')
+    from . import QTextDocumentFragmentPrivate
+    return QTextDocumentFragmentPrivate._cuteAt(address)
 
   def isEmpty(self) -> bool:
     """
@@ -316,6 +338,22 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QTextDocumentFragmentPrivate) -> None:
+    """
+    Writes Qt's data member 'QTextDocumentFragmentPrivate *
+    QTextDocumentFragment::d'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QTextDocumentFragmentPrivate
+    if not isinstance(value, (QTextDocumentFragmentPrivate, NoneType)):
+      raise TypeException('d', value, QTextDocumentFragmentPrivate, NoneType)
+    #  writes the data member QTextDocumentFragmentPrivate *
+    #      QTextDocumentFragment::d
+    self.uglySide.call(
+        'ritual_set_21QTextDocumentFragment1d', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,6 +361,18 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextDocumentFragment:
+    """
+    Gives a new QTextDocumentFragment made by Qt's copy constructor: a C++
+    QTextDocumentFragment of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QTextDocumentFragment(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextDocumentFragment:
+    """As '__copy__': C++ copies a QTextDocumentFragment whole."""
+    return QTextDocumentFragment(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

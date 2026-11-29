@@ -740,3 +740,67 @@ void ritual_own_ZN14QQuickSafeArea16removeSourceItemEP10QQuickItem(
     QQuickItem *item) {
   self->QQuickSafeArea::removeSourceItem(item);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMarginsF QQuickSafeArea::m_safeAreaMargins
+extern "C" Q_DECL_EXPORT
+QMarginsF *ritual_get_14QQuickSafeArea17m_safeAreaMargins(
+    QQuickSafeArea *self) {
+  return &self->m_safeAreaMargins;
+}
+
+//  writes the data member QMarginsF QQuickSafeArea::m_safeAreaMargins
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickSafeArea17m_safeAreaMargins(
+    QQuickSafeArea *self,
+    const QMarginsF *value) {
+  self->m_safeAreaMargins = *value;
+}
+
+//  reads the data member QMarginsF QQuickSafeArea::m_additionalMargins
+extern "C" Q_DECL_EXPORT
+QMarginsF *ritual_get_14QQuickSafeArea19m_additionalMargins(
+    QQuickSafeArea *self) {
+  return &self->m_additionalMargins;
+}
+
+//  writes the data member QMarginsF QQuickSafeArea::m_additionalMargins
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickSafeArea19m_additionalMargins(
+    QQuickSafeArea *self,
+    const QMarginsF *value) {
+  self->m_additionalMargins = *value;
+}
+
+//  reads the data member bool QQuickSafeArea::emittingMarginsUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuickSafeArea21emittingMarginsUpdate(
+    QQuickSafeArea *self) {
+  return self->emittingMarginsUpdate;
+}
+
+//  writes the data member bool QQuickSafeArea::emittingMarginsUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickSafeArea21emittingMarginsUpdate(
+    QQuickSafeArea *self,
+    bool value) {
+  self->emittingMarginsUpdate = value;
+}
+
+//  reads the data member bool QQuickSafeArea::detectedPossibleBindingLoop
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuickSafeArea27detectedPossibleBindingLoop(
+    QQuickSafeArea *self) {
+  return self->detectedPossibleBindingLoop;
+}
+
+//  writes the data member bool QQuickSafeArea::detectedPossibleBindingLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickSafeArea27detectedPossibleBindingLoop(
+    QQuickSafeArea *self,
+    bool value) {
+  self->detectedPossibleBindingLoop = value;
+}

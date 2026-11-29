@@ -15,22 +15,28 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from . import QQuickImageBasePrivate
+from . import QQuickImage, QQuickImageBasePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtGui import QImage
-  from . import QQuickImage, QQuickPixmap
+  from . import QQuickPixmap
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QImage = WAIT['QImage']
   QQuickPixmap = WAIT['QQuickPixmap']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickImagePrivate(QQuickImageBasePrivate):
@@ -47,7 +53,10 @@ class QQuickImagePrivate(QQuickImageBasePrivate):
 
   Every function of Qt's QQuickImagePrivate that has a ritual and that Python
   can call so far, 3 names in all: 'q_func', 'setImage', 'setPixmap'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickImagePrivate that Python can read are attributes, 8 in all:
+  'pixmapChanged', 'mipmap', 'hAlign', 'vAlign', 'fillMode', 'paintedWidth',
+  'paintedHeight', 'provider'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +99,19 @@ class QQuickImagePrivate(QQuickImageBasePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickImagePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  pixmapChanged = Field()
+  mipmap = Field()
+  hAlign = Field()
+  vAlign = Field()
+  fillMode = Field()
+  paintedWidth = Field()
+  paintedHeight = Field()
+  provider = Field()
 
   #  Virtual Variables
 
@@ -97,9 +119,203 @@ class QQuickImagePrivate(QQuickImageBasePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @pixmapChanged.GET
+  def _getPixmapChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImagePrivate::pixmapChanged'.
+    """
+    #  reads the data member bool QQuickImagePrivate::pixmapChanged
+    return self.uglySide.call(
+        'ritual_get_18QQuickImagePrivate13pixmapChanged',
+    )
+
+  @mipmap.GET
+  def _getMipmap(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImagePrivate::mipmap'.
+    """
+    #  reads the data member bool QQuickImagePrivate::mipmap
+    return self.uglySide.call('ritual_get_18QQuickImagePrivate6mipmap')
+
+  @hAlign.GET
+  def _getHAlign(self) -> QQuickImage.HAlignment:
+    """
+    Reads Qt's data member 'QQuickImage::HAlignment
+    QQuickImagePrivate::hAlign'.
+    """
+    #  reads the data member QQuickImage::HAlignment
+    #      QQuickImagePrivate::hAlign
+    return QQuickImage.HAlignment(self.uglySide.call(
+        'ritual_get_18QQuickImagePrivate6hAlign',
+    ))
+
+  @vAlign.GET
+  def _getVAlign(self) -> QQuickImage.VAlignment:
+    """
+    Reads Qt's data member 'QQuickImage::VAlignment
+    QQuickImagePrivate::vAlign'.
+    """
+    #  reads the data member QQuickImage::VAlignment
+    #      QQuickImagePrivate::vAlign
+    return QQuickImage.VAlignment(self.uglySide.call(
+        'ritual_get_18QQuickImagePrivate6vAlign',
+    ))
+
+  @fillMode.GET
+  def _getFillMode(self) -> QQuickImage.FillMode:
+    """
+    Reads Qt's data member 'QQuickImage::FillMode
+    QQuickImagePrivate::fillMode'.
+    """
+    #  reads the data member QQuickImage::FillMode
+    #      QQuickImagePrivate::fillMode
+    return QQuickImage.FillMode(self.uglySide.call(
+        'ritual_get_18QQuickImagePrivate8fillMode',
+    ))
+
+  @paintedWidth.GET
+  def _getPaintedWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickImagePrivate::paintedWidth'.
+    """
+    #  reads the data member qreal QQuickImagePrivate::paintedWidth
+    return self.uglySide.call(
+        'ritual_get_18QQuickImagePrivate12paintedWidth',
+    )
+
+  @paintedHeight.GET
+  def _getPaintedHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickImagePrivate::paintedHeight'.
+    """
+    #  reads the data member qreal QQuickImagePrivate::paintedHeight
+    return self.uglySide.call(
+        'ritual_get_18QQuickImagePrivate13paintedHeight',
+    )
+
+  @provider.GET
+  def _getProvider(self) -> Optional[QQuickImageTextureProvider]:
+    """
+    Reads Qt's data member 'QQuickImageTextureProvider *
+    QQuickImagePrivate::provider'.
+    """
+    #  reads the data member QQuickImageTextureProvider *
+    #      QQuickImagePrivate::provider
+    address = self.uglySide.call('ritual_get_18QQuickImagePrivate8provider')
+    from . import QQuickImageTextureProvider
+    return QQuickImageTextureProvider._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pixmapChanged.SET
+  def _setPixmapChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImagePrivate::pixmapChanged'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pixmapChanged', value, bool)
+    #  writes the data member bool QQuickImagePrivate::pixmapChanged
+    self.uglySide.call(
+        'ritual_set_18QQuickImagePrivate13pixmapChanged', value,
+    )
+
+  @mipmap.SET
+  def _setMipmap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImagePrivate::mipmap'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('mipmap', value, bool)
+    #  writes the data member bool QQuickImagePrivate::mipmap
+    self.uglySide.call('ritual_set_18QQuickImagePrivate6mipmap', value)
+
+  @hAlign.SET
+  def _setHAlign(self, value: QQuickImage.HAlignment) -> None:
+    """
+    Writes Qt's data member 'QQuickImage::HAlignment
+    QQuickImagePrivate::hAlign'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickImage.HAlignment):
+      raise TypeException('hAlign', value, QQuickImage.HAlignment)
+    #  writes the data member QQuickImage::HAlignment
+    #      QQuickImagePrivate::hAlign
+    self.uglySide.call('ritual_set_18QQuickImagePrivate6hAlign', value.value)
+
+  @vAlign.SET
+  def _setVAlign(self, value: QQuickImage.VAlignment) -> None:
+    """
+    Writes Qt's data member 'QQuickImage::VAlignment
+    QQuickImagePrivate::vAlign'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickImage.VAlignment):
+      raise TypeException('vAlign', value, QQuickImage.VAlignment)
+    #  writes the data member QQuickImage::VAlignment
+    #      QQuickImagePrivate::vAlign
+    self.uglySide.call('ritual_set_18QQuickImagePrivate6vAlign', value.value)
+
+  @fillMode.SET
+  def _setFillMode(self, value: QQuickImage.FillMode) -> None:
+    """
+    Writes Qt's data member 'QQuickImage::FillMode
+    QQuickImagePrivate::fillMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickImage.FillMode):
+      raise TypeException('fillMode', value, QQuickImage.FillMode)
+    #  writes the data member QQuickImage::FillMode
+    #      QQuickImagePrivate::fillMode
+    self.uglySide.call(
+        'ritual_set_18QQuickImagePrivate8fillMode', value.value,
+    )
+
+  @paintedWidth.SET
+  def _setPaintedWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickImagePrivate::paintedWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('paintedWidth', value, int, float)
+    #  writes the data member qreal QQuickImagePrivate::paintedWidth
+    self.uglySide.call(
+        'ritual_set_18QQuickImagePrivate12paintedWidth', value,
+    )
+
+  @paintedHeight.SET
+  def _setPaintedHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickImagePrivate::paintedHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('paintedHeight', value, int, float)
+    #  writes the data member qreal QQuickImagePrivate::paintedHeight
+    self.uglySide.call(
+        'ritual_set_18QQuickImagePrivate13paintedHeight', value,
+    )
+
+  @provider.SET
+  def _setProvider(self, value: QQuickImageTextureProvider) -> None:
+    """
+    Writes Qt's data member 'QQuickImageTextureProvider *
+    QQuickImagePrivate::provider'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickImageTextureProvider
+    if not isinstance(value, (QQuickImageTextureProvider, NoneType)):
+      raise TypeException(
+          'provider', value, QQuickImageTextureProvider, NoneType)
+    #  writes the data member QQuickImageTextureProvider *
+    #      QQuickImagePrivate::provider
+    self.uglySide.call(
+        'ritual_set_18QQuickImagePrivate8provider', self._addressOf(value),
+    )
 
   @overload(QImage)
   def setImage(self, img: QImage) -> None:
@@ -204,5 +420,4 @@ class QQuickImagePrivate(QQuickImageBasePrivate):
     """
     #  QQuickImage *QQuickImagePrivate::q_func()
     address = self.uglySide.call('ritual_ZN18QQuickImagePrivate6q_funcEv')
-    from . import QQuickImage
     return QQuickImage._cuteAt(address)

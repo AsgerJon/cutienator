@@ -22,6 +22,10 @@
     ],
     "ritual_ZN15SymbolsResolver20checkLibrariesLoadedEPNS_13SymbolsMarkerES1_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_15SymbolsResolver16m_libLoggingName": ["chars", "address"],
+    "ritual_set_15SymbolsResolver16m_libLoggingName": [
+      "nothing", "address", "chars"
     ]
   }
 }

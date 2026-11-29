@@ -455,3 +455,74 @@ void ritual_ZN23QSystemSemaphorePrivate11cleanHandleEv(
 #endif  // QT_CONFIG(posix_sem)
 
 #endif  // QT_CONFIG(systemsemaphore)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(systemsemaphore)
+#include <QtCore/qtipccommon.h>
+
+//  reads the data member QNativeIpcKey QSystemSemaphorePrivate::nativeKey
+extern "C" Q_DECL_EXPORT
+QNativeIpcKey *ritual_get_23QSystemSemaphorePrivate9nativeKey(
+    QSystemSemaphorePrivate *self) {
+  return &self->nativeKey;
+}
+
+//  writes the data member QNativeIpcKey QSystemSemaphorePrivate::nativeKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSystemSemaphorePrivate9nativeKey(
+    QSystemSemaphorePrivate *self,
+    const QNativeIpcKey *value) {
+  self->nativeKey = *value;
+}
+
+//  reads the data member QString QSystemSemaphorePrivate::errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QSystemSemaphorePrivate11errorString(
+    QSystemSemaphorePrivate *self) {
+  return new QString(self->errorString);
+}
+
+//  writes the data member QString QSystemSemaphorePrivate::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSystemSemaphorePrivate11errorString(
+    QSystemSemaphorePrivate *self,
+    const QString *value) {
+  self->errorString = *value;
+}
+
+//  reads the data member int QSystemSemaphorePrivate::initialValue
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QSystemSemaphorePrivate12initialValue(
+    QSystemSemaphorePrivate *self) {
+  return self->initialValue;
+}
+
+//  writes the data member int QSystemSemaphorePrivate::initialValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSystemSemaphorePrivate12initialValue(
+    QSystemSemaphorePrivate *self,
+    int value) {
+  self->initialValue = value;
+}
+
+//  reads the data member QSystemSemaphore::SystemSemaphoreError
+//      QSystemSemaphorePrivate::error
+extern "C" Q_DECL_EXPORT
+QSystemSemaphore::SystemSemaphoreError ritual_get_23QSystemSemaphorePrivate5error(
+    QSystemSemaphorePrivate *self) {
+  return self->error;
+}
+
+//  writes the data member QSystemSemaphore::SystemSemaphoreError
+//      QSystemSemaphorePrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSystemSemaphorePrivate5error(
+    QSystemSemaphorePrivate *self,
+    QSystemSemaphore::SystemSemaphoreError value) {
+  self->error = value;
+}
+
+#endif  // QT_CONFIG(systemsemaphore)

@@ -9,17 +9,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from ..QtGui import QTextCursor, QTextDocument, QTextOption
 from . import QAbstractScrollArea, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QMimeData, QPoint, QRect
   from ..QtCore import QRegularExpression, QTimerEvent, QUrl, QVariant
@@ -76,7 +79,7 @@ class QTextEdit(QAbstractScrollArea):
   -----------
 
   Every function of Qt's QTextEdit that has a ritual and that Python can call
-  so far, 122 names in all: 'metaObject', 'tr', 'd_func', 'setDocument',
+  so far, 124 names in all: 'metaObject', 'tr', 'd_func', 'setDocument',
   'document', 'setPlaceholderText', 'placeholderText', 'setTextCursor',
   'textCursor', 'isReadOnly', 'setReadOnly', 'setTextInteractionFlags',
   'textInteractionFlags', 'fontPointSize', 'fontFamily', 'fontWeight',
@@ -91,21 +94,21 @@ class QTextEdit(QAbstractScrollArea):
   'ensureCursorVisible', 'loadResource', 'createStandardContextMenu',
   'cursorForPosition', 'cursorRect', 'anchorAt', 'overwriteMode',
   'setOverwriteMode', 'tabStopDistance', 'setTabStopDistance', 'cursorWidth',
-  'setCursorWidth', 'acceptRichText', 'setAcceptRichText', 'moveCursor',
-  'canPaste', 'print', 'inputMethodQuery', 'setFontPointSize',
-  'setFontFamily', 'setFontWeight', 'setFontUnderline', 'setFontItalic',
-  'setTextColor', 'setTextBackgroundColor', 'setCurrentFont', 'setAlignment',
-  'setPlainText', 'setHtml', 'setMarkdown', 'setText', 'cut', 'copy',
-  'paste', 'undo', 'redo', 'clear', 'selectAll', 'insertPlainText',
-  'insertHtml', 'append', 'scrollToAnchor', 'zoomIn', 'zoomOut',
-  'textChanged', 'undoAvailable', 'redoAvailable',
-  'currentCharFormatChanged', 'copyAvailable', 'selectionChanged',
-  'cursorPositionChanged', 'event', 'timerEvent', 'keyPressEvent',
-  'keyReleaseEvent', 'resizeEvent', 'paintEvent', 'mousePressEvent',
-  'mouseMoveEvent', 'mouseReleaseEvent', 'mouseDoubleClickEvent',
-  'focusNextPrevChild', 'contextMenuEvent', 'dragEnterEvent',
-  'dragLeaveEvent', 'dragMoveEvent', 'dropEvent', 'focusInEvent',
-  'focusOutEvent', 'showEvent', 'changeEvent', 'wheelEvent',
+  'setCursorWidth', 'acceptRichText', 'setAcceptRichText',
+  'setExtraSelections', 'extraSelections', 'moveCursor', 'canPaste', 'print',
+  'inputMethodQuery', 'setFontPointSize', 'setFontFamily', 'setFontWeight',
+  'setFontUnderline', 'setFontItalic', 'setTextColor',
+  'setTextBackgroundColor', 'setCurrentFont', 'setAlignment', 'setPlainText',
+  'setHtml', 'setMarkdown', 'setText', 'cut', 'copy', 'paste', 'undo',
+  'redo', 'clear', 'selectAll', 'insertPlainText', 'insertHtml', 'append',
+  'scrollToAnchor', 'zoomIn', 'zoomOut', 'textChanged', 'undoAvailable',
+  'redoAvailable', 'currentCharFormatChanged', 'copyAvailable',
+  'selectionChanged', 'cursorPositionChanged', 'event', 'timerEvent',
+  'keyPressEvent', 'keyReleaseEvent', 'resizeEvent', 'paintEvent',
+  'mousePressEvent', 'mouseMoveEvent', 'mouseReleaseEvent',
+  'mouseDoubleClickEvent', 'focusNextPrevChild', 'contextMenuEvent',
+  'dragEnterEvent', 'dragLeaveEvent', 'dragMoveEvent', 'dropEvent',
+  'focusInEvent', 'focusOutEvent', 'showEvent', 'changeEvent', 'wheelEvent',
   'createMimeDataFromSelection', 'canInsertFromMimeData',
   'insertFromMimeData', 'inputMethodEvent', 'scrollContentsBy',
   'doSetTextCursor', 'zoomInF'. It can be made from Python, in 3 ways; see
@@ -122,11 +125,6 @@ class QTextEdit(QAbstractScrollArea):
     what 'QTextEditPrivate *QTextEdit::d_func()' takes.
   - Qt's 'QTextEdit::~QTextEdit()': the destructor: Python never removes a
     C++ QTextEdit.
-  - Qt's 'void QTextEdit::setExtraSelections(const QList<ExtraSelection>
-    &selections)': names 'QList<QTextEdit::ExtraSelection>', which has no
-    cute class yet.
-  - Qt's 'QList<ExtraSelection> QTextEdit::extraSelections() const': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -146,9 +144,6 @@ class QTextEdit(QAbstractScrollArea):
   - Qt tells when it has removed the C++ QTextEdit. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QTextEdit that has no cute function yet,
-    'extraSelections', 'setExtraSelections', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTextEdit, each a class in here as in C++,
@@ -193,8 +188,10 @@ class QTextEdit(QAbstractScrollArea):
     What exists
     -----------
 
-    No function of Qt's QTextEdit::ExtraSelection yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QTextEdit::ExtraSelection yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QTextEdit::ExtraSelection that Python can read are attributes, 2 in all:
+    'cursor', 'format'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -239,6 +236,14 @@ class QTextEdit(QAbstractScrollArea):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QTextEdit::ExtraSelection, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    cursor = Field()
+    format = Field()
 
     #  Virtual Variables
 
@@ -246,9 +251,73 @@ class QTextEdit(QAbstractScrollArea):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @cursor.GET
+    def _getCursor(self) -> QTextCursor:
+      """
+      Reads Qt's data member 'QTextCursor QTextEdit::ExtraSelection::cursor'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QTextEdit::ExtraSelection. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QTextCursor QTextEdit::ExtraSelection::cursor
+      address = self.uglySide.call(
+          'ritual_get_9QTextEdit14ExtraSelection6cursor',
+      )
+      from ..QtGui import QTextCursor
+      return QTextCursor._cuteInside(address, self)
+
+    @format.GET
+    def _getFormat(self) -> QTextCharFormat:
+      """
+      Reads Qt's data member 'QTextCharFormat
+      QTextEdit::ExtraSelection::format' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QTextEdit::ExtraSelection. It keeps this object alive while it is held.
+      """
+      #  reads the data member QTextCharFormat
+      #      QTextEdit::ExtraSelection::format
+      address = self.uglySide.call(
+          'ritual_get_9QTextEdit14ExtraSelection6format',
+      )
+      from ..QtGui import QTextCharFormat
+      return QTextCharFormat._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @cursor.SET
+    def _setCursor(self, value: QTextCursor) -> None:
+      """
+      Writes Qt's data member 'QTextCursor
+      QTextEdit::ExtraSelection::cursor'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtGui import QTextCursor
+      if not isinstance(value, QTextCursor):
+        raise TypeException('cursor', value, QTextCursor)
+      #  writes the data member QTextCursor QTextEdit::ExtraSelection::cursor
+      self.uglySide.call(
+          'ritual_set_9QTextEdit14ExtraSelection6cursor',
+          self._valueOf(value),
+      )
+
+    @format.SET
+    def _setFormat(self, value: QTextCharFormat) -> None:
+      """
+      Writes Qt's data member 'QTextCharFormat
+      QTextEdit::ExtraSelection::format'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtGui import QTextCharFormat
+      if not isinstance(value, QTextCharFormat):
+        raise TypeException('format', value, QTextCharFormat)
+      #  writes the data member QTextCharFormat
+      #      QTextEdit::ExtraSelection::format
+      self.uglySide.call(
+          'ritual_set_9QTextEdit14ExtraSelection6format',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,9 +327,60 @@ class QTextEdit(QAbstractScrollArea):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ExtraSelection:
+      """
+      Gives a new QTextEdit::ExtraSelection made by Qt's copy constructor: a
+      C++ QTextEdit::ExtraSelection of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QTextEdit.ExtraSelection(self)
+
+    def __deepcopy__(self, memo: dict) -> ExtraSelection:
+      """As '__copy__': C++ copies a QTextEdit::ExtraSelection whole."""
+      return QTextEdit.ExtraSelection(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QTextEdit::ExtraSelection::ExtraSelection()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextedit-extraselection.html#ExtraSelection
+      """
+      #  QTextEdit::ExtraSelection::ExtraSelection()
+      self._noteCreation(QTextEdit.ExtraSelection, lambda: Rituals.call(
+          'ritual_ZN9QTextEdit14ExtraSelectionC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QTextEdit.ExtraSelection) -> None:
+      """
+      Notes what was given, for Qt's
+      'QTextEdit::ExtraSelection::ExtraSelection(const
+      QTextEdit::ExtraSelection &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextedit-extraselection.html#ExtraSelection
+
+      Parameters
+      ----------
+
+      other : QTextEdit.ExtraSelection
+        Passed on as a value: Qt reads the C++ QTextEdit::ExtraSelection,
+        which stays Python's own.
+      """
+      #  QTextEdit::ExtraSelection::ExtraSelection(const
+      #      QTextEdit::ExtraSelection &other)
+      self._noteCreation(QTextEdit.ExtraSelection, lambda: Rituals.call(
+          'ritual_ZN9QTextEdit14ExtraSelectionC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,6 +401,19 @@ class QTextEdit(QAbstractScrollArea):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QTextEdit::ExtraSelection>': the list of
+  #  QTextEdit::ExtraSelection, which 'QList[ExtraSelection]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QTextEdit::ExtraSelection.
+  QList.createKind(
+      ExtraSelection, 'value',
+      make='ritual_list_make_QTextEdit__ExtraSelection',
+      add='ritual_list_add_QTextEdit__ExtraSelection',
+      size='ritual_list_size_QTextEdit__ExtraSelection',
+      at='ritual_list_at_QTextEdit__ExtraSelection',
+      drop='ritual_list_drop_QTextEdit__ExtraSelection',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -927,6 +1060,22 @@ class QTextEdit(QAbstractScrollArea):
     #  bool QTextEdit::acceptRichText() const
     return self.uglySide.call('ritual_ZNK9QTextEdit14acceptRichTextEv')
 
+  def extraSelections(self) -> QList[ExtraSelection]:
+    """
+    Calls Qt's 'QList<ExtraSelection> QTextEdit::extraSelections() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextedit.html#extraSelections
+
+    Returns
+    -------
+
+    QList[ExtraSelection]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<ExtraSelection> QTextEdit::extraSelections() const
+    address = self.uglySide.call('ritual_ZNK9QTextEdit15extraSelectionsEv')
+    return QList[QTextEdit.ExtraSelection]._cuteOwning(address)
+
   def canPaste(self) -> bool:
     """
     Calls Qt's 'bool QTextEdit::canPaste() const'.
@@ -1365,6 +1514,30 @@ class QTextEdit(QAbstractScrollArea):
     """
     #  void QTextEdit::setAcceptRichText(bool accept)
     self.uglySide.call('ritual_ZN9QTextEdit17setAcceptRichTextEb', accept)
+
+  @overload(QList[ExtraSelection])
+  def setExtraSelections(self, selections: QList[ExtraSelection]) -> None:
+    """
+    Calls Qt's 'void QTextEdit::setExtraSelections(const
+    QList<ExtraSelection> &selections)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextedit.html#setExtraSelections
+
+    Parameters
+    ----------
+
+    selections : QList[ExtraSelection]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QTextEdit::setExtraSelections(const QList<ExtraSelection>
+    #      &selections)
+    self.uglySide.call(
+        'ritual_ZN9QTextEdit18setExtraSelectionsERK5QListINS_14ExtraSelecti'
+        'onEE',
+        self._valueOf(selections),
+    )
 
   @overload(float)
   def setFontPointSize(self, s: float) -> None:
@@ -2756,27 +2929,3 @@ class QTextEdit(QAbstractScrollArea):
     """
     #  void QTextEdit::zoomInF(float range)
     self.uglySide.call('ritual_ZN9QTextEdit7zoomInFEf', range)
-
-  @staticmethod
-  def extraSelections(*__, **_) -> Never:
-    """
-    Qt's 'QList<ExtraSelection> QTextEdit::extraSelections() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTextEdit.extraSelections' has no cute function yet. Qt's "
-        "'QList<ExtraSelection> QTextEdit::extraSelections() const': gives "
-        "a type Python has no way to take yet.")
-
-  @staticmethod
-  def setExtraSelections(*__, **_) -> Never:
-    """
-    Qt's 'void QTextEdit::setExtraSelections(const QList<ExtraSelection>
-    &selections)': names 'QList<QTextEdit::ExtraSelection>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextEdit.setExtraSelections' has no cute function yet. Qt's "
-        "'void QTextEdit::setExtraSelections(const QList<ExtraSelection> "
-        "&selections)': names 'QList<QTextEdit::ExtraSelection>', which has "
-        "no cute class yet.")

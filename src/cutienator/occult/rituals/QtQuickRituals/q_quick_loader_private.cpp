@@ -966,3 +966,193 @@ qreal ritual_own_ZNK19QQuickLoaderPrivate17getImplicitHeightEv(
     const QQuickLoaderPrivate *self) {
   return self->QQuickLoaderPrivate::getImplicitHeight();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+
+//  reads the data member QUrl QQuickLoaderPrivate::source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_19QQuickLoaderPrivate6source(QQuickLoaderPrivate *self) {
+  return &self->source;
+}
+
+//  writes the data member QUrl QQuickLoaderPrivate::source
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLoaderPrivate6source(
+    QQuickLoaderPrivate *self,
+    const QUrl *value) {
+  self->source = *value;
+}
+
+//  reads the data member QQuickItem * QQuickLoaderPrivate::item
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_19QQuickLoaderPrivate4item(
+    QQuickLoaderPrivate *self) {
+  return self->item;
+}
+
+//  writes the data member QQuickItem * QQuickLoaderPrivate::item
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLoaderPrivate4item(
+    QQuickLoaderPrivate *self,
+    QQuickItem *value) {
+  self->item = value;
+}
+
+//  reads the data member QObject * QQuickLoaderPrivate::object
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_19QQuickLoaderPrivate6object(QQuickLoaderPrivate *self) {
+  return self->object;
+}
+
+//  writes the data member QObject * QQuickLoaderPrivate::object
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLoaderPrivate6object(
+    QQuickLoaderPrivate *self,
+    QObject *value) {
+  self->object = value;
+}
+
+//  reads the data member QQmlContext * QQuickLoaderPrivate::itemContext
+extern "C" Q_DECL_EXPORT
+QQmlContext *ritual_get_19QQuickLoaderPrivate11itemContext(
+    QQuickLoaderPrivate *self) {
+  return self->itemContext;
+}
+
+//  writes the data member QQmlContext * QQuickLoaderPrivate::itemContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLoaderPrivate11itemContext(
+    QQuickLoaderPrivate *self,
+    QQmlContext *value) {
+  self->itemContext = value;
+}
+
+//  reads the data member QQuickLoaderIncubator *
+//      QQuickLoaderPrivate::incubator
+extern "C" Q_DECL_EXPORT
+QQuickLoaderIncubator *ritual_get_19QQuickLoaderPrivate9incubator(
+    QQuickLoaderPrivate *self) {
+  return self->incubator;
+}
+
+//  writes the data member QQuickLoaderIncubator *
+//      QQuickLoaderPrivate::incubator
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLoaderPrivate9incubator(
+    QQuickLoaderPrivate *self,
+    QQuickLoaderIncubator *value) {
+  self->incubator = value;
+}
+
+//  reads the data member QV4::PersistentValue
+//      QQuickLoaderPrivate::initialPropertyValues
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_19QQuickLoaderPrivate21initialPropertyValues(
+    QQuickLoaderPrivate *self) {
+  return &self->initialPropertyValues;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QQuickLoaderPrivate::initialPropertyValues
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLoaderPrivate21initialPropertyValues(
+    QQuickLoaderPrivate *self,
+    const QV4::PersistentValue *value) {
+  self->initialPropertyValues = *value;
+}
+
+//  reads the data member QV4::PersistentValue
+//      QQuickLoaderPrivate::qmlCallingContext
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_19QQuickLoaderPrivate17qmlCallingContext(
+    QQuickLoaderPrivate *self) {
+  return &self->qmlCallingContext;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QQuickLoaderPrivate::qmlCallingContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLoaderPrivate17qmlCallingContext(
+    QQuickLoaderPrivate *self,
+    const QV4::PersistentValue *value) {
+  self->qmlCallingContext = *value;
+}
+
+//  reads the data member bool QQuickLoaderPrivate::updatingSize
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickLoaderPrivate12updatingSize(
+    QQuickLoaderPrivate *self) {
+  return self->updatingSize;
+}
+
+//  writes the data member bool QQuickLoaderPrivate::updatingSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLoaderPrivate12updatingSize(
+    QQuickLoaderPrivate *self,
+    bool value) {
+  self->updatingSize = value;
+}
+
+//  reads the data member bool QQuickLoaderPrivate::active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickLoaderPrivate6active(QQuickLoaderPrivate *self) {
+  return self->active;
+}
+
+//  writes the data member bool QQuickLoaderPrivate::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLoaderPrivate6active(
+    QQuickLoaderPrivate *self,
+    bool value) {
+  self->active = value;
+}
+
+//  reads the data member bool QQuickLoaderPrivate::loadingFromSource
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickLoaderPrivate17loadingFromSource(
+    QQuickLoaderPrivate *self) {
+  return self->loadingFromSource;
+}
+
+//  writes the data member bool QQuickLoaderPrivate::loadingFromSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLoaderPrivate17loadingFromSource(
+    QQuickLoaderPrivate *self,
+    bool value) {
+  self->loadingFromSource = value;
+}
+
+//  reads the data member bool QQuickLoaderPrivate::asynchronous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickLoaderPrivate12asynchronous(
+    QQuickLoaderPrivate *self) {
+  return self->asynchronous;
+}
+
+//  writes the data member bool QQuickLoaderPrivate::asynchronous
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLoaderPrivate12asynchronous(
+    QQuickLoaderPrivate *self,
+    bool value) {
+  self->asynchronous = value;
+}
+
+//  reads the data member char QQuickLoaderPrivate::status
+extern "C" Q_DECL_EXPORT
+char ritual_get_19QQuickLoaderPrivate6status(QQuickLoaderPrivate *self) {
+  return self->status;
+}
+
+//  writes the data member char QQuickLoaderPrivate::status
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickLoaderPrivate6status(
+    QQuickLoaderPrivate *self,
+    char value) {
+  self->status = value;
+}

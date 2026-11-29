@@ -32,6 +32,10 @@
       "nothing", "address", "unsigned int", "int"
     ],
     "ritual_take_QDBusMenuAdaptor": ["bool", "address", "chars", "address"],
-    "ritual_drop_QDBusMenuAdaptor__QList_int": ["nothing", "address"]
+    "ritual_drop_QDBusMenuAdaptor__QList_int": ["nothing", "address"],
+    "ritual_get_16QDBusMenuAdaptor14m_topLevelMenu": ["address", "address"],
+    "ritual_set_16QDBusMenuAdaptor14m_topLevelMenu": [
+      "nothing", "address", "address"
+    ]
   }
 }

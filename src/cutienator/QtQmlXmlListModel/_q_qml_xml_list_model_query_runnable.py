@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QRunnable
@@ -51,7 +53,9 @@ class QQmlXmlListModelQueryRunnable(QRunnable):
   Every function of Qt's QQmlXmlListModelQueryRunnable that has a ritual and
   that Python can call so far, 3 names in all: 'run', 'doQueryJob',
   'processElement'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QQmlXmlListModelQueryRunnable that Python can read are attributes, 1 in
+  all: 'm_job'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,6 +106,12 @@ class QQmlXmlListModelQueryRunnable(QRunnable):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlXmlListModelQueryRunnable, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_job = Field()
 
   #  Virtual Variables
 
@@ -109,9 +119,43 @@ class QQmlXmlListModelQueryRunnable(QRunnable):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_job.GET
+  def _getM_job(self) -> QQmlXmlListModelQueryJob:
+    """
+    Reads Qt's data member 'QQmlXmlListModelQueryJob
+    QQmlXmlListModelQueryRunnable::m_job' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlXmlListModelQueryRunnable. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QQmlXmlListModelQueryJob
+    #      QQmlXmlListModelQueryRunnable::m_job
+    address = self.uglySide.call(
+        'ritual_get_29QQmlXmlListModelQueryRunnable5m_job',
+    )
+    from . import QQmlXmlListModelQueryJob
+    return QQmlXmlListModelQueryJob._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_job.SET
+  def _setM_job(self, value: QQmlXmlListModelQueryJob) -> None:
+    """
+    Writes Qt's data member 'QQmlXmlListModelQueryJob
+    QQmlXmlListModelQueryRunnable::m_job'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlXmlListModelQueryJob
+    if not isinstance(value, QQmlXmlListModelQueryJob):
+      raise TypeException('m_job', value, QQmlXmlListModelQueryJob)
+    #  writes the data member QQmlXmlListModelQueryJob
+    #      QQmlXmlListModelQueryRunnable::m_job
+    self.uglySide.call(
+        'ritual_set_29QQmlXmlListModelQueryRunnable5m_job',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

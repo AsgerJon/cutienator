@@ -52,3 +52,122 @@ void ritual_list_drop_QSSGAssetImporterPluginInfo(
     QList<QSSGAssetImporterPluginInfo> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qjsonobject.h>
+
+//  QSSGAssetImporterPluginInfo::QSSGAssetImporterPluginInfo()
+extern "C" Q_DECL_EXPORT
+QSSGAssetImporterPluginInfo *ritual_ZN27QSSGAssetImporterPluginInfoC1Ev() {
+  return new QSSGAssetImporterPluginInfo();
+}
+
+//  QSSGAssetImporterPluginInfo::QSSGAssetImporterPluginInfo(const
+//      QSSGAssetImporterPluginInfo &other)
+extern "C" Q_DECL_EXPORT
+QSSGAssetImporterPluginInfo *ritual_ZN27QSSGAssetImporterPluginInfoC1ERKS_(
+    const QSSGAssetImporterPluginInfo *other) {
+  return new QSSGAssetImporterPluginInfo(*other);
+}
+
+//  reads the data member QString QSSGAssetImporterPluginInfo::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QSSGAssetImporterPluginInfo4name(
+    QSSGAssetImporterPluginInfo *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QSSGAssetImporterPluginInfo::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGAssetImporterPluginInfo4name(
+    QSSGAssetImporterPluginInfo *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QStringList
+//      QSSGAssetImporterPluginInfo::inputExtensions
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_27QSSGAssetImporterPluginInfo15inputExtensions(
+    QSSGAssetImporterPluginInfo *self) {
+  return &self->inputExtensions;
+}
+
+//  writes the data member QStringList
+//      QSSGAssetImporterPluginInfo::inputExtensions
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGAssetImporterPluginInfo15inputExtensions(
+    QSSGAssetImporterPluginInfo *self,
+    const QList<QString> *value) {
+  self->inputExtensions = *value;
+}
+
+//  reads the data member QString
+//      QSSGAssetImporterPluginInfo::outputExtension
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QSSGAssetImporterPluginInfo15outputExtension(
+    QSSGAssetImporterPluginInfo *self) {
+  return new QString(self->outputExtension);
+}
+
+//  writes the data member QString
+//      QSSGAssetImporterPluginInfo::outputExtension
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGAssetImporterPluginInfo15outputExtension(
+    QSSGAssetImporterPluginInfo *self,
+    const QString *value) {
+  self->outputExtension = *value;
+}
+
+//  reads the data member QString QSSGAssetImporterPluginInfo::type
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QSSGAssetImporterPluginInfo4type(
+    QSSGAssetImporterPluginInfo *self) {
+  return new QString(self->type);
+}
+
+//  writes the data member QString QSSGAssetImporterPluginInfo::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGAssetImporterPluginInfo4type(
+    QSSGAssetImporterPluginInfo *self,
+    const QString *value) {
+  self->type = *value;
+}
+
+//  reads the data member QJsonObject
+//      QSSGAssetImporterPluginInfo::importOptions
+extern "C" Q_DECL_EXPORT
+QJsonObject *ritual_get_27QSSGAssetImporterPluginInfo13importOptions(
+    QSSGAssetImporterPluginInfo *self) {
+  return &self->importOptions;
+}
+
+//  writes the data member QJsonObject
+//      QSSGAssetImporterPluginInfo::importOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGAssetImporterPluginInfo13importOptions(
+    QSSGAssetImporterPluginInfo *self,
+    const QJsonObject *value) {
+  self->importOptions = *value;
+}
+
+//  reads the data member QString
+//      QSSGAssetImporterPluginInfo::typeDescription
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QSSGAssetImporterPluginInfo15typeDescription(
+    QSSGAssetImporterPluginInfo *self) {
+  return new QString(self->typeDescription);
+}
+
+//  writes the data member QString
+//      QSSGAssetImporterPluginInfo::typeDescription
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGAssetImporterPluginInfo15typeDescription(
+    QSSGAssetImporterPluginInfo *self,
+    const QString *value) {
+  self->typeDescription = *value;
+}

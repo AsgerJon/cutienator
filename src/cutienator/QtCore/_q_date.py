@@ -12,6 +12,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QDate(CuteMixin, metaclass=MetaCute):
   'addMonths', 'addYears', 'daysTo', 'currentDate', 'fromString',
   'isLeapYear', 'fromJulianDay', 'toJulianDay', 'nullJd', 'minJd', 'maxJd',
   'unixEpochJd', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
-  '__rlshift__'. It can be made from Python, in 4 ways; see '__init__'.
+  '__rlshift__'. It can be made from Python, in 5 ways; see '__init__'. The
+  data members of Qt's QDate that Python can read are attributes, 1 in all:
+  'jd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -382,12 +386,26 @@ class QDate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDate, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  jd = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @jd.GET
+  def _getJd(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QDate::jd'.
+    """
+    #  reads the data member qint64 QDate::jd
+    return self.uglySide.call('ritual_get_5QDate2jd')
 
   def isNull(self) -> bool:
     """
@@ -1046,6 +1064,17 @@ class QDate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @jd.SET
+  def _setJd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QDate::jd'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('jd', value, int)
+    #  writes the data member qint64 QDate::jd
+    self.uglySide.call('ritual_set_5QDate2jd', value)
+
   @overload(int, int, int)
   def setDate(self, year: int, month: int, day: int) -> bool:
     """
@@ -1107,6 +1136,17 @@ class QDate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDate:
+    """
+    Gives a new QDate made by Qt's copy constructor: a C++ QDate of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QDate(self)
+
+  def __deepcopy__(self, memo: dict) -> QDate:
+    """As '__copy__': C++ copies a QDate whole."""
+    return QDate(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QDate) -> bool:
@@ -1400,6 +1440,25 @@ class QDate(CuteMixin, metaclass=MetaCute):
     #  QDate::QDate(int y, int m, int d, QCalendar cal)
     self._noteCreation(QDate, lambda: Rituals.call(
         'ritual_ZN5QDateC1Eiii9QCalendar', y, m, d, self._valueOf(cal),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDate) -> None:
+    """
+    Notes what was given, for Qt's 'QDate::QDate(const QDate &other)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdate.html#QDate
+
+    Parameters
+    ----------
+
+    other : QDate
+      Passed on as a value: Qt reads the C++ QDate, which stays Python's own.
+    """
+    #  QDate::QDate(const QDate &other)
+    self._noteCreation(QDate, lambda: Rituals.call(
+        'ritual_ZN5QDateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

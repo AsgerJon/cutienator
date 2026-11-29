@@ -17,3 +17,17 @@ void ritual_ZN13QEdidVendorIdD1Ev(QEdidVendorId *self) {
 }
 
 #endif  // (QT_CONFIG(eglfs) || QT_CONFIG(xcb) || QT_CONFIG(direct2d) || defined(Q_OS_WIN))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(eglfs) || QT_CONFIG(xcb) || QT_CONFIG(direct2d) || defined(Q_OS_WIN))
+
+//  QEdidVendorId::QEdidVendorId(const QEdidVendorId &other)
+extern "C" Q_DECL_EXPORT
+QEdidVendorId *ritual_ZN13QEdidVendorIdC1ERKS_(const QEdidVendorId *other) {
+  return new QEdidVendorId(*other);
+}
+
+#endif  // (QT_CONFIG(eglfs) || QT_CONFIG(xcb) || QT_CONFIG(direct2d) || defined(Q_OS_WIN))

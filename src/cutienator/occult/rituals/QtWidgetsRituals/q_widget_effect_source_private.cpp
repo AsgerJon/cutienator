@@ -667,3 +667,78 @@ QPixmap *ritual_own_ZNK26QWidgetEffectSourcePrivate6pixmapEN2Qt16CoordinateSyste
 #endif  // QT_CONFIG(graphicseffect)
 
 #endif  // QT_CONFIG(graphicseffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicseffect)
+#include <QtGui/qtransform.h>
+
+//  reads the data member QWidget * QWidgetEffectSourcePrivate::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_26QWidgetEffectSourcePrivate8m_widget(
+    QWidgetEffectSourcePrivate *self) {
+  return self->m_widget;
+}
+
+//  writes the data member QWidget * QWidgetEffectSourcePrivate::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWidgetEffectSourcePrivate8m_widget(
+    QWidgetEffectSourcePrivate *self,
+    QWidget *value) {
+  self->m_widget = value;
+}
+
+//  reads the data member QWidgetPaintContext *
+//      QWidgetEffectSourcePrivate::context
+extern "C" Q_DECL_EXPORT
+QWidgetPaintContext *ritual_get_26QWidgetEffectSourcePrivate7context(
+    QWidgetEffectSourcePrivate *self) {
+  return self->context;
+}
+
+//  writes the data member QWidgetPaintContext *
+//      QWidgetEffectSourcePrivate::context
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWidgetEffectSourcePrivate7context(
+    QWidgetEffectSourcePrivate *self,
+    QWidgetPaintContext *value) {
+  self->context = value;
+}
+
+//  reads the data member QTransform
+//      QWidgetEffectSourcePrivate::lastEffectTransform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_26QWidgetEffectSourcePrivate19lastEffectTransform(
+    QWidgetEffectSourcePrivate *self) {
+  return &self->lastEffectTransform;
+}
+
+//  writes the data member QTransform
+//      QWidgetEffectSourcePrivate::lastEffectTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWidgetEffectSourcePrivate19lastEffectTransform(
+    QWidgetEffectSourcePrivate *self,
+    const QTransform *value) {
+  self->lastEffectTransform = *value;
+}
+
+//  reads the data member bool
+//      QWidgetEffectSourcePrivate::updateDueToGraphicsEffect
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QWidgetEffectSourcePrivate25updateDueToGraphicsEffect(
+    QWidgetEffectSourcePrivate *self) {
+  return self->updateDueToGraphicsEffect;
+}
+
+//  writes the data member bool
+//      QWidgetEffectSourcePrivate::updateDueToGraphicsEffect
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWidgetEffectSourcePrivate25updateDueToGraphicsEffect(
+    QWidgetEffectSourcePrivate *self,
+    bool value) {
+  self->updateDueToGraphicsEffect = value;
+}
+
+#endif  // QT_CONFIG(graphicseffect)

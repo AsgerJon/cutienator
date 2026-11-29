@@ -12,3 +12,52 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV44Moth3VME8ExecDataD1Ev(QV4::Moth::VME::ExecData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::VME::ExecData::ExecData()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::VME::ExecData *ritual_ZN3QV44Moth3VME8ExecDataC1Ev() {
+  return new QV4::Moth::VME::ExecData();
+}
+
+//  QV4::Moth::VME::ExecData::ExecData(const QV4::Moth::VME::ExecData &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::VME::ExecData *ritual_ZN3QV44Moth3VME8ExecDataC1ERKS2_(
+    const QV4::Moth::VME::ExecData *other) {
+  return new QV4::Moth::VME::ExecData(*other);
+}
+
+//  reads the data member QV4::Function * QV4::Moth::VME::ExecData::function
+extern "C" Q_DECL_EXPORT
+QV4::Function *ritual_get_3QV44Moth3VME8ExecData8function(
+    QV4::Moth::VME::ExecData *self) {
+  return self->function;
+}
+
+//  writes the data member QV4::Function * QV4::Moth::VME::ExecData::function
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth3VME8ExecData8function(
+    QV4::Moth::VME::ExecData *self,
+    QV4::Function *value) {
+  self->function = value;
+}
+
+//  reads the data member const QV4::ExecutionContext *
+//      QV4::Moth::VME::ExecData::scope
+extern "C" Q_DECL_EXPORT
+const QV4::ExecutionContext *ritual_get_3QV44Moth3VME8ExecData5scope(
+    QV4::Moth::VME::ExecData *self) {
+  return self->scope;
+}
+
+//  writes the data member const QV4::ExecutionContext *
+//      QV4::Moth::VME::ExecData::scope
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth3VME8ExecData5scope(
+    QV4::Moth::VME::ExecData *self,
+    const QV4::ExecutionContext *value) {
+  self->scope = value;
+}

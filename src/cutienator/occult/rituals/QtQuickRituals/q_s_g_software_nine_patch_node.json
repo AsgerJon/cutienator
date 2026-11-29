@@ -35,6 +35,24 @@
     ],
     "ritual_own_ZN24QSGSoftwareNinePatchNode6updateEv": [
       "nothing", "address"
+    ],
+    "ritual_get_24QSGSoftwareNinePatchNode8m_pixmap": ["address", "address"],
+    "ritual_set_24QSGSoftwareNinePatchNode8m_pixmap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSGSoftwareNinePatchNode8m_bounds": ["address", "address"],
+    "ritual_set_24QSGSoftwareNinePatchNode8m_bounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSGSoftwareNinePatchNode12m_pixelRatio": [
+      "double", "address"
+    ],
+    "ritual_set_24QSGSoftwareNinePatchNode12m_pixelRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QSGSoftwareNinePatchNode9m_margins": ["address", "address"],
+    "ritual_set_24QSGSoftwareNinePatchNode9m_margins": [
+      "nothing", "address", "address"
     ]
   }
 }

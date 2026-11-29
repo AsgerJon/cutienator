@@ -9,6 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from . import QtTaskTree
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -31,8 +35,8 @@ class QSyncTask(QtTaskTree.ExecutableItem):
   What exists
   -----------
 
-  No function of Qt's QtTaskTree::QSyncTask yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QtTaskTree::QSyncTask yet. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,7 +47,7 @@ class QSyncTask(QtTaskTree.ExecutableItem):
   What has no ritual
   ------------------
 
-  2 of the 3 functions Qt declares: 2 a template.
+  2 of the 4 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -58,8 +62,8 @@ class QSyncTask(QtTaskTree.ExecutableItem):
   - A function giving a QtTaskTree::QSyncTask back gives a copy the ritual
     made for Python, in a new cute QtTaskTree::QSyncTask.
   - Each name of Qt's QtTaskTree::QSyncTask that has no cute function yet,
-    '__init__', 'wrapHandler', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'wrapHandler', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,20 +107,42 @@ class QSyncTask(QtTaskTree.ExecutableItem):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSyncTask:
+    """
+    Gives a new QtTaskTree::QSyncTask made by Qt's copy constructor: a C++
+    QtTaskTree::QSyncTask of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSyncTask(self)
+
+  def __deepcopy__(self, memo: dict) -> QSyncTask:
+    """As '__copy__': C++ copies a QtTaskTree::QSyncTask whole."""
+    return QSyncTask(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QSyncTask) -> None:
     """
-    Qt's 'QtTaskTree::QSyncTask::QSyncTask': a template: a pattern and no
-    single function.
+    Notes what was given, for Qt's 'QtTaskTree::QSyncTask::QSyncTask(const
+    QtTaskTree::QSyncTask &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-qsynctask.html#QSyncTask
+
+    Parameters
+    ----------
+
+    other : QSyncTask
+      Passed on as a value: Qt reads the C++ QtTaskTree::QSyncTask, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.QSyncTask.__init__' has no cute function yet. Qt's "
-        "'QtTaskTree::QSyncTask::QSyncTask': a template: a pattern and no "
-        "single function.")
+    #  QtTaskTree::QSyncTask::QSyncTask(const QtTaskTree::QSyncTask &other)
+    self._noteCreation(QSyncTask, lambda: Rituals.call(
+        'ritual_ZN10QtTaskTree9QSyncTaskC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

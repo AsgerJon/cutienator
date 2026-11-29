@@ -8,6 +8,10 @@
     "ritual_ZN3QV47Runtime17PushScriptContext4callEPNS_15ExecutionEngineEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN3QV47Runtime17PushScriptContextD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime17PushScriptContextD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime17PushScriptContextC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime17PushScriptContextC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

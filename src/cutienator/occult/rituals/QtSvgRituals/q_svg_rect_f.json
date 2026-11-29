@@ -35,6 +35,15 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_Zls6QDebugRK9QSvgRectF": ["address", "address", "address"],
-    "ritual_ZN9QSvgRectFD1Ev": ["nothing", "address"]
+    "ritual_ZN9QSvgRectFD1Ev": ["nothing", "address"],
+    "ritual_ZN9QSvgRectFC1ERKS_": ["address", "address"],
+    "ritual_get_9QSvgRectF7m_unitX": ["unsigned int", "address"],
+    "ritual_set_9QSvgRectF7m_unitX": ["nothing", "address", "unsigned int"],
+    "ritual_get_9QSvgRectF7m_unitY": ["unsigned int", "address"],
+    "ritual_set_9QSvgRectF7m_unitY": ["nothing", "address", "unsigned int"],
+    "ritual_get_9QSvgRectF7m_unitW": ["unsigned int", "address"],
+    "ritual_set_9QSvgRectF7m_unitW": ["nothing", "address", "unsigned int"],
+    "ritual_get_9QSvgRectF7m_unitH": ["unsigned int", "address"],
+    "ritual_set_9QSvgRectF7m_unitH": ["nothing", "address", "unsigned int"]
   }
 }

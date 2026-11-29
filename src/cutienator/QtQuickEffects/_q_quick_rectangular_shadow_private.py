@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -32,6 +34,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QRectF = WAIT['QRectF']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickRectangularShadowPrivate(QQuickItemPrivate):
@@ -53,7 +59,10 @@ class QQuickRectangularShadowPrivate(QQuickItemPrivate):
   'clampedRadius', 'clampedRadius4R', 'currentMaterial',
   'maybeSetImplicitAntialiasing', 'useIndividualRadius',
   'updateDefaultShader'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickRectangularShadowPrivate that
+  Python can read are attributes, 9 in all: 'm_defaultMaterial',
+  'm_material', 'm_color', 'm_offset', 'm_blur', 'm_radius', 'm_spread',
+  'm_cached', 'm_initialized'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,12 +102,137 @@ class QQuickRectangularShadowPrivate(QQuickItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickRectangularShadowPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_defaultMaterial = Field()
+  m_material = Field()
+  m_color = Field()
+  m_offset = Field()
+  m_blur = Field()
+  m_radius = Field()
+  m_spread = Field()
+  m_cached = Field()
+  m_initialized = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_defaultMaterial.GET
+  def _getM_defaultMaterial(self) -> Optional[QQuickShaderEffect]:
+    """
+    Reads Qt's data member 'QQuickShaderEffect *
+    QQuickRectangularShadowPrivate::m_defaultMaterial'.
+    """
+    #  reads the data member QQuickShaderEffect *
+    #      QQuickRectangularShadowPrivate::m_defaultMaterial
+    address = self.uglySide.call(
+        'ritual_get_30QQuickRectangularShadowPrivate17m_defaultMaterial',
+    )
+    from ..QtQuick import QQuickShaderEffect
+    return QQuickShaderEffect._cuteAt(address)
+
+  @m_material.GET
+  def _getM_material(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickRectangularShadowPrivate::m_material'.
+    """
+    #  reads the data member QQuickItem *
+    #      QQuickRectangularShadowPrivate::m_material
+    address = self.uglySide.call(
+        'ritual_get_30QQuickRectangularShadowPrivate10m_material',
+    )
+    return QQuickItem._cuteAt(address)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickRectangularShadowPrivate::m_color'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickRectangularShadowPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QColor QQuickRectangularShadowPrivate::m_color
+    address = self.uglySide.call(
+        'ritual_get_30QQuickRectangularShadowPrivate7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_offset.GET
+  def _getM_offset(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D
+    QQuickRectangularShadowPrivate::m_offset' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickRectangularShadowPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector2D
+    #      QQuickRectangularShadowPrivate::m_offset
+    address = self.uglySide.call(
+        'ritual_get_30QQuickRectangularShadowPrivate8m_offset',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @m_blur.GET
+  def _getM_blur(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickRectangularShadowPrivate::m_blur'.
+    """
+    #  reads the data member qreal QQuickRectangularShadowPrivate::m_blur
+    return self.uglySide.call(
+        'ritual_get_30QQuickRectangularShadowPrivate6m_blur',
+    )
+
+  @m_radius.GET
+  def _getM_radius(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickRectangularShadowPrivate::m_radius'.
+    """
+    #  reads the data member qreal QQuickRectangularShadowPrivate::m_radius
+    return self.uglySide.call(
+        'ritual_get_30QQuickRectangularShadowPrivate8m_radius',
+    )
+
+  @m_spread.GET
+  def _getM_spread(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickRectangularShadowPrivate::m_spread'.
+    """
+    #  reads the data member qreal QQuickRectangularShadowPrivate::m_spread
+    return self.uglySide.call(
+        'ritual_get_30QQuickRectangularShadowPrivate8m_spread',
+    )
+
+  @m_cached.GET
+  def _getM_cached(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickRectangularShadowPrivate::m_cached'.
+    """
+    #  reads the data member bool QQuickRectangularShadowPrivate::m_cached
+    return self.uglySide.call(
+        'ritual_get_30QQuickRectangularShadowPrivate8m_cached',
+    )
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickRectangularShadowPrivate::m_initialized'.
+    """
+    #  reads the data member bool
+    #      QQuickRectangularShadowPrivate::m_initialized
+    return self.uglySide.call(
+        'ritual_get_30QQuickRectangularShadowPrivate13m_initialized',
+    )
 
   def getPadding(self) -> float:
     """
@@ -192,6 +326,139 @@ class QQuickRectangularShadowPrivate(QQuickItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_defaultMaterial.SET
+  def _setM_defaultMaterial(self, value: QQuickShaderEffect) -> None:
+    """
+    Writes Qt's data member 'QQuickShaderEffect *
+    QQuickRectangularShadowPrivate::m_defaultMaterial'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickShaderEffect
+    if not isinstance(value, (QQuickShaderEffect, NoneType)):
+      raise TypeException(
+          'm_defaultMaterial', value, QQuickShaderEffect, NoneType)
+    #  writes the data member QQuickShaderEffect *
+    #      QQuickRectangularShadowPrivate::m_defaultMaterial
+    self.uglySide.call(
+        'ritual_set_30QQuickRectangularShadowPrivate17m_defaultMaterial',
+        self._addressOf(value),
+    )
+
+  @m_material.SET
+  def _setM_material(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickRectangularShadowPrivate::m_material'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_material', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickRectangularShadowPrivate::m_material
+    self.uglySide.call(
+        'ritual_set_30QQuickRectangularShadowPrivate10m_material',
+        self._addressOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickRectangularShadowPrivate::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuickRectangularShadowPrivate::m_color
+    self.uglySide.call(
+        'ritual_set_30QQuickRectangularShadowPrivate7m_color',
+        self._valueOf(value),
+    )
+
+  @m_offset.SET
+  def _setM_offset(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D
+    QQuickRectangularShadowPrivate::m_offset'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_offset', value, QVector2D)
+    #  writes the data member QVector2D
+    #      QQuickRectangularShadowPrivate::m_offset
+    self.uglySide.call(
+        'ritual_set_30QQuickRectangularShadowPrivate8m_offset',
+        self._valueOf(value),
+    )
+
+  @m_blur.SET
+  def _setM_blur(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickRectangularShadowPrivate::m_blur'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_blur', value, int, float)
+    #  writes the data member qreal QQuickRectangularShadowPrivate::m_blur
+    self.uglySide.call(
+        'ritual_set_30QQuickRectangularShadowPrivate6m_blur', value,
+    )
+
+  @m_radius.SET
+  def _setM_radius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickRectangularShadowPrivate::m_radius'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_radius', value, int, float)
+    #  writes the data member qreal QQuickRectangularShadowPrivate::m_radius
+    self.uglySide.call(
+        'ritual_set_30QQuickRectangularShadowPrivate8m_radius', value,
+    )
+
+  @m_spread.SET
+  def _setM_spread(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickRectangularShadowPrivate::m_spread'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_spread', value, int, float)
+    #  writes the data member qreal QQuickRectangularShadowPrivate::m_spread
+    self.uglySide.call(
+        'ritual_set_30QQuickRectangularShadowPrivate8m_spread', value,
+    )
+
+  @m_cached.SET
+  def _setM_cached(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickRectangularShadowPrivate::m_cached'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_cached', value, bool)
+    #  writes the data member bool QQuickRectangularShadowPrivate::m_cached
+    self.uglySide.call(
+        'ritual_set_30QQuickRectangularShadowPrivate8m_cached', value,
+    )
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickRectangularShadowPrivate::m_initialized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool
+    #      QQuickRectangularShadowPrivate::m_initialized
+    self.uglySide.call(
+        'ritual_set_30QQuickRectangularShadowPrivate13m_initialized', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

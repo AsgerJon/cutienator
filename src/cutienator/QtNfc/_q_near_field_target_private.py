@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList, QObject
@@ -32,6 +34,10 @@ else:
   QByteArray = WAIT['QByteArray']
   QNdefMessage = WAIT['QNdefMessage']
   QVariant = WAIT['QVariant']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QNearFieldTargetPrivate(QObject):
@@ -51,7 +57,9 @@ class QNearFieldTargetPrivate(QObject):
   'writeNdefMessages', 'maxCommandLength', 'sendCommand', 'requestResponse',
   'disconnected', 'ndefMessageRead', 'requestCompleted', 'error',
   'setResponseForRequest'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QNearFieldTargetPrivate that Python can read are attributes, 1 in all:
+  'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -181,12 +189,31 @@ class QNearFieldTargetPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNearFieldTargetPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QNearFieldTarget]:
+    """
+    Reads Qt's data member 'QNearFieldTarget *
+    QNearFieldTargetPrivate::q_ptr'.
+    """
+    #  reads the data member QNearFieldTarget *
+    #      QNearFieldTargetPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_23QNearFieldTargetPrivate5q_ptr',
+    )
+    return QNearFieldTarget._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -320,6 +347,21 @@ class QNearFieldTargetPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QNearFieldTarget) -> None:
+    """
+    Writes Qt's data member 'QNearFieldTarget *
+    QNearFieldTargetPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QNearFieldTarget, NoneType)):
+      raise TypeException('q_ptr', value, QNearFieldTarget, NoneType)
+    #  writes the data member QNearFieldTarget *
+    #      QNearFieldTargetPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_23QNearFieldTargetPrivate5q_ptr', self._addressOf(value),
+    )
 
   @overload(QNearFieldTarget.RequestId, QVariant)
   @overload(QNearFieldTarget.RequestId, QVariant, bool)

@@ -134,3 +134,18 @@ void ritual_own_ZN21QPanGestureRecognizer5resetEP8QGesture(
 #endif  // !defined(QT_NO_GESTURES)
 
 #endif  // !defined(QT_NO_GESTURES)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_GESTURES)
+
+//  reads the data member const int QPanGestureRecognizer::m_pointCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QPanGestureRecognizer12m_pointCount(
+    QPanGestureRecognizer *self) {
+  return self->m_pointCount;
+}
+
+#endif  // !defined(QT_NO_GESTURES)

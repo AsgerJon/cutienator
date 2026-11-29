@@ -30,3 +30,21 @@ void ritual_ZN10Qt3DRender19QSceneImportFactoryD1Ev(
     Qt3DRender::QSceneImportFactory *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::QSceneImportFactory::QSceneImportFactory()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QSceneImportFactory *ritual_ZN10Qt3DRender19QSceneImportFactoryC1Ev() {
+  return new Qt3DRender::QSceneImportFactory();
+}
+
+//  Qt3DRender::QSceneImportFactory::QSceneImportFactory(const
+//      Qt3DRender::QSceneImportFactory &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QSceneImportFactory *ritual_ZN10Qt3DRender19QSceneImportFactoryC1ERKS0_(
+    const Qt3DRender::QSceneImportFactory *other) {
+  return new Qt3DRender::QSceneImportFactory(*other);
+}

@@ -77,6 +77,18 @@
     ],
     "ritual_own_ZN14QQuickShortcut5eventEP6QEvent": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_get_14QQuickShortcut9m_enabled": ["bool", "address"],
+    "ritual_set_14QQuickShortcut9m_enabled": ["nothing", "address", "bool"],
+    "ritual_get_14QQuickShortcut11m_completed": ["bool", "address"],
+    "ritual_set_14QQuickShortcut11m_completed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QQuickShortcut12m_autorepeat": ["bool", "address"],
+    "ritual_set_14QQuickShortcut12m_autorepeat": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QQuickShortcut9m_context": ["int", "address"],
+    "ritual_set_14QQuickShortcut9m_context": ["nothing", "address", "int"]
   }
 }

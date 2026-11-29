@@ -82,3 +82,48 @@ bool ritual_take_QIconLoaderEngineEntry(
 }
 
 #endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_ICON)
+#include <QtCore/qstring.h>
+
+//  QIconLoaderEngineEntry::QIconLoaderEngineEntry()
+extern "C" Q_DECL_EXPORT
+QIconLoaderEngineEntry *ritual_ZN22QIconLoaderEngineEntryC1Ev() {
+  return new CuteQIconLoaderEngineEntry();
+}
+
+//  reads the data member QString QIconLoaderEngineEntry::filename
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QIconLoaderEngineEntry8filename(
+    QIconLoaderEngineEntry *self) {
+  return new QString(self->filename);
+}
+
+//  writes the data member QString QIconLoaderEngineEntry::filename
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QIconLoaderEngineEntry8filename(
+    QIconLoaderEngineEntry *self,
+    const QString *value) {
+  self->filename = *value;
+}
+
+//  reads the data member QIconDirInfo QIconLoaderEngineEntry::dir
+extern "C" Q_DECL_EXPORT
+QIconDirInfo *ritual_get_22QIconLoaderEngineEntry3dir(
+    QIconLoaderEngineEntry *self) {
+  return &self->dir;
+}
+
+//  writes the data member QIconDirInfo QIconLoaderEngineEntry::dir
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QIconLoaderEngineEntry3dir(
+    QIconLoaderEngineEntry *self,
+    const QIconDirInfo *value) {
+  self->dir = *value;
+}
+
+#endif  // !defined(QT_NO_ICON)

@@ -5,6 +5,20 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN10WanderDataD1Ev": ["nothing", "address"]
+    "ritual_ZN10WanderDataD1Ev": ["nothing", "address"],
+    "ritual_ZN10WanderDataC1Ev": ["address"],
+    "ritual_ZN10WanderDataC1ERKS_": ["address", "address"],
+    "ritual_get_10WanderData5x_vel": ["double", "address"],
+    "ritual_set_10WanderData5x_vel": ["nothing", "address", "double"],
+    "ritual_get_10WanderData5y_vel": ["double", "address"],
+    "ritual_set_10WanderData5y_vel": ["nothing", "address", "double"],
+    "ritual_get_10WanderData6x_peak": ["double", "address"],
+    "ritual_set_10WanderData6x_peak": ["nothing", "address", "double"],
+    "ritual_get_10WanderData5x_var": ["double", "address"],
+    "ritual_set_10WanderData5x_var": ["nothing", "address", "double"],
+    "ritual_get_10WanderData6y_peak": ["double", "address"],
+    "ritual_set_10WanderData6y_peak": ["nothing", "address", "double"],
+    "ritual_get_10WanderData5y_var": ["double", "address"],
+    "ritual_set_10WanderData5y_var": ["nothing", "address", "double"]
   }
 }

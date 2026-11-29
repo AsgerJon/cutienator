@@ -234,3 +234,24 @@ bool ritual_take_QQuickWorkerScriptEngine(
     void *call) {
   return static_cast<CuteQQuickWorkerScriptEngine *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickWorkerScriptEnginePrivate *
+//      QQuickWorkerScriptEngine::d
+extern "C" Q_DECL_EXPORT
+QQuickWorkerScriptEnginePrivate *ritual_get_24QQuickWorkerScriptEngine1d(
+    QQuickWorkerScriptEngine *self) {
+  return self->d;
+}
+
+//  writes the data member QQuickWorkerScriptEnginePrivate *
+//      QQuickWorkerScriptEngine::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickWorkerScriptEngine1d(
+    QQuickWorkerScriptEngine *self,
+    QQuickWorkerScriptEnginePrivate *value) {
+  self->d = value;
+}

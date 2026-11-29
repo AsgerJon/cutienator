@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QScrollbarStyleAnimation(QNumberStyleAnimation):
   Every function of Qt's QScrollbarStyleAnimation that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'mode',
   'wasActive', 'setActive', 'updateCurrentTime'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QScrollbarStyleAnimation
+  that Python can read are attributes, 2 in all: '_mode', '_active'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +156,40 @@ class QScrollbarStyleAnimation(QNumberStyleAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScrollbarStyleAnimation, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _mode = Field()
+  _active = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_mode.GET
+  def _getMode(self) -> Mode:
+    """
+    Reads Qt's data member 'QScrollbarStyleAnimation::Mode
+    QScrollbarStyleAnimation::_mode'.
+    """
+    #  reads the data member Mode QScrollbarStyleAnimation::_mode
+    return QScrollbarStyleAnimation.Mode(self.uglySide.call(
+        'ritual_get_24QScrollbarStyleAnimation5_mode',
+    ))
+
+  @_active.GET
+  def _getActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QScrollbarStyleAnimation::_active'.
+    """
+    #  reads the data member bool QScrollbarStyleAnimation::_active
+    return self.uglySide.call(
+        'ritual_get_24QScrollbarStyleAnimation7_active',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -214,6 +246,33 @@ class QScrollbarStyleAnimation(QNumberStyleAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_mode.SET
+  def _setMode(self, value: Mode) -> None:
+    """
+    Writes Qt's data member 'QScrollbarStyleAnimation::Mode
+    QScrollbarStyleAnimation::_mode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QScrollbarStyleAnimation.Mode):
+      raise TypeException('_mode', value, QScrollbarStyleAnimation.Mode)
+    #  writes the data member Mode QScrollbarStyleAnimation::_mode
+    self.uglySide.call(
+        'ritual_set_24QScrollbarStyleAnimation5_mode', value.value,
+    )
+
+  @_active.SET
+  def _setActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QScrollbarStyleAnimation::_active'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_active', value, bool)
+    #  writes the data member bool QScrollbarStyleAnimation::_active
+    self.uglySide.call(
+        'ritual_set_24QScrollbarStyleAnimation7_active', value,
+    )
 
   @overload(bool)
   def setActive(self, active: bool) -> None:

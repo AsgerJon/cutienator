@@ -102,3 +102,23 @@ void ritual_own_ZN9Qt3DLogic5Logic7Handler16syncFromFrontEndEPKN8Qt3DCore5QNodeE
     bool firstTime) {
   self->Qt3DLogic::Logic::Handler::syncFromFrontEnd(frontEnd, firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Manager * Qt3DLogic::Logic::Handler::m_logicManager
+extern "C" Q_DECL_EXPORT
+Qt3DLogic::Logic::Manager *ritual_get_9Qt3DLogic5Logic7Handler14m_logicManager(
+    Qt3DLogic::Logic::Handler *self) {
+  return self->m_logicManager;
+}
+
+//  writes the data member Manager *
+//      Qt3DLogic::Logic::Handler::m_logicManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DLogic5Logic7Handler14m_logicManager(
+    Qt3DLogic::Logic::Handler *self,
+    Qt3DLogic::Logic::Manager *value) {
+  self->m_logicManager = value;
+}

@@ -211,3 +211,184 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QQuadPath7ElementD1Ev(QQuadPath::Element *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQuadPath::Element::Element(const QQuadPath::Element &other)
+extern "C" Q_DECL_EXPORT
+QQuadPath::Element *ritual_ZN9QQuadPath7ElementC1ERKS0_(
+    const QQuadPath::Element *other) {
+  return new QQuadPath::Element(*other);
+}
+
+//  reads the data member QVector2D QQuadPath::Element::sp
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_9QQuadPath7Element2sp(QQuadPath::Element *self) {
+  return &self->sp;
+}
+
+//  writes the data member QVector2D QQuadPath::Element::sp
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath7Element2sp(
+    QQuadPath::Element *self,
+    const QVector2D *value) {
+  self->sp = *value;
+}
+
+//  reads the data member QVector2D QQuadPath::Element::cp
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_9QQuadPath7Element2cp(QQuadPath::Element *self) {
+  return &self->cp;
+}
+
+//  writes the data member QVector2D QQuadPath::Element::cp
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath7Element2cp(
+    QQuadPath::Element *self,
+    const QVector2D *value) {
+  self->cp = *value;
+}
+
+//  reads the data member QVector2D QQuadPath::Element::ep
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_9QQuadPath7Element2ep(QQuadPath::Element *self) {
+  return &self->ep;
+}
+
+//  writes the data member QVector2D QQuadPath::Element::ep
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath7Element2ep(
+    QQuadPath::Element *self,
+    const QVector2D *value) {
+  self->ep = *value;
+}
+
+//  reads the data member int QQuadPath::Element::m_firstChildIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QQuadPath7Element17m_firstChildIndex(
+    QQuadPath::Element *self) {
+  return self->m_firstChildIndex;
+}
+
+//  writes the data member int QQuadPath::Element::m_firstChildIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath7Element17m_firstChildIndex(
+    QQuadPath::Element *self,
+    int value) {
+  self->m_firstChildIndex = value;
+}
+
+//  reads the data member quint8 QQuadPath::Element::m_numChildren
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_9QQuadPath7Element13m_numChildren(
+    QQuadPath::Element *self) {
+  return self->m_numChildren;
+}
+
+//  writes the data member quint8 QQuadPath::Element::m_numChildren
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath7Element13m_numChildren(
+    QQuadPath::Element *self,
+    quint8 value) {
+  self->m_numChildren = value;
+}
+
+//  reads the data member CurvatureFlags QQuadPath::Element::m_curvatureFlags
+extern "C" Q_DECL_EXPORT
+QQuadPath::Element::CurvatureFlags ritual_get_9QQuadPath7Element16m_curvatureFlags(
+    QQuadPath::Element *self) {
+  return self->m_curvatureFlags;
+}
+
+//  writes the data member CurvatureFlags
+//      QQuadPath::Element::m_curvatureFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath7Element16m_curvatureFlags(
+    QQuadPath::Element *self,
+    QQuadPath::Element::CurvatureFlags value) {
+  self->m_curvatureFlags = value;
+}
+
+//  reads the data member quint8 QQuadPath::Element::m_isSubpathStart
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_9QQuadPath7Element16m_isSubpathStart(
+    QQuadPath::Element *self) {
+  return self->m_isSubpathStart;
+}
+
+//  writes the data member quint8 QQuadPath::Element::m_isSubpathStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath7Element16m_isSubpathStart(
+    QQuadPath::Element *self,
+    quint8 value) {
+  self->m_isSubpathStart = value;
+}
+
+//  reads the data member quint8 QQuadPath::Element::m_isSubpathEnd
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_9QQuadPath7Element14m_isSubpathEnd(
+    QQuadPath::Element *self) {
+  return self->m_isSubpathEnd;
+}
+
+//  writes the data member quint8 QQuadPath::Element::m_isSubpathEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath7Element14m_isSubpathEnd(
+    QQuadPath::Element *self,
+    quint8 value) {
+  self->m_isSubpathEnd = value;
+}
+
+//  reads the data member quint8 QQuadPath::Element::m_isLine
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_9QQuadPath7Element8m_isLine(QQuadPath::Element *self) {
+  return self->m_isLine;
+}
+
+//  writes the data member quint8 QQuadPath::Element::m_isLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath7Element8m_isLine(
+    QQuadPath::Element *self,
+    quint8 value) {
+  self->m_isLine = value;
+}
+
+//  QList<QQuadPath::Element>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuadPath::Element> *ritual_list_make_QQuadPath__Element() {
+  return new QList<QQuadPath::Element>();
+}
+
+//  void QList<QQuadPath::Element>::append(const QQuadPath::Element &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuadPath__Element(
+    QList<QQuadPath::Element> *self,
+    const QQuadPath::Element *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuadPath::Element>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuadPath__Element(
+    const QList<QQuadPath::Element> *self) {
+  return self->size();
+}
+
+//  const QQuadPath::Element &QList<QQuadPath::Element>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuadPath::Element *ritual_list_at_QQuadPath__Element(
+    const QList<QQuadPath::Element> *self,
+    long long index) {
+  return new QQuadPath::Element(self->at(index));
+}
+
+//  QList<QQuadPath::Element>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuadPath__Element(QList<QQuadPath::Element> *self) {
+  delete self;
+}

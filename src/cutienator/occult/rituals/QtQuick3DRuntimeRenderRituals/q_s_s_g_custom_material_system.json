@@ -42,6 +42,10 @@
     ],
     "ritual_drop_QSSGCustomMaterialSystem__QSSGRhiShaderPipelinePtr": [
       "nothing", "address"
+    ],
+    "ritual_get_24QSSGCustomMaterialSystem7context": ["address", "address"],
+    "ritual_set_24QSSGCustomMaterialSystem7context": [
+      "nothing", "address", "address"
     ]
   }
 }

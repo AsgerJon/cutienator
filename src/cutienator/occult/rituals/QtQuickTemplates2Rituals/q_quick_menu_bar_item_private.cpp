@@ -963,3 +963,62 @@ void ritual_own_ZN24QQuickMenuBarItemPrivate21accessiblePressActionEv(
 }
 
 #endif  // QT_CONFIG(quicktemplates2_container)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quicktemplates2_container)
+
+//  QQuickMenuBarItemPrivate::QQuickMenuBarItemPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickMenuBarItemPrivate *ritual_ZN24QQuickMenuBarItemPrivateC1Ev() {
+  return new CuteQQuickMenuBarItemPrivate();
+}
+
+//  reads the data member bool QQuickMenuBarItemPrivate::highlighted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickMenuBarItemPrivate11highlighted(
+    QQuickMenuBarItemPrivate *self) {
+  return self->highlighted;
+}
+
+//  writes the data member bool QQuickMenuBarItemPrivate::highlighted
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMenuBarItemPrivate11highlighted(
+    QQuickMenuBarItemPrivate *self,
+    bool value) {
+  self->highlighted = value;
+}
+
+//  reads the data member QQuickMenu * QQuickMenuBarItemPrivate::menu
+extern "C" Q_DECL_EXPORT
+QQuickMenu *ritual_get_24QQuickMenuBarItemPrivate4menu(
+    QQuickMenuBarItemPrivate *self) {
+  return self->menu;
+}
+
+//  writes the data member QQuickMenu * QQuickMenuBarItemPrivate::menu
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMenuBarItemPrivate4menu(
+    QQuickMenuBarItemPrivate *self,
+    QQuickMenu *value) {
+  self->menu = value;
+}
+
+//  reads the data member QQuickMenuBar * QQuickMenuBarItemPrivate::menuBar
+extern "C" Q_DECL_EXPORT
+QQuickMenuBar *ritual_get_24QQuickMenuBarItemPrivate7menuBar(
+    QQuickMenuBarItemPrivate *self) {
+  return self->menuBar;
+}
+
+//  writes the data member QQuickMenuBar * QQuickMenuBarItemPrivate::menuBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMenuBarItemPrivate7menuBar(
+    QQuickMenuBarItemPrivate *self,
+    QQuickMenuBar *value) {
+  self->menuBar = value;
+}
+
+#endif  // QT_CONFIG(quicktemplates2_container)

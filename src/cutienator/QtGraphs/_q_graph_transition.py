@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
 from . import QGraphAnimation
 
@@ -44,7 +46,9 @@ class QGraphTransition(QObject, QQmlParserStatus):
   Every function of Qt's QGraphTransition that has a ritual and that Python
   can call so far, 5 names in all: 'metaObject', 'initialized', 'contains',
   'classBegin', 'componentComplete'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QGraphTransition that Python can read are attributes, 2 in all:
+  'm_animations', 'm_initialized'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -131,12 +135,42 @@ class QGraphTransition(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphTransition, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_animations = Field()
+  m_initialized = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_animations.GET
+  def _getM_animations(self) -> QList[QGraphAnimation]:
+    """
+    Reads Qt's data member 'QList<QGraphAnimation *>
+    QGraphTransition::m_animations' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGraphTransition. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGraphAnimation *>
+    #      QGraphTransition::m_animations
+    address = self.uglySide.call(
+        'ritual_get_16QGraphTransition12m_animations',
+    )
+    return QList[QGraphAnimation]._cuteInside(address, self)
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGraphTransition::m_initialized'.
+    """
+    #  reads the data member bool QGraphTransition::m_initialized
+    return self.uglySide.call('ritual_get_16QGraphTransition13m_initialized')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -161,6 +195,34 @@ class QGraphTransition(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_animations.SET
+  def _setM_animations(self, value: QList[QGraphAnimation]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphAnimation *>
+    QGraphTransition::m_animations'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphAnimation](value)
+    if not isinstance(value, QList[QGraphAnimation]):
+      raise TypeException('m_animations', value, QList[QGraphAnimation])
+    #  writes the data member QList<QGraphAnimation *>
+    #      QGraphTransition::m_animations
+    self.uglySide.call(
+        'ritual_set_16QGraphTransition12m_animations', self._valueOf(value),
+    )
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGraphTransition::m_initialized'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool QGraphTransition::m_initialized
+    self.uglySide.call('ritual_set_16QGraphTransition13m_initialized', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

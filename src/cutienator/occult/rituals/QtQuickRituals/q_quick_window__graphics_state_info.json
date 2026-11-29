@@ -4,6 +4,22 @@
     "QtQuick/qquickwindow.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN12QQuickWindow17GraphicsStateInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN12QQuickWindow17GraphicsStateInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN12QQuickWindow17GraphicsStateInfoC1Ev": ["address"],
+    "ritual_ZN12QQuickWindow17GraphicsStateInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_12QQuickWindow17GraphicsStateInfo16currentFrameSlot": [
+      "int", "address"
+    ],
+    "ritual_set_12QQuickWindow17GraphicsStateInfo16currentFrameSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12QQuickWindow17GraphicsStateInfo14framesInFlight": [
+      "int", "address"
+    ],
+    "ritual_set_12QQuickWindow17GraphicsStateInfo14framesInFlight": [
+      "nothing", "address", "int"
+    ]
   }
 }

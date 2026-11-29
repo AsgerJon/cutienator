@@ -7,6 +7,30 @@
   "sigils": {
     "ritual_ZN10Qt3DRender6Render7Texture17TextureUpdateInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render7Texture17TextureUpdateInfoC1Ev": [
+      "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render7Texture17TextureUpdateInfoC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render7Texture17TextureUpdateInfo10properties": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render7Texture17TextureUpdateInfo10properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render7Texture17TextureUpdateInfo6handle": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render7Texture17TextureUpdateInfo6handle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render7Texture17TextureUpdateInfo10handleType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render7Texture17TextureUpdateInfo10handleType": [
+      "nothing", "address", "int"
     ]
   }
 }

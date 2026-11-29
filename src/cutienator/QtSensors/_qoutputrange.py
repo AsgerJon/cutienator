@@ -9,7 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from ..QtCore import QList
 
 
@@ -25,8 +31,10 @@ class qoutputrange(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's qoutputrange yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's qoutputrange yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's qoutputrange that Python can
+  read are attributes, 3 in all: 'minimum', 'maximum', 'accuracy'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +77,14 @@ class qoutputrange(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qoutputrange, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  minimum = Field()
+  maximum = Field()
+  accuracy = Field()
 
   #  Virtual Variables
 
@@ -76,9 +92,66 @@ class qoutputrange(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @minimum.GET
+  def _getMinimum(self) -> float:
+    """
+    Reads Qt's data member 'qreal qoutputrange::minimum'.
+    """
+    #  reads the data member qreal qoutputrange::minimum
+    return self.uglySide.call('ritual_get_12qoutputrange7minimum')
+
+  @maximum.GET
+  def _getMaximum(self) -> float:
+    """
+    Reads Qt's data member 'qreal qoutputrange::maximum'.
+    """
+    #  reads the data member qreal qoutputrange::maximum
+    return self.uglySide.call('ritual_get_12qoutputrange7maximum')
+
+  @accuracy.GET
+  def _getAccuracy(self) -> float:
+    """
+    Reads Qt's data member 'qreal qoutputrange::accuracy'.
+    """
+    #  reads the data member qreal qoutputrange::accuracy
+    return self.uglySide.call('ritual_get_12qoutputrange8accuracy')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @minimum.SET
+  def _setMinimum(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal qoutputrange::minimum'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('minimum', value, int, float)
+    #  writes the data member qreal qoutputrange::minimum
+    self.uglySide.call('ritual_set_12qoutputrange7minimum', value)
+
+  @maximum.SET
+  def _setMaximum(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal qoutputrange::maximum'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('maximum', value, int, float)
+    #  writes the data member qreal qoutputrange::maximum
+    self.uglySide.call('ritual_set_12qoutputrange7maximum', value)
+
+  @accuracy.SET
+  def _setAccuracy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal qoutputrange::accuracy'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('accuracy', value, int, float)
+    #  writes the data member qreal qoutputrange::accuracy
+    self.uglySide.call('ritual_set_12qoutputrange8accuracy', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -88,9 +161,53 @@ class qoutputrange(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> qoutputrange:
+    """
+    Gives a new qoutputrange made by Qt's copy constructor: a C++
+    qoutputrange of its own, which Python owns, holding what this one holds.
+    """
+    return qoutputrange(self)
+
+  def __deepcopy__(self, memo: dict) -> qoutputrange:
+    """As '__copy__': C++ copies a qoutputrange whole."""
+    return qoutputrange(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'qoutputrange::qoutputrange()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qoutputrange.html#qoutputrange
+    """
+    #  qoutputrange::qoutputrange()
+    self._noteCreation(qoutputrange, lambda: Rituals.call(
+        'ritual_ZN12qoutputrangeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: qoutputrange) -> None:
+    """
+    Notes what was given, for Qt's 'qoutputrange::qoutputrange(const
+    qoutputrange &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qoutputrange.html#qoutputrange
+
+    Parameters
+    ----------
+
+    other : qoutputrange
+      Passed on as a value: Qt reads the C++ qoutputrange, which stays
+      Python's own.
+    """
+    #  qoutputrange::qoutputrange(const qoutputrange &other)
+    self._noteCreation(qoutputrange, lambda: Rituals.call(
+        'ritual_ZN12qoutputrangeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

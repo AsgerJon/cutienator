@@ -44,6 +44,8 @@
     ],
     "ritual_ZNK14QQmlMetaObject34constructorReturnAndParameterTypesI15QVarLengthArrayI9QMetaTypeLx10EEEEbRK16QQmlPropertyDataPT_P7QString": [
       "bool", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_14QQmlMetaObject2_m": ["address", "address"],
+    "ritual_set_14QQmlMetaObject2_m": ["nothing", "address", "address"]
   }
 }

@@ -184,3 +184,92 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV415SparseArrayNodeD1Ev(QV4::SparseArrayNode *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::SparseArrayNode::SparseArrayNode()
+extern "C" Q_DECL_EXPORT
+QV4::SparseArrayNode *ritual_ZN3QV415SparseArrayNodeC1Ev() {
+  return new QV4::SparseArrayNode();
+}
+
+//  QV4::SparseArrayNode::SparseArrayNode(const QV4::SparseArrayNode &other)
+extern "C" Q_DECL_EXPORT
+QV4::SparseArrayNode *ritual_ZN3QV415SparseArrayNodeC1ERKS0_(
+    const QV4::SparseArrayNode *other) {
+  return new QV4::SparseArrayNode(*other);
+}
+
+//  reads the data member quintptr QV4::SparseArrayNode::p
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_3QV415SparseArrayNode1p(QV4::SparseArrayNode *self) {
+  return self->p;
+}
+
+//  writes the data member quintptr QV4::SparseArrayNode::p
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415SparseArrayNode1p(
+    QV4::SparseArrayNode *self,
+    quintptr value) {
+  self->p = value;
+}
+
+//  reads the data member SparseArrayNode * QV4::SparseArrayNode::left
+extern "C" Q_DECL_EXPORT
+QV4::SparseArrayNode *ritual_get_3QV415SparseArrayNode4left(
+    QV4::SparseArrayNode *self) {
+  return self->left;
+}
+
+//  writes the data member SparseArrayNode * QV4::SparseArrayNode::left
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415SparseArrayNode4left(
+    QV4::SparseArrayNode *self,
+    QV4::SparseArrayNode *value) {
+  self->left = value;
+}
+
+//  reads the data member SparseArrayNode * QV4::SparseArrayNode::right
+extern "C" Q_DECL_EXPORT
+QV4::SparseArrayNode *ritual_get_3QV415SparseArrayNode5right(
+    QV4::SparseArrayNode *self) {
+  return self->right;
+}
+
+//  writes the data member SparseArrayNode * QV4::SparseArrayNode::right
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415SparseArrayNode5right(
+    QV4::SparseArrayNode *self,
+    QV4::SparseArrayNode *value) {
+  self->right = value;
+}
+
+//  reads the data member uint QV4::SparseArrayNode::size_left
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV415SparseArrayNode9size_left(QV4::SparseArrayNode *self) {
+  return self->size_left;
+}
+
+//  writes the data member uint QV4::SparseArrayNode::size_left
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415SparseArrayNode9size_left(
+    QV4::SparseArrayNode *self,
+    uint value) {
+  self->size_left = value;
+}
+
+//  reads the data member uint QV4::SparseArrayNode::value
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV415SparseArrayNode5value(QV4::SparseArrayNode *self) {
+  return self->value;
+}
+
+//  writes the data member uint QV4::SparseArrayNode::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415SparseArrayNode5value(
+    QV4::SparseArrayNode *self,
+    uint value) {
+  self->value = value;
+}

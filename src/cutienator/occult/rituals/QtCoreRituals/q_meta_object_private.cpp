@@ -380,3 +380,223 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QMetaObjectPrivateD1Ev(QMetaObjectPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMetaObjectPrivate::QMetaObjectPrivate()
+extern "C" Q_DECL_EXPORT
+QMetaObjectPrivate *ritual_ZN18QMetaObjectPrivateC1Ev() {
+  return new QMetaObjectPrivate();
+}
+
+//  QMetaObjectPrivate::QMetaObjectPrivate(const QMetaObjectPrivate &other)
+extern "C" Q_DECL_EXPORT
+QMetaObjectPrivate *ritual_ZN18QMetaObjectPrivateC1ERKS_(
+    const QMetaObjectPrivate *other) {
+  return new QMetaObjectPrivate(*other);
+}
+
+//  reads the data member int QMetaObjectPrivate::revision
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaObjectPrivate8revision(QMetaObjectPrivate *self) {
+  return self->revision;
+}
+
+//  writes the data member int QMetaObjectPrivate::revision
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaObjectPrivate8revision(
+    QMetaObjectPrivate *self,
+    int value) {
+  self->revision = value;
+}
+
+//  reads the data member int QMetaObjectPrivate::className
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaObjectPrivate9className(QMetaObjectPrivate *self) {
+  return self->className;
+}
+
+//  writes the data member int QMetaObjectPrivate::className
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaObjectPrivate9className(
+    QMetaObjectPrivate *self,
+    int value) {
+  self->className = value;
+}
+
+//  reads the data member int QMetaObjectPrivate::classInfoCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaObjectPrivate14classInfoCount(
+    QMetaObjectPrivate *self) {
+  return self->classInfoCount;
+}
+
+//  writes the data member int QMetaObjectPrivate::classInfoCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaObjectPrivate14classInfoCount(
+    QMetaObjectPrivate *self,
+    int value) {
+  self->classInfoCount = value;
+}
+
+//  reads the data member int QMetaObjectPrivate::classInfoData
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaObjectPrivate13classInfoData(
+    QMetaObjectPrivate *self) {
+  return self->classInfoData;
+}
+
+//  writes the data member int QMetaObjectPrivate::classInfoData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaObjectPrivate13classInfoData(
+    QMetaObjectPrivate *self,
+    int value) {
+  self->classInfoData = value;
+}
+
+//  reads the data member int QMetaObjectPrivate::methodCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaObjectPrivate11methodCount(QMetaObjectPrivate *self) {
+  return self->methodCount;
+}
+
+//  writes the data member int QMetaObjectPrivate::methodCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaObjectPrivate11methodCount(
+    QMetaObjectPrivate *self,
+    int value) {
+  self->methodCount = value;
+}
+
+//  reads the data member int QMetaObjectPrivate::methodData
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaObjectPrivate10methodData(QMetaObjectPrivate *self) {
+  return self->methodData;
+}
+
+//  writes the data member int QMetaObjectPrivate::methodData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaObjectPrivate10methodData(
+    QMetaObjectPrivate *self,
+    int value) {
+  self->methodData = value;
+}
+
+//  reads the data member int QMetaObjectPrivate::propertyCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaObjectPrivate13propertyCount(
+    QMetaObjectPrivate *self) {
+  return self->propertyCount;
+}
+
+//  writes the data member int QMetaObjectPrivate::propertyCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaObjectPrivate13propertyCount(
+    QMetaObjectPrivate *self,
+    int value) {
+  self->propertyCount = value;
+}
+
+//  reads the data member int QMetaObjectPrivate::propertyData
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaObjectPrivate12propertyData(QMetaObjectPrivate *self) {
+  return self->propertyData;
+}
+
+//  writes the data member int QMetaObjectPrivate::propertyData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaObjectPrivate12propertyData(
+    QMetaObjectPrivate *self,
+    int value) {
+  self->propertyData = value;
+}
+
+//  reads the data member int QMetaObjectPrivate::enumeratorCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaObjectPrivate15enumeratorCount(
+    QMetaObjectPrivate *self) {
+  return self->enumeratorCount;
+}
+
+//  writes the data member int QMetaObjectPrivate::enumeratorCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaObjectPrivate15enumeratorCount(
+    QMetaObjectPrivate *self,
+    int value) {
+  self->enumeratorCount = value;
+}
+
+//  reads the data member int QMetaObjectPrivate::enumeratorData
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaObjectPrivate14enumeratorData(
+    QMetaObjectPrivate *self) {
+  return self->enumeratorData;
+}
+
+//  writes the data member int QMetaObjectPrivate::enumeratorData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaObjectPrivate14enumeratorData(
+    QMetaObjectPrivate *self,
+    int value) {
+  self->enumeratorData = value;
+}
+
+//  reads the data member int QMetaObjectPrivate::constructorCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaObjectPrivate16constructorCount(
+    QMetaObjectPrivate *self) {
+  return self->constructorCount;
+}
+
+//  writes the data member int QMetaObjectPrivate::constructorCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaObjectPrivate16constructorCount(
+    QMetaObjectPrivate *self,
+    int value) {
+  self->constructorCount = value;
+}
+
+//  reads the data member int QMetaObjectPrivate::constructorData
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaObjectPrivate15constructorData(
+    QMetaObjectPrivate *self) {
+  return self->constructorData;
+}
+
+//  writes the data member int QMetaObjectPrivate::constructorData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaObjectPrivate15constructorData(
+    QMetaObjectPrivate *self,
+    int value) {
+  self->constructorData = value;
+}
+
+//  reads the data member int QMetaObjectPrivate::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaObjectPrivate5flags(QMetaObjectPrivate *self) {
+  return self->flags;
+}
+
+//  writes the data member int QMetaObjectPrivate::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaObjectPrivate5flags(
+    QMetaObjectPrivate *self,
+    int value) {
+  self->flags = value;
+}
+
+//  reads the data member int QMetaObjectPrivate::signalCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetaObjectPrivate11signalCount(QMetaObjectPrivate *self) {
+  return self->signalCount;
+}
+
+//  writes the data member int QMetaObjectPrivate::signalCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetaObjectPrivate11signalCount(
+    QMetaObjectPrivate *self,
+    int value) {
+  self->signalCount = value;
+}

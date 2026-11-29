@@ -82,3 +82,41 @@ bool ritual_take_Qt3DRender_QPolygonOffsetPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QPolygonOffsetPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float
+//      Qt3DRender::QPolygonOffsetPrivate::m_scaleFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender21QPolygonOffsetPrivate13m_scaleFactor(
+    Qt3DRender::QPolygonOffsetPrivate *self) {
+  return self->m_scaleFactor;
+}
+
+//  writes the data member float
+//      Qt3DRender::QPolygonOffsetPrivate::m_scaleFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QPolygonOffsetPrivate13m_scaleFactor(
+    Qt3DRender::QPolygonOffsetPrivate *self,
+    float value) {
+  self->m_scaleFactor = value;
+}
+
+//  reads the data member float
+//      Qt3DRender::QPolygonOffsetPrivate::m_depthSteps
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender21QPolygonOffsetPrivate12m_depthSteps(
+    Qt3DRender::QPolygonOffsetPrivate *self) {
+  return self->m_depthSteps;
+}
+
+//  writes the data member float
+//      Qt3DRender::QPolygonOffsetPrivate::m_depthSteps
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QPolygonOffsetPrivate12m_depthSteps(
+    Qt3DRender::QPolygonOffsetPrivate *self,
+    float value) {
+  self->m_depthSteps = value;
+}

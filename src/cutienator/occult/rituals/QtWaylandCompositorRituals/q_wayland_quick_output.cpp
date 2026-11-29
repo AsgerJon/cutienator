@@ -223,3 +223,60 @@ void ritual_drop_QWaylandQuickOutput__QQmlListProperty_QObject(
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+#if QT_CONFIG(wayland_compositor_quick)
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QObject *> QWaylandQuickOutput::m_children
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_19QWaylandQuickOutput10m_children(
+    QWaylandQuickOutput *self) {
+  return &self->m_children;
+}
+
+//  writes the data member QList<QObject *> QWaylandQuickOutput::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandQuickOutput10m_children(
+    QWaylandQuickOutput *self,
+    const QList<QObject *> *value) {
+  self->m_children = *value;
+}
+
+//  reads the data member bool QWaylandQuickOutput::m_updateScheduled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QWaylandQuickOutput17m_updateScheduled(
+    QWaylandQuickOutput *self) {
+  return self->m_updateScheduled;
+}
+
+//  writes the data member bool QWaylandQuickOutput::m_updateScheduled
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandQuickOutput17m_updateScheduled(
+    QWaylandQuickOutput *self,
+    bool value) {
+  self->m_updateScheduled = value;
+}
+
+//  reads the data member bool QWaylandQuickOutput::m_automaticFrameCallback
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QWaylandQuickOutput24m_automaticFrameCallback(
+    QWaylandQuickOutput *self) {
+  return self->m_automaticFrameCallback;
+}
+
+//  writes the data member bool QWaylandQuickOutput::m_automaticFrameCallback
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandQuickOutput24m_automaticFrameCallback(
+    QWaylandQuickOutput *self,
+    bool value) {
+  self->m_automaticFrameCallback = value;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)
+#endif  // QT_CONFIG(wayland_compositor_quick)

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +49,11 @@ class Attribute(Qt3DRender.Render.BackendNode):
   'syncFromFrontEnd', 'bufferId', 'name', 'nameId', 'vertexBaseType',
   'vertexSize', 'count', 'byteStride', 'byteOffset', 'divisor',
   'attributeType', 'isDirty', 'unsetDirty'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's Qt3DRender::Render::Attribute
+  that Python can read are attributes, 11 in all: 'm_bufferId', 'm_name',
+  'm_nameId', 'm_vertexBaseType', 'm_vertexSize', 'm_count', 'm_byteStride',
+  'm_byteOffset', 'm_divisor', 'm_attributeType', 'm_attributeDirty'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +96,153 @@ class Attribute(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::Attribute, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_bufferId = Field()
+  m_name = Field()
+  m_nameId = Field()
+  m_vertexBaseType = Field()
+  m_vertexSize = Field()
+  m_count = Field()
+  m_byteStride = Field()
+  m_byteOffset = Field()
+  m_divisor = Field()
+  m_attributeType = Field()
+  m_attributeDirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_bufferId.GET
+  def _getM_bufferId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Attribute::m_bufferId' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Attribute. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Attribute::m_bufferId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Attribute10m_bufferId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString Qt3DRender::Render::Attribute::m_name'.
+    """
+    #  reads the data member QString Qt3DRender::Render::Attribute::m_name
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Attribute6m_name',
+    )
+
+  @m_nameId.GET
+  def _getM_nameId(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DRender::Render::Attribute::m_nameId'.
+    """
+    #  reads the data member int Qt3DRender::Render::Attribute::m_nameId
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Attribute8m_nameId',
+    )
+
+  @m_vertexBaseType.GET
+  def _getM_vertexBaseType(self) -> Qt3DCore.QAttribute.VertexBaseType:
+    """
+    Reads Qt's data member 'Qt3DCore::QAttribute::VertexBaseType
+    Qt3DRender::Render::Attribute::m_vertexBaseType'.
+    """
+    #  reads the data member Qt3DCore::QAttribute::VertexBaseType
+    #      Qt3DRender::Render::Attribute::m_vertexBaseType
+    return Qt3DCore.QAttribute.VertexBaseType(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Attribute16m_vertexBaseType',
+    ))
+
+  @m_vertexSize.GET
+  def _getM_vertexSize(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    Qt3DRender::Render::Attribute::m_vertexSize'.
+    """
+    #  reads the data member uint Qt3DRender::Render::Attribute::m_vertexSize
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Attribute12m_vertexSize',
+    )
+
+  @m_count.GET
+  def _getM_count(self) -> int:
+    """
+    Reads Qt's data member 'uint Qt3DRender::Render::Attribute::m_count'.
+    """
+    #  reads the data member uint Qt3DRender::Render::Attribute::m_count
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Attribute7m_count',
+    )
+
+  @m_byteStride.GET
+  def _getM_byteStride(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    Qt3DRender::Render::Attribute::m_byteStride'.
+    """
+    #  reads the data member uint Qt3DRender::Render::Attribute::m_byteStride
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Attribute12m_byteStride',
+    )
+
+  @m_byteOffset.GET
+  def _getM_byteOffset(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    Qt3DRender::Render::Attribute::m_byteOffset'.
+    """
+    #  reads the data member uint Qt3DRender::Render::Attribute::m_byteOffset
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Attribute12m_byteOffset',
+    )
+
+  @m_divisor.GET
+  def _getM_divisor(self) -> int:
+    """
+    Reads Qt's data member 'uint Qt3DRender::Render::Attribute::m_divisor'.
+    """
+    #  reads the data member uint Qt3DRender::Render::Attribute::m_divisor
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Attribute9m_divisor',
+    )
+
+  @m_attributeType.GET
+  def _getM_attributeType(self) -> Qt3DCore.QAttribute.AttributeType:
+    """
+    Reads Qt's data member 'Qt3DCore::QAttribute::AttributeType
+    Qt3DRender::Render::Attribute::m_attributeType'.
+    """
+    #  reads the data member Qt3DCore::QAttribute::AttributeType
+    #      Qt3DRender::Render::Attribute::m_attributeType
+    return Qt3DCore.QAttribute.AttributeType(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Attribute15m_attributeType',
+    ))
+
+  @m_attributeDirty.GET
+  def _getM_attributeDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::Attribute::m_attributeDirty'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::Attribute::m_attributeDirty
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9Attribute16m_attributeDirty',
+    )
 
   def bufferId(self) -> Qt3DCore.QNodeId:
     """
@@ -267,6 +414,174 @@ class Attribute(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_bufferId.SET
+  def _setM_bufferId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Attribute::m_bufferId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_bufferId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Attribute::m_bufferId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Attribute10m_bufferId',
+        self._valueOf(value),
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString Qt3DRender::Render::Attribute::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString Qt3DRender::Render::Attribute::m_name
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Attribute6m_name', value,
+    )
+
+  @m_nameId.SET
+  def _setM_nameId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DRender::Render::Attribute::m_nameId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_nameId', value, int)
+    #  writes the data member int Qt3DRender::Render::Attribute::m_nameId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Attribute8m_nameId', value,
+    )
+
+  @m_vertexBaseType.SET
+  def _setM_vertexBaseType(
+      self,
+      value: Qt3DCore.QAttribute.VertexBaseType,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAttribute::VertexBaseType
+    Qt3DRender::Render::Attribute::m_vertexBaseType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QAttribute.VertexBaseType):
+      raise TypeException(
+          'm_vertexBaseType', value, Qt3DCore.QAttribute.VertexBaseType)
+    #  writes the data member Qt3DCore::QAttribute::VertexBaseType
+    #      Qt3DRender::Render::Attribute::m_vertexBaseType
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Attribute16m_vertexBaseType',
+        value.value,
+    )
+
+  @m_vertexSize.SET
+  def _setM_vertexSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    Qt3DRender::Render::Attribute::m_vertexSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_vertexSize', value, int)
+    #  writes the data member uint
+    #      Qt3DRender::Render::Attribute::m_vertexSize
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Attribute12m_vertexSize', value,
+    )
+
+  @m_count.SET
+  def _setM_count(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint Qt3DRender::Render::Attribute::m_count'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_count', value, int)
+    #  writes the data member uint Qt3DRender::Render::Attribute::m_count
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Attribute7m_count', value,
+    )
+
+  @m_byteStride.SET
+  def _setM_byteStride(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    Qt3DRender::Render::Attribute::m_byteStride'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_byteStride', value, int)
+    #  writes the data member uint
+    #      Qt3DRender::Render::Attribute::m_byteStride
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Attribute12m_byteStride', value,
+    )
+
+  @m_byteOffset.SET
+  def _setM_byteOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    Qt3DRender::Render::Attribute::m_byteOffset'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_byteOffset', value, int)
+    #  writes the data member uint
+    #      Qt3DRender::Render::Attribute::m_byteOffset
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Attribute12m_byteOffset', value,
+    )
+
+  @m_divisor.SET
+  def _setM_divisor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint Qt3DRender::Render::Attribute::m_divisor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_divisor', value, int)
+    #  writes the data member uint Qt3DRender::Render::Attribute::m_divisor
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Attribute9m_divisor', value,
+    )
+
+  @m_attributeType.SET
+  def _setM_attributeType(
+      self,
+      value: Qt3DCore.QAttribute.AttributeType,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAttribute::AttributeType
+    Qt3DRender::Render::Attribute::m_attributeType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QAttribute.AttributeType):
+      raise TypeException(
+          'm_attributeType', value, Qt3DCore.QAttribute.AttributeType)
+    #  writes the data member Qt3DCore::QAttribute::AttributeType
+    #      Qt3DRender::Render::Attribute::m_attributeType
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Attribute15m_attributeType',
+        value.value,
+    )
+
+  @m_attributeDirty.SET
+  def _setM_attributeDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::Attribute::m_attributeDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_attributeDirty', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::Attribute::m_attributeDirty
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9Attribute16m_attributeDirty', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

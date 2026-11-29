@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,8 +56,9 @@ class QPropertyBindingDataPointer(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QPropertyBindingDataPointer that has a ritual and
   that Python can call so far, 7 names in all: 'binding', 'setObservers',
   'fixupAfterMove', 'setFirstObserver', 'firstObserver', 'proxyData',
-  'observerCount'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'observerCount'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QPropertyBindingDataPointer that Python can read are
+  attributes, 1 in all: 'ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,7 +70,7 @@ class QPropertyBindingDataPointer(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 10 functions Qt declares: 1 a template; 1 Qt's library has no name
+  2 of the 12 functions Qt declares: 1 a template; 1 Qt's library has no name
   for it, and its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -173,12 +177,31 @@ class QPropertyBindingDataPointer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPropertyBindingDataPointer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ptr.GET
+  def _getPtr(self) -> Optional[QtPrivate.QPropertyBindingData]:
+    """
+    Reads Qt's data member 'const QtPrivate::QPropertyBindingData *
+    QPropertyBindingDataPointer::ptr'.
+    """
+    #  reads the data member const QtPrivate::QPropertyBindingData *
+    #      QPropertyBindingDataPointer::ptr
+    address = self.uglySide.call(
+        'ritual_get_27QPropertyBindingDataPointer3ptr',
+    )
+    return QtPrivate.QPropertyBindingData._cuteAt(address)
 
   def binding(self) -> Optional[QPropertyBindingPrivate]:
     """
@@ -241,6 +264,23 @@ class QPropertyBindingDataPointer(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ptr.SET
+  def _setPtr(self, value: QtPrivate.QPropertyBindingData) -> None:
+    """
+    Writes Qt's data member 'const QtPrivate::QPropertyBindingData *
+    QPropertyBindingDataPointer::ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtPrivate.QPropertyBindingData, NoneType)):
+      raise TypeException(
+          'ptr', value, QtPrivate.QPropertyBindingData, NoneType)
+    #  writes the data member const QtPrivate::QPropertyBindingData *
+    #      QPropertyBindingDataPointer::ptr
+    self.uglySide.call(
+        'ritual_set_27QPropertyBindingDataPointer3ptr',
+        self._addressOf(value),
+    )
+
   @overload(QPropertyObserver)
   @overload(NoneType)
   def setObservers(self, observer: Optional[QPropertyObserver]) -> None:
@@ -300,9 +340,60 @@ class QPropertyBindingDataPointer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPropertyBindingDataPointer:
+    """
+    Gives a new QPropertyBindingDataPointer made by Qt's copy constructor: a
+    C++ QPropertyBindingDataPointer of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QPropertyBindingDataPointer(self)
+
+  def __deepcopy__(self, memo: dict) -> QPropertyBindingDataPointer:
+    """As '__copy__': C++ copies a QPropertyBindingDataPointer whole."""
+    return QPropertyBindingDataPointer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPropertyBindingDataPointer::QPropertyBindingDataPointer()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertybindingdatapointer.html
+    """
+    #  QPropertyBindingDataPointer::QPropertyBindingDataPointer()
+    self._noteCreation(QPropertyBindingDataPointer, lambda: Rituals.call(
+        'ritual_ZN27QPropertyBindingDataPointerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPropertyBindingDataPointer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPropertyBindingDataPointer::QPropertyBindingDataPointer(const
+    QPropertyBindingDataPointer &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertybindingdatapointer.html
+
+    Parameters
+    ----------
+
+    other : QPropertyBindingDataPointer
+      Passed on as a value: Qt reads the C++ QPropertyBindingDataPointer,
+      which stays Python's own.
+    """
+    #  QPropertyBindingDataPointer::QPropertyBindingDataPointer(const
+    #      QPropertyBindingDataPointer &other)
+    self._noteCreation(QPropertyBindingDataPointer, lambda: Rituals.call(
+        'ritual_ZN27QPropertyBindingDataPointerC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

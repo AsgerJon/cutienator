@@ -26,3 +26,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QInputDeviceForeignD1Ev(QInputDeviceForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QInputDeviceForeign::QInputDeviceForeign()
+extern "C" Q_DECL_EXPORT
+QInputDeviceForeign *ritual_ZN19QInputDeviceForeignC1Ev() {
+  return new QInputDeviceForeign();
+}
+
+//  QInputDeviceForeign::QInputDeviceForeign(const QInputDeviceForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QInputDeviceForeign *ritual_ZN19QInputDeviceForeignC1ERKS_(
+    const QInputDeviceForeign *other) {
+  return new QInputDeviceForeign(*other);
+}

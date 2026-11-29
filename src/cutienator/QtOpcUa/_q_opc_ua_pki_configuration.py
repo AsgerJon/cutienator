@@ -403,6 +403,18 @@ class QOpcUaPkiConfiguration(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaPkiConfiguration:
+    """
+    Gives a new QOpcUaPkiConfiguration made by Qt's copy constructor: a C++
+    QOpcUaPkiConfiguration of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOpcUaPkiConfiguration(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaPkiConfiguration:
+    """As '__copy__': C++ copies a QOpcUaPkiConfiguration whole."""
+    return QOpcUaPkiConfiguration(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

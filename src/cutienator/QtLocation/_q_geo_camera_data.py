@@ -301,6 +301,18 @@ class QGeoCameraData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoCameraData:
+    """
+    Gives a new QGeoCameraData made by Qt's copy constructor: a C++
+    QGeoCameraData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoCameraData(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoCameraData:
+    """As '__copy__': C++ copies a QGeoCameraData whole."""
+    return QGeoCameraData(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGeoCameraData) -> bool:
     """

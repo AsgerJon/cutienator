@@ -38,3 +38,45 @@ void ritual_ZN27QRhiPipelineCacheDataReaderD1Ev(
     QRhiPipelineCacheDataReader *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiPipelineCacheDataReader::QRhiPipelineCacheDataReader(const
+//      QRhiPipelineCacheDataReader &other)
+extern "C" Q_DECL_EXPORT
+QRhiPipelineCacheDataReader *ritual_ZN27QRhiPipelineCacheDataReaderC1ERKS_(
+    const QRhiPipelineCacheDataReader *other) {
+  return new QRhiPipelineCacheDataReader(*other);
+}
+
+//  reads the data member const char * QRhiPipelineCacheDataReader::m_p
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_27QRhiPipelineCacheDataReader3m_p(
+    QRhiPipelineCacheDataReader *self) {
+  return self->m_p;
+}
+
+//  writes the data member const char * QRhiPipelineCacheDataReader::m_p
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QRhiPipelineCacheDataReader3m_p(
+    QRhiPipelineCacheDataReader *self,
+    const char *value) {
+  self->m_p = value;
+}
+
+//  reads the data member const char * QRhiPipelineCacheDataReader::m_end
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_27QRhiPipelineCacheDataReader5m_end(
+    QRhiPipelineCacheDataReader *self) {
+  return self->m_end;
+}
+
+//  writes the data member const char * QRhiPipelineCacheDataReader::m_end
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QRhiPipelineCacheDataReader5m_end(
+    QRhiPipelineCacheDataReader *self,
+    const char *value) {
+  self->m_end = value;
+}

@@ -122,3 +122,21 @@ void ritual_own_ZN26QGeoServiceProviderFactory12setQmlEngineEP10QQmlEngine(
     QQmlEngine *engine) {
   self->QGeoServiceProviderFactory::setQmlEngine(engine);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoServiceProviderFactory::QGeoServiceProviderFactory()
+extern "C" Q_DECL_EXPORT
+QGeoServiceProviderFactory *ritual_ZN26QGeoServiceProviderFactoryC1Ev() {
+  return new CuteQGeoServiceProviderFactory();
+}
+
+//  QGeoServiceProviderFactory::QGeoServiceProviderFactory(const
+//      QGeoServiceProviderFactory &other)
+extern "C" Q_DECL_EXPORT
+QGeoServiceProviderFactory *ritual_ZN26QGeoServiceProviderFactoryC1ERKS_(
+    const QGeoServiceProviderFactory *other) {
+  return new CuteQGeoServiceProviderFactory(*other);
+}

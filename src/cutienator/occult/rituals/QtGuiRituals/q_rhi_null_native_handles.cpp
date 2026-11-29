@@ -12,3 +12,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QRhiNullNativeHandlesD1Ev(QRhiNullNativeHandles *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiNullNativeHandles::QRhiNullNativeHandles()
+extern "C" Q_DECL_EXPORT
+QRhiNullNativeHandles *ritual_ZN21QRhiNullNativeHandlesC1Ev() {
+  return new QRhiNullNativeHandles();
+}
+
+//  QRhiNullNativeHandles::QRhiNullNativeHandles(const QRhiNullNativeHandles
+//      &other)
+extern "C" Q_DECL_EXPORT
+QRhiNullNativeHandles *ritual_ZN21QRhiNullNativeHandlesC1ERKS_(
+    const QRhiNullNativeHandles *other) {
+  return new QRhiNullNativeHandles(*other);
+}

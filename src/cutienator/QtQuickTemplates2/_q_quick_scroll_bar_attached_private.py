@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -62,13 +64,15 @@ class QQuickScrollBarAttachedPrivate(QObjectPrivate):
   'activateHorizontal', 'activateVertical', 'scrollHorizontal',
   'mirrorVertical', 'layoutHorizontal', 'layoutVertical',
   'itemGeometryChanged', 'itemImplicitWidthChanged',
-  'itemImplicitHeightChanged', 'itemDestroyed'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'itemImplicitHeightChanged', 'itemDestroyed'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's
+  QQuickScrollBarAttachedPrivate that Python can read are attributes, 3 in
+  all: 'flickable', 'horizontal', 'vertical'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  1 of the 17 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 18 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -187,6 +191,14 @@ class QQuickScrollBarAttachedPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickScrollBarAttachedPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  flickable = Field()
+  horizontal = Field()
+  vertical = Field()
 
   #  Virtual Variables
 
@@ -194,9 +206,102 @@ class QQuickScrollBarAttachedPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @flickable.GET
+  def _getFlickable(self) -> Optional[QQuickFlickable]:
+    """
+    Reads Qt's data member 'QQuickFlickable *
+    QQuickScrollBarAttachedPrivate::flickable'.
+    """
+    #  reads the data member QQuickFlickable *
+    #      QQuickScrollBarAttachedPrivate::flickable
+    address = self.uglySide.call(
+        'ritual_get_30QQuickScrollBarAttachedPrivate9flickable',
+    )
+    from ..QtQuick import QQuickFlickable
+    return QQuickFlickable._cuteAt(address)
+
+  @horizontal.GET
+  def _getHorizontal(self) -> Optional[QQuickScrollBar]:
+    """
+    Reads Qt's data member 'QQuickScrollBar *
+    QQuickScrollBarAttachedPrivate::horizontal'.
+    """
+    #  reads the data member QQuickScrollBar *
+    #      QQuickScrollBarAttachedPrivate::horizontal
+    address = self.uglySide.call(
+        'ritual_get_30QQuickScrollBarAttachedPrivate10horizontal',
+    )
+    from . import QQuickScrollBar
+    return QQuickScrollBar._cuteAt(address)
+
+  @vertical.GET
+  def _getVertical(self) -> Optional[QQuickScrollBar]:
+    """
+    Reads Qt's data member 'QQuickScrollBar *
+    QQuickScrollBarAttachedPrivate::vertical'.
+    """
+    #  reads the data member QQuickScrollBar *
+    #      QQuickScrollBarAttachedPrivate::vertical
+    address = self.uglySide.call(
+        'ritual_get_30QQuickScrollBarAttachedPrivate8vertical',
+    )
+    from . import QQuickScrollBar
+    return QQuickScrollBar._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @flickable.SET
+  def _setFlickable(self, value: QQuickFlickable) -> None:
+    """
+    Writes Qt's data member 'QQuickFlickable *
+    QQuickScrollBarAttachedPrivate::flickable'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickFlickable
+    if not isinstance(value, (QQuickFlickable, NoneType)):
+      raise TypeException('flickable', value, QQuickFlickable, NoneType)
+    #  writes the data member QQuickFlickable *
+    #      QQuickScrollBarAttachedPrivate::flickable
+    self.uglySide.call(
+        'ritual_set_30QQuickScrollBarAttachedPrivate9flickable',
+        self._addressOf(value),
+    )
+
+  @horizontal.SET
+  def _setHorizontal(self, value: QQuickScrollBar) -> None:
+    """
+    Writes Qt's data member 'QQuickScrollBar *
+    QQuickScrollBarAttachedPrivate::horizontal'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickScrollBar
+    if not isinstance(value, (QQuickScrollBar, NoneType)):
+      raise TypeException('horizontal', value, QQuickScrollBar, NoneType)
+    #  writes the data member QQuickScrollBar *
+    #      QQuickScrollBarAttachedPrivate::horizontal
+    self.uglySide.call(
+        'ritual_set_30QQuickScrollBarAttachedPrivate10horizontal',
+        self._addressOf(value),
+    )
+
+  @vertical.SET
+  def _setVertical(self, value: QQuickScrollBar) -> None:
+    """
+    Writes Qt's data member 'QQuickScrollBar *
+    QQuickScrollBarAttachedPrivate::vertical'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickScrollBar
+    if not isinstance(value, (QQuickScrollBar, NoneType)):
+      raise TypeException('vertical', value, QQuickScrollBar, NoneType)
+    #  writes the data member QQuickScrollBar *
+    #      QQuickScrollBarAttachedPrivate::vertical
+    self.uglySide.call(
+        'ritual_set_30QQuickScrollBarAttachedPrivate8vertical',
+        self._addressOf(value),
+    )
 
   @overload(QQuickFlickable)
   @overload(NoneType)
@@ -235,6 +340,21 @@ class QQuickScrollBarAttachedPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickScrollBarAttachedPrivate::QQuickScrollBarAttachedPrivate()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickscrollbarattachedprivate.html
+    """
+    #  QQuickScrollBarAttachedPrivate::QQuickScrollBarAttachedPrivate()
+    self._noteCreation(QQuickScrollBarAttachedPrivate, lambda: Rituals.call(
+        'ritual_ZN30QQuickScrollBarAttachedPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -81,3 +81,151 @@ void ritual_ZN14QQmlTypeLoader4Blob13PendingImportD1Ev(
     QQmlTypeLoader::Blob::PendingImport *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtQml/6.12.0/QtQml/private/qv4compileddata_p.h>
+#include <QtCore/qtyperevision.h>
+
+//  QQmlTypeLoader::Blob::PendingImport::PendingImport(const
+//      QQmlTypeLoader::Blob::PendingImport &other)
+extern "C" Q_DECL_EXPORT
+QQmlTypeLoader::Blob::PendingImport *ritual_ZN14QQmlTypeLoader4Blob13PendingImportC1ERKS1_(
+    const QQmlTypeLoader::Blob::PendingImport *other) {
+  return new QQmlTypeLoader::Blob::PendingImport(*other);
+}
+
+//  reads the data member QString QQmlTypeLoader::Blob::PendingImport::uri
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QQmlTypeLoader4Blob13PendingImport3uri(
+    QQmlTypeLoader::Blob::PendingImport *self) {
+  return new QString(self->uri);
+}
+
+//  writes the data member QString QQmlTypeLoader::Blob::PendingImport::uri
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlTypeLoader4Blob13PendingImport3uri(
+    QQmlTypeLoader::Blob::PendingImport *self,
+    const QString *value) {
+  self->uri = *value;
+}
+
+//  reads the data member QString
+//      QQmlTypeLoader::Blob::PendingImport::qualifier
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QQmlTypeLoader4Blob13PendingImport9qualifier(
+    QQmlTypeLoader::Blob::PendingImport *self) {
+  return new QString(self->qualifier);
+}
+
+//  writes the data member QString
+//      QQmlTypeLoader::Blob::PendingImport::qualifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlTypeLoader4Blob13PendingImport9qualifier(
+    QQmlTypeLoader::Blob::PendingImport *self,
+    const QString *value) {
+  self->qualifier = *value;
+}
+
+//  reads the data member QV4::CompiledData::Import::ImportType
+//      QQmlTypeLoader::Blob::PendingImport::type
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Import::ImportType ritual_get_14QQmlTypeLoader4Blob13PendingImport4type(
+    QQmlTypeLoader::Blob::PendingImport *self) {
+  return self->type;
+}
+
+//  writes the data member QV4::CompiledData::Import::ImportType
+//      QQmlTypeLoader::Blob::PendingImport::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlTypeLoader4Blob13PendingImport4type(
+    QQmlTypeLoader::Blob::PendingImport *self,
+    QV4::CompiledData::Import::ImportType value) {
+  self->type = value;
+}
+
+//  reads the data member QV4::CompiledData::Location
+//      QQmlTypeLoader::Blob::PendingImport::location
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_get_14QQmlTypeLoader4Blob13PendingImport8location(
+    QQmlTypeLoader::Blob::PendingImport *self) {
+  return &self->location;
+}
+
+//  writes the data member QV4::CompiledData::Location
+//      QQmlTypeLoader::Blob::PendingImport::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlTypeLoader4Blob13PendingImport8location(
+    QQmlTypeLoader::Blob::PendingImport *self,
+    const QV4::CompiledData::Location *value) {
+  self->location = *value;
+}
+
+//  reads the data member QQmlImports::ImportFlags
+//      QQmlTypeLoader::Blob::PendingImport::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QQmlTypeLoader4Blob13PendingImport5flags(
+    QQmlTypeLoader::Blob::PendingImport *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member QQmlImports::ImportFlags
+//      QQmlTypeLoader::Blob::PendingImport::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlTypeLoader4Blob13PendingImport5flags(
+    QQmlTypeLoader::Blob::PendingImport *self,
+    int value) {
+  self->flags = QFlags<QQmlImports::ImportFlag>::fromInt(value);
+}
+
+//  reads the data member quint8
+//      QQmlTypeLoader::Blob::PendingImport::precedence
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_14QQmlTypeLoader4Blob13PendingImport10precedence(
+    QQmlTypeLoader::Blob::PendingImport *self) {
+  return self->precedence;
+}
+
+//  writes the data member quint8
+//      QQmlTypeLoader::Blob::PendingImport::precedence
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlTypeLoader4Blob13PendingImport10precedence(
+    QQmlTypeLoader::Blob::PendingImport *self,
+    quint8 value) {
+  self->precedence = value;
+}
+
+//  reads the data member int QQmlTypeLoader::Blob::PendingImport::priority
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QQmlTypeLoader4Blob13PendingImport8priority(
+    QQmlTypeLoader::Blob::PendingImport *self) {
+  return self->priority;
+}
+
+//  writes the data member int QQmlTypeLoader::Blob::PendingImport::priority
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlTypeLoader4Blob13PendingImport8priority(
+    QQmlTypeLoader::Blob::PendingImport *self,
+    int value) {
+  self->priority = value;
+}
+
+//  reads the data member QTypeRevision
+//      QQmlTypeLoader::Blob::PendingImport::version
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_14QQmlTypeLoader4Blob13PendingImport7version(
+    QQmlTypeLoader::Blob::PendingImport *self) {
+  return &self->version;
+}
+
+//  writes the data member QTypeRevision
+//      QQmlTypeLoader::Blob::PendingImport::version
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlTypeLoader4Blob13PendingImport7version(
+    QQmlTypeLoader::Blob::PendingImport *self,
+    const QTypeRevision *value) {
+  self->version = *value;
+}

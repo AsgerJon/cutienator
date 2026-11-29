@@ -4422,3 +4422,19 @@ QByteArray *ritual_own_ZNK11QCP949Codec18convertFromUnicodeEPK5QChariPN20QString
 
 #endif  // QT_CONFIG(big_codecs)
 #endif  // QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+#if QT_CONFIG(big_codecs)
+
+//  QCP949Codec::QCP949Codec()
+extern "C" Q_DECL_EXPORT
+QCP949Codec *ritual_ZN11QCP949CodecC1Ev() {
+  return new CuteQCP949Codec();
+}
+
+#endif  // QT_CONFIG(big_codecs)
+#endif  // QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)

@@ -115,3 +115,58 @@ void ritual_ZN21QQuick3DBakedLightmap17loadPrefixChangedEv(
     QQuick3DBakedLightmap *self) {
   self->loadPrefixChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DBakedLightmap::QQuick3DBakedLightmap()
+extern "C" Q_DECL_EXPORT
+QQuick3DBakedLightmap *ritual_ZN21QQuick3DBakedLightmapC1Ev() {
+  return new QQuick3DBakedLightmap();
+}
+
+//  reads the data member bool QQuick3DBakedLightmap::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DBakedLightmap9m_enabled(
+    QQuick3DBakedLightmap *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuick3DBakedLightmap::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DBakedLightmap9m_enabled(
+    QQuick3DBakedLightmap *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member QString QQuick3DBakedLightmap::m_key
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QQuick3DBakedLightmap5m_key(
+    QQuick3DBakedLightmap *self) {
+  return new QString(self->m_key);
+}
+
+//  writes the data member QString QQuick3DBakedLightmap::m_key
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DBakedLightmap5m_key(
+    QQuick3DBakedLightmap *self,
+    const QString *value) {
+  self->m_key = *value;
+}
+
+//  reads the data member QString QQuick3DBakedLightmap::m_loadPrefix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QQuick3DBakedLightmap12m_loadPrefix(
+    QQuick3DBakedLightmap *self) {
+  return new QString(self->m_loadPrefix);
+}
+
+//  writes the data member QString QQuick3DBakedLightmap::m_loadPrefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DBakedLightmap12m_loadPrefix(
+    QQuick3DBakedLightmap *self,
+    const QString *value) {
+  self->m_loadPrefix = *value;
+}

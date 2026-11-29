@@ -47,6 +47,22 @@
     "ritual_own_ZN15QGles2SwapChain17isFormatSupportedEN13QRhiSwapChain6FormatE": [
       "bool", "address", "int"
     ],
-    "ritual_own_ZN15QGles2SwapChain14createOrResizeEv": ["bool", "address"]
+    "ritual_own_ZN15QGles2SwapChain14createOrResizeEv": ["bool", "address"],
+    "ritual_get_15QGles2SwapChain7surface": ["address", "address"],
+    "ritual_set_15QGles2SwapChain7surface": ["nothing", "address", "address"],
+    "ritual_get_15QGles2SwapChain9pixelSize": ["address", "address"],
+    "ritual_set_15QGles2SwapChain9pixelSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QGles2SwapChain10timestamps": ["address", "address"],
+    "ritual_set_15QGles2SwapChain10timestamps": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QGles2SwapChain25currentTimestampPairIndex": [
+      "int", "address"
+    ],
+    "ritual_set_15QGles2SwapChain25currentTimestampPairIndex": [
+      "nothing", "address", "int"
+    ]
   }
 }

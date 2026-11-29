@@ -342,3 +342,28 @@ bool ritual_take_QQuickPathAnimationAnimator(
 }
 
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+
+//  reads the data member QQuickPathAnimationPrivate *
+//      QQuickPathAnimationAnimator::animationTemplate
+extern "C" Q_DECL_EXPORT
+QQuickPathAnimationPrivate *ritual_get_27QQuickPathAnimationAnimator17animationTemplate(
+    QQuickPathAnimationAnimator *self) {
+  return self->animationTemplate;
+}
+
+//  writes the data member QQuickPathAnimationPrivate *
+//      QQuickPathAnimationAnimator::animationTemplate
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickPathAnimationAnimator17animationTemplate(
+    QQuickPathAnimationAnimator *self,
+    QQuickPathAnimationPrivate *value) {
+  self->animationTemplate = value;
+}
+
+#endif  // QT_CONFIG(quick_path)

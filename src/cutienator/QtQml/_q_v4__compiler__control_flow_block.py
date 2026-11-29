@@ -15,10 +15,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ControlFlowBlock(QV4.Compiler.ControlFlowUnwind):
@@ -41,7 +49,9 @@ class ControlFlowBlock(QV4.Compiler.ControlFlowUnwind):
   Every function of Qt's QV4::Compiler::ControlFlowBlock that has a ritual
   and that Python can call so far, 1 name in all: 'requiresUnwind'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QV4::Compiler::ControlFlowBlock
+  that Python can read are attributes, 1 in all: 'block'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +63,7 @@ class ControlFlowBlock(QV4.Compiler.ControlFlowUnwind):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 leans on 'QV4.
+  2 of the 4 functions Qt declares: 2 leans on 'QV4.
 
   What to expect
   --------------
@@ -99,6 +109,12 @@ class ControlFlowBlock(QV4.Compiler.ControlFlowUnwind):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Compiler::ControlFlowBlock, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  block = Field()
 
   #  Virtual Variables
 
@@ -106,9 +122,37 @@ class ControlFlowBlock(QV4.Compiler.ControlFlowUnwind):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @block.GET
+  def _getBlock(self) -> Optional[QV4.Compiler.Context]:
+    """
+    Reads Qt's data member 'QV4::Compiler::Context *
+    QV4::Compiler::ControlFlowBlock::block'.
+    """
+    #  reads the data member Context * QV4::Compiler::ControlFlowBlock::block
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler16ControlFlowBlock5block',
+    )
+    return QV4.Compiler.Context._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @block.SET
+  def _setBlock(self, value: QV4.Compiler.Context) -> None:
+    """
+    Writes Qt's data member 'QV4::Compiler::Context *
+    QV4::Compiler::ControlFlowBlock::block'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Compiler.Context, NoneType)):
+      raise TypeException('block', value, QV4.Compiler.Context, NoneType)
+    #  writes the data member Context *
+    #      QV4::Compiler::ControlFlowBlock::block
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler16ControlFlowBlock5block',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,16 +169,27 @@ class ControlFlowBlock(QV4.Compiler.ControlFlowUnwind):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QV4::Compiler::ControlFlowBlock::ControlFlowBlock(Codegen *cg,
-    QQmlJS::AST::Node *ast)': leans on
-    'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Instr::
-    Type, QV4::Moth::Instr const&, int)', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    - Qt's 'QV4::Compiler::ControlFlowBlock::ControlFlowBlock(Codegen *cg,
+      QQmlJS::AST::Node *ast)': leans on
+      'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Instr::
+      Type, QV4::Moth::Instr const&, int)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QV4::Compiler::ControlFlowBlock::ControlFlowBlock(const
+      QV4::Compiler::ControlFlowBlock &other)': leans on
+      'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Instr::
+      Type, QV4::Moth::Instr const&, int)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QV4.Compiler.ControlFlowBlock.__init__' has no cute function yet. "
         "Qt's 'QV4::Compiler::ControlFlowBlock::ControlFlowBlock(Codegen "
         "*cg, QQmlJS::AST::Node *ast)': leans on "
+        "'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Inst"
+        "r::Type, QV4::Moth::Instr const&, int)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's "
+        "'QV4::Compiler::ControlFlowBlock::ControlFlowBlock(const "
+        "QV4::Compiler::ControlFlowBlock &other)': leans on "
         "'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Inst"
         "r::Type, QV4::Moth::Instr const&, int)', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "

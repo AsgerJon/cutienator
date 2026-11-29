@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -272,3 +272,16 @@ class QQuickDirection(QObject):
     address = self.uglySide.call(ritual, self._valueOf(from_, 'QPointF'))
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
+
+
+#  Qt's 'QList<QQuickDirection *>': the list of QQuickDirection, which
+#  'QList[QQuickDirection]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuickDirection.
+QList.createKind(
+    QQuickDirection, 'address',
+    make='ritual_list_make_QQuickDirection_ptr',
+    add='ritual_list_add_QQuickDirection_ptr',
+    size='ritual_list_size_QQuickDirection_ptr',
+    at='ritual_list_at_QQuickDirection_ptr',
+    drop='ritual_list_drop_QQuickDirection_ptr',
+)

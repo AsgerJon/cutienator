@@ -48,3 +48,28 @@ void ritual_ZN12QQmlNotifier10emitNotifyEP20QQmlNotifierEndpointPPv(
     void **a) {
   QQmlNotifier::emitNotify(a0, a);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlNotifier::QQmlNotifier(const QQmlNotifier &other)
+extern "C" Q_DECL_EXPORT
+QQmlNotifier *ritual_ZN12QQmlNotifierC1ERKS_(const QQmlNotifier *other) {
+  return new QQmlNotifier(*other);
+}
+
+//  reads the data member QQmlNotifierEndpoint * QQmlNotifier::endpoints
+extern "C" Q_DECL_EXPORT
+QQmlNotifierEndpoint *ritual_get_12QQmlNotifier9endpoints(
+    QQmlNotifier *self) {
+  return self->endpoints;
+}
+
+//  writes the data member QQmlNotifierEndpoint * QQmlNotifier::endpoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlNotifier9endpoints(
+    QQmlNotifier *self,
+    QQmlNotifierEndpoint *value) {
+  self->endpoints = value;
+}

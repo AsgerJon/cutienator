@@ -469,6 +469,17 @@ class QGeoAddress(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoAddress:
+    """
+    Gives a new QGeoAddress made by Qt's copy constructor: a C++ QGeoAddress
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QGeoAddress(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoAddress:
+    """As '__copy__': C++ copies a QGeoAddress whole."""
+    return QGeoAddress(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGeoAddress) -> bool:
     """

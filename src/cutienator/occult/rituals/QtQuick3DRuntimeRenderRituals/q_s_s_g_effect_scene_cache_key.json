@@ -14,6 +14,28 @@
     "ritual_ZNK23QSSGEffectSceneCacheKeyeqERKS_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN23QSSGEffectSceneCacheKeyD1Ev": ["nothing", "address"]
+    "ritual_ZN23QSSGEffectSceneCacheKeyD1Ev": ["nothing", "address"],
+    "ritual_ZN23QSSGEffectSceneCacheKeyC1Ev": ["address"],
+    "ritual_ZN23QSSGEffectSceneCacheKeyC1ERKS_": ["address", "address"],
+    "ritual_get_23QSSGEffectSceneCacheKey15m_shaderPathKey": [
+      "address", "address"
+    ],
+    "ritual_set_23QSSGEffectSceneCacheKey15m_shaderPathKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSSGEffectSceneCacheKey5m_cmd": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_23QSSGEffectSceneCacheKey5m_cmd": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_23QSSGEffectSceneCacheKey11m_ubufIndex": ["int", "address"],
+    "ritual_set_23QSSGEffectSceneCacheKey11m_ubufIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QSSGEffectSceneCacheKey10m_hashCode": ["size_t", "address"],
+    "ritual_set_23QSSGEffectSceneCacheKey10m_hashCode": [
+      "nothing", "address", "size_t"
+    ]
   }
 }

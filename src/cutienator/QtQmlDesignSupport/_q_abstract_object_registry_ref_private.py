@@ -16,9 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -52,7 +54,9 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
   and that Python can call so far, 6 names in all: 'q_func',
   'handleObjectAdded', 'handleObjectRemoved', 'key', 'handleInitialObjects',
   'registry'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QAbstractObjectRegistryRefPrivate that Python can read are attributes, 2 in
+  all: 'm_key', 'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +156,47 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractObjectRegistryRefPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_key = Field()
+  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_key.GET
+  def _getM_key(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QAbstractObjectRegistryRefPrivate::m_key'.
+    """
+    #  reads the data member QString QAbstractObjectRegistryRefPrivate::m_key
+    return self.uglySide.call(
+        'ritual_get_33QAbstractObjectRegistryRefPrivate5m_key',
+    )
+
+  @m_data.GET
+  def _getM_data(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QAbstractObjectRegistryRefPrivate::m_data' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstractObjectRegistryRefPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QAbstractObjectRegistryRefPrivate::m_data
+    address = self.uglySide.call(
+        'ritual_get_33QAbstractObjectRegistryRefPrivate6m_data',
+    )
+    from ..QtCore import QObject
+    return QList[QObject]._cuteInside(address, self)
 
   def key(self) -> str:
     """
@@ -203,6 +242,40 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_key.SET
+  def _setM_key(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QAbstractObjectRegistryRefPrivate::m_key'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_key', value, str)
+    #  writes the data member QString
+    #      QAbstractObjectRegistryRefPrivate::m_key
+    self.uglySide.call(
+        'ritual_set_33QAbstractObjectRegistryRefPrivate5m_key', value,
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QAbstractObjectRegistryRefPrivate::m_data'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('m_data', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QAbstractObjectRegistryRefPrivate::m_data
+    self.uglySide.call(
+        'ritual_set_33QAbstractObjectRegistryRefPrivate6m_data',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

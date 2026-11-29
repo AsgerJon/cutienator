@@ -32,3 +32,21 @@ void ritual_ZN25QQmlCppOnAssignmentHelperD1Ev(
     QQmlCppOnAssignmentHelper *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlCppOnAssignmentHelper::QQmlCppOnAssignmentHelper()
+extern "C" Q_DECL_EXPORT
+QQmlCppOnAssignmentHelper *ritual_ZN25QQmlCppOnAssignmentHelperC1Ev() {
+  return new QQmlCppOnAssignmentHelper();
+}
+
+//  QQmlCppOnAssignmentHelper::QQmlCppOnAssignmentHelper(const
+//      QQmlCppOnAssignmentHelper &other)
+extern "C" Q_DECL_EXPORT
+QQmlCppOnAssignmentHelper *ritual_ZN25QQmlCppOnAssignmentHelperC1ERKS_(
+    const QQmlCppOnAssignmentHelper *other) {
+  return new QQmlCppOnAssignmentHelper(*other);
+}

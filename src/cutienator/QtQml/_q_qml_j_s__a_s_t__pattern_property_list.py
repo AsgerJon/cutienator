@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,9 @@ class PatternPropertyList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::PatternPropertyList that has a ritual
   and that Python can call so far, 4 names in all: 'boundNames', 'finish',
   'firstSourceLocation', 'lastSourceLocation'. It can be made from Python, in
-  2 ways; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's
+  QQmlJS::AST::PatternPropertyList that Python can read are attributes, 2 in
+  all: 'property', 'next'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +92,45 @@ class PatternPropertyList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::PatternPropertyList, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  property = Field()
+  next = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @property.GET
+  def _getProperty(self) -> Optional[QQmlJS.AST.PatternProperty]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::PatternProperty *
+    QQmlJS::AST::PatternPropertyList::property'.
+    """
+    #  reads the data member PatternProperty *
+    #      QQmlJS::AST::PatternPropertyList::property
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST19PatternPropertyList8property',
+    )
+    return QQmlJS.AST.PatternProperty._cuteAt(address)
+
+  @next.GET
+  def _getNext(self) -> Optional[PatternPropertyList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::PatternPropertyList *
+    QQmlJS::AST::PatternPropertyList::next'.
+    """
+    #  reads the data member PatternPropertyList *
+    #      QQmlJS::AST::PatternPropertyList::next
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST19PatternPropertyList4next',
+    )
+    return PatternPropertyList._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -150,6 +187,39 @@ class PatternPropertyList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @property.SET
+  def _setProperty(self, value: QQmlJS.AST.PatternProperty) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::PatternProperty *
+    QQmlJS::AST::PatternPropertyList::property'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.PatternProperty, NoneType)):
+      raise TypeException(
+          'property', value, QQmlJS.AST.PatternProperty, NoneType)
+    #  writes the data member PatternProperty *
+    #      QQmlJS::AST::PatternPropertyList::property
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST19PatternPropertyList8property',
+        self._addressOf(value),
+    )
+
+  @next.SET
+  def _setNext(self, value: PatternPropertyList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::PatternPropertyList *
+    QQmlJS::AST::PatternPropertyList::next'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (PatternPropertyList, NoneType)):
+      raise TypeException('next', value, PatternPropertyList, NoneType)
+    #  writes the data member PatternPropertyList *
+    #      QQmlJS::AST::PatternPropertyList::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST19PatternPropertyList4next',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

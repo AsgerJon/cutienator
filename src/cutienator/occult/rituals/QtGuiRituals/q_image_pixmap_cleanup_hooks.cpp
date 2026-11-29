@@ -136,3 +136,21 @@ void ritual_ZN24QImagePixmapCleanupHooksD1Ev(
     QImagePixmapCleanupHooks *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QImagePixmapCleanupHooks::QImagePixmapCleanupHooks()
+extern "C" Q_DECL_EXPORT
+QImagePixmapCleanupHooks *ritual_ZN24QImagePixmapCleanupHooksC1Ev() {
+  return new QImagePixmapCleanupHooks();
+}
+
+//  QImagePixmapCleanupHooks::QImagePixmapCleanupHooks(const
+//      QImagePixmapCleanupHooks &other)
+extern "C" Q_DECL_EXPORT
+QImagePixmapCleanupHooks *ritual_ZN24QImagePixmapCleanupHooksC1ERKS_(
+    const QImagePixmapCleanupHooks *other) {
+  return new QImagePixmapCleanupHooks(*other);
+}

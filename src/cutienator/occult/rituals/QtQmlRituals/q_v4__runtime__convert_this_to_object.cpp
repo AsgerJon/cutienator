@@ -23,3 +23,21 @@ void ritual_ZN3QV47Runtime19ConvertThisToObjectD1Ev(
     QV4::Runtime::ConvertThisToObject *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Runtime::ConvertThisToObject::ConvertThisToObject()
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::ConvertThisToObject *ritual_ZN3QV47Runtime19ConvertThisToObjectC1Ev() {
+  return new QV4::Runtime::ConvertThisToObject();
+}
+
+//  QV4::Runtime::ConvertThisToObject::ConvertThisToObject(const
+//      QV4::Runtime::ConvertThisToObject &other)
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::ConvertThisToObject *ritual_ZN3QV47Runtime19ConvertThisToObjectC1ERKS1_(
+    const QV4::Runtime::ConvertThisToObject *other) {
+  return new QV4::Runtime::ConvertThisToObject(*other);
+}

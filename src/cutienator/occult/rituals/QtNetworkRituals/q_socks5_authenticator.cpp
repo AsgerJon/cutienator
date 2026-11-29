@@ -264,3 +264,21 @@ QString *ritual_own_ZN20QSocks5Authenticator11errorStringEv(
 
 #endif  // QT_CONFIG(socks5)
 #endif  // QT_CONFIG(socks5)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(socks5)
+#if QT_CONFIG(socks5)
+
+//  QSocks5Authenticator::QSocks5Authenticator(const QSocks5Authenticator
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSocks5Authenticator *ritual_ZN20QSocks5AuthenticatorC1ERKS_(
+    const QSocks5Authenticator *other) {
+  return new CuteQSocks5Authenticator(*other);
+}
+
+#endif  // QT_CONFIG(socks5)
+#endif  // QT_CONFIG(socks5)

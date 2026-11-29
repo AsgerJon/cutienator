@@ -25,6 +25,14 @@
     ],
     "ritual_ZN19DeclarativePieSlice18handleBrushChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19DeclarativePieSlice15m_brushFilename": ["text", "address"],
+    "ritual_set_19DeclarativePieSlice15m_brushFilename": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19DeclarativePieSlice12m_brushImage": ["address", "address"],
+    "ritual_set_19DeclarativePieSlice12m_brushImage": [
+      "nothing", "address", "address"
     ]
   }
 }

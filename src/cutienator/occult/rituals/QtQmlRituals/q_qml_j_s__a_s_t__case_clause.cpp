@@ -264,3 +264,70 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST10CaseClause18lastSourceLocatio
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::CaseClause::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::CaseClause::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST10CaseClause10expression(
+    QQmlJS::AST::CaseClause *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::CaseClause::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST10CaseClause10expression(
+    QQmlJS::AST::CaseClause *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member StatementList * QQmlJS::AST::CaseClause::statements
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::StatementList *ritual_get_6QQmlJS3AST10CaseClause10statements(
+    QQmlJS::AST::CaseClause *self) {
+  return self->statements;
+}
+
+//  writes the data member StatementList *
+//      QQmlJS::AST::CaseClause::statements
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST10CaseClause10statements(
+    QQmlJS::AST::CaseClause *self,
+    QQmlJS::AST::StatementList *value) {
+  self->statements = value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::CaseClause::caseToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST10CaseClause9caseToken(
+    QQmlJS::AST::CaseClause *self) {
+  return &self->caseToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::CaseClause::caseToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST10CaseClause9caseToken(
+    QQmlJS::AST::CaseClause *self,
+    const QQmlJS::SourceLocation *value) {
+  self->caseToken = *value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::CaseClause::colonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST10CaseClause10colonToken(
+    QQmlJS::AST::CaseClause *self) {
+  return &self->colonToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::CaseClause::colonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST10CaseClause10colonToken(
+    QQmlJS::AST::CaseClause *self,
+    const QQmlJS::SourceLocation *value) {
+  self->colonToken = *value;
+}

@@ -43,6 +43,8 @@
     ],
     "ritual_own_ZN19QQuickImageProvider14requestTextureERK7QStringP5QSizeRKS3_": [
       "address", "address", "text", "address", "address"
-    ]
+    ],
+    "ritual_get_19QQuickImageProvider1d": ["address", "address"],
+    "ritual_set_19QQuickImageProvider1d": ["nothing", "address", "address"]
   }
 }

@@ -25,3 +25,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QQuickBasicThemeD1Ev(QQuickBasicTheme *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickBasicTheme::QQuickBasicTheme()
+extern "C" Q_DECL_EXPORT
+QQuickBasicTheme *ritual_ZN16QQuickBasicThemeC1Ev() {
+  return new QQuickBasicTheme();
+}
+
+//  QQuickBasicTheme::QQuickBasicTheme(const QQuickBasicTheme &other)
+extern "C" Q_DECL_EXPORT
+QQuickBasicTheme *ritual_ZN16QQuickBasicThemeC1ERKS_(
+    const QQuickBasicTheme *other) {
+  return new QQuickBasicTheme(*other);
+}

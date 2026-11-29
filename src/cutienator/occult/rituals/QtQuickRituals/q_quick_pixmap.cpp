@@ -389,3 +389,58 @@ bool ritual_ZN12QQuickPixmap21isScalableImageFormatERK4QUrl(
     const QUrl *url) {
   return QQuickPixmap::isScalableImageFormat(*url);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QQuickPixmapData * QQuickPixmap::d
+extern "C" Q_DECL_EXPORT
+QQuickPixmapData *ritual_get_12QQuickPixmap1d(QQuickPixmap *self) {
+  return self->d;
+}
+
+//  writes the data member QQuickPixmapData * QQuickPixmap::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickPixmap1d(
+    QQuickPixmap *self,
+    QQuickPixmapData *value) {
+  self->d = value;
+}
+
+//  QList<QQuickPixmap *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickPixmap *> *ritual_list_make_QQuickPixmap_ptr() {
+  return new QList<QQuickPixmap *>();
+}
+
+//  void QList<QQuickPixmap *>::append(const QQuickPixmap * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickPixmap_ptr(
+    QList<QQuickPixmap *> *self,
+    QQuickPixmap *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickPixmap *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickPixmap_ptr(
+    const QList<QQuickPixmap *> *self) {
+  return self->size();
+}
+
+//  const QQuickPixmap * &QList<QQuickPixmap *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickPixmap *ritual_list_at_QQuickPixmap_ptr(
+    const QList<QQuickPixmap *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickPixmap *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickPixmap_ptr(QList<QQuickPixmap *> *self) {
+  delete self;
+}

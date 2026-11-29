@@ -31,6 +31,15 @@
     "ritual_ZneRK9QMarginsFRK8QMargins": ["bool", "address", "address"],
     "ritual_ZeqRK8QMarginsRK9QMarginsF": ["bool", "address", "address"],
     "ritual_ZneRK8QMarginsRK9QMarginsF": ["bool", "address", "address"],
-    "ritual_ZN9QMarginsFD1Ev": ["nothing", "address"]
+    "ritual_ZN9QMarginsFD1Ev": ["nothing", "address"],
+    "ritual_ZN9QMarginsFC1ERKS_": ["address", "address"],
+    "ritual_get_9QMarginsF6m_left": ["double", "address"],
+    "ritual_set_9QMarginsF6m_left": ["nothing", "address", "double"],
+    "ritual_get_9QMarginsF5m_top": ["double", "address"],
+    "ritual_set_9QMarginsF5m_top": ["nothing", "address", "double"],
+    "ritual_get_9QMarginsF7m_right": ["double", "address"],
+    "ritual_set_9QMarginsF7m_right": ["nothing", "address", "double"],
+    "ritual_get_9QMarginsF8m_bottom": ["double", "address"],
+    "ritual_set_9QMarginsF8m_bottom": ["nothing", "address", "double"]
   }
 }

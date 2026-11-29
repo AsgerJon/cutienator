@@ -117,3 +117,46 @@ QSvgStyleProperty::Type ritual_own_ZNK15QSvgCompOpStyle4typeEv(
     const QSvgCompOpStyle *self) {
   return self->QSvgCompOpStyle::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSvgCompOpStyle::QSvgCompOpStyle(const QSvgCompOpStyle &other)
+extern "C" Q_DECL_EXPORT
+QSvgCompOpStyle *ritual_ZN15QSvgCompOpStyleC1ERKS_(
+    const QSvgCompOpStyle *other) {
+  return new CuteQSvgCompOpStyle(*other);
+}
+
+//  reads the data member QPainter::CompositionMode QSvgCompOpStyle::m_mode
+extern "C" Q_DECL_EXPORT
+QPainter::CompositionMode ritual_get_15QSvgCompOpStyle6m_mode(
+    QSvgCompOpStyle *self) {
+  return self->m_mode;
+}
+
+//  writes the data member QPainter::CompositionMode QSvgCompOpStyle::m_mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgCompOpStyle6m_mode(
+    QSvgCompOpStyle *self,
+    QPainter::CompositionMode value) {
+  self->m_mode = value;
+}
+
+//  reads the data member QPainter::CompositionMode
+//      QSvgCompOpStyle::m_oldMode
+extern "C" Q_DECL_EXPORT
+QPainter::CompositionMode ritual_get_15QSvgCompOpStyle9m_oldMode(
+    QSvgCompOpStyle *self) {
+  return self->m_oldMode;
+}
+
+//  writes the data member QPainter::CompositionMode
+//      QSvgCompOpStyle::m_oldMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgCompOpStyle9m_oldMode(
+    QSvgCompOpStyle *self,
+    QPainter::CompositionMode value) {
+  self->m_oldMode = value;
+}

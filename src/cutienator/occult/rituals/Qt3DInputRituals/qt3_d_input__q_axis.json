@@ -32,6 +32,13 @@
     "ritual_take_Qt3DInput_QAxis": ["bool", "address", "chars", "address"],
     "ritual_drop_Qt3DInput_QAxis__QList_Qt3DInput_QAbstractAxisInput": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_make_Qt3DInput__QAxis_ptr": ["address"],
+    "ritual_list_add_Qt3DInput__QAxis_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_Qt3DInput__QAxis_ptr": ["long long", "address"],
+    "ritual_list_at_Qt3DInput__QAxis_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DInput__QAxis_ptr": ["nothing", "address"]
   }
 }

@@ -16,11 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QVersionNumber
@@ -47,7 +49,10 @@ class QShaderFormat(CuteMixin, metaclass=MetaCute):
   Python can call so far, 12 names in all: 'api', 'setApi', 'version',
   'setVersion', 'extensions', 'setExtensions', 'vendor', 'setVendor',
   'isValid', 'supports', 'shaderType', 'setShaderType'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::QShaderFormat that Python can read are attributes, 5 in all:
+  'm_api', 'm_version', 'm_extensions', 'm_vendor', 'm_shaderType'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,12 +128,86 @@ class QShaderFormat(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QShaderFormat, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_api = Field()
+  m_version = Field()
+  m_extensions = Field()
+  m_vendor = Field()
+  m_shaderType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_api.GET
+  def _getM_api(self) -> Api:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderFormat::Api
+    Qt3DRender::QShaderFormat::m_api'.
+    """
+    #  reads the data member Api Qt3DRender::QShaderFormat::m_api
+    return QShaderFormat.Api(self.uglySide.call(
+        'ritual_get_10Qt3DRender13QShaderFormat5m_api',
+    ))
+
+  @m_version.GET
+  def _getM_version(self) -> QVersionNumber:
+    """
+    Reads Qt's data member 'QVersionNumber
+    Qt3DRender::QShaderFormat::m_version' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Qt3DRender::QShaderFormat. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVersionNumber
+    #      Qt3DRender::QShaderFormat::m_version
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender13QShaderFormat9m_version',
+    )
+    from ..QtCore import QVersionNumber
+    return QVersionNumber._cuteInside(address, self)
+
+  @m_extensions.GET
+  def _getM_extensions(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    Qt3DRender::QShaderFormat::m_extensions' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::QShaderFormat. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      Qt3DRender::QShaderFormat::m_extensions
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender13QShaderFormat12m_extensions',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_vendor.GET
+  def _getM_vendor(self) -> str:
+    """
+    Reads Qt's data member 'QString Qt3DRender::QShaderFormat::m_vendor'.
+    """
+    #  reads the data member QString Qt3DRender::QShaderFormat::m_vendor
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender13QShaderFormat8m_vendor',
+    )
+
+  @m_shaderType.GET
+  def _getM_shaderType(self) -> ShaderType:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderFormat::ShaderType
+    Qt3DRender::QShaderFormat::m_shaderType'.
+    """
+    #  reads the data member ShaderType
+    #      Qt3DRender::QShaderFormat::m_shaderType
+    return QShaderFormat.ShaderType(self.uglySide.call(
+        'ritual_get_10Qt3DRender13QShaderFormat12m_shaderType',
+    ))
 
   def api(self) -> Api:
     """
@@ -264,6 +343,83 @@ class QShaderFormat(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_api.SET
+  def _setM_api(self, value: Api) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderFormat::Api
+    Qt3DRender::QShaderFormat::m_api'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QShaderFormat.Api):
+      raise TypeException('m_api', value, QShaderFormat.Api)
+    #  writes the data member Api Qt3DRender::QShaderFormat::m_api
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender13QShaderFormat5m_api', value.value,
+    )
+
+  @m_version.SET
+  def _setM_version(self, value: QVersionNumber) -> None:
+    """
+    Writes Qt's data member 'QVersionNumber
+    Qt3DRender::QShaderFormat::m_version'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QVersionNumber
+    if not isinstance(value, QVersionNumber):
+      raise TypeException('m_version', value, QVersionNumber)
+    #  writes the data member QVersionNumber
+    #      Qt3DRender::QShaderFormat::m_version
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender13QShaderFormat9m_version',
+        self._valueOf(value),
+    )
+
+  @m_extensions.SET
+  def _setM_extensions(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    Qt3DRender::QShaderFormat::m_extensions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_extensions', value, QStringList)
+    #  writes the data member QStringList
+    #      Qt3DRender::QShaderFormat::m_extensions
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender13QShaderFormat12m_extensions',
+        self._valueOf(value),
+    )
+
+  @m_vendor.SET
+  def _setM_vendor(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString Qt3DRender::QShaderFormat::m_vendor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_vendor', value, str)
+    #  writes the data member QString Qt3DRender::QShaderFormat::m_vendor
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender13QShaderFormat8m_vendor', value,
+    )
+
+  @m_shaderType.SET
+  def _setM_shaderType(self, value: ShaderType) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderFormat::ShaderType
+    Qt3DRender::QShaderFormat::m_shaderType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QShaderFormat.ShaderType):
+      raise TypeException('m_shaderType', value, QShaderFormat.ShaderType)
+    #  writes the data member ShaderType
+    #      Qt3DRender::QShaderFormat::m_shaderType
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender13QShaderFormat12m_shaderType', value.value,
+    )
+
   @overload(Api)
   def setApi(self, api: Api) -> None:
     """
@@ -382,6 +538,18 @@ class QShaderFormat(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QShaderFormat:
+    """
+    Gives a new Qt3DRender::QShaderFormat made by Qt's copy constructor: a
+    C++ Qt3DRender::QShaderFormat of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QShaderFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QShaderFormat:
+    """As '__copy__': C++ copies a Qt3DRender::QShaderFormat whole."""
+    return QShaderFormat(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,6 +567,29 @@ class QShaderFormat(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::QShaderFormat::QShaderFormat()
     self._noteCreation(QShaderFormat, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender13QShaderFormatC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QShaderFormat) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QShaderFormat::QShaderFormat(const Qt3DRender::QShaderFormat
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qshaderformat.html#QShaderFormat
+
+    Parameters
+    ----------
+
+    other : QShaderFormat
+      Passed on as a value: Qt reads the C++ Qt3DRender::QShaderFormat, which
+      stays Python's own.
+    """
+    #  Qt3DRender::QShaderFormat::QShaderFormat(const
+    #      Qt3DRender::QShaderFormat &other)
+    self._noteCreation(QShaderFormat, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender13QShaderFormatC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -420,3 +611,17 @@ class QShaderFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<Qt3DRender::QShaderFormat>': the list of
+#  Qt3DRender::QShaderFormat, which 'QList[QShaderFormat]' gives. It is made
+#  here, so that there is one as soon as there can be a
+#  Qt3DRender::QShaderFormat.
+QList.createKind(
+    QShaderFormat, 'value',
+    make='ritual_list_make_Qt3DRender__QShaderFormat',
+    add='ritual_list_add_Qt3DRender__QShaderFormat',
+    size='ritual_list_size_Qt3DRender__QShaderFormat',
+    at='ritual_list_at_Qt3DRender__QShaderFormat',
+    drop='ritual_list_drop_Qt3DRender__QShaderFormat',
+)

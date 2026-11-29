@@ -256,3 +256,67 @@ void ritual_own_ZN24QQuickBasicBusyIndicator10itemChangeEN10QQuickItem10ItemChan
       change,
       *data);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickBasicBusyIndicator::m_running
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickBasicBusyIndicator9m_running(
+    QQuickBasicBusyIndicator *self) {
+  return self->m_running;
+}
+
+//  writes the data member bool QQuickBasicBusyIndicator::m_running
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickBasicBusyIndicator9m_running(
+    QQuickBasicBusyIndicator *self,
+    bool value) {
+  self->m_running = value;
+}
+
+//  reads the data member int QQuickBasicBusyIndicator::m_elapsed
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickBasicBusyIndicator9m_elapsed(
+    QQuickBasicBusyIndicator *self) {
+  return self->m_elapsed;
+}
+
+//  writes the data member int QQuickBasicBusyIndicator::m_elapsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickBasicBusyIndicator9m_elapsed(
+    QQuickBasicBusyIndicator *self,
+    int value) {
+  self->m_elapsed = value;
+}
+
+//  reads the data member QColor QQuickBasicBusyIndicator::m_pen
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24QQuickBasicBusyIndicator5m_pen(
+    QQuickBasicBusyIndicator *self) {
+  return &self->m_pen;
+}
+
+//  writes the data member QColor QQuickBasicBusyIndicator::m_pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickBasicBusyIndicator5m_pen(
+    QQuickBasicBusyIndicator *self,
+    const QColor *value) {
+  self->m_pen = *value;
+}
+
+//  reads the data member QColor QQuickBasicBusyIndicator::m_fill
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24QQuickBasicBusyIndicator6m_fill(
+    QQuickBasicBusyIndicator *self) {
+  return &self->m_fill;
+}
+
+//  writes the data member QColor QQuickBasicBusyIndicator::m_fill
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickBasicBusyIndicator6m_fill(
+    QQuickBasicBusyIndicator *self,
+    const QColor *value) {
+  self->m_fill = *value;
+}

@@ -86,3 +86,23 @@ void ritual_drop_QOpenGLConfig__QSet_QString(QSet<QString> *self) {
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  QOpenGLConfig::QOpenGLConfig()
+extern "C" Q_DECL_EXPORT
+QOpenGLConfig *ritual_ZN13QOpenGLConfigC1Ev() {
+  return new QOpenGLConfig();
+}
+
+//  QOpenGLConfig::QOpenGLConfig(const QOpenGLConfig &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLConfig *ritual_ZN13QOpenGLConfigC1ERKS_(const QOpenGLConfig *other) {
+  return new QOpenGLConfig(*other);
+}
+
+#endif  // QT_CONFIG(opengl)

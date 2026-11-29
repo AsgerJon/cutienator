@@ -197,3 +197,70 @@ void ritual_own_ZN24QSGSoftwareNinePatchNode6updateEv(
     QSGSoftwareNinePatchNode *self) {
   self->QSGSoftwareNinePatchNode::update();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qpixmap.h>
+#include <QtCore/qmargins.h>
+
+//  reads the data member QPixmap QSGSoftwareNinePatchNode::m_pixmap
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_24QSGSoftwareNinePatchNode8m_pixmap(
+    QSGSoftwareNinePatchNode *self) {
+  return &self->m_pixmap;
+}
+
+//  writes the data member QPixmap QSGSoftwareNinePatchNode::m_pixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGSoftwareNinePatchNode8m_pixmap(
+    QSGSoftwareNinePatchNode *self,
+    const QPixmap *value) {
+  self->m_pixmap = *value;
+}
+
+//  reads the data member QRectF QSGSoftwareNinePatchNode::m_bounds
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_24QSGSoftwareNinePatchNode8m_bounds(
+    QSGSoftwareNinePatchNode *self) {
+  return &self->m_bounds;
+}
+
+//  writes the data member QRectF QSGSoftwareNinePatchNode::m_bounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGSoftwareNinePatchNode8m_bounds(
+    QSGSoftwareNinePatchNode *self,
+    const QRectF *value) {
+  self->m_bounds = *value;
+}
+
+//  reads the data member qreal QSGSoftwareNinePatchNode::m_pixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QSGSoftwareNinePatchNode12m_pixelRatio(
+    QSGSoftwareNinePatchNode *self) {
+  return self->m_pixelRatio;
+}
+
+//  writes the data member qreal QSGSoftwareNinePatchNode::m_pixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGSoftwareNinePatchNode12m_pixelRatio(
+    QSGSoftwareNinePatchNode *self,
+    qreal value) {
+  self->m_pixelRatio = value;
+}
+
+//  reads the data member QMargins QSGSoftwareNinePatchNode::m_margins
+extern "C" Q_DECL_EXPORT
+QMargins *ritual_get_24QSGSoftwareNinePatchNode9m_margins(
+    QSGSoftwareNinePatchNode *self) {
+  return &self->m_margins;
+}
+
+//  writes the data member QMargins QSGSoftwareNinePatchNode::m_margins
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGSoftwareNinePatchNode9m_margins(
+    QSGSoftwareNinePatchNode *self,
+    const QMargins *value) {
+  self->m_margins = *value;
+}

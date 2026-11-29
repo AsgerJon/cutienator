@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,6 +47,8 @@ class SubtreeEnabler(Qt3DRender.Render.FrameGraphNode):
   Every function of Qt's Qt3DRender::Render::SubtreeEnabler that has a ritual
   and that Python can call so far, 2 names in all: 'enablement',
   'syncFromFrontEnd'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DRender::Render::SubtreeEnabler that Python can
+  read are attributes, 1 in all: 'm_enablement'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -85,12 +89,30 @@ class SubtreeEnabler(Qt3DRender.Render.FrameGraphNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::SubtreeEnabler, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_enablement = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enablement.GET
+  def _getM_enablement(self) -> Qt3DRender.QSubtreeEnabler.Enablement:
+    """
+    Reads Qt's data member 'Qt3DRender::QSubtreeEnabler::Enablement
+    Qt3DRender::Render::SubtreeEnabler::m_enablement'.
+    """
+    #  reads the data member QSubtreeEnabler::Enablement
+    #      Qt3DRender::Render::SubtreeEnabler::m_enablement
+    return Qt3DRender.QSubtreeEnabler.Enablement(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14SubtreeEnabler12m_enablement',
+    ))
 
   def enablement(self) -> Qt3DRender.QSubtreeEnabler.Enablement:
     """
@@ -117,6 +139,26 @@ class SubtreeEnabler(Qt3DRender.Render.FrameGraphNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enablement.SET
+  def _setM_enablement(
+      self,
+      value: Qt3DRender.QSubtreeEnabler.Enablement,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QSubtreeEnabler::Enablement
+    Qt3DRender::Render::SubtreeEnabler::m_enablement'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QSubtreeEnabler.Enablement):
+      raise TypeException(
+          'm_enablement', value, Qt3DRender.QSubtreeEnabler.Enablement)
+    #  writes the data member QSubtreeEnabler::Enablement
+    #      Qt3DRender::Render::SubtreeEnabler::m_enablement
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14SubtreeEnabler12m_enablement',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

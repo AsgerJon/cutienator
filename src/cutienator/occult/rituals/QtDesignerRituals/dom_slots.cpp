@@ -66,3 +66,47 @@ void ritual_ZN8DomSlots14setElementSlotERK5QListI7QStringE(
     const QList<QString> *a) {
   self->setElementSlot(*a);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomSlots::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8DomSlots10m_children(DomSlots *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomSlots::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomSlots10m_children(DomSlots *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QStringList DomSlots::m_signal
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_8DomSlots8m_signal(DomSlots *self) {
+  return &self->m_signal;
+}
+
+//  writes the data member QStringList DomSlots::m_signal
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomSlots8m_signal(
+    DomSlots *self,
+    const QList<QString> *value) {
+  self->m_signal = *value;
+}
+
+//  reads the data member QStringList DomSlots::m_slot
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_8DomSlots6m_slot(DomSlots *self) {
+  return &self->m_slot;
+}
+
+//  writes the data member QStringList DomSlots::m_slot
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomSlots6m_slot(
+    DomSlots *self,
+    const QList<QString> *value) {
+  self->m_slot = *value;
+}

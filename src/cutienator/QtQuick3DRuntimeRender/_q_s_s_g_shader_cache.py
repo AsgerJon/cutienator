@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -60,7 +62,10 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
   'getBuiltInRhiShaders', 'resourceFolder', 'shaderCollectionFile',
   'particleShaderCollectionFile', 'initBakerForPersistentUse'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QSSGShaderCache that Python can read are
+  attributes, 5 in all: 'm_rhiContext', 'm_insertStr', 'm_cacheKeyStr',
+  'm_persistentShaderStorageFileName', 'm_builtInShaders'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +95,8 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
     stageFlags, const QSSGUserShaderAugmentation &shaderAugmentation, int
     viewCount, bool perTargetCompilation)': gives a type Python has no way to
     take yet.
+  - Qt's 'reads the data member InitBakerFunc QSSGShaderCache::m_initBaker':
+    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -241,6 +248,16 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGShaderCache, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rhiContext = Field()
+  m_insertStr = Field()
+  m_cacheKeyStr = Field()
+  m_persistentShaderStorageFileName = Field()
+  m_builtInShaders = Field()
 
   #  Virtual Variables
 
@@ -248,9 +265,121 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_rhiContext.GET
+  def _getM_rhiContext(self) -> Optional[QSSGRhiContext]:
+    """
+    Reads Qt's data member 'QSSGRhiContext & QSSGShaderCache::m_rhiContext'.
+    """
+    #  reads the data member QSSGRhiContext & QSSGShaderCache::m_rhiContext
+    address = self.uglySide.call(
+        'ritual_get_15QSSGShaderCache12m_rhiContext',
+    )
+    from . import QSSGRhiContext
+    return QSSGRhiContext._cuteAt(address)
+
+  @m_insertStr.GET
+  def _getM_insertStr(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGShaderCache::m_insertStr' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGShaderCache. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QByteArray QSSGShaderCache::m_insertStr
+    address = self.uglySide.call('ritual_get_15QSSGShaderCache11m_insertStr')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_cacheKeyStr.GET
+  def _getM_cacheKeyStr(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGShaderCache::m_cacheKeyStr' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGShaderCache. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QByteArray QSSGShaderCache::m_cacheKeyStr
+    address = self.uglySide.call(
+        'ritual_get_15QSSGShaderCache13m_cacheKeyStr',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_persistentShaderStorageFileName.GET
+  def _getM_persistentShaderStorageFileName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QSSGShaderCache::m_persistentShaderStorageFileName'.
+    """
+    #  reads the data member QString
+    #      QSSGShaderCache::m_persistentShaderStorageFileName
+    return self.uglySide.call(
+        'ritual_get_15QSSGShaderCache33m_persistentShaderStorageFileName',
+    )
+
+  @m_builtInShaders.GET
+  def _getM_builtInShaders(self) -> QSSGBuiltInRhiShaderCache:
+    """
+    Reads Qt's data member 'QSSGBuiltInRhiShaderCache
+    QSSGShaderCache::m_builtInShaders' in place: what it gives stands for the
+    member itself, and a change made through it changes this QSSGShaderCache.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGBuiltInRhiShaderCache
+    #      QSSGShaderCache::m_builtInShaders
+    address = self.uglySide.call(
+        'ritual_get_15QSSGShaderCache16m_builtInShaders',
+    )
+    from . import QSSGBuiltInRhiShaderCache
+    return QSSGBuiltInRhiShaderCache._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_insertStr.SET
+  def _setM_insertStr(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGShaderCache::m_insertStr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_insertStr', value, QByteArray)
+    #  writes the data member QByteArray QSSGShaderCache::m_insertStr
+    self.uglySide.call(
+        'ritual_set_15QSSGShaderCache11m_insertStr', self._valueOf(value),
+    )
+
+  @m_cacheKeyStr.SET
+  def _setM_cacheKeyStr(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGShaderCache::m_cacheKeyStr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_cacheKeyStr', value, QByteArray)
+    #  writes the data member QByteArray QSSGShaderCache::m_cacheKeyStr
+    self.uglySide.call(
+        'ritual_set_15QSSGShaderCache13m_cacheKeyStr', self._valueOf(value),
+    )
+
+  @m_persistentShaderStorageFileName.SET
+  def _setM_persistentShaderStorageFileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QSSGShaderCache::m_persistentShaderStorageFileName'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_persistentShaderStorageFileName', value, str)
+    #  writes the data member QString
+    #      QSSGShaderCache::m_persistentShaderStorageFileName
+    self.uglySide.call(
+        'ritual_set_15QSSGShaderCache33m_persistentShaderStorageFileName',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

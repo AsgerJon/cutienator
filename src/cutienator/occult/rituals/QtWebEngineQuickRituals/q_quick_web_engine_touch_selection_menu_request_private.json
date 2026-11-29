@@ -7,6 +7,33 @@
   "sigils": {
     "ritual_ZN47QQuickWebEngineTouchSelectionMenuRequestPrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN47QQuickWebEngineTouchSelectionMenuRequestPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_47QQuickWebEngineTouchSelectionMenuRequestPrivate8accepted": [
+      "bool", "address"
+    ],
+    "ritual_set_47QQuickWebEngineTouchSelectionMenuRequestPrivate8accepted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_47QQuickWebEngineTouchSelectionMenuRequestPrivate15selectionBounds": [
+      "address", "address"
+    ],
+    "ritual_set_47QQuickWebEngineTouchSelectionMenuRequestPrivate15selectionBounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_47QQuickWebEngineTouchSelectionMenuRequestPrivate26touchSelectionCommandFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_47QQuickWebEngineTouchSelectionMenuRequestPrivate26touchSelectionCommandFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_47QQuickWebEngineTouchSelectionMenuRequestPrivate11buttonCount": [
+      "int", "address"
+    ],
+    "ritual_set_47QQuickWebEngineTouchSelectionMenuRequestPrivate11buttonCount": [
+      "nothing", "address", "int"
     ]
   }
 }

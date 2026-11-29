@@ -12,6 +12,57 @@
     ],
     "ritual_take_QQuickRhiItemPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN20QQuickRhiItemPrivateC1Ev": ["address"],
+    "ritual_get_20QQuickRhiItemPrivate4node": ["address", "address"],
+    "ritual_set_20QQuickRhiItemPrivate4node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickRhiItemPrivate17itemTextureFormat": [
+      "int", "address"
+    ],
+    "ritual_set_20QQuickRhiItemPrivate17itemTextureFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickRhiItemPrivate16rhiTextureFormat": ["int", "address"],
+    "ritual_set_20QQuickRhiItemPrivate16rhiTextureFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickRhiItemPrivate7samples": ["int", "address"],
+    "ritual_set_20QQuickRhiItemPrivate7samples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickRhiItemPrivate16autoRenderTarget": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickRhiItemPrivate16autoRenderTarget": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickRhiItemPrivate16mirrorVertically": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickRhiItemPrivate16mirrorVertically": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickRhiItemPrivate5blend": ["bool", "address"],
+    "ritual_set_20QQuickRhiItemPrivate5blend": ["nothing", "address", "bool"],
+    "ritual_get_20QQuickRhiItemPrivate17fixedTextureWidth": [
+      "int", "address"
+    ],
+    "ritual_set_20QQuickRhiItemPrivate17fixedTextureWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickRhiItemPrivate18fixedTextureHeight": [
+      "int", "address"
+    ],
+    "ritual_set_20QQuickRhiItemPrivate18fixedTextureHeight": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickRhiItemPrivate20effectiveTextureSize": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickRhiItemPrivate20effectiveTextureSize": [
+      "nothing", "address", "address"
     ]
   }
 }

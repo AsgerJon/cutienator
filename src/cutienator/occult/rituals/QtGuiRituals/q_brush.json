@@ -88,6 +88,11 @@
       "nothing", "address", "address", "int"
     ],
     "ritual_ZNK6QBrush10isDetachedEv": ["bool", "address"],
-    "ritual_ZN6QBrush8data_ptrEv": ["address", "address"]
+    "ritual_ZN6QBrush8data_ptrEv": ["address", "address"],
+    "ritual_list_make_QBrush": ["address"],
+    "ritual_list_add_QBrush": ["nothing", "address", "address"],
+    "ritual_list_size_QBrush": ["long long", "address"],
+    "ritual_list_at_QBrush": ["address", "address", "long long"],
+    "ritual_list_drop_QBrush": ["nothing", "address"]
   }
 }

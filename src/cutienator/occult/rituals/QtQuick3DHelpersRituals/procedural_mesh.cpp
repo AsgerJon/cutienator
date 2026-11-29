@@ -365,3 +365,201 @@ void ritual_drop_ProceduralMesh__QQmlListProperty_ProceduralMeshSubset(
     QQmlListProperty<ProceduralMeshSubset> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool ProceduralMesh::m_updateRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14ProceduralMesh17m_updateRequested(ProceduralMesh *self) {
+  return self->m_updateRequested;
+}
+
+//  writes the data member bool ProceduralMesh::m_updateRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ProceduralMesh17m_updateRequested(
+    ProceduralMesh *self,
+    bool value) {
+  self->m_updateRequested = value;
+}
+
+//  reads the data member PrimitiveMode ProceduralMesh::m_primitiveMode
+extern "C" Q_DECL_EXPORT
+ProceduralMesh::PrimitiveMode ritual_get_14ProceduralMesh15m_primitiveMode(
+    ProceduralMesh *self) {
+  return self->m_primitiveMode;
+}
+
+//  writes the data member PrimitiveMode ProceduralMesh::m_primitiveMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ProceduralMesh15m_primitiveMode(
+    ProceduralMesh *self,
+    ProceduralMesh::PrimitiveMode value) {
+  self->m_primitiveMode = value;
+}
+
+//  reads the data member QList<QVector3D> ProceduralMesh::m_positions
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_14ProceduralMesh11m_positions(
+    ProceduralMesh *self) {
+  return &self->m_positions;
+}
+
+//  writes the data member QList<QVector3D> ProceduralMesh::m_positions
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ProceduralMesh11m_positions(
+    ProceduralMesh *self,
+    const QList<QVector3D> *value) {
+  self->m_positions = *value;
+}
+
+//  reads the data member QList<unsigned int> ProceduralMesh::m_indexes
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_14ProceduralMesh9m_indexes(
+    ProceduralMesh *self) {
+  return &self->m_indexes;
+}
+
+//  writes the data member QList<unsigned int> ProceduralMesh::m_indexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ProceduralMesh9m_indexes(
+    ProceduralMesh *self,
+    const QList<unsigned int> *value) {
+  self->m_indexes = *value;
+}
+
+//  reads the data member QList<QVector3D> ProceduralMesh::m_normals
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_14ProceduralMesh9m_normals(
+    ProceduralMesh *self) {
+  return &self->m_normals;
+}
+
+//  writes the data member QList<QVector3D> ProceduralMesh::m_normals
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ProceduralMesh9m_normals(
+    ProceduralMesh *self,
+    const QList<QVector3D> *value) {
+  self->m_normals = *value;
+}
+
+//  reads the data member QList<QVector3D> ProceduralMesh::m_tangents
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_14ProceduralMesh10m_tangents(
+    ProceduralMesh *self) {
+  return &self->m_tangents;
+}
+
+//  writes the data member QList<QVector3D> ProceduralMesh::m_tangents
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ProceduralMesh10m_tangents(
+    ProceduralMesh *self,
+    const QList<QVector3D> *value) {
+  self->m_tangents = *value;
+}
+
+//  reads the data member QList<QVector3D> ProceduralMesh::m_binormals
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_14ProceduralMesh11m_binormals(
+    ProceduralMesh *self) {
+  return &self->m_binormals;
+}
+
+//  writes the data member QList<QVector3D> ProceduralMesh::m_binormals
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ProceduralMesh11m_binormals(
+    ProceduralMesh *self,
+    const QList<QVector3D> *value) {
+  self->m_binormals = *value;
+}
+
+//  reads the data member QList<QVector2D> ProceduralMesh::m_uv0s
+extern "C" Q_DECL_EXPORT
+QList<QVector2D> *ritual_get_14ProceduralMesh6m_uv0s(ProceduralMesh *self) {
+  return &self->m_uv0s;
+}
+
+//  writes the data member QList<QVector2D> ProceduralMesh::m_uv0s
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ProceduralMesh6m_uv0s(
+    ProceduralMesh *self,
+    const QList<QVector2D> *value) {
+  self->m_uv0s = *value;
+}
+
+//  reads the data member QList<QVector2D> ProceduralMesh::m_uv1s
+extern "C" Q_DECL_EXPORT
+QList<QVector2D> *ritual_get_14ProceduralMesh6m_uv1s(ProceduralMesh *self) {
+  return &self->m_uv1s;
+}
+
+//  writes the data member QList<QVector2D> ProceduralMesh::m_uv1s
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ProceduralMesh6m_uv1s(
+    ProceduralMesh *self,
+    const QList<QVector2D> *value) {
+  self->m_uv1s = *value;
+}
+
+//  reads the data member QList<QVector4D> ProceduralMesh::m_colors
+extern "C" Q_DECL_EXPORT
+QList<QVector4D> *ritual_get_14ProceduralMesh8m_colors(
+    ProceduralMesh *self) {
+  return &self->m_colors;
+}
+
+//  writes the data member QList<QVector4D> ProceduralMesh::m_colors
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ProceduralMesh8m_colors(
+    ProceduralMesh *self,
+    const QList<QVector4D> *value) {
+  self->m_colors = *value;
+}
+
+//  reads the data member QList<QVector4D> ProceduralMesh::m_joints
+extern "C" Q_DECL_EXPORT
+QList<QVector4D> *ritual_get_14ProceduralMesh8m_joints(
+    ProceduralMesh *self) {
+  return &self->m_joints;
+}
+
+//  writes the data member QList<QVector4D> ProceduralMesh::m_joints
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ProceduralMesh8m_joints(
+    ProceduralMesh *self,
+    const QList<QVector4D> *value) {
+  self->m_joints = *value;
+}
+
+//  reads the data member QList<QVector4D> ProceduralMesh::m_weights
+extern "C" Q_DECL_EXPORT
+QList<QVector4D> *ritual_get_14ProceduralMesh9m_weights(
+    ProceduralMesh *self) {
+  return &self->m_weights;
+}
+
+//  writes the data member QList<QVector4D> ProceduralMesh::m_weights
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ProceduralMesh9m_weights(
+    ProceduralMesh *self,
+    const QList<QVector4D> *value) {
+  self->m_weights = *value;
+}
+
+//  reads the data member QList<ProceduralMeshSubset *>
+//      ProceduralMesh::m_subsets
+extern "C" Q_DECL_EXPORT
+QList<ProceduralMeshSubset *> *ritual_get_14ProceduralMesh9m_subsets(
+    ProceduralMesh *self) {
+  return &self->m_subsets;
+}
+
+//  writes the data member QList<ProceduralMeshSubset *>
+//      ProceduralMesh::m_subsets
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ProceduralMesh9m_subsets(
+    ProceduralMesh *self,
+    const QList<ProceduralMeshSubset *> *value) {
+  self->m_subsets = *value;
+}

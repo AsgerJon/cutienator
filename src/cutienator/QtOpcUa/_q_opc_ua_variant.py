@@ -15,10 +15,9 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,16 +39,13 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaVariant that has a ritual and that Python can
-  call so far, 7 names in all: 'swap', 'value', 'setValue', 'type',
-  'isArray', '__eq__', '__ne__'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  call so far, 9 names in all: 'swap', 'value', 'setValue', 'type',
+  'isArray', 'arrayDimensions', 'setArrayDimensions', '__eq__', '__ne__'. It
+  can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QOpcUaVariant::QOpcUaVariant(ValueType type, const QVariant &value,
-    const QList<qint32> arrayDimensions)': takes a type Python has no way to
-    hand over yet.
   - Qt's 'QOpcUaVariant::~QOpcUaVariant()': the destructor: Python removes
     its C++ QOpcUaVariant by it, and has no other use for it.
   - Qt's 'QOpcUaVariant &QOpcUaVariant::operator=(QOpcUaVariant &&other)':
@@ -58,13 +54,6 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QOpcUaVariant &QOpcUaVariant::operator=(const QOpcUaVariant &rhs)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QOpcUaVariant::setValue(ValueType type, const QVariant &value,
-    const QList<qint32> &arrayDimensions)': names 'QList<qint32>', which has
-    no cute class yet.
-  - Qt's 'QList<qint32> QOpcUaVariant::arrayDimensions() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void QOpcUaVariant::setArrayDimensions(const QList<qint32>
-    &arrayDimensions)': names 'QList<qint32>', which has no cute class yet.
   - Qt's 'QVariant QOpcUaVariant::operator QVariant() const': an operator
     Python has no name for.
 
@@ -80,9 +69,6 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaVariant back gives a copy the ritual made for
     Python, in a new cute QOpcUaVariant.
-  - Each name of Qt's QOpcUaVariant that has no cute function yet,
-    'arrayDimensions', 'setArrayDimensions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpcUaVariant, each a class in here as in
@@ -195,6 +181,24 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
     #  bool QOpcUaVariant::isArray() const
     return self.uglySide.call('ritual_ZNK13QOpcUaVariant7isArrayEv')
 
+  def arrayDimensions(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<qint32> QOpcUaVariant::arrayDimensions() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuavariant.html#arrayDimensions
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qint32> QOpcUaVariant::arrayDimensions() const
+    address = self.uglySide.call(
+        'ritual_ZNK13QOpcUaVariant15arrayDimensionsEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,6 +227,66 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
         type.value, self._valueOf(value),
     )
 
+  @overload(ValueType, QVariant, QList[int])
+  def setValue(
+      self,
+      type: ValueType,
+      value: QVariant,
+      arrayDimensions: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpcUaVariant::setValue(ValueType type, const QVariant
+    &value, const QList<qint32> &arrayDimensions)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuavariant.html#setValue
+
+    Parameters
+    ----------
+
+    type : ValueType
+      Passed on as its number.
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    arrayDimensions : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QOpcUaVariant::setValue(ValueType type, const QVariant &value,
+    #      const QList<qint32> &arrayDimensions)
+    self.uglySide.call(
+        'ritual_ZN13QOpcUaVariant8setValueENS_9ValueTypeERK8QVariantRK5QLis'
+        'tIiE',
+        type.value, self._valueOf(value), self._valueOf(arrayDimensions),
+    )
+
+  @overload(QList[int])
+  def setArrayDimensions(self, arrayDimensions: QList[int]) -> None:
+    """
+    Calls Qt's 'void QOpcUaVariant::setArrayDimensions(const QList<qint32>
+    &arrayDimensions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuavariant.html#setArrayDimensions
+
+    Parameters
+    ----------
+
+    arrayDimensions : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QOpcUaVariant::setArrayDimensions(const QList<qint32>
+    #      &arrayDimensions)
+    self.uglySide.call(
+        'ritual_ZN13QOpcUaVariant18setArrayDimensionsERK5QListIiE',
+        self._valueOf(arrayDimensions),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,6 +294,17 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpcUaVariant:
+    """
+    Gives a new QOpcUaVariant made by Qt's copy constructor: a C++
+    QOpcUaVariant of its own, which Python owns, holding what this one holds.
+    """
+    return QOpcUaVariant(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaVariant:
+    """As '__copy__': C++ copies a QOpcUaVariant whole."""
+    return QOpcUaVariant(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaVariant) -> bool:
@@ -332,6 +407,42 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
         type.value, self._valueOf(value),
     ))
 
+  @overload(ValueType, QVariant, QList[int])
+  def __init__(
+      self,
+      type: ValueType,
+      value: QVariant,
+      arrayDimensions: QList[int],
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QOpcUaVariant::QOpcUaVariant(ValueType
+    type, const QVariant &value, const QList<qint32> arrayDimensions)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuavariant.html#QOpcUaVariant
+
+    Parameters
+    ----------
+
+    type : ValueType
+      Passed on as its number.
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    arrayDimensions : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QOpcUaVariant::QOpcUaVariant(ValueType type, const QVariant &value,
+    #      const QList<qint32> arrayDimensions)
+    self._noteCreation(QOpcUaVariant, lambda: Rituals.call(
+        'ritual_ZN13QOpcUaVariantC1ENS_9ValueTypeERK8QVariant5QListIiE',
+        type.value, self._valueOf(value), self._valueOf(arrayDimensions),
+    ))
+
   @overload(THIS)
   def __init__(self, other: QOpcUaVariant) -> None:
     """
@@ -390,26 +501,3 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN13QOpcUaVariant4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def arrayDimensions(*__, **_) -> Never:
-    """
-    Qt's 'QList<qint32> QOpcUaVariant::arrayDimensions() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaVariant.arrayDimensions' has no cute function yet. Qt's "
-        "'QList<qint32> QOpcUaVariant::arrayDimensions() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def setArrayDimensions(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaVariant::setArrayDimensions(const QList<qint32>
-    &arrayDimensions)': names 'QList<qint32>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaVariant.setArrayDimensions' has no cute function yet. Qt's "
-        "'void QOpcUaVariant::setArrayDimensions(const QList<qint32> "
-        "&arrayDimensions)': names 'QList<qint32>', which has no cute class "
-        "yet.")

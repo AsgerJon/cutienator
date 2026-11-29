@@ -270,3 +270,73 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST17ContinueStatement18lastSource
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ContinueStatement::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringView QQmlJS::AST::ContinueStatement::label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST17ContinueStatement5label(
+    QQmlJS::AST::ContinueStatement *self) {
+  return new QString(self->label.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::ContinueStatement::label
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17ContinueStatement5label(
+    QQmlJS::AST::ContinueStatement *self,
+    const QString *value) {
+  self->label = QStringView(*value);
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ContinueStatement::continueToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17ContinueStatement13continueToken(
+    QQmlJS::AST::ContinueStatement *self) {
+  return &self->continueToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ContinueStatement::continueToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17ContinueStatement13continueToken(
+    QQmlJS::AST::ContinueStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->continueToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ContinueStatement::identifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17ContinueStatement15identifierToken(
+    QQmlJS::AST::ContinueStatement *self) {
+  return &self->identifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ContinueStatement::identifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17ContinueStatement15identifierToken(
+    QQmlJS::AST::ContinueStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->identifierToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ContinueStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17ContinueStatement14semicolonToken(
+    QQmlJS::AST::ContinueStatement *self) {
+  return &self->semicolonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ContinueStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17ContinueStatement14semicolonToken(
+    QQmlJS::AST::ContinueStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->semicolonToken = *value;
+}

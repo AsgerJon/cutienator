@@ -16,10 +16,19 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QV4
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ScopedPropertyKey(CuteMixin, metaclass=MetaCute):
@@ -36,7 +45,9 @@ class ScopedPropertyKey(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::ScopedPropertyKey that has a ritual and that
   Python can call so far, 2 names in all: '__eq__', '__ne__'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QV4::ScopedPropertyKey that Python can read are attributes, 1 in all:
+  'ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +105,12 @@ class ScopedPropertyKey(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::ScopedPropertyKey, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ptr = Field()
 
   #  Virtual Variables
 
@@ -101,9 +118,31 @@ class ScopedPropertyKey(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ptr.GET
+  def _getPtr(self) -> Optional[QV4.PropertyKey]:
+    """
+    Reads Qt's data member 'QV4::PropertyKey * QV4::ScopedPropertyKey::ptr'.
+    """
+    #  reads the data member PropertyKey * QV4::ScopedPropertyKey::ptr
+    address = self.uglySide.call('ritual_get_3QV417ScopedPropertyKey3ptr')
+    return QV4.PropertyKey._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ptr.SET
+  def _setPtr(self, value: QV4.PropertyKey) -> None:
+    """
+    Writes Qt's data member 'QV4::PropertyKey * QV4::ScopedPropertyKey::ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.PropertyKey, NoneType)):
+      raise TypeException('ptr', value, QV4.PropertyKey, NoneType)
+    #  writes the data member PropertyKey * QV4::ScopedPropertyKey::ptr
+    self.uglySide.call(
+        'ritual_set_3QV417ScopedPropertyKey3ptr', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,6 +151,18 @@ class ScopedPropertyKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ScopedPropertyKey:
+    """
+    Gives a new QV4::ScopedPropertyKey made by Qt's copy constructor: a C++
+    QV4::ScopedPropertyKey of its own, which Python owns, holding what this
+    one holds.
+    """
+    return ScopedPropertyKey(self)
+
+  def __deepcopy__(self, memo: dict) -> ScopedPropertyKey:
+    """As '__copy__': C++ copies a QV4::ScopedPropertyKey whole."""
+    return ScopedPropertyKey(self)
 
   @overload(WAIT['QV4.PropertyKey'])
   def __eq__(self, other: QV4.PropertyKey) -> bool:
@@ -274,6 +325,29 @@ class ScopedPropertyKey(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ScopedPropertyKey, lambda: Rituals.call(
         'ritual_ZN3QV417ScopedPropertyKeyC1ERKNS_5ScopeERKNS_11PropertyKeyE',
         self._addressOf(scope), self._valueOf(v),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ScopedPropertyKey) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::ScopedPropertyKey::ScopedPropertyKey(const QV4::ScopedPropertyKey
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-scopedpropertykey.html#ScopedPropertyKey
+
+    Parameters
+    ----------
+
+    other : ScopedPropertyKey
+      Passed on as a value: Qt reads the C++ QV4::ScopedPropertyKey, which
+      stays Python's own.
+    """
+    #  QV4::ScopedPropertyKey::ScopedPropertyKey(const QV4::ScopedPropertyKey
+    #      &other)
+    self._noteCreation(ScopedPropertyKey, lambda: Rituals.call(
+        'ritual_ZN3QV417ScopedPropertyKeyC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

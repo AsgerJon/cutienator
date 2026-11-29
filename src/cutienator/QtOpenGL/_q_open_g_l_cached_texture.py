@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +52,9 @@ class QOpenGLCachedTexture(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QOpenGLCachedTexture that has a ritual and that
   Python can call so far, 2 names in all: 'id', 'options'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QOpenGLCachedTexture that Python can read are attributes, 2 in all:
+  'm_resource', 'm_options'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +99,45 @@ class QOpenGLCachedTexture(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLCachedTexture, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_resource = Field()
+  m_options = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_resource.GET
+  def _getM_resource(self) -> Optional[QOpenGLSharedResourceGuard]:
+    """
+    Reads Qt's data member 'QOpenGLSharedResourceGuard *
+    QOpenGLCachedTexture::m_resource'.
+    """
+    #  reads the data member QOpenGLSharedResourceGuard *
+    #      QOpenGLCachedTexture::m_resource
+    address = self.uglySide.call(
+        'ritual_get_20QOpenGLCachedTexture10m_resource',
+    )
+    from ..QtGui import QOpenGLSharedResourceGuard
+    return QOpenGLSharedResourceGuard._cuteAt(address)
+
+  @m_options.GET
+  def _getM_options(self) -> QOpenGLTextureUploader.BindOptions:
+    """
+    Reads Qt's data member 'QOpenGLTextureUploader::BindOptions
+    QOpenGLCachedTexture::m_options'.
+    """
+    #  reads the data member QOpenGLTextureUploader::BindOptions
+    #      QOpenGLCachedTexture::m_options
+    return QOpenGLTextureUploader.BindOptions(self.uglySide.call(
+        'ritual_get_20QOpenGLCachedTexture9m_options',
+    ))
 
   def id(self) -> int:
     """
@@ -133,6 +171,40 @@ class QOpenGLCachedTexture(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_resource.SET
+  def _setM_resource(self, value: QOpenGLSharedResourceGuard) -> None:
+    """
+    Writes Qt's data member 'QOpenGLSharedResourceGuard *
+    QOpenGLCachedTexture::m_resource'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLSharedResourceGuard
+    if not isinstance(value, (QOpenGLSharedResourceGuard, NoneType)):
+      raise TypeException(
+          'm_resource', value, QOpenGLSharedResourceGuard, NoneType)
+    #  writes the data member QOpenGLSharedResourceGuard *
+    #      QOpenGLCachedTexture::m_resource
+    self.uglySide.call(
+        'ritual_set_20QOpenGLCachedTexture10m_resource',
+        self._addressOf(value),
+    )
+
+  @m_options.SET
+  def _setM_options(self, value: QOpenGLTextureUploader.BindOptions) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTextureUploader::BindOptions
+    QOpenGLCachedTexture::m_options'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLTextureUploader.BindOptions):
+      raise TypeException(
+          'm_options', value, QOpenGLTextureUploader.BindOptions)
+    #  writes the data member QOpenGLTextureUploader::BindOptions
+    #      QOpenGLCachedTexture::m_options
+    self.uglySide.call(
+        'ritual_set_20QOpenGLCachedTexture9m_options', value.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,6 +212,18 @@ class QOpenGLCachedTexture(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpenGLCachedTexture:
+    """
+    Gives a new QOpenGLCachedTexture made by Qt's copy constructor: a C++
+    QOpenGLCachedTexture of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpenGLCachedTexture(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLCachedTexture:
+    """As '__copy__': C++ copies a QOpenGLCachedTexture whole."""
+    return QOpenGLCachedTexture(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,6 +266,29 @@ class QOpenGLCachedTexture(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QOpenGLCachedTextureC1Ej6QFlagsIN22QOpenGLTextureUpload'
         'er10BindOptionEEP14QOpenGLContext',
         id, options.value, self._addressOf(context),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpenGLCachedTexture) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpenGLCachedTexture::QOpenGLCachedTexture(const QOpenGLCachedTexture
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglcachedtexture.html#QOpenGLCachedTexture
+
+    Parameters
+    ----------
+
+    other : QOpenGLCachedTexture
+      Passed on as a value: Qt reads the C++ QOpenGLCachedTexture, which
+      stays Python's own.
+    """
+    #  QOpenGLCachedTexture::QOpenGLCachedTexture(const QOpenGLCachedTexture
+    #      &other)
+    self._noteCreation(QOpenGLCachedTexture, lambda: Rituals.call(
+        'ritual_ZN20QOpenGLCachedTextureC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

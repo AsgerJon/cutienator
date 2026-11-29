@@ -130,3 +130,64 @@ Qt::CaseSensitivity ritual_ZNK14QStringMatcher15caseSensitivityEv(
     const QStringMatcher *self) {
   return self->caseSensitivity();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringMatcherPrivate * QStringMatcher::d_ptr
+extern "C" Q_DECL_EXPORT
+QStringMatcherPrivate *ritual_get_14QStringMatcher5d_ptr(
+    QStringMatcher *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QStringMatcherPrivate * QStringMatcher::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QStringMatcher5d_ptr(
+    QStringMatcher *self,
+    QStringMatcherPrivate *value) {
+  self->d_ptr = value;
+}
+
+//  reads the data member Qt::CaseSensitivity QStringMatcher::q_cs
+extern "C" Q_DECL_EXPORT
+Qt::CaseSensitivity ritual_get_14QStringMatcher4q_cs(QStringMatcher *self) {
+  return self->q_cs;
+}
+
+//  writes the data member Qt::CaseSensitivity QStringMatcher::q_cs
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QStringMatcher4q_cs(
+    QStringMatcher *self,
+    Qt::CaseSensitivity value) {
+  self->q_cs = value;
+}
+
+//  reads the data member QString QStringMatcher::q_pattern
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QStringMatcher9q_pattern(QStringMatcher *self) {
+  return new QString(self->q_pattern);
+}
+
+//  writes the data member QString QStringMatcher::q_pattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QStringMatcher9q_pattern(
+    QStringMatcher *self,
+    const QString *value) {
+  self->q_pattern = *value;
+}
+
+//  reads the data member QStringView QStringMatcher::q_sv
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QStringMatcher4q_sv(QStringMatcher *self) {
+  return new QString(self->q_sv.toString());
+}
+
+//  writes the data member QStringView QStringMatcher::q_sv
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QStringMatcher4q_sv(
+    QStringMatcher *self,
+    const QString *value) {
+  self->q_sv = QStringView(*value);
+}

@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QInputSettingsData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class QInputSettingsData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DInput::QInputSettingsData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DInput::QInputSettingsData yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,9 +100,60 @@ class QInputSettingsData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QInputSettingsData:
+    """
+    Gives a new Qt3DInput::QInputSettingsData made by Qt's copy constructor:
+    a C++ Qt3DInput::QInputSettingsData of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QInputSettingsData(self)
+
+  def __deepcopy__(self, memo: dict) -> QInputSettingsData:
+    """As '__copy__': C++ copies a Qt3DInput::QInputSettingsData whole."""
+    return QInputSettingsData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QInputSettingsData::QInputSettingsData()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qinputsettingsdata.html
+    """
+    #  Qt3DInput::QInputSettingsData::QInputSettingsData()
+    self._noteCreation(QInputSettingsData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput18QInputSettingsDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QInputSettingsData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QInputSettingsData::QInputSettingsData(const
+    Qt3DInput::QInputSettingsData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qinputsettingsdata.html
+
+    Parameters
+    ----------
+
+    other : QInputSettingsData
+      Passed on as a value: Qt reads the C++ Qt3DInput::QInputSettingsData,
+      which stays Python's own.
+    """
+    #  Qt3DInput::QInputSettingsData::QInputSettingsData(const
+    #      Qt3DInput::QInputSettingsData &other)
+    self._noteCreation(QInputSettingsData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput18QInputSettingsDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

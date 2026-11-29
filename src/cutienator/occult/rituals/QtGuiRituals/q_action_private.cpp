@@ -237,3 +237,399 @@ void ritual_own_ZN14QActionPrivate7setMenuEP7QObject(
 
 #endif  // QT_CONFIG(action)
 #endif  // QT_CONFIG(action)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(action)
+#if QT_CONFIG(action)
+#include <QtGui/qicon.h>
+#include <QtGui/qkeysequence.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qobject.h>
+#include <QtGui/qfont.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QString QActionPrivate::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QActionPrivate4text(QActionPrivate *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QActionPrivate::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate4text(
+    QActionPrivate *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QString QActionPrivate::iconText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QActionPrivate8iconText(QActionPrivate *self) {
+  return new QString(self->iconText);
+}
+
+//  writes the data member QString QActionPrivate::iconText
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate8iconText(
+    QActionPrivate *self,
+    const QString *value) {
+  self->iconText = *value;
+}
+
+//  reads the data member QIcon QActionPrivate::icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_14QActionPrivate4icon(QActionPrivate *self) {
+  return &self->icon;
+}
+
+//  writes the data member QIcon QActionPrivate::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate4icon(
+    QActionPrivate *self,
+    const QIcon *value) {
+  self->icon = *value;
+}
+
+//  reads the data member QString QActionPrivate::tooltip
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QActionPrivate7tooltip(QActionPrivate *self) {
+  return new QString(self->tooltip);
+}
+
+//  writes the data member QString QActionPrivate::tooltip
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate7tooltip(
+    QActionPrivate *self,
+    const QString *value) {
+  self->tooltip = *value;
+}
+
+//  reads the data member QString QActionPrivate::statustip
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QActionPrivate9statustip(QActionPrivate *self) {
+  return new QString(self->statustip);
+}
+
+//  writes the data member QString QActionPrivate::statustip
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate9statustip(
+    QActionPrivate *self,
+    const QString *value) {
+  self->statustip = *value;
+}
+
+//  reads the data member QString QActionPrivate::whatsthis
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QActionPrivate9whatsthis(QActionPrivate *self) {
+  return new QString(self->whatsthis);
+}
+
+//  writes the data member QString QActionPrivate::whatsthis
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate9whatsthis(
+    QActionPrivate *self,
+    const QString *value) {
+  self->whatsthis = *value;
+}
+
+#if QT_CONFIG(shortcut)
+//  reads the data member QList<QKeySequence> QActionPrivate::shortcuts
+extern "C" Q_DECL_EXPORT
+QList<QKeySequence> *ritual_get_14QActionPrivate9shortcuts(
+    QActionPrivate *self) {
+  return &self->shortcuts;
+}
+#endif  // QT_CONFIG(shortcut)
+
+#if QT_CONFIG(shortcut)
+//  writes the data member QList<QKeySequence> QActionPrivate::shortcuts
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate9shortcuts(
+    QActionPrivate *self,
+    const QList<QKeySequence> *value) {
+  self->shortcuts = *value;
+}
+#endif  // QT_CONFIG(shortcut)
+
+//  reads the data member QVariant QActionPrivate::userData
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_14QActionPrivate8userData(QActionPrivate *self) {
+  return &self->userData;
+}
+
+//  writes the data member QVariant QActionPrivate::userData
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate8userData(
+    QActionPrivate *self,
+    const QVariant *value) {
+  self->userData = *value;
+}
+
+//  reads the data member QObjectList QActionPrivate::associatedObjects
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_14QActionPrivate17associatedObjects(
+    QActionPrivate *self) {
+  return &self->associatedObjects;
+}
+
+//  writes the data member QObjectList QActionPrivate::associatedObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate17associatedObjects(
+    QActionPrivate *self,
+    const QList<QObject *> *value) {
+  self->associatedObjects = *value;
+}
+
+#if QT_CONFIG(shortcut)
+//  reads the data member QList<int> QActionPrivate::shortcutIds
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_14QActionPrivate11shortcutIds(QActionPrivate *self) {
+  return &self->shortcutIds;
+}
+#endif  // QT_CONFIG(shortcut)
+
+#if QT_CONFIG(shortcut)
+//  writes the data member QList<int> QActionPrivate::shortcutIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate11shortcutIds(
+    QActionPrivate *self,
+    const QList<int> *value) {
+  self->shortcutIds = *value;
+}
+#endif  // QT_CONFIG(shortcut)
+
+#if QT_CONFIG(shortcut)
+//  reads the data member Qt::ShortcutContext QActionPrivate::shortcutContext
+extern "C" Q_DECL_EXPORT
+Qt::ShortcutContext ritual_get_14QActionPrivate15shortcutContext(
+    QActionPrivate *self) {
+  return self->shortcutContext;
+}
+#endif  // QT_CONFIG(shortcut)
+
+#if QT_CONFIG(shortcut)
+//  writes the data member Qt::ShortcutContext
+//      QActionPrivate::shortcutContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate15shortcutContext(
+    QActionPrivate *self,
+    Qt::ShortcutContext value) {
+  self->shortcutContext = value;
+}
+#endif  // QT_CONFIG(shortcut)
+
+#if QT_CONFIG(shortcut)
+//  reads the data member uint QActionPrivate::autorepeat
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QActionPrivate10autorepeat(QActionPrivate *self) {
+  return self->autorepeat;
+}
+#endif  // QT_CONFIG(shortcut)
+
+#if QT_CONFIG(shortcut)
+//  writes the data member uint QActionPrivate::autorepeat
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate10autorepeat(
+    QActionPrivate *self,
+    uint value) {
+  self->autorepeat = value;
+}
+#endif  // QT_CONFIG(shortcut)
+
+//  reads the data member QFont QActionPrivate::font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_14QActionPrivate4font(QActionPrivate *self) {
+  return &self->font;
+}
+
+//  writes the data member QFont QActionPrivate::font
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate4font(
+    QActionPrivate *self,
+    const QFont *value) {
+  self->font = *value;
+}
+
+//  reads the data member uint QActionPrivate::enabled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QActionPrivate7enabled(QActionPrivate *self) {
+  return self->enabled;
+}
+
+//  writes the data member uint QActionPrivate::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate7enabled(QActionPrivate *self, uint value) {
+  self->enabled = value;
+}
+
+//  reads the data member uint QActionPrivate::explicitEnabled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QActionPrivate15explicitEnabled(QActionPrivate *self) {
+  return self->explicitEnabled;
+}
+
+//  writes the data member uint QActionPrivate::explicitEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate15explicitEnabled(
+    QActionPrivate *self,
+    uint value) {
+  self->explicitEnabled = value;
+}
+
+//  reads the data member uint QActionPrivate::explicitEnabledValue
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QActionPrivate20explicitEnabledValue(
+    QActionPrivate *self) {
+  return self->explicitEnabledValue;
+}
+
+//  writes the data member uint QActionPrivate::explicitEnabledValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate20explicitEnabledValue(
+    QActionPrivate *self,
+    uint value) {
+  self->explicitEnabledValue = value;
+}
+
+//  reads the data member uint QActionPrivate::visible
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QActionPrivate7visible(QActionPrivate *self) {
+  return self->visible;
+}
+
+//  writes the data member uint QActionPrivate::visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate7visible(QActionPrivate *self, uint value) {
+  self->visible = value;
+}
+
+//  reads the data member uint QActionPrivate::forceInvisible
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QActionPrivate14forceInvisible(QActionPrivate *self) {
+  return self->forceInvisible;
+}
+
+//  writes the data member uint QActionPrivate::forceInvisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate14forceInvisible(
+    QActionPrivate *self,
+    uint value) {
+  self->forceInvisible = value;
+}
+
+//  reads the data member uint QActionPrivate::checkable
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QActionPrivate9checkable(QActionPrivate *self) {
+  return self->checkable;
+}
+
+//  writes the data member uint QActionPrivate::checkable
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate9checkable(
+    QActionPrivate *self,
+    uint value) {
+  self->checkable = value;
+}
+
+//  reads the data member uint QActionPrivate::checked
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QActionPrivate7checked(QActionPrivate *self) {
+  return self->checked;
+}
+
+//  writes the data member uint QActionPrivate::checked
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate7checked(QActionPrivate *self, uint value) {
+  self->checked = value;
+}
+
+//  reads the data member uint QActionPrivate::separator
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QActionPrivate9separator(QActionPrivate *self) {
+  return self->separator;
+}
+
+//  writes the data member uint QActionPrivate::separator
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate9separator(
+    QActionPrivate *self,
+    uint value) {
+  self->separator = value;
+}
+
+//  reads the data member uint QActionPrivate::fontSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QActionPrivate7fontSet(QActionPrivate *self) {
+  return self->fontSet;
+}
+
+//  writes the data member uint QActionPrivate::fontSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate7fontSet(QActionPrivate *self, uint value) {
+  self->fontSet = value;
+}
+
+//  reads the data member int QActionPrivate::iconVisibleInMenu
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QActionPrivate17iconVisibleInMenu(QActionPrivate *self) {
+  return self->iconVisibleInMenu;
+}
+
+//  writes the data member int QActionPrivate::iconVisibleInMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate17iconVisibleInMenu(
+    QActionPrivate *self,
+    int value) {
+  self->iconVisibleInMenu = value;
+}
+
+//  reads the data member int QActionPrivate::shortcutVisibleInContextMenu
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QActionPrivate28shortcutVisibleInContextMenu(
+    QActionPrivate *self) {
+  return self->shortcutVisibleInContextMenu;
+}
+
+//  writes the data member int QActionPrivate::shortcutVisibleInContextMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate28shortcutVisibleInContextMenu(
+    QActionPrivate *self,
+    int value) {
+  self->shortcutVisibleInContextMenu = value;
+}
+
+//  reads the data member QAction::MenuRole QActionPrivate::menuRole
+extern "C" Q_DECL_EXPORT
+QAction::MenuRole ritual_get_14QActionPrivate8menuRole(
+    QActionPrivate *self) {
+  return self->menuRole;
+}
+
+//  writes the data member QAction::MenuRole QActionPrivate::menuRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate8menuRole(
+    QActionPrivate *self,
+    QAction::MenuRole value) {
+  self->menuRole = value;
+}
+
+//  reads the data member QAction::Priority QActionPrivate::priority
+extern "C" Q_DECL_EXPORT
+QAction::Priority ritual_get_14QActionPrivate8priority(
+    QActionPrivate *self) {
+  return self->priority;
+}
+
+//  writes the data member QAction::Priority QActionPrivate::priority
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QActionPrivate8priority(
+    QActionPrivate *self,
+    QAction::Priority value) {
+  self->priority = value;
+}
+
+#endif  // QT_CONFIG(action)
+#endif  // QT_CONFIG(action)

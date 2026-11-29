@@ -5,6 +5,40 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN14QSvgStyleStateD1Ev": ["nothing", "address"]
+    "ritual_ZN14QSvgStyleStateD1Ev": ["nothing", "address"],
+    "ritual_ZN14QSvgStyleStateC1Ev": ["address"],
+    "ritual_ZN14QSvgStyleStateC1ERKS_": ["address", "address"],
+    "ritual_get_14QSvgStyleState4fill": ["address", "address"],
+    "ritual_set_14QSvgStyleState4fill": ["nothing", "address", "address"],
+    "ritual_get_14QSvgStyleState6stroke": ["address", "address"],
+    "ritual_set_14QSvgStyleState6stroke": ["nothing", "address", "address"],
+    "ritual_get_14QSvgStyleState11fillOpacity": ["double", "address"],
+    "ritual_set_14QSvgStyleState11fillOpacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QSvgStyleState13strokeOpacity": ["double", "address"],
+    "ritual_set_14QSvgStyleState13strokeOpacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QSvgStyleState7opacity": ["double", "address"],
+    "ritual_set_14QSvgStyleState7opacity": ["nothing", "address", "double"],
+    "ritual_get_14QSvgStyleState9transform": ["address", "address"],
+    "ritual_set_14QSvgStyleState9transform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QSvgStyleState14offsetDistance": ["double", "address"],
+    "ritual_set_14QSvgStyleState14offsetDistance": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QSvgStyleState12offsetRotate": ["double", "address"],
+    "ritual_set_14QSvgStyleState12offsetRotate": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QSvgStyleState16offsetRotateType": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QSvgStyleState16offsetRotateType": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

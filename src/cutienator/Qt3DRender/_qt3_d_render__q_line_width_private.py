@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -39,7 +41,9 @@ class QLineWidthPrivate(Qt3DRender.QRenderStatePrivate):
 
   Every function of Qt's Qt3DRender::QLineWidthPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QLineWidthPrivate that Python can read are attributes, 2 in
+  all: 'm_value', 'm_smooth'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +94,13 @@ class QLineWidthPrivate(Qt3DRender.QRenderStatePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QLineWidthPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_value = Field()
+  m_smooth = Field()
 
   #  Virtual Variables
 
@@ -97,9 +108,55 @@ class QLineWidthPrivate(Qt3DRender.QRenderStatePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_value.GET
+  def _getM_value(self) -> float:
+    """
+    Reads Qt's data member 'float Qt3DRender::QLineWidthPrivate::m_value'.
+    """
+    #  reads the data member float Qt3DRender::QLineWidthPrivate::m_value
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender17QLineWidthPrivate7m_value',
+    )
+
+  @m_smooth.GET
+  def _getM_smooth(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DRender::QLineWidthPrivate::m_smooth'.
+    """
+    #  reads the data member bool Qt3DRender::QLineWidthPrivate::m_smooth
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender17QLineWidthPrivate8m_smooth',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.SET
+  def _setM_value(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Qt3DRender::QLineWidthPrivate::m_value'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_value', value, int, float)
+    #  writes the data member float Qt3DRender::QLineWidthPrivate::m_value
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17QLineWidthPrivate7m_value', value,
+    )
+
+  @m_smooth.SET
+  def _setM_smooth(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DRender::QLineWidthPrivate::m_smooth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_smooth', value, bool)
+    #  writes the data member bool Qt3DRender::QLineWidthPrivate::m_smooth
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17QLineWidthPrivate8m_smooth', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

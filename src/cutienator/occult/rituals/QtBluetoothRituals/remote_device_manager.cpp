@@ -153,3 +153,59 @@ void ritual_ZN19RemoteDeviceManager14prepareNextJobEv(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(bluez)
+#include <QtBluetooth/qbluetoothaddress.h>
+#include <QtCore/qstring.h>
+
+//  reads the data member bool RemoteDeviceManager::jobInProgress
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19RemoteDeviceManager13jobInProgress(
+    RemoteDeviceManager *self) {
+  return self->jobInProgress;
+}
+
+//  writes the data member bool RemoteDeviceManager::jobInProgress
+extern "C" Q_DECL_EXPORT
+void ritual_set_19RemoteDeviceManager13jobInProgress(
+    RemoteDeviceManager *self,
+    bool value) {
+  self->jobInProgress = value;
+}
+
+//  reads the data member QBluetoothAddress RemoteDeviceManager::localAddress
+extern "C" Q_DECL_EXPORT
+QBluetoothAddress *ritual_get_19RemoteDeviceManager12localAddress(
+    RemoteDeviceManager *self) {
+  return &self->localAddress;
+}
+
+//  writes the data member QBluetoothAddress
+//      RemoteDeviceManager::localAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_19RemoteDeviceManager12localAddress(
+    RemoteDeviceManager *self,
+    const QBluetoothAddress *value) {
+  self->localAddress = *value;
+}
+
+//  reads the data member QString RemoteDeviceManager::adapterPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19RemoteDeviceManager11adapterPath(
+    RemoteDeviceManager *self) {
+  return new QString(self->adapterPath);
+}
+
+//  writes the data member QString RemoteDeviceManager::adapterPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_19RemoteDeviceManager11adapterPath(
+    RemoteDeviceManager *self,
+    const QString *value) {
+  self->adapterPath = *value;
+}
+
+#endif  // QT_CONFIG(bluez)

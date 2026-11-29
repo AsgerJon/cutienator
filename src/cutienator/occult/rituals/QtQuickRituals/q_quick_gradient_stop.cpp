@@ -87,3 +87,75 @@ void ritual_ZN18QQuickGradientStop14updateGradientEv(
     QQuickGradientStop *self) {
   self->updateGradient();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member qreal QQuickGradientStop::m_position
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickGradientStop10m_position(QQuickGradientStop *self) {
+  return self->m_position;
+}
+
+//  writes the data member qreal QQuickGradientStop::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickGradientStop10m_position(
+    QQuickGradientStop *self,
+    qreal value) {
+  self->m_position = value;
+}
+
+//  reads the data member QColor QQuickGradientStop::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_18QQuickGradientStop7m_color(QQuickGradientStop *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuickGradientStop::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickGradientStop7m_color(
+    QQuickGradientStop *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  QList<QQuickGradientStop *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickGradientStop *> *ritual_list_make_QQuickGradientStop_ptr() {
+  return new QList<QQuickGradientStop *>();
+}
+
+//  void QList<QQuickGradientStop *>::append(const QQuickGradientStop *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickGradientStop_ptr(
+    QList<QQuickGradientStop *> *self,
+    QQuickGradientStop *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickGradientStop *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickGradientStop_ptr(
+    const QList<QQuickGradientStop *> *self) {
+  return self->size();
+}
+
+//  const QQuickGradientStop * &QList<QQuickGradientStop *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuickGradientStop *ritual_list_at_QQuickGradientStop_ptr(
+    const QList<QQuickGradientStop *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickGradientStop *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickGradientStop_ptr(
+    QList<QQuickGradientStop *> *self) {
+  delete self;
+}

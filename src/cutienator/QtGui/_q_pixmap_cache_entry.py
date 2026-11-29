@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QPixmap
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from . import QPixmap, QPixmapCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,14 +35,16 @@ class QPixmapCacheEntry(QPixmap):
   -----------
 
   No function of Qt's QPixmapCacheEntry yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QPixmapCacheEntry that Python can read are attributes, 1 in
+  all: 'key'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  2 of the 2 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QPixmapCacheEntry.
+  3 of the 3 functions Qt declares: 2 leans on 'QPixmapCacheEntry; 1 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file.
 
   What to expect
   --------------
@@ -79,6 +84,12 @@ class QPixmapCacheEntry(QPixmap):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPixmapCacheEntry, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  key = Field()
 
   #  Virtual Variables
 
@@ -86,9 +97,34 @@ class QPixmapCacheEntry(QPixmap):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @key.GET
+  def _getKey(self) -> QPixmapCache.Key:
+    """
+    Reads Qt's data member 'QPixmapCache::Key QPixmapCacheEntry::key' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPixmapCacheEntry. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPixmapCache::Key QPixmapCacheEntry::key
+    address = self.uglySide.call('ritual_get_17QPixmapCacheEntry3key')
+    return QPixmapCache.Key._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @key.SET
+  def _setKey(self, value: QPixmapCache.Key) -> None:
+    """
+    Writes Qt's data member 'QPixmapCache::Key QPixmapCacheEntry::key'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPixmapCache.Key):
+      raise TypeException('key', value, QPixmapCache.Key)
+    #  writes the data member QPixmapCache::Key QPixmapCacheEntry::key
+    self.uglySide.call(
+        'ritual_set_17QPixmapCacheEntry3key', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,15 +141,23 @@ class QPixmapCacheEntry(QPixmap):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QPixmapCacheEntry::QPixmapCacheEntry(const QPixmapCache::Key &key,
-    const QPixmap &pix)': leans on 'QPixmapCacheEntry::~QPixmapCacheEntry()',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    - Qt's 'QPixmapCacheEntry::QPixmapCacheEntry(const QPixmapCache::Key
+      &key, const QPixmap &pix)': leans on
+      'QPixmapCacheEntry::~QPixmapCacheEntry()', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QPixmapCacheEntry::QPixmapCacheEntry(const QPixmapCacheEntry
+      &other)': leans on 'QPixmapCacheEntry::~QPixmapCacheEntry()', which
+      Qt's source does not mark for use from outside Qt and has no code for
+      that could be taken.
     """
     raise NotImplementedError(
         "'QPixmapCacheEntry.__init__' has no cute function yet. Qt's "
         "'QPixmapCacheEntry::QPixmapCacheEntry(const QPixmapCache::Key "
         "&key, const QPixmap &pix)': leans on "
+        "'QPixmapCacheEntry::~QPixmapCacheEntry()', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'QPixmapCacheEntry::QPixmapCacheEntry(const "
+        "QPixmapCacheEntry &other)': leans on "
         "'QPixmapCacheEntry::~QPixmapCacheEntry()', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")

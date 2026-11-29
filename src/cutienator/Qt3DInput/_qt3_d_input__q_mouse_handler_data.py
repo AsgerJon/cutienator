@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class QMouseHandlerData(CuteMixin, metaclass=MetaCute):
@@ -31,8 +37,10 @@ class QMouseHandlerData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DInput::QMouseHandlerData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's Qt3DInput::QMouseHandlerData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DInput::QMouseHandlerData that Python can read are attributes, 1 in all:
+  'mouseDeviceId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +85,12 @@ class QMouseHandlerData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QMouseHandlerData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  mouseDeviceId = Field()
 
   #  Virtual Variables
 
@@ -84,9 +98,41 @@ class QMouseHandlerData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mouseDeviceId.GET
+  def _getMouseDeviceId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::QMouseHandlerData::mouseDeviceId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DInput::QMouseHandlerData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DInput::QMouseHandlerData::mouseDeviceId
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput17QMouseHandlerData13mouseDeviceId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mouseDeviceId.SET
+  def _setMouseDeviceId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::QMouseHandlerData::mouseDeviceId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('mouseDeviceId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DInput::QMouseHandlerData::mouseDeviceId
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput17QMouseHandlerData13mouseDeviceId',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,9 +142,60 @@ class QMouseHandlerData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMouseHandlerData:
+    """
+    Gives a new Qt3DInput::QMouseHandlerData made by Qt's copy constructor: a
+    C++ Qt3DInput::QMouseHandlerData of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QMouseHandlerData(self)
+
+  def __deepcopy__(self, memo: dict) -> QMouseHandlerData:
+    """As '__copy__': C++ copies a Qt3DInput::QMouseHandlerData whole."""
+    return QMouseHandlerData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QMouseHandlerData::QMouseHandlerData()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qmousehandlerdata.html#QMouseHandlerData
+    """
+    #  Qt3DInput::QMouseHandlerData::QMouseHandlerData()
+    self._noteCreation(QMouseHandlerData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput17QMouseHandlerDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMouseHandlerData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QMouseHandlerData::QMouseHandlerData(const
+    Qt3DInput::QMouseHandlerData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qmousehandlerdata.html#QMouseHandlerData
+
+    Parameters
+    ----------
+
+    other : QMouseHandlerData
+      Passed on as a value: Qt reads the C++ Qt3DInput::QMouseHandlerData,
+      which stays Python's own.
+    """
+    #  Qt3DInput::QMouseHandlerData::QMouseHandlerData(const
+    #      Qt3DInput::QMouseHandlerData &other)
+    self._noteCreation(QMouseHandlerData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput17QMouseHandlerDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

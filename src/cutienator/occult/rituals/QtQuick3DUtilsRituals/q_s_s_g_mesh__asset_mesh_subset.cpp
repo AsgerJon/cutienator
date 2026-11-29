@@ -13,3 +13,131 @@ void ritual_ZN8QSSGMesh15AssetMeshSubsetD1Ev(
     QSSGMesh::AssetMeshSubset *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  QSSGMesh::AssetMeshSubset::AssetMeshSubset()
+extern "C" Q_DECL_EXPORT
+QSSGMesh::AssetMeshSubset *ritual_ZN8QSSGMesh15AssetMeshSubsetC1Ev() {
+  return new QSSGMesh::AssetMeshSubset();
+}
+
+//  QSSGMesh::AssetMeshSubset::AssetMeshSubset(const
+//      QSSGMesh::AssetMeshSubset &other)
+extern "C" Q_DECL_EXPORT
+QSSGMesh::AssetMeshSubset *ritual_ZN8QSSGMesh15AssetMeshSubsetC1ERKS0_(
+    const QSSGMesh::AssetMeshSubset *other) {
+  return new QSSGMesh::AssetMeshSubset(*other);
+}
+
+//  reads the data member QString QSSGMesh::AssetMeshSubset::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8QSSGMesh15AssetMeshSubset4name(
+    QSSGMesh::AssetMeshSubset *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QSSGMesh::AssetMeshSubset::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh15AssetMeshSubset4name(
+    QSSGMesh::AssetMeshSubset *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member quint32 QSSGMesh::AssetMeshSubset::count
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QSSGMesh15AssetMeshSubset5count(
+    QSSGMesh::AssetMeshSubset *self) {
+  return self->count;
+}
+
+//  writes the data member quint32 QSSGMesh::AssetMeshSubset::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh15AssetMeshSubset5count(
+    QSSGMesh::AssetMeshSubset *self,
+    quint32 value) {
+  self->count = value;
+}
+
+//  reads the data member quint32 QSSGMesh::AssetMeshSubset::offset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QSSGMesh15AssetMeshSubset6offset(
+    QSSGMesh::AssetMeshSubset *self) {
+  return self->offset;
+}
+
+//  writes the data member quint32 QSSGMesh::AssetMeshSubset::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh15AssetMeshSubset6offset(
+    QSSGMesh::AssetMeshSubset *self,
+    quint32 value) {
+  self->offset = value;
+}
+
+//  reads the data member quint32
+//      QSSGMesh::AssetMeshSubset::boundsPositionEntryIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QSSGMesh15AssetMeshSubset24boundsPositionEntryIndex(
+    QSSGMesh::AssetMeshSubset *self) {
+  return self->boundsPositionEntryIndex;
+}
+
+//  writes the data member quint32
+//      QSSGMesh::AssetMeshSubset::boundsPositionEntryIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh15AssetMeshSubset24boundsPositionEntryIndex(
+    QSSGMesh::AssetMeshSubset *self,
+    quint32 value) {
+  self->boundsPositionEntryIndex = value;
+}
+
+//  reads the data member quint32 QSSGMesh::AssetMeshSubset::lightmapWidth
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QSSGMesh15AssetMeshSubset13lightmapWidth(
+    QSSGMesh::AssetMeshSubset *self) {
+  return self->lightmapWidth;
+}
+
+//  writes the data member quint32 QSSGMesh::AssetMeshSubset::lightmapWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh15AssetMeshSubset13lightmapWidth(
+    QSSGMesh::AssetMeshSubset *self,
+    quint32 value) {
+  self->lightmapWidth = value;
+}
+
+//  reads the data member quint32 QSSGMesh::AssetMeshSubset::lightmapHeight
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QSSGMesh15AssetMeshSubset14lightmapHeight(
+    QSSGMesh::AssetMeshSubset *self) {
+  return self->lightmapHeight;
+}
+
+//  writes the data member quint32 QSSGMesh::AssetMeshSubset::lightmapHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh15AssetMeshSubset14lightmapHeight(
+    QSSGMesh::AssetMeshSubset *self,
+    quint32 value) {
+  self->lightmapHeight = value;
+}
+
+//  reads the data member QVector<Mesh::Lod> QSSGMesh::AssetMeshSubset::lods
+extern "C" Q_DECL_EXPORT
+QList<QSSGMesh::Mesh::Lod> *ritual_get_8QSSGMesh15AssetMeshSubset4lods(
+    QSSGMesh::AssetMeshSubset *self) {
+  return &self->lods;
+}
+
+//  writes the data member QVector<Mesh::Lod> QSSGMesh::AssetMeshSubset::lods
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh15AssetMeshSubset4lods(
+    QSSGMesh::AssetMeshSubset *self,
+    const QList<QSSGMesh::Mesh::Lod> *value) {
+  self->lods = *value;
+}

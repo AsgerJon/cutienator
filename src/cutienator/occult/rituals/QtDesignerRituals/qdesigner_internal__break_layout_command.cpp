@@ -197,3 +197,75 @@ void ritual_own_ZN18qdesigner_internal18BreakLayoutCommand4undoEv(
     qdesigner_internal::BreakLayoutCommand *self) {
   self->qdesigner_internal::BreakLayoutCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QWidgetList
+//      qdesigner_internal::BreakLayoutCommand::m_widgets
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_18qdesigner_internal18BreakLayoutCommand9m_widgets(
+    qdesigner_internal::BreakLayoutCommand *self) {
+  return &self->m_widgets;
+}
+
+//  writes the data member QWidgetList
+//      qdesigner_internal::BreakLayoutCommand::m_widgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18BreakLayoutCommand9m_widgets(
+    qdesigner_internal::BreakLayoutCommand *self,
+    const QList<QWidget *> *value) {
+  self->m_widgets = *value;
+}
+
+//  reads the data member LayoutHelper *
+//      qdesigner_internal::BreakLayoutCommand::m_layoutHelper
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::LayoutHelper *ritual_get_18qdesigner_internal18BreakLayoutCommand14m_layoutHelper(
+    qdesigner_internal::BreakLayoutCommand *self) {
+  return self->m_layoutHelper;
+}
+
+//  writes the data member LayoutHelper *
+//      qdesigner_internal::BreakLayoutCommand::m_layoutHelper
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18BreakLayoutCommand14m_layoutHelper(
+    qdesigner_internal::BreakLayoutCommand *self,
+    qdesigner_internal::LayoutHelper *value) {
+  self->m_layoutHelper = value;
+}
+
+//  reads the data member LayoutProperties *
+//      qdesigner_internal::BreakLayoutCommand::m_properties
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::LayoutProperties *ritual_get_18qdesigner_internal18BreakLayoutCommand12m_properties(
+    qdesigner_internal::BreakLayoutCommand *self) {
+  return self->m_properties;
+}
+
+//  writes the data member LayoutProperties *
+//      qdesigner_internal::BreakLayoutCommand::m_properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18BreakLayoutCommand12m_properties(
+    qdesigner_internal::BreakLayoutCommand *self,
+    qdesigner_internal::LayoutProperties *value) {
+  self->m_properties = value;
+}
+
+//  reads the data member int
+//      qdesigner_internal::BreakLayoutCommand::m_propertyMask
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal18BreakLayoutCommand14m_propertyMask(
+    qdesigner_internal::BreakLayoutCommand *self) {
+  return self->m_propertyMask;
+}
+
+//  writes the data member int
+//      qdesigner_internal::BreakLayoutCommand::m_propertyMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18BreakLayoutCommand14m_propertyMask(
+    qdesigner_internal::BreakLayoutCommand *self,
+    int value) {
+  self->m_propertyMask = value;
+}

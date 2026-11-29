@@ -10,8 +10,11 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,8 +57,9 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
   'naturalTextWidth', 'horizontalAdvance', 'naturalTextRect', 'cursorToX',
   'xToCursor', 'setLineWidth', 'setNumColumns', 'setPosition', 'position',
   'textStart', 'textLength', 'lineNumber', 'draw', 'glyphRuns',
-  'layout_helper', 'draw_internal'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'layout_helper', 'draw_internal'. It can be made from Python, in 3 ways;
+  see '__init__'. The data members of Qt's QTextLine that Python can read are
+  attributes, 2 in all: 'index', 'eng'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,12 +119,37 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextLine, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  index = Field()
+  eng = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QTextLine::index'.
+    """
+    #  reads the data member int QTextLine::index
+    return self.uglySide.call('ritual_get_9QTextLine5index')
+
+  @eng.GET
+  def _getEng(self) -> Optional[QTextEngine]:
+    """
+    Reads Qt's data member 'QTextEngine * QTextLine::eng'.
+    """
+    #  reads the data member QTextEngine * QTextLine::eng
+    address = self.uglySide.call('ritual_get_9QTextLine3eng')
+    from . import QTextEngine
+    return QTextEngine._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -456,6 +485,29 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextLine::index'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QTextLine::index
+    self.uglySide.call('ritual_set_9QTextLine5index', value)
+
+  @eng.SET
+  def _setEng(self, value: QTextEngine) -> None:
+    """
+    Writes Qt's data member 'QTextEngine * QTextLine::eng'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QTextEngine
+    if not isinstance(value, (QTextEngine, NoneType)):
+      raise TypeException('eng', value, QTextEngine, NoneType)
+    #  writes the data member QTextEngine * QTextLine::eng
+    self.uglySide.call('ritual_set_9QTextLine3eng', self._addressOf(value))
+
   @overload(bool)
   def setLeadingIncluded(self, included: bool) -> None:
     """
@@ -554,6 +606,17 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextLine:
+    """
+    Gives a new QTextLine made by Qt's copy constructor: a C++ QTextLine of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QTextLine(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextLine:
+    """As '__copy__': C++ copies a QTextLine whole."""
+    return QTextLine(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -593,6 +656,26 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     #  QTextLine::QTextLine(int line, QTextEngine *e)
     self._noteCreation(QTextLine, lambda: Rituals.call(
         'ritual_ZN9QTextLineC1EiP11QTextEngine', line, self._addressOf(e),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextLine) -> None:
+    """
+    Notes what was given, for Qt's 'QTextLine::QTextLine(const QTextLine
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextline.html#QTextLine
+
+    Parameters
+    ----------
+
+    other : QTextLine
+      Passed on as a value: Qt reads the C++ QTextLine, which stays Python's
+      own.
+    """
+    #  QTextLine::QTextLine(const QTextLine &other)
+    self._noteCreation(QTextLine, lambda: Rituals.call(
+        'ritual_ZN9QTextLineC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

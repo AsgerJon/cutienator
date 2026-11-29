@@ -8,6 +8,26 @@
     "ritual_ZNK18QDBusIntrospection8PropertyeqERKS0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN18QDBusIntrospection8PropertyD1Ev": ["nothing", "address"]
+    "ritual_ZN18QDBusIntrospection8PropertyD1Ev": ["nothing", "address"],
+    "ritual_ZN18QDBusIntrospection8PropertyC1Ev": ["address"],
+    "ritual_ZN18QDBusIntrospection8PropertyC1ERKS0_": ["address", "address"],
+    "ritual_get_18QDBusIntrospection8Property8location": [
+      "address", "address"
+    ],
+    "ritual_set_18QDBusIntrospection8Property8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDBusIntrospection8Property4name": ["text", "address"],
+    "ritual_set_18QDBusIntrospection8Property4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QDBusIntrospection8Property4type": ["text", "address"],
+    "ritual_set_18QDBusIntrospection8Property4type": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QDBusIntrospection8Property6access": ["int", "address"],
+    "ritual_set_18QDBusIntrospection8Property6access": [
+      "nothing", "address", "int"
+    ]
   }
 }

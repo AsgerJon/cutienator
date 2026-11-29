@@ -11,11 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteNum
 from ..occult import Rituals
-from . import QStyleOption
+from . import QFrame, QStyleOption
 
 
 class QStyleOptionFrame(QStyleOption):
@@ -34,7 +36,9 @@ class QStyleOptionFrame(QStyleOption):
   -----------
 
   No function of Qt's QStyleOptionFrame yet. It can be made from Python, in 3
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QStyleOptionFrame that
+  Python can read are attributes, 4 in all: 'lineWidth', 'midLineWidth',
+  'features', 'frameShape'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,6 +123,15 @@ class QStyleOptionFrame(QStyleOption):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionFrame, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  lineWidth = Field()
+  midLineWidth = Field()
+  features = Field()
+  frameShape = Field()
 
   #  Virtual Variables
 
@@ -126,9 +139,95 @@ class QStyleOptionFrame(QStyleOption):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @lineWidth.GET
+  def _getLineWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionFrame::lineWidth'.
+    """
+    #  reads the data member int QStyleOptionFrame::lineWidth
+    return self.uglySide.call('ritual_get_17QStyleOptionFrame9lineWidth')
+
+  @midLineWidth.GET
+  def _getMidLineWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionFrame::midLineWidth'.
+    """
+    #  reads the data member int QStyleOptionFrame::midLineWidth
+    return self.uglySide.call('ritual_get_17QStyleOptionFrame12midLineWidth')
+
+  @features.GET
+  def _getFeatures(self) -> FrameFeatures:
+    """
+    Reads Qt's data member 'QStyleOptionFrame::FrameFeatures
+    QStyleOptionFrame::features'.
+    """
+    #  reads the data member FrameFeatures QStyleOptionFrame::features
+    return QStyleOptionFrame.FrameFeatures(self.uglySide.call(
+        'ritual_get_17QStyleOptionFrame8features',
+    ))
+
+  @frameShape.GET
+  def _getFrameShape(self) -> QFrame.Shape:
+    """
+    Reads Qt's data member 'QFrame::Shape QStyleOptionFrame::frameShape'.
+    """
+    #  reads the data member QFrame::Shape QStyleOptionFrame::frameShape
+    return QFrame.Shape(self.uglySide.call(
+        'ritual_get_17QStyleOptionFrame10frameShape',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lineWidth.SET
+  def _setLineWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionFrame::lineWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lineWidth', value, int)
+    #  writes the data member int QStyleOptionFrame::lineWidth
+    self.uglySide.call('ritual_set_17QStyleOptionFrame9lineWidth', value)
+
+  @midLineWidth.SET
+  def _setMidLineWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionFrame::midLineWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('midLineWidth', value, int)
+    #  writes the data member int QStyleOptionFrame::midLineWidth
+    self.uglySide.call('ritual_set_17QStyleOptionFrame12midLineWidth', value)
+
+  @features.SET
+  def _setFeatures(self, value: FrameFeatures) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionFrame::FrameFeatures
+    QStyleOptionFrame::features'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionFrame.FrameFeatures):
+      raise TypeException('features', value, QStyleOptionFrame.FrameFeatures)
+    #  writes the data member FrameFeatures QStyleOptionFrame::features
+    self.uglySide.call(
+        'ritual_set_17QStyleOptionFrame8features', value.value,
+    )
+
+  @frameShape.SET
+  def _setFrameShape(self, value: QFrame.Shape) -> None:
+    """
+    Writes Qt's data member 'QFrame::Shape QStyleOptionFrame::frameShape'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QFrame.Shape):
+      raise TypeException('frameShape', value, QFrame.Shape)
+    #  writes the data member QFrame::Shape QStyleOptionFrame::frameShape
+    self.uglySide.call(
+        'ritual_set_17QStyleOptionFrame10frameShape', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,6 +236,18 @@ class QStyleOptionFrame(QStyleOption):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionFrame:
+    """
+    Gives a new QStyleOptionFrame made by Qt's copy constructor: a C++
+    QStyleOptionFrame of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStyleOptionFrame(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionFrame:
+    """As '__copy__': C++ copies a QStyleOptionFrame whole."""
+    return QStyleOptionFrame(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

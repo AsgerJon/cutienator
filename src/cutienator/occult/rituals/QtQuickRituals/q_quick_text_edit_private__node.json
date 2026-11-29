@@ -22,6 +22,28 @@
     "ritual_Zls6QDebugRKN21QQuickTextEditPrivate4NodeE": [
       "address", "address", "address"
     ],
-    "ritual_ZN21QQuickTextEditPrivate4NodeD1Ev": ["nothing", "address"]
+    "ritual_ZN21QQuickTextEditPrivate4NodeD1Ev": ["nothing", "address"],
+    "ritual_ZN21QQuickTextEditPrivate4NodeC1ERKS0_": ["address", "address"],
+    "ritual_get_21QQuickTextEditPrivate4Node6m_node": ["address", "address"],
+    "ritual_set_21QQuickTextEditPrivate4Node6m_node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickTextEditPrivate4Node10m_startPos": ["int", "address"],
+    "ritual_set_21QQuickTextEditPrivate4Node10m_startPos": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickTextEditPrivate4Node7m_dirty": ["bool", "address"],
+    "ritual_set_21QQuickTextEditPrivate4Node7m_dirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QQuickTextEditPrivate__Node": ["address"],
+    "ritual_list_add_QQuickTextEditPrivate__Node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickTextEditPrivate__Node": ["long long", "address"],
+    "ritual_list_at_QQuickTextEditPrivate__Node": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickTextEditPrivate__Node": ["nothing", "address"]
   }
 }

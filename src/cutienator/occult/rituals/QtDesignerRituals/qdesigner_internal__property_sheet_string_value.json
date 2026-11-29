@@ -22,6 +22,15 @@
     ],
     "ritual_ZN18qdesigner_internal24PropertySheetStringValueD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal24PropertySheetStringValueC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal24PropertySheetStringValue7m_value": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal24PropertySheetStringValue7m_value": [
+      "nothing", "address", "text"
     ]
   }
 }

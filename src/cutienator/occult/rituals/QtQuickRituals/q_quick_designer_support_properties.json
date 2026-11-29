@@ -53,6 +53,10 @@
     "ritual_ZN31QQuickDesignerSupportProperties31hasFullImplementedListInterfaceERK17QQmlListReference": [
       "bool", "address"
     ],
-    "ritual_ZN31QQuickDesignerSupportPropertiesD1Ev": ["nothing", "address"]
+    "ritual_ZN31QQuickDesignerSupportPropertiesD1Ev": ["nothing", "address"],
+    "ritual_ZN31QQuickDesignerSupportPropertiesC1Ev": ["address"],
+    "ritual_ZN31QQuickDesignerSupportPropertiesC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +44,18 @@ class QSSGRenderableObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGRenderableObject yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QSSGRenderableObject
+  that Python can read are attributes, 11 in all: 'bounds', 'globalBounds',
+  'globalBoundsInstancing', 'renderableFlags', 'worldCenterPoint',
+  'depthBiasSq', 'camdistSq', 'type', 'instancingLodMin', 'instancingLodMax',
+  'isInstanced'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member QSSGDepthDrawMode
+    QSSGRenderableObject::depthWriteMode': gives the enum
+    'QSSGDepthDrawMode', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -93,6 +106,22 @@ class QSSGRenderableObject(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderableObject, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  bounds = Field()
+  globalBounds = Field()
+  globalBoundsInstancing = Field()
+  renderableFlags = Field()
+  worldCenterPoint = Field()
+  depthBiasSq = Field()
+  camdistSq = Field()
+  type = Field()
+  instancingLodMin = Field()
+  instancingLodMax = Field()
+  isInstanced = Field()
 
   #  Virtual Variables
 
@@ -100,9 +129,271 @@ class QSSGRenderableObject(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @bounds.GET
+  def _getBounds(self) -> QSSGBounds3:
+    """
+    Reads Qt's data member 'const QSSGBounds3 &
+    QSSGRenderableObject::bounds'.
+    """
+    #  reads the data member const QSSGBounds3 & QSSGRenderableObject::bounds
+    address = self.uglySide.call('ritual_get_20QSSGRenderableObject6bounds')
+    from ..QtQuick3DUtils import QSSGBounds3
+    return QSSGBounds3._cuteOwning(address)
+
+  @globalBounds.GET
+  def _getGlobalBounds(self) -> QSSGBounds3:
+    """
+    Reads Qt's data member 'QSSGBounds3 QSSGRenderableObject::globalBounds'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRenderableObject. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSSGBounds3 QSSGRenderableObject::globalBounds
+    address = self.uglySide.call(
+        'ritual_get_20QSSGRenderableObject12globalBounds',
+    )
+    from ..QtQuick3DUtils import QSSGBounds3
+    return QSSGBounds3._cuteInside(address, self)
+
+  @globalBoundsInstancing.GET
+  def _getGlobalBoundsInstancing(self) -> QSSGBounds3:
+    """
+    Reads Qt's data member 'QSSGBounds3
+    QSSGRenderableObject::globalBoundsInstancing' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGRenderableObject. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGBounds3
+    #      QSSGRenderableObject::globalBoundsInstancing
+    address = self.uglySide.call(
+        'ritual_get_20QSSGRenderableObject22globalBoundsInstancing',
+    )
+    from ..QtQuick3DUtils import QSSGBounds3
+    return QSSGBounds3._cuteInside(address, self)
+
+  @renderableFlags.GET
+  def _getRenderableFlags(self) -> QSSGRenderableObjectFlags:
+    """
+    Reads Qt's data member 'QSSGRenderableObjectFlags
+    QSSGRenderableObject::renderableFlags' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGRenderableObject. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRenderableObjectFlags
+    #      QSSGRenderableObject::renderableFlags
+    address = self.uglySide.call(
+        'ritual_get_20QSSGRenderableObject15renderableFlags',
+    )
+    from . import QSSGRenderableObjectFlags
+    return QSSGRenderableObjectFlags._cuteInside(address, self)
+
+  @worldCenterPoint.GET
+  def _getWorldCenterPoint(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QSSGRenderableObject::worldCenterPoint'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRenderableObject. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QSSGRenderableObject::worldCenterPoint
+    address = self.uglySide.call(
+        'ritual_get_20QSSGRenderableObject16worldCenterPoint',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @depthBiasSq.GET
+  def _getDepthBiasSq(self) -> float:
+    """
+    Reads Qt's data member 'float QSSGRenderableObject::depthBiasSq'.
+    """
+    #  reads the data member float QSSGRenderableObject::depthBiasSq
+    return self.uglySide.call(
+        'ritual_get_20QSSGRenderableObject11depthBiasSq',
+    )
+
+  @camdistSq.GET
+  def _getCamdistSq(self) -> float:
+    """
+    Reads Qt's data member 'float QSSGRenderableObject::camdistSq'.
+    """
+    #  reads the data member float QSSGRenderableObject::camdistSq
+    return self.uglySide.call('ritual_get_20QSSGRenderableObject9camdistSq')
+
+  @type.GET
+  def _getType(self) -> Type:
+    """
+    Reads Qt's data member 'QSSGRenderableObject::Type
+    QSSGRenderableObject::type'.
+    """
+    #  reads the data member const Type QSSGRenderableObject::type
+    return QSSGRenderableObject.Type(self.uglySide.call(
+        'ritual_get_20QSSGRenderableObject4type',
+    ))
+
+  @instancingLodMin.GET
+  def _getInstancingLodMin(self) -> float:
+    """
+    Reads Qt's data member 'float QSSGRenderableObject::instancingLodMin'.
+    """
+    #  reads the data member float QSSGRenderableObject::instancingLodMin
+    return self.uglySide.call(
+        'ritual_get_20QSSGRenderableObject16instancingLodMin',
+    )
+
+  @instancingLodMax.GET
+  def _getInstancingLodMax(self) -> float:
+    """
+    Reads Qt's data member 'float QSSGRenderableObject::instancingLodMax'.
+    """
+    #  reads the data member float QSSGRenderableObject::instancingLodMax
+    return self.uglySide.call(
+        'ritual_get_20QSSGRenderableObject16instancingLodMax',
+    )
+
+  @isInstanced.GET
+  def _getIsInstanced(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGRenderableObject::isInstanced'.
+    """
+    #  reads the data member bool QSSGRenderableObject::isInstanced
+    return self.uglySide.call(
+        'ritual_get_20QSSGRenderableObject11isInstanced',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @globalBounds.SET
+  def _setGlobalBounds(self, value: QSSGBounds3) -> None:
+    """
+    Writes Qt's data member 'QSSGBounds3 QSSGRenderableObject::globalBounds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import QSSGBounds3
+    if not isinstance(value, QSSGBounds3):
+      raise TypeException('globalBounds', value, QSSGBounds3)
+    #  writes the data member QSSGBounds3 QSSGRenderableObject::globalBounds
+    self.uglySide.call(
+        'ritual_set_20QSSGRenderableObject12globalBounds',
+        self._valueOf(value),
+    )
+
+  @globalBoundsInstancing.SET
+  def _setGlobalBoundsInstancing(self, value: QSSGBounds3) -> None:
+    """
+    Writes Qt's data member 'QSSGBounds3
+    QSSGRenderableObject::globalBoundsInstancing'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import QSSGBounds3
+    if not isinstance(value, QSSGBounds3):
+      raise TypeException('globalBoundsInstancing', value, QSSGBounds3)
+    #  writes the data member QSSGBounds3
+    #      QSSGRenderableObject::globalBoundsInstancing
+    self.uglySide.call(
+        'ritual_set_20QSSGRenderableObject22globalBoundsInstancing',
+        self._valueOf(value),
+    )
+
+  @renderableFlags.SET
+  def _setRenderableFlags(self, value: QSSGRenderableObjectFlags) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderableObjectFlags
+    QSSGRenderableObject::renderableFlags'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderableObjectFlags
+    if not isinstance(value, QSSGRenderableObjectFlags):
+      raise TypeException(
+          'renderableFlags', value, QSSGRenderableObjectFlags)
+    #  writes the data member QSSGRenderableObjectFlags
+    #      QSSGRenderableObject::renderableFlags
+    self.uglySide.call(
+        'ritual_set_20QSSGRenderableObject15renderableFlags',
+        self._valueOf(value),
+    )
+
+  @worldCenterPoint.SET
+  def _setWorldCenterPoint(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QSSGRenderableObject::worldCenterPoint'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('worldCenterPoint', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QSSGRenderableObject::worldCenterPoint
+    self.uglySide.call(
+        'ritual_set_20QSSGRenderableObject16worldCenterPoint',
+        self._valueOf(value),
+    )
+
+  @depthBiasSq.SET
+  def _setDepthBiasSq(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSSGRenderableObject::depthBiasSq'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('depthBiasSq', value, int, float)
+    #  writes the data member float QSSGRenderableObject::depthBiasSq
+    self.uglySide.call(
+        'ritual_set_20QSSGRenderableObject11depthBiasSq', value,
+    )
+
+  @camdistSq.SET
+  def _setCamdistSq(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSSGRenderableObject::camdistSq'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('camdistSq', value, int, float)
+    #  writes the data member float QSSGRenderableObject::camdistSq
+    self.uglySide.call('ritual_set_20QSSGRenderableObject9camdistSq', value)
+
+  @instancingLodMin.SET
+  def _setInstancingLodMin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSSGRenderableObject::instancingLodMin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('instancingLodMin', value, int, float)
+    #  writes the data member float QSSGRenderableObject::instancingLodMin
+    self.uglySide.call(
+        'ritual_set_20QSSGRenderableObject16instancingLodMin', value,
+    )
+
+  @instancingLodMax.SET
+  def _setInstancingLodMax(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSSGRenderableObject::instancingLodMax'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('instancingLodMax', value, int, float)
+    #  writes the data member float QSSGRenderableObject::instancingLodMax
+    self.uglySide.call(
+        'ritual_set_20QSSGRenderableObject16instancingLodMax', value,
+    )
+
+  @isInstanced.SET
+  def _setIsInstanced(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGRenderableObject::isInstanced'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isInstanced', value, bool)
+    #  writes the data member bool QSSGRenderableObject::isInstanced
+    self.uglySide.call(
+        'ritual_set_20QSSGRenderableObject11isInstanced', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -2246,3 +2246,270 @@ void ritual_drop_QListViewPrivate__QList_int(QList<int> *self) {
 
 #endif  // QT_CONFIG(listview)
 #endif  // QT_CONFIG(listview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+
+//  reads the data member QCommonListViewBase *
+//      QListViewPrivate::commonListView
+extern "C" Q_DECL_EXPORT
+QCommonListViewBase *ritual_get_16QListViewPrivate14commonListView(
+    QListViewPrivate *self) {
+  return self->commonListView;
+}
+
+//  writes the data member QCommonListViewBase *
+//      QListViewPrivate::commonListView
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate14commonListView(
+    QListViewPrivate *self,
+    QCommonListViewBase *value) {
+  self->commonListView = value;
+}
+
+//  reads the data member bool QListViewPrivate::wrap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QListViewPrivate4wrap(QListViewPrivate *self) {
+  return self->wrap;
+}
+
+//  writes the data member bool QListViewPrivate::wrap
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate4wrap(QListViewPrivate *self, bool value) {
+  self->wrap = value;
+}
+
+//  reads the data member int QListViewPrivate::space
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QListViewPrivate5space(QListViewPrivate *self) {
+  return self->space;
+}
+
+//  writes the data member int QListViewPrivate::space
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate5space(QListViewPrivate *self, int value) {
+  self->space = value;
+}
+
+//  reads the data member QSize QListViewPrivate::grid
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_16QListViewPrivate4grid(QListViewPrivate *self) {
+  return &self->grid;
+}
+
+//  writes the data member QSize QListViewPrivate::grid
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate4grid(
+    QListViewPrivate *self,
+    const QSize *value) {
+  self->grid = *value;
+}
+
+//  reads the data member QListView::Flow QListViewPrivate::flow
+extern "C" Q_DECL_EXPORT
+QListView::Flow ritual_get_16QListViewPrivate4flow(QListViewPrivate *self) {
+  return self->flow;
+}
+
+//  writes the data member QListView::Flow QListViewPrivate::flow
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate4flow(
+    QListViewPrivate *self,
+    QListView::Flow value) {
+  self->flow = value;
+}
+
+//  reads the data member QListView::Movement QListViewPrivate::movement
+extern "C" Q_DECL_EXPORT
+QListView::Movement ritual_get_16QListViewPrivate8movement(
+    QListViewPrivate *self) {
+  return self->movement;
+}
+
+//  writes the data member QListView::Movement QListViewPrivate::movement
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate8movement(
+    QListViewPrivate *self,
+    QListView::Movement value) {
+  self->movement = value;
+}
+
+//  reads the data member QListView::ResizeMode QListViewPrivate::resizeMode
+extern "C" Q_DECL_EXPORT
+QListView::ResizeMode ritual_get_16QListViewPrivate10resizeMode(
+    QListViewPrivate *self) {
+  return self->resizeMode;
+}
+
+//  writes the data member QListView::ResizeMode QListViewPrivate::resizeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate10resizeMode(
+    QListViewPrivate *self,
+    QListView::ResizeMode value) {
+  self->resizeMode = value;
+}
+
+//  reads the data member QListView::LayoutMode QListViewPrivate::layoutMode
+extern "C" Q_DECL_EXPORT
+QListView::LayoutMode ritual_get_16QListViewPrivate10layoutMode(
+    QListViewPrivate *self) {
+  return self->layoutMode;
+}
+
+//  writes the data member QListView::LayoutMode QListViewPrivate::layoutMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate10layoutMode(
+    QListViewPrivate *self,
+    QListView::LayoutMode value) {
+  self->layoutMode = value;
+}
+
+//  reads the data member QListView::ViewMode QListViewPrivate::viewMode
+extern "C" Q_DECL_EXPORT
+QListView::ViewMode ritual_get_16QListViewPrivate8viewMode(
+    QListViewPrivate *self) {
+  return self->viewMode;
+}
+
+//  writes the data member QListView::ViewMode QListViewPrivate::viewMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate8viewMode(
+    QListViewPrivate *self,
+    QListView::ViewMode value) {
+  self->viewMode = value;
+}
+
+//  reads the data member uint QListViewPrivate::modeProperties
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QListViewPrivate14modeProperties(QListViewPrivate *self) {
+  return self->modeProperties;
+}
+
+//  writes the data member uint QListViewPrivate::modeProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate14modeProperties(
+    QListViewPrivate *self,
+    uint value) {
+  self->modeProperties = value;
+}
+
+//  reads the data member QRect QListViewPrivate::layoutBounds
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_16QListViewPrivate12layoutBounds(QListViewPrivate *self) {
+  return &self->layoutBounds;
+}
+
+//  writes the data member QRect QListViewPrivate::layoutBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate12layoutBounds(
+    QListViewPrivate *self,
+    const QRect *value) {
+  self->layoutBounds = *value;
+}
+
+//  reads the data member int QListViewPrivate::column
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QListViewPrivate6column(QListViewPrivate *self) {
+  return self->column;
+}
+
+//  writes the data member int QListViewPrivate::column
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate6column(
+    QListViewPrivate *self,
+    int value) {
+  self->column = value;
+}
+
+//  reads the data member bool QListViewPrivate::uniformItemSizes
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QListViewPrivate16uniformItemSizes(
+    QListViewPrivate *self) {
+  return self->uniformItemSizes;
+}
+
+//  writes the data member bool QListViewPrivate::uniformItemSizes
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate16uniformItemSizes(
+    QListViewPrivate *self,
+    bool value) {
+  self->uniformItemSizes = value;
+}
+
+//  reads the data member QSize QListViewPrivate::cachedItemSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_16QListViewPrivate14cachedItemSize(
+    QListViewPrivate *self) {
+  return &self->cachedItemSize;
+}
+
+//  writes the data member QSize QListViewPrivate::cachedItemSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate14cachedItemSize(
+    QListViewPrivate *self,
+    const QSize *value) {
+  self->cachedItemSize = *value;
+}
+
+//  reads the data member int QListViewPrivate::batchSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QListViewPrivate9batchSize(QListViewPrivate *self) {
+  return self->batchSize;
+}
+
+//  writes the data member int QListViewPrivate::batchSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate9batchSize(
+    QListViewPrivate *self,
+    int value) {
+  self->batchSize = value;
+}
+
+//  reads the data member QRect QListViewPrivate::elasticBand
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_16QListViewPrivate11elasticBand(QListViewPrivate *self) {
+  return &self->elasticBand;
+}
+
+//  writes the data member QRect QListViewPrivate::elasticBand
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate11elasticBand(
+    QListViewPrivate *self,
+    const QRect *value) {
+  self->elasticBand = *value;
+}
+
+//  reads the data member bool QListViewPrivate::showElasticBand
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QListViewPrivate15showElasticBand(QListViewPrivate *self) {
+  return self->showElasticBand;
+}
+
+//  writes the data member bool QListViewPrivate::showElasticBand
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate15showElasticBand(
+    QListViewPrivate *self,
+    bool value) {
+  self->showElasticBand = value;
+}
+
+//  reads the data member Qt::Alignment QListViewPrivate::itemAlignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QListViewPrivate13itemAlignment(QListViewPrivate *self) {
+  return static_cast<int>(self->itemAlignment.toInt());
+}
+
+//  writes the data member Qt::Alignment QListViewPrivate::itemAlignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate13itemAlignment(
+    QListViewPrivate *self,
+    int value) {
+  self->itemAlignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+#endif  // QT_CONFIG(listview)
+#endif  // QT_CONFIG(listview)

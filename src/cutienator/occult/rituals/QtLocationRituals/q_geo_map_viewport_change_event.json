@@ -5,6 +5,54 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN26QGeoMapViewportChangeEventD1Ev": ["nothing", "address"]
+    "ritual_ZN26QGeoMapViewportChangeEventD1Ev": ["nothing", "address"],
+    "ritual_ZN26QGeoMapViewportChangeEventC1Ev": ["address"],
+    "ritual_ZN26QGeoMapViewportChangeEventC1ERKS_": ["address", "address"],
+    "ritual_get_26QGeoMapViewportChangeEvent10cameraData": [
+      "address", "address"
+    ],
+    "ritual_set_26QGeoMapViewportChangeEvent10cameraData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGeoMapViewportChangeEvent7mapSize": ["address", "address"],
+    "ritual_set_26QGeoMapViewportChangeEvent7mapSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGeoMapViewportChangeEvent16zoomLevelChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_26QGeoMapViewportChangeEvent16zoomLevelChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QGeoMapViewportChangeEvent13centerChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_26QGeoMapViewportChangeEvent13centerChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QGeoMapViewportChangeEvent14mapSizeChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_26QGeoMapViewportChangeEvent14mapSizeChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QGeoMapViewportChangeEvent11tiltChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_26QGeoMapViewportChangeEvent11tiltChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QGeoMapViewportChangeEvent14bearingChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_26QGeoMapViewportChangeEvent14bearingChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QGeoMapViewportChangeEvent11rollChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_26QGeoMapViewportChangeEvent11rollChanged": [
+      "nothing", "address", "bool"
+    ]
   }
 }

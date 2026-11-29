@@ -5,8 +5,8 @@ QByteArray binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qbytearray.h, Qt 6.12.0. Changes made here are lost,
-#  save '__bytes__' and the '__init__' of 'bytes', written by hand on
-#  2026-11-29 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  save '__bytes__', written by hand on 2026-11-29 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -14,11 +14,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QArrayData, QHash, QList
+from . import Qt, QArrayData, QHash, QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -418,8 +420,10 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QByteArray::FromBase64Result that has a ritual and
     that Python can call so far, 4 names in all: 'swap', '__bool__',
-    '__eq__', '__ne__'. None can be made from Python: one comes out of a
-    function of another class that gives one back.
+    '__eq__', '__ne__'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's QByteArray::FromBase64Result that
+    Python can read are attributes, 1 in all: 'decoded'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -431,11 +435,14 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     - Qt's 'QByteArray::FromBase64Result::~FromBase64Result()': the
       destructor: Python removes its C++ QByteArray::FromBase64Result by it,
       and has no other use for it.
+    - Qt's 'reads the data member QByteArray::Base64DecodingStatus
+      QByteArray::FromBase64Result::decodingStatus': gives the enum
+      'QByteArray::Base64DecodingStatus', whose class cannot be named here.
 
     What has no ritual
     ------------------
 
-    2 of the 9 functions Qt declares: 2 not a gap.
+    2 of the 11 functions Qt declares: 2 not a gap.
 
     What to expect
     --------------
@@ -473,6 +480,13 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QByteArray::FromBase64Result, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    decoded = Field()
 
     #  Virtual Variables
 
@@ -480,9 +494,41 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @decoded.GET
+    def _getDecoded(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QByteArray::FromBase64Result::decoded' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QByteArray::FromBase64Result. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      QByteArray::FromBase64Result::decoded
+      address = self.uglySide.call(
+          'ritual_get_10QByteArray16FromBase64Result7decoded',
+      )
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @decoded.SET
+    def _setDecoded(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QByteArray::FromBase64Result::decoded'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QByteArray):
+        raise TypeException('decoded', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QByteArray::FromBase64Result::decoded
+      self.uglySide.call(
+          'ritual_set_10QByteArray16FromBase64Result7decoded',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -491,6 +537,18 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> FromBase64Result:
+      """
+      Gives a new QByteArray::FromBase64Result made by Qt's copy constructor:
+      a C++ QByteArray::FromBase64Result of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QByteArray.FromBase64Result(self)
+
+    def __deepcopy__(self, memo: dict) -> FromBase64Result:
+      """As '__copy__': C++ copies a QByteArray::FromBase64Result whole."""
+      return QByteArray.FromBase64Result(self)
 
     def __bool__(self) -> bool:
       """
@@ -572,6 +630,46 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QByteArray::FromBase64Result::FromBase64Result()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html
+      """
+      #  QByteArray::FromBase64Result::FromBase64Result()
+      self._noteCreation(QByteArray.FromBase64Result, lambda: Rituals.call(
+          'ritual_ZN10QByteArray16FromBase64ResultC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QByteArray.FromBase64Result) -> None:
+      """
+      Notes what was given, for Qt's
+      'QByteArray::FromBase64Result::FromBase64Result(const
+      QByteArray::FromBase64Result &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbytearray-frombase64result.html
+
+      Parameters
+      ----------
+
+      other : QByteArray.FromBase64Result
+        Passed on as a value: Qt reads the C++ QByteArray::FromBase64Result,
+        which stays Python's own.
+      """
+      #  QByteArray::FromBase64Result::FromBase64Result(const
+      #      QByteArray::FromBase64Result &other)
+      self._noteCreation(QByteArray.FromBase64Result, lambda: Rituals.call(
+          'ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -649,9 +747,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     return QByteArray._cuteOwning(address)
 
   @staticmethod
-  @overload(str, int)
-  @overload(NoneType, int)
-  def fromRawData(data: Optional[str], size: int) -> QByteArray:
+  @overload(bytes)
+  def fromRawData(data: bytes) -> QByteArray:
     """
     Calls Qt's 'QByteArray QByteArray::fromRawData(const char *data,
     qsizetype size)'.
@@ -661,11 +758,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     Returns
     -------
@@ -675,8 +770,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QByteArray::fromRawData(const char *data, qsizetype size)
     address = Rituals.call(
-        'ritual_ZN10QByteArray11fromRawDataEPKcx',
-        CuteMixin._bytesOf(data), size,
+        'ritual_ZN10QByteArray11fromRawDataEPKcx', data, len(data),
     )
     return QByteArray._cuteOwning(address)
 
@@ -2078,6 +2172,17 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN10QByteArray4dataEv')
     return ctypes.string_at(address, size)
 
+  def __copy__(self) -> QByteArray:
+    """
+    Gives a new QByteArray made by Qt's copy constructor: a C++ QByteArray of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QByteArray(self)
+
+  def __deepcopy__(self, memo: dict) -> QByteArray:
+    """As '__copy__': C++ copies a QByteArray whole."""
+    return QByteArray(self)
+
   @overload(str)
   @overload(NoneType)
   def __iadd__(self, s: Optional[str]) -> QByteArray:
@@ -2549,18 +2654,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(bytes)
-  def __init__(self, data: bytes) -> None:
-    """
-    Notes what was given, for Qt's 'QByteArray::QByteArray(const char
-    *data, qsizetype size)', which is called at the first use: an array
-    of every byte of a Python 'bytes', zero bytes too. Written by hand:
-    the generated forms take text.
-    """
-    #  QByteArray::QByteArray(const char *data, qsizetype size)
-    self._noteCreation(QByteArray, lambda: Rituals.call(
-        'ritual_ZN10QByteArrayC1EPKcx', data, len(data)))
-
   @overload()
   def __init__(self) -> None:
     """
@@ -2574,11 +2667,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QByteArrayC1Ev',
     ))
 
-  @overload(str)
-  @overload(NoneType)
-  @overload(str, int)
-  @overload(NoneType, int)
-  def __init__(self, a0: Optional[str], size: int = -1) -> None:
+  @overload(bytes)
+  def __init__(self, a0: bytes) -> None:
     """
     Notes what was given, for Qt's 'QByteArray::QByteArray(const char *a0,
     qsizetype size)', which is called at the first use.
@@ -2588,15 +2678,13 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is. May be left out, as in Qt: it is then -1.
+    a0 : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  QByteArray::QByteArray(const char *a0, qsizetype size)
     self._noteCreation(QByteArray, lambda: Rituals.call(
-        'ritual_ZN10QByteArrayC1EPKcx', self._bytesOf(a0), size,
+        'ritual_ZN10QByteArrayC1EPKcx', a0, len(a0),
     ))
 
   @overload(int, Qt.Initialization)
@@ -2885,9 +2973,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     )
     return QByteArray._cuteAt(address)
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def prepend(self, s: Optional[str], len: int) -> Optional[QByteArray]:
+  @overload(bytes)
+  def prepend(self, s: bytes) -> Optional[QByteArray]:
     """
     Calls Qt's 'QByteArray &QByteArray::prepend(const char *s, qsizetype
     len)'.
@@ -2897,11 +2984,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    s : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    s : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     Returns
     -------
@@ -2912,7 +2997,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray &QByteArray::prepend(const char *s, qsizetype len)
     address = self.uglySide.call(
-        'ritual_ZN10QByteArray7prependEPKcx', self._bytesOf(s), len,
+        'ritual_ZN10QByteArray7prependEPKcx', s, len(s),
     )
     return QByteArray._cuteAt(address)
 
@@ -2997,9 +3082,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     )
     return QByteArray._cuteAt(address)
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def append(self, s: Optional[str], len: int) -> Optional[QByteArray]:
+  @overload(bytes)
+  def append(self, s: bytes) -> Optional[QByteArray]:
     """
     Calls Qt's 'QByteArray &QByteArray::append(const char *s, qsizetype
     len)'.
@@ -3009,11 +3093,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    s : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    s : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     Returns
     -------
@@ -3024,7 +3106,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray &QByteArray::append(const char *s, qsizetype len)
     address = self.uglySide.call(
-        'ritual_ZN10QByteArray6appendEPKcx', self._bytesOf(s), len,
+        'ritual_ZN10QByteArray6appendEPKcx', s, len(s),
     )
     return QByteArray._cuteAt(address)
 
@@ -3202,14 +3284,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     )
     return QByteArray._cuteAt(address)
 
-  @overload(int, str, int)
-  @overload(int, NoneType, int)
-  def insert(
-      self,
-      i: int,
-      s: Optional[str],
-      len: int,
-  ) -> Optional[QByteArray]:
+  @overload(int, bytes)
+  def insert(self, i: int, s: bytes) -> Optional[QByteArray]:
     """
     Calls Qt's 'QByteArray &QByteArray::insert(qsizetype i, const char *s,
     qsizetype len)'.
@@ -3222,11 +3298,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     i : int
       Passed on as it is.
 
-    s : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    s : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     Returns
     -------
@@ -3238,7 +3312,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #  QByteArray &QByteArray::insert(qsizetype i, const char *s, qsizetype
     #      len)
     address = self.uglySide.call(
-        'ritual_ZN10QByteArray6insertExPKcx', i, self._bytesOf(s), len,
+        'ritual_ZN10QByteArray6insertExPKcx', i, s, len(s),
     )
     return QByteArray._cuteAt(address)
 
@@ -3996,6 +4070,22 @@ QByteArrayList = QList.createKind(
     size='ritual_list_size_QByteArray',
     at='ritual_list_at_QByteArray',
     drop='ritual_list_drop_QByteArray',
+)
+
+
+#  Qt's 'QMap<int, QByteArray>': the QMap from a number to QByteArray, which
+#  'QMap[int, QByteArray]' gives. It is completed here, in the file of the
+#  class of its values.
+QMap.createKind(
+    int, QByteArray, 'value',
+    make='ritual_map_make_QMap_int_QByteArray',
+    put='ritual_map_put_QMap_int_QByteArray',
+    size='ritual_map_size_QMap_int_QByteArray',
+    key='ritual_map_key_QMap_int_QByteArray',
+    value='ritual_map_value_QMap_int_QByteArray',
+    has='ritual_map_has_QMap_int_QByteArray',
+    get='ritual_map_get_QMap_int_QByteArray',
+    drop='ritual_map_drop_QMap_int_QByteArray',
 )
 
 

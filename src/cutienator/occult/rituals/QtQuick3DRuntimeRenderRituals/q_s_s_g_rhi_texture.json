@@ -5,6 +5,16 @@
     "xt_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN14QSSGRhiTextureD1Ev": ["nothing", "address"]
+    "ritual_ZN14QSSGRhiTextureD1Ev": ["nothing", "address"],
+    "ritual_ZN14QSSGRhiTextureC1Ev": ["address"],
+    "ritual_ZN14QSSGRhiTextureC1ERKS_": ["address", "address"],
+    "ritual_get_14QSSGRhiTexture4name": ["address", "address"],
+    "ritual_set_14QSSGRhiTexture4name": ["nothing", "address", "address"],
+    "ritual_get_14QSSGRhiTexture7texture": ["address", "address"],
+    "ritual_set_14QSSGRhiTexture7texture": ["nothing", "address", "address"],
+    "ritual_get_14QSSGRhiTexture11samplerDesc": ["address", "address"],
+    "ritual_set_14QSSGRhiTexture11samplerDesc": [
+      "nothing", "address", "address"
+    ]
   }
 }

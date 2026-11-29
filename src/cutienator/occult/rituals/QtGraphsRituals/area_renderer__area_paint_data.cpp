@@ -18,3 +18,109 @@ void ritual_ZN12AreaRenderer13AreaPaintDataD1Ev(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area))
+#include <QtGui/qbrush.h>
+#include <QtGui/qpainterpath.h>
+#include <QtGui/qcolor.h>
+
+//  AreaRenderer::AreaPaintData::AreaPaintData()
+extern "C" Q_DECL_EXPORT
+AreaRenderer::AreaPaintData *ritual_ZN12AreaRenderer13AreaPaintDataC1Ev() {
+  return new AreaRenderer::AreaPaintData();
+}
+
+//  AreaRenderer::AreaPaintData::AreaPaintData(const
+//      AreaRenderer::AreaPaintData &other)
+extern "C" Q_DECL_EXPORT
+AreaRenderer::AreaPaintData *ritual_ZN12AreaRenderer13AreaPaintDataC1ERKS0_(
+    const AreaRenderer::AreaPaintData *other) {
+  return new AreaRenderer::AreaPaintData(*other);
+}
+
+//  reads the data member QGradient AreaRenderer::AreaPaintData::gradient
+extern "C" Q_DECL_EXPORT
+QGradient *ritual_get_12AreaRenderer13AreaPaintData8gradient(
+    AreaRenderer::AreaPaintData *self) {
+  return &self->gradient;
+}
+
+//  writes the data member QGradient AreaRenderer::AreaPaintData::gradient
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer13AreaPaintData8gradient(
+    AreaRenderer::AreaPaintData *self,
+    const QGradient *value) {
+  self->gradient = *value;
+}
+
+//  reads the data member QPainterPath
+//      AreaRenderer::AreaPaintData::painterPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_12AreaRenderer13AreaPaintData11painterPath(
+    AreaRenderer::AreaPaintData *self) {
+  return &self->painterPath;
+}
+
+//  writes the data member QPainterPath
+//      AreaRenderer::AreaPaintData::painterPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer13AreaPaintData11painterPath(
+    AreaRenderer::AreaPaintData *self,
+    const QPainterPath *value) {
+  self->painterPath = *value;
+}
+
+//  reads the data member qreal
+//      AreaRenderer::AreaPaintData::resolvedBorderWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12AreaRenderer13AreaPaintData19resolvedBorderWidth(
+    AreaRenderer::AreaPaintData *self) {
+  return self->resolvedBorderWidth;
+}
+
+//  writes the data member qreal
+//      AreaRenderer::AreaPaintData::resolvedBorderWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer13AreaPaintData19resolvedBorderWidth(
+    AreaRenderer::AreaPaintData *self,
+    qreal value) {
+  self->resolvedBorderWidth = value;
+}
+
+//  reads the data member QColor
+//      AreaRenderer::AreaPaintData::resolvedBorderColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_12AreaRenderer13AreaPaintData19resolvedBorderColor(
+    AreaRenderer::AreaPaintData *self) {
+  return &self->resolvedBorderColor;
+}
+
+//  writes the data member QColor
+//      AreaRenderer::AreaPaintData::resolvedBorderColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer13AreaPaintData19resolvedBorderColor(
+    AreaRenderer::AreaPaintData *self,
+    const QColor *value) {
+  self->resolvedBorderColor = *value;
+}
+
+//  reads the data member QColor AreaRenderer::AreaPaintData::resolvedColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_12AreaRenderer13AreaPaintData13resolvedColor(
+    AreaRenderer::AreaPaintData *self) {
+  return &self->resolvedColor;
+}
+
+//  writes the data member QColor AreaRenderer::AreaPaintData::resolvedColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer13AreaPaintData13resolvedColor(
+    AreaRenderer::AreaPaintData *self,
+    const QColor *value) {
+  self->resolvedColor = *value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area))

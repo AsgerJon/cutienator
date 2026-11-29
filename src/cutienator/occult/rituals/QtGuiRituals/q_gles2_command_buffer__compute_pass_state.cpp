@@ -25,3 +25,25 @@ void ritual_ZN19QGles2CommandBuffer16ComputePassStateD1Ev(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  QGles2CommandBuffer::ComputePassState::ComputePassState()
+extern "C" Q_DECL_EXPORT
+QGles2CommandBuffer::ComputePassState *ritual_ZN19QGles2CommandBuffer16ComputePassStateC1Ev() {
+  return new QGles2CommandBuffer::ComputePassState();
+}
+
+//  QGles2CommandBuffer::ComputePassState::ComputePassState(const
+//      QGles2CommandBuffer::ComputePassState &other)
+extern "C" Q_DECL_EXPORT
+QGles2CommandBuffer::ComputePassState *ritual_ZN19QGles2CommandBuffer16ComputePassStateC1ERKS0_(
+    const QGles2CommandBuffer::ComputePassState *other) {
+  return new QGles2CommandBuffer::ComputePassState(*other);
+}
+
+#endif  // QT_CONFIG(opengl)

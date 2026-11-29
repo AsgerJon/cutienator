@@ -28,6 +28,18 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QSvgGradientPaint": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK17QSvgGradientPaint4typeEv": ["signed char", "address"]
+    "ritual_own_ZNK17QSvgGradientPaint4typeEv": ["signed char", "address"],
+    "ritual_get_17QSvgGradientPaint11m_transform": ["address", "address"],
+    "ritual_set_17QSvgGradientPaint11m_transform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSvgGradientPaint5m_doc": ["address", "address"],
+    "ritual_set_17QSvgGradientPaint5m_doc": ["nothing", "address", "address"],
+    "ritual_get_17QSvgGradientPaint6m_link": ["text", "address"],
+    "ritual_set_17QSvgGradientPaint6m_link": ["nothing", "address", "text"],
+    "ritual_get_17QSvgGradientPaint18m_gradientStopsSet": ["bool", "address"],
+    "ritual_set_17QSvgGradientPaint18m_gradientStopsSet": [
+      "nothing", "address", "bool"
+    ]
   }
 }

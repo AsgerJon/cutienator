@@ -190,3 +190,69 @@ bool ritual_take_DeclarativeChartNode(
     void *call) {
   return static_cast<CuteDeclarativeChartNode *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF DeclarativeChartNode::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_20DeclarativeChartNode6m_rect(
+    DeclarativeChartNode *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF DeclarativeChartNode::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_20DeclarativeChartNode6m_rect(
+    DeclarativeChartNode *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QQuickWindow * DeclarativeChartNode::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_20DeclarativeChartNode8m_window(
+    DeclarativeChartNode *self) {
+  return self->m_window;
+}
+
+//  writes the data member QQuickWindow * DeclarativeChartNode::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_20DeclarativeChartNode8m_window(
+    DeclarativeChartNode *self,
+    QQuickWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member DeclarativeAbstractRenderNode *
+//      DeclarativeChartNode::m_renderNode
+extern "C" Q_DECL_EXPORT
+DeclarativeAbstractRenderNode *ritual_get_20DeclarativeChartNode12m_renderNode(
+    DeclarativeChartNode *self) {
+  return self->m_renderNode;
+}
+
+//  writes the data member DeclarativeAbstractRenderNode *
+//      DeclarativeChartNode::m_renderNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20DeclarativeChartNode12m_renderNode(
+    DeclarativeChartNode *self,
+    DeclarativeAbstractRenderNode *value) {
+  self->m_renderNode = value;
+}
+
+//  reads the data member QSGImageNode * DeclarativeChartNode::m_imageNode
+extern "C" Q_DECL_EXPORT
+QSGImageNode *ritual_get_20DeclarativeChartNode11m_imageNode(
+    DeclarativeChartNode *self) {
+  return self->m_imageNode;
+}
+
+//  writes the data member QSGImageNode * DeclarativeChartNode::m_imageNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20DeclarativeChartNode11m_imageNode(
+    DeclarativeChartNode *self,
+    QSGImageNode *value) {
+  self->m_imageNode = value;
+}

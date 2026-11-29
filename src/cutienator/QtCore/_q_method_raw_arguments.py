@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QMethodRawArguments(CuteMixin, metaclass=MetaCute):
@@ -24,8 +28,8 @@ class QMethodRawArguments(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QMethodRawArguments yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QMethodRawArguments yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -33,6 +37,8 @@ class QMethodRawArguments(CuteMixin, metaclass=MetaCute):
   - Qt's 'QMethodRawArguments::~QMethodRawArguments()': the destructor:
     Python removes its C++ QMethodRawArguments by it, and has no other use
     for it.
+  - Qt's 'reads the data member void ** QMethodRawArguments::arguments':
+    gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -89,9 +95,59 @@ class QMethodRawArguments(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMethodRawArguments:
+    """
+    Gives a new QMethodRawArguments made by Qt's copy constructor: a C++
+    QMethodRawArguments of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMethodRawArguments(self)
+
+  def __deepcopy__(self, memo: dict) -> QMethodRawArguments:
+    """As '__copy__': C++ copies a QMethodRawArguments whole."""
+    return QMethodRawArguments(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMethodRawArguments::QMethodRawArguments()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmethodrawarguments.html#QMethodRawArguments
+    """
+    #  QMethodRawArguments::QMethodRawArguments()
+    self._noteCreation(QMethodRawArguments, lambda: Rituals.call(
+        'ritual_ZN19QMethodRawArgumentsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMethodRawArguments) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMethodRawArguments::QMethodRawArguments(const QMethodRawArguments
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmethodrawarguments.html#QMethodRawArguments
+
+    Parameters
+    ----------
+
+    other : QMethodRawArguments
+      Passed on as a value: Qt reads the C++ QMethodRawArguments, which stays
+      Python's own.
+    """
+    #  QMethodRawArguments::QMethodRawArguments(const QMethodRawArguments
+    #      &other)
+    self._noteCreation(QMethodRawArguments, lambda: Rituals.call(
+        'ritual_ZN19QMethodRawArgumentsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

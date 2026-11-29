@@ -21,3 +21,22 @@ void ritual_ZN35QLevelOfDetailBoundingSphereForeignD1Ev(
     QLevelOfDetailBoundingSphereForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLevelOfDetailBoundingSphereForeign::QLevelOfDetailBoundingSphereForeign(
+//      )
+extern "C" Q_DECL_EXPORT
+QLevelOfDetailBoundingSphereForeign *ritual_ZN35QLevelOfDetailBoundingSphereForeignC1Ev() {
+  return new QLevelOfDetailBoundingSphereForeign();
+}
+
+//  QLevelOfDetailBoundingSphereForeign::QLevelOfDetailBoundingSphereForeign(
+//      const QLevelOfDetailBoundingSphereForeign &other)
+extern "C" Q_DECL_EXPORT
+QLevelOfDetailBoundingSphereForeign *ritual_ZN35QLevelOfDetailBoundingSphereForeignC1ERKS_(
+    const QLevelOfDetailBoundingSphereForeign *other) {
+  return new QLevelOfDetailBoundingSphereForeign(*other);
+}

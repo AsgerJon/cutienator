@@ -808,3 +808,441 @@ void ritual_drop_QHttp2Connection__std_optional_quint32(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+#include <QtCore/qdeadlinetimer.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QHttp2Connection::waitingForSettingsACK
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QHttp2Connection21waitingForSettingsACK(
+    QHttp2Connection *self) {
+  return self->waitingForSettingsACK;
+}
+
+//  writes the data member bool QHttp2Connection::waitingForSettingsACK
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection21waitingForSettingsACK(
+    QHttp2Connection *self,
+    bool value) {
+  self->waitingForSettingsACK = value;
+}
+
+//  reads the data member QHttp2Configuration QHttp2Connection::m_config
+extern "C" Q_DECL_EXPORT
+QHttp2Configuration *ritual_get_16QHttp2Connection8m_config(
+    QHttp2Connection *self) {
+  return &self->m_config;
+}
+
+//  writes the data member QHttp2Configuration QHttp2Connection::m_config
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection8m_config(
+    QHttp2Connection *self,
+    const QHttp2Configuration *value) {
+  self->m_config = *value;
+}
+
+//  reads the data member QList<quint32> QHttp2Connection::m_resetStreamIDs
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_16QHttp2Connection16m_resetStreamIDs(
+    QHttp2Connection *self) {
+  return &self->m_resetStreamIDs;
+}
+
+//  writes the data member QList<quint32> QHttp2Connection::m_resetStreamIDs
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection16m_resetStreamIDs(
+    QHttp2Connection *self,
+    const QList<unsigned int> *value) {
+  self->m_resetStreamIDs = *value;
+}
+
+//  reads the data member quint32 QHttp2Connection::m_nextStreamID
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QHttp2Connection14m_nextStreamID(
+    QHttp2Connection *self) {
+  return self->m_nextStreamID;
+}
+
+//  writes the data member quint32 QHttp2Connection::m_nextStreamID
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection14m_nextStreamID(
+    QHttp2Connection *self,
+    quint32 value) {
+  self->m_nextStreamID = value;
+}
+
+//  reads the data member quint32 QHttp2Connection::maxFrameSize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QHttp2Connection12maxFrameSize(QHttp2Connection *self) {
+  return self->maxFrameSize;
+}
+
+//  writes the data member quint32 QHttp2Connection::maxFrameSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection12maxFrameSize(
+    QHttp2Connection *self,
+    quint32 value) {
+  self->maxFrameSize = value;
+}
+
+//  reads the data member Http2::FrameReader QHttp2Connection::frameReader
+extern "C" Q_DECL_EXPORT
+Http2::FrameReader *ritual_get_16QHttp2Connection11frameReader(
+    QHttp2Connection *self) {
+  return &self->frameReader;
+}
+
+//  writes the data member Http2::FrameReader QHttp2Connection::frameReader
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection11frameReader(
+    QHttp2Connection *self,
+    const Http2::FrameReader *value) {
+  self->frameReader = *value;
+}
+
+//  reads the data member Http2::Frame QHttp2Connection::inboundFrame
+extern "C" Q_DECL_EXPORT
+Http2::Frame *ritual_get_16QHttp2Connection12inboundFrame(
+    QHttp2Connection *self) {
+  return &self->inboundFrame;
+}
+
+//  writes the data member Http2::Frame QHttp2Connection::inboundFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection12inboundFrame(
+    QHttp2Connection *self,
+    const Http2::Frame *value) {
+  self->inboundFrame = *value;
+}
+
+//  reads the data member Http2::FrameWriter QHttp2Connection::frameWriter
+extern "C" Q_DECL_EXPORT
+Http2::FrameWriter *ritual_get_16QHttp2Connection11frameWriter(
+    QHttp2Connection *self) {
+  return &self->frameWriter;
+}
+
+//  writes the data member Http2::FrameWriter QHttp2Connection::frameWriter
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection11frameWriter(
+    QHttp2Connection *self,
+    const Http2::FrameWriter *value) {
+  self->frameWriter = *value;
+}
+
+//  reads the data member bool QHttp2Connection::continuationExpected
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QHttp2Connection20continuationExpected(
+    QHttp2Connection *self) {
+  return self->continuationExpected;
+}
+
+//  writes the data member bool QHttp2Connection::continuationExpected
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection20continuationExpected(
+    QHttp2Connection *self,
+    bool value) {
+  self->continuationExpected = value;
+}
+
+//  reads the data member quint32 QHttp2Connection::m_headerBlockSize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QHttp2Connection17m_headerBlockSize(
+    QHttp2Connection *self) {
+  return self->m_headerBlockSize;
+}
+
+//  writes the data member quint32 QHttp2Connection::m_headerBlockSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection17m_headerBlockSize(
+    QHttp2Connection *self,
+    quint32 value) {
+  self->m_headerBlockSize = value;
+}
+
+//  reads the data member quint32
+//      QHttp2Connection::m_peerMaxConcurrentStreams
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QHttp2Connection26m_peerMaxConcurrentStreams(
+    QHttp2Connection *self) {
+  return self->m_peerMaxConcurrentStreams;
+}
+
+//  writes the data member quint32
+//      QHttp2Connection::m_peerMaxConcurrentStreams
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection26m_peerMaxConcurrentStreams(
+    QHttp2Connection *self,
+    quint32 value) {
+  self->m_peerMaxConcurrentStreams = value;
+}
+
+//  reads the data member quint32 QHttp2Connection::m_maxConcurrentStreams
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QHttp2Connection22m_maxConcurrentStreams(
+    QHttp2Connection *self) {
+  return self->m_maxConcurrentStreams;
+}
+
+//  writes the data member quint32 QHttp2Connection::m_maxConcurrentStreams
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection22m_maxConcurrentStreams(
+    QHttp2Connection *self,
+    quint32 value) {
+  self->m_maxConcurrentStreams = value;
+}
+
+//  reads the data member qint32
+//      QHttp2Connection::maxSessionReceiveWindowSize
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_16QHttp2Connection27maxSessionReceiveWindowSize(
+    QHttp2Connection *self) {
+  return self->maxSessionReceiveWindowSize;
+}
+
+//  writes the data member qint32
+//      QHttp2Connection::maxSessionReceiveWindowSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection27maxSessionReceiveWindowSize(
+    QHttp2Connection *self,
+    qint32 value) {
+  self->maxSessionReceiveWindowSize = value;
+}
+
+//  reads the data member qint32 QHttp2Connection::sessionReceiveWindowSize
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_16QHttp2Connection24sessionReceiveWindowSize(
+    QHttp2Connection *self) {
+  return self->sessionReceiveWindowSize;
+}
+
+//  writes the data member qint32 QHttp2Connection::sessionReceiveWindowSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection24sessionReceiveWindowSize(
+    QHttp2Connection *self,
+    qint32 value) {
+  self->sessionReceiveWindowSize = value;
+}
+
+//  reads the data member qint32
+//      QHttp2Connection::streamInitialReceiveWindowSize
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_16QHttp2Connection30streamInitialReceiveWindowSize(
+    QHttp2Connection *self) {
+  return self->streamInitialReceiveWindowSize;
+}
+
+//  writes the data member qint32
+//      QHttp2Connection::streamInitialReceiveWindowSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection30streamInitialReceiveWindowSize(
+    QHttp2Connection *self,
+    qint32 value) {
+  self->streamInitialReceiveWindowSize = value;
+}
+
+//  reads the data member qint32 QHttp2Connection::sessionSendWindowSize
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_16QHttp2Connection21sessionSendWindowSize(
+    QHttp2Connection *self) {
+  return self->sessionSendWindowSize;
+}
+
+//  writes the data member qint32 QHttp2Connection::sessionSendWindowSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection21sessionSendWindowSize(
+    QHttp2Connection *self,
+    qint32 value) {
+  self->sessionSendWindowSize = value;
+}
+
+//  reads the data member qint32
+//      QHttp2Connection::streamInitialSendWindowSize
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_16QHttp2Connection27streamInitialSendWindowSize(
+    QHttp2Connection *self) {
+  return self->streamInitialSendWindowSize;
+}
+
+//  writes the data member qint32
+//      QHttp2Connection::streamInitialSendWindowSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection27streamInitialSendWindowSize(
+    QHttp2Connection *self,
+    qint32 value) {
+  self->streamInitialSendWindowSize = value;
+}
+
+//  reads the data member quint32 QHttp2Connection::m_maxHeaderListSize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QHttp2Connection19m_maxHeaderListSize(
+    QHttp2Connection *self) {
+  return self->m_maxHeaderListSize;
+}
+
+//  writes the data member quint32 QHttp2Connection::m_maxHeaderListSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection19m_maxHeaderListSize(
+    QHttp2Connection *self,
+    quint32 value) {
+  self->m_maxHeaderListSize = value;
+}
+
+//  reads the data member bool QHttp2Connection::m_upgradedConnection
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QHttp2Connection20m_upgradedConnection(
+    QHttp2Connection *self) {
+  return self->m_upgradedConnection;
+}
+
+//  writes the data member bool QHttp2Connection::m_upgradedConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection20m_upgradedConnection(
+    QHttp2Connection *self,
+    bool value) {
+  self->m_upgradedConnection = value;
+}
+
+//  reads the data member bool QHttp2Connection::m_goingAway
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QHttp2Connection11m_goingAway(QHttp2Connection *self) {
+  return self->m_goingAway;
+}
+
+//  writes the data member bool QHttp2Connection::m_goingAway
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection11m_goingAway(
+    QHttp2Connection *self,
+    bool value) {
+  self->m_goingAway = value;
+}
+
+//  reads the data member bool QHttp2Connection::pushPromiseEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QHttp2Connection18pushPromiseEnabled(
+    QHttp2Connection *self) {
+  return self->pushPromiseEnabled;
+}
+
+//  writes the data member bool QHttp2Connection::pushPromiseEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection18pushPromiseEnabled(
+    QHttp2Connection *self,
+    bool value) {
+  self->pushPromiseEnabled = value;
+}
+
+//  reads the data member quint32 QHttp2Connection::m_lastIncomingStreamID
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QHttp2Connection22m_lastIncomingStreamID(
+    QHttp2Connection *self) {
+  return self->m_lastIncomingStreamID;
+}
+
+//  writes the data member quint32 QHttp2Connection::m_lastIncomingStreamID
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection22m_lastIncomingStreamID(
+    QHttp2Connection *self,
+    quint32 value) {
+  self->m_lastIncomingStreamID = value;
+}
+
+//  reads the data member quint32 QHttp2Connection::m_lastStreamToProcess
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QHttp2Connection21m_lastStreamToProcess(
+    QHttp2Connection *self) {
+  return self->m_lastStreamToProcess;
+}
+
+//  writes the data member quint32 QHttp2Connection::m_lastStreamToProcess
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection21m_lastStreamToProcess(
+    QHttp2Connection *self,
+    quint32 value) {
+  self->m_lastStreamToProcess = value;
+}
+
+//  reads the data member QDeadlineTimer QHttp2Connection::m_goawayGraceTimer
+extern "C" Q_DECL_EXPORT
+QDeadlineTimer *ritual_get_16QHttp2Connection18m_goawayGraceTimer(
+    QHttp2Connection *self) {
+  return &self->m_goawayGraceTimer;
+}
+
+//  writes the data member QDeadlineTimer
+//      QHttp2Connection::m_goawayGraceTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection18m_goawayGraceTimer(
+    QHttp2Connection *self,
+    const QDeadlineTimer *value) {
+  self->m_goawayGraceTimer = *value;
+}
+
+//  reads the data member bool QHttp2Connection::m_connectionAborted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QHttp2Connection19m_connectionAborted(
+    QHttp2Connection *self) {
+  return self->m_connectionAborted;
+}
+
+//  writes the data member bool QHttp2Connection::m_connectionAborted
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection19m_connectionAborted(
+    QHttp2Connection *self,
+    bool value) {
+  self->m_connectionAborted = value;
+}
+
+//  reads the data member GracefulShutdownState
+//      QHttp2Connection::m_gracefulShutdownState
+extern "C" Q_DECL_EXPORT
+QHttp2Connection::GracefulShutdownState ritual_get_16QHttp2Connection23m_gracefulShutdownState(
+    QHttp2Connection *self) {
+  return self->m_gracefulShutdownState;
+}
+
+//  writes the data member GracefulShutdownState
+//      QHttp2Connection::m_gracefulShutdownState
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection23m_gracefulShutdownState(
+    QHttp2Connection *self,
+    QHttp2Connection::GracefulShutdownState value) {
+  self->m_gracefulShutdownState = value;
+}
+
+//  reads the data member bool QHttp2Connection::m_prefaceSent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QHttp2Connection13m_prefaceSent(QHttp2Connection *self) {
+  return self->m_prefaceSent;
+}
+
+//  writes the data member bool QHttp2Connection::m_prefaceSent
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection13m_prefaceSent(
+    QHttp2Connection *self,
+    bool value) {
+  self->m_prefaceSent = value;
+}
+
+//  reads the data member bool QHttp2Connection::m_waitingForClientPreface
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QHttp2Connection25m_waitingForClientPreface(
+    QHttp2Connection *self) {
+  return self->m_waitingForClientPreface;
+}
+
+//  writes the data member bool QHttp2Connection::m_waitingForClientPreface
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection25m_waitingForClientPreface(
+    QHttp2Connection *self,
+    bool value) {
+  self->m_waitingForClientPreface = value;
+}
+
+#endif  // QT_CONFIG(http)

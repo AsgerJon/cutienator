@@ -272,3 +272,75 @@ QGraphicsProxyWidget *ritual_own_ZNK18qdesigner_internal10ZoomWidget17createProx
       parent,
       QFlags<Qt::WindowType>::fromInt(wFlags));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGraphicsProxyWidget *
+//      qdesigner_internal::ZoomWidget::m_proxy
+extern "C" Q_DECL_EXPORT
+QGraphicsProxyWidget *ritual_get_18qdesigner_internal10ZoomWidget7m_proxy(
+    qdesigner_internal::ZoomWidget *self) {
+  return self->m_proxy;
+}
+
+//  writes the data member QGraphicsProxyWidget *
+//      qdesigner_internal::ZoomWidget::m_proxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10ZoomWidget7m_proxy(
+    qdesigner_internal::ZoomWidget *self,
+    QGraphicsProxyWidget *value) {
+  self->m_proxy = value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::ZoomWidget::m_viewResizeBlocked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal10ZoomWidget19m_viewResizeBlocked(
+    qdesigner_internal::ZoomWidget *self) {
+  return self->m_viewResizeBlocked;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::ZoomWidget::m_viewResizeBlocked
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10ZoomWidget19m_viewResizeBlocked(
+    qdesigner_internal::ZoomWidget *self,
+    bool value) {
+  self->m_viewResizeBlocked = value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::ZoomWidget::m_widgetResizeBlocked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal10ZoomWidget21m_widgetResizeBlocked(
+    qdesigner_internal::ZoomWidget *self) {
+  return self->m_widgetResizeBlocked;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::ZoomWidget::m_widgetResizeBlocked
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10ZoomWidget21m_widgetResizeBlocked(
+    qdesigner_internal::ZoomWidget *self,
+    bool value) {
+  self->m_widgetResizeBlocked = value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::ZoomWidget::m_widgetZoomContextMenuEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal10ZoomWidget30m_widgetZoomContextMenuEnabled(
+    qdesigner_internal::ZoomWidget *self) {
+  return self->m_widgetZoomContextMenuEnabled;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::ZoomWidget::m_widgetZoomContextMenuEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal10ZoomWidget30m_widgetZoomContextMenuEnabled(
+    qdesigner_internal::ZoomWidget *self,
+    bool value) {
+  self->m_widgetZoomContextMenuEnabled = value;
+}

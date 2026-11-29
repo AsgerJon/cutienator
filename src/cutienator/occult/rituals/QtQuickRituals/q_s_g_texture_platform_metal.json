@@ -16,6 +16,10 @@
     ],
     "ritual_own_ZNK23QSGTexturePlatformMetal13nativeTextureEv": [
       "address", "address"
+    ],
+    "ritual_get_23QSGTexturePlatformMetal9m_texture": ["address", "address"],
+    "ritual_set_23QSGTexturePlatformMetal9m_texture": [
+      "nothing", "address", "address"
     ]
   }
 }

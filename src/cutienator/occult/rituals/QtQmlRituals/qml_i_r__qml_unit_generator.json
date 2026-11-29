@@ -11,6 +11,8 @@
     "ritual_ZN5QmlIR16QmlUnitGeneratorD1Ev": ["nothing", "address"],
     "ritual_ZNK5QmlIR16QmlUnitGenerator13writeBindingsEPcPKNS_6ObjectEMNS_7BindingEKFbvE": [
       "address", "address", "address", "address", "chars"
-    ]
+    ],
+    "ritual_ZN5QmlIR16QmlUnitGeneratorC1Ev": ["address"],
+    "ritual_ZN5QmlIR16QmlUnitGeneratorC1ERKS0_": ["address", "address"]
   }
 }

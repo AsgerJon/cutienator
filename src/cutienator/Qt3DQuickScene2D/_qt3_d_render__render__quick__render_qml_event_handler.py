@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -51,7 +53,9 @@ class RenderQmlEventHandler(QObject):
   Every function of Qt's Qt3DRender::Render::Quick::RenderQmlEventHandler
   that has a ritual and that Python can call so far, 2 names in all:
   'metaObject', 'event'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  Qt3DRender::Render::Quick::RenderQmlEventHandler that Python can read are
+  attributes, 1 in all: 'm_node'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +112,32 @@ class RenderQmlEventHandler(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  Qt3DRender::Render::Quick::RenderQmlEventHandler, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_node = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_node.GET
+  def _getM_node(self) -> Optional[Qt3DRender.Render.Quick.Scene2D]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::Quick::Scene2D *
+    Qt3DRender::Render::Quick::RenderQmlEventHandler::m_node'.
+    """
+    #  reads the data member Scene2D *
+    #      Qt3DRender::Render::Quick::RenderQmlEventHandler::m_node
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Quick21RenderQmlEventHandler6m_node',
+    )
+    return Qt3DRender.Render.Quick.Scene2D._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -143,6 +167,23 @@ class RenderQmlEventHandler(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_node.SET
+  def _setM_node(self, value: Qt3DRender.Render.Quick.Scene2D) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::Quick::Scene2D *
+    Qt3DRender::Render::Quick::RenderQmlEventHandler::m_node'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.Quick.Scene2D, NoneType)):
+      raise TypeException(
+          'm_node', value, Qt3DRender.Render.Quick.Scene2D, NoneType)
+    #  writes the data member Scene2D *
+    #      Qt3DRender::Render::Quick::RenderQmlEventHandler::m_node
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Quick21RenderQmlEventHandler6m_node',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

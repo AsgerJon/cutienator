@@ -14,3 +14,23 @@ void ritual_ZN3QV44Heap43DefaultClassConstructorFunctionOffsetStructD1Ev(
     QV4::Heap::DefaultClassConstructorFunctionOffsetStruct *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::DefaultClassConstructorFunctionOffsetStruct::DefaultClassConst
+//      ructorFunctionOffsetStruct()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::DefaultClassConstructorFunctionOffsetStruct *ritual_ZN3QV44Heap43DefaultClassConstructorFunctionOffsetStructC1Ev() {
+  return new QV4::Heap::DefaultClassConstructorFunctionOffsetStruct();
+}
+
+//  QV4::Heap::DefaultClassConstructorFunctionOffsetStruct::DefaultClassConst
+//      ructorFunctionOffsetStruct(const
+//      QV4::Heap::DefaultClassConstructorFunctionOffsetStruct &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::DefaultClassConstructorFunctionOffsetStruct *ritual_ZN3QV44Heap43DefaultClassConstructorFunctionOffsetStructC1ERKS1_(
+    const QV4::Heap::DefaultClassConstructorFunctionOffsetStruct *other) {
+  return new QV4::Heap::DefaultClassConstructorFunctionOffsetStruct(*other);
+}

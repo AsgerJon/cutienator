@@ -38,3 +38,72 @@ void ritual_ZN8Qt3DCore5Debug21AspectCommandDebugger10ReadBufferD1Ev(
     Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::ReadBuffer()
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer *ritual_ZN8Qt3DCore5Debug21AspectCommandDebugger10ReadBufferC1Ev() {
+  return new Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer();
+}
+
+//  Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::ReadBuffer(const
+//      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer *ritual_ZN8Qt3DCore5Debug21AspectCommandDebugger10ReadBufferC1ERKS2_(
+    const Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer *other) {
+  return new Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer(*other);
+}
+
+//  reads the data member QByteArray
+//      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::buffer
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer6buffer(
+    Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer *self) {
+  return &self->buffer;
+}
+
+//  writes the data member QByteArray
+//      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer6buffer(
+    Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer *self,
+    const QByteArray *value) {
+  self->buffer = *value;
+}
+
+//  reads the data member qsizetype
+//      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::startIdx
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer8startIdx(
+    Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer *self) {
+  return self->startIdx;
+}
+
+//  writes the data member qsizetype
+//      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::startIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer8startIdx(
+    Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer *self,
+    qsizetype value) {
+  self->startIdx = value;
+}
+
+//  reads the data member qsizetype
+//      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::endIdx
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer6endIdx(
+    Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer *self) {
+  return self->endIdx;
+}
+
+//  writes the data member qsizetype
+//      Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer::endIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer6endIdx(
+    Qt3DCore::Debug::AspectCommandDebugger::ReadBuffer *self,
+    qsizetype value) {
+  self->endIdx = value;
+}

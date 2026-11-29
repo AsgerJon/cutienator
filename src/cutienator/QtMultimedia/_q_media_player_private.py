@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -50,7 +52,10 @@ class QMediaPlayerPrivate(QObjectPrivate):
   Every function of Qt's QMediaPlayerPrivate that has a ritual and that
   Python can call so far, 7 names in all: 'q_func', 'get', 'trackMetaData',
   'setState', 'setStatus', 'setError', 'setVideoSink'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QMediaPlayerPrivate that Python can read are attributes, 6 in all:
+  'control', 'qrcMedia', 'source', 'stream', 'playbackOptions', 'state'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,12 +132,98 @@ class QMediaPlayerPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMediaPlayerPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  control = Field()
+  qrcMedia = Field()
+  source = Field()
+  stream = Field()
+  playbackOptions = Field()
+  state = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @control.GET
+  def _getControl(self) -> Optional[QPlatformMediaPlayer]:
+    """
+    Reads Qt's data member 'QPlatformMediaPlayer *
+    QMediaPlayerPrivate::control'.
+    """
+    #  reads the data member QPlatformMediaPlayer *
+    #      QMediaPlayerPrivate::control
+    address = self.uglySide.call('ritual_get_19QMediaPlayerPrivate7control')
+    return QPlatformMediaPlayer._cuteAt(address)
+
+  @qrcMedia.GET
+  def _getQrcMedia(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QMediaPlayerPrivate::qrcMedia' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QMediaPlayerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QMediaPlayerPrivate::qrcMedia
+    address = self.uglySide.call('ritual_get_19QMediaPlayerPrivate8qrcMedia')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @source.GET
+  def _getSource(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QMediaPlayerPrivate::source' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QMediaPlayerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QMediaPlayerPrivate::source
+    address = self.uglySide.call('ritual_get_19QMediaPlayerPrivate6source')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @stream.GET
+  def _getStream(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * QMediaPlayerPrivate::stream'.
+    """
+    #  reads the data member QIODevice * QMediaPlayerPrivate::stream
+    address = self.uglySide.call('ritual_get_19QMediaPlayerPrivate6stream')
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @playbackOptions.GET
+  def _getPlaybackOptions(self) -> QPlaybackOptions:
+    """
+    Reads Qt's data member 'QPlaybackOptions
+    QMediaPlayerPrivate::playbackOptions' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QMediaPlayerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPlaybackOptions
+    #      QMediaPlayerPrivate::playbackOptions
+    address = self.uglySide.call(
+        'ritual_get_19QMediaPlayerPrivate15playbackOptions',
+    )
+    from . import QPlaybackOptions
+    return QPlaybackOptions._cuteInside(address, self)
+
+  @state.GET
+  def _getState(self) -> QMediaPlayer.PlaybackState:
+    """
+    Reads Qt's data member 'QMediaPlayer::PlaybackState
+    QMediaPlayerPrivate::state'.
+    """
+    #  reads the data member QMediaPlayer::PlaybackState
+    #      QMediaPlayerPrivate::state
+    return QMediaPlayer.PlaybackState(self.uglySide.call(
+        'ritual_get_19QMediaPlayerPrivate5state',
+    ))
 
   @overload(QPlatformMediaPlayer.TrackType)
   def trackMetaData(
@@ -173,6 +264,93 @@ class QMediaPlayerPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @control.SET
+  def _setControl(self, value: QPlatformMediaPlayer) -> None:
+    """
+    Writes Qt's data member 'QPlatformMediaPlayer *
+    QMediaPlayerPrivate::control'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QPlatformMediaPlayer, NoneType)):
+      raise TypeException('control', value, QPlatformMediaPlayer, NoneType)
+    #  writes the data member QPlatformMediaPlayer *
+    #      QMediaPlayerPrivate::control
+    self.uglySide.call(
+        'ritual_set_19QMediaPlayerPrivate7control', self._addressOf(value),
+    )
+
+  @qrcMedia.SET
+  def _setQrcMedia(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QMediaPlayerPrivate::qrcMedia'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('qrcMedia', value, QUrl)
+    #  writes the data member QUrl QMediaPlayerPrivate::qrcMedia
+    self.uglySide.call(
+        'ritual_set_19QMediaPlayerPrivate8qrcMedia', self._valueOf(value),
+    )
+
+  @source.SET
+  def _setSource(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QMediaPlayerPrivate::source'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('source', value, QUrl)
+    #  writes the data member QUrl QMediaPlayerPrivate::source
+    self.uglySide.call(
+        'ritual_set_19QMediaPlayerPrivate6source', self._valueOf(value),
+    )
+
+  @stream.SET
+  def _setStream(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * QMediaPlayerPrivate::stream'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('stream', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * QMediaPlayerPrivate::stream
+    self.uglySide.call(
+        'ritual_set_19QMediaPlayerPrivate6stream', self._addressOf(value),
+    )
+
+  @playbackOptions.SET
+  def _setPlaybackOptions(self, value: QPlaybackOptions) -> None:
+    """
+    Writes Qt's data member 'QPlaybackOptions
+    QMediaPlayerPrivate::playbackOptions'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QPlaybackOptions
+    if not isinstance(value, QPlaybackOptions):
+      raise TypeException('playbackOptions', value, QPlaybackOptions)
+    #  writes the data member QPlaybackOptions
+    #      QMediaPlayerPrivate::playbackOptions
+    self.uglySide.call(
+        'ritual_set_19QMediaPlayerPrivate15playbackOptions',
+        self._valueOf(value),
+    )
+
+  @state.SET
+  def _setState(self, value: QMediaPlayer.PlaybackState) -> None:
+    """
+    Writes Qt's data member 'QMediaPlayer::PlaybackState
+    QMediaPlayerPrivate::state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QMediaPlayer.PlaybackState):
+      raise TypeException('state', value, QMediaPlayer.PlaybackState)
+    #  writes the data member QMediaPlayer::PlaybackState
+    #      QMediaPlayerPrivate::state
+    self.uglySide.call('ritual_set_19QMediaPlayerPrivate5state', value.value)
 
   @overload(QMediaPlayer.PlaybackState)
   def setState(self, state: QMediaPlayer.PlaybackState) -> None:

@@ -240,3 +240,44 @@ int ritual_own_ZNK17QSslServerPrivate23totalPendingConnectionsEv(
 }
 
 #endif  // QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(ssl)
+#include <QtNetwork/qsslconfiguration.h>
+
+//  reads the data member QSslConfiguration
+//      QSslServerPrivate::sslConfiguration
+extern "C" Q_DECL_EXPORT
+QSslConfiguration *ritual_get_17QSslServerPrivate16sslConfiguration(
+    QSslServerPrivate *self) {
+  return &self->sslConfiguration;
+}
+
+//  writes the data member QSslConfiguration
+//      QSslServerPrivate::sslConfiguration
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslServerPrivate16sslConfiguration(
+    QSslServerPrivate *self,
+    const QSslConfiguration *value) {
+  self->sslConfiguration = *value;
+}
+
+//  reads the data member int QSslServerPrivate::handshakeTimeout
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QSslServerPrivate16handshakeTimeout(
+    QSslServerPrivate *self) {
+  return self->handshakeTimeout;
+}
+
+//  writes the data member int QSslServerPrivate::handshakeTimeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslServerPrivate16handshakeTimeout(
+    QSslServerPrivate *self,
+    int value) {
+  self->handshakeTimeout = value;
+}
+
+#endif  // QT_CONFIG(ssl)

@@ -44,6 +44,82 @@
     ],
     "ritual_ZNK27QQuickPointerHandlerPrivate17dragOverThresholdI11QEventPointEEbdN2Qt4AxisERKT_": [
       "bool", "address", "double", "int", "address"
+    ],
+    "ritual_get_27QQuickPointerHandlerPrivate12currentEvent": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickPointerHandlerPrivate12currentEvent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickPointerHandlerPrivate6target": ["address", "address"],
+    "ritual_set_27QQuickPointerHandlerPrivate6target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickPointerHandlerPrivate8m_margin": [
+      "double", "address"
+    ],
+    "ritual_set_27QQuickPointerHandlerPrivate8m_margin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_27QQuickPointerHandlerPrivate13lastEventTime": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_27QQuickPointerHandlerPrivate13lastEventTime": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_27QQuickPointerHandlerPrivate13dragThreshold": [
+      "short", "address"
+    ],
+    "ritual_set_27QQuickPointerHandlerPrivate13dragThreshold": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_27QQuickPointerHandlerPrivate15grabPermissions": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QQuickPointerHandlerPrivate15grabPermissions": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_27QQuickPointerHandlerPrivate11cursorShape": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickPointerHandlerPrivate11cursorShape": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickPointerHandlerPrivate7enabled": ["bool", "address"],
+    "ritual_set_27QQuickPointerHandlerPrivate7enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickPointerHandlerPrivate6active": ["bool", "address"],
+    "ritual_set_27QQuickPointerHandlerPrivate6active": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickPointerHandlerPrivate19targetExplicitlySet": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickPointerHandlerPrivate19targetExplicitlySet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickPointerHandlerPrivate16hadKeepMouseGrab": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickPointerHandlerPrivate16hadKeepMouseGrab": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickPointerHandlerPrivate16hadKeepTouchGrab": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickPointerHandlerPrivate16hadKeepTouchGrab": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickPointerHandlerPrivate9cursorSet": ["bool", "address"],
+    "ritual_set_27QQuickPointerHandlerPrivate9cursorSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickPointerHandlerPrivate11cursorDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickPointerHandlerPrivate11cursorDirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

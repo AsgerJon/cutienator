@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -55,7 +57,10 @@ class QDesktopUnixServices(QPlatformServices):
   'setApplicationBadge', 'portalWindowIdentifier',
   'registerDBusMenuForWindow', 'unregisterDBusMenuForWindow',
   'portalFocusWindowIdentifier'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDesktopUnixServices that Python can
+  read are attributes, 4 in all: 'm_webBrowser', 'm_documentLauncher',
+  'm_hasNoPortal', 'm_hasScreenshotPortalWithColorPicking'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +160,65 @@ class QDesktopUnixServices(QPlatformServices):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDesktopUnixServices, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_webBrowser = Field()
+  m_documentLauncher = Field()
+  m_hasNoPortal = Field()
+  m_hasScreenshotPortalWithColorPicking = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_webBrowser.GET
+  def _getM_webBrowser(self) -> str:
+    """
+    Reads Qt's data member 'QString QDesktopUnixServices::m_webBrowser'.
+    """
+    #  reads the data member QString QDesktopUnixServices::m_webBrowser
+    return self.uglySide.call(
+        'ritual_get_20QDesktopUnixServices12m_webBrowser',
+    )
+
+  @m_documentLauncher.GET
+  def _getM_documentLauncher(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QDesktopUnixServices::m_documentLauncher'.
+    """
+    #  reads the data member QString QDesktopUnixServices::m_documentLauncher
+    return self.uglySide.call(
+        'ritual_get_20QDesktopUnixServices18m_documentLauncher',
+    )
+
+  @m_hasNoPortal.GET
+  def _getM_hasNoPortal(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDesktopUnixServices::m_hasNoPortal'.
+    """
+    #  reads the data member bool QDesktopUnixServices::m_hasNoPortal
+    return self.uglySide.call(
+        'ritual_get_20QDesktopUnixServices13m_hasNoPortal',
+    )
+
+  @m_hasScreenshotPortalWithColorPicking.GET
+  def _getM_hasScreenshotPortalWithColorPicking(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDesktopUnixServices::m_hasScreenshotPortalWithColorPicking'.
+    """
+    #  reads the data member bool
+    #      QDesktopUnixServices::m_hasScreenshotPortalWithColorPicking
+    return self.uglySide.call(
+        'ritual_get_20QDesktopUnixServices37m_hasScreenshotPortalWithColorP'
+        'icking',
+    )
 
   def desktopEnvironment(self) -> QByteArray:
     """
@@ -211,6 +269,65 @@ class QDesktopUnixServices(QPlatformServices):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_webBrowser.SET
+  def _setM_webBrowser(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDesktopUnixServices::m_webBrowser'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_webBrowser', value, str)
+    #  writes the data member QString QDesktopUnixServices::m_webBrowser
+    self.uglySide.call(
+        'ritual_set_20QDesktopUnixServices12m_webBrowser', value,
+    )
+
+  @m_documentLauncher.SET
+  def _setM_documentLauncher(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDesktopUnixServices::m_documentLauncher'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_documentLauncher', value, str)
+    #  writes the data member QString
+    #      QDesktopUnixServices::m_documentLauncher
+    self.uglySide.call(
+        'ritual_set_20QDesktopUnixServices18m_documentLauncher', value,
+    )
+
+  @m_hasNoPortal.SET
+  def _setM_hasNoPortal(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDesktopUnixServices::m_hasNoPortal'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasNoPortal', value, bool)
+    #  writes the data member bool QDesktopUnixServices::m_hasNoPortal
+    self.uglySide.call(
+        'ritual_set_20QDesktopUnixServices13m_hasNoPortal', value,
+    )
+
+  @m_hasScreenshotPortalWithColorPicking.SET
+  def _setM_hasScreenshotPortalWithColorPicking(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDesktopUnixServices::m_hasScreenshotPortalWithColorPicking'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException(
+          'm_hasScreenshotPortalWithColorPicking', value, bool)
+    #  writes the data member bool
+    #      QDesktopUnixServices::m_hasScreenshotPortalWithColorPicking
+    self.uglySide.call(
+        'ritual_set_20QDesktopUnixServices37m_hasScreenshotPortalWithColorP'
+        'icking',
+        value,
+    )
 
   @overload(int)
   def setApplicationBadge(self, number: int) -> None:

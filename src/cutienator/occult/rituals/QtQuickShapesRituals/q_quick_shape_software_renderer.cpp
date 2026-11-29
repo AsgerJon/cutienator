@@ -550,3 +550,39 @@ void ritual_own_ZN27QQuickShapeSoftwareRenderer10updateNodeEv(
     QQuickShapeSoftwareRenderer *self) {
   self->QQuickShapeSoftwareRenderer::updateNode();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickShapeSoftwareRenderNode *
+//      QQuickShapeSoftwareRenderer::m_node
+extern "C" Q_DECL_EXPORT
+QQuickShapeSoftwareRenderNode *ritual_get_27QQuickShapeSoftwareRenderer6m_node(
+    QQuickShapeSoftwareRenderer *self) {
+  return self->m_node;
+}
+
+//  writes the data member QQuickShapeSoftwareRenderNode *
+//      QQuickShapeSoftwareRenderer::m_node
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickShapeSoftwareRenderer6m_node(
+    QQuickShapeSoftwareRenderer *self,
+    QQuickShapeSoftwareRenderNode *value) {
+  self->m_node = value;
+}
+
+//  reads the data member int QQuickShapeSoftwareRenderer::m_accDirty
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickShapeSoftwareRenderer10m_accDirty(
+    QQuickShapeSoftwareRenderer *self) {
+  return self->m_accDirty;
+}
+
+//  writes the data member int QQuickShapeSoftwareRenderer::m_accDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickShapeSoftwareRenderer10m_accDirty(
+    QQuickShapeSoftwareRenderer *self,
+    int value) {
+  self->m_accDirty = value;
+}

@@ -325,3 +325,44 @@ QList<Qt3DCore::QTransform *> * ritual_ZNK8Qt3DCore7QEntity16componentsOfTypeINS
     const Qt3DCore::QEntity *self) {
   return new QList<Qt3DCore::QTransform *>(self->componentsOfType<Qt3DCore::QTransform>());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<Qt3DCore::QEntity *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QEntity *> *ritual_list_make_Qt3DCore__QEntity_ptr() {
+  return new QList<Qt3DCore::QEntity *>();
+}
+
+//  void QList<Qt3DCore::QEntity *>::append(const Qt3DCore::QEntity * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DCore__QEntity_ptr(
+    QList<Qt3DCore::QEntity *> *self,
+    Qt3DCore::QEntity *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DCore::QEntity *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DCore__QEntity_ptr(
+    const QList<Qt3DCore::QEntity *> *self) {
+  return self->size();
+}
+
+//  const Qt3DCore::QEntity * &QList<Qt3DCore::QEntity *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_list_at_Qt3DCore__QEntity_ptr(
+    const QList<Qt3DCore::QEntity *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DCore::QEntity *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DCore__QEntity_ptr(
+    QList<Qt3DCore::QEntity *> *self) {
+  delete self;
+}

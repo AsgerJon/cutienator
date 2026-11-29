@@ -65,3 +65,97 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QTextBlockDataD1Ev(QTextBlockData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextBlockData::QTextBlockData()
+extern "C" Q_DECL_EXPORT
+QTextBlockData *ritual_ZN14QTextBlockDataC1Ev() {
+  return new QTextBlockData();
+}
+
+//  QTextBlockData::QTextBlockData(const QTextBlockData &other)
+extern "C" Q_DECL_EXPORT
+QTextBlockData *ritual_ZN14QTextBlockDataC1ERKS_(
+    const QTextBlockData *other) {
+  return new QTextBlockData(*other);
+}
+
+//  reads the data member int QTextBlockData::format
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QTextBlockData6format(QTextBlockData *self) {
+  return self->format;
+}
+
+//  writes the data member int QTextBlockData::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextBlockData6format(QTextBlockData *self, int value) {
+  self->format = value;
+}
+
+//  reads the data member QTextLayout * QTextBlockData::layout
+extern "C" Q_DECL_EXPORT
+QTextLayout *ritual_get_14QTextBlockData6layout(QTextBlockData *self) {
+  return self->layout;
+}
+
+//  writes the data member QTextLayout * QTextBlockData::layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextBlockData6layout(
+    QTextBlockData *self,
+    QTextLayout *value) {
+  self->layout = value;
+}
+
+//  reads the data member QTextBlockUserData * QTextBlockData::userData
+extern "C" Q_DECL_EXPORT
+QTextBlockUserData *ritual_get_14QTextBlockData8userData(
+    QTextBlockData *self) {
+  return self->userData;
+}
+
+//  writes the data member QTextBlockUserData * QTextBlockData::userData
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextBlockData8userData(
+    QTextBlockData *self,
+    QTextBlockUserData *value) {
+  self->userData = value;
+}
+
+//  reads the data member int QTextBlockData::userState
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QTextBlockData9userState(QTextBlockData *self) {
+  return self->userState;
+}
+
+//  writes the data member int QTextBlockData::userState
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextBlockData9userState(QTextBlockData *self, int value) {
+  self->userState = value;
+}
+
+//  reads the data member int QTextBlockData::revision
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QTextBlockData8revision(QTextBlockData *self) {
+  return self->revision;
+}
+
+//  writes the data member int QTextBlockData::revision
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextBlockData8revision(QTextBlockData *self, int value) {
+  self->revision = value;
+}
+
+//  reads the data member uint QTextBlockData::hidden
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QTextBlockData6hidden(QTextBlockData *self) {
+  return self->hidden;
+}
+
+//  writes the data member uint QTextBlockData::hidden
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextBlockData6hidden(QTextBlockData *self, uint value) {
+  self->hidden = value;
+}

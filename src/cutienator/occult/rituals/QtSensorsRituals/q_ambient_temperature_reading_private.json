@@ -8,6 +8,15 @@
     "ritual_ZN33QAmbientTemperatureReadingPrivateC1Ev": ["address"],
     "ritual_ZN33QAmbientTemperatureReadingPrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QAmbientTemperatureReadingPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_33QAmbientTemperatureReadingPrivate11temperature": [
+      "double", "address"
+    ],
+    "ritual_set_33QAmbientTemperatureReadingPrivate11temperature": [
+      "nothing", "address", "double"
     ]
   }
 }

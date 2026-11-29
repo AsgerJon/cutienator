@@ -402,3 +402,56 @@ bool ritual_take_QQuickRegularPolygonShapePrivate(
     void *call) {
   return static_cast<CuteQQuickRegularPolygonShapePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal
+//      QQuickRegularPolygonShapePrivate::cornerRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_32QQuickRegularPolygonShapePrivate12cornerRadius(
+    QQuickRegularPolygonShapePrivate *self) {
+  return self->cornerRadius;
+}
+
+//  writes the data member qreal
+//      QQuickRegularPolygonShapePrivate::cornerRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickRegularPolygonShapePrivate12cornerRadius(
+    QQuickRegularPolygonShapePrivate *self,
+    qreal value) {
+  self->cornerRadius = value;
+}
+
+//  reads the data member int QQuickRegularPolygonShapePrivate::sideCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_32QQuickRegularPolygonShapePrivate9sideCount(
+    QQuickRegularPolygonShapePrivate *self) {
+  return self->sideCount;
+}
+
+//  writes the data member int QQuickRegularPolygonShapePrivate::sideCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickRegularPolygonShapePrivate9sideCount(
+    QQuickRegularPolygonShapePrivate *self,
+    int value) {
+  self->sideCount = value;
+}
+
+//  reads the data member QQuickShapePath *
+//      QQuickRegularPolygonShapePrivate::path
+extern "C" Q_DECL_EXPORT
+QQuickShapePath *ritual_get_32QQuickRegularPolygonShapePrivate4path(
+    QQuickRegularPolygonShapePrivate *self) {
+  return self->path;
+}
+
+//  writes the data member QQuickShapePath *
+//      QQuickRegularPolygonShapePrivate::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickRegularPolygonShapePrivate4path(
+    QQuickRegularPolygonShapePrivate *self,
+    QQuickShapePath *value) {
+  self->path = value;
+}

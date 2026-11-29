@@ -162,3 +162,65 @@ void ritual_drop_QDateTimePattern__QtTemporalPattern_ParseResult_QDateTime(
 
 #endif  // QT_CONFIG(datestring)
 #endif  // QT_CONFIG(datestring)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(datestring)
+#if QT_CONFIG(datestring)
+#include <QtCore/qlist.h>
+
+//  QDateTimePattern::QDateTimePattern(const QDateTimePattern &other)
+extern "C" Q_DECL_EXPORT
+QDateTimePattern *ritual_ZN16QDateTimePatternC1ERKS_(
+    const QDateTimePattern *other) {
+  return new QDateTimePattern(*other);
+}
+
+//  reads the data member QList<Field> QDateTimePattern::m_fields
+extern "C" Q_DECL_EXPORT
+QList<QtTemporalPattern::TemporalField> *ritual_get_16QDateTimePattern8m_fields(
+    QDateTimePattern *self) {
+  return &self->m_fields;
+}
+
+//  writes the data member QList<Field> QDateTimePattern::m_fields
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDateTimePattern8m_fields(
+    QDateTimePattern *self,
+    const QList<QtTemporalPattern::TemporalField> *value) {
+  self->m_fields = *value;
+}
+
+//  reads the data member QLocale QDateTimePattern::m_locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_16QDateTimePattern8m_locale(QDateTimePattern *self) {
+  return &self->m_locale;
+}
+
+//  writes the data member QLocale QDateTimePattern::m_locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDateTimePattern8m_locale(
+    QDateTimePattern *self,
+    const QLocale *value) {
+  self->m_locale = *value;
+}
+
+//  reads the data member QCalendar QDateTimePattern::m_calendar
+extern "C" Q_DECL_EXPORT
+QCalendar *ritual_get_16QDateTimePattern10m_calendar(
+    QDateTimePattern *self) {
+  return &self->m_calendar;
+}
+
+//  writes the data member QCalendar QDateTimePattern::m_calendar
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDateTimePattern10m_calendar(
+    QDateTimePattern *self,
+    const QCalendar *value) {
+  self->m_calendar = *value;
+}
+
+#endif  // QT_CONFIG(datestring)
+#endif  // QT_CONFIG(datestring)

@@ -129,6 +129,15 @@
     "ritual_ZNK21QQuickLayoutItemProxy6d_funcEv": ["address", "address"],
     "ritual_take_QQuickLayoutItemProxy": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_list_make_QQuickLayoutItemProxy_ptr": ["address"],
+    "ritual_list_add_QQuickLayoutItemProxy_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickLayoutItemProxy_ptr": ["long long", "address"],
+    "ritual_list_at_QQuickLayoutItemProxy_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickLayoutItemProxy_ptr": ["nothing", "address"]
   }
 }

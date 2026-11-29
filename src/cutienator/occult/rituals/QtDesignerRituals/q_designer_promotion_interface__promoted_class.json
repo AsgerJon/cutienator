@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN27QDesignerPromotionInterface13PromotedClassD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN27QDesignerPromotionInterface13PromotedClassC1Ev": ["address"],
+    "ritual_ZN27QDesignerPromotionInterface13PromotedClassC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_27QDesignerPromotionInterface13PromotedClass8baseItem": [
+      "address", "address"
+    ],
+    "ritual_set_27QDesignerPromotionInterface13PromotedClass8baseItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QDesignerPromotionInterface13PromotedClass12promotedItem": [
+      "address", "address"
+    ],
+    "ritual_set_27QDesignerPromotionInterface13PromotedClass12promotedItem": [
+      "nothing", "address", "address"
     ]
   }
 }

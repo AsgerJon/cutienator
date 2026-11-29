@@ -462,3 +462,60 @@ void ritual_drop_QMimeProviderBase__QMimeTypePrivate_LocaleHash(
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+
+//  reads the data member QMimeDatabasePrivate * QMimeProviderBase::m_db
+extern "C" Q_DECL_EXPORT
+QMimeDatabasePrivate *ritual_get_17QMimeProviderBase4m_db(
+    QMimeProviderBase *self) {
+  return self->m_db;
+}
+
+//  writes the data member QMimeDatabasePrivate * QMimeProviderBase::m_db
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMimeProviderBase4m_db(
+    QMimeProviderBase *self,
+    QMimeDatabasePrivate *value) {
+  self->m_db = value;
+}
+
+//  reads the data member QString QMimeProviderBase::m_directory
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QMimeProviderBase11m_directory(
+    QMimeProviderBase *self) {
+  return new QString(self->m_directory);
+}
+
+//  writes the data member QString QMimeProviderBase::m_directory
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMimeProviderBase11m_directory(
+    QMimeProviderBase *self,
+    const QString *value) {
+  self->m_directory = *value;
+}
+
+//  reads the data member QMimeProviderBase *
+//      QMimeProviderBase::m_overrideProvider
+extern "C" Q_DECL_EXPORT
+QMimeProviderBase *ritual_get_17QMimeProviderBase18m_overrideProvider(
+    QMimeProviderBase *self) {
+  return self->m_overrideProvider;
+}
+
+//  writes the data member QMimeProviderBase *
+//      QMimeProviderBase::m_overrideProvider
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMimeProviderBase18m_overrideProvider(
+    QMimeProviderBase *self,
+    QMimeProviderBase *value) {
+  self->m_overrideProvider = value;
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

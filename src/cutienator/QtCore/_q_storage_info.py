@@ -333,6 +333,17 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QStorageInfo:
+    """
+    Gives a new QStorageInfo made by Qt's copy constructor: a C++
+    QStorageInfo of its own, which Python owns, holding what this one holds.
+    """
+    return QStorageInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QStorageInfo:
+    """As '__copy__': C++ copies a QStorageInfo whole."""
+    return QStorageInfo(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QStorageInfo) -> bool:
     """

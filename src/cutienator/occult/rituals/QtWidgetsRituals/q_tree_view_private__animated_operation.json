@@ -26,6 +26,30 @@
     ],
     "ritual_own_ZN16QTreeViewPrivate17AnimatedOperation11updateStateEN18QAbstractAnimation5StateES2_": [
       "nothing", "address", "int", "int"
+    ],
+    "ritual_get_16QTreeViewPrivate17AnimatedOperation4item": [
+      "int", "address"
+    ],
+    "ritual_set_16QTreeViewPrivate17AnimatedOperation4item": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QTreeViewPrivate17AnimatedOperation6before": [
+      "address", "address"
+    ],
+    "ritual_set_16QTreeViewPrivate17AnimatedOperation6before": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QTreeViewPrivate17AnimatedOperation5after": [
+      "address", "address"
+    ],
+    "ritual_set_16QTreeViewPrivate17AnimatedOperation5after": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QTreeViewPrivate17AnimatedOperation8viewport": [
+      "address", "address"
+    ],
+    "ritual_set_16QTreeViewPrivate17AnimatedOperation8viewport": [
+      "nothing", "address", "address"
     ]
   }
 }

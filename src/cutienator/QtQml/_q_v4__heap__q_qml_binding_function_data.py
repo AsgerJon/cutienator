@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQmlBindingFunctionData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class QQmlBindingFunctionData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::QQmlBindingFunctionData yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QV4::Heap::QQmlBindingFunctionData yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,9 +101,61 @@ class QQmlBindingFunctionData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlBindingFunctionData:
+    """
+    Gives a new QV4::Heap::QQmlBindingFunctionData made by Qt's copy
+    constructor: a C++ QV4::Heap::QQmlBindingFunctionData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQmlBindingFunctionData(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlBindingFunctionData:
+    """As '__copy__': C++ copies a QV4::Heap::QQmlBindingFunctionData whole."""
+    return QQmlBindingFunctionData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::QQmlBindingFunctionData::QQmlBindingFunctionData()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-qqmlbindingfunctiondata.html
+    """
+    #  QV4::Heap::QQmlBindingFunctionData::QQmlBindingFunctionData()
+    self._noteCreation(QQmlBindingFunctionData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap23QQmlBindingFunctionDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlBindingFunctionData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::QQmlBindingFunctionData::QQmlBindingFunctionData(const
+    QV4::Heap::QQmlBindingFunctionData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-qqmlbindingfunctiondata.html
+
+    Parameters
+    ----------
+
+    other : QQmlBindingFunctionData
+      Passed on as a value: Qt reads the C++
+      QV4::Heap::QQmlBindingFunctionData, which stays Python's own.
+    """
+    #  QV4::Heap::QQmlBindingFunctionData::QQmlBindingFunctionData(const
+    #      QV4::Heap::QQmlBindingFunctionData &other)
+    self._noteCreation(QQmlBindingFunctionData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap23QQmlBindingFunctionDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::QQmlBindingFunctionData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

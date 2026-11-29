@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -62,8 +64,10 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
   'nativeHandle', 'useNativeMenuBar', 'useNativeMenu',
   'syncNativeMenuBarVisible', 'createNativeMenuBar', 'removeNativeMenuBar',
   'getContentWidth', 'getContentHeight', 'itemImplicitWidthChanged',
-  'itemImplicitHeightChanged', 'defaultPalette'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'itemImplicitHeightChanged', 'defaultPalette'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QQuickMenuBarPrivate
+  that Python can read are attributes, 4 in all: 'closingCurrentMenu',
+  'altPressed', 'currentMenuOpen', 'delegate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,12 +164,63 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickMenuBarPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  closingCurrentMenu = Field()
+  altPressed = Field()
+  currentMenuOpen = Field()
+  delegate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @closingCurrentMenu.GET
+  def _getClosingCurrentMenu(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMenuBarPrivate::closingCurrentMenu'.
+    """
+    #  reads the data member bool QQuickMenuBarPrivate::closingCurrentMenu
+    return self.uglySide.call(
+        'ritual_get_20QQuickMenuBarPrivate18closingCurrentMenu',
+    )
+
+  @altPressed.GET
+  def _getAltPressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMenuBarPrivate::altPressed'.
+    """
+    #  reads the data member bool QQuickMenuBarPrivate::altPressed
+    return self.uglySide.call(
+        'ritual_get_20QQuickMenuBarPrivate10altPressed',
+    )
+
+  @currentMenuOpen.GET
+  def _getCurrentMenuOpen(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMenuBarPrivate::currentMenuOpen'.
+    """
+    #  reads the data member bool QQuickMenuBarPrivate::currentMenuOpen
+    return self.uglySide.call(
+        'ritual_get_20QQuickMenuBarPrivate15currentMenuOpen',
+    )
+
+  @delegate.GET
+  def _getDelegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent * QQuickMenuBarPrivate::delegate'.
+    """
+    #  reads the data member QQmlComponent * QQuickMenuBarPrivate::delegate
+    address = self.uglySide.call(
+        'ritual_get_20QQuickMenuBarPrivate8delegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
 
   def window(self) -> Optional[QWindow]:
     """
@@ -315,6 +370,59 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @closingCurrentMenu.SET
+  def _setClosingCurrentMenu(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMenuBarPrivate::closingCurrentMenu'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('closingCurrentMenu', value, bool)
+    #  writes the data member bool QQuickMenuBarPrivate::closingCurrentMenu
+    self.uglySide.call(
+        'ritual_set_20QQuickMenuBarPrivate18closingCurrentMenu', value,
+    )
+
+  @altPressed.SET
+  def _setAltPressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMenuBarPrivate::altPressed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('altPressed', value, bool)
+    #  writes the data member bool QQuickMenuBarPrivate::altPressed
+    self.uglySide.call(
+        'ritual_set_20QQuickMenuBarPrivate10altPressed', value,
+    )
+
+  @currentMenuOpen.SET
+  def _setCurrentMenuOpen(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMenuBarPrivate::currentMenuOpen'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('currentMenuOpen', value, bool)
+    #  writes the data member bool QQuickMenuBarPrivate::currentMenuOpen
+    self.uglySide.call(
+        'ritual_set_20QQuickMenuBarPrivate15currentMenuOpen', value,
+    )
+
+  @delegate.SET
+  def _setDelegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent * QQuickMenuBarPrivate::delegate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('delegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent * QQuickMenuBarPrivate::delegate
+    self.uglySide.call(
+        'ritual_set_20QQuickMenuBarPrivate8delegate', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,6 +434,21 @@ class QQuickMenuBarPrivate(QQuickContainerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickMenuBarPrivate::QQuickMenuBarPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmenubarprivate.html#QQuickMenuBarPrivate
+    """
+    #  QQuickMenuBarPrivate::QQuickMenuBarPrivate()
+    self._noteCreation(QQuickMenuBarPrivate, lambda: Rituals.call(
+        'ritual_ZN20QQuickMenuBarPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

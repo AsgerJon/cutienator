@@ -28,3 +28,26 @@ void ritual_ZN30QPropertyObserverNodeProtectorD1Ev(
     QPropertyObserverNodeProtector *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qproperty.h>
+
+//  reads the data member QPropertyObserverBase
+//      QPropertyObserverNodeProtector::m_placeHolder
+extern "C" Q_DECL_EXPORT
+QPropertyObserverBase *ritual_get_30QPropertyObserverNodeProtector13m_placeHolder(
+    QPropertyObserverNodeProtector *self) {
+  return &self->m_placeHolder;
+}
+
+//  writes the data member QPropertyObserverBase
+//      QPropertyObserverNodeProtector::m_placeHolder
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QPropertyObserverNodeProtector13m_placeHolder(
+    QPropertyObserverNodeProtector *self,
+    const QPropertyObserverBase *value) {
+  self->m_placeHolder = *value;
+}

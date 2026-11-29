@@ -56,6 +56,13 @@
     ],
     "ritual_own_ZNK29QGraphicsGridLayoutEngineItem7isEmptyEv": [
       "bool", "address"
+    ],
+    "ritual_ZN29QGraphicsGridLayoutEngineItemC1ERKS_": ["address", "address"],
+    "ritual_get_29QGraphicsGridLayoutEngineItem12q_layoutItem": [
+      "address", "address"
+    ],
+    "ritual_set_29QGraphicsGridLayoutEngineItem12q_layoutItem": [
+      "nothing", "address", "address"
     ]
   }
 }

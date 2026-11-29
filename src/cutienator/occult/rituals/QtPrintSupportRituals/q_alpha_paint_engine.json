@@ -61,6 +61,9 @@
     ],
     "ritual_own_ZN17QAlphaPaintEngine15drawTiledPixmapERK6QRectFRK7QPixmapRK7QPointF": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_listed_ZN17QAlphaPaintEngine11drawPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE": [
+      "nothing", "address", "address", "int"
     ]
   }
 }

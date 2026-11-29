@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QScissorTestForeignD1Ev(QScissorTestForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScissorTestForeign::QScissorTestForeign()
+extern "C" Q_DECL_EXPORT
+QScissorTestForeign *ritual_ZN19QScissorTestForeignC1Ev() {
+  return new QScissorTestForeign();
+}
+
+//  QScissorTestForeign::QScissorTestForeign(const QScissorTestForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QScissorTestForeign *ritual_ZN19QScissorTestForeignC1ERKS_(
+    const QScissorTestForeign *other) {
+  return new QScissorTestForeign(*other);
+}

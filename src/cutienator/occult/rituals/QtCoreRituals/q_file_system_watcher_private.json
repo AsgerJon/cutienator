@@ -10,6 +10,24 @@
     "ritual_ZN25QFileSystemWatcherPrivate18createNativeEngineEP7QObject": [
       "address", "address"
     ],
-    "ritual_ZN25QFileSystemWatcherPrivateC1Ev": ["address"]
+    "ritual_ZN25QFileSystemWatcherPrivateC1Ev": ["address"],
+    "ritual_get_25QFileSystemWatcherPrivate6native": ["address", "address"],
+    "ritual_set_25QFileSystemWatcherPrivate6native": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QFileSystemWatcherPrivate6poller": ["address", "address"],
+    "ritual_set_25QFileSystemWatcherPrivate6poller": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QFileSystemWatcherPrivate5files": ["address", "address"],
+    "ritual_set_25QFileSystemWatcherPrivate5files": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QFileSystemWatcherPrivate11directories": [
+      "address", "address"
+    ],
+    "ritual_set_25QFileSystemWatcherPrivate11directories": [
+      "nothing", "address", "address"
+    ]
   }
 }

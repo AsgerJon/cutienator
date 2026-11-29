@@ -8,6 +8,24 @@
     "ritual_ZN10Qt3DRender17QClipPlanePrivateC1Ev": ["address"],
     "ritual_take_Qt3DRender_QClipPlanePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender17QClipPlanePrivate12m_planeIndex": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender17QClipPlanePrivate12m_planeIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender17QClipPlanePrivate8m_normal": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender17QClipPlanePrivate8m_normal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender17QClipPlanePrivate10m_distance": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender17QClipPlanePrivate10m_distance": [
+      "nothing", "address", "float"
     ]
   }
 }

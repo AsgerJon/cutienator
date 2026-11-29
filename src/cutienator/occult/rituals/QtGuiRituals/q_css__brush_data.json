@@ -8,6 +8,11 @@
     "ritual_ZN4QCss9BrushDataC1Ev": ["address"],
     "ritual_ZN4QCss9BrushDataC1ERK6QBrush": ["address", "address"],
     "ritual_ZN4QCss9BrushDataC1EN8QPalette9ColorRoleE": ["address", "int"],
-    "ritual_ZN4QCss9BrushDataD1Ev": ["nothing", "address"]
+    "ritual_ZN4QCss9BrushDataD1Ev": ["nothing", "address"],
+    "ritual_ZN4QCss9BrushDataC1ERKS0_": ["address", "address"],
+    "ritual_get_4QCss9BrushData5brush": ["address", "address"],
+    "ritual_set_4QCss9BrushData5brush": ["nothing", "address", "address"],
+    "ritual_get_4QCss9BrushData4role": ["int", "address"],
+    "ritual_set_4QCss9BrushData4role": ["nothing", "address", "int"]
   }
 }

@@ -14,11 +14,11 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QModbusDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QModbusDataUnit, QModbusResponse
@@ -46,11 +46,12 @@ class QModbusReply(QObject):
   -----------
 
   Every function of Qt's QModbusReply that has a ritual and that Python can
-  call so far, 17 names in all: 'metaObject', 'tr', 'type', 'serverAddress',
+  call so far, 18 names in all: 'metaObject', 'tr', 'type', 'serverAddress',
   'isFinished', 'result', 'rawResult', 'errorString', 'error', 'setResult',
-  'setRawResult', 'setFinished', 'setError', 'addIntermediateError',
-  'finished', 'errorOccurred', 'intermediateErrorOccurred'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'setRawResult', 'setFinished', 'setError', 'intermediateErrors',
+  'addIntermediateError', 'finished', 'errorOccurred',
+  'intermediateErrorOccurred'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +64,6 @@ class QModbusReply(QObject):
     'QModbusReplyPrivate', which has no cute class yet.
   - Qt's 'const QModbusReplyPrivate *QModbusReply::d_func() const': gives
     'QModbusReplyPrivate', which has no cute class yet.
-  - Qt's 'QList<QModbusDevice::IntermediateError>
-    QModbusReply::intermediateErrors() const': gives a type Python has no way
-    to take yet.
 
   What has no ritual
   ------------------
@@ -86,9 +84,6 @@ class QModbusReply(QObject):
   - Qt tells when it has removed the C++ QModbusReply. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QModbusReply that has no cute function yet,
-    'intermediateErrors', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QModbusReply, each a class in here as in C++,
@@ -299,6 +294,27 @@ class QModbusReply(QObject):
     return QModbusDevice.Error(self.uglySide.call(
         'ritual_ZNK12QModbusReply5errorEv',
     ))
+
+  def intermediateErrors(self) -> QList[QModbusDevice.IntermediateError]:
+    """
+    Calls Qt's 'QList<QModbusDevice::IntermediateError>
+    QModbusReply::intermediateErrors() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusreply.html#intermediateErrors
+
+    Returns
+    -------
+
+    QList[QModbusDevice.IntermediateError]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QModbusDevice::IntermediateError>
+    #      QModbusReply::intermediateErrors() const
+    address = self.uglySide.call(
+        'ritual_ZNK12QModbusReply18intermediateErrorsEv',
+    )
+    return QList[QModbusDevice.IntermediateError]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -535,16 +551,3 @@ class QModbusReply(QObject):
         'e17IntermediateErrorE',
         error.value,
     )
-
-  @staticmethod
-  def intermediateErrors(*__, **_) -> Never:
-    """
-    Qt's 'QList<QModbusDevice::IntermediateError>
-    QModbusReply::intermediateErrors() const': gives a type Python has no way
-    to take yet.
-    """
-    raise NotImplementedError(
-        "'QModbusReply.intermediateErrors' has no cute function yet. Qt's "
-        "'QList<QModbusDevice::IntermediateError> "
-        "QModbusReply::intermediateErrors() const': gives a type Python has "
-        "no way to take yet.")

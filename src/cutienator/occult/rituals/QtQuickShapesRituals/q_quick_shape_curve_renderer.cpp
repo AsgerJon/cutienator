@@ -788,3 +788,79 @@ void ritual_own_ZN24QQuickShapeCurveRenderer10updateNodeEv(
     QQuickShapeCurveRenderer *self) {
   self->QQuickShapeCurveRenderer::updateNode();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickShapeCurveRenderer::QQuickShapeCurveRenderer(const
+//      QQuickShapeCurveRenderer &other)
+extern "C" Q_DECL_EXPORT
+QQuickShapeCurveRenderer *ritual_ZN24QQuickShapeCurveRendererC1ERKS_(
+    const QQuickShapeCurveRenderer *other) {
+  return new CuteQQuickShapeCurveRenderer(*other);
+}
+
+//  reads the data member QQuickItem * QQuickShapeCurveRenderer::m_item
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_24QQuickShapeCurveRenderer6m_item(
+    QQuickShapeCurveRenderer *self) {
+  return self->m_item;
+}
+
+//  writes the data member QQuickItem * QQuickShapeCurveRenderer::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShapeCurveRenderer6m_item(
+    QQuickShapeCurveRenderer *self,
+    QQuickItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QSGNode * QQuickShapeCurveRenderer::m_rootNode
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_get_24QQuickShapeCurveRenderer10m_rootNode(
+    QQuickShapeCurveRenderer *self) {
+  return self->m_rootNode;
+}
+
+//  writes the data member QSGNode * QQuickShapeCurveRenderer::m_rootNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShapeCurveRenderer10m_rootNode(
+    QQuickShapeCurveRenderer *self,
+    QSGNode *value) {
+  self->m_rootNode = value;
+}
+
+//  reads the data member void (*)(void *)
+//      QQuickShapeCurveRenderer::m_asyncCallback
+extern "C" Q_DECL_EXPORT
+void *ritual_get_24QQuickShapeCurveRenderer15m_asyncCallback(
+    QQuickShapeCurveRenderer *self) {
+  return reinterpret_cast<void *>(self->m_asyncCallback);
+}
+
+//  writes the data member void (*)(void *)
+//      QQuickShapeCurveRenderer::m_asyncCallback
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShapeCurveRenderer15m_asyncCallback(
+    QQuickShapeCurveRenderer *self,
+    void *value) {
+  self->m_asyncCallback = reinterpret_cast<void (*)(void *)>(value);
+}
+
+//  reads the data member void *
+//      QQuickShapeCurveRenderer::m_asyncCallbackData
+extern "C" Q_DECL_EXPORT
+void *ritual_get_24QQuickShapeCurveRenderer19m_asyncCallbackData(
+    QQuickShapeCurveRenderer *self) {
+  return self->m_asyncCallbackData;
+}
+
+//  writes the data member void *
+//      QQuickShapeCurveRenderer::m_asyncCallbackData
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShapeCurveRenderer19m_asyncCallbackData(
+    QQuickShapeCurveRenderer *self,
+    void *value) {
+  self->m_asyncCallbackData = value;
+}

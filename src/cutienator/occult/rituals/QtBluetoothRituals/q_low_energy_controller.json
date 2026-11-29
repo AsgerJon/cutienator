@@ -110,6 +110,10 @@
     "ritual_ZNK20QLowEnergyController6d_funcEv": ["address", "address"],
     "ritual_take_QLowEnergyController": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20QLowEnergyController5d_ptr": ["address", "address"],
+    "ritual_set_20QLowEnergyController5d_ptr": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,10 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from ..QtQuick import QQuickItem
 from . import QQuickParticleAffector
 
@@ -56,7 +59,10 @@ class QQuickWanderAffector(QQuickParticleAffector):
   'xVarianceChanged', 'yVarianceChanged', 'paceChanged',
   'affectedParameterChanged', 'setXVariance', 'setYVariance', 'setPace',
   'setAffectedParameter', 'getData'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuickWanderAffector that Python
+  can read are attributes, 5 in all: 'm_wanderData', 'm_xVariance',
+  'm_yVariance', 'm_pace', 'm_affectedParameter'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -167,12 +173,78 @@ class QQuickWanderAffector(QQuickParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWanderAffector, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_wanderData = Field()
+  m_xVariance = Field()
+  m_yVariance = Field()
+  m_pace = Field()
+  m_affectedParameter = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_wanderData.GET
+  def _getM_wanderData(self) -> QHash[int, WanderData]:
+    """
+    Reads Qt's data member 'QHash<int, WanderData *>
+    QQuickWanderAffector::m_wanderData' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickWanderAffector. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, WanderData *>
+    #      QQuickWanderAffector::m_wanderData
+    address = self.uglySide.call(
+        'ritual_get_20QQuickWanderAffector12m_wanderData',
+    )
+    from . import WanderData
+    return QHash[int, WanderData]._cuteInside(address, self)
+
+  @m_xVariance.GET
+  def _getM_xVariance(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickWanderAffector::m_xVariance'.
+    """
+    #  reads the data member qreal QQuickWanderAffector::m_xVariance
+    return self.uglySide.call(
+        'ritual_get_20QQuickWanderAffector11m_xVariance',
+    )
+
+  @m_yVariance.GET
+  def _getM_yVariance(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickWanderAffector::m_yVariance'.
+    """
+    #  reads the data member qreal QQuickWanderAffector::m_yVariance
+    return self.uglySide.call(
+        'ritual_get_20QQuickWanderAffector11m_yVariance',
+    )
+
+  @m_pace.GET
+  def _getM_pace(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickWanderAffector::m_pace'.
+    """
+    #  reads the data member qreal QQuickWanderAffector::m_pace
+    return self.uglySide.call('ritual_get_20QQuickWanderAffector6m_pace')
+
+  @m_affectedParameter.GET
+  def _getM_affectedParameter(self) -> AffectableParameters:
+    """
+    Reads Qt's data member 'QQuickWanderAffector::AffectableParameters
+    QQuickWanderAffector::m_affectedParameter'.
+    """
+    #  reads the data member AffectableParameters
+    #      QQuickWanderAffector::m_affectedParameter
+    return QQuickWanderAffector.AffectableParameters(self.uglySide.call(
+        'ritual_get_20QQuickWanderAffector19m_affectedParameter',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -248,6 +320,79 @@ class QQuickWanderAffector(QQuickParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_wanderData.SET
+  def _setM_wanderData(self, value: QHash[int, WanderData]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, WanderData *>
+    QQuickWanderAffector::m_wanderData'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import WanderData
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, WanderData](value)
+    if not isinstance(value, QHash[int, WanderData]):
+      raise TypeException('m_wanderData', value, QHash[int, WanderData])
+    #  writes the data member QHash<int, WanderData *>
+    #      QQuickWanderAffector::m_wanderData
+    self.uglySide.call(
+        'ritual_set_20QQuickWanderAffector12m_wanderData',
+        self._valueOf(value),
+    )
+
+  @m_xVariance.SET
+  def _setM_xVariance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickWanderAffector::m_xVariance'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_xVariance', value, int, float)
+    #  writes the data member qreal QQuickWanderAffector::m_xVariance
+    self.uglySide.call(
+        'ritual_set_20QQuickWanderAffector11m_xVariance', value,
+    )
+
+  @m_yVariance.SET
+  def _setM_yVariance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickWanderAffector::m_yVariance'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_yVariance', value, int, float)
+    #  writes the data member qreal QQuickWanderAffector::m_yVariance
+    self.uglySide.call(
+        'ritual_set_20QQuickWanderAffector11m_yVariance', value,
+    )
+
+  @m_pace.SET
+  def _setM_pace(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickWanderAffector::m_pace'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pace', value, int, float)
+    #  writes the data member qreal QQuickWanderAffector::m_pace
+    self.uglySide.call('ritual_set_20QQuickWanderAffector6m_pace', value)
+
+  @m_affectedParameter.SET
+  def _setM_affectedParameter(self, value: AffectableParameters) -> None:
+    """
+    Writes Qt's data member 'QQuickWanderAffector::AffectableParameters
+    QQuickWanderAffector::m_affectedParameter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickWanderAffector.AffectableParameters):
+      raise TypeException(
+          'm_affectedParameter', value, QQuickWanderAffector.AffectableParameters)
+    #  writes the data member AffectableParameters
+    #      QQuickWanderAffector::m_affectedParameter
+    self.uglySide.call(
+        'ritual_set_20QQuickWanderAffector19m_affectedParameter',
+        value.value,
+    )
 
   @overload(float)
   def setXVariance(self, arg: float) -> None:

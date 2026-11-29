@@ -16,10 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,7 +56,11 @@ class QAbstractPhysicsNode(QQuick3DNode):
   'sendTriggerReportsChanged', 'receiveTriggerReportsChanged',
   'enteredTriggerBody', 'exitedTriggerBody', 'filterGroupChanged',
   'filterIgnoreGroupsChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QAbstractPhysicsNode that Python can
+  read are attributes, 10 in all: 'm_collisionShapes', 'm_shapesDirty',
+  'm_sendContactReports', 'm_receiveContactReports', 'm_sendTriggerReports',
+  'm_receiveTriggerReports', 'm_hasStaticShapes', 'm_filterGroup',
+  'm_filterIgnoreGroups', 'm_filtersDirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +105,9 @@ class QAbstractPhysicsNode(QQuick3DNode):
   - Qt's 'void QAbstractPhysicsNode::qmlClearShapes(
     QQmlListProperty<QAbstractCollisionShape> *list)': names
     'QQmlListProperty<QAbstractCollisionShape>', which has no cute class yet.
+  - Qt's 'reads the data member QAbstractPhysXNode *
+    QAbstractPhysicsNode::m_backendObject': gives 'QAbstractPhysXNode', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -202,12 +211,137 @@ class QAbstractPhysicsNode(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractPhysicsNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_collisionShapes = Field()
+  m_shapesDirty = Field()
+  m_sendContactReports = Field()
+  m_receiveContactReports = Field()
+  m_sendTriggerReports = Field()
+  m_receiveTriggerReports = Field()
+  m_hasStaticShapes = Field()
+  m_filterGroup = Field()
+  m_filterIgnoreGroups = Field()
+  m_filtersDirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_collisionShapes.GET
+  def _getM_collisionShapes(self) -> QList[QAbstractCollisionShape]:
+    """
+    Reads Qt's data member 'QVector<QAbstractCollisionShape *>
+    QAbstractPhysicsNode::m_collisionShapes' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstractPhysicsNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QAbstractCollisionShape *>
+    #      QAbstractPhysicsNode::m_collisionShapes
+    address = self.uglySide.call(
+        'ritual_get_20QAbstractPhysicsNode17m_collisionShapes',
+    )
+    from . import QAbstractCollisionShape
+    return QList[QAbstractCollisionShape]._cuteInside(address, self)
+
+  @m_shapesDirty.GET
+  def _getM_shapesDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractPhysicsNode::m_shapesDirty'.
+    """
+    #  reads the data member bool QAbstractPhysicsNode::m_shapesDirty
+    return self.uglySide.call(
+        'ritual_get_20QAbstractPhysicsNode13m_shapesDirty',
+    )
+
+  @m_sendContactReports.GET
+  def _getM_sendContactReports(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractPhysicsNode::m_sendContactReports'.
+    """
+    #  reads the data member bool QAbstractPhysicsNode::m_sendContactReports
+    return self.uglySide.call(
+        'ritual_get_20QAbstractPhysicsNode20m_sendContactReports',
+    )
+
+  @m_receiveContactReports.GET
+  def _getM_receiveContactReports(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractPhysicsNode::m_receiveContactReports'.
+    """
+    #  reads the data member bool
+    #      QAbstractPhysicsNode::m_receiveContactReports
+    return self.uglySide.call(
+        'ritual_get_20QAbstractPhysicsNode23m_receiveContactReports',
+    )
+
+  @m_sendTriggerReports.GET
+  def _getM_sendTriggerReports(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractPhysicsNode::m_sendTriggerReports'.
+    """
+    #  reads the data member bool QAbstractPhysicsNode::m_sendTriggerReports
+    return self.uglySide.call(
+        'ritual_get_20QAbstractPhysicsNode20m_sendTriggerReports',
+    )
+
+  @m_receiveTriggerReports.GET
+  def _getM_receiveTriggerReports(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractPhysicsNode::m_receiveTriggerReports'.
+    """
+    #  reads the data member bool
+    #      QAbstractPhysicsNode::m_receiveTriggerReports
+    return self.uglySide.call(
+        'ritual_get_20QAbstractPhysicsNode23m_receiveTriggerReports',
+    )
+
+  @m_hasStaticShapes.GET
+  def _getM_hasStaticShapes(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractPhysicsNode::m_hasStaticShapes'.
+    """
+    #  reads the data member bool QAbstractPhysicsNode::m_hasStaticShapes
+    return self.uglySide.call(
+        'ritual_get_20QAbstractPhysicsNode17m_hasStaticShapes',
+    )
+
+  @m_filterGroup.GET
+  def _getM_filterGroup(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractPhysicsNode::m_filterGroup'.
+    """
+    #  reads the data member int QAbstractPhysicsNode::m_filterGroup
+    return self.uglySide.call(
+        'ritual_get_20QAbstractPhysicsNode13m_filterGroup',
+    )
+
+  @m_filterIgnoreGroups.GET
+  def _getM_filterIgnoreGroups(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractPhysicsNode::m_filterIgnoreGroups'.
+    """
+    #  reads the data member int QAbstractPhysicsNode::m_filterIgnoreGroups
+    return self.uglySide.call(
+        'ritual_get_20QAbstractPhysicsNode20m_filterIgnoreGroups',
+    )
+
+  @m_filtersDirty.GET
+  def _getM_filtersDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractPhysicsNode::m_filtersDirty'.
+    """
+    #  reads the data member bool QAbstractPhysicsNode::m_filtersDirty
+    return self.uglySide.call(
+        'ritual_get_20QAbstractPhysicsNode14m_filtersDirty',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -317,6 +451,152 @@ class QAbstractPhysicsNode(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_collisionShapes.SET
+  def _setM_collisionShapes(
+      self,
+      value: QList[QAbstractCollisionShape],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QAbstractCollisionShape *>
+    QAbstractPhysicsNode::m_collisionShapes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QAbstractCollisionShape
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractCollisionShape](value)
+    if not isinstance(value, QList[QAbstractCollisionShape]):
+      raise TypeException(
+          'm_collisionShapes', value, QList[QAbstractCollisionShape])
+    #  writes the data member QVector<QAbstractCollisionShape *>
+    #      QAbstractPhysicsNode::m_collisionShapes
+    self.uglySide.call(
+        'ritual_set_20QAbstractPhysicsNode17m_collisionShapes',
+        self._valueOf(value),
+    )
+
+  @m_shapesDirty.SET
+  def _setM_shapesDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractPhysicsNode::m_shapesDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_shapesDirty', value, bool)
+    #  writes the data member bool QAbstractPhysicsNode::m_shapesDirty
+    self.uglySide.call(
+        'ritual_set_20QAbstractPhysicsNode13m_shapesDirty', value,
+    )
+
+  @m_sendContactReports.SET
+  def _setM_sendContactReports(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractPhysicsNode::m_sendContactReports'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sendContactReports', value, bool)
+    #  writes the data member bool QAbstractPhysicsNode::m_sendContactReports
+    self.uglySide.call(
+        'ritual_set_20QAbstractPhysicsNode20m_sendContactReports', value,
+    )
+
+  @m_receiveContactReports.SET
+  def _setM_receiveContactReports(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractPhysicsNode::m_receiveContactReports'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_receiveContactReports', value, bool)
+    #  writes the data member bool
+    #      QAbstractPhysicsNode::m_receiveContactReports
+    self.uglySide.call(
+        'ritual_set_20QAbstractPhysicsNode23m_receiveContactReports', value,
+    )
+
+  @m_sendTriggerReports.SET
+  def _setM_sendTriggerReports(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractPhysicsNode::m_sendTriggerReports'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sendTriggerReports', value, bool)
+    #  writes the data member bool QAbstractPhysicsNode::m_sendTriggerReports
+    self.uglySide.call(
+        'ritual_set_20QAbstractPhysicsNode20m_sendTriggerReports', value,
+    )
+
+  @m_receiveTriggerReports.SET
+  def _setM_receiveTriggerReports(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractPhysicsNode::m_receiveTriggerReports'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_receiveTriggerReports', value, bool)
+    #  writes the data member bool
+    #      QAbstractPhysicsNode::m_receiveTriggerReports
+    self.uglySide.call(
+        'ritual_set_20QAbstractPhysicsNode23m_receiveTriggerReports', value,
+    )
+
+  @m_hasStaticShapes.SET
+  def _setM_hasStaticShapes(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractPhysicsNode::m_hasStaticShapes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasStaticShapes', value, bool)
+    #  writes the data member bool QAbstractPhysicsNode::m_hasStaticShapes
+    self.uglySide.call(
+        'ritual_set_20QAbstractPhysicsNode17m_hasStaticShapes', value,
+    )
+
+  @m_filterGroup.SET
+  def _setM_filterGroup(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractPhysicsNode::m_filterGroup'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_filterGroup', value, int)
+    #  writes the data member int QAbstractPhysicsNode::m_filterGroup
+    self.uglySide.call(
+        'ritual_set_20QAbstractPhysicsNode13m_filterGroup', value,
+    )
+
+  @m_filterIgnoreGroups.SET
+  def _setM_filterIgnoreGroups(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractPhysicsNode::m_filterIgnoreGroups'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_filterIgnoreGroups', value, int)
+    #  writes the data member int QAbstractPhysicsNode::m_filterIgnoreGroups
+    self.uglySide.call(
+        'ritual_set_20QAbstractPhysicsNode20m_filterIgnoreGroups', value,
+    )
+
+  @m_filtersDirty.SET
+  def _setM_filtersDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractPhysicsNode::m_filtersDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_filtersDirty', value, bool)
+    #  writes the data member bool QAbstractPhysicsNode::m_filtersDirty
+    self.uglySide.call(
+        'ritual_set_20QAbstractPhysicsNode14m_filtersDirty', value,
+    )
 
   @overload(bool)
   def setSendContactReports(self, sendContactReports: bool) -> None:
@@ -850,3 +1130,16 @@ class QAbstractPhysicsNode(QQuick3DNode):
         "QAbstractPhysicsNode::updateFromPhysicsTransform(const "
         "physx::PxTransform &transform)': names 'physx::PxTransform', which "
         "has no cute class yet.")
+
+
+#  Qt's 'QList<QAbstractPhysicsNode *>': the list of QAbstractPhysicsNode,
+#  which 'QList[QAbstractPhysicsNode]' gives. It is made here, so that there
+#  is one as soon as there can be a QAbstractPhysicsNode.
+QList.createKind(
+    QAbstractPhysicsNode, 'address',
+    make='ritual_list_make_QAbstractPhysicsNode_ptr',
+    add='ritual_list_add_QAbstractPhysicsNode_ptr',
+    size='ritual_list_size_QAbstractPhysicsNode_ptr',
+    at='ritual_list_at_QAbstractPhysicsNode_ptr',
+    drop='ritual_list_drop_QAbstractPhysicsNode_ptr',
+)

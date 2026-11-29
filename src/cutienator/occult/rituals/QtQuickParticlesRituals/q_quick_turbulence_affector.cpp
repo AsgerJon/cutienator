@@ -1000,3 +1000,97 @@ void ritual_own_ZN24QQuickTurbulenceAffector14geometryChangeERK6QRectFS2_(
       *newGeometry,
       *oldGeometry);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickTurbulenceAffector::m_strength
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickTurbulenceAffector10m_strength(
+    QQuickTurbulenceAffector *self) {
+  return self->m_strength;
+}
+
+//  writes the data member qreal QQuickTurbulenceAffector::m_strength
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTurbulenceAffector10m_strength(
+    QQuickTurbulenceAffector *self,
+    qreal value) {
+  self->m_strength = value;
+}
+
+//  reads the data member int QQuickTurbulenceAffector::m_gridSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickTurbulenceAffector10m_gridSize(
+    QQuickTurbulenceAffector *self) {
+  return self->m_gridSize;
+}
+
+//  writes the data member int QQuickTurbulenceAffector::m_gridSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTurbulenceAffector10m_gridSize(
+    QQuickTurbulenceAffector *self,
+    int value) {
+  self->m_gridSize = value;
+}
+
+//  reads the data member qreal ** QQuickTurbulenceAffector::m_field
+extern "C" Q_DECL_EXPORT
+qreal **ritual_get_24QQuickTurbulenceAffector7m_field(
+    QQuickTurbulenceAffector *self) {
+  return self->m_field;
+}
+
+//  writes the data member qreal ** QQuickTurbulenceAffector::m_field
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTurbulenceAffector7m_field(
+    QQuickTurbulenceAffector *self,
+    qreal **value) {
+  self->m_field = value;
+}
+
+//  reads the data member QPointF ** QQuickTurbulenceAffector::m_vectorField
+extern "C" Q_DECL_EXPORT
+QPointF **ritual_get_24QQuickTurbulenceAffector13m_vectorField(
+    QQuickTurbulenceAffector *self) {
+  return self->m_vectorField;
+}
+
+//  writes the data member QPointF ** QQuickTurbulenceAffector::m_vectorField
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTurbulenceAffector13m_vectorField(
+    QQuickTurbulenceAffector *self,
+    QPointF **value) {
+  self->m_vectorField = value;
+}
+
+//  reads the data member bool QQuickTurbulenceAffector::m_inited
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickTurbulenceAffector8m_inited(
+    QQuickTurbulenceAffector *self) {
+  return self->m_inited;
+}
+
+//  writes the data member bool QQuickTurbulenceAffector::m_inited
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTurbulenceAffector8m_inited(
+    QQuickTurbulenceAffector *self,
+    bool value) {
+  self->m_inited = value;
+}
+
+//  reads the data member QUrl QQuickTurbulenceAffector::m_noiseSource
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_24QQuickTurbulenceAffector13m_noiseSource(
+    QQuickTurbulenceAffector *self) {
+  return &self->m_noiseSource;
+}
+
+//  writes the data member QUrl QQuickTurbulenceAffector::m_noiseSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTurbulenceAffector13m_noiseSource(
+    QQuickTurbulenceAffector *self,
+    const QUrl *value) {
+  self->m_noiseSource = *value;
+}

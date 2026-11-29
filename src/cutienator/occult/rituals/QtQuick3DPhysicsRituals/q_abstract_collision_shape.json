@@ -47,6 +47,22 @@
     ],
     "ritual_take_QAbstractCollisionShape": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_23QAbstractCollisionShape12m_scaleDirty": ["bool", "address"],
+    "ritual_set_23QAbstractCollisionShape12m_scaleDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QAbstractCollisionShape11m_prevScale": [
+      "address", "address"
+    ],
+    "ritual_set_23QAbstractCollisionShape11m_prevScale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstractCollisionShape17m_enableDebugDraw": [
+      "bool", "address"
+    ],
+    "ritual_set_23QAbstractCollisionShape17m_enableDebugDraw": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -47,9 +47,8 @@ class QGregorianCalendar(QRomanCalendar):
   can call so far, 13 names in all: 'name', 'nameList', 'isLeapYear',
   'dateToJulianDay', 'julianDayToDate', 'matchCenturyToWeekday',
   'weekDayOfJulian', 'leapTest', 'monthLength', 'validParts',
-  'partsFromJulian', 'yearStartWeekDay', 'yearSharingWeekDays'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'partsFromJulian', 'yearStartWeekDay', 'yearSharingWeekDays'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -432,6 +431,21 @@ class QGregorianCalendar(QRomanCalendar):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGregorianCalendar::QGregorianCalendar()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgregoriancalendar.html#QGregorianCalendar
+    """
+    #  QGregorianCalendar::QGregorianCalendar()
+    self._noteCreation(QGregorianCalendar, lambda: Rituals.call(
+        'ritual_ZN18QGregorianCalendarC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

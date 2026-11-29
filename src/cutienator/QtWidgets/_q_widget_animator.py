@@ -14,7 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..QtCore import QObject
@@ -23,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QWidgetAnimator(QObject):
@@ -39,7 +45,8 @@ class QWidgetAnimator(QObject):
   Every function of Qt's QWidgetAnimator that has a ritual and that Python
   can call so far, 2 names in all: 'metaObject', 'animating'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QWidgetAnimator that Python can read are
+  attributes, 1 in all: 'm_mainWindowLayout'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,12 +113,32 @@ class QWidgetAnimator(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWidgetAnimator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_mainWindowLayout = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mainWindowLayout.GET
+  def _getM_mainWindowLayout(self) -> Optional[QMainWindowLayout]:
+    """
+    Reads Qt's data member 'QMainWindowLayout *
+    QWidgetAnimator::m_mainWindowLayout'.
+    """
+    #  reads the data member QMainWindowLayout *
+    #      QWidgetAnimator::m_mainWindowLayout
+    address = self.uglySide.call(
+        'ritual_get_15QWidgetAnimator18m_mainWindowLayout',
+    )
+    from . import QMainWindowLayout
+    return QMainWindowLayout._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -143,6 +170,24 @@ class QWidgetAnimator(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mainWindowLayout.SET
+  def _setM_mainWindowLayout(self, value: QMainWindowLayout) -> None:
+    """
+    Writes Qt's data member 'QMainWindowLayout *
+    QWidgetAnimator::m_mainWindowLayout'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QMainWindowLayout
+    if not isinstance(value, (QMainWindowLayout, NoneType)):
+      raise TypeException(
+          'm_mainWindowLayout', value, QMainWindowLayout, NoneType)
+    #  writes the data member QMainWindowLayout *
+    #      QWidgetAnimator::m_mainWindowLayout
+    self.uglySide.call(
+        'ritual_set_15QWidgetAnimator18m_mainWindowLayout',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -410,6 +410,18 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> DataChangeFilter:
+      """
+      Gives a new QOpcUaMonitoringParameters::DataChangeFilter made by Qt's
+      copy constructor: a C++ QOpcUaMonitoringParameters::DataChangeFilter of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QOpcUaMonitoringParameters.DataChangeFilter(self)
+
+    def __deepcopy__(self, memo: dict) -> DataChangeFilter:
+      """As '__copy__': C++ copies a QOpcUaMonitoringParameters::DataChangeFilter whole."""
+      return QOpcUaMonitoringParameters.DataChangeFilter(self)
+
     @overload(THIS)
     def __eq__(
         self,
@@ -768,6 +780,18 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> EventFilter:
+      """
+      Gives a new QOpcUaMonitoringParameters::EventFilter made by Qt's copy
+      constructor: a C++ QOpcUaMonitoringParameters::EventFilter of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QOpcUaMonitoringParameters.EventFilter(self)
+
+    def __deepcopy__(self, memo: dict) -> EventFilter:
+      """As '__copy__': C++ copies a QOpcUaMonitoringParameters::EventFilter whole."""
+      return QOpcUaMonitoringParameters.EventFilter(self)
 
     @overload(THIS)
     def __eq__(self, rhs: QOpcUaMonitoringParameters.EventFilter) -> bool:
@@ -1696,6 +1720,18 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpcUaMonitoringParameters:
+    """
+    Gives a new QOpcUaMonitoringParameters made by Qt's copy constructor: a
+    C++ QOpcUaMonitoringParameters of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QOpcUaMonitoringParameters(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaMonitoringParameters:
+    """As '__copy__': C++ copies a QOpcUaMonitoringParameters whole."""
+    return QOpcUaMonitoringParameters(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

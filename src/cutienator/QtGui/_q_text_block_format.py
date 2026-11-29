@@ -9,16 +9,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
-from . import QTextFormat
+from ..QtCore import Qt, QList
+from . import QTextFormat, QTextOption
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDataStream
 else:
@@ -44,23 +45,19 @@ class QTextBlockFormat(QTextFormat):
   -----------
 
   Every function of Qt's QTextBlockFormat that has a ritual and that Python
-  can call so far, 27 names in all: 'isValid', 'setAlignment', 'alignment',
+  can call so far, 29 names in all: 'isValid', 'setAlignment', 'alignment',
   'setTopMargin', 'topMargin', 'setBottomMargin', 'bottomMargin',
   'setLeftMargin', 'leftMargin', 'setRightMargin', 'rightMargin',
   'setTextIndent', 'textIndent', 'setIndent', 'indent', 'setHeadingLevel',
   'headingLevel', 'setLineHeight', 'lineHeight', 'lineHeightType',
   'setNonBreakableLines', 'nonBreakableLines', 'setPageBreakPolicy',
-  'pageBreakPolicy', 'setMarker', 'marker', '__rlshift__'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'pageBreakPolicy', 'setTabPositions', 'tabPositions', 'setMarker',
+  'marker', '__rlshift__'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QTextBlockFormat::setTabPositions(const
-    QList<QTextOption::Tab> &tabs)': names 'QList<QTextOption::Tab>', which
-    has no cute class yet.
-  - Qt's 'QList<QTextOption::Tab> QTextBlockFormat::tabPositions() const':
-    gives a type Python has no way to take yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QTextBlockFormat &a1)': an
     operator between other classes, written inside this one.
   - Qt's 'QTextBlockFormat::~QTextBlockFormat()': the destructor: Python
@@ -78,9 +75,6 @@ class QTextBlockFormat(QTextFormat):
     is as in C++.
   - A function giving a QTextBlockFormat back gives a copy the ritual made
     for Python, in a new cute QTextBlockFormat.
-  - Each name of Qt's QTextBlockFormat that has no cute function yet,
-    'setTabPositions', 'tabPositions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTextBlockFormat, each a class in here as in
@@ -302,6 +296,25 @@ class QTextBlockFormat(QTextFormat):
     return QTextFormat.PageBreakFlags(self.uglySide.call(
         'ritual_ZNK16QTextBlockFormat15pageBreakPolicyEv',
     ))
+
+  def tabPositions(self) -> QList[QTextOption.Tab]:
+    """
+    Calls Qt's 'QList<QTextOption::Tab> QTextBlockFormat::tabPositions()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextblockformat.html#tabPositions
+
+    Returns
+    -------
+
+    QList[QTextOption.Tab]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QTextOption::Tab> QTextBlockFormat::tabPositions() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QTextBlockFormat12tabPositionsEv',
+    )
+    return QList[QTextOption.Tab]._cuteOwning(address)
 
   def marker(self) -> MarkerType:
     """
@@ -538,6 +551,31 @@ class QTextBlockFormat(QTextFormat):
         flags.value,
     )
 
+  @overload(QList[QTextOption.Tab])
+  def setTabPositions(self, tabs: QList[QTextOption.Tab]) -> None:
+    """
+    Calls Qt's 'void QTextBlockFormat::setTabPositions(const
+    QList<QTextOption::Tab> &tabs)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextblockformat.html#setTabPositions
+
+    Parameters
+    ----------
+
+    tabs : QList[QTextOption.Tab]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QTextBlockFormat::setTabPositions(const QList<QTextOption::Tab>
+    #      &tabs)
+    self.uglySide.call(
+        'ritual_ZN16QTextBlockFormat15setTabPositionsERK5QListIN11QTextOpti'
+        'on3TabEE',
+        self._valueOf(tabs),
+    )
+
   @overload(MarkerType)
   def setMarker(self, marker: MarkerType) -> None:
     """
@@ -564,6 +602,18 @@ class QTextBlockFormat(QTextFormat):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextBlockFormat:
+    """
+    Gives a new QTextBlockFormat made by Qt's copy constructor: a C++
+    QTextBlockFormat of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextBlockFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextBlockFormat:
+    """As '__copy__': C++ copies a QTextBlockFormat whole."""
+    return QTextBlockFormat(self)
 
   @overload(QDataStream)
   def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
@@ -622,6 +672,27 @@ class QTextBlockFormat(QTextFormat):
         'ritual_ZN16QTextBlockFormatC1Ev',
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QTextBlockFormat) -> None:
+    """
+    Notes what was given, for Qt's 'QTextBlockFormat::QTextBlockFormat(const
+    QTextBlockFormat &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextblockformat.html#QTextBlockFormat
+
+    Parameters
+    ----------
+
+    other : QTextBlockFormat
+      Passed on as a value: Qt reads the C++ QTextBlockFormat, which stays
+      Python's own.
+    """
+    #  QTextBlockFormat::QTextBlockFormat(const QTextBlockFormat &other)
+    self._noteCreation(QTextBlockFormat, lambda: Rituals.call(
+        'ritual_ZN16QTextBlockFormatC1ERKS_', self._valueOf(other),
+    ))
+
   @overload(QTextFormat)
   def __init__(self, fmt: QTextFormat) -> None:
     """
@@ -662,27 +733,3 @@ class QTextBlockFormat(QTextFormat):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def setTabPositions(*__, **_) -> Never:
-    """
-    Qt's 'void QTextBlockFormat::setTabPositions(const
-    QList<QTextOption::Tab> &tabs)': names 'QList<QTextOption::Tab>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextBlockFormat.setTabPositions' has no cute function yet. Qt's "
-        "'void QTextBlockFormat::setTabPositions(const "
-        "QList<QTextOption::Tab> &tabs)': names 'QList<QTextOption::Tab>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def tabPositions(*__, **_) -> Never:
-    """
-    Qt's 'QList<QTextOption::Tab> QTextBlockFormat::tabPositions() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTextBlockFormat.tabPositions' has no cute function yet. Qt's "
-        "'QList<QTextOption::Tab> QTextBlockFormat::tabPositions() const': "
-        "gives a type Python has no way to take yet.")

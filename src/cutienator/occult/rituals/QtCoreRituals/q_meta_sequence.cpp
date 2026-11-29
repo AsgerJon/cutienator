@@ -343,3 +343,13 @@ QMetaSequence * ritual_ZN13QMetaSequence13fromContainerI5QListI10QByteArrayEEES_
   return new QMetaSequence(
       QMetaSequence::fromContainer<QList<QByteArray>>());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMetaSequence::QMetaSequence(const QMetaSequence &other)
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_ZN13QMetaSequenceC1ERKS_(const QMetaSequence *other) {
+  return new QMetaSequence(*other);
+}

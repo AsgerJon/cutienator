@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,7 +57,10 @@ class PickBoundingVolumeJob(Qt3DRender.Render.AbstractPickingJob):
   ritual and that Python can call so far, 7 names in all: 'setRoot',
   'processMouseEvent', 'markPickersDirty', 'pickersDirty', 'runHelper',
   'processPickEvent', 'clearPreviouslyHoveredPickers'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::PickBoundingVolumeJob that Python can read are
+  attributes, 3 in all: 'm_pickersDirty', 'm_oneHoverAtLeast',
+  'm_currentViewport'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +118,64 @@ class PickBoundingVolumeJob(Qt3DRender.Render.AbstractPickingJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::PickBoundingVolumeJob, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_pickersDirty = Field()
+  m_oneHoverAtLeast = Field()
+  m_currentViewport = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pickersDirty.GET
+  def _getM_pickersDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::PickBoundingVolumeJob::m_pickersDirty'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::PickBoundingVolumeJob::m_pickersDirty
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render21PickBoundingVolumeJob14m_pickersDi'
+        'rty',
+    )
+
+  @m_oneHoverAtLeast.GET
+  def _getM_oneHoverAtLeast(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::PickBoundingVolumeJob::m_oneHoverAtLeast'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::PickBoundingVolumeJob::m_oneHoverAtLeast
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render21PickBoundingVolumeJob17m_oneHoverA'
+        'tLeast',
+    )
+
+  @m_currentViewport.GET
+  def _getM_currentViewport(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::PickBoundingVolumeJob::m_currentViewport' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::Render::PickBoundingVolumeJob. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::PickBoundingVolumeJob::m_currentViewport
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render21PickBoundingVolumeJob17m_currentVi'
+        'ewport',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
 
   def pickersDirty(self) -> bool:
     """
@@ -137,6 +194,57 @@ class PickBoundingVolumeJob(Qt3DRender.Render.AbstractPickingJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pickersDirty.SET
+  def _setM_pickersDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::PickBoundingVolumeJob::m_pickersDirty'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pickersDirty', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::PickBoundingVolumeJob::m_pickersDirty
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render21PickBoundingVolumeJob14m_pickersDi'
+        'rty',
+        value,
+    )
+
+  @m_oneHoverAtLeast.SET
+  def _setM_oneHoverAtLeast(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::PickBoundingVolumeJob::m_oneHoverAtLeast'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_oneHoverAtLeast', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::PickBoundingVolumeJob::m_oneHoverAtLeast
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render21PickBoundingVolumeJob17m_oneHoverA'
+        'tLeast',
+        value,
+    )
+
+  @m_currentViewport.SET
+  def _setM_currentViewport(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::PickBoundingVolumeJob::m_currentViewport'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_currentViewport', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::PickBoundingVolumeJob::m_currentViewport
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render21PickBoundingVolumeJob17m_currentVi'
+        'ewport',
+        self._valueOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.Render.Entity'])
   @overload(NoneType)

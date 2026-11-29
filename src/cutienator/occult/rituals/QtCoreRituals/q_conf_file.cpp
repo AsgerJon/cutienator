@@ -154,3 +154,76 @@ void ritual_drop_QConfFile__ParsedSettingsMap(ParsedSettingsMap *self) {
 }
 
 #endif  // QT_CONFIG(settings)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(settings)
+#include <QtCore/qstring.h>
+#include <QtCore/qdatetime.h>
+#include <QtCore/qatomic.h>
+
+//  reads the data member QString QConfFile::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9QConfFile4name(QConfFile *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QConfFile::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QConfFile4name(QConfFile *self, const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QDateTime QConfFile::timeStamp
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_9QConfFile9timeStamp(QConfFile *self) {
+  return &self->timeStamp;
+}
+
+//  writes the data member QDateTime QConfFile::timeStamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QConfFile9timeStamp(
+    QConfFile *self,
+    const QDateTime *value) {
+  self->timeStamp = *value;
+}
+
+//  reads the data member qint64 QConfFile::size
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_9QConfFile4size(QConfFile *self) {
+  return self->size;
+}
+
+//  writes the data member qint64 QConfFile::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QConfFile4size(QConfFile *self, qint64 value) {
+  self->size = value;
+}
+
+//  reads the data member QAtomicInt QConfFile::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_9QConfFile3ref(QConfFile *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QConfFile::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QConfFile3ref(QConfFile *self, const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member bool QConfFile::userPerms
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QConfFile9userPerms(QConfFile *self) {
+  return self->userPerms;
+}
+
+//  writes the data member bool QConfFile::userPerms
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QConfFile9userPerms(QConfFile *self, bool value) {
+  self->userPerms = value;
+}
+
+#endif  // QT_CONFIG(settings)

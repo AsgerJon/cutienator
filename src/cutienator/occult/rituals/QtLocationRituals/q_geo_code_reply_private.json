@@ -14,6 +14,32 @@
     ],
     "ritual_ZN20QGeoCodeReplyPrivate3getER13QGeoCodeReply": [
       "address", "address"
+    ],
+    "ritual_get_20QGeoCodeReplyPrivate5error": ["int", "address"],
+    "ritual_set_20QGeoCodeReplyPrivate5error": ["nothing", "address", "int"],
+    "ritual_get_20QGeoCodeReplyPrivate11errorString": ["text", "address"],
+    "ritual_set_20QGeoCodeReplyPrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QGeoCodeReplyPrivate10isFinished": ["bool", "address"],
+    "ritual_set_20QGeoCodeReplyPrivate10isFinished": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QGeoCodeReplyPrivate8viewport": ["address", "address"],
+    "ritual_set_20QGeoCodeReplyPrivate8viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGeoCodeReplyPrivate9locations": ["address", "address"],
+    "ritual_set_20QGeoCodeReplyPrivate9locations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGeoCodeReplyPrivate5limit": ["long long", "address"],
+    "ritual_set_20QGeoCodeReplyPrivate5limit": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QGeoCodeReplyPrivate6offset": ["long long", "address"],
+    "ritual_set_20QGeoCodeReplyPrivate6offset": [
+      "nothing", "address", "long long"
     ]
   }
 }

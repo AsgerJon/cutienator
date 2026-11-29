@@ -20,6 +20,8 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from . import QSSGLayerRenderData, QSSGRenderer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -48,6 +50,13 @@ class QSSGRenderPass(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGRenderPass::~QSSGRenderPass()': the destructor: Python never
     removes a C++ QSSGRenderPass.
 
+  What has no ritual
+  ------------------
+
+  1 of the 6 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -59,6 +68,9 @@ class QSSGRenderPass(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGRenderPass.
+  - Each name of Qt's QSSGRenderPass that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRenderPass, each a class in here as in
@@ -168,6 +180,19 @@ class QSSGRenderPass(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QSSGRenderPass::QSSGRenderPass()': the class is abstract, so C++
+    cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QSSGRenderPass.__init__' has no cute function yet. Qt's "
+        "'QSSGRenderPass::QSSGRenderPass()': the class is abstract, so C++ "
+        "cannot make one, and the C++ class of ours does not fill in every "
+        "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

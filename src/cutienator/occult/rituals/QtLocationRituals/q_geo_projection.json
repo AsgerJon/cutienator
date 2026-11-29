@@ -66,6 +66,16 @@
     ],
     "ritual_own_ZNK14QGeoProjection21itemToWindowTransformEv": [
       "address", "address"
+    ],
+    "ritual_get_14QGeoProjection23m_itemToWindowTransform": [
+      "address", "address"
+    ],
+    "ritual_set_14QGeoProjection23m_itemToWindowTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QGeoProjection19m_qsgTransformDirty": ["bool", "address"],
+    "ritual_set_14QGeoProjection19m_qsgTransformDirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

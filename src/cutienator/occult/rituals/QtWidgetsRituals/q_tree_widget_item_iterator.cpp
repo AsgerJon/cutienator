@@ -130,3 +130,82 @@ const QTreeWidgetItemIteratorPrivate *ritual_ZNK23QTreeWidgetItemIterator6d_func
 
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(treewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(treewidget)
+#if QT_CONFIG(treewidget)
+#include <QtCore/qlist.h>
+
+//  reads the data member QTreeWidgetItem * QTreeWidgetItemIterator::current
+extern "C" Q_DECL_EXPORT
+QTreeWidgetItem *ritual_get_23QTreeWidgetItemIterator7current(
+    QTreeWidgetItemIterator *self) {
+  return self->current;
+}
+
+//  writes the data member QTreeWidgetItem * QTreeWidgetItemIterator::current
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QTreeWidgetItemIterator7current(
+    QTreeWidgetItemIterator *self,
+    QTreeWidgetItem *value) {
+  self->current = value;
+}
+
+//  reads the data member IteratorFlags QTreeWidgetItemIterator::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QTreeWidgetItemIterator5flags(
+    QTreeWidgetItemIterator *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member IteratorFlags QTreeWidgetItemIterator::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QTreeWidgetItemIterator5flags(
+    QTreeWidgetItemIterator *self,
+    int value) {
+  self->flags = QFlags<QTreeWidgetItemIterator::IteratorFlag>::fromInt(value);
+}
+
+//  QList<QTreeWidgetItemIterator *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QTreeWidgetItemIterator *> *ritual_list_make_QTreeWidgetItemIterator_ptr() {
+  return new QList<QTreeWidgetItemIterator *>();
+}
+
+//  void QList<QTreeWidgetItemIterator *>::append(const
+//      QTreeWidgetItemIterator * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QTreeWidgetItemIterator_ptr(
+    QList<QTreeWidgetItemIterator *> *self,
+    QTreeWidgetItemIterator *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QTreeWidgetItemIterator *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QTreeWidgetItemIterator_ptr(
+    const QList<QTreeWidgetItemIterator *> *self) {
+  return self->size();
+}
+
+//  const QTreeWidgetItemIterator * &QList<QTreeWidgetItemIterator
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QTreeWidgetItemIterator *ritual_list_at_QTreeWidgetItemIterator_ptr(
+    const QList<QTreeWidgetItemIterator *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QTreeWidgetItemIterator *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QTreeWidgetItemIterator_ptr(
+    QList<QTreeWidgetItemIterator *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(treewidget)

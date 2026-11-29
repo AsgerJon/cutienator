@@ -253,3 +253,36 @@ void ritual_own_ZN13DocumentModel6Script6acceptEPNS_11NodeVisitorE(
     DocumentModel::NodeVisitor *visitor) {
   self->DocumentModel::Script::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DocumentModel::Script::src
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel6Script3src(DocumentModel::Script *self) {
+  return new QString(self->src);
+}
+
+//  writes the data member QString DocumentModel::Script::src
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Script3src(
+    DocumentModel::Script *self,
+    const QString *value) {
+  self->src = *value;
+}
+
+//  reads the data member QString DocumentModel::Script::content
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel6Script7content(
+    DocumentModel::Script *self) {
+  return new QString(self->content);
+}
+
+//  writes the data member QString DocumentModel::Script::content
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel6Script7content(
+    DocumentModel::Script *self,
+    const QString *value) {
+  self->content = *value;
+}

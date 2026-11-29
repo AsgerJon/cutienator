@@ -5,6 +5,22 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QQmlJSAotFunctionD1Ev": ["nothing", "address"]
+    "ritual_ZN17QQmlJSAotFunctionD1Ev": ["nothing", "address"],
+    "ritual_ZN17QQmlJSAotFunctionC1Ev": ["address"],
+    "ritual_ZN17QQmlJSAotFunctionC1ERKS_": ["address", "address"],
+    "ritual_get_17QQmlJSAotFunction8includes": ["address", "address"],
+    "ritual_set_17QQmlJSAotFunction8includes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSAotFunction4code": ["text", "address"],
+    "ritual_set_17QQmlJSAotFunction4code": ["nothing", "address", "text"],
+    "ritual_get_17QQmlJSAotFunction9signature": ["text", "address"],
+    "ritual_set_17QQmlJSAotFunction9signature": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QQmlJSAotFunction12numArguments": ["int", "address"],
+    "ritual_set_17QQmlJSAotFunction12numArguments": [
+      "nothing", "address", "int"
+    ]
   }
 }

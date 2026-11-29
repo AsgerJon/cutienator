@@ -13,3 +13,55 @@ void ritual_ZN3QV421CompilationUnitMapperD1Ev(
     QV4::CompilationUnitMapper *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CompilationUnitMapper::CompilationUnitMapper()
+extern "C" Q_DECL_EXPORT
+QV4::CompilationUnitMapper *ritual_ZN3QV421CompilationUnitMapperC1Ev() {
+  return new QV4::CompilationUnitMapper();
+}
+
+//  QV4::CompilationUnitMapper::CompilationUnitMapper(const
+//      QV4::CompilationUnitMapper &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompilationUnitMapper *ritual_ZN3QV421CompilationUnitMapperC1ERKS0_(
+    const QV4::CompilationUnitMapper *other) {
+  return new QV4::CompilationUnitMapper(*other);
+}
+
+#if defined(Q_OS_UNIX)
+//  reads the data member size_t QV4::CompilationUnitMapper::length
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_3QV421CompilationUnitMapper6length(
+    QV4::CompilationUnitMapper *self) {
+  return self->length;
+}
+#endif  // defined(Q_OS_UNIX)
+
+#if defined(Q_OS_UNIX)
+//  writes the data member size_t QV4::CompilationUnitMapper::length
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV421CompilationUnitMapper6length(
+    QV4::CompilationUnitMapper *self,
+    size_t value) {
+  self->length = value;
+}
+#endif  // defined(Q_OS_UNIX)
+
+//  reads the data member void * QV4::CompilationUnitMapper::dataPtr
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV421CompilationUnitMapper7dataPtr(
+    QV4::CompilationUnitMapper *self) {
+  return self->dataPtr;
+}
+
+//  writes the data member void * QV4::CompilationUnitMapper::dataPtr
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV421CompilationUnitMapper7dataPtr(
+    QV4::CompilationUnitMapper *self,
+    void *value) {
+  self->dataPtr = value;
+}

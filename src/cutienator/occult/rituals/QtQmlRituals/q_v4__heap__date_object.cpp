@@ -290,3 +290,22 @@ QV4::Heap::DateObjectData *ritual_cast_QV4_Heap_DateObject_QV4_Heap_DateObjectDa
     QV4::Heap::DateObject *self) {
   return static_cast<QV4::Heap::DateObjectData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Date QV4::Heap::DateObject::m_date
+extern "C" Q_DECL_EXPORT
+QV4::Date *ritual_get_3QV44Heap10DateObject6m_date(
+    QV4::Heap::DateObject *self) {
+  return &self->m_date;
+}
+
+//  writes the data member Date QV4::Heap::DateObject::m_date
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap10DateObject6m_date(
+    QV4::Heap::DateObject *self,
+    const QV4::Date *value) {
+  self->m_date = *value;
+}

@@ -2512,3 +2512,71 @@ void ritual_drop_QQmlJSBasicBlocks__QList_QQmlJSCompilePass_ObjectOrArrayDefinit
     QList<QQmlJSCompilePass::ObjectOrArrayDefinition> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QV4::Compiler::Context *
+//      QQmlJSBasicBlocks::m_context
+extern "C" Q_DECL_EXPORT
+const QV4::Compiler::Context *ritual_get_17QQmlJSBasicBlocks9m_context(
+    QQmlJSBasicBlocks *self) {
+  return self->m_context;
+}
+
+//  writes the data member const QV4::Compiler::Context *
+//      QQmlJSBasicBlocks::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSBasicBlocks9m_context(
+    QQmlJSBasicBlocks *self,
+    const QV4::Compiler::Context *value) {
+  self->m_context = value;
+}
+
+//  reads the data member QList<ObjectOrArrayDefinition>
+//      QQmlJSBasicBlocks::m_objectAndArrayDefinitions
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSCompilePass::ObjectOrArrayDefinition> *ritual_get_17QQmlJSBasicBlocks27m_objectAndArrayDefinitions(
+    QQmlJSBasicBlocks *self) {
+  return &self->m_objectAndArrayDefinitions;
+}
+
+//  writes the data member QList<ObjectOrArrayDefinition>
+//      QQmlJSBasicBlocks::m_objectAndArrayDefinitions
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSBasicBlocks27m_objectAndArrayDefinitions(
+    QQmlJSBasicBlocks *self,
+    const QList<QQmlJSCompilePass::ObjectOrArrayDefinition> *value) {
+  self->m_objectAndArrayDefinitions = *value;
+}
+
+//  reads the data member bool QQmlJSBasicBlocks::m_skipUntilNextLabel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQmlJSBasicBlocks20m_skipUntilNextLabel(
+    QQmlJSBasicBlocks *self) {
+  return self->m_skipUntilNextLabel;
+}
+
+//  writes the data member bool QQmlJSBasicBlocks::m_skipUntilNextLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSBasicBlocks20m_skipUntilNextLabel(
+    QQmlJSBasicBlocks *self,
+    bool value) {
+  self->m_skipUntilNextLabel = value;
+}
+
+//  reads the data member bool QQmlJSBasicBlocks::m_hadBackJumps
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQmlJSBasicBlocks14m_hadBackJumps(
+    QQmlJSBasicBlocks *self) {
+  return self->m_hadBackJumps;
+}
+
+//  writes the data member bool QQmlJSBasicBlocks::m_hadBackJumps
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSBasicBlocks14m_hadBackJumps(
+    QQmlJSBasicBlocks *self,
+    bool value) {
+  self->m_hadBackJumps = value;
+}

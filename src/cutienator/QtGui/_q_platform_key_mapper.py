@@ -10,9 +10,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -45,8 +47,8 @@ class QPlatformKeyMapper(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QPlatformKeyMapper that has a ritual and that Python
   can call so far, 2 names in all: 'possibleKeyCombinations',
-  'queryKeyboardModifiers'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'queryKeyboardModifiers'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -197,9 +199,59 @@ class QPlatformKeyMapper(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlatformKeyMapper:
+    """
+    Gives a new QPlatformKeyMapper made by Qt's copy constructor: a C++
+    QPlatformKeyMapper of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlatformKeyMapper(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlatformKeyMapper:
+    """As '__copy__': C++ copies a QPlatformKeyMapper whole."""
+    return QPlatformKeyMapper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformKeyMapper::QPlatformKeyMapper()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformkeymapper.html#QPlatformKeyMapper
+    """
+    #  QPlatformKeyMapper::QPlatformKeyMapper()
+    self._noteCreation(QPlatformKeyMapper, lambda: Rituals.call(
+        'ritual_ZN18QPlatformKeyMapperC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlatformKeyMapper) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformKeyMapper::QPlatformKeyMapper(const QPlatformKeyMapper
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformkeymapper.html#QPlatformKeyMapper
+
+    Parameters
+    ----------
+
+    other : QPlatformKeyMapper
+      Passed on as a value: Qt reads the C++ QPlatformKeyMapper, which stays
+      Python's own.
+    """
+    #  QPlatformKeyMapper::QPlatformKeyMapper(const QPlatformKeyMapper
+    #      &other)
+    self._noteCreation(QPlatformKeyMapper, lambda: Rituals.call(
+        'ritual_ZN18QPlatformKeyMapperC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

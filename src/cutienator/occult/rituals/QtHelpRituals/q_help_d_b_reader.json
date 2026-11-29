@@ -49,6 +49,16 @@
     "ritual_drop_QHelpDBReader__QList_QStringList": ["nothing", "address"],
     "ritual_drop_QHelpDBReader__QMultiMap_QString_QByteArray": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_13QHelpDBReader10m_initDone": ["bool", "address"],
+    "ritual_set_13QHelpDBReader10m_initDone": ["nothing", "address", "bool"],
+    "ritual_get_13QHelpDBReader8m_dbName": ["text", "address"],
+    "ritual_set_13QHelpDBReader8m_dbName": ["nothing", "address", "text"],
+    "ritual_get_13QHelpDBReader10m_uniqueId": ["text", "address"],
+    "ritual_set_13QHelpDBReader10m_uniqueId": ["nothing", "address", "text"],
+    "ritual_get_13QHelpDBReader7m_error": ["text", "address"],
+    "ritual_set_13QHelpDBReader7m_error": ["nothing", "address", "text"],
+    "ritual_get_13QHelpDBReader11m_namespace": ["text", "address"],
+    "ritual_set_13QHelpDBReader11m_namespace": ["nothing", "address", "text"]
   }
 }

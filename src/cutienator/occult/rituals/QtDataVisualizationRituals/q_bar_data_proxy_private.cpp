@@ -785,3 +785,52 @@ void ritual_drop_QBarDataProxyPrivate__QPair_GLfloat_GLfloat(
     QPair<GLfloat, GLfloat> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QBarDataArray * QBarDataProxyPrivate::m_dataArray
+extern "C" Q_DECL_EXPORT
+QBarDataArray *ritual_get_20QBarDataProxyPrivate11m_dataArray(
+    QBarDataProxyPrivate *self) {
+  return self->m_dataArray;
+}
+
+//  writes the data member QBarDataArray * QBarDataProxyPrivate::m_dataArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QBarDataProxyPrivate11m_dataArray(
+    QBarDataProxyPrivate *self,
+    QBarDataArray *value) {
+  self->m_dataArray = value;
+}
+
+//  reads the data member QStringList QBarDataProxyPrivate::m_rowLabels
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_20QBarDataProxyPrivate11m_rowLabels(
+    QBarDataProxyPrivate *self) {
+  return &self->m_rowLabels;
+}
+
+//  writes the data member QStringList QBarDataProxyPrivate::m_rowLabels
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QBarDataProxyPrivate11m_rowLabels(
+    QBarDataProxyPrivate *self,
+    const QList<QString> *value) {
+  self->m_rowLabels = *value;
+}
+
+//  reads the data member QStringList QBarDataProxyPrivate::m_columnLabels
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_20QBarDataProxyPrivate14m_columnLabels(
+    QBarDataProxyPrivate *self) {
+  return &self->m_columnLabels;
+}
+
+//  writes the data member QStringList QBarDataProxyPrivate::m_columnLabels
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QBarDataProxyPrivate14m_columnLabels(
+    QBarDataProxyPrivate *self,
+    const QList<QString> *value) {
+  self->m_columnLabels = *value;
+}

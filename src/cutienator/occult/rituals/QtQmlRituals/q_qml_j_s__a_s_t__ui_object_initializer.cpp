@@ -269,3 +269,58 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST19UiObjectInitializer18lastSour
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::UiObjectInitializer::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiObjectInitializer::lbraceToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST19UiObjectInitializer11lbraceToken(
+    QQmlJS::AST::UiObjectInitializer *self) {
+  return &self->lbraceToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiObjectInitializer::lbraceToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST19UiObjectInitializer11lbraceToken(
+    QQmlJS::AST::UiObjectInitializer *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lbraceToken = *value;
+}
+
+//  reads the data member UiObjectMemberList *
+//      QQmlJS::AST::UiObjectInitializer::members
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiObjectMemberList *ritual_get_6QQmlJS3AST19UiObjectInitializer7members(
+    QQmlJS::AST::UiObjectInitializer *self) {
+  return self->members;
+}
+
+//  writes the data member UiObjectMemberList *
+//      QQmlJS::AST::UiObjectInitializer::members
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST19UiObjectInitializer7members(
+    QQmlJS::AST::UiObjectInitializer *self,
+    QQmlJS::AST::UiObjectMemberList *value) {
+  self->members = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiObjectInitializer::rbraceToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST19UiObjectInitializer11rbraceToken(
+    QQmlJS::AST::UiObjectInitializer *self) {
+  return &self->rbraceToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiObjectInitializer::rbraceToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST19UiObjectInitializer11rbraceToken(
+    QQmlJS::AST::UiObjectInitializer *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rbraceToken = *value;
+}

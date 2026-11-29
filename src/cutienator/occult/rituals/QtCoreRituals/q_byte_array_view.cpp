@@ -1012,3 +1012,51 @@ QByteArrayView *ritual_ZN14QByteArrayViewC1I10QByteArrayLb1EEERKT_(
     const QByteArray *ba) {
   return new QByteArrayView(*ba);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QByteArrayView::QByteArrayView(const QByteArrayView &other)
+extern "C" Q_DECL_EXPORT
+QByteArrayView *ritual_ZN14QByteArrayViewC1ERKS_(
+    const QByteArrayView *other) {
+  return new QByteArrayView(*other);
+}
+
+#if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
+//  reads the data member qsizetype QByteArrayView::m_size
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_14QByteArrayView6m_size(QByteArrayView *self) {
+  return self->m_size;
+}
+#endif
+
+#if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
+//  writes the data member qsizetype QByteArrayView::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QByteArrayView6m_size(
+    QByteArrayView *self,
+    qsizetype value) {
+  self->m_size = value;
+}
+#endif
+
+#if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
+//  reads the data member const storage_type * QByteArrayView::m_data
+extern "C" Q_DECL_EXPORT
+const QByteArrayView::storage_type *ritual_get_14QByteArrayView6m_data(
+    QByteArrayView *self) {
+  return self->m_data;
+}
+#endif
+
+#if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0) || defined(QT_BOOTSTRAPPED))
+//  writes the data member const storage_type * QByteArrayView::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QByteArrayView6m_data(
+    QByteArrayView *self,
+    const QByteArrayView::storage_type *value) {
+  self->m_data = value;
+}
+#endif

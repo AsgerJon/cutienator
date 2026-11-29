@@ -5,6 +5,33 @@
     "r_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19Scatter3DController10ChangeItemD1Ev": ["nothing", "address"]
+    "ritual_ZN19Scatter3DController10ChangeItemD1Ev": ["nothing", "address"],
+    "ritual_ZN19Scatter3DController10ChangeItemC1Ev": ["address"],
+    "ritual_ZN19Scatter3DController10ChangeItemC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19Scatter3DController10ChangeItem6series": [
+      "address", "address"
+    ],
+    "ritual_set_19Scatter3DController10ChangeItem6series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19Scatter3DController10ChangeItem5index": ["int", "address"],
+    "ritual_set_19Scatter3DController10ChangeItem5index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_Scatter3DController__ChangeItem": ["address"],
+    "ritual_list_add_Scatter3DController__ChangeItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Scatter3DController__ChangeItem": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Scatter3DController__ChangeItem": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Scatter3DController__ChangeItem": [
+      "nothing", "address"
+    ]
   }
 }

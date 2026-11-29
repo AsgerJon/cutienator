@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QtPrivate
@@ -32,7 +35,9 @@ class QAnyStringArg(QtPrivate.ArgBase):
   -----------
 
   No function of Qt's QtPrivate::QAnyStringArg yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QtPrivate::QAnyStringArg that Python can read are attributes, 1 in all:
+  'string'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +82,12 @@ class QAnyStringArg(QtPrivate.ArgBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::QAnyStringArg, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  string = Field()
 
   #  Virtual Variables
 
@@ -84,9 +95,29 @@ class QAnyStringArg(QtPrivate.ArgBase):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @string.GET
+  def _getString(self) -> str:
+    """
+    Reads Qt's data member 'QAnyStringView QtPrivate::QAnyStringArg::string'.
+    """
+    #  reads the data member QAnyStringView QtPrivate::QAnyStringArg::string
+    return self.uglySide.call('ritual_get_9QtPrivate13QAnyStringArg6string')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @string.SET
+  def _setString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QAnyStringView
+    QtPrivate::QAnyStringArg::string'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('string', value, str)
+    #  writes the data member QAnyStringView QtPrivate::QAnyStringArg::string
+    self.uglySide.call('ritual_set_9QtPrivate13QAnyStringArg6string', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +126,18 @@ class QAnyStringArg(QtPrivate.ArgBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QAnyStringArg:
+    """
+    Gives a new QtPrivate::QAnyStringArg made by Qt's copy constructor: a C++
+    QtPrivate::QAnyStringArg of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QAnyStringArg(self)
+
+  def __deepcopy__(self, memo: dict) -> QAnyStringArg:
+    """As '__copy__': C++ copies a QtPrivate::QAnyStringArg whole."""
+    return QAnyStringArg(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +177,29 @@ class QAnyStringArg(QtPrivate.ArgBase):
     #  QtPrivate::QAnyStringArg::QAnyStringArg(QAnyStringView v)
     self._noteCreation(QAnyStringArg, lambda: Rituals.call(
         'ritual_ZN9QtPrivate13QAnyStringArgC1E14QAnyStringView', v,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAnyStringArg) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QAnyStringArg::QAnyStringArg(const QtPrivate::QAnyStringArg
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qanystringarg.html#QAnyStringArg
+
+    Parameters
+    ----------
+
+    other : QAnyStringArg
+      Passed on as a value: Qt reads the C++ QtPrivate::QAnyStringArg, which
+      stays Python's own.
+    """
+    #  QtPrivate::QAnyStringArg::QAnyStringArg(const QtPrivate::QAnyStringArg
+    #      &other)
+    self._noteCreation(QAnyStringArg, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate13QAnyStringArgC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

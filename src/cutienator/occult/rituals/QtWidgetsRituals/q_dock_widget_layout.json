@@ -72,6 +72,18 @@
     "ritual_own_ZNK17QDockWidgetLayout8sizeHintEv": ["address", "address"],
     "ritual_own_ZN17QDockWidgetLayout11setGeometryERK5QRect": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QDockWidgetLayout16verticalTitleBar": ["bool", "address"],
+    "ritual_set_17QDockWidgetLayout16verticalTitleBar": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QDockWidgetLayout9item_list": ["address", "address"],
+    "ritual_set_17QDockWidgetLayout9item_list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDockWidgetLayout10_titleArea": ["address", "address"],
+    "ritual_set_17QDockWidgetLayout10_titleArea": [
+      "nothing", "address", "address"
     ]
   }
 }

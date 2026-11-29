@@ -60,6 +60,28 @@
     "ritual_ZN10QQuickDrag21filterChildrenChangedEv": ["nothing", "address"],
     "ritual_ZN10QQuickDrag15smoothedChangedEv": ["nothing", "address"],
     "ritual_ZN10QQuickDrag16thresholdChangedEv": ["nothing", "address"],
-    "ritual_take_QQuickDrag": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickDrag": ["bool", "address", "chars", "address"],
+    "ritual_get_10QQuickDrag7_target": ["address", "address"],
+    "ritual_set_10QQuickDrag7_target": ["nothing", "address", "address"],
+    "ritual_get_10QQuickDrag5_axis": ["int", "address"],
+    "ritual_set_10QQuickDrag5_axis": ["nothing", "address", "int"],
+    "ritual_get_10QQuickDrag5_xmin": ["double", "address"],
+    "ritual_set_10QQuickDrag5_xmin": ["nothing", "address", "double"],
+    "ritual_get_10QQuickDrag5_xmax": ["double", "address"],
+    "ritual_set_10QQuickDrag5_xmax": ["nothing", "address", "double"],
+    "ritual_get_10QQuickDrag5_ymin": ["double", "address"],
+    "ritual_set_10QQuickDrag5_ymin": ["nothing", "address", "double"],
+    "ritual_get_10QQuickDrag5_ymax": ["double", "address"],
+    "ritual_set_10QQuickDrag5_ymax": ["nothing", "address", "double"],
+    "ritual_get_10QQuickDrag7_active": ["bool", "address"],
+    "ritual_set_10QQuickDrag7_active": ["nothing", "address", "bool"],
+    "ritual_get_10QQuickDrag15_filterChildren": ["bool", "address"],
+    "ritual_set_10QQuickDrag15_filterChildren": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10QQuickDrag9_smoothed": ["bool", "address"],
+    "ritual_set_10QQuickDrag9_smoothed": ["nothing", "address", "bool"],
+    "ritual_get_10QQuickDrag10_threshold": ["double", "address"],
+    "ritual_set_10QQuickDrag10_threshold": ["nothing", "address", "double"]
   }
 }

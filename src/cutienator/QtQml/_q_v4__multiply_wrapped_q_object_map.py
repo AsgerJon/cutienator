@@ -68,8 +68,8 @@ class MultiplyWrappedQObjectMap(QObject):
   What has no ritual
   ------------------
 
-  7 of the 16 functions Qt declares: 4 a template; 2 not a gap; 1 leans on
-  'QV4.
+  8 of the 17 functions Qt declares: 4 a template; 2 not a gap; 1 leans on
+  'QV4; 1 leans on 'vtable for QV4.
 
   What to expect
   --------------
@@ -86,9 +86,9 @@ class MultiplyWrappedQObjectMap(QObject):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QV4::MultiplyWrappedQObjectMap that has no cute
-    function yet, 'begin', 'end', 'erase', 'insert', 'mark', 'remove',
-    'value', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    function yet, '__init__', 'begin', 'end', 'erase', 'insert', 'mark',
+    'remove', 'value', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +152,21 @@ class MultiplyWrappedQObjectMap(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::MultiplyWrappedQObjectMap::MultiplyWrappedQObjectMap()': leans
+    on 'vtable for QV4::MultiplyWrappedQObjectMap', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QV4.MultiplyWrappedQObjectMap.__init__' has no cute function yet. "
+        "Qt's "
+        "'QV4::MultiplyWrappedQObjectMap::MultiplyWrappedQObjectMap()': "
+        "leans on 'vtable for QV4::MultiplyWrappedQObjectMap', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

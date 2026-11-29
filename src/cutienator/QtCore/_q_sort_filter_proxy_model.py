@@ -49,7 +49,7 @@ class QSortFilterProxyModel(QAbstractProxyModel):
   -----------
 
   Every function of Qt's QSortFilterProxyModel that has a ritual and that
-  Python can call so far, 73 names in all: 'metaObject', 'tr',
+  Python can call so far, 74 names in all: 'metaObject', 'tr',
   'setSourceModel', 'mapToSource', 'mapFromSource', 'mapSelectionToSource',
   'mapSelectionFromSource', 'filterRegularExpression', 'filterKeyColumn',
   'setFilterKeyColumn', 'filterCaseSensitivity', 'setFilterCaseSensitivity',
@@ -60,13 +60,14 @@ class QSortFilterProxyModel(QAbstractProxyModel):
   'setRecursiveFilteringEnabled', 'autoAcceptChildRows',
   'setAutoAcceptChildRows', 'setFilterRegularExpression',
   'setFilterWildcard', 'setFilterFixedString', 'invalidate',
-  'filterAcceptsRow', 'filterAcceptsColumn', 'lessThan', 'beginFilterChange',
-  'endFilterChange', 'invalidateFilter', 'invalidateRowsFilter',
-  'invalidateColumnsFilter', 'index', 'parent', 'sibling', 'rowCount',
-  'columnCount', 'hasChildren', 'data', 'setData', 'headerData',
-  'setHeaderData', 'mimeData', 'dropMimeData', 'insertRows', 'insertColumns',
-  'removeRows', 'removeColumns', 'fetchMore', 'canFetchMore', 'flags',
-  'buddy', 'match', 'span', 'sort', 'mimeTypes', 'supportedDropActions',
+  'filterAcceptsRow', 'filterAcceptsColumn', 'lessThan',
+  'dataChangeRelevanceFlags', 'beginFilterChange', 'endFilterChange',
+  'invalidateFilter', 'invalidateRowsFilter', 'invalidateColumnsFilter',
+  'index', 'parent', 'sibling', 'rowCount', 'columnCount', 'hasChildren',
+  'data', 'setData', 'headerData', 'setHeaderData', 'mimeData',
+  'dropMimeData', 'insertRows', 'insertColumns', 'removeRows',
+  'removeColumns', 'fetchMore', 'canFetchMore', 'flags', 'buddy', 'match',
+  'span', 'sort', 'mimeTypes', 'supportedDropActions',
   'dynamicSortFilterChanged', 'filterCaseSensitivityChanged',
   'sortCaseSensitivityChanged', 'sortLocaleAwareChanged', 'sortRoleChanged',
   'filterRoleChanged', 'recursiveFilteringEnabledChanged',
@@ -109,10 +110,6 @@ class QSortFilterProxyModel(QAbstractProxyModel):
   - Qt's 'QBindable<bool>
     QSortFilterProxyModel::bindableAutoAcceptChildRows()': gives a type
     Python has no way to take yet.
-  - Qt's 'DataChangeRelevanceFlags
-    QSortFilterProxyModel::dataChangeRelevanceFlags(const QModelIndex
-    &sourceTopLeft, const QModelIndex &sourceBottomRight, const QList<int>
-    &roles) const': names 'QList<int>', which has no cute class yet.
   - Qt's 'QSortFilterProxyModelPrivate *QSortFilterProxyModel::d_func()':
     gives 'QSortFilterProxyModelPrivate', which has no cute class yet.
   - Qt's 'const QSortFilterProxyModelPrivate *QSortFilterProxyModel::d_func()
@@ -143,9 +140,8 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     'bindableFilterCaseSensitivity', 'bindableFilterKeyColumn',
     'bindableFilterRegularExpression', 'bindableFilterRole',
     'bindableIsSortLocaleAware', 'bindableRecursiveFilteringEnabled',
-    'bindableSortCaseSensitivity', 'bindableSortRole',
-    'dataChangeRelevanceFlags', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'bindableSortCaseSensitivity', 'bindableSortRole', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSortFilterProxyModel, each a class in here
@@ -738,6 +734,55 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     return self.uglySide.call(
         ritual, self._valueOf(source_left), self._valueOf(source_right),
     )
+
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def dataChangeRelevanceFlags(
+      self,
+      sourceTopLeft: QModelIndex,
+      sourceBottomRight: QModelIndex,
+      roles: QList[int],
+  ) -> DataChangeRelevanceFlags:
+    """
+    Calls Qt's 'DataChangeRelevanceFlags
+    QSortFilterProxyModel::dataChangeRelevanceFlags(const QModelIndex
+    &sourceTopLeft, const QModelIndex &sourceBottomRight, const QList<int>
+    &roles) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsortfilterproxymodel.html
+
+    Parameters
+    ----------
+
+    sourceTopLeft : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    sourceBottomRight : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    DataChangeRelevanceFlags
+      The value standing for the combination Qt gave back.
+    """
+    #  DataChangeRelevanceFlags
+    #      QSortFilterProxyModel::dataChangeRelevanceFlags(const QModelIndex
+    #      &sourceTopLeft, const QModelIndex &sourceBottomRight, const
+    #      QList<int> &roles) const
+    return QSortFilterProxyModel.DataChangeRelevanceFlags(self.uglySide.call(
+        'ritual_ZNK21QSortFilterProxyModel24dataChangeRelevanceFlagsERK11QM'
+        'odelIndexS2_RK5QListIiE',
+        self._valueOf(sourceTopLeft), self._valueOf(sourceBottomRight),
+        self._valueOf(roles),
+    ))
 
   @overload(int, int)
   @overload(int, int, QModelIndex)
@@ -2386,19 +2431,3 @@ class QSortFilterProxyModel(QAbstractProxyModel):
         "'QSortFilterProxyModel.bindableSortRole' has no cute function yet. "
         "Qt's 'QBindable<int> QSortFilterProxyModel::bindableSortRole()': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def dataChangeRelevanceFlags(*__, **_) -> Never:
-    """
-    Qt's 'DataChangeRelevanceFlags
-    QSortFilterProxyModel::dataChangeRelevanceFlags(const QModelIndex
-    &sourceTopLeft, const QModelIndex &sourceBottomRight, const QList<int>
-    &roles) const': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSortFilterProxyModel.dataChangeRelevanceFlags' has no cute "
-        "function yet. Qt's 'DataChangeRelevanceFlags "
-        "QSortFilterProxyModel::dataChangeRelevanceFlags(const QModelIndex "
-        "&sourceTopLeft, const QModelIndex &sourceBottomRight, const "
-        "QList<int> &roles) const': names 'QList<int>', which has no cute "
-        "class yet.")

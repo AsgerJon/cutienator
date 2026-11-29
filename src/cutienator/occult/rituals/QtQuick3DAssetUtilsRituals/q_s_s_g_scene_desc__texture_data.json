@@ -8,6 +8,25 @@
     "ritual_ZN13QSSGSceneDesc11TextureDataC1ERK10QByteArray5QSizeS3_hS1_": [
       "address", "address", "address", "address", "unsigned char", "address"
     ],
-    "ritual_ZN13QSSGSceneDesc11TextureDataD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSSGSceneDesc11TextureDataD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSSGSceneDesc11TextureDataC1ERKS0_": ["address", "address"],
+    "ritual_get_13QSSGSceneDesc11TextureData4data": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc11TextureData4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc11TextureData2sz": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc11TextureData2sz": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc11TextureData3fmt": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc11TextureData3fmt": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc11TextureData4flgs": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_13QSSGSceneDesc11TextureData4flgs": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

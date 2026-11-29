@@ -1194,3 +1194,107 @@ void ritual_own_ZN3Bar5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget(
 }
 
 #endif  // QT_CONFIG(charts_bar_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_bar_chart)
+
+//  reads the data member int Bar::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_3Bar7m_index(Bar *self) {
+  return self->m_index;
+}
+
+//  writes the data member int Bar::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_3Bar7m_index(Bar *self, int value) {
+  self->m_index = value;
+}
+
+//  reads the data member int Bar::m_layoutIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_3Bar13m_layoutIndex(Bar *self) {
+  return self->m_layoutIndex;
+}
+
+//  writes the data member int Bar::m_layoutIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_3Bar13m_layoutIndex(Bar *self, int value) {
+  self->m_layoutIndex = value;
+}
+
+//  reads the data member QBarSet * Bar::m_barset
+extern "C" Q_DECL_EXPORT
+QBarSet *ritual_get_3Bar8m_barset(Bar *self) {
+  return self->m_barset;
+}
+
+//  writes the data member QBarSet * Bar::m_barset
+extern "C" Q_DECL_EXPORT
+void ritual_set_3Bar8m_barset(Bar *self, QBarSet *value) {
+  self->m_barset = value;
+}
+
+//  reads the data member QGraphicsTextItem * Bar::m_labelItem
+extern "C" Q_DECL_EXPORT
+QGraphicsTextItem *ritual_get_3Bar11m_labelItem(Bar *self) {
+  return self->m_labelItem;
+}
+
+//  writes the data member QGraphicsTextItem * Bar::m_labelItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_3Bar11m_labelItem(Bar *self, QGraphicsTextItem *value) {
+  self->m_labelItem = value;
+}
+
+//  reads the data member bool Bar::m_hovering
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3Bar10m_hovering(Bar *self) {
+  return self->m_hovering;
+}
+
+//  writes the data member bool Bar::m_hovering
+extern "C" Q_DECL_EXPORT
+void ritual_set_3Bar10m_hovering(Bar *self, bool value) {
+  self->m_hovering = value;
+}
+
+//  reads the data member bool Bar::m_mousePressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3Bar14m_mousePressed(Bar *self) {
+  return self->m_mousePressed;
+}
+
+//  writes the data member bool Bar::m_mousePressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_3Bar14m_mousePressed(Bar *self, bool value) {
+  self->m_mousePressed = value;
+}
+
+//  reads the data member bool Bar::m_visualsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3Bar14m_visualsDirty(Bar *self) {
+  return self->m_visualsDirty;
+}
+
+//  writes the data member bool Bar::m_visualsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_3Bar14m_visualsDirty(Bar *self, bool value) {
+  self->m_visualsDirty = value;
+}
+
+//  reads the data member bool Bar::m_labelDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3Bar12m_labelDirty(Bar *self) {
+  return self->m_labelDirty;
+}
+
+//  writes the data member bool Bar::m_labelDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_3Bar12m_labelDirty(Bar *self, bool value) {
+  self->m_labelDirty = value;
+}
+
+#endif  // QT_CONFIG(charts_bar_chart)

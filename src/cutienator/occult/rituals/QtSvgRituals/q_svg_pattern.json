@@ -31,6 +31,24 @@
       "nothing", "address", "address", "address", "address"
     ],
     "ritual_take_QSvgPattern": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK11QSvgPattern4typeEv": ["int", "address"]
+    "ritual_own_ZNK11QSvgPattern4typeEv": ["int", "address"],
+    "ritual_get_11QSvgPattern18m_appliedTransform": ["address", "address"],
+    "ritual_set_11QSvgPattern18m_appliedTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QSvgPattern6m_rect": ["address", "address"],
+    "ritual_set_11QSvgPattern6m_rect": ["nothing", "address", "address"],
+    "ritual_get_11QSvgPattern9m_viewBox": ["address", "address"],
+    "ritual_set_11QSvgPattern9m_viewBox": ["nothing", "address", "address"],
+    "ritual_get_11QSvgPattern14m_contentUnits": ["unsigned int", "address"],
+    "ritual_set_11QSvgPattern14m_contentUnits": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSvgPattern13m_isRendering": ["bool", "address"],
+    "ritual_set_11QSvgPattern13m_isRendering": ["nothing", "address", "bool"],
+    "ritual_get_11QSvgPattern11m_transform": ["address", "address"],
+    "ritual_set_11QSvgPattern11m_transform": [
+      "nothing", "address", "address"
+    ]
   }
 }

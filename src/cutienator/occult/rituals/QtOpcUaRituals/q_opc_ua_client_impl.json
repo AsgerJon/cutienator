@@ -154,6 +154,16 @@
     "ritual_take_QOpcUaClientImpl": ["bool", "address", "chars", "address"],
     "ritual_drop_QOpcUaClientImpl__QList_QOpcUaUserTokenPolicy_TokenType": [
       "nothing", "address"
+    ],
+    "ritual_get_16QOpcUaClientImpl8m_client": ["address", "address"],
+    "ritual_set_16QOpcUaClientImpl8m_client": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QOpcUaClientImpl15m_handleCounter": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_16QOpcUaClientImpl15m_handleCounter": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

@@ -14,7 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..occult import Rituals
 from ..QtCore import QLocale
@@ -38,8 +40,10 @@ class NumberLocale(QLocale):
   What exists
   -----------
 
-  No function of Qt's QV4::NumberLocale yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QV4::NumberLocale yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QV4::NumberLocale that
+  Python can read are attributes, 1 in all: 'defaultDoublePrecision'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +54,7 @@ class NumberLocale(QLocale):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -92,12 +96,29 @@ class NumberLocale(QLocale):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::NumberLocale, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  defaultDoublePrecision = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @defaultDoublePrecision.GET
+  def _getDefaultDoublePrecision(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::NumberLocale::defaultDoublePrecision'.
+    """
+    #  reads the data member const int
+    #      QV4::NumberLocale::defaultDoublePrecision
+    return self.uglySide.call(
+        'ritual_get_3QV412NumberLocale22defaultDoublePrecision',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +131,18 @@ class NumberLocale(QLocale):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> NumberLocale:
+    """
+    Gives a new QV4::NumberLocale made by Qt's copy constructor: a C++
+    QV4::NumberLocale of its own, which Python owns, holding what this one
+    holds.
+    """
+    return NumberLocale(self)
+
+  def __deepcopy__(self, memo: dict) -> NumberLocale:
+    """As '__copy__': C++ copies a QV4::NumberLocale whole."""
+    return NumberLocale(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +159,26 @@ class NumberLocale(QLocale):
     #  QV4::NumberLocale::NumberLocale()
     self._noteCreation(NumberLocale, lambda: Rituals.call(
         'ritual_ZN3QV412NumberLocaleC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: NumberLocale) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::NumberLocale::NumberLocale(const
+    QV4::NumberLocale &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-numberlocale.html#NumberLocale
+
+    Parameters
+    ----------
+
+    other : NumberLocale
+      Passed on as a value: Qt reads the C++ QV4::NumberLocale, which stays
+      Python's own.
+    """
+    #  QV4::NumberLocale::NumberLocale(const QV4::NumberLocale &other)
+    self._noteCreation(NumberLocale, lambda: Rituals.call(
+        'ritual_ZN3QV412NumberLocaleC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

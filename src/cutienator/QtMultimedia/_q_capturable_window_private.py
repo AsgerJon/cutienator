@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -47,8 +50,10 @@ class QCapturableWindowPrivate(QSharedData):
   -----------
 
   Every function of Qt's QCapturableWindowPrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'handle'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'handle'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QCapturableWindowPrivate that Python can read are attributes, 2 in all:
+  'description', 'id'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,8 +79,8 @@ class QCapturableWindowPrivate(QSharedData):
   - A function giving a QCapturableWindowPrivate back gives a copy the ritual
     made for Python, in a new cute QCapturableWindowPrivate.
   - Each name of Qt's QCapturableWindowPrivate that has no cute function yet,
-    '__init__', 'create', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'create', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +139,13 @@ class QCapturableWindowPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCapturableWindowPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  description = Field()
+  id = Field()
 
   #  Virtual Variables
 
@@ -141,9 +153,53 @@ class QCapturableWindowPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @description.GET
+  def _getDescription(self) -> str:
+    """
+    Reads Qt's data member 'QString QCapturableWindowPrivate::description'.
+    """
+    #  reads the data member QString QCapturableWindowPrivate::description
+    return self.uglySide.call(
+        'ritual_get_24QCapturableWindowPrivate11description',
+    )
+
+  @id.GET
+  def _getId(self) -> int:
+    """
+    Reads Qt's data member 'QCapturableWindowPrivate::Id
+    QCapturableWindowPrivate::id'.
+    """
+    #  reads the data member Id QCapturableWindowPrivate::id
+    return self.uglySide.call('ritual_get_24QCapturableWindowPrivate2id')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @description.SET
+  def _setDescription(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCapturableWindowPrivate::description'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('description', value, str)
+    #  writes the data member QString QCapturableWindowPrivate::description
+    self.uglySide.call(
+        'ritual_set_24QCapturableWindowPrivate11description', value,
+    )
+
+  @id.SET
+  def _setId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QCapturableWindowPrivate::Id
+    QCapturableWindowPrivate::id'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('id', value, int)
+    #  writes the data member Id QCapturableWindowPrivate::id
+    self.uglySide.call('ritual_set_24QCapturableWindowPrivate2id', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,20 +209,44 @@ class QCapturableWindowPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCapturableWindowPrivate:
+    """
+    Gives a new QCapturableWindowPrivate made by Qt's copy constructor: a C++
+    QCapturableWindowPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QCapturableWindowPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QCapturableWindowPrivate:
+    """As '__copy__': C++ copies a QCapturableWindowPrivate whole."""
+    return QCapturableWindowPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QCapturableWindowPrivate) -> None:
     """
-    Qt's 'QCapturableWindowPrivate::QCapturableWindowPrivate(Id id, QString
-    &&description)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QCapturableWindowPrivate::QCapturableWindowPrivate(const
+    QCapturableWindowPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcapturablewindowprivate.html
+
+    Parameters
+    ----------
+
+    other : QCapturableWindowPrivate
+      Passed on as a value: Qt reads the C++ QCapturableWindowPrivate, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QCapturableWindowPrivate.__init__' has no cute function yet. Qt's "
-        "'QCapturableWindowPrivate::QCapturableWindowPrivate(Id id, QString "
-        "&&description)': takes a type Python has no way to hand over yet.")
+    #  QCapturableWindowPrivate::QCapturableWindowPrivate(const
+    #      QCapturableWindowPrivate &other)
+    self._noteCreation(QCapturableWindowPrivate, lambda: Rituals.call(
+        'ritual_ZN24QCapturableWindowPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

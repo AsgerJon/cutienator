@@ -20,6 +20,15 @@
     ],
     "ritual_ZN17QQuickPathElementC1EP7QObject": ["address", "address"],
     "ritual_ZN17QQuickPathElement7changedEv": ["nothing", "address"],
-    "ritual_take_QQuickPathElement": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickPathElement": ["bool", "address", "chars", "address"],
+    "ritual_list_make_QQuickPathElement_ptr": ["address"],
+    "ritual_list_add_QQuickPathElement_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickPathElement_ptr": ["long long", "address"],
+    "ritual_list_at_QQuickPathElement_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickPathElement_ptr": ["nothing", "address"]
   }
 }

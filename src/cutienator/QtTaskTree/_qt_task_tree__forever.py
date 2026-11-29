@@ -9,10 +9,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QtTaskTree
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..occult import Rituals
+from ..QtCore import QList
+from . import QtTaskTree
 
 
 class Forever(QtTaskTree.ExecutableItem):
@@ -31,14 +33,12 @@ class Forever(QtTaskTree.ExecutableItem):
   What exists
   -----------
 
-  No function of Qt's QtTaskTree::Forever yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QtTaskTree::Forever yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QtTaskTree::Forever::Forever(const GroupItems &children)': names
-    'QtTaskTree::GroupItems', which has no cute class yet.
   - Qt's 'QtTaskTree::Forever::Forever(std::initializer_list<GroupItem>
     children)': takes a type Python has no way to hand over yet.
   - Qt's 'Group QtTaskTree::Forever::operator Group() const': an operator
@@ -58,9 +58,6 @@ class Forever(QtTaskTree.ExecutableItem):
     is as in C++.
   - A function giving a QtTaskTree::Forever back gives a copy the ritual made
     for Python, in a new cute QtTaskTree::Forever.
-  - Each name of Qt's QtTaskTree::Forever that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,24 +101,63 @@ class Forever(QtTaskTree.ExecutableItem):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Forever:
+    """
+    Gives a new QtTaskTree::Forever made by Qt's copy constructor: a C++
+    QtTaskTree::Forever of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Forever(self)
+
+  def __deepcopy__(self, memo: dict) -> Forever:
+    """As '__copy__': C++ copies a QtTaskTree::Forever whole."""
+    return Forever(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QList[QtTaskTree.GroupItem])
+  def __init__(self, children: QList[QtTaskTree.GroupItem]) -> None:
     """
-    - Qt's 'QtTaskTree::Forever::Forever(const GroupItems &children)': names
-      'QtTaskTree::GroupItems', which has no cute class yet.
-    - Qt's 'QtTaskTree::Forever::Forever(std::initializer_list<GroupItem>
-      children)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's 'QtTaskTree::Forever::Forever(const
+    GroupItems &children)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-forever.html#Forever
+
+    Parameters
+    ----------
+
+    children : QList[QtTaskTree.GroupItem]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.Forever.__init__' has no cute function yet. Qt's "
-        "'QtTaskTree::Forever::Forever(const GroupItems &children)': names "
-        "'QtTaskTree::GroupItems', which has no cute class yet. Qt's "
-        "'QtTaskTree::Forever::Forever(std::initializer_list<GroupItem> "
-        "children)': takes a type Python has no way to hand over yet.")
+    #  QtTaskTree::Forever::Forever(const GroupItems &children)
+    self._noteCreation(Forever, lambda: Rituals.call(
+        'ritual_ZN10QtTaskTree7ForeverC1ERK5QListINS_9GroupItemEE',
+        self._valueOf(children),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Forever) -> None:
+    """
+    Notes what was given, for Qt's 'QtTaskTree::Forever::Forever(const
+    QtTaskTree::Forever &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-forever.html#Forever
+
+    Parameters
+    ----------
+
+    other : Forever
+      Passed on as a value: Qt reads the C++ QtTaskTree::Forever, which stays
+      Python's own.
+    """
+    #  QtTaskTree::Forever::Forever(const QtTaskTree::Forever &other)
+    self._noteCreation(Forever, lambda: Rituals.call(
+        'ritual_ZN10QtTaskTree7ForeverC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

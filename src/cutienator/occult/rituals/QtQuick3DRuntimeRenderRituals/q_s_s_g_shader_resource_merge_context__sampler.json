@@ -7,6 +7,40 @@
   "sigils": {
     "ritual_ZN30QSSGShaderResourceMergeContext7SamplerD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN30QSSGShaderResourceMergeContext7SamplerC1Ev": ["address"],
+    "ritual_ZN30QSSGShaderResourceMergeContext7SamplerC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext7Sampler4type": [
+      "address", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext7Sampler4type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext7Sampler4name": [
+      "address", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext7Sampler4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext7Sampler13conditionType": [
+      "int", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext7Sampler13conditionType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext7Sampler13conditionName": [
+      "address", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext7Sampler13conditionName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext7Sampler7binding": [
+      "int", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext7Sampler7binding": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -330,3 +330,19 @@ QPainter *ritual_own_ZNK12QPaintDevice13sharedPainterEv(
     const QPaintDevice *self) {
   return static_cast<const OwnQPaintDevice *>(self)->OwnQPaintDevice::sharedPainter();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ushort QPaintDevice::painters
+extern "C" Q_DECL_EXPORT
+ushort ritual_get_12QPaintDevice8painters(QPaintDevice *self) {
+  return self->painters;
+}
+
+//  writes the data member ushort QPaintDevice::painters
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPaintDevice8painters(QPaintDevice *self, ushort value) {
+  self->painters = value;
+}

@@ -15,6 +15,16 @@
     "ritual_ZNK3QV412CompiledData6RegExp11stringIndexEv": [
       "unsigned int", "address"
     ],
-    "ritual_ZN3QV412CompiledData6RegExpD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412CompiledData6RegExpD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412CompiledData6RegExpC1ERKS1_": ["address", "address"],
+    "ritual_list_make_QV4__CompiledData__RegExp": ["address"],
+    "ritual_list_add_QV4__CompiledData__RegExp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QV4__CompiledData__RegExp": ["long long", "address"],
+    "ritual_list_at_QV4__CompiledData__RegExp": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QV4__CompiledData__RegExp": ["nothing", "address"]
   }
 }

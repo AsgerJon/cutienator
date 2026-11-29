@@ -180,6 +180,70 @@
     ],
     "ritual_own_ZNK25QAbstractBarSeriesPrivate17createDefaultAxisEN2Qt11OrientationE": [
       "address", "address", "int"
+    ],
+    "ritual_get_25QAbstractBarSeriesPrivate9m_barSets": [
+      "address", "address"
+    ],
+    "ritual_set_25QAbstractBarSeriesPrivate9m_barSets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QAbstractBarSeriesPrivate10m_barWidth": [
+      "double", "address"
+    ],
+    "ritual_set_25QAbstractBarSeriesPrivate10m_barWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QAbstractBarSeriesPrivate15m_labelsVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_25QAbstractBarSeriesPrivate15m_labelsVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QAbstractBarSeriesPrivate9m_visible": ["bool", "address"],
+    "ritual_set_25QAbstractBarSeriesPrivate9m_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QAbstractBarSeriesPrivate16m_blockBarUpdate": [
+      "bool", "address"
+    ],
+    "ritual_set_25QAbstractBarSeriesPrivate16m_blockBarUpdate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QAbstractBarSeriesPrivate14m_labelsFormat": [
+      "text", "address"
+    ],
+    "ritual_set_25QAbstractBarSeriesPrivate14m_labelsFormat": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_25QAbstractBarSeriesPrivate16m_labelsPosition": [
+      "int", "address"
+    ],
+    "ritual_set_25QAbstractBarSeriesPrivate16m_labelsPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QAbstractBarSeriesPrivate13m_labelsAngle": [
+      "double", "address"
+    ],
+    "ritual_set_25QAbstractBarSeriesPrivate13m_labelsAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QAbstractBarSeriesPrivate17m_labelsPrecision": [
+      "int", "address"
+    ],
+    "ritual_set_25QAbstractBarSeriesPrivate17m_labelsPrecision": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QAbstractBarSeriesPrivate14m_visualsDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_25QAbstractBarSeriesPrivate14m_visualsDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QAbstractBarSeriesPrivate13m_labelsDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_25QAbstractBarSeriesPrivate13m_labelsDirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

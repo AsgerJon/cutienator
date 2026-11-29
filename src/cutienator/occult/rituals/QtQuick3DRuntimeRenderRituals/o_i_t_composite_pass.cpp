@@ -61,3 +61,74 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16OITCompositePassD1Ev(OITCompositePass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendershadercache_p.h>
+
+//  reads the data member QSSGRenderLayer::OITMethod OITCompositePass::method
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer::OITMethod ritual_get_16OITCompositePass6method(
+    OITCompositePass *self) {
+  return self->method;
+}
+
+//  writes the data member QSSGRenderLayer::OITMethod
+//      OITCompositePass::method
+extern "C" Q_DECL_EXPORT
+void ritual_set_16OITCompositePass6method(
+    OITCompositePass *self,
+    QSSGRenderLayer::OITMethod value) {
+  self->method = value;
+}
+
+//  reads the data member QRhiShaderResourceBindings *
+//      OITCompositePass::compositeSrb
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_get_16OITCompositePass12compositeSrb(
+    OITCompositePass *self) {
+  return self->compositeSrb;
+}
+
+//  writes the data member QRhiShaderResourceBindings *
+//      OITCompositePass::compositeSrb
+extern "C" Q_DECL_EXPORT
+void ritual_set_16OITCompositePass12compositeSrb(
+    OITCompositePass *self,
+    QRhiShaderResourceBindings *value) {
+  self->compositeSrb = value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState OITCompositePass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_16OITCompositePass2ps(
+    OITCompositePass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState OITCompositePass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_16OITCompositePass2ps(
+    OITCompositePass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member QSSGShaderFeatures OITCompositePass::shaderFeatures
+extern "C" Q_DECL_EXPORT
+QSSGShaderFeatures *ritual_get_16OITCompositePass14shaderFeatures(
+    OITCompositePass *self) {
+  return &self->shaderFeatures;
+}
+
+//  writes the data member QSSGShaderFeatures
+//      OITCompositePass::shaderFeatures
+extern "C" Q_DECL_EXPORT
+void ritual_set_16OITCompositePass14shaderFeatures(
+    OITCompositePass *self,
+    const QSSGShaderFeatures *value) {
+  self->shaderFeatures = *value;
+}

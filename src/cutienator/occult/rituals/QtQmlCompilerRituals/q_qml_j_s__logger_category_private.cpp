@@ -84,3 +84,111 @@ void ritual_ZN6QQmlJS21LoggerCategoryPrivateD1Ev(
     QQmlJS::LoggerCategoryPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJS::LoggerCategoryPrivate::LoggerCategoryPrivate(const
+//      QQmlJS::LoggerCategoryPrivate &other)
+extern "C" Q_DECL_EXPORT
+QQmlJS::LoggerCategoryPrivate *ritual_ZN6QQmlJS21LoggerCategoryPrivateC1ERKS0_(
+    const QQmlJS::LoggerCategoryPrivate *other) {
+  return new QQmlJS::LoggerCategoryPrivate(*other);
+}
+
+//  reads the data member QString QQmlJS::LoggerCategoryPrivate::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS21LoggerCategoryPrivate6m_name(
+    QQmlJS::LoggerCategoryPrivate *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QQmlJS::LoggerCategoryPrivate::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS21LoggerCategoryPrivate6m_name(
+    QQmlJS::LoggerCategoryPrivate *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QString
+//      QQmlJS::LoggerCategoryPrivate::m_settingsName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS21LoggerCategoryPrivate14m_settingsName(
+    QQmlJS::LoggerCategoryPrivate *self) {
+  return new QString(self->m_settingsName);
+}
+
+//  writes the data member QString
+//      QQmlJS::LoggerCategoryPrivate::m_settingsName
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS21LoggerCategoryPrivate14m_settingsName(
+    QQmlJS::LoggerCategoryPrivate *self,
+    const QString *value) {
+  self->m_settingsName = *value;
+}
+
+//  reads the data member QString
+//      QQmlJS::LoggerCategoryPrivate::m_description
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS21LoggerCategoryPrivate13m_description(
+    QQmlJS::LoggerCategoryPrivate *self) {
+  return new QString(self->m_description);
+}
+
+//  writes the data member QString
+//      QQmlJS::LoggerCategoryPrivate::m_description
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS21LoggerCategoryPrivate13m_description(
+    QQmlJS::LoggerCategoryPrivate *self,
+    const QString *value) {
+  self->m_description = *value;
+}
+
+//  reads the data member WarningSeverity
+//      QQmlJS::LoggerCategoryPrivate::m_severity
+extern "C" Q_DECL_EXPORT
+QQmlJS::WarningSeverity ritual_get_6QQmlJS21LoggerCategoryPrivate10m_severity(
+    QQmlJS::LoggerCategoryPrivate *self) {
+  return self->m_severity;
+}
+
+//  writes the data member WarningSeverity
+//      QQmlJS::LoggerCategoryPrivate::m_severity
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS21LoggerCategoryPrivate10m_severity(
+    QQmlJS::LoggerCategoryPrivate *self,
+    QQmlJS::WarningSeverity value) {
+  self->m_severity = value;
+}
+
+//  reads the data member bool QQmlJS::LoggerCategoryPrivate::m_isEssential
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlJS21LoggerCategoryPrivate13m_isEssential(
+    QQmlJS::LoggerCategoryPrivate *self) {
+  return self->m_isEssential;
+}
+
+//  writes the data member bool QQmlJS::LoggerCategoryPrivate::m_isEssential
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS21LoggerCategoryPrivate13m_isEssential(
+    QQmlJS::LoggerCategoryPrivate *self,
+    bool value) {
+  self->m_isEssential = value;
+}
+
+//  reads the data member bool QQmlJS::LoggerCategoryPrivate::m_changed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlJS21LoggerCategoryPrivate9m_changed(
+    QQmlJS::LoggerCategoryPrivate *self) {
+  return self->m_changed;
+}
+
+//  writes the data member bool QQmlJS::LoggerCategoryPrivate::m_changed
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS21LoggerCategoryPrivate9m_changed(
+    QQmlJS::LoggerCategoryPrivate *self,
+    bool value) {
+  self->m_changed = value;
+}

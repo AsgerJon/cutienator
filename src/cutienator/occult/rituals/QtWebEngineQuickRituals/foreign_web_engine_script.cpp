@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22ForeignWebEngineScriptD1Ev(ForeignWebEngineScript *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ForeignWebEngineScript::ForeignWebEngineScript()
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineScript *ritual_ZN22ForeignWebEngineScriptC1Ev() {
+  return new ForeignWebEngineScript();
+}
+
+//  ForeignWebEngineScript::ForeignWebEngineScript(const
+//      ForeignWebEngineScript &other)
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineScript *ritual_ZN22ForeignWebEngineScriptC1ERKS_(
+    const ForeignWebEngineScript *other) {
+  return new ForeignWebEngineScript(*other);
+}

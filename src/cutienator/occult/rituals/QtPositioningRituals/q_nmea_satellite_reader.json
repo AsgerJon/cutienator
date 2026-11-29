@@ -14,6 +14,10 @@
     ],
     "ritual_take_QNmeaSatelliteReader": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20QNmeaSatelliteReader7m_proxy": ["address", "address"],
+    "ritual_set_20QNmeaSatelliteReader7m_proxy": [
+      "nothing", "address", "address"
     ]
   }
 }

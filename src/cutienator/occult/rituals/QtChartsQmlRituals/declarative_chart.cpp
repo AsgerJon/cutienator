@@ -1706,3 +1706,304 @@ void ritual_drop_DeclarativeChart__QQmlListProperty_QAbstractAxis(
     QQmlListProperty<QAbstractAxis> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qevent.h>
+#include <QtChartsQml/6.12.0/QtChartsQml/private/declarativeabstractrendernode_p.h>
+
+//  reads the data member QChart * DeclarativeChart::m_chart
+extern "C" Q_DECL_EXPORT
+QChart *ritual_get_16DeclarativeChart7m_chart(DeclarativeChart *self) {
+  return self->m_chart;
+}
+
+//  writes the data member QChart * DeclarativeChart::m_chart
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart7m_chart(
+    DeclarativeChart *self,
+    QChart *value) {
+  self->m_chart = value;
+}
+
+//  reads the data member QGraphicsScene * DeclarativeChart::m_scene
+extern "C" Q_DECL_EXPORT
+QGraphicsScene *ritual_get_16DeclarativeChart7m_scene(
+    DeclarativeChart *self) {
+  return self->m_scene;
+}
+
+//  writes the data member QGraphicsScene * DeclarativeChart::m_scene
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart7m_scene(
+    DeclarativeChart *self,
+    QGraphicsScene *value) {
+  self->m_scene = value;
+}
+
+//  reads the data member QPointF DeclarativeChart::m_mousePressScenePoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16DeclarativeChart22m_mousePressScenePoint(
+    DeclarativeChart *self) {
+  return &self->m_mousePressScenePoint;
+}
+
+//  writes the data member QPointF DeclarativeChart::m_mousePressScenePoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart22m_mousePressScenePoint(
+    DeclarativeChart *self,
+    const QPointF *value) {
+  self->m_mousePressScenePoint = *value;
+}
+
+//  reads the data member QPoint DeclarativeChart::m_mousePressScreenPoint
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_16DeclarativeChart23m_mousePressScreenPoint(
+    DeclarativeChart *self) {
+  return &self->m_mousePressScreenPoint;
+}
+
+//  writes the data member QPoint DeclarativeChart::m_mousePressScreenPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart23m_mousePressScreenPoint(
+    DeclarativeChart *self,
+    const QPoint *value) {
+  self->m_mousePressScreenPoint = *value;
+}
+
+//  reads the data member QPointF DeclarativeChart::m_lastMouseMoveScenePoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16DeclarativeChart25m_lastMouseMoveScenePoint(
+    DeclarativeChart *self) {
+  return &self->m_lastMouseMoveScenePoint;
+}
+
+//  writes the data member QPointF
+//      DeclarativeChart::m_lastMouseMoveScenePoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart25m_lastMouseMoveScenePoint(
+    DeclarativeChart *self,
+    const QPointF *value) {
+  self->m_lastMouseMoveScenePoint = *value;
+}
+
+//  reads the data member QPoint DeclarativeChart::m_lastMouseMoveScreenPoint
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_16DeclarativeChart26m_lastMouseMoveScreenPoint(
+    DeclarativeChart *self) {
+  return &self->m_lastMouseMoveScreenPoint;
+}
+
+//  writes the data member QPoint
+//      DeclarativeChart::m_lastMouseMoveScreenPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart26m_lastMouseMoveScreenPoint(
+    DeclarativeChart *self,
+    const QPoint *value) {
+  self->m_lastMouseMoveScreenPoint = *value;
+}
+
+//  reads the data member Qt::MouseButton
+//      DeclarativeChart::m_mousePressButton
+extern "C" Q_DECL_EXPORT
+Qt::MouseButton ritual_get_16DeclarativeChart18m_mousePressButton(
+    DeclarativeChart *self) {
+  return self->m_mousePressButton;
+}
+
+//  writes the data member Qt::MouseButton
+//      DeclarativeChart::m_mousePressButton
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart18m_mousePressButton(
+    DeclarativeChart *self,
+    Qt::MouseButton value) {
+  self->m_mousePressButton = value;
+}
+
+//  reads the data member Qt::MouseButtons
+//      DeclarativeChart::m_mousePressButtons
+extern "C" Q_DECL_EXPORT
+int ritual_get_16DeclarativeChart19m_mousePressButtons(
+    DeclarativeChart *self) {
+  return static_cast<int>(self->m_mousePressButtons.toInt());
+}
+
+//  writes the data member Qt::MouseButtons
+//      DeclarativeChart::m_mousePressButtons
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart19m_mousePressButtons(
+    DeclarativeChart *self,
+    int value) {
+  self->m_mousePressButtons = QFlags<Qt::MouseButton>::fromInt(value);
+}
+
+//  reads the data member QImage * DeclarativeChart::m_sceneImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_16DeclarativeChart12m_sceneImage(DeclarativeChart *self) {
+  return self->m_sceneImage;
+}
+
+//  writes the data member QImage * DeclarativeChart::m_sceneImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart12m_sceneImage(
+    DeclarativeChart *self,
+    QImage *value) {
+  self->m_sceneImage = value;
+}
+
+//  reads the data member bool DeclarativeChart::m_sceneImageDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16DeclarativeChart17m_sceneImageDirty(
+    DeclarativeChart *self) {
+  return self->m_sceneImageDirty;
+}
+
+//  writes the data member bool DeclarativeChart::m_sceneImageDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart17m_sceneImageDirty(
+    DeclarativeChart *self,
+    bool value) {
+  self->m_sceneImageDirty = value;
+}
+
+//  reads the data member bool DeclarativeChart::m_updatePending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16DeclarativeChart15m_updatePending(DeclarativeChart *self) {
+  return self->m_updatePending;
+}
+
+//  writes the data member bool DeclarativeChart::m_updatePending
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart15m_updatePending(
+    DeclarativeChart *self,
+    bool value) {
+  self->m_updatePending = value;
+}
+
+//  reads the data member Qt::HANDLE DeclarativeChart::m_paintThreadId
+extern "C" Q_DECL_EXPORT
+Qt::HANDLE ritual_get_16DeclarativeChart15m_paintThreadId(
+    DeclarativeChart *self) {
+  return self->m_paintThreadId;
+}
+
+//  writes the data member Qt::HANDLE DeclarativeChart::m_paintThreadId
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart15m_paintThreadId(
+    DeclarativeChart *self,
+    Qt::HANDLE value) {
+  self->m_paintThreadId = value;
+}
+
+//  reads the data member Qt::HANDLE DeclarativeChart::m_guiThreadId
+extern "C" Q_DECL_EXPORT
+Qt::HANDLE ritual_get_16DeclarativeChart13m_guiThreadId(
+    DeclarativeChart *self) {
+  return self->m_guiThreadId;
+}
+
+//  writes the data member Qt::HANDLE DeclarativeChart::m_guiThreadId
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart13m_guiThreadId(
+    DeclarativeChart *self,
+    Qt::HANDLE value) {
+  self->m_guiThreadId = value;
+}
+
+//  reads the data member DeclarativeMargins * DeclarativeChart::m_margins
+extern "C" Q_DECL_EXPORT
+DeclarativeMargins *ritual_get_16DeclarativeChart9m_margins(
+    DeclarativeChart *self) {
+  return self->m_margins;
+}
+
+//  writes the data member DeclarativeMargins * DeclarativeChart::m_margins
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart9m_margins(
+    DeclarativeChart *self,
+    DeclarativeMargins *value) {
+  self->m_margins = value;
+}
+
+//  reads the data member GLXYSeriesDataManager *
+//      DeclarativeChart::m_glXYDataManager
+extern "C" Q_DECL_EXPORT
+GLXYSeriesDataManager *ritual_get_16DeclarativeChart17m_glXYDataManager(
+    DeclarativeChart *self) {
+  return self->m_glXYDataManager;
+}
+
+//  writes the data member GLXYSeriesDataManager *
+//      DeclarativeChart::m_glXYDataManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart17m_glXYDataManager(
+    DeclarativeChart *self,
+    GLXYSeriesDataManager *value) {
+  self->m_glXYDataManager = value;
+}
+
+//  reads the data member bool DeclarativeChart::m_sceneImageNeedsClear
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16DeclarativeChart22m_sceneImageNeedsClear(
+    DeclarativeChart *self) {
+  return self->m_sceneImageNeedsClear;
+}
+
+//  writes the data member bool DeclarativeChart::m_sceneImageNeedsClear
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart22m_sceneImageNeedsClear(
+    DeclarativeChart *self,
+    bool value) {
+  self->m_sceneImageNeedsClear = value;
+}
+
+//  reads the data member QList<QMouseEvent *>
+//      DeclarativeChart::m_pendingRenderNodeMouseEvents
+extern "C" Q_DECL_EXPORT
+QList<QMouseEvent *> *ritual_get_16DeclarativeChart30m_pendingRenderNodeMouseEvents(
+    DeclarativeChart *self) {
+  return &self->m_pendingRenderNodeMouseEvents;
+}
+
+//  writes the data member QList<QMouseEvent *>
+//      DeclarativeChart::m_pendingRenderNodeMouseEvents
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart30m_pendingRenderNodeMouseEvents(
+    DeclarativeChart *self,
+    const QList<QMouseEvent *> *value) {
+  self->m_pendingRenderNodeMouseEvents = *value;
+}
+
+//  reads the data member QList<MouseEventResponse>
+//      DeclarativeChart::m_pendingRenderNodeMouseEventResponses
+extern "C" Q_DECL_EXPORT
+QList<MouseEventResponse> *ritual_get_16DeclarativeChart38m_pendingRenderNodeMouseEventResponses(
+    DeclarativeChart *self) {
+  return &self->m_pendingRenderNodeMouseEventResponses;
+}
+
+//  writes the data member QList<MouseEventResponse>
+//      DeclarativeChart::m_pendingRenderNodeMouseEventResponses
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart38m_pendingRenderNodeMouseEventResponses(
+    DeclarativeChart *self,
+    const QList<MouseEventResponse> *value) {
+  self->m_pendingRenderNodeMouseEventResponses = *value;
+}
+
+//  reads the data member QRectF DeclarativeChart::m_adjustedPlotArea
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_16DeclarativeChart18m_adjustedPlotArea(
+    DeclarativeChart *self) {
+  return &self->m_adjustedPlotArea;
+}
+
+//  writes the data member QRectF DeclarativeChart::m_adjustedPlotArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DeclarativeChart18m_adjustedPlotArea(
+    DeclarativeChart *self,
+    const QRectF *value) {
+  self->m_adjustedPlotArea = *value;
+}

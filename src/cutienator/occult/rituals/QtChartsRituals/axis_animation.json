@@ -30,6 +30,12 @@
     ],
     "ritual_own_ZN13AxisAnimation18updateCurrentValueERK8QVariant": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_13AxisAnimation6m_axis": ["address", "address"],
+    "ritual_set_13AxisAnimation6m_axis": ["nothing", "address", "address"],
+    "ritual_get_13AxisAnimation6m_type": ["int", "address"],
+    "ritual_set_13AxisAnimation6m_type": ["nothing", "address", "int"],
+    "ritual_get_13AxisAnimation7m_point": ["address", "address"],
+    "ritual_set_13AxisAnimation7m_point": ["nothing", "address", "address"]
   }
 }

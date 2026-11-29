@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -428,6 +428,17 @@ class QBrush(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBrush:
+    """
+    Gives a new QBrush made by Qt's copy constructor: a C++ QBrush of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QBrush(self)
+
+  def __deepcopy__(self, memo: dict) -> QBrush:
+    """As '__copy__': C++ copies a QBrush whole."""
+    return QBrush(self)
+
   @overload(THIS)
   def __eq__(self, b: QBrush) -> bool:
     """
@@ -830,3 +841,15 @@ class QBrush(CuteMixin, metaclass=MetaCute):
         "'QBrush.data_ptr' has no cute function yet. Qt's 'DataPtr "
         "&QBrush::data_ptr()': gives 'std::unique_ptr<QBrushData, "
         "QBrushDataPointerDeleter>', which has no cute class yet.")
+
+
+#  Qt's 'QList<QBrush>': the list of QBrush, which 'QList[QBrush]' gives. It
+#  is made here, so that there is one as soon as there can be a QBrush.
+QList.createKind(
+    QBrush, 'value',
+    make='ritual_list_make_QBrush',
+    add='ritual_list_add_QBrush',
+    size='ritual_list_size_QBrush',
+    at='ritual_list_at_QBrush',
+    drop='ritual_list_drop_QBrush',
+)

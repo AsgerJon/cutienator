@@ -34,6 +34,12 @@
     ],
     "ritual_own_ZNK27QStackedWidgetPropertySheet9isEnabledEi": [
       "bool", "address", "int"
+    ],
+    "ritual_get_27QStackedWidgetPropertySheet15m_stackedWidget": [
+      "address", "address"
+    ],
+    "ritual_set_27QStackedWidgetPropertySheet15m_stackedWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

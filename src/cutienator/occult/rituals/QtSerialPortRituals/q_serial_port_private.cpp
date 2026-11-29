@@ -336,3 +336,325 @@ bool ritual_take_QSerialPortPrivate(
     void *call) {
   return static_cast<CuteQSerialPortPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member qint64 QSerialPortPrivate::readBufferMaxSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_18QSerialPortPrivate17readBufferMaxSize(
+    QSerialPortPrivate *self) {
+  return self->readBufferMaxSize;
+}
+
+//  writes the data member qint64 QSerialPortPrivate::readBufferMaxSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate17readBufferMaxSize(
+    QSerialPortPrivate *self,
+    qint64 value) {
+  self->readBufferMaxSize = value;
+}
+
+//  reads the data member qint64 QSerialPortPrivate::writeBufferMaxSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_18QSerialPortPrivate18writeBufferMaxSize(
+    QSerialPortPrivate *self) {
+  return self->writeBufferMaxSize;
+}
+
+//  writes the data member qint64 QSerialPortPrivate::writeBufferMaxSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate18writeBufferMaxSize(
+    QSerialPortPrivate *self,
+    qint64 value) {
+  self->writeBufferMaxSize = value;
+}
+
+//  reads the data member QString QSerialPortPrivate::systemLocation
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QSerialPortPrivate14systemLocation(
+    QSerialPortPrivate *self) {
+  return new QString(self->systemLocation);
+}
+
+//  writes the data member QString QSerialPortPrivate::systemLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate14systemLocation(
+    QSerialPortPrivate *self,
+    const QString *value) {
+  self->systemLocation = *value;
+}
+
+//  reads the data member qint32 QSerialPortPrivate::inputBaudRate
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_18QSerialPortPrivate13inputBaudRate(
+    QSerialPortPrivate *self) {
+  return self->inputBaudRate;
+}
+
+//  writes the data member qint32 QSerialPortPrivate::inputBaudRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate13inputBaudRate(
+    QSerialPortPrivate *self,
+    qint32 value) {
+  self->inputBaudRate = value;
+}
+
+//  reads the data member qint32 QSerialPortPrivate::outputBaudRate
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_18QSerialPortPrivate14outputBaudRate(
+    QSerialPortPrivate *self) {
+  return self->outputBaudRate;
+}
+
+//  writes the data member qint32 QSerialPortPrivate::outputBaudRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate14outputBaudRate(
+    QSerialPortPrivate *self,
+    qint32 value) {
+  self->outputBaudRate = value;
+}
+
+//  reads the data member bool QSerialPortPrivate::settingsRestoredOnClose
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSerialPortPrivate23settingsRestoredOnClose(
+    QSerialPortPrivate *self) {
+  return self->settingsRestoredOnClose;
+}
+
+//  writes the data member bool QSerialPortPrivate::settingsRestoredOnClose
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate23settingsRestoredOnClose(
+    QSerialPortPrivate *self,
+    bool value) {
+  self->settingsRestoredOnClose = value;
+}
+
+//  reads the data member bool QSerialPortPrivate::emittedReadyRead
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSerialPortPrivate16emittedReadyRead(
+    QSerialPortPrivate *self) {
+  return self->emittedReadyRead;
+}
+
+//  writes the data member bool QSerialPortPrivate::emittedReadyRead
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate16emittedReadyRead(
+    QSerialPortPrivate *self,
+    bool value) {
+  self->emittedReadyRead = value;
+}
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  reads the data member int QSerialPortPrivate::descriptor
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSerialPortPrivate10descriptor(QSerialPortPrivate *self) {
+  return self->descriptor;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  writes the data member int QSerialPortPrivate::descriptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate10descriptor(
+    QSerialPortPrivate *self,
+    int value) {
+  self->descriptor = value;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  reads the data member QSocketNotifier * QSerialPortPrivate::readNotifier
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_get_18QSerialPortPrivate12readNotifier(
+    QSerialPortPrivate *self) {
+  return self->readNotifier;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  writes the data member QSocketNotifier * QSerialPortPrivate::readNotifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate12readNotifier(
+    QSerialPortPrivate *self,
+    QSocketNotifier *value) {
+  self->readNotifier = value;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  reads the data member QSocketNotifier * QSerialPortPrivate::writeNotifier
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_get_18QSerialPortPrivate13writeNotifier(
+    QSerialPortPrivate *self) {
+  return self->writeNotifier;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  writes the data member QSocketNotifier *
+//      QSerialPortPrivate::writeNotifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate13writeNotifier(
+    QSerialPortPrivate *self,
+    QSocketNotifier *value) {
+  self->writeNotifier = value;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  reads the data member QSocketNotifier *
+//      QSerialPortPrivate::exceptionNotifier
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_get_18QSerialPortPrivate17exceptionNotifier(
+    QSerialPortPrivate *self) {
+  return self->exceptionNotifier;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  writes the data member QSocketNotifier *
+//      QSerialPortPrivate::exceptionNotifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate17exceptionNotifier(
+    QSerialPortPrivate *self,
+    QSocketNotifier *value) {
+  self->exceptionNotifier = value;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  reads the data member bool QSerialPortPrivate::readPortNotifierCalled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSerialPortPrivate22readPortNotifierCalled(
+    QSerialPortPrivate *self) {
+  return self->readPortNotifierCalled;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  writes the data member bool QSerialPortPrivate::readPortNotifierCalled
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate22readPortNotifierCalled(
+    QSerialPortPrivate *self,
+    bool value) {
+  self->readPortNotifierCalled = value;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  reads the data member bool QSerialPortPrivate::readPortNotifierState
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSerialPortPrivate21readPortNotifierState(
+    QSerialPortPrivate *self) {
+  return self->readPortNotifierState;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  writes the data member bool QSerialPortPrivate::readPortNotifierState
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate21readPortNotifierState(
+    QSerialPortPrivate *self,
+    bool value) {
+  self->readPortNotifierState = value;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  reads the data member bool QSerialPortPrivate::readPortNotifierStateSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSerialPortPrivate24readPortNotifierStateSet(
+    QSerialPortPrivate *self) {
+  return self->readPortNotifierStateSet;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  writes the data member bool QSerialPortPrivate::readPortNotifierStateSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate24readPortNotifierStateSet(
+    QSerialPortPrivate *self,
+    bool value) {
+  self->readPortNotifierStateSet = value;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  reads the data member bool QSerialPortPrivate::emittedBytesWritten
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSerialPortPrivate19emittedBytesWritten(
+    QSerialPortPrivate *self) {
+  return self->emittedBytesWritten;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  writes the data member bool QSerialPortPrivate::emittedBytesWritten
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate19emittedBytesWritten(
+    QSerialPortPrivate *self,
+    bool value) {
+  self->emittedBytesWritten = value;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  reads the data member qint64 QSerialPortPrivate::pendingBytesWritten
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_18QSerialPortPrivate19pendingBytesWritten(
+    QSerialPortPrivate *self) {
+  return self->pendingBytesWritten;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  writes the data member qint64 QSerialPortPrivate::pendingBytesWritten
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate19pendingBytesWritten(
+    QSerialPortPrivate *self,
+    qint64 value) {
+  self->pendingBytesWritten = value;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  reads the data member bool QSerialPortPrivate::writeSequenceStarted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSerialPortPrivate20writeSequenceStarted(
+    QSerialPortPrivate *self) {
+  return self->writeSequenceStarted;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  writes the data member bool QSerialPortPrivate::writeSequenceStarted
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate20writeSequenceStarted(
+    QSerialPortPrivate *self,
+    bool value) {
+  self->writeSequenceStarted = value;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  reads the data member bool QSerialPortPrivate::gotException
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSerialPortPrivate12gotException(
+    QSerialPortPrivate *self) {
+  return self->gotException;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  writes the data member bool QSerialPortPrivate::gotException
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSerialPortPrivate12gotException(
+    QSerialPortPrivate *self,
+    bool value) {
+  self->gotException = value;
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))

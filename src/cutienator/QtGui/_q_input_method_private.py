@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QInputMethodPrivate(QObjectPrivate):
   Every function of Qt's QInputMethodPrivate that has a ritual and that
   Python can call so far, 4 names in all: 'q_func', 'platformInputContext',
   'get', 'objectAcceptsInputMethod'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QInputMethodPrivate that Python
+  can read are attributes, 3 in all: 'inputItemTransform', 'inputRectangle',
+  'testContext'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -156,12 +160,65 @@ class QInputMethodPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QInputMethodPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  inputItemTransform = Field()
+  inputRectangle = Field()
+  testContext = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @inputItemTransform.GET
+  def _getInputItemTransform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform
+    QInputMethodPrivate::inputItemTransform' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QInputMethodPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTransform
+    #      QInputMethodPrivate::inputItemTransform
+    address = self.uglySide.call(
+        'ritual_get_19QInputMethodPrivate18inputItemTransform',
+    )
+    from . import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @inputRectangle.GET
+  def _getInputRectangle(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QInputMethodPrivate::inputRectangle' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QInputMethodPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF QInputMethodPrivate::inputRectangle
+    address = self.uglySide.call(
+        'ritual_get_19QInputMethodPrivate14inputRectangle',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @testContext.GET
+  def _getTestContext(self) -> Optional[QPlatformInputContext]:
+    """
+    Reads Qt's data member 'QPlatformInputContext *
+    QInputMethodPrivate::testContext'.
+    """
+    #  reads the data member QPlatformInputContext *
+    #      QInputMethodPrivate::testContext
+    address = self.uglySide.call(
+        'ritual_get_19QInputMethodPrivate11testContext',
+    )
+    from . import QPlatformInputContext
+    return QPlatformInputContext._cuteAt(address)
 
   def platformInputContext(self) -> Optional[QPlatformInputContext]:
     """
@@ -189,6 +246,56 @@ class QInputMethodPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @inputItemTransform.SET
+  def _setInputItemTransform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform
+    QInputMethodPrivate::inputItemTransform'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('inputItemTransform', value, QTransform)
+    #  writes the data member QTransform
+    #      QInputMethodPrivate::inputItemTransform
+    self.uglySide.call(
+        'ritual_set_19QInputMethodPrivate18inputItemTransform',
+        self._valueOf(value),
+    )
+
+  @inputRectangle.SET
+  def _setInputRectangle(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QInputMethodPrivate::inputRectangle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('inputRectangle', value, QRectF)
+    #  writes the data member QRectF QInputMethodPrivate::inputRectangle
+    self.uglySide.call(
+        'ritual_set_19QInputMethodPrivate14inputRectangle',
+        self._valueOf(value),
+    )
+
+  @testContext.SET
+  def _setTestContext(self, value: QPlatformInputContext) -> None:
+    """
+    Writes Qt's data member 'QPlatformInputContext *
+    QInputMethodPrivate::testContext'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPlatformInputContext
+    if not isinstance(value, (QPlatformInputContext, NoneType)):
+      raise TypeException(
+          'testContext', value, QPlatformInputContext, NoneType)
+    #  writes the data member QPlatformInputContext *
+    #      QInputMethodPrivate::testContext
+    self.uglySide.call(
+        'ritual_set_19QInputMethodPrivate11testContext',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

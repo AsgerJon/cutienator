@@ -239,3 +239,127 @@ void ritual_drop_qdesigner_internal_PromotionTaskMenu__qdesigner_internal_Promot
     qdesigner_internal::PromotionTaskMenu::PromotionSelectionList *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qaction.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member Mode qdesigner_internal::PromotionTaskMenu::m_mode
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PromotionTaskMenu::Mode ritual_get_18qdesigner_internal17PromotionTaskMenu6m_mode(
+    qdesigner_internal::PromotionTaskMenu *self) {
+  return self->m_mode;
+}
+
+//  writes the data member Mode qdesigner_internal::PromotionTaskMenu::m_mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17PromotionTaskMenu6m_mode(
+    qdesigner_internal::PromotionTaskMenu *self,
+    qdesigner_internal::PromotionTaskMenu::Mode value) {
+  self->m_mode = value;
+}
+
+//  reads the data member QList<QAction *>
+//      qdesigner_internal::PromotionTaskMenu::m_promotionActions
+extern "C" Q_DECL_EXPORT
+QList<QAction *> *ritual_get_18qdesigner_internal17PromotionTaskMenu18m_promotionActions(
+    qdesigner_internal::PromotionTaskMenu *self) {
+  return &self->m_promotionActions;
+}
+
+//  writes the data member QList<QAction *>
+//      qdesigner_internal::PromotionTaskMenu::m_promotionActions
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17PromotionTaskMenu18m_promotionActions(
+    qdesigner_internal::PromotionTaskMenu *self,
+    const QList<QAction *> *value) {
+  self->m_promotionActions = *value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::PromotionTaskMenu::m_globalEditAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal17PromotionTaskMenu18m_globalEditAction(
+    qdesigner_internal::PromotionTaskMenu *self) {
+  return self->m_globalEditAction;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::PromotionTaskMenu::m_globalEditAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17PromotionTaskMenu18m_globalEditAction(
+    qdesigner_internal::PromotionTaskMenu *self,
+    QAction *value) {
+  self->m_globalEditAction = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::PromotionTaskMenu::m_EditPromoteToAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal17PromotionTaskMenu21m_EditPromoteToAction(
+    qdesigner_internal::PromotionTaskMenu *self) {
+  return self->m_EditPromoteToAction;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::PromotionTaskMenu::m_EditPromoteToAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17PromotionTaskMenu21m_EditPromoteToAction(
+    qdesigner_internal::PromotionTaskMenu *self,
+    QAction *value) {
+  self->m_EditPromoteToAction = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::PromotionTaskMenu::m_EditSignalsSlotsAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal17PromotionTaskMenu24m_EditSignalsSlotsAction(
+    qdesigner_internal::PromotionTaskMenu *self) {
+  return self->m_EditSignalsSlotsAction;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::PromotionTaskMenu::m_EditSignalsSlotsAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17PromotionTaskMenu24m_EditSignalsSlotsAction(
+    qdesigner_internal::PromotionTaskMenu *self,
+    QAction *value) {
+  self->m_EditSignalsSlotsAction = value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::PromotionTaskMenu::m_promoteLabel
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal17PromotionTaskMenu14m_promoteLabel(
+    qdesigner_internal::PromotionTaskMenu *self) {
+  return new QString(self->m_promoteLabel);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::PromotionTaskMenu::m_promoteLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17PromotionTaskMenu14m_promoteLabel(
+    qdesigner_internal::PromotionTaskMenu *self,
+    const QString *value) {
+  self->m_promoteLabel = *value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::PromotionTaskMenu::m_demoteLabel
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal17PromotionTaskMenu13m_demoteLabel(
+    qdesigner_internal::PromotionTaskMenu *self) {
+  return new QString(self->m_demoteLabel);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::PromotionTaskMenu::m_demoteLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17PromotionTaskMenu13m_demoteLabel(
+    qdesigner_internal::PromotionTaskMenu *self,
+    const QString *value) {
+  self->m_demoteLabel = *value;
+}

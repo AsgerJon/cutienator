@@ -15,6 +15,14 @@
     "ritual_ZN21QTemporaryFilePrivate19defaultTemplateNameEv": ["text"],
     "ritual_take_QTemporaryFilePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_21QTemporaryFilePrivate10autoRemove": ["bool", "address"],
+    "ritual_set_21QTemporaryFilePrivate10autoRemove": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QTemporaryFilePrivate12templateName": ["text", "address"],
+    "ritual_set_21QTemporaryFilePrivate12templateName": [
+      "nothing", "address", "text"
     ]
   }
 }

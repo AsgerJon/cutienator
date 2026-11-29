@@ -18,6 +18,12 @@
     ],
     "ritual_take_QSGSoftwarePixmapRenderer": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_25QSGSoftwarePixmapRenderer16m_projectionRect": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGSoftwarePixmapRenderer16m_projectionRect": [
+      "nothing", "address", "address"
     ]
   }
 }

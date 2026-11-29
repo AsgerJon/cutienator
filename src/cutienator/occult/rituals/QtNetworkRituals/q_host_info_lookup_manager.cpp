@@ -316,3 +316,98 @@ bool ritual_ZN22QHostInfoLookupManager10wasAbortedEi(
     int id) {
   return self->wasAborted(id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(thread)
+//  reads the data member QList<QHostInfoRunnable *>
+//      QHostInfoLookupManager::currentLookups
+extern "C" Q_DECL_EXPORT
+QList<QHostInfoRunnable *> *ritual_get_22QHostInfoLookupManager14currentLookups(
+    QHostInfoLookupManager *self) {
+  return &self->currentLookups;
+}
+#endif  // QT_CONFIG(thread)
+
+#if QT_CONFIG(thread)
+//  writes the data member QList<QHostInfoRunnable *>
+//      QHostInfoLookupManager::currentLookups
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHostInfoLookupManager14currentLookups(
+    QHostInfoLookupManager *self,
+    const QList<QHostInfoRunnable *> *value) {
+  self->currentLookups = *value;
+}
+#endif  // QT_CONFIG(thread)
+
+#if QT_CONFIG(thread)
+//  reads the data member QList<QHostInfoRunnable *>
+//      QHostInfoLookupManager::postponedLookups
+extern "C" Q_DECL_EXPORT
+QList<QHostInfoRunnable *> *ritual_get_22QHostInfoLookupManager16postponedLookups(
+    QHostInfoLookupManager *self) {
+  return &self->postponedLookups;
+}
+#endif  // QT_CONFIG(thread)
+
+#if QT_CONFIG(thread)
+//  writes the data member QList<QHostInfoRunnable *>
+//      QHostInfoLookupManager::postponedLookups
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHostInfoLookupManager16postponedLookups(
+    QHostInfoLookupManager *self,
+    const QList<QHostInfoRunnable *> *value) {
+  self->postponedLookups = *value;
+}
+#endif  // QT_CONFIG(thread)
+
+//  reads the data member QList<QHostInfoRunnable *>
+//      QHostInfoLookupManager::finishedLookups
+extern "C" Q_DECL_EXPORT
+QList<QHostInfoRunnable *> *ritual_get_22QHostInfoLookupManager15finishedLookups(
+    QHostInfoLookupManager *self) {
+  return &self->finishedLookups;
+}
+
+//  writes the data member QList<QHostInfoRunnable *>
+//      QHostInfoLookupManager::finishedLookups
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHostInfoLookupManager15finishedLookups(
+    QHostInfoLookupManager *self,
+    const QList<QHostInfoRunnable *> *value) {
+  self->finishedLookups = *value;
+}
+
+//  reads the data member QList<int> QHostInfoLookupManager::abortedLookups
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_22QHostInfoLookupManager14abortedLookups(
+    QHostInfoLookupManager *self) {
+  return &self->abortedLookups;
+}
+
+//  writes the data member QList<int> QHostInfoLookupManager::abortedLookups
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHostInfoLookupManager14abortedLookups(
+    QHostInfoLookupManager *self,
+    const QList<int> *value) {
+  self->abortedLookups = *value;
+}
+
+//  reads the data member bool QHostInfoLookupManager::wasDeleted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QHostInfoLookupManager10wasDeleted(
+    QHostInfoLookupManager *self) {
+  return self->wasDeleted;
+}
+
+//  writes the data member bool QHostInfoLookupManager::wasDeleted
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHostInfoLookupManager10wasDeleted(
+    QHostInfoLookupManager *self,
+    bool value) {
+  self->wasDeleted = value;
+}

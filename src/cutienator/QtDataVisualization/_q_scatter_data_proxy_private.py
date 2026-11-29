@@ -71,6 +71,9 @@ class QScatterDataProxyPrivate(QAbstractDataProxyPrivate):
     destructor: Python never removes a C++ QScatterDataProxyPrivate.
   - Qt's 'void QScatterDataProxyPrivate::resetArray(QScatterDataArray
     *newArray)': names 'QScatterDataArray', which has no cute class yet.
+  - Qt's 'reads the data member QScatterDataArray *
+    QScatterDataProxyPrivate::m_dataArray': gives 'QList<QScatterDataItem>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

@@ -183,3 +183,32 @@ void ritual_ZN5HPack10BitOStream5clearEv(HPack::BitOStream *self) {
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  reads the data member std::vector<uchar> & HPack::BitOStream::buffer
+extern "C" Q_DECL_EXPORT
+std::vector<uchar> *ritual_get_5HPack10BitOStream6buffer(
+    HPack::BitOStream *self) {
+  return &(self->buffer);
+}
+
+//  reads the data member quint64 HPack::BitOStream::bitsSet
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_5HPack10BitOStream7bitsSet(HPack::BitOStream *self) {
+  return self->bitsSet;
+}
+
+//  writes the data member quint64 HPack::BitOStream::bitsSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack10BitOStream7bitsSet(
+    HPack::BitOStream *self,
+    quint64 value) {
+  self->bitsSet = value;
+}
+
+#endif  // QT_CONFIG(http)

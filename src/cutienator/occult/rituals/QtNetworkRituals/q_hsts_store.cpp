@@ -285,3 +285,28 @@ void ritual_ZN10QHstsStore13endHstsGroupsEv(QHstsStore *self) {
 
 #endif  // QT_CONFIG(settings)
 #endif  // QT_CONFIG(settings)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(settings)
+#if QT_CONFIG(settings)
+
+//  reads the data member QList<QHstsPolicy> QHstsStore::observedPolicies
+extern "C" Q_DECL_EXPORT
+QList<QHstsPolicy> *ritual_get_10QHstsStore16observedPolicies(
+    QHstsStore *self) {
+  return &self->observedPolicies;
+}
+
+//  writes the data member QList<QHstsPolicy> QHstsStore::observedPolicies
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QHstsStore16observedPolicies(
+    QHstsStore *self,
+    const QList<QHstsPolicy> *value) {
+  self->observedPolicies = *value;
+}
+
+#endif  // QT_CONFIG(settings)
+#endif  // QT_CONFIG(settings)

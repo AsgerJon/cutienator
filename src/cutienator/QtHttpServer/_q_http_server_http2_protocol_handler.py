@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QHttpServerResponder, QHttpServerStream
@@ -57,7 +59,10 @@ class QHttpServerHttp2ProtocolHandler(QHttpServerStream):
   'writeHeadersAndStatus', 'checkKeepAliveTimeout', 'onStreamCreated',
   'onStreamClosed', 'onStreamHalfClosed', 'sendToStream', 'onDataReceived',
   'getStream'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QHttpServerHttp2ProtocolHandler that Python can read are attributes, 7 in
+  all: 'm_server', 'm_socket', 'm_tcpSocket', 'm_filter', 'm_connection',
+  'm_responderCounter', 'lastActiveTimer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +118,123 @@ class QHttpServerHttp2ProtocolHandler(QHttpServerStream):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpServerHttp2ProtocolHandler, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_server = Field()
+  m_socket = Field()
+  m_tcpSocket = Field()
+  m_filter = Field()
+  m_connection = Field()
+  m_responderCounter = Field()
+  lastActiveTimer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_server.GET
+  def _getM_server(self) -> Optional[QAbstractHttpServer]:
+    """
+    Reads Qt's data member 'QAbstractHttpServer *
+    QHttpServerHttp2ProtocolHandler::m_server'.
+    """
+    #  reads the data member QAbstractHttpServer *
+    #      QHttpServerHttp2ProtocolHandler::m_server
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp2ProtocolHandler8m_server',
+    )
+    from . import QAbstractHttpServer
+    return QAbstractHttpServer._cuteAt(address)
+
+  @m_socket.GET
+  def _getM_socket(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice *
+    QHttpServerHttp2ProtocolHandler::m_socket'.
+    """
+    #  reads the data member QIODevice *
+    #      QHttpServerHttp2ProtocolHandler::m_socket
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp2ProtocolHandler8m_socket',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @m_tcpSocket.GET
+  def _getM_tcpSocket(self) -> Optional[QTcpSocket]:
+    """
+    Reads Qt's data member 'QTcpSocket *
+    QHttpServerHttp2ProtocolHandler::m_tcpSocket'.
+    """
+    #  reads the data member QTcpSocket *
+    #      QHttpServerHttp2ProtocolHandler::m_tcpSocket
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp2ProtocolHandler11m_tcpSocket',
+    )
+    from ..QtNetwork import QTcpSocket
+    return QTcpSocket._cuteAt(address)
+
+  @m_filter.GET
+  def _getM_filter(self) -> Optional[QHttpServerRequestFilter]:
+    """
+    Reads Qt's data member 'QHttpServerRequestFilter *
+    QHttpServerHttp2ProtocolHandler::m_filter'.
+    """
+    #  reads the data member QHttpServerRequestFilter *
+    #      QHttpServerHttp2ProtocolHandler::m_filter
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp2ProtocolHandler8m_filter',
+    )
+    from . import QHttpServerRequestFilter
+    return QHttpServerRequestFilter._cuteAt(address)
+
+  @m_connection.GET
+  def _getM_connection(self) -> Optional[QHttp2Connection]:
+    """
+    Reads Qt's data member 'QHttp2Connection *
+    QHttpServerHttp2ProtocolHandler::m_connection'.
+    """
+    #  reads the data member QHttp2Connection *
+    #      QHttpServerHttp2ProtocolHandler::m_connection
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp2ProtocolHandler12m_connection',
+    )
+    from ..QtNetwork import QHttp2Connection
+    return QHttp2Connection._cuteAt(address)
+
+  @m_responderCounter.GET
+  def _getM_responderCounter(self) -> int:
+    """
+    Reads Qt's data member 'qint32
+    QHttpServerHttp2ProtocolHandler::m_responderCounter'.
+    """
+    #  reads the data member qint32
+    #      QHttpServerHttp2ProtocolHandler::m_responderCounter
+    return self.uglySide.call(
+        'ritual_get_31QHttpServerHttp2ProtocolHandler18m_responderCounter',
+    )
+
+  @lastActiveTimer.GET
+  def _getLastActiveTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer
+    QHttpServerHttp2ProtocolHandler::lastActiveTimer' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QHttpServerHttp2ProtocolHandler. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QElapsedTimer
+    #      QHttpServerHttp2ProtocolHandler::lastActiveTimer
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp2ProtocolHandler15lastActiveTimer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -175,6 +291,125 @@ class QHttpServerHttp2ProtocolHandler(QHttpServerStream):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_server.SET
+  def _setM_server(self, value: QAbstractHttpServer) -> None:
+    """
+    Writes Qt's data member 'QAbstractHttpServer *
+    QHttpServerHttp2ProtocolHandler::m_server'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QAbstractHttpServer
+    if not isinstance(value, (QAbstractHttpServer, NoneType)):
+      raise TypeException('m_server', value, QAbstractHttpServer, NoneType)
+    #  writes the data member QAbstractHttpServer *
+    #      QHttpServerHttp2ProtocolHandler::m_server
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp2ProtocolHandler8m_server',
+        self._addressOf(value),
+    )
+
+  @m_socket.SET
+  def _setM_socket(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice *
+    QHttpServerHttp2ProtocolHandler::m_socket'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('m_socket', value, QIODevice, NoneType)
+    #  writes the data member QIODevice *
+    #      QHttpServerHttp2ProtocolHandler::m_socket
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp2ProtocolHandler8m_socket',
+        self._addressOf(value),
+    )
+
+  @m_tcpSocket.SET
+  def _setM_tcpSocket(self, value: QTcpSocket) -> None:
+    """
+    Writes Qt's data member 'QTcpSocket *
+    QHttpServerHttp2ProtocolHandler::m_tcpSocket'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QTcpSocket
+    if not isinstance(value, (QTcpSocket, NoneType)):
+      raise TypeException('m_tcpSocket', value, QTcpSocket, NoneType)
+    #  writes the data member QTcpSocket *
+    #      QHttpServerHttp2ProtocolHandler::m_tcpSocket
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp2ProtocolHandler11m_tcpSocket',
+        self._addressOf(value),
+    )
+
+  @m_filter.SET
+  def _setM_filter(self, value: QHttpServerRequestFilter) -> None:
+    """
+    Writes Qt's data member 'QHttpServerRequestFilter *
+    QHttpServerHttp2ProtocolHandler::m_filter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QHttpServerRequestFilter
+    if not isinstance(value, (QHttpServerRequestFilter, NoneType)):
+      raise TypeException(
+          'm_filter', value, QHttpServerRequestFilter, NoneType)
+    #  writes the data member QHttpServerRequestFilter *
+    #      QHttpServerHttp2ProtocolHandler::m_filter
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp2ProtocolHandler8m_filter',
+        self._addressOf(value),
+    )
+
+  @m_connection.SET
+  def _setM_connection(self, value: QHttp2Connection) -> None:
+    """
+    Writes Qt's data member 'QHttp2Connection *
+    QHttpServerHttp2ProtocolHandler::m_connection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QHttp2Connection
+    if not isinstance(value, (QHttp2Connection, NoneType)):
+      raise TypeException('m_connection', value, QHttp2Connection, NoneType)
+    #  writes the data member QHttp2Connection *
+    #      QHttpServerHttp2ProtocolHandler::m_connection
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp2ProtocolHandler12m_connection',
+        self._addressOf(value),
+    )
+
+  @m_responderCounter.SET
+  def _setM_responderCounter(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32
+    QHttpServerHttp2ProtocolHandler::m_responderCounter'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_responderCounter', value, int)
+    #  writes the data member qint32
+    #      QHttpServerHttp2ProtocolHandler::m_responderCounter
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp2ProtocolHandler18m_responderCounter',
+        value,
+    )
+
+  @lastActiveTimer.SET
+  def _setLastActiveTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QHttpServerHttp2ProtocolHandler::lastActiveTimer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('lastActiveTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer
+    #      QHttpServerHttp2ProtocolHandler::lastActiveTimer
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp2ProtocolHandler15lastActiveTimer',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

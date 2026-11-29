@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,6 +42,9 @@ class ContinueStatement(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::ContinueStatement that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::ContinueStatement that Python can
+  read are attributes, 4 in all: 'label', 'continueToken', 'identifierToken',
+  'semicolonToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,12 +98,81 @@ class ContinueStatement(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ContinueStatement, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  label = Field()
+  continueToken = Field()
+  identifierToken = Field()
+  semicolonToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @label.GET
+  def _getLabel(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    QQmlJS::AST::ContinueStatement::label'.
+    """
+    #  reads the data member QStringView
+    #      QQmlJS::AST::ContinueStatement::label
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17ContinueStatement5label',
+    )
+
+  @continueToken.GET
+  def _getContinueToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ContinueStatement::continueToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::ContinueStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ContinueStatement::continueToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17ContinueStatement13continueToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @identifierToken.GET
+  def _getIdentifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ContinueStatement::identifierToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::ContinueStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ContinueStatement::identifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17ContinueStatement15identifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @semicolonToken.GET
+  def _getSemicolonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ContinueStatement::semicolonToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::ContinueStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ContinueStatement::semicolonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17ContinueStatement14semicolonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -154,6 +228,69 @@ class ContinueStatement(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @label.SET
+  def _setLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QQmlJS::AST::ContinueStatement::label'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('label', value, str)
+    #  writes the data member QStringView
+    #      QQmlJS::AST::ContinueStatement::label
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17ContinueStatement5label', value,
+    )
+
+  @continueToken.SET
+  def _setContinueToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ContinueStatement::continueToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('continueToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ContinueStatement::continueToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17ContinueStatement13continueToken',
+        self._valueOf(value),
+    )
+
+  @identifierToken.SET
+  def _setIdentifierToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ContinueStatement::identifierToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('identifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ContinueStatement::identifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17ContinueStatement15identifierToken',
+        self._valueOf(value),
+    )
+
+  @semicolonToken.SET
+  def _setSemicolonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ContinueStatement::semicolonToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('semicolonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ContinueStatement::semicolonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17ContinueStatement14semicolonToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

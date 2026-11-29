@@ -76,6 +76,30 @@
     ],
     "ritual_own_ZN9QtWayland22XdgToplevelIntegration11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_9QtWayland22XdgToplevelIntegration6m_item": [
+      "address", "address"
+    ],
+    "ritual_set_9QtWayland22XdgToplevelIntegration6m_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtWayland22XdgToplevelIntegration12m_xdgSurface": [
+      "address", "address"
+    ],
+    "ritual_set_9QtWayland22XdgToplevelIntegration12m_xdgSurface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtWayland22XdgToplevelIntegration10m_toplevel": [
+      "address", "address"
+    ],
+    "ritual_set_9QtWayland22XdgToplevelIntegration10m_toplevel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtWayland22XdgToplevelIntegration12grabberState": [
+      "int", "address"
+    ],
+    "ritual_set_9QtWayland22XdgToplevelIntegration12grabberState": [
+      "nothing", "address", "int"
     ]
   }
 }

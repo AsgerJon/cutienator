@@ -9,14 +9,23 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QDBusError
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from . import QDBusConnection, QDBusMessage
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDBusContext(CuteMixin, metaclass=MetaCute):
@@ -34,7 +43,9 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QDBusContext that has a ritual and that Python can
   call so far, 6 names in all: 'calledFromDBus', 'connection', 'message',
   'isDelayedReply', 'setDelayedReply', 'sendErrorReply'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QDBusContext
+  that Python can read are attributes, 1 in all: 'd_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,12 +88,28 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusContext, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QDBusContextPrivate]:
+    """
+    Reads Qt's data member 'QDBusContextPrivate * QDBusContext::d_ptr'.
+    """
+    #  reads the data member QDBusContextPrivate * QDBusContext::d_ptr
+    address = self._callAs('QDBusContext', 'ritual_get_12QDBusContext5d_ptr')
+    from . import QDBusContextPrivate
+    return QDBusContextPrivate._cuteAt(address)
 
   def calledFromDBus(self) -> bool:
     """
@@ -149,6 +176,21 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d_ptr.SET
+  def _setD_ptr(self, value: QDBusContextPrivate) -> None:
+    """
+    Writes Qt's data member 'QDBusContextPrivate * QDBusContext::d_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDBusContextPrivate
+    if not isinstance(value, (QDBusContextPrivate, NoneType)):
+      raise TypeException('d_ptr', value, QDBusContextPrivate, NoneType)
+    #  writes the data member QDBusContextPrivate * QDBusContext::d_ptr
+    self._callAs(
+        'QDBusContext', 'ritual_set_12QDBusContext5d_ptr',
+        self._addressOf(value),
+    )
+
   @overload(bool)
   def setDelayedReply(self, enable: bool) -> None:
     """
@@ -176,6 +218,17 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDBusContext:
+    """
+    Gives a new QDBusContext made by Qt's copy constructor: a C++
+    QDBusContext of its own, which Python owns, holding what this one holds.
+    """
+    return QDBusContext(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusContext:
+    """As '__copy__': C++ copies a QDBusContext whole."""
+    return QDBusContext(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,6 +244,27 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
     #  QDBusContext::QDBusContext()
     self._noteCreation(QDBusContext, lambda: Rituals.call(
         'ritual_ZN12QDBusContextC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDBusContext) -> None:
+    """
+    Notes what was given, for Qt's 'QDBusContext::QDBusContext(const
+    QDBusContext &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbuscontext.html#QDBusContext
+
+    Parameters
+    ----------
+
+    other : QDBusContext
+      Passed on as a value: Qt reads the C++ QDBusContext, which stays
+      Python's own.
+    """
+    #  QDBusContext::QDBusContext(const QDBusContext &other)
+    self._noteCreation(QDBusContext, lambda: Rituals.call(
+        'ritual_ZN12QDBusContextC1ERKS_',
+        self._valueOf(other, 'QDBusContext'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

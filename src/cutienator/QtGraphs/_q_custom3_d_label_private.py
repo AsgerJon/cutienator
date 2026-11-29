@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,11 @@ class QCustom3DLabelPrivate(QCustom3DItemPrivate):
 
   Every function of Qt's QCustom3DLabelPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'resetDirtyBits'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QCustom3DLabelPrivate that Python can read are attributes, 9 in all:
+  'm_text', 'm_font', 'm_bgrColor', 'm_txtColor', 'm_background',
+  'm_borders', 'm_facingCamera', 'm_customVisuals', 'm_facingCameraDirty';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +96,20 @@ class QCustom3DLabelPrivate(QCustom3DItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCustom3DLabelPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_text = Field()
+  m_font = Field()
+  m_bgrColor = Field()
+  m_txtColor = Field()
+  m_background = Field()
+  m_borders = Field()
+  m_facingCamera = Field()
+  m_customVisuals = Field()
+  m_facingCameraDirty = Field()
 
   #  Virtual Variables
 
@@ -97,9 +117,227 @@ class QCustom3DLabelPrivate(QCustom3DItemPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString QCustom3DLabelPrivate::m_text'.
+    """
+    #  reads the data member QString QCustom3DLabelPrivate::m_text
+    return self.uglySide.call('ritual_get_21QCustom3DLabelPrivate6m_text')
+
+  @m_font.GET
+  def _getM_font(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QCustom3DLabelPrivate::m_font' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCustom3DLabelPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QFont QCustom3DLabelPrivate::m_font
+    address = self.uglySide.call('ritual_get_21QCustom3DLabelPrivate6m_font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_bgrColor.GET
+  def _getM_bgrColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QCustom3DLabelPrivate::m_bgrColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCustom3DLabelPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QCustom3DLabelPrivate::m_bgrColor
+    address = self.uglySide.call(
+        'ritual_get_21QCustom3DLabelPrivate10m_bgrColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_txtColor.GET
+  def _getM_txtColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QCustom3DLabelPrivate::m_txtColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCustom3DLabelPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QCustom3DLabelPrivate::m_txtColor
+    address = self.uglySide.call(
+        'ritual_get_21QCustom3DLabelPrivate10m_txtColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_background.GET
+  def _getM_background(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCustom3DLabelPrivate::m_background'.
+    """
+    #  reads the data member bool QCustom3DLabelPrivate::m_background
+    return self.uglySide.call(
+        'ritual_get_21QCustom3DLabelPrivate12m_background',
+    )
+
+  @m_borders.GET
+  def _getM_borders(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCustom3DLabelPrivate::m_borders'.
+    """
+    #  reads the data member bool QCustom3DLabelPrivate::m_borders
+    return self.uglySide.call('ritual_get_21QCustom3DLabelPrivate9m_borders')
+
+  @m_facingCamera.GET
+  def _getM_facingCamera(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCustom3DLabelPrivate::m_facingCamera'.
+    """
+    #  reads the data member bool QCustom3DLabelPrivate::m_facingCamera
+    return self.uglySide.call(
+        'ritual_get_21QCustom3DLabelPrivate14m_facingCamera',
+    )
+
+  @m_customVisuals.GET
+  def _getM_customVisuals(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCustom3DLabelPrivate::m_customVisuals'.
+    """
+    #  reads the data member bool QCustom3DLabelPrivate::m_customVisuals
+    return self.uglySide.call(
+        'ritual_get_21QCustom3DLabelPrivate15m_customVisuals',
+    )
+
+  @m_facingCameraDirty.GET
+  def _getM_facingCameraDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCustom3DLabelPrivate::m_facingCameraDirty'.
+    """
+    #  reads the data member bool QCustom3DLabelPrivate::m_facingCameraDirty
+    return self.uglySide.call(
+        'ritual_get_21QCustom3DLabelPrivate19m_facingCameraDirty',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCustom3DLabelPrivate::m_text'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString QCustom3DLabelPrivate::m_text
+    self.uglySide.call('ritual_set_21QCustom3DLabelPrivate6m_text', value)
+
+  @m_font.SET
+  def _setM_font(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QCustom3DLabelPrivate::m_font'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_font', value, QFont)
+    #  writes the data member QFont QCustom3DLabelPrivate::m_font
+    self.uglySide.call(
+        'ritual_set_21QCustom3DLabelPrivate6m_font', self._valueOf(value),
+    )
+
+  @m_bgrColor.SET
+  def _setM_bgrColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QCustom3DLabelPrivate::m_bgrColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_bgrColor', value, QColor)
+    #  writes the data member QColor QCustom3DLabelPrivate::m_bgrColor
+    self.uglySide.call(
+        'ritual_set_21QCustom3DLabelPrivate10m_bgrColor',
+        self._valueOf(value),
+    )
+
+  @m_txtColor.SET
+  def _setM_txtColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QCustom3DLabelPrivate::m_txtColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_txtColor', value, QColor)
+    #  writes the data member QColor QCustom3DLabelPrivate::m_txtColor
+    self.uglySide.call(
+        'ritual_set_21QCustom3DLabelPrivate10m_txtColor',
+        self._valueOf(value),
+    )
+
+  @m_background.SET
+  def _setM_background(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCustom3DLabelPrivate::m_background'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_background', value, bool)
+    #  writes the data member bool QCustom3DLabelPrivate::m_background
+    self.uglySide.call(
+        'ritual_set_21QCustom3DLabelPrivate12m_background', value,
+    )
+
+  @m_borders.SET
+  def _setM_borders(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCustom3DLabelPrivate::m_borders'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_borders', value, bool)
+    #  writes the data member bool QCustom3DLabelPrivate::m_borders
+    self.uglySide.call('ritual_set_21QCustom3DLabelPrivate9m_borders', value)
+
+  @m_facingCamera.SET
+  def _setM_facingCamera(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCustom3DLabelPrivate::m_facingCamera'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_facingCamera', value, bool)
+    #  writes the data member bool QCustom3DLabelPrivate::m_facingCamera
+    self.uglySide.call(
+        'ritual_set_21QCustom3DLabelPrivate14m_facingCamera', value,
+    )
+
+  @m_customVisuals.SET
+  def _setM_customVisuals(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCustom3DLabelPrivate::m_customVisuals'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_customVisuals', value, bool)
+    #  writes the data member bool QCustom3DLabelPrivate::m_customVisuals
+    self.uglySide.call(
+        'ritual_set_21QCustom3DLabelPrivate15m_customVisuals', value,
+    )
+
+  @m_facingCameraDirty.SET
+  def _setM_facingCameraDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QCustom3DLabelPrivate::m_facingCameraDirty'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_facingCameraDirty', value, bool)
+    #  writes the data member bool QCustom3DLabelPrivate::m_facingCameraDirty
+    self.uglySide.call(
+        'ritual_set_21QCustom3DLabelPrivate19m_facingCameraDirty', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

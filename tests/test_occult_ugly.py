@@ -111,6 +111,25 @@ class TestOccultUgly(BaseTest):
     self.assertIn(hex(ugly.getAddress()), str(caught.exception))
     self.assertIn(hex(other), str(caught.exception))
 
+  def test_an_inner_address(self) -> None:
+    """The address of an object inside another is set once, as any,
+    and refused as any, but 'Ugly.at' does not find it by it: there the
+    object it lives in stands."""
+    holder = self._ugly()
+    address = holder.getAddress()
+    inner = Ugly()
+    inner.setInnerAddress(address)
+    self.assertEqual(inner.getAddress(), address)
+    self.assertIs(Ugly.at(address), holder)
+    with self.assertRaises(RuntimeError):
+      inner.setInnerAddress(self._address())
+    for wrong in ('0x10', True):
+      with self.subTest(address=wrong):
+        with self.assertRaises(TypeException):
+          Ugly().setInnerAddress(wrong)
+    with self.assertRaises(ValueError):
+      Ugly().setInnerAddress(0)
+
   def test_an_address_of_no_ugly(self) -> None:
     """Looking up an address no 'Ugly' stands for raises, naming it."""
     address = self._address()

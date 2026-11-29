@@ -15,8 +15,11 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,8 +57,13 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QMetaObjectPrivate that has a ritual and that Python
   can call so far, 9 names in all: 'get', 'originalClone',
   'indexOfEnumerator', 'signal', 'signalOffset', 'absoluteSignalCount',
-  'signalIndex', 'memberIndexes', 'firstMethod'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'signalIndex', 'memberIndexes', 'firstMethod'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QMetaObjectPrivate that
+  Python can read are attributes, 14 in all: 'revision', 'className',
+  'classInfoCount', 'classInfoData', 'methodCount', 'methodData',
+  'propertyCount', 'propertyData', 'enumeratorCount', 'enumeratorData',
+  'constructorCount', 'constructorData', 'flags', 'signalCount'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,7 +81,7 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  15 of the 27 functions Qt declares: 7 Qt's library has no name for it, and
+  15 of the 29 functions Qt declares: 7 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 6 leans on
   'QMetaObjectPrivate; 1 the compiler refuses its ritual as it would be
   written here; 1 leans on 'qMetaTypeTypeInternal(QByteArrayView)', which
@@ -430,6 +438,25 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetaObjectPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  revision = Field()
+  className = Field()
+  classInfoCount = Field()
+  classInfoData = Field()
+  methodCount = Field()
+  methodData = Field()
+  propertyCount = Field()
+  propertyData = Field()
+  enumeratorCount = Field()
+  enumeratorData = Field()
+  constructorCount = Field()
+  constructorData = Field()
+  flags = Field()
+  signalCount = Field()
 
   #  Virtual Variables
 
@@ -437,9 +464,307 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @revision.GET
+  def _getRevision(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaObjectPrivate::revision'.
+    """
+    #  reads the data member int QMetaObjectPrivate::revision
+    return self.uglySide.call('ritual_get_18QMetaObjectPrivate8revision')
+
+  @className.GET
+  def _getClassName(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaObjectPrivate::className'.
+    """
+    #  reads the data member int QMetaObjectPrivate::className
+    return self.uglySide.call('ritual_get_18QMetaObjectPrivate9className')
+
+  @classInfoCount.GET
+  def _getClassInfoCount(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaObjectPrivate::classInfoCount'.
+    """
+    #  reads the data member int QMetaObjectPrivate::classInfoCount
+    return self.uglySide.call(
+        'ritual_get_18QMetaObjectPrivate14classInfoCount',
+    )
+
+  @classInfoData.GET
+  def _getClassInfoData(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaObjectPrivate::classInfoData'.
+    """
+    #  reads the data member int QMetaObjectPrivate::classInfoData
+    return self.uglySide.call(
+        'ritual_get_18QMetaObjectPrivate13classInfoData',
+    )
+
+  @methodCount.GET
+  def _getMethodCount(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaObjectPrivate::methodCount'.
+    """
+    #  reads the data member int QMetaObjectPrivate::methodCount
+    return self.uglySide.call('ritual_get_18QMetaObjectPrivate11methodCount')
+
+  @methodData.GET
+  def _getMethodData(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaObjectPrivate::methodData'.
+    """
+    #  reads the data member int QMetaObjectPrivate::methodData
+    return self.uglySide.call('ritual_get_18QMetaObjectPrivate10methodData')
+
+  @propertyCount.GET
+  def _getPropertyCount(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaObjectPrivate::propertyCount'.
+    """
+    #  reads the data member int QMetaObjectPrivate::propertyCount
+    return self.uglySide.call(
+        'ritual_get_18QMetaObjectPrivate13propertyCount',
+    )
+
+  @propertyData.GET
+  def _getPropertyData(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaObjectPrivate::propertyData'.
+    """
+    #  reads the data member int QMetaObjectPrivate::propertyData
+    return self.uglySide.call(
+        'ritual_get_18QMetaObjectPrivate12propertyData',
+    )
+
+  @enumeratorCount.GET
+  def _getEnumeratorCount(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaObjectPrivate::enumeratorCount'.
+    """
+    #  reads the data member int QMetaObjectPrivate::enumeratorCount
+    return self.uglySide.call(
+        'ritual_get_18QMetaObjectPrivate15enumeratorCount',
+    )
+
+  @enumeratorData.GET
+  def _getEnumeratorData(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaObjectPrivate::enumeratorData'.
+    """
+    #  reads the data member int QMetaObjectPrivate::enumeratorData
+    return self.uglySide.call(
+        'ritual_get_18QMetaObjectPrivate14enumeratorData',
+    )
+
+  @constructorCount.GET
+  def _getConstructorCount(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaObjectPrivate::constructorCount'.
+    """
+    #  reads the data member int QMetaObjectPrivate::constructorCount
+    return self.uglySide.call(
+        'ritual_get_18QMetaObjectPrivate16constructorCount',
+    )
+
+  @constructorData.GET
+  def _getConstructorData(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaObjectPrivate::constructorData'.
+    """
+    #  reads the data member int QMetaObjectPrivate::constructorData
+    return self.uglySide.call(
+        'ritual_get_18QMetaObjectPrivate15constructorData',
+    )
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaObjectPrivate::flags'.
+    """
+    #  reads the data member int QMetaObjectPrivate::flags
+    return self.uglySide.call('ritual_get_18QMetaObjectPrivate5flags')
+
+  @signalCount.GET
+  def _getSignalCount(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaObjectPrivate::signalCount'.
+    """
+    #  reads the data member int QMetaObjectPrivate::signalCount
+    return self.uglySide.call('ritual_get_18QMetaObjectPrivate11signalCount')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @revision.SET
+  def _setRevision(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaObjectPrivate::revision'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('revision', value, int)
+    #  writes the data member int QMetaObjectPrivate::revision
+    self.uglySide.call('ritual_set_18QMetaObjectPrivate8revision', value)
+
+  @className.SET
+  def _setClassName(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaObjectPrivate::className'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('className', value, int)
+    #  writes the data member int QMetaObjectPrivate::className
+    self.uglySide.call('ritual_set_18QMetaObjectPrivate9className', value)
+
+  @classInfoCount.SET
+  def _setClassInfoCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaObjectPrivate::classInfoCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('classInfoCount', value, int)
+    #  writes the data member int QMetaObjectPrivate::classInfoCount
+    self.uglySide.call(
+        'ritual_set_18QMetaObjectPrivate14classInfoCount', value,
+    )
+
+  @classInfoData.SET
+  def _setClassInfoData(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaObjectPrivate::classInfoData'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('classInfoData', value, int)
+    #  writes the data member int QMetaObjectPrivate::classInfoData
+    self.uglySide.call(
+        'ritual_set_18QMetaObjectPrivate13classInfoData', value,
+    )
+
+  @methodCount.SET
+  def _setMethodCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaObjectPrivate::methodCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('methodCount', value, int)
+    #  writes the data member int QMetaObjectPrivate::methodCount
+    self.uglySide.call('ritual_set_18QMetaObjectPrivate11methodCount', value)
+
+  @methodData.SET
+  def _setMethodData(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaObjectPrivate::methodData'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('methodData', value, int)
+    #  writes the data member int QMetaObjectPrivate::methodData
+    self.uglySide.call('ritual_set_18QMetaObjectPrivate10methodData', value)
+
+  @propertyCount.SET
+  def _setPropertyCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaObjectPrivate::propertyCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('propertyCount', value, int)
+    #  writes the data member int QMetaObjectPrivate::propertyCount
+    self.uglySide.call(
+        'ritual_set_18QMetaObjectPrivate13propertyCount', value,
+    )
+
+  @propertyData.SET
+  def _setPropertyData(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaObjectPrivate::propertyData'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('propertyData', value, int)
+    #  writes the data member int QMetaObjectPrivate::propertyData
+    self.uglySide.call(
+        'ritual_set_18QMetaObjectPrivate12propertyData', value,
+    )
+
+  @enumeratorCount.SET
+  def _setEnumeratorCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaObjectPrivate::enumeratorCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('enumeratorCount', value, int)
+    #  writes the data member int QMetaObjectPrivate::enumeratorCount
+    self.uglySide.call(
+        'ritual_set_18QMetaObjectPrivate15enumeratorCount', value,
+    )
+
+  @enumeratorData.SET
+  def _setEnumeratorData(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaObjectPrivate::enumeratorData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('enumeratorData', value, int)
+    #  writes the data member int QMetaObjectPrivate::enumeratorData
+    self.uglySide.call(
+        'ritual_set_18QMetaObjectPrivate14enumeratorData', value,
+    )
+
+  @constructorCount.SET
+  def _setConstructorCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaObjectPrivate::constructorCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('constructorCount', value, int)
+    #  writes the data member int QMetaObjectPrivate::constructorCount
+    self.uglySide.call(
+        'ritual_set_18QMetaObjectPrivate16constructorCount', value,
+    )
+
+  @constructorData.SET
+  def _setConstructorData(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaObjectPrivate::constructorData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('constructorData', value, int)
+    #  writes the data member int QMetaObjectPrivate::constructorData
+    self.uglySide.call(
+        'ritual_set_18QMetaObjectPrivate15constructorData', value,
+    )
+
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaObjectPrivate::flags'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member int QMetaObjectPrivate::flags
+    self.uglySide.call('ritual_set_18QMetaObjectPrivate5flags', value)
+
+  @signalCount.SET
+  def _setSignalCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaObjectPrivate::signalCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('signalCount', value, int)
+    #  writes the data member int QMetaObjectPrivate::signalCount
+    self.uglySide.call('ritual_set_18QMetaObjectPrivate11signalCount', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -449,9 +774,59 @@ class QMetaObjectPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMetaObjectPrivate:
+    """
+    Gives a new QMetaObjectPrivate made by Qt's copy constructor: a C++
+    QMetaObjectPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMetaObjectPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QMetaObjectPrivate:
+    """As '__copy__': C++ copies a QMetaObjectPrivate whole."""
+    return QMetaObjectPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMetaObjectPrivate::QMetaObjectPrivate()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobjectprivate.html#QMetaObjectPrivate
+    """
+    #  QMetaObjectPrivate::QMetaObjectPrivate()
+    self._noteCreation(QMetaObjectPrivate, lambda: Rituals.call(
+        'ritual_ZN18QMetaObjectPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMetaObjectPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMetaObjectPrivate::QMetaObjectPrivate(const QMetaObjectPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaobjectprivate.html#QMetaObjectPrivate
+
+    Parameters
+    ----------
+
+    other : QMetaObjectPrivate
+      Passed on as a value: Qt reads the C++ QMetaObjectPrivate, which stays
+      Python's own.
+    """
+    #  QMetaObjectPrivate::QMetaObjectPrivate(const QMetaObjectPrivate
+    #      &other)
+    self._noteCreation(QMetaObjectPrivate, lambda: Rituals.call(
+        'ritual_ZN18QMetaObjectPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

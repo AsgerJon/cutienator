@@ -353,3 +353,150 @@ bool ritual_take_QQuickToolTipAttachedPrivate(
     void *call) {
   return static_cast<CuteQQuickToolTipAttachedPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickToolTipAttachedPrivate::QQuickToolTipAttachedPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickToolTipAttachedPrivate *ritual_ZN28QQuickToolTipAttachedPrivateC1Ev() {
+  return new CuteQQuickToolTipAttachedPrivate();
+}
+
+//  reads the data member bool QQuickToolTipAttachedPrivate::complete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickToolTipAttachedPrivate8complete(
+    QQuickToolTipAttachedPrivate *self) {
+  return self->complete;
+}
+
+//  writes the data member bool QQuickToolTipAttachedPrivate::complete
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickToolTipAttachedPrivate8complete(
+    QQuickToolTipAttachedPrivate *self,
+    bool value) {
+  self->complete = value;
+}
+
+//  reads the data member bool QQuickToolTipAttachedPrivate::explicitVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickToolTipAttachedPrivate15explicitVisible(
+    QQuickToolTipAttachedPrivate *self) {
+  return self->explicitVisible;
+}
+
+//  writes the data member bool QQuickToolTipAttachedPrivate::explicitVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickToolTipAttachedPrivate15explicitVisible(
+    QQuickToolTipAttachedPrivate *self,
+    bool value) {
+  self->explicitVisible = value;
+}
+
+//  reads the data member bool QQuickToolTipAttachedPrivate::pendingShow
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickToolTipAttachedPrivate11pendingShow(
+    QQuickToolTipAttachedPrivate *self) {
+  return self->pendingShow;
+}
+
+//  writes the data member bool QQuickToolTipAttachedPrivate::pendingShow
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickToolTipAttachedPrivate11pendingShow(
+    QQuickToolTipAttachedPrivate *self,
+    bool value) {
+  self->pendingShow = value;
+}
+
+//  reads the data member bool QQuickToolTipAttachedPrivate::explicitDelay
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickToolTipAttachedPrivate13explicitDelay(
+    QQuickToolTipAttachedPrivate *self) {
+  return self->explicitDelay;
+}
+
+//  writes the data member bool QQuickToolTipAttachedPrivate::explicitDelay
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickToolTipAttachedPrivate13explicitDelay(
+    QQuickToolTipAttachedPrivate *self,
+    bool value) {
+  self->explicitDelay = value;
+}
+
+//  reads the data member bool QQuickToolTipAttachedPrivate::explicitTimeout
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickToolTipAttachedPrivate15explicitTimeout(
+    QQuickToolTipAttachedPrivate *self) {
+  return self->explicitTimeout;
+}
+
+//  writes the data member bool QQuickToolTipAttachedPrivate::explicitTimeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickToolTipAttachedPrivate15explicitTimeout(
+    QQuickToolTipAttachedPrivate *self,
+    bool value) {
+  self->explicitTimeout = value;
+}
+
+//  reads the data member int QQuickToolTipAttachedPrivate::delay
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickToolTipAttachedPrivate5delay(
+    QQuickToolTipAttachedPrivate *self) {
+  return self->delay;
+}
+
+//  writes the data member int QQuickToolTipAttachedPrivate::delay
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickToolTipAttachedPrivate5delay(
+    QQuickToolTipAttachedPrivate *self,
+    int value) {
+  self->delay = value;
+}
+
+//  reads the data member int QQuickToolTipAttachedPrivate::timeout
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickToolTipAttachedPrivate7timeout(
+    QQuickToolTipAttachedPrivate *self) {
+  return self->timeout;
+}
+
+//  writes the data member int QQuickToolTipAttachedPrivate::timeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickToolTipAttachedPrivate7timeout(
+    QQuickToolTipAttachedPrivate *self,
+    int value) {
+  self->timeout = value;
+}
+
+//  reads the data member QString QQuickToolTipAttachedPrivate::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QQuickToolTipAttachedPrivate4text(
+    QQuickToolTipAttachedPrivate *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QQuickToolTipAttachedPrivate::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickToolTipAttachedPrivate4text(
+    QQuickToolTipAttachedPrivate *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QQuickToolTip::Policy
+//      QQuickToolTipAttachedPrivate::policy
+extern "C" Q_DECL_EXPORT
+QQuickToolTip::Policy ritual_get_28QQuickToolTipAttachedPrivate6policy(
+    QQuickToolTipAttachedPrivate *self) {
+  return self->policy;
+}
+
+//  writes the data member QQuickToolTip::Policy
+//      QQuickToolTipAttachedPrivate::policy
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickToolTipAttachedPrivate6policy(
+    QQuickToolTipAttachedPrivate *self,
+    QQuickToolTip::Policy value) {
+  self->policy = value;
+}

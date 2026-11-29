@@ -22,6 +22,11 @@
     "ritual_own_ZNK18QSvgTransformStyle4typeEv": [
       "unsigned char", "address"
     ],
-    "ritual_own_ZNK18QSvgTransformStyle9isDefaultEv": ["bool", "address"]
+    "ritual_own_ZNK18QSvgTransformStyle9isDefaultEv": ["bool", "address"],
+    "ritual_ZN18QSvgTransformStyleC1ERKS_": ["address", "address"],
+    "ritual_get_18QSvgTransformStyle11m_transform": ["address", "address"],
+    "ritual_set_18QSvgTransformStyle11m_transform": [
+      "nothing", "address", "address"
+    ]
   }
 }

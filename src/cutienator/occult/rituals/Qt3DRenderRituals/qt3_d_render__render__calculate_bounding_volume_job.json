@@ -37,6 +37,24 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render26CalculateBoundingVolumeJob7processERKN8Qt3DCore27BoundingVolumeComputeResultEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render26CalculateBoundingVolumeJob9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render26CalculateBoundingVolumeJob9m_manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render26CalculateBoundingVolumeJob6m_node": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render26CalculateBoundingVolumeJob6m_node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render26CalculateBoundingVolumeJob21m_frontEndNodeManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render26CalculateBoundingVolumeJob21m_frontEndNodeManager": [
+      "nothing", "address", "address"
     ]
   }
 }

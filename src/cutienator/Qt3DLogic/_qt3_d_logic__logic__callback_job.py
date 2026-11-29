@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class CallbackJob(Qt3DCore.QAspectJob):
   Every function of Qt's Qt3DLogic::Logic::CallbackJob that has a ritual and
   that Python can call so far, 4 names in all: 'setManager', 'run',
   'isRequired', 'postFrame'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DLogic::Logic::CallbackJob that
+  Python can read are attributes, 1 in all: 'm_logicManager'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -77,6 +81,12 @@ class CallbackJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DLogic::Logic::CallbackJob, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_logicManager = Field()
 
   #  Virtual Variables
 
@@ -84,9 +94,39 @@ class CallbackJob(Qt3DCore.QAspectJob):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_logicManager.GET
+  def _getM_logicManager(self) -> Optional[Qt3DLogic.Logic.Manager]:
+    """
+    Reads Qt's data member 'Qt3DLogic::Logic::Manager *
+    Qt3DLogic::Logic::CallbackJob::m_logicManager'.
+    """
+    #  reads the data member Manager *
+    #      Qt3DLogic::Logic::CallbackJob::m_logicManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DLogic5Logic11CallbackJob14m_logicManager',
+    )
+    return Qt3DLogic.Logic.Manager._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_logicManager.SET
+  def _setM_logicManager(self, value: Qt3DLogic.Logic.Manager) -> None:
+    """
+    Writes Qt's data member 'Qt3DLogic::Logic::Manager *
+    Qt3DLogic::Logic::CallbackJob::m_logicManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DLogic.Logic.Manager, NoneType)):
+      raise TypeException(
+          'm_logicManager', value, Qt3DLogic.Logic.Manager, NoneType)
+    #  writes the data member Manager *
+    #      Qt3DLogic::Logic::CallbackJob::m_logicManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DLogic5Logic11CallbackJob14m_logicManager',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DLogic.Logic.Manager'])
   @overload(NoneType)

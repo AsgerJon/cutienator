@@ -102,3 +102,76 @@ void ritual_ZN18qdesigner_internal8ItemDataD1Ev(
     qdesigner_internal::ItemData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  qdesigner_internal::ItemData::ItemData(const qdesigner_internal::ItemData
+//      &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ItemData *ritual_ZN18qdesigner_internal8ItemDataC1ERKS0_(
+    const qdesigner_internal::ItemData *other) {
+  return new qdesigner_internal::ItemData(*other);
+}
+
+//  reads the data member QHash<int, QVariant>
+//      qdesigner_internal::ItemData::m_properties
+extern "C" Q_DECL_EXPORT
+QHash<int, QVariant> *ritual_get_18qdesigner_internal8ItemData12m_properties(
+    qdesigner_internal::ItemData *self) {
+  return &self->m_properties;
+}
+
+//  writes the data member QHash<int, QVariant>
+//      qdesigner_internal::ItemData::m_properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal8ItemData12m_properties(
+    qdesigner_internal::ItemData *self,
+    const QHash<int, QVariant> *value) {
+  self->m_properties = *value;
+}
+
+//  QList<qdesigner_internal::ItemData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<qdesigner_internal::ItemData> *ritual_list_make_qdesigner_internal__ItemData() {
+  return new QList<qdesigner_internal::ItemData>();
+}
+
+//  void QList<qdesigner_internal::ItemData>::append(const
+//      qdesigner_internal::ItemData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_qdesigner_internal__ItemData(
+    QList<qdesigner_internal::ItemData> *self,
+    const qdesigner_internal::ItemData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<qdesigner_internal::ItemData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_qdesigner_internal__ItemData(
+    const QList<qdesigner_internal::ItemData> *self) {
+  return self->size();
+}
+
+//  const qdesigner_internal::ItemData
+//      &QList<qdesigner_internal::ItemData>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ItemData *ritual_list_at_qdesigner_internal__ItemData(
+    const QList<qdesigner_internal::ItemData> *self,
+    long long index) {
+  return new qdesigner_internal::ItemData(self->at(index));
+}
+
+//  QList<qdesigner_internal::ItemData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_qdesigner_internal__ItemData(
+    QList<qdesigner_internal::ItemData> *self) {
+  delete self;
+}

@@ -37,6 +37,20 @@
     "ritual_own_ZN14QQuick3DItem2D17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],
-    "ritual_own_ZN14QQuick3DItem2D12markAllDirtyEv": ["nothing", "address"]
+    "ritual_own_ZN14QQuick3DItem2D12markAllDirtyEv": ["nothing", "address"],
+    "ritual_get_14QQuick3DItem2D13m_sourceItems": ["address", "address"],
+    "ritual_set_14QQuick3DItem2D13m_sourceItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DItem2D8m_window": ["address", "address"],
+    "ritual_set_14QQuick3DItem2D8m_window": ["nothing", "address", "address"],
+    "ritual_get_14QQuick3DItem2D13m_contentItem": ["address", "address"],
+    "ritual_set_14QQuick3DItem2D13m_contentItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DItem2D14m_pickingDirty": ["bool", "address"],
+    "ritual_set_14QQuick3DItem2D14m_pickingDirty": [
+      "nothing", "address", "bool"
+    ]
   }
 }

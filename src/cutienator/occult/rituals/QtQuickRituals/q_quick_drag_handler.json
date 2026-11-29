@@ -67,6 +67,28 @@
     ],
     "ritual_own_ZN17QQuickDragHandler15onActiveChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_17QQuickDragHandler16m_pressTargetPos": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickDragHandler16m_pressTargetPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickDragHandler10m_snapMode": ["int", "address"],
+    "ritual_set_17QQuickDragHandler10m_snapMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickDragHandler21m_pressedInsideParent": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQuickDragHandler21m_pressedInsideParent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickDragHandler21m_pressedInsideTarget": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQuickDragHandler21m_pressedInsideTarget": [
+      "nothing", "address", "bool"
     ]
   }
 }

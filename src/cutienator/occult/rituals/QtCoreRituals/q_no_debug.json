@@ -24,6 +24,8 @@
     "ritual_ZN8QNoDebuglsI7QStringEERS_RKT_": ["address", "address", "text"],
     "ritual_ZN8QNoDebuglsI10QByteArrayEERS_RKT_": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN8QNoDebugC1Ev": ["address"],
+    "ritual_ZN8QNoDebugC1ERKS_": ["address", "address"]
   }
 }

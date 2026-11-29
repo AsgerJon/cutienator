@@ -25,6 +25,18 @@
     ],
     "ritual_own_ZN18qdesigner_internal24ChangeLayoutItemGeometry4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal24ChangeLayoutItemGeometry9m_oldInfo": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal24ChangeLayoutItemGeometry9m_oldInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal24ChangeLayoutItemGeometry9m_newInfo": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal24ChangeLayoutItemGeometry9m_newInfo": [
+      "nothing", "address", "address"
     ]
   }
 }

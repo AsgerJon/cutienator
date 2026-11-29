@@ -58,10 +58,12 @@ class QSctpSocket(QTcpSocket):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSctpSocket::~QSctpSocket()': the destructor: Python never removes
     a C++ QSctpSocket.
-  - Qt's 'qint64 QSctpSocket::readData(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
-  - Qt's 'qint64 QSctpSocket::readLineData(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QSctpSocket::readData(char *data, qint64 maxlen)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
+  - Qt's 'qint64 QSctpSocket::readLineData(char *data, qint64 maxlen)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
   - Qt's 'const QSctpSocketPrivate *QSctpSocket::d_func() const': takes in
     Python what 'QSctpSocketPrivate *QSctpSocket::d_func()' takes.
 

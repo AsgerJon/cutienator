@@ -11,6 +11,8 @@
     "ritual_ZN19QSceneLoaderForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19QSceneLoaderForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSceneLoaderForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSceneLoaderForeignC1Ev": ["address"],
+    "ritual_ZN19QSceneLoaderForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN3QV48Compiler7Context19SourceLocationTableD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV48Compiler7Context19SourceLocationTableC1Ev": ["address"],
+    "ritual_ZN3QV48Compiler7Context19SourceLocationTableC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context19SourceLocationTable7entries": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context19SourceLocationTable7entries": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -128,3 +128,41 @@ void ritual_drop_Qt3DInput_Input_Action__QList_Qt3DCore_QNodeId(
     QList<Qt3DCore::QNodeId> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::Action::m_inputs
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_9Qt3DInput5Input6Action8m_inputs(
+    Qt3DInput::Input::Action *self) {
+  return &self->m_inputs;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::Action::m_inputs
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input6Action8m_inputs(
+    Qt3DInput::Input::Action *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_inputs = *value;
+}
+
+//  reads the data member bool Qt3DInput::Input::Action::m_actionTriggered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9Qt3DInput5Input6Action17m_actionTriggered(
+    Qt3DInput::Input::Action *self) {
+  return self->m_actionTriggered;
+}
+
+//  writes the data member bool Qt3DInput::Input::Action::m_actionTriggered
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input6Action17m_actionTriggered(
+    Qt3DInput::Input::Action *self,
+    bool value) {
+  self->m_actionTriggered = value;
+}

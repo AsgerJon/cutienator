@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -58,6 +60,9 @@ class QQuickHeaderViewBasePrivate(QQuickTableViewPrivate):
   'syncSyncView', 'selectionSourceModel', 'initItemCallback',
   'logicalRowIndex', 'logicalColumnIndex', 'visualRowIndex',
   'visualColumnIndex'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuickHeaderViewBasePrivate that Python can read
+  are attributes, 2 in all: 'm_modelExplicitlySet', 'm_textRole'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +149,41 @@ class QQuickHeaderViewBasePrivate(QQuickTableViewPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickHeaderViewBasePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_modelExplicitlySet = Field()
+  m_textRole = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_modelExplicitlySet.GET
+  def _getM_modelExplicitlySet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickHeaderViewBasePrivate::m_modelExplicitlySet'.
+    """
+    #  reads the data member bool
+    #      QQuickHeaderViewBasePrivate::m_modelExplicitlySet
+    return self.uglySide.call(
+        'ritual_get_27QQuickHeaderViewBasePrivate20m_modelExplicitlySet',
+    )
+
+  @m_textRole.GET
+  def _getM_textRole(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickHeaderViewBasePrivate::m_textRole'.
+    """
+    #  reads the data member QString QQuickHeaderViewBasePrivate::m_textRole
+    return self.uglySide.call(
+        'ritual_get_27QQuickHeaderViewBasePrivate10m_textRole',
+    )
 
   def orientation(self) -> Qt.Orientation:
     """
@@ -284,6 +318,36 @@ class QQuickHeaderViewBasePrivate(QQuickTableViewPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_modelExplicitlySet.SET
+  def _setM_modelExplicitlySet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickHeaderViewBasePrivate::m_modelExplicitlySet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_modelExplicitlySet', value, bool)
+    #  writes the data member bool
+    #      QQuickHeaderViewBasePrivate::m_modelExplicitlySet
+    self.uglySide.call(
+        'ritual_set_27QQuickHeaderViewBasePrivate20m_modelExplicitlySet',
+        value,
+    )
+
+  @m_textRole.SET
+  def _setM_textRole(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickHeaderViewBasePrivate::m_textRole'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_textRole', value, str)
+    #  writes the data member QString QQuickHeaderViewBasePrivate::m_textRole
+    self.uglySide.call(
+        'ritual_set_27QQuickHeaderViewBasePrivate10m_textRole', value,
+    )
 
   @overload(Qt.Orientation)
   def setOrientation(self, orientation: Qt.Orientation) -> None:

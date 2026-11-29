@@ -16,6 +16,30 @@
     ],
     "ritual_ZN8Qt3DCore5Debug21AspectCommandDebugger10ReadBufferD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN8Qt3DCore5Debug21AspectCommandDebugger10ReadBufferC1Ev": [
+      "address"
+    ],
+    "ritual_ZN8Qt3DCore5Debug21AspectCommandDebugger10ReadBufferC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer6buffer": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer6buffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer8startIdx": [
+      "long long", "address"
+    ],
+    "ritual_set_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer8startIdx": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer6endIdx": [
+      "long long", "address"
+    ],
+    "ritual_set_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer6endIdx": [
+      "nothing", "address", "long long"
     ]
   }
 }

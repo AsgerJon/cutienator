@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QAccessibleTextSelectionEvent(QAccessibleTextCursorEvent):
   Every function of Qt's QAccessibleTextSelectionEvent that has a ritual and
   that Python can call so far, 3 names in all: 'setSelection',
   'selectionStart', 'selectionEnd'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QAccessibleTextSelectionEvent that
+  Python can read are attributes, 2 in all: 'm_selectionStart',
+  'm_selectionEnd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +94,43 @@ class QAccessibleTextSelectionEvent(QAccessibleTextCursorEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleTextSelectionEvent, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_selectionStart = Field()
+  m_selectionEnd = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectionStart.GET
+  def _getM_selectionStart(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QAccessibleTextSelectionEvent::m_selectionStart'.
+    """
+    #  reads the data member int
+    #      QAccessibleTextSelectionEvent::m_selectionStart
+    return self.uglySide.call(
+        'ritual_get_29QAccessibleTextSelectionEvent16m_selectionStart',
+    )
+
+  @m_selectionEnd.GET
+  def _getM_selectionEnd(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QAccessibleTextSelectionEvent::m_selectionEnd'.
+    """
+    #  reads the data member int
+    #      QAccessibleTextSelectionEvent::m_selectionEnd
+    return self.uglySide.call(
+        'ritual_get_29QAccessibleTextSelectionEvent14m_selectionEnd',
+    )
 
   def selectionStart(self) -> int:
     """
@@ -124,6 +159,37 @@ class QAccessibleTextSelectionEvent(QAccessibleTextCursorEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectionStart.SET
+  def _setM_selectionStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAccessibleTextSelectionEvent::m_selectionStart'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionStart', value, int)
+    #  writes the data member int
+    #      QAccessibleTextSelectionEvent::m_selectionStart
+    self.uglySide.call(
+        'ritual_set_29QAccessibleTextSelectionEvent16m_selectionStart',
+        value,
+    )
+
+  @m_selectionEnd.SET
+  def _setM_selectionEnd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAccessibleTextSelectionEvent::m_selectionEnd'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionEnd', value, int)
+    #  writes the data member int
+    #      QAccessibleTextSelectionEvent::m_selectionEnd
+    self.uglySide.call(
+        'ritual_set_29QAccessibleTextSelectionEvent14m_selectionEnd', value,
+    )
 
   @overload(int, int)
   def setSelection(self, start: int, end: int) -> None:

@@ -278,3 +278,19 @@ void ritual_drop_QQuickDesignerSupport__std_pair_QString_QObject(
 }
 
 #endif  // QT_CONFIG(quick_designer)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_designer)
+
+//  QQuickDesignerSupport::QQuickDesignerSupport(const QQuickDesignerSupport
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickDesignerSupport *ritual_ZN21QQuickDesignerSupportC1ERKS_(
+    const QQuickDesignerSupport *other) {
+  return new QQuickDesignerSupport(*other);
+}
+
+#endif  // QT_CONFIG(quick_designer)

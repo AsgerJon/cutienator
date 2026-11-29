@@ -15,15 +15,15 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QStringList
+from ..QtCore import Qt, QList, QStringList
 from . import QOpenGLContext, QPlatformPixmap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QAbstractEventDispatcher, QVariant
-  from . import QIcon, QOffscreenSurface, QPaintDevice, QPaintEngine
-  from . import QPlatformAccessibility, QPlatformBackingStore
+  from . import QIcon, QKeyEvent, QOffscreenSurface, QPaintDevice
+  from . import QPaintEngine, QPlatformAccessibility, QPlatformBackingStore
   from . import QPlatformClipboard, QPlatformDrag, QPlatformFontDatabase
   from . import QPlatformInputContext, QPlatformKeyMapper
   from . import QPlatformNativeInterface, QPlatformOffscreenSurface
@@ -36,6 +36,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QIcon = WAIT['QIcon']
+  QKeyEvent = WAIT['QKeyEvent']
   QOffscreenSurface = WAIT['QOffscreenSurface']
   QPaintDevice = WAIT['QPaintDevice']
   QVulkanInstance = WAIT['QVulkanInstance']
@@ -55,14 +56,14 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlatformIntegration that has a ritual and that
-  Python can call so far, 33 names in all: 'hasCapability',
+  Python can call so far, 34 names in all: 'hasCapability',
   'createPlatformPixmap', 'createPlatformWindow', 'createForeignWindow',
   'createPlatformBackingStore', 'createPlatformOpenGLContext',
   'createPlatformSharedGraphicsCache', 'createImagePaintEngine',
   'createEventDispatcher', 'initialize', 'destroy', 'fontDatabase',
   'clipboard', 'drag', 'inputContext', 'accessibility', 'nativeInterface',
   'services', 'styleHint', 'defaultWindowState', 'queryKeyboardModifiers',
-  'keyMapper', 'themeNames', 'createPlatformTheme',
+  'possibleKeys', 'keyMapper', 'themeNames', 'createPlatformTheme',
   'createPlatformOffscreenSurface', 'createPlatformSessionManager', 'sync',
   'openGLModuleType', 'setApplicationIcon', 'setApplicationBadge', 'beep',
   'quit', 'createPlatformVulkanInstance'. It can be made from Python, in 1
@@ -73,8 +74,6 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QPlatformIntegration::~QPlatformIntegration()': the destructor:
     Python never removes a C++ QPlatformIntegration.
-  - Qt's 'QList<int> QPlatformIntegration::possibleKeys(const QKeyEvent *a0)
-    const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -93,8 +92,8 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QPlatformIntegration.
   - Each name of Qt's QPlatformIntegration that has no cute function yet,
-    'call', 'possibleKeys', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'call', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QPlatformIntegration, each a class in here as
@@ -989,6 +988,37 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
           'ritual_own_ZNK20QPlatformIntegration22queryKeyboardModifiersEv')
     return Qt.KeyboardModifiers(self.uglySide.call(ritual))
 
+  @overload(QKeyEvent)
+  @overload(NoneType)
+  def possibleKeys(self, a0: Optional[QKeyEvent]) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QPlatformIntegration::possibleKeys(const QKeyEvent
+    *a0) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformintegration.html#possibleKeys
+
+    Parameters
+    ----------
+
+    a0 : Optional[QKeyEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QPlatformIntegration::possibleKeys(const QKeyEvent *a0)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK20QPlatformIntegration12possibleKeysEPK9QKeyEvent',
+        self._addressOf(a0),
+    )
+    return QList[int]._cuteOwning(address)
+
   def keyMapper(self) -> Optional[QPlatformKeyMapper]:
     """
     Calls Qt's 'QPlatformKeyMapper *QPlatformIntegration::keyMapper() const'.
@@ -1381,14 +1411,3 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
         "'QPlatformIntegration.call' has no cute function yet. Qt's "
         "'QPlatformIntegration::call': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def possibleKeys(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QPlatformIntegration::possibleKeys(const QKeyEvent *a0)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformIntegration.possibleKeys' has no cute function yet. Qt's "
-        "'QList<int> QPlatformIntegration::possibleKeys(const QKeyEvent "
-        "*a0) const': gives a type Python has no way to take yet.")

@@ -494,3 +494,186 @@ void ritual_ZN3QV44Heap13InternalClass16removeChildEntryEPS1_(
     QV4::Heap::InternalClass *child) {
   self->removeChildEntry(child);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member ExecutionEngine * QV4::Heap::InternalClass::engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_3QV44Heap13InternalClass6engine(
+    QV4::Heap::InternalClass *self) {
+  return self->engine;
+}
+
+//  writes the data member ExecutionEngine * QV4::Heap::InternalClass::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13InternalClass6engine(
+    QV4::Heap::InternalClass *self,
+    QV4::ExecutionEngine *value) {
+  self->engine = value;
+}
+
+//  reads the data member const VTable * QV4::Heap::InternalClass::vtable
+extern "C" Q_DECL_EXPORT
+const QV4::VTable *ritual_get_3QV44Heap13InternalClass6vtable(
+    QV4::Heap::InternalClass *self) {
+  return self->vtable;
+}
+
+//  writes the data member const VTable * QV4::Heap::InternalClass::vtable
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13InternalClass6vtable(
+    QV4::Heap::InternalClass *self,
+    const QV4::VTable *value) {
+  self->vtable = value;
+}
+
+//  reads the data member quintptr QV4::Heap::InternalClass::protoId
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_3QV44Heap13InternalClass7protoId(
+    QV4::Heap::InternalClass *self) {
+  return self->protoId;
+}
+
+//  writes the data member quintptr QV4::Heap::InternalClass::protoId
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13InternalClass7protoId(
+    QV4::Heap::InternalClass *self,
+    quintptr value) {
+  self->protoId = value;
+}
+
+//  reads the data member Heap::Object * QV4::Heap::InternalClass::prototype
+extern "C" Q_DECL_EXPORT
+QV4::Heap::Object *ritual_get_3QV44Heap13InternalClass9prototype(
+    QV4::Heap::InternalClass *self) {
+  return self->prototype;
+}
+
+//  writes the data member Heap::Object * QV4::Heap::InternalClass::prototype
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13InternalClass9prototype(
+    QV4::Heap::InternalClass *self,
+    QV4::Heap::Object *value) {
+  self->prototype = value;
+}
+
+//  reads the data member InternalClass * QV4::Heap::InternalClass::parent
+extern "C" Q_DECL_EXPORT
+QV4::Heap::InternalClass *ritual_get_3QV44Heap13InternalClass6parent(
+    QV4::Heap::InternalClass *self) {
+  return self->parent;
+}
+
+//  writes the data member InternalClass * QV4::Heap::InternalClass::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13InternalClass6parent(
+    QV4::Heap::InternalClass *self,
+    QV4::Heap::InternalClass *value) {
+  self->parent = value;
+}
+
+//  reads the data member PropertyHash
+//      QV4::Heap::InternalClass::propertyTable
+extern "C" Q_DECL_EXPORT
+QV4::PropertyHash *ritual_get_3QV44Heap13InternalClass13propertyTable(
+    QV4::Heap::InternalClass *self) {
+  return &self->propertyTable;
+}
+
+//  writes the data member PropertyHash
+//      QV4::Heap::InternalClass::propertyTable
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13InternalClass13propertyTable(
+    QV4::Heap::InternalClass *self,
+    const QV4::PropertyHash *value) {
+  self->propertyTable = *value;
+}
+
+//  reads the data member uint QV4::Heap::InternalClass::size
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV44Heap13InternalClass4size(
+    QV4::Heap::InternalClass *self) {
+  return self->size;
+}
+
+//  writes the data member uint QV4::Heap::InternalClass::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13InternalClass4size(
+    QV4::Heap::InternalClass *self,
+    uint value) {
+  self->size = value;
+}
+
+//  reads the data member quint8
+//      QV4::Heap::InternalClass::numRedundantTransitions
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_3QV44Heap13InternalClass23numRedundantTransitions(
+    QV4::Heap::InternalClass *self) {
+  return self->numRedundantTransitions;
+}
+
+//  writes the data member quint8
+//      QV4::Heap::InternalClass::numRedundantTransitions
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13InternalClass23numRedundantTransitions(
+    QV4::Heap::InternalClass *self,
+    quint8 value) {
+  self->numRedundantTransitions = value;
+}
+
+//  reads the data member quint8 QV4::Heap::InternalClass::flags
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_3QV44Heap13InternalClass5flags(
+    QV4::Heap::InternalClass *self) {
+  return self->flags;
+}
+
+//  writes the data member quint8 QV4::Heap::InternalClass::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13InternalClass5flags(
+    QV4::Heap::InternalClass *self,
+    quint8 value) {
+  self->flags = value;
+}
+
+//  QList<QV4::Heap::InternalClass *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QV4::Heap::InternalClass *> *ritual_list_make_QV4__Heap__InternalClass_ptr() {
+  return new QList<QV4::Heap::InternalClass *>();
+}
+
+//  void QList<QV4::Heap::InternalClass *>::append(const
+//      QV4::Heap::InternalClass * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QV4__Heap__InternalClass_ptr(
+    QList<QV4::Heap::InternalClass *> *self,
+    QV4::Heap::InternalClass *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QV4::Heap::InternalClass *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QV4__Heap__InternalClass_ptr(
+    const QList<QV4::Heap::InternalClass *> *self) {
+  return self->size();
+}
+
+//  const QV4::Heap::InternalClass * &QList<QV4::Heap::InternalClass
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QV4::Heap::InternalClass *ritual_list_at_QV4__Heap__InternalClass_ptr(
+    const QList<QV4::Heap::InternalClass *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QV4::Heap::InternalClass *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QV4__Heap__InternalClass_ptr(
+    QList<QV4::Heap::InternalClass *> *self) {
+  delete self;
+}

@@ -95,6 +95,8 @@
     "ritual_ZN13QPlaceManagerC1EP19QPlaceManagerEngineP7QObject": [
       "address", "address", "address"
     ],
-    "ritual_take_QPlaceManager": ["bool", "address", "chars", "address"]
+    "ritual_take_QPlaceManager": ["bool", "address", "chars", "address"],
+    "ritual_get_13QPlaceManager1d": ["address", "address"],
+    "ritual_set_13QPlaceManager1d": ["nothing", "address", "address"]
   }
 }

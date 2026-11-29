@@ -11,11 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
-from . import QStyleOption
+from . import QStyle, QStyleOption
 
 
 class QStyleOptionComplex(QStyleOption):
@@ -34,7 +36,9 @@ class QStyleOptionComplex(QStyleOption):
   -----------
 
   No function of Qt's QStyleOptionComplex yet. It can be made from Python, in
-  2 ways; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QStyleOptionComplex that
+  Python can read are attributes, 2 in all: 'subControls',
+  'activeSubControls'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,6 +111,13 @@ class QStyleOptionComplex(QStyleOption):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionComplex, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  subControls = Field()
+  activeSubControls = Field()
 
   #  Virtual Variables
 
@@ -114,9 +125,63 @@ class QStyleOptionComplex(QStyleOption):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @subControls.GET
+  def _getSubControls(self) -> QStyle.SubControls:
+    """
+    Reads Qt's data member 'QStyle::SubControls
+    QStyleOptionComplex::subControls'.
+    """
+    #  reads the data member QStyle::SubControls
+    #      QStyleOptionComplex::subControls
+    return QStyle.SubControls(self.uglySide.call(
+        'ritual_get_19QStyleOptionComplex11subControls',
+    ))
+
+  @activeSubControls.GET
+  def _getActiveSubControls(self) -> QStyle.SubControls:
+    """
+    Reads Qt's data member 'QStyle::SubControls
+    QStyleOptionComplex::activeSubControls'.
+    """
+    #  reads the data member QStyle::SubControls
+    #      QStyleOptionComplex::activeSubControls
+    return QStyle.SubControls(self.uglySide.call(
+        'ritual_get_19QStyleOptionComplex17activeSubControls',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @subControls.SET
+  def _setSubControls(self, value: QStyle.SubControls) -> None:
+    """
+    Writes Qt's data member 'QStyle::SubControls
+    QStyleOptionComplex::subControls'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyle.SubControls):
+      raise TypeException('subControls', value, QStyle.SubControls)
+    #  writes the data member QStyle::SubControls
+    #      QStyleOptionComplex::subControls
+    self.uglySide.call(
+        'ritual_set_19QStyleOptionComplex11subControls', value.value,
+    )
+
+  @activeSubControls.SET
+  def _setActiveSubControls(self, value: QStyle.SubControls) -> None:
+    """
+    Writes Qt's data member 'QStyle::SubControls
+    QStyleOptionComplex::activeSubControls'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyle.SubControls):
+      raise TypeException('activeSubControls', value, QStyle.SubControls)
+    #  writes the data member QStyle::SubControls
+    #      QStyleOptionComplex::activeSubControls
+    self.uglySide.call(
+        'ritual_set_19QStyleOptionComplex17activeSubControls', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +190,18 @@ class QStyleOptionComplex(QStyleOption):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionComplex:
+    """
+    Gives a new QStyleOptionComplex made by Qt's copy constructor: a C++
+    QStyleOptionComplex of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStyleOptionComplex(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionComplex:
+    """As '__copy__': C++ copies a QStyleOptionComplex whole."""
+    return QStyleOptionComplex(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

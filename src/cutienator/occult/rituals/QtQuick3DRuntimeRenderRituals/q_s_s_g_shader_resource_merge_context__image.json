@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN30QSSGShaderResourceMergeContext5ImageD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN30QSSGShaderResourceMergeContext5ImageC1Ev": ["address"],
+    "ritual_ZN30QSSGShaderResourceMergeContext5ImageC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext5Image7imgType": [
+      "address", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext5Image7imgType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext5Image10qualifiers": [
+      "address", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext5Image10qualifiers": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -58,6 +58,7 @@
     "ritual_ZN11QSGTextNode17doAddTextDocumentE7QPointFP13QTextDocumentii": [
       "nothing", "address", "address", "address", "int", "int"
     ],
-    "ritual_take_QSGTextNode": ["bool", "address", "chars", "address"]
+    "ritual_take_QSGTextNode": ["bool", "address", "chars", "address"],
+    "ritual_ZN11QSGTextNodeC1Ev": ["address"]
   }
 }

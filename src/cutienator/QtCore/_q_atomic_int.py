@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -27,7 +28,7 @@ class QAtomicInt(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QAtomicInt yet. It can be made from Python, in 1 way;
+  No function of Qt's QAtomicInt yet. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -95,6 +96,17 @@ class QAtomicInt(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAtomicInt:
+    """
+    Gives a new QAtomicInt made by Qt's copy constructor: a C++ QAtomicInt of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QAtomicInt(self)
+
+  def __deepcopy__(self, memo: dict) -> QAtomicInt:
+    """As '__copy__': C++ copies a QAtomicInt whole."""
+    return QAtomicInt(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +129,26 @@ class QAtomicInt(CuteMixin, metaclass=MetaCute):
     #  QAtomicInt::QAtomicInt(int value)
     self._noteCreation(QAtomicInt, lambda: Rituals.call(
         'ritual_ZN10QAtomicIntC1Ei', value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAtomicInt) -> None:
+    """
+    Notes what was given, for Qt's 'QAtomicInt::QAtomicInt(const QAtomicInt
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qatomicint.html#QAtomicInt
+
+    Parameters
+    ----------
+
+    other : QAtomicInt
+      Passed on as a value: Qt reads the C++ QAtomicInt, which stays Python's
+      own.
+    """
+    #  QAtomicInt::QAtomicInt(const QAtomicInt &other)
+    self._noteCreation(QAtomicInt, lambda: Rituals.call(
+        'ritual_ZN10QAtomicIntC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

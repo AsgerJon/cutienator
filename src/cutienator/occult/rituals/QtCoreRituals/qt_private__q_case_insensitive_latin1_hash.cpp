@@ -59,3 +59,15 @@ void ritual_drop_QtPrivate_QCaseInsensitiveLatin1Hash__matcher(
   using Matcher = decltype(QtPrivate::QCaseInsensitiveLatin1Hash::matcher('\0'));
   delete static_cast<Matcher *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtPrivate::QCaseInsensitiveLatin1Hash::QCaseInsensitiveLatin1Hash(const
+//      QtPrivate::QCaseInsensitiveLatin1Hash &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::QCaseInsensitiveLatin1Hash *ritual_ZN9QtPrivate26QCaseInsensitiveLatin1HashC1ERKS0_(
+    const QtPrivate::QCaseInsensitiveLatin1Hash *other) {
+  return new QtPrivate::QCaseInsensitiveLatin1Hash(*other);
+}

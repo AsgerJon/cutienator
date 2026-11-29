@@ -39,6 +39,14 @@
     ],
     "ritual_own_ZN24QAreaLegendMarkerPrivate7updatedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_24QAreaLegendMarkerPrivate5q_ptr": ["address", "address"],
+    "ritual_set_24QAreaLegendMarkerPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAreaLegendMarkerPrivate8m_series": ["address", "address"],
+    "ritual_set_24QAreaLegendMarkerPrivate8m_series": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN20QFSFileEnginePrivate14StartAndLengthD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QFSFileEnginePrivate14StartAndLengthC1Ev": ["address"],
+    "ritual_ZN20QFSFileEnginePrivate14StartAndLengthC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QFSFileEnginePrivate14StartAndLength5start": [
+      "int", "address"
+    ],
+    "ritual_set_20QFSFileEnginePrivate14StartAndLength5start": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QFSFileEnginePrivate14StartAndLength6length": [
+      "size_t", "address"
+    ],
+    "ritual_set_20QFSFileEnginePrivate14StartAndLength6length": [
+      "nothing", "address", "size_t"
     ]
   }
 }

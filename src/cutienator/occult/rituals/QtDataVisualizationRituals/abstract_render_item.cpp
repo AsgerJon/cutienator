@@ -95,3 +95,37 @@ void ritual_ZN18AbstractRenderItem11setRotationERK11QQuaternion(
     const QQuaternion *rotation) {
   self->setRotation(*rotation);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVector3D AbstractRenderItem::m_translation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_18AbstractRenderItem13m_translation(
+    AbstractRenderItem *self) {
+  return &self->m_translation;
+}
+
+//  writes the data member QVector3D AbstractRenderItem::m_translation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18AbstractRenderItem13m_translation(
+    AbstractRenderItem *self,
+    const QVector3D *value) {
+  self->m_translation = *value;
+}
+
+//  reads the data member QQuaternion AbstractRenderItem::m_rotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_18AbstractRenderItem10m_rotation(
+    AbstractRenderItem *self) {
+  return &self->m_rotation;
+}
+
+//  writes the data member QQuaternion AbstractRenderItem::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18AbstractRenderItem10m_rotation(
+    AbstractRenderItem *self,
+    const QQuaternion *value) {
+  self->m_rotation = *value;
+}

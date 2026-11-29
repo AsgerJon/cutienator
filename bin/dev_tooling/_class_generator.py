@@ -16,7 +16,7 @@ from ._default_value import DefaultValue
 from ._class_text import ClassText
 from ._function_plan import FunctionPlan
 from .class_tables import (
-    APPLICATION_NAME, BINARY_OPERATORS, IN_PLACE_OPERATORS)
+    APPLICATION_NAME, BINARY_OPERATORS, IN_PLACE_OPERATORS, NUMBER_LISTS)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, List, Optional, Set, Tuple
@@ -204,6 +204,8 @@ class ClassGenerator:
   __cute_names__ = None  # type: Optional[Tuple[Tuple[str, str], ...]]
   __ritual_generators__ = None  # type: Optional[Dict[str, Any]]
   __made_functions__ = None  # type: Optional[Records]
+  #  The data members of the class that get a 'Field'; see 'getFields'.
+  __made_fields__ = None  # type: Optional[Records]
   __left_out__ = None  # type: Optional[Reasons]
   __unsupported_names__ = None  # type: Optional[Tuple[Any, ...]]
   __needed_names__ = None  # type: Optional[Record]
@@ -626,6 +628,156 @@ class ClassGenerator:
       return self.getFunctions(_recursion=True)
     return self.__made_functions__
 
+  def hasCopying(self) -> bool:
+    """Says whether the cute class can be made of another of its own
+    class, by Qt's copy constructor: whether one of its '__init__'
+    takes just an object of the class."""
+    className = self.getClassName()
+    for function in self.getFunctions():
+      if function['kind'] != 'constructor':
+        continue
+      parameters = function['parameters']
+      if len(parameters) == 1 and parameters[0]['kind'] == 'value' and (
+          parameters[0].get('className') == className):
+        return True
+    return False
+
+  def getFields(self) -> Records:
+    """
+    Gives the data members of the class that are a 'Field' of the cute
+    class, in the order the class declares them. Each says: 'name', its
+    name in Python; 'shown', the member as C++ writes it; 'getter', the
+    function reading it, and 'setter', the one writing it or None, each
+    as 'getFunctions' says a function, its 'pythonName' the name of the
+    accessor, as '_getCursor'; 'inPlace', whether it is read in place;
+    'checked', the classes the setter takes, as the file names them at
+    run time, and 'made', what it makes of a list or tuple of Python,
+    or ''.
+    """
+    self.getFunctions()
+    return self.__made_fields__
+
+  def _createFields(self, enumNames: Set[str]) -> Tuple[List, List]:
+    """Works out the fields of the class, and the data members left
+    out with the reason; see 'getFields'."""
+    fields, leftOut = [], []  # type: List[Record], List[Tuple[str, str]]
+    written = self.getRitualGenerator().getWritten()
+    setters = {
+        plan['field']['name']: plan for plan in written
+        if plan['kind'] == 'field' and plan['fieldRole'] == 'set'}
+    for plan in written:
+      if plan['kind'] != 'field' or plan['fieldRole'] != 'get':
+        continue
+      name = plan['field']['name']
+      pythonName = '%s_' % name if keyword.iskeyword(name) else name
+      if pythonName in enumNames:
+        leftOut.append((plan['function'], 'the class has an enum of that '
+                        'name, which holds the name'))
+        continue
+      getter = self._planFieldGetter(plan, pythonName)
+      if isinstance(getter, str):
+        leftOut.append((plan['function'], getter))
+        continue
+      setter, checked, made = None, (), ''
+      if name in setters:
+        found = self._planFieldSetter(setters[name], pythonName)
+        if isinstance(found, str):
+          leftOut.append((setters[name]['function'], found))
+        else:
+          setter, checked, made = found
+      fields.append(dict(
+          name=pythonName, shown=plan['field']['written'], getter=getter,
+          setter=setter, inPlace=plan['field']['inPlace'],
+          checked=checked, made=made, cppName=name,
+      ))
+    return fields, leftOut
+
+  @staticmethod
+  def _getAccessorName(role: str, pythonName: str) -> str:
+    """Gives the name of the function reading or writing a field, as
+    '_getCursor' and '_setCursor'."""
+    stripped = pythonName.lstrip('_') or pythonName
+    return '_%s%s%s' % (role, stripped[0].upper(), stripped[1:])
+
+  def _planFieldGetter(self, plan: Record, pythonName: str) -> Any:
+    """Works out the function reading a field, as 'getFunctions' says
+    a function, or the reason it has none."""
+    field = plan['field']
+    passing = field['passing']
+    kind = passing['kind']
+    if field['inPlace']:
+      if kind == 'list':
+        found = self._findList(passing['listed'])
+      elif kind == 'map':
+        found = self._findMap(passing['mapped'])
+      else:
+        found = self.getCuteName(passing['className']).findClassEntry()
+        if found is None:
+          found = "a data member of '%s', which has no cute class yet" % (
+              passing['className'],)
+      if isinstance(found, str):
+        return found
+      gives = dict(
+          kind='inside', annotation=found['name'], name=found['name'],
+          late=found['late'], bring=found['bring'], hint=found['hint'],
+          holder=found['holder'], words='',
+      )
+    else:
+      gives = self.getFunctionPlan(plan)._planGiving(False)
+      if isinstance(gives, str):
+        return gives
+    return dict(
+        pythonName=self._getAccessorName('get', pythonName), plan=plan,
+        kind='method', parameters=[], gives=gives, signatures=[()],
+        signatureKeys=[()], operator=None, selfPassed='', inPlace=False,
+    )
+
+  def _planFieldSetter(self, plan: Record, pythonName: str) -> Any:
+    """Works out the function writing a field, with the classes it
+    takes as the file names them at run time and what it makes of a
+    list or tuple of Python, or the reason it has none."""
+    argument = plan['arguments'][0]
+    parameter = self.getFunctionPlan(plan)._planParameter(argument, False)
+    if isinstance(parameter, str):
+      return parameter
+    parameter['argument'] = argument
+    kind = parameter['kind']
+    made = ''
+    if kind == 'number':
+      entry = parameter['entry']
+      checked = ('int', 'float') if entry == 'float' else (entry,)
+    elif kind in ('text', 'chars'):
+      checked = ('str',)
+    elif kind in ('enum', 'flags'):
+      found = self.getCuteName(
+          argument['plain'] if kind == 'enum'
+          else argument['passing']['className'][len('QFlags<'):-1]
+      ).findEnumEntry(kind == 'flags')
+      entry = found['entry']
+      if found.get('own'):
+        entry = '%s.%s' % (self.getLocalName(), entry)
+      checked = (entry,)
+    elif kind in ('list', 'map'):
+      checked = (parameter['holder'],)
+      made = parameter['holder']
+    elif kind in ('address', 'value'):
+      checked = (parameter['holder'],)
+      if kind == 'address':
+        checked = (*checked, 'NoneType')
+        self._note('top', 'NoneType')
+    else:
+      return 'a data member of a type Python has no way to hand over yet'
+    function = dict(
+        pythonName=self._getAccessorName('set', pythonName), plan=plan,
+        kind='method', parameters=[parameter],
+        gives=dict(kind='nothing', annotation='None', words=''),
+        signatures=[(parameter['entry'],)],
+        signatureKeys=[(parameter.get('key', parameter['entry']),)],
+        operator=None, selfPassed='', inPlace=False,
+    )
+    self._note('top', 'TypeException')
+    return function, checked, made
+
   def getLeftOut(self) -> Reasons:
     """
     Gives the rituals of the class that get no function, each with the
@@ -677,6 +829,7 @@ class ClassGenerator:
     """Forgets what was decided, after a setter changed what it is
     decided from."""
     self.__made_functions__ = None
+    self.__made_fields__ = None
     self.__left_out__ = None
     self.__unsupported_names__ = None
     self.__needed_names__ = None
@@ -1065,6 +1218,41 @@ class ClassGenerator:
           late=False, lateName='', bring='', hint='', className='QString',
       )
     holds = listed['holds']
+    if listed['crossing'] == 'number':
+      #  Qt's 'int' and 'qreal' are Python's 'int' and 'float'; every
+      #  other number is named as Qt writes it.
+      self._note('lists', 'QList')
+      entry = NUMBER_LISTS.get(holds, "QList['%s']" % holds)
+      return dict(
+          entry=entry, name=entry, holder=entry, late=False, lateName='',
+          bring='', hint='', className=holds,
+      )
+    if listed['crossing'] == 'enum':
+      owner = holds.rpartition('::')[0]
+      if not owner or not self._isCute(owner):
+        #  The rituals of a list of an enum are written by the class that
+        #  declares the enum; an enum of a namespace has none.
+        infoSpec = """a list of the enum '%s', which no class declares,
+        so no class has the rituals of its list"""
+        return ' '.join((infoSpec % holds).split())
+      found = self.getCuteName(holds).findEnumEntry(False)
+      if found is None:
+        infoSpec = """a list of the enum '%s', whose class cannot be
+        named here"""
+        return ' '.join((infoSpec % holds).split())
+      if found['owner']:
+        self._note('classes', found['owner'])
+      self._note('lists', 'QList')
+      maker = found['entry']
+      if found.get('own'):
+        #  An enum of this class is bound in the body of the class alone,
+        #  so a function reaches it through the class.
+        maker = '%s.%s' % (self.getLocalName(), maker)
+      return dict(
+          entry='QList[%s]' % found['entry'],
+          name='QList[%s]' % found['shown'], holder='QList[%s]' % maker,
+          late=False, lateName='', bring='', hint='', className=holds,
+      )
     found = self.getCuteName(holds).findClassEntry()
     if isinstance(found, str):
       return "a list of '%s': %s" % (holds, found)
@@ -1222,7 +1410,7 @@ class ClassGenerator:
     #  '__take_ritual__'. And the one that runs just the class's own
     #  function, where the ordinary ritual lets C++ look the function
     #  up in the object: it belongs to the function of that name.
-    apart = ('cast', 'take', 'own', 'list', 'map', 'drop')
+    apart = ('cast', 'take', 'own', 'list', 'map', 'drop', 'field')
     written = self.getRitualGenerator().getWritten()
     start = len('ritual_own')
     owned = {
@@ -1230,6 +1418,12 @@ class ClassGenerator:
         if plan['kind'] == 'own'
     }
     plans = [plan for plan in written if plan['kind'] not in apart]
+    #  A function written once more with a list in the place of an
+    #  address and a count is written with the list alone: Python cannot
+    #  tell Qt a count its list does not have.
+    listedFrom = {
+        plan['listedFrom'] for plan in plans if plan.get('listedFrom')}
+    plans = [plan for plan in plans if plan['ritualName'] not in listedFrom]
     ordinary = {plan['ritualName'][len('ritual'):] for plan in plans}
     for compilerName, plan in owned.items():
       if compilerName not in ordinary:
@@ -1322,9 +1516,15 @@ class ClassGenerator:
       functions.extend(ordered)
     written = self.getRitualGenerator().getWritten()
     declared = [plan['function'] for plan in written]
-    leftOut.sort(key=lambda pair: declared.index(pair[0]))
+    leftOut.sort(key=lambda pair: (
+        declared.index(pair[0]) if pair[0] in declared else len(declared)))
     for function in functions:
       self._noteFunction(function)
+    fields, fieldsLeft = self._createFields(enumNames)
+    leftOut.extend(fieldsLeft)
+    if fields:
+      self._note('top', 'Field')
+    self.__made_fields__ = (*fields,)
     unsupported = self._findUnsupported(functions, refused, enumNames)
     if unsupported:
       self._note('typing', 'Never')
@@ -1423,6 +1623,9 @@ class ClassGenerator:
     for shown, reason in self.getRitualGenerator().getNotWritten():
       #  What Qt forbids, and what is no gap, is nothing to stand in for.
       if reason.partition(':')[0] in ('forbidden', 'not a gap'):
+        continue
+      if ClassText._isDataMember(shown):
+        #  A data member left out is no function to stand in for.
         continue
       entries.append((self._findDeclaredName(shown), shown, reason))
     taken = {function['pythonName'] for function in functions}

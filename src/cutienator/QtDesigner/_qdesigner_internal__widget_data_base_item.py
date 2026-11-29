@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -61,7 +63,13 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
   'setExtends', 'setDefaultPropertyValues', 'defaultPropertyValues', 'clone',
   'baseClassName', 'setBaseClassName', 'fakeSlots', 'setFakeSlots',
   'fakeSignals', 'setFakeSignals', 'addPageMethod', 'setAddPageMethod'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::WidgetDataBaseItem that Python can read are attributes,
+  17 in all: 'm_name', 'm_baseClassName', 'm_group', 'm_toolTip',
+  'm_whatsThis', 'm_includeFile', 'm_pluginPath', 'm_extends',
+  'm_addPageMethod', 'm_icon', 'm_compat', 'm_container', 'm_custom',
+  'm_promoted', 'm_defaultPropertyValues', 'm_fakeSlots', 'm_fakeSignals';
+  see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -131,12 +139,260 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::WidgetDataBaseItem, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_name = Field()
+  m_baseClassName = Field()
+  m_group = Field()
+  m_toolTip = Field()
+  m_whatsThis = Field()
+  m_includeFile = Field()
+  m_pluginPath = Field()
+  m_extends = Field()
+  m_addPageMethod = Field()
+  m_icon = Field()
+  m_compat = Field()
+  m_container = Field()
+  m_custom = Field()
+  m_promoted = Field()
+  m_defaultPropertyValues = Field()
+  m_fakeSlots = Field()
+  m_fakeSignals = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_name'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_name
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem6m_name',
+    )
+
+  @m_baseClassName.GET
+  def _getM_baseClassName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_baseClassName'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_baseClassName
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem15m_baseClassNa'
+        'me',
+    )
+
+  @m_group.GET
+  def _getM_group(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_group'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_group
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem7m_group',
+    )
+
+  @m_toolTip.GET
+  def _getM_toolTip(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_toolTip'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_toolTip
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem9m_toolTip',
+    )
+
+  @m_whatsThis.GET
+  def _getM_whatsThis(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_whatsThis'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_whatsThis
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem11m_whatsThis',
+    )
+
+  @m_includeFile.GET
+  def _getM_includeFile(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_includeFile'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_includeFile
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem13m_includeFile',
+    )
+
+  @m_pluginPath.GET
+  def _getM_pluginPath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_pluginPath'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_pluginPath
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem12m_pluginPath',
+    )
+
+  @m_extends.GET
+  def _getM_extends(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_extends'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_extends
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem9m_extends',
+    )
+
+  @m_addPageMethod.GET
+  def _getM_addPageMethod(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_addPageMethod'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_addPageMethod
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem15m_addPageMeth'
+        'od',
+    )
+
+  @m_icon.GET
+  def _getM_icon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon
+    qdesigner_internal::WidgetDataBaseItem::m_icon' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::WidgetDataBaseItem. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QIcon
+    #      qdesigner_internal::WidgetDataBaseItem::m_icon
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem6m_icon',
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @m_compat.GET
+  def _getM_compat(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    qdesigner_internal::WidgetDataBaseItem::m_compat'.
+    """
+    #  reads the data member uint
+    #      qdesigner_internal::WidgetDataBaseItem::m_compat
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem8m_compat',
+    )
+
+  @m_container.GET
+  def _getM_container(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    qdesigner_internal::WidgetDataBaseItem::m_container'.
+    """
+    #  reads the data member uint
+    #      qdesigner_internal::WidgetDataBaseItem::m_container
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem11m_container',
+    )
+
+  @m_custom.GET
+  def _getM_custom(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    qdesigner_internal::WidgetDataBaseItem::m_custom'.
+    """
+    #  reads the data member uint
+    #      qdesigner_internal::WidgetDataBaseItem::m_custom
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem8m_custom',
+    )
+
+  @m_promoted.GET
+  def _getM_promoted(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    qdesigner_internal::WidgetDataBaseItem::m_promoted'.
+    """
+    #  reads the data member uint
+    #      qdesigner_internal::WidgetDataBaseItem::m_promoted
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem10m_promoted',
+    )
+
+  @m_defaultPropertyValues.GET
+  def _getM_defaultPropertyValues(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QList<QVariant>
+    qdesigner_internal::WidgetDataBaseItem::m_defaultPropertyValues' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this qdesigner_internal::WidgetDataBaseItem. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<QVariant>
+    #      qdesigner_internal::WidgetDataBaseItem::m_defaultPropertyValues
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem23m_defaultProp'
+        'ertyValues',
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
+
+  @m_fakeSlots.GET
+  def _getM_fakeSlots(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    qdesigner_internal::WidgetDataBaseItem::m_fakeSlots' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::WidgetDataBaseItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList
+    #      qdesigner_internal::WidgetDataBaseItem::m_fakeSlots
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem11m_fakeSlots',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_fakeSignals.GET
+  def _getM_fakeSignals(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    qdesigner_internal::WidgetDataBaseItem::m_fakeSignals' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::WidgetDataBaseItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList
+    #      qdesigner_internal::WidgetDataBaseItem::m_fakeSignals
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18WidgetDataBaseItem13m_fakeSignals',
+    )
+    return QStringList._cuteInside(address, self)
 
   def name(self) -> str:
     """
@@ -486,6 +742,287 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_name'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_name
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem6m_name', value,
+    )
+
+  @m_baseClassName.SET
+  def _setM_baseClassName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_baseClassName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_baseClassName', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_baseClassName
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem15m_baseClassNa'
+        'me',
+        value,
+    )
+
+  @m_group.SET
+  def _setM_group(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_group'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_group', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_group
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem7m_group', value,
+    )
+
+  @m_toolTip.SET
+  def _setM_toolTip(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_toolTip'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_toolTip', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_toolTip
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem9m_toolTip',
+        value,
+    )
+
+  @m_whatsThis.SET
+  def _setM_whatsThis(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_whatsThis'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_whatsThis', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_whatsThis
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem11m_whatsThis',
+        value,
+    )
+
+  @m_includeFile.SET
+  def _setM_includeFile(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_includeFile'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_includeFile', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_includeFile
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem13m_includeFile',
+        value,
+    )
+
+  @m_pluginPath.SET
+  def _setM_pluginPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_pluginPath'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_pluginPath', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_pluginPath
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem12m_pluginPath',
+        value,
+    )
+
+  @m_extends.SET
+  def _setM_extends(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_extends'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_extends', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_extends
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem9m_extends',
+        value,
+    )
+
+  @m_addPageMethod.SET
+  def _setM_addPageMethod(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::WidgetDataBaseItem::m_addPageMethod'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_addPageMethod', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::WidgetDataBaseItem::m_addPageMethod
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem15m_addPageMeth'
+        'od',
+        value,
+    )
+
+  @m_icon.SET
+  def _setM_icon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon
+    qdesigner_internal::WidgetDataBaseItem::m_icon'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('m_icon', value, QIcon)
+    #  writes the data member QIcon
+    #      qdesigner_internal::WidgetDataBaseItem::m_icon
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem6m_icon',
+        self._valueOf(value),
+    )
+
+  @m_compat.SET
+  def _setM_compat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    qdesigner_internal::WidgetDataBaseItem::m_compat'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_compat', value, int)
+    #  writes the data member uint
+    #      qdesigner_internal::WidgetDataBaseItem::m_compat
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem8m_compat',
+        value,
+    )
+
+  @m_container.SET
+  def _setM_container(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    qdesigner_internal::WidgetDataBaseItem::m_container'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_container', value, int)
+    #  writes the data member uint
+    #      qdesigner_internal::WidgetDataBaseItem::m_container
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem11m_container',
+        value,
+    )
+
+  @m_custom.SET
+  def _setM_custom(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    qdesigner_internal::WidgetDataBaseItem::m_custom'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_custom', value, int)
+    #  writes the data member uint
+    #      qdesigner_internal::WidgetDataBaseItem::m_custom
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem8m_custom',
+        value,
+    )
+
+  @m_promoted.SET
+  def _setM_promoted(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    qdesigner_internal::WidgetDataBaseItem::m_promoted'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_promoted', value, int)
+    #  writes the data member uint
+    #      qdesigner_internal::WidgetDataBaseItem::m_promoted
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem10m_promoted',
+        value,
+    )
+
+  @m_defaultPropertyValues.SET
+  def _setM_defaultPropertyValues(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QList<QVariant>
+    qdesigner_internal::WidgetDataBaseItem::m_defaultPropertyValues'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('m_defaultPropertyValues', value, QList[QVariant])
+    #  writes the data member QList<QVariant>
+    #      qdesigner_internal::WidgetDataBaseItem::m_defaultPropertyValues
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem23m_defaultProp'
+        'ertyValues',
+        self._valueOf(value),
+    )
+
+  @m_fakeSlots.SET
+  def _setM_fakeSlots(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    qdesigner_internal::WidgetDataBaseItem::m_fakeSlots'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_fakeSlots', value, QStringList)
+    #  writes the data member QStringList
+    #      qdesigner_internal::WidgetDataBaseItem::m_fakeSlots
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem11m_fakeSlots',
+        self._valueOf(value),
+    )
+
+  @m_fakeSignals.SET
+  def _setM_fakeSignals(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    qdesigner_internal::WidgetDataBaseItem::m_fakeSignals'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_fakeSignals', value, QStringList)
+    #  writes the data member QStringList
+    #      qdesigner_internal::WidgetDataBaseItem::m_fakeSignals
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18WidgetDataBaseItem13m_fakeSignals',
+        self._valueOf(value),
+    )
 
   @overload(str)
   def setName(self, name: str) -> None:

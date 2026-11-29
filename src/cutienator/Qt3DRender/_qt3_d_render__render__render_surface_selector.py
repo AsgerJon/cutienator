@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,6 +57,10 @@ class RenderSurfaceSelector(Qt3DRender.Render.FrameGraphNode):
   ritual and that Python can call so far, 7 names in all: 'renderTargetSize',
   'setRenderTargetSize', 'syncFromFrontEnd', 'surface', 'width', 'height',
   'devicePixelRatio'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DRender::Render::RenderSurfaceSelector that
+  Python can read are attributes, 6 in all: 'm_surfaceObj', 'm_surface',
+  'm_renderTargetSize', 'm_width', 'm_height', 'm_devicePixelRatio'; see the
+  section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -86,12 +92,108 @@ class RenderSurfaceSelector(Qt3DRender.Render.FrameGraphNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::RenderSurfaceSelector, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_surfaceObj = Field()
+  m_surface = Field()
+  m_renderTargetSize = Field()
+  m_width = Field()
+  m_height = Field()
+  m_devicePixelRatio = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_surfaceObj.GET
+  def _getM_surfaceObj(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    Qt3DRender::Render::RenderSurfaceSelector::m_surfaceObj'.
+    """
+    #  reads the data member QObject *
+    #      Qt3DRender::Render::RenderSurfaceSelector::m_surfaceObj
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render21RenderSurfaceSelector12m_surfaceOb'
+        'j',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @m_surface.GET
+  def _getM_surface(self) -> Optional[QSurface]:
+    """
+    Reads Qt's data member 'QSurface *
+    Qt3DRender::Render::RenderSurfaceSelector::m_surface'.
+    """
+    #  reads the data member QSurface *
+    #      Qt3DRender::Render::RenderSurfaceSelector::m_surface
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render21RenderSurfaceSelector9m_surface',
+    )
+    from ..QtGui import QSurface
+    return QSurface._cuteAt(address)
+
+  @m_renderTargetSize.GET
+  def _getM_renderTargetSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    Qt3DRender::Render::RenderSurfaceSelector::m_renderTargetSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::Render::RenderSurfaceSelector. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QSize
+    #      Qt3DRender::Render::RenderSurfaceSelector::m_renderTargetSize
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render21RenderSurfaceSelector18m_renderTar'
+        'getSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_width.GET
+  def _getM_width(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::Render::RenderSurfaceSelector::m_width'.
+    """
+    #  reads the data member int
+    #      Qt3DRender::Render::RenderSurfaceSelector::m_width
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render21RenderSurfaceSelector7m_width',
+    )
+
+  @m_height.GET
+  def _getM_height(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::Render::RenderSurfaceSelector::m_height'.
+    """
+    #  reads the data member int
+    #      Qt3DRender::Render::RenderSurfaceSelector::m_height
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render21RenderSurfaceSelector8m_height',
+    )
+
+  @m_devicePixelRatio.GET
+  def _getM_devicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::Render::RenderSurfaceSelector::m_devicePixelRatio'.
+    """
+    #  reads the data member float
+    #      Qt3DRender::Render::RenderSurfaceSelector::m_devicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render21RenderSurfaceSelector18m_devicePix'
+        'elRatio',
+    )
 
   def renderTargetSize(self) -> QSize:
     """
@@ -182,6 +284,108 @@ class RenderSurfaceSelector(Qt3DRender.Render.FrameGraphNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_surfaceObj.SET
+  def _setM_surfaceObj(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    Qt3DRender::Render::RenderSurfaceSelector::m_surfaceObj'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_surfaceObj', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      Qt3DRender::Render::RenderSurfaceSelector::m_surfaceObj
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render21RenderSurfaceSelector12m_surfaceOb'
+        'j',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @m_surface.SET
+  def _setM_surface(self, value: QSurface) -> None:
+    """
+    Writes Qt's data member 'QSurface *
+    Qt3DRender::Render::RenderSurfaceSelector::m_surface'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QSurface
+    if not isinstance(value, (QSurface, NoneType)):
+      raise TypeException('m_surface', value, QSurface, NoneType)
+    #  writes the data member QSurface *
+    #      Qt3DRender::Render::RenderSurfaceSelector::m_surface
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render21RenderSurfaceSelector9m_surface',
+        self._addressOf(value, 'QSurface'),
+    )
+
+  @m_renderTargetSize.SET
+  def _setM_renderTargetSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    Qt3DRender::Render::RenderSurfaceSelector::m_renderTargetSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_renderTargetSize', value, QSize)
+    #  writes the data member QSize
+    #      Qt3DRender::Render::RenderSurfaceSelector::m_renderTargetSize
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render21RenderSurfaceSelector18m_renderTar'
+        'getSize',
+        self._valueOf(value),
+    )
+
+  @m_width.SET
+  def _setM_width(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::Render::RenderSurfaceSelector::m_width'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_width', value, int)
+    #  writes the data member int
+    #      Qt3DRender::Render::RenderSurfaceSelector::m_width
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render21RenderSurfaceSelector7m_width',
+        value,
+    )
+
+  @m_height.SET
+  def _setM_height(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::Render::RenderSurfaceSelector::m_height'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_height', value, int)
+    #  writes the data member int
+    #      Qt3DRender::Render::RenderSurfaceSelector::m_height
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render21RenderSurfaceSelector8m_height',
+        value,
+    )
+
+  @m_devicePixelRatio.SET
+  def _setM_devicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::Render::RenderSurfaceSelector::m_devicePixelRatio'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_devicePixelRatio', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::Render::RenderSurfaceSelector::m_devicePixelRatio
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render21RenderSurfaceSelector18m_devicePix'
+        'elRatio',
+        value,
+    )
 
   @overload(QSize)
   def setRenderTargetSize(self, size: QSize) -> None:

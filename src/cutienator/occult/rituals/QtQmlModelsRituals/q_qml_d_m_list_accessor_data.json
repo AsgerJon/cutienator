@@ -33,6 +33,16 @@
     ],
     "ritual_own_ZN22QQmlDMListAccessorData8setValueERK7QStringRK8QVariant": [
       "nothing", "address", "text", "address"
+    ],
+    "ritual_get_22QQmlDMListAccessorData10cachedData": ["address", "address"],
+    "ritual_set_22QQmlDMListAccessorData10cachedData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQmlDMListAccessorData15cachedDataClean": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQmlDMListAccessorData15cachedDataClean": [
+      "nothing", "address", "bool"
     ]
   }
 }

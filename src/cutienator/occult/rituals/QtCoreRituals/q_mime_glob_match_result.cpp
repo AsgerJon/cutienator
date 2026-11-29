@@ -89,3 +89,109 @@ void ritual_ZN20QMimeGlobMatchResultD1Ev(QMimeGlobMatchResult *self) {
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+#include <QtCore/qlist.h>
+
+//  QMimeGlobMatchResult::QMimeGlobMatchResult()
+extern "C" Q_DECL_EXPORT
+QMimeGlobMatchResult *ritual_ZN20QMimeGlobMatchResultC1Ev() {
+  return new QMimeGlobMatchResult();
+}
+
+//  QMimeGlobMatchResult::QMimeGlobMatchResult(const QMimeGlobMatchResult
+//      &other)
+extern "C" Q_DECL_EXPORT
+QMimeGlobMatchResult *ritual_ZN20QMimeGlobMatchResultC1ERKS_(
+    const QMimeGlobMatchResult *other) {
+  return new QMimeGlobMatchResult(*other);
+}
+
+//  reads the data member QStringList
+//      QMimeGlobMatchResult::m_matchingMimeTypes
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_20QMimeGlobMatchResult19m_matchingMimeTypes(
+    QMimeGlobMatchResult *self) {
+  return &self->m_matchingMimeTypes;
+}
+
+//  writes the data member QStringList
+//      QMimeGlobMatchResult::m_matchingMimeTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMimeGlobMatchResult19m_matchingMimeTypes(
+    QMimeGlobMatchResult *self,
+    const QList<QString> *value) {
+  self->m_matchingMimeTypes = *value;
+}
+
+//  reads the data member QStringList
+//      QMimeGlobMatchResult::m_allMatchingMimeTypes
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_20QMimeGlobMatchResult22m_allMatchingMimeTypes(
+    QMimeGlobMatchResult *self) {
+  return &self->m_allMatchingMimeTypes;
+}
+
+//  writes the data member QStringList
+//      QMimeGlobMatchResult::m_allMatchingMimeTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMimeGlobMatchResult22m_allMatchingMimeTypes(
+    QMimeGlobMatchResult *self,
+    const QList<QString> *value) {
+  self->m_allMatchingMimeTypes = *value;
+}
+
+//  reads the data member int QMimeGlobMatchResult::m_weight
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QMimeGlobMatchResult8m_weight(QMimeGlobMatchResult *self) {
+  return self->m_weight;
+}
+
+//  writes the data member int QMimeGlobMatchResult::m_weight
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMimeGlobMatchResult8m_weight(
+    QMimeGlobMatchResult *self,
+    int value) {
+  self->m_weight = value;
+}
+
+//  reads the data member qsizetype
+//      QMimeGlobMatchResult::m_matchingPatternLength
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QMimeGlobMatchResult23m_matchingPatternLength(
+    QMimeGlobMatchResult *self) {
+  return self->m_matchingPatternLength;
+}
+
+//  writes the data member qsizetype
+//      QMimeGlobMatchResult::m_matchingPatternLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMimeGlobMatchResult23m_matchingPatternLength(
+    QMimeGlobMatchResult *self,
+    qsizetype value) {
+  self->m_matchingPatternLength = value;
+}
+
+//  reads the data member qsizetype QMimeGlobMatchResult::m_knownSuffixLength
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QMimeGlobMatchResult19m_knownSuffixLength(
+    QMimeGlobMatchResult *self) {
+  return self->m_knownSuffixLength;
+}
+
+//  writes the data member qsizetype
+//      QMimeGlobMatchResult::m_knownSuffixLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMimeGlobMatchResult19m_knownSuffixLength(
+    QMimeGlobMatchResult *self,
+    qsizetype value) {
+  self->m_knownSuffixLength = value;
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

@@ -202,3 +202,45 @@ void ritual_ZN25QHttpNetworkHeaderPrivateD1Ev(
 
 #endif  // QT_CONFIG(http)
 #endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (defined(Q_OS_WASM)) || (QT_CONFIG(http))
+#if QT_CONFIG(http)
+#include <QtNetwork/6.12.0/QtNetwork/private/qhttpheaderparser_p.h>
+
+//  reads the data member QUrl QHttpNetworkHeaderPrivate::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_25QHttpNetworkHeaderPrivate3url(
+    QHttpNetworkHeaderPrivate *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl QHttpNetworkHeaderPrivate::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QHttpNetworkHeaderPrivate3url(
+    QHttpNetworkHeaderPrivate *self,
+    const QUrl *value) {
+  self->url = *value;
+}
+
+//  reads the data member QHttpHeaderParser QHttpNetworkHeaderPrivate::parser
+extern "C" Q_DECL_EXPORT
+QHttpHeaderParser *ritual_get_25QHttpNetworkHeaderPrivate6parser(
+    QHttpNetworkHeaderPrivate *self) {
+  return &self->parser;
+}
+
+//  writes the data member QHttpHeaderParser
+//      QHttpNetworkHeaderPrivate::parser
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QHttpNetworkHeaderPrivate6parser(
+    QHttpNetworkHeaderPrivate *self,
+    const QHttpHeaderParser *value) {
+  self->parser = *value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))

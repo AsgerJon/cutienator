@@ -1024,3 +1024,90 @@ bool ritual_ZeqRKN25QCDistanceFieldGlyphCache7FontKeyES2_(
     const QCDistanceFieldGlyphCache::FontKey *f2) {
   return operator==(*f1, *f2);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QFontEngine *
+//      QCDistanceFieldGlyphCache::m_lastFontEngine
+extern "C" Q_DECL_EXPORT
+QFontEngine *ritual_get_25QCDistanceFieldGlyphCache16m_lastFontEngine(
+    QCDistanceFieldGlyphCache *self) {
+  return self->m_lastFontEngine;
+}
+
+//  writes the data member QFontEngine *
+//      QCDistanceFieldGlyphCache::m_lastFontEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCDistanceFieldGlyphCache16m_lastFontEngine(
+    QCDistanceFieldGlyphCache *self,
+    QFontEngine *value) {
+  self->m_lastFontEngine = value;
+}
+
+//  reads the data member FontKeyData *
+//      QCDistanceFieldGlyphCache::m_lastFontKeyData
+extern "C" Q_DECL_EXPORT
+QCDistanceFieldGlyphCache::FontKeyData *ritual_get_25QCDistanceFieldGlyphCache17m_lastFontKeyData(
+    QCDistanceFieldGlyphCache *self) {
+  return self->m_lastFontKeyData;
+}
+
+//  writes the data member FontKeyData *
+//      QCDistanceFieldGlyphCache::m_lastFontKeyData
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCDistanceFieldGlyphCache17m_lastFontKeyData(
+    QCDistanceFieldGlyphCache *self,
+    QCDistanceFieldGlyphCache::FontKeyData *value) {
+  self->m_lastFontKeyData = value;
+}
+
+//  reads the data member QRhi * QCDistanceFieldGlyphCache::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_25QCDistanceFieldGlyphCache5m_rhi(
+    QCDistanceFieldGlyphCache *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QCDistanceFieldGlyphCache::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCDistanceFieldGlyphCache5m_rhi(
+    QCDistanceFieldGlyphCache *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member QCRhiColorGlyphCache *
+//      QCDistanceFieldGlyphCache::m_colorCache
+extern "C" Q_DECL_EXPORT
+QCRhiColorGlyphCache *ritual_get_25QCDistanceFieldGlyphCache12m_colorCache(
+    QCDistanceFieldGlyphCache *self) {
+  return self->m_colorCache;
+}
+
+//  writes the data member QCRhiColorGlyphCache *
+//      QCDistanceFieldGlyphCache::m_colorCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCDistanceFieldGlyphCache12m_colorCache(
+    QCDistanceFieldGlyphCache *self,
+    QCRhiColorGlyphCache *value) {
+  self->m_colorCache = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QCDistanceFieldGlyphCache::m_prevColorGlyphTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_25QCDistanceFieldGlyphCache23m_prevColorGlyphTexture(
+    QCDistanceFieldGlyphCache *self) {
+  return self->m_prevColorGlyphTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QCDistanceFieldGlyphCache::m_prevColorGlyphTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCDistanceFieldGlyphCache23m_prevColorGlyphTexture(
+    QCDistanceFieldGlyphCache *self,
+    QRhiTexture *value) {
+  self->m_prevColorGlyphTexture = value;
+}

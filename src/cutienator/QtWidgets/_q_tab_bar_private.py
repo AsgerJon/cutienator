@@ -15,18 +15,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractAnimation, QVariantAnimation
-from . import QWidgetPrivate
+from ..QtCore import Qt, QAbstractAnimation, QHash, QList, QVariantAnimation
+from . import QTabBar, QWidgetPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QPoint, QRect, QSize, QVariant
   from ..QtGui import QIcon
-  from . import QStyleOptionTab, QStyleOptionTabBarBase, QTabBar
+  from . import QStyleOptionTab, QStyleOptionTabBarBase
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -35,7 +37,6 @@ else:
   QSize = WAIT['QSize']
   QStyleOptionTab = WAIT['QStyleOptionTab']
   QStyleOptionTabBarBase = WAIT['QStyleOptionTabBarBase']
-  QTabBar = WAIT['QTabBar']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -62,7 +63,16 @@ class QTabBarPrivate(QWidgetPrivate):
   'setupMovableTab', 'autoHideTabs', 'scrollRect', 'normalizedScrollRect',
   'hoveredTabIndex', 'initBasicStyleOption', 'makeVisible', 'lastVisibleTab',
   'initStyleBaseOption', 'killSwitchTabTimer'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QTabBarPrivate that Python
+  can read are attributes, 33 in all: 'hoverRect', 'dragStartPosition',
+  'mousePosition', 'accumulatedAngleDelta', 'iconSize', 'rightB', 'leftB',
+  'movingTab', 'hoverIndex', 'switchTabCurrentIndex', 'elideMode',
+  'selectionBehaviorOnRemove', 'shape', 'mouseButtons', 'currentIndex',
+  'pressedIndex', 'firstVisible', 'lastVisible', 'scrollOffset',
+  'layoutDirty', 'drawBase', 'elideModeSetByUser', 'useScrollButtons',
+  'useScrollButtonsSetByUser', 'expanding', 'closeButtonOnTabs', 'movable',
+  'dragInProgress', 'documentMode', 'autoHide', 'changeCurrentOnDrag',
+  'tabList', 'textSizes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,7 +119,12 @@ class QTabBarPrivate(QWidgetPrivate):
 
     Every function of Qt's QTabBarPrivate::Tab that has a ritual and that
     Python can call so far, 1 name in all: 'startAnimation'. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 1 way; see '__init__'. The data members of Qt's
+    QTabBarPrivate::Tab that Python can read are attributes, 18 in all:
+    'text', 'toolTip', 'whatsThis', 'accessibleName', 'icon', 'rect',
+    'minRect', 'maxRect', 'textColor', 'data', 'leftWidget', 'rightWidget',
+    'shortcutId', 'lastTab', 'dragOffset', 'enabled', 'visible',
+    'measuringMinimum'; see the section 'NAMESPACE'.
 
     What has no ritual
     ------------------
@@ -155,13 +170,18 @@ class QTabBarPrivate(QWidgetPrivate):
       Every function of Qt's QTabBarPrivate::Tab::TabBarAnimation that has a
       ritual and that Python can call so far, 2 names in all:
       'updateCurrentValue', 'updateState'. None can be made from Python: one
-      comes out of a function of another class that gives one back.
+      comes out of a function of another class that gives one back. The data
+      members of Qt's QTabBarPrivate::Tab::TabBarAnimation that Python can
+      read are attributes, 1 in all: 'priv'; see the section 'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
 
       - Qt's 'QTabBarPrivate::Tab::TabBarAnimation::TabBarAnimation(Tab *t,
         QTabBarPrivate *_priv)': names a class it is written two deep inside.
+      - Qt's 'reads the data member Tab *
+        QTabBarPrivate::Tab::TabBarAnimation::tab': gives a class it is
+        written two deep inside.
 
       What to expect
       --------------
@@ -206,6 +226,13 @@ class QTabBarPrivate(QWidgetPrivate):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's QTabBarPrivate::Tab::TabBarAnimation, each
+      #  read and written by rituals of its own. A member that is a value of
+      #  a class is read in place: what reading it gives stands for the
+      #  member itself, so a change made through it changes this object, as
+      #  in C++. One that cannot be changed has no function writing it, and
+      #  writing it is refused.
+      priv = Field()
 
       #  Virtual Variables
 
@@ -213,9 +240,38 @@ class QTabBarPrivate(QWidgetPrivate):
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      @priv.GET
+      def _getPriv(self) -> Optional[QTabBarPrivate]:
+        """
+        Reads Qt's data member 'QTabBarPrivate *
+        QTabBarPrivate::Tab::TabBarAnimation::priv'.
+        """
+        #  reads the data member QTabBarPrivate *
+        #      QTabBarPrivate::Tab::TabBarAnimation::priv
+        address = self.uglySide.call(
+            'ritual_get_14QTabBarPrivate3Tab15TabBarAnimation4priv',
+        )
+        return QTabBarPrivate._cuteAt(address)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @priv.SET
+      def _setPriv(self, value: QTabBarPrivate) -> None:
+        """
+        Writes Qt's data member 'QTabBarPrivate *
+        QTabBarPrivate::Tab::TabBarAnimation::priv'. Anything but what the
+        member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, (QTabBarPrivate, NoneType)):
+          raise TypeException('priv', value, QTabBarPrivate, NoneType)
+        #  writes the data member QTabBarPrivate *
+        #      QTabBarPrivate::Tab::TabBarAnimation::priv
+        self.uglySide.call(
+            'ritual_set_14QTabBarPrivate3Tab15TabBarAnimation4priv',
+            self._addressOf(value),
+        )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,6 +398,29 @@ class QTabBarPrivate(QWidgetPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QTabBarPrivate::Tab, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    text = Field()
+    toolTip = Field()
+    whatsThis = Field()
+    accessibleName = Field()
+    icon = Field()
+    rect = Field()
+    minRect = Field()
+    maxRect = Field()
+    textColor = Field()
+    data = Field()
+    leftWidget = Field()
+    rightWidget = Field()
+    shortcutId = Field()
+    lastTab = Field()
+    dragOffset = Field()
+    enabled = Field()
+    visible = Field()
+    measuringMinimum = Field()
 
     #  Virtual Variables
 
@@ -349,9 +428,433 @@ class QTabBarPrivate(QWidgetPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @text.GET
+    def _getText(self) -> str:
+      """
+      Reads Qt's data member 'QString QTabBarPrivate::Tab::text'.
+      """
+      #  reads the data member QString QTabBarPrivate::Tab::text
+      return self.uglySide.call('ritual_get_14QTabBarPrivate3Tab4text')
+
+    @toolTip.GET
+    def _getToolTip(self) -> str:
+      """
+      Reads Qt's data member 'QString QTabBarPrivate::Tab::toolTip'.
+      """
+      #  reads the data member QString QTabBarPrivate::Tab::toolTip
+      return self.uglySide.call('ritual_get_14QTabBarPrivate3Tab7toolTip')
+
+    @whatsThis.GET
+    def _getWhatsThis(self) -> str:
+      """
+      Reads Qt's data member 'QString QTabBarPrivate::Tab::whatsThis'.
+      """
+      #  reads the data member QString QTabBarPrivate::Tab::whatsThis
+      return self.uglySide.call('ritual_get_14QTabBarPrivate3Tab9whatsThis')
+
+    @accessibleName.GET
+    def _getAccessibleName(self) -> str:
+      """
+      Reads Qt's data member 'QString QTabBarPrivate::Tab::accessibleName'.
+      """
+      #  reads the data member QString QTabBarPrivate::Tab::accessibleName
+      return self.uglySide.call(
+          'ritual_get_14QTabBarPrivate3Tab14accessibleName',
+      )
+
+    @icon.GET
+    def _getIcon(self) -> QIcon:
+      """
+      Reads Qt's data member 'QIcon QTabBarPrivate::Tab::icon' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QTabBarPrivate::Tab. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QIcon QTabBarPrivate::Tab::icon
+      address = self.uglySide.call('ritual_get_14QTabBarPrivate3Tab4icon')
+      from ..QtGui import QIcon
+      return QIcon._cuteInside(address, self)
+
+    @rect.GET
+    def _getRect(self) -> QRect:
+      """
+      Reads Qt's data member 'QRect QTabBarPrivate::Tab::rect' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QTabBarPrivate::Tab. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QRect QTabBarPrivate::Tab::rect
+      address = self.uglySide.call('ritual_get_14QTabBarPrivate3Tab4rect')
+      from ..QtCore import QRect
+      return QRect._cuteInside(address, self)
+
+    @minRect.GET
+    def _getMinRect(self) -> QRect:
+      """
+      Reads Qt's data member 'QRect QTabBarPrivate::Tab::minRect' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QTabBarPrivate::Tab. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QRect QTabBarPrivate::Tab::minRect
+      address = self.uglySide.call('ritual_get_14QTabBarPrivate3Tab7minRect')
+      from ..QtCore import QRect
+      return QRect._cuteInside(address, self)
+
+    @maxRect.GET
+    def _getMaxRect(self) -> QRect:
+      """
+      Reads Qt's data member 'QRect QTabBarPrivate::Tab::maxRect' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QTabBarPrivate::Tab. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QRect QTabBarPrivate::Tab::maxRect
+      address = self.uglySide.call('ritual_get_14QTabBarPrivate3Tab7maxRect')
+      from ..QtCore import QRect
+      return QRect._cuteInside(address, self)
+
+    @textColor.GET
+    def _getTextColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor QTabBarPrivate::Tab::textColor' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QTabBarPrivate::Tab. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QColor QTabBarPrivate::Tab::textColor
+      address = self.uglySide.call(
+          'ritual_get_14QTabBarPrivate3Tab9textColor',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @data.GET
+    def _getData(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant QTabBarPrivate::Tab::data' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QTabBarPrivate::Tab. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QVariant QTabBarPrivate::Tab::data
+      address = self.uglySide.call('ritual_get_14QTabBarPrivate3Tab4data')
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
+    @leftWidget.GET
+    def _getLeftWidget(self) -> Optional[QWidget]:
+      """
+      Reads Qt's data member 'QWidget * QTabBarPrivate::Tab::leftWidget'.
+      """
+      #  reads the data member QWidget * QTabBarPrivate::Tab::leftWidget
+      address = self.uglySide.call(
+          'ritual_get_14QTabBarPrivate3Tab10leftWidget',
+      )
+      from . import QWidget
+      return QWidget._cuteAt(address)
+
+    @rightWidget.GET
+    def _getRightWidget(self) -> Optional[QWidget]:
+      """
+      Reads Qt's data member 'QWidget * QTabBarPrivate::Tab::rightWidget'.
+      """
+      #  reads the data member QWidget * QTabBarPrivate::Tab::rightWidget
+      address = self.uglySide.call(
+          'ritual_get_14QTabBarPrivate3Tab11rightWidget',
+      )
+      from . import QWidget
+      return QWidget._cuteAt(address)
+
+    @shortcutId.GET
+    def _getShortcutId(self) -> int:
+      """
+      Reads Qt's data member 'int QTabBarPrivate::Tab::shortcutId'.
+      """
+      #  reads the data member int QTabBarPrivate::Tab::shortcutId
+      return self.uglySide.call(
+          'ritual_get_14QTabBarPrivate3Tab10shortcutId',
+      )
+
+    @lastTab.GET
+    def _getLastTab(self) -> int:
+      """
+      Reads Qt's data member 'int QTabBarPrivate::Tab::lastTab'.
+      """
+      #  reads the data member int QTabBarPrivate::Tab::lastTab
+      return self.uglySide.call('ritual_get_14QTabBarPrivate3Tab7lastTab')
+
+    @dragOffset.GET
+    def _getDragOffset(self) -> int:
+      """
+      Reads Qt's data member 'int QTabBarPrivate::Tab::dragOffset'.
+      """
+      #  reads the data member int QTabBarPrivate::Tab::dragOffset
+      return self.uglySide.call(
+          'ritual_get_14QTabBarPrivate3Tab10dragOffset',
+      )
+
+    @enabled.GET
+    def _getEnabled(self) -> int:
+      """
+      Reads Qt's data member 'uint QTabBarPrivate::Tab::enabled'.
+      """
+      #  reads the data member uint QTabBarPrivate::Tab::enabled
+      return self.uglySide.call('ritual_get_14QTabBarPrivate3Tab7enabled')
+
+    @visible.GET
+    def _getVisible(self) -> int:
+      """
+      Reads Qt's data member 'uint QTabBarPrivate::Tab::visible'.
+      """
+      #  reads the data member uint QTabBarPrivate::Tab::visible
+      return self.uglySide.call('ritual_get_14QTabBarPrivate3Tab7visible')
+
+    @measuringMinimum.GET
+    def _getMeasuringMinimum(self) -> int:
+      """
+      Reads Qt's data member 'uint QTabBarPrivate::Tab::measuringMinimum'.
+      """
+      #  reads the data member uint QTabBarPrivate::Tab::measuringMinimum
+      return self.uglySide.call(
+          'ritual_get_14QTabBarPrivate3Tab16measuringMinimum',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @text.SET
+    def _setText(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QTabBarPrivate::Tab::text'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('text', value, str)
+      #  writes the data member QString QTabBarPrivate::Tab::text
+      self.uglySide.call('ritual_set_14QTabBarPrivate3Tab4text', value)
+
+    @toolTip.SET
+    def _setToolTip(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QTabBarPrivate::Tab::toolTip'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('toolTip', value, str)
+      #  writes the data member QString QTabBarPrivate::Tab::toolTip
+      self.uglySide.call('ritual_set_14QTabBarPrivate3Tab7toolTip', value)
+
+    @whatsThis.SET
+    def _setWhatsThis(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QTabBarPrivate::Tab::whatsThis'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('whatsThis', value, str)
+      #  writes the data member QString QTabBarPrivate::Tab::whatsThis
+      self.uglySide.call('ritual_set_14QTabBarPrivate3Tab9whatsThis', value)
+
+    @accessibleName.SET
+    def _setAccessibleName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QTabBarPrivate::Tab::accessibleName'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('accessibleName', value, str)
+      #  writes the data member QString QTabBarPrivate::Tab::accessibleName
+      self.uglySide.call(
+          'ritual_set_14QTabBarPrivate3Tab14accessibleName', value,
+      )
+
+    @icon.SET
+    def _setIcon(self, value: QIcon) -> None:
+      """
+      Writes Qt's data member 'QIcon QTabBarPrivate::Tab::icon'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QIcon
+      if not isinstance(value, QIcon):
+        raise TypeException('icon', value, QIcon)
+      #  writes the data member QIcon QTabBarPrivate::Tab::icon
+      self.uglySide.call(
+          'ritual_set_14QTabBarPrivate3Tab4icon', self._valueOf(value),
+      )
+
+    @rect.SET
+    def _setRect(self, value: QRect) -> None:
+      """
+      Writes Qt's data member 'QRect QTabBarPrivate::Tab::rect'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRect
+      if not isinstance(value, QRect):
+        raise TypeException('rect', value, QRect)
+      #  writes the data member QRect QTabBarPrivate::Tab::rect
+      self.uglySide.call(
+          'ritual_set_14QTabBarPrivate3Tab4rect', self._valueOf(value),
+      )
+
+    @minRect.SET
+    def _setMinRect(self, value: QRect) -> None:
+      """
+      Writes Qt's data member 'QRect QTabBarPrivate::Tab::minRect'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRect
+      if not isinstance(value, QRect):
+        raise TypeException('minRect', value, QRect)
+      #  writes the data member QRect QTabBarPrivate::Tab::minRect
+      self.uglySide.call(
+          'ritual_set_14QTabBarPrivate3Tab7minRect', self._valueOf(value),
+      )
+
+    @maxRect.SET
+    def _setMaxRect(self, value: QRect) -> None:
+      """
+      Writes Qt's data member 'QRect QTabBarPrivate::Tab::maxRect'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRect
+      if not isinstance(value, QRect):
+        raise TypeException('maxRect', value, QRect)
+      #  writes the data member QRect QTabBarPrivate::Tab::maxRect
+      self.uglySide.call(
+          'ritual_set_14QTabBarPrivate3Tab7maxRect', self._valueOf(value),
+      )
+
+    @textColor.SET
+    def _setTextColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor QTabBarPrivate::Tab::textColor'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('textColor', value, QColor)
+      #  writes the data member QColor QTabBarPrivate::Tab::textColor
+      self.uglySide.call(
+          'ritual_set_14QTabBarPrivate3Tab9textColor', self._valueOf(value),
+      )
+
+    @data.SET
+    def _setData(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant QTabBarPrivate::Tab::data'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('data', value, QVariant)
+      #  writes the data member QVariant QTabBarPrivate::Tab::data
+      self.uglySide.call(
+          'ritual_set_14QTabBarPrivate3Tab4data', self._valueOf(value),
+      )
+
+    @leftWidget.SET
+    def _setLeftWidget(self, value: QWidget) -> None:
+      """
+      Writes Qt's data member 'QWidget * QTabBarPrivate::Tab::leftWidget'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QWidget
+      if not isinstance(value, (QWidget, NoneType)):
+        raise TypeException('leftWidget', value, QWidget, NoneType)
+      #  writes the data member QWidget * QTabBarPrivate::Tab::leftWidget
+      self.uglySide.call(
+          'ritual_set_14QTabBarPrivate3Tab10leftWidget',
+          self._addressOf(value),
+      )
+
+    @rightWidget.SET
+    def _setRightWidget(self, value: QWidget) -> None:
+      """
+      Writes Qt's data member 'QWidget * QTabBarPrivate::Tab::rightWidget'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QWidget
+      if not isinstance(value, (QWidget, NoneType)):
+        raise TypeException('rightWidget', value, QWidget, NoneType)
+      #  writes the data member QWidget * QTabBarPrivate::Tab::rightWidget
+      self.uglySide.call(
+          'ritual_set_14QTabBarPrivate3Tab11rightWidget',
+          self._addressOf(value),
+      )
+
+    @shortcutId.SET
+    def _setShortcutId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTabBarPrivate::Tab::shortcutId'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('shortcutId', value, int)
+      #  writes the data member int QTabBarPrivate::Tab::shortcutId
+      self.uglySide.call(
+          'ritual_set_14QTabBarPrivate3Tab10shortcutId', value,
+      )
+
+    @lastTab.SET
+    def _setLastTab(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTabBarPrivate::Tab::lastTab'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lastTab', value, int)
+      #  writes the data member int QTabBarPrivate::Tab::lastTab
+      self.uglySide.call('ritual_set_14QTabBarPrivate3Tab7lastTab', value)
+
+    @dragOffset.SET
+    def _setDragOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTabBarPrivate::Tab::dragOffset'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('dragOffset', value, int)
+      #  writes the data member int QTabBarPrivate::Tab::dragOffset
+      self.uglySide.call(
+          'ritual_set_14QTabBarPrivate3Tab10dragOffset', value,
+      )
+
+    @enabled.SET
+    def _setEnabled(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QTabBarPrivate::Tab::enabled'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('enabled', value, int)
+      #  writes the data member uint QTabBarPrivate::Tab::enabled
+      self.uglySide.call('ritual_set_14QTabBarPrivate3Tab7enabled', value)
+
+    @visible.SET
+    def _setVisible(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QTabBarPrivate::Tab::visible'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('visible', value, int)
+      #  writes the data member uint QTabBarPrivate::Tab::visible
+      self.uglySide.call('ritual_set_14QTabBarPrivate3Tab7visible', value)
+
+    @measuringMinimum.SET
+    def _setMeasuringMinimum(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QTabBarPrivate::Tab::measuringMinimum'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('measuringMinimum', value, int)
+      #  writes the data member uint QTabBarPrivate::Tab::measuringMinimum
+      self.uglySide.call(
+          'ritual_set_14QTabBarPrivate3Tab16measuringMinimum', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,6 +943,18 @@ class QTabBarPrivate(QWidgetPrivate):
           self._addressOf(priv), duration,
       )
 
+  #  Qt's 'QList<QTabBarPrivate::Tab *>': the list of QTabBarPrivate::Tab,
+  #  which 'QList[Tab]' gives. It is made here, so that there is one as soon
+  #  as there can be a QTabBarPrivate::Tab.
+  QList.createKind(
+      Tab, 'address',
+      make='ritual_list_make_QTabBarPrivate__Tab_ptr',
+      add='ritual_list_add_QTabBarPrivate__Tab_ptr',
+      size='ritual_list_size_QTabBarPrivate__Tab_ptr',
+      at='ritual_list_at_QTabBarPrivate__Tab_ptr',
+      drop='ritual_list_drop_QTabBarPrivate__Tab_ptr',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -503,12 +1018,379 @@ class QTabBarPrivate(QWidgetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTabBarPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  hoverRect = Field()
+  dragStartPosition = Field()
+  mousePosition = Field()
+  accumulatedAngleDelta = Field()
+  iconSize = Field()
+  rightB = Field()
+  leftB = Field()
+  movingTab = Field()
+  hoverIndex = Field()
+  switchTabCurrentIndex = Field()
+  elideMode = Field()
+  selectionBehaviorOnRemove = Field()
+  shape = Field()
+  mouseButtons = Field()
+  currentIndex = Field()
+  pressedIndex = Field()
+  firstVisible = Field()
+  lastVisible = Field()
+  scrollOffset = Field()
+  layoutDirty = Field()
+  drawBase = Field()
+  elideModeSetByUser = Field()
+  useScrollButtons = Field()
+  useScrollButtonsSetByUser = Field()
+  expanding = Field()
+  closeButtonOnTabs = Field()
+  movable = Field()
+  dragInProgress = Field()
+  documentMode = Field()
+  autoHide = Field()
+  changeCurrentOnDrag = Field()
+  tabList = Field()
+  textSizes = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hoverRect.GET
+  def _getHoverRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QTabBarPrivate::hoverRect' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QTabBarPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QTabBarPrivate::hoverRect
+    address = self.uglySide.call('ritual_get_14QTabBarPrivate9hoverRect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @dragStartPosition.GET
+  def _getDragStartPosition(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QTabBarPrivate::dragStartPosition' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTabBarPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPoint QTabBarPrivate::dragStartPosition
+    address = self.uglySide.call(
+        'ritual_get_14QTabBarPrivate17dragStartPosition',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @mousePosition.GET
+  def _getMousePosition(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QTabBarPrivate::mousePosition' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QTabBarPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint QTabBarPrivate::mousePosition
+    address = self.uglySide.call(
+        'ritual_get_14QTabBarPrivate13mousePosition',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @accumulatedAngleDelta.GET
+  def _getAccumulatedAngleDelta(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QTabBarPrivate::accumulatedAngleDelta' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTabBarPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPoint QTabBarPrivate::accumulatedAngleDelta
+    address = self.uglySide.call(
+        'ritual_get_14QTabBarPrivate21accumulatedAngleDelta',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @iconSize.GET
+  def _getIconSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QTabBarPrivate::iconSize' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QTabBarPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QTabBarPrivate::iconSize
+    address = self.uglySide.call('ritual_get_14QTabBarPrivate8iconSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @rightB.GET
+  def _getRightB(self) -> Optional[QToolButton]:
+    """
+    Reads Qt's data member 'QToolButton * QTabBarPrivate::rightB'.
+    """
+    #  reads the data member QToolButton * QTabBarPrivate::rightB
+    address = self.uglySide.call('ritual_get_14QTabBarPrivate6rightB')
+    from . import QToolButton
+    return QToolButton._cuteAt(address)
+
+  @leftB.GET
+  def _getLeftB(self) -> Optional[QToolButton]:
+    """
+    Reads Qt's data member 'QToolButton * QTabBarPrivate::leftB'.
+    """
+    #  reads the data member QToolButton * QTabBarPrivate::leftB
+    address = self.uglySide.call('ritual_get_14QTabBarPrivate5leftB')
+    from . import QToolButton
+    return QToolButton._cuteAt(address)
+
+  @movingTab.GET
+  def _getMovingTab(self) -> Optional[QMovableTabWidget]:
+    """
+    Reads Qt's data member 'QMovableTabWidget * QTabBarPrivate::movingTab'.
+    """
+    #  reads the data member QMovableTabWidget * QTabBarPrivate::movingTab
+    address = self.uglySide.call('ritual_get_14QTabBarPrivate9movingTab')
+    from . import QMovableTabWidget
+    return QMovableTabWidget._cuteAt(address)
+
+  @hoverIndex.GET
+  def _getHoverIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QTabBarPrivate::hoverIndex'.
+    """
+    #  reads the data member int QTabBarPrivate::hoverIndex
+    return self.uglySide.call('ritual_get_14QTabBarPrivate10hoverIndex')
+
+  @switchTabCurrentIndex.GET
+  def _getSwitchTabCurrentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QTabBarPrivate::switchTabCurrentIndex'.
+    """
+    #  reads the data member int QTabBarPrivate::switchTabCurrentIndex
+    return self.uglySide.call(
+        'ritual_get_14QTabBarPrivate21switchTabCurrentIndex',
+    )
+
+  @elideMode.GET
+  def _getElideMode(self) -> Qt.TextElideMode:
+    """
+    Reads Qt's data member 'Qt::TextElideMode QTabBarPrivate::elideMode'.
+    """
+    #  reads the data member Qt::TextElideMode QTabBarPrivate::elideMode
+    return Qt.TextElideMode(self.uglySide.call(
+        'ritual_get_14QTabBarPrivate9elideMode',
+    ))
+
+  @selectionBehaviorOnRemove.GET
+  def _getSelectionBehaviorOnRemove(self) -> QTabBar.SelectionBehavior:
+    """
+    Reads Qt's data member 'QTabBar::SelectionBehavior
+    QTabBarPrivate::selectionBehaviorOnRemove'.
+    """
+    #  reads the data member QTabBar::SelectionBehavior
+    #      QTabBarPrivate::selectionBehaviorOnRemove
+    return QTabBar.SelectionBehavior(self.uglySide.call(
+        'ritual_get_14QTabBarPrivate25selectionBehaviorOnRemove',
+    ))
+
+  @shape.GET
+  def _getShape(self) -> QTabBar.Shape:
+    """
+    Reads Qt's data member 'QTabBar::Shape QTabBarPrivate::shape'.
+    """
+    #  reads the data member QTabBar::Shape QTabBarPrivate::shape
+    return QTabBar.Shape(self.uglySide.call(
+        'ritual_get_14QTabBarPrivate5shape',
+    ))
+
+  @mouseButtons.GET
+  def _getMouseButtons(self) -> Qt.MouseButtons:
+    """
+    Reads Qt's data member 'Qt::MouseButtons QTabBarPrivate::mouseButtons'.
+    """
+    #  reads the data member Qt::MouseButtons QTabBarPrivate::mouseButtons
+    return Qt.MouseButtons(self.uglySide.call(
+        'ritual_get_14QTabBarPrivate12mouseButtons',
+    ))
+
+  @currentIndex.GET
+  def _getCurrentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QTabBarPrivate::currentIndex'.
+    """
+    #  reads the data member int QTabBarPrivate::currentIndex
+    return self.uglySide.call('ritual_get_14QTabBarPrivate12currentIndex')
+
+  @pressedIndex.GET
+  def _getPressedIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QTabBarPrivate::pressedIndex'.
+    """
+    #  reads the data member int QTabBarPrivate::pressedIndex
+    return self.uglySide.call('ritual_get_14QTabBarPrivate12pressedIndex')
+
+  @firstVisible.GET
+  def _getFirstVisible(self) -> int:
+    """
+    Reads Qt's data member 'int QTabBarPrivate::firstVisible'.
+    """
+    #  reads the data member int QTabBarPrivate::firstVisible
+    return self.uglySide.call('ritual_get_14QTabBarPrivate12firstVisible')
+
+  @lastVisible.GET
+  def _getLastVisible(self) -> int:
+    """
+    Reads Qt's data member 'int QTabBarPrivate::lastVisible'.
+    """
+    #  reads the data member int QTabBarPrivate::lastVisible
+    return self.uglySide.call('ritual_get_14QTabBarPrivate11lastVisible')
+
+  @scrollOffset.GET
+  def _getScrollOffset(self) -> int:
+    """
+    Reads Qt's data member 'int QTabBarPrivate::scrollOffset'.
+    """
+    #  reads the data member int QTabBarPrivate::scrollOffset
+    return self.uglySide.call('ritual_get_14QTabBarPrivate12scrollOffset')
+
+  @layoutDirty.GET
+  def _getLayoutDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTabBarPrivate::layoutDirty'.
+    """
+    #  reads the data member bool QTabBarPrivate::layoutDirty
+    return self.uglySide.call('ritual_get_14QTabBarPrivate11layoutDirty')
+
+  @drawBase.GET
+  def _getDrawBase(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTabBarPrivate::drawBase'.
+    """
+    #  reads the data member bool QTabBarPrivate::drawBase
+    return self.uglySide.call('ritual_get_14QTabBarPrivate8drawBase')
+
+  @elideModeSetByUser.GET
+  def _getElideModeSetByUser(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTabBarPrivate::elideModeSetByUser'.
+    """
+    #  reads the data member bool QTabBarPrivate::elideModeSetByUser
+    return self.uglySide.call(
+        'ritual_get_14QTabBarPrivate18elideModeSetByUser',
+    )
+
+  @useScrollButtons.GET
+  def _getUseScrollButtons(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTabBarPrivate::useScrollButtons'.
+    """
+    #  reads the data member bool QTabBarPrivate::useScrollButtons
+    return self.uglySide.call(
+        'ritual_get_14QTabBarPrivate16useScrollButtons',
+    )
+
+  @useScrollButtonsSetByUser.GET
+  def _getUseScrollButtonsSetByUser(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTabBarPrivate::useScrollButtonsSetByUser'.
+    """
+    #  reads the data member bool QTabBarPrivate::useScrollButtonsSetByUser
+    return self.uglySide.call(
+        'ritual_get_14QTabBarPrivate25useScrollButtonsSetByUser',
+    )
+
+  @expanding.GET
+  def _getExpanding(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTabBarPrivate::expanding'.
+    """
+    #  reads the data member bool QTabBarPrivate::expanding
+    return self.uglySide.call('ritual_get_14QTabBarPrivate9expanding')
+
+  @closeButtonOnTabs.GET
+  def _getCloseButtonOnTabs(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTabBarPrivate::closeButtonOnTabs'.
+    """
+    #  reads the data member bool QTabBarPrivate::closeButtonOnTabs
+    return self.uglySide.call(
+        'ritual_get_14QTabBarPrivate17closeButtonOnTabs',
+    )
+
+  @movable.GET
+  def _getMovable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTabBarPrivate::movable'.
+    """
+    #  reads the data member bool QTabBarPrivate::movable
+    return self.uglySide.call('ritual_get_14QTabBarPrivate7movable')
+
+  @dragInProgress.GET
+  def _getDragInProgress(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTabBarPrivate::dragInProgress'.
+    """
+    #  reads the data member bool QTabBarPrivate::dragInProgress
+    return self.uglySide.call('ritual_get_14QTabBarPrivate14dragInProgress')
+
+  @documentMode.GET
+  def _getDocumentMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTabBarPrivate::documentMode'.
+    """
+    #  reads the data member bool QTabBarPrivate::documentMode
+    return self.uglySide.call('ritual_get_14QTabBarPrivate12documentMode')
+
+  @autoHide.GET
+  def _getAutoHide(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTabBarPrivate::autoHide'.
+    """
+    #  reads the data member bool QTabBarPrivate::autoHide
+    return self.uglySide.call('ritual_get_14QTabBarPrivate8autoHide')
+
+  @changeCurrentOnDrag.GET
+  def _getChangeCurrentOnDrag(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTabBarPrivate::changeCurrentOnDrag'.
+    """
+    #  reads the data member bool QTabBarPrivate::changeCurrentOnDrag
+    return self.uglySide.call(
+        'ritual_get_14QTabBarPrivate19changeCurrentOnDrag',
+    )
+
+  @tabList.GET
+  def _getTabList(self) -> QList[Tab]:
+    """
+    Reads Qt's data member 'QList<QTabBarPrivate::Tab *>
+    QTabBarPrivate::tabList' in place: what it gives stands for the member
+    itself, and a change made through it changes this QTabBarPrivate. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Tab *> QTabBarPrivate::tabList
+    address = self.uglySide.call('ritual_get_14QTabBarPrivate7tabList')
+    return QList[QTabBarPrivate.Tab]._cuteInside(address, self)
+
+  @textSizes.GET
+  def _getTextSizes(self) -> QHash[str, QSize]:
+    """
+    Reads Qt's data member 'QHash<QString, QSize> QTabBarPrivate::textSizes'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QTabBarPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QHash<QString, QSize> QTabBarPrivate::textSizes
+    address = self.uglySide.call('ritual_get_14QTabBarPrivate9textSizes')
+    from ..QtCore import QSize
+    return QHash[str, QSize]._cuteInside(address, self)
 
   @overload(int, int, int)
   def calculateNewPosition(self, from_: int, to: int, index: int) -> int:
@@ -674,6 +1556,429 @@ class QTabBarPrivate(QWidgetPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @hoverRect.SET
+  def _setHoverRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QTabBarPrivate::hoverRect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('hoverRect', value, QRect)
+    #  writes the data member QRect QTabBarPrivate::hoverRect
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate9hoverRect', self._valueOf(value),
+    )
+
+  @dragStartPosition.SET
+  def _setDragStartPosition(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QTabBarPrivate::dragStartPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('dragStartPosition', value, QPoint)
+    #  writes the data member QPoint QTabBarPrivate::dragStartPosition
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate17dragStartPosition',
+        self._valueOf(value),
+    )
+
+  @mousePosition.SET
+  def _setMousePosition(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QTabBarPrivate::mousePosition'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('mousePosition', value, QPoint)
+    #  writes the data member QPoint QTabBarPrivate::mousePosition
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate13mousePosition', self._valueOf(value),
+    )
+
+  @accumulatedAngleDelta.SET
+  def _setAccumulatedAngleDelta(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QTabBarPrivate::accumulatedAngleDelta'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('accumulatedAngleDelta', value, QPoint)
+    #  writes the data member QPoint QTabBarPrivate::accumulatedAngleDelta
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate21accumulatedAngleDelta',
+        self._valueOf(value),
+    )
+
+  @iconSize.SET
+  def _setIconSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QTabBarPrivate::iconSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('iconSize', value, QSize)
+    #  writes the data member QSize QTabBarPrivate::iconSize
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate8iconSize', self._valueOf(value),
+    )
+
+  @rightB.SET
+  def _setRightB(self, value: QToolButton) -> None:
+    """
+    Writes Qt's data member 'QToolButton * QTabBarPrivate::rightB'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QToolButton
+    if not isinstance(value, (QToolButton, NoneType)):
+      raise TypeException('rightB', value, QToolButton, NoneType)
+    #  writes the data member QToolButton * QTabBarPrivate::rightB
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate6rightB', self._addressOf(value),
+    )
+
+  @leftB.SET
+  def _setLeftB(self, value: QToolButton) -> None:
+    """
+    Writes Qt's data member 'QToolButton * QTabBarPrivate::leftB'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QToolButton
+    if not isinstance(value, (QToolButton, NoneType)):
+      raise TypeException('leftB', value, QToolButton, NoneType)
+    #  writes the data member QToolButton * QTabBarPrivate::leftB
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate5leftB', self._addressOf(value),
+    )
+
+  @movingTab.SET
+  def _setMovingTab(self, value: QMovableTabWidget) -> None:
+    """
+    Writes Qt's data member 'QMovableTabWidget * QTabBarPrivate::movingTab'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMovableTabWidget
+    if not isinstance(value, (QMovableTabWidget, NoneType)):
+      raise TypeException('movingTab', value, QMovableTabWidget, NoneType)
+    #  writes the data member QMovableTabWidget * QTabBarPrivate::movingTab
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate9movingTab', self._addressOf(value),
+    )
+
+  @hoverIndex.SET
+  def _setHoverIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTabBarPrivate::hoverIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hoverIndex', value, int)
+    #  writes the data member int QTabBarPrivate::hoverIndex
+    self.uglySide.call('ritual_set_14QTabBarPrivate10hoverIndex', value)
+
+  @switchTabCurrentIndex.SET
+  def _setSwitchTabCurrentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTabBarPrivate::switchTabCurrentIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('switchTabCurrentIndex', value, int)
+    #  writes the data member int QTabBarPrivate::switchTabCurrentIndex
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate21switchTabCurrentIndex', value,
+    )
+
+  @elideMode.SET
+  def _setElideMode(self, value: Qt.TextElideMode) -> None:
+    """
+    Writes Qt's data member 'Qt::TextElideMode QTabBarPrivate::elideMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.TextElideMode):
+      raise TypeException('elideMode', value, Qt.TextElideMode)
+    #  writes the data member Qt::TextElideMode QTabBarPrivate::elideMode
+    self.uglySide.call('ritual_set_14QTabBarPrivate9elideMode', value.value)
+
+  @selectionBehaviorOnRemove.SET
+  def _setSelectionBehaviorOnRemove(
+      self,
+      value: QTabBar.SelectionBehavior,
+  ) -> None:
+    """
+    Writes Qt's data member 'QTabBar::SelectionBehavior
+    QTabBarPrivate::selectionBehaviorOnRemove'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QTabBar.SelectionBehavior):
+      raise TypeException(
+          'selectionBehaviorOnRemove', value, QTabBar.SelectionBehavior)
+    #  writes the data member QTabBar::SelectionBehavior
+    #      QTabBarPrivate::selectionBehaviorOnRemove
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate25selectionBehaviorOnRemove',
+        value.value,
+    )
+
+  @shape.SET
+  def _setShape(self, value: QTabBar.Shape) -> None:
+    """
+    Writes Qt's data member 'QTabBar::Shape QTabBarPrivate::shape'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QTabBar.Shape):
+      raise TypeException('shape', value, QTabBar.Shape)
+    #  writes the data member QTabBar::Shape QTabBarPrivate::shape
+    self.uglySide.call('ritual_set_14QTabBarPrivate5shape', value.value)
+
+  @mouseButtons.SET
+  def _setMouseButtons(self, value: Qt.MouseButtons) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseButtons QTabBarPrivate::mouseButtons'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseButtons):
+      raise TypeException('mouseButtons', value, Qt.MouseButtons)
+    #  writes the data member Qt::MouseButtons QTabBarPrivate::mouseButtons
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate12mouseButtons', value.value,
+    )
+
+  @currentIndex.SET
+  def _setCurrentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTabBarPrivate::currentIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentIndex', value, int)
+    #  writes the data member int QTabBarPrivate::currentIndex
+    self.uglySide.call('ritual_set_14QTabBarPrivate12currentIndex', value)
+
+  @pressedIndex.SET
+  def _setPressedIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTabBarPrivate::pressedIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pressedIndex', value, int)
+    #  writes the data member int QTabBarPrivate::pressedIndex
+    self.uglySide.call('ritual_set_14QTabBarPrivate12pressedIndex', value)
+
+  @firstVisible.SET
+  def _setFirstVisible(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTabBarPrivate::firstVisible'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('firstVisible', value, int)
+    #  writes the data member int QTabBarPrivate::firstVisible
+    self.uglySide.call('ritual_set_14QTabBarPrivate12firstVisible', value)
+
+  @lastVisible.SET
+  def _setLastVisible(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTabBarPrivate::lastVisible'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastVisible', value, int)
+    #  writes the data member int QTabBarPrivate::lastVisible
+    self.uglySide.call('ritual_set_14QTabBarPrivate11lastVisible', value)
+
+  @scrollOffset.SET
+  def _setScrollOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTabBarPrivate::scrollOffset'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('scrollOffset', value, int)
+    #  writes the data member int QTabBarPrivate::scrollOffset
+    self.uglySide.call('ritual_set_14QTabBarPrivate12scrollOffset', value)
+
+  @layoutDirty.SET
+  def _setLayoutDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTabBarPrivate::layoutDirty'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('layoutDirty', value, bool)
+    #  writes the data member bool QTabBarPrivate::layoutDirty
+    self.uglySide.call('ritual_set_14QTabBarPrivate11layoutDirty', value)
+
+  @drawBase.SET
+  def _setDrawBase(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTabBarPrivate::drawBase'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('drawBase', value, bool)
+    #  writes the data member bool QTabBarPrivate::drawBase
+    self.uglySide.call('ritual_set_14QTabBarPrivate8drawBase', value)
+
+  @elideModeSetByUser.SET
+  def _setElideModeSetByUser(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTabBarPrivate::elideModeSetByUser'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('elideModeSetByUser', value, bool)
+    #  writes the data member bool QTabBarPrivate::elideModeSetByUser
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate18elideModeSetByUser', value,
+    )
+
+  @useScrollButtons.SET
+  def _setUseScrollButtons(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTabBarPrivate::useScrollButtons'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('useScrollButtons', value, bool)
+    #  writes the data member bool QTabBarPrivate::useScrollButtons
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate16useScrollButtons', value,
+    )
+
+  @useScrollButtonsSetByUser.SET
+  def _setUseScrollButtonsSetByUser(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTabBarPrivate::useScrollButtonsSetByUser'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('useScrollButtonsSetByUser', value, bool)
+    #  writes the data member bool QTabBarPrivate::useScrollButtonsSetByUser
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate25useScrollButtonsSetByUser', value,
+    )
+
+  @expanding.SET
+  def _setExpanding(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTabBarPrivate::expanding'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('expanding', value, bool)
+    #  writes the data member bool QTabBarPrivate::expanding
+    self.uglySide.call('ritual_set_14QTabBarPrivate9expanding', value)
+
+  @closeButtonOnTabs.SET
+  def _setCloseButtonOnTabs(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTabBarPrivate::closeButtonOnTabs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('closeButtonOnTabs', value, bool)
+    #  writes the data member bool QTabBarPrivate::closeButtonOnTabs
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate17closeButtonOnTabs', value,
+    )
+
+  @movable.SET
+  def _setMovable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTabBarPrivate::movable'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('movable', value, bool)
+    #  writes the data member bool QTabBarPrivate::movable
+    self.uglySide.call('ritual_set_14QTabBarPrivate7movable', value)
+
+  @dragInProgress.SET
+  def _setDragInProgress(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTabBarPrivate::dragInProgress'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('dragInProgress', value, bool)
+    #  writes the data member bool QTabBarPrivate::dragInProgress
+    self.uglySide.call('ritual_set_14QTabBarPrivate14dragInProgress', value)
+
+  @documentMode.SET
+  def _setDocumentMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTabBarPrivate::documentMode'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('documentMode', value, bool)
+    #  writes the data member bool QTabBarPrivate::documentMode
+    self.uglySide.call('ritual_set_14QTabBarPrivate12documentMode', value)
+
+  @autoHide.SET
+  def _setAutoHide(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTabBarPrivate::autoHide'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoHide', value, bool)
+    #  writes the data member bool QTabBarPrivate::autoHide
+    self.uglySide.call('ritual_set_14QTabBarPrivate8autoHide', value)
+
+  @changeCurrentOnDrag.SET
+  def _setChangeCurrentOnDrag(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTabBarPrivate::changeCurrentOnDrag'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('changeCurrentOnDrag', value, bool)
+    #  writes the data member bool QTabBarPrivate::changeCurrentOnDrag
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate19changeCurrentOnDrag', value,
+    )
+
+  @tabList.SET
+  def _setTabList(self, value: QList[Tab]) -> None:
+    """
+    Writes Qt's data member 'QList<QTabBarPrivate::Tab *>
+    QTabBarPrivate::tabList'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QTabBarPrivate.Tab](value)
+    if not isinstance(value, QList[QTabBarPrivate.Tab]):
+      raise TypeException('tabList', value, QList[QTabBarPrivate.Tab])
+    #  writes the data member QList<Tab *> QTabBarPrivate::tabList
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate7tabList', self._valueOf(value),
+    )
+
+  @textSizes.SET
+  def _setTextSizes(self, value: QHash[str, QSize]) -> None:
+    """
+    Writes Qt's data member 'QHash<QString, QSize>
+    QTabBarPrivate::textSizes'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QSize](value)
+    if not isinstance(value, QHash[str, QSize]):
+      raise TypeException('textSizes', value, QHash[str, QSize])
+    #  writes the data member QHash<QString, QSize> QTabBarPrivate::textSizes
+    self.uglySide.call(
+        'ritual_set_14QTabBarPrivate9textSizes', self._valueOf(value),
+    )
+
   @overload(int)
   def setCurrentNextEnabledIndex(self, offset: int) -> None:
     """
@@ -753,7 +2058,6 @@ class QTabBarPrivate(QWidgetPrivate):
     """
     #  QTabBar *QTabBarPrivate::q_func()
     address = self.uglySide.call('ritual_ZN14QTabBarPrivate6q_funcEv')
-    from . import QTabBar
     return QTabBar._cuteAt(address)
 
   @overload(int, bool, bool)

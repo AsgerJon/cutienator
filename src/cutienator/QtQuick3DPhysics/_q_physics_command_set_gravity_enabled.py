@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QPhysicsCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,7 +38,9 @@ class QPhysicsCommandSetGravityEnabled(QPhysicsCommand):
 
   No function of Qt's QPhysicsCommandSetGravityEnabled yet. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QPhysicsCommandSetGravityEnabled that Python
+  can read are attributes, 1 in all: 'gravityEnabled'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +92,12 @@ class QPhysicsCommandSetGravityEnabled(QPhysicsCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPhysicsCommandSetGravityEnabled, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  gravityEnabled = Field()
 
   #  Virtual Variables
 
@@ -94,9 +105,37 @@ class QPhysicsCommandSetGravityEnabled(QPhysicsCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @gravityEnabled.GET
+  def _getGravityEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QPhysicsCommandSetGravityEnabled::gravityEnabled'.
+    """
+    #  reads the data member bool
+    #      QPhysicsCommandSetGravityEnabled::gravityEnabled
+    return self.uglySide.call(
+        'ritual_get_32QPhysicsCommandSetGravityEnabled14gravityEnabled',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @gravityEnabled.SET
+  def _setGravityEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPhysicsCommandSetGravityEnabled::gravityEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('gravityEnabled', value, bool)
+    #  writes the data member bool
+    #      QPhysicsCommandSetGravityEnabled::gravityEnabled
+    self.uglySide.call(
+        'ritual_set_32QPhysicsCommandSetGravityEnabled14gravityEnabled',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,12 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QWidget, QWidgetPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -70,7 +73,16 @@ class QMenuPrivate(QWidgetPrivate):
   '_q_actionHovered', '_q_platformMenuAboutToShow', 'hasMouseMoved',
   'updateLayoutDirection', 'drawTearOff', 'rect', 'considerAction'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QMenuPrivate that Python can read
+  are attributes, 29 in all: 'actionRects', 'mousePopupPos', 'currentAction',
+  'eventLoop', 'searchBuffer', 'causedPopup', 'menuAction',
+  'defaultMenuAction', 'scrollUpTearOffItem', 'scrollDownItem',
+  'maxIconWidth', 'tabWidth', 'motions', 'mousePopupDelay',
+  'activationRecursionGuard', 'ncols', 'itemsDirty', 'hasCheckableItems',
+  'lastContextMenu', 'collapsibleSeparators', 'toolTipsVisible',
+  'delayedPopupGuard', 'hasReceievedEnter', 'hasHadMouse', 'aboutToHide',
+  'tearoff', 'tornoff', 'tearoffHighlighted', 'doChildEffects'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +106,8 @@ class QMenuPrivate(QWidgetPrivate):
     ScrollerTearOffItem::Type type, const QRect &rect)': names the enum
     'QMenuPrivate::ScrollerTearOffItem::Type', whose class cannot be named
     here.
+  - Qt's 'reads the data member struct QMenuScroller * QMenuPrivate::scroll':
+    gives 'struct QMenuPrivate::QMenuScroller', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -157,7 +171,9 @@ class QMenuPrivate(QWidgetPrivate):
 
     Every function of Qt's QMenuPrivate::DelayState that has a ritual and
     that Python can call so far, 3 names in all: 'initialize', 'start',
-    'stop'. It can be made from Python, in 1 way; see '__init__'.
+    'stop'. It can be made from Python, in 1 way; see '__init__'. The data
+    members of Qt's QMenuPrivate::DelayState that Python can read are
+    attributes, 2 in all: 'parent', 'action'; see the section 'NAMESPACE'.
 
     What to expect
     --------------
@@ -196,6 +212,14 @@ class QMenuPrivate(QWidgetPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QMenuPrivate::DelayState, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    parent = Field()
+    action = Field()
 
     #  Virtual Variables
 
@@ -203,9 +227,63 @@ class QMenuPrivate(QWidgetPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @parent.GET
+    def _getParent(self) -> Optional[QMenu]:
+      """
+      Reads Qt's data member 'QMenu * QMenuPrivate::DelayState::parent'.
+      """
+      #  reads the data member QMenu * QMenuPrivate::DelayState::parent
+      address = self.uglySide.call(
+          'ritual_get_12QMenuPrivate10DelayState6parent',
+      )
+      from . import QMenu
+      return QMenu._cuteAt(address)
+
+    @action.GET
+    def _getAction(self) -> Optional[QAction]:
+      """
+      Reads Qt's data member 'QAction * QMenuPrivate::DelayState::action'.
+      """
+      #  reads the data member QAction * QMenuPrivate::DelayState::action
+      address = self.uglySide.call(
+          'ritual_get_12QMenuPrivate10DelayState6action',
+      )
+      from ..QtGui import QAction
+      return QAction._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @parent.SET
+    def _setParent(self, value: QMenu) -> None:
+      """
+      Writes Qt's data member 'QMenu * QMenuPrivate::DelayState::parent'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QMenu
+      if not isinstance(value, (QMenu, NoneType)):
+        raise TypeException('parent', value, QMenu, NoneType)
+      #  writes the data member QMenu * QMenuPrivate::DelayState::parent
+      self.uglySide.call(
+          'ritual_set_12QMenuPrivate10DelayState6parent',
+          self._addressOf(value),
+      )
+
+    @action.SET
+    def _setAction(self, value: QAction) -> None:
+      """
+      Writes Qt's data member 'QAction * QMenuPrivate::DelayState::action'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QAction
+      if not isinstance(value, (QAction, NoneType)):
+        raise TypeException('action', value, QAction, NoneType)
+      #  writes the data member QAction * QMenuPrivate::DelayState::action
+      self.uglySide.call(
+          'ritual_set_12QMenuPrivate10DelayState6action',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,8 +404,8 @@ class QMenuPrivate(QWidgetPrivate):
     What exists
     -----------
 
-    No function of Qt's QMenuPrivate::QMenuCaused yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QMenuPrivate::QMenuCaused yet. It can be made from
+    Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -391,9 +469,60 @@ class QMenuPrivate(QWidgetPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> QMenuCaused:
+      """
+      Gives a new QMenuPrivate::QMenuCaused made by Qt's copy constructor: a
+      C++ QMenuPrivate::QMenuCaused of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QMenuPrivate.QMenuCaused(self)
+
+    def __deepcopy__(self, memo: dict) -> QMenuCaused:
+      """As '__copy__': C++ copies a QMenuPrivate::QMenuCaused whole."""
+      return QMenuPrivate.QMenuCaused(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMenuPrivate::QMenuCaused::QMenuCaused()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmenuprivate-qmenucaused.html#QMenuCaused
+      """
+      #  QMenuPrivate::QMenuCaused::QMenuCaused()
+      self._noteCreation(QMenuPrivate.QMenuCaused, lambda: Rituals.call(
+          'ritual_ZN12QMenuPrivate11QMenuCausedC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QMenuPrivate.QMenuCaused) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMenuPrivate::QMenuCaused::QMenuCaused(const QMenuPrivate::QMenuCaused
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmenuprivate-qmenucaused.html#QMenuCaused
+
+      Parameters
+      ----------
+
+      other : QMenuPrivate.QMenuCaused
+        Passed on as a value: Qt reads the C++ QMenuPrivate::QMenuCaused,
+        which stays Python's own.
+      """
+      #  QMenuPrivate::QMenuCaused::QMenuCaused(const
+      #      QMenuPrivate::QMenuCaused &other)
+      self._noteCreation(QMenuPrivate.QMenuCaused, lambda: Rituals.call(
+          'ritual_ZN12QMenuPrivate11QMenuCausedC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,7 +553,10 @@ class QMenuPrivate(QWidgetPrivate):
     -----------
 
     No function of Qt's QMenuPrivate::QMenuScroller yet. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python, in 1 way; see '__init__'. The data members of Qt's
+    QMenuPrivate::QMenuScroller that Python can read are attributes, 3 in
+    all: 'scrollOffset', 'scrollFlags', 'scrollDirection'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -487,6 +619,15 @@ class QMenuPrivate(QWidgetPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QMenuPrivate::QMenuScroller, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    scrollOffset = Field()
+    scrollFlags = Field()
+    scrollDirection = Field()
 
     #  Virtual Variables
 
@@ -494,9 +635,87 @@ class QMenuPrivate(QWidgetPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @scrollOffset.GET
+    def _getScrollOffset(self) -> int:
+      """
+      Reads Qt's data member 'int QMenuPrivate::QMenuScroller::scrollOffset'.
+      """
+      #  reads the data member int QMenuPrivate::QMenuScroller::scrollOffset
+      return self.uglySide.call(
+          'ritual_get_12QMenuPrivate13QMenuScroller12scrollOffset',
+      )
+
+    @scrollFlags.GET
+    def _getScrollFlags(self) -> int:
+      """
+      Reads Qt's data member 'quint8
+      QMenuPrivate::QMenuScroller::scrollFlags'.
+      """
+      #  reads the data member quint8
+      #      QMenuPrivate::QMenuScroller::scrollFlags
+      return self.uglySide.call(
+          'ritual_get_12QMenuPrivate13QMenuScroller11scrollFlags',
+      )
+
+    @scrollDirection.GET
+    def _getScrollDirection(self) -> int:
+      """
+      Reads Qt's data member 'quint8
+      QMenuPrivate::QMenuScroller::scrollDirection'.
+      """
+      #  reads the data member quint8
+      #      QMenuPrivate::QMenuScroller::scrollDirection
+      return self.uglySide.call(
+          'ritual_get_12QMenuPrivate13QMenuScroller15scrollDirection',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @scrollOffset.SET
+    def _setScrollOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QMenuPrivate::QMenuScroller::scrollOffset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('scrollOffset', value, int)
+      #  writes the data member int QMenuPrivate::QMenuScroller::scrollOffset
+      self.uglySide.call(
+          'ritual_set_12QMenuPrivate13QMenuScroller12scrollOffset', value,
+      )
+
+    @scrollFlags.SET
+    def _setScrollFlags(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint8
+      QMenuPrivate::QMenuScroller::scrollFlags'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('scrollFlags', value, int)
+      #  writes the data member quint8
+      #      QMenuPrivate::QMenuScroller::scrollFlags
+      self.uglySide.call(
+          'ritual_set_12QMenuPrivate13QMenuScroller11scrollFlags', value,
+      )
+
+    @scrollDirection.SET
+    def _setScrollDirection(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint8
+      QMenuPrivate::QMenuScroller::scrollDirection'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('scrollDirection', value, int)
+      #  writes the data member quint8
+      #      QMenuPrivate::QMenuScroller::scrollDirection
+      self.uglySide.call(
+          'ritual_set_12QMenuPrivate13QMenuScroller15scrollDirection', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -560,7 +779,9 @@ class QMenuPrivate(QWidgetPrivate):
     Every function of Qt's QMenuPrivate::ScrollerTearOffItem that has a
     ritual and that Python can call so far, 2 names in all: 'paintEvent',
     'updateScrollerRects'. It can be made from Python, in 1 way; see
-    '__init__'.
+    '__init__'. The data members of Qt's QMenuPrivate::ScrollerTearOffItem
+    that Python can read are attributes, 2 in all: 'menuPrivate',
+    'scrollType'; see the section 'NAMESPACE'.
 
     What to expect
     --------------
@@ -616,6 +837,14 @@ class QMenuPrivate(QWidgetPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QMenuPrivate::ScrollerTearOffItem, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    menuPrivate = Field()
+    scrollType = Field()
 
     #  Virtual Variables
 
@@ -623,9 +852,67 @@ class QMenuPrivate(QWidgetPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @menuPrivate.GET
+    def _getMenuPrivate(self) -> Optional[QMenuPrivate]:
+      """
+      Reads Qt's data member 'QMenuPrivate *
+      QMenuPrivate::ScrollerTearOffItem::menuPrivate'.
+      """
+      #  reads the data member QMenuPrivate *
+      #      QMenuPrivate::ScrollerTearOffItem::menuPrivate
+      address = self.uglySide.call(
+          'ritual_get_12QMenuPrivate19ScrollerTearOffItem11menuPrivate',
+      )
+      return QMenuPrivate._cuteAt(address)
+
+    @scrollType.GET
+    def _getScrollType(self) -> Type:
+      """
+      Reads Qt's data member 'QMenuPrivate::ScrollerTearOffItem::Type
+      QMenuPrivate::ScrollerTearOffItem::scrollType'.
+      """
+      #  reads the data member Type
+      #      QMenuPrivate::ScrollerTearOffItem::scrollType
+      return QMenuPrivate.ScrollerTearOffItem.Type(self.uglySide.call(
+          'ritual_get_12QMenuPrivate19ScrollerTearOffItem10scrollType',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @menuPrivate.SET
+    def _setMenuPrivate(self, value: QMenuPrivate) -> None:
+      """
+      Writes Qt's data member 'QMenuPrivate *
+      QMenuPrivate::ScrollerTearOffItem::menuPrivate'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QMenuPrivate, NoneType)):
+        raise TypeException('menuPrivate', value, QMenuPrivate, NoneType)
+      #  writes the data member QMenuPrivate *
+      #      QMenuPrivate::ScrollerTearOffItem::menuPrivate
+      self.uglySide.call(
+          'ritual_set_12QMenuPrivate19ScrollerTearOffItem11menuPrivate',
+          self._addressOf(value),
+      )
+
+    @scrollType.SET
+    def _setScrollType(self, value: Type) -> None:
+      """
+      Writes Qt's data member 'QMenuPrivate::ScrollerTearOffItem::Type
+      QMenuPrivate::ScrollerTearOffItem::scrollType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QMenuPrivate.ScrollerTearOffItem.Type):
+        raise TypeException(
+            'scrollType', value, QMenuPrivate.ScrollerTearOffItem.Type)
+      #  writes the data member Type
+      #      QMenuPrivate::ScrollerTearOffItem::scrollType
+      self.uglySide.call(
+          'ritual_set_12QMenuPrivate19ScrollerTearOffItem10scrollType',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -826,12 +1113,314 @@ class QMenuPrivate(QWidgetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMenuPrivate, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  actionRects = Field()
+  mousePopupPos = Field()
+  currentAction = Field()
+  eventLoop = Field()
+  searchBuffer = Field()
+  causedPopup = Field()
+  menuAction = Field()
+  defaultMenuAction = Field()
+  scrollUpTearOffItem = Field()
+  scrollDownItem = Field()
+  maxIconWidth = Field()
+  tabWidth = Field()
+  motions = Field()
+  mousePopupDelay = Field()
+  activationRecursionGuard = Field()
+  ncols = Field()
+  itemsDirty = Field()
+  hasCheckableItems = Field()
+  lastContextMenu = Field()
+  collapsibleSeparators = Field()
+  toolTipsVisible = Field()
+  delayedPopupGuard = Field()
+  hasReceievedEnter = Field()
+  hasHadMouse = Field()
+  aboutToHide = Field()
+  tearoff = Field()
+  tornoff = Field()
+  tearoffHighlighted = Field()
+  doChildEffects = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @actionRects.GET
+  def _getActionRects(self) -> QList[QRect]:
+    """
+    Reads Qt's data member 'QList<QRect> QMenuPrivate::actionRects' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QMenuPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QRect> QMenuPrivate::actionRects
+    address = self.uglySide.call('ritual_get_12QMenuPrivate11actionRects')
+    from ..QtCore import QRect
+    return QList[QRect]._cuteInside(address, self)
+
+  @mousePopupPos.GET
+  def _getMousePopupPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QMenuPrivate::mousePopupPos' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QMenuPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF QMenuPrivate::mousePopupPos
+    address = self.uglySide.call('ritual_get_12QMenuPrivate13mousePopupPos')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @currentAction.GET
+  def _getCurrentAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QMenuPrivate::currentAction'.
+    """
+    #  reads the data member QAction * QMenuPrivate::currentAction
+    address = self.uglySide.call('ritual_get_12QMenuPrivate13currentAction')
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @eventLoop.GET
+  def _getEventLoop(self) -> Optional[QEventLoop]:
+    """
+    Reads Qt's data member 'QEventLoop * QMenuPrivate::eventLoop'.
+    """
+    #  reads the data member QEventLoop * QMenuPrivate::eventLoop
+    address = self.uglySide.call('ritual_get_12QMenuPrivate9eventLoop')
+    from ..QtCore import QEventLoop
+    return QEventLoop._cuteAt(address)
+
+  @searchBuffer.GET
+  def _getSearchBuffer(self) -> str:
+    """
+    Reads Qt's data member 'QString QMenuPrivate::searchBuffer'.
+    """
+    #  reads the data member QString QMenuPrivate::searchBuffer
+    return self.uglySide.call('ritual_get_12QMenuPrivate12searchBuffer')
+
+  @causedPopup.GET
+  def _getCausedPopup(self) -> QMenuCaused:
+    """
+    Reads Qt's data member 'QMenuPrivate::QMenuCaused
+    QMenuPrivate::causedPopup' in place: what it gives stands for the member
+    itself, and a change made through it changes this QMenuPrivate. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QMenuCaused QMenuPrivate::causedPopup
+    address = self.uglySide.call('ritual_get_12QMenuPrivate11causedPopup')
+    return QMenuPrivate.QMenuCaused._cuteInside(address, self)
+
+  @menuAction.GET
+  def _getMenuAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QMenuPrivate::menuAction'.
+    """
+    #  reads the data member QAction * QMenuPrivate::menuAction
+    address = self.uglySide.call('ritual_get_12QMenuPrivate10menuAction')
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @defaultMenuAction.GET
+  def _getDefaultMenuAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QMenuPrivate::defaultMenuAction'.
+    """
+    #  reads the data member QAction * QMenuPrivate::defaultMenuAction
+    address = self.uglySide.call(
+        'ritual_get_12QMenuPrivate17defaultMenuAction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @scrollUpTearOffItem.GET
+  def _getScrollUpTearOffItem(self) -> Optional[ScrollerTearOffItem]:
+    """
+    Reads Qt's data member 'QMenuPrivate::ScrollerTearOffItem *
+    QMenuPrivate::scrollUpTearOffItem'.
+    """
+    #  reads the data member ScrollerTearOffItem *
+    #      QMenuPrivate::scrollUpTearOffItem
+    address = self.uglySide.call(
+        'ritual_get_12QMenuPrivate19scrollUpTearOffItem',
+    )
+    return QMenuPrivate.ScrollerTearOffItem._cuteAt(address)
+
+  @scrollDownItem.GET
+  def _getScrollDownItem(self) -> Optional[ScrollerTearOffItem]:
+    """
+    Reads Qt's data member 'QMenuPrivate::ScrollerTearOffItem *
+    QMenuPrivate::scrollDownItem'.
+    """
+    #  reads the data member ScrollerTearOffItem *
+    #      QMenuPrivate::scrollDownItem
+    address = self.uglySide.call('ritual_get_12QMenuPrivate14scrollDownItem')
+    return QMenuPrivate.ScrollerTearOffItem._cuteAt(address)
+
+  @maxIconWidth.GET
+  def _getMaxIconWidth(self) -> int:
+    """
+    Reads Qt's data member 'uint QMenuPrivate::maxIconWidth'.
+    """
+    #  reads the data member uint QMenuPrivate::maxIconWidth
+    return self.uglySide.call('ritual_get_12QMenuPrivate12maxIconWidth')
+
+  @tabWidth.GET
+  def _getTabWidth(self) -> int:
+    """
+    Reads Qt's data member 'uint QMenuPrivate::tabWidth'.
+    """
+    #  reads the data member uint QMenuPrivate::tabWidth
+    return self.uglySide.call('ritual_get_12QMenuPrivate8tabWidth')
+
+  @motions.GET
+  def _getMotions(self) -> int:
+    """
+    Reads Qt's data member 'int QMenuPrivate::motions'.
+    """
+    #  reads the data member int QMenuPrivate::motions
+    return self.uglySide.call('ritual_get_12QMenuPrivate7motions')
+
+  @mousePopupDelay.GET
+  def _getMousePopupDelay(self) -> int:
+    """
+    Reads Qt's data member 'int QMenuPrivate::mousePopupDelay'.
+    """
+    #  reads the data member int QMenuPrivate::mousePopupDelay
+    return self.uglySide.call('ritual_get_12QMenuPrivate15mousePopupDelay')
+
+  @activationRecursionGuard.GET
+  def _getActivationRecursionGuard(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuPrivate::activationRecursionGuard'.
+    """
+    #  reads the data member bool QMenuPrivate::activationRecursionGuard
+    return self.uglySide.call(
+        'ritual_get_12QMenuPrivate24activationRecursionGuard',
+    )
+
+  @ncols.GET
+  def _getNcols(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QMenuPrivate::ncols'.
+    """
+    #  reads the data member quint8 QMenuPrivate::ncols
+    return self.uglySide.call('ritual_get_12QMenuPrivate5ncols')
+
+  @itemsDirty.GET
+  def _getItemsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuPrivate::itemsDirty'.
+    """
+    #  reads the data member bool QMenuPrivate::itemsDirty
+    return self.uglySide.call('ritual_get_12QMenuPrivate10itemsDirty')
+
+  @hasCheckableItems.GET
+  def _getHasCheckableItems(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuPrivate::hasCheckableItems'.
+    """
+    #  reads the data member bool QMenuPrivate::hasCheckableItems
+    return self.uglySide.call('ritual_get_12QMenuPrivate17hasCheckableItems')
+
+  @lastContextMenu.GET
+  def _getLastContextMenu(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuPrivate::lastContextMenu'.
+    """
+    #  reads the data member bool QMenuPrivate::lastContextMenu
+    return self.uglySide.call('ritual_get_12QMenuPrivate15lastContextMenu')
+
+  @collapsibleSeparators.GET
+  def _getCollapsibleSeparators(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuPrivate::collapsibleSeparators'.
+    """
+    #  reads the data member bool QMenuPrivate::collapsibleSeparators
+    return self.uglySide.call(
+        'ritual_get_12QMenuPrivate21collapsibleSeparators',
+    )
+
+  @toolTipsVisible.GET
+  def _getToolTipsVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuPrivate::toolTipsVisible'.
+    """
+    #  reads the data member bool QMenuPrivate::toolTipsVisible
+    return self.uglySide.call('ritual_get_12QMenuPrivate15toolTipsVisible')
+
+  @delayedPopupGuard.GET
+  def _getDelayedPopupGuard(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuPrivate::delayedPopupGuard'.
+    """
+    #  reads the data member bool QMenuPrivate::delayedPopupGuard
+    return self.uglySide.call('ritual_get_12QMenuPrivate17delayedPopupGuard')
+
+  @hasReceievedEnter.GET
+  def _getHasReceievedEnter(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuPrivate::hasReceievedEnter'.
+    """
+    #  reads the data member bool QMenuPrivate::hasReceievedEnter
+    return self.uglySide.call('ritual_get_12QMenuPrivate17hasReceievedEnter')
+
+  @hasHadMouse.GET
+  def _getHasHadMouse(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuPrivate::hasHadMouse'.
+    """
+    #  reads the data member bool QMenuPrivate::hasHadMouse
+    return self.uglySide.call('ritual_get_12QMenuPrivate11hasHadMouse')
+
+  @aboutToHide.GET
+  def _getAboutToHide(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuPrivate::aboutToHide'.
+    """
+    #  reads the data member bool QMenuPrivate::aboutToHide
+    return self.uglySide.call('ritual_get_12QMenuPrivate11aboutToHide')
+
+  @tearoff.GET
+  def _getTearoff(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuPrivate::tearoff'.
+    """
+    #  reads the data member bool QMenuPrivate::tearoff
+    return self.uglySide.call('ritual_get_12QMenuPrivate7tearoff')
+
+  @tornoff.GET
+  def _getTornoff(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuPrivate::tornoff'.
+    """
+    #  reads the data member bool QMenuPrivate::tornoff
+    return self.uglySide.call('ritual_get_12QMenuPrivate7tornoff')
+
+  @tearoffHighlighted.GET
+  def _getTearoffHighlighted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuPrivate::tearoffHighlighted'.
+    """
+    #  reads the data member bool QMenuPrivate::tearoffHighlighted
+    return self.uglySide.call(
+        'ritual_get_12QMenuPrivate18tearoffHighlighted',
+    )
+
+  @doChildEffects.GET
+  def _getDoChildEffects(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuPrivate::doChildEffects'.
+    """
+    #  reads the data member bool QMenuPrivate::doChildEffects
+    return self.uglySide.call('ritual_get_12QMenuPrivate14doChildEffects')
 
   def scrollerHeight(self) -> int:
     """
@@ -1111,6 +1700,367 @@ class QMenuPrivate(QWidgetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @actionRects.SET
+  def _setActionRects(self, value: QList[QRect]) -> None:
+    """
+    Writes Qt's data member 'QList<QRect> QMenuPrivate::actionRects'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if isinstance(value, (list, tuple)):
+      value = QList[QRect](value)
+    if not isinstance(value, QList[QRect]):
+      raise TypeException('actionRects', value, QList[QRect])
+    #  writes the data member QList<QRect> QMenuPrivate::actionRects
+    self.uglySide.call(
+        'ritual_set_12QMenuPrivate11actionRects', self._valueOf(value),
+    )
+
+  @mousePopupPos.SET
+  def _setMousePopupPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QMenuPrivate::mousePopupPos'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('mousePopupPos', value, QPointF)
+    #  writes the data member QPointF QMenuPrivate::mousePopupPos
+    self.uglySide.call(
+        'ritual_set_12QMenuPrivate13mousePopupPos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @currentAction.SET
+  def _setCurrentAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QMenuPrivate::currentAction'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('currentAction', value, QAction, NoneType)
+    #  writes the data member QAction * QMenuPrivate::currentAction
+    self.uglySide.call(
+        'ritual_set_12QMenuPrivate13currentAction', self._addressOf(value),
+    )
+
+  @eventLoop.SET
+  def _setEventLoop(self, value: QEventLoop) -> None:
+    """
+    Writes Qt's data member 'QEventLoop * QMenuPrivate::eventLoop'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QEventLoop
+    if not isinstance(value, (QEventLoop, NoneType)):
+      raise TypeException('eventLoop', value, QEventLoop, NoneType)
+    #  writes the data member QEventLoop * QMenuPrivate::eventLoop
+    self.uglySide.call(
+        'ritual_set_12QMenuPrivate9eventLoop', self._addressOf(value),
+    )
+
+  @searchBuffer.SET
+  def _setSearchBuffer(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QMenuPrivate::searchBuffer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('searchBuffer', value, str)
+    #  writes the data member QString QMenuPrivate::searchBuffer
+    self.uglySide.call('ritual_set_12QMenuPrivate12searchBuffer', value)
+
+  @causedPopup.SET
+  def _setCausedPopup(self, value: QMenuCaused) -> None:
+    """
+    Writes Qt's data member 'QMenuPrivate::QMenuCaused
+    QMenuPrivate::causedPopup'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QMenuPrivate.QMenuCaused):
+      raise TypeException('causedPopup', value, QMenuPrivate.QMenuCaused)
+    #  writes the data member QMenuCaused QMenuPrivate::causedPopup
+    self.uglySide.call(
+        'ritual_set_12QMenuPrivate11causedPopup', self._valueOf(value),
+    )
+
+  @menuAction.SET
+  def _setMenuAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QMenuPrivate::menuAction'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('menuAction', value, QAction, NoneType)
+    #  writes the data member QAction * QMenuPrivate::menuAction
+    self.uglySide.call(
+        'ritual_set_12QMenuPrivate10menuAction', self._addressOf(value),
+    )
+
+  @defaultMenuAction.SET
+  def _setDefaultMenuAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QMenuPrivate::defaultMenuAction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('defaultMenuAction', value, QAction, NoneType)
+    #  writes the data member QAction * QMenuPrivate::defaultMenuAction
+    self.uglySide.call(
+        'ritual_set_12QMenuPrivate17defaultMenuAction',
+        self._addressOf(value),
+    )
+
+  @scrollUpTearOffItem.SET
+  def _setScrollUpTearOffItem(self, value: ScrollerTearOffItem) -> None:
+    """
+    Writes Qt's data member 'QMenuPrivate::ScrollerTearOffItem *
+    QMenuPrivate::scrollUpTearOffItem'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QMenuPrivate.ScrollerTearOffItem, NoneType)):
+      raise TypeException(
+          'scrollUpTearOffItem', value, QMenuPrivate.ScrollerTearOffItem, NoneType)
+    #  writes the data member ScrollerTearOffItem *
+    #      QMenuPrivate::scrollUpTearOffItem
+    self.uglySide.call(
+        'ritual_set_12QMenuPrivate19scrollUpTearOffItem',
+        self._addressOf(value),
+    )
+
+  @scrollDownItem.SET
+  def _setScrollDownItem(self, value: ScrollerTearOffItem) -> None:
+    """
+    Writes Qt's data member 'QMenuPrivate::ScrollerTearOffItem *
+    QMenuPrivate::scrollDownItem'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QMenuPrivate.ScrollerTearOffItem, NoneType)):
+      raise TypeException(
+          'scrollDownItem', value, QMenuPrivate.ScrollerTearOffItem, NoneType)
+    #  writes the data member ScrollerTearOffItem *
+    #      QMenuPrivate::scrollDownItem
+    self.uglySide.call(
+        'ritual_set_12QMenuPrivate14scrollDownItem', self._addressOf(value),
+    )
+
+  @maxIconWidth.SET
+  def _setMaxIconWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QMenuPrivate::maxIconWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxIconWidth', value, int)
+    #  writes the data member uint QMenuPrivate::maxIconWidth
+    self.uglySide.call('ritual_set_12QMenuPrivate12maxIconWidth', value)
+
+  @tabWidth.SET
+  def _setTabWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QMenuPrivate::tabWidth'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tabWidth', value, int)
+    #  writes the data member uint QMenuPrivate::tabWidth
+    self.uglySide.call('ritual_set_12QMenuPrivate8tabWidth', value)
+
+  @motions.SET
+  def _setMotions(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMenuPrivate::motions'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('motions', value, int)
+    #  writes the data member int QMenuPrivate::motions
+    self.uglySide.call('ritual_set_12QMenuPrivate7motions', value)
+
+  @mousePopupDelay.SET
+  def _setMousePopupDelay(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMenuPrivate::mousePopupDelay'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mousePopupDelay', value, int)
+    #  writes the data member int QMenuPrivate::mousePopupDelay
+    self.uglySide.call('ritual_set_12QMenuPrivate15mousePopupDelay', value)
+
+  @activationRecursionGuard.SET
+  def _setActivationRecursionGuard(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuPrivate::activationRecursionGuard'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('activationRecursionGuard', value, bool)
+    #  writes the data member bool QMenuPrivate::activationRecursionGuard
+    self.uglySide.call(
+        'ritual_set_12QMenuPrivate24activationRecursionGuard', value,
+    )
+
+  @ncols.SET
+  def _setNcols(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QMenuPrivate::ncols'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('ncols', value, int)
+    #  writes the data member quint8 QMenuPrivate::ncols
+    self.uglySide.call('ritual_set_12QMenuPrivate5ncols', value)
+
+  @itemsDirty.SET
+  def _setItemsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuPrivate::itemsDirty'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('itemsDirty', value, bool)
+    #  writes the data member bool QMenuPrivate::itemsDirty
+    self.uglySide.call('ritual_set_12QMenuPrivate10itemsDirty', value)
+
+  @hasCheckableItems.SET
+  def _setHasCheckableItems(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuPrivate::hasCheckableItems'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasCheckableItems', value, bool)
+    #  writes the data member bool QMenuPrivate::hasCheckableItems
+    self.uglySide.call('ritual_set_12QMenuPrivate17hasCheckableItems', value)
+
+  @lastContextMenu.SET
+  def _setLastContextMenu(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuPrivate::lastContextMenu'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('lastContextMenu', value, bool)
+    #  writes the data member bool QMenuPrivate::lastContextMenu
+    self.uglySide.call('ritual_set_12QMenuPrivate15lastContextMenu', value)
+
+  @collapsibleSeparators.SET
+  def _setCollapsibleSeparators(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuPrivate::collapsibleSeparators'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('collapsibleSeparators', value, bool)
+    #  writes the data member bool QMenuPrivate::collapsibleSeparators
+    self.uglySide.call(
+        'ritual_set_12QMenuPrivate21collapsibleSeparators', value,
+    )
+
+  @toolTipsVisible.SET
+  def _setToolTipsVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuPrivate::toolTipsVisible'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('toolTipsVisible', value, bool)
+    #  writes the data member bool QMenuPrivate::toolTipsVisible
+    self.uglySide.call('ritual_set_12QMenuPrivate15toolTipsVisible', value)
+
+  @delayedPopupGuard.SET
+  def _setDelayedPopupGuard(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuPrivate::delayedPopupGuard'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('delayedPopupGuard', value, bool)
+    #  writes the data member bool QMenuPrivate::delayedPopupGuard
+    self.uglySide.call('ritual_set_12QMenuPrivate17delayedPopupGuard', value)
+
+  @hasReceievedEnter.SET
+  def _setHasReceievedEnter(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuPrivate::hasReceievedEnter'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasReceievedEnter', value, bool)
+    #  writes the data member bool QMenuPrivate::hasReceievedEnter
+    self.uglySide.call('ritual_set_12QMenuPrivate17hasReceievedEnter', value)
+
+  @hasHadMouse.SET
+  def _setHasHadMouse(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuPrivate::hasHadMouse'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasHadMouse', value, bool)
+    #  writes the data member bool QMenuPrivate::hasHadMouse
+    self.uglySide.call('ritual_set_12QMenuPrivate11hasHadMouse', value)
+
+  @aboutToHide.SET
+  def _setAboutToHide(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuPrivate::aboutToHide'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('aboutToHide', value, bool)
+    #  writes the data member bool QMenuPrivate::aboutToHide
+    self.uglySide.call('ritual_set_12QMenuPrivate11aboutToHide', value)
+
+  @tearoff.SET
+  def _setTearoff(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuPrivate::tearoff'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('tearoff', value, bool)
+    #  writes the data member bool QMenuPrivate::tearoff
+    self.uglySide.call('ritual_set_12QMenuPrivate7tearoff', value)
+
+  @tornoff.SET
+  def _setTornoff(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuPrivate::tornoff'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('tornoff', value, bool)
+    #  writes the data member bool QMenuPrivate::tornoff
+    self.uglySide.call('ritual_set_12QMenuPrivate7tornoff', value)
+
+  @tearoffHighlighted.SET
+  def _setTearoffHighlighted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuPrivate::tearoffHighlighted'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('tearoffHighlighted', value, bool)
+    #  writes the data member bool QMenuPrivate::tearoffHighlighted
+    self.uglySide.call(
+        'ritual_set_12QMenuPrivate18tearoffHighlighted', value,
+    )
+
+  @doChildEffects.SET
+  def _setDoChildEffects(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuPrivate::doChildEffects'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('doChildEffects', value, bool)
+    #  writes the data member bool QMenuPrivate::doChildEffects
+    self.uglySide.call('ritual_set_12QMenuPrivate14doChildEffects', value)
 
   @overload(QPlatformMenu)
   @overload(NoneType)

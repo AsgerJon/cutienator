@@ -822,3 +822,208 @@ void ritual_drop_QQuickAbstractDialog__QQmlListProperty_QObject(
     QQmlListProperty<QObject> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member int QQuickAbstractDialog::m_result
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickAbstractDialog8m_result(QQuickAbstractDialog *self) {
+  return self->m_result;
+}
+
+//  writes the data member int QQuickAbstractDialog::m_result
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAbstractDialog8m_result(
+    QQuickAbstractDialog *self,
+    int value) {
+  self->m_result = value;
+}
+
+//  reads the data member QWindow * QQuickAbstractDialog::m_parentWindow
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_20QQuickAbstractDialog14m_parentWindow(
+    QQuickAbstractDialog *self) {
+  return self->m_parentWindow;
+}
+
+//  writes the data member QWindow * QQuickAbstractDialog::m_parentWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAbstractDialog14m_parentWindow(
+    QQuickAbstractDialog *self,
+    QWindow *value) {
+  self->m_parentWindow = value;
+}
+
+//  reads the data member QString QQuickAbstractDialog::m_title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QQuickAbstractDialog7m_title(
+    QQuickAbstractDialog *self) {
+  return new QString(self->m_title);
+}
+
+//  writes the data member QString QQuickAbstractDialog::m_title
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAbstractDialog7m_title(
+    QQuickAbstractDialog *self,
+    const QString *value) {
+  self->m_title = *value;
+}
+
+//  reads the data member Qt::WindowFlags QQuickAbstractDialog::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickAbstractDialog7m_flags(QQuickAbstractDialog *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member Qt::WindowFlags QQuickAbstractDialog::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAbstractDialog7m_flags(
+    QQuickAbstractDialog *self,
+    int value) {
+  self->m_flags = QFlags<Qt::WindowType>::fromInt(value);
+}
+
+//  reads the data member Qt::WindowModality QQuickAbstractDialog::m_modality
+extern "C" Q_DECL_EXPORT
+Qt::WindowModality ritual_get_20QQuickAbstractDialog10m_modality(
+    QQuickAbstractDialog *self) {
+  return self->m_modality;
+}
+
+//  writes the data member Qt::WindowModality
+//      QQuickAbstractDialog::m_modality
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAbstractDialog10m_modality(
+    QQuickAbstractDialog *self,
+    Qt::WindowModality value) {
+  self->m_modality = value;
+}
+
+//  reads the data member QQuickDialogType QQuickAbstractDialog::m_type
+extern "C" Q_DECL_EXPORT
+QQuickDialogType ritual_get_20QQuickAbstractDialog6m_type(
+    QQuickAbstractDialog *self) {
+  return self->m_type;
+}
+
+//  writes the data member QQuickDialogType QQuickAbstractDialog::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAbstractDialog6m_type(
+    QQuickAbstractDialog *self,
+    QQuickDialogType value) {
+  self->m_type = value;
+}
+
+//  reads the data member QList<QObject *> QQuickAbstractDialog::m_data
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_20QQuickAbstractDialog6m_data(
+    QQuickAbstractDialog *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QList<QObject *> QQuickAbstractDialog::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAbstractDialog6m_data(
+    QQuickAbstractDialog *self,
+    const QList<QObject *> *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QQuickPopup::PopupType
+//      QQuickAbstractDialog::m_popupType
+extern "C" Q_DECL_EXPORT
+QQuickPopup::PopupType ritual_get_20QQuickAbstractDialog11m_popupType(
+    QQuickAbstractDialog *self) {
+  return self->m_popupType;
+}
+
+//  writes the data member QQuickPopup::PopupType
+//      QQuickAbstractDialog::m_popupType
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAbstractDialog11m_popupType(
+    QQuickAbstractDialog *self,
+    QQuickPopup::PopupType value) {
+  self->m_popupType = value;
+}
+
+//  reads the data member bool QQuickAbstractDialog::m_visibleRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickAbstractDialog18m_visibleRequested(
+    QQuickAbstractDialog *self) {
+  return self->m_visibleRequested;
+}
+
+//  writes the data member bool QQuickAbstractDialog::m_visibleRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAbstractDialog18m_visibleRequested(
+    QQuickAbstractDialog *self,
+    bool value) {
+  self->m_visibleRequested = value;
+}
+
+//  reads the data member bool QQuickAbstractDialog::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickAbstractDialog9m_visible(
+    QQuickAbstractDialog *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool QQuickAbstractDialog::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAbstractDialog9m_visible(
+    QQuickAbstractDialog *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member bool QQuickAbstractDialog::m_complete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickAbstractDialog10m_complete(
+    QQuickAbstractDialog *self) {
+  return self->m_complete;
+}
+
+//  writes the data member bool QQuickAbstractDialog::m_complete
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAbstractDialog10m_complete(
+    QQuickAbstractDialog *self,
+    bool value) {
+  self->m_complete = value;
+}
+
+//  reads the data member bool
+//      QQuickAbstractDialog::m_parentWindowExplicitlySet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickAbstractDialog27m_parentWindowExplicitlySet(
+    QQuickAbstractDialog *self) {
+  return self->m_parentWindowExplicitlySet;
+}
+
+//  writes the data member bool
+//      QQuickAbstractDialog::m_parentWindowExplicitlySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAbstractDialog27m_parentWindowExplicitlySet(
+    QQuickAbstractDialog *self,
+    bool value) {
+  self->m_parentWindowExplicitlySet = value;
+}
+
+//  reads the data member bool QQuickAbstractDialog::m_firstShow
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickAbstractDialog11m_firstShow(
+    QQuickAbstractDialog *self) {
+  return self->m_firstShow;
+}
+
+//  writes the data member bool QQuickAbstractDialog::m_firstShow
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAbstractDialog11m_firstShow(
+    QQuickAbstractDialog *self,
+    bool value) {
+  self->m_firstShow = value;
+}

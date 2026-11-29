@@ -110,3 +110,49 @@ void ritual_ZN10Qt3DRender6Render19TextureImageFunctorD1Ev(
     Qt3DRender::Render::TextureImageFunctor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::TextureImageFunctor::TextureImageFunctor(const
+//      Qt3DRender::Render::TextureImageFunctor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TextureImageFunctor *ritual_ZN10Qt3DRender6Render19TextureImageFunctorC1ERKS1_(
+    const Qt3DRender::Render::TextureImageFunctor *other) {
+  return new Qt3DRender::Render::TextureImageFunctor(*other);
+}
+
+//  reads the data member AbstractRenderer *
+//      Qt3DRender::Render::TextureImageFunctor::m_renderer
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::AbstractRenderer *ritual_get_10Qt3DRender6Render19TextureImageFunctor10m_renderer(
+    Qt3DRender::Render::TextureImageFunctor *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member AbstractRenderer *
+//      Qt3DRender::Render::TextureImageFunctor::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render19TextureImageFunctor10m_renderer(
+    Qt3DRender::Render::TextureImageFunctor *self,
+    Qt3DRender::Render::AbstractRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member TextureImageManager *
+//      Qt3DRender::Render::TextureImageFunctor::m_textureImageManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TextureImageManager *ritual_get_10Qt3DRender6Render19TextureImageFunctor21m_textureImageManager(
+    Qt3DRender::Render::TextureImageFunctor *self) {
+  return self->m_textureImageManager;
+}
+
+//  writes the data member TextureImageManager *
+//      Qt3DRender::Render::TextureImageFunctor::m_textureImageManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render19TextureImageFunctor21m_textureImageManager(
+    Qt3DRender::Render::TextureImageFunctor *self,
+    Qt3DRender::Render::TextureImageManager *value) {
+  self->m_textureImageManager = value;
+}

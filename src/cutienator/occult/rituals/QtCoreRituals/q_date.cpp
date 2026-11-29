@@ -611,3 +611,25 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN5QDateD1Ev(QDate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDate::QDate(const QDate &other)
+extern "C" Q_DECL_EXPORT
+QDate *ritual_ZN5QDateC1ERKS_(const QDate *other) {
+  return new QDate(*other);
+}
+
+//  reads the data member qint64 QDate::jd
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_5QDate2jd(QDate *self) {
+  return self->jd;
+}
+
+//  writes the data member qint64 QDate::jd
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QDate2jd(QDate *self, qint64 value) {
+  self->jd = value;
+}

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QSSGAllocateBuffer(QSSGCommand):
 
   Every function of Qt's QSSGAllocateBuffer that has a ritual and that Python
   can call so far, 1 name in all: 'addDebug'. It can be made from Python, in
-  2 ways; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QSSGAllocateBuffer that
+  Python can read are attributes, 4 in all: 'm_name', 'm_format',
+  'm_sizeMultiplier', 'm_bufferFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +63,12 @@ class QSSGAllocateBuffer(QSSGCommand):
     'QSSGRenderTextureFilterOp', whose class cannot be named here.
   - Qt's 'QSSGAllocateBuffer::~QSSGAllocateBuffer()': the destructor: Python
     removes its C++ QSSGAllocateBuffer by it, and has no other use for it.
+  - Qt's 'reads the data member QSSGRenderTextureFilterOp
+    QSSGAllocateBuffer::m_filterOp': gives the enum
+    'QSSGRenderTextureFilterOp', whose class cannot be named here.
+  - Qt's 'reads the data member QSSGRenderTextureCoordOp
+    QSSGAllocateBuffer::m_texCoordOp': gives the enum
+    'QSSGRenderTextureCoordOp', whose class cannot be named here.
 
   What to expect
   --------------
@@ -96,6 +106,15 @@ class QSSGAllocateBuffer(QSSGCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGAllocateBuffer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_name = Field()
+  m_format = Field()
+  m_sizeMultiplier = Field()
+  m_bufferFlags = Field()
 
   #  Virtual Variables
 
@@ -103,9 +122,122 @@ class QSSGAllocateBuffer(QSSGCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_name.GET
+  def _getM_name(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGAllocateBuffer::m_name' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGAllocateBuffer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QSSGAllocateBuffer::m_name
+    address = self.uglySide.call('ritual_get_18QSSGAllocateBuffer6m_name')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_format.GET
+  def _getM_format(self) -> QSSGRenderTextureFormat:
+    """
+    Reads Qt's data member 'QSSGRenderTextureFormat
+    QSSGAllocateBuffer::m_format' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGAllocateBuffer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRenderTextureFormat
+    #      QSSGAllocateBuffer::m_format
+    address = self.uglySide.call('ritual_get_18QSSGAllocateBuffer8m_format')
+    from ..QtQuick3DUtils import QSSGRenderTextureFormat
+    return QSSGRenderTextureFormat._cuteInside(address, self)
+
+  @m_sizeMultiplier.GET
+  def _getM_sizeMultiplier(self) -> float:
+    """
+    Reads Qt's data member 'float QSSGAllocateBuffer::m_sizeMultiplier'.
+    """
+    #  reads the data member float QSSGAllocateBuffer::m_sizeMultiplier
+    return self.uglySide.call(
+        'ritual_get_18QSSGAllocateBuffer16m_sizeMultiplier',
+    )
+
+  @m_bufferFlags.GET
+  def _getM_bufferFlags(self) -> QSSGAllocateBufferFlags:
+    """
+    Reads Qt's data member 'QSSGAllocateBufferFlags
+    QSSGAllocateBuffer::m_bufferFlags' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGAllocateBuffer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGAllocateBufferFlags
+    #      QSSGAllocateBuffer::m_bufferFlags
+    address = self.uglySide.call(
+        'ritual_get_18QSSGAllocateBuffer13m_bufferFlags',
+    )
+    from . import QSSGAllocateBufferFlags
+    return QSSGAllocateBufferFlags._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGAllocateBuffer::m_name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_name', value, QByteArray)
+    #  writes the data member QByteArray QSSGAllocateBuffer::m_name
+    self.uglySide.call(
+        'ritual_set_18QSSGAllocateBuffer6m_name', self._valueOf(value),
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: QSSGRenderTextureFormat) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureFormat
+    QSSGAllocateBuffer::m_format'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import QSSGRenderTextureFormat
+    if not isinstance(value, QSSGRenderTextureFormat):
+      raise TypeException('m_format', value, QSSGRenderTextureFormat)
+    #  writes the data member QSSGRenderTextureFormat
+    #      QSSGAllocateBuffer::m_format
+    self.uglySide.call(
+        'ritual_set_18QSSGAllocateBuffer8m_format', self._valueOf(value),
+    )
+
+  @m_sizeMultiplier.SET
+  def _setM_sizeMultiplier(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSSGAllocateBuffer::m_sizeMultiplier'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_sizeMultiplier', value, int, float)
+    #  writes the data member float QSSGAllocateBuffer::m_sizeMultiplier
+    self.uglySide.call(
+        'ritual_set_18QSSGAllocateBuffer16m_sizeMultiplier', value,
+    )
+
+  @m_bufferFlags.SET
+  def _setM_bufferFlags(self, value: QSSGAllocateBufferFlags) -> None:
+    """
+    Writes Qt's data member 'QSSGAllocateBufferFlags
+    QSSGAllocateBuffer::m_bufferFlags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGAllocateBufferFlags
+    if not isinstance(value, QSSGAllocateBufferFlags):
+      raise TypeException('m_bufferFlags', value, QSSGAllocateBufferFlags)
+    #  writes the data member QSSGAllocateBufferFlags
+    #      QSSGAllocateBuffer::m_bufferFlags
+    self.uglySide.call(
+        'ritual_set_18QSSGAllocateBuffer13m_bufferFlags',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +246,18 @@ class QSSGAllocateBuffer(QSSGCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGAllocateBuffer:
+    """
+    Gives a new QSSGAllocateBuffer made by Qt's copy constructor: a C++
+    QSSGAllocateBuffer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGAllocateBuffer(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGAllocateBuffer:
+    """As '__copy__': C++ copies a QSSGAllocateBuffer whole."""
+    return QSSGAllocateBuffer(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

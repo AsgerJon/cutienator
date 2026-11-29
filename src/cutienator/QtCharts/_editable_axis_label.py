@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class EditableAxisLabel(QGraphicsTextItem):
   'focusOutEvent', 'sceneEvent', 'setEditable', 'reloadBeforeEditContent',
   'boundingRect', 'setInitialEditValue', 'finishEditing',
   'resetBeforeEditValue', 'isEditEndingKeyPress'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's EditableAxisLabel that
+  Python can read are attributes, 3 in all: 'm_htmlBeforeEdit', 'm_editing',
+  'm_editable'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -178,12 +182,46 @@ class EditableAxisLabel(QGraphicsTextItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's EditableAxisLabel, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_htmlBeforeEdit = Field()
+  m_editing = Field()
+  m_editable = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_htmlBeforeEdit.GET
+  def _getM_htmlBeforeEdit(self) -> str:
+    """
+    Reads Qt's data member 'QString EditableAxisLabel::m_htmlBeforeEdit'.
+    """
+    #  reads the data member QString EditableAxisLabel::m_htmlBeforeEdit
+    return self.uglySide.call(
+        'ritual_get_17EditableAxisLabel16m_htmlBeforeEdit',
+    )
+
+  @m_editing.GET
+  def _getM_editing(self) -> bool:
+    """
+    Reads Qt's data member 'bool EditableAxisLabel::m_editing'.
+    """
+    #  reads the data member bool EditableAxisLabel::m_editing
+    return self.uglySide.call('ritual_get_17EditableAxisLabel9m_editing')
+
+  @m_editable.GET
+  def _getM_editable(self) -> bool:
+    """
+    Reads Qt's data member 'bool EditableAxisLabel::m_editable'.
+    """
+    #  reads the data member bool EditableAxisLabel::m_editable
+    return self.uglySide.call('ritual_get_17EditableAxisLabel10m_editable')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -229,6 +267,41 @@ class EditableAxisLabel(QGraphicsTextItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_htmlBeforeEdit.SET
+  def _setM_htmlBeforeEdit(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString EditableAxisLabel::m_htmlBeforeEdit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_htmlBeforeEdit', value, str)
+    #  writes the data member QString EditableAxisLabel::m_htmlBeforeEdit
+    self.uglySide.call(
+        'ritual_set_17EditableAxisLabel16m_htmlBeforeEdit', value,
+    )
+
+  @m_editing.SET
+  def _setM_editing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool EditableAxisLabel::m_editing'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_editing', value, bool)
+    #  writes the data member bool EditableAxisLabel::m_editing
+    self.uglySide.call('ritual_set_17EditableAxisLabel9m_editing', value)
+
+  @m_editable.SET
+  def _setM_editable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool EditableAxisLabel::m_editable'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_editable', value, bool)
+    #  writes the data member bool EditableAxisLabel::m_editable
+    self.uglySide.call('ritual_set_17EditableAxisLabel10m_editable', value)
 
   @overload(bool)
   def setEditable(self, editable: bool) -> None:

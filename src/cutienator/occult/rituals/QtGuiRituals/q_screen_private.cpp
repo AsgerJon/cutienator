@@ -73,3 +73,13 @@ extern "C" Q_DECL_EXPORT
 QScreenData *ritual_cast_QScreenPrivate_QScreenData(QScreenPrivate *self) {
   return static_cast<QScreenData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScreenPrivate::QScreenPrivate()
+extern "C" Q_DECL_EXPORT
+QScreenPrivate *ritual_ZN14QScreenPrivateC1Ev() {
+  return new QScreenPrivate();
+}

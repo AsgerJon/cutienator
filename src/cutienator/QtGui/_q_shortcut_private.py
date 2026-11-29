@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObjectPrivate
+from ..QtCore import Qt, QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,7 +53,10 @@ class QShortcutPrivate(QObjectPrivate):
   Every function of Qt's QShortcutPrivate that has a ritual and that Python
   can call so far, 4 names in all: 'q_func', 'handleWhatsThis',
   'simpleContextMatcher', 'redoGrab'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QShortcutPrivate that Python can
+  read are attributes, 6 in all: 'sc_sequences', 'sc_whatsthis',
+  'sc_context', 'sc_enabled', 'sc_autorepeat', 'sc_ids'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,6 +159,17 @@ class QShortcutPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QShortcutPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  sc_sequences = Field()
+  sc_whatsthis = Field()
+  sc_context = Field()
+  sc_enabled = Field()
+  sc_autorepeat = Field()
+  sc_ids = Field()
 
   #  Virtual Variables
 
@@ -161,9 +177,153 @@ class QShortcutPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sc_sequences.GET
+  def _getSc_sequences(self) -> QList[QKeySequence]:
+    """
+    Reads Qt's data member 'QList<QKeySequence>
+    QShortcutPrivate::sc_sequences' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QShortcutPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QKeySequence>
+    #      QShortcutPrivate::sc_sequences
+    address = self.uglySide.call(
+        'ritual_get_16QShortcutPrivate12sc_sequences',
+    )
+    from . import QKeySequence
+    return QList[QKeySequence]._cuteInside(address, self)
+
+  @sc_whatsthis.GET
+  def _getSc_whatsthis(self) -> str:
+    """
+    Reads Qt's data member 'QString QShortcutPrivate::sc_whatsthis'.
+    """
+    #  reads the data member QString QShortcutPrivate::sc_whatsthis
+    return self.uglySide.call('ritual_get_16QShortcutPrivate12sc_whatsthis')
+
+  @sc_context.GET
+  def _getSc_context(self) -> Qt.ShortcutContext:
+    """
+    Reads Qt's data member 'Qt::ShortcutContext
+    QShortcutPrivate::sc_context'.
+    """
+    #  reads the data member Qt::ShortcutContext QShortcutPrivate::sc_context
+    return Qt.ShortcutContext(self.uglySide.call(
+        'ritual_get_16QShortcutPrivate10sc_context',
+    ))
+
+  @sc_enabled.GET
+  def _getSc_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QShortcutPrivate::sc_enabled'.
+    """
+    #  reads the data member bool QShortcutPrivate::sc_enabled
+    return self.uglySide.call('ritual_get_16QShortcutPrivate10sc_enabled')
+
+  @sc_autorepeat.GET
+  def _getSc_autorepeat(self) -> bool:
+    """
+    Reads Qt's data member 'bool QShortcutPrivate::sc_autorepeat'.
+    """
+    #  reads the data member bool QShortcutPrivate::sc_autorepeat
+    return self.uglySide.call('ritual_get_16QShortcutPrivate13sc_autorepeat')
+
+  @sc_ids.GET
+  def _getSc_ids(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QShortcutPrivate::sc_ids' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QShortcutPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int> QShortcutPrivate::sc_ids
+    address = self.uglySide.call('ritual_get_16QShortcutPrivate6sc_ids')
+    return QList[int]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sc_sequences.SET
+  def _setSc_sequences(self, value: QList[QKeySequence]) -> None:
+    """
+    Writes Qt's data member 'QList<QKeySequence>
+    QShortcutPrivate::sc_sequences'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QKeySequence
+    if isinstance(value, (list, tuple)):
+      value = QList[QKeySequence](value)
+    if not isinstance(value, QList[QKeySequence]):
+      raise TypeException('sc_sequences', value, QList[QKeySequence])
+    #  writes the data member QList<QKeySequence>
+    #      QShortcutPrivate::sc_sequences
+    self.uglySide.call(
+        'ritual_set_16QShortcutPrivate12sc_sequences', self._valueOf(value),
+    )
+
+  @sc_whatsthis.SET
+  def _setSc_whatsthis(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QShortcutPrivate::sc_whatsthis'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('sc_whatsthis', value, str)
+    #  writes the data member QString QShortcutPrivate::sc_whatsthis
+    self.uglySide.call('ritual_set_16QShortcutPrivate12sc_whatsthis', value)
+
+  @sc_context.SET
+  def _setSc_context(self, value: Qt.ShortcutContext) -> None:
+    """
+    Writes Qt's data member 'Qt::ShortcutContext
+    QShortcutPrivate::sc_context'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.ShortcutContext):
+      raise TypeException('sc_context', value, Qt.ShortcutContext)
+    #  writes the data member Qt::ShortcutContext
+    #      QShortcutPrivate::sc_context
+    self.uglySide.call(
+        'ritual_set_16QShortcutPrivate10sc_context', value.value,
+    )
+
+  @sc_enabled.SET
+  def _setSc_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QShortcutPrivate::sc_enabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('sc_enabled', value, bool)
+    #  writes the data member bool QShortcutPrivate::sc_enabled
+    self.uglySide.call('ritual_set_16QShortcutPrivate10sc_enabled', value)
+
+  @sc_autorepeat.SET
+  def _setSc_autorepeat(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QShortcutPrivate::sc_autorepeat'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('sc_autorepeat', value, bool)
+    #  writes the data member bool QShortcutPrivate::sc_autorepeat
+    self.uglySide.call('ritual_set_16QShortcutPrivate13sc_autorepeat', value)
+
+  @sc_ids.SET
+  def _setSc_ids(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QShortcutPrivate::sc_ids'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('sc_ids', value, QList[int])
+    #  writes the data member QList<int> QShortcutPrivate::sc_ids
+    self.uglySide.call(
+        'ritual_set_16QShortcutPrivate6sc_ids', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -48,9 +48,9 @@ class NumberPrototype(QV4.NumberObject):
   What has no ritual
   ------------------
 
-  7 of the 12 functions Qt declares: 6 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QV4.
+  8 of the 13 functions Qt declares: 6 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 1 the
+  compiler refuses its ritual as it would be written here; 1 leans on 'QV4.
 
   What to expect
   --------------
@@ -64,7 +64,7 @@ class NumberPrototype(QV4.NumberObject):
     is as in C++.
   - Python never removes the C++ QV4::NumberPrototype.
   - Each name of Qt's QV4::NumberPrototype that has no cute function yet,
-    'init', 'method_toExponential', 'method_toFixed',
+    '__init__', 'init', 'method_toExponential', 'method_toFixed',
     'method_toLocaleString', 'method_toPrecision', 'method_toString',
     'method_valueOf', holds a function that raises 'NotImplementedError', and
     its docstring says why.
@@ -348,6 +348,19 @@ class NumberPrototype(QV4.NumberObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::NumberPrototype::NumberPrototype()': the compiler refuses its
+    ritual as it would be written here: call to implicitly-deleted default
+    constructor of 'QV4::NumberPrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.NumberPrototype.__init__' has no cute function yet. Qt's "
+        "'QV4::NumberPrototype::NumberPrototype()': the compiler refuses "
+        "its ritual as it would be written here: call to implicitly-deleted "
+        "default constructor of 'QV4::NumberPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

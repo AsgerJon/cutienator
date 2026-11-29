@@ -105,3 +105,37 @@ extern "C" Q_DECL_EXPORT
 size_t ritual_ZN13QTimerPrivate32_qt_property_isActiveData_offsetEv() {
   return QTimerPrivate::_qt_property_isActiveData_offset();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt::TimerId QTimerPrivate::id
+extern "C" Q_DECL_EXPORT
+Qt::TimerId ritual_get_13QTimerPrivate2id(QTimerPrivate *self) {
+  return self->id;
+}
+
+//  writes the data member Qt::TimerId QTimerPrivate::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QTimerPrivate2id(QTimerPrivate *self, Qt::TimerId value) {
+  self->id = value;
+}
+
+//  reads the data member QObject * QTimerPrivate::q
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_13QTimerPrivate1q(QTimerPrivate *self) {
+  return self->q;
+}
+
+//  writes the data member QObject * QTimerPrivate::q
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QTimerPrivate1q(QTimerPrivate *self, QObject *value) {
+  self->q = value;
+}
+
+//  reads the data member const bool QTimerPrivate::isQTimer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QTimerPrivate8isQTimer(QTimerPrivate *self) {
+  return self->isQTimer;
+}

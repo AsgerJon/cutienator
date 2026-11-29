@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -35,7 +36,7 @@ class default_constructor_tag(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's q23::detail::default_constructor_tag yet. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +101,18 @@ class default_constructor_tag(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> default_constructor_tag:
+    """
+    Gives a new q23::detail::default_constructor_tag made by Qt's copy
+    constructor: a C++ q23::detail::default_constructor_tag of its own, which
+    Python owns, holding what this one holds.
+    """
+    return default_constructor_tag(self)
+
+  def __deepcopy__(self, memo: dict) -> default_constructor_tag:
+    """As '__copy__': C++ copies a q23::detail::default_constructor_tag whole."""
+    return default_constructor_tag(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +130,31 @@ class default_constructor_tag(CuteMixin, metaclass=MetaCute):
     #  q23::detail::default_constructor_tag::default_constructor_tag()
     self._noteCreation(default_constructor_tag, lambda: Rituals.call(
         'ritual_ZN3q236detail23default_constructor_tagC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: default_constructor_tag) -> None:
+    """
+    Notes what was given, for Qt's
+    'q23::detail::default_constructor_tag::default_constructor_tag(const
+    q23::detail::default_constructor_tag &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/q23-detail-default_constructor_tag.html
+
+    Parameters
+    ----------
+
+    other : default_constructor_tag
+      Passed on as a value: Qt reads the C++
+      q23::detail::default_constructor_tag, which stays Python's own.
+    """
+    #  q23::detail::default_constructor_tag::default_constructor_tag(const
+    #      q23::detail::default_constructor_tag &other)
+    self._noteCreation(default_constructor_tag, lambda: Rituals.call(
+        'ritual_ZN3q236detail23default_constructor_tagC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

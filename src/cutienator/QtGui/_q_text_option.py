@@ -11,14 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
-from ..QtCore import Qt
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..QtCore import Qt, QList
 
 
 class QTextOption(CuteMixin, metaclass=MetaCute):
@@ -34,10 +33,14 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextOption that has a ritual and that Python can
-  call so far, 12 names in all: 'setAlignment', 'alignment',
+  call so far, 16 names in all: 'setAlignment', 'alignment',
   'setTextDirection', 'textDirection', 'setWrapMode', 'wrapMode', 'setFlags',
-  'flags', 'setTabStopDistance', 'tabStopDistance', 'setUseDesignMetrics',
-  'useDesignMetrics'. It can be made from Python, in 3 ways; see '__init__'.
+  'flags', 'setTabStopDistance', 'tabStopDistance', 'setTabArray',
+  'tabArray', 'setTabs', 'tabs', 'setUseDesignMetrics', 'useDesignMetrics'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QTextOption that Python can read are attributes, 7 in all: 'align',
+  'wordWrap', 'design', 'direction', 'unused', 'f', 'tab'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,14 +49,8 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     C++ QTextOption by it, and has no other use for it.
   - Qt's 'QTextOption &QTextOption::operator=(const QTextOption &o)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QTextOption::setTabArray(const QList<qreal> &tabStops)': names
-    'QList<qreal>', which has no cute class yet.
-  - Qt's 'QList<qreal> QTextOption::tabArray() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'void QTextOption::setTabs(const QList<Tab> &tabStops)': names
-    'QList<QTextOption::Tab>', which has no cute class yet.
-  - Qt's 'QList<Tab> QTextOption::tabs() const': gives a type Python has no
-    way to take yet.
+  - Qt's 'reads the data member QTextOptionPrivate * QTextOption::d': gives
+    'QTextOptionPrivate', which has no cute class yet.
 
   What to expect
   --------------
@@ -67,9 +64,6 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTextOption back gives a copy the ritual made for
     Python, in a new cute QTextOption.
-  - Each name of Qt's QTextOption that has no cute function yet,
-    'setTabArray', 'setTabs', 'tabArray', 'tabs', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTextOption, each a class in here as in C++,
@@ -130,7 +124,9 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QTextOption::Tab that has a ritual and that Python
     can call so far, 2 names in all: '__eq__', '__ne__'. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QTextOption::Tab that Python can read are attributes, 2 in all:
+    'position', 'delimiter'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -140,6 +136,8 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
       here.
     - Qt's 'QTextOption::Tab::~Tab()': the destructor: Python removes its C++
       QTextOption::Tab by it, and has no other use for it.
+    - Qt's 'reads the data member TabType QTextOption::Tab::type': gives the
+      enum 'QTextOption::TabType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -177,6 +175,13 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QTextOption::Tab, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    position = Field()
+    delimiter = Field()
 
     #  Virtual Variables
 
@@ -184,9 +189,55 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @position.GET
+    def _getPosition(self) -> float:
+      """
+      Reads Qt's data member 'qreal QTextOption::Tab::position'.
+      """
+      #  reads the data member qreal QTextOption::Tab::position
+      return self.uglySide.call('ritual_get_11QTextOption3Tab8position')
+
+    @delimiter.GET
+    def _getDelimiter(self) -> QChar:
+      """
+      Reads Qt's data member 'QChar QTextOption::Tab::delimiter' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QTextOption::Tab. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QChar QTextOption::Tab::delimiter
+      address = self.uglySide.call('ritual_get_11QTextOption3Tab9delimiter')
+      from ..QtCore import QChar
+      return QChar._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @position.SET
+    def _setPosition(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QTextOption::Tab::position'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('position', value, int, float)
+      #  writes the data member qreal QTextOption::Tab::position
+      self.uglySide.call('ritual_set_11QTextOption3Tab8position', value)
+
+    @delimiter.SET
+    def _setDelimiter(self, value: QChar) -> None:
+      """
+      Writes Qt's data member 'QChar QTextOption::Tab::delimiter'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QChar
+      if not isinstance(value, QChar):
+        raise TypeException('delimiter', value, QChar)
+      #  writes the data member QChar QTextOption::Tab::delimiter
+      self.uglySide.call(
+          'ritual_set_11QTextOption3Tab9delimiter', self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,6 +246,18 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Tab:
+      """
+      Gives a new QTextOption::Tab made by Qt's copy constructor: a C++
+      QTextOption::Tab of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QTextOption.Tab(self)
+
+    def __deepcopy__(self, memo: dict) -> Tab:
+      """As '__copy__': C++ copies a QTextOption::Tab whole."""
+      return QTextOption.Tab(self)
 
     @overload(THIS)
     def __eq__(self, other: QTextOption.Tab) -> bool:
@@ -269,6 +332,26 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
           'ritual_ZN11QTextOption3TabC1Ev',
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QTextOption.Tab) -> None:
+      """
+      Notes what was given, for Qt's 'QTextOption::Tab::Tab(const
+      QTextOption::Tab &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qtextoption-tab.html#Tab
+
+      Parameters
+      ----------
+
+      other : QTextOption.Tab
+        Passed on as a value: Qt reads the C++ QTextOption::Tab, which stays
+        Python's own.
+      """
+      #  QTextOption::Tab::Tab(const QTextOption::Tab &other)
+      self._noteCreation(QTextOption.Tab, lambda: Rituals.call(
+          'ritual_ZN11QTextOption3TabC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,6 +371,18 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QTextOption::Tab>': the list of QTextOption::Tab, which
+  #  'QList[Tab]' gives. It is made here, so that there is one as soon as
+  #  there can be a QTextOption::Tab.
+  QList.createKind(
+      Tab, 'value',
+      make='ritual_list_make_QTextOption__Tab',
+      add='ritual_list_add_QTextOption__Tab',
+      size='ritual_list_size_QTextOption__Tab',
+      at='ritual_list_at_QTextOption__Tab',
+      drop='ritual_list_drop_QTextOption__Tab',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,12 +411,80 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextOption, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  align = Field()
+  wordWrap = Field()
+  design = Field()
+  direction = Field()
+  unused = Field()
+  f = Field()
+  tab = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @align.GET
+  def _getAlign(self) -> int:
+    """
+    Reads Qt's data member 'uint QTextOption::align'.
+    """
+    #  reads the data member uint QTextOption::align
+    return self.uglySide.call('ritual_get_11QTextOption5align')
+
+  @wordWrap.GET
+  def _getWordWrap(self) -> int:
+    """
+    Reads Qt's data member 'uint QTextOption::wordWrap'.
+    """
+    #  reads the data member uint QTextOption::wordWrap
+    return self.uglySide.call('ritual_get_11QTextOption8wordWrap')
+
+  @design.GET
+  def _getDesign(self) -> int:
+    """
+    Reads Qt's data member 'uint QTextOption::design'.
+    """
+    #  reads the data member uint QTextOption::design
+    return self.uglySide.call('ritual_get_11QTextOption6design')
+
+  @direction.GET
+  def _getDirection(self) -> int:
+    """
+    Reads Qt's data member 'uint QTextOption::direction'.
+    """
+    #  reads the data member uint QTextOption::direction
+    return self.uglySide.call('ritual_get_11QTextOption9direction')
+
+  @unused.GET
+  def _getUnused(self) -> int:
+    """
+    Reads Qt's data member 'uint QTextOption::unused'.
+    """
+    #  reads the data member uint QTextOption::unused
+    return self.uglySide.call('ritual_get_11QTextOption6unused')
+
+  @f.GET
+  def _getF(self) -> int:
+    """
+    Reads Qt's data member 'uint QTextOption::f'.
+    """
+    #  reads the data member uint QTextOption::f
+    return self.uglySide.call('ritual_get_11QTextOption1f')
+
+  @tab.GET
+  def _getTab(self) -> float:
+    """
+    Reads Qt's data member 'qreal QTextOption::tab'.
+    """
+    #  reads the data member qreal QTextOption::tab
+    return self.uglySide.call('ritual_get_11QTextOption3tab')
 
   def alignment(self) -> Qt.Alignment:
     """
@@ -403,6 +566,38 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     #  qreal QTextOption::tabStopDistance() const
     return self.uglySide.call('ritual_ZNK11QTextOption15tabStopDistanceEv')
 
+  def tabArray(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> QTextOption::tabArray() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextoption.html#tabArray
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> QTextOption::tabArray() const
+    address = self.uglySide.call('ritual_ZNK11QTextOption8tabArrayEv')
+    return QList[float]._cuteOwning(address)
+
+  def tabs(self) -> QList[Tab]:
+    """
+    Calls Qt's 'QList<Tab> QTextOption::tabs() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextoption.html#tabs
+
+    Returns
+    -------
+
+    QList[Tab]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Tab> QTextOption::tabs() const
+    address = self.uglySide.call('ritual_ZNK11QTextOption4tabsEv')
+    return QList[QTextOption.Tab]._cuteOwning(address)
+
   def useDesignMetrics(self) -> bool:
     """
     Calls Qt's 'bool QTextOption::useDesignMetrics() const'.
@@ -415,6 +610,83 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @align.SET
+  def _setAlign(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTextOption::align'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('align', value, int)
+    #  writes the data member uint QTextOption::align
+    self.uglySide.call('ritual_set_11QTextOption5align', value)
+
+  @wordWrap.SET
+  def _setWordWrap(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTextOption::wordWrap'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('wordWrap', value, int)
+    #  writes the data member uint QTextOption::wordWrap
+    self.uglySide.call('ritual_set_11QTextOption8wordWrap', value)
+
+  @design.SET
+  def _setDesign(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTextOption::design'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('design', value, int)
+    #  writes the data member uint QTextOption::design
+    self.uglySide.call('ritual_set_11QTextOption6design', value)
+
+  @direction.SET
+  def _setDirection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTextOption::direction'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('direction', value, int)
+    #  writes the data member uint QTextOption::direction
+    self.uglySide.call('ritual_set_11QTextOption9direction', value)
+
+  @unused.SET
+  def _setUnused(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTextOption::unused'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('unused', value, int)
+    #  writes the data member uint QTextOption::unused
+    self.uglySide.call('ritual_set_11QTextOption6unused', value)
+
+  @f.SET
+  def _setF(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTextOption::f'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('f', value, int)
+    #  writes the data member uint QTextOption::f
+    self.uglySide.call('ritual_set_11QTextOption1f', value)
+
+  @tab.SET
+  def _setTab(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QTextOption::tab'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('tab', value, int, float)
+    #  writes the data member qreal QTextOption::tab
+    self.uglySide.call('ritual_set_11QTextOption3tab', value)
 
   @overload(Qt.Alignment)
   def setAlignment(self, alignment: Qt.Alignment) -> None:
@@ -510,6 +782,48 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QTextOption18setTabStopDistanceEd', tabStopDistance,
     )
 
+  @overload(QList[float])
+  def setTabArray(self, tabStops: QList[float]) -> None:
+    """
+    Calls Qt's 'void QTextOption::setTabArray(const QList<qreal> &tabStops)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextoption.html#setTabArray
+
+    Parameters
+    ----------
+
+    tabStops : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QTextOption::setTabArray(const QList<qreal> &tabStops)
+    self.uglySide.call(
+        'ritual_ZN11QTextOption11setTabArrayERK5QListIdE',
+        self._valueOf(tabStops),
+    )
+
+  @overload(QList[Tab])
+  def setTabs(self, tabStops: QList[Tab]) -> None:
+    """
+    Calls Qt's 'void QTextOption::setTabs(const QList<Tab> &tabStops)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextoption.html#setTabs
+
+    Parameters
+    ----------
+
+    tabStops : QList[Tab]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QTextOption::setTabs(const QList<Tab> &tabStops)
+    self.uglySide.call(
+        'ritual_ZN11QTextOption7setTabsERK5QListINS_3TabEE',
+        self._valueOf(tabStops),
+    )
+
   @overload(bool)
   def setUseDesignMetrics(self, b: bool) -> None:
     """
@@ -534,6 +848,17 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextOption:
+    """
+    Gives a new QTextOption made by Qt's copy constructor: a C++ QTextOption
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QTextOption(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextOption:
+    """As '__copy__': C++ copies a QTextOption whole."""
+    return QTextOption(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -611,47 +936,3 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def setTabArray(*__, **_) -> Never:
-    """
-    Qt's 'void QTextOption::setTabArray(const QList<qreal> &tabStops)': names
-    'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextOption.setTabArray' has no cute function yet. Qt's 'void "
-        "QTextOption::setTabArray(const QList<qreal> &tabStops)': names "
-        "'QList<qreal>', which has no cute class yet.")
-
-  @staticmethod
-  def setTabs(*__, **_) -> Never:
-    """
-    Qt's 'void QTextOption::setTabs(const QList<Tab> &tabStops)': names
-    'QList<QTextOption::Tab>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextOption.setTabs' has no cute function yet. Qt's 'void "
-        "QTextOption::setTabs(const QList<Tab> &tabStops)': names "
-        "'QList<QTextOption::Tab>', which has no cute class yet.")
-
-  @staticmethod
-  def tabArray(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> QTextOption::tabArray() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTextOption.tabArray' has no cute function yet. Qt's "
-        "'QList<qreal> QTextOption::tabArray() const': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
-  def tabs(*__, **_) -> Never:
-    """
-    Qt's 'QList<Tab> QTextOption::tabs() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTextOption.tabs' has no cute function yet. Qt's 'QList<Tab> "
-        "QTextOption::tabs() const': gives a type Python has no way to take "
-        "yet.")

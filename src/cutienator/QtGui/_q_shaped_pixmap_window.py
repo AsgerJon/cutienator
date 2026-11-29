@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QRasterWindow
@@ -52,7 +54,9 @@ class QShapedPixmapWindow(QRasterWindow):
   Python can call so far, 6 names in all: 'metaObject', 'setUseCompositing',
   'setPixmap', 'setHotspot', 'updateGeometry', 'paintEvent'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QShapedPixmapWindow that Python can read are
+  attributes, 3 in all: 'm_pixmap', 'm_hotSpot', 'm_useCompositing'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +115,58 @@ class QShapedPixmapWindow(QRasterWindow):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QShapedPixmapWindow, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_pixmap = Field()
+  m_hotSpot = Field()
+  m_useCompositing = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pixmap.GET
+  def _getM_pixmap(self) -> QPixmap:
+    """
+    Reads Qt's data member 'QPixmap QShapedPixmapWindow::m_pixmap' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QShapedPixmapWindow. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPixmap QShapedPixmapWindow::m_pixmap
+    address = self.uglySide.call('ritual_get_19QShapedPixmapWindow8m_pixmap')
+    from . import QPixmap
+    return QPixmap._cuteInside(address, self)
+
+  @m_hotSpot.GET
+  def _getM_hotSpot(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QShapedPixmapWindow::m_hotSpot' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QShapedPixmapWindow. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint QShapedPixmapWindow::m_hotSpot
+    address = self.uglySide.call(
+        'ritual_get_19QShapedPixmapWindow9m_hotSpot',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_useCompositing.GET
+  def _getM_useCompositing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QShapedPixmapWindow::m_useCompositing'.
+    """
+    #  reads the data member bool QShapedPixmapWindow::m_useCompositing
+    return self.uglySide.call(
+        'ritual_get_19QShapedPixmapWindow16m_useCompositing',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -142,6 +192,47 @@ class QShapedPixmapWindow(QRasterWindow):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pixmap.SET
+  def _setM_pixmap(self, value: QPixmap) -> None:
+    """
+    Writes Qt's data member 'QPixmap QShapedPixmapWindow::m_pixmap'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPixmap
+    if not isinstance(value, QPixmap):
+      raise TypeException('m_pixmap', value, QPixmap)
+    #  writes the data member QPixmap QShapedPixmapWindow::m_pixmap
+    self.uglySide.call(
+        'ritual_set_19QShapedPixmapWindow8m_pixmap', self._valueOf(value),
+    )
+
+  @m_hotSpot.SET
+  def _setM_hotSpot(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QShapedPixmapWindow::m_hotSpot'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_hotSpot', value, QPoint)
+    #  writes the data member QPoint QShapedPixmapWindow::m_hotSpot
+    self.uglySide.call(
+        'ritual_set_19QShapedPixmapWindow9m_hotSpot', self._valueOf(value),
+    )
+
+  @m_useCompositing.SET
+  def _setM_useCompositing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QShapedPixmapWindow::m_useCompositing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useCompositing', value, bool)
+    #  writes the data member bool QShapedPixmapWindow::m_useCompositing
+    self.uglySide.call(
+        'ritual_set_19QShapedPixmapWindow16m_useCompositing', value,
+    )
 
   @overload(bool)
   def setUseCompositing(self, on: bool) -> None:

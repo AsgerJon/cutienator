@@ -15,10 +15,14 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -51,17 +55,16 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDockAreaLayout that has a ritual and that Python
-  can call so far, 5 names in all: 'isValid', 'constrainedRect',
-  'separatorRect', 'clear', 'itemAt'. It can be made from Python, in 1 way;
-  see '__init__'.
+  can call so far, 7 names in all: 'isValid', 'constrainedRect',
+  'indexOfPlaceHolder', 'indexOf', 'separatorRect', 'clear', 'itemAt'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QDockAreaLayout that Python can read are attributes, 7 in all: 'rect',
+  'centralWidgetItem', 'mainWindow', 'centralWidgetRect', 'sep',
+  'fallbackToSizeHints', 'separatorWidgets'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QList<int> QDockAreaLayout::indexOfPlaceHolder(const QString
-    &objectName) const': gives a type Python has no way to take yet.
-  - Qt's 'QList<int> QDockAreaLayout::indexOf(const QWidget *dockWidget)
-    const': gives a type Python has no way to take yet.
   - Qt's 'QSet<QWidget *> QDockAreaLayout::usedSeparatorWidgets() const':
     gives a type Python has no way to take yet.
   - Qt's 'QDockAreaLayout::~QDockAreaLayout()': the destructor: Python
@@ -70,7 +73,7 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  39 of the 49 functions Qt declares: 16 leans on 'QDockAreaLayoutInfo; 6
+  39 of the 50 functions Qt declares: 16 leans on 'QDockAreaLayoutInfo; 6
   leans on 'QDockAreaLayoutItem; 4 Qt's library has no name for it, and its
   code in Qt's source does not compile apart from its file; 3 leans on
   'lcQpaDockWidgets()', which Qt's source does not mark for use from outside
@@ -93,10 +96,9 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
     Python, in a new cute QDockAreaLayout.
   - Each name of Qt's QDockAreaLayout that has no cute function yet,
     'addDockWidget', 'apply', 'deleteAllLayoutItems', 'findSeparator',
-    'fitLayout', 'gapIndex', 'gapRect', 'getGrid', 'indexOf',
-    'indexOfPlaceHolder', 'info', 'insertGap', 'item', 'itemRect',
-    'keepSize', 'minimumSize', 'minimumStableSize', 'paintSeparators',
-    'plug', 'remove', 'removePlaceHolder', 'resizeDocks',
+    'fitLayout', 'gapIndex', 'gapRect', 'getGrid', 'info', 'insertGap',
+    'item', 'itemRect', 'keepSize', 'minimumSize', 'minimumStableSize',
+    'paintSeparators', 'plug', 'remove', 'removePlaceHolder', 'resizeDocks',
     'restoreDockWidget', 'restoreState', 'saveState', 'separatorMove',
     'separatorRegion', 'setGrid', 'sizeHint', 'size_helper',
     'splitDockWidget', 'styleChangedEvent', 'tabifyDockWidget', 'takeAt',
@@ -168,12 +170,108 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDockAreaLayout, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  rect = Field()
+  centralWidgetItem = Field()
+  mainWindow = Field()
+  centralWidgetRect = Field()
+  sep = Field()
+  fallbackToSizeHints = Field()
+  separatorWidgets = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rect.GET
+  def _getRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QDockAreaLayout::rect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QDockAreaLayout. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QDockAreaLayout::rect
+    address = self.uglySide.call('ritual_get_15QDockAreaLayout4rect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @centralWidgetItem.GET
+  def _getCentralWidgetItem(self) -> Optional[QLayoutItem]:
+    """
+    Reads Qt's data member 'QLayoutItem *
+    QDockAreaLayout::centralWidgetItem'.
+    """
+    #  reads the data member QLayoutItem * QDockAreaLayout::centralWidgetItem
+    address = self.uglySide.call(
+        'ritual_get_15QDockAreaLayout17centralWidgetItem',
+    )
+    from . import QLayoutItem
+    return QLayoutItem._cuteAt(address)
+
+  @mainWindow.GET
+  def _getMainWindow(self) -> Optional[QMainWindow]:
+    """
+    Reads Qt's data member 'QMainWindow * QDockAreaLayout::mainWindow'.
+    """
+    #  reads the data member QMainWindow * QDockAreaLayout::mainWindow
+    address = self.uglySide.call('ritual_get_15QDockAreaLayout10mainWindow')
+    from . import QMainWindow
+    return QMainWindow._cuteAt(address)
+
+  @centralWidgetRect.GET
+  def _getCentralWidgetRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QDockAreaLayout::centralWidgetRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDockAreaLayout. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QRect QDockAreaLayout::centralWidgetRect
+    address = self.uglySide.call(
+        'ritual_get_15QDockAreaLayout17centralWidgetRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @sep.GET
+  def _getSep(self) -> int:
+    """
+    Reads Qt's data member 'int QDockAreaLayout::sep'.
+    """
+    #  reads the data member int QDockAreaLayout::sep
+    return self.uglySide.call('ritual_get_15QDockAreaLayout3sep')
+
+  @fallbackToSizeHints.GET
+  def _getFallbackToSizeHints(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDockAreaLayout::fallbackToSizeHints'.
+    """
+    #  reads the data member bool QDockAreaLayout::fallbackToSizeHints
+    return self.uglySide.call(
+        'ritual_get_15QDockAreaLayout19fallbackToSizeHints',
+    )
+
+  @separatorWidgets.GET
+  def _getSeparatorWidgets(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QList<QWidget *>
+    QDockAreaLayout::separatorWidgets' in place: what it gives stands for the
+    member itself, and a change made through it changes this QDockAreaLayout.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QWidget *>
+    #      QDockAreaLayout::separatorWidgets
+    address = self.uglySide.call(
+        'ritual_get_15QDockAreaLayout16separatorWidgets',
+    )
+    from . import QWidget
+    return QList[QWidget]._cuteInside(address, self)
 
   def isValid(self) -> bool:
     """
@@ -183,6 +281,64 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
     """
     #  bool QDockAreaLayout::isValid() const
     return self.uglySide.call('ritual_ZNK15QDockAreaLayout7isValidEv')
+
+  @overload(str)
+  def indexOfPlaceHolder(self, objectName: str) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QDockAreaLayout::indexOfPlaceHolder(const QString
+    &objectName) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdockarealayout.html#indexOfPlaceHolder
+
+    Parameters
+    ----------
+
+    objectName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QDockAreaLayout::indexOfPlaceHolder(const QString
+    #      &objectName) const
+    address = self.uglySide.call(
+        'ritual_ZNK15QDockAreaLayout18indexOfPlaceHolderERK7QString',
+        objectName,
+    )
+    return QList[int]._cuteOwning(address)
+
+  @overload(QWidget)
+  @overload(NoneType)
+  def indexOf(self, dockWidget: Optional[QWidget]) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QDockAreaLayout::indexOf(const QWidget
+    *dockWidget) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdockarealayout.html#indexOf
+
+    Parameters
+    ----------
+
+    dockWidget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QDockAreaLayout::indexOf(const QWidget *dockWidget) const
+    address = self.uglySide.call(
+        'ritual_ZNK15QDockAreaLayout7indexOfEPK7QWidget',
+        self._addressOf(dockWidget),
+    )
+    return QList[int]._cuteOwning(address)
 
   @overload(int)
   def separatorRect(self, index: int) -> QRect:
@@ -244,6 +400,109 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rect.SET
+  def _setRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QDockAreaLayout::rect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('rect', value, QRect)
+    #  writes the data member QRect QDockAreaLayout::rect
+    self.uglySide.call(
+        'ritual_set_15QDockAreaLayout4rect', self._valueOf(value),
+    )
+
+  @centralWidgetItem.SET
+  def _setCentralWidgetItem(self, value: QLayoutItem) -> None:
+    """
+    Writes Qt's data member 'QLayoutItem *
+    QDockAreaLayout::centralWidgetItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QLayoutItem
+    if not isinstance(value, (QLayoutItem, NoneType)):
+      raise TypeException('centralWidgetItem', value, QLayoutItem, NoneType)
+    #  writes the data member QLayoutItem *
+    #      QDockAreaLayout::centralWidgetItem
+    self.uglySide.call(
+        'ritual_set_15QDockAreaLayout17centralWidgetItem',
+        self._addressOf(value, 'QLayoutItem'),
+    )
+
+  @mainWindow.SET
+  def _setMainWindow(self, value: QMainWindow) -> None:
+    """
+    Writes Qt's data member 'QMainWindow * QDockAreaLayout::mainWindow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMainWindow
+    if not isinstance(value, (QMainWindow, NoneType)):
+      raise TypeException('mainWindow', value, QMainWindow, NoneType)
+    #  writes the data member QMainWindow * QDockAreaLayout::mainWindow
+    self.uglySide.call(
+        'ritual_set_15QDockAreaLayout10mainWindow', self._addressOf(value),
+    )
+
+  @centralWidgetRect.SET
+  def _setCentralWidgetRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QDockAreaLayout::centralWidgetRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('centralWidgetRect', value, QRect)
+    #  writes the data member QRect QDockAreaLayout::centralWidgetRect
+    self.uglySide.call(
+        'ritual_set_15QDockAreaLayout17centralWidgetRect',
+        self._valueOf(value),
+    )
+
+  @sep.SET
+  def _setSep(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDockAreaLayout::sep'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sep', value, int)
+    #  writes the data member int QDockAreaLayout::sep
+    self.uglySide.call('ritual_set_15QDockAreaLayout3sep', value)
+
+  @fallbackToSizeHints.SET
+  def _setFallbackToSizeHints(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDockAreaLayout::fallbackToSizeHints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fallbackToSizeHints', value, bool)
+    #  writes the data member bool QDockAreaLayout::fallbackToSizeHints
+    self.uglySide.call(
+        'ritual_set_15QDockAreaLayout19fallbackToSizeHints', value,
+    )
+
+  @separatorWidgets.SET
+  def _setSeparatorWidgets(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QList<QWidget *>
+    QDockAreaLayout::separatorWidgets'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException('separatorWidgets', value, QList[QWidget])
+    #  writes the data member QList<QWidget *>
+    #      QDockAreaLayout::separatorWidgets
+    self.uglySide.call(
+        'ritual_set_15QDockAreaLayout16separatorWidgets',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,6 +510,18 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDockAreaLayout:
+    """
+    Gives a new QDockAreaLayout made by Qt's copy constructor: a C++
+    QDockAreaLayout of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDockAreaLayout(self)
+
+  def __deepcopy__(self, memo: dict) -> QDockAreaLayout:
+    """As '__copy__': C++ copies a QDockAreaLayout whole."""
+    return QDockAreaLayout(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,6 +548,27 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
     #  QDockAreaLayout::QDockAreaLayout(QMainWindow *win)
     self._noteCreation(QDockAreaLayout, lambda: Rituals.call(
         'ritual_ZN15QDockAreaLayoutC1EP11QMainWindow', self._addressOf(win),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDockAreaLayout) -> None:
+    """
+    Notes what was given, for Qt's 'QDockAreaLayout::QDockAreaLayout(const
+    QDockAreaLayout &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdockarealayout.html#QDockAreaLayout
+
+    Parameters
+    ----------
+
+    other : QDockAreaLayout
+      Passed on as a value: Qt reads the C++ QDockAreaLayout, which stays
+      Python's own.
+    """
+    #  QDockAreaLayout::QDockAreaLayout(const QDockAreaLayout &other)
+    self._noteCreation(QDockAreaLayout, lambda: Rituals.call(
+        'ritual_ZN15QDockAreaLayoutC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,28 +726,6 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
         "QList<QLayoutStruct> *hor_struct_list)': Qt's library has no name "
         "for it, and its code in Qt's source does not compile apart from "
         "its file: no matching function for call to 'qMax'.")
-
-  @staticmethod
-  def indexOf(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QDockAreaLayout::indexOf(const QWidget *dockWidget)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDockAreaLayout.indexOf' has no cute function yet. Qt's "
-        "'QList<int> QDockAreaLayout::indexOf(const QWidget *dockWidget) "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def indexOfPlaceHolder(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QDockAreaLayout::indexOfPlaceHolder(const QString
-    &objectName) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDockAreaLayout.indexOfPlaceHolder' has no cute function yet. "
-        "Qt's 'QList<int> QDockAreaLayout::indexOfPlaceHolder(const QString "
-        "&objectName) const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def info(*__, **_) -> Never:

@@ -285,3 +285,43 @@ void ritual_drop_QMimeBinaryProvider__QMimeTypePrivate_LocaleHash(
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+
+//  reads the data member QStringList QMimeBinaryProvider::m_cacheFileNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_19QMimeBinaryProvider16m_cacheFileNames(
+    QMimeBinaryProvider *self) {
+  return &self->m_cacheFileNames;
+}
+
+//  writes the data member QStringList QMimeBinaryProvider::m_cacheFileNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMimeBinaryProvider16m_cacheFileNames(
+    QMimeBinaryProvider *self,
+    const QList<QString> *value) {
+  self->m_cacheFileNames = *value;
+}
+
+//  reads the data member bool QMimeBinaryProvider::m_mimetypeListLoaded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QMimeBinaryProvider20m_mimetypeListLoaded(
+    QMimeBinaryProvider *self) {
+  return self->m_mimetypeListLoaded;
+}
+
+//  writes the data member bool QMimeBinaryProvider::m_mimetypeListLoaded
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMimeBinaryProvider20m_mimetypeListLoaded(
+    QMimeBinaryProvider *self,
+    bool value) {
+  self->m_mimetypeListLoaded = value;
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

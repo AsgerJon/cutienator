@@ -13,6 +13,10 @@
     ],
     "ritual_ZN19QtMultimediaPrivate21QWindowCaptureForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate21QWindowCaptureForeignC1Ev": ["address"],
+    "ritual_ZN19QtMultimediaPrivate21QWindowCaptureForeignC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

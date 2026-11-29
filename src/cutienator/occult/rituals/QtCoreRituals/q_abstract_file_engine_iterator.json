@@ -35,6 +35,32 @@
     ],
     "ritual_own_ZNK27QAbstractFileEngineIterator15currentFilePathEv": [
       "text", "address"
+    ],
+    "ritual_get_27QAbstractFileEngineIterator10m_fileInfo": [
+      "address", "address"
+    ],
+    "ritual_set_27QAbstractFileEngineIterator10m_fileInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QAbstractFileEngineIterator9m_filters": ["int", "address"],
+    "ritual_set_27QAbstractFileEngineIterator9m_filters": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QAbstractFileEngineIterator16m_listingFilters": [
+      "int", "address"
+    ],
+    "ritual_set_27QAbstractFileEngineIterator16m_listingFilters": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QAbstractFileEngineIterator13m_nameFilters": [
+      "address", "address"
+    ],
+    "ritual_set_27QAbstractFileEngineIterator13m_nameFilters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QAbstractFileEngineIterator6m_path": ["text", "address"],
+    "ritual_set_27QAbstractFileEngineIterator6m_path": [
+      "nothing", "address", "text"
     ]
   }
 }

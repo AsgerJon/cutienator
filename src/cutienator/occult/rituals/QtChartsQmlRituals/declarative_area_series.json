@@ -101,6 +101,22 @@
     ],
     "ritual_ZN21DeclarativeAreaSeries18handleBrushChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_21DeclarativeAreaSeries6m_axes": ["address", "address"],
+    "ritual_set_21DeclarativeAreaSeries6m_axes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21DeclarativeAreaSeries15m_brushFilename": [
+      "text", "address"
+    ],
+    "ritual_set_21DeclarativeAreaSeries15m_brushFilename": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21DeclarativeAreaSeries12m_brushImage": [
+      "address", "address"
+    ],
+    "ritual_set_21DeclarativeAreaSeries12m_brushImage": [
+      "nothing", "address", "address"
     ]
   }
 }

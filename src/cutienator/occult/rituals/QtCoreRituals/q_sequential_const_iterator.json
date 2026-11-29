@@ -9,6 +9,9 @@
       "address", "address"
     ],
     "ritual_ZNK24QSequentialConstIteratordeEv": ["address", "address"],
-    "ritual_ZN24QSequentialConstIteratorD1Ev": ["nothing", "address"]
+    "ritual_ZN24QSequentialConstIteratorD1Ev": ["nothing", "address"],
+    "ritual_drop_QSequentialConstIterator__QVariantConstPointer": [
+      "nothing", "address"
+    ]
   }
 }

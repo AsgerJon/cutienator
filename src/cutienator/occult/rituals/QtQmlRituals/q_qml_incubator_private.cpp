@@ -96,3 +96,204 @@ QSharedData *ritual_cast_QQmlIncubatorPrivate_QSharedData(
     QQmlIncubatorPrivate *self) {
   return static_cast<QSharedData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/qqmlerror.h>
+#include <QtQml/6.12.0/QtQml/private/qqmlvme_p.h>
+#include <QtQml/6.12.0/QtQml/private/qintrusivelist_p.h>
+#include <QtQml/6.12.0/QtQml/private/qrecursionwatcher_p.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member int QQmlIncubatorPrivate::subComponentToCreate
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQmlIncubatorPrivate20subComponentToCreate(
+    QQmlIncubatorPrivate *self) {
+  return self->subComponentToCreate;
+}
+
+//  writes the data member int QQmlIncubatorPrivate::subComponentToCreate
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlIncubatorPrivate20subComponentToCreate(
+    QQmlIncubatorPrivate *self,
+    int value) {
+  self->subComponentToCreate = value;
+}
+
+//  reads the data member QQmlIncubator * QQmlIncubatorPrivate::q
+extern "C" Q_DECL_EXPORT
+QQmlIncubator *ritual_get_20QQmlIncubatorPrivate1q(
+    QQmlIncubatorPrivate *self) {
+  return self->q;
+}
+
+//  writes the data member QQmlIncubator * QQmlIncubatorPrivate::q
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlIncubatorPrivate1q(
+    QQmlIncubatorPrivate *self,
+    QQmlIncubator *value) {
+  self->q = value;
+}
+
+//  reads the data member QQmlIncubator::Status QQmlIncubatorPrivate::status
+extern "C" Q_DECL_EXPORT
+QQmlIncubator::Status ritual_get_20QQmlIncubatorPrivate6status(
+    QQmlIncubatorPrivate *self) {
+  return self->status;
+}
+
+//  writes the data member QQmlIncubator::Status QQmlIncubatorPrivate::status
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlIncubatorPrivate6status(
+    QQmlIncubatorPrivate *self,
+    QQmlIncubator::Status value) {
+  self->status = value;
+}
+
+//  reads the data member QQmlIncubator::IncubationMode
+//      QQmlIncubatorPrivate::mode
+extern "C" Q_DECL_EXPORT
+QQmlIncubator::IncubationMode ritual_get_20QQmlIncubatorPrivate4mode(
+    QQmlIncubatorPrivate *self) {
+  return self->mode;
+}
+
+//  writes the data member QQmlIncubator::IncubationMode
+//      QQmlIncubatorPrivate::mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlIncubatorPrivate4mode(
+    QQmlIncubatorPrivate *self,
+    QQmlIncubator::IncubationMode value) {
+  self->mode = value;
+}
+
+//  reads the data member bool QQmlIncubatorPrivate::isAsynchronous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQmlIncubatorPrivate14isAsynchronous(
+    QQmlIncubatorPrivate *self) {
+  return self->isAsynchronous;
+}
+
+//  writes the data member bool QQmlIncubatorPrivate::isAsynchronous
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlIncubatorPrivate14isAsynchronous(
+    QQmlIncubatorPrivate *self,
+    bool value) {
+  self->isAsynchronous = value;
+}
+
+//  reads the data member Progress QQmlIncubatorPrivate::progress
+extern "C" Q_DECL_EXPORT
+QQmlIncubatorPrivate::Progress ritual_get_20QQmlIncubatorPrivate8progress(
+    QQmlIncubatorPrivate *self) {
+  return self->progress;
+}
+
+//  writes the data member Progress QQmlIncubatorPrivate::progress
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlIncubatorPrivate8progress(
+    QQmlIncubatorPrivate *self,
+    QQmlIncubatorPrivate::Progress value) {
+  self->progress = value;
+}
+
+//  reads the data member QList<QQmlError> QQmlIncubatorPrivate::errors
+extern "C" Q_DECL_EXPORT
+QList<QQmlError> *ritual_get_20QQmlIncubatorPrivate6errors(
+    QQmlIncubatorPrivate *self) {
+  return &self->errors;
+}
+
+//  writes the data member QList<QQmlError> QQmlIncubatorPrivate::errors
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlIncubatorPrivate6errors(
+    QQmlIncubatorPrivate *self,
+    const QList<QQmlError> *value) {
+  self->errors = *value;
+}
+
+//  reads the data member QQmlEnginePrivate *
+//      QQmlIncubatorPrivate::enginePriv
+extern "C" Q_DECL_EXPORT
+QQmlEnginePrivate *ritual_get_20QQmlIncubatorPrivate10enginePriv(
+    QQmlIncubatorPrivate *self) {
+  return self->enginePriv;
+}
+
+//  writes the data member QQmlEnginePrivate *
+//      QQmlIncubatorPrivate::enginePriv
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlIncubatorPrivate10enginePriv(
+    QQmlIncubatorPrivate *self,
+    QQmlEnginePrivate *value) {
+  self->enginePriv = value;
+}
+
+//  reads the data member QQmlVMEGuard QQmlIncubatorPrivate::vmeGuard
+extern "C" Q_DECL_EXPORT
+QQmlVMEGuard *ritual_get_20QQmlIncubatorPrivate8vmeGuard(
+    QQmlIncubatorPrivate *self) {
+  return &self->vmeGuard;
+}
+
+//  writes the data member QQmlVMEGuard QQmlIncubatorPrivate::vmeGuard
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlIncubatorPrivate8vmeGuard(
+    QQmlIncubatorPrivate *self,
+    const QQmlVMEGuard *value) {
+  self->vmeGuard = *value;
+}
+
+//  reads the data member QIntrusiveListNode
+//      QQmlIncubatorPrivate::nextWaitingFor
+extern "C" Q_DECL_EXPORT
+QIntrusiveListNode *ritual_get_20QQmlIncubatorPrivate14nextWaitingFor(
+    QQmlIncubatorPrivate *self) {
+  return &self->nextWaitingFor;
+}
+
+//  writes the data member QIntrusiveListNode
+//      QQmlIncubatorPrivate::nextWaitingFor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlIncubatorPrivate14nextWaitingFor(
+    QQmlIncubatorPrivate *self,
+    const QIntrusiveListNode *value) {
+  self->nextWaitingFor = *value;
+}
+
+//  reads the data member QRecursionNode QQmlIncubatorPrivate::recursion
+extern "C" Q_DECL_EXPORT
+QRecursionNode *ritual_get_20QQmlIncubatorPrivate9recursion(
+    QQmlIncubatorPrivate *self) {
+  return &self->recursion;
+}
+
+//  writes the data member QRecursionNode QQmlIncubatorPrivate::recursion
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlIncubatorPrivate9recursion(
+    QQmlIncubatorPrivate *self,
+    const QRecursionNode *value) {
+  self->recursion = *value;
+}
+
+//  reads the data member QVariantMap QQmlIncubatorPrivate::initialProperties
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_20QQmlIncubatorPrivate17initialProperties(
+    QQmlIncubatorPrivate *self) {
+  return &self->initialProperties;
+}
+
+//  writes the data member QVariantMap
+//      QQmlIncubatorPrivate::initialProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlIncubatorPrivate17initialProperties(
+    QQmlIncubatorPrivate *self,
+    const QMap<QString, QVariant> *value) {
+  self->initialProperties = *value;
+}

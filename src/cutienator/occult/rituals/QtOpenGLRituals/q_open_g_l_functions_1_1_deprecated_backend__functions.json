@@ -7,6 +7,114 @@
   "sigils": {
     "ritual_ZN38QOpenGLFunctions_1_1_DeprecatedBackend9FunctionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN38QOpenGLFunctions_1_1_DeprecatedBackend9FunctionsC1Ev": [
+      "address"
+    ],
+    "ritual_ZN38QOpenGLFunctions_1_1_DeprecatedBackend9FunctionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions16PushClientAttrib": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions16PushClientAttrib": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions15PopClientAttrib": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions15PopClientAttrib": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions18PrioritizeTextures": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions18PrioritizeTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions19AreTexturesResident": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions19AreTexturesResident": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions13VertexPointer": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions13VertexPointer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions15TexCoordPointer": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions15TexCoordPointer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions13NormalPointer": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions13NormalPointer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions17InterleavedArrays": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions17InterleavedArrays": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions12IndexPointer": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions12IndexPointer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions17EnableClientState": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions17EnableClientState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions15EdgeFlagPointer": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions15EdgeFlagPointer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions18DisableClientState": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions18DisableClientState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions12ColorPointer": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions12ColorPointer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions12ArrayElement": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions12ArrayElement": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions8Indexubv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions8Indexubv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions7Indexub": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions7Indexub": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions11GetPointerv": [
+      "address", "address"
+    ],
+    "ritual_set_38QOpenGLFunctions_1_1_DeprecatedBackend9Functions11GetPointerv": [
+      "nothing", "address", "address"
     ]
   }
 }

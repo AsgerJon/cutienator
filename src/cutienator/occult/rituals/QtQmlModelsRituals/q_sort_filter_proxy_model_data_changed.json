@@ -8,6 +8,21 @@
     "ritual_ZN32QSortFilterProxyModelDataChangedC1ERK11QModelIndexS2_": [
       "address", "address", "address"
     ],
-    "ritual_ZN32QSortFilterProxyModelDataChangedD1Ev": ["nothing", "address"]
+    "ritual_ZN32QSortFilterProxyModelDataChangedD1Ev": ["nothing", "address"],
+    "ritual_ZN32QSortFilterProxyModelDataChangedC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_32QSortFilterProxyModelDataChanged7topLeft": [
+      "address", "address"
+    ],
+    "ritual_set_32QSortFilterProxyModelDataChanged7topLeft": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSortFilterProxyModelDataChanged11bottomRight": [
+      "address", "address"
+    ],
+    "ritual_set_32QSortFilterProxyModelDataChanged11bottomRight": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -17,6 +17,15 @@
     "ritual_ZN14QLocalePrivate3getERK7QLocale": ["address", "address"],
     "ritual_ZNK14QLocalePrivate17measurementSystemEv": ["int", "address"],
     "ritual_drop_QLocalePrivate__std_array_char_4": ["nothing", "address"],
-    "ritual_drop_QLocalePrivate__QLocale_Territory": ["nothing", "address"]
+    "ritual_drop_QLocalePrivate__QLocale_Territory": ["nothing", "address"],
+    "ritual_get_14QLocalePrivate6m_data": ["address", "address"],
+    "ritual_get_14QLocalePrivate7m_index": ["long long", "address"],
+    "ritual_set_14QLocalePrivate7m_index": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_14QLocalePrivate15m_numberOptions": ["int", "address"],
+    "ritual_set_14QLocalePrivate15m_numberOptions": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -46,3 +46,50 @@ void ritual_ZN21QQuick3DObjectPrivate9ExtraDataD1Ev(
     QQuick3DObjectPrivate::ExtraData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  QQuick3DObjectPrivate::ExtraData::ExtraData(const
+//      QQuick3DObjectPrivate::ExtraData &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DObjectPrivate::ExtraData *ritual_ZN21QQuick3DObjectPrivate9ExtraDataC1ERKS0_(
+    const QQuick3DObjectPrivate::ExtraData *other) {
+  return new QQuick3DObjectPrivate::ExtraData(*other);
+}
+
+//  reads the data member int QQuick3DObjectPrivate::ExtraData::hideRefCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuick3DObjectPrivate9ExtraData12hideRefCount(
+    QQuick3DObjectPrivate::ExtraData *self) {
+  return self->hideRefCount;
+}
+
+//  writes the data member int QQuick3DObjectPrivate::ExtraData::hideRefCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate9ExtraData12hideRefCount(
+    QQuick3DObjectPrivate::ExtraData *self,
+    int value) {
+  self->hideRefCount = value;
+}
+
+//  reads the data member QObjectList
+//      QQuick3DObjectPrivate::ExtraData::resourcesList
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_21QQuick3DObjectPrivate9ExtraData13resourcesList(
+    QQuick3DObjectPrivate::ExtraData *self) {
+  return &self->resourcesList;
+}
+
+//  writes the data member QObjectList
+//      QQuick3DObjectPrivate::ExtraData::resourcesList
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate9ExtraData13resourcesList(
+    QQuick3DObjectPrivate::ExtraData *self,
+    const QList<QObject *> *value) {
+  self->resourcesList = *value;
+}

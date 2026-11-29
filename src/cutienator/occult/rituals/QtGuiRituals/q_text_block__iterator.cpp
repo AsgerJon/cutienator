@@ -84,3 +84,73 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QTextBlock8iteratorD1Ev(QTextBlock::iterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextBlock::iterator::iterator(const QTextBlock::iterator &other)
+extern "C" Q_DECL_EXPORT
+QTextBlock::iterator *ritual_ZN10QTextBlock8iteratorC1ERKS0_(
+    const QTextBlock::iterator *other) {
+  return new QTextBlock::iterator(*other);
+}
+
+//  reads the data member const QTextDocumentPrivate *
+//      QTextBlock::iterator::p
+extern "C" Q_DECL_EXPORT
+const QTextDocumentPrivate *ritual_get_10QTextBlock8iterator1p(
+    QTextBlock::iterator *self) {
+  return self->p;
+}
+
+//  writes the data member const QTextDocumentPrivate *
+//      QTextBlock::iterator::p
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTextBlock8iterator1p(
+    QTextBlock::iterator *self,
+    const QTextDocumentPrivate *value) {
+  self->p = value;
+}
+
+//  reads the data member int QTextBlock::iterator::b
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QTextBlock8iterator1b(QTextBlock::iterator *self) {
+  return self->b;
+}
+
+//  writes the data member int QTextBlock::iterator::b
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTextBlock8iterator1b(
+    QTextBlock::iterator *self,
+    int value) {
+  self->b = value;
+}
+
+//  reads the data member int QTextBlock::iterator::e
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QTextBlock8iterator1e(QTextBlock::iterator *self) {
+  return self->e;
+}
+
+//  writes the data member int QTextBlock::iterator::e
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTextBlock8iterator1e(
+    QTextBlock::iterator *self,
+    int value) {
+  self->e = value;
+}
+
+//  reads the data member int QTextBlock::iterator::n
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QTextBlock8iterator1n(QTextBlock::iterator *self) {
+  return self->n;
+}
+
+//  writes the data member int QTextBlock::iterator::n
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTextBlock8iterator1n(
+    QTextBlock::iterator *self,
+    int value) {
+  self->n = value;
+}

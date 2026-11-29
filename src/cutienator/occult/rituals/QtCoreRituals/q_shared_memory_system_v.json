@@ -25,6 +25,18 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN20QSharedMemorySystemVD1Ev": ["nothing", "address"],
-    "ritual_drop_QSharedMemorySystemV__key_t": ["nothing", "address"]
+    "ritual_drop_QSharedMemorySystemV__key_t": ["nothing", "address"],
+    "ritual_ZN20QSharedMemorySystemVC1Ev": ["address"],
+    "ritual_ZN20QSharedMemorySystemVC1ERKS_": ["address", "address"],
+    "ritual_get_20QSharedMemorySystemV13nativeKeyFile": [
+      "address", "address"
+    ],
+    "ritual_set_20QSharedMemorySystemV13nativeKeyFile": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSharedMemorySystemV8unix_key": ["int", "address"],
+    "ritual_set_20QSharedMemorySystemV8unix_key": [
+      "nothing", "address", "int"
+    ]
   }
 }

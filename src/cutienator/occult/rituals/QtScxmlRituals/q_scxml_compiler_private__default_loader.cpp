@@ -103,3 +103,15 @@ void ritual_ZN21QScxmlCompilerPrivate13DefaultLoaderD1Ev(
     QScxmlCompilerPrivate::DefaultLoader *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlCompilerPrivate::DefaultLoader::DefaultLoader(const
+//      QScxmlCompilerPrivate::DefaultLoader &other)
+extern "C" Q_DECL_EXPORT
+QScxmlCompilerPrivate::DefaultLoader *ritual_ZN21QScxmlCompilerPrivate13DefaultLoaderC1ERKS0_(
+    const QScxmlCompilerPrivate::DefaultLoader *other) {
+  return new QScxmlCompilerPrivate::DefaultLoader(*other);
+}

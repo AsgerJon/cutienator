@@ -5,6 +5,34 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV44Heap22TypedArrayOffsetStructD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV44Heap22TypedArrayOffsetStructD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV44Heap22TypedArrayOffsetStructC1Ev": ["address"],
+    "ritual_ZN3QV44Heap22TypedArrayOffsetStructC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Heap22TypedArrayOffsetStruct4type": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap22TypedArrayOffsetStruct4type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap22TypedArrayOffsetStruct10byteLength": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV44Heap22TypedArrayOffsetStruct10byteLength": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV44Heap22TypedArrayOffsetStruct10byteOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV44Heap22TypedArrayOffsetStruct10byteOffset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV44Heap22TypedArrayOffsetStruct9arrayType": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV44Heap22TypedArrayOffsetStruct9arrayType": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

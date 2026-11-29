@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QQuickPlatformColorDialog(QPlatformColorDialogHelper):
   Every function of Qt's QQuickPlatformColorDialog that has a ritual and that
   Python can call so far, 9 names in all: 'metaObject', 'tr', 'isValid',
   'setCurrentColor', 'currentColor', 'exec', 'show', 'hide', 'dialog'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickPlatformColorDialog that Python can read are attributes, 1 in all:
+  'm_dialog'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +157,32 @@ class QQuickPlatformColorDialog(QPlatformColorDialogHelper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPlatformColorDialog, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_dialog = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dialog.GET
+  def _getM_dialog(self) -> Optional[QQuickColorDialogImpl]:
+    """
+    Reads Qt's data member 'QQuickColorDialogImpl *
+    QQuickPlatformColorDialog::m_dialog'.
+    """
+    #  reads the data member QQuickColorDialogImpl *
+    #      QQuickPlatformColorDialog::m_dialog
+    address = self.uglySide.call(
+        'ritual_get_25QQuickPlatformColorDialog8m_dialog',
+    )
+    from . import QQuickColorDialogImpl
+    return QQuickColorDialogImpl._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -240,6 +264,23 @@ class QQuickPlatformColorDialog(QPlatformColorDialogHelper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dialog.SET
+  def _setM_dialog(self, value: QQuickColorDialogImpl) -> None:
+    """
+    Writes Qt's data member 'QQuickColorDialogImpl *
+    QQuickPlatformColorDialog::m_dialog'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickColorDialogImpl
+    if not isinstance(value, (QQuickColorDialogImpl, NoneType)):
+      raise TypeException('m_dialog', value, QQuickColorDialogImpl, NoneType)
+    #  writes the data member QQuickColorDialogImpl *
+    #      QQuickPlatformColorDialog::m_dialog
+    self.uglySide.call(
+        'ritual_set_25QQuickPlatformColorDialog8m_dialog',
+        self._addressOf(value),
+    )
 
   @overload(QColor)
   def setCurrentColor(self, color: QColor) -> None:

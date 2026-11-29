@@ -15,8 +15,11 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,8 +57,10 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
   Python can call so far, 13 names in all: 'isConnected', 'disconnect',
   'isNotifying', 'startNotifying', 'stopNotifying', 'cancelNotify',
   'signalIndex', 'callbackType', 'nextEndpoint', 'sender', 'setSender',
-  'senderAsObject', 'senderAsNotifier'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'senderAsObject', 'senderAsNotifier'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QQmlNotifierEndpoint that
+  Python can read are attributes, 5 in all: 'next', 'senderPtr', 'callback',
+  'needsConnectNotify', 'sourceSignal'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +68,8 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlNotifierEndpoint::~QQmlNotifierEndpoint()': the destructor:
     Python removes its C++ QQmlNotifierEndpoint by it, and has no other use
     for it.
+  - Qt's 'reads the data member QQmlNotifierEndpoint **
+    QQmlNotifierEndpoint::prev': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -123,12 +130,79 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlNotifierEndpoint, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  next = Field()
+  senderPtr = Field()
+  callback = Field()
+  needsConnectNotify = Field()
+  sourceSignal = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.GET
+  def _getNext(self) -> Optional[QQmlNotifierEndpoint]:
+    """
+    Reads Qt's data member 'QQmlNotifierEndpoint *
+    QQmlNotifierEndpoint::next'.
+    """
+    #  reads the data member QQmlNotifierEndpoint *
+    #      QQmlNotifierEndpoint::next
+    address = self._callAs(
+        'QQmlNotifierEndpoint', 'ritual_get_20QQmlNotifierEndpoint4next',
+    )
+    return QQmlNotifierEndpoint._cuteAt(address)
+
+  @senderPtr.GET
+  def _getSenderPtr(self) -> int:
+    """
+    Reads Qt's data member 'qintptr QQmlNotifierEndpoint::senderPtr'.
+    """
+    #  reads the data member qintptr QQmlNotifierEndpoint::senderPtr
+    return self._callAs(
+        'QQmlNotifierEndpoint',
+        'ritual_get_20QQmlNotifierEndpoint9senderPtr',
+    )
+
+  @callback.GET
+  def _getCallback(self) -> Callback:
+    """
+    Reads Qt's data member 'QQmlNotifierEndpoint::Callback
+    QQmlNotifierEndpoint::callback'.
+    """
+    #  reads the data member Callback QQmlNotifierEndpoint::callback
+    return QQmlNotifierEndpoint.Callback(self._callAs(
+        'QQmlNotifierEndpoint', 'ritual_get_20QQmlNotifierEndpoint8callback',
+    ))
+
+  @needsConnectNotify.GET
+  def _getNeedsConnectNotify(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlNotifierEndpoint::needsConnectNotify'.
+    """
+    #  reads the data member int QQmlNotifierEndpoint::needsConnectNotify
+    return self._callAs(
+        'QQmlNotifierEndpoint',
+        'ritual_get_20QQmlNotifierEndpoint18needsConnectNotify',
+    )
+
+  @sourceSignal.GET
+  def _getSourceSignal(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlNotifierEndpoint::sourceSignal'.
+    """
+    #  reads the data member int QQmlNotifierEndpoint::sourceSignal
+    return self._callAs(
+        'QQmlNotifierEndpoint',
+        'ritual_get_20QQmlNotifierEndpoint12sourceSignal',
+    )
 
   @overload()
   def isConnected(self) -> bool:
@@ -328,6 +402,82 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @next.SET
+  def _setNext(self, value: QQmlNotifierEndpoint) -> None:
+    """
+    Writes Qt's data member 'QQmlNotifierEndpoint *
+    QQmlNotifierEndpoint::next'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlNotifierEndpoint, NoneType)):
+      raise TypeException('next', value, QQmlNotifierEndpoint, NoneType)
+    #  writes the data member QQmlNotifierEndpoint *
+    #      QQmlNotifierEndpoint::next
+    self._callAs(
+        'QQmlNotifierEndpoint', 'ritual_set_20QQmlNotifierEndpoint4next',
+        self._addressOf(value, 'QQmlNotifierEndpoint'),
+    )
+
+  @senderPtr.SET
+  def _setSenderPtr(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qintptr QQmlNotifierEndpoint::senderPtr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('senderPtr', value, int)
+    #  writes the data member qintptr QQmlNotifierEndpoint::senderPtr
+    self._callAs(
+        'QQmlNotifierEndpoint',
+        'ritual_set_20QQmlNotifierEndpoint9senderPtr',
+        value,
+    )
+
+  @callback.SET
+  def _setCallback(self, value: Callback) -> None:
+    """
+    Writes Qt's data member 'QQmlNotifierEndpoint::Callback
+    QQmlNotifierEndpoint::callback'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlNotifierEndpoint.Callback):
+      raise TypeException('callback', value, QQmlNotifierEndpoint.Callback)
+    #  writes the data member Callback QQmlNotifierEndpoint::callback
+    self._callAs(
+        'QQmlNotifierEndpoint', 'ritual_set_20QQmlNotifierEndpoint8callback',
+        value.value,
+    )
+
+  @needsConnectNotify.SET
+  def _setNeedsConnectNotify(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlNotifierEndpoint::needsConnectNotify'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('needsConnectNotify', value, int)
+    #  writes the data member int QQmlNotifierEndpoint::needsConnectNotify
+    self._callAs(
+        'QQmlNotifierEndpoint',
+        'ritual_set_20QQmlNotifierEndpoint18needsConnectNotify',
+        value,
+    )
+
+  @sourceSignal.SET
+  def _setSourceSignal(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlNotifierEndpoint::sourceSignal'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sourceSignal', value, int)
+    #  writes the data member int QQmlNotifierEndpoint::sourceSignal
+    self._callAs(
+        'QQmlNotifierEndpoint',
+        'ritual_set_20QQmlNotifierEndpoint12sourceSignal',
+        value,
+    )
+
   @overload(int)
   def setSender(self, sender: int) -> None:
     """
@@ -357,6 +507,18 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlNotifierEndpoint:
+    """
+    Gives a new QQmlNotifierEndpoint made by Qt's copy constructor: a C++
+    QQmlNotifierEndpoint of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlNotifierEndpoint(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlNotifierEndpoint:
+    """As '__copy__': C++ copies a QQmlNotifierEndpoint whole."""
+    return QQmlNotifierEndpoint(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,6 +542,30 @@ class QQmlNotifierEndpoint(CuteMixin, metaclass=MetaCute):
     #  QQmlNotifierEndpoint::QQmlNotifierEndpoint(Callback callback)
     self._noteCreation(QQmlNotifierEndpoint, lambda: Rituals.call(
         'ritual_ZN20QQmlNotifierEndpointC1ENS_8CallbackE', callback.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlNotifierEndpoint) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlNotifierEndpoint::QQmlNotifierEndpoint(const QQmlNotifierEndpoint
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlnotifierendpoint.html#QQmlNotifierEndpoint
+
+    Parameters
+    ----------
+
+    other : QQmlNotifierEndpoint
+      Passed on as a value: Qt reads the C++ QQmlNotifierEndpoint, which
+      stays Python's own.
+    """
+    #  QQmlNotifierEndpoint::QQmlNotifierEndpoint(const QQmlNotifierEndpoint
+    #      &other)
+    self._noteCreation(QQmlNotifierEndpoint, lambda: Rituals.call(
+        'ritual_ZN20QQmlNotifierEndpointC1ERKS_',
+        self._valueOf(other, 'QQmlNotifierEndpoint'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

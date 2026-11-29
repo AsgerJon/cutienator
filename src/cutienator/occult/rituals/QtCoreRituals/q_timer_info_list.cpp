@@ -169,3 +169,48 @@ void ritual_drop_QTimerInfoList__std_chrono_steady_clock_time_point(
 }
 
 #endif  // defined(Q_OS_UNIX)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_UNIX)
+
+//  QTimerInfoList::QTimerInfoList(const QTimerInfoList &other)
+extern "C" Q_DECL_EXPORT
+QTimerInfoList *ritual_ZN14QTimerInfoListC1ERKS_(
+    const QTimerInfoList *other) {
+  return new QTimerInfoList(*other);
+}
+
+//  reads the data member QTimerInfo * QTimerInfoList::firstTimerInfo
+extern "C" Q_DECL_EXPORT
+QTimerInfo *ritual_get_14QTimerInfoList14firstTimerInfo(
+    QTimerInfoList *self) {
+  return self->firstTimerInfo;
+}
+
+//  writes the data member QTimerInfo * QTimerInfoList::firstTimerInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTimerInfoList14firstTimerInfo(
+    QTimerInfoList *self,
+    QTimerInfo *value) {
+  self->firstTimerInfo = value;
+}
+
+//  reads the data member QList<QTimerInfo *> QTimerInfoList::timers
+extern "C" Q_DECL_EXPORT
+QList<QTimerInfo *> *ritual_get_14QTimerInfoList6timers(
+    QTimerInfoList *self) {
+  return &self->timers;
+}
+
+//  writes the data member QList<QTimerInfo *> QTimerInfoList::timers
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTimerInfoList6timers(
+    QTimerInfoList *self,
+    const QList<QTimerInfo *> *value) {
+  self->timers = *value;
+}
+
+#endif  // defined(Q_OS_UNIX)

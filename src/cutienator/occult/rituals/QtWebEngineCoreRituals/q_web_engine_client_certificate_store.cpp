@@ -59,3 +59,28 @@ void ritual_ZN32QWebEngineClientCertificateStoreD1Ev(
 }
 
 #endif  // QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(ssl)
+
+//  reads the data member QtWebEngineCore::ClientCertificateStoreData *
+//      QWebEngineClientCertificateStore::m_storeData
+extern "C" Q_DECL_EXPORT
+QtWebEngineCore::ClientCertificateStoreData *ritual_get_32QWebEngineClientCertificateStore11m_storeData(
+    QWebEngineClientCertificateStore *self) {
+  return self->m_storeData;
+}
+
+//  writes the data member QtWebEngineCore::ClientCertificateStoreData *
+//      QWebEngineClientCertificateStore::m_storeData
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QWebEngineClientCertificateStore11m_storeData(
+    QWebEngineClientCertificateStore *self,
+    QtWebEngineCore::ClientCertificateStoreData *value) {
+  self->m_storeData = value;
+}
+
+#endif  // QT_CONFIG(ssl)

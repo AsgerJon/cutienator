@@ -279,6 +279,14 @@
     "ritual_own_ZN8QRhiNull17pipelineCacheDataEv": ["address", "address"],
     "ritual_own_ZN8QRhiNull20setPipelineCacheDataERK10QByteArray": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_8QRhiNull19nativeHandlesStruct": ["address", "address"],
+    "ritual_set_8QRhiNull19nativeHandlesStruct": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8QRhiNull16currentSwapChain": ["address", "address"],
+    "ritual_set_8QRhiNull16currentSwapChain": [
+      "nothing", "address", "address"
     ]
   }
 }

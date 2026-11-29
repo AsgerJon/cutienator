@@ -13,6 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -484,3 +485,17 @@ class QAbstractTextureImage(Qt3DCore.QNode):
         "function yet. Qt's 'QTextureImageDataGeneratorPtr "
         "Qt3DRender::QAbstractTextureImage::dataGenerator() const': gives a "
         "type Python has no way to take yet.")
+
+
+#  Qt's 'QList<Qt3DRender::QAbstractTextureImage *>': the list of
+#  Qt3DRender::QAbstractTextureImage, which 'QList[QAbstractTextureImage]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  Qt3DRender::QAbstractTextureImage.
+QList.createKind(
+    QAbstractTextureImage, 'address',
+    make='ritual_list_make_Qt3DRender__QAbstractTextureImage_ptr',
+    add='ritual_list_add_Qt3DRender__QAbstractTextureImage_ptr',
+    size='ritual_list_size_Qt3DRender__QAbstractTextureImage_ptr',
+    at='ritual_list_at_Qt3DRender__QAbstractTextureImage_ptr',
+    drop='ritual_list_drop_Qt3DRender__QAbstractTextureImage_ptr',
+)

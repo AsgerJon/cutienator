@@ -40,6 +40,30 @@
     "ritual_ZN9DomString14setAttributeIdERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN9DomString16clearAttributeIdEv": ["nothing", "address"]
+    "ritual_ZN9DomString16clearAttributeIdEv": ["nothing", "address"],
+    "ritual_get_9DomString6m_text": ["text", "address"],
+    "ritual_set_9DomString6m_text": ["nothing", "address", "text"],
+    "ritual_get_9DomString11m_attr_notr": ["text", "address"],
+    "ritual_set_9DomString11m_attr_notr": ["nothing", "address", "text"],
+    "ritual_get_9DomString15m_has_attr_notr": ["bool", "address"],
+    "ritual_set_9DomString15m_has_attr_notr": ["nothing", "address", "bool"],
+    "ritual_get_9DomString14m_attr_comment": ["text", "address"],
+    "ritual_set_9DomString14m_attr_comment": ["nothing", "address", "text"],
+    "ritual_get_9DomString18m_has_attr_comment": ["bool", "address"],
+    "ritual_set_9DomString18m_has_attr_comment": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9DomString19m_attr_extraComment": ["text", "address"],
+    "ritual_set_9DomString19m_attr_extraComment": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_9DomString23m_has_attr_extraComment": ["bool", "address"],
+    "ritual_set_9DomString23m_has_attr_extraComment": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9DomString9m_attr_id": ["text", "address"],
+    "ritual_set_9DomString9m_attr_id": ["nothing", "address", "text"],
+    "ritual_get_9DomString13m_has_attr_id": ["bool", "address"],
+    "ritual_set_9DomString13m_has_attr_id": ["nothing", "address", "bool"]
   }
 }

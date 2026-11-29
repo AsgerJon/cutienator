@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QQmlDataBlob, QQmlPrivate, QQmlTypeLoader, QV4
@@ -38,7 +40,9 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlQmldirData that has a ritual and that Python can
   call so far, 4 names in all: 'content', 'importLocation', 'dataReceived',
   'initializeFromCachedUnit'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  a function of another class that gives one back. The data members of Qt's
+  QQmlQmldirData that Python can read are attributes, 1 in all: 'm_content';
+  see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -78,12 +82,26 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlQmldirData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_content = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_content.GET
+  def _getM_content(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlQmldirData::m_content'.
+    """
+    #  reads the data member QString QQmlQmldirData::m_content
+    return self.uglySide.call('ritual_get_14QQmlQmldirData9m_content')
 
   def content(self) -> str:
     """
@@ -138,6 +156,17 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_content.SET
+  def _setM_content(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlQmldirData::m_content'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_content', value, str)
+    #  writes the data member QString QQmlQmldirData::m_content
+    self.uglySide.call('ritual_set_14QQmlQmldirData9m_content', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,6 +14,8 @@
     ],
     "ritual_own_ZN25QWindowSystemEventHandler9sendEventEPN29QWindowSystemInterfacePrivate17WindowSystemEventE": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_ZN25QWindowSystemEventHandlerC1Ev": ["address"],
+    "ritual_ZN25QWindowSystemEventHandlerC1ERKS_": ["address", "address"]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtGui import QRhiTexture
@@ -50,7 +52,10 @@ class Atlas(QSGRhiAtlasTexture.AtlasBase):
   Every function of Qt's QSGRhiAtlasTexture::Atlas that has a ritual and that
   Python can call so far, 3 names in all: 'generateTexture',
   'enqueueTextureUpload', 'format'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QSGRhiAtlasTexture::Atlas that Python can read are attributes, 3 in
+  all: 'm_format', 'm_atlas_transient_image_threshold', 'm_debug_overlay';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,12 +111,55 @@ class Atlas(QSGRhiAtlasTexture.AtlasBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRhiAtlasTexture::Atlas, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_format = Field()
+  m_atlas_transient_image_threshold = Field()
+  m_debug_overlay = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_format.GET
+  def _getM_format(self) -> QRhiTexture.Format:
+    """
+    Reads Qt's data member 'QRhiTexture::Format
+    QSGRhiAtlasTexture::Atlas::m_format'.
+    """
+    #  reads the data member QRhiTexture::Format
+    #      QSGRhiAtlasTexture::Atlas::m_format
+    return QRhiTexture.Format(self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture5Atlas8m_format',
+    ))
+
+  @m_atlas_transient_image_threshold.GET
+  def _getM_atlas_transient_image_threshold(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGRhiAtlasTexture::Atlas::m_atlas_transient_image_threshold'.
+    """
+    #  reads the data member int
+    #      QSGRhiAtlasTexture::Atlas::m_atlas_transient_image_threshold
+    return self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture5Atlas33m_atlas_transient_image_thr'
+        'eshold',
+    )
+
+  @m_debug_overlay.GET
+  def _getM_debug_overlay(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGRhiAtlasTexture::Atlas::m_debug_overlay'.
+    """
+    #  reads the data member uint QSGRhiAtlasTexture::Atlas::m_debug_overlay
+    return self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture5Atlas15m_debug_overlay',
+    )
 
   def format(self) -> QRhiTexture.Format:
     """
@@ -137,6 +185,52 @@ class Atlas(QSGRhiAtlasTexture.AtlasBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_format.SET
+  def _setM_format(self, value: QRhiTexture.Format) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture::Format
+    QSGRhiAtlasTexture::Atlas::m_format'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiTexture.Format):
+      raise TypeException('m_format', value, QRhiTexture.Format)
+    #  writes the data member QRhiTexture::Format
+    #      QSGRhiAtlasTexture::Atlas::m_format
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture5Atlas8m_format', value.value,
+    )
+
+  @m_atlas_transient_image_threshold.SET
+  def _setM_atlas_transient_image_threshold(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGRhiAtlasTexture::Atlas::m_atlas_transient_image_threshold'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_atlas_transient_image_threshold', value, int)
+    #  writes the data member int
+    #      QSGRhiAtlasTexture::Atlas::m_atlas_transient_image_threshold
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture5Atlas33m_atlas_transient_image_thr'
+        'eshold',
+        value,
+    )
+
+  @m_debug_overlay.SET
+  def _setM_debug_overlay(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGRhiAtlasTexture::Atlas::m_debug_overlay'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_debug_overlay', value, int)
+    #  writes the data member uint QSGRhiAtlasTexture::Atlas::m_debug_overlay
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture5Atlas15m_debug_overlay', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -54,6 +54,40 @@
     ],
     "ritual_own_ZNK28QGraphicsFrameCapturePrivate16capturedFileNameEv": [
       "text", "address"
+    ],
+    "ritual_get_28QGraphicsFrameCapturePrivate5m_rhi": ["address", "address"],
+    "ritual_set_28QGraphicsFrameCapturePrivate5m_rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QGraphicsFrameCapturePrivate12m_rhiHandles": [
+      "address", "address"
+    ],
+    "ritual_set_28QGraphicsFrameCapturePrivate12m_rhiHandles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QGraphicsFrameCapturePrivate14m_nativeHandle": [
+      "address", "address"
+    ],
+    "ritual_set_28QGraphicsFrameCapturePrivate14m_nativeHandle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QGraphicsFrameCapturePrivate13m_capturePath": [
+      "text", "address"
+    ],
+    "ritual_set_28QGraphicsFrameCapturePrivate13m_capturePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QGraphicsFrameCapturePrivate15m_capturePrefix": [
+      "text", "address"
+    ],
+    "ritual_set_28QGraphicsFrameCapturePrivate15m_capturePrefix": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QGraphicsFrameCapturePrivate20m_capturedFilesNames": [
+      "address", "address"
+    ],
+    "ritual_set_28QGraphicsFrameCapturePrivate20m_capturedFilesNames": [
+      "nothing", "address", "address"
     ]
   }
 }

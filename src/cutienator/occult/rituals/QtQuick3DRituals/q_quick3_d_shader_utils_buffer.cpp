@@ -433,3 +433,34 @@ bool ritual_take_QQuick3DShaderUtilsBuffer(
     void *call) {
   return static_cast<CuteQQuick3DShaderUtilsBuffer *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
+
+//  reads the data member QSSGAllocateBuffer
+//      QQuick3DShaderUtilsBuffer::command
+extern "C" Q_DECL_EXPORT
+QSSGAllocateBuffer *ritual_get_25QQuick3DShaderUtilsBuffer7command(
+    QQuick3DShaderUtilsBuffer *self) {
+  return &self->command;
+}
+
+//  writes the data member QSSGAllocateBuffer
+//      QQuick3DShaderUtilsBuffer::command
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DShaderUtilsBuffer7command(
+    QQuick3DShaderUtilsBuffer *self,
+    const QSSGAllocateBuffer *value) {
+  self->command = *value;
+}
+
+//  reads the data member QByteArray & QQuick3DShaderUtilsBuffer::name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_25QQuick3DShaderUtilsBuffer4name(
+    QQuick3DShaderUtilsBuffer *self) {
+  return &(self->name);
+}

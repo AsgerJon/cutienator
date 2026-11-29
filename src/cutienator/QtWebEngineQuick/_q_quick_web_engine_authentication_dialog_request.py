@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -49,7 +51,10 @@ class QQuickWebEngineAuthenticationDialogRequest(QObject):
   a ritual and that Python can call so far, 10 names in all: 'metaObject',
   'tr', 'url', 'realm', 'proxyHost', 'type', 'isAccepted', 'setAccepted',
   'dialogAccept', 'dialogReject'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QQuickWebEngineAuthenticationDialogRequest that Python can read are
+  attributes, 5 in all: 'm_url', 'm_realm', 'm_type', 'm_host', 'm_accepted';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -185,12 +190,91 @@ class QQuickWebEngineAuthenticationDialogRequest(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWebEngineAuthenticationDialogRequest,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_url = Field()
+  m_realm = Field()
+  m_type = Field()
+  m_host = Field()
+  m_accepted = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_url.GET
+  def _getM_url(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    QQuickWebEngineAuthenticationDialogRequest::m_url' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickWebEngineAuthenticationDialogRequest. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl
+    #      QQuickWebEngineAuthenticationDialogRequest::m_url
+    address = self.uglySide.call(
+        'ritual_get_42QQuickWebEngineAuthenticationDialogRequest5m_url',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_realm.GET
+  def _getM_realm(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickWebEngineAuthenticationDialogRequest::m_realm'.
+    """
+    #  reads the data member QString
+    #      QQuickWebEngineAuthenticationDialogRequest::m_realm
+    return self.uglySide.call(
+        'ritual_get_42QQuickWebEngineAuthenticationDialogRequest7m_realm',
+    )
+
+  @m_type.GET
+  def _getM_type(self) -> AuthenticationType:
+    """
+    Reads Qt's data member
+    'QQuickWebEngineAuthenticationDialogRequest::AuthenticationType
+    QQuickWebEngineAuthenticationDialogRequest::m_type'.
+    """
+    #  reads the data member AuthenticationType
+    #      QQuickWebEngineAuthenticationDialogRequest::m_type
+    return QQuickWebEngineAuthenticationDialogRequest.AuthenticationType(
+        self.uglySide.call(
+            'ritual_get_42QQuickWebEngineAuthenticationDialogRequest6m_type',
+        ))
+
+  @m_host.GET
+  def _getM_host(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickWebEngineAuthenticationDialogRequest::m_host'.
+    """
+    #  reads the data member QString
+    #      QQuickWebEngineAuthenticationDialogRequest::m_host
+    return self.uglySide.call(
+        'ritual_get_42QQuickWebEngineAuthenticationDialogRequest6m_host',
+    )
+
+  @m_accepted.GET
+  def _getM_accepted(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickWebEngineAuthenticationDialogRequest::m_accepted'.
+    """
+    #  reads the data member bool
+    #      QQuickWebEngineAuthenticationDialogRequest::m_accepted
+    return self.uglySide.call(
+        'ritual_get_42QQuickWebEngineAuthenticationDialogRequest10m_accepte'
+        'd',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -315,6 +399,90 @@ class QQuickWebEngineAuthenticationDialogRequest(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_url.SET
+  def _setM_url(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    QQuickWebEngineAuthenticationDialogRequest::m_url'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_url', value, QUrl)
+    #  writes the data member QUrl
+    #      QQuickWebEngineAuthenticationDialogRequest::m_url
+    self.uglySide.call(
+        'ritual_set_42QQuickWebEngineAuthenticationDialogRequest5m_url',
+        self._valueOf(value),
+    )
+
+  @m_realm.SET
+  def _setM_realm(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickWebEngineAuthenticationDialogRequest::m_realm'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_realm', value, str)
+    #  writes the data member QString
+    #      QQuickWebEngineAuthenticationDialogRequest::m_realm
+    self.uglySide.call(
+        'ritual_set_42QQuickWebEngineAuthenticationDialogRequest7m_realm',
+        value,
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: AuthenticationType) -> None:
+    """
+    Writes Qt's data member
+    'QQuickWebEngineAuthenticationDialogRequest::AuthenticationType
+    QQuickWebEngineAuthenticationDialogRequest::m_type'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickWebEngineAuthenticationDialogRequest.AuthenticationType):
+      raise TypeException(
+          'm_type', value, QQuickWebEngineAuthenticationDialogRequest.AuthenticationType)
+    #  writes the data member AuthenticationType
+    #      QQuickWebEngineAuthenticationDialogRequest::m_type
+    self.uglySide.call(
+        'ritual_set_42QQuickWebEngineAuthenticationDialogRequest6m_type',
+        value.value,
+    )
+
+  @m_host.SET
+  def _setM_host(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickWebEngineAuthenticationDialogRequest::m_host'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_host', value, str)
+    #  writes the data member QString
+    #      QQuickWebEngineAuthenticationDialogRequest::m_host
+    self.uglySide.call(
+        'ritual_set_42QQuickWebEngineAuthenticationDialogRequest6m_host',
+        value,
+    )
+
+  @m_accepted.SET
+  def _setM_accepted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickWebEngineAuthenticationDialogRequest::m_accepted'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_accepted', value, bool)
+    #  writes the data member bool
+    #      QQuickWebEngineAuthenticationDialogRequest::m_accepted
+    self.uglySide.call(
+        'ritual_set_42QQuickWebEngineAuthenticationDialogRequest10m_accepte'
+        'd',
+        value,
+    )
 
   @overload(bool)
   def setAccepted(self, accepted: bool) -> None:

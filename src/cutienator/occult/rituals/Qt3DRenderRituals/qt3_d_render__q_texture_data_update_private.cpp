@@ -13,3 +13,115 @@ void ritual_ZN10Qt3DRender25QTextureDataUpdatePrivateD1Ev(
     Qt3DRender::QTextureDataUpdatePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::QTextureDataUpdatePrivate::QTextureDataUpdatePrivate()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureDataUpdatePrivate *ritual_ZN10Qt3DRender25QTextureDataUpdatePrivateC1Ev() {
+  return new Qt3DRender::QTextureDataUpdatePrivate();
+}
+
+//  Qt3DRender::QTextureDataUpdatePrivate::QTextureDataUpdatePrivate(const
+//      Qt3DRender::QTextureDataUpdatePrivate &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureDataUpdatePrivate *ritual_ZN10Qt3DRender25QTextureDataUpdatePrivateC1ERKS0_(
+    const Qt3DRender::QTextureDataUpdatePrivate *other) {
+  return new Qt3DRender::QTextureDataUpdatePrivate(*other);
+}
+
+//  reads the data member int Qt3DRender::QTextureDataUpdatePrivate::m_x
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender25QTextureDataUpdatePrivate3m_x(
+    Qt3DRender::QTextureDataUpdatePrivate *self) {
+  return self->m_x;
+}
+
+//  writes the data member int Qt3DRender::QTextureDataUpdatePrivate::m_x
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QTextureDataUpdatePrivate3m_x(
+    Qt3DRender::QTextureDataUpdatePrivate *self,
+    int value) {
+  self->m_x = value;
+}
+
+//  reads the data member int Qt3DRender::QTextureDataUpdatePrivate::m_y
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender25QTextureDataUpdatePrivate3m_y(
+    Qt3DRender::QTextureDataUpdatePrivate *self) {
+  return self->m_y;
+}
+
+//  writes the data member int Qt3DRender::QTextureDataUpdatePrivate::m_y
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QTextureDataUpdatePrivate3m_y(
+    Qt3DRender::QTextureDataUpdatePrivate *self,
+    int value) {
+  self->m_y = value;
+}
+
+//  reads the data member int Qt3DRender::QTextureDataUpdatePrivate::m_z
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender25QTextureDataUpdatePrivate3m_z(
+    Qt3DRender::QTextureDataUpdatePrivate *self) {
+  return self->m_z;
+}
+
+//  writes the data member int Qt3DRender::QTextureDataUpdatePrivate::m_z
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QTextureDataUpdatePrivate3m_z(
+    Qt3DRender::QTextureDataUpdatePrivate *self,
+    int value) {
+  self->m_z = value;
+}
+
+//  reads the data member int Qt3DRender::QTextureDataUpdatePrivate::m_layer
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender25QTextureDataUpdatePrivate7m_layer(
+    Qt3DRender::QTextureDataUpdatePrivate *self) {
+  return self->m_layer;
+}
+
+//  writes the data member int Qt3DRender::QTextureDataUpdatePrivate::m_layer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QTextureDataUpdatePrivate7m_layer(
+    Qt3DRender::QTextureDataUpdatePrivate *self,
+    int value) {
+  self->m_layer = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::QTextureDataUpdatePrivate::m_mipLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender25QTextureDataUpdatePrivate10m_mipLevel(
+    Qt3DRender::QTextureDataUpdatePrivate *self) {
+  return self->m_mipLevel;
+}
+
+//  writes the data member int
+//      Qt3DRender::QTextureDataUpdatePrivate::m_mipLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QTextureDataUpdatePrivate10m_mipLevel(
+    Qt3DRender::QTextureDataUpdatePrivate *self,
+    int value) {
+  self->m_mipLevel = value;
+}
+
+//  reads the data member QAbstractTexture::CubeMapFace
+//      Qt3DRender::QTextureDataUpdatePrivate::m_face
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTexture::CubeMapFace ritual_get_10Qt3DRender25QTextureDataUpdatePrivate6m_face(
+    Qt3DRender::QTextureDataUpdatePrivate *self) {
+  return self->m_face;
+}
+
+//  writes the data member QAbstractTexture::CubeMapFace
+//      Qt3DRender::QTextureDataUpdatePrivate::m_face
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QTextureDataUpdatePrivate6m_face(
+    Qt3DRender::QTextureDataUpdatePrivate *self,
+    Qt3DRender::QAbstractTexture::CubeMapFace value) {
+  self->m_face = value;
+}

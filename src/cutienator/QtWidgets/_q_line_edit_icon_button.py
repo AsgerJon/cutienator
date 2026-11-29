@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QToolButton
@@ -53,7 +55,9 @@ class QLineEditIconButton(QToolButton):
   'setOpacity', 'shouldHideWithText', 'setHideWithText', 'needsSpace',
   'actionEvent', 'paintEvent', 'updateCursor', 'onAnimationFinished',
   'lineEditPrivate'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QLineEditIconButton that Python can read are attributes, 3 in all:
+  'm_opacity', 'm_hideWithText', 'm_fadingOut'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,12 +110,48 @@ class QLineEditIconButton(QToolButton):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLineEditIconButton, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_opacity = Field()
+  m_hideWithText = Field()
+  m_fadingOut = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_opacity.GET
+  def _getM_opacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLineEditIconButton::m_opacity'.
+    """
+    #  reads the data member qreal QLineEditIconButton::m_opacity
+    return self.uglySide.call('ritual_get_19QLineEditIconButton9m_opacity')
+
+  @m_hideWithText.GET
+  def _getM_hideWithText(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLineEditIconButton::m_hideWithText'.
+    """
+    #  reads the data member bool QLineEditIconButton::m_hideWithText
+    return self.uglySide.call(
+        'ritual_get_19QLineEditIconButton14m_hideWithText',
+    )
+
+  @m_fadingOut.GET
+  def _getM_fadingOut(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLineEditIconButton::m_fadingOut'.
+    """
+    #  reads the data member bool QLineEditIconButton::m_fadingOut
+    return self.uglySide.call(
+        'ritual_get_19QLineEditIconButton11m_fadingOut',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -192,6 +232,43 @@ class QLineEditIconButton(QToolButton):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_opacity.SET
+  def _setM_opacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLineEditIconButton::m_opacity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_opacity', value, int, float)
+    #  writes the data member qreal QLineEditIconButton::m_opacity
+    self.uglySide.call('ritual_set_19QLineEditIconButton9m_opacity', value)
+
+  @m_hideWithText.SET
+  def _setM_hideWithText(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLineEditIconButton::m_hideWithText'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hideWithText', value, bool)
+    #  writes the data member bool QLineEditIconButton::m_hideWithText
+    self.uglySide.call(
+        'ritual_set_19QLineEditIconButton14m_hideWithText', value,
+    )
+
+  @m_fadingOut.SET
+  def _setM_fadingOut(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLineEditIconButton::m_fadingOut'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_fadingOut', value, bool)
+    #  writes the data member bool QLineEditIconButton::m_fadingOut
+    self.uglySide.call(
+        'ritual_set_19QLineEditIconButton11m_fadingOut', value,
+    )
 
   @overload(float)
   def setOpacity(self, value: float) -> None:

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList, QMap, QObject
@@ -44,7 +46,8 @@ class QCustomSeriesData(QObject):
   Every function of Qt's QCustomSeriesData that has a ritual and that Python
   can call so far, 3 names in all: 'metaObject', 'data', 'setData'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QCustomSeriesData that Python can
+  read are attributes, 1 in all: 'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +101,31 @@ class QCustomSeriesData(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCustomSeriesData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.GET
+  def _getM_data(self) -> QMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantMap QCustomSeriesData::m_data' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCustomSeriesData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVariantMap QCustomSeriesData::m_data
+    address = self.uglySide.call('ritual_get_17QCustomSeriesData6m_data')
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -145,6 +167,22 @@ class QCustomSeriesData(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.SET
+  def _setM_data(self, value: QMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantMap QCustomSeriesData::m_data'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QVariant](value)
+    if not isinstance(value, QMap[str, QVariant]):
+      raise TypeException('m_data', value, QMap[str, QVariant])
+    #  writes the data member QVariantMap QCustomSeriesData::m_data
+    self.uglySide.call(
+        'ritual_set_17QCustomSeriesData6m_data', self._valueOf(value),
+    )
 
   @overload(QMap[str, QVariant])
   def setData(self, newData: QMap[str, QVariant]) -> None:

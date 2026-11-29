@@ -56,8 +56,8 @@ class QWebEngineBackHistoryModelPrivate(QWebEngineHistoryModelPrivate):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 leans on
-  'QWebEngineBackHistoryModelPrivate.
+  2 of the 6 functions Qt declares: 2 leans on
+  'QWebEngineHistoryModelPrivate.
 
   What to expect
   --------------
@@ -186,21 +186,32 @@ class QWebEngineBackHistoryModelPrivate(QWebEngineHistoryModelPrivate):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's
-    'QWebEngineBackHistoryModelPrivate::QWebEngineBackHistoryModelPrivate(
-    const QWebEngineHistoryPrivate *history)': leans on
-    'QWebEngineBackHistoryModelPrivate::count() const', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    - Qt's
+      'QWebEngineBackHistoryModelPrivate::QWebEngineBackHistoryModelPrivate(
+      const QWebEngineHistoryPrivate *history)': leans on
+      'QWebEngineHistoryModelPrivate::offsetForIndex(int) const', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
+    - Qt's
+      'QWebEngineBackHistoryModelPrivate::QWebEngineBackHistoryModelPrivate(
+      const QWebEngineBackHistoryModelPrivate &other)': leans on
+      'QWebEngineHistoryModelPrivate::offsetForIndex(int) const', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     """
     raise NotImplementedError(
         "'QWebEngineBackHistoryModelPrivate.__init__' has no cute function "
         "yet. Qt's "
         "'QWebEngineBackHistoryModelPrivate::QWebEngineBackHistoryModelPriva"
         "te(const QWebEngineHistoryPrivate *history)': leans on "
-        "'QWebEngineBackHistoryModelPrivate::count() const', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+        "'QWebEngineHistoryModelPrivate::offsetForIndex(int) const', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
+        "'QWebEngineBackHistoryModelPrivate::QWebEngineBackHistoryModelPriva"
+        "te(const QWebEngineBackHistoryModelPrivate &other)': leans on "
+        "'QWebEngineHistoryModelPrivate::offsetForIndex(int) const', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

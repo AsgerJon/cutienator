@@ -47,7 +47,7 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
   'distanceToLine', '__iadd__', '__isub__', '__imul__', '__itruediv__',
   'dotProduct', '__eq__', '__ne__', '__add__', '__sub__', '__rmul__',
   '__mul__', '__neg__', '__truediv__', 'toVector3D', 'toVector4D', 'toPoint',
-  'toPointF'. It can be made from Python, in 7 ways; see '__init__'.
+  'toPointF'. It can be made from Python, in 8 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +60,7 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 43 functions Qt declares: 1 takes or gives a type that cannot be
+  1 of the 44 functions Qt declares: 1 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -346,6 +346,17 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QVector2D:
+    """
+    Gives a new QVector2D made by Qt's copy constructor: a C++ QVector2D of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QVector2D(self)
+
+  def __deepcopy__(self, memo: dict) -> QVector2D:
+    """As '__copy__': C++ copies a QVector2D whole."""
+    return QVector2D(self)
 
   @overload(int)
   def __getitem__(self, i: int) -> float:
@@ -943,6 +954,26 @@ class QVector2D(CuteMixin, metaclass=MetaCute):
     #  QVector2D::QVector2D(QVector4D vector)
     self._noteCreation(QVector2D, lambda: Rituals.call(
         'ritual_ZN9QVector2DC1E9QVector4D', self._valueOf(vector),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QVector2D) -> None:
+    """
+    Notes what was given, for Qt's 'QVector2D::QVector2D(const QVector2D
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvector2d.html#QVector2D
+
+    Parameters
+    ----------
+
+    other : QVector2D
+      Passed on as a value: Qt reads the C++ QVector2D, which stays Python's
+      own.
+    """
+    #  QVector2D::QVector2D(const QVector2D &other)
+    self._noteCreation(QVector2D, lambda: Rituals.call(
+        'ritual_ZN9QVector2DC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,10 @@
     "ritual_ZN27RequiredPropertiesAndTargetaSEOS_": [
       "address", "address", "address"
     ],
-    "ritual_ZN27RequiredPropertiesAndTargetD1Ev": ["nothing", "address"]
+    "ritual_ZN27RequiredPropertiesAndTargetD1Ev": ["nothing", "address"],
+    "ritual_get_27RequiredPropertiesAndTarget6target": ["address", "address"],
+    "ritual_set_27RequiredPropertiesAndTarget6target": [
+      "nothing", "address", "address"
+    ]
   }
 }

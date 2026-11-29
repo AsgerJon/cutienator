@@ -373,9 +373,8 @@ class QSaveFile(QFileDevice):
     #  void QSaveFile::cancelWriting()
     self.uglySide.call('ritual_ZN9QSaveFile13cancelWritingEv')
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QSaveFile::writeData(const char *data, qint64 len)'.
 
@@ -384,15 +383,13 @@ class QSaveFile(QFileDevice):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QSaveFile::writeData(const char *data, qint64 len)
     return self.uglySide.call(
-        'ritual_ZN9QSaveFile9writeDataEPKcx', self._bytesOf(data), len,
+        'ritual_ZN9QSaveFile9writeDataEPKcx', data, len(data),
     )
 
   def close(self) -> None:

@@ -347,3 +347,75 @@ bool ritual_own_ZNK12QToolBarItem7isEmptyEv(const QToolBarItem *self) {
 
 #endif  // QT_CONFIG(toolbar)
 #endif  // QT_CONFIG(toolbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(toolbar)
+#if QT_CONFIG(toolbar)
+#include <QtCore/qlist.h>
+
+//  reads the data member QAction * QToolBarItem::action
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_12QToolBarItem6action(QToolBarItem *self) {
+  return self->action;
+}
+
+//  writes the data member QAction * QToolBarItem::action
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QToolBarItem6action(QToolBarItem *self, QAction *value) {
+  self->action = value;
+}
+
+//  reads the data member bool QToolBarItem::customWidget
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QToolBarItem12customWidget(QToolBarItem *self) {
+  return self->customWidget;
+}
+
+//  writes the data member bool QToolBarItem::customWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QToolBarItem12customWidget(
+    QToolBarItem *self,
+    bool value) {
+  self->customWidget = value;
+}
+
+//  QList<QToolBarItem *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QToolBarItem *> *ritual_list_make_QToolBarItem_ptr() {
+  return new QList<QToolBarItem *>();
+}
+
+//  void QList<QToolBarItem *>::append(const QToolBarItem * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QToolBarItem_ptr(
+    QList<QToolBarItem *> *self,
+    QToolBarItem *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QToolBarItem *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QToolBarItem_ptr(
+    const QList<QToolBarItem *> *self) {
+  return self->size();
+}
+
+//  const QToolBarItem * &QList<QToolBarItem *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QToolBarItem *ritual_list_at_QToolBarItem_ptr(
+    const QList<QToolBarItem *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QToolBarItem *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QToolBarItem_ptr(QList<QToolBarItem *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(toolbar)
+#endif  // QT_CONFIG(toolbar)

@@ -109,3 +109,141 @@ void ritual_ZN10ListLayout4RoleD1Ev(ListLayout::Role *self) {
 
 #endif  // QT_CONFIG(qml_list_model)
 #endif  // QT_CONFIG(qml_list_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  ListLayout::Role::Role(const ListLayout::Role &other)
+extern "C" Q_DECL_EXPORT
+ListLayout::Role *ritual_ZN10ListLayout4RoleC1ERKS0_(
+    const ListLayout::Role *other) {
+  return new ListLayout::Role(*other);
+}
+
+//  reads the data member QString ListLayout::Role::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10ListLayout4Role4name(ListLayout::Role *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString ListLayout::Role::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_10ListLayout4Role4name(
+    ListLayout::Role *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member DataType ListLayout::Role::type
+extern "C" Q_DECL_EXPORT
+ListLayout::Role::DataType ritual_get_10ListLayout4Role4type(
+    ListLayout::Role *self) {
+  return self->type;
+}
+
+//  writes the data member DataType ListLayout::Role::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_10ListLayout4Role4type(
+    ListLayout::Role *self,
+    ListLayout::Role::DataType value) {
+  self->type = value;
+}
+
+//  reads the data member int ListLayout::Role::blockIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_10ListLayout4Role10blockIndex(ListLayout::Role *self) {
+  return self->blockIndex;
+}
+
+//  writes the data member int ListLayout::Role::blockIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_10ListLayout4Role10blockIndex(
+    ListLayout::Role *self,
+    int value) {
+  self->blockIndex = value;
+}
+
+//  reads the data member int ListLayout::Role::blockOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_10ListLayout4Role11blockOffset(ListLayout::Role *self) {
+  return self->blockOffset;
+}
+
+//  writes the data member int ListLayout::Role::blockOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_10ListLayout4Role11blockOffset(
+    ListLayout::Role *self,
+    int value) {
+  self->blockOffset = value;
+}
+
+//  reads the data member int ListLayout::Role::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_10ListLayout4Role5index(ListLayout::Role *self) {
+  return self->index;
+}
+
+//  writes the data member int ListLayout::Role::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_10ListLayout4Role5index(ListLayout::Role *self, int value) {
+  self->index = value;
+}
+
+//  reads the data member ListLayout * ListLayout::Role::subLayout
+extern "C" Q_DECL_EXPORT
+ListLayout *ritual_get_10ListLayout4Role9subLayout(ListLayout::Role *self) {
+  return self->subLayout;
+}
+
+//  writes the data member ListLayout * ListLayout::Role::subLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_10ListLayout4Role9subLayout(
+    ListLayout::Role *self,
+    ListLayout *value) {
+  self->subLayout = value;
+}
+
+//  QList<ListLayout::Role *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<ListLayout::Role *> *ritual_list_make_ListLayout__Role_ptr() {
+  return new QList<ListLayout::Role *>();
+}
+
+//  void QList<ListLayout::Role *>::append(const ListLayout::Role * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_ListLayout__Role_ptr(
+    QList<ListLayout::Role *> *self,
+    ListLayout::Role *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<ListLayout::Role *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_ListLayout__Role_ptr(
+    const QList<ListLayout::Role *> *self) {
+  return self->size();
+}
+
+//  const ListLayout::Role * &QList<ListLayout::Role *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+ListLayout::Role *ritual_list_at_ListLayout__Role_ptr(
+    const QList<ListLayout::Role *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<ListLayout::Role *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_ListLayout__Role_ptr(QList<ListLayout::Role *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)

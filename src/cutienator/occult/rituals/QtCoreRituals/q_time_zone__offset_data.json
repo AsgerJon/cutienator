@@ -4,6 +4,32 @@
     "QtCore/qtimezone.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9QTimeZone10OffsetDataD1Ev": ["nothing", "address"]
+    "ritual_ZN9QTimeZone10OffsetDataD1Ev": ["nothing", "address"],
+    "ritual_ZN9QTimeZone10OffsetDataC1Ev": ["address"],
+    "ritual_ZN9QTimeZone10OffsetDataC1ERKS0_": ["address", "address"],
+    "ritual_get_9QTimeZone10OffsetData12abbreviation": ["text", "address"],
+    "ritual_set_9QTimeZone10OffsetData12abbreviation": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_9QTimeZone10OffsetData5atUtc": ["address", "address"],
+    "ritual_set_9QTimeZone10OffsetData5atUtc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QTimeZone10OffsetData13offsetFromUtc": ["int", "address"],
+    "ritual_set_9QTimeZone10OffsetData13offsetFromUtc": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QTimeZone10OffsetData18standardTimeOffset": [
+      "int", "address"
+    ],
+    "ritual_set_9QTimeZone10OffsetData18standardTimeOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QTimeZone10OffsetData18daylightTimeOffset": [
+      "int", "address"
+    ],
+    "ritual_set_9QTimeZone10OffsetData18daylightTimeOffset": [
+      "nothing", "address", "int"
+    ]
   }
 }

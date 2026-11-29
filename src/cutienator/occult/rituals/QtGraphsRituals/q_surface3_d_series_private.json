@@ -77,6 +77,54 @@
     ],
     "ritual_own_ZN23QSurface3DSeriesPrivate15createItemLabelEv": [
       "nothing", "address"
+    ],
+    "ritual_get_23QSurface3DSeriesPrivate15m_selectedPoint": [
+      "address", "address"
+    ],
+    "ritual_set_23QSurface3DSeriesPrivate15m_selectedPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSurface3DSeriesPrivate9m_shading": ["int", "address"],
+    "ritual_set_23QSurface3DSeriesPrivate9m_shading": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QSurface3DSeriesPrivate10m_drawMode": ["int", "address"],
+    "ritual_set_23QSurface3DSeriesPrivate10m_drawMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QSurface3DSeriesPrivate9m_texture": ["address", "address"],
+    "ritual_set_23QSurface3DSeriesPrivate9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSurface3DSeriesPrivate13m_textureFile": [
+      "text", "address"
+    ],
+    "ritual_set_23QSurface3DSeriesPrivate13m_textureFile": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QSurface3DSeriesPrivate16m_wireframeColor": [
+      "address", "address"
+    ],
+    "ritual_set_23QSurface3DSeriesPrivate16m_wireframeColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSurface3DSeriesPrivate15m_rowsSanitized": [
+      "bool", "address"
+    ],
+    "ritual_set_23QSurface3DSeriesPrivate15m_rowsSanitized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QSurface3DSeriesPrivate7m_axisX": ["address", "address"],
+    "ritual_set_23QSurface3DSeriesPrivate7m_axisX": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSurface3DSeriesPrivate7m_axisY": ["address", "address"],
+    "ritual_set_23QSurface3DSeriesPrivate7m_axisY": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSurface3DSeriesPrivate7m_axisZ": ["address", "address"],
+    "ritual_set_23QSurface3DSeriesPrivate7m_axisZ": [
+      "nothing", "address", "address"
     ]
   }
 }

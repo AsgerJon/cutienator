@@ -1187,3 +1187,30 @@ QDomNode::NodeType ritual_own_ZNK18QDomElementPrivate8nodeTypeEv(
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+//  reads the data member QDomNamedNodeMapPrivate *
+//      QDomElementPrivate::m_attr
+extern "C" Q_DECL_EXPORT
+QDomNamedNodeMapPrivate *ritual_get_18QDomElementPrivate6m_attr(
+    QDomElementPrivate *self) {
+  return self->m_attr;
+}
+
+//  writes the data member QDomNamedNodeMapPrivate *
+//      QDomElementPrivate::m_attr
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDomElementPrivate6m_attr(
+    QDomElementPrivate *self,
+    QDomNamedNodeMapPrivate *value) {
+  self->m_attr = value;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

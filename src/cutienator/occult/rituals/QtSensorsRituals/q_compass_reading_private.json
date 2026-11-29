@@ -6,6 +6,17 @@
   ],
   "sigils": {
     "ritual_ZN22QCompassReadingPrivateC1Ev": ["address"],
-    "ritual_ZN22QCompassReadingPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN22QCompassReadingPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN22QCompassReadingPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_22QCompassReadingPrivate7azimuth": ["double", "address"],
+    "ritual_set_22QCompassReadingPrivate7azimuth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QCompassReadingPrivate16calibrationLevel": [
+      "double", "address"
+    ],
+    "ritual_set_22QCompassReadingPrivate16calibrationLevel": [
+      "nothing", "address", "double"
+    ]
   }
 }

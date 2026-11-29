@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +53,10 @@ class QTextureFileReader(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QTextureFileReader that has a ritual and that Python
   can call so far, 4 names in all: 'canRead', 'read', 'supportedFileFormats',
-  'init'. It can be made from Python, in 1 way; see '__init__'.
+  'init'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QTextureFileReader that Python can read are attributes, 4
+  in all: 'm_device', 'm_fileName', 'm_handler', 'checked'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,6 +128,15 @@ class QTextureFileReader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextureFileReader, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_device = Field()
+  m_fileName = Field()
+  m_handler = Field()
+  checked = Field()
 
   #  Virtual Variables
 
@@ -129,9 +144,99 @@ class QTextureFileReader(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_device.GET
+  def _getM_device(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * QTextureFileReader::m_device'.
+    """
+    #  reads the data member QIODevice * QTextureFileReader::m_device
+    address = self.uglySide.call('ritual_get_18QTextureFileReader8m_device')
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @m_fileName.GET
+  def _getM_fileName(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextureFileReader::m_fileName'.
+    """
+    #  reads the data member QString QTextureFileReader::m_fileName
+    return self.uglySide.call('ritual_get_18QTextureFileReader10m_fileName')
+
+  @m_handler.GET
+  def _getM_handler(self) -> Optional[QTextureFileHandler]:
+    """
+    Reads Qt's data member 'QTextureFileHandler *
+    QTextureFileReader::m_handler'.
+    """
+    #  reads the data member QTextureFileHandler *
+    #      QTextureFileReader::m_handler
+    address = self.uglySide.call('ritual_get_18QTextureFileReader9m_handler')
+    from . import QTextureFileHandler
+    return QTextureFileHandler._cuteAt(address)
+
+  @checked.GET
+  def _getChecked(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextureFileReader::checked'.
+    """
+    #  reads the data member bool QTextureFileReader::checked
+    return self.uglySide.call('ritual_get_18QTextureFileReader7checked')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_device.SET
+  def _setM_device(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * QTextureFileReader::m_device'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('m_device', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * QTextureFileReader::m_device
+    self.uglySide.call(
+        'ritual_set_18QTextureFileReader8m_device', self._addressOf(value),
+    )
+
+  @m_fileName.SET
+  def _setM_fileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QTextureFileReader::m_fileName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_fileName', value, str)
+    #  writes the data member QString QTextureFileReader::m_fileName
+    self.uglySide.call('ritual_set_18QTextureFileReader10m_fileName', value)
+
+  @m_handler.SET
+  def _setM_handler(self, value: QTextureFileHandler) -> None:
+    """
+    Writes Qt's data member 'QTextureFileHandler *
+    QTextureFileReader::m_handler'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTextureFileHandler
+    if not isinstance(value, (QTextureFileHandler, NoneType)):
+      raise TypeException('m_handler', value, QTextureFileHandler, NoneType)
+    #  writes the data member QTextureFileHandler *
+    #      QTextureFileReader::m_handler
+    self.uglySide.call(
+        'ritual_set_18QTextureFileReader9m_handler', self._addressOf(value),
+    )
+
+  @checked.SET
+  def _setChecked(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextureFileReader::checked'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('checked', value, bool)
+    #  writes the data member bool QTextureFileReader::checked
+    self.uglySide.call('ritual_set_18QTextureFileReader7checked', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,6 +245,18 @@ class QTextureFileReader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextureFileReader:
+    """
+    Gives a new QTextureFileReader made by Qt's copy constructor: a C++
+    QTextureFileReader of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextureFileReader(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextureFileReader:
+    """As '__copy__': C++ copies a QTextureFileReader whole."""
+    return QTextureFileReader(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +295,29 @@ class QTextureFileReader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextureFileReader, lambda: Rituals.call(
         'ritual_ZN18QTextureFileReaderC1EP9QIODeviceRK7QString',
         self._addressOf(device), fileName,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextureFileReader) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextureFileReader::QTextureFileReader(const QTextureFileReader
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexturefilereader.html#QTextureFileReader
+
+    Parameters
+    ----------
+
+    other : QTextureFileReader
+      Passed on as a value: Qt reads the C++ QTextureFileReader, which stays
+      Python's own.
+    """
+    #  QTextureFileReader::QTextureFileReader(const QTextureFileReader
+    #      &other)
+    self._noteCreation(QTextureFileReader, lambda: Rituals.call(
+        'ritual_ZN18QTextureFileReaderC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

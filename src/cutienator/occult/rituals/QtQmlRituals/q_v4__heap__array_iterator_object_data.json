@@ -5,6 +5,22 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV44Heap23ArrayIteratorObjectDataD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV44Heap23ArrayIteratorObjectDataD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV44Heap23ArrayIteratorObjectDataC1Ev": ["address"],
+    "ritual_ZN3QV44Heap23ArrayIteratorObjectDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Heap23ArrayIteratorObjectData13iterationKind": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Heap23ArrayIteratorObjectData13iterationKind": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Heap23ArrayIteratorObjectData9nextIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV44Heap23ArrayIteratorObjectData9nextIndex": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

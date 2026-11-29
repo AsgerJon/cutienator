@@ -30,6 +30,16 @@
     ],
     "ritual_own_ZNK27QResourceFileEngineIterator15currentFileInfoEv": [
       "address", "address"
+    ],
+    "ritual_get_27QResourceFileEngineIterator7entries": [
+      "address", "address"
+    ],
+    "ritual_set_27QResourceFileEngineIterator7entries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QResourceFileEngineIterator5index": ["int", "address"],
+    "ritual_set_27QResourceFileEngineIterator5index": [
+      "nothing", "address", "int"
     ]
   }
 }

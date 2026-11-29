@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,7 +53,10 @@ class Q3DGraphsWidgetItemPrivate(QObjectPrivate):
 
   Every function of Qt's Q3DGraphsWidgetItemPrivate that has a ritual and
   that Python can call so far, 3 names in all: 'createGraph', 'onWheel',
-  'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  'q_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Q3DGraphsWidgetItemPrivate that Python can read are
+  attributes, 2 in all: 'm_widget', 'm_graphType'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,6 +100,13 @@ class Q3DGraphsWidgetItemPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Q3DGraphsWidgetItemPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_widget = Field()
+  m_graphType = Field()
 
   #  Virtual Variables
 
@@ -102,9 +114,64 @@ class Q3DGraphsWidgetItemPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QQuickWidget]:
+    """
+    Reads Qt's data member 'QQuickWidget *
+    Q3DGraphsWidgetItemPrivate::m_widget'.
+    """
+    #  reads the data member QQuickWidget *
+    #      Q3DGraphsWidgetItemPrivate::m_widget
+    address = self.uglySide.call(
+        'ritual_get_26Q3DGraphsWidgetItemPrivate8m_widget',
+    )
+    from ..QtQuickWidgets import QQuickWidget
+    return QQuickWidget._cuteAt(address)
+
+  @m_graphType.GET
+  def _getM_graphType(self) -> str:
+    """
+    Reads Qt's data member 'QString Q3DGraphsWidgetItemPrivate::m_graphType'.
+    """
+    #  reads the data member QString Q3DGraphsWidgetItemPrivate::m_graphType
+    return self.uglySide.call(
+        'ritual_get_26Q3DGraphsWidgetItemPrivate11m_graphType',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widget.SET
+  def _setM_widget(self, value: QQuickWidget) -> None:
+    """
+    Writes Qt's data member 'QQuickWidget *
+    Q3DGraphsWidgetItemPrivate::m_widget'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuickWidgets import QQuickWidget
+    if not isinstance(value, (QQuickWidget, NoneType)):
+      raise TypeException('m_widget', value, QQuickWidget, NoneType)
+    #  writes the data member QQuickWidget *
+    #      Q3DGraphsWidgetItemPrivate::m_widget
+    self.uglySide.call(
+        'ritual_set_26Q3DGraphsWidgetItemPrivate8m_widget',
+        self._addressOf(value),
+    )
+
+  @m_graphType.SET
+  def _setM_graphType(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Q3DGraphsWidgetItemPrivate::m_graphType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_graphType', value, str)
+    #  writes the data member QString Q3DGraphsWidgetItemPrivate::m_graphType
+    self.uglySide.call(
+        'ritual_set_26Q3DGraphsWidgetItemPrivate11m_graphType', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

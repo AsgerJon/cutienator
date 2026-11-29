@@ -23,6 +23,8 @@
     "ritual_ZN27QQuickDesignerSupportStates18resetStatePropertyEP7QObjectS1_RK10QByteArrayRK8QVariant": [
       "bool", "address", "address", "address", "address"
     ],
-    "ritual_ZN27QQuickDesignerSupportStatesD1Ev": ["nothing", "address"]
+    "ritual_ZN27QQuickDesignerSupportStatesD1Ev": ["nothing", "address"],
+    "ritual_ZN27QQuickDesignerSupportStatesC1Ev": ["address"],
+    "ritual_ZN27QQuickDesignerSupportStatesC1ERKS_": ["address", "address"]
   }
 }

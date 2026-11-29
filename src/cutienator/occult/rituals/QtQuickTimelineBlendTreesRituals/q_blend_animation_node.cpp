@@ -122,3 +122,121 @@ void ritual_ZN19QBlendAnimationNode13weightChangedEv(
     QBlendAnimationNode *self) {
   self->weightChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QBlendTreeNode * QBlendAnimationNode::m_source1
+extern "C" Q_DECL_EXPORT
+QBlendTreeNode *ritual_get_19QBlendAnimationNode9m_source1(
+    QBlendAnimationNode *self) {
+  return self->m_source1;
+}
+
+//  writes the data member QBlendTreeNode * QBlendAnimationNode::m_source1
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBlendAnimationNode9m_source1(
+    QBlendAnimationNode *self,
+    QBlendTreeNode *value) {
+  self->m_source1 = value;
+}
+
+//  reads the data member QBlendTreeNode * QBlendAnimationNode::m_source2
+extern "C" Q_DECL_EXPORT
+QBlendTreeNode *ritual_get_19QBlendAnimationNode9m_source2(
+    QBlendAnimationNode *self) {
+  return self->m_source2;
+}
+
+//  writes the data member QBlendTreeNode * QBlendAnimationNode::m_source2
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBlendAnimationNode9m_source2(
+    QBlendAnimationNode *self,
+    QBlendTreeNode *value) {
+  self->m_source2 = value;
+}
+
+//  reads the data member qreal QBlendAnimationNode::m_weight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QBlendAnimationNode8m_weight(QBlendAnimationNode *self) {
+  return self->m_weight;
+}
+
+//  writes the data member qreal QBlendAnimationNode::m_weight
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBlendAnimationNode8m_weight(
+    QBlendAnimationNode *self,
+    qreal value) {
+  self->m_weight = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QBlendAnimationNode::m_source1OutputConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_19QBlendAnimationNode25m_source1OutputConnection(
+    QBlendAnimationNode *self) {
+  return &self->m_source1OutputConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QBlendAnimationNode::m_source1OutputConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBlendAnimationNode25m_source1OutputConnection(
+    QBlendAnimationNode *self,
+    const QMetaObject::Connection *value) {
+  self->m_source1OutputConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QBlendAnimationNode::m_source2OutputConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_19QBlendAnimationNode25m_source2OutputConnection(
+    QBlendAnimationNode *self) {
+  return &self->m_source2OutputConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QBlendAnimationNode::m_source2OutputConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBlendAnimationNode25m_source2OutputConnection(
+    QBlendAnimationNode *self,
+    const QMetaObject::Connection *value) {
+  self->m_source2OutputConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QBlendAnimationNode::m_source1DestroyedConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_19QBlendAnimationNode28m_source1DestroyedConnection(
+    QBlendAnimationNode *self) {
+  return &self->m_source1DestroyedConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QBlendAnimationNode::m_source1DestroyedConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBlendAnimationNode28m_source1DestroyedConnection(
+    QBlendAnimationNode *self,
+    const QMetaObject::Connection *value) {
+  self->m_source1DestroyedConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QBlendAnimationNode::m_source2DestroyedConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_19QBlendAnimationNode28m_source2DestroyedConnection(
+    QBlendAnimationNode *self) {
+  return &self->m_source2DestroyedConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QBlendAnimationNode::m_source2DestroyedConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBlendAnimationNode28m_source2DestroyedConnection(
+    QBlendAnimationNode *self,
+    const QMetaObject::Connection *value) {
+  self->m_source2DestroyedConnection = *value;
+}

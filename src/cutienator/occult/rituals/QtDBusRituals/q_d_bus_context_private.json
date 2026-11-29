@@ -11,6 +11,12 @@
     "ritual_ZN19QDBusContextPrivate3setEP7QObjectPS_": [
       "address", "address", "address"
     ],
-    "ritual_ZN19QDBusContextPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN19QDBusContextPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN19QDBusContextPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_19QDBusContextPrivate10connection": ["address", "address"],
+    "ritual_set_19QDBusContextPrivate10connection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QDBusContextPrivate7message": ["address", "address"]
   }
 }

@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -41,9 +43,11 @@ class QQmlJSMetaParameter(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJSMetaParameter that has a ritual and that
   Python can call so far, 12 names in all: 'name', 'setName', 'typeName',
   'setTypeName', 'typeQualifier', 'setTypeQualifier', 'isPointer',
-  'setIsPointer', 'isList', 'setIsList', '__eq__', '__ne__'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'setIsPointer', 'isList', 'setIsList', '__eq__', '__ne__'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJSMetaParameter that Python can read are attributes, 5 in all:
+  'm_name', 'm_typeName', 'm_typeQualifier', 'm_isPointer', 'm_isList'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,8 +76,8 @@ class QQmlJSMetaParameter(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlJSMetaParameter back gives a copy the ritual made
     for Python, in a new cute QQmlJSMetaParameter.
   - Each name of Qt's QQmlJSMetaParameter that has no cute function yet,
-    '__init__', 'setType', 'type', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setType', 'type', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlJSMetaParameter, each a class in here as
@@ -110,12 +114,67 @@ class QQmlJSMetaParameter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSMetaParameter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_name = Field()
+  m_typeName = Field()
+  m_typeQualifier = Field()
+  m_isPointer = Field()
+  m_isList = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaParameter::m_name'.
+    """
+    #  reads the data member QString QQmlJSMetaParameter::m_name
+    return self.uglySide.call('ritual_get_19QQmlJSMetaParameter6m_name')
+
+  @m_typeName.GET
+  def _getM_typeName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaParameter::m_typeName'.
+    """
+    #  reads the data member QString QQmlJSMetaParameter::m_typeName
+    return self.uglySide.call('ritual_get_19QQmlJSMetaParameter10m_typeName')
+
+  @m_typeQualifier.GET
+  def _getM_typeQualifier(self) -> Constness:
+    """
+    Reads Qt's data member 'QQmlJSMetaParameter::Constness
+    QQmlJSMetaParameter::m_typeQualifier'.
+    """
+    #  reads the data member Constness QQmlJSMetaParameter::m_typeQualifier
+    return QQmlJSMetaParameter.Constness(self.uglySide.call(
+        'ritual_get_19QQmlJSMetaParameter15m_typeQualifier',
+    ))
+
+  @m_isPointer.GET
+  def _getM_isPointer(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaParameter::m_isPointer'.
+    """
+    #  reads the data member bool QQmlJSMetaParameter::m_isPointer
+    return self.uglySide.call(
+        'ritual_get_19QQmlJSMetaParameter11m_isPointer',
+    )
+
+  @m_isList.GET
+  def _getM_isList(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaParameter::m_isList'.
+    """
+    #  reads the data member bool QQmlJSMetaParameter::m_isList
+    return self.uglySide.call('ritual_get_19QQmlJSMetaParameter8m_isList')
 
   def name(self) -> str:
     """
@@ -187,6 +246,67 @@ class QQmlJSMetaParameter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaParameter::m_name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QQmlJSMetaParameter::m_name
+    self.uglySide.call('ritual_set_19QQmlJSMetaParameter6m_name', value)
+
+  @m_typeName.SET
+  def _setM_typeName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaParameter::m_typeName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_typeName', value, str)
+    #  writes the data member QString QQmlJSMetaParameter::m_typeName
+    self.uglySide.call('ritual_set_19QQmlJSMetaParameter10m_typeName', value)
+
+  @m_typeQualifier.SET
+  def _setM_typeQualifier(self, value: Constness) -> None:
+    """
+    Writes Qt's data member 'QQmlJSMetaParameter::Constness
+    QQmlJSMetaParameter::m_typeQualifier'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJSMetaParameter.Constness):
+      raise TypeException(
+          'm_typeQualifier', value, QQmlJSMetaParameter.Constness)
+    #  writes the data member Constness QQmlJSMetaParameter::m_typeQualifier
+    self.uglySide.call(
+        'ritual_set_19QQmlJSMetaParameter15m_typeQualifier', value.value,
+    )
+
+  @m_isPointer.SET
+  def _setM_isPointer(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaParameter::m_isPointer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isPointer', value, bool)
+    #  writes the data member bool QQmlJSMetaParameter::m_isPointer
+    self.uglySide.call(
+        'ritual_set_19QQmlJSMetaParameter11m_isPointer', value,
+    )
+
+  @m_isList.SET
+  def _setM_isList(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaParameter::m_isList'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isList', value, bool)
+    #  writes the data member bool QQmlJSMetaParameter::m_isList
+    self.uglySide.call('ritual_set_19QQmlJSMetaParameter8m_isList', value)
 
   @overload(str)
   def setName(self, name: str) -> None:
@@ -290,6 +410,18 @@ class QQmlJSMetaParameter(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlJSMetaParameter:
+    """
+    Gives a new QQmlJSMetaParameter made by Qt's copy constructor: a C++
+    QQmlJSMetaParameter of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlJSMetaParameter(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSMetaParameter:
+    """As '__copy__': C++ copies a QQmlJSMetaParameter whole."""
+    return QQmlJSMetaParameter(self)
+
   @overload(THIS)
   def __eq__(self, b: QQmlJSMetaParameter) -> bool:
     """
@@ -358,18 +490,28 @@ class QQmlJSMetaParameter(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QQmlJSMetaParameter) -> None:
     """
-    Qt's 'QQmlJSMetaParameter::QQmlJSMetaParameter(QString name, QString
-    typeName, Constness typeQualifier, QWeakPointer<const QQmlJSScope>
-    type)': takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QQmlJSMetaParameter::QQmlJSMetaParameter(const QQmlJSMetaParameter
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsmetaparameter.html#QQmlJSMetaParameter
+
+    Parameters
+    ----------
+
+    other : QQmlJSMetaParameter
+      Passed on as a value: Qt reads the C++ QQmlJSMetaParameter, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QQmlJSMetaParameter.__init__' has no cute function yet. Qt's "
-        "'QQmlJSMetaParameter::QQmlJSMetaParameter(QString name, QString "
-        "typeName, Constness typeQualifier, QWeakPointer<const QQmlJSScope> "
-        "type)': takes a type Python has no way to hand over yet.")
+    #  QQmlJSMetaParameter::QQmlJSMetaParameter(const QQmlJSMetaParameter
+    #      &other)
+    self._noteCreation(QQmlJSMetaParameter, lambda: Rituals.call(
+        'ritual_ZN19QQmlJSMetaParameterC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

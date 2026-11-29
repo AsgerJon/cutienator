@@ -8,6 +8,8 @@
     "ritual_ZN19QStencilTestForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19QStencilTestForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN19QStencilTestForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN19QStencilTestForeignC1Ev": ["address"],
+    "ritual_ZN19QStencilTestForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -7,6 +7,41 @@
   "sigils": {
     "ritual_ZN4QCss13AnimationRule16AnimationRuleSetD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN4QCss13AnimationRule16AnimationRuleSetC1Ev": ["address"],
+    "ritual_ZN4QCss13AnimationRule16AnimationRuleSetC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_4QCss13AnimationRule16AnimationRuleSet8keyFrame": [
+      "float", "address"
+    ],
+    "ritual_set_4QCss13AnimationRule16AnimationRuleSet8keyFrame": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_4QCss13AnimationRule16AnimationRuleSet12declarations": [
+      "address", "address"
+    ],
+    "ritual_set_4QCss13AnimationRule16AnimationRuleSet12declarations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QCss13AnimationRule16AnimationRuleSet14timingFunction": [
+      "address", "address"
+    ],
+    "ritual_set_4QCss13AnimationRule16AnimationRuleSet14timingFunction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QCss__AnimationRule__AnimationRuleSet": ["address"],
+    "ritual_list_add_QCss__AnimationRule__AnimationRuleSet": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QCss__AnimationRule__AnimationRuleSet": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QCss__AnimationRule__AnimationRuleSet": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QCss__AnimationRule__AnimationRuleSet": [
+      "nothing", "address"
     ]
   }
 }

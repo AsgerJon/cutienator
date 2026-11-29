@@ -32,6 +32,15 @@
     ],
     "ritual_own_ZN5QTest25QTouchEventWidgetSequence6commitEb": [
       "bool", "address", "bool"
+    ],
+    "ritual_ZN5QTest25QTouchEventWidgetSequenceC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_5QTest25QTouchEventWidgetSequence12targetWidget": [
+      "address", "address"
+    ],
+    "ritual_set_5QTest25QTouchEventWidgetSequence12targetWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

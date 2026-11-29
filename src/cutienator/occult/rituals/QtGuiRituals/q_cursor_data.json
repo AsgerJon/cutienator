@@ -7,6 +7,21 @@
   "sigils": {
     "ritual_ZN11QCursorDataC1EN2Qt11CursorShapeE": ["address", "int"],
     "ritual_ZN11QCursorDataD1Ev": ["nothing", "address"],
-    "ritual_ZN11QCursorData6updateEv": ["nothing", "address"]
+    "ritual_ZN11QCursorData6updateEv": ["nothing", "address"],
+    "ritual_ZN11QCursorDataC1ERKS_": ["address", "address"],
+    "ritual_get_11QCursorData3ref": ["address", "address"],
+    "ritual_set_11QCursorData3ref": ["nothing", "address", "address"],
+    "ritual_get_11QCursorData6cshape": ["int", "address"],
+    "ritual_set_11QCursorData6cshape": ["nothing", "address", "int"],
+    "ritual_get_11QCursorData2bm": ["address", "address"],
+    "ritual_set_11QCursorData2bm": ["nothing", "address", "address"],
+    "ritual_get_11QCursorData3bmm": ["address", "address"],
+    "ritual_set_11QCursorData3bmm": ["nothing", "address", "address"],
+    "ritual_get_11QCursorData6pixmap": ["address", "address"],
+    "ritual_set_11QCursorData6pixmap": ["nothing", "address", "address"],
+    "ritual_get_11QCursorData2hx": ["short", "address"],
+    "ritual_set_11QCursorData2hx": ["nothing", "address", "short"],
+    "ritual_get_11QCursorData2hy": ["short", "address"],
+    "ritual_set_11QCursorData2hy": ["nothing", "address", "short"]
   }
 }

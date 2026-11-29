@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QNonContiguousByteDevice
 
@@ -42,7 +44,10 @@ class QNonContiguousByteDeviceByteArrayImpl(QNonContiguousByteDevice):
   ritual and that Python can call so far, 7 names in all: 'metaObject',
   'readPointer', 'advanceReadPointer', 'atEnd', 'reset', 'size', 'pos'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's
+  QNonContiguousByteDeviceByteArrayImpl that Python can read are attributes,
+  3 in all: 'byteArray', 'view', 'currentPosition'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +109,68 @@ class QNonContiguousByteDeviceByteArrayImpl(QNonContiguousByteDevice):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNonContiguousByteDeviceByteArrayImpl, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  byteArray = Field()
+  view = Field()
+  currentPosition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @byteArray.GET
+  def _getByteArray(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QNonContiguousByteDeviceByteArrayImpl::byteArray' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QNonContiguousByteDeviceByteArrayImpl. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QByteArray
+    #      QNonContiguousByteDeviceByteArrayImpl::byteArray
+    address = self.uglySide.call(
+        'ritual_get_37QNonContiguousByteDeviceByteArrayImpl9byteArray',
+    )
+    from . import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @view.GET
+  def _getView(self) -> QByteArrayView:
+    """
+    Reads Qt's data member 'QByteArrayView
+    QNonContiguousByteDeviceByteArrayImpl::view' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QNonContiguousByteDeviceByteArrayImpl. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QByteArrayView
+    #      QNonContiguousByteDeviceByteArrayImpl::view
+    address = self.uglySide.call(
+        'ritual_get_37QNonContiguousByteDeviceByteArrayImpl4view',
+    )
+    from . import QByteArrayView
+    return QByteArrayView._cuteInside(address, self)
+
+  @currentPosition.GET
+  def _getCurrentPosition(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNonContiguousByteDeviceByteArrayImpl::currentPosition'.
+    """
+    #  reads the data member qint64
+    #      QNonContiguousByteDeviceByteArrayImpl::currentPosition
+    return self.uglySide.call(
+        'ritual_get_37QNonContiguousByteDeviceByteArrayImpl15currentPositio'
+        'n',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -177,6 +238,57 @@ class QNonContiguousByteDeviceByteArrayImpl(QNonContiguousByteDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @byteArray.SET
+  def _setByteArray(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QNonContiguousByteDeviceByteArrayImpl::byteArray'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('byteArray', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QNonContiguousByteDeviceByteArrayImpl::byteArray
+    self.uglySide.call(
+        'ritual_set_37QNonContiguousByteDeviceByteArrayImpl9byteArray',
+        self._valueOf(value),
+    )
+
+  @view.SET
+  def _setView(self, value: QByteArrayView) -> None:
+    """
+    Writes Qt's data member 'QByteArrayView
+    QNonContiguousByteDeviceByteArrayImpl::view'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QByteArrayView
+    if not isinstance(value, QByteArrayView):
+      raise TypeException('view', value, QByteArrayView)
+    #  writes the data member QByteArrayView
+    #      QNonContiguousByteDeviceByteArrayImpl::view
+    self.uglySide.call(
+        'ritual_set_37QNonContiguousByteDeviceByteArrayImpl4view',
+        self._valueOf(value),
+    )
+
+  @currentPosition.SET
+  def _setCurrentPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNonContiguousByteDeviceByteArrayImpl::currentPosition'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentPosition', value, int)
+    #  writes the data member qint64
+    #      QNonContiguousByteDeviceByteArrayImpl::currentPosition
+    self.uglySide.call(
+        'ritual_set_37QNonContiguousByteDeviceByteArrayImpl15currentPositio'
+        'n',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

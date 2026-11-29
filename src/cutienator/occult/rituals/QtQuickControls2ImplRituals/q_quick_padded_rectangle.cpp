@@ -258,3 +258,142 @@ QSGNode *ritual_own_ZN21QQuickPaddedRectangle15updatePaintNodeEP7QSGNodePN10QQui
       a0,
       a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickPaddedRectangle::m_padding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPaddedRectangle9m_padding(
+    QQuickPaddedRectangle *self) {
+  return self->m_padding;
+}
+
+//  writes the data member qreal QQuickPaddedRectangle::m_padding
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPaddedRectangle9m_padding(
+    QQuickPaddedRectangle *self,
+    qreal value) {
+  self->m_padding = value;
+}
+
+//  reads the data member qreal QQuickPaddedRectangle::m_topPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPaddedRectangle12m_topPadding(
+    QQuickPaddedRectangle *self) {
+  return self->m_topPadding;
+}
+
+//  writes the data member qreal QQuickPaddedRectangle::m_topPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPaddedRectangle12m_topPadding(
+    QQuickPaddedRectangle *self,
+    qreal value) {
+  self->m_topPadding = value;
+}
+
+//  reads the data member qreal QQuickPaddedRectangle::m_leftPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPaddedRectangle13m_leftPadding(
+    QQuickPaddedRectangle *self) {
+  return self->m_leftPadding;
+}
+
+//  writes the data member qreal QQuickPaddedRectangle::m_leftPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPaddedRectangle13m_leftPadding(
+    QQuickPaddedRectangle *self,
+    qreal value) {
+  self->m_leftPadding = value;
+}
+
+//  reads the data member qreal QQuickPaddedRectangle::m_rightPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPaddedRectangle14m_rightPadding(
+    QQuickPaddedRectangle *self) {
+  return self->m_rightPadding;
+}
+
+//  writes the data member qreal QQuickPaddedRectangle::m_rightPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPaddedRectangle14m_rightPadding(
+    QQuickPaddedRectangle *self,
+    qreal value) {
+  self->m_rightPadding = value;
+}
+
+//  reads the data member qreal QQuickPaddedRectangle::m_bottomPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPaddedRectangle15m_bottomPadding(
+    QQuickPaddedRectangle *self) {
+  return self->m_bottomPadding;
+}
+
+//  writes the data member qreal QQuickPaddedRectangle::m_bottomPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPaddedRectangle15m_bottomPadding(
+    QQuickPaddedRectangle *self,
+    qreal value) {
+  self->m_bottomPadding = value;
+}
+
+//  reads the data member bool QQuickPaddedRectangle::m_hasTopPadding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPaddedRectangle15m_hasTopPadding(
+    QQuickPaddedRectangle *self) {
+  return self->m_hasTopPadding;
+}
+
+//  writes the data member bool QQuickPaddedRectangle::m_hasTopPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPaddedRectangle15m_hasTopPadding(
+    QQuickPaddedRectangle *self,
+    bool value) {
+  self->m_hasTopPadding = value;
+}
+
+//  reads the data member bool QQuickPaddedRectangle::m_hasLeftPadding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPaddedRectangle16m_hasLeftPadding(
+    QQuickPaddedRectangle *self) {
+  return self->m_hasLeftPadding;
+}
+
+//  writes the data member bool QQuickPaddedRectangle::m_hasLeftPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPaddedRectangle16m_hasLeftPadding(
+    QQuickPaddedRectangle *self,
+    bool value) {
+  self->m_hasLeftPadding = value;
+}
+
+//  reads the data member bool QQuickPaddedRectangle::m_hasRightPadding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPaddedRectangle17m_hasRightPadding(
+    QQuickPaddedRectangle *self) {
+  return self->m_hasRightPadding;
+}
+
+//  writes the data member bool QQuickPaddedRectangle::m_hasRightPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPaddedRectangle17m_hasRightPadding(
+    QQuickPaddedRectangle *self,
+    bool value) {
+  self->m_hasRightPadding = value;
+}
+
+//  reads the data member bool QQuickPaddedRectangle::m_hasBottomPadding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPaddedRectangle18m_hasBottomPadding(
+    QQuickPaddedRectangle *self) {
+  return self->m_hasBottomPadding;
+}
+
+//  writes the data member bool QQuickPaddedRectangle::m_hasBottomPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPaddedRectangle18m_hasBottomPadding(
+    QQuickPaddedRectangle *self,
+    bool value) {
+  self->m_hasBottomPadding = value;
+}

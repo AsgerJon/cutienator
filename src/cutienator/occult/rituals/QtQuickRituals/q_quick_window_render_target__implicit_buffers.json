@@ -10,6 +10,28 @@
     ],
     "ritual_ZN24QQuickWindowRenderTarget15ImplicitBuffersD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN24QQuickWindowRenderTarget15ImplicitBuffersC1Ev": ["address"],
+    "ritual_ZN24QQuickWindowRenderTarget15ImplicitBuffersC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_24QQuickWindowRenderTarget15ImplicitBuffers12depthStencil": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickWindowRenderTarget15ImplicitBuffers12depthStencil": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickWindowRenderTarget15ImplicitBuffers19depthStencilTexture": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickWindowRenderTarget15ImplicitBuffers19depthStencilTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickWindowRenderTarget15ImplicitBuffers18multisampleTexture": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickWindowRenderTarget15ImplicitBuffers18multisampleTexture": [
+      "nothing", "address", "address"
     ]
   }
 }

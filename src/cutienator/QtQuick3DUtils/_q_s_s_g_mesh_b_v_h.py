@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -38,7 +39,7 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGMeshBVH that has a ritual and that Python can
   call so far, 3 names in all: 'newHandle', 'mutableValue', 'value'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,6 +138,17 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGMeshBVH:
+    """
+    Gives a new QSSGMeshBVH made by Qt's copy constructor: a C++ QSSGMeshBVH
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QSSGMeshBVH(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGMeshBVH:
+    """As '__copy__': C++ copies a QSSGMeshBVH whole."""
+    return QSSGMeshBVH(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +164,26 @@ class QSSGMeshBVH(CuteMixin, metaclass=MetaCute):
     #  QSSGMeshBVH::QSSGMeshBVH()
     self._noteCreation(QSSGMeshBVH, lambda: Rituals.call(
         'ritual_ZN11QSSGMeshBVHC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGMeshBVH) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGMeshBVH::QSSGMeshBVH(const
+    QSSGMeshBVH &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgmeshbvh.html#QSSGMeshBVH
+
+    Parameters
+    ----------
+
+    other : QSSGMeshBVH
+      Passed on as a value: Qt reads the C++ QSSGMeshBVH, which stays
+      Python's own.
+    """
+    #  QSSGMeshBVH::QSSGMeshBVH(const QSSGMeshBVH &other)
+    self._noteCreation(QSSGMeshBVH, lambda: Rituals.call(
+        'ritual_ZN11QSSGMeshBVHC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

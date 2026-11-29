@@ -917,3 +917,99 @@ bool ritual_own_ZN19QValue3DAxisPrivate15allowMinMaxSameEv(
     QValue3DAxisPrivate *self) {
   return static_cast<OwnQValue3DAxisPrivate *>(self)->OwnQValue3DAxisPrivate::allowMinMaxSame();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QValue3DAxisPrivate::m_segmentCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QValue3DAxisPrivate14m_segmentCount(
+    QValue3DAxisPrivate *self) {
+  return self->m_segmentCount;
+}
+
+//  writes the data member int QValue3DAxisPrivate::m_segmentCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QValue3DAxisPrivate14m_segmentCount(
+    QValue3DAxisPrivate *self,
+    int value) {
+  self->m_segmentCount = value;
+}
+
+//  reads the data member int QValue3DAxisPrivate::m_subSegmentCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QValue3DAxisPrivate17m_subSegmentCount(
+    QValue3DAxisPrivate *self) {
+  return self->m_subSegmentCount;
+}
+
+//  writes the data member int QValue3DAxisPrivate::m_subSegmentCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QValue3DAxisPrivate17m_subSegmentCount(
+    QValue3DAxisPrivate *self,
+    int value) {
+  self->m_subSegmentCount = value;
+}
+
+//  reads the data member QString QValue3DAxisPrivate::m_labelFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QValue3DAxisPrivate13m_labelFormat(
+    QValue3DAxisPrivate *self) {
+  return new QString(self->m_labelFormat);
+}
+
+//  writes the data member QString QValue3DAxisPrivate::m_labelFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QValue3DAxisPrivate13m_labelFormat(
+    QValue3DAxisPrivate *self,
+    const QString *value) {
+  self->m_labelFormat = *value;
+}
+
+//  reads the data member bool QValue3DAxisPrivate::m_labelsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QValue3DAxisPrivate13m_labelsDirty(
+    QValue3DAxisPrivate *self) {
+  return self->m_labelsDirty;
+}
+
+//  writes the data member bool QValue3DAxisPrivate::m_labelsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QValue3DAxisPrivate13m_labelsDirty(
+    QValue3DAxisPrivate *self,
+    bool value) {
+  self->m_labelsDirty = value;
+}
+
+//  reads the data member QValue3DAxisFormatter *
+//      QValue3DAxisPrivate::m_formatter
+extern "C" Q_DECL_EXPORT
+QValue3DAxisFormatter *ritual_get_19QValue3DAxisPrivate11m_formatter(
+    QValue3DAxisPrivate *self) {
+  return self->m_formatter;
+}
+
+//  writes the data member QValue3DAxisFormatter *
+//      QValue3DAxisPrivate::m_formatter
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QValue3DAxisPrivate11m_formatter(
+    QValue3DAxisPrivate *self,
+    QValue3DAxisFormatter *value) {
+  self->m_formatter = value;
+}
+
+//  reads the data member bool QValue3DAxisPrivate::m_reversed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QValue3DAxisPrivate10m_reversed(
+    QValue3DAxisPrivate *self) {
+  return self->m_reversed;
+}
+
+//  writes the data member bool QValue3DAxisPrivate::m_reversed
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QValue3DAxisPrivate10m_reversed(
+    QValue3DAxisPrivate *self,
+    bool value) {
+  self->m_reversed = value;
+}

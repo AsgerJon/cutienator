@@ -18,6 +18,21 @@
       "nothing", "address", "signed char"
     ],
     "ritual_take_QSvgQualityStyle": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK16QSvgQualityStyle4typeEv": ["unsigned char", "address"]
+    "ritual_own_ZNK16QSvgQualityStyle4typeEv": ["unsigned char", "address"],
+    "ritual_ZN16QSvgQualityStyleC1ERKS_": ["address", "address"],
+    "ritual_get_16QSvgQualityStyle16m_imageRendering": ["int", "address"],
+    "ritual_set_16QSvgQualityStyle16m_imageRendering": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSvgQualityStyle19m_oldImageRendering": ["int", "address"],
+    "ritual_set_16QSvgQualityStyle19m_oldImageRendering": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSvgQualityStyle19m_imageRenderingSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSvgQualityStyle19m_imageRenderingSet": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

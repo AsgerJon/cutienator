@@ -1269,3 +1269,178 @@ void ritual_own_ZN26QDeclarativeGeoMapItemBase20afterChildrenChangedEv(
     QDeclarativeGeoMapItemBase *self) {
   static_cast<OwnQDeclarativeGeoMapItemBase *>(self)->OwnQDeclarativeGeoMapItemBase::afterChildrenChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QGeoMap::ItemType
+//      QDeclarativeGeoMapItemBase::m_itemType
+extern "C" Q_DECL_EXPORT
+QGeoMap::ItemType ritual_get_26QDeclarativeGeoMapItemBase10m_itemType(
+    QDeclarativeGeoMapItemBase *self) {
+  return self->m_itemType;
+}
+
+//  writes the data member QGeoMap::ItemType
+//      QDeclarativeGeoMapItemBase::m_itemType
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemBase10m_itemType(
+    QDeclarativeGeoMapItemBase *self,
+    QGeoMap::ItemType value) {
+  self->m_itemType = value;
+}
+
+//  reads the data member QDeclarativeGeoMap *
+//      QDeclarativeGeoMapItemBase::quickMap_
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMap *ritual_get_26QDeclarativeGeoMapItemBase9quickMap_(
+    QDeclarativeGeoMapItemBase *self) {
+  return self->quickMap_;
+}
+
+//  writes the data member QDeclarativeGeoMap *
+//      QDeclarativeGeoMapItemBase::quickMap_
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemBase9quickMap_(
+    QDeclarativeGeoMapItemBase *self,
+    QDeclarativeGeoMap *value) {
+  self->quickMap_ = value;
+}
+
+//  reads the data member QSizeF QDeclarativeGeoMapItemBase::lastMapSize_
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_26QDeclarativeGeoMapItemBase12lastMapSize_(
+    QDeclarativeGeoMapItemBase *self) {
+  return &self->lastMapSize_;
+}
+
+//  writes the data member QSizeF QDeclarativeGeoMapItemBase::lastMapSize_
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemBase12lastMapSize_(
+    QDeclarativeGeoMapItemBase *self,
+    const QSizeF *value) {
+  self->lastMapSize_ = *value;
+}
+
+//  reads the data member QGeoCameraData
+//      QDeclarativeGeoMapItemBase::lastCameraData_
+extern "C" Q_DECL_EXPORT
+QGeoCameraData *ritual_get_26QDeclarativeGeoMapItemBase15lastCameraData_(
+    QDeclarativeGeoMapItemBase *self) {
+  return &self->lastCameraData_;
+}
+
+//  writes the data member QGeoCameraData
+//      QDeclarativeGeoMapItemBase::lastCameraData_
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemBase15lastCameraData_(
+    QDeclarativeGeoMapItemBase *self,
+    const QGeoCameraData *value) {
+  self->lastCameraData_ = *value;
+}
+
+//  reads the data member QDeclarativeGeoMapItemGroup *
+//      QDeclarativeGeoMapItemBase::parentGroup_
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMapItemGroup *ritual_get_26QDeclarativeGeoMapItemBase12parentGroup_(
+    QDeclarativeGeoMapItemBase *self) {
+  return self->parentGroup_;
+}
+
+//  writes the data member QDeclarativeGeoMapItemGroup *
+//      QDeclarativeGeoMapItemBase::parentGroup_
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemBase12parentGroup_(
+    QDeclarativeGeoMapItemBase *self,
+    QDeclarativeGeoMapItemGroup *value) {
+  self->parentGroup_ = value;
+}
+
+//  reads the data member bool QDeclarativeGeoMapItemBase::m_autoFadeIn
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QDeclarativeGeoMapItemBase12m_autoFadeIn(
+    QDeclarativeGeoMapItemBase *self) {
+  return self->m_autoFadeIn;
+}
+
+//  writes the data member bool QDeclarativeGeoMapItemBase::m_autoFadeIn
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemBase12m_autoFadeIn(
+    QDeclarativeGeoMapItemBase *self,
+    bool value) {
+  self->m_autoFadeIn = value;
+}
+
+//  reads the data member QLocation::ReferenceSurface
+//      QDeclarativeGeoMapItemBase::m_referenceSurface
+extern "C" Q_DECL_EXPORT
+QLocation::ReferenceSurface ritual_get_26QDeclarativeGeoMapItemBase18m_referenceSurface(
+    QDeclarativeGeoMapItemBase *self) {
+  return self->m_referenceSurface;
+}
+
+//  writes the data member QLocation::ReferenceSurface
+//      QDeclarativeGeoMapItemBase::m_referenceSurface
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemBase18m_referenceSurface(
+    QDeclarativeGeoMapItemBase *self,
+    QLocation::ReferenceSurface value) {
+  self->m_referenceSurface = value;
+}
+
+//  reads the data member int QDeclarativeGeoMapItemBase::m_lodThreshold
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QDeclarativeGeoMapItemBase14m_lodThreshold(
+    QDeclarativeGeoMapItemBase *self) {
+  return self->m_lodThreshold;
+}
+
+//  writes the data member int QDeclarativeGeoMapItemBase::m_lodThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemBase14m_lodThreshold(
+    QDeclarativeGeoMapItemBase *self,
+    int value) {
+  self->m_lodThreshold = value;
+}
+
+//  QList<QDeclarativeGeoMapItemBase *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativeGeoMapItemBase *> *ritual_list_make_QDeclarativeGeoMapItemBase_ptr() {
+  return new QList<QDeclarativeGeoMapItemBase *>();
+}
+
+//  void QList<QDeclarativeGeoMapItemBase *>::append(const
+//      QDeclarativeGeoMapItemBase * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QDeclarativeGeoMapItemBase_ptr(
+    QList<QDeclarativeGeoMapItemBase *> *self,
+    QDeclarativeGeoMapItemBase *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QDeclarativeGeoMapItemBase *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QDeclarativeGeoMapItemBase_ptr(
+    const QList<QDeclarativeGeoMapItemBase *> *self) {
+  return self->size();
+}
+
+//  const QDeclarativeGeoMapItemBase * &QList<QDeclarativeGeoMapItemBase
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMapItemBase *ritual_list_at_QDeclarativeGeoMapItemBase_ptr(
+    const QList<QDeclarativeGeoMapItemBase *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QDeclarativeGeoMapItemBase *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QDeclarativeGeoMapItemBase_ptr(
+    QList<QDeclarativeGeoMapItemBase *> *self) {
+  delete self;
+}

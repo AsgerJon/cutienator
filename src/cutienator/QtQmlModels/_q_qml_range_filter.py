@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -108,9 +111,10 @@ class QQmlRangeFilter(QQmlRoleFilter):
     What exists
     -----------
 
-    No function of Qt's QQmlRangeFilter::RangeExclusiveBoundary yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QQmlRangeFilter::RangeExclusiveBoundary yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlRangeFilter::RangeExclusiveBoundary that Python can read are
+    attributes, 1 in all: 'value'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -160,6 +164,13 @@ class QQmlRangeFilter(QQmlRoleFilter):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlRangeFilter::RangeExclusiveBoundary, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    value = Field()
 
     #  Virtual Variables
 
@@ -167,9 +178,43 @@ class QQmlRangeFilter(QQmlRoleFilter):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @value.GET
+    def _getValue(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant
+      QQmlRangeFilter::RangeExclusiveBoundary::value' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlRangeFilter::RangeExclusiveBoundary. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QVariant
+      #      QQmlRangeFilter::RangeExclusiveBoundary::value
+      address = self.uglySide.call(
+          'ritual_get_15QQmlRangeFilter22RangeExclusiveBoundary5value',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @value.SET
+    def _setValue(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant
+      QQmlRangeFilter::RangeExclusiveBoundary::value'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('value', value, QVariant)
+      #  writes the data member QVariant
+      #      QQmlRangeFilter::RangeExclusiveBoundary::value
+      self.uglySide.call(
+          'ritual_set_15QQmlRangeFilter22RangeExclusiveBoundary5value',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,9 +224,66 @@ class QQmlRangeFilter(QQmlRoleFilter):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> RangeExclusiveBoundary:
+      """
+      Gives a new QQmlRangeFilter::RangeExclusiveBoundary made by Qt's copy
+      constructor: a C++ QQmlRangeFilter::RangeExclusiveBoundary of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlRangeFilter.RangeExclusiveBoundary(self)
+
+    def __deepcopy__(self, memo: dict) -> RangeExclusiveBoundary:
+      """As '__copy__': C++ copies a QQmlRangeFilter::RangeExclusiveBoundary whole."""
+      return QQmlRangeFilter.RangeExclusiveBoundary(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlRangeFilter::RangeExclusiveBoundary::RangeExclusiveBoundary()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlrangefilter-rangeexclusiveboundary.html
+      """
+      #  QQmlRangeFilter::RangeExclusiveBoundary::RangeExclusiveBoundary()
+      self._noteCreation(
+          QQmlRangeFilter.RangeExclusiveBoundary, lambda: Rituals.call(
+              'ritual_ZN15QQmlRangeFilter22RangeExclusiveBoundaryC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlRangeFilter.RangeExclusiveBoundary,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlRangeFilter::RangeExclusiveBoundary::RangeExclusiveBoundary(const
+      QQmlRangeFilter::RangeExclusiveBoundary &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlrangefilter-rangeexclusiveboundary.html
+
+      Parameters
+      ----------
+
+      other : QQmlRangeFilter.RangeExclusiveBoundary
+        Passed on as a value: Qt reads the C++
+        QQmlRangeFilter::RangeExclusiveBoundary, which stays Python's own.
+      """
+      #  QQmlRangeFilter::RangeExclusiveBoundary::RangeExclusiveBoundary(
+      #      const QQmlRangeFilter::RangeExclusiveBoundary &other)
+      self._noteCreation(
+          QQmlRangeFilter.RangeExclusiveBoundary, lambda: Rituals.call(
+              'ritual_ZN15QQmlRangeFilter22RangeExclusiveBoundaryC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

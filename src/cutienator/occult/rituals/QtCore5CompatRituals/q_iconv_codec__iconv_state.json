@@ -9,6 +9,18 @@
     "ritual_ZN11QIconvCodec10IconvStateD1Ev": ["nothing", "address"],
     "ritual_ZN11QIconvCodec10IconvState9saveCharsEPKci": [
       "nothing", "address", "chars", "int"
+    ],
+    "ritual_get_11QIconvCodec10IconvState6buffer": ["address", "address"],
+    "ritual_set_11QIconvCodec10IconvState6buffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QIconvCodec10IconvState9bufferLen": ["int", "address"],
+    "ritual_set_11QIconvCodec10IconvState9bufferLen": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QIconvCodec10IconvState2cd": ["address", "address"],
+    "ritual_set_11QIconvCodec10IconvState2cd": [
+      "nothing", "address", "address"
     ]
   }
 }

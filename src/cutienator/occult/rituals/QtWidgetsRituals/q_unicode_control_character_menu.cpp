@@ -66,3 +66,30 @@ void ritual_ZN28QUnicodeControlCharacterMenu19menuActionTriggeredEv(
 #endif  // !defined(QT_NO_CONTEXTMENU)
 #endif  // QT_CONFIG(widgettextcontrol)
 #endif  // QT_CONFIG(widgettextcontrol)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(widgettextcontrol)
+#if QT_CONFIG(widgettextcontrol)
+#if !defined(QT_NO_CONTEXTMENU)
+
+//  reads the data member QObject * QUnicodeControlCharacterMenu::editWidget
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_28QUnicodeControlCharacterMenu10editWidget(
+    QUnicodeControlCharacterMenu *self) {
+  return self->editWidget;
+}
+
+//  writes the data member QObject * QUnicodeControlCharacterMenu::editWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QUnicodeControlCharacterMenu10editWidget(
+    QUnicodeControlCharacterMenu *self,
+    QObject *value) {
+  self->editWidget = value;
+}
+
+#endif  // !defined(QT_NO_CONTEXTMENU)
+#endif  // QT_CONFIG(widgettextcontrol)
+#endif  // QT_CONFIG(widgettextcontrol)

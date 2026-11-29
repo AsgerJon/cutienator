@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -61,6 +64,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
   'dropOnItem', 'executePendingOperations', 'createIndex', 'indexValid',
   'invalidatePersistentIndexes', 'invalidatePersistentIndex',
   'defaultRoleNames'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QAbstractItemModelPrivate that Python can read are
+  attributes, 1 in all: 'resetting'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,7 +109,10 @@ class QAbstractItemModelPrivate(QObjectPrivate):
 
     Every function of Qt's QAbstractItemModelPrivate::Change that has a
     ritual and that Python can call so far, 1 name in all: 'isValid'. It can
-    be made from Python, in 2 ways; see '__init__'.
+    be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QAbstractItemModelPrivate::Change that Python can read are attributes, 4
+    in all: 'parent', 'first', 'last', 'needsAdjust'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -156,12 +164,71 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QAbstractItemModelPrivate::Change, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    parent = Field()
+    first = Field()
+    last = Field()
+    needsAdjust = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @parent.GET
+    def _getParent(self) -> QModelIndex:
+      """
+      Reads Qt's data member 'QModelIndex
+      QAbstractItemModelPrivate::Change::parent' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QAbstractItemModelPrivate::Change. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QModelIndex
+      #      QAbstractItemModelPrivate::Change::parent
+      address = self.uglySide.call(
+          'ritual_get_25QAbstractItemModelPrivate6Change6parent',
+      )
+      from . import QModelIndex
+      return QModelIndex._cuteInside(address, self)
+
+    @first.GET
+    def _getFirst(self) -> int:
+      """
+      Reads Qt's data member 'int QAbstractItemModelPrivate::Change::first'.
+      """
+      #  reads the data member int QAbstractItemModelPrivate::Change::first
+      return self.uglySide.call(
+          'ritual_get_25QAbstractItemModelPrivate6Change5first',
+      )
+
+    @last.GET
+    def _getLast(self) -> int:
+      """
+      Reads Qt's data member 'int QAbstractItemModelPrivate::Change::last'.
+      """
+      #  reads the data member int QAbstractItemModelPrivate::Change::last
+      return self.uglySide.call(
+          'ritual_get_25QAbstractItemModelPrivate6Change4last',
+      )
+
+    @needsAdjust.GET
+    def _getNeedsAdjust(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QAbstractItemModelPrivate::Change::needsAdjust'.
+      """
+      #  reads the data member bool
+      #      QAbstractItemModelPrivate::Change::needsAdjust
+      return self.uglySide.call(
+          'ritual_get_25QAbstractItemModelPrivate6Change11needsAdjust',
+      )
 
     def isValid(self) -> bool:
       """
@@ -179,6 +246,65 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @parent.SET
+    def _setParent(self, value: QModelIndex) -> None:
+      """
+      Writes Qt's data member 'QModelIndex
+      QAbstractItemModelPrivate::Change::parent'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QModelIndex
+      if not isinstance(value, QModelIndex):
+        raise TypeException('parent', value, QModelIndex)
+      #  writes the data member QModelIndex
+      #      QAbstractItemModelPrivate::Change::parent
+      self.uglySide.call(
+          'ritual_set_25QAbstractItemModelPrivate6Change6parent',
+          self._valueOf(value),
+      )
+
+    @first.SET
+    def _setFirst(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QAbstractItemModelPrivate::Change::first'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('first', value, int)
+      #  writes the data member int QAbstractItemModelPrivate::Change::first
+      self.uglySide.call(
+          'ritual_set_25QAbstractItemModelPrivate6Change5first', value,
+      )
+
+    @last.SET
+    def _setLast(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QAbstractItemModelPrivate::Change::last'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('last', value, int)
+      #  writes the data member int QAbstractItemModelPrivate::Change::last
+      self.uglySide.call(
+          'ritual_set_25QAbstractItemModelPrivate6Change4last', value,
+      )
+
+    @needsAdjust.SET
+    def _setNeedsAdjust(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QAbstractItemModelPrivate::Change::needsAdjust'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('needsAdjust', value, bool)
+      #  writes the data member bool
+      #      QAbstractItemModelPrivate::Change::needsAdjust
+      self.uglySide.call(
+          'ritual_set_25QAbstractItemModelPrivate6Change11needsAdjust',
+          value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +312,18 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Change:
+      """
+      Gives a new QAbstractItemModelPrivate::Change made by Qt's copy
+      constructor: a C++ QAbstractItemModelPrivate::Change of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QAbstractItemModelPrivate.Change(self)
+
+    def __deepcopy__(self, memo: dict) -> Change:
+      """As '__copy__': C++ copies a QAbstractItemModelPrivate::Change whole."""
+      return QAbstractItemModelPrivate.Change(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,6 +377,32 @@ class QAbstractItemModelPrivate(QObjectPrivate):
               self._valueOf(p), f, l,
           ))
 
+    @overload(THIS)
+    def __init__(self, other: QAbstractItemModelPrivate.Change) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractItemModelPrivate::Change::Change(const
+      QAbstractItemModelPrivate::Change &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstractitemmodelprivate-change.html#Change
+
+      Parameters
+      ----------
+
+      other : QAbstractItemModelPrivate.Change
+        Passed on as a value: Qt reads the C++
+        QAbstractItemModelPrivate::Change, which stays Python's own.
+      """
+      #  QAbstractItemModelPrivate::Change::Change(const
+      #      QAbstractItemModelPrivate::Change &other)
+      self._noteCreation(
+          QAbstractItemModelPrivate.Change, lambda: Rituals.call(
+              'ritual_ZN25QAbstractItemModelPrivate6ChangeC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,7 +439,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
 
     Every function of Qt's QAbstractItemModelPrivate::Persistent that has a
     ritual and that Python can call so far, 1 name in all:
-    'insertMultiAtEnd'. It can be made from Python, in 1 way; see '__init__'.
+    'insertMultiAtEnd'. It can be made from Python, in 2 ways; see
+    '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -350,6 +515,18 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Persistent:
+      """
+      Gives a new QAbstractItemModelPrivate::Persistent made by Qt's copy
+      constructor: a C++ QAbstractItemModelPrivate::Persistent of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QAbstractItemModelPrivate.Persistent(self)
+
+    def __deepcopy__(self, memo: dict) -> Persistent:
+      """As '__copy__': C++ copies a QAbstractItemModelPrivate::Persistent whole."""
+      return QAbstractItemModelPrivate.Persistent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -368,6 +545,32 @@ class QAbstractItemModelPrivate(QObjectPrivate):
       self._noteCreation(
           QAbstractItemModelPrivate.Persistent, lambda: Rituals.call(
               'ritual_ZN25QAbstractItemModelPrivate10PersistentC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QAbstractItemModelPrivate.Persistent) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractItemModelPrivate::Persistent::Persistent(const
+      QAbstractItemModelPrivate::Persistent &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstractitemmodelprivate-persistent.html
+
+      Parameters
+      ----------
+
+      other : QAbstractItemModelPrivate.Persistent
+        Passed on as a value: Qt reads the C++
+        QAbstractItemModelPrivate::Persistent, which stays Python's own.
+      """
+      #  QAbstractItemModelPrivate::Persistent::Persistent(const
+      #      QAbstractItemModelPrivate::Persistent &other)
+      self._noteCreation(
+          QAbstractItemModelPrivate.Persistent, lambda: Rituals.call(
+              'ritual_ZN25QAbstractItemModelPrivate10PersistentC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -567,12 +770,28 @@ class QAbstractItemModelPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractItemModelPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  resetting = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @resetting.GET
+  def _getResetting(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractItemModelPrivate::resetting'.
+    """
+    #  reads the data member bool QAbstractItemModelPrivate::resetting
+    return self.uglySide.call(
+        'ritual_get_25QAbstractItemModelPrivate9resetting',
+    )
 
   @overload(int, int, int)
   def createIndex(self, row: int, column: int, id: int) -> QModelIndex:
@@ -636,6 +855,19 @@ class QAbstractItemModelPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @resetting.SET
+  def _setResetting(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractItemModelPrivate::resetting'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('resetting', value, bool)
+    #  writes the data member bool QAbstractItemModelPrivate::resetting
+    self.uglySide.call(
+        'ritual_set_25QAbstractItemModelPrivate9resetting', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

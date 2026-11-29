@@ -26,3 +26,21 @@ void ritual_ZN22QtGraphicsAnchorLayout9GraphPathD1Ev(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  QtGraphicsAnchorLayout::GraphPath::GraphPath(const
+//      QtGraphicsAnchorLayout::GraphPath &other)
+extern "C" Q_DECL_EXPORT
+QtGraphicsAnchorLayout::GraphPath *ritual_ZN22QtGraphicsAnchorLayout9GraphPathC1ERKS0_(
+    const QtGraphicsAnchorLayout::GraphPath *other) {
+  return new QtGraphicsAnchorLayout::GraphPath(*other);
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

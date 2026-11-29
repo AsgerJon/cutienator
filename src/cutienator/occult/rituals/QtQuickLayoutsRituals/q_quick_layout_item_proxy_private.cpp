@@ -395,3 +395,298 @@ bool ritual_take_QQuickLayoutItemProxyPrivate(
     void *call) {
   return static_cast<CuteQQuickLayoutItemProxyPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickItem * QQuickLayoutItemProxyPrivate::target
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_28QQuickLayoutItemProxyPrivate6target(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->target;
+}
+
+//  writes the data member QQuickItem * QQuickLayoutItemProxyPrivate::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate6target(
+    QQuickLayoutItemProxyPrivate *self,
+    QQuickItem *value) {
+  self->target = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyMinimumWidthChange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate31m_expectProxyMinimumWidthChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyMinimumWidthChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyMinimumWidthChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate31m_expectProxyMinimumWidthChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyMinimumWidthChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyMinimumHeightChange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate32m_expectProxyMinimumHeightChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyMinimumHeightChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyMinimumHeightChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate32m_expectProxyMinimumHeightChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyMinimumHeightChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyPreferredWidthChange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate33m_expectProxyPreferredWidthChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyPreferredWidthChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyPreferredWidthChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate33m_expectProxyPreferredWidthChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyPreferredWidthChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyPreferredHeightChange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate34m_expectProxyPreferredHeightChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyPreferredHeightChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyPreferredHeightChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate34m_expectProxyPreferredHeightChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyPreferredHeightChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyMaximumWidthChange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate31m_expectProxyMaximumWidthChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyMaximumWidthChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyMaximumWidthChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate31m_expectProxyMaximumWidthChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyMaximumWidthChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyMaximumHeightChange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate32m_expectProxyMaximumHeightChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyMaximumHeightChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyMaximumHeightChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate32m_expectProxyMaximumHeightChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyMaximumHeightChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyFillWidthChange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate28m_expectProxyFillWidthChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyFillWidthChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyFillWidthChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate28m_expectProxyFillWidthChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyFillWidthChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyFillHeightChange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate29m_expectProxyFillHeightChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyFillHeightChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyFillHeightChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate29m_expectProxyFillHeightChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyFillHeightChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyAlignmentChange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate28m_expectProxyAlignmentChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyAlignmentChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyAlignmentChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate28m_expectProxyAlignmentChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyAlignmentChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyHorizontalStretchFactorCha
+//      nge
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate42m_expectProxyHorizontalStretchFactorChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyHorizontalStretchFactorChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyHorizontalStretchFactorCha
+//      nge
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate42m_expectProxyHorizontalStretchFactorChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyHorizontalStretchFactorChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyVerticalStretchFactorChang
+//      e
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate40m_expectProxyVerticalStretchFactorChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyVerticalStretchFactorChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyVerticalStretchFactorChang
+//      e
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate40m_expectProxyVerticalStretchFactorChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyVerticalStretchFactorChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyMarginsChange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate26m_expectProxyMarginsChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyMarginsChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyMarginsChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate26m_expectProxyMarginsChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyMarginsChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyLeftMarginChange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate29m_expectProxyLeftMarginChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyLeftMarginChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyLeftMarginChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate29m_expectProxyLeftMarginChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyLeftMarginChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyTopMarginChange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate28m_expectProxyTopMarginChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyTopMarginChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyTopMarginChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate28m_expectProxyTopMarginChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyTopMarginChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyRightMarginChange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate30m_expectProxyRightMarginChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyRightMarginChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyRightMarginChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate30m_expectProxyRightMarginChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyRightMarginChange = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyBottomMarginChange
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_28QQuickLayoutItemProxyPrivate31m_expectProxyBottomMarginChange(
+    QQuickLayoutItemProxyPrivate *self) {
+  return self->m_expectProxyBottomMarginChange;
+}
+
+//  writes the data member unsigned int
+//      QQuickLayoutItemProxyPrivate::m_expectProxyBottomMarginChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLayoutItemProxyPrivate31m_expectProxyBottomMarginChange(
+    QQuickLayoutItemProxyPrivate *self,
+    unsigned int value) {
+  self->m_expectProxyBottomMarginChange = value;
+}

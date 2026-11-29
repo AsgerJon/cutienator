@@ -9,6 +9,8 @@
     "ritual_ZN24QSSGAssetImporterFactory6createERK7QStringRK5QListIS0_E": [
       "address", "text", "address"
     ],
-    "ritual_ZN24QSSGAssetImporterFactoryD1Ev": ["nothing", "address"]
+    "ritual_ZN24QSSGAssetImporterFactoryD1Ev": ["nothing", "address"],
+    "ritual_ZN24QSSGAssetImporterFactoryC1Ev": ["address"],
+    "ritual_ZN24QSSGAssetImporterFactoryC1ERKS_": ["address", "address"]
   }
 }

@@ -40,3 +40,23 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QQmlSA15LoggerWarningIdD1Ev(QQmlSA::LoggerWarningId *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlSA::LoggerWarningId::LoggerWarningId(const QQmlSA::LoggerWarningId
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlSA::LoggerWarningId *ritual_ZN6QQmlSA15LoggerWarningIdC1ERKS0_(
+    const QQmlSA::LoggerWarningId *other) {
+  return new QQmlSA::LoggerWarningId(*other);
+}
+
+//  reads the data member const QAnyStringView
+//      QQmlSA::LoggerWarningId::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlSA15LoggerWarningId6m_name(
+    QQmlSA::LoggerWarningId *self) {
+  return new QString(self->m_name.toString());
+}

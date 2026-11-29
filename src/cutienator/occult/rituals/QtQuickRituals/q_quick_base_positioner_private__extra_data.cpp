@@ -59,3 +59,174 @@ void ritual_ZN27QQuickBasePositionerPrivate9ExtraDataD1Ev(
 
 #endif  // QT_CONFIG(quick_positioners)
 #endif  // QT_CONFIG(quick_positioners)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_positioners)
+#if QT_CONFIG(quick_positioners)
+
+//  QQuickBasePositionerPrivate::ExtraData::ExtraData(const
+//      QQuickBasePositionerPrivate::ExtraData &other)
+extern "C" Q_DECL_EXPORT
+QQuickBasePositionerPrivate::ExtraData *ritual_ZN27QQuickBasePositionerPrivate9ExtraDataC1ERKS0_(
+    const QQuickBasePositionerPrivate::ExtraData *other) {
+  return new QQuickBasePositionerPrivate::ExtraData(*other);
+}
+
+//  reads the data member qreal
+//      QQuickBasePositionerPrivate::ExtraData::padding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QQuickBasePositionerPrivate9ExtraData7padding(
+    QQuickBasePositionerPrivate::ExtraData *self) {
+  return self->padding;
+}
+
+//  writes the data member qreal
+//      QQuickBasePositionerPrivate::ExtraData::padding
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate9ExtraData7padding(
+    QQuickBasePositionerPrivate::ExtraData *self,
+    qreal value) {
+  self->padding = value;
+}
+
+//  reads the data member qreal
+//      QQuickBasePositionerPrivate::ExtraData::topPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QQuickBasePositionerPrivate9ExtraData10topPadding(
+    QQuickBasePositionerPrivate::ExtraData *self) {
+  return self->topPadding;
+}
+
+//  writes the data member qreal
+//      QQuickBasePositionerPrivate::ExtraData::topPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate9ExtraData10topPadding(
+    QQuickBasePositionerPrivate::ExtraData *self,
+    qreal value) {
+  self->topPadding = value;
+}
+
+//  reads the data member qreal
+//      QQuickBasePositionerPrivate::ExtraData::leftPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QQuickBasePositionerPrivate9ExtraData11leftPadding(
+    QQuickBasePositionerPrivate::ExtraData *self) {
+  return self->leftPadding;
+}
+
+//  writes the data member qreal
+//      QQuickBasePositionerPrivate::ExtraData::leftPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate9ExtraData11leftPadding(
+    QQuickBasePositionerPrivate::ExtraData *self,
+    qreal value) {
+  self->leftPadding = value;
+}
+
+//  reads the data member qreal
+//      QQuickBasePositionerPrivate::ExtraData::rightPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QQuickBasePositionerPrivate9ExtraData12rightPadding(
+    QQuickBasePositionerPrivate::ExtraData *self) {
+  return self->rightPadding;
+}
+
+//  writes the data member qreal
+//      QQuickBasePositionerPrivate::ExtraData::rightPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate9ExtraData12rightPadding(
+    QQuickBasePositionerPrivate::ExtraData *self,
+    qreal value) {
+  self->rightPadding = value;
+}
+
+//  reads the data member qreal
+//      QQuickBasePositionerPrivate::ExtraData::bottomPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QQuickBasePositionerPrivate9ExtraData13bottomPadding(
+    QQuickBasePositionerPrivate::ExtraData *self) {
+  return self->bottomPadding;
+}
+
+//  writes the data member qreal
+//      QQuickBasePositionerPrivate::ExtraData::bottomPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate9ExtraData13bottomPadding(
+    QQuickBasePositionerPrivate::ExtraData *self,
+    qreal value) {
+  self->bottomPadding = value;
+}
+
+//  reads the data member bool
+//      QQuickBasePositionerPrivate::ExtraData::explicitTopPadding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickBasePositionerPrivate9ExtraData18explicitTopPadding(
+    QQuickBasePositionerPrivate::ExtraData *self) {
+  return self->explicitTopPadding;
+}
+
+//  writes the data member bool
+//      QQuickBasePositionerPrivate::ExtraData::explicitTopPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate9ExtraData18explicitTopPadding(
+    QQuickBasePositionerPrivate::ExtraData *self,
+    bool value) {
+  self->explicitTopPadding = value;
+}
+
+//  reads the data member bool
+//      QQuickBasePositionerPrivate::ExtraData::explicitLeftPadding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickBasePositionerPrivate9ExtraData19explicitLeftPadding(
+    QQuickBasePositionerPrivate::ExtraData *self) {
+  return self->explicitLeftPadding;
+}
+
+//  writes the data member bool
+//      QQuickBasePositionerPrivate::ExtraData::explicitLeftPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate9ExtraData19explicitLeftPadding(
+    QQuickBasePositionerPrivate::ExtraData *self,
+    bool value) {
+  self->explicitLeftPadding = value;
+}
+
+//  reads the data member bool
+//      QQuickBasePositionerPrivate::ExtraData::explicitRightPadding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickBasePositionerPrivate9ExtraData20explicitRightPadding(
+    QQuickBasePositionerPrivate::ExtraData *self) {
+  return self->explicitRightPadding;
+}
+
+//  writes the data member bool
+//      QQuickBasePositionerPrivate::ExtraData::explicitRightPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate9ExtraData20explicitRightPadding(
+    QQuickBasePositionerPrivate::ExtraData *self,
+    bool value) {
+  self->explicitRightPadding = value;
+}
+
+//  reads the data member bool
+//      QQuickBasePositionerPrivate::ExtraData::explicitBottomPadding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickBasePositionerPrivate9ExtraData21explicitBottomPadding(
+    QQuickBasePositionerPrivate::ExtraData *self) {
+  return self->explicitBottomPadding;
+}
+
+//  writes the data member bool
+//      QQuickBasePositionerPrivate::ExtraData::explicitBottomPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickBasePositionerPrivate9ExtraData21explicitBottomPadding(
+    QQuickBasePositionerPrivate::ExtraData *self,
+    bool value) {
+  self->explicitBottomPadding = value;
+}
+
+#endif  // QT_CONFIG(quick_positioners)
+#endif  // QT_CONFIG(quick_positioners)

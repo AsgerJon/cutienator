@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class BreakLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   Every function of Qt's qdesigner_internal::BreakLayoutCommand that has a
   ritual and that Python can call so far, 6 names in all: 'widgets', 'init',
   'redo', 'undo', 'layoutProperties', 'propertyMask'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::BreakLayoutCommand that Python can read are attributes,
+  4 in all: 'm_widgets', 'm_layoutHelper', 'm_properties', 'm_propertyMask';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +105,81 @@ class BreakLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::BreakLayoutCommand, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_widgets = Field()
+  m_layoutHelper = Field()
+  m_properties = Field()
+  m_propertyMask = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widgets.GET
+  def _getM_widgets(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QWidgetList
+    qdesigner_internal::BreakLayoutCommand::m_widgets' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::BreakLayoutCommand. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QWidgetList
+    #      qdesigner_internal::BreakLayoutCommand::m_widgets
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18BreakLayoutCommand9m_widgets',
+    )
+    from ..QtWidgets import QWidget
+    return QList[QWidget]._cuteInside(address, self)
+
+  @m_layoutHelper.GET
+  def _getM_layoutHelper(self) -> Optional[qdesigner_internal.LayoutHelper]:
+    """
+    Reads Qt's data member 'qdesigner_internal::LayoutHelper *
+    qdesigner_internal::BreakLayoutCommand::m_layoutHelper'.
+    """
+    #  reads the data member LayoutHelper *
+    #      qdesigner_internal::BreakLayoutCommand::m_layoutHelper
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18BreakLayoutCommand14m_layoutHelpe'
+        'r',
+    )
+    return qdesigner_internal.LayoutHelper._cuteAt(address)
+
+  @m_properties.GET
+  def _getM_properties(
+      self,
+  ) -> Optional[qdesigner_internal.LayoutProperties]:
+    """
+    Reads Qt's data member 'qdesigner_internal::LayoutProperties *
+    qdesigner_internal::BreakLayoutCommand::m_properties'.
+    """
+    #  reads the data member LayoutProperties *
+    #      qdesigner_internal::BreakLayoutCommand::m_properties
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18BreakLayoutCommand12m_properties',
+    )
+    return qdesigner_internal.LayoutProperties._cuteAt(address)
+
+  @m_propertyMask.GET
+  def _getM_propertyMask(self) -> int:
+    """
+    Reads Qt's data member 'int
+    qdesigner_internal::BreakLayoutCommand::m_propertyMask'.
+    """
+    #  reads the data member int
+    #      qdesigner_internal::BreakLayoutCommand::m_propertyMask
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18BreakLayoutCommand14m_propertyMas'
+        'k',
+    )
 
   def widgets(self) -> QList[QWidget]:
     """
@@ -169,6 +243,83 @@ class BreakLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widgets.SET
+  def _setM_widgets(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QWidgetList
+    qdesigner_internal::BreakLayoutCommand::m_widgets'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException('m_widgets', value, QList[QWidget])
+    #  writes the data member QWidgetList
+    #      qdesigner_internal::BreakLayoutCommand::m_widgets
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18BreakLayoutCommand9m_widgets',
+        self._valueOf(value),
+    )
+
+  @m_layoutHelper.SET
+  def _setM_layoutHelper(
+      self,
+      value: qdesigner_internal.LayoutHelper,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::LayoutHelper *
+    qdesigner_internal::BreakLayoutCommand::m_layoutHelper'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.LayoutHelper, NoneType)):
+      raise TypeException(
+          'm_layoutHelper', value, qdesigner_internal.LayoutHelper, NoneType)
+    #  writes the data member LayoutHelper *
+    #      qdesigner_internal::BreakLayoutCommand::m_layoutHelper
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18BreakLayoutCommand14m_layoutHelpe'
+        'r',
+        self._addressOf(value),
+    )
+
+  @m_properties.SET
+  def _setM_properties(
+      self,
+      value: qdesigner_internal.LayoutProperties,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::LayoutProperties *
+    qdesigner_internal::BreakLayoutCommand::m_properties'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.LayoutProperties, NoneType)):
+      raise TypeException(
+          'm_properties', value, qdesigner_internal.LayoutProperties, NoneType)
+    #  writes the data member LayoutProperties *
+    #      qdesigner_internal::BreakLayoutCommand::m_properties
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18BreakLayoutCommand12m_properties',
+        self._addressOf(value),
+    )
+
+  @m_propertyMask.SET
+  def _setM_propertyMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    qdesigner_internal::BreakLayoutCommand::m_propertyMask'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_propertyMask', value, int)
+    #  writes the data member int
+    #      qdesigner_internal::BreakLayoutCommand::m_propertyMask
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18BreakLayoutCommand14m_propertyMas'
+        'k',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

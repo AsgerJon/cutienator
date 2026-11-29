@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,8 +48,10 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QOpcUaBinaryDataEncoding that has a ritual and that
   Python can call so far, 4 names in all: 'offset', 'setOffset',
-  'truncateBufferToOffset', 'enoughData'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'truncateBufferToOffset', 'enoughData'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QOpcUaBinaryDataEncoding
+  that Python can read are attributes, 2 in all: 'm_data', 'm_offset'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +63,7 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  7 of the 14 functions Qt declares: 7 a template.
+  7 of the 15 functions Qt declares: 7 a template.
 
   What to expect
   --------------
@@ -106,12 +111,41 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpcUaBinaryDataEncoding, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_data = Field()
+  m_offset = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.GET
+  def _getM_data(self) -> Optional[QByteArray]:
+    """
+    Reads Qt's data member 'QByteArray * QOpcUaBinaryDataEncoding::m_data'.
+    """
+    #  reads the data member QByteArray * QOpcUaBinaryDataEncoding::m_data
+    address = self.uglySide.call(
+        'ritual_get_24QOpcUaBinaryDataEncoding6m_data',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteAt(address)
+
+  @m_offset.GET
+  def _getM_offset(self) -> int:
+    """
+    Reads Qt's data member 'int QOpcUaBinaryDataEncoding::m_offset'.
+    """
+    #  reads the data member int QOpcUaBinaryDataEncoding::m_offset
+    return self.uglySide.call(
+        'ritual_get_24QOpcUaBinaryDataEncoding8m_offset',
+    )
 
   def offset(self) -> int:
     """
@@ -128,6 +162,34 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.SET
+  def _setM_data(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray * QOpcUaBinaryDataEncoding::m_data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, (QByteArray, NoneType)):
+      raise TypeException('m_data', value, QByteArray, NoneType)
+    #  writes the data member QByteArray * QOpcUaBinaryDataEncoding::m_data
+    self.uglySide.call(
+        'ritual_set_24QOpcUaBinaryDataEncoding6m_data',
+        self._addressOf(value),
+    )
+
+  @m_offset.SET
+  def _setM_offset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOpcUaBinaryDataEncoding::m_offset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_offset', value, int)
+    #  writes the data member int QOpcUaBinaryDataEncoding::m_offset
+    self.uglySide.call(
+        'ritual_set_24QOpcUaBinaryDataEncoding8m_offset', value,
+    )
 
   @overload(int)
   def setOffset(self, offset: int) -> None:
@@ -155,6 +217,18 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpcUaBinaryDataEncoding:
+    """
+    Gives a new QOpcUaBinaryDataEncoding made by Qt's copy constructor: a C++
+    QOpcUaBinaryDataEncoding of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOpcUaBinaryDataEncoding(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaBinaryDataEncoding:
+    """As '__copy__': C++ copies a QOpcUaBinaryDataEncoding whole."""
+    return QOpcUaBinaryDataEncoding(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +280,29 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaBinaryDataEncoding, lambda: Rituals.call(
         'ritual_ZN24QOpcUaBinaryDataEncodingC1ER21QOpcUaExtensionObject',
         self._addressOf(object),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpcUaBinaryDataEncoding) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpcUaBinaryDataEncoding::QOpcUaBinaryDataEncoding(const
+    QOpcUaBinaryDataEncoding &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuabinarydataencoding.html
+
+    Parameters
+    ----------
+
+    other : QOpcUaBinaryDataEncoding
+      Passed on as a value: Qt reads the C++ QOpcUaBinaryDataEncoding, which
+      stays Python's own.
+    """
+    #  QOpcUaBinaryDataEncoding::QOpcUaBinaryDataEncoding(const
+    #      QOpcUaBinaryDataEncoding &other)
+    self._noteCreation(QOpcUaBinaryDataEncoding, lambda: Rituals.call(
+        'ritual_ZN24QOpcUaBinaryDataEncodingC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

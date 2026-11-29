@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN15QSSGRenderLayer18LightProbeSettingsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN15QSSGRenderLayer18LightProbeSettingsC1Ev": ["address"],
+    "ritual_ZN15QSSGRenderLayer18LightProbeSettingsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_15QSSGRenderLayer18LightProbeSettings13probeExposure": [
+      "float", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer18LightProbeSettings13probeExposure": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer18LightProbeSettings12probeHorizon": [
+      "float", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer18LightProbeSettings12probeHorizon": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderLayer18LightProbeSettings22probeOrientationAngles": [
+      "address", "address"
+    ],
+    "ritual_set_15QSSGRenderLayer18LightProbeSettings22probeOrientationAngles": [
+      "nothing", "address", "address"
     ]
   }
 }

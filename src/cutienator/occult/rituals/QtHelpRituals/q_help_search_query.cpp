@@ -70,3 +70,50 @@ void ritual_list_drop_QHelpSearchQuery(QList<QHelpSearchQuery> *self) {
 
 #endif  // QT_DEPRECATED_SINCE(6, 7)
 #endif  // QT_CONFIG(fullqthelp)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(fullqthelp)
+#if QT_DEPRECATED_SINCE(6, 7)
+
+//  QHelpSearchQuery::QHelpSearchQuery(const QHelpSearchQuery &other)
+extern "C" Q_DECL_EXPORT
+QHelpSearchQuery *ritual_ZN16QHelpSearchQueryC1ERKS_(
+    const QHelpSearchQuery *other) {
+  return new QHelpSearchQuery(*other);
+}
+
+//  reads the data member FieldName QHelpSearchQuery::fieldName
+extern "C" Q_DECL_EXPORT
+QHelpSearchQuery::FieldName ritual_get_16QHelpSearchQuery9fieldName(
+    QHelpSearchQuery *self) {
+  return self->fieldName;
+}
+
+//  writes the data member FieldName QHelpSearchQuery::fieldName
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHelpSearchQuery9fieldName(
+    QHelpSearchQuery *self,
+    QHelpSearchQuery::FieldName value) {
+  self->fieldName = value;
+}
+
+//  reads the data member QStringList QHelpSearchQuery::wordList
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_16QHelpSearchQuery8wordList(
+    QHelpSearchQuery *self) {
+  return &self->wordList;
+}
+
+//  writes the data member QStringList QHelpSearchQuery::wordList
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHelpSearchQuery8wordList(
+    QHelpSearchQuery *self,
+    const QList<QString> *value) {
+  self->wordList = *value;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 7)
+#endif  // QT_CONFIG(fullqthelp)

@@ -2522,3 +2522,48 @@ void ritual_own_ZN15QGraphicsWidget19ungrabKeyboardEventEP6QEvent(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  QList<QGraphicsWidget *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsWidget *> *ritual_list_make_QGraphicsWidget_ptr() {
+  return new QList<QGraphicsWidget *>();
+}
+
+//  void QList<QGraphicsWidget *>::append(const QGraphicsWidget * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QGraphicsWidget_ptr(
+    QList<QGraphicsWidget *> *self,
+    QGraphicsWidget *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QGraphicsWidget *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QGraphicsWidget_ptr(
+    const QList<QGraphicsWidget *> *self) {
+  return self->size();
+}
+
+//  const QGraphicsWidget * &QList<QGraphicsWidget *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QGraphicsWidget *ritual_list_at_QGraphicsWidget_ptr(
+    const QList<QGraphicsWidget *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QGraphicsWidget *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QGraphicsWidget_ptr(QList<QGraphicsWidget *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

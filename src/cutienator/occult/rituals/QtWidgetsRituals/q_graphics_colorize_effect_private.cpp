@@ -44,3 +44,60 @@ void ritual_ZN30QGraphicsColorizeEffectPrivateD1Ev(
 
 #endif  // QT_CONFIG(graphicseffect)
 #endif  // QT_CONFIG(graphicseffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicseffect)
+#if QT_CONFIG(graphicseffect)
+
+//  reads the data member QPixmapColorizeFilter *
+//      QGraphicsColorizeEffectPrivate::filter
+extern "C" Q_DECL_EXPORT
+QPixmapColorizeFilter *ritual_get_30QGraphicsColorizeEffectPrivate6filter(
+    QGraphicsColorizeEffectPrivate *self) {
+  return self->filter;
+}
+
+//  writes the data member QPixmapColorizeFilter *
+//      QGraphicsColorizeEffectPrivate::filter
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QGraphicsColorizeEffectPrivate6filter(
+    QGraphicsColorizeEffectPrivate *self,
+    QPixmapColorizeFilter *value) {
+  self->filter = value;
+}
+
+//  reads the data member quint32 QGraphicsColorizeEffectPrivate::opaque
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_30QGraphicsColorizeEffectPrivate6opaque(
+    QGraphicsColorizeEffectPrivate *self) {
+  return self->opaque;
+}
+
+//  writes the data member quint32 QGraphicsColorizeEffectPrivate::opaque
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QGraphicsColorizeEffectPrivate6opaque(
+    QGraphicsColorizeEffectPrivate *self,
+    quint32 value) {
+  self->opaque = value;
+}
+
+//  reads the data member quint32 QGraphicsColorizeEffectPrivate::padding
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_30QGraphicsColorizeEffectPrivate7padding(
+    QGraphicsColorizeEffectPrivate *self) {
+  return self->padding;
+}
+
+//  writes the data member quint32 QGraphicsColorizeEffectPrivate::padding
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QGraphicsColorizeEffectPrivate7padding(
+    QGraphicsColorizeEffectPrivate *self,
+    quint32 value) {
+  self->padding = value;
+}
+
+#endif  // QT_CONFIG(graphicseffect)
+#endif  // QT_CONFIG(graphicseffect)

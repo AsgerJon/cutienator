@@ -29,6 +29,18 @@
     ],
     "ritual_drop_QSSGProgramGenerator__QSSGRhiShaderPipelinePtr": [
       "nothing", "address"
+    ],
+    "ritual_get_20QSSGProgramGenerator4m_vs": ["address", "address"],
+    "ritual_set_20QSSGProgramGenerator4m_vs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGProgramGenerator4m_fs": ["address", "address"],
+    "ritual_set_20QSSGProgramGenerator4m_fs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGProgramGenerator15m_enabledStages": ["int", "address"],
+    "ritual_set_20QSSGProgramGenerator15m_enabledStages": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -261,3 +261,41 @@ void ritual_drop_QV4_QObjectMethod__std_pair_QObject_int(
     std::pair<QObject *, int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  const QQmlPropertyData *QV4::QObjectMethod::resolveOverloaded(const
+//      QQmlObjectOrGadget &object, const QList<QQmlPropertyData> &methods,
+//      ExecutionEngine *engine, CallData *callArgs)
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyData *ritual_listed_ZN3QV413QObjectMethod17resolveOverloadedERK18QQmlObjectOrGadgetPK16QQmlPropertyDataiPNS_15ExecutionEngineEPNS_8CallDataE(
+    const QQmlObjectOrGadget *object,
+    const QList<QQmlPropertyData> *methods,
+    QV4::ExecutionEngine *engine,
+    QV4::CallData *callArgs) {
+  return QV4::QObjectMethod::resolveOverloaded(
+      *object,
+      methods->constData(), int(methods->size()),
+      engine,
+      callArgs);
+}
+
+//  const QQmlPropertyData *QV4::QObjectMethod::resolveOverloaded(const
+//      QList<QQmlPropertyData> &methods, void **argv, int argc, const
+//      QMetaType *types)
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyData *ritual_listed_ZN3QV413QObjectMethod17resolveOverloadedEPK16QQmlPropertyDataiPPviPK9QMetaType(
+    const QList<QQmlPropertyData> *methods,
+    void **argv,
+    int argc,
+    const QMetaType *types) {
+  return QV4::QObjectMethod::resolveOverloaded(
+      methods->constData(), int(methods->size()),
+      argv,
+      argc,
+      types);
+}

@@ -16,9 +16,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -29,10 +32,6 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QRingBuffer(CuteMixin, metaclass=MetaCute):
@@ -48,7 +47,9 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
   'nextDataBlockSize', 'readPointer', 'readPointerAtPosition', 'free',
   'truncate', 'chop', 'isEmpty', 'getChar', 'size', 'clear', 'read',
   'append', 'skip', 'canReadLine'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QRingBuffer that Python can read are
+  attributes, 3 in all: 'buffers', 'bufferSize', 'basicBlockSize'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,16 +70,20 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
     as C has it.
   - Qt's 'qint64 QRingBuffer::indexOf(char c, qint64 maxLength, qint64 pos)
     const': takes a single letter as C has it.
-  - Qt's 'qint64 QRingBuffer::read(char *data, qint64 maxLength)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QRingBuffer::read(char *data, qint64 maxLength)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
   - Qt's 'qint64 QRingBuffer::peek(char *data, qint64 maxLength, qint64 pos)
-    const': names 'char', which has no cute class yet.
+    const': takes the address of numbers Qt writes, 'char', and Python cannot
+    know how many Qt writes there.
   - Qt's 'void QRingBuffer::append(QByteArray &&qba)': takes a type Python
     has no way to hand over yet.
   - Qt's 'qint64 QRingBuffer::readLineWithoutTerminatingNull(char *data,
-    qint64 maxLength)': names 'char', which has no cute class yet.
-  - Qt's 'qint64 QRingBuffer::readLine(char *data, qint64 maxLength)': names
-    'char', which has no cute class yet.
+    qint64 maxLength)': takes the address of numbers Qt writes, 'char', and
+    Python cannot know how many Qt writes there.
+  - Qt's 'qint64 QRingBuffer::readLine(char *data, qint64 maxLength)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
 
   What has no ritual
   ------------------
@@ -119,12 +124,48 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRingBuffer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  buffers = Field()
+  bufferSize = Field()
+  basicBlockSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @buffers.GET
+  def _getBuffers(self) -> QList[QRingChunk]:
+    """
+    Reads Qt's data member 'QList<QRingChunk> QRingBuffer::buffers' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QRingBuffer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QRingChunk> QRingBuffer::buffers
+    address = self.uglySide.call('ritual_get_11QRingBuffer7buffers')
+    from . import QRingChunk
+    return QList[QRingChunk]._cuteInside(address, self)
+
+  @bufferSize.GET
+  def _getBufferSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QRingBuffer::bufferSize'.
+    """
+    #  reads the data member qint64 QRingBuffer::bufferSize
+    return self.uglySide.call('ritual_get_11QRingBuffer10bufferSize')
+
+  @basicBlockSize.GET
+  def _getBasicBlockSize(self) -> int:
+    """
+    Reads Qt's data member 'int QRingBuffer::basicBlockSize'.
+    """
+    #  reads the data member int QRingBuffer::basicBlockSize
+    return self.uglySide.call('ritual_get_11QRingBuffer14basicBlockSize')
 
   def chunkSize(self) -> int:
     """
@@ -230,6 +271,44 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @buffers.SET
+  def _setBuffers(self, value: QList[QRingChunk]) -> None:
+    """
+    Writes Qt's data member 'QList<QRingChunk> QRingBuffer::buffers'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRingChunk
+    if isinstance(value, (list, tuple)):
+      value = QList[QRingChunk](value)
+    if not isinstance(value, QList[QRingChunk]):
+      raise TypeException('buffers', value, QList[QRingChunk])
+    #  writes the data member QList<QRingChunk> QRingBuffer::buffers
+    self.uglySide.call(
+        'ritual_set_11QRingBuffer7buffers', self._valueOf(value),
+    )
+
+  @bufferSize.SET
+  def _setBufferSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QRingBuffer::bufferSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bufferSize', value, int)
+    #  writes the data member qint64 QRingBuffer::bufferSize
+    self.uglySide.call('ritual_set_11QRingBuffer10bufferSize', value)
+
+  @basicBlockSize.SET
+  def _setBasicBlockSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRingBuffer::basicBlockSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('basicBlockSize', value, int)
+    #  writes the data member int QRingBuffer::basicBlockSize
+    self.uglySide.call('ritual_set_11QRingBuffer14basicBlockSize', value)
 
   @overload(int)
   def setChunkSize(self, size: int) -> None:
@@ -382,9 +461,8 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def append(self, data: Optional[str], size: int) -> None:
+  @overload(bytes)
+  def append(self, data: bytes) -> None:
     """
     Calls Qt's 'void QRingBuffer::append(const char *data, qint64 size)'.
 
@@ -393,16 +471,12 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void QRingBuffer::append(const char *data, qint64 size)
-    self.uglySide.call(
-        'ritual_ZN11QRingBuffer6appendEPKcx', self._bytesOf(data), size,
-    )
+    self.uglySide.call('ritual_ZN11QRingBuffer6appendEPKcx', data, len(data))
 
   @overload(QByteArray)
   def append(self, qba: QByteArray) -> None:
@@ -457,12 +531,14 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
   def peek(*__, **_) -> Never:
     """
     Qt's 'qint64 QRingBuffer::peek(char *data, qint64 maxLength, qint64 pos)
-    const': names 'char', which has no cute class yet.
+    const': takes the address of numbers Qt writes, 'char', and Python cannot
+    know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QRingBuffer.peek' has no cute function yet. Qt's 'qint64 "
         "QRingBuffer::peek(char *data, qint64 maxLength, qint64 pos) "
-        "const': names 'char', which has no cute class yet.")
+        "const': takes the address of numbers Qt writes, 'char', and Python "
+        "cannot know how many Qt writes there.")
 
   @staticmethod
   def putChar(*__, **_) -> Never:
@@ -477,25 +553,28 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def readLine(*__, **_) -> Never:
     """
-    Qt's 'qint64 QRingBuffer::readLine(char *data, qint64 maxLength)': names
-    'char', which has no cute class yet.
+    Qt's 'qint64 QRingBuffer::readLine(char *data, qint64 maxLength)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
     """
     raise NotImplementedError(
         "'QRingBuffer.readLine' has no cute function yet. Qt's 'qint64 "
-        "QRingBuffer::readLine(char *data, qint64 maxLength)': names "
-        "'char', which has no cute class yet.")
+        "QRingBuffer::readLine(char *data, qint64 maxLength)': takes the "
+        "address of numbers Qt writes, 'char', and Python cannot know how "
+        "many Qt writes there.")
 
   @staticmethod
   def readLineWithoutTerminatingNull(*__, **_) -> Never:
     """
     Qt's 'qint64 QRingBuffer::readLineWithoutTerminatingNull(char *data,
-    qint64 maxLength)': names 'char', which has no cute class yet.
+    qint64 maxLength)': takes the address of numbers Qt writes, 'char', and
+    Python cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QRingBuffer.readLineWithoutTerminatingNull' has no cute function "
         "yet. Qt's 'qint64 QRingBuffer::readLineWithoutTerminatingNull(char "
-        "*data, qint64 maxLength)': names 'char', which has no cute class "
-        "yet.")
+        "*data, qint64 maxLength)': takes the address of numbers Qt writes, "
+        "'char', and Python cannot know how many Qt writes there.")
 
   @staticmethod
   def reserve(*__, **_) -> Never:

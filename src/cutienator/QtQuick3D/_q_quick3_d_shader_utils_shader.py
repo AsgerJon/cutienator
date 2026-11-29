@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QQuick3DShaderUtilsShader(QQuick3DObject):
   Every function of Qt's QQuick3DShaderUtilsShader that has a ritual and that
   Python can call so far, 4 names in all: 'metaObject', 'tr',
   'shaderChanged', 'stageChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuick3DShaderUtilsShader that Python
+  can read are attributes, 2 in all: 'shader', 'stage'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,12 +162,45 @@ class QQuick3DShaderUtilsShader(QQuick3DObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DShaderUtilsShader, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  shader = Field()
+  stage = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @shader.GET
+  def _getShader(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuick3DShaderUtilsShader::shader' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DShaderUtilsShader. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QUrl QQuick3DShaderUtilsShader::shader
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DShaderUtilsShader6shader',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @stage.GET
+  def _getStage(self) -> Stage:
+    """
+    Reads Qt's data member 'QQuick3DShaderUtilsShader::Stage
+    QQuick3DShaderUtilsShader::stage'.
+    """
+    #  reads the data member Stage QQuick3DShaderUtilsShader::stage
+    return QQuick3DShaderUtilsShader.Stage(self.uglySide.call(
+        'ritual_get_25QQuick3DShaderUtilsShader5stage',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -190,6 +227,35 @@ class QQuick3DShaderUtilsShader(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @shader.SET
+  def _setShader(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuick3DShaderUtilsShader::shader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('shader', value, QUrl)
+    #  writes the data member QUrl QQuick3DShaderUtilsShader::shader
+    self.uglySide.call(
+        'ritual_set_25QQuick3DShaderUtilsShader6shader',
+        self._valueOf(value),
+    )
+
+  @stage.SET
+  def _setStage(self, value: Stage) -> None:
+    """
+    Writes Qt's data member 'QQuick3DShaderUtilsShader::Stage
+    QQuick3DShaderUtilsShader::stage'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DShaderUtilsShader.Stage):
+      raise TypeException('stage', value, QQuick3DShaderUtilsShader.Stage)
+    #  writes the data member Stage QQuick3DShaderUtilsShader::stage
+    self.uglySide.call(
+        'ritual_set_25QQuick3DShaderUtilsShader5stage', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

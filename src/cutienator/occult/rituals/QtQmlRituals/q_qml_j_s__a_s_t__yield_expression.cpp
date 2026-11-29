@@ -264,3 +264,56 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST15YieldExpression18lastSourceLo
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::YieldExpression::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::YieldExpression::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST15YieldExpression10expression(
+    QQmlJS::AST::YieldExpression *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::YieldExpression::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15YieldExpression10expression(
+    QQmlJS::AST::YieldExpression *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member bool QQmlJS::AST::YieldExpression::isYieldStar
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlJS3AST15YieldExpression11isYieldStar(
+    QQmlJS::AST::YieldExpression *self) {
+  return self->isYieldStar;
+}
+
+//  writes the data member bool QQmlJS::AST::YieldExpression::isYieldStar
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15YieldExpression11isYieldStar(
+    QQmlJS::AST::YieldExpression *self,
+    bool value) {
+  self->isYieldStar = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::YieldExpression::yieldToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15YieldExpression10yieldToken(
+    QQmlJS::AST::YieldExpression *self) {
+  return &self->yieldToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::YieldExpression::yieldToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15YieldExpression10yieldToken(
+    QQmlJS::AST::YieldExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->yieldToken = *value;
+}

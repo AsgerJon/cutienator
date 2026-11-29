@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -40,8 +41,8 @@ class FunctionData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::FunctionData yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QV4::FunctionData yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,6 +105,18 @@ class FunctionData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> FunctionData:
+    """
+    Gives a new QV4::FunctionData made by Qt's copy constructor: a C++
+    QV4::FunctionData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return FunctionData(self)
+
+  def __deepcopy__(self, memo: dict) -> FunctionData:
+    """As '__copy__': C++ copies a QV4::FunctionData whole."""
+    return FunctionData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +155,26 @@ class FunctionData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN3QV412FunctionDataC1EPNS_10EngineBaseEPNS_25ExecutableCom'
         'pilationUnitE',
         self._addressOf(engine), self._addressOf(compilationUnit_),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: FunctionData) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::FunctionData::FunctionData(const
+    QV4::FunctionData &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-functiondata.html#FunctionData
+
+    Parameters
+    ----------
+
+    other : FunctionData
+      Passed on as a value: Qt reads the C++ QV4::FunctionData, which stays
+      Python's own.
+    """
+    #  QV4::FunctionData::FunctionData(const QV4::FunctionData &other)
+    self._noteCreation(FunctionData, lambda: Rituals.call(
+        'ritual_ZN3QV412FunctionDataC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

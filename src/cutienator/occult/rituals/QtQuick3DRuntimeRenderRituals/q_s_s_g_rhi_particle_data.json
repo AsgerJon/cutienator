@@ -5,6 +5,34 @@
     "xt_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QSSGRhiParticleDataD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSSGRhiParticleDataD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSSGRhiParticleDataC1Ev": ["address"],
+    "ritual_ZN19QSSGRhiParticleDataC1ERKS_": ["address", "address"],
+    "ritual_get_19QSSGRhiParticleData7texture": ["address", "address"],
+    "ritual_set_19QSSGRhiParticleData7texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiParticleData10sortedData": ["address", "address"],
+    "ritual_set_19QSSGRhiParticleData10sortedData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiParticleData11convertData": ["address", "address"],
+    "ritual_set_19QSSGRhiParticleData11convertData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiParticleData8sortData": ["address", "address"],
+    "ritual_set_19QSSGRhiParticleData8sortData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiParticleData13particleCount": ["int", "address"],
+    "ritual_set_19QSSGRhiParticleData13particleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QSSGRhiParticleData6serial": ["int", "address"],
+    "ritual_set_19QSSGRhiParticleData6serial": ["nothing", "address", "int"],
+    "ritual_get_19QSSGRhiParticleData7sorting": ["bool", "address"],
+    "ritual_set_19QSSGRhiParticleData7sorting": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -40,3 +40,117 @@ void ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResult3HitD1Ev(
     Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::RayCasting::QCollisionQueryResult::Hit::Hit(const
+//      Qt3DRender::RayCasting::QCollisionQueryResult::Hit &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::RayCasting::QCollisionQueryResult::Hit *ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResult3HitC1ERKS2_(
+    const Qt3DRender::RayCasting::QCollisionQueryResult::Hit *other) {
+  return new Qt3DRender::RayCasting::QCollisionQueryResult::Hit(*other);
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_entityId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit10m_entityId(
+    Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self) {
+  return &self->m_entityId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_entityId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit10m_entityId(
+    Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_entityId = *value;
+}
+
+//  reads the data member HitType
+//      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_type
+extern "C" Q_DECL_EXPORT
+Qt3DRender::RayCasting::QCollisionQueryResult::Hit::HitType ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit6m_type(
+    Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self) {
+  return self->m_type;
+}
+
+//  writes the data member HitType
+//      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit6m_type(
+    Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self,
+    Qt3DRender::RayCasting::QCollisionQueryResult::Hit::HitType value) {
+  self->m_type = value;
+}
+
+//  reads the data member Vector3D
+//      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_intersection
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit14m_intersection(
+    Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self) {
+  return &self->m_intersection;
+}
+
+//  writes the data member Vector3D
+//      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_intersection
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit14m_intersection(
+    Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self,
+    const QVector3D *value) {
+  self->m_intersection = *value;
+}
+
+//  reads the data member float
+//      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_distance
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit10m_distance(
+    Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self) {
+  return self->m_distance;
+}
+
+//  writes the data member float
+//      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_distance
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit10m_distance(
+    Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self,
+    float value) {
+  self->m_distance = value;
+}
+
+//  reads the data member uint
+//      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_primitiveIndex
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit16m_primitiveIndex(
+    Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self) {
+  return self->m_primitiveIndex;
+}
+
+//  writes the data member uint
+//      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_primitiveIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit16m_primitiveIndex(
+    Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self,
+    uint value) {
+  self->m_primitiveIndex = value;
+}
+
+//  reads the data member Vector3D
+//      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_uvw
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit5m_uvw(
+    Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self) {
+  return &self->m_uvw;
+}
+
+//  writes the data member Vector3D
+//      Qt3DRender::RayCasting::QCollisionQueryResult::Hit::m_uvw
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit5m_uvw(
+    Qt3DRender::RayCasting::QCollisionQueryResult::Hit *self,
+    const QVector3D *value) {
+  self->m_uvw = *value;
+}

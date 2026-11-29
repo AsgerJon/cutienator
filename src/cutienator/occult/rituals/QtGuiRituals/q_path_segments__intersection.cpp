@@ -21,3 +21,66 @@ void ritual_ZN13QPathSegments12IntersectionD1Ev(
     QPathSegments::Intersection *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPathSegments::Intersection::Intersection()
+extern "C" Q_DECL_EXPORT
+QPathSegments::Intersection *ritual_ZN13QPathSegments12IntersectionC1Ev() {
+  return new QPathSegments::Intersection();
+}
+
+//  QPathSegments::Intersection::Intersection(const
+//      QPathSegments::Intersection &other)
+extern "C" Q_DECL_EXPORT
+QPathSegments::Intersection *ritual_ZN13QPathSegments12IntersectionC1ERKS0_(
+    const QPathSegments::Intersection *other) {
+  return new QPathSegments::Intersection(*other);
+}
+
+//  reads the data member qreal QPathSegments::Intersection::t
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13QPathSegments12Intersection1t(
+    QPathSegments::Intersection *self) {
+  return self->t;
+}
+
+//  writes the data member qreal QPathSegments::Intersection::t
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPathSegments12Intersection1t(
+    QPathSegments::Intersection *self,
+    qreal value) {
+  self->t = value;
+}
+
+//  reads the data member int QPathSegments::Intersection::vertex
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QPathSegments12Intersection6vertex(
+    QPathSegments::Intersection *self) {
+  return self->vertex;
+}
+
+//  writes the data member int QPathSegments::Intersection::vertex
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPathSegments12Intersection6vertex(
+    QPathSegments::Intersection *self,
+    int value) {
+  self->vertex = value;
+}
+
+//  reads the data member int QPathSegments::Intersection::next
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QPathSegments12Intersection4next(
+    QPathSegments::Intersection *self) {
+  return self->next;
+}
+
+//  writes the data member int QPathSegments::Intersection::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPathSegments12Intersection4next(
+    QPathSegments::Intersection *self,
+    int value) {
+  self->next = value;
+}

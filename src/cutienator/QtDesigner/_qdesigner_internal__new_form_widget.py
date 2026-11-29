@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtWidgets import QWidget
 from . import QDesignerNewFormWidgetInterface, qdesigner_internal
 
@@ -64,7 +67,10 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
   'slotDeviceProfileIndexChanged', 'formPreviewPixmap', 'itemToTemplate',
   'currentTemplateI', 'templateSize', 'setTemplateSize', 'profileComboIndex',
   'currentDeviceProfile', 'showCurrentItemPixmap'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::NewFormWidget that Python can read are attributes, 4 in
+  all: 'm_core', 'm_currentItem', 'm_acceptedItem', 'm_deviceProfiles'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -228,12 +234,80 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::NewFormWidget, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_core = Field()
+  m_currentItem = Field()
+  m_acceptedItem = Field()
+  m_deviceProfiles = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_core.GET
+  def _getM_core(self) -> Optional[QDesignerFormEditorInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::NewFormWidget::m_core'.
+    """
+    #  reads the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::NewFormWidget::m_core
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal13NewFormWidget6m_core',
+    )
+    from . import QDesignerFormEditorInterface
+    return QDesignerFormEditorInterface._cuteAt(address)
+
+  @m_currentItem.GET
+  def _getM_currentItem(self) -> Optional[QTreeWidgetItem]:
+    """
+    Reads Qt's data member 'QTreeWidgetItem *
+    qdesigner_internal::NewFormWidget::m_currentItem'.
+    """
+    #  reads the data member QTreeWidgetItem *
+    #      qdesigner_internal::NewFormWidget::m_currentItem
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal13NewFormWidget13m_currentItem',
+    )
+    from ..QtWidgets import QTreeWidgetItem
+    return QTreeWidgetItem._cuteAt(address)
+
+  @m_acceptedItem.GET
+  def _getM_acceptedItem(self) -> Optional[QTreeWidgetItem]:
+    """
+    Reads Qt's data member 'QTreeWidgetItem *
+    qdesigner_internal::NewFormWidget::m_acceptedItem'.
+    """
+    #  reads the data member QTreeWidgetItem *
+    #      qdesigner_internal::NewFormWidget::m_acceptedItem
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal13NewFormWidget14m_acceptedItem',
+    )
+    from ..QtWidgets import QTreeWidgetItem
+    return QTreeWidgetItem._cuteAt(address)
+
+  @m_deviceProfiles.GET
+  def _getM_deviceProfiles(self) -> QList[qdesigner_internal.DeviceProfile]:
+    """
+    Reads Qt's data member
+    'qdesigner_internal::NewFormWidget::DeviceProfileList
+    qdesigner_internal::NewFormWidget::m_deviceProfiles' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::NewFormWidget. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member DeviceProfileList
+    #      qdesigner_internal::NewFormWidget::m_deviceProfiles
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal13NewFormWidget16m_deviceProfiles',
+    )
+    return QList[qdesigner_internal.DeviceProfile]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -501,6 +575,81 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_core.SET
+  def _setM_core(self, value: QDesignerFormEditorInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::NewFormWidget::m_core'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormEditorInterface
+    if not isinstance(value, (QDesignerFormEditorInterface, NoneType)):
+      raise TypeException(
+          'm_core', value, QDesignerFormEditorInterface, NoneType)
+    #  writes the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::NewFormWidget::m_core
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal13NewFormWidget6m_core',
+        self._addressOf(value),
+    )
+
+  @m_currentItem.SET
+  def _setM_currentItem(self, value: QTreeWidgetItem) -> None:
+    """
+    Writes Qt's data member 'QTreeWidgetItem *
+    qdesigner_internal::NewFormWidget::m_currentItem'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QTreeWidgetItem
+    if not isinstance(value, (QTreeWidgetItem, NoneType)):
+      raise TypeException('m_currentItem', value, QTreeWidgetItem, NoneType)
+    #  writes the data member QTreeWidgetItem *
+    #      qdesigner_internal::NewFormWidget::m_currentItem
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal13NewFormWidget13m_currentItem',
+        self._addressOf(value),
+    )
+
+  @m_acceptedItem.SET
+  def _setM_acceptedItem(self, value: QTreeWidgetItem) -> None:
+    """
+    Writes Qt's data member 'QTreeWidgetItem *
+    qdesigner_internal::NewFormWidget::m_acceptedItem'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QTreeWidgetItem
+    if not isinstance(value, (QTreeWidgetItem, NoneType)):
+      raise TypeException('m_acceptedItem', value, QTreeWidgetItem, NoneType)
+    #  writes the data member QTreeWidgetItem *
+    #      qdesigner_internal::NewFormWidget::m_acceptedItem
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal13NewFormWidget14m_acceptedItem',
+        self._addressOf(value),
+    )
+
+  @m_deviceProfiles.SET
+  def _setM_deviceProfiles(
+      self,
+      value: QList[qdesigner_internal.DeviceProfile],
+  ) -> None:
+    """
+    Writes Qt's data member
+    'qdesigner_internal::NewFormWidget::DeviceProfileList
+    qdesigner_internal::NewFormWidget::m_deviceProfiles'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[qdesigner_internal.DeviceProfile](value)
+    if not isinstance(value, QList[qdesigner_internal.DeviceProfile]):
+      raise TypeException(
+          'm_deviceProfiles', value, QList[qdesigner_internal.DeviceProfile])
+    #  writes the data member DeviceProfileList
+    #      qdesigner_internal::NewFormWidget::m_deviceProfiles
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal13NewFormWidget16m_deviceProfiles',
+        self._valueOf(value),
+    )
 
   @overload(bool)
   def setEmbeddedGroupBoxVisible(self, v: bool) -> None:

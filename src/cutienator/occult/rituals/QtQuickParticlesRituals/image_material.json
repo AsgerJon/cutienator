@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN13ImageMaterial5stateEv": ["address", "address"],
-    "ritual_take_ImageMaterial": ["bool", "address", "chars", "address"]
+    "ritual_take_ImageMaterial": ["bool", "address", "chars", "address"],
+    "ritual_ZN13ImageMaterialC1Ev": ["address"]
   }
 }

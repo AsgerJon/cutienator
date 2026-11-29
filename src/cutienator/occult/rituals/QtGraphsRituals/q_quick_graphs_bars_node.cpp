@@ -1025,3 +1025,135 @@ void ritual_drop_QQuickGraphsBarsNode__QQmlListProperty_QBar3DSeries(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  reads the data member bool QQuickGraphsBarsNode::m_multiSeriesUniform
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickGraphsBarsNode20m_multiSeriesUniform(
+    QQuickGraphsBarsNode *self) {
+  return self->m_multiSeriesUniform;
+}
+
+//  writes the data member bool QQuickGraphsBarsNode::m_multiSeriesUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickGraphsBarsNode20m_multiSeriesUniform(
+    QQuickGraphsBarsNode *self,
+    bool value) {
+  self->m_multiSeriesUniform = value;
+}
+
+//  reads the data member QSizeF QQuickGraphsBarsNode::m_barSpacing
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_20QQuickGraphsBarsNode12m_barSpacing(
+    QQuickGraphsBarsNode *self) {
+  return &self->m_barSpacing;
+}
+
+//  writes the data member QSizeF QQuickGraphsBarsNode::m_barSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickGraphsBarsNode12m_barSpacing(
+    QQuickGraphsBarsNode *self,
+    const QSizeF *value) {
+  self->m_barSpacing = *value;
+}
+
+//  reads the data member float QQuickGraphsBarsNode::m_barThickness
+extern "C" Q_DECL_EXPORT
+float ritual_get_20QQuickGraphsBarsNode14m_barThickness(
+    QQuickGraphsBarsNode *self) {
+  return self->m_barThickness;
+}
+
+//  writes the data member float QQuickGraphsBarsNode::m_barThickness
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickGraphsBarsNode14m_barThickness(
+    QQuickGraphsBarsNode *self,
+    float value) {
+  self->m_barThickness = value;
+}
+
+//  reads the data member bool QQuickGraphsBarsNode::m_barSpacingRelative
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickGraphsBarsNode20m_barSpacingRelative(
+    QQuickGraphsBarsNode *self) {
+  return self->m_barSpacingRelative;
+}
+
+//  writes the data member bool QQuickGraphsBarsNode::m_barSpacingRelative
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickGraphsBarsNode20m_barSpacingRelative(
+    QQuickGraphsBarsNode *self,
+    bool value) {
+  self->m_barSpacingRelative = value;
+}
+
+//  reads the data member QSizeF QQuickGraphsBarsNode::m_barSeriesMargin
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_20QQuickGraphsBarsNode17m_barSeriesMargin(
+    QQuickGraphsBarsNode *self) {
+  return &self->m_barSeriesMargin;
+}
+
+//  writes the data member QSizeF QQuickGraphsBarsNode::m_barSeriesMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickGraphsBarsNode17m_barSeriesMargin(
+    QQuickGraphsBarsNode *self,
+    const QSizeF *value) {
+  self->m_barSeriesMargin = *value;
+}
+
+//  reads the data member QBar3DSeries *
+//      QQuickGraphsBarsNode::m_primarySeries
+extern "C" Q_DECL_EXPORT
+QBar3DSeries *ritual_get_20QQuickGraphsBarsNode15m_primarySeries(
+    QQuickGraphsBarsNode *self) {
+  return self->m_primarySeries;
+}
+
+//  writes the data member QBar3DSeries *
+//      QQuickGraphsBarsNode::m_primarySeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickGraphsBarsNode15m_primarySeries(
+    QQuickGraphsBarsNode *self,
+    QBar3DSeries *value) {
+  self->m_primarySeries = value;
+}
+
+//  reads the data member QBar3DSeries *
+//      QQuickGraphsBarsNode::m_selectedSeries
+extern "C" Q_DECL_EXPORT
+QBar3DSeries *ritual_get_20QQuickGraphsBarsNode16m_selectedSeries(
+    QQuickGraphsBarsNode *self) {
+  return self->m_selectedSeries;
+}
+
+//  writes the data member QBar3DSeries *
+//      QQuickGraphsBarsNode::m_selectedSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickGraphsBarsNode16m_selectedSeries(
+    QQuickGraphsBarsNode *self,
+    QBar3DSeries *value) {
+  self->m_selectedSeries = value;
+}
+
+//  reads the data member float QQuickGraphsBarsNode::m_floorLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_20QQuickGraphsBarsNode12m_floorLevel(
+    QQuickGraphsBarsNode *self) {
+  return self->m_floorLevel;
+}
+
+//  writes the data member float QQuickGraphsBarsNode::m_floorLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickGraphsBarsNode12m_floorLevel(
+    QQuickGraphsBarsNode *self,
+    float value) {
+  self->m_floorLevel = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))

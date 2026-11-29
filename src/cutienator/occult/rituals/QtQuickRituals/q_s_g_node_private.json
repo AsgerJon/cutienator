@@ -16,6 +16,15 @@
     "ritual_ZN14QSGNodePrivate14setDescriptionEP7QSGNodeRK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN14QSGNodePrivate11descriptionEPK7QSGNode": ["text", "address"]
+    "ritual_ZN14QSGNodePrivate11descriptionEPK7QSGNode": ["text", "address"],
+    "ritual_ZN14QSGNodePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_14QSGNodePrivate5descr": ["text", "address"],
+    "ritual_set_14QSGNodePrivate5descr": ["nothing", "address", "text"],
+    "ritual_get_14QSGNodePrivate17m_mutabilityGroup": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_14QSGNodePrivate17m_mutabilityGroup": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

@@ -37,6 +37,34 @@
     "ritual_ZN12CameraHelper15setCameraPresetEN9Q3DCamera12CameraPresetE": [
       "nothing", "address", "int"
     ],
-    "ritual_take_CameraHelper": ["bool", "address", "chars", "address"]
+    "ritual_take_CameraHelper": ["bool", "address", "chars", "address"],
+    "ritual_get_12CameraHelper10m_position": ["address", "address"],
+    "ritual_set_12CameraHelper10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12CameraHelper8m_target": ["address", "address"],
+    "ritual_set_12CameraHelper8m_target": ["nothing", "address", "address"],
+    "ritual_get_12CameraHelper4m_up": ["address", "address"],
+    "ritual_set_12CameraHelper4m_up": ["nothing", "address", "address"],
+    "ritual_get_12CameraHelper18m_previousMousePos": ["address", "address"],
+    "ritual_set_12CameraHelper18m_previousMousePos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12CameraHelper11m_xRotation": ["float", "address"],
+    "ritual_set_12CameraHelper11m_xRotation": ["nothing", "address", "float"],
+    "ritual_get_12CameraHelper11m_yRotation": ["float", "address"],
+    "ritual_set_12CameraHelper11m_yRotation": ["nothing", "address", "float"],
+    "ritual_get_12CameraHelper18m_defaultXRotation": ["float", "address"],
+    "ritual_set_12CameraHelper18m_defaultXRotation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_12CameraHelper18m_defaultYRotation": ["float", "address"],
+    "ritual_set_12CameraHelper18m_defaultYRotation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_12CameraHelper15m_rotationSpeed": ["float", "address"],
+    "ritual_set_12CameraHelper15m_rotationSpeed": [
+      "nothing", "address", "float"
+    ]
   }
 }

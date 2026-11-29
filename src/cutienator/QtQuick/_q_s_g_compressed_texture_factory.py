@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QSGCompressedTextureFactory(QQuickTextureFactory):
   Every function of Qt's QSGCompressedTextureFactory that has a ritual and
   that Python can call so far, 4 names in all: 'createTexture',
   'textureByteCount', 'textureSize', 'textureData'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGCompressedTextureFactory that Python can read are attributes, 1 in all:
+  'm_textureData'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -101,12 +105,34 @@ class QSGCompressedTextureFactory(QQuickTextureFactory):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGCompressedTextureFactory, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_textureData = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_textureData.GET
+  def _getM_textureData(self) -> QTextureFileData:
+    """
+    Reads Qt's data member 'QTextureFileData
+    QSGCompressedTextureFactory::m_textureData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGCompressedTextureFactory. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTextureFileData
+    #      QSGCompressedTextureFactory::m_textureData
+    address = self.uglySide.call(
+        'ritual_get_27QSGCompressedTextureFactory13m_textureData',
+    )
+    from ..QtGui import QTextureFileData
+    return QTextureFileData._cuteInside(address, self)
 
   @overload(QQuickWindow)
   @overload(NoneType)
@@ -209,6 +235,23 @@ class QSGCompressedTextureFactory(QQuickTextureFactory):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_textureData.SET
+  def _setM_textureData(self, value: QTextureFileData) -> None:
+    """
+    Writes Qt's data member 'QTextureFileData
+    QSGCompressedTextureFactory::m_textureData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTextureFileData
+    if not isinstance(value, QTextureFileData):
+      raise TypeException('m_textureData', value, QTextureFileData)
+    #  writes the data member QTextureFileData
+    #      QSGCompressedTextureFactory::m_textureData
+    self.uglySide.call(
+        'ritual_set_27QSGCompressedTextureFactory13m_textureData',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

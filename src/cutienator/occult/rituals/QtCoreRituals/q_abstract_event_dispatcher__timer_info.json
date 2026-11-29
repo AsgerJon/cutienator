@@ -11,6 +11,40 @@
     ],
     "ritual_ZN24QAbstractEventDispatcher9TimerInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN24QAbstractEventDispatcher9TimerInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_24QAbstractEventDispatcher9TimerInfo7timerId": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractEventDispatcher9TimerInfo7timerId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractEventDispatcher9TimerInfo8interval": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractEventDispatcher9TimerInfo8interval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractEventDispatcher9TimerInfo9timerType": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractEventDispatcher9TimerInfo9timerType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QAbstractEventDispatcher__TimerInfo": ["address"],
+    "ritual_list_add_QAbstractEventDispatcher__TimerInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QAbstractEventDispatcher__TimerInfo": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QAbstractEventDispatcher__TimerInfo": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QAbstractEventDispatcher__TimerInfo": [
+      "nothing", "address"
     ]
   }
 }

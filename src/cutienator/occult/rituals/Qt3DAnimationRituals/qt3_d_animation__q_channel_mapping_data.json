@@ -7,6 +7,40 @@
   "sigils": {
     "ritual_ZN13Qt3DAnimation19QChannelMappingDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation19QChannelMappingDataC1Ev": ["address"],
+    "ritual_ZN13Qt3DAnimation19QChannelMappingDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation19QChannelMappingData11channelName": [
+      "text", "address"
+    ],
+    "ritual_set_13Qt3DAnimation19QChannelMappingData11channelName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation19QChannelMappingData8targetId": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation19QChannelMappingData8targetId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation19QChannelMappingData4type": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation19QChannelMappingData4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation19QChannelMappingData14componentCount": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation19QChannelMappingData14componentCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation19QChannelMappingData12propertyName": [
+      "chars", "address"
+    ],
+    "ritual_set_13Qt3DAnimation19QChannelMappingData12propertyName": [
+      "nothing", "address", "chars"
     ]
   }
 }

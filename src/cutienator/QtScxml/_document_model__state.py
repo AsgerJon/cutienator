@@ -15,10 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList, QStringList
 from . import DocumentModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,7 +49,10 @@ class State(DocumentModel.AbstractState, DocumentModel.StateOrTransition):
 
   Every function of Qt's DocumentModel::State that has a ritual and that
   Python can call so far, 3 names in all: 'add', 'asState', 'accept'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  DocumentModel::State that Python can read are attributes, 7 in all:
+  'initial', 'dataElements', 'children', 'doneData', 'invokes', 'type',
+  'initialTransition'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -111,6 +117,18 @@ class State(DocumentModel.AbstractState, DocumentModel.StateOrTransition):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DocumentModel::State, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  initial = Field()
+  dataElements = Field()
+  children = Field()
+  doneData = Field()
+  invokes = Field()
+  type = Field()
+  initialTransition = Field()
 
   #  Virtual Variables
 
@@ -118,9 +136,213 @@ class State(DocumentModel.AbstractState, DocumentModel.StateOrTransition):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @initial.GET
+  def _getInitial(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList DocumentModel::State::initial' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this DocumentModel::State. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList DocumentModel::State::initial
+    address = self.uglySide.call('ritual_get_13DocumentModel5State7initial')
+    return QStringList._cuteInside(address, self)
+
+  @dataElements.GET
+  def _getDataElements(self) -> QList[DocumentModel.DataElement]:
+    """
+    Reads Qt's data member 'QList<DocumentModel::DataElement *>
+    DocumentModel::State::dataElements' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    DocumentModel::State. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DataElement *>
+    #      DocumentModel::State::dataElements
+    address = self.uglySide.call(
+        'ritual_get_13DocumentModel5State12dataElements',
+    )
+    return QList[DocumentModel.DataElement]._cuteInside(address, self)
+
+  @children.GET
+  def _getChildren(self) -> QList[DocumentModel.StateOrTransition]:
+    """
+    Reads Qt's data member 'QList<DocumentModel::StateOrTransition *>
+    DocumentModel::State::children' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    DocumentModel::State. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<StateOrTransition *>
+    #      DocumentModel::State::children
+    address = self.uglySide.call('ritual_get_13DocumentModel5State8children')
+    return QList[DocumentModel.StateOrTransition]._cuteInside(address, self)
+
+  @doneData.GET
+  def _getDoneData(self) -> Optional[DocumentModel.DoneData]:
+    """
+    Reads Qt's data member 'DocumentModel::DoneData *
+    DocumentModel::State::doneData'.
+    """
+    #  reads the data member DoneData * DocumentModel::State::doneData
+    address = self.uglySide.call('ritual_get_13DocumentModel5State8doneData')
+    return DocumentModel.DoneData._cuteAt(address)
+
+  @invokes.GET
+  def _getInvokes(self) -> QList[DocumentModel.Invoke]:
+    """
+    Reads Qt's data member 'QList<DocumentModel::Invoke *>
+    DocumentModel::State::invokes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    DocumentModel::State. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Invoke *> DocumentModel::State::invokes
+    address = self.uglySide.call('ritual_get_13DocumentModel5State7invokes')
+    return QList[DocumentModel.Invoke]._cuteInside(address, self)
+
+  @type.GET
+  def _getType(self) -> Type:
+    """
+    Reads Qt's data member 'DocumentModel::State::Type
+    DocumentModel::State::type'.
+    """
+    #  reads the data member Type DocumentModel::State::type
+    return State.Type(self.uglySide.call(
+        'ritual_get_13DocumentModel5State4type',
+    ))
+
+  @initialTransition.GET
+  def _getInitialTransition(self) -> Optional[DocumentModel.Transition]:
+    """
+    Reads Qt's data member 'DocumentModel::Transition *
+    DocumentModel::State::initialTransition'.
+    """
+    #  reads the data member Transition *
+    #      DocumentModel::State::initialTransition
+    address = self.uglySide.call(
+        'ritual_get_13DocumentModel5State17initialTransition',
+    )
+    return DocumentModel.Transition._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @initial.SET
+  def _setInitial(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList DocumentModel::State::initial'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('initial', value, QStringList)
+    #  writes the data member QStringList DocumentModel::State::initial
+    self.uglySide.call(
+        'ritual_set_13DocumentModel5State7initial', self._valueOf(value),
+    )
+
+  @dataElements.SET
+  def _setDataElements(
+      self,
+      value: QList[DocumentModel.DataElement],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<DocumentModel::DataElement *>
+    DocumentModel::State::dataElements'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[DocumentModel.DataElement](value)
+    if not isinstance(value, QList[DocumentModel.DataElement]):
+      raise TypeException(
+          'dataElements', value, QList[DocumentModel.DataElement])
+    #  writes the data member QList<DataElement *>
+    #      DocumentModel::State::dataElements
+    self.uglySide.call(
+        'ritual_set_13DocumentModel5State12dataElements',
+        self._valueOf(value),
+    )
+
+  @children.SET
+  def _setChildren(
+      self,
+      value: QList[DocumentModel.StateOrTransition],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<DocumentModel::StateOrTransition *>
+    DocumentModel::State::children'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[DocumentModel.StateOrTransition](value)
+    if not isinstance(value, QList[DocumentModel.StateOrTransition]):
+      raise TypeException(
+          'children', value, QList[DocumentModel.StateOrTransition])
+    #  writes the data member QList<StateOrTransition *>
+    #      DocumentModel::State::children
+    self.uglySide.call(
+        'ritual_set_13DocumentModel5State8children', self._valueOf(value),
+    )
+
+  @doneData.SET
+  def _setDoneData(self, value: DocumentModel.DoneData) -> None:
+    """
+    Writes Qt's data member 'DocumentModel::DoneData *
+    DocumentModel::State::doneData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (DocumentModel.DoneData, NoneType)):
+      raise TypeException(
+          'doneData', value, DocumentModel.DoneData, NoneType)
+    #  writes the data member DoneData * DocumentModel::State::doneData
+    self.uglySide.call(
+        'ritual_set_13DocumentModel5State8doneData', self._addressOf(value),
+    )
+
+  @invokes.SET
+  def _setInvokes(self, value: QList[DocumentModel.Invoke]) -> None:
+    """
+    Writes Qt's data member 'QList<DocumentModel::Invoke *>
+    DocumentModel::State::invokes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[DocumentModel.Invoke](value)
+    if not isinstance(value, QList[DocumentModel.Invoke]):
+      raise TypeException('invokes', value, QList[DocumentModel.Invoke])
+    #  writes the data member QList<Invoke *> DocumentModel::State::invokes
+    self.uglySide.call(
+        'ritual_set_13DocumentModel5State7invokes', self._valueOf(value),
+    )
+
+  @type.SET
+  def _setType(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'DocumentModel::State::Type
+    DocumentModel::State::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, State.Type):
+      raise TypeException('type', value, State.Type)
+    #  writes the data member Type DocumentModel::State::type
+    self.uglySide.call('ritual_set_13DocumentModel5State4type', value.value)
+
+  @initialTransition.SET
+  def _setInitialTransition(self, value: DocumentModel.Transition) -> None:
+    """
+    Writes Qt's data member 'DocumentModel::Transition *
+    DocumentModel::State::initialTransition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (DocumentModel.Transition, NoneType)):
+      raise TypeException(
+          'initialTransition', value, DocumentModel.Transition, NoneType)
+    #  writes the data member Transition *
+    #      DocumentModel::State::initialTransition
+    self.uglySide.call(
+        'ritual_set_13DocumentModel5State17initialTransition',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

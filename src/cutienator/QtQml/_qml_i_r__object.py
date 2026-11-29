@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQmlJS, QV4, QmlIR
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,8 +55,12 @@ class Object(CuteMixin, metaclass=MetaCute):
   'appendInlineComponent', 'appendRequiredPropertyExtraData',
   'appendBinding', 'findBinding', 'unlinkBinding', 'bindingAsString',
   'namedObjectsInComponentCount', 'hasFlag', 'objectId',
-  'hasAliasAsDefaultProperty'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'hasAliasAsDefaultProperty'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QmlIR::Object that Python can read are
+  attributes, 9 in all: 'inheritedTypeNameIndex', 'idNameIndex', 'id',
+  'indexOfDefaultPropertyOrAlias', 'defaultPropertyIsAlias', 'flags',
+  'location', 'locationOfIdProperty', 'declarationsOverride'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +76,7 @@ class Object(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  16 of the 54 functions Qt declares: 16 the compiler refuses its ritual as
+  16 of the 56 functions Qt declares: 16 the compiler refuses its ritual as
   it would be written here.
 
   What to expect
@@ -164,12 +172,121 @@ class Object(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlIR::Object, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  inheritedTypeNameIndex = Field()
+  idNameIndex = Field()
+  id = Field()
+  indexOfDefaultPropertyOrAlias = Field()
+  defaultPropertyIsAlias = Field()
+  flags = Field()
+  location = Field()
+  locationOfIdProperty = Field()
+  declarationsOverride = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @inheritedTypeNameIndex.GET
+  def _getInheritedTypeNameIndex(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QmlIR::Object::inheritedTypeNameIndex'.
+    """
+    #  reads the data member quint32 QmlIR::Object::inheritedTypeNameIndex
+    return self.uglySide.call(
+        'ritual_get_5QmlIR6Object22inheritedTypeNameIndex',
+    )
+
+  @idNameIndex.GET
+  def _getIdNameIndex(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QmlIR::Object::idNameIndex'.
+    """
+    #  reads the data member quint32 QmlIR::Object::idNameIndex
+    return self.uglySide.call('ritual_get_5QmlIR6Object11idNameIndex')
+
+  @id.GET
+  def _getId(self) -> int:
+    """
+    Reads Qt's data member 'int QmlIR::Object::id'.
+    """
+    #  reads the data member int QmlIR::Object::id
+    return self.uglySide.call('ritual_get_5QmlIR6Object2id')
+
+  @indexOfDefaultPropertyOrAlias.GET
+  def _getIndexOfDefaultPropertyOrAlias(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QmlIR::Object::indexOfDefaultPropertyOrAlias'.
+    """
+    #  reads the data member int QmlIR::Object::indexOfDefaultPropertyOrAlias
+    return self.uglySide.call(
+        'ritual_get_5QmlIR6Object29indexOfDefaultPropertyOrAlias',
+    )
+
+  @defaultPropertyIsAlias.GET
+  def _getDefaultPropertyIsAlias(self) -> bool:
+    """
+    Reads Qt's data member 'bool QmlIR::Object::defaultPropertyIsAlias'.
+    """
+    #  reads the data member bool QmlIR::Object::defaultPropertyIsAlias
+    return self.uglySide.call(
+        'ritual_get_5QmlIR6Object22defaultPropertyIsAlias',
+    )
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QmlIR::Object::flags'.
+    """
+    #  reads the data member quint32 QmlIR::Object::flags
+    return self.uglySide.call('ritual_get_5QmlIR6Object5flags')
+
+  @location.GET
+  def _getLocation(self) -> QV4.CompiledData.Location:
+    """
+    Reads Qt's data member 'QV4::CompiledData::Location
+    QmlIR::Object::location' in place: what it gives stands for the member
+    itself, and a change made through it changes this QmlIR::Object. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QV4::CompiledData::Location
+    #      QmlIR::Object::location
+    address = self.uglySide.call('ritual_get_5QmlIR6Object8location')
+    return QV4.CompiledData.Location._cuteInside(address, self)
+
+  @locationOfIdProperty.GET
+  def _getLocationOfIdProperty(self) -> QV4.CompiledData.Location:
+    """
+    Reads Qt's data member 'QV4::CompiledData::Location
+    QmlIR::Object::locationOfIdProperty' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QmlIR::Object. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::CompiledData::Location
+    #      QmlIR::Object::locationOfIdProperty
+    address = self.uglySide.call(
+        'ritual_get_5QmlIR6Object20locationOfIdProperty',
+    )
+    return QV4.CompiledData.Location._cuteInside(address, self)
+
+  @declarationsOverride.GET
+  def _getDeclarationsOverride(self) -> Optional[Object]:
+    """
+    Reads Qt's data member 'QmlIR::Object *
+    QmlIR::Object::declarationsOverride'.
+    """
+    #  reads the data member Object * QmlIR::Object::declarationsOverride
+    address = self.uglySide.call(
+        'ritual_get_5QmlIR6Object20declarationsOverride',
+    )
+    return Object._cuteAt(address)
 
   def firstProperty(self) -> Optional[QmlIR.Property]:
     """
@@ -516,6 +633,130 @@ class Object(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @inheritedTypeNameIndex.SET
+  def _setInheritedTypeNameIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QmlIR::Object::inheritedTypeNameIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inheritedTypeNameIndex', value, int)
+    #  writes the data member quint32 QmlIR::Object::inheritedTypeNameIndex
+    self.uglySide.call(
+        'ritual_set_5QmlIR6Object22inheritedTypeNameIndex', value,
+    )
+
+  @idNameIndex.SET
+  def _setIdNameIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QmlIR::Object::idNameIndex'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('idNameIndex', value, int)
+    #  writes the data member quint32 QmlIR::Object::idNameIndex
+    self.uglySide.call('ritual_set_5QmlIR6Object11idNameIndex', value)
+
+  @id.SET
+  def _setId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QmlIR::Object::id'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('id', value, int)
+    #  writes the data member int QmlIR::Object::id
+    self.uglySide.call('ritual_set_5QmlIR6Object2id', value)
+
+  @indexOfDefaultPropertyOrAlias.SET
+  def _setIndexOfDefaultPropertyOrAlias(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QmlIR::Object::indexOfDefaultPropertyOrAlias'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('indexOfDefaultPropertyOrAlias', value, int)
+    #  writes the data member int
+    #      QmlIR::Object::indexOfDefaultPropertyOrAlias
+    self.uglySide.call(
+        'ritual_set_5QmlIR6Object29indexOfDefaultPropertyOrAlias', value,
+    )
+
+  @defaultPropertyIsAlias.SET
+  def _setDefaultPropertyIsAlias(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QmlIR::Object::defaultPropertyIsAlias'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('defaultPropertyIsAlias', value, bool)
+    #  writes the data member bool QmlIR::Object::defaultPropertyIsAlias
+    self.uglySide.call(
+        'ritual_set_5QmlIR6Object22defaultPropertyIsAlias', value,
+    )
+
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QmlIR::Object::flags'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member quint32 QmlIR::Object::flags
+    self.uglySide.call('ritual_set_5QmlIR6Object5flags', value)
+
+  @location.SET
+  def _setLocation(self, value: QV4.CompiledData.Location) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::Location
+    QmlIR::Object::location'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.Location):
+      raise TypeException('location', value, QV4.CompiledData.Location)
+    #  writes the data member QV4::CompiledData::Location
+    #      QmlIR::Object::location
+    self.uglySide.call(
+        'ritual_set_5QmlIR6Object8location', self._valueOf(value),
+    )
+
+  @locationOfIdProperty.SET
+  def _setLocationOfIdProperty(
+      self,
+      value: QV4.CompiledData.Location,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::Location
+    QmlIR::Object::locationOfIdProperty'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.Location):
+      raise TypeException(
+          'locationOfIdProperty', value, QV4.CompiledData.Location)
+    #  writes the data member QV4::CompiledData::Location
+    #      QmlIR::Object::locationOfIdProperty
+    self.uglySide.call(
+        'ritual_set_5QmlIR6Object20locationOfIdProperty',
+        self._valueOf(value),
+    )
+
+  @declarationsOverride.SET
+  def _setDeclarationsOverride(self, value: Object) -> None:
+    """
+    Writes Qt's data member 'QmlIR::Object *
+    QmlIR::Object::declarationsOverride'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Object, NoneType)):
+      raise TypeException('declarationsOverride', value, Object, NoneType)
+    #  writes the data member Object * QmlIR::Object::declarationsOverride
+    self.uglySide.call(
+        'ritual_set_5QmlIR6Object20declarationsOverride',
+        self._addressOf(value),
+    )
+
   @overload(WAIT['QmlIR.Alias'])
   @overload(NoneType)
   def setFirstAlias(self, alias: Optional[QmlIR.Alias]) -> None:
@@ -545,9 +786,53 @@ class Object(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Object:
+    """
+    Gives a new QmlIR::Object made by Qt's copy constructor: a C++
+    QmlIR::Object of its own, which Python owns, holding what this one holds.
+    """
+    return Object(self)
+
+  def __deepcopy__(self, memo: dict) -> Object:
+    """As '__copy__': C++ copies a QmlIR::Object whole."""
+    return Object(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QmlIR::Object::Object()', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlir-object.html#Object
+    """
+    #  QmlIR::Object::Object()
+    self._noteCreation(Object, lambda: Rituals.call(
+        'ritual_ZN5QmlIR6ObjectC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Object) -> None:
+    """
+    Notes what was given, for Qt's 'QmlIR::Object::Object(const QmlIR::Object
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlir-object.html#Object
+
+    Parameters
+    ----------
+
+    other : Object
+      Passed on as a value: Qt reads the C++ QmlIR::Object, which stays
+      Python's own.
+    """
+    #  QmlIR::Object::Object(const QmlIR::Object &other)
+    self._noteCreation(Object, lambda: Rituals.call(
+        'ritual_ZN5QmlIR6ObjectC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1209,3 +1494,16 @@ class Object(CuteMixin, metaclass=MetaCute):
         "Qt's 'void QmlIR::Object::sortAliasDependencies(const Document "
         "*doc, QList<QQmlJS::DiagnosticMessage> *errors)': names "
         "'QList<QQmlJS::DiagnosticMessage>', which has no cute class yet.")
+
+
+#  Qt's 'QList<QmlIR::Object *>': the list of QmlIR::Object, which
+#  'QList[Object]' gives. It is made here, so that there is one as soon as
+#  there can be a QmlIR::Object.
+QList.createKind(
+    Object, 'address',
+    make='ritual_list_make_QmlIR__Object_ptr',
+    add='ritual_list_add_QmlIR__Object_ptr',
+    size='ritual_list_size_QmlIR__Object_ptr',
+    at='ritual_list_at_QmlIR__Object_ptr',
+    drop='ritual_list_drop_QmlIR__Object_ptr',
+)

@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
   'brightnessSize', 'alphaSize', 'bitsPerPixel', 'alphaUsage',
   'alphaPosition', 'premultiplied', 'typeInterpretation', 'byteOrder',
   'yuvLayout', 'subEnum', 'resolveByteOrder', '__eq__', '__ne__',
-  '__rlshift__'. It can be made from Python, in 2 ways; see '__init__'.
+  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'. The
+  data members of Qt's QPixelFormat that Python can read are attributes, 1 in
+  all: 'data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +66,7 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 35 functions Qt declares: 3 not a gap.
+  3 of the 36 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -251,12 +255,26 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPixelFormat, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.GET
+  def _getData(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QPixelFormat::data'.
+    """
+    #  reads the data member quint64 QPixelFormat::data
+    return self.uglySide.call('ritual_get_12QPixelFormat4data')
 
   def colorModel(self) -> ColorModel:
     """
@@ -529,6 +547,17 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @data.SET
+  def _setData(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QPixelFormat::data'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('data', value, int)
+    #  writes the data member quint64 QPixelFormat::data
+    self.uglySide.call('ritual_set_12QPixelFormat4data', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -536,6 +565,17 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPixelFormat:
+    """
+    Gives a new QPixelFormat made by Qt's copy constructor: a C++
+    QPixelFormat of its own, which Python owns, holding what this one holds.
+    """
+    return QPixelFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QPixelFormat:
+    """As '__copy__': C++ copies a QPixelFormat whole."""
+    return QPixelFormat(self)
 
   @overload(THIS)
   def __eq__(self, fmt2: QPixelFormat) -> bool:
@@ -744,6 +784,26 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
         fifthSize, alphaSize, alphaUsage.value, alphaPosition.value,
         premultiplied.value, typeInterpretation.value, byteOrder.value,
         subEnum,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPixelFormat) -> None:
+    """
+    Notes what was given, for Qt's 'QPixelFormat::QPixelFormat(const
+    QPixelFormat &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixelformat.html#QPixelFormat
+
+    Parameters
+    ----------
+
+    other : QPixelFormat
+      Passed on as a value: Qt reads the C++ QPixelFormat, which stays
+      Python's own.
+    """
+    #  QPixelFormat::QPixelFormat(const QPixelFormat &other)
+    self._noteCreation(QPixelFormat, lambda: Rituals.call(
+        'ritual_ZN12QPixelFormatC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

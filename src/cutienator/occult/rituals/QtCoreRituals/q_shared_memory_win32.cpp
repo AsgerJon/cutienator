@@ -30,3 +30,38 @@ void ritual_ZN18QSharedMemoryWin32D1Ev(QSharedMemoryWin32 *self) {
 }
 
 #endif  // QT_CONFIG(sharedmemory)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(sharedmemory)
+
+//  QSharedMemoryWin32::QSharedMemoryWin32()
+extern "C" Q_DECL_EXPORT
+QSharedMemoryWin32 *ritual_ZN18QSharedMemoryWin32C1Ev() {
+  return new QSharedMemoryWin32();
+}
+
+//  QSharedMemoryWin32::QSharedMemoryWin32(const QSharedMemoryWin32 &other)
+extern "C" Q_DECL_EXPORT
+QSharedMemoryWin32 *ritual_ZN18QSharedMemoryWin32C1ERKS_(
+    const QSharedMemoryWin32 *other) {
+  return new QSharedMemoryWin32(*other);
+}
+
+//  reads the data member Qt::HANDLE QSharedMemoryWin32::hand
+extern "C" Q_DECL_EXPORT
+Qt::HANDLE ritual_get_18QSharedMemoryWin324hand(QSharedMemoryWin32 *self) {
+  return self->hand;
+}
+
+//  writes the data member Qt::HANDLE QSharedMemoryWin32::hand
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSharedMemoryWin324hand(
+    QSharedMemoryWin32 *self,
+    Qt::HANDLE value) {
+  self->hand = value;
+}
+
+#endif  // QT_CONFIG(sharedmemory)

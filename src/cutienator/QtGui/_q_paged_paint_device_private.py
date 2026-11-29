@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +51,10 @@ class QPagedPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QPagedPaintDevicePrivate that has a ritual and that
   Python can call so far, 6 names in all: 'setPageLayout', 'setPageSize',
   'setPageOrientation', 'setPageMargins', 'pageLayout', 'get'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPagedPaintDevicePrivate that Python can read are attributes, 3 in all:
+  'pageRanges', 'pageOrderAscending', 'printSelectionOnly'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -169,12 +174,59 @@ class QPagedPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPagedPaintDevicePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  pageRanges = Field()
+  pageOrderAscending = Field()
+  printSelectionOnly = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pageRanges.GET
+  def _getPageRanges(self) -> QPageRanges:
+    """
+    Reads Qt's data member 'QPageRanges QPagedPaintDevicePrivate::pageRanges'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QPagedPaintDevicePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPageRanges QPagedPaintDevicePrivate::pageRanges
+    address = self.uglySide.call(
+        'ritual_get_24QPagedPaintDevicePrivate10pageRanges',
+    )
+    from . import QPageRanges
+    return QPageRanges._cuteInside(address, self)
+
+  @pageOrderAscending.GET
+  def _getPageOrderAscending(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QPagedPaintDevicePrivate::pageOrderAscending'.
+    """
+    #  reads the data member bool
+    #      QPagedPaintDevicePrivate::pageOrderAscending
+    return self.uglySide.call(
+        'ritual_get_24QPagedPaintDevicePrivate18pageOrderAscending',
+    )
+
+  @printSelectionOnly.GET
+  def _getPrintSelectionOnly(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QPagedPaintDevicePrivate::printSelectionOnly'.
+    """
+    #  reads the data member bool
+    #      QPagedPaintDevicePrivate::printSelectionOnly
+    return self.uglySide.call(
+        'ritual_get_24QPagedPaintDevicePrivate18printSelectionOnly',
+    )
 
   def pageLayout(self) -> QPageLayout:
     """
@@ -198,6 +250,53 @@ class QPagedPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pageRanges.SET
+  def _setPageRanges(self, value: QPageRanges) -> None:
+    """
+    Writes Qt's data member 'QPageRanges
+    QPagedPaintDevicePrivate::pageRanges'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QPageRanges
+    if not isinstance(value, QPageRanges):
+      raise TypeException('pageRanges', value, QPageRanges)
+    #  writes the data member QPageRanges
+    #      QPagedPaintDevicePrivate::pageRanges
+    self.uglySide.call(
+        'ritual_set_24QPagedPaintDevicePrivate10pageRanges',
+        self._valueOf(value),
+    )
+
+  @pageOrderAscending.SET
+  def _setPageOrderAscending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPagedPaintDevicePrivate::pageOrderAscending'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pageOrderAscending', value, bool)
+    #  writes the data member bool
+    #      QPagedPaintDevicePrivate::pageOrderAscending
+    self.uglySide.call(
+        'ritual_set_24QPagedPaintDevicePrivate18pageOrderAscending', value,
+    )
+
+  @printSelectionOnly.SET
+  def _setPrintSelectionOnly(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPagedPaintDevicePrivate::printSelectionOnly'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('printSelectionOnly', value, bool)
+    #  writes the data member bool
+    #      QPagedPaintDevicePrivate::printSelectionOnly
+    self.uglySide.call(
+        'ritual_set_24QPagedPaintDevicePrivate18printSelectionOnly', value,
+    )
 
   @overload(QPageLayout)
   def setPageLayout(self, newPageLayout: QPageLayout) -> bool:

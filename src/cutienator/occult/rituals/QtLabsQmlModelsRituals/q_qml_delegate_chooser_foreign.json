@@ -8,6 +8,8 @@
     "ritual_ZN26QQmlDelegateChooserForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN26QQmlDelegateChooserForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN26QQmlDelegateChooserForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN26QQmlDelegateChooserForeignC1Ev": ["address"],
+    "ritual_ZN26QQmlDelegateChooserForeignC1ERKS_": ["address", "address"]
   }
 }

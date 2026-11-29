@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -39,7 +41,9 @@ class QDepthTestPrivate(Qt3DRender.QRenderStatePrivate):
 
   Every function of Qt's Qt3DRender::QDepthTestPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QDepthTestPrivate that Python can read are attributes, 1 in
+  all: 'm_depthFunction'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +87,12 @@ class QDepthTestPrivate(Qt3DRender.QRenderStatePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QDepthTestPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_depthFunction = Field()
 
   #  Virtual Variables
 
@@ -90,9 +100,41 @@ class QDepthTestPrivate(Qt3DRender.QRenderStatePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_depthFunction.GET
+  def _getM_depthFunction(self) -> Qt3DRender.QDepthTest.DepthFunction:
+    """
+    Reads Qt's data member 'Qt3DRender::QDepthTest::DepthFunction
+    Qt3DRender::QDepthTestPrivate::m_depthFunction'.
+    """
+    #  reads the data member QDepthTest::DepthFunction
+    #      Qt3DRender::QDepthTestPrivate::m_depthFunction
+    return Qt3DRender.QDepthTest.DepthFunction(self.uglySide.call(
+        'ritual_get_10Qt3DRender17QDepthTestPrivate15m_depthFunction',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_depthFunction.SET
+  def _setM_depthFunction(
+      self,
+      value: Qt3DRender.QDepthTest.DepthFunction,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QDepthTest::DepthFunction
+    Qt3DRender::QDepthTestPrivate::m_depthFunction'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QDepthTest.DepthFunction):
+      raise TypeException(
+          'm_depthFunction', value, Qt3DRender.QDepthTest.DepthFunction)
+    #  writes the data member QDepthTest::DepthFunction
+    #      Qt3DRender::QDepthTestPrivate::m_depthFunction
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17QDepthTestPrivate15m_depthFunction',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

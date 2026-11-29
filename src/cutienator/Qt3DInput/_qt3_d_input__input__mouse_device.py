@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +53,10 @@ class MouseDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
   'inputHandler', 'axisValue', 'isButtonPressed', 'resetMouseAxisState',
   'mouseState', 'previousPos', 'wasPressed', 'sensitivity',
   'updateAxesContinuously', 'syncFromFrontEnd'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::Input::MouseDevice that Python can read are attributes, 6 in
+  all: 'm_inputHandler', 'm_mouseState', 'm_previousPos', 'm_wasPressed',
+  'm_sensitivity', 'm_updateAxesContinuously'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,7 +104,11 @@ class MouseDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
     -----------
 
     No function of Qt's Qt3DInput::Input::MouseDevice::MouseState yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    Qt3DInput::Input::MouseDevice::MouseState that Python can read are
+    attributes, 7 in all: 'xAxis', 'yAxis', 'wXAxis', 'wYAxis',
+    'leftPressed', 'rightPressed', 'centerPressed'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -147,6 +157,19 @@ class MouseDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's Qt3DInput::Input::MouseDevice::MouseState,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    xAxis = Field()
+    yAxis = Field()
+    wXAxis = Field()
+    wYAxis = Field()
+    leftPressed = Field()
+    rightPressed = Field()
+    centerPressed = Field()
 
     #  Virtual Variables
 
@@ -154,9 +177,211 @@ class MouseDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @xAxis.GET
+    def _getXAxis(self) -> float:
+      """
+      Reads Qt's data member 'float
+      Qt3DInput::Input::MouseDevice::MouseState::xAxis'.
+      """
+      #  reads the data member float
+      #      Qt3DInput::Input::MouseDevice::MouseState::xAxis
+      return self.uglySide.call(
+          'ritual_get_9Qt3DInput5Input11MouseDevice10MouseState5xAxis',
+      )
+
+    @yAxis.GET
+    def _getYAxis(self) -> float:
+      """
+      Reads Qt's data member 'float
+      Qt3DInput::Input::MouseDevice::MouseState::yAxis'.
+      """
+      #  reads the data member float
+      #      Qt3DInput::Input::MouseDevice::MouseState::yAxis
+      return self.uglySide.call(
+          'ritual_get_9Qt3DInput5Input11MouseDevice10MouseState5yAxis',
+      )
+
+    @wXAxis.GET
+    def _getWXAxis(self) -> float:
+      """
+      Reads Qt's data member 'float
+      Qt3DInput::Input::MouseDevice::MouseState::wXAxis'.
+      """
+      #  reads the data member float
+      #      Qt3DInput::Input::MouseDevice::MouseState::wXAxis
+      return self.uglySide.call(
+          'ritual_get_9Qt3DInput5Input11MouseDevice10MouseState6wXAxis',
+      )
+
+    @wYAxis.GET
+    def _getWYAxis(self) -> float:
+      """
+      Reads Qt's data member 'float
+      Qt3DInput::Input::MouseDevice::MouseState::wYAxis'.
+      """
+      #  reads the data member float
+      #      Qt3DInput::Input::MouseDevice::MouseState::wYAxis
+      return self.uglySide.call(
+          'ritual_get_9Qt3DInput5Input11MouseDevice10MouseState6wYAxis',
+      )
+
+    @leftPressed.GET
+    def _getLeftPressed(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Qt3DInput::Input::MouseDevice::MouseState::leftPressed'.
+      """
+      #  reads the data member bool
+      #      Qt3DInput::Input::MouseDevice::MouseState::leftPressed
+      return self.uglySide.call(
+          'ritual_get_9Qt3DInput5Input11MouseDevice10MouseState11leftPresse'
+          'd',
+      )
+
+    @rightPressed.GET
+    def _getRightPressed(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Qt3DInput::Input::MouseDevice::MouseState::rightPressed'.
+      """
+      #  reads the data member bool
+      #      Qt3DInput::Input::MouseDevice::MouseState::rightPressed
+      return self.uglySide.call(
+          'ritual_get_9Qt3DInput5Input11MouseDevice10MouseState12rightPress'
+          'ed',
+      )
+
+    @centerPressed.GET
+    def _getCenterPressed(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Qt3DInput::Input::MouseDevice::MouseState::centerPressed'.
+      """
+      #  reads the data member bool
+      #      Qt3DInput::Input::MouseDevice::MouseState::centerPressed
+      return self.uglySide.call(
+          'ritual_get_9Qt3DInput5Input11MouseDevice10MouseState13centerPres'
+          'sed',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @xAxis.SET
+    def _setXAxis(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      Qt3DInput::Input::MouseDevice::MouseState::xAxis'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('xAxis', value, int, float)
+      #  writes the data member float
+      #      Qt3DInput::Input::MouseDevice::MouseState::xAxis
+      self.uglySide.call(
+          'ritual_set_9Qt3DInput5Input11MouseDevice10MouseState5xAxis',
+          value,
+      )
+
+    @yAxis.SET
+    def _setYAxis(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      Qt3DInput::Input::MouseDevice::MouseState::yAxis'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('yAxis', value, int, float)
+      #  writes the data member float
+      #      Qt3DInput::Input::MouseDevice::MouseState::yAxis
+      self.uglySide.call(
+          'ritual_set_9Qt3DInput5Input11MouseDevice10MouseState5yAxis',
+          value,
+      )
+
+    @wXAxis.SET
+    def _setWXAxis(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      Qt3DInput::Input::MouseDevice::MouseState::wXAxis'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('wXAxis', value, int, float)
+      #  writes the data member float
+      #      Qt3DInput::Input::MouseDevice::MouseState::wXAxis
+      self.uglySide.call(
+          'ritual_set_9Qt3DInput5Input11MouseDevice10MouseState6wXAxis',
+          value,
+      )
+
+    @wYAxis.SET
+    def _setWYAxis(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      Qt3DInput::Input::MouseDevice::MouseState::wYAxis'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('wYAxis', value, int, float)
+      #  writes the data member float
+      #      Qt3DInput::Input::MouseDevice::MouseState::wYAxis
+      self.uglySide.call(
+          'ritual_set_9Qt3DInput5Input11MouseDevice10MouseState6wYAxis',
+          value,
+      )
+
+    @leftPressed.SET
+    def _setLeftPressed(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Qt3DInput::Input::MouseDevice::MouseState::leftPressed'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('leftPressed', value, bool)
+      #  writes the data member bool
+      #      Qt3DInput::Input::MouseDevice::MouseState::leftPressed
+      self.uglySide.call(
+          'ritual_set_9Qt3DInput5Input11MouseDevice10MouseState11leftPresse'
+          'd',
+          value,
+      )
+
+    @rightPressed.SET
+    def _setRightPressed(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Qt3DInput::Input::MouseDevice::MouseState::rightPressed'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('rightPressed', value, bool)
+      #  writes the data member bool
+      #      Qt3DInput::Input::MouseDevice::MouseState::rightPressed
+      self.uglySide.call(
+          'ritual_set_9Qt3DInput5Input11MouseDevice10MouseState12rightPress'
+          'ed',
+          value,
+      )
+
+    @centerPressed.SET
+    def _setCenterPressed(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Qt3DInput::Input::MouseDevice::MouseState::centerPressed'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('centerPressed', value, bool)
+      #  writes the data member bool
+      #      Qt3DInput::Input::MouseDevice::MouseState::centerPressed
+      self.uglySide.call(
+          'ritual_set_9Qt3DInput5Input11MouseDevice10MouseState13centerPres'
+          'sed',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +390,18 @@ class MouseDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> MouseState:
+      """
+      Gives a new Qt3DInput::Input::MouseDevice::MouseState made by Qt's copy
+      constructor: a C++ Qt3DInput::Input::MouseDevice::MouseState of its
+      own, which Python owns, holding what this one holds.
+      """
+      return MouseDevice.MouseState(self)
+
+    def __deepcopy__(self, memo: dict) -> MouseState:
+      """As '__copy__': C++ copies a Qt3DInput::Input::MouseDevice::MouseState whole."""
+      return MouseDevice.MouseState(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +420,31 @@ class MouseDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
       #  Qt3DInput::Input::MouseDevice::MouseState::MouseState()
       self._noteCreation(MouseDevice.MouseState, lambda: Rituals.call(
           'ritual_ZN9Qt3DInput5Input11MouseDevice10MouseStateC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: MouseDevice.MouseState) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DInput::Input::MouseDevice::MouseState::MouseState(const
+      Qt3DInput::Input::MouseDevice::MouseState &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3dinput-input-mousedevice-mousestate.html
+
+      Parameters
+      ----------
+
+      other : MouseDevice.MouseState
+        Passed on as a value: Qt reads the C++
+        Qt3DInput::Input::MouseDevice::MouseState, which stays Python's own.
+      """
+      #  Qt3DInput::Input::MouseDevice::MouseState::MouseState(const
+      #      Qt3DInput::Input::MouseDevice::MouseState &other)
+      self._noteCreation(MouseDevice.MouseState, lambda: Rituals.call(
+          'ritual_ZN9Qt3DInput5Input11MouseDevice10MouseStateC1ERKS2_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,12 +489,104 @@ class MouseDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::MouseDevice, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_inputHandler = Field()
+  m_mouseState = Field()
+  m_previousPos = Field()
+  m_wasPressed = Field()
+  m_sensitivity = Field()
+  m_updateAxesContinuously = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inputHandler.GET
+  def _getM_inputHandler(self) -> Optional[Qt3DInput.Input.InputHandler]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::MouseDevice::m_inputHandler'.
+    """
+    #  reads the data member InputHandler *
+    #      Qt3DInput::Input::MouseDevice::m_inputHandler
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input11MouseDevice14m_inputHandler',
+    )
+    return Qt3DInput.Input.InputHandler._cuteAt(address)
+
+  @m_mouseState.GET
+  def _getM_mouseState(self) -> MouseState:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::MouseDevice::MouseState
+    Qt3DInput::Input::MouseDevice::m_mouseState' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DInput::Input::MouseDevice. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member MouseState
+    #      Qt3DInput::Input::MouseDevice::m_mouseState
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input11MouseDevice12m_mouseState',
+    )
+    return Qt3DInput.Input.MouseDevice.MouseState._cuteInside(address, self)
+
+  @m_previousPos.GET
+  def _getM_previousPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    Qt3DInput::Input::MouseDevice::m_previousPos' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DInput::Input::MouseDevice. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF
+    #      Qt3DInput::Input::MouseDevice::m_previousPos
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input11MouseDevice13m_previousPos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_wasPressed.GET
+  def _getM_wasPressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DInput::Input::MouseDevice::m_wasPressed'.
+    """
+    #  reads the data member bool Qt3DInput::Input::MouseDevice::m_wasPressed
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input11MouseDevice12m_wasPressed',
+    )
+
+  @m_sensitivity.GET
+  def _getM_sensitivity(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DInput::Input::MouseDevice::m_sensitivity'.
+    """
+    #  reads the data member float
+    #      Qt3DInput::Input::MouseDevice::m_sensitivity
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input11MouseDevice13m_sensitivity',
+    )
+
+  @m_updateAxesContinuously.GET
+  def _getM_updateAxesContinuously(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DInput::Input::MouseDevice::m_updateAxesContinuously'.
+    """
+    #  reads the data member bool
+    #      Qt3DInput::Input::MouseDevice::m_updateAxesContinuously
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input11MouseDevice24m_updateAxesContinuously',
+    )
 
   def inputHandler(self) -> Optional[Qt3DInput.Input.InputHandler]:
     """
@@ -381,6 +735,103 @@ class MouseDevice(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inputHandler.SET
+  def _setM_inputHandler(self, value: Qt3DInput.Input.InputHandler) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::MouseDevice::m_inputHandler'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.InputHandler, NoneType)):
+      raise TypeException(
+          'm_inputHandler', value, Qt3DInput.Input.InputHandler, NoneType)
+    #  writes the data member InputHandler *
+    #      Qt3DInput::Input::MouseDevice::m_inputHandler
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input11MouseDevice14m_inputHandler',
+        self._addressOf(value),
+    )
+
+  @m_mouseState.SET
+  def _setM_mouseState(self, value: MouseState) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::MouseDevice::MouseState
+    Qt3DInput::Input::MouseDevice::m_mouseState'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DInput.Input.MouseDevice.MouseState):
+      raise TypeException(
+          'm_mouseState', value, Qt3DInput.Input.MouseDevice.MouseState)
+    #  writes the data member MouseState
+    #      Qt3DInput::Input::MouseDevice::m_mouseState
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input11MouseDevice12m_mouseState',
+        self._valueOf(value),
+    )
+
+  @m_previousPos.SET
+  def _setM_previousPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    Qt3DInput::Input::MouseDevice::m_previousPos'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_previousPos', value, QPointF)
+    #  writes the data member QPointF
+    #      Qt3DInput::Input::MouseDevice::m_previousPos
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input11MouseDevice13m_previousPos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_wasPressed.SET
+  def _setM_wasPressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DInput::Input::MouseDevice::m_wasPressed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_wasPressed', value, bool)
+    #  writes the data member bool
+    #      Qt3DInput::Input::MouseDevice::m_wasPressed
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input11MouseDevice12m_wasPressed', value,
+    )
+
+  @m_sensitivity.SET
+  def _setM_sensitivity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DInput::Input::MouseDevice::m_sensitivity'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_sensitivity', value, int, float)
+    #  writes the data member float
+    #      Qt3DInput::Input::MouseDevice::m_sensitivity
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input11MouseDevice13m_sensitivity', value,
+    )
+
+  @m_updateAxesContinuously.SET
+  def _setM_updateAxesContinuously(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DInput::Input::MouseDevice::m_updateAxesContinuously'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_updateAxesContinuously', value, bool)
+    #  writes the data member bool
+    #      Qt3DInput::Input::MouseDevice::m_updateAxesContinuously
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input11MouseDevice24m_updateAxesContinuously',
+        value,
+    )
 
   @overload(WAIT['Qt3DInput.Input.InputHandler'])
   @overload(NoneType)

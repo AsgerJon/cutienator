@@ -28,6 +28,36 @@
     ],
     "ritual_own_ZN6QQmlJS3AST15UiObjectBinding7accept0EPNS0_11BaseVisitorE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15UiObjectBinding11qualifiedId": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15UiObjectBinding11qualifiedId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15UiObjectBinding19qualifiedTypeNameId": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15UiObjectBinding19qualifiedTypeNameId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15UiObjectBinding11initializer": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15UiObjectBinding11initializer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15UiObjectBinding10colonToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15UiObjectBinding10colonToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15UiObjectBinding10hasOnToken": [
+      "bool", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15UiObjectBinding10hasOnToken": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -48,6 +48,9 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'std::pair<int, int> QOpenGLVersionProfile::version() const': gives
     a type Python has no way to take yet.
+  - Qt's 'reads the data member QOpenGLVersionProfilePrivate *
+    QOpenGLVersionProfile::d': gives 'QOpenGLVersionProfilePrivate', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -209,6 +212,18 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpenGLVersionProfile:
+    """
+    Gives a new QOpenGLVersionProfile made by Qt's copy constructor: a C++
+    QOpenGLVersionProfile of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOpenGLVersionProfile(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLVersionProfile:
+    """As '__copy__': C++ copies a QOpenGLVersionProfile whole."""
+    return QOpenGLVersionProfile(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QOpenGLVersionProfile) -> bool:

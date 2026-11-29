@@ -466,3 +466,43 @@ bool ritual_take_QSGBatchRenderer_ShaderManager(
     void *call) {
   return static_cast<CuteQSGBatchRenderer_ShaderManager *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<quint32>
+//      QSGBatchRenderer::ShaderManager::srbLayoutDescSerializeWorkspace
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_16QSGBatchRenderer13ShaderManager31srbLayoutDescSerializeWorkspace(
+    QSGBatchRenderer::ShaderManager *self) {
+  return &self->srbLayoutDescSerializeWorkspace;
+}
+
+//  writes the data member QList<quint32>
+//      QSGBatchRenderer::ShaderManager::srbLayoutDescSerializeWorkspace
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer13ShaderManager31srbLayoutDescSerializeWorkspace(
+    QSGBatchRenderer::ShaderManager *self,
+    const QList<unsigned int> *value) {
+  self->srbLayoutDescSerializeWorkspace = *value;
+}
+
+//  reads the data member QSGDefaultRenderContext *
+//      QSGBatchRenderer::ShaderManager::context
+extern "C" Q_DECL_EXPORT
+QSGDefaultRenderContext *ritual_get_16QSGBatchRenderer13ShaderManager7context(
+    QSGBatchRenderer::ShaderManager *self) {
+  return self->context;
+}
+
+//  writes the data member QSGDefaultRenderContext *
+//      QSGBatchRenderer::ShaderManager::context
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer13ShaderManager7context(
+    QSGBatchRenderer::ShaderManager *self,
+    QSGDefaultRenderContext *value) {
+  self->context = value;
+}

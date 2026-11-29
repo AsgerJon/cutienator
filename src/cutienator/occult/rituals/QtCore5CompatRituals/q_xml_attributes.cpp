@@ -191,3 +191,25 @@ void ritual_ZN14QXmlAttributes6appendERK7QStringS2_S2_S2_(
     const QString *value) {
   self->append(*qName, *uri, *localPart, *value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+//  reads the data member void * QXmlAttributes::unusable
+extern "C" Q_DECL_EXPORT
+void *ritual_get_14QXmlAttributes8unusable(QXmlAttributes *self) {
+  return self->unusable;
+}
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+//  writes the data member void * QXmlAttributes::unusable
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QXmlAttributes8unusable(
+    QXmlAttributes *self,
+    void *value) {
+  self->unusable = value;
+}
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)

@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,18 +52,20 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRangeModelImplBase that has a ritual and that
-  Python can call so far, 36 names in all: 'roleNames', 'getImplementation',
-  'persistentIndexList', 'changePersistentIndex', 'beginResetModel',
-  'endResetModel', 'beginInsertColumns', 'endInsertColumns',
-  'beginRemoveColumns', 'endRemoveColumns', 'beginMoveColumns',
-  'endMoveColumns', 'beginInsertRows', 'endInsertRows', 'beginRemoveRows',
-  'endRemoveRows', 'beginMoveRows', 'endMoveRows', 'beginLayoutChange',
-  'endLayoutChange', 'autoConnectPolicy', 'compareData', 'itemModel',
-  'roleNamesForMetaObject', 'roleNamesForSimpleType', 'roleProperties',
-  'columnProperties', 'connectProperty', 'connectPropertyConst',
-  'connectProperties', 'connectPropertiesConst', 'sortRole', 'sortCollator',
-  'convertMatchValue', 'matchValue', 'dropDataOnItem'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 37 names in all: 'roleNames', 'getImplementation',
+  'persistentIndexList', 'changePersistentIndex', 'dataChanged',
+  'beginResetModel', 'endResetModel', 'beginInsertColumns',
+  'endInsertColumns', 'beginRemoveColumns', 'endRemoveColumns',
+  'beginMoveColumns', 'endMoveColumns', 'beginInsertRows', 'endInsertRows',
+  'beginRemoveRows', 'endRemoveRows', 'beginMoveRows', 'endMoveRows',
+  'beginLayoutChange', 'endLayoutChange', 'autoConnectPolicy', 'compareData',
+  'itemModel', 'roleNamesForMetaObject', 'roleNamesForSimpleType',
+  'roleProperties', 'columnProperties', 'connectProperty',
+  'connectPropertyConst', 'connectProperties', 'connectPropertiesConst',
+  'sortRole', 'sortCollator', 'convertMatchValue', 'matchValue',
+  'dropDataOnItem'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QRangeModelImplBase that Python can read are
+  attributes, 1 in all: 'm_rangeModel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +76,6 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     *QRangeModelImplBase::getImplementation(QRangeModel *model)' takes.
   - Qt's 'QModelIndex QRangeModelImplBase::createIndex(int row, int column,
     const void *ptr) const': names 'void', which has no cute class yet.
-  - Qt's 'void QRangeModelImplBase::dataChanged(const QModelIndex &from,
-    const QModelIndex &to, const QList<int> &roles)': names 'QList<int>',
-    which has no cute class yet.
   - Qt's 'const QAbstractItemModel &QRangeModelImplBase::itemModel() const':
     takes in Python what 'QAbstractItemModel
     &QRangeModelImplBase::itemModel()' takes.
@@ -102,13 +103,13 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QRangeModelImplBase that has no cute function yet,
     'adjustSupportedDragActions', 'adjustSupportedDropActions',
     'blockDataChangedDispatch', 'canDropMimeData', 'clearItemData',
-    'columnCount', 'createIndex', 'data', 'dataChanged', 'dropMimeData',
-    'flags', 'headerData', 'index', 'insertColumns', 'insertRows',
-    'interfaceVersion', 'invalidateCaches', 'itemData', 'match', 'mimeData',
-    'mimeTypes', 'moveColumns', 'moveRows', 'multiData', 'parent',
-    'removeColumns', 'removeRows', 'rowCount', 'setAutoConnectPolicy',
-    'setData', 'setHeaderData', 'setItemData', 'sibling', 'sort', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'columnCount', 'createIndex', 'data', 'dropMimeData', 'flags',
+    'headerData', 'index', 'insertColumns', 'insertRows', 'interfaceVersion',
+    'invalidateCaches', 'itemData', 'match', 'mimeData', 'mimeTypes',
+    'moveColumns', 'moveRows', 'multiData', 'parent', 'removeColumns',
+    'removeRows', 'rowCount', 'setAutoConnectPolicy', 'setData',
+    'setHeaderData', 'setItemData', 'sibling', 'sort', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QRangeModelImplBase, each a class in here as
@@ -718,12 +719,30 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRangeModelImplBase, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rangeModel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rangeModel.GET
+  def _getM_rangeModel(self) -> Optional[QRangeModel]:
+    """
+    Reads Qt's data member 'QRangeModel * QRangeModelImplBase::m_rangeModel'.
+    """
+    #  reads the data member QRangeModel * QRangeModelImplBase::m_rangeModel
+    address = self.uglySide.call(
+        'ritual_get_19QRangeModelImplBase12m_rangeModel',
+    )
+    from . import QRangeModel
+    return QRangeModel._cuteAt(address)
 
   def roleNames(self) -> QHash[int, QByteArray]:
     """
@@ -821,6 +840,22 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_rangeModel.SET
+  def _setM_rangeModel(self, value: QRangeModel) -> None:
+    """
+    Writes Qt's data member 'QRangeModel *
+    QRangeModelImplBase::m_rangeModel'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRangeModel
+    if not isinstance(value, (QRangeModel, NoneType)):
+      raise TypeException('m_rangeModel', value, QRangeModel, NoneType)
+    #  writes the data member QRangeModel * QRangeModelImplBase::m_rangeModel
+    self.uglySide.call(
+        'ritual_set_19QRangeModelImplBase12m_rangeModel',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -907,6 +942,44 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QRangeModelImplBase21changePersistentIndexERK11QModelIn'
         'dexS2_',
         self._valueOf(from_), self._valueOf(to),
+    )
+
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def dataChanged(
+      self,
+      from_: QModelIndex,
+      to: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QRangeModelImplBase::dataChanged(const QModelIndex
+    &from, const QModelIndex &to, const QList<int> &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrangemodelimplbase.html#dataChanged
+
+    Parameters
+    ----------
+
+    from_ : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    to : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QRangeModelImplBase::dataChanged(const QModelIndex &from, const
+    #      QModelIndex &to, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN19QRangeModelImplBase11dataChangedERK11QModelIndexS2_RK5Q'
+        'ListIiE',
+        self._valueOf(from_), self._valueOf(to), self._valueOf(roles),
     )
 
   def beginResetModel(self) -> None:
@@ -1456,19 +1529,6 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def dataChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QRangeModelImplBase::dataChanged(const QModelIndex &from,
-    const QModelIndex &to, const QList<int> &roles)': names 'QList<int>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRangeModelImplBase.dataChanged' has no cute function yet. Qt's "
-        "'void QRangeModelImplBase::dataChanged(const QModelIndex &from, "
-        "const QModelIndex &to, const QList<int> &roles)': names "
-        "'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def dropMimeData(*__, **_) -> Never:

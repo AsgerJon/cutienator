@@ -5,6 +5,64 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV426CompilationUnitRuntimeDataD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV426CompilationUnitRuntimeDataD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV426CompilationUnitRuntimeDataC1Ev": ["address"],
+    "ritual_ZN3QV426CompilationUnitRuntimeDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV426CompilationUnitRuntimeData14runtimeStrings": [
+      "address", "address"
+    ],
+    "ritual_set_3QV426CompilationUnitRuntimeData14runtimeStrings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV426CompilationUnitRuntimeData9constants": [
+      "address", "address"
+    ],
+    "ritual_set_3QV426CompilationUnitRuntimeData9constants": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV426CompilationUnitRuntimeData25runtimeRegularExpressions": [
+      "address", "address"
+    ],
+    "ritual_set_3QV426CompilationUnitRuntimeData25runtimeRegularExpressions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV426CompilationUnitRuntimeData14runtimeClasses": [
+      "address", "address"
+    ],
+    "ritual_set_3QV426CompilationUnitRuntimeData14runtimeClasses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV426CompilationUnitRuntimeData7imports": [
+      "address", "address"
+    ],
+    "ritual_set_3QV426CompilationUnitRuntimeData7imports": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV426CompilationUnitRuntimeData14runtimeLookups": [
+      "address", "address"
+    ],
+    "ritual_set_3QV426CompilationUnitRuntimeData14runtimeLookups": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV426CompilationUnitRuntimeData16runtimeFunctions": [
+      "address", "address"
+    ],
+    "ritual_set_3QV426CompilationUnitRuntimeData16runtimeFunctions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV426CompilationUnitRuntimeData13runtimeBlocks": [
+      "address", "address"
+    ],
+    "ritual_set_3QV426CompilationUnitRuntimeData13runtimeBlocks": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV426CompilationUnitRuntimeData15templateObjects": [
+      "address", "address"
+    ],
+    "ritual_set_3QV426CompilationUnitRuntimeData15templateObjects": [
+      "nothing", "address", "address"
+    ]
   }
 }

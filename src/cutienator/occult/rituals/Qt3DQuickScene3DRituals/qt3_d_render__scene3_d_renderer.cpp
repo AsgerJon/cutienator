@@ -626,3 +626,246 @@ bool ritual_take_Qt3DRender_Scene3DRenderer(
     void *call) {
   return static_cast<CuteQt3DRender_Scene3DRenderer *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QAspectEngine *
+//      Qt3DRender::Scene3DRenderer::m_aspectEngine
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectEngine *ritual_get_10Qt3DRender15Scene3DRenderer14m_aspectEngine(
+    Qt3DRender::Scene3DRenderer *self) {
+  return self->m_aspectEngine;
+}
+
+//  writes the data member Qt3DCore::QAspectEngine *
+//      Qt3DRender::Scene3DRenderer::m_aspectEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer14m_aspectEngine(
+    Qt3DRender::Scene3DRenderer *self,
+    Qt3DCore::QAspectEngine *value) {
+  self->m_aspectEngine = value;
+}
+
+//  reads the data member QRenderAspect *
+//      Qt3DRender::Scene3DRenderer::m_renderAspect
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderAspect *ritual_get_10Qt3DRender15Scene3DRenderer14m_renderAspect(
+    Qt3DRender::Scene3DRenderer *self) {
+  return self->m_renderAspect;
+}
+
+//  writes the data member QRenderAspect *
+//      Qt3DRender::Scene3DRenderer::m_renderAspect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer14m_renderAspect(
+    Qt3DRender::Scene3DRenderer *self,
+    Qt3DRender::QRenderAspect *value) {
+  self->m_renderAspect = value;
+}
+
+//  reads the data member Scene3DSGNode * Qt3DRender::Scene3DRenderer::m_node
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Scene3DSGNode *ritual_get_10Qt3DRender15Scene3DRenderer6m_node(
+    Qt3DRender::Scene3DRenderer *self) {
+  return self->m_node;
+}
+
+//  writes the data member Scene3DSGNode *
+//      Qt3DRender::Scene3DRenderer::m_node
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer6m_node(
+    Qt3DRender::Scene3DRenderer *self,
+    Qt3DRender::Scene3DSGNode *value) {
+  self->m_node = value;
+}
+
+//  reads the data member QQuickWindow *
+//      Qt3DRender::Scene3DRenderer::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_10Qt3DRender15Scene3DRenderer8m_window(
+    Qt3DRender::Scene3DRenderer *self) {
+  return self->m_window;
+}
+
+//  writes the data member QQuickWindow *
+//      Qt3DRender::Scene3DRenderer::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer8m_window(
+    Qt3DRender::Scene3DRenderer *self,
+    QQuickWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member QSize Qt3DRender::Scene3DRenderer::m_lastSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_10Qt3DRender15Scene3DRenderer10m_lastSize(
+    Qt3DRender::Scene3DRenderer *self) {
+  return &self->m_lastSize;
+}
+
+//  writes the data member QSize Qt3DRender::Scene3DRenderer::m_lastSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer10m_lastSize(
+    Qt3DRender::Scene3DRenderer *self,
+    const QSize *value) {
+  self->m_lastSize = *value;
+}
+
+//  reads the data member QSize
+//      Qt3DRender::Scene3DRenderer::m_boundingRectSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_10Qt3DRender15Scene3DRenderer18m_boundingRectSize(
+    Qt3DRender::Scene3DRenderer *self) {
+  return &self->m_boundingRectSize;
+}
+
+//  writes the data member QSize
+//      Qt3DRender::Scene3DRenderer::m_boundingRectSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer18m_boundingRectSize(
+    Qt3DRender::Scene3DRenderer *self,
+    const QSize *value) {
+  self->m_boundingRectSize = *value;
+}
+
+//  reads the data member bool Qt3DRender::Scene3DRenderer::m_multisample
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender15Scene3DRenderer13m_multisample(
+    Qt3DRender::Scene3DRenderer *self) {
+  return self->m_multisample;
+}
+
+//  writes the data member bool Qt3DRender::Scene3DRenderer::m_multisample
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer13m_multisample(
+    Qt3DRender::Scene3DRenderer *self,
+    bool value) {
+  self->m_multisample = value;
+}
+
+//  reads the data member bool Qt3DRender::Scene3DRenderer::m_lastMultisample
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender15Scene3DRenderer17m_lastMultisample(
+    Qt3DRender::Scene3DRenderer *self) {
+  return self->m_lastMultisample;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Scene3DRenderer::m_lastMultisample
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer17m_lastMultisample(
+    Qt3DRender::Scene3DRenderer *self,
+    bool value) {
+  self->m_lastMultisample = value;
+}
+
+//  reads the data member bool Qt3DRender::Scene3DRenderer::m_needsShutdown
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender15Scene3DRenderer15m_needsShutdown(
+    Qt3DRender::Scene3DRenderer *self) {
+  return self->m_needsShutdown;
+}
+
+//  writes the data member bool Qt3DRender::Scene3DRenderer::m_needsShutdown
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer15m_needsShutdown(
+    Qt3DRender::Scene3DRenderer *self,
+    bool value) {
+  self->m_needsShutdown = value;
+}
+
+//  reads the data member bool Qt3DRender::Scene3DRenderer::m_shouldRender
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender15Scene3DRenderer14m_shouldRender(
+    Qt3DRender::Scene3DRenderer *self) {
+  return self->m_shouldRender;
+}
+
+//  writes the data member bool Qt3DRender::Scene3DRenderer::m_shouldRender
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer14m_shouldRender(
+    Qt3DRender::Scene3DRenderer *self,
+    bool value) {
+  self->m_shouldRender = value;
+}
+
+//  reads the data member bool Qt3DRender::Scene3DRenderer::m_dirtyViews
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender15Scene3DRenderer12m_dirtyViews(
+    Qt3DRender::Scene3DRenderer *self) {
+  return self->m_dirtyViews;
+}
+
+//  writes the data member bool Qt3DRender::Scene3DRenderer::m_dirtyViews
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer12m_dirtyViews(
+    Qt3DRender::Scene3DRenderer *self,
+    bool value) {
+  self->m_dirtyViews = value;
+}
+
+//  reads the data member bool Qt3DRender::Scene3DRenderer::m_skipFrame
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender15Scene3DRenderer11m_skipFrame(
+    Qt3DRender::Scene3DRenderer *self) {
+  return self->m_skipFrame;
+}
+
+//  writes the data member bool Qt3DRender::Scene3DRenderer::m_skipFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer11m_skipFrame(
+    Qt3DRender::Scene3DRenderer *self,
+    bool value) {
+  self->m_skipFrame = value;
+}
+
+//  reads the data member Scene3DItem::CompositingMode
+//      Qt3DRender::Scene3DRenderer::m_compositingMode
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Scene3DItem::CompositingMode ritual_get_10Qt3DRender15Scene3DRenderer17m_compositingMode(
+    Qt3DRender::Scene3DRenderer *self) {
+  return self->m_compositingMode;
+}
+
+//  writes the data member Scene3DItem::CompositingMode
+//      Qt3DRender::Scene3DRenderer::m_compositingMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer17m_compositingMode(
+    Qt3DRender::Scene3DRenderer *self,
+    Qt3DRender::Scene3DItem::CompositingMode value) {
+  self->m_compositingMode = value;
+}
+
+//  reads the data member bool Qt3DRender::Scene3DRenderer::m_resetRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender15Scene3DRenderer16m_resetRequested(
+    Qt3DRender::Scene3DRenderer *self) {
+  return self->m_resetRequested;
+}
+
+//  writes the data member bool Qt3DRender::Scene3DRenderer::m_resetRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer16m_resetRequested(
+    Qt3DRender::Scene3DRenderer *self,
+    bool value) {
+  self->m_resetRequested = value;
+}
+
+//  reads the data member QuickRenderer *
+//      Qt3DRender::Scene3DRenderer::m_quickRenderer
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Scene3DRenderer::QuickRenderer *ritual_get_10Qt3DRender15Scene3DRenderer15m_quickRenderer(
+    Qt3DRender::Scene3DRenderer *self) {
+  return self->m_quickRenderer;
+}
+
+//  writes the data member QuickRenderer *
+//      Qt3DRender::Scene3DRenderer::m_quickRenderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender15Scene3DRenderer15m_quickRenderer(
+    Qt3DRender::Scene3DRenderer *self,
+    Qt3DRender::Scene3DRenderer::QuickRenderer *value) {
+  self->m_quickRenderer = value;
+}

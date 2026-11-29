@@ -21,6 +21,16 @@
     "ritual_ZN25QOpenGLProgramBinaryCache16setProgramBinaryEjjPKvj": [
       "bool", "address", "unsigned int", "unsigned int", "address",
       "unsigned int"
+    ],
+    "ritual_get_25QOpenGLProgramBinaryCache10m_cacheDir": ["text", "address"],
+    "ritual_set_25QOpenGLProgramBinaryCache10m_cacheDir": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_25QOpenGLProgramBinaryCache15m_cacheWritable": [
+      "bool", "address"
+    ],
+    "ritual_set_25QOpenGLProgramBinaryCache15m_cacheWritable": [
+      "nothing", "address", "bool"
     ]
   }
 }

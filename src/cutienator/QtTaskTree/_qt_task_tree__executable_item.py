@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -38,7 +39,7 @@ class ExecutableItem(QtTaskTree.GroupItem):
 
   Every function of Qt's QtTaskTree::ExecutableItem that has a ritual and
   that Python can call so far, 1 name in all: 'withLog'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,7 +76,7 @@ class ExecutableItem(QtTaskTree.GroupItem):
   What has no ritual
   ------------------
 
-  3 of the 15 functions Qt declares: 3 a template.
+  3 of the 16 functions Qt declares: 3 a template.
 
   What to expect
   --------------
@@ -165,6 +166,18 @@ class ExecutableItem(QtTaskTree.GroupItem):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ExecutableItem:
+    """
+    Gives a new QtTaskTree::ExecutableItem made by Qt's copy constructor: a
+    C++ QtTaskTree::ExecutableItem of its own, which Python owns, holding
+    what this one holds.
+    """
+    return ExecutableItem(self)
+
+  def __deepcopy__(self, memo: dict) -> ExecutableItem:
+    """As '__copy__': C++ copies a QtTaskTree::ExecutableItem whole."""
+    return ExecutableItem(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,6 +195,30 @@ class ExecutableItem(QtTaskTree.GroupItem):
     #  QtTaskTree::ExecutableItem::ExecutableItem()
     self._noteCreation(ExecutableItem, lambda: Rituals.call(
         'ritual_ZN10QtTaskTree14ExecutableItemC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ExecutableItem) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtTaskTree::ExecutableItem::ExecutableItem(const
+    QtTaskTree::ExecutableItem &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-executableitem.html#ExecutableItem
+
+    Parameters
+    ----------
+
+    other : ExecutableItem
+      Passed on as a value: Qt reads the C++ QtTaskTree::ExecutableItem,
+      which stays Python's own.
+    """
+    #  QtTaskTree::ExecutableItem::ExecutableItem(const
+    #      QtTaskTree::ExecutableItem &other)
+    self._noteCreation(ExecutableItem, lambda: Rituals.call(
+        'ritual_ZN10QtTaskTree14ExecutableItemC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

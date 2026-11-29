@@ -38,6 +38,30 @@
     "ritual_ZNK20QLegendMarkerPrivate6q_funcEv": ["address", "address"],
     "ritual_take_QLegendMarkerPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20QLegendMarkerPrivate6m_item": ["address", "address"],
+    "ritual_set_20QLegendMarkerPrivate6m_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QLegendMarkerPrivate8m_legend": ["address", "address"],
+    "ritual_set_20QLegendMarkerPrivate8m_legend": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QLegendMarkerPrivate13m_customLabel": ["bool", "address"],
+    "ritual_set_20QLegendMarkerPrivate13m_customLabel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QLegendMarkerPrivate13m_customBrush": ["bool", "address"],
+    "ritual_set_20QLegendMarkerPrivate13m_customBrush": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QLegendMarkerPrivate11m_customPen": ["bool", "address"],
+    "ritual_set_20QLegendMarkerPrivate11m_customPen": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QLegendMarkerPrivate5q_ptr": ["address", "address"],
+    "ritual_set_20QLegendMarkerPrivate5q_ptr": [
+      "nothing", "address", "address"
     ]
   }
 }

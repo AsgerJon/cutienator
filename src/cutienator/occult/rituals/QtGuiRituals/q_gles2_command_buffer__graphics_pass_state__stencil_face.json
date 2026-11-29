@@ -7,6 +7,36 @@
   "sigils": {
     "ritual_ZN19QGles2CommandBuffer17GraphicsPassState11StencilFaceD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QGles2CommandBuffer17GraphicsPassState11StencilFaceC1Ev": [
+      "address"
+    ],
+    "ritual_ZN19QGles2CommandBuffer17GraphicsPassState11StencilFaceC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState11StencilFace4func": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState11StencilFace4func": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState11StencilFace6failOp": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState11StencilFace6failOp": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState11StencilFace7zfailOp": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState11StencilFace7zfailOp": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState11StencilFace7zpassOp": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState11StencilFace7zpassOp": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

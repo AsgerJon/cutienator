@@ -49,3 +49,24 @@ void ritual_drop_Qt3DRender_Render_TextureManager__QList_Qt3DCore_QNodeId(
     QList<Qt3DCore::QNodeId> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::TextureManager::m_textureIdsToCleanup
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render14TextureManager21m_textureIdsToCleanup(
+    Qt3DRender::Render::TextureManager *self) {
+  return &self->m_textureIdsToCleanup;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::TextureManager::m_textureIdsToCleanup
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render14TextureManager21m_textureIdsToCleanup(
+    Qt3DRender::Render::TextureManager *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_textureIdsToCleanup = *value;
+}

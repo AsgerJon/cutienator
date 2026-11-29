@@ -6,6 +6,153 @@
   ],
   "sigils": {
     "ritual_ZN17QQuickTextPrivate9ExtraDataC1Ev": ["address"],
-    "ritual_ZN17QQuickTextPrivate9ExtraDataD1Ev": ["nothing", "address"]
+    "ritual_ZN17QQuickTextPrivate9ExtraDataD1Ev": ["nothing", "address"],
+    "ritual_ZN17QQuickTextPrivate9ExtraDataC1ERKS0_": ["address", "address"],
+    "ritual_get_17QQuickTextPrivate9ExtraData7padding": ["double", "address"],
+    "ritual_set_17QQuickTextPrivate9ExtraData7padding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData10topPadding": [
+      "double", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData10topPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData11leftPadding": [
+      "double", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData11leftPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData12rightPadding": [
+      "double", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData12rightPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData13bottomPadding": [
+      "double", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData13bottomPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData18explicitTopPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData18explicitTopPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData19explicitLeftPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData19explicitLeftPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData20explicitRightPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData20explicitRightPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData21explicitBottomPadding": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData21explicitBottomPadding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData10lineHeight": [
+      "double", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData10lineHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData3doc": ["address", "address"],
+    "ritual_set_17QQuickTextPrivate9ExtraData3doc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData12imageHandler": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData12imageHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData10activeLink": [
+      "text", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData10activeLink": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData11hoveredLink": [
+      "text", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData11hoveredLink": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData16minimumPixelSize": [
+      "int", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData16minimumPixelSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData16minimumPointSize": [
+      "int", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData16minimumPointSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData16maximumLineCount": [
+      "int", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData16maximumLineCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData17renderTypeQuality": [
+      "int", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData17renderTypeQuality": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData15lineHeightValid": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData15lineHeightValid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData14lineHeightMode": [
+      "int", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData14lineHeightMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData12fontSizeMode": [
+      "int", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData12fontSizeMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData7imgTags": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData7imgTags": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData14visibleImgTags": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData14visibleImgTags": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData17pixmapsInProgress": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData17pixmapsInProgress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickTextPrivate9ExtraData7baseUrl": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate9ExtraData7baseUrl": [
+      "nothing", "address", "address"
+    ]
   }
 }

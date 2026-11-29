@@ -11,6 +11,24 @@
     ],
     "ritual_ZN35QQuickShapeConicalGradientRhiShader18updateSampledImageERN17QSGMaterialShader11RenderStateEiPP10QSGTextureP11QSGMaterialS7_": [
       "nothing", "address", "address", "int", "address", "address", "address"
+    ],
+    "ritual_get_35QQuickShapeConicalGradientRhiShader15m_fillTransform": [
+      "address", "address"
+    ],
+    "ritual_set_35QQuickShapeConicalGradientRhiShader15m_fillTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QQuickShapeConicalGradientRhiShader13m_centerPoint": [
+      "address", "address"
+    ],
+    "ritual_set_35QQuickShapeConicalGradientRhiShader13m_centerPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QQuickShapeConicalGradientRhiShader7m_angle": [
+      "float", "address"
+    ],
+    "ritual_set_35QQuickShapeConicalGradientRhiShader7m_angle": [
+      "nothing", "address", "float"
     ]
   }
 }

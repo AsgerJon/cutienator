@@ -55,3 +55,67 @@ const Qt3DExtras::QSpriteSheetItem *ritual_ZNK10Qt3DExtras23QSpriteSheetItemPriv
     const Qt3DExtras::QSpriteSheetItemPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int Qt3DExtras::QSpriteSheetItemPrivate::m_x
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DExtras23QSpriteSheetItemPrivate3m_x(
+    Qt3DExtras::QSpriteSheetItemPrivate *self) {
+  return self->m_x;
+}
+
+//  writes the data member int Qt3DExtras::QSpriteSheetItemPrivate::m_x
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QSpriteSheetItemPrivate3m_x(
+    Qt3DExtras::QSpriteSheetItemPrivate *self,
+    int value) {
+  self->m_x = value;
+}
+
+//  reads the data member int Qt3DExtras::QSpriteSheetItemPrivate::m_y
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DExtras23QSpriteSheetItemPrivate3m_y(
+    Qt3DExtras::QSpriteSheetItemPrivate *self) {
+  return self->m_y;
+}
+
+//  writes the data member int Qt3DExtras::QSpriteSheetItemPrivate::m_y
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QSpriteSheetItemPrivate3m_y(
+    Qt3DExtras::QSpriteSheetItemPrivate *self,
+    int value) {
+  self->m_y = value;
+}
+
+//  reads the data member int Qt3DExtras::QSpriteSheetItemPrivate::m_width
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DExtras23QSpriteSheetItemPrivate7m_width(
+    Qt3DExtras::QSpriteSheetItemPrivate *self) {
+  return self->m_width;
+}
+
+//  writes the data member int Qt3DExtras::QSpriteSheetItemPrivate::m_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QSpriteSheetItemPrivate7m_width(
+    Qt3DExtras::QSpriteSheetItemPrivate *self,
+    int value) {
+  self->m_width = value;
+}
+
+//  reads the data member int Qt3DExtras::QSpriteSheetItemPrivate::m_height
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DExtras23QSpriteSheetItemPrivate8m_height(
+    Qt3DExtras::QSpriteSheetItemPrivate *self) {
+  return self->m_height;
+}
+
+//  writes the data member int Qt3DExtras::QSpriteSheetItemPrivate::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras23QSpriteSheetItemPrivate8m_height(
+    Qt3DExtras::QSpriteSheetItemPrivate *self,
+    int value) {
+  self->m_height = value;
+}

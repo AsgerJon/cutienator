@@ -291,3 +291,171 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QQuick3DDebugSettings6updateEv(QQuick3DDebugSettings *self) {
   self->update();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DMaterialOverrides
+//      QQuick3DDebugSettings::m_materialOverride
+extern "C" Q_DECL_EXPORT
+QQuick3DDebugSettings::QQuick3DMaterialOverrides ritual_get_21QQuick3DDebugSettings18m_materialOverride(
+    QQuick3DDebugSettings *self) {
+  return self->m_materialOverride;
+}
+
+//  writes the data member QQuick3DMaterialOverrides
+//      QQuick3DDebugSettings::m_materialOverride
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DDebugSettings18m_materialOverride(
+    QQuick3DDebugSettings *self,
+    QQuick3DDebugSettings::QQuick3DMaterialOverrides value) {
+  self->m_materialOverride = value;
+}
+
+//  reads the data member bool QQuick3DDebugSettings::m_wireframeEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DDebugSettings18m_wireframeEnabled(
+    QQuick3DDebugSettings *self) {
+  return self->m_wireframeEnabled;
+}
+
+//  writes the data member bool QQuick3DDebugSettings::m_wireframeEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DDebugSettings18m_wireframeEnabled(
+    QQuick3DDebugSettings *self,
+    bool value) {
+  self->m_wireframeEnabled = value;
+}
+
+//  reads the data member bool
+//      QQuick3DDebugSettings::m_drawDirectionalLightShadowBoxes
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DDebugSettings33m_drawDirectionalLightShadowBoxes(
+    QQuick3DDebugSettings *self) {
+  return self->m_drawDirectionalLightShadowBoxes;
+}
+
+//  writes the data member bool
+//      QQuick3DDebugSettings::m_drawDirectionalLightShadowBoxes
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DDebugSettings33m_drawDirectionalLightShadowBoxes(
+    QQuick3DDebugSettings *self,
+    bool value) {
+  self->m_drawDirectionalLightShadowBoxes = value;
+}
+
+//  reads the data member bool
+//      QQuick3DDebugSettings::m_drawPointLightShadowBoxes
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DDebugSettings27m_drawPointLightShadowBoxes(
+    QQuick3DDebugSettings *self) {
+  return self->m_drawPointLightShadowBoxes;
+}
+
+//  writes the data member bool
+//      QQuick3DDebugSettings::m_drawPointLightShadowBoxes
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DDebugSettings27m_drawPointLightShadowBoxes(
+    QQuick3DDebugSettings *self,
+    bool value) {
+  self->m_drawPointLightShadowBoxes = value;
+}
+
+//  reads the data member bool
+//      QQuick3DDebugSettings::m_drawShadowCastingBounds
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DDebugSettings25m_drawShadowCastingBounds(
+    QQuick3DDebugSettings *self) {
+  return self->m_drawShadowCastingBounds;
+}
+
+//  writes the data member bool
+//      QQuick3DDebugSettings::m_drawShadowCastingBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DDebugSettings25m_drawShadowCastingBounds(
+    QQuick3DDebugSettings *self,
+    bool value) {
+  self->m_drawShadowCastingBounds = value;
+}
+
+//  reads the data member bool
+//      QQuick3DDebugSettings::m_drawShadowReceivingBounds
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DDebugSettings27m_drawShadowReceivingBounds(
+    QQuick3DDebugSettings *self) {
+  return self->m_drawShadowReceivingBounds;
+}
+
+//  writes the data member bool
+//      QQuick3DDebugSettings::m_drawShadowReceivingBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DDebugSettings27m_drawShadowReceivingBounds(
+    QQuick3DDebugSettings *self,
+    bool value) {
+  self->m_drawShadowReceivingBounds = value;
+}
+
+//  reads the data member bool QQuick3DDebugSettings::m_drawCascades
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DDebugSettings14m_drawCascades(
+    QQuick3DDebugSettings *self) {
+  return self->m_drawCascades;
+}
+
+//  writes the data member bool QQuick3DDebugSettings::m_drawCascades
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DDebugSettings14m_drawCascades(
+    QQuick3DDebugSettings *self,
+    bool value) {
+  self->m_drawCascades = value;
+}
+
+//  reads the data member bool
+//      QQuick3DDebugSettings::m_drawSceneCascadeIntersection
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DDebugSettings30m_drawSceneCascadeIntersection(
+    QQuick3DDebugSettings *self) {
+  return self->m_drawSceneCascadeIntersection;
+}
+
+//  writes the data member bool
+//      QQuick3DDebugSettings::m_drawSceneCascadeIntersection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DDebugSettings30m_drawSceneCascadeIntersection(
+    QQuick3DDebugSettings *self,
+    bool value) {
+  self->m_drawSceneCascadeIntersection = value;
+}
+
+//  reads the data member bool
+//      QQuick3DDebugSettings::m_disableShadowCameraUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DDebugSettings27m_disableShadowCameraUpdate(
+    QQuick3DDebugSettings *self) {
+  return self->m_disableShadowCameraUpdate;
+}
+
+//  writes the data member bool
+//      QQuick3DDebugSettings::m_disableShadowCameraUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DDebugSettings27m_disableShadowCameraUpdate(
+    QQuick3DDebugSettings *self,
+    bool value) {
+  self->m_disableShadowCameraUpdate = value;
+}
+
+//  reads the data member bool QQuick3DDebugSettings::m_drawCulledObjects
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DDebugSettings19m_drawCulledObjects(
+    QQuick3DDebugSettings *self) {
+  return self->m_drawCulledObjects;
+}
+
+//  writes the data member bool QQuick3DDebugSettings::m_drawCulledObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DDebugSettings19m_drawCulledObjects(
+    QQuick3DDebugSettings *self,
+    bool value) {
+  self->m_drawCulledObjects = value;
+}

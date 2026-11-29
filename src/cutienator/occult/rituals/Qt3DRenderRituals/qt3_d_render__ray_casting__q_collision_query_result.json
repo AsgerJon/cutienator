@@ -43,6 +43,21 @@
     ],
     "ritual_drop_Qt3DRender_RayCasting_QCollisionQueryResult__std_vector_Qt3DCore_QNodeId": [
       "nothing", "address"
+    ],
+    "ritual_list_make_Qt3DRender__RayCasting__QCollisionQueryResult": [
+      "address"
+    ],
+    "ritual_list_add_Qt3DRender__RayCasting__QCollisionQueryResult": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DRender__RayCasting__QCollisionQueryResult": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DRender__RayCasting__QCollisionQueryResult": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__RayCasting__QCollisionQueryResult": [
+      "nothing", "address"
     ]
   }
 }

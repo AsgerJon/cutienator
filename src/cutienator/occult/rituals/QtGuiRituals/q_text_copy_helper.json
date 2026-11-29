@@ -21,6 +21,27 @@
     "ritual_ZN15QTextCopyHelper13convertFormatERK11QTextFormat": [
       "address", "address", "address"
     ],
-    "ritual_ZN15QTextCopyHelperD1Ev": ["nothing", "address"]
+    "ritual_ZN15QTextCopyHelperD1Ev": ["nothing", "address"],
+    "ritual_ZN15QTextCopyHelperC1ERKS_": ["address", "address"],
+    "ritual_get_15QTextCopyHelper9insertPos": ["int", "address"],
+    "ritual_set_15QTextCopyHelper9insertPos": ["nothing", "address", "int"],
+    "ritual_get_15QTextCopyHelper15forceCharFormat": ["bool", "address"],
+    "ritual_set_15QTextCopyHelper15forceCharFormat": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QTextCopyHelper22primaryCharFormatIndex": [
+      "int", "address"
+    ],
+    "ritual_set_15QTextCopyHelper22primaryCharFormatIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QTextCopyHelper6cursor": ["address", "address"],
+    "ritual_set_15QTextCopyHelper6cursor": ["nothing", "address", "address"],
+    "ritual_get_15QTextCopyHelper3dst": ["address", "address"],
+    "ritual_set_15QTextCopyHelper3dst": ["nothing", "address", "address"],
+    "ritual_get_15QTextCopyHelper3src": ["address", "address"],
+    "ritual_set_15QTextCopyHelper3src": ["nothing", "address", "address"],
+    "ritual_get_15QTextCopyHelper16formatCollection": ["address", "address"],
+    "ritual_get_15QTextCopyHelper12originalText": ["text", "address"]
   }
 }

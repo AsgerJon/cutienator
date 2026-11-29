@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -36,6 +38,10 @@ else:
   QQuickStateAction = WAIT['QQuickStateAction']
   QVariant = WAIT['QVariant']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QQuickSimpleAction(CuteMixin, metaclass=MetaCute):
   """
@@ -53,7 +59,10 @@ class QQuickSimpleAction(CuteMixin, metaclass=MetaCute):
   can call so far, 10 names in all: 'setProperty', 'property', 'setValue',
   'value', 'setBinding', 'binding', 'specifiedObject', 'specifiedProperty',
   'event', 'reverseEvent'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickSimpleAction that Python can
+  read are attributes, 7 in all: 'm_property', 'm_value', 'm_binding',
+  'm_specifiedObject', 'm_specifiedProperty', 'm_event', 'm_reverseEvent';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,12 +127,109 @@ class QQuickSimpleAction(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickSimpleAction, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_property = Field()
+  m_value = Field()
+  m_binding = Field()
+  m_specifiedObject = Field()
+  m_specifiedProperty = Field()
+  m_event = Field()
+  m_reverseEvent = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_property.GET
+  def _getM_property(self) -> QQmlProperty:
+    """
+    Reads Qt's data member 'QQmlProperty QQuickSimpleAction::m_property' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickSimpleAction. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQmlProperty QQuickSimpleAction::m_property
+    address = self.uglySide.call(
+        'ritual_get_18QQuickSimpleAction10m_property',
+    )
+    from ..QtQml import QQmlProperty
+    return QQmlProperty._cuteInside(address, self)
+
+  @m_value.GET
+  def _getM_value(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQuickSimpleAction::m_value' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickSimpleAction. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVariant QQuickSimpleAction::m_value
+    address = self.uglySide.call('ritual_get_18QQuickSimpleAction7m_value')
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_binding.GET
+  def _getM_binding(self) -> QQmlAnyBinding:
+    """
+    Reads Qt's data member 'QQmlAnyBinding QQuickSimpleAction::m_binding' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickSimpleAction. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQmlAnyBinding QQuickSimpleAction::m_binding
+    address = self.uglySide.call('ritual_get_18QQuickSimpleAction9m_binding')
+    from ..QtQml import QQmlAnyBinding
+    return QQmlAnyBinding._cuteInside(address, self)
+
+  @m_specifiedObject.GET
+  def _getM_specifiedObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QQuickSimpleAction::m_specifiedObject'.
+    """
+    #  reads the data member QObject * QQuickSimpleAction::m_specifiedObject
+    address = self.uglySide.call(
+        'ritual_get_18QQuickSimpleAction17m_specifiedObject',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @m_specifiedProperty.GET
+  def _getM_specifiedProperty(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickSimpleAction::m_specifiedProperty'.
+    """
+    #  reads the data member QString QQuickSimpleAction::m_specifiedProperty
+    return self.uglySide.call(
+        'ritual_get_18QQuickSimpleAction19m_specifiedProperty',
+    )
+
+  @m_event.GET
+  def _getM_event(self) -> Optional[QQuickStateActionEvent]:
+    """
+    Reads Qt's data member 'QQuickStateActionEvent *
+    QQuickSimpleAction::m_event'.
+    """
+    #  reads the data member QQuickStateActionEvent *
+    #      QQuickSimpleAction::m_event
+    address = self.uglySide.call('ritual_get_18QQuickSimpleAction7m_event')
+    from . import QQuickStateActionEvent
+    return QQuickStateActionEvent._cuteAt(address)
+
+  @m_reverseEvent.GET
+  def _getM_reverseEvent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickSimpleAction::m_reverseEvent'.
+    """
+    #  reads the data member bool QQuickSimpleAction::m_reverseEvent
+    return self.uglySide.call(
+        'ritual_get_18QQuickSimpleAction14m_reverseEvent',
+    )
 
   def property(self) -> QQmlProperty:
     """
@@ -250,6 +356,108 @@ class QQuickSimpleAction(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_property.SET
+  def _setM_property(self, value: QQmlProperty) -> None:
+    """
+    Writes Qt's data member 'QQmlProperty QQuickSimpleAction::m_property'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlProperty
+    if not isinstance(value, QQmlProperty):
+      raise TypeException('m_property', value, QQmlProperty)
+    #  writes the data member QQmlProperty QQuickSimpleAction::m_property
+    self.uglySide.call(
+        'ritual_set_18QQuickSimpleAction10m_property', self._valueOf(value),
+    )
+
+  @m_value.SET
+  def _setM_value(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QQuickSimpleAction::m_value'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_value', value, QVariant)
+    #  writes the data member QVariant QQuickSimpleAction::m_value
+    self.uglySide.call(
+        'ritual_set_18QQuickSimpleAction7m_value', self._valueOf(value),
+    )
+
+  @m_binding.SET
+  def _setM_binding(self, value: QQmlAnyBinding) -> None:
+    """
+    Writes Qt's data member 'QQmlAnyBinding QQuickSimpleAction::m_binding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlAnyBinding
+    if not isinstance(value, QQmlAnyBinding):
+      raise TypeException('m_binding', value, QQmlAnyBinding)
+    #  writes the data member QQmlAnyBinding QQuickSimpleAction::m_binding
+    self.uglySide.call(
+        'ritual_set_18QQuickSimpleAction9m_binding', self._valueOf(value),
+    )
+
+  @m_specifiedObject.SET
+  def _setM_specifiedObject(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    QQuickSimpleAction::m_specifiedObject'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_specifiedObject', value, QObject, NoneType)
+    #  writes the data member QObject * QQuickSimpleAction::m_specifiedObject
+    self.uglySide.call(
+        'ritual_set_18QQuickSimpleAction17m_specifiedObject',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @m_specifiedProperty.SET
+  def _setM_specifiedProperty(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickSimpleAction::m_specifiedProperty'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_specifiedProperty', value, str)
+    #  writes the data member QString QQuickSimpleAction::m_specifiedProperty
+    self.uglySide.call(
+        'ritual_set_18QQuickSimpleAction19m_specifiedProperty', value,
+    )
+
+  @m_event.SET
+  def _setM_event(self, value: QQuickStateActionEvent) -> None:
+    """
+    Writes Qt's data member 'QQuickStateActionEvent *
+    QQuickSimpleAction::m_event'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickStateActionEvent
+    if not isinstance(value, (QQuickStateActionEvent, NoneType)):
+      raise TypeException('m_event', value, QQuickStateActionEvent, NoneType)
+    #  writes the data member QQuickStateActionEvent *
+    #      QQuickSimpleAction::m_event
+    self.uglySide.call(
+        'ritual_set_18QQuickSimpleAction7m_event',
+        self._addressOf(value, 'QQuickStateActionEvent'),
+    )
+
+  @m_reverseEvent.SET
+  def _setM_reverseEvent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickSimpleAction::m_reverseEvent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reverseEvent', value, bool)
+    #  writes the data member bool QQuickSimpleAction::m_reverseEvent
+    self.uglySide.call(
+        'ritual_set_18QQuickSimpleAction14m_reverseEvent', value,
+    )
+
   @overload(QQmlProperty)
   def setProperty(self, property: QQmlProperty) -> None:
     """
@@ -319,6 +527,18 @@ class QQuickSimpleAction(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickSimpleAction:
+    """
+    Gives a new QQuickSimpleAction made by Qt's copy constructor: a C++
+    QQuickSimpleAction of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickSimpleAction(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickSimpleAction:
+    """As '__copy__': C++ copies a QQuickSimpleAction whole."""
+    return QQuickSimpleAction(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

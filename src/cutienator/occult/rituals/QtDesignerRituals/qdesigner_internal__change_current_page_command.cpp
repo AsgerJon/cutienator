@@ -182,3 +182,41 @@ void ritual_own_ZN18qdesigner_internal24ChangeCurrentPageCommand4undoEv(
     qdesigner_internal::ChangeCurrentPageCommand *self) {
   self->qdesigner_internal::ChangeCurrentPageCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      qdesigner_internal::ChangeCurrentPageCommand::m_oldIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal24ChangeCurrentPageCommand10m_oldIndex(
+    qdesigner_internal::ChangeCurrentPageCommand *self) {
+  return self->m_oldIndex;
+}
+
+//  writes the data member int
+//      qdesigner_internal::ChangeCurrentPageCommand::m_oldIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24ChangeCurrentPageCommand10m_oldIndex(
+    qdesigner_internal::ChangeCurrentPageCommand *self,
+    int value) {
+  self->m_oldIndex = value;
+}
+
+//  reads the data member int
+//      qdesigner_internal::ChangeCurrentPageCommand::m_newIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal24ChangeCurrentPageCommand10m_newIndex(
+    qdesigner_internal::ChangeCurrentPageCommand *self) {
+  return self->m_newIndex;
+}
+
+//  writes the data member int
+//      qdesigner_internal::ChangeCurrentPageCommand::m_newIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24ChangeCurrentPageCommand10m_newIndex(
+    qdesigner_internal::ChangeCurrentPageCommand *self,
+    int value) {
+  self->m_newIndex = value;
+}

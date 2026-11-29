@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class FilterKey(Qt3DRender.Render.BackendNode):
   Every function of Qt's Qt3DRender::Render::FilterKey that has a ritual and
   that Python can call so far, 5 names in all: 'cleanup', 'value', 'name',
   'syncFromFrontEnd', 'equals'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DRender::Render::FilterKey that
+  Python can read are attributes, 2 in all: 'm_value', 'm_name'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +99,44 @@ class FilterKey(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::FilterKey, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_value = Field()
+  m_name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.GET
+  def _getM_value(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant Qt3DRender::Render::FilterKey::m_value'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::Render::FilterKey. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVariant Qt3DRender::Render::FilterKey::m_value
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9FilterKey7m_value',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString Qt3DRender::Render::FilterKey::m_name'.
+    """
+    #  reads the data member QString Qt3DRender::Render::FilterKey::m_name
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9FilterKey6m_name',
+    )
 
   def value(self) -> QVariant:
     """
@@ -167,6 +203,35 @@ class FilterKey(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.SET
+  def _setM_value(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    Qt3DRender::Render::FilterKey::m_value'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_value', value, QVariant)
+    #  writes the data member QVariant Qt3DRender::Render::FilterKey::m_value
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9FilterKey7m_value',
+        self._valueOf(value),
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString Qt3DRender::Render::FilterKey::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString Qt3DRender::Render::FilterKey::m_name
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9FilterKey6m_name', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,18 @@
     ],
     "ritual_ZN23QScxmlExecutableContent19InstructionSequenceD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QScxmlExecutableContent19InstructionSequenceC1Ev": [
+      "address"
+    ],
+    "ritual_ZN23QScxmlExecutableContent19InstructionSequenceC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QScxmlExecutableContent19InstructionSequence10entryCount": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent19InstructionSequence10entryCount": [
+      "nothing", "address", "int"
     ]
   }
 }

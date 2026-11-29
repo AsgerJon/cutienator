@@ -42,3 +42,110 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QPdfLinkPrivateD1Ev(QPdfLinkPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+
+//  QPdfLinkPrivate::QPdfLinkPrivate(const QPdfLinkPrivate &other)
+extern "C" Q_DECL_EXPORT
+QPdfLinkPrivate *ritual_ZN15QPdfLinkPrivateC1ERKS_(
+    const QPdfLinkPrivate *other) {
+  return new QPdfLinkPrivate(*other);
+}
+
+//  reads the data member int QPdfLinkPrivate::page
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPdfLinkPrivate4page(QPdfLinkPrivate *self) {
+  return self->page;
+}
+
+//  writes the data member int QPdfLinkPrivate::page
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfLinkPrivate4page(QPdfLinkPrivate *self, int value) {
+  self->page = value;
+}
+
+//  reads the data member QPointF QPdfLinkPrivate::location
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_15QPdfLinkPrivate8location(QPdfLinkPrivate *self) {
+  return &self->location;
+}
+
+//  writes the data member QPointF QPdfLinkPrivate::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfLinkPrivate8location(
+    QPdfLinkPrivate *self,
+    const QPointF *value) {
+  self->location = *value;
+}
+
+//  reads the data member qreal QPdfLinkPrivate::zoom
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QPdfLinkPrivate4zoom(QPdfLinkPrivate *self) {
+  return self->zoom;
+}
+
+//  writes the data member qreal QPdfLinkPrivate::zoom
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfLinkPrivate4zoom(QPdfLinkPrivate *self, qreal value) {
+  self->zoom = value;
+}
+
+//  reads the data member QString QPdfLinkPrivate::contextBefore
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QPdfLinkPrivate13contextBefore(QPdfLinkPrivate *self) {
+  return new QString(self->contextBefore);
+}
+
+//  writes the data member QString QPdfLinkPrivate::contextBefore
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfLinkPrivate13contextBefore(
+    QPdfLinkPrivate *self,
+    const QString *value) {
+  self->contextBefore = *value;
+}
+
+//  reads the data member QString QPdfLinkPrivate::contextAfter
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QPdfLinkPrivate12contextAfter(QPdfLinkPrivate *self) {
+  return new QString(self->contextAfter);
+}
+
+//  writes the data member QString QPdfLinkPrivate::contextAfter
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfLinkPrivate12contextAfter(
+    QPdfLinkPrivate *self,
+    const QString *value) {
+  self->contextAfter = *value;
+}
+
+//  reads the data member QUrl QPdfLinkPrivate::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_15QPdfLinkPrivate3url(QPdfLinkPrivate *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl QPdfLinkPrivate::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfLinkPrivate3url(
+    QPdfLinkPrivate *self,
+    const QUrl *value) {
+  self->url = *value;
+}
+
+//  reads the data member QList<QRectF> QPdfLinkPrivate::rects
+extern "C" Q_DECL_EXPORT
+QList<QRectF> *ritual_get_15QPdfLinkPrivate5rects(QPdfLinkPrivate *self) {
+  return &self->rects;
+}
+
+//  writes the data member QList<QRectF> QPdfLinkPrivate::rects
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPdfLinkPrivate5rects(
+    QPdfLinkPrivate *self,
+    const QList<QRectF> *value) {
+  self->rects = *value;
+}

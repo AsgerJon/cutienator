@@ -16,11 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..QtCore import QList, QObject
-from . import QNetworkReply
+from . import QAbstractSocket, QNetworkReply
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -63,7 +65,16 @@ class QHttpNetworkConnectionChannel(QObject):
   'resendCurrentRequest', 'checkAndResumeCommunication', 'isSocketBusy',
   'isSocketWriting', 'isSocketWaiting', 'isSocketReading'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QHttpNetworkConnectionChannel that Python
+  can read are attributes, 27 in all: 'socket', 'ssl', 'isInitialized',
+  'waitingForPotentialAbort', 'needInvokeReceiveReply',
+  'needInvokeReadyRead', 'needInvokeSendRequest', 'state', 'request',
+  'reply', 'written', 'bytesTotal', 'resendCurrent', 'lastStatus',
+  'pendingEncrypt', 'reconnectAttempts', 'authenticator',
+  'proxyAuthenticator', 'authenticationCredentialsSent',
+  'proxyCredentialsSent', 'switchedToHttp2', 'ignoreAllSslErrors',
+  'ignoreSslErrorsList', 'pipeliningSupported', 'pipeline',
+  'networkLayerPreference', 'proxy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,12 +161,401 @@ class QHttpNetworkConnectionChannel(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpNetworkConnectionChannel, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  socket = Field()
+  ssl = Field()
+  isInitialized = Field()
+  waitingForPotentialAbort = Field()
+  needInvokeReceiveReply = Field()
+  needInvokeReadyRead = Field()
+  needInvokeSendRequest = Field()
+  state = Field()
+  request = Field()
+  reply = Field()
+  written = Field()
+  bytesTotal = Field()
+  resendCurrent = Field()
+  lastStatus = Field()
+  pendingEncrypt = Field()
+  reconnectAttempts = Field()
+  authenticator = Field()
+  proxyAuthenticator = Field()
+  authenticationCredentialsSent = Field()
+  proxyCredentialsSent = Field()
+  switchedToHttp2 = Field()
+  ignoreAllSslErrors = Field()
+  ignoreSslErrorsList = Field()
+  pipeliningSupported = Field()
+  pipeline = Field()
+  networkLayerPreference = Field()
+  proxy = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @socket.GET
+  def _getSocket(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice *
+    QHttpNetworkConnectionChannel::socket'.
+    """
+    #  reads the data member QIODevice *
+    #      QHttpNetworkConnectionChannel::socket
+    address = self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel6socket',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @ssl.GET
+  def _getSsl(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpNetworkConnectionChannel::ssl'.
+    """
+    #  reads the data member bool QHttpNetworkConnectionChannel::ssl
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel3ssl',
+    )
+
+  @isInitialized.GET
+  def _getIsInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkConnectionChannel::isInitialized'.
+    """
+    #  reads the data member bool
+    #      QHttpNetworkConnectionChannel::isInitialized
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel13isInitialized',
+    )
+
+  @waitingForPotentialAbort.GET
+  def _getWaitingForPotentialAbort(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkConnectionChannel::waitingForPotentialAbort'.
+    """
+    #  reads the data member bool
+    #      QHttpNetworkConnectionChannel::waitingForPotentialAbort
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel24waitingForPotentialAbo'
+        'rt',
+    )
+
+  @needInvokeReceiveReply.GET
+  def _getNeedInvokeReceiveReply(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkConnectionChannel::needInvokeReceiveReply'.
+    """
+    #  reads the data member bool
+    #      QHttpNetworkConnectionChannel::needInvokeReceiveReply
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel22needInvokeReceiveReply',
+    )
+
+  @needInvokeReadyRead.GET
+  def _getNeedInvokeReadyRead(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkConnectionChannel::needInvokeReadyRead'.
+    """
+    #  reads the data member bool
+    #      QHttpNetworkConnectionChannel::needInvokeReadyRead
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel19needInvokeReadyRead',
+    )
+
+  @needInvokeSendRequest.GET
+  def _getNeedInvokeSendRequest(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkConnectionChannel::needInvokeSendRequest'.
+    """
+    #  reads the data member bool
+    #      QHttpNetworkConnectionChannel::needInvokeSendRequest
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel21needInvokeSendRequest',
+    )
+
+  @state.GET
+  def _getState(self) -> ChannelState:
+    """
+    Reads Qt's data member 'QHttpNetworkConnectionChannel::ChannelState
+    QHttpNetworkConnectionChannel::state'.
+    """
+    #  reads the data member ChannelState
+    #      QHttpNetworkConnectionChannel::state
+    return QHttpNetworkConnectionChannel.ChannelState(self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel5state',
+    ))
+
+  @request.GET
+  def _getRequest(self) -> QHttpNetworkRequest:
+    """
+    Reads Qt's data member 'QHttpNetworkRequest
+    QHttpNetworkConnectionChannel::request' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QHttpNetworkConnectionChannel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHttpNetworkRequest
+    #      QHttpNetworkConnectionChannel::request
+    address = self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel7request',
+    )
+    from . import QHttpNetworkRequest
+    return QHttpNetworkRequest._cuteInside(address, self)
+
+  @reply.GET
+  def _getReply(self) -> Optional[QHttpNetworkReply]:
+    """
+    Reads Qt's data member 'QHttpNetworkReply *
+    QHttpNetworkConnectionChannel::reply'.
+    """
+    #  reads the data member QHttpNetworkReply *
+    #      QHttpNetworkConnectionChannel::reply
+    address = self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel5reply',
+    )
+    from . import QHttpNetworkReply
+    return QHttpNetworkReply._cuteAt(address)
+
+  @written.GET
+  def _getWritten(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QHttpNetworkConnectionChannel::written'.
+    """
+    #  reads the data member qint64 QHttpNetworkConnectionChannel::written
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel7written',
+    )
+
+  @bytesTotal.GET
+  def _getBytesTotal(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QHttpNetworkConnectionChannel::bytesTotal'.
+    """
+    #  reads the data member qint64 QHttpNetworkConnectionChannel::bytesTotal
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel10bytesTotal',
+    )
+
+  @resendCurrent.GET
+  def _getResendCurrent(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkConnectionChannel::resendCurrent'.
+    """
+    #  reads the data member bool
+    #      QHttpNetworkConnectionChannel::resendCurrent
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel13resendCurrent',
+    )
+
+  @lastStatus.GET
+  def _getLastStatus(self) -> int:
+    """
+    Reads Qt's data member 'int QHttpNetworkConnectionChannel::lastStatus'.
+    """
+    #  reads the data member int QHttpNetworkConnectionChannel::lastStatus
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel10lastStatus',
+    )
+
+  @pendingEncrypt.GET
+  def _getPendingEncrypt(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkConnectionChannel::pendingEncrypt'.
+    """
+    #  reads the data member bool
+    #      QHttpNetworkConnectionChannel::pendingEncrypt
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel14pendingEncrypt',
+    )
+
+  @reconnectAttempts.GET
+  def _getReconnectAttempts(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QHttpNetworkConnectionChannel::reconnectAttempts'.
+    """
+    #  reads the data member int
+    #      QHttpNetworkConnectionChannel::reconnectAttempts
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel17reconnectAttempts',
+    )
+
+  @authenticator.GET
+  def _getAuthenticator(self) -> QAuthenticator:
+    """
+    Reads Qt's data member 'QAuthenticator
+    QHttpNetworkConnectionChannel::authenticator' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QHttpNetworkConnectionChannel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QAuthenticator
+    #      QHttpNetworkConnectionChannel::authenticator
+    address = self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel13authenticator',
+    )
+    from . import QAuthenticator
+    return QAuthenticator._cuteInside(address, self)
+
+  @proxyAuthenticator.GET
+  def _getProxyAuthenticator(self) -> QAuthenticator:
+    """
+    Reads Qt's data member 'QAuthenticator
+    QHttpNetworkConnectionChannel::proxyAuthenticator' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QHttpNetworkConnectionChannel. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QAuthenticator
+    #      QHttpNetworkConnectionChannel::proxyAuthenticator
+    address = self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel18proxyAuthenticator',
+    )
+    from . import QAuthenticator
+    return QAuthenticator._cuteInside(address, self)
+
+  @authenticationCredentialsSent.GET
+  def _getAuthenticationCredentialsSent(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkConnectionChannel::authenticationCredentialsSent'.
+    """
+    #  reads the data member bool
+    #      QHttpNetworkConnectionChannel::authenticationCredentialsSent
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel29authenticationCredenti'
+        'alsSent',
+    )
+
+  @proxyCredentialsSent.GET
+  def _getProxyCredentialsSent(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkConnectionChannel::proxyCredentialsSent'.
+    """
+    #  reads the data member bool
+    #      QHttpNetworkConnectionChannel::proxyCredentialsSent
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel20proxyCredentialsSent',
+    )
+
+  @switchedToHttp2.GET
+  def _getSwitchedToHttp2(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkConnectionChannel::switchedToHttp2'.
+    """
+    #  reads the data member bool
+    #      QHttpNetworkConnectionChannel::switchedToHttp2
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel15switchedToHttp2',
+    )
+
+  @ignoreAllSslErrors.GET
+  def _getIgnoreAllSslErrors(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkConnectionChannel::ignoreAllSslErrors'.
+    """
+    #  reads the data member bool
+    #      QHttpNetworkConnectionChannel::ignoreAllSslErrors
+    return self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel18ignoreAllSslErrors',
+    )
+
+  @ignoreSslErrorsList.GET
+  def _getIgnoreSslErrorsList(self) -> QList[QSslError]:
+    """
+    Reads Qt's data member 'QList<QSslError>
+    QHttpNetworkConnectionChannel::ignoreSslErrorsList' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QHttpNetworkConnectionChannel. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QSslError>
+    #      QHttpNetworkConnectionChannel::ignoreSslErrorsList
+    address = self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel19ignoreSslErrorsList',
+    )
+    from . import QSslError
+    return QList[QSslError]._cuteInside(address, self)
+
+  @pipeliningSupported.GET
+  def _getPipeliningSupported(self) -> PipeliningSupport:
+    """
+    Reads Qt's data member 'QHttpNetworkConnectionChannel::PipeliningSupport
+    QHttpNetworkConnectionChannel::pipeliningSupported'.
+    """
+    #  reads the data member PipeliningSupport
+    #      QHttpNetworkConnectionChannel::pipeliningSupported
+    return QHttpNetworkConnectionChannel.PipeliningSupport(
+        self.uglySide.call(
+            'ritual_get_29QHttpNetworkConnectionChannel19pipeliningSupporte'
+            'd',
+        ))
+
+  @pipeline.GET
+  def _getPipeline(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QHttpNetworkConnectionChannel::pipeline' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QHttpNetworkConnectionChannel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      QHttpNetworkConnectionChannel::pipeline
+    address = self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel8pipeline',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @networkLayerPreference.GET
+  def _getNetworkLayerPreference(
+      self,
+  ) -> QAbstractSocket.NetworkLayerProtocol:
+    """
+    Reads Qt's data member 'QAbstractSocket::NetworkLayerProtocol
+    QHttpNetworkConnectionChannel::networkLayerPreference'.
+    """
+    #  reads the data member QAbstractSocket::NetworkLayerProtocol
+    #      QHttpNetworkConnectionChannel::networkLayerPreference
+    return QAbstractSocket.NetworkLayerProtocol(self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel22networkLayerPreference',
+    ))
+
+  @proxy.GET
+  def _getProxy(self) -> QNetworkProxy:
+    """
+    Reads Qt's data member 'QNetworkProxy
+    QHttpNetworkConnectionChannel::proxy' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QHttpNetworkConnectionChannel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QNetworkProxy
+    #      QHttpNetworkConnectionChannel::proxy
+    address = self.uglySide.call(
+        'ritual_get_29QHttpNetworkConnectionChannel5proxy',
+    )
+    from . import QNetworkProxy
+    return QNetworkProxy._cuteInside(address, self)
 
   def h2ProtocolHandler(self) -> Optional[QHttp2ProtocolHandler]:
     """
@@ -244,6 +644,441 @@ class QHttpNetworkConnectionChannel(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @socket.SET
+  def _setSocket(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice *
+    QHttpNetworkConnectionChannel::socket'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('socket', value, QIODevice, NoneType)
+    #  writes the data member QIODevice *
+    #      QHttpNetworkConnectionChannel::socket
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel6socket',
+        self._addressOf(value),
+    )
+
+  @ssl.SET
+  def _setSsl(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpNetworkConnectionChannel::ssl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ssl', value, bool)
+    #  writes the data member bool QHttpNetworkConnectionChannel::ssl
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel3ssl', value,
+    )
+
+  @isInitialized.SET
+  def _setIsInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkConnectionChannel::isInitialized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isInitialized', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkConnectionChannel::isInitialized
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel13isInitialized', value,
+    )
+
+  @waitingForPotentialAbort.SET
+  def _setWaitingForPotentialAbort(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkConnectionChannel::waitingForPotentialAbort'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('waitingForPotentialAbort', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkConnectionChannel::waitingForPotentialAbort
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel24waitingForPotentialAbo'
+        'rt',
+        value,
+    )
+
+  @needInvokeReceiveReply.SET
+  def _setNeedInvokeReceiveReply(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkConnectionChannel::needInvokeReceiveReply'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('needInvokeReceiveReply', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkConnectionChannel::needInvokeReceiveReply
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel22needInvokeReceiveReply',
+        value,
+    )
+
+  @needInvokeReadyRead.SET
+  def _setNeedInvokeReadyRead(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkConnectionChannel::needInvokeReadyRead'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('needInvokeReadyRead', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkConnectionChannel::needInvokeReadyRead
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel19needInvokeReadyRead',
+        value,
+    )
+
+  @needInvokeSendRequest.SET
+  def _setNeedInvokeSendRequest(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkConnectionChannel::needInvokeSendRequest'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('needInvokeSendRequest', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkConnectionChannel::needInvokeSendRequest
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel21needInvokeSendRequest',
+        value,
+    )
+
+  @state.SET
+  def _setState(self, value: ChannelState) -> None:
+    """
+    Writes Qt's data member 'QHttpNetworkConnectionChannel::ChannelState
+    QHttpNetworkConnectionChannel::state'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QHttpNetworkConnectionChannel.ChannelState):
+      raise TypeException(
+          'state', value, QHttpNetworkConnectionChannel.ChannelState)
+    #  writes the data member ChannelState
+    #      QHttpNetworkConnectionChannel::state
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel5state', value.value,
+    )
+
+  @request.SET
+  def _setRequest(self, value: QHttpNetworkRequest) -> None:
+    """
+    Writes Qt's data member 'QHttpNetworkRequest
+    QHttpNetworkConnectionChannel::request'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QHttpNetworkRequest
+    if not isinstance(value, QHttpNetworkRequest):
+      raise TypeException('request', value, QHttpNetworkRequest)
+    #  writes the data member QHttpNetworkRequest
+    #      QHttpNetworkConnectionChannel::request
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel7request',
+        self._valueOf(value),
+    )
+
+  @reply.SET
+  def _setReply(self, value: QHttpNetworkReply) -> None:
+    """
+    Writes Qt's data member 'QHttpNetworkReply *
+    QHttpNetworkConnectionChannel::reply'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QHttpNetworkReply
+    if not isinstance(value, (QHttpNetworkReply, NoneType)):
+      raise TypeException('reply', value, QHttpNetworkReply, NoneType)
+    #  writes the data member QHttpNetworkReply *
+    #      QHttpNetworkConnectionChannel::reply
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel5reply',
+        self._addressOf(value),
+    )
+
+  @written.SET
+  def _setWritten(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QHttpNetworkConnectionChannel::written'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('written', value, int)
+    #  writes the data member qint64 QHttpNetworkConnectionChannel::written
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel7written', value,
+    )
+
+  @bytesTotal.SET
+  def _setBytesTotal(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QHttpNetworkConnectionChannel::bytesTotal'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bytesTotal', value, int)
+    #  writes the data member qint64
+    #      QHttpNetworkConnectionChannel::bytesTotal
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel10bytesTotal', value,
+    )
+
+  @resendCurrent.SET
+  def _setResendCurrent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkConnectionChannel::resendCurrent'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('resendCurrent', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkConnectionChannel::resendCurrent
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel13resendCurrent', value,
+    )
+
+  @lastStatus.SET
+  def _setLastStatus(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHttpNetworkConnectionChannel::lastStatus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastStatus', value, int)
+    #  writes the data member int QHttpNetworkConnectionChannel::lastStatus
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel10lastStatus', value,
+    )
+
+  @pendingEncrypt.SET
+  def _setPendingEncrypt(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkConnectionChannel::pendingEncrypt'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pendingEncrypt', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkConnectionChannel::pendingEncrypt
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel14pendingEncrypt', value,
+    )
+
+  @reconnectAttempts.SET
+  def _setReconnectAttempts(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QHttpNetworkConnectionChannel::reconnectAttempts'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('reconnectAttempts', value, int)
+    #  writes the data member int
+    #      QHttpNetworkConnectionChannel::reconnectAttempts
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel17reconnectAttempts',
+        value,
+    )
+
+  @authenticator.SET
+  def _setAuthenticator(self, value: QAuthenticator) -> None:
+    """
+    Writes Qt's data member 'QAuthenticator
+    QHttpNetworkConnectionChannel::authenticator'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QAuthenticator
+    if not isinstance(value, QAuthenticator):
+      raise TypeException('authenticator', value, QAuthenticator)
+    #  writes the data member QAuthenticator
+    #      QHttpNetworkConnectionChannel::authenticator
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel13authenticator',
+        self._valueOf(value),
+    )
+
+  @proxyAuthenticator.SET
+  def _setProxyAuthenticator(self, value: QAuthenticator) -> None:
+    """
+    Writes Qt's data member 'QAuthenticator
+    QHttpNetworkConnectionChannel::proxyAuthenticator'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QAuthenticator
+    if not isinstance(value, QAuthenticator):
+      raise TypeException('proxyAuthenticator', value, QAuthenticator)
+    #  writes the data member QAuthenticator
+    #      QHttpNetworkConnectionChannel::proxyAuthenticator
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel18proxyAuthenticator',
+        self._valueOf(value),
+    )
+
+  @authenticationCredentialsSent.SET
+  def _setAuthenticationCredentialsSent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkConnectionChannel::authenticationCredentialsSent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('authenticationCredentialsSent', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkConnectionChannel::authenticationCredentialsSent
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel29authenticationCredenti'
+        'alsSent',
+        value,
+    )
+
+  @proxyCredentialsSent.SET
+  def _setProxyCredentialsSent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkConnectionChannel::proxyCredentialsSent'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('proxyCredentialsSent', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkConnectionChannel::proxyCredentialsSent
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel20proxyCredentialsSent',
+        value,
+    )
+
+  @switchedToHttp2.SET
+  def _setSwitchedToHttp2(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkConnectionChannel::switchedToHttp2'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('switchedToHttp2', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkConnectionChannel::switchedToHttp2
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel15switchedToHttp2', value,
+    )
+
+  @ignoreAllSslErrors.SET
+  def _setIgnoreAllSslErrors(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkConnectionChannel::ignoreAllSslErrors'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ignoreAllSslErrors', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkConnectionChannel::ignoreAllSslErrors
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel18ignoreAllSslErrors',
+        value,
+    )
+
+  @ignoreSslErrorsList.SET
+  def _setIgnoreSslErrorsList(self, value: QList[QSslError]) -> None:
+    """
+    Writes Qt's data member 'QList<QSslError>
+    QHttpNetworkConnectionChannel::ignoreSslErrorsList'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QSslError
+    if isinstance(value, (list, tuple)):
+      value = QList[QSslError](value)
+    if not isinstance(value, QList[QSslError]):
+      raise TypeException('ignoreSslErrorsList', value, QList[QSslError])
+    #  writes the data member QList<QSslError>
+    #      QHttpNetworkConnectionChannel::ignoreSslErrorsList
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel19ignoreSslErrorsList',
+        self._valueOf(value),
+    )
+
+  @pipeliningSupported.SET
+  def _setPipeliningSupported(self, value: PipeliningSupport) -> None:
+    """
+    Writes Qt's data member 'QHttpNetworkConnectionChannel::PipeliningSupport
+    QHttpNetworkConnectionChannel::pipeliningSupported'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QHttpNetworkConnectionChannel.PipeliningSupport):
+      raise TypeException(
+          'pipeliningSupported', value, QHttpNetworkConnectionChannel.PipeliningSupport)
+    #  writes the data member PipeliningSupport
+    #      QHttpNetworkConnectionChannel::pipeliningSupported
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel19pipeliningSupported',
+        value.value,
+    )
+
+  @pipeline.SET
+  def _setPipeline(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QHttpNetworkConnectionChannel::pipeline'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('pipeline', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QHttpNetworkConnectionChannel::pipeline
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel8pipeline',
+        self._valueOf(value),
+    )
+
+  @networkLayerPreference.SET
+  def _setNetworkLayerPreference(
+      self,
+      value: QAbstractSocket.NetworkLayerProtocol,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractSocket::NetworkLayerProtocol
+    QHttpNetworkConnectionChannel::networkLayerPreference'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSocket.NetworkLayerProtocol):
+      raise TypeException(
+          'networkLayerPreference', value, QAbstractSocket.NetworkLayerProtocol)
+    #  writes the data member QAbstractSocket::NetworkLayerProtocol
+    #      QHttpNetworkConnectionChannel::networkLayerPreference
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel22networkLayerPreference',
+        value.value,
+    )
+
+  @proxy.SET
+  def _setProxy(self, value: QNetworkProxy) -> None:
+    """
+    Writes Qt's data member 'QNetworkProxy
+    QHttpNetworkConnectionChannel::proxy'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QNetworkProxy
+    if not isinstance(value, QNetworkProxy):
+      raise TypeException('proxy', value, QNetworkProxy)
+    #  writes the data member QNetworkProxy
+    #      QHttpNetworkConnectionChannel::proxy
+    self.uglySide.call(
+        'ritual_set_29QHttpNetworkConnectionChannel5proxy',
+        self._valueOf(value),
+    )
 
   @overload(QSslConfiguration)
   def setSslConfiguration(self, config: QSslConfiguration) -> None:

@@ -341,6 +341,18 @@ class QLowEnergyServiceData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLowEnergyServiceData:
+    """
+    Gives a new QLowEnergyServiceData made by Qt's copy constructor: a C++
+    QLowEnergyServiceData of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QLowEnergyServiceData(self)
+
+  def __deepcopy__(self, memo: dict) -> QLowEnergyServiceData:
+    """As '__copy__': C++ copies a QLowEnergyServiceData whole."""
+    return QLowEnergyServiceData(self)
+
   @overload(THIS)
   def __eq__(self, b: QLowEnergyServiceData) -> bool:
     """

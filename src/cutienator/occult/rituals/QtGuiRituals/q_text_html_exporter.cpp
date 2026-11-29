@@ -1542,3 +1542,90 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QTextHtmlExporterD1Ev(QTextHtmlExporter *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextHtmlExporter::QTextHtmlExporter(const QTextHtmlExporter &other)
+extern "C" Q_DECL_EXPORT
+QTextHtmlExporter *ritual_ZN17QTextHtmlExporterC1ERKS_(
+    const QTextHtmlExporter *other) {
+  return new QTextHtmlExporter(*other);
+}
+
+//  reads the data member QString QTextHtmlExporter::html
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QTextHtmlExporter4html(QTextHtmlExporter *self) {
+  return new QString(self->html);
+}
+
+//  writes the data member QString QTextHtmlExporter::html
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlExporter4html(
+    QTextHtmlExporter *self,
+    const QString *value) {
+  self->html = *value;
+}
+
+//  reads the data member QTextCharFormat
+//      QTextHtmlExporter::defaultCharFormat
+extern "C" Q_DECL_EXPORT
+QTextCharFormat *ritual_get_17QTextHtmlExporter17defaultCharFormat(
+    QTextHtmlExporter *self) {
+  return &self->defaultCharFormat;
+}
+
+//  writes the data member QTextCharFormat
+//      QTextHtmlExporter::defaultCharFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlExporter17defaultCharFormat(
+    QTextHtmlExporter *self,
+    const QTextCharFormat *value) {
+  self->defaultCharFormat = *value;
+}
+
+//  reads the data member const QTextDocument * QTextHtmlExporter::doc
+extern "C" Q_DECL_EXPORT
+const QTextDocument *ritual_get_17QTextHtmlExporter3doc(
+    QTextHtmlExporter *self) {
+  return self->doc;
+}
+
+//  writes the data member const QTextDocument * QTextHtmlExporter::doc
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlExporter3doc(
+    QTextHtmlExporter *self,
+    const QTextDocument *value) {
+  self->doc = value;
+}
+
+//  reads the data member bool QTextHtmlExporter::fragmentMarkers
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QTextHtmlExporter15fragmentMarkers(
+    QTextHtmlExporter *self) {
+  return self->fragmentMarkers;
+}
+
+//  writes the data member bool QTextHtmlExporter::fragmentMarkers
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlExporter15fragmentMarkers(
+    QTextHtmlExporter *self,
+    bool value) {
+  self->fragmentMarkers = value;
+}
+
+//  reads the data member QStringList QTextHtmlExporter::closingTags
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_17QTextHtmlExporter11closingTags(
+    QTextHtmlExporter *self) {
+  return &self->closingTags;
+}
+
+//  writes the data member QStringList QTextHtmlExporter::closingTags
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlExporter11closingTags(
+    QTextHtmlExporter *self,
+    const QList<QString> *value) {
+  self->closingTags = *value;
+}

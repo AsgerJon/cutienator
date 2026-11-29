@@ -7,6 +7,30 @@
   "sigils": {
     "ritual_ZN12QSpirvShader37SeparateToCombinedImageSamplerMappingD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN12QSpirvShader37SeparateToCombinedImageSamplerMappingC1Ev": [
+      "address"
+    ],
+    "ritual_ZN12QSpirvShader37SeparateToCombinedImageSamplerMappingC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_12QSpirvShader37SeparateToCombinedImageSamplerMapping11textureName": [
+      "address", "address"
+    ],
+    "ritual_set_12QSpirvShader37SeparateToCombinedImageSamplerMapping11textureName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QSpirvShader37SeparateToCombinedImageSamplerMapping11samplerName": [
+      "address", "address"
+    ],
+    "ritual_set_12QSpirvShader37SeparateToCombinedImageSamplerMapping11samplerName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QSpirvShader37SeparateToCombinedImageSamplerMapping19combinedSamplerName": [
+      "address", "address"
+    ],
+    "ritual_set_12QSpirvShader37SeparateToCombinedImageSamplerMapping19combinedSamplerName": [
+      "nothing", "address", "address"
     ]
   }
 }

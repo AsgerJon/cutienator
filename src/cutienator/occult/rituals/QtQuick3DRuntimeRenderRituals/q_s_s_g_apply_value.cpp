@@ -41,3 +41,38 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QSSGApplyValueD1Ev(QSSGApplyValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+
+//  reads the data member QByteArray QSSGApplyValue::m_propertyName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_14QSSGApplyValue14m_propertyName(
+    QSSGApplyValue *self) {
+  return &self->m_propertyName;
+}
+
+//  writes the data member QByteArray QSSGApplyValue::m_propertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGApplyValue14m_propertyName(
+    QSSGApplyValue *self,
+    const QByteArray *value) {
+  self->m_propertyName = *value;
+}
+
+//  reads the data member QVariant QSSGApplyValue::m_value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_14QSSGApplyValue7m_value(QSSGApplyValue *self) {
+  return &self->m_value;
+}
+
+//  writes the data member QVariant QSSGApplyValue::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGApplyValue7m_value(
+    QSSGApplyValue *self,
+    const QVariant *value) {
+  self->m_value = *value;
+}

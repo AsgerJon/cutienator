@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
   call so far, 13 names in all: 'clear', 'forceCompletion', 'isNull',
   'isReady', 'isError', 'isLoading', 'errors', 'incubationMode', 'status',
   'object', 'setInitialProperties', 'statusChanged', 'setInitialState'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlIncubator that Python can read are attributes, 1 in all: 'd'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,12 +147,28 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlIncubator, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QQmlIncubatorPrivate]:
+    """
+    Reads Qt's data member 'QQmlIncubatorPrivate * QQmlIncubator::d'.
+    """
+    #  reads the data member QQmlIncubatorPrivate * QQmlIncubator::d
+    address = self.uglySide.call('ritual_get_13QQmlIncubator1d')
+    from . import QQmlIncubatorPrivate
+    return QQmlIncubatorPrivate._cuteAt(address)
 
   def isNull(self) -> bool:
     """
@@ -261,6 +281,20 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QQmlIncubatorPrivate) -> None:
+    """
+    Writes Qt's data member 'QQmlIncubatorPrivate * QQmlIncubator::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlIncubatorPrivate
+    if not isinstance(value, (QQmlIncubatorPrivate, NoneType)):
+      raise TypeException('d', value, QQmlIncubatorPrivate, NoneType)
+    #  writes the data member QQmlIncubatorPrivate * QQmlIncubator::d
+    self.uglySide.call(
+        'ritual_set_13QQmlIncubator1d', self._addressOf(value),
+    )
 
   @overload(QMap[str, QVariant])
   def setInitialProperties(
@@ -404,3 +438,16 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QQmlIncubator13statusChangedENS_6StatusE'
     self.uglySide.call(ritual, status.value)
+
+
+#  Qt's 'QList<QQmlIncubator *>': the list of QQmlIncubator, which
+#  'QList[QQmlIncubator]' gives. It is made here, so that there is one as
+#  soon as there can be a QQmlIncubator.
+QList.createKind(
+    QQmlIncubator, 'address',
+    make='ritual_list_make_QQmlIncubator_ptr',
+    add='ritual_list_add_QQmlIncubator_ptr',
+    size='ritual_list_size_QQmlIncubator_ptr',
+    at='ritual_list_at_QQmlIncubator_ptr',
+    drop='ritual_list_drop_QQmlIncubator_ptr',
+)

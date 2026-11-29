@@ -5,6 +5,41 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN14QQmlScriptBlob15ScriptReferenceD1Ev": ["nothing", "address"]
+    "ritual_ZN14QQmlScriptBlob15ScriptReferenceD1Ev": ["nothing", "address"],
+    "ritual_ZN14QQmlScriptBlob15ScriptReferenceC1Ev": ["address"],
+    "ritual_ZN14QQmlScriptBlob15ScriptReferenceC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_14QQmlScriptBlob15ScriptReference8location": [
+      "address", "address"
+    ],
+    "ritual_set_14QQmlScriptBlob15ScriptReference8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlScriptBlob15ScriptReference9qualifier": [
+      "text", "address"
+    ],
+    "ritual_set_14QQmlScriptBlob15ScriptReference9qualifier": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QQmlScriptBlob15ScriptReference9nameSpace": [
+      "text", "address"
+    ],
+    "ritual_set_14QQmlScriptBlob15ScriptReference9nameSpace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_list_make_QQmlScriptBlob__ScriptReference": ["address"],
+    "ritual_list_add_QQmlScriptBlob__ScriptReference": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlScriptBlob__ScriptReference": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlScriptBlob__ScriptReference": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlScriptBlob__ScriptReference": [
+      "nothing", "address"
+    ]
   }
 }

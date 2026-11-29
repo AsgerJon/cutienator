@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
@@ -41,7 +43,10 @@ class QGeoMapPolygonGeometry(QGeoMapItemGeometry):
 
   Every function of Qt's QGeoMapPolygonGeometry that has a ritual and that
   Python can call so far, 3 names in all: 'setAssumeSimple', 'srcPath',
-  'maxCoord'. It can be made from Python, in 1 way; see '__init__'.
+  'maxCoord'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QGeoMapPolygonGeometry that Python can read are attributes,
+  3 in all: 'srcPath_', 'maxCoord_', 'assumeSimple_'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +106,55 @@ class QGeoMapPolygonGeometry(QGeoMapItemGeometry):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoMapPolygonGeometry, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  srcPath_ = Field()
+  maxCoord_ = Field()
+  assumeSimple_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @srcPath_.GET
+  def _getSrcPath_(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath QGeoMapPolygonGeometry::srcPath_' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoMapPolygonGeometry. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPainterPath QGeoMapPolygonGeometry::srcPath_
+    address = self.uglySide.call(
+        'ritual_get_22QGeoMapPolygonGeometry8srcPath_',
+    )
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @maxCoord_.GET
+  def _getMaxCoord_(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGeoMapPolygonGeometry::maxCoord_'.
+    """
+    #  reads the data member qreal QGeoMapPolygonGeometry::maxCoord_
+    return self.uglySide.call(
+        'ritual_get_22QGeoMapPolygonGeometry9maxCoord_',
+    )
+
+  @assumeSimple_.GET
+  def _getAssumeSimple_(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoMapPolygonGeometry::assumeSimple_'.
+    """
+    #  reads the data member bool QGeoMapPolygonGeometry::assumeSimple_
+    return self.uglySide.call(
+        'ritual_get_22QGeoMapPolygonGeometry13assumeSimple_',
+    )
 
   def srcPath(self) -> QPainterPath:
     """
@@ -143,6 +191,46 @@ class QGeoMapPolygonGeometry(QGeoMapItemGeometry):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @srcPath_.SET
+  def _setSrcPath_(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath QGeoMapPolygonGeometry::srcPath_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('srcPath_', value, QPainterPath)
+    #  writes the data member QPainterPath QGeoMapPolygonGeometry::srcPath_
+    self.uglySide.call(
+        'ritual_set_22QGeoMapPolygonGeometry8srcPath_', self._valueOf(value),
+    )
+
+  @maxCoord_.SET
+  def _setMaxCoord_(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGeoMapPolygonGeometry::maxCoord_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('maxCoord_', value, int, float)
+    #  writes the data member qreal QGeoMapPolygonGeometry::maxCoord_
+    self.uglySide.call(
+        'ritual_set_22QGeoMapPolygonGeometry9maxCoord_', value,
+    )
+
+  @assumeSimple_.SET
+  def _setAssumeSimple_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoMapPolygonGeometry::assumeSimple_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('assumeSimple_', value, bool)
+    #  writes the data member bool QGeoMapPolygonGeometry::assumeSimple_
+    self.uglySide.call(
+        'ritual_set_22QGeoMapPolygonGeometry13assumeSimple_', value,
+    )
 
   @overload(bool)
   def setAssumeSimple(self, value: bool) -> None:

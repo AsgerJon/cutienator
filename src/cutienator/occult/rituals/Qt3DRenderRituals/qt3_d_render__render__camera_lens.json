@@ -22,6 +22,30 @@
       "address",
       "address",
       "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render10CameraLens14m_renderAspect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10CameraLens14m_renderAspect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render10CameraLens23m_pendingViewAllRequest": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10CameraLens23m_pendingViewAllRequest": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render10CameraLens12m_projection": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10CameraLens12m_projection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render10CameraLens10m_exposure": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10CameraLens10m_exposure": [
+      "nothing", "address", "float"
     ]
   }
 }

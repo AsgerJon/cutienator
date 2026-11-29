@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QSceneLoaderPrivate(Qt3DCore.QComponentPrivate):
   Every function of Qt's Qt3DRender::QSceneLoaderPrivate that has a ritual
   and that Python can call so far, 4 names in all: 'setStatus',
   'setSceneRoot', 'q_func', 'populateEntityMap'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QSceneLoaderPrivate that Python can read are attributes, 3 in
+  all: 'm_source', 'm_status', 'm_subTreeRoot'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +93,14 @@ class QSceneLoaderPrivate(Qt3DCore.QComponentPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QSceneLoaderPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_source = Field()
+  m_status = Field()
+  m_subTreeRoot = Field()
 
   #  Virtual Variables
 
@@ -96,9 +108,95 @@ class QSceneLoaderPrivate(Qt3DCore.QComponentPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl Qt3DRender::QSceneLoaderPrivate::m_source'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::QSceneLoaderPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl Qt3DRender::QSceneLoaderPrivate::m_source
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender19QSceneLoaderPrivate8m_source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_status.GET
+  def _getM_status(self) -> Qt3DRender.QSceneLoader.Status:
+    """
+    Reads Qt's data member 'Qt3DRender::QSceneLoader::Status
+    Qt3DRender::QSceneLoaderPrivate::m_status'.
+    """
+    #  reads the data member QSceneLoader::Status
+    #      Qt3DRender::QSceneLoaderPrivate::m_status
+    return Qt3DRender.QSceneLoader.Status(self.uglySide.call(
+        'ritual_get_10Qt3DRender19QSceneLoaderPrivate8m_status',
+    ))
+
+  @m_subTreeRoot.GET
+  def _getM_subTreeRoot(self) -> Optional[Qt3DCore.QEntity]:
+    """
+    Reads Qt's data member 'Qt3DCore::QEntity *
+    Qt3DRender::QSceneLoaderPrivate::m_subTreeRoot'.
+    """
+    #  reads the data member Qt3DCore::QEntity *
+    #      Qt3DRender::QSceneLoaderPrivate::m_subTreeRoot
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender19QSceneLoaderPrivate13m_subTreeRoot',
+    )
+    return Qt3DCore.QEntity._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl Qt3DRender::QSceneLoaderPrivate::m_source'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl Qt3DRender::QSceneLoaderPrivate::m_source
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender19QSceneLoaderPrivate8m_source',
+        self._valueOf(value),
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: Qt3DRender.QSceneLoader.Status) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QSceneLoader::Status
+    Qt3DRender::QSceneLoaderPrivate::m_status'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QSceneLoader.Status):
+      raise TypeException('m_status', value, Qt3DRender.QSceneLoader.Status)
+    #  writes the data member QSceneLoader::Status
+    #      Qt3DRender::QSceneLoaderPrivate::m_status
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender19QSceneLoaderPrivate8m_status', value.value,
+    )
+
+  @m_subTreeRoot.SET
+  def _setM_subTreeRoot(self, value: Qt3DCore.QEntity) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QEntity *
+    Qt3DRender::QSceneLoaderPrivate::m_subTreeRoot'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QEntity, NoneType)):
+      raise TypeException('m_subTreeRoot', value, Qt3DCore.QEntity, NoneType)
+    #  writes the data member Qt3DCore::QEntity *
+    #      Qt3DRender::QSceneLoaderPrivate::m_subTreeRoot
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender19QSceneLoaderPrivate13m_subTreeRoot',
+        self._addressOf(value),
+    )
 
   @overload(Qt3DRender.QSceneLoader.Status)
   def setStatus(self, status: Qt3DRender.QSceneLoader.Status) -> None:

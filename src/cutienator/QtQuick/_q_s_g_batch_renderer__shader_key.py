@@ -15,7 +15,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QSGRendererInterface
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ShaderKey(CuteMixin, metaclass=MetaCute):
@@ -31,8 +45,10 @@ class ShaderKey(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSGBatchRenderer::ShaderKey yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSGBatchRenderer::ShaderKey yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSGBatchRenderer::ShaderKey that Python can read are attributes, 3 in all:
+  'type', 'renderMode', 'multiViewCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +93,14 @@ class ShaderKey(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBatchRenderer::ShaderKey, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  type = Field()
+  renderMode = Field()
+  multiViewCount = Field()
 
   #  Virtual Variables
 
@@ -84,9 +108,92 @@ class ShaderKey(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.GET
+  def _getType(self) -> Optional[QSGMaterialType]:
+    """
+    Reads Qt's data member 'QSGMaterialType *
+    QSGBatchRenderer::ShaderKey::type'.
+    """
+    #  reads the data member QSGMaterialType *
+    #      QSGBatchRenderer::ShaderKey::type
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer9ShaderKey4type',
+    )
+    from . import QSGMaterialType
+    return QSGMaterialType._cuteAt(address)
+
+  @renderMode.GET
+  def _getRenderMode(self) -> QSGRendererInterface.RenderMode:
+    """
+    Reads Qt's data member 'QSGRendererInterface::RenderMode
+    QSGBatchRenderer::ShaderKey::renderMode'.
+    """
+    #  reads the data member QSGRendererInterface::RenderMode
+    #      QSGBatchRenderer::ShaderKey::renderMode
+    return QSGRendererInterface.RenderMode(self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer9ShaderKey10renderMode',
+    ))
+
+  @multiViewCount.GET
+  def _getMultiViewCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSGBatchRenderer::ShaderKey::multiViewCount'.
+    """
+    #  reads the data member int QSGBatchRenderer::ShaderKey::multiViewCount
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer9ShaderKey14multiViewCount',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: QSGMaterialType) -> None:
+    """
+    Writes Qt's data member 'QSGMaterialType *
+    QSGBatchRenderer::ShaderKey::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGMaterialType
+    if not isinstance(value, (QSGMaterialType, NoneType)):
+      raise TypeException('type', value, QSGMaterialType, NoneType)
+    #  writes the data member QSGMaterialType *
+    #      QSGBatchRenderer::ShaderKey::type
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer9ShaderKey4type',
+        self._addressOf(value),
+    )
+
+  @renderMode.SET
+  def _setRenderMode(self, value: QSGRendererInterface.RenderMode) -> None:
+    """
+    Writes Qt's data member 'QSGRendererInterface::RenderMode
+    QSGBatchRenderer::ShaderKey::renderMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGRendererInterface.RenderMode):
+      raise TypeException(
+          'renderMode', value, QSGRendererInterface.RenderMode)
+    #  writes the data member QSGRendererInterface::RenderMode
+    #      QSGBatchRenderer::ShaderKey::renderMode
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer9ShaderKey10renderMode', value.value,
+    )
+
+  @multiViewCount.SET
+  def _setMultiViewCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGBatchRenderer::ShaderKey::multiViewCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('multiViewCount', value, int)
+    #  writes the data member int QSGBatchRenderer::ShaderKey::multiViewCount
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer9ShaderKey14multiViewCount', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,9 +203,60 @@ class ShaderKey(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ShaderKey:
+    """
+    Gives a new QSGBatchRenderer::ShaderKey made by Qt's copy constructor: a
+    C++ QSGBatchRenderer::ShaderKey of its own, which Python owns, holding
+    what this one holds.
+    """
+    return ShaderKey(self)
+
+  def __deepcopy__(self, memo: dict) -> ShaderKey:
+    """As '__copy__': C++ copies a QSGBatchRenderer::ShaderKey whole."""
+    return ShaderKey(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGBatchRenderer::ShaderKey::ShaderKey()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-shaderkey.html#ShaderKey
+    """
+    #  QSGBatchRenderer::ShaderKey::ShaderKey()
+    self._noteCreation(ShaderKey, lambda: Rituals.call(
+        'ritual_ZN16QSGBatchRenderer9ShaderKeyC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ShaderKey) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGBatchRenderer::ShaderKey::ShaderKey(const QSGBatchRenderer::ShaderKey
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-shaderkey.html#ShaderKey
+
+    Parameters
+    ----------
+
+    other : ShaderKey
+      Passed on as a value: Qt reads the C++ QSGBatchRenderer::ShaderKey,
+      which stays Python's own.
+    """
+    #  QSGBatchRenderer::ShaderKey::ShaderKey(const
+    #      QSGBatchRenderer::ShaderKey &other)
+    self._noteCreation(ShaderKey, lambda: Rituals.call(
+        'ritual_ZN16QSGBatchRenderer9ShaderKeyC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

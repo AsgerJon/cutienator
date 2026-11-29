@@ -14,14 +14,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class EngineBase(CuteMixin, metaclass=MetaCute):
@@ -37,14 +45,24 @@ class EngineBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::EngineBase that has a ritual and that Python
-  can call so far, 1 name in all: 'internalClasses'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'internalClasses'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's QV4::EngineBase
+  that Python can read are attributes, 13 in all: 'currentStackFrame',
+  'jsStackTop', 'hasException', 'unused', 'isExecutingInRegExpJIT',
+  'isInitialized', 'inShutdown', 'isGCOngoing', 'globalObject',
+  'jsStackLimit', 'jsStackBase', 'identifierTable', 'exceptionValue'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::EngineBase::~EngineBase()': the destructor: Python removes its
     C++ QV4::EngineBase by it, and has no other use for it.
+  - Qt's 'reads the data member MemoryManager *
+    QV4::EngineBase::memoryManager': gives 'QV4::MemoryManager', which has no
+    cute class yet.
+  - Qt's 'reads the data member const void * QV4::EngineBase::cppStackLimit':
+    gives 'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -126,6 +144,24 @@ class EngineBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::EngineBase, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  currentStackFrame = Field()
+  jsStackTop = Field()
+  hasException = Field()
+  unused = Field()
+  isExecutingInRegExpJIT = Field()
+  isInitialized = Field()
+  inShutdown = Field()
+  isGCOngoing = Field()
+  globalObject = Field()
+  jsStackLimit = Field()
+  jsStackBase = Field()
+  identifierTable = Field()
+  exceptionValue = Field()
 
   #  Virtual Variables
 
@@ -133,9 +169,300 @@ class EngineBase(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @currentStackFrame.GET
+  def _getCurrentStackFrame(self) -> Optional[QV4.CppStackFrame]:
+    """
+    Reads Qt's data member 'QV4::CppStackFrame *
+    QV4::EngineBase::currentStackFrame'.
+    """
+    #  reads the data member CppStackFrame *
+    #      QV4::EngineBase::currentStackFrame
+    address = self.uglySide.call(
+        'ritual_get_3QV410EngineBase17currentStackFrame',
+    )
+    return QV4.CppStackFrame._cuteAt(address)
+
+  @jsStackTop.GET
+  def _getJsStackTop(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'QV4::Value * QV4::EngineBase::jsStackTop'.
+    """
+    #  reads the data member Value * QV4::EngineBase::jsStackTop
+    address = self.uglySide.call('ritual_get_3QV410EngineBase10jsStackTop')
+    return QV4.Value._cuteAt(address)
+
+  @hasException.GET
+  def _getHasException(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QV4::EngineBase::hasException'.
+    """
+    #  reads the data member quint8 QV4::EngineBase::hasException
+    return self.uglySide.call('ritual_get_3QV410EngineBase12hasException')
+
+  @unused.GET
+  def _getUnused(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QV4::EngineBase::unused'.
+    """
+    #  reads the data member quint16 QV4::EngineBase::unused
+    return self.uglySide.call('ritual_get_3QV410EngineBase6unused')
+
+  @isExecutingInRegExpJIT.GET
+  def _getIsExecutingInRegExpJIT(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QV4::EngineBase::isExecutingInRegExpJIT'.
+    """
+    #  reads the data member quint8 QV4::EngineBase::isExecutingInRegExpJIT
+    return self.uglySide.call(
+        'ritual_get_3QV410EngineBase22isExecutingInRegExpJIT',
+    )
+
+  @isInitialized.GET
+  def _getIsInitialized(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QV4::EngineBase::isInitialized'.
+    """
+    #  reads the data member quint8 QV4::EngineBase::isInitialized
+    return self.uglySide.call('ritual_get_3QV410EngineBase13isInitialized')
+
+  @inShutdown.GET
+  def _getInShutdown(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QV4::EngineBase::inShutdown'.
+    """
+    #  reads the data member quint8 QV4::EngineBase::inShutdown
+    return self.uglySide.call('ritual_get_3QV410EngineBase10inShutdown')
+
+  @isGCOngoing.GET
+  def _getIsGCOngoing(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QV4::EngineBase::isGCOngoing'.
+    """
+    #  reads the data member quint8 QV4::EngineBase::isGCOngoing
+    return self.uglySide.call('ritual_get_3QV410EngineBase11isGCOngoing')
+
+  @globalObject.GET
+  def _getGlobalObject(self) -> Optional[QV4.Object]:
+    """
+    Reads Qt's data member 'QV4::Object * QV4::EngineBase::globalObject'.
+    """
+    #  reads the data member Object * QV4::EngineBase::globalObject
+    address = self.uglySide.call('ritual_get_3QV410EngineBase12globalObject')
+    return QV4.Object._cuteAt(address)
+
+  @jsStackLimit.GET
+  def _getJsStackLimit(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'QV4::Value * QV4::EngineBase::jsStackLimit'.
+    """
+    #  reads the data member Value * QV4::EngineBase::jsStackLimit
+    address = self.uglySide.call('ritual_get_3QV410EngineBase12jsStackLimit')
+    return QV4.Value._cuteAt(address)
+
+  @jsStackBase.GET
+  def _getJsStackBase(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'QV4::Value * QV4::EngineBase::jsStackBase'.
+    """
+    #  reads the data member Value * QV4::EngineBase::jsStackBase
+    address = self.uglySide.call('ritual_get_3QV410EngineBase11jsStackBase')
+    return QV4.Value._cuteAt(address)
+
+  @identifierTable.GET
+  def _getIdentifierTable(self) -> Optional[QV4.IdentifierTable]:
+    """
+    Reads Qt's data member 'QV4::IdentifierTable *
+    QV4::EngineBase::identifierTable'.
+    """
+    #  reads the data member IdentifierTable *
+    #      QV4::EngineBase::identifierTable
+    address = self.uglySide.call(
+        'ritual_get_3QV410EngineBase15identifierTable',
+    )
+    return QV4.IdentifierTable._cuteAt(address)
+
+  @exceptionValue.GET
+  def _getExceptionValue(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'QV4::Value * QV4::EngineBase::exceptionValue'.
+    """
+    #  reads the data member Value * QV4::EngineBase::exceptionValue
+    address = self.uglySide.call(
+        'ritual_get_3QV410EngineBase14exceptionValue',
+    )
+    return QV4.Value._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentStackFrame.SET
+  def _setCurrentStackFrame(self, value: QV4.CppStackFrame) -> None:
+    """
+    Writes Qt's data member 'QV4::CppStackFrame *
+    QV4::EngineBase::currentStackFrame'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.CppStackFrame, NoneType)):
+      raise TypeException(
+          'currentStackFrame', value, QV4.CppStackFrame, NoneType)
+    #  writes the data member CppStackFrame *
+    #      QV4::EngineBase::currentStackFrame
+    self.uglySide.call(
+        'ritual_set_3QV410EngineBase17currentStackFrame',
+        self._addressOf(value),
+    )
+
+  @jsStackTop.SET
+  def _setJsStackTop(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value * QV4::EngineBase::jsStackTop'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('jsStackTop', value, QV4.Value, NoneType)
+    #  writes the data member Value * QV4::EngineBase::jsStackTop
+    self.uglySide.call(
+        'ritual_set_3QV410EngineBase10jsStackTop', self._addressOf(value),
+    )
+
+  @hasException.SET
+  def _setHasException(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QV4::EngineBase::hasException'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasException', value, int)
+    #  writes the data member quint8 QV4::EngineBase::hasException
+    self.uglySide.call('ritual_set_3QV410EngineBase12hasException', value)
+
+  @unused.SET
+  def _setUnused(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QV4::EngineBase::unused'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('unused', value, int)
+    #  writes the data member quint16 QV4::EngineBase::unused
+    self.uglySide.call('ritual_set_3QV410EngineBase6unused', value)
+
+  @isExecutingInRegExpJIT.SET
+  def _setIsExecutingInRegExpJIT(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QV4::EngineBase::isExecutingInRegExpJIT'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isExecutingInRegExpJIT', value, int)
+    #  writes the data member quint8 QV4::EngineBase::isExecutingInRegExpJIT
+    self.uglySide.call(
+        'ritual_set_3QV410EngineBase22isExecutingInRegExpJIT', value,
+    )
+
+  @isInitialized.SET
+  def _setIsInitialized(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QV4::EngineBase::isInitialized'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isInitialized', value, int)
+    #  writes the data member quint8 QV4::EngineBase::isInitialized
+    self.uglySide.call('ritual_set_3QV410EngineBase13isInitialized', value)
+
+  @inShutdown.SET
+  def _setInShutdown(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QV4::EngineBase::inShutdown'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inShutdown', value, int)
+    #  writes the data member quint8 QV4::EngineBase::inShutdown
+    self.uglySide.call('ritual_set_3QV410EngineBase10inShutdown', value)
+
+  @isGCOngoing.SET
+  def _setIsGCOngoing(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QV4::EngineBase::isGCOngoing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isGCOngoing', value, int)
+    #  writes the data member quint8 QV4::EngineBase::isGCOngoing
+    self.uglySide.call('ritual_set_3QV410EngineBase11isGCOngoing', value)
+
+  @globalObject.SET
+  def _setGlobalObject(self, value: QV4.Object) -> None:
+    """
+    Writes Qt's data member 'QV4::Object * QV4::EngineBase::globalObject'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Object, NoneType)):
+      raise TypeException('globalObject', value, QV4.Object, NoneType)
+    #  writes the data member Object * QV4::EngineBase::globalObject
+    self.uglySide.call(
+        'ritual_set_3QV410EngineBase12globalObject', self._addressOf(value),
+    )
+
+  @jsStackLimit.SET
+  def _setJsStackLimit(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value * QV4::EngineBase::jsStackLimit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('jsStackLimit', value, QV4.Value, NoneType)
+    #  writes the data member Value * QV4::EngineBase::jsStackLimit
+    self.uglySide.call(
+        'ritual_set_3QV410EngineBase12jsStackLimit', self._addressOf(value),
+    )
+
+  @jsStackBase.SET
+  def _setJsStackBase(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value * QV4::EngineBase::jsStackBase'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('jsStackBase', value, QV4.Value, NoneType)
+    #  writes the data member Value * QV4::EngineBase::jsStackBase
+    self.uglySide.call(
+        'ritual_set_3QV410EngineBase11jsStackBase', self._addressOf(value),
+    )
+
+  @identifierTable.SET
+  def _setIdentifierTable(self, value: QV4.IdentifierTable) -> None:
+    """
+    Writes Qt's data member 'QV4::IdentifierTable *
+    QV4::EngineBase::identifierTable'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.IdentifierTable, NoneType)):
+      raise TypeException(
+          'identifierTable', value, QV4.IdentifierTable, NoneType)
+    #  writes the data member IdentifierTable *
+    #      QV4::EngineBase::identifierTable
+    self.uglySide.call(
+        'ritual_set_3QV410EngineBase15identifierTable',
+        self._addressOf(value),
+    )
+
+  @exceptionValue.SET
+  def _setExceptionValue(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value * QV4::EngineBase::exceptionValue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('exceptionValue', value, QV4.Value, NoneType)
+    #  writes the data member Value * QV4::EngineBase::exceptionValue
+    self.uglySide.call(
+        'ritual_set_3QV410EngineBase14exceptionValue',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,9 +472,54 @@ class EngineBase(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> EngineBase:
+    """
+    Gives a new QV4::EngineBase made by Qt's copy constructor: a C++
+    QV4::EngineBase of its own, which Python owns, holding what this one
+    holds.
+    """
+    return EngineBase(self)
+
+  def __deepcopy__(self, memo: dict) -> EngineBase:
+    """As '__copy__': C++ copies a QV4::EngineBase whole."""
+    return EngineBase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::EngineBase::EngineBase()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-enginebase.html#EngineBase
+    """
+    #  QV4::EngineBase::EngineBase()
+    self._noteCreation(EngineBase, lambda: Rituals.call(
+        'ritual_ZN3QV410EngineBaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: EngineBase) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::EngineBase::EngineBase(const
+    QV4::EngineBase &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-enginebase.html#EngineBase
+
+    Parameters
+    ----------
+
+    other : EngineBase
+      Passed on as a value: Qt reads the C++ QV4::EngineBase, which stays
+      Python's own.
+    """
+    #  QV4::EngineBase::EngineBase(const QV4::EngineBase &other)
+    self._noteCreation(EngineBase, lambda: Rituals.call(
+        'ritual_ZN3QV410EngineBaseC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

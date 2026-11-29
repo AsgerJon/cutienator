@@ -122,3 +122,35 @@ QActionEvent *ritual_own_ZNK12QActionEvent5cloneEv(
 }
 
 #endif  // QT_CONFIG(action)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(action)
+
+//  reads the data member QAction * QActionEvent::m_action
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_12QActionEvent8m_action(QActionEvent *self) {
+  return self->m_action;
+}
+
+//  writes the data member QAction * QActionEvent::m_action
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QActionEvent8m_action(QActionEvent *self, QAction *value) {
+  self->m_action = value;
+}
+
+//  reads the data member QAction * QActionEvent::m_before
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_12QActionEvent8m_before(QActionEvent *self) {
+  return self->m_before;
+}
+
+//  writes the data member QAction * QActionEvent::m_before
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QActionEvent8m_before(QActionEvent *self, QAction *value) {
+  self->m_before = value;
+}
+
+#endif  // QT_CONFIG(action)

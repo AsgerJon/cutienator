@@ -59,3 +59,21 @@ QColor *ritual_ZNK17QSGSimpleRectNode5colorEv(
     const QSGSimpleRectNode *self) {
   return new QColor(self->color());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member void * QSGSimpleRectNode::reserved
+extern "C" Q_DECL_EXPORT
+void *ritual_get_17QSGSimpleRectNode8reserved(QSGSimpleRectNode *self) {
+  return self->reserved;
+}
+
+//  writes the data member void * QSGSimpleRectNode::reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGSimpleRectNode8reserved(
+    QSGSimpleRectNode *self,
+    void *value) {
+  self->reserved = value;
+}

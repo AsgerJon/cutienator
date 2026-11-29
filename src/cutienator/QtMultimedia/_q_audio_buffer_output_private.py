@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QAudioBufferOutputPrivate(QObjectPrivate):
 
   Every function of Qt's QAudioBufferOutputPrivate that has a ritual and that
   Python can call so far, 1 name in all: 'exchangeMediaPlayer'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAudioBufferOutputPrivate that Python can read are attributes, 2 in all:
+  'format', 'mediaPlayer'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -126,6 +130,13 @@ class QAudioBufferOutputPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAudioBufferOutputPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  format = Field()
+  mediaPlayer = Field()
 
   #  Virtual Variables
 
@@ -133,9 +144,70 @@ class QAudioBufferOutputPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @format.GET
+  def _getFormat(self) -> QAudioFormat:
+    """
+    Reads Qt's data member 'QAudioFormat QAudioBufferOutputPrivate::format'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QAudioBufferOutputPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAudioFormat QAudioBufferOutputPrivate::format
+    address = self.uglySide.call(
+        'ritual_get_25QAudioBufferOutputPrivate6format',
+    )
+    from . import QAudioFormat
+    return QAudioFormat._cuteInside(address, self)
+
+  @mediaPlayer.GET
+  def _getMediaPlayer(self) -> Optional[QMediaPlayer]:
+    """
+    Reads Qt's data member 'QMediaPlayer *
+    QAudioBufferOutputPrivate::mediaPlayer'.
+    """
+    #  reads the data member QMediaPlayer *
+    #      QAudioBufferOutputPrivate::mediaPlayer
+    address = self.uglySide.call(
+        'ritual_get_25QAudioBufferOutputPrivate11mediaPlayer',
+    )
+    from . import QMediaPlayer
+    return QMediaPlayer._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @format.SET
+  def _setFormat(self, value: QAudioFormat) -> None:
+    """
+    Writes Qt's data member 'QAudioFormat QAudioBufferOutputPrivate::format'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAudioFormat
+    if not isinstance(value, QAudioFormat):
+      raise TypeException('format', value, QAudioFormat)
+    #  writes the data member QAudioFormat QAudioBufferOutputPrivate::format
+    self.uglySide.call(
+        'ritual_set_25QAudioBufferOutputPrivate6format',
+        self._valueOf(value),
+    )
+
+  @mediaPlayer.SET
+  def _setMediaPlayer(self, value: QMediaPlayer) -> None:
+    """
+    Writes Qt's data member 'QMediaPlayer *
+    QAudioBufferOutputPrivate::mediaPlayer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QMediaPlayer
+    if not isinstance(value, (QMediaPlayer, NoneType)):
+      raise TypeException('mediaPlayer', value, QMediaPlayer, NoneType)
+    #  writes the data member QMediaPlayer *
+    #      QAudioBufferOutputPrivate::mediaPlayer
+    self.uglySide.call(
+        'ritual_set_25QAudioBufferOutputPrivate11mediaPlayer',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,8 +221,9 @@ class QAudioBufferOutputPrivate(QObjectPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
   @overload(QAudioFormat)
-  def __init__(self, format: QAudioFormat) -> None:
+  def __init__(self, format: Optional[QAudioFormat] = None) -> None:
     """
     Notes what was given, for Qt's
     'QAudioBufferOutputPrivate::QAudioBufferOutputPrivate(const QAudioFormat
@@ -162,12 +235,16 @@ class QAudioBufferOutputPrivate(QObjectPrivate):
     Parameters
     ----------
 
-    format : QAudioFormat
+    format : Optional[QAudioFormat]
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: a new 'QAudioFormat()' is then
+      passed on.
     """
     #  QAudioBufferOutputPrivate::QAudioBufferOutputPrivate(const
     #      QAudioFormat &format)
+    if format is None:
+      from . import QAudioFormat
+      format = QAudioFormat()
     self._noteCreation(QAudioBufferOutputPrivate, lambda: Rituals.call(
         'ritual_ZN25QAudioBufferOutputPrivateC1ERK12QAudioFormat',
         self._valueOf(format),

@@ -74,3 +74,62 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QRhiTextureUploadEntryD1Ev(QRhiTextureUploadEntry *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiTextureUploadEntry::QRhiTextureUploadEntry(const
+//      QRhiTextureUploadEntry &other)
+extern "C" Q_DECL_EXPORT
+QRhiTextureUploadEntry *ritual_ZN22QRhiTextureUploadEntryC1ERKS_(
+    const QRhiTextureUploadEntry *other) {
+  return new QRhiTextureUploadEntry(*other);
+}
+
+//  reads the data member int QRhiTextureUploadEntry::m_layer
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QRhiTextureUploadEntry7m_layer(
+    QRhiTextureUploadEntry *self) {
+  return self->m_layer;
+}
+
+//  writes the data member int QRhiTextureUploadEntry::m_layer
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QRhiTextureUploadEntry7m_layer(
+    QRhiTextureUploadEntry *self,
+    int value) {
+  self->m_layer = value;
+}
+
+//  reads the data member int QRhiTextureUploadEntry::m_level
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QRhiTextureUploadEntry7m_level(
+    QRhiTextureUploadEntry *self) {
+  return self->m_level;
+}
+
+//  writes the data member int QRhiTextureUploadEntry::m_level
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QRhiTextureUploadEntry7m_level(
+    QRhiTextureUploadEntry *self,
+    int value) {
+  self->m_level = value;
+}
+
+//  reads the data member QRhiTextureSubresourceUploadDescription
+//      QRhiTextureUploadEntry::m_desc
+extern "C" Q_DECL_EXPORT
+QRhiTextureSubresourceUploadDescription *ritual_get_22QRhiTextureUploadEntry6m_desc(
+    QRhiTextureUploadEntry *self) {
+  return &self->m_desc;
+}
+
+//  writes the data member QRhiTextureSubresourceUploadDescription
+//      QRhiTextureUploadEntry::m_desc
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QRhiTextureUploadEntry6m_desc(
+    QRhiTextureUploadEntry *self,
+    const QRhiTextureSubresourceUploadDescription *value) {
+  self->m_desc = *value;
+}

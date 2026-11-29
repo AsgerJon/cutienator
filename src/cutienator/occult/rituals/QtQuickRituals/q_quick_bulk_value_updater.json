@@ -17,6 +17,7 @@
     ],
     "ritual_own_ZNK22QQuickBulkValueUpdater12debugUpdaterE6QDebugi": [
       "nothing", "address", "address", "int"
-    ]
+    ],
+    "ritual_ZN22QQuickBulkValueUpdaterC1Ev": ["address"]
   }
 }

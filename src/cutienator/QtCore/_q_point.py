@@ -39,7 +39,7 @@ class QPoint(CuteMixin, metaclass=MetaCute):
   'manhattanLength', 'transposed', '__iadd__', '__isub__', '__imul__',
   '__itruediv__', 'dotProduct', '__eq__', '__ne__', '__add__', '__sub__',
   '__mul__', '__rmul__', '__pos__', '__neg__', '__truediv__', 'toPointF'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +58,7 @@ class QPoint(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 34 functions Qt declares: 2 takes or gives a type that cannot be
+  2 of the 35 functions Qt declares: 2 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -241,6 +241,17 @@ class QPoint(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPoint:
+    """
+    Gives a new QPoint made by Qt's copy constructor: a C++ QPoint of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QPoint(self)
+
+  def __deepcopy__(self, memo: dict) -> QPoint:
+    """As '__copy__': C++ copies a QPoint whole."""
+    return QPoint(self)
 
   @overload(THIS)
   def __iadd__(self, p: QPoint) -> QPoint:
@@ -714,6 +725,26 @@ class QPoint(CuteMixin, metaclass=MetaCute):
     #  QPoint::QPoint(int xpos, int ypos)
     self._noteCreation(QPoint, lambda: Rituals.call(
         'ritual_ZN6QPointC1Eii', xpos, ypos,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPoint) -> None:
+    """
+    Notes what was given, for Qt's 'QPoint::QPoint(const QPoint &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpoint.html#QPoint
+
+    Parameters
+    ----------
+
+    other : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+    """
+    #  QPoint::QPoint(const QPoint &other)
+    self._noteCreation(QPoint, lambda: Rituals.call(
+        'ritual_ZN6QPointC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

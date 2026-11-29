@@ -8,6 +8,33 @@
     "ritual_ZN19QWidgetPaintContextC1EP12QPaintDeviceRK7QRegionRK6QPoint6QFlagsIN14QWidgetPrivate14DrawWidgetFlagEEP8QPainterP21QWidgetRepaintManager": [
       "address", "address", "address", "address", "int", "address", "address"
     ],
-    "ritual_ZN19QWidgetPaintContextD1Ev": ["nothing", "address"]
+    "ritual_ZN19QWidgetPaintContextD1Ev": ["nothing", "address"],
+    "ritual_ZN19QWidgetPaintContextC1ERKS_": ["address", "address"],
+    "ritual_get_19QWidgetPaintContext4pdev": ["address", "address"],
+    "ritual_set_19QWidgetPaintContext4pdev": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QWidgetPaintContext3rgn": ["address", "address"],
+    "ritual_set_19QWidgetPaintContext3rgn": ["nothing", "address", "address"],
+    "ritual_get_19QWidgetPaintContext6offset": ["address", "address"],
+    "ritual_set_19QWidgetPaintContext6offset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QWidgetPaintContext5flags": ["int", "address"],
+    "ritual_set_19QWidgetPaintContext5flags": ["nothing", "address", "int"],
+    "ritual_get_19QWidgetPaintContext13sharedPainter": ["address", "address"],
+    "ritual_set_19QWidgetPaintContext13sharedPainter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QWidgetPaintContext14repaintManager": [
+      "address", "address"
+    ],
+    "ritual_set_19QWidgetPaintContext14repaintManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QWidgetPaintContext7painter": ["address", "address"],
+    "ritual_set_19QWidgetPaintContext7painter": [
+      "nothing", "address", "address"
+    ]
   }
 }

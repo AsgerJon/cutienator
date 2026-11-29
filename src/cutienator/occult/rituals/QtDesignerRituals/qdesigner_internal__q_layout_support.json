@@ -139,6 +139,30 @@
     ],
     "ritual_drop_qdesigner_internal_QLayoutSupport__std_pair_int_int": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal14QLayoutSupport12m_formWindow": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14QLayoutSupport12m_formWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14QLayoutSupport8m_helper": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14QLayoutSupport8m_helper": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14QLayoutSupport14m_currentIndex": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal14QLayoutSupport14m_currentIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal14QLayoutSupport19m_currentInsertMode": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal14QLayoutSupport19m_currentInsertMode": [
+      "nothing", "address", "int"
     ]
   }
 }

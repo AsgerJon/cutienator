@@ -11,6 +11,51 @@
     "ritual_ZN38QAbstract3DSeriesThemeOverrideBitFieldC1Ev": ["address"],
     "ritual_ZN38QAbstract3DSeriesThemeOverrideBitFieldD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN38QAbstract3DSeriesThemeOverrideBitFieldC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_38QAbstract3DSeriesThemeOverrideBitField18colorStyleOverride": [
+      "bool", "address"
+    ],
+    "ritual_set_38QAbstract3DSeriesThemeOverrideBitField18colorStyleOverride": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_38QAbstract3DSeriesThemeOverrideBitField17baseColorOverride": [
+      "bool", "address"
+    ],
+    "ritual_set_38QAbstract3DSeriesThemeOverrideBitField17baseColorOverride": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_38QAbstract3DSeriesThemeOverrideBitField20baseGradientOverride": [
+      "bool", "address"
+    ],
+    "ritual_set_38QAbstract3DSeriesThemeOverrideBitField20baseGradientOverride": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_38QAbstract3DSeriesThemeOverrideBitField28singleHighlightColorOverride": [
+      "bool", "address"
+    ],
+    "ritual_set_38QAbstract3DSeriesThemeOverrideBitField28singleHighlightColorOverride": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_38QAbstract3DSeriesThemeOverrideBitField31singleHighlightGradientOverride": [
+      "bool", "address"
+    ],
+    "ritual_set_38QAbstract3DSeriesThemeOverrideBitField31singleHighlightGradientOverride": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_38QAbstract3DSeriesThemeOverrideBitField27multiHighlightColorOverride": [
+      "bool", "address"
+    ],
+    "ritual_set_38QAbstract3DSeriesThemeOverrideBitField27multiHighlightColorOverride": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_38QAbstract3DSeriesThemeOverrideBitField30multiHighlightGradientOverride": [
+      "bool", "address"
+    ],
+    "ritual_set_38QAbstract3DSeriesThemeOverrideBitField30multiHighlightGradientOverride": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -45,6 +45,59 @@
     ],
     "ritual_own_ZN19QPaintEnginePrivate12nativeHandleEv": [
       "address", "address"
+    ],
+    "ritual_ZN19QPaintEnginePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_19QPaintEnginePrivate4pdev": ["address", "address"],
+    "ritual_set_19QPaintEnginePrivate4pdev": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QPaintEnginePrivate5q_ptr": ["address", "address"],
+    "ritual_set_19QPaintEnginePrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QPaintEnginePrivate14baseSystemClip": [
+      "address", "address"
+    ],
+    "ritual_set_19QPaintEnginePrivate14baseSystemClip": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QPaintEnginePrivate10systemClip": ["address", "address"],
+    "ritual_set_19QPaintEnginePrivate10systemClip": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QPaintEnginePrivate10systemRect": ["address", "address"],
+    "ritual_set_19QPaintEnginePrivate10systemRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QPaintEnginePrivate14systemViewport": [
+      "address", "address"
+    ],
+    "ritual_set_19QPaintEnginePrivate14systemViewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QPaintEnginePrivate15systemTransform": [
+      "address", "address"
+    ],
+    "ritual_set_19QPaintEnginePrivate15systemTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QPaintEnginePrivate17currentClipDevice": [
+      "address", "address"
+    ],
+    "ritual_set_19QPaintEnginePrivate17currentClipDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QPaintEnginePrivate18hasSystemTransform": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QPaintEnginePrivate18hasSystemTransform": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QPaintEnginePrivate17hasSystemViewport": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QPaintEnginePrivate17hasSystemViewport": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

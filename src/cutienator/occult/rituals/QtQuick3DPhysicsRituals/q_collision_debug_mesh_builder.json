@@ -13,6 +13,19 @@
     "ritual_ZN26QCollisionDebugMeshBuilder19generateVertexArrayEv": [
       "address", "address"
     ],
-    "ritual_ZN26QCollisionDebugMeshBuilderD1Ev": ["nothing", "address"]
+    "ritual_ZN26QCollisionDebugMeshBuilderD1Ev": ["nothing", "address"],
+    "ritual_ZN26QCollisionDebugMeshBuilderC1ERKS_": ["address", "address"],
+    "ritual_get_26QCollisionDebugMeshBuilder10m_vertices": [
+      "address", "address"
+    ],
+    "ritual_set_26QCollisionDebugMeshBuilder10m_vertices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QCollisionDebugMeshBuilder9m_normals": [
+      "address", "address"
+    ],
+    "ritual_set_26QCollisionDebugMeshBuilder9m_normals": [
+      "nothing", "address", "address"
+    ]
   }
 }

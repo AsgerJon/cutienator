@@ -9,7 +9,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class RegisterCompositeType(CuteMixin, metaclass=MetaCute):
@@ -25,9 +34,11 @@ class RegisterCompositeType(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlPrivate::RegisterCompositeType yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QQmlPrivate::RegisterCompositeType yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlPrivate::RegisterCompositeType that Python can read are attributes, 5
+  in all: 'structVersion', 'url', 'uri', 'version', 'typeName'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +84,16 @@ class RegisterCompositeType(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPrivate::RegisterCompositeType, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  structVersion = Field()
+  url = Field()
+  uri = Field()
+  version = Field()
+  typeName = Field()
 
   #  Virtual Variables
 
@@ -80,9 +101,159 @@ class RegisterCompositeType(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @structVersion.GET
+  def _getStructVersion(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlPrivate::RegisterCompositeType::structVersion'.
+    """
+    #  reads the data member int
+    #      QQmlPrivate::RegisterCompositeType::structVersion
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate21RegisterCompositeType13structVersion',
+    )
+
+  @url.GET
+  def _getUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQmlPrivate::RegisterCompositeType::url' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlPrivate::RegisterCompositeType. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl QQmlPrivate::RegisterCompositeType::url
+    address = self.uglySide.call(
+        'ritual_get_11QQmlPrivate21RegisterCompositeType3url',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @uri.GET
+  def _getUri(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char *
+    QQmlPrivate::RegisterCompositeType::uri'.
+    """
+    #  reads the data member const char *
+    #      QQmlPrivate::RegisterCompositeType::uri
+    chars = self.uglySide.call(
+        'ritual_get_11QQmlPrivate21RegisterCompositeType3uri',
+    )
+    return None if not chars else ctypes.string_at(chars).decode()
+
+  @version.GET
+  def _getVersion(self) -> QTypeRevision:
+    """
+    Reads Qt's data member 'QTypeRevision
+    QQmlPrivate::RegisterCompositeType::version' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlPrivate::RegisterCompositeType. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QTypeRevision
+    #      QQmlPrivate::RegisterCompositeType::version
+    address = self.uglySide.call(
+        'ritual_get_11QQmlPrivate21RegisterCompositeType7version',
+    )
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteInside(address, self)
+
+  @typeName.GET
+  def _getTypeName(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char *
+    QQmlPrivate::RegisterCompositeType::typeName'.
+    """
+    #  reads the data member const char *
+    #      QQmlPrivate::RegisterCompositeType::typeName
+    chars = self.uglySide.call(
+        'ritual_get_11QQmlPrivate21RegisterCompositeType8typeName',
+    )
+    return None if not chars else ctypes.string_at(chars).decode()
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @structVersion.SET
+  def _setStructVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQmlPrivate::RegisterCompositeType::structVersion'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('structVersion', value, int)
+    #  writes the data member int
+    #      QQmlPrivate::RegisterCompositeType::structVersion
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate21RegisterCompositeType13structVersion',
+        value,
+    )
+
+  @url.SET
+  def _setUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQmlPrivate::RegisterCompositeType::url'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('url', value, QUrl)
+    #  writes the data member QUrl QQmlPrivate::RegisterCompositeType::url
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate21RegisterCompositeType3url',
+        self._valueOf(value),
+    )
+
+  @uri.SET
+  def _setUri(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char *
+    QQmlPrivate::RegisterCompositeType::uri'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('uri', value, str)
+    #  writes the data member const char *
+    #      QQmlPrivate::RegisterCompositeType::uri
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate21RegisterCompositeType3uri',
+        self._bytesOf(value),
+    )
+
+  @version.SET
+  def _setVersion(self, value: QTypeRevision) -> None:
+    """
+    Writes Qt's data member 'QTypeRevision
+    QQmlPrivate::RegisterCompositeType::version'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTypeRevision
+    if not isinstance(value, QTypeRevision):
+      raise TypeException('version', value, QTypeRevision)
+    #  writes the data member QTypeRevision
+    #      QQmlPrivate::RegisterCompositeType::version
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate21RegisterCompositeType7version',
+        self._valueOf(value),
+    )
+
+  @typeName.SET
+  def _setTypeName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char *
+    QQmlPrivate::RegisterCompositeType::typeName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('typeName', value, str)
+    #  writes the data member const char *
+    #      QQmlPrivate::RegisterCompositeType::typeName
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate21RegisterCompositeType8typeName',
+        self._bytesOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,9 +263,61 @@ class RegisterCompositeType(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> RegisterCompositeType:
+    """
+    Gives a new QQmlPrivate::RegisterCompositeType made by Qt's copy
+    constructor: a C++ QQmlPrivate::RegisterCompositeType of its own, which
+    Python owns, holding what this one holds.
+    """
+    return RegisterCompositeType(self)
+
+  def __deepcopy__(self, memo: dict) -> RegisterCompositeType:
+    """As '__copy__': C++ copies a QQmlPrivate::RegisterCompositeType whole."""
+    return RegisterCompositeType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::RegisterCompositeType::RegisterCompositeType()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-registercompositetype.html
+    """
+    #  QQmlPrivate::RegisterCompositeType::RegisterCompositeType()
+    self._noteCreation(RegisterCompositeType, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate21RegisterCompositeTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RegisterCompositeType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::RegisterCompositeType::RegisterCompositeType(const
+    QQmlPrivate::RegisterCompositeType &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-registercompositetype.html
+
+    Parameters
+    ----------
+
+    other : RegisterCompositeType
+      Passed on as a value: Qt reads the C++
+      QQmlPrivate::RegisterCompositeType, which stays Python's own.
+    """
+    #  QQmlPrivate::RegisterCompositeType::RegisterCompositeType(const
+    #      QQmlPrivate::RegisterCompositeType &other)
+    self._noteCreation(RegisterCompositeType, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate21RegisterCompositeTypeC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

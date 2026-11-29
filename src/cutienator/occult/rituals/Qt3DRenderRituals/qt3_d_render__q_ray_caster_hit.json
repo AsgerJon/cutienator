@@ -41,6 +41,15 @@
     "ritual_ZN10Qt3DRender13QRayCasterHit8toStringEv": ["text", "address"],
     "ritual_ZNK10Qt3DRender13QRayCasterHit9setEntityEPN8Qt3DCore7QEntityE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_list_make_Qt3DRender__QRayCasterHit": ["address"],
+    "ritual_list_add_Qt3DRender__QRayCasterHit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DRender__QRayCasterHit": ["long long", "address"],
+    "ritual_list_at_Qt3DRender__QRayCasterHit": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__QRayCasterHit": ["nothing", "address"]
   }
 }

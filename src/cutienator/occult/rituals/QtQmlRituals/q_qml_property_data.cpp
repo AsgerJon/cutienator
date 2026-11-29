@@ -798,3 +798,177 @@ void ritual_ZNK16QQmlPropertyData10doMetacallILN11QMetaObject4CallE8EEEvP7QObjec
     void **argv) {
   self->doMetacall<QMetaObject::BindableProperty>(object, idx, argv);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQmlPropertyData::QQmlPropertyData()
+extern "C" Q_DECL_EXPORT
+QQmlPropertyData *ritual_ZN16QQmlPropertyDataC1Ev() {
+  return new QQmlPropertyData();
+}
+
+//  QQmlPropertyData::QQmlPropertyData(const QQmlPropertyData &other)
+extern "C" Q_DECL_EXPORT
+QQmlPropertyData *ritual_ZN16QQmlPropertyDataC1ERKS_(
+    const QQmlPropertyData *other) {
+  return new QQmlPropertyData(*other);
+}
+
+//  reads the data member Flags QQmlPropertyData::m_flags
+extern "C" Q_DECL_EXPORT
+QQmlPropertyData::Flags *ritual_get_16QQmlPropertyData7m_flags(
+    QQmlPropertyData *self) {
+  return &self->m_flags;
+}
+
+//  writes the data member Flags QQmlPropertyData::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData7m_flags(
+    QQmlPropertyData *self,
+    const QQmlPropertyData::Flags *value) {
+  self->m_flags = *value;
+}
+
+//  reads the data member qint16 QQmlPropertyData::m_coreIndex
+extern "C" Q_DECL_EXPORT
+qint16 ritual_get_16QQmlPropertyData11m_coreIndex(QQmlPropertyData *self) {
+  return self->m_coreIndex;
+}
+
+//  writes the data member qint16 QQmlPropertyData::m_coreIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData11m_coreIndex(
+    QQmlPropertyData *self,
+    qint16 value) {
+  self->m_coreIndex = value;
+}
+
+//  reads the data member qint16 QQmlPropertyData::m_notifyIndex
+extern "C" Q_DECL_EXPORT
+qint16 ritual_get_16QQmlPropertyData13m_notifyIndex(QQmlPropertyData *self) {
+  return self->m_notifyIndex;
+}
+
+//  writes the data member qint16 QQmlPropertyData::m_notifyIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData13m_notifyIndex(
+    QQmlPropertyData *self,
+    qint16 value) {
+  self->m_notifyIndex = value;
+}
+
+//  reads the data member qint16 QQmlPropertyData::m_overrideIndex
+extern "C" Q_DECL_EXPORT
+qint16 ritual_get_16QQmlPropertyData15m_overrideIndex(
+    QQmlPropertyData *self) {
+  return self->m_overrideIndex;
+}
+
+//  writes the data member qint16 QQmlPropertyData::m_overrideIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData15m_overrideIndex(
+    QQmlPropertyData *self,
+    qint16 value) {
+  self->m_overrideIndex = value;
+}
+
+//  reads the data member qint16
+//      QQmlPropertyData::m_metaObjectOffsetOrAliasTargetObjectId
+extern "C" Q_DECL_EXPORT
+qint16 ritual_get_16QQmlPropertyData39m_metaObjectOffsetOrAliasTargetObjectId(
+    QQmlPropertyData *self) {
+  return self->m_metaObjectOffsetOrAliasTargetObjectId;
+}
+
+//  writes the data member qint16
+//      QQmlPropertyData::m_metaObjectOffsetOrAliasTargetObjectId
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData39m_metaObjectOffsetOrAliasTargetObjectId(
+    QQmlPropertyData *self,
+    qint16 value) {
+  self->m_metaObjectOffsetOrAliasTargetObjectId = value;
+}
+
+//  reads the data member QTypeRevision QQmlPropertyData::m_revision
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_16QQmlPropertyData10m_revision(
+    QQmlPropertyData *self) {
+  return &self->m_revision;
+}
+
+//  writes the data member QTypeRevision QQmlPropertyData::m_revision
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData10m_revision(
+    QQmlPropertyData *self,
+    const QTypeRevision *value) {
+  self->m_revision = *value;
+}
+
+//  reads the data member QTypeRevision QQmlPropertyData::m_typeVersion
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_16QQmlPropertyData13m_typeVersion(
+    QQmlPropertyData *self) {
+  return &self->m_typeVersion;
+}
+
+//  writes the data member QTypeRevision QQmlPropertyData::m_typeVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData13m_typeVersion(
+    QQmlPropertyData *self,
+    const QTypeRevision *value) {
+  self->m_typeVersion = *value;
+}
+
+//  reads the data member QMetaType QQmlPropertyData::m_propType
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_get_16QQmlPropertyData10m_propType(
+    QQmlPropertyData *self) {
+  return &self->m_propType;
+}
+
+//  writes the data member QMetaType QQmlPropertyData::m_propType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData10m_propType(
+    QQmlPropertyData *self,
+    const QMetaType *value) {
+  self->m_propType = *value;
+}
+
+//  QList<QQmlPropertyData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlPropertyData> *ritual_list_make_QQmlPropertyData() {
+  return new QList<QQmlPropertyData>();
+}
+
+//  void QList<QQmlPropertyData>::append(const QQmlPropertyData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlPropertyData(
+    QList<QQmlPropertyData> *self,
+    const QQmlPropertyData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlPropertyData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlPropertyData(
+    const QList<QQmlPropertyData> *self) {
+  return self->size();
+}
+
+//  const QQmlPropertyData &QList<QQmlPropertyData>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQmlPropertyData *ritual_list_at_QQmlPropertyData(
+    const QList<QQmlPropertyData> *self,
+    long long index) {
+  return new QQmlPropertyData(self->at(index));
+}
+
+//  QList<QQmlPropertyData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlPropertyData(QList<QQmlPropertyData> *self) {
+  delete self;
+}

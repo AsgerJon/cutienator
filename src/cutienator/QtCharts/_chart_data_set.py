@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -61,7 +63,10 @@ class ChartDataSet(QObject):
   'domainForSeries', 'axisAdded', 'axisRemoved', 'seriesAdded',
   'seriesRemoved', 'reverseChanged', 'createAxes', 'selectDomain',
   'deleteAllAxes', 'deleteAllSeries', 'findMinMaxForSeries'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  ChartDataSet that Python can read are attributes, 4 in all: 'm_seriesList',
+  'm_axisList', 'm_chart', 'm_glXYSeriesDataManager'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -165,12 +170,71 @@ class ChartDataSet(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ChartDataSet, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_seriesList = Field()
+  m_axisList = Field()
+  m_chart = Field()
+  m_glXYSeriesDataManager = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_seriesList.GET
+  def _getM_seriesList(self) -> QList[QAbstractSeries]:
+    """
+    Reads Qt's data member 'QList<QAbstractSeries *>
+    ChartDataSet::m_seriesList' in place: what it gives stands for the member
+    itself, and a change made through it changes this ChartDataSet. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractSeries *>
+    #      ChartDataSet::m_seriesList
+    address = self.uglySide.call('ritual_get_12ChartDataSet12m_seriesList')
+    from . import QAbstractSeries
+    return QList[QAbstractSeries]._cuteInside(address, self)
+
+  @m_axisList.GET
+  def _getM_axisList(self) -> QList[QAbstractAxis]:
+    """
+    Reads Qt's data member 'QList<QAbstractAxis *> ChartDataSet::m_axisList'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this ChartDataSet. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QAbstractAxis *> ChartDataSet::m_axisList
+    address = self.uglySide.call('ritual_get_12ChartDataSet10m_axisList')
+    return QList[QAbstractAxis]._cuteInside(address, self)
+
+  @m_chart.GET
+  def _getM_chart(self) -> Optional[QChart]:
+    """
+    Reads Qt's data member 'QChart * ChartDataSet::m_chart'.
+    """
+    #  reads the data member QChart * ChartDataSet::m_chart
+    address = self.uglySide.call('ritual_get_12ChartDataSet7m_chart')
+    from . import QChart
+    return QChart._cuteAt(address)
+
+  @m_glXYSeriesDataManager.GET
+  def _getM_glXYSeriesDataManager(self) -> Optional[GLXYSeriesDataManager]:
+    """
+    Reads Qt's data member 'GLXYSeriesDataManager *
+    ChartDataSet::m_glXYSeriesDataManager'.
+    """
+    #  reads the data member GLXYSeriesDataManager *
+    #      ChartDataSet::m_glXYSeriesDataManager
+    address = self.uglySide.call(
+        'ritual_get_12ChartDataSet23m_glXYSeriesDataManager',
+    )
+    from . import GLXYSeriesDataManager
+    return GLXYSeriesDataManager._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -260,6 +324,75 @@ class ChartDataSet(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_seriesList.SET
+  def _setM_seriesList(self, value: QList[QAbstractSeries]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractSeries *>
+    ChartDataSet::m_seriesList'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractSeries
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractSeries](value)
+    if not isinstance(value, QList[QAbstractSeries]):
+      raise TypeException('m_seriesList', value, QList[QAbstractSeries])
+    #  writes the data member QList<QAbstractSeries *>
+    #      ChartDataSet::m_seriesList
+    self.uglySide.call(
+        'ritual_set_12ChartDataSet12m_seriesList', self._valueOf(value),
+    )
+
+  @m_axisList.SET
+  def _setM_axisList(self, value: QList[QAbstractAxis]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractAxis *>
+    ChartDataSet::m_axisList'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractAxis](value)
+    if not isinstance(value, QList[QAbstractAxis]):
+      raise TypeException('m_axisList', value, QList[QAbstractAxis])
+    #  writes the data member QList<QAbstractAxis *> ChartDataSet::m_axisList
+    self.uglySide.call(
+        'ritual_set_12ChartDataSet10m_axisList', self._valueOf(value),
+    )
+
+  @m_chart.SET
+  def _setM_chart(self, value: QChart) -> None:
+    """
+    Writes Qt's data member 'QChart * ChartDataSet::m_chart'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QChart
+    if not isinstance(value, (QChart, NoneType)):
+      raise TypeException('m_chart', value, QChart, NoneType)
+    #  writes the data member QChart * ChartDataSet::m_chart
+    self.uglySide.call(
+        'ritual_set_12ChartDataSet7m_chart', self._addressOf(value),
+    )
+
+  @m_glXYSeriesDataManager.SET
+  def _setM_glXYSeriesDataManager(
+      self,
+      value: GLXYSeriesDataManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'GLXYSeriesDataManager *
+    ChartDataSet::m_glXYSeriesDataManager'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import GLXYSeriesDataManager
+    if not isinstance(value, (GLXYSeriesDataManager, NoneType)):
+      raise TypeException(
+          'm_glXYSeriesDataManager', value, GLXYSeriesDataManager, NoneType)
+    #  writes the data member GLXYSeriesDataManager *
+    #      ChartDataSet::m_glXYSeriesDataManager
+    self.uglySide.call(
+        'ritual_set_12ChartDataSet23m_glXYSeriesDataManager',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

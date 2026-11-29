@@ -8,6 +8,24 @@
     "ritual_ZN9Qt3DInput21QInputSequencePrivateC1Ev": ["address"],
     "ritual_take_Qt3DInput_QInputSequencePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_9Qt3DInput21QInputSequencePrivate9m_timeout": [
+      "int", "address"
+    ],
+    "ritual_set_9Qt3DInput21QInputSequencePrivate9m_timeout": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9Qt3DInput21QInputSequencePrivate16m_buttonInterval": [
+      "int", "address"
+    ],
+    "ritual_set_9Qt3DInput21QInputSequencePrivate16m_buttonInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9Qt3DInput21QInputSequencePrivate11m_sequences": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput21QInputSequencePrivate11m_sequences": [
+      "nothing", "address", "address"
     ]
   }
 }

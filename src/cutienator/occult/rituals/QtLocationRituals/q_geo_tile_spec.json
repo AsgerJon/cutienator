@@ -31,6 +31,11 @@
     "ritual_ZltRK12QGeoTileSpecS1_": ["bool", "address", "address"],
     "ritual_ZNK12QGeoTileSpec7isEqualERKS_": ["bool", "address", "address"],
     "ritual_ZNK12QGeoTileSpec6isLessERKS_": ["bool", "address", "address"],
-    "ritual_ZNK12QGeoTileSpec4hashEm": ["size_t", "address", "size_t"]
+    "ritual_ZNK12QGeoTileSpec4hashEm": ["size_t", "address", "size_t"],
+    "ritual_list_make_QGeoTileSpec": ["address"],
+    "ritual_list_add_QGeoTileSpec": ["nothing", "address", "address"],
+    "ritual_list_size_QGeoTileSpec": ["long long", "address"],
+    "ritual_list_at_QGeoTileSpec": ["address", "address", "long long"],
+    "ritual_list_drop_QGeoTileSpec": ["nothing", "address"]
   }
 }

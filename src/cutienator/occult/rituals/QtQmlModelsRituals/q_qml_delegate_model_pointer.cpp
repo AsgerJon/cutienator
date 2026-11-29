@@ -117,3 +117,44 @@ void ritual_ZN24QQmlDelegateModelPointerD1Ev(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QQmlInstanceModel * QQmlDelegateModelPointer::model
+extern "C" Q_DECL_EXPORT
+QQmlInstanceModel *ritual_get_24QQmlDelegateModelPointer5model(
+    QQmlDelegateModelPointer *self) {
+  return self->model;
+}
+
+//  writes the data member QQmlInstanceModel *
+//      QQmlDelegateModelPointer::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPointer5model(
+    QQmlDelegateModelPointer *self,
+    QQmlInstanceModel *value) {
+  self->model = value;
+}
+
+//  reads the data member ConcreteType QQmlDelegateModelPointer::concrete
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModelPointer::ConcreteType ritual_get_24QQmlDelegateModelPointer8concrete(
+    QQmlDelegateModelPointer *self) {
+  return self->concrete;
+}
+
+//  writes the data member ConcreteType QQmlDelegateModelPointer::concrete
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlDelegateModelPointer8concrete(
+    QQmlDelegateModelPointer *self,
+    QQmlDelegateModelPointer::ConcreteType value) {
+  self->concrete = value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

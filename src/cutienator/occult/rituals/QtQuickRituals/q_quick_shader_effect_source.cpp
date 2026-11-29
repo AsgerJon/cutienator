@@ -1302,3 +1302,226 @@ void ritual_own_ZN24QQuickShaderEffectSource10itemChangeEN10QQuickItem10ItemChan
 
 #endif  // QT_CONFIG(quick_shadereffect)
 #endif  // QT_CONFIG(quick_shadereffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_shadereffect)
+#if QT_CONFIG(quick_shadereffect)
+
+//  reads the data member QQuickShaderEffectSourceTextureProvider *
+//      QQuickShaderEffectSource::m_provider
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffectSourceTextureProvider *ritual_get_24QQuickShaderEffectSource10m_provider(
+    QQuickShaderEffectSource *self) {
+  return self->m_provider;
+}
+
+//  writes the data member QQuickShaderEffectSourceTextureProvider *
+//      QQuickShaderEffectSource::m_provider
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShaderEffectSource10m_provider(
+    QQuickShaderEffectSource *self,
+    QQuickShaderEffectSourceTextureProvider *value) {
+  self->m_provider = value;
+}
+
+//  reads the data member QSGLayer * QQuickShaderEffectSource::m_texture
+extern "C" Q_DECL_EXPORT
+QSGLayer *ritual_get_24QQuickShaderEffectSource9m_texture(
+    QQuickShaderEffectSource *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QSGLayer * QQuickShaderEffectSource::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShaderEffectSource9m_texture(
+    QQuickShaderEffectSource *self,
+    QSGLayer *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member WrapMode QQuickShaderEffectSource::m_wrapMode
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffectSource::WrapMode ritual_get_24QQuickShaderEffectSource10m_wrapMode(
+    QQuickShaderEffectSource *self) {
+  return self->m_wrapMode;
+}
+
+//  writes the data member WrapMode QQuickShaderEffectSource::m_wrapMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShaderEffectSource10m_wrapMode(
+    QQuickShaderEffectSource *self,
+    QQuickShaderEffectSource::WrapMode value) {
+  self->m_wrapMode = value;
+}
+
+//  reads the data member QQuickItem * QQuickShaderEffectSource::m_sourceItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_24QQuickShaderEffectSource12m_sourceItem(
+    QQuickShaderEffectSource *self) {
+  return self->m_sourceItem;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickShaderEffectSource::m_sourceItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShaderEffectSource12m_sourceItem(
+    QQuickShaderEffectSource *self,
+    QQuickItem *value) {
+  self->m_sourceItem = value;
+}
+
+//  reads the data member QRectF QQuickShaderEffectSource::m_sourceRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_24QQuickShaderEffectSource12m_sourceRect(
+    QQuickShaderEffectSource *self) {
+  return &self->m_sourceRect;
+}
+
+//  writes the data member QRectF QQuickShaderEffectSource::m_sourceRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShaderEffectSource12m_sourceRect(
+    QQuickShaderEffectSource *self,
+    const QRectF *value) {
+  self->m_sourceRect = *value;
+}
+
+//  reads the data member QSize QQuickShaderEffectSource::m_textureSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_24QQuickShaderEffectSource13m_textureSize(
+    QQuickShaderEffectSource *self) {
+  return &self->m_textureSize;
+}
+
+//  writes the data member QSize QQuickShaderEffectSource::m_textureSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShaderEffectSource13m_textureSize(
+    QQuickShaderEffectSource *self,
+    const QSize *value) {
+  self->m_textureSize = *value;
+}
+
+//  reads the data member Format QQuickShaderEffectSource::m_format
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffectSource::Format ritual_get_24QQuickShaderEffectSource8m_format(
+    QQuickShaderEffectSource *self) {
+  return self->m_format;
+}
+
+//  writes the data member Format QQuickShaderEffectSource::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShaderEffectSource8m_format(
+    QQuickShaderEffectSource *self,
+    QQuickShaderEffectSource::Format value) {
+  self->m_format = value;
+}
+
+//  reads the data member int QQuickShaderEffectSource::m_samples
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickShaderEffectSource9m_samples(
+    QQuickShaderEffectSource *self) {
+  return self->m_samples;
+}
+
+//  writes the data member int QQuickShaderEffectSource::m_samples
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShaderEffectSource9m_samples(
+    QQuickShaderEffectSource *self,
+    int value) {
+  self->m_samples = value;
+}
+
+//  reads the data member uint QQuickShaderEffectSource::m_live
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QQuickShaderEffectSource6m_live(
+    QQuickShaderEffectSource *self) {
+  return self->m_live;
+}
+
+//  writes the data member uint QQuickShaderEffectSource::m_live
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShaderEffectSource6m_live(
+    QQuickShaderEffectSource *self,
+    uint value) {
+  self->m_live = value;
+}
+
+//  reads the data member uint QQuickShaderEffectSource::m_hideSource
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QQuickShaderEffectSource12m_hideSource(
+    QQuickShaderEffectSource *self) {
+  return self->m_hideSource;
+}
+
+//  writes the data member uint QQuickShaderEffectSource::m_hideSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShaderEffectSource12m_hideSource(
+    QQuickShaderEffectSource *self,
+    uint value) {
+  self->m_hideSource = value;
+}
+
+//  reads the data member uint QQuickShaderEffectSource::m_mipmap
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QQuickShaderEffectSource8m_mipmap(
+    QQuickShaderEffectSource *self) {
+  return self->m_mipmap;
+}
+
+//  writes the data member uint QQuickShaderEffectSource::m_mipmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShaderEffectSource8m_mipmap(
+    QQuickShaderEffectSource *self,
+    uint value) {
+  self->m_mipmap = value;
+}
+
+//  reads the data member uint QQuickShaderEffectSource::m_recursive
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QQuickShaderEffectSource11m_recursive(
+    QQuickShaderEffectSource *self) {
+  return self->m_recursive;
+}
+
+//  writes the data member uint QQuickShaderEffectSource::m_recursive
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShaderEffectSource11m_recursive(
+    QQuickShaderEffectSource *self,
+    uint value) {
+  self->m_recursive = value;
+}
+
+//  reads the data member uint QQuickShaderEffectSource::m_grab
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QQuickShaderEffectSource6m_grab(
+    QQuickShaderEffectSource *self) {
+  return self->m_grab;
+}
+
+//  writes the data member uint QQuickShaderEffectSource::m_grab
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShaderEffectSource6m_grab(
+    QQuickShaderEffectSource *self,
+    uint value) {
+  self->m_grab = value;
+}
+
+//  reads the data member uint QQuickShaderEffectSource::m_textureMirroring
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QQuickShaderEffectSource18m_textureMirroring(
+    QQuickShaderEffectSource *self) {
+  return self->m_textureMirroring;
+}
+
+//  writes the data member uint QQuickShaderEffectSource::m_textureMirroring
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShaderEffectSource18m_textureMirroring(
+    QQuickShaderEffectSource *self,
+    uint value) {
+  self->m_textureMirroring = value;
+}
+
+#endif  // QT_CONFIG(quick_shadereffect)
+#endif  // QT_CONFIG(quick_shadereffect)

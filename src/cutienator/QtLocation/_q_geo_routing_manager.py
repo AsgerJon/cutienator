@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QGeoRoutingManager(QObject):
   'supportedRouteOptimizations', 'supportedSegmentDetails',
   'supportedManeuverDetails', 'setLocale', 'locale', 'setMeasurementSystem',
   'measurementSystem', 'finished', 'errorOccurred'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QGeoRoutingManager that Python can read are attributes, 1 in all: 'd_ptr';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,12 +155,30 @@ class QGeoRoutingManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoRoutingManager, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QGeoRoutingManagerPrivate]:
+    """
+    Reads Qt's data member 'QGeoRoutingManagerPrivate *
+    QGeoRoutingManager::d_ptr'.
+    """
+    #  reads the data member QGeoRoutingManagerPrivate *
+    #      QGeoRoutingManager::d_ptr
+    address = self.uglySide.call('ritual_get_18QGeoRoutingManager5d_ptr')
+    from . import QGeoRoutingManagerPrivate
+    return QGeoRoutingManagerPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -371,6 +393,23 @@ class QGeoRoutingManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QGeoRoutingManagerPrivate) -> None:
+    """
+    Writes Qt's data member 'QGeoRoutingManagerPrivate *
+    QGeoRoutingManager::d_ptr'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QGeoRoutingManagerPrivate
+    if not isinstance(value, (QGeoRoutingManagerPrivate, NoneType)):
+      raise TypeException(
+          'd_ptr', value, QGeoRoutingManagerPrivate, NoneType)
+    #  writes the data member QGeoRoutingManagerPrivate *
+    #      QGeoRoutingManager::d_ptr
+    self.uglySide.call(
+        'ritual_set_18QGeoRoutingManager5d_ptr', self._addressOf(value),
+    )
 
   @overload(QLocale)
   def setLocale(self, locale: QLocale) -> None:

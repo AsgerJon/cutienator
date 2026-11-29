@@ -358,3 +358,54 @@ bool ritual_take_QQuickGridLayoutPrivate(
     void *call) {
   return static_cast<CuteQQuickGridLayoutPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuickGridLayoutPrivate::columns
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuickGridLayoutPrivate7columns(
+    QQuickGridLayoutPrivate *self) {
+  return self->columns;
+}
+
+//  writes the data member int QQuickGridLayoutPrivate::columns
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickGridLayoutPrivate7columns(
+    QQuickGridLayoutPrivate *self,
+    int value) {
+  self->columns = value;
+}
+
+//  reads the data member int QQuickGridLayoutPrivate::rows
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuickGridLayoutPrivate4rows(
+    QQuickGridLayoutPrivate *self) {
+  return self->rows;
+}
+
+//  writes the data member int QQuickGridLayoutPrivate::rows
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickGridLayoutPrivate4rows(
+    QQuickGridLayoutPrivate *self,
+    int value) {
+  self->rows = value;
+}
+
+//  reads the data member QQuickGridLayout::Flow
+//      QQuickGridLayoutPrivate::flow
+extern "C" Q_DECL_EXPORT
+QQuickGridLayout::Flow ritual_get_23QQuickGridLayoutPrivate4flow(
+    QQuickGridLayoutPrivate *self) {
+  return self->flow;
+}
+
+//  writes the data member QQuickGridLayout::Flow
+//      QQuickGridLayoutPrivate::flow
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickGridLayoutPrivate4flow(
+    QQuickGridLayoutPrivate *self,
+    QQuickGridLayout::Flow value) {
+  self->flow = value;
+}

@@ -14,9 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QStringList
 
 
 class QMimeTypeXMLData(CuteMixin, metaclass=MetaCute):
@@ -32,9 +37,11 @@ class QMimeTypeXMLData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMimeTypeXMLData that has a ritual and that Python
-  can call so far, 2 names in all: 'clear', 'addGlobPattern'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  can call so far, 2 names in all: 'clear', 'addGlobPattern'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QMimeTypeXMLData that Python can read are attributes, 5 in all:
+  'hasGlobDeleteAll', 'name', 'genericIconName', 'iconName', 'globPatterns';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +85,16 @@ class QMimeTypeXMLData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMimeTypeXMLData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  hasGlobDeleteAll = Field()
+  name = Field()
+  genericIconName = Field()
+  iconName = Field()
+  globPatterns = Field()
 
   #  Virtual Variables
 
@@ -85,9 +102,122 @@ class QMimeTypeXMLData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @hasGlobDeleteAll.GET
+  def _getHasGlobDeleteAll(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMimeTypeXMLData::hasGlobDeleteAll'.
+    """
+    #  reads the data member bool QMimeTypeXMLData::hasGlobDeleteAll
+    return self.uglySide.call(
+        'ritual_get_16QMimeTypeXMLData16hasGlobDeleteAll',
+    )
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QMimeTypeXMLData::name'.
+    """
+    #  reads the data member QString QMimeTypeXMLData::name
+    return self.uglySide.call('ritual_get_16QMimeTypeXMLData4name')
+
+  @genericIconName.GET
+  def _getGenericIconName(self) -> str:
+    """
+    Reads Qt's data member 'QString QMimeTypeXMLData::genericIconName'.
+    """
+    #  reads the data member QString QMimeTypeXMLData::genericIconName
+    return self.uglySide.call(
+        'ritual_get_16QMimeTypeXMLData15genericIconName',
+    )
+
+  @iconName.GET
+  def _getIconName(self) -> str:
+    """
+    Reads Qt's data member 'QString QMimeTypeXMLData::iconName'.
+    """
+    #  reads the data member QString QMimeTypeXMLData::iconName
+    return self.uglySide.call('ritual_get_16QMimeTypeXMLData8iconName')
+
+  @globPatterns.GET
+  def _getGlobPatterns(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QMimeTypeXMLData::globPatterns' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMimeTypeXMLData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QMimeTypeXMLData::globPatterns
+    address = self.uglySide.call(
+        'ritual_get_16QMimeTypeXMLData12globPatterns',
+    )
+    return QStringList._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hasGlobDeleteAll.SET
+  def _setHasGlobDeleteAll(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMimeTypeXMLData::hasGlobDeleteAll'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasGlobDeleteAll', value, bool)
+    #  writes the data member bool QMimeTypeXMLData::hasGlobDeleteAll
+    self.uglySide.call(
+        'ritual_set_16QMimeTypeXMLData16hasGlobDeleteAll', value,
+    )
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QMimeTypeXMLData::name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QMimeTypeXMLData::name
+    self.uglySide.call('ritual_set_16QMimeTypeXMLData4name', value)
+
+  @genericIconName.SET
+  def _setGenericIconName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QMimeTypeXMLData::genericIconName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('genericIconName', value, str)
+    #  writes the data member QString QMimeTypeXMLData::genericIconName
+    self.uglySide.call(
+        'ritual_set_16QMimeTypeXMLData15genericIconName', value,
+    )
+
+  @iconName.SET
+  def _setIconName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QMimeTypeXMLData::iconName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('iconName', value, str)
+    #  writes the data member QString QMimeTypeXMLData::iconName
+    self.uglySide.call('ritual_set_16QMimeTypeXMLData8iconName', value)
+
+  @globPatterns.SET
+  def _setGlobPatterns(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QMimeTypeXMLData::globPatterns'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('globPatterns', value, QStringList)
+    #  writes the data member QStringList QMimeTypeXMLData::globPatterns
+    self.uglySide.call(
+        'ritual_set_16QMimeTypeXMLData12globPatterns', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +227,56 @@ class QMimeTypeXMLData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMimeTypeXMLData:
+    """
+    Gives a new QMimeTypeXMLData made by Qt's copy constructor: a C++
+    QMimeTypeXMLData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMimeTypeXMLData(self)
+
+  def __deepcopy__(self, memo: dict) -> QMimeTypeXMLData:
+    """As '__copy__': C++ copies a QMimeTypeXMLData whole."""
+    return QMimeTypeXMLData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QMimeTypeXMLData::QMimeTypeXMLData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimetypexmldata.html#QMimeTypeXMLData
+    """
+    #  QMimeTypeXMLData::QMimeTypeXMLData()
+    self._noteCreation(QMimeTypeXMLData, lambda: Rituals.call(
+        'ritual_ZN16QMimeTypeXMLDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMimeTypeXMLData) -> None:
+    """
+    Notes what was given, for Qt's 'QMimeTypeXMLData::QMimeTypeXMLData(const
+    QMimeTypeXMLData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimetypexmldata.html#QMimeTypeXMLData
+
+    Parameters
+    ----------
+
+    other : QMimeTypeXMLData
+      Passed on as a value: Qt reads the C++ QMimeTypeXMLData, which stays
+      Python's own.
+    """
+    #  QMimeTypeXMLData::QMimeTypeXMLData(const QMimeTypeXMLData &other)
+    self._noteCreation(QMimeTypeXMLData, lambda: Rituals.call(
+        'ritual_ZN16QMimeTypeXMLDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -31,3 +31,19 @@ void ritual_ZN24QSequentialConstIteratorD1Ev(
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 15)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_DEPRECATED_SINCE(6, 15)
+#include <QtCore/QVariantConstPointer>
+
+//  a QVariantConstPointer a ritual of QSequentialConstIterator gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSequentialConstIterator__QVariantConstPointer(
+    QVariantConstPointer *self) {
+  delete self;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 15)

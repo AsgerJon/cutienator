@@ -11,6 +11,33 @@
     "ritual_ZNK32QQmlSortFilterProxyModelLessThanclEii": [
       "bool", "address", "int", "int"
     ],
-    "ritual_ZN32QQmlSortFilterProxyModelLessThanD1Ev": ["nothing", "address"]
+    "ritual_ZN32QQmlSortFilterProxyModelLessThanD1Ev": ["nothing", "address"],
+    "ritual_ZN32QQmlSortFilterProxyModelLessThanC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_32QQmlSortFilterProxyModelLessThan11sort_column": [
+      "int", "address"
+    ],
+    "ritual_set_32QQmlSortFilterProxyModelLessThan11sort_column": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QQmlSortFilterProxyModelLessThan13source_parent": [
+      "address", "address"
+    ],
+    "ritual_set_32QQmlSortFilterProxyModelLessThan13source_parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQmlSortFilterProxyModelLessThan12source_model": [
+      "address", "address"
+    ],
+    "ritual_set_32QQmlSortFilterProxyModelLessThan12source_model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQmlSortFilterProxyModelLessThan11proxy_model": [
+      "address", "address"
+    ],
+    "ritual_set_32QQmlSortFilterProxyModelLessThan11proxy_model": [
+      "nothing", "address", "address"
+    ]
   }
 }

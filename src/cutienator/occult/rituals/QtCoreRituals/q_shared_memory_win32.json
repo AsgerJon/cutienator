@@ -9,6 +9,10 @@
     "ritual_ZN18QSharedMemoryWin328supportsEN13QNativeIpcKey4TypeE": [
       "bool", "unsigned short"
     ],
-    "ritual_ZN18QSharedMemoryWin32D1Ev": ["nothing", "address"]
+    "ritual_ZN18QSharedMemoryWin32D1Ev": ["nothing", "address"],
+    "ritual_ZN18QSharedMemoryWin32C1Ev": ["address"],
+    "ritual_ZN18QSharedMemoryWin32C1ERKS_": ["address", "address"],
+    "ritual_get_18QSharedMemoryWin324hand": ["address", "address"],
+    "ritual_set_18QSharedMemoryWin324hand": ["nothing", "address", "address"]
   }
 }

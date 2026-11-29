@@ -46,6 +46,36 @@
     ],
     "ritual_take_qdesigner_internal_RichTextEditorDialog": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_18qdesigner_internal20RichTextEditorDialog11m_text_edit": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20RichTextEditorDialog11m_text_edit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal20RichTextEditorDialog12m_tab_widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20RichTextEditorDialog12m_tab_widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal20RichTextEditorDialog7m_state": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal20RichTextEditorDialog7m_state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal20RichTextEditorDialog6m_core": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20RichTextEditorDialog6m_core": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal20RichTextEditorDialog12m_initialTab": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal20RichTextEditorDialog12m_initialTab": [
+      "nothing", "address", "int"
     ]
   }
 }

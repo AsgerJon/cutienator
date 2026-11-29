@@ -6,6 +6,13 @@
   ],
   "sigils": {
     "ritual_ZN13QQmlImportRefC1Ev": ["address"],
-    "ritual_ZN13QQmlImportRefD1Ev": ["nothing", "address"]
+    "ritual_ZN13QQmlImportRefD1Ev": ["nothing", "address"],
+    "ritual_ZN13QQmlImportRefC1ERKS_": ["address", "address"],
+    "ritual_get_13QQmlImportRef7modules": ["address", "address"],
+    "ritual_set_13QQmlImportRef7modules": ["nothing", "address", "address"],
+    "ritual_get_13QQmlImportRef11scriptIndex": ["int", "address"],
+    "ritual_set_13QQmlImportRef11scriptIndex": ["nothing", "address", "int"],
+    "ritual_get_13QQmlImportRef11m_qualifier": ["text", "address"],
+    "ritual_set_13QQmlImportRef11m_qualifier": ["nothing", "address", "text"]
   }
 }

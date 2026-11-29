@@ -107,3 +107,24 @@ bool ritual_take_Qt3DRender_QCameraSelectorPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QCameraSelectorPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QEntity *
+//      Qt3DRender::QCameraSelectorPrivate::m_camera
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_get_10Qt3DRender22QCameraSelectorPrivate8m_camera(
+    Qt3DRender::QCameraSelectorPrivate *self) {
+  return self->m_camera;
+}
+
+//  writes the data member Qt3DCore::QEntity *
+//      Qt3DRender::QCameraSelectorPrivate::m_camera
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender22QCameraSelectorPrivate8m_camera(
+    Qt3DRender::QCameraSelectorPrivate *self,
+    Qt3DCore::QEntity *value) {
+  self->m_camera = value;
+}

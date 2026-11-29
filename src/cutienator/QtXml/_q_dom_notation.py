@@ -167,6 +167,17 @@ class QDomNotation(QDomNode):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomNotation:
+    """
+    Gives a new QDomNotation made by Qt's copy constructor: a C++
+    QDomNotation of its own, which Python owns, holding what this one holds.
+    """
+    return QDomNotation(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomNotation:
+    """As '__copy__': C++ copies a QDomNotation whole."""
+    return QDomNotation(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

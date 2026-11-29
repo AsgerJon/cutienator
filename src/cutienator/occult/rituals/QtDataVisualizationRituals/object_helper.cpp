@@ -147,3 +147,87 @@ bool ritual_take_ObjectHelper(
     void *call) {
   return static_cast<CuteObjectHelper *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ObjectHelper::ObjectHelper(const ObjectHelper &other)
+extern "C" Q_DECL_EXPORT
+ObjectHelper *ritual_ZN12ObjectHelperC1ERKS_(const ObjectHelper *other) {
+  return new CuteObjectHelper(*other);
+}
+
+//  reads the data member QString ObjectHelper::m_objectFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12ObjectHelper12m_objectFile(ObjectHelper *self) {
+  return new QString(self->m_objectFile);
+}
+
+//  writes the data member QString ObjectHelper::m_objectFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ObjectHelper12m_objectFile(
+    ObjectHelper *self,
+    const QString *value) {
+  self->m_objectFile = *value;
+}
+
+//  reads the data member QList<GLuint> ObjectHelper::m_indices
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_12ObjectHelper9m_indices(
+    ObjectHelper *self) {
+  return &self->m_indices;
+}
+
+//  writes the data member QList<GLuint> ObjectHelper::m_indices
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ObjectHelper9m_indices(
+    ObjectHelper *self,
+    const QList<unsigned int> *value) {
+  self->m_indices = *value;
+}
+
+//  reads the data member QList<QVector3D> ObjectHelper::m_indexedVertices
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_12ObjectHelper17m_indexedVertices(
+    ObjectHelper *self) {
+  return &self->m_indexedVertices;
+}
+
+//  writes the data member QList<QVector3D> ObjectHelper::m_indexedVertices
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ObjectHelper17m_indexedVertices(
+    ObjectHelper *self,
+    const QList<QVector3D> *value) {
+  self->m_indexedVertices = *value;
+}
+
+//  reads the data member QList<QVector2D> ObjectHelper::m_indexedUVs
+extern "C" Q_DECL_EXPORT
+QList<QVector2D> *ritual_get_12ObjectHelper12m_indexedUVs(
+    ObjectHelper *self) {
+  return &self->m_indexedUVs;
+}
+
+//  writes the data member QList<QVector2D> ObjectHelper::m_indexedUVs
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ObjectHelper12m_indexedUVs(
+    ObjectHelper *self,
+    const QList<QVector2D> *value) {
+  self->m_indexedUVs = *value;
+}
+
+//  reads the data member QList<QVector3D> ObjectHelper::m_indexedNormals
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_12ObjectHelper16m_indexedNormals(
+    ObjectHelper *self) {
+  return &self->m_indexedNormals;
+}
+
+//  writes the data member QList<QVector3D> ObjectHelper::m_indexedNormals
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ObjectHelper16m_indexedNormals(
+    ObjectHelper *self,
+    const QList<QVector3D> *value) {
+  self->m_indexedNormals = *value;
+}

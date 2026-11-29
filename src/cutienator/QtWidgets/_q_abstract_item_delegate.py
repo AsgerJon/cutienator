@@ -14,10 +14,10 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QEvent, QMetaObject, QModelIndex
   from ..QtCore import QObjectPrivate, QSize
@@ -55,11 +55,12 @@ class QAbstractItemDelegate(QObject):
   -----------
 
   Every function of Qt's QAbstractItemDelegate that has a ritual and that
-  Python can call so far, 16 names in all: 'metaObject', 'tr', 'paint',
+  Python can call so far, 17 names in all: 'metaObject', 'tr', 'paint',
   'sizeHint', 'createEditor', 'destroyEditor', 'setEditorData',
   'setModelData', 'updateEditorGeometry', 'editorEvent', 'handleEditorEvent',
-  'helpEvent', 'commitData', 'closeEditor', 'sizeHintChanged', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'helpEvent', 'paintingRoles', 'commitData', 'closeEditor',
+  'sizeHintChanged', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +71,6 @@ class QAbstractItemDelegate(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractItemDelegate::~QAbstractItemDelegate()': the destructor:
     Python never removes a C++ QAbstractItemDelegate.
-  - Qt's 'QList<int> QAbstractItemDelegate::paintingRoles() const': gives a
-    type Python has no way to take yet.
   - Qt's 'const QAbstractItemDelegatePrivate *QAbstractItemDelegate::d_func()
     const': takes in Python what 'QAbstractItemDelegatePrivate
     *QAbstractItemDelegate::d_func()' takes.
@@ -95,9 +94,6 @@ class QAbstractItemDelegate(QObject):
   - Qt tells when it has removed the C++ QAbstractItemDelegate. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractItemDelegate that has no cute function yet,
-    'paintingRoles', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractItemDelegate, each a class in here
@@ -413,6 +409,25 @@ class QAbstractItemDelegate(QObject):
     )
     from . import QWidget
     return QWidget._cuteAt(address)
+
+  def paintingRoles(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QAbstractItemDelegate::paintingRoles() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemdelegate.html#paintingRoles
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QAbstractItemDelegate::paintingRoles() const
+    address = self.uglySide.call(
+        'ritual_ZNK21QAbstractItemDelegate13paintingRolesEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -953,14 +968,3 @@ class QAbstractItemDelegate(QObject):
     address = self.uglySide.call('ritual_ZN21QAbstractItemDelegate6d_funcEv')
     from . import QAbstractItemDelegatePrivate
     return QAbstractItemDelegatePrivate._cuteAt(address)
-
-  @staticmethod
-  def paintingRoles(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QAbstractItemDelegate::paintingRoles() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemDelegate.paintingRoles' has no cute function yet. "
-        "Qt's 'QList<int> QAbstractItemDelegate::paintingRoles() const': "
-        "gives a type Python has no way to take yet.")

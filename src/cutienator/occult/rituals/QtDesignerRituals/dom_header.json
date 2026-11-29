@@ -20,6 +20,14 @@
     "ritual_ZN9DomHeader20setAttributeLocationERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN9DomHeader22clearAttributeLocationEv": ["nothing", "address"]
+    "ritual_ZN9DomHeader22clearAttributeLocationEv": ["nothing", "address"],
+    "ritual_get_9DomHeader6m_text": ["text", "address"],
+    "ritual_set_9DomHeader6m_text": ["nothing", "address", "text"],
+    "ritual_get_9DomHeader15m_attr_location": ["text", "address"],
+    "ritual_set_9DomHeader15m_attr_location": ["nothing", "address", "text"],
+    "ritual_get_9DomHeader19m_has_attr_location": ["bool", "address"],
+    "ritual_set_9DomHeader19m_has_attr_location": [
+      "nothing", "address", "bool"
+    ]
   }
 }

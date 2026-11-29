@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QRhiBufferData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QRhiBufferData that has a ritual and that Python can
   call so far, 4 names in all: 'constData', 'size', 'largeAlloc', 'assign'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QRhiBufferData that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +100,28 @@ class QRhiBufferData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiBufferData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QRhiBufferDataPrivate]:
+    """
+    Reads Qt's data member 'QRhiBufferDataPrivate * QRhiBufferData::d'.
+    """
+    #  reads the data member QRhiBufferDataPrivate * QRhiBufferData::d
+    address = self.uglySide.call('ritual_get_14QRhiBufferData1d')
+    from . import QRhiBufferDataPrivate
+    return QRhiBufferDataPrivate._cuteAt(address)
 
   def constData(self) -> Optional[str]:
     """
@@ -141,6 +161,20 @@ class QRhiBufferData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QRhiBufferDataPrivate) -> None:
+    """
+    Writes Qt's data member 'QRhiBufferDataPrivate * QRhiBufferData::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRhiBufferDataPrivate
+    if not isinstance(value, (QRhiBufferDataPrivate, NoneType)):
+      raise TypeException('d', value, QRhiBufferDataPrivate, NoneType)
+    #  writes the data member QRhiBufferDataPrivate * QRhiBufferData::d
+    self.uglySide.call(
+        'ritual_set_14QRhiBufferData1d', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +182,18 @@ class QRhiBufferData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRhiBufferData:
+    """
+    Gives a new QRhiBufferData made by Qt's copy constructor: a C++
+    QRhiBufferData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRhiBufferData(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiBufferData:
+    """As '__copy__': C++ copies a QRhiBufferData whole."""
+    return QRhiBufferData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,9 +252,8 @@ class QRhiBufferData(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def assign(self, s: Optional[str], size: int) -> None:
+  @overload(bytes)
+  def assign(self, s: bytes) -> None:
     """
     Calls Qt's 'void QRhiBufferData::assign(const char *s, quint32 size)'.
 
@@ -217,16 +262,12 @@ class QRhiBufferData(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    s : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is.
+    s : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void QRhiBufferData::assign(const char *s, quint32 size)
-    self.uglySide.call(
-        'ritual_ZN14QRhiBufferData6assignEPKcj', self._bytesOf(s), size,
-    )
+    self.uglySide.call('ritual_ZN14QRhiBufferData6assignEPKcj', s, len(s))
 
   @overload(QByteArray)
   def assign(self, data: QByteArray) -> None:

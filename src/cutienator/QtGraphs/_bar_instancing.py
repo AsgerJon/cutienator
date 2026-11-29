@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +51,10 @@ class BarInstancing(CuteMixin, metaclass=MetaCute):
   call so far, 9 names in all: 'metaObject', 'tr', 'dataArray',
   'setDataArray', 'markDataDirty', 'transparency', 'setTransparency',
   'clearDataArray', 'getInstanceBuffer'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's BarInstancing that Python can
+  read are attributes, 5 in all: 'm_instanceData', 'm_dataArray',
+  'm_instanceCount', 'm_dirty', 'm_transparency'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -147,12 +152,75 @@ class BarInstancing(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's BarInstancing, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_instanceData = Field()
+  m_dataArray = Field()
+  m_instanceCount = Field()
+  m_dirty = Field()
+  m_transparency = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_instanceData.GET
+  def _getM_instanceData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray BarInstancing::m_instanceData' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this BarInstancing. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QByteArray BarInstancing::m_instanceData
+    address = self.uglySide.call(
+        'ritual_get_13BarInstancing14m_instanceData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_dataArray.GET
+  def _getM_dataArray(self) -> QList[BarItemHolder]:
+    """
+    Reads Qt's data member 'QList<BarItemHolder *>
+    BarInstancing::m_dataArray' in place: what it gives stands for the member
+    itself, and a change made through it changes this BarInstancing. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<BarItemHolder *>
+    #      BarInstancing::m_dataArray
+    address = self.uglySide.call('ritual_get_13BarInstancing11m_dataArray')
+    from . import BarItemHolder
+    return QList[BarItemHolder]._cuteInside(address, self)
+
+  @m_instanceCount.GET
+  def _getM_instanceCount(self) -> int:
+    """
+    Reads Qt's data member 'int BarInstancing::m_instanceCount'.
+    """
+    #  reads the data member int BarInstancing::m_instanceCount
+    return self.uglySide.call('ritual_get_13BarInstancing15m_instanceCount')
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool BarInstancing::m_dirty'.
+    """
+    #  reads the data member bool BarInstancing::m_dirty
+    return self.uglySide.call('ritual_get_13BarInstancing7m_dirty')
+
+  @m_transparency.GET
+  def _getM_transparency(self) -> bool:
+    """
+    Reads Qt's data member 'bool BarInstancing::m_transparency'.
+    """
+    #  reads the data member bool BarInstancing::m_transparency
+    return self.uglySide.call('ritual_get_13BarInstancing14m_transparency')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -201,6 +269,71 @@ class BarInstancing(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_instanceData.SET
+  def _setM_instanceData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray BarInstancing::m_instanceData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_instanceData', value, QByteArray)
+    #  writes the data member QByteArray BarInstancing::m_instanceData
+    self.uglySide.call(
+        'ritual_set_13BarInstancing14m_instanceData', self._valueOf(value),
+    )
+
+  @m_dataArray.SET
+  def _setM_dataArray(self, value: QList[BarItemHolder]) -> None:
+    """
+    Writes Qt's data member 'QList<BarItemHolder *>
+    BarInstancing::m_dataArray'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import BarItemHolder
+    if isinstance(value, (list, tuple)):
+      value = QList[BarItemHolder](value)
+    if not isinstance(value, QList[BarItemHolder]):
+      raise TypeException('m_dataArray', value, QList[BarItemHolder])
+    #  writes the data member QList<BarItemHolder *>
+    #      BarInstancing::m_dataArray
+    self.uglySide.call(
+        'ritual_set_13BarInstancing11m_dataArray', self._valueOf(value),
+    )
+
+  @m_instanceCount.SET
+  def _setM_instanceCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int BarInstancing::m_instanceCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_instanceCount', value, int)
+    #  writes the data member int BarInstancing::m_instanceCount
+    self.uglySide.call('ritual_set_13BarInstancing15m_instanceCount', value)
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool BarInstancing::m_dirty'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool BarInstancing::m_dirty
+    self.uglySide.call('ritual_set_13BarInstancing7m_dirty', value)
+
+  @m_transparency.SET
+  def _setM_transparency(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool BarInstancing::m_transparency'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_transparency', value, bool)
+    #  writes the data member bool BarInstancing::m_transparency
+    self.uglySide.call('ritual_set_13BarInstancing14m_transparency', value)
 
   @overload(QList[BarItemHolder])
   def setDataArray(self, newDataArray: QList[BarItemHolder]) -> None:

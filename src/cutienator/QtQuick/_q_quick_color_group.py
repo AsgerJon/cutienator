@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -73,7 +75,9 @@ class QQuickColorGroup(QObject):
   'shadowChanged', 'textChanged', 'toolTipBaseChanged', 'toolTipTextChanged',
   'windowChanged', 'windowTextChanged', 'placeholderTextChanged',
   'accentChanged', 'changed', 'defaultGroupTag', 'currentColorGroup',
-  'color'. It can be made from Python, in 2 ways; see '__init__'.
+  'color'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QQuickColorGroup that Python can read are attributes, 1 in
+  all: 'm_groupTag'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -236,12 +240,30 @@ class QQuickColorGroup(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickColorGroup, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_groupTag = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_groupTag.GET
+  def _getM_groupTag(self) -> QPalette.ColorGroup:
+    """
+    Reads Qt's data member 'QPalette::ColorGroup
+    QQuickColorGroup::m_groupTag'.
+    """
+    #  reads the data member QPalette::ColorGroup
+    #      QQuickColorGroup::m_groupTag
+    return QPalette.ColorGroup(self.uglySide.call(
+        'ritual_get_16QQuickColorGroup10m_groupTag',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -736,6 +758,21 @@ class QQuickColorGroup(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_groupTag.SET
+  def _setM_groupTag(self, value: QPalette.ColorGroup) -> None:
+    """
+    Writes Qt's data member 'QPalette::ColorGroup
+    QQuickColorGroup::m_groupTag'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QPalette.ColorGroup):
+      raise TypeException('m_groupTag', value, QPalette.ColorGroup)
+    #  writes the data member QPalette::ColorGroup
+    #      QQuickColorGroup::m_groupTag
+    self.uglySide.call(
+        'ritual_set_16QQuickColorGroup10m_groupTag', value.value,
+    )
 
   @overload(QColor)
   def setAlternateBase(self, color: QColor) -> None:

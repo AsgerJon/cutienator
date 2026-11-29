@@ -272,3 +272,79 @@ bool ritual_take_QLeDBusAdvertiser(
 
 #endif  // QT_CONFIG(bluez)
 #endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+#if QT_CONFIG(bluez)
+#include <QtBluetooth/qlowenergyadvertisingparameters.h>
+#include <QtBluetooth/qlowenergyadvertisingdata.h>
+#include <QtCore/qstring.h>
+
+//  reads the data member const QLowEnergyAdvertisingParameters
+//      QLeDBusAdvertiser::m_advParams
+extern "C" Q_DECL_EXPORT
+QLowEnergyAdvertisingParameters *ritual_get_17QLeDBusAdvertiser11m_advParams(
+    QLeDBusAdvertiser *self) {
+  return new QLowEnergyAdvertisingParameters(self->m_advParams);
+}
+
+//  reads the data member QLowEnergyAdvertisingData
+//      QLeDBusAdvertiser::m_advData
+extern "C" Q_DECL_EXPORT
+QLowEnergyAdvertisingData *ritual_get_17QLeDBusAdvertiser9m_advData(
+    QLeDBusAdvertiser *self) {
+  return &self->m_advData;
+}
+
+//  writes the data member QLowEnergyAdvertisingData
+//      QLeDBusAdvertiser::m_advData
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QLeDBusAdvertiser9m_advData(
+    QLeDBusAdvertiser *self,
+    const QLowEnergyAdvertisingData *value) {
+  self->m_advData = *value;
+}
+
+//  reads the data member const QString QLeDBusAdvertiser::m_advObjectPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QLeDBusAdvertiser15m_advObjectPath(
+    QLeDBusAdvertiser *self) {
+  return new QString(self->m_advObjectPath);
+}
+
+//  reads the data member QtBluetoothPrivate::OrgBluezLEAdvertisement1Adaptor
+//      *const QLeDBusAdvertiser::m_advDataDBus
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgBluezLEAdvertisement1Adaptor *ritual_get_17QLeDBusAdvertiser13m_advDataDBus(
+    QLeDBusAdvertiser *self) {
+  return self->m_advDataDBus;
+}
+
+//  reads the data member
+//      QtBluetoothPrivate::OrgBluezLEAdvertisingManager1Interface *const
+//      QLeDBusAdvertiser::m_advManager
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgBluezLEAdvertisingManager1Interface *ritual_get_17QLeDBusAdvertiser12m_advManager(
+    QLeDBusAdvertiser *self) {
+  return self->m_advManager;
+}
+
+//  reads the data member bool QLeDBusAdvertiser::m_advertising
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QLeDBusAdvertiser13m_advertising(QLeDBusAdvertiser *self) {
+  return self->m_advertising;
+}
+
+//  writes the data member bool QLeDBusAdvertiser::m_advertising
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QLeDBusAdvertiser13m_advertising(
+    QLeDBusAdvertiser *self,
+    bool value) {
+  self->m_advertising = value;
+}
+
+#endif  // QT_CONFIG(bluez)
+#endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))

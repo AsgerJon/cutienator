@@ -33,6 +33,20 @@
     "ritual_list_add_DomColor_ptr": ["nothing", "address", "address"],
     "ritual_list_size_DomColor_ptr": ["long long", "address"],
     "ritual_list_at_DomColor_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_DomColor_ptr": ["nothing", "address"]
+    "ritual_list_drop_DomColor_ptr": ["nothing", "address"],
+    "ritual_get_8DomColor12m_attr_alpha": ["int", "address"],
+    "ritual_set_8DomColor12m_attr_alpha": ["nothing", "address", "int"],
+    "ritual_get_8DomColor16m_has_attr_alpha": ["bool", "address"],
+    "ritual_set_8DomColor16m_has_attr_alpha": ["nothing", "address", "bool"],
+    "ritual_get_8DomColor10m_children": ["unsigned int", "address"],
+    "ritual_set_8DomColor10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8DomColor5m_red": ["int", "address"],
+    "ritual_set_8DomColor5m_red": ["nothing", "address", "int"],
+    "ritual_get_8DomColor7m_green": ["int", "address"],
+    "ritual_set_8DomColor7m_green": ["nothing", "address", "int"],
+    "ritual_get_8DomColor6m_blue": ["int", "address"],
+    "ritual_set_8DomColor6m_blue": ["nothing", "address", "int"]
   }
 }

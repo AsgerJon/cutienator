@@ -172,3 +172,96 @@ void ritual_own_ZN39QDeclarativeGeoMapItemTransitionManager8finishedEv(
     QDeclarativeGeoMapItemTransitionManager *self) {
   static_cast<OwnQDeclarativeGeoMapItemTransitionManager *>(self)->OwnQDeclarativeGeoMapItemTransitionManager::finished();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/QtQuick>
+#include <QtQuick/6.12.0/QtQuick/private/qquickstate_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QObject *
+//      QDeclarativeGeoMapItemTransitionManager::m_mapItem
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_39QDeclarativeGeoMapItemTransitionManager9m_mapItem(
+    QDeclarativeGeoMapItemTransitionManager *self) {
+  return self->m_mapItem;
+}
+
+//  writes the data member QObject *
+//      QDeclarativeGeoMapItemTransitionManager::m_mapItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QDeclarativeGeoMapItemTransitionManager9m_mapItem(
+    QDeclarativeGeoMapItemTransitionManager *self,
+    QObject *value) {
+  self->m_mapItem = value;
+}
+
+//  reads the data member QDeclarativeGeoMapItemView *
+//      QDeclarativeGeoMapItemTransitionManager::m_view
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMapItemView *ritual_get_39QDeclarativeGeoMapItemTransitionManager6m_view(
+    QDeclarativeGeoMapItemTransitionManager *self) {
+  return self->m_view;
+}
+
+//  writes the data member QDeclarativeGeoMapItemView *
+//      QDeclarativeGeoMapItemTransitionManager::m_view
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QDeclarativeGeoMapItemTransitionManager6m_view(
+    QDeclarativeGeoMapItemTransitionManager *self,
+    QDeclarativeGeoMapItemView *value) {
+  self->m_view = value;
+}
+
+//  reads the data member QList<QQuickStateAction>
+//      QDeclarativeGeoMapItemTransitionManager::enterActions
+extern "C" Q_DECL_EXPORT
+QList<QQuickStateAction> *ritual_get_39QDeclarativeGeoMapItemTransitionManager12enterActions(
+    QDeclarativeGeoMapItemTransitionManager *self) {
+  return &self->enterActions;
+}
+
+//  writes the data member QList<QQuickStateAction>
+//      QDeclarativeGeoMapItemTransitionManager::enterActions
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QDeclarativeGeoMapItemTransitionManager12enterActions(
+    QDeclarativeGeoMapItemTransitionManager *self,
+    const QList<QQuickStateAction> *value) {
+  self->enterActions = *value;
+}
+
+//  reads the data member QList<QQuickStateAction>
+//      QDeclarativeGeoMapItemTransitionManager::exitActions
+extern "C" Q_DECL_EXPORT
+QList<QQuickStateAction> *ritual_get_39QDeclarativeGeoMapItemTransitionManager11exitActions(
+    QDeclarativeGeoMapItemTransitionManager *self) {
+  return &self->exitActions;
+}
+
+//  writes the data member QList<QQuickStateAction>
+//      QDeclarativeGeoMapItemTransitionManager::exitActions
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QDeclarativeGeoMapItemTransitionManager11exitActions(
+    QDeclarativeGeoMapItemTransitionManager *self,
+    const QList<QQuickStateAction> *value) {
+  self->exitActions = *value;
+}
+
+//  reads the data member TransitionState
+//      QDeclarativeGeoMapItemTransitionManager::m_transitionState
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMapItemTransitionManager::TransitionState ritual_get_39QDeclarativeGeoMapItemTransitionManager17m_transitionState(
+    QDeclarativeGeoMapItemTransitionManager *self) {
+  return self->m_transitionState;
+}
+
+//  writes the data member TransitionState
+//      QDeclarativeGeoMapItemTransitionManager::m_transitionState
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QDeclarativeGeoMapItemTransitionManager17m_transitionState(
+    QDeclarativeGeoMapItemTransitionManager *self,
+    QDeclarativeGeoMapItemTransitionManager::TransitionState value) {
+  self->m_transitionState = value;
+}

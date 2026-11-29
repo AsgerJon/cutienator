@@ -5,6 +5,9 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QRasterizerD1Ev": ["nothing", "address"]
+    "ritual_ZN11QRasterizerD1Ev": ["nothing", "address"],
+    "ritual_ZN11QRasterizerC1ERKS_": ["address", "address"],
+    "ritual_get_11QRasterizer1d": ["address", "address"],
+    "ritual_set_11QRasterizer1d": ["nothing", "address", "address"]
   }
 }

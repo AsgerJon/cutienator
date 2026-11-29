@@ -625,6 +625,18 @@ class QBluetoothUuid(QUuid):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBluetoothUuid:
+    """
+    Gives a new QBluetoothUuid made by Qt's copy constructor: a C++
+    QBluetoothUuid of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QBluetoothUuid(self)
+
+  def __deepcopy__(self, memo: dict) -> QBluetoothUuid:
+    """As '__copy__': C++ copies a QBluetoothUuid whole."""
+    return QBluetoothUuid(self)
+
   @overload(THIS)
   def __eq__(self, b: QBluetoothUuid) -> bool:
     """

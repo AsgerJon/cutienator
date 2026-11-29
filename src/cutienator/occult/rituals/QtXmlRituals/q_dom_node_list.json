@@ -35,6 +35,8 @@
     ],
     "ritual_drop_QDomNodeList__QDomNodeList_const_reverse_iterator": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_12QDomNodeList4impl": ["address", "address"],
+    "ritual_set_12QDomNodeList4impl": ["nothing", "address", "address"]
   }
 }

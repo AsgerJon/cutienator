@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,10 @@ class MoveToolBoxPageCommand(qdesigner_internal.ToolBoxCommand):
 
   Every function of Qt's qdesigner_internal::MoveToolBoxPageCommand that has
   a ritual and that Python can call so far, 3 names in all: 'init', 'redo',
-  'undo'. It can be made from Python, in 1 way; see '__init__'.
+  'undo'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's qdesigner_internal::MoveToolBoxPageCommand that Python can
+  read are attributes, 2 in all: 'm_newIndex', 'm_oldIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +104,14 @@ class MoveToolBoxPageCommand(qdesigner_internal.ToolBoxCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::MoveToolBoxPageCommand,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_newIndex = Field()
+  m_oldIndex = Field()
 
   #  Virtual Variables
 
@@ -106,9 +119,69 @@ class MoveToolBoxPageCommand(qdesigner_internal.ToolBoxCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_newIndex.GET
+  def _getM_newIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    qdesigner_internal::MoveToolBoxPageCommand::m_newIndex'.
+    """
+    #  reads the data member int
+    #      qdesigner_internal::MoveToolBoxPageCommand::m_newIndex
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal22MoveToolBoxPageCommand10m_newInde'
+        'x',
+    )
+
+  @m_oldIndex.GET
+  def _getM_oldIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    qdesigner_internal::MoveToolBoxPageCommand::m_oldIndex'.
+    """
+    #  reads the data member int
+    #      qdesigner_internal::MoveToolBoxPageCommand::m_oldIndex
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal22MoveToolBoxPageCommand10m_oldInde'
+        'x',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_newIndex.SET
+  def _setM_newIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    qdesigner_internal::MoveToolBoxPageCommand::m_newIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_newIndex', value, int)
+    #  writes the data member int
+    #      qdesigner_internal::MoveToolBoxPageCommand::m_newIndex
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22MoveToolBoxPageCommand10m_newInde'
+        'x',
+        value,
+    )
+
+  @m_oldIndex.SET
+  def _setM_oldIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    qdesigner_internal::MoveToolBoxPageCommand::m_oldIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_oldIndex', value, int)
+    #  writes the data member int
+    #      qdesigner_internal::MoveToolBoxPageCommand::m_oldIndex
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22MoveToolBoxPageCommand10m_oldInde'
+        'x',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

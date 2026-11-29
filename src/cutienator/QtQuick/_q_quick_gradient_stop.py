@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -50,7 +52,9 @@ class QQuickGradientStop(QObject):
   Every function of Qt's QQuickGradientStop that has a ritual and that Python
   can call so far, 7 names in all: 'metaObject', 'tr', 'position',
   'setPosition', 'color', 'setColor', 'updateGradient'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickGradientStop that Python can read are attributes, 2 in all:
+  'm_position', 'm_color'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -147,12 +151,40 @@ class QQuickGradientStop(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGradientStop, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_position = Field()
+  m_color = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.GET
+  def _getM_position(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGradientStop::m_position'.
+    """
+    #  reads the data member qreal QQuickGradientStop::m_position
+    return self.uglySide.call('ritual_get_18QQuickGradientStop10m_position')
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickGradientStop::m_color' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickGradientStop. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QQuickGradientStop::m_color
+    address = self.uglySide.call('ritual_get_18QQuickGradientStop7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -203,6 +235,31 @@ class QQuickGradientStop(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.SET
+  def _setM_position(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickGradientStop::m_position'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_position', value, int, float)
+    #  writes the data member qreal QQuickGradientStop::m_position
+    self.uglySide.call('ritual_set_18QQuickGradientStop10m_position', value)
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickGradientStop::m_color'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuickGradientStop::m_color
+    self.uglySide.call(
+        'ritual_set_18QQuickGradientStop7m_color', self._valueOf(value),
+    )
 
   @overload(float)
   def setPosition(self, position: float) -> None:
@@ -309,3 +366,16 @@ class QQuickGradientStop(QObject):
     """
     #  void QQuickGradientStop::updateGradient()
     self.uglySide.call('ritual_ZN18QQuickGradientStop14updateGradientEv')
+
+
+#  Qt's 'QList<QQuickGradientStop *>': the list of QQuickGradientStop, which
+#  'QList[QQuickGradientStop]' gives. It is made here, so that there is one
+#  as soon as there can be a QQuickGradientStop.
+QList.createKind(
+    QQuickGradientStop, 'address',
+    make='ritual_list_make_QQuickGradientStop_ptr',
+    add='ritual_list_add_QQuickGradientStop_ptr',
+    size='ritual_list_size_QQuickGradientStop_ptr',
+    at='ritual_list_at_QQuickGradientStop_ptr',
+    drop='ritual_list_drop_QQuickGradientStop_ptr',
+)

@@ -199,3 +199,32 @@ void ritual_own_ZN22QAnimationGroupPrivate16animationRemovedExP18QAbstractAnimat
 
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+#include <QtCore/qabstractanimation.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QAbstractAnimation *>
+//      QAnimationGroupPrivate::animations
+extern "C" Q_DECL_EXPORT
+QList<QAbstractAnimation *> *ritual_get_22QAnimationGroupPrivate10animations(
+    QAnimationGroupPrivate *self) {
+  return &self->animations;
+}
+
+//  writes the data member QList<QAbstractAnimation *>
+//      QAnimationGroupPrivate::animations
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAnimationGroupPrivate10animations(
+    QAnimationGroupPrivate *self,
+    const QList<QAbstractAnimation *> *value) {
+  self->animations = *value;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)

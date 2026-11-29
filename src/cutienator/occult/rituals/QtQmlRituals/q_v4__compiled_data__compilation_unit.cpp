@@ -485,3 +485,177 @@ QMetaType *ritual_ZNK3QV412CompiledData15CompilationUnit8metaTypeEv(
     const QV4::CompiledData::CompilationUnit *self) {
   return new QMetaType(self->metaType());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const Unit *
+//      QV4::CompiledData::CompilationUnit::data
+extern "C" Q_DECL_EXPORT
+const QV4::CompiledData::Unit *ritual_get_3QV412CompiledData15CompilationUnit4data(
+    QV4::CompiledData::CompilationUnit *self) {
+  return self->data;
+}
+
+//  writes the data member const Unit *
+//      QV4::CompiledData::CompilationUnit::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData15CompilationUnit4data(
+    QV4::CompiledData::CompilationUnit *self,
+    const QV4::CompiledData::Unit *value) {
+  self->data = value;
+}
+
+//  reads the data member const QmlUnit *
+//      QV4::CompiledData::CompilationUnit::qmlData
+extern "C" Q_DECL_EXPORT
+const QV4::CompiledData::QmlUnit *ritual_get_3QV412CompiledData15CompilationUnit7qmlData(
+    QV4::CompiledData::CompilationUnit *self) {
+  return self->qmlData;
+}
+
+//  writes the data member const QmlUnit *
+//      QV4::CompiledData::CompilationUnit::qmlData
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData15CompilationUnit7qmlData(
+    QV4::CompiledData::CompilationUnit *self,
+    const QV4::CompiledData::QmlUnit *value) {
+  self->qmlData = value;
+}
+
+//  reads the data member QStringList
+//      QV4::CompiledData::CompilationUnit::dynamicStrings
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_3QV412CompiledData15CompilationUnit14dynamicStrings(
+    QV4::CompiledData::CompilationUnit *self) {
+  return &self->dynamicStrings;
+}
+
+//  writes the data member QStringList
+//      QV4::CompiledData::CompilationUnit::dynamicStrings
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData15CompilationUnit14dynamicStrings(
+    QV4::CompiledData::CompilationUnit *self,
+    const QList<QString> *value) {
+  self->dynamicStrings = *value;
+}
+
+//  reads the data member const QQmlPrivate::AOTCompiledFunction *
+//      QV4::CompiledData::CompilationUnit::aotCompiledFunctions
+extern "C" Q_DECL_EXPORT
+const QQmlPrivate::AOTCompiledFunction *ritual_get_3QV412CompiledData15CompilationUnit20aotCompiledFunctions(
+    QV4::CompiledData::CompilationUnit *self) {
+  return self->aotCompiledFunctions;
+}
+
+//  writes the data member const QQmlPrivate::AOTCompiledFunction *
+//      QV4::CompiledData::CompilationUnit::aotCompiledFunctions
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData15CompilationUnit20aotCompiledFunctions(
+    QV4::CompiledData::CompilationUnit *self,
+    const QQmlPrivate::AOTCompiledFunction *value) {
+  self->aotCompiledFunctions = value;
+}
+
+//  reads the data member LookupValidationFn
+//      QV4::CompiledData::CompilationUnit::validateLookupSignatures
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV412CompiledData15CompilationUnit24validateLookupSignatures(
+    QV4::CompiledData::CompilationUnit *self) {
+  return reinterpret_cast<void *>(self->validateLookupSignatures);
+}
+
+//  writes the data member LookupValidationFn
+//      QV4::CompiledData::CompilationUnit::validateLookupSignatures
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData15CompilationUnit24validateLookupSignatures(
+    QV4::CompiledData::CompilationUnit *self,
+    void *value) {
+  self->validateLookupSignatures = reinterpret_cast<QV4::CompiledData::LookupValidationFn>(value);
+}
+
+//  reads the data member const StaticValue *
+//      QV4::CompiledData::CompilationUnit::constants
+extern "C" Q_DECL_EXPORT
+const QV4::StaticValue *ritual_get_3QV412CompiledData15CompilationUnit9constants(
+    QV4::CompiledData::CompilationUnit *self) {
+  return self->constants;
+}
+
+//  writes the data member const StaticValue *
+//      QV4::CompiledData::CompilationUnit::constants
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData15CompilationUnit9constants(
+    QV4::CompiledData::CompilationUnit *self,
+    const QV4::StaticValue *value) {
+  self->constants = value;
+}
+
+//  reads the data member ResolvedTypeReferenceMap
+//      QV4::CompiledData::CompilationUnit::resolvedTypes
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::ResolvedTypeReferenceMap *ritual_get_3QV412CompiledData15CompilationUnit13resolvedTypes(
+    QV4::CompiledData::CompilationUnit *self) {
+  return &self->resolvedTypes;
+}
+
+//  writes the data member ResolvedTypeReferenceMap
+//      QV4::CompiledData::CompilationUnit::resolvedTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData15CompilationUnit13resolvedTypes(
+    QV4::CompiledData::CompilationUnit *self,
+    const QV4::CompiledData::ResolvedTypeReferenceMap *value) {
+  self->resolvedTypes = *value;
+}
+
+//  reads the data member QQmlType
+//      QV4::CompiledData::CompilationUnit::qmlType
+extern "C" Q_DECL_EXPORT
+QQmlType *ritual_get_3QV412CompiledData15CompilationUnit7qmlType(
+    QV4::CompiledData::CompilationUnit *self) {
+  return &self->qmlType;
+}
+
+//  writes the data member QQmlType
+//      QV4::CompiledData::CompilationUnit::qmlType
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData15CompilationUnit7qmlType(
+    QV4::CompiledData::CompilationUnit *self,
+    const QQmlType *value) {
+  self->qmlType = *value;
+}
+
+//  reads the data member QString
+//      QV4::CompiledData::CompilationUnit::m_fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_3QV412CompiledData15CompilationUnit10m_fileName(
+    QV4::CompiledData::CompilationUnit *self) {
+  return new QString(self->m_fileName);
+}
+
+//  writes the data member QString
+//      QV4::CompiledData::CompilationUnit::m_fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData15CompilationUnit10m_fileName(
+    QV4::CompiledData::CompilationUnit *self,
+    const QString *value) {
+  self->m_fileName = *value;
+}
+
+//  reads the data member QString
+//      QV4::CompiledData::CompilationUnit::m_finalUrlString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_3QV412CompiledData15CompilationUnit16m_finalUrlString(
+    QV4::CompiledData::CompilationUnit *self) {
+  return new QString(self->m_finalUrlString);
+}
+
+//  writes the data member QString
+//      QV4::CompiledData::CompilationUnit::m_finalUrlString
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData15CompilationUnit16m_finalUrlString(
+    QV4::CompiledData::CompilationUnit *self,
+    const QString *value) {
+  self->m_finalUrlString = *value;
+}

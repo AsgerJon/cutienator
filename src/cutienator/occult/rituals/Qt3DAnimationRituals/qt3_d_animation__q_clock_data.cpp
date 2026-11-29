@@ -13,3 +13,36 @@ void ritual_ZN13Qt3DAnimation10QClockDataD1Ev(
     Qt3DAnimation::QClockData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DAnimation::QClockData::QClockData()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QClockData *ritual_ZN13Qt3DAnimation10QClockDataC1Ev() {
+  return new Qt3DAnimation::QClockData();
+}
+
+//  Qt3DAnimation::QClockData::QClockData(const Qt3DAnimation::QClockData
+//      &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QClockData *ritual_ZN13Qt3DAnimation10QClockDataC1ERKS0_(
+    const Qt3DAnimation::QClockData *other) {
+  return new Qt3DAnimation::QClockData(*other);
+}
+
+//  reads the data member double Qt3DAnimation::QClockData::playbackRate
+extern "C" Q_DECL_EXPORT
+double ritual_get_13Qt3DAnimation10QClockData12playbackRate(
+    Qt3DAnimation::QClockData *self) {
+  return self->playbackRate;
+}
+
+//  writes the data member double Qt3DAnimation::QClockData::playbackRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation10QClockData12playbackRate(
+    Qt3DAnimation::QClockData *self,
+    double value) {
+  self->playbackRate = value;
+}

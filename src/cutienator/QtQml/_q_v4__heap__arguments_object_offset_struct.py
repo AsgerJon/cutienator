@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class ArgumentsObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
@@ -32,9 +38,11 @@ class ArgumentsObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::ArgumentsObjectOffsetStruct yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QV4::Heap::ArgumentsObjectOffsetStruct yet. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::Heap::ArgumentsObjectOffsetStruct that Python can read are attributes,
+  3 in all: 'fullyCreated', 'argCount', 'mapped'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +91,15 @@ class ArgumentsObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::ArgumentsObjectOffsetStruct, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  fullyCreated = Field()
+  argCount = Field()
+  mapped = Field()
 
   #  Virtual Variables
 
@@ -90,9 +107,99 @@ class ArgumentsObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fullyCreated.GET
+  def _getFullyCreated(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QV4::Heap::ArgumentsObjectOffsetStruct::fullyCreated'.
+    """
+    #  reads the data member bool
+    #      QV4::Heap::ArgumentsObjectOffsetStruct::fullyCreated
+    return self._callAs(
+        'QV4::Heap::ArgumentsObjectOffsetStruct',
+        'ritual_get_3QV44Heap27ArgumentsObjectOffsetStruct12fullyCreated',
+    )
+
+  @argCount.GET
+  def _getArgCount(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QV4::Heap::ArgumentsObjectOffsetStruct::argCount'.
+    """
+    #  reads the data member uint
+    #      QV4::Heap::ArgumentsObjectOffsetStruct::argCount
+    return self._callAs(
+        'QV4::Heap::ArgumentsObjectOffsetStruct',
+        'ritual_get_3QV44Heap27ArgumentsObjectOffsetStruct8argCount',
+    )
+
+  @mapped.GET
+  def _getMapped(self) -> int:
+    """
+    Reads Qt's data member 'quint64
+    QV4::Heap::ArgumentsObjectOffsetStruct::mapped'.
+    """
+    #  reads the data member quint64
+    #      QV4::Heap::ArgumentsObjectOffsetStruct::mapped
+    return self._callAs(
+        'QV4::Heap::ArgumentsObjectOffsetStruct',
+        'ritual_get_3QV44Heap27ArgumentsObjectOffsetStruct6mapped',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fullyCreated.SET
+  def _setFullyCreated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QV4::Heap::ArgumentsObjectOffsetStruct::fullyCreated'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fullyCreated', value, bool)
+    #  writes the data member bool
+    #      QV4::Heap::ArgumentsObjectOffsetStruct::fullyCreated
+    self._callAs(
+        'QV4::Heap::ArgumentsObjectOffsetStruct',
+        'ritual_set_3QV44Heap27ArgumentsObjectOffsetStruct12fullyCreated',
+        value,
+    )
+
+  @argCount.SET
+  def _setArgCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QV4::Heap::ArgumentsObjectOffsetStruct::argCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('argCount', value, int)
+    #  writes the data member uint
+    #      QV4::Heap::ArgumentsObjectOffsetStruct::argCount
+    self._callAs(
+        'QV4::Heap::ArgumentsObjectOffsetStruct',
+        'ritual_set_3QV44Heap27ArgumentsObjectOffsetStruct8argCount',
+        value,
+    )
+
+  @mapped.SET
+  def _setMapped(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64
+    QV4::Heap::ArgumentsObjectOffsetStruct::mapped'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mapped', value, int)
+    #  writes the data member quint64
+    #      QV4::Heap::ArgumentsObjectOffsetStruct::mapped
+    self._callAs(
+        'QV4::Heap::ArgumentsObjectOffsetStruct',
+        'ritual_set_3QV44Heap27ArgumentsObjectOffsetStruct6mapped',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,9 +209,62 @@ class ArgumentsObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ArgumentsObjectOffsetStruct:
+    """
+    Gives a new QV4::Heap::ArgumentsObjectOffsetStruct made by Qt's copy
+    constructor: a C++ QV4::Heap::ArgumentsObjectOffsetStruct of its own,
+    which Python owns, holding what this one holds.
+    """
+    return ArgumentsObjectOffsetStruct(self)
+
+  def __deepcopy__(self, memo: dict) -> ArgumentsObjectOffsetStruct:
+    """As '__copy__': C++ copies a QV4::Heap::ArgumentsObjectOffsetStruct whole."""
+    return ArgumentsObjectOffsetStruct(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::ArgumentsObjectOffsetStruct::ArgumentsObjectOffsetStruct()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-argumentsobjectoffsetstruct.html
+    """
+    #  QV4::Heap::ArgumentsObjectOffsetStruct::ArgumentsObjectOffsetStruct()
+    self._noteCreation(ArgumentsObjectOffsetStruct, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap27ArgumentsObjectOffsetStructC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ArgumentsObjectOffsetStruct) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::ArgumentsObjectOffsetStruct::ArgumentsObjectOffsetStruct(
+    const QV4::Heap::ArgumentsObjectOffsetStruct &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-argumentsobjectoffsetstruct.html
+
+    Parameters
+    ----------
+
+    other : ArgumentsObjectOffsetStruct
+      Passed on as a value: Qt reads the C++
+      QV4::Heap::ArgumentsObjectOffsetStruct, which stays Python's own.
+    """
+    #  QV4::Heap::ArgumentsObjectOffsetStruct::
+    #      ArgumentsObjectOffsetStruct(const
+    #      QV4::Heap::ArgumentsObjectOffsetStruct &other)
+    self._noteCreation(ArgumentsObjectOffsetStruct, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap27ArgumentsObjectOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::ArgumentsObjectOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

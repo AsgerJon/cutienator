@@ -23,6 +23,13 @@
     ],
     "ritual_drop_QGeoPositionInfoSourcePrivate__QMultiHash_QString_QCborMap": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QGeoPositionInfoSourcePrivateC1Ev": ["address"],
+    "ritual_get_29QGeoPositionInfoSourcePrivate10sourceName": [
+      "text", "address"
+    ],
+    "ritual_set_29QGeoPositionInfoSourcePrivate10sourceName": [
+      "nothing", "address", "text"
     ]
   }
 }

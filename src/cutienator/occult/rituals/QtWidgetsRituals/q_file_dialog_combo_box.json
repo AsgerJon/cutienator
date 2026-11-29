@@ -20,6 +20,18 @@
     "ritual_own_ZN19QFileDialogComboBox9showPopupEv": ["nothing", "address"],
     "ritual_own_ZN19QFileDialogComboBox10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QFileDialogComboBox8urlModel": ["address", "address"],
+    "ritual_set_19QFileDialogComboBox8urlModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QFileDialogComboBox5d_ptr": ["address", "address"],
+    "ritual_set_19QFileDialogComboBox5d_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QFileDialogComboBox9m_history": ["address", "address"],
+    "ritual_set_19QFileDialogComboBox9m_history": [
+      "nothing", "address", "address"
     ]
   }
 }

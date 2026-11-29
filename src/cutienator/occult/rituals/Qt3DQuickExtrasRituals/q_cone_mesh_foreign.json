@@ -8,6 +8,8 @@
     "ritual_ZN16QConeMeshForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN16QConeMeshForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN16QConeMeshForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN16QConeMeshForeignC1Ev": ["address"],
+    "ritual_ZN16QConeMeshForeignC1ERKS_": ["address", "address"]
   }
 }

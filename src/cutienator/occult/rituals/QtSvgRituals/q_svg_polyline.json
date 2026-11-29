@@ -39,6 +39,8 @@
     "ritual_own_ZNK12QSvgPolyline4typeEv": ["int", "address"],
     "ritual_own_ZNK12QSvgPolyline22requiresGroupRenderingEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_get_12QSvgPolyline6m_poly": ["address", "address"],
+    "ritual_set_12QSvgPolyline6m_poly": ["nothing", "address", "address"]
   }
 }

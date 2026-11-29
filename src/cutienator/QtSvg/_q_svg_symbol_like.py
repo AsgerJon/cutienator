@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class QSvgSymbolLike(QSvgStructureNode):
   'requiresGroupRendering', 'viewBox', 'rect', 'refP',
   'aspectRatioTransform', 'clipRect', 'overflow', 'preserveAspectRatios',
   'setPainterToRectAndAdjustment'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QSvgSymbolLike that Python can read
+  are attributes, 5 in all: 'm_rect', 'm_viewBox', 'm_refP',
+  'm_pAspectRatios', 'm_overflow'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,12 +143,81 @@ class QSvgSymbolLike(QSvgStructureNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgSymbolLike, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rect = Field()
+  m_viewBox = Field()
+  m_refP = Field()
+  m_pAspectRatios = Field()
+  m_overflow = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSvgSymbolLike::m_rect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgSymbolLike. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QSvgSymbolLike::m_rect
+    address = self.uglySide.call('ritual_get_14QSvgSymbolLike6m_rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_viewBox.GET
+  def _getM_viewBox(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSvgSymbolLike::m_viewBox' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSvgSymbolLike. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QSvgSymbolLike::m_viewBox
+    address = self.uglySide.call('ritual_get_14QSvgSymbolLike9m_viewBox')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_refP.GET
+  def _getM_refP(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QSvgSymbolLike::m_refP' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgSymbolLike. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF QSvgSymbolLike::m_refP
+    address = self.uglySide.call('ritual_get_14QSvgSymbolLike6m_refP')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_pAspectRatios.GET
+  def _getM_pAspectRatios(self) -> PreserveAspectRatios:
+    """
+    Reads Qt's data member 'QSvgSymbolLike::PreserveAspectRatios
+    QSvgSymbolLike::m_pAspectRatios'.
+    """
+    #  reads the data member PreserveAspectRatios
+    #      QSvgSymbolLike::m_pAspectRatios
+    return QSvgSymbolLike.PreserveAspectRatios(self.uglySide.call(
+        'ritual_get_14QSvgSymbolLike15m_pAspectRatios',
+    ))
+
+  @m_overflow.GET
+  def _getM_overflow(self) -> Overflow:
+    """
+    Reads Qt's data member 'QSvgSymbolLike::Overflow
+    QSvgSymbolLike::m_overflow'.
+    """
+    #  reads the data member Overflow QSvgSymbolLike::m_overflow
+    return QSvgSymbolLike.Overflow(self.uglySide.call(
+        'ritual_get_14QSvgSymbolLike10m_overflow',
+    ))
 
   @overload(QPainter, QSvgExtraStates)
   @overload(NoneType, QSvgExtraStates)
@@ -328,6 +401,79 @@ class QSvgSymbolLike(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSvgSymbolLike::m_rect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF QSvgSymbolLike::m_rect
+    self.uglySide.call(
+        'ritual_set_14QSvgSymbolLike6m_rect', self._valueOf(value),
+    )
+
+  @m_viewBox.SET
+  def _setM_viewBox(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSvgSymbolLike::m_viewBox'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_viewBox', value, QRectF)
+    #  writes the data member QRectF QSvgSymbolLike::m_viewBox
+    self.uglySide.call(
+        'ritual_set_14QSvgSymbolLike9m_viewBox', self._valueOf(value),
+    )
+
+  @m_refP.SET
+  def _setM_refP(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QSvgSymbolLike::m_refP'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_refP', value, QPointF)
+    #  writes the data member QPointF QSvgSymbolLike::m_refP
+    self.uglySide.call(
+        'ritual_set_14QSvgSymbolLike6m_refP',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_pAspectRatios.SET
+  def _setM_pAspectRatios(self, value: PreserveAspectRatios) -> None:
+    """
+    Writes Qt's data member 'QSvgSymbolLike::PreserveAspectRatios
+    QSvgSymbolLike::m_pAspectRatios'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgSymbolLike.PreserveAspectRatios):
+      raise TypeException(
+          'm_pAspectRatios', value, QSvgSymbolLike.PreserveAspectRatios)
+    #  writes the data member PreserveAspectRatios
+    #      QSvgSymbolLike::m_pAspectRatios
+    self.uglySide.call(
+        'ritual_set_14QSvgSymbolLike15m_pAspectRatios', value.value,
+    )
+
+  @m_overflow.SET
+  def _setM_overflow(self, value: Overflow) -> None:
+    """
+    Writes Qt's data member 'QSvgSymbolLike::Overflow
+    QSvgSymbolLike::m_overflow'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgSymbolLike.Overflow):
+      raise TypeException('m_overflow', value, QSvgSymbolLike.Overflow)
+    #  writes the data member Overflow QSvgSymbolLike::m_overflow
+    self.uglySide.call(
+        'ritual_set_14QSvgSymbolLike10m_overflow', value.value,
+    )
 
   @overload(QPainter)
   @overload(NoneType)

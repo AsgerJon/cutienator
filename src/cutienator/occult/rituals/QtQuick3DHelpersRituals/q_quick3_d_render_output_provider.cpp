@@ -172,3 +172,91 @@ void ritual_own_ZN28QQuick3DRenderOutputProvider12markAllDirtyEv(
     QQuick3DRenderOutputProvider *self) {
   static_cast<OwnQQuick3DRenderOutputProvider *>(self)->OwnQQuick3DRenderOutputProvider::markAllDirty();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DRenderPass *
+//      QQuick3DRenderOutputProvider::m_renderPass
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderPass *ritual_get_28QQuick3DRenderOutputProvider12m_renderPass(
+    QQuick3DRenderOutputProvider *self) {
+  return self->m_renderPass;
+}
+
+//  writes the data member QQuick3DRenderPass *
+//      QQuick3DRenderOutputProvider::m_renderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DRenderOutputProvider12m_renderPass(
+    QQuick3DRenderOutputProvider *self,
+    QQuick3DRenderPass *value) {
+  self->m_renderPass = value;
+}
+
+//  reads the data member TextureSource
+//      QQuick3DRenderOutputProvider::m_textureSource
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderOutputProvider::TextureSource ritual_get_28QQuick3DRenderOutputProvider15m_textureSource(
+    QQuick3DRenderOutputProvider *self) {
+  return self->m_textureSource;
+}
+
+//  writes the data member TextureSource
+//      QQuick3DRenderOutputProvider::m_textureSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DRenderOutputProvider15m_textureSource(
+    QQuick3DRenderOutputProvider *self,
+    QQuick3DRenderOutputProvider::TextureSource value) {
+  self->m_textureSource = value;
+}
+
+//  reads the data member DirtyTypeT
+//      QQuick3DRenderOutputProvider::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderOutputProvider::DirtyTypeT ritual_get_28QQuick3DRenderOutputProvider17m_dirtyAttributes(
+    QQuick3DRenderOutputProvider *self) {
+  return self->m_dirtyAttributes;
+}
+
+//  writes the data member DirtyTypeT
+//      QQuick3DRenderOutputProvider::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DRenderOutputProvider17m_dirtyAttributes(
+    QQuick3DRenderOutputProvider *self,
+    QQuick3DRenderOutputProvider::DirtyTypeT value) {
+  self->m_dirtyAttributes = value;
+}
+
+//  reads the data member QString QQuick3DRenderOutputProvider::m_userPassKey
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QQuick3DRenderOutputProvider13m_userPassKey(
+    QQuick3DRenderOutputProvider *self) {
+  return new QString(self->m_userPassKey);
+}
+
+//  writes the data member QString
+//      QQuick3DRenderOutputProvider::m_userPassKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DRenderOutputProvider13m_userPassKey(
+    QQuick3DRenderOutputProvider *self,
+    const QString *value) {
+  self->m_userPassKey = *value;
+}
+
+//  reads the data member AttachmentSelector
+//      QQuick3DRenderOutputProvider::m_attachmentSelector
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderOutputProvider::AttachmentSelector ritual_get_28QQuick3DRenderOutputProvider20m_attachmentSelector(
+    QQuick3DRenderOutputProvider *self) {
+  return self->m_attachmentSelector;
+}
+
+//  writes the data member AttachmentSelector
+//      QQuick3DRenderOutputProvider::m_attachmentSelector
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DRenderOutputProvider20m_attachmentSelector(
+    QQuick3DRenderOutputProvider *self,
+    QQuick3DRenderOutputProvider::AttachmentSelector value) {
+  self->m_attachmentSelector = value;
+}

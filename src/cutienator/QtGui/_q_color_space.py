@@ -11,10 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -43,33 +46,18 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QColorSpace that has a ritual and that Python can
-  call so far, 25 names in all: 'swap', 'primaries', 'transferFunction',
+  call so far, 27 names in all: 'swap', 'primaries', 'transferFunction',
   'gamma', 'description', 'setDescription', 'setTransferFunction',
-  'withTransferFunction', 'setPrimaries', 'setWhitePoint', 'whitePoint',
-  'setPrimaryPoints', 'primaryPoints', 'transformModel', 'colorModel',
-  'detach', 'isValid', 'isValidTarget', '__eq__', '__ne__', 'fromIccProfile',
-  'iccProfile', 'transformationToColorSpace', 'equals', '__rlshift__'. It can
-  be made from Python, in 8 ways; see '__init__'.
+  'setTransferFunctions', 'withTransferFunction', 'withTransferFunctions',
+  'setPrimaries', 'setWhitePoint', 'whitePoint', 'setPrimaryPoints',
+  'primaryPoints', 'transformModel', 'colorModel', 'detach', 'isValid',
+  'isValidTarget', '__eq__', '__ne__', 'fromIccProfile', 'iccProfile',
+  'transformationToColorSpace', 'equals', '__rlshift__'. It can be made from
+  Python, in 12 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QColorSpace::QColorSpace(QPointF whitePoint, const QList<uint16_t>
-    &transferFunctionTable)': names 'QList<uint16_t>', which has no cute
-    class yet.
-  - Qt's 'QColorSpace::QColorSpace(Primaries primaries, const QList<uint16_t>
-    &transferFunctionTable)': names 'QList<uint16_t>', which has no cute
-    class yet.
-  - Qt's 'QColorSpace::QColorSpace(const QPointF &whitePoint, const QPointF
-    &redPoint, const QPointF &greenPoint, const QPointF &bluePoint, const
-    QList<uint16_t> &transferFunctionTable)': names 'QList<uint16_t>', which
-    has no cute class yet.
-  - Qt's 'QColorSpace::QColorSpace(const QPointF &whitePoint, const QPointF
-    &redPoint, const QPointF &greenPoint, const QPointF &bluePoint, const
-    QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t>
-    &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable)': names 'QList<uint16_t>', which has no cute
-    class yet.
   - Qt's 'QColorSpace::~QColorSpace()': the destructor: Python removes its
     C++ QColorSpace by it, and has no other use for it.
   - Qt's 'QColorSpace &QColorSpace::operator=(const QColorSpace
@@ -79,22 +67,6 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QColorSpace &QColorSpace::operator=(QColorSpace &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QColorSpace::setTransferFunction(const QList<uint16_t>
-    &transferFunctionTable)': names 'QList<uint16_t>', which has no cute
-    class yet.
-  - Qt's 'void QColorSpace::setTransferFunctions(const QList<uint16_t>
-    &redTransferFunctionTable, const QList<uint16_t>
-    &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable)': names 'QList<uint16_t>', which has no cute
-    class yet.
-  - Qt's 'QColorSpace QColorSpace::withTransferFunction(const QList<uint16_t>
-    &transferFunctionTable) const': names 'QList<uint16_t>', which has no
-    cute class yet.
-  - Qt's 'QColorSpace QColorSpace::withTransferFunctions(const
-    QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t>
-    &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable) const': names 'QList<uint16_t>', which has no
-    cute class yet.
   - Qt's 'QVariant QColorSpace::operator QVariant() const': an operator
     Python has no name for.
 
@@ -115,9 +87,6 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QColorSpace back gives a copy the ritual made for
     Python, in a new cute QColorSpace.
-  - Each name of Qt's QColorSpace that has no cute function yet,
-    'setTransferFunctions', 'withTransferFunctions', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QColorSpace, each a class in here as in C++,
@@ -207,9 +176,11 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QColorSpace::PrimaryPoints that has a ritual and
-    that Python can call so far, 1 name in all: 'isValid'. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    that Python can call so far, 1 name in all: 'isValid'. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QColorSpace::PrimaryPoints that Python can read are attributes, 4 in all:
+    'whitePoint', 'redPoint', 'greenPoint', 'bluePoint'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -260,12 +231,82 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QColorSpace::PrimaryPoints, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    whitePoint = Field()
+    redPoint = Field()
+    greenPoint = Field()
+    bluePoint = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @whitePoint.GET
+    def _getWhitePoint(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF QColorSpace::PrimaryPoints::whitePoint'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QColorSpace::PrimaryPoints. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF QColorSpace::PrimaryPoints::whitePoint
+      address = self.uglySide.call(
+          'ritual_get_11QColorSpace13PrimaryPoints10whitePoint',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @redPoint.GET
+    def _getRedPoint(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF QColorSpace::PrimaryPoints::redPoint'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QColorSpace::PrimaryPoints. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF QColorSpace::PrimaryPoints::redPoint
+      address = self.uglySide.call(
+          'ritual_get_11QColorSpace13PrimaryPoints8redPoint',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @greenPoint.GET
+    def _getGreenPoint(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF QColorSpace::PrimaryPoints::greenPoint'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QColorSpace::PrimaryPoints. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF QColorSpace::PrimaryPoints::greenPoint
+      address = self.uglySide.call(
+          'ritual_get_11QColorSpace13PrimaryPoints10greenPoint',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @bluePoint.GET
+    def _getBluePoint(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF QColorSpace::PrimaryPoints::bluePoint'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QColorSpace::PrimaryPoints. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF QColorSpace::PrimaryPoints::bluePoint
+      address = self.uglySide.call(
+          'ritual_get_11QColorSpace13PrimaryPoints9bluePoint',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
 
     def isValid(self) -> bool:
       """
@@ -283,6 +324,71 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @whitePoint.SET
+    def _setWhitePoint(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QColorSpace::PrimaryPoints::whitePoint'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('whitePoint', value, QPointF)
+      #  writes the data member QPointF
+      #      QColorSpace::PrimaryPoints::whitePoint
+      self.uglySide.call(
+          'ritual_set_11QColorSpace13PrimaryPoints10whitePoint',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @redPoint.SET
+    def _setRedPoint(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF QColorSpace::PrimaryPoints::redPoint'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('redPoint', value, QPointF)
+      #  writes the data member QPointF QColorSpace::PrimaryPoints::redPoint
+      self.uglySide.call(
+          'ritual_set_11QColorSpace13PrimaryPoints8redPoint',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @greenPoint.SET
+    def _setGreenPoint(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QColorSpace::PrimaryPoints::greenPoint'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('greenPoint', value, QPointF)
+      #  writes the data member QPointF
+      #      QColorSpace::PrimaryPoints::greenPoint
+      self.uglySide.call(
+          'ritual_set_11QColorSpace13PrimaryPoints10greenPoint',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @bluePoint.SET
+    def _setBluePoint(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QColorSpace::PrimaryPoints::bluePoint'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('bluePoint', value, QPointF)
+      #  writes the data member QPointF QColorSpace::PrimaryPoints::bluePoint
+      self.uglySide.call(
+          'ritual_set_11QColorSpace13PrimaryPoints9bluePoint',
+          self._valueOf(value, 'QPointF'),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,9 +397,60 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> PrimaryPoints:
+      """
+      Gives a new QColorSpace::PrimaryPoints made by Qt's copy constructor: a
+      C++ QColorSpace::PrimaryPoints of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QColorSpace.PrimaryPoints(self)
+
+    def __deepcopy__(self, memo: dict) -> PrimaryPoints:
+      """As '__copy__': C++ copies a QColorSpace::PrimaryPoints whole."""
+      return QColorSpace.PrimaryPoints(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QColorSpace::PrimaryPoints::PrimaryPoints()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcolorspace-primarypoints.html#PrimaryPoints
+      """
+      #  QColorSpace::PrimaryPoints::PrimaryPoints()
+      self._noteCreation(QColorSpace.PrimaryPoints, lambda: Rituals.call(
+          'ritual_ZN11QColorSpace13PrimaryPointsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QColorSpace.PrimaryPoints) -> None:
+      """
+      Notes what was given, for Qt's
+      'QColorSpace::PrimaryPoints::PrimaryPoints(const
+      QColorSpace::PrimaryPoints &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcolorspace-primarypoints.html#PrimaryPoints
+
+      Parameters
+      ----------
+
+      other : QColorSpace.PrimaryPoints
+        Passed on as a value: Qt reads the C++ QColorSpace::PrimaryPoints,
+        which stays Python's own.
+      """
+      #  QColorSpace::PrimaryPoints::PrimaryPoints(const
+      #      QColorSpace::PrimaryPoints &other)
+      self._noteCreation(QColorSpace.PrimaryPoints, lambda: Rituals.call(
+          'ritual_ZN11QColorSpace13PrimaryPointsC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,6 +646,92 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK11QColorSpace20withTransferFunctionENS_16TransferFunctio'
         'nEf',
         transferFunction.value, gamma,
+    )
+    return QColorSpace._cuteOwning(address)
+
+  @overload(QList['quint16'])
+  def withTransferFunction(
+      self,
+      transferFunctionTable: QList['quint16'],
+  ) -> QColorSpace:
+    """
+    Calls Qt's 'QColorSpace QColorSpace::withTransferFunction(const
+    QList<uint16_t> &transferFunctionTable) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolorspace.html#withTransferFunction
+
+    Parameters
+    ----------
+
+    transferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QColorSpace
+      A new cute QColorSpace around the copy Qt gave back. Python owns it.
+    """
+    #  QColorSpace QColorSpace::withTransferFunction(const QList<uint16_t>
+    #      &transferFunctionTable) const
+    address = self.uglySide.call(
+        'ritual_ZNK11QColorSpace20withTransferFunctionERK5QListItE',
+        self._valueOf(transferFunctionTable),
+    )
+    return QColorSpace._cuteOwning(address)
+
+  @overload(QList['quint16'], QList['quint16'], QList['quint16'])
+  def withTransferFunctions(
+      self,
+      redTransferFunctionTable: QList['quint16'],
+      greenTransferFunctionTable: QList['quint16'],
+      blueTransferFunctionTable: QList['quint16'],
+  ) -> QColorSpace:
+    """
+    Calls Qt's 'QColorSpace QColorSpace::withTransferFunctions(const
+    QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t>
+    &greenTransferFunctionTable, const QList<uint16_t>
+    &blueTransferFunctionTable) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolorspace.html#withTransferFunctions
+
+    Parameters
+    ----------
+
+    redTransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    greenTransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    blueTransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QColorSpace
+      A new cute QColorSpace around the copy Qt gave back. Python owns it.
+    """
+    #  QColorSpace QColorSpace::withTransferFunctions(const QList<uint16_t>
+    #      &redTransferFunctionTable, const QList<uint16_t>
+    #      &greenTransferFunctionTable, const QList<uint16_t>
+    #      &blueTransferFunctionTable) const
+    address = self.uglySide.call(
+        'ritual_ZNK11QColorSpace21withTransferFunctionsERK5QListItES3_S3_',
+        self._valueOf(redTransferFunctionTable),
+        self._valueOf(greenTransferFunctionTable),
+        self._valueOf(blueTransferFunctionTable),
     )
     return QColorSpace._cuteOwning(address)
 
@@ -707,6 +950,78 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
         transferFunction.value, gamma,
     )
 
+  @overload(QList['quint16'])
+  def setTransferFunction(
+      self,
+      transferFunctionTable: QList['quint16'],
+  ) -> None:
+    """
+    Calls Qt's 'void QColorSpace::setTransferFunction(const QList<uint16_t>
+    &transferFunctionTable)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolorspace.html#setTransferFunction
+
+    Parameters
+    ----------
+
+    transferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QColorSpace::setTransferFunction(const QList<uint16_t>
+    #      &transferFunctionTable)
+    self.uglySide.call(
+        'ritual_ZN11QColorSpace19setTransferFunctionERK5QListItE',
+        self._valueOf(transferFunctionTable),
+    )
+
+  @overload(QList['quint16'], QList['quint16'], QList['quint16'])
+  def setTransferFunctions(
+      self,
+      redTransferFunctionTable: QList['quint16'],
+      greenTransferFunctionTable: QList['quint16'],
+      blueTransferFunctionTable: QList['quint16'],
+  ) -> None:
+    """
+    Calls Qt's 'void QColorSpace::setTransferFunctions(const QList<uint16_t>
+    &redTransferFunctionTable, const QList<uint16_t>
+    &greenTransferFunctionTable, const QList<uint16_t>
+    &blueTransferFunctionTable)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolorspace.html#setTransferFunctions
+
+    Parameters
+    ----------
+
+    redTransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    greenTransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    blueTransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QColorSpace::setTransferFunctions(const QList<uint16_t>
+    #      &redTransferFunctionTable, const QList<uint16_t>
+    #      &greenTransferFunctionTable, const QList<uint16_t>
+    #      &blueTransferFunctionTable)
+    self.uglySide.call(
+        'ritual_ZN11QColorSpace20setTransferFunctionsERK5QListItES3_S3_',
+        self._valueOf(redTransferFunctionTable),
+        self._valueOf(greenTransferFunctionTable),
+        self._valueOf(blueTransferFunctionTable),
+    )
+
   @overload(Primaries)
   def setPrimaries(self, primariesId: Primaries) -> None:
     """
@@ -818,6 +1133,17 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QColorSpace:
+    """
+    Gives a new QColorSpace made by Qt's copy constructor: a C++ QColorSpace
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QColorSpace(self)
+
+  def __deepcopy__(self, memo: dict) -> QColorSpace:
+    """As '__copy__': C++ copies a QColorSpace whole."""
+    return QColorSpace(self)
 
   @overload(THIS)
   def __eq__(self, colorSpace2: QColorSpace) -> bool:
@@ -991,6 +1317,39 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
         self._valueOf(whitePoint, 'QPointF'), transferFunction.value, gamma,
     ))
 
+  @overload(QPointF, QList['quint16'])
+  def __init__(
+      self,
+      whitePoint: QPointF,
+      transferFunctionTable: QList['quint16'],
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QColorSpace::QColorSpace(QPointF
+    whitePoint, const QList<uint16_t> &transferFunctionTable)', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolorspace.html#QColorSpace
+
+    Parameters
+    ----------
+
+    whitePoint : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    transferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QColorSpace::QColorSpace(QPointF whitePoint, const QList<uint16_t>
+    #      &transferFunctionTable)
+    self._noteCreation(QColorSpace, lambda: Rituals.call(
+        'ritual_ZN11QColorSpaceC1E7QPointFRK5QListItE',
+        self._valueOf(whitePoint, 'QPointF'),
+        self._valueOf(transferFunctionTable),
+    ))
+
   @overload(Primaries, TransferFunction)
   @overload(Primaries, TransferFunction, float)
   def __init__(
@@ -1045,6 +1404,37 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     #  QColorSpace::QColorSpace(Primaries primaries, float gamma)
     self._noteCreation(QColorSpace, lambda: Rituals.call(
         'ritual_ZN11QColorSpaceC1ENS_9PrimariesEf', primaries.value, gamma,
+    ))
+
+  @overload(Primaries, QList['quint16'])
+  def __init__(
+      self,
+      primaries: Primaries,
+      transferFunctionTable: QList['quint16'],
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QColorSpace::QColorSpace(Primaries
+    primaries, const QList<uint16_t> &transferFunctionTable)', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolorspace.html#QColorSpace
+
+    Parameters
+    ----------
+
+    primaries : Primaries
+      Passed on as its number.
+
+    transferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QColorSpace::QColorSpace(Primaries primaries, const QList<uint16_t>
+    #      &transferFunctionTable)
+    self._noteCreation(QColorSpace, lambda: Rituals.call(
+        'ritual_ZN11QColorSpaceC1ENS_9PrimariesERK5QListItE',
+        primaries.value, self._valueOf(transferFunctionTable),
     ))
 
   @overload(QPointF, QPointF, QPointF, QPointF, TransferFunction)
@@ -1138,6 +1528,130 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
         self._valueOf(primaryPoints), transferFunction.value, gamma,
     ))
 
+  @overload(QPointF, QPointF, QPointF, QPointF, QList['quint16'])
+  def __init__(
+      self,
+      whitePoint: QPointF,
+      redPoint: QPointF,
+      greenPoint: QPointF,
+      bluePoint: QPointF,
+      transferFunctionTable: QList['quint16'],
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QColorSpace::QColorSpace(const QPointF
+    &whitePoint, const QPointF &redPoint, const QPointF &greenPoint, const
+    QPointF &bluePoint, const QList<uint16_t> &transferFunctionTable)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolorspace.html#QColorSpace
+
+    Parameters
+    ----------
+
+    whitePoint : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    redPoint : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    greenPoint : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    bluePoint : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    transferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QColorSpace::QColorSpace(const QPointF &whitePoint, const QPointF
+    #      &redPoint, const QPointF &greenPoint, const QPointF &bluePoint,
+    #      const QList<uint16_t> &transferFunctionTable)
+    self._noteCreation(QColorSpace, lambda: Rituals.call(
+        'ritual_ZN11QColorSpaceC1ERK7QPointFS2_S2_S2_RK5QListItE',
+        self._valueOf(whitePoint, 'QPointF'), self._valueOf(redPoint,
+        'QPointF'), self._valueOf(greenPoint, 'QPointF'),
+        self._valueOf(bluePoint, 'QPointF'),
+        self._valueOf(transferFunctionTable),
+    ))
+
+  @overload(
+      QPointF, QPointF, QPointF, QPointF, QList['quint16'], QList['quint16'],
+      QList['quint16'],
+  )
+  def __init__(
+      self,
+      whitePoint: QPointF,
+      redPoint: QPointF,
+      greenPoint: QPointF,
+      bluePoint: QPointF,
+      redTransferFunctionTable: QList['quint16'],
+      greenTransferFunctionTable: QList['quint16'],
+      blueTransferFunctionTable: QList['quint16'],
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QColorSpace::QColorSpace(const QPointF
+    &whitePoint, const QPointF &redPoint, const QPointF &greenPoint, const
+    QPointF &bluePoint, const QList<uint16_t> &redTransferFunctionTable,
+    const QList<uint16_t> &greenTransferFunctionTable, const QList<uint16_t>
+    &blueTransferFunctionTable)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolorspace.html#QColorSpace
+
+    Parameters
+    ----------
+
+    whitePoint : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    redPoint : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    greenPoint : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    bluePoint : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    redTransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    greenTransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    blueTransferFunctionTable : QList['quint16']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QColorSpace::QColorSpace(const QPointF &whitePoint, const QPointF
+    #      &redPoint, const QPointF &greenPoint, const QPointF &bluePoint,
+    #      const QList<uint16_t> &redTransferFunctionTable, const
+    #      QList<uint16_t> &greenTransferFunctionTable, const QList<uint16_t>
+    #      &blueTransferFunctionTable)
+    self._noteCreation(QColorSpace, lambda: Rituals.call(
+        'ritual_ZN11QColorSpaceC1ERK7QPointFS2_S2_S2_RK5QListItES6_S6_',
+        self._valueOf(whitePoint, 'QPointF'), self._valueOf(redPoint,
+        'QPointF'), self._valueOf(greenPoint, 'QPointF'),
+        self._valueOf(bluePoint, 'QPointF'),
+        self._valueOf(redTransferFunctionTable),
+        self._valueOf(greenTransferFunctionTable),
+        self._valueOf(blueTransferFunctionTable),
+    ))
+
   @overload(THIS)
   def __init__(self, colorSpace: QColorSpace) -> None:
     """
@@ -1205,37 +1719,3 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     """
     #  void QColorSpace::detach()
     self.uglySide.call('ritual_ZN11QColorSpace6detachEv')
-
-  @staticmethod
-  def setTransferFunctions(*__, **_) -> Never:
-    """
-    Qt's 'void QColorSpace::setTransferFunctions(const QList<uint16_t>
-    &redTransferFunctionTable, const QList<uint16_t>
-    &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable)': names 'QList<uint16_t>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QColorSpace.setTransferFunctions' has no cute function yet. Qt's "
-        "'void QColorSpace::setTransferFunctions(const QList<uint16_t> "
-        "&redTransferFunctionTable, const QList<uint16_t> "
-        "&greenTransferFunctionTable, const QList<uint16_t> "
-        "&blueTransferFunctionTable)': names 'QList<uint16_t>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def withTransferFunctions(*__, **_) -> Never:
-    """
-    Qt's 'QColorSpace QColorSpace::withTransferFunctions(const
-    QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t>
-    &greenTransferFunctionTable, const QList<uint16_t>
-    &blueTransferFunctionTable) const': names 'QList<uint16_t>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QColorSpace.withTransferFunctions' has no cute function yet. Qt's "
-        "'QColorSpace QColorSpace::withTransferFunctions(const "
-        "QList<uint16_t> &redTransferFunctionTable, const QList<uint16_t> "
-        "&greenTransferFunctionTable, const QList<uint16_t> "
-        "&blueTransferFunctionTable) const': names 'QList<uint16_t>', which "
-        "has no cute class yet.")

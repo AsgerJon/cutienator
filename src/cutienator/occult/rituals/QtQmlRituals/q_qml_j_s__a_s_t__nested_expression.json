@@ -40,6 +40,24 @@
     ],
     "ritual_own_ZN6QQmlJS3AST16NestedExpression17asClassDefinitionEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST16NestedExpression10expression": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST16NestedExpression10expression": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST16NestedExpression11lparenToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST16NestedExpression11lparenToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST16NestedExpression11rparenToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST16NestedExpression11rparenToken": [
+      "nothing", "address", "address"
     ]
   }
 }

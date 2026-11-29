@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class StyleSheetPropertyEditorDialog(qdesigner_internal.StyleSheetEditorDialog):
   Every function of Qt's qdesigner_internal::StyleSheetPropertyEditorDialog
   that has a ritual and that Python can call so far, 3 names in all:
   'metaObject', 'tr', 'applyStyleSheet'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's
+  qdesigner_internal::StyleSheetPropertyEditorDialog that Python can read are
+  attributes, 2 in all: 'm_fw', 'm_widget'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,12 +161,49 @@ class StyleSheetPropertyEditorDialog(qdesigner_internal.StyleSheetEditorDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  qdesigner_internal::StyleSheetPropertyEditorDialog, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_fw = Field()
+  m_widget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fw.GET
+  def _getM_fw(self) -> Optional[QDesignerFormWindowInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormWindowInterface *
+    qdesigner_internal::StyleSheetPropertyEditorDialog::m_fw'.
+    """
+    #  reads the data member QDesignerFormWindowInterface *
+    #      qdesigner_internal::StyleSheetPropertyEditorDialog::m_fw
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal30StyleSheetPropertyEditorDialog4m_'
+        'fw',
+    )
+    from . import QDesignerFormWindowInterface
+    return QDesignerFormWindowInterface._cuteAt(address)
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::StyleSheetPropertyEditorDialog::m_widget'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::StyleSheetPropertyEditorDialog::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal30StyleSheetPropertyEditorDialog8m_'
+        'widget',
+    )
+    return QWidget._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -192,6 +233,42 @@ class StyleSheetPropertyEditorDialog(qdesigner_internal.StyleSheetEditorDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fw.SET
+  def _setM_fw(self, value: QDesignerFormWindowInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormWindowInterface *
+    qdesigner_internal::StyleSheetPropertyEditorDialog::m_fw'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormWindowInterface
+    if not isinstance(value, (QDesignerFormWindowInterface, NoneType)):
+      raise TypeException(
+          'm_fw', value, QDesignerFormWindowInterface, NoneType)
+    #  writes the data member QDesignerFormWindowInterface *
+    #      qdesigner_internal::StyleSheetPropertyEditorDialog::m_fw
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal30StyleSheetPropertyEditorDialog4m_'
+        'fw',
+        self._addressOf(value),
+    )
+
+  @m_widget.SET
+  def _setM_widget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::StyleSheetPropertyEditorDialog::m_widget'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_widget', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::StyleSheetPropertyEditorDialog::m_widget
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal30StyleSheetPropertyEditorDialog8m_'
+        'widget',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,7 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class PropertySignature(CuteMixin, metaclass=MetaCute):
@@ -27,8 +33,10 @@ class PropertySignature(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQmlPrivate::AOTLookupValidation::PropertySignature
-  yet. None can be made from Python: one comes out of a function of another
-  class that gives one back.
+  yet. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QQmlPrivate::AOTLookupValidation::PropertySignature that
+  Python can read are attributes, 2 in all: 'type', 'relativeIndex'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +87,14 @@ class PropertySignature(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  QQmlPrivate::AOTLookupValidation::PropertySignature, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  type = Field()
+  relativeIndex = Field()
 
   #  Virtual Variables
 
@@ -86,9 +102,74 @@ class PropertySignature(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.GET
+  def _getType(self) -> QQmlPrivate.AOTLookupValidation.Type:
+    """
+    Reads Qt's data member 'QQmlPrivate::AOTLookupValidation::Type
+    QQmlPrivate::AOTLookupValidation::PropertySignature::type' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQmlPrivate::AOTLookupValidation::PropertySignature. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member Type
+    #      QQmlPrivate::AOTLookupValidation::PropertySignature::type
+    address = self.uglySide.call(
+        'ritual_get_11QQmlPrivate19AOTLookupValidation17PropertySignature4t'
+        'ype',
+    )
+    return QQmlPrivate.AOTLookupValidation.Type._cuteInside(address, self)
+
+  @relativeIndex.GET
+  def _getRelativeIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlPrivate::AOTLookupValidation::PropertySignature::relativeIndex'.
+    """
+    #  reads the data member int
+    #      QQmlPrivate::AOTLookupValidation::PropertySignature::relativeIndex
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate19AOTLookupValidation17PropertySignature13'
+        'relativeIndex',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: QQmlPrivate.AOTLookupValidation.Type) -> None:
+    """
+    Writes Qt's data member 'QQmlPrivate::AOTLookupValidation::Type
+    QQmlPrivate::AOTLookupValidation::PropertySignature::type'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlPrivate.AOTLookupValidation.Type):
+      raise TypeException(
+          'type', value, QQmlPrivate.AOTLookupValidation.Type)
+    #  writes the data member Type
+    #      QQmlPrivate::AOTLookupValidation::PropertySignature::type
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate19AOTLookupValidation17PropertySignature4t'
+        'ype',
+        self._valueOf(value),
+    )
+
+  @relativeIndex.SET
+  def _setRelativeIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQmlPrivate::AOTLookupValidation::PropertySignature::relativeIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('relativeIndex', value, int)
+    #  writes the data member int
+    #      QQmlPrivate::AOTLookupValidation::PropertySignature::relativeIndex
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate19AOTLookupValidation17PropertySignature13'
+        'relativeIndex',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,9 +179,66 @@ class PropertySignature(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> PropertySignature:
+    """
+    Gives a new QQmlPrivate::AOTLookupValidation::PropertySignature made by
+    Qt's copy constructor: a C++
+    QQmlPrivate::AOTLookupValidation::PropertySignature of its own, which
+    Python owns, holding what this one holds.
+    """
+    return PropertySignature(self)
+
+  def __deepcopy__(self, memo: dict) -> PropertySignature:
+    """As '__copy__': C++ copies a QQmlPrivate::AOTLookupValidation::PropertySignature whole."""
+    return PropertySignature(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::AOTLookupValidation::PropertySignature::PropertySignature(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotlookupvalidation-propertysignature.html
+    """
+    #  QQmlPrivate::AOTLookupValidation::PropertySignature::
+    #      PropertySignature()
+    self._noteCreation(PropertySignature, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate19AOTLookupValidation17PropertySignatureC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PropertySignature) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::AOTLookupValidation::PropertySignature::PropertySignature(
+    const QQmlPrivate::AOTLookupValidation::PropertySignature &other)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotlookupvalidation-propertysignature.html
+
+    Parameters
+    ----------
+
+    other : PropertySignature
+      Passed on as a value: Qt reads the C++
+      QQmlPrivate::AOTLookupValidation::PropertySignature, which stays
+      Python's own.
+    """
+    #  QQmlPrivate::AOTLookupValidation::PropertySignature::
+    #      PropertySignature(const
+    #      QQmlPrivate::AOTLookupValidation::PropertySignature &other)
+    self._noteCreation(PropertySignature, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate19AOTLookupValidation17PropertySignatureC1ER'
+        'KS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -33,6 +33,14 @@
       "address", "address"
     ],
     "ritual_ZNK24QQmlDelegateModelPointercvbEv": ["bool", "address"],
-    "ritual_ZN24QQmlDelegateModelPointerD1Ev": ["nothing", "address"]
+    "ritual_ZN24QQmlDelegateModelPointerD1Ev": ["nothing", "address"],
+    "ritual_get_24QQmlDelegateModelPointer5model": ["address", "address"],
+    "ritual_set_24QQmlDelegateModelPointer5model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlDelegateModelPointer8concrete": ["int", "address"],
+    "ritual_set_24QQmlDelegateModelPointer8concrete": [
+      "nothing", "address", "int"
+    ]
   }
 }

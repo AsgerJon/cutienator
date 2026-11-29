@@ -15,13 +15,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QV4, QmlIR
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -37,17 +40,10 @@ class JSCodeGen(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QmlIR::JSCodeGen that has a ritual and that Python
-  can call so far, 1 name in all: 'generateRuntimeFunctions'. It can be made
-  from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QList<int>
-    QmlIR::JSCodeGen::generateJSCodeForFunctionsAndBindings(const
-    QList<CompiledFunctionOrExpression> &functions)': names
-    'QList<QmlIR::CompiledFunctionOrExpression>', which has no cute class
-    yet.
+  can call so far, 2 names in all: 'generateJSCodeForFunctionsAndBindings',
+  'generateRuntimeFunctions'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QmlIR::JSCodeGen that Python can read
+  are attributes, 1 in all: 'document'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -60,9 +56,6 @@ class JSCodeGen(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QmlIR::JSCodeGen.
-  - Each name of Qt's QmlIR::JSCodeGen that has no cute function yet,
-    'generateJSCodeForFunctionsAndBindings', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -82,6 +75,12 @@ class JSCodeGen(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlIR::JSCodeGen, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  document = Field()
 
   #  Virtual Variables
 
@@ -89,9 +88,31 @@ class JSCodeGen(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @document.GET
+  def _getDocument(self) -> Optional[QmlIR.Document]:
+    """
+    Reads Qt's data member 'QmlIR::Document * QmlIR::JSCodeGen::document'.
+    """
+    #  reads the data member Document * QmlIR::JSCodeGen::document
+    address = self.uglySide.call('ritual_get_5QmlIR9JSCodeGen8document')
+    return QmlIR.Document._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @document.SET
+  def _setDocument(self, value: QmlIR.Document) -> None:
+    """
+    Writes Qt's data member 'QmlIR::Document * QmlIR::JSCodeGen::document'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QmlIR.Document, NoneType)):
+      raise TypeException('document', value, QmlIR.Document, NoneType)
+    #  writes the data member Document * QmlIR::JSCodeGen::document
+    self.uglySide.call(
+        'ritual_set_5QmlIR9JSCodeGen8document', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +196,43 @@ class JSCodeGen(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QList[WAIT['QmlIR.CompiledFunctionOrExpression']])
+  def generateJSCodeForFunctionsAndBindings(
+      self,
+      functions: QList[QmlIR.CompiledFunctionOrExpression],
+  ) -> QList[int]:
+    """
+    Calls Qt's 'QList<int>
+    QmlIR::JSCodeGen::generateJSCodeForFunctionsAndBindings(const
+    QList<CompiledFunctionOrExpression> &functions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmlir-jscodegen.html
+
+    Parameters
+    ----------
+
+    functions : QList[QmlIR.CompiledFunctionOrExpression]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int>
+    #      QmlIR::JSCodeGen::generateJSCodeForFunctionsAndBindings(const
+    #      QList<CompiledFunctionOrExpression> &functions)
+    address = self.uglySide.call(
+        'ritual_ZN5QmlIR9JSCodeGen37generateJSCodeForFunctionsAndBindingsER'
+        'K5QListINS_28CompiledFunctionOrExpressionEE',
+        self._valueOf(functions),
+    )
+    return QList[int]._cuteOwning(address)
+
   @overload(WAIT['QmlIR.Object'])
   @overload(NoneType)
   def generateRuntimeFunctions(self, object: Optional[QmlIR.Object]) -> bool:
@@ -197,20 +255,3 @@ class JSCodeGen(CuteMixin, metaclass=MetaCute):
         'ritual_ZN5QmlIR9JSCodeGen24generateRuntimeFunctionsEPNS_6ObjectE',
         self._addressOf(object),
     )
-
-  @staticmethod
-  def generateJSCodeForFunctionsAndBindings(*__, **_) -> Never:
-    """
-    Qt's 'QList<int>
-    QmlIR::JSCodeGen::generateJSCodeForFunctionsAndBindings(const
-    QList<CompiledFunctionOrExpression> &functions)': names
-    'QList<QmlIR::CompiledFunctionOrExpression>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QmlIR.JSCodeGen.generateJSCodeForFunctionsAndBindings' has no "
-        "cute function yet. Qt's 'QList<int> "
-        "QmlIR::JSCodeGen::generateJSCodeForFunctionsAndBindings(const "
-        "QList<CompiledFunctionOrExpression> &functions)': names "
-        "'QList<QmlIR::CompiledFunctionOrExpression>', which has no cute "
-        "class yet.")

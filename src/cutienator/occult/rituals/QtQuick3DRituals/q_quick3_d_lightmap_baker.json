@@ -44,6 +44,44 @@
     ],
     "ritual_callback_ZN21QQuick3DLightmapBaker7denoiseESt8functionIFvRK4QMapI7QString8QVariantEPNS_13BakingControlEEE": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_21QQuick3DLightmapBaker17m_bakingRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DLightmapBaker17m_bakingRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DLightmapBaker20m_denoisingRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DLightmapBaker20m_denoisingRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DLightmapBaker17m_currentlyBaking": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DLightmapBaker17m_currentlyBaking": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DLightmapBaker15m_bakingControl": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DLightmapBaker15m_bakingControl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DLightmapBaker6m_view": ["address", "address"],
+    "ritual_set_21QQuick3DLightmapBaker6m_view": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DLightmapBaker10m_lmWindow": ["address", "address"],
+    "ritual_set_21QQuick3DLightmapBaker10m_lmWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DLightmapBaker23m_windowCancelRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DLightmapBaker23m_windowCancelRequested": [
+      "nothing", "address", "bool"
     ]
   }
 }

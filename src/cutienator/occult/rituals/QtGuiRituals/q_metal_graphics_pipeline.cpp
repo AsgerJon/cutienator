@@ -97,3 +97,58 @@ bool ritual_take_QMetalGraphicsPipeline(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+
+//  reads the data member QMetalGraphicsPipelineData *
+//      QMetalGraphicsPipeline::d
+extern "C" Q_DECL_EXPORT
+QMetalGraphicsPipelineData *ritual_get_22QMetalGraphicsPipeline1d(
+    QMetalGraphicsPipeline *self) {
+  return self->d;
+}
+
+//  writes the data member QMetalGraphicsPipelineData *
+//      QMetalGraphicsPipeline::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QMetalGraphicsPipeline1d(
+    QMetalGraphicsPipeline *self,
+    QMetalGraphicsPipelineData *value) {
+  self->d = value;
+}
+
+//  reads the data member uint QMetalGraphicsPipeline::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QMetalGraphicsPipeline10generation(
+    QMetalGraphicsPipeline *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QMetalGraphicsPipeline::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QMetalGraphicsPipeline10generation(
+    QMetalGraphicsPipeline *self,
+    uint value) {
+  self->generation = value;
+}
+
+//  reads the data member int QMetalGraphicsPipeline::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QMetalGraphicsPipeline19lastActiveFrameSlot(
+    QMetalGraphicsPipeline *self) {
+  return self->lastActiveFrameSlot;
+}
+
+//  writes the data member int QMetalGraphicsPipeline::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QMetalGraphicsPipeline19lastActiveFrameSlot(
+    QMetalGraphicsPipeline *self,
+    int value) {
+  self->lastActiveFrameSlot = value;
+}
+
+#endif  // QT_CONFIG(metal)

@@ -247,3 +247,21 @@ void ritual_own_ZN26QMacSwipeGestureRecognizer5resetEP8QGesture(
 
 #endif  // !defined(QT_NO_GESTURES)
 #endif  // defined(Q_OS_MACOS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_MACOS)
+#if !defined(QT_NO_GESTURES)
+
+//  QMacSwipeGestureRecognizer::QMacSwipeGestureRecognizer(const
+//      QMacSwipeGestureRecognizer &other)
+extern "C" Q_DECL_EXPORT
+QMacSwipeGestureRecognizer *ritual_ZN26QMacSwipeGestureRecognizerC1ERKS_(
+    const QMacSwipeGestureRecognizer *other) {
+  return new CuteQMacSwipeGestureRecognizer(*other);
+}
+
+#endif  // !defined(QT_NO_GESTURES)
+#endif  // defined(Q_OS_MACOS)

@@ -837,3 +837,62 @@ QPalette *ritual_own_ZNK30QQuickTableViewDelegatePrivate14defaultPaletteEv(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_tableview)
+
+//  QQuickTableViewDelegatePrivate::QQuickTableViewDelegatePrivate()
+extern "C" Q_DECL_EXPORT
+QQuickTableViewDelegatePrivate *ritual_ZN30QQuickTableViewDelegatePrivateC1Ev() {
+  return new CuteQQuickTableViewDelegatePrivate();
+}
+
+//  reads the data member bool QQuickTableViewDelegatePrivate::current
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickTableViewDelegatePrivate7current(
+    QQuickTableViewDelegatePrivate *self) {
+  return self->current;
+}
+
+//  writes the data member bool QQuickTableViewDelegatePrivate::current
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickTableViewDelegatePrivate7current(
+    QQuickTableViewDelegatePrivate *self,
+    bool value) {
+  self->current = value;
+}
+
+//  reads the data member bool QQuickTableViewDelegatePrivate::selected
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickTableViewDelegatePrivate8selected(
+    QQuickTableViewDelegatePrivate *self) {
+  return self->selected;
+}
+
+//  writes the data member bool QQuickTableViewDelegatePrivate::selected
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickTableViewDelegatePrivate8selected(
+    QQuickTableViewDelegatePrivate *self,
+    bool value) {
+  self->selected = value;
+}
+
+//  reads the data member bool QQuickTableViewDelegatePrivate::editing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickTableViewDelegatePrivate7editing(
+    QQuickTableViewDelegatePrivate *self) {
+  return self->editing;
+}
+
+//  writes the data member bool QQuickTableViewDelegatePrivate::editing
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickTableViewDelegatePrivate7editing(
+    QQuickTableViewDelegatePrivate *self,
+    bool value) {
+  self->editing = value;
+}
+
+#endif  // QT_CONFIG(quick_tableview)

@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QAbstractUndoItem(CuteMixin, metaclass=MetaCute):
@@ -21,8 +24,8 @@ class QAbstractUndoItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractUndoItem that has a ritual and that Python
-  can call so far, 2 names in all: 'undo', 'redo'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 2 names in all: 'undo', 'redo'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,6 +107,20 @@ class QAbstractUndoItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QAbstractUndoItem::QAbstractUndoItem()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractundoitem.html#QAbstractUndoItem
+    """
+    #  QAbstractUndoItem::QAbstractUndoItem()
+    self._noteCreation(QAbstractUndoItem, lambda: Rituals.call(
+        'ritual_ZN17QAbstractUndoItemC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

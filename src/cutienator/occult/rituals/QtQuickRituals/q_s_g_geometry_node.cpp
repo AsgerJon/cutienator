@@ -143,3 +143,65 @@ bool ritual_take_QSGGeometryNode(
     void *call) {
   return static_cast<CuteQSGGeometryNode *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QSGGeometryNode::m_render_order
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QSGGeometryNode14m_render_order(QSGGeometryNode *self) {
+  return self->m_render_order;
+}
+
+//  writes the data member int QSGGeometryNode::m_render_order
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGGeometryNode14m_render_order(
+    QSGGeometryNode *self,
+    int value) {
+  self->m_render_order = value;
+}
+
+//  reads the data member QSGMaterial * QSGGeometryNode::m_material
+extern "C" Q_DECL_EXPORT
+QSGMaterial *ritual_get_15QSGGeometryNode10m_material(
+    QSGGeometryNode *self) {
+  return self->m_material;
+}
+
+//  writes the data member QSGMaterial * QSGGeometryNode::m_material
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGGeometryNode10m_material(
+    QSGGeometryNode *self,
+    QSGMaterial *value) {
+  self->m_material = value;
+}
+
+//  reads the data member QSGMaterial * QSGGeometryNode::m_opaque_material
+extern "C" Q_DECL_EXPORT
+QSGMaterial *ritual_get_15QSGGeometryNode17m_opaque_material(
+    QSGGeometryNode *self) {
+  return self->m_opaque_material;
+}
+
+//  writes the data member QSGMaterial * QSGGeometryNode::m_opaque_material
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGGeometryNode17m_opaque_material(
+    QSGGeometryNode *self,
+    QSGMaterial *value) {
+  self->m_opaque_material = value;
+}
+
+//  reads the data member qreal QSGGeometryNode::m_opacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QSGGeometryNode9m_opacity(QSGGeometryNode *self) {
+  return self->m_opacity;
+}
+
+//  writes the data member qreal QSGGeometryNode::m_opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGGeometryNode9m_opacity(
+    QSGGeometryNode *self,
+    qreal value) {
+  self->m_opacity = value;
+}

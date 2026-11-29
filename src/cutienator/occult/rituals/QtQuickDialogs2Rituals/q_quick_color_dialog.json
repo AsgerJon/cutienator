@@ -48,6 +48,10 @@
     ],
     "ritual_own_ZN17QQuickColorDialog6onShowEP21QPlatformDialogHelper": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickColorDialog15m_selectedColor": ["address", "address"],
+    "ritual_set_17QQuickColorDialog15m_selectedColor": [
+      "nothing", "address", "address"
     ]
   }
 }

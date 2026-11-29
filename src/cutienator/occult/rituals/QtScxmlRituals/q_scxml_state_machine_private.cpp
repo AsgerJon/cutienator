@@ -482,3 +482,214 @@ QList<QScxmlInvokableService *> *ritual_ZNK25QScxmlStateMachinePrivate32invokedS
   return new QList<QScxmlInvokableService *>(
       self->invokedServicesActualCalculation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtScxml/QtScxml>
+#include <QtScxml/6.12.0/QtScxml/private/qscxmlcompiler_p.h>
+#include <vector>
+
+//  reads the data member QString QScxmlStateMachinePrivate::m_sessionId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QScxmlStateMachinePrivate11m_sessionId(
+    QScxmlStateMachinePrivate *self) {
+  return new QString(self->m_sessionId);
+}
+
+//  writes the data member QString QScxmlStateMachinePrivate::m_sessionId
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate11m_sessionId(
+    QScxmlStateMachinePrivate *self,
+    const QString *value) {
+  self->m_sessionId = *value;
+}
+
+//  reads the data member bool QScxmlStateMachinePrivate::m_isInvoked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QScxmlStateMachinePrivate11m_isInvoked(
+    QScxmlStateMachinePrivate *self) {
+  return self->m_isInvoked;
+}
+
+//  writes the data member bool QScxmlStateMachinePrivate::m_isInvoked
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate11m_isInvoked(
+    QScxmlStateMachinePrivate *self,
+    bool value) {
+  self->m_isInvoked = value;
+}
+
+//  reads the data member bool
+//      QScxmlStateMachinePrivate::m_isProcessingEvents
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QScxmlStateMachinePrivate20m_isProcessingEvents(
+    QScxmlStateMachinePrivate *self) {
+  return self->m_isProcessingEvents;
+}
+
+//  writes the data member bool
+//      QScxmlStateMachinePrivate::m_isProcessingEvents
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate20m_isProcessingEvents(
+    QScxmlStateMachinePrivate *self,
+    bool value) {
+  self->m_isProcessingEvents = value;
+}
+
+//  reads the data member QScxmlCompilerPrivate::DefaultLoader
+//      QScxmlStateMachinePrivate::m_defaultLoader
+extern "C" Q_DECL_EXPORT
+QScxmlCompilerPrivate::DefaultLoader *ritual_get_25QScxmlStateMachinePrivate15m_defaultLoader(
+    QScxmlStateMachinePrivate *self) {
+  return &self->m_defaultLoader;
+}
+
+//  writes the data member QScxmlCompilerPrivate::DefaultLoader
+//      QScxmlStateMachinePrivate::m_defaultLoader
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate15m_defaultLoader(
+    QScxmlStateMachinePrivate *self,
+    const QScxmlCompilerPrivate::DefaultLoader *value) {
+  self->m_defaultLoader = *value;
+}
+
+//  reads the data member QScxmlExecutionEngine *
+//      QScxmlStateMachinePrivate::m_executionEngine
+extern "C" Q_DECL_EXPORT
+QScxmlExecutionEngine *ritual_get_25QScxmlStateMachinePrivate17m_executionEngine(
+    QScxmlStateMachinePrivate *self) {
+  return self->m_executionEngine;
+}
+
+//  writes the data member QScxmlExecutionEngine *
+//      QScxmlStateMachinePrivate::m_executionEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate17m_executionEngine(
+    QScxmlStateMachinePrivate *self,
+    QScxmlExecutionEngine *value) {
+  self->m_executionEngine = value;
+}
+
+//  reads the data member const StateTable *
+//      QScxmlStateMachinePrivate::m_stateTable
+extern "C" Q_DECL_EXPORT
+const QScxmlStateMachinePrivate::StateTable *ritual_get_25QScxmlStateMachinePrivate12m_stateTable(
+    QScxmlStateMachinePrivate *self) {
+  return self->m_stateTable;
+}
+
+//  writes the data member const StateTable *
+//      QScxmlStateMachinePrivate::m_stateTable
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate12m_stateTable(
+    QScxmlStateMachinePrivate *self,
+    const QScxmlStateMachinePrivate::StateTable *value) {
+  self->m_stateTable = value;
+}
+
+//  reads the data member QScxmlStateMachine *
+//      QScxmlStateMachinePrivate::m_parentStateMachine
+extern "C" Q_DECL_EXPORT
+QScxmlStateMachine *ritual_get_25QScxmlStateMachinePrivate20m_parentStateMachine(
+    QScxmlStateMachinePrivate *self) {
+  return self->m_parentStateMachine;
+}
+
+//  writes the data member QScxmlStateMachine *
+//      QScxmlStateMachinePrivate::m_parentStateMachine
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate20m_parentStateMachine(
+    QScxmlStateMachinePrivate *self,
+    QScxmlStateMachine *value) {
+  self->m_parentStateMachine = value;
+}
+
+//  reads the data member const QMetaObject *
+//      QScxmlStateMachinePrivate::m_metaObject
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_25QScxmlStateMachinePrivate12m_metaObject(
+    QScxmlStateMachinePrivate *self) {
+  return self->m_metaObject;
+}
+
+//  writes the data member const QMetaObject *
+//      QScxmlStateMachinePrivate::m_metaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate12m_metaObject(
+    QScxmlStateMachinePrivate *self,
+    const QMetaObject *value) {
+  self->m_metaObject = value;
+}
+
+//  reads the data member OrderedSet
+//      QScxmlStateMachinePrivate::m_configuration
+extern "C" Q_DECL_EXPORT
+QScxmlStateMachinePrivate::OrderedSet *ritual_get_25QScxmlStateMachinePrivate15m_configuration(
+    QScxmlStateMachinePrivate *self) {
+  return &self->m_configuration;
+}
+
+//  writes the data member OrderedSet
+//      QScxmlStateMachinePrivate::m_configuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate15m_configuration(
+    QScxmlStateMachinePrivate *self,
+    const QScxmlStateMachinePrivate::OrderedSet *value) {
+  self->m_configuration = *value;
+}
+
+//  reads the data member Queue QScxmlStateMachinePrivate::m_internalQueue
+extern "C" Q_DECL_EXPORT
+QScxmlStateMachinePrivate::Queue *ritual_get_25QScxmlStateMachinePrivate15m_internalQueue(
+    QScxmlStateMachinePrivate *self) {
+  return &self->m_internalQueue;
+}
+
+//  writes the data member Queue QScxmlStateMachinePrivate::m_internalQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate15m_internalQueue(
+    QScxmlStateMachinePrivate *self,
+    const QScxmlStateMachinePrivate::Queue *value) {
+  self->m_internalQueue = *value;
+}
+
+//  reads the data member Queue QScxmlStateMachinePrivate::m_externalQueue
+extern "C" Q_DECL_EXPORT
+QScxmlStateMachinePrivate::Queue *ritual_get_25QScxmlStateMachinePrivate15m_externalQueue(
+    QScxmlStateMachinePrivate *self) {
+  return &self->m_externalQueue;
+}
+
+//  writes the data member Queue QScxmlStateMachinePrivate::m_externalQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate15m_externalQueue(
+    QScxmlStateMachinePrivate *self,
+    const QScxmlStateMachinePrivate::Queue *value) {
+  self->m_externalQueue = *value;
+}
+
+//  reads the data member QScxmlInternal::StateMachineInfoProxy *
+//      QScxmlStateMachinePrivate::m_infoSignalProxy
+extern "C" Q_DECL_EXPORT
+QScxmlInternal::StateMachineInfoProxy *ritual_get_25QScxmlStateMachinePrivate17m_infoSignalProxy(
+    QScxmlStateMachinePrivate *self) {
+  return self->m_infoSignalProxy;
+}
+
+//  writes the data member QScxmlInternal::StateMachineInfoProxy *
+//      QScxmlStateMachinePrivate::m_infoSignalProxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate17m_infoSignalProxy(
+    QScxmlStateMachinePrivate *self,
+    QScxmlInternal::StateMachineInfoProxy *value) {
+  self->m_infoSignalProxy = value;
+}
+
+//  a std::vector<int> a ritual of QScxmlStateMachinePrivate gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QScxmlStateMachinePrivate__std_vector_int(
+    std::vector<int> *self) {
+  delete self;
+}

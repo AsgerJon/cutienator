@@ -77,6 +77,68 @@
     ],
     "ritual_take_QOpenGLEngineShaderManager": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_26QOpenGLEngineShaderManager13sharedShaders": [
+      "address", "address"
+    ],
+    "ritual_set_26QOpenGLEngineShaderManager13sharedShaders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QOpenGLEngineShaderManager3ctx": ["address", "address"],
+    "ritual_set_26QOpenGLEngineShaderManager3ctx": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QOpenGLEngineShaderManager23shaderProgNeedsChanging": [
+      "bool", "address"
+    ],
+    "ritual_set_26QOpenGLEngineShaderManager23shaderProgNeedsChanging": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QOpenGLEngineShaderManager15complexGeometry": [
+      "bool", "address"
+    ],
+    "ritual_set_26QOpenGLEngineShaderManager15complexGeometry": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QOpenGLEngineShaderManager14brushTransform": [
+      "address", "address"
+    ],
+    "ritual_set_26QOpenGLEngineShaderManager14brushTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QOpenGLEngineShaderManager12srcPixelType": [
+      "int", "address"
+    ],
+    "ritual_set_26QOpenGLEngineShaderManager12srcPixelType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QOpenGLEngineShaderManager11opacityMode": [
+      "int", "address"
+    ],
+    "ritual_set_26QOpenGLEngineShaderManager11opacityMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QOpenGLEngineShaderManager8maskType": ["int", "address"],
+    "ritual_set_26QOpenGLEngineShaderManager8maskType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QOpenGLEngineShaderManager15compositionMode": [
+      "int", "address"
+    ],
+    "ritual_set_26QOpenGLEngineShaderManager15compositionMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QOpenGLEngineShaderManager14customSrcStage": [
+      "address", "address"
+    ],
+    "ritual_set_26QOpenGLEngineShaderManager14customSrcStage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QOpenGLEngineShaderManager17currentShaderProg": [
+      "address", "address"
+    ],
+    "ritual_set_26QOpenGLEngineShaderManager17currentShaderProg": [
+      "nothing", "address", "address"
     ]
   }
 }

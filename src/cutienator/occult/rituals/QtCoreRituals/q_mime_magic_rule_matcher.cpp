@@ -208,3 +208,105 @@ void ritual_ZN21QMimeMagicRuleMatcherD1Ev(QMimeMagicRuleMatcher *self) {
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+
+//  QMimeMagicRuleMatcher::QMimeMagicRuleMatcher(const QMimeMagicRuleMatcher
+//      &other)
+extern "C" Q_DECL_EXPORT
+QMimeMagicRuleMatcher *ritual_ZN21QMimeMagicRuleMatcherC1ERKS_(
+    const QMimeMagicRuleMatcher *other) {
+  return new QMimeMagicRuleMatcher(*other);
+}
+
+//  reads the data member QList<QMimeMagicRule> QMimeMagicRuleMatcher::m_list
+extern "C" Q_DECL_EXPORT
+QList<QMimeMagicRule> *ritual_get_21QMimeMagicRuleMatcher6m_list(
+    QMimeMagicRuleMatcher *self) {
+  return &self->m_list;
+}
+
+//  writes the data member QList<QMimeMagicRule>
+//      QMimeMagicRuleMatcher::m_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QMimeMagicRuleMatcher6m_list(
+    QMimeMagicRuleMatcher *self,
+    const QList<QMimeMagicRule> *value) {
+  self->m_list = *value;
+}
+
+//  reads the data member unsigned int QMimeMagicRuleMatcher::m_priority
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_21QMimeMagicRuleMatcher10m_priority(
+    QMimeMagicRuleMatcher *self) {
+  return self->m_priority;
+}
+
+//  writes the data member unsigned int QMimeMagicRuleMatcher::m_priority
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QMimeMagicRuleMatcher10m_priority(
+    QMimeMagicRuleMatcher *self,
+    unsigned int value) {
+  self->m_priority = value;
+}
+
+//  reads the data member QString QMimeMagicRuleMatcher::m_mimetype
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QMimeMagicRuleMatcher10m_mimetype(
+    QMimeMagicRuleMatcher *self) {
+  return new QString(self->m_mimetype);
+}
+
+//  writes the data member QString QMimeMagicRuleMatcher::m_mimetype
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QMimeMagicRuleMatcher10m_mimetype(
+    QMimeMagicRuleMatcher *self,
+    const QString *value) {
+  self->m_mimetype = *value;
+}
+
+//  QList<QMimeMagicRuleMatcher>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QMimeMagicRuleMatcher> *ritual_list_make_QMimeMagicRuleMatcher() {
+  return new QList<QMimeMagicRuleMatcher>();
+}
+
+//  void QList<QMimeMagicRuleMatcher>::append(const QMimeMagicRuleMatcher
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QMimeMagicRuleMatcher(
+    QList<QMimeMagicRuleMatcher> *self,
+    const QMimeMagicRuleMatcher *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QMimeMagicRuleMatcher>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QMimeMagicRuleMatcher(
+    const QList<QMimeMagicRuleMatcher> *self) {
+  return self->size();
+}
+
+//  const QMimeMagicRuleMatcher &QList<QMimeMagicRuleMatcher>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QMimeMagicRuleMatcher *ritual_list_at_QMimeMagicRuleMatcher(
+    const QList<QMimeMagicRuleMatcher> *self,
+    long long index) {
+  return new QMimeMagicRuleMatcher(self->at(index));
+}
+
+//  QList<QMimeMagicRuleMatcher>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QMimeMagicRuleMatcher(
+    QList<QMimeMagicRuleMatcher> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

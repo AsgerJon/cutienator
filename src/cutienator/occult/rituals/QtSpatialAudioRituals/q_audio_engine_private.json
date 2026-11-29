@@ -66,6 +66,23 @@
     ],
     "ritual_drop_QAudioEnginePrivate__QAudioEnginePrivate_SmallestRoomForListenerResult": [
       "nothing", "address"
+    ],
+    "ritual_get_19QAudioEnginePrivate14m_masterVolume": ["float", "address"],
+    "ritual_set_19QAudioEnginePrivate14m_masterVolume": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QAudioEnginePrivate12m_sampleRate": ["int", "address"],
+    "ritual_get_19QAudioEnginePrivate15m_distanceScale": ["float", "address"],
+    "ritual_set_19QAudioEnginePrivate15m_distanceScale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QAudioEnginePrivate12m_outputMode": ["int", "address"],
+    "ritual_set_19QAudioEnginePrivate12m_outputMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QAudioEnginePrivate13m_currentRoom": ["address", "address"],
+    "ritual_set_19QAudioEnginePrivate13m_currentRoom": [
+      "nothing", "address", "address"
     ]
   }
 }

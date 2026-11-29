@@ -11,6 +11,8 @@
     "ritual_ZN23QQmlScriptStringForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN23QQmlScriptStringForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN23QQmlScriptStringForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN23QQmlScriptStringForeignC1Ev": ["address"],
+    "ritual_ZN23QQmlScriptStringForeignC1ERKS_": ["address", "address"]
   }
 }

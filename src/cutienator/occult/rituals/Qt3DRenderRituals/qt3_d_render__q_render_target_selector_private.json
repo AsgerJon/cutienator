@@ -14,6 +14,18 @@
     ],
     "ritual_take_Qt3DRender_QRenderTargetSelectorPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender28QRenderTargetSelectorPrivate8m_target": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QRenderTargetSelectorPrivate8m_target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QRenderTargetSelectorPrivate9m_outputs": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender28QRenderTargetSelectorPrivate9m_outputs": [
+      "nothing", "address", "address"
     ]
   }
 }

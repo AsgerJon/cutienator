@@ -15,23 +15,28 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
+from . import Q3DCamera
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QMatrix4x4, QVector3D
-  from . import Q3DCamera
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  Q3DCamera = WAIT['Q3DCamera']
   QMatrix4x4 = WAIT['QMatrix4x4']
   QVector3D = WAIT['QVector3D']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class Q3DCameraPrivate(QObject):
@@ -53,7 +58,13 @@ class Q3DCameraPrivate(QObject):
   'minXRotationChanged', 'minYRotationChanged', 'maxXRotationChanged',
   'maxYRotationChanged', 'viewMatrixChanged', 'viewMatrixAutoUpdateChanged'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's Q3DCameraPrivate that Python
+  can read are attributes, 18 in all: 'q_ptr', 'm_actualTarget', 'm_up',
+  'm_viewMatrix', 'm_isViewMatrixUpdateActive', 'm_xRotation', 'm_yRotation',
+  'm_minXRotation', 'm_minYRotation', 'm_maxXRotation', 'm_maxYRotation',
+  'm_zoomLevel', 'm_minZoomLevel', 'm_maxZoomLevel', 'm_wrapXRotation',
+  'm_wrapYRotation', 'm_activePreset', 'm_requestedTarget'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +125,230 @@ class Q3DCameraPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Q3DCameraPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_actualTarget = Field()
+  m_up = Field()
+  m_viewMatrix = Field()
+  m_isViewMatrixUpdateActive = Field()
+  m_xRotation = Field()
+  m_yRotation = Field()
+  m_minXRotation = Field()
+  m_minYRotation = Field()
+  m_maxXRotation = Field()
+  m_maxYRotation = Field()
+  m_zoomLevel = Field()
+  m_minZoomLevel = Field()
+  m_maxZoomLevel = Field()
+  m_wrapXRotation = Field()
+  m_wrapYRotation = Field()
+  m_activePreset = Field()
+  m_requestedTarget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[Q3DCamera]:
+    """
+    Reads Qt's data member 'Q3DCamera * Q3DCameraPrivate::q_ptr'.
+    """
+    #  reads the data member Q3DCamera * Q3DCameraPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_16Q3DCameraPrivate5q_ptr')
+    return Q3DCamera._cuteAt(address)
+
+  @m_actualTarget.GET
+  def _getM_actualTarget(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D Q3DCameraPrivate::m_actualTarget' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Q3DCameraPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D Q3DCameraPrivate::m_actualTarget
+    address = self.uglySide.call(
+        'ritual_get_16Q3DCameraPrivate14m_actualTarget',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_up.GET
+  def _getM_up(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D Q3DCameraPrivate::m_up' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Q3DCameraPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D Q3DCameraPrivate::m_up
+    address = self.uglySide.call('ritual_get_16Q3DCameraPrivate4m_up')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_viewMatrix.GET
+  def _getM_viewMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 Q3DCameraPrivate::m_viewMatrix' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Q3DCameraPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMatrix4x4 Q3DCameraPrivate::m_viewMatrix
+    address = self.uglySide.call(
+        'ritual_get_16Q3DCameraPrivate12m_viewMatrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_isViewMatrixUpdateActive.GET
+  def _getM_isViewMatrixUpdateActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Q3DCameraPrivate::m_isViewMatrixUpdateActive'.
+    """
+    #  reads the data member bool
+    #      Q3DCameraPrivate::m_isViewMatrixUpdateActive
+    return self.uglySide.call(
+        'ritual_get_16Q3DCameraPrivate26m_isViewMatrixUpdateActive',
+    )
+
+  @m_xRotation.GET
+  def _getM_xRotation(self) -> float:
+    """
+    Reads Qt's data member 'float Q3DCameraPrivate::m_xRotation'.
+    """
+    #  reads the data member float Q3DCameraPrivate::m_xRotation
+    return self.uglySide.call('ritual_get_16Q3DCameraPrivate11m_xRotation')
+
+  @m_yRotation.GET
+  def _getM_yRotation(self) -> float:
+    """
+    Reads Qt's data member 'float Q3DCameraPrivate::m_yRotation'.
+    """
+    #  reads the data member float Q3DCameraPrivate::m_yRotation
+    return self.uglySide.call('ritual_get_16Q3DCameraPrivate11m_yRotation')
+
+  @m_minXRotation.GET
+  def _getM_minXRotation(self) -> float:
+    """
+    Reads Qt's data member 'float Q3DCameraPrivate::m_minXRotation'.
+    """
+    #  reads the data member float Q3DCameraPrivate::m_minXRotation
+    return self.uglySide.call(
+        'ritual_get_16Q3DCameraPrivate14m_minXRotation',
+    )
+
+  @m_minYRotation.GET
+  def _getM_minYRotation(self) -> float:
+    """
+    Reads Qt's data member 'float Q3DCameraPrivate::m_minYRotation'.
+    """
+    #  reads the data member float Q3DCameraPrivate::m_minYRotation
+    return self.uglySide.call(
+        'ritual_get_16Q3DCameraPrivate14m_minYRotation',
+    )
+
+  @m_maxXRotation.GET
+  def _getM_maxXRotation(self) -> float:
+    """
+    Reads Qt's data member 'float Q3DCameraPrivate::m_maxXRotation'.
+    """
+    #  reads the data member float Q3DCameraPrivate::m_maxXRotation
+    return self.uglySide.call(
+        'ritual_get_16Q3DCameraPrivate14m_maxXRotation',
+    )
+
+  @m_maxYRotation.GET
+  def _getM_maxYRotation(self) -> float:
+    """
+    Reads Qt's data member 'float Q3DCameraPrivate::m_maxYRotation'.
+    """
+    #  reads the data member float Q3DCameraPrivate::m_maxYRotation
+    return self.uglySide.call(
+        'ritual_get_16Q3DCameraPrivate14m_maxYRotation',
+    )
+
+  @m_zoomLevel.GET
+  def _getM_zoomLevel(self) -> float:
+    """
+    Reads Qt's data member 'float Q3DCameraPrivate::m_zoomLevel'.
+    """
+    #  reads the data member float Q3DCameraPrivate::m_zoomLevel
+    return self.uglySide.call('ritual_get_16Q3DCameraPrivate11m_zoomLevel')
+
+  @m_minZoomLevel.GET
+  def _getM_minZoomLevel(self) -> float:
+    """
+    Reads Qt's data member 'float Q3DCameraPrivate::m_minZoomLevel'.
+    """
+    #  reads the data member float Q3DCameraPrivate::m_minZoomLevel
+    return self.uglySide.call(
+        'ritual_get_16Q3DCameraPrivate14m_minZoomLevel',
+    )
+
+  @m_maxZoomLevel.GET
+  def _getM_maxZoomLevel(self) -> float:
+    """
+    Reads Qt's data member 'float Q3DCameraPrivate::m_maxZoomLevel'.
+    """
+    #  reads the data member float Q3DCameraPrivate::m_maxZoomLevel
+    return self.uglySide.call(
+        'ritual_get_16Q3DCameraPrivate14m_maxZoomLevel',
+    )
+
+  @m_wrapXRotation.GET
+  def _getM_wrapXRotation(self) -> bool:
+    """
+    Reads Qt's data member 'bool Q3DCameraPrivate::m_wrapXRotation'.
+    """
+    #  reads the data member bool Q3DCameraPrivate::m_wrapXRotation
+    return self.uglySide.call(
+        'ritual_get_16Q3DCameraPrivate15m_wrapXRotation',
+    )
+
+  @m_wrapYRotation.GET
+  def _getM_wrapYRotation(self) -> bool:
+    """
+    Reads Qt's data member 'bool Q3DCameraPrivate::m_wrapYRotation'.
+    """
+    #  reads the data member bool Q3DCameraPrivate::m_wrapYRotation
+    return self.uglySide.call(
+        'ritual_get_16Q3DCameraPrivate15m_wrapYRotation',
+    )
+
+  @m_activePreset.GET
+  def _getM_activePreset(self) -> Q3DCamera.CameraPreset:
+    """
+    Reads Qt's data member 'Q3DCamera::CameraPreset
+    Q3DCameraPrivate::m_activePreset'.
+    """
+    #  reads the data member Q3DCamera::CameraPreset
+    #      Q3DCameraPrivate::m_activePreset
+    return Q3DCamera.CameraPreset(self.uglySide.call(
+        'ritual_get_16Q3DCameraPrivate14m_activePreset',
+    ))
+
+  @m_requestedTarget.GET
+  def _getM_requestedTarget(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D Q3DCameraPrivate::m_requestedTarget' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Q3DCameraPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D Q3DCameraPrivate::m_requestedTarget
+    address = self.uglySide.call(
+        'ritual_get_16Q3DCameraPrivate17m_requestedTarget',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -257,6 +486,244 @@ class Q3DCameraPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: Q3DCamera) -> None:
+    """
+    Writes Qt's data member 'Q3DCamera * Q3DCameraPrivate::q_ptr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Q3DCamera, NoneType)):
+      raise TypeException('q_ptr', value, Q3DCamera, NoneType)
+    #  writes the data member Q3DCamera * Q3DCameraPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_actualTarget.SET
+  def _setM_actualTarget(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D Q3DCameraPrivate::m_actualTarget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_actualTarget', value, QVector3D)
+    #  writes the data member QVector3D Q3DCameraPrivate::m_actualTarget
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate14m_actualTarget',
+        self._valueOf(value),
+    )
+
+  @m_up.SET
+  def _setM_up(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D Q3DCameraPrivate::m_up'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_up', value, QVector3D)
+    #  writes the data member QVector3D Q3DCameraPrivate::m_up
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate4m_up', self._valueOf(value),
+    )
+
+  @m_viewMatrix.SET
+  def _setM_viewMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4 Q3DCameraPrivate::m_viewMatrix'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_viewMatrix', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4 Q3DCameraPrivate::m_viewMatrix
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate12m_viewMatrix', self._valueOf(value),
+    )
+
+  @m_isViewMatrixUpdateActive.SET
+  def _setM_isViewMatrixUpdateActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Q3DCameraPrivate::m_isViewMatrixUpdateActive'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isViewMatrixUpdateActive', value, bool)
+    #  writes the data member bool
+    #      Q3DCameraPrivate::m_isViewMatrixUpdateActive
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate26m_isViewMatrixUpdateActive', value,
+    )
+
+  @m_xRotation.SET
+  def _setM_xRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Q3DCameraPrivate::m_xRotation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_xRotation', value, int, float)
+    #  writes the data member float Q3DCameraPrivate::m_xRotation
+    self.uglySide.call('ritual_set_16Q3DCameraPrivate11m_xRotation', value)
+
+  @m_yRotation.SET
+  def _setM_yRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Q3DCameraPrivate::m_yRotation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_yRotation', value, int, float)
+    #  writes the data member float Q3DCameraPrivate::m_yRotation
+    self.uglySide.call('ritual_set_16Q3DCameraPrivate11m_yRotation', value)
+
+  @m_minXRotation.SET
+  def _setM_minXRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Q3DCameraPrivate::m_minXRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minXRotation', value, int, float)
+    #  writes the data member float Q3DCameraPrivate::m_minXRotation
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate14m_minXRotation', value,
+    )
+
+  @m_minYRotation.SET
+  def _setM_minYRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Q3DCameraPrivate::m_minYRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minYRotation', value, int, float)
+    #  writes the data member float Q3DCameraPrivate::m_minYRotation
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate14m_minYRotation', value,
+    )
+
+  @m_maxXRotation.SET
+  def _setM_maxXRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Q3DCameraPrivate::m_maxXRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxXRotation', value, int, float)
+    #  writes the data member float Q3DCameraPrivate::m_maxXRotation
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate14m_maxXRotation', value,
+    )
+
+  @m_maxYRotation.SET
+  def _setM_maxYRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Q3DCameraPrivate::m_maxYRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxYRotation', value, int, float)
+    #  writes the data member float Q3DCameraPrivate::m_maxYRotation
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate14m_maxYRotation', value,
+    )
+
+  @m_zoomLevel.SET
+  def _setM_zoomLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Q3DCameraPrivate::m_zoomLevel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zoomLevel', value, int, float)
+    #  writes the data member float Q3DCameraPrivate::m_zoomLevel
+    self.uglySide.call('ritual_set_16Q3DCameraPrivate11m_zoomLevel', value)
+
+  @m_minZoomLevel.SET
+  def _setM_minZoomLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Q3DCameraPrivate::m_minZoomLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minZoomLevel', value, int, float)
+    #  writes the data member float Q3DCameraPrivate::m_minZoomLevel
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate14m_minZoomLevel', value,
+    )
+
+  @m_maxZoomLevel.SET
+  def _setM_maxZoomLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Q3DCameraPrivate::m_maxZoomLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxZoomLevel', value, int, float)
+    #  writes the data member float Q3DCameraPrivate::m_maxZoomLevel
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate14m_maxZoomLevel', value,
+    )
+
+  @m_wrapXRotation.SET
+  def _setM_wrapXRotation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Q3DCameraPrivate::m_wrapXRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_wrapXRotation', value, bool)
+    #  writes the data member bool Q3DCameraPrivate::m_wrapXRotation
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate15m_wrapXRotation', value,
+    )
+
+  @m_wrapYRotation.SET
+  def _setM_wrapYRotation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Q3DCameraPrivate::m_wrapYRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_wrapYRotation', value, bool)
+    #  writes the data member bool Q3DCameraPrivate::m_wrapYRotation
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate15m_wrapYRotation', value,
+    )
+
+  @m_activePreset.SET
+  def _setM_activePreset(self, value: Q3DCamera.CameraPreset) -> None:
+    """
+    Writes Qt's data member 'Q3DCamera::CameraPreset
+    Q3DCameraPrivate::m_activePreset'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Q3DCamera.CameraPreset):
+      raise TypeException('m_activePreset', value, Q3DCamera.CameraPreset)
+    #  writes the data member Q3DCamera::CameraPreset
+    #      Q3DCameraPrivate::m_activePreset
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate14m_activePreset', value.value,
+    )
+
+  @m_requestedTarget.SET
+  def _setM_requestedTarget(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D Q3DCameraPrivate::m_requestedTarget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_requestedTarget', value, QVector3D)
+    #  writes the data member QVector3D Q3DCameraPrivate::m_requestedTarget
+    self.uglySide.call(
+        'ritual_set_16Q3DCameraPrivate17m_requestedTarget',
+        self._valueOf(value),
+    )
 
   @overload(float)
   def setXRotation(self, rotation: float) -> None:

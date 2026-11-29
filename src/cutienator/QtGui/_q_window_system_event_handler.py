@@ -10,9 +10,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from . import QWindowSystemInterfacePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,8 +38,8 @@ class QWindowSystemEventHandler(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWindowSystemEventHandler that has a ritual and that
-  Python can call so far, 1 name in all: 'sendEvent'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'sendEvent'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,9 +124,59 @@ class QWindowSystemEventHandler(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWindowSystemEventHandler:
+    """
+    Gives a new QWindowSystemEventHandler made by Qt's copy constructor: a
+    C++ QWindowSystemEventHandler of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QWindowSystemEventHandler(self)
+
+  def __deepcopy__(self, memo: dict) -> QWindowSystemEventHandler:
+    """As '__copy__': C++ copies a QWindowSystemEventHandler whole."""
+    return QWindowSystemEventHandler(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWindowSystemEventHandler::QWindowSystemEventHandler()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsystemeventhandler.html
+    """
+    #  QWindowSystemEventHandler::QWindowSystemEventHandler()
+    self._noteCreation(QWindowSystemEventHandler, lambda: Rituals.call(
+        'ritual_ZN25QWindowSystemEventHandlerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWindowSystemEventHandler) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWindowSystemEventHandler::QWindowSystemEventHandler(const
+    QWindowSystemEventHandler &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowsystemeventhandler.html
+
+    Parameters
+    ----------
+
+    other : QWindowSystemEventHandler
+      Passed on as a value: Qt reads the C++ QWindowSystemEventHandler, which
+      stays Python's own.
+    """
+    #  QWindowSystemEventHandler::QWindowSystemEventHandler(const
+    #      QWindowSystemEventHandler &other)
+    self._noteCreation(QWindowSystemEventHandler, lambda: Rituals.call(
+        'ritual_ZN25QWindowSystemEventHandlerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

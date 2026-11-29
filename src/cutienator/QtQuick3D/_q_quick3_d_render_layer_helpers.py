@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -34,8 +38,8 @@ class QQuick3DRenderLayerHelpers(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQuick3DRenderLayerHelpers yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QQuick3DRenderLayerHelpers yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,9 +112,59 @@ class QQuick3DRenderLayerHelpers(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuick3DRenderLayerHelpers:
+    """
+    Gives a new QQuick3DRenderLayerHelpers made by Qt's copy constructor: a
+    C++ QQuick3DRenderLayerHelpers of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQuick3DRenderLayerHelpers(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3DRenderLayerHelpers:
+    """As '__copy__': C++ copies a QQuick3DRenderLayerHelpers whole."""
+    return QQuick3DRenderLayerHelpers(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DRenderLayerHelpers::QQuick3DRenderLayerHelpers()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3drenderlayerhelpers.html
+    """
+    #  QQuick3DRenderLayerHelpers::QQuick3DRenderLayerHelpers()
+    self._noteCreation(QQuick3DRenderLayerHelpers, lambda: Rituals.call(
+        'ritual_ZN26QQuick3DRenderLayerHelpersC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3DRenderLayerHelpers) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DRenderLayerHelpers::QQuick3DRenderLayerHelpers(const
+    QQuick3DRenderLayerHelpers &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3drenderlayerhelpers.html
+
+    Parameters
+    ----------
+
+    other : QQuick3DRenderLayerHelpers
+      Passed on as a value: Qt reads the C++ QQuick3DRenderLayerHelpers,
+      which stays Python's own.
+    """
+    #  QQuick3DRenderLayerHelpers::QQuick3DRenderLayerHelpers(const
+    #      QQuick3DRenderLayerHelpers &other)
+    self._noteCreation(QQuick3DRenderLayerHelpers, lambda: Rituals.call(
+        'ritual_ZN26QQuick3DRenderLayerHelpersC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,18 @@
     ],
     "ritual_drop_Qt3DRender_Render_PickingUtils_LineCollisionGathererFunctor__Qt3DRender_Render_PickingUtils_HitList": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render12PickingUtils28LineCollisionGathererFunctorC1Ev": [
+      "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render12PickingUtils28LineCollisionGathererFunctorC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils28LineCollisionGathererFunctor25m_pickWorldSpaceTolerance": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils28LineCollisionGathererFunctor25m_pickWorldSpaceTolerance": [
+      "nothing", "address", "float"
     ]
   }
 }

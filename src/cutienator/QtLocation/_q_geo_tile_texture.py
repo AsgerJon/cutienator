@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QGeoTileTexture(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class QGeoTileTexture(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGeoTileTexture yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QGeoTileTexture yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QGeoTileTexture that Python
+  can read are attributes, 3 in all: 'spec', 'image', 'textureBound'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +82,14 @@ class QGeoTileTexture(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoTileTexture, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  spec = Field()
+  image = Field()
+  textureBound = Field()
 
   #  Virtual Variables
 
@@ -81,9 +97,81 @@ class QGeoTileTexture(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @spec.GET
+  def _getSpec(self) -> QGeoTileSpec:
+    """
+    Reads Qt's data member 'QGeoTileSpec QGeoTileTexture::spec' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGeoTileTexture. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QGeoTileSpec QGeoTileTexture::spec
+    address = self.uglySide.call('ritual_get_15QGeoTileTexture4spec')
+    from . import QGeoTileSpec
+    return QGeoTileSpec._cuteInside(address, self)
+
+  @image.GET
+  def _getImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QGeoTileTexture::image' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QGeoTileTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QImage QGeoTileTexture::image
+    address = self.uglySide.call('ritual_get_15QGeoTileTexture5image')
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @textureBound.GET
+  def _getTextureBound(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoTileTexture::textureBound'.
+    """
+    #  reads the data member bool QGeoTileTexture::textureBound
+    return self.uglySide.call('ritual_get_15QGeoTileTexture12textureBound')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @spec.SET
+  def _setSpec(self, value: QGeoTileSpec) -> None:
+    """
+    Writes Qt's data member 'QGeoTileSpec QGeoTileTexture::spec'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGeoTileSpec
+    if not isinstance(value, QGeoTileSpec):
+      raise TypeException('spec', value, QGeoTileSpec)
+    #  writes the data member QGeoTileSpec QGeoTileTexture::spec
+    self.uglySide.call(
+        'ritual_set_15QGeoTileTexture4spec', self._valueOf(value),
+    )
+
+  @image.SET
+  def _setImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QGeoTileTexture::image'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('image', value, QImage)
+    #  writes the data member QImage QGeoTileTexture::image
+    self.uglySide.call(
+        'ritual_set_15QGeoTileTexture5image', self._valueOf(value),
+    )
+
+  @textureBound.SET
+  def _setTextureBound(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoTileTexture::textureBound'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('textureBound', value, bool)
+    #  writes the data member bool QGeoTileTexture::textureBound
+    self.uglySide.call('ritual_set_15QGeoTileTexture12textureBound', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +181,56 @@ class QGeoTileTexture(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoTileTexture:
+    """
+    Gives a new QGeoTileTexture made by Qt's copy constructor: a C++
+    QGeoTileTexture of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoTileTexture(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoTileTexture:
+    """As '__copy__': C++ copies a QGeoTileTexture whole."""
+    return QGeoTileTexture(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QGeoTileTexture::QGeoTileTexture()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotiletexture.html#QGeoTileTexture
+    """
+    #  QGeoTileTexture::QGeoTileTexture()
+    self._noteCreation(QGeoTileTexture, lambda: Rituals.call(
+        'ritual_ZN15QGeoTileTextureC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoTileTexture) -> None:
+    """
+    Notes what was given, for Qt's 'QGeoTileTexture::QGeoTileTexture(const
+    QGeoTileTexture &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotiletexture.html#QGeoTileTexture
+
+    Parameters
+    ----------
+
+    other : QGeoTileTexture
+      Passed on as a value: Qt reads the C++ QGeoTileTexture, which stays
+      Python's own.
+    """
+    #  QGeoTileTexture::QGeoTileTexture(const QGeoTileTexture &other)
+    self._noteCreation(QGeoTileTexture, lambda: Rituals.call(
+        'ritual_ZN15QGeoTileTextureC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

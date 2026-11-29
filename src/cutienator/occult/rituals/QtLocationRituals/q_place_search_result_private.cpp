@@ -184,3 +184,48 @@ QPlaceSearchResult::SearchResultType ritual_own_ZNK25QPlaceSearchResultPrivate4t
     const QPlaceSearchResultPrivate *self) {
   return self->QPlaceSearchResultPrivate::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtLocation/qplaceicon.h>
+
+//  QPlaceSearchResultPrivate::QPlaceSearchResultPrivate(const
+//      QPlaceSearchResultPrivate &other)
+extern "C" Q_DECL_EXPORT
+QPlaceSearchResultPrivate *ritual_ZN25QPlaceSearchResultPrivateC1ERKS_(
+    const QPlaceSearchResultPrivate *other) {
+  return new CuteQPlaceSearchResultPrivate(*other);
+}
+
+//  reads the data member QString QPlaceSearchResultPrivate::title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QPlaceSearchResultPrivate5title(
+    QPlaceSearchResultPrivate *self) {
+  return new QString(self->title);
+}
+
+//  writes the data member QString QPlaceSearchResultPrivate::title
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QPlaceSearchResultPrivate5title(
+    QPlaceSearchResultPrivate *self,
+    const QString *value) {
+  self->title = *value;
+}
+
+//  reads the data member QPlaceIcon QPlaceSearchResultPrivate::icon
+extern "C" Q_DECL_EXPORT
+QPlaceIcon *ritual_get_25QPlaceSearchResultPrivate4icon(
+    QPlaceSearchResultPrivate *self) {
+  return &self->icon;
+}
+
+//  writes the data member QPlaceIcon QPlaceSearchResultPrivate::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QPlaceSearchResultPrivate4icon(
+    QPlaceSearchResultPrivate *self,
+    const QPlaceIcon *value) {
+  self->icon = *value;
+}

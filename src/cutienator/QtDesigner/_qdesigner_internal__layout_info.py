@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -56,8 +57,8 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
   Every function of Qt's qdesigner_internal::LayoutInfo that has a ritual and
   that Python can call so far, 8 names in all: 'deleteLayout', 'layoutType',
   'layoutName', 'layoutParent', 'isWidgetLaidout', 'managedLayout',
-  'internalLayout', 'isEmptyItem'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'internalLayout', 'isEmptyItem'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -548,9 +549,61 @@ class LayoutInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> LayoutInfo:
+    """
+    Gives a new qdesigner_internal::LayoutInfo made by Qt's copy constructor:
+    a C++ qdesigner_internal::LayoutInfo of its own, which Python owns,
+    holding what this one holds.
+    """
+    return LayoutInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> LayoutInfo:
+    """As '__copy__': C++ copies a qdesigner_internal::LayoutInfo whole."""
+    return LayoutInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::LayoutInfo::LayoutInfo()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-layoutinfo.html#LayoutInfo
+    """
+    #  qdesigner_internal::LayoutInfo::LayoutInfo()
+    self._noteCreation(LayoutInfo, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal10LayoutInfoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: LayoutInfo) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::LayoutInfo::LayoutInfo(const
+    qdesigner_internal::LayoutInfo &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-layoutinfo.html#LayoutInfo
+
+    Parameters
+    ----------
+
+    other : LayoutInfo
+      Passed on as a value: Qt reads the C++ qdesigner_internal::LayoutInfo,
+      which stays Python's own.
+    """
+    #  qdesigner_internal::LayoutInfo::LayoutInfo(const
+    #      qdesigner_internal::LayoutInfo &other)
+    self._noteCreation(LayoutInfo, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal10LayoutInfoC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

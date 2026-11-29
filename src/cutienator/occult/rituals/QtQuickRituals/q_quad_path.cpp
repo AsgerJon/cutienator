@@ -314,3 +314,101 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QQuadPathD1Ev(QQuadPath *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQuadPath::QQuadPath()
+extern "C" Q_DECL_EXPORT
+QQuadPath *ritual_ZN9QQuadPathC1Ev() {
+  return new QQuadPath();
+}
+
+//  QQuadPath::QQuadPath(const QQuadPath &other)
+extern "C" Q_DECL_EXPORT
+QQuadPath *ritual_ZN9QQuadPathC1ERKS_(const QQuadPath *other) {
+  return new QQuadPath(*other);
+}
+
+//  reads the data member QList<Element> QQuadPath::m_elements
+extern "C" Q_DECL_EXPORT
+QList<QQuadPath::Element> *ritual_get_9QQuadPath10m_elements(
+    QQuadPath *self) {
+  return &self->m_elements;
+}
+
+//  writes the data member QList<Element> QQuadPath::m_elements
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath10m_elements(
+    QQuadPath *self,
+    const QList<QQuadPath::Element> *value) {
+  self->m_elements = *value;
+}
+
+//  reads the data member QList<Element> QQuadPath::m_childElements
+extern "C" Q_DECL_EXPORT
+QList<QQuadPath::Element> *ritual_get_9QQuadPath15m_childElements(
+    QQuadPath *self) {
+  return &self->m_childElements;
+}
+
+//  writes the data member QList<Element> QQuadPath::m_childElements
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath15m_childElements(
+    QQuadPath *self,
+    const QList<QQuadPath::Element> *value) {
+  self->m_childElements = *value;
+}
+
+//  reads the data member QVector2D QQuadPath::m_currentPoint
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_9QQuadPath14m_currentPoint(QQuadPath *self) {
+  return &self->m_currentPoint;
+}
+
+//  writes the data member QVector2D QQuadPath::m_currentPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath14m_currentPoint(
+    QQuadPath *self,
+    const QVector2D *value) {
+  self->m_currentPoint = *value;
+}
+
+//  reads the data member bool QQuadPath::m_subPathToStart
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QQuadPath16m_subPathToStart(QQuadPath *self) {
+  return self->m_subPathToStart;
+}
+
+//  writes the data member bool QQuadPath::m_subPathToStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath16m_subPathToStart(QQuadPath *self, bool value) {
+  self->m_subPathToStart = value;
+}
+
+//  reads the data member bool QQuadPath::m_windingFill
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QQuadPath13m_windingFill(QQuadPath *self) {
+  return self->m_windingFill;
+}
+
+//  writes the data member bool QQuadPath::m_windingFill
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath13m_windingFill(QQuadPath *self, bool value) {
+  self->m_windingFill = value;
+}
+
+//  reads the data member PathHints QQuadPath::m_hints
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QQuadPath7m_hints(QQuadPath *self) {
+  return static_cast<int>(self->m_hints.toInt());
+}
+
+//  writes the data member PathHints QQuadPath::m_hints
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQuadPath7m_hints(QQuadPath *self, int value) {
+  self->m_hints = QFlags<QQuadPath::PathHint>::fromInt(value);
+}

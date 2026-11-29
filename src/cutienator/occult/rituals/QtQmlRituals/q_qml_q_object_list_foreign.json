@@ -14,6 +14,8 @@
     "ritual_ZN22QQmlQObjectListForeign21qt_qmlMarker_sequenceEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QQmlQObjectListForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN22QQmlQObjectListForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN22QQmlQObjectListForeignC1Ev": ["address"],
+    "ritual_ZN22QQmlQObjectListForeignC1ERKS_": ["address", "address"]
   }
 }

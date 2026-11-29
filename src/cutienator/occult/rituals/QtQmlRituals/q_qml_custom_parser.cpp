@@ -178,3 +178,68 @@ void ritual_map_drop_QHash_int_QQmlCustomParser_ptr(
     QHash<int, QQmlCustomParser *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<QQmlError> QQmlCustomParser::exceptions
+extern "C" Q_DECL_EXPORT
+QList<QQmlError> *ritual_get_16QQmlCustomParser10exceptions(
+    QQmlCustomParser *self) {
+  return &self->exceptions;
+}
+
+//  writes the data member QList<QQmlError> QQmlCustomParser::exceptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlCustomParser10exceptions(
+    QQmlCustomParser *self,
+    const QList<QQmlError> *value) {
+  self->exceptions = *value;
+}
+
+//  reads the data member QQmlEnginePrivate * QQmlCustomParser::engine
+extern "C" Q_DECL_EXPORT
+QQmlEnginePrivate *ritual_get_16QQmlCustomParser6engine(
+    QQmlCustomParser *self) {
+  return self->engine;
+}
+
+//  writes the data member QQmlEnginePrivate * QQmlCustomParser::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlCustomParser6engine(
+    QQmlCustomParser *self,
+    QQmlEnginePrivate *value) {
+  self->engine = value;
+}
+
+//  reads the data member const QQmlPropertyValidator *
+//      QQmlCustomParser::validator
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyValidator *ritual_get_16QQmlCustomParser9validator(
+    QQmlCustomParser *self) {
+  return self->validator;
+}
+
+//  writes the data member const QQmlPropertyValidator *
+//      QQmlCustomParser::validator
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlCustomParser9validator(
+    QQmlCustomParser *self,
+    const QQmlPropertyValidator *value) {
+  self->validator = value;
+}
+
+//  reads the data member Flags QQmlCustomParser::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQmlCustomParser7m_flags(QQmlCustomParser *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member Flags QQmlCustomParser::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlCustomParser7m_flags(
+    QQmlCustomParser *self,
+    int value) {
+  self->m_flags = QFlags<QQmlCustomParser::Flag>::fromInt(value);
+}

@@ -28,3 +28,33 @@ const QQmlRegExpFilter *ritual_ZNK23QQmlRegExpFilterPrivate6q_funcEv(
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+#include <QtCore/qregularexpression.h>
+
+//  QQmlRegExpFilterPrivate::QQmlRegExpFilterPrivate()
+extern "C" Q_DECL_EXPORT
+QQmlRegExpFilterPrivate *ritual_ZN23QQmlRegExpFilterPrivateC1Ev() {
+  return new QQmlRegExpFilterPrivate();
+}
+
+//  reads the data member QRegularExpression QQmlRegExpFilterPrivate::regExp
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_23QQmlRegExpFilterPrivate6regExp(
+    QQmlRegExpFilterPrivate *self) {
+  return &self->regExp;
+}
+
+//  writes the data member QRegularExpression QQmlRegExpFilterPrivate::regExp
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlRegExpFilterPrivate6regExp(
+    QQmlRegExpFilterPrivate *self,
+    const QRegularExpression *value) {
+  self->regExp = *value;
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

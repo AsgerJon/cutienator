@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -23,6 +25,10 @@ from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QCameraSelectorPrivate(Qt3DRender.QFrameGraphNodePrivate):
@@ -39,7 +45,9 @@ class QCameraSelectorPrivate(Qt3DRender.QFrameGraphNodePrivate):
 
   Every function of Qt's Qt3DRender::QCameraSelectorPrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QCameraSelectorPrivate that Python can read are attributes, 1
+  in all: 'm_camera'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +91,12 @@ class QCameraSelectorPrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QCameraSelectorPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_camera = Field()
 
   #  Virtual Variables
 
@@ -90,9 +104,38 @@ class QCameraSelectorPrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_camera.GET
+  def _getM_camera(self) -> Optional[Qt3DCore.QEntity]:
+    """
+    Reads Qt's data member 'Qt3DCore::QEntity *
+    Qt3DRender::QCameraSelectorPrivate::m_camera'.
+    """
+    #  reads the data member Qt3DCore::QEntity *
+    #      Qt3DRender::QCameraSelectorPrivate::m_camera
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender22QCameraSelectorPrivate8m_camera',
+    )
+    return Qt3DCore.QEntity._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_camera.SET
+  def _setM_camera(self, value: Qt3DCore.QEntity) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QEntity *
+    Qt3DRender::QCameraSelectorPrivate::m_camera'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QEntity, NoneType)):
+      raise TypeException('m_camera', value, Qt3DCore.QEntity, NoneType)
+    #  writes the data member Qt3DCore::QEntity *
+    #      Qt3DRender::QCameraSelectorPrivate::m_camera
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender22QCameraSelectorPrivate8m_camera',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

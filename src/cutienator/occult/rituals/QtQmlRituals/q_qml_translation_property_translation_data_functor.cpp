@@ -39,3 +39,24 @@ void ritual_ZN45QQmlTranslationPropertyTranslationDataFunctorD1Ev(
     QQmlTranslationPropertyTranslationDataFunctor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlTranslationPropertyTranslationDataFunctor::QQmlTranslationPropertyTra
+//      nslationDataFunctor(const
+//      QQmlTranslationPropertyTranslationDataFunctor &other)
+extern "C" Q_DECL_EXPORT
+QQmlTranslationPropertyTranslationDataFunctor *ritual_ZN45QQmlTranslationPropertyTranslationDataFunctorC1ERKS_(
+    const QQmlTranslationPropertyTranslationDataFunctor *other) {
+  return new QQmlTranslationPropertyTranslationDataFunctor(*other);
+}
+
+//  reads the data member const QQmlTranslation
+//      QQmlTranslationPropertyTranslationDataFunctor::translationData
+extern "C" Q_DECL_EXPORT
+QQmlTranslation *ritual_get_45QQmlTranslationPropertyTranslationDataFunctor15translationData(
+    QQmlTranslationPropertyTranslationDataFunctor *self) {
+  return new QQmlTranslation(self->translationData);
+}

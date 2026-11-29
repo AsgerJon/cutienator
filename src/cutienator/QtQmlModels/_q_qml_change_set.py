@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -37,9 +40,12 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlChangeSet that has a ritual and that Python can
-  call so far, 8 names in all: 'insert', 'remove', 'move', 'change', 'apply',
-  'isEmpty', 'clear', 'difference'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  call so far, 11 names in all: 'removes', 'inserts', 'changes', 'insert',
+  'remove', 'move', 'change', 'apply', 'isEmpty', 'clear', 'difference'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QQmlChangeSet that Python can read are attributes, 4 in all:
+  'm_removes', 'm_inserts', 'm_changes', 'm_difference'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,22 +56,9 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     its C++ QQmlChangeSet by it, and has no other use for it.
   - Qt's 'QQmlChangeSet &QQmlChangeSet::operator=(const QQmlChangeSet
     &changeSet)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QList<Change> &QQmlChangeSet::removes() const': gives
-    'QList<QQmlChangeSet::Change>', which has no cute class yet.
-  - Qt's 'const QList<Change> &QQmlChangeSet::inserts() const': gives
-    'QList<QQmlChangeSet::Change>', which has no cute class yet.
-  - Qt's 'const QList<Change> &QQmlChangeSet::changes() const': gives
-    'QList<QQmlChangeSet::Change>', which has no cute class yet.
-  - Qt's 'void QQmlChangeSet::insert(const QList<Change> &inserts)': names
-    'QList<QQmlChangeSet::Change>', which has no cute class yet.
   - Qt's 'void QQmlChangeSet::remove(const QList<Change> &removes,
     QList<Change> *inserts)': names 'QList<QQmlChangeSet::Change>', which has
     no cute class yet.
-  - Qt's 'void QQmlChangeSet::move(const QList<Change> &removes, const
-    QList<Change> &inserts)': names 'QList<QQmlChangeSet::Change>', which has
-    no cute class yet.
-  - Qt's 'void QQmlChangeSet::change(const QList<Change> &changes)': names
-    'QList<QQmlChangeSet::Change>', which has no cute class yet.
   - Qt's 'void QQmlChangeSet::remove(QList<Change> *removes, QList<Change>
     *inserts)': names 'QList<QQmlChangeSet::Change>', which has no cute class
     yet.
@@ -89,9 +82,6 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlChangeSet back gives a copy the ritual made for
     Python, in a new cute QQmlChangeSet.
-  - Each name of Qt's QQmlChangeSet that has no cute function yet, 'changes',
-    'inserts', 'removes', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The classes Qt writes inside QQmlChangeSet, each a class in here as in
@@ -111,7 +101,7 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QQmlChangeSet::Change that has a ritual and that
     Python can call so far, 3 names in all: 'isMove', 'start', 'end'. It can
-    be made from Python, in 2 ways; see '__init__'.
+    be made from Python, in 3 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -207,6 +197,18 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Change:
+      """
+      Gives a new QQmlChangeSet::Change made by Qt's copy constructor: a C++
+      QQmlChangeSet::Change of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QQmlChangeSet.Change(self)
+
+    def __deepcopy__(self, memo: dict) -> Change:
+      """As '__copy__': C++ copies a QQmlChangeSet::Change whole."""
+      return QQmlChangeSet.Change(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,6 +265,26 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
           index, count, moveId, offset,
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QQmlChangeSet.Change) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlChangeSet::Change::Change(const
+      QQmlChangeSet::Change &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qqmlchangeset-change.html#Change
+
+      Parameters
+      ----------
+
+      other : QQmlChangeSet.Change
+        Passed on as a value: Qt reads the C++ QQmlChangeSet::Change, which
+        stays Python's own.
+      """
+      #  QQmlChangeSet::Change::Change(const QQmlChangeSet::Change &other)
+      self._noteCreation(QQmlChangeSet.Change, lambda: Rituals.call(
+          'ritual_ZN13QQmlChangeSet6ChangeC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,6 +318,18 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
           "'QQmlChangeSet::MoveKey', which stands beside this class inside "
           "'QQmlChangeSet' and cannot be named from here.")
 
+  #  Qt's 'QList<QQmlChangeSet::Change>': the list of QQmlChangeSet::Change,
+  #  which 'QList[Change]' gives. It is made here, so that there is one as
+  #  soon as there can be a QQmlChangeSet::Change.
+  QList.createKind(
+      Change, 'value',
+      make='ritual_list_make_QQmlChangeSet__Change',
+      add='ritual_list_add_QQmlChangeSet__Change',
+      size='ritual_list_size_QQmlChangeSet__Change',
+      at='ritual_list_at_QQmlChangeSet__Change',
+      drop='ritual_list_drop_QQmlChangeSet__Change',
+  )
+
   class ChangeData(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QQmlChangeSet::ChangeData: a plain Python object
@@ -309,8 +343,10 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlChangeSet::ChangeData yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QQmlChangeSet::ChangeData yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlChangeSet::ChangeData that Python can read are attributes, 4 in all:
+    'index', 'count', 'moveId', 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -355,6 +391,16 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlChangeSet::ChangeData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    index = Field()
+    count = Field()
+    moveId = Field()
+    offset = Field()
 
     #  Virtual Variables
 
@@ -362,9 +408,101 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QQmlChangeSet::ChangeData::index'.
+      """
+      #  reads the data member int QQmlChangeSet::ChangeData::index
+      return self.uglySide.call(
+          'ritual_get_13QQmlChangeSet10ChangeData5index',
+      )
+
+    @count.GET
+    def _getCount(self) -> int:
+      """
+      Reads Qt's data member 'int QQmlChangeSet::ChangeData::count'.
+      """
+      #  reads the data member int QQmlChangeSet::ChangeData::count
+      return self.uglySide.call(
+          'ritual_get_13QQmlChangeSet10ChangeData5count',
+      )
+
+    @moveId.GET
+    def _getMoveId(self) -> int:
+      """
+      Reads Qt's data member 'int QQmlChangeSet::ChangeData::moveId'.
+      """
+      #  reads the data member int QQmlChangeSet::ChangeData::moveId
+      return self.uglySide.call(
+          'ritual_get_13QQmlChangeSet10ChangeData6moveId',
+      )
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int QQmlChangeSet::ChangeData::offset'.
+      """
+      #  reads the data member int QQmlChangeSet::ChangeData::offset
+      return self.uglySide.call(
+          'ritual_get_13QQmlChangeSet10ChangeData6offset',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQmlChangeSet::ChangeData::index'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int QQmlChangeSet::ChangeData::index
+      self.uglySide.call(
+          'ritual_set_13QQmlChangeSet10ChangeData5index', value,
+      )
+
+    @count.SET
+    def _setCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQmlChangeSet::ChangeData::count'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('count', value, int)
+      #  writes the data member int QQmlChangeSet::ChangeData::count
+      self.uglySide.call(
+          'ritual_set_13QQmlChangeSet10ChangeData5count', value,
+      )
+
+    @moveId.SET
+    def _setMoveId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQmlChangeSet::ChangeData::moveId'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('moveId', value, int)
+      #  writes the data member int QQmlChangeSet::ChangeData::moveId
+      self.uglySide.call(
+          'ritual_set_13QQmlChangeSet10ChangeData6moveId', value,
+      )
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQmlChangeSet::ChangeData::offset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int QQmlChangeSet::ChangeData::offset
+      self.uglySide.call(
+          'ritual_set_13QQmlChangeSet10ChangeData6offset', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -374,9 +512,60 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ChangeData:
+      """
+      Gives a new QQmlChangeSet::ChangeData made by Qt's copy constructor: a
+      C++ QQmlChangeSet::ChangeData of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQmlChangeSet.ChangeData(self)
+
+    def __deepcopy__(self, memo: dict) -> ChangeData:
+      """As '__copy__': C++ copies a QQmlChangeSet::ChangeData whole."""
+      return QQmlChangeSet.ChangeData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlChangeSet::ChangeData::ChangeData()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlchangeset-changedata.html#ChangeData
+      """
+      #  QQmlChangeSet::ChangeData::ChangeData()
+      self._noteCreation(QQmlChangeSet.ChangeData, lambda: Rituals.call(
+          'ritual_ZN13QQmlChangeSet10ChangeDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlChangeSet.ChangeData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlChangeSet::ChangeData::ChangeData(const QQmlChangeSet::ChangeData
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlchangeset-changedata.html#ChangeData
+
+      Parameters
+      ----------
+
+      other : QQmlChangeSet.ChangeData
+        Passed on as a value: Qt reads the C++ QQmlChangeSet::ChangeData,
+        which stays Python's own.
+      """
+      #  QQmlChangeSet::ChangeData::ChangeData(const
+      #      QQmlChangeSet::ChangeData &other)
+      self._noteCreation(QQmlChangeSet.ChangeData, lambda: Rituals.call(
+          'ritual_ZN13QQmlChangeSet10ChangeDataC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,7 +600,9 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QQmlChangeSet::MoveKey yet. It can be made from
-    Python, in 2 ways; see '__init__'.
+    Python, in 3 ways; see '__init__'. The data members of Qt's
+    QQmlChangeSet::MoveKey that Python can read are attributes, 2 in all:
+    'moveId', 'offset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -456,6 +647,13 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlChangeSet::MoveKey, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    moveId = Field()
+    offset = Field()
 
     #  Virtual Variables
 
@@ -463,9 +661,47 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @moveId.GET
+    def _getMoveId(self) -> int:
+      """
+      Reads Qt's data member 'int QQmlChangeSet::MoveKey::moveId'.
+      """
+      #  reads the data member int QQmlChangeSet::MoveKey::moveId
+      return self.uglySide.call('ritual_get_13QQmlChangeSet7MoveKey6moveId')
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int QQmlChangeSet::MoveKey::offset'.
+      """
+      #  reads the data member int QQmlChangeSet::MoveKey::offset
+      return self.uglySide.call('ritual_get_13QQmlChangeSet7MoveKey6offset')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @moveId.SET
+    def _setMoveId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQmlChangeSet::MoveKey::moveId'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('moveId', value, int)
+      #  writes the data member int QQmlChangeSet::MoveKey::moveId
+      self.uglySide.call('ritual_set_13QQmlChangeSet7MoveKey6moveId', value)
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQmlChangeSet::MoveKey::offset'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int QQmlChangeSet::MoveKey::offset
+      self.uglySide.call('ritual_set_13QQmlChangeSet7MoveKey6offset', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,6 +710,18 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> MoveKey:
+      """
+      Gives a new QQmlChangeSet::MoveKey made by Qt's copy constructor: a C++
+      QQmlChangeSet::MoveKey of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QQmlChangeSet.MoveKey(self)
+
+    def __deepcopy__(self, memo: dict) -> MoveKey:
+      """As '__copy__': C++ copies a QQmlChangeSet::MoveKey whole."""
+      return QQmlChangeSet.MoveKey(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -514,6 +762,27 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
       #  QQmlChangeSet::MoveKey::MoveKey(int moveId, int offset)
       self._noteCreation(QQmlChangeSet.MoveKey, lambda: Rituals.call(
           'ritual_ZN13QQmlChangeSet7MoveKeyC1Eii', moveId, offset,
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlChangeSet.MoveKey) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlChangeSet::MoveKey::MoveKey(const
+      QQmlChangeSet::MoveKey &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlchangeset-movekey.html#MoveKey
+
+      Parameters
+      ----------
+
+      other : QQmlChangeSet.MoveKey
+        Passed on as a value: Qt reads the C++ QQmlChangeSet::MoveKey, which
+        stays Python's own.
+      """
+      #  QQmlChangeSet::MoveKey::MoveKey(const QQmlChangeSet::MoveKey &other)
+      self._noteCreation(QQmlChangeSet.MoveKey, lambda: Rituals.call(
+          'ritual_ZN13QQmlChangeSet7MoveKeyC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -558,12 +827,113 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlChangeSet, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_removes = Field()
+  m_inserts = Field()
+  m_changes = Field()
+  m_difference = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_removes.GET
+  def _getM_removes(self) -> QList[Change]:
+    """
+    Reads Qt's data member 'QList<QQmlChangeSet::Change>
+    QQmlChangeSet::m_removes' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlChangeSet. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<Change> QQmlChangeSet::m_removes
+    address = self.uglySide.call('ritual_get_13QQmlChangeSet9m_removes')
+    return QList[QQmlChangeSet.Change]._cuteInside(address, self)
+
+  @m_inserts.GET
+  def _getM_inserts(self) -> QList[Change]:
+    """
+    Reads Qt's data member 'QList<QQmlChangeSet::Change>
+    QQmlChangeSet::m_inserts' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlChangeSet. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<Change> QQmlChangeSet::m_inserts
+    address = self.uglySide.call('ritual_get_13QQmlChangeSet9m_inserts')
+    return QList[QQmlChangeSet.Change]._cuteInside(address, self)
+
+  @m_changes.GET
+  def _getM_changes(self) -> QList[Change]:
+    """
+    Reads Qt's data member 'QList<QQmlChangeSet::Change>
+    QQmlChangeSet::m_changes' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlChangeSet. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<Change> QQmlChangeSet::m_changes
+    address = self.uglySide.call('ritual_get_13QQmlChangeSet9m_changes')
+    return QList[QQmlChangeSet.Change]._cuteInside(address, self)
+
+  @m_difference.GET
+  def _getM_difference(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlChangeSet::m_difference'.
+    """
+    #  reads the data member int QQmlChangeSet::m_difference
+    return self.uglySide.call('ritual_get_13QQmlChangeSet12m_difference')
+
+  def removes(self) -> QList[Change]:
+    """
+    Calls Qt's 'const QList<Change> &QQmlChangeSet::removes() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlchangeset.html#removes
+
+    Returns
+    -------
+
+    QList[Change]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QList<Change> &QQmlChangeSet::removes() const
+    address = self.uglySide.call('ritual_ZNK13QQmlChangeSet7removesEv')
+    return QList[QQmlChangeSet.Change]._cuteOwning(address)
+
+  def inserts(self) -> QList[Change]:
+    """
+    Calls Qt's 'const QList<Change> &QQmlChangeSet::inserts() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlchangeset.html#inserts
+
+    Returns
+    -------
+
+    QList[Change]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QList<Change> &QQmlChangeSet::inserts() const
+    address = self.uglySide.call('ritual_ZNK13QQmlChangeSet7insertsEv')
+    return QList[QQmlChangeSet.Change]._cuteOwning(address)
+
+  def changes(self) -> QList[Change]:
+    """
+    Calls Qt's 'const QList<Change> &QQmlChangeSet::changes() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlchangeset.html#changes
+
+    Returns
+    -------
+
+    QList[Change]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QList<Change> &QQmlChangeSet::changes() const
+    address = self.uglySide.call('ritual_ZNK13QQmlChangeSet7changesEv')
+    return QList[QQmlChangeSet.Change]._cuteOwning(address)
 
   def isEmpty(self) -> bool:
     """
@@ -587,6 +957,65 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_removes.SET
+  def _setM_removes(self, value: QList[Change]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlChangeSet::Change>
+    QQmlChangeSet::m_removes'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlChangeSet.Change](value)
+    if not isinstance(value, QList[QQmlChangeSet.Change]):
+      raise TypeException('m_removes', value, QList[QQmlChangeSet.Change])
+    #  writes the data member QList<Change> QQmlChangeSet::m_removes
+    self.uglySide.call(
+        'ritual_set_13QQmlChangeSet9m_removes', self._valueOf(value),
+    )
+
+  @m_inserts.SET
+  def _setM_inserts(self, value: QList[Change]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlChangeSet::Change>
+    QQmlChangeSet::m_inserts'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlChangeSet.Change](value)
+    if not isinstance(value, QList[QQmlChangeSet.Change]):
+      raise TypeException('m_inserts', value, QList[QQmlChangeSet.Change])
+    #  writes the data member QList<Change> QQmlChangeSet::m_inserts
+    self.uglySide.call(
+        'ritual_set_13QQmlChangeSet9m_inserts', self._valueOf(value),
+    )
+
+  @m_changes.SET
+  def _setM_changes(self, value: QList[Change]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlChangeSet::Change>
+    QQmlChangeSet::m_changes'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlChangeSet.Change](value)
+    if not isinstance(value, QList[QQmlChangeSet.Change]):
+      raise TypeException('m_changes', value, QList[QQmlChangeSet.Change])
+    #  writes the data member QList<Change> QQmlChangeSet::m_changes
+    self.uglySide.call(
+        'ritual_set_13QQmlChangeSet9m_changes', self._valueOf(value),
+    )
+
+  @m_difference.SET
+  def _setM_difference(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlChangeSet::m_difference'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_difference', value, int)
+    #  writes the data member int QQmlChangeSet::m_difference
+    self.uglySide.call('ritual_set_13QQmlChangeSet12m_difference', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -594,6 +1023,17 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlChangeSet:
+    """
+    Gives a new QQmlChangeSet made by Qt's copy constructor: a C++
+    QQmlChangeSet of its own, which Python owns, holding what this one holds.
+    """
+    return QQmlChangeSet(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlChangeSet:
+    """As '__copy__': C++ copies a QQmlChangeSet whole."""
+    return QQmlChangeSet(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -671,6 +1111,27 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     #  void QQmlChangeSet::insert(int index, int count)
     self.uglySide.call('ritual_ZN13QQmlChangeSet6insertEii', index, count)
 
+  @overload(QList[Change])
+  def insert(self, inserts: QList[Change]) -> None:
+    """
+    Calls Qt's 'void QQmlChangeSet::insert(const QList<Change> &inserts)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlchangeset.html#insert
+
+    Parameters
+    ----------
+
+    inserts : QList[Change]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQmlChangeSet::insert(const QList<Change> &inserts)
+    self.uglySide.call(
+        'ritual_ZN13QQmlChangeSet6insertERK5QListINS_6ChangeEE',
+        self._valueOf(inserts),
+    )
+
   @overload(int, int)
   def remove(self, index: int, count: int) -> None:
     """
@@ -718,6 +1179,34 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13QQmlChangeSet4moveEiiii', from_, to, count, moveId,
     )
 
+  @overload(QList[Change], QList[Change])
+  def move(self, removes: QList[Change], inserts: QList[Change]) -> None:
+    """
+    Calls Qt's 'void QQmlChangeSet::move(const QList<Change> &removes, const
+    QList<Change> &inserts)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlchangeset.html#move
+
+    Parameters
+    ----------
+
+    removes : QList[Change]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    inserts : QList[Change]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQmlChangeSet::move(const QList<Change> &removes, const
+    #      QList<Change> &inserts)
+    self.uglySide.call(
+        'ritual_ZN13QQmlChangeSet4moveERK5QListINS_6ChangeEES4_',
+        self._valueOf(removes), self._valueOf(inserts),
+    )
+
   @overload(int, int)
   def change(self, index: int, count: int) -> None:
     """
@@ -736,6 +1225,27 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlChangeSet::change(int index, int count)
     self.uglySide.call('ritual_ZN13QQmlChangeSet6changeEii', index, count)
+
+  @overload(QList[Change])
+  def change(self, changes: QList[Change]) -> None:
+    """
+    Calls Qt's 'void QQmlChangeSet::change(const QList<Change> &changes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlchangeset.html#change
+
+    Parameters
+    ----------
+
+    changes : QList[Change]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQmlChangeSet::change(const QList<Change> &changes)
+    self.uglySide.call(
+        'ritual_ZN13QQmlChangeSet6changeERK5QListINS_6ChangeEE',
+        self._valueOf(changes),
+    )
 
   @overload(THIS)
   def apply(self, changeSet: QQmlChangeSet) -> None:
@@ -764,36 +1274,3 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlChangeSet::clear()
     self.uglySide.call('ritual_ZN13QQmlChangeSet5clearEv')
-
-  @staticmethod
-  def changes(*__, **_) -> Never:
-    """
-    Qt's 'const QList<Change> &QQmlChangeSet::changes() const': gives
-    'QList<QQmlChangeSet::Change>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlChangeSet.changes' has no cute function yet. Qt's 'const "
-        "QList<Change> &QQmlChangeSet::changes() const': gives "
-        "'QList<QQmlChangeSet::Change>', which has no cute class yet.")
-
-  @staticmethod
-  def inserts(*__, **_) -> Never:
-    """
-    Qt's 'const QList<Change> &QQmlChangeSet::inserts() const': gives
-    'QList<QQmlChangeSet::Change>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlChangeSet.inserts' has no cute function yet. Qt's 'const "
-        "QList<Change> &QQmlChangeSet::inserts() const': gives "
-        "'QList<QQmlChangeSet::Change>', which has no cute class yet.")
-
-  @staticmethod
-  def removes(*__, **_) -> Never:
-    """
-    Qt's 'const QList<Change> &QQmlChangeSet::removes() const': gives
-    'QList<QQmlChangeSet::Change>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlChangeSet.removes' has no cute function yet. Qt's 'const "
-        "QList<Change> &QQmlChangeSet::removes() const': gives "
-        "'QList<QQmlChangeSet::Change>', which has no cute class yet.")

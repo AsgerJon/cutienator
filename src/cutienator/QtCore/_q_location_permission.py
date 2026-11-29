@@ -209,6 +209,18 @@ class QLocationPermission(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLocationPermission:
+    """
+    Gives a new QLocationPermission made by Qt's copy constructor: a C++
+    QLocationPermission of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLocationPermission(self)
+
+  def __deepcopy__(self, memo: dict) -> QLocationPermission:
+    """As '__copy__': C++ copies a QLocationPermission whole."""
+    return QLocationPermission(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

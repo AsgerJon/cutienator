@@ -57,3 +57,103 @@ void ritual_list_drop_QSvgAnimationProperty(
 }
 
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+#include <QtCore/qstringview.h>
+#include <QtCore/qstring.h>
+
+//  QSvgAnimationProperty::QSvgAnimationProperty()
+extern "C" Q_DECL_EXPORT
+QSvgAnimationProperty *ritual_ZN21QSvgAnimationPropertyC1Ev() {
+  return new QSvgAnimationProperty();
+}
+
+//  QSvgAnimationProperty::QSvgAnimationProperty(const QSvgAnimationProperty
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSvgAnimationProperty *ritual_ZN21QSvgAnimationPropertyC1ERKS_(
+    const QSvgAnimationProperty *other) {
+  return new QSvgAnimationProperty(*other);
+}
+
+//  reads the data member QStringView QSvgAnimationProperty::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QSvgAnimationProperty4name(
+    QSvgAnimationProperty *self) {
+  return new QString(self->name.toString());
+}
+
+//  writes the data member QStringView QSvgAnimationProperty::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgAnimationProperty4name(
+    QSvgAnimationProperty *self,
+    const QString *value) {
+  self->name = QStringView(*value);
+}
+
+//  reads the data member int QSvgAnimationProperty::duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSvgAnimationProperty8duration(
+    QSvgAnimationProperty *self) {
+  return self->duration;
+}
+
+//  writes the data member int QSvgAnimationProperty::duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgAnimationProperty8duration(
+    QSvgAnimationProperty *self,
+    int value) {
+  self->duration = value;
+}
+
+//  reads the data member int QSvgAnimationProperty::delay
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSvgAnimationProperty5delay(QSvgAnimationProperty *self) {
+  return self->delay;
+}
+
+//  writes the data member int QSvgAnimationProperty::delay
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgAnimationProperty5delay(
+    QSvgAnimationProperty *self,
+    int value) {
+  self->delay = value;
+}
+
+//  reads the data member int QSvgAnimationProperty::iteration
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSvgAnimationProperty9iteration(
+    QSvgAnimationProperty *self) {
+  return self->iteration;
+}
+
+//  writes the data member int QSvgAnimationProperty::iteration
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgAnimationProperty9iteration(
+    QSvgAnimationProperty *self,
+    int value) {
+  self->iteration = value;
+}
+
+//  reads the data member QSvgCssValues::EasingFunction
+//      QSvgAnimationProperty::easingFunction
+extern "C" Q_DECL_EXPORT
+QSvgCssValues::EasingFunction ritual_get_21QSvgAnimationProperty14easingFunction(
+    QSvgAnimationProperty *self) {
+  return self->easingFunction;
+}
+
+//  writes the data member QSvgCssValues::EasingFunction
+//      QSvgAnimationProperty::easingFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgAnimationProperty14easingFunction(
+    QSvgAnimationProperty *self,
+    QSvgCssValues::EasingFunction value) {
+  self->easingFunction = value;
+}
+
+#endif  // QT_CONFIG(cssparser)

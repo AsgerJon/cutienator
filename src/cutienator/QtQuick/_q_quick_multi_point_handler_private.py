@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuickPointerDeviceHandlerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,7 +55,10 @@ class QQuickMultiPointHandlerPrivate(QQuickPointerDeviceHandlerPrivate):
   Every function of Qt's QQuickMultiPointHandlerPrivate that has a ritual and
   that Python can call so far, 4 names in all: 'q_func', 'get',
   'xMetaProperty', 'yMetaProperty'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickMultiPointHandlerPrivate that
+  Python can read are attributes, 6 in all: 'currentPoints', 'centroid',
+  'minimumPointCount', 'maximumPointCount', 'xProperty', 'yProperty'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,12 +143,115 @@ class QQuickMultiPointHandlerPrivate(QQuickPointerDeviceHandlerPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickMultiPointHandlerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  currentPoints = Field()
+  centroid = Field()
+  minimumPointCount = Field()
+  maximumPointCount = Field()
+  xProperty = Field()
+  yProperty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentPoints.GET
+  def _getCurrentPoints(self) -> QList[QQuickHandlerPoint]:
+    """
+    Reads Qt's data member 'QList<QQuickHandlerPoint>
+    QQuickMultiPointHandlerPrivate::currentPoints' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickMultiPointHandlerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QQuickHandlerPoint>
+    #      QQuickMultiPointHandlerPrivate::currentPoints
+    address = self.uglySide.call(
+        'ritual_get_30QQuickMultiPointHandlerPrivate13currentPoints',
+    )
+    from . import QQuickHandlerPoint
+    return QList[QQuickHandlerPoint]._cuteInside(address, self)
+
+  @centroid.GET
+  def _getCentroid(self) -> QQuickHandlerPoint:
+    """
+    Reads Qt's data member 'QQuickHandlerPoint
+    QQuickMultiPointHandlerPrivate::centroid' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickMultiPointHandlerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QQuickHandlerPoint
+    #      QQuickMultiPointHandlerPrivate::centroid
+    address = self.uglySide.call(
+        'ritual_get_30QQuickMultiPointHandlerPrivate8centroid',
+    )
+    from . import QQuickHandlerPoint
+    return QQuickHandlerPoint._cuteInside(address, self)
+
+  @minimumPointCount.GET
+  def _getMinimumPointCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickMultiPointHandlerPrivate::minimumPointCount'.
+    """
+    #  reads the data member int
+    #      QQuickMultiPointHandlerPrivate::minimumPointCount
+    return self.uglySide.call(
+        'ritual_get_30QQuickMultiPointHandlerPrivate17minimumPointCount',
+    )
+
+  @maximumPointCount.GET
+  def _getMaximumPointCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickMultiPointHandlerPrivate::maximumPointCount'.
+    """
+    #  reads the data member int
+    #      QQuickMultiPointHandlerPrivate::maximumPointCount
+    return self.uglySide.call(
+        'ritual_get_30QQuickMultiPointHandlerPrivate17maximumPointCount',
+    )
+
+  @xProperty.GET
+  def _getXProperty(self) -> QMetaProperty:
+    """
+    Reads Qt's data member 'QMetaProperty
+    QQuickMultiPointHandlerPrivate::xProperty' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickMultiPointHandlerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMetaProperty
+    #      QQuickMultiPointHandlerPrivate::xProperty
+    address = self.uglySide.call(
+        'ritual_get_30QQuickMultiPointHandlerPrivate9xProperty',
+    )
+    from ..QtCore import QMetaProperty
+    return QMetaProperty._cuteInside(address, self)
+
+  @yProperty.GET
+  def _getYProperty(self) -> QMetaProperty:
+    """
+    Reads Qt's data member 'QMetaProperty
+    QQuickMultiPointHandlerPrivate::yProperty' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickMultiPointHandlerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMetaProperty
+    #      QQuickMultiPointHandlerPrivate::yProperty
+    address = self.uglySide.call(
+        'ritual_get_30QQuickMultiPointHandlerPrivate9yProperty',
+    )
+    from ..QtCore import QMetaProperty
+    return QMetaProperty._cuteInside(address, self)
 
   def xMetaProperty(self) -> Optional[QMetaProperty]:
     """
@@ -191,6 +300,108 @@ class QQuickMultiPointHandlerPrivate(QQuickPointerDeviceHandlerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentPoints.SET
+  def _setCurrentPoints(self, value: QList[QQuickHandlerPoint]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickHandlerPoint>
+    QQuickMultiPointHandlerPrivate::currentPoints'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuickHandlerPoint
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickHandlerPoint](value)
+    if not isinstance(value, QList[QQuickHandlerPoint]):
+      raise TypeException('currentPoints', value, QList[QQuickHandlerPoint])
+    #  writes the data member QList<QQuickHandlerPoint>
+    #      QQuickMultiPointHandlerPrivate::currentPoints
+    self.uglySide.call(
+        'ritual_set_30QQuickMultiPointHandlerPrivate13currentPoints',
+        self._valueOf(value),
+    )
+
+  @centroid.SET
+  def _setCentroid(self, value: QQuickHandlerPoint) -> None:
+    """
+    Writes Qt's data member 'QQuickHandlerPoint
+    QQuickMultiPointHandlerPrivate::centroid'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickHandlerPoint
+    if not isinstance(value, QQuickHandlerPoint):
+      raise TypeException('centroid', value, QQuickHandlerPoint)
+    #  writes the data member QQuickHandlerPoint
+    #      QQuickMultiPointHandlerPrivate::centroid
+    self.uglySide.call(
+        'ritual_set_30QQuickMultiPointHandlerPrivate8centroid',
+        self._valueOf(value),
+    )
+
+  @minimumPointCount.SET
+  def _setMinimumPointCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickMultiPointHandlerPrivate::minimumPointCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minimumPointCount', value, int)
+    #  writes the data member int
+    #      QQuickMultiPointHandlerPrivate::minimumPointCount
+    self.uglySide.call(
+        'ritual_set_30QQuickMultiPointHandlerPrivate17minimumPointCount',
+        value,
+    )
+
+  @maximumPointCount.SET
+  def _setMaximumPointCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickMultiPointHandlerPrivate::maximumPointCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumPointCount', value, int)
+    #  writes the data member int
+    #      QQuickMultiPointHandlerPrivate::maximumPointCount
+    self.uglySide.call(
+        'ritual_set_30QQuickMultiPointHandlerPrivate17maximumPointCount',
+        value,
+    )
+
+  @xProperty.SET
+  def _setXProperty(self, value: QMetaProperty) -> None:
+    """
+    Writes Qt's data member 'QMetaProperty
+    QQuickMultiPointHandlerPrivate::xProperty'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaProperty
+    if not isinstance(value, QMetaProperty):
+      raise TypeException('xProperty', value, QMetaProperty)
+    #  writes the data member QMetaProperty
+    #      QQuickMultiPointHandlerPrivate::xProperty
+    self.uglySide.call(
+        'ritual_set_30QQuickMultiPointHandlerPrivate9xProperty',
+        self._valueOf(value),
+    )
+
+  @yProperty.SET
+  def _setYProperty(self, value: QMetaProperty) -> None:
+    """
+    Writes Qt's data member 'QMetaProperty
+    QQuickMultiPointHandlerPrivate::yProperty'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaProperty
+    if not isinstance(value, QMetaProperty):
+      raise TypeException('yProperty', value, QMetaProperty)
+    #  writes the data member QMetaProperty
+    #      QQuickMultiPointHandlerPrivate::yProperty
+    self.uglySide.call(
+        'ritual_set_30QQuickMultiPointHandlerPrivate9yProperty',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

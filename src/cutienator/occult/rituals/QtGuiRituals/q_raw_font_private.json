@@ -16,6 +16,18 @@
     "ritual_ZN15QRawFontPrivate12loadFromDataERK10QByteArraydN5QFont17HintingPreferenceE": [
       "nothing", "address", "address", "double", "int"
     ],
-    "ritual_ZN15QRawFontPrivate3getERK8QRawFont": ["address", "address"]
+    "ritual_ZN15QRawFontPrivate3getERK8QRawFont": ["address", "address"],
+    "ritual_get_15QRawFontPrivate10fontEngine": ["address", "address"],
+    "ritual_set_15QRawFontPrivate10fontEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QRawFontPrivate17hintingPreference": ["int", "address"],
+    "ritual_set_15QRawFontPrivate17hintingPreference": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QRawFontPrivate3ref": ["address", "address"],
+    "ritual_set_15QRawFontPrivate3ref": ["nothing", "address", "address"],
+    "ritual_get_15QRawFontPrivate6thread": ["address", "address"],
+    "ritual_set_15QRawFontPrivate6thread": ["nothing", "address", "address"]
   }
 }

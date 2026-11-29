@@ -219,3 +219,85 @@ void ritual_own_ZN17QTextFramePrivate15fragmentRemovedE5QCharj(
     uint fragment) {
   self->QTextFramePrivate::fragmentRemoved(*type, fragment);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member uint QTextFramePrivate::fragment_start
+extern "C" Q_DECL_EXPORT
+uint ritual_get_17QTextFramePrivate14fragment_start(
+    QTextFramePrivate *self) {
+  return self->fragment_start;
+}
+
+//  writes the data member uint QTextFramePrivate::fragment_start
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextFramePrivate14fragment_start(
+    QTextFramePrivate *self,
+    uint value) {
+  self->fragment_start = value;
+}
+
+//  reads the data member uint QTextFramePrivate::fragment_end
+extern "C" Q_DECL_EXPORT
+uint ritual_get_17QTextFramePrivate12fragment_end(QTextFramePrivate *self) {
+  return self->fragment_end;
+}
+
+//  writes the data member uint QTextFramePrivate::fragment_end
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextFramePrivate12fragment_end(
+    QTextFramePrivate *self,
+    uint value) {
+  self->fragment_end = value;
+}
+
+//  reads the data member QTextFrame * QTextFramePrivate::parentFrame
+extern "C" Q_DECL_EXPORT
+QTextFrame *ritual_get_17QTextFramePrivate11parentFrame(
+    QTextFramePrivate *self) {
+  return self->parentFrame;
+}
+
+//  writes the data member QTextFrame * QTextFramePrivate::parentFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextFramePrivate11parentFrame(
+    QTextFramePrivate *self,
+    QTextFrame *value) {
+  self->parentFrame = value;
+}
+
+//  reads the data member QList<QTextFrame *> QTextFramePrivate::childFrames
+extern "C" Q_DECL_EXPORT
+QList<QTextFrame *> *ritual_get_17QTextFramePrivate11childFrames(
+    QTextFramePrivate *self) {
+  return &self->childFrames;
+}
+
+//  writes the data member QList<QTextFrame *> QTextFramePrivate::childFrames
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextFramePrivate11childFrames(
+    QTextFramePrivate *self,
+    const QList<QTextFrame *> *value) {
+  self->childFrames = *value;
+}
+
+//  reads the data member QTextFrameLayoutData *
+//      QTextFramePrivate::layoutData
+extern "C" Q_DECL_EXPORT
+QTextFrameLayoutData *ritual_get_17QTextFramePrivate10layoutData(
+    QTextFramePrivate *self) {
+  return self->layoutData;
+}
+
+//  writes the data member QTextFrameLayoutData *
+//      QTextFramePrivate::layoutData
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextFramePrivate10layoutData(
+    QTextFramePrivate *self,
+    QTextFrameLayoutData *value) {
+  self->layoutData = value;
+}

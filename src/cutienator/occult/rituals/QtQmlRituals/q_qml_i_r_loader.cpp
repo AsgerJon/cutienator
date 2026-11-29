@@ -36,3 +36,56 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QQmlIRLoaderD1Ev(QQmlIRLoader *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlIRLoader::QQmlIRLoader(const QQmlIRLoader &other)
+extern "C" Q_DECL_EXPORT
+QQmlIRLoader *ritual_ZN12QQmlIRLoaderC1ERKS_(const QQmlIRLoader *other) {
+  return new QQmlIRLoader(*other);
+}
+
+//  reads the data member const QV4::CompiledData::Unit * QQmlIRLoader::unit
+extern "C" Q_DECL_EXPORT
+const QV4::CompiledData::Unit *ritual_get_12QQmlIRLoader4unit(
+    QQmlIRLoader *self) {
+  return self->unit;
+}
+
+//  writes the data member const QV4::CompiledData::Unit * QQmlIRLoader::unit
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlIRLoader4unit(
+    QQmlIRLoader *self,
+    const QV4::CompiledData::Unit *value) {
+  self->unit = value;
+}
+
+//  reads the data member QmlIR::Document * QQmlIRLoader::output
+extern "C" Q_DECL_EXPORT
+QmlIR::Document *ritual_get_12QQmlIRLoader6output(QQmlIRLoader *self) {
+  return self->output;
+}
+
+//  writes the data member QmlIR::Document * QQmlIRLoader::output
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlIRLoader6output(
+    QQmlIRLoader *self,
+    QmlIR::Document *value) {
+  self->output = value;
+}
+
+//  reads the data member QQmlJS::MemoryPool * QQmlIRLoader::pool
+extern "C" Q_DECL_EXPORT
+QQmlJS::MemoryPool *ritual_get_12QQmlIRLoader4pool(QQmlIRLoader *self) {
+  return self->pool;
+}
+
+//  writes the data member QQmlJS::MemoryPool * QQmlIRLoader::pool
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlIRLoader4pool(
+    QQmlIRLoader *self,
+    QQmlJS::MemoryPool *value) {
+  self->pool = value;
+}

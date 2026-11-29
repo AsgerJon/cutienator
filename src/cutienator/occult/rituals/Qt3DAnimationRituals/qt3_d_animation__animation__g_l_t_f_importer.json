@@ -56,6 +56,57 @@
     ],
     "ritual_drop_Qt3DAnimation_Animation_GLTFImporter__Qt3DAnimation_Animation_GLTFImporter_RawData": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation12GLTFImporterC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter6m_json": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter6m_json": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter10m_basePath": [
+      "text", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter10m_basePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter13m_bufferDatas": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter13m_bufferDatas": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter13m_bufferViews": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter13m_bufferViews": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter11m_accessors": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter11m_accessors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter7m_skins": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter7m_skins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter12m_animations": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter12m_animations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter7m_nodes": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter7m_nodes": [
+      "nothing", "address", "address"
     ]
   }
 }

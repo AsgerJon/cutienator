@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -49,7 +51,11 @@ class QQuick3DParticleSystemLogging(QObject):
   'loggingIntervalChanged', 'updatesChanged', 'particlesMaxChanged',
   'particlesUsedChanged', 'timeChanged', 'timeAverageChanged',
   'timeDeviationChanged', 'updateTimes', 'resetData'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DParticleSystemLogging that Python can read are attributes, 8 in
+  all: 'm_loggingInterval', 'm_updates', 'm_particlesMax', 'm_particlesUsed',
+  'm_time', 'm_timeAverage', 'm_timeDeviation', 'm_totalTimesList'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,12 +157,121 @@ class QQuick3DParticleSystemLogging(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleSystemLogging, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_loggingInterval = Field()
+  m_updates = Field()
+  m_particlesMax = Field()
+  m_particlesUsed = Field()
+  m_time = Field()
+  m_timeAverage = Field()
+  m_timeDeviation = Field()
+  m_totalTimesList = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_loggingInterval.GET
+  def _getM_loggingInterval(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleSystemLogging::m_loggingInterval'.
+    """
+    #  reads the data member int
+    #      QQuick3DParticleSystemLogging::m_loggingInterval
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DParticleSystemLogging17m_loggingInterval',
+    )
+
+  @m_updates.GET
+  def _getM_updates(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleSystemLogging::m_updates'.
+    """
+    #  reads the data member int QQuick3DParticleSystemLogging::m_updates
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DParticleSystemLogging9m_updates',
+    )
+
+  @m_particlesMax.GET
+  def _getM_particlesMax(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleSystemLogging::m_particlesMax'.
+    """
+    #  reads the data member int
+    #      QQuick3DParticleSystemLogging::m_particlesMax
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DParticleSystemLogging14m_particlesMax',
+    )
+
+  @m_particlesUsed.GET
+  def _getM_particlesUsed(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleSystemLogging::m_particlesUsed'.
+    """
+    #  reads the data member int
+    #      QQuick3DParticleSystemLogging::m_particlesUsed
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DParticleSystemLogging15m_particlesUsed',
+    )
+
+  @m_time.GET
+  def _getM_time(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticleSystemLogging::m_time'.
+    """
+    #  reads the data member float QQuick3DParticleSystemLogging::m_time
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DParticleSystemLogging6m_time',
+    )
+
+  @m_timeAverage.GET
+  def _getM_timeAverage(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleSystemLogging::m_timeAverage'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleSystemLogging::m_timeAverage
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DParticleSystemLogging13m_timeAverage',
+    )
+
+  @m_timeDeviation.GET
+  def _getM_timeDeviation(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleSystemLogging::m_timeDeviation'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleSystemLogging::m_timeDeviation
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DParticleSystemLogging15m_timeDeviation',
+    )
+
+  @m_totalTimesList.GET
+  def _getM_totalTimesList(self) -> QList['float']:
+    """
+    Reads Qt's data member 'QList<float>
+    QQuick3DParticleSystemLogging::m_totalTimesList' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleSystemLogging. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<float>
+    #      QQuick3DParticleSystemLogging::m_totalTimesList
+    address = self.uglySide.call(
+        'ritual_get_29QQuick3DParticleSystemLogging16m_totalTimesList',
+    )
+    return QList['float']._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -267,6 +382,126 @@ class QQuick3DParticleSystemLogging(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_loggingInterval.SET
+  def _setM_loggingInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleSystemLogging::m_loggingInterval'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_loggingInterval', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleSystemLogging::m_loggingInterval
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleSystemLogging17m_loggingInterval',
+        value,
+    )
+
+  @m_updates.SET
+  def _setM_updates(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleSystemLogging::m_updates'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_updates', value, int)
+    #  writes the data member int QQuick3DParticleSystemLogging::m_updates
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleSystemLogging9m_updates', value,
+    )
+
+  @m_particlesMax.SET
+  def _setM_particlesMax(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleSystemLogging::m_particlesMax'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_particlesMax', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleSystemLogging::m_particlesMax
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleSystemLogging14m_particlesMax', value,
+    )
+
+  @m_particlesUsed.SET
+  def _setM_particlesUsed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleSystemLogging::m_particlesUsed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_particlesUsed', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleSystemLogging::m_particlesUsed
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleSystemLogging15m_particlesUsed', value,
+    )
+
+  @m_time.SET
+  def _setM_time(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DParticleSystemLogging::m_time'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_time', value, int, float)
+    #  writes the data member float QQuick3DParticleSystemLogging::m_time
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleSystemLogging6m_time', value,
+    )
+
+  @m_timeAverage.SET
+  def _setM_timeAverage(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleSystemLogging::m_timeAverage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_timeAverage', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleSystemLogging::m_timeAverage
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleSystemLogging13m_timeAverage', value,
+    )
+
+  @m_timeDeviation.SET
+  def _setM_timeDeviation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleSystemLogging::m_timeDeviation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_timeDeviation', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleSystemLogging::m_timeDeviation
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleSystemLogging15m_timeDeviation', value,
+    )
+
+  @m_totalTimesList.SET
+  def _setM_totalTimesList(self, value: QList['float']) -> None:
+    """
+    Writes Qt's data member 'QList<float>
+    QQuick3DParticleSystemLogging::m_totalTimesList'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['float'](value)
+    if not isinstance(value, QList['float']):
+      raise TypeException('m_totalTimesList', value, QList['float'])
+    #  writes the data member QList<float>
+    #      QQuick3DParticleSystemLogging::m_totalTimesList
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleSystemLogging16m_totalTimesList',
+        self._valueOf(value),
+    )
 
   @overload(int)
   def setLoggingInterval(self, interval: int) -> None:

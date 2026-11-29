@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -37,7 +38,7 @@ class QNdefNfcTypeRecord(QNdefRecord):
 
   Every function of Qt's QNdefNfcTypeRecord that has a ritual and that Python
   can call so far, 2 names in all: 'setTypeInfo', 'typeInfo'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,6 +135,18 @@ class QNdefNfcTypeRecord(QNdefRecord):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNdefNfcTypeRecord:
+    """
+    Gives a new QNdefNfcTypeRecord made by Qt's copy constructor: a C++
+    QNdefNfcTypeRecord of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QNdefNfcTypeRecord(self)
+
+  def __deepcopy__(self, memo: dict) -> QNdefNfcTypeRecord:
+    """As '__copy__': C++ copies a QNdefNfcTypeRecord whole."""
+    return QNdefNfcTypeRecord(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,6 +164,29 @@ class QNdefNfcTypeRecord(QNdefRecord):
     #  QNdefNfcTypeRecord::QNdefNfcTypeRecord()
     self._noteCreation(QNdefNfcTypeRecord, lambda: Rituals.call(
         'ritual_ZN18QNdefNfcTypeRecordC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QNdefNfcTypeRecord) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNdefNfcTypeRecord::QNdefNfcTypeRecord(const QNdefNfcTypeRecord
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qndefnfctyperecord.html#QNdefNfcTypeRecord
+
+    Parameters
+    ----------
+
+    other : QNdefNfcTypeRecord
+      Passed on as a value: Qt reads the C++ QNdefNfcTypeRecord, which stays
+      Python's own.
+    """
+    #  QNdefNfcTypeRecord::QNdefNfcTypeRecord(const QNdefNfcTypeRecord
+    #      &other)
+    self._noteCreation(QNdefNfcTypeRecord, lambda: Rituals.call(
+        'ritual_ZN18QNdefNfcTypeRecordC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QNdefRecord)

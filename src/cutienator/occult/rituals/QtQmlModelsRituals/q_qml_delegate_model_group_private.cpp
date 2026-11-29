@@ -141,3 +141,62 @@ void ritual_ZN29QQmlDelegateModelGroupPrivate14createdPackageEiP13QQuickPackage(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmlchangeset_p.h>
+#include <QtCore/qstring.h>
+
+//  reads the data member QQmlChangeSet
+//      QQmlDelegateModelGroupPrivate::changeSet
+extern "C" Q_DECL_EXPORT
+QQmlChangeSet *ritual_get_29QQmlDelegateModelGroupPrivate9changeSet(
+    QQmlDelegateModelGroupPrivate *self) {
+  return &self->changeSet;
+}
+
+//  writes the data member QQmlChangeSet
+//      QQmlDelegateModelGroupPrivate::changeSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQmlDelegateModelGroupPrivate9changeSet(
+    QQmlDelegateModelGroupPrivate *self,
+    const QQmlChangeSet *value) {
+  self->changeSet = *value;
+}
+
+//  reads the data member QString QQmlDelegateModelGroupPrivate::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QQmlDelegateModelGroupPrivate4name(
+    QQmlDelegateModelGroupPrivate *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QQmlDelegateModelGroupPrivate::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQmlDelegateModelGroupPrivate4name(
+    QQmlDelegateModelGroupPrivate *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member bool QQmlDelegateModelGroupPrivate::defaultInclude
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QQmlDelegateModelGroupPrivate14defaultInclude(
+    QQmlDelegateModelGroupPrivate *self) {
+  return self->defaultInclude;
+}
+
+//  writes the data member bool QQmlDelegateModelGroupPrivate::defaultInclude
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQmlDelegateModelGroupPrivate14defaultInclude(
+    QQmlDelegateModelGroupPrivate *self,
+    bool value) {
+  self->defaultInclude = value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

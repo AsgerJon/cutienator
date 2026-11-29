@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN19QSGInternalTextNode10RecycleBin10UnusedNodeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QSGInternalTextNode10RecycleBin10UnusedNodeC1Ev": ["address"],
+    "ritual_ZN19QSGInternalTextNode10RecycleBin10UnusedNodeC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_19QSGInternalTextNode10RecycleBin10UnusedNode4node": [
+      "address", "address"
+    ],
+    "ritual_set_19QSGInternalTextNode10RecycleBin10UnusedNode4node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGInternalTextNode10RecycleBin10UnusedNode4type": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_19QSGInternalTextNode10RecycleBin10UnusedNode4type": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

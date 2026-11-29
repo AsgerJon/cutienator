@@ -6,6 +6,17 @@
   ],
   "sigils": {
     "ritual_ZN16QHostInfoPrivateC1Ev": ["address"],
-    "ritual_ZN16QHostInfoPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN16QHostInfoPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN16QHostInfoPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_16QHostInfoPrivate3err": ["int", "address"],
+    "ritual_set_16QHostInfoPrivate3err": ["nothing", "address", "int"],
+    "ritual_get_16QHostInfoPrivate8errorStr": ["text", "address"],
+    "ritual_set_16QHostInfoPrivate8errorStr": ["nothing", "address", "text"],
+    "ritual_get_16QHostInfoPrivate5addrs": ["address", "address"],
+    "ritual_set_16QHostInfoPrivate5addrs": ["nothing", "address", "address"],
+    "ritual_get_16QHostInfoPrivate8hostName": ["text", "address"],
+    "ritual_set_16QHostInfoPrivate8hostName": ["nothing", "address", "text"],
+    "ritual_get_16QHostInfoPrivate8lookupId": ["int", "address"],
+    "ritual_set_16QHostInfoPrivate8lookupId": ["nothing", "address", "int"]
   }
 }

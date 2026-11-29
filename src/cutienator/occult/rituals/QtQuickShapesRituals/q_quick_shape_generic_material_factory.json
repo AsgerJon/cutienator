@@ -22,6 +22,10 @@
     ],
     "ritual_ZN33QQuickShapeGenericMaterialFactoryD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QQuickShapeGenericMaterialFactoryC1Ev": ["address"],
+    "ritual_ZN33QQuickShapeGenericMaterialFactoryC1ERKS_": [
+      "address", "address"
     ]
   }
 }

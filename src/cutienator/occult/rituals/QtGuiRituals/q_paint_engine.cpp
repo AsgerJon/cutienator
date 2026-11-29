@@ -946,3 +946,142 @@ QPixmap *ritual_own_ZN12QPaintEngine21createPixmapFromImageE6QImage6QFlagsIN2Qt1
           *image,
           QFlags<Qt::ImageConversionFlag>::fromInt(flags)));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qline.h>
+#include <QtCore/qlist.h>
+
+//  void QPaintEngine::drawRects(const QList<QRect> &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine9drawRectsEPK5QRecti(
+    QPaintEngine *self,
+    const QList<QRect> *rects) {
+  self->drawRects(rects->constData(), int(rects->size()));
+}
+
+//  void QPaintEngine::drawRects(const QList<QRectF> &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine9drawRectsEPK6QRectFi(
+    QPaintEngine *self,
+    const QList<QRectF> *rects) {
+  self->drawRects(rects->constData(), int(rects->size()));
+}
+
+//  void QPaintEngine::drawLines(const QList<QLine> &lines)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine9drawLinesEPK5QLinei(
+    QPaintEngine *self,
+    const QList<QLine> *lines) {
+  self->drawLines(lines->constData(), int(lines->size()));
+}
+
+//  void QPaintEngine::drawLines(const QList<QLineF> &lines)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine9drawLinesEPK6QLineFi(
+    QPaintEngine *self,
+    const QList<QLineF> *lines) {
+  self->drawLines(lines->constData(), int(lines->size()));
+}
+
+//  void QPaintEngine::drawPoints(const QList<QPointF> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine10drawPointsEPK7QPointFi(
+    QPaintEngine *self,
+    const QList<QPointF> *points) {
+  self->drawPoints(points->constData(), int(points->size()));
+}
+
+//  void QPaintEngine::drawPoints(const QList<QPoint> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine10drawPointsEPK6QPointi(
+    QPaintEngine *self,
+    const QList<QPoint> *points) {
+  self->drawPoints(points->constData(), int(points->size()));
+}
+
+//  void QPaintEngine::drawPolygon(const QList<QPointF> &points,
+//      PolygonDrawMode mode)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15PolygonDrawModeE(
+    QPaintEngine *self,
+    const QList<QPointF> *points,
+    QPaintEngine::PolygonDrawMode mode) {
+  self->drawPolygon(points->constData(), int(points->size()), mode);
+}
+
+//  void QPaintEngine::drawPolygon(const QList<QPoint> &points,
+//      PolygonDrawMode mode)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15PolygonDrawModeE(
+    QPaintEngine *self,
+    const QList<QPoint> *points,
+    QPaintEngine::PolygonDrawMode mode) {
+  self->drawPolygon(points->constData(), int(points->size()), mode);
+}
+
+//  reads the data member QPaintEngineState * QPaintEngine::state
+extern "C" Q_DECL_EXPORT
+QPaintEngineState *ritual_get_12QPaintEngine5state(QPaintEngine *self) {
+  return self->state;
+}
+
+//  writes the data member QPaintEngineState * QPaintEngine::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPaintEngine5state(
+    QPaintEngine *self,
+    QPaintEngineState *value) {
+  self->state = value;
+}
+
+//  reads the data member PaintEngineFeatures QPaintEngine::gccaps
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QPaintEngine6gccaps(QPaintEngine *self) {
+  return static_cast<int>(self->gccaps.toInt());
+}
+
+//  writes the data member PaintEngineFeatures QPaintEngine::gccaps
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPaintEngine6gccaps(QPaintEngine *self, int value) {
+  self->gccaps = QFlags<QPaintEngine::PaintEngineFeature>::fromInt(value);
+}
+
+//  reads the data member uint QPaintEngine::active
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QPaintEngine6active(QPaintEngine *self) {
+  return self->active;
+}
+
+//  writes the data member uint QPaintEngine::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPaintEngine6active(QPaintEngine *self, uint value) {
+  self->active = value;
+}
+
+//  reads the data member uint QPaintEngine::selfDestruct
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QPaintEngine12selfDestruct(QPaintEngine *self) {
+  return self->selfDestruct;
+}
+
+//  writes the data member uint QPaintEngine::selfDestruct
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPaintEngine12selfDestruct(
+    QPaintEngine *self,
+    uint value) {
+  self->selfDestruct = value;
+}
+
+//  reads the data member uint QPaintEngine::extended
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QPaintEngine8extended(QPaintEngine *self) {
+  return self->extended;
+}
+
+//  writes the data member uint QPaintEngine::extended
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPaintEngine8extended(QPaintEngine *self, uint value) {
+  self->extended = value;
+}

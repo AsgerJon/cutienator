@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtQuick import QQuickItem
@@ -49,7 +51,9 @@ class QQuickBasicProgressBar(CuteMixin, metaclass=MetaCute):
   Python can call so far, 9 names in all: 'metaObject', 'isIndeterminate',
   'setIndeterminate', 'progress', 'setProgress', 'color', 'setColor',
   'itemChange', 'updatePaintNode'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QQuickBasicProgressBar that Python can read are attributes, 3 in all:
+  'm_progress', 'm_indeterminate', 'm_color'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,12 +107,55 @@ class QQuickBasicProgressBar(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickBasicProgressBar, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_progress = Field()
+  m_indeterminate = Field()
+  m_color = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_progress.GET
+  def _getM_progress(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickBasicProgressBar::m_progress'.
+    """
+    #  reads the data member qreal QQuickBasicProgressBar::m_progress
+    return self.uglySide.call(
+        'ritual_get_22QQuickBasicProgressBar10m_progress',
+    )
+
+  @m_indeterminate.GET
+  def _getM_indeterminate(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickBasicProgressBar::m_indeterminate'.
+    """
+    #  reads the data member bool QQuickBasicProgressBar::m_indeterminate
+    return self.uglySide.call(
+        'ritual_get_22QQuickBasicProgressBar15m_indeterminate',
+    )
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickBasicProgressBar::m_color' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickBasicProgressBar. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QColor QQuickBasicProgressBar::m_color
+    address = self.uglySide.call(
+        'ritual_get_22QQuickBasicProgressBar7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -178,6 +225,46 @@ class QQuickBasicProgressBar(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_progress.SET
+  def _setM_progress(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickBasicProgressBar::m_progress'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_progress', value, int, float)
+    #  writes the data member qreal QQuickBasicProgressBar::m_progress
+    self.uglySide.call(
+        'ritual_set_22QQuickBasicProgressBar10m_progress', value,
+    )
+
+  @m_indeterminate.SET
+  def _setM_indeterminate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickBasicProgressBar::m_indeterminate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_indeterminate', value, bool)
+    #  writes the data member bool QQuickBasicProgressBar::m_indeterminate
+    self.uglySide.call(
+        'ritual_set_22QQuickBasicProgressBar15m_indeterminate', value,
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickBasicProgressBar::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuickBasicProgressBar::m_color
+    self.uglySide.call(
+        'ritual_set_22QQuickBasicProgressBar7m_color', self._valueOf(value),
+    )
 
   @overload(bool)
   def setIndeterminate(self, indeterminate: bool) -> None:

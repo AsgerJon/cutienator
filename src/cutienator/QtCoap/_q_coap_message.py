@@ -436,6 +436,17 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCoapMessage:
+    """
+    Gives a new QCoapMessage made by Qt's copy constructor: a C++
+    QCoapMessage of its own, which Python owns, holding what this one holds.
+    """
+    return QCoapMessage(self)
+
+  def __deepcopy__(self, memo: dict) -> QCoapMessage:
+    """As '__copy__': C++ copies a QCoapMessage whole."""
+    return QCoapMessage(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

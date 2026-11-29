@@ -152,3 +152,158 @@ bool ritual_take_Qt3DRender_QShaderProgramPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QShaderProgramPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray
+//      Qt3DRender::QShaderProgramPrivate::m_vertexShaderCode
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10Qt3DRender21QShaderProgramPrivate18m_vertexShaderCode(
+    Qt3DRender::QShaderProgramPrivate *self) {
+  return &self->m_vertexShaderCode;
+}
+
+//  writes the data member QByteArray
+//      Qt3DRender::QShaderProgramPrivate::m_vertexShaderCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QShaderProgramPrivate18m_vertexShaderCode(
+    Qt3DRender::QShaderProgramPrivate *self,
+    const QByteArray *value) {
+  self->m_vertexShaderCode = *value;
+}
+
+//  reads the data member QByteArray
+//      Qt3DRender::QShaderProgramPrivate::m_tessControlShaderCode
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10Qt3DRender21QShaderProgramPrivate23m_tessControlShaderCode(
+    Qt3DRender::QShaderProgramPrivate *self) {
+  return &self->m_tessControlShaderCode;
+}
+
+//  writes the data member QByteArray
+//      Qt3DRender::QShaderProgramPrivate::m_tessControlShaderCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QShaderProgramPrivate23m_tessControlShaderCode(
+    Qt3DRender::QShaderProgramPrivate *self,
+    const QByteArray *value) {
+  self->m_tessControlShaderCode = *value;
+}
+
+//  reads the data member QByteArray
+//      Qt3DRender::QShaderProgramPrivate::m_tessEvalShaderCode
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10Qt3DRender21QShaderProgramPrivate20m_tessEvalShaderCode(
+    Qt3DRender::QShaderProgramPrivate *self) {
+  return &self->m_tessEvalShaderCode;
+}
+
+//  writes the data member QByteArray
+//      Qt3DRender::QShaderProgramPrivate::m_tessEvalShaderCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QShaderProgramPrivate20m_tessEvalShaderCode(
+    Qt3DRender::QShaderProgramPrivate *self,
+    const QByteArray *value) {
+  self->m_tessEvalShaderCode = *value;
+}
+
+//  reads the data member QByteArray
+//      Qt3DRender::QShaderProgramPrivate::m_geometryShaderCode
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10Qt3DRender21QShaderProgramPrivate20m_geometryShaderCode(
+    Qt3DRender::QShaderProgramPrivate *self) {
+  return &self->m_geometryShaderCode;
+}
+
+//  writes the data member QByteArray
+//      Qt3DRender::QShaderProgramPrivate::m_geometryShaderCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QShaderProgramPrivate20m_geometryShaderCode(
+    Qt3DRender::QShaderProgramPrivate *self,
+    const QByteArray *value) {
+  self->m_geometryShaderCode = *value;
+}
+
+//  reads the data member QByteArray
+//      Qt3DRender::QShaderProgramPrivate::m_fragmentShaderCode
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10Qt3DRender21QShaderProgramPrivate20m_fragmentShaderCode(
+    Qt3DRender::QShaderProgramPrivate *self) {
+  return &self->m_fragmentShaderCode;
+}
+
+//  writes the data member QByteArray
+//      Qt3DRender::QShaderProgramPrivate::m_fragmentShaderCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QShaderProgramPrivate20m_fragmentShaderCode(
+    Qt3DRender::QShaderProgramPrivate *self,
+    const QByteArray *value) {
+  self->m_fragmentShaderCode = *value;
+}
+
+//  reads the data member QByteArray
+//      Qt3DRender::QShaderProgramPrivate::m_computeShaderCode
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10Qt3DRender21QShaderProgramPrivate19m_computeShaderCode(
+    Qt3DRender::QShaderProgramPrivate *self) {
+  return &self->m_computeShaderCode;
+}
+
+//  writes the data member QByteArray
+//      Qt3DRender::QShaderProgramPrivate::m_computeShaderCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QShaderProgramPrivate19m_computeShaderCode(
+    Qt3DRender::QShaderProgramPrivate *self,
+    const QByteArray *value) {
+  self->m_computeShaderCode = *value;
+}
+
+//  reads the data member QString Qt3DRender::QShaderProgramPrivate::m_log
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10Qt3DRender21QShaderProgramPrivate5m_log(
+    Qt3DRender::QShaderProgramPrivate *self) {
+  return new QString(self->m_log);
+}
+
+//  writes the data member QString Qt3DRender::QShaderProgramPrivate::m_log
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QShaderProgramPrivate5m_log(
+    Qt3DRender::QShaderProgramPrivate *self,
+    const QString *value) {
+  self->m_log = *value;
+}
+
+//  reads the data member QShaderProgram::Status
+//      Qt3DRender::QShaderProgramPrivate::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram::Status ritual_get_10Qt3DRender21QShaderProgramPrivate8m_status(
+    Qt3DRender::QShaderProgramPrivate *self) {
+  return self->m_status;
+}
+
+//  writes the data member QShaderProgram::Status
+//      Qt3DRender::QShaderProgramPrivate::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QShaderProgramPrivate8m_status(
+    Qt3DRender::QShaderProgramPrivate *self,
+    Qt3DRender::QShaderProgram::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member QShaderProgram::Format
+//      Qt3DRender::QShaderProgramPrivate::m_format
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram::Format ritual_get_10Qt3DRender21QShaderProgramPrivate8m_format(
+    Qt3DRender::QShaderProgramPrivate *self) {
+  return self->m_format;
+}
+
+//  writes the data member QShaderProgram::Format
+//      Qt3DRender::QShaderProgramPrivate::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QShaderProgramPrivate8m_format(
+    Qt3DRender::QShaderProgramPrivate *self,
+    Qt3DRender::QShaderProgram::Format value) {
+  self->m_format = value;
+}

@@ -997,3 +997,577 @@ bool ritual_take_QOpenGL2PaintEngineExPrivate(
     void *call) {
   return static_cast<CuteQOpenGL2PaintEngineExPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/private/qopenglextensions_p.h>
+#include <QtGui/qregion.h>
+#include <QtGui/qimage.h>
+#include <QtOpenGL/qopenglbuffer.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QOpenGLExtensions
+//      QOpenGL2PaintEngineExPrivate::funcs
+extern "C" Q_DECL_EXPORT
+QOpenGLExtensions *ritual_get_28QOpenGL2PaintEngineExPrivate5funcs(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return &self->funcs;
+}
+
+//  writes the data member QOpenGLExtensions
+//      QOpenGL2PaintEngineExPrivate::funcs
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate5funcs(
+    QOpenGL2PaintEngineExPrivate *self,
+    const QOpenGLExtensions *value) {
+  self->funcs = *value;
+}
+
+//  reads the data member QOpenGL2PaintEngineEx *
+//      QOpenGL2PaintEngineExPrivate::q
+extern "C" Q_DECL_EXPORT
+QOpenGL2PaintEngineEx *ritual_get_28QOpenGL2PaintEngineExPrivate1q(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->q;
+}
+
+//  writes the data member QOpenGL2PaintEngineEx *
+//      QOpenGL2PaintEngineExPrivate::q
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate1q(
+    QOpenGL2PaintEngineExPrivate *self,
+    QOpenGL2PaintEngineEx *value) {
+  self->q = value;
+}
+
+//  reads the data member QOpenGLEngineShaderManager *
+//      QOpenGL2PaintEngineExPrivate::shaderManager
+extern "C" Q_DECL_EXPORT
+QOpenGLEngineShaderManager *ritual_get_28QOpenGL2PaintEngineExPrivate13shaderManager(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->shaderManager;
+}
+
+//  writes the data member QOpenGLEngineShaderManager *
+//      QOpenGL2PaintEngineExPrivate::shaderManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate13shaderManager(
+    QOpenGL2PaintEngineExPrivate *self,
+    QOpenGLEngineShaderManager *value) {
+  self->shaderManager = value;
+}
+
+//  reads the data member QOpenGLPaintDevice *
+//      QOpenGL2PaintEngineExPrivate::device
+extern "C" Q_DECL_EXPORT
+QOpenGLPaintDevice *ritual_get_28QOpenGL2PaintEngineExPrivate6device(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->device;
+}
+
+//  writes the data member QOpenGLPaintDevice *
+//      QOpenGL2PaintEngineExPrivate::device
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate6device(
+    QOpenGL2PaintEngineExPrivate *self,
+    QOpenGLPaintDevice *value) {
+  self->device = value;
+}
+
+//  reads the data member int QOpenGL2PaintEngineExPrivate::width
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QOpenGL2PaintEngineExPrivate5width(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->width;
+}
+
+//  writes the data member int QOpenGL2PaintEngineExPrivate::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate5width(
+    QOpenGL2PaintEngineExPrivate *self,
+    int value) {
+  self->width = value;
+}
+
+//  reads the data member int QOpenGL2PaintEngineExPrivate::height
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QOpenGL2PaintEngineExPrivate6height(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->height;
+}
+
+//  writes the data member int QOpenGL2PaintEngineExPrivate::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate6height(
+    QOpenGL2PaintEngineExPrivate *self,
+    int value) {
+  self->height = value;
+}
+
+//  reads the data member EngineMode QOpenGL2PaintEngineExPrivate::mode
+extern "C" Q_DECL_EXPORT
+EngineMode ritual_get_28QOpenGL2PaintEngineExPrivate4mode(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->mode;
+}
+
+//  writes the data member EngineMode QOpenGL2PaintEngineExPrivate::mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate4mode(
+    QOpenGL2PaintEngineExPrivate *self,
+    EngineMode value) {
+  self->mode = value;
+}
+
+//  reads the data member QFontEngine::GlyphFormat
+//      QOpenGL2PaintEngineExPrivate::glyphCacheFormat
+extern "C" Q_DECL_EXPORT
+QFontEngine::GlyphFormat ritual_get_28QOpenGL2PaintEngineExPrivate16glyphCacheFormat(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->glyphCacheFormat;
+}
+
+//  writes the data member QFontEngine::GlyphFormat
+//      QOpenGL2PaintEngineExPrivate::glyphCacheFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate16glyphCacheFormat(
+    QOpenGL2PaintEngineExPrivate *self,
+    QFontEngine::GlyphFormat value) {
+  self->glyphCacheFormat = value;
+}
+
+//  reads the data member bool QOpenGL2PaintEngineExPrivate::matrixDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QOpenGL2PaintEngineExPrivate11matrixDirty(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->matrixDirty;
+}
+
+//  writes the data member bool QOpenGL2PaintEngineExPrivate::matrixDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate11matrixDirty(
+    QOpenGL2PaintEngineExPrivate *self,
+    bool value) {
+  self->matrixDirty = value;
+}
+
+//  reads the data member bool
+//      QOpenGL2PaintEngineExPrivate::compositionModeDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QOpenGL2PaintEngineExPrivate20compositionModeDirty(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->compositionModeDirty;
+}
+
+//  writes the data member bool
+//      QOpenGL2PaintEngineExPrivate::compositionModeDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate20compositionModeDirty(
+    QOpenGL2PaintEngineExPrivate *self,
+    bool value) {
+  self->compositionModeDirty = value;
+}
+
+//  reads the data member bool
+//      QOpenGL2PaintEngineExPrivate::brushTextureDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QOpenGL2PaintEngineExPrivate17brushTextureDirty(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->brushTextureDirty;
+}
+
+//  writes the data member bool
+//      QOpenGL2PaintEngineExPrivate::brushTextureDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate17brushTextureDirty(
+    QOpenGL2PaintEngineExPrivate *self,
+    bool value) {
+  self->brushTextureDirty = value;
+}
+
+//  reads the data member bool
+//      QOpenGL2PaintEngineExPrivate::brushUniformsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QOpenGL2PaintEngineExPrivate18brushUniformsDirty(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->brushUniformsDirty;
+}
+
+//  writes the data member bool
+//      QOpenGL2PaintEngineExPrivate::brushUniformsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate18brushUniformsDirty(
+    QOpenGL2PaintEngineExPrivate *self,
+    bool value) {
+  self->brushUniformsDirty = value;
+}
+
+//  reads the data member bool
+//      QOpenGL2PaintEngineExPrivate::opacityUniformDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QOpenGL2PaintEngineExPrivate19opacityUniformDirty(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->opacityUniformDirty;
+}
+
+//  writes the data member bool
+//      QOpenGL2PaintEngineExPrivate::opacityUniformDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate19opacityUniformDirty(
+    QOpenGL2PaintEngineExPrivate *self,
+    bool value) {
+  self->opacityUniformDirty = value;
+}
+
+//  reads the data member bool
+//      QOpenGL2PaintEngineExPrivate::matrixUniformDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QOpenGL2PaintEngineExPrivate18matrixUniformDirty(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->matrixUniformDirty;
+}
+
+//  writes the data member bool
+//      QOpenGL2PaintEngineExPrivate::matrixUniformDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate18matrixUniformDirty(
+    QOpenGL2PaintEngineExPrivate *self,
+    bool value) {
+  self->matrixUniformDirty = value;
+}
+
+//  reads the data member bool QOpenGL2PaintEngineExPrivate::stencilClean
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QOpenGL2PaintEngineExPrivate12stencilClean(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->stencilClean;
+}
+
+//  writes the data member bool QOpenGL2PaintEngineExPrivate::stencilClean
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate12stencilClean(
+    QOpenGL2PaintEngineExPrivate *self,
+    bool value) {
+  self->stencilClean = value;
+}
+
+//  reads the data member bool QOpenGL2PaintEngineExPrivate::useSystemClip
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QOpenGL2PaintEngineExPrivate13useSystemClip(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->useSystemClip;
+}
+
+//  writes the data member bool QOpenGL2PaintEngineExPrivate::useSystemClip
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate13useSystemClip(
+    QOpenGL2PaintEngineExPrivate *self,
+    bool value) {
+  self->useSystemClip = value;
+}
+
+//  reads the data member QRegion
+//      QOpenGL2PaintEngineExPrivate::dirtyStencilRegion
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_28QOpenGL2PaintEngineExPrivate18dirtyStencilRegion(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return &self->dirtyStencilRegion;
+}
+
+//  writes the data member QRegion
+//      QOpenGL2PaintEngineExPrivate::dirtyStencilRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate18dirtyStencilRegion(
+    QOpenGL2PaintEngineExPrivate *self,
+    const QRegion *value) {
+  self->dirtyStencilRegion = *value;
+}
+
+//  reads the data member QRect
+//      QOpenGL2PaintEngineExPrivate::currentScissorBounds
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_28QOpenGL2PaintEngineExPrivate20currentScissorBounds(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return &self->currentScissorBounds;
+}
+
+//  writes the data member QRect
+//      QOpenGL2PaintEngineExPrivate::currentScissorBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate20currentScissorBounds(
+    QOpenGL2PaintEngineExPrivate *self,
+    const QRect *value) {
+  self->currentScissorBounds = *value;
+}
+
+//  reads the data member uint QOpenGL2PaintEngineExPrivate::maxClip
+extern "C" Q_DECL_EXPORT
+uint ritual_get_28QOpenGL2PaintEngineExPrivate7maxClip(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->maxClip;
+}
+
+//  writes the data member uint QOpenGL2PaintEngineExPrivate::maxClip
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate7maxClip(
+    QOpenGL2PaintEngineExPrivate *self,
+    uint value) {
+  self->maxClip = value;
+}
+
+//  reads the data member QBrush QOpenGL2PaintEngineExPrivate::currentBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_28QOpenGL2PaintEngineExPrivate12currentBrush(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return &self->currentBrush;
+}
+
+//  writes the data member QBrush QOpenGL2PaintEngineExPrivate::currentBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate12currentBrush(
+    QOpenGL2PaintEngineExPrivate *self,
+    const QBrush *value) {
+  self->currentBrush = *value;
+}
+
+//  reads the data member const QBrush QOpenGL2PaintEngineExPrivate::noBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_28QOpenGL2PaintEngineExPrivate7noBrush(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return new QBrush(self->noBrush);
+}
+
+//  reads the data member QImage
+//      QOpenGL2PaintEngineExPrivate::currentBrushImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_28QOpenGL2PaintEngineExPrivate17currentBrushImage(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return &self->currentBrushImage;
+}
+
+//  writes the data member QImage
+//      QOpenGL2PaintEngineExPrivate::currentBrushImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate17currentBrushImage(
+    QOpenGL2PaintEngineExPrivate *self,
+    const QImage *value) {
+  self->currentBrushImage = *value;
+}
+
+//  reads the data member QList<GLushort>
+//      QOpenGL2PaintEngineExPrivate::elementIndices
+extern "C" Q_DECL_EXPORT
+QList<unsigned short> *ritual_get_28QOpenGL2PaintEngineExPrivate14elementIndices(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return &self->elementIndices;
+}
+
+//  writes the data member QList<GLushort>
+//      QOpenGL2PaintEngineExPrivate::elementIndices
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate14elementIndices(
+    QOpenGL2PaintEngineExPrivate *self,
+    const QList<unsigned short> *value) {
+  self->elementIndices = *value;
+}
+
+//  reads the data member GLuint
+//      QOpenGL2PaintEngineExPrivate::elementIndicesVBOId
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_28QOpenGL2PaintEngineExPrivate19elementIndicesVBOId(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->elementIndicesVBOId;
+}
+
+//  writes the data member GLuint
+//      QOpenGL2PaintEngineExPrivate::elementIndicesVBOId
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate19elementIndicesVBOId(
+    QOpenGL2PaintEngineExPrivate *self,
+    GLuint value) {
+  self->elementIndicesVBOId = value;
+}
+
+//  reads the data member bool QOpenGL2PaintEngineExPrivate::snapToPixelGrid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QOpenGL2PaintEngineExPrivate15snapToPixelGrid(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->snapToPixelGrid;
+}
+
+//  writes the data member bool QOpenGL2PaintEngineExPrivate::snapToPixelGrid
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate15snapToPixelGrid(
+    QOpenGL2PaintEngineExPrivate *self,
+    bool value) {
+  self->snapToPixelGrid = value;
+}
+
+//  reads the data member bool
+//      QOpenGL2PaintEngineExPrivate::nativePaintingActive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QOpenGL2PaintEngineExPrivate20nativePaintingActive(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->nativePaintingActive;
+}
+
+//  writes the data member bool
+//      QOpenGL2PaintEngineExPrivate::nativePaintingActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate20nativePaintingActive(
+    QOpenGL2PaintEngineExPrivate *self,
+    bool value) {
+  self->nativePaintingActive = value;
+}
+
+//  reads the data member GLfloat QOpenGL2PaintEngineExPrivate::inverseScale
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_28QOpenGL2PaintEngineExPrivate12inverseScale(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->inverseScale;
+}
+
+//  writes the data member GLfloat QOpenGL2PaintEngineExPrivate::inverseScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate12inverseScale(
+    QOpenGL2PaintEngineExPrivate *self,
+    GLfloat value) {
+  self->inverseScale = value;
+}
+
+//  reads the data member GLenum
+//      QOpenGL2PaintEngineExPrivate::lastTextureUnitUsed
+extern "C" Q_DECL_EXPORT
+GLenum ritual_get_28QOpenGL2PaintEngineExPrivate19lastTextureUnitUsed(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->lastTextureUnitUsed;
+}
+
+//  writes the data member GLenum
+//      QOpenGL2PaintEngineExPrivate::lastTextureUnitUsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate19lastTextureUnitUsed(
+    QOpenGL2PaintEngineExPrivate *self,
+    GLenum value) {
+  self->lastTextureUnitUsed = value;
+}
+
+//  reads the data member GLuint
+//      QOpenGL2PaintEngineExPrivate::lastTextureUsed
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_28QOpenGL2PaintEngineExPrivate15lastTextureUsed(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->lastTextureUsed;
+}
+
+//  writes the data member GLuint
+//      QOpenGL2PaintEngineExPrivate::lastTextureUsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate15lastTextureUsed(
+    QOpenGL2PaintEngineExPrivate *self,
+    GLuint value) {
+  self->lastTextureUsed = value;
+}
+
+//  reads the data member QOpenGLBuffer
+//      QOpenGL2PaintEngineExPrivate::vertexBuffer
+extern "C" Q_DECL_EXPORT
+QOpenGLBuffer *ritual_get_28QOpenGL2PaintEngineExPrivate12vertexBuffer(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return &self->vertexBuffer;
+}
+
+//  writes the data member QOpenGLBuffer
+//      QOpenGL2PaintEngineExPrivate::vertexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate12vertexBuffer(
+    QOpenGL2PaintEngineExPrivate *self,
+    const QOpenGLBuffer *value) {
+  self->vertexBuffer = *value;
+}
+
+//  reads the data member QOpenGLBuffer
+//      QOpenGL2PaintEngineExPrivate::texCoordBuffer
+extern "C" Q_DECL_EXPORT
+QOpenGLBuffer *ritual_get_28QOpenGL2PaintEngineExPrivate14texCoordBuffer(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return &self->texCoordBuffer;
+}
+
+//  writes the data member QOpenGLBuffer
+//      QOpenGL2PaintEngineExPrivate::texCoordBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate14texCoordBuffer(
+    QOpenGL2PaintEngineExPrivate *self,
+    const QOpenGLBuffer *value) {
+  self->texCoordBuffer = *value;
+}
+
+//  reads the data member QOpenGLBuffer
+//      QOpenGL2PaintEngineExPrivate::opacityBuffer
+extern "C" Q_DECL_EXPORT
+QOpenGLBuffer *ritual_get_28QOpenGL2PaintEngineExPrivate13opacityBuffer(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return &self->opacityBuffer;
+}
+
+//  writes the data member QOpenGLBuffer
+//      QOpenGL2PaintEngineExPrivate::opacityBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate13opacityBuffer(
+    QOpenGL2PaintEngineExPrivate *self,
+    const QOpenGLBuffer *value) {
+  self->opacityBuffer = *value;
+}
+
+//  reads the data member QOpenGLBuffer
+//      QOpenGL2PaintEngineExPrivate::indexBuffer
+extern "C" Q_DECL_EXPORT
+QOpenGLBuffer *ritual_get_28QOpenGL2PaintEngineExPrivate11indexBuffer(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return &self->indexBuffer;
+}
+
+//  writes the data member QOpenGLBuffer
+//      QOpenGL2PaintEngineExPrivate::indexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate11indexBuffer(
+    QOpenGL2PaintEngineExPrivate *self,
+    const QOpenGLBuffer *value) {
+  self->indexBuffer = *value;
+}
+
+//  reads the data member bool QOpenGL2PaintEngineExPrivate::needsSync
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QOpenGL2PaintEngineExPrivate9needsSync(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->needsSync;
+}
+
+//  writes the data member bool QOpenGL2PaintEngineExPrivate::needsSync
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate9needsSync(
+    QOpenGL2PaintEngineExPrivate *self,
+    bool value) {
+  self->needsSync = value;
+}
+
+//  reads the data member bool
+//      QOpenGL2PaintEngineExPrivate::multisamplingAlwaysEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QOpenGL2PaintEngineExPrivate26multisamplingAlwaysEnabled(
+    QOpenGL2PaintEngineExPrivate *self) {
+  return self->multisamplingAlwaysEnabled;
+}
+
+//  writes the data member bool
+//      QOpenGL2PaintEngineExPrivate::multisamplingAlwaysEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QOpenGL2PaintEngineExPrivate26multisamplingAlwaysEnabled(
+    QOpenGL2PaintEngineExPrivate *self,
+    bool value) {
+  self->multisamplingAlwaysEnabled = value;
+}

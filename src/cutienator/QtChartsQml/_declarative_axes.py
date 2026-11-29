@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class DeclarativeAxes(QObject):
   'setAxisYRight', 'emitAxisXChanged', 'emitAxisYChanged',
   'emitAxisXTopChanged', 'emitAxisYRightChanged', 'axisXChanged',
   'axisYChanged', 'axisXTopChanged', 'axisYRightChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's DeclarativeAxes
+  that Python can read are attributes, 4 in all: 'm_axisX', 'm_axisY',
+  'm_axisXTop', 'm_axisYRight'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,12 +150,63 @@ class DeclarativeAxes(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DeclarativeAxes, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_axisX = Field()
+  m_axisY = Field()
+  m_axisXTop = Field()
+  m_axisYRight = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axisX.GET
+  def _getM_axisX(self) -> Optional[QAbstractAxis]:
+    """
+    Reads Qt's data member 'QAbstractAxis * DeclarativeAxes::m_axisX'.
+    """
+    #  reads the data member QAbstractAxis * DeclarativeAxes::m_axisX
+    address = self.uglySide.call('ritual_get_15DeclarativeAxes7m_axisX')
+    from ..QtCharts import QAbstractAxis
+    return QAbstractAxis._cuteAt(address)
+
+  @m_axisY.GET
+  def _getM_axisY(self) -> Optional[QAbstractAxis]:
+    """
+    Reads Qt's data member 'QAbstractAxis * DeclarativeAxes::m_axisY'.
+    """
+    #  reads the data member QAbstractAxis * DeclarativeAxes::m_axisY
+    address = self.uglySide.call('ritual_get_15DeclarativeAxes7m_axisY')
+    from ..QtCharts import QAbstractAxis
+    return QAbstractAxis._cuteAt(address)
+
+  @m_axisXTop.GET
+  def _getM_axisXTop(self) -> Optional[QAbstractAxis]:
+    """
+    Reads Qt's data member 'QAbstractAxis * DeclarativeAxes::m_axisXTop'.
+    """
+    #  reads the data member QAbstractAxis * DeclarativeAxes::m_axisXTop
+    address = self.uglySide.call('ritual_get_15DeclarativeAxes10m_axisXTop')
+    from ..QtCharts import QAbstractAxis
+    return QAbstractAxis._cuteAt(address)
+
+  @m_axisYRight.GET
+  def _getM_axisYRight(self) -> Optional[QAbstractAxis]:
+    """
+    Reads Qt's data member 'QAbstractAxis * DeclarativeAxes::m_axisYRight'.
+    """
+    #  reads the data member QAbstractAxis * DeclarativeAxes::m_axisYRight
+    address = self.uglySide.call(
+        'ritual_get_15DeclarativeAxes12m_axisYRight',
+    )
+    from ..QtCharts import QAbstractAxis
+    return QAbstractAxis._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -174,6 +229,62 @@ class DeclarativeAxes(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axisX.SET
+  def _setM_axisX(self, value: QAbstractAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstractAxis * DeclarativeAxes::m_axisX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCharts import QAbstractAxis
+    if not isinstance(value, (QAbstractAxis, NoneType)):
+      raise TypeException('m_axisX', value, QAbstractAxis, NoneType)
+    #  writes the data member QAbstractAxis * DeclarativeAxes::m_axisX
+    self.uglySide.call(
+        'ritual_set_15DeclarativeAxes7m_axisX', self._addressOf(value),
+    )
+
+  @m_axisY.SET
+  def _setM_axisY(self, value: QAbstractAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstractAxis * DeclarativeAxes::m_axisY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCharts import QAbstractAxis
+    if not isinstance(value, (QAbstractAxis, NoneType)):
+      raise TypeException('m_axisY', value, QAbstractAxis, NoneType)
+    #  writes the data member QAbstractAxis * DeclarativeAxes::m_axisY
+    self.uglySide.call(
+        'ritual_set_15DeclarativeAxes7m_axisY', self._addressOf(value),
+    )
+
+  @m_axisXTop.SET
+  def _setM_axisXTop(self, value: QAbstractAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstractAxis * DeclarativeAxes::m_axisXTop'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCharts import QAbstractAxis
+    if not isinstance(value, (QAbstractAxis, NoneType)):
+      raise TypeException('m_axisXTop', value, QAbstractAxis, NoneType)
+    #  writes the data member QAbstractAxis * DeclarativeAxes::m_axisXTop
+    self.uglySide.call(
+        'ritual_set_15DeclarativeAxes10m_axisXTop', self._addressOf(value),
+    )
+
+  @m_axisYRight.SET
+  def _setM_axisYRight(self, value: QAbstractAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstractAxis * DeclarativeAxes::m_axisYRight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCharts import QAbstractAxis
+    if not isinstance(value, (QAbstractAxis, NoneType)):
+      raise TypeException('m_axisYRight', value, QAbstractAxis, NoneType)
+    #  writes the data member QAbstractAxis * DeclarativeAxes::m_axisYRight
+    self.uglySide.call(
+        'ritual_set_15DeclarativeAxes12m_axisYRight', self._addressOf(value),
+    )
 
   @overload(QAbstractAxis)
   @overload(NoneType)

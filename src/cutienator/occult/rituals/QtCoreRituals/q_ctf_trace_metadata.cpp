@@ -28,3 +28,45 @@ void ritual_ZN17QCtfTraceMetadataD1Ev(QCtfTraceMetadata *self) {
 }
 
 #endif  // QT_CONFIG(ctf)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(ctf)
+
+//  QCtfTraceMetadata::QCtfTraceMetadata(const QCtfTraceMetadata &other)
+extern "C" Q_DECL_EXPORT
+QCtfTraceMetadata *ritual_ZN17QCtfTraceMetadataC1ERKS_(
+    const QCtfTraceMetadata *other) {
+  return new QCtfTraceMetadata(*other);
+}
+
+//  reads the data member const QString QCtfTraceMetadata::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QCtfTraceMetadata4name(QCtfTraceMetadata *self) {
+  return new QString(self->name);
+}
+
+//  reads the data member const QString QCtfTraceMetadata::metadata
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QCtfTraceMetadata8metadata(QCtfTraceMetadata *self) {
+  return new QString(self->metadata);
+}
+
+//  reads the data member QCtfTraceMetadata * QCtfTraceMetadata::next
+extern "C" Q_DECL_EXPORT
+QCtfTraceMetadata *ritual_get_17QCtfTraceMetadata4next(
+    QCtfTraceMetadata *self) {
+  return self->next;
+}
+
+//  writes the data member QCtfTraceMetadata * QCtfTraceMetadata::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCtfTraceMetadata4next(
+    QCtfTraceMetadata *self,
+    QCtfTraceMetadata *value) {
+  self->next = value;
+}
+
+#endif  // QT_CONFIG(ctf)

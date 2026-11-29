@@ -7,6 +7,52 @@
   "sigils": {
     "ritual_ZN32QOpenGLFunctions_1_4_CoreBackend9FunctionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN32QOpenGLFunctions_1_4_CoreBackend9FunctionsC1Ev": ["address"],
+    "ritual_ZN32QOpenGLFunctions_1_4_CoreBackend9FunctionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_4_CoreBackend9Functions16PointParameteriv": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_4_CoreBackend9Functions16PointParameteriv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_4_CoreBackend9Functions15PointParameteri": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_4_CoreBackend9Functions15PointParameteri": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_4_CoreBackend9Functions16PointParameterfv": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_4_CoreBackend9Functions16PointParameterfv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_4_CoreBackend9Functions15PointParameterf": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_4_CoreBackend9Functions15PointParameterf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_4_CoreBackend9Functions17MultiDrawElements": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_4_CoreBackend9Functions17MultiDrawElements": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_4_CoreBackend9Functions15MultiDrawArrays": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_4_CoreBackend9Functions15MultiDrawArrays": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_4_CoreBackend9Functions17BlendFuncSeparate": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_4_CoreBackend9Functions17BlendFuncSeparate": [
+      "nothing", "address", "address"
     ]
   }
 }

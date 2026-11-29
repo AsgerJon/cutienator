@@ -276,3 +276,91 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST21FieldMemberExpression18lastSo
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::FieldMemberExpression::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::FieldMemberExpression::base
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST21FieldMemberExpression4base(
+    QQmlJS::AST::FieldMemberExpression *self) {
+  return self->base;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::FieldMemberExpression::base
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST21FieldMemberExpression4base(
+    QQmlJS::AST::FieldMemberExpression *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->base = value;
+}
+
+//  reads the data member QStringView
+//      QQmlJS::AST::FieldMemberExpression::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST21FieldMemberExpression4name(
+    QQmlJS::AST::FieldMemberExpression *self) {
+  return new QString(self->name.toString());
+}
+
+//  writes the data member QStringView
+//      QQmlJS::AST::FieldMemberExpression::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST21FieldMemberExpression4name(
+    QQmlJS::AST::FieldMemberExpression *self,
+    const QString *value) {
+  self->name = QStringView(*value);
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::FieldMemberExpression::dotToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST21FieldMemberExpression8dotToken(
+    QQmlJS::AST::FieldMemberExpression *self) {
+  return &self->dotToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::FieldMemberExpression::dotToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST21FieldMemberExpression8dotToken(
+    QQmlJS::AST::FieldMemberExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->dotToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::FieldMemberExpression::identifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST21FieldMemberExpression15identifierToken(
+    QQmlJS::AST::FieldMemberExpression *self) {
+  return &self->identifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::FieldMemberExpression::identifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST21FieldMemberExpression15identifierToken(
+    QQmlJS::AST::FieldMemberExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->identifierToken = *value;
+}
+
+//  reads the data member bool QQmlJS::AST::FieldMemberExpression::isOptional
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlJS3AST21FieldMemberExpression10isOptional(
+    QQmlJS::AST::FieldMemberExpression *self) {
+  return self->isOptional;
+}
+
+//  writes the data member bool
+//      QQmlJS::AST::FieldMemberExpression::isOptional
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST21FieldMemberExpression10isOptional(
+    QQmlJS::AST::FieldMemberExpression *self,
+    bool value) {
+  self->isOptional = value;
+}

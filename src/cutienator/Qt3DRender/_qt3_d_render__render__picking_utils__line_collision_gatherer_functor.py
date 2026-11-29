@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import WAIT
+from ..occult import Rituals
 from . import Qt3DRender
 
 
@@ -43,9 +49,11 @@ class LineCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractCollis
   -----------
 
   No function of Qt's
-  Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor yet. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor that Python
+  can read are attributes, 1 in all: 'm_pickWorldSpaceTolerance'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,6 +113,14 @@ class LineCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractCollis
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_pickWorldSpaceTolerance = Field()
 
   #  Virtual Variables
 
@@ -112,9 +128,41 @@ class LineCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractCollis
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_pickWorldSpaceTolerance.GET
+  def _getM_pickWorldSpaceTolerance(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor::m_pickWorldSpaceTolerance'.
+    """
+    #  reads the data member float
+    #      Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor::
+    #      m_pickWorldSpaceTolerance
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12PickingUtils28LineCollisionGathere'
+        'rFunctor25m_pickWorldSpaceTolerance',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pickWorldSpaceTolerance.SET
+  def _setM_pickWorldSpaceTolerance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor::m_pickWorldSpaceTolerance'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pickWorldSpaceTolerance', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor::
+    #      m_pickWorldSpaceTolerance
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12PickingUtils28LineCollisionGathere'
+        'rFunctor25m_pickWorldSpaceTolerance',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,9 +172,70 @@ class LineCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractCollis
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> LineCollisionGathererFunctor:
+    """
+    Gives a new
+    Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor made by
+    Qt's copy constructor: a C++
+    Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor of its
+    own, which Python owns, holding what this one holds.
+    """
+    return LineCollisionGathererFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> LineCollisionGathererFunctor:
+    """As '__copy__': C++ copies a Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor whole."""
+    return LineCollisionGathererFunctor(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor::
+    LineCollisionGathererFunctor()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-pickingutils-linecollisiongathererfunctor.html
+    """
+    #  Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor::
+    #      LineCollisionGathererFunctor()
+    self._noteCreation(LineCollisionGathererFunctor, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render12PickingUtils28LineCollisionGathererF'
+        'unctorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: LineCollisionGathererFunctor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor::
+    LineCollisionGathererFunctor(const
+    Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-pickingutils-linecollisiongathererfunctor.html
+
+    Parameters
+    ----------
+
+    other : LineCollisionGathererFunctor
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor, which
+      stays Python's own.
+    """
+    #  Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor::
+    #      LineCollisionGathererFunctor(const
+    #      Qt3DRender::Render::PickingUtils::LineCollisionGathererFunctor
+    #      &other)
+    self._noteCreation(LineCollisionGathererFunctor, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render12PickingUtils28LineCollisionGathererF'
+        'unctorC1ERKS2_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -21,3 +21,51 @@ void ritual_ZN12_GLOBAL__N_123DecodedArchRequirementsD1Ev(
     DecodedArchRequirements *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  DecodedArchRequirements::DecodedArchRequirements()
+extern "C" Q_DECL_EXPORT
+DecodedArchRequirements *ritual_ZN12_GLOBAL__N_123DecodedArchRequirementsC1Ev() {
+  return new DecodedArchRequirements();
+}
+
+//  DecodedArchRequirements::DecodedArchRequirements(const
+//      DecodedArchRequirements &other)
+extern "C" Q_DECL_EXPORT
+DecodedArchRequirements *ritual_ZN12_GLOBAL__N_123DecodedArchRequirementsC1ERKS0_(
+    const DecodedArchRequirements *other) {
+  return new DecodedArchRequirements(*other);
+}
+
+//  reads the data member quint8 DecodedArchRequirements::level
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_12_GLOBAL__N_123DecodedArchRequirements5level(
+    DecodedArchRequirements *self) {
+  return self->level;
+}
+
+//  writes the data member quint8 DecodedArchRequirements::level
+extern "C" Q_DECL_EXPORT
+void ritual_set_12_GLOBAL__N_123DecodedArchRequirements5level(
+    DecodedArchRequirements *self,
+    quint8 value) {
+  self->level = value;
+}
+
+//  reads the data member bool DecodedArchRequirements::isDebug
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12_GLOBAL__N_123DecodedArchRequirements7isDebug(
+    DecodedArchRequirements *self) {
+  return self->isDebug;
+}
+
+//  writes the data member bool DecodedArchRequirements::isDebug
+extern "C" Q_DECL_EXPORT
+void ritual_set_12_GLOBAL__N_123DecodedArchRequirements7isDebug(
+    DecodedArchRequirements *self,
+    bool value) {
+  self->isDebug = value;
+}

@@ -61,6 +61,24 @@
     ],
     "ritual_own_ZNK37QNonContiguousByteDeviceByteArrayImpl3posEv": [
       "long long", "address"
+    ],
+    "ritual_get_37QNonContiguousByteDeviceByteArrayImpl9byteArray": [
+      "address", "address"
+    ],
+    "ritual_set_37QNonContiguousByteDeviceByteArrayImpl9byteArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_37QNonContiguousByteDeviceByteArrayImpl4view": [
+      "address", "address"
+    ],
+    "ritual_set_37QNonContiguousByteDeviceByteArrayImpl4view": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_37QNonContiguousByteDeviceByteArrayImpl15currentPosition": [
+      "long long", "address"
+    ],
+    "ritual_set_37QNonContiguousByteDeviceByteArrayImpl15currentPosition": [
+      "nothing", "address", "long long"
     ]
   }
 }

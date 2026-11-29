@@ -52,6 +52,26 @@
     ],
     "ritual_own_ZN18QQuickWorkerScript5eventEP6QEvent": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_get_18QQuickWorkerScript8m_source": ["address", "address"],
+    "ritual_set_18QQuickWorkerScript8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickWorkerScript8m_engine": ["address", "address"],
+    "ritual_set_18QQuickWorkerScript8m_engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickWorkerScript10m_scriptId": ["int", "address"],
+    "ritual_set_18QQuickWorkerScript10m_scriptId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickWorkerScript19m_componentComplete": [
+      "bool", "address"
+    ],
+    "ritual_set_18QQuickWorkerScript19m_componentComplete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickWorkerScript7m_ready": ["bool", "address"],
+    "ritual_set_18QQuickWorkerScript7m_ready": ["nothing", "address", "bool"]
   }
 }

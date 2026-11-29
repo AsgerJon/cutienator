@@ -239,3 +239,88 @@ void ritual_own_ZN13DocumentModel5Param6acceptEPNS_11NodeVisitorE(
     DocumentModel::NodeVisitor *visitor) {
   self->DocumentModel::Param::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DocumentModel::Param::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel5Param4name(DocumentModel::Param *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString DocumentModel::Param::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5Param4name(
+    DocumentModel::Param *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString DocumentModel::Param::expr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel5Param4expr(DocumentModel::Param *self) {
+  return new QString(self->expr);
+}
+
+//  writes the data member QString DocumentModel::Param::expr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5Param4expr(
+    DocumentModel::Param *self,
+    const QString *value) {
+  self->expr = *value;
+}
+
+//  reads the data member QString DocumentModel::Param::location
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel5Param8location(
+    DocumentModel::Param *self) {
+  return new QString(self->location);
+}
+
+//  writes the data member QString DocumentModel::Param::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5Param8location(
+    DocumentModel::Param *self,
+    const QString *value) {
+  self->location = *value;
+}
+
+//  QList<DocumentModel::Param *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::Param *> *ritual_list_make_DocumentModel__Param_ptr() {
+  return new QList<DocumentModel::Param *>();
+}
+
+//  void QList<DocumentModel::Param *>::append(const DocumentModel::Param *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_DocumentModel__Param_ptr(
+    QList<DocumentModel::Param *> *self,
+    DocumentModel::Param *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<DocumentModel::Param *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_DocumentModel__Param_ptr(
+    const QList<DocumentModel::Param *> *self) {
+  return self->size();
+}
+
+//  const DocumentModel::Param * &QList<DocumentModel::Param *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+DocumentModel::Param *ritual_list_at_DocumentModel__Param_ptr(
+    const QList<DocumentModel::Param *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<DocumentModel::Param *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_DocumentModel__Param_ptr(
+    QList<DocumentModel::Param *> *self) {
+  delete self;
+}

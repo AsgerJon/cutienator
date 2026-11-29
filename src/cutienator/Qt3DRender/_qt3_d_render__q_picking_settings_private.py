@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
+from . import Qt3DRender
 
 
 class QPickingSettingsPrivate(Qt3DCore.QNodePrivate):
@@ -34,7 +37,10 @@ class QPickingSettingsPrivate(Qt3DCore.QNodePrivate):
   -----------
 
   No function of Qt's Qt3DRender::QPickingSettingsPrivate yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QPickingSettingsPrivate that Python can read are attributes, 4
+  in all: 'm_pickMethod', 'm_pickResultMode', 'm_faceOrientationPickingMode',
+  'm_worldSpaceTolerance'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -71,6 +77,15 @@ class QPickingSettingsPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QPickingSettingsPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_pickMethod = Field()
+  m_pickResultMode = Field()
+  m_faceOrientationPickingMode = Field()
+  m_worldSpaceTolerance = Field()
 
   #  Virtual Variables
 
@@ -78,9 +93,144 @@ class QPickingSettingsPrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_pickMethod.GET
+  def _getM_pickMethod(self) -> Qt3DRender.QPickingSettings.PickMethod:
+    """
+    Reads Qt's data member 'Qt3DRender::QPickingSettings::PickMethod
+    Qt3DRender::QPickingSettingsPrivate::m_pickMethod'.
+    """
+    #  reads the data member QPickingSettings::PickMethod
+    #      Qt3DRender::QPickingSettingsPrivate::m_pickMethod
+    return Qt3DRender.QPickingSettings.PickMethod(self.uglySide.call(
+        'ritual_get_10Qt3DRender23QPickingSettingsPrivate12m_pickMethod',
+    ))
+
+  @m_pickResultMode.GET
+  def _getM_pickResultMode(
+      self,
+  ) -> Qt3DRender.QPickingSettings.PickResultMode:
+    """
+    Reads Qt's data member 'Qt3DRender::QPickingSettings::PickResultMode
+    Qt3DRender::QPickingSettingsPrivate::m_pickResultMode'.
+    """
+    #  reads the data member QPickingSettings::PickResultMode
+    #      Qt3DRender::QPickingSettingsPrivate::m_pickResultMode
+    return Qt3DRender.QPickingSettings.PickResultMode(self.uglySide.call(
+        'ritual_get_10Qt3DRender23QPickingSettingsPrivate16m_pickResultMode',
+    ))
+
+  @m_faceOrientationPickingMode.GET
+  def _getM_faceOrientationPickingMode(
+      self,
+  ) -> Qt3DRender.QPickingSettings.FaceOrientationPickingMode:
+    """
+    Reads Qt's data member
+    'Qt3DRender::QPickingSettings::FaceOrientationPickingMode
+    Qt3DRender::QPickingSettingsPrivate::m_faceOrientationPickingMode'.
+    """
+    #  reads the data member QPickingSettings::FaceOrientationPickingMode
+    #      Qt3DRender::QPickingSettingsPrivate::m_faceOrientationPickingMode
+    return Qt3DRender.QPickingSettings.FaceOrientationPickingMode(
+        self.uglySide.call(
+            'ritual_get_10Qt3DRender23QPickingSettingsPrivate28m_faceOrient'
+            'ationPickingMode',
+        ))
+
+  @m_worldSpaceTolerance.GET
+  def _getM_worldSpaceTolerance(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::QPickingSettingsPrivate::m_worldSpaceTolerance'.
+    """
+    #  reads the data member float
+    #      Qt3DRender::QPickingSettingsPrivate::m_worldSpaceTolerance
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender23QPickingSettingsPrivate21m_worldSpaceTole'
+        'rance',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pickMethod.SET
+  def _setM_pickMethod(
+      self,
+      value: Qt3DRender.QPickingSettings.PickMethod,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QPickingSettings::PickMethod
+    Qt3DRender::QPickingSettingsPrivate::m_pickMethod'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QPickingSettings.PickMethod):
+      raise TypeException(
+          'm_pickMethod', value, Qt3DRender.QPickingSettings.PickMethod)
+    #  writes the data member QPickingSettings::PickMethod
+    #      Qt3DRender::QPickingSettingsPrivate::m_pickMethod
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender23QPickingSettingsPrivate12m_pickMethod',
+        value.value,
+    )
+
+  @m_pickResultMode.SET
+  def _setM_pickResultMode(
+      self,
+      value: Qt3DRender.QPickingSettings.PickResultMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QPickingSettings::PickResultMode
+    Qt3DRender::QPickingSettingsPrivate::m_pickResultMode'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QPickingSettings.PickResultMode):
+      raise TypeException(
+          'm_pickResultMode', value, Qt3DRender.QPickingSettings.PickResultMode)
+    #  writes the data member QPickingSettings::PickResultMode
+    #      Qt3DRender::QPickingSettingsPrivate::m_pickResultMode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender23QPickingSettingsPrivate16m_pickResultMode',
+        value.value,
+    )
+
+  @m_faceOrientationPickingMode.SET
+  def _setM_faceOrientationPickingMode(
+      self,
+      value: Qt3DRender.QPickingSettings.FaceOrientationPickingMode,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DRender::QPickingSettings::FaceOrientationPickingMode
+    Qt3DRender::QPickingSettingsPrivate::m_faceOrientationPickingMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QPickingSettings.FaceOrientationPickingMode):
+      raise TypeException(
+          'm_faceOrientationPickingMode', value, Qt3DRender.QPickingSettings.FaceOrientationPickingMode)
+    #  writes the data member QPickingSettings::FaceOrientationPickingMode
+    #      Qt3DRender::QPickingSettingsPrivate::m_faceOrientationPickingMode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender23QPickingSettingsPrivate28m_faceOrientatio'
+        'nPickingMode',
+        value.value,
+    )
+
+  @m_worldSpaceTolerance.SET
+  def _setM_worldSpaceTolerance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::QPickingSettingsPrivate::m_worldSpaceTolerance'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_worldSpaceTolerance', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::QPickingSettingsPrivate::m_worldSpaceTolerance
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender23QPickingSettingsPrivate21m_worldSpaceTole'
+        'rance',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -356,3 +356,49 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QQmlEnumTypeResolverD1Ev(QQmlEnumTypeResolver *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmlirbuilder_p.h>
+#include <QtCore/qlist.h>
+
+//  QQmlEnumTypeResolver::QQmlEnumTypeResolver(const QQmlEnumTypeResolver
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlEnumTypeResolver *ritual_ZN20QQmlEnumTypeResolverC1ERKS_(
+    const QQmlEnumTypeResolver *other) {
+  return new QQmlEnumTypeResolver(*other);
+}
+
+//  reads the data member const QList<QmlIR::Object *> &
+//      QQmlEnumTypeResolver::qmlObjects
+extern "C" Q_DECL_EXPORT
+QList<QmlIR::Object *> *ritual_get_20QQmlEnumTypeResolver10qmlObjects(
+    QQmlEnumTypeResolver *self) {
+  return new QList<QmlIR::Object *>(self->qmlObjects);
+}
+
+//  reads the data member const QQmlPropertyCacheVector *const
+//      QQmlEnumTypeResolver::propertyCaches
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyCacheVector *ritual_get_20QQmlEnumTypeResolver14propertyCaches(
+    QQmlEnumTypeResolver *self) {
+  return self->propertyCaches;
+}
+
+//  reads the data member const QQmlImports * QQmlEnumTypeResolver::imports
+extern "C" Q_DECL_EXPORT
+const QQmlImports *ritual_get_20QQmlEnumTypeResolver7imports(
+    QQmlEnumTypeResolver *self) {
+  return self->imports;
+}
+
+//  writes the data member const QQmlImports * QQmlEnumTypeResolver::imports
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlEnumTypeResolver7imports(
+    QQmlEnumTypeResolver *self,
+    const QQmlImports *value) {
+  self->imports = value;
+}

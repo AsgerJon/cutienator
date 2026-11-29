@@ -116,3 +116,21 @@ extern "C" Q_DECL_EXPORT
 QFocusEvent *ritual_own_ZNK11QFocusEvent5cloneEv(const QFocusEvent *self) {
   return self->QFocusEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt::FocusReason QFocusEvent::m_reason
+extern "C" Q_DECL_EXPORT
+Qt::FocusReason ritual_get_11QFocusEvent8m_reason(QFocusEvent *self) {
+  return self->m_reason;
+}
+
+//  writes the data member Qt::FocusReason QFocusEvent::m_reason
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFocusEvent8m_reason(
+    QFocusEvent *self,
+    Qt::FocusReason value) {
+  self->m_reason = value;
+}

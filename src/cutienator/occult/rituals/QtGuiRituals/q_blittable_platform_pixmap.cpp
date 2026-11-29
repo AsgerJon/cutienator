@@ -708,3 +708,78 @@ QPaintEngine *ritual_own_ZNK24QBlittablePlatformPixmap11paintEngineEv(
 }
 
 #endif  // !defined(QT_NO_BLITTABLE)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_BLITTABLE)
+#include <QtCore/qlist.h>
+
+//  void QBlittablePlatformPixmap::markRasterOverlay(const QList<QRect>
+//      &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN24QBlittablePlatformPixmap17markRasterOverlayEPK5QRecti(
+    QBlittablePlatformPixmap *self,
+    const QList<QRect> *rects) {
+  self->markRasterOverlay(rects->constData(), int(rects->size()));
+}
+
+//  void QBlittablePlatformPixmap::markRasterOverlay(const QList<QRectF>
+//      &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN24QBlittablePlatformPixmap17markRasterOverlayEPK6QRectFi(
+    QBlittablePlatformPixmap *self,
+    const QList<QRectF> *rects) {
+  self->markRasterOverlay(rects->constData(), int(rects->size()));
+}
+
+//  void QBlittablePlatformPixmap::markRasterOverlay(const QList<QPointF>
+//      &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN24QBlittablePlatformPixmap17markRasterOverlayEPK7QPointFi(
+    QBlittablePlatformPixmap *self,
+    const QList<QPointF> *points) {
+  self->markRasterOverlay(points->constData(), int(points->size()));
+}
+
+//  void QBlittablePlatformPixmap::markRasterOverlay(const QList<QPoint>
+//      &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN24QBlittablePlatformPixmap17markRasterOverlayEPK6QPointi(
+    QBlittablePlatformPixmap *self,
+    const QList<QPoint> *points) {
+  self->markRasterOverlay(points->constData(), int(points->size()));
+}
+
+//  reads the data member bool QBlittablePlatformPixmap::m_alpha
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QBlittablePlatformPixmap7m_alpha(
+    QBlittablePlatformPixmap *self) {
+  return self->m_alpha;
+}
+
+//  writes the data member bool QBlittablePlatformPixmap::m_alpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QBlittablePlatformPixmap7m_alpha(
+    QBlittablePlatformPixmap *self,
+    bool value) {
+  self->m_alpha = value;
+}
+
+//  reads the data member qreal QBlittablePlatformPixmap::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QBlittablePlatformPixmap18m_devicePixelRatio(
+    QBlittablePlatformPixmap *self) {
+  return self->m_devicePixelRatio;
+}
+
+//  writes the data member qreal QBlittablePlatformPixmap::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QBlittablePlatformPixmap18m_devicePixelRatio(
+    QBlittablePlatformPixmap *self,
+    qreal value) {
+  self->m_devicePixelRatio = value;
+}
+
+#endif  // !defined(QT_NO_BLITTABLE)

@@ -72,6 +72,7 @@
     "ritual_ZgeRKN11QJsonObject14const_iteratorES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN11QJsonObject14const_iteratorD1Ev": ["nothing", "address"]
+    "ritual_ZN11QJsonObject14const_iteratorD1Ev": ["nothing", "address"],
+    "ritual_get_11QJsonObject14const_iterator4item": ["address", "address"]
   }
 }

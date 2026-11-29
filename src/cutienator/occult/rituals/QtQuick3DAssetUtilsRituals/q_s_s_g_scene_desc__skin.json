@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN13QSSGSceneDesc4SkinC1Ev": ["address"],
-    "ritual_ZN13QSSGSceneDesc4SkinD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSSGSceneDesc4SkinD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSSGSceneDesc4SkinC1ERKS0_": ["address", "address"]
   }
 }

@@ -57,6 +57,9 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
   - Qt's 'QLoggingCategory::CategoryFilter
     QLoggingRegistry::installFilter(QLoggingCategory::CategoryFilter
     filter)': takes a type Python has no way to hand over yet.
+  - Qt's 'reads the data member QLoggingCategory::CategoryFilter
+    QLoggingRegistry::categoryFilter': gives a type Python has no way to take
+    yet.
 
   What has no ritual
   ------------------

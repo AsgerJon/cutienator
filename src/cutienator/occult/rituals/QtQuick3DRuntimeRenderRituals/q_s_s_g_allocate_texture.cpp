@@ -62,3 +62,24 @@ void ritual_ZNK19QSSGAllocateTexture8addDebugER6QDebug(
     QDebug *stream) {
   self->addDebug(*stream);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSSGRenderTextureFormat
+//      QSSGAllocateTexture::m_format
+extern "C" Q_DECL_EXPORT
+QSSGRenderTextureFormat *ritual_get_19QSSGAllocateTexture8m_format(
+    QSSGAllocateTexture *self) {
+  return &self->m_format;
+}
+
+//  writes the data member QSSGRenderTextureFormat
+//      QSSGAllocateTexture::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGAllocateTexture8m_format(
+    QSSGAllocateTexture *self,
+    const QSSGRenderTextureFormat *value) {
+  self->m_format = *value;
+}

@@ -25,3 +25,83 @@ void ritual_ZN11QColorSpace13PrimaryPointsD1Ev(
     QColorSpace::PrimaryPoints *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+
+//  QColorSpace::PrimaryPoints::PrimaryPoints()
+extern "C" Q_DECL_EXPORT
+QColorSpace::PrimaryPoints *ritual_ZN11QColorSpace13PrimaryPointsC1Ev() {
+  return new QColorSpace::PrimaryPoints();
+}
+
+//  QColorSpace::PrimaryPoints::PrimaryPoints(const
+//      QColorSpace::PrimaryPoints &other)
+extern "C" Q_DECL_EXPORT
+QColorSpace::PrimaryPoints *ritual_ZN11QColorSpace13PrimaryPointsC1ERKS0_(
+    const QColorSpace::PrimaryPoints *other) {
+  return new QColorSpace::PrimaryPoints(*other);
+}
+
+//  reads the data member QPointF QColorSpace::PrimaryPoints::whitePoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_11QColorSpace13PrimaryPoints10whitePoint(
+    QColorSpace::PrimaryPoints *self) {
+  return &self->whitePoint;
+}
+
+//  writes the data member QPointF QColorSpace::PrimaryPoints::whitePoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QColorSpace13PrimaryPoints10whitePoint(
+    QColorSpace::PrimaryPoints *self,
+    const QPointF *value) {
+  self->whitePoint = *value;
+}
+
+//  reads the data member QPointF QColorSpace::PrimaryPoints::redPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_11QColorSpace13PrimaryPoints8redPoint(
+    QColorSpace::PrimaryPoints *self) {
+  return &self->redPoint;
+}
+
+//  writes the data member QPointF QColorSpace::PrimaryPoints::redPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QColorSpace13PrimaryPoints8redPoint(
+    QColorSpace::PrimaryPoints *self,
+    const QPointF *value) {
+  self->redPoint = *value;
+}
+
+//  reads the data member QPointF QColorSpace::PrimaryPoints::greenPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_11QColorSpace13PrimaryPoints10greenPoint(
+    QColorSpace::PrimaryPoints *self) {
+  return &self->greenPoint;
+}
+
+//  writes the data member QPointF QColorSpace::PrimaryPoints::greenPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QColorSpace13PrimaryPoints10greenPoint(
+    QColorSpace::PrimaryPoints *self,
+    const QPointF *value) {
+  self->greenPoint = *value;
+}
+
+//  reads the data member QPointF QColorSpace::PrimaryPoints::bluePoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_11QColorSpace13PrimaryPoints9bluePoint(
+    QColorSpace::PrimaryPoints *self) {
+  return &self->bluePoint;
+}
+
+//  writes the data member QPointF QColorSpace::PrimaryPoints::bluePoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QColorSpace13PrimaryPoints9bluePoint(
+    QColorSpace::PrimaryPoints *self,
+    const QPointF *value) {
+  self->bluePoint = *value;
+}

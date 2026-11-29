@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,8 +44,10 @@ class BrushData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCss::BrushData yet. It can be made from Python, in 3
-  ways; see '__init__'.
+  No function of Qt's QCss::BrushData yet. It can be made from Python, in 4
+  ways; see '__init__'. The data members of Qt's QCss::BrushData that Python
+  can read are attributes, 2 in all: 'brush', 'role'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +97,13 @@ class BrushData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCss::BrushData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  brush = Field()
+  role = Field()
 
   #  Virtual Variables
 
@@ -99,9 +111,56 @@ class BrushData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @brush.GET
+  def _getBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QCss::BrushData::brush' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCss::BrushData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBrush QCss::BrushData::brush
+    address = self.uglySide.call('ritual_get_4QCss9BrushData5brush')
+    from . import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @role.GET
+  def _getRole(self) -> QPalette.ColorRole:
+    """
+    Reads Qt's data member 'QPalette::ColorRole QCss::BrushData::role'.
+    """
+    #  reads the data member QPalette::ColorRole QCss::BrushData::role
+    return QPalette.ColorRole(self.uglySide.call(
+        'ritual_get_4QCss9BrushData4role',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @brush.SET
+  def _setBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QCss::BrushData::brush'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('brush', value, QBrush)
+    #  writes the data member QBrush QCss::BrushData::brush
+    self.uglySide.call(
+        'ritual_set_4QCss9BrushData5brush', self._valueOf(value),
+    )
+
+  @role.SET
+  def _setRole(self, value: QPalette.ColorRole) -> None:
+    """
+    Writes Qt's data member 'QPalette::ColorRole QCss::BrushData::role'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPalette.ColorRole):
+      raise TypeException('role', value, QPalette.ColorRole)
+    #  writes the data member QPalette::ColorRole QCss::BrushData::role
+    self.uglySide.call('ritual_set_4QCss9BrushData4role', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +169,18 @@ class BrushData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> BrushData:
+    """
+    Gives a new QCss::BrushData made by Qt's copy constructor: a C++
+    QCss::BrushData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return BrushData(self)
+
+  def __deepcopy__(self, memo: dict) -> BrushData:
+    """As '__copy__': C++ copies a QCss::BrushData whole."""
+    return BrushData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +237,26 @@ class BrushData(CuteMixin, metaclass=MetaCute):
     #  QCss::BrushData::BrushData(QPalette::ColorRole r)
     self._noteCreation(BrushData, lambda: Rituals.call(
         'ritual_ZN4QCss9BrushDataC1EN8QPalette9ColorRoleE', r.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: BrushData) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::BrushData::BrushData(const
+    QCss::BrushData &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-brushdata.html#BrushData
+
+    Parameters
+    ----------
+
+    other : BrushData
+      Passed on as a value: Qt reads the C++ QCss::BrushData, which stays
+      Python's own.
+    """
+    #  QCss::BrushData::BrushData(const QCss::BrushData &other)
+    self._noteCreation(BrushData, lambda: Rituals.call(
+        'ritual_ZN4QCss9BrushDataC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

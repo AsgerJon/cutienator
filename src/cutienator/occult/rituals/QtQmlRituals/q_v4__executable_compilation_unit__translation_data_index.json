@@ -7,6 +7,24 @@
   "sigils": {
     "ritual_ZN3QV425ExecutableCompilationUnit20TranslationDataIndexD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV425ExecutableCompilationUnit20TranslationDataIndexC1Ev": [
+      "address"
+    ],
+    "ritual_ZN3QV425ExecutableCompilationUnit20TranslationDataIndexC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV425ExecutableCompilationUnit20TranslationDataIndex5index": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV425ExecutableCompilationUnit20TranslationDataIndex5index": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV425ExecutableCompilationUnit20TranslationDataIndex4byId": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV425ExecutableCompilationUnit20TranslationDataIndex4byId": [
+      "nothing", "address", "bool"
     ]
   }
 }

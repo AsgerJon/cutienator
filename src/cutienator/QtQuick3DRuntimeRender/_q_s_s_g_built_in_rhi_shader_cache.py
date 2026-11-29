@@ -14,7 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
@@ -22,7 +24,7 @@ from ..occult import Rituals
 from . import QSSGRenderLayer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QSSGShaderCache
 else:
@@ -46,7 +48,9 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGBuiltInRhiShaderCache that has a ritual and that
   Python can call so far, 1 name in all: 'releaseCachedResources'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGBuiltInRhiShaderCache that Python can read are attributes, 1 in all:
+  'm_shaderCache'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -199,12 +203,32 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGBuiltInRhiShaderCache, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_shaderCache = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shaderCache.GET
+  def _getM_shaderCache(self) -> Optional[QSSGShaderCache]:
+    """
+    Reads Qt's data member 'QSSGShaderCache &
+    QSSGBuiltInRhiShaderCache::m_shaderCache'.
+    """
+    #  reads the data member QSSGShaderCache &
+    #      QSSGBuiltInRhiShaderCache::m_shaderCache
+    address = self.uglySide.call(
+        'ritual_get_25QSSGBuiltInRhiShaderCache13m_shaderCache',
+    )
+    from . import QSSGShaderCache
+    return QSSGShaderCache._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,6 +241,18 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGBuiltInRhiShaderCache:
+    """
+    Gives a new QSSGBuiltInRhiShaderCache made by Qt's copy constructor: a
+    C++ QSSGBuiltInRhiShaderCache of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QSSGBuiltInRhiShaderCache(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGBuiltInRhiShaderCache:
+    """As '__copy__': C++ copies a QSSGBuiltInRhiShaderCache whole."""
+    return QSSGBuiltInRhiShaderCache(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,6 +280,29 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGBuiltInRhiShaderCache, lambda: Rituals.call(
         'ritual_ZN25QSSGBuiltInRhiShaderCacheC1ER15QSSGShaderCache',
         self._addressOf(shaderCache),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGBuiltInRhiShaderCache) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGBuiltInRhiShaderCache::QSSGBuiltInRhiShaderCache(const
+    QSSGBuiltInRhiShaderCache &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuiltinrhishadercache.html
+
+    Parameters
+    ----------
+
+    other : QSSGBuiltInRhiShaderCache
+      Passed on as a value: Qt reads the C++ QSSGBuiltInRhiShaderCache, which
+      stays Python's own.
+    """
+    #  QSSGBuiltInRhiShaderCache::QSSGBuiltInRhiShaderCache(const
+    #      QSSGBuiltInRhiShaderCache &other)
+    self._noteCreation(QSSGBuiltInRhiShaderCache, lambda: Rituals.call(
+        'ritual_ZN25QSSGBuiltInRhiShaderCacheC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

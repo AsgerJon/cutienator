@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QSGMaterial, QSGRendererInterface, QSGTexture
@@ -41,6 +43,10 @@ class QSGOpaqueTextureMaterial(QSGMaterial):
   'setFiltering', 'filtering', 'setHorizontalWrapMode', 'horizontalWrapMode',
   'setVerticalWrapMode', 'verticalWrapMode', 'setAnisotropyLevel',
   'anisotropyLevel'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QSGOpaqueTextureMaterial that Python can read are
+  attributes, 7 in all: 'm_texture', 'm_filtering', 'm_mipmap_filtering',
+  'm_horizontal_wrap', 'm_vertical_wrap', 'm_anisotropy_level', 'm_reserved';
+  see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -77,12 +83,101 @@ class QSGOpaqueTextureMaterial(QSGMaterial):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGOpaqueTextureMaterial, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_texture = Field()
+  m_filtering = Field()
+  m_mipmap_filtering = Field()
+  m_horizontal_wrap = Field()
+  m_vertical_wrap = Field()
+  m_anisotropy_level = Field()
+  m_reserved = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QSGTexture]:
+    """
+    Reads Qt's data member 'QSGTexture *
+    QSGOpaqueTextureMaterial::m_texture'.
+    """
+    #  reads the data member QSGTexture * QSGOpaqueTextureMaterial::m_texture
+    address = self.uglySide.call(
+        'ritual_get_24QSGOpaqueTextureMaterial9m_texture',
+    )
+    return QSGTexture._cuteAt(address)
+
+  @m_filtering.GET
+  def _getM_filtering(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGOpaqueTextureMaterial::m_filtering'.
+    """
+    #  reads the data member uint QSGOpaqueTextureMaterial::m_filtering
+    return self.uglySide.call(
+        'ritual_get_24QSGOpaqueTextureMaterial11m_filtering',
+    )
+
+  @m_mipmap_filtering.GET
+  def _getM_mipmap_filtering(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGOpaqueTextureMaterial::m_mipmap_filtering'.
+    """
+    #  reads the data member uint
+    #      QSGOpaqueTextureMaterial::m_mipmap_filtering
+    return self.uglySide.call(
+        'ritual_get_24QSGOpaqueTextureMaterial18m_mipmap_filtering',
+    )
+
+  @m_horizontal_wrap.GET
+  def _getM_horizontal_wrap(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGOpaqueTextureMaterial::m_horizontal_wrap'.
+    """
+    #  reads the data member uint QSGOpaqueTextureMaterial::m_horizontal_wrap
+    return self.uglySide.call(
+        'ritual_get_24QSGOpaqueTextureMaterial17m_horizontal_wrap',
+    )
+
+  @m_vertical_wrap.GET
+  def _getM_vertical_wrap(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGOpaqueTextureMaterial::m_vertical_wrap'.
+    """
+    #  reads the data member uint QSGOpaqueTextureMaterial::m_vertical_wrap
+    return self.uglySide.call(
+        'ritual_get_24QSGOpaqueTextureMaterial15m_vertical_wrap',
+    )
+
+  @m_anisotropy_level.GET
+  def _getM_anisotropy_level(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGOpaqueTextureMaterial::m_anisotropy_level'.
+    """
+    #  reads the data member uint
+    #      QSGOpaqueTextureMaterial::m_anisotropy_level
+    return self.uglySide.call(
+        'ritual_get_24QSGOpaqueTextureMaterial18m_anisotropy_level',
+    )
+
+  @m_reserved.GET
+  def _getM_reserved(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGOpaqueTextureMaterial::m_reserved'.
+    """
+    #  reads the data member uint QSGOpaqueTextureMaterial::m_reserved
+    return self.uglySide.call(
+        'ritual_get_24QSGOpaqueTextureMaterial10m_reserved',
+    )
 
   def type(self) -> Optional[QSGMaterialType]:
     """
@@ -301,6 +396,106 @@ class QSGOpaqueTextureMaterial(QSGMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.SET
+  def _setM_texture(self, value: QSGTexture) -> None:
+    """
+    Writes Qt's data member 'QSGTexture *
+    QSGOpaqueTextureMaterial::m_texture'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGTexture, NoneType)):
+      raise TypeException('m_texture', value, QSGTexture, NoneType)
+    #  writes the data member QSGTexture *
+    #      QSGOpaqueTextureMaterial::m_texture
+    self.uglySide.call(
+        'ritual_set_24QSGOpaqueTextureMaterial9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_filtering.SET
+  def _setM_filtering(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGOpaqueTextureMaterial::m_filtering'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_filtering', value, int)
+    #  writes the data member uint QSGOpaqueTextureMaterial::m_filtering
+    self.uglySide.call(
+        'ritual_set_24QSGOpaqueTextureMaterial11m_filtering', value,
+    )
+
+  @m_mipmap_filtering.SET
+  def _setM_mipmap_filtering(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGOpaqueTextureMaterial::m_mipmap_filtering'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mipmap_filtering', value, int)
+    #  writes the data member uint
+    #      QSGOpaqueTextureMaterial::m_mipmap_filtering
+    self.uglySide.call(
+        'ritual_set_24QSGOpaqueTextureMaterial18m_mipmap_filtering', value,
+    )
+
+  @m_horizontal_wrap.SET
+  def _setM_horizontal_wrap(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGOpaqueTextureMaterial::m_horizontal_wrap'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_horizontal_wrap', value, int)
+    #  writes the data member uint
+    #      QSGOpaqueTextureMaterial::m_horizontal_wrap
+    self.uglySide.call(
+        'ritual_set_24QSGOpaqueTextureMaterial17m_horizontal_wrap', value,
+    )
+
+  @m_vertical_wrap.SET
+  def _setM_vertical_wrap(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGOpaqueTextureMaterial::m_vertical_wrap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_vertical_wrap', value, int)
+    #  writes the data member uint QSGOpaqueTextureMaterial::m_vertical_wrap
+    self.uglySide.call(
+        'ritual_set_24QSGOpaqueTextureMaterial15m_vertical_wrap', value,
+    )
+
+  @m_anisotropy_level.SET
+  def _setM_anisotropy_level(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGOpaqueTextureMaterial::m_anisotropy_level'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_anisotropy_level', value, int)
+    #  writes the data member uint
+    #      QSGOpaqueTextureMaterial::m_anisotropy_level
+    self.uglySide.call(
+        'ritual_set_24QSGOpaqueTextureMaterial18m_anisotropy_level', value,
+    )
+
+  @m_reserved.SET
+  def _setM_reserved(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGOpaqueTextureMaterial::m_reserved'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_reserved', value, int)
+    #  writes the data member uint QSGOpaqueTextureMaterial::m_reserved
+    self.uglySide.call(
+        'ritual_set_24QSGOpaqueTextureMaterial10m_reserved', value,
+    )
 
   @overload(QSGTexture)
   @overload(NoneType)

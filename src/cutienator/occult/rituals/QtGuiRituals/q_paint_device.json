@@ -49,6 +49,10 @@
     "ritual_own_ZNK12QPaintDevice10redirectedEP6QPoint": [
       "address", "address", "address"
     ],
-    "ritual_own_ZNK12QPaintDevice13sharedPainterEv": ["address", "address"]
+    "ritual_own_ZNK12QPaintDevice13sharedPainterEv": ["address", "address"],
+    "ritual_get_12QPaintDevice8painters": ["unsigned short", "address"],
+    "ritual_set_12QPaintDevice8painters": [
+      "nothing", "address", "unsigned short"
+    ]
   }
 }

@@ -940,3 +940,87 @@ void ritual_drop_QQuickPanePrivate__QQmlListProperty_QQuickItem(
     QQmlListProperty<QQuickItem> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickPanePrivate::QQuickPanePrivate()
+extern "C" Q_DECL_EXPORT
+QQuickPanePrivate *ritual_ZN17QQuickPanePrivateC1Ev() {
+  return new CuteQQuickPanePrivate();
+}
+
+//  reads the data member bool QQuickPanePrivate::hasContentWidth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickPanePrivate15hasContentWidth(
+    QQuickPanePrivate *self) {
+  return self->hasContentWidth;
+}
+
+//  writes the data member bool QQuickPanePrivate::hasContentWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPanePrivate15hasContentWidth(
+    QQuickPanePrivate *self,
+    bool value) {
+  self->hasContentWidth = value;
+}
+
+//  reads the data member bool QQuickPanePrivate::hasContentHeight
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickPanePrivate16hasContentHeight(
+    QQuickPanePrivate *self) {
+  return self->hasContentHeight;
+}
+
+//  writes the data member bool QQuickPanePrivate::hasContentHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPanePrivate16hasContentHeight(
+    QQuickPanePrivate *self,
+    bool value) {
+  self->hasContentHeight = value;
+}
+
+//  reads the data member qreal QQuickPanePrivate::contentWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickPanePrivate12contentWidth(QQuickPanePrivate *self) {
+  return self->contentWidth;
+}
+
+//  writes the data member qreal QQuickPanePrivate::contentWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPanePrivate12contentWidth(
+    QQuickPanePrivate *self,
+    qreal value) {
+  self->contentWidth = value;
+}
+
+//  reads the data member qreal QQuickPanePrivate::contentHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickPanePrivate13contentHeight(
+    QQuickPanePrivate *self) {
+  return self->contentHeight;
+}
+
+//  writes the data member qreal QQuickPanePrivate::contentHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPanePrivate13contentHeight(
+    QQuickPanePrivate *self,
+    qreal value) {
+  self->contentHeight = value;
+}
+
+//  reads the data member QQuickItem * QQuickPanePrivate::firstChild
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_17QQuickPanePrivate10firstChild(
+    QQuickPanePrivate *self) {
+  return self->firstChild;
+}
+
+//  writes the data member QQuickItem * QQuickPanePrivate::firstChild
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPanePrivate10firstChild(
+    QQuickPanePrivate *self,
+    QQuickItem *value) {
+  self->firstChild = value;
+}

@@ -28,6 +28,14 @@
     "ritual_take_QQuickLayerItem": ["bool", "address", "chars", "address"],
     "ritual_own_ZN15QQuickLayerItem10itemChangeEN10QQuickItem10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_15QQuickLayerItem16m_transformDirty": ["bool", "address"],
+    "ritual_set_15QQuickLayerItem16m_transformDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQuickLayerItem11m_transform": ["address", "address"],
+    "ritual_set_15QQuickLayerItem11m_transform": [
+      "nothing", "address", "address"
     ]
   }
 }

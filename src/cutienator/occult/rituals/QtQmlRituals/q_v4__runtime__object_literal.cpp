@@ -24,3 +24,21 @@ void ritual_ZN3QV47Runtime13ObjectLiteralD1Ev(
     QV4::Runtime::ObjectLiteral *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Runtime::ObjectLiteral::ObjectLiteral()
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::ObjectLiteral *ritual_ZN3QV47Runtime13ObjectLiteralC1Ev() {
+  return new QV4::Runtime::ObjectLiteral();
+}
+
+//  QV4::Runtime::ObjectLiteral::ObjectLiteral(const
+//      QV4::Runtime::ObjectLiteral &other)
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::ObjectLiteral *ritual_ZN3QV47Runtime13ObjectLiteralC1ERKS1_(
+    const QV4::Runtime::ObjectLiteral *other) {
+  return new QV4::Runtime::ObjectLiteral(*other);
+}

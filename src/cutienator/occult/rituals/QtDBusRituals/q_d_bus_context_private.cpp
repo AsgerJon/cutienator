@@ -78,3 +78,41 @@ void ritual_ZN19QDBusContextPrivateD1Ev(QDBusContextPrivate *self) {
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  QDBusContextPrivate::QDBusContextPrivate(const QDBusContextPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QDBusContextPrivate *ritual_ZN19QDBusContextPrivateC1ERKS_(
+    const QDBusContextPrivate *other) {
+  return new QDBusContextPrivate(*other);
+}
+
+//  reads the data member QDBusConnection QDBusContextPrivate::connection
+extern "C" Q_DECL_EXPORT
+QDBusConnection *ritual_get_19QDBusContextPrivate10connection(
+    QDBusContextPrivate *self) {
+  return &self->connection;
+}
+
+//  writes the data member QDBusConnection QDBusContextPrivate::connection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDBusContextPrivate10connection(
+    QDBusContextPrivate *self,
+    const QDBusConnection *value) {
+  self->connection = *value;
+}
+
+//  reads the data member const QDBusMessage & QDBusContextPrivate::message
+extern "C" Q_DECL_EXPORT
+QDBusMessage *ritual_get_19QDBusContextPrivate7message(
+    QDBusContextPrivate *self) {
+  return new QDBusMessage(self->message);
+}
+
+#endif  // !defined(QT_NO_DBUS)

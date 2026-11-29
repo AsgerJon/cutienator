@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QSharedMemoryLocker(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSharedMemoryLocker that has a ritual and that
   Python can call so far, 2 names in all: 'swap', 'lock'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSharedMemoryLocker that Python can read are attributes, 1 in all: 'q_sm';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +97,12 @@ class QSharedMemoryLocker(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSharedMemoryLocker, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_sm = Field()
 
   #  Virtual Variables
 
@@ -100,9 +110,33 @@ class QSharedMemoryLocker(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_sm.GET
+  def _getQ_sm(self) -> Optional[QSharedMemory]:
+    """
+    Reads Qt's data member 'QSharedMemory * QSharedMemoryLocker::q_sm'.
+    """
+    #  reads the data member QSharedMemory * QSharedMemoryLocker::q_sm
+    address = self.uglySide.call('ritual_get_19QSharedMemoryLocker4q_sm')
+    from . import QSharedMemory
+    return QSharedMemory._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_sm.SET
+  def _setQ_sm(self, value: QSharedMemory) -> None:
+    """
+    Writes Qt's data member 'QSharedMemory * QSharedMemoryLocker::q_sm'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSharedMemory
+    if not isinstance(value, (QSharedMemory, NoneType)):
+      raise TypeException('q_sm', value, QSharedMemory, NoneType)
+    #  writes the data member QSharedMemory * QSharedMemoryLocker::q_sm
+    self.uglySide.call(
+        'ritual_set_19QSharedMemoryLocker4q_sm', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

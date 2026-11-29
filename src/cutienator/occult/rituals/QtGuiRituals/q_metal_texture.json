@@ -11,6 +11,22 @@
       "bool", "address", "address"
     ],
     "ritual_ZN13QMetalTexture13nativeTextureEv": ["address", "address"],
-    "ritual_take_QMetalTexture": ["bool", "address", "chars", "address"]
+    "ritual_take_QMetalTexture": ["bool", "address", "chars", "address"],
+    "ritual_get_13QMetalTexture1d": ["address", "address"],
+    "ritual_set_13QMetalTexture1d": ["nothing", "address", "address"],
+    "ritual_get_13QMetalTexture13mipLevelCount": ["int", "address"],
+    "ritual_set_13QMetalTexture13mipLevelCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QMetalTexture7samples": ["int", "address"],
+    "ritual_set_13QMetalTexture7samples": ["nothing", "address", "int"],
+    "ritual_get_13QMetalTexture10generation": ["unsigned int", "address"],
+    "ritual_set_13QMetalTexture10generation": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QMetalTexture19lastActiveFrameSlot": ["int", "address"],
+    "ritual_set_13QMetalTexture19lastActiveFrameSlot": [
+      "nothing", "address", "int"
+    ]
   }
 }

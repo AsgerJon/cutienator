@@ -47,6 +47,12 @@
     ],
     "ritual_ZNK4QCss11Declaration9dashArrayEv": ["address", "address"],
     "ritual_ZN4QCss11DeclarationD1Ev": ["nothing", "address"],
-    "ritual_drop_QCss_Declaration__QList_qreal": ["nothing", "address"]
+    "ritual_drop_QCss_Declaration__QList_qreal": ["nothing", "address"],
+    "ritual_ZN4QCss11DeclarationC1ERKS0_": ["address", "address"],
+    "ritual_list_make_QCss__Declaration": ["address"],
+    "ritual_list_add_QCss__Declaration": ["nothing", "address", "address"],
+    "ritual_list_size_QCss__Declaration": ["long long", "address"],
+    "ritual_list_at_QCss__Declaration": ["address", "address", "long long"],
+    "ritual_list_drop_QCss__Declaration": ["nothing", "address"]
   }
 }

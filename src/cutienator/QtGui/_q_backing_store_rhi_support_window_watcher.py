@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QBackingStoreRhiSupportWindowWatcher(QObject):
 
   Every function of Qt's QBackingStoreRhiSupportWindowWatcher that has a
   ritual and that Python can call so far, 1 name in all: 'eventFilter'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QBackingStoreRhiSupportWindowWatcher that Python can read are attributes, 1
+  in all: 'm_rhiSupport'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -95,6 +99,12 @@ class QBackingStoreRhiSupportWindowWatcher(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBackingStoreRhiSupportWindowWatcher, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_rhiSupport = Field()
 
   #  Virtual Variables
 
@@ -102,9 +112,41 @@ class QBackingStoreRhiSupportWindowWatcher(QObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_rhiSupport.GET
+  def _getM_rhiSupport(self) -> Optional[QBackingStoreRhiSupport]:
+    """
+    Reads Qt's data member 'QBackingStoreRhiSupport *
+    QBackingStoreRhiSupportWindowWatcher::m_rhiSupport'.
+    """
+    #  reads the data member QBackingStoreRhiSupport *
+    #      QBackingStoreRhiSupportWindowWatcher::m_rhiSupport
+    address = self.uglySide.call(
+        'ritual_get_36QBackingStoreRhiSupportWindowWatcher12m_rhiSupport',
+    )
+    from . import QBackingStoreRhiSupport
+    return QBackingStoreRhiSupport._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rhiSupport.SET
+  def _setM_rhiSupport(self, value: QBackingStoreRhiSupport) -> None:
+    """
+    Writes Qt's data member 'QBackingStoreRhiSupport *
+    QBackingStoreRhiSupportWindowWatcher::m_rhiSupport'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QBackingStoreRhiSupport
+    if not isinstance(value, (QBackingStoreRhiSupport, NoneType)):
+      raise TypeException(
+          'm_rhiSupport', value, QBackingStoreRhiSupport, NoneType)
+    #  writes the data member QBackingStoreRhiSupport *
+    #      QBackingStoreRhiSupportWindowWatcher::m_rhiSupport
+    self.uglySide.call(
+        'ritual_set_36QBackingStoreRhiSupportWindowWatcher12m_rhiSupport',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

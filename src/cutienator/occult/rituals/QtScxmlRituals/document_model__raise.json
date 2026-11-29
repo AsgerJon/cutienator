@@ -16,6 +16,8 @@
     ],
     "ritual_own_ZN13DocumentModel5Raise6acceptEPNS_11NodeVisitorE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_13DocumentModel5Raise5event": ["text", "address"],
+    "ritual_set_13DocumentModel5Raise5event": ["nothing", "address", "text"]
   }
 }

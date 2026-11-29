@@ -53,6 +53,26 @@
     "ritual_take_QGfxSourceProxyME": ["bool", "address", "chars", "address"],
     "ritual_own_ZN17QGfxSourceProxyME12updatePolishEv": [
       "nothing", "address"
+    ],
+    "ritual_get_17QGfxSourceProxyME12m_sourceRect": ["address", "address"],
+    "ritual_set_17QGfxSourceProxyME12m_sourceRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QGfxSourceProxyME7m_input": ["address", "address"],
+    "ritual_set_17QGfxSourceProxyME7m_input": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QGfxSourceProxyME8m_output": ["address", "address"],
+    "ritual_set_17QGfxSourceProxyME8m_output": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QGfxSourceProxyME7m_proxy": ["address", "address"],
+    "ritual_set_17QGfxSourceProxyME7m_proxy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QGfxSourceProxyME15m_interpolation": ["int", "address"],
+    "ritual_set_17QGfxSourceProxyME15m_interpolation": [
+      "nothing", "address", "int"
     ]
   }
 }

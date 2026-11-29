@@ -292,3 +292,17 @@ bool ritual_take_QTlsPrivate_DtlsCookieVerifier(
 }
 
 #endif  // QT_CONFIG(dtls)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dtls)
+
+//  QTlsPrivate::DtlsCookieVerifier::DtlsCookieVerifier()
+extern "C" Q_DECL_EXPORT
+QTlsPrivate::DtlsCookieVerifier *ritual_ZN11QTlsPrivate18DtlsCookieVerifierC1Ev() {
+  return new CuteQTlsPrivate_DtlsCookieVerifier();
+}
+
+#endif  // QT_CONFIG(dtls)

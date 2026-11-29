@@ -427,3 +427,24 @@ QSSGCommand *ritual_own_ZN44QQuick3DShaderUtilsRenderPassColorAttachment12cloneC
     QQuick3DShaderUtilsRenderPassColorAttachment *self) {
   return self->QQuick3DShaderUtilsRenderPassColorAttachment::cloneCommand();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray
+//      QQuick3DShaderUtilsRenderPassColorAttachment::m_name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_44QQuick3DShaderUtilsRenderPassColorAttachment6m_name(
+    QQuick3DShaderUtilsRenderPassColorAttachment *self) {
+  return &self->m_name;
+}
+
+//  writes the data member QByteArray
+//      QQuick3DShaderUtilsRenderPassColorAttachment::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_44QQuick3DShaderUtilsRenderPassColorAttachment6m_name(
+    QQuick3DShaderUtilsRenderPassColorAttachment *self,
+    const QByteArray *value) {
+  self->m_name = *value;
+}

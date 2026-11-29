@@ -424,3 +424,69 @@ void ritual_drop_QQuick3DSkin__QQmlListProperty_QQuick3DNode(
     QQmlListProperty<QQuick3DNode> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dnode_p.h>
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QVector<QQuick3DNode *> QQuick3DSkin::m_joints
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DNode *> *ritual_get_12QQuick3DSkin8m_joints(
+    QQuick3DSkin *self) {
+  return &self->m_joints;
+}
+
+//  writes the data member QVector<QQuick3DNode *> QQuick3DSkin::m_joints
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuick3DSkin8m_joints(
+    QQuick3DSkin *self,
+    const QList<QQuick3DNode *> *value) {
+  self->m_joints = *value;
+}
+
+//  reads the data member QByteArray QQuick3DSkin::m_boneData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_12QQuick3DSkin10m_boneData(QQuick3DSkin *self) {
+  return &self->m_boneData;
+}
+
+//  writes the data member QByteArray QQuick3DSkin::m_boneData
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuick3DSkin10m_boneData(
+    QQuick3DSkin *self,
+    const QByteArray *value) {
+  self->m_boneData = *value;
+}
+
+//  reads the data member QList<QMatrix4x4> QQuick3DSkin::m_inverseBindPoses
+extern "C" Q_DECL_EXPORT
+QList<QMatrix4x4> *ritual_get_12QQuick3DSkin18m_inverseBindPoses(
+    QQuick3DSkin *self) {
+  return &self->m_inverseBindPoses;
+}
+
+//  writes the data member QList<QMatrix4x4> QQuick3DSkin::m_inverseBindPoses
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuick3DSkin18m_inverseBindPoses(
+    QQuick3DSkin *self,
+    const QList<QMatrix4x4> *value) {
+  self->m_inverseBindPoses = *value;
+}
+
+//  reads the data member int QQuick3DSkin::m_updatedByNewInverseBindPoses
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQuick3DSkin30m_updatedByNewInverseBindPoses(
+    QQuick3DSkin *self) {
+  return self->m_updatedByNewInverseBindPoses;
+}
+
+//  writes the data member int QQuick3DSkin::m_updatedByNewInverseBindPoses
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuick3DSkin30m_updatedByNewInverseBindPoses(
+    QQuick3DSkin *self,
+    int value) {
+  self->m_updatedByNewInverseBindPoses = value;
+}

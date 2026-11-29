@@ -139,3 +139,253 @@ const Qt3DAnimation::QKeyframeAnimation *ritual_ZNK13Qt3DAnimation25QKeyframeAni
     const Qt3DAnimation::QKeyframeAnimationPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qtransform.h>
+#include <QtCore/qeasingcurve.h>
+#include <QtCore/qstring.h>
+#include <QtGui/qvectornd.h>
+#include <QtGui/qquaternion.h>
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<float>
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_framePositions
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_13Qt3DAnimation25QKeyframeAnimationPrivate16m_framePositions(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self) {
+  return &self->m_framePositions;
+}
+
+//  writes the data member QList<float>
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_framePositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate16m_framePositions(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self,
+    const QList<float> *value) {
+  self->m_framePositions = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QTransform *>
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_keyframes
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QTransform *> *ritual_get_13Qt3DAnimation25QKeyframeAnimationPrivate11m_keyframes(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self) {
+  return &self->m_keyframes;
+}
+
+//  writes the data member QList<Qt3DCore::QTransform *>
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_keyframes
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate11m_keyframes(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self,
+    const QList<Qt3DCore::QTransform *> *value) {
+  self->m_keyframes = *value;
+}
+
+//  reads the data member Qt3DCore::QTransform *
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_target
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QTransform *ritual_get_13Qt3DAnimation25QKeyframeAnimationPrivate8m_target(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self) {
+  return self->m_target;
+}
+
+//  writes the data member Qt3DCore::QTransform *
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_target
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate8m_target(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self,
+    Qt3DCore::QTransform *value) {
+  self->m_target = value;
+}
+
+//  reads the data member QEasingCurve
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_easing
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_13Qt3DAnimation25QKeyframeAnimationPrivate8m_easing(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self) {
+  return &self->m_easing;
+}
+
+//  writes the data member QEasingCurve
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_easing
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate8m_easing(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self,
+    const QEasingCurve *value) {
+  self->m_easing = *value;
+}
+
+//  reads the data member QString
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_animationName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation25QKeyframeAnimationPrivate15m_animationName(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self) {
+  return new QString(self->m_animationName);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_animationName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate15m_animationName(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self,
+    const QString *value) {
+  self->m_animationName = *value;
+}
+
+//  reads the data member QString
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_targetName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation25QKeyframeAnimationPrivate12m_targetName(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self) {
+  return new QString(self->m_targetName);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_targetName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate12m_targetName(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self,
+    const QString *value) {
+  self->m_targetName = *value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_minposition
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation25QKeyframeAnimationPrivate13m_minposition(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self) {
+  return self->m_minposition;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_minposition
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate13m_minposition(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self,
+    float value) {
+  self->m_minposition = value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_maxposition
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation25QKeyframeAnimationPrivate13m_maxposition(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self) {
+  return self->m_maxposition;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_maxposition
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate13m_maxposition(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self,
+    float value) {
+  self->m_maxposition = value;
+}
+
+//  reads the data member QKeyframeAnimation::RepeatMode
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_startMode
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QKeyframeAnimation::RepeatMode ritual_get_13Qt3DAnimation25QKeyframeAnimationPrivate11m_startMode(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self) {
+  return self->m_startMode;
+}
+
+//  writes the data member QKeyframeAnimation::RepeatMode
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_startMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate11m_startMode(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self,
+    Qt3DAnimation::QKeyframeAnimation::RepeatMode value) {
+  self->m_startMode = value;
+}
+
+//  reads the data member QKeyframeAnimation::RepeatMode
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_endMode
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QKeyframeAnimation::RepeatMode ritual_get_13Qt3DAnimation25QKeyframeAnimationPrivate9m_endMode(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self) {
+  return self->m_endMode;
+}
+
+//  writes the data member QKeyframeAnimation::RepeatMode
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_endMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate9m_endMode(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self,
+    Qt3DAnimation::QKeyframeAnimation::RepeatMode value) {
+  self->m_endMode = value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_baseScale
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_13Qt3DAnimation25QKeyframeAnimationPrivate11m_baseScale(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self) {
+  return &self->m_baseScale;
+}
+
+//  writes the data member QVector3D
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_baseScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate11m_baseScale(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self,
+    const QVector3D *value) {
+  self->m_baseScale = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_baseTranslation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_13Qt3DAnimation25QKeyframeAnimationPrivate17m_baseTranslation(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self) {
+  return &self->m_baseTranslation;
+}
+
+//  writes the data member QVector3D
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_baseTranslation
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate17m_baseTranslation(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self,
+    const QVector3D *value) {
+  self->m_baseTranslation = *value;
+}
+
+//  reads the data member QQuaternion
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_baseRotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_13Qt3DAnimation25QKeyframeAnimationPrivate14m_baseRotation(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self) {
+  return &self->m_baseRotation;
+}
+
+//  writes the data member QQuaternion
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_baseRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate14m_baseRotation(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self,
+    const QQuaternion *value) {
+  self->m_baseRotation = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_positionConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_13Qt3DAnimation25QKeyframeAnimationPrivate20m_positionConnection(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self) {
+  return &self->m_positionConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      Qt3DAnimation::QKeyframeAnimationPrivate::m_positionConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate20m_positionConnection(
+    Qt3DAnimation::QKeyframeAnimationPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->m_positionConnection = *value;
+}

@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QGeoCircleForeignD1Ev(QGeoCircleForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoCircleForeign::QGeoCircleForeign()
+extern "C" Q_DECL_EXPORT
+QGeoCircleForeign *ritual_ZN17QGeoCircleForeignC1Ev() {
+  return new QGeoCircleForeign();
+}
+
+//  QGeoCircleForeign::QGeoCircleForeign(const QGeoCircleForeign &other)
+extern "C" Q_DECL_EXPORT
+QGeoCircleForeign *ritual_ZN17QGeoCircleForeignC1ERKS_(
+    const QGeoCircleForeign *other) {
+  return new QGeoCircleForeign(*other);
+}

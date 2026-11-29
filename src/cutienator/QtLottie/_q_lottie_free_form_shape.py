@@ -16,10 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
 from . import QLottieBase, QLottieShape
+from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -60,7 +63,9 @@ class QLottieFreeFormShape(QLottieShape):
   'updateProperties', 'render', 'acceptsTrim', 'isAnimated',
   'parseShapeKeyframes', 'buildShape', 'parseEasedVertices',
   'finalizeVertices', 'createKeyframe', 'addCurve'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QLottieFreeFormShape that Python can read are attributes, 1 in all:
+  'm_vertexMap'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,12 +122,34 @@ class QLottieFreeFormShape(QLottieShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieFreeFormShape, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_vertexMap = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_vertexMap.GET
+  def _getM_vertexMap(self) -> QHash[int, QJsonObject]:
+    """
+    Reads Qt's data member 'QHash<int, QJsonObject>
+    QLottieFreeFormShape::m_vertexMap' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QLottieFreeFormShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, QJsonObject>
+    #      QLottieFreeFormShape::m_vertexMap
+    address = self.uglySide.call(
+        'ritual_get_20QLottieFreeFormShape11m_vertexMap',
+    )
+    from ..QtCore import QJsonObject
+    return QHash[int, QJsonObject]._cuteInside(address, self)
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -174,6 +201,25 @@ class QLottieFreeFormShape(QLottieShape):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_vertexMap.SET
+  def _setM_vertexMap(self, value: QHash[int, QJsonObject]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QJsonObject>
+    QLottieFreeFormShape::m_vertexMap'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QJsonObject
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QJsonObject](value)
+    if not isinstance(value, QHash[int, QJsonObject]):
+      raise TypeException('m_vertexMap', value, QHash[int, QJsonObject])
+    #  writes the data member QHash<int, QJsonObject>
+    #      QLottieFreeFormShape::m_vertexMap
+    self.uglySide.call(
+        'ritual_set_20QLottieFreeFormShape11m_vertexMap',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +227,18 @@ class QLottieFreeFormShape(QLottieShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieFreeFormShape:
+    """
+    Gives a new QLottieFreeFormShape made by Qt's copy constructor: a C++
+    QLottieFreeFormShape of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLottieFreeFormShape(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieFreeFormShape:
+    """As '__copy__': C++ copies a QLottieFreeFormShape whole."""
+    return QLottieFreeFormShape(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

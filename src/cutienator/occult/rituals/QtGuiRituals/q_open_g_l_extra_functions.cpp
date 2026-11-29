@@ -2802,3 +2802,19 @@ bool ritual_ZN21QOpenGLExtraFunctions13isInitializedEPK28QOpenGLExtraFunctionsPr
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_OPENGL)
+
+//  QOpenGLExtraFunctions::QOpenGLExtraFunctions(const QOpenGLExtraFunctions
+//      &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLExtraFunctions *ritual_ZN21QOpenGLExtraFunctionsC1ERKS_(
+    const QOpenGLExtraFunctions *other) {
+  return new QOpenGLExtraFunctions(*other);
+}
+
+#endif  // !defined(QT_NO_OPENGL)

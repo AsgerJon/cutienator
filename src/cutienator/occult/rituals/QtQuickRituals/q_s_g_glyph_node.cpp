@@ -401,3 +401,36 @@ void ritual_own_ZN12QSGGlyphNode6acceptEP16QSGNodeVisitorEx(
     QSGNodeVisitorEx *visitor) {
   self->QSGGlyphNode::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF QSGGlyphNode::m_bounding_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_12QSGGlyphNode15m_bounding_rect(QSGGlyphNode *self) {
+  return &self->m_bounding_rect;
+}
+
+//  writes the data member QRectF QSGGlyphNode::m_bounding_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSGGlyphNode15m_bounding_rect(
+    QSGGlyphNode *self,
+    const QRectF *value) {
+  self->m_bounding_rect = *value;
+}
+
+//  reads the data member QSGTextNode::RenderType QSGGlyphNode::m_renderType
+extern "C" Q_DECL_EXPORT
+QSGTextNode::RenderType ritual_get_12QSGGlyphNode12m_renderType(
+    QSGGlyphNode *self) {
+  return self->m_renderType;
+}
+
+//  writes the data member QSGTextNode::RenderType QSGGlyphNode::m_renderType
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSGGlyphNode12m_renderType(
+    QSGGlyphNode *self,
+    QSGTextNode::RenderType value) {
+  self->m_renderType = value;
+}

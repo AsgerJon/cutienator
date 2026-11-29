@@ -22,6 +22,12 @@
     ],
     "ritual_ZN19QtMultimediaPrivate23QPlaybackOptionsDerivedD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate23QPlaybackOptionsDerivedC1Ev": [
+      "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate23QPlaybackOptionsDerivedC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

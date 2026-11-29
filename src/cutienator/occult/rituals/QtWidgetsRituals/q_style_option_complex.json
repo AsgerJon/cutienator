@@ -9,6 +9,14 @@
     "ritual_ZN19QStyleOptionComplexaSERKS_": [
       "address", "address", "address"
     ],
-    "ritual_ZN19QStyleOptionComplexD1Ev": ["nothing", "address"]
+    "ritual_ZN19QStyleOptionComplexD1Ev": ["nothing", "address"],
+    "ritual_get_19QStyleOptionComplex11subControls": ["int", "address"],
+    "ritual_set_19QStyleOptionComplex11subControls": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QStyleOptionComplex17activeSubControls": ["int", "address"],
+    "ritual_set_19QStyleOptionComplex17activeSubControls": [
+      "nothing", "address", "int"
+    ]
   }
 }

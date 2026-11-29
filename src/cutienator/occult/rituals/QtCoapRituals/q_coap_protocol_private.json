@@ -61,6 +61,40 @@
     ],
     "ritual_drop_QCoapProtocolPrivate__QList_QSharedPointer_QCoapInternalReply": [
       "nothing", "address"
+    ],
+    "ritual_get_20QCoapProtocolPrivate9blockSize": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_20QCoapProtocolPrivate9blockSize": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_20QCoapProtocolPrivate22maximumRetransmitCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QCoapProtocolPrivate22maximumRetransmitCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QCoapProtocolPrivate10ackTimeout": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QCoapProtocolPrivate10ackTimeout": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QCoapProtocolPrivate26maximumServerResponseDelay": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QCoapProtocolPrivate26maximumServerResponseDelay": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QCoapProtocolPrivate16minimumTokenSize": ["int", "address"],
+    "ritual_set_20QCoapProtocolPrivate16minimumTokenSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QCoapProtocolPrivate15ackRandomFactor": [
+      "double", "address"
+    ],
+    "ritual_set_20QCoapProtocolPrivate15ackRandomFactor": [
+      "nothing", "address", "double"
     ]
   }
 }

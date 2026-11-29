@@ -33,6 +33,16 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK10DomPalette18hasElementDisabledEv": ["bool", "address"],
-    "ritual_ZN10DomPalette20clearElementDisabledEv": ["nothing", "address"]
+    "ritual_ZN10DomPalette20clearElementDisabledEv": ["nothing", "address"],
+    "ritual_get_10DomPalette10m_children": ["unsigned int", "address"],
+    "ritual_set_10DomPalette10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10DomPalette8m_active": ["address", "address"],
+    "ritual_set_10DomPalette8m_active": ["nothing", "address", "address"],
+    "ritual_get_10DomPalette10m_inactive": ["address", "address"],
+    "ritual_set_10DomPalette10m_inactive": ["nothing", "address", "address"],
+    "ritual_get_10DomPalette10m_disabled": ["address", "address"],
+    "ritual_set_10DomPalette10m_disabled": ["nothing", "address", "address"]
   }
 }

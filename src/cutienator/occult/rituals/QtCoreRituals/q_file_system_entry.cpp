@@ -380,3 +380,88 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QFileSystemEntryD1Ev(QFileSystemEntry *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QFileSystemEntry::QFileSystemEntry(const QFileSystemEntry &other)
+extern "C" Q_DECL_EXPORT
+QFileSystemEntry *ritual_ZN16QFileSystemEntryC1ERKS_(
+    const QFileSystemEntry *other) {
+  return new QFileSystemEntry(*other);
+}
+
+//  reads the data member QString QFileSystemEntry::m_filePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QFileSystemEntry10m_filePath(QFileSystemEntry *self) {
+  return new QString(self->m_filePath);
+}
+
+//  writes the data member QString QFileSystemEntry::m_filePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFileSystemEntry10m_filePath(
+    QFileSystemEntry *self,
+    const QString *value) {
+  self->m_filePath = *value;
+}
+
+//  reads the data member NativePath QFileSystemEntry::m_nativeFilePath
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_16QFileSystemEntry16m_nativeFilePath(
+    QFileSystemEntry *self) {
+  return &self->m_nativeFilePath;
+}
+
+//  writes the data member NativePath QFileSystemEntry::m_nativeFilePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFileSystemEntry16m_nativeFilePath(
+    QFileSystemEntry *self,
+    const QByteArray *value) {
+  self->m_nativeFilePath = *value;
+}
+
+//  reads the data member qint16 QFileSystemEntry::m_lastSeparator
+extern "C" Q_DECL_EXPORT
+qint16 ritual_get_16QFileSystemEntry15m_lastSeparator(
+    QFileSystemEntry *self) {
+  return self->m_lastSeparator;
+}
+
+//  writes the data member qint16 QFileSystemEntry::m_lastSeparator
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFileSystemEntry15m_lastSeparator(
+    QFileSystemEntry *self,
+    qint16 value) {
+  self->m_lastSeparator = value;
+}
+
+//  reads the data member qint16 QFileSystemEntry::m_firstDotInFileName
+extern "C" Q_DECL_EXPORT
+qint16 ritual_get_16QFileSystemEntry20m_firstDotInFileName(
+    QFileSystemEntry *self) {
+  return self->m_firstDotInFileName;
+}
+
+//  writes the data member qint16 QFileSystemEntry::m_firstDotInFileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFileSystemEntry20m_firstDotInFileName(
+    QFileSystemEntry *self,
+    qint16 value) {
+  self->m_firstDotInFileName = value;
+}
+
+//  reads the data member qint16 QFileSystemEntry::m_lastDotInFileName
+extern "C" Q_DECL_EXPORT
+qint16 ritual_get_16QFileSystemEntry19m_lastDotInFileName(
+    QFileSystemEntry *self) {
+  return self->m_lastDotInFileName;
+}
+
+//  writes the data member qint16 QFileSystemEntry::m_lastDotInFileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFileSystemEntry19m_lastDotInFileName(
+    QFileSystemEntry *self,
+    qint16 value) {
+  self->m_lastDotInFileName = value;
+}

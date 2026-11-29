@@ -14,6 +14,58 @@
     "ritual_ZN13QGles2Texture13nativeTextureEv": ["address", "address"],
     "ritual_take_QGles2Texture": ["bool", "address", "chars", "address"],
     "ritual_own_ZN13QGles2Texture7destroyEv": ["nothing", "address"],
-    "ritual_own_ZN13QGles2Texture13nativeTextureEv": ["address", "address"]
+    "ritual_own_ZN13QGles2Texture13nativeTextureEv": ["address", "address"],
+    "ritual_get_13QGles2Texture7texture": ["unsigned int", "address"],
+    "ritual_set_13QGles2Texture7texture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QGles2Texture4owns": ["bool", "address"],
+    "ritual_set_13QGles2Texture4owns": ["nothing", "address", "bool"],
+    "ritual_get_13QGles2Texture6target": ["unsigned int", "address"],
+    "ritual_set_13QGles2Texture6target": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QGles2Texture11glintformat": ["unsigned int", "address"],
+    "ritual_set_13QGles2Texture11glintformat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QGles2Texture16glsizedintformat": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13QGles2Texture16glsizedintformat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QGles2Texture8glformat": ["unsigned int", "address"],
+    "ritual_set_13QGles2Texture8glformat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QGles2Texture6gltype": ["unsigned int", "address"],
+    "ritual_set_13QGles2Texture6gltype": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QGles2Texture12samplerState": ["address", "address"],
+    "ritual_set_13QGles2Texture12samplerState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QGles2Texture9specified": ["bool", "address"],
+    "ritual_set_13QGles2Texture9specified": ["nothing", "address", "bool"],
+    "ritual_get_13QGles2Texture15zeroInitialized": ["bool", "address"],
+    "ritual_set_13QGles2Texture15zeroInitialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QGles2Texture13mipLevelCount": ["int", "address"],
+    "ritual_set_13QGles2Texture13mipLevelCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QGles2Texture7samples": ["int", "address"],
+    "ritual_set_13QGles2Texture7samples": ["nothing", "address", "int"],
+    "ritual_get_13QGles2Texture10usageState": ["address", "address"],
+    "ritual_set_13QGles2Texture10usageState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QGles2Texture10generation": ["unsigned int", "address"],
+    "ritual_set_13QGles2Texture10generation": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

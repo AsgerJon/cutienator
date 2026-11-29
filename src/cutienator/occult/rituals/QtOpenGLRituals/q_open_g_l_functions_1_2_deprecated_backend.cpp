@@ -23,3 +23,21 @@ void ritual_ZN38QOpenGLFunctions_1_2_DeprecatedBackendD1Ev(
 
 #endif  // !QT_CONFIG(opengles2)
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_OPENGL)
+#if !QT_CONFIG(opengles2)
+
+//  QOpenGLFunctions_1_2_DeprecatedBackend::QOpenGLFunctions_1_2_DeprecatedBa
+//      ckend(const QOpenGLFunctions_1_2_DeprecatedBackend &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_2_DeprecatedBackend *ritual_ZN38QOpenGLFunctions_1_2_DeprecatedBackendC1ERKS_(
+    const QOpenGLFunctions_1_2_DeprecatedBackend *other) {
+  return new QOpenGLFunctions_1_2_DeprecatedBackend(*other);
+}
+
+#endif  // !QT_CONFIG(opengles2)
+#endif  // !defined(QT_NO_OPENGL)

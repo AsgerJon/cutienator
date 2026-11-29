@@ -50,6 +50,9 @@
     ],
     "ritual_drop_QScxmlStateMachinePrivate_OrderedSet__QScxmlStateMachinePrivate_OrderedSet_const_iterator": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QScxmlStateMachinePrivate10OrderedSetC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

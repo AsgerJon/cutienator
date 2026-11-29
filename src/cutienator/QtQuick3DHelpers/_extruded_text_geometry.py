@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,7 +55,10 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
   'requestFinished', 'textChanged', 'fontChanged', 'depthChanged',
   'scaleChanged', 'asynchronousChanged', 'statusChanged',
   'scheduleGeometryUpdate'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's ExtrudedTextGeometry that Python can
+  read are attributes, 8 in all: 'm_text', 'm_font', 'm_depth', 'm_scale',
+  'm_asynchronous', 'm_status', 'm_geometryUpdateRequested',
+  'm_pendingAsyncUpdate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -181,12 +186,105 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ExtrudedTextGeometry, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_text = Field()
+  m_font = Field()
+  m_depth = Field()
+  m_scale = Field()
+  m_asynchronous = Field()
+  m_status = Field()
+  m_geometryUpdateRequested = Field()
+  m_pendingAsyncUpdate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString ExtrudedTextGeometry::m_text'.
+    """
+    #  reads the data member QString ExtrudedTextGeometry::m_text
+    return self.uglySide.call('ritual_get_20ExtrudedTextGeometry6m_text')
+
+  @m_font.GET
+  def _getM_font(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont ExtrudedTextGeometry::m_font' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this ExtrudedTextGeometry. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QFont ExtrudedTextGeometry::m_font
+    address = self.uglySide.call('ritual_get_20ExtrudedTextGeometry6m_font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_depth.GET
+  def _getM_depth(self) -> float:
+    """
+    Reads Qt's data member 'float ExtrudedTextGeometry::m_depth'.
+    """
+    #  reads the data member float ExtrudedTextGeometry::m_depth
+    return self.uglySide.call('ritual_get_20ExtrudedTextGeometry7m_depth')
+
+  @m_scale.GET
+  def _getM_scale(self) -> float:
+    """
+    Reads Qt's data member 'float ExtrudedTextGeometry::m_scale'.
+    """
+    #  reads the data member float ExtrudedTextGeometry::m_scale
+    return self.uglySide.call('ritual_get_20ExtrudedTextGeometry7m_scale')
+
+  @m_asynchronous.GET
+  def _getM_asynchronous(self) -> bool:
+    """
+    Reads Qt's data member 'bool ExtrudedTextGeometry::m_asynchronous'.
+    """
+    #  reads the data member bool ExtrudedTextGeometry::m_asynchronous
+    return self.uglySide.call(
+        'ritual_get_20ExtrudedTextGeometry14m_asynchronous',
+    )
+
+  @m_status.GET
+  def _getM_status(self) -> Status:
+    """
+    Reads Qt's data member 'ExtrudedTextGeometry::Status
+    ExtrudedTextGeometry::m_status'.
+    """
+    #  reads the data member Status ExtrudedTextGeometry::m_status
+    return ExtrudedTextGeometry.Status(self.uglySide.call(
+        'ritual_get_20ExtrudedTextGeometry8m_status',
+    ))
+
+  @m_geometryUpdateRequested.GET
+  def _getM_geometryUpdateRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    ExtrudedTextGeometry::m_geometryUpdateRequested'.
+    """
+    #  reads the data member bool
+    #      ExtrudedTextGeometry::m_geometryUpdateRequested
+    return self.uglySide.call(
+        'ritual_get_20ExtrudedTextGeometry25m_geometryUpdateRequested',
+    )
+
+  @m_pendingAsyncUpdate.GET
+  def _getM_pendingAsyncUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool ExtrudedTextGeometry::m_pendingAsyncUpdate'.
+    """
+    #  reads the data member bool ExtrudedTextGeometry::m_pendingAsyncUpdate
+    return self.uglySide.call(
+        'ritual_get_20ExtrudedTextGeometry20m_pendingAsyncUpdate',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -292,6 +390,110 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString ExtrudedTextGeometry::m_text'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString ExtrudedTextGeometry::m_text
+    self.uglySide.call('ritual_set_20ExtrudedTextGeometry6m_text', value)
+
+  @m_font.SET
+  def _setM_font(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont ExtrudedTextGeometry::m_font'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_font', value, QFont)
+    #  writes the data member QFont ExtrudedTextGeometry::m_font
+    self.uglySide.call(
+        'ritual_set_20ExtrudedTextGeometry6m_font', self._valueOf(value),
+    )
+
+  @m_depth.SET
+  def _setM_depth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ExtrudedTextGeometry::m_depth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_depth', value, int, float)
+    #  writes the data member float ExtrudedTextGeometry::m_depth
+    self.uglySide.call('ritual_set_20ExtrudedTextGeometry7m_depth', value)
+
+  @m_scale.SET
+  def _setM_scale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ExtrudedTextGeometry::m_scale'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scale', value, int, float)
+    #  writes the data member float ExtrudedTextGeometry::m_scale
+    self.uglySide.call('ritual_set_20ExtrudedTextGeometry7m_scale', value)
+
+  @m_asynchronous.SET
+  def _setM_asynchronous(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ExtrudedTextGeometry::m_asynchronous'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_asynchronous', value, bool)
+    #  writes the data member bool ExtrudedTextGeometry::m_asynchronous
+    self.uglySide.call(
+        'ritual_set_20ExtrudedTextGeometry14m_asynchronous', value,
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'ExtrudedTextGeometry::Status
+    ExtrudedTextGeometry::m_status'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, ExtrudedTextGeometry.Status):
+      raise TypeException('m_status', value, ExtrudedTextGeometry.Status)
+    #  writes the data member Status ExtrudedTextGeometry::m_status
+    self.uglySide.call(
+        'ritual_set_20ExtrudedTextGeometry8m_status', value.value,
+    )
+
+  @m_geometryUpdateRequested.SET
+  def _setM_geometryUpdateRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    ExtrudedTextGeometry::m_geometryUpdateRequested'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_geometryUpdateRequested', value, bool)
+    #  writes the data member bool
+    #      ExtrudedTextGeometry::m_geometryUpdateRequested
+    self.uglySide.call(
+        'ritual_set_20ExtrudedTextGeometry25m_geometryUpdateRequested',
+        value,
+    )
+
+  @m_pendingAsyncUpdate.SET
+  def _setM_pendingAsyncUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    ExtrudedTextGeometry::m_pendingAsyncUpdate'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pendingAsyncUpdate', value, bool)
+    #  writes the data member bool ExtrudedTextGeometry::m_pendingAsyncUpdate
+    self.uglySide.call(
+        'ritual_set_20ExtrudedTextGeometry20m_pendingAsyncUpdate', value,
+    )
 
   @overload(str)
   def setText(self, newText: str) -> None:

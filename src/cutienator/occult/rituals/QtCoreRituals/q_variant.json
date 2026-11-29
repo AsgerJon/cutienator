@@ -261,6 +261,8 @@
     "ritual_ZN8QVariant4viewIiEET_v": ["int", "address"],
     "ritual_ZN8QVariant4viewIdEET_v": ["double", "address"],
     "ritual_ZN8QVariant4viewIbEET_v": ["bool", "address"],
-    "ritual_ZN8QVariant4viewI7QStringEET_v": ["text", "address"]
+    "ritual_ZN8QVariant4viewI7QStringEET_v": ["text", "address"],
+    "ritual_get_8QVariant1d": ["address", "address"],
+    "ritual_set_8QVariant1d": ["nothing", "address", "address"]
   }
 }

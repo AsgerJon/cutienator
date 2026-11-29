@@ -10,6 +10,22 @@
     ],
     "ritual_ZN18qdesigner_internal20SignalSlotDialogDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal20SignalSlotDialogDataC1Ev": ["address"],
+    "ritual_ZN18qdesigner_internal20SignalSlotDialogDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal20SignalSlotDialogData17m_existingMethods": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20SignalSlotDialogData17m_existingMethods": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal20SignalSlotDialogData13m_fakeMethods": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20SignalSlotDialogData13m_fakeMethods": [
+      "nothing", "address", "address"
     ]
   }
 }

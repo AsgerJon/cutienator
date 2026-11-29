@@ -130,3 +130,104 @@ void ritual_ZN30QRhiResourceUpdateBatchPrivateD1Ev(
     QRhiResourceUpdateBatchPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiResourceUpdateBatchPrivate::QRhiResourceUpdateBatchPrivate()
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatchPrivate *ritual_ZN30QRhiResourceUpdateBatchPrivateC1Ev() {
+  return new QRhiResourceUpdateBatchPrivate();
+}
+
+//  QRhiResourceUpdateBatchPrivate::QRhiResourceUpdateBatchPrivate(const
+//      QRhiResourceUpdateBatchPrivate &other)
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatchPrivate *ritual_ZN30QRhiResourceUpdateBatchPrivateC1ERKS_(
+    const QRhiResourceUpdateBatchPrivate *other) {
+  return new QRhiResourceUpdateBatchPrivate(*other);
+}
+
+//  reads the data member int
+//      QRhiResourceUpdateBatchPrivate::activeBufferOpCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QRhiResourceUpdateBatchPrivate19activeBufferOpCount(
+    QRhiResourceUpdateBatchPrivate *self) {
+  return self->activeBufferOpCount;
+}
+
+//  writes the data member int
+//      QRhiResourceUpdateBatchPrivate::activeBufferOpCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate19activeBufferOpCount(
+    QRhiResourceUpdateBatchPrivate *self,
+    int value) {
+  self->activeBufferOpCount = value;
+}
+
+//  reads the data member int
+//      QRhiResourceUpdateBatchPrivate::activeTextureOpCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QRhiResourceUpdateBatchPrivate20activeTextureOpCount(
+    QRhiResourceUpdateBatchPrivate *self) {
+  return self->activeTextureOpCount;
+}
+
+//  writes the data member int
+//      QRhiResourceUpdateBatchPrivate::activeTextureOpCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate20activeTextureOpCount(
+    QRhiResourceUpdateBatchPrivate *self,
+    int value) {
+  self->activeTextureOpCount = value;
+}
+
+//  reads the data member QRhiResourceUpdateBatch *
+//      QRhiResourceUpdateBatchPrivate::q
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatch *ritual_get_30QRhiResourceUpdateBatchPrivate1q(
+    QRhiResourceUpdateBatchPrivate *self) {
+  return self->q;
+}
+
+//  writes the data member QRhiResourceUpdateBatch *
+//      QRhiResourceUpdateBatchPrivate::q
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate1q(
+    QRhiResourceUpdateBatchPrivate *self,
+    QRhiResourceUpdateBatch *value) {
+  self->q = value;
+}
+
+//  reads the data member QRhiImplementation *
+//      QRhiResourceUpdateBatchPrivate::rhi
+extern "C" Q_DECL_EXPORT
+QRhiImplementation *ritual_get_30QRhiResourceUpdateBatchPrivate3rhi(
+    QRhiResourceUpdateBatchPrivate *self) {
+  return self->rhi;
+}
+
+//  writes the data member QRhiImplementation *
+//      QRhiResourceUpdateBatchPrivate::rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate3rhi(
+    QRhiResourceUpdateBatchPrivate *self,
+    QRhiImplementation *value) {
+  self->rhi = value;
+}
+
+//  reads the data member int QRhiResourceUpdateBatchPrivate::poolIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QRhiResourceUpdateBatchPrivate9poolIndex(
+    QRhiResourceUpdateBatchPrivate *self) {
+  return self->poolIndex;
+}
+
+//  writes the data member int QRhiResourceUpdateBatchPrivate::poolIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate9poolIndex(
+    QRhiResourceUpdateBatchPrivate *self,
+    int value) {
+  self->poolIndex = value;
+}

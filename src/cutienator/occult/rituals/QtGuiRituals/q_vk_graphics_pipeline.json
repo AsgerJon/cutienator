@@ -10,6 +10,26 @@
     "ritual_take_QVkGraphicsPipeline": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZN19QVkGraphicsPipeline7destroyEv": ["nothing", "address"]
+    "ritual_own_ZN19QVkGraphicsPipeline7destroyEv": ["nothing", "address"],
+    "ritual_get_19QVkGraphicsPipeline6layout": ["address", "address"],
+    "ritual_set_19QVkGraphicsPipeline6layout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QVkGraphicsPipeline8pipeline": ["address", "address"],
+    "ritual_set_19QVkGraphicsPipeline8pipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QVkGraphicsPipeline19lastActiveFrameSlot": [
+      "int", "address"
+    ],
+    "ritual_set_19QVkGraphicsPipeline19lastActiveFrameSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QVkGraphicsPipeline10generation": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QVkGraphicsPipeline10generation": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

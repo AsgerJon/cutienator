@@ -89,6 +89,110 @@
     "ritual_take_QMenuPrivate": ["bool", "address", "chars", "address"],
     "ritual_drop_QMenuPrivate__QList_QPointer_QWidget": [
       "nothing", "address"
+    ],
+    "ritual_get_12QMenuPrivate11actionRects": ["address", "address"],
+    "ritual_set_12QMenuPrivate11actionRects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QMenuPrivate13mousePopupPos": ["address", "address"],
+    "ritual_set_12QMenuPrivate13mousePopupPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QMenuPrivate13currentAction": ["address", "address"],
+    "ritual_set_12QMenuPrivate13currentAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QMenuPrivate6scroll": ["address", "address"],
+    "ritual_set_12QMenuPrivate6scroll": ["nothing", "address", "address"],
+    "ritual_get_12QMenuPrivate9eventLoop": ["address", "address"],
+    "ritual_set_12QMenuPrivate9eventLoop": ["nothing", "address", "address"],
+    "ritual_get_12QMenuPrivate12searchBuffer": ["text", "address"],
+    "ritual_set_12QMenuPrivate12searchBuffer": ["nothing", "address", "text"],
+    "ritual_get_12QMenuPrivate11causedPopup": ["address", "address"],
+    "ritual_set_12QMenuPrivate11causedPopup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QMenuPrivate10menuAction": ["address", "address"],
+    "ritual_set_12QMenuPrivate10menuAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QMenuPrivate17defaultMenuAction": ["address", "address"],
+    "ritual_set_12QMenuPrivate17defaultMenuAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QMenuPrivate19scrollUpTearOffItem": ["address", "address"],
+    "ritual_set_12QMenuPrivate19scrollUpTearOffItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QMenuPrivate14scrollDownItem": ["address", "address"],
+    "ritual_set_12QMenuPrivate14scrollDownItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QMenuPrivate12maxIconWidth": ["unsigned int", "address"],
+    "ritual_set_12QMenuPrivate12maxIconWidth": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12QMenuPrivate8tabWidth": ["unsigned int", "address"],
+    "ritual_set_12QMenuPrivate8tabWidth": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12QMenuPrivate7motions": ["int", "address"],
+    "ritual_set_12QMenuPrivate7motions": ["nothing", "address", "int"],
+    "ritual_get_12QMenuPrivate15mousePopupDelay": ["int", "address"],
+    "ritual_set_12QMenuPrivate15mousePopupDelay": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12QMenuPrivate24activationRecursionGuard": [
+      "bool", "address"
+    ],
+    "ritual_set_12QMenuPrivate24activationRecursionGuard": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QMenuPrivate5ncols": ["unsigned char", "address"],
+    "ritual_set_12QMenuPrivate5ncols": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_12QMenuPrivate10itemsDirty": ["bool", "address"],
+    "ritual_set_12QMenuPrivate10itemsDirty": ["nothing", "address", "bool"],
+    "ritual_get_12QMenuPrivate17hasCheckableItems": ["bool", "address"],
+    "ritual_set_12QMenuPrivate17hasCheckableItems": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QMenuPrivate15lastContextMenu": ["bool", "address"],
+    "ritual_set_12QMenuPrivate15lastContextMenu": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QMenuPrivate21collapsibleSeparators": ["bool", "address"],
+    "ritual_set_12QMenuPrivate21collapsibleSeparators": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QMenuPrivate15toolTipsVisible": ["bool", "address"],
+    "ritual_set_12QMenuPrivate15toolTipsVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QMenuPrivate17delayedPopupGuard": ["bool", "address"],
+    "ritual_set_12QMenuPrivate17delayedPopupGuard": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QMenuPrivate17hasReceievedEnter": ["bool", "address"],
+    "ritual_set_12QMenuPrivate17hasReceievedEnter": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QMenuPrivate11hasHadMouse": ["bool", "address"],
+    "ritual_set_12QMenuPrivate11hasHadMouse": ["nothing", "address", "bool"],
+    "ritual_get_12QMenuPrivate11aboutToHide": ["bool", "address"],
+    "ritual_set_12QMenuPrivate11aboutToHide": ["nothing", "address", "bool"],
+    "ritual_get_12QMenuPrivate7tearoff": ["bool", "address"],
+    "ritual_set_12QMenuPrivate7tearoff": ["nothing", "address", "bool"],
+    "ritual_get_12QMenuPrivate7tornoff": ["bool", "address"],
+    "ritual_set_12QMenuPrivate7tornoff": ["nothing", "address", "bool"],
+    "ritual_get_12QMenuPrivate18tearoffHighlighted": ["bool", "address"],
+    "ritual_set_12QMenuPrivate18tearoffHighlighted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QMenuPrivate14doChildEffects": ["bool", "address"],
+    "ritual_set_12QMenuPrivate14doChildEffects": [
+      "nothing", "address", "bool"
     ]
   }
 }

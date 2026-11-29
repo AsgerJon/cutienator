@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QFutureCallOutInterface, QObjectPrivate
@@ -52,6 +54,9 @@ class QFutureWatcherBasePrivate(QObjectPrivate, QFutureCallOutInterface):
   Python can call so far, 4 names in all: 'q_func', 'postCallOutEvent',
   'callOutInterfaceDisconnected', 'sendCallOutEvent'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QFutureWatcherBasePrivate that Python can read are
+  attributes, 3 in all: 'pendingResultsReady', 'maximumPendingResultsReady',
+  'resultAtConnected'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,6 +118,14 @@ class QFutureWatcherBasePrivate(QObjectPrivate, QFutureCallOutInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFutureWatcherBasePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  pendingResultsReady = Field()
+  maximumPendingResultsReady = Field()
+  resultAtConnected = Field()
 
   #  Virtual Variables
 
@@ -120,9 +133,103 @@ class QFutureWatcherBasePrivate(QObjectPrivate, QFutureCallOutInterface):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @pendingResultsReady.GET
+  def _getPendingResultsReady(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt
+    QFutureWatcherBasePrivate::pendingResultsReady' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QFutureWatcherBasePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAtomicInt
+    #      QFutureWatcherBasePrivate::pendingResultsReady
+    address = self.uglySide.call(
+        'ritual_get_25QFutureWatcherBasePrivate19pendingResultsReady',
+    )
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @maximumPendingResultsReady.GET
+  def _getMaximumPendingResultsReady(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QFutureWatcherBasePrivate::maximumPendingResultsReady'.
+    """
+    #  reads the data member int
+    #      QFutureWatcherBasePrivate::maximumPendingResultsReady
+    return self.uglySide.call(
+        'ritual_get_25QFutureWatcherBasePrivate26maximumPendingResultsReady',
+    )
+
+  @resultAtConnected.GET
+  def _getResultAtConnected(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt
+    QFutureWatcherBasePrivate::resultAtConnected' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QFutureWatcherBasePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAtomicInt
+    #      QFutureWatcherBasePrivate::resultAtConnected
+    address = self.uglySide.call(
+        'ritual_get_25QFutureWatcherBasePrivate17resultAtConnected',
+    )
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pendingResultsReady.SET
+  def _setPendingResultsReady(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt
+    QFutureWatcherBasePrivate::pendingResultsReady'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('pendingResultsReady', value, QAtomicInt)
+    #  writes the data member QAtomicInt
+    #      QFutureWatcherBasePrivate::pendingResultsReady
+    self.uglySide.call(
+        'ritual_set_25QFutureWatcherBasePrivate19pendingResultsReady',
+        self._valueOf(value),
+    )
+
+  @maximumPendingResultsReady.SET
+  def _setMaximumPendingResultsReady(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QFutureWatcherBasePrivate::maximumPendingResultsReady'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumPendingResultsReady', value, int)
+    #  writes the data member int
+    #      QFutureWatcherBasePrivate::maximumPendingResultsReady
+    self.uglySide.call(
+        'ritual_set_25QFutureWatcherBasePrivate26maximumPendingResultsReady',
+        value,
+    )
+
+  @resultAtConnected.SET
+  def _setResultAtConnected(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt
+    QFutureWatcherBasePrivate::resultAtConnected'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('resultAtConnected', value, QAtomicInt)
+    #  writes the data member QAtomicInt
+    #      QFutureWatcherBasePrivate::resultAtConnected
+    self.uglySide.call(
+        'ritual_set_25QFutureWatcherBasePrivate17resultAtConnected',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

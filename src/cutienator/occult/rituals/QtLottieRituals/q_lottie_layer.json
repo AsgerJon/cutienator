@@ -74,6 +74,56 @@
     "ritual_own_ZN12QLottieLayer18resolveLinkedLayerEv": [
       "address", "address"
     ],
-    "ritual_own_ZNK12QLottieLayer11linkedLayerEv": ["address", "address"]
+    "ritual_own_ZNK12QLottieLayer11linkedLayerEv": ["address", "address"],
+    "ritual_get_12QLottieLayer12m_layerIndex": ["int", "address"],
+    "ritual_set_12QLottieLayer12m_layerIndex": ["nothing", "address", "int"],
+    "ritual_get_12QLottieLayer12m_startFrame": ["int", "address"],
+    "ritual_set_12QLottieLayer12m_startFrame": ["nothing", "address", "int"],
+    "ritual_get_12QLottieLayer10m_endFrame": ["int", "address"],
+    "ritual_set_12QLottieLayer10m_endFrame": ["nothing", "address", "int"],
+    "ritual_get_12QLottieLayer11m_startTime": ["double", "address"],
+    "ritual_set_12QLottieLayer11m_startTime": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12QLottieLayer11m_blendMode": ["int", "address"],
+    "ritual_set_12QLottieLayer11m_blendMode": ["nothing", "address", "int"],
+    "ritual_get_12QLottieLayer12m_autoOrient": ["bool", "address"],
+    "ritual_set_12QLottieLayer12m_autoOrient": ["nothing", "address", "bool"],
+    "ritual_get_12QLottieLayer9m_3dLayer": ["bool", "address"],
+    "ritual_set_12QLottieLayer9m_3dLayer": ["nothing", "address", "bool"],
+    "ritual_get_12QLottieLayer9m_effects": ["address", "address"],
+    "ritual_set_12QLottieLayer9m_effects": ["nothing", "address", "address"],
+    "ritual_get_12QLottieLayer9m_stretch": ["double", "address"],
+    "ritual_set_12QLottieLayer9m_stretch": ["nothing", "address", "double"],
+    "ritual_get_12QLottieLayer16m_layerTransform": ["address", "address"],
+    "ritual_set_12QLottieLayer16m_layerTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QLottieLayer16m_hasLinkedLayer": ["bool", "address"],
+    "ritual_set_12QLottieLayer16m_hasLinkedLayer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QLottieLayer15m_linkedLayerId": ["int", "address"],
+    "ritual_set_12QLottieLayer15m_linkedLayerId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12QLottieLayer9m_isMatte": ["bool", "address"],
+    "ritual_set_12QLottieLayer9m_isMatte": ["nothing", "address", "bool"],
+    "ritual_get_12QLottieLayer11m_matteMode": ["int", "address"],
+    "ritual_set_12QLottieLayer11m_matteMode": ["nothing", "address", "int"],
+    "ritual_get_12QLottieLayer10m_isActive": ["bool", "address"],
+    "ritual_set_12QLottieLayer10m_isActive": ["nothing", "address", "bool"],
+    "ritual_get_12QLottieLayer6m_size": ["address", "address"],
+    "ritual_set_12QLottieLayer6m_size": ["nothing", "address", "address"],
+    "ritual_get_12QLottieLayer24m_applyingLayerTransform": [
+      "bool", "address"
+    ],
+    "ritual_set_12QLottieLayer24m_applyingLayerTransform": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QLottieLayer13m_linkedLayer": ["address", "address"],
+    "ritual_set_12QLottieLayer13m_linkedLayer": [
+      "nothing", "address", "address"
+    ]
   }
 }

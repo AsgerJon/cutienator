@@ -309,3 +309,19 @@ extern "C" Q_DECL_EXPORT
 bool ritual_take_QVideoSink(QVideoSink *self, const char *key, void *call) {
   return static_cast<CuteQVideoSink *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVideoSinkPrivate * QVideoSink::d
+extern "C" Q_DECL_EXPORT
+QVideoSinkPrivate *ritual_get_10QVideoSink1d(QVideoSink *self) {
+  return self->d;
+}
+
+//  writes the data member QVideoSinkPrivate * QVideoSink::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QVideoSink1d(QVideoSink *self, QVideoSinkPrivate *value) {
+  self->d = value;
+}

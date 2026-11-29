@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QStringList
@@ -53,7 +55,9 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
   Python can call so far, 8 names in all: 'metaObject', 'setItem',
   'removeRows', 'setSeries', 'qptr', 'clearRow', 'clearArray',
   'fixRowLabels'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QBarDataProxyPrivate that Python can read are attributes, 2 in all:
+  'm_rowLabels', 'm_columnLabels'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +90,9 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
   - Qt's 'QPair<GLfloat, GLfloat> QBarDataProxyPrivate::limitValues(int
     startRow, int startColumn, int rowCount, int columnCount) const': gives a
     type Python has no way to take yet.
+  - Qt's 'reads the data member QBarDataArray *
+    QBarDataProxyPrivate::m_dataArray': gives 'QList<QList<QBarDataItem> *>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -137,12 +144,47 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBarDataProxyPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rowLabels = Field()
+  m_columnLabels = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rowLabels.GET
+  def _getM_rowLabels(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QBarDataProxyPrivate::m_rowLabels' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QBarDataProxyPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QBarDataProxyPrivate::m_rowLabels
+    address = self.uglySide.call(
+        'ritual_get_20QBarDataProxyPrivate11m_rowLabels',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_columnLabels.GET
+  def _getM_columnLabels(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QBarDataProxyPrivate::m_columnLabels'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QBarDataProxyPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QBarDataProxyPrivate::m_columnLabels
+    address = self.uglySide.call(
+        'ritual_get_20QBarDataProxyPrivate14m_columnLabels',
+    )
+    return QStringList._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -168,6 +210,40 @@ class QBarDataProxyPrivate(QAbstractDataProxyPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rowLabels.SET
+  def _setM_rowLabels(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QBarDataProxyPrivate::m_rowLabels'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_rowLabels', value, QStringList)
+    #  writes the data member QStringList QBarDataProxyPrivate::m_rowLabels
+    self.uglySide.call(
+        'ritual_set_20QBarDataProxyPrivate11m_rowLabels',
+        self._valueOf(value),
+    )
+
+  @m_columnLabels.SET
+  def _setM_columnLabels(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QBarDataProxyPrivate::m_columnLabels'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_columnLabels', value, QStringList)
+    #  writes the data member QStringList
+    #      QBarDataProxyPrivate::m_columnLabels
+    self.uglySide.call(
+        'ritual_set_20QBarDataProxyPrivate14m_columnLabels',
+        self._valueOf(value),
+    )
 
   @overload(int, int, QBarDataItem)
   def setItem(

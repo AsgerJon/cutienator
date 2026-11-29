@@ -20,3 +20,21 @@ void ritual_ZN8Qt3DCore5Quick22QBoundingVolumeForeignD1Ev(
     Qt3DCore::Quick::QBoundingVolumeForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DCore::Quick::QBoundingVolumeForeign::QBoundingVolumeForeign()
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QBoundingVolumeForeign *ritual_ZN8Qt3DCore5Quick22QBoundingVolumeForeignC1Ev() {
+  return new Qt3DCore::Quick::QBoundingVolumeForeign();
+}
+
+//  Qt3DCore::Quick::QBoundingVolumeForeign::QBoundingVolumeForeign(const
+//      Qt3DCore::Quick::QBoundingVolumeForeign &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QBoundingVolumeForeign *ritual_ZN8Qt3DCore5Quick22QBoundingVolumeForeignC1ERKS1_(
+    const Qt3DCore::Quick::QBoundingVolumeForeign *other) {
+  return new Qt3DCore::Quick::QBoundingVolumeForeign(*other);
+}

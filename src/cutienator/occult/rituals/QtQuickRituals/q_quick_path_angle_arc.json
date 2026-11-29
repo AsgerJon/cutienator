@@ -67,6 +67,34 @@
     ],
     "ritual_ZN18QQuickPathAngleArc18moveToStartChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18QQuickPathAngleArc8_centerX": ["double", "address"],
+    "ritual_set_18QQuickPathAngleArc8_centerX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickPathAngleArc8_centerY": ["double", "address"],
+    "ritual_set_18QQuickPathAngleArc8_centerY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickPathAngleArc8_radiusX": ["double", "address"],
+    "ritual_set_18QQuickPathAngleArc8_radiusX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickPathAngleArc8_radiusY": ["double", "address"],
+    "ritual_set_18QQuickPathAngleArc8_radiusY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickPathAngleArc11_startAngle": ["double", "address"],
+    "ritual_set_18QQuickPathAngleArc11_startAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickPathAngleArc11_sweepAngle": ["double", "address"],
+    "ritual_set_18QQuickPathAngleArc11_sweepAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickPathAngleArc12_moveToStart": ["bool", "address"],
+    "ritual_set_18QQuickPathAngleArc12_moveToStart": [
+      "nothing", "address", "bool"
     ]
   }
 }

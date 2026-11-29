@@ -270,3 +270,41 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST22PreIncrementExpression18lastS
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::PreIncrementExpression::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::PreIncrementExpression::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST22PreIncrementExpression10expression(
+    QQmlJS::AST::PreIncrementExpression *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::PreIncrementExpression::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST22PreIncrementExpression10expression(
+    QQmlJS::AST::PreIncrementExpression *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::PreIncrementExpression::incrementToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST22PreIncrementExpression14incrementToken(
+    QQmlJS::AST::PreIncrementExpression *self) {
+  return &self->incrementToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::PreIncrementExpression::incrementToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST22PreIncrementExpression14incrementToken(
+    QQmlJS::AST::PreIncrementExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->incrementToken = *value;
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -58,7 +60,10 @@ class QQuickWorkerScript(QObject, QQmlParserStatus):
   can call so far, 13 names in all: 'metaObject', 'tr', 'source',
   'setSource', 'ready', 'sendMessage', 'sourceChanged', 'readyChanged',
   'message', 'classBegin', 'componentComplete', 'event', 'engine'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickWorkerScript that Python can read are attributes, 5 in all:
+  'm_source', 'm_engine', 'm_scriptId', 'm_componentComplete', 'm_ready'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -170,12 +175,73 @@ class QQuickWorkerScript(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWorkerScript, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_source = Field()
+  m_engine = Field()
+  m_scriptId = Field()
+  m_componentComplete = Field()
+  m_ready = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickWorkerScript::m_source' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickWorkerScript. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QQuickWorkerScript::m_source
+    address = self.uglySide.call('ritual_get_18QQuickWorkerScript8m_source')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QQuickWorkerScriptEngine]:
+    """
+    Reads Qt's data member 'QQuickWorkerScriptEngine *
+    QQuickWorkerScript::m_engine'.
+    """
+    #  reads the data member QQuickWorkerScriptEngine *
+    #      QQuickWorkerScript::m_engine
+    address = self.uglySide.call('ritual_get_18QQuickWorkerScript8m_engine')
+    from . import QQuickWorkerScriptEngine
+    return QQuickWorkerScriptEngine._cuteAt(address)
+
+  @m_scriptId.GET
+  def _getM_scriptId(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickWorkerScript::m_scriptId'.
+    """
+    #  reads the data member int QQuickWorkerScript::m_scriptId
+    return self.uglySide.call('ritual_get_18QQuickWorkerScript10m_scriptId')
+
+  @m_componentComplete.GET
+  def _getM_componentComplete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickWorkerScript::m_componentComplete'.
+    """
+    #  reads the data member bool QQuickWorkerScript::m_componentComplete
+    return self.uglySide.call(
+        'ritual_get_18QQuickWorkerScript19m_componentComplete',
+    )
+
+  @m_ready.GET
+  def _getM_ready(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickWorkerScript::m_ready'.
+    """
+    #  reads the data member bool QQuickWorkerScript::m_ready
+    return self.uglySide.call('ritual_get_18QQuickWorkerScript7m_ready')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -226,6 +292,72 @@ class QQuickWorkerScript(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickWorkerScript::m_source'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl QQuickWorkerScript::m_source
+    self.uglySide.call(
+        'ritual_set_18QQuickWorkerScript8m_source', self._valueOf(value),
+    )
+
+  @m_engine.SET
+  def _setM_engine(self, value: QQuickWorkerScriptEngine) -> None:
+    """
+    Writes Qt's data member 'QQuickWorkerScriptEngine *
+    QQuickWorkerScript::m_engine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickWorkerScriptEngine
+    if not isinstance(value, (QQuickWorkerScriptEngine, NoneType)):
+      raise TypeException(
+          'm_engine', value, QQuickWorkerScriptEngine, NoneType)
+    #  writes the data member QQuickWorkerScriptEngine *
+    #      QQuickWorkerScript::m_engine
+    self.uglySide.call(
+        'ritual_set_18QQuickWorkerScript8m_engine', self._addressOf(value),
+    )
+
+  @m_scriptId.SET
+  def _setM_scriptId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickWorkerScript::m_scriptId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_scriptId', value, int)
+    #  writes the data member int QQuickWorkerScript::m_scriptId
+    self.uglySide.call('ritual_set_18QQuickWorkerScript10m_scriptId', value)
+
+  @m_componentComplete.SET
+  def _setM_componentComplete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickWorkerScript::m_componentComplete'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_componentComplete', value, bool)
+    #  writes the data member bool QQuickWorkerScript::m_componentComplete
+    self.uglySide.call(
+        'ritual_set_18QQuickWorkerScript19m_componentComplete', value,
+    )
+
+  @m_ready.SET
+  def _setM_ready(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickWorkerScript::m_ready'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_ready', value, bool)
+    #  writes the data member bool QQuickWorkerScript::m_ready
+    self.uglySide.call('ritual_set_18QQuickWorkerScript7m_ready', value)
 
   @overload(QUrl)
   def setSource(self, source: QUrl) -> None:

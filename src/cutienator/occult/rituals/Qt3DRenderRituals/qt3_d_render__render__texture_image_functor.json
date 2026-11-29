@@ -19,6 +19,21 @@
     ],
     "ritual_ZN10Qt3DRender6Render19TextureImageFunctorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render19TextureImageFunctorC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render19TextureImageFunctor10m_renderer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render19TextureImageFunctor10m_renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render19TextureImageFunctor21m_textureImageManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render19TextureImageFunctor21m_textureImageManager": [
+      "nothing", "address", "address"
     ]
   }
 }

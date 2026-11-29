@@ -13,6 +13,12 @@
     ],
     "ritual_ZN25QQuickEllipseShapePrivate18RoundedCornerArrayD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QQuickEllipseShapePrivate18RoundedCornerArrayC1Ev": [
+      "address"
+    ],
+    "ritual_ZN25QQuickEllipseShapePrivate18RoundedCornerArrayC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

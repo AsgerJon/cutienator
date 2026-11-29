@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -36,7 +37,7 @@ class Model(QSSGSceneDesc.Node):
   -----------
 
   No function of Qt's QSSGSceneDesc::Model yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +100,18 @@ class Model(QSSGSceneDesc.Node):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Model:
+    """
+    Gives a new QSSGSceneDesc::Model made by Qt's copy constructor: a C++
+    QSSGSceneDesc::Model of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Model(self)
+
+  def __deepcopy__(self, memo: dict) -> Model:
+    """As '__copy__': C++ copies a QSSGSceneDesc::Model whole."""
+    return Model(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +127,26 @@ class Model(QSSGSceneDesc.Node):
     #  QSSGSceneDesc::Model::Model()
     self._noteCreation(Model, lambda: Rituals.call(
         'ritual_ZN13QSSGSceneDesc5ModelC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Model) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGSceneDesc::Model::Model(const
+    QSSGSceneDesc::Model &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgscenedesc-model.html#Model
+
+    Parameters
+    ----------
+
+    other : Model
+      Passed on as a value: Qt reads the C++ QSSGSceneDesc::Model, which
+      stays Python's own.
+    """
+    #  QSSGSceneDesc::Model::Model(const QSSGSceneDesc::Model &other)
+    self._noteCreation(Model, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc5ModelC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

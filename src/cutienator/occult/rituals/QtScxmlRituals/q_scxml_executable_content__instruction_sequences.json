@@ -19,6 +19,24 @@
     ],
     "ritual_ZN23QScxmlExecutableContent20InstructionSequencesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QScxmlExecutableContent20InstructionSequencesC1Ev": [
+      "address"
+    ],
+    "ritual_ZN23QScxmlExecutableContent20InstructionSequencesC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QScxmlExecutableContent20InstructionSequences13sequenceCount": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent20InstructionSequences13sequenceCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent20InstructionSequences10entryCount": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent20InstructionSequences10entryCount": [
+      "nothing", "address", "int"
     ]
   }
 }

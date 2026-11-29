@@ -1239,3 +1239,447 @@ bool ritual_take_QHttpThreadDelegate(
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+#include <QtNetwork/qhttp1configuration.h>
+#include <QtNetwork/qhttp2configuration.h>
+#include <QtNetwork/6.12.0/QtNetwork/private/qtcpkeepaliveconfiguration_p.h>
+
+//  reads the data member bool QHttpThreadDelegate::ssl
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QHttpThreadDelegate3ssl(QHttpThreadDelegate *self) {
+  return self->ssl;
+}
+
+//  writes the data member bool QHttpThreadDelegate::ssl
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate3ssl(
+    QHttpThreadDelegate *self,
+    bool value) {
+  self->ssl = value;
+}
+
+//  reads the data member QHttpNetworkRequest
+//      QHttpThreadDelegate::httpRequest
+extern "C" Q_DECL_EXPORT
+QHttpNetworkRequest *ritual_get_19QHttpThreadDelegate11httpRequest(
+    QHttpThreadDelegate *self) {
+  return &self->httpRequest;
+}
+
+//  writes the data member QHttpNetworkRequest
+//      QHttpThreadDelegate::httpRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate11httpRequest(
+    QHttpThreadDelegate *self,
+    const QHttpNetworkRequest *value) {
+  self->httpRequest = *value;
+}
+
+//  reads the data member qint64
+//      QHttpThreadDelegate::downloadBufferMaximumSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QHttpThreadDelegate25downloadBufferMaximumSize(
+    QHttpThreadDelegate *self) {
+  return self->downloadBufferMaximumSize;
+}
+
+//  writes the data member qint64
+//      QHttpThreadDelegate::downloadBufferMaximumSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate25downloadBufferMaximumSize(
+    QHttpThreadDelegate *self,
+    qint64 value) {
+  self->downloadBufferMaximumSize = value;
+}
+
+//  reads the data member qint64 QHttpThreadDelegate::readBufferMaxSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QHttpThreadDelegate17readBufferMaxSize(
+    QHttpThreadDelegate *self) {
+  return self->readBufferMaxSize;
+}
+
+//  writes the data member qint64 QHttpThreadDelegate::readBufferMaxSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate17readBufferMaxSize(
+    QHttpThreadDelegate *self,
+    qint64 value) {
+  self->readBufferMaxSize = value;
+}
+
+//  reads the data member qint64 QHttpThreadDelegate::bytesEmitted
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QHttpThreadDelegate12bytesEmitted(
+    QHttpThreadDelegate *self) {
+  return self->bytesEmitted;
+}
+
+//  writes the data member qint64 QHttpThreadDelegate::bytesEmitted
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate12bytesEmitted(
+    QHttpThreadDelegate *self,
+    qint64 value) {
+  self->bytesEmitted = value;
+}
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  reads the data member QNetworkProxy QHttpThreadDelegate::cacheProxy
+extern "C" Q_DECL_EXPORT
+QNetworkProxy *ritual_get_19QHttpThreadDelegate10cacheProxy(
+    QHttpThreadDelegate *self) {
+  return &self->cacheProxy;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  writes the data member QNetworkProxy QHttpThreadDelegate::cacheProxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate10cacheProxy(
+    QHttpThreadDelegate *self,
+    const QNetworkProxy *value) {
+  self->cacheProxy = *value;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  reads the data member QNetworkProxy QHttpThreadDelegate::transparentProxy
+extern "C" Q_DECL_EXPORT
+QNetworkProxy *ritual_get_19QHttpThreadDelegate16transparentProxy(
+    QHttpThreadDelegate *self) {
+  return &self->transparentProxy;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  writes the data member QNetworkProxy
+//      QHttpThreadDelegate::transparentProxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate16transparentProxy(
+    QHttpThreadDelegate *self,
+    const QNetworkProxy *value) {
+  self->transparentProxy = *value;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+//  reads the data member bool QHttpThreadDelegate::synchronous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QHttpThreadDelegate11synchronous(
+    QHttpThreadDelegate *self) {
+  return self->synchronous;
+}
+
+//  writes the data member bool QHttpThreadDelegate::synchronous
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate11synchronous(
+    QHttpThreadDelegate *self,
+    bool value) {
+  self->synchronous = value;
+}
+
+//  reads the data member QByteArray
+//      QHttpThreadDelegate::synchronousDownloadData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QHttpThreadDelegate23synchronousDownloadData(
+    QHttpThreadDelegate *self) {
+  return &self->synchronousDownloadData;
+}
+
+//  writes the data member QByteArray
+//      QHttpThreadDelegate::synchronousDownloadData
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate23synchronousDownloadData(
+    QHttpThreadDelegate *self,
+    const QByteArray *value) {
+  self->synchronousDownloadData = *value;
+}
+
+//  reads the data member QHttpHeaders QHttpThreadDelegate::incomingHeaders
+extern "C" Q_DECL_EXPORT
+QHttpHeaders *ritual_get_19QHttpThreadDelegate15incomingHeaders(
+    QHttpThreadDelegate *self) {
+  return &self->incomingHeaders;
+}
+
+//  writes the data member QHttpHeaders QHttpThreadDelegate::incomingHeaders
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate15incomingHeaders(
+    QHttpThreadDelegate *self,
+    const QHttpHeaders *value) {
+  self->incomingHeaders = *value;
+}
+
+//  reads the data member int QHttpThreadDelegate::incomingStatusCode
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QHttpThreadDelegate18incomingStatusCode(
+    QHttpThreadDelegate *self) {
+  return self->incomingStatusCode;
+}
+
+//  writes the data member int QHttpThreadDelegate::incomingStatusCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate18incomingStatusCode(
+    QHttpThreadDelegate *self,
+    int value) {
+  self->incomingStatusCode = value;
+}
+
+//  reads the data member QString QHttpThreadDelegate::incomingReasonPhrase
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QHttpThreadDelegate20incomingReasonPhrase(
+    QHttpThreadDelegate *self) {
+  return new QString(self->incomingReasonPhrase);
+}
+
+//  writes the data member QString QHttpThreadDelegate::incomingReasonPhrase
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate20incomingReasonPhrase(
+    QHttpThreadDelegate *self,
+    const QString *value) {
+  self->incomingReasonPhrase = *value;
+}
+
+//  reads the data member bool QHttpThreadDelegate::isPipeliningUsed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QHttpThreadDelegate16isPipeliningUsed(
+    QHttpThreadDelegate *self) {
+  return self->isPipeliningUsed;
+}
+
+//  writes the data member bool QHttpThreadDelegate::isPipeliningUsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate16isPipeliningUsed(
+    QHttpThreadDelegate *self,
+    bool value) {
+  self->isPipeliningUsed = value;
+}
+
+//  reads the data member bool QHttpThreadDelegate::isHttp2Used
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QHttpThreadDelegate11isHttp2Used(
+    QHttpThreadDelegate *self) {
+  return self->isHttp2Used;
+}
+
+//  writes the data member bool QHttpThreadDelegate::isHttp2Used
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate11isHttp2Used(
+    QHttpThreadDelegate *self,
+    bool value) {
+  self->isHttp2Used = value;
+}
+
+//  reads the data member bool QHttpThreadDelegate::isCompressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QHttpThreadDelegate12isCompressed(
+    QHttpThreadDelegate *self) {
+  return self->isCompressed;
+}
+
+//  writes the data member bool QHttpThreadDelegate::isCompressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate12isCompressed(
+    QHttpThreadDelegate *self,
+    bool value) {
+  self->isCompressed = value;
+}
+
+//  reads the data member qint64 QHttpThreadDelegate::incomingContentLength
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QHttpThreadDelegate21incomingContentLength(
+    QHttpThreadDelegate *self) {
+  return self->incomingContentLength;
+}
+
+//  writes the data member qint64 QHttpThreadDelegate::incomingContentLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate21incomingContentLength(
+    QHttpThreadDelegate *self,
+    qint64 value) {
+  self->incomingContentLength = value;
+}
+
+//  reads the data member qint64 QHttpThreadDelegate::removedContentLength
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QHttpThreadDelegate20removedContentLength(
+    QHttpThreadDelegate *self) {
+  return self->removedContentLength;
+}
+
+//  writes the data member qint64 QHttpThreadDelegate::removedContentLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate20removedContentLength(
+    QHttpThreadDelegate *self,
+    qint64 value) {
+  self->removedContentLength = value;
+}
+
+//  reads the data member QNetworkReply::NetworkError
+//      QHttpThreadDelegate::incomingErrorCode
+extern "C" Q_DECL_EXPORT
+QNetworkReply::NetworkError ritual_get_19QHttpThreadDelegate17incomingErrorCode(
+    QHttpThreadDelegate *self) {
+  return self->incomingErrorCode;
+}
+
+//  writes the data member QNetworkReply::NetworkError
+//      QHttpThreadDelegate::incomingErrorCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate17incomingErrorCode(
+    QHttpThreadDelegate *self,
+    QNetworkReply::NetworkError value) {
+  self->incomingErrorCode = value;
+}
+
+//  reads the data member QString QHttpThreadDelegate::incomingErrorDetail
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QHttpThreadDelegate19incomingErrorDetail(
+    QHttpThreadDelegate *self) {
+  return new QString(self->incomingErrorDetail);
+}
+
+//  writes the data member QString QHttpThreadDelegate::incomingErrorDetail
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate19incomingErrorDetail(
+    QHttpThreadDelegate *self,
+    const QString *value) {
+  self->incomingErrorDetail = *value;
+}
+
+//  reads the data member QHttp1Configuration
+//      QHttpThreadDelegate::http1Parameters
+extern "C" Q_DECL_EXPORT
+QHttp1Configuration *ritual_get_19QHttpThreadDelegate15http1Parameters(
+    QHttpThreadDelegate *self) {
+  return &self->http1Parameters;
+}
+
+//  writes the data member QHttp1Configuration
+//      QHttpThreadDelegate::http1Parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate15http1Parameters(
+    QHttpThreadDelegate *self,
+    const QHttp1Configuration *value) {
+  self->http1Parameters = *value;
+}
+
+//  reads the data member QHttp2Configuration
+//      QHttpThreadDelegate::http2Parameters
+extern "C" Q_DECL_EXPORT
+QHttp2Configuration *ritual_get_19QHttpThreadDelegate15http2Parameters(
+    QHttpThreadDelegate *self) {
+  return &self->http2Parameters;
+}
+
+//  writes the data member QHttp2Configuration
+//      QHttpThreadDelegate::http2Parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate15http2Parameters(
+    QHttpThreadDelegate *self,
+    const QHttp2Configuration *value) {
+  self->http2Parameters = *value;
+}
+
+//  reads the data member QTcpKeepAliveConfiguration
+//      QHttpThreadDelegate::tcpKeepAliveParameters
+extern "C" Q_DECL_EXPORT
+QTcpKeepAliveConfiguration *ritual_get_19QHttpThreadDelegate22tcpKeepAliveParameters(
+    QHttpThreadDelegate *self) {
+  return &self->tcpKeepAliveParameters;
+}
+
+//  writes the data member QTcpKeepAliveConfiguration
+//      QHttpThreadDelegate::tcpKeepAliveParameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate22tcpKeepAliveParameters(
+    QHttpThreadDelegate *self,
+    const QTcpKeepAliveConfiguration *value) {
+  self->tcpKeepAliveParameters = *value;
+}
+
+//  reads the data member QNetworkAccessCachedHttpConnection *
+//      QHttpThreadDelegate::httpConnection
+extern "C" Q_DECL_EXPORT
+QNetworkAccessCachedHttpConnection *ritual_get_19QHttpThreadDelegate14httpConnection(
+    QHttpThreadDelegate *self) {
+  return self->httpConnection;
+}
+
+//  writes the data member QNetworkAccessCachedHttpConnection *
+//      QHttpThreadDelegate::httpConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate14httpConnection(
+    QHttpThreadDelegate *self,
+    QNetworkAccessCachedHttpConnection *value) {
+  self->httpConnection = value;
+}
+
+//  reads the data member QByteArray QHttpThreadDelegate::cacheKey
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QHttpThreadDelegate8cacheKey(
+    QHttpThreadDelegate *self) {
+  return &self->cacheKey;
+}
+
+//  writes the data member QByteArray QHttpThreadDelegate::cacheKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate8cacheKey(
+    QHttpThreadDelegate *self,
+    const QByteArray *value) {
+  self->cacheKey = *value;
+}
+
+//  reads the data member QHttpNetworkReply * QHttpThreadDelegate::httpReply
+extern "C" Q_DECL_EXPORT
+QHttpNetworkReply *ritual_get_19QHttpThreadDelegate9httpReply(
+    QHttpThreadDelegate *self) {
+  return self->httpReply;
+}
+
+//  writes the data member QHttpNetworkReply * QHttpThreadDelegate::httpReply
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate9httpReply(
+    QHttpThreadDelegate *self,
+    QHttpNetworkReply *value) {
+  self->httpReply = value;
+}
+
+//  reads the data member bool QHttpThreadDelegate::notifiedFinished
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QHttpThreadDelegate16notifiedFinished(
+    QHttpThreadDelegate *self) {
+  return self->notifiedFinished;
+}
+
+//  writes the data member bool QHttpThreadDelegate::notifiedFinished
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate16notifiedFinished(
+    QHttpThreadDelegate *self,
+    bool value) {
+  self->notifiedFinished = value;
+}
+
+//  reads the data member QEventLoop *
+//      QHttpThreadDelegate::synchronousRequestLoop
+extern "C" Q_DECL_EXPORT
+QEventLoop *ritual_get_19QHttpThreadDelegate22synchronousRequestLoop(
+    QHttpThreadDelegate *self) {
+  return self->synchronousRequestLoop;
+}
+
+//  writes the data member QEventLoop *
+//      QHttpThreadDelegate::synchronousRequestLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate22synchronousRequestLoop(
+    QHttpThreadDelegate *self,
+    QEventLoop *value) {
+  self->synchronousRequestLoop = value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

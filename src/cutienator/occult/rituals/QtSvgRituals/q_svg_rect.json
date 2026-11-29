@@ -34,6 +34,12 @@
     "ritual_own_ZNK8QSvgRect4typeEv": ["int", "address"],
     "ritual_own_ZNK8QSvgRect18separateFillStrokeEPK8QPainterRK15QSvgExtraStates": [
       "bool", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_8QSvgRect6m_rect": ["address", "address"],
+    "ritual_set_8QSvgRect6m_rect": ["nothing", "address", "address"],
+    "ritual_get_8QSvgRect4m_rx": ["double", "address"],
+    "ritual_set_8QSvgRect4m_rx": ["nothing", "address", "double"],
+    "ritual_get_8QSvgRect4m_ry": ["double", "address"],
+    "ritual_set_8QSvgRect4m_ry": ["nothing", "address", "double"]
   }
 }

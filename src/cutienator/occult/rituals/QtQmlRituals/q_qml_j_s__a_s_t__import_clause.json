@@ -40,6 +40,30 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST12ImportClause18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST12ImportClause27importedDefaultBindingToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST12ImportClause27importedDefaultBindingToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST12ImportClause22importedDefaultBinding": [
+      "text", "address"
+    ],
+    "ritual_set_6QQmlJS3AST12ImportClause22importedDefaultBinding": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS3AST12ImportClause15nameSpaceImport": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST12ImportClause15nameSpaceImport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST12ImportClause12namedImports": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST12ImportClause12namedImports": [
+      "nothing", "address", "address"
     ]
   }
 }

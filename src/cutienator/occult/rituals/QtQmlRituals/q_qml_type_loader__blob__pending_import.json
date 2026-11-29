@@ -11,6 +11,57 @@
     ],
     "ritual_ZN14QQmlTypeLoader4Blob13PendingImportD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN14QQmlTypeLoader4Blob13PendingImportC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_14QQmlTypeLoader4Blob13PendingImport3uri": [
+      "text", "address"
+    ],
+    "ritual_set_14QQmlTypeLoader4Blob13PendingImport3uri": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QQmlTypeLoader4Blob13PendingImport9qualifier": [
+      "text", "address"
+    ],
+    "ritual_set_14QQmlTypeLoader4Blob13PendingImport9qualifier": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QQmlTypeLoader4Blob13PendingImport4type": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QQmlTypeLoader4Blob13PendingImport4type": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QQmlTypeLoader4Blob13PendingImport8location": [
+      "address", "address"
+    ],
+    "ritual_set_14QQmlTypeLoader4Blob13PendingImport8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlTypeLoader4Blob13PendingImport5flags": [
+      "int", "address"
+    ],
+    "ritual_set_14QQmlTypeLoader4Blob13PendingImport5flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QQmlTypeLoader4Blob13PendingImport10precedence": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_14QQmlTypeLoader4Blob13PendingImport10precedence": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_14QQmlTypeLoader4Blob13PendingImport8priority": [
+      "int", "address"
+    ],
+    "ritual_set_14QQmlTypeLoader4Blob13PendingImport8priority": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QQmlTypeLoader4Blob13PendingImport7version": [
+      "address", "address"
+    ],
+    "ritual_set_14QQmlTypeLoader4Blob13PendingImport7version": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -184,3 +184,51 @@ bool ritual_take_QMetalBuffer(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+
+//  reads the data member QMetalBufferData * QMetalBuffer::d
+extern "C" Q_DECL_EXPORT
+QMetalBufferData *ritual_get_12QMetalBuffer1d(QMetalBuffer *self) {
+  return self->d;
+}
+
+//  writes the data member QMetalBufferData * QMetalBuffer::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMetalBuffer1d(
+    QMetalBuffer *self,
+    QMetalBufferData *value) {
+  self->d = value;
+}
+
+//  reads the data member uint QMetalBuffer::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QMetalBuffer10generation(QMetalBuffer *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QMetalBuffer::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMetalBuffer10generation(QMetalBuffer *self, uint value) {
+  self->generation = value;
+}
+
+//  reads the data member int QMetalBuffer::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QMetalBuffer19lastActiveFrameSlot(QMetalBuffer *self) {
+  return self->lastActiveFrameSlot;
+}
+
+//  writes the data member int QMetalBuffer::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMetalBuffer19lastActiveFrameSlot(
+    QMetalBuffer *self,
+    int value) {
+  self->lastActiveFrameSlot = value;
+}
+
+#endif  // QT_CONFIG(metal)

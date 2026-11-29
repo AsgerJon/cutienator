@@ -156,3 +156,64 @@ QString *ritual_own_ZNK20QQuickGridLayoutItem8toStringEv(
     const QQuickGridLayoutItem *self) {
   return new QString(self->QQuickGridLayoutItem::toString());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickGridLayoutItem::QQuickGridLayoutItem(const QQuickGridLayoutItem
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickGridLayoutItem *ritual_ZN20QQuickGridLayoutItemC1ERKS_(
+    const QQuickGridLayoutItem *other) {
+  return new QQuickGridLayoutItem(*other);
+}
+
+//  reads the data member QQuickItem * QQuickGridLayoutItem::m_item
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickGridLayoutItem6m_item(
+    QQuickGridLayoutItem *self) {
+  return self->m_item;
+}
+
+//  writes the data member QQuickItem * QQuickGridLayoutItem::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickGridLayoutItem6m_item(
+    QQuickGridLayoutItem *self,
+    QQuickItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickGridLayoutItem::sizeHintCacheDirty
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickGridLayoutItem18sizeHintCacheDirty(
+    QQuickGridLayoutItem *self) {
+  return self->sizeHintCacheDirty;
+}
+
+//  writes the data member unsigned int
+//      QQuickGridLayoutItem::sizeHintCacheDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickGridLayoutItem18sizeHintCacheDirty(
+    QQuickGridLayoutItem *self,
+    unsigned int value) {
+  self->sizeHintCacheDirty = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickGridLayoutItem::useFallbackToWidthOrHeight
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_20QQuickGridLayoutItem26useFallbackToWidthOrHeight(
+    QQuickGridLayoutItem *self) {
+  return self->useFallbackToWidthOrHeight;
+}
+
+//  writes the data member unsigned int
+//      QQuickGridLayoutItem::useFallbackToWidthOrHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickGridLayoutItem26useFallbackToWidthOrHeight(
+    QQuickGridLayoutItem *self,
+    unsigned int value) {
+  self->useFallbackToWidthOrHeight = value;
+}

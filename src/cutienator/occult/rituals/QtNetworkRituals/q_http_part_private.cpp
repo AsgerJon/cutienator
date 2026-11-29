@@ -236,3 +236,84 @@ QNetworkHeadersPrivate *ritual_cast_QHttpPartPrivate_QNetworkHeadersPrivate(
 
 #endif  // QT_CONFIG(http)
 #endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (defined(Q_OS_WASM)) || (QT_CONFIG(http))
+#if QT_CONFIG(http)
+
+//  reads the data member QByteArray QHttpPartPrivate::body
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_16QHttpPartPrivate4body(QHttpPartPrivate *self) {
+  return &self->body;
+}
+
+//  writes the data member QByteArray QHttpPartPrivate::body
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttpPartPrivate4body(
+    QHttpPartPrivate *self,
+    const QByteArray *value) {
+  self->body = *value;
+}
+
+//  reads the data member QIODevice * QHttpPartPrivate::bodyDevice
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_16QHttpPartPrivate10bodyDevice(
+    QHttpPartPrivate *self) {
+  return self->bodyDevice;
+}
+
+//  writes the data member QIODevice * QHttpPartPrivate::bodyDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttpPartPrivate10bodyDevice(
+    QHttpPartPrivate *self,
+    QIODevice *value) {
+  self->bodyDevice = value;
+}
+
+//  reads the data member QByteArray QHttpPartPrivate::header
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_16QHttpPartPrivate6header(QHttpPartPrivate *self) {
+  return &self->header;
+}
+
+//  writes the data member QByteArray QHttpPartPrivate::header
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttpPartPrivate6header(
+    QHttpPartPrivate *self,
+    const QByteArray *value) {
+  self->header = *value;
+}
+
+//  reads the data member bool QHttpPartPrivate::headerCreated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QHttpPartPrivate13headerCreated(QHttpPartPrivate *self) {
+  return self->headerCreated;
+}
+
+//  writes the data member bool QHttpPartPrivate::headerCreated
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttpPartPrivate13headerCreated(
+    QHttpPartPrivate *self,
+    bool value) {
+  self->headerCreated = value;
+}
+
+//  reads the data member qint64 QHttpPartPrivate::readPointer
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_16QHttpPartPrivate11readPointer(QHttpPartPrivate *self) {
+  return self->readPointer;
+}
+
+//  writes the data member qint64 QHttpPartPrivate::readPointer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttpPartPrivate11readPointer(
+    QHttpPartPrivate *self,
+    qint64 value) {
+  self->readPointer = value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))

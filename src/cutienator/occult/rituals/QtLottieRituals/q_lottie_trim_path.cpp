@@ -395,3 +395,21 @@ void ritual_drop_QLottieTrimPath__QLottieProperty_qreal(
     QLottieProperty<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QLottieTrimPath::m_isParallel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QLottieTrimPath12m_isParallel(QLottieTrimPath *self) {
+  return self->m_isParallel;
+}
+
+//  writes the data member bool QLottieTrimPath::m_isParallel
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QLottieTrimPath12m_isParallel(
+    QLottieTrimPath *self,
+    bool value) {
+  self->m_isParallel = value;
+}

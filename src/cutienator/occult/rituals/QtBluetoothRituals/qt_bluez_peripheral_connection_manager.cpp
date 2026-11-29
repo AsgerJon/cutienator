@@ -190,3 +190,62 @@ void ritual_ZN34QtBluezPeripheralConnectionManager24remoteDeviceDisconnectedERK1
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(bluez)
+
+//  reads the data member bool
+//      QtBluezPeripheralConnectionManager::m_connected
+extern "C" Q_DECL_EXPORT
+bool ritual_get_34QtBluezPeripheralConnectionManager11m_connected(
+    QtBluezPeripheralConnectionManager *self) {
+  return self->m_connected;
+}
+
+//  writes the data member bool
+//      QtBluezPeripheralConnectionManager::m_connected
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QtBluezPeripheralConnectionManager11m_connected(
+    QtBluezPeripheralConnectionManager *self,
+    bool value) {
+  self->m_connected = value;
+}
+
+//  reads the data member QString
+//      QtBluezPeripheralConnectionManager::m_hostAdapterPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_34QtBluezPeripheralConnectionManager17m_hostAdapterPath(
+    QtBluezPeripheralConnectionManager *self) {
+  return new QString(self->m_hostAdapterPath);
+}
+
+//  writes the data member QString
+//      QtBluezPeripheralConnectionManager::m_hostAdapterPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QtBluezPeripheralConnectionManager17m_hostAdapterPath(
+    QtBluezPeripheralConnectionManager *self,
+    const QString *value) {
+  self->m_hostAdapterPath = *value;
+}
+
+//  reads the data member QBluetoothLocalDevice *
+//      QtBluezPeripheralConnectionManager::m_localDevice
+extern "C" Q_DECL_EXPORT
+QBluetoothLocalDevice *ritual_get_34QtBluezPeripheralConnectionManager13m_localDevice(
+    QtBluezPeripheralConnectionManager *self) {
+  return self->m_localDevice;
+}
+
+//  writes the data member QBluetoothLocalDevice *
+//      QtBluezPeripheralConnectionManager::m_localDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QtBluezPeripheralConnectionManager13m_localDevice(
+    QtBluezPeripheralConnectionManager *self,
+    QBluetoothLocalDevice *value) {
+  self->m_localDevice = value;
+}
+
+#endif  // QT_CONFIG(bluez)

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QQuickIconLabelPrivate
@@ -54,7 +56,9 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
   'shortcut', 'createShortcutLabel', 'syncShortcutLabel',
   'updateImplicitSize', 'layout', 'itemDestroyed', 'textChange',
   'displayChange'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QQuickMenuItemIconLabelPrivate that Python can read are attributes, 2 in
+  all: 'menuItem', 'shortcutLabel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,7 +74,7 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
   What has no ritual
   ------------------
 
-  3 of the 15 functions Qt declares: 3 leans on 'QQuickIconLabelPrivate.
+  4 of the 16 functions Qt declares: 4 leans on 'QQuickIconLabelPrivate.
 
   What to expect
   --------------
@@ -84,9 +88,9 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
     is as in C++.
   - Python never removes the C++ QQuickMenuItemIconLabelPrivate.
   - Each name of Qt's QQuickMenuItemIconLabelPrivate that has no cute
-    function yet, 'destroyShortcutLabel', 'updateOrSyncShortcutLabel',
-    'updateShortcutLabel', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'destroyShortcutLabel',
+    'updateOrSyncShortcutLabel', 'updateShortcutLabel', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,12 +115,47 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickMenuItemIconLabelPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  menuItem = Field()
+  shortcutLabel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @menuItem.GET
+  def _getMenuItem(self) -> Optional[QQuickMenuItem]:
+    """
+    Reads Qt's data member 'QQuickMenuItem *
+    QQuickMenuItemIconLabelPrivate::menuItem'.
+    """
+    #  reads the data member QQuickMenuItem *
+    #      QQuickMenuItemIconLabelPrivate::menuItem
+    address = self.uglySide.call(
+        'ritual_get_30QQuickMenuItemIconLabelPrivate8menuItem',
+    )
+    from ..QtQuickTemplates2 import QQuickMenuItem
+    return QQuickMenuItem._cuteAt(address)
+
+  @shortcutLabel.GET
+  def _getShortcutLabel(self) -> Optional[QQuickText]:
+    """
+    Reads Qt's data member 'QQuickText *
+    QQuickMenuItemIconLabelPrivate::shortcutLabel'.
+    """
+    #  reads the data member QQuickText *
+    #      QQuickMenuItemIconLabelPrivate::shortcutLabel
+    address = self.uglySide.call(
+        'ritual_get_30QQuickMenuItemIconLabelPrivate13shortcutLabel',
+    )
+    from ..QtQuick import QQuickText
+    return QQuickText._cuteAt(address)
 
   def hasShortcut(self) -> bool:
     """
@@ -155,6 +194,40 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @menuItem.SET
+  def _setMenuItem(self, value: QQuickMenuItem) -> None:
+    """
+    Writes Qt's data member 'QQuickMenuItem *
+    QQuickMenuItemIconLabelPrivate::menuItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuickTemplates2 import QQuickMenuItem
+    if not isinstance(value, (QQuickMenuItem, NoneType)):
+      raise TypeException('menuItem', value, QQuickMenuItem, NoneType)
+    #  writes the data member QQuickMenuItem *
+    #      QQuickMenuItemIconLabelPrivate::menuItem
+    self.uglySide.call(
+        'ritual_set_30QQuickMenuItemIconLabelPrivate8menuItem',
+        self._addressOf(value),
+    )
+
+  @shortcutLabel.SET
+  def _setShortcutLabel(self, value: QQuickText) -> None:
+    """
+    Writes Qt's data member 'QQuickText *
+    QQuickMenuItemIconLabelPrivate::shortcutLabel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickText
+    if not isinstance(value, (QQuickText, NoneType)):
+      raise TypeException('shortcutLabel', value, QQuickText, NoneType)
+    #  writes the data member QQuickText *
+    #      QQuickMenuItemIconLabelPrivate::shortcutLabel
+    self.uglySide.call(
+        'ritual_set_30QQuickMenuItemIconLabelPrivate13shortcutLabel',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +239,22 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQuickMenuItemIconLabelPrivate::QQuickMenuItemIconLabelPrivate()':
+    leans on 'QQuickIconLabelPrivate::unwatchChanges(QQuickItem*)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQuickMenuItemIconLabelPrivate.__init__' has no cute function "
+        "yet. Qt's "
+        "'QQuickMenuItemIconLabelPrivate::QQuickMenuItemIconLabelPrivate()':"
+        " leans on 'QQuickIconLabelPrivate::unwatchChanges(QQuickItem*)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -279,3 +279,39 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST11ExportsList18lastSourceLocati
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ExportsList::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExportSpecifier *
+//      QQmlJS::AST::ExportsList::exportSpecifier
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExportSpecifier *ritual_get_6QQmlJS3AST11ExportsList15exportSpecifier(
+    QQmlJS::AST::ExportsList *self) {
+  return self->exportSpecifier;
+}
+
+//  writes the data member ExportSpecifier *
+//      QQmlJS::AST::ExportsList::exportSpecifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST11ExportsList15exportSpecifier(
+    QQmlJS::AST::ExportsList *self,
+    QQmlJS::AST::ExportSpecifier *value) {
+  self->exportSpecifier = value;
+}
+
+//  reads the data member ExportsList * QQmlJS::AST::ExportsList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExportsList *ritual_get_6QQmlJS3AST11ExportsList4next(
+    QQmlJS::AST::ExportsList *self) {
+  return self->next;
+}
+
+//  writes the data member ExportsList * QQmlJS::AST::ExportsList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST11ExportsList4next(
+    QQmlJS::AST::ExportsList *self,
+    QQmlJS::AST::ExportsList *value) {
+  self->next = value;
+}

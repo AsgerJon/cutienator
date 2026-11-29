@@ -38,6 +38,80 @@
     ],
     "ritual_ZNK16QMenuSloppyState14timeForTimeoutEv": ["int", "address"],
     "ritual_ZNK16QMenuSloppyState9isTimerIdEi": ["bool", "address", "int"],
-    "ritual_ZNK16QMenuSloppyState7subMenuEv": ["address", "address"]
+    "ritual_ZNK16QMenuSloppyState7subMenuEv": ["address", "address"],
+    "ritual_get_16QMenuSloppyState6m_menu": ["address", "address"],
+    "ritual_set_16QMenuSloppyState6m_menu": ["nothing", "address", "address"],
+    "ritual_get_16QMenuSloppyState14m_reset_action": ["address", "address"],
+    "ritual_set_16QMenuSloppyState14m_reset_action": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QMenuSloppyState15m_origin_action": ["address", "address"],
+    "ritual_set_16QMenuSloppyState15m_origin_action": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QMenuSloppyState13m_action_rect": ["address", "address"],
+    "ritual_set_16QMenuSloppyState13m_action_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QMenuSloppyState16m_previous_point": ["address", "address"],
+    "ritual_set_16QMenuSloppyState16m_previous_point": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QMenuSloppyState8m_parent": ["address", "address"],
+    "ritual_set_16QMenuSloppyState8m_parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QMenuSloppyState25m_uni_dir_discarded_count": [
+      "short", "address"
+    ],
+    "ritual_set_16QMenuSloppyState25m_uni_dir_discarded_count": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_16QMenuSloppyState23m_uni_dir_fail_at_count": [
+      "short", "address"
+    ],
+    "ritual_set_16QMenuSloppyState23m_uni_dir_fail_at_count": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_16QMenuSloppyState9m_timeout": ["short", "address"],
+    "ritual_set_16QMenuSloppyState9m_timeout": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_16QMenuSloppyState12m_init_guard": ["bool", "address"],
+    "ritual_set_16QMenuSloppyState12m_init_guard": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QMenuSloppyState13m_first_mouse": ["bool", "address"],
+    "ritual_set_16QMenuSloppyState13m_first_mouse": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QMenuSloppyState9m_enabled": ["bool", "address"],
+    "ritual_set_16QMenuSloppyState9m_enabled": ["nothing", "address", "bool"],
+    "ritual_get_16QMenuSloppyState17m_uni_directional": ["bool", "address"],
+    "ritual_set_16QMenuSloppyState17m_uni_directional": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QMenuSloppyState22m_select_other_actions": [
+      "bool", "address"
+    ],
+    "ritual_set_16QMenuSloppyState22m_select_other_actions": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QMenuSloppyState36m_discard_state_when_entering_parent": [
+      "bool", "address"
+    ],
+    "ritual_set_16QMenuSloppyState36m_discard_state_when_entering_parent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QMenuSloppyState26m_dont_start_time_on_leave": [
+      "bool", "address"
+    ],
+    "ritual_set_16QMenuSloppyState26m_dont_start_time_on_leave": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QMenuSloppyState18m_use_reset_action": ["bool", "address"],
+    "ritual_set_16QMenuSloppyState18m_use_reset_action": [
+      "nothing", "address", "bool"
+    ]
   }
 }

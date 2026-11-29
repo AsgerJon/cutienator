@@ -148,3 +148,111 @@ void ritual_ZN13Qt3DAnimation9Animation12GLTFImporter9AnimationD1Ev(
     Qt3DAnimation::Animation::GLTFImporter::Animation *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  Qt3DAnimation::Animation::GLTFImporter::Animation::Animation(const
+//      Qt3DAnimation::Animation::GLTFImporter::Animation &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::GLTFImporter::Animation *ritual_ZN13Qt3DAnimation9Animation12GLTFImporter9AnimationC1ERKS2_(
+    const Qt3DAnimation::Animation::GLTFImporter::Animation *other) {
+  return new Qt3DAnimation::Animation::GLTFImporter::Animation(*other);
+}
+
+//  reads the data member QString
+//      Qt3DAnimation::Animation::GLTFImporter::Animation::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation9Animation12GLTFImporter9Animation4name(
+    Qt3DAnimation::Animation::GLTFImporter::Animation *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::Animation::GLTFImporter::Animation::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter9Animation4name(
+    Qt3DAnimation::Animation::GLTFImporter::Animation *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QList<Channel>
+//      Qt3DAnimation::Animation::GLTFImporter::Animation::channels
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::GLTFImporter::Channel> *ritual_get_13Qt3DAnimation9Animation12GLTFImporter9Animation8channels(
+    Qt3DAnimation::Animation::GLTFImporter::Animation *self) {
+  return &self->channels;
+}
+
+//  writes the data member QList<Channel>
+//      Qt3DAnimation::Animation::GLTFImporter::Animation::channels
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter9Animation8channels(
+    Qt3DAnimation::Animation::GLTFImporter::Animation *self,
+    const QList<Qt3DAnimation::Animation::GLTFImporter::Channel> *value) {
+  self->channels = *value;
+}
+
+//  reads the data member QList<Sampler>
+//      Qt3DAnimation::Animation::GLTFImporter::Animation::samplers
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::GLTFImporter::Sampler> *ritual_get_13Qt3DAnimation9Animation12GLTFImporter9Animation8samplers(
+    Qt3DAnimation::Animation::GLTFImporter::Animation *self) {
+  return &self->samplers;
+}
+
+//  writes the data member QList<Sampler>
+//      Qt3DAnimation::Animation::GLTFImporter::Animation::samplers
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter9Animation8samplers(
+    Qt3DAnimation::Animation::GLTFImporter::Animation *self,
+    const QList<Qt3DAnimation::Animation::GLTFImporter::Sampler> *value) {
+  self->samplers = *value;
+}
+
+//  QList<Qt3DAnimation::Animation::GLTFImporter::Animation>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::GLTFImporter::Animation> *ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__Animation() {
+  return new QList<Qt3DAnimation::Animation::GLTFImporter::Animation>();
+}
+
+//  void
+//      QList<Qt3DAnimation::Animation::GLTFImporter::Animation>::append(cons
+//      t Qt3DAnimation::Animation::GLTFImporter::Animation &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__Animation(
+    QList<Qt3DAnimation::Animation::GLTFImporter::Animation> *self,
+    const Qt3DAnimation::Animation::GLTFImporter::Animation *element) {
+  self->append(*element);
+}
+
+//  qsizetype
+//      QList<Qt3DAnimation::Animation::GLTFImporter::Animation>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DAnimation__Animation__GLTFImporter__Animation(
+    const QList<Qt3DAnimation::Animation::GLTFImporter::Animation> *self) {
+  return self->size();
+}
+
+//  const Qt3DAnimation::Animation::GLTFImporter::Animation
+//      &QList<Qt3DAnimation::Animation::GLTFImporter::Animation>::at(qsizety
+//      pe i) const
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::GLTFImporter::Animation *ritual_list_at_Qt3DAnimation__Animation__GLTFImporter__Animation(
+    const QList<Qt3DAnimation::Animation::GLTFImporter::Animation> *self,
+    long long index) {
+  return new Qt3DAnimation::Animation::GLTFImporter::Animation(self->at(index));
+}
+
+//  QList<Qt3DAnimation::Animation::GLTFImporter::Animation>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__Animation(
+    QList<Qt3DAnimation::Animation::GLTFImporter::Animation> *self) {
+  delete self;
+}

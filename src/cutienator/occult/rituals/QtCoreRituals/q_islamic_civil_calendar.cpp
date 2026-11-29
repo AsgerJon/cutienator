@@ -586,3 +586,19 @@ QCalendar::YearMonthDay *ritual_own_ZNK21QIslamicCivilCalendar15julianDayToDateE
 
 #endif  // QT_CONFIG(islamiccivilcalendar)
 #endif  // QT_CONFIG(islamiccivilcalendar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(islamiccivilcalendar)
+#if QT_CONFIG(islamiccivilcalendar)
+
+//  QIslamicCivilCalendar::QIslamicCivilCalendar()
+extern "C" Q_DECL_EXPORT
+QIslamicCivilCalendar *ritual_ZN21QIslamicCivilCalendarC1Ev() {
+  return new CuteQIslamicCivilCalendar();
+}
+
+#endif  // QT_CONFIG(islamiccivilcalendar)
+#endif  // QT_CONFIG(islamiccivilcalendar)

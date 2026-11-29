@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -41,8 +42,8 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
   can call so far, 12 names in all: 'setDocumentLocator', 'startDocument',
   'endDocument', 'startPrefixMapping', 'endPrefixMapping', 'startElement',
   'endElement', 'characters', 'ignorableWhitespace', 'processingInstruction',
-  'skippedEntity', 'errorString'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'skippedEntity', 'errorString'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -241,6 +242,21 @@ class QXmlContentHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QXmlContentHandler::QXmlContentHandler()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlcontenthandler.html#QXmlContentHandler
+    """
+    #  QXmlContentHandler::QXmlContentHandler()
+    self._noteCreation(QXmlContentHandler, lambda: Rituals.call(
+        'ritual_ZN18QXmlContentHandlerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

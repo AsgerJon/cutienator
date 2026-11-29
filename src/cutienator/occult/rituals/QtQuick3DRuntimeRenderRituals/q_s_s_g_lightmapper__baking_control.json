@@ -5,6 +5,16 @@
     "per_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QSSGLightmapper13BakingControlD1Ev": ["nothing", "address"]
+    "ritual_ZN15QSSGLightmapper13BakingControlD1Ev": ["nothing", "address"],
+    "ritual_ZN15QSSGLightmapper13BakingControlC1Ev": ["address"],
+    "ritual_ZN15QSSGLightmapper13BakingControlC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_15QSSGLightmapper13BakingControl9cancelled": [
+      "bool", "address"
+    ],
+    "ritual_set_15QSSGLightmapper13BakingControl9cancelled": [
+      "nothing", "address", "bool"
+    ]
   }
 }

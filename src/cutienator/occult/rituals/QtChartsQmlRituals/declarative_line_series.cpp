@@ -757,3 +757,26 @@ void ritual_drop_DeclarativeLineSeries__QQmlListProperty_QObject(
 }
 
 #endif  // QT_CONFIG(charts_line_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_line_chart)
+
+//  reads the data member DeclarativeAxes * DeclarativeLineSeries::m_axes
+extern "C" Q_DECL_EXPORT
+DeclarativeAxes *ritual_get_21DeclarativeLineSeries6m_axes(
+    DeclarativeLineSeries *self) {
+  return self->m_axes;
+}
+
+//  writes the data member DeclarativeAxes * DeclarativeLineSeries::m_axes
+extern "C" Q_DECL_EXPORT
+void ritual_set_21DeclarativeLineSeries6m_axes(
+    DeclarativeLineSeries *self,
+    DeclarativeAxes *value) {
+  self->m_axes = value;
+}
+
+#endif  // QT_CONFIG(charts_line_chart)

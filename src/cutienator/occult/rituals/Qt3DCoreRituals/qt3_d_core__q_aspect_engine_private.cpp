@@ -185,3 +185,108 @@ void ritual_drop_Qt3DCore_QAspectEnginePrivate__QList_Qt3DCore_QNode(
     QList<Qt3DCore::QNode *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/6.12.0/Qt3DCore/private/qaspectfactory_p.h>
+#include <Qt3DCore/qabstractaspect.h>
+
+//  reads the data member QAspectFactory
+//      Qt3DCore::QAspectEnginePrivate::m_factory
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectFactory *ritual_get_8Qt3DCore20QAspectEnginePrivate9m_factory(
+    Qt3DCore::QAspectEnginePrivate *self) {
+  return &self->m_factory;
+}
+
+//  writes the data member QAspectFactory
+//      Qt3DCore::QAspectEnginePrivate::m_factory
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QAspectEnginePrivate9m_factory(
+    Qt3DCore::QAspectEnginePrivate *self,
+    const Qt3DCore::QAspectFactory *value) {
+  self->m_factory = *value;
+}
+
+//  reads the data member QAspectManager *
+//      Qt3DCore::QAspectEnginePrivate::m_aspectManager
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectManager *ritual_get_8Qt3DCore20QAspectEnginePrivate15m_aspectManager(
+    Qt3DCore::QAspectEnginePrivate *self) {
+  return self->m_aspectManager;
+}
+
+//  writes the data member QAspectManager *
+//      Qt3DCore::QAspectEnginePrivate::m_aspectManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QAspectEnginePrivate15m_aspectManager(
+    Qt3DCore::QAspectEnginePrivate *self,
+    Qt3DCore::QAspectManager *value) {
+  self->m_aspectManager = value;
+}
+
+//  reads the data member QScene * Qt3DCore::QAspectEnginePrivate::m_scene
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QScene *ritual_get_8Qt3DCore20QAspectEnginePrivate7m_scene(
+    Qt3DCore::QAspectEnginePrivate *self) {
+  return self->m_scene;
+}
+
+//  writes the data member QScene * Qt3DCore::QAspectEnginePrivate::m_scene
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QAspectEnginePrivate7m_scene(
+    Qt3DCore::QAspectEnginePrivate *self,
+    Qt3DCore::QScene *value) {
+  self->m_scene = value;
+}
+
+//  reads the data member QList<QAbstractAspect *>
+//      Qt3DCore::QAspectEnginePrivate::m_aspects
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QAbstractAspect *> *ritual_get_8Qt3DCore20QAspectEnginePrivate9m_aspects(
+    Qt3DCore::QAspectEnginePrivate *self) {
+  return &self->m_aspects;
+}
+
+//  writes the data member QList<QAbstractAspect *>
+//      Qt3DCore::QAspectEnginePrivate::m_aspects
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QAspectEnginePrivate9m_aspects(
+    Qt3DCore::QAspectEnginePrivate *self,
+    const QList<Qt3DCore::QAbstractAspect *> *value) {
+  self->m_aspects = *value;
+}
+
+//  reads the data member bool Qt3DCore::QAspectEnginePrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore20QAspectEnginePrivate13m_initialized(
+    Qt3DCore::QAspectEnginePrivate *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool Qt3DCore::QAspectEnginePrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QAspectEnginePrivate13m_initialized(
+    Qt3DCore::QAspectEnginePrivate *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+//  reads the data member QAspectEngine::RunMode
+//      Qt3DCore::QAspectEnginePrivate::m_runMode
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectEngine::RunMode ritual_get_8Qt3DCore20QAspectEnginePrivate9m_runMode(
+    Qt3DCore::QAspectEnginePrivate *self) {
+  return self->m_runMode;
+}
+
+//  writes the data member QAspectEngine::RunMode
+//      Qt3DCore::QAspectEnginePrivate::m_runMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QAspectEnginePrivate9m_runMode(
+    Qt3DCore::QAspectEnginePrivate *self,
+    Qt3DCore::QAspectEngine::RunMode value) {
+  self->m_runMode = value;
+}

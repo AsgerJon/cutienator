@@ -17,6 +17,11 @@
     "ritual_own_ZN17QImageVideoBuffer3mapEN11QVideoFrame7MapModeE": [
       "address", "address", "int"
     ],
-    "ritual_own_ZNK17QImageVideoBuffer6formatEv": ["address", "address"]
+    "ritual_own_ZNK17QImageVideoBuffer6formatEv": ["address", "address"],
+    "ritual_ZN17QImageVideoBufferC1ERKS_": ["address", "address"],
+    "ritual_get_17QImageVideoBuffer7m_image": ["address", "address"],
+    "ritual_set_17QImageVideoBuffer7m_image": [
+      "nothing", "address", "address"
+    ]
   }
 }

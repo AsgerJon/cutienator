@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QSSGBindShader(QSSGCommand):
 
   Every function of Qt's QSSGBindShader that has a ritual and that Python can
   call so far, 1 name in all: 'addDebug'. It can be made from Python, in 3
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QSSGBindShader that Python
+  can read are attributes, 1 in all: 'm_shaderPathKey'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,6 +102,12 @@ class QSSGBindShader(QSSGCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGBindShader, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_shaderPathKey = Field()
 
   #  Virtual Variables
 
@@ -105,9 +115,38 @@ class QSSGBindShader(QSSGCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_shaderPathKey.GET
+  def _getM_shaderPathKey(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGBindShader::m_shaderPathKey' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGBindShader. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QByteArray QSSGBindShader::m_shaderPathKey
+    address = self.uglySide.call(
+        'ritual_get_14QSSGBindShader15m_shaderPathKey',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shaderPathKey.SET
+  def _setM_shaderPathKey(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGBindShader::m_shaderPathKey'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_shaderPathKey', value, QByteArray)
+    #  writes the data member QByteArray QSSGBindShader::m_shaderPathKey
+    self.uglySide.call(
+        'ritual_set_14QSSGBindShader15m_shaderPathKey', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,6 +155,18 @@ class QSSGBindShader(QSSGCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGBindShader:
+    """
+    Gives a new QSSGBindShader made by Qt's copy constructor: a C++
+    QSSGBindShader of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGBindShader(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGBindShader:
+    """As '__copy__': C++ copies a QSSGBindShader whole."""
+    return QSSGBindShader(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1016,3 +1016,197 @@ QAudioDevice *ritual_own_ZNK30QSoundEffectPrivateSynchronous11audioDeviceEv(
   return new QAudioDevice(
       self->QSoundEffectPrivateSynchronous::audioDevice());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtMultimedia/qaudiobuffer.h>
+
+//  reads the data member QSoundEffect *
+//      QSoundEffectPrivateSynchronous::q_ptr
+extern "C" Q_DECL_EXPORT
+QSoundEffect *ritual_get_30QSoundEffectPrivateSynchronous5q_ptr(
+    QSoundEffectPrivateSynchronous *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QSoundEffect *
+//      QSoundEffectPrivateSynchronous::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSoundEffectPrivateSynchronous5q_ptr(
+    QSoundEffectPrivateSynchronous *self,
+    QSoundEffect *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QAudioDevice
+//      QSoundEffectPrivateSynchronous::m_audioDevice
+extern "C" Q_DECL_EXPORT
+QAudioDevice *ritual_get_30QSoundEffectPrivateSynchronous13m_audioDevice(
+    QSoundEffectPrivateSynchronous *self) {
+  return &self->m_audioDevice;
+}
+
+//  writes the data member QAudioDevice
+//      QSoundEffectPrivateSynchronous::m_audioDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSoundEffectPrivateSynchronous13m_audioDevice(
+    QSoundEffectPrivateSynchronous *self,
+    const QAudioDevice *value) {
+  self->m_audioDevice = *value;
+}
+
+//  reads the data member int QSoundEffectPrivateSynchronous::m_loopCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QSoundEffectPrivateSynchronous11m_loopCount(
+    QSoundEffectPrivateSynchronous *self) {
+  return self->m_loopCount;
+}
+
+//  writes the data member int QSoundEffectPrivateSynchronous::m_loopCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSoundEffectPrivateSynchronous11m_loopCount(
+    QSoundEffectPrivateSynchronous *self,
+    int value) {
+  self->m_loopCount = value;
+}
+
+//  reads the data member int QSoundEffectPrivateSynchronous::m_runningCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QSoundEffectPrivateSynchronous14m_runningCount(
+    QSoundEffectPrivateSynchronous *self) {
+  return self->m_runningCount;
+}
+
+//  writes the data member int QSoundEffectPrivateSynchronous::m_runningCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSoundEffectPrivateSynchronous14m_runningCount(
+    QSoundEffectPrivateSynchronous *self,
+    int value) {
+  self->m_runningCount = value;
+}
+
+//  reads the data member bool QSoundEffectPrivateSynchronous::m_playing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QSoundEffectPrivateSynchronous9m_playing(
+    QSoundEffectPrivateSynchronous *self) {
+  return self->m_playing;
+}
+
+//  writes the data member bool QSoundEffectPrivateSynchronous::m_playing
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSoundEffectPrivateSynchronous9m_playing(
+    QSoundEffectPrivateSynchronous *self,
+    bool value) {
+  self->m_playing = value;
+}
+
+//  reads the data member QAudioBuffer
+//      QSoundEffectPrivateSynchronous::m_audioBuffer
+extern "C" Q_DECL_EXPORT
+QAudioBuffer *ritual_get_30QSoundEffectPrivateSynchronous13m_audioBuffer(
+    QSoundEffectPrivateSynchronous *self) {
+  return &self->m_audioBuffer;
+}
+
+//  writes the data member QAudioBuffer
+//      QSoundEffectPrivateSynchronous::m_audioBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSoundEffectPrivateSynchronous13m_audioBuffer(
+    QSoundEffectPrivateSynchronous *self,
+    const QAudioBuffer *value) {
+  self->m_audioBuffer = *value;
+}
+
+//  reads the data member bool QSoundEffectPrivateSynchronous::m_muted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QSoundEffectPrivateSynchronous7m_muted(
+    QSoundEffectPrivateSynchronous *self) {
+  return self->m_muted;
+}
+
+//  writes the data member bool QSoundEffectPrivateSynchronous::m_muted
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSoundEffectPrivateSynchronous7m_muted(
+    QSoundEffectPrivateSynchronous *self,
+    bool value) {
+  self->m_muted = value;
+}
+
+//  reads the data member float QSoundEffectPrivateSynchronous::m_volume
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QSoundEffectPrivateSynchronous8m_volume(
+    QSoundEffectPrivateSynchronous *self) {
+  return self->m_volume;
+}
+
+//  writes the data member float QSoundEffectPrivateSynchronous::m_volume
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSoundEffectPrivateSynchronous8m_volume(
+    QSoundEffectPrivateSynchronous *self,
+    float value) {
+  self->m_volume = value;
+}
+
+//  reads the data member qint64 QSoundEffectPrivateSynchronous::m_offset
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_30QSoundEffectPrivateSynchronous8m_offset(
+    QSoundEffectPrivateSynchronous *self) {
+  return self->m_offset;
+}
+
+//  writes the data member qint64 QSoundEffectPrivateSynchronous::m_offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSoundEffectPrivateSynchronous8m_offset(
+    QSoundEffectPrivateSynchronous *self,
+    qint64 value) {
+  self->m_offset = value;
+}
+
+//  reads the data member QUrl QSoundEffectPrivateSynchronous::m_url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_30QSoundEffectPrivateSynchronous5m_url(
+    QSoundEffectPrivateSynchronous *self) {
+  return &self->m_url;
+}
+
+//  writes the data member QUrl QSoundEffectPrivateSynchronous::m_url
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSoundEffectPrivateSynchronous5m_url(
+    QSoundEffectPrivateSynchronous *self,
+    const QUrl *value) {
+  self->m_url = *value;
+}
+
+//  reads the data member QSoundEffect::Status
+//      QSoundEffectPrivateSynchronous::m_status
+extern "C" Q_DECL_EXPORT
+QSoundEffect::Status ritual_get_30QSoundEffectPrivateSynchronous8m_status(
+    QSoundEffectPrivateSynchronous *self) {
+  return self->m_status;
+}
+
+//  writes the data member QSoundEffect::Status
+//      QSoundEffectPrivateSynchronous::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSoundEffectPrivateSynchronous8m_status(
+    QSoundEffectPrivateSynchronous *self,
+    QSoundEffect::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member bool QSoundEffectPrivateSynchronous::m_sampleReady
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QSoundEffectPrivateSynchronous13m_sampleReady(
+    QSoundEffectPrivateSynchronous *self) {
+  return self->m_sampleReady;
+}
+
+//  writes the data member bool QSoundEffectPrivateSynchronous::m_sampleReady
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSoundEffectPrivateSynchronous13m_sampleReady(
+    QSoundEffectPrivateSynchronous *self,
+    bool value) {
+  self->m_sampleReady = value;
+}

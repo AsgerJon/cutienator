@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QSkeletonMappingForeignD1Ev(QSkeletonMappingForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSkeletonMappingForeign::QSkeletonMappingForeign()
+extern "C" Q_DECL_EXPORT
+QSkeletonMappingForeign *ritual_ZN23QSkeletonMappingForeignC1Ev() {
+  return new QSkeletonMappingForeign();
+}
+
+//  QSkeletonMappingForeign::QSkeletonMappingForeign(const
+//      QSkeletonMappingForeign &other)
+extern "C" Q_DECL_EXPORT
+QSkeletonMappingForeign *ritual_ZN23QSkeletonMappingForeignC1ERKS_(
+    const QSkeletonMappingForeign *other) {
+  return new QSkeletonMappingForeign(*other);
+}

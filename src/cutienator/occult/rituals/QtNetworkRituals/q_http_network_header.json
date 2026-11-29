@@ -25,6 +25,7 @@
     "ritual_ZN18QHttpNetworkHeader14setHeaderFieldERK10QByteArrayS2_": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_take_QHttpNetworkHeader": ["bool", "address", "chars", "address"]
+    "ritual_take_QHttpNetworkHeader": ["bool", "address", "chars", "address"],
+    "ritual_ZN18QHttpNetworkHeaderC1Ev": ["address"]
   }
 }

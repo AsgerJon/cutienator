@@ -839,3 +839,319 @@ void ritual_ZN18QTextStreamPrivate16flushWriteBufferEv(
     QTextStreamPrivate *self) {
   self->flushWriteBuffer();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qlocale.h>
+
+//  reads the data member QIODevice * QTextStreamPrivate::device
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_18QTextStreamPrivate6device(QTextStreamPrivate *self) {
+  return self->device;
+}
+
+//  writes the data member QIODevice * QTextStreamPrivate::device
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate6device(
+    QTextStreamPrivate *self,
+    QIODevice *value) {
+  self->device = value;
+}
+
+#if !defined(QT_NO_QOBJECT)
+//  reads the data member QMetaObject::Connection
+//      QTextStreamPrivate::aboutToCloseConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_18QTextStreamPrivate22aboutToCloseConnection(
+    QTextStreamPrivate *self) {
+  return &self->aboutToCloseConnection;
+}
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+//  writes the data member QMetaObject::Connection
+//      QTextStreamPrivate::aboutToCloseConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate22aboutToCloseConnection(
+    QTextStreamPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->aboutToCloseConnection = *value;
+}
+#endif  // !defined(QT_NO_QOBJECT)
+
+//  reads the data member QString * QTextStreamPrivate::string
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QTextStreamPrivate6string(QTextStreamPrivate *self) {
+  return self->string;
+}
+
+//  writes the data member QString * QTextStreamPrivate::string
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate6string(
+    QTextStreamPrivate *self,
+    QString *value) {
+  self->string = value;
+}
+
+//  reads the data member qsizetype QTextStreamPrivate::stringOffset
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_18QTextStreamPrivate12stringOffset(
+    QTextStreamPrivate *self) {
+  return self->stringOffset;
+}
+
+//  writes the data member qsizetype QTextStreamPrivate::stringOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate12stringOffset(
+    QTextStreamPrivate *self,
+    qsizetype value) {
+  self->stringOffset = value;
+}
+
+//  reads the data member QIODevice::OpenMode
+//      QTextStreamPrivate::stringOpenMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextStreamPrivate14stringOpenMode(
+    QTextStreamPrivate *self) {
+  return static_cast<int>(self->stringOpenMode.toInt());
+}
+
+//  writes the data member QIODevice::OpenMode
+//      QTextStreamPrivate::stringOpenMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate14stringOpenMode(
+    QTextStreamPrivate *self,
+    int value) {
+  self->stringOpenMode = QFlags<QIODeviceBase::OpenModeFlag>::fromInt(value);
+}
+
+//  reads the data member QStringConverter::Encoding
+//      QTextStreamPrivate::encoding
+extern "C" Q_DECL_EXPORT
+QStringConverter::Encoding ritual_get_18QTextStreamPrivate8encoding(
+    QTextStreamPrivate *self) {
+  return self->encoding;
+}
+
+//  writes the data member QStringConverter::Encoding
+//      QTextStreamPrivate::encoding
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate8encoding(
+    QTextStreamPrivate *self,
+    QStringConverter::Encoding value) {
+  self->encoding = value;
+}
+
+//  reads the data member QString QTextStreamPrivate::writeBuffer
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QTextStreamPrivate11writeBuffer(
+    QTextStreamPrivate *self) {
+  return new QString(self->writeBuffer);
+}
+
+//  writes the data member QString QTextStreamPrivate::writeBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate11writeBuffer(
+    QTextStreamPrivate *self,
+    const QString *value) {
+  self->writeBuffer = *value;
+}
+
+//  reads the data member QString QTextStreamPrivate::readBuffer
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QTextStreamPrivate10readBuffer(
+    QTextStreamPrivate *self) {
+  return new QString(self->readBuffer);
+}
+
+//  writes the data member QString QTextStreamPrivate::readBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate10readBuffer(
+    QTextStreamPrivate *self,
+    const QString *value) {
+  self->readBuffer = *value;
+}
+
+//  reads the data member qsizetype QTextStreamPrivate::readBufferOffset
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_18QTextStreamPrivate16readBufferOffset(
+    QTextStreamPrivate *self) {
+  return self->readBufferOffset;
+}
+
+//  writes the data member qsizetype QTextStreamPrivate::readBufferOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate16readBufferOffset(
+    QTextStreamPrivate *self,
+    qsizetype value) {
+  self->readBufferOffset = value;
+}
+
+//  reads the data member qsizetype
+//      QTextStreamPrivate::readConverterSavedStateOffset
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_18QTextStreamPrivate29readConverterSavedStateOffset(
+    QTextStreamPrivate *self) {
+  return self->readConverterSavedStateOffset;
+}
+
+//  writes the data member qsizetype
+//      QTextStreamPrivate::readConverterSavedStateOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate29readConverterSavedStateOffset(
+    QTextStreamPrivate *self,
+    qsizetype value) {
+  self->readConverterSavedStateOffset = value;
+}
+
+//  reads the data member qint64 QTextStreamPrivate::readBufferStartDevicePos
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_18QTextStreamPrivate24readBufferStartDevicePos(
+    QTextStreamPrivate *self) {
+  return self->readBufferStartDevicePos;
+}
+
+//  writes the data member qint64
+//      QTextStreamPrivate::readBufferStartDevicePos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate24readBufferStartDevicePos(
+    QTextStreamPrivate *self,
+    qint64 value) {
+  self->readBufferStartDevicePos = value;
+}
+
+//  reads the data member Params QTextStreamPrivate::params
+extern "C" Q_DECL_EXPORT
+QTextStreamPrivate::Params *ritual_get_18QTextStreamPrivate6params(
+    QTextStreamPrivate *self) {
+  return &self->params;
+}
+
+//  writes the data member Params QTextStreamPrivate::params
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate6params(
+    QTextStreamPrivate *self,
+    const QTextStreamPrivate::Params *value) {
+  self->params = *value;
+}
+
+//  reads the data member QTextStream::Status QTextStreamPrivate::status
+extern "C" Q_DECL_EXPORT
+QTextStream::Status ritual_get_18QTextStreamPrivate6status(
+    QTextStreamPrivate *self) {
+  return self->status;
+}
+
+//  writes the data member QTextStream::Status QTextStreamPrivate::status
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate6status(
+    QTextStreamPrivate *self,
+    QTextStream::Status value) {
+  self->status = value;
+}
+
+//  reads the data member QLocale QTextStreamPrivate::locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_18QTextStreamPrivate6locale(QTextStreamPrivate *self) {
+  return &self->locale;
+}
+
+//  writes the data member QLocale QTextStreamPrivate::locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate6locale(
+    QTextStreamPrivate *self,
+    const QLocale *value) {
+  self->locale = *value;
+}
+
+//  reads the data member QTextStream * QTextStreamPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QTextStream *ritual_get_18QTextStreamPrivate5q_ptr(
+    QTextStreamPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QTextStream * QTextStreamPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate5q_ptr(
+    QTextStreamPrivate *self,
+    QTextStream *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member qsizetype QTextStreamPrivate::lastTokenSize
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_18QTextStreamPrivate13lastTokenSize(
+    QTextStreamPrivate *self) {
+  return self->lastTokenSize;
+}
+
+//  writes the data member qsizetype QTextStreamPrivate::lastTokenSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate13lastTokenSize(
+    QTextStreamPrivate *self,
+    qsizetype value) {
+  self->lastTokenSize = value;
+}
+
+//  reads the data member bool QTextStreamPrivate::deleteDevice
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QTextStreamPrivate12deleteDevice(
+    QTextStreamPrivate *self) {
+  return self->deleteDevice;
+}
+
+//  writes the data member bool QTextStreamPrivate::deleteDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate12deleteDevice(
+    QTextStreamPrivate *self,
+    bool value) {
+  self->deleteDevice = value;
+}
+
+//  reads the data member bool QTextStreamPrivate::autoDetectUnicode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QTextStreamPrivate17autoDetectUnicode(
+    QTextStreamPrivate *self) {
+  return self->autoDetectUnicode;
+}
+
+//  writes the data member bool QTextStreamPrivate::autoDetectUnicode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate17autoDetectUnicode(
+    QTextStreamPrivate *self,
+    bool value) {
+  self->autoDetectUnicode = value;
+}
+
+//  reads the data member bool QTextStreamPrivate::hasWrittenData
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QTextStreamPrivate14hasWrittenData(
+    QTextStreamPrivate *self) {
+  return self->hasWrittenData;
+}
+
+//  writes the data member bool QTextStreamPrivate::hasWrittenData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate14hasWrittenData(
+    QTextStreamPrivate *self,
+    bool value) {
+  self->hasWrittenData = value;
+}
+
+//  reads the data member bool QTextStreamPrivate::generateBOM
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QTextStreamPrivate11generateBOM(QTextStreamPrivate *self) {
+  return self->generateBOM;
+}
+
+//  writes the data member bool QTextStreamPrivate::generateBOM
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate11generateBOM(
+    QTextStreamPrivate *self,
+    bool value) {
+  self->generateBOM = value;
+}

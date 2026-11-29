@@ -12,6 +12,9 @@ from typing import TYPE_CHECKING
 from ..cute import CuteMixin, MetaCute
 from . import QStringList
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
 
 class QFactoryInterface(CuteMixin, metaclass=MetaCute):
   """
@@ -31,6 +34,13 @@ class QFactoryInterface(CuteMixin, metaclass=MetaCute):
   - Qt's 'QFactoryInterface::~QFactoryInterface()': the destructor: Python
     never removes a C++ QFactoryInterface.
 
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -42,6 +52,9 @@ class QFactoryInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QFactoryInterface.
+  - Each name of Qt's QFactoryInterface that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +124,19 @@ class QFactoryInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QFactoryInterface::QFactoryInterface()': the class is abstract, so
+    C++ cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QFactoryInterface.__init__' has no cute function yet. Qt's "
+        "'QFactoryInterface::QFactoryInterface()': the class is abstract, "
+        "so C++ cannot make one, and the C++ class of ours does not fill in "
+        "every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

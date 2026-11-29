@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QSvgFeGaussianBlur(QSvgFeFilterPrimitive):
   Every function of Qt's QSvgFeGaussianBlur that has a ritual and that Python
   can call so far, 5 names in all: 'type', 'apply', 'stdDeviationX',
   'stdDeviationY', 'edgeMode'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QSvgFeGaussianBlur that Python can
+  read are attributes, 3 in all: 'm_stdDeviationX', 'm_stdDeviationY',
+  'm_edgemode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +117,51 @@ class QSvgFeGaussianBlur(QSvgFeFilterPrimitive):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgFeGaussianBlur, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_stdDeviationX = Field()
+  m_stdDeviationY = Field()
+  m_edgemode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_stdDeviationX.GET
+  def _getM_stdDeviationX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgFeGaussianBlur::m_stdDeviationX'.
+    """
+    #  reads the data member qreal QSvgFeGaussianBlur::m_stdDeviationX
+    return self.uglySide.call(
+        'ritual_get_18QSvgFeGaussianBlur15m_stdDeviationX',
+    )
+
+  @m_stdDeviationY.GET
+  def _getM_stdDeviationY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgFeGaussianBlur::m_stdDeviationY'.
+    """
+    #  reads the data member qreal QSvgFeGaussianBlur::m_stdDeviationY
+    return self.uglySide.call(
+        'ritual_get_18QSvgFeGaussianBlur15m_stdDeviationY',
+    )
+
+  @m_edgemode.GET
+  def _getM_edgemode(self) -> EdgeMode:
+    """
+    Reads Qt's data member 'QSvgFeGaussianBlur::EdgeMode
+    QSvgFeGaussianBlur::m_edgemode'.
+    """
+    #  reads the data member EdgeMode QSvgFeGaussianBlur::m_edgemode
+    return QSvgFeGaussianBlur.EdgeMode(self.uglySide.call(
+        'ritual_get_18QSvgFeGaussianBlur10m_edgemode',
+    ))
 
   def type(self) -> QSvgNode.Type:
     """
@@ -256,6 +299,46 @@ class QSvgFeGaussianBlur(QSvgFeFilterPrimitive):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_stdDeviationX.SET
+  def _setM_stdDeviationX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgFeGaussianBlur::m_stdDeviationX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_stdDeviationX', value, int, float)
+    #  writes the data member qreal QSvgFeGaussianBlur::m_stdDeviationX
+    self.uglySide.call(
+        'ritual_set_18QSvgFeGaussianBlur15m_stdDeviationX', value,
+    )
+
+  @m_stdDeviationY.SET
+  def _setM_stdDeviationY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgFeGaussianBlur::m_stdDeviationY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_stdDeviationY', value, int, float)
+    #  writes the data member qreal QSvgFeGaussianBlur::m_stdDeviationY
+    self.uglySide.call(
+        'ritual_set_18QSvgFeGaussianBlur15m_stdDeviationY', value,
+    )
+
+  @m_edgemode.SET
+  def _setM_edgemode(self, value: EdgeMode) -> None:
+    """
+    Writes Qt's data member 'QSvgFeGaussianBlur::EdgeMode
+    QSvgFeGaussianBlur::m_edgemode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgFeGaussianBlur.EdgeMode):
+      raise TypeException('m_edgemode', value, QSvgFeGaussianBlur.EdgeMode)
+    #  writes the data member EdgeMode QSvgFeGaussianBlur::m_edgemode
+    self.uglySide.call(
+        'ritual_set_18QSvgFeGaussianBlur10m_edgemode', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

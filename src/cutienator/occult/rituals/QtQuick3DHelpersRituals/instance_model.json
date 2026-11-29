@@ -36,6 +36,20 @@
     ],
     "ritual_own_ZNK13InstanceModel8rowCountERK11QModelIndex": [
       "int", "address", "address"
+    ],
+    "ritual_get_13InstanceModel12m_instancing": ["address", "address"],
+    "ritual_set_13InstanceModel12m_instancing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13InstanceModel14m_instanceData": ["address", "address"],
+    "ritual_set_13InstanceModel14m_instanceData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13InstanceModel7m_count": ["int", "address"],
+    "ritual_set_13InstanceModel7m_count": ["nothing", "address", "int"],
+    "ritual_get_13InstanceModel17m_tableConnection": ["address", "address"],
+    "ritual_set_13InstanceModel17m_tableConnection": [
+      "nothing", "address", "address"
     ]
   }
 }

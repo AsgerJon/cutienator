@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN10Qt3DRender6Render21GeometryFunctorResultD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render21GeometryFunctorResultC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render21GeometryFunctorResultC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render21GeometryFunctorResult8geometry": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render21GeometryFunctorResult8geometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render21GeometryFunctorResult6status": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render21GeometryFunctorResult6status": [
+      "nothing", "address", "int"
     ]
   }
 }

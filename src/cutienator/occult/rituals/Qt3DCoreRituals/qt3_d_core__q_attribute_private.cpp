@@ -103,3 +103,163 @@ void ritual_own_ZN8Qt3DCore17QAttributePrivate6updateEv(
     Qt3DCore::QAttributePrivate *self) {
   self->Qt3DCore::QAttributePrivate::update();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QBuffer * Qt3DCore::QAttributePrivate::m_buffer
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBuffer *ritual_get_8Qt3DCore17QAttributePrivate8m_buffer(
+    Qt3DCore::QAttributePrivate *self) {
+  return self->m_buffer;
+}
+
+//  writes the data member QBuffer * Qt3DCore::QAttributePrivate::m_buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QAttributePrivate8m_buffer(
+    Qt3DCore::QAttributePrivate *self,
+    Qt3DCore::QBuffer *value) {
+  self->m_buffer = value;
+}
+
+//  reads the data member QString Qt3DCore::QAttributePrivate::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8Qt3DCore17QAttributePrivate6m_name(
+    Qt3DCore::QAttributePrivate *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString Qt3DCore::QAttributePrivate::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QAttributePrivate6m_name(
+    Qt3DCore::QAttributePrivate *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QAttribute::VertexBaseType
+//      Qt3DCore::QAttributePrivate::m_vertexBaseType
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute::VertexBaseType ritual_get_8Qt3DCore17QAttributePrivate16m_vertexBaseType(
+    Qt3DCore::QAttributePrivate *self) {
+  return self->m_vertexBaseType;
+}
+
+//  writes the data member QAttribute::VertexBaseType
+//      Qt3DCore::QAttributePrivate::m_vertexBaseType
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QAttributePrivate16m_vertexBaseType(
+    Qt3DCore::QAttributePrivate *self,
+    Qt3DCore::QAttribute::VertexBaseType value) {
+  self->m_vertexBaseType = value;
+}
+
+//  reads the data member uint Qt3DCore::QAttributePrivate::m_vertexSize
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8Qt3DCore17QAttributePrivate12m_vertexSize(
+    Qt3DCore::QAttributePrivate *self) {
+  return self->m_vertexSize;
+}
+
+//  writes the data member uint Qt3DCore::QAttributePrivate::m_vertexSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QAttributePrivate12m_vertexSize(
+    Qt3DCore::QAttributePrivate *self,
+    uint value) {
+  self->m_vertexSize = value;
+}
+
+//  reads the data member uint Qt3DCore::QAttributePrivate::m_count
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8Qt3DCore17QAttributePrivate7m_count(
+    Qt3DCore::QAttributePrivate *self) {
+  return self->m_count;
+}
+
+//  writes the data member uint Qt3DCore::QAttributePrivate::m_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QAttributePrivate7m_count(
+    Qt3DCore::QAttributePrivate *self,
+    uint value) {
+  self->m_count = value;
+}
+
+//  reads the data member uint Qt3DCore::QAttributePrivate::m_byteStride
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8Qt3DCore17QAttributePrivate12m_byteStride(
+    Qt3DCore::QAttributePrivate *self) {
+  return self->m_byteStride;
+}
+
+//  writes the data member uint Qt3DCore::QAttributePrivate::m_byteStride
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QAttributePrivate12m_byteStride(
+    Qt3DCore::QAttributePrivate *self,
+    uint value) {
+  self->m_byteStride = value;
+}
+
+//  reads the data member uint Qt3DCore::QAttributePrivate::m_byteOffset
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8Qt3DCore17QAttributePrivate12m_byteOffset(
+    Qt3DCore::QAttributePrivate *self) {
+  return self->m_byteOffset;
+}
+
+//  writes the data member uint Qt3DCore::QAttributePrivate::m_byteOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QAttributePrivate12m_byteOffset(
+    Qt3DCore::QAttributePrivate *self,
+    uint value) {
+  self->m_byteOffset = value;
+}
+
+//  reads the data member uint Qt3DCore::QAttributePrivate::m_divisor
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8Qt3DCore17QAttributePrivate9m_divisor(
+    Qt3DCore::QAttributePrivate *self) {
+  return self->m_divisor;
+}
+
+//  writes the data member uint Qt3DCore::QAttributePrivate::m_divisor
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QAttributePrivate9m_divisor(
+    Qt3DCore::QAttributePrivate *self,
+    uint value) {
+  self->m_divisor = value;
+}
+
+//  reads the data member QAttribute::AttributeType
+//      Qt3DCore::QAttributePrivate::m_attributeType
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute::AttributeType ritual_get_8Qt3DCore17QAttributePrivate15m_attributeType(
+    Qt3DCore::QAttributePrivate *self) {
+  return self->m_attributeType;
+}
+
+//  writes the data member QAttribute::AttributeType
+//      Qt3DCore::QAttributePrivate::m_attributeType
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QAttributePrivate15m_attributeType(
+    Qt3DCore::QAttributePrivate *self,
+    Qt3DCore::QAttribute::AttributeType value) {
+  self->m_attributeType = value;
+}
+
+//  reads the data member bool Qt3DCore::QAttributePrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore17QAttributePrivate7m_dirty(
+    Qt3DCore::QAttributePrivate *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool Qt3DCore::QAttributePrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QAttributePrivate7m_dirty(
+    Qt3DCore::QAttributePrivate *self,
+    bool value) {
+  self->m_dirty = value;
+}

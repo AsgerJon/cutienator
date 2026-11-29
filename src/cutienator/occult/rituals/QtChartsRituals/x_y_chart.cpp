@@ -1404,3 +1404,87 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_XYChart__QList_bool(QList<bool> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qcolor.h>
+
+//  reads the data member QXYSeries * XYChart::m_series
+extern "C" Q_DECL_EXPORT
+QXYSeries *ritual_get_7XYChart8m_series(XYChart *self) {
+  return self->m_series;
+}
+
+//  writes the data member QXYSeries * XYChart::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_7XYChart8m_series(XYChart *self, QXYSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member QList<QPointF> XYChart::m_points
+extern "C" Q_DECL_EXPORT
+QList<QPointF> *ritual_get_7XYChart8m_points(XYChart *self) {
+  return &self->m_points;
+}
+
+//  writes the data member QList<QPointF> XYChart::m_points
+extern "C" Q_DECL_EXPORT
+void ritual_set_7XYChart8m_points(
+    XYChart *self,
+    const QList<QPointF> *value) {
+  self->m_points = *value;
+}
+
+//  reads the data member QList<int> XYChart::m_selectedPoints
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_7XYChart16m_selectedPoints(XYChart *self) {
+  return &self->m_selectedPoints;
+}
+
+//  writes the data member QList<int> XYChart::m_selectedPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_7XYChart16m_selectedPoints(
+    XYChart *self,
+    const QList<int> *value) {
+  self->m_selectedPoints = *value;
+}
+
+//  reads the data member QColor XYChart::m_selectedColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_7XYChart15m_selectedColor(XYChart *self) {
+  return &self->m_selectedColor;
+}
+
+//  writes the data member QColor XYChart::m_selectedColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_7XYChart15m_selectedColor(
+    XYChart *self,
+    const QColor *value) {
+  self->m_selectedColor = *value;
+}
+
+//  reads the data member XYAnimation * XYChart::m_animation
+extern "C" Q_DECL_EXPORT
+XYAnimation *ritual_get_7XYChart11m_animation(XYChart *self) {
+  return self->m_animation;
+}
+
+//  writes the data member XYAnimation * XYChart::m_animation
+extern "C" Q_DECL_EXPORT
+void ritual_set_7XYChart11m_animation(XYChart *self, XYAnimation *value) {
+  self->m_animation = value;
+}
+
+//  reads the data member bool XYChart::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_7XYChart7m_dirty(XYChart *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool XYChart::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_7XYChart7m_dirty(XYChart *self, bool value) {
+  self->m_dirty = value;
+}

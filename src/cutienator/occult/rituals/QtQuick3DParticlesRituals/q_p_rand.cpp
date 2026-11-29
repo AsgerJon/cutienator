@@ -46,3 +46,85 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QPRandD1Ev(QPRand *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QPRand::QPRand()
+extern "C" Q_DECL_EXPORT
+QPRand *ritual_ZN6QPRandC1Ev() {
+  return new QPRand();
+}
+
+//  QPRand::QPRand(const QPRand &other)
+extern "C" Q_DECL_EXPORT
+QPRand *ritual_ZN6QPRandC1ERKS_(const QPRand *other) {
+  return new QPRand(*other);
+}
+
+//  reads the data member QRandomGenerator QPRand::m_generator
+extern "C" Q_DECL_EXPORT
+QRandomGenerator *ritual_get_6QPRand11m_generator(QPRand *self) {
+  return &self->m_generator;
+}
+
+//  writes the data member QRandomGenerator QPRand::m_generator
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QPRand11m_generator(
+    QPRand *self,
+    const QRandomGenerator *value) {
+  self->m_generator = *value;
+}
+
+//  reads the data member int QPRand::m_size
+extern "C" Q_DECL_EXPORT
+int ritual_get_6QPRand6m_size(QPRand *self) {
+  return self->m_size;
+}
+
+//  writes the data member int QPRand::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QPRand6m_size(QPRand *self, int value) {
+  self->m_size = value;
+}
+
+//  reads the data member int QPRand::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_6QPRand7m_index(QPRand *self) {
+  return self->m_index;
+}
+
+//  writes the data member int QPRand::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QPRand7m_index(QPRand *self, int value) {
+  self->m_index = value;
+}
+
+//  reads the data member bool QPRand::m_deterministic
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QPRand15m_deterministic(QPRand *self) {
+  return self->m_deterministic;
+}
+
+//  writes the data member bool QPRand::m_deterministic
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QPRand15m_deterministic(QPRand *self, bool value) {
+  self->m_deterministic = value;
+}
+
+//  reads the data member QList<float> QPRand::m_randomList
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_6QPRand12m_randomList(QPRand *self) {
+  return &self->m_randomList;
+}
+
+//  writes the data member QList<float> QPRand::m_randomList
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QPRand12m_randomList(
+    QPRand *self,
+    const QList<float> *value) {
+  self->m_randomList = *value;
+}

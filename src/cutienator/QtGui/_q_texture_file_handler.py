@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QTextureFileHandler(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QTextureFileHandler that has a ritual and that
   Python can call so far, 3 names in all: 'read', 'device', 'logName'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QTextureFileHandler that Python can read are attributes, 2 in all:
+  'm_device', 'm_logName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,12 +111,44 @@ class QTextureFileHandler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextureFileHandler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_device = Field()
+  m_logName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_device.GET
+  def _getM_device(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * QTextureFileHandler::m_device'.
+    """
+    #  reads the data member QIODevice * QTextureFileHandler::m_device
+    address = self.uglySide.call('ritual_get_19QTextureFileHandler8m_device')
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @m_logName.GET
+  def _getM_logName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QTextureFileHandler::m_logName' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTextureFileHandler. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QTextureFileHandler::m_logName
+    address = self.uglySide.call(
+        'ritual_get_19QTextureFileHandler9m_logName',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def device(self) -> Optional[QIODevice]:
     """
@@ -152,6 +188,34 @@ class QTextureFileHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_device.SET
+  def _setM_device(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * QTextureFileHandler::m_device'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('m_device', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * QTextureFileHandler::m_device
+    self.uglySide.call(
+        'ritual_set_19QTextureFileHandler8m_device', self._addressOf(value),
+    )
+
+  @m_logName.SET
+  def _setM_logName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QTextureFileHandler::m_logName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_logName', value, QByteArray)
+    #  writes the data member QByteArray QTextureFileHandler::m_logName
+    self.uglySide.call(
+        'ritual_set_19QTextureFileHandler9m_logName', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

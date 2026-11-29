@@ -341,3 +341,46 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QMetaPropertyBuilderD1Ev(QMetaPropertyBuilder *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMetaPropertyBuilder::QMetaPropertyBuilder(const QMetaPropertyBuilder
+//      &other)
+extern "C" Q_DECL_EXPORT
+QMetaPropertyBuilder *ritual_ZN20QMetaPropertyBuilderC1ERKS_(
+    const QMetaPropertyBuilder *other) {
+  return new QMetaPropertyBuilder(*other);
+}
+
+//  reads the data member const QMetaObjectBuilder *
+//      QMetaPropertyBuilder::_mobj
+extern "C" Q_DECL_EXPORT
+const QMetaObjectBuilder *ritual_get_20QMetaPropertyBuilder5_mobj(
+    QMetaPropertyBuilder *self) {
+  return self->_mobj;
+}
+
+//  writes the data member const QMetaObjectBuilder *
+//      QMetaPropertyBuilder::_mobj
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMetaPropertyBuilder5_mobj(
+    QMetaPropertyBuilder *self,
+    const QMetaObjectBuilder *value) {
+  self->_mobj = value;
+}
+
+//  reads the data member int QMetaPropertyBuilder::_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QMetaPropertyBuilder6_index(QMetaPropertyBuilder *self) {
+  return self->_index;
+}
+
+//  writes the data member int QMetaPropertyBuilder::_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMetaPropertyBuilder6_index(
+    QMetaPropertyBuilder *self,
+    int value) {
+  self->_index = value;
+}

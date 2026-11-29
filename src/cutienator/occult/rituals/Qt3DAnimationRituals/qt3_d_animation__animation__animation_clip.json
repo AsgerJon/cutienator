@@ -65,6 +65,66 @@
     ],
     "ritual_own_ZN13Qt3DAnimation9Animation13AnimationClip16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13AnimationClip8m_source": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13AnimationClip8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13AnimationClip8m_status": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13AnimationClip8m_status": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13AnimationClip10m_clipData": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13AnimationClip10m_clipData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13AnimationClip10m_dataType": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13AnimationClip10m_dataType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13AnimationClip6m_name": [
+      "text", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13AnimationClip6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13AnimationClip10m_channels": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13AnimationClip10m_channels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13AnimationClip10m_duration": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13AnimationClip10m_duration": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13AnimationClip23m_channelComponentCount": [
+      "long long", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13AnimationClip23m_channelComponentCount": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13AnimationClip20m_dependingAnimators": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13AnimationClip20m_dependingAnimators": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13AnimationClip27m_dependingBlendedAnimators": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13AnimationClip27m_dependingBlendedAnimators": [
+      "nothing", "address", "address"
     ]
   }
 }

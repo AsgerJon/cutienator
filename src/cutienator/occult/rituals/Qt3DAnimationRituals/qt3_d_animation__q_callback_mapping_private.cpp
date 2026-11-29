@@ -122,3 +122,75 @@ bool ritual_take_Qt3DAnimation_QCallbackMappingPrivate(
     void *call) {
   return static_cast<CuteQt3DAnimation_QCallbackMappingPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QString
+//      Qt3DAnimation::QCallbackMappingPrivate::m_channelName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation23QCallbackMappingPrivate13m_channelName(
+    Qt3DAnimation::QCallbackMappingPrivate *self) {
+  return new QString(self->m_channelName);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::QCallbackMappingPrivate::m_channelName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation23QCallbackMappingPrivate13m_channelName(
+    Qt3DAnimation::QCallbackMappingPrivate *self,
+    const QString *value) {
+  self->m_channelName = *value;
+}
+
+//  reads the data member int Qt3DAnimation::QCallbackMappingPrivate::m_type
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation23QCallbackMappingPrivate6m_type(
+    Qt3DAnimation::QCallbackMappingPrivate *self) {
+  return self->m_type;
+}
+
+//  writes the data member int Qt3DAnimation::QCallbackMappingPrivate::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation23QCallbackMappingPrivate6m_type(
+    Qt3DAnimation::QCallbackMappingPrivate *self,
+    int value) {
+  self->m_type = value;
+}
+
+//  reads the data member QAnimationCallback *
+//      Qt3DAnimation::QCallbackMappingPrivate::m_callback
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAnimationCallback *ritual_get_13Qt3DAnimation23QCallbackMappingPrivate10m_callback(
+    Qt3DAnimation::QCallbackMappingPrivate *self) {
+  return self->m_callback;
+}
+
+//  writes the data member QAnimationCallback *
+//      Qt3DAnimation::QCallbackMappingPrivate::m_callback
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation23QCallbackMappingPrivate10m_callback(
+    Qt3DAnimation::QCallbackMappingPrivate *self,
+    Qt3DAnimation::QAnimationCallback *value) {
+  self->m_callback = value;
+}
+
+//  reads the data member QAnimationCallback::Flags
+//      Qt3DAnimation::QCallbackMappingPrivate::m_callbackFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation23QCallbackMappingPrivate15m_callbackFlags(
+    Qt3DAnimation::QCallbackMappingPrivate *self) {
+  return static_cast<int>(self->m_callbackFlags.toInt());
+}
+
+//  writes the data member QAnimationCallback::Flags
+//      Qt3DAnimation::QCallbackMappingPrivate::m_callbackFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation23QCallbackMappingPrivate15m_callbackFlags(
+    Qt3DAnimation::QCallbackMappingPrivate *self,
+    int value) {
+  self->m_callbackFlags = QFlags<Qt3DAnimation::QAnimationCallback::Flag>::fromInt(value);
+}

@@ -14,6 +14,18 @@
     ],
     "ritual_ZNK18QVertexIndexVector4dataEv": ["address", "address"],
     "ritual_ZNK18QVertexIndexVector4sizeEv": ["int", "address"],
-    "ritual_ZN18QVertexIndexVectorD1Ev": ["nothing", "address"]
+    "ritual_ZN18QVertexIndexVectorD1Ev": ["nothing", "address"],
+    "ritual_ZN18QVertexIndexVectorC1Ev": ["address"],
+    "ritual_ZN18QVertexIndexVectorC1ERKS_": ["address", "address"],
+    "ritual_get_18QVertexIndexVector1t": ["int", "address"],
+    "ritual_set_18QVertexIndexVector1t": ["nothing", "address", "int"],
+    "ritual_get_18QVertexIndexVector9indices32": ["address", "address"],
+    "ritual_set_18QVertexIndexVector9indices32": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QVertexIndexVector9indices16": ["address", "address"],
+    "ritual_set_18QVertexIndexVector9indices16": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -64,6 +64,9 @@ class QWebEngineExtensionManager(QObject):
   - Qt's 'QWebEngineExtensionManager::QWebEngineExtensionManager(
     QtWebEngineCore::ExtensionManager *d)': names
     'QtWebEngineCore::ExtensionManager', which has no cute class yet.
+  - Qt's 'reads the data member QtWebEngineCore::ExtensionManager *
+    QWebEngineExtensionManager::d_ptr': gives
+    'QtWebEngineCore::ExtensionManager', which has no cute class yet.
 
   What has no ritual
   ------------------

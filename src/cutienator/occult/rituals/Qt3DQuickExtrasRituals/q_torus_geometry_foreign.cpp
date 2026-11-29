@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QTorusGeometryForeignD1Ev(QTorusGeometryForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTorusGeometryForeign::QTorusGeometryForeign()
+extern "C" Q_DECL_EXPORT
+QTorusGeometryForeign *ritual_ZN21QTorusGeometryForeignC1Ev() {
+  return new QTorusGeometryForeign();
+}
+
+//  QTorusGeometryForeign::QTorusGeometryForeign(const QTorusGeometryForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QTorusGeometryForeign *ritual_ZN21QTorusGeometryForeignC1ERKS_(
+    const QTorusGeometryForeign *other) {
+  return new QTorusGeometryForeign(*other);
+}

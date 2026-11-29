@@ -332,3 +332,195 @@ bool ritual_own_ZN21QTabWidgetEventFilter11eventFilterEP7QObjectP6QEvent(
     QEvent *e) {
   return self->QTabWidgetEventFilter::eventFilter(o, e);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qicon.h>
+
+//  reads the data member QTabWidget * QTabWidgetEventFilter::m_tabWidget
+extern "C" Q_DECL_EXPORT
+QTabWidget *ritual_get_21QTabWidgetEventFilter11m_tabWidget(
+    QTabWidgetEventFilter *self) {
+  return self->m_tabWidget;
+}
+
+//  writes the data member QTabWidget * QTabWidgetEventFilter::m_tabWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTabWidgetEventFilter11m_tabWidget(
+    QTabWidgetEventFilter *self,
+    QTabWidget *value) {
+  self->m_tabWidget = value;
+}
+
+//  reads the data member QPoint QTabWidgetEventFilter::m_pressPoint
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_21QTabWidgetEventFilter12m_pressPoint(
+    QTabWidgetEventFilter *self) {
+  return &self->m_pressPoint;
+}
+
+//  writes the data member QPoint QTabWidgetEventFilter::m_pressPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTabWidgetEventFilter12m_pressPoint(
+    QTabWidgetEventFilter *self,
+    const QPoint *value) {
+  self->m_pressPoint = *value;
+}
+
+//  reads the data member QWidget * QTabWidgetEventFilter::m_dropIndicator
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_21QTabWidgetEventFilter15m_dropIndicator(
+    QTabWidgetEventFilter *self) {
+  return self->m_dropIndicator;
+}
+
+//  writes the data member QWidget * QTabWidgetEventFilter::m_dropIndicator
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTabWidgetEventFilter15m_dropIndicator(
+    QTabWidgetEventFilter *self,
+    QWidget *value) {
+  self->m_dropIndicator = value;
+}
+
+//  reads the data member int QTabWidgetEventFilter::m_dragIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QTabWidgetEventFilter11m_dragIndex(
+    QTabWidgetEventFilter *self) {
+  return self->m_dragIndex;
+}
+
+//  writes the data member int QTabWidgetEventFilter::m_dragIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTabWidgetEventFilter11m_dragIndex(
+    QTabWidgetEventFilter *self,
+    int value) {
+  self->m_dragIndex = value;
+}
+
+//  reads the data member QWidget * QTabWidgetEventFilter::m_dragPage
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_21QTabWidgetEventFilter10m_dragPage(
+    QTabWidgetEventFilter *self) {
+  return self->m_dragPage;
+}
+
+//  writes the data member QWidget * QTabWidgetEventFilter::m_dragPage
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTabWidgetEventFilter10m_dragPage(
+    QTabWidgetEventFilter *self,
+    QWidget *value) {
+  self->m_dragPage = value;
+}
+
+//  reads the data member QString QTabWidgetEventFilter::m_dragLabel
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QTabWidgetEventFilter11m_dragLabel(
+    QTabWidgetEventFilter *self) {
+  return new QString(self->m_dragLabel);
+}
+
+//  writes the data member QString QTabWidgetEventFilter::m_dragLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTabWidgetEventFilter11m_dragLabel(
+    QTabWidgetEventFilter *self,
+    const QString *value) {
+  self->m_dragLabel = *value;
+}
+
+//  reads the data member QIcon QTabWidgetEventFilter::m_dragIcon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_21QTabWidgetEventFilter10m_dragIcon(
+    QTabWidgetEventFilter *self) {
+  return &self->m_dragIcon;
+}
+
+//  writes the data member QIcon QTabWidgetEventFilter::m_dragIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTabWidgetEventFilter10m_dragIcon(
+    QTabWidgetEventFilter *self,
+    const QIcon *value) {
+  self->m_dragIcon = *value;
+}
+
+//  reads the data member bool QTabWidgetEventFilter::m_mousePressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QTabWidgetEventFilter14m_mousePressed(
+    QTabWidgetEventFilter *self) {
+  return self->m_mousePressed;
+}
+
+//  writes the data member bool QTabWidgetEventFilter::m_mousePressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTabWidgetEventFilter14m_mousePressed(
+    QTabWidgetEventFilter *self,
+    bool value) {
+  self->m_mousePressed = value;
+}
+
+//  reads the data member QAction * QTabWidgetEventFilter::m_actionDeletePage
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_21QTabWidgetEventFilter18m_actionDeletePage(
+    QTabWidgetEventFilter *self) {
+  return self->m_actionDeletePage;
+}
+
+//  writes the data member QAction *
+//      QTabWidgetEventFilter::m_actionDeletePage
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTabWidgetEventFilter18m_actionDeletePage(
+    QTabWidgetEventFilter *self,
+    QAction *value) {
+  self->m_actionDeletePage = value;
+}
+
+//  reads the data member QAction * QTabWidgetEventFilter::m_actionInsertPage
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_21QTabWidgetEventFilter18m_actionInsertPage(
+    QTabWidgetEventFilter *self) {
+  return self->m_actionInsertPage;
+}
+
+//  writes the data member QAction *
+//      QTabWidgetEventFilter::m_actionInsertPage
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTabWidgetEventFilter18m_actionInsertPage(
+    QTabWidgetEventFilter *self,
+    QAction *value) {
+  self->m_actionInsertPage = value;
+}
+
+//  reads the data member QAction *
+//      QTabWidgetEventFilter::m_actionInsertPageAfter
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_21QTabWidgetEventFilter23m_actionInsertPageAfter(
+    QTabWidgetEventFilter *self) {
+  return self->m_actionInsertPageAfter;
+}
+
+//  writes the data member QAction *
+//      QTabWidgetEventFilter::m_actionInsertPageAfter
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTabWidgetEventFilter23m_actionInsertPageAfter(
+    QTabWidgetEventFilter *self,
+    QAction *value) {
+  self->m_actionInsertPageAfter = value;
+}
+
+//  reads the data member qdesigner_internal::PromotionTaskMenu *
+//      QTabWidgetEventFilter::m_pagePromotionTaskMenu
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PromotionTaskMenu *ritual_get_21QTabWidgetEventFilter23m_pagePromotionTaskMenu(
+    QTabWidgetEventFilter *self) {
+  return self->m_pagePromotionTaskMenu;
+}
+
+//  writes the data member qdesigner_internal::PromotionTaskMenu *
+//      QTabWidgetEventFilter::m_pagePromotionTaskMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTabWidgetEventFilter23m_pagePromotionTaskMenu(
+    QTabWidgetEventFilter *self,
+    qdesigner_internal::PromotionTaskMenu *value) {
+  self->m_pagePromotionTaskMenu = value;
+}

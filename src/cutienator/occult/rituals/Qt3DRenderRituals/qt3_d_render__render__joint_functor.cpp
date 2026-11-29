@@ -117,3 +117,66 @@ void ritual_ZN10Qt3DRender6Render12JointFunctorD1Ev(
     Qt3DRender::Render::JointFunctor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::JointFunctor::JointFunctor(const
+//      Qt3DRender::Render::JointFunctor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::JointFunctor *ritual_ZN10Qt3DRender6Render12JointFunctorC1ERKS1_(
+    const Qt3DRender::Render::JointFunctor *other) {
+  return new Qt3DRender::Render::JointFunctor(*other);
+}
+
+//  reads the data member AbstractRenderer *
+//      Qt3DRender::Render::JointFunctor::m_renderer
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::AbstractRenderer *ritual_get_10Qt3DRender6Render12JointFunctor10m_renderer(
+    Qt3DRender::Render::JointFunctor *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member AbstractRenderer *
+//      Qt3DRender::Render::JointFunctor::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12JointFunctor10m_renderer(
+    Qt3DRender::Render::JointFunctor *self,
+    Qt3DRender::Render::AbstractRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member JointManager *
+//      Qt3DRender::Render::JointFunctor::m_jointManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::JointManager *ritual_get_10Qt3DRender6Render12JointFunctor14m_jointManager(
+    Qt3DRender::Render::JointFunctor *self) {
+  return self->m_jointManager;
+}
+
+//  writes the data member JointManager *
+//      Qt3DRender::Render::JointFunctor::m_jointManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12JointFunctor14m_jointManager(
+    Qt3DRender::Render::JointFunctor *self,
+    Qt3DRender::Render::JointManager *value) {
+  self->m_jointManager = value;
+}
+
+//  reads the data member SkeletonManager *
+//      Qt3DRender::Render::JointFunctor::m_skeletonManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::SkeletonManager *ritual_get_10Qt3DRender6Render12JointFunctor17m_skeletonManager(
+    Qt3DRender::Render::JointFunctor *self) {
+  return self->m_skeletonManager;
+}
+
+//  writes the data member SkeletonManager *
+//      Qt3DRender::Render::JointFunctor::m_skeletonManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12JointFunctor17m_skeletonManager(
+    Qt3DRender::Render::JointFunctor *self,
+    Qt3DRender::Render::SkeletonManager *value) {
+  self->m_skeletonManager = value;
+}

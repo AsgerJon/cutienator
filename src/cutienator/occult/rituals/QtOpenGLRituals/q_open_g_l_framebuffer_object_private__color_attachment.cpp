@@ -31,3 +31,66 @@ void ritual_ZN31QOpenGLFramebufferObjectPrivate15ColorAttachmentD1Ev(
     QOpenGLFramebufferObjectPrivate::ColorAttachment *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QOpenGLFramebufferObjectPrivate::ColorAttachment::ColorAttachment(const
+//      QOpenGLFramebufferObjectPrivate::ColorAttachment &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLFramebufferObjectPrivate::ColorAttachment *ritual_ZN31QOpenGLFramebufferObjectPrivate15ColorAttachmentC1ERKS0_(
+    const QOpenGLFramebufferObjectPrivate::ColorAttachment *other) {
+  return new QOpenGLFramebufferObjectPrivate::ColorAttachment(*other);
+}
+
+//  reads the data member QSize
+//      QOpenGLFramebufferObjectPrivate::ColorAttachment::size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_31QOpenGLFramebufferObjectPrivate15ColorAttachment4size(
+    QOpenGLFramebufferObjectPrivate::ColorAttachment *self) {
+  return &self->size;
+}
+
+//  writes the data member QSize
+//      QOpenGLFramebufferObjectPrivate::ColorAttachment::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLFramebufferObjectPrivate15ColorAttachment4size(
+    QOpenGLFramebufferObjectPrivate::ColorAttachment *self,
+    const QSize *value) {
+  self->size = *value;
+}
+
+//  reads the data member GLenum
+//      QOpenGLFramebufferObjectPrivate::ColorAttachment::internalFormat
+extern "C" Q_DECL_EXPORT
+GLenum ritual_get_31QOpenGLFramebufferObjectPrivate15ColorAttachment14internalFormat(
+    QOpenGLFramebufferObjectPrivate::ColorAttachment *self) {
+  return self->internalFormat;
+}
+
+//  writes the data member GLenum
+//      QOpenGLFramebufferObjectPrivate::ColorAttachment::internalFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLFramebufferObjectPrivate15ColorAttachment14internalFormat(
+    QOpenGLFramebufferObjectPrivate::ColorAttachment *self,
+    GLenum value) {
+  self->internalFormat = value;
+}
+
+//  reads the data member QOpenGLSharedResourceGuard *
+//      QOpenGLFramebufferObjectPrivate::ColorAttachment::guard
+extern "C" Q_DECL_EXPORT
+QOpenGLSharedResourceGuard *ritual_get_31QOpenGLFramebufferObjectPrivate15ColorAttachment5guard(
+    QOpenGLFramebufferObjectPrivate::ColorAttachment *self) {
+  return self->guard;
+}
+
+//  writes the data member QOpenGLSharedResourceGuard *
+//      QOpenGLFramebufferObjectPrivate::ColorAttachment::guard
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLFramebufferObjectPrivate15ColorAttachment5guard(
+    QOpenGLFramebufferObjectPrivate::ColorAttachment *self,
+    QOpenGLSharedResourceGuard *value) {
+  self->guard = value;
+}

@@ -7,6 +7,15 @@
   "sigils": {
     "ritual_ZN13QQmlChangeSet7MoveKeyC1Ev": ["address"],
     "ritual_ZN13QQmlChangeSet7MoveKeyC1Eii": ["address", "int", "int"],
-    "ritual_ZN13QQmlChangeSet7MoveKeyD1Ev": ["nothing", "address"]
+    "ritual_ZN13QQmlChangeSet7MoveKeyD1Ev": ["nothing", "address"],
+    "ritual_ZN13QQmlChangeSet7MoveKeyC1ERKS0_": ["address", "address"],
+    "ritual_get_13QQmlChangeSet7MoveKey6moveId": ["int", "address"],
+    "ritual_set_13QQmlChangeSet7MoveKey6moveId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QQmlChangeSet7MoveKey6offset": ["int", "address"],
+    "ritual_set_13QQmlChangeSet7MoveKey6offset": [
+      "nothing", "address", "int"
+    ]
   }
 }

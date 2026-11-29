@@ -113,6 +113,93 @@
     ],
     "ritual_own_ZN18qdesigner_internal10Connection7removedEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal10ConnectionC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal10Connection12m_source_pos": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal10Connection12m_source_pos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal10Connection12m_target_pos": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal10Connection12m_target_pos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal10Connection8m_source": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal10Connection8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal10Connection8m_target": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal10Connection8m_target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal10Connection11m_knee_list": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal10Connection11m_knee_list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal10Connection12m_arrow_head": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal10Connection12m_arrow_head": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal10Connection6m_edit": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal10Connection6m_edit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal10Connection14m_source_label": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal10Connection14m_source_label": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal10Connection14m_target_label": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal10Connection14m_target_label": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal10Connection17m_source_label_pm": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal10Connection17m_source_label_pm": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal10Connection17m_target_label_pm": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal10Connection17m_target_label_pm": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal10Connection13m_source_rect": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal10Connection13m_source_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal10Connection13m_target_rect": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal10Connection13m_target_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal10Connection9m_visible": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal10Connection9m_visible": [
+      "nothing", "address", "bool"
     ]
   }
 }

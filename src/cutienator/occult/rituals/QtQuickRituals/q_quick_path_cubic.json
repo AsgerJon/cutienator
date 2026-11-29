@@ -86,6 +86,22 @@
     ],
     "ritual_ZN15QQuickPathCubic24relativeControl2YChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_15QQuickPathCubic10_control1X": ["double", "address"],
+    "ritual_set_15QQuickPathCubic10_control1X": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QQuickPathCubic10_control1Y": ["double", "address"],
+    "ritual_set_15QQuickPathCubic10_control1Y": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QQuickPathCubic10_control2X": ["double", "address"],
+    "ritual_set_15QQuickPathCubic10_control2X": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QQuickPathCubic10_control2Y": ["double", "address"],
+    "ritual_set_15QQuickPathCubic10_control2Y": [
+      "nothing", "address", "double"
     ]
   }
 }

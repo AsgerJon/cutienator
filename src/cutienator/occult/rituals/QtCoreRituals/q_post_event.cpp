@@ -27,3 +27,49 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QPostEventD1Ev(QPostEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPostEvent::QPostEvent(const QPostEvent &other)
+extern "C" Q_DECL_EXPORT
+QPostEvent *ritual_ZN10QPostEventC1ERKS_(const QPostEvent *other) {
+  return new QPostEvent(*other);
+}
+
+//  reads the data member QObject * QPostEvent::receiver
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_10QPostEvent8receiver(QPostEvent *self) {
+  return self->receiver;
+}
+
+//  writes the data member QObject * QPostEvent::receiver
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QPostEvent8receiver(QPostEvent *self, QObject *value) {
+  self->receiver = value;
+}
+
+//  reads the data member QEvent * QPostEvent::event
+extern "C" Q_DECL_EXPORT
+QEvent *ritual_get_10QPostEvent5event(QPostEvent *self) {
+  return self->event;
+}
+
+//  writes the data member QEvent * QPostEvent::event
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QPostEvent5event(QPostEvent *self, QEvent *value) {
+  self->event = value;
+}
+
+//  reads the data member int QPostEvent::priority
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QPostEvent8priority(QPostEvent *self) {
+  return self->priority;
+}
+
+//  writes the data member int QPostEvent::priority
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QPostEvent8priority(QPostEvent *self, int value) {
+  self->priority = value;
+}

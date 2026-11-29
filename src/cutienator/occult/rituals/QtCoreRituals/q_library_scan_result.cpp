@@ -19,3 +19,54 @@ void ritual_ZN18QLibraryScanResultD1Ev(QLibraryScanResult *self) {
 
 #endif  // QT_CONFIG(library)
 #endif  // QT_CONFIG(library)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(library)
+#if QT_CONFIG(library)
+
+//  QLibraryScanResult::QLibraryScanResult()
+extern "C" Q_DECL_EXPORT
+QLibraryScanResult *ritual_ZN18QLibraryScanResultC1Ev() {
+  return new QLibraryScanResult();
+}
+
+//  QLibraryScanResult::QLibraryScanResult(const QLibraryScanResult &other)
+extern "C" Q_DECL_EXPORT
+QLibraryScanResult *ritual_ZN18QLibraryScanResultC1ERKS_(
+    const QLibraryScanResult *other) {
+  return new QLibraryScanResult(*other);
+}
+
+//  reads the data member qsizetype QLibraryScanResult::pos
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_18QLibraryScanResult3pos(QLibraryScanResult *self) {
+  return self->pos;
+}
+
+//  writes the data member qsizetype QLibraryScanResult::pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QLibraryScanResult3pos(
+    QLibraryScanResult *self,
+    qsizetype value) {
+  self->pos = value;
+}
+
+//  reads the data member qsizetype QLibraryScanResult::length
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_18QLibraryScanResult6length(QLibraryScanResult *self) {
+  return self->length;
+}
+
+//  writes the data member qsizetype QLibraryScanResult::length
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QLibraryScanResult6length(
+    QLibraryScanResult *self,
+    qsizetype value) {
+  self->length = value;
+}
+
+#endif  // QT_CONFIG(library)
+#endif  // QT_CONFIG(library)

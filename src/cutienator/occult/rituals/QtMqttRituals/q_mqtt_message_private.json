@@ -6,6 +6,38 @@
   ],
   "sigils": {
     "ritual_ZNK19QMqttMessagePrivateeqERKS_": ["bool", "address", "address"],
-    "ritual_ZN19QMqttMessagePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN19QMqttMessagePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN19QMqttMessagePrivateC1Ev": ["address"],
+    "ritual_ZN19QMqttMessagePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_19QMqttMessagePrivate7m_topic": ["address", "address"],
+    "ritual_set_19QMqttMessagePrivate7m_topic": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMqttMessagePrivate9m_payload": ["address", "address"],
+    "ritual_set_19QMqttMessagePrivate9m_payload": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMqttMessagePrivate4m_id": ["unsigned short", "address"],
+    "ritual_set_19QMqttMessagePrivate4m_id": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_19QMqttMessagePrivate5m_qos": ["unsigned char", "address"],
+    "ritual_set_19QMqttMessagePrivate5m_qos": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_19QMqttMessagePrivate11m_duplicate": ["bool", "address"],
+    "ritual_set_19QMqttMessagePrivate11m_duplicate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QMqttMessagePrivate8m_retain": ["bool", "address"],
+    "ritual_set_19QMqttMessagePrivate8m_retain": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QMqttMessagePrivate19m_publishProperties": [
+      "address", "address"
+    ],
+    "ritual_set_19QMqttMessagePrivate19m_publishProperties": [
+      "nothing", "address", "address"
+    ]
   }
 }

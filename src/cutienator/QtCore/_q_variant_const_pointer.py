@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -32,7 +34,9 @@ class QVariantConstPointer(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QVariantConstPointer yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QVariantConstPointer
+  that Python can read are attributes, 1 in all: 'm_variant'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +76,12 @@ class QVariantConstPointer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVariantConstPointer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_variant = Field()
 
   #  Virtual Variables
 
@@ -79,9 +89,38 @@ class QVariantConstPointer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_variant.GET
+  def _getM_variant(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QVariantConstPointer::m_variant' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QVariantConstPointer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariant QVariantConstPointer::m_variant
+    address = self.uglySide.call(
+        'ritual_get_20QVariantConstPointer9m_variant',
+    )
+    from . import QVariant
+    return QVariant._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_variant.SET
+  def _setM_variant(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QVariantConstPointer::m_variant'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_variant', value, QVariant)
+    #  writes the data member QVariant QVariantConstPointer::m_variant
+    self.uglySide.call(
+        'ritual_set_20QVariantConstPointer9m_variant', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

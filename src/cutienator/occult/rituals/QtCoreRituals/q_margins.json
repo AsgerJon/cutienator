@@ -41,6 +41,7 @@
     ],
     "ritual_ZeqRK8QMarginsS1_": ["bool", "address", "address"],
     "ritual_ZneRK8QMarginsS1_": ["bool", "address", "address"],
-    "ritual_ZN8QMarginsD1Ev": ["nothing", "address"]
+    "ritual_ZN8QMarginsD1Ev": ["nothing", "address"],
+    "ritual_ZN8QMarginsC1ERKS_": ["address", "address"]
   }
 }

@@ -23,6 +23,30 @@
     "ritual_ZN19QtMultimediaPrivate17QSoundEffectVoiceC1ENS_7VoiceIdESt10shared_ptrIK7QSampleEfbi12QAudioFormat": [
       "address", "unsigned long long", "address", "float", "bool", "int",
       "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate17QSoundEffectVoice13m_totalFrames": [
+      "int", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate17QSoundEffectVoice14m_engineFormat": [
+      "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate17QSoundEffectVoice8m_volume": [
+      "float", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate17QSoundEffectVoice8m_volume": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QtMultimediaPrivate17QSoundEffectVoice7m_muted": [
+      "bool", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate17QSoundEffectVoice7m_muted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QtMultimediaPrivate17QSoundEffectVoice14m_currentFrame": [
+      "int", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate17QSoundEffectVoice14m_currentFrame": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -116,3 +116,93 @@ void ritual_ZN3QV49Profiling8Profiler9dataReadyERK5QHashIyNS0_16FunctionLocation
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+#include <QtCore/qlist.h>
+
+//  reads the data member quint64 QV4::Profiling::Profiler::featuresEnabled
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_3QV49Profiling8Profiler15featuresEnabled(
+    QV4::Profiling::Profiler *self) {
+  return self->featuresEnabled;
+}
+
+//  writes the data member quint64 QV4::Profiling::Profiler::featuresEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49Profiling8Profiler15featuresEnabled(
+    QV4::Profiling::Profiler *self,
+    quint64 value) {
+  self->featuresEnabled = value;
+}
+
+//  reads the data member QV4::ExecutionEngine *
+//      QV4::Profiling::Profiler::m_engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_3QV49Profiling8Profiler8m_engine(
+    QV4::Profiling::Profiler *self) {
+  return self->m_engine;
+}
+
+//  writes the data member QV4::ExecutionEngine *
+//      QV4::Profiling::Profiler::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49Profiling8Profiler8m_engine(
+    QV4::Profiling::Profiler *self,
+    QV4::ExecutionEngine *value) {
+  self->m_engine = value;
+}
+
+//  reads the data member QElapsedTimer QV4::Profiling::Profiler::m_timer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_3QV49Profiling8Profiler7m_timer(
+    QV4::Profiling::Profiler *self) {
+  return &self->m_timer;
+}
+
+//  writes the data member QElapsedTimer QV4::Profiling::Profiler::m_timer
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49Profiling8Profiler7m_timer(
+    QV4::Profiling::Profiler *self,
+    const QElapsedTimer *value) {
+  self->m_timer = *value;
+}
+
+//  reads the data member QList<FunctionCall>
+//      QV4::Profiling::Profiler::m_data
+extern "C" Q_DECL_EXPORT
+QList<QV4::Profiling::FunctionCall> *ritual_get_3QV49Profiling8Profiler6m_data(
+    QV4::Profiling::Profiler *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QList<FunctionCall>
+//      QV4::Profiling::Profiler::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49Profiling8Profiler6m_data(
+    QV4::Profiling::Profiler *self,
+    const QList<QV4::Profiling::FunctionCall> *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QList<MemoryAllocationProperties>
+//      QV4::Profiling::Profiler::m_memory_data
+extern "C" Q_DECL_EXPORT
+QList<QV4::Profiling::MemoryAllocationProperties> *ritual_get_3QV49Profiling8Profiler13m_memory_data(
+    QV4::Profiling::Profiler *self) {
+  return &self->m_memory_data;
+}
+
+//  writes the data member QList<MemoryAllocationProperties>
+//      QV4::Profiling::Profiler::m_memory_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49Profiling8Profiler13m_memory_data(
+    QV4::Profiling::Profiler *self,
+    const QList<QV4::Profiling::MemoryAllocationProperties> *value) {
+  self->m_memory_data = *value;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

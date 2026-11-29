@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QWidget
@@ -61,7 +63,10 @@ class QWellArray(QWidget):
   'paintCellContents', 'mousePressEvent', 'mouseReleaseEvent',
   'keyPressEvent', 'focusInEvent', 'focusOutEvent', 'paintEvent',
   'sendAccessibleChildFocusEvent'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QWellArray that Python can read are attributes, 8 in all: 'nrows',
+  'ncols', 'cellw', 'cellh', 'curRow', 'curCol', 'selRow', 'selCol'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -162,12 +167,89 @@ class QWellArray(QWidget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWellArray, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  nrows = Field()
+  ncols = Field()
+  cellw = Field()
+  cellh = Field()
+  curRow = Field()
+  curCol = Field()
+  selRow = Field()
+  selCol = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nrows.GET
+  def _getNrows(self) -> int:
+    """
+    Reads Qt's data member 'int QWellArray::nrows'.
+    """
+    #  reads the data member int QWellArray::nrows
+    return self.uglySide.call('ritual_get_10QWellArray5nrows')
+
+  @ncols.GET
+  def _getNcols(self) -> int:
+    """
+    Reads Qt's data member 'int QWellArray::ncols'.
+    """
+    #  reads the data member int QWellArray::ncols
+    return self.uglySide.call('ritual_get_10QWellArray5ncols')
+
+  @cellw.GET
+  def _getCellw(self) -> int:
+    """
+    Reads Qt's data member 'int QWellArray::cellw'.
+    """
+    #  reads the data member int QWellArray::cellw
+    return self.uglySide.call('ritual_get_10QWellArray5cellw')
+
+  @cellh.GET
+  def _getCellh(self) -> int:
+    """
+    Reads Qt's data member 'int QWellArray::cellh'.
+    """
+    #  reads the data member int QWellArray::cellh
+    return self.uglySide.call('ritual_get_10QWellArray5cellh')
+
+  @curRow.GET
+  def _getCurRow(self) -> int:
+    """
+    Reads Qt's data member 'int QWellArray::curRow'.
+    """
+    #  reads the data member int QWellArray::curRow
+    return self.uglySide.call('ritual_get_10QWellArray6curRow')
+
+  @curCol.GET
+  def _getCurCol(self) -> int:
+    """
+    Reads Qt's data member 'int QWellArray::curCol'.
+    """
+    #  reads the data member int QWellArray::curCol
+    return self.uglySide.call('ritual_get_10QWellArray6curCol')
+
+  @selRow.GET
+  def _getSelRow(self) -> int:
+    """
+    Reads Qt's data member 'int QWellArray::selRow'.
+    """
+    #  reads the data member int QWellArray::selRow
+    return self.uglySide.call('ritual_get_10QWellArray6selRow')
+
+  @selCol.GET
+  def _getSelCol(self) -> int:
+    """
+    Reads Qt's data member 'int QWellArray::selCol'.
+    """
+    #  reads the data member int QWellArray::selCol
+    return self.uglySide.call('ritual_get_10QWellArray6selCol')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -380,6 +462,94 @@ class QWellArray(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nrows.SET
+  def _setNrows(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWellArray::nrows'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nrows', value, int)
+    #  writes the data member int QWellArray::nrows
+    self.uglySide.call('ritual_set_10QWellArray5nrows', value)
+
+  @ncols.SET
+  def _setNcols(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWellArray::ncols'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('ncols', value, int)
+    #  writes the data member int QWellArray::ncols
+    self.uglySide.call('ritual_set_10QWellArray5ncols', value)
+
+  @cellw.SET
+  def _setCellw(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWellArray::cellw'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cellw', value, int)
+    #  writes the data member int QWellArray::cellw
+    self.uglySide.call('ritual_set_10QWellArray5cellw', value)
+
+  @cellh.SET
+  def _setCellh(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWellArray::cellh'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cellh', value, int)
+    #  writes the data member int QWellArray::cellh
+    self.uglySide.call('ritual_set_10QWellArray5cellh', value)
+
+  @curRow.SET
+  def _setCurRow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWellArray::curRow'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('curRow', value, int)
+    #  writes the data member int QWellArray::curRow
+    self.uglySide.call('ritual_set_10QWellArray6curRow', value)
+
+  @curCol.SET
+  def _setCurCol(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWellArray::curCol'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('curCol', value, int)
+    #  writes the data member int QWellArray::curCol
+    self.uglySide.call('ritual_set_10QWellArray6curCol', value)
+
+  @selRow.SET
+  def _setSelRow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWellArray::selRow'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('selRow', value, int)
+    #  writes the data member int QWellArray::selRow
+    self.uglySide.call('ritual_set_10QWellArray6selRow', value)
+
+  @selCol.SET
+  def _setSelCol(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWellArray::selCol'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('selCol', value, int)
+    #  writes the data member int QWellArray::selCol
+    self.uglySide.call('ritual_set_10QWellArray6selCol', value)
 
   @overload(int, int)
   def setCurrent(self, row: int, col: int) -> None:

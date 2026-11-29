@@ -22,6 +22,37 @@
     ],
     "ritual_take_QKeySequenceEditPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN23QKeySequenceEditPrivateC1Ev": ["address"],
+    "ritual_get_23QKeySequenceEditPrivate8lineEdit": ["address", "address"],
+    "ritual_set_23QKeySequenceEditPrivate8lineEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QKeySequenceEditPrivate11keySequence": [
+      "address", "address"
+    ],
+    "ritual_set_23QKeySequenceEditPrivate11keySequence": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QKeySequenceEditPrivate6keyNum": ["int", "address"],
+    "ritual_set_23QKeySequenceEditPrivate6keyNum": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QKeySequenceEditPrivate21maximumSequenceLength": [
+      "int", "address"
+    ],
+    "ritual_set_23QKeySequenceEditPrivate21maximumSequenceLength": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QKeySequenceEditPrivate7prevKey": ["int", "address"],
+    "ritual_set_23QKeySequenceEditPrivate7prevKey": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QKeySequenceEditPrivate24finishingKeyCombinations": [
+      "address", "address"
+    ],
+    "ritual_set_23QKeySequenceEditPrivate24finishingKeyCombinations": [
+      "nothing", "address", "address"
     ]
   }
 }

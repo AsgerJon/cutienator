@@ -62,6 +62,12 @@
     ],
     "ritual_own_ZNK14QQmlTypeLoader4Blob8stringAtEi": [
       "text", "address", "int"
+    ],
+    "ritual_get_14QQmlTypeLoader4Blob18m_cachedUnitStatus": [
+      "int", "address"
+    ],
+    "ritual_set_14QQmlTypeLoader4Blob18m_cachedUnitStatus": [
+      "nothing", "address", "int"
     ]
   }
 }

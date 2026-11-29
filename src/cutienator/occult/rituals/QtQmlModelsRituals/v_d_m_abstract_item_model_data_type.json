@@ -40,6 +40,46 @@
     ],
     "ritual_cast_VDMAbstractItemModelDataType_QAbstractDynamicMetaObject": [
       "address", "address"
+    ],
+    "ritual_get_28VDMAbstractItemModelDataType9prototype": [
+      "address", "address"
+    ],
+    "ritual_set_28VDMAbstractItemModelDataType9prototype": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28VDMAbstractItemModelDataType13propertyRoles": [
+      "address", "address"
+    ],
+    "ritual_set_28VDMAbstractItemModelDataType13propertyRoles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28VDMAbstractItemModelDataType14watchedRoleIds": [
+      "address", "address"
+    ],
+    "ritual_set_28VDMAbstractItemModelDataType14watchedRoleIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28VDMAbstractItemModelDataType12watchedRoles": [
+      "address", "address"
+    ],
+    "ritual_set_28VDMAbstractItemModelDataType12watchedRoles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28VDMAbstractItemModelDataType5model": ["address", "address"],
+    "ritual_set_28VDMAbstractItemModelDataType5model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28VDMAbstractItemModelDataType14propertyOffset": [
+      "int", "address"
+    ],
+    "ritual_set_28VDMAbstractItemModelDataType14propertyOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28VDMAbstractItemModelDataType12signalOffset": [
+      "int", "address"
+    ],
+    "ritual_set_28VDMAbstractItemModelDataType12signalOffset": [
+      "nothing", "address", "int"
     ]
   }
 }

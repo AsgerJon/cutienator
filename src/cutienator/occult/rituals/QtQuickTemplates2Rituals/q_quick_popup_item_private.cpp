@@ -1219,3 +1219,52 @@ QtPrivate::QQuickAttachedPropertyPropagator *ritual_own_ZN22QQuickPopupItemPriva
   return self->QQuickPopupItemPrivate::attachedPropertyPropagator_parent(
       attachedType);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuickPopupItemPrivate::backId
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickPopupItemPrivate6backId(
+    QQuickPopupItemPrivate *self) {
+  return self->backId;
+}
+
+//  writes the data member int QQuickPopupItemPrivate::backId
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPopupItemPrivate6backId(
+    QQuickPopupItemPrivate *self,
+    int value) {
+  self->backId = value;
+}
+
+//  reads the data member int QQuickPopupItemPrivate::escapeId
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickPopupItemPrivate8escapeId(
+    QQuickPopupItemPrivate *self) {
+  return self->escapeId;
+}
+
+//  writes the data member int QQuickPopupItemPrivate::escapeId
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPopupItemPrivate8escapeId(
+    QQuickPopupItemPrivate *self,
+    int value) {
+  self->escapeId = value;
+}
+
+//  reads the data member QQuickPopup * QQuickPopupItemPrivate::popup
+extern "C" Q_DECL_EXPORT
+QQuickPopup *ritual_get_22QQuickPopupItemPrivate5popup(
+    QQuickPopupItemPrivate *self) {
+  return self->popup;
+}
+
+//  writes the data member QQuickPopup * QQuickPopupItemPrivate::popup
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPopupItemPrivate5popup(
+    QQuickPopupItemPrivate *self,
+    QQuickPopup *value) {
+  self->popup = value;
+}

@@ -289,6 +289,280 @@
     "ritual_ZN19QSSGLayerRenderData21prepareImageForRenderER15QSSGRenderImageN19QSSGRenderableImage4TypeERPS2_S5_R25QSSGRenderableObjectFlagsR25QSSGShaderBaseMaterialKeyI38QSSGShaderDefaultMaterialKeyPropertiesLm25EEjP25QSSGRenderDefaultMaterial": [
       "nothing", "address", "address", "int", "address", "address",
       "address", "address", "unsigned int", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData17reflectionMapPass": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData17reflectionMapPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData12zPrePassPass": ["address", "address"],
+    "ritual_set_19QSSGLayerRenderData12zPrePassPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData11ssaoMapPass": ["address", "address"],
+    "ritual_set_19QSSGLayerRenderData11ssaoMapPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData12depthMapPass": ["address", "address"],
+    "ritual_set_19QSSGLayerRenderData12depthMapPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData14depthMapPassMS": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData14depthMapPassMS": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData15skyMaterialPass": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData15skyMaterialPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData13screenMapPass": ["address", "address"],
+    "ritual_get_19QSSGLayerRenderData14reflectionPass": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData14reflectionPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData10item2DPass": ["address", "address"],
+    "ritual_set_19QSSGLayerRenderData10item2DPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData10skyboxPass": ["address", "address"],
+    "ritual_set_19QSSGLayerRenderData10skyboxPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData25skyMaterialBackgroundPass": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData25skyMaterialBackgroundPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData17skyboxCubeMapPass": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData17skyboxCubeMapPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData16userRenderPasses": [
+      "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData10opaquePass": ["address", "address"],
+    "ritual_set_19QSSGLayerRenderData10opaquePass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData15transparentPass": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData15transparentPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData13oitRenderPass": ["address", "address"],
+    "ritual_set_19QSSGLayerRenderData13oitRenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData16oitCompositePass": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData16oitCompositePass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData16infiniteGridPass": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData16infiniteGridPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData13debugDrawPass": ["address", "address"],
+    "ritual_set_19QSSGLayerRenderData13debugDrawPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData10normalPass": ["address", "address"],
+    "ritual_set_19QSSGLayerRenderData10normalPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData19motionVectorMapPass": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData19motionVectorMapPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData5layer": ["address", "address"],
+    "ritual_get_19QSSGLayerRenderData8renderer": ["address", "address"],
+    "ritual_set_19QSSGLayerRenderData8renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData16renderableModels": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData16renderableModels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData19renderableParticles": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData19renderableParticles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData10modelsView": ["address", "address"],
+    "ritual_get_19QSSGLayerRenderData13particlesView": ["address", "address"],
+    "ritual_get_19QSSGLayerRenderData11item2DsView": ["address", "address"],
+    "ritual_get_19QSSGLayerRenderData11camerasView": ["address", "address"],
+    "ritual_get_19QSSGLayerRenderData10lightsView": ["address", "address"],
+    "ritual_get_19QSSGLayerRenderData20reflectionProbesView": [
+      "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData18nonCategorizedView": [
+      "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData19bakedLightingModels": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData19bakedLightingModels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData27renderedBakedLightingModels": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData27renderedBakedLightingModels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData15renderedItem2Ds": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData15renderedItem2Ds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData15layerPrepResult": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData15layerPrepResult": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData13modelContexts": ["address", "address"],
+    "ritual_set_19QSSGLayerRenderData13modelContexts": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData42nonExplicitCameraWithLayerMaskWarningShown": [
+      "bool", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData42nonExplicitCameraWithLayerMaskWarningShown": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSSGLayerRenderData25tooManyLightsWarningShown": [
+      "bool", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData25tooManyLightsWarningShown": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSSGLayerRenderData36tooManyDirectionalLightsWarningShown": [
+      "bool", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData36tooManyDirectionalLightsWarningShown": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSSGLayerRenderData26oitWarningUnsupportedShown": [
+      "bool", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData26oitWarningUnsupportedShown": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSSGLayerRenderData31oitWarningInvalidBlendModeShown": [
+      "bool", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData31oitWarningInvalidBlendModeShown": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSSGLayerRenderData35orderIndependentTransparencyEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData35orderIndependentTransparencyEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSSGLayerRenderData17disableMainPasses": [
+      "bool", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData17disableMainPasses": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSSGLayerRenderData18skyMaterialTexture": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData18skyMaterialTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData21generatedShaderString": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData21generatedShaderString": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData34defaultMaterialShaderKeyProperties": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData34defaultMaterialShaderKeyProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData35particleMaterialShaderKeyProperties": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData35particleMaterialShaderKeyProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData9frameData": ["address", "address"],
+    "ritual_set_19QSSGLayerRenderData9frameData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData2ps": ["address", "address"],
+    "ritual_set_19QSSGLayerRenderData2ps": ["nothing", "address", "address"],
+    "ritual_get_19QSSGLayerRenderData8features": ["address", "address"],
+    "ritual_set_19QSSGLayerRenderData8features": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData7version": ["unsigned short", "address"],
+    "ritual_set_19QSSGLayerRenderData7version": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_19QSSGLayerRenderData15stateGeneration": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData15stateGeneration": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_19QSSGLayerRenderData16particlesEnabled": ["bool", "address"],
+    "ritual_set_19QSSGLayerRenderData16particlesEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSSGLayerRenderData20hasDepthWriteObjects": [
+      "bool", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData20hasDepthWriteObjects": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSSGLayerRenderData14zPrePassActive": ["bool", "address"],
+    "ritual_set_19QSSGLayerRenderData14zPrePassActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSSGLayerRenderData30renderablesModifiedByExtension": [
+      "bool", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData30renderablesModifiedByExtension": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSSGLayerRenderData24depthPrepassObjectsState": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData24depthPrepassObjectsState": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_19QSSGLayerRenderData16oitRenderContext": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData16oitRenderContext": [
+      "nothing", "address", "address"
     ]
   }
 }

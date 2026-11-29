@@ -31,6 +31,48 @@
     ],
     "ritual_ZNK8Qt3DCore32QSystemInformationServicePrivate6q_funcEv": [
       "address", "address"
+    ],
+    "ritual_get_8Qt3DCore32QSystemInformationServicePrivate14m_aspectEngine": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore32QSystemInformationServicePrivate14m_aspectEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore32QSystemInformationServicePrivate14m_traceEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_8Qt3DCore32QSystemInformationServicePrivate14m_traceEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8Qt3DCore32QSystemInformationServicePrivate22m_graphicsTraceEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_8Qt3DCore32QSystemInformationServicePrivate22m_graphicsTraceEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8Qt3DCore32QSystemInformationServicePrivate15m_jobsStatTimer": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore32QSystemInformationServicePrivate15m_jobsStatTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore32QSystemInformationServicePrivate19m_submissionStorage": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore32QSystemInformationServicePrivate19m_submissionStorage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore32QSystemInformationServicePrivate9m_frameId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8Qt3DCore32QSystemInformationServicePrivate9m_frameId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8Qt3DCore32QSystemInformationServicePrivate17m_commandDebugger": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore32QSystemInformationServicePrivate17m_commandDebugger": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtQuick import QQuickCurve
@@ -49,7 +51,9 @@ class QDeclarativeGeoMapPainterPath(QQuickCurve):
   Every function of Qt's QDeclarativeGeoMapPainterPath that has a ritual and
   that Python can call so far, 4 names in all: 'metaObject', 'path',
   'setPath', 'addToPath'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QDeclarativeGeoMapPainterPath that Python can read are attributes, 1 in
+  all: 'm_path'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,12 +107,35 @@ class QDeclarativeGeoMapPainterPath(QQuickCurve):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoMapPainterPath, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_path = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.GET
+  def _getM_path(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath
+    QDeclarativeGeoMapPainterPath::m_path' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QDeclarativeGeoMapPainterPath. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPainterPath
+    #      QDeclarativeGeoMapPainterPath::m_path
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativeGeoMapPainterPath6m_path',
+    )
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -155,6 +182,23 @@ class QDeclarativeGeoMapPainterPath(QQuickCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.SET
+  def _setM_path(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath
+    QDeclarativeGeoMapPainterPath::m_path'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('m_path', value, QPainterPath)
+    #  writes the data member QPainterPath
+    #      QDeclarativeGeoMapPainterPath::m_path
+    self.uglySide.call(
+        'ritual_set_29QDeclarativeGeoMapPainterPath6m_path',
+        self._valueOf(value),
+    )
 
   @overload(QPainterPath)
   def setPath(self, path: QPainterPath) -> None:

@@ -199,6 +199,72 @@
     ],
     "ritual_drop_QQuickGraphsNode__QQmlListProperty_QCustom3DItem": [
       "nothing", "address"
+    ],
+    "ritual_get_16QQuickGraphsNode12m_seriesList": ["address", "address"],
+    "ritual_set_16QQuickGraphsNode12m_seriesList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsNode15m_selectionMode": ["int", "address"],
+    "ritual_set_16QQuickGraphsNode15m_selectionMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickGraphsNode7m_axisX": ["address", "address"],
+    "ritual_set_16QQuickGraphsNode7m_axisX": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsNode7m_axisY": ["address", "address"],
+    "ritual_set_16QQuickGraphsNode7m_axisY": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsNode7m_axisZ": ["address", "address"],
+    "ritual_set_16QQuickGraphsNode7m_axisZ": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsNode7m_theme": ["address", "address"],
+    "ritual_set_16QQuickGraphsNode7m_theme": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsNode13m_aspectRatio": ["double", "address"],
+    "ritual_set_16QQuickGraphsNode13m_aspectRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QQuickGraphsNode18m_optimizationHint": ["int", "address"],
+    "ritual_set_16QQuickGraphsNode18m_optimizationHint": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickGraphsNode7m_polar": ["bool", "address"],
+    "ritual_set_16QQuickGraphsNode7m_polar": ["nothing", "address", "bool"],
+    "ritual_get_16QQuickGraphsNode13m_labelMargin": ["float", "address"],
+    "ritual_set_16QQuickGraphsNode13m_labelMargin": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsNode19m_radialLabelOffset": [
+      "float", "address"
+    ],
+    "ritual_set_16QQuickGraphsNode19m_radialLabelOffset": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsNode23m_horizontalAspectRatio": [
+      "double", "address"
+    ],
+    "ritual_set_16QQuickGraphsNode23m_horizontalAspectRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QQuickGraphsNode8m_locale": ["address", "address"],
+    "ritual_set_16QQuickGraphsNode8m_locale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsNode8m_margin": ["double", "address"],
+    "ritual_set_16QQuickGraphsNode8m_margin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QQuickGraphsNode14m_gridLineType": ["int", "address"],
+    "ritual_set_16QQuickGraphsNode14m_gridLineType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickGraphsNode16m_customItemList": ["address", "address"],
+    "ritual_set_16QQuickGraphsNode16m_customItemList": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QSSGRenderShaderMetadata
@@ -39,7 +42,9 @@ class Image(QSSGRenderShaderMetadata.Uniform):
   -----------
 
   No function of Qt's QSSGRenderShaderMetadata::Image yet. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QSSGRenderShaderMetadata::Image that Python can read are attributes, 2 in
+  all: 'imageType', 'qualifiers'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,6 +96,13 @@ class Image(QSSGRenderShaderMetadata.Uniform):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderShaderMetadata::Image, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  imageType = Field()
+  qualifiers = Field()
 
   #  Virtual Variables
 
@@ -98,9 +110,77 @@ class Image(QSSGRenderShaderMetadata.Uniform):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @imageType.GET
+  def _getImageType(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSSGRenderShaderMetadata::Image::imageType' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGRenderShaderMetadata::Image. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      QSSGRenderShaderMetadata::Image::imageType
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRenderShaderMetadata5Image9imageType',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @qualifiers.GET
+  def _getQualifiers(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSSGRenderShaderMetadata::Image::qualifiers' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGRenderShaderMetadata::Image. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      QSSGRenderShaderMetadata::Image::qualifiers
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRenderShaderMetadata5Image10qualifiers',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @imageType.SET
+  def _setImageType(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGRenderShaderMetadata::Image::imageType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('imageType', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSSGRenderShaderMetadata::Image::imageType
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderShaderMetadata5Image9imageType',
+        self._valueOf(value),
+    )
+
+  @qualifiers.SET
+  def _setQualifiers(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGRenderShaderMetadata::Image::qualifiers'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('qualifiers', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSSGRenderShaderMetadata::Image::qualifiers
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderShaderMetadata5Image10qualifiers',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,6 +189,18 @@ class Image(QSSGRenderShaderMetadata.Uniform):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Image:
+    """
+    Gives a new QSSGRenderShaderMetadata::Image made by Qt's copy
+    constructor: a C++ QSSGRenderShaderMetadata::Image of its own, which
+    Python owns, holding what this one holds.
+    """
+    return Image(self)
+
+  def __deepcopy__(self, memo: dict) -> Image:
+    """As '__copy__': C++ copies a QSSGRenderShaderMetadata::Image whole."""
+    return Image(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +242,31 @@ class Image(QSSGRenderShaderMetadata.Uniform):
     self._noteCreation(Image, lambda: Rituals.call(
         'ritual_ZN24QSSGRenderShaderMetadata5ImageC1ERKNS_7UniformE',
         self._valueOf(u),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Image) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderShaderMetadata::Image::Image(const
+    QSSGRenderShaderMetadata::Image &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendershadermetadata-image.html#Image
+
+    Parameters
+    ----------
+
+    other : Image
+      Passed on as a value: Qt reads the C++ QSSGRenderShaderMetadata::Image,
+      which stays Python's own.
+    """
+    #  QSSGRenderShaderMetadata::Image::Image(const
+    #      QSSGRenderShaderMetadata::Image &other)
+    self._noteCreation(Image, lambda: Rituals.call(
+        'ritual_ZN24QSSGRenderShaderMetadata5ImageC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

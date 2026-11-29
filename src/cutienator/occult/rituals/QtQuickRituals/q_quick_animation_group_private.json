@@ -41,6 +41,18 @@
     ],
     "ritual_own_ZN27QQuickAnimationGroupPrivate27animationCurrentLoopChangedEP21QAbstractAnimationJob": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickAnimationGroupPrivate10animations": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickAnimationGroupPrivate10animations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickAnimationGroupPrivate14animationDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickAnimationGroupPrivate14animationDirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

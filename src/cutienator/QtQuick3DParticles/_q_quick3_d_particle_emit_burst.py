@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,7 +50,10 @@ class QQuick3DParticleEmitBurst(QObject, QQmlParserStatus):
   Python can call so far, 13 names in all: 'metaObject', 'tr', 'time',
   'amount', 'duration', 'setTime', 'setAmount', 'setDuration', 'timeChanged',
   'amountChanged', 'durationChanged', 'componentComplete', 'classBegin'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DParticleEmitBurst that Python can read are attributes, 4 in all:
+  'm_parentEmitter', 'm_time', 'm_amount', 'm_duration'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -162,12 +167,65 @@ class QQuick3DParticleEmitBurst(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleEmitBurst, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_parentEmitter = Field()
+  m_time = Field()
+  m_amount = Field()
+  m_duration = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parentEmitter.GET
+  def _getM_parentEmitter(self) -> Optional[QQuick3DParticleEmitter]:
+    """
+    Reads Qt's data member 'QQuick3DParticleEmitter *
+    QQuick3DParticleEmitBurst::m_parentEmitter'.
+    """
+    #  reads the data member QQuick3DParticleEmitter *
+    #      QQuick3DParticleEmitBurst::m_parentEmitter
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DParticleEmitBurst15m_parentEmitter',
+    )
+    from . import QQuick3DParticleEmitter
+    return QQuick3DParticleEmitter._cuteAt(address)
+
+  @m_time.GET
+  def _getM_time(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleEmitBurst::m_time'.
+    """
+    #  reads the data member int QQuick3DParticleEmitBurst::m_time
+    return self.uglySide.call(
+        'ritual_get_25QQuick3DParticleEmitBurst6m_time',
+    )
+
+  @m_amount.GET
+  def _getM_amount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleEmitBurst::m_amount'.
+    """
+    #  reads the data member int QQuick3DParticleEmitBurst::m_amount
+    return self.uglySide.call(
+        'ritual_get_25QQuick3DParticleEmitBurst8m_amount',
+    )
+
+  @m_duration.GET
+  def _getM_duration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleEmitBurst::m_duration'.
+    """
+    #  reads the data member int QQuick3DParticleEmitBurst::m_duration
+    return self.uglySide.call(
+        'ritual_get_25QQuick3DParticleEmitBurst10m_duration',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -228,6 +286,63 @@ class QQuick3DParticleEmitBurst(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parentEmitter.SET
+  def _setM_parentEmitter(self, value: QQuick3DParticleEmitter) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleEmitter *
+    QQuick3DParticleEmitBurst::m_parentEmitter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleEmitter
+    if not isinstance(value, (QQuick3DParticleEmitter, NoneType)):
+      raise TypeException(
+          'm_parentEmitter', value, QQuick3DParticleEmitter, NoneType)
+    #  writes the data member QQuick3DParticleEmitter *
+    #      QQuick3DParticleEmitBurst::m_parentEmitter
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleEmitBurst15m_parentEmitter',
+        self._addressOf(value),
+    )
+
+  @m_time.SET
+  def _setM_time(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleEmitBurst::m_time'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_time', value, int)
+    #  writes the data member int QQuick3DParticleEmitBurst::m_time
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleEmitBurst6m_time', value,
+    )
+
+  @m_amount.SET
+  def _setM_amount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleEmitBurst::m_amount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_amount', value, int)
+    #  writes the data member int QQuick3DParticleEmitBurst::m_amount
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleEmitBurst8m_amount', value,
+    )
+
+  @m_duration.SET
+  def _setM_duration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleEmitBurst::m_duration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_duration', value, int)
+    #  writes the data member int QQuick3DParticleEmitBurst::m_duration
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleEmitBurst10m_duration', value,
+    )
 
   @overload(int)
   def setTime(self, time: int) -> None:
@@ -403,3 +518,17 @@ class QQuick3DParticleEmitBurst(QObject, QQmlParserStatus):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN25QQuick3DParticleEmitBurst10classBeginEv'
     self.uglySide.call(ritual)
+
+
+#  Qt's 'QList<QQuick3DParticleEmitBurst *>': the list of
+#  QQuick3DParticleEmitBurst, which 'QList[QQuick3DParticleEmitBurst]' gives.
+#  It is made here, so that there is one as soon as there can be a
+#  QQuick3DParticleEmitBurst.
+QList.createKind(
+    QQuick3DParticleEmitBurst, 'address',
+    make='ritual_list_make_QQuick3DParticleEmitBurst_ptr',
+    add='ritual_list_add_QQuick3DParticleEmitBurst_ptr',
+    size='ritual_list_size_QQuick3DParticleEmitBurst_ptr',
+    at='ritual_list_at_QQuick3DParticleEmitBurst_ptr',
+    drop='ritual_list_drop_QQuick3DParticleEmitBurst_ptr',
+)

@@ -20,3 +20,21 @@ void ritual_ZN26QMetalRoughMaterialForeignD1Ev(
     QMetalRoughMaterialForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMetalRoughMaterialForeign::QMetalRoughMaterialForeign()
+extern "C" Q_DECL_EXPORT
+QMetalRoughMaterialForeign *ritual_ZN26QMetalRoughMaterialForeignC1Ev() {
+  return new QMetalRoughMaterialForeign();
+}
+
+//  QMetalRoughMaterialForeign::QMetalRoughMaterialForeign(const
+//      QMetalRoughMaterialForeign &other)
+extern "C" Q_DECL_EXPORT
+QMetalRoughMaterialForeign *ritual_ZN26QMetalRoughMaterialForeignC1ERKS_(
+    const QMetalRoughMaterialForeign *other) {
+  return new QMetalRoughMaterialForeign(*other);
+}

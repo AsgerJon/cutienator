@@ -15,7 +15,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QHash, QObject
 from ..QtGui import QIcon, QPalette
 from . import QSizePolicy
 
@@ -2536,3 +2536,19 @@ class QStyle(QObject):
         cc.value, self._addressOf(opt), self._addressOf(p),
         self._addressOf(widget),
     )
+
+
+#  Qt's 'QHash<QString, QStyle *>': the QHash from text to QStyle, which
+#  'QHash[str, QStyle]' gives. It is completed here, in the file of the class
+#  of its values.
+QHash.createKind(
+    str, QStyle, 'address',
+    make='ritual_map_make_QHash_QString_QStyle_ptr',
+    put='ritual_map_put_QHash_QString_QStyle_ptr',
+    size='ritual_map_size_QHash_QString_QStyle_ptr',
+    key='ritual_map_key_QHash_QString_QStyle_ptr',
+    value='ritual_map_value_QHash_QString_QStyle_ptr',
+    has='ritual_map_has_QHash_QString_QStyle_ptr',
+    get='ritual_map_get_QHash_QString_QStyle_ptr',
+    drop='ritual_map_drop_QHash_QString_QStyle_ptr',
+)

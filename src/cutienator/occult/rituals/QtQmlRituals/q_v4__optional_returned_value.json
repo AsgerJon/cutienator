@@ -16,6 +16,13 @@
       "unsigned long long", "address"
     ],
     "ritual_ZNK3QV421OptionalReturnedValuecvbEv": ["bool", "address"],
-    "ritual_ZN3QV421OptionalReturnedValueD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV421OptionalReturnedValueD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV421OptionalReturnedValueC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV421OptionalReturnedValue5value": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_3QV421OptionalReturnedValue5value": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

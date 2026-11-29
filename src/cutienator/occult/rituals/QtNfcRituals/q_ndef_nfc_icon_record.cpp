@@ -74,3 +74,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QNdefNfcIconRecord(QList<QNdefNfcIconRecord> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QNdefNfcIconRecord::QNdefNfcIconRecord(const QNdefNfcIconRecord &other)
+extern "C" Q_DECL_EXPORT
+QNdefNfcIconRecord *ritual_ZN18QNdefNfcIconRecordC1ERKS_(
+    const QNdefNfcIconRecord *other) {
+  return new QNdefNfcIconRecord(*other);
+}

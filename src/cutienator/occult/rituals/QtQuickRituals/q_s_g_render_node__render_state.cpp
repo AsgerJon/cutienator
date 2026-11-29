@@ -181,3 +181,13 @@ bool ritual_take_QSGRenderNode_RenderState(
     void *call) {
   return static_cast<CuteQSGRenderNode_RenderState *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGRenderNode::RenderState::RenderState()
+extern "C" Q_DECL_EXPORT
+QSGRenderNode::RenderState *ritual_ZN13QSGRenderNode11RenderStateC1Ev() {
+  return new CuteQSGRenderNode_RenderState();
+}

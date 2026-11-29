@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class QSvgFeComposite(QSvgFeFilterPrimitive):
   Every function of Qt's QSvgFeComposite that has a ritual and that Python
   can call so far, 6 names in all: 'type', 'apply', 'requiresSourceAlpha',
   'input2', 'compositionOperator', 'k'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QSvgFeComposite that Python can
+  read are attributes, 3 in all: 'm_input2', 'm_operator', 'm_k'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,12 +122,51 @@ class QSvgFeComposite(QSvgFeFilterPrimitive):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgFeComposite, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_input2 = Field()
+  m_operator = Field()
+  m_k = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_input2.GET
+  def _getM_input2(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgFeComposite::m_input2'.
+    """
+    #  reads the data member QString QSvgFeComposite::m_input2
+    return self.uglySide.call('ritual_get_15QSvgFeComposite8m_input2')
+
+  @m_operator.GET
+  def _getM_operator(self) -> Operator:
+    """
+    Reads Qt's data member 'QSvgFeComposite::Operator
+    QSvgFeComposite::m_operator'.
+    """
+    #  reads the data member Operator QSvgFeComposite::m_operator
+    return QSvgFeComposite.Operator(self.uglySide.call(
+        'ritual_get_15QSvgFeComposite10m_operator',
+    ))
+
+  @m_k.GET
+  def _getM_k(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D QSvgFeComposite::m_k' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgFeComposite. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector4D QSvgFeComposite::m_k
+    address = self.uglySide.call('ritual_get_15QSvgFeComposite3m_k')
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
 
   def type(self) -> QSvgNode.Type:
     """
@@ -283,6 +326,45 @@ class QSvgFeComposite(QSvgFeFilterPrimitive):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_input2.SET
+  def _setM_input2(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgFeComposite::m_input2'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_input2', value, str)
+    #  writes the data member QString QSvgFeComposite::m_input2
+    self.uglySide.call('ritual_set_15QSvgFeComposite8m_input2', value)
+
+  @m_operator.SET
+  def _setM_operator(self, value: Operator) -> None:
+    """
+    Writes Qt's data member 'QSvgFeComposite::Operator
+    QSvgFeComposite::m_operator'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgFeComposite.Operator):
+      raise TypeException('m_operator', value, QSvgFeComposite.Operator)
+    #  writes the data member Operator QSvgFeComposite::m_operator
+    self.uglySide.call(
+        'ritual_set_15QSvgFeComposite10m_operator', value.value,
+    )
+
+  @m_k.SET
+  def _setM_k(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D QSvgFeComposite::m_k'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_k', value, QVector4D)
+    #  writes the data member QVector4D QSvgFeComposite::m_k
+    self.uglySide.call(
+        'ritual_set_15QSvgFeComposite3m_k', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

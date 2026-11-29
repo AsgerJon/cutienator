@@ -97,3 +97,40 @@ QGeoPositionInfoPrivate *ritual_ZN23QGeoPositionInfoPrivate3getERK16QGeoPosition
     const QGeoPositionInfo *info) {
   return QGeoPositionInfoPrivate::get(*info);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qdatetime.h>
+#include <QtPositioning/qgeocoordinate.h>
+
+//  reads the data member QDateTime QGeoPositionInfoPrivate::timestamp
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_23QGeoPositionInfoPrivate9timestamp(
+    QGeoPositionInfoPrivate *self) {
+  return &self->timestamp;
+}
+
+//  writes the data member QDateTime QGeoPositionInfoPrivate::timestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoPositionInfoPrivate9timestamp(
+    QGeoPositionInfoPrivate *self,
+    const QDateTime *value) {
+  self->timestamp = *value;
+}
+
+//  reads the data member QGeoCoordinate QGeoPositionInfoPrivate::coord
+extern "C" Q_DECL_EXPORT
+QGeoCoordinate *ritual_get_23QGeoPositionInfoPrivate5coord(
+    QGeoPositionInfoPrivate *self) {
+  return &self->coord;
+}
+
+//  writes the data member QGeoCoordinate QGeoPositionInfoPrivate::coord
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoPositionInfoPrivate5coord(
+    QGeoPositionInfoPrivate *self,
+    const QGeoCoordinate *value) {
+  self->coord = *value;
+}

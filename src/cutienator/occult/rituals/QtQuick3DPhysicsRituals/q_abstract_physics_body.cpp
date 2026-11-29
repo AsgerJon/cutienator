@@ -337,3 +337,39 @@ void ritual_ZN20QAbstractPhysicsBody24simulationEnabledChangedEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPhysicsMaterial *
+//      QAbstractPhysicsBody::m_physicsMaterial
+extern "C" Q_DECL_EXPORT
+QPhysicsMaterial *ritual_get_20QAbstractPhysicsBody17m_physicsMaterial(
+    QAbstractPhysicsBody *self) {
+  return self->m_physicsMaterial;
+}
+
+//  writes the data member QPhysicsMaterial *
+//      QAbstractPhysicsBody::m_physicsMaterial
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractPhysicsBody17m_physicsMaterial(
+    QAbstractPhysicsBody *self,
+    QPhysicsMaterial *value) {
+  self->m_physicsMaterial = value;
+}
+
+//  reads the data member bool QAbstractPhysicsBody::m_simulationEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractPhysicsBody19m_simulationEnabled(
+    QAbstractPhysicsBody *self) {
+  return self->m_simulationEnabled;
+}
+
+//  writes the data member bool QAbstractPhysicsBody::m_simulationEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractPhysicsBody19m_simulationEnabled(
+    QAbstractPhysicsBody *self,
+    bool value) {
+  self->m_simulationEnabled = value;
+}

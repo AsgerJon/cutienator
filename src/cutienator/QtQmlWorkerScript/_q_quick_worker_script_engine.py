@@ -45,6 +45,9 @@ class QQuickWorkerScriptEngine(QThread):
     of Qt's own inner workings.
   - Qt's 'int QQuickWorkerScriptEngine::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'reads the data member QQuickWorkerScriptEnginePrivate *
+    QQuickWorkerScriptEngine::d': gives 'QQuickWorkerScriptEnginePrivate',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

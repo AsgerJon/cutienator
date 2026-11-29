@@ -62,3 +62,100 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QCRhiCanvasD1Ev(QCRhiCanvas *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCRhiCanvas::QCRhiCanvas()
+extern "C" Q_DECL_EXPORT
+QCRhiCanvas *ritual_ZN11QCRhiCanvasC1Ev() {
+  return new QCRhiCanvas();
+}
+
+//  QCRhiCanvas::QCRhiCanvas(const QCRhiCanvas &other)
+extern "C" Q_DECL_EXPORT
+QCRhiCanvas *ritual_ZN11QCRhiCanvasC1ERKS_(const QCRhiCanvas *other) {
+  return new QCRhiCanvas(*other);
+}
+
+//  reads the data member QRhiTexture * QCRhiCanvas::tex
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_11QCRhiCanvas3tex(QCRhiCanvas *self) {
+  return self->tex;
+}
+
+//  writes the data member QRhiTexture * QCRhiCanvas::tex
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QCRhiCanvas3tex(QCRhiCanvas *self, QRhiTexture *value) {
+  self->tex = value;
+}
+
+//  reads the data member QRhiRenderBuffer * QCRhiCanvas::msaaColorBuffer
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_11QCRhiCanvas15msaaColorBuffer(
+    QCRhiCanvas *self) {
+  return self->msaaColorBuffer;
+}
+
+//  writes the data member QRhiRenderBuffer * QCRhiCanvas::msaaColorBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QCRhiCanvas15msaaColorBuffer(
+    QCRhiCanvas *self,
+    QRhiRenderBuffer *value) {
+  self->msaaColorBuffer = value;
+}
+
+//  reads the data member QRhiRenderBuffer * QCRhiCanvas::ds
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_11QCRhiCanvas2ds(QCRhiCanvas *self) {
+  return self->ds;
+}
+
+//  writes the data member QRhiRenderBuffer * QCRhiCanvas::ds
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QCRhiCanvas2ds(
+    QCRhiCanvas *self,
+    QRhiRenderBuffer *value) {
+  self->ds = value;
+}
+
+//  reads the data member QRhiTextureRenderTarget * QCRhiCanvas::rt
+extern "C" Q_DECL_EXPORT
+QRhiTextureRenderTarget *ritual_get_11QCRhiCanvas2rt(QCRhiCanvas *self) {
+  return self->rt;
+}
+
+//  writes the data member QRhiTextureRenderTarget * QCRhiCanvas::rt
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QCRhiCanvas2rt(
+    QCRhiCanvas *self,
+    QRhiTextureRenderTarget *value) {
+  self->rt = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor * QCRhiCanvas::rp
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_11QCRhiCanvas2rp(QCRhiCanvas *self) {
+  return self->rp;
+}
+
+//  writes the data member QRhiRenderPassDescriptor * QCRhiCanvas::rp
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QCRhiCanvas2rp(
+    QCRhiCanvas *self,
+    QRhiRenderPassDescriptor *value) {
+  self->rp = value;
+}
+
+//  reads the data member QCanvasOffscreenCanvas::Flags QCRhiCanvas::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QCRhiCanvas5flags(QCRhiCanvas *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member QCanvasOffscreenCanvas::Flags QCRhiCanvas::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QCRhiCanvas5flags(QCRhiCanvas *self, int value) {
+  self->flags = QFlags<QCanvasOffscreenCanvas::Flag>::fromInt(value);
+}

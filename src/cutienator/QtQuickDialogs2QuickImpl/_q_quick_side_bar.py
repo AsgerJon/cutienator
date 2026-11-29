@@ -18,10 +18,10 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QStandardPaths
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl
   from ..QtQml import QQmlComponent
@@ -51,14 +51,15 @@ class QQuickSideBar(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickSideBar that has a ritual and that Python can
-  call so far, 21 names in all: 'metaObject', 'tr', 'dialog', 'setDialog',
-  'favoritePaths', 'buttonDelegate', 'setButtonDelegate',
-  'separatorDelegate', 'setSeparatorDelegate', 'addFavoriteDelegate',
-  'setAddFavoriteDelegate', 'dialogChanged', 'folderPathsChanged',
-  'effectiveFolderPathsChanged', 'favoritePathsChanged',
-  'buttonDelegateChanged', 'separatorDelegateChanged',
-  'addFavoriteDelegateChanged', 'componentComplete', 'setFavoritePaths',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  call so far, 24 names in all: 'metaObject', 'tr', 'dialog', 'setDialog',
+  'folderPaths', 'setFolderPaths', 'effectiveFolderPaths', 'favoritePaths',
+  'buttonDelegate', 'setButtonDelegate', 'separatorDelegate',
+  'setSeparatorDelegate', 'addFavoriteDelegate', 'setAddFavoriteDelegate',
+  'dialogChanged', 'folderPathsChanged', 'effectiveFolderPathsChanged',
+  'favoritePathsChanged', 'buttonDelegateChanged',
+  'separatorDelegateChanged', 'addFavoriteDelegateChanged',
+  'componentComplete', 'setFavoritePaths', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,15 +70,6 @@ class QQuickSideBar(CuteMixin, metaclass=MetaCute):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickSideBar::~QQuickSideBar()': the destructor: Python never
     removes a C++ QQuickSideBar.
-  - Qt's 'QList<QStandardPaths::StandardLocation>
-    QQuickSideBar::folderPaths() const': gives a type Python has no way to
-    take yet.
-  - Qt's 'void QQuickSideBar::setFolderPaths(const
-    QList<QStandardPaths::StandardLocation> &folderPaths)': names
-    'QList<QStandardPaths::StandardLocation>', which has no cute class yet.
-  - Qt's 'QList<QStandardPaths::StandardLocation>
-    QQuickSideBar::effectiveFolderPaths() const': gives a type Python has no
-    way to take yet.
   - Qt's 'const QQuickSideBarPrivate *QQuickSideBar::d_func() const': takes
     in Python what 'QQuickSideBarPrivate *QQuickSideBar::d_func()' takes.
 
@@ -100,9 +92,6 @@ class QQuickSideBar(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickSideBar. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickSideBar that has no cute function yet,
-    'effectiveFolderPaths', 'folderPaths', 'setFolderPaths', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,6 +202,45 @@ class QQuickSideBar(CuteMixin, metaclass=MetaCute):
     from ..QtQuickTemplates2 import QQuickDialog
     return QQuickDialog._cuteAt(address)
 
+  def folderPaths(self) -> QList[QStandardPaths.StandardLocation]:
+    """
+    Calls Qt's 'QList<QStandardPaths::StandardLocation>
+    QQuickSideBar::folderPaths() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicksidebar.html#folderPaths
+
+    Returns
+    -------
+
+    QList[QStandardPaths.StandardLocation]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QStandardPaths::StandardLocation> QQuickSideBar::folderPaths()
+    #      const
+    address = self.uglySide.call('ritual_ZNK13QQuickSideBar11folderPathsEv')
+    return QList[QStandardPaths.StandardLocation]._cuteOwning(address)
+
+  def effectiveFolderPaths(self) -> QList[QStandardPaths.StandardLocation]:
+    """
+    Calls Qt's 'QList<QStandardPaths::StandardLocation>
+    QQuickSideBar::effectiveFolderPaths() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicksidebar.html#effectiveFolderPaths
+
+    Returns
+    -------
+
+    QList[QStandardPaths.StandardLocation]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QStandardPaths::StandardLocation>
+    #      QQuickSideBar::effectiveFolderPaths() const
+    address = self.uglySide.call(
+        'ritual_ZNK13QQuickSideBar20effectiveFolderPathsEv',
+    )
+    return QList[QStandardPaths.StandardLocation]._cuteOwning(address)
+
   def favoritePaths(self) -> QList[QUrl]:
     """
     Calls Qt's 'QList<QUrl> QQuickSideBar::favoritePaths() const'.
@@ -317,6 +345,33 @@ class QQuickSideBar(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN13QQuickSideBar9setDialogEP12QQuickDialog',
         self._addressOf(dialog),
+    )
+
+  @overload(QList[QStandardPaths.StandardLocation])
+  def setFolderPaths(
+      self,
+      folderPaths: QList[QStandardPaths.StandardLocation],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickSideBar::setFolderPaths(const
+    QList<QStandardPaths::StandardLocation> &folderPaths)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicksidebar.html#setFolderPaths
+
+    Parameters
+    ----------
+
+    folderPaths : QList[QStandardPaths.StandardLocation]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQuickSideBar::setFolderPaths(const
+    #      QList<QStandardPaths::StandardLocation> &folderPaths)
+    self.uglySide.call(
+        'ritual_ZN13QQuickSideBar14setFolderPathsERK5QListIN14QStandardPath'
+        's16StandardLocationEE',
+        self._valueOf(folderPaths),
     )
 
   @overload(QQmlComponent)
@@ -573,43 +628,3 @@ class QQuickSideBar(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN13QQuickSideBar6d_funcEv')
     from . import QQuickSideBarPrivate
     return QQuickSideBarPrivate._cuteAt(address)
-
-  @staticmethod
-  def effectiveFolderPaths(*__, **_) -> Never:
-    """
-    Qt's 'QList<QStandardPaths::StandardLocation>
-    QQuickSideBar::effectiveFolderPaths() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickSideBar.effectiveFolderPaths' has no cute function yet. "
-        "Qt's 'QList<QStandardPaths::StandardLocation> "
-        "QQuickSideBar::effectiveFolderPaths() const': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
-  def folderPaths(*__, **_) -> Never:
-    """
-    Qt's 'QList<QStandardPaths::StandardLocation>
-    QQuickSideBar::folderPaths() const': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickSideBar.folderPaths' has no cute function yet. Qt's "
-        "'QList<QStandardPaths::StandardLocation> "
-        "QQuickSideBar::folderPaths() const': gives a type Python has no "
-        "way to take yet.")
-
-  @staticmethod
-  def setFolderPaths(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickSideBar::setFolderPaths(const
-    QList<QStandardPaths::StandardLocation> &folderPaths)': names
-    'QList<QStandardPaths::StandardLocation>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickSideBar.setFolderPaths' has no cute function yet. Qt's "
-        "'void QQuickSideBar::setFolderPaths(const "
-        "QList<QStandardPaths::StandardLocation> &folderPaths)': names "
-        "'QList<QStandardPaths::StandardLocation>', which has no cute class "
-        "yet.")

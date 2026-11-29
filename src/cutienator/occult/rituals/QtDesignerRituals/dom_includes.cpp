@@ -53,3 +53,33 @@ void ritual_ZN11DomIncludes17setElementIncludeERK5QListIP10DomIncludeE(
     const QList<DomInclude *> *a) {
   self->setElementInclude(*a);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomIncludes::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11DomIncludes10m_children(DomIncludes *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomIncludes::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomIncludes10m_children(DomIncludes *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomInclude *> DomIncludes::m_include
+extern "C" Q_DECL_EXPORT
+QList<DomInclude *> *ritual_get_11DomIncludes9m_include(DomIncludes *self) {
+  return &self->m_include;
+}
+
+//  writes the data member QList<DomInclude *> DomIncludes::m_include
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomIncludes9m_include(
+    DomIncludes *self,
+    const QList<DomInclude *> *value) {
+  self->m_include = *value;
+}

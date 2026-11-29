@@ -109,3 +109,41 @@ bool ritual_take_Qt3DRender_QProximityFilterPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QProximityFilterPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QEntity *
+//      Qt3DRender::QProximityFilterPrivate::m_entity
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_get_10Qt3DRender23QProximityFilterPrivate8m_entity(
+    Qt3DRender::QProximityFilterPrivate *self) {
+  return self->m_entity;
+}
+
+//  writes the data member Qt3DCore::QEntity *
+//      Qt3DRender::QProximityFilterPrivate::m_entity
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QProximityFilterPrivate8m_entity(
+    Qt3DRender::QProximityFilterPrivate *self,
+    Qt3DCore::QEntity *value) {
+  self->m_entity = value;
+}
+
+//  reads the data member float
+//      Qt3DRender::QProximityFilterPrivate::m_distanceThreshold
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender23QProximityFilterPrivate19m_distanceThreshold(
+    Qt3DRender::QProximityFilterPrivate *self) {
+  return self->m_distanceThreshold;
+}
+
+//  writes the data member float
+//      Qt3DRender::QProximityFilterPrivate::m_distanceThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QProximityFilterPrivate19m_distanceThreshold(
+    Qt3DRender::QProximityFilterPrivate *self,
+    float value) {
+  self->m_distanceThreshold = value;
+}

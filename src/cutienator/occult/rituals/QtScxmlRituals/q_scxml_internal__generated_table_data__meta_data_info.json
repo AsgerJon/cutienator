@@ -7,6 +7,18 @@
   "sigils": {
     "ritual_ZN14QScxmlInternal18GeneratedTableData12MetaDataInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN14QScxmlInternal18GeneratedTableData12MetaDataInfoC1Ev": [
+      "address"
+    ],
+    "ritual_ZN14QScxmlInternal18GeneratedTableData12MetaDataInfoC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_14QScxmlInternal18GeneratedTableData12MetaDataInfo10stateNames": [
+      "address", "address"
+    ],
+    "ritual_set_14QScxmlInternal18GeneratedTableData12MetaDataInfo10stateNames": [
+      "nothing", "address", "address"
     ]
   }
 }

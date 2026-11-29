@@ -11,6 +11,25 @@
     "ritual_list_add_QIconDirInfo": ["nothing", "address", "address"],
     "ritual_list_size_QIconDirInfo": ["long long", "address"],
     "ritual_list_at_QIconDirInfo": ["address", "address", "long long"],
-    "ritual_list_drop_QIconDirInfo": ["nothing", "address"]
+    "ritual_list_drop_QIconDirInfo": ["nothing", "address"],
+    "ritual_ZN12QIconDirInfoC1ERKS_": ["address", "address"],
+    "ritual_get_12QIconDirInfo4path": ["text", "address"],
+    "ritual_set_12QIconDirInfo4path": ["nothing", "address", "text"],
+    "ritual_get_12QIconDirInfo4size": ["short", "address"],
+    "ritual_set_12QIconDirInfo4size": ["nothing", "address", "short"],
+    "ritual_get_12QIconDirInfo7maxSize": ["short", "address"],
+    "ritual_set_12QIconDirInfo7maxSize": ["nothing", "address", "short"],
+    "ritual_get_12QIconDirInfo7minSize": ["short", "address"],
+    "ritual_set_12QIconDirInfo7minSize": ["nothing", "address", "short"],
+    "ritual_get_12QIconDirInfo9threshold": ["short", "address"],
+    "ritual_set_12QIconDirInfo9threshold": ["nothing", "address", "short"],
+    "ritual_get_12QIconDirInfo5scale": ["short", "address"],
+    "ritual_set_12QIconDirInfo5scale": ["nothing", "address", "short"],
+    "ritual_get_12QIconDirInfo4type": ["unsigned char", "address"],
+    "ritual_set_12QIconDirInfo4type": ["nothing", "address", "unsigned char"],
+    "ritual_get_12QIconDirInfo7context": ["unsigned char", "address"],
+    "ritual_set_12QIconDirInfo7context": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

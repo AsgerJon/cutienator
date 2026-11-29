@@ -254,3 +254,112 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QQuickGridScaledImageD1Ev(QQuickGridScaledImage *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuickGridScaledImage::_l
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickGridScaledImage2_l(QQuickGridScaledImage *self) {
+  return self->_l;
+}
+
+//  writes the data member int QQuickGridScaledImage::_l
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickGridScaledImage2_l(
+    QQuickGridScaledImage *self,
+    int value) {
+  self->_l = value;
+}
+
+//  reads the data member int QQuickGridScaledImage::_r
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickGridScaledImage2_r(QQuickGridScaledImage *self) {
+  return self->_r;
+}
+
+//  writes the data member int QQuickGridScaledImage::_r
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickGridScaledImage2_r(
+    QQuickGridScaledImage *self,
+    int value) {
+  self->_r = value;
+}
+
+//  reads the data member int QQuickGridScaledImage::_t
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickGridScaledImage2_t(QQuickGridScaledImage *self) {
+  return self->_t;
+}
+
+//  writes the data member int QQuickGridScaledImage::_t
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickGridScaledImage2_t(
+    QQuickGridScaledImage *self,
+    int value) {
+  self->_t = value;
+}
+
+//  reads the data member int QQuickGridScaledImage::_b
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickGridScaledImage2_b(QQuickGridScaledImage *self) {
+  return self->_b;
+}
+
+//  writes the data member int QQuickGridScaledImage::_b
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickGridScaledImage2_b(
+    QQuickGridScaledImage *self,
+    int value) {
+  self->_b = value;
+}
+
+//  reads the data member QQuickBorderImage::TileMode
+//      QQuickGridScaledImage::_h
+extern "C" Q_DECL_EXPORT
+QQuickBorderImage::TileMode ritual_get_21QQuickGridScaledImage2_h(
+    QQuickGridScaledImage *self) {
+  return self->_h;
+}
+
+//  writes the data member QQuickBorderImage::TileMode
+//      QQuickGridScaledImage::_h
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickGridScaledImage2_h(
+    QQuickGridScaledImage *self,
+    QQuickBorderImage::TileMode value) {
+  self->_h = value;
+}
+
+//  reads the data member QQuickBorderImage::TileMode
+//      QQuickGridScaledImage::_v
+extern "C" Q_DECL_EXPORT
+QQuickBorderImage::TileMode ritual_get_21QQuickGridScaledImage2_v(
+    QQuickGridScaledImage *self) {
+  return self->_v;
+}
+
+//  writes the data member QQuickBorderImage::TileMode
+//      QQuickGridScaledImage::_v
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickGridScaledImage2_v(
+    QQuickGridScaledImage *self,
+    QQuickBorderImage::TileMode value) {
+  self->_v = value;
+}
+
+//  reads the data member QString QQuickGridScaledImage::_pix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QQuickGridScaledImage4_pix(
+    QQuickGridScaledImage *self) {
+  return new QString(self->_pix);
+}
+
+//  writes the data member QString QQuickGridScaledImage::_pix
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickGridScaledImage4_pix(
+    QQuickGridScaledImage *self,
+    const QString *value) {
+  self->_pix = *value;
+}

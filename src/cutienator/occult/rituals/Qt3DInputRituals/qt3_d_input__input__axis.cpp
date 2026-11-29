@@ -128,3 +128,41 @@ void ritual_drop_Qt3DInput_Input_Axis__QList_Qt3DCore_QNodeId(
     QList<Qt3DCore::QNodeId> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::Axis::m_inputs
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_9Qt3DInput5Input4Axis8m_inputs(
+    Qt3DInput::Input::Axis *self) {
+  return &self->m_inputs;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::Axis::m_inputs
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input4Axis8m_inputs(
+    Qt3DInput::Input::Axis *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_inputs = *value;
+}
+
+//  reads the data member float Qt3DInput::Input::Axis::m_axisValue
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DInput5Input4Axis11m_axisValue(
+    Qt3DInput::Input::Axis *self) {
+  return self->m_axisValue;
+}
+
+//  writes the data member float Qt3DInput::Input::Axis::m_axisValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input4Axis11m_axisValue(
+    Qt3DInput::Input::Axis *self,
+    float value) {
+  self->m_axisValue = value;
+}

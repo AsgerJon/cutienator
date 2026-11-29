@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +51,10 @@ class QGles2RenderTargetData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QGles2RenderTargetData that has a ritual and that
   Python can call so far, 1 name in all: 'isValid'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGles2RenderTargetData that Python can read are attributes, 7 in all: 'rp',
+  'pixelSize', 'dpr', 'sampleCount', 'colorAttCount', 'dsAttCount',
+  'srgbUpdateAndBlend'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +105,99 @@ class QGles2RenderTargetData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGles2RenderTargetData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  rp = Field()
+  pixelSize = Field()
+  dpr = Field()
+  sampleCount = Field()
+  colorAttCount = Field()
+  dsAttCount = Field()
+  srgbUpdateAndBlend = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rp.GET
+  def _getRp(self) -> Optional[QGles2RenderPassDescriptor]:
+    """
+    Reads Qt's data member 'QGles2RenderPassDescriptor *
+    QGles2RenderTargetData::rp'.
+    """
+    #  reads the data member QGles2RenderPassDescriptor *
+    #      QGles2RenderTargetData::rp
+    address = self.uglySide.call('ritual_get_22QGles2RenderTargetData2rp')
+    from . import QGles2RenderPassDescriptor
+    return QGles2RenderPassDescriptor._cuteAt(address)
+
+  @pixelSize.GET
+  def _getPixelSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QGles2RenderTargetData::pixelSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGles2RenderTargetData. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QGles2RenderTargetData::pixelSize
+    address = self.uglySide.call(
+        'ritual_get_22QGles2RenderTargetData9pixelSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @dpr.GET
+  def _getDpr(self) -> float:
+    """
+    Reads Qt's data member 'float QGles2RenderTargetData::dpr'.
+    """
+    #  reads the data member float QGles2RenderTargetData::dpr
+    return self.uglySide.call('ritual_get_22QGles2RenderTargetData3dpr')
+
+  @sampleCount.GET
+  def _getSampleCount(self) -> int:
+    """
+    Reads Qt's data member 'int QGles2RenderTargetData::sampleCount'.
+    """
+    #  reads the data member int QGles2RenderTargetData::sampleCount
+    return self.uglySide.call(
+        'ritual_get_22QGles2RenderTargetData11sampleCount',
+    )
+
+  @colorAttCount.GET
+  def _getColorAttCount(self) -> int:
+    """
+    Reads Qt's data member 'int QGles2RenderTargetData::colorAttCount'.
+    """
+    #  reads the data member int QGles2RenderTargetData::colorAttCount
+    return self.uglySide.call(
+        'ritual_get_22QGles2RenderTargetData13colorAttCount',
+    )
+
+  @dsAttCount.GET
+  def _getDsAttCount(self) -> int:
+    """
+    Reads Qt's data member 'int QGles2RenderTargetData::dsAttCount'.
+    """
+    #  reads the data member int QGles2RenderTargetData::dsAttCount
+    return self.uglySide.call(
+        'ritual_get_22QGles2RenderTargetData10dsAttCount',
+    )
+
+  @srgbUpdateAndBlend.GET
+  def _getSrgbUpdateAndBlend(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGles2RenderTargetData::srgbUpdateAndBlend'.
+    """
+    #  reads the data member bool QGles2RenderTargetData::srgbUpdateAndBlend
+    return self.uglySide.call(
+        'ritual_get_22QGles2RenderTargetData18srgbUpdateAndBlend',
+    )
 
   def isValid(self) -> bool:
     """
@@ -120,6 +213,101 @@ class QGles2RenderTargetData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rp.SET
+  def _setRp(self, value: QGles2RenderPassDescriptor) -> None:
+    """
+    Writes Qt's data member 'QGles2RenderPassDescriptor *
+    QGles2RenderTargetData::rp'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGles2RenderPassDescriptor
+    if not isinstance(value, (QGles2RenderPassDescriptor, NoneType)):
+      raise TypeException('rp', value, QGles2RenderPassDescriptor, NoneType)
+    #  writes the data member QGles2RenderPassDescriptor *
+    #      QGles2RenderTargetData::rp
+    self.uglySide.call(
+        'ritual_set_22QGles2RenderTargetData2rp', self._addressOf(value),
+    )
+
+  @pixelSize.SET
+  def _setPixelSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QGles2RenderTargetData::pixelSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('pixelSize', value, QSize)
+    #  writes the data member QSize QGles2RenderTargetData::pixelSize
+    self.uglySide.call(
+        'ritual_set_22QGles2RenderTargetData9pixelSize',
+        self._valueOf(value),
+    )
+
+  @dpr.SET
+  def _setDpr(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QGles2RenderTargetData::dpr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('dpr', value, int, float)
+    #  writes the data member float QGles2RenderTargetData::dpr
+    self.uglySide.call('ritual_set_22QGles2RenderTargetData3dpr', value)
+
+  @sampleCount.SET
+  def _setSampleCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGles2RenderTargetData::sampleCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sampleCount', value, int)
+    #  writes the data member int QGles2RenderTargetData::sampleCount
+    self.uglySide.call(
+        'ritual_set_22QGles2RenderTargetData11sampleCount', value,
+    )
+
+  @colorAttCount.SET
+  def _setColorAttCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGles2RenderTargetData::colorAttCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('colorAttCount', value, int)
+    #  writes the data member int QGles2RenderTargetData::colorAttCount
+    self.uglySide.call(
+        'ritual_set_22QGles2RenderTargetData13colorAttCount', value,
+    )
+
+  @dsAttCount.SET
+  def _setDsAttCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGles2RenderTargetData::dsAttCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dsAttCount', value, int)
+    #  writes the data member int QGles2RenderTargetData::dsAttCount
+    self.uglySide.call(
+        'ritual_set_22QGles2RenderTargetData10dsAttCount', value,
+    )
+
+  @srgbUpdateAndBlend.SET
+  def _setSrgbUpdateAndBlend(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QGles2RenderTargetData::srgbUpdateAndBlend'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('srgbUpdateAndBlend', value, bool)
+    #  writes the data member bool QGles2RenderTargetData::srgbUpdateAndBlend
+    self.uglySide.call(
+        'ritual_set_22QGles2RenderTargetData18srgbUpdateAndBlend', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +315,18 @@ class QGles2RenderTargetData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGles2RenderTargetData:
+    """
+    Gives a new QGles2RenderTargetData made by Qt's copy constructor: a C++
+    QGles2RenderTargetData of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGles2RenderTargetData(self)
+
+  def __deepcopy__(self, memo: dict) -> QGles2RenderTargetData:
+    """As '__copy__': C++ copies a QGles2RenderTargetData whole."""
+    return QGles2RenderTargetData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +354,29 @@ class QGles2RenderTargetData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGles2RenderTargetData, lambda: Rituals.call(
         'ritual_ZN22QGles2RenderTargetDataC1EP18QRhiImplementation',
         self._addressOf(a0),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGles2RenderTargetData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGles2RenderTargetData::QGles2RenderTargetData(const
+    QGles2RenderTargetData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgles2rendertargetdata.html#QGles2RenderTargetData
+
+    Parameters
+    ----------
+
+    other : QGles2RenderTargetData
+      Passed on as a value: Qt reads the C++ QGles2RenderTargetData, which
+      stays Python's own.
+    """
+    #  QGles2RenderTargetData::QGles2RenderTargetData(const
+    #      QGles2RenderTargetData &other)
+    self._noteCreation(QGles2RenderTargetData, lambda: Rituals.call(
+        'ritual_ZN22QGles2RenderTargetDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

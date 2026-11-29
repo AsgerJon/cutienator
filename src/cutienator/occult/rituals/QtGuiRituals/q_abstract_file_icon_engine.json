@@ -31,6 +31,10 @@
       "address", "address", "address", "int", "int"
     ],
     "ritual_own_ZN23QAbstractFileIconEngine6isNullEv": ["bool", "address"],
-    "ritual_own_ZNK23QAbstractFileIconEngine8cacheKeyEv": ["text", "address"]
+    "ritual_own_ZNK23QAbstractFileIconEngine8cacheKeyEv": ["text", "address"],
+    "ritual_get_23QAbstractFileIconEngine10m_fileInfo": [
+      "address", "address"
+    ],
+    "ritual_get_23QAbstractFileIconEngine9m_options": ["int", "address"]
   }
 }

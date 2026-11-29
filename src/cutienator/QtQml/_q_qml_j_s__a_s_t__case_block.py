@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -39,6 +41,9 @@ class CaseBlock(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::CaseBlock that has a ritual and that
   Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::CaseBlock that Python can read are
+  attributes, 5 in all: 'clauses', 'defaultClause', 'moreClauses',
+  'lbraceToken', 'rbraceToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,12 +89,88 @@ class CaseBlock(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::CaseBlock, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  clauses = Field()
+  defaultClause = Field()
+  moreClauses = Field()
+  lbraceToken = Field()
+  rbraceToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clauses.GET
+  def _getClauses(self) -> Optional[QQmlJS.AST.CaseClauses]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::CaseClauses *
+    QQmlJS::AST::CaseBlock::clauses'.
+    """
+    #  reads the data member CaseClauses * QQmlJS::AST::CaseBlock::clauses
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST9CaseBlock7clauses')
+    return QQmlJS.AST.CaseClauses._cuteAt(address)
+
+  @defaultClause.GET
+  def _getDefaultClause(self) -> Optional[QQmlJS.AST.DefaultClause]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::DefaultClause *
+    QQmlJS::AST::CaseBlock::defaultClause'.
+    """
+    #  reads the data member DefaultClause *
+    #      QQmlJS::AST::CaseBlock::defaultClause
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST9CaseBlock13defaultClause',
+    )
+    return QQmlJS.AST.DefaultClause._cuteAt(address)
+
+  @moreClauses.GET
+  def _getMoreClauses(self) -> Optional[QQmlJS.AST.CaseClauses]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::CaseClauses *
+    QQmlJS::AST::CaseBlock::moreClauses'.
+    """
+    #  reads the data member CaseClauses *
+    #      QQmlJS::AST::CaseBlock::moreClauses
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST9CaseBlock11moreClauses',
+    )
+    return QQmlJS.AST.CaseClauses._cuteAt(address)
+
+  @lbraceToken.GET
+  def _getLbraceToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::CaseBlock::lbraceToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::CaseBlock. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::CaseBlock::lbraceToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST9CaseBlock11lbraceToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rbraceToken.GET
+  def _getRbraceToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::CaseBlock::rbraceToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::CaseBlock. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::CaseBlock::rbraceToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST9CaseBlock11rbraceToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -138,6 +219,86 @@ class CaseBlock(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clauses.SET
+  def _setClauses(self, value: QQmlJS.AST.CaseClauses) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::CaseClauses *
+    QQmlJS::AST::CaseBlock::clauses'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.CaseClauses, NoneType)):
+      raise TypeException('clauses', value, QQmlJS.AST.CaseClauses, NoneType)
+    #  writes the data member CaseClauses * QQmlJS::AST::CaseBlock::clauses
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST9CaseBlock7clauses', self._addressOf(value),
+    )
+
+  @defaultClause.SET
+  def _setDefaultClause(self, value: QQmlJS.AST.DefaultClause) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::DefaultClause *
+    QQmlJS::AST::CaseBlock::defaultClause'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.DefaultClause, NoneType)):
+      raise TypeException(
+          'defaultClause', value, QQmlJS.AST.DefaultClause, NoneType)
+    #  writes the data member DefaultClause *
+    #      QQmlJS::AST::CaseBlock::defaultClause
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST9CaseBlock13defaultClause',
+        self._addressOf(value),
+    )
+
+  @moreClauses.SET
+  def _setMoreClauses(self, value: QQmlJS.AST.CaseClauses) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::CaseClauses *
+    QQmlJS::AST::CaseBlock::moreClauses'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.CaseClauses, NoneType)):
+      raise TypeException(
+          'moreClauses', value, QQmlJS.AST.CaseClauses, NoneType)
+    #  writes the data member CaseClauses *
+    #      QQmlJS::AST::CaseBlock::moreClauses
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST9CaseBlock11moreClauses',
+        self._addressOf(value),
+    )
+
+  @lbraceToken.SET
+  def _setLbraceToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::CaseBlock::lbraceToken'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lbraceToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::CaseBlock::lbraceToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST9CaseBlock11lbraceToken',
+        self._valueOf(value),
+    )
+
+  @rbraceToken.SET
+  def _setRbraceToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::CaseBlock::rbraceToken'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rbraceToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::CaseBlock::rbraceToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST9CaseBlock11rbraceToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

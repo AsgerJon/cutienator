@@ -15,9 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QSSGRenderShaderMetadata
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,8 +50,11 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGShaderResourceMergeContext that has a ritual and
   that Python can call so far, 3 names in all: 'registerSampler',
-  'registerImage', 'registerUniformMember'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'registerImage', 'registerUniformMember'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's
+  QSSGShaderResourceMergeContext that Python can read are attributes, 3 in
+  all: 'm_nextFreeResourceBinding', 'm_nextFreeImageBinding', 'viewCount';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +74,7 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 3 leans on
+  3 of the 10 functions Qt declares: 3 leans on
   'QSSGShaderResourceMergeContext.
 
   What to expect
@@ -83,9 +90,9 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGShaderResourceMergeContext back gives a copy the
     ritual made for Python, in a new cute QSSGShaderResourceMergeContext.
   - Each name of Qt's QSSGShaderResourceMergeContext that has no cute
-    function yet, '__init__', 'rearrangeResources', 'registerInput',
-    'registerOutput', 'setAdditionalBufferAmount', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, 'rearrangeResources', 'registerInput', 'registerOutput',
+    'setAdditionalBufferAmount', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QSSGShaderResourceMergeContext, each a
@@ -105,9 +112,11 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGShaderResourceMergeContext::BlockMember yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QSSGShaderResourceMergeContext::BlockMember yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QSSGShaderResourceMergeContext::BlockMember that Python can read are
+    attributes, 4 in all: 'type', 'name', 'conditionType', 'conditionName';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -156,6 +165,16 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGShaderResourceMergeContext::BlockMember,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    type = Field()
+    name = Field()
+    conditionType = Field()
+    conditionName = Field()
 
     #  Virtual Variables
 
@@ -163,9 +182,149 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.GET
+    def _getType(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::BlockMember::type' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSSGShaderResourceMergeContext::BlockMember. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSSGShaderResourceMergeContext::BlockMember::type
+      address = self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext11BlockMember4type',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @name.GET
+    def _getName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::BlockMember::name' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSSGShaderResourceMergeContext::BlockMember. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSSGShaderResourceMergeContext::BlockMember::name
+      address = self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext11BlockMember4name',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @conditionType.GET
+    def _getConditionType(
+        self,
+    ) -> QSSGRenderShaderMetadata.Uniform.Condition:
+      """
+      Reads Qt's data member 'QSSGRenderShaderMetadata::Uniform::Condition
+      QSSGShaderResourceMergeContext::BlockMember::conditionType'.
+      """
+      #  reads the data member QSSGRenderShaderMetadata::Uniform::Condition
+      #      QSSGShaderResourceMergeContext::BlockMember::conditionType
+      return QSSGRenderShaderMetadata.Uniform.Condition(self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext11BlockMember13condit'
+          'ionType',
+      ))
+
+    @conditionName.GET
+    def _getConditionName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::BlockMember::conditionName' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QSSGShaderResourceMergeContext::BlockMember. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSSGShaderResourceMergeContext::BlockMember::conditionName
+      address = self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext11BlockMember13condit'
+          'ionName',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::BlockMember::type'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('type', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSSGShaderResourceMergeContext::BlockMember::type
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext11BlockMember4type',
+          self._valueOf(value),
+      )
+
+    @name.SET
+    def _setName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::BlockMember::name'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('name', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSSGShaderResourceMergeContext::BlockMember::name
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext11BlockMember4name',
+          self._valueOf(value),
+      )
+
+    @conditionType.SET
+    def _setConditionType(
+        self,
+        value: QSSGRenderShaderMetadata.Uniform.Condition,
+    ) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderShaderMetadata::Uniform::Condition
+      QSSGShaderResourceMergeContext::BlockMember::conditionType'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderShaderMetadata.Uniform.Condition):
+        raise TypeException(
+            'conditionType', value, QSSGRenderShaderMetadata.Uniform.Condition)
+      #  writes the data member QSSGRenderShaderMetadata::Uniform::Condition
+      #      QSSGShaderResourceMergeContext::BlockMember::conditionType
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext11BlockMember13condit'
+          'ionType',
+          value.value,
+      )
+
+    @conditionName.SET
+    def _setConditionName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::BlockMember::conditionName'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('conditionName', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSSGShaderResourceMergeContext::BlockMember::conditionName
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext11BlockMember13condit'
+          'ionName',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,9 +334,68 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> BlockMember:
+      """
+      Gives a new QSSGShaderResourceMergeContext::BlockMember made by Qt's
+      copy constructor: a C++ QSSGShaderResourceMergeContext::BlockMember of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QSSGShaderResourceMergeContext.BlockMember(self)
+
+    def __deepcopy__(self, memo: dict) -> BlockMember:
+      """As '__copy__': C++ copies a QSSGShaderResourceMergeContext::BlockMember whole."""
+      return QSSGShaderResourceMergeContext.BlockMember(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGShaderResourceMergeContext::BlockMember::BlockMember()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgshaderresourcemergecontext-blockmember.html
+      """
+      #  QSSGShaderResourceMergeContext::BlockMember::BlockMember()
+      self._noteCreation(
+          QSSGShaderResourceMergeContext.BlockMember, lambda: Rituals.call(
+              'ritual_ZN30QSSGShaderResourceMergeContext11BlockMemberC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSSGShaderResourceMergeContext.BlockMember,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGShaderResourceMergeContext::BlockMember::BlockMember(const
+      QSSGShaderResourceMergeContext::BlockMember &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgshaderresourcemergecontext-blockmember.html
+
+      Parameters
+      ----------
+
+      other : QSSGShaderResourceMergeContext.BlockMember
+        Passed on as a value: Qt reads the C++
+        QSSGShaderResourceMergeContext::BlockMember, which stays Python's
+        own.
+      """
+      #  QSSGShaderResourceMergeContext::BlockMember::BlockMember(const
+      #      QSSGShaderResourceMergeContext::BlockMember &other)
+      self._noteCreation(
+          QSSGShaderResourceMergeContext.BlockMember, lambda: Rituals.call(
+              'ritual_ZN30QSSGShaderResourceMergeContext11BlockMemberC1ERKS'
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,9 +431,11 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGShaderResourceMergeContext::Image yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QSSGShaderResourceMergeContext::Image yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGShaderResourceMergeContext::Image that Python can read are
+    attributes, 2 in all: 'imgType', 'qualifiers'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -262,6 +482,14 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGShaderResourceMergeContext::Image, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    imgType = Field()
+    qualifiers = Field()
 
     #  Virtual Variables
 
@@ -269,9 +497,77 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @imgType.GET
+    def _getImgType(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::Image::imgType' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSSGShaderResourceMergeContext::Image. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSSGShaderResourceMergeContext::Image::imgType
+      address = self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext5Image7imgType',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @qualifiers.GET
+    def _getQualifiers(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::Image::qualifiers' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSSGShaderResourceMergeContext::Image. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSSGShaderResourceMergeContext::Image::qualifiers
+      address = self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext5Image10qualifiers',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @imgType.SET
+    def _setImgType(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::Image::imgType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('imgType', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSSGShaderResourceMergeContext::Image::imgType
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext5Image7imgType',
+          self._valueOf(value),
+      )
+
+    @qualifiers.SET
+    def _setQualifiers(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::Image::qualifiers'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('qualifiers', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSSGShaderResourceMergeContext::Image::qualifiers
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext5Image10qualifiers',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,9 +577,63 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Image:
+      """
+      Gives a new QSSGShaderResourceMergeContext::Image made by Qt's copy
+      constructor: a C++ QSSGShaderResourceMergeContext::Image of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QSSGShaderResourceMergeContext.Image(self)
+
+    def __deepcopy__(self, memo: dict) -> Image:
+      """As '__copy__': C++ copies a QSSGShaderResourceMergeContext::Image whole."""
+      return QSSGShaderResourceMergeContext.Image(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGShaderResourceMergeContext::Image::Image()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgshaderresourcemergecontext-image.html#Image
+      """
+      #  QSSGShaderResourceMergeContext::Image::Image()
+      self._noteCreation(
+          QSSGShaderResourceMergeContext.Image, lambda: Rituals.call(
+              'ritual_ZN30QSSGShaderResourceMergeContext5ImageC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGShaderResourceMergeContext.Image) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGShaderResourceMergeContext::Image::Image(const
+      QSSGShaderResourceMergeContext::Image &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgshaderresourcemergecontext-image.html#Image
+
+      Parameters
+      ----------
+
+      other : QSSGShaderResourceMergeContext.Image
+        Passed on as a value: Qt reads the C++
+        QSSGShaderResourceMergeContext::Image, which stays Python's own.
+      """
+      #  QSSGShaderResourceMergeContext::Image::Image(const
+      #      QSSGShaderResourceMergeContext::Image &other)
+      self._noteCreation(
+          QSSGShaderResourceMergeContext.Image, lambda: Rituals.call(
+              'ritual_ZN30QSSGShaderResourceMergeContext5ImageC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,9 +669,11 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGShaderResourceMergeContext::InOutVar yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QSSGShaderResourceMergeContext::InOutVar yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGShaderResourceMergeContext::InOutVar that Python can read are
+    attributes, 5 in all: 'type', 'name', 'location', 'output', 'flat'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -330,6 +682,12 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QSSGShaderResourceMergeContext::InOutVar by it, and has no other use
       for it.
+    - Qt's 'reads the data member QSSGShaderGeneratorStageFlags
+      QSSGShaderResourceMergeContext::InOutVar::stageOutputFrom': gives the
+      enum 'QSSGShaderGeneratorStage', whose class cannot be named here.
+    - Qt's 'reads the data member QSSGShaderGeneratorStageFlags
+      QSSGShaderResourceMergeContext::InOutVar::stagesInputIn': gives the
+      enum 'QSSGShaderGeneratorStage', whose class cannot be named here.
 
     What to expect
     --------------
@@ -370,6 +728,17 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGShaderResourceMergeContext::InOutVar,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    type = Field()
+    name = Field()
+    location = Field()
+    output = Field()
+    flat = Field()
 
     #  Virtual Variables
 
@@ -377,9 +746,160 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.GET
+    def _getType(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::InOutVar::type' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSSGShaderResourceMergeContext::InOutVar. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSSGShaderResourceMergeContext::InOutVar::type
+      address = self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext8InOutVar4type',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @name.GET
+    def _getName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::InOutVar::name' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSSGShaderResourceMergeContext::InOutVar. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSSGShaderResourceMergeContext::InOutVar::name
+      address = self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext8InOutVar4name',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @location.GET
+    def _getLocation(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSSGShaderResourceMergeContext::InOutVar::location'.
+      """
+      #  reads the data member int
+      #      QSSGShaderResourceMergeContext::InOutVar::location
+      return self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext8InOutVar8location',
+      )
+
+    @output.GET
+    def _getOutput(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSSGShaderResourceMergeContext::InOutVar::output'.
+      """
+      #  reads the data member bool
+      #      QSSGShaderResourceMergeContext::InOutVar::output
+      return self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext8InOutVar6output',
+      )
+
+    @flat.GET
+    def _getFlat(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSSGShaderResourceMergeContext::InOutVar::flat'.
+      """
+      #  reads the data member bool
+      #      QSSGShaderResourceMergeContext::InOutVar::flat
+      return self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext8InOutVar4flat',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::InOutVar::type'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('type', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSSGShaderResourceMergeContext::InOutVar::type
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext8InOutVar4type',
+          self._valueOf(value),
+      )
+
+    @name.SET
+    def _setName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::InOutVar::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('name', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSSGShaderResourceMergeContext::InOutVar::name
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext8InOutVar4name',
+          self._valueOf(value),
+      )
+
+    @location.SET
+    def _setLocation(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSSGShaderResourceMergeContext::InOutVar::location'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('location', value, int)
+      #  writes the data member int
+      #      QSSGShaderResourceMergeContext::InOutVar::location
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext8InOutVar8location',
+          value,
+      )
+
+    @output.SET
+    def _setOutput(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSSGShaderResourceMergeContext::InOutVar::output'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('output', value, bool)
+      #  writes the data member bool
+      #      QSSGShaderResourceMergeContext::InOutVar::output
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext8InOutVar6output',
+          value,
+      )
+
+    @flat.SET
+    def _setFlat(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSSGShaderResourceMergeContext::InOutVar::flat'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('flat', value, bool)
+      #  writes the data member bool
+      #      QSSGShaderResourceMergeContext::InOutVar::flat
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext8InOutVar4flat', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,9 +909,66 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> InOutVar:
+      """
+      Gives a new QSSGShaderResourceMergeContext::InOutVar made by Qt's copy
+      constructor: a C++ QSSGShaderResourceMergeContext::InOutVar of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QSSGShaderResourceMergeContext.InOutVar(self)
+
+    def __deepcopy__(self, memo: dict) -> InOutVar:
+      """As '__copy__': C++ copies a QSSGShaderResourceMergeContext::InOutVar whole."""
+      return QSSGShaderResourceMergeContext.InOutVar(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGShaderResourceMergeContext::InOutVar::InOutVar()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgshaderresourcemergecontext-inoutvar.html
+      """
+      #  QSSGShaderResourceMergeContext::InOutVar::InOutVar()
+      self._noteCreation(
+          QSSGShaderResourceMergeContext.InOutVar, lambda: Rituals.call(
+              'ritual_ZN30QSSGShaderResourceMergeContext8InOutVarC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSSGShaderResourceMergeContext.InOutVar,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGShaderResourceMergeContext::InOutVar::InOutVar(const
+      QSSGShaderResourceMergeContext::InOutVar &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgshaderresourcemergecontext-inoutvar.html
+
+      Parameters
+      ----------
+
+      other : QSSGShaderResourceMergeContext.InOutVar
+        Passed on as a value: Qt reads the C++
+        QSSGShaderResourceMergeContext::InOutVar, which stays Python's own.
+      """
+      #  QSSGShaderResourceMergeContext::InOutVar::InOutVar(const
+      #      QSSGShaderResourceMergeContext::InOutVar &other)
+      self._noteCreation(
+          QSSGShaderResourceMergeContext.InOutVar, lambda: Rituals.call(
+              'ritual_ZN30QSSGShaderResourceMergeContext8InOutVarC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,9 +1004,11 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGShaderResourceMergeContext::Sampler yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QSSGShaderResourceMergeContext::Sampler yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGShaderResourceMergeContext::Sampler that Python can read are
+    attributes, 5 in all: 'type', 'name', 'conditionType', 'conditionName',
+    'binding'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -478,6 +1057,17 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGShaderResourceMergeContext::Sampler, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    type = Field()
+    name = Field()
+    conditionType = Field()
+    conditionName = Field()
+    binding = Field()
 
     #  Virtual Variables
 
@@ -485,9 +1075,177 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.GET
+    def _getType(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::Sampler::type' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSSGShaderResourceMergeContext::Sampler. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSSGShaderResourceMergeContext::Sampler::type
+      address = self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext7Sampler4type',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @name.GET
+    def _getName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::Sampler::name' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSSGShaderResourceMergeContext::Sampler. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSSGShaderResourceMergeContext::Sampler::name
+      address = self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext7Sampler4name',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @conditionType.GET
+    def _getConditionType(
+        self,
+    ) -> QSSGRenderShaderMetadata.Uniform.Condition:
+      """
+      Reads Qt's data member 'QSSGRenderShaderMetadata::Uniform::Condition
+      QSSGShaderResourceMergeContext::Sampler::conditionType'.
+      """
+      #  reads the data member QSSGRenderShaderMetadata::Uniform::Condition
+      #      QSSGShaderResourceMergeContext::Sampler::conditionType
+      return QSSGRenderShaderMetadata.Uniform.Condition(self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext7Sampler13conditionTy'
+          'pe',
+      ))
+
+    @conditionName.GET
+    def _getConditionName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::Sampler::conditionName' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QSSGShaderResourceMergeContext::Sampler. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSSGShaderResourceMergeContext::Sampler::conditionName
+      address = self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext7Sampler13conditionNa'
+          'me',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @binding.GET
+    def _getBinding(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSSGShaderResourceMergeContext::Sampler::binding'.
+      """
+      #  reads the data member int
+      #      QSSGShaderResourceMergeContext::Sampler::binding
+      return self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext7Sampler7binding',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::Sampler::type'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('type', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSSGShaderResourceMergeContext::Sampler::type
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext7Sampler4type',
+          self._valueOf(value),
+      )
+
+    @name.SET
+    def _setName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::Sampler::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('name', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSSGShaderResourceMergeContext::Sampler::name
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext7Sampler4name',
+          self._valueOf(value),
+      )
+
+    @conditionType.SET
+    def _setConditionType(
+        self,
+        value: QSSGRenderShaderMetadata.Uniform.Condition,
+    ) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderShaderMetadata::Uniform::Condition
+      QSSGShaderResourceMergeContext::Sampler::conditionType'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderShaderMetadata.Uniform.Condition):
+        raise TypeException(
+            'conditionType', value, QSSGRenderShaderMetadata.Uniform.Condition)
+      #  writes the data member QSSGRenderShaderMetadata::Uniform::Condition
+      #      QSSGShaderResourceMergeContext::Sampler::conditionType
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext7Sampler13conditionTy'
+          'pe',
+          value.value,
+      )
+
+    @conditionName.SET
+    def _setConditionName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGShaderResourceMergeContext::Sampler::conditionName'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('conditionName', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSSGShaderResourceMergeContext::Sampler::conditionName
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext7Sampler13conditionNa'
+          'me',
+          self._valueOf(value),
+      )
+
+    @binding.SET
+    def _setBinding(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSSGShaderResourceMergeContext::Sampler::binding'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('binding', value, int)
+      #  writes the data member int
+      #      QSSGShaderResourceMergeContext::Sampler::binding
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext7Sampler7binding',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,9 +1255,66 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Sampler:
+      """
+      Gives a new QSSGShaderResourceMergeContext::Sampler made by Qt's copy
+      constructor: a C++ QSSGShaderResourceMergeContext::Sampler of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QSSGShaderResourceMergeContext.Sampler(self)
+
+    def __deepcopy__(self, memo: dict) -> Sampler:
+      """As '__copy__': C++ copies a QSSGShaderResourceMergeContext::Sampler whole."""
+      return QSSGShaderResourceMergeContext.Sampler(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGShaderResourceMergeContext::Sampler::Sampler()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgshaderresourcemergecontext-sampler.html
+      """
+      #  QSSGShaderResourceMergeContext::Sampler::Sampler()
+      self._noteCreation(
+          QSSGShaderResourceMergeContext.Sampler, lambda: Rituals.call(
+              'ritual_ZN30QSSGShaderResourceMergeContext7SamplerC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSSGShaderResourceMergeContext.Sampler,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGShaderResourceMergeContext::Sampler::Sampler(const
+      QSSGShaderResourceMergeContext::Sampler &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgshaderresourcemergecontext-sampler.html
+
+      Parameters
+      ----------
+
+      other : QSSGShaderResourceMergeContext.Sampler
+        Passed on as a value: Qt reads the C++
+        QSSGShaderResourceMergeContext::Sampler, which stays Python's own.
+      """
+      #  QSSGShaderResourceMergeContext::Sampler::Sampler(const
+      #      QSSGShaderResourceMergeContext::Sampler &other)
+      self._noteCreation(
+          QSSGShaderResourceMergeContext.Sampler, lambda: Rituals.call(
+              'ritual_ZN30QSSGShaderResourceMergeContext7SamplerC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -543,6 +1358,14 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGShaderResourceMergeContext, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_nextFreeResourceBinding = Field()
+  m_nextFreeImageBinding = Field()
+  viewCount = Field()
 
   #  Virtual Variables
 
@@ -550,9 +1373,92 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_nextFreeResourceBinding.GET
+  def _getM_nextFreeResourceBinding(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSSGShaderResourceMergeContext::m_nextFreeResourceBinding'.
+    """
+    #  reads the data member int
+    #      QSSGShaderResourceMergeContext::m_nextFreeResourceBinding
+    return self.uglySide.call(
+        'ritual_get_30QSSGShaderResourceMergeContext25m_nextFreeResourceBin'
+        'ding',
+    )
+
+  @m_nextFreeImageBinding.GET
+  def _getM_nextFreeImageBinding(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSSGShaderResourceMergeContext::m_nextFreeImageBinding'.
+    """
+    #  reads the data member int
+    #      QSSGShaderResourceMergeContext::m_nextFreeImageBinding
+    return self.uglySide.call(
+        'ritual_get_30QSSGShaderResourceMergeContext22m_nextFreeImageBindin'
+        'g',
+    )
+
+  @viewCount.GET
+  def _getViewCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGShaderResourceMergeContext::viewCount'.
+    """
+    #  reads the data member int QSSGShaderResourceMergeContext::viewCount
+    return self.uglySide.call(
+        'ritual_get_30QSSGShaderResourceMergeContext9viewCount',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nextFreeResourceBinding.SET
+  def _setM_nextFreeResourceBinding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSSGShaderResourceMergeContext::m_nextFreeResourceBinding'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_nextFreeResourceBinding', value, int)
+    #  writes the data member int
+    #      QSSGShaderResourceMergeContext::m_nextFreeResourceBinding
+    self.uglySide.call(
+        'ritual_set_30QSSGShaderResourceMergeContext25m_nextFreeResourceBin'
+        'ding',
+        value,
+    )
+
+  @m_nextFreeImageBinding.SET
+  def _setM_nextFreeImageBinding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSSGShaderResourceMergeContext::m_nextFreeImageBinding'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_nextFreeImageBinding', value, int)
+    #  writes the data member int
+    #      QSSGShaderResourceMergeContext::m_nextFreeImageBinding
+    self.uglySide.call(
+        'ritual_set_30QSSGShaderResourceMergeContext22m_nextFreeImageBindin'
+        'g',
+        value,
+    )
+
+  @viewCount.SET
+  def _setViewCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGShaderResourceMergeContext::viewCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('viewCount', value, int)
+    #  writes the data member int QSSGShaderResourceMergeContext::viewCount
+    self.uglySide.call(
+        'ritual_set_30QSSGShaderResourceMergeContext9viewCount', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -562,25 +1468,46 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGShaderResourceMergeContext:
+    """
+    Gives a new QSSGShaderResourceMergeContext made by Qt's copy constructor:
+    a C++ QSSGShaderResourceMergeContext of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QSSGShaderResourceMergeContext(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderResourceMergeContext:
+    """As '__copy__': C++ copies a QSSGShaderResourceMergeContext whole."""
+    return QSSGShaderResourceMergeContext(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QSSGShaderResourceMergeContext) -> None:
     """
-    Qt's 'QSSGShaderResourceMergeContext::QSSGShaderResourceMergeContext()':
-    leans on 'QSSGShaderResourceMergeContext::s_additionalBuffers', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    Notes what was given, for Qt's
+    'QSSGShaderResourceMergeContext::QSSGShaderResourceMergeContext(const
+    QSSGShaderResourceMergeContext &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderresourcemergecontext.html
+
+    Parameters
+    ----------
+
+    other : QSSGShaderResourceMergeContext
+      Passed on as a value: Qt reads the C++ QSSGShaderResourceMergeContext,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QSSGShaderResourceMergeContext.__init__' has no cute function "
-        "yet. Qt's "
-        "'QSSGShaderResourceMergeContext::QSSGShaderResourceMergeContext()':"
-        " leans on 'QSSGShaderResourceMergeContext::s_additionalBuffers', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+    #  QSSGShaderResourceMergeContext::QSSGShaderResourceMergeContext(const
+    #      QSSGShaderResourceMergeContext &other)
+    self._noteCreation(QSSGShaderResourceMergeContext, lambda: Rituals.call(
+        'ritual_ZN30QSSGShaderResourceMergeContextC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

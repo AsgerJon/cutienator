@@ -33,3 +33,53 @@ void ritual_ZN23QScxmlExecutableContent7ForeachD1Ev(
     QScxmlExecutableContent::Foreach *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlExecutableContent::Foreach::Foreach()
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::Foreach *ritual_ZN23QScxmlExecutableContent7ForeachC1Ev() {
+  return new QScxmlExecutableContent::Foreach();
+}
+
+//  QScxmlExecutableContent::Foreach::Foreach(const
+//      QScxmlExecutableContent::Foreach &other)
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::Foreach *ritual_ZN23QScxmlExecutableContent7ForeachC1ERKS0_(
+    const QScxmlExecutableContent::Foreach *other) {
+  return new QScxmlExecutableContent::Foreach(*other);
+}
+
+//  reads the data member EvaluatorId QScxmlExecutableContent::Foreach::doIt
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::EvaluatorId ritual_get_23QScxmlExecutableContent7Foreach4doIt(
+    QScxmlExecutableContent::Foreach *self) {
+  return self->doIt;
+}
+
+//  writes the data member EvaluatorId QScxmlExecutableContent::Foreach::doIt
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent7Foreach4doIt(
+    QScxmlExecutableContent::Foreach *self,
+    QScxmlExecutableContent::EvaluatorId value) {
+  self->doIt = value;
+}
+
+//  reads the data member InstructionSequence
+//      QScxmlExecutableContent::Foreach::block
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::InstructionSequence *ritual_get_23QScxmlExecutableContent7Foreach5block(
+    QScxmlExecutableContent::Foreach *self) {
+  return &self->block;
+}
+
+//  writes the data member InstructionSequence
+//      QScxmlExecutableContent::Foreach::block
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent7Foreach5block(
+    QScxmlExecutableContent::Foreach *self,
+    const QScxmlExecutableContent::InstructionSequence *value) {
+  self->block = *value;
+}

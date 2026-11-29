@@ -26,6 +26,15 @@
     "ritual_list_add_QShaderKey": ["nothing", "address", "address"],
     "ritual_list_size_QShaderKey": ["long long", "address"],
     "ritual_list_at_QShaderKey": ["address", "address", "long long"],
-    "ritual_list_drop_QShaderKey": ["nothing", "address"]
+    "ritual_list_drop_QShaderKey": ["nothing", "address"],
+    "ritual_ZN10QShaderKeyC1ERKS_": ["address", "address"],
+    "ritual_get_10QShaderKey8m_source": ["int", "address"],
+    "ritual_set_10QShaderKey8m_source": ["nothing", "address", "int"],
+    "ritual_get_10QShaderKey15m_sourceVersion": ["address", "address"],
+    "ritual_set_10QShaderKey15m_sourceVersion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QShaderKey15m_sourceVariant": ["int", "address"],
+    "ritual_set_10QShaderKey15m_sourceVariant": ["nothing", "address", "int"]
   }
 }

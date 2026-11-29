@@ -27,6 +27,15 @@
     "ritual_own_ZNK25QPlaceSearchResultPrivate5cloneEv": [
       "address", "address"
     ],
-    "ritual_own_ZNK25QPlaceSearchResultPrivate4typeEv": ["int", "address"]
+    "ritual_own_ZNK25QPlaceSearchResultPrivate4typeEv": ["int", "address"],
+    "ritual_ZN25QPlaceSearchResultPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_25QPlaceSearchResultPrivate5title": ["text", "address"],
+    "ritual_set_25QPlaceSearchResultPrivate5title": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_25QPlaceSearchResultPrivate4icon": ["address", "address"],
+    "ritual_set_25QPlaceSearchResultPrivate4icon": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -363,3 +363,25 @@ int ritual_own_ZNK11QIsciiCodec7mibEnumEv(const QIsciiCodec *self) {
 
 #endif  // QT_CONFIG(codecs)
 #endif  // QT_CONFIG(codecs) && QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(codecs) && QT_CONFIG(textcodec)
+#if QT_CONFIG(codecs)
+
+//  reads the data member int QIsciiCodec::idx
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QIsciiCodec3idx(QIsciiCodec *self) {
+  return self->idx;
+}
+
+//  writes the data member int QIsciiCodec::idx
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QIsciiCodec3idx(QIsciiCodec *self, int value) {
+  self->idx = value;
+}
+
+#endif  // QT_CONFIG(codecs)
+#endif  // QT_CONFIG(codecs) && QT_CONFIG(textcodec)

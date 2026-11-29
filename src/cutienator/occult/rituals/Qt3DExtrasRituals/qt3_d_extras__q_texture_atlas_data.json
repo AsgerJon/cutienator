@@ -16,6 +16,12 @@
     ],
     "ritual_ZN10Qt3DExtras17QTextureAtlasData22createUpdatedImageDataEv": [
       "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras17QTextureAtlasData7m_image": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras17QTextureAtlasData7m_image": [
+      "nothing", "address", "address"
     ]
   }
 }

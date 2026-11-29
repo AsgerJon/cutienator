@@ -16,8 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class DataEntries(CuteMixin, metaclass=MetaCute):
@@ -33,9 +37,10 @@ class DataEntries(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::DataEntries that has a ritual and that
-  Python can call so far, 2 names in all: '__eq__', '__ne__'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  Python can call so far, 2 names in all: '__eq__', '__ne__'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QtPrivate::DataEntries that Python can read are attributes, 1 in all:
+  'data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +85,12 @@ class DataEntries(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::DataEntries, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  data = Field()
 
   #  Virtual Variables
 
@@ -87,9 +98,39 @@ class DataEntries(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @data.GET
+  def _getData(self) -> QList[QtPrivate.IndexValuePair]:
+    """
+    Reads Qt's data member 'QList<QtPrivate::IndexValuePair>
+    QtPrivate::DataEntries::data' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QtPrivate::DataEntries. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<IndexValuePair>
+    #      QtPrivate::DataEntries::data
+    address = self.uglySide.call('ritual_get_9QtPrivate11DataEntries4data')
+    return QList[QtPrivate.IndexValuePair]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.SET
+  def _setData(self, value: QList[QtPrivate.IndexValuePair]) -> None:
+    """
+    Writes Qt's data member 'QList<QtPrivate::IndexValuePair>
+    QtPrivate::DataEntries::data'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QtPrivate.IndexValuePair](value)
+    if not isinstance(value, QList[QtPrivate.IndexValuePair]):
+      raise TypeException('data', value, QList[QtPrivate.IndexValuePair])
+    #  writes the data member QList<IndexValuePair>
+    #      QtPrivate::DataEntries::data
+    self.uglySide.call(
+        'ritual_set_9QtPrivate11DataEntries4data', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,6 +139,18 @@ class DataEntries(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> DataEntries:
+    """
+    Gives a new QtPrivate::DataEntries made by Qt's copy constructor: a C++
+    QtPrivate::DataEntries of its own, which Python owns, holding what this
+    one holds.
+    """
+    return DataEntries(self)
+
+  def __deepcopy__(self, memo: dict) -> DataEntries:
+    """As '__copy__': C++ copies a QtPrivate::DataEntries whole."""
+    return DataEntries(self)
 
   @overload(THIS)
   def __eq__(self, other: DataEntries) -> bool:
@@ -164,6 +217,42 @@ class DataEntries(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QtPrivate::DataEntries::DataEntries()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-dataentries.html#DataEntries
+    """
+    #  QtPrivate::DataEntries::DataEntries()
+    self._noteCreation(DataEntries, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate11DataEntriesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DataEntries) -> None:
+    """
+    Notes what was given, for Qt's 'QtPrivate::DataEntries::DataEntries(const
+    QtPrivate::DataEntries &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-dataentries.html#DataEntries
+
+    Parameters
+    ----------
+
+    other : DataEntries
+      Passed on as a value: Qt reads the C++ QtPrivate::DataEntries, which
+      stays Python's own.
+    """
+    #  QtPrivate::DataEntries::DataEntries(const QtPrivate::DataEntries
+    #      &other)
+    self._noteCreation(DataEntries, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate11DataEntriesC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

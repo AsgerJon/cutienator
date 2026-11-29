@@ -72,3 +72,27 @@ bool ritual_ZNK12QTextDecoder13needsMoreDataEv(const QTextDecoder *self) {
 
 #endif  // QT_CONFIG(textcodec)
 #endif  // QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+
+//  reads the data member const QTextCodec * QTextDecoder::c
+extern "C" Q_DECL_EXPORT
+const QTextCodec *ritual_get_12QTextDecoder1c(QTextDecoder *self) {
+  return self->c;
+}
+
+//  writes the data member const QTextCodec * QTextDecoder::c
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTextDecoder1c(
+    QTextDecoder *self,
+    const QTextCodec *value) {
+  self->c = value;
+}
+
+#endif  // QT_CONFIG(textcodec)
+#endif  // QT_CONFIG(textcodec)

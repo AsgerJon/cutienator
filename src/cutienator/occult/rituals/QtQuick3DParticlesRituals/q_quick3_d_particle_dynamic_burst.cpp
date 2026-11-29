@@ -117,3 +117,55 @@ void ritual_ZN28QQuick3DParticleDynamicBurst18triggerModeChangedEv(
     QQuick3DParticleDynamicBurst *self) {
   self->triggerModeChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuick3DParticleDynamicBurst::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuick3DParticleDynamicBurst9m_enabled(
+    QQuick3DParticleDynamicBurst *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuick3DParticleDynamicBurst::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleDynamicBurst9m_enabled(
+    QQuick3DParticleDynamicBurst *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member int QQuick3DParticleDynamicBurst::m_amountVariation
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuick3DParticleDynamicBurst17m_amountVariation(
+    QQuick3DParticleDynamicBurst *self) {
+  return self->m_amountVariation;
+}
+
+//  writes the data member int
+//      QQuick3DParticleDynamicBurst::m_amountVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleDynamicBurst17m_amountVariation(
+    QQuick3DParticleDynamicBurst *self,
+    int value) {
+  self->m_amountVariation = value;
+}
+
+//  reads the data member TriggerMode
+//      QQuick3DParticleDynamicBurst::m_triggerMode
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleDynamicBurst::TriggerMode ritual_get_28QQuick3DParticleDynamicBurst13m_triggerMode(
+    QQuick3DParticleDynamicBurst *self) {
+  return self->m_triggerMode;
+}
+
+//  writes the data member TriggerMode
+//      QQuick3DParticleDynamicBurst::m_triggerMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleDynamicBurst13m_triggerMode(
+    QQuick3DParticleDynamicBurst *self,
+    QQuick3DParticleDynamicBurst::TriggerMode value) {
+  self->m_triggerMode = value;
+}

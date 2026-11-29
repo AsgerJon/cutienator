@@ -28,3 +28,60 @@ void ritual_ZN15QtParseTimeZone10ParsedZoneD1Ev(
 
 #endif  // QT_CONFIG(datetimeparser)
 #endif  // QT_CONFIG(datetimeparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(datetimeparser)
+#if QT_CONFIG(datetimeparser)
+#include <QtCore/qtimezone.h>
+
+//  QtParseTimeZone::ParsedZone::ParsedZone()
+extern "C" Q_DECL_EXPORT
+QtParseTimeZone::ParsedZone *ritual_ZN15QtParseTimeZone10ParsedZoneC1Ev() {
+  return new QtParseTimeZone::ParsedZone();
+}
+
+//  QtParseTimeZone::ParsedZone::ParsedZone(const QtParseTimeZone::ParsedZone
+//      &other)
+extern "C" Q_DECL_EXPORT
+QtParseTimeZone::ParsedZone *ritual_ZN15QtParseTimeZone10ParsedZoneC1ERKS0_(
+    const QtParseTimeZone::ParsedZone *other) {
+  return new QtParseTimeZone::ParsedZone(*other);
+}
+
+//  reads the data member QTimeZone QtParseTimeZone::ParsedZone::zone
+extern "C" Q_DECL_EXPORT
+QTimeZone *ritual_get_15QtParseTimeZone10ParsedZone4zone(
+    QtParseTimeZone::ParsedZone *self) {
+  return &self->zone;
+}
+
+//  writes the data member QTimeZone QtParseTimeZone::ParsedZone::zone
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtParseTimeZone10ParsedZone4zone(
+    QtParseTimeZone::ParsedZone *self,
+    const QTimeZone *value) {
+  self->zone = *value;
+}
+
+//  reads the data member QDateTimePrivate::DaylightStatus
+//      QtParseTimeZone::ParsedZone::timeType
+extern "C" Q_DECL_EXPORT
+QDateTimePrivate::DaylightStatus ritual_get_15QtParseTimeZone10ParsedZone8timeType(
+    QtParseTimeZone::ParsedZone *self) {
+  return self->timeType;
+}
+
+//  writes the data member QDateTimePrivate::DaylightStatus
+//      QtParseTimeZone::ParsedZone::timeType
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtParseTimeZone10ParsedZone8timeType(
+    QtParseTimeZone::ParsedZone *self,
+    QDateTimePrivate::DaylightStatus value) {
+  self->timeType = value;
+}
+
+#endif  // QT_CONFIG(datetimeparser)
+#endif  // QT_CONFIG(datetimeparser)

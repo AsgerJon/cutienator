@@ -161,6 +161,82 @@
     ],
     "ritual_own_ZN24QQuickShaderEffectSource10itemChangeEN10QQuickItem10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_24QQuickShaderEffectSource10m_provider": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShaderEffectSource10m_provider": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShaderEffectSource9m_texture": ["address", "address"],
+    "ritual_set_24QQuickShaderEffectSource9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShaderEffectSource10m_wrapMode": ["int", "address"],
+    "ritual_set_24QQuickShaderEffectSource10m_wrapMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickShaderEffectSource12m_sourceItem": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShaderEffectSource12m_sourceItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShaderEffectSource12m_sourceRect": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShaderEffectSource12m_sourceRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShaderEffectSource13m_textureSize": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickShaderEffectSource13m_textureSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickShaderEffectSource8m_format": ["int", "address"],
+    "ritual_set_24QQuickShaderEffectSource8m_format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickShaderEffectSource9m_samples": ["int", "address"],
+    "ritual_set_24QQuickShaderEffectSource9m_samples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickShaderEffectSource6m_live": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QQuickShaderEffectSource6m_live": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QQuickShaderEffectSource12m_hideSource": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QQuickShaderEffectSource12m_hideSource": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QQuickShaderEffectSource8m_mipmap": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QQuickShaderEffectSource8m_mipmap": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QQuickShaderEffectSource11m_recursive": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QQuickShaderEffectSource11m_recursive": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QQuickShaderEffectSource6m_grab": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QQuickShaderEffectSource6m_grab": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QQuickShaderEffectSource18m_textureMirroring": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QQuickShaderEffectSource18m_textureMirroring": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

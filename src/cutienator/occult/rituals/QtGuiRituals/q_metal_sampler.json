@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN13QMetalSampler7destroyEv": ["nothing", "address"],
     "ritual_ZN13QMetalSampler6createEv": ["bool", "address"],
-    "ritual_take_QMetalSampler": ["bool", "address", "chars", "address"]
+    "ritual_take_QMetalSampler": ["bool", "address", "chars", "address"],
+    "ritual_get_13QMetalSampler1d": ["address", "address"],
+    "ritual_set_13QMetalSampler1d": ["nothing", "address", "address"],
+    "ritual_get_13QMetalSampler10generation": ["unsigned int", "address"],
+    "ritual_set_13QMetalSampler10generation": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QMetalSampler19lastActiveFrameSlot": ["int", "address"],
+    "ritual_set_13QMetalSampler19lastActiveFrameSlot": [
+      "nothing", "address", "int"
+    ]
   }
 }

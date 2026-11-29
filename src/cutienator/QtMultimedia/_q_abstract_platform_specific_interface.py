@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QAbstractPlatformSpecificInterface(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class QAbstractPlatformSpecificInterface(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QAbstractPlatformSpecificInterface yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QAbstractPlatformSpecificInterface yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,9 +102,65 @@ class QAbstractPlatformSpecificInterface(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAbstractPlatformSpecificInterface:
+    """
+    Gives a new QAbstractPlatformSpecificInterface made by Qt's copy
+    constructor: a C++ QAbstractPlatformSpecificInterface of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QAbstractPlatformSpecificInterface(self)
+
+  def __deepcopy__(self, memo: dict) -> QAbstractPlatformSpecificInterface:
+    """As '__copy__': C++ copies a QAbstractPlatformSpecificInterface whole."""
+    return QAbstractPlatformSpecificInterface(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractPlatformSpecificInterface::QAbstractPlatformSpecificInterface(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractplatformspecificinterface.html
+    """
+    #  QAbstractPlatformSpecificInterface::
+    #      QAbstractPlatformSpecificInterface()
+    self._noteCreation(
+        QAbstractPlatformSpecificInterface, lambda: Rituals.call(
+            'ritual_ZN34QAbstractPlatformSpecificInterfaceC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QAbstractPlatformSpecificInterface) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractPlatformSpecificInterface::QAbstractPlatformSpecificInterface(
+    const QAbstractPlatformSpecificInterface &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractplatformspecificinterface.html
+
+    Parameters
+    ----------
+
+    other : QAbstractPlatformSpecificInterface
+      Passed on as a value: Qt reads the C++
+      QAbstractPlatformSpecificInterface, which stays Python's own.
+    """
+    #  QAbstractPlatformSpecificInterface::
+    #      QAbstractPlatformSpecificInterface(const
+    #      QAbstractPlatformSpecificInterface &other)
+    self._noteCreation(
+        QAbstractPlatformSpecificInterface, lambda: Rituals.call(
+            'ritual_ZN34QAbstractPlatformSpecificInterfaceC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

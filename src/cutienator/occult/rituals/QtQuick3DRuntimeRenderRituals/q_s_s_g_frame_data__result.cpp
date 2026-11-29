@@ -12,3 +12,50 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QSSGFrameData6ResultD1Ev(QSSGFrameData::Result *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGFrameData::Result::Result()
+extern "C" Q_DECL_EXPORT
+QSSGFrameData::Result *ritual_ZN13QSSGFrameData6ResultC1Ev() {
+  return new QSSGFrameData::Result();
+}
+
+//  QSSGFrameData::Result::Result(const QSSGFrameData::Result &other)
+extern "C" Q_DECL_EXPORT
+QSSGFrameData::Result *ritual_ZN13QSSGFrameData6ResultC1ERKS0_(
+    const QSSGFrameData::Result *other) {
+  return new QSSGFrameData::Result(*other);
+}
+
+//  reads the data member QRhiTexture * QSSGFrameData::Result::texture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_13QSSGFrameData6Result7texture(
+    QSSGFrameData::Result *self) {
+  return self->texture;
+}
+
+//  writes the data member QRhiTexture * QSSGFrameData::Result::texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGFrameData6Result7texture(
+    QSSGFrameData::Result *self,
+    QRhiTexture *value) {
+  self->texture = value;
+}
+
+//  reads the data member QRhiRenderBuffer * QSSGFrameData::Result::buffer
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_13QSSGFrameData6Result6buffer(
+    QSSGFrameData::Result *self) {
+  return self->buffer;
+}
+
+//  writes the data member QRhiRenderBuffer * QSSGFrameData::Result::buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGFrameData6Result6buffer(
+    QSSGFrameData::Result *self,
+    QRhiRenderBuffer *value) {
+  self->buffer = value;
+}

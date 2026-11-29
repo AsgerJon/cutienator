@@ -65,3 +65,27 @@ bool ritual_ZNK12QTextEncoder10hasFailureEv(const QTextEncoder *self) {
 
 #endif  // QT_CONFIG(textcodec)
 #endif  // QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+
+//  reads the data member const QTextCodec * QTextEncoder::c
+extern "C" Q_DECL_EXPORT
+const QTextCodec *ritual_get_12QTextEncoder1c(QTextEncoder *self) {
+  return self->c;
+}
+
+//  writes the data member const QTextCodec * QTextEncoder::c
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTextEncoder1c(
+    QTextEncoder *self,
+    const QTextCodec *value) {
+  self->c = value;
+}
+
+#endif  // QT_CONFIG(textcodec)
+#endif  // QT_CONFIG(textcodec)

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QQmlTableModel(QQmlAbstractColumnModel):
   'setRow', 'index', 'rowCount', 'columnCount', 'parent', 'rowCountChanged',
   'firstRow', 'setInitialRows', 'setRowsPrivate', 'dataPrivate',
   'setDataPrivate', 'doInsert'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlTableModel that Python can read
+  are attributes, 2 in all: 'mRows', 'mRowCount'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,12 +164,39 @@ class QQmlTableModel(QQmlAbstractColumnModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTableModel, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  mRows = Field()
+  mRowCount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mRows.GET
+  def _getMRows(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QVariantList QQmlTableModel::mRows' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlTableModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariantList QQmlTableModel::mRows
+    address = self.uglySide.call('ritual_get_14QQmlTableModel5mRows')
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
+
+  @mRowCount.GET
+  def _getMRowCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlTableModel::mRowCount'.
+    """
+    #  reads the data member int QQmlTableModel::mRowCount
+    return self.uglySide.call('ritual_get_14QQmlTableModel9mRowCount')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -388,6 +419,33 @@ class QQmlTableModel(QQmlAbstractColumnModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mRows.SET
+  def _setMRows(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantList QQmlTableModel::mRows'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('mRows', value, QList[QVariant])
+    #  writes the data member QVariantList QQmlTableModel::mRows
+    self.uglySide.call(
+        'ritual_set_14QQmlTableModel5mRows', self._valueOf(value),
+    )
+
+  @mRowCount.SET
+  def _setMRowCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlTableModel::mRowCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mRowCount', value, int)
+    #  writes the data member int QQmlTableModel::mRowCount
+    self.uglySide.call('ritual_set_14QQmlTableModel9mRowCount', value)
 
   @overload(QVariant)
   def setRows(self, rows: QVariant) -> None:

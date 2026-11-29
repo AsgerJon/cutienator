@@ -164,3 +164,28 @@ void ritual_ZN3QV43JIT11BaselineJIT14endInstructionENS_4Moth5Instr4TypeE(
 
 #endif  // QT_CONFIG(qml_jit)
 #endif  // QT_CONFIG(qml_jit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_jit)
+#if QT_CONFIG(qml_jit)
+
+//  reads the data member QV4::Function * QV4::JIT::BaselineJIT::function
+extern "C" Q_DECL_EXPORT
+QV4::Function *ritual_get_3QV43JIT11BaselineJIT8function(
+    QV4::JIT::BaselineJIT *self) {
+  return self->function;
+}
+
+//  writes the data member QV4::Function * QV4::JIT::BaselineJIT::function
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV43JIT11BaselineJIT8function(
+    QV4::JIT::BaselineJIT *self,
+    QV4::Function *value) {
+  self->function = value;
+}
+
+#endif  // QT_CONFIG(qml_jit)
+#endif  // QT_CONFIG(qml_jit)

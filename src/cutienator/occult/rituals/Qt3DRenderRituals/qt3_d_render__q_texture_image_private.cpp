@@ -82,3 +82,56 @@ bool ritual_take_Qt3DRender_QTextureImagePrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QTextureImagePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+
+//  reads the data member QUrl Qt3DRender::QTextureImagePrivate::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_10Qt3DRender20QTextureImagePrivate8m_source(
+    Qt3DRender::QTextureImagePrivate *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl Qt3DRender::QTextureImagePrivate::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QTextureImagePrivate8m_source(
+    Qt3DRender::QTextureImagePrivate *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QTextureImage::Status
+//      Qt3DRender::QTextureImagePrivate::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureImage::Status ritual_get_10Qt3DRender20QTextureImagePrivate8m_status(
+    Qt3DRender::QTextureImagePrivate *self) {
+  return self->m_status;
+}
+
+//  writes the data member QTextureImage::Status
+//      Qt3DRender::QTextureImagePrivate::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QTextureImagePrivate8m_status(
+    Qt3DRender::QTextureImagePrivate *self,
+    Qt3DRender::QTextureImage::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member bool Qt3DRender::QTextureImagePrivate::m_mirrored
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender20QTextureImagePrivate10m_mirrored(
+    Qt3DRender::QTextureImagePrivate *self) {
+  return self->m_mirrored;
+}
+
+//  writes the data member bool Qt3DRender::QTextureImagePrivate::m_mirrored
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QTextureImagePrivate10m_mirrored(
+    Qt3DRender::QTextureImagePrivate *self,
+    bool value) {
+  self->m_mirrored = value;
+}

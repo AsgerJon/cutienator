@@ -1765,3 +1765,59 @@ void ritual_drop_QStyleSheetStyle__QHash_QStyle_SubControl_QRect(
 #endif  // QT_CONFIG(style_stylesheet)
 #endif  // QT_CONFIG(style_windows)
 #endif  // QT_CONFIG(style_stylesheet)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(style_stylesheet)
+#if QT_CONFIG(style_windows)
+#if QT_CONFIG(style_stylesheet)
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/private/qcssparser_p.h>
+
+//  reads the data member QStyle * QStyleSheetStyle::base
+extern "C" Q_DECL_EXPORT
+QStyle *ritual_get_16QStyleSheetStyle4base(QStyleSheetStyle *self) {
+  return self->base;
+}
+
+//  writes the data member QStyle * QStyleSheetStyle::base
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QStyleSheetStyle4base(
+    QStyleSheetStyle *self,
+    QStyle *value) {
+  self->base = value;
+}
+
+//  reads the data member int QStyleSheetStyle::refcount
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QStyleSheetStyle8refcount(QStyleSheetStyle *self) {
+  return self->refcount;
+}
+
+//  writes the data member int QStyleSheetStyle::refcount
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QStyleSheetStyle8refcount(
+    QStyleSheetStyle *self,
+    int value) {
+  self->refcount = value;
+}
+
+//  reads the data member QCss::Parser QStyleSheetStyle::parser
+extern "C" Q_DECL_EXPORT
+QCss::Parser *ritual_get_16QStyleSheetStyle6parser(QStyleSheetStyle *self) {
+  return &self->parser;
+}
+
+//  writes the data member QCss::Parser QStyleSheetStyle::parser
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QStyleSheetStyle6parser(
+    QStyleSheetStyle *self,
+    const QCss::Parser *value) {
+  self->parser = *value;
+}
+
+#endif  // QT_CONFIG(style_stylesheet)
+#endif  // QT_CONFIG(style_windows)
+#endif  // QT_CONFIG(style_stylesheet)

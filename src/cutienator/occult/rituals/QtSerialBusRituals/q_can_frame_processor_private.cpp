@@ -332,3 +332,88 @@ void ritual_drop_QCanFrameProcessorPrivate__std_optional_QtCanBus_UniqueId(
     std::optional<QtCanBus::UniqueId> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtSerialBus/qcanuniqueiddescription.h>
+#include <QtCore/qlist.h>
+
+//  QCanFrameProcessorPrivate::QCanFrameProcessorPrivate()
+extern "C" Q_DECL_EXPORT
+QCanFrameProcessorPrivate *ritual_ZN25QCanFrameProcessorPrivateC1Ev() {
+  return new QCanFrameProcessorPrivate();
+}
+
+//  QCanFrameProcessorPrivate::QCanFrameProcessorPrivate(const
+//      QCanFrameProcessorPrivate &other)
+extern "C" Q_DECL_EXPORT
+QCanFrameProcessorPrivate *ritual_ZN25QCanFrameProcessorPrivateC1ERKS_(
+    const QCanFrameProcessorPrivate *other) {
+  return new QCanFrameProcessorPrivate(*other);
+}
+
+//  reads the data member QCanFrameProcessor::Error
+//      QCanFrameProcessorPrivate::error
+extern "C" Q_DECL_EXPORT
+QCanFrameProcessor::Error ritual_get_25QCanFrameProcessorPrivate5error(
+    QCanFrameProcessorPrivate *self) {
+  return self->error;
+}
+
+//  writes the data member QCanFrameProcessor::Error
+//      QCanFrameProcessorPrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanFrameProcessorPrivate5error(
+    QCanFrameProcessorPrivate *self,
+    QCanFrameProcessor::Error value) {
+  self->error = value;
+}
+
+//  reads the data member QString QCanFrameProcessorPrivate::errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QCanFrameProcessorPrivate11errorString(
+    QCanFrameProcessorPrivate *self) {
+  return new QString(self->errorString);
+}
+
+//  writes the data member QString QCanFrameProcessorPrivate::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanFrameProcessorPrivate11errorString(
+    QCanFrameProcessorPrivate *self,
+    const QString *value) {
+  self->errorString = *value;
+}
+
+//  reads the data member QStringList QCanFrameProcessorPrivate::warnings
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_25QCanFrameProcessorPrivate8warnings(
+    QCanFrameProcessorPrivate *self) {
+  return &self->warnings;
+}
+
+//  writes the data member QStringList QCanFrameProcessorPrivate::warnings
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanFrameProcessorPrivate8warnings(
+    QCanFrameProcessorPrivate *self,
+    const QList<QString> *value) {
+  self->warnings = *value;
+}
+
+//  reads the data member QCanUniqueIdDescription
+//      QCanFrameProcessorPrivate::uidDescription
+extern "C" Q_DECL_EXPORT
+QCanUniqueIdDescription *ritual_get_25QCanFrameProcessorPrivate14uidDescription(
+    QCanFrameProcessorPrivate *self) {
+  return &self->uidDescription;
+}
+
+//  writes the data member QCanUniqueIdDescription
+//      QCanFrameProcessorPrivate::uidDescription
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanFrameProcessorPrivate14uidDescription(
+    QCanFrameProcessorPrivate *self,
+    const QCanUniqueIdDescription *value) {
+  self->uidDescription = *value;
+}

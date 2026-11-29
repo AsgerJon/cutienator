@@ -17,3 +17,47 @@ void ritual_ZN8qt_semunD1Ev(qt_semun *self) {
 }
 
 #endif  // defined(Q_OS_UNIX)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_UNIX)
+
+//  qt_semun::qt_semun()
+extern "C" Q_DECL_EXPORT
+qt_semun *ritual_ZN8qt_semunC1Ev() {
+  return new qt_semun();
+}
+
+//  qt_semun::qt_semun(const qt_semun &other)
+extern "C" Q_DECL_EXPORT
+qt_semun *ritual_ZN8qt_semunC1ERKS_(const qt_semun *other) {
+  return new qt_semun(*other);
+}
+
+//  reads the data member int qt_semun::val
+extern "C" Q_DECL_EXPORT
+int ritual_get_8qt_semun3val(qt_semun *self) {
+  return self->val;
+}
+
+//  writes the data member int qt_semun::val
+extern "C" Q_DECL_EXPORT
+void ritual_set_8qt_semun3val(qt_semun *self, int value) {
+  self->val = value;
+}
+
+//  reads the data member struct semid_ds * qt_semun::buf
+extern "C" Q_DECL_EXPORT
+struct semid_ds *ritual_get_8qt_semun3buf(qt_semun *self) {
+  return self->buf;
+}
+
+//  writes the data member struct semid_ds * qt_semun::buf
+extern "C" Q_DECL_EXPORT
+void ritual_set_8qt_semun3buf(qt_semun *self, struct semid_ds *value) {
+  self->buf = value;
+}
+
+#endif  // defined(Q_OS_UNIX)

@@ -21,3 +21,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV47Runtime5EqualD1Ev(QV4::Runtime::Equal *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Runtime::Equal::Equal()
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::Equal *ritual_ZN3QV47Runtime5EqualC1Ev() {
+  return new QV4::Runtime::Equal();
+}
+
+//  QV4::Runtime::Equal::Equal(const QV4::Runtime::Equal &other)
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::Equal *ritual_ZN3QV47Runtime5EqualC1ERKS1_(
+    const QV4::Runtime::Equal *other) {
+  return new QV4::Runtime::Equal(*other);
+}

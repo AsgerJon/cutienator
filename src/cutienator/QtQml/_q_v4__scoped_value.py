@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +44,8 @@ class ScopedValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QV4::ScopedValue yet. It can be made from Python, in 6
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QV4::ScopedValue that Python
+  can read are attributes, 1 in all: 'ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,6 +115,12 @@ class ScopedValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::ScopedValue, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ptr = Field()
 
   #  Virtual Variables
 
@@ -119,9 +128,31 @@ class ScopedValue(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ptr.GET
+  def _getPtr(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'QV4::Value * QV4::ScopedValue::ptr'.
+    """
+    #  reads the data member Value * QV4::ScopedValue::ptr
+    address = self.uglySide.call('ritual_get_3QV411ScopedValue3ptr')
+    return QV4.Value._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ptr.SET
+  def _setPtr(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value * QV4::ScopedValue::ptr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('ptr', value, QV4.Value, NoneType)
+    #  writes the data member Value * QV4::ScopedValue::ptr
+    self.uglySide.call(
+        'ritual_set_3QV411ScopedValue3ptr', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +161,18 @@ class ScopedValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ScopedValue:
+    """
+    Gives a new QV4::ScopedValue made by Qt's copy constructor: a C++
+    QV4::ScopedValue of its own, which Python owns, holding what this one
+    holds.
+    """
+    return ScopedValue(self)
+
+  def __deepcopy__(self, memo: dict) -> ScopedValue:
+    """As '__copy__': C++ copies a QV4::ScopedValue whole."""
+    return ScopedValue(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

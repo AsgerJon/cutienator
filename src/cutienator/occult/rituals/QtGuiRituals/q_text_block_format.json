@@ -70,6 +70,7 @@
     "ritual_ZN16QTextBlockFormatD1Ev": ["nothing", "address"],
     "ritual_drop_QTextBlockFormat__QList_QTextOption_Tab": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN16QTextBlockFormatC1ERKS_": ["address", "address"]
   }
 }

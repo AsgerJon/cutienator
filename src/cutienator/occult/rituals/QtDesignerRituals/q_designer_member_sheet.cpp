@@ -675,3 +675,24 @@ QString *ritual_own_ZNK20QDesignerMemberSheet9signatureEi(
     int index) {
   return new QString(self->QDesignerMemberSheet::signature(index));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerMemberSheetPrivate *
+//      QDesignerMemberSheet::d
+extern "C" Q_DECL_EXPORT
+QDesignerMemberSheetPrivate *ritual_get_20QDesignerMemberSheet1d(
+    QDesignerMemberSheet *self) {
+  return self->d;
+}
+
+//  writes the data member QDesignerMemberSheetPrivate *
+//      QDesignerMemberSheet::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDesignerMemberSheet1d(
+    QDesignerMemberSheet *self,
+    QDesignerMemberSheetPrivate *value) {
+  self->d = value;
+}

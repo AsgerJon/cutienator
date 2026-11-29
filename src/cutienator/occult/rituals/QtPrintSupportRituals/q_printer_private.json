@@ -32,6 +32,61 @@
     ],
     "ritual_drop_QPrinterPrivate__QList_const_QPicture": [
       "nothing", "address"
+    ],
+    "ritual_ZN15QPrinterPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_15QPrinterPrivate11printerMode": ["int", "address"],
+    "ritual_set_15QPrinterPrivate11printerMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QPrinterPrivate12outputFormat": ["int", "address"],
+    "ritual_set_15QPrinterPrivate12outputFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QPrinterPrivate11printEngine": ["address", "address"],
+    "ritual_set_15QPrinterPrivate11printEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPrinterPrivate11paintEngine": ["address", "address"],
+    "ritual_set_15QPrinterPrivate11paintEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPrinterPrivate15realPrintEngine": ["address", "address"],
+    "ritual_set_15QPrinterPrivate15realPrintEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPrinterPrivate15realPaintEngine": ["address", "address"],
+    "ritual_set_15QPrinterPrivate15realPaintEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPrinterPrivate13previewEngine": ["address", "address"],
+    "ritual_set_15QPrinterPrivate13previewEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPrinterPrivate5q_ptr": ["address", "address"],
+    "ritual_set_15QPrinterPrivate5q_ptr": ["nothing", "address", "address"],
+    "ritual_get_15QPrinterPrivate10printRange": ["int", "address"],
+    "ritual_set_15QPrinterPrivate10printRange": ["nothing", "address", "int"],
+    "ritual_get_15QPrinterPrivate18use_default_engine": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QPrinterPrivate18use_default_engine": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QPrinterPrivate19had_default_engines": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QPrinterPrivate19had_default_engines": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QPrinterPrivate12validPrinter": ["unsigned int", "address"],
+    "ritual_set_15QPrinterPrivate12validPrinter": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QPrinterPrivate20hasCustomPageMargins": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QPrinterPrivate20hasCustomPageMargins": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

@@ -36,3 +36,24 @@ void ritual_ZN16QDesktopServicesD1Ev(QDesktopServices *self) {
 }
 
 #endif  // !defined(QT_NO_DESKTOPSERVICES)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DESKTOPSERVICES)
+
+//  QDesktopServices::QDesktopServices()
+extern "C" Q_DECL_EXPORT
+QDesktopServices *ritual_ZN16QDesktopServicesC1Ev() {
+  return new QDesktopServices();
+}
+
+//  QDesktopServices::QDesktopServices(const QDesktopServices &other)
+extern "C" Q_DECL_EXPORT
+QDesktopServices *ritual_ZN16QDesktopServicesC1ERKS_(
+    const QDesktopServices *other) {
+  return new QDesktopServices(*other);
+}
+
+#endif  // !defined(QT_NO_DESKTOPSERVICES)

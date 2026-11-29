@@ -248,6 +248,7 @@
     "ritual_ZN8qfloat16C2IivEET_": ["address", "int"],
     "ritual_ZN8qfloat16C2IdvEET_": ["address", "double"],
     "ritual_ZN8qfloat16C2IbvEET_": ["address", "bool"],
-    "ritual_ZN8qfloat16C2IxvEET_": ["address", "long long"]
+    "ritual_ZN8qfloat16C2IxvEET_": ["address", "long long"],
+    "ritual_ZN8qfloat16C1ERKS_": ["address", "address"]
   }
 }

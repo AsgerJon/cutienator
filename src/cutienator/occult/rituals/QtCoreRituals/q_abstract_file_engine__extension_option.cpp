@@ -13,3 +13,21 @@ void ritual_ZN19QAbstractFileEngine15ExtensionOptionD1Ev(
     QAbstractFileEngine::ExtensionOption *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAbstractFileEngine::ExtensionOption::ExtensionOption()
+extern "C" Q_DECL_EXPORT
+QAbstractFileEngine::ExtensionOption *ritual_ZN19QAbstractFileEngine15ExtensionOptionC1Ev() {
+  return new QAbstractFileEngine::ExtensionOption();
+}
+
+//  QAbstractFileEngine::ExtensionOption::ExtensionOption(const
+//      QAbstractFileEngine::ExtensionOption &other)
+extern "C" Q_DECL_EXPORT
+QAbstractFileEngine::ExtensionOption *ritual_ZN19QAbstractFileEngine15ExtensionOptionC1ERKS0_(
+    const QAbstractFileEngine::ExtensionOption *other) {
+  return new QAbstractFileEngine::ExtensionOption(*other);
+}

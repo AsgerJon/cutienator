@@ -23,6 +23,10 @@
     "ritual_ZN19QQuickShapeGradient9setSpreadENS_10SpreadModeE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN19QQuickShapeGradient13spreadChangedEv": ["nothing", "address"]
+    "ritual_ZN19QQuickShapeGradient13spreadChangedEv": ["nothing", "address"],
+    "ritual_get_19QQuickShapeGradient8m_spread": ["int", "address"],
+    "ritual_set_19QQuickShapeGradient8m_spread": [
+      "nothing", "address", "int"
+    ]
   }
 }

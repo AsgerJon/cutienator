@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QQuickShapeTextureFillMaterial(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickShapeTextureFillMaterial that has a ritual and
   that Python can call so far, 6 names in all: 'type', 'compare',
   'createShader', 'node', 'dummyTexture', 'setDummyTexture'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickShapeTextureFillMaterial that Python can read are attributes, 2 in
+  all: 'm_node', 'm_dummyTexture'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +106,47 @@ class QQuickShapeTextureFillMaterial(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeTextureFillMaterial, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_node = Field()
+  m_dummyTexture = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_node.GET
+  def _getM_node(self) -> Optional[QQuickShapeGenericStrokeFillNode]:
+    """
+    Reads Qt's data member 'QQuickShapeGenericStrokeFillNode *
+    QQuickShapeTextureFillMaterial::m_node'.
+    """
+    #  reads the data member QQuickShapeGenericStrokeFillNode *
+    #      QQuickShapeTextureFillMaterial::m_node
+    address = self.uglySide.call(
+        'ritual_get_30QQuickShapeTextureFillMaterial6m_node',
+    )
+    from . import QQuickShapeGenericStrokeFillNode
+    return QQuickShapeGenericStrokeFillNode._cuteAt(address)
+
+  @m_dummyTexture.GET
+  def _getM_dummyTexture(self) -> Optional[QSGPlainTexture]:
+    """
+    Reads Qt's data member 'QSGPlainTexture *
+    QQuickShapeTextureFillMaterial::m_dummyTexture'.
+    """
+    #  reads the data member QSGPlainTexture *
+    #      QQuickShapeTextureFillMaterial::m_dummyTexture
+    address = self.uglySide.call(
+        'ritual_get_30QQuickShapeTextureFillMaterial14m_dummyTexture',
+    )
+    from ..QtQuick import QSGPlainTexture
+    return QSGPlainTexture._cuteAt(address)
 
   def type(self) -> Optional[QSGMaterialType]:
     """
@@ -246,6 +285,41 @@ class QQuickShapeTextureFillMaterial(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_node.SET
+  def _setM_node(self, value: QQuickShapeGenericStrokeFillNode) -> None:
+    """
+    Writes Qt's data member 'QQuickShapeGenericStrokeFillNode *
+    QQuickShapeTextureFillMaterial::m_node'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickShapeGenericStrokeFillNode
+    if not isinstance(value, (QQuickShapeGenericStrokeFillNode, NoneType)):
+      raise TypeException(
+          'm_node', value, QQuickShapeGenericStrokeFillNode, NoneType)
+    #  writes the data member QQuickShapeGenericStrokeFillNode *
+    #      QQuickShapeTextureFillMaterial::m_node
+    self.uglySide.call(
+        'ritual_set_30QQuickShapeTextureFillMaterial6m_node',
+        self._addressOf(value),
+    )
+
+  @m_dummyTexture.SET
+  def _setM_dummyTexture(self, value: QSGPlainTexture) -> None:
+    """
+    Writes Qt's data member 'QSGPlainTexture *
+    QQuickShapeTextureFillMaterial::m_dummyTexture'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGPlainTexture
+    if not isinstance(value, (QSGPlainTexture, NoneType)):
+      raise TypeException('m_dummyTexture', value, QSGPlainTexture, NoneType)
+    #  writes the data member QSGPlainTexture *
+    #      QQuickShapeTextureFillMaterial::m_dummyTexture
+    self.uglySide.call(
+        'ritual_set_30QQuickShapeTextureFillMaterial14m_dummyTexture',
+        self._addressOf(value),
+    )
 
   @overload(QSGPlainTexture)
   @overload(NoneType)

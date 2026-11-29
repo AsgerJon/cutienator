@@ -12,6 +12,28 @@
     ],
     "ritual_ZN25QXmlStreamPrivateTagStack13tagStack_pushEv": [
       "address", "address"
+    ],
+    "ritual_get_25QXmlStreamPrivateTagStack21tagStackStringStorage": [
+      "text", "address"
+    ],
+    "ritual_set_25QXmlStreamPrivateTagStack21tagStackStringStorage": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_25QXmlStreamPrivateTagStack25tagStackStringStorageSize": [
+      "long long", "address"
+    ],
+    "ritual_set_25QXmlStreamPrivateTagStack25tagStackStringStorageSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_25QXmlStreamPrivateTagStack32initialTagStackStringStorageSize": [
+      "long long", "address"
+    ],
+    "ritual_set_25QXmlStreamPrivateTagStack32initialTagStackStringStorageSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_25QXmlStreamPrivateTagStack8tagsDone": ["bool", "address"],
+    "ritual_set_25QXmlStreamPrivateTagStack8tagsDone": [
+      "nothing", "address", "bool"
     ]
   }
 }

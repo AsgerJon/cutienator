@@ -9,8 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -100,6 +103,21 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     to hand over yet.
   - Qt's 'void QPainter::setBrush(QBrush &&brush)': takes a type Python has
     no way to hand over yet.
+  - Qt's 'void QPainter::drawLines(const QList<QLineF> &lines)': takes in
+    Python what 'void QPainter::drawLines(const QList<QLineF> &lines)' takes.
+  - Qt's 'void QPainter::drawLines(const QList<QPointF> &pointPairs)': takes
+    in Python what 'void QPainter::drawLines(const QList<QPointF>
+    &pointPairs)' takes.
+  - Qt's 'void QPainter::drawLines(const QList<QLine> &lines)': takes in
+    Python what 'void QPainter::drawLines(const QList<QLine> &lines)' takes.
+  - Qt's 'void QPainter::drawLines(const QList<QPoint> &pointPairs)': takes
+    in Python what 'void QPainter::drawLines(const QList<QPoint>
+    &pointPairs)' takes.
+  - Qt's 'void QPainter::drawRects(const QList<QRectF> &rectangles)': takes
+    in Python what 'void QPainter::drawRects(const QList<QRectF> &rects)'
+    takes.
+  - Qt's 'void QPainter::drawRects(const QList<QRect> &rectangles)': takes in
+    Python what 'void QPainter::drawRects(const QList<QRect> &rects)' takes.
 
   What has no ritual
   ------------------
@@ -209,9 +227,11 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QPainter::PixmapFragment that has a ritual and
-    that Python can call so far, 1 name in all: 'create'. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    that Python can call so far, 1 name in all: 'create'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QPainter::PixmapFragment that Python can read are attributes, 10 in all:
+    'x', 'y', 'sourceLeft', 'sourceTop', 'width', 'height', 'scaleX',
+    'scaleY', 'rotation', 'opacity'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -326,6 +346,22 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QPainter::PixmapFragment, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    x = Field()
+    y = Field()
+    sourceLeft = Field()
+    sourceTop = Field()
+    width = Field()
+    height = Field()
+    scaleX = Field()
+    scaleY = Field()
+    rotation = Field()
+    opacity = Field()
 
     #  Virtual Variables
 
@@ -333,9 +369,227 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @x.GET
+    def _getX(self) -> float:
+      """
+      Reads Qt's data member 'qreal QPainter::PixmapFragment::x'.
+      """
+      #  reads the data member qreal QPainter::PixmapFragment::x
+      return self.uglySide.call('ritual_get_8QPainter14PixmapFragment1x')
+
+    @y.GET
+    def _getY(self) -> float:
+      """
+      Reads Qt's data member 'qreal QPainter::PixmapFragment::y'.
+      """
+      #  reads the data member qreal QPainter::PixmapFragment::y
+      return self.uglySide.call('ritual_get_8QPainter14PixmapFragment1y')
+
+    @sourceLeft.GET
+    def _getSourceLeft(self) -> float:
+      """
+      Reads Qt's data member 'qreal QPainter::PixmapFragment::sourceLeft'.
+      """
+      #  reads the data member qreal QPainter::PixmapFragment::sourceLeft
+      return self.uglySide.call(
+          'ritual_get_8QPainter14PixmapFragment10sourceLeft',
+      )
+
+    @sourceTop.GET
+    def _getSourceTop(self) -> float:
+      """
+      Reads Qt's data member 'qreal QPainter::PixmapFragment::sourceTop'.
+      """
+      #  reads the data member qreal QPainter::PixmapFragment::sourceTop
+      return self.uglySide.call(
+          'ritual_get_8QPainter14PixmapFragment9sourceTop',
+      )
+
+    @width.GET
+    def _getWidth(self) -> float:
+      """
+      Reads Qt's data member 'qreal QPainter::PixmapFragment::width'.
+      """
+      #  reads the data member qreal QPainter::PixmapFragment::width
+      return self.uglySide.call('ritual_get_8QPainter14PixmapFragment5width')
+
+    @height.GET
+    def _getHeight(self) -> float:
+      """
+      Reads Qt's data member 'qreal QPainter::PixmapFragment::height'.
+      """
+      #  reads the data member qreal QPainter::PixmapFragment::height
+      return self.uglySide.call(
+          'ritual_get_8QPainter14PixmapFragment6height',
+      )
+
+    @scaleX.GET
+    def _getScaleX(self) -> float:
+      """
+      Reads Qt's data member 'qreal QPainter::PixmapFragment::scaleX'.
+      """
+      #  reads the data member qreal QPainter::PixmapFragment::scaleX
+      return self.uglySide.call(
+          'ritual_get_8QPainter14PixmapFragment6scaleX',
+      )
+
+    @scaleY.GET
+    def _getScaleY(self) -> float:
+      """
+      Reads Qt's data member 'qreal QPainter::PixmapFragment::scaleY'.
+      """
+      #  reads the data member qreal QPainter::PixmapFragment::scaleY
+      return self.uglySide.call(
+          'ritual_get_8QPainter14PixmapFragment6scaleY',
+      )
+
+    @rotation.GET
+    def _getRotation(self) -> float:
+      """
+      Reads Qt's data member 'qreal QPainter::PixmapFragment::rotation'.
+      """
+      #  reads the data member qreal QPainter::PixmapFragment::rotation
+      return self.uglySide.call(
+          'ritual_get_8QPainter14PixmapFragment8rotation',
+      )
+
+    @opacity.GET
+    def _getOpacity(self) -> float:
+      """
+      Reads Qt's data member 'qreal QPainter::PixmapFragment::opacity'.
+      """
+      #  reads the data member qreal QPainter::PixmapFragment::opacity
+      return self.uglySide.call(
+          'ritual_get_8QPainter14PixmapFragment7opacity',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @x.SET
+    def _setX(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QPainter::PixmapFragment::x'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('x', value, int, float)
+      #  writes the data member qreal QPainter::PixmapFragment::x
+      self.uglySide.call('ritual_set_8QPainter14PixmapFragment1x', value)
+
+    @y.SET
+    def _setY(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QPainter::PixmapFragment::y'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('y', value, int, float)
+      #  writes the data member qreal QPainter::PixmapFragment::y
+      self.uglySide.call('ritual_set_8QPainter14PixmapFragment1y', value)
+
+    @sourceLeft.SET
+    def _setSourceLeft(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QPainter::PixmapFragment::sourceLeft'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('sourceLeft', value, int, float)
+      #  writes the data member qreal QPainter::PixmapFragment::sourceLeft
+      self.uglySide.call(
+          'ritual_set_8QPainter14PixmapFragment10sourceLeft', value,
+      )
+
+    @sourceTop.SET
+    def _setSourceTop(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QPainter::PixmapFragment::sourceTop'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('sourceTop', value, int, float)
+      #  writes the data member qreal QPainter::PixmapFragment::sourceTop
+      self.uglySide.call(
+          'ritual_set_8QPainter14PixmapFragment9sourceTop', value,
+      )
+
+    @width.SET
+    def _setWidth(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QPainter::PixmapFragment::width'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('width', value, int, float)
+      #  writes the data member qreal QPainter::PixmapFragment::width
+      self.uglySide.call('ritual_set_8QPainter14PixmapFragment5width', value)
+
+    @height.SET
+    def _setHeight(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QPainter::PixmapFragment::height'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('height', value, int, float)
+      #  writes the data member qreal QPainter::PixmapFragment::height
+      self.uglySide.call(
+          'ritual_set_8QPainter14PixmapFragment6height', value,
+      )
+
+    @scaleX.SET
+    def _setScaleX(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QPainter::PixmapFragment::scaleX'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('scaleX', value, int, float)
+      #  writes the data member qreal QPainter::PixmapFragment::scaleX
+      self.uglySide.call(
+          'ritual_set_8QPainter14PixmapFragment6scaleX', value,
+      )
+
+    @scaleY.SET
+    def _setScaleY(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QPainter::PixmapFragment::scaleY'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('scaleY', value, int, float)
+      #  writes the data member qreal QPainter::PixmapFragment::scaleY
+      self.uglySide.call(
+          'ritual_set_8QPainter14PixmapFragment6scaleY', value,
+      )
+
+    @rotation.SET
+    def _setRotation(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QPainter::PixmapFragment::rotation'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('rotation', value, int, float)
+      #  writes the data member qreal QPainter::PixmapFragment::rotation
+      self.uglySide.call(
+          'ritual_set_8QPainter14PixmapFragment8rotation', value,
+      )
+
+    @opacity.SET
+    def _setOpacity(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QPainter::PixmapFragment::opacity'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('opacity', value, int, float)
+      #  writes the data member qreal QPainter::PixmapFragment::opacity
+      self.uglySide.call(
+          'ritual_set_8QPainter14PixmapFragment7opacity', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,9 +599,59 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> PixmapFragment:
+      """
+      Gives a new QPainter::PixmapFragment made by Qt's copy constructor: a
+      C++ QPainter::PixmapFragment of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QPainter.PixmapFragment(self)
+
+    def __deepcopy__(self, memo: dict) -> PixmapFragment:
+      """As '__copy__': C++ copies a QPainter::PixmapFragment whole."""
+      return QPainter.PixmapFragment(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPainter::PixmapFragment::PixmapFragment()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpainter-pixmapfragment.html#PixmapFragment
+      """
+      #  QPainter::PixmapFragment::PixmapFragment()
+      self._noteCreation(QPainter.PixmapFragment, lambda: Rituals.call(
+          'ritual_ZN8QPainter14PixmapFragmentC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QPainter.PixmapFragment) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPainter::PixmapFragment::PixmapFragment(const
+      QPainter::PixmapFragment &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpainter-pixmapfragment.html#PixmapFragment
+
+      Parameters
+      ----------
+
+      other : QPainter.PixmapFragment
+        Passed on as a value: Qt reads the C++ QPainter::PixmapFragment,
+        which stays Python's own.
+      """
+      #  QPainter::PixmapFragment::PixmapFragment(const
+      #      QPainter::PixmapFragment &other)
+      self._noteCreation(QPainter.PixmapFragment, lambda: Rituals.call(
+          'ritual_ZN8QPainter14PixmapFragmentC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -368,6 +672,19 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QPainter::PixmapFragment>': the list of
+  #  QPainter::PixmapFragment, which 'QList[PixmapFragment]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QPainter::PixmapFragment.
+  QList.createKind(
+      PixmapFragment, 'value',
+      make='ritual_list_make_QPainter__PixmapFragment',
+      add='ritual_list_add_QPainter__PixmapFragment',
+      size='ritual_list_size_QPainter__PixmapFragment',
+      at='ritual_list_at_QPainter__PixmapFragment',
+      drop='ritual_list_drop_QPainter__PixmapFragment',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1943,29 +2260,25 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     #  void QPainter::drawPoint(int x, int y)
     self.uglySide.call('ritual_ZN8QPainter9drawPointEii', x, y)
 
-  @overload(QPointF, int)
-  @overload(NoneType, int)
-  def drawPoints(self, points: Optional[QPointF], pointCount: int) -> None:
+  @overload(QList[QPointF])
+  def drawPoints(self, points: QList[QPointF]) -> None:
     """
-    Calls Qt's 'void QPainter::drawPoints(const QPointF *points, int
-    pointCount)'.
+    Calls Qt's 'void QPainter::drawPoints(const QList<QPointF> &points)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawPoints
 
     Parameters
     ----------
 
-    points : Optional[QPointF]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    pointCount : int
-      Passed on as it is.
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    #  void QPainter::drawPoints(const QPointF *points, int pointCount)
+    #  void QPainter::drawPoints(const QList<QPointF> &points)
     self.uglySide.call(
-        'ritual_ZN8QPainter10drawPointsEPK7QPointFi',
-        self._addressOf(points, 'QPointF'), pointCount,
+        'ritual_listed_ZN8QPainter10drawPointsEPK7QPointFi',
+        self._valueOf(points),
     )
 
   @overload(QPolygonF)
@@ -1987,28 +2300,25 @@ class QPainter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QPainter10drawPointsERK9QPolygonF', self._valueOf(points),
     )
 
-  @overload(QPoint, int)
-  def drawPoints(self, points: Optional[QPoint], pointCount: int) -> None:
+  @overload(QList[QPoint])
+  def drawPoints(self, points: QList[QPoint]) -> None:
     """
-    Calls Qt's 'void QPainter::drawPoints(const QPoint *points, int
-    pointCount)'.
+    Calls Qt's 'void QPainter::drawPoints(const QList<QPoint> &points)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawPoints
 
     Parameters
     ----------
 
-    points : Optional[QPoint]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    pointCount : int
-      Passed on as it is.
+    points : QList[QPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    #  void QPainter::drawPoints(const QPoint *points, int pointCount)
+    #  void QPainter::drawPoints(const QList<QPoint> &points)
     self.uglySide.call(
-        'ritual_ZN8QPainter10drawPointsEPK6QPointi',
-        self._addressOf(points), pointCount,
+        'ritual_listed_ZN8QPainter10drawPointsEPK6QPointi',
+        self._valueOf(points),
     )
 
   @overload(QPolygon)
@@ -2141,31 +2451,6 @@ class QPainter(CuteMixin, metaclass=MetaCute):
         self._valueOf(p1, 'QPointF'), self._valueOf(p2, 'QPointF'),
     )
 
-  @overload(QLineF, int)
-  @overload(NoneType, int)
-  def drawLines(self, lines: Optional[QLineF], lineCount: int) -> None:
-    """
-    Calls Qt's 'void QPainter::drawLines(const QLineF *lines, int
-    lineCount)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawLines
-
-    Parameters
-    ----------
-
-    lines : Optional[QLineF]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    lineCount : int
-      Passed on as it is.
-    """
-    #  void QPainter::drawLines(const QLineF *lines, int lineCount)
-    self.uglySide.call(
-        'ritual_ZN8QPainter9drawLinesEPK6QLineFi',
-        self._addressOf(lines), lineCount,
-    )
-
   @overload(QList[QLineF])
   def drawLines(self, lines: QList[QLineF]) -> None:
     """
@@ -2183,32 +2468,8 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QPainter::drawLines(const QList<QLineF> &lines)
     self.uglySide.call(
-        'ritual_ZN8QPainter9drawLinesERK5QListI6QLineFE',
+        'ritual_listed_ZN8QPainter9drawLinesEPK6QLineFi',
         self._valueOf(lines),
-    )
-
-  @overload(QPointF, int)
-  def drawLines(self, pointPairs: Optional[QPointF], lineCount: int) -> None:
-    """
-    Calls Qt's 'void QPainter::drawLines(const QPointF *pointPairs, int
-    lineCount)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawLines
-
-    Parameters
-    ----------
-
-    pointPairs : Optional[QPointF]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    lineCount : int
-      Passed on as it is.
-    """
-    #  void QPainter::drawLines(const QPointF *pointPairs, int lineCount)
-    self.uglySide.call(
-        'ritual_ZN8QPainter9drawLinesEPK7QPointFi',
-        self._addressOf(pointPairs, 'QPointF'), lineCount,
     )
 
   @overload(QList[QPointF])
@@ -2228,31 +2489,8 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QPainter::drawLines(const QList<QPointF> &pointPairs)
     self.uglySide.call(
-        'ritual_ZN8QPainter9drawLinesERK5QListI7QPointFE',
+        'ritual_listed_ZN8QPainter9drawLinesEPK7QPointFi',
         self._valueOf(pointPairs),
-    )
-
-  @overload(QLine, int)
-  def drawLines(self, lines: Optional[QLine], lineCount: int) -> None:
-    """
-    Calls Qt's 'void QPainter::drawLines(const QLine *lines, int lineCount)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawLines
-
-    Parameters
-    ----------
-
-    lines : Optional[QLine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    lineCount : int
-      Passed on as it is.
-    """
-    #  void QPainter::drawLines(const QLine *lines, int lineCount)
-    self.uglySide.call(
-        'ritual_ZN8QPainter9drawLinesEPK5QLinei',
-        self._addressOf(lines), lineCount,
     )
 
   @overload(QList[QLine])
@@ -2272,32 +2510,8 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QPainter::drawLines(const QList<QLine> &lines)
     self.uglySide.call(
-        'ritual_ZN8QPainter9drawLinesERK5QListI5QLineE',
+        'ritual_listed_ZN8QPainter9drawLinesEPK5QLinei',
         self._valueOf(lines),
-    )
-
-  @overload(QPoint, int)
-  def drawLines(self, pointPairs: Optional[QPoint], lineCount: int) -> None:
-    """
-    Calls Qt's 'void QPainter::drawLines(const QPoint *pointPairs, int
-    lineCount)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawLines
-
-    Parameters
-    ----------
-
-    pointPairs : Optional[QPoint]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    lineCount : int
-      Passed on as it is.
-    """
-    #  void QPainter::drawLines(const QPoint *pointPairs, int lineCount)
-    self.uglySide.call(
-        'ritual_ZN8QPainter9drawLinesEPK6QPointi',
-        self._addressOf(pointPairs), lineCount,
     )
 
   @overload(QList[QPoint])
@@ -2317,7 +2531,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QPainter::drawLines(const QList<QPoint> &pointPairs)
     self.uglySide.call(
-        'ritual_ZN8QPainter9drawLinesERK5QListI6QPointE',
+        'ritual_listed_ZN8QPainter9drawLinesEPK6QPointi',
         self._valueOf(pointPairs),
     )
 
@@ -2383,94 +2597,46 @@ class QPainter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QPainter8drawRectERK5QRect', self._valueOf(rect),
     )
 
-  @overload(QRectF, int)
-  @overload(NoneType, int)
-  def drawRects(self, rects: Optional[QRectF], rectCount: int) -> None:
-    """
-    Calls Qt's 'void QPainter::drawRects(const QRectF *rects, int
-    rectCount)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawRects
-
-    Parameters
-    ----------
-
-    rects : Optional[QRectF]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    rectCount : int
-      Passed on as it is.
-    """
-    #  void QPainter::drawRects(const QRectF *rects, int rectCount)
-    self.uglySide.call(
-        'ritual_ZN8QPainter9drawRectsEPK6QRectFi',
-        self._addressOf(rects), rectCount,
-    )
-
   @overload(QList[QRectF])
-  def drawRects(self, rectangles: QList[QRectF]) -> None:
+  def drawRects(self, rects: QList[QRectF]) -> None:
     """
-    Calls Qt's 'void QPainter::drawRects(const QList<QRectF> &rectangles)'.
+    Calls Qt's 'void QPainter::drawRects(const QList<QRectF> &rects)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawRects
 
     Parameters
     ----------
 
-    rectangles : QList[QRectF]
+    rects : QList[QRectF]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QPainter::drawRects(const QList<QRectF> &rectangles)
+    #  void QPainter::drawRects(const QList<QRectF> &rects)
     self.uglySide.call(
-        'ritual_ZN8QPainter9drawRectsERK5QListI6QRectFE',
-        self._valueOf(rectangles),
-    )
-
-  @overload(QRect, int)
-  def drawRects(self, rects: Optional[QRect], rectCount: int) -> None:
-    """
-    Calls Qt's 'void QPainter::drawRects(const QRect *rects, int rectCount)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawRects
-
-    Parameters
-    ----------
-
-    rects : Optional[QRect]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    rectCount : int
-      Passed on as it is.
-    """
-    #  void QPainter::drawRects(const QRect *rects, int rectCount)
-    self.uglySide.call(
-        'ritual_ZN8QPainter9drawRectsEPK5QRecti',
-        self._addressOf(rects), rectCount,
+        'ritual_listed_ZN8QPainter9drawRectsEPK6QRectFi',
+        self._valueOf(rects),
     )
 
   @overload(QList[QRect])
-  def drawRects(self, rectangles: QList[QRect]) -> None:
+  def drawRects(self, rects: QList[QRect]) -> None:
     """
-    Calls Qt's 'void QPainter::drawRects(const QList<QRect> &rectangles)'.
+    Calls Qt's 'void QPainter::drawRects(const QList<QRect> &rects)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawRects
 
     Parameters
     ----------
 
-    rectangles : QList[QRect]
+    rects : QList[QRect]
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QPainter::drawRects(const QList<QRect> &rectangles)
+    #  void QPainter::drawRects(const QList<QRect> &rects)
     self.uglySide.call(
-        'ritual_ZN8QPainter9drawRectsERK5QListI5QRectE',
-        self._valueOf(rectangles),
+        'ritual_listed_ZN8QPainter9drawRectsEPK5QRecti',
+        self._valueOf(rects),
     )
 
   @overload(QRectF)
@@ -2589,29 +2755,25 @@ class QPainter(CuteMixin, metaclass=MetaCute):
         self._valueOf(center), rx, ry,
     )
 
-  @overload(QPointF, int)
-  @overload(NoneType, int)
-  def drawPolyline(self, points: Optional[QPointF], pointCount: int) -> None:
+  @overload(QList[QPointF])
+  def drawPolyline(self, points: QList[QPointF]) -> None:
     """
-    Calls Qt's 'void QPainter::drawPolyline(const QPointF *points, int
-    pointCount)'.
+    Calls Qt's 'void QPainter::drawPolyline(const QList<QPointF> &points)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawPolyline
 
     Parameters
     ----------
 
-    points : Optional[QPointF]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    pointCount : int
-      Passed on as it is.
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    #  void QPainter::drawPolyline(const QPointF *points, int pointCount)
+    #  void QPainter::drawPolyline(const QList<QPointF> &points)
     self.uglySide.call(
-        'ritual_ZN8QPainter12drawPolylineEPK7QPointFi',
-        self._addressOf(points, 'QPointF'), pointCount,
+        'ritual_listed_ZN8QPainter12drawPolylineEPK7QPointFi',
+        self._valueOf(points),
     )
 
   @overload(QPolygonF)
@@ -2634,28 +2796,25 @@ class QPainter(CuteMixin, metaclass=MetaCute):
         self._valueOf(polyline),
     )
 
-  @overload(QPoint, int)
-  def drawPolyline(self, points: Optional[QPoint], pointCount: int) -> None:
+  @overload(QList[QPoint])
+  def drawPolyline(self, points: QList[QPoint]) -> None:
     """
-    Calls Qt's 'void QPainter::drawPolyline(const QPoint *points, int
-    pointCount)'.
+    Calls Qt's 'void QPainter::drawPolyline(const QList<QPoint> &points)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawPolyline
 
     Parameters
     ----------
 
-    points : Optional[QPoint]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    pointCount : int
-      Passed on as it is.
+    points : QList[QPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    #  void QPainter::drawPolyline(const QPoint *points, int pointCount)
+    #  void QPainter::drawPolyline(const QList<QPoint> &points)
     self.uglySide.call(
-        'ritual_ZN8QPainter12drawPolylineEPK6QPointi',
-        self._addressOf(points), pointCount,
+        'ritual_listed_ZN8QPainter12drawPolylineEPK6QPointi',
+        self._valueOf(points),
     )
 
   @overload(QPolygon)
@@ -2678,41 +2837,36 @@ class QPainter(CuteMixin, metaclass=MetaCute):
         self._valueOf(polygon),
     )
 
-  @overload(QPointF, int)
-  @overload(NoneType, int)
-  @overload(QPointF, int, Qt.FillRule)
-  @overload(NoneType, int, Qt.FillRule)
+  @overload(QList[QPointF])
+  @overload(QList[QPointF], Qt.FillRule)
   def drawPolygon(
       self,
-      points: Optional[QPointF],
-      pointCount: int,
+      points: QList[QPointF],
       fillRule: Qt.FillRule = Qt.FillRule.OddEvenFill,
   ) -> None:
     """
-    Calls Qt's 'void QPainter::drawPolygon(const QPointF *points, int
-    pointCount, Qt::FillRule fillRule)'.
+    Calls Qt's 'void QPainter::drawPolygon(const QList<QPointF> &points,
+    Qt::FillRule fillRule)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawPolygon
 
     Parameters
     ----------
 
-    points : Optional[QPointF]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    pointCount : int
-      Passed on as it is.
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
 
     fillRule : Qt.FillRule
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.FillRule.OddEvenFill.
     """
-    #  void QPainter::drawPolygon(const QPointF *points, int pointCount,
-    #      Qt::FillRule fillRule)
+    #  void QPainter::drawPolygon(const QList<QPointF> &points, Qt::FillRule
+    #      fillRule)
     self.uglySide.call(
-        'ritual_ZN8QPainter11drawPolygonEPK7QPointFiN2Qt8FillRuleE',
-        self._addressOf(points, 'QPointF'), pointCount, fillRule.value,
+        'ritual_listed_ZN8QPainter11drawPolygonEPK7QPointFiN2Qt8FillRuleE',
+        self._valueOf(points), fillRule.value,
     )
 
   @overload(QPolygonF)
@@ -2746,39 +2900,36 @@ class QPainter(CuteMixin, metaclass=MetaCute):
         self._valueOf(polygon), fillRule.value,
     )
 
-  @overload(QPoint, int)
-  @overload(QPoint, int, Qt.FillRule)
+  @overload(QList[QPoint])
+  @overload(QList[QPoint], Qt.FillRule)
   def drawPolygon(
       self,
-      points: Optional[QPoint],
-      pointCount: int,
+      points: QList[QPoint],
       fillRule: Qt.FillRule = Qt.FillRule.OddEvenFill,
   ) -> None:
     """
-    Calls Qt's 'void QPainter::drawPolygon(const QPoint *points, int
-    pointCount, Qt::FillRule fillRule)'.
+    Calls Qt's 'void QPainter::drawPolygon(const QList<QPoint> &points,
+    Qt::FillRule fillRule)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawPolygon
 
     Parameters
     ----------
 
-    points : Optional[QPoint]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    pointCount : int
-      Passed on as it is.
+    points : QList[QPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
 
     fillRule : Qt.FillRule
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.FillRule.OddEvenFill.
     """
-    #  void QPainter::drawPolygon(const QPoint *points, int pointCount,
-    #      Qt::FillRule fillRule)
+    #  void QPainter::drawPolygon(const QList<QPoint> &points, Qt::FillRule
+    #      fillRule)
     self.uglySide.call(
-        'ritual_ZN8QPainter11drawPolygonEPK6QPointiN2Qt8FillRuleE',
-        self._addressOf(points), pointCount, fillRule.value,
+        'ritual_listed_ZN8QPainter11drawPolygonEPK6QPointiN2Qt8FillRuleE',
+        self._valueOf(points), fillRule.value,
     )
 
   @overload(QPolygon)
@@ -2812,34 +2963,26 @@ class QPainter(CuteMixin, metaclass=MetaCute):
         self._valueOf(polygon), fillRule.value,
     )
 
-  @overload(QPointF, int)
-  @overload(NoneType, int)
-  def drawConvexPolygon(
-      self,
-      points: Optional[QPointF],
-      pointCount: int,
-  ) -> None:
+  @overload(QList[QPointF])
+  def drawConvexPolygon(self, points: QList[QPointF]) -> None:
     """
-    Calls Qt's 'void QPainter::drawConvexPolygon(const QPointF *points, int
-    pointCount)'.
+    Calls Qt's 'void QPainter::drawConvexPolygon(const QList<QPointF>
+    &points)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawConvexPolygon
 
     Parameters
     ----------
 
-    points : Optional[QPointF]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    pointCount : int
-      Passed on as it is.
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    #  void QPainter::drawConvexPolygon(const QPointF *points, int
-    #      pointCount)
+    #  void QPainter::drawConvexPolygon(const QList<QPointF> &points)
     self.uglySide.call(
-        'ritual_ZN8QPainter17drawConvexPolygonEPK7QPointFi',
-        self._addressOf(points, 'QPointF'), pointCount,
+        'ritual_listed_ZN8QPainter17drawConvexPolygonEPK7QPointFi',
+        self._valueOf(points),
     )
 
   @overload(QPolygonF)
@@ -2862,32 +3005,26 @@ class QPainter(CuteMixin, metaclass=MetaCute):
         self._valueOf(polygon),
     )
 
-  @overload(QPoint, int)
-  def drawConvexPolygon(
-      self,
-      points: Optional[QPoint],
-      pointCount: int,
-  ) -> None:
+  @overload(QList[QPoint])
+  def drawConvexPolygon(self, points: QList[QPoint]) -> None:
     """
-    Calls Qt's 'void QPainter::drawConvexPolygon(const QPoint *points, int
-    pointCount)'.
+    Calls Qt's 'void QPainter::drawConvexPolygon(const QList<QPoint>
+    &points)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawConvexPolygon
 
     Parameters
     ----------
 
-    points : Optional[QPoint]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    pointCount : int
-      Passed on as it is.
+    points : QList[QPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    #  void QPainter::drawConvexPolygon(const QPoint *points, int pointCount)
+    #  void QPainter::drawConvexPolygon(const QList<QPoint> &points)
     self.uglySide.call(
-        'ritual_ZN8QPainter17drawConvexPolygonEPK6QPointi',
-        self._addressOf(points), pointCount,
+        'ritual_listed_ZN8QPainter17drawConvexPolygonEPK6QPointi',
+        self._valueOf(points),
     )
 
   @overload(QPolygon)
@@ -3889,33 +4026,28 @@ class QPainter(CuteMixin, metaclass=MetaCute):
         x, y, w, h, self._valueOf(pm),
     )
 
-  @overload(PixmapFragment, int, QPixmap)
-  @overload(NoneType, int, QPixmap)
-  @overload(PixmapFragment, int, QPixmap, PixmapFragmentHints)
-  @overload(NoneType, int, QPixmap, PixmapFragmentHints)
+  @overload(QList[PixmapFragment], QPixmap)
+  @overload(QList[PixmapFragment], QPixmap, PixmapFragmentHints)
   def drawPixmapFragments(
       self,
-      fragments: Optional[PixmapFragment],
-      fragmentCount: int,
+      fragments: QList[PixmapFragment],
       pixmap: QPixmap,
       hints: PixmapFragmentHints = PixmapFragmentHints(),
   ) -> None:
     """
-    Calls Qt's 'void QPainter::drawPixmapFragments(const PixmapFragment
-    *fragments, int fragmentCount, const QPixmap &pixmap, PixmapFragmentHints
-    hints)'.
+    Calls Qt's 'void QPainter::drawPixmapFragments(const
+    QList<QPainter::PixmapFragment> &fragments, const QPixmap &pixmap,
+    PixmapFragmentHints hints)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpainter.html#drawPixmapFragments
 
     Parameters
     ----------
 
-    fragments : Optional[PixmapFragment]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    fragmentCount : int
-      Passed on as it is.
+    fragments : QList[PixmapFragment]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
 
     pixmap : QPixmap
       Passed on as a value: Qt reads the C++ QPixmap, which stays Python's
@@ -3925,14 +4057,13 @@ class QPainter(CuteMixin, metaclass=MetaCute):
       Passed on as its number. May be left out, as in Qt: it is then
       PixmapFragmentHints().
     """
-    #  void QPainter::drawPixmapFragments(const PixmapFragment *fragments,
-    #      int fragmentCount, const QPixmap &pixmap, PixmapFragmentHints
-    #      hints)
+    #  void QPainter::drawPixmapFragments(const
+    #      QList<QPainter::PixmapFragment> &fragments, const QPixmap &pixmap,
+    #      PixmapFragmentHints hints)
     self.uglySide.call(
-        'ritual_ZN8QPainter19drawPixmapFragmentsEPKNS_14PixmapFragmentEiRK7'
-        'QPixmap6QFlagsINS_18PixmapFragmentHintEE',
-        self._addressOf(fragments), fragmentCount, self._valueOf(pixmap),
-        hints.value,
+        'ritual_listed_ZN8QPainter19drawPixmapFragmentsEPKNS_14PixmapFragme'
+        'ntEiRK7QPixmap6QFlagsINS_18PixmapFragmentHintEE',
+        self._valueOf(fragments), self._valueOf(pixmap), hints.value,
     )
 
   @overload(QRectF, QImage, QRectF)

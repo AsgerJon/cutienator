@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QList, QObject
 from . import QVirtualKeyboardAbstractInputMethod
 from . import QVirtualKeyboardInputEngine
 
@@ -46,9 +46,9 @@ class PlainInputMethod(QVirtualKeyboardAbstractInputMethod):
   -----------
 
   Every function of Qt's QtVirtualKeyboard::PlainInputMethod that has a
-  ritual and that Python can call so far, 7 names in all: 'metaObject', 'tr',
-  'setInputMode', 'setTextCase', 'keyEvent', 'reset', 'update'. It can be
-  made from Python, in 1 way; see '__init__'.
+  ritual and that Python can call so far, 8 names in all: 'metaObject', 'tr',
+  'inputModes', 'setInputMode', 'setTextCase', 'keyEvent', 'reset', 'update'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +61,6 @@ class PlainInputMethod(QVirtualKeyboardAbstractInputMethod):
   - Qt's 'QtVirtualKeyboard::PlainInputMethod::~PlainInputMethod()': the
     destructor: Python never removes a C++
     QtVirtualKeyboard::PlainInputMethod.
-  - Qt's 'QList<QVirtualKeyboardInputEngine::InputMode>
-    QtVirtualKeyboard::PlainInputMethod::inputModes(const QString &locale)':
-    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -305,6 +302,40 @@ class PlainInputMethod(QVirtualKeyboardAbstractInputMethod):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str)
+  def inputModes(
+      self,
+      locale: str,
+  ) -> QList[QVirtualKeyboardInputEngine.InputMode]:
+    """
+    Calls Qt's 'QList<QVirtualKeyboardInputEngine::InputMode>
+    QtVirtualKeyboard::PlainInputMethod::inputModes(const QString &locale)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtvirtualkeyboard-plaininputmethod.html#inputModes
+
+    Parameters
+    ----------
+
+    locale : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QList[QVirtualKeyboardInputEngine.InputMode]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QVirtualKeyboardInputEngine::InputMode>
+    #      QtVirtualKeyboard::PlainInputMethod::inputModes(const QString
+    #      &locale)
+    address = self.uglySide.call(
+        'ritual_ZN17QtVirtualKeyboard16PlainInputMethod10inputModesERK7QStr'
+        'ing',
+        locale,
+    )
+    return QList[QVirtualKeyboardInputEngine.InputMode]._cuteOwning(address)
 
   @overload(Qt.Key, str, Qt.KeyboardModifiers)
   def keyEvent(

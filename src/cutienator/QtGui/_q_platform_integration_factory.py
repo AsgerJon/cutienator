@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -36,9 +37,8 @@ class QPlatformIntegrationFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlatformIntegrationFactory that has a ritual and
-  that Python can call so far, 2 names in all: 'keys', 'create'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  that Python can call so far, 2 names in all: 'keys', 'create'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -190,9 +190,60 @@ class QPlatformIntegrationFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlatformIntegrationFactory:
+    """
+    Gives a new QPlatformIntegrationFactory made by Qt's copy constructor: a
+    C++ QPlatformIntegrationFactory of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QPlatformIntegrationFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlatformIntegrationFactory:
+    """As '__copy__': C++ copies a QPlatformIntegrationFactory whole."""
+    return QPlatformIntegrationFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformIntegrationFactory::QPlatformIntegrationFactory()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformintegrationfactory.html
+    """
+    #  QPlatformIntegrationFactory::QPlatformIntegrationFactory()
+    self._noteCreation(QPlatformIntegrationFactory, lambda: Rituals.call(
+        'ritual_ZN27QPlatformIntegrationFactoryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlatformIntegrationFactory) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformIntegrationFactory::QPlatformIntegrationFactory(const
+    QPlatformIntegrationFactory &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformintegrationfactory.html
+
+    Parameters
+    ----------
+
+    other : QPlatformIntegrationFactory
+      Passed on as a value: Qt reads the C++ QPlatformIntegrationFactory,
+      which stays Python's own.
+    """
+    #  QPlatformIntegrationFactory::QPlatformIntegrationFactory(const
+    #      QPlatformIntegrationFactory &other)
+    self._noteCreation(QPlatformIntegrationFactory, lambda: Rituals.call(
+        'ritual_ZN27QPlatformIntegrationFactoryC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

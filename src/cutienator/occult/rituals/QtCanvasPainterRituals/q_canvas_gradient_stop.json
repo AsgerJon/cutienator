@@ -23,6 +23,16 @@
     "ritual_list_at_QCanvasGradientStop": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QCanvasGradientStop": ["nothing", "address"]
+    "ritual_list_drop_QCanvasGradientStop": ["nothing", "address"],
+    "ritual_ZN19QCanvasGradientStopC1Ev": ["address"],
+    "ritual_ZN19QCanvasGradientStopC1ERKS_": ["address", "address"],
+    "ritual_get_19QCanvasGradientStop8position": ["double", "address"],
+    "ritual_set_19QCanvasGradientStop8position": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QCanvasGradientStop5color": ["address", "address"],
+    "ritual_set_19QCanvasGradientStop5color": [
+      "nothing", "address", "address"
+    ]
   }
 }

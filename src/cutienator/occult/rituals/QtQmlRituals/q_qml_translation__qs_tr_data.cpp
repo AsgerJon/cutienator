@@ -65,3 +65,75 @@ void ritual_ZN15QQmlTranslation8QsTrDataD1Ev(
     QQmlTranslation::QsTrData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlTranslation::QsTrData::QsTrData(const QQmlTranslation::QsTrData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlTranslation::QsTrData *ritual_ZN15QQmlTranslation8QsTrDataC1ERKS0_(
+    const QQmlTranslation::QsTrData *other) {
+  return new QQmlTranslation::QsTrData(*other);
+}
+
+//  reads the data member QByteArray QQmlTranslation::QsTrData::m_context
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_15QQmlTranslation8QsTrData9m_context(
+    QQmlTranslation::QsTrData *self) {
+  return &self->m_context;
+}
+
+//  writes the data member QByteArray QQmlTranslation::QsTrData::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTranslation8QsTrData9m_context(
+    QQmlTranslation::QsTrData *self,
+    const QByteArray *value) {
+  self->m_context = *value;
+}
+
+//  reads the data member QByteArray QQmlTranslation::QsTrData::m_text
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_15QQmlTranslation8QsTrData6m_text(
+    QQmlTranslation::QsTrData *self) {
+  return &self->m_text;
+}
+
+//  writes the data member QByteArray QQmlTranslation::QsTrData::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTranslation8QsTrData6m_text(
+    QQmlTranslation::QsTrData *self,
+    const QByteArray *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QByteArray QQmlTranslation::QsTrData::m_comment
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_15QQmlTranslation8QsTrData9m_comment(
+    QQmlTranslation::QsTrData *self) {
+  return &self->m_comment;
+}
+
+//  writes the data member QByteArray QQmlTranslation::QsTrData::m_comment
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTranslation8QsTrData9m_comment(
+    QQmlTranslation::QsTrData *self,
+    const QByteArray *value) {
+  self->m_comment = *value;
+}
+
+//  reads the data member int QQmlTranslation::QsTrData::m_number
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQmlTranslation8QsTrData8m_number(
+    QQmlTranslation::QsTrData *self) {
+  return self->m_number;
+}
+
+//  writes the data member int QQmlTranslation::QsTrData::m_number
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTranslation8QsTrData8m_number(
+    QQmlTranslation::QsTrData *self,
+    int value) {
+  self->m_number = value;
+}

@@ -506,3 +506,68 @@ bool ritual_own_ZN14QQuickShortcut5eventEP6QEvent(
 }
 
 #endif  // QT_CONFIG(shortcut)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(shortcut)
+
+//  reads the data member bool QQuickShortcut::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuickShortcut9m_enabled(QQuickShortcut *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuickShortcut::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickShortcut9m_enabled(
+    QQuickShortcut *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member bool QQuickShortcut::m_completed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuickShortcut11m_completed(QQuickShortcut *self) {
+  return self->m_completed;
+}
+
+//  writes the data member bool QQuickShortcut::m_completed
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickShortcut11m_completed(
+    QQuickShortcut *self,
+    bool value) {
+  self->m_completed = value;
+}
+
+//  reads the data member bool QQuickShortcut::m_autorepeat
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuickShortcut12m_autorepeat(QQuickShortcut *self) {
+  return self->m_autorepeat;
+}
+
+//  writes the data member bool QQuickShortcut::m_autorepeat
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickShortcut12m_autorepeat(
+    QQuickShortcut *self,
+    bool value) {
+  self->m_autorepeat = value;
+}
+
+//  reads the data member Qt::ShortcutContext QQuickShortcut::m_context
+extern "C" Q_DECL_EXPORT
+Qt::ShortcutContext ritual_get_14QQuickShortcut9m_context(
+    QQuickShortcut *self) {
+  return self->m_context;
+}
+
+//  writes the data member Qt::ShortcutContext QQuickShortcut::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickShortcut9m_context(
+    QQuickShortcut *self,
+    Qt::ShortcutContext value) {
+  self->m_context = value;
+}
+
+#endif  // QT_CONFIG(shortcut)

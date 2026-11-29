@@ -575,3 +575,60 @@ qint64 ritual_own_ZNK37QNonContiguousByteDeviceByteArrayImpl3posEv(
     const QNonContiguousByteDeviceByteArrayImpl *self) {
   return self->QNonContiguousByteDeviceByteArrayImpl::pos();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearrayview.h>
+
+//  reads the data member QByteArray
+//      QNonContiguousByteDeviceByteArrayImpl::byteArray
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_37QNonContiguousByteDeviceByteArrayImpl9byteArray(
+    QNonContiguousByteDeviceByteArrayImpl *self) {
+  return &self->byteArray;
+}
+
+//  writes the data member QByteArray
+//      QNonContiguousByteDeviceByteArrayImpl::byteArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QNonContiguousByteDeviceByteArrayImpl9byteArray(
+    QNonContiguousByteDeviceByteArrayImpl *self,
+    const QByteArray *value) {
+  self->byteArray = *value;
+}
+
+//  reads the data member QByteArrayView
+//      QNonContiguousByteDeviceByteArrayImpl::view
+extern "C" Q_DECL_EXPORT
+QByteArrayView *ritual_get_37QNonContiguousByteDeviceByteArrayImpl4view(
+    QNonContiguousByteDeviceByteArrayImpl *self) {
+  return &self->view;
+}
+
+//  writes the data member QByteArrayView
+//      QNonContiguousByteDeviceByteArrayImpl::view
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QNonContiguousByteDeviceByteArrayImpl4view(
+    QNonContiguousByteDeviceByteArrayImpl *self,
+    const QByteArrayView *value) {
+  self->view = *value;
+}
+
+//  reads the data member qint64
+//      QNonContiguousByteDeviceByteArrayImpl::currentPosition
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_37QNonContiguousByteDeviceByteArrayImpl15currentPosition(
+    QNonContiguousByteDeviceByteArrayImpl *self) {
+  return self->currentPosition;
+}
+
+//  writes the data member qint64
+//      QNonContiguousByteDeviceByteArrayImpl::currentPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QNonContiguousByteDeviceByteArrayImpl15currentPosition(
+    QNonContiguousByteDeviceByteArrayImpl *self,
+    qint64 value) {
+  self->currentPosition = value;
+}

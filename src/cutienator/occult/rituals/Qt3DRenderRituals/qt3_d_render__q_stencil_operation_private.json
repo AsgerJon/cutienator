@@ -14,6 +14,18 @@
     ],
     "ritual_take_Qt3DRender_QStencilOperationPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender24QStencilOperationPrivate7m_front": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender24QStencilOperationPrivate7m_front": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender24QStencilOperationPrivate6m_back": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender24QStencilOperationPrivate6m_back": [
+      "nothing", "address", "address"
     ]
   }
 }

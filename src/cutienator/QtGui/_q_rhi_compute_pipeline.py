@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QRhiComputePipeline(QRhiResource):
   Python can call so far, 8 names in all: 'resourceType', 'create', 'flags',
   'setFlags', 'shaderStage', 'setShaderStage', 'shaderResourceBindings',
   'setShaderResourceBindings'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QRhiComputePipeline that Python can
+  read are attributes, 3 in all: 'm_flags', 'm_shaderStage',
+  'm_shaderResourceBindings'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -117,12 +121,63 @@ class QRhiComputePipeline(QRhiResource):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiComputePipeline, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_flags = Field()
+  m_shaderStage = Field()
+  m_shaderResourceBindings = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_flags.GET
+  def _getM_flags(self) -> Flags:
+    """
+    Reads Qt's data member 'QRhiComputePipeline::Flags
+    QRhiComputePipeline::m_flags'.
+    """
+    #  reads the data member Flags QRhiComputePipeline::m_flags
+    return QRhiComputePipeline.Flags(self.uglySide.call(
+        'ritual_get_19QRhiComputePipeline7m_flags',
+    ))
+
+  @m_shaderStage.GET
+  def _getM_shaderStage(self) -> QRhiShaderStage:
+    """
+    Reads Qt's data member 'QRhiShaderStage
+    QRhiComputePipeline::m_shaderStage' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QRhiComputePipeline. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRhiShaderStage
+    #      QRhiComputePipeline::m_shaderStage
+    address = self.uglySide.call(
+        'ritual_get_19QRhiComputePipeline13m_shaderStage',
+    )
+    from . import QRhiShaderStage
+    return QRhiShaderStage._cuteInside(address, self)
+
+  @m_shaderResourceBindings.GET
+  def _getM_shaderResourceBindings(
+      self,
+  ) -> Optional[QRhiShaderResourceBindings]:
+    """
+    Reads Qt's data member 'QRhiShaderResourceBindings *
+    QRhiComputePipeline::m_shaderResourceBindings'.
+    """
+    #  reads the data member QRhiShaderResourceBindings *
+    #      QRhiComputePipeline::m_shaderResourceBindings
+    address = self.uglySide.call(
+        'ritual_get_19QRhiComputePipeline24m_shaderResourceBindings',
+    )
+    from . import QRhiShaderResourceBindings
+    return QRhiShaderResourceBindings._cuteAt(address)
 
   def resourceType(self) -> QRhiResource.Type:
     """
@@ -210,6 +265,58 @@ class QRhiComputePipeline(QRhiResource):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_flags.SET
+  def _setM_flags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QRhiComputePipeline::Flags
+    QRhiComputePipeline::m_flags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiComputePipeline.Flags):
+      raise TypeException('m_flags', value, QRhiComputePipeline.Flags)
+    #  writes the data member Flags QRhiComputePipeline::m_flags
+    self.uglySide.call(
+        'ritual_set_19QRhiComputePipeline7m_flags', value.value,
+    )
+
+  @m_shaderStage.SET
+  def _setM_shaderStage(self, value: QRhiShaderStage) -> None:
+    """
+    Writes Qt's data member 'QRhiShaderStage
+    QRhiComputePipeline::m_shaderStage'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QRhiShaderStage
+    if not isinstance(value, QRhiShaderStage):
+      raise TypeException('m_shaderStage', value, QRhiShaderStage)
+    #  writes the data member QRhiShaderStage
+    #      QRhiComputePipeline::m_shaderStage
+    self.uglySide.call(
+        'ritual_set_19QRhiComputePipeline13m_shaderStage',
+        self._valueOf(value),
+    )
+
+  @m_shaderResourceBindings.SET
+  def _setM_shaderResourceBindings(
+      self,
+      value: QRhiShaderResourceBindings,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRhiShaderResourceBindings *
+    QRhiComputePipeline::m_shaderResourceBindings'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QRhiShaderResourceBindings
+    if not isinstance(value, (QRhiShaderResourceBindings, NoneType)):
+      raise TypeException(
+          'm_shaderResourceBindings', value, QRhiShaderResourceBindings, NoneType)
+    #  writes the data member QRhiShaderResourceBindings *
+    #      QRhiComputePipeline::m_shaderResourceBindings
+    self.uglySide.call(
+        'ritual_set_19QRhiComputePipeline24m_shaderResourceBindings',
+        self._addressOf(value),
+    )
 
   @overload(Flags)
   def setFlags(self, f: Flags) -> None:

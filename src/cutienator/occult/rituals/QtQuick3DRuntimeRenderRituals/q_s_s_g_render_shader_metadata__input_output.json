@@ -10,6 +10,34 @@
     ],
     "ritual_ZN24QSSGRenderShaderMetadata11InputOutputD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN24QSSGRenderShaderMetadata11InputOutputC1Ev": ["address"],
+    "ritual_ZN24QSSGRenderShaderMetadata11InputOutputC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata11InputOutput4type": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata11InputOutput4type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata11InputOutput5stage": [
+      "int", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata11InputOutput5stage": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata11InputOutput4name": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata11InputOutput4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata11InputOutput4flat": [
+      "bool", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata11InputOutput4flat": [
+      "nothing", "address", "bool"
     ]
   }
 }

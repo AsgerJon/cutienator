@@ -30,6 +30,12 @@
       "address", "address"
     ],
     "ritual_own_ZNK26QPlatformPlaceholderScreen5depthEv": ["int", "address"],
-    "ritual_own_ZNK26QPlatformPlaceholderScreen6formatEv": ["int", "address"]
+    "ritual_own_ZNK26QPlatformPlaceholderScreen6formatEv": ["int", "address"],
+    "ritual_get_26QPlatformPlaceholderScreen16m_virtualSibling": [
+      "bool", "address"
+    ],
+    "ritual_set_26QPlatformPlaceholderScreen16m_virtualSibling": [
+      "nothing", "address", "bool"
+    ]
   }
 }

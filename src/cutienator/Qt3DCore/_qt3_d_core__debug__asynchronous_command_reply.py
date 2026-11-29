@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,10 @@ class AsynchronousCommandReply(QObject):
   Every function of Qt's Qt3DCore::Debug::AsynchronousCommandReply that has a
   ritual and that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'data', 'commandName', 'isFinished', 'setFinished', 'setData', 'finished'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's Qt3DCore::Debug::AsynchronousCommandReply that Python can read are
+  attributes, 3 in all: 'm_data', 'm_commandName', 'm_finished'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,12 +153,63 @@ class AsynchronousCommandReply(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::Debug::AsynchronousCommandReply, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_data = Field()
+  m_commandName = Field()
+  m_finished = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.GET
+  def _getM_data(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    Qt3DCore::Debug::AsynchronousCommandReply::m_data' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DCore::Debug::AsynchronousCommandReply. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      Qt3DCore::Debug::AsynchronousCommandReply::m_data
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Debug24AsynchronousCommandReply6m_data',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_commandName.GET
+  def _getM_commandName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    Qt3DCore::Debug::AsynchronousCommandReply::m_commandName'.
+    """
+    #  reads the data member QString
+    #      Qt3DCore::Debug::AsynchronousCommandReply::m_commandName
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore5Debug24AsynchronousCommandReply13m_commandNam'
+        'e',
+    )
+
+  @m_finished.GET
+  def _getM_finished(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DCore::Debug::AsynchronousCommandReply::m_finished'.
+    """
+    #  reads the data member bool
+    #      Qt3DCore::Debug::AsynchronousCommandReply::m_finished
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore5Debug24AsynchronousCommandReply10m_finished',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -234,6 +290,56 @@ class AsynchronousCommandReply(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.SET
+  def _setM_data(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    Qt3DCore::Debug::AsynchronousCommandReply::m_data'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_data', value, QByteArray)
+    #  writes the data member QByteArray
+    #      Qt3DCore::Debug::AsynchronousCommandReply::m_data
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Debug24AsynchronousCommandReply6m_data',
+        self._valueOf(value),
+    )
+
+  @m_commandName.SET
+  def _setM_commandName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Qt3DCore::Debug::AsynchronousCommandReply::m_commandName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_commandName', value, str)
+    #  writes the data member QString
+    #      Qt3DCore::Debug::AsynchronousCommandReply::m_commandName
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Debug24AsynchronousCommandReply13m_commandNam'
+        'e',
+        value,
+    )
+
+  @m_finished.SET
+  def _setM_finished(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DCore::Debug::AsynchronousCommandReply::m_finished'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_finished', value, bool)
+    #  writes the data member bool
+    #      Qt3DCore::Debug::AsynchronousCommandReply::m_finished
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Debug24AsynchronousCommandReply10m_finished',
+        value,
+    )
 
   @overload(bool)
   def setFinished(self, finished: bool) -> None:

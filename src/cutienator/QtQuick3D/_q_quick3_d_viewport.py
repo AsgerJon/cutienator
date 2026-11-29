@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
@@ -101,7 +103,16 @@ class QQuick3DViewport(QQuickItem):
   'checkIsVisible', 'internalPick', 'getSubSceneRootItem',
   'processPickResult', 'findFrontendNode', 'findChildSceneManager',
   'updateSceneManagerForImportScene'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuick3DViewport that Python can
+  read are attributes, 26 in all: 'm_camera', 'm_environment', 'm_sceneRoot',
+  'm_importScene', 'm_node', 'm_renderNode', 'm_directRenderer',
+  'm_renderModeDirty', 'm_renderMode', 'm_renderFormat',
+  'm_explicitTextureWidth', 'm_explicitTextureHeight',
+  'm_effectiveTextureSize', 'm_widthMultiplier', 'm_heightMultiplier',
+  'm_renderStats', 'm_enableInputProcessing', 'm_lightmapBaker',
+  'm_extensions', 'm_extensionListDirty', 'm_isXrViewInstance',
+  'm_visibilityChanged', 'm_syntheticTouchDevice', 'm_prevMousePos',
+  'm_renderOverrides', 'profilingId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -303,12 +314,354 @@ class QQuick3DViewport(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DViewport, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_camera = Field()
+  m_environment = Field()
+  m_sceneRoot = Field()
+  m_importScene = Field()
+  m_node = Field()
+  m_renderNode = Field()
+  m_directRenderer = Field()
+  m_renderModeDirty = Field()
+  m_renderMode = Field()
+  m_renderFormat = Field()
+  m_explicitTextureWidth = Field()
+  m_explicitTextureHeight = Field()
+  m_effectiveTextureSize = Field()
+  m_widthMultiplier = Field()
+  m_heightMultiplier = Field()
+  m_renderStats = Field()
+  m_enableInputProcessing = Field()
+  m_lightmapBaker = Field()
+  m_extensions = Field()
+  m_extensionListDirty = Field()
+  m_isXrViewInstance = Field()
+  m_visibilityChanged = Field()
+  m_syntheticTouchDevice = Field()
+  m_prevMousePos = Field()
+  m_renderOverrides = Field()
+  profilingId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_camera.GET
+  def _getM_camera(self) -> Optional[QQuick3DCamera]:
+    """
+    Reads Qt's data member 'QQuick3DCamera * QQuick3DViewport::m_camera'.
+    """
+    #  reads the data member QQuick3DCamera * QQuick3DViewport::m_camera
+    address = self.uglySide.call('ritual_get_16QQuick3DViewport8m_camera')
+    from . import QQuick3DCamera
+    return QQuick3DCamera._cuteAt(address)
+
+  @m_environment.GET
+  def _getM_environment(self) -> Optional[QQuick3DSceneEnvironment]:
+    """
+    Reads Qt's data member 'QQuick3DSceneEnvironment *
+    QQuick3DViewport::m_environment'.
+    """
+    #  reads the data member QQuick3DSceneEnvironment *
+    #      QQuick3DViewport::m_environment
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DViewport13m_environment',
+    )
+    from . import QQuick3DSceneEnvironment
+    return QQuick3DSceneEnvironment._cuteAt(address)
+
+  @m_sceneRoot.GET
+  def _getM_sceneRoot(self) -> Optional[QQuick3DSceneRootNode]:
+    """
+    Reads Qt's data member 'QQuick3DSceneRootNode *
+    QQuick3DViewport::m_sceneRoot'.
+    """
+    #  reads the data member QQuick3DSceneRootNode *
+    #      QQuick3DViewport::m_sceneRoot
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DViewport11m_sceneRoot',
+    )
+    from . import QQuick3DSceneRootNode
+    return QQuick3DSceneRootNode._cuteAt(address)
+
+  @m_importScene.GET
+  def _getM_importScene(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * QQuick3DViewport::m_importScene'.
+    """
+    #  reads the data member QQuick3DNode * QQuick3DViewport::m_importScene
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DViewport13m_importScene',
+    )
+    from . import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_node.GET
+  def _getM_node(self) -> Optional[SGFramebufferObjectNode]:
+    """
+    Reads Qt's data member 'SGFramebufferObjectNode *
+    QQuick3DViewport::m_node'.
+    """
+    #  reads the data member SGFramebufferObjectNode *
+    #      QQuick3DViewport::m_node
+    address = self.uglySide.call('ritual_get_16QQuick3DViewport6m_node')
+    from . import SGFramebufferObjectNode
+    return SGFramebufferObjectNode._cuteAt(address)
+
+  @m_renderNode.GET
+  def _getM_renderNode(self) -> Optional[QQuick3DSGRenderNode]:
+    """
+    Reads Qt's data member 'QQuick3DSGRenderNode *
+    QQuick3DViewport::m_renderNode'.
+    """
+    #  reads the data member QQuick3DSGRenderNode *
+    #      QQuick3DViewport::m_renderNode
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DViewport12m_renderNode',
+    )
+    from . import QQuick3DSGRenderNode
+    return QQuick3DSGRenderNode._cuteAt(address)
+
+  @m_directRenderer.GET
+  def _getM_directRenderer(self) -> Optional[QQuick3DSGDirectRenderer]:
+    """
+    Reads Qt's data member 'QQuick3DSGDirectRenderer *
+    QQuick3DViewport::m_directRenderer'.
+    """
+    #  reads the data member QQuick3DSGDirectRenderer *
+    #      QQuick3DViewport::m_directRenderer
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DViewport16m_directRenderer',
+    )
+    from . import QQuick3DSGDirectRenderer
+    return QQuick3DSGDirectRenderer._cuteAt(address)
+
+  @m_renderModeDirty.GET
+  def _getM_renderModeDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DViewport::m_renderModeDirty'.
+    """
+    #  reads the data member bool QQuick3DViewport::m_renderModeDirty
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DViewport17m_renderModeDirty',
+    )
+
+  @m_renderMode.GET
+  def _getM_renderMode(self) -> RenderMode:
+    """
+    Reads Qt's data member 'QQuick3DViewport::RenderMode
+    QQuick3DViewport::m_renderMode'.
+    """
+    #  reads the data member RenderMode QQuick3DViewport::m_renderMode
+    return QQuick3DViewport.RenderMode(self.uglySide.call(
+        'ritual_get_16QQuick3DViewport12m_renderMode',
+    ))
+
+  @m_renderFormat.GET
+  def _getM_renderFormat(self) -> QQuickShaderEffectSource.Format:
+    """
+    Reads Qt's data member 'QQuickShaderEffectSource::Format
+    QQuick3DViewport::m_renderFormat'.
+    """
+    #  reads the data member QQuickShaderEffectSource::Format
+    #      QQuick3DViewport::m_renderFormat
+    return QQuickShaderEffectSource.Format(self.uglySide.call(
+        'ritual_get_16QQuick3DViewport14m_renderFormat',
+    ))
+
+  @m_explicitTextureWidth.GET
+  def _getM_explicitTextureWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DViewport::m_explicitTextureWidth'.
+    """
+    #  reads the data member int QQuick3DViewport::m_explicitTextureWidth
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DViewport22m_explicitTextureWidth',
+    )
+
+  @m_explicitTextureHeight.GET
+  def _getM_explicitTextureHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DViewport::m_explicitTextureHeight'.
+    """
+    #  reads the data member int QQuick3DViewport::m_explicitTextureHeight
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DViewport23m_explicitTextureHeight',
+    )
+
+  @m_effectiveTextureSize.GET
+  def _getM_effectiveTextureSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuick3DViewport::m_effectiveTextureSize'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DViewport. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QQuick3DViewport::m_effectiveTextureSize
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DViewport22m_effectiveTextureSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_widthMultiplier.GET
+  def _getM_widthMultiplier(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DViewport::m_widthMultiplier'.
+    """
+    #  reads the data member float QQuick3DViewport::m_widthMultiplier
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DViewport17m_widthMultiplier',
+    )
+
+  @m_heightMultiplier.GET
+  def _getM_heightMultiplier(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DViewport::m_heightMultiplier'.
+    """
+    #  reads the data member float QQuick3DViewport::m_heightMultiplier
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DViewport18m_heightMultiplier',
+    )
+
+  @m_renderStats.GET
+  def _getM_renderStats(self) -> Optional[QQuick3DRenderStats]:
+    """
+    Reads Qt's data member 'QQuick3DRenderStats *
+    QQuick3DViewport::m_renderStats'.
+    """
+    #  reads the data member QQuick3DRenderStats *
+    #      QQuick3DViewport::m_renderStats
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DViewport13m_renderStats',
+    )
+    from . import QQuick3DRenderStats
+    return QQuick3DRenderStats._cuteAt(address)
+
+  @m_enableInputProcessing.GET
+  def _getM_enableInputProcessing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DViewport::m_enableInputProcessing'.
+    """
+    #  reads the data member bool QQuick3DViewport::m_enableInputProcessing
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DViewport23m_enableInputProcessing',
+    )
+
+  @m_lightmapBaker.GET
+  def _getM_lightmapBaker(self) -> Optional[QQuick3DLightmapBaker]:
+    """
+    Reads Qt's data member 'QQuick3DLightmapBaker *
+    QQuick3DViewport::m_lightmapBaker'.
+    """
+    #  reads the data member QQuick3DLightmapBaker *
+    #      QQuick3DViewport::m_lightmapBaker
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DViewport15m_lightmapBaker',
+    )
+    from . import QQuick3DLightmapBaker
+    return QQuick3DLightmapBaker._cuteAt(address)
+
+  @m_extensions.GET
+  def _getM_extensions(self) -> QList[QQuick3DObject]:
+    """
+    Reads Qt's data member 'QList<QQuick3DObject *>
+    QQuick3DViewport::m_extensions' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuick3DViewport. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DObject *>
+    #      QQuick3DViewport::m_extensions
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DViewport12m_extensions',
+    )
+    from . import QQuick3DObject
+    return QList[QQuick3DObject]._cuteInside(address, self)
+
+  @m_extensionListDirty.GET
+  def _getM_extensionListDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DViewport::m_extensionListDirty'.
+    """
+    #  reads the data member bool QQuick3DViewport::m_extensionListDirty
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DViewport20m_extensionListDirty',
+    )
+
+  @m_isXrViewInstance.GET
+  def _getM_isXrViewInstance(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DViewport::m_isXrViewInstance'.
+    """
+    #  reads the data member bool QQuick3DViewport::m_isXrViewInstance
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DViewport18m_isXrViewInstance',
+    )
+
+  @m_visibilityChanged.GET
+  def _getM_visibilityChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DViewport::m_visibilityChanged'.
+    """
+    #  reads the data member bool QQuick3DViewport::m_visibilityChanged
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DViewport19m_visibilityChanged',
+    )
+
+  @m_syntheticTouchDevice.GET
+  def _getM_syntheticTouchDevice(self) -> Optional[QPointingDevice]:
+    """
+    Reads Qt's data member 'QPointingDevice *
+    QQuick3DViewport::m_syntheticTouchDevice'.
+    """
+    #  reads the data member QPointingDevice *
+    #      QQuick3DViewport::m_syntheticTouchDevice
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DViewport22m_syntheticTouchDevice',
+    )
+    from ..QtGui import QPointingDevice
+    return QPointingDevice._cuteAt(address)
+
+  @m_prevMousePos.GET
+  def _getM_prevMousePos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuick3DViewport::m_prevMousePos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DViewport. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuick3DViewport::m_prevMousePos
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DViewport14m_prevMousePos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_renderOverrides.GET
+  def _getM_renderOverrides(self) -> RenderOverrides:
+    """
+    Reads Qt's data member 'QQuick3DViewport::RenderOverrides
+    QQuick3DViewport::m_renderOverrides'.
+    """
+    #  reads the data member RenderOverrides
+    #      QQuick3DViewport::m_renderOverrides
+    return QQuick3DViewport.RenderOverrides(self.uglySide.call(
+        'ritual_get_16QQuick3DViewport17m_renderOverrides',
+    ))
+
+  @profilingId.GET
+  def _getProfilingId(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DViewport::profilingId'.
+    """
+    #  reads the data member int QQuick3DViewport::profilingId
+    return self.uglySide.call('ritual_get_16QQuick3DViewport11profilingId')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -1242,6 +1595,401 @@ class QQuick3DViewport(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_camera.SET
+  def _setM_camera(self, value: QQuick3DCamera) -> None:
+    """
+    Writes Qt's data member 'QQuick3DCamera * QQuick3DViewport::m_camera'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DCamera
+    if not isinstance(value, (QQuick3DCamera, NoneType)):
+      raise TypeException('m_camera', value, QQuick3DCamera, NoneType)
+    #  writes the data member QQuick3DCamera * QQuick3DViewport::m_camera
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport8m_camera', self._addressOf(value),
+    )
+
+  @m_environment.SET
+  def _setM_environment(self, value: QQuick3DSceneEnvironment) -> None:
+    """
+    Writes Qt's data member 'QQuick3DSceneEnvironment *
+    QQuick3DViewport::m_environment'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DSceneEnvironment
+    if not isinstance(value, (QQuick3DSceneEnvironment, NoneType)):
+      raise TypeException(
+          'm_environment', value, QQuick3DSceneEnvironment, NoneType)
+    #  writes the data member QQuick3DSceneEnvironment *
+    #      QQuick3DViewport::m_environment
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport13m_environment',
+        self._addressOf(value),
+    )
+
+  @m_sceneRoot.SET
+  def _setM_sceneRoot(self, value: QQuick3DSceneRootNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DSceneRootNode *
+    QQuick3DViewport::m_sceneRoot'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DSceneRootNode
+    if not isinstance(value, (QQuick3DSceneRootNode, NoneType)):
+      raise TypeException(
+          'm_sceneRoot', value, QQuick3DSceneRootNode, NoneType)
+    #  writes the data member QQuick3DSceneRootNode *
+    #      QQuick3DViewport::m_sceneRoot
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport11m_sceneRoot', self._addressOf(value),
+    )
+
+  @m_importScene.SET
+  def _setM_importScene(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode * QQuick3DViewport::m_importScene'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_importScene', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * QQuick3DViewport::m_importScene
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport13m_importScene',
+        self._addressOf(value),
+    )
+
+  @m_node.SET
+  def _setM_node(self, value: SGFramebufferObjectNode) -> None:
+    """
+    Writes Qt's data member 'SGFramebufferObjectNode *
+    QQuick3DViewport::m_node'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import SGFramebufferObjectNode
+    if not isinstance(value, (SGFramebufferObjectNode, NoneType)):
+      raise TypeException('m_node', value, SGFramebufferObjectNode, NoneType)
+    #  writes the data member SGFramebufferObjectNode *
+    #      QQuick3DViewport::m_node
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport6m_node', self._addressOf(value),
+    )
+
+  @m_renderNode.SET
+  def _setM_renderNode(self, value: QQuick3DSGRenderNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DSGRenderNode *
+    QQuick3DViewport::m_renderNode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DSGRenderNode
+    if not isinstance(value, (QQuick3DSGRenderNode, NoneType)):
+      raise TypeException(
+          'm_renderNode', value, QQuick3DSGRenderNode, NoneType)
+    #  writes the data member QQuick3DSGRenderNode *
+    #      QQuick3DViewport::m_renderNode
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport12m_renderNode',
+        self._addressOf(value),
+    )
+
+  @m_directRenderer.SET
+  def _setM_directRenderer(self, value: QQuick3DSGDirectRenderer) -> None:
+    """
+    Writes Qt's data member 'QQuick3DSGDirectRenderer *
+    QQuick3DViewport::m_directRenderer'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DSGDirectRenderer
+    if not isinstance(value, (QQuick3DSGDirectRenderer, NoneType)):
+      raise TypeException(
+          'm_directRenderer', value, QQuick3DSGDirectRenderer, NoneType)
+    #  writes the data member QQuick3DSGDirectRenderer *
+    #      QQuick3DViewport::m_directRenderer
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport16m_directRenderer',
+        self._addressOf(value),
+    )
+
+  @m_renderModeDirty.SET
+  def _setM_renderModeDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DViewport::m_renderModeDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_renderModeDirty', value, bool)
+    #  writes the data member bool QQuick3DViewport::m_renderModeDirty
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport17m_renderModeDirty', value,
+    )
+
+  @m_renderMode.SET
+  def _setM_renderMode(self, value: RenderMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DViewport::RenderMode
+    QQuick3DViewport::m_renderMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DViewport.RenderMode):
+      raise TypeException('m_renderMode', value, QQuick3DViewport.RenderMode)
+    #  writes the data member RenderMode QQuick3DViewport::m_renderMode
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport12m_renderMode', value.value,
+    )
+
+  @m_renderFormat.SET
+  def _setM_renderFormat(
+      self,
+      value: QQuickShaderEffectSource.Format,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickShaderEffectSource::Format
+    QQuick3DViewport::m_renderFormat'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickShaderEffectSource.Format):
+      raise TypeException(
+          'm_renderFormat', value, QQuickShaderEffectSource.Format)
+    #  writes the data member QQuickShaderEffectSource::Format
+    #      QQuick3DViewport::m_renderFormat
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport14m_renderFormat', value.value,
+    )
+
+  @m_explicitTextureWidth.SET
+  def _setM_explicitTextureWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DViewport::m_explicitTextureWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_explicitTextureWidth', value, int)
+    #  writes the data member int QQuick3DViewport::m_explicitTextureWidth
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport22m_explicitTextureWidth', value,
+    )
+
+  @m_explicitTextureHeight.SET
+  def _setM_explicitTextureHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DViewport::m_explicitTextureHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_explicitTextureHeight', value, int)
+    #  writes the data member int QQuick3DViewport::m_explicitTextureHeight
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport23m_explicitTextureHeight', value,
+    )
+
+  @m_effectiveTextureSize.SET
+  def _setM_effectiveTextureSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQuick3DViewport::m_effectiveTextureSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_effectiveTextureSize', value, QSize)
+    #  writes the data member QSize QQuick3DViewport::m_effectiveTextureSize
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport22m_effectiveTextureSize',
+        self._valueOf(value),
+    )
+
+  @m_widthMultiplier.SET
+  def _setM_widthMultiplier(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DViewport::m_widthMultiplier'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_widthMultiplier', value, int, float)
+    #  writes the data member float QQuick3DViewport::m_widthMultiplier
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport17m_widthMultiplier', value,
+    )
+
+  @m_heightMultiplier.SET
+  def _setM_heightMultiplier(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DViewport::m_heightMultiplier'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_heightMultiplier', value, int, float)
+    #  writes the data member float QQuick3DViewport::m_heightMultiplier
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport18m_heightMultiplier', value,
+    )
+
+  @m_renderStats.SET
+  def _setM_renderStats(self, value: QQuick3DRenderStats) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderStats *
+    QQuick3DViewport::m_renderStats'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DRenderStats
+    if not isinstance(value, (QQuick3DRenderStats, NoneType)):
+      raise TypeException(
+          'm_renderStats', value, QQuick3DRenderStats, NoneType)
+    #  writes the data member QQuick3DRenderStats *
+    #      QQuick3DViewport::m_renderStats
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport13m_renderStats',
+        self._addressOf(value),
+    )
+
+  @m_enableInputProcessing.SET
+  def _setM_enableInputProcessing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DViewport::m_enableInputProcessing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enableInputProcessing', value, bool)
+    #  writes the data member bool QQuick3DViewport::m_enableInputProcessing
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport23m_enableInputProcessing', value,
+    )
+
+  @m_lightmapBaker.SET
+  def _setM_lightmapBaker(self, value: QQuick3DLightmapBaker) -> None:
+    """
+    Writes Qt's data member 'QQuick3DLightmapBaker *
+    QQuick3DViewport::m_lightmapBaker'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DLightmapBaker
+    if not isinstance(value, (QQuick3DLightmapBaker, NoneType)):
+      raise TypeException(
+          'm_lightmapBaker', value, QQuick3DLightmapBaker, NoneType)
+    #  writes the data member QQuick3DLightmapBaker *
+    #      QQuick3DViewport::m_lightmapBaker
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport15m_lightmapBaker',
+        self._addressOf(value),
+    )
+
+  @m_extensions.SET
+  def _setM_extensions(self, value: QList[QQuick3DObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DObject *>
+    QQuick3DViewport::m_extensions'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DObject](value)
+    if not isinstance(value, QList[QQuick3DObject]):
+      raise TypeException('m_extensions', value, QList[QQuick3DObject])
+    #  writes the data member QList<QQuick3DObject *>
+    #      QQuick3DViewport::m_extensions
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport12m_extensions', self._valueOf(value),
+    )
+
+  @m_extensionListDirty.SET
+  def _setM_extensionListDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DViewport::m_extensionListDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_extensionListDirty', value, bool)
+    #  writes the data member bool QQuick3DViewport::m_extensionListDirty
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport20m_extensionListDirty', value,
+    )
+
+  @m_isXrViewInstance.SET
+  def _setM_isXrViewInstance(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DViewport::m_isXrViewInstance'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isXrViewInstance', value, bool)
+    #  writes the data member bool QQuick3DViewport::m_isXrViewInstance
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport18m_isXrViewInstance', value,
+    )
+
+  @m_visibilityChanged.SET
+  def _setM_visibilityChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DViewport::m_visibilityChanged'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visibilityChanged', value, bool)
+    #  writes the data member bool QQuick3DViewport::m_visibilityChanged
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport19m_visibilityChanged', value,
+    )
+
+  @m_syntheticTouchDevice.SET
+  def _setM_syntheticTouchDevice(self, value: QPointingDevice) -> None:
+    """
+    Writes Qt's data member 'QPointingDevice *
+    QQuick3DViewport::m_syntheticTouchDevice'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPointingDevice
+    if not isinstance(value, (QPointingDevice, NoneType)):
+      raise TypeException(
+          'm_syntheticTouchDevice', value, QPointingDevice, NoneType)
+    #  writes the data member QPointingDevice *
+    #      QQuick3DViewport::m_syntheticTouchDevice
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport22m_syntheticTouchDevice',
+        self._addressOf(value),
+    )
+
+  @m_prevMousePos.SET
+  def _setM_prevMousePos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuick3DViewport::m_prevMousePos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_prevMousePos', value, QPointF)
+    #  writes the data member QPointF QQuick3DViewport::m_prevMousePos
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport14m_prevMousePos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_renderOverrides.SET
+  def _setM_renderOverrides(self, value: RenderOverrides) -> None:
+    """
+    Writes Qt's data member 'QQuick3DViewport::RenderOverrides
+    QQuick3DViewport::m_renderOverrides'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DViewport.RenderOverrides):
+      raise TypeException(
+          'm_renderOverrides', value, QQuick3DViewport.RenderOverrides)
+    #  writes the data member RenderOverrides
+    #      QQuick3DViewport::m_renderOverrides
+    self.uglySide.call(
+        'ritual_set_16QQuick3DViewport17m_renderOverrides', value.value,
+    )
+
+  @profilingId.SET
+  def _setProfilingId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DViewport::profilingId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('profilingId', value, int)
+    #  writes the data member int QQuick3DViewport::profilingId
+    self.uglySide.call('ritual_set_16QQuick3DViewport11profilingId', value)
 
   @overload(QQuickItem, QPointF, int, bool)
   @overload(NoneType, QPointF, int, bool)

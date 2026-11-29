@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QSvgRect(QSvgNode):
   Every function of Qt's QSvgRect that has a ritual and that Python can call
   so far, 8 names in all: 'type', 'separateFillStroke', 'drawCommand',
   'internalFastBounds', 'internalBounds', 'decoratedInternalBounds', 'rect',
-  'radius'. It can be made from Python, in 1 way; see '__init__'.
+  'radius'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QSvgRect that Python can read are attributes, 3 in all:
+  'm_rect', 'm_rx', 'm_ry'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +102,48 @@ class QSvgRect(QSvgNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgRect, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_rect = Field()
+  m_rx = Field()
+  m_ry = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSvgRect::m_rect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSvgRect. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QSvgRect::m_rect
+    address = self.uglySide.call('ritual_get_8QSvgRect6m_rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_rx.GET
+  def _getM_rx(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgRect::m_rx'.
+    """
+    #  reads the data member qreal QSvgRect::m_rx
+    return self.uglySide.call('ritual_get_8QSvgRect4m_rx')
+
+  @m_ry.GET
+  def _getM_ry(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgRect::m_ry'.
+    """
+    #  reads the data member qreal QSvgRect::m_ry
+    return self.uglySide.call('ritual_get_8QSvgRect4m_ry')
 
   def type(self) -> QSvgNode.Type:
     """
@@ -317,6 +357,40 @@ class QSvgRect(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSvgRect::m_rect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF QSvgRect::m_rect
+    self.uglySide.call('ritual_set_8QSvgRect6m_rect', self._valueOf(value))
+
+  @m_rx.SET
+  def _setM_rx(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgRect::m_rx'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rx', value, int, float)
+    #  writes the data member qreal QSvgRect::m_rx
+    self.uglySide.call('ritual_set_8QSvgRect4m_rx', value)
+
+  @m_ry.SET
+  def _setM_ry(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgRect::m_ry'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_ry', value, int, float)
+    #  writes the data member qreal QSvgRect::m_ry
+    self.uglySide.call('ritual_set_8QSvgRect4m_ry', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

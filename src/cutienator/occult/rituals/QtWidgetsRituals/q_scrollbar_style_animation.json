@@ -30,6 +30,14 @@
     ],
     "ritual_own_ZN24QScrollbarStyleAnimation17updateCurrentTimeEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_24QScrollbarStyleAnimation5_mode": ["int", "address"],
+    "ritual_set_24QScrollbarStyleAnimation5_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QScrollbarStyleAnimation7_active": ["bool", "address"],
+    "ritual_set_24QScrollbarStyleAnimation7_active": [
+      "nothing", "address", "bool"
     ]
   }
 }

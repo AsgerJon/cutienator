@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -38,10 +39,11 @@ class QAxisSetting(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DInput::QAxisSetting that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr',
-  'deadZoneRadius', 'isSmoothEnabled', 'setDeadZoneRadius',
-  'setSmoothEnabled', 'deadZoneRadiusChanged', 'smoothChanged', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 12 names in all: 'metaObject', 'tr',
+  'deadZoneRadius', 'axes', 'isSmoothEnabled', 'setDeadZoneRadius',
+  'setAxes', 'setSmoothEnabled', 'deadZoneRadiusChanged', 'axesChanged',
+  'smoothChanged', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,12 +54,6 @@ class QAxisSetting(Qt3DCore.QNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QAxisSetting::~QAxisSetting()': the destructor: Python
     never removes a C++ Qt3DInput::QAxisSetting.
-  - Qt's 'QList<int> Qt3DInput::QAxisSetting::axes() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void Qt3DInput::QAxisSetting::setAxes(const QList<int> &axes)':
-    names 'QList<int>', which has no cute class yet.
-  - Qt's 'void Qt3DInput::QAxisSetting::axesChanged(const QList<int> &axes)':
-    names 'QList<int>', which has no cute class yet.
   - Qt's 'const QAxisSettingPrivate *Qt3DInput::QAxisSetting::d_func()
     const': takes in Python what 'QAxisSettingPrivate
     *Qt3DInput::QAxisSetting::d_func()' takes.
@@ -81,9 +77,6 @@ class QAxisSetting(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DInput::QAxisSetting. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DInput::QAxisSetting that has no cute function yet,
-    'axes', 'axesChanged', 'setAxes', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,6 +186,22 @@ class QAxisSetting(Qt3DCore.QNode):
         'ritual_ZNK9Qt3DInput12QAxisSetting14deadZoneRadiusEv',
     )
 
+  def axes(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> Qt3DInput::QAxisSetting::axes() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dinput-qaxissetting.html#axes
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> Qt3DInput::QAxisSetting::axes() const
+    address = self.uglySide.call('ritual_ZNK9Qt3DInput12QAxisSetting4axesEv')
+    return QList[int]._cuteOwning(address)
+
   def isSmoothEnabled(self) -> bool:
     """
     Calls Qt's 'bool Qt3DInput::QAxisSetting::isSmoothEnabled() const'.
@@ -228,6 +237,29 @@ class QAxisSetting(Qt3DCore.QNode):
     self.uglySide.call(
         'ritual_ZN9Qt3DInput12QAxisSetting17setDeadZoneRadiusEf',
         deadZoneRadius,
+    )
+
+  @overload(QList[int])
+  def setAxes(self, axes: QList[int]) -> None:
+    """
+    Calls Qt's 'void Qt3DInput::QAxisSetting::setAxes(const QList<int>
+    &axes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qaxissetting.html#setAxes
+
+    Parameters
+    ----------
+
+    axes : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DInput::QAxisSetting::setAxes(const QList<int> &axes)
+    self.uglySide.call(
+        'ritual_ZN9Qt3DInput12QAxisSetting7setAxesERK5QListIiE',
+        self._valueOf(axes),
     )
 
   @overload(bool)
@@ -329,6 +361,29 @@ class QAxisSetting(Qt3DCore.QNode):
         deadZoneRadius,
     )
 
+  @overload(QList[int])
+  def axesChanged(self, axes: QList[int]) -> None:
+    """
+    Calls Qt's 'void Qt3DInput::QAxisSetting::axesChanged(const QList<int>
+    &axes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qaxissetting.html#axesChanged
+
+    Parameters
+    ----------
+
+    axes : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DInput::QAxisSetting::axesChanged(const QList<int> &axes)
+    self.uglySide.call(
+        'ritual_ZN9Qt3DInput12QAxisSetting11axesChangedERK5QListIiE',
+        self._valueOf(axes),
+    )
+
   @overload(bool)
   def smoothChanged(self, smooth: bool) -> None:
     """
@@ -367,35 +422,16 @@ class QAxisSetting(Qt3DCore.QNode):
     )
     return Qt3DInput.QAxisSettingPrivate._cuteAt(address)
 
-  @staticmethod
-  def axes(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> Qt3DInput::QAxisSetting::axes() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QAxisSetting.axes' has no cute function yet. Qt's "
-        "'QList<int> Qt3DInput::QAxisSetting::axes() const': gives a type "
-        "Python has no way to take yet.")
 
-  @staticmethod
-  def axesChanged(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DInput::QAxisSetting::axesChanged(const QList<int> &axes)':
-    names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QAxisSetting.axesChanged' has no cute function yet. "
-        "Qt's 'void Qt3DInput::QAxisSetting::axesChanged(const QList<int> "
-        "&axes)': names 'QList<int>', which has no cute class yet.")
-
-  @staticmethod
-  def setAxes(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DInput::QAxisSetting::setAxes(const QList<int> &axes)':
-    names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QAxisSetting.setAxes' has no cute function yet. Qt's "
-        "'void Qt3DInput::QAxisSetting::setAxes(const QList<int> &axes)': "
-        "names 'QList<int>', which has no cute class yet.")
+#  Qt's 'QList<Qt3DInput::QAxisSetting *>': the list of
+#  Qt3DInput::QAxisSetting, which 'QList[QAxisSetting]' gives. It is made
+#  here, so that there is one as soon as there can be a
+#  Qt3DInput::QAxisSetting.
+QList.createKind(
+    QAxisSetting, 'address',
+    make='ritual_list_make_Qt3DInput__QAxisSetting_ptr',
+    add='ritual_list_add_Qt3DInput__QAxisSetting_ptr',
+    size='ritual_list_size_Qt3DInput__QAxisSetting_ptr',
+    at='ritual_list_at_Qt3DInput__QAxisSetting_ptr',
+    drop='ritual_list_drop_Qt3DInput__QAxisSetting_ptr',
+)

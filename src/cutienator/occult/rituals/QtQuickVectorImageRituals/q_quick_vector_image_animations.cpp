@@ -80,3 +80,37 @@ void ritual_ZN27QQuickVectorImageAnimations7restartEv(
     QQuickVectorImageAnimations *self) {
   self->restart();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuickVectorImageAnimations::m_loops
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickVectorImageAnimations7m_loops(
+    QQuickVectorImageAnimations *self) {
+  return self->m_loops;
+}
+
+//  writes the data member int QQuickVectorImageAnimations::m_loops
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickVectorImageAnimations7m_loops(
+    QQuickVectorImageAnimations *self,
+    int value) {
+  self->m_loops = value;
+}
+
+//  reads the data member bool QQuickVectorImageAnimations::m_paused
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickVectorImageAnimations8m_paused(
+    QQuickVectorImageAnimations *self) {
+  return self->m_paused;
+}
+
+//  writes the data member bool QQuickVectorImageAnimations::m_paused
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickVectorImageAnimations8m_paused(
+    QQuickVectorImageAnimations *self,
+    bool value) {
+  self->m_paused = value;
+}

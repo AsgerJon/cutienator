@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,13 +51,19 @@ class QGraphicsFrameCapturePrivate(CuteMixin, metaclass=MetaCute):
   'startCaptureFrame', 'endCaptureFrame', 'capturePath', 'setCapturePath',
   'capturePrefix', 'setCapturePrefix', 'capturedFileName',
   'capturedFilesNames', 'initialized', 'isCapturing', 'openCapture'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGraphicsFrameCapturePrivate that Python can read are attributes, 5 in all:
+  'm_rhi', 'm_rhiHandles', 'm_capturePath', 'm_capturePrefix',
+  'm_capturedFilesNames'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGraphicsFrameCapturePrivate::~QGraphicsFrameCapturePrivate()': the
     destructor: Python never removes a C++ QGraphicsFrameCapturePrivate.
+  - Qt's 'reads the data member void *
+    QGraphicsFrameCapturePrivate::m_nativeHandle': gives 'void', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -162,12 +170,88 @@ class QGraphicsFrameCapturePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsFrameCapturePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_rhi = Field()
+  m_rhiHandles = Field()
+  m_capturePath = Field()
+  m_capturePrefix = Field()
+  m_capturedFilesNames = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QGraphicsFrameCapturePrivate::m_rhi'.
+    """
+    #  reads the data member QRhi * QGraphicsFrameCapturePrivate::m_rhi
+    address = self.uglySide.call(
+        'ritual_get_28QGraphicsFrameCapturePrivate5m_rhi',
+    )
+    from . import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_rhiHandles.GET
+  def _getM_rhiHandles(self) -> Optional[QRhiNativeHandles]:
+    """
+    Reads Qt's data member 'QRhiNativeHandles *
+    QGraphicsFrameCapturePrivate::m_rhiHandles'.
+    """
+    #  reads the data member QRhiNativeHandles *
+    #      QGraphicsFrameCapturePrivate::m_rhiHandles
+    address = self.uglySide.call(
+        'ritual_get_28QGraphicsFrameCapturePrivate12m_rhiHandles',
+    )
+    from . import QRhiNativeHandles
+    return QRhiNativeHandles._cuteAt(address)
+
+  @m_capturePath.GET
+  def _getM_capturePath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QGraphicsFrameCapturePrivate::m_capturePath'.
+    """
+    #  reads the data member QString
+    #      QGraphicsFrameCapturePrivate::m_capturePath
+    return self.uglySide.call(
+        'ritual_get_28QGraphicsFrameCapturePrivate13m_capturePath',
+    )
+
+  @m_capturePrefix.GET
+  def _getM_capturePrefix(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QGraphicsFrameCapturePrivate::m_capturePrefix'.
+    """
+    #  reads the data member QString
+    #      QGraphicsFrameCapturePrivate::m_capturePrefix
+    return self.uglySide.call(
+        'ritual_get_28QGraphicsFrameCapturePrivate15m_capturePrefix',
+    )
+
+  @m_capturedFilesNames.GET
+  def _getM_capturedFilesNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QGraphicsFrameCapturePrivate::m_capturedFilesNames' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QGraphicsFrameCapturePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList
+    #      QGraphicsFrameCapturePrivate::m_capturedFilesNames
+    address = self.uglySide.call(
+        'ritual_get_28QGraphicsFrameCapturePrivate20m_capturedFilesNames',
+    )
+    return QStringList._cuteInside(address, self)
 
   def capturePath(self) -> str:
     """
@@ -273,6 +357,86 @@ class QGraphicsFrameCapturePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QGraphicsFrameCapturePrivate::m_rhi'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QGraphicsFrameCapturePrivate::m_rhi
+    self.uglySide.call(
+        'ritual_set_28QGraphicsFrameCapturePrivate5m_rhi',
+        self._addressOf(value),
+    )
+
+  @m_rhiHandles.SET
+  def _setM_rhiHandles(self, value: QRhiNativeHandles) -> None:
+    """
+    Writes Qt's data member 'QRhiNativeHandles *
+    QGraphicsFrameCapturePrivate::m_rhiHandles'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QRhiNativeHandles
+    if not isinstance(value, (QRhiNativeHandles, NoneType)):
+      raise TypeException('m_rhiHandles', value, QRhiNativeHandles, NoneType)
+    #  writes the data member QRhiNativeHandles *
+    #      QGraphicsFrameCapturePrivate::m_rhiHandles
+    self.uglySide.call(
+        'ritual_set_28QGraphicsFrameCapturePrivate12m_rhiHandles',
+        self._addressOf(value),
+    )
+
+  @m_capturePath.SET
+  def _setM_capturePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QGraphicsFrameCapturePrivate::m_capturePath'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_capturePath', value, str)
+    #  writes the data member QString
+    #      QGraphicsFrameCapturePrivate::m_capturePath
+    self.uglySide.call(
+        'ritual_set_28QGraphicsFrameCapturePrivate13m_capturePath', value,
+    )
+
+  @m_capturePrefix.SET
+  def _setM_capturePrefix(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QGraphicsFrameCapturePrivate::m_capturePrefix'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_capturePrefix', value, str)
+    #  writes the data member QString
+    #      QGraphicsFrameCapturePrivate::m_capturePrefix
+    self.uglySide.call(
+        'ritual_set_28QGraphicsFrameCapturePrivate15m_capturePrefix', value,
+    )
+
+  @m_capturedFilesNames.SET
+  def _setM_capturedFilesNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QGraphicsFrameCapturePrivate::m_capturedFilesNames'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_capturedFilesNames', value, QStringList)
+    #  writes the data member QStringList
+    #      QGraphicsFrameCapturePrivate::m_capturedFilesNames
+    self.uglySide.call(
+        'ritual_set_28QGraphicsFrameCapturePrivate20m_capturedFilesNames',
+        self._valueOf(value),
+    )
 
   @overload(QRhi)
   @overload(NoneType)

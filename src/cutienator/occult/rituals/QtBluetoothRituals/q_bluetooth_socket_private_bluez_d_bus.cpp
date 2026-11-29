@@ -252,3 +252,116 @@ qint64 ritual_ZNK32QBluetoothSocketPrivateBluezDBus12bytesToWriteEv(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(bluez)
+#include <QtCore/qstring.h>
+
+//  reads the data member
+//      QtBluetoothPrivate::OrgBluezProfileManager1Interface *
+//      QBluetoothSocketPrivateBluezDBus::profileManager
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgBluezProfileManager1Interface *ritual_get_32QBluetoothSocketPrivateBluezDBus14profileManager(
+    QBluetoothSocketPrivateBluezDBus *self) {
+  return self->profileManager;
+}
+
+//  writes the data member
+//      QtBluetoothPrivate::OrgBluezProfileManager1Interface *
+//      QBluetoothSocketPrivateBluezDBus::profileManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QBluetoothSocketPrivateBluezDBus14profileManager(
+    QBluetoothSocketPrivateBluezDBus *self,
+    QtBluetoothPrivate::OrgBluezProfileManager1Interface *value) {
+  self->profileManager = value;
+}
+
+//  reads the data member OrgBluezProfile1ContextInterface *
+//      QBluetoothSocketPrivateBluezDBus::profileContext
+extern "C" Q_DECL_EXPORT
+OrgBluezProfile1ContextInterface *ritual_get_32QBluetoothSocketPrivateBluezDBus14profileContext(
+    QBluetoothSocketPrivateBluezDBus *self) {
+  return self->profileContext;
+}
+
+//  writes the data member OrgBluezProfile1ContextInterface *
+//      QBluetoothSocketPrivateBluezDBus::profileContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QBluetoothSocketPrivateBluezDBus14profileContext(
+    QBluetoothSocketPrivateBluezDBus *self,
+    OrgBluezProfile1ContextInterface *value) {
+  self->profileContext = value;
+}
+
+//  reads the data member QString
+//      QBluetoothSocketPrivateBluezDBus::remoteDevicePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_32QBluetoothSocketPrivateBluezDBus16remoteDevicePath(
+    QBluetoothSocketPrivateBluezDBus *self) {
+  return new QString(self->remoteDevicePath);
+}
+
+//  writes the data member QString
+//      QBluetoothSocketPrivateBluezDBus::remoteDevicePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QBluetoothSocketPrivateBluezDBus16remoteDevicePath(
+    QBluetoothSocketPrivateBluezDBus *self,
+    const QString *value) {
+  self->remoteDevicePath = *value;
+}
+
+//  reads the data member QString
+//      QBluetoothSocketPrivateBluezDBus::profileUuid
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_32QBluetoothSocketPrivateBluezDBus11profileUuid(
+    QBluetoothSocketPrivateBluezDBus *self) {
+  return new QString(self->profileUuid);
+}
+
+//  writes the data member QString
+//      QBluetoothSocketPrivateBluezDBus::profileUuid
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QBluetoothSocketPrivateBluezDBus11profileUuid(
+    QBluetoothSocketPrivateBluezDBus *self,
+    const QString *value) {
+  self->profileUuid = *value;
+}
+
+//  reads the data member QString
+//      QBluetoothSocketPrivateBluezDBus::profilePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_32QBluetoothSocketPrivateBluezDBus11profilePath(
+    QBluetoothSocketPrivateBluezDBus *self) {
+  return new QString(self->profilePath);
+}
+
+//  writes the data member QString
+//      QBluetoothSocketPrivateBluezDBus::profilePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QBluetoothSocketPrivateBluezDBus11profilePath(
+    QBluetoothSocketPrivateBluezDBus *self,
+    const QString *value) {
+  self->profilePath = *value;
+}
+
+//  reads the data member QLocalSocket *
+//      QBluetoothSocketPrivateBluezDBus::localSocket
+extern "C" Q_DECL_EXPORT
+QLocalSocket *ritual_get_32QBluetoothSocketPrivateBluezDBus11localSocket(
+    QBluetoothSocketPrivateBluezDBus *self) {
+  return self->localSocket;
+}
+
+//  writes the data member QLocalSocket *
+//      QBluetoothSocketPrivateBluezDBus::localSocket
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QBluetoothSocketPrivateBluezDBus11localSocket(
+    QBluetoothSocketPrivateBluezDBus *self,
+    QLocalSocket *value) {
+  self->localSocket = value;
+}
+
+#endif  // QT_CONFIG(bluez)

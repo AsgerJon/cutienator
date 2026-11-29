@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class QStencilTestData(CuteMixin, metaclass=MetaCute):
@@ -31,8 +37,10 @@ class QStencilTestData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::QStencilTestData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's Qt3DRender::QStencilTestData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::QStencilTestData that Python can read are attributes, 2 in all:
+  'front', 'back'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +85,13 @@ class QStencilTestData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QStencilTestData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  front = Field()
+  back = Field()
 
   #  Virtual Variables
 
@@ -84,9 +99,75 @@ class QStencilTestData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @front.GET
+  def _getFront(self) -> Qt3DRender.QStencilTestArgumentsData:
+    """
+    Reads Qt's data member 'Qt3DRender::QStencilTestArgumentsData
+    Qt3DRender::QStencilTestData::front' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Qt3DRender::QStencilTestData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStencilTestArgumentsData
+    #      Qt3DRender::QStencilTestData::front
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender16QStencilTestData5front',
+    )
+    return Qt3DRender.QStencilTestArgumentsData._cuteInside(address, self)
+
+  @back.GET
+  def _getBack(self) -> Qt3DRender.QStencilTestArgumentsData:
+    """
+    Reads Qt's data member 'Qt3DRender::QStencilTestArgumentsData
+    Qt3DRender::QStencilTestData::back' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Qt3DRender::QStencilTestData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStencilTestArgumentsData
+    #      Qt3DRender::QStencilTestData::back
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender16QStencilTestData4back',
+    )
+    return Qt3DRender.QStencilTestArgumentsData._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @front.SET
+  def _setFront(self, value: Qt3DRender.QStencilTestArgumentsData) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QStencilTestArgumentsData
+    Qt3DRender::QStencilTestData::front'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QStencilTestArgumentsData):
+      raise TypeException(
+          'front', value, Qt3DRender.QStencilTestArgumentsData)
+    #  writes the data member QStencilTestArgumentsData
+    #      Qt3DRender::QStencilTestData::front
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender16QStencilTestData5front',
+        self._valueOf(value),
+    )
+
+  @back.SET
+  def _setBack(self, value: Qt3DRender.QStencilTestArgumentsData) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QStencilTestArgumentsData
+    Qt3DRender::QStencilTestData::back'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QStencilTestArgumentsData):
+      raise TypeException(
+          'back', value, Qt3DRender.QStencilTestArgumentsData)
+    #  writes the data member QStencilTestArgumentsData
+    #      Qt3DRender::QStencilTestData::back
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender16QStencilTestData4back',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,9 +177,60 @@ class QStencilTestData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QStencilTestData:
+    """
+    Gives a new Qt3DRender::QStencilTestData made by Qt's copy constructor: a
+    C++ Qt3DRender::QStencilTestData of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QStencilTestData(self)
+
+  def __deepcopy__(self, memo: dict) -> QStencilTestData:
+    """As '__copy__': C++ copies a Qt3DRender::QStencilTestData whole."""
+    return QStencilTestData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QStencilTestData::QStencilTestData()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qstenciltestdata.html#QStencilTestData
+    """
+    #  Qt3DRender::QStencilTestData::QStencilTestData()
+    self._noteCreation(QStencilTestData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender16QStencilTestDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QStencilTestData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QStencilTestData::QStencilTestData(const
+    Qt3DRender::QStencilTestData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qstenciltestdata.html#QStencilTestData
+
+    Parameters
+    ----------
+
+    other : QStencilTestData
+      Passed on as a value: Qt reads the C++ Qt3DRender::QStencilTestData,
+      which stays Python's own.
+    """
+    #  Qt3DRender::QStencilTestData::QStencilTestData(const
+    #      Qt3DRender::QStencilTestData &other)
+    self._noteCreation(QStencilTestData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender16QStencilTestDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

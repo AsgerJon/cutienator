@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -60,7 +62,10 @@ class AbstractPickingJob(Qt3DCore.QAspectJob):
   ritual and that Python can call so far, 9 names in all: 'setRoot',
   'setFrameGraphRoot', 'setRenderSettings', 'setManagers', 'runHelper',
   'intersectionRay', 'run', 'windowViewport', 'rayForViewportAndCamera'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's Qt3DRender::Render::AbstractPickingJob that Python can read are
+  attributes, 5 in all: 'm_manager', 'm_node', 'm_frameGraphRoot',
+  'm_renderSettings', 'm_oneEnabledAtLeast'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -171,12 +176,94 @@ class AbstractPickingJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::AbstractPickingJob, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_manager = Field()
+  m_node = Field()
+  m_frameGraphRoot = Field()
+  m_renderSettings = Field()
+  m_oneEnabledAtLeast = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DRender.Render.NodeManagers]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::AbstractPickingJob::m_manager'.
+    """
+    #  reads the data member NodeManagers *
+    #      Qt3DRender::Render::AbstractPickingJob::m_manager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render18AbstractPickingJob9m_manager',
+    )
+    return Qt3DRender.Render.NodeManagers._cuteAt(address)
+
+  @m_node.GET
+  def _getM_node(self) -> Optional[Qt3DRender.Render.Entity]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::Entity *
+    Qt3DRender::Render::AbstractPickingJob::m_node'.
+    """
+    #  reads the data member Entity *
+    #      Qt3DRender::Render::AbstractPickingJob::m_node
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render18AbstractPickingJob6m_node',
+    )
+    return Qt3DRender.Render.Entity._cuteAt(address)
+
+  @m_frameGraphRoot.GET
+  def _getM_frameGraphRoot(
+      self,
+  ) -> Optional[Qt3DRender.Render.FrameGraphNode]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::FrameGraphNode *
+    Qt3DRender::Render::AbstractPickingJob::m_frameGraphRoot'.
+    """
+    #  reads the data member FrameGraphNode *
+    #      Qt3DRender::Render::AbstractPickingJob::m_frameGraphRoot
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render18AbstractPickingJob16m_frameGraphRo'
+        'ot',
+    )
+    return Qt3DRender.Render.FrameGraphNode._cuteAt(address)
+
+  @m_renderSettings.GET
+  def _getM_renderSettings(
+      self,
+  ) -> Optional[Qt3DRender.Render.RenderSettings]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::RenderSettings *
+    Qt3DRender::Render::AbstractPickingJob::m_renderSettings'.
+    """
+    #  reads the data member RenderSettings *
+    #      Qt3DRender::Render::AbstractPickingJob::m_renderSettings
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render18AbstractPickingJob16m_renderSettin'
+        'gs',
+    )
+    return Qt3DRender.Render.RenderSettings._cuteAt(address)
+
+  @m_oneEnabledAtLeast.GET
+  def _getM_oneEnabledAtLeast(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::AbstractPickingJob::m_oneEnabledAtLeast'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::AbstractPickingJob::m_oneEnabledAtLeast
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render18AbstractPickingJob19m_oneEnabledAt'
+        'Least',
+    )
 
   @overload(QSize, QRectF)
   def windowViewport(self, area: QSize, relativeViewport: QRectF) -> QRect:
@@ -276,6 +363,99 @@ class AbstractPickingJob(Qt3DCore.QAspectJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.SET
+  def _setM_manager(self, value: Qt3DRender.Render.NodeManagers) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::AbstractPickingJob::m_manager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.NodeManagers, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DRender.Render.NodeManagers, NoneType)
+    #  writes the data member NodeManagers *
+    #      Qt3DRender::Render::AbstractPickingJob::m_manager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render18AbstractPickingJob9m_manager',
+        self._addressOf(value),
+    )
+
+  @m_node.SET
+  def _setM_node(self, value: Qt3DRender.Render.Entity) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::Entity *
+    Qt3DRender::Render::AbstractPickingJob::m_node'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.Entity, NoneType)):
+      raise TypeException(
+          'm_node', value, Qt3DRender.Render.Entity, NoneType)
+    #  writes the data member Entity *
+    #      Qt3DRender::Render::AbstractPickingJob::m_node
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render18AbstractPickingJob6m_node',
+        self._addressOf(value),
+    )
+
+  @m_frameGraphRoot.SET
+  def _setM_frameGraphRoot(
+      self,
+      value: Qt3DRender.Render.FrameGraphNode,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::FrameGraphNode *
+    Qt3DRender::Render::AbstractPickingJob::m_frameGraphRoot'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.FrameGraphNode, NoneType)):
+      raise TypeException(
+          'm_frameGraphRoot', value, Qt3DRender.Render.FrameGraphNode, NoneType)
+    #  writes the data member FrameGraphNode *
+    #      Qt3DRender::Render::AbstractPickingJob::m_frameGraphRoot
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render18AbstractPickingJob16m_frameGraphRo'
+        'ot',
+        self._addressOf(value),
+    )
+
+  @m_renderSettings.SET
+  def _setM_renderSettings(
+      self,
+      value: Qt3DRender.Render.RenderSettings,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::RenderSettings *
+    Qt3DRender::Render::AbstractPickingJob::m_renderSettings'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.RenderSettings, NoneType)):
+      raise TypeException(
+          'm_renderSettings', value, Qt3DRender.Render.RenderSettings, NoneType)
+    #  writes the data member RenderSettings *
+    #      Qt3DRender::Render::AbstractPickingJob::m_renderSettings
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render18AbstractPickingJob16m_renderSettin'
+        'gs',
+        self._addressOf(value),
+    )
+
+  @m_oneEnabledAtLeast.SET
+  def _setM_oneEnabledAtLeast(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::AbstractPickingJob::m_oneEnabledAtLeast'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_oneEnabledAtLeast', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::AbstractPickingJob::m_oneEnabledAtLeast
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render18AbstractPickingJob19m_oneEnabledAt'
+        'Least',
+        value,
+    )
 
   @overload(WAIT['Qt3DRender.Render.Entity'])
   @overload(NoneType)

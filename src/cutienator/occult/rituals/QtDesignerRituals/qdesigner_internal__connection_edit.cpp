@@ -1838,3 +1838,179 @@ void ritual_own_ZN18qdesigner_internal14ConnectionEdit13endConnectionEP7QWidgetR
       target,
       *pos);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qcolor.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QUndoStack *
+//      qdesigner_internal::ConnectionEdit::m_undo_stack
+extern "C" Q_DECL_EXPORT
+QUndoStack *ritual_get_18qdesigner_internal14ConnectionEdit12m_undo_stack(
+    qdesigner_internal::ConnectionEdit *self) {
+  return self->m_undo_stack;
+}
+
+//  writes the data member QUndoStack *
+//      qdesigner_internal::ConnectionEdit::m_undo_stack
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ConnectionEdit12m_undo_stack(
+    qdesigner_internal::ConnectionEdit *self,
+    QUndoStack *value) {
+  self->m_undo_stack = value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::ConnectionEdit::m_enable_update_background
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal14ConnectionEdit26m_enable_update_background(
+    qdesigner_internal::ConnectionEdit *self) {
+  return self->m_enable_update_background;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::ConnectionEdit::m_enable_update_background
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ConnectionEdit26m_enable_update_background(
+    qdesigner_internal::ConnectionEdit *self,
+    bool value) {
+  self->m_enable_update_background = value;
+}
+
+//  reads the data member Connection *
+//      qdesigner_internal::ConnectionEdit::m_tmp_con
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::Connection *ritual_get_18qdesigner_internal14ConnectionEdit9m_tmp_con(
+    qdesigner_internal::ConnectionEdit *self) {
+  return self->m_tmp_con;
+}
+
+//  writes the data member Connection *
+//      qdesigner_internal::ConnectionEdit::m_tmp_con
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ConnectionEdit9m_tmp_con(
+    qdesigner_internal::ConnectionEdit *self,
+    qdesigner_internal::Connection *value) {
+  self->m_tmp_con = value;
+}
+
+//  reads the data member ConnectionList
+//      qdesigner_internal::ConnectionEdit::m_con_list
+extern "C" Q_DECL_EXPORT
+QList<qdesigner_internal::Connection *> *ritual_get_18qdesigner_internal14ConnectionEdit10m_con_list(
+    qdesigner_internal::ConnectionEdit *self) {
+  return &self->m_con_list;
+}
+
+//  writes the data member ConnectionList
+//      qdesigner_internal::ConnectionEdit::m_con_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ConnectionEdit10m_con_list(
+    qdesigner_internal::ConnectionEdit *self,
+    const QList<qdesigner_internal::Connection *> *value) {
+  self->m_con_list = *value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::ConnectionEdit::m_start_connection_on_drag
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal14ConnectionEdit26m_start_connection_on_drag(
+    qdesigner_internal::ConnectionEdit *self) {
+  return self->m_start_connection_on_drag;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::ConnectionEdit::m_start_connection_on_drag
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ConnectionEdit26m_start_connection_on_drag(
+    qdesigner_internal::ConnectionEdit *self,
+    bool value) {
+  self->m_start_connection_on_drag = value;
+}
+
+//  reads the data member EndPoint
+//      qdesigner_internal::ConnectionEdit::m_end_point_under_mouse
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::CETypes::EndPoint *ritual_get_18qdesigner_internal14ConnectionEdit23m_end_point_under_mouse(
+    qdesigner_internal::ConnectionEdit *self) {
+  return &self->m_end_point_under_mouse;
+}
+
+//  writes the data member EndPoint
+//      qdesigner_internal::ConnectionEdit::m_end_point_under_mouse
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ConnectionEdit23m_end_point_under_mouse(
+    qdesigner_internal::ConnectionEdit *self,
+    const qdesigner_internal::CETypes::EndPoint *value) {
+  self->m_end_point_under_mouse = *value;
+}
+
+//  reads the data member EndPoint
+//      qdesigner_internal::ConnectionEdit::m_drag_end_point
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::CETypes::EndPoint *ritual_get_18qdesigner_internal14ConnectionEdit16m_drag_end_point(
+    qdesigner_internal::ConnectionEdit *self) {
+  return &self->m_drag_end_point;
+}
+
+//  writes the data member EndPoint
+//      qdesigner_internal::ConnectionEdit::m_drag_end_point
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ConnectionEdit16m_drag_end_point(
+    qdesigner_internal::ConnectionEdit *self,
+    const qdesigner_internal::CETypes::EndPoint *value) {
+  self->m_drag_end_point = *value;
+}
+
+//  reads the data member QPoint
+//      qdesigner_internal::ConnectionEdit::m_old_source_pos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18qdesigner_internal14ConnectionEdit16m_old_source_pos(
+    qdesigner_internal::ConnectionEdit *self) {
+  return &self->m_old_source_pos;
+}
+
+//  writes the data member QPoint
+//      qdesigner_internal::ConnectionEdit::m_old_source_pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ConnectionEdit16m_old_source_pos(
+    qdesigner_internal::ConnectionEdit *self,
+    const QPoint *value) {
+  self->m_old_source_pos = *value;
+}
+
+//  reads the data member QPoint
+//      qdesigner_internal::ConnectionEdit::m_old_target_pos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18qdesigner_internal14ConnectionEdit16m_old_target_pos(
+    qdesigner_internal::ConnectionEdit *self) {
+  return &self->m_old_target_pos;
+}
+
+//  writes the data member QPoint
+//      qdesigner_internal::ConnectionEdit::m_old_target_pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14ConnectionEdit16m_old_target_pos(
+    qdesigner_internal::ConnectionEdit *self,
+    const QPoint *value) {
+  self->m_old_target_pos = *value;
+}
+
+//  reads the data member const QColor
+//      qdesigner_internal::ConnectionEdit::m_inactive_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_18qdesigner_internal14ConnectionEdit16m_inactive_color(
+    qdesigner_internal::ConnectionEdit *self) {
+  return new QColor(self->m_inactive_color);
+}
+
+//  reads the data member const QColor
+//      qdesigner_internal::ConnectionEdit::m_active_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_18qdesigner_internal14ConnectionEdit14m_active_color(
+    qdesigner_internal::ConnectionEdit *self) {
+  return new QColor(self->m_active_color);
+}

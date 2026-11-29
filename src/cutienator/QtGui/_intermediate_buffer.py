@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class IntermediateBuffer(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class IntermediateBuffer(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's IntermediateBuffer yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's IntermediateBuffer yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,9 +97,59 @@ class IntermediateBuffer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> IntermediateBuffer:
+    """
+    Gives a new IntermediateBuffer made by Qt's copy constructor: a C++
+    IntermediateBuffer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return IntermediateBuffer(self)
+
+  def __deepcopy__(self, memo: dict) -> IntermediateBuffer:
+    """As '__copy__': C++ copies a IntermediateBuffer whole."""
+    return IntermediateBuffer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'IntermediateBuffer::IntermediateBuffer()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/intermediatebuffer.html#IntermediateBuffer
+    """
+    #  IntermediateBuffer::IntermediateBuffer()
+    self._noteCreation(IntermediateBuffer, lambda: Rituals.call(
+        'ritual_ZN18IntermediateBufferC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: IntermediateBuffer) -> None:
+    """
+    Notes what was given, for Qt's
+    'IntermediateBuffer::IntermediateBuffer(const IntermediateBuffer
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/intermediatebuffer.html#IntermediateBuffer
+
+    Parameters
+    ----------
+
+    other : IntermediateBuffer
+      Passed on as a value: Qt reads the C++ IntermediateBuffer, which stays
+      Python's own.
+    """
+    #  IntermediateBuffer::IntermediateBuffer(const IntermediateBuffer
+    #      &other)
+    self._noteCreation(IntermediateBuffer, lambda: Rituals.call(
+        'ritual_ZN18IntermediateBufferC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

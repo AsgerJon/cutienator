@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import AbstractRenderItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -47,7 +50,9 @@ class ScatterRenderItem(AbstractRenderItem):
 
   Every function of Qt's ScatterRenderItem that has a ritual and that Python
   can call so far, 4 names in all: 'position', 'setPosition', 'isVisible',
-  'setVisible'. It can be made from Python, in 2 ways; see '__init__'.
+  'setVisible'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's ScatterRenderItem that Python can read are attributes,
+  2 in all: 'm_position', 'm_visible'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +99,42 @@ class ScatterRenderItem(AbstractRenderItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ScatterRenderItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_position = Field()
+  m_visible = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.GET
+  def _getM_position(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D ScatterRenderItem::m_position' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ScatterRenderItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D ScatterRenderItem::m_position
+    address = self.uglySide.call(
+        'ritual_get_17ScatterRenderItem10m_position',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool ScatterRenderItem::m_visible'.
+    """
+    #  reads the data member bool ScatterRenderItem::m_visible
+    return self.uglySide.call('ritual_get_17ScatterRenderItem9m_visible')
 
   def position(self) -> QVector3D:
     """
@@ -130,6 +165,31 @@ class ScatterRenderItem(AbstractRenderItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.SET
+  def _setM_position(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D ScatterRenderItem::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_position', value, QVector3D)
+    #  writes the data member QVector3D ScatterRenderItem::m_position
+    self.uglySide.call(
+        'ritual_set_17ScatterRenderItem10m_position', self._valueOf(value),
+    )
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ScatterRenderItem::m_visible'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool ScatterRenderItem::m_visible
+    self.uglySide.call('ritual_set_17ScatterRenderItem9m_visible', value)
 
   @overload(QVector3D)
   def setPosition(self, pos: QVector3D) -> None:
@@ -174,6 +234,18 @@ class ScatterRenderItem(AbstractRenderItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ScatterRenderItem:
+    """
+    Gives a new ScatterRenderItem made by Qt's copy constructor: a C++
+    ScatterRenderItem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return ScatterRenderItem(self)
+
+  def __deepcopy__(self, memo: dict) -> ScatterRenderItem:
+    """As '__copy__': C++ copies a ScatterRenderItem whole."""
+    return ScatterRenderItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,3 +306,17 @@ class ScatterRenderItem(AbstractRenderItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<ScatterRenderItem>': the list of ScatterRenderItem, which
+#  'QList[ScatterRenderItem]' gives. It is made here, so that there is one as
+#  soon as there can be a ScatterRenderItem. Qt has a name of its own for it.
+ScatterRenderItemArray = QList.createKind(
+    ScatterRenderItem, 'value',
+    name='ScatterRenderItemArray',
+    make='ritual_list_make_ScatterRenderItem',
+    add='ritual_list_add_ScatterRenderItem',
+    size='ritual_list_size_ScatterRenderItem',
+    at='ritual_list_at_ScatterRenderItem',
+    drop='ritual_list_drop_ScatterRenderItem',
+)

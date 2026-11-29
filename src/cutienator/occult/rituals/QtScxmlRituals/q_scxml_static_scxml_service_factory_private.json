@@ -7,6 +7,12 @@
   "sigils": {
     "ritual_ZN38QScxmlStaticScxmlServiceFactoryPrivateC1EPK11QMetaObjectRKN23QScxmlExecutableContent10InvokeInfoERK5QListIiERKS7_INS3_13ParameterInfoEE": [
       "address", "address", "address", "address", "address"
+    ],
+    "ritual_get_38QScxmlStaticScxmlServiceFactoryPrivate10metaObject": [
+      "address", "address"
+    ],
+    "ritual_set_38QScxmlStaticScxmlServiceFactoryPrivate10metaObject": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -173,3 +173,40 @@ QPlaceSearchResult::SearchResultType ritual_own_ZNK33QPlaceProposedSearchResultP
     const QPlaceProposedSearchResultPrivate *self) {
   return self->QPlaceProposedSearchResultPrivate::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtLocation/qplacesearchrequest.h>
+
+//  QPlaceProposedSearchResultPrivate::QPlaceProposedSearchResultPrivate()
+extern "C" Q_DECL_EXPORT
+QPlaceProposedSearchResultPrivate *ritual_ZN33QPlaceProposedSearchResultPrivateC1Ev() {
+  return new CuteQPlaceProposedSearchResultPrivate();
+}
+
+//  QPlaceProposedSearchResultPrivate::QPlaceProposedSearchResultPrivate(cons
+//      t QPlaceProposedSearchResultPrivate &other)
+extern "C" Q_DECL_EXPORT
+QPlaceProposedSearchResultPrivate *ritual_ZN33QPlaceProposedSearchResultPrivateC1ERKS_(
+    const QPlaceProposedSearchResultPrivate *other) {
+  return new CuteQPlaceProposedSearchResultPrivate(*other);
+}
+
+//  reads the data member QPlaceSearchRequest
+//      QPlaceProposedSearchResultPrivate::searchRequest
+extern "C" Q_DECL_EXPORT
+QPlaceSearchRequest *ritual_get_33QPlaceProposedSearchResultPrivate13searchRequest(
+    QPlaceProposedSearchResultPrivate *self) {
+  return &self->searchRequest;
+}
+
+//  writes the data member QPlaceSearchRequest
+//      QPlaceProposedSearchResultPrivate::searchRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QPlaceProposedSearchResultPrivate13searchRequest(
+    QPlaceProposedSearchResultPrivate *self,
+    const QPlaceSearchRequest *value) {
+  self->searchRequest = *value;
+}

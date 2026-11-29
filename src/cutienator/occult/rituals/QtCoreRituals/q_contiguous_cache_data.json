@@ -7,6 +7,23 @@
     "ritual_ZN20QContiguousCacheData12allocateDataExx": [
       "address", "long long", "long long"
     ],
-    "ritual_ZN20QContiguousCacheData8freeDataEPS_": ["nothing", "address"]
+    "ritual_ZN20QContiguousCacheData8freeDataEPS_": ["nothing", "address"],
+    "ritual_ZN20QContiguousCacheDataC1Ev": ["address"],
+    "ritual_get_20QContiguousCacheData5alloc": ["long long", "address"],
+    "ritual_set_20QContiguousCacheData5alloc": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QContiguousCacheData5count": ["long long", "address"],
+    "ritual_set_20QContiguousCacheData5count": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QContiguousCacheData5start": ["long long", "address"],
+    "ritual_set_20QContiguousCacheData5start": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QContiguousCacheData6offset": ["long long", "address"],
+    "ritual_set_20QContiguousCacheData6offset": [
+      "nothing", "address", "long long"
+    ]
   }
 }

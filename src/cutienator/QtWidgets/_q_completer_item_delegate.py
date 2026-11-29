@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QCompleterItemDelegate(QStyledItemDelegate):
 
   Every function of Qt's QCompleterItemDelegate that has a ritual and that
   Python can call so far, 1 name in all: 'paint'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QCompleterItemDelegate
+  that Python can read are attributes, 1 in all: 'view'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -95,6 +99,12 @@ class QCompleterItemDelegate(QStyledItemDelegate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCompleterItemDelegate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  view = Field()
 
   #  Virtual Variables
 
@@ -102,9 +112,36 @@ class QCompleterItemDelegate(QStyledItemDelegate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @view.GET
+  def _getView(self) -> Optional[QAbstractItemView]:
+    """
+    Reads Qt's data member 'QAbstractItemView *
+    QCompleterItemDelegate::view'.
+    """
+    #  reads the data member QAbstractItemView * QCompleterItemDelegate::view
+    address = self.uglySide.call('ritual_get_22QCompleterItemDelegate4view')
+    from . import QAbstractItemView
+    return QAbstractItemView._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @view.SET
+  def _setView(self, value: QAbstractItemView) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemView *
+    QCompleterItemDelegate::view'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractItemView
+    if not isinstance(value, (QAbstractItemView, NoneType)):
+      raise TypeException('view', value, QAbstractItemView, NoneType)
+    #  writes the data member QAbstractItemView *
+    #      QCompleterItemDelegate::view
+    self.uglySide.call(
+        'ritual_set_22QCompleterItemDelegate4view', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -75,6 +75,7 @@
     "ritual_ZN16QSGNodeVisitorEx13visitChildrenEP7QSGNode": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QSGNodeVisitorEx": ["bool", "address", "chars", "address"]
+    "ritual_take_QSGNodeVisitorEx": ["bool", "address", "chars", "address"],
+    "ritual_ZN16QSGNodeVisitorExC1Ev": ["address"]
   }
 }

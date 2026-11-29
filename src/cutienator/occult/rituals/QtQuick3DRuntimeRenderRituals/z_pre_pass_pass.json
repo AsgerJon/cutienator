@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZNK12ZPrePassPass8passTypeEv": ["int", "address"],
     "ritual_ZN12ZPrePassPass13resetForFrameEv": ["nothing", "address"],
-    "ritual_ZN12ZPrePassPassD1Ev": ["nothing", "address"]
+    "ritual_ZN12ZPrePassPassD1Ev": ["nothing", "address"],
+    "ritual_get_12ZPrePassPass25renderedDepthWriteObjects": [
+      "address", "address"
+    ],
+    "ritual_set_12ZPrePassPass25renderedDepthWriteObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12ZPrePassPass33renderedOpaqueDepthPrepassObjects": [
+      "address", "address"
+    ],
+    "ritual_set_12ZPrePassPass33renderedOpaqueDepthPrepassObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12ZPrePassPass2ps": ["address", "address"],
+    "ritual_set_12ZPrePassPass2ps": ["nothing", "address", "address"],
+    "ritual_get_12ZPrePassPass6active": ["bool", "address"],
+    "ritual_set_12ZPrePassPass6active": ["nothing", "address", "bool"]
   }
 }

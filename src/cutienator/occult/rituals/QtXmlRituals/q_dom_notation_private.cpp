@@ -776,3 +776,41 @@ QDomNode::NodeType ritual_own_ZNK19QDomNotationPrivate8nodeTypeEv(
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+//  reads the data member QString QDomNotationPrivate::m_sys
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QDomNotationPrivate5m_sys(QDomNotationPrivate *self) {
+  return new QString(self->m_sys);
+}
+
+//  writes the data member QString QDomNotationPrivate::m_sys
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDomNotationPrivate5m_sys(
+    QDomNotationPrivate *self,
+    const QString *value) {
+  self->m_sys = *value;
+}
+
+//  reads the data member QString QDomNotationPrivate::m_pub
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QDomNotationPrivate5m_pub(QDomNotationPrivate *self) {
+  return new QString(self->m_pub);
+}
+
+//  writes the data member QString QDomNotationPrivate::m_pub
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDomNotationPrivate5m_pub(
+    QDomNotationPrivate *self,
+    const QString *value) {
+  self->m_pub = *value;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

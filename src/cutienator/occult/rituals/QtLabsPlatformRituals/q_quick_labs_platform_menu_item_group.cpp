@@ -724,3 +724,89 @@ void ritual_drop_QQuickLabsPlatformMenuItemGroup__QQmlListProperty_QQuickLabsPla
     QQmlListProperty<QQuickLabsPlatformMenuItem> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtLabsPlatform/6.12.0/QtLabsPlatform/private/qquicklabsplatformmenuitem_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QQuickLabsPlatformMenuItemGroup::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQuickLabsPlatformMenuItemGroup9m_enabled(
+    QQuickLabsPlatformMenuItemGroup *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuickLabsPlatformMenuItemGroup::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickLabsPlatformMenuItemGroup9m_enabled(
+    QQuickLabsPlatformMenuItemGroup *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member bool QQuickLabsPlatformMenuItemGroup::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQuickLabsPlatformMenuItemGroup9m_visible(
+    QQuickLabsPlatformMenuItemGroup *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool QQuickLabsPlatformMenuItemGroup::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickLabsPlatformMenuItemGroup9m_visible(
+    QQuickLabsPlatformMenuItemGroup *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member bool QQuickLabsPlatformMenuItemGroup::m_exclusive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQuickLabsPlatformMenuItemGroup11m_exclusive(
+    QQuickLabsPlatformMenuItemGroup *self) {
+  return self->m_exclusive;
+}
+
+//  writes the data member bool QQuickLabsPlatformMenuItemGroup::m_exclusive
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickLabsPlatformMenuItemGroup11m_exclusive(
+    QQuickLabsPlatformMenuItemGroup *self,
+    bool value) {
+  self->m_exclusive = value;
+}
+
+//  reads the data member QQuickLabsPlatformMenuItem *
+//      QQuickLabsPlatformMenuItemGroup::m_checkedItem
+extern "C" Q_DECL_EXPORT
+QQuickLabsPlatformMenuItem *ritual_get_31QQuickLabsPlatformMenuItemGroup13m_checkedItem(
+    QQuickLabsPlatformMenuItemGroup *self) {
+  return self->m_checkedItem;
+}
+
+//  writes the data member QQuickLabsPlatformMenuItem *
+//      QQuickLabsPlatformMenuItemGroup::m_checkedItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickLabsPlatformMenuItemGroup13m_checkedItem(
+    QQuickLabsPlatformMenuItemGroup *self,
+    QQuickLabsPlatformMenuItem *value) {
+  self->m_checkedItem = value;
+}
+
+//  reads the data member QList<QQuickLabsPlatformMenuItem *>
+//      QQuickLabsPlatformMenuItemGroup::m_items
+extern "C" Q_DECL_EXPORT
+QList<QQuickLabsPlatformMenuItem *> *ritual_get_31QQuickLabsPlatformMenuItemGroup7m_items(
+    QQuickLabsPlatformMenuItemGroup *self) {
+  return &self->m_items;
+}
+
+//  writes the data member QList<QQuickLabsPlatformMenuItem *>
+//      QQuickLabsPlatformMenuItemGroup::m_items
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickLabsPlatformMenuItemGroup7m_items(
+    QQuickLabsPlatformMenuItemGroup *self,
+    const QList<QQuickLabsPlatformMenuItem *> *value) {
+  self->m_items = *value;
+}

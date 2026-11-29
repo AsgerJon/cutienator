@@ -14,3 +14,113 @@ void ritual_ZN26QProtobufSerializerPrivate28ProtobufSerializationHandlerD1Ev(
     QProtobufSerializerPrivate::ProtobufSerializationHandler *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qmetatype.h>
+
+//  QProtobufSerializerPrivate::ProtobufSerializationHandler::ProtobufSeriali
+//      zationHandler()
+extern "C" Q_DECL_EXPORT
+QProtobufSerializerPrivate::ProtobufSerializationHandler *ritual_ZN26QProtobufSerializerPrivate28ProtobufSerializationHandlerC1Ev() {
+  return new QProtobufSerializerPrivate::ProtobufSerializationHandler();
+}
+
+//  QProtobufSerializerPrivate::ProtobufSerializationHandler::ProtobufSeriali
+//      zationHandler(const
+//      QProtobufSerializerPrivate::ProtobufSerializationHandler &other)
+extern "C" Q_DECL_EXPORT
+QProtobufSerializerPrivate::ProtobufSerializationHandler *ritual_ZN26QProtobufSerializerPrivate28ProtobufSerializationHandlerC1ERKS0_(
+    const QProtobufSerializerPrivate::ProtobufSerializationHandler *other) {
+  return new QProtobufSerializerPrivate::ProtobufSerializationHandler(
+      *other);
+}
+
+//  reads the data member QMetaType
+//      QProtobufSerializerPrivate::ProtobufSerializationHandler::metaType
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHandler8metaType(
+    QProtobufSerializerPrivate::ProtobufSerializationHandler *self) {
+  return &self->metaType;
+}
+
+//  writes the data member QMetaType
+//      QProtobufSerializerPrivate::ProtobufSerializationHandler::metaType
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QProtobufSerializerPrivate28ProtobufSerializationHandler8metaType(
+    QProtobufSerializerPrivate::ProtobufSerializationHandler *self,
+    const QMetaType *value) {
+  self->metaType = *value;
+}
+
+//  reads the data member Serializer
+//      QProtobufSerializerPrivate::ProtobufSerializationHandler::serializer
+extern "C" Q_DECL_EXPORT
+void *ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHandler10serializer(
+    QProtobufSerializerPrivate::ProtobufSerializationHandler *self) {
+  return reinterpret_cast<void *>(self->serializer);
+}
+
+//  writes the data member Serializer
+//      QProtobufSerializerPrivate::ProtobufSerializationHandler::serializer
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QProtobufSerializerPrivate28ProtobufSerializationHandler10serializer(
+    QProtobufSerializerPrivate::ProtobufSerializationHandler *self,
+    void *value) {
+  self->serializer = reinterpret_cast<QProtobufSerializerPrivate::Serializer>(value);
+}
+
+//  reads the data member Deserializer
+//      QProtobufSerializerPrivate::ProtobufSerializationHandler::deserialize
+//      r
+extern "C" Q_DECL_EXPORT
+void *ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHandler12deserializer(
+    QProtobufSerializerPrivate::ProtobufSerializationHandler *self) {
+  return reinterpret_cast<void *>(self->deserializer);
+}
+
+//  writes the data member Deserializer
+//      QProtobufSerializerPrivate::ProtobufSerializationHandler::deserialize
+//      r
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QProtobufSerializerPrivate28ProtobufSerializationHandler12deserializer(
+    QProtobufSerializerPrivate::ProtobufSerializationHandler *self,
+    void *value) {
+  self->deserializer = reinterpret_cast<QProtobufSerializerPrivate::Deserializer>(value);
+}
+
+//  reads the data member ProtobufFieldPresenceChecker::Function
+//      QProtobufSerializerPrivate::ProtobufSerializationHandler::isPresent
+extern "C" Q_DECL_EXPORT
+void *ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHandler9isPresent(
+    QProtobufSerializerPrivate::ProtobufSerializationHandler *self) {
+  return reinterpret_cast<void *>(self->isPresent);
+}
+
+//  writes the data member ProtobufFieldPresenceChecker::Function
+//      QProtobufSerializerPrivate::ProtobufSerializationHandler::isPresent
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QProtobufSerializerPrivate28ProtobufSerializationHandler9isPresent(
+    QProtobufSerializerPrivate::ProtobufSerializationHandler *self,
+    void *value) {
+  self->isPresent = reinterpret_cast<ProtobufFieldPresenceChecker::Function>(value);
+}
+
+//  reads the data member QtProtobuf::WireTypes
+//      QProtobufSerializerPrivate::ProtobufSerializationHandler::wireType
+extern "C" Q_DECL_EXPORT
+QtProtobuf::WireTypes ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHandler8wireType(
+    QProtobufSerializerPrivate::ProtobufSerializationHandler *self) {
+  return self->wireType;
+}
+
+//  writes the data member QtProtobuf::WireTypes
+//      QProtobufSerializerPrivate::ProtobufSerializationHandler::wireType
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QProtobufSerializerPrivate28ProtobufSerializationHandler8wireType(
+    QProtobufSerializerPrivate::ProtobufSerializationHandler *self,
+    QtProtobuf::WireTypes value) {
+  self->wireType = value;
+}

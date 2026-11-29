@@ -22,6 +22,66 @@
     ],
     "ritual_take_Qt3DExtras_QText2DEntityPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QText2DEntityPrivate18m_currentGlyphRuns": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QText2DEntityPrivate18m_currentGlyphRuns": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QText2DEntityPrivate12m_glyphCache": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QText2DEntityPrivate12m_glyphCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QText2DEntityPrivate6m_font": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QText2DEntityPrivate6m_font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QText2DEntityPrivate12m_scaledFont": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QText2DEntityPrivate12m_scaledFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QText2DEntityPrivate7m_color": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QText2DEntityPrivate7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QText2DEntityPrivate6m_text": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QText2DEntityPrivate6m_text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DExtras20QText2DEntityPrivate7m_width": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QText2DEntityPrivate7m_width": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras20QText2DEntityPrivate8m_height": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QText2DEntityPrivate8m_height": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras20QText2DEntityPrivate11m_alignment": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QText2DEntityPrivate11m_alignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DExtras20QText2DEntityPrivate11m_renderers": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QText2DEntityPrivate11m_renderers": [
+      "nothing", "address", "address"
     ]
   }
 }

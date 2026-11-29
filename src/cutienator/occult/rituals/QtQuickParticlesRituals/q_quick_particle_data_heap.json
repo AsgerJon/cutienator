@@ -32,6 +32,23 @@
     "ritual_ZN22QQuickParticleDataHeapD1Ev": ["nothing", "address"],
     "ritual_drop_QQuickParticleDataHeap__QSet_QQuickParticleData": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QQuickParticleDataHeapC1ERKS_": ["address", "address"],
+    "ritual_get_22QQuickParticleDataHeap6m_size": ["int", "address"],
+    "ritual_set_22QQuickParticleDataHeap6m_size": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickParticleDataHeap5m_end": ["int", "address"],
+    "ritual_set_22QQuickParticleDataHeap5m_end": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickParticleDataHeap5m_tmp": ["address", "address"],
+    "ritual_set_22QQuickParticleDataHeap5m_tmp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickParticleDataHeap6m_data": ["address", "address"],
+    "ritual_set_22QQuickParticleDataHeap6m_data": [
+      "nothing", "address", "address"
     ]
   }
 }

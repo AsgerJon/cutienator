@@ -1757,3 +1757,129 @@ void ritual_drop_QRhiMetal__QList_int(QList<int> *self) {
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+#include <QtGui/6.12.0/QtGui/rhi/qrhi_platform.h>
+
+//  reads the data member QRhi::Flags QRhiMetal::rhiFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QRhiMetal8rhiFlags(QRhiMetal *self) {
+  return static_cast<int>(self->rhiFlags.toInt());
+}
+
+//  writes the data member QRhi::Flags QRhiMetal::rhiFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal8rhiFlags(QRhiMetal *self, int value) {
+  self->rhiFlags = QFlags<QRhi::Flag>::fromInt(value);
+}
+
+//  reads the data member bool QRhiMetal::importedDevice
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QRhiMetal14importedDevice(QRhiMetal *self) {
+  return self->importedDevice;
+}
+
+//  writes the data member bool QRhiMetal::importedDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal14importedDevice(QRhiMetal *self, bool value) {
+  self->importedDevice = value;
+}
+
+//  reads the data member bool QRhiMetal::importedCmdQueue
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QRhiMetal16importedCmdQueue(QRhiMetal *self) {
+  return self->importedCmdQueue;
+}
+
+//  writes the data member bool QRhiMetal::importedCmdQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal16importedCmdQueue(QRhiMetal *self, bool value) {
+  self->importedCmdQueue = value;
+}
+
+//  reads the data member QMetalSwapChain * QRhiMetal::currentSwapChain
+extern "C" Q_DECL_EXPORT
+QMetalSwapChain *ritual_get_9QRhiMetal16currentSwapChain(QRhiMetal *self) {
+  return self->currentSwapChain;
+}
+
+//  writes the data member QMetalSwapChain * QRhiMetal::currentSwapChain
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal16currentSwapChain(
+    QRhiMetal *self,
+    QMetalSwapChain *value) {
+  self->currentSwapChain = value;
+}
+
+//  reads the data member QRhiMetalNativeHandles
+//      QRhiMetal::nativeHandlesStruct
+extern "C" Q_DECL_EXPORT
+QRhiMetalNativeHandles *ritual_get_9QRhiMetal19nativeHandlesStruct(
+    QRhiMetal *self) {
+  return &self->nativeHandlesStruct;
+}
+
+//  writes the data member QRhiMetalNativeHandles
+//      QRhiMetal::nativeHandlesStruct
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal19nativeHandlesStruct(
+    QRhiMetal *self,
+    const QRhiMetalNativeHandles *value) {
+  self->nativeHandlesStruct = *value;
+}
+
+//  reads the data member QRhiDriverInfo QRhiMetal::driverInfoStruct
+extern "C" Q_DECL_EXPORT
+QRhiDriverInfo *ritual_get_9QRhiMetal16driverInfoStruct(QRhiMetal *self) {
+  return &self->driverInfoStruct;
+}
+
+//  writes the data member QRhiDriverInfo QRhiMetal::driverInfoStruct
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal16driverInfoStruct(
+    QRhiMetal *self,
+    const QRhiDriverInfo *value) {
+  self->driverInfoStruct = *value;
+}
+
+//  reads the data member quint32 QRhiMetal::osMajor
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QRhiMetal7osMajor(QRhiMetal *self) {
+  return self->osMajor;
+}
+
+//  writes the data member quint32 QRhiMetal::osMajor
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal7osMajor(QRhiMetal *self, quint32 value) {
+  self->osMajor = value;
+}
+
+//  reads the data member quint32 QRhiMetal::osMinor
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QRhiMetal7osMinor(QRhiMetal *self) {
+  return self->osMinor;
+}
+
+//  writes the data member quint32 QRhiMetal::osMinor
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal7osMinor(QRhiMetal *self, quint32 value) {
+  self->osMinor = value;
+}
+
+//  reads the data member QRhiMetalData * QRhiMetal::d
+extern "C" Q_DECL_EXPORT
+QRhiMetalData *ritual_get_9QRhiMetal1d(QRhiMetal *self) {
+  return self->d;
+}
+
+//  writes the data member QRhiMetalData * QRhiMetal::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal1d(QRhiMetal *self, QRhiMetalData *value) {
+  self->d = value;
+}
+
+#endif  // QT_CONFIG(metal)

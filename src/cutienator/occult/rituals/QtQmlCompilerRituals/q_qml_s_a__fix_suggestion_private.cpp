@@ -354,3 +354,49 @@ void ritual_drop_QQmlSA_FixSuggestionPrivate__QList_QQmlSA_DocumentEdit(
     QList<QQmlSA::DocumentEdit> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlSA::FixSuggestionPrivate::FixSuggestionPrivate(const
+//      QQmlSA::FixSuggestionPrivate &other)
+extern "C" Q_DECL_EXPORT
+QQmlSA::FixSuggestionPrivate *ritual_ZN6QQmlSA20FixSuggestionPrivateC1ERKS0_(
+    const QQmlSA::FixSuggestionPrivate *other) {
+  return new QQmlSA::FixSuggestionPrivate(*other);
+}
+
+//  reads the data member QQmlJSFixSuggestion
+//      QQmlSA::FixSuggestionPrivate::m_fixSuggestion
+extern "C" Q_DECL_EXPORT
+QQmlJSFixSuggestion *ritual_get_6QQmlSA20FixSuggestionPrivate15m_fixSuggestion(
+    QQmlSA::FixSuggestionPrivate *self) {
+  return &self->m_fixSuggestion;
+}
+
+//  writes the data member QQmlJSFixSuggestion
+//      QQmlSA::FixSuggestionPrivate::m_fixSuggestion
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA20FixSuggestionPrivate15m_fixSuggestion(
+    QQmlSA::FixSuggestionPrivate *self,
+    const QQmlJSFixSuggestion *value) {
+  self->m_fixSuggestion = *value;
+}
+
+//  reads the data member QQmlSA::FixSuggestion *
+//      QQmlSA::FixSuggestionPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QQmlSA::FixSuggestion *ritual_get_6QQmlSA20FixSuggestionPrivate5q_ptr(
+    QQmlSA::FixSuggestionPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QQmlSA::FixSuggestion *
+//      QQmlSA::FixSuggestionPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA20FixSuggestionPrivate5q_ptr(
+    QQmlSA::FixSuggestionPrivate *self,
+    QQmlSA::FixSuggestion *value) {
+  self->q_ptr = value;
+}

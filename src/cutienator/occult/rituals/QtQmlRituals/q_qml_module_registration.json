@@ -11,6 +11,10 @@
     "ritual_ZN22QQmlModuleRegistrationD1Ev": ["nothing", "address"],
     "ritual_ZN22QQmlModuleRegistrationC1EPKciPFvvE": [
       "address", "chars", "int", "address"
+    ],
+    "ritual_get_22QQmlModuleRegistration1d": ["address", "address"],
+    "ritual_set_22QQmlModuleRegistration1d": [
+      "nothing", "address", "address"
     ]
   }
 }

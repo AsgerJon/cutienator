@@ -12,6 +12,8 @@
     "ritual_ZN27QQuickAbstractButtonForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN27QQuickAbstractButtonForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN27QQuickAbstractButtonForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN27QQuickAbstractButtonForeignC1Ev": ["address"],
+    "ritual_ZN27QQuickAbstractButtonForeignC1ERKS_": ["address", "address"]
   }
 }

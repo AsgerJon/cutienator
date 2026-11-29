@@ -61,3 +61,31 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN7DomChar19clearElementUnicodeEv(DomChar *self) {
   self->clearElementUnicode();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomChar::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_7DomChar10m_children(DomChar *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomChar::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomChar10m_children(DomChar *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member int DomChar::m_unicode
+extern "C" Q_DECL_EXPORT
+int ritual_get_7DomChar9m_unicode(DomChar *self) {
+  return self->m_unicode;
+}
+
+//  writes the data member int DomChar::m_unicode
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomChar9m_unicode(DomChar *self, int value) {
+  self->m_unicode = value;
+}

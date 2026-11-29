@@ -138,3 +138,79 @@ QMessageLogContext *ritual_ZN18QMessageLogContext15copyContextFromERKS_(
     const QMessageLogContext *logContext) {
   return &(self->copyContextFrom(*logContext));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QMessageLogContext::version
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMessageLogContext7version(QMessageLogContext *self) {
+  return self->version;
+}
+
+//  writes the data member int QMessageLogContext::version
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMessageLogContext7version(
+    QMessageLogContext *self,
+    int value) {
+  self->version = value;
+}
+
+//  reads the data member int QMessageLogContext::line
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMessageLogContext4line(QMessageLogContext *self) {
+  return self->line;
+}
+
+//  writes the data member int QMessageLogContext::line
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMessageLogContext4line(
+    QMessageLogContext *self,
+    int value) {
+  self->line = value;
+}
+
+//  reads the data member const char * QMessageLogContext::file
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_18QMessageLogContext4file(QMessageLogContext *self) {
+  return self->file;
+}
+
+//  writes the data member const char * QMessageLogContext::file
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMessageLogContext4file(
+    QMessageLogContext *self,
+    const char *value) {
+  self->file = value;
+}
+
+//  reads the data member const char * QMessageLogContext::function
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_18QMessageLogContext8function(
+    QMessageLogContext *self) {
+  return self->function;
+}
+
+//  writes the data member const char * QMessageLogContext::function
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMessageLogContext8function(
+    QMessageLogContext *self,
+    const char *value) {
+  self->function = value;
+}
+
+//  reads the data member const char * QMessageLogContext::category
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_18QMessageLogContext8category(
+    QMessageLogContext *self) {
+  return self->category;
+}
+
+//  writes the data member const char * QMessageLogContext::category
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMessageLogContext8category(
+    QMessageLogContext *self,
+    const char *value) {
+  self->category = value;
+}

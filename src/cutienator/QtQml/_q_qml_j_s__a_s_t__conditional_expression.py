@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QQmlJS
 
@@ -33,7 +36,9 @@ class ConditionalExpression(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::ConditionalExpression that has a ritual
   and that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQmlJS::AST::ConditionalExpression that Python can read are attributes, 2
+  in all: 'questionToken', 'colonToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,6 +50,15 @@ class ConditionalExpression(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QQmlJS::AST::ConditionalExpression::accept0(BaseVisitor
     *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
     yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::ConditionalExpression::expression': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::ConditionalExpression::ok': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::ConditionalExpression::ko': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
 
   What to expect
   --------------
@@ -84,12 +98,51 @@ class ConditionalExpression(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ConditionalExpression, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  questionToken = Field()
+  colonToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @questionToken.GET
+  def _getQuestionToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ConditionalExpression::questionToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::ConditionalExpression. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ConditionalExpression::questionToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST21ConditionalExpression13questionToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @colonToken.GET
+  def _getColonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ConditionalExpression::colonToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::ConditionalExpression. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ConditionalExpression::colonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST21ConditionalExpression10colonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -147,6 +200,38 @@ class ConditionalExpression(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @questionToken.SET
+  def _setQuestionToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ConditionalExpression::questionToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('questionToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ConditionalExpression::questionToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST21ConditionalExpression13questionToken',
+        self._valueOf(value),
+    )
+
+  @colonToken.SET
+  def _setColonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ConditionalExpression::colonToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('colonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ConditionalExpression::colonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST21ConditionalExpression10colonToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

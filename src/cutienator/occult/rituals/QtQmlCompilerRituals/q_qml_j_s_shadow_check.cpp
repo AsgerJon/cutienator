@@ -2443,3 +2443,41 @@ void ritual_own_ZN17QQmlJSShadowCheck14endInstructionEN3QV44Moth5Instr4TypeE(
     QV4::Moth::Instr::Type a0) {
   self->QQmlJSShadowCheck::endInstruction(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQmlJSRegisterContent>
+//      QQmlJSShadowCheck::m_baseTypes
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSRegisterContent> *ritual_get_17QQmlJSShadowCheck11m_baseTypes(
+    QQmlJSShadowCheck *self) {
+  return &self->m_baseTypes;
+}
+
+//  writes the data member QList<QQmlJSRegisterContent>
+//      QQmlJSShadowCheck::m_baseTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSShadowCheck11m_baseTypes(
+    QQmlJSShadowCheck *self,
+    const QList<QQmlJSRegisterContent> *value) {
+  self->m_baseTypes = *value;
+}
+
+//  reads the data member State QQmlJSShadowCheck::m_state
+extern "C" Q_DECL_EXPORT
+QQmlJSCompilePass::State *ritual_get_17QQmlJSShadowCheck7m_state(
+    QQmlJSShadowCheck *self) {
+  return &self->m_state;
+}
+
+//  writes the data member State QQmlJSShadowCheck::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSShadowCheck7m_state(
+    QQmlJSShadowCheck *self,
+    const QQmlJSCompilePass::State *value) {
+  self->m_state = *value;
+}

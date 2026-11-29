@@ -40,6 +40,20 @@
     "ritual_list_at_DomGradientStop_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_DomGradientStop_ptr": ["nothing", "address"]
+    "ritual_list_drop_DomGradientStop_ptr": ["nothing", "address"],
+    "ritual_get_15DomGradientStop15m_attr_position": ["double", "address"],
+    "ritual_set_15DomGradientStop15m_attr_position": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15DomGradientStop19m_has_attr_position": ["bool", "address"],
+    "ritual_set_15DomGradientStop19m_has_attr_position": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15DomGradientStop10m_children": ["unsigned int", "address"],
+    "ritual_set_15DomGradientStop10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15DomGradientStop7m_color": ["address", "address"],
+    "ritual_set_15DomGradientStop7m_color": ["nothing", "address", "address"]
   }
 }

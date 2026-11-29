@@ -26,3 +26,36 @@ void ritual_ZN23QScxmlExecutableContent5RaiseD1Ev(
     QScxmlExecutableContent::Raise *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlExecutableContent::Raise::Raise()
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::Raise *ritual_ZN23QScxmlExecutableContent5RaiseC1Ev() {
+  return new QScxmlExecutableContent::Raise();
+}
+
+//  QScxmlExecutableContent::Raise::Raise(const
+//      QScxmlExecutableContent::Raise &other)
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::Raise *ritual_ZN23QScxmlExecutableContent5RaiseC1ERKS0_(
+    const QScxmlExecutableContent::Raise *other) {
+  return new QScxmlExecutableContent::Raise(*other);
+}
+
+//  reads the data member StringId QScxmlExecutableContent::Raise::event
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::StringId ritual_get_23QScxmlExecutableContent5Raise5event(
+    QScxmlExecutableContent::Raise *self) {
+  return self->event;
+}
+
+//  writes the data member StringId QScxmlExecutableContent::Raise::event
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent5Raise5event(
+    QScxmlExecutableContent::Raise *self,
+    QScxmlExecutableContent::StringId value) {
+  self->event = value;
+}

@@ -28,6 +28,14 @@
     ],
     "ritual_own_ZNK24QSGSoftwareRectangleNode5colorEv": [
       "address", "address"
+    ],
+    "ritual_get_24QSGSoftwareRectangleNode6m_rect": ["address", "address"],
+    "ritual_set_24QSGSoftwareRectangleNode6m_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSGSoftwareRectangleNode7m_color": ["address", "address"],
+    "ritual_set_24QSGSoftwareRectangleNode7m_color": [
+      "nothing", "address", "address"
     ]
   }
 }

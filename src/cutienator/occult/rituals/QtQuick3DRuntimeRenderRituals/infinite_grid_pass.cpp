@@ -51,3 +51,39 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16InfiniteGridPassD1Ev(InfiniteGridPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+
+//  reads the data member QSSGRhiGraphicsPipelineState InfiniteGridPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_16InfiniteGridPass2ps(
+    InfiniteGridPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState InfiniteGridPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_16InfiniteGridPass2ps(
+    InfiniteGridPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member QSSGRenderLayer * InfiniteGridPass::layer
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer *ritual_get_16InfiniteGridPass5layer(
+    InfiniteGridPass *self) {
+  return self->layer;
+}
+
+//  writes the data member QSSGRenderLayer * InfiniteGridPass::layer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16InfiniteGridPass5layer(
+    InfiniteGridPass *self,
+    QSSGRenderLayer *value) {
+  self->layer = value;
+}

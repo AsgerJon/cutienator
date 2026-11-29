@@ -34,3 +34,30 @@ void ritual_own_ZN10Qt3DRender6Render5Light16syncFromFrontEndEPKN8Qt3DCore5QNode
     bool firstTime) {
   self->Qt3DRender::Render::Light::syncFromFrontEnd(frontEnd, firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::Light::Light()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Light *ritual_ZN10Qt3DRender6Render5LightC1Ev() {
+  return new Qt3DRender::Render::Light();
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Light::m_shaderDataId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render5Light14m_shaderDataId(
+    Qt3DRender::Render::Light *self) {
+  return &self->m_shaderDataId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Light::m_shaderDataId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Light14m_shaderDataId(
+    Qt3DRender::Render::Light *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_shaderDataId = *value;
+}

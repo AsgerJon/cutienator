@@ -115,6 +115,88 @@
     ],
     "ritual_ZN26QSSGMaterialVertexPipeline17hasAttributeInKeyEN28QSSGShaderKeyVertexAttribute19VertexAttributeBitsERK25QSSGShaderBaseMaterialKeyI38QSSGShaderDefaultMaterialKeyPropertiesLm25EE": [
       "bool", "address", "int", "address"
+    ],
+    "ritual_ZN26QSSGMaterialVertexPipelineC1ERKS_": ["address", "address"],
+    "ritual_get_26QSSGMaterialVertexPipeline18m_programGenerator": [
+      "address", "address"
+    ],
+    "ritual_set_26QSSGMaterialVertexPipeline18m_programGenerator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSSGMaterialVertexPipeline12m_tempString": [
+      "text", "address"
+    ],
+    "ritual_set_26QSSGMaterialVertexPipeline12m_tempString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QSSGMaterialVertexPipeline17m_generationFlags": [
+      "int", "address"
+    ],
+    "ritual_set_26QSSGMaterialVertexPipeline17m_generationFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QSSGMaterialVertexPipeline13m_hasSkinning": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGMaterialVertexPipeline13m_hasSkinning": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGMaterialVertexPipeline15m_needsSkinning": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGMaterialVertexPipeline15m_needsSkinning": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGMaterialVertexPipeline13m_hasMorphing": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGMaterialVertexPipeline13m_hasMorphing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGMaterialVertexPipeline16m_addedFunctions": [
+      "address", "address"
+    ],
+    "ritual_set_26QSSGMaterialVertexPipeline16m_addedFunctions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSSGMaterialVertexPipeline11m_viewCount": [
+      "int", "address"
+    ],
+    "ritual_set_26QSSGMaterialVertexPipeline11m_viewCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QSSGMaterialVertexPipeline34defaultMaterialShaderKeyProperties": [
+      "address", "address"
+    ],
+    "ritual_get_26QSSGMaterialVertexPipeline15materialAdapter": [
+      "address", "address"
+    ],
+    "ritual_set_26QSSGMaterialVertexPipeline15materialAdapter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSSGMaterialVertexPipeline20useFloatJointIndices": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGMaterialVertexPipeline20useFloatJointIndices": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGMaterialVertexPipeline19hasCustomShadedMain": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGMaterialVertexPipeline19hasCustomShadedMain": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGMaterialVertexPipeline14usesInstancing": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGMaterialVertexPipeline14usesInstancing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSSGMaterialVertexPipeline25skipCustomFragmentSnippet": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSSGMaterialVertexPipeline25skipCustomFragmentSnippet": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -22,7 +22,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,7 +52,8 @@ class ArgumentsObject(QV4.Heap.Object, QV4.Heap.ArgumentsObjectData):
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 leans on 'QV4.
+  2 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here; 1 leans on 'QV4.
 
   What to expect
   --------------
@@ -65,6 +66,9 @@ class ArgumentsObject(QV4.Heap.Object, QV4.Heap.ArgumentsObjectData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::ArgumentsObject.
+  - Each name of Qt's QV4::Heap::ArgumentsObject that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +154,19 @@ class ArgumentsObject(QV4.Heap.Object, QV4.Heap.ArgumentsObjectData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::ArgumentsObject::ArgumentsObject()': the compiler
+    refuses its ritual as it would be written here: call to deleted function
+    'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.ArgumentsObject.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::ArgumentsObject::ArgumentsObject()': the compiler "
+        "refuses its ritual as it would be written here: call to deleted "
+        "function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

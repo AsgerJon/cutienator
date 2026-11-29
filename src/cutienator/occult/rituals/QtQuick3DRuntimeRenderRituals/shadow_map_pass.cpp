@@ -91,3 +91,101 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13ShadowMapPass13resetForFrameEv(ShadowMapPass *self) {
   self->resetForFrame();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderableobjects_p.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+#include <QtQuick3DUtils/QtQuick3DUtils>
+#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgbounds3_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSSGRenderableObjectList
+//      ShadowMapPass::shadowPassObjects
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderableObjectHandle> *ritual_get_13ShadowMapPass17shadowPassObjects(
+    ShadowMapPass *self) {
+  return &self->shadowPassObjects;
+}
+
+//  writes the data member QSSGRenderableObjectList
+//      ShadowMapPass::shadowPassObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_13ShadowMapPass17shadowPassObjects(
+    ShadowMapPass *self,
+    const QList<QSSGRenderableObjectHandle> *value) {
+  self->shadowPassObjects = *value;
+}
+
+//  reads the data member QSSGRenderCamera * ShadowMapPass::camera
+extern "C" Q_DECL_EXPORT
+QSSGRenderCamera *ritual_get_13ShadowMapPass6camera(ShadowMapPass *self) {
+  return self->camera;
+}
+
+//  writes the data member QSSGRenderCamera * ShadowMapPass::camera
+extern "C" Q_DECL_EXPORT
+void ritual_set_13ShadowMapPass6camera(
+    ShadowMapPass *self,
+    QSSGRenderCamera *value) {
+  self->camera = value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState ShadowMapPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_13ShadowMapPass2ps(
+    ShadowMapPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState ShadowMapPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_13ShadowMapPass2ps(
+    ShadowMapPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member QSSGBounds3 ShadowMapPass::castingObjectsBox
+extern "C" Q_DECL_EXPORT
+QSSGBounds3 *ritual_get_13ShadowMapPass17castingObjectsBox(
+    ShadowMapPass *self) {
+  return &self->castingObjectsBox;
+}
+
+//  writes the data member QSSGBounds3 ShadowMapPass::castingObjectsBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_13ShadowMapPass17castingObjectsBox(
+    ShadowMapPass *self,
+    const QSSGBounds3 *value) {
+  self->castingObjectsBox = *value;
+}
+
+//  reads the data member QSSGBounds3 ShadowMapPass::receivingObjectsBox
+extern "C" Q_DECL_EXPORT
+QSSGBounds3 *ritual_get_13ShadowMapPass19receivingObjectsBox(
+    ShadowMapPass *self) {
+  return &self->receivingObjectsBox;
+}
+
+//  writes the data member QSSGBounds3 ShadowMapPass::receivingObjectsBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_13ShadowMapPass19receivingObjectsBox(
+    ShadowMapPass *self,
+    const QSSGBounds3 *value) {
+  self->receivingObjectsBox = *value;
+}
+
+//  reads the data member bool ShadowMapPass::enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13ShadowMapPass7enabled(ShadowMapPass *self) {
+  return self->enabled;
+}
+
+//  writes the data member bool ShadowMapPass::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_13ShadowMapPass7enabled(ShadowMapPass *self, bool value) {
+  self->enabled = value;
+}

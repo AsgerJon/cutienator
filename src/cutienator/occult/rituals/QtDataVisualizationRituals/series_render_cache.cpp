@@ -306,3 +306,310 @@ bool ritual_take_SeriesRenderCache(
     void *call) {
   return static_cast<CuteSeriesRenderCache *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstract3DSeries * SeriesRenderCache::m_series
+extern "C" Q_DECL_EXPORT
+QAbstract3DSeries *ritual_get_17SeriesRenderCache8m_series(
+    SeriesRenderCache *self) {
+  return self->m_series;
+}
+
+//  writes the data member QAbstract3DSeries * SeriesRenderCache::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache8m_series(
+    SeriesRenderCache *self,
+    QAbstract3DSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member ObjectHelper * SeriesRenderCache::m_object
+extern "C" Q_DECL_EXPORT
+ObjectHelper *ritual_get_17SeriesRenderCache8m_object(
+    SeriesRenderCache *self) {
+  return self->m_object;
+}
+
+//  writes the data member ObjectHelper * SeriesRenderCache::m_object
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache8m_object(
+    SeriesRenderCache *self,
+    ObjectHelper *value) {
+  self->m_object = value;
+}
+
+//  reads the data member QAbstract3DSeries::Mesh SeriesRenderCache::m_mesh
+extern "C" Q_DECL_EXPORT
+QAbstract3DSeries::Mesh ritual_get_17SeriesRenderCache6m_mesh(
+    SeriesRenderCache *self) {
+  return self->m_mesh;
+}
+
+//  writes the data member QAbstract3DSeries::Mesh SeriesRenderCache::m_mesh
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache6m_mesh(
+    SeriesRenderCache *self,
+    QAbstract3DSeries::Mesh value) {
+  self->m_mesh = value;
+}
+
+//  reads the data member QQuaternion SeriesRenderCache::m_meshRotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_17SeriesRenderCache14m_meshRotation(
+    SeriesRenderCache *self) {
+  return &self->m_meshRotation;
+}
+
+//  writes the data member QQuaternion SeriesRenderCache::m_meshRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache14m_meshRotation(
+    SeriesRenderCache *self,
+    const QQuaternion *value) {
+  self->m_meshRotation = *value;
+}
+
+//  reads the data member Q3DTheme::ColorStyle
+//      SeriesRenderCache::m_colorStyle
+extern "C" Q_DECL_EXPORT
+Q3DTheme::ColorStyle ritual_get_17SeriesRenderCache12m_colorStyle(
+    SeriesRenderCache *self) {
+  return self->m_colorStyle;
+}
+
+//  writes the data member Q3DTheme::ColorStyle
+//      SeriesRenderCache::m_colorStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache12m_colorStyle(
+    SeriesRenderCache *self,
+    Q3DTheme::ColorStyle value) {
+  self->m_colorStyle = value;
+}
+
+//  reads the data member QVector4D SeriesRenderCache::m_baseColor
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_17SeriesRenderCache11m_baseColor(
+    SeriesRenderCache *self) {
+  return &self->m_baseColor;
+}
+
+//  writes the data member QVector4D SeriesRenderCache::m_baseColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache11m_baseColor(
+    SeriesRenderCache *self,
+    const QVector4D *value) {
+  self->m_baseColor = *value;
+}
+
+//  reads the data member GLuint SeriesRenderCache::m_baseUniformTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_17SeriesRenderCache20m_baseUniformTexture(
+    SeriesRenderCache *self) {
+  return self->m_baseUniformTexture;
+}
+
+//  writes the data member GLuint SeriesRenderCache::m_baseUniformTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache20m_baseUniformTexture(
+    SeriesRenderCache *self,
+    GLuint value) {
+  self->m_baseUniformTexture = value;
+}
+
+//  reads the data member GLuint SeriesRenderCache::m_baseGradientTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_17SeriesRenderCache21m_baseGradientTexture(
+    SeriesRenderCache *self) {
+  return self->m_baseGradientTexture;
+}
+
+//  writes the data member GLuint SeriesRenderCache::m_baseGradientTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache21m_baseGradientTexture(
+    SeriesRenderCache *self,
+    GLuint value) {
+  self->m_baseGradientTexture = value;
+}
+
+//  reads the data member QImage SeriesRenderCache::m_gradientImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_17SeriesRenderCache15m_gradientImage(
+    SeriesRenderCache *self) {
+  return &self->m_gradientImage;
+}
+
+//  writes the data member QImage SeriesRenderCache::m_gradientImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache15m_gradientImage(
+    SeriesRenderCache *self,
+    const QImage *value) {
+  self->m_gradientImage = *value;
+}
+
+//  reads the data member QVector4D SeriesRenderCache::m_singleHighlightColor
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_17SeriesRenderCache22m_singleHighlightColor(
+    SeriesRenderCache *self) {
+  return &self->m_singleHighlightColor;
+}
+
+//  writes the data member QVector4D
+//      SeriesRenderCache::m_singleHighlightColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache22m_singleHighlightColor(
+    SeriesRenderCache *self,
+    const QVector4D *value) {
+  self->m_singleHighlightColor = *value;
+}
+
+//  reads the data member GLuint
+//      SeriesRenderCache::m_singleHighlightGradientTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_17SeriesRenderCache32m_singleHighlightGradientTexture(
+    SeriesRenderCache *self) {
+  return self->m_singleHighlightGradientTexture;
+}
+
+//  writes the data member GLuint
+//      SeriesRenderCache::m_singleHighlightGradientTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache32m_singleHighlightGradientTexture(
+    SeriesRenderCache *self,
+    GLuint value) {
+  self->m_singleHighlightGradientTexture = value;
+}
+
+//  reads the data member QVector4D SeriesRenderCache::m_multiHighlightColor
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_17SeriesRenderCache21m_multiHighlightColor(
+    SeriesRenderCache *self) {
+  return &self->m_multiHighlightColor;
+}
+
+//  writes the data member QVector4D SeriesRenderCache::m_multiHighlightColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache21m_multiHighlightColor(
+    SeriesRenderCache *self,
+    const QVector4D *value) {
+  self->m_multiHighlightColor = *value;
+}
+
+//  reads the data member GLuint
+//      SeriesRenderCache::m_multiHighlightGradientTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_17SeriesRenderCache31m_multiHighlightGradientTexture(
+    SeriesRenderCache *self) {
+  return self->m_multiHighlightGradientTexture;
+}
+
+//  writes the data member GLuint
+//      SeriesRenderCache::m_multiHighlightGradientTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache31m_multiHighlightGradientTexture(
+    SeriesRenderCache *self,
+    GLuint value) {
+  self->m_multiHighlightGradientTexture = value;
+}
+
+//  reads the data member QString SeriesRenderCache::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17SeriesRenderCache6m_name(SeriesRenderCache *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString SeriesRenderCache::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache6m_name(
+    SeriesRenderCache *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QString SeriesRenderCache::m_itemLabel
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17SeriesRenderCache11m_itemLabel(
+    SeriesRenderCache *self) {
+  return new QString(self->m_itemLabel);
+}
+
+//  writes the data member QString SeriesRenderCache::m_itemLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache11m_itemLabel(
+    SeriesRenderCache *self,
+    const QString *value) {
+  self->m_itemLabel = *value;
+}
+
+//  reads the data member bool SeriesRenderCache::m_valid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17SeriesRenderCache7m_valid(SeriesRenderCache *self) {
+  return self->m_valid;
+}
+
+//  writes the data member bool SeriesRenderCache::m_valid
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache7m_valid(
+    SeriesRenderCache *self,
+    bool value) {
+  self->m_valid = value;
+}
+
+//  reads the data member bool SeriesRenderCache::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17SeriesRenderCache9m_visible(SeriesRenderCache *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool SeriesRenderCache::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache9m_visible(
+    SeriesRenderCache *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member Abstract3DRenderer * SeriesRenderCache::m_renderer
+extern "C" Q_DECL_EXPORT
+Abstract3DRenderer *ritual_get_17SeriesRenderCache10m_renderer(
+    SeriesRenderCache *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member Abstract3DRenderer * SeriesRenderCache::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache10m_renderer(
+    SeriesRenderCache *self,
+    Abstract3DRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member bool SeriesRenderCache::m_objectDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17SeriesRenderCache13m_objectDirty(SeriesRenderCache *self) {
+  return self->m_objectDirty;
+}
+
+//  writes the data member bool SeriesRenderCache::m_objectDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache13m_objectDirty(
+    SeriesRenderCache *self,
+    bool value) {
+  self->m_objectDirty = value;
+}
+
+//  reads the data member bool SeriesRenderCache::m_staticObjectUVDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17SeriesRenderCache21m_staticObjectUVDirty(
+    SeriesRenderCache *self) {
+  return self->m_staticObjectUVDirty;
+}
+
+//  writes the data member bool SeriesRenderCache::m_staticObjectUVDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SeriesRenderCache21m_staticObjectUVDirty(
+    SeriesRenderCache *self,
+    bool value) {
+  self->m_staticObjectUVDirty = value;
+}

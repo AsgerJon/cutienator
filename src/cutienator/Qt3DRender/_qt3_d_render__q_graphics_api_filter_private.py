@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QGraphicsApiFilterPrivate(QObjectPrivate):
 
   Every function of Qt's Qt3DRender::QGraphicsApiFilterPrivate that has a
   ritual and that Python can call so far, 2 names in all: 'get', 'q_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QGraphicsApiFilterPrivate that Python can read are attributes,
+  1 in all: 'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,6 +129,13 @@ class QGraphicsApiFilterPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QGraphicsApiFilterPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_data = Field()
 
   #  Virtual Variables
 
@@ -132,9 +143,41 @@ class QGraphicsApiFilterPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_data.GET
+  def _getM_data(self) -> Qt3DRender.GraphicsApiFilterData:
+    """
+    Reads Qt's data member 'Qt3DRender::GraphicsApiFilterData
+    Qt3DRender::QGraphicsApiFilterPrivate::m_data' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QGraphicsApiFilterPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member GraphicsApiFilterData
+    #      Qt3DRender::QGraphicsApiFilterPrivate::m_data
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender25QGraphicsApiFilterPrivate6m_data',
+    )
+    return Qt3DRender.GraphicsApiFilterData._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.SET
+  def _setM_data(self, value: Qt3DRender.GraphicsApiFilterData) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::GraphicsApiFilterData
+    Qt3DRender::QGraphicsApiFilterPrivate::m_data'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.GraphicsApiFilterData):
+      raise TypeException('m_data', value, Qt3DRender.GraphicsApiFilterData)
+    #  writes the data member GraphicsApiFilterData
+    #      Qt3DRender::QGraphicsApiFilterPrivate::m_data
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender25QGraphicsApiFilterPrivate6m_data',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

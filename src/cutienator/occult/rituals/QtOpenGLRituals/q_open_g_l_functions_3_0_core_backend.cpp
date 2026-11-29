@@ -22,3 +22,21 @@ void ritual_ZN32QOpenGLFunctions_3_0_CoreBackendD1Ev(
 
 #endif  // !QT_CONFIG(opengles2)
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_OPENGL)
+#if !QT_CONFIG(opengles2)
+
+//  QOpenGLFunctions_3_0_CoreBackend::QOpenGLFunctions_3_0_CoreBackend(const
+//      QOpenGLFunctions_3_0_CoreBackend &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_3_0_CoreBackend *ritual_ZN32QOpenGLFunctions_3_0_CoreBackendC1ERKS_(
+    const QOpenGLFunctions_3_0_CoreBackend *other) {
+  return new QOpenGLFunctions_3_0_CoreBackend(*other);
+}
+
+#endif  // !QT_CONFIG(opengles2)
+#endif  // !defined(QT_NO_OPENGL)

@@ -27,3 +27,21 @@ void ritual_ZN24QSignalTransitionForeignD1Ev(
     QSignalTransitionForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSignalTransitionForeign::QSignalTransitionForeign()
+extern "C" Q_DECL_EXPORT
+QSignalTransitionForeign *ritual_ZN24QSignalTransitionForeignC1Ev() {
+  return new QSignalTransitionForeign();
+}
+
+//  QSignalTransitionForeign::QSignalTransitionForeign(const
+//      QSignalTransitionForeign &other)
+extern "C" Q_DECL_EXPORT
+QSignalTransitionForeign *ritual_ZN24QSignalTransitionForeignC1ERKS_(
+    const QSignalTransitionForeign *other) {
+  return new QSignalTransitionForeign(*other);
+}

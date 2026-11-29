@@ -15,6 +15,10 @@
     "ritual_ZNK10QCacheItem19writeCompressedDataEP11QFileDevice": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK10QCacheItem11canCompressEv": ["bool", "address"]
+    "ritual_ZNK10QCacheItem11canCompressEv": ["bool", "address"],
+    "ritual_get_10QCacheItem8metaData": ["address", "address"],
+    "ritual_set_10QCacheItem8metaData": ["nothing", "address", "address"],
+    "ritual_get_10QCacheItem4file": ["address", "address"],
+    "ritual_set_10QCacheItem4file": ["nothing", "address", "address"]
   }
 }

@@ -16,6 +16,12 @@
     "ritual_ZNK11DomIncludes14elementIncludeEv": ["address", "address"],
     "ritual_ZN11DomIncludes17setElementIncludeERK5QListIP10DomIncludeE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_11DomIncludes10m_children": ["unsigned int", "address"],
+    "ritual_set_11DomIncludes10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11DomIncludes9m_include": ["address", "address"],
+    "ritual_set_11DomIncludes9m_include": ["nothing", "address", "address"]
   }
 }

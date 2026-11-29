@@ -20,3 +20,21 @@ void ritual_ZN24QCylinderGeometryForeignD1Ev(
     QCylinderGeometryForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCylinderGeometryForeign::QCylinderGeometryForeign()
+extern "C" Q_DECL_EXPORT
+QCylinderGeometryForeign *ritual_ZN24QCylinderGeometryForeignC1Ev() {
+  return new QCylinderGeometryForeign();
+}
+
+//  QCylinderGeometryForeign::QCylinderGeometryForeign(const
+//      QCylinderGeometryForeign &other)
+extern "C" Q_DECL_EXPORT
+QCylinderGeometryForeign *ritual_ZN24QCylinderGeometryForeignC1ERKS_(
+    const QCylinderGeometryForeign *other) {
+  return new QCylinderGeometryForeign(*other);
+}

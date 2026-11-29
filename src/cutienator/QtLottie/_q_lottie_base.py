@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -59,7 +61,11 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
   'prependChild', 'insertChildBeforeLast', 'appendChild', 'findChild',
   'updateProperties', 'render', 'renderChildren', 'layerSize',
   'isStructureDumping', 'resolveTopRoot', 'topRoot', 'resolveExpression'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QLottieBase that Python can read are attributes, 9 in all:
+  'm_definition', 'm_type', 'm_hidden', 'm_structureDumping', 'm_name',
+  'm_matchName', 'm_parent', 'm_children', 'm_topRoot'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -178,12 +184,108 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieBase, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_definition = Field()
+  m_type = Field()
+  m_hidden = Field()
+  m_structureDumping = Field()
+  m_name = Field()
+  m_matchName = Field()
+  m_parent = Field()
+  m_children = Field()
+  m_topRoot = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_definition.GET
+  def _getM_definition(self) -> QJsonObject:
+    """
+    Reads Qt's data member 'QJsonObject QLottieBase::m_definition' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QLottieBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member QJsonObject QLottieBase::m_definition
+    address = self.uglySide.call('ritual_get_11QLottieBase12m_definition')
+    from ..QtCore import QJsonObject
+    return QJsonObject._cuteInside(address, self)
+
+  @m_type.GET
+  def _getM_type(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieBase::m_type'.
+    """
+    #  reads the data member int QLottieBase::m_type
+    return self.uglySide.call('ritual_get_11QLottieBase6m_type')
+
+  @m_hidden.GET
+  def _getM_hidden(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLottieBase::m_hidden'.
+    """
+    #  reads the data member bool QLottieBase::m_hidden
+    return self.uglySide.call('ritual_get_11QLottieBase8m_hidden')
+
+  @m_structureDumping.GET
+  def _getM_structureDumping(self) -> int:
+    """
+    Reads Qt's data member 'qint8 QLottieBase::m_structureDumping'.
+    """
+    #  reads the data member qint8 QLottieBase::m_structureDumping
+    return self.uglySide.call('ritual_get_11QLottieBase18m_structureDumping')
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QLottieBase::m_name'.
+    """
+    #  reads the data member QString QLottieBase::m_name
+    return self.uglySide.call('ritual_get_11QLottieBase6m_name')
+
+  @m_matchName.GET
+  def _getM_matchName(self) -> str:
+    """
+    Reads Qt's data member 'QString QLottieBase::m_matchName'.
+    """
+    #  reads the data member QString QLottieBase::m_matchName
+    return self.uglySide.call('ritual_get_11QLottieBase11m_matchName')
+
+  @m_parent.GET
+  def _getM_parent(self) -> Optional[QLottieBase]:
+    """
+    Reads Qt's data member 'QLottieBase * QLottieBase::m_parent'.
+    """
+    #  reads the data member QLottieBase * QLottieBase::m_parent
+    address = self.uglySide.call('ritual_get_11QLottieBase8m_parent')
+    return QLottieBase._cuteAt(address)
+
+  @m_children.GET
+  def _getM_children(self) -> QList[QLottieBase]:
+    """
+    Reads Qt's data member 'QList<QLottieBase *> QLottieBase::m_children' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QLottieBase. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QLottieBase *> QLottieBase::m_children
+    address = self.uglySide.call('ritual_get_11QLottieBase10m_children')
+    return QList[QLottieBase]._cuteInside(address, self)
+
+  @m_topRoot.GET
+  def _getM_topRoot(self) -> Optional[QLottieBase]:
+    """
+    Reads Qt's data member 'QLottieBase * QLottieBase::m_topRoot'.
+    """
+    #  reads the data member QLottieBase * QLottieBase::m_topRoot
+    address = self.uglySide.call('ritual_get_11QLottieBase9m_topRoot')
+    return QLottieBase._cuteAt(address)
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -378,6 +480,116 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_definition.SET
+  def _setM_definition(self, value: QJsonObject) -> None:
+    """
+    Writes Qt's data member 'QJsonObject QLottieBase::m_definition'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QJsonObject
+    if not isinstance(value, QJsonObject):
+      raise TypeException('m_definition', value, QJsonObject)
+    #  writes the data member QJsonObject QLottieBase::m_definition
+    self.uglySide.call(
+        'ritual_set_11QLottieBase12m_definition', self._valueOf(value),
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieBase::m_type'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_type', value, int)
+    #  writes the data member int QLottieBase::m_type
+    self.uglySide.call('ritual_set_11QLottieBase6m_type', value)
+
+  @m_hidden.SET
+  def _setM_hidden(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLottieBase::m_hidden'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hidden', value, bool)
+    #  writes the data member bool QLottieBase::m_hidden
+    self.uglySide.call('ritual_set_11QLottieBase8m_hidden', value)
+
+  @m_structureDumping.SET
+  def _setM_structureDumping(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint8 QLottieBase::m_structureDumping'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_structureDumping', value, int)
+    #  writes the data member qint8 QLottieBase::m_structureDumping
+    self.uglySide.call('ritual_set_11QLottieBase18m_structureDumping', value)
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QLottieBase::m_name'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QLottieBase::m_name
+    self.uglySide.call('ritual_set_11QLottieBase6m_name', value)
+
+  @m_matchName.SET
+  def _setM_matchName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QLottieBase::m_matchName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_matchName', value, str)
+    #  writes the data member QString QLottieBase::m_matchName
+    self.uglySide.call('ritual_set_11QLottieBase11m_matchName', value)
+
+  @m_parent.SET
+  def _setM_parent(self, value: QLottieBase) -> None:
+    """
+    Writes Qt's data member 'QLottieBase * QLottieBase::m_parent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QLottieBase, NoneType)):
+      raise TypeException('m_parent', value, QLottieBase, NoneType)
+    #  writes the data member QLottieBase * QLottieBase::m_parent
+    self.uglySide.call(
+        'ritual_set_11QLottieBase8m_parent', self._addressOf(value),
+    )
+
+  @m_children.SET
+  def _setM_children(self, value: QList[QLottieBase]) -> None:
+    """
+    Writes Qt's data member 'QList<QLottieBase *> QLottieBase::m_children'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QLottieBase](value)
+    if not isinstance(value, QList[QLottieBase]):
+      raise TypeException('m_children', value, QList[QLottieBase])
+    #  writes the data member QList<QLottieBase *> QLottieBase::m_children
+    self.uglySide.call(
+        'ritual_set_11QLottieBase10m_children', self._valueOf(value),
+    )
+
+  @m_topRoot.SET
+  def _setM_topRoot(self, value: QLottieBase) -> None:
+    """
+    Writes Qt's data member 'QLottieBase * QLottieBase::m_topRoot'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QLottieBase, NoneType)):
+      raise TypeException('m_topRoot', value, QLottieBase, NoneType)
+    #  writes the data member QLottieBase * QLottieBase::m_topRoot
+    self.uglySide.call(
+        'ritual_set_11QLottieBase9m_topRoot', self._addressOf(value),
+    )
+
   @overload(QLottieLiteral.PropertyType, QVariant)
   def setProperty(
       self,
@@ -472,6 +684,17 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieBase:
+    """
+    Gives a new QLottieBase made by Qt's copy constructor: a C++ QLottieBase
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QLottieBase(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieBase:
+    """As '__copy__': C++ copies a QLottieBase whole."""
+    return QLottieBase(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

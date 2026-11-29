@@ -28,6 +28,8 @@
     "ritual_ZN18QQuickStylePrivateD1Ev": ["nothing", "address"],
     "ritual_drop_QQuickStylePrivate__QSharedPointer_QSettings": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN18QQuickStylePrivateC1Ev": ["address"],
+    "ritual_ZN18QQuickStylePrivateC1ERKS_": ["address", "address"]
   }
 }

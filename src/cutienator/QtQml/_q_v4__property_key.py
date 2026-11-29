@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,8 +49,9 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
   'fromArrayIndex', 'isStringOrSymbol', 'asArrayIndex', 'isArrayIndex',
   'isValid', 'isString', 'isSymbol', 'isCanonicalNumericIndexString',
   'toQString', 'toStringOrSymbol', 'id', 'fromId', 'asFunctionName',
-  '__eq__', '__ne__', '__lt__'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  '__eq__', '__ne__', '__lt__'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QV4::PropertyKey that Python can read
+  are attributes, 1 in all: 'val'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,7 +62,7 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 22 functions Qt declares: 2 a template.
+  2 of the 24 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -184,12 +187,30 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::PropertyKey, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  val = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @val.GET
+  def _getVal(self) -> QV4.StaticValue:
+    """
+    Reads Qt's data member 'QV4::StaticValue QV4::PropertyKey::val' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QV4::PropertyKey. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QV4::StaticValue QV4::PropertyKey::val
+    address = self.uglySide.call('ritual_get_3QV411PropertyKey3val')
+    return QV4.StaticValue._cuteInside(address, self)
 
   def isManaged(self) -> bool:
     """
@@ -348,6 +369,19 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @val.SET
+  def _setVal(self, value: QV4.StaticValue) -> None:
+    """
+    Writes Qt's data member 'QV4::StaticValue QV4::PropertyKey::val'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.StaticValue):
+      raise TypeException('val', value, QV4.StaticValue)
+    #  writes the data member QV4::StaticValue QV4::PropertyKey::val
+    self.uglySide.call(
+        'ritual_set_3QV411PropertyKey3val', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,6 +389,18 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> PropertyKey:
+    """
+    Gives a new QV4::PropertyKey made by Qt's copy constructor: a C++
+    QV4::PropertyKey of its own, which Python owns, holding what this one
+    holds.
+    """
+    return PropertyKey(self)
+
+  def __deepcopy__(self, memo: dict) -> PropertyKey:
+    """As '__copy__': C++ copies a QV4::PropertyKey whole."""
+    return PropertyKey(self)
 
   @overload(THIS)
   def __eq__(self, other: PropertyKey) -> bool:
@@ -446,6 +492,39 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::PropertyKey::PropertyKey()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-propertykey.html#PropertyKey
+    """
+    #  QV4::PropertyKey::PropertyKey()
+    self._noteCreation(PropertyKey, lambda: Rituals.call(
+        'ritual_ZN3QV411PropertyKeyC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PropertyKey) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::PropertyKey::PropertyKey(const
+    QV4::PropertyKey &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-propertykey.html#PropertyKey
+
+    Parameters
+    ----------
+
+    other : PropertyKey
+      Passed on as a value: Qt reads the C++ QV4::PropertyKey, which stays
+      Python's own.
+    """
+    #  QV4::PropertyKey::PropertyKey(const QV4::PropertyKey &other)
+    self._noteCreation(PropertyKey, lambda: Rituals.call(
+        'ritual_ZN3QV411PropertyKeyC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

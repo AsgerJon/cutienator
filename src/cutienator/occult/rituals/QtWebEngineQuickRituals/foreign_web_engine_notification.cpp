@@ -27,3 +27,21 @@ void ritual_ZN28ForeignWebEngineNotificationD1Ev(
     ForeignWebEngineNotification *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ForeignWebEngineNotification::ForeignWebEngineNotification()
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineNotification *ritual_ZN28ForeignWebEngineNotificationC1Ev() {
+  return new ForeignWebEngineNotification();
+}
+
+//  ForeignWebEngineNotification::ForeignWebEngineNotification(const
+//      ForeignWebEngineNotification &other)
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineNotification *ritual_ZN28ForeignWebEngineNotificationC1ERKS_(
+    const ForeignWebEngineNotification *other) {
+  return new ForeignWebEngineNotification(*other);
+}

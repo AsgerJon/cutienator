@@ -12,6 +12,31 @@
     ],
     "ritual_take_QCanvasPainterItemPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN25QCanvasPainterItemPrivateC1Ev": ["address"],
+    "ritual_get_25QCanvasPainterItemPrivate10m_renderer": [
+      "address", "address"
+    ],
+    "ritual_set_25QCanvasPainterItemPrivate10m_renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCanvasPainterItemPrivate11m_fillColor": [
+      "address", "address"
+    ],
+    "ritual_set_25QCanvasPainterItemPrivate11m_fillColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCanvasPainterItemPrivate11m_debugData": [
+      "address", "address"
+    ],
+    "ritual_set_25QCanvasPainterItemPrivate11m_debugData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCanvasPainterItemPrivate18m_debugDataChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_25QCanvasPainterItemPrivate18m_debugDataChanged": [
+      "nothing", "address", "bool"
     ]
   }
 }

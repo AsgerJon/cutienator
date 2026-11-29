@@ -163,6 +163,40 @@
     ],
     "ritual_own_ZNK22QQmlTableInstanceModel7indexOfEP7QObjectS1_": [
       "int", "address", "address", "address"
+    ],
+    "ritual_get_22QQmlTableInstanceModel17m_delegateChooser": [
+      "address", "address"
+    ],
+    "ritual_set_22QQmlTableInstanceModel17m_delegateChooser": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQmlTableInstanceModel10m_delegate": ["address", "address"],
+    "ritual_set_22QQmlTableInstanceModel10m_delegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQmlTableInstanceModel12m_modelItems": [
+      "address", "address"
+    ],
+    "ritual_set_22QQmlTableInstanceModel12m_modelItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQmlTableInstanceModel19m_reusableItemsPool": [
+      "address", "address"
+    ],
+    "ritual_set_22QQmlTableInstanceModel19m_reusableItemsPool": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQmlTableInstanceModel15m_releasedItems": [
+      "address", "address"
+    ],
+    "ritual_set_22QQmlTableInstanceModel15m_releasedItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQmlTableInstanceModel25m_finishedIncubationTasks": [
+      "address", "address"
+    ],
+    "ritual_set_22QQmlTableInstanceModel25m_finishedIncubationTasks": [
+      "nothing", "address", "address"
     ]
   }
 }

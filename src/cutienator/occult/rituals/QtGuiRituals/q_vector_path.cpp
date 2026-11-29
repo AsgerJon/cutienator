@@ -175,3 +175,85 @@ bool ritual_ZN11QVectorPath6isRectIfEEbPKT_i(
     int elementCount) {
   return QVectorPath::isRect<float>(pts, elementCount);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QPainterPath::ElementType *
+//      QVectorPath::m_elements
+extern "C" Q_DECL_EXPORT
+const QPainterPath::ElementType *ritual_get_11QVectorPath10m_elements(
+    QVectorPath *self) {
+  return self->m_elements;
+}
+
+//  writes the data member const QPainterPath::ElementType *
+//      QVectorPath::m_elements
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QVectorPath10m_elements(
+    QVectorPath *self,
+    const QPainterPath::ElementType *value) {
+  self->m_elements = value;
+}
+
+//  reads the data member const qreal * QVectorPath::m_points
+extern "C" Q_DECL_EXPORT
+const qreal *ritual_get_11QVectorPath8m_points(QVectorPath *self) {
+  return self->m_points;
+}
+
+//  writes the data member const qreal * QVectorPath::m_points
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QVectorPath8m_points(
+    QVectorPath *self,
+    const qreal *value) {
+  self->m_points = value;
+}
+
+//  reads the data member const int QVectorPath::m_count
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QVectorPath7m_count(QVectorPath *self) {
+  return self->m_count;
+}
+
+//  reads the data member uint QVectorPath::m_hints
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QVectorPath7m_hints(QVectorPath *self) {
+  return self->m_hints;
+}
+
+//  writes the data member uint QVectorPath::m_hints
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QVectorPath7m_hints(QVectorPath *self, uint value) {
+  self->m_hints = value;
+}
+
+//  reads the data member QRealRect QVectorPath::m_cp_rect
+extern "C" Q_DECL_EXPORT
+QRealRect *ritual_get_11QVectorPath9m_cp_rect(QVectorPath *self) {
+  return &self->m_cp_rect;
+}
+
+//  writes the data member QRealRect QVectorPath::m_cp_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QVectorPath9m_cp_rect(
+    QVectorPath *self,
+    const QRealRect *value) {
+  self->m_cp_rect = *value;
+}
+
+//  reads the data member CacheEntry * QVectorPath::m_cache
+extern "C" Q_DECL_EXPORT
+QVectorPath::CacheEntry *ritual_get_11QVectorPath7m_cache(
+    QVectorPath *self) {
+  return self->m_cache;
+}
+
+//  writes the data member CacheEntry * QVectorPath::m_cache
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QVectorPath7m_cache(
+    QVectorPath *self,
+    QVectorPath::CacheEntry *value) {
+  self->m_cache = value;
+}

@@ -326,3 +326,264 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomWidget_ptr(QList<DomWidget *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomWidget::m_attr_class
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomWidget12m_attr_class(DomWidget *self) {
+  return new QString(self->m_attr_class);
+}
+
+//  writes the data member QString DomWidget::m_attr_class
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget12m_attr_class(
+    DomWidget *self,
+    const QString *value) {
+  self->m_attr_class = *value;
+}
+
+//  reads the data member bool DomWidget::m_has_attr_class
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomWidget16m_has_attr_class(DomWidget *self) {
+  return self->m_has_attr_class;
+}
+
+//  writes the data member bool DomWidget::m_has_attr_class
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget16m_has_attr_class(DomWidget *self, bool value) {
+  self->m_has_attr_class = value;
+}
+
+//  reads the data member QString DomWidget::m_attr_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomWidget11m_attr_name(DomWidget *self) {
+  return new QString(self->m_attr_name);
+}
+
+//  writes the data member QString DomWidget::m_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget11m_attr_name(
+    DomWidget *self,
+    const QString *value) {
+  self->m_attr_name = *value;
+}
+
+//  reads the data member bool DomWidget::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomWidget15m_has_attr_name(DomWidget *self) {
+  return self->m_has_attr_name;
+}
+
+//  writes the data member bool DomWidget::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget15m_has_attr_name(DomWidget *self, bool value) {
+  self->m_has_attr_name = value;
+}
+
+//  reads the data member bool DomWidget::m_attr_native
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomWidget13m_attr_native(DomWidget *self) {
+  return self->m_attr_native;
+}
+
+//  writes the data member bool DomWidget::m_attr_native
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget13m_attr_native(DomWidget *self, bool value) {
+  self->m_attr_native = value;
+}
+
+//  reads the data member bool DomWidget::m_has_attr_native
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomWidget17m_has_attr_native(DomWidget *self) {
+  return self->m_has_attr_native;
+}
+
+//  writes the data member bool DomWidget::m_has_attr_native
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget17m_has_attr_native(DomWidget *self, bool value) {
+  self->m_has_attr_native = value;
+}
+
+//  reads the data member uint DomWidget::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_9DomWidget10m_children(DomWidget *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomWidget::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget10m_children(DomWidget *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QStringList DomWidget::m_class
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_9DomWidget7m_class(DomWidget *self) {
+  return &self->m_class;
+}
+
+//  writes the data member QStringList DomWidget::m_class
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget7m_class(
+    DomWidget *self,
+    const QList<QString> *value) {
+  self->m_class = *value;
+}
+
+//  reads the data member QList<DomProperty *> DomWidget::m_property
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_9DomWidget10m_property(DomWidget *self) {
+  return &self->m_property;
+}
+
+//  writes the data member QList<DomProperty *> DomWidget::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget10m_property(
+    DomWidget *self,
+    const QList<DomProperty *> *value) {
+  self->m_property = *value;
+}
+
+//  reads the data member QList<DomProperty *> DomWidget::m_attribute
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_9DomWidget11m_attribute(DomWidget *self) {
+  return &self->m_attribute;
+}
+
+//  writes the data member QList<DomProperty *> DomWidget::m_attribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget11m_attribute(
+    DomWidget *self,
+    const QList<DomProperty *> *value) {
+  self->m_attribute = *value;
+}
+
+//  reads the data member QList<DomRow *> DomWidget::m_row
+extern "C" Q_DECL_EXPORT
+QList<DomRow *> *ritual_get_9DomWidget5m_row(DomWidget *self) {
+  return &self->m_row;
+}
+
+//  writes the data member QList<DomRow *> DomWidget::m_row
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget5m_row(
+    DomWidget *self,
+    const QList<DomRow *> *value) {
+  self->m_row = *value;
+}
+
+//  reads the data member QList<DomColumn *> DomWidget::m_column
+extern "C" Q_DECL_EXPORT
+QList<DomColumn *> *ritual_get_9DomWidget8m_column(DomWidget *self) {
+  return &self->m_column;
+}
+
+//  writes the data member QList<DomColumn *> DomWidget::m_column
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget8m_column(
+    DomWidget *self,
+    const QList<DomColumn *> *value) {
+  self->m_column = *value;
+}
+
+//  reads the data member QList<DomItem *> DomWidget::m_item
+extern "C" Q_DECL_EXPORT
+QList<DomItem *> *ritual_get_9DomWidget6m_item(DomWidget *self) {
+  return &self->m_item;
+}
+
+//  writes the data member QList<DomItem *> DomWidget::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget6m_item(
+    DomWidget *self,
+    const QList<DomItem *> *value) {
+  self->m_item = *value;
+}
+
+//  reads the data member QList<DomLayout *> DomWidget::m_layout
+extern "C" Q_DECL_EXPORT
+QList<DomLayout *> *ritual_get_9DomWidget8m_layout(DomWidget *self) {
+  return &self->m_layout;
+}
+
+//  writes the data member QList<DomLayout *> DomWidget::m_layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget8m_layout(
+    DomWidget *self,
+    const QList<DomLayout *> *value) {
+  self->m_layout = *value;
+}
+
+//  reads the data member QList<DomWidget *> DomWidget::m_widget
+extern "C" Q_DECL_EXPORT
+QList<DomWidget *> *ritual_get_9DomWidget8m_widget(DomWidget *self) {
+  return &self->m_widget;
+}
+
+//  writes the data member QList<DomWidget *> DomWidget::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget8m_widget(
+    DomWidget *self,
+    const QList<DomWidget *> *value) {
+  self->m_widget = *value;
+}
+
+//  reads the data member QList<DomAction *> DomWidget::m_action
+extern "C" Q_DECL_EXPORT
+QList<DomAction *> *ritual_get_9DomWidget8m_action(DomWidget *self) {
+  return &self->m_action;
+}
+
+//  writes the data member QList<DomAction *> DomWidget::m_action
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget8m_action(
+    DomWidget *self,
+    const QList<DomAction *> *value) {
+  self->m_action = *value;
+}
+
+//  reads the data member QList<DomActionGroup *> DomWidget::m_actionGroup
+extern "C" Q_DECL_EXPORT
+QList<DomActionGroup *> *ritual_get_9DomWidget13m_actionGroup(
+    DomWidget *self) {
+  return &self->m_actionGroup;
+}
+
+//  writes the data member QList<DomActionGroup *> DomWidget::m_actionGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget13m_actionGroup(
+    DomWidget *self,
+    const QList<DomActionGroup *> *value) {
+  self->m_actionGroup = *value;
+}
+
+//  reads the data member QList<DomActionRef *> DomWidget::m_addAction
+extern "C" Q_DECL_EXPORT
+QList<DomActionRef *> *ritual_get_9DomWidget11m_addAction(DomWidget *self) {
+  return &self->m_addAction;
+}
+
+//  writes the data member QList<DomActionRef *> DomWidget::m_addAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget11m_addAction(
+    DomWidget *self,
+    const QList<DomActionRef *> *value) {
+  self->m_addAction = *value;
+}
+
+//  reads the data member QStringList DomWidget::m_zOrder
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_9DomWidget8m_zOrder(DomWidget *self) {
+  return &self->m_zOrder;
+}
+
+//  writes the data member QStringList DomWidget::m_zOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomWidget8m_zOrder(
+    DomWidget *self,
+    const QList<QString> *value) {
+  self->m_zOrder = *value;
+}

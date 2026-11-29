@@ -46,3 +46,24 @@ void ritual_ZN26QPhysicsCommandApplyTorque7executeERK17QDynamicRigidBodyRN5physx
     physx::PxRigidBody *body) {
   self->execute(*rigidBody, *body);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  reads the data member QVector3D QPhysicsCommandApplyTorque::torque
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_26QPhysicsCommandApplyTorque6torque(
+    QPhysicsCommandApplyTorque *self) {
+  return &self->torque;
+}
+
+//  writes the data member QVector3D QPhysicsCommandApplyTorque::torque
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPhysicsCommandApplyTorque6torque(
+    QPhysicsCommandApplyTorque *self,
+    const QVector3D *value) {
+  self->torque = *value;
+}

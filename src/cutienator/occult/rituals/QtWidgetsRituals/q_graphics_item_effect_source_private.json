@@ -70,6 +70,24 @@
     ],
     "ritual_own_ZNK32QGraphicsItemEffectSourcePrivate12boundingRectEN2Qt16CoordinateSystemE": [
       "address", "address", "int"
+    ],
+    "ritual_get_32QGraphicsItemEffectSourcePrivate4item": [
+      "address", "address"
+    ],
+    "ritual_set_32QGraphicsItemEffectSourcePrivate4item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QGraphicsItemEffectSourcePrivate4info": [
+      "address", "address"
+    ],
+    "ritual_set_32QGraphicsItemEffectSourcePrivate4info": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QGraphicsItemEffectSourcePrivate19lastEffectTransform": [
+      "address", "address"
+    ],
+    "ritual_set_32QGraphicsItemEffectSourcePrivate19lastEffectTransform": [
+      "nothing", "address", "address"
     ]
   }
 }

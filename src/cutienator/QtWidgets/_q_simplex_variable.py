@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QSimplexVariable(CuteMixin, metaclass=MetaCute):
@@ -30,7 +33,9 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSimplexVariable yet. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QSimplexVariable that Python
+  can read are attributes, 2 in all: 'result', 'index'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +80,13 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSimplexVariable, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  result = Field()
+  index = Field()
 
   #  Virtual Variables
 
@@ -82,9 +94,47 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @result.GET
+  def _getResult(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSimplexVariable::result'.
+    """
+    #  reads the data member qreal QSimplexVariable::result
+    return self.uglySide.call('ritual_get_16QSimplexVariable6result')
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QSimplexVariable::index'.
+    """
+    #  reads the data member int QSimplexVariable::index
+    return self.uglySide.call('ritual_get_16QSimplexVariable5index')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @result.SET
+  def _setResult(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSimplexVariable::result'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('result', value, int, float)
+    #  writes the data member qreal QSimplexVariable::result
+    self.uglySide.call('ritual_set_16QSimplexVariable6result', value)
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSimplexVariable::index'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QSimplexVariable::index
+    self.uglySide.call('ritual_set_16QSimplexVariable5index', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,3 +202,16 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QSimplexVariable *>': the list of QSimplexVariable, which
+#  'QList[QSimplexVariable]' gives. It is made here, so that there is one as
+#  soon as there can be a QSimplexVariable.
+QList.createKind(
+    QSimplexVariable, 'address',
+    make='ritual_list_make_QSimplexVariable_ptr',
+    add='ritual_list_add_QSimplexVariable_ptr',
+    size='ritual_list_size_QSimplexVariable_ptr',
+    at='ritual_list_at_QSimplexVariable_ptr',
+    drop='ritual_list_drop_QSimplexVariable_ptr',
+)

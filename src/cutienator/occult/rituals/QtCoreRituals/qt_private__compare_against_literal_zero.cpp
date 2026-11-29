@@ -8,3 +8,15 @@ void ritual_ZN9QtPrivate25CompareAgainstLiteralZeroD1Ev(
     QtPrivate::CompareAgainstLiteralZero *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtPrivate::CompareAgainstLiteralZero::CompareAgainstLiteralZero(const
+//      QtPrivate::CompareAgainstLiteralZero &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::CompareAgainstLiteralZero *ritual_ZN9QtPrivate25CompareAgainstLiteralZeroC1ERKS0_(
+    const QtPrivate::CompareAgainstLiteralZero *other) {
+  return new QtPrivate::CompareAgainstLiteralZero(*other);
+}

@@ -9,9 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QHashCombineMixer(CuteMixin, metaclass=MetaCute):
@@ -28,9 +30,8 @@ class QHashCombineMixer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtPrivate::QHashCombineMixer that has a ritual and
-  that Python can call so far, 1 name in all: '__call__'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  that Python can call so far, 1 name in all: '__call__'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +95,18 @@ class QHashCombineMixer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHashCombineMixer:
+    """
+    Gives a new QtPrivate::QHashCombineMixer made by Qt's copy constructor: a
+    C++ QtPrivate::QHashCombineMixer of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QHashCombineMixer(self)
+
+  def __deepcopy__(self, memo: dict) -> QHashCombineMixer:
+    """As '__copy__': C++ copies a QtPrivate::QHashCombineMixer whole."""
+    return QHashCombineMixer(self)
+
   @overload(int, int)
   def __call__(self, result: int, hash: int) -> int:
     """
@@ -122,6 +135,45 @@ class QHashCombineMixer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QHashCombineMixer::QHashCombineMixer()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qhashcombinemixer.html#QHashCombineMixer
+    """
+    #  QtPrivate::QHashCombineMixer::QHashCombineMixer()
+    self._noteCreation(QHashCombineMixer, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate17QHashCombineMixerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHashCombineMixer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QHashCombineMixer::QHashCombineMixer(const
+    QtPrivate::QHashCombineMixer &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qhashcombinemixer.html#QHashCombineMixer
+
+    Parameters
+    ----------
+
+    other : QHashCombineMixer
+      Passed on as a value: Qt reads the C++ QtPrivate::QHashCombineMixer,
+      which stays Python's own.
+    """
+    #  QtPrivate::QHashCombineMixer::QHashCombineMixer(const
+    #      QtPrivate::QHashCombineMixer &other)
+    self._noteCreation(QHashCombineMixer, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate17QHashCombineMixerC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

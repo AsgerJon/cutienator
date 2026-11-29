@@ -297,3 +297,69 @@ void ritual_own_ZN10QFontCache10timerEventEP11QTimerEvent(
     QTimerEvent *event) {
   self->QFontCache::timerEvent(event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint QFontCache::total_cost
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10QFontCache10total_cost(QFontCache *self) {
+  return self->total_cost;
+}
+
+//  writes the data member uint QFontCache::total_cost
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QFontCache10total_cost(QFontCache *self, uint value) {
+  self->total_cost = value;
+}
+
+//  reads the data member uint QFontCache::max_cost
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10QFontCache8max_cost(QFontCache *self) {
+  return self->max_cost;
+}
+
+//  writes the data member uint QFontCache::max_cost
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QFontCache8max_cost(QFontCache *self, uint value) {
+  self->max_cost = value;
+}
+
+//  reads the data member uint QFontCache::current_timestamp
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10QFontCache17current_timestamp(QFontCache *self) {
+  return self->current_timestamp;
+}
+
+//  writes the data member uint QFontCache::current_timestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QFontCache17current_timestamp(
+    QFontCache *self,
+    uint value) {
+  self->current_timestamp = value;
+}
+
+//  reads the data member bool QFontCache::fast
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QFontCache4fast(QFontCache *self) {
+  return self->fast;
+}
+
+//  writes the data member bool QFontCache::fast
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QFontCache4fast(QFontCache *self, bool value) {
+  self->fast = value;
+}
+
+//  reads the data member const bool QFontCache::autoClean
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QFontCache9autoClean(QFontCache *self) {
+  return self->autoClean;
+}
+
+//  reads the data member const int QFontCache::m_id
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QFontCache4m_id(QFontCache *self) {
+  return self->m_id;
+}

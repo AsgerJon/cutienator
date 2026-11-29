@@ -143,6 +143,13 @@
     ],
     "ritual_own_ZN28QSGSoftwareRenderListBuilder8endVisitEP13QSGRenderNode": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN28QSGSoftwareRenderListBuilderC1ERKS_": ["address", "address"],
+    "ritual_get_28QSGSoftwareRenderListBuilder10m_renderer": [
+      "address", "address"
+    ],
+    "ritual_set_28QSGSoftwareRenderListBuilder10m_renderer": [
+      "nothing", "address", "address"
     ]
   }
 }

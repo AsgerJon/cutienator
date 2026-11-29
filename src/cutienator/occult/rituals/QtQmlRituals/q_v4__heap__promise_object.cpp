@@ -147,3 +147,22 @@ QV4::Heap::PromiseObjectData *ritual_cast_QV4_Heap_PromiseObject_QV4_Heap_Promis
     QV4::Heap::PromiseObject *self) {
   return static_cast<QV4::Heap::PromiseObjectData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member State QV4::Heap::PromiseObject::state
+extern "C" Q_DECL_EXPORT
+QV4::Heap::PromiseObject::State ritual_get_3QV44Heap13PromiseObject5state(
+    QV4::Heap::PromiseObject *self) {
+  return self->state;
+}
+
+//  writes the data member State QV4::Heap::PromiseObject::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13PromiseObject5state(
+    QV4::Heap::PromiseObject *self,
+    QV4::Heap::PromiseObject::State value) {
+  self->state = value;
+}

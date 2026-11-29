@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -40,7 +43,9 @@ class QRenderTargetPrivate(Qt3DCore.QComponentPrivate):
 
   Every function of Qt's Qt3DRender::QRenderTargetPrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QRenderTargetPrivate that Python can read are attributes, 1 in
+  all: 'm_outputs'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +89,12 @@ class QRenderTargetPrivate(Qt3DCore.QComponentPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QRenderTargetPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_outputs = Field()
 
   #  Virtual Variables
 
@@ -91,9 +102,47 @@ class QRenderTargetPrivate(Qt3DCore.QComponentPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_outputs.GET
+  def _getM_outputs(self) -> QList[Qt3DRender.QRenderTargetOutput]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QRenderTargetOutput *>
+    Qt3DRender::QRenderTargetPrivate::m_outputs' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QRenderTargetPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QRenderTargetOutput *>
+    #      Qt3DRender::QRenderTargetPrivate::m_outputs
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderTargetPrivate9m_outputs',
+    )
+    return QList[Qt3DRender.QRenderTargetOutput]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_outputs.SET
+  def _setM_outputs(
+      self,
+      value: QList[Qt3DRender.QRenderTargetOutput],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QRenderTargetOutput *>
+    Qt3DRender::QRenderTargetPrivate::m_outputs'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QRenderTargetOutput](value)
+    if not isinstance(value, QList[Qt3DRender.QRenderTargetOutput]):
+      raise TypeException(
+          'm_outputs', value, QList[Qt3DRender.QRenderTargetOutput])
+    #  writes the data member QList<QRenderTargetOutput *>
+    #      Qt3DRender::QRenderTargetPrivate::m_outputs
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QRenderTargetPrivate9m_outputs',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

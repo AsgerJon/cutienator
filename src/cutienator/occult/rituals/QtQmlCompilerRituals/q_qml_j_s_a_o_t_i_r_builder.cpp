@@ -3899,3 +3899,20 @@ void ritual_own_ZN18QQmlJSAOTIRBuilder15setBindingValueEPN3QV412CompiledData7Bin
     QQmlJS::AST::Node *parentNode) {
   self->QQmlJSAOTIRBuilder::setBindingValue(binding, statement, parentNode);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSAOTIRBuilder::QQmlJSAOTIRBuilder()
+extern "C" Q_DECL_EXPORT
+QQmlJSAOTIRBuilder *ritual_ZN18QQmlJSAOTIRBuilderC1Ev() {
+  return new CuteQQmlJSAOTIRBuilder();
+}
+
+//  QQmlJSAOTIRBuilder::QQmlJSAOTIRBuilder(const QQmlJSAOTIRBuilder &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSAOTIRBuilder *ritual_ZN18QQmlJSAOTIRBuilderC1ERKS_(
+    const QQmlJSAOTIRBuilder *other) {
+  return new CuteQQmlJSAOTIRBuilder(*other);
+}

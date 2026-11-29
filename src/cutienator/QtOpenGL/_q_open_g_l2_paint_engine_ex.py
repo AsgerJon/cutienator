@@ -21,7 +21,7 @@ class QOpenGL2PaintEngineEx(metaclass=UnsupportedMeta):
   Qt's class 'QOpenGL2PaintEngineEx' of QtOpenGL: writing its cute class
   raised RuntimeError: The compiler refuses the ritual file of
   'QOpenGL2PaintEngineEx' as it would be written, for what no code taken from
-  Qt's source is to blame: line 793: class member cannot be redeclared
+  Qt's source is to blame: line 795: class member cannot be redeclared
   """
 
   #  The class of Qt this class stands in for.

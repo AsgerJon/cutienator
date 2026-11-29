@@ -27,6 +27,16 @@
       "size_t"
     ],
     "ritual_ZN17QDnsLookupPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK17QDnsLookupPrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK17QDnsLookupPrivate6q_funcEv": ["address", "address"],
+    "ritual_get_17QDnsLookupPrivate5reply": ["address", "address"],
+    "ritual_set_17QDnsLookupPrivate5reply": ["nothing", "address", "address"],
+    "ritual_get_17QDnsLookupPrivate8runnable": ["address", "address"],
+    "ritual_set_17QDnsLookupPrivate8runnable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDnsLookupPrivate10isFinished": ["bool", "address"],
+    "ritual_set_17QDnsLookupPrivate10isFinished": [
+      "nothing", "address", "bool"
+    ]
   }
 }

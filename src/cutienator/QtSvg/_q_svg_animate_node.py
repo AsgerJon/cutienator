@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QSvgAnimateNode(QSvgNode, QSvgAbstractAnimation):
   can call so far, 12 names in all: 'setLinkId', 'linkId', 'animationType',
   'isActive', 'setRunningTime', 'setRepeatCount', 'setFill', 'fill',
   'setAdditiveType', 'additiveType', 'drawCommand', 'shouldDrawNode'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSvgAnimateNode that Python can read are attributes, 4 in all: 'm_end',
+  'm_fill', 'm_additive', 'm_linkId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,12 +131,58 @@ class QSvgAnimateNode(QSvgNode, QSvgAbstractAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgAnimateNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_end = Field()
+  m_fill = Field()
+  m_additive = Field()
+  m_linkId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_end.GET
+  def _getM_end(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgAnimateNode::m_end'.
+    """
+    #  reads the data member qreal QSvgAnimateNode::m_end
+    return self.uglySide.call('ritual_get_15QSvgAnimateNode5m_end')
+
+  @m_fill.GET
+  def _getM_fill(self) -> Fill:
+    """
+    Reads Qt's data member 'QSvgAnimateNode::Fill QSvgAnimateNode::m_fill'.
+    """
+    #  reads the data member Fill QSvgAnimateNode::m_fill
+    return QSvgAnimateNode.Fill(self.uglySide.call(
+        'ritual_get_15QSvgAnimateNode6m_fill',
+    ))
+
+  @m_additive.GET
+  def _getM_additive(self) -> Additive:
+    """
+    Reads Qt's data member 'QSvgAnimateNode::Additive
+    QSvgAnimateNode::m_additive'.
+    """
+    #  reads the data member Additive QSvgAnimateNode::m_additive
+    return QSvgAnimateNode.Additive(self.uglySide.call(
+        'ritual_get_15QSvgAnimateNode10m_additive',
+    ))
+
+  @m_linkId.GET
+  def _getM_linkId(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgAnimateNode::m_linkId'.
+    """
+    #  reads the data member QString QSvgAnimateNode::m_linkId
+    return self.uglySide.call('ritual_get_15QSvgAnimateNode8m_linkId')
 
   def linkId(self) -> str:
     """
@@ -253,6 +303,53 @@ class QSvgAnimateNode(QSvgNode, QSvgAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_end.SET
+  def _setM_end(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgAnimateNode::m_end'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_end', value, int, float)
+    #  writes the data member qreal QSvgAnimateNode::m_end
+    self.uglySide.call('ritual_set_15QSvgAnimateNode5m_end', value)
+
+  @m_fill.SET
+  def _setM_fill(self, value: Fill) -> None:
+    """
+    Writes Qt's data member 'QSvgAnimateNode::Fill QSvgAnimateNode::m_fill'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgAnimateNode.Fill):
+      raise TypeException('m_fill', value, QSvgAnimateNode.Fill)
+    #  writes the data member Fill QSvgAnimateNode::m_fill
+    self.uglySide.call('ritual_set_15QSvgAnimateNode6m_fill', value.value)
+
+  @m_additive.SET
+  def _setM_additive(self, value: Additive) -> None:
+    """
+    Writes Qt's data member 'QSvgAnimateNode::Additive
+    QSvgAnimateNode::m_additive'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgAnimateNode.Additive):
+      raise TypeException('m_additive', value, QSvgAnimateNode.Additive)
+    #  writes the data member Additive QSvgAnimateNode::m_additive
+    self.uglySide.call(
+        'ritual_set_15QSvgAnimateNode10m_additive', value.value,
+    )
+
+  @m_linkId.SET
+  def _setM_linkId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgAnimateNode::m_linkId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_linkId', value, str)
+    #  writes the data member QString QSvgAnimateNode::m_linkId
+    self.uglySide.call('ritual_set_15QSvgAnimateNode8m_linkId', value)
 
   @overload(str)
   def setLinkId(self, link: str) -> None:

@@ -7,6 +7,7 @@ QDebug binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -106,8 +107,6 @@ class QDebug(QIODeviceBase):
     'QDebug &QDebug::operator<<(short t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(double t)': takes in Python what 'QDebug
     &QDebug::operator<<(float t)' takes.
-  - Qt's 'QDebug &QDebug::operator<<(const char16_t *t)': names 'char16_t',
-    which has no cute class yet.
   - Qt's 'QDebug &QDebug::operator<<(const QString &t)': takes in Python what
     'QDebug &QDebug::operator<<(const char *t)' takes.
   - Qt's 'QDebug &QDebug::operator<<(QStringView s)': takes in Python what
@@ -129,6 +128,8 @@ class QDebug(QIODeviceBase):
   - Qt's 'QDebug &QDebug::putTupleLikeImplImpl(const char *ns, const char
     *what, size_t n, StreamTypeErased *ops, const void **data)': names
     'QDebug::StreamTypeErased', which has no cute class yet.
+  - Qt's 'reads the data member struct Stream * QDebug::stream': gives
+    'struct QDebug::Stream', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -270,6 +271,17 @@ class QDebug(QIODeviceBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDebug:
+    """
+    Gives a new QDebug made by Qt's copy constructor: a C++ QDebug of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QDebug(self)
+
+  def __deepcopy__(self, memo: dict) -> QDebug:
+    """As '__copy__': C++ copies a QDebug whole."""
+    return QDebug(self)
 
   @overload(QChar)
   def __lshift__(self, t: QChar) -> Optional[QDebug]:
@@ -419,6 +431,34 @@ class QDebug(QIODeviceBase):
     """
     #  QDebug &QDebug::operator<<(const char *t)
     address = self.uglySide.call('ritual_ZN6QDebuglsEPKc', self._bytesOf(t))
+    return QDebug._cuteAt(address)
+
+  @overload(list)
+  def __lshift__(self, t: list) -> Optional[QDebug]:
+    """
+    Calls Qt's 'QDebug &QDebug::operator<<(const char16_t *t)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
+
+    Parameters
+    ----------
+
+    t : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    Returns
+    -------
+
+    Optional[QDebug]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDebug &QDebug::operator<<(const char16_t *t)
+    t = (ctypes.c_ushort * len(t))(*t)
+    address = self.uglySide.call(
+        'ritual_ZN6QDebuglsEPKDs', ctypes.addressof(t),
+    )
     return QDebug._cuteAt(address)
 
   @overload(QLatin1String)

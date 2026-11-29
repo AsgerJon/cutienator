@@ -8,6 +8,8 @@
     "ritual_ZN13VertexIndexer26getSimilarVertexIndex_fastERKNS_12PackedVertexER4QMapIS0_jERj": [
       "bool", "address", "address", "address"
     ],
-    "ritual_ZN13VertexIndexerD1Ev": ["nothing", "address"]
+    "ritual_ZN13VertexIndexerD1Ev": ["nothing", "address"],
+    "ritual_ZN13VertexIndexerC1Ev": ["address"],
+    "ritual_ZN13VertexIndexerC1ERKS_": ["address", "address"]
   }
 }

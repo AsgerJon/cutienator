@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -61,6 +63,11 @@ class QBasicDrag(QPlatformDrag, QObject):
   'setScreen', 'executedDropAction', 'setExecutedDropAction',
   'enableEventFilter', 'disableEventFilter', 'restoreCursor',
   'exitDndEventLoop'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QBasicDrag that Python can read are attributes, 10
+  in all: 'm_sourceWindow', 'm_dndHasSetOverrideCursor', 'm_eventLoop',
+  'm_executed_drop_action', 'm_can_drop', 'm_dragEndRequested',
+  'm_drag_icon_window', 'm_useCompositing', 'm_screen', 'm_lastPos'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +162,129 @@ class QBasicDrag(QPlatformDrag, QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBasicDrag, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_sourceWindow = Field()
+  m_dndHasSetOverrideCursor = Field()
+  m_eventLoop = Field()
+  m_executed_drop_action = Field()
+  m_can_drop = Field()
+  m_dragEndRequested = Field()
+  m_drag_icon_window = Field()
+  m_useCompositing = Field()
+  m_screen = Field()
+  m_lastPos = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceWindow.GET
+  def _getM_sourceWindow(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow * QBasicDrag::m_sourceWindow'.
+    """
+    #  reads the data member QWindow * QBasicDrag::m_sourceWindow
+    address = self.uglySide.call('ritual_get_10QBasicDrag14m_sourceWindow')
+    from . import QWindow
+    return QWindow._cuteAt(address)
+
+  @m_dndHasSetOverrideCursor.GET
+  def _getM_dndHasSetOverrideCursor(self) -> bool:
+    """
+    Reads Qt's data member 'bool QBasicDrag::m_dndHasSetOverrideCursor'.
+    """
+    #  reads the data member bool QBasicDrag::m_dndHasSetOverrideCursor
+    return self.uglySide.call(
+        'ritual_get_10QBasicDrag25m_dndHasSetOverrideCursor',
+    )
+
+  @m_eventLoop.GET
+  def _getM_eventLoop(self) -> Optional[QEventLoop]:
+    """
+    Reads Qt's data member 'QEventLoop * QBasicDrag::m_eventLoop'.
+    """
+    #  reads the data member QEventLoop * QBasicDrag::m_eventLoop
+    address = self.uglySide.call('ritual_get_10QBasicDrag11m_eventLoop')
+    from ..QtCore import QEventLoop
+    return QEventLoop._cuteAt(address)
+
+  @m_executed_drop_action.GET
+  def _getM_executed_drop_action(self) -> Qt.DropAction:
+    """
+    Reads Qt's data member 'Qt::DropAction
+    QBasicDrag::m_executed_drop_action'.
+    """
+    #  reads the data member Qt::DropAction
+    #      QBasicDrag::m_executed_drop_action
+    return Qt.DropAction(self.uglySide.call(
+        'ritual_get_10QBasicDrag22m_executed_drop_action',
+    ))
+
+  @m_can_drop.GET
+  def _getM_can_drop(self) -> bool:
+    """
+    Reads Qt's data member 'bool QBasicDrag::m_can_drop'.
+    """
+    #  reads the data member bool QBasicDrag::m_can_drop
+    return self.uglySide.call('ritual_get_10QBasicDrag10m_can_drop')
+
+  @m_dragEndRequested.GET
+  def _getM_dragEndRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool QBasicDrag::m_dragEndRequested'.
+    """
+    #  reads the data member bool QBasicDrag::m_dragEndRequested
+    return self.uglySide.call('ritual_get_10QBasicDrag18m_dragEndRequested')
+
+  @m_drag_icon_window.GET
+  def _getM_drag_icon_window(self) -> Optional[QShapedPixmapWindow]:
+    """
+    Reads Qt's data member 'QShapedPixmapWindow *
+    QBasicDrag::m_drag_icon_window'.
+    """
+    #  reads the data member QShapedPixmapWindow *
+    #      QBasicDrag::m_drag_icon_window
+    address = self.uglySide.call(
+        'ritual_get_10QBasicDrag18m_drag_icon_window',
+    )
+    from . import QShapedPixmapWindow
+    return QShapedPixmapWindow._cuteAt(address)
+
+  @m_useCompositing.GET
+  def _getM_useCompositing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QBasicDrag::m_useCompositing'.
+    """
+    #  reads the data member bool QBasicDrag::m_useCompositing
+    return self.uglySide.call('ritual_get_10QBasicDrag16m_useCompositing')
+
+  @m_screen.GET
+  def _getM_screen(self) -> Optional[QScreen]:
+    """
+    Reads Qt's data member 'QScreen * QBasicDrag::m_screen'.
+    """
+    #  reads the data member QScreen * QBasicDrag::m_screen
+    address = self.uglySide.call('ritual_get_10QBasicDrag8m_screen')
+    from . import QScreen
+    return QScreen._cuteAt(address)
+
+  @m_lastPos.GET
+  def _getM_lastPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QBasicDrag::m_lastPos' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QBasicDrag. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint QBasicDrag::m_lastPos
+    address = self.uglySide.call('ritual_get_10QBasicDrag9m_lastPos')
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
 
   def shapedPixmapWindow(self) -> Optional[QShapedPixmapWindow]:
     """
@@ -222,6 +346,141 @@ class QBasicDrag(QPlatformDrag, QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceWindow.SET
+  def _setM_sourceWindow(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow * QBasicDrag::m_sourceWindow'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWindow
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('m_sourceWindow', value, QWindow, NoneType)
+    #  writes the data member QWindow * QBasicDrag::m_sourceWindow
+    self.uglySide.call(
+        'ritual_set_10QBasicDrag14m_sourceWindow', self._addressOf(value),
+    )
+
+  @m_dndHasSetOverrideCursor.SET
+  def _setM_dndHasSetOverrideCursor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QBasicDrag::m_dndHasSetOverrideCursor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dndHasSetOverrideCursor', value, bool)
+    #  writes the data member bool QBasicDrag::m_dndHasSetOverrideCursor
+    self.uglySide.call(
+        'ritual_set_10QBasicDrag25m_dndHasSetOverrideCursor', value,
+    )
+
+  @m_eventLoop.SET
+  def _setM_eventLoop(self, value: QEventLoop) -> None:
+    """
+    Writes Qt's data member 'QEventLoop * QBasicDrag::m_eventLoop'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QEventLoop
+    if not isinstance(value, (QEventLoop, NoneType)):
+      raise TypeException('m_eventLoop', value, QEventLoop, NoneType)
+    #  writes the data member QEventLoop * QBasicDrag::m_eventLoop
+    self.uglySide.call(
+        'ritual_set_10QBasicDrag11m_eventLoop', self._addressOf(value),
+    )
+
+  @m_executed_drop_action.SET
+  def _setM_executed_drop_action(self, value: Qt.DropAction) -> None:
+    """
+    Writes Qt's data member 'Qt::DropAction
+    QBasicDrag::m_executed_drop_action'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.DropAction):
+      raise TypeException('m_executed_drop_action', value, Qt.DropAction)
+    #  writes the data member Qt::DropAction
+    #      QBasicDrag::m_executed_drop_action
+    self.uglySide.call(
+        'ritual_set_10QBasicDrag22m_executed_drop_action', value.value,
+    )
+
+  @m_can_drop.SET
+  def _setM_can_drop(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QBasicDrag::m_can_drop'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_can_drop', value, bool)
+    #  writes the data member bool QBasicDrag::m_can_drop
+    self.uglySide.call('ritual_set_10QBasicDrag10m_can_drop', value)
+
+  @m_dragEndRequested.SET
+  def _setM_dragEndRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QBasicDrag::m_dragEndRequested'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dragEndRequested', value, bool)
+    #  writes the data member bool QBasicDrag::m_dragEndRequested
+    self.uglySide.call('ritual_set_10QBasicDrag18m_dragEndRequested', value)
+
+  @m_drag_icon_window.SET
+  def _setM_drag_icon_window(self, value: QShapedPixmapWindow) -> None:
+    """
+    Writes Qt's data member 'QShapedPixmapWindow *
+    QBasicDrag::m_drag_icon_window'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QShapedPixmapWindow
+    if not isinstance(value, (QShapedPixmapWindow, NoneType)):
+      raise TypeException(
+          'm_drag_icon_window', value, QShapedPixmapWindow, NoneType)
+    #  writes the data member QShapedPixmapWindow *
+    #      QBasicDrag::m_drag_icon_window
+    self.uglySide.call(
+        'ritual_set_10QBasicDrag18m_drag_icon_window',
+        self._addressOf(value),
+    )
+
+  @m_useCompositing.SET
+  def _setM_useCompositing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QBasicDrag::m_useCompositing'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useCompositing', value, bool)
+    #  writes the data member bool QBasicDrag::m_useCompositing
+    self.uglySide.call('ritual_set_10QBasicDrag16m_useCompositing', value)
+
+  @m_screen.SET
+  def _setM_screen(self, value: QScreen) -> None:
+    """
+    Writes Qt's data member 'QScreen * QBasicDrag::m_screen'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QScreen
+    if not isinstance(value, (QScreen, NoneType)):
+      raise TypeException('m_screen', value, QScreen, NoneType)
+    #  writes the data member QScreen * QBasicDrag::m_screen
+    self.uglySide.call(
+        'ritual_set_10QBasicDrag8m_screen', self._addressOf(value),
+    )
+
+  @m_lastPos.SET
+  def _setM_lastPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QBasicDrag::m_lastPos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_lastPos', value, QPoint)
+    #  writes the data member QPoint QBasicDrag::m_lastPos
+    self.uglySide.call(
+        'ritual_set_10QBasicDrag9m_lastPos', self._valueOf(value),
+    )
 
   @overload(bool)
   def setCanDrop(self, c: bool) -> None:

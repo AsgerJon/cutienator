@@ -1083,3 +1083,247 @@ void ritual_own_ZN22QQuickIconLabelPrivate13displayChangeEv(
     QQuickIconLabelPrivate *self) {
   self->QQuickIconLabelPrivate::displayChange();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qfont.h>
+#include <QtGui/qcolor.h>
+#include <QtCore/qstring.h>
+#include <QtQuickTemplates2/QtQuickTemplates2>
+#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickicon_p.h>
+
+//  QQuickIconLabelPrivate::QQuickIconLabelPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickIconLabelPrivate *ritual_ZN22QQuickIconLabelPrivateC1Ev() {
+  return new CuteQQuickIconLabelPrivate();
+}
+
+//  reads the data member bool QQuickIconLabelPrivate::mirrored
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickIconLabelPrivate8mirrored(
+    QQuickIconLabelPrivate *self) {
+  return self->mirrored;
+}
+
+//  writes the data member bool QQuickIconLabelPrivate::mirrored
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate8mirrored(
+    QQuickIconLabelPrivate *self,
+    bool value) {
+  self->mirrored = value;
+}
+
+//  reads the data member QQuickIconLabel::Display
+//      QQuickIconLabelPrivate::display
+extern "C" Q_DECL_EXPORT
+QQuickIconLabel::Display ritual_get_22QQuickIconLabelPrivate7display(
+    QQuickIconLabelPrivate *self) {
+  return self->display;
+}
+
+//  writes the data member QQuickIconLabel::Display
+//      QQuickIconLabelPrivate::display
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate7display(
+    QQuickIconLabelPrivate *self,
+    QQuickIconLabel::Display value) {
+  self->display = value;
+}
+
+//  reads the data member Qt::Alignment QQuickIconLabelPrivate::alignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickIconLabelPrivate9alignment(
+    QQuickIconLabelPrivate *self) {
+  return static_cast<int>(self->alignment.toInt());
+}
+
+//  writes the data member Qt::Alignment QQuickIconLabelPrivate::alignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate9alignment(
+    QQuickIconLabelPrivate *self,
+    int value) {
+  self->alignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member qreal QQuickIconLabelPrivate::spacing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickIconLabelPrivate7spacing(
+    QQuickIconLabelPrivate *self) {
+  return self->spacing;
+}
+
+//  writes the data member qreal QQuickIconLabelPrivate::spacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate7spacing(
+    QQuickIconLabelPrivate *self,
+    qreal value) {
+  self->spacing = value;
+}
+
+//  reads the data member qreal QQuickIconLabelPrivate::topPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickIconLabelPrivate10topPadding(
+    QQuickIconLabelPrivate *self) {
+  return self->topPadding;
+}
+
+//  writes the data member qreal QQuickIconLabelPrivate::topPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate10topPadding(
+    QQuickIconLabelPrivate *self,
+    qreal value) {
+  self->topPadding = value;
+}
+
+//  reads the data member qreal QQuickIconLabelPrivate::leftPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickIconLabelPrivate11leftPadding(
+    QQuickIconLabelPrivate *self) {
+  return self->leftPadding;
+}
+
+//  writes the data member qreal QQuickIconLabelPrivate::leftPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate11leftPadding(
+    QQuickIconLabelPrivate *self,
+    qreal value) {
+  self->leftPadding = value;
+}
+
+//  reads the data member qreal QQuickIconLabelPrivate::rightPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickIconLabelPrivate12rightPadding(
+    QQuickIconLabelPrivate *self) {
+  return self->rightPadding;
+}
+
+//  writes the data member qreal QQuickIconLabelPrivate::rightPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate12rightPadding(
+    QQuickIconLabelPrivate *self,
+    qreal value) {
+  self->rightPadding = value;
+}
+
+//  reads the data member qreal QQuickIconLabelPrivate::bottomPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickIconLabelPrivate13bottomPadding(
+    QQuickIconLabelPrivate *self) {
+  return self->bottomPadding;
+}
+
+//  writes the data member qreal QQuickIconLabelPrivate::bottomPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate13bottomPadding(
+    QQuickIconLabelPrivate *self,
+    qreal value) {
+  self->bottomPadding = value;
+}
+
+//  reads the data member QFont QQuickIconLabelPrivate::font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_22QQuickIconLabelPrivate4font(
+    QQuickIconLabelPrivate *self) {
+  return &self->font;
+}
+
+//  writes the data member QFont QQuickIconLabelPrivate::font
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate4font(
+    QQuickIconLabelPrivate *self,
+    const QFont *value) {
+  self->font = *value;
+}
+
+//  reads the data member QColor QQuickIconLabelPrivate::color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_22QQuickIconLabelPrivate5color(
+    QQuickIconLabelPrivate *self) {
+  return &self->color;
+}
+
+//  writes the data member QColor QQuickIconLabelPrivate::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate5color(
+    QQuickIconLabelPrivate *self,
+    const QColor *value) {
+  self->color = *value;
+}
+
+//  reads the data member QString QQuickIconLabelPrivate::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuickIconLabelPrivate4text(
+    QQuickIconLabelPrivate *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QQuickIconLabelPrivate::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate4text(
+    QQuickIconLabelPrivate *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QQuickIcon QQuickIconLabelPrivate::icon
+extern "C" Q_DECL_EXPORT
+QQuickIcon *ritual_get_22QQuickIconLabelPrivate4icon(
+    QQuickIconLabelPrivate *self) {
+  return &self->icon;
+}
+
+//  writes the data member QQuickIcon QQuickIconLabelPrivate::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate4icon(
+    QQuickIconLabelPrivate *self,
+    const QQuickIcon *value) {
+  self->icon = *value;
+}
+
+//  reads the data member QColor QQuickIconLabelPrivate::defaultIconColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_22QQuickIconLabelPrivate16defaultIconColor(
+    QQuickIconLabelPrivate *self) {
+  return &self->defaultIconColor;
+}
+
+//  writes the data member QColor QQuickIconLabelPrivate::defaultIconColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate16defaultIconColor(
+    QQuickIconLabelPrivate *self,
+    const QColor *value) {
+  self->defaultIconColor = *value;
+}
+
+//  reads the data member QQuickIconImage * QQuickIconLabelPrivate::image
+extern "C" Q_DECL_EXPORT
+QQuickIconImage *ritual_get_22QQuickIconLabelPrivate5image(
+    QQuickIconLabelPrivate *self) {
+  return self->image;
+}
+
+//  writes the data member QQuickIconImage * QQuickIconLabelPrivate::image
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate5image(
+    QQuickIconLabelPrivate *self,
+    QQuickIconImage *value) {
+  self->image = value;
+}
+
+//  reads the data member QQuickMnemonicLabel * QQuickIconLabelPrivate::label
+extern "C" Q_DECL_EXPORT
+QQuickMnemonicLabel *ritual_get_22QQuickIconLabelPrivate5label(
+    QQuickIconLabelPrivate *self) {
+  return self->label;
+}
+
+//  writes the data member QQuickMnemonicLabel *
+//      QQuickIconLabelPrivate::label
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickIconLabelPrivate5label(
+    QQuickIconLabelPrivate *self,
+    QQuickMnemonicLabel *value) {
+  self->label = value;
+}

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,8 +50,10 @@ class QQuickAnchorLine(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQuickAnchorLine yet. It can be made from Python, in 3
-  ways; see '__init__'.
+  No function of Qt's QQuickAnchorLine yet. It can be made from Python, in 4
+  ways; see '__init__'. The data members of Qt's QQuickAnchorLine that Python
+  can read are attributes, 2 in all: 'item', 'anchorLine'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +66,7 @@ class QQuickAnchorLine(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -99,6 +104,13 @@ class QQuickAnchorLine(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickAnchorLine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  item = Field()
+  anchorLine = Field()
 
   #  Virtual Variables
 
@@ -106,9 +118,60 @@ class QQuickAnchorLine(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @item.GET
+  def _getItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickAnchorLine::item'.
+    """
+    #  reads the data member QQuickItem * QQuickAnchorLine::item
+    address = self.uglySide.call('ritual_get_16QQuickAnchorLine4item')
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @anchorLine.GET
+  def _getAnchorLine(self) -> QQuickAnchors.Anchor:
+    """
+    Reads Qt's data member 'QQuickAnchors::Anchor
+    QQuickAnchorLine::anchorLine'.
+    """
+    #  reads the data member QQuickAnchors::Anchor
+    #      QQuickAnchorLine::anchorLine
+    return QQuickAnchors.Anchor(self.uglySide.call(
+        'ritual_get_16QQuickAnchorLine10anchorLine',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @item.SET
+  def _setItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickAnchorLine::item'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('item', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickAnchorLine::item
+    self.uglySide.call(
+        'ritual_set_16QQuickAnchorLine4item', self._addressOf(value),
+    )
+
+  @anchorLine.SET
+  def _setAnchorLine(self, value: QQuickAnchors.Anchor) -> None:
+    """
+    Writes Qt's data member 'QQuickAnchors::Anchor
+    QQuickAnchorLine::anchorLine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickAnchors.Anchor):
+      raise TypeException('anchorLine', value, QQuickAnchors.Anchor)
+    #  writes the data member QQuickAnchors::Anchor
+    #      QQuickAnchorLine::anchorLine
+    self.uglySide.call(
+        'ritual_set_16QQuickAnchorLine10anchorLine', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +180,18 @@ class QQuickAnchorLine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickAnchorLine:
+    """
+    Gives a new QQuickAnchorLine made by Qt's copy constructor: a C++
+    QQuickAnchorLine of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickAnchorLine(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickAnchorLine:
+    """As '__copy__': C++ copies a QQuickAnchorLine whole."""
+    return QQuickAnchorLine(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +269,27 @@ class QQuickAnchorLine(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickAnchorLine, lambda: Rituals.call(
         'ritual_ZN16QQuickAnchorLineC1EP10QQuickItemj',
         self._addressOf(i), l,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickAnchorLine) -> None:
+    """
+    Notes what was given, for Qt's 'QQuickAnchorLine::QQuickAnchorLine(const
+    QQuickAnchorLine &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanchorline.html#QQuickAnchorLine
+
+    Parameters
+    ----------
+
+    other : QQuickAnchorLine
+      Passed on as a value: Qt reads the C++ QQuickAnchorLine, which stays
+      Python's own.
+    """
+    #  QQuickAnchorLine::QQuickAnchorLine(const QQuickAnchorLine &other)
+    self._noteCreation(QQuickAnchorLine, lambda: Rituals.call(
+        'ritual_ZN16QQuickAnchorLineC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

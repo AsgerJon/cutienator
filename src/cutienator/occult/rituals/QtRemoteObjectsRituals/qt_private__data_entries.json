@@ -11,6 +11,12 @@
     "ritual_ZNK9QtPrivate11DataEntriesneERKS0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN9QtPrivate11DataEntriesD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate11DataEntriesD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate11DataEntriesC1Ev": ["address"],
+    "ritual_ZN9QtPrivate11DataEntriesC1ERKS0_": ["address", "address"],
+    "ritual_get_9QtPrivate11DataEntries4data": ["address", "address"],
+    "ritual_set_9QtPrivate11DataEntries4data": [
+      "nothing", "address", "address"
+    ]
   }
 }

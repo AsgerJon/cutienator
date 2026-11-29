@@ -7,6 +7,30 @@
   "sigils": {
     "ritual_ZN10ListLayout4RoleC1Ev": ["address"],
     "ritual_ZN10ListLayout4RoleC1EPKS0_": ["address", "address"],
-    "ritual_ZN10ListLayout4RoleD1Ev": ["nothing", "address"]
+    "ritual_ZN10ListLayout4RoleD1Ev": ["nothing", "address"],
+    "ritual_ZN10ListLayout4RoleC1ERKS0_": ["address", "address"],
+    "ritual_get_10ListLayout4Role4name": ["text", "address"],
+    "ritual_set_10ListLayout4Role4name": ["nothing", "address", "text"],
+    "ritual_get_10ListLayout4Role4type": ["int", "address"],
+    "ritual_set_10ListLayout4Role4type": ["nothing", "address", "int"],
+    "ritual_get_10ListLayout4Role10blockIndex": ["int", "address"],
+    "ritual_set_10ListLayout4Role10blockIndex": ["nothing", "address", "int"],
+    "ritual_get_10ListLayout4Role11blockOffset": ["int", "address"],
+    "ritual_set_10ListLayout4Role11blockOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10ListLayout4Role5index": ["int", "address"],
+    "ritual_set_10ListLayout4Role5index": ["nothing", "address", "int"],
+    "ritual_get_10ListLayout4Role9subLayout": ["address", "address"],
+    "ritual_set_10ListLayout4Role9subLayout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_ListLayout__Role_ptr": ["address"],
+    "ritual_list_add_ListLayout__Role_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_ListLayout__Role_ptr": ["long long", "address"],
+    "ritual_list_at_ListLayout__Role_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_ListLayout__Role_ptr": ["nothing", "address"]
   }
 }

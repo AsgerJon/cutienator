@@ -14,3 +14,55 @@ void ritual_ZN3QV44Heap29MapIteratorObjectOffsetStructD1Ev(
     QV4::Heap::MapIteratorObjectOffsetStruct *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::MapIteratorObjectOffsetStruct::MapIteratorObjectOffsetStruct()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::MapIteratorObjectOffsetStruct *ritual_ZN3QV44Heap29MapIteratorObjectOffsetStructC1Ev() {
+  return new QV4::Heap::MapIteratorObjectOffsetStruct();
+}
+
+//  QV4::Heap::MapIteratorObjectOffsetStruct::MapIteratorObjectOffsetStruct(c
+//      onst QV4::Heap::MapIteratorObjectOffsetStruct &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::MapIteratorObjectOffsetStruct *ritual_ZN3QV44Heap29MapIteratorObjectOffsetStructC1ERKS1_(
+    const QV4::Heap::MapIteratorObjectOffsetStruct *other) {
+  return new QV4::Heap::MapIteratorObjectOffsetStruct(*other);
+}
+
+//  reads the data member IteratorKind
+//      QV4::Heap::MapIteratorObjectOffsetStruct::iterationKind
+extern "C" Q_DECL_EXPORT
+QV4::IteratorKind ritual_get_3QV44Heap29MapIteratorObjectOffsetStruct13iterationKind(
+    QV4::Heap::MapIteratorObjectOffsetStruct *self) {
+  return self->iterationKind;
+}
+
+//  writes the data member IteratorKind
+//      QV4::Heap::MapIteratorObjectOffsetStruct::iterationKind
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap29MapIteratorObjectOffsetStruct13iterationKind(
+    QV4::Heap::MapIteratorObjectOffsetStruct *self,
+    QV4::IteratorKind value) {
+  self->iterationKind = value;
+}
+
+//  reads the data member quint32
+//      QV4::Heap::MapIteratorObjectOffsetStruct::mapNextIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV44Heap29MapIteratorObjectOffsetStruct12mapNextIndex(
+    QV4::Heap::MapIteratorObjectOffsetStruct *self) {
+  return self->mapNextIndex;
+}
+
+//  writes the data member quint32
+//      QV4::Heap::MapIteratorObjectOffsetStruct::mapNextIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap29MapIteratorObjectOffsetStruct12mapNextIndex(
+    QV4::Heap::MapIteratorObjectOffsetStruct *self,
+    quint32 value) {
+  self->mapNextIndex = value;
+}

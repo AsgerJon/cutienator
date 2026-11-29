@@ -222,6 +222,15 @@
     "ritual_ZN15QCPainterEngine19updateStateFontVarsEv": [
       "nothing", "address"
     ],
-    "ritual_ZN15QCPainterEngineD1Ev": ["nothing", "address"]
+    "ritual_ZN15QCPainterEngineD1Ev": ["nothing", "address"],
+    "ritual_ZN15QCPainterEngineC1ERKS_": ["address", "address"],
+    "ritual_get_15QCPainterEngine3ctx": ["address", "address"],
+    "ritual_set_15QCPainterEngine3ctx": ["nothing", "address", "address"],
+    "ritual_get_15QCPainterEngine5state": ["address", "address"],
+    "ritual_set_15QCPainterEngine5state": ["nothing", "address", "address"],
+    "ritual_get_15QCPainterEngine10m_renderer": ["address", "address"],
+    "ritual_set_15QCPainterEngine10m_renderer": [
+      "nothing", "address", "address"
+    ]
   }
 }

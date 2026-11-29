@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN27QFutureInterfaceBasePrivate12ProgressDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN27QFutureInterfaceBasePrivate12ProgressDataC1Ev": ["address"],
+    "ritual_ZN27QFutureInterfaceBasePrivate12ProgressDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate12ProgressData7minimum": [
+      "int", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate12ProgressData7minimum": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate12ProgressData7maximum": [
+      "int", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate12ProgressData7maximum": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate12ProgressData4text": [
+      "text", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate12ProgressData4text": [
+      "nothing", "address", "text"
     ]
   }
 }

@@ -6,6 +6,32 @@
   ],
   "sigils": {
     "ritual_ZN18QSSGRenderSkeletonC1Ev": ["address"],
-    "ritual_ZN18QSSGRenderSkeletonD1Ev": ["nothing", "address"]
+    "ritual_ZN18QSSGRenderSkeletonD1Ev": ["nothing", "address"],
+    "ritual_get_18QSSGRenderSkeleton8maxIndex": ["int", "address"],
+    "ritual_set_18QSSGRenderSkeleton8maxIndex": ["nothing", "address", "int"],
+    "ritual_get_18QSSGRenderSkeleton19boneTransformsDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_18QSSGRenderSkeleton19boneTransformsDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QSSGRenderSkeleton13skinningDirty": ["bool", "address"],
+    "ritual_set_18QSSGRenderSkeleton13skinningDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QSSGRenderSkeleton21containsNonJointNodes": [
+      "bool", "address"
+    ],
+    "ritual_set_18QSSGRenderSkeleton21containsNonJointNodes": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QSSGRenderSkeleton8boneData": ["address", "address"],
+    "ritual_set_18QSSGRenderSkeleton8boneData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGRenderSkeleton9boneCount": ["unsigned int", "address"],
+    "ritual_set_18QSSGRenderSkeleton9boneCount": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

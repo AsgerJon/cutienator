@@ -132,6 +132,25 @@
     ],
     "ritual_drop_QQuickMenuBarPrivate__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QQuickMenuBarPrivateC1Ev": ["address"],
+    "ritual_get_20QQuickMenuBarPrivate18closingCurrentMenu": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickMenuBarPrivate18closingCurrentMenu": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickMenuBarPrivate10altPressed": ["bool", "address"],
+    "ritual_set_20QQuickMenuBarPrivate10altPressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickMenuBarPrivate15currentMenuOpen": ["bool", "address"],
+    "ritual_set_20QQuickMenuBarPrivate15currentMenuOpen": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickMenuBarPrivate8delegate": ["address", "address"],
+    "ritual_set_20QQuickMenuBarPrivate8delegate": [
+      "nothing", "address", "address"
     ]
   }
 }

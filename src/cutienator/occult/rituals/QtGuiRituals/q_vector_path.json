@@ -37,6 +37,19 @@
     ],
     "ritual_ZNK11QVectorPath6isRectEv": ["bool", "address"],
     "ritual_ZN11QVectorPath6isRectIdEEbPKT_i": ["bool", "address", "int"],
-    "ritual_ZN11QVectorPath6isRectIfEEbPKT_i": ["bool", "address", "int"]
+    "ritual_ZN11QVectorPath6isRectIfEEbPKT_i": ["bool", "address", "int"],
+    "ritual_get_11QVectorPath10m_elements": ["address", "address"],
+    "ritual_set_11QVectorPath10m_elements": ["nothing", "address", "address"],
+    "ritual_get_11QVectorPath8m_points": ["address", "address"],
+    "ritual_set_11QVectorPath8m_points": ["nothing", "address", "address"],
+    "ritual_get_11QVectorPath7m_count": ["int", "address"],
+    "ritual_get_11QVectorPath7m_hints": ["unsigned int", "address"],
+    "ritual_set_11QVectorPath7m_hints": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QVectorPath9m_cp_rect": ["address", "address"],
+    "ritual_set_11QVectorPath9m_cp_rect": ["nothing", "address", "address"],
+    "ritual_get_11QVectorPath7m_cache": ["address", "address"],
+    "ritual_set_11QVectorPath7m_cache": ["nothing", "address", "address"]
   }
 }

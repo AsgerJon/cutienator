@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QQuickHoverHandler
@@ -52,7 +54,9 @@ class QQuickTableViewHoverHandler(QQuickHoverHandler):
   Every function of Qt's QQuickTableViewHoverHandler that has a ritual and
   that Python can call so far, 3 names in all: 'metaObject',
   'isHoveringGrid', 'handleEventPoint'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQuickTableViewHoverHandler that Python can read are
+  attributes, 2 in all: 'm_row', 'm_column'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,12 +113,39 @@ class QQuickTableViewHoverHandler(QQuickHoverHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTableViewHoverHandler, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_row = Field()
+  m_column = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_row.GET
+  def _getM_row(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTableViewHoverHandler::m_row'.
+    """
+    #  reads the data member int QQuickTableViewHoverHandler::m_row
+    return self.uglySide.call(
+        'ritual_get_27QQuickTableViewHoverHandler5m_row',
+    )
+
+  @m_column.GET
+  def _getM_column(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTableViewHoverHandler::m_column'.
+    """
+    #  reads the data member int QQuickTableViewHoverHandler::m_column
+    return self.uglySide.call(
+        'ritual_get_27QQuickTableViewHoverHandler8m_column',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -153,6 +184,32 @@ class QQuickTableViewHoverHandler(QQuickHoverHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_row.SET
+  def _setM_row(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTableViewHoverHandler::m_row'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_row', value, int)
+    #  writes the data member int QQuickTableViewHoverHandler::m_row
+    self.uglySide.call(
+        'ritual_set_27QQuickTableViewHoverHandler5m_row', value,
+    )
+
+  @m_column.SET
+  def _setM_column(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTableViewHoverHandler::m_column'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_column', value, int)
+    #  writes the data member int QQuickTableViewHoverHandler::m_column
+    self.uglySide.call(
+        'ritual_set_27QQuickTableViewHoverHandler8m_column', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

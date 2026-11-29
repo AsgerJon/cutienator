@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -55,7 +56,7 @@ class QQmlHandlingSignalProfiler(QQmlProfilerHelper):
   -----------
 
   No function of Qt's QQmlHandlingSignalProfiler yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,6 +120,18 @@ class QQmlHandlingSignalProfiler(QQmlProfilerHelper):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlHandlingSignalProfiler:
+    """
+    Gives a new QQmlHandlingSignalProfiler made by Qt's copy constructor: a
+    C++ QQmlHandlingSignalProfiler of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQmlHandlingSignalProfiler(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlHandlingSignalProfiler:
+    """As '__copy__': C++ copies a QQmlHandlingSignalProfiler whole."""
+    return QQmlHandlingSignalProfiler(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,6 +171,29 @@ class QQmlHandlingSignalProfiler(QQmlProfilerHelper):
         'ritual_ZN26QQmlHandlingSignalProfilerC1EP12QQmlProfilerP25QQmlBoun'
         'dSignalExpression',
         self._addressOf(profiler), self._addressOf(expression),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlHandlingSignalProfiler) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlHandlingSignalProfiler::QQmlHandlingSignalProfiler(const
+    QQmlHandlingSignalProfiler &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlhandlingsignalprofiler.html
+
+    Parameters
+    ----------
+
+    other : QQmlHandlingSignalProfiler
+      Passed on as a value: Qt reads the C++ QQmlHandlingSignalProfiler,
+      which stays Python's own.
+    """
+    #  QQmlHandlingSignalProfiler::QQmlHandlingSignalProfiler(const
+    #      QQmlHandlingSignalProfiler &other)
+    self._noteCreation(QQmlHandlingSignalProfiler, lambda: Rituals.call(
+        'ritual_ZN26QQmlHandlingSignalProfilerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

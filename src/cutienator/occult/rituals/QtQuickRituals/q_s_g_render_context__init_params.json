@@ -5,6 +5,8 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QSGRenderContext10InitParamsD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSGRenderContext10InitParamsD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSGRenderContext10InitParamsC1Ev": ["address"],
+    "ritual_ZN16QSGRenderContext10InitParamsC1ERKS0_": ["address", "address"]
   }
 }

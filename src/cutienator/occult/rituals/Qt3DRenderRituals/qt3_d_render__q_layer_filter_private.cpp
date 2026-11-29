@@ -106,3 +106,43 @@ bool ritual_take_Qt3DRender_QLayerFilterPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QLayerFilterPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QLayer *>
+//      Qt3DRender::QLayerFilterPrivate::m_layers
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QLayer *> *ritual_get_10Qt3DRender19QLayerFilterPrivate8m_layers(
+    Qt3DRender::QLayerFilterPrivate *self) {
+  return &self->m_layers;
+}
+
+//  writes the data member QList<QLayer *>
+//      Qt3DRender::QLayerFilterPrivate::m_layers
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender19QLayerFilterPrivate8m_layers(
+    Qt3DRender::QLayerFilterPrivate *self,
+    const QList<Qt3DRender::QLayer *> *value) {
+  self->m_layers = *value;
+}
+
+//  reads the data member QLayerFilter::FilterMode
+//      Qt3DRender::QLayerFilterPrivate::m_filterMode
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QLayerFilter::FilterMode ritual_get_10Qt3DRender19QLayerFilterPrivate12m_filterMode(
+    Qt3DRender::QLayerFilterPrivate *self) {
+  return self->m_filterMode;
+}
+
+//  writes the data member QLayerFilter::FilterMode
+//      Qt3DRender::QLayerFilterPrivate::m_filterMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender19QLayerFilterPrivate12m_filterMode(
+    Qt3DRender::QLayerFilterPrivate *self,
+    Qt3DRender::QLayerFilter::FilterMode value) {
+  self->m_filterMode = value;
+}

@@ -43,6 +43,16 @@
     ],
     "ritual_ZN33QQmlPersistentModelIndexValueTypeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QQmlPersistentModelIndexValueTypeC1Ev": ["address"],
+    "ritual_ZN33QQmlPersistentModelIndexValueTypeC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_33QQmlPersistentModelIndexValueType1v": [
+      "address", "address"
+    ],
+    "ritual_set_33QQmlPersistentModelIndexValueType1v": [
+      "nothing", "address", "address"
     ]
   }
 }

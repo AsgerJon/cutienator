@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -80,7 +83,10 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
   'releaseTexture', 'registerMesh', 'releaseMesh', 'srb', 'releaseCachedSrb',
   'pipeline', 'computePipeline', 'drawCallData', 'releaseDrawCallData',
   'cleanupDrawCallData', 'instanceBufferData', 'releaseInstanceBuffer',
-  'particleData'. It can be made from Python, in 1 way; see '__init__'.
+  'particleData'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QSSGRhiContextPrivate that Python can read are
+  attributes, 8 in all: 'q_ptr', 'm_rhi', 'm_mainRpDesc', 'm_cb', 'm_rt',
+  'm_mainSamples', 'm_mainViewCount', 'm_stats'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -185,6 +191,19 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRhiContextPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_rhi = Field()
+  m_mainRpDesc = Field()
+  m_cb = Field()
+  m_rt = Field()
+  m_mainSamples = Field()
+  m_mainViewCount = Field()
+  m_stats = Field()
 
   #  Virtual Variables
 
@@ -192,9 +211,216 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QSSGRhiContext]:
+    """
+    Reads Qt's data member 'QSSGRhiContext * QSSGRhiContextPrivate::q_ptr'.
+    """
+    #  reads the data member QSSGRhiContext * QSSGRhiContextPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_21QSSGRhiContextPrivate5q_ptr')
+    from . import QSSGRhiContext
+    return QSSGRhiContext._cuteAt(address)
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QSSGRhiContextPrivate::m_rhi'.
+    """
+    #  reads the data member QRhi * QSSGRhiContextPrivate::m_rhi
+    address = self.uglySide.call('ritual_get_21QSSGRhiContextPrivate5m_rhi')
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_mainRpDesc.GET
+  def _getM_mainRpDesc(self) -> Optional[QRhiRenderPassDescriptor]:
+    """
+    Reads Qt's data member 'QRhiRenderPassDescriptor *
+    QSSGRhiContextPrivate::m_mainRpDesc'.
+    """
+    #  reads the data member QRhiRenderPassDescriptor *
+    #      QSSGRhiContextPrivate::m_mainRpDesc
+    address = self.uglySide.call(
+        'ritual_get_21QSSGRhiContextPrivate12m_mainRpDesc',
+    )
+    from ..QtGui import QRhiRenderPassDescriptor
+    return QRhiRenderPassDescriptor._cuteAt(address)
+
+  @m_cb.GET
+  def _getM_cb(self) -> Optional[QRhiCommandBuffer]:
+    """
+    Reads Qt's data member 'QRhiCommandBuffer * QSSGRhiContextPrivate::m_cb'.
+    """
+    #  reads the data member QRhiCommandBuffer * QSSGRhiContextPrivate::m_cb
+    address = self.uglySide.call('ritual_get_21QSSGRhiContextPrivate4m_cb')
+    from ..QtGui import QRhiCommandBuffer
+    return QRhiCommandBuffer._cuteAt(address)
+
+  @m_rt.GET
+  def _getM_rt(self) -> Optional[QRhiRenderTarget]:
+    """
+    Reads Qt's data member 'QRhiRenderTarget * QSSGRhiContextPrivate::m_rt'.
+    """
+    #  reads the data member QRhiRenderTarget * QSSGRhiContextPrivate::m_rt
+    address = self.uglySide.call('ritual_get_21QSSGRhiContextPrivate4m_rt')
+    from ..QtGui import QRhiRenderTarget
+    return QRhiRenderTarget._cuteAt(address)
+
+  @m_mainSamples.GET
+  def _getM_mainSamples(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRhiContextPrivate::m_mainSamples'.
+    """
+    #  reads the data member int QSSGRhiContextPrivate::m_mainSamples
+    return self.uglySide.call(
+        'ritual_get_21QSSGRhiContextPrivate13m_mainSamples',
+    )
+
+  @m_mainViewCount.GET
+  def _getM_mainViewCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRhiContextPrivate::m_mainViewCount'.
+    """
+    #  reads the data member int QSSGRhiContextPrivate::m_mainViewCount
+    return self.uglySide.call(
+        'ritual_get_21QSSGRhiContextPrivate15m_mainViewCount',
+    )
+
+  @m_stats.GET
+  def _getM_stats(self) -> QSSGRhiContextStats:
+    """
+    Reads Qt's data member 'QSSGRhiContextStats
+    QSSGRhiContextPrivate::m_stats' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGRhiContextPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRhiContextStats
+    #      QSSGRhiContextPrivate::m_stats
+    address = self.uglySide.call(
+        'ritual_get_21QSSGRhiContextPrivate7m_stats',
+    )
+    from . import QSSGRhiContextStats
+    return QSSGRhiContextStats._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QSSGRhiContext) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiContext * QSSGRhiContextPrivate::q_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRhiContext
+    if not isinstance(value, (QSSGRhiContext, NoneType)):
+      raise TypeException('q_ptr', value, QSSGRhiContext, NoneType)
+    #  writes the data member QSSGRhiContext * QSSGRhiContextPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QSSGRhiContextPrivate::m_rhi'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QSSGRhiContextPrivate::m_rhi
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate5m_rhi', self._addressOf(value),
+    )
+
+  @m_mainRpDesc.SET
+  def _setM_mainRpDesc(self, value: QRhiRenderPassDescriptor) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderPassDescriptor *
+    QSSGRhiContextPrivate::m_mainRpDesc'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiRenderPassDescriptor
+    if not isinstance(value, (QRhiRenderPassDescriptor, NoneType)):
+      raise TypeException(
+          'm_mainRpDesc', value, QRhiRenderPassDescriptor, NoneType)
+    #  writes the data member QRhiRenderPassDescriptor *
+    #      QSSGRhiContextPrivate::m_mainRpDesc
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate12m_mainRpDesc',
+        self._addressOf(value),
+    )
+
+  @m_cb.SET
+  def _setM_cb(self, value: QRhiCommandBuffer) -> None:
+    """
+    Writes Qt's data member 'QRhiCommandBuffer *
+    QSSGRhiContextPrivate::m_cb'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiCommandBuffer
+    if not isinstance(value, (QRhiCommandBuffer, NoneType)):
+      raise TypeException('m_cb', value, QRhiCommandBuffer, NoneType)
+    #  writes the data member QRhiCommandBuffer * QSSGRhiContextPrivate::m_cb
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate4m_cb', self._addressOf(value),
+    )
+
+  @m_rt.SET
+  def _setM_rt(self, value: QRhiRenderTarget) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderTarget * QSSGRhiContextPrivate::m_rt'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiRenderTarget
+    if not isinstance(value, (QRhiRenderTarget, NoneType)):
+      raise TypeException('m_rt', value, QRhiRenderTarget, NoneType)
+    #  writes the data member QRhiRenderTarget * QSSGRhiContextPrivate::m_rt
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate4m_rt', self._addressOf(value),
+    )
+
+  @m_mainSamples.SET
+  def _setM_mainSamples(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRhiContextPrivate::m_mainSamples'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mainSamples', value, int)
+    #  writes the data member int QSSGRhiContextPrivate::m_mainSamples
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate13m_mainSamples', value,
+    )
+
+  @m_mainViewCount.SET
+  def _setM_mainViewCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRhiContextPrivate::m_mainViewCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mainViewCount', value, int)
+    #  writes the data member int QSSGRhiContextPrivate::m_mainViewCount
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate15m_mainViewCount', value,
+    )
+
+  @m_stats.SET
+  def _setM_stats(self, value: QSSGRhiContextStats) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiContextStats
+    QSSGRhiContextPrivate::m_stats'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRhiContextStats
+    if not isinstance(value, QSSGRhiContextStats):
+      raise TypeException('m_stats', value, QSSGRhiContextStats)
+    #  writes the data member QSSGRhiContextStats
+    #      QSSGRhiContextPrivate::m_stats
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate7m_stats', self._valueOf(value),
+    )
 
   @overload(QRhiRenderPassDescriptor)
   @overload(NoneType)
@@ -322,6 +548,18 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRhiContextPrivate:
+    """
+    Gives a new QSSGRhiContextPrivate made by Qt's copy constructor: a C++
+    QSSGRhiContextPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSSGRhiContextPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRhiContextPrivate:
+    """As '__copy__': C++ copies a QSSGRhiContextPrivate whole."""
+    return QSSGRhiContextPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,6 +591,29 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRhiContextPrivate, lambda: Rituals.call(
         'ritual_ZN21QSSGRhiContextPrivateC1ER14QSSGRhiContextP4QRhi',
         self._addressOf(rhiCtx), self._addressOf(rhi_),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRhiContextPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRhiContextPrivate::QSSGRhiContextPrivate(const QSSGRhiContextPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhicontextprivate.html#QSSGRhiContextPrivate
+
+    Parameters
+    ----------
+
+    other : QSSGRhiContextPrivate
+      Passed on as a value: Qt reads the C++ QSSGRhiContextPrivate, which
+      stays Python's own.
+    """
+    #  QSSGRhiContextPrivate::QSSGRhiContextPrivate(const
+    #      QSSGRhiContextPrivate &other)
+    self._noteCreation(QSSGRhiContextPrivate, lambda: Rituals.call(
+        'ritual_ZN21QSSGRhiContextPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

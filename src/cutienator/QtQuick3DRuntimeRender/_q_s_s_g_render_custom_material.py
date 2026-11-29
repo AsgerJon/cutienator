@@ -14,16 +14,27 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList, QMetaObject
+from ..QtGui import QRhiGraphicsPipeline
 from ..QtQuick3DUtils import QSSGRenderShaderValue
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QByteArray, QVariant
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
@@ -41,13 +52,25 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
   Every function of Qt's QSSGRenderCustomMaterial that has a ritual and that
   Python can call so far, 4 names in all: 'markDirty', 'clearDirty',
   'setAlwaysDirty', 'isDirty'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QSSGRenderCustomMaterial that Python
+  can read are attributes, 18 in all: 'm_customShaderPresence',
+  'm_textureProperties', 'm_properties', 'm_iblProbe', 'm_emissiveMap',
+  'm_renderFlags', 'm_srcBlend', 'm_dstBlend', 'm_srcAlphaBlend',
+  'm_dstAlphaBlend', 'm_lineWidth', 'm_nextSibling', 'm_shadingMode',
+  'm_flags', 'incompleteBuildTimeObject', 'm_usesSharedVariables', 'adapter',
+  'debugObjectName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderCustomMaterial::~QSSGRenderCustomMaterial()': the
     destructor: Python never removes a C++ QSSGRenderCustomMaterial.
+  - Qt's 'reads the data member QSSGCullFaceMode
+    QSSGRenderCustomMaterial::m_cullMode': gives the enum 'QSSGCullFaceMode',
+    whose class cannot be named here.
+  - Qt's 'reads the data member QSSGDepthDrawMode
+    QSSGRenderCustomMaterial::m_depthDrawMode': gives the enum
+    'QSSGDepthDrawMode', whose class cannot be named here.
 
   What to expect
   --------------
@@ -148,7 +171,10 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     -----------
 
     No function of Qt's QSSGRenderCustomMaterial::Property yet. It can be
-    made from Python, in 2 ways; see '__init__'.
+    made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QSSGRenderCustomMaterial::Property that Python can read are attributes, 4
+    in all: 'name', 'value', 'shaderDataType', 'pid'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -201,6 +227,16 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGRenderCustomMaterial::Property, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    value = Field()
+    shaderDataType = Field()
+    pid = Field()
 
     #  Virtual Variables
 
@@ -208,9 +244,129 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSSGRenderCustomMaterial::Property::name' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSSGRenderCustomMaterial::Property. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      QSSGRenderCustomMaterial::Property::name
+      address = self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial8Property4name',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @value.GET
+    def _getValue(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant
+      QSSGRenderCustomMaterial::Property::value' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSSGRenderCustomMaterial::Property. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QVariant
+      #      QSSGRenderCustomMaterial::Property::value
+      address = self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial8Property5value',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
+    @shaderDataType.GET
+    def _getShaderDataType(self) -> QSSGRenderShaderValue.Type:
+      """
+      Reads Qt's data member 'QSSGRenderShaderValue::Type
+      QSSGRenderCustomMaterial::Property::shaderDataType'.
+      """
+      #  reads the data member QSSGRenderShaderValue::Type
+      #      QSSGRenderCustomMaterial::Property::shaderDataType
+      return QSSGRenderShaderValue.Type(self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial8Property14shaderDataType',
+      ))
+
+    @pid.GET
+    def _getPid(self) -> int:
+      """
+      Reads Qt's data member 'int QSSGRenderCustomMaterial::Property::pid'.
+      """
+      #  reads the data member int QSSGRenderCustomMaterial::Property::pid
+      return self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial8Property3pid',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGRenderCustomMaterial::Property::name'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('name', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSSGRenderCustomMaterial::Property::name
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial8Property4name',
+          self._valueOf(value),
+      )
+
+    @value.SET
+    def _setValue(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant
+      QSSGRenderCustomMaterial::Property::value'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('value', value, QVariant)
+      #  writes the data member QVariant
+      #      QSSGRenderCustomMaterial::Property::value
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial8Property5value',
+          self._valueOf(value),
+      )
+
+    @shaderDataType.SET
+    def _setShaderDataType(self, value: QSSGRenderShaderValue.Type) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderShaderValue::Type
+      QSSGRenderCustomMaterial::Property::shaderDataType'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderShaderValue.Type):
+        raise TypeException(
+            'shaderDataType', value, QSSGRenderShaderValue.Type)
+      #  writes the data member QSSGRenderShaderValue::Type
+      #      QSSGRenderCustomMaterial::Property::shaderDataType
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial8Property14shaderDataType',
+          value.value,
+      )
+
+    @pid.SET
+    def _setPid(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QSSGRenderCustomMaterial::Property::pid'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('pid', value, int)
+      #  writes the data member int QSSGRenderCustomMaterial::Property::pid
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial8Property3pid', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,6 +375,18 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Property:
+      """
+      Gives a new QSSGRenderCustomMaterial::Property made by Qt's copy
+      constructor: a C++ QSSGRenderCustomMaterial::Property of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSSGRenderCustomMaterial.Property(self)
+
+    def __deepcopy__(self, memo: dict) -> Property:
+      """As '__copy__': C++ copies a QSSGRenderCustomMaterial::Property whole."""
+      return QSSGRenderCustomMaterial.Property(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,6 +454,32 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
               shaderDataType.value, pid,
           ))
 
+    @overload(THIS)
+    def __init__(self, other: QSSGRenderCustomMaterial.Property) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRenderCustomMaterial::Property::Property(const
+      QSSGRenderCustomMaterial::Property &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrendercustommaterial-property.html#Property
+
+      Parameters
+      ----------
+
+      other : QSSGRenderCustomMaterial.Property
+        Passed on as a value: Qt reads the C++
+        QSSGRenderCustomMaterial::Property, which stays Python's own.
+      """
+      #  QSSGRenderCustomMaterial::Property::Property(const
+      #      QSSGRenderCustomMaterial::Property &other)
+      self._noteCreation(
+          QSSGRenderCustomMaterial.Property, lambda: Rituals.call(
+              'ritual_ZN24QSSGRenderCustomMaterial8PropertyC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,9 +514,14 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     What exists
     -----------
 
-    No function of Qt's QSSGRenderCustomMaterial::TextureProperty yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QSSGRenderCustomMaterial::TextureProperty yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGRenderCustomMaterial::TextureProperty that Python can read are
+    attributes, 11 in all: 'texInput', 'texImage', 'name', 'shaderDataType',
+    'lastConnectedTexture', 'minFilterChangedConn', 'magFilterChangedConn',
+    'mipFilterChangedConn', 'horizontalTilingChangedConn',
+    'verticalTilingChangedConn', 'depthTilingChangedConn'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -331,6 +530,24 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
       the destructor: Python removes its C++
       QSSGRenderCustomMaterial::TextureProperty by it, and has no other use
       for it.
+    - Qt's 'reads the data member QSSGRenderTextureFilterOp
+      QSSGRenderCustomMaterial::TextureProperty::minFilterType': gives the
+      enum 'QSSGRenderTextureFilterOp', whose class cannot be named here.
+    - Qt's 'reads the data member QSSGRenderTextureFilterOp
+      QSSGRenderCustomMaterial::TextureProperty::magFilterType': gives the
+      enum 'QSSGRenderTextureFilterOp', whose class cannot be named here.
+    - Qt's 'reads the data member QSSGRenderTextureFilterOp
+      QSSGRenderCustomMaterial::TextureProperty::mipFilterType': gives the
+      enum 'QSSGRenderTextureFilterOp', whose class cannot be named here.
+    - Qt's 'reads the data member QSSGRenderTextureCoordOp
+      QSSGRenderCustomMaterial::TextureProperty::horizontalClampType': gives
+      the enum 'QSSGRenderTextureCoordOp', whose class cannot be named here.
+    - Qt's 'reads the data member QSSGRenderTextureCoordOp
+      QSSGRenderCustomMaterial::TextureProperty::verticalClampType': gives
+      the enum 'QSSGRenderTextureCoordOp', whose class cannot be named here.
+    - Qt's 'reads the data member QSSGRenderTextureCoordOp
+      QSSGRenderCustomMaterial::TextureProperty::zClampType': gives the enum
+      'QSSGRenderTextureCoordOp', whose class cannot be named here.
 
     What to expect
     --------------
@@ -371,6 +588,23 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGRenderCustomMaterial::TextureProperty,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    texInput = Field()
+    texImage = Field()
+    name = Field()
+    shaderDataType = Field()
+    lastConnectedTexture = Field()
+    minFilterChangedConn = Field()
+    magFilterChangedConn = Field()
+    mipFilterChangedConn = Field()
+    horizontalTilingChangedConn = Field()
+    verticalTilingChangedConn = Field()
+    depthTilingChangedConn = Field()
 
     #  Virtual Variables
 
@@ -378,9 +612,405 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @texInput.GET
+    def _getTexInput(self) -> Optional[QQuick3DShaderUtilsTextureInput]:
+      """
+      Reads Qt's data member 'QQuick3DShaderUtilsTextureInput *
+      QSSGRenderCustomMaterial::TextureProperty::texInput'.
+      """
+      #  reads the data member QQuick3DShaderUtilsTextureInput *
+      #      QSSGRenderCustomMaterial::TextureProperty::texInput
+      address = self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty8texInput',
+      )
+      from ..QtQuick3D import QQuick3DShaderUtilsTextureInput
+      return QQuick3DShaderUtilsTextureInput._cuteAt(address)
+
+    @texImage.GET
+    def _getTexImage(self) -> Optional[QSSGRenderImage]:
+      """
+      Reads Qt's data member 'QSSGRenderImage *
+      QSSGRenderCustomMaterial::TextureProperty::texImage'.
+      """
+      #  reads the data member QSSGRenderImage *
+      #      QSSGRenderCustomMaterial::TextureProperty::texImage
+      address = self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty8texImage',
+      )
+      from . import QSSGRenderImage
+      return QSSGRenderImage._cuteAt(address)
+
+    @name.GET
+    def _getName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSSGRenderCustomMaterial::TextureProperty::name' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSSGRenderCustomMaterial::TextureProperty. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSSGRenderCustomMaterial::TextureProperty::name
+      address = self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty4name',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @shaderDataType.GET
+    def _getShaderDataType(self) -> QSSGRenderShaderValue.Type:
+      """
+      Reads Qt's data member 'QSSGRenderShaderValue::Type
+      QSSGRenderCustomMaterial::TextureProperty::shaderDataType'.
+      """
+      #  reads the data member QSSGRenderShaderValue::Type
+      #      QSSGRenderCustomMaterial::TextureProperty::shaderDataType
+      return QSSGRenderShaderValue.Type(self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty14shaderDa'
+          'taType',
+      ))
+
+    @lastConnectedTexture.GET
+    def _getLastConnectedTexture(self) -> Optional[QQuick3DTexture]:
+      """
+      Reads Qt's data member 'QQuick3DTexture *
+      QSSGRenderCustomMaterial::TextureProperty::lastConnectedTexture'.
+      """
+      #  reads the data member QQuick3DTexture *
+      #      QSSGRenderCustomMaterial::TextureProperty::lastConnectedTexture
+      address = self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty20lastConn'
+          'ectedTexture',
+      )
+      from ..QtQuick3D import QQuick3DTexture
+      return QQuick3DTexture._cuteAt(address)
+
+    @minFilterChangedConn.GET
+    def _getMinFilterChangedConn(self) -> QMetaObject.Connection:
+      """
+      Reads Qt's data member 'QMetaObject::Connection
+      QSSGRenderCustomMaterial::TextureProperty::minFilterChangedConn' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGRenderCustomMaterial::TextureProperty. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QMetaObject::Connection
+      #      QSSGRenderCustomMaterial::TextureProperty::minFilterChangedConn
+      address = self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty20minFilte'
+          'rChangedConn',
+      )
+      return QMetaObject.Connection._cuteInside(address, self)
+
+    @magFilterChangedConn.GET
+    def _getMagFilterChangedConn(self) -> QMetaObject.Connection:
+      """
+      Reads Qt's data member 'QMetaObject::Connection
+      QSSGRenderCustomMaterial::TextureProperty::magFilterChangedConn' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGRenderCustomMaterial::TextureProperty. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QMetaObject::Connection
+      #      QSSGRenderCustomMaterial::TextureProperty::magFilterChangedConn
+      address = self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty20magFilte'
+          'rChangedConn',
+      )
+      return QMetaObject.Connection._cuteInside(address, self)
+
+    @mipFilterChangedConn.GET
+    def _getMipFilterChangedConn(self) -> QMetaObject.Connection:
+      """
+      Reads Qt's data member 'QMetaObject::Connection
+      QSSGRenderCustomMaterial::TextureProperty::mipFilterChangedConn' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGRenderCustomMaterial::TextureProperty. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QMetaObject::Connection
+      #      QSSGRenderCustomMaterial::TextureProperty::mipFilterChangedConn
+      address = self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty20mipFilte'
+          'rChangedConn',
+      )
+      return QMetaObject.Connection._cuteInside(address, self)
+
+    @horizontalTilingChangedConn.GET
+    def _getHorizontalTilingChangedConn(self) -> QMetaObject.Connection:
+      """
+      Reads Qt's data member 'QMetaObject::Connection
+      QSSGRenderCustomMaterial::TextureProperty::horizontalTilingChangedConn'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGRenderCustomMaterial::TextureProperty. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QMetaObject::Connection
+      #      QSSGRenderCustomMaterial::TextureProperty::
+      #      horizontalTilingChangedConn
+      address = self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty27horizont'
+          'alTilingChangedConn',
+      )
+      return QMetaObject.Connection._cuteInside(address, self)
+
+    @verticalTilingChangedConn.GET
+    def _getVerticalTilingChangedConn(self) -> QMetaObject.Connection:
+      """
+      Reads Qt's data member 'QMetaObject::Connection
+      QSSGRenderCustomMaterial::TextureProperty::verticalTilingChangedConn'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGRenderCustomMaterial::TextureProperty. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QMetaObject::Connection
+      #      QSSGRenderCustomMaterial::TextureProperty::
+      #      verticalTilingChangedConn
+      address = self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty25vertical'
+          'TilingChangedConn',
+      )
+      return QMetaObject.Connection._cuteInside(address, self)
+
+    @depthTilingChangedConn.GET
+    def _getDepthTilingChangedConn(self) -> QMetaObject.Connection:
+      """
+      Reads Qt's data member 'QMetaObject::Connection
+      QSSGRenderCustomMaterial::TextureProperty::depthTilingChangedConn' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGRenderCustomMaterial::TextureProperty. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QMetaObject::Connection
+      #      QSSGRenderCustomMaterial::TextureProperty::
+      #      depthTilingChangedConn
+      address = self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty22depthTil'
+          'ingChangedConn',
+      )
+      return QMetaObject.Connection._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @texInput.SET
+    def _setTexInput(self, value: QQuick3DShaderUtilsTextureInput) -> None:
+      """
+      Writes Qt's data member 'QQuick3DShaderUtilsTextureInput *
+      QSSGRenderCustomMaterial::TextureProperty::texInput'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DShaderUtilsTextureInput
+      if not isinstance(value, (QQuick3DShaderUtilsTextureInput, NoneType)):
+        raise TypeException(
+            'texInput', value, QQuick3DShaderUtilsTextureInput, NoneType)
+      #  writes the data member QQuick3DShaderUtilsTextureInput *
+      #      QSSGRenderCustomMaterial::TextureProperty::texInput
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty8texInput',
+          self._addressOf(value),
+      )
+
+    @texImage.SET
+    def _setTexImage(self, value: QSSGRenderImage) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderImage *
+      QSSGRenderCustomMaterial::TextureProperty::texImage'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QSSGRenderImage
+      if not isinstance(value, (QSSGRenderImage, NoneType)):
+        raise TypeException('texImage', value, QSSGRenderImage, NoneType)
+      #  writes the data member QSSGRenderImage *
+      #      QSSGRenderCustomMaterial::TextureProperty::texImage
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty8texImage',
+          self._addressOf(value),
+      )
+
+    @name.SET
+    def _setName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGRenderCustomMaterial::TextureProperty::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('name', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSSGRenderCustomMaterial::TextureProperty::name
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty4name',
+          self._valueOf(value),
+      )
+
+    @shaderDataType.SET
+    def _setShaderDataType(self, value: QSSGRenderShaderValue.Type) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderShaderValue::Type
+      QSSGRenderCustomMaterial::TextureProperty::shaderDataType'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderShaderValue.Type):
+        raise TypeException(
+            'shaderDataType', value, QSSGRenderShaderValue.Type)
+      #  writes the data member QSSGRenderShaderValue::Type
+      #      QSSGRenderCustomMaterial::TextureProperty::shaderDataType
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty14shaderDa'
+          'taType',
+          value.value,
+      )
+
+    @lastConnectedTexture.SET
+    def _setLastConnectedTexture(self, value: QQuick3DTexture) -> None:
+      """
+      Writes Qt's data member 'QQuick3DTexture *
+      QSSGRenderCustomMaterial::TextureProperty::lastConnectedTexture'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3D import QQuick3DTexture
+      if not isinstance(value, (QQuick3DTexture, NoneType)):
+        raise TypeException(
+            'lastConnectedTexture', value, QQuick3DTexture, NoneType)
+      #  writes the data member QQuick3DTexture *
+      #      QSSGRenderCustomMaterial::TextureProperty::lastConnectedTexture
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty20lastConn'
+          'ectedTexture',
+          self._addressOf(value),
+      )
+
+    @minFilterChangedConn.SET
+    def _setMinFilterChangedConn(
+        self,
+        value: QMetaObject.Connection,
+    ) -> None:
+      """
+      Writes Qt's data member 'QMetaObject::Connection
+      QSSGRenderCustomMaterial::TextureProperty::minFilterChangedConn'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QMetaObject.Connection):
+        raise TypeException(
+            'minFilterChangedConn', value, QMetaObject.Connection)
+      #  writes the data member QMetaObject::Connection
+      #      QSSGRenderCustomMaterial::TextureProperty::minFilterChangedConn
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty20minFilte'
+          'rChangedConn',
+          self._valueOf(value),
+      )
+
+    @magFilterChangedConn.SET
+    def _setMagFilterChangedConn(
+        self,
+        value: QMetaObject.Connection,
+    ) -> None:
+      """
+      Writes Qt's data member 'QMetaObject::Connection
+      QSSGRenderCustomMaterial::TextureProperty::magFilterChangedConn'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QMetaObject.Connection):
+        raise TypeException(
+            'magFilterChangedConn', value, QMetaObject.Connection)
+      #  writes the data member QMetaObject::Connection
+      #      QSSGRenderCustomMaterial::TextureProperty::magFilterChangedConn
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty20magFilte'
+          'rChangedConn',
+          self._valueOf(value),
+      )
+
+    @mipFilterChangedConn.SET
+    def _setMipFilterChangedConn(
+        self,
+        value: QMetaObject.Connection,
+    ) -> None:
+      """
+      Writes Qt's data member 'QMetaObject::Connection
+      QSSGRenderCustomMaterial::TextureProperty::mipFilterChangedConn'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QMetaObject.Connection):
+        raise TypeException(
+            'mipFilterChangedConn', value, QMetaObject.Connection)
+      #  writes the data member QMetaObject::Connection
+      #      QSSGRenderCustomMaterial::TextureProperty::mipFilterChangedConn
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty20mipFilte'
+          'rChangedConn',
+          self._valueOf(value),
+      )
+
+    @horizontalTilingChangedConn.SET
+    def _setHorizontalTilingChangedConn(
+        self,
+        value: QMetaObject.Connection,
+    ) -> None:
+      """
+      Writes Qt's data member 'QMetaObject::Connection
+      QSSGRenderCustomMaterial::TextureProperty::horizontalTilingChangedConn'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QMetaObject.Connection):
+        raise TypeException(
+            'horizontalTilingChangedConn', value, QMetaObject.Connection)
+      #  writes the data member QMetaObject::Connection
+      #      QSSGRenderCustomMaterial::TextureProperty::
+      #      horizontalTilingChangedConn
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty27horizont'
+          'alTilingChangedConn',
+          self._valueOf(value),
+      )
+
+    @verticalTilingChangedConn.SET
+    def _setVerticalTilingChangedConn(
+        self,
+        value: QMetaObject.Connection,
+    ) -> None:
+      """
+      Writes Qt's data member 'QMetaObject::Connection
+      QSSGRenderCustomMaterial::TextureProperty::verticalTilingChangedConn'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QMetaObject.Connection):
+        raise TypeException(
+            'verticalTilingChangedConn', value, QMetaObject.Connection)
+      #  writes the data member QMetaObject::Connection
+      #      QSSGRenderCustomMaterial::TextureProperty::
+      #      verticalTilingChangedConn
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty25vertical'
+          'TilingChangedConn',
+          self._valueOf(value),
+      )
+
+    @depthTilingChangedConn.SET
+    def _setDepthTilingChangedConn(
+        self,
+        value: QMetaObject.Connection,
+    ) -> None:
+      """
+      Writes Qt's data member 'QMetaObject::Connection
+      QSSGRenderCustomMaterial::TextureProperty::depthTilingChangedConn'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QMetaObject.Connection):
+        raise TypeException(
+            'depthTilingChangedConn', value, QMetaObject.Connection)
+      #  writes the data member QMetaObject::Connection
+      #      QSSGRenderCustomMaterial::TextureProperty::
+      #      depthTilingChangedConn
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty22depthTil'
+          'ingChangedConn',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,9 +1020,66 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TextureProperty:
+      """
+      Gives a new QSSGRenderCustomMaterial::TextureProperty made by Qt's copy
+      constructor: a C++ QSSGRenderCustomMaterial::TextureProperty of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QSSGRenderCustomMaterial.TextureProperty(self)
+
+    def __deepcopy__(self, memo: dict) -> TextureProperty:
+      """As '__copy__': C++ copies a QSSGRenderCustomMaterial::TextureProperty whole."""
+      return QSSGRenderCustomMaterial.TextureProperty(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRenderCustomMaterial::TextureProperty::TextureProperty()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrendercustommaterial-textureproperty.html
+      """
+      #  QSSGRenderCustomMaterial::TextureProperty::TextureProperty()
+      self._noteCreation(
+          QSSGRenderCustomMaterial.TextureProperty, lambda: Rituals.call(
+              'ritual_ZN24QSSGRenderCustomMaterial15TexturePropertyC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSSGRenderCustomMaterial.TextureProperty,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRenderCustomMaterial::TextureProperty::TextureProperty(const
+      QSSGRenderCustomMaterial::TextureProperty &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrendercustommaterial-textureproperty.html
+
+      Parameters
+      ----------
+
+      other : QSSGRenderCustomMaterial.TextureProperty
+        Passed on as a value: Qt reads the C++
+        QSSGRenderCustomMaterial::TextureProperty, which stays Python's own.
+      """
+      #  QSSGRenderCustomMaterial::TextureProperty::TextureProperty(const
+      #      QSSGRenderCustomMaterial::TextureProperty &other)
+      self._noteCreation(
+          QSSGRenderCustomMaterial.TextureProperty, lambda: Rituals.call(
+              'ritual_ZN24QSSGRenderCustomMaterial15TexturePropertyC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -431,12 +1118,261 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderCustomMaterial, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_customShaderPresence = Field()
+  m_textureProperties = Field()
+  m_properties = Field()
+  m_iblProbe = Field()
+  m_emissiveMap = Field()
+  m_renderFlags = Field()
+  m_srcBlend = Field()
+  m_dstBlend = Field()
+  m_srcAlphaBlend = Field()
+  m_dstAlphaBlend = Field()
+  m_lineWidth = Field()
+  m_nextSibling = Field()
+  m_shadingMode = Field()
+  m_flags = Field()
+  incompleteBuildTimeObject = Field()
+  m_usesSharedVariables = Field()
+  adapter = Field()
+  debugObjectName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_customShaderPresence.GET
+  def _getM_customShaderPresence(self) -> CustomShaderPresence:
+    """
+    Reads Qt's data member 'QSSGRenderCustomMaterial::CustomShaderPresence
+    QSSGRenderCustomMaterial::m_customShaderPresence'.
+    """
+    #  reads the data member CustomShaderPresence
+    #      QSSGRenderCustomMaterial::m_customShaderPresence
+    return QSSGRenderCustomMaterial.CustomShaderPresence(self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial22m_customShaderPresence',
+    ))
+
+  @m_textureProperties.GET
+  def _getM_textureProperties(self) -> QList[TextureProperty]:
+    """
+    Reads Qt's data member 'QSSGRenderCustomMaterial::TexturePropertyList
+    QSSGRenderCustomMaterial::m_textureProperties' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGRenderCustomMaterial. It keeps this object alive while it is held.
+    """
+    #  reads the data member TexturePropertyList
+    #      QSSGRenderCustomMaterial::m_textureProperties
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial19m_textureProperties',
+    )
+    return QList[QSSGRenderCustomMaterial.TextureProperty]._cuteInside(address, self)
+
+  @m_properties.GET
+  def _getM_properties(self) -> QList[Property]:
+    """
+    Reads Qt's data member 'QSSGRenderCustomMaterial::PropertyList
+    QSSGRenderCustomMaterial::m_properties' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGRenderCustomMaterial. It keeps this object alive while it is held.
+    """
+    #  reads the data member PropertyList
+    #      QSSGRenderCustomMaterial::m_properties
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial12m_properties',
+    )
+    return QList[QSSGRenderCustomMaterial.Property]._cuteInside(address, self)
+
+  @m_iblProbe.GET
+  def _getM_iblProbe(self) -> Optional[QSSGRenderImage]:
+    """
+    Reads Qt's data member 'QSSGRenderImage *
+    QSSGRenderCustomMaterial::m_iblProbe'.
+    """
+    #  reads the data member QSSGRenderImage *
+    #      QSSGRenderCustomMaterial::m_iblProbe
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial10m_iblProbe',
+    )
+    from . import QSSGRenderImage
+    return QSSGRenderImage._cuteAt(address)
+
+  @m_emissiveMap.GET
+  def _getM_emissiveMap(self) -> Optional[QSSGRenderImage]:
+    """
+    Reads Qt's data member 'QSSGRenderImage *
+    QSSGRenderCustomMaterial::m_emissiveMap'.
+    """
+    #  reads the data member QSSGRenderImage *
+    #      QSSGRenderCustomMaterial::m_emissiveMap
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial13m_emissiveMap',
+    )
+    from . import QSSGRenderImage
+    return QSSGRenderImage._cuteAt(address)
+
+  @m_renderFlags.GET
+  def _getM_renderFlags(self) -> RenderFlags:
+    """
+    Reads Qt's data member 'QSSGRenderCustomMaterial::RenderFlags
+    QSSGRenderCustomMaterial::m_renderFlags'.
+    """
+    #  reads the data member RenderFlags
+    #      QSSGRenderCustomMaterial::m_renderFlags
+    return QSSGRenderCustomMaterial.RenderFlags(self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial13m_renderFlags',
+    ))
+
+  @m_srcBlend.GET
+  def _getM_srcBlend(self) -> QRhiGraphicsPipeline.BlendFactor:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::BlendFactor
+    QSSGRenderCustomMaterial::m_srcBlend'.
+    """
+    #  reads the data member QRhiGraphicsPipeline::BlendFactor
+    #      QSSGRenderCustomMaterial::m_srcBlend
+    return QRhiGraphicsPipeline.BlendFactor(self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial10m_srcBlend',
+    ))
+
+  @m_dstBlend.GET
+  def _getM_dstBlend(self) -> QRhiGraphicsPipeline.BlendFactor:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::BlendFactor
+    QSSGRenderCustomMaterial::m_dstBlend'.
+    """
+    #  reads the data member QRhiGraphicsPipeline::BlendFactor
+    #      QSSGRenderCustomMaterial::m_dstBlend
+    return QRhiGraphicsPipeline.BlendFactor(self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial10m_dstBlend',
+    ))
+
+  @m_srcAlphaBlend.GET
+  def _getM_srcAlphaBlend(self) -> QRhiGraphicsPipeline.BlendFactor:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::BlendFactor
+    QSSGRenderCustomMaterial::m_srcAlphaBlend'.
+    """
+    #  reads the data member QRhiGraphicsPipeline::BlendFactor
+    #      QSSGRenderCustomMaterial::m_srcAlphaBlend
+    return QRhiGraphicsPipeline.BlendFactor(self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial15m_srcAlphaBlend',
+    ))
+
+  @m_dstAlphaBlend.GET
+  def _getM_dstAlphaBlend(self) -> QRhiGraphicsPipeline.BlendFactor:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::BlendFactor
+    QSSGRenderCustomMaterial::m_dstAlphaBlend'.
+    """
+    #  reads the data member QRhiGraphicsPipeline::BlendFactor
+    #      QSSGRenderCustomMaterial::m_dstAlphaBlend
+    return QRhiGraphicsPipeline.BlendFactor(self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial15m_dstAlphaBlend',
+    ))
+
+  @m_lineWidth.GET
+  def _getM_lineWidth(self) -> float:
+    """
+    Reads Qt's data member 'float QSSGRenderCustomMaterial::m_lineWidth'.
+    """
+    #  reads the data member float QSSGRenderCustomMaterial::m_lineWidth
+    return self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial11m_lineWidth',
+    )
+
+  @m_nextSibling.GET
+  def _getM_nextSibling(self) -> Optional[QSSGRenderGraphObject]:
+    """
+    Reads Qt's data member 'QSSGRenderGraphObject *
+    QSSGRenderCustomMaterial::m_nextSibling'.
+    """
+    #  reads the data member QSSGRenderGraphObject *
+    #      QSSGRenderCustomMaterial::m_nextSibling
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial13m_nextSibling',
+    )
+    return QSSGRenderGraphObject._cuteAt(address)
+
+  @m_shadingMode.GET
+  def _getM_shadingMode(self) -> ShadingMode:
+    """
+    Reads Qt's data member 'QSSGRenderCustomMaterial::ShadingMode
+    QSSGRenderCustomMaterial::m_shadingMode'.
+    """
+    #  reads the data member ShadingMode
+    #      QSSGRenderCustomMaterial::m_shadingMode
+    return QSSGRenderCustomMaterial.ShadingMode(self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial13m_shadingMode',
+    ))
+
+  @m_flags.GET
+  def _getM_flags(self) -> int:
+    """
+    Reads Qt's data member 'QSSGRenderCustomMaterial::FlagT
+    QSSGRenderCustomMaterial::m_flags'.
+    """
+    #  reads the data member FlagT QSSGRenderCustomMaterial::m_flags
+    return self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial7m_flags',
+    )
+
+  @incompleteBuildTimeObject.GET
+  def _getIncompleteBuildTimeObject(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGRenderCustomMaterial::incompleteBuildTimeObject'.
+    """
+    #  reads the data member bool
+    #      QSSGRenderCustomMaterial::incompleteBuildTimeObject
+    return self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial25incompleteBuildTimeObject',
+    )
+
+  @m_usesSharedVariables.GET
+  def _getM_usesSharedVariables(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGRenderCustomMaterial::m_usesSharedVariables'.
+    """
+    #  reads the data member bool
+    #      QSSGRenderCustomMaterial::m_usesSharedVariables
+    return self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial21m_usesSharedVariables',
+    )
+
+  @adapter.GET
+  def _getAdapter(self) -> Optional[QSSGShaderMaterialAdapter]:
+    """
+    Reads Qt's data member 'QSSGShaderMaterialAdapter *
+    QSSGRenderCustomMaterial::adapter'.
+    """
+    #  reads the data member QSSGShaderMaterialAdapter *
+    #      QSSGRenderCustomMaterial::adapter
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial7adapter',
+    )
+    from . import QSSGShaderMaterialAdapter
+    return QSSGShaderMaterialAdapter._cuteAt(address)
+
+  @debugObjectName.GET
+  def _getDebugObjectName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QSSGRenderCustomMaterial::debugObjectName'.
+    """
+    #  reads the data member QString
+    #      QSSGRenderCustomMaterial::debugObjectName
+    return self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial15debugObjectName',
+    )
 
   def isDirty(self) -> bool:
     """
@@ -453,6 +1389,308 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_customShaderPresence.SET
+  def _setM_customShaderPresence(self, value: CustomShaderPresence) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderCustomMaterial::CustomShaderPresence
+    QSSGRenderCustomMaterial::m_customShaderPresence'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderCustomMaterial.CustomShaderPresence):
+      raise TypeException(
+          'm_customShaderPresence', value, QSSGRenderCustomMaterial.CustomShaderPresence)
+    #  writes the data member CustomShaderPresence
+    #      QSSGRenderCustomMaterial::m_customShaderPresence
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial22m_customShaderPresence',
+        value.value,
+    )
+
+  @m_textureProperties.SET
+  def _setM_textureProperties(self, value: QList[TextureProperty]) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderCustomMaterial::TexturePropertyList
+    QSSGRenderCustomMaterial::m_textureProperties'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderCustomMaterial.TextureProperty](value)
+    if not isinstance(value, QList[QSSGRenderCustomMaterial.TextureProperty]):
+      raise TypeException(
+          'm_textureProperties', value, QList[QSSGRenderCustomMaterial.TextureProperty])
+    #  writes the data member TexturePropertyList
+    #      QSSGRenderCustomMaterial::m_textureProperties
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial19m_textureProperties',
+        self._valueOf(value),
+    )
+
+  @m_properties.SET
+  def _setM_properties(self, value: QList[Property]) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderCustomMaterial::PropertyList
+    QSSGRenderCustomMaterial::m_properties'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderCustomMaterial.Property](value)
+    if not isinstance(value, QList[QSSGRenderCustomMaterial.Property]):
+      raise TypeException(
+          'm_properties', value, QList[QSSGRenderCustomMaterial.Property])
+    #  writes the data member PropertyList
+    #      QSSGRenderCustomMaterial::m_properties
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial12m_properties',
+        self._valueOf(value),
+    )
+
+  @m_iblProbe.SET
+  def _setM_iblProbe(self, value: QSSGRenderImage) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderImage *
+    QSSGRenderCustomMaterial::m_iblProbe'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSSGRenderImage
+    if not isinstance(value, (QSSGRenderImage, NoneType)):
+      raise TypeException('m_iblProbe', value, QSSGRenderImage, NoneType)
+    #  writes the data member QSSGRenderImage *
+    #      QSSGRenderCustomMaterial::m_iblProbe
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial10m_iblProbe',
+        self._addressOf(value),
+    )
+
+  @m_emissiveMap.SET
+  def _setM_emissiveMap(self, value: QSSGRenderImage) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderImage *
+    QSSGRenderCustomMaterial::m_emissiveMap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderImage
+    if not isinstance(value, (QSSGRenderImage, NoneType)):
+      raise TypeException('m_emissiveMap', value, QSSGRenderImage, NoneType)
+    #  writes the data member QSSGRenderImage *
+    #      QSSGRenderCustomMaterial::m_emissiveMap
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial13m_emissiveMap',
+        self._addressOf(value),
+    )
+
+  @m_renderFlags.SET
+  def _setM_renderFlags(self, value: RenderFlags) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderCustomMaterial::RenderFlags
+    QSSGRenderCustomMaterial::m_renderFlags'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderCustomMaterial.RenderFlags):
+      raise TypeException(
+          'm_renderFlags', value, QSSGRenderCustomMaterial.RenderFlags)
+    #  writes the data member RenderFlags
+    #      QSSGRenderCustomMaterial::m_renderFlags
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial13m_renderFlags', value.value,
+    )
+
+  @m_srcBlend.SET
+  def _setM_srcBlend(self, value: QRhiGraphicsPipeline.BlendFactor) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::BlendFactor
+    QSSGRenderCustomMaterial::m_srcBlend'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.BlendFactor):
+      raise TypeException(
+          'm_srcBlend', value, QRhiGraphicsPipeline.BlendFactor)
+    #  writes the data member QRhiGraphicsPipeline::BlendFactor
+    #      QSSGRenderCustomMaterial::m_srcBlend
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial10m_srcBlend', value.value,
+    )
+
+  @m_dstBlend.SET
+  def _setM_dstBlend(self, value: QRhiGraphicsPipeline.BlendFactor) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::BlendFactor
+    QSSGRenderCustomMaterial::m_dstBlend'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.BlendFactor):
+      raise TypeException(
+          'm_dstBlend', value, QRhiGraphicsPipeline.BlendFactor)
+    #  writes the data member QRhiGraphicsPipeline::BlendFactor
+    #      QSSGRenderCustomMaterial::m_dstBlend
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial10m_dstBlend', value.value,
+    )
+
+  @m_srcAlphaBlend.SET
+  def _setM_srcAlphaBlend(
+      self,
+      value: QRhiGraphicsPipeline.BlendFactor,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::BlendFactor
+    QSSGRenderCustomMaterial::m_srcAlphaBlend'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.BlendFactor):
+      raise TypeException(
+          'm_srcAlphaBlend', value, QRhiGraphicsPipeline.BlendFactor)
+    #  writes the data member QRhiGraphicsPipeline::BlendFactor
+    #      QSSGRenderCustomMaterial::m_srcAlphaBlend
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial15m_srcAlphaBlend',
+        value.value,
+    )
+
+  @m_dstAlphaBlend.SET
+  def _setM_dstAlphaBlend(
+      self,
+      value: QRhiGraphicsPipeline.BlendFactor,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::BlendFactor
+    QSSGRenderCustomMaterial::m_dstAlphaBlend'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.BlendFactor):
+      raise TypeException(
+          'm_dstAlphaBlend', value, QRhiGraphicsPipeline.BlendFactor)
+    #  writes the data member QRhiGraphicsPipeline::BlendFactor
+    #      QSSGRenderCustomMaterial::m_dstAlphaBlend
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial15m_dstAlphaBlend',
+        value.value,
+    )
+
+  @m_lineWidth.SET
+  def _setM_lineWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSSGRenderCustomMaterial::m_lineWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lineWidth', value, int, float)
+    #  writes the data member float QSSGRenderCustomMaterial::m_lineWidth
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial11m_lineWidth', value,
+    )
+
+  @m_nextSibling.SET
+  def _setM_nextSibling(self, value: QSSGRenderGraphObject) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderGraphObject *
+    QSSGRenderCustomMaterial::m_nextSibling'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSSGRenderGraphObject, NoneType)):
+      raise TypeException(
+          'm_nextSibling', value, QSSGRenderGraphObject, NoneType)
+    #  writes the data member QSSGRenderGraphObject *
+    #      QSSGRenderCustomMaterial::m_nextSibling
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial13m_nextSibling',
+        self._addressOf(value),
+    )
+
+  @m_shadingMode.SET
+  def _setM_shadingMode(self, value: ShadingMode) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderCustomMaterial::ShadingMode
+    QSSGRenderCustomMaterial::m_shadingMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderCustomMaterial.ShadingMode):
+      raise TypeException(
+          'm_shadingMode', value, QSSGRenderCustomMaterial.ShadingMode)
+    #  writes the data member ShadingMode
+    #      QSSGRenderCustomMaterial::m_shadingMode
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial13m_shadingMode', value.value,
+    )
+
+  @m_flags.SET
+  def _setM_flags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderCustomMaterial::FlagT
+    QSSGRenderCustomMaterial::m_flags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_flags', value, int)
+    #  writes the data member FlagT QSSGRenderCustomMaterial::m_flags
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial7m_flags', value,
+    )
+
+  @incompleteBuildTimeObject.SET
+  def _setIncompleteBuildTimeObject(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGRenderCustomMaterial::incompleteBuildTimeObject'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('incompleteBuildTimeObject', value, bool)
+    #  writes the data member bool
+    #      QSSGRenderCustomMaterial::incompleteBuildTimeObject
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial25incompleteBuildTimeObject',
+        value,
+    )
+
+  @m_usesSharedVariables.SET
+  def _setM_usesSharedVariables(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGRenderCustomMaterial::m_usesSharedVariables'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_usesSharedVariables', value, bool)
+    #  writes the data member bool
+    #      QSSGRenderCustomMaterial::m_usesSharedVariables
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial21m_usesSharedVariables',
+        value,
+    )
+
+  @adapter.SET
+  def _setAdapter(self, value: QSSGShaderMaterialAdapter) -> None:
+    """
+    Writes Qt's data member 'QSSGShaderMaterialAdapter *
+    QSSGRenderCustomMaterial::adapter'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGShaderMaterialAdapter
+    if not isinstance(value, (QSSGShaderMaterialAdapter, NoneType)):
+      raise TypeException(
+          'adapter', value, QSSGShaderMaterialAdapter, NoneType)
+    #  writes the data member QSSGShaderMaterialAdapter *
+    #      QSSGRenderCustomMaterial::adapter
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial7adapter',
+        self._addressOf(value),
+    )
+
+  @debugObjectName.SET
+  def _setDebugObjectName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QSSGRenderCustomMaterial::debugObjectName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('debugObjectName', value, str)
+    #  writes the data member QString
+    #      QSSGRenderCustomMaterial::debugObjectName
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial15debugObjectName', value,
+    )
 
   @overload(bool)
   def setAlwaysDirty(self, v: bool) -> None:

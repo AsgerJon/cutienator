@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSkeletonLoaderData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +37,10 @@ class QSkeletonLoaderData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DCore::QSkeletonLoaderData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DCore::QSkeletonLoaderData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DCore::QSkeletonLoaderData that Python can read are attributes, 2 in
+  all: 'source', 'createJoints'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +85,13 @@ class QSkeletonLoaderData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QSkeletonLoaderData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  source = Field()
+  createJoints = Field()
 
   #  Virtual Variables
 
@@ -85,9 +99,65 @@ class QSkeletonLoaderData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @source.GET
+  def _getSource(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl Qt3DCore::QSkeletonLoaderData::source' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DCore::QSkeletonLoaderData. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl Qt3DCore::QSkeletonLoaderData::source
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore19QSkeletonLoaderData6source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @createJoints.GET
+  def _getCreateJoints(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DCore::QSkeletonLoaderData::createJoints'.
+    """
+    #  reads the data member bool Qt3DCore::QSkeletonLoaderData::createJoints
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore19QSkeletonLoaderData12createJoints',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @source.SET
+  def _setSource(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl Qt3DCore::QSkeletonLoaderData::source'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('source', value, QUrl)
+    #  writes the data member QUrl Qt3DCore::QSkeletonLoaderData::source
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore19QSkeletonLoaderData6source',
+        self._valueOf(value),
+    )
+
+  @createJoints.SET
+  def _setCreateJoints(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DCore::QSkeletonLoaderData::createJoints'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('createJoints', value, bool)
+    #  writes the data member bool
+    #      Qt3DCore::QSkeletonLoaderData::createJoints
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore19QSkeletonLoaderData12createJoints', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +167,60 @@ class QSkeletonLoaderData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSkeletonLoaderData:
+    """
+    Gives a new Qt3DCore::QSkeletonLoaderData made by Qt's copy constructor:
+    a C++ Qt3DCore::QSkeletonLoaderData of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QSkeletonLoaderData(self)
+
+  def __deepcopy__(self, memo: dict) -> QSkeletonLoaderData:
+    """As '__copy__': C++ copies a Qt3DCore::QSkeletonLoaderData whole."""
+    return QSkeletonLoaderData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QSkeletonLoaderData::QSkeletonLoaderData()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qskeletonloaderdata.html
+    """
+    #  Qt3DCore::QSkeletonLoaderData::QSkeletonLoaderData()
+    self._noteCreation(QSkeletonLoaderData, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore19QSkeletonLoaderDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSkeletonLoaderData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QSkeletonLoaderData::QSkeletonLoaderData(const
+    Qt3DCore::QSkeletonLoaderData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qskeletonloaderdata.html
+
+    Parameters
+    ----------
+
+    other : QSkeletonLoaderData
+      Passed on as a value: Qt reads the C++ Qt3DCore::QSkeletonLoaderData,
+      which stays Python's own.
+    """
+    #  Qt3DCore::QSkeletonLoaderData::QSkeletonLoaderData(const
+    #      Qt3DCore::QSkeletonLoaderData &other)
+    self._noteCreation(QSkeletonLoaderData, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore19QSkeletonLoaderDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -8,6 +8,22 @@
     "ritual_ZNK10QImageData19ImageSizeParameters7isValidEv": [
       "bool", "address"
     ],
-    "ritual_ZN10QImageData19ImageSizeParametersD1Ev": ["nothing", "address"]
+    "ritual_ZN10QImageData19ImageSizeParametersD1Ev": ["nothing", "address"],
+    "ritual_ZN10QImageData19ImageSizeParametersC1Ev": ["address"],
+    "ritual_ZN10QImageData19ImageSizeParametersC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10QImageData19ImageSizeParameters12bytesPerLine": [
+      "long long", "address"
+    ],
+    "ritual_set_10QImageData19ImageSizeParameters12bytesPerLine": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_10QImageData19ImageSizeParameters9totalSize": [
+      "long long", "address"
+    ],
+    "ritual_set_10QImageData19ImageSizeParameters9totalSize": [
+      "nothing", "address", "long long"
+    ]
   }
 }

@@ -281,3 +281,32 @@ const Qt3DRender::QTextureImageDataPrivate *ritual_ZNK10Qt3DRender17QTextureImag
     const Qt3DRender::QTextureImageData *self) {
   return self->d_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::QTextureImageData::QTextureImageData(const
+//      Qt3DRender::QTextureImageData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureImageData *ritual_ZN10Qt3DRender17QTextureImageDataC1ERKS0_(
+    const Qt3DRender::QTextureImageData *other) {
+  return new Qt3DRender::QTextureImageData(*other);
+}
+
+//  reads the data member QTextureImageDataPrivate *
+//      Qt3DRender::QTextureImageData::d_ptr
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureImageDataPrivate *ritual_get_10Qt3DRender17QTextureImageData5d_ptr(
+    Qt3DRender::QTextureImageData *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QTextureImageDataPrivate *
+//      Qt3DRender::QTextureImageData::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QTextureImageData5d_ptr(
+    Qt3DRender::QTextureImageData *self,
+    Qt3DRender::QTextureImageDataPrivate *value) {
+  self->d_ptr = value;
+}

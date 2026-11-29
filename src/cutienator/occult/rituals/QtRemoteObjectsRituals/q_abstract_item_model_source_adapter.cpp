@@ -542,3 +542,58 @@ void ritual_drop_QAbstractItemModelSourceAdapter__QList_QtPrivate_IndexValuePair
     QList<QtPrivate::IndexValuePair> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstractItemModel *
+//      QAbstractItemModelSourceAdapter::m_model
+extern "C" Q_DECL_EXPORT
+QAbstractItemModel *ritual_get_31QAbstractItemModelSourceAdapter7m_model(
+    QAbstractItemModelSourceAdapter *self) {
+  return self->m_model;
+}
+
+//  writes the data member QAbstractItemModel *
+//      QAbstractItemModelSourceAdapter::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QAbstractItemModelSourceAdapter7m_model(
+    QAbstractItemModelSourceAdapter *self,
+    QAbstractItemModel *value) {
+  self->m_model = value;
+}
+
+//  reads the data member QItemSelectionModel *
+//      QAbstractItemModelSourceAdapter::m_selectionModel
+extern "C" Q_DECL_EXPORT
+QItemSelectionModel *ritual_get_31QAbstractItemModelSourceAdapter16m_selectionModel(
+    QAbstractItemModelSourceAdapter *self) {
+  return self->m_selectionModel;
+}
+
+//  writes the data member QItemSelectionModel *
+//      QAbstractItemModelSourceAdapter::m_selectionModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QAbstractItemModelSourceAdapter16m_selectionModel(
+    QAbstractItemModelSourceAdapter *self,
+    QItemSelectionModel *value) {
+  self->m_selectionModel = value;
+}
+
+//  reads the data member QList<int>
+//      QAbstractItemModelSourceAdapter::m_availableRoles
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_31QAbstractItemModelSourceAdapter16m_availableRoles(
+    QAbstractItemModelSourceAdapter *self) {
+  return &self->m_availableRoles;
+}
+
+//  writes the data member QList<int>
+//      QAbstractItemModelSourceAdapter::m_availableRoles
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QAbstractItemModelSourceAdapter16m_availableRoles(
+    QAbstractItemModelSourceAdapter *self,
+    const QList<int> *value) {
+  self->m_availableRoles = *value;
+}

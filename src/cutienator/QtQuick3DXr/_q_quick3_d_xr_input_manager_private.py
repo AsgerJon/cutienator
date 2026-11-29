@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -59,7 +62,10 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 11 names in all: 'q_func', 'teardown',
   'isValid', 'get', 'setPosePositionAndRotation', 'registerController',
   'unregisterController', 'isPoseInUse', 'leftHandInput', 'rightHandInput',
-  'setupHandModel'. It can be made from Python, in 1 way; see '__init__'.
+  'setupHandModel'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QQuick3DXrInputManagerPrivate that Python can read
+  are attributes, 4 in all: 'q_ptr', 'm_poseUsageDirty',
+  'm_isHandTrackingSupported', 'm_initialized'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,11 +76,14 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuick3DXrInputManagerPrivate::~QQuick3DXrInputManagerPrivate()':
     the destructor: Python removes its C++ QQuick3DXrInputManagerPrivate by
     it, and has no other use for it.
+  - Qt's 'reads the data member ar_hand_tracking_provider_t
+    QQuick3DXrInputManagerPrivate::m_handTrackingProvider': gives 'struct
+    ar_hand_tracking_provider_s', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  5 of the 19 functions Qt declares: 5 cannot be called and cannot be called
+  5 of the 20 functions Qt declares: 5 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -155,12 +164,72 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrInputManagerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_poseUsageDirty = Field()
+  m_isHandTrackingSupported = Field()
+  m_initialized = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QQuick3DXrInputManager]:
+    """
+    Reads Qt's data member 'QQuick3DXrInputManager *
+    QQuick3DXrInputManagerPrivate::q_ptr'.
+    """
+    #  reads the data member QQuick3DXrInputManager *
+    #      QQuick3DXrInputManagerPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_29QQuick3DXrInputManagerPrivate5q_ptr',
+    )
+    from . import QQuick3DXrInputManager
+    return QQuick3DXrInputManager._cuteAt(address)
+
+  @m_poseUsageDirty.GET
+  def _getM_poseUsageDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DXrInputManagerPrivate::m_poseUsageDirty'.
+    """
+    #  reads the data member bool
+    #      QQuick3DXrInputManagerPrivate::m_poseUsageDirty
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DXrInputManagerPrivate16m_poseUsageDirty',
+    )
+
+  @m_isHandTrackingSupported.GET
+  def _getM_isHandTrackingSupported(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DXrInputManagerPrivate::m_isHandTrackingSupported'.
+    """
+    #  reads the data member bool
+    #      QQuick3DXrInputManagerPrivate::m_isHandTrackingSupported
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DXrInputManagerPrivate25m_isHandTrackingSuppor'
+        'ted',
+    )
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DXrInputManagerPrivate::m_initialized'.
+    """
+    #  reads the data member bool
+    #      QQuick3DXrInputManagerPrivate::m_initialized
+    return self.uglySide.call(
+        'ritual_get_29QQuick3DXrInputManagerPrivate13m_initialized',
+    )
 
   def isValid(self) -> bool:
     """
@@ -224,6 +293,71 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QQuick3DXrInputManager) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrInputManager *
+    QQuick3DXrInputManagerPrivate::q_ptr'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DXrInputManager
+    if not isinstance(value, (QQuick3DXrInputManager, NoneType)):
+      raise TypeException('q_ptr', value, QQuick3DXrInputManager, NoneType)
+    #  writes the data member QQuick3DXrInputManager *
+    #      QQuick3DXrInputManagerPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_29QQuick3DXrInputManagerPrivate5q_ptr',
+        self._addressOf(value),
+    )
+
+  @m_poseUsageDirty.SET
+  def _setM_poseUsageDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DXrInputManagerPrivate::m_poseUsageDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_poseUsageDirty', value, bool)
+    #  writes the data member bool
+    #      QQuick3DXrInputManagerPrivate::m_poseUsageDirty
+    self.uglySide.call(
+        'ritual_set_29QQuick3DXrInputManagerPrivate16m_poseUsageDirty',
+        value,
+    )
+
+  @m_isHandTrackingSupported.SET
+  def _setM_isHandTrackingSupported(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DXrInputManagerPrivate::m_isHandTrackingSupported'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isHandTrackingSupported', value, bool)
+    #  writes the data member bool
+    #      QQuick3DXrInputManagerPrivate::m_isHandTrackingSupported
+    self.uglySide.call(
+        'ritual_set_29QQuick3DXrInputManagerPrivate25m_isHandTrackingSuppor'
+        'ted',
+        value,
+    )
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DXrInputManagerPrivate::m_initialized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool
+    #      QQuick3DXrInputManagerPrivate::m_initialized
+    self.uglySide.call(
+        'ritual_set_29QQuick3DXrInputManagerPrivate13m_initialized', value,
+    )
+
   @overload(
       QtQuick3DXr.Handedness, QtQuick3DXr.HandPoseSpace, QVector3D,
       QQuaternion,
@@ -280,6 +414,18 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuick3DXrInputManagerPrivate:
+    """
+    Gives a new QQuick3DXrInputManagerPrivate made by Qt's copy constructor:
+    a C++ QQuick3DXrInputManagerPrivate of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QQuick3DXrInputManagerPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3DXrInputManagerPrivate:
+    """As '__copy__': C++ copies a QQuick3DXrInputManagerPrivate whole."""
+    return QQuick3DXrInputManagerPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,6 +453,30 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN29QQuick3DXrInputManagerPrivateC1ER22QQuick3DXrInputManag'
         'er',
         self._addressOf(manager),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3DXrInputManagerPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DXrInputManagerPrivate::QQuick3DXrInputManagerPrivate(const
+    QQuick3DXrInputManagerPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dxrinputmanagerprivate.html
+
+    Parameters
+    ----------
+
+    other : QQuick3DXrInputManagerPrivate
+      Passed on as a value: Qt reads the C++ QQuick3DXrInputManagerPrivate,
+      which stays Python's own.
+    """
+    #  QQuick3DXrInputManagerPrivate::QQuick3DXrInputManagerPrivate(const
+    #      QQuick3DXrInputManagerPrivate &other)
+    self._noteCreation(QQuick3DXrInputManagerPrivate, lambda: Rituals.call(
+        'ritual_ZN29QQuick3DXrInputManagerPrivateC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

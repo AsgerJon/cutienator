@@ -12,9 +12,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -47,7 +50,9 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTreeWidgetItemIterator that has a ritual and that
   Python can call so far, 4 names in all: '__iadd__', '__isub__',
   'matchesFlags', 'd_func'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QTreeWidgetItemIterator that Python
+  can read are attributes, 2 in all: 'current', 'flags'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +149,44 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTreeWidgetItemIterator, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  current = Field()
+  flags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @current.GET
+  def _getCurrent(self) -> Optional[QTreeWidgetItem]:
+    """
+    Reads Qt's data member 'QTreeWidgetItem *
+    QTreeWidgetItemIterator::current'.
+    """
+    #  reads the data member QTreeWidgetItem *
+    #      QTreeWidgetItemIterator::current
+    address = self.uglySide.call(
+        'ritual_get_23QTreeWidgetItemIterator7current',
+    )
+    from . import QTreeWidgetItem
+    return QTreeWidgetItem._cuteAt(address)
+
+  @flags.GET
+  def _getFlags(self) -> IteratorFlags:
+    """
+    Reads Qt's data member 'QTreeWidgetItemIterator::IteratorFlags
+    QTreeWidgetItemIterator::flags'.
+    """
+    #  reads the data member IteratorFlags QTreeWidgetItemIterator::flags
+    return QTreeWidgetItemIterator.IteratorFlags(self.uglySide.call(
+        'ritual_get_23QTreeWidgetItemIterator5flags',
+    ))
 
   @overload(QTreeWidgetItem)
   @overload(NoneType)
@@ -180,6 +217,38 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @current.SET
+  def _setCurrent(self, value: QTreeWidgetItem) -> None:
+    """
+    Writes Qt's data member 'QTreeWidgetItem *
+    QTreeWidgetItemIterator::current'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTreeWidgetItem
+    if not isinstance(value, (QTreeWidgetItem, NoneType)):
+      raise TypeException('current', value, QTreeWidgetItem, NoneType)
+    #  writes the data member QTreeWidgetItem *
+    #      QTreeWidgetItemIterator::current
+    self.uglySide.call(
+        'ritual_set_23QTreeWidgetItemIterator7current',
+        self._addressOf(value),
+    )
+
+  @flags.SET
+  def _setFlags(self, value: IteratorFlags) -> None:
+    """
+    Writes Qt's data member 'QTreeWidgetItemIterator::IteratorFlags
+    QTreeWidgetItemIterator::flags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QTreeWidgetItemIterator.IteratorFlags):
+      raise TypeException(
+          'flags', value, QTreeWidgetItemIterator.IteratorFlags)
+    #  writes the data member IteratorFlags QTreeWidgetItemIterator::flags
+    self.uglySide.call(
+        'ritual_set_23QTreeWidgetItemIterator5flags', value.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,6 +256,18 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTreeWidgetItemIterator:
+    """
+    Gives a new QTreeWidgetItemIterator made by Qt's copy constructor: a C++
+    QTreeWidgetItemIterator of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QTreeWidgetItemIterator(self)
+
+  def __deepcopy__(self, memo: dict) -> QTreeWidgetItemIterator:
+    """As '__copy__': C++ copies a QTreeWidgetItemIterator whole."""
+    return QTreeWidgetItemIterator(self)
 
   @overload(int)
   def __iadd__(self, n: int) -> QTreeWidgetItemIterator:
@@ -382,3 +463,17 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     )
     from . import QTreeWidgetItemIteratorPrivate
     return QTreeWidgetItemIteratorPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<QTreeWidgetItemIterator *>': the list of
+#  QTreeWidgetItemIterator, which 'QList[QTreeWidgetItemIterator]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  QTreeWidgetItemIterator.
+QList.createKind(
+    QTreeWidgetItemIterator, 'address',
+    make='ritual_list_make_QTreeWidgetItemIterator_ptr',
+    add='ritual_list_add_QTreeWidgetItemIterator_ptr',
+    size='ritual_list_size_QTreeWidgetItemIterator_ptr',
+    at='ritual_list_at_QTreeWidgetItemIterator_ptr',
+    drop='ritual_list_drop_QTreeWidgetItemIterator_ptr',
+)

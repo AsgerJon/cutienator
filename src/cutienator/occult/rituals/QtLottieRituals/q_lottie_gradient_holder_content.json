@@ -29,6 +29,26 @@
     "ritual_ZN28QLottieGradientHolderContent24updateGradientPropertiesEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN28QLottieGradientHolderContentD1Ev": ["nothing", "address"]
+    "ritual_ZN28QLottieGradientHolderContentD1Ev": ["nothing", "address"],
+    "ritual_ZN28QLottieGradientHolderContentC1Ev": ["address"],
+    "ritual_ZN28QLottieGradientHolderContentC1ERKS_": ["address", "address"],
+    "ritual_get_28QLottieGradientHolderContent10m_gradient": [
+      "address", "address"
+    ],
+    "ritual_set_28QLottieGradientHolderContent10m_gradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QLottieGradientHolderContent12m_startPoint": [
+      "address", "address"
+    ],
+    "ritual_set_28QLottieGradientHolderContent12m_startPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QLottieGradientHolderContent10m_endPoint": [
+      "address", "address"
+    ],
+    "ritual_set_28QLottieGradientHolderContent10m_endPoint": [
+      "nothing", "address", "address"
+    ]
   }
 }

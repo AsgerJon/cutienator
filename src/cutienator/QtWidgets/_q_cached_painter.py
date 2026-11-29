@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,10 @@ class QCachedPainter(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QCachedPainter that has a ritual and that Python can
   call so far, 5 names in all: 'finish', 'needsPainting', 'pixmapRect',
   'painter', 'cleanupPixmapCache'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QCachedPainter that Python can read
+  are attributes, 7 in all: 'm_painter', 'm_option', 'm_pixmapName',
+  'm_pixmap', 'm_paintRect', 'm_alreadyCached', 'm_pixmapDrawn'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +106,92 @@ class QCachedPainter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCachedPainter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_painter = Field()
+  m_option = Field()
+  m_pixmapName = Field()
+  m_pixmap = Field()
+  m_paintRect = Field()
+  m_alreadyCached = Field()
+  m_pixmapDrawn = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_painter.GET
+  def _getM_painter(self) -> Optional[QPainter]:
+    """
+    Reads Qt's data member 'QPainter * QCachedPainter::m_painter'.
+    """
+    #  reads the data member QPainter * QCachedPainter::m_painter
+    address = self.uglySide.call('ritual_get_14QCachedPainter9m_painter')
+    from ..QtGui import QPainter
+    return QPainter._cuteAt(address)
+
+  @m_option.GET
+  def _getM_option(self) -> Optional[QStyleOption]:
+    """
+    Reads Qt's data member 'const QStyleOption * QCachedPainter::m_option'.
+    """
+    #  reads the data member const QStyleOption * QCachedPainter::m_option
+    address = self.uglySide.call('ritual_get_14QCachedPainter8m_option')
+    from . import QStyleOption
+    return QStyleOption._cuteAt(address)
+
+  @m_pixmapName.GET
+  def _getM_pixmapName(self) -> str:
+    """
+    Reads Qt's data member 'QString QCachedPainter::m_pixmapName'.
+    """
+    #  reads the data member QString QCachedPainter::m_pixmapName
+    return self.uglySide.call('ritual_get_14QCachedPainter12m_pixmapName')
+
+  @m_pixmap.GET
+  def _getM_pixmap(self) -> QPixmap:
+    """
+    Reads Qt's data member 'QPixmap QCachedPainter::m_pixmap' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QCachedPainter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPixmap QCachedPainter::m_pixmap
+    address = self.uglySide.call('ritual_get_14QCachedPainter8m_pixmap')
+    from ..QtGui import QPixmap
+    return QPixmap._cuteInside(address, self)
+
+  @m_paintRect.GET
+  def _getM_paintRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QCachedPainter::m_paintRect' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QCachedPainter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QCachedPainter::m_paintRect
+    address = self.uglySide.call('ritual_get_14QCachedPainter11m_paintRect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_alreadyCached.GET
+  def _getM_alreadyCached(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCachedPainter::m_alreadyCached'.
+    """
+    #  reads the data member bool QCachedPainter::m_alreadyCached
+    return self.uglySide.call('ritual_get_14QCachedPainter15m_alreadyCached')
+
+  @m_pixmapDrawn.GET
+  def _getM_pixmapDrawn(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCachedPainter::m_pixmapDrawn'.
+    """
+    #  reads the data member bool QCachedPainter::m_pixmapDrawn
+    return self.uglySide.call('ritual_get_14QCachedPainter13m_pixmapDrawn')
 
   def needsPainting(self) -> bool:
     """
@@ -137,6 +222,95 @@ class QCachedPainter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_painter.SET
+  def _setM_painter(self, value: QPainter) -> None:
+    """
+    Writes Qt's data member 'QPainter * QCachedPainter::m_painter'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainter
+    if not isinstance(value, (QPainter, NoneType)):
+      raise TypeException('m_painter', value, QPainter, NoneType)
+    #  writes the data member QPainter * QCachedPainter::m_painter
+    self.uglySide.call(
+        'ritual_set_14QCachedPainter9m_painter', self._addressOf(value),
+    )
+
+  @m_option.SET
+  def _setM_option(self, value: QStyleOption) -> None:
+    """
+    Writes Qt's data member 'const QStyleOption * QCachedPainter::m_option'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QStyleOption
+    if not isinstance(value, (QStyleOption, NoneType)):
+      raise TypeException('m_option', value, QStyleOption, NoneType)
+    #  writes the data member const QStyleOption * QCachedPainter::m_option
+    self.uglySide.call(
+        'ritual_set_14QCachedPainter8m_option', self._addressOf(value),
+    )
+
+  @m_pixmapName.SET
+  def _setM_pixmapName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCachedPainter::m_pixmapName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_pixmapName', value, str)
+    #  writes the data member QString QCachedPainter::m_pixmapName
+    self.uglySide.call('ritual_set_14QCachedPainter12m_pixmapName', value)
+
+  @m_pixmap.SET
+  def _setM_pixmap(self, value: QPixmap) -> None:
+    """
+    Writes Qt's data member 'QPixmap QCachedPainter::m_pixmap'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPixmap
+    if not isinstance(value, QPixmap):
+      raise TypeException('m_pixmap', value, QPixmap)
+    #  writes the data member QPixmap QCachedPainter::m_pixmap
+    self.uglySide.call(
+        'ritual_set_14QCachedPainter8m_pixmap', self._valueOf(value),
+    )
+
+  @m_paintRect.SET
+  def _setM_paintRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QCachedPainter::m_paintRect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_paintRect', value, QRect)
+    #  writes the data member QRect QCachedPainter::m_paintRect
+    self.uglySide.call(
+        'ritual_set_14QCachedPainter11m_paintRect', self._valueOf(value),
+    )
+
+  @m_alreadyCached.SET
+  def _setM_alreadyCached(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCachedPainter::m_alreadyCached'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_alreadyCached', value, bool)
+    #  writes the data member bool QCachedPainter::m_alreadyCached
+    self.uglySide.call('ritual_set_14QCachedPainter15m_alreadyCached', value)
+
+  @m_pixmapDrawn.SET
+  def _setM_pixmapDrawn(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCachedPainter::m_pixmapDrawn'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pixmapDrawn', value, bool)
+    #  writes the data member bool QCachedPainter::m_pixmapDrawn
+    self.uglySide.call('ritual_set_14QCachedPainter13m_pixmapDrawn', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -166,3 +166,20 @@ void ritual_own_ZN6QQmlJS10Directives12importModuleERK7QStringS3_S3_ii(
       line,
       column);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJS::Directives::Directives()
+extern "C" Q_DECL_EXPORT
+QQmlJS::Directives *ritual_ZN6QQmlJS10DirectivesC1Ev() {
+  return new CuteQQmlJS_Directives();
+}
+
+//  QQmlJS::Directives::Directives(const QQmlJS::Directives &other)
+extern "C" Q_DECL_EXPORT
+QQmlJS::Directives *ritual_ZN6QQmlJS10DirectivesC1ERKS0_(
+    const QQmlJS::Directives *other) {
+  return new CuteQQmlJS_Directives(*other);
+}

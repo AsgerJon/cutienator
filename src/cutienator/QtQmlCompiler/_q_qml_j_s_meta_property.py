@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,7 +59,14 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
   'setIsFinal', 'isFinal', 'setIsOverride', 'isOverride', 'setIsVirtual',
   'isVirtual', 'setIsPropertyConstant', 'isPropertyConstant', 'setRevision',
   'revision', 'setIndex', 'index', 'isValid', '__eq__', '__ne__'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlJSMetaProperty that Python can read are attributes, 22 in all:
+  'm_propertyName', 'm_typeName', 'm_read', 'm_write', 'm_reset',
+  'm_bindable', 'm_notify', 'm_privateClass', 'm_aliasExpr',
+  'm_aliasTargetName', 'm_sourceLocation', 'm_annotations', 'm_isList',
+  'm_isWritable', 'm_isPointer', 'm_isTypeConstant', 'm_isFinal',
+  'm_isVirtual', 'm_isOverride', 'm_isPropertyConstant', 'm_revision',
+  'm_index'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,12 +125,244 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSMetaProperty, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_propertyName = Field()
+  m_typeName = Field()
+  m_read = Field()
+  m_write = Field()
+  m_reset = Field()
+  m_bindable = Field()
+  m_notify = Field()
+  m_privateClass = Field()
+  m_aliasExpr = Field()
+  m_aliasTargetName = Field()
+  m_sourceLocation = Field()
+  m_annotations = Field()
+  m_isList = Field()
+  m_isWritable = Field()
+  m_isPointer = Field()
+  m_isTypeConstant = Field()
+  m_isFinal = Field()
+  m_isVirtual = Field()
+  m_isOverride = Field()
+  m_isPropertyConstant = Field()
+  m_revision = Field()
+  m_index = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_propertyName.GET
+  def _getM_propertyName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaProperty::m_propertyName'.
+    """
+    #  reads the data member QString QQmlJSMetaProperty::m_propertyName
+    return self.uglySide.call(
+        'ritual_get_18QQmlJSMetaProperty14m_propertyName',
+    )
+
+  @m_typeName.GET
+  def _getM_typeName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaProperty::m_typeName'.
+    """
+    #  reads the data member QString QQmlJSMetaProperty::m_typeName
+    return self.uglySide.call('ritual_get_18QQmlJSMetaProperty10m_typeName')
+
+  @m_read.GET
+  def _getM_read(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaProperty::m_read'.
+    """
+    #  reads the data member QString QQmlJSMetaProperty::m_read
+    return self.uglySide.call('ritual_get_18QQmlJSMetaProperty6m_read')
+
+  @m_write.GET
+  def _getM_write(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaProperty::m_write'.
+    """
+    #  reads the data member QString QQmlJSMetaProperty::m_write
+    return self.uglySide.call('ritual_get_18QQmlJSMetaProperty7m_write')
+
+  @m_reset.GET
+  def _getM_reset(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaProperty::m_reset'.
+    """
+    #  reads the data member QString QQmlJSMetaProperty::m_reset
+    return self.uglySide.call('ritual_get_18QQmlJSMetaProperty7m_reset')
+
+  @m_bindable.GET
+  def _getM_bindable(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaProperty::m_bindable'.
+    """
+    #  reads the data member QString QQmlJSMetaProperty::m_bindable
+    return self.uglySide.call('ritual_get_18QQmlJSMetaProperty10m_bindable')
+
+  @m_notify.GET
+  def _getM_notify(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaProperty::m_notify'.
+    """
+    #  reads the data member QString QQmlJSMetaProperty::m_notify
+    return self.uglySide.call('ritual_get_18QQmlJSMetaProperty8m_notify')
+
+  @m_privateClass.GET
+  def _getM_privateClass(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaProperty::m_privateClass'.
+    """
+    #  reads the data member QString QQmlJSMetaProperty::m_privateClass
+    return self.uglySide.call(
+        'ritual_get_18QQmlJSMetaProperty14m_privateClass',
+    )
+
+  @m_aliasExpr.GET
+  def _getM_aliasExpr(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaProperty::m_aliasExpr'.
+    """
+    #  reads the data member QString QQmlJSMetaProperty::m_aliasExpr
+    return self.uglySide.call('ritual_get_18QQmlJSMetaProperty11m_aliasExpr')
+
+  @m_aliasTargetName.GET
+  def _getM_aliasTargetName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaProperty::m_aliasTargetName'.
+    """
+    #  reads the data member QString QQmlJSMetaProperty::m_aliasTargetName
+    return self.uglySide.call(
+        'ritual_get_18QQmlJSMetaProperty17m_aliasTargetName',
+    )
+
+  @m_sourceLocation.GET
+  def _getM_sourceLocation(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSMetaProperty::m_sourceLocation' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJSMetaProperty. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJS::SourceLocation
+    #      QQmlJSMetaProperty::m_sourceLocation
+    address = self.uglySide.call(
+        'ritual_get_18QQmlJSMetaProperty16m_sourceLocation',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @m_annotations.GET
+  def _getM_annotations(self) -> QList[QQmlJSAnnotation]:
+    """
+    Reads Qt's data member 'QList<QQmlJSAnnotation>
+    QQmlJSMetaProperty::m_annotations' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJSMetaProperty. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlJSAnnotation>
+    #      QQmlJSMetaProperty::m_annotations
+    address = self.uglySide.call(
+        'ritual_get_18QQmlJSMetaProperty13m_annotations',
+    )
+    from . import QQmlJSAnnotation
+    return QList[QQmlJSAnnotation]._cuteInside(address, self)
+
+  @m_isList.GET
+  def _getM_isList(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaProperty::m_isList'.
+    """
+    #  reads the data member bool QQmlJSMetaProperty::m_isList
+    return self.uglySide.call('ritual_get_18QQmlJSMetaProperty8m_isList')
+
+  @m_isWritable.GET
+  def _getM_isWritable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaProperty::m_isWritable'.
+    """
+    #  reads the data member bool QQmlJSMetaProperty::m_isWritable
+    return self.uglySide.call(
+        'ritual_get_18QQmlJSMetaProperty12m_isWritable',
+    )
+
+  @m_isPointer.GET
+  def _getM_isPointer(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaProperty::m_isPointer'.
+    """
+    #  reads the data member bool QQmlJSMetaProperty::m_isPointer
+    return self.uglySide.call('ritual_get_18QQmlJSMetaProperty11m_isPointer')
+
+  @m_isTypeConstant.GET
+  def _getM_isTypeConstant(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaProperty::m_isTypeConstant'.
+    """
+    #  reads the data member bool QQmlJSMetaProperty::m_isTypeConstant
+    return self.uglySide.call(
+        'ritual_get_18QQmlJSMetaProperty16m_isTypeConstant',
+    )
+
+  @m_isFinal.GET
+  def _getM_isFinal(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaProperty::m_isFinal'.
+    """
+    #  reads the data member bool QQmlJSMetaProperty::m_isFinal
+    return self.uglySide.call('ritual_get_18QQmlJSMetaProperty9m_isFinal')
+
+  @m_isVirtual.GET
+  def _getM_isVirtual(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaProperty::m_isVirtual'.
+    """
+    #  reads the data member bool QQmlJSMetaProperty::m_isVirtual
+    return self.uglySide.call('ritual_get_18QQmlJSMetaProperty11m_isVirtual')
+
+  @m_isOverride.GET
+  def _getM_isOverride(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaProperty::m_isOverride'.
+    """
+    #  reads the data member bool QQmlJSMetaProperty::m_isOverride
+    return self.uglySide.call(
+        'ritual_get_18QQmlJSMetaProperty12m_isOverride',
+    )
+
+  @m_isPropertyConstant.GET
+  def _getM_isPropertyConstant(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaProperty::m_isPropertyConstant'.
+    """
+    #  reads the data member bool QQmlJSMetaProperty::m_isPropertyConstant
+    return self.uglySide.call(
+        'ritual_get_18QQmlJSMetaProperty20m_isPropertyConstant',
+    )
+
+  @m_revision.GET
+  def _getM_revision(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlJSMetaProperty::m_revision'.
+    """
+    #  reads the data member int QQmlJSMetaProperty::m_revision
+    return self.uglySide.call('ritual_get_18QQmlJSMetaProperty10m_revision')
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlJSMetaProperty::m_index'.
+    """
+    #  reads the data member int QQmlJSMetaProperty::m_index
+    return self.uglySide.call('ritual_get_18QQmlJSMetaProperty7m_index')
 
   def propertyName(self) -> str:
     """
@@ -453,6 +694,275 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_propertyName.SET
+  def _setM_propertyName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaProperty::m_propertyName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_propertyName', value, str)
+    #  writes the data member QString QQmlJSMetaProperty::m_propertyName
+    self.uglySide.call(
+        'ritual_set_18QQmlJSMetaProperty14m_propertyName', value,
+    )
+
+  @m_typeName.SET
+  def _setM_typeName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaProperty::m_typeName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_typeName', value, str)
+    #  writes the data member QString QQmlJSMetaProperty::m_typeName
+    self.uglySide.call('ritual_set_18QQmlJSMetaProperty10m_typeName', value)
+
+  @m_read.SET
+  def _setM_read(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaProperty::m_read'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_read', value, str)
+    #  writes the data member QString QQmlJSMetaProperty::m_read
+    self.uglySide.call('ritual_set_18QQmlJSMetaProperty6m_read', value)
+
+  @m_write.SET
+  def _setM_write(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaProperty::m_write'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_write', value, str)
+    #  writes the data member QString QQmlJSMetaProperty::m_write
+    self.uglySide.call('ritual_set_18QQmlJSMetaProperty7m_write', value)
+
+  @m_reset.SET
+  def _setM_reset(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaProperty::m_reset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_reset', value, str)
+    #  writes the data member QString QQmlJSMetaProperty::m_reset
+    self.uglySide.call('ritual_set_18QQmlJSMetaProperty7m_reset', value)
+
+  @m_bindable.SET
+  def _setM_bindable(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaProperty::m_bindable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_bindable', value, str)
+    #  writes the data member QString QQmlJSMetaProperty::m_bindable
+    self.uglySide.call('ritual_set_18QQmlJSMetaProperty10m_bindable', value)
+
+  @m_notify.SET
+  def _setM_notify(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaProperty::m_notify'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_notify', value, str)
+    #  writes the data member QString QQmlJSMetaProperty::m_notify
+    self.uglySide.call('ritual_set_18QQmlJSMetaProperty8m_notify', value)
+
+  @m_privateClass.SET
+  def _setM_privateClass(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaProperty::m_privateClass'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_privateClass', value, str)
+    #  writes the data member QString QQmlJSMetaProperty::m_privateClass
+    self.uglySide.call(
+        'ritual_set_18QQmlJSMetaProperty14m_privateClass', value,
+    )
+
+  @m_aliasExpr.SET
+  def _setM_aliasExpr(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaProperty::m_aliasExpr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_aliasExpr', value, str)
+    #  writes the data member QString QQmlJSMetaProperty::m_aliasExpr
+    self.uglySide.call('ritual_set_18QQmlJSMetaProperty11m_aliasExpr', value)
+
+  @m_aliasTargetName.SET
+  def _setM_aliasTargetName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaProperty::m_aliasTargetName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_aliasTargetName', value, str)
+    #  writes the data member QString QQmlJSMetaProperty::m_aliasTargetName
+    self.uglySide.call(
+        'ritual_set_18QQmlJSMetaProperty17m_aliasTargetName', value,
+    )
+
+  @m_sourceLocation.SET
+  def _setM_sourceLocation(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSMetaProperty::m_sourceLocation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('m_sourceLocation', value, QQmlJS.SourceLocation)
+    #  writes the data member QQmlJS::SourceLocation
+    #      QQmlJSMetaProperty::m_sourceLocation
+    self.uglySide.call(
+        'ritual_set_18QQmlJSMetaProperty16m_sourceLocation',
+        self._valueOf(value),
+    )
+
+  @m_annotations.SET
+  def _setM_annotations(self, value: QList[QQmlJSAnnotation]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJSAnnotation>
+    QQmlJSMetaProperty::m_annotations'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlJSAnnotation
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSAnnotation](value)
+    if not isinstance(value, QList[QQmlJSAnnotation]):
+      raise TypeException('m_annotations', value, QList[QQmlJSAnnotation])
+    #  writes the data member QList<QQmlJSAnnotation>
+    #      QQmlJSMetaProperty::m_annotations
+    self.uglySide.call(
+        'ritual_set_18QQmlJSMetaProperty13m_annotations',
+        self._valueOf(value),
+    )
+
+  @m_isList.SET
+  def _setM_isList(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaProperty::m_isList'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isList', value, bool)
+    #  writes the data member bool QQmlJSMetaProperty::m_isList
+    self.uglySide.call('ritual_set_18QQmlJSMetaProperty8m_isList', value)
+
+  @m_isWritable.SET
+  def _setM_isWritable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaProperty::m_isWritable'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isWritable', value, bool)
+    #  writes the data member bool QQmlJSMetaProperty::m_isWritable
+    self.uglySide.call(
+        'ritual_set_18QQmlJSMetaProperty12m_isWritable', value,
+    )
+
+  @m_isPointer.SET
+  def _setM_isPointer(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaProperty::m_isPointer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isPointer', value, bool)
+    #  writes the data member bool QQmlJSMetaProperty::m_isPointer
+    self.uglySide.call('ritual_set_18QQmlJSMetaProperty11m_isPointer', value)
+
+  @m_isTypeConstant.SET
+  def _setM_isTypeConstant(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaProperty::m_isTypeConstant'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isTypeConstant', value, bool)
+    #  writes the data member bool QQmlJSMetaProperty::m_isTypeConstant
+    self.uglySide.call(
+        'ritual_set_18QQmlJSMetaProperty16m_isTypeConstant', value,
+    )
+
+  @m_isFinal.SET
+  def _setM_isFinal(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaProperty::m_isFinal'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isFinal', value, bool)
+    #  writes the data member bool QQmlJSMetaProperty::m_isFinal
+    self.uglySide.call('ritual_set_18QQmlJSMetaProperty9m_isFinal', value)
+
+  @m_isVirtual.SET
+  def _setM_isVirtual(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaProperty::m_isVirtual'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isVirtual', value, bool)
+    #  writes the data member bool QQmlJSMetaProperty::m_isVirtual
+    self.uglySide.call('ritual_set_18QQmlJSMetaProperty11m_isVirtual', value)
+
+  @m_isOverride.SET
+  def _setM_isOverride(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaProperty::m_isOverride'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isOverride', value, bool)
+    #  writes the data member bool QQmlJSMetaProperty::m_isOverride
+    self.uglySide.call(
+        'ritual_set_18QQmlJSMetaProperty12m_isOverride', value,
+    )
+
+  @m_isPropertyConstant.SET
+  def _setM_isPropertyConstant(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaProperty::m_isPropertyConstant'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isPropertyConstant', value, bool)
+    #  writes the data member bool QQmlJSMetaProperty::m_isPropertyConstant
+    self.uglySide.call(
+        'ritual_set_18QQmlJSMetaProperty20m_isPropertyConstant', value,
+    )
+
+  @m_revision.SET
+  def _setM_revision(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlJSMetaProperty::m_revision'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_revision', value, int)
+    #  writes the data member int QQmlJSMetaProperty::m_revision
+    self.uglySide.call('ritual_set_18QQmlJSMetaProperty10m_revision', value)
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlJSMetaProperty::m_index'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int QQmlJSMetaProperty::m_index
+    self.uglySide.call('ritual_set_18QQmlJSMetaProperty7m_index', value)
 
   @overload(str)
   def setPropertyName(self, propertyName: str) -> None:
@@ -897,6 +1407,18 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlJSMetaProperty:
+    """
+    Gives a new QQmlJSMetaProperty made by Qt's copy constructor: a C++
+    QQmlJSMetaProperty of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlJSMetaProperty(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSMetaProperty:
+    """As '__copy__': C++ copies a QQmlJSMetaProperty whole."""
+    return QQmlJSMetaProperty(self)
+
   @overload(THIS)
   def __eq__(self, b: QQmlJSMetaProperty) -> bool:
     """
@@ -976,6 +1498,29 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
     #  QQmlJSMetaProperty::QQmlJSMetaProperty()
     self._noteCreation(QQmlJSMetaProperty, lambda: Rituals.call(
         'ritual_ZN18QQmlJSMetaPropertyC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlJSMetaProperty) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJSMetaProperty::QQmlJSMetaProperty(const QQmlJSMetaProperty
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsmetaproperty.html#QQmlJSMetaProperty
+
+    Parameters
+    ----------
+
+    other : QQmlJSMetaProperty
+      Passed on as a value: Qt reads the C++ QQmlJSMetaProperty, which stays
+      Python's own.
+    """
+    #  QQmlJSMetaProperty::QQmlJSMetaProperty(const QQmlJSMetaProperty
+    #      &other)
+    self._noteCreation(QQmlJSMetaProperty, lambda: Rituals.call(
+        'ritual_ZN18QQmlJSMetaPropertyC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

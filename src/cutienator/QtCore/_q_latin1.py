@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,24 +36,25 @@ class QLatin1(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QLatin1 yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's QLatin1 yet. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'char *QLatin1::convertFromUnicode(char *out, QStringView in,
-    QStringConverter::State *state)': names 'char', which has no cute class
-    yet.
+    QStringConverter::State *state)': takes the address of numbers Qt writes,
+    'char', and Python cannot know how many Qt writes there.
   - Qt's 'char *QLatin1::convertFromUnicode(char *out, QStringView in)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
   - Qt's 'QLatin1::~QLatin1()': the destructor: Python removes its C++
     QLatin1 by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 2 leans on 'qt_from_latin1(char16_t*,
+  3 of the 8 functions Qt declares: 2 leans on 'qt_from_latin1(char16_t*,
   char const*, unsigned long)', which Qt's source does not mark for use from
   outside Qt and has no code for that could be taken; 1 takes or gives a type
   that cannot be passed yet.
@@ -110,9 +115,53 @@ class QLatin1(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLatin1:
+    """
+    Gives a new QLatin1 made by Qt's copy constructor: a C++ QLatin1 of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QLatin1(self)
+
+  def __deepcopy__(self, memo: dict) -> QLatin1:
+    """As '__copy__': C++ copies a QLatin1 whole."""
+    return QLatin1(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QLatin1::QLatin1()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1.html#QLatin1
+    """
+    #  QLatin1::QLatin1()
+    self._noteCreation(QLatin1, lambda: Rituals.call(
+        'ritual_ZN7QLatin1C1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLatin1) -> None:
+    """
+    Notes what was given, for Qt's 'QLatin1::QLatin1(const QLatin1 &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1.html#QLatin1
+
+    Parameters
+    ----------
+
+    other : QLatin1
+      Passed on as a value: Qt reads the C++ QLatin1, which stays Python's
+      own.
+    """
+    #  QLatin1::QLatin1(const QLatin1 &other)
+    self._noteCreation(QLatin1, lambda: Rituals.call(
+        'ritual_ZN7QLatin1C1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,17 +187,20 @@ class QLatin1(CuteMixin, metaclass=MetaCute):
   def convertFromUnicode(*__, **_) -> Never:
     """
     - Qt's 'char *QLatin1::convertFromUnicode(char *out, QStringView in,
-      QStringConverter::State *state)': names 'char', which has no cute class
-      yet.
+      QStringConverter::State *state)': takes the address of numbers Qt
+      writes, 'char', and Python cannot know how many Qt writes there.
     - Qt's 'char *QLatin1::convertFromUnicode(char *out, QStringView in)':
-      names 'char', which has no cute class yet.
+      takes the address of numbers Qt writes, 'char', and Python cannot know
+      how many Qt writes there.
     """
     raise NotImplementedError(
         "'QLatin1.convertFromUnicode' has no cute function yet. Qt's 'char "
         "*QLatin1::convertFromUnicode(char *out, QStringView in, "
-        "QStringConverter::State *state)': names 'char', which has no cute "
-        "class yet. Qt's 'char *QLatin1::convertFromUnicode(char *out, "
-        "QStringView in)': names 'char', which has no cute class yet.")
+        "QStringConverter::State *state)': takes the address of numbers Qt "
+        "writes, 'char', and Python cannot know how many Qt writes there. "
+        "Qt's 'char *QLatin1::convertFromUnicode(char *out, QStringView "
+        "in)': takes the address of numbers Qt writes, 'char', and Python "
+        "cannot know how many Qt writes there.")
 
   @staticmethod
   def convertToUnicode(*__, **_) -> Never:

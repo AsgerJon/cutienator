@@ -98,6 +98,64 @@
     ],
     "ritual_own_ZN29QDeclarativePlaceContentModel17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_29QDeclarativePlaceContentModel9m_content": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativePlaceContentModel9m_content": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDeclarativePlaceContentModel11m_suppliers": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativePlaceContentModel11m_suppliers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDeclarativePlaceContentModel7m_users": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativePlaceContentModel7m_users": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDeclarativePlaceContentModel7m_place": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativePlaceContentModel7m_place": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDeclarativePlaceContentModel6m_type": ["int", "address"],
+    "ritual_set_29QDeclarativePlaceContentModel6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QDeclarativePlaceContentModel11m_batchSize": [
+      "int", "address"
+    ],
+    "ritual_set_29QDeclarativePlaceContentModel11m_batchSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QDeclarativePlaceContentModel14m_contentCount": [
+      "int", "address"
+    ],
+    "ritual_set_29QDeclarativePlaceContentModel14m_contentCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QDeclarativePlaceContentModel7m_reply": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativePlaceContentModel7m_reply": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDeclarativePlaceContentModel13m_nextRequest": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativePlaceContentModel13m_nextRequest": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDeclarativePlaceContentModel10m_complete": [
+      "bool", "address"
+    ],
+    "ritual_set_29QDeclarativePlaceContentModel10m_complete": [
+      "nothing", "address", "bool"
     ]
   }
 }

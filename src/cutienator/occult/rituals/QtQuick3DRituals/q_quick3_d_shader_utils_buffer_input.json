@@ -45,6 +45,21 @@
     ],
     "ritual_own_ZNK30QQuick3DShaderUtilsBufferInput8bufferAtEi": [
       "address", "address", "int"
+    ],
+    "ritual_get_30QQuick3DShaderUtilsBufferInput7command": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DShaderUtilsBufferInput7command": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DShaderUtilsBufferInput7sampler": [
+      "address", "address"
+    ],
+    "ritual_get_30QQuick3DShaderUtilsBufferInput8m_buffer": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DShaderUtilsBufferInput8m_buffer": [
+      "nothing", "address", "address"
     ]
   }
 }

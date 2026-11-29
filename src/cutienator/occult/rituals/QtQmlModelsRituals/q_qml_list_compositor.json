@@ -36,6 +36,33 @@
     ],
     "ritual_ZN18QQmlListCompositor5eraseEPNS_5RangeE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN18QQmlListCompositorC1ERKS_": ["address", "address"],
+    "ritual_get_18QQmlListCompositor8m_ranges": ["address", "address"],
+    "ritual_set_18QQmlListCompositor8m_ranges": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlListCompositor5m_end": ["address", "address"],
+    "ritual_set_18QQmlListCompositor5m_end": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlListCompositor9m_cacheIt": ["address", "address"],
+    "ritual_set_18QQmlListCompositor9m_cacheIt": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlListCompositor12m_groupCount": ["int", "address"],
+    "ritual_set_18QQmlListCompositor12m_groupCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQmlListCompositor14m_defaultFlags": ["int", "address"],
+    "ritual_set_18QQmlListCompositor14m_defaultFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQmlListCompositor13m_removeFlags": ["int", "address"],
+    "ritual_set_18QQmlListCompositor13m_removeFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQmlListCompositor8m_moveId": ["int", "address"],
+    "ritual_set_18QQmlListCompositor8m_moveId": ["nothing", "address", "int"]
   }
 }

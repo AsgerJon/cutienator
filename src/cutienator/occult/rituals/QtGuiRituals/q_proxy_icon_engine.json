@@ -65,6 +65,7 @@
     ],
     "ritual_own_ZN16QProxyIconEngine12virtual_hookEiPv": [
       "nothing", "address", "int", "address"
-    ]
+    ],
+    "ritual_ZN16QProxyIconEngineC1Ev": ["address"]
   }
 }

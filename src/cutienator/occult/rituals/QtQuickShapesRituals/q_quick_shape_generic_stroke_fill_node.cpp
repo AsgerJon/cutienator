@@ -789,3 +789,62 @@ void ritual_own_ZN32QQuickShapeGenericStrokeFillNode10preprocessEv(
     QQuickShapeGenericStrokeFillNode *self) {
   self->QQuickShapeGenericStrokeFillNode::preprocess();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/QtQuick>
+#include <QtQuick/6.12.0/QtQuick/private/qsggradientcache_p.h>
+#include <QtQuick/6.12.0/QtQuick/private/qsgtransform_p.h>
+
+//  reads the data member QSGGradientCache::GradientDesc
+//      QQuickShapeGenericStrokeFillNode::m_gradient
+extern "C" Q_DECL_EXPORT
+QSGGradientCache::GradientDesc *ritual_get_32QQuickShapeGenericStrokeFillNode10m_gradient(
+    QQuickShapeGenericStrokeFillNode *self) {
+  return &self->m_gradient;
+}
+
+//  writes the data member QSGGradientCache::GradientDesc
+//      QQuickShapeGenericStrokeFillNode::m_gradient
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickShapeGenericStrokeFillNode10m_gradient(
+    QQuickShapeGenericStrokeFillNode *self,
+    const QSGGradientCache::GradientDesc *value) {
+  self->m_gradient = *value;
+}
+
+//  reads the data member QSGTextureProvider *
+//      QQuickShapeGenericStrokeFillNode::m_fillTextureProvider
+extern "C" Q_DECL_EXPORT
+QSGTextureProvider *ritual_get_32QQuickShapeGenericStrokeFillNode21m_fillTextureProvider(
+    QQuickShapeGenericStrokeFillNode *self) {
+  return self->m_fillTextureProvider;
+}
+
+//  writes the data member QSGTextureProvider *
+//      QQuickShapeGenericStrokeFillNode::m_fillTextureProvider
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickShapeGenericStrokeFillNode21m_fillTextureProvider(
+    QQuickShapeGenericStrokeFillNode *self,
+    QSGTextureProvider *value) {
+  self->m_fillTextureProvider = value;
+}
+
+//  reads the data member QSGTransform
+//      QQuickShapeGenericStrokeFillNode::m_fillTransform
+extern "C" Q_DECL_EXPORT
+QSGTransform *ritual_get_32QQuickShapeGenericStrokeFillNode15m_fillTransform(
+    QQuickShapeGenericStrokeFillNode *self) {
+  return &self->m_fillTransform;
+}
+
+//  writes the data member QSGTransform
+//      QQuickShapeGenericStrokeFillNode::m_fillTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickShapeGenericStrokeFillNode15m_fillTransform(
+    QQuickShapeGenericStrokeFillNode *self,
+    const QSGTransform *value) {
+  self->m_fillTransform = *value;
+}

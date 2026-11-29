@@ -5,6 +5,18 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN26QIORingRequestOffsetFdBaseD1Ev": ["nothing", "address"]
+    "ritual_ZN26QIORingRequestOffsetFdBaseD1Ev": ["nothing", "address"],
+    "ritual_ZN26QIORingRequestOffsetFdBaseC1Ev": ["address"],
+    "ritual_ZN26QIORingRequestOffsetFdBaseC1ERKS_": ["address", "address"],
+    "ritual_get_26QIORingRequestOffsetFdBase2fd": ["long long", "address"],
+    "ritual_set_26QIORingRequestOffsetFdBase2fd": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_26QIORingRequestOffsetFdBase6offset": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_26QIORingRequestOffsetFdBase6offset": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

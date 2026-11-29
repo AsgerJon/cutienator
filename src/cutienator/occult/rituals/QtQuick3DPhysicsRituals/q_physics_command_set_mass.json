@@ -8,6 +8,10 @@
     "ritual_ZN22QPhysicsCommandSetMassD1Ev": ["nothing", "address"],
     "ritual_ZN22QPhysicsCommandSetMass7executeERK17QDynamicRigidBodyRN5physx11PxRigidBodyE": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_22QPhysicsCommandSetMass4mass": ["float", "address"],
+    "ritual_set_22QPhysicsCommandSetMass4mass": [
+      "nothing", "address", "float"
     ]
   }
 }

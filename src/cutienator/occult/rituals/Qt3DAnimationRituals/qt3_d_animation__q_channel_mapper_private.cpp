@@ -106,3 +106,27 @@ bool ritual_take_Qt3DAnimation_QChannelMapperPrivate(
     void *call) {
   return static_cast<CuteQt3DAnimation_QChannelMapperPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DAnimation/qabstractchannelmapping.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QAbstractChannelMapping *>
+//      Qt3DAnimation::QChannelMapperPrivate::m_mappings
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::QAbstractChannelMapping *> *ritual_get_13Qt3DAnimation21QChannelMapperPrivate10m_mappings(
+    Qt3DAnimation::QChannelMapperPrivate *self) {
+  return &self->m_mappings;
+}
+
+//  writes the data member QList<QAbstractChannelMapping *>
+//      Qt3DAnimation::QChannelMapperPrivate::m_mappings
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation21QChannelMapperPrivate10m_mappings(
+    Qt3DAnimation::QChannelMapperPrivate *self,
+    const QList<Qt3DAnimation::QAbstractChannelMapping *> *value) {
+  self->m_mappings = *value;
+}

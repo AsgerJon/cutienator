@@ -15,6 +15,20 @@
     "ritual_ZNK9QLocaleId21acceptScriptTerritoryES_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN9QLocaleIdD1Ev": ["nothing", "address"]
+    "ritual_ZN9QLocaleIdD1Ev": ["nothing", "address"],
+    "ritual_ZN9QLocaleIdC1Ev": ["address"],
+    "ritual_ZN9QLocaleIdC1ERKS_": ["address", "address"],
+    "ritual_get_9QLocaleId11language_id": ["unsigned short", "address"],
+    "ritual_set_9QLocaleId11language_id": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_9QLocaleId9script_id": ["unsigned short", "address"],
+    "ritual_set_9QLocaleId9script_id": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_9QLocaleId12territory_id": ["unsigned short", "address"],
+    "ritual_set_9QLocaleId12territory_id": [
+      "nothing", "address", "unsigned short"
+    ]
   }
 }

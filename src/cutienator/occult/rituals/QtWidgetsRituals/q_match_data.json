@@ -10,6 +10,13 @@
       "address", "address", "int", "bool"
     ],
     "ritual_ZNK10QMatchData7isValidEv": ["bool", "address"],
-    "ritual_ZN10QMatchDataD1Ev": ["nothing", "address"]
+    "ritual_ZN10QMatchDataD1Ev": ["nothing", "address"],
+    "ritual_ZN10QMatchDataC1ERKS_": ["address", "address"],
+    "ritual_get_10QMatchData7indices": ["address", "address"],
+    "ritual_set_10QMatchData7indices": ["nothing", "address", "address"],
+    "ritual_get_10QMatchData15exactMatchIndex": ["int", "address"],
+    "ritual_set_10QMatchData15exactMatchIndex": ["nothing", "address", "int"],
+    "ritual_get_10QMatchData7partial": ["bool", "address"],
+    "ritual_set_10QMatchData7partial": ["nothing", "address", "bool"]
   }
 }

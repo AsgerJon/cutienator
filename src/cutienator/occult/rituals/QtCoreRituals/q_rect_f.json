@@ -135,6 +135,15 @@
     "ritual_list_add_QRectF": ["nothing", "address", "address"],
     "ritual_list_size_QRectF": ["long long", "address"],
     "ritual_list_at_QRectF": ["address", "address", "long long"],
-    "ritual_list_drop_QRectF": ["nothing", "address"]
+    "ritual_list_drop_QRectF": ["nothing", "address"],
+    "ritual_ZN6QRectFC1ERKS_": ["address", "address"],
+    "ritual_get_6QRectF2xp": ["double", "address"],
+    "ritual_set_6QRectF2xp": ["nothing", "address", "double"],
+    "ritual_get_6QRectF2yp": ["double", "address"],
+    "ritual_set_6QRectF2yp": ["nothing", "address", "double"],
+    "ritual_get_6QRectF1w": ["double", "address"],
+    "ritual_set_6QRectF1w": ["nothing", "address", "double"],
+    "ritual_get_6QRectF1h": ["double", "address"],
+    "ritual_set_6QRectF1h": ["nothing", "address", "double"]
   }
 }

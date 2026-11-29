@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -72,7 +75,12 @@ class QSGDefaultRenderContext(QSGRenderContext):
   'currentDevicePixelRatio', 'maybeGlyphCacheResourceUpdates',
   'glyphCacheResourceUpdates', 'deferredReleaseGlyphCacheTexture',
   'resetGlyphCacheResources'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QSGDefaultRenderContext that Python
+  can read are attributes, 9 in all: 'm_initParams', 'm_rhi',
+  'm_maxTextureSize', 'm_rhiAtlasManager', 'm_currentFrameCommandBuffer',
+  'm_currentFrameRenderPass', 'm_currentDevicePixelRatio',
+  'm_useDepthBufferFor2D', 'm_glyphCacheResourceUpdates'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -132,9 +140,11 @@ class QSGDefaultRenderContext(QSGRenderContext):
     What exists
     -----------
 
-    No function of Qt's QSGDefaultRenderContext::InitParams yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QSGDefaultRenderContext::InitParams yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGDefaultRenderContext::InitParams that Python can read are attributes,
+    5 in all: 'sType', 'rhi', 'sampleCount', 'initialSurfacePixelSize',
+    'maybeSurface'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -180,6 +190,17 @@ class QSGDefaultRenderContext(QSGRenderContext):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSGDefaultRenderContext::InitParams, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    sType = Field()
+    rhi = Field()
+    sampleCount = Field()
+    initialSurfacePixelSize = Field()
+    maybeSurface = Field()
 
     #  Virtual Variables
 
@@ -187,9 +208,161 @@ class QSGDefaultRenderContext(QSGRenderContext):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @sType.GET
+    def _getSType(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSGDefaultRenderContext::InitParams::sType'.
+      """
+      #  reads the data member int QSGDefaultRenderContext::InitParams::sType
+      return self.uglySide.call(
+          'ritual_get_23QSGDefaultRenderContext10InitParams5sType',
+      )
+
+    @rhi.GET
+    def _getRhi(self) -> Optional[QRhi]:
+      """
+      Reads Qt's data member 'QRhi *
+      QSGDefaultRenderContext::InitParams::rhi'.
+      """
+      #  reads the data member QRhi *
+      #      QSGDefaultRenderContext::InitParams::rhi
+      address = self.uglySide.call(
+          'ritual_get_23QSGDefaultRenderContext10InitParams3rhi',
+      )
+      from ..QtGui import QRhi
+      return QRhi._cuteAt(address)
+
+    @sampleCount.GET
+    def _getSampleCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSGDefaultRenderContext::InitParams::sampleCount'.
+      """
+      #  reads the data member int
+      #      QSGDefaultRenderContext::InitParams::sampleCount
+      return self.uglySide.call(
+          'ritual_get_23QSGDefaultRenderContext10InitParams11sampleCount',
+      )
+
+    @initialSurfacePixelSize.GET
+    def _getInitialSurfacePixelSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize
+      QSGDefaultRenderContext::InitParams::initialSurfacePixelSize' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QSGDefaultRenderContext::InitParams. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QSize
+      #      QSGDefaultRenderContext::InitParams::initialSurfacePixelSize
+      address = self.uglySide.call(
+          'ritual_get_23QSGDefaultRenderContext10InitParams23initialSurface'
+          'PixelSize',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
+    @maybeSurface.GET
+    def _getMaybeSurface(self) -> Optional[QSurface]:
+      """
+      Reads Qt's data member 'QSurface *
+      QSGDefaultRenderContext::InitParams::maybeSurface'.
+      """
+      #  reads the data member QSurface *
+      #      QSGDefaultRenderContext::InitParams::maybeSurface
+      address = self.uglySide.call(
+          'ritual_get_23QSGDefaultRenderContext10InitParams12maybeSurface',
+      )
+      from ..QtGui import QSurface
+      return QSurface._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @sType.SET
+    def _setSType(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSGDefaultRenderContext::InitParams::sType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('sType', value, int)
+      #  writes the data member int
+      #      QSGDefaultRenderContext::InitParams::sType
+      self.uglySide.call(
+          'ritual_set_23QSGDefaultRenderContext10InitParams5sType', value,
+      )
+
+    @rhi.SET
+    def _setRhi(self, value: QRhi) -> None:
+      """
+      Writes Qt's data member 'QRhi *
+      QSGDefaultRenderContext::InitParams::rhi'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhi
+      if not isinstance(value, (QRhi, NoneType)):
+        raise TypeException('rhi', value, QRhi, NoneType)
+      #  writes the data member QRhi *
+      #      QSGDefaultRenderContext::InitParams::rhi
+      self.uglySide.call(
+          'ritual_set_23QSGDefaultRenderContext10InitParams3rhi',
+          self._addressOf(value),
+      )
+
+    @sampleCount.SET
+    def _setSampleCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSGDefaultRenderContext::InitParams::sampleCount'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('sampleCount', value, int)
+      #  writes the data member int
+      #      QSGDefaultRenderContext::InitParams::sampleCount
+      self.uglySide.call(
+          'ritual_set_23QSGDefaultRenderContext10InitParams11sampleCount',
+          value,
+      )
+
+    @initialSurfacePixelSize.SET
+    def _setInitialSurfacePixelSize(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize
+      QSGDefaultRenderContext::InitParams::initialSurfacePixelSize'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException('initialSurfacePixelSize', value, QSize)
+      #  writes the data member QSize
+      #      QSGDefaultRenderContext::InitParams::initialSurfacePixelSize
+      self.uglySide.call(
+          'ritual_set_23QSGDefaultRenderContext10InitParams23initialSurface'
+          'PixelSize',
+          self._valueOf(value),
+      )
+
+    @maybeSurface.SET
+    def _setMaybeSurface(self, value: QSurface) -> None:
+      """
+      Writes Qt's data member 'QSurface *
+      QSGDefaultRenderContext::InitParams::maybeSurface'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QSurface
+      if not isinstance(value, (QSurface, NoneType)):
+        raise TypeException('maybeSurface', value, QSurface, NoneType)
+      #  writes the data member QSurface *
+      #      QSGDefaultRenderContext::InitParams::maybeSurface
+      self.uglySide.call(
+          'ritual_set_23QSGDefaultRenderContext10InitParams12maybeSurface',
+          self._addressOf(value, 'QSurface'),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,9 +372,63 @@ class QSGDefaultRenderContext(QSGRenderContext):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> InitParams:
+      """
+      Gives a new QSGDefaultRenderContext::InitParams made by Qt's copy
+      constructor: a C++ QSGDefaultRenderContext::InitParams of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QSGDefaultRenderContext.InitParams(self)
+
+    def __deepcopy__(self, memo: dict) -> InitParams:
+      """As '__copy__': C++ copies a QSGDefaultRenderContext::InitParams whole."""
+      return QSGDefaultRenderContext.InitParams(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGDefaultRenderContext::InitParams::InitParams()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgdefaultrendercontext-initparams.html
+      """
+      #  QSGDefaultRenderContext::InitParams::InitParams()
+      self._noteCreation(
+          QSGDefaultRenderContext.InitParams, lambda: Rituals.call(
+              'ritual_ZN23QSGDefaultRenderContext10InitParamsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGDefaultRenderContext.InitParams) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGDefaultRenderContext::InitParams::InitParams(const
+      QSGDefaultRenderContext::InitParams &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgdefaultrendercontext-initparams.html
+
+      Parameters
+      ----------
+
+      other : QSGDefaultRenderContext.InitParams
+        Passed on as a value: Qt reads the C++
+        QSGDefaultRenderContext::InitParams, which stays Python's own.
+      """
+      #  QSGDefaultRenderContext::InitParams::InitParams(const
+      #      QSGDefaultRenderContext::InitParams &other)
+      self._noteCreation(
+          QSGDefaultRenderContext.InitParams, lambda: Rituals.call(
+              'ritual_ZN23QSGDefaultRenderContext10InitParamsC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,12 +538,145 @@ class QSGDefaultRenderContext(QSGRenderContext):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGDefaultRenderContext, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_initParams = Field()
+  m_rhi = Field()
+  m_maxTextureSize = Field()
+  m_rhiAtlasManager = Field()
+  m_currentFrameCommandBuffer = Field()
+  m_currentFrameRenderPass = Field()
+  m_currentDevicePixelRatio = Field()
+  m_useDepthBufferFor2D = Field()
+  m_glyphCacheResourceUpdates = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_initParams.GET
+  def _getM_initParams(self) -> InitParams:
+    """
+    Reads Qt's data member 'QSGDefaultRenderContext::InitParams
+    QSGDefaultRenderContext::m_initParams' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSGDefaultRenderContext. It keeps this object alive while it is held.
+    """
+    #  reads the data member InitParams QSGDefaultRenderContext::m_initParams
+    address = self.uglySide.call(
+        'ritual_get_23QSGDefaultRenderContext12m_initParams',
+    )
+    return QSGDefaultRenderContext.InitParams._cuteInside(address, self)
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QSGDefaultRenderContext::m_rhi'.
+    """
+    #  reads the data member QRhi * QSGDefaultRenderContext::m_rhi
+    address = self.uglySide.call(
+        'ritual_get_23QSGDefaultRenderContext5m_rhi',
+    )
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_maxTextureSize.GET
+  def _getM_maxTextureSize(self) -> int:
+    """
+    Reads Qt's data member 'int QSGDefaultRenderContext::m_maxTextureSize'.
+    """
+    #  reads the data member int QSGDefaultRenderContext::m_maxTextureSize
+    return self.uglySide.call(
+        'ritual_get_23QSGDefaultRenderContext16m_maxTextureSize',
+    )
+
+  @m_rhiAtlasManager.GET
+  def _getM_rhiAtlasManager(self) -> Optional[QSGRhiAtlasTexture.Manager]:
+    """
+    Reads Qt's data member 'QSGRhiAtlasTexture::Manager *
+    QSGDefaultRenderContext::m_rhiAtlasManager'.
+    """
+    #  reads the data member QSGRhiAtlasTexture::Manager *
+    #      QSGDefaultRenderContext::m_rhiAtlasManager
+    address = self.uglySide.call(
+        'ritual_get_23QSGDefaultRenderContext17m_rhiAtlasManager',
+    )
+    return QSGRhiAtlasTexture.Manager._cuteAt(address)
+
+  @m_currentFrameCommandBuffer.GET
+  def _getM_currentFrameCommandBuffer(self) -> Optional[QRhiCommandBuffer]:
+    """
+    Reads Qt's data member 'QRhiCommandBuffer *
+    QSGDefaultRenderContext::m_currentFrameCommandBuffer'.
+    """
+    #  reads the data member QRhiCommandBuffer *
+    #      QSGDefaultRenderContext::m_currentFrameCommandBuffer
+    address = self.uglySide.call(
+        'ritual_get_23QSGDefaultRenderContext27m_currentFrameCommandBuffer',
+    )
+    from ..QtGui import QRhiCommandBuffer
+    return QRhiCommandBuffer._cuteAt(address)
+
+  @m_currentFrameRenderPass.GET
+  def _getM_currentFrameRenderPass(
+      self,
+  ) -> Optional[QRhiRenderPassDescriptor]:
+    """
+    Reads Qt's data member 'QRhiRenderPassDescriptor *
+    QSGDefaultRenderContext::m_currentFrameRenderPass'.
+    """
+    #  reads the data member QRhiRenderPassDescriptor *
+    #      QSGDefaultRenderContext::m_currentFrameRenderPass
+    address = self.uglySide.call(
+        'ritual_get_23QSGDefaultRenderContext24m_currentFrameRenderPass',
+    )
+    from ..QtGui import QRhiRenderPassDescriptor
+    return QRhiRenderPassDescriptor._cuteAt(address)
+
+  @m_currentDevicePixelRatio.GET
+  def _getM_currentDevicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QSGDefaultRenderContext::m_currentDevicePixelRatio'.
+    """
+    #  reads the data member qreal
+    #      QSGDefaultRenderContext::m_currentDevicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_23QSGDefaultRenderContext25m_currentDevicePixelRatio',
+    )
+
+  @m_useDepthBufferFor2D.GET
+  def _getM_useDepthBufferFor2D(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSGDefaultRenderContext::m_useDepthBufferFor2D'.
+    """
+    #  reads the data member bool
+    #      QSGDefaultRenderContext::m_useDepthBufferFor2D
+    return self.uglySide.call(
+        'ritual_get_23QSGDefaultRenderContext21m_useDepthBufferFor2D',
+    )
+
+  @m_glyphCacheResourceUpdates.GET
+  def _getM_glyphCacheResourceUpdates(
+      self,
+  ) -> Optional[QRhiResourceUpdateBatch]:
+    """
+    Reads Qt's data member 'QRhiResourceUpdateBatch *
+    QSGDefaultRenderContext::m_glyphCacheResourceUpdates'.
+    """
+    #  reads the data member QRhiResourceUpdateBatch *
+    #      QSGDefaultRenderContext::m_glyphCacheResourceUpdates
+    address = self.uglySide.call(
+        'ritual_get_23QSGDefaultRenderContext27m_glyphCacheResourceUpdates',
+    )
+    from ..QtGui import QRhiResourceUpdateBatch
+    return QRhiResourceUpdateBatch._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -551,6 +911,161 @@ class QSGDefaultRenderContext(QSGRenderContext):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_initParams.SET
+  def _setM_initParams(self, value: InitParams) -> None:
+    """
+    Writes Qt's data member 'QSGDefaultRenderContext::InitParams
+    QSGDefaultRenderContext::m_initParams'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGDefaultRenderContext.InitParams):
+      raise TypeException(
+          'm_initParams', value, QSGDefaultRenderContext.InitParams)
+    #  writes the data member InitParams
+    #      QSGDefaultRenderContext::m_initParams
+    self.uglySide.call(
+        'ritual_set_23QSGDefaultRenderContext12m_initParams',
+        self._valueOf(value),
+    )
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QSGDefaultRenderContext::m_rhi'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QSGDefaultRenderContext::m_rhi
+    self.uglySide.call(
+        'ritual_set_23QSGDefaultRenderContext5m_rhi', self._addressOf(value),
+    )
+
+  @m_maxTextureSize.SET
+  def _setM_maxTextureSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGDefaultRenderContext::m_maxTextureSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxTextureSize', value, int)
+    #  writes the data member int QSGDefaultRenderContext::m_maxTextureSize
+    self.uglySide.call(
+        'ritual_set_23QSGDefaultRenderContext16m_maxTextureSize', value,
+    )
+
+  @m_rhiAtlasManager.SET
+  def _setM_rhiAtlasManager(self, value: QSGRhiAtlasTexture.Manager) -> None:
+    """
+    Writes Qt's data member 'QSGRhiAtlasTexture::Manager *
+    QSGDefaultRenderContext::m_rhiAtlasManager'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGRhiAtlasTexture.Manager, NoneType)):
+      raise TypeException(
+          'm_rhiAtlasManager', value, QSGRhiAtlasTexture.Manager, NoneType)
+    #  writes the data member QSGRhiAtlasTexture::Manager *
+    #      QSGDefaultRenderContext::m_rhiAtlasManager
+    self.uglySide.call(
+        'ritual_set_23QSGDefaultRenderContext17m_rhiAtlasManager',
+        self._addressOf(value),
+    )
+
+  @m_currentFrameCommandBuffer.SET
+  def _setM_currentFrameCommandBuffer(
+      self,
+      value: QRhiCommandBuffer,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRhiCommandBuffer *
+    QSGDefaultRenderContext::m_currentFrameCommandBuffer'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiCommandBuffer
+    if not isinstance(value, (QRhiCommandBuffer, NoneType)):
+      raise TypeException(
+          'm_currentFrameCommandBuffer', value, QRhiCommandBuffer, NoneType)
+    #  writes the data member QRhiCommandBuffer *
+    #      QSGDefaultRenderContext::m_currentFrameCommandBuffer
+    self.uglySide.call(
+        'ritual_set_23QSGDefaultRenderContext27m_currentFrameCommandBuffer',
+        self._addressOf(value),
+    )
+
+  @m_currentFrameRenderPass.SET
+  def _setM_currentFrameRenderPass(
+      self,
+      value: QRhiRenderPassDescriptor,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderPassDescriptor *
+    QSGDefaultRenderContext::m_currentFrameRenderPass'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiRenderPassDescriptor
+    if not isinstance(value, (QRhiRenderPassDescriptor, NoneType)):
+      raise TypeException(
+          'm_currentFrameRenderPass', value, QRhiRenderPassDescriptor, NoneType)
+    #  writes the data member QRhiRenderPassDescriptor *
+    #      QSGDefaultRenderContext::m_currentFrameRenderPass
+    self.uglySide.call(
+        'ritual_set_23QSGDefaultRenderContext24m_currentFrameRenderPass',
+        self._addressOf(value),
+    )
+
+  @m_currentDevicePixelRatio.SET
+  def _setM_currentDevicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QSGDefaultRenderContext::m_currentDevicePixelRatio'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_currentDevicePixelRatio', value, int, float)
+    #  writes the data member qreal
+    #      QSGDefaultRenderContext::m_currentDevicePixelRatio
+    self.uglySide.call(
+        'ritual_set_23QSGDefaultRenderContext25m_currentDevicePixelRatio',
+        value,
+    )
+
+  @m_useDepthBufferFor2D.SET
+  def _setM_useDepthBufferFor2D(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGDefaultRenderContext::m_useDepthBufferFor2D'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useDepthBufferFor2D', value, bool)
+    #  writes the data member bool
+    #      QSGDefaultRenderContext::m_useDepthBufferFor2D
+    self.uglySide.call(
+        'ritual_set_23QSGDefaultRenderContext21m_useDepthBufferFor2D', value,
+    )
+
+  @m_glyphCacheResourceUpdates.SET
+  def _setM_glyphCacheResourceUpdates(
+      self,
+      value: QRhiResourceUpdateBatch,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRhiResourceUpdateBatch *
+    QSGDefaultRenderContext::m_glyphCacheResourceUpdates'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiResourceUpdateBatch
+    if not isinstance(value, (QRhiResourceUpdateBatch, NoneType)):
+      raise TypeException(
+          'm_glyphCacheResourceUpdates', value, QRhiResourceUpdateBatch, NoneType)
+    #  writes the data member QRhiResourceUpdateBatch *
+    #      QSGDefaultRenderContext::m_glyphCacheResourceUpdates
+    self.uglySide.call(
+        'ritual_set_23QSGDefaultRenderContext27m_glyphCacheResourceUpdates',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

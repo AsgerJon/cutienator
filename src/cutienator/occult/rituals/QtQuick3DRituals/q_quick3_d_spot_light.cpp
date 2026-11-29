@@ -472,3 +472,80 @@ QSSGRenderGraphObject *ritual_own_ZN17QQuick3DSpotLight17updateSpatialNodeEP21QS
   return static_cast<OwnQQuick3DSpotLight *>(self)->OwnQQuick3DSpotLight::updateSpatialNode(
       node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QQuick3DSpotLight::m_constantFade
+extern "C" Q_DECL_EXPORT
+float ritual_get_17QQuick3DSpotLight14m_constantFade(
+    QQuick3DSpotLight *self) {
+  return self->m_constantFade;
+}
+
+//  writes the data member float QQuick3DSpotLight::m_constantFade
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuick3DSpotLight14m_constantFade(
+    QQuick3DSpotLight *self,
+    float value) {
+  self->m_constantFade = value;
+}
+
+//  reads the data member float QQuick3DSpotLight::m_linearFade
+extern "C" Q_DECL_EXPORT
+float ritual_get_17QQuick3DSpotLight12m_linearFade(QQuick3DSpotLight *self) {
+  return self->m_linearFade;
+}
+
+//  writes the data member float QQuick3DSpotLight::m_linearFade
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuick3DSpotLight12m_linearFade(
+    QQuick3DSpotLight *self,
+    float value) {
+  self->m_linearFade = value;
+}
+
+//  reads the data member float QQuick3DSpotLight::m_quadraticFade
+extern "C" Q_DECL_EXPORT
+float ritual_get_17QQuick3DSpotLight15m_quadraticFade(
+    QQuick3DSpotLight *self) {
+  return self->m_quadraticFade;
+}
+
+//  writes the data member float QQuick3DSpotLight::m_quadraticFade
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuick3DSpotLight15m_quadraticFade(
+    QQuick3DSpotLight *self,
+    float value) {
+  self->m_quadraticFade = value;
+}
+
+//  reads the data member float QQuick3DSpotLight::m_coneAngle
+extern "C" Q_DECL_EXPORT
+float ritual_get_17QQuick3DSpotLight11m_coneAngle(QQuick3DSpotLight *self) {
+  return self->m_coneAngle;
+}
+
+//  writes the data member float QQuick3DSpotLight::m_coneAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuick3DSpotLight11m_coneAngle(
+    QQuick3DSpotLight *self,
+    float value) {
+  self->m_coneAngle = value;
+}
+
+//  reads the data member float QQuick3DSpotLight::m_innerConeAngle
+extern "C" Q_DECL_EXPORT
+float ritual_get_17QQuick3DSpotLight16m_innerConeAngle(
+    QQuick3DSpotLight *self) {
+  return self->m_innerConeAngle;
+}
+
+//  writes the data member float QQuick3DSpotLight::m_innerConeAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuick3DSpotLight16m_innerConeAngle(
+    QQuick3DSpotLight *self,
+    float value) {
+  self->m_innerConeAngle = value;
+}

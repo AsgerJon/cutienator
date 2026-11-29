@@ -36,6 +36,27 @@
     ],
     "ritual_ZNK10Qt3DRender10RayCasting6QRay3D7isValidEv": [
       "bool", "address"
+    ],
+    "ritual_ZN10Qt3DRender10RayCasting6QRay3DC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender10RayCasting6QRay3D8m_origin": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender10RayCasting6QRay3D8m_origin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender10RayCasting6QRay3D11m_direction": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender10RayCasting6QRay3D11m_direction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender10RayCasting6QRay3D10m_distance": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender10RayCasting6QRay3D10m_distance": [
+      "nothing", "address", "float"
     ]
   }
 }

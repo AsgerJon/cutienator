@@ -57,6 +57,8 @@ class QAudioListener(QObject):
     'QAudioListenerPrivate', which has no cute class yet.
   - Qt's 'const QAudioListenerPrivate *QAudioListener::d_func() const': gives
     'QAudioListenerPrivate', which has no cute class yet.
+  - Qt's 'reads the data member void * QAudioListener::unused': gives 'void',
+    which has no cute class yet.
 
   What to expect
   --------------

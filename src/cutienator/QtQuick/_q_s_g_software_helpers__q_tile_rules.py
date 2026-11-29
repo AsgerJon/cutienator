@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -36,7 +39,9 @@ class QTileRules(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSGSoftwareHelpers::QTileRules yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QSGSoftwareHelpers::QTileRules that Python can read are attributes, 2 in
+  all: 'horizontal', 'vertical'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,6 +93,13 @@ class QTileRules(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSoftwareHelpers::QTileRules, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  horizontal = Field()
+  vertical = Field()
 
   #  Virtual Variables
 
@@ -95,9 +107,64 @@ class QTileRules(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @horizontal.GET
+  def _getHorizontal(self) -> Qt.TileRule:
+    """
+    Reads Qt's data member 'Qt::TileRule
+    QSGSoftwareHelpers::QTileRules::horizontal'.
+    """
+    #  reads the data member Qt::TileRule
+    #      QSGSoftwareHelpers::QTileRules::horizontal
+    return Qt.TileRule(self.uglySide.call(
+        'ritual_get_18QSGSoftwareHelpers10QTileRules10horizontal',
+    ))
+
+  @vertical.GET
+  def _getVertical(self) -> Qt.TileRule:
+    """
+    Reads Qt's data member 'Qt::TileRule
+    QSGSoftwareHelpers::QTileRules::vertical'.
+    """
+    #  reads the data member Qt::TileRule
+    #      QSGSoftwareHelpers::QTileRules::vertical
+    return Qt.TileRule(self.uglySide.call(
+        'ritual_get_18QSGSoftwareHelpers10QTileRules8vertical',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @horizontal.SET
+  def _setHorizontal(self, value: Qt.TileRule) -> None:
+    """
+    Writes Qt's data member 'Qt::TileRule
+    QSGSoftwareHelpers::QTileRules::horizontal'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.TileRule):
+      raise TypeException('horizontal', value, Qt.TileRule)
+    #  writes the data member Qt::TileRule
+    #      QSGSoftwareHelpers::QTileRules::horizontal
+    self.uglySide.call(
+        'ritual_set_18QSGSoftwareHelpers10QTileRules10horizontal',
+        value.value,
+    )
+
+  @vertical.SET
+  def _setVertical(self, value: Qt.TileRule) -> None:
+    """
+    Writes Qt's data member 'Qt::TileRule
+    QSGSoftwareHelpers::QTileRules::vertical'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.TileRule):
+      raise TypeException('vertical', value, Qt.TileRule)
+    #  writes the data member Qt::TileRule
+    #      QSGSoftwareHelpers::QTileRules::vertical
+    self.uglySide.call(
+        'ritual_set_18QSGSoftwareHelpers10QTileRules8vertical', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +173,18 @@ class QTileRules(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTileRules:
+    """
+    Gives a new QSGSoftwareHelpers::QTileRules made by Qt's copy constructor:
+    a C++ QSGSoftwareHelpers::QTileRules of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QTileRules(self)
+
+  def __deepcopy__(self, memo: dict) -> QTileRules:
+    """As '__copy__': C++ copies a QSGSoftwareHelpers::QTileRules whole."""
+    return QTileRules(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,6 +242,31 @@ class QTileRules(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTileRules, lambda: Rituals.call(
         'ritual_ZN18QSGSoftwareHelpers10QTileRulesC1EN2Qt8TileRuleE',
         rule.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTileRules) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGSoftwareHelpers::QTileRules::QTileRules(const
+    QSGSoftwareHelpers::QTileRules &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgsoftwarehelpers-qtilerules.html#QTileRules
+
+    Parameters
+    ----------
+
+    other : QTileRules
+      Passed on as a value: Qt reads the C++ QSGSoftwareHelpers::QTileRules,
+      which stays Python's own.
+    """
+    #  QSGSoftwareHelpers::QTileRules::QTileRules(const
+    #      QSGSoftwareHelpers::QTileRules &other)
+    self._noteCreation(QTileRules, lambda: Rituals.call(
+        'ritual_ZN18QSGSoftwareHelpers10QTileRulesC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

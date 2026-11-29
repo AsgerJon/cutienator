@@ -187,6 +187,18 @@ class QHelpFilterData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHelpFilterData:
+    """
+    Gives a new QHelpFilterData made by Qt's copy constructor: a C++
+    QHelpFilterData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHelpFilterData(self)
+
+  def __deepcopy__(self, memo: dict) -> QHelpFilterData:
+    """As '__copy__': C++ copies a QHelpFilterData whole."""
+    return QHelpFilterData(self)
+
   @overload(THIS)
   def __eq__(self, other: QHelpFilterData) -> bool:
     """

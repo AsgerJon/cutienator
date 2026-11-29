@@ -43,6 +43,11 @@
     ],
     "ritual_ZN16QUntypedBindableC2I9QPropertyI7QStringEEEPT_": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN16QUntypedBindableC1ERKS_": ["address", "address"],
+    "ritual_get_16QUntypedBindable4data": ["address", "address"],
+    "ritual_set_16QUntypedBindable4data": ["nothing", "address", "address"],
+    "ritual_get_16QUntypedBindable5iface": ["address", "address"],
+    "ritual_set_16QUntypedBindable5iface": ["nothing", "address", "address"]
   }
 }

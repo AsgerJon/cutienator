@@ -913,3 +913,128 @@ void ritual_drop_Qt3DRender_QTextureFromSourceGenerator__Qt3DRender_QTextureData
     Qt3DRender::QTextureDataPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+#include <Qt3DCore/qnodeid.h>
+
+//  reads the data member QUrl Qt3DRender::QTextureFromSourceGenerator::m_url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_10Qt3DRender27QTextureFromSourceGenerator5m_url(
+    Qt3DRender::QTextureFromSourceGenerator *self) {
+  return &self->m_url;
+}
+
+//  writes the data member QUrl
+//      Qt3DRender::QTextureFromSourceGenerator::m_url
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender27QTextureFromSourceGenerator5m_url(
+    Qt3DRender::QTextureFromSourceGenerator *self,
+    const QUrl *value) {
+  self->m_url = *value;
+}
+
+//  reads the data member QAbstractTexture::Status
+//      Qt3DRender::QTextureFromSourceGenerator::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTexture::Status ritual_get_10Qt3DRender27QTextureFromSourceGenerator8m_status(
+    Qt3DRender::QTextureFromSourceGenerator *self) {
+  return self->m_status;
+}
+
+//  writes the data member QAbstractTexture::Status
+//      Qt3DRender::QTextureFromSourceGenerator::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender27QTextureFromSourceGenerator8m_status(
+    Qt3DRender::QTextureFromSourceGenerator *self,
+    Qt3DRender::QAbstractTexture::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::QTextureFromSourceGenerator::m_mirrored
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender27QTextureFromSourceGenerator10m_mirrored(
+    Qt3DRender::QTextureFromSourceGenerator *self) {
+  return self->m_mirrored;
+}
+
+//  writes the data member bool
+//      Qt3DRender::QTextureFromSourceGenerator::m_mirrored
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender27QTextureFromSourceGenerator10m_mirrored(
+    Qt3DRender::QTextureFromSourceGenerator *self,
+    bool value) {
+  self->m_mirrored = value;
+}
+
+//  reads the data member QByteArray
+//      Qt3DRender::QTextureFromSourceGenerator::m_sourceData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10Qt3DRender27QTextureFromSourceGenerator12m_sourceData(
+    Qt3DRender::QTextureFromSourceGenerator *self) {
+  return &self->m_sourceData;
+}
+
+//  writes the data member QByteArray
+//      Qt3DRender::QTextureFromSourceGenerator::m_sourceData
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender27QTextureFromSourceGenerator12m_sourceData(
+    Qt3DRender::QTextureFromSourceGenerator *self,
+    const QByteArray *value) {
+  self->m_sourceData = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::QTextureFromSourceGenerator::m_texture
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender27QTextureFromSourceGenerator9m_texture(
+    Qt3DRender::QTextureFromSourceGenerator *self) {
+  return &self->m_texture;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::QTextureFromSourceGenerator::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender27QTextureFromSourceGenerator9m_texture(
+    Qt3DRender::QTextureFromSourceGenerator *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_texture = *value;
+}
+
+//  reads the data member Qt3DCore::QAspectEngine *
+//      Qt3DRender::QTextureFromSourceGenerator::m_engine
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectEngine *ritual_get_10Qt3DRender27QTextureFromSourceGenerator8m_engine(
+    Qt3DRender::QTextureFromSourceGenerator *self) {
+  return self->m_engine;
+}
+
+//  writes the data member Qt3DCore::QAspectEngine *
+//      Qt3DRender::QTextureFromSourceGenerator::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender27QTextureFromSourceGenerator8m_engine(
+    Qt3DRender::QTextureFromSourceGenerator *self,
+    Qt3DCore::QAspectEngine *value) {
+  self->m_engine = value;
+}
+
+//  reads the data member QAbstractTexture::TextureFormat
+//      Qt3DRender::QTextureFromSourceGenerator::m_format
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTexture::TextureFormat ritual_get_10Qt3DRender27QTextureFromSourceGenerator8m_format(
+    Qt3DRender::QTextureFromSourceGenerator *self) {
+  return self->m_format;
+}
+
+//  writes the data member QAbstractTexture::TextureFormat
+//      Qt3DRender::QTextureFromSourceGenerator::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender27QTextureFromSourceGenerator8m_format(
+    Qt3DRender::QTextureFromSourceGenerator *self,
+    Qt3DRender::QAbstractTexture::TextureFormat value) {
+  self->m_format = value;
+}

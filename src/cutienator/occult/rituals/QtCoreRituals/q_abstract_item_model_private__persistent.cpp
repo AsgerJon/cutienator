@@ -83,3 +83,21 @@ void ritual_ZN25QAbstractItemModelPrivate10PersistentD1Ev(
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  QAbstractItemModelPrivate::Persistent::Persistent(const
+//      QAbstractItemModelPrivate::Persistent &other)
+extern "C" Q_DECL_EXPORT
+QAbstractItemModelPrivate::Persistent *ritual_ZN25QAbstractItemModelPrivate10PersistentC1ERKS0_(
+    const QAbstractItemModelPrivate::Persistent *other) {
+  return new QAbstractItemModelPrivate::Persistent(*other);
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

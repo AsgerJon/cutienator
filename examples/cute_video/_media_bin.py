@@ -191,7 +191,7 @@ class MediaBin(QWidget):
     item = self.getProject().getMedia()[index]
     text = str(index)
     mime = QMimeData()
-    mime.setData(self.MEDIA_MIME, QByteArray(text, len(text)))
+    mime.setData(self.MEDIA_MIME, QByteArray(text.encode()))
     drag = QDrag(self)
     drag.setMimeData(mime)
     if item.getThumbnail() is not None:

@@ -7,6 +7,46 @@
   "sigils": {
     "ritual_ZN10QZipReader8FileInfoC1Ev": ["address"],
     "ritual_ZNK10QZipReader8FileInfo7isValidEv": ["bool", "address"],
-    "ritual_ZN10QZipReader8FileInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN10QZipReader8FileInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN10QZipReader8FileInfoC1ERKS0_": ["address", "address"],
+    "ritual_get_10QZipReader8FileInfo8filePath": ["text", "address"],
+    "ritual_set_10QZipReader8FileInfo8filePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10QZipReader8FileInfo5isDir": ["unsigned int", "address"],
+    "ritual_set_10QZipReader8FileInfo5isDir": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QZipReader8FileInfo6isFile": ["unsigned int", "address"],
+    "ritual_set_10QZipReader8FileInfo6isFile": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QZipReader8FileInfo9isSymLink": ["unsigned int", "address"],
+    "ritual_set_10QZipReader8FileInfo9isSymLink": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QZipReader8FileInfo11permissions": ["int", "address"],
+    "ritual_set_10QZipReader8FileInfo11permissions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10QZipReader8FileInfo3crc": ["unsigned int", "address"],
+    "ritual_set_10QZipReader8FileInfo3crc": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QZipReader8FileInfo4size": ["long long", "address"],
+    "ritual_set_10QZipReader8FileInfo4size": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_10QZipReader8FileInfo12lastModified": ["address", "address"],
+    "ritual_set_10QZipReader8FileInfo12lastModified": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QZipReader__FileInfo": ["address"],
+    "ritual_list_add_QZipReader__FileInfo": ["nothing", "address", "address"],
+    "ritual_list_size_QZipReader__FileInfo": ["long long", "address"],
+    "ritual_list_at_QZipReader__FileInfo": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QZipReader__FileInfo": ["nothing", "address"]
   }
 }

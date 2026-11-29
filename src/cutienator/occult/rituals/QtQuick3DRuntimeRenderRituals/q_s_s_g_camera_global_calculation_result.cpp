@@ -13,3 +13,53 @@ void ritual_ZN33QSSGCameraGlobalCalculationResultD1Ev(
     QSSGCameraGlobalCalculationResult *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGCameraGlobalCalculationResult::QSSGCameraGlobalCalculationResult()
+extern "C" Q_DECL_EXPORT
+QSSGCameraGlobalCalculationResult *ritual_ZN33QSSGCameraGlobalCalculationResultC1Ev() {
+  return new QSSGCameraGlobalCalculationResult();
+}
+
+//  QSSGCameraGlobalCalculationResult::QSSGCameraGlobalCalculationResult(cons
+//      t QSSGCameraGlobalCalculationResult &other)
+extern "C" Q_DECL_EXPORT
+QSSGCameraGlobalCalculationResult *ritual_ZN33QSSGCameraGlobalCalculationResultC1ERKS_(
+    const QSSGCameraGlobalCalculationResult *other) {
+  return new QSSGCameraGlobalCalculationResult(*other);
+}
+
+//  reads the data member bool QSSGCameraGlobalCalculationResult::m_wasDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_33QSSGCameraGlobalCalculationResult10m_wasDirty(
+    QSSGCameraGlobalCalculationResult *self) {
+  return self->m_wasDirty;
+}
+
+//  writes the data member bool QSSGCameraGlobalCalculationResult::m_wasDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QSSGCameraGlobalCalculationResult10m_wasDirty(
+    QSSGCameraGlobalCalculationResult *self,
+    bool value) {
+  self->m_wasDirty = value;
+}
+
+//  reads the data member bool
+//      QSSGCameraGlobalCalculationResult::m_computeFrustumSucceeded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_33QSSGCameraGlobalCalculationResult25m_computeFrustumSucceeded(
+    QSSGCameraGlobalCalculationResult *self) {
+  return self->m_computeFrustumSucceeded;
+}
+
+//  writes the data member bool
+//      QSSGCameraGlobalCalculationResult::m_computeFrustumSucceeded
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QSSGCameraGlobalCalculationResult25m_computeFrustumSucceeded(
+    QSSGCameraGlobalCalculationResult *self,
+    bool value) {
+  self->m_computeFrustumSucceeded = value;
+}

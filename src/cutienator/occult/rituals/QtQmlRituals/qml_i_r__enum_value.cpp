@@ -12,3 +12,34 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN5QmlIR9EnumValueD1Ev(QmlIR::EnumValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QmlIR::EnumValue::EnumValue()
+extern "C" Q_DECL_EXPORT
+QmlIR::EnumValue *ritual_ZN5QmlIR9EnumValueC1Ev() {
+  return new QmlIR::EnumValue();
+}
+
+//  QmlIR::EnumValue::EnumValue(const QmlIR::EnumValue &other)
+extern "C" Q_DECL_EXPORT
+QmlIR::EnumValue *ritual_ZN5QmlIR9EnumValueC1ERKS0_(
+    const QmlIR::EnumValue *other) {
+  return new QmlIR::EnumValue(*other);
+}
+
+//  reads the data member EnumValue * QmlIR::EnumValue::next
+extern "C" Q_DECL_EXPORT
+QmlIR::EnumValue *ritual_get_5QmlIR9EnumValue4next(QmlIR::EnumValue *self) {
+  return self->next;
+}
+
+//  writes the data member EnumValue * QmlIR::EnumValue::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR9EnumValue4next(
+    QmlIR::EnumValue *self,
+    QmlIR::EnumValue *value) {
+  self->next = value;
+}

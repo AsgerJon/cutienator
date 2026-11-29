@@ -1868,3 +1868,943 @@ void ritual_drop_QQuickItemPrivate__QQmlListProperty_QQuickTransition(
     QQmlListProperty<QQuickTransition> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickAnchors * QQuickItemPrivate::_anchors
+extern "C" Q_DECL_EXPORT
+QQuickAnchors *ritual_get_17QQuickItemPrivate8_anchors(
+    QQuickItemPrivate *self) {
+  return self->_anchors;
+}
+
+//  writes the data member QQuickAnchors * QQuickItemPrivate::_anchors
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate8_anchors(
+    QQuickItemPrivate *self,
+    QQuickAnchors *value) {
+  self->_anchors = value;
+}
+
+//  reads the data member QList<QQuickItemPrivate::ChangeListener>
+//      QQuickItemPrivate::changeListeners
+extern "C" Q_DECL_EXPORT
+QList<QQuickItemPrivate::ChangeListener> *ritual_get_17QQuickItemPrivate15changeListeners(
+    QQuickItemPrivate *self) {
+  return &self->changeListeners;
+}
+
+//  writes the data member QList<QQuickItemPrivate::ChangeListener>
+//      QQuickItemPrivate::changeListeners
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate15changeListeners(
+    QQuickItemPrivate *self,
+    const QList<QQuickItemPrivate::ChangeListener> *value) {
+  self->changeListeners = *value;
+}
+
+//  reads the data member QQuickStateGroup * QQuickItemPrivate::_stateGroup
+extern "C" Q_DECL_EXPORT
+QQuickStateGroup *ritual_get_17QQuickItemPrivate11_stateGroup(
+    QQuickItemPrivate *self) {
+  return self->_stateGroup;
+}
+
+//  writes the data member QQuickStateGroup * QQuickItemPrivate::_stateGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate11_stateGroup(
+    QQuickItemPrivate *self,
+    QQuickStateGroup *value) {
+  self->_stateGroup = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::flags
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate5flags(QQuickItemPrivate *self) {
+  return self->flags;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate5flags(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->flags = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::widthValidFlag
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate14widthValidFlag(
+    QQuickItemPrivate *self) {
+  return self->widthValidFlag;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::widthValidFlag
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate14widthValidFlag(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->widthValidFlag = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::heightValidFlag
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate15heightValidFlag(
+    QQuickItemPrivate *self) {
+  return self->heightValidFlag;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::heightValidFlag
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate15heightValidFlag(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->heightValidFlag = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::componentComplete
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate17componentComplete(
+    QQuickItemPrivate *self) {
+  return self->componentComplete;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate17componentComplete(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->componentComplete = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::keepMouse
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate9keepMouse(QQuickItemPrivate *self) {
+  return self->keepMouse;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::keepMouse
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate9keepMouse(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->keepMouse = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::keepTouch
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate9keepTouch(QQuickItemPrivate *self) {
+  return self->keepTouch;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::keepTouch
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate9keepTouch(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->keepTouch = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::hoverEnabled
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate12hoverEnabled(
+    QQuickItemPrivate *self) {
+  return self->hoverEnabled;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::hoverEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate12hoverEnabled(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->hoverEnabled = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::smooth
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate6smooth(QQuickItemPrivate *self) {
+  return self->smooth;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::smooth
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate6smooth(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->smooth = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::antialiasing
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate12antialiasing(
+    QQuickItemPrivate *self) {
+  return self->antialiasing;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::antialiasing
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate12antialiasing(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->antialiasing = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::focus
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate5focus(QQuickItemPrivate *self) {
+  return self->focus;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::focus
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate5focus(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->focus = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::activeFocus
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate11activeFocus(
+    QQuickItemPrivate *self) {
+  return self->activeFocus;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::activeFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate11activeFocus(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->activeFocus = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::notifiedFocus
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate13notifiedFocus(
+    QQuickItemPrivate *self) {
+  return self->notifiedFocus;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::notifiedFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate13notifiedFocus(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->notifiedFocus = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::notifiedActiveFocus
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate19notifiedActiveFocus(
+    QQuickItemPrivate *self) {
+  return self->notifiedActiveFocus;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::notifiedActiveFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate19notifiedActiveFocus(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->notifiedActiveFocus = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::filtersChildMouseEvents
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate23filtersChildMouseEvents(
+    QQuickItemPrivate *self) {
+  return self->filtersChildMouseEvents;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::filtersChildMouseEvents
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate23filtersChildMouseEvents(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->filtersChildMouseEvents = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::explicitVisible
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate15explicitVisible(
+    QQuickItemPrivate *self) {
+  return self->explicitVisible;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::explicitVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate15explicitVisible(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->explicitVisible = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::effectiveVisible
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate16effectiveVisible(
+    QQuickItemPrivate *self) {
+  return self->effectiveVisible;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::effectiveVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate16effectiveVisible(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->effectiveVisible = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::explicitEnable
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate14explicitEnable(
+    QQuickItemPrivate *self) {
+  return self->explicitEnable;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::explicitEnable
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate14explicitEnable(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->explicitEnable = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::effectiveEnable
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate15effectiveEnable(
+    QQuickItemPrivate *self) {
+  return self->effectiveEnable;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::effectiveEnable
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate15effectiveEnable(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->effectiveEnable = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::polishScheduled
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate15polishScheduled(
+    QQuickItemPrivate *self) {
+  return self->polishScheduled;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::polishScheduled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate15polishScheduled(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->polishScheduled = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::inheritedLayoutMirror
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate21inheritedLayoutMirror(
+    QQuickItemPrivate *self) {
+  return self->inheritedLayoutMirror;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::inheritedLayoutMirror
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate21inheritedLayoutMirror(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->inheritedLayoutMirror = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::effectiveLayoutMirror
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate21effectiveLayoutMirror(
+    QQuickItemPrivate *self) {
+  return self->effectiveLayoutMirror;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::effectiveLayoutMirror
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate21effectiveLayoutMirror(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->effectiveLayoutMirror = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::isMirrorImplicit
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate16isMirrorImplicit(
+    QQuickItemPrivate *self) {
+  return self->isMirrorImplicit;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::isMirrorImplicit
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate16isMirrorImplicit(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->isMirrorImplicit = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::inheritMirrorFromParent
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate23inheritMirrorFromParent(
+    QQuickItemPrivate *self) {
+  return self->inheritMirrorFromParent;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::inheritMirrorFromParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate23inheritMirrorFromParent(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->inheritMirrorFromParent = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::inheritMirrorFromItem
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate21inheritMirrorFromItem(
+    QQuickItemPrivate *self) {
+  return self->inheritMirrorFromItem;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::inheritMirrorFromItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate21inheritMirrorFromItem(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->inheritMirrorFromItem = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::isAccessible
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate12isAccessible(
+    QQuickItemPrivate *self) {
+  return self->isAccessible;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::isAccessible
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate12isAccessible(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->isAccessible = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::culled
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate6culled(QQuickItemPrivate *self) {
+  return self->culled;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::culled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate6culled(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->culled = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::hasCursor
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate9hasCursor(QQuickItemPrivate *self) {
+  return self->hasCursor;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::hasCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate9hasCursor(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->hasCursor = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::subtreeCursorEnabled
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate20subtreeCursorEnabled(
+    QQuickItemPrivate *self) {
+  return self->subtreeCursorEnabled;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::subtreeCursorEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate20subtreeCursorEnabled(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->subtreeCursorEnabled = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::subtreeHoverEnabled
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate19subtreeHoverEnabled(
+    QQuickItemPrivate *self) {
+  return self->subtreeHoverEnabled;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::subtreeHoverEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate19subtreeHoverEnabled(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->subtreeHoverEnabled = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::activeFocusOnTab
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate16activeFocusOnTab(
+    QQuickItemPrivate *self) {
+  return self->activeFocusOnTab;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::activeFocusOnTab
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate16activeFocusOnTab(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->activeFocusOnTab = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::implicitAntialiasing
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate20implicitAntialiasing(
+    QQuickItemPrivate *self) {
+  return self->implicitAntialiasing;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::implicitAntialiasing
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate20implicitAntialiasing(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->implicitAntialiasing = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::antialiasingValid
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate17antialiasingValid(
+    QQuickItemPrivate *self) {
+  return self->antialiasingValid;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::antialiasingValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate17antialiasingValid(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->antialiasingValid = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::isTabFence
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate10isTabFence(QQuickItemPrivate *self) {
+  return self->isTabFence;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::isTabFence
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate10isTabFence(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->isTabFence = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::replayingPressEvent
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate19replayingPressEvent(
+    QQuickItemPrivate *self) {
+  return self->replayingPressEvent;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::replayingPressEvent
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate19replayingPressEvent(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->replayingPressEvent = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::touchEnabled
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate12touchEnabled(
+    QQuickItemPrivate *self) {
+  return self->touchEnabled;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::touchEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate12touchEnabled(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->touchEnabled = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::hasCursorHandler
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate16hasCursorHandler(
+    QQuickItemPrivate *self) {
+  return self->hasCursorHandler;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::hasCursorHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate16hasCursorHandler(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->hasCursorHandler = value;
+}
+
+//  reads the data member quint32
+//      QQuickItemPrivate::maybeHasSubsceneDeliveryAgent
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate29maybeHasSubsceneDeliveryAgent(
+    QQuickItemPrivate *self) {
+  return self->maybeHasSubsceneDeliveryAgent;
+}
+
+//  writes the data member quint32
+//      QQuickItemPrivate::maybeHasSubsceneDeliveryAgent
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate29maybeHasSubsceneDeliveryAgent(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->maybeHasSubsceneDeliveryAgent = value;
+}
+
+//  reads the data member quint32
+//      QQuickItemPrivate::subtreeTransformChangedEnabled
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate30subtreeTransformChangedEnabled(
+    QQuickItemPrivate *self) {
+  return self->subtreeTransformChangedEnabled;
+}
+
+//  writes the data member quint32
+//      QQuickItemPrivate::subtreeTransformChangedEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate30subtreeTransformChangedEnabled(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->subtreeTransformChangedEnabled = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::inDestructor
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate12inDestructor(
+    QQuickItemPrivate *self) {
+  return self->inDestructor;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::inDestructor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate12inDestructor(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->inDestructor = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::focusReason
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate11focusReason(
+    QQuickItemPrivate *self) {
+  return self->focusReason;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::focusReason
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate11focusReason(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->focusReason = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::focusPolicy
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate11focusPolicy(
+    QQuickItemPrivate *self) {
+  return self->focusPolicy;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::focusPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate11focusPolicy(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->focusPolicy = value;
+}
+
+//  reads the data member quint32
+//      QQuickItemPrivate::eventHandlingChildrenWithinBounds
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate33eventHandlingChildrenWithinBounds(
+    QQuickItemPrivate *self) {
+  return self->eventHandlingChildrenWithinBounds;
+}
+
+//  writes the data member quint32
+//      QQuickItemPrivate::eventHandlingChildrenWithinBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate33eventHandlingChildrenWithinBounds(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->eventHandlingChildrenWithinBounds = value;
+}
+
+//  reads the data member quint32
+//      QQuickItemPrivate::eventHandlingChildrenWithinBoundsSet
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate36eventHandlingChildrenWithinBoundsSet(
+    QQuickItemPrivate *self) {
+  return self->eventHandlingChildrenWithinBoundsSet;
+}
+
+//  writes the data member quint32
+//      QQuickItemPrivate::eventHandlingChildrenWithinBoundsSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate36eventHandlingChildrenWithinBoundsSet(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->eventHandlingChildrenWithinBoundsSet = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::customOverlay
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate13customOverlay(
+    QQuickItemPrivate *self) {
+  return self->customOverlay;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::customOverlay
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate13customOverlay(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->customOverlay = value;
+}
+
+//  reads the data member quint32 QQuickItemPrivate::dirtyAttributes
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQuickItemPrivate15dirtyAttributes(
+    QQuickItemPrivate *self) {
+  return self->dirtyAttributes;
+}
+
+//  writes the data member quint32 QQuickItemPrivate::dirtyAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate15dirtyAttributes(
+    QQuickItemPrivate *self,
+    quint32 value) {
+  self->dirtyAttributes = value;
+}
+
+//  reads the data member QQuickItem * QQuickItemPrivate::nextDirtyItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_17QQuickItemPrivate13nextDirtyItem(
+    QQuickItemPrivate *self) {
+  return self->nextDirtyItem;
+}
+
+//  writes the data member QQuickItem * QQuickItemPrivate::nextDirtyItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate13nextDirtyItem(
+    QQuickItemPrivate *self,
+    QQuickItem *value) {
+  self->nextDirtyItem = value;
+}
+
+//  reads the data member QQuickItem ** QQuickItemPrivate::prevDirtyItem
+extern "C" Q_DECL_EXPORT
+QQuickItem **ritual_get_17QQuickItemPrivate13prevDirtyItem(
+    QQuickItemPrivate *self) {
+  return self->prevDirtyItem;
+}
+
+//  writes the data member QQuickItem ** QQuickItemPrivate::prevDirtyItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate13prevDirtyItem(
+    QQuickItemPrivate *self,
+    QQuickItem **value) {
+  self->prevDirtyItem = value;
+}
+
+//  reads the data member QQuickWindow * QQuickItemPrivate::window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_17QQuickItemPrivate6window(
+    QQuickItemPrivate *self) {
+  return self->window;
+}
+
+//  writes the data member QQuickWindow * QQuickItemPrivate::window
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate6window(
+    QQuickItemPrivate *self,
+    QQuickWindow *value) {
+  self->window = value;
+}
+
+//  reads the data member int QQuickItemPrivate::windowRefCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQuickItemPrivate14windowRefCount(QQuickItemPrivate *self) {
+  return self->windowRefCount;
+}
+
+//  writes the data member int QQuickItemPrivate::windowRefCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate14windowRefCount(
+    QQuickItemPrivate *self,
+    int value) {
+  self->windowRefCount = value;
+}
+
+//  reads the data member QQuickItem * QQuickItemPrivate::parentItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_17QQuickItemPrivate10parentItem(
+    QQuickItemPrivate *self) {
+  return self->parentItem;
+}
+
+//  writes the data member QQuickItem * QQuickItemPrivate::parentItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate10parentItem(
+    QQuickItemPrivate *self,
+    QQuickItem *value) {
+  self->parentItem = value;
+}
+
+//  reads the data member QList<QQuickItem *> QQuickItemPrivate::childItems
+extern "C" Q_DECL_EXPORT
+QList<QQuickItem *> *ritual_get_17QQuickItemPrivate10childItems(
+    QQuickItemPrivate *self) {
+  return &self->childItems;
+}
+
+//  writes the data member QList<QQuickItem *> QQuickItemPrivate::childItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate10childItems(
+    QQuickItemPrivate *self,
+    const QList<QQuickItem *> *value) {
+  self->childItems = *value;
+}
+
+//  reads the data member QList<QQuickItem *> *
+//      QQuickItemPrivate::sortedChildItems
+extern "C" Q_DECL_EXPORT
+QList<QQuickItem *> *ritual_get_17QQuickItemPrivate16sortedChildItems(
+    QQuickItemPrivate *self) {
+  return self->sortedChildItems;
+}
+
+//  writes the data member QList<QQuickItem *> *
+//      QQuickItemPrivate::sortedChildItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate16sortedChildItems(
+    QQuickItemPrivate *self,
+    QList<QQuickItem *> *value) {
+  self->sortedChildItems = value;
+}
+
+//  reads the data member qreal QQuickItemPrivate::implicitWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickItemPrivate13implicitWidth(
+    QQuickItemPrivate *self) {
+  return self->implicitWidth;
+}
+
+//  writes the data member qreal QQuickItemPrivate::implicitWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate13implicitWidth(
+    QQuickItemPrivate *self,
+    qreal value) {
+  self->implicitWidth = value;
+}
+
+//  reads the data member qreal QQuickItemPrivate::implicitHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickItemPrivate14implicitHeight(
+    QQuickItemPrivate *self) {
+  return self->implicitHeight;
+}
+
+//  writes the data member qreal QQuickItemPrivate::implicitHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate14implicitHeight(
+    QQuickItemPrivate *self,
+    qreal value) {
+  self->implicitHeight = value;
+}
+
+//  reads the data member qreal QQuickItemPrivate::baselineOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickItemPrivate14baselineOffset(
+    QQuickItemPrivate *self) {
+  return self->baselineOffset;
+}
+
+//  writes the data member qreal QQuickItemPrivate::baselineOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate14baselineOffset(
+    QQuickItemPrivate *self,
+    qreal value) {
+  self->baselineOffset = value;
+}
+
+//  reads the data member QList<QQuickTransform *>
+//      QQuickItemPrivate::transforms
+extern "C" Q_DECL_EXPORT
+QList<QQuickTransform *> *ritual_get_17QQuickItemPrivate10transforms(
+    QQuickItemPrivate *self) {
+  return &self->transforms;
+}
+
+//  writes the data member QList<QQuickTransform *>
+//      QQuickItemPrivate::transforms
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate10transforms(
+    QQuickItemPrivate *self,
+    const QList<QQuickTransform *> *value) {
+  self->transforms = *value;
+}
+
+//  reads the data member QSGTransformNode *
+//      QQuickItemPrivate::itemNodeInstance
+extern "C" Q_DECL_EXPORT
+QSGTransformNode *ritual_get_17QQuickItemPrivate16itemNodeInstance(
+    QQuickItemPrivate *self) {
+  return self->itemNodeInstance;
+}
+
+//  writes the data member QSGTransformNode *
+//      QQuickItemPrivate::itemNodeInstance
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate16itemNodeInstance(
+    QQuickItemPrivate *self,
+    QSGTransformNode *value) {
+  self->itemNodeInstance = value;
+}
+
+//  reads the data member QSGNode * QQuickItemPrivate::paintNode
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_get_17QQuickItemPrivate9paintNode(QQuickItemPrivate *self) {
+  return self->paintNode;
+}
+
+//  writes the data member QSGNode * QQuickItemPrivate::paintNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate9paintNode(
+    QQuickItemPrivate *self,
+    QSGNode *value) {
+  self->paintNode = value;
+}
+
+//  reads the data member QLayoutPolicy QQuickItemPrivate::szPolicy
+extern "C" Q_DECL_EXPORT
+QLayoutPolicy *ritual_get_17QQuickItemPrivate8szPolicy(
+    QQuickItemPrivate *self) {
+  return &self->szPolicy;
+}
+
+//  writes the data member QLayoutPolicy QQuickItemPrivate::szPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickItemPrivate8szPolicy(
+    QQuickItemPrivate *self,
+    const QLayoutPolicy *value) {
+  self->szPolicy = *value;
+}

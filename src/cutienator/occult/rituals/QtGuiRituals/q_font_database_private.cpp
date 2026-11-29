@@ -252,3 +252,68 @@ QFontEngine *ritual_ZN20QFontDatabasePrivate10loadEngineEiRK8QFontDefP12QtFontFa
       style,
       size);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QFontDatabasePrivate::count
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QFontDatabasePrivate5count(QFontDatabasePrivate *self) {
+  return self->count;
+}
+
+//  writes the data member int QFontDatabasePrivate::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFontDatabasePrivate5count(
+    QFontDatabasePrivate *self,
+    int value) {
+  self->count = value;
+}
+
+//  reads the data member QtFontFamily ** QFontDatabasePrivate::families
+extern "C" Q_DECL_EXPORT
+QtFontFamily **ritual_get_20QFontDatabasePrivate8families(
+    QFontDatabasePrivate *self) {
+  return self->families;
+}
+
+//  writes the data member QtFontFamily ** QFontDatabasePrivate::families
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFontDatabasePrivate8families(
+    QFontDatabasePrivate *self,
+    QtFontFamily **value) {
+  self->families = value;
+}
+
+//  reads the data member bool QFontDatabasePrivate::populated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QFontDatabasePrivate9populated(
+    QFontDatabasePrivate *self) {
+  return self->populated;
+}
+
+//  writes the data member bool QFontDatabasePrivate::populated
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFontDatabasePrivate9populated(
+    QFontDatabasePrivate *self,
+    bool value) {
+  self->populated = value;
+}
+
+//  reads the data member QList<ApplicationFont>
+//      QFontDatabasePrivate::applicationFonts
+extern "C" Q_DECL_EXPORT
+QList<QFontDatabasePrivate::ApplicationFont> *ritual_get_20QFontDatabasePrivate16applicationFonts(
+    QFontDatabasePrivate *self) {
+  return &self->applicationFonts;
+}
+
+//  writes the data member QList<ApplicationFont>
+//      QFontDatabasePrivate::applicationFonts
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFontDatabasePrivate16applicationFonts(
+    QFontDatabasePrivate *self,
+    const QList<QFontDatabasePrivate::ApplicationFont> *value) {
+  self->applicationFonts = *value;
+}

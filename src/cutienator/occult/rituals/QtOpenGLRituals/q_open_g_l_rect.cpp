@@ -35,3 +35,61 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QOpenGLRectD1Ev(QOpenGLRect *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QOpenGLRect::QOpenGLRect(const QOpenGLRect &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLRect *ritual_ZN11QOpenGLRectC1ERKS_(const QOpenGLRect *other) {
+  return new QOpenGLRect(*other);
+}
+
+//  reads the data member GLfloat QOpenGLRect::left
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_11QOpenGLRect4left(QOpenGLRect *self) {
+  return self->left;
+}
+
+//  writes the data member GLfloat QOpenGLRect::left
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QOpenGLRect4left(QOpenGLRect *self, GLfloat value) {
+  self->left = value;
+}
+
+//  reads the data member GLfloat QOpenGLRect::top
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_11QOpenGLRect3top(QOpenGLRect *self) {
+  return self->top;
+}
+
+//  writes the data member GLfloat QOpenGLRect::top
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QOpenGLRect3top(QOpenGLRect *self, GLfloat value) {
+  self->top = value;
+}
+
+//  reads the data member GLfloat QOpenGLRect::right
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_11QOpenGLRect5right(QOpenGLRect *self) {
+  return self->right;
+}
+
+//  writes the data member GLfloat QOpenGLRect::right
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QOpenGLRect5right(QOpenGLRect *self, GLfloat value) {
+  self->right = value;
+}
+
+//  reads the data member GLfloat QOpenGLRect::bottom
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_11QOpenGLRect6bottom(QOpenGLRect *self) {
+  return self->bottom;
+}
+
+//  writes the data member GLfloat QOpenGLRect::bottom
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QOpenGLRect6bottom(QOpenGLRect *self, GLfloat value) {
+  self->bottom = value;
+}

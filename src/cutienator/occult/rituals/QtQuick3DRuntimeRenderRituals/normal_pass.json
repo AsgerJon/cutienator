@@ -13,6 +13,20 @@
     ],
     "ritual_ZNK10NormalPass8passTypeEv": ["int", "address"],
     "ritual_ZN10NormalPass13resetForFrameEv": ["nothing", "address"],
-    "ritual_ZN10NormalPassD1Ev": ["nothing", "address"]
+    "ritual_ZN10NormalPassD1Ev": ["nothing", "address"],
+    "ritual_ZN10NormalPassC1Ev": ["address"],
+    "ritual_ZN10NormalPassC1ERKS_": ["address", "address"],
+    "ritual_get_10NormalPass19sortedOpaqueObjects": ["address", "address"],
+    "ritual_set_10NormalPass19sortedOpaqueObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10NormalPass2ps": ["address", "address"],
+    "ritual_set_10NormalPass2ps": ["nothing", "address", "address"],
+    "ritual_get_10NormalPass13normalTexture": ["address", "address"],
+    "ritual_set_10NormalPass13normalTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10NormalPass11depthBuffer": ["address", "address"],
+    "ritual_set_10NormalPass11depthBuffer": ["nothing", "address", "address"]
   }
 }

@@ -29,6 +29,22 @@
     ],
     "ritual_ZN10QRingChunk5resetEv": ["nothing", "address"],
     "ritual_ZN10QRingChunk5clearEv": ["nothing", "address"],
-    "ritual_ZN10QRingChunkD1Ev": ["nothing", "address"]
+    "ritual_ZN10QRingChunkD1Ev": ["nothing", "address"],
+    "ritual_ZN10QRingChunkC1ERKS_": ["address", "address"],
+    "ritual_get_10QRingChunk5chunk": ["address", "address"],
+    "ritual_set_10QRingChunk5chunk": ["nothing", "address", "address"],
+    "ritual_get_10QRingChunk10headOffset": ["long long", "address"],
+    "ritual_set_10QRingChunk10headOffset": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_10QRingChunk10tailOffset": ["long long", "address"],
+    "ritual_set_10QRingChunk10tailOffset": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_list_make_QRingChunk": ["address"],
+    "ritual_list_add_QRingChunk": ["nothing", "address", "address"],
+    "ritual_list_size_QRingChunk": ["long long", "address"],
+    "ritual_list_at_QRingChunk": ["address", "address", "long long"],
+    "ritual_list_drop_QRingChunk": ["nothing", "address"]
   }
 }

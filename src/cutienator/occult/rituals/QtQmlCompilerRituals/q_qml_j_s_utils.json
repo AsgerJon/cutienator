@@ -72,6 +72,8 @@
     ],
     "ritual_ZN11QQmlJSUtils11deduplicateI5QListIdEEEvRT_": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN11QQmlJSUtilsC1Ev": ["address"],
+    "ritual_ZN11QQmlJSUtilsC1ERKS_": ["address", "address"]
   }
 }

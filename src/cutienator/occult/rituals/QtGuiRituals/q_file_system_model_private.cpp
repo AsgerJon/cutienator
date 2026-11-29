@@ -353,3 +353,183 @@ bool ritual_take_QFileSystemModelPrivate(
 
 #endif  // QT_CONFIG(filesystemmodel)
 #endif  // QT_CONFIG(filesystemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(filesystemmodel)
+#if QT_CONFIG(filesystemmodel)
+#include <QtCore/qdir.h>
+
+//  reads the data member QDir QFileSystemModelPrivate::rootDir
+extern "C" Q_DECL_EXPORT
+QDir *ritual_get_23QFileSystemModelPrivate7rootDir(
+    QFileSystemModelPrivate *self) {
+  return &self->rootDir;
+}
+
+//  writes the data member QDir QFileSystemModelPrivate::rootDir
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate7rootDir(
+    QFileSystemModelPrivate *self,
+    const QDir *value) {
+  self->rootDir = *value;
+}
+
+#if QT_CONFIG(regularexpression)
+//  reads the data member QStringList QFileSystemModelPrivate::nameFilters
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_23QFileSystemModelPrivate11nameFilters(
+    QFileSystemModelPrivate *self) {
+  return &self->nameFilters;
+}
+#endif  // QT_CONFIG(regularexpression)
+
+#if QT_CONFIG(regularexpression)
+//  writes the data member QStringList QFileSystemModelPrivate::nameFilters
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate11nameFilters(
+    QFileSystemModelPrivate *self,
+    const QList<QString> *value) {
+  self->nameFilters = *value;
+}
+#endif  // QT_CONFIG(regularexpression)
+
+//  reads the data member QList<Fetching> QFileSystemModelPrivate::toFetch
+extern "C" Q_DECL_EXPORT
+QList<QFileSystemModelPrivate::Fetching> *ritual_get_23QFileSystemModelPrivate7toFetch(
+    QFileSystemModelPrivate *self) {
+  return &self->toFetch;
+}
+
+//  writes the data member QList<Fetching> QFileSystemModelPrivate::toFetch
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate7toFetch(
+    QFileSystemModelPrivate *self,
+    const QList<QFileSystemModelPrivate::Fetching> *value) {
+  self->toFetch = *value;
+}
+
+//  reads the data member QDir::Filters QFileSystemModelPrivate::filters
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QFileSystemModelPrivate7filters(
+    QFileSystemModelPrivate *self) {
+  return static_cast<int>(self->filters.toInt());
+}
+
+//  writes the data member QDir::Filters QFileSystemModelPrivate::filters
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate7filters(
+    QFileSystemModelPrivate *self,
+    int value) {
+  self->filters = QFlags<QDir::Filter>::fromInt(value);
+}
+
+//  reads the data member int QFileSystemModelPrivate::sortColumn
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QFileSystemModelPrivate10sortColumn(
+    QFileSystemModelPrivate *self) {
+  return self->sortColumn;
+}
+
+//  writes the data member int QFileSystemModelPrivate::sortColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate10sortColumn(
+    QFileSystemModelPrivate *self,
+    int value) {
+  self->sortColumn = value;
+}
+
+//  reads the data member Qt::SortOrder QFileSystemModelPrivate::sortOrder
+extern "C" Q_DECL_EXPORT
+Qt::SortOrder ritual_get_23QFileSystemModelPrivate9sortOrder(
+    QFileSystemModelPrivate *self) {
+  return self->sortOrder;
+}
+
+//  writes the data member Qt::SortOrder QFileSystemModelPrivate::sortOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate9sortOrder(
+    QFileSystemModelPrivate *self,
+    Qt::SortOrder value) {
+  self->sortOrder = value;
+}
+
+//  reads the data member bool QFileSystemModelPrivate::forceSort
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QFileSystemModelPrivate9forceSort(
+    QFileSystemModelPrivate *self) {
+  return self->forceSort;
+}
+
+//  writes the data member bool QFileSystemModelPrivate::forceSort
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate9forceSort(
+    QFileSystemModelPrivate *self,
+    bool value) {
+  self->forceSort = value;
+}
+
+//  reads the data member bool QFileSystemModelPrivate::readOnly
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QFileSystemModelPrivate8readOnly(
+    QFileSystemModelPrivate *self) {
+  return self->readOnly;
+}
+
+//  writes the data member bool QFileSystemModelPrivate::readOnly
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate8readOnly(
+    QFileSystemModelPrivate *self,
+    bool value) {
+  self->readOnly = value;
+}
+
+//  reads the data member bool QFileSystemModelPrivate::setRootPath
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QFileSystemModelPrivate11setRootPath(
+    QFileSystemModelPrivate *self) {
+  return self->setRootPath;
+}
+
+//  writes the data member bool QFileSystemModelPrivate::setRootPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate11setRootPath(
+    QFileSystemModelPrivate *self,
+    bool value) {
+  self->setRootPath = value;
+}
+
+//  reads the data member bool QFileSystemModelPrivate::nameFilterDisables
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QFileSystemModelPrivate18nameFilterDisables(
+    QFileSystemModelPrivate *self) {
+  return self->nameFilterDisables;
+}
+
+//  writes the data member bool QFileSystemModelPrivate::nameFilterDisables
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate18nameFilterDisables(
+    QFileSystemModelPrivate *self,
+    bool value) {
+  self->nameFilterDisables = value;
+}
+
+//  reads the data member bool QFileSystemModelPrivate::disableRecursiveSort
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QFileSystemModelPrivate20disableRecursiveSort(
+    QFileSystemModelPrivate *self) {
+  return self->disableRecursiveSort;
+}
+
+//  writes the data member bool QFileSystemModelPrivate::disableRecursiveSort
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFileSystemModelPrivate20disableRecursiveSort(
+    QFileSystemModelPrivate *self,
+    bool value) {
+  self->disableRecursiveSort = value;
+}
+
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(filesystemmodel)

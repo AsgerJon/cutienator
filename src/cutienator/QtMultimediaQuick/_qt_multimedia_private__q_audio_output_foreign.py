@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QAudioOutputForeign(CuteMixin, metaclass=MetaCute):
@@ -32,9 +36,8 @@ class QAudioOutputForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtMultimediaPrivate::QAudioOutputForeign yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QtMultimediaPrivate::QAudioOutputForeign yet. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +53,7 @@ class QAudioOutputForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -110,9 +113,61 @@ class QAudioOutputForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAudioOutputForeign:
+    """
+    Gives a new QtMultimediaPrivate::QAudioOutputForeign made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::QAudioOutputForeign of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QAudioOutputForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QAudioOutputForeign:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::QAudioOutputForeign whole."""
+    return QAudioOutputForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QAudioOutputForeign::QAudioOutputForeign()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qaudiooutputforeign.html
+    """
+    #  QtMultimediaPrivate::QAudioOutputForeign::QAudioOutputForeign()
+    self._noteCreation(QAudioOutputForeign, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate19QAudioOutputForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAudioOutputForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QAudioOutputForeign::QAudioOutputForeign(const
+    QtMultimediaPrivate::QAudioOutputForeign &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qaudiooutputforeign.html
+
+    Parameters
+    ----------
+
+    other : QAudioOutputForeign
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::QAudioOutputForeign, which stays Python's own.
+    """
+    #  QtMultimediaPrivate::QAudioOutputForeign::QAudioOutputForeign(const
+    #      QtMultimediaPrivate::QAudioOutputForeign &other)
+    self._noteCreation(QAudioOutputForeign, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate19QAudioOutputForeignC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

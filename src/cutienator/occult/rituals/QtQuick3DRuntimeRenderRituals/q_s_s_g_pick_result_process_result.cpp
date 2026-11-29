@@ -37,3 +37,31 @@ void ritual_ZN27QSSGPickResultProcessResultD1Ev(
     QSSGPickResultProcessResult *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGPickResultProcessResult::QSSGPickResultProcessResult(const
+//      QSSGPickResultProcessResult &other)
+extern "C" Q_DECL_EXPORT
+QSSGPickResultProcessResult *ritual_ZN27QSSGPickResultProcessResultC1ERKS_(
+    const QSSGPickResultProcessResult *other) {
+  return new QSSGPickResultProcessResult(*other);
+}
+
+//  reads the data member bool QSSGPickResultProcessResult::m_wasPickConsumed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QSSGPickResultProcessResult17m_wasPickConsumed(
+    QSSGPickResultProcessResult *self) {
+  return self->m_wasPickConsumed;
+}
+
+//  writes the data member bool
+//      QSSGPickResultProcessResult::m_wasPickConsumed
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGPickResultProcessResult17m_wasPickConsumed(
+    QSSGPickResultProcessResult *self,
+    bool value) {
+  self->m_wasPickConsumed = value;
+}

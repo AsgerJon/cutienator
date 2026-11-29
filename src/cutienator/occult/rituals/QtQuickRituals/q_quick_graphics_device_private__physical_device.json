@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN27QQuickGraphicsDevicePrivate14PhysicalDeviceD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN27QQuickGraphicsDevicePrivate14PhysicalDeviceC1Ev": ["address"],
+    "ritual_ZN27QQuickGraphicsDevicePrivate14PhysicalDeviceC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_27QQuickGraphicsDevicePrivate14PhysicalDevice14physicalDevice": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickGraphicsDevicePrivate14PhysicalDevice14physicalDevice": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -1009,3 +1009,46 @@ void ritual_own_ZN20QAccessibleTableCell8doActionERK7QString(
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(accessibility) && QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility) && QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(accessibility)
+
+//  reads the data member QPersistentModelIndex QAccessibleTableCell::m_index
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_20QAccessibleTableCell7m_index(
+    QAccessibleTableCell *self) {
+  return &self->m_index;
+}
+
+//  writes the data member QPersistentModelIndex
+//      QAccessibleTableCell::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAccessibleTableCell7m_index(
+    QAccessibleTableCell *self,
+    const QPersistentModelIndex *value) {
+  self->m_index = *value;
+}
+
+//  reads the data member QAccessible::Role QAccessibleTableCell::m_role
+extern "C" Q_DECL_EXPORT
+QAccessible::Role ritual_get_20QAccessibleTableCell6m_role(
+    QAccessibleTableCell *self) {
+  return self->m_role;
+}
+
+//  writes the data member QAccessible::Role QAccessibleTableCell::m_role
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAccessibleTableCell6m_role(
+    QAccessibleTableCell *self,
+    QAccessible::Role value) {
+  self->m_role = value;
+}
+
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(accessibility) && QT_CONFIG(itemviews)

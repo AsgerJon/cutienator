@@ -64,3 +64,58 @@ void ritual_own_ZN18qdesigner_internal25ChangeListContentsCommand4undoEv(
     qdesigner_internal::ChangeListContentsCommand *self) {
   self->qdesigner_internal::ChangeListContentsCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ListContents
+//      qdesigner_internal::ChangeListContentsCommand::m_oldItemsState
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ListContents *ritual_get_18qdesigner_internal25ChangeListContentsCommand15m_oldItemsState(
+    qdesigner_internal::ChangeListContentsCommand *self) {
+  return &self->m_oldItemsState;
+}
+
+//  writes the data member ListContents
+//      qdesigner_internal::ChangeListContentsCommand::m_oldItemsState
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal25ChangeListContentsCommand15m_oldItemsState(
+    qdesigner_internal::ChangeListContentsCommand *self,
+    const qdesigner_internal::ListContents *value) {
+  self->m_oldItemsState = *value;
+}
+
+//  reads the data member ListContents
+//      qdesigner_internal::ChangeListContentsCommand::m_newItemsState
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ListContents *ritual_get_18qdesigner_internal25ChangeListContentsCommand15m_newItemsState(
+    qdesigner_internal::ChangeListContentsCommand *self) {
+  return &self->m_newItemsState;
+}
+
+//  writes the data member ListContents
+//      qdesigner_internal::ChangeListContentsCommand::m_newItemsState
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal25ChangeListContentsCommand15m_newItemsState(
+    qdesigner_internal::ChangeListContentsCommand *self,
+    const qdesigner_internal::ListContents *value) {
+  self->m_newItemsState = *value;
+}
+
+//  reads the data member DesignerIconCache *
+//      qdesigner_internal::ChangeListContentsCommand::m_iconCache
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::DesignerIconCache *ritual_get_18qdesigner_internal25ChangeListContentsCommand11m_iconCache(
+    qdesigner_internal::ChangeListContentsCommand *self) {
+  return self->m_iconCache;
+}
+
+//  writes the data member DesignerIconCache *
+//      qdesigner_internal::ChangeListContentsCommand::m_iconCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal25ChangeListContentsCommand11m_iconCache(
+    qdesigner_internal::ChangeListContentsCommand *self,
+    qdesigner_internal::DesignerIconCache *value) {
+  self->m_iconCache = value;
+}

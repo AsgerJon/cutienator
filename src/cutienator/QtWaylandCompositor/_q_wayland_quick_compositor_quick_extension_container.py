@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QWaylandQuickCompositor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,8 +49,10 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
 
   Every function of Qt's QWaylandQuickCompositorQuickExtensionContainer that
   has a ritual and that Python can call so far, 2 names in all: 'metaObject',
-  'tr'. None can be made from Python: one comes out of a function of another
-  class that gives one back.
+  'tr'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QWaylandQuickCompositorQuickExtensionContainer that Python
+  can read are attributes, 1 in all: 'm_objects'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,7 +93,7 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
   What has no ritual
   ------------------
 
-  2 of the 12 functions Qt declares: 2 not a gap.
+  2 of the 13 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -176,12 +181,36 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWaylandQuickCompositorQuickExtensionContainer,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_objects = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_objects.GET
+  def _getM_objects(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QWaylandQuickCompositorQuickExtensionContainer::m_objects' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QWaylandQuickCompositorQuickExtensionContainer. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QWaylandQuickCompositorQuickExtensionContainer::m_objects
+    address = self.uglySide.call(
+        'ritual_get_46QWaylandQuickCompositorQuickExtensionContainer9m_obje'
+        'cts',
+    )
+    return QList[QObject]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -212,6 +241,25 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_objects.SET
+  def _setM_objects(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QWaylandQuickCompositorQuickExtensionContainer::m_objects'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('m_objects', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QWaylandQuickCompositorQuickExtensionContainer::m_objects
+    self.uglySide.call(
+        'ritual_set_46QWaylandQuickCompositorQuickExtensionContainer9m_obje'
+        'cts',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,6 +271,24 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWaylandQuickCompositorQuickExtensionContainer::
+    QWaylandQuickCompositorQuickExtensionContainer()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandquickcompositorquickextensioncontainer.html
+    """
+    #  QWaylandQuickCompositorQuickExtensionContainer::
+    #      QWaylandQuickCompositorQuickExtensionContainer()
+    self._noteCreation(
+        QWaylandQuickCompositorQuickExtensionContainer, lambda: Rituals.call(
+            'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainerC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

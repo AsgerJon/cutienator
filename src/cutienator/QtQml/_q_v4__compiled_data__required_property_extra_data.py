@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class RequiredPropertyExtraData(CuteMixin, metaclass=MetaCute):
@@ -32,9 +36,8 @@ class RequiredPropertyExtraData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::CompiledData::RequiredPropertyExtraData yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QV4::CompiledData::RequiredPropertyExtraData yet. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,9 +105,63 @@ class RequiredPropertyExtraData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> RequiredPropertyExtraData:
+    """
+    Gives a new QV4::CompiledData::RequiredPropertyExtraData made by Qt's
+    copy constructor: a C++ QV4::CompiledData::RequiredPropertyExtraData of
+    its own, which Python owns, holding what this one holds.
+    """
+    return RequiredPropertyExtraData(self)
+
+  def __deepcopy__(self, memo: dict) -> RequiredPropertyExtraData:
+    """As '__copy__': C++ copies a QV4::CompiledData::RequiredPropertyExtraData whole."""
+    return RequiredPropertyExtraData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::RequiredPropertyExtraData::RequiredPropertyExtraData(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-requiredpropertyextradata.html
+    """
+    #  QV4::CompiledData::RequiredPropertyExtraData::
+    #      RequiredPropertyExtraData()
+    self._noteCreation(RequiredPropertyExtraData, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData25RequiredPropertyExtraDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RequiredPropertyExtraData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::RequiredPropertyExtraData::RequiredPropertyExtraData(
+    const QV4::CompiledData::RequiredPropertyExtraData &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-requiredpropertyextradata.html
+
+    Parameters
+    ----------
+
+    other : RequiredPropertyExtraData
+      Passed on as a value: Qt reads the C++
+      QV4::CompiledData::RequiredPropertyExtraData, which stays Python's own.
+    """
+    #  QV4::CompiledData::RequiredPropertyExtraData::
+    #      RequiredPropertyExtraData(const
+    #      QV4::CompiledData::RequiredPropertyExtraData &other)
+    self._noteCreation(RequiredPropertyExtraData, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData25RequiredPropertyExtraDataC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

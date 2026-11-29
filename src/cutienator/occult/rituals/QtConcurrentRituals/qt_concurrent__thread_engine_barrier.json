@@ -20,6 +20,12 @@
     ],
     "ritual_ZN12QtConcurrent19ThreadEngineBarrier17releaseUnlessLastEv": [
       "bool", "address"
+    ],
+    "ritual_get_12QtConcurrent19ThreadEngineBarrier5count": [
+      "address", "address"
+    ],
+    "ritual_set_12QtConcurrent19ThreadEngineBarrier5count": [
+      "nothing", "address", "address"
     ]
   }
 }

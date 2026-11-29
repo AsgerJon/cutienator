@@ -36,6 +36,18 @@
     ],
     "ritual_drop_QSSGShaderLibraryManager__QQsbCollection_EntryMap": [
       "nothing", "address"
+    ],
+    "ritual_get_24QSSGShaderLibraryManager12m_vertShader": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGShaderLibraryManager12m_vertShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGShaderLibraryManager12m_fragShader": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGShaderLibraryManager12m_fragShader": [
+      "nothing", "address", "address"
     ]
   }
 }

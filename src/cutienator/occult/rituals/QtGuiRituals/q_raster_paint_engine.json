@@ -301,6 +301,33 @@
     ],
     "ritual_own_ZNK18QRasterPaintEngine22shouldDrawCachedGlyphsEP11QFontEngineRK10QTransform": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_listed_ZN18QRasterPaintEngine11fillPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_listed_ZN18QRasterPaintEngine11drawPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_listed_ZN18QRasterPaintEngine11drawPolygonEPK6QPointiN12QPaintEngine15PolygonDrawModeE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_listed_ZN18QRasterPaintEngine9drawRectsEPK5QRecti": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN18QRasterPaintEngine9drawRectsEPK6QRectFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN18QRasterPaintEngine9drawLinesEPK5QLinei": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN18QRasterPaintEngine9drawLinesEPK6QLineFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN18QRasterPaintEngine10drawPointsEPK7QPointFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN18QRasterPaintEngine10drawPointsEPK6QPointi": [
+      "nothing", "address", "address"
     ]
   }
 }

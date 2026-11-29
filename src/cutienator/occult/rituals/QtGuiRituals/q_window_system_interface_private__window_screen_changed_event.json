@@ -10,6 +10,9 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate24WindowScreenChangedEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate24WindowScreenChangedEventC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

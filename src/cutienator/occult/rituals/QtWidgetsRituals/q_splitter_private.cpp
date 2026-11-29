@@ -1164,3 +1164,144 @@ bool ritual_take_QSplitterPrivate(
 
 #endif  // QT_CONFIG(splitter)
 #endif  // QT_CONFIG(splitter)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(splitter)
+#if QT_CONFIG(splitter)
+
+//  reads the data member QList<QSplitterLayoutStruct *>
+//      QSplitterPrivate::list
+extern "C" Q_DECL_EXPORT
+QList<QSplitterLayoutStruct *> *ritual_get_16QSplitterPrivate4list(
+    QSplitterPrivate *self) {
+  return &self->list;
+}
+
+//  writes the data member QList<QSplitterLayoutStruct *>
+//      QSplitterPrivate::list
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSplitterPrivate4list(
+    QSplitterPrivate *self,
+    const QList<QSplitterLayoutStruct *> *value) {
+  self->list = *value;
+}
+
+//  reads the data member Qt::Orientation QSplitterPrivate::orient
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_16QSplitterPrivate6orient(
+    QSplitterPrivate *self) {
+  return self->orient;
+}
+
+//  writes the data member Qt::Orientation QSplitterPrivate::orient
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSplitterPrivate6orient(
+    QSplitterPrivate *self,
+    Qt::Orientation value) {
+  self->orient = value;
+}
+
+//  reads the data member bool QSplitterPrivate::opaque
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSplitterPrivate6opaque(QSplitterPrivate *self) {
+  return self->opaque;
+}
+
+//  writes the data member bool QSplitterPrivate::opaque
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSplitterPrivate6opaque(
+    QSplitterPrivate *self,
+    bool value) {
+  self->opaque = value;
+}
+
+//  reads the data member bool QSplitterPrivate::firstShow
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSplitterPrivate9firstShow(QSplitterPrivate *self) {
+  return self->firstShow;
+}
+
+//  writes the data member bool QSplitterPrivate::firstShow
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSplitterPrivate9firstShow(
+    QSplitterPrivate *self,
+    bool value) {
+  self->firstShow = value;
+}
+
+//  reads the data member bool QSplitterPrivate::childrenCollapsible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSplitterPrivate19childrenCollapsible(
+    QSplitterPrivate *self) {
+  return self->childrenCollapsible;
+}
+
+//  writes the data member bool QSplitterPrivate::childrenCollapsible
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSplitterPrivate19childrenCollapsible(
+    QSplitterPrivate *self,
+    bool value) {
+  self->childrenCollapsible = value;
+}
+
+//  reads the data member bool QSplitterPrivate::compatMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSplitterPrivate10compatMode(QSplitterPrivate *self) {
+  return self->compatMode;
+}
+
+//  writes the data member bool QSplitterPrivate::compatMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSplitterPrivate10compatMode(
+    QSplitterPrivate *self,
+    bool value) {
+  self->compatMode = value;
+}
+
+//  reads the data member int QSplitterPrivate::handleWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSplitterPrivate11handleWidth(QSplitterPrivate *self) {
+  return self->handleWidth;
+}
+
+//  writes the data member int QSplitterPrivate::handleWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSplitterPrivate11handleWidth(
+    QSplitterPrivate *self,
+    int value) {
+  self->handleWidth = value;
+}
+
+//  reads the data member bool QSplitterPrivate::blockChildAdd
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSplitterPrivate13blockChildAdd(QSplitterPrivate *self) {
+  return self->blockChildAdd;
+}
+
+//  writes the data member bool QSplitterPrivate::blockChildAdd
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSplitterPrivate13blockChildAdd(
+    QSplitterPrivate *self,
+    bool value) {
+  self->blockChildAdd = value;
+}
+
+//  reads the data member bool QSplitterPrivate::opaqueResizeSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSplitterPrivate15opaqueResizeSet(QSplitterPrivate *self) {
+  return self->opaqueResizeSet;
+}
+
+//  writes the data member bool QSplitterPrivate::opaqueResizeSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSplitterPrivate15opaqueResizeSet(
+    QSplitterPrivate *self,
+    bool value) {
+  self->opaqueResizeSet = value;
+}
+
+#endif  // QT_CONFIG(splitter)
+#endif  // QT_CONFIG(splitter)

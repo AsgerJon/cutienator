@@ -45,3 +45,74 @@ void ritual_ZN26QTcpKeepAliveConfigurationD1Ev(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  QTcpKeepAliveConfiguration::QTcpKeepAliveConfiguration()
+extern "C" Q_DECL_EXPORT
+QTcpKeepAliveConfiguration *ritual_ZN26QTcpKeepAliveConfigurationC1Ev() {
+  return new QTcpKeepAliveConfiguration();
+}
+
+//  QTcpKeepAliveConfiguration::QTcpKeepAliveConfiguration(const
+//      QTcpKeepAliveConfiguration &other)
+extern "C" Q_DECL_EXPORT
+QTcpKeepAliveConfiguration *ritual_ZN26QTcpKeepAliveConfigurationC1ERKS_(
+    const QTcpKeepAliveConfiguration *other) {
+  return new QTcpKeepAliveConfiguration(*other);
+}
+
+//  reads the data member std::chrono::duration<int>
+//      QTcpKeepAliveConfiguration::idleTimeBeforeProbes
+extern "C" Q_DECL_EXPORT
+long long ritual_get_26QTcpKeepAliveConfiguration20idleTimeBeforeProbes(
+    QTcpKeepAliveConfiguration *self) {
+  return static_cast<long long>(self->idleTimeBeforeProbes.count());
+}
+
+//  writes the data member std::chrono::duration<int>
+//      QTcpKeepAliveConfiguration::idleTimeBeforeProbes
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QTcpKeepAliveConfiguration20idleTimeBeforeProbes(
+    QTcpKeepAliveConfiguration *self,
+    long long value) {
+  self->idleTimeBeforeProbes = std::chrono::duration<int>(value);
+}
+
+//  reads the data member std::chrono::duration<int>
+//      QTcpKeepAliveConfiguration::intervalBetweenProbes
+extern "C" Q_DECL_EXPORT
+long long ritual_get_26QTcpKeepAliveConfiguration21intervalBetweenProbes(
+    QTcpKeepAliveConfiguration *self) {
+  return static_cast<long long>(self->intervalBetweenProbes.count());
+}
+
+//  writes the data member std::chrono::duration<int>
+//      QTcpKeepAliveConfiguration::intervalBetweenProbes
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QTcpKeepAliveConfiguration21intervalBetweenProbes(
+    QTcpKeepAliveConfiguration *self,
+    long long value) {
+  self->intervalBetweenProbes = std::chrono::duration<int>(value);
+}
+
+//  reads the data member int QTcpKeepAliveConfiguration::probeCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QTcpKeepAliveConfiguration10probeCount(
+    QTcpKeepAliveConfiguration *self) {
+  return self->probeCount;
+}
+
+//  writes the data member int QTcpKeepAliveConfiguration::probeCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QTcpKeepAliveConfiguration10probeCount(
+    QTcpKeepAliveConfiguration *self,
+    int value) {
+  self->probeCount = value;
+}
+
+#endif  // QT_CONFIG(http)

@@ -14,12 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QVariant
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class VariantObject(QV4.Heap.Object):
@@ -38,7 +45,9 @@ class VariantObject(QV4.Heap.Object):
   Python can call so far, 4 names in all: 'init', 'data',
   'addVmePropertyReference', 'removeVmePropertyReference'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QV4::Heap::VariantObject that Python can
+  read are attributes, 2 in all: 'vmePropertyReferenceCount', 'scarceData';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,8 +58,9 @@ class VariantObject(QV4.Heap.Object):
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 2 leans on 'QV4; 1 cannot be called and
-  cannot be called through the meta-object and cannot be copied.
+  4 of the 9 functions Qt declares: 2 leans on 'QV4; 1 cannot be called and
+  cannot be called through the meta-object and cannot be copied; 1 the
+  compiler refuses its ritual as it would be written here.
 
   What to expect
   --------------
@@ -64,8 +74,8 @@ class VariantObject(QV4.Heap.Object):
     is as in C++.
   - Python never removes the C++ QV4::Heap::VariantObject.
   - Each name of Qt's QV4::Heap::VariantObject that has no cute function yet,
-    'isScarce', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    '__init__', 'isScarce', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -85,12 +95,46 @@ class VariantObject(QV4.Heap.Object):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::VariantObject, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  vmePropertyReferenceCount = Field()
+  scarceData = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @vmePropertyReferenceCount.GET
+  def _getVmePropertyReferenceCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QV4::Heap::VariantObject::vmePropertyReferenceCount'.
+    """
+    #  reads the data member int
+    #      QV4::Heap::VariantObject::vmePropertyReferenceCount
+    return self.uglySide.call(
+        'ritual_get_3QV44Heap13VariantObject25vmePropertyReferenceCount',
+    )
+
+  @scarceData.GET
+  def _getScarceData(
+      self,
+  ) -> Optional[QV4.ExecutionEngine.ScarceResourceData]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine::ScarceResourceData *
+    QV4::Heap::VariantObject::scarceData'.
+    """
+    #  reads the data member ExecutionEngine::ScarceResourceData *
+    #      QV4::Heap::VariantObject::scarceData
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap13VariantObject10scarceData',
+    )
+    return QV4.ExecutionEngine.ScarceResourceData._cuteAt(address)
 
   def data(self) -> QVariant:
     """
@@ -113,6 +157,42 @@ class VariantObject(QV4.Heap.Object):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @vmePropertyReferenceCount.SET
+  def _setVmePropertyReferenceCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QV4::Heap::VariantObject::vmePropertyReferenceCount'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('vmePropertyReferenceCount', value, int)
+    #  writes the data member int
+    #      QV4::Heap::VariantObject::vmePropertyReferenceCount
+    self.uglySide.call(
+        'ritual_set_3QV44Heap13VariantObject25vmePropertyReferenceCount',
+        value,
+    )
+
+  @scarceData.SET
+  def _setScarceData(
+      self,
+      value: QV4.ExecutionEngine.ScarceResourceData,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine::ScarceResourceData *
+    QV4::Heap::VariantObject::scarceData'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine.ScarceResourceData, NoneType)):
+      raise TypeException(
+          'scarceData', value, QV4.ExecutionEngine.ScarceResourceData, NoneType)
+    #  writes the data member ExecutionEngine::ScarceResourceData *
+    #      QV4::Heap::VariantObject::scarceData
+    self.uglySide.call(
+        'ritual_set_3QV44Heap13VariantObject10scarceData',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +204,19 @@ class VariantObject(QV4.Heap.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::VariantObject::VariantObject()': the compiler refuses
+    its ritual as it would be written here: call to deleted function
+    'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.VariantObject.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::VariantObject::VariantObject()': the compiler refuses "
+        "its ritual as it would be written here: call to deleted function "
+        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

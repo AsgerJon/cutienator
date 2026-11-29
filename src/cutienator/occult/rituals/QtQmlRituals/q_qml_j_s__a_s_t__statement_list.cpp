@@ -278,3 +278,37 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST13StatementList18lastSourceLoca
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::StatementList::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Node * QQmlJS::AST::StatementList::statement
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Node *ritual_get_6QQmlJS3AST13StatementList9statement(
+    QQmlJS::AST::StatementList *self) {
+  return self->statement;
+}
+
+//  writes the data member Node * QQmlJS::AST::StatementList::statement
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13StatementList9statement(
+    QQmlJS::AST::StatementList *self,
+    QQmlJS::AST::Node *value) {
+  self->statement = value;
+}
+
+//  reads the data member StatementList * QQmlJS::AST::StatementList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::StatementList *ritual_get_6QQmlJS3AST13StatementList4next(
+    QQmlJS::AST::StatementList *self) {
+  return self->next;
+}
+
+//  writes the data member StatementList * QQmlJS::AST::StatementList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13StatementList4next(
+    QQmlJS::AST::StatementList *self,
+    QQmlJS::AST::StatementList *value) {
+  self->next = value;
+}

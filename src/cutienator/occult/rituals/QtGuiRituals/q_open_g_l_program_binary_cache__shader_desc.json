@@ -11,6 +11,34 @@
     ],
     "ritual_ZN25QOpenGLProgramBinaryCache10ShaderDescD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QOpenGLProgramBinaryCache10ShaderDescC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QOpenGLProgramBinaryCache10ShaderDesc5stage": [
+      "int", "address"
+    ],
+    "ritual_set_25QOpenGLProgramBinaryCache10ShaderDesc5stage": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QOpenGLProgramBinaryCache10ShaderDesc6source": [
+      "address", "address"
+    ],
+    "ritual_set_25QOpenGLProgramBinaryCache10ShaderDesc6source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QOpenGLProgramBinaryCache__ShaderDesc": ["address"],
+    "ritual_list_add_QOpenGLProgramBinaryCache__ShaderDesc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QOpenGLProgramBinaryCache__ShaderDesc": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QOpenGLProgramBinaryCache__ShaderDesc": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QOpenGLProgramBinaryCache__ShaderDesc": [
+      "nothing", "address"
     ]
   }
 }

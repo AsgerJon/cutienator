@@ -25,6 +25,7 @@
     ],
     "ritual_own_ZNK21QScxmlDataModelPlugin20createScxmlDataModelEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN21QScxmlDataModelPluginC1Ev": ["address"]
   }
 }

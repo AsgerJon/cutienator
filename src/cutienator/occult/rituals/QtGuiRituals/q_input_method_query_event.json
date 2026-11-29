@@ -23,6 +23,10 @@
     "ritual_take_QInputMethodQueryEvent": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK22QInputMethodQueryEvent5cloneEv": ["address", "address"]
+    "ritual_own_ZNK22QInputMethodQueryEvent5cloneEv": ["address", "address"],
+    "ritual_get_22QInputMethodQueryEvent9m_queries": ["int", "address"],
+    "ritual_set_22QInputMethodQueryEvent9m_queries": [
+      "nothing", "address", "int"
+    ]
   }
 }

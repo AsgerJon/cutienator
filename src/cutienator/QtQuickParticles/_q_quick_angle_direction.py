@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QQuickAngleDirection(QQuickDirection):
   'angleChanged', 'magnitudeChanged', 'angleVariationChanged',
   'magnitudeVariationChanged', 'setAngle', 'setMagnitude',
   'setAngleVariation', 'setMagnitudeVariation'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QQuickAngleDirection
+  that Python can read are attributes, 4 in all: 'm_angle', 'm_magnitude',
+  'm_angleVariation', 'm_magnitudeVariation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +148,60 @@ class QQuickAngleDirection(QQuickDirection):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickAngleDirection, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_angle = Field()
+  m_magnitude = Field()
+  m_angleVariation = Field()
+  m_magnitudeVariation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_angle.GET
+  def _getM_angle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickAngleDirection::m_angle'.
+    """
+    #  reads the data member qreal QQuickAngleDirection::m_angle
+    return self.uglySide.call('ritual_get_20QQuickAngleDirection7m_angle')
+
+  @m_magnitude.GET
+  def _getM_magnitude(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickAngleDirection::m_magnitude'.
+    """
+    #  reads the data member qreal QQuickAngleDirection::m_magnitude
+    return self.uglySide.call(
+        'ritual_get_20QQuickAngleDirection11m_magnitude',
+    )
+
+  @m_angleVariation.GET
+  def _getM_angleVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickAngleDirection::m_angleVariation'.
+    """
+    #  reads the data member qreal QQuickAngleDirection::m_angleVariation
+    return self.uglySide.call(
+        'ritual_get_20QQuickAngleDirection16m_angleVariation',
+    )
+
+  @m_magnitudeVariation.GET
+  def _getM_magnitudeVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickAngleDirection::m_magnitudeVariation'.
+    """
+    #  reads the data member qreal QQuickAngleDirection::m_magnitudeVariation
+    return self.uglySide.call(
+        'ritual_get_20QQuickAngleDirection20m_magnitudeVariation',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -218,6 +270,58 @@ class QQuickAngleDirection(QQuickDirection):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_angle.SET
+  def _setM_angle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickAngleDirection::m_angle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_angle', value, int, float)
+    #  writes the data member qreal QQuickAngleDirection::m_angle
+    self.uglySide.call('ritual_set_20QQuickAngleDirection7m_angle', value)
+
+  @m_magnitude.SET
+  def _setM_magnitude(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickAngleDirection::m_magnitude'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_magnitude', value, int, float)
+    #  writes the data member qreal QQuickAngleDirection::m_magnitude
+    self.uglySide.call(
+        'ritual_set_20QQuickAngleDirection11m_magnitude', value,
+    )
+
+  @m_angleVariation.SET
+  def _setM_angleVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickAngleDirection::m_angleVariation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_angleVariation', value, int, float)
+    #  writes the data member qreal QQuickAngleDirection::m_angleVariation
+    self.uglySide.call(
+        'ritual_set_20QQuickAngleDirection16m_angleVariation', value,
+    )
+
+  @m_magnitudeVariation.SET
+  def _setM_magnitudeVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickAngleDirection::m_magnitudeVariation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_magnitudeVariation', value, int, float)
+    #  writes the data member qreal
+    #      QQuickAngleDirection::m_magnitudeVariation
+    self.uglySide.call(
+        'ritual_set_20QQuickAngleDirection20m_magnitudeVariation', value,
+    )
 
   @overload(float)
   def setAngle(self, arg: float) -> None:

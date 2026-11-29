@@ -17,6 +17,23 @@
     "ritual_ZN24QQmlListReferencePrivate11elementTypeEv": [
       "address", "address"
     ],
-    "ritual_ZN24QQmlListReferencePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN24QQmlListReferencePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN24QQmlListReferencePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_24QQmlListReferencePrivate12propertyType": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlListReferencePrivate12propertyType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlListReferencePrivate8refCount": ["int", "address"],
+    "ritual_set_24QQmlListReferencePrivate8refCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQmlListReferencePrivate13m_elementType": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlListReferencePrivate13m_elementType": [
+      "nothing", "address", "address"
+    ]
   }
 }

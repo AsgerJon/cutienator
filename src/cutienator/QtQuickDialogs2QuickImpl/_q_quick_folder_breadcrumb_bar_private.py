@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -64,8 +66,12 @@ class QQuickFolderBreadcrumbBarPrivate(CuteMixin, metaclass=MetaCute):
   'asFileDialog', 'asFolderDialog', 'isFileDialog', 'dialogFolder',
   'setDialogFolder', 'getContentWidth', 'getContentHeight', 'resizeContent',
   'itemGeometryChanged', 'itemImplicitWidthChanged',
-  'itemImplicitHeightChanged'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'itemImplicitHeightChanged'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQuickFolderBreadcrumbBarPrivate that
+  Python can read are attributes, 8 in all: 'dialog', 'folderPaths',
+  'buttonDelegate', 'separatorDelegate', 'editPathToggleShortcutId',
+  'goUpShortcutId', 'upButtonSpacing', 'repopulating'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -169,12 +175,132 @@ class QQuickFolderBreadcrumbBarPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFolderBreadcrumbBarPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  dialog = Field()
+  folderPaths = Field()
+  buttonDelegate = Field()
+  separatorDelegate = Field()
+  editPathToggleShortcutId = Field()
+  goUpShortcutId = Field()
+  upButtonSpacing = Field()
+  repopulating = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dialog.GET
+  def _getDialog(self) -> Optional[QQuickDialog]:
+    """
+    Reads Qt's data member 'QQuickDialog *
+    QQuickFolderBreadcrumbBarPrivate::dialog'.
+    """
+    #  reads the data member QQuickDialog *
+    #      QQuickFolderBreadcrumbBarPrivate::dialog
+    address = self.uglySide.call(
+        'ritual_get_32QQuickFolderBreadcrumbBarPrivate6dialog',
+    )
+    from ..QtQuickTemplates2 import QQuickDialog
+    return QQuickDialog._cuteAt(address)
+
+  @folderPaths.GET
+  def _getFolderPaths(self) -> QStringList:
+    """
+    Reads Qt's data member 'QList<QString>
+    QQuickFolderBreadcrumbBarPrivate::folderPaths' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickFolderBreadcrumbBarPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QString>
+    #      QQuickFolderBreadcrumbBarPrivate::folderPaths
+    address = self.uglySide.call(
+        'ritual_get_32QQuickFolderBreadcrumbBarPrivate11folderPaths',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @buttonDelegate.GET
+  def _getButtonDelegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQuickFolderBreadcrumbBarPrivate::buttonDelegate'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQuickFolderBreadcrumbBarPrivate::buttonDelegate
+    address = self.uglySide.call(
+        'ritual_get_32QQuickFolderBreadcrumbBarPrivate14buttonDelegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @separatorDelegate.GET
+  def _getSeparatorDelegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQuickFolderBreadcrumbBarPrivate::separatorDelegate'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQuickFolderBreadcrumbBarPrivate::separatorDelegate
+    address = self.uglySide.call(
+        'ritual_get_32QQuickFolderBreadcrumbBarPrivate17separatorDelegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @editPathToggleShortcutId.GET
+  def _getEditPathToggleShortcutId(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickFolderBreadcrumbBarPrivate::editPathToggleShortcutId'.
+    """
+    #  reads the data member int
+    #      QQuickFolderBreadcrumbBarPrivate::editPathToggleShortcutId
+    return self.uglySide.call(
+        'ritual_get_32QQuickFolderBreadcrumbBarPrivate24editPathToggleShort'
+        'cutId',
+    )
+
+  @goUpShortcutId.GET
+  def _getGoUpShortcutId(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickFolderBreadcrumbBarPrivate::goUpShortcutId'.
+    """
+    #  reads the data member int
+    #      QQuickFolderBreadcrumbBarPrivate::goUpShortcutId
+    return self.uglySide.call(
+        'ritual_get_32QQuickFolderBreadcrumbBarPrivate14goUpShortcutId',
+    )
+
+  @upButtonSpacing.GET
+  def _getUpButtonSpacing(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickFolderBreadcrumbBarPrivate::upButtonSpacing'.
+    """
+    #  reads the data member int
+    #      QQuickFolderBreadcrumbBarPrivate::upButtonSpacing
+    return self.uglySide.call(
+        'ritual_get_32QQuickFolderBreadcrumbBarPrivate15upButtonSpacing',
+    )
+
+  @repopulating.GET
+  def _getRepopulating(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickFolderBreadcrumbBarPrivate::repopulating'.
+    """
+    #  reads the data member bool
+    #      QQuickFolderBreadcrumbBarPrivate::repopulating
+    return self.uglySide.call(
+        'ritual_get_32QQuickFolderBreadcrumbBarPrivate12repopulating',
+    )
 
   def asFileDialog(self) -> Optional[QQuickFileDialogImpl]:
     """
@@ -292,6 +418,140 @@ class QQuickFolderBreadcrumbBarPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @dialog.SET
+  def _setDialog(self, value: QQuickDialog) -> None:
+    """
+    Writes Qt's data member 'QQuickDialog *
+    QQuickFolderBreadcrumbBarPrivate::dialog'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuickTemplates2 import QQuickDialog
+    if not isinstance(value, (QQuickDialog, NoneType)):
+      raise TypeException('dialog', value, QQuickDialog, NoneType)
+    #  writes the data member QQuickDialog *
+    #      QQuickFolderBreadcrumbBarPrivate::dialog
+    self.uglySide.call(
+        'ritual_set_32QQuickFolderBreadcrumbBarPrivate6dialog',
+        self._addressOf(value),
+    )
+
+  @folderPaths.SET
+  def _setFolderPaths(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QList<QString>
+    QQuickFolderBreadcrumbBarPrivate::folderPaths'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('folderPaths', value, QStringList)
+    #  writes the data member QList<QString>
+    #      QQuickFolderBreadcrumbBarPrivate::folderPaths
+    self.uglySide.call(
+        'ritual_set_32QQuickFolderBreadcrumbBarPrivate11folderPaths',
+        self._valueOf(value),
+    )
+
+  @buttonDelegate.SET
+  def _setButtonDelegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQuickFolderBreadcrumbBarPrivate::buttonDelegate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('buttonDelegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQuickFolderBreadcrumbBarPrivate::buttonDelegate
+    self.uglySide.call(
+        'ritual_set_32QQuickFolderBreadcrumbBarPrivate14buttonDelegate',
+        self._addressOf(value),
+    )
+
+  @separatorDelegate.SET
+  def _setSeparatorDelegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQuickFolderBreadcrumbBarPrivate::separatorDelegate'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'separatorDelegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQuickFolderBreadcrumbBarPrivate::separatorDelegate
+    self.uglySide.call(
+        'ritual_set_32QQuickFolderBreadcrumbBarPrivate17separatorDelegate',
+        self._addressOf(value),
+    )
+
+  @editPathToggleShortcutId.SET
+  def _setEditPathToggleShortcutId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickFolderBreadcrumbBarPrivate::editPathToggleShortcutId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('editPathToggleShortcutId', value, int)
+    #  writes the data member int
+    #      QQuickFolderBreadcrumbBarPrivate::editPathToggleShortcutId
+    self.uglySide.call(
+        'ritual_set_32QQuickFolderBreadcrumbBarPrivate24editPathToggleShort'
+        'cutId',
+        value,
+    )
+
+  @goUpShortcutId.SET
+  def _setGoUpShortcutId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickFolderBreadcrumbBarPrivate::goUpShortcutId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('goUpShortcutId', value, int)
+    #  writes the data member int
+    #      QQuickFolderBreadcrumbBarPrivate::goUpShortcutId
+    self.uglySide.call(
+        'ritual_set_32QQuickFolderBreadcrumbBarPrivate14goUpShortcutId',
+        value,
+    )
+
+  @upButtonSpacing.SET
+  def _setUpButtonSpacing(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickFolderBreadcrumbBarPrivate::upButtonSpacing'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('upButtonSpacing', value, int)
+    #  writes the data member int
+    #      QQuickFolderBreadcrumbBarPrivate::upButtonSpacing
+    self.uglySide.call(
+        'ritual_set_32QQuickFolderBreadcrumbBarPrivate15upButtonSpacing',
+        value,
+    )
+
+  @repopulating.SET
+  def _setRepopulating(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickFolderBreadcrumbBarPrivate::repopulating'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('repopulating', value, bool)
+    #  writes the data member bool
+    #      QQuickFolderBreadcrumbBarPrivate::repopulating
+    self.uglySide.call(
+        'ritual_set_32QQuickFolderBreadcrumbBarPrivate12repopulating', value,
+    )
+
   @overload(QUrl)
   def setDialogFolder(self, folder: QUrl) -> None:
     """
@@ -326,6 +586,22 @@ class QQuickFolderBreadcrumbBarPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickFolderBreadcrumbBarPrivate::QQuickFolderBreadcrumbBarPrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickfolderbreadcrumbbarprivate.html
+    """
+    #  QQuickFolderBreadcrumbBarPrivate::QQuickFolderBreadcrumbBarPrivate()
+    self._noteCreation(
+        QQuickFolderBreadcrumbBarPrivate, lambda: Rituals.call(
+            'ritual_ZN32QQuickFolderBreadcrumbBarPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,11 +20,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 else:
@@ -52,10 +52,10 @@ class QQuickAttachedPropertyPropagator(QObject):
   -----------
 
   Every function of Qt's QtPrivate::QQuickAttachedPropertyPropagator that has
-  a ritual and that Python can call so far, 8 names in all: 'metaObject',
-  'tr', 'attachedParent', 'attachedObject', 'fallbackAttachedObject',
-  'initialize', 'attachedParentChange', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  a ritual and that Python can call so far, 9 names in all: 'metaObject',
+  'tr', 'attachedChildren', 'attachedParent', 'attachedObject',
+  'fallbackAttachedObject', 'initialize', 'attachedParentChange', 'd_func'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +69,6 @@ class QQuickAttachedPropertyPropagator(QObject):
   - Qt's 'QtPrivate::QQuickAttachedPropertyPropagator::
     ~QQuickAttachedPropertyPropagator()': the destructor: Python never
     removes a C++ QtPrivate::QQuickAttachedPropertyPropagator.
-  - Qt's 'QList<QQuickAttachedPropertyPropagator *>
-    QtPrivate::QQuickAttachedPropertyPropagator::attachedChildren() const':
-    gives a type Python has no way to take yet.
   - Qt's 'QDebug operator<<(QDebug debug, const
     QQuickAttachedPropertyPropagator *propagator)': an operator between other
     classes, written inside this one.
@@ -100,9 +97,6 @@ class QQuickAttachedPropertyPropagator(QObject):
     QtPrivate::QQuickAttachedPropertyPropagator. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QtPrivate::QQuickAttachedPropertyPropagator that has no
-    cute function yet, 'attachedChildren', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,6 +317,29 @@ class QQuickAttachedPropertyPropagator(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def attachedChildren(self) -> QList[QQuickAttachedPropertyPropagator]:
+    """
+    Calls Qt's 'QList<QQuickAttachedPropertyPropagator *>
+    QtPrivate::QQuickAttachedPropertyPropagator::attachedChildren() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qquickattachedpropertypropagator.html
+
+    Returns
+    -------
+
+    QList[QQuickAttachedPropertyPropagator]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QQuickAttachedPropertyPropagator *>
+    #      QtPrivate::QQuickAttachedPropertyPropagator::attachedChildren()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK9QtPrivate32QQuickAttachedPropertyPropagator16attachedCh'
+        'ildrenEv',
+    )
+    return QList[QQuickAttachedPropertyPropagator]._cuteOwning(address)
+
   def attachedParent(self) -> Optional[QQuickAttachedPropertyPropagator]:
     """
     Calls Qt's 'QQuickAttachedPropertyPropagator
@@ -535,15 +552,17 @@ class QQuickAttachedPropertyPropagator(QObject):
     )
     return QtPrivate.QQuickAttachedPropertyPropagatorPrivate._cuteAt(address)
 
-  @staticmethod
-  def attachedChildren(*__, **_) -> Never:
-    """
-    Qt's 'QList<QQuickAttachedPropertyPropagator *>
-    QtPrivate::QQuickAttachedPropertyPropagator::attachedChildren() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.QQuickAttachedPropertyPropagator.attachedChildren' has "
-        "no cute function yet. Qt's 'QList<QQuickAttachedPropertyPropagator "
-        "*> QtPrivate::QQuickAttachedPropertyPropagator::attachedChildren() "
-        "const': gives a type Python has no way to take yet.")
+
+#  Qt's 'QList<QtPrivate::QQuickAttachedPropertyPropagator *>': the list of
+#  QtPrivate::QQuickAttachedPropertyPropagator, which
+#  'QList[QQuickAttachedPropertyPropagator]' gives. It is made here, so that
+#  there is one as soon as there can be a
+#  QtPrivate::QQuickAttachedPropertyPropagator.
+QList.createKind(
+    QQuickAttachedPropertyPropagator, 'address',
+    make='ritual_list_make_QtPrivate__QQuickAttachedPropertyPropagator_ptr',
+    add='ritual_list_add_QtPrivate__QQuickAttachedPropertyPropagator_ptr',
+    size='ritual_list_size_QtPrivate__QQuickAttachedPropertyPropagator_ptr',
+    at='ritual_list_at_QtPrivate__QQuickAttachedPropertyPropagator_ptr',
+    drop='ritual_list_drop_QtPrivate__QQuickAttachedPropertyPropagator_ptr',
+)

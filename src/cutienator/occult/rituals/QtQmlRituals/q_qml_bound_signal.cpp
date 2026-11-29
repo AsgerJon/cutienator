@@ -60,3 +60,58 @@ void ritual_ZN15QQmlBoundSignal11addToObjectEP7QObject(
     QObject *owner) {
   self->addToObject(owner);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlBoundSignal::QQmlBoundSignal(const QQmlBoundSignal &other)
+extern "C" Q_DECL_EXPORT
+QQmlBoundSignal *ritual_ZN15QQmlBoundSignalC1ERKS_(
+    const QQmlBoundSignal *other) {
+  return new QQmlBoundSignal(*other);
+}
+
+//  reads the data member QQmlBoundSignal ** QQmlBoundSignal::m_prevSignal
+extern "C" Q_DECL_EXPORT
+QQmlBoundSignal **ritual_get_15QQmlBoundSignal12m_prevSignal(
+    QQmlBoundSignal *self) {
+  return self->m_prevSignal;
+}
+
+//  writes the data member QQmlBoundSignal ** QQmlBoundSignal::m_prevSignal
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlBoundSignal12m_prevSignal(
+    QQmlBoundSignal *self,
+    QQmlBoundSignal **value) {
+  self->m_prevSignal = value;
+}
+
+//  reads the data member QQmlBoundSignal * QQmlBoundSignal::m_nextSignal
+extern "C" Q_DECL_EXPORT
+QQmlBoundSignal *ritual_get_15QQmlBoundSignal12m_nextSignal(
+    QQmlBoundSignal *self) {
+  return self->m_nextSignal;
+}
+
+//  writes the data member QQmlBoundSignal * QQmlBoundSignal::m_nextSignal
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlBoundSignal12m_nextSignal(
+    QQmlBoundSignal *self,
+    QQmlBoundSignal *value) {
+  self->m_nextSignal = value;
+}
+
+//  reads the data member bool QQmlBoundSignal::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQmlBoundSignal9m_enabled(QQmlBoundSignal *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQmlBoundSignal::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlBoundSignal9m_enabled(
+    QQmlBoundSignal *self,
+    bool value) {
+  self->m_enabled = value;
+}

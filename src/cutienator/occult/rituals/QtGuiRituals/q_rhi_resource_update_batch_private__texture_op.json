@@ -19,6 +19,46 @@
     ],
     "ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOpD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOpC1Ev": ["address"],
+    "ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOpC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp4type": [
+      "int", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp3dst": [
+      "address", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp3dst": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp3src": [
+      "address", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp3src": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp4desc": [
+      "address", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp4desc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp2rb": [
+      "address", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp2rb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp6result": [
+      "address", "address"
+    ],
+    "ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp6result": [
+      "nothing", "address", "address"
     ]
   }
 }

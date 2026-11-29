@@ -145,6 +145,75 @@
     ],
     "ritual_ZNK17QGridLayoutEngine16ensureGeometriesERK6QSizeFPK24QAbstractLayoutStyleInfo": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN17QGridLayoutEngineC1ERKS_": ["address", "address"],
+    "ritual_get_17QGridLayoutEngine7q_items": ["address", "address"],
+    "ritual_set_17QGridLayoutEngine7q_items": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QGridLayoutEngine6q_grid": ["address", "address"],
+    "ritual_set_17QGridLayoutEngine6q_grid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QGridLayoutEngine17m_visualDirection": ["int", "address"],
+    "ritual_set_17QGridLayoutEngine17m_visualDirection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QGridLayoutEngine18m_defaultAlignment": ["int", "address"],
+    "ritual_set_17QGridLayoutEngine18m_defaultAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QGridLayoutEngine17m_snapToPixelGrid": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QGridLayoutEngine17m_snapToPixelGrid": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QGridLayoutEngine19m_uniformCellWidths": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QGridLayoutEngine19m_uniformCellWidths": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QGridLayoutEngine20m_uniformCellHeights": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QGridLayoutEngine20m_uniformCellHeights": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QGridLayoutEngine29q_cachedConstraintOrientation": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_17QGridLayoutEngine29q_cachedConstraintOrientation": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_17QGridLayoutEngine12q_columnData": ["address", "address"],
+    "ritual_set_17QGridLayoutEngine12q_columnData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QGridLayoutEngine9q_rowData": ["address", "address"],
+    "ritual_set_17QGridLayoutEngine9q_rowData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QGridLayoutEngine12q_cachedSize": ["address", "address"],
+    "ritual_set_17QGridLayoutEngine12q_cachedSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QGridLayoutEngine4q_xx": ["address", "address"],
+    "ritual_set_17QGridLayoutEngine4q_xx": ["nothing", "address", "address"],
+    "ritual_get_17QGridLayoutEngine4q_yy": ["address", "address"],
+    "ritual_set_17QGridLayoutEngine4q_yy": ["nothing", "address", "address"],
+    "ritual_get_17QGridLayoutEngine8q_widths": ["address", "address"],
+    "ritual_set_17QGridLayoutEngine8q_widths": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QGridLayoutEngine9q_heights": ["address", "address"],
+    "ritual_set_17QGridLayoutEngine9q_heights": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QGridLayoutEngine10q_descents": ["address", "address"],
+    "ritual_set_17QGridLayoutEngine10q_descents": [
+      "nothing", "address", "address"
     ]
   }
 }

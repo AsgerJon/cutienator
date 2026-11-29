@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +47,8 @@ class QSvgAnimatedPropertyColor(QSvgAbstractAnimatedProperty):
   Every function of Qt's QSvgAnimatedPropertyColor that has a ritual and that
   Python can call so far, 4 names in all: 'setColors', 'appendColor',
   'colors', 'interpolate'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QSvgAnimatedPropertyColor that Python
+  can read are attributes, 1 in all: 'm_colors'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +97,34 @@ class QSvgAnimatedPropertyColor(QSvgAbstractAnimatedProperty):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgAnimatedPropertyColor, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_colors = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_colors.GET
+  def _getM_colors(self) -> QList[QColor]:
+    """
+    Reads Qt's data member 'QList<QColor>
+    QSvgAnimatedPropertyColor::m_colors' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSvgAnimatedPropertyColor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QColor>
+    #      QSvgAnimatedPropertyColor::m_colors
+    address = self.uglySide.call(
+        'ritual_get_25QSvgAnimatedPropertyColor8m_colors',
+    )
+    from ..QtGui import QColor
+    return QList[QColor]._cuteInside(address, self)
 
   def colors(self) -> QList[QColor]:
     """
@@ -124,6 +149,25 @@ class QSvgAnimatedPropertyColor(QSvgAbstractAnimatedProperty):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_colors.SET
+  def _setM_colors(self, value: QList[QColor]) -> None:
+    """
+    Writes Qt's data member 'QList<QColor>
+    QSvgAnimatedPropertyColor::m_colors'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if isinstance(value, (list, tuple)):
+      value = QList[QColor](value)
+    if not isinstance(value, QList[QColor]):
+      raise TypeException('m_colors', value, QList[QColor])
+    #  writes the data member QList<QColor>
+    #      QSvgAnimatedPropertyColor::m_colors
+    self.uglySide.call(
+        'ritual_set_25QSvgAnimatedPropertyColor8m_colors',
+        self._valueOf(value),
+    )
 
   @overload(QList[QColor])
   def setColors(self, colors: QList[QColor]) -> None:

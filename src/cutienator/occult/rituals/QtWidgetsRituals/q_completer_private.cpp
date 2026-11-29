@@ -675,3 +675,218 @@ const QCompleterPrivate *ritual_ZN17QCompleterPrivate3getEPK10QCompleter(
 
 #endif  // QT_CONFIG(completer)
 #endif  // QT_CONFIG(completer)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(completer)
+#if QT_CONFIG(completer)
+#include <QtCore/qstring.h>
+
+//  reads the data member QCompletionModel * QCompleterPrivate::proxy
+extern "C" Q_DECL_EXPORT
+QCompletionModel *ritual_get_17QCompleterPrivate5proxy(
+    QCompleterPrivate *self) {
+  return self->proxy;
+}
+
+//  writes the data member QCompletionModel * QCompleterPrivate::proxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompleterPrivate5proxy(
+    QCompleterPrivate *self,
+    QCompletionModel *value) {
+  self->proxy = value;
+}
+
+//  reads the data member QAbstractItemView * QCompleterPrivate::popup
+extern "C" Q_DECL_EXPORT
+QAbstractItemView *ritual_get_17QCompleterPrivate5popup(
+    QCompleterPrivate *self) {
+  return self->popup;
+}
+
+//  writes the data member QAbstractItemView * QCompleterPrivate::popup
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompleterPrivate5popup(
+    QCompleterPrivate *self,
+    QAbstractItemView *value) {
+  self->popup = value;
+}
+
+//  reads the data member QCompleter::CompletionMode QCompleterPrivate::mode
+extern "C" Q_DECL_EXPORT
+QCompleter::CompletionMode ritual_get_17QCompleterPrivate4mode(
+    QCompleterPrivate *self) {
+  return self->mode;
+}
+
+//  writes the data member QCompleter::CompletionMode QCompleterPrivate::mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompleterPrivate4mode(
+    QCompleterPrivate *self,
+    QCompleter::CompletionMode value) {
+  self->mode = value;
+}
+
+//  reads the data member Qt::MatchFlags QCompleterPrivate::filterMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QCompleterPrivate10filterMode(QCompleterPrivate *self) {
+  return static_cast<int>(self->filterMode.toInt());
+}
+
+//  writes the data member Qt::MatchFlags QCompleterPrivate::filterMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompleterPrivate10filterMode(
+    QCompleterPrivate *self,
+    int value) {
+  self->filterMode = QFlags<Qt::MatchFlag>::fromInt(value);
+}
+
+//  reads the data member QString QCompleterPrivate::prefix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QCompleterPrivate6prefix(QCompleterPrivate *self) {
+  return new QString(self->prefix);
+}
+
+//  writes the data member QString QCompleterPrivate::prefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompleterPrivate6prefix(
+    QCompleterPrivate *self,
+    const QString *value) {
+  self->prefix = *value;
+}
+
+//  reads the data member Qt::CaseSensitivity QCompleterPrivate::cs
+extern "C" Q_DECL_EXPORT
+Qt::CaseSensitivity ritual_get_17QCompleterPrivate2cs(
+    QCompleterPrivate *self) {
+  return self->cs;
+}
+
+//  writes the data member Qt::CaseSensitivity QCompleterPrivate::cs
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompleterPrivate2cs(
+    QCompleterPrivate *self,
+    Qt::CaseSensitivity value) {
+  self->cs = value;
+}
+
+//  reads the data member int QCompleterPrivate::role
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QCompleterPrivate4role(QCompleterPrivate *self) {
+  return self->role;
+}
+
+//  writes the data member int QCompleterPrivate::role
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompleterPrivate4role(
+    QCompleterPrivate *self,
+    int value) {
+  self->role = value;
+}
+
+//  reads the data member int QCompleterPrivate::column
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QCompleterPrivate6column(QCompleterPrivate *self) {
+  return self->column;
+}
+
+//  writes the data member int QCompleterPrivate::column
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompleterPrivate6column(
+    QCompleterPrivate *self,
+    int value) {
+  self->column = value;
+}
+
+//  reads the data member int QCompleterPrivate::maxVisibleItems
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QCompleterPrivate15maxVisibleItems(
+    QCompleterPrivate *self) {
+  return self->maxVisibleItems;
+}
+
+//  writes the data member int QCompleterPrivate::maxVisibleItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompleterPrivate15maxVisibleItems(
+    QCompleterPrivate *self,
+    int value) {
+  self->maxVisibleItems = value;
+}
+
+//  reads the data member QCompleter::ModelSorting QCompleterPrivate::sorting
+extern "C" Q_DECL_EXPORT
+QCompleter::ModelSorting ritual_get_17QCompleterPrivate7sorting(
+    QCompleterPrivate *self) {
+  return self->sorting;
+}
+
+//  writes the data member QCompleter::ModelSorting
+//      QCompleterPrivate::sorting
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompleterPrivate7sorting(
+    QCompleterPrivate *self,
+    QCompleter::ModelSorting value) {
+  self->sorting = value;
+}
+
+//  reads the data member bool QCompleterPrivate::wrap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QCompleterPrivate4wrap(QCompleterPrivate *self) {
+  return self->wrap;
+}
+
+//  writes the data member bool QCompleterPrivate::wrap
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompleterPrivate4wrap(
+    QCompleterPrivate *self,
+    bool value) {
+  self->wrap = value;
+}
+
+//  reads the data member bool QCompleterPrivate::eatFocusOut
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QCompleterPrivate11eatFocusOut(QCompleterPrivate *self) {
+  return self->eatFocusOut;
+}
+
+//  writes the data member bool QCompleterPrivate::eatFocusOut
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompleterPrivate11eatFocusOut(
+    QCompleterPrivate *self,
+    bool value) {
+  self->eatFocusOut = value;
+}
+
+//  reads the data member QRect QCompleterPrivate::popupRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_17QCompleterPrivate9popupRect(QCompleterPrivate *self) {
+  return &self->popupRect;
+}
+
+//  writes the data member QRect QCompleterPrivate::popupRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompleterPrivate9popupRect(
+    QCompleterPrivate *self,
+    const QRect *value) {
+  self->popupRect = *value;
+}
+
+//  reads the data member bool QCompleterPrivate::hiddenBecauseNoMatch
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QCompleterPrivate20hiddenBecauseNoMatch(
+    QCompleterPrivate *self) {
+  return self->hiddenBecauseNoMatch;
+}
+
+//  writes the data member bool QCompleterPrivate::hiddenBecauseNoMatch
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompleterPrivate20hiddenBecauseNoMatch(
+    QCompleterPrivate *self,
+    bool value) {
+  self->hiddenBecauseNoMatch = value;
+}
+
+#endif  // QT_CONFIG(completer)
+#endif  // QT_CONFIG(completer)

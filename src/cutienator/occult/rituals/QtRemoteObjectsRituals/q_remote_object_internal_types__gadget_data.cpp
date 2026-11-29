@@ -13,3 +13,57 @@ void ritual_ZN26QRemoteObjectInternalTypes10GadgetDataD1Ev(
     QRemoteObjectInternalTypes::GadgetData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QRemoteObjectInternalTypes::GadgetData::GadgetData()
+extern "C" Q_DECL_EXPORT
+QRemoteObjectInternalTypes::GadgetData *ritual_ZN26QRemoteObjectInternalTypes10GadgetDataC1Ev() {
+  return new QRemoteObjectInternalTypes::GadgetData();
+}
+
+//  QRemoteObjectInternalTypes::GadgetData::GadgetData(const
+//      QRemoteObjectInternalTypes::GadgetData &other)
+extern "C" Q_DECL_EXPORT
+QRemoteObjectInternalTypes::GadgetData *ritual_ZN26QRemoteObjectInternalTypes10GadgetDataC1ERKS0_(
+    const QRemoteObjectInternalTypes::GadgetData *other) {
+  return new QRemoteObjectInternalTypes::GadgetData(*other);
+}
+
+//  reads the data member QList<GadgetProperty>
+//      QRemoteObjectInternalTypes::GadgetData::properties
+extern "C" Q_DECL_EXPORT
+QList<QRemoteObjectInternalTypes::GadgetProperty> *ritual_get_26QRemoteObjectInternalTypes10GadgetData10properties(
+    QRemoteObjectInternalTypes::GadgetData *self) {
+  return &self->properties;
+}
+
+//  writes the data member QList<GadgetProperty>
+//      QRemoteObjectInternalTypes::GadgetData::properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes10GadgetData10properties(
+    QRemoteObjectInternalTypes::GadgetData *self,
+    const QList<QRemoteObjectInternalTypes::GadgetProperty> *value) {
+  self->properties = *value;
+}
+
+//  reads the data member QList<EnumData>
+//      QRemoteObjectInternalTypes::GadgetData::enums
+extern "C" Q_DECL_EXPORT
+QList<QRemoteObjectInternalTypes::EnumData> *ritual_get_26QRemoteObjectInternalTypes10GadgetData5enums(
+    QRemoteObjectInternalTypes::GadgetData *self) {
+  return &self->enums;
+}
+
+//  writes the data member QList<EnumData>
+//      QRemoteObjectInternalTypes::GadgetData::enums
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes10GadgetData5enums(
+    QRemoteObjectInternalTypes::GadgetData *self,
+    const QList<QRemoteObjectInternalTypes::EnumData> *value) {
+  self->enums = *value;
+}

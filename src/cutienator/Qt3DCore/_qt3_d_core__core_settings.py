@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -42,7 +44,9 @@ class CoreSettings(Qt3DCore.QBackendNode):
 
   Every function of Qt's Qt3DCore::CoreSettings that has a ritual and that
   Python can call so far, 2 names in all: 'setAspect', 'syncFromFrontEnd'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DCore::CoreSettings that Python can read are attributes, 1 in all:
+  'm_aspect'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -74,6 +78,12 @@ class CoreSettings(Qt3DCore.QBackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::CoreSettings, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_aspect = Field()
 
   #  Virtual Variables
 
@@ -81,9 +91,36 @@ class CoreSettings(Qt3DCore.QBackendNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_aspect.GET
+  def _getM_aspect(self) -> Optional[Qt3DCore.QCoreAspect]:
+    """
+    Reads Qt's data member 'Qt3DCore::QCoreAspect *
+    Qt3DCore::CoreSettings::m_aspect'.
+    """
+    #  reads the data member QCoreAspect * Qt3DCore::CoreSettings::m_aspect
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore12CoreSettings8m_aspect',
+    )
+    return Qt3DCore.QCoreAspect._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_aspect.SET
+  def _setM_aspect(self, value: Qt3DCore.QCoreAspect) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QCoreAspect *
+    Qt3DCore::CoreSettings::m_aspect'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QCoreAspect, NoneType)):
+      raise TypeException('m_aspect', value, Qt3DCore.QCoreAspect, NoneType)
+    #  writes the data member QCoreAspect * Qt3DCore::CoreSettings::m_aspect
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore12CoreSettings8m_aspect',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DCore.QCoreAspect'])
   @overload(NoneType)

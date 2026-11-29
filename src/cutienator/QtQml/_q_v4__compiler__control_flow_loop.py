@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -41,6 +44,8 @@ class ControlFlowLoop(QV4.Compiler.ControlFlowUnwindCleanup):
   Every function of Qt's QV4::Compiler::ControlFlowLoop that has a ritual and
   that Python can call so far, 1 name in all: 'label'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QV4::Compiler::ControlFlowLoop that Python can
+  read are attributes, 1 in all: 'loopLabel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +57,8 @@ class ControlFlowLoop(QV4.Compiler.ControlFlowUnwindCleanup):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 2 the compiler refuses its ritual as it
-  would be written here.
+  3 of the 5 functions Qt declares: 2 the compiler refuses its ritual as it
+  would be written here; 1 leans on 'QV4.
 
   What to expect
   --------------
@@ -99,12 +104,30 @@ class ControlFlowLoop(QV4.Compiler.ControlFlowUnwindCleanup):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Compiler::ControlFlowLoop, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  loopLabel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @loopLabel.GET
+  def _getLoopLabel(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QV4::Compiler::ControlFlowLoop::loopLabel'.
+    """
+    #  reads the data member QString
+    #      QV4::Compiler::ControlFlowLoop::loopLabel
+    return self.uglySide.call(
+        'ritual_get_3QV48Compiler15ControlFlowLoop9loopLabel',
+    )
 
   def label(self) -> str:
     """
@@ -129,6 +152,21 @@ class ControlFlowLoop(QV4.Compiler.ControlFlowUnwindCleanup):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @loopLabel.SET
+  def _setLoopLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QV4::Compiler::ControlFlowLoop::loopLabel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('loopLabel', value, str)
+    #  writes the data member QString
+    #      QV4::Compiler::ControlFlowLoop::loopLabel
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler15ControlFlowLoop9loopLabel', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,12 +182,17 @@ class ControlFlowLoop(QV4.Compiler.ControlFlowUnwindCleanup):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QV4::Compiler::ControlFlowLoop::ControlFlowLoop(Codegen *cg,
-    BytecodeGenerator::Label *breakLabel, BytecodeGenerator::Label
-    *continueLabel, std::function<void ()> cleanup)': the compiler refuses
-    its ritual as it would be written here: use of undeclared identifier
-    'BytecodeGenerator'; did you mean
-    'CuteQV4_Compiler_ControlFlowLoop::BytecodeGenerator'?.
+    - Qt's 'QV4::Compiler::ControlFlowLoop::ControlFlowLoop(Codegen *cg,
+      BytecodeGenerator::Label *breakLabel, BytecodeGenerator::Label
+      *continueLabel, std::function<void ()> cleanup)': the compiler refuses
+      its ritual as it would be written here: use of undeclared identifier
+      'BytecodeGenerator'; did you mean
+      'CuteQV4_Compiler_ControlFlowLoop::BytecodeGenerator'?.
+    - Qt's 'QV4::Compiler::ControlFlowLoop::ControlFlowLoop(const
+      QV4::Compiler::ControlFlowLoop &other)': leans on
+      'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Instr::
+      Type, QV4::Moth::Instr const&, int)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QV4.Compiler.ControlFlowLoop.__init__' has no cute function yet. "
@@ -158,7 +201,13 @@ class ControlFlowLoop(QV4.Compiler.ControlFlowUnwindCleanup):
         "*continueLabel, std::function<void ()> cleanup)': the compiler "
         "refuses its ritual as it would be written here: use of undeclared "
         "identifier 'BytecodeGenerator'; did you mean "
-        "'CuteQV4_Compiler_ControlFlowLoop::BytecodeGenerator'?.")
+        "'CuteQV4_Compiler_ControlFlowLoop::BytecodeGenerator'?. Qt's "
+        "'QV4::Compiler::ControlFlowLoop::ControlFlowLoop(const "
+        "QV4::Compiler::ControlFlowLoop &other)': leans on "
+        "'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Inst"
+        "r::Type, QV4::Moth::Instr const&, int)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

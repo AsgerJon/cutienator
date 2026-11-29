@@ -530,3 +530,41 @@ void ritual_drop_QSSGRenderRay__std_optional_QVector2D(
     std::optional<QVector2D> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderRay::QSSGRenderRay(const QSSGRenderRay &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderRay *ritual_ZN13QSSGRenderRayC1ERKS_(const QSSGRenderRay *other) {
+  return new QSSGRenderRay(*other);
+}
+
+//  reads the data member QVector3D QSSGRenderRay::origin
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_13QSSGRenderRay6origin(QSSGRenderRay *self) {
+  return &self->origin;
+}
+
+//  writes the data member QVector3D QSSGRenderRay::origin
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGRenderRay6origin(
+    QSSGRenderRay *self,
+    const QVector3D *value) {
+  self->origin = *value;
+}
+
+//  reads the data member QVector3D QSSGRenderRay::direction
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_13QSSGRenderRay9direction(QSSGRenderRay *self) {
+  return &self->direction;
+}
+
+//  writes the data member QVector3D QSSGRenderRay::direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGRenderRay9direction(
+    QSSGRenderRay *self,
+    const QVector3D *value) {
+  self->direction = *value;
+}

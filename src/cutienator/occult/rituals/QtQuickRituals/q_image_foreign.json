@@ -11,6 +11,8 @@
     "ritual_ZN13QImageForeign22qt_qmlMarker_anonymousEv": [
       "nothing", "address"
     ],
-    "ritual_ZN13QImageForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN13QImageForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN13QImageForeignC1Ev": ["address"],
+    "ritual_ZN13QImageForeignC1ERKS_": ["address", "address"]
   }
 }

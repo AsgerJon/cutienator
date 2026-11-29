@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,11 @@ class QOutlineMapper(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QOutlineMapper that has a ritual and that Python can
   call so far, 8 names in all: 'setMatrix', 'setClipRect', 'beginOutline',
   'endOutline', 'moveTo', 'lineTo', 'curveTo', 'closeSubpath'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QOutlineMapper that Python can read are attributes, 8 in all:
+  'm_clip_rect', 'm_clip_trigger_rect', 'controlPointRect',
+  'm_subpath_start', 'm_transform', 'm_curve_threshold', 'm_valid',
+  'm_in_clip_elements'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,6 +108,19 @@ class QOutlineMapper(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOutlineMapper, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_clip_rect = Field()
+  m_clip_trigger_rect = Field()
+  controlPointRect = Field()
+  m_subpath_start = Field()
+  m_transform = Field()
+  m_curve_threshold = Field()
+  m_valid = Field()
+  m_in_clip_elements = Field()
 
   #  Virtual Variables
 
@@ -109,9 +128,205 @@ class QOutlineMapper(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_clip_rect.GET
+  def _getM_clip_rect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QOutlineMapper::m_clip_rect' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QOutlineMapper. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QOutlineMapper::m_clip_rect
+    address = self.uglySide.call('ritual_get_14QOutlineMapper11m_clip_rect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_clip_trigger_rect.GET
+  def _getM_clip_trigger_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QOutlineMapper::m_clip_trigger_rect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QOutlineMapper. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QRectF QOutlineMapper::m_clip_trigger_rect
+    address = self.uglySide.call(
+        'ritual_get_14QOutlineMapper19m_clip_trigger_rect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @controlPointRect.GET
+  def _getControlPointRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QOutlineMapper::controlPointRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QOutlineMapper. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QRectF QOutlineMapper::controlPointRect
+    address = self.uglySide.call(
+        'ritual_get_14QOutlineMapper16controlPointRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_subpath_start.GET
+  def _getM_subpath_start(self) -> int:
+    """
+    Reads Qt's data member 'int QOutlineMapper::m_subpath_start'.
+    """
+    #  reads the data member int QOutlineMapper::m_subpath_start
+    return self.uglySide.call('ritual_get_14QOutlineMapper15m_subpath_start')
+
+  @m_transform.GET
+  def _getM_transform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform QOutlineMapper::m_transform' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QOutlineMapper. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTransform QOutlineMapper::m_transform
+    address = self.uglySide.call('ritual_get_14QOutlineMapper11m_transform')
+    from . import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @m_curve_threshold.GET
+  def _getM_curve_threshold(self) -> float:
+    """
+    Reads Qt's data member 'qreal QOutlineMapper::m_curve_threshold'.
+    """
+    #  reads the data member qreal QOutlineMapper::m_curve_threshold
+    return self.uglySide.call(
+        'ritual_get_14QOutlineMapper17m_curve_threshold',
+    )
+
+  @m_valid.GET
+  def _getM_valid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QOutlineMapper::m_valid'.
+    """
+    #  reads the data member bool QOutlineMapper::m_valid
+    return self.uglySide.call('ritual_get_14QOutlineMapper7m_valid')
+
+  @m_in_clip_elements.GET
+  def _getM_in_clip_elements(self) -> bool:
+    """
+    Reads Qt's data member 'bool QOutlineMapper::m_in_clip_elements'.
+    """
+    #  reads the data member bool QOutlineMapper::m_in_clip_elements
+    return self.uglySide.call(
+        'ritual_get_14QOutlineMapper18m_in_clip_elements',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_clip_rect.SET
+  def _setM_clip_rect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QOutlineMapper::m_clip_rect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_clip_rect', value, QRect)
+    #  writes the data member QRect QOutlineMapper::m_clip_rect
+    self.uglySide.call(
+        'ritual_set_14QOutlineMapper11m_clip_rect', self._valueOf(value),
+    )
+
+  @m_clip_trigger_rect.SET
+  def _setM_clip_trigger_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QOutlineMapper::m_clip_trigger_rect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_clip_trigger_rect', value, QRectF)
+    #  writes the data member QRectF QOutlineMapper::m_clip_trigger_rect
+    self.uglySide.call(
+        'ritual_set_14QOutlineMapper19m_clip_trigger_rect',
+        self._valueOf(value),
+    )
+
+  @controlPointRect.SET
+  def _setControlPointRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QOutlineMapper::controlPointRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('controlPointRect', value, QRectF)
+    #  writes the data member QRectF QOutlineMapper::controlPointRect
+    self.uglySide.call(
+        'ritual_set_14QOutlineMapper16controlPointRect',
+        self._valueOf(value),
+    )
+
+  @m_subpath_start.SET
+  def _setM_subpath_start(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOutlineMapper::m_subpath_start'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_subpath_start', value, int)
+    #  writes the data member int QOutlineMapper::m_subpath_start
+    self.uglySide.call('ritual_set_14QOutlineMapper15m_subpath_start', value)
+
+  @m_transform.SET
+  def _setM_transform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform QOutlineMapper::m_transform'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('m_transform', value, QTransform)
+    #  writes the data member QTransform QOutlineMapper::m_transform
+    self.uglySide.call(
+        'ritual_set_14QOutlineMapper11m_transform', self._valueOf(value),
+    )
+
+  @m_curve_threshold.SET
+  def _setM_curve_threshold(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QOutlineMapper::m_curve_threshold'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_curve_threshold', value, int, float)
+    #  writes the data member qreal QOutlineMapper::m_curve_threshold
+    self.uglySide.call(
+        'ritual_set_14QOutlineMapper17m_curve_threshold', value,
+    )
+
+  @m_valid.SET
+  def _setM_valid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QOutlineMapper::m_valid'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_valid', value, bool)
+    #  writes the data member bool QOutlineMapper::m_valid
+    self.uglySide.call('ritual_set_14QOutlineMapper7m_valid', value)
+
+  @m_in_clip_elements.SET
+  def _setM_in_clip_elements(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QOutlineMapper::m_in_clip_elements'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_in_clip_elements', value, bool)
+    #  writes the data member bool QOutlineMapper::m_in_clip_elements
+    self.uglySide.call(
+        'ritual_set_14QOutlineMapper18m_in_clip_elements', value,
+    )
 
   @overload(QTransform)
   def setMatrix(self, m: QTransform) -> None:

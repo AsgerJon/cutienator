@@ -584,3 +584,353 @@ bool ritual_take_QQuickMouseAreaPrivate(
     void *call) {
   return static_cast<CuteQQuickMouseAreaPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickMouseAreaPrivate::enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickMouseAreaPrivate7enabled(
+    QQuickMouseAreaPrivate *self) {
+  return self->enabled;
+}
+
+//  writes the data member bool QQuickMouseAreaPrivate::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate7enabled(
+    QQuickMouseAreaPrivate *self,
+    bool value) {
+  self->enabled = value;
+}
+
+//  reads the data member bool QQuickMouseAreaPrivate::hoverEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickMouseAreaPrivate12hoverEnabled(
+    QQuickMouseAreaPrivate *self) {
+  return self->hoverEnabled;
+}
+
+//  writes the data member bool QQuickMouseAreaPrivate::hoverEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate12hoverEnabled(
+    QQuickMouseAreaPrivate *self,
+    bool value) {
+  self->hoverEnabled = value;
+}
+
+//  reads the data member bool QQuickMouseAreaPrivate::scrollGestureEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickMouseAreaPrivate20scrollGestureEnabled(
+    QQuickMouseAreaPrivate *self) {
+  return self->scrollGestureEnabled;
+}
+
+//  writes the data member bool QQuickMouseAreaPrivate::scrollGestureEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate20scrollGestureEnabled(
+    QQuickMouseAreaPrivate *self,
+    bool value) {
+  self->scrollGestureEnabled = value;
+}
+
+//  reads the data member bool QQuickMouseAreaPrivate::hovered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickMouseAreaPrivate7hovered(
+    QQuickMouseAreaPrivate *self) {
+  return self->hovered;
+}
+
+//  writes the data member bool QQuickMouseAreaPrivate::hovered
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate7hovered(
+    QQuickMouseAreaPrivate *self,
+    bool value) {
+  self->hovered = value;
+}
+
+//  reads the data member bool QQuickMouseAreaPrivate::longPress
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickMouseAreaPrivate9longPress(
+    QQuickMouseAreaPrivate *self) {
+  return self->longPress;
+}
+
+//  writes the data member bool QQuickMouseAreaPrivate::longPress
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate9longPress(
+    QQuickMouseAreaPrivate *self,
+    bool value) {
+  self->longPress = value;
+}
+
+//  reads the data member bool QQuickMouseAreaPrivate::moved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickMouseAreaPrivate5moved(
+    QQuickMouseAreaPrivate *self) {
+  return self->moved;
+}
+
+//  writes the data member bool QQuickMouseAreaPrivate::moved
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate5moved(
+    QQuickMouseAreaPrivate *self,
+    bool value) {
+  self->moved = value;
+}
+
+//  reads the data member bool QQuickMouseAreaPrivate::stealMouse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickMouseAreaPrivate10stealMouse(
+    QQuickMouseAreaPrivate *self) {
+  return self->stealMouse;
+}
+
+//  writes the data member bool QQuickMouseAreaPrivate::stealMouse
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate10stealMouse(
+    QQuickMouseAreaPrivate *self,
+    bool value) {
+  self->stealMouse = value;
+}
+
+//  reads the data member bool QQuickMouseAreaPrivate::doubleClick
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickMouseAreaPrivate11doubleClick(
+    QQuickMouseAreaPrivate *self) {
+  return self->doubleClick;
+}
+
+//  writes the data member bool QQuickMouseAreaPrivate::doubleClick
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate11doubleClick(
+    QQuickMouseAreaPrivate *self,
+    bool value) {
+  self->doubleClick = value;
+}
+
+//  reads the data member bool QQuickMouseAreaPrivate::preventStealing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickMouseAreaPrivate15preventStealing(
+    QQuickMouseAreaPrivate *self) {
+  return self->preventStealing;
+}
+
+//  writes the data member bool QQuickMouseAreaPrivate::preventStealing
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate15preventStealing(
+    QQuickMouseAreaPrivate *self,
+    bool value) {
+  self->preventStealing = value;
+}
+
+//  reads the data member bool
+//      QQuickMouseAreaPrivate::propagateComposedEvents
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickMouseAreaPrivate23propagateComposedEvents(
+    QQuickMouseAreaPrivate *self) {
+  return self->propagateComposedEvents;
+}
+
+//  writes the data member bool
+//      QQuickMouseAreaPrivate::propagateComposedEvents
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate23propagateComposedEvents(
+    QQuickMouseAreaPrivate *self,
+    bool value) {
+  self->propagateComposedEvents = value;
+}
+
+//  reads the data member bool QQuickMouseAreaPrivate::overThreshold
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickMouseAreaPrivate13overThreshold(
+    QQuickMouseAreaPrivate *self) {
+  return self->overThreshold;
+}
+
+//  writes the data member bool QQuickMouseAreaPrivate::overThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate13overThreshold(
+    QQuickMouseAreaPrivate *self,
+    bool value) {
+  self->overThreshold = value;
+}
+
+//  reads the data member Qt::MouseButtons QQuickMouseAreaPrivate::pressed
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickMouseAreaPrivate7pressed(
+    QQuickMouseAreaPrivate *self) {
+  return static_cast<int>(self->pressed.toInt());
+}
+
+//  writes the data member Qt::MouseButtons QQuickMouseAreaPrivate::pressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate7pressed(
+    QQuickMouseAreaPrivate *self,
+    int value) {
+  self->pressed = QFlags<Qt::MouseButton>::fromInt(value);
+}
+
+//  reads the data member int QQuickMouseAreaPrivate::pressAndHoldInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickMouseAreaPrivate20pressAndHoldInterval(
+    QQuickMouseAreaPrivate *self) {
+  return self->pressAndHoldInterval;
+}
+
+//  writes the data member int QQuickMouseAreaPrivate::pressAndHoldInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate20pressAndHoldInterval(
+    QQuickMouseAreaPrivate *self,
+    int value) {
+  self->pressAndHoldInterval = value;
+}
+
+#if QT_CONFIG(quick_draganddrop)
+//  reads the data member QQuickDrag * QQuickMouseAreaPrivate::drag
+extern "C" Q_DECL_EXPORT
+QQuickDrag *ritual_get_22QQuickMouseAreaPrivate4drag(
+    QQuickMouseAreaPrivate *self) {
+  return self->drag;
+}
+#endif  // QT_CONFIG(quick_draganddrop)
+
+#if QT_CONFIG(quick_draganddrop)
+//  writes the data member QQuickDrag * QQuickMouseAreaPrivate::drag
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate4drag(
+    QQuickMouseAreaPrivate *self,
+    QQuickDrag *value) {
+  self->drag = value;
+}
+#endif  // QT_CONFIG(quick_draganddrop)
+
+//  reads the data member QPointF QQuickMouseAreaPrivate::startScene
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickMouseAreaPrivate10startScene(
+    QQuickMouseAreaPrivate *self) {
+  return &self->startScene;
+}
+
+//  writes the data member QPointF QQuickMouseAreaPrivate::startScene
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate10startScene(
+    QQuickMouseAreaPrivate *self,
+    const QPointF *value) {
+  self->startScene = *value;
+}
+
+//  reads the data member QPointF QQuickMouseAreaPrivate::targetStartPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickMouseAreaPrivate14targetStartPos(
+    QQuickMouseAreaPrivate *self) {
+  return &self->targetStartPos;
+}
+
+//  writes the data member QPointF QQuickMouseAreaPrivate::targetStartPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate14targetStartPos(
+    QQuickMouseAreaPrivate *self,
+    const QPointF *value) {
+  self->targetStartPos = *value;
+}
+
+//  reads the data member QPointF QQuickMouseAreaPrivate::lastPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickMouseAreaPrivate7lastPos(
+    QQuickMouseAreaPrivate *self) {
+  return &self->lastPos;
+}
+
+//  writes the data member QPointF QQuickMouseAreaPrivate::lastPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate7lastPos(
+    QQuickMouseAreaPrivate *self,
+    const QPointF *value) {
+  self->lastPos = *value;
+}
+
+//  reads the data member Qt::MouseButton QQuickMouseAreaPrivate::lastButton
+extern "C" Q_DECL_EXPORT
+Qt::MouseButton ritual_get_22QQuickMouseAreaPrivate10lastButton(
+    QQuickMouseAreaPrivate *self) {
+  return self->lastButton;
+}
+
+//  writes the data member Qt::MouseButton QQuickMouseAreaPrivate::lastButton
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate10lastButton(
+    QQuickMouseAreaPrivate *self,
+    Qt::MouseButton value) {
+  self->lastButton = value;
+}
+
+//  reads the data member Qt::MouseButtons
+//      QQuickMouseAreaPrivate::lastButtons
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickMouseAreaPrivate11lastButtons(
+    QQuickMouseAreaPrivate *self) {
+  return static_cast<int>(self->lastButtons.toInt());
+}
+
+//  writes the data member Qt::MouseButtons
+//      QQuickMouseAreaPrivate::lastButtons
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate11lastButtons(
+    QQuickMouseAreaPrivate *self,
+    int value) {
+  self->lastButtons = QFlags<Qt::MouseButton>::fromInt(value);
+}
+
+//  reads the data member Qt::KeyboardModifiers
+//      QQuickMouseAreaPrivate::lastModifiers
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickMouseAreaPrivate13lastModifiers(
+    QQuickMouseAreaPrivate *self) {
+  return static_cast<int>(self->lastModifiers.toInt());
+}
+
+//  writes the data member Qt::KeyboardModifiers
+//      QQuickMouseAreaPrivate::lastModifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate13lastModifiers(
+    QQuickMouseAreaPrivate *self,
+    int value) {
+  self->lastModifiers = QFlags<Qt::KeyboardModifier>::fromInt(value);
+}
+
+#if QT_CONFIG(cursor)
+//  reads the data member QCursor * QQuickMouseAreaPrivate::cursor
+extern "C" Q_DECL_EXPORT
+QCursor *ritual_get_22QQuickMouseAreaPrivate6cursor(
+    QQuickMouseAreaPrivate *self) {
+  return self->cursor;
+}
+#endif  // QT_CONFIG(cursor)
+
+#if QT_CONFIG(cursor)
+//  writes the data member QCursor * QQuickMouseAreaPrivate::cursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate6cursor(
+    QQuickMouseAreaPrivate *self,
+    QCursor *value) {
+  self->cursor = value;
+}
+#endif  // QT_CONFIG(cursor)
+
+//  reads the data member Qt::MouseEventFlags
+//      QQuickMouseAreaPrivate::lastFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickMouseAreaPrivate9lastFlags(
+    QQuickMouseAreaPrivate *self) {
+  return static_cast<int>(self->lastFlags.toInt());
+}
+
+//  writes the data member Qt::MouseEventFlags
+//      QQuickMouseAreaPrivate::lastFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickMouseAreaPrivate9lastFlags(
+    QQuickMouseAreaPrivate *self,
+    int value) {
+  self->lastFlags = QFlags<Qt::MouseEventFlag>::fromInt(value);
+}

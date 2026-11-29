@@ -29,3 +29,63 @@ void ritual_ZN22QDBusConnectionPrivate13ArgMatchRulesD1Ev(
 
 #endif  // !defined(QT_BOOTSTRAPPED)
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+#if !defined(QT_BOOTSTRAPPED)
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  QDBusConnectionPrivate::ArgMatchRules::ArgMatchRules()
+extern "C" Q_DECL_EXPORT
+QDBusConnectionPrivate::ArgMatchRules *ritual_ZN22QDBusConnectionPrivate13ArgMatchRulesC1Ev() {
+  return new QDBusConnectionPrivate::ArgMatchRules();
+}
+
+//  QDBusConnectionPrivate::ArgMatchRules::ArgMatchRules(const
+//      QDBusConnectionPrivate::ArgMatchRules &other)
+extern "C" Q_DECL_EXPORT
+QDBusConnectionPrivate::ArgMatchRules *ritual_ZN22QDBusConnectionPrivate13ArgMatchRulesC1ERKS0_(
+    const QDBusConnectionPrivate::ArgMatchRules *other) {
+  return new QDBusConnectionPrivate::ArgMatchRules(*other);
+}
+
+//  reads the data member QStringList
+//      QDBusConnectionPrivate::ArgMatchRules::args
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_22QDBusConnectionPrivate13ArgMatchRules4args(
+    QDBusConnectionPrivate::ArgMatchRules *self) {
+  return &self->args;
+}
+
+//  writes the data member QStringList
+//      QDBusConnectionPrivate::ArgMatchRules::args
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate13ArgMatchRules4args(
+    QDBusConnectionPrivate::ArgMatchRules *self,
+    const QList<QString> *value) {
+  self->args = *value;
+}
+
+//  reads the data member QString
+//      QDBusConnectionPrivate::ArgMatchRules::arg0namespace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QDBusConnectionPrivate13ArgMatchRules13arg0namespace(
+    QDBusConnectionPrivate::ArgMatchRules *self) {
+  return new QString(self->arg0namespace);
+}
+
+//  writes the data member QString
+//      QDBusConnectionPrivate::ArgMatchRules::arg0namespace
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate13ArgMatchRules13arg0namespace(
+    QDBusConnectionPrivate::ArgMatchRules *self,
+    const QString *value) {
+  self->arg0namespace = *value;
+}
+
+#endif  // !defined(QT_BOOTSTRAPPED)
+#endif  // !defined(QT_NO_DBUS)

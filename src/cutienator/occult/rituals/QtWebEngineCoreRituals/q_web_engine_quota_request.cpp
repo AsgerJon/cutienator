@@ -65,3 +65,19 @@ void ritual_ZN22QWebEngineQuotaRequestD1Ev(QWebEngineQuotaRequest *self) {
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 5)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_DEPRECATED_SINCE(6, 5)
+
+//  QWebEngineQuotaRequest::QWebEngineQuotaRequest(const
+//      QWebEngineQuotaRequest &other)
+extern "C" Q_DECL_EXPORT
+QWebEngineQuotaRequest *ritual_ZN22QWebEngineQuotaRequestC1ERKS_(
+    const QWebEngineQuotaRequest *other) {
+  return new QWebEngineQuotaRequest(*other);
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 5)

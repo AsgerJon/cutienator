@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -66,7 +68,10 @@ class CandlestickChartItem(ChartItem):
   'handleCandlestickSetsRemove', 'handleDataStructureChanged',
   'updateCandlestickGeometry', 'updateCandlestickAppearance', 'addTimestamp',
   'removeTimestamp', 'updateTimePeriod'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's CandlestickChartItem that
+  Python can read are attributes, 7 in all: 'm_boundingRect', 'm_series',
+  'm_seriesIndex', 'm_seriesCount', 'm_timestamps', 'm_timePeriod',
+  'm_animation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -170,12 +175,111 @@ class CandlestickChartItem(ChartItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's CandlestickChartItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_boundingRect = Field()
+  m_series = Field()
+  m_seriesIndex = Field()
+  m_seriesCount = Field()
+  m_timestamps = Field()
+  m_timePeriod = Field()
+  m_animation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_boundingRect.GET
+  def _getM_boundingRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF CandlestickChartItem::m_boundingRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CandlestickChartItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF CandlestickChartItem::m_boundingRect
+    address = self.uglySide.call(
+        'ritual_get_20CandlestickChartItem14m_boundingRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QCandlestickSeries]:
+    """
+    Reads Qt's data member 'QCandlestickSeries *
+    CandlestickChartItem::m_series'.
+    """
+    #  reads the data member QCandlestickSeries *
+    #      CandlestickChartItem::m_series
+    address = self.uglySide.call(
+        'ritual_get_20CandlestickChartItem8m_series',
+    )
+    from . import QCandlestickSeries
+    return QCandlestickSeries._cuteAt(address)
+
+  @m_seriesIndex.GET
+  def _getM_seriesIndex(self) -> int:
+    """
+    Reads Qt's data member 'int CandlestickChartItem::m_seriesIndex'.
+    """
+    #  reads the data member int CandlestickChartItem::m_seriesIndex
+    return self.uglySide.call(
+        'ritual_get_20CandlestickChartItem13m_seriesIndex',
+    )
+
+  @m_seriesCount.GET
+  def _getM_seriesCount(self) -> int:
+    """
+    Reads Qt's data member 'int CandlestickChartItem::m_seriesCount'.
+    """
+    #  reads the data member int CandlestickChartItem::m_seriesCount
+    return self.uglySide.call(
+        'ritual_get_20CandlestickChartItem13m_seriesCount',
+    )
+
+  @m_timestamps.GET
+  def _getM_timestamps(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> CandlestickChartItem::m_timestamps'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this CandlestickChartItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<qreal> CandlestickChartItem::m_timestamps
+    address = self.uglySide.call(
+        'ritual_get_20CandlestickChartItem12m_timestamps',
+    )
+    return QList[float]._cuteInside(address, self)
+
+  @m_timePeriod.GET
+  def _getM_timePeriod(self) -> float:
+    """
+    Reads Qt's data member 'qreal CandlestickChartItem::m_timePeriod'.
+    """
+    #  reads the data member qreal CandlestickChartItem::m_timePeriod
+    return self.uglySide.call(
+        'ritual_get_20CandlestickChartItem12m_timePeriod',
+    )
+
+  @m_animation.GET
+  def _getM_animation(self) -> Optional[CandlestickAnimation]:
+    """
+    Reads Qt's data member 'CandlestickAnimation *
+    CandlestickChartItem::m_animation'.
+    """
+    #  reads the data member CandlestickAnimation *
+    #      CandlestickChartItem::m_animation
+    address = self.uglySide.call(
+        'ritual_get_20CandlestickChartItem11m_animation',
+    )
+    from . import CandlestickAnimation
+    return CandlestickAnimation._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -222,6 +326,111 @@ class CandlestickChartItem(ChartItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_boundingRect.SET
+  def _setM_boundingRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF CandlestickChartItem::m_boundingRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_boundingRect', value, QRectF)
+    #  writes the data member QRectF CandlestickChartItem::m_boundingRect
+    self.uglySide.call(
+        'ritual_set_20CandlestickChartItem14m_boundingRect',
+        self._valueOf(value),
+    )
+
+  @m_series.SET
+  def _setM_series(self, value: QCandlestickSeries) -> None:
+    """
+    Writes Qt's data member 'QCandlestickSeries *
+    CandlestickChartItem::m_series'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCandlestickSeries
+    if not isinstance(value, (QCandlestickSeries, NoneType)):
+      raise TypeException('m_series', value, QCandlestickSeries, NoneType)
+    #  writes the data member QCandlestickSeries *
+    #      CandlestickChartItem::m_series
+    self.uglySide.call(
+        'ritual_set_20CandlestickChartItem8m_series', self._addressOf(value),
+    )
+
+  @m_seriesIndex.SET
+  def _setM_seriesIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int CandlestickChartItem::m_seriesIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_seriesIndex', value, int)
+    #  writes the data member int CandlestickChartItem::m_seriesIndex
+    self.uglySide.call(
+        'ritual_set_20CandlestickChartItem13m_seriesIndex', value,
+    )
+
+  @m_seriesCount.SET
+  def _setM_seriesCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int CandlestickChartItem::m_seriesCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_seriesCount', value, int)
+    #  writes the data member int CandlestickChartItem::m_seriesCount
+    self.uglySide.call(
+        'ritual_set_20CandlestickChartItem13m_seriesCount', value,
+    )
+
+  @m_timestamps.SET
+  def _setM_timestamps(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal>
+    CandlestickChartItem::m_timestamps'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('m_timestamps', value, QList[float])
+    #  writes the data member QList<qreal> CandlestickChartItem::m_timestamps
+    self.uglySide.call(
+        'ritual_set_20CandlestickChartItem12m_timestamps',
+        self._valueOf(value),
+    )
+
+  @m_timePeriod.SET
+  def _setM_timePeriod(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal CandlestickChartItem::m_timePeriod'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_timePeriod', value, int, float)
+    #  writes the data member qreal CandlestickChartItem::m_timePeriod
+    self.uglySide.call(
+        'ritual_set_20CandlestickChartItem12m_timePeriod', value,
+    )
+
+  @m_animation.SET
+  def _setM_animation(self, value: CandlestickAnimation) -> None:
+    """
+    Writes Qt's data member 'CandlestickAnimation *
+    CandlestickChartItem::m_animation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import CandlestickAnimation
+    if not isinstance(value, (CandlestickAnimation, NoneType)):
+      raise TypeException(
+          'm_animation', value, CandlestickAnimation, NoneType)
+    #  writes the data member CandlestickAnimation *
+    #      CandlestickChartItem::m_animation
+    self.uglySide.call(
+        'ritual_set_20CandlestickChartItem11m_animation',
+        self._addressOf(value),
+    )
 
   @overload(CandlestickAnimation)
   @overload(NoneType)

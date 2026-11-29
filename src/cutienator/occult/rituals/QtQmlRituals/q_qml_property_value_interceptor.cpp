@@ -133,3 +133,43 @@ bool ritual_own_ZN28QQmlPropertyValueInterceptor8bindableEP16QUntypedBindableS0_
     const QUntypedBindable *target) {
   return self->QQmlPropertyValueInterceptor::bindable(bindable, *target);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmlpropertyindex_p.h>
+
+//  reads the data member QQmlPropertyIndex
+//      QQmlPropertyValueInterceptor::m_propertyIndex
+extern "C" Q_DECL_EXPORT
+QQmlPropertyIndex *ritual_get_28QQmlPropertyValueInterceptor15m_propertyIndex(
+    QQmlPropertyValueInterceptor *self) {
+  return &self->m_propertyIndex;
+}
+
+//  writes the data member QQmlPropertyIndex
+//      QQmlPropertyValueInterceptor::m_propertyIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQmlPropertyValueInterceptor15m_propertyIndex(
+    QQmlPropertyValueInterceptor *self,
+    const QQmlPropertyIndex *value) {
+  self->m_propertyIndex = *value;
+}
+
+//  reads the data member QQmlPropertyValueInterceptor *
+//      QQmlPropertyValueInterceptor::m_next
+extern "C" Q_DECL_EXPORT
+QQmlPropertyValueInterceptor *ritual_get_28QQmlPropertyValueInterceptor6m_next(
+    QQmlPropertyValueInterceptor *self) {
+  return self->m_next;
+}
+
+//  writes the data member QQmlPropertyValueInterceptor *
+//      QQmlPropertyValueInterceptor::m_next
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQmlPropertyValueInterceptor6m_next(
+    QQmlPropertyValueInterceptor *self,
+    QQmlPropertyValueInterceptor *value) {
+  self->m_next = value;
+}

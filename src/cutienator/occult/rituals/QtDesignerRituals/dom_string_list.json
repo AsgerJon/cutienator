@@ -48,6 +48,42 @@
     "ritual_ZNK13DomStringList13elementStringEv": ["address", "address"],
     "ritual_ZN13DomStringList16setElementStringERK5QListI7QStringE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_13DomStringList11m_attr_notr": ["text", "address"],
+    "ritual_set_13DomStringList11m_attr_notr": ["nothing", "address", "text"],
+    "ritual_get_13DomStringList15m_has_attr_notr": ["bool", "address"],
+    "ritual_set_13DomStringList15m_has_attr_notr": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13DomStringList14m_attr_comment": ["text", "address"],
+    "ritual_set_13DomStringList14m_attr_comment": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DomStringList18m_has_attr_comment": ["bool", "address"],
+    "ritual_set_13DomStringList18m_has_attr_comment": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13DomStringList19m_attr_extraComment": ["text", "address"],
+    "ritual_set_13DomStringList19m_attr_extraComment": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DomStringList23m_has_attr_extraComment": [
+      "bool", "address"
+    ],
+    "ritual_set_13DomStringList23m_has_attr_extraComment": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13DomStringList9m_attr_id": ["text", "address"],
+    "ritual_set_13DomStringList9m_attr_id": ["nothing", "address", "text"],
+    "ritual_get_13DomStringList13m_has_attr_id": ["bool", "address"],
+    "ritual_set_13DomStringList13m_has_attr_id": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13DomStringList10m_children": ["unsigned int", "address"],
+    "ritual_set_13DomStringList10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13DomStringList8m_string": ["address", "address"],
+    "ritual_set_13DomStringList8m_string": ["nothing", "address", "address"]
   }
 }

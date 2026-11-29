@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QDataStream
@@ -40,7 +42,9 @@ class DataStreamPacket(QDataStream):
   Every function of Qt's QRemoteObjectPackets::DataStreamPacket that has a
   ritual and that Python can call so far, 4 names in all: 'setId',
   'finishPacket', 'payload', 'reset'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's
+  QRemoteObjectPackets::DataStreamPacket that Python can read are attributes,
+  3 in all: 'array', 'baseAddress', 'size'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -84,6 +88,15 @@ class DataStreamPacket(QDataStream):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRemoteObjectPackets::DataStreamPacket, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  array = Field()
+  baseAddress = Field()
+  size = Field()
 
   #  Virtual Variables
 
@@ -91,9 +104,97 @@ class DataStreamPacket(QDataStream):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @array.GET
+  def _getArray(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QRemoteObjectPackets::DataStreamPacket::array' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRemoteObjectPackets::DataStreamPacket. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QByteArray
+    #      QRemoteObjectPackets::DataStreamPacket::array
+    address = self.uglySide.call(
+        'ritual_get_20QRemoteObjectPackets16DataStreamPacket5array',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @baseAddress.GET
+  def _getBaseAddress(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QRemoteObjectPackets::DataStreamPacket::baseAddress'.
+    """
+    #  reads the data member int
+    #      QRemoteObjectPackets::DataStreamPacket::baseAddress
+    return self.uglySide.call(
+        'ritual_get_20QRemoteObjectPackets16DataStreamPacket11baseAddress',
+    )
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QRemoteObjectPackets::DataStreamPacket::size'.
+    """
+    #  reads the data member int QRemoteObjectPackets::DataStreamPacket::size
+    return self.uglySide.call(
+        'ritual_get_20QRemoteObjectPackets16DataStreamPacket4size',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @array.SET
+  def _setArray(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QRemoteObjectPackets::DataStreamPacket::array'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('array', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QRemoteObjectPackets::DataStreamPacket::array
+    self.uglySide.call(
+        'ritual_set_20QRemoteObjectPackets16DataStreamPacket5array',
+        self._valueOf(value),
+    )
+
+  @baseAddress.SET
+  def _setBaseAddress(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QRemoteObjectPackets::DataStreamPacket::baseAddress'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('baseAddress', value, int)
+    #  writes the data member int
+    #      QRemoteObjectPackets::DataStreamPacket::baseAddress
+    self.uglySide.call(
+        'ritual_set_20QRemoteObjectPackets16DataStreamPacket11baseAddress',
+        value,
+    )
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QRemoteObjectPackets::DataStreamPacket::size'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member int
+    #      QRemoteObjectPackets::DataStreamPacket::size
+    self.uglySide.call(
+        'ritual_set_20QRemoteObjectPackets16DataStreamPacket4size', value,
+    )
 
   @overload(int)
   def setId(self, id: int) -> None:

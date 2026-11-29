@@ -40,6 +40,11 @@
     "ritual_ZN11QQuickCurve8yChangedEv": ["nothing", "address"],
     "ritual_ZN11QQuickCurve16relativeXChangedEv": ["nothing", "address"],
     "ritual_ZN11QQuickCurve16relativeYChangedEv": ["nothing", "address"],
-    "ritual_Zls6QDebugPK11QQuickCurve": ["address", "address", "address"]
+    "ritual_Zls6QDebugPK11QQuickCurve": ["address", "address", "address"],
+    "ritual_list_make_QQuickCurve_ptr": ["address"],
+    "ritual_list_add_QQuickCurve_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QQuickCurve_ptr": ["long long", "address"],
+    "ritual_list_at_QQuickCurve_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QQuickCurve_ptr": ["nothing", "address"]
   }
 }

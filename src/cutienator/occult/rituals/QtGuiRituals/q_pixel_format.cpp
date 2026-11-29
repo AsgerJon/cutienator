@@ -249,3 +249,25 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QPixelFormatD1Ev(QPixelFormat *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPixelFormat::QPixelFormat(const QPixelFormat &other)
+extern "C" Q_DECL_EXPORT
+QPixelFormat *ritual_ZN12QPixelFormatC1ERKS_(const QPixelFormat *other) {
+  return new QPixelFormat(*other);
+}
+
+//  reads the data member quint64 QPixelFormat::data
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_12QPixelFormat4data(QPixelFormat *self) {
+  return self->data;
+}
+
+//  writes the data member quint64 QPixelFormat::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPixelFormat4data(QPixelFormat *self, quint64 value) {
+  self->data = value;
+}

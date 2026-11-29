@@ -15,16 +15,19 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList, QMetaObject
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject, QRect
+  from ..QtCore import QRect
   from ..QtGui import QColor, QVector3D
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
   from . import QQuick3DCubeMapTexture, QQuick3DDebugSettings, QQuick3DFog
@@ -94,7 +97,20 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
   'debugSettingsChanged', 'scissorRectChanged', 'fogChanged',
   'oitMethodChanged', 'updateSpatialNode', 'itemChange',
   'useBuiltinTonemapper', 'defaultAoDistance', 'updateSceneManager'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DSceneEnvironment that Python can read are attributes, 38 in all:
+  'm_effects', 'm_antialiasingMode', 'm_antialiasingQuality',
+  'm_temporalAAMode', 'm_temporalAAEnabled', 'm_temporalAAStrength',
+  'm_specularAAEnabled', 'm_backgroundMode', 'm_clearColor', 'm_aoStrength',
+  'm_aoDistance', 'm_aoSoftness', 'm_aoBias', 'm_aoSampleRate', 'm_aoDither',
+  'm_aoEnabled', 'm_lightProbe', 'm_skyMaterial', 'm_probeExposure',
+  'm_probeHorizon', 'm_probeOrientation', 'm_depthTestEnabled',
+  'm_depthPrePassEnabled', 'm_tonemapMode', 'm_skyboxBlurAmount',
+  'm_lightmapper', 'm_lightmapperSignalConnection', 'm_skyBoxCubeMap',
+  'm_debugSettings', 'm_scissorRect', 'm_debugSettingsSignalConnection',
+  'm_gridEnabled', 'm_gridFlags', 'm_gridScale', 'm_fog',
+  'm_fogSignalConnection', 'm_oitMethod', 'm_dirtyFlags'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -325,12 +341,536 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DSceneEnvironment, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_effects = Field()
+  m_antialiasingMode = Field()
+  m_antialiasingQuality = Field()
+  m_temporalAAMode = Field()
+  m_temporalAAEnabled = Field()
+  m_temporalAAStrength = Field()
+  m_specularAAEnabled = Field()
+  m_backgroundMode = Field()
+  m_clearColor = Field()
+  m_aoStrength = Field()
+  m_aoDistance = Field()
+  m_aoSoftness = Field()
+  m_aoBias = Field()
+  m_aoSampleRate = Field()
+  m_aoDither = Field()
+  m_aoEnabled = Field()
+  m_lightProbe = Field()
+  m_skyMaterial = Field()
+  m_probeExposure = Field()
+  m_probeHorizon = Field()
+  m_probeOrientation = Field()
+  m_depthTestEnabled = Field()
+  m_depthPrePassEnabled = Field()
+  m_tonemapMode = Field()
+  m_skyboxBlurAmount = Field()
+  m_lightmapper = Field()
+  m_lightmapperSignalConnection = Field()
+  m_skyBoxCubeMap = Field()
+  m_debugSettings = Field()
+  m_scissorRect = Field()
+  m_debugSettingsSignalConnection = Field()
+  m_gridEnabled = Field()
+  m_gridFlags = Field()
+  m_gridScale = Field()
+  m_fog = Field()
+  m_fogSignalConnection = Field()
+  m_oitMethod = Field()
+  m_dirtyFlags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_effects.GET
+  def _getM_effects(self) -> QList[QQuick3DEffect]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DEffect *>
+    QQuick3DSceneEnvironment::m_effects' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DSceneEnvironment. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QQuick3DEffect *>
+    #      QQuick3DSceneEnvironment::m_effects
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment9m_effects',
+    )
+    from . import QQuick3DEffect
+    return QList[QQuick3DEffect]._cuteInside(address, self)
+
+  @m_antialiasingMode.GET
+  def _getM_antialiasingMode(self) -> QQuick3DEnvironmentAAModeValues:
+    """
+    Reads Qt's data member
+    'QQuick3DSceneEnvironment::QQuick3DEnvironmentAAModeValues
+    QQuick3DSceneEnvironment::m_antialiasingMode'.
+    """
+    #  reads the data member QQuick3DEnvironmentAAModeValues
+    #      QQuick3DSceneEnvironment::m_antialiasingMode
+    return QQuick3DSceneEnvironment.QQuick3DEnvironmentAAModeValues(
+        self.uglySide.call(
+            'ritual_get_24QQuick3DSceneEnvironment18m_antialiasingMode',
+        ))
+
+  @m_antialiasingQuality.GET
+  def _getM_antialiasingQuality(self) -> QQuick3DEnvironmentAAQualityValues:
+    """
+    Reads Qt's data member
+    'QQuick3DSceneEnvironment::QQuick3DEnvironmentAAQualityValues
+    QQuick3DSceneEnvironment::m_antialiasingQuality'.
+    """
+    #  reads the data member QQuick3DEnvironmentAAQualityValues
+    #      QQuick3DSceneEnvironment::m_antialiasingQuality
+    return QQuick3DSceneEnvironment.QQuick3DEnvironmentAAQualityValues(
+        self.uglySide.call(
+            'ritual_get_24QQuick3DSceneEnvironment21m_antialiasingQuality',
+        ))
+
+  @m_temporalAAMode.GET
+  def _getM_temporalAAMode(self) -> QQuick3DEnvironmentTemporalAAMode:
+    """
+    Reads Qt's data member
+    'QQuick3DSceneEnvironment::QQuick3DEnvironmentTemporalAAMode
+    QQuick3DSceneEnvironment::m_temporalAAMode'.
+    """
+    #  reads the data member QQuick3DEnvironmentTemporalAAMode
+    #      QQuick3DSceneEnvironment::m_temporalAAMode
+    return QQuick3DSceneEnvironment.QQuick3DEnvironmentTemporalAAMode(
+        self.uglySide.call(
+            'ritual_get_24QQuick3DSceneEnvironment16m_temporalAAMode',
+        ))
+
+  @m_temporalAAEnabled.GET
+  def _getM_temporalAAEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DSceneEnvironment::m_temporalAAEnabled'.
+    """
+    #  reads the data member bool
+    #      QQuick3DSceneEnvironment::m_temporalAAEnabled
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment19m_temporalAAEnabled',
+    )
+
+  @m_temporalAAStrength.GET
+  def _getM_temporalAAStrength(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DSceneEnvironment::m_temporalAAStrength'.
+    """
+    #  reads the data member float
+    #      QQuick3DSceneEnvironment::m_temporalAAStrength
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment20m_temporalAAStrength',
+    )
+
+  @m_specularAAEnabled.GET
+  def _getM_specularAAEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DSceneEnvironment::m_specularAAEnabled'.
+    """
+    #  reads the data member bool
+    #      QQuick3DSceneEnvironment::m_specularAAEnabled
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment19m_specularAAEnabled',
+    )
+
+  @m_backgroundMode.GET
+  def _getM_backgroundMode(self) -> QQuick3DEnvironmentBackgroundTypes:
+    """
+    Reads Qt's data member
+    'QQuick3DSceneEnvironment::QQuick3DEnvironmentBackgroundTypes
+    QQuick3DSceneEnvironment::m_backgroundMode'.
+    """
+    #  reads the data member QQuick3DEnvironmentBackgroundTypes
+    #      QQuick3DSceneEnvironment::m_backgroundMode
+    return QQuick3DSceneEnvironment.QQuick3DEnvironmentBackgroundTypes(
+        self.uglySide.call(
+            'ritual_get_24QQuick3DSceneEnvironment16m_backgroundMode',
+        ))
+
+  @m_clearColor.GET
+  def _getM_clearColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuick3DSceneEnvironment::m_clearColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DSceneEnvironment. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QQuick3DSceneEnvironment::m_clearColor
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment12m_clearColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_aoStrength.GET
+  def _getM_aoStrength(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DSceneEnvironment::m_aoStrength'.
+    """
+    #  reads the data member float QQuick3DSceneEnvironment::m_aoStrength
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment12m_aoStrength',
+    )
+
+  @m_aoDistance.GET
+  def _getM_aoDistance(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DSceneEnvironment::m_aoDistance'.
+    """
+    #  reads the data member float QQuick3DSceneEnvironment::m_aoDistance
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment12m_aoDistance',
+    )
+
+  @m_aoSoftness.GET
+  def _getM_aoSoftness(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DSceneEnvironment::m_aoSoftness'.
+    """
+    #  reads the data member float QQuick3DSceneEnvironment::m_aoSoftness
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment12m_aoSoftness',
+    )
+
+  @m_aoBias.GET
+  def _getM_aoBias(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DSceneEnvironment::m_aoBias'.
+    """
+    #  reads the data member float QQuick3DSceneEnvironment::m_aoBias
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment8m_aoBias',
+    )
+
+  @m_aoSampleRate.GET
+  def _getM_aoSampleRate(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DSceneEnvironment::m_aoSampleRate'.
+    """
+    #  reads the data member int QQuick3DSceneEnvironment::m_aoSampleRate
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment14m_aoSampleRate',
+    )
+
+  @m_aoDither.GET
+  def _getM_aoDither(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DSceneEnvironment::m_aoDither'.
+    """
+    #  reads the data member bool QQuick3DSceneEnvironment::m_aoDither
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment10m_aoDither',
+    )
+
+  @m_aoEnabled.GET
+  def _getM_aoEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DSceneEnvironment::m_aoEnabled'.
+    """
+    #  reads the data member bool QQuick3DSceneEnvironment::m_aoEnabled
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment11m_aoEnabled',
+    )
+
+  @m_lightProbe.GET
+  def _getM_lightProbe(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuick3DSceneEnvironment::m_lightProbe'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuick3DSceneEnvironment::m_lightProbe
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment12m_lightProbe',
+    )
+    from . import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_skyMaterial.GET
+  def _getM_skyMaterial(self) -> Optional[QQuick3DSkyMaterial]:
+    """
+    Reads Qt's data member 'QQuick3DSkyMaterial *
+    QQuick3DSceneEnvironment::m_skyMaterial'.
+    """
+    #  reads the data member QQuick3DSkyMaterial *
+    #      QQuick3DSceneEnvironment::m_skyMaterial
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment13m_skyMaterial',
+    )
+    from . import QQuick3DSkyMaterial
+    return QQuick3DSkyMaterial._cuteAt(address)
+
+  @m_probeExposure.GET
+  def _getM_probeExposure(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DSceneEnvironment::m_probeExposure'.
+    """
+    #  reads the data member float QQuick3DSceneEnvironment::m_probeExposure
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment15m_probeExposure',
+    )
+
+  @m_probeHorizon.GET
+  def _getM_probeHorizon(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DSceneEnvironment::m_probeHorizon'.
+    """
+    #  reads the data member float QQuick3DSceneEnvironment::m_probeHorizon
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment14m_probeHorizon',
+    )
+
+  @m_probeOrientation.GET
+  def _getM_probeOrientation(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DSceneEnvironment::m_probeOrientation' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DSceneEnvironment. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DSceneEnvironment::m_probeOrientation
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment18m_probeOrientation',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_depthTestEnabled.GET
+  def _getM_depthTestEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DSceneEnvironment::m_depthTestEnabled'.
+    """
+    #  reads the data member bool
+    #      QQuick3DSceneEnvironment::m_depthTestEnabled
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment18m_depthTestEnabled',
+    )
+
+  @m_depthPrePassEnabled.GET
+  def _getM_depthPrePassEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DSceneEnvironment::m_depthPrePassEnabled'.
+    """
+    #  reads the data member bool
+    #      QQuick3DSceneEnvironment::m_depthPrePassEnabled
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment21m_depthPrePassEnabled',
+    )
+
+  @m_tonemapMode.GET
+  def _getM_tonemapMode(self) -> QQuick3DEnvironmentTonemapModes:
+    """
+    Reads Qt's data member
+    'QQuick3DSceneEnvironment::QQuick3DEnvironmentTonemapModes
+    QQuick3DSceneEnvironment::m_tonemapMode'.
+    """
+    #  reads the data member QQuick3DEnvironmentTonemapModes
+    #      QQuick3DSceneEnvironment::m_tonemapMode
+    return QQuick3DSceneEnvironment.QQuick3DEnvironmentTonemapModes(
+        self.uglySide.call(
+            'ritual_get_24QQuick3DSceneEnvironment13m_tonemapMode',
+        ))
+
+  @m_skyboxBlurAmount.GET
+  def _getM_skyboxBlurAmount(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DSceneEnvironment::m_skyboxBlurAmount'.
+    """
+    #  reads the data member float
+    #      QQuick3DSceneEnvironment::m_skyboxBlurAmount
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment18m_skyboxBlurAmount',
+    )
+
+  @m_lightmapper.GET
+  def _getM_lightmapper(self) -> Optional[QQuick3DLightmapper]:
+    """
+    Reads Qt's data member 'QQuick3DLightmapper *
+    QQuick3DSceneEnvironment::m_lightmapper'.
+    """
+    #  reads the data member QQuick3DLightmapper *
+    #      QQuick3DSceneEnvironment::m_lightmapper
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment13m_lightmapper',
+    )
+    from . import QQuick3DLightmapper
+    return QQuick3DLightmapper._cuteAt(address)
+
+  @m_lightmapperSignalConnection.GET
+  def _getM_lightmapperSignalConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuick3DSceneEnvironment::m_lightmapperSignalConnection' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuick3DSceneEnvironment. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuick3DSceneEnvironment::m_lightmapperSignalConnection
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment29m_lightmapperSignalConnecti'
+        'on',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_skyBoxCubeMap.GET
+  def _getM_skyBoxCubeMap(self) -> Optional[QQuick3DCubeMapTexture]:
+    """
+    Reads Qt's data member 'QQuick3DCubeMapTexture *
+    QQuick3DSceneEnvironment::m_skyBoxCubeMap'.
+    """
+    #  reads the data member QQuick3DCubeMapTexture *
+    #      QQuick3DSceneEnvironment::m_skyBoxCubeMap
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment15m_skyBoxCubeMap',
+    )
+    from . import QQuick3DCubeMapTexture
+    return QQuick3DCubeMapTexture._cuteAt(address)
+
+  @m_debugSettings.GET
+  def _getM_debugSettings(self) -> Optional[QQuick3DDebugSettings]:
+    """
+    Reads Qt's data member 'QQuick3DDebugSettings *
+    QQuick3DSceneEnvironment::m_debugSettings'.
+    """
+    #  reads the data member QQuick3DDebugSettings *
+    #      QQuick3DSceneEnvironment::m_debugSettings
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment15m_debugSettings',
+    )
+    from . import QQuick3DDebugSettings
+    return QQuick3DDebugSettings._cuteAt(address)
+
+  @m_scissorRect.GET
+  def _getM_scissorRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QQuick3DSceneEnvironment::m_scissorRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DSceneEnvironment. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRect QQuick3DSceneEnvironment::m_scissorRect
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment13m_scissorRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_debugSettingsSignalConnection.GET
+  def _getM_debugSettingsSignalConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuick3DSceneEnvironment::m_debugSettingsSignalConnection' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuick3DSceneEnvironment. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuick3DSceneEnvironment::m_debugSettingsSignalConnection
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment31m_debugSettingsSignalConnec'
+        'tion',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_gridEnabled.GET
+  def _getM_gridEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DSceneEnvironment::m_gridEnabled'.
+    """
+    #  reads the data member bool QQuick3DSceneEnvironment::m_gridEnabled
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment13m_gridEnabled',
+    )
+
+  @m_gridFlags.GET
+  def _getM_gridFlags(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuick3DSceneEnvironment::m_gridFlags'.
+    """
+    #  reads the data member uint QQuick3DSceneEnvironment::m_gridFlags
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment11m_gridFlags',
+    )
+
+  @m_gridScale.GET
+  def _getM_gridScale(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DSceneEnvironment::m_gridScale'.
+    """
+    #  reads the data member float QQuick3DSceneEnvironment::m_gridScale
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment11m_gridScale',
+    )
+
+  @m_fog.GET
+  def _getM_fog(self) -> Optional[QQuick3DFog]:
+    """
+    Reads Qt's data member 'QQuick3DFog * QQuick3DSceneEnvironment::m_fog'.
+    """
+    #  reads the data member QQuick3DFog * QQuick3DSceneEnvironment::m_fog
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment5m_fog',
+    )
+    from . import QQuick3DFog
+    return QQuick3DFog._cuteAt(address)
+
+  @m_fogSignalConnection.GET
+  def _getM_fogSignalConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuick3DSceneEnvironment::m_fogSignalConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DSceneEnvironment. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuick3DSceneEnvironment::m_fogSignalConnection
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment21m_fogSignalConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_oitMethod.GET
+  def _getM_oitMethod(self) -> QQuick3DEnvironmentOITMethod:
+    """
+    Reads Qt's data member
+    'QQuick3DSceneEnvironment::QQuick3DEnvironmentOITMethod
+    QQuick3DSceneEnvironment::m_oitMethod'.
+    """
+    #  reads the data member QQuick3DEnvironmentOITMethod
+    #      QQuick3DSceneEnvironment::m_oitMethod
+    return QQuick3DSceneEnvironment.QQuick3DEnvironmentOITMethod(
+        self.uglySide.call(
+            'ritual_get_24QQuick3DSceneEnvironment11m_oitMethod',
+        ))
+
+  @m_dirtyFlags.GET
+  def _getM_dirtyFlags(self) -> int:
+    """
+    Reads Qt's data member 'QQuick3DSceneEnvironment::InternalDirtyFlagT
+    QQuick3DSceneEnvironment::m_dirtyFlags'.
+    """
+    #  reads the data member InternalDirtyFlagT
+    #      QQuick3DSceneEnvironment::m_dirtyFlags
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DSceneEnvironment12m_dirtyFlags',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -351,7 +891,6 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
     address = self.uglySide.call(
         'ritual_ZNK24QQuick3DSceneEnvironment10metaObjectEv',
     )
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def antialiasingMode(self) -> QQuick3DEnvironmentAAModeValues:
@@ -917,6 +1456,619 @@ class QQuick3DSceneEnvironment(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_effects.SET
+  def _setM_effects(self, value: QList[QQuick3DEffect]) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DEffect *>
+    QQuick3DSceneEnvironment::m_effects'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DEffect
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DEffect](value)
+    if not isinstance(value, QList[QQuick3DEffect]):
+      raise TypeException('m_effects', value, QList[QQuick3DEffect])
+    #  writes the data member QVector<QQuick3DEffect *>
+    #      QQuick3DSceneEnvironment::m_effects
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment9m_effects',
+        self._valueOf(value),
+    )
+
+  @m_antialiasingMode.SET
+  def _setM_antialiasingMode(
+      self,
+      value: QQuick3DEnvironmentAAModeValues,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QQuick3DSceneEnvironment::QQuick3DEnvironmentAAModeValues
+    QQuick3DSceneEnvironment::m_antialiasingMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DSceneEnvironment.QQuick3DEnvironmentAAModeValues):
+      raise TypeException(
+          'm_antialiasingMode', value, QQuick3DSceneEnvironment.QQuick3DEnvironmentAAModeValues)
+    #  writes the data member QQuick3DEnvironmentAAModeValues
+    #      QQuick3DSceneEnvironment::m_antialiasingMode
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment18m_antialiasingMode',
+        value.value,
+    )
+
+  @m_antialiasingQuality.SET
+  def _setM_antialiasingQuality(
+      self,
+      value: QQuick3DEnvironmentAAQualityValues,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QQuick3DSceneEnvironment::QQuick3DEnvironmentAAQualityValues
+    QQuick3DSceneEnvironment::m_antialiasingQuality'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DSceneEnvironment.QQuick3DEnvironmentAAQualityValues):
+      raise TypeException(
+          'm_antialiasingQuality', value, QQuick3DSceneEnvironment.QQuick3DEnvironmentAAQualityValues)
+    #  writes the data member QQuick3DEnvironmentAAQualityValues
+    #      QQuick3DSceneEnvironment::m_antialiasingQuality
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment21m_antialiasingQuality',
+        value.value,
+    )
+
+  @m_temporalAAMode.SET
+  def _setM_temporalAAMode(
+      self,
+      value: QQuick3DEnvironmentTemporalAAMode,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QQuick3DSceneEnvironment::QQuick3DEnvironmentTemporalAAMode
+    QQuick3DSceneEnvironment::m_temporalAAMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DSceneEnvironment.QQuick3DEnvironmentTemporalAAMode):
+      raise TypeException(
+          'm_temporalAAMode', value, QQuick3DSceneEnvironment.QQuick3DEnvironmentTemporalAAMode)
+    #  writes the data member QQuick3DEnvironmentTemporalAAMode
+    #      QQuick3DSceneEnvironment::m_temporalAAMode
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment16m_temporalAAMode',
+        value.value,
+    )
+
+  @m_temporalAAEnabled.SET
+  def _setM_temporalAAEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DSceneEnvironment::m_temporalAAEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_temporalAAEnabled', value, bool)
+    #  writes the data member bool
+    #      QQuick3DSceneEnvironment::m_temporalAAEnabled
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment19m_temporalAAEnabled', value,
+    )
+
+  @m_temporalAAStrength.SET
+  def _setM_temporalAAStrength(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DSceneEnvironment::m_temporalAAStrength'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_temporalAAStrength', value, int, float)
+    #  writes the data member float
+    #      QQuick3DSceneEnvironment::m_temporalAAStrength
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment20m_temporalAAStrength', value,
+    )
+
+  @m_specularAAEnabled.SET
+  def _setM_specularAAEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DSceneEnvironment::m_specularAAEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_specularAAEnabled', value, bool)
+    #  writes the data member bool
+    #      QQuick3DSceneEnvironment::m_specularAAEnabled
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment19m_specularAAEnabled', value,
+    )
+
+  @m_backgroundMode.SET
+  def _setM_backgroundMode(
+      self,
+      value: QQuick3DEnvironmentBackgroundTypes,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QQuick3DSceneEnvironment::QQuick3DEnvironmentBackgroundTypes
+    QQuick3DSceneEnvironment::m_backgroundMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DSceneEnvironment.QQuick3DEnvironmentBackgroundTypes):
+      raise TypeException(
+          'm_backgroundMode', value, QQuick3DSceneEnvironment.QQuick3DEnvironmentBackgroundTypes)
+    #  writes the data member QQuick3DEnvironmentBackgroundTypes
+    #      QQuick3DSceneEnvironment::m_backgroundMode
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment16m_backgroundMode',
+        value.value,
+    )
+
+  @m_clearColor.SET
+  def _setM_clearColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuick3DSceneEnvironment::m_clearColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_clearColor', value, QColor)
+    #  writes the data member QColor QQuick3DSceneEnvironment::m_clearColor
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment12m_clearColor',
+        self._valueOf(value),
+    )
+
+  @m_aoStrength.SET
+  def _setM_aoStrength(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DSceneEnvironment::m_aoStrength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_aoStrength', value, int, float)
+    #  writes the data member float QQuick3DSceneEnvironment::m_aoStrength
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment12m_aoStrength', value,
+    )
+
+  @m_aoDistance.SET
+  def _setM_aoDistance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DSceneEnvironment::m_aoDistance'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_aoDistance', value, int, float)
+    #  writes the data member float QQuick3DSceneEnvironment::m_aoDistance
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment12m_aoDistance', value,
+    )
+
+  @m_aoSoftness.SET
+  def _setM_aoSoftness(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DSceneEnvironment::m_aoSoftness'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_aoSoftness', value, int, float)
+    #  writes the data member float QQuick3DSceneEnvironment::m_aoSoftness
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment12m_aoSoftness', value,
+    )
+
+  @m_aoBias.SET
+  def _setM_aoBias(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DSceneEnvironment::m_aoBias'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_aoBias', value, int, float)
+    #  writes the data member float QQuick3DSceneEnvironment::m_aoBias
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment8m_aoBias', value,
+    )
+
+  @m_aoSampleRate.SET
+  def _setM_aoSampleRate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DSceneEnvironment::m_aoSampleRate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_aoSampleRate', value, int)
+    #  writes the data member int QQuick3DSceneEnvironment::m_aoSampleRate
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment14m_aoSampleRate', value,
+    )
+
+  @m_aoDither.SET
+  def _setM_aoDither(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DSceneEnvironment::m_aoDither'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_aoDither', value, bool)
+    #  writes the data member bool QQuick3DSceneEnvironment::m_aoDither
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment10m_aoDither', value,
+    )
+
+  @m_aoEnabled.SET
+  def _setM_aoEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DSceneEnvironment::m_aoEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_aoEnabled', value, bool)
+    #  writes the data member bool QQuick3DSceneEnvironment::m_aoEnabled
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment11m_aoEnabled', value,
+    )
+
+  @m_lightProbe.SET
+  def _setM_lightProbe(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuick3DSceneEnvironment::m_lightProbe'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException('m_lightProbe', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuick3DSceneEnvironment::m_lightProbe
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment12m_lightProbe',
+        self._addressOf(value),
+    )
+
+  @m_skyMaterial.SET
+  def _setM_skyMaterial(self, value: QQuick3DSkyMaterial) -> None:
+    """
+    Writes Qt's data member 'QQuick3DSkyMaterial *
+    QQuick3DSceneEnvironment::m_skyMaterial'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DSkyMaterial
+    if not isinstance(value, (QQuick3DSkyMaterial, NoneType)):
+      raise TypeException(
+          'm_skyMaterial', value, QQuick3DSkyMaterial, NoneType)
+    #  writes the data member QQuick3DSkyMaterial *
+    #      QQuick3DSceneEnvironment::m_skyMaterial
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment13m_skyMaterial',
+        self._addressOf(value),
+    )
+
+  @m_probeExposure.SET
+  def _setM_probeExposure(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DSceneEnvironment::m_probeExposure'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_probeExposure', value, int, float)
+    #  writes the data member float QQuick3DSceneEnvironment::m_probeExposure
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment15m_probeExposure', value,
+    )
+
+  @m_probeHorizon.SET
+  def _setM_probeHorizon(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DSceneEnvironment::m_probeHorizon'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_probeHorizon', value, int, float)
+    #  writes the data member float QQuick3DSceneEnvironment::m_probeHorizon
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment14m_probeHorizon', value,
+    )
+
+  @m_probeOrientation.SET
+  def _setM_probeOrientation(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DSceneEnvironment::m_probeOrientation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_probeOrientation', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DSceneEnvironment::m_probeOrientation
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment18m_probeOrientation',
+        self._valueOf(value),
+    )
+
+  @m_depthTestEnabled.SET
+  def _setM_depthTestEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DSceneEnvironment::m_depthTestEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_depthTestEnabled', value, bool)
+    #  writes the data member bool
+    #      QQuick3DSceneEnvironment::m_depthTestEnabled
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment18m_depthTestEnabled', value,
+    )
+
+  @m_depthPrePassEnabled.SET
+  def _setM_depthPrePassEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DSceneEnvironment::m_depthPrePassEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_depthPrePassEnabled', value, bool)
+    #  writes the data member bool
+    #      QQuick3DSceneEnvironment::m_depthPrePassEnabled
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment21m_depthPrePassEnabled',
+        value,
+    )
+
+  @m_tonemapMode.SET
+  def _setM_tonemapMode(
+      self,
+      value: QQuick3DEnvironmentTonemapModes,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QQuick3DSceneEnvironment::QQuick3DEnvironmentTonemapModes
+    QQuick3DSceneEnvironment::m_tonemapMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DSceneEnvironment.QQuick3DEnvironmentTonemapModes):
+      raise TypeException(
+          'm_tonemapMode', value, QQuick3DSceneEnvironment.QQuick3DEnvironmentTonemapModes)
+    #  writes the data member QQuick3DEnvironmentTonemapModes
+    #      QQuick3DSceneEnvironment::m_tonemapMode
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment13m_tonemapMode', value.value,
+    )
+
+  @m_skyboxBlurAmount.SET
+  def _setM_skyboxBlurAmount(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DSceneEnvironment::m_skyboxBlurAmount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_skyboxBlurAmount', value, int, float)
+    #  writes the data member float
+    #      QQuick3DSceneEnvironment::m_skyboxBlurAmount
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment18m_skyboxBlurAmount', value,
+    )
+
+  @m_lightmapper.SET
+  def _setM_lightmapper(self, value: QQuick3DLightmapper) -> None:
+    """
+    Writes Qt's data member 'QQuick3DLightmapper *
+    QQuick3DSceneEnvironment::m_lightmapper'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DLightmapper
+    if not isinstance(value, (QQuick3DLightmapper, NoneType)):
+      raise TypeException(
+          'm_lightmapper', value, QQuick3DLightmapper, NoneType)
+    #  writes the data member QQuick3DLightmapper *
+    #      QQuick3DSceneEnvironment::m_lightmapper
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment13m_lightmapper',
+        self._addressOf(value),
+    )
+
+  @m_lightmapperSignalConnection.SET
+  def _setM_lightmapperSignalConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuick3DSceneEnvironment::m_lightmapperSignalConnection'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_lightmapperSignalConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuick3DSceneEnvironment::m_lightmapperSignalConnection
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment29m_lightmapperSignalConnecti'
+        'on',
+        self._valueOf(value),
+    )
+
+  @m_skyBoxCubeMap.SET
+  def _setM_skyBoxCubeMap(self, value: QQuick3DCubeMapTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DCubeMapTexture *
+    QQuick3DSceneEnvironment::m_skyBoxCubeMap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DCubeMapTexture
+    if not isinstance(value, (QQuick3DCubeMapTexture, NoneType)):
+      raise TypeException(
+          'm_skyBoxCubeMap', value, QQuick3DCubeMapTexture, NoneType)
+    #  writes the data member QQuick3DCubeMapTexture *
+    #      QQuick3DSceneEnvironment::m_skyBoxCubeMap
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment15m_skyBoxCubeMap',
+        self._addressOf(value),
+    )
+
+  @m_debugSettings.SET
+  def _setM_debugSettings(self, value: QQuick3DDebugSettings) -> None:
+    """
+    Writes Qt's data member 'QQuick3DDebugSettings *
+    QQuick3DSceneEnvironment::m_debugSettings'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DDebugSettings
+    if not isinstance(value, (QQuick3DDebugSettings, NoneType)):
+      raise TypeException(
+          'm_debugSettings', value, QQuick3DDebugSettings, NoneType)
+    #  writes the data member QQuick3DDebugSettings *
+    #      QQuick3DSceneEnvironment::m_debugSettings
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment15m_debugSettings',
+        self._addressOf(value),
+    )
+
+  @m_scissorRect.SET
+  def _setM_scissorRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QQuick3DSceneEnvironment::m_scissorRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_scissorRect', value, QRect)
+    #  writes the data member QRect QQuick3DSceneEnvironment::m_scissorRect
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment13m_scissorRect',
+        self._valueOf(value),
+    )
+
+  @m_debugSettingsSignalConnection.SET
+  def _setM_debugSettingsSignalConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuick3DSceneEnvironment::m_debugSettingsSignalConnection'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_debugSettingsSignalConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuick3DSceneEnvironment::m_debugSettingsSignalConnection
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment31m_debugSettingsSignalConnec'
+        'tion',
+        self._valueOf(value),
+    )
+
+  @m_gridEnabled.SET
+  def _setM_gridEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DSceneEnvironment::m_gridEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gridEnabled', value, bool)
+    #  writes the data member bool QQuick3DSceneEnvironment::m_gridEnabled
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment13m_gridEnabled', value,
+    )
+
+  @m_gridFlags.SET
+  def _setM_gridFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuick3DSceneEnvironment::m_gridFlags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_gridFlags', value, int)
+    #  writes the data member uint QQuick3DSceneEnvironment::m_gridFlags
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment11m_gridFlags', value,
+    )
+
+  @m_gridScale.SET
+  def _setM_gridScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DSceneEnvironment::m_gridScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_gridScale', value, int, float)
+    #  writes the data member float QQuick3DSceneEnvironment::m_gridScale
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment11m_gridScale', value,
+    )
+
+  @m_fog.SET
+  def _setM_fog(self, value: QQuick3DFog) -> None:
+    """
+    Writes Qt's data member 'QQuick3DFog * QQuick3DSceneEnvironment::m_fog'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DFog
+    if not isinstance(value, (QQuick3DFog, NoneType)):
+      raise TypeException('m_fog', value, QQuick3DFog, NoneType)
+    #  writes the data member QQuick3DFog * QQuick3DSceneEnvironment::m_fog
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment5m_fog',
+        self._addressOf(value),
+    )
+
+  @m_fogSignalConnection.SET
+  def _setM_fogSignalConnection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuick3DSceneEnvironment::m_fogSignalConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_fogSignalConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuick3DSceneEnvironment::m_fogSignalConnection
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment21m_fogSignalConnection',
+        self._valueOf(value),
+    )
+
+  @m_oitMethod.SET
+  def _setM_oitMethod(self, value: QQuick3DEnvironmentOITMethod) -> None:
+    """
+    Writes Qt's data member
+    'QQuick3DSceneEnvironment::QQuick3DEnvironmentOITMethod
+    QQuick3DSceneEnvironment::m_oitMethod'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DSceneEnvironment.QQuick3DEnvironmentOITMethod):
+      raise TypeException(
+          'm_oitMethod', value, QQuick3DSceneEnvironment.QQuick3DEnvironmentOITMethod)
+    #  writes the data member QQuick3DEnvironmentOITMethod
+    #      QQuick3DSceneEnvironment::m_oitMethod
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment11m_oitMethod', value.value,
+    )
+
+  @m_dirtyFlags.SET
+  def _setM_dirtyFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QQuick3DSceneEnvironment::InternalDirtyFlagT
+    QQuick3DSceneEnvironment::m_dirtyFlags'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyFlags', value, int)
+    #  writes the data member InternalDirtyFlagT
+    #      QQuick3DSceneEnvironment::m_dirtyFlags
+    self.uglySide.call(
+        'ritual_set_24QQuick3DSceneEnvironment12m_dirtyFlags', value,
+    )
 
   @overload(bool)
   def setAoEnabled(self, newAoEnabled: bool) -> None:

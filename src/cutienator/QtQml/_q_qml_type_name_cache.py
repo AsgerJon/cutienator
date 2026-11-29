@@ -14,11 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,7 +54,9 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlTypeNameCache that has a ritual and that Python
   can call so far, 4 names in all: 'isEmpty', 'add', 'toHashedStringRef',
   'toQString'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QQmlTypeNameCache that Python can read are attributes, 1 in all:
+  'm_anonymousImports'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,7 +119,9 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QQmlTypeNameCache::Result that has a ritual and
     that Python can call so far, 1 name in all: 'isValid'. It can be made
-    from Python, in 4 ways; see '__init__'.
+    from Python, in 5 ways; see '__init__'. The data members of Qt's
+    QQmlTypeNameCache::Result that Python can read are attributes, 3 in all:
+    'type', 'importNamespace', 'scriptIndex'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -172,12 +180,60 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlTypeNameCache::Result, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    type = Field()
+    importNamespace = Field()
+    scriptIndex = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.GET
+    def _getType(self) -> QQmlType:
+      """
+      Reads Qt's data member 'QQmlType QQmlTypeNameCache::Result::type' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQmlTypeNameCache::Result. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QQmlType QQmlTypeNameCache::Result::type
+      address = self.uglySide.call(
+          'ritual_get_17QQmlTypeNameCache6Result4type',
+      )
+      from . import QQmlType
+      return QQmlType._cuteInside(address, self)
+
+    @importNamespace.GET
+    def _getImportNamespace(self) -> Optional[QQmlImportRef]:
+      """
+      Reads Qt's data member 'const QQmlImportRef *
+      QQmlTypeNameCache::Result::importNamespace'.
+      """
+      #  reads the data member const QQmlImportRef *
+      #      QQmlTypeNameCache::Result::importNamespace
+      address = self.uglySide.call(
+          'ritual_get_17QQmlTypeNameCache6Result15importNamespace',
+      )
+      from . import QQmlImportRef
+      return QQmlImportRef._cuteAt(address)
+
+    @scriptIndex.GET
+    def _getScriptIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QQmlTypeNameCache::Result::scriptIndex'.
+      """
+      #  reads the data member int QQmlTypeNameCache::Result::scriptIndex
+      return self.uglySide.call(
+          'ritual_get_17QQmlTypeNameCache6Result11scriptIndex',
+      )
 
     def isValid(self) -> bool:
       """
@@ -195,6 +251,51 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.SET
+    def _setType(self, value: QQmlType) -> None:
+      """
+      Writes Qt's data member 'QQmlType QQmlTypeNameCache::Result::type'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QQmlType
+      if not isinstance(value, QQmlType):
+        raise TypeException('type', value, QQmlType)
+      #  writes the data member QQmlType QQmlTypeNameCache::Result::type
+      self.uglySide.call(
+          'ritual_set_17QQmlTypeNameCache6Result4type', self._valueOf(value),
+      )
+
+    @importNamespace.SET
+    def _setImportNamespace(self, value: QQmlImportRef) -> None:
+      """
+      Writes Qt's data member 'const QQmlImportRef *
+      QQmlTypeNameCache::Result::importNamespace'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQmlImportRef
+      if not isinstance(value, (QQmlImportRef, NoneType)):
+        raise TypeException(
+            'importNamespace', value, QQmlImportRef, NoneType)
+      #  writes the data member const QQmlImportRef *
+      #      QQmlTypeNameCache::Result::importNamespace
+      self.uglySide.call(
+          'ritual_set_17QQmlTypeNameCache6Result15importNamespace',
+          self._addressOf(value),
+      )
+
+    @scriptIndex.SET
+    def _setScriptIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQmlTypeNameCache::Result::scriptIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('scriptIndex', value, int)
+      #  writes the data member int QQmlTypeNameCache::Result::scriptIndex
+      self.uglySide.call(
+          'ritual_set_17QQmlTypeNameCache6Result11scriptIndex', value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,6 +303,18 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Result:
+      """
+      Gives a new QQmlTypeNameCache::Result made by Qt's copy constructor: a
+      C++ QQmlTypeNameCache::Result of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQmlTypeNameCache.Result(self)
+
+    def __deepcopy__(self, memo: dict) -> Result:
+      """As '__copy__': C++ copies a QQmlTypeNameCache::Result whole."""
+      return QQmlTypeNameCache.Result(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,6 +398,29 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
       #  QQmlTypeNameCache::Result::Result(int scriptIndex)
       self._noteCreation(QQmlTypeNameCache.Result, lambda: Rituals.call(
           'ritual_ZN17QQmlTypeNameCache6ResultC1Ei', scriptIndex,
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlTypeNameCache.Result) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlTypeNameCache::Result::Result(const
+      QQmlTypeNameCache::Result &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltypenamecache-result.html#Result
+
+      Parameters
+      ----------
+
+      other : QQmlTypeNameCache.Result
+        Passed on as a value: Qt reads the C++ QQmlTypeNameCache::Result,
+        which stays Python's own.
+      """
+      #  QQmlTypeNameCache::Result::Result(const QQmlTypeNameCache::Result
+      #      &other)
+      self._noteCreation(QQmlTypeNameCache.Result, lambda: Rituals.call(
+          'ritual_ZN17QQmlTypeNameCache6ResultC1ERKS0_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -449,12 +585,34 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTypeNameCache, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_anonymousImports = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_anonymousImports.GET
+  def _getM_anonymousImports(self) -> QList[QQmlTypeModuleVersion]:
+    """
+    Reads Qt's data member 'QList<QQmlTypeModuleVersion>
+    QQmlTypeNameCache::m_anonymousImports' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlTypeNameCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlTypeModuleVersion>
+    #      QQmlTypeNameCache::m_anonymousImports
+    address = self.uglySide.call(
+        'ritual_get_17QQmlTypeNameCache18m_anonymousImports',
+    )
+    from . import QQmlTypeModuleVersion
+    return QList[QQmlTypeModuleVersion]._cuteInside(address, self)
 
   def isEmpty(self) -> bool:
     """
@@ -468,6 +626,29 @@ class QQmlTypeNameCache(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_anonymousImports.SET
+  def _setM_anonymousImports(
+      self,
+      value: QList[QQmlTypeModuleVersion],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlTypeModuleVersion>
+    QQmlTypeNameCache::m_anonymousImports'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlTypeModuleVersion
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlTypeModuleVersion](value)
+    if not isinstance(value, QList[QQmlTypeModuleVersion]):
+      raise TypeException(
+          'm_anonymousImports', value, QList[QQmlTypeModuleVersion])
+    #  writes the data member QList<QQmlTypeModuleVersion>
+    #      QQmlTypeNameCache::m_anonymousImports
+    self.uglySide.call(
+        'ritual_set_17QQmlTypeNameCache18m_anonymousImports',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -118,6 +118,42 @@
     ],
     "ritual_own_ZN14AbstractDomain10detachAxisEP13QAbstractAxis": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_get_14AbstractDomain6m_minX": ["double", "address"],
+    "ritual_set_14AbstractDomain6m_minX": ["nothing", "address", "double"],
+    "ritual_get_14AbstractDomain6m_maxX": ["double", "address"],
+    "ritual_set_14AbstractDomain6m_maxX": ["nothing", "address", "double"],
+    "ritual_get_14AbstractDomain6m_minY": ["double", "address"],
+    "ritual_set_14AbstractDomain6m_minY": ["nothing", "address", "double"],
+    "ritual_get_14AbstractDomain6m_maxY": ["double", "address"],
+    "ritual_set_14AbstractDomain6m_maxY": ["nothing", "address", "double"],
+    "ritual_get_14AbstractDomain6m_size": ["address", "address"],
+    "ritual_set_14AbstractDomain6m_size": ["nothing", "address", "address"],
+    "ritual_get_14AbstractDomain16m_signalsBlocked": ["bool", "address"],
+    "ritual_set_14AbstractDomain16m_signalsBlocked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14AbstractDomain8m_zoomed": ["bool", "address"],
+    "ritual_set_14AbstractDomain8m_zoomed": ["nothing", "address", "bool"],
+    "ritual_get_14AbstractDomain15m_zoomResetMinX": ["double", "address"],
+    "ritual_set_14AbstractDomain15m_zoomResetMinX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14AbstractDomain15m_zoomResetMaxX": ["double", "address"],
+    "ritual_set_14AbstractDomain15m_zoomResetMaxX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14AbstractDomain15m_zoomResetMinY": ["double", "address"],
+    "ritual_set_14AbstractDomain15m_zoomResetMinY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14AbstractDomain15m_zoomResetMaxY": ["double", "address"],
+    "ritual_set_14AbstractDomain15m_zoomResetMaxY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14AbstractDomain10m_reverseX": ["bool", "address"],
+    "ritual_set_14AbstractDomain10m_reverseX": ["nothing", "address", "bool"],
+    "ritual_get_14AbstractDomain10m_reverseY": ["bool", "address"],
+    "ritual_set_14AbstractDomain10m_reverseY": ["nothing", "address", "bool"]
   }
 }

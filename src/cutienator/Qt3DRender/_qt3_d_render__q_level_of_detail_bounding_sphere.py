@@ -169,6 +169,18 @@ class QLevelOfDetailBoundingSphere(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLevelOfDetailBoundingSphere:
+    """
+    Gives a new Qt3DRender::QLevelOfDetailBoundingSphere made by Qt's copy
+    constructor: a C++ Qt3DRender::QLevelOfDetailBoundingSphere of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QLevelOfDetailBoundingSphere(self)
+
+  def __deepcopy__(self, memo: dict) -> QLevelOfDetailBoundingSphere:
+    """As '__copy__': C++ copies a Qt3DRender::QLevelOfDetailBoundingSphere whole."""
+    return QLevelOfDetailBoundingSphere(self)
+
   @overload(THIS)
   def __eq__(self, other: QLevelOfDetailBoundingSphere) -> bool:
     """

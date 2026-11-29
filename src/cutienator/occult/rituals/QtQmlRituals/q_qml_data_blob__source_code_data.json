@@ -21,6 +21,38 @@
     "ritual_ZNK12QQmlDataBlob14SourceCodeData7isValidEv": [
       "bool", "address"
     ],
-    "ritual_ZN12QQmlDataBlob14SourceCodeDataD1Ev": ["nothing", "address"]
+    "ritual_ZN12QQmlDataBlob14SourceCodeDataD1Ev": ["nothing", "address"],
+    "ritual_ZN12QQmlDataBlob14SourceCodeDataC1Ev": ["address"],
+    "ritual_ZN12QQmlDataBlob14SourceCodeDataC1ERKS0_": ["address", "address"],
+    "ritual_get_12QQmlDataBlob14SourceCodeData16inlineSourceCode": [
+      "text", "address"
+    ],
+    "ritual_set_12QQmlDataBlob14SourceCodeData16inlineSourceCode": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_12QQmlDataBlob14SourceCodeData8fileInfo": [
+      "address", "address"
+    ],
+    "ritual_set_12QQmlDataBlob14SourceCodeData8fileInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlDataBlob14SourceCodeData19hasInlineSourceCode": [
+      "bool", "address"
+    ],
+    "ritual_set_12QQmlDataBlob14SourceCodeData19hasInlineSourceCode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QQmlDataBlob14SourceCodeData13hasStaticData": [
+      "bool", "address"
+    ],
+    "ritual_set_12QQmlDataBlob14SourceCodeData13hasStaticData": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QQmlDataBlob14SourceCodeData10fileExists": [
+      "bool", "address"
+    ],
+    "ritual_set_12QQmlDataBlob14SourceCodeData10fileExists": [
+      "nothing", "address", "bool"
+    ]
   }
 }

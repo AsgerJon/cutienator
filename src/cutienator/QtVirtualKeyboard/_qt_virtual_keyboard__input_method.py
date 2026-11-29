@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QMap, QObject
+from ..QtCore import Qt, QList, QMap, QObject
 from . import QVirtualKeyboardAbstractInputMethod
 from . import QVirtualKeyboardInputEngine, QVirtualKeyboardSelectionListModel
 from . import QtVirtualKeyboard
@@ -54,11 +54,12 @@ class InputMethod(QVirtualKeyboardAbstractInputMethod):
   -----------
 
   Every function of Qt's QtVirtualKeyboard::InputMethod that has a ritual and
-  that Python can call so far, 15 names in all: 'metaObject', 'tr', 'd_func',
-  'setInputMode', 'setTextCase', 'keyEvent', 'selectionListItemCount',
-  'selectionListData', 'selectionListItemSelected', 'traceBegin', 'traceEnd',
-  'clickPreeditText', 'reset', 'update', 'clearInputMode'. It can be made
-  from Python, in 1 way; see '__init__'.
+  that Python can call so far, 18 names in all: 'metaObject', 'tr', 'd_func',
+  'inputModes', 'setInputMode', 'setTextCase', 'keyEvent', 'selectionLists',
+  'selectionListItemCount', 'selectionListData', 'selectionListItemSelected',
+  'patternRecognitionModes', 'traceBegin', 'traceEnd', 'clickPreeditText',
+  'reset', 'update', 'clearInputMode'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,15 +73,6 @@ class InputMethod(QVirtualKeyboardAbstractInputMethod):
     *QtVirtualKeyboard::InputMethod::d_func()' takes.
   - Qt's 'QtVirtualKeyboard::InputMethod::~InputMethod()': the destructor:
     Python never removes a C++ QtVirtualKeyboard::InputMethod.
-  - Qt's 'QList<QVirtualKeyboardInputEngine::InputMode>
-    QtVirtualKeyboard::InputMethod::inputModes(const QString &locale)': gives
-    a type Python has no way to take yet.
-  - Qt's 'QList<QVirtualKeyboardSelectionListModel::Type>
-    QtVirtualKeyboard::InputMethod::selectionLists()': gives a type Python
-    has no way to take yet.
-  - Qt's 'QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>
-    QtVirtualKeyboard::InputMethod::patternRecognitionModes() const': gives a
-    type Python has no way to take yet.
   - Qt's 'bool QtVirtualKeyboard::InputMethod::reselect(int cursorPosition,
     const QVirtualKeyboardInputEngine::ReselectFlags &reselectFlags)': names
     'QVirtualKeyboardInputEngine::ReselectFlags', which has no cute class
@@ -202,6 +194,30 @@ class InputMethod(QVirtualKeyboardAbstractInputMethod):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def patternRecognitionModes(
+      self,
+  ) -> QList[QVirtualKeyboardInputEngine.PatternRecognitionMode]:
+    """
+    Calls Qt's 'QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>
+    QtVirtualKeyboard::InputMethod::patternRecognitionModes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtvirtualkeyboard-inputmethod.html
+
+    Returns
+    -------
+
+    QList[QVirtualKeyboardInputEngine.PatternRecognitionMode]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>
+    #      QtVirtualKeyboard::InputMethod::patternRecognitionModes() const
+    address = self.uglySide.call(
+        'ritual_ZNK17QtVirtualKeyboard11InputMethod23patternRecognitionMode'
+        'sEv',
+    )
+    return QList[QVirtualKeyboardInputEngine.PatternRecognitionMode]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,6 +363,38 @@ class InputMethod(QVirtualKeyboardAbstractInputMethod):
     )
     return QtVirtualKeyboard.InputMethodPrivate._cuteAt(address)
 
+  @overload(str)
+  def inputModes(
+      self,
+      locale: str,
+  ) -> QList[QVirtualKeyboardInputEngine.InputMode]:
+    """
+    Calls Qt's 'QList<QVirtualKeyboardInputEngine::InputMode>
+    QtVirtualKeyboard::InputMethod::inputModes(const QString &locale)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtvirtualkeyboard-inputmethod.html#inputModes
+
+    Parameters
+    ----------
+
+    locale : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QList[QVirtualKeyboardInputEngine.InputMode]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QVirtualKeyboardInputEngine::InputMode>
+    #      QtVirtualKeyboard::InputMethod::inputModes(const QString &locale)
+    address = self.uglySide.call(
+        'ritual_ZN17QtVirtualKeyboard11InputMethod10inputModesERK7QString',
+        locale,
+    )
+    return QList[QVirtualKeyboardInputEngine.InputMode]._cuteOwning(address)
+
   @overload(Qt.Key, str, Qt.KeyboardModifiers)
   def keyEvent(
       self,
@@ -383,6 +431,27 @@ class InputMethod(QVirtualKeyboardAbstractInputMethod):
           'ritual_own_ZN17QtVirtualKeyboard11InputMethod8keyEventEN2Qt3KeyE'
           'RK7QString6QFlagsINS1_16KeyboardModifierEE')
     return self.uglySide.call(ritual, key.value, text, modifiers.value)
+
+  def selectionLists(self) -> QList[QVirtualKeyboardSelectionListModel.Type]:
+    """
+    Calls Qt's 'QList<QVirtualKeyboardSelectionListModel::Type>
+    QtVirtualKeyboard::InputMethod::selectionLists()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtvirtualkeyboard-inputmethod.html#selectionLists
+
+    Returns
+    -------
+
+    QList[QVirtualKeyboardSelectionListModel.Type]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QVirtualKeyboardSelectionListModel::Type>
+    #      QtVirtualKeyboard::InputMethod::selectionLists()
+    address = self.uglySide.call(
+        'ritual_ZN17QtVirtualKeyboard11InputMethod14selectionListsEv',
+    )
+    return QList[QVirtualKeyboardSelectionListModel.Type]._cuteOwning(address)
 
   @overload(QVirtualKeyboardSelectionListModel.Type)
   def selectionListItemCount(

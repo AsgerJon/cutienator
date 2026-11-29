@@ -96,3 +96,76 @@ bool ritual_ZNK19QGeoLocationPrivate7isEmptyEv(
     const QGeoLocationPrivate *self) {
   return self->isEmpty();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioning/qgeoaddress.h>
+#include <QtPositioning/qgeocoordinate.h>
+#include <QtPositioning/qgeoshape.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QGeoAddress QGeoLocationPrivate::address
+extern "C" Q_DECL_EXPORT
+QGeoAddress *ritual_get_19QGeoLocationPrivate7address(
+    QGeoLocationPrivate *self) {
+  return &self->address;
+}
+
+//  writes the data member QGeoAddress QGeoLocationPrivate::address
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoLocationPrivate7address(
+    QGeoLocationPrivate *self,
+    const QGeoAddress *value) {
+  self->address = *value;
+}
+
+//  reads the data member QGeoCoordinate QGeoLocationPrivate::coordinate
+extern "C" Q_DECL_EXPORT
+QGeoCoordinate *ritual_get_19QGeoLocationPrivate10coordinate(
+    QGeoLocationPrivate *self) {
+  return &self->coordinate;
+}
+
+//  writes the data member QGeoCoordinate QGeoLocationPrivate::coordinate
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoLocationPrivate10coordinate(
+    QGeoLocationPrivate *self,
+    const QGeoCoordinate *value) {
+  self->coordinate = *value;
+}
+
+//  reads the data member QGeoShape QGeoLocationPrivate::viewport
+extern "C" Q_DECL_EXPORT
+QGeoShape *ritual_get_19QGeoLocationPrivate8viewport(
+    QGeoLocationPrivate *self) {
+  return &self->viewport;
+}
+
+//  writes the data member QGeoShape QGeoLocationPrivate::viewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoLocationPrivate8viewport(
+    QGeoLocationPrivate *self,
+    const QGeoShape *value) {
+  self->viewport = *value;
+}
+
+//  reads the data member QVariantMap QGeoLocationPrivate::extendedAttributes
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_19QGeoLocationPrivate18extendedAttributes(
+    QGeoLocationPrivate *self) {
+  return &self->extendedAttributes;
+}
+
+//  writes the data member QVariantMap
+//      QGeoLocationPrivate::extendedAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoLocationPrivate18extendedAttributes(
+    QGeoLocationPrivate *self,
+    const QMap<QString, QVariant> *value) {
+  self->extendedAttributes = *value;
+}

@@ -7,6 +7,40 @@
   "sigils": {
     "ritual_ZN10Qt3DRender23QRenderTargetOutputDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender23QRenderTargetOutputDataC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender23QRenderTargetOutputDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender23QRenderTargetOutputData9textureId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender23QRenderTargetOutputData9textureId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender23QRenderTargetOutputData15attachmentPoint": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QRenderTargetOutputData15attachmentPoint": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QRenderTargetOutputData8mipLevel": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QRenderTargetOutputData8mipLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QRenderTargetOutputData5layer": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QRenderTargetOutputData5layer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QRenderTargetOutputData4face": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QRenderTargetOutputData4face": [
+      "nothing", "address", "int"
     ]
   }
 }

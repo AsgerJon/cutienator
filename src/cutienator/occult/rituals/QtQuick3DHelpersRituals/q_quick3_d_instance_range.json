@@ -49,6 +49,18 @@
     ],
     "ritual_own_ZN21QQuick3DInstanceRange17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
+    ],
+    "ritual_get_21QQuick3DInstanceRange6m_from": ["address", "address"],
+    "ritual_set_21QQuick3DInstanceRange6m_from": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DInstanceRange4m_to": ["address", "address"],
+    "ritual_set_21QQuick3DInstanceRange4m_to": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DInstanceRange14m_proportional": ["bool", "address"],
+    "ritual_set_21QQuick3DInstanceRange14m_proportional": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -1037,3 +1037,129 @@ QString *ritual_own_ZNK12QQmlTypeData8stringAtEi(
       static_cast<const OwnQQmlTypeData *>(self)->OwnQQmlTypeData::stringAt(
           index));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member SourceCodeData QQmlTypeData::m_backupSourceCode
+extern "C" Q_DECL_EXPORT
+QQmlDataBlob::SourceCodeData *ritual_get_12QQmlTypeData18m_backupSourceCode(
+    QQmlTypeData *self) {
+  return &self->m_backupSourceCode;
+}
+
+//  writes the data member SourceCodeData QQmlTypeData::m_backupSourceCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData18m_backupSourceCode(
+    QQmlTypeData *self,
+    const QQmlDataBlob::SourceCodeData *value) {
+  self->m_backupSourceCode = *value;
+}
+
+//  reads the data member QV4::CompiledData::TypeReferenceMap
+//      QQmlTypeData::m_typeReferences
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::TypeReferenceMap *ritual_get_12QQmlTypeData16m_typeReferences(
+    QQmlTypeData *self) {
+  return &self->m_typeReferences;
+}
+
+//  writes the data member QV4::CompiledData::TypeReferenceMap
+//      QQmlTypeData::m_typeReferences
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData16m_typeReferences(
+    QQmlTypeData *self,
+    const QV4::CompiledData::TypeReferenceMap *value) {
+  self->m_typeReferences = *value;
+}
+
+//  reads the data member QList<ScriptReference> QQmlTypeData::m_scripts
+extern "C" Q_DECL_EXPORT
+QList<QQmlTypeData::ScriptReference> *ritual_get_12QQmlTypeData9m_scripts(
+    QQmlTypeData *self) {
+  return &self->m_scripts;
+}
+
+//  writes the data member QList<ScriptReference> QQmlTypeData::m_scripts
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData9m_scripts(
+    QQmlTypeData *self,
+    const QList<QQmlTypeData::ScriptReference> *value) {
+  self->m_scripts = *value;
+}
+
+//  reads the data member QList<TypeReference>
+//      QQmlTypeData::m_compositeSingletons
+extern "C" Q_DECL_EXPORT
+QList<QQmlTypeData::TypeReference> *ritual_get_12QQmlTypeData21m_compositeSingletons(
+    QQmlTypeData *self) {
+  return &self->m_compositeSingletons;
+}
+
+//  writes the data member QList<TypeReference>
+//      QQmlTypeData::m_compositeSingletons
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData21m_compositeSingletons(
+    QQmlTypeData *self,
+    const QList<QQmlTypeData::TypeReference> *value) {
+  self->m_compositeSingletons = *value;
+}
+
+//  reads the data member bool QQmlTypeData::m_typesResolved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlTypeData15m_typesResolved(QQmlTypeData *self) {
+  return self->m_typesResolved;
+}
+
+//  writes the data member bool QQmlTypeData::m_typesResolved
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData15m_typesResolved(
+    QQmlTypeData *self,
+    bool value) {
+  self->m_typesResolved = value;
+}
+
+//  reads the data member QQmlType QQmlTypeData::m_qmlType
+extern "C" Q_DECL_EXPORT
+QQmlType *ritual_get_12QQmlTypeData9m_qmlType(QQmlTypeData *self) {
+  return &self->m_qmlType;
+}
+
+//  writes the data member QQmlType QQmlTypeData::m_qmlType
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData9m_qmlType(
+    QQmlTypeData *self,
+    const QQmlType *value) {
+  self->m_qmlType = *value;
+}
+
+//  reads the data member QByteArray QQmlTypeData::m_typeClassName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_12QQmlTypeData15m_typeClassName(QQmlTypeData *self) {
+  return &self->m_typeClassName;
+}
+
+//  writes the data member QByteArray QQmlTypeData::m_typeClassName
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData15m_typeClassName(
+    QQmlTypeData *self,
+    const QByteArray *value) {
+  self->m_typeClassName = *value;
+}
+
+//  reads the data member bool QQmlTypeData::m_implicitImportLoaded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlTypeData22m_implicitImportLoaded(QQmlTypeData *self) {
+  return self->m_implicitImportLoaded;
+}
+
+//  writes the data member bool QQmlTypeData::m_implicitImportLoaded
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData22m_implicitImportLoaded(
+    QQmlTypeData *self,
+    bool value) {
+  self->m_implicitImportLoaded = value;
+}

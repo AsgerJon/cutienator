@@ -24,3 +24,49 @@ void ritual_ZN15QProcessPrivate10UnixExtrasD1Ev(
 #endif  // QT_CONFIG(process)
 #endif  // QT_CONFIG(processenvironment)
 #endif  // QT_CONFIG(processenvironment)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(process)
+#if !(defined(Q_OS_WIN))
+#include <QtCore/qprocess.h>
+
+//  QProcessPrivate::UnixExtras::UnixExtras()
+extern "C" Q_DECL_EXPORT
+QProcessPrivate::UnixExtras *ritual_ZN15QProcessPrivate10UnixExtrasC1Ev() {
+  return new QProcessPrivate::UnixExtras();
+}
+
+//  QProcessPrivate::UnixExtras::UnixExtras(const QProcessPrivate::UnixExtras
+//      &other)
+extern "C" Q_DECL_EXPORT
+QProcessPrivate::UnixExtras *ritual_ZN15QProcessPrivate10UnixExtrasC1ERKS0_(
+    const QProcessPrivate::UnixExtras *other) {
+  return new QProcessPrivate::UnixExtras(*other);
+}
+
+//  reads the data member QProcess::UnixProcessParameters
+//      QProcessPrivate::UnixExtras::processParameters
+extern "C" Q_DECL_EXPORT
+QProcess::UnixProcessParameters *ritual_get_15QProcessPrivate10UnixExtras17processParameters(
+    QProcessPrivate::UnixExtras *self) {
+  return &self->processParameters;
+}
+
+//  writes the data member QProcess::UnixProcessParameters
+//      QProcessPrivate::UnixExtras::processParameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate10UnixExtras17processParameters(
+    QProcessPrivate::UnixExtras *self,
+    const QProcess::UnixProcessParameters *value) {
+  self->processParameters = *value;
+}
+
+#endif  // !(defined(Q_OS_WIN))
+#endif  // QT_CONFIG(process)
+#endif  // QT_CONFIG(processenvironment)
+#endif  // QT_CONFIG(processenvironment)

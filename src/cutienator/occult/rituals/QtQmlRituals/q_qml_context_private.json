@@ -51,6 +51,20 @@
     ],
     "ritual_drop_QQmlContextPrivate__QList_QPointer_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_18QQmlContextPrivate6m_data": ["address", "address"],
+    "ritual_set_18QQmlContextPrivate6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlContextPrivate16m_propertyValues": [
+      "address", "address"
+    ],
+    "ritual_set_18QQmlContextPrivate16m_propertyValues": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlContextPrivate13m_notifyIndex": ["int", "address"],
+    "ritual_set_18QQmlContextPrivate13m_notifyIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QLerpClipBlendForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QLerpClipBlendForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QLerpClipBlendForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QLerpClipBlendForeign yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class QLerpClipBlendForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,9 +105,59 @@ class QLerpClipBlendForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLerpClipBlendForeign:
+    """
+    Gives a new QLerpClipBlendForeign made by Qt's copy constructor: a C++
+    QLerpClipBlendForeign of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QLerpClipBlendForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QLerpClipBlendForeign:
+    """As '__copy__': C++ copies a QLerpClipBlendForeign whole."""
+    return QLerpClipBlendForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QLerpClipBlendForeign::QLerpClipBlendForeign()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlerpclipblendforeign.html#QLerpClipBlendForeign
+    """
+    #  QLerpClipBlendForeign::QLerpClipBlendForeign()
+    self._noteCreation(QLerpClipBlendForeign, lambda: Rituals.call(
+        'ritual_ZN21QLerpClipBlendForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLerpClipBlendForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QLerpClipBlendForeign::QLerpClipBlendForeign(const QLerpClipBlendForeign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlerpclipblendforeign.html#QLerpClipBlendForeign
+
+    Parameters
+    ----------
+
+    other : QLerpClipBlendForeign
+      Passed on as a value: Qt reads the C++ QLerpClipBlendForeign, which
+      stays Python's own.
+    """
+    #  QLerpClipBlendForeign::QLerpClipBlendForeign(const
+    #      QLerpClipBlendForeign &other)
+    self._noteCreation(QLerpClipBlendForeign, lambda: Rituals.call(
+        'ritual_ZN21QLerpClipBlendForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

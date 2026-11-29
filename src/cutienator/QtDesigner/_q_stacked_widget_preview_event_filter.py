@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,10 @@ class QStackedWidgetPreviewEventFilter(QObject):
   'install', 'eventFilter', 'setButtonToolTipEnabled',
   'buttonToolTipEnabled', 'updateButtons', 'prevPage', 'nextPage',
   'stackedWidget', 'gotoPage', 'updateButtonToolTip'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QStackedWidgetPreviewEventFilter that Python can read are attributes, 4 in
+  all: 'm_buttonToolTipEnabled', 'm_stackedWidget', 'm_prev', 'm_next'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -187,12 +192,76 @@ class QStackedWidgetPreviewEventFilter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStackedWidgetPreviewEventFilter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_buttonToolTipEnabled = Field()
+  m_stackedWidget = Field()
+  m_prev = Field()
+  m_next = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_buttonToolTipEnabled.GET
+  def _getM_buttonToolTipEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QStackedWidgetPreviewEventFilter::m_buttonToolTipEnabled'.
+    """
+    #  reads the data member bool
+    #      QStackedWidgetPreviewEventFilter::m_buttonToolTipEnabled
+    return self.uglySide.call(
+        'ritual_get_32QStackedWidgetPreviewEventFilter22m_buttonToolTipEnab'
+        'led',
+    )
+
+  @m_stackedWidget.GET
+  def _getM_stackedWidget(self) -> Optional[QStackedWidget]:
+    """
+    Reads Qt's data member 'QStackedWidget *
+    QStackedWidgetPreviewEventFilter::m_stackedWidget'.
+    """
+    #  reads the data member QStackedWidget *
+    #      QStackedWidgetPreviewEventFilter::m_stackedWidget
+    address = self.uglySide.call(
+        'ritual_get_32QStackedWidgetPreviewEventFilter15m_stackedWidget',
+    )
+    from ..QtWidgets import QStackedWidget
+    return QStackedWidget._cuteAt(address)
+
+  @m_prev.GET
+  def _getM_prev(self) -> Optional[QToolButton]:
+    """
+    Reads Qt's data member 'QToolButton *
+    QStackedWidgetPreviewEventFilter::m_prev'.
+    """
+    #  reads the data member QToolButton *
+    #      QStackedWidgetPreviewEventFilter::m_prev
+    address = self.uglySide.call(
+        'ritual_get_32QStackedWidgetPreviewEventFilter6m_prev',
+    )
+    from ..QtWidgets import QToolButton
+    return QToolButton._cuteAt(address)
+
+  @m_next.GET
+  def _getM_next(self) -> Optional[QToolButton]:
+    """
+    Reads Qt's data member 'QToolButton *
+    QStackedWidgetPreviewEventFilter::m_next'.
+    """
+    #  reads the data member QToolButton *
+    #      QStackedWidgetPreviewEventFilter::m_next
+    address = self.uglySide.call(
+        'ritual_get_32QStackedWidgetPreviewEventFilter6m_next',
+    )
+    from ..QtWidgets import QToolButton
+    return QToolButton._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -257,6 +326,74 @@ class QStackedWidgetPreviewEventFilter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_buttonToolTipEnabled.SET
+  def _setM_buttonToolTipEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QStackedWidgetPreviewEventFilter::m_buttonToolTipEnabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_buttonToolTipEnabled', value, bool)
+    #  writes the data member bool
+    #      QStackedWidgetPreviewEventFilter::m_buttonToolTipEnabled
+    self.uglySide.call(
+        'ritual_set_32QStackedWidgetPreviewEventFilter22m_buttonToolTipEnab'
+        'led',
+        value,
+    )
+
+  @m_stackedWidget.SET
+  def _setM_stackedWidget(self, value: QStackedWidget) -> None:
+    """
+    Writes Qt's data member 'QStackedWidget *
+    QStackedWidgetPreviewEventFilter::m_stackedWidget'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QStackedWidget
+    if not isinstance(value, (QStackedWidget, NoneType)):
+      raise TypeException('m_stackedWidget', value, QStackedWidget, NoneType)
+    #  writes the data member QStackedWidget *
+    #      QStackedWidgetPreviewEventFilter::m_stackedWidget
+    self.uglySide.call(
+        'ritual_set_32QStackedWidgetPreviewEventFilter15m_stackedWidget',
+        self._addressOf(value),
+    )
+
+  @m_prev.SET
+  def _setM_prev(self, value: QToolButton) -> None:
+    """
+    Writes Qt's data member 'QToolButton *
+    QStackedWidgetPreviewEventFilter::m_prev'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QToolButton
+    if not isinstance(value, (QToolButton, NoneType)):
+      raise TypeException('m_prev', value, QToolButton, NoneType)
+    #  writes the data member QToolButton *
+    #      QStackedWidgetPreviewEventFilter::m_prev
+    self.uglySide.call(
+        'ritual_set_32QStackedWidgetPreviewEventFilter6m_prev',
+        self._addressOf(value),
+    )
+
+  @m_next.SET
+  def _setM_next(self, value: QToolButton) -> None:
+    """
+    Writes Qt's data member 'QToolButton *
+    QStackedWidgetPreviewEventFilter::m_next'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QToolButton
+    if not isinstance(value, (QToolButton, NoneType)):
+      raise TypeException('m_next', value, QToolButton, NoneType)
+    #  writes the data member QToolButton *
+    #      QStackedWidgetPreviewEventFilter::m_next
+    self.uglySide.call(
+        'ritual_set_32QStackedWidgetPreviewEventFilter6m_next',
+        self._addressOf(value),
+    )
 
   @overload(bool)
   def setButtonToolTipEnabled(self, v: bool) -> None:

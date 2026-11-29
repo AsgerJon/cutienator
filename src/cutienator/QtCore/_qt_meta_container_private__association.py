@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -41,7 +42,7 @@ class Association(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QtMetaContainerPrivate::Association that has a
   ritual and that Python can call so far, 5 names in all: 'containsKey',
   'insertKey', 'removeKey', 'value', 'setValue'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,7 +84,7 @@ class Association(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 23 functions Qt declares: 3 a template.
+  3 of the 24 functions Qt declares: 3 a template.
 
   What to expect
   --------------
@@ -228,6 +229,18 @@ class Association(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Association:
+    """
+    Gives a new QtMetaContainerPrivate::Association made by Qt's copy
+    constructor: a C++ QtMetaContainerPrivate::Association of its own, which
+    Python owns, holding what this one holds.
+    """
+    return Association(self)
+
+  def __deepcopy__(self, memo: dict) -> Association:
+    """As '__copy__': C++ copies a QtMetaContainerPrivate::Association whole."""
+    return Association(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,6 +258,31 @@ class Association(CuteMixin, metaclass=MetaCute):
     #  QtMetaContainerPrivate::Association::Association()
     self._noteCreation(Association, lambda: Rituals.call(
         'ritual_ZN22QtMetaContainerPrivate11AssociationC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Association) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMetaContainerPrivate::Association::Association(const
+    QtMetaContainerPrivate::Association &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html
+
+    Parameters
+    ----------
+
+    other : Association
+      Passed on as a value: Qt reads the C++
+      QtMetaContainerPrivate::Association, which stays Python's own.
+    """
+    #  QtMetaContainerPrivate::Association::Association(const
+    #      QtMetaContainerPrivate::Association &other)
+    self._noteCreation(Association, lambda: Rituals.call(
+        'ritual_ZN22QtMetaContainerPrivate11AssociationC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

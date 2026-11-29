@@ -14,12 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QCanvasImage
 else:
@@ -27,6 +32,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QCanvasImage = WAIT['QCanvasImage']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QCanvasImageTracker(CuteMixin, metaclass=MetaCute):
@@ -44,8 +53,11 @@ class QCanvasImageTracker(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QCanvasImageTracker that has a ritual and that
   Python can call so far, 10 names in all: 'contains', 'image', 'textureId',
   'insert', 'dataAmount', 'size', 'removeTemporaryResources',
-  'removeTextureId', 'markTextureIdUsed', 'clear'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'removeTextureId', 'markTextureIdUsed', 'clear'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QCanvasImageTracker that Python can read are attributes, 5 in all:
+  'm_painterPrivate', 'm_cleanupTextures', 'm_usedTextureIDs',
+  'm_dataAmount', 'm_doingResourcesRemoval'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,7 +69,7 @@ class QCanvasImageTracker(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 12 functions Qt declares: 1 leans on 'QCPainterRhiRenderer.
+  1 of the 14 functions Qt declares: 1 leans on 'QCPainterRhiRenderer.
 
   What to expect
   --------------
@@ -98,12 +110,88 @@ class QCanvasImageTracker(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanvasImageTracker, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_painterPrivate = Field()
+  m_cleanupTextures = Field()
+  m_usedTextureIDs = Field()
+  m_dataAmount = Field()
+  m_doingResourcesRemoval = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_painterPrivate.GET
+  def _getM_painterPrivate(self) -> Optional[QCanvasPainterPrivate]:
+    """
+    Reads Qt's data member 'QCanvasPainterPrivate *
+    QCanvasImageTracker::m_painterPrivate'.
+    """
+    #  reads the data member QCanvasPainterPrivate *
+    #      QCanvasImageTracker::m_painterPrivate
+    address = self.uglySide.call(
+        'ritual_get_19QCanvasImageTracker16m_painterPrivate',
+    )
+    from . import QCanvasPainterPrivate
+    return QCanvasPainterPrivate._cuteAt(address)
+
+  @m_cleanupTextures.GET
+  def _getM_cleanupTextures(self) -> QList[QCanvasImage]:
+    """
+    Reads Qt's data member 'QList<QCanvasImage>
+    QCanvasImageTracker::m_cleanupTextures' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QCanvasImageTracker. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QCanvasImage>
+    #      QCanvasImageTracker::m_cleanupTextures
+    address = self.uglySide.call(
+        'ritual_get_19QCanvasImageTracker17m_cleanupTextures',
+    )
+    from . import QCanvasImage
+    return QList[QCanvasImage]._cuteInside(address, self)
+
+  @m_usedTextureIDs.GET
+  def _getM_usedTextureIDs(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QCanvasImageTracker::m_usedTextureIDs'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QCanvasImageTracker. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QCanvasImageTracker::m_usedTextureIDs
+    address = self.uglySide.call(
+        'ritual_get_19QCanvasImageTracker16m_usedTextureIDs',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_dataAmount.GET
+  def _getM_dataAmount(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QCanvasImageTracker::m_dataAmount'.
+    """
+    #  reads the data member qsizetype QCanvasImageTracker::m_dataAmount
+    return self.uglySide.call(
+        'ritual_get_19QCanvasImageTracker12m_dataAmount',
+    )
+
+  @m_doingResourcesRemoval.GET
+  def _getM_doingResourcesRemoval(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QCanvasImageTracker::m_doingResourcesRemoval'.
+    """
+    #  reads the data member bool
+    #      QCanvasImageTracker::m_doingResourcesRemoval
+    return self.uglySide.call(
+        'ritual_get_19QCanvasImageTracker23m_doingResourcesRemoval',
+    )
 
   @overload(int)
   def contains(self, key: int) -> bool:
@@ -192,6 +280,89 @@ class QCanvasImageTracker(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_painterPrivate.SET
+  def _setM_painterPrivate(self, value: QCanvasPainterPrivate) -> None:
+    """
+    Writes Qt's data member 'QCanvasPainterPrivate *
+    QCanvasImageTracker::m_painterPrivate'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QCanvasPainterPrivate
+    if not isinstance(value, (QCanvasPainterPrivate, NoneType)):
+      raise TypeException(
+          'm_painterPrivate', value, QCanvasPainterPrivate, NoneType)
+    #  writes the data member QCanvasPainterPrivate *
+    #      QCanvasImageTracker::m_painterPrivate
+    self.uglySide.call(
+        'ritual_set_19QCanvasImageTracker16m_painterPrivate',
+        self._addressOf(value),
+    )
+
+  @m_cleanupTextures.SET
+  def _setM_cleanupTextures(self, value: QList[QCanvasImage]) -> None:
+    """
+    Writes Qt's data member 'QList<QCanvasImage>
+    QCanvasImageTracker::m_cleanupTextures'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QCanvasImage
+    if isinstance(value, (list, tuple)):
+      value = QList[QCanvasImage](value)
+    if not isinstance(value, QList[QCanvasImage]):
+      raise TypeException('m_cleanupTextures', value, QList[QCanvasImage])
+    #  writes the data member QList<QCanvasImage>
+    #      QCanvasImageTracker::m_cleanupTextures
+    self.uglySide.call(
+        'ritual_set_19QCanvasImageTracker17m_cleanupTextures',
+        self._valueOf(value),
+    )
+
+  @m_usedTextureIDs.SET
+  def _setM_usedTextureIDs(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QCanvasImageTracker::m_usedTextureIDs'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_usedTextureIDs', value, QList[int])
+    #  writes the data member QList<int>
+    #      QCanvasImageTracker::m_usedTextureIDs
+    self.uglySide.call(
+        'ritual_set_19QCanvasImageTracker16m_usedTextureIDs',
+        self._valueOf(value),
+    )
+
+  @m_dataAmount.SET
+  def _setM_dataAmount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QCanvasImageTracker::m_dataAmount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dataAmount', value, int)
+    #  writes the data member qsizetype QCanvasImageTracker::m_dataAmount
+    self.uglySide.call(
+        'ritual_set_19QCanvasImageTracker12m_dataAmount', value,
+    )
+
+  @m_doingResourcesRemoval.SET
+  def _setM_doingResourcesRemoval(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QCanvasImageTracker::m_doingResourcesRemoval'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_doingResourcesRemoval', value, bool)
+    #  writes the data member bool
+    #      QCanvasImageTracker::m_doingResourcesRemoval
+    self.uglySide.call(
+        'ritual_set_19QCanvasImageTracker23m_doingResourcesRemoval', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,9 +371,59 @@ class QCanvasImageTracker(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanvasImageTracker:
+    """
+    Gives a new QCanvasImageTracker made by Qt's copy constructor: a C++
+    QCanvasImageTracker of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCanvasImageTracker(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasImageTracker:
+    """As '__copy__': C++ copies a QCanvasImageTracker whole."""
+    return QCanvasImageTracker(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanvasImageTracker::QCanvasImageTracker()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasimagetracker.html#QCanvasImageTracker
+    """
+    #  QCanvasImageTracker::QCanvasImageTracker()
+    self._noteCreation(QCanvasImageTracker, lambda: Rituals.call(
+        'ritual_ZN19QCanvasImageTrackerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCanvasImageTracker) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanvasImageTracker::QCanvasImageTracker(const QCanvasImageTracker
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasimagetracker.html#QCanvasImageTracker
+
+    Parameters
+    ----------
+
+    other : QCanvasImageTracker
+      Passed on as a value: Qt reads the C++ QCanvasImageTracker, which stays
+      Python's own.
+    """
+    #  QCanvasImageTracker::QCanvasImageTracker(const QCanvasImageTracker
+    #      &other)
+    self._noteCreation(QCanvasImageTracker, lambda: Rituals.call(
+        'ritual_ZN19QCanvasImageTrackerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

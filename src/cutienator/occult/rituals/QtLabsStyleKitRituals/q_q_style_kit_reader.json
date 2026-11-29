@@ -130,6 +130,64 @@
     "ritual_own_ZN16QQStyleKitReader10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN16QQStyleKitReader17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_16QQStyleKitReader6m_type": ["unsigned int", "address"],
+    "ritual_set_16QQStyleKitReader6m_type": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQStyleKitReader24m_dontEmitChangedSignals": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQStyleKitReader24m_dontEmitChangedSignals": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQStyleKitReader26m_effectiveVariationsDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQStyleKitReader26m_effectiveVariationsDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQStyleKitReader20m_transitionsEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQStyleKitReader20m_transitionsEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQStyleKitReader11m_completed": ["bool", "address"],
+    "ritual_set_16QQStyleKitReader11m_completed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQStyleKitReader18m_effectivePalette": [
+      "address", "address"
+    ],
+    "ritual_set_16QQStyleKitReader18m_effectivePalette": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQStyleKitReader6m_font": ["address", "address"],
+    "ritual_set_16QQStyleKitReader6m_font": ["nothing", "address", "address"],
+    "ritual_get_16QQStyleKitReader11m_fontDirty": ["bool", "address"],
+    "ritual_set_16QQStyleKitReader11m_fontDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQStyleKitReader32m_lastTextFontOverridesSignature": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_16QQStyleKitReader32m_lastTextFontOverridesSignature": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_16QQStyleKitReader16m_alternateState": ["int", "address"],
+    "ritual_set_16QQStyleKitReader16m_alternateState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQStyleKitReader7m_state": ["int", "address"],
+    "ritual_set_16QQStyleKitReader7m_state": ["nothing", "address", "int"],
+    "ritual_get_16QQStyleKitReader12m_stateGroup": ["address", "address"],
+    "ritual_set_16QQStyleKitReader12m_stateGroup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQStyleKitReader18m_trackedDelegates": ["int", "address"],
+    "ritual_set_16QQStyleKitReader18m_trackedDelegates": [
+      "nothing", "address", "int"
     ]
   }
 }

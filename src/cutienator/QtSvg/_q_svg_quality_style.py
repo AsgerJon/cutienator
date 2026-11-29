@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -56,7 +59,10 @@ class QSvgQualityStyle(QSvgStyleProperty):
 
   Every function of Qt's QSvgQualityStyle that has a ritual and that Python
   can call so far, 4 names in all: 'apply', 'revert', 'type',
-  'setImageRendering'. It can be made from Python, in 1 way; see '__init__'.
+  'setImageRendering'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QSvgQualityStyle that Python can read are
+  attributes, 3 in all: 'm_imageRendering', 'm_oldImageRendering',
+  'm_imageRenderingSet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,12 +130,50 @@ class QSvgQualityStyle(QSvgStyleProperty):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgQualityStyle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_imageRendering = Field()
+  m_oldImageRendering = Field()
+  m_imageRenderingSet = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_imageRendering.GET
+  def _getM_imageRendering(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QSvgQualityStyle::m_imageRendering'.
+    """
+    #  reads the data member qint32 QSvgQualityStyle::m_imageRendering
+    return self.uglySide.call(
+        'ritual_get_16QSvgQualityStyle16m_imageRendering',
+    )
+
+  @m_oldImageRendering.GET
+  def _getM_oldImageRendering(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QSvgQualityStyle::m_oldImageRendering'.
+    """
+    #  reads the data member qint32 QSvgQualityStyle::m_oldImageRendering
+    return self.uglySide.call(
+        'ritual_get_16QSvgQualityStyle19m_oldImageRendering',
+    )
+
+  @m_imageRenderingSet.GET
+  def _getM_imageRenderingSet(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSvgQualityStyle::m_imageRenderingSet'.
+    """
+    #  reads the data member quint32 QSvgQualityStyle::m_imageRenderingSet
+    return self.uglySide.call(
+        'ritual_get_16QSvgQualityStyle19m_imageRenderingSet',
+    )
 
   def type(self) -> QSvgStyleProperty.Type:
     """
@@ -154,6 +198,45 @@ class QSvgQualityStyle(QSvgStyleProperty):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_imageRendering.SET
+  def _setM_imageRendering(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QSvgQualityStyle::m_imageRendering'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_imageRendering', value, int)
+    #  writes the data member qint32 QSvgQualityStyle::m_imageRendering
+    self.uglySide.call(
+        'ritual_set_16QSvgQualityStyle16m_imageRendering', value,
+    )
+
+  @m_oldImageRendering.SET
+  def _setM_oldImageRendering(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QSvgQualityStyle::m_oldImageRendering'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_oldImageRendering', value, int)
+    #  writes the data member qint32 QSvgQualityStyle::m_oldImageRendering
+    self.uglySide.call(
+        'ritual_set_16QSvgQualityStyle19m_oldImageRendering', value,
+    )
+
+  @m_imageRenderingSet.SET
+  def _setM_imageRenderingSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSvgQualityStyle::m_imageRenderingSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_imageRenderingSet', value, int)
+    #  writes the data member quint32 QSvgQualityStyle::m_imageRenderingSet
+    self.uglySide.call(
+        'ritual_set_16QSvgQualityStyle19m_imageRenderingSet', value,
+    )
 
   @overload(ImageRendering)
   def setImageRendering(self, hint: ImageRendering) -> None:
@@ -184,6 +267,18 @@ class QSvgQualityStyle(QSvgStyleProperty):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSvgQualityStyle:
+    """
+    Gives a new QSvgQualityStyle made by Qt's copy constructor: a C++
+    QSvgQualityStyle of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSvgQualityStyle(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgQualityStyle:
+    """As '__copy__': C++ copies a QSvgQualityStyle whole."""
+    return QSvgQualityStyle(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +301,27 @@ class QSvgQualityStyle(QSvgStyleProperty):
     #  QSvgQualityStyle::QSvgQualityStyle(int color)
     self._noteCreation(QSvgQualityStyle, lambda: Rituals.call(
         'ritual_ZN16QSvgQualityStyleC1Ei', color,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgQualityStyle) -> None:
+    """
+    Notes what was given, for Qt's 'QSvgQualityStyle::QSvgQualityStyle(const
+    QSvgQualityStyle &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgqualitystyle.html#QSvgQualityStyle
+
+    Parameters
+    ----------
+
+    other : QSvgQualityStyle
+      Passed on as a value: Qt reads the C++ QSvgQualityStyle, which stays
+      Python's own.
+    """
+    #  QSvgQualityStyle::QSvgQualityStyle(const QSvgQualityStyle &other)
+    self._noteCreation(QSvgQualityStyle, lambda: Rituals.call(
+        'ritual_ZN16QSvgQualityStyleC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

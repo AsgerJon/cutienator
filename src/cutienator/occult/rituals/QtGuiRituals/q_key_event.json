@@ -34,6 +34,28 @@
       "bool", "int", "address"
     ],
     "ritual_take_QKeyEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK9QKeyEvent5cloneEv": ["address", "address"]
+    "ritual_own_ZNK9QKeyEvent5cloneEv": ["address", "address"],
+    "ritual_get_9QKeyEvent6m_text": ["text", "address"],
+    "ritual_set_9QKeyEvent6m_text": ["nothing", "address", "text"],
+    "ritual_get_9QKeyEvent5m_key": ["int", "address"],
+    "ritual_set_9QKeyEvent5m_key": ["nothing", "address", "int"],
+    "ritual_get_9QKeyEvent10m_scanCode": ["unsigned int", "address"],
+    "ritual_set_9QKeyEvent10m_scanCode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QKeyEvent12m_virtualKey": ["unsigned int", "address"],
+    "ritual_set_9QKeyEvent12m_virtualKey": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QKeyEvent17m_nativeModifiers": ["unsigned int", "address"],
+    "ritual_set_9QKeyEvent17m_nativeModifiers": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QKeyEvent7m_count": ["unsigned short", "address"],
+    "ritual_set_9QKeyEvent7m_count": ["nothing", "address", "unsigned short"],
+    "ritual_get_9QKeyEvent12m_autoRepeat": ["unsigned short", "address"],
+    "ritual_set_9QKeyEvent12m_autoRepeat": [
+      "nothing", "address", "unsigned short"
+    ]
   }
 }

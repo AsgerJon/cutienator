@@ -71,6 +71,36 @@
     ],
     "ritual_drop_QStyleKitStylePrivate__QStyleKitStylePrivate_ControlMetrics": [
       "nothing", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate9qmlEngine": ["address", "address"],
+    "ritual_set_21QStyleKitStylePrivate9qmlEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate5style": ["address", "address"],
+    "ritual_set_21QStyleKitStylePrivate5style": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate12defaultStyle": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate12defaultStyle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate12sharedReader": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate12sharedReader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate16subElementReader": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate16subElementReader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate9stylePath": ["text", "address"],
+    "ritual_set_21QStyleKitStylePrivate9stylePath": [
+      "nothing", "address", "text"
     ]
   }
 }

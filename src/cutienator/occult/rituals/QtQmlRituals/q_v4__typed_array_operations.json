@@ -5,6 +5,44 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV420TypedArrayOperationsD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV420TypedArrayOperationsD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV420TypedArrayOperationsC1Ev": ["address"],
+    "ritual_ZN3QV420TypedArrayOperationsC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV420TypedArrayOperations15bytesPerElement": [
+      "int", "address"
+    ],
+    "ritual_set_3QV420TypedArrayOperations15bytesPerElement": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV420TypedArrayOperations4name": ["chars", "address"],
+    "ritual_set_3QV420TypedArrayOperations4name": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_3QV420TypedArrayOperations4read": ["address", "address"],
+    "ritual_set_3QV420TypedArrayOperations4read": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV420TypedArrayOperations5write": ["address", "address"],
+    "ritual_set_3QV420TypedArrayOperations5write": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV420TypedArrayOperations21atomicCompareExchange": [
+      "address", "address"
+    ],
+    "ritual_set_3QV420TypedArrayOperations21atomicCompareExchange": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV420TypedArrayOperations10atomicLoad": [
+      "address", "address"
+    ],
+    "ritual_set_3QV420TypedArrayOperations10atomicLoad": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV420TypedArrayOperations11atomicStore": [
+      "address", "address"
+    ],
+    "ritual_set_3QV420TypedArrayOperations11atomicStore": [
+      "nothing", "address", "address"
+    ]
   }
 }

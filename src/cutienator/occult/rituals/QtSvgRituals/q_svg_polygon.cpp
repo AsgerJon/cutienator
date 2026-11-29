@@ -202,3 +202,21 @@ bool ritual_own_ZNK11QSvgPolygon22requiresGroupRenderingEv(
     const QSvgPolygon *self) {
   return self->QSvgPolygon::requiresGroupRendering();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPolygonF QSvgPolygon::m_poly
+extern "C" Q_DECL_EXPORT
+QPolygonF *ritual_get_11QSvgPolygon6m_poly(QSvgPolygon *self) {
+  return &self->m_poly;
+}
+
+//  writes the data member QPolygonF QSvgPolygon::m_poly
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgPolygon6m_poly(
+    QSvgPolygon *self,
+    const QPolygonF *value) {
+  self->m_poly = *value;
+}

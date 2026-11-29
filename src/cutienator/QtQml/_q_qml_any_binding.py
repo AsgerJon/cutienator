@@ -446,6 +446,18 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlAnyBinding:
+    """
+    Gives a new QQmlAnyBinding made by Qt's copy constructor: a C++
+    QQmlAnyBinding of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlAnyBinding(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlAnyBinding:
+    """As '__copy__': C++ copies a QQmlAnyBinding whole."""
+    return QQmlAnyBinding(self)
+
   def __bool__(self) -> bool:
     """
     Calls Qt's 'bool QQmlAnyBinding::operator bool() const'.

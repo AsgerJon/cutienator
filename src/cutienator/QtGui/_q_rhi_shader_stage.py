@@ -11,10 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QShader
 
 
@@ -33,7 +36,9 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QRhiShaderStage that has a ritual and that Python
   can call so far, 8 names in all: 'type', 'setType', 'shader', 'setShader',
   'shaderVariant', 'setShaderVariant', '__eq__', '__ne__'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QRhiShaderStage that Python can read are attributes, 3 in all: 'm_type',
+  'm_shader', 'm_shaderVariant'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +97,54 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiShaderStage, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_type = Field()
+  m_shader = Field()
+  m_shaderVariant = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'QRhiShaderStage::Type QRhiShaderStage::m_type'.
+    """
+    #  reads the data member Type QRhiShaderStage::m_type
+    return QRhiShaderStage.Type(self.uglySide.call(
+        'ritual_get_15QRhiShaderStage6m_type',
+    ))
+
+  @m_shader.GET
+  def _getM_shader(self) -> QShader:
+    """
+    Reads Qt's data member 'QShader QRhiShaderStage::m_shader' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QRhiShaderStage. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QShader QRhiShaderStage::m_shader
+    address = self.uglySide.call('ritual_get_15QRhiShaderStage8m_shader')
+    return QShader._cuteInside(address, self)
+
+  @m_shaderVariant.GET
+  def _getM_shaderVariant(self) -> QShader.Variant:
+    """
+    Reads Qt's data member 'QShader::Variant
+    QRhiShaderStage::m_shaderVariant'.
+    """
+    #  reads the data member QShader::Variant
+    #      QRhiShaderStage::m_shaderVariant
+    return QShader.Variant(self.uglySide.call(
+        'ritual_get_15QRhiShaderStage15m_shaderVariant',
+    ))
 
   def type(self) -> Type:
     """
@@ -155,6 +202,45 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QRhiShaderStage::Type QRhiShaderStage::m_type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiShaderStage.Type):
+      raise TypeException('m_type', value, QRhiShaderStage.Type)
+    #  writes the data member Type QRhiShaderStage::m_type
+    self.uglySide.call('ritual_set_15QRhiShaderStage6m_type', value.value)
+
+  @m_shader.SET
+  def _setM_shader(self, value: QShader) -> None:
+    """
+    Writes Qt's data member 'QShader QRhiShaderStage::m_shader'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QShader):
+      raise TypeException('m_shader', value, QShader)
+    #  writes the data member QShader QRhiShaderStage::m_shader
+    self.uglySide.call(
+        'ritual_set_15QRhiShaderStage8m_shader', self._valueOf(value),
+    )
+
+  @m_shaderVariant.SET
+  def _setM_shaderVariant(self, value: QShader.Variant) -> None:
+    """
+    Writes Qt's data member 'QShader::Variant
+    QRhiShaderStage::m_shaderVariant'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QShader.Variant):
+      raise TypeException('m_shaderVariant', value, QShader.Variant)
+    #  writes the data member QShader::Variant
+    #      QRhiShaderStage::m_shaderVariant
+    self.uglySide.call(
+        'ritual_set_15QRhiShaderStage15m_shaderVariant', value.value,
+    )
 
   @overload(Type)
   def setType(self, t: Type) -> None:
@@ -220,6 +306,18 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRhiShaderStage:
+    """
+    Gives a new QRhiShaderStage made by Qt's copy constructor: a C++
+    QRhiShaderStage of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRhiShaderStage(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiShaderStage:
+    """As '__copy__': C++ copies a QRhiShaderStage whole."""
+    return QRhiShaderStage(self)
 
   @overload(THIS)
   def __eq__(self, b: QRhiShaderStage) -> bool:
@@ -336,6 +434,27 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
         type.value, self._valueOf(shader), v.value,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QRhiShaderStage) -> None:
+    """
+    Notes what was given, for Qt's 'QRhiShaderStage::QRhiShaderStage(const
+    QRhiShaderStage &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhishaderstage.html#QRhiShaderStage
+
+    Parameters
+    ----------
+
+    other : QRhiShaderStage
+      Passed on as a value: Qt reads the C++ QRhiShaderStage, which stays
+      Python's own.
+    """
+    #  QRhiShaderStage::QRhiShaderStage(const QRhiShaderStage &other)
+    self._noteCreation(QRhiShaderStage, lambda: Rituals.call(
+        'ritual_ZN15QRhiShaderStageC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,3 +474,16 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QRhiShaderStage>': the list of QRhiShaderStage, which
+#  'QList[QRhiShaderStage]' gives. It is made here, so that there is one as
+#  soon as there can be a QRhiShaderStage.
+QList.createKind(
+    QRhiShaderStage, 'value',
+    make='ritual_list_make_QRhiShaderStage',
+    add='ritual_list_add_QRhiShaderStage',
+    size='ritual_list_size_QRhiShaderStage',
+    at='ritual_list_at_QRhiShaderStage',
+    drop='ritual_list_drop_QRhiShaderStage',
+)

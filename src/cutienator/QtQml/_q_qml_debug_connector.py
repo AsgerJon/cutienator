@@ -21,7 +21,7 @@ from ..occult import Rituals
 from ..QtCore import QHash, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QVariant
   from . import QJSEngine, QQmlDebugService
@@ -67,7 +67,9 @@ class QQmlDebugConnector(QObject):
   What has no ritual
   ------------------
 
-  3 of the 20 functions Qt declares: 2 not a gap; 1 a template.
+  4 of the 21 functions Qt declares: 2 not a gap; 1 a template; 1 the class
+  is abstract, so C++ cannot make one, and the C++ class of ours does not
+  fill in every function it leaves open.
 
   What to expect
   --------------
@@ -83,6 +85,9 @@ class QQmlDebugConnector(QObject):
   - Qt tells when it has removed the C++ QQmlDebugConnector. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QQmlDebugConnector that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,6 +417,19 @@ class QQmlDebugConnector(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQmlDebugConnector::QQmlDebugConnector()': the class is abstract,
+    so C++ cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QQmlDebugConnector.__init__' has no cute function yet. Qt's "
+        "'QQmlDebugConnector::QQmlDebugConnector()': the class is abstract, "
+        "so C++ cannot make one, and the C++ class of ours does not fill in "
+        "every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

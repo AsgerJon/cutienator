@@ -88,3 +88,21 @@ void ritual_drop_QNonContiguousByteDeviceFactory__std_shared_ptr_QNonContiguousB
     std::shared_ptr<QNonContiguousByteDevice> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QNonContiguousByteDeviceFactory::QNonContiguousByteDeviceFactory()
+extern "C" Q_DECL_EXPORT
+QNonContiguousByteDeviceFactory *ritual_ZN31QNonContiguousByteDeviceFactoryC1Ev() {
+  return new QNonContiguousByteDeviceFactory();
+}
+
+//  QNonContiguousByteDeviceFactory::QNonContiguousByteDeviceFactory(const
+//      QNonContiguousByteDeviceFactory &other)
+extern "C" Q_DECL_EXPORT
+QNonContiguousByteDeviceFactory *ritual_ZN31QNonContiguousByteDeviceFactoryC1ERKS_(
+    const QNonContiguousByteDeviceFactory *other) {
+  return new QNonContiguousByteDeviceFactory(*other);
+}

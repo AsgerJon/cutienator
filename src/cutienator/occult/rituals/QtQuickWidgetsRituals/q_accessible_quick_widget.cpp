@@ -731,3 +731,31 @@ QAccessibleInterface *ritual_own_ZNK22QAccessibleQuickWidget7childAtEii(
 
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QMetaObject::Connection
+//      QAccessibleQuickWidget::m_connection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_22QAccessibleQuickWidget12m_connection(
+    QAccessibleQuickWidget *self) {
+  return &self->m_connection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QAccessibleQuickWidget::m_connection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAccessibleQuickWidget12m_connection(
+    QAccessibleQuickWidget *self,
+    const QMetaObject::Connection *value) {
+  self->m_connection = *value;
+}
+
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(accessibility)

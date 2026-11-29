@@ -148,3 +148,57 @@ QLocaleData::DigitSequence *ritual_ZN11QLocaleData13DigitSequenceC1EO10QByteArra
       std::move(*bounds),
       sgn);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QByteArray QLocaleData::DigitSequence::digits
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_11QLocaleData13DigitSequence6digits(
+    QLocaleData::DigitSequence *self) {
+  return &self->digits;
+}
+
+//  writes the data member QByteArray QLocaleData::DigitSequence::digits
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLocaleData13DigitSequence6digits(
+    QLocaleData::DigitSequence *self,
+    const QByteArray *value) {
+  self->digits = *value;
+}
+
+//  reads the data member QList<qsizetype>
+//      QLocaleData::DigitSequence::digitBounds
+extern "C" Q_DECL_EXPORT
+QList<long long> *ritual_get_11QLocaleData13DigitSequence11digitBounds(
+    QLocaleData::DigitSequence *self) {
+  return &self->digitBounds;
+}
+
+//  writes the data member QList<qsizetype>
+//      QLocaleData::DigitSequence::digitBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLocaleData13DigitSequence11digitBounds(
+    QLocaleData::DigitSequence *self,
+    const QList<long long> *value) {
+  self->digitBounds = *value;
+}
+
+//  reads the data member char QLocaleData::DigitSequence::sign
+extern "C" Q_DECL_EXPORT
+char ritual_get_11QLocaleData13DigitSequence4sign(
+    QLocaleData::DigitSequence *self) {
+  return self->sign;
+}
+
+//  writes the data member char QLocaleData::DigitSequence::sign
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLocaleData13DigitSequence4sign(
+    QLocaleData::DigitSequence *self,
+    char value) {
+  self->sign = value;
+}

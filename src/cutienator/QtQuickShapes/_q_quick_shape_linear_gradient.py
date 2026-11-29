@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QQuickShapeLinearGradient(QQuickShapeGradient):
   Python can call so far, 14 names in all: 'metaObject', 'tr', 'x1', 'setX1',
   'y1', 'setY1', 'x2', 'setX2', 'y2', 'setY2', 'x1Changed', 'y1Changed',
   'x2Changed', 'y2Changed'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickShapeLinearGradient that Python
+  can read are attributes, 2 in all: 'm_start', 'm_end'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -145,12 +149,49 @@ class QQuickShapeLinearGradient(QQuickShapeGradient):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeLinearGradient, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_start = Field()
+  m_end = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_start.GET
+  def _getM_start(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickShapeLinearGradient::m_start' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickShapeLinearGradient. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QQuickShapeLinearGradient::m_start
+    address = self.uglySide.call(
+        'ritual_get_25QQuickShapeLinearGradient7m_start',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_end.GET
+  def _getM_end(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickShapeLinearGradient::m_end' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickShapeLinearGradient. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QQuickShapeLinearGradient::m_end
+    address = self.uglySide.call(
+        'ritual_get_25QQuickShapeLinearGradient5m_end',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -213,6 +254,36 @@ class QQuickShapeLinearGradient(QQuickShapeGradient):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_start.SET
+  def _setM_start(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickShapeLinearGradient::m_start'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_start', value, QPointF)
+    #  writes the data member QPointF QQuickShapeLinearGradient::m_start
+    self.uglySide.call(
+        'ritual_set_25QQuickShapeLinearGradient7m_start',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_end.SET
+  def _setM_end(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickShapeLinearGradient::m_end'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_end', value, QPointF)
+    #  writes the data member QPointF QQuickShapeLinearGradient::m_end
+    self.uglySide.call(
+        'ritual_set_25QQuickShapeLinearGradient5m_end',
+        self._valueOf(value, 'QPointF'),
+    )
 
   @overload(float)
   def setX1(self, v: float) -> None:

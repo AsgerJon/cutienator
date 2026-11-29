@@ -51,6 +51,8 @@
     ],
     "ritual_ZN18QCryptographicHash17supportsAlgorithmENS_9AlgorithmE": [
       "bool", "int"
-    ]
+    ],
+    "ritual_get_18QCryptographicHash1d": ["address", "address"],
+    "ritual_set_18QCryptographicHash1d": ["nothing", "address", "address"]
   }
 }

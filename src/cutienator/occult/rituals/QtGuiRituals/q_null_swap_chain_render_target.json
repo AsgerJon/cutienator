@@ -35,6 +35,10 @@
     ],
     "ritual_own_ZNK26QNullSwapChainRenderTarget11sampleCountEv": [
       "int", "address"
+    ],
+    "ritual_get_26QNullSwapChainRenderTarget1d": ["address", "address"],
+    "ritual_set_26QNullSwapChainRenderTarget1d": [
+      "nothing", "address", "address"
     ]
   }
 }

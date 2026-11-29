@@ -53,7 +53,7 @@ class ControlFlowWith(QV4.Compiler.ControlFlowUnwind):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 leans on 'QV4.
+  2 of the 4 functions Qt declares: 2 leans on 'QV4.
 
   What to expect
   --------------
@@ -125,16 +125,26 @@ class ControlFlowWith(QV4.Compiler.ControlFlowUnwind):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QV4::Compiler::ControlFlowWith::ControlFlowWith(Codegen *cg)':
-    leans on
-    'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Instr::
-    Type, QV4::Moth::Instr const&, int)', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    - Qt's 'QV4::Compiler::ControlFlowWith::ControlFlowWith(Codegen *cg)':
+      leans on
+      'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Instr::
+      Type, QV4::Moth::Instr const&, int)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QV4::Compiler::ControlFlowWith::ControlFlowWith(const
+      QV4::Compiler::ControlFlowWith &other)': leans on
+      'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Instr::
+      Type, QV4::Moth::Instr const&, int)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QV4.Compiler.ControlFlowWith.__init__' has no cute function yet. "
         "Qt's 'QV4::Compiler::ControlFlowWith::ControlFlowWith(Codegen "
         "*cg)': leans on "
+        "'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Inst"
+        "r::Type, QV4::Moth::Instr const&, int)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'QV4::Compiler::ControlFlowWith::ControlFlowWith(const "
+        "QV4::Compiler::ControlFlowWith &other)': leans on "
         "'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Inst"
         "r::Type, QV4::Moth::Instr const&, int)', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "

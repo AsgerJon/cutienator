@@ -323,3 +323,17 @@ float *ritual_ZN9QVector2DixEi(
 }
 
 #endif  // !defined(QT_NO_VECTOR2D)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_VECTOR2D)
+
+//  QVector2D::QVector2D(const QVector2D &other)
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_ZN9QVector2DC1ERKS_(const QVector2D *other) {
+  return new QVector2D(*other);
+}
+
+#endif  // !defined(QT_NO_VECTOR2D)

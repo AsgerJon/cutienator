@@ -22,3 +22,21 @@ QUrl *ritual_ZNK18QMultimediaPrivate21TrivialSourceResolver7resolveE4QUrl(
     const QUrl *a0) {
   return new QUrl(self->resolve(*a0));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMultimediaPrivate::TrivialSourceResolver::TrivialSourceResolver()
+extern "C" Q_DECL_EXPORT
+QMultimediaPrivate::TrivialSourceResolver *ritual_ZN18QMultimediaPrivate21TrivialSourceResolverC1Ev() {
+  return new QMultimediaPrivate::TrivialSourceResolver();
+}
+
+//  QMultimediaPrivate::TrivialSourceResolver::TrivialSourceResolver(const
+//      QMultimediaPrivate::TrivialSourceResolver &other)
+extern "C" Q_DECL_EXPORT
+QMultimediaPrivate::TrivialSourceResolver *ritual_ZN18QMultimediaPrivate21TrivialSourceResolverC1ERKS0_(
+    const QMultimediaPrivate::TrivialSourceResolver *other) {
+  return new QMultimediaPrivate::TrivialSourceResolver(*other);
+}

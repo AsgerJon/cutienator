@@ -152,3 +152,47 @@ const Qt3DExtras::QSpriteSheetItemPrivate *ritual_ZNK10Qt3DExtras16QSpriteSheetI
     const Qt3DExtras::QSpriteSheetItem *self) {
   return self->d_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<Qt3DExtras::QSpriteSheetItem *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DExtras::QSpriteSheetItem *> *ritual_list_make_Qt3DExtras__QSpriteSheetItem_ptr() {
+  return new QList<Qt3DExtras::QSpriteSheetItem *>();
+}
+
+//  void QList<Qt3DExtras::QSpriteSheetItem *>::append(const
+//      Qt3DExtras::QSpriteSheetItem * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DExtras__QSpriteSheetItem_ptr(
+    QList<Qt3DExtras::QSpriteSheetItem *> *self,
+    Qt3DExtras::QSpriteSheetItem *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DExtras::QSpriteSheetItem *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DExtras__QSpriteSheetItem_ptr(
+    const QList<Qt3DExtras::QSpriteSheetItem *> *self) {
+  return self->size();
+}
+
+//  const Qt3DExtras::QSpriteSheetItem * &QList<Qt3DExtras::QSpriteSheetItem
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::QSpriteSheetItem *ritual_list_at_Qt3DExtras__QSpriteSheetItem_ptr(
+    const QList<Qt3DExtras::QSpriteSheetItem *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DExtras::QSpriteSheetItem *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DExtras__QSpriteSheetItem_ptr(
+    QList<Qt3DExtras::QSpriteSheetItem *> *self) {
+  delete self;
+}

@@ -16,11 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..occult import Rituals
+from ..QtGui import QGradient
 
 
 class QSGGradientCacheKey(CuteMixin, metaclass=MetaCute):
@@ -36,8 +37,10 @@ class QSGGradientCacheKey(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGGradientCacheKey that has a ritual and that
-  Python can call so far, 1 name in all: '__eq__'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: '__eq__'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGGradientCacheKey that Python can read are attributes, 1 in all:
+  'spread'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +64,6 @@ class QSGGradientCacheKey(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSGGradientCacheKey back gives a copy the ritual made
     for Python, in a new cute QSGGradientCacheKey.
-  - Each name of Qt's QSGGradientCacheKey that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -88,6 +88,12 @@ class QSGGradientCacheKey(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGGradientCacheKey, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  spread = Field()
 
   #  Virtual Variables
 
@@ -95,9 +101,32 @@ class QSGGradientCacheKey(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @spread.GET
+  def _getSpread(self) -> QGradient.Spread:
+    """
+    Reads Qt's data member 'QGradient::Spread QSGGradientCacheKey::spread'.
+    """
+    #  reads the data member QGradient::Spread QSGGradientCacheKey::spread
+    return QGradient.Spread(self.uglySide.call(
+        'ritual_get_19QSGGradientCacheKey6spread',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @spread.SET
+  def _setSpread(self, value: QGradient.Spread) -> None:
+    """
+    Writes Qt's data member 'QGradient::Spread QSGGradientCacheKey::spread'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGradient.Spread):
+      raise TypeException('spread', value, QGradient.Spread)
+    #  writes the data member QGradient::Spread QSGGradientCacheKey::spread
+    self.uglySide.call(
+        'ritual_set_19QSGGradientCacheKey6spread', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +135,18 @@ class QSGGradientCacheKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSGGradientCacheKey:
+    """
+    Gives a new QSGGradientCacheKey made by Qt's copy constructor: a C++
+    QSGGradientCacheKey of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSGGradientCacheKey(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGGradientCacheKey:
+    """As '__copy__': C++ copies a QSGGradientCacheKey whole."""
+    return QSGGradientCacheKey(self)
 
   @overload(THIS)
   def __eq__(self, other: QSGGradientCacheKey) -> bool:
@@ -142,18 +183,28 @@ class QSGGradientCacheKey(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QSGGradientCacheKey) -> None:
     """
-    Qt's 'QSGGradientCacheKey::QSGGradientCacheKey(const QGradientStops
-    &stops, QGradient::Spread spread)': names 'QGradientStops', which has no
-    cute class yet.
+    Notes what was given, for Qt's
+    'QSGGradientCacheKey::QSGGradientCacheKey(const QSGGradientCacheKey
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsggradientcachekey.html#QSGGradientCacheKey
+
+    Parameters
+    ----------
+
+    other : QSGGradientCacheKey
+      Passed on as a value: Qt reads the C++ QSGGradientCacheKey, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QSGGradientCacheKey.__init__' has no cute function yet. Qt's "
-        "'QSGGradientCacheKey::QSGGradientCacheKey(const QGradientStops "
-        "&stops, QGradient::Spread spread)': names 'QGradientStops', which "
-        "has no cute class yet.")
+    #  QSGGradientCacheKey::QSGGradientCacheKey(const QSGGradientCacheKey
+    #      &other)
+    self._noteCreation(QSGGradientCacheKey, lambda: Rituals.call(
+        'ritual_ZN19QSGGradientCacheKeyC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

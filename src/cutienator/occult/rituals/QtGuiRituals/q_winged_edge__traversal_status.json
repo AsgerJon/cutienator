@@ -12,6 +12,20 @@
       "nothing", "address"
     ],
     "ritual_ZN11QWingedEdge15TraversalStatus4flipEv": ["nothing", "address"],
-    "ritual_ZN11QWingedEdge15TraversalStatusD1Ev": ["nothing", "address"]
+    "ritual_ZN11QWingedEdge15TraversalStatusD1Ev": ["nothing", "address"],
+    "ritual_ZN11QWingedEdge15TraversalStatusC1Ev": ["address"],
+    "ritual_ZN11QWingedEdge15TraversalStatusC1ERKS0_": ["address", "address"],
+    "ritual_get_11QWingedEdge15TraversalStatus4edge": ["int", "address"],
+    "ritual_set_11QWingedEdge15TraversalStatus4edge": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QWingedEdge15TraversalStatus9traversal": ["int", "address"],
+    "ritual_set_11QWingedEdge15TraversalStatus9traversal": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QWingedEdge15TraversalStatus9direction": ["int", "address"],
+    "ritual_set_11QWingedEdge15TraversalStatus9direction": [
+      "nothing", "address", "int"
+    ]
   }
 }

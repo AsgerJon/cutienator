@@ -16,6 +16,20 @@
     ],
     "ritual_own_ZN13DocumentModel7Foreach6acceptEPNS_11NodeVisitorE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel7Foreach5array": ["text", "address"],
+    "ritual_set_13DocumentModel7Foreach5array": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel7Foreach4item": ["text", "address"],
+    "ritual_set_13DocumentModel7Foreach4item": ["nothing", "address", "text"],
+    "ritual_get_13DocumentModel7Foreach5index": ["text", "address"],
+    "ritual_set_13DocumentModel7Foreach5index": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel7Foreach5block": ["address", "address"],
+    "ritual_set_13DocumentModel7Foreach5block": [
+      "nothing", "address", "address"
     ]
   }
 }

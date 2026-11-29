@@ -82,3 +82,32 @@ void ritual_ZN18qdesigner_internal24PropertySheetPixmapValueD1Ev(
     qdesigner_internal::PropertySheetPixmapValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::PropertySheetPixmapValue::PropertySheetPixmapValue(co
+//      nst qdesigner_internal::PropertySheetPixmapValue &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PropertySheetPixmapValue *ritual_ZN18qdesigner_internal24PropertySheetPixmapValueC1ERKS0_(
+    const qdesigner_internal::PropertySheetPixmapValue *other) {
+  return new qdesigner_internal::PropertySheetPixmapValue(*other);
+}
+
+//  reads the data member QString
+//      qdesigner_internal::PropertySheetPixmapValue::m_path
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal24PropertySheetPixmapValue6m_path(
+    qdesigner_internal::PropertySheetPixmapValue *self) {
+  return new QString(self->m_path);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::PropertySheetPixmapValue::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24PropertySheetPixmapValue6m_path(
+    qdesigner_internal::PropertySheetPixmapValue *self,
+    const QString *value) {
+  self->m_path = *value;
+}

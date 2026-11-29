@@ -18,6 +18,9 @@
     "ritual_ZNK15QDBusMetaObject16propertyMetaTypeEi": [
       "int", "address", "int"
     ],
-    "ritual_ZN15QDBusMetaObjectC1Ev": ["address"]
+    "ritual_ZN15QDBusMetaObjectC1Ev": ["address"],
+    "ritual_ZN15QDBusMetaObjectC1ERKS_": ["address", "address"],
+    "ritual_get_15QDBusMetaObject6cached": ["bool", "address"],
+    "ritual_set_15QDBusMetaObject6cached": ["nothing", "address", "bool"]
   }
 }

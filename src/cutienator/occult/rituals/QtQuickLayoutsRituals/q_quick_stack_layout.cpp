@@ -343,3 +343,24 @@ void ritual_own_ZN17QQuickStackLayout23itemSiblingOrderChangedEP10QQuickItem(
     QQuickItem *item) {
   self->QQuickStackLayout::itemSiblingOrderChanged(item);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQuickItem *> QQuickStackLayout::m_items
+extern "C" Q_DECL_EXPORT
+QList<QQuickItem *> *ritual_get_17QQuickStackLayout7m_items(
+    QQuickStackLayout *self) {
+  return &self->m_items;
+}
+
+//  writes the data member QList<QQuickItem *> QQuickStackLayout::m_items
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickStackLayout7m_items(
+    QQuickStackLayout *self,
+    const QList<QQuickItem *> *value) {
+  self->m_items = *value;
+}

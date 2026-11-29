@@ -67,6 +67,18 @@
     "ritual_ZN3QV411SparseArray6insertEj": [
       "address", "address", "unsigned int"
     ],
-    "ritual_drop_QV4_SparseArray__QList_int": ["nothing", "address"]
+    "ritual_drop_QV4_SparseArray__QList_int": ["nothing", "address"],
+    "ritual_get_3QV411SparseArray8freeList": ["address", "address"],
+    "ritual_set_3QV411SparseArray8freeList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV411SparseArray10numEntries": ["int", "address"],
+    "ritual_set_3QV411SparseArray10numEntries": ["nothing", "address", "int"],
+    "ritual_get_3QV411SparseArray6header": ["address", "address"],
+    "ritual_set_3QV411SparseArray6header": ["nothing", "address", "address"],
+    "ritual_get_3QV411SparseArray12mostLeftNode": ["address", "address"],
+    "ritual_set_3QV411SparseArray12mostLeftNode": [
+      "nothing", "address", "address"
+    ]
   }
 }

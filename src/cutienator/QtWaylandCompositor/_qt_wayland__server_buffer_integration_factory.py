@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -42,8 +43,7 @@ class ServerBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtWayland::ServerBufferIntegrationFactory that has a
   ritual and that Python can call so far, 2 names in all: 'keys', 'create'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -174,9 +174,64 @@ class ServerBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ServerBufferIntegrationFactory:
+    """
+    Gives a new QtWayland::ServerBufferIntegrationFactory made by Qt's copy
+    constructor: a C++ QtWayland::ServerBufferIntegrationFactory of its own,
+    which Python owns, holding what this one holds.
+    """
+    return ServerBufferIntegrationFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> ServerBufferIntegrationFactory:
+    """As '__copy__': C++ copies a QtWayland::ServerBufferIntegrationFactory whole."""
+    return ServerBufferIntegrationFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtWayland::ServerBufferIntegrationFactory::
+    ServerBufferIntegrationFactory()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtwayland-serverbufferintegrationfactory.html
+    """
+    #  QtWayland::ServerBufferIntegrationFactory::
+    #      ServerBufferIntegrationFactory()
+    self._noteCreation(ServerBufferIntegrationFactory, lambda: Rituals.call(
+        'ritual_ZN9QtWayland30ServerBufferIntegrationFactoryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ServerBufferIntegrationFactory) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtWayland::ServerBufferIntegrationFactory::
+    ServerBufferIntegrationFactory(const
+    QtWayland::ServerBufferIntegrationFactory &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtwayland-serverbufferintegrationfactory.html
+
+    Parameters
+    ----------
+
+    other : ServerBufferIntegrationFactory
+      Passed on as a value: Qt reads the C++
+      QtWayland::ServerBufferIntegrationFactory, which stays Python's own.
+    """
+    #  QtWayland::ServerBufferIntegrationFactory::
+    #      ServerBufferIntegrationFactory(const
+    #      QtWayland::ServerBufferIntegrationFactory &other)
+    self._noteCreation(ServerBufferIntegrationFactory, lambda: Rituals.call(
+        'ritual_ZN9QtWayland30ServerBufferIntegrationFactoryC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

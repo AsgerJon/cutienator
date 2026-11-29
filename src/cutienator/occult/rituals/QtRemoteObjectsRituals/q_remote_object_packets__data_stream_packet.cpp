@@ -78,3 +78,56 @@ void ritual_ZN20QRemoteObjectPackets16DataStreamPacket5resetEv(
     QRemoteObjectPackets::DataStreamPacket *self) {
   self->reset();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray
+//      QRemoteObjectPackets::DataStreamPacket::array
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_20QRemoteObjectPackets16DataStreamPacket5array(
+    QRemoteObjectPackets::DataStreamPacket *self) {
+  return &self->array;
+}
+
+//  writes the data member QByteArray
+//      QRemoteObjectPackets::DataStreamPacket::array
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRemoteObjectPackets16DataStreamPacket5array(
+    QRemoteObjectPackets::DataStreamPacket *self,
+    const QByteArray *value) {
+  self->array = *value;
+}
+
+//  reads the data member int
+//      QRemoteObjectPackets::DataStreamPacket::baseAddress
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QRemoteObjectPackets16DataStreamPacket11baseAddress(
+    QRemoteObjectPackets::DataStreamPacket *self) {
+  return self->baseAddress;
+}
+
+//  writes the data member int
+//      QRemoteObjectPackets::DataStreamPacket::baseAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRemoteObjectPackets16DataStreamPacket11baseAddress(
+    QRemoteObjectPackets::DataStreamPacket *self,
+    int value) {
+  self->baseAddress = value;
+}
+
+//  reads the data member int QRemoteObjectPackets::DataStreamPacket::size
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QRemoteObjectPackets16DataStreamPacket4size(
+    QRemoteObjectPackets::DataStreamPacket *self) {
+  return self->size;
+}
+
+//  writes the data member int QRemoteObjectPackets::DataStreamPacket::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRemoteObjectPackets16DataStreamPacket4size(
+    QRemoteObjectPackets::DataStreamPacket *self,
+    int value) {
+  self->size = value;
+}

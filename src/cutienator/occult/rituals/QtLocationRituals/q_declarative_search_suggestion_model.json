@@ -73,6 +73,12 @@
     ],
     "ritual_own_ZN33QDeclarativeSearchSuggestionModel9sendQueryEP13QPlaceManagerRK19QPlaceSearchRequest": [
       "address", "address", "address", "address"
+    ],
+    "ritual_get_33QDeclarativeSearchSuggestionModel13m_suggestions": [
+      "address", "address"
+    ],
+    "ritual_set_33QDeclarativeSearchSuggestionModel13m_suggestions": [
+      "nothing", "address", "address"
     ]
   }
 }

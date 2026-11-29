@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QQuickMediaPlayer(QMediaPlayer):
   Every function of Qt's QQuickMediaPlayer that has a ritual and that Python
   can call so far, 6 names in all: 'metaObject', 'tr', 'autoPlay',
   'setAutoPlay', 'onMediaStatusChanged', 'autoPlayChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickMediaPlayer that Python can read are attributes, 2 in all:
+  'm_autoPlay', 'm_wasMediaLoaded'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,12 +146,37 @@ class QQuickMediaPlayer(QMediaPlayer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickMediaPlayer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_autoPlay = Field()
+  m_wasMediaLoaded = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_autoPlay.GET
+  def _getM_autoPlay(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMediaPlayer::m_autoPlay'.
+    """
+    #  reads the data member bool QQuickMediaPlayer::m_autoPlay
+    return self.uglySide.call('ritual_get_17QQuickMediaPlayer10m_autoPlay')
+
+  @m_wasMediaLoaded.GET
+  def _getM_wasMediaLoaded(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMediaPlayer::m_wasMediaLoaded'.
+    """
+    #  reads the data member bool QQuickMediaPlayer::m_wasMediaLoaded
+    return self.uglySide.call(
+        'ritual_get_17QQuickMediaPlayer16m_wasMediaLoaded',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -181,6 +210,30 @@ class QQuickMediaPlayer(QMediaPlayer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_autoPlay.SET
+  def _setM_autoPlay(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMediaPlayer::m_autoPlay'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoPlay', value, bool)
+    #  writes the data member bool QQuickMediaPlayer::m_autoPlay
+    self.uglySide.call('ritual_set_17QQuickMediaPlayer10m_autoPlay', value)
+
+  @m_wasMediaLoaded.SET
+  def _setM_wasMediaLoaded(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMediaPlayer::m_wasMediaLoaded'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_wasMediaLoaded', value, bool)
+    #  writes the data member bool QQuickMediaPlayer::m_wasMediaLoaded
+    self.uglySide.call(
+        'ritual_set_17QQuickMediaPlayer16m_wasMediaLoaded', value,
+    )
 
   @overload(bool)
   def setAutoPlay(self, autoPlay: bool) -> None:

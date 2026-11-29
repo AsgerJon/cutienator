@@ -15,6 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
 from ..occult import Rituals
 from . import QScxmlExecutableContent
 
@@ -40,9 +46,10 @@ class Foreach(QScxmlExecutableContent.Instruction):
   -----------
 
   Every function of Qt's QScxmlExecutableContent::Foreach that has a ritual
-  and that Python can call so far, 2 names in all: 'kind', 'size'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  and that Python can call so far, 2 names in all: 'kind', 'size'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QScxmlExecutableContent::Foreach that Python can read are attributes, 2 in
+  all: 'doIt', 'block'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +121,47 @@ class Foreach(QScxmlExecutableContent.Instruction):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlExecutableContent::Foreach, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  doIt = Field()
+  block = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @doIt.GET
+  def _getDoIt(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlExecutableContent::Foreach::doIt'.
+    """
+    #  reads the data member EvaluatorId
+    #      QScxmlExecutableContent::Foreach::doIt
+    return self.uglySide.call(
+        'ritual_get_23QScxmlExecutableContent7Foreach4doIt',
+    )
+
+  @block.GET
+  def _getBlock(self) -> QScxmlExecutableContent.InstructionSequence:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::InstructionSequence
+    QScxmlExecutableContent::Foreach::block' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QScxmlExecutableContent::Foreach. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member InstructionSequence
+    #      QScxmlExecutableContent::Foreach::block
+    address = self.uglySide.call(
+        'ritual_get_23QScxmlExecutableContent7Foreach5block',
+    )
+    return QScxmlExecutableContent.InstructionSequence._cuteInside(address, self)
 
   def size(self) -> int:
     """
@@ -137,6 +179,41 @@ class Foreach(QScxmlExecutableContent.Instruction):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @doIt.SET
+  def _setDoIt(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlExecutableContent::Foreach::doIt'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('doIt', value, int)
+    #  writes the data member EvaluatorId
+    #      QScxmlExecutableContent::Foreach::doIt
+    self.uglySide.call(
+        'ritual_set_23QScxmlExecutableContent7Foreach4doIt', value,
+    )
+
+  @block.SET
+  def _setBlock(
+      self,
+      value: QScxmlExecutableContent.InstructionSequence,
+  ) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::InstructionSequence
+    QScxmlExecutableContent::Foreach::block'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QScxmlExecutableContent.InstructionSequence):
+      raise TypeException(
+          'block', value, QScxmlExecutableContent.InstructionSequence)
+    #  writes the data member InstructionSequence
+    #      QScxmlExecutableContent::Foreach::block
+    self.uglySide.call(
+        'ritual_set_23QScxmlExecutableContent7Foreach5block',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,9 +222,61 @@ class Foreach(QScxmlExecutableContent.Instruction):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Foreach:
+    """
+    Gives a new QScxmlExecutableContent::Foreach made by Qt's copy
+    constructor: a C++ QScxmlExecutableContent::Foreach of its own, which
+    Python owns, holding what this one holds.
+    """
+    return Foreach(self)
+
+  def __deepcopy__(self, memo: dict) -> Foreach:
+    """As '__copy__': C++ copies a QScxmlExecutableContent::Foreach whole."""
+    return Foreach(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlExecutableContent::Foreach::Foreach()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-foreach.html#Foreach
+    """
+    #  QScxmlExecutableContent::Foreach::Foreach()
+    self._noteCreation(Foreach, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent7ForeachC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Foreach) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlExecutableContent::Foreach::Foreach(const
+    QScxmlExecutableContent::Foreach &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-foreach.html#Foreach
+
+    Parameters
+    ----------
+
+    other : Foreach
+      Passed on as a value: Qt reads the C++
+      QScxmlExecutableContent::Foreach, which stays Python's own.
+    """
+    #  QScxmlExecutableContent::Foreach::Foreach(const
+    #      QScxmlExecutableContent::Foreach &other)
+    self._noteCreation(Foreach, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent7ForeachC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -62,3 +62,58 @@ void ritual_ZN18qdesigner_internal20SignalSlotDialogDataD1Ev(
     qdesigner_internal::SignalSlotDialogData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  qdesigner_internal::SignalSlotDialogData::SignalSlotDialogData()
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::SignalSlotDialogData *ritual_ZN18qdesigner_internal20SignalSlotDialogDataC1Ev() {
+  return new qdesigner_internal::SignalSlotDialogData();
+}
+
+//  qdesigner_internal::SignalSlotDialogData::SignalSlotDialogData(const
+//      qdesigner_internal::SignalSlotDialogData &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::SignalSlotDialogData *ritual_ZN18qdesigner_internal20SignalSlotDialogDataC1ERKS0_(
+    const qdesigner_internal::SignalSlotDialogData *other) {
+  return new qdesigner_internal::SignalSlotDialogData(*other);
+}
+
+//  reads the data member QStringList
+//      qdesigner_internal::SignalSlotDialogData::m_existingMethods
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_18qdesigner_internal20SignalSlotDialogData17m_existingMethods(
+    qdesigner_internal::SignalSlotDialogData *self) {
+  return &self->m_existingMethods;
+}
+
+//  writes the data member QStringList
+//      qdesigner_internal::SignalSlotDialogData::m_existingMethods
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20SignalSlotDialogData17m_existingMethods(
+    qdesigner_internal::SignalSlotDialogData *self,
+    const QList<QString> *value) {
+  self->m_existingMethods = *value;
+}
+
+//  reads the data member QStringList
+//      qdesigner_internal::SignalSlotDialogData::m_fakeMethods
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_18qdesigner_internal20SignalSlotDialogData13m_fakeMethods(
+    qdesigner_internal::SignalSlotDialogData *self) {
+  return &self->m_fakeMethods;
+}
+
+//  writes the data member QStringList
+//      qdesigner_internal::SignalSlotDialogData::m_fakeMethods
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20SignalSlotDialogData13m_fakeMethods(
+    qdesigner_internal::SignalSlotDialogData *self,
+    const QList<QString> *value) {
+  self->m_fakeMethods = *value;
+}

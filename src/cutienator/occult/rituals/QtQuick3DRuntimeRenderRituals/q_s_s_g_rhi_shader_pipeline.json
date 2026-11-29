@@ -158,6 +158,101 @@
     ],
     "ritual_drop_QSSGRhiShaderPipeline__QPair_QSSGRenderTextureCoordOp_QSSGRenderTextureCoordOp": [
       "nothing", "address"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline9m_context": ["address", "address"],
+    "ritual_get_21QSSGRhiShaderPipeline9m_ub0Size": ["int", "address"],
+    "ritual_set_21QSSGRhiShaderPipeline9m_ub0Size": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline19m_ub0NextUBufOffset": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline19m_ub0NextUBufOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline15m_lightsEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline15m_lightsEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline19m_lightsUniformData": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline19m_lightsUniformData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline30m_directionalLightsUniformData": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline30m_directionalLightsUniformData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline23m_shadowMapAtlasTexture": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline23m_shadowMapAtlasTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline27m_shadowMapBlueNoiseTexture": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline27m_shadowMapBlueNoiseTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline19m_lightProbeTexture": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline19m_lightProbeTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20m_lightProbeHorzTile": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20m_lightProbeHorzTile": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20m_lightProbeVertTile": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20m_lightProbeVertTile": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline15m_screenTexture": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline15m_screenTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline14m_depthTexture": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline14m_depthTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline15m_normalTexture": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline15m_normalTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline13m_ssaoTexture": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline13m_ssaoTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline17m_lightmapTexture": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline17m_lightmapTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline21m_motionVectorTexture": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline21m_motionVectorTexture": [
+      "nothing", "address", "address"
     ]
   }
 }

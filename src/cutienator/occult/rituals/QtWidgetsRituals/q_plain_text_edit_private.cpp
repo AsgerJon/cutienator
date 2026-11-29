@@ -1310,3 +1310,275 @@ bool ritual_take_QPlainTextEditPrivate(
 
 #endif  // QT_CONFIG(textedit)
 #endif  // QT_CONFIG(textedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(textedit)
+#if QT_CONFIG(textedit)
+
+//  reads the data member QPoint QPlainTextEditPrivate::autoScrollDragPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_21QPlainTextEditPrivate17autoScrollDragPos(
+    QPlainTextEditPrivate *self) {
+  return &self->autoScrollDragPos;
+}
+
+//  writes the data member QPoint QPlainTextEditPrivate::autoScrollDragPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate17autoScrollDragPos(
+    QPlainTextEditPrivate *self,
+    const QPoint *value) {
+  self->autoScrollDragPos = *value;
+}
+
+//  reads the data member QString QPlainTextEditPrivate::placeholderText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QPlainTextEditPrivate15placeholderText(
+    QPlainTextEditPrivate *self) {
+  return new QString(self->placeholderText);
+}
+
+//  writes the data member QString QPlainTextEditPrivate::placeholderText
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate15placeholderText(
+    QPlainTextEditPrivate *self,
+    const QString *value) {
+  self->placeholderText = *value;
+}
+
+//  reads the data member QPlainTextEditControl *
+//      QPlainTextEditPrivate::control
+extern "C" Q_DECL_EXPORT
+QPlainTextEditControl *ritual_get_21QPlainTextEditPrivate7control(
+    QPlainTextEditPrivate *self) {
+  return self->control;
+}
+
+//  writes the data member QPlainTextEditControl *
+//      QPlainTextEditPrivate::control
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate7control(
+    QPlainTextEditPrivate *self,
+    QPlainTextEditControl *value) {
+  self->control = value;
+}
+
+//  reads the data member qreal QPlainTextEditPrivate::topLineFracture
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QPlainTextEditPrivate15topLineFracture(
+    QPlainTextEditPrivate *self) {
+  return self->topLineFracture;
+}
+
+//  writes the data member qreal QPlainTextEditPrivate::topLineFracture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate15topLineFracture(
+    QPlainTextEditPrivate *self,
+    qreal value) {
+  self->topLineFracture = value;
+}
+
+//  reads the data member qreal QPlainTextEditPrivate::pageUpDownLastCursorY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QPlainTextEditPrivate21pageUpDownLastCursorY(
+    QPlainTextEditPrivate *self) {
+  return self->pageUpDownLastCursorY;
+}
+
+//  writes the data member qreal QPlainTextEditPrivate::pageUpDownLastCursorY
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate21pageUpDownLastCursorY(
+    QPlainTextEditPrivate *self,
+    qreal value) {
+  self->pageUpDownLastCursorY = value;
+}
+
+//  reads the data member QPlainTextEdit::LineWrapMode
+//      QPlainTextEditPrivate::lineWrap
+extern "C" Q_DECL_EXPORT
+QPlainTextEdit::LineWrapMode ritual_get_21QPlainTextEditPrivate8lineWrap(
+    QPlainTextEditPrivate *self) {
+  return self->lineWrap;
+}
+
+//  writes the data member QPlainTextEdit::LineWrapMode
+//      QPlainTextEditPrivate::lineWrap
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate8lineWrap(
+    QPlainTextEditPrivate *self,
+    QPlainTextEdit::LineWrapMode value) {
+  self->lineWrap = value;
+}
+
+//  reads the data member QTextOption::WrapMode
+//      QPlainTextEditPrivate::wordWrap
+extern "C" Q_DECL_EXPORT
+QTextOption::WrapMode ritual_get_21QPlainTextEditPrivate8wordWrap(
+    QPlainTextEditPrivate *self) {
+  return self->wordWrap;
+}
+
+//  writes the data member QTextOption::WrapMode
+//      QPlainTextEditPrivate::wordWrap
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate8wordWrap(
+    QPlainTextEditPrivate *self,
+    QTextOption::WrapMode value) {
+  self->wordWrap = value;
+}
+
+//  reads the data member int QPlainTextEditPrivate::originalOffsetY
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QPlainTextEditPrivate15originalOffsetY(
+    QPlainTextEditPrivate *self) {
+  return self->originalOffsetY;
+}
+
+//  writes the data member int QPlainTextEditPrivate::originalOffsetY
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate15originalOffsetY(
+    QPlainTextEditPrivate *self,
+    int value) {
+  self->originalOffsetY = value;
+}
+
+//  reads the data member int QPlainTextEditPrivate::topLine
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QPlainTextEditPrivate7topLine(QPlainTextEditPrivate *self) {
+  return self->topLine;
+}
+
+//  writes the data member int QPlainTextEditPrivate::topLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate7topLine(
+    QPlainTextEditPrivate *self,
+    int value) {
+  self->topLine = value;
+}
+
+//  reads the data member uint QPlainTextEditPrivate::tabChangesFocus
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QPlainTextEditPrivate15tabChangesFocus(
+    QPlainTextEditPrivate *self) {
+  return self->tabChangesFocus;
+}
+
+//  writes the data member uint QPlainTextEditPrivate::tabChangesFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate15tabChangesFocus(
+    QPlainTextEditPrivate *self,
+    uint value) {
+  self->tabChangesFocus = value;
+}
+
+//  reads the data member uint QPlainTextEditPrivate::showCursorOnInitialShow
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QPlainTextEditPrivate23showCursorOnInitialShow(
+    QPlainTextEditPrivate *self) {
+  return self->showCursorOnInitialShow;
+}
+
+//  writes the data member uint
+//      QPlainTextEditPrivate::showCursorOnInitialShow
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate23showCursorOnInitialShow(
+    QPlainTextEditPrivate *self,
+    uint value) {
+  self->showCursorOnInitialShow = value;
+}
+
+//  reads the data member uint QPlainTextEditPrivate::backgroundVisible
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QPlainTextEditPrivate17backgroundVisible(
+    QPlainTextEditPrivate *self) {
+  return self->backgroundVisible;
+}
+
+//  writes the data member uint QPlainTextEditPrivate::backgroundVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate17backgroundVisible(
+    QPlainTextEditPrivate *self,
+    uint value) {
+  self->backgroundVisible = value;
+}
+
+//  reads the data member uint QPlainTextEditPrivate::centerOnScroll
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QPlainTextEditPrivate14centerOnScroll(
+    QPlainTextEditPrivate *self) {
+  return self->centerOnScroll;
+}
+
+//  writes the data member uint QPlainTextEditPrivate::centerOnScroll
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate14centerOnScroll(
+    QPlainTextEditPrivate *self,
+    uint value) {
+  self->centerOnScroll = value;
+}
+
+//  reads the data member uint QPlainTextEditPrivate::inDrag
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QPlainTextEditPrivate6inDrag(QPlainTextEditPrivate *self) {
+  return self->inDrag;
+}
+
+//  writes the data member uint QPlainTextEditPrivate::inDrag
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate6inDrag(
+    QPlainTextEditPrivate *self,
+    uint value) {
+  self->inDrag = value;
+}
+
+//  reads the data member uint QPlainTextEditPrivate::clickCausedFocus
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QPlainTextEditPrivate16clickCausedFocus(
+    QPlainTextEditPrivate *self) {
+  return self->clickCausedFocus;
+}
+
+//  writes the data member uint QPlainTextEditPrivate::clickCausedFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate16clickCausedFocus(
+    QPlainTextEditPrivate *self,
+    uint value) {
+  self->clickCausedFocus = value;
+}
+
+//  reads the data member uint
+//      QPlainTextEditPrivate::pageUpDownLastCursorYIsValid
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QPlainTextEditPrivate28pageUpDownLastCursorYIsValid(
+    QPlainTextEditPrivate *self) {
+  return self->pageUpDownLastCursorYIsValid;
+}
+
+//  writes the data member uint
+//      QPlainTextEditPrivate::pageUpDownLastCursorYIsValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate28pageUpDownLastCursorYIsValid(
+    QPlainTextEditPrivate *self,
+    uint value) {
+  self->pageUpDownLastCursorYIsValid = value;
+}
+
+//  reads the data member uint QPlainTextEditPrivate::placeholderTextShown
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QPlainTextEditPrivate20placeholderTextShown(
+    QPlainTextEditPrivate *self) {
+  return self->placeholderTextShown;
+}
+
+//  writes the data member uint QPlainTextEditPrivate::placeholderTextShown
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditPrivate20placeholderTextShown(
+    QPlainTextEditPrivate *self,
+    uint value) {
+  self->placeholderTextShown = value;
+}
+
+#endif  // QT_CONFIG(textedit)
+#endif  // QT_CONFIG(textedit)

@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -53,7 +56,9 @@ class RenderCapture(Qt3DRender.Render.FrameGraphNode):
   and that Python can call so far, 6 names in all: 'requestCapture',
   'wasCaptureRequested', 'takeCaptureRequest', 'addRenderCapture',
   'syncFromFrontEnd', 'syncRenderCapturesToFrontend'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::RenderCapture that Python can read are attributes, 1 in
+  all: 'm_requestedCaptures'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -85,12 +90,36 @@ class RenderCapture(Qt3DRender.Render.FrameGraphNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::RenderCapture, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_requestedCaptures = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_requestedCaptures.GET
+  def _getM_requestedCaptures(
+      self,
+  ) -> QList[Qt3DRender.QRenderCaptureRequest]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QRenderCaptureRequest>
+    Qt3DRender::Render::RenderCapture::m_requestedCaptures' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::RenderCapture. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QRenderCaptureRequest>
+    #      Qt3DRender::Render::RenderCapture::m_requestedCaptures
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13RenderCapture19m_requestedCaptures',
+    )
+    return QList[Qt3DRender.QRenderCaptureRequest]._cuteInside(address, self)
 
   def wasCaptureRequested(self) -> bool:
     """
@@ -109,6 +138,28 @@ class RenderCapture(Qt3DRender.Render.FrameGraphNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_requestedCaptures.SET
+  def _setM_requestedCaptures(
+      self,
+      value: QList[Qt3DRender.QRenderCaptureRequest],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QRenderCaptureRequest>
+    Qt3DRender::Render::RenderCapture::m_requestedCaptures'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QRenderCaptureRequest](value)
+    if not isinstance(value, QList[Qt3DRender.QRenderCaptureRequest]):
+      raise TypeException(
+          'm_requestedCaptures', value, QList[Qt3DRender.QRenderCaptureRequest])
+    #  writes the data member QList<QRenderCaptureRequest>
+    #      Qt3DRender::Render::RenderCapture::m_requestedCaptures
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13RenderCapture19m_requestedCaptures',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

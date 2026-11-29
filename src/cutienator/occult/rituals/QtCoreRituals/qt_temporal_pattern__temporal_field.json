@@ -14,6 +14,47 @@
     "ritual_ZN17QtTemporalPatternneERKNS_13TemporalFieldES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN17QtTemporalPattern13TemporalFieldD1Ev": ["nothing", "address"]
+    "ritual_ZN17QtTemporalPattern13TemporalFieldD1Ev": ["nothing", "address"],
+    "ritual_ZN17QtTemporalPattern13TemporalFieldC1Ev": ["address"],
+    "ritual_ZN17QtTemporalPattern13TemporalFieldC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QtTemporalPattern13TemporalField7literal": [
+      "text", "address"
+    ],
+    "ritual_set_17QtTemporalPattern13TemporalField7literal": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QtTemporalPattern13TemporalField5width": [
+      "long long", "address"
+    ],
+    "ritual_set_17QtTemporalPattern13TemporalField5width": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QtTemporalPattern13TemporalField7options": [
+      "int", "address"
+    ],
+    "ritual_set_17QtTemporalPattern13TemporalField7options": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QtTemporalPattern13TemporalField8category": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_17QtTemporalPattern13TemporalField8category": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_list_make_QtTemporalPattern__TemporalField": ["address"],
+    "ritual_list_add_QtTemporalPattern__TemporalField": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QtTemporalPattern__TemporalField": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QtTemporalPattern__TemporalField": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QtTemporalPattern__TemporalField": [
+      "nothing", "address"
+    ]
   }
 }

@@ -9,6 +9,463 @@
   ],
   "sigils": {
     "ritual_ZN24Abstract3DChangeBitFieldC1Ev": ["address"],
-    "ritual_ZN24Abstract3DChangeBitFieldD1Ev": ["nothing", "address"]
+    "ritual_ZN24Abstract3DChangeBitFieldD1Ev": ["nothing", "address"],
+    "ritual_ZN24Abstract3DChangeBitFieldC1ERKS_": ["address", "address"],
+    "ritual_get_24Abstract3DChangeBitField12themeChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField12themeChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField20shadowQualityChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField20shadowQualityChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField20selectionModeChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField20selectionModeChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField23optimizationHintChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField23optimizationHintChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField16axisXTypeChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField16axisXTypeChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField16axisYTypeChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField16axisYTypeChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField16axisZTypeChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField16axisZTypeChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField17axisXTitleChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField17axisXTitleChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField17axisYTitleChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField17axisYTitleChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField17axisZTitleChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField17axisZTitleChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField18axisXLabelsChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField18axisXLabelsChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField18axisYLabelsChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField18axisYLabelsChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField18axisZLabelsChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField18axisZLabelsChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField17axisXRangeChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField17axisXRangeChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField17axisYRangeChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField17axisYRangeChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField17axisZRangeChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField17axisZRangeChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField24axisXSegmentCountChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField24axisXSegmentCountChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField24axisYSegmentCountChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField24axisYSegmentCountChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField24axisZSegmentCountChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField24axisZSegmentCountChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField27axisXSubSegmentCountChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField27axisXSubSegmentCountChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField27axisYSubSegmentCountChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField27axisYSubSegmentCountChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField27axisZSubSegmentCountChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField27axisZSubSegmentCountChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField23axisXLabelFormatChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField23axisXLabelFormatChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField23axisYLabelFormatChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField23axisYLabelFormatChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField23axisZLabelFormatChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField23axisZLabelFormatChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField20axisXReversedChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField20axisXReversedChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField20axisYReversedChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField20axisYReversedChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField20axisZReversedChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField20axisZReversedChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField21axisXFormatterChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField21axisXFormatterChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField21axisYFormatterChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField21axisYFormatterChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField21axisZFormatterChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField21axisZFormatterChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField17projectionChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField17projectionChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField29axisXLabelAutoRotationChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField29axisXLabelAutoRotationChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField29axisYLabelAutoRotationChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField29axisYLabelAutoRotationChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField29axisZLabelAutoRotationChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField29axisZLabelAutoRotationChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField30axisXScaleLabelsByCountChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField30axisXScaleLabelsByCountChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField30axisYScaleLabelsByCountChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField30axisYScaleLabelsByCountChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField30axisZScaleLabelsByCountChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField30axisZScaleLabelsByCountChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField21axisXLabelSizeChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField21axisXLabelSizeChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField21axisYLabelSizeChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField21axisYLabelSizeChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField21axisZLabelSizeChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField21axisZLabelSizeChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField18aspectRatioChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField18aspectRatioChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField28horizontalAspectRatioChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField28horizontalAspectRatioChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField27axisXTitleVisibilityChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField27axisXTitleVisibilityChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField27axisYTitleVisibilityChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField27axisYTitleVisibilityChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField27axisZTitleVisibilityChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField27axisZTitleVisibilityChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField27axisXLabelVisibilityChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField27axisXLabelVisibilityChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField27axisYLabelVisibilityChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField27axisYLabelVisibilityChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField27axisZLabelVisibilityChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField27axisZLabelVisibilityChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField22axisXTitleFixedChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField22axisXTitleFixedChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField22axisYTitleFixedChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField22axisYTitleFixedChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField22axisZTitleFixedChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField22axisZTitleFixedChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField23axisXTitleOffsetChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField23axisXTitleOffsetChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField23axisYTitleOffsetChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField23axisYTitleOffsetChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField23axisZTitleOffsetChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField23axisZTitleOffsetChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField16multiAxisChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField16multiAxisChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField12polarChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField12polarChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField18labelMarginChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField18labelMarginChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField24radialLabelOffsetChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField24radialLabelOffsetChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField13marginChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField13marginChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField13cameraChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField13cameraChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField27themeBackgroundColorChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField27themeBackgroundColorChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField32themeBackgroundVisibilityChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField32themeBackgroundVisibilityChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField17themeAxisXChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField17themeAxisXChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField17themeAxisYChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField17themeAxisYChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField17themeAxisZChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField17themeAxisZChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField16themeGridChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField16themeGridChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField26themeGridVisibilityChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField26themeGridVisibilityChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField32themeLabelBackgroundColorChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField32themeLabelBackgroundColorChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField37themeLabelBackgroundVisibilityChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField37themeLabelBackgroundVisibilityChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField33themeLabelBorderVisibilityChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField33themeLabelBorderVisibilityChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField21themeLabelFontChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField21themeLabelFontChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField26themeLabelTextColorChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField26themeLabelTextColorChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField28themeLabelsVisibilityChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField28themeLabelsVisibilityChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField35themePlotAreaBackgroundColorChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField35themePlotAreaBackgroundColorChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24Abstract3DChangeBitField40themePlotAreaBackgroundVisibilityChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_24Abstract3DChangeBitField40themePlotAreaBackgroundVisibilityChanged": [
+      "nothing", "address", "bool"
+    ]
   }
 }

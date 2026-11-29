@@ -6,6 +6,27 @@
   ],
   "sigils": {
     "ritual_ZN22QDBusConnectionPrivate7WatcherC1Ev": ["address"],
-    "ritual_ZN22QDBusConnectionPrivate7WatcherD1Ev": ["nothing", "address"]
+    "ritual_ZN22QDBusConnectionPrivate7WatcherD1Ev": ["nothing", "address"],
+    "ritual_ZN22QDBusConnectionPrivate7WatcherC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate7Watcher5watch": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate7Watcher5watch": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate7Watcher4read": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate7Watcher4read": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate7Watcher5write": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate7Watcher5write": [
+      "nothing", "address", "address"
+    ]
   }
 }

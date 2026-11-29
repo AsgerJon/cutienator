@@ -6,6 +6,52 @@
   "sigils": {
     "ritual_ZN11QQmlPrivate27RegisterSequentialContainerD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QQmlPrivate27RegisterSequentialContainerC1Ev": ["address"],
+    "ritual_ZN11QQmlPrivate27RegisterSequentialContainerC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate27RegisterSequentialContainer13structVersion": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlPrivate27RegisterSequentialContainer13structVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QQmlPrivate27RegisterSequentialContainer3uri": [
+      "chars", "address"
+    ],
+    "ritual_set_11QQmlPrivate27RegisterSequentialContainer3uri": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_11QQmlPrivate27RegisterSequentialContainer7version": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate27RegisterSequentialContainer7version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate27RegisterSequentialContainer8typeName": [
+      "chars", "address"
+    ],
+    "ritual_set_11QQmlPrivate27RegisterSequentialContainer8typeName": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_11QQmlPrivate27RegisterSequentialContainer6typeId": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate27RegisterSequentialContainer6typeId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate27RegisterSequentialContainer12metaSequence": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate27RegisterSequentialContainer12metaSequence": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate27RegisterSequentialContainer8revision": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate27RegisterSequentialContainer8revision": [
+      "nothing", "address", "address"
     ]
   }
 }

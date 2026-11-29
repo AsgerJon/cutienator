@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +53,9 @@ class LogicalDeviceNodeFunctor(Qt3DCore.QBackendNodeMapper):
 
   Every function of Qt's Qt3DInput::Input::LogicalDeviceNodeFunctor that has
   a ritual and that Python can call so far, 3 names in all: 'create', 'get',
-  'destroy'. It can be made from Python, in 1 way; see '__init__'.
+  'destroy'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's Qt3DInput::Input::LogicalDeviceNodeFunctor that Python can
+  read are attributes, 1 in all: 'm_manager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +105,32 @@ class LogicalDeviceNodeFunctor(Qt3DCore.QBackendNodeMapper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::LogicalDeviceNodeFunctor,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_manager = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DInput.Input.LogicalDeviceManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::LogicalDeviceManager *
+    Qt3DInput::Input::LogicalDeviceNodeFunctor::m_manager'.
+    """
+    #  reads the data member LogicalDeviceManager *
+    #      Qt3DInput::Input::LogicalDeviceNodeFunctor::m_manager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input24LogicalDeviceNodeFunctor9m_manager',
+    )
+    return Qt3DInput.Input.LogicalDeviceManager._cuteAt(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def create(self, id: Qt3DCore.QNodeId) -> Optional[Qt3DCore.QBackendNode]:
@@ -179,6 +204,26 @@ class LogicalDeviceNodeFunctor(Qt3DCore.QBackendNodeMapper):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_manager.SET
+  def _setM_manager(
+      self,
+      value: Qt3DInput.Input.LogicalDeviceManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::LogicalDeviceManager *
+    Qt3DInput::Input::LogicalDeviceNodeFunctor::m_manager'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.LogicalDeviceManager, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DInput.Input.LogicalDeviceManager, NoneType)
+    #  writes the data member LogicalDeviceManager *
+    #      Qt3DInput::Input::LogicalDeviceNodeFunctor::m_manager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input24LogicalDeviceNodeFunctor9m_manager',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +231,18 @@ class LogicalDeviceNodeFunctor(Qt3DCore.QBackendNodeMapper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> LogicalDeviceNodeFunctor:
+    """
+    Gives a new Qt3DInput::Input::LogicalDeviceNodeFunctor made by Qt's copy
+    constructor: a C++ Qt3DInput::Input::LogicalDeviceNodeFunctor of its own,
+    which Python owns, holding what this one holds.
+    """
+    return LogicalDeviceNodeFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> LogicalDeviceNodeFunctor:
+    """As '__copy__': C++ copies a Qt3DInput::Input::LogicalDeviceNodeFunctor whole."""
+    return LogicalDeviceNodeFunctor(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,6 +275,32 @@ class LogicalDeviceNodeFunctor(Qt3DCore.QBackendNodeMapper):
         'ritual_ZN9Qt3DInput5Input24LogicalDeviceNodeFunctorC1EPNS0_20Logic'
         'alDeviceManagerE',
         self._addressOf(manager),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: LogicalDeviceNodeFunctor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::Input::LogicalDeviceNodeFunctor::LogicalDeviceNodeFunctor(
+    const Qt3DInput::Input::LogicalDeviceNodeFunctor &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-input-logicaldevicenodefunctor.html
+
+    Parameters
+    ----------
+
+    other : LogicalDeviceNodeFunctor
+      Passed on as a value: Qt reads the C++
+      Qt3DInput::Input::LogicalDeviceNodeFunctor, which stays Python's own.
+    """
+    #  Qt3DInput::Input::LogicalDeviceNodeFunctor::
+    #      LogicalDeviceNodeFunctor(const
+    #      Qt3DInput::Input::LogicalDeviceNodeFunctor &other)
+    self._noteCreation(LogicalDeviceNodeFunctor, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput5Input24LogicalDeviceNodeFunctorC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -84,6 +84,18 @@
     "ritual_ZN18QJsonValueConstRef6rebindES_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN18QJsonValueConstRefD1Ev": ["nothing", "address"]
+    "ritual_ZN18QJsonValueConstRefD1Ev": ["nothing", "address"],
+    "ritual_get_18QJsonValueConstRef9is_object": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_18QJsonValueConstRef9is_object": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_18QJsonValueConstRef5index": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_18QJsonValueConstRef5index": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

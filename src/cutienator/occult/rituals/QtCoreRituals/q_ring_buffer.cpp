@@ -227,3 +227,47 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK11QRingBuffer11canReadLineEv(const QRingBuffer *self) {
   return self->canReadLine();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QRingChunk> QRingBuffer::buffers
+extern "C" Q_DECL_EXPORT
+QList<QRingChunk> *ritual_get_11QRingBuffer7buffers(QRingBuffer *self) {
+  return &self->buffers;
+}
+
+//  writes the data member QList<QRingChunk> QRingBuffer::buffers
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRingBuffer7buffers(
+    QRingBuffer *self,
+    const QList<QRingChunk> *value) {
+  self->buffers = *value;
+}
+
+//  reads the data member qint64 QRingBuffer::bufferSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_11QRingBuffer10bufferSize(QRingBuffer *self) {
+  return self->bufferSize;
+}
+
+//  writes the data member qint64 QRingBuffer::bufferSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRingBuffer10bufferSize(QRingBuffer *self, qint64 value) {
+  self->bufferSize = value;
+}
+
+//  reads the data member int QRingBuffer::basicBlockSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QRingBuffer14basicBlockSize(QRingBuffer *self) {
+  return self->basicBlockSize;
+}
+
+//  writes the data member int QRingBuffer::basicBlockSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRingBuffer14basicBlockSize(QRingBuffer *self, int value) {
+  self->basicBlockSize = value;
+}

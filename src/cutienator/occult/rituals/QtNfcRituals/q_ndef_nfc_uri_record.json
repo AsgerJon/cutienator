@@ -10,6 +10,7 @@
     "ritual_ZN17QNdefNfcUriRecord6setUriERK4QUrl": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN17QNdefNfcUriRecordD1Ev": ["nothing", "address"]
+    "ritual_ZN17QNdefNfcUriRecordD1Ev": ["nothing", "address"],
+    "ritual_ZN17QNdefNfcUriRecordC1ERKS_": ["address", "address"]
   }
 }

@@ -178,3 +178,126 @@ bool ritual_ZN6QQmlJS3AST20UiPropertyAttributes23compareLocationsByBeginILb0EEEb
   return QQmlJS::AST::UiPropertyAttributes::compareLocationsByBegin<false>(
       *lhs, *rhs);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiPropertyAttributes::m_defaultToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST20UiPropertyAttributes14m_defaultToken(
+    QQmlJS::AST::UiPropertyAttributes *self) {
+  return &self->m_defaultToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiPropertyAttributes::m_defaultToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST20UiPropertyAttributes14m_defaultToken(
+    QQmlJS::AST::UiPropertyAttributes *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_defaultToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiPropertyAttributes::m_readonlyToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST20UiPropertyAttributes15m_readonlyToken(
+    QQmlJS::AST::UiPropertyAttributes *self) {
+  return &self->m_readonlyToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiPropertyAttributes::m_readonlyToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST20UiPropertyAttributes15m_readonlyToken(
+    QQmlJS::AST::UiPropertyAttributes *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_readonlyToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiPropertyAttributes::m_requiredToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST20UiPropertyAttributes15m_requiredToken(
+    QQmlJS::AST::UiPropertyAttributes *self) {
+  return &self->m_requiredToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiPropertyAttributes::m_requiredToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST20UiPropertyAttributes15m_requiredToken(
+    QQmlJS::AST::UiPropertyAttributes *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_requiredToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiPropertyAttributes::m_finalToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST20UiPropertyAttributes12m_finalToken(
+    QQmlJS::AST::UiPropertyAttributes *self) {
+  return &self->m_finalToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiPropertyAttributes::m_finalToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST20UiPropertyAttributes12m_finalToken(
+    QQmlJS::AST::UiPropertyAttributes *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_finalToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiPropertyAttributes::m_virtualToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST20UiPropertyAttributes14m_virtualToken(
+    QQmlJS::AST::UiPropertyAttributes *self) {
+  return &self->m_virtualToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiPropertyAttributes::m_virtualToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST20UiPropertyAttributes14m_virtualToken(
+    QQmlJS::AST::UiPropertyAttributes *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_virtualToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiPropertyAttributes::m_overrideToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST20UiPropertyAttributes15m_overrideToken(
+    QQmlJS::AST::UiPropertyAttributes *self) {
+  return &self->m_overrideToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiPropertyAttributes::m_overrideToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST20UiPropertyAttributes15m_overrideToken(
+    QQmlJS::AST::UiPropertyAttributes *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_overrideToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiPropertyAttributes::m_propertyToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST20UiPropertyAttributes15m_propertyToken(
+    QQmlJS::AST::UiPropertyAttributes *self) {
+  return &self->m_propertyToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiPropertyAttributes::m_propertyToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST20UiPropertyAttributes15m_propertyToken(
+    QQmlJS::AST::UiPropertyAttributes *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_propertyToken = *value;
+}

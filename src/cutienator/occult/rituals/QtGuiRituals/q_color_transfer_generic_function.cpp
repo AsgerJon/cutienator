@@ -96,3 +96,49 @@ void ritual_ZN29QColorTransferGenericFunctionD1Ev(
     QColorTransferGenericFunction *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QColorTransferGenericFunction::QColorTransferGenericFunction(const
+//      QColorTransferGenericFunction &other)
+extern "C" Q_DECL_EXPORT
+QColorTransferGenericFunction *ritual_ZN29QColorTransferGenericFunctionC1ERKS_(
+    const QColorTransferGenericFunction *other) {
+  return new QColorTransferGenericFunction(*other);
+}
+
+//  reads the data member ConverterPtr
+//      QColorTransferGenericFunction::m_toLinear
+extern "C" Q_DECL_EXPORT
+void *ritual_get_29QColorTransferGenericFunction10m_toLinear(
+    QColorTransferGenericFunction *self) {
+  return reinterpret_cast<void *>(self->m_toLinear);
+}
+
+//  writes the data member ConverterPtr
+//      QColorTransferGenericFunction::m_toLinear
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QColorTransferGenericFunction10m_toLinear(
+    QColorTransferGenericFunction *self,
+    void *value) {
+  self->m_toLinear = reinterpret_cast<QColorTransferGenericFunction::ConverterPtr>(value);
+}
+
+//  reads the data member ConverterPtr
+//      QColorTransferGenericFunction::m_fromLinear
+extern "C" Q_DECL_EXPORT
+void *ritual_get_29QColorTransferGenericFunction12m_fromLinear(
+    QColorTransferGenericFunction *self) {
+  return reinterpret_cast<void *>(self->m_fromLinear);
+}
+
+//  writes the data member ConverterPtr
+//      QColorTransferGenericFunction::m_fromLinear
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QColorTransferGenericFunction12m_fromLinear(
+    QColorTransferGenericFunction *self,
+    void *value) {
+  self->m_fromLinear = reinterpret_cast<QColorTransferGenericFunction::ConverterPtr>(value);
+}

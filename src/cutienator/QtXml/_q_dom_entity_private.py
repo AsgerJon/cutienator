@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QDomNode, QDomNodePrivate
@@ -48,7 +50,9 @@ class QDomEntityPrivate(QDomNodePrivate):
   Every function of Qt's QDomEntityPrivate that has a ritual and that Python
   can call so far, 3 names in all: 'cloneNode', 'nodeType', 'save'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QDomEntityPrivate that Python can
+  read are attributes, 3 in all: 'm_sys', 'm_pub', 'm_notationName'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,7 +63,7 @@ class QDomEntityPrivate(QDomNodePrivate):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 2 leans on 'QDomNodePrivate.
+  3 of the 7 functions Qt declares: 3 leans on 'QDomNodePrivate.
 
   What to expect
   --------------
@@ -105,12 +109,46 @@ class QDomEntityPrivate(QDomNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDomEntityPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sys = Field()
+  m_pub = Field()
+  m_notationName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sys.GET
+  def _getM_sys(self) -> str:
+    """
+    Reads Qt's data member 'QString QDomEntityPrivate::m_sys'.
+    """
+    #  reads the data member QString QDomEntityPrivate::m_sys
+    return self.uglySide.call('ritual_get_17QDomEntityPrivate5m_sys')
+
+  @m_pub.GET
+  def _getM_pub(self) -> str:
+    """
+    Reads Qt's data member 'QString QDomEntityPrivate::m_pub'.
+    """
+    #  reads the data member QString QDomEntityPrivate::m_pub
+    return self.uglySide.call('ritual_get_17QDomEntityPrivate5m_pub')
+
+  @m_notationName.GET
+  def _getM_notationName(self) -> str:
+    """
+    Reads Qt's data member 'QString QDomEntityPrivate::m_notationName'.
+    """
+    #  reads the data member QString QDomEntityPrivate::m_notationName
+    return self.uglySide.call(
+        'ritual_get_17QDomEntityPrivate14m_notationName',
+    )
 
   def nodeType(self) -> QDomNode.NodeType:
     """
@@ -135,6 +173,41 @@ class QDomEntityPrivate(QDomNodePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sys.SET
+  def _setM_sys(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDomEntityPrivate::m_sys'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_sys', value, str)
+    #  writes the data member QString QDomEntityPrivate::m_sys
+    self.uglySide.call('ritual_set_17QDomEntityPrivate5m_sys', value)
+
+  @m_pub.SET
+  def _setM_pub(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDomEntityPrivate::m_pub'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_pub', value, str)
+    #  writes the data member QString QDomEntityPrivate::m_pub
+    self.uglySide.call('ritual_set_17QDomEntityPrivate5m_pub', value)
+
+  @m_notationName.SET
+  def _setM_notationName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDomEntityPrivate::m_notationName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_notationName', value, str)
+    #  writes the data member QString QDomEntityPrivate::m_notationName
+    self.uglySide.call(
+        'ritual_set_17QDomEntityPrivate14m_notationName', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,6 +234,10 @@ class QDomEntityPrivate(QDomNodePrivate):
       deep)': leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*,
       bool)', which Qt's source does not mark for use from outside Qt and has
       no code for that could be taken.
+    - Qt's 'QDomEntityPrivate::QDomEntityPrivate(const QDomEntityPrivate
+      &other)': leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*,
+      bool)', which Qt's source does not mark for use from outside Qt and has
+      no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDomEntityPrivate.__init__' has no cute function yet. Qt's "
@@ -172,6 +249,11 @@ class QDomEntityPrivate(QDomNodePrivate):
         "outside Qt and has no code for that could be taken. Qt's "
         "'QDomEntityPrivate::QDomEntityPrivate(QDomEntityPrivate *n, bool "
         "deep)': leans on "
+        "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
+        "'QDomEntityPrivate::QDomEntityPrivate(const QDomEntityPrivate "
+        "&other)': leans on "
         "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")

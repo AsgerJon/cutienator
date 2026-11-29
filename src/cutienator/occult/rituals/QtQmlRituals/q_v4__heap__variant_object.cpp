@@ -67,3 +67,41 @@ void ritual_ZN3QV44Heap13VariantObject26removeVmePropertyReferenceEv(
     QV4::Heap::VariantObject *self) {
   self->removeVmePropertyReference();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      QV4::Heap::VariantObject::vmePropertyReferenceCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Heap13VariantObject25vmePropertyReferenceCount(
+    QV4::Heap::VariantObject *self) {
+  return self->vmePropertyReferenceCount;
+}
+
+//  writes the data member int
+//      QV4::Heap::VariantObject::vmePropertyReferenceCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13VariantObject25vmePropertyReferenceCount(
+    QV4::Heap::VariantObject *self,
+    int value) {
+  self->vmePropertyReferenceCount = value;
+}
+
+//  reads the data member ExecutionEngine::ScarceResourceData *
+//      QV4::Heap::VariantObject::scarceData
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine::ScarceResourceData *ritual_get_3QV44Heap13VariantObject10scarceData(
+    QV4::Heap::VariantObject *self) {
+  return self->scarceData;
+}
+
+//  writes the data member ExecutionEngine::ScarceResourceData *
+//      QV4::Heap::VariantObject::scarceData
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13VariantObject10scarceData(
+    QV4::Heap::VariantObject *self,
+    QV4::ExecutionEngine::ScarceResourceData *value) {
+  self->scarceData = value;
+}

@@ -69,3 +69,102 @@ void ritual_ZN21QQuickTextEditPrivate4NodeD1Ev(
     QQuickTextEditPrivate::Node *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQuickTextEditPrivate::Node::Node(const QQuickTextEditPrivate::Node
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickTextEditPrivate::Node *ritual_ZN21QQuickTextEditPrivate4NodeC1ERKS0_(
+    const QQuickTextEditPrivate::Node *other) {
+  return new QQuickTextEditPrivate::Node(*other);
+}
+
+//  reads the data member QSGInternalTextNode *
+//      QQuickTextEditPrivate::Node::m_node
+extern "C" Q_DECL_EXPORT
+QSGInternalTextNode *ritual_get_21QQuickTextEditPrivate4Node6m_node(
+    QQuickTextEditPrivate::Node *self) {
+  return self->m_node;
+}
+
+//  writes the data member QSGInternalTextNode *
+//      QQuickTextEditPrivate::Node::m_node
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate4Node6m_node(
+    QQuickTextEditPrivate::Node *self,
+    QSGInternalTextNode *value) {
+  self->m_node = value;
+}
+
+//  reads the data member int QQuickTextEditPrivate::Node::m_startPos
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickTextEditPrivate4Node10m_startPos(
+    QQuickTextEditPrivate::Node *self) {
+  return self->m_startPos;
+}
+
+//  writes the data member int QQuickTextEditPrivate::Node::m_startPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate4Node10m_startPos(
+    QQuickTextEditPrivate::Node *self,
+    int value) {
+  self->m_startPos = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::Node::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate4Node7m_dirty(
+    QQuickTextEditPrivate::Node *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::Node::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate4Node7m_dirty(
+    QQuickTextEditPrivate::Node *self,
+    bool value) {
+  self->m_dirty = value;
+}
+
+//  QList<QQuickTextEditPrivate::Node>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickTextEditPrivate::Node> *ritual_list_make_QQuickTextEditPrivate__Node() {
+  return new QList<QQuickTextEditPrivate::Node>();
+}
+
+//  void QList<QQuickTextEditPrivate::Node>::append(const
+//      QQuickTextEditPrivate::Node &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickTextEditPrivate__Node(
+    QList<QQuickTextEditPrivate::Node> *self,
+    const QQuickTextEditPrivate::Node *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickTextEditPrivate::Node>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickTextEditPrivate__Node(
+    const QList<QQuickTextEditPrivate::Node> *self) {
+  return self->size();
+}
+
+//  const QQuickTextEditPrivate::Node
+//      &QList<QQuickTextEditPrivate::Node>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickTextEditPrivate::Node *ritual_list_at_QQuickTextEditPrivate__Node(
+    const QList<QQuickTextEditPrivate::Node> *self,
+    long long index) {
+  return new QQuickTextEditPrivate::Node(self->at(index));
+}
+
+//  QList<QQuickTextEditPrivate::Node>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickTextEditPrivate__Node(
+    QList<QQuickTextEditPrivate::Node> *self) {
+  delete self;
+}

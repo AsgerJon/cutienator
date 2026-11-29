@@ -8,6 +8,16 @@
     "ritual_ZN10QVkSamplerD1Ev": ["nothing", "address"],
     "ritual_ZN10QVkSampler7destroyEv": ["nothing", "address"],
     "ritual_take_QVkSampler": ["bool", "address", "chars", "address"],
-    "ritual_own_ZN10QVkSampler7destroyEv": ["nothing", "address"]
+    "ritual_own_ZN10QVkSampler7destroyEv": ["nothing", "address"],
+    "ritual_get_10QVkSampler7sampler": ["address", "address"],
+    "ritual_set_10QVkSampler7sampler": ["nothing", "address", "address"],
+    "ritual_get_10QVkSampler19lastActiveFrameSlot": ["int", "address"],
+    "ritual_set_10QVkSampler19lastActiveFrameSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10QVkSampler10generation": ["unsigned int", "address"],
+    "ritual_set_10QVkSampler10generation": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

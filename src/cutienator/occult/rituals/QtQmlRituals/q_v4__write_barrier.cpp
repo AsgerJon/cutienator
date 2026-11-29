@@ -56,3 +56,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV412WriteBarrierD1Ev(QV4::WriteBarrier *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::WriteBarrier::WriteBarrier()
+extern "C" Q_DECL_EXPORT
+QV4::WriteBarrier *ritual_ZN3QV412WriteBarrierC1Ev() {
+  return new QV4::WriteBarrier();
+}
+
+//  QV4::WriteBarrier::WriteBarrier(const QV4::WriteBarrier &other)
+extern "C" Q_DECL_EXPORT
+QV4::WriteBarrier *ritual_ZN3QV412WriteBarrierC1ERKS0_(
+    const QV4::WriteBarrier *other) {
+  return new QV4::WriteBarrier(*other);
+}

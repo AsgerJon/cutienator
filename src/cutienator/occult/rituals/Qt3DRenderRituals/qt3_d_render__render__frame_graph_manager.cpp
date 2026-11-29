@@ -59,3 +59,15 @@ void ritual_ZN10Qt3DRender6Render17FrameGraphManager11releaseNodeEN8Qt3DCore7QNo
     const Qt3DCore::QNodeId *id) {
   self->releaseNode(*id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::FrameGraphManager::FrameGraphManager(const
+//      Qt3DRender::Render::FrameGraphManager &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::FrameGraphManager *ritual_ZN10Qt3DRender6Render17FrameGraphManagerC1ERKS1_(
+    const Qt3DRender::Render::FrameGraphManager *other) {
+  return new Qt3DRender::Render::FrameGraphManager(*other);
+}

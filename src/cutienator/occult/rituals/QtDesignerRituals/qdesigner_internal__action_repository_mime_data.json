@@ -34,6 +34,15 @@
     ],
     "ritual_ZNK18qdesigner_internal24ActionRepositoryMimeData6acceptEP14QDragMoveEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal24ActionRepositoryMimeData12m_dropAction": [
+      "int", "address"
+    ],
+    "ritual_get_18qdesigner_internal24ActionRepositoryMimeData12m_actionList": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal24ActionRepositoryMimeData12m_actionList": [
+      "nothing", "address", "address"
     ]
   }
 }

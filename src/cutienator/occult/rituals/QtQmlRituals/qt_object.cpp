@@ -914,3 +914,47 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QtObject__QtObject_Contexts(QtObject::Contexts *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlPlatform * QtObject::m_platform
+extern "C" Q_DECL_EXPORT
+QQmlPlatform *ritual_get_8QtObject10m_platform(QtObject *self) {
+  return self->m_platform;
+}
+
+//  writes the data member QQmlPlatform * QtObject::m_platform
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QtObject10m_platform(QtObject *self, QQmlPlatform *value) {
+  self->m_platform = value;
+}
+
+//  reads the data member QQmlApplication * QtObject::m_application
+extern "C" Q_DECL_EXPORT
+QQmlApplication *ritual_get_8QtObject13m_application(QtObject *self) {
+  return self->m_application;
+}
+
+//  writes the data member QQmlApplication * QtObject::m_application
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QtObject13m_application(
+    QtObject *self,
+    QQmlApplication *value) {
+  self->m_application = value;
+}
+
+//  reads the data member QV4::ExecutionEngine * QtObject::m_engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_8QtObject8m_engine(QtObject *self) {
+  return self->m_engine;
+}
+
+//  writes the data member QV4::ExecutionEngine * QtObject::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QtObject8m_engine(
+    QtObject *self,
+    QV4::ExecutionEngine *value) {
+  self->m_engine = value;
+}

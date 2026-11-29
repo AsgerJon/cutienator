@@ -34,3 +34,27 @@ void ritual_ZN25QFontDialogOptionsForeignD1Ev(
 
 #endif  // QT_CONFIG(quicktemplates2_container)
 #endif  // QT_CONFIG(quicktemplates2_container)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quicktemplates2_container)
+#if QT_CONFIG(quicktemplates2_container)
+
+//  QFontDialogOptionsForeign::QFontDialogOptionsForeign()
+extern "C" Q_DECL_EXPORT
+QFontDialogOptionsForeign *ritual_ZN25QFontDialogOptionsForeignC1Ev() {
+  return new QFontDialogOptionsForeign();
+}
+
+//  QFontDialogOptionsForeign::QFontDialogOptionsForeign(const
+//      QFontDialogOptionsForeign &other)
+extern "C" Q_DECL_EXPORT
+QFontDialogOptionsForeign *ritual_ZN25QFontDialogOptionsForeignC1ERKS_(
+    const QFontDialogOptionsForeign *other) {
+  return new QFontDialogOptionsForeign(*other);
+}
+
+#endif  // QT_CONFIG(quicktemplates2_container)
+#endif  // QT_CONFIG(quicktemplates2_container)

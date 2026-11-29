@@ -9,6 +9,24 @@
     "ritual_ZN14QQmlNotifyList6layoutEP20QQmlNotifierEndpoint": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN14QQmlNotifyListD1Ev": ["nothing", "address"]
+    "ritual_ZN14QQmlNotifyListD1Ev": ["nothing", "address"],
+    "ritual_ZN14QQmlNotifyListC1Ev": ["address"],
+    "ritual_ZN14QQmlNotifyListC1ERKS_": ["address", "address"],
+    "ritual_get_14QQmlNotifyList4todo": ["address", "address"],
+    "ritual_set_14QQmlNotifyList4todo": ["nothing", "address", "address"],
+    "ritual_get_14QQmlNotifyList8notifies": ["address", "address"],
+    "ritual_set_14QQmlNotifyList8notifies": ["nothing", "address", "address"],
+    "ritual_get_14QQmlNotifyList16maximumTodoIndex": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QQmlNotifyList16maximumTodoIndex": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QQmlNotifyList12notifiesSize": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QQmlNotifyList12notifiesSize": [
+      "nothing", "address", "unsigned short"
+    ]
   }
 }

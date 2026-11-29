@@ -48,8 +48,8 @@ class QPixmapStylePrivate(QCommonStylePrivate):
 
   Every function of Qt's QPixmapStylePrivate that has a ritual and that
   Python can call so far, 4 names in all: 'q_func', 'scale',
-  'getCachedPixmap', 'computeSize'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'getCachedPixmap', 'computeSize'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -249,6 +249,21 @@ class QPixmapStylePrivate(QCommonStylePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPixmapStylePrivate::QPixmapStylePrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpixmapstyleprivate.html#QPixmapStylePrivate
+    """
+    #  QPixmapStylePrivate::QPixmapStylePrivate()
+    self._noteCreation(QPixmapStylePrivate, lambda: Rituals.call(
+        'ritual_ZN19QPixmapStylePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

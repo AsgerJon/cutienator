@@ -9,6 +9,12 @@
     ],
     "ritual_ZN9QtPrivate16QCheckedIntegers18AssertReportPolicyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QtPrivate16QCheckedIntegers18AssertReportPolicyC1Ev": [
+      "address"
+    ],
+    "ritual_ZN9QtPrivate16QCheckedIntegers18AssertReportPolicyC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

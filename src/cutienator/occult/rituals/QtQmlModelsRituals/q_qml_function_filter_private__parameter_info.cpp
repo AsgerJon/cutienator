@@ -19,3 +19,78 @@ void ritual_ZN25QQmlFunctionFilterPrivate13ParameterInfoD1Ev(
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+#include <QtCore/qvariant.h>
+#include <QtCore/qmetatype.h>
+
+//  QQmlFunctionFilterPrivate::ParameterInfo::ParameterInfo()
+extern "C" Q_DECL_EXPORT
+QQmlFunctionFilterPrivate::ParameterInfo *ritual_ZN25QQmlFunctionFilterPrivate13ParameterInfoC1Ev() {
+  return new QQmlFunctionFilterPrivate::ParameterInfo();
+}
+
+//  QQmlFunctionFilterPrivate::ParameterInfo::ParameterInfo(const
+//      QQmlFunctionFilterPrivate::ParameterInfo &other)
+extern "C" Q_DECL_EXPORT
+QQmlFunctionFilterPrivate::ParameterInfo *ritual_ZN25QQmlFunctionFilterPrivate13ParameterInfoC1ERKS0_(
+    const QQmlFunctionFilterPrivate::ParameterInfo *other) {
+  return new QQmlFunctionFilterPrivate::ParameterInfo(*other);
+}
+
+//  reads the data member int
+//      QQmlFunctionFilterPrivate::ParameterInfo::roleId
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQmlFunctionFilterPrivate13ParameterInfo6roleId(
+    QQmlFunctionFilterPrivate::ParameterInfo *self) {
+  return self->roleId;
+}
+
+//  writes the data member int
+//      QQmlFunctionFilterPrivate::ParameterInfo::roleId
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlFunctionFilterPrivate13ParameterInfo6roleId(
+    QQmlFunctionFilterPrivate::ParameterInfo *self,
+    int value) {
+  self->roleId = value;
+}
+
+//  reads the data member QVariant
+//      QQmlFunctionFilterPrivate::ParameterInfo::value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_25QQmlFunctionFilterPrivate13ParameterInfo5value(
+    QQmlFunctionFilterPrivate::ParameterInfo *self) {
+  return &self->value;
+}
+
+//  writes the data member QVariant
+//      QQmlFunctionFilterPrivate::ParameterInfo::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlFunctionFilterPrivate13ParameterInfo5value(
+    QQmlFunctionFilterPrivate::ParameterInfo *self,
+    const QVariant *value) {
+  self->value = *value;
+}
+
+//  reads the data member QMetaType
+//      QQmlFunctionFilterPrivate::ParameterInfo::expectedType
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_get_25QQmlFunctionFilterPrivate13ParameterInfo12expectedType(
+    QQmlFunctionFilterPrivate::ParameterInfo *self) {
+  return &self->expectedType;
+}
+
+//  writes the data member QMetaType
+//      QQmlFunctionFilterPrivate::ParameterInfo::expectedType
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlFunctionFilterPrivate13ParameterInfo12expectedType(
+    QQmlFunctionFilterPrivate::ParameterInfo *self,
+    const QMetaType *value) {
+  self->expectedType = *value;
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

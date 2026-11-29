@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -39,7 +41,9 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDBusVariant that has a ritual and that Python can
   call so far, 3 names in all: 'swap', 'setVariant', 'variant'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QDBusVariant that Python can read are attributes, 1 in all: 'm_variant';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,12 +88,30 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusVariant, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_variant = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_variant.GET
+  def _getM_variant(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QDBusVariant::m_variant' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QDBusVariant. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariant QDBusVariant::m_variant
+    address = self.uglySide.call('ritual_get_12QDBusVariant9m_variant')
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
 
   def variant(self) -> QVariant:
     """
@@ -111,6 +133,20 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_variant.SET
+  def _setM_variant(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QDBusVariant::m_variant'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_variant', value, QVariant)
+    #  writes the data member QVariant QDBusVariant::m_variant
+    self.uglySide.call(
+        'ritual_set_12QDBusVariant9m_variant', self._valueOf(value),
+    )
 
   @overload(QVariant)
   def setVariant(self, variant: QVariant) -> None:
@@ -139,6 +175,17 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDBusVariant:
+    """
+    Gives a new QDBusVariant made by Qt's copy constructor: a C++
+    QDBusVariant of its own, which Python owns, holding what this one holds.
+    """
+    return QDBusVariant(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusVariant:
+    """As '__copy__': C++ copies a QDBusVariant whole."""
+    return QDBusVariant(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +222,26 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
     #  QDBusVariant::QDBusVariant(const QVariant &variant)
     self._noteCreation(QDBusVariant, lambda: Rituals.call(
         'ritual_ZN12QDBusVariantC1ERK8QVariant', self._valueOf(variant),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDBusVariant) -> None:
+    """
+    Notes what was given, for Qt's 'QDBusVariant::QDBusVariant(const
+    QDBusVariant &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusvariant.html#QDBusVariant
+
+    Parameters
+    ----------
+
+    other : QDBusVariant
+      Passed on as a value: Qt reads the C++ QDBusVariant, which stays
+      Python's own.
+    """
+    #  QDBusVariant::QDBusVariant(const QDBusVariant &other)
+    self._noteCreation(QDBusVariant, lambda: Rituals.call(
+        'ritual_ZN12QDBusVariantC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

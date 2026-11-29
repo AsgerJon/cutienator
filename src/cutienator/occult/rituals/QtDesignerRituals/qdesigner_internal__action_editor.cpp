@@ -1346,3 +1346,306 @@ void ritual_own_ZN18qdesigner_internal12ActionEditor14unmanageActionEP7QAction(
     QAction *action) {
   self->qdesigner_internal::ActionEditor::unmanageAction(action);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::ActionEditor::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal12ActionEditor6m_core(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_core;
+}
+
+//  writes the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::ActionEditor::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor6m_core(
+    qdesigner_internal::ActionEditor *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = value;
+}
+
+//  reads the data member QListWidget *
+//      qdesigner_internal::ActionEditor::m_actionGroups
+extern "C" Q_DECL_EXPORT
+QListWidget *ritual_get_18qdesigner_internal12ActionEditor14m_actionGroups(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_actionGroups;
+}
+
+//  writes the data member QListWidget *
+//      qdesigner_internal::ActionEditor::m_actionGroups
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor14m_actionGroups(
+    qdesigner_internal::ActionEditor *self,
+    QListWidget *value) {
+  self->m_actionGroups = value;
+}
+
+//  reads the data member ActionView *
+//      qdesigner_internal::ActionEditor::m_actionView
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ActionView *ritual_get_18qdesigner_internal12ActionEditor12m_actionView(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_actionView;
+}
+
+//  writes the data member ActionView *
+//      qdesigner_internal::ActionEditor::m_actionView
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor12m_actionView(
+    qdesigner_internal::ActionEditor *self,
+    qdesigner_internal::ActionView *value) {
+  self->m_actionView = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionNew
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal12ActionEditor11m_actionNew(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_actionNew;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionNew
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor11m_actionNew(
+    qdesigner_internal::ActionEditor *self,
+    QAction *value) {
+  self->m_actionNew = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionEdit
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal12ActionEditor12m_actionEdit(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_actionEdit;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor12m_actionEdit(
+    qdesigner_internal::ActionEditor *self,
+    QAction *value) {
+  self->m_actionEdit = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionNavigateToSlot
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal12ActionEditor22m_actionNavigateToSlot(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_actionNavigateToSlot;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionNavigateToSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor22m_actionNavigateToSlot(
+    qdesigner_internal::ActionEditor *self,
+    QAction *value) {
+  self->m_actionNavigateToSlot = value;
+}
+
+#if QT_CONFIG(clipboard)
+//  reads the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionCopy
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal12ActionEditor12m_actionCopy(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_actionCopy;
+}
+#endif  // QT_CONFIG(clipboard)
+
+#if QT_CONFIG(clipboard)
+//  writes the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionCopy
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor12m_actionCopy(
+    qdesigner_internal::ActionEditor *self,
+    QAction *value) {
+  self->m_actionCopy = value;
+}
+#endif  // QT_CONFIG(clipboard)
+
+#if QT_CONFIG(clipboard)
+//  reads the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionCut
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal12ActionEditor11m_actionCut(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_actionCut;
+}
+#endif  // QT_CONFIG(clipboard)
+
+#if QT_CONFIG(clipboard)
+//  writes the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionCut
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor11m_actionCut(
+    qdesigner_internal::ActionEditor *self,
+    QAction *value) {
+  self->m_actionCut = value;
+}
+#endif  // QT_CONFIG(clipboard)
+
+#if QT_CONFIG(clipboard)
+//  reads the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionPaste
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal12ActionEditor13m_actionPaste(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_actionPaste;
+}
+#endif  // QT_CONFIG(clipboard)
+
+#if QT_CONFIG(clipboard)
+//  writes the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionPaste
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor13m_actionPaste(
+    qdesigner_internal::ActionEditor *self,
+    QAction *value) {
+  self->m_actionPaste = value;
+}
+#endif  // QT_CONFIG(clipboard)
+
+//  reads the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionSelectAll
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal12ActionEditor17m_actionSelectAll(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_actionSelectAll;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionSelectAll
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor17m_actionSelectAll(
+    qdesigner_internal::ActionEditor *self,
+    QAction *value) {
+  self->m_actionSelectAll = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionDelete
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal12ActionEditor14m_actionDelete(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_actionDelete;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::ActionEditor::m_actionDelete
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor14m_actionDelete(
+    qdesigner_internal::ActionEditor *self,
+    QAction *value) {
+  self->m_actionDelete = value;
+}
+
+//  reads the data member QActionGroup *
+//      qdesigner_internal::ActionEditor::m_viewModeGroup
+extern "C" Q_DECL_EXPORT
+QActionGroup *ritual_get_18qdesigner_internal12ActionEditor15m_viewModeGroup(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_viewModeGroup;
+}
+
+//  writes the data member QActionGroup *
+//      qdesigner_internal::ActionEditor::m_viewModeGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor15m_viewModeGroup(
+    qdesigner_internal::ActionEditor *self,
+    QActionGroup *value) {
+  self->m_viewModeGroup = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::ActionEditor::m_iconViewAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal12ActionEditor16m_iconViewAction(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_iconViewAction;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::ActionEditor::m_iconViewAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor16m_iconViewAction(
+    qdesigner_internal::ActionEditor *self,
+    QAction *value) {
+  self->m_iconViewAction = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::ActionEditor::m_listViewAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal12ActionEditor16m_listViewAction(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_listViewAction;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::ActionEditor::m_listViewAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor16m_listViewAction(
+    qdesigner_internal::ActionEditor *self,
+    QAction *value) {
+  self->m_listViewAction = value;
+}
+
+//  reads the data member QString qdesigner_internal::ActionEditor::m_filter
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal12ActionEditor8m_filter(
+    qdesigner_internal::ActionEditor *self) {
+  return new QString(self->m_filter);
+}
+
+//  writes the data member QString qdesigner_internal::ActionEditor::m_filter
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor8m_filter(
+    qdesigner_internal::ActionEditor *self,
+    const QString *value) {
+  self->m_filter = *value;
+}
+
+//  reads the data member QWidget *
+//      qdesigner_internal::ActionEditor::m_filterWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal12ActionEditor14m_filterWidget(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_filterWidget;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::ActionEditor::m_filterWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor14m_filterWidget(
+    qdesigner_internal::ActionEditor *self,
+    QWidget *value) {
+  self->m_filterWidget = value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::ActionEditor::m_withinSelectAction
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal12ActionEditor20m_withinSelectAction(
+    qdesigner_internal::ActionEditor *self) {
+  return self->m_withinSelectAction;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::ActionEditor::m_withinSelectAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal12ActionEditor20m_withinSelectAction(
+    qdesigner_internal::ActionEditor *self,
+    bool value) {
+  self->m_withinSelectAction = value;
+}

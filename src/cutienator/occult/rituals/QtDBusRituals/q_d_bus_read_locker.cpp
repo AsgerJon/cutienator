@@ -31,3 +31,47 @@ void ritual_ZN15QDBusReadLockerD1Ev(QDBusReadLocker *self) {
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  QDBusReadLocker::QDBusReadLocker(const QDBusReadLocker &other)
+extern "C" Q_DECL_EXPORT
+QDBusReadLocker *ritual_ZN15QDBusReadLockerC1ERKS_(
+    const QDBusReadLocker *other) {
+  return new QDBusReadLocker(*other);
+}
+
+//  reads the data member QDBusConnectionPrivate * QDBusReadLocker::self
+extern "C" Q_DECL_EXPORT
+QDBusConnectionPrivate *ritual_get_15QDBusReadLocker4self(
+    QDBusReadLocker *self) {
+  return self->self;
+}
+
+//  writes the data member QDBusConnectionPrivate * QDBusReadLocker::self
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDBusReadLocker4self(
+    QDBusReadLocker *self,
+    QDBusConnectionPrivate *value) {
+  self->self = value;
+}
+
+//  reads the data member ThreadAction QDBusReadLocker::action
+extern "C" Q_DECL_EXPORT
+ThreadAction ritual_get_15QDBusReadLocker6action(QDBusReadLocker *self) {
+  return self->action;
+}
+
+//  writes the data member ThreadAction QDBusReadLocker::action
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDBusReadLocker6action(
+    QDBusReadLocker *self,
+    ThreadAction value) {
+  self->action = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

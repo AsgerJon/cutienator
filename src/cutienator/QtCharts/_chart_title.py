@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class ChartTitle(QGraphicsTextItem):
 
   Every function of Qt's ChartTitle that has a ritual and that Python can
   call so far, 4 names in all: 'sizeHint', 'setText', 'text', 'setGeometry'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's ChartTitle that Python can read are attributes, 1 in all: 'm_text';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +105,26 @@ class ChartTitle(QGraphicsTextItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ChartTitle, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_text = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString ChartTitle::m_text'.
+    """
+    #  reads the data member QString ChartTitle::m_text
+    return self.uglySide.call('ritual_get_10ChartTitle6m_text')
 
   @overload(Qt.SizeHint)
   @overload(Qt.SizeHint, QSizeF)
@@ -167,6 +185,17 @@ class ChartTitle(QGraphicsTextItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString ChartTitle::m_text'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString ChartTitle::m_text
+    self.uglySide.call('ritual_set_10ChartTitle6m_text', value)
 
   @overload(str)
   def setText(self, text: str) -> None:

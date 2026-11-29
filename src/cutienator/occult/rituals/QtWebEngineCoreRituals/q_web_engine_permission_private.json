@@ -9,6 +9,21 @@
     "ritual_ZN27QWebEnginePermissionPrivateC1ERK4QUrlN20QWebEnginePermission14PermissionTypeEPN15QtWebEngineCore14ProfileAdapterEiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": [
       "address", "address", "unsigned char", "address", "int", "address"
     ],
-    "ritual_ZN27QWebEnginePermissionPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN27QWebEnginePermissionPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN27QWebEnginePermissionPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_27QWebEnginePermissionPrivate6origin": ["address", "address"],
+    "ritual_set_27QWebEnginePermissionPrivate6origin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QWebEnginePermissionPrivate14permissionType": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QWebEnginePermissionPrivate14permissionType": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_27QWebEnginePermissionPrivate7childId": ["int", "address"],
+    "ritual_set_27QWebEnginePermissionPrivate7childId": [
+      "nothing", "address", "int"
+    ]
   }
 }

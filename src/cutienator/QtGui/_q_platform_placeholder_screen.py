@@ -11,6 +11,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QList
@@ -35,7 +37,9 @@ class QPlatformPlaceholderScreen(QPlatformScreen):
   Every function of Qt's QPlatformPlaceholderScreen that has a ritual and
   that Python can call so far, 6 names in all: 'isPlaceholder', 'geometry',
   'availableGeometry', 'depth', 'format', 'virtualSiblings'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlatformPlaceholderScreen that Python can read are attributes, 1 in all:
+  'm_virtualSibling'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -74,12 +78,30 @@ class QPlatformPlaceholderScreen(QPlatformScreen):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformPlaceholderScreen, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_virtualSibling = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_virtualSibling.GET
+  def _getM_virtualSibling(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QPlatformPlaceholderScreen::m_virtualSibling'.
+    """
+    #  reads the data member bool
+    #      QPlatformPlaceholderScreen::m_virtualSibling
+    return self.uglySide.call(
+        'ritual_get_26QPlatformPlaceholderScreen16m_virtualSibling',
+    )
 
   def isPlaceholder(self) -> bool:
     """
@@ -195,6 +217,21 @@ class QPlatformPlaceholderScreen(QPlatformScreen):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_virtualSibling.SET
+  def _setM_virtualSibling(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPlatformPlaceholderScreen::m_virtualSibling'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_virtualSibling', value, bool)
+    #  writes the data member bool
+    #      QPlatformPlaceholderScreen::m_virtualSibling
+    self.uglySide.call(
+        'ritual_set_26QPlatformPlaceholderScreen16m_virtualSibling', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

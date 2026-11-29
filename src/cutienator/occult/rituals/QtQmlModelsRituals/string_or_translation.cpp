@@ -169,3 +169,59 @@ void ritual_ZN19StringOrTranslation5clearEv(StringOrTranslation *self) {
 
 #endif  // QT_CONFIG(qml_list_model)
 #endif  // QT_CONFIG(qml_list_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+
+//  StringOrTranslation::StringOrTranslation()
+extern "C" Q_DECL_EXPORT
+StringOrTranslation *ritual_ZN19StringOrTranslationC1Ev() {
+  return new StringOrTranslation();
+}
+
+//  StringOrTranslation::StringOrTranslation(const StringOrTranslation
+//      &other)
+extern "C" Q_DECL_EXPORT
+StringOrTranslation *ritual_ZN19StringOrTranslationC1ERKS_(
+    const StringOrTranslation *other) {
+  return new StringOrTranslation(*other);
+}
+
+//  reads the data member QTypedArrayData<char16_t> *
+//      StringOrTranslation::arrayData
+extern "C" Q_DECL_EXPORT
+QTypedArrayData<char16_t> *ritual_get_19StringOrTranslation9arrayData(
+    StringOrTranslation *self) {
+  return self->arrayData;
+}
+
+//  writes the data member QTypedArrayData<char16_t> *
+//      StringOrTranslation::arrayData
+extern "C" Q_DECL_EXPORT
+void ritual_set_19StringOrTranslation9arrayData(
+    StringOrTranslation *self,
+    QTypedArrayData<char16_t> *value) {
+  self->arrayData = value;
+}
+
+//  reads the data member uint StringOrTranslation::stringSize
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19StringOrTranslation10stringSize(
+    StringOrTranslation *self) {
+  return self->stringSize;
+}
+
+//  writes the data member uint StringOrTranslation::stringSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19StringOrTranslation10stringSize(
+    StringOrTranslation *self,
+    uint value) {
+  self->stringSize = value;
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)

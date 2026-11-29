@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QSGCurveFillMaterial(QSGMaterial):
   Every function of Qt's QSGCurveFillMaterial that has a ritual and that
   Python can call so far, 6 names in all: 'compare', 'node', 'dummyTexture',
   'setDummyTexture', 'type', 'createShader'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QSGCurveFillMaterial that
+  Python can read are attributes, 2 in all: 'm_node', 'm_dummyTexture'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +104,43 @@ class QSGCurveFillMaterial(QSGMaterial):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGCurveFillMaterial, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_node = Field()
+  m_dummyTexture = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_node.GET
+  def _getM_node(self) -> Optional[QSGCurveFillNode]:
+    """
+    Reads Qt's data member 'QSGCurveFillNode * QSGCurveFillMaterial::m_node'.
+    """
+    #  reads the data member QSGCurveFillNode * QSGCurveFillMaterial::m_node
+    address = self.uglySide.call('ritual_get_20QSGCurveFillMaterial6m_node')
+    from . import QSGCurveFillNode
+    return QSGCurveFillNode._cuteAt(address)
+
+  @m_dummyTexture.GET
+  def _getM_dummyTexture(self) -> Optional[QSGPlainTexture]:
+    """
+    Reads Qt's data member 'QSGPlainTexture *
+    QSGCurveFillMaterial::m_dummyTexture'.
+    """
+    #  reads the data member QSGPlainTexture *
+    #      QSGCurveFillMaterial::m_dummyTexture
+    address = self.uglySide.call(
+        'ritual_get_20QSGCurveFillMaterial14m_dummyTexture',
+    )
+    from . import QSGPlainTexture
+    return QSGPlainTexture._cuteAt(address)
 
   @overload(QSGMaterial)
   @overload(NoneType)
@@ -232,6 +267,38 @@ class QSGCurveFillMaterial(QSGMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_node.SET
+  def _setM_node(self, value: QSGCurveFillNode) -> None:
+    """
+    Writes Qt's data member 'QSGCurveFillNode *
+    QSGCurveFillMaterial::m_node'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGCurveFillNode
+    if not isinstance(value, (QSGCurveFillNode, NoneType)):
+      raise TypeException('m_node', value, QSGCurveFillNode, NoneType)
+    #  writes the data member QSGCurveFillNode * QSGCurveFillMaterial::m_node
+    self.uglySide.call(
+        'ritual_set_20QSGCurveFillMaterial6m_node', self._addressOf(value),
+    )
+
+  @m_dummyTexture.SET
+  def _setM_dummyTexture(self, value: QSGPlainTexture) -> None:
+    """
+    Writes Qt's data member 'QSGPlainTexture *
+    QSGCurveFillMaterial::m_dummyTexture'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGPlainTexture
+    if not isinstance(value, (QSGPlainTexture, NoneType)):
+      raise TypeException('m_dummyTexture', value, QSGPlainTexture, NoneType)
+    #  writes the data member QSGPlainTexture *
+    #      QSGCurveFillMaterial::m_dummyTexture
+    self.uglySide.call(
+        'ritual_set_20QSGCurveFillMaterial14m_dummyTexture',
+        self._addressOf(value),
+    )
 
   @overload(QSGPlainTexture)
   @overload(NoneType)

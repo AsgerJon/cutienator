@@ -146,6 +146,18 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCollatorSortKey:
+    """
+    Gives a new QCollatorSortKey made by Qt's copy constructor: a C++
+    QCollatorSortKey of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCollatorSortKey(self)
+
+  def __deepcopy__(self, memo: dict) -> QCollatorSortKey:
+    """As '__copy__': C++ copies a QCollatorSortKey whole."""
+    return QCollatorSortKey(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QCollatorSortKey) -> bool:
     """

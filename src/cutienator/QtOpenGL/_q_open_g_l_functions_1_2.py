@@ -11,13 +11,15 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QAbstractOpenGLFunctions
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtGui import QOpenGLContext
   from . import QOpenGLVersionProfile
@@ -45,7 +47,7 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
   -----------
 
   Every function of Qt's QOpenGLFunctions_1_2 that has a ritual and that
-  Python can call so far, 235 names in all: 'initializeOpenGLFunctions',
+  Python can call so far, 346 names in all: 'initializeOpenGLFunctions',
   'glViewport', 'glDepthRange', 'glIsEnabled', 'glGetTexLevelParameteriv',
   'glGetTexLevelParameterfv', 'glGetTexParameteriv', 'glGetTexParameterfv',
   'glGetIntegerv', 'glGetFloatv', 'glGetError', 'glGetDoublev',
@@ -53,58 +55,87 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
   'glDepthFunc', 'glStencilOp', 'glStencilFunc', 'glLogicOp', 'glBlendFunc',
   'glFlush', 'glFinish', 'glEnable', 'glDisable', 'glDepthMask',
   'glColorMask', 'glStencilMask', 'glClearDepth', 'glClearStencil',
-  'glClearColor', 'glClear', 'glDrawBuffer', 'glTexParameteri',
-  'glTexParameterf', 'glScissor', 'glPolygonMode', 'glPointSize',
-  'glLineWidth', 'glHint', 'glFrontFace', 'glCullFace', 'glIndexub',
-  'glIsTexture', 'glGenTextures', 'glBindTexture', 'glCopyTexSubImage2D',
+  'glClearColor', 'glClear', 'glDrawBuffer', 'glTexParameteriv',
+  'glTexParameteri', 'glTexParameterfv', 'glTexParameterf', 'glScissor',
+  'glPolygonMode', 'glPointSize', 'glLineWidth', 'glHint', 'glFrontFace',
+  'glCullFace', 'glIndexubv', 'glIndexub', 'glIsTexture', 'glGenTextures',
+  'glDeleteTextures', 'glBindTexture', 'glCopyTexSubImage2D',
   'glCopyTexSubImage1D', 'glCopyTexImage2D', 'glCopyTexImage1D',
   'glPolygonOffset', 'glDrawArrays', 'glCopyTexSubImage3D',
   'glBlendEquation', 'glBlendColor', 'glTranslatef', 'glTranslated',
   'glScalef', 'glScaled', 'glRotatef', 'glRotated', 'glPushMatrix',
-  'glPopMatrix', 'glOrtho', 'glMatrixMode', 'glLoadIdentity', 'glFrustum',
+  'glPopMatrix', 'glOrtho', 'glMultMatrixd', 'glMultMatrixf', 'glMatrixMode',
+  'glLoadMatrixd', 'glLoadMatrixf', 'glLoadIdentity', 'glFrustum',
   'glIsList', 'glGetTexGeniv', 'glGetTexGenfv', 'glGetTexGendv',
   'glGetTexEnviv', 'glGetTexEnvfv', 'glGetPolygonStipple',
   'glGetPixelMapusv', 'glGetPixelMapuiv', 'glGetPixelMapfv',
   'glGetMaterialiv', 'glGetMaterialfv', 'glGetMapiv', 'glGetMapfv',
   'glGetMapdv', 'glGetLightiv', 'glGetLightfv', 'glGetClipPlane',
-  'glCopyPixels', 'glPixelTransferi', 'glPixelTransferf', 'glPixelZoom',
-  'glAlphaFunc', 'glEvalPoint2', 'glEvalMesh2', 'glEvalPoint1',
-  'glEvalMesh1', 'glEvalCoord2f', 'glEvalCoord2d', 'glEvalCoord1f',
-  'glEvalCoord1d', 'glMapGrid2f', 'glMapGrid2d', 'glMapGrid1f',
-  'glMapGrid1d', 'glPushAttrib', 'glPopAttrib', 'glAccum', 'glIndexMask',
-  'glClearIndex', 'glClearAccum', 'glPushName', 'glPopName', 'glPassThrough',
-  'glLoadName', 'glInitNames', 'glRenderMode', 'glSelectBuffer',
-  'glFeedbackBuffer', 'glTexGeni', 'glTexGenf', 'glTexGend', 'glTexEnvi',
-  'glTexEnvf', 'glShadeModel', 'glMateriali', 'glMaterialf', 'glLineStipple',
-  'glLightModeli', 'glLightModelf', 'glLighti', 'glLightf', 'glFogi',
-  'glFogf', 'glColorMaterial', 'glVertex4s', 'glVertex4i', 'glVertex4f',
-  'glVertex4d', 'glVertex3s', 'glVertex3i', 'glVertex3f', 'glVertex3d',
-  'glVertex2s', 'glVertex2i', 'glVertex2f', 'glVertex2d', 'glTexCoord4s',
-  'glTexCoord4i', 'glTexCoord4f', 'glTexCoord4d', 'glTexCoord3s',
-  'glTexCoord3i', 'glTexCoord3f', 'glTexCoord3d', 'glTexCoord2s',
-  'glTexCoord2i', 'glTexCoord2f', 'glTexCoord2d', 'glTexCoord1s',
-  'glTexCoord1i', 'glTexCoord1f', 'glTexCoord1d', 'glRects', 'glRecti',
-  'glRectf', 'glRectd', 'glRasterPos4s', 'glRasterPos4i', 'glRasterPos4f',
-  'glRasterPos4d', 'glRasterPos3s', 'glRasterPos3i', 'glRasterPos3f',
-  'glRasterPos3d', 'glRasterPos2s', 'glRasterPos2i', 'glRasterPos2f',
-  'glRasterPos2d', 'glNormal3s', 'glNormal3i', 'glNormal3f', 'glNormal3d',
-  'glNormal3b', 'glIndexs', 'glIndexi', 'glIndexf', 'glIndexd', 'glEnd',
-  'glEdgeFlag', 'glColor4us', 'glColor4ui', 'glColor4ub', 'glColor4s',
-  'glColor4i', 'glColor4f', 'glColor4d', 'glColor4b', 'glColor3us',
-  'glColor3ui', 'glColor3ub', 'glColor3s', 'glColor3i', 'glColor3f',
-  'glColor3d', 'glColor3b', 'glBegin', 'glListBase', 'glGenLists',
-  'glDeleteLists', 'glCallList', 'glEndList', 'glNewList',
-  'glPushClientAttrib', 'glPopClientAttrib', 'glEnableClientState',
-  'glDisableClientState', 'glArrayElement', 'glResetMinmax',
-  'glResetHistogram', 'glMinmax', 'glHistogram', 'glGetMinmaxParameteriv',
-  'glGetMinmaxParameterfv', 'glGetHistogramParameteriv',
-  'glGetHistogramParameterfv', 'glGetConvolutionParameteriv',
-  'glGetConvolutionParameterfv', 'glCopyConvolutionFilter2D',
-  'glCopyConvolutionFilter1D', 'glConvolutionParameteri',
-  'glConvolutionParameterf', 'glCopyColorSubTable',
-  'glGetColorTableParameteriv', 'glGetColorTableParameterfv',
-  'glCopyColorTable', 'isContextCompatible', 'versionProfile'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'glCopyPixels', 'glPixelMapusv', 'glPixelMapuiv', 'glPixelMapfv',
+  'glPixelTransferi', 'glPixelTransferf', 'glPixelZoom', 'glAlphaFunc',
+  'glEvalPoint2', 'glEvalMesh2', 'glEvalPoint1', 'glEvalMesh1',
+  'glEvalCoord2fv', 'glEvalCoord2f', 'glEvalCoord2dv', 'glEvalCoord2d',
+  'glEvalCoord1fv', 'glEvalCoord1f', 'glEvalCoord1dv', 'glEvalCoord1d',
+  'glMapGrid2f', 'glMapGrid2d', 'glMapGrid1f', 'glMapGrid1d', 'glMap2f',
+  'glMap2d', 'glMap1f', 'glMap1d', 'glPushAttrib', 'glPopAttrib', 'glAccum',
+  'glIndexMask', 'glClearIndex', 'glClearAccum', 'glPushName', 'glPopName',
+  'glPassThrough', 'glLoadName', 'glInitNames', 'glRenderMode',
+  'glSelectBuffer', 'glFeedbackBuffer', 'glTexGeniv', 'glTexGeni',
+  'glTexGenfv', 'glTexGenf', 'glTexGendv', 'glTexGend', 'glTexEnviv',
+  'glTexEnvi', 'glTexEnvfv', 'glTexEnvf', 'glShadeModel', 'glPolygonStipple',
+  'glMaterialiv', 'glMateriali', 'glMaterialfv', 'glMaterialf',
+  'glLineStipple', 'glLightModeliv', 'glLightModeli', 'glLightModelfv',
+  'glLightModelf', 'glLightiv', 'glLighti', 'glLightfv', 'glLightf',
+  'glFogiv', 'glFogi', 'glFogfv', 'glFogf', 'glColorMaterial', 'glClipPlane',
+  'glVertex4sv', 'glVertex4s', 'glVertex4iv', 'glVertex4i', 'glVertex4fv',
+  'glVertex4f', 'glVertex4dv', 'glVertex4d', 'glVertex3sv', 'glVertex3s',
+  'glVertex3iv', 'glVertex3i', 'glVertex3fv', 'glVertex3f', 'glVertex3dv',
+  'glVertex3d', 'glVertex2sv', 'glVertex2s', 'glVertex2iv', 'glVertex2i',
+  'glVertex2fv', 'glVertex2f', 'glVertex2dv', 'glVertex2d', 'glTexCoord4sv',
+  'glTexCoord4s', 'glTexCoord4iv', 'glTexCoord4i', 'glTexCoord4fv',
+  'glTexCoord4f', 'glTexCoord4dv', 'glTexCoord4d', 'glTexCoord3sv',
+  'glTexCoord3s', 'glTexCoord3iv', 'glTexCoord3i', 'glTexCoord3fv',
+  'glTexCoord3f', 'glTexCoord3dv', 'glTexCoord3d', 'glTexCoord2sv',
+  'glTexCoord2s', 'glTexCoord2iv', 'glTexCoord2i', 'glTexCoord2fv',
+  'glTexCoord2f', 'glTexCoord2dv', 'glTexCoord2d', 'glTexCoord1sv',
+  'glTexCoord1s', 'glTexCoord1iv', 'glTexCoord1i', 'glTexCoord1fv',
+  'glTexCoord1f', 'glTexCoord1dv', 'glTexCoord1d', 'glRectsv', 'glRects',
+  'glRectiv', 'glRecti', 'glRectfv', 'glRectf', 'glRectdv', 'glRectd',
+  'glRasterPos4sv', 'glRasterPos4s', 'glRasterPos4iv', 'glRasterPos4i',
+  'glRasterPos4fv', 'glRasterPos4f', 'glRasterPos4dv', 'glRasterPos4d',
+  'glRasterPos3sv', 'glRasterPos3s', 'glRasterPos3iv', 'glRasterPos3i',
+  'glRasterPos3fv', 'glRasterPos3f', 'glRasterPos3dv', 'glRasterPos3d',
+  'glRasterPos2sv', 'glRasterPos2s', 'glRasterPos2iv', 'glRasterPos2i',
+  'glRasterPos2fv', 'glRasterPos2f', 'glRasterPos2dv', 'glRasterPos2d',
+  'glNormal3sv', 'glNormal3s', 'glNormal3iv', 'glNormal3i', 'glNormal3fv',
+  'glNormal3f', 'glNormal3dv', 'glNormal3d', 'glNormal3bv', 'glNormal3b',
+  'glIndexsv', 'glIndexs', 'glIndexiv', 'glIndexi', 'glIndexfv', 'glIndexf',
+  'glIndexdv', 'glIndexd', 'glEnd', 'glEdgeFlagv', 'glEdgeFlag',
+  'glColor4usv', 'glColor4us', 'glColor4uiv', 'glColor4ui', 'glColor4ubv',
+  'glColor4ub', 'glColor4sv', 'glColor4s', 'glColor4iv', 'glColor4i',
+  'glColor4fv', 'glColor4f', 'glColor4dv', 'glColor4d', 'glColor4bv',
+  'glColor4b', 'glColor3usv', 'glColor3us', 'glColor3uiv', 'glColor3ui',
+  'glColor3ubv', 'glColor3ub', 'glColor3sv', 'glColor3s', 'glColor3iv',
+  'glColor3i', 'glColor3fv', 'glColor3f', 'glColor3dv', 'glColor3d',
+  'glColor3bv', 'glColor3b', 'glBitmap', 'glBegin', 'glListBase',
+  'glGenLists', 'glDeleteLists', 'glCallList', 'glEndList', 'glNewList',
+  'glPushClientAttrib', 'glPopClientAttrib', 'glPrioritizeTextures',
+  'glAreTexturesResident', 'glEnableClientState', 'glDisableClientState',
+  'glArrayElement', 'glResetMinmax', 'glResetHistogram', 'glMinmax',
+  'glHistogram', 'glGetMinmaxParameteriv', 'glGetMinmaxParameterfv',
+  'glGetHistogramParameteriv', 'glGetHistogramParameterfv',
+  'glGetConvolutionParameteriv', 'glGetConvolutionParameterfv',
+  'glCopyConvolutionFilter2D', 'glCopyConvolutionFilter1D',
+  'glConvolutionParameteriv', 'glConvolutionParameteri',
+  'glConvolutionParameterfv', 'glConvolutionParameterf',
+  'glCopyColorSubTable', 'glGetColorTableParameteriv',
+  'glGetColorTableParameterfv', 'glCopyColorTable',
+  'glColorTableParameteriv', 'glColorTableParameterfv',
+  'isContextCompatible', 'versionProfile'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QOpenGLFunctions_1_2 that
+  Python can read are attributes, 6 in all: 'd_1_0_Core', 'd_1_1_Core',
+  'd_1_2_Core', 'd_1_0_Deprecated', 'd_1_1_Deprecated', 'd_1_2_Deprecated';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,15 +158,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum
     type, const GLvoid *pixels)': names 'GLvoid', which has no cute class
     yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexParameteriv(GLenum target, GLenum
-    pname, const GLint *params)': names 'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexParameterfv(GLenum target, GLenum
-    pname, const GLfloat *params)': names 'GLfloat', which has no cute class
-    yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glIndexubv(const GLubyte *c)': names
-    'GLubyte', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glDeleteTextures(GLsizei n, const GLuint
-    *textures)': names 'GLuint', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_1_2::glTexSubImage2D(GLenum target, GLint
     level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height,
     GLenum format, GLenum type, const GLvoid *pixels)': names 'GLvoid', which
@@ -159,226 +181,11 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_1_2::glDrawRangeElements(GLenum mode, GLuint
     start, GLuint end, GLsizei count, GLenum type, const GLvoid *indices)':
     names 'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glMultMatrixd(const GLdouble *m)': names
-    'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glMultMatrixf(const GLfloat *m)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glLoadMatrixd(const GLdouble *m)': names
-    'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glLoadMatrixf(const GLfloat *m)': names
-    'GLfloat', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_1_2::glDrawPixels(GLsizei width, GLsizei
     height, GLenum format, GLenum type, const GLvoid *pixels)': names
     'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glPixelMapusv(GLenum map, GLint mapsize,
-    const GLushort *values)': names 'GLushort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glPixelMapuiv(GLenum map, GLint mapsize,
-    const GLuint *values)': names 'GLuint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glPixelMapfv(GLenum map, GLint mapsize,
-    const GLfloat *values)': names 'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glEvalCoord2fv(const GLfloat *u)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glEvalCoord2dv(const GLdouble *u)':
-    names 'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glEvalCoord1fv(const GLfloat *u)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glEvalCoord1dv(const GLdouble *u)':
-    names 'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glMap2f(GLenum target, GLfloat u1,
-    GLfloat u2, GLint ustride, GLint uorder, GLfloat v1, GLfloat v2, GLint
-    vstride, GLint vorder, const GLfloat *points)': names 'GLfloat', which
-    has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glMap2d(GLenum target, GLdouble u1,
-    GLdouble u2, GLint ustride, GLint uorder, GLdouble v1, GLdouble v2, GLint
-    vstride, GLint vorder, const GLdouble *points)': names 'GLdouble', which
-    has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glMap1f(GLenum target, GLfloat u1,
-    GLfloat u2, GLint stride, GLint order, const GLfloat *points)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glMap1d(GLenum target, GLdouble u1,
-    GLdouble u2, GLint stride, GLint order, const GLdouble *points)': names
-    'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexGeniv(GLenum coord, GLenum pname,
-    const GLint *params)': names 'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexGenfv(GLenum coord, GLenum pname,
-    const GLfloat *params)': names 'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexGendv(GLenum coord, GLenum pname,
-    const GLdouble *params)': names 'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexEnviv(GLenum target, GLenum pname,
-    const GLint *params)': names 'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexEnvfv(GLenum target, GLenum pname,
-    const GLfloat *params)': names 'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glPolygonStipple(const GLubyte *mask)':
-    names 'GLubyte', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glMaterialiv(GLenum face, GLenum pname,
-    const GLint *params)': names 'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glMaterialfv(GLenum face, GLenum pname,
-    const GLfloat *params)': names 'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glLightModeliv(GLenum pname, const GLint
-    *params)': names 'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glLightModelfv(GLenum pname, const
-    GLfloat *params)': names 'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glLightiv(GLenum light, GLenum pname,
-    const GLint *params)': names 'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glLightfv(GLenum light, GLenum pname,
-    const GLfloat *params)': names 'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glFogiv(GLenum pname, const GLint
-    *params)': names 'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glFogfv(GLenum pname, const GLfloat
-    *params)': names 'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glClipPlane(GLenum plane, const GLdouble
-    *equation)': names 'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glVertex4sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glVertex4iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glVertex4fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glVertex4dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glVertex3sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glVertex3iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glVertex3fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glVertex3dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glVertex2sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glVertex2iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glVertex2fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glVertex2dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord4sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord4iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord4fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord4dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord3sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord3iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord3fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord3dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord2sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord2iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord2fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord2dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord1sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord1iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord1fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glTexCoord1dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRectsv(const GLshort *v1, const
-    GLshort *v2)': names 'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRectiv(const GLint *v1, const GLint
-    *v2)': names 'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRectfv(const GLfloat *v1, const
-    GLfloat *v2)': names 'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRectdv(const GLdouble *v1, const
-    GLdouble *v2)': names 'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRasterPos4sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRasterPos4iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRasterPos4fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRasterPos4dv(const GLdouble *v)':
-    names 'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRasterPos3sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRasterPos3iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRasterPos3fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRasterPos3dv(const GLdouble *v)':
-    names 'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRasterPos2sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRasterPos2iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRasterPos2fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glRasterPos2dv(const GLdouble *v)':
-    names 'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glNormal3sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glNormal3iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glNormal3fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glNormal3dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glNormal3bv(const GLbyte *v)': names
-    'GLbyte', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glIndexsv(const GLshort *c)': names
-    'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glIndexiv(const GLint *c)': names
-    'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glIndexfv(const GLfloat *c)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glIndexdv(const GLdouble *c)': names
-    'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glEdgeFlagv(const GLboolean *flag)':
-    names 'GLboolean', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor4usv(const GLushort *v)': names
-    'GLushort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor4uiv(const GLuint *v)': names
-    'GLuint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor4ubv(const GLubyte *v)': names
-    'GLubyte', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor4sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor4iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor4fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor4dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor4bv(const GLbyte *v)': names
-    'GLbyte', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor3usv(const GLushort *v)': names
-    'GLushort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor3uiv(const GLuint *v)': names
-    'GLuint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor3ubv(const GLubyte *v)': names
-    'GLubyte', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor3sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor3iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor3fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor3dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColor3bv(const GLbyte *v)': names
-    'GLbyte', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glBitmap(GLsizei width, GLsizei height,
-    GLfloat xorig, GLfloat yorig, GLfloat xmove, GLfloat ymove, const GLubyte
-    *bitmap)': names 'GLubyte', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_1_2::glCallLists(GLsizei n, GLenum type,
     const GLvoid *lists)': names 'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glPrioritizeTextures(GLsizei n, const
-    GLuint *textures, const GLfloat *priorities)': names 'GLuint', which has
-    no cute class yet.
-  - Qt's 'GLboolean QOpenGLFunctions_1_2::glAreTexturesResident(GLsizei n,
-    const GLuint *textures, GLboolean *residences)': names 'GLuint', which
-    has no cute class yet.
   - Qt's 'void QOpenGLFunctions_1_2::glVertexPointer(GLint size, GLenum type,
     GLsizei stride, const GLvoid *pointer)': names 'GLvoid', which has no
     cute class yet.
@@ -415,12 +222,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
   - Qt's 'void QOpenGLFunctions_1_2::glGetConvolutionFilter(GLenum target,
     GLenum format, GLenum type, GLvoid *image)': names 'GLvoid', which has no
     cute class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glConvolutionParameteriv(GLenum target,
-    GLenum pname, const GLint *params)': names 'GLint', which has no cute
-    class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glConvolutionParameterfv(GLenum target,
-    GLenum pname, const GLfloat *params)': names 'GLfloat', which has no cute
-    class yet.
   - Qt's 'void QOpenGLFunctions_1_2::glConvolutionFilter2D(GLenum target,
     GLenum internalformat, GLsizei width, GLsizei height, GLenum format,
     GLenum type, const GLvoid *image)': names 'GLvoid', which has no cute
@@ -433,12 +234,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     names 'GLvoid', which has no cute class yet.
   - Qt's 'void QOpenGLFunctions_1_2::glGetColorTable(GLenum target, GLenum
     format, GLenum type, GLvoid *table)': names 'GLvoid', which has no cute
-    class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColorTableParameteriv(GLenum target,
-    GLenum pname, const GLint *params)': names 'GLint', which has no cute
-    class yet.
-  - Qt's 'void QOpenGLFunctions_1_2::glColorTableParameterfv(GLenum target,
-    GLenum pname, const GLfloat *params)': names 'GLfloat', which has no cute
     class yet.
   - Qt's 'void QOpenGLFunctions_1_2::glColorTable(GLenum target, GLenum
     internalformat, GLsizei width, GLenum format, GLenum type, const GLvoid
@@ -456,44 +251,17 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     is as in C++.
   - Python never removes the C++ QOpenGLFunctions_1_2.
   - Each name of Qt's QOpenGLFunctions_1_2 that has no cute function yet,
-    'glAreTexturesResident', 'glBitmap', 'glCallLists', 'glClipPlane',
-    'glColor3bv', 'glColor3dv', 'glColor3fv', 'glColor3iv', 'glColor3sv',
-    'glColor3ubv', 'glColor3uiv', 'glColor3usv', 'glColor4bv', 'glColor4dv',
-    'glColor4fv', 'glColor4iv', 'glColor4sv', 'glColor4ubv', 'glColor4uiv',
-    'glColor4usv', 'glColorPointer', 'glColorSubTable', 'glColorTable',
-    'glColorTableParameterfv', 'glColorTableParameteriv',
-    'glConvolutionFilter1D', 'glConvolutionFilter2D',
-    'glConvolutionParameterfv', 'glConvolutionParameteriv',
-    'glDeleteTextures', 'glDrawElements', 'glDrawPixels',
-    'glDrawRangeElements', 'glEdgeFlagPointer', 'glEdgeFlagv',
-    'glEvalCoord1dv', 'glEvalCoord1fv', 'glEvalCoord2dv', 'glEvalCoord2fv',
-    'glFogfv', 'glFogiv', 'glGetColorTable', 'glGetConvolutionFilter',
-    'glGetHistogram', 'glGetMinmax', 'glGetPointerv', 'glGetSeparableFilter',
-    'glGetString', 'glGetTexImage', 'glIndexPointer', 'glIndexdv',
-    'glIndexfv', 'glIndexiv', 'glIndexsv', 'glIndexubv',
-    'glInterleavedArrays', 'glLightModelfv', 'glLightModeliv', 'glLightfv',
-    'glLightiv', 'glLoadMatrixd', 'glLoadMatrixf', 'glMap1d', 'glMap1f',
-    'glMap2d', 'glMap2f', 'glMaterialfv', 'glMaterialiv', 'glMultMatrixd',
-    'glMultMatrixf', 'glNormal3bv', 'glNormal3dv', 'glNormal3fv',
-    'glNormal3iv', 'glNormal3sv', 'glNormalPointer', 'glPixelMapfv',
-    'glPixelMapuiv', 'glPixelMapusv', 'glPolygonStipple',
-    'glPrioritizeTextures', 'glRasterPos2dv', 'glRasterPos2fv',
-    'glRasterPos2iv', 'glRasterPos2sv', 'glRasterPos3dv', 'glRasterPos3fv',
-    'glRasterPos3iv', 'glRasterPos3sv', 'glRasterPos4dv', 'glRasterPos4fv',
-    'glRasterPos4iv', 'glRasterPos4sv', 'glReadPixels', 'glRectdv',
-    'glRectfv', 'glRectiv', 'glRectsv', 'glSeparableFilter2D',
-    'glTexCoord1dv', 'glTexCoord1fv', 'glTexCoord1iv', 'glTexCoord1sv',
-    'glTexCoord2dv', 'glTexCoord2fv', 'glTexCoord2iv', 'glTexCoord2sv',
-    'glTexCoord3dv', 'glTexCoord3fv', 'glTexCoord3iv', 'glTexCoord3sv',
-    'glTexCoord4dv', 'glTexCoord4fv', 'glTexCoord4iv', 'glTexCoord4sv',
-    'glTexCoordPointer', 'glTexEnvfv', 'glTexEnviv', 'glTexGendv',
-    'glTexGenfv', 'glTexGeniv', 'glTexImage1D', 'glTexImage2D',
-    'glTexImage3D', 'glTexParameterfv', 'glTexParameteriv',
-    'glTexSubImage1D', 'glTexSubImage2D', 'glTexSubImage3D', 'glVertex2dv',
-    'glVertex2fv', 'glVertex2iv', 'glVertex2sv', 'glVertex3dv',
-    'glVertex3fv', 'glVertex3iv', 'glVertex3sv', 'glVertex4dv',
-    'glVertex4fv', 'glVertex4iv', 'glVertex4sv', 'glVertexPointer', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'glCallLists', 'glColorPointer', 'glColorSubTable', 'glColorTable',
+    'glConvolutionFilter1D', 'glConvolutionFilter2D', 'glDrawElements',
+    'glDrawPixels', 'glDrawRangeElements', 'glEdgeFlagPointer',
+    'glGetColorTable', 'glGetConvolutionFilter', 'glGetHistogram',
+    'glGetMinmax', 'glGetPointerv', 'glGetSeparableFilter', 'glGetString',
+    'glGetTexImage', 'glIndexPointer', 'glInterleavedArrays',
+    'glNormalPointer', 'glReadPixels', 'glSeparableFilter2D',
+    'glTexCoordPointer', 'glTexImage1D', 'glTexImage2D', 'glTexImage3D',
+    'glTexSubImage1D', 'glTexSubImage2D', 'glTexSubImage3D',
+    'glVertexPointer', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -567,6 +335,17 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLFunctions_1_2, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_1_0_Core = Field()
+  d_1_1_Core = Field()
+  d_1_2_Core = Field()
+  d_1_0_Deprecated = Field()
+  d_1_1_Deprecated = Field()
+  d_1_2_Deprecated = Field()
 
   #  Virtual Variables
 
@@ -574,9 +353,216 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d_1_0_Core.GET
+  def _getD_1_0_Core(self) -> Optional[QOpenGLFunctions_1_0_CoreBackend]:
+    """
+    Reads Qt's data member 'QOpenGLFunctions_1_0_CoreBackend *
+    QOpenGLFunctions_1_2::d_1_0_Core'.
+    """
+    #  reads the data member QOpenGLFunctions_1_0_CoreBackend *
+    #      QOpenGLFunctions_1_2::d_1_0_Core
+    address = self.uglySide.call(
+        'ritual_get_20QOpenGLFunctions_1_210d_1_0_Core',
+    )
+    from . import QOpenGLFunctions_1_0_CoreBackend
+    return QOpenGLFunctions_1_0_CoreBackend._cuteAt(address)
+
+  @d_1_1_Core.GET
+  def _getD_1_1_Core(self) -> Optional[QOpenGLFunctions_1_1_CoreBackend]:
+    """
+    Reads Qt's data member 'QOpenGLFunctions_1_1_CoreBackend *
+    QOpenGLFunctions_1_2::d_1_1_Core'.
+    """
+    #  reads the data member QOpenGLFunctions_1_1_CoreBackend *
+    #      QOpenGLFunctions_1_2::d_1_1_Core
+    address = self.uglySide.call(
+        'ritual_get_20QOpenGLFunctions_1_210d_1_1_Core',
+    )
+    from . import QOpenGLFunctions_1_1_CoreBackend
+    return QOpenGLFunctions_1_1_CoreBackend._cuteAt(address)
+
+  @d_1_2_Core.GET
+  def _getD_1_2_Core(self) -> Optional[QOpenGLFunctions_1_2_CoreBackend]:
+    """
+    Reads Qt's data member 'QOpenGLFunctions_1_2_CoreBackend *
+    QOpenGLFunctions_1_2::d_1_2_Core'.
+    """
+    #  reads the data member QOpenGLFunctions_1_2_CoreBackend *
+    #      QOpenGLFunctions_1_2::d_1_2_Core
+    address = self.uglySide.call(
+        'ritual_get_20QOpenGLFunctions_1_210d_1_2_Core',
+    )
+    from . import QOpenGLFunctions_1_2_CoreBackend
+    return QOpenGLFunctions_1_2_CoreBackend._cuteAt(address)
+
+  @d_1_0_Deprecated.GET
+  def _getD_1_0_Deprecated(
+      self,
+  ) -> Optional[QOpenGLFunctions_1_0_DeprecatedBackend]:
+    """
+    Reads Qt's data member 'QOpenGLFunctions_1_0_DeprecatedBackend *
+    QOpenGLFunctions_1_2::d_1_0_Deprecated'.
+    """
+    #  reads the data member QOpenGLFunctions_1_0_DeprecatedBackend *
+    #      QOpenGLFunctions_1_2::d_1_0_Deprecated
+    address = self.uglySide.call(
+        'ritual_get_20QOpenGLFunctions_1_216d_1_0_Deprecated',
+    )
+    from . import QOpenGLFunctions_1_0_DeprecatedBackend
+    return QOpenGLFunctions_1_0_DeprecatedBackend._cuteAt(address)
+
+  @d_1_1_Deprecated.GET
+  def _getD_1_1_Deprecated(
+      self,
+  ) -> Optional[QOpenGLFunctions_1_1_DeprecatedBackend]:
+    """
+    Reads Qt's data member 'QOpenGLFunctions_1_1_DeprecatedBackend *
+    QOpenGLFunctions_1_2::d_1_1_Deprecated'.
+    """
+    #  reads the data member QOpenGLFunctions_1_1_DeprecatedBackend *
+    #      QOpenGLFunctions_1_2::d_1_1_Deprecated
+    address = self.uglySide.call(
+        'ritual_get_20QOpenGLFunctions_1_216d_1_1_Deprecated',
+    )
+    from . import QOpenGLFunctions_1_1_DeprecatedBackend
+    return QOpenGLFunctions_1_1_DeprecatedBackend._cuteAt(address)
+
+  @d_1_2_Deprecated.GET
+  def _getD_1_2_Deprecated(
+      self,
+  ) -> Optional[QOpenGLFunctions_1_2_DeprecatedBackend]:
+    """
+    Reads Qt's data member 'QOpenGLFunctions_1_2_DeprecatedBackend *
+    QOpenGLFunctions_1_2::d_1_2_Deprecated'.
+    """
+    #  reads the data member QOpenGLFunctions_1_2_DeprecatedBackend *
+    #      QOpenGLFunctions_1_2::d_1_2_Deprecated
+    address = self.uglySide.call(
+        'ritual_get_20QOpenGLFunctions_1_216d_1_2_Deprecated',
+    )
+    from . import QOpenGLFunctions_1_2_DeprecatedBackend
+    return QOpenGLFunctions_1_2_DeprecatedBackend._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_1_0_Core.SET
+  def _setD_1_0_Core(self, value: QOpenGLFunctions_1_0_CoreBackend) -> None:
+    """
+    Writes Qt's data member 'QOpenGLFunctions_1_0_CoreBackend *
+    QOpenGLFunctions_1_2::d_1_0_Core'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QOpenGLFunctions_1_0_CoreBackend
+    if not isinstance(value, (QOpenGLFunctions_1_0_CoreBackend, NoneType)):
+      raise TypeException(
+          'd_1_0_Core', value, QOpenGLFunctions_1_0_CoreBackend, NoneType)
+    #  writes the data member QOpenGLFunctions_1_0_CoreBackend *
+    #      QOpenGLFunctions_1_2::d_1_0_Core
+    self.uglySide.call(
+        'ritual_set_20QOpenGLFunctions_1_210d_1_0_Core',
+        self._addressOf(value),
+    )
+
+  @d_1_1_Core.SET
+  def _setD_1_1_Core(self, value: QOpenGLFunctions_1_1_CoreBackend) -> None:
+    """
+    Writes Qt's data member 'QOpenGLFunctions_1_1_CoreBackend *
+    QOpenGLFunctions_1_2::d_1_1_Core'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QOpenGLFunctions_1_1_CoreBackend
+    if not isinstance(value, (QOpenGLFunctions_1_1_CoreBackend, NoneType)):
+      raise TypeException(
+          'd_1_1_Core', value, QOpenGLFunctions_1_1_CoreBackend, NoneType)
+    #  writes the data member QOpenGLFunctions_1_1_CoreBackend *
+    #      QOpenGLFunctions_1_2::d_1_1_Core
+    self.uglySide.call(
+        'ritual_set_20QOpenGLFunctions_1_210d_1_1_Core',
+        self._addressOf(value),
+    )
+
+  @d_1_2_Core.SET
+  def _setD_1_2_Core(self, value: QOpenGLFunctions_1_2_CoreBackend) -> None:
+    """
+    Writes Qt's data member 'QOpenGLFunctions_1_2_CoreBackend *
+    QOpenGLFunctions_1_2::d_1_2_Core'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QOpenGLFunctions_1_2_CoreBackend
+    if not isinstance(value, (QOpenGLFunctions_1_2_CoreBackend, NoneType)):
+      raise TypeException(
+          'd_1_2_Core', value, QOpenGLFunctions_1_2_CoreBackend, NoneType)
+    #  writes the data member QOpenGLFunctions_1_2_CoreBackend *
+    #      QOpenGLFunctions_1_2::d_1_2_Core
+    self.uglySide.call(
+        'ritual_set_20QOpenGLFunctions_1_210d_1_2_Core',
+        self._addressOf(value),
+    )
+
+  @d_1_0_Deprecated.SET
+  def _setD_1_0_Deprecated(
+      self,
+      value: QOpenGLFunctions_1_0_DeprecatedBackend,
+  ) -> None:
+    """
+    Writes Qt's data member 'QOpenGLFunctions_1_0_DeprecatedBackend *
+    QOpenGLFunctions_1_2::d_1_0_Deprecated'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLFunctions_1_0_DeprecatedBackend
+    if not isinstance(value, (QOpenGLFunctions_1_0_DeprecatedBackend, NoneType)):
+      raise TypeException(
+          'd_1_0_Deprecated', value, QOpenGLFunctions_1_0_DeprecatedBackend, NoneType)
+    #  writes the data member QOpenGLFunctions_1_0_DeprecatedBackend *
+    #      QOpenGLFunctions_1_2::d_1_0_Deprecated
+    self.uglySide.call(
+        'ritual_set_20QOpenGLFunctions_1_216d_1_0_Deprecated',
+        self._addressOf(value),
+    )
+
+  @d_1_1_Deprecated.SET
+  def _setD_1_1_Deprecated(
+      self,
+      value: QOpenGLFunctions_1_1_DeprecatedBackend,
+  ) -> None:
+    """
+    Writes Qt's data member 'QOpenGLFunctions_1_1_DeprecatedBackend *
+    QOpenGLFunctions_1_2::d_1_1_Deprecated'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLFunctions_1_1_DeprecatedBackend
+    if not isinstance(value, (QOpenGLFunctions_1_1_DeprecatedBackend, NoneType)):
+      raise TypeException(
+          'd_1_1_Deprecated', value, QOpenGLFunctions_1_1_DeprecatedBackend, NoneType)
+    #  writes the data member QOpenGLFunctions_1_1_DeprecatedBackend *
+    #      QOpenGLFunctions_1_2::d_1_1_Deprecated
+    self.uglySide.call(
+        'ritual_set_20QOpenGLFunctions_1_216d_1_1_Deprecated',
+        self._addressOf(value),
+    )
+
+  @d_1_2_Deprecated.SET
+  def _setD_1_2_Deprecated(
+      self,
+      value: QOpenGLFunctions_1_2_DeprecatedBackend,
+  ) -> None:
+    """
+    Writes Qt's data member 'QOpenGLFunctions_1_2_DeprecatedBackend *
+    QOpenGLFunctions_1_2::d_1_2_Deprecated'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLFunctions_1_2_DeprecatedBackend
+    if not isinstance(value, (QOpenGLFunctions_1_2_DeprecatedBackend, NoneType)):
+      raise TypeException(
+          'd_1_2_Deprecated', value, QOpenGLFunctions_1_2_DeprecatedBackend, NoneType)
+    #  writes the data member QOpenGLFunctions_1_2_DeprecatedBackend *
+    #      QOpenGLFunctions_1_2::d_1_2_Deprecated
+    self.uglySide.call(
+        'ritual_set_20QOpenGLFunctions_1_216d_1_2_Deprecated',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1401,6 +1387,36 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_212glDrawBufferEj', mode,
     )
 
+  @overload(int, int, list)
+  def glTexParameteriv(self, target: int, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexParameteriv(GLenum target,
+    GLenum pname, const GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexParameteriv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexParameteriv(GLenum target, GLenum
+    #      pname, const GLint *params)
+    params = (ctypes.c_int * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_216glTexParameterivEjjPKi',
+        target, pname, ctypes.addressof(params),
+    )
+
   @overload(int, int, int)
   def glTexParameteri(self, target: int, pname: int, param: int) -> None:
     """
@@ -1427,6 +1443,36 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_215glTexParameteriEjji',
         target, pname, param,
+    )
+
+  @overload(int, int, list)
+  def glTexParameterfv(self, target: int, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexParameterfv(GLenum target,
+    GLenum pname, const GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexParameterfv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexParameterfv(GLenum target, GLenum
+    #      pname, const GLfloat *params)
+    params = (ctypes.c_float * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_216glTexParameterfvEjjPKf',
+        target, pname, ctypes.addressof(params),
     )
 
   @overload(int, int, float)
@@ -1607,6 +1653,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glCullFace(GLenum mode)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_210glCullFaceEj', mode)
 
+  @overload(list)
+  def glIndexubv(self, c: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glIndexubv(const GLubyte *c)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glIndexubv
+
+    Parameters
+    ----------
+
+    c : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glIndexubv(const GLubyte *c)
+    c = (ctypes.c_ubyte * len(c))(*c)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glIndexubvEPKh',
+        ctypes.addressof(c),
+    )
+
   @overload(int)
   def glIndexub(self, c: int) -> None:
     """
@@ -1671,6 +1739,33 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         n, ctypes.addressof(textures),
     )
     return textures.value
+
+  @overload(int, list)
+  def glDeleteTextures(self, n: int, textures: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glDeleteTextures(GLsizei n, const
+    GLuint *textures)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glDeleteTextures
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    textures : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glDeleteTextures(GLsizei n, const GLuint
+    #      *textures)
+    textures = (ctypes.c_uint * len(textures))(*textures)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_216glDeleteTexturesEiPKj',
+        n, ctypes.addressof(textures),
+    )
 
   @overload(int, int)
   def glBindTexture(self, target: int, texture: int) -> None:
@@ -2298,6 +2393,50 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         left, right, bottom, top, zNear, zFar,
     )
 
+  @overload(list)
+  def glMultMatrixd(self, m: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glMultMatrixd(const GLdouble *m)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glMultMatrixd
+
+    Parameters
+    ----------
+
+    m : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glMultMatrixd(const GLdouble *m)
+    m = (ctypes.c_double * len(m))(*m)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glMultMatrixdEPKd',
+        ctypes.addressof(m),
+    )
+
+  @overload(list)
+  def glMultMatrixf(self, m: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glMultMatrixf(const GLfloat *m)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glMultMatrixf
+
+    Parameters
+    ----------
+
+    m : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glMultMatrixf(const GLfloat *m)
+    m = (ctypes.c_float * len(m))(*m)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glMultMatrixfEPKf',
+        ctypes.addressof(m),
+    )
+
   @overload(int)
   def glMatrixMode(self, mode: int) -> None:
     """
@@ -2315,6 +2454,50 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glMatrixMode(GLenum mode)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_212glMatrixModeEj', mode,
+    )
+
+  @overload(list)
+  def glLoadMatrixd(self, m: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glLoadMatrixd(const GLdouble *m)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glLoadMatrixd
+
+    Parameters
+    ----------
+
+    m : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glLoadMatrixd(const GLdouble *m)
+    m = (ctypes.c_double * len(m))(*m)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glLoadMatrixdEPKd',
+        ctypes.addressof(m),
+    )
+
+  @overload(list)
+  def glLoadMatrixf(self, m: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glLoadMatrixf(const GLfloat *m)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glLoadMatrixf
+
+    Parameters
+    ----------
+
+    m : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glLoadMatrixf(const GLfloat *m)
+    m = (ctypes.c_float * len(m))(*m)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glLoadMatrixfEPKf',
+        ctypes.addressof(m),
     )
 
   def glLoadIdentity(self) -> None:
@@ -2969,6 +3152,96 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         x, y, width, height, type,
     )
 
+  @overload(int, int, list)
+  def glPixelMapusv(self, map: int, mapsize: int, values: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glPixelMapusv(GLenum map, GLint
+    mapsize, const GLushort *values)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glPixelMapusv
+
+    Parameters
+    ----------
+
+    map : int
+      Passed on as it is.
+
+    mapsize : int
+      Passed on as it is.
+
+    values : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glPixelMapusv(GLenum map, GLint mapsize,
+    #      const GLushort *values)
+    values = (ctypes.c_ushort * len(values))(*values)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glPixelMapusvEjiPKt',
+        map, mapsize, ctypes.addressof(values),
+    )
+
+  @overload(int, int, list)
+  def glPixelMapuiv(self, map: int, mapsize: int, values: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glPixelMapuiv(GLenum map, GLint
+    mapsize, const GLuint *values)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glPixelMapuiv
+
+    Parameters
+    ----------
+
+    map : int
+      Passed on as it is.
+
+    mapsize : int
+      Passed on as it is.
+
+    values : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glPixelMapuiv(GLenum map, GLint mapsize,
+    #      const GLuint *values)
+    values = (ctypes.c_uint * len(values))(*values)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glPixelMapuivEjiPKj',
+        map, mapsize, ctypes.addressof(values),
+    )
+
+  @overload(int, int, list)
+  def glPixelMapfv(self, map: int, mapsize: int, values: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glPixelMapfv(GLenum map, GLint
+    mapsize, const GLfloat *values)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glPixelMapfv
+
+    Parameters
+    ----------
+
+    map : int
+      Passed on as it is.
+
+    mapsize : int
+      Passed on as it is.
+
+    values : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glPixelMapfv(GLenum map, GLint mapsize,
+    #      const GLfloat *values)
+    values = (ctypes.c_float * len(values))(*values)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_212glPixelMapfvEjiPKf',
+        map, mapsize, ctypes.addressof(values),
+    )
+
   @overload(int, int)
   def glPixelTransferi(self, pname: int, param: int) -> None:
     """
@@ -3170,6 +3443,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_211glEvalMesh1Ejii', mode, i1, i2,
     )
 
+  @overload(list)
+  def glEvalCoord2fv(self, u: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glEvalCoord2fv(const GLfloat *u)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glEvalCoord2fv
+
+    Parameters
+    ----------
+
+    u : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glEvalCoord2fv(const GLfloat *u)
+    u = (ctypes.c_float * len(u))(*u)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glEvalCoord2fvEPKf',
+        ctypes.addressof(u),
+    )
+
   @overload(float, float)
   def glEvalCoord2f(self, u: float, v: float) -> None:
     """
@@ -3191,6 +3486,29 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glEvalCoord2f(GLfloat u, GLfloat v)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_213glEvalCoord2fEff', u, v,
+    )
+
+  @overload(list)
+  def glEvalCoord2dv(self, u: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glEvalCoord2dv(const GLdouble
+    *u)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glEvalCoord2dv
+
+    Parameters
+    ----------
+
+    u : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glEvalCoord2dv(const GLdouble *u)
+    u = (ctypes.c_double * len(u))(*u)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glEvalCoord2dvEPKd',
+        ctypes.addressof(u),
     )
 
   @overload(float, float)
@@ -3216,6 +3534,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_213glEvalCoord2dEdd', u, v,
     )
 
+  @overload(list)
+  def glEvalCoord1fv(self, u: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glEvalCoord1fv(const GLfloat *u)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glEvalCoord1fv
+
+    Parameters
+    ----------
+
+    u : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glEvalCoord1fv(const GLfloat *u)
+    u = (ctypes.c_float * len(u))(*u)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glEvalCoord1fvEPKf',
+        ctypes.addressof(u),
+    )
+
   @overload(float)
   def glEvalCoord1f(self, u: float) -> None:
     """
@@ -3232,6 +3572,29 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     """
     #  void QOpenGLFunctions_1_2::glEvalCoord1f(GLfloat u)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_213glEvalCoord1fEf', u)
+
+  @overload(list)
+  def glEvalCoord1dv(self, u: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glEvalCoord1dv(const GLdouble
+    *u)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glEvalCoord1dv
+
+    Parameters
+    ----------
+
+    u : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glEvalCoord1dv(const GLdouble *u)
+    u = (ctypes.c_double * len(u))(*u)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glEvalCoord1dvEPKd',
+        ctypes.addressof(u),
+    )
 
   @overload(float)
   def glEvalCoord1d(self, u: float) -> None:
@@ -3392,6 +3755,228 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #      u2)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_211glMapGrid1dEidd', un, u1, u2,
+    )
+
+  @overload(int, float, float, int, int, float, float, int, int, list)
+  def glMap2f(
+      self,
+      target: int,
+      u1: float,
+      u2: float,
+      ustride: int,
+      uorder: int,
+      v1: float,
+      v2: float,
+      vstride: int,
+      vorder: int,
+      points: list,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glMap2f(GLenum target, GLfloat u1,
+    GLfloat u2, GLint ustride, GLint uorder, GLfloat v1, GLfloat v2, GLint
+    vstride, GLint vorder, const GLfloat *points)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glMap2f
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    u1 : float
+      Passed on as it is.
+
+    u2 : float
+      Passed on as it is.
+
+    ustride : int
+      Passed on as it is.
+
+    uorder : int
+      Passed on as it is.
+
+    v1 : float
+      Passed on as it is.
+
+    v2 : float
+      Passed on as it is.
+
+    vstride : int
+      Passed on as it is.
+
+    vorder : int
+      Passed on as it is.
+
+    points : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glMap2f(GLenum target, GLfloat u1, GLfloat
+    #      u2, GLint ustride, GLint uorder, GLfloat v1, GLfloat v2, GLint
+    #      vstride, GLint vorder, const GLfloat *points)
+    points = (ctypes.c_float * len(points))(*points)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_27glMap2fEjffiiffiiPKf',
+        target, u1, u2, ustride, uorder, v1, v2, vstride, vorder,
+        ctypes.addressof(points),
+    )
+
+  @overload(int, float, float, int, int, float, float, int, int, list)
+  def glMap2d(
+      self,
+      target: int,
+      u1: float,
+      u2: float,
+      ustride: int,
+      uorder: int,
+      v1: float,
+      v2: float,
+      vstride: int,
+      vorder: int,
+      points: list,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glMap2d(GLenum target, GLdouble
+    u1, GLdouble u2, GLint ustride, GLint uorder, GLdouble v1, GLdouble v2,
+    GLint vstride, GLint vorder, const GLdouble *points)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glMap2d
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    u1 : float
+      Passed on as it is.
+
+    u2 : float
+      Passed on as it is.
+
+    ustride : int
+      Passed on as it is.
+
+    uorder : int
+      Passed on as it is.
+
+    v1 : float
+      Passed on as it is.
+
+    v2 : float
+      Passed on as it is.
+
+    vstride : int
+      Passed on as it is.
+
+    vorder : int
+      Passed on as it is.
+
+    points : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glMap2d(GLenum target, GLdouble u1,
+    #      GLdouble u2, GLint ustride, GLint uorder, GLdouble v1, GLdouble
+    #      v2, GLint vstride, GLint vorder, const GLdouble *points)
+    points = (ctypes.c_double * len(points))(*points)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_27glMap2dEjddiiddiiPKd',
+        target, u1, u2, ustride, uorder, v1, v2, vstride, vorder,
+        ctypes.addressof(points),
+    )
+
+  @overload(int, float, float, int, int, list)
+  def glMap1f(
+      self,
+      target: int,
+      u1: float,
+      u2: float,
+      stride: int,
+      order: int,
+      points: list,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glMap1f(GLenum target, GLfloat u1,
+    GLfloat u2, GLint stride, GLint order, const GLfloat *points)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glMap1f
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    u1 : float
+      Passed on as it is.
+
+    u2 : float
+      Passed on as it is.
+
+    stride : int
+      Passed on as it is.
+
+    order : int
+      Passed on as it is.
+
+    points : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glMap1f(GLenum target, GLfloat u1, GLfloat
+    #      u2, GLint stride, GLint order, const GLfloat *points)
+    points = (ctypes.c_float * len(points))(*points)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_27glMap1fEjffiiPKf',
+        target, u1, u2, stride, order, ctypes.addressof(points),
+    )
+
+  @overload(int, float, float, int, int, list)
+  def glMap1d(
+      self,
+      target: int,
+      u1: float,
+      u2: float,
+      stride: int,
+      order: int,
+      points: list,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glMap1d(GLenum target, GLdouble
+    u1, GLdouble u2, GLint stride, GLint order, const GLdouble *points)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glMap1d
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    u1 : float
+      Passed on as it is.
+
+    u2 : float
+      Passed on as it is.
+
+    stride : int
+      Passed on as it is.
+
+    order : int
+      Passed on as it is.
+
+    points : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glMap1d(GLenum target, GLdouble u1,
+    #      GLdouble u2, GLint stride, GLint order, const GLdouble *points)
+    points = (ctypes.c_double * len(points))(*points)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_27glMap1dEjddiiPKd',
+        target, u1, u2, stride, order, ctypes.addressof(points),
     )
 
   @overload(int)
@@ -3673,6 +4258,36 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     )
     return buffer.value
 
+  @overload(int, int, list)
+  def glTexGeniv(self, coord: int, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexGeniv(GLenum coord, GLenum
+    pname, const GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexGeniv
+
+    Parameters
+    ----------
+
+    coord : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexGeniv(GLenum coord, GLenum pname,
+    #      const GLint *params)
+    params = (ctypes.c_int * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glTexGenivEjjPKi',
+        coord, pname, ctypes.addressof(params),
+    )
+
   @overload(int, int, int)
   def glTexGeni(self, coord: int, pname: int, param: int) -> None:
     """
@@ -3698,6 +4313,36 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #      param)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_29glTexGeniEjji', coord, pname, param,
+    )
+
+  @overload(int, int, list)
+  def glTexGenfv(self, coord: int, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexGenfv(GLenum coord, GLenum
+    pname, const GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexGenfv
+
+    Parameters
+    ----------
+
+    coord : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexGenfv(GLenum coord, GLenum pname,
+    #      const GLfloat *params)
+    params = (ctypes.c_float * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glTexGenfvEjjPKf',
+        coord, pname, ctypes.addressof(params),
     )
 
   @overload(int, int, float)
@@ -3727,6 +4372,36 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_29glTexGenfEjjf', coord, pname, param,
     )
 
+  @overload(int, int, list)
+  def glTexGendv(self, coord: int, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexGendv(GLenum coord, GLenum
+    pname, const GLdouble *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexGendv
+
+    Parameters
+    ----------
+
+    coord : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexGendv(GLenum coord, GLenum pname,
+    #      const GLdouble *params)
+    params = (ctypes.c_double * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glTexGendvEjjPKd',
+        coord, pname, ctypes.addressof(params),
+    )
+
   @overload(int, int, float)
   def glTexGend(self, coord: int, pname: int, param: float) -> None:
     """
@@ -3752,6 +4427,36 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #      GLdouble param)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_29glTexGendEjjd', coord, pname, param,
+    )
+
+  @overload(int, int, list)
+  def glTexEnviv(self, target: int, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexEnviv(GLenum target, GLenum
+    pname, const GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexEnviv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexEnviv(GLenum target, GLenum pname,
+    #      const GLint *params)
+    params = (ctypes.c_int * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glTexEnvivEjjPKi',
+        target, pname, ctypes.addressof(params),
     )
 
   @overload(int, int, int)
@@ -3780,6 +4485,36 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_29glTexEnviEjji',
         target, pname, param,
+    )
+
+  @overload(int, int, list)
+  def glTexEnvfv(self, target: int, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexEnvfv(GLenum target, GLenum
+    pname, const GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexEnvfv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexEnvfv(GLenum target, GLenum pname,
+    #      const GLfloat *params)
+    params = (ctypes.c_float * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glTexEnvfvEjjPKf',
+        target, pname, ctypes.addressof(params),
     )
 
   @overload(int, int, float)
@@ -3829,6 +4564,59 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_212glShadeModelEj', mode,
     )
 
+  @overload(list)
+  def glPolygonStipple(self, mask: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glPolygonStipple(const GLubyte
+    *mask)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glPolygonStipple
+
+    Parameters
+    ----------
+
+    mask : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glPolygonStipple(const GLubyte *mask)
+    mask = (ctypes.c_ubyte * len(mask))(*mask)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_216glPolygonStippleEPKh',
+        ctypes.addressof(mask),
+    )
+
+  @overload(int, int, list)
+  def glMaterialiv(self, face: int, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glMaterialiv(GLenum face, GLenum
+    pname, const GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glMaterialiv
+
+    Parameters
+    ----------
+
+    face : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glMaterialiv(GLenum face, GLenum pname,
+    #      const GLint *params)
+    params = (ctypes.c_int * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_212glMaterialivEjjPKi',
+        face, pname, ctypes.addressof(params),
+    )
+
   @overload(int, int, int)
   def glMateriali(self, face: int, pname: int, param: int) -> None:
     """
@@ -3855,6 +4643,36 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_211glMaterialiEjji',
         face, pname, param,
+    )
+
+  @overload(int, int, list)
+  def glMaterialfv(self, face: int, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glMaterialfv(GLenum face, GLenum
+    pname, const GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glMaterialfv
+
+    Parameters
+    ----------
+
+    face : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glMaterialfv(GLenum face, GLenum pname,
+    #      const GLfloat *params)
+    params = (ctypes.c_float * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_212glMaterialfvEjjPKf',
+        face, pname, ctypes.addressof(params),
     )
 
   @overload(int, int, float)
@@ -3909,6 +4727,33 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_213glLineStippleEit', factor, pattern,
     )
 
+  @overload(int, list)
+  def glLightModeliv(self, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glLightModeliv(GLenum pname, const
+    GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glLightModeliv
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glLightModeliv(GLenum pname, const GLint
+    #      *params)
+    params = (ctypes.c_int * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glLightModelivEjPKi',
+        pname, ctypes.addressof(params),
+    )
+
   @overload(int, int)
   def glLightModeli(self, pname: int, param: int) -> None:
     """
@@ -3932,6 +4777,33 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_213glLightModeliEji', pname, param,
     )
 
+  @overload(int, list)
+  def glLightModelfv(self, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glLightModelfv(GLenum pname, const
+    GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glLightModelfv
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glLightModelfv(GLenum pname, const GLfloat
+    #      *params)
+    params = (ctypes.c_float * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glLightModelfvEjPKf',
+        pname, ctypes.addressof(params),
+    )
+
   @overload(int, float)
   def glLightModelf(self, pname: int, param: float) -> None:
     """
@@ -3953,6 +4825,36 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glLightModelf(GLenum pname, GLfloat param)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_213glLightModelfEjf', pname, param,
+    )
+
+  @overload(int, int, list)
+  def glLightiv(self, light: int, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glLightiv(GLenum light, GLenum
+    pname, const GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glLightiv
+
+    Parameters
+    ----------
+
+    light : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glLightiv(GLenum light, GLenum pname, const
+    #      GLint *params)
+    params = (ctypes.c_int * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_29glLightivEjjPKi',
+        light, pname, ctypes.addressof(params),
     )
 
   @overload(int, int, int)
@@ -3981,6 +4883,36 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_28glLightiEjji', light, pname, param,
     )
 
+  @overload(int, int, list)
+  def glLightfv(self, light: int, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glLightfv(GLenum light, GLenum
+    pname, const GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glLightfv
+
+    Parameters
+    ----------
+
+    light : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glLightfv(GLenum light, GLenum pname, const
+    #      GLfloat *params)
+    params = (ctypes.c_float * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_29glLightfvEjjPKf',
+        light, pname, ctypes.addressof(params),
+    )
+
   @overload(int, int, float)
   def glLightf(self, light: int, pname: int, param: float) -> None:
     """
@@ -4007,6 +4939,31 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_28glLightfEjjf', light, pname, param,
     )
 
+  @overload(int, list)
+  def glFogiv(self, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glFogiv(GLenum pname, const GLint
+    *params)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glFogiv
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glFogiv(GLenum pname, const GLint *params)
+    params = (ctypes.c_int * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_27glFogivEjPKi',
+        pname, ctypes.addressof(params),
+    )
+
   @overload(int, int)
   def glFogi(self, pname: int, param: int) -> None:
     """
@@ -4027,6 +4984,32 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glFogi(GLenum pname, GLint param)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_26glFogiEji', pname, param,
+    )
+
+  @overload(int, list)
+  def glFogfv(self, pname: int, params: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glFogfv(GLenum pname, const
+    GLfloat *params)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glFogfv
+
+    Parameters
+    ----------
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glFogfv(GLenum pname, const GLfloat
+    #      *params)
+    params = (ctypes.c_float * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_27glFogfvEjPKf',
+        pname, ctypes.addressof(params),
     )
 
   @overload(int, float)
@@ -4074,6 +5057,55 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_215glColorMaterialEjj', face, mode,
     )
 
+  @overload(int, list)
+  def glClipPlane(self, plane: int, equation: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glClipPlane(GLenum plane, const
+    GLdouble *equation)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glClipPlane
+
+    Parameters
+    ----------
+
+    plane : int
+      Passed on as it is.
+
+    equation : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glClipPlane(GLenum plane, const GLdouble
+    #      *equation)
+    equation = (ctypes.c_double * len(equation))(*equation)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glClipPlaneEjPKd',
+        plane, ctypes.addressof(equation),
+    )
+
+  @overload(list)
+  def glVertex4sv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glVertex4sv(const GLshort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glVertex4sv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glVertex4sv(const GLshort *v)
+    v = (ctypes.c_short * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glVertex4svEPKs',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int, int)
   def glVertex4s(self, x: int, y: int, z: int, w: int) -> None:
     """
@@ -4102,6 +5134,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #      GLshort w)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_210glVertex4sEssss', x, y, z, w,
+    )
+
+  @overload(list)
+  def glVertex4iv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glVertex4iv(const GLint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glVertex4iv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glVertex4iv(const GLint *v)
+    v = (ctypes.c_int * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glVertex4ivEPKi',
+        ctypes.addressof(v),
     )
 
   @overload(int, int, int, int)
@@ -4134,6 +5188,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_210glVertex4iEiiii', x, y, z, w,
     )
 
+  @overload(list)
+  def glVertex4fv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glVertex4fv(const GLfloat *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glVertex4fv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glVertex4fv(const GLfloat *v)
+    v = (ctypes.c_float * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glVertex4fvEPKf',
+        ctypes.addressof(v),
+    )
+
   @overload(float, float, float, float)
   def glVertex4f(self, x: float, y: float, z: float, w: float) -> None:
     """
@@ -4162,6 +5238,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #      GLfloat w)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_210glVertex4fEffff', x, y, z, w,
+    )
+
+  @overload(list)
+  def glVertex4dv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glVertex4dv(const GLdouble *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glVertex4dv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glVertex4dv(const GLdouble *v)
+    v = (ctypes.c_double * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glVertex4dvEPKd',
+        ctypes.addressof(v),
     )
 
   @overload(float, float, float, float)
@@ -4194,6 +5292,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_210glVertex4dEdddd', x, y, z, w,
     )
 
+  @overload(list)
+  def glVertex3sv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glVertex3sv(const GLshort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glVertex3sv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glVertex3sv(const GLshort *v)
+    v = (ctypes.c_short * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glVertex3svEPKs',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int)
   def glVertex3s(self, x: int, y: int, z: int) -> None:
     """
@@ -4218,6 +5338,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glVertex3s(GLshort x, GLshort y, GLshort z)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_210glVertex3sEsss', x, y, z,
+    )
+
+  @overload(list)
+  def glVertex3iv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glVertex3iv(const GLint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glVertex3iv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glVertex3iv(const GLint *v)
+    v = (ctypes.c_int * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glVertex3ivEPKi',
+        ctypes.addressof(v),
     )
 
   @overload(int, int, int)
@@ -4246,6 +5388,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_210glVertex3iEiii', x, y, z,
     )
 
+  @overload(list)
+  def glVertex3fv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glVertex3fv(const GLfloat *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glVertex3fv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glVertex3fv(const GLfloat *v)
+    v = (ctypes.c_float * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glVertex3fvEPKf',
+        ctypes.addressof(v),
+    )
+
   @overload(float, float, float)
   def glVertex3f(self, x: float, y: float, z: float) -> None:
     """
@@ -4270,6 +5434,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glVertex3f(GLfloat x, GLfloat y, GLfloat z)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_210glVertex3fEfff', x, y, z,
+    )
+
+  @overload(list)
+  def glVertex3dv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glVertex3dv(const GLdouble *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glVertex3dv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glVertex3dv(const GLdouble *v)
+    v = (ctypes.c_double * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glVertex3dvEPKd',
+        ctypes.addressof(v),
     )
 
   @overload(float, float, float)
@@ -4299,6 +5485,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_210glVertex3dEddd', x, y, z,
     )
 
+  @overload(list)
+  def glVertex2sv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glVertex2sv(const GLshort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glVertex2sv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glVertex2sv(const GLshort *v)
+    v = (ctypes.c_short * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glVertex2svEPKs',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int)
   def glVertex2s(self, x: int, y: int) -> None:
     """
@@ -4319,6 +5527,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glVertex2s(GLshort x, GLshort y)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_210glVertex2sEss', x, y,
+    )
+
+  @overload(list)
+  def glVertex2iv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glVertex2iv(const GLint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glVertex2iv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glVertex2iv(const GLint *v)
+    v = (ctypes.c_int * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glVertex2ivEPKi',
+        ctypes.addressof(v),
     )
 
   @overload(int, int)
@@ -4343,6 +5573,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_210glVertex2iEii', x, y,
     )
 
+  @overload(list)
+  def glVertex2fv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glVertex2fv(const GLfloat *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glVertex2fv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glVertex2fv(const GLfloat *v)
+    v = (ctypes.c_float * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glVertex2fvEPKf',
+        ctypes.addressof(v),
+    )
+
   @overload(float, float)
   def glVertex2f(self, x: float, y: float) -> None:
     """
@@ -4363,6 +5615,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glVertex2f(GLfloat x, GLfloat y)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_210glVertex2fEff', x, y,
+    )
+
+  @overload(list)
+  def glVertex2dv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glVertex2dv(const GLdouble *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glVertex2dv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glVertex2dv(const GLdouble *v)
+    v = (ctypes.c_double * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glVertex2dvEPKd',
+        ctypes.addressof(v),
     )
 
   @overload(float, float)
@@ -4386,6 +5660,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glVertex2d(GLdouble x, GLdouble y)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_210glVertex2dEdd', x, y,
+    )
+
+  @overload(list)
+  def glTexCoord4sv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord4sv(const GLshort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord4sv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord4sv(const GLshort *v)
+    v = (ctypes.c_short * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord4svEPKs',
+        ctypes.addressof(v),
     )
 
   @overload(int, int, int, int)
@@ -4418,6 +5714,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_212glTexCoord4sEssss', s, t, r, q,
     )
 
+  @overload(list)
+  def glTexCoord4iv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord4iv(const GLint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord4iv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord4iv(const GLint *v)
+    v = (ctypes.c_int * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord4ivEPKi',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int, int)
   def glTexCoord4i(self, s: int, t: int, r: int, q: int) -> None:
     """
@@ -4446,6 +5764,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #      GLint q)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_212glTexCoord4iEiiii', s, t, r, q,
+    )
+
+  @overload(list)
+  def glTexCoord4fv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord4fv(const GLfloat *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord4fv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord4fv(const GLfloat *v)
+    v = (ctypes.c_float * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord4fvEPKf',
+        ctypes.addressof(v),
     )
 
   @overload(float, float, float, float)
@@ -4478,6 +5818,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_212glTexCoord4fEffff', s, t, r, q,
     )
 
+  @overload(list)
+  def glTexCoord4dv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord4dv(const GLdouble *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord4dv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord4dv(const GLdouble *v)
+    v = (ctypes.c_double * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord4dvEPKd',
+        ctypes.addressof(v),
+    )
+
   @overload(float, float, float, float)
   def glTexCoord4d(self, s: float, t: float, r: float, q: float) -> None:
     """
@@ -4508,6 +5870,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_212glTexCoord4dEdddd', s, t, r, q,
     )
 
+  @overload(list)
+  def glTexCoord3sv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord3sv(const GLshort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord3sv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord3sv(const GLshort *v)
+    v = (ctypes.c_short * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord3svEPKs',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int)
   def glTexCoord3s(self, s: int, t: int, r: int) -> None:
     """
@@ -4535,6 +5919,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_212glTexCoord3sEsss', s, t, r,
     )
 
+  @overload(list)
+  def glTexCoord3iv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord3iv(const GLint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord3iv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord3iv(const GLint *v)
+    v = (ctypes.c_int * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord3ivEPKi',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int)
   def glTexCoord3i(self, s: int, t: int, r: int) -> None:
     """
@@ -4559,6 +5965,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glTexCoord3i(GLint s, GLint t, GLint r)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_212glTexCoord3iEiii', s, t, r,
+    )
+
+  @overload(list)
+  def glTexCoord3fv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord3fv(const GLfloat *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord3fv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord3fv(const GLfloat *v)
+    v = (ctypes.c_float * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord3fvEPKf',
+        ctypes.addressof(v),
     )
 
   @overload(float, float, float)
@@ -4588,6 +6016,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_212glTexCoord3fEfff', s, t, r,
     )
 
+  @overload(list)
+  def glTexCoord3dv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord3dv(const GLdouble *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord3dv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord3dv(const GLdouble *v)
+    v = (ctypes.c_double * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord3dvEPKd',
+        ctypes.addressof(v),
+    )
+
   @overload(float, float, float)
   def glTexCoord3d(self, s: float, t: float, r: float) -> None:
     """
@@ -4615,6 +6065,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_212glTexCoord3dEddd', s, t, r,
     )
 
+  @overload(list)
+  def glTexCoord2sv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord2sv(const GLshort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord2sv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord2sv(const GLshort *v)
+    v = (ctypes.c_short * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord2svEPKs',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int)
   def glTexCoord2s(self, s: int, t: int) -> None:
     """
@@ -4638,6 +6110,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_212glTexCoord2sEss', s, t,
     )
 
+  @overload(list)
+  def glTexCoord2iv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord2iv(const GLint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord2iv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord2iv(const GLint *v)
+    v = (ctypes.c_int * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord2ivEPKi',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int)
   def glTexCoord2i(self, s: int, t: int) -> None:
     """
@@ -4658,6 +6152,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glTexCoord2i(GLint s, GLint t)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_212glTexCoord2iEii', s, t,
+    )
+
+  @overload(list)
+  def glTexCoord2fv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord2fv(const GLfloat *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord2fv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord2fv(const GLfloat *v)
+    v = (ctypes.c_float * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord2fvEPKf',
+        ctypes.addressof(v),
     )
 
   @overload(float, float)
@@ -4683,6 +6199,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_212glTexCoord2fEff', s, t,
     )
 
+  @overload(list)
+  def glTexCoord2dv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord2dv(const GLdouble *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord2dv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord2dv(const GLdouble *v)
+    v = (ctypes.c_double * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord2dvEPKd',
+        ctypes.addressof(v),
+    )
+
   @overload(float, float)
   def glTexCoord2d(self, s: float, t: float) -> None:
     """
@@ -4706,6 +6244,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_212glTexCoord2dEdd', s, t,
     )
 
+  @overload(list)
+  def glTexCoord1sv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord1sv(const GLshort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord1sv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord1sv(const GLshort *v)
+    v = (ctypes.c_short * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord1svEPKs',
+        ctypes.addressof(v),
+    )
+
   @overload(int)
   def glTexCoord1s(self, s: int) -> None:
     """
@@ -4722,6 +6282,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     """
     #  void QOpenGLFunctions_1_2::glTexCoord1s(GLshort s)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_212glTexCoord1sEs', s)
+
+  @overload(list)
+  def glTexCoord1iv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord1iv(const GLint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord1iv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord1iv(const GLint *v)
+    v = (ctypes.c_int * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord1ivEPKi',
+        ctypes.addressof(v),
+    )
 
   @overload(int)
   def glTexCoord1i(self, s: int) -> None:
@@ -4740,6 +6322,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glTexCoord1i(GLint s)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_212glTexCoord1iEi', s)
 
+  @overload(list)
+  def glTexCoord1fv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord1fv(const GLfloat *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord1fv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord1fv(const GLfloat *v)
+    v = (ctypes.c_float * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord1fvEPKf',
+        ctypes.addressof(v),
+    )
+
   @overload(float)
   def glTexCoord1f(self, s: float) -> None:
     """
@@ -4757,6 +6361,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glTexCoord1f(GLfloat s)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_212glTexCoord1fEf', s)
 
+  @overload(list)
+  def glTexCoord1dv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glTexCoord1dv(const GLdouble *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glTexCoord1dv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glTexCoord1dv(const GLdouble *v)
+    v = (ctypes.c_double * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_213glTexCoord1dvEPKd',
+        ctypes.addressof(v),
+    )
+
   @overload(float)
   def glTexCoord1d(self, s: float) -> None:
     """
@@ -4773,6 +6399,34 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     """
     #  void QOpenGLFunctions_1_2::glTexCoord1d(GLdouble s)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_212glTexCoord1dEd', s)
+
+  @overload(list, list)
+  def glRectsv(self, v1: list, v2: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRectsv(const GLshort *v1, const
+    GLshort *v2)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRectsv
+
+    Parameters
+    ----------
+
+    v1 : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    v2 : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRectsv(const GLshort *v1, const GLshort
+    #      *v2)
+    v1 = (ctypes.c_short * len(v1))(*v1)
+    v2 = (ctypes.c_short * len(v2))(*v2)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_28glRectsvEPKsS1_',
+        ctypes.addressof(v1), ctypes.addressof(v2),
+    )
 
   @overload(int, int, int, int)
   def glRects(self, x1: int, y1: int, x2: int, y2: int) -> None:
@@ -4801,6 +6455,33 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #      GLshort y2)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_27glRectsEssss', x1, y1, x2, y2,
+    )
+
+  @overload(list, list)
+  def glRectiv(self, v1: list, v2: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRectiv(const GLint *v1, const
+    GLint *v2)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRectiv
+
+    Parameters
+    ----------
+
+    v1 : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    v2 : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRectiv(const GLint *v1, const GLint *v2)
+    v1 = (ctypes.c_int * len(v1))(*v1)
+    v2 = (ctypes.c_int * len(v2))(*v2)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_28glRectivEPKiS1_',
+        ctypes.addressof(v1), ctypes.addressof(v2),
     )
 
   @overload(int, int, int, int)
@@ -4832,6 +6513,34 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_27glRectiEiiii', x1, y1, x2, y2,
     )
 
+  @overload(list, list)
+  def glRectfv(self, v1: list, v2: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRectfv(const GLfloat *v1, const
+    GLfloat *v2)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRectfv
+
+    Parameters
+    ----------
+
+    v1 : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    v2 : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRectfv(const GLfloat *v1, const GLfloat
+    #      *v2)
+    v1 = (ctypes.c_float * len(v1))(*v1)
+    v2 = (ctypes.c_float * len(v2))(*v2)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_28glRectfvEPKfS1_',
+        ctypes.addressof(v1), ctypes.addressof(v2),
+    )
+
   @overload(float, float, float, float)
   def glRectf(self, x1: float, y1: float, x2: float, y2: float) -> None:
     """
@@ -4861,6 +6570,34 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_27glRectfEffff', x1, y1, x2, y2,
     )
 
+  @overload(list, list)
+  def glRectdv(self, v1: list, v2: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRectdv(const GLdouble *v1, const
+    GLdouble *v2)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRectdv
+
+    Parameters
+    ----------
+
+    v1 : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    v2 : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRectdv(const GLdouble *v1, const GLdouble
+    #      *v2)
+    v1 = (ctypes.c_double * len(v1))(*v1)
+    v2 = (ctypes.c_double * len(v2))(*v2)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_28glRectdvEPKdS1_',
+        ctypes.addressof(v1), ctypes.addressof(v2),
+    )
+
   @overload(float, float, float, float)
   def glRectd(self, x1: float, y1: float, x2: float, y2: float) -> None:
     """
@@ -4888,6 +6625,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #      x2, GLdouble y2)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_27glRectdEdddd', x1, y1, x2, y2,
+    )
+
+  @overload(list)
+  def glRasterPos4sv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRasterPos4sv(const GLshort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRasterPos4sv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRasterPos4sv(const GLshort *v)
+    v = (ctypes.c_short * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glRasterPos4svEPKs',
+        ctypes.addressof(v),
     )
 
   @overload(int, int, int, int)
@@ -4920,6 +6679,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_213glRasterPos4sEssss', x, y, z, w,
     )
 
+  @overload(list)
+  def glRasterPos4iv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRasterPos4iv(const GLint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRasterPos4iv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRasterPos4iv(const GLint *v)
+    v = (ctypes.c_int * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glRasterPos4ivEPKi',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int, int)
   def glRasterPos4i(self, x: int, y: int, z: int, w: int) -> None:
     """
@@ -4948,6 +6729,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #      GLint w)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_213glRasterPos4iEiiii', x, y, z, w,
+    )
+
+  @overload(list)
+  def glRasterPos4fv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRasterPos4fv(const GLfloat *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRasterPos4fv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRasterPos4fv(const GLfloat *v)
+    v = (ctypes.c_float * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glRasterPos4fvEPKf',
+        ctypes.addressof(v),
     )
 
   @overload(float, float, float, float)
@@ -4980,6 +6783,29 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_213glRasterPos4fEffff', x, y, z, w,
     )
 
+  @overload(list)
+  def glRasterPos4dv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRasterPos4dv(const GLdouble
+    *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRasterPos4dv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRasterPos4dv(const GLdouble *v)
+    v = (ctypes.c_double * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glRasterPos4dvEPKd',
+        ctypes.addressof(v),
+    )
+
   @overload(float, float, float, float)
   def glRasterPos4d(self, x: float, y: float, z: float, w: float) -> None:
     """
@@ -5010,6 +6836,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_213glRasterPos4dEdddd', x, y, z, w,
     )
 
+  @overload(list)
+  def glRasterPos3sv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRasterPos3sv(const GLshort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRasterPos3sv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRasterPos3sv(const GLshort *v)
+    v = (ctypes.c_short * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glRasterPos3svEPKs',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int)
   def glRasterPos3s(self, x: int, y: int, z: int) -> None:
     """
@@ -5037,6 +6885,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_213glRasterPos3sEsss', x, y, z,
     )
 
+  @overload(list)
+  def glRasterPos3iv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRasterPos3iv(const GLint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRasterPos3iv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRasterPos3iv(const GLint *v)
+    v = (ctypes.c_int * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glRasterPos3ivEPKi',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int)
   def glRasterPos3i(self, x: int, y: int, z: int) -> None:
     """
@@ -5061,6 +6931,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glRasterPos3i(GLint x, GLint y, GLint z)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_213glRasterPos3iEiii', x, y, z,
+    )
+
+  @overload(list)
+  def glRasterPos3fv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRasterPos3fv(const GLfloat *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRasterPos3fv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRasterPos3fv(const GLfloat *v)
+    v = (ctypes.c_float * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glRasterPos3fvEPKf',
+        ctypes.addressof(v),
     )
 
   @overload(float, float, float)
@@ -5090,6 +6982,29 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_213glRasterPos3fEfff', x, y, z,
     )
 
+  @overload(list)
+  def glRasterPos3dv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRasterPos3dv(const GLdouble
+    *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRasterPos3dv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRasterPos3dv(const GLdouble *v)
+    v = (ctypes.c_double * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glRasterPos3dvEPKd',
+        ctypes.addressof(v),
+    )
+
   @overload(float, float, float)
   def glRasterPos3d(self, x: float, y: float, z: float) -> None:
     """
@@ -5117,6 +7032,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_213glRasterPos3dEddd', x, y, z,
     )
 
+  @overload(list)
+  def glRasterPos2sv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRasterPos2sv(const GLshort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRasterPos2sv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRasterPos2sv(const GLshort *v)
+    v = (ctypes.c_short * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glRasterPos2svEPKs',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int)
   def glRasterPos2s(self, x: int, y: int) -> None:
     """
@@ -5140,6 +7077,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_213glRasterPos2sEss', x, y,
     )
 
+  @overload(list)
+  def glRasterPos2iv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRasterPos2iv(const GLint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRasterPos2iv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRasterPos2iv(const GLint *v)
+    v = (ctypes.c_int * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glRasterPos2ivEPKi',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int)
   def glRasterPos2i(self, x: int, y: int) -> None:
     """
@@ -5160,6 +7119,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glRasterPos2i(GLint x, GLint y)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_213glRasterPos2iEii', x, y,
+    )
+
+  @overload(list)
+  def glRasterPos2fv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRasterPos2fv(const GLfloat *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRasterPos2fv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRasterPos2fv(const GLfloat *v)
+    v = (ctypes.c_float * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glRasterPos2fvEPKf',
+        ctypes.addressof(v),
     )
 
   @overload(float, float)
@@ -5185,6 +7166,29 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_213glRasterPos2fEff', x, y,
     )
 
+  @overload(list)
+  def glRasterPos2dv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glRasterPos2dv(const GLdouble
+    *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glRasterPos2dv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glRasterPos2dv(const GLdouble *v)
+    v = (ctypes.c_double * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_214glRasterPos2dvEPKd',
+        ctypes.addressof(v),
+    )
+
   @overload(float, float)
   def glRasterPos2d(self, x: float, y: float) -> None:
     """
@@ -5206,6 +7210,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glRasterPos2d(GLdouble x, GLdouble y)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_213glRasterPos2dEdd', x, y,
+    )
+
+  @overload(list)
+  def glNormal3sv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glNormal3sv(const GLshort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glNormal3sv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glNormal3sv(const GLshort *v)
+    v = (ctypes.c_short * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glNormal3svEPKs',
+        ctypes.addressof(v),
     )
 
   @overload(int, int, int)
@@ -5235,6 +7261,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_210glNormal3sEsss', nx, ny, nz,
     )
 
+  @overload(list)
+  def glNormal3iv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glNormal3iv(const GLint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glNormal3iv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glNormal3iv(const GLint *v)
+    v = (ctypes.c_int * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glNormal3ivEPKi',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int)
   def glNormal3i(self, nx: int, ny: int, nz: int) -> None:
     """
@@ -5259,6 +7307,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glNormal3i(GLint nx, GLint ny, GLint nz)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_210glNormal3iEiii', nx, ny, nz,
+    )
+
+  @overload(list)
+  def glNormal3fv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glNormal3fv(const GLfloat *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glNormal3fv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glNormal3fv(const GLfloat *v)
+    v = (ctypes.c_float * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glNormal3fvEPKf',
+        ctypes.addressof(v),
     )
 
   @overload(float, float, float)
@@ -5288,6 +7358,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_210glNormal3fEfff', nx, ny, nz,
     )
 
+  @overload(list)
+  def glNormal3dv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glNormal3dv(const GLdouble *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glNormal3dv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glNormal3dv(const GLdouble *v)
+    v = (ctypes.c_double * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glNormal3dvEPKd',
+        ctypes.addressof(v),
+    )
+
   @overload(float, float, float)
   def glNormal3d(self, nx: float, ny: float, nz: float) -> None:
     """
@@ -5313,6 +7405,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #      GLdouble nz)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_210glNormal3dEddd', nx, ny, nz,
+    )
+
+  @overload(list)
+  def glNormal3bv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glNormal3bv(const GLbyte *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glNormal3bv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glNormal3bv(const GLbyte *v)
+    v = (ctypes.c_byte * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glNormal3bvEPKa',
+        ctypes.addressof(v),
     )
 
   @overload(int, int, int)
@@ -5341,6 +7455,27 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_210glNormal3bEaaa', nx, ny, nz,
     )
 
+  @overload(list)
+  def glIndexsv(self, c: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glIndexsv(const GLshort *c)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glIndexsv
+
+    Parameters
+    ----------
+
+    c : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glIndexsv(const GLshort *c)
+    c = (ctypes.c_short * len(c))(*c)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_29glIndexsvEPKs', ctypes.addressof(c),
+    )
+
   @overload(int)
   def glIndexs(self, c: int) -> None:
     """
@@ -5356,6 +7491,27 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     """
     #  void QOpenGLFunctions_1_2::glIndexs(GLshort c)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_28glIndexsEs', c)
+
+  @overload(list)
+  def glIndexiv(self, c: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glIndexiv(const GLint *c)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glIndexiv
+
+    Parameters
+    ----------
+
+    c : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glIndexiv(const GLint *c)
+    c = (ctypes.c_int * len(c))(*c)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_29glIndexivEPKi', ctypes.addressof(c),
+    )
 
   @overload(int)
   def glIndexi(self, c: int) -> None:
@@ -5373,6 +7529,27 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glIndexi(GLint c)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_28glIndexiEi', c)
 
+  @overload(list)
+  def glIndexfv(self, c: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glIndexfv(const GLfloat *c)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glIndexfv
+
+    Parameters
+    ----------
+
+    c : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glIndexfv(const GLfloat *c)
+    c = (ctypes.c_float * len(c))(*c)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_29glIndexfvEPKf', ctypes.addressof(c),
+    )
+
   @overload(float)
   def glIndexf(self, c: float) -> None:
     """
@@ -5388,6 +7565,27 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     """
     #  void QOpenGLFunctions_1_2::glIndexf(GLfloat c)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_28glIndexfEf', c)
+
+  @overload(list)
+  def glIndexdv(self, c: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glIndexdv(const GLdouble *c)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glIndexdv
+
+    Parameters
+    ----------
+
+    c : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glIndexdv(const GLdouble *c)
+    c = (ctypes.c_double * len(c))(*c)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_29glIndexdvEPKd', ctypes.addressof(c),
+    )
 
   @overload(float)
   def glIndexd(self, c: float) -> None:
@@ -5414,6 +7612,29 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #  void QOpenGLFunctions_1_2::glEnd()
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_25glEndEv')
 
+  @overload(list)
+  def glEdgeFlagv(self, flag: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glEdgeFlagv(const GLboolean
+    *flag)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glEdgeFlagv
+
+    Parameters
+    ----------
+
+    flag : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glEdgeFlagv(const GLboolean *flag)
+    flag = (ctypes.c_ubyte * len(flag))(*flag)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glEdgeFlagvEPKh',
+        ctypes.addressof(flag),
+    )
+
   @overload(int)
   def glEdgeFlag(self, flag: int) -> None:
     """
@@ -5430,6 +7651,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     """
     #  void QOpenGLFunctions_1_2::glEdgeFlag(GLboolean flag)
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_1_210glEdgeFlagEh', flag)
+
+  @overload(list)
+  def glColor4usv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor4usv(const GLushort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor4usv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor4usv(const GLushort *v)
+    v = (ctypes.c_ushort * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glColor4usvEPKt',
+        ctypes.addressof(v),
+    )
 
   @overload(int, int, int, int)
   def glColor4us(self, red: int, green: int, blue: int, alpha: int) -> None:
@@ -5460,6 +7703,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_210glColor4usEtttt',
         red, green, blue, alpha,
+    )
+
+  @overload(list)
+  def glColor4uiv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor4uiv(const GLuint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor4uiv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor4uiv(const GLuint *v)
+    v = (ctypes.c_uint * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glColor4uivEPKj',
+        ctypes.addressof(v),
     )
 
   @overload(int, int, int, int)
@@ -5493,6 +7758,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         red, green, blue, alpha,
     )
 
+  @overload(list)
+  def glColor4ubv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor4ubv(const GLubyte *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor4ubv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor4ubv(const GLubyte *v)
+    v = (ctypes.c_ubyte * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glColor4ubvEPKh',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int, int)
   def glColor4ub(self, red: int, green: int, blue: int, alpha: int) -> None:
     """
@@ -5522,6 +7809,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_210glColor4ubEhhhh',
         red, green, blue, alpha,
+    )
+
+  @overload(list)
+  def glColor4sv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor4sv(const GLshort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor4sv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor4sv(const GLshort *v)
+    v = (ctypes.c_short * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glColor4svEPKs',
+        ctypes.addressof(v),
     )
 
   @overload(int, int, int, int)
@@ -5555,6 +7864,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         red, green, blue, alpha,
     )
 
+  @overload(list)
+  def glColor4iv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor4iv(const GLint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor4iv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor4iv(const GLint *v)
+    v = (ctypes.c_int * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glColor4ivEPKi',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int, int)
   def glColor4i(self, red: int, green: int, blue: int, alpha: int) -> None:
     """
@@ -5584,6 +7915,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_29glColor4iEiiii',
         red, green, blue, alpha,
+    )
+
+  @overload(list)
+  def glColor4fv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor4fv(const GLfloat *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor4fv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor4fv(const GLfloat *v)
+    v = (ctypes.c_float * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glColor4fvEPKf',
+        ctypes.addressof(v),
     )
 
   @overload(float, float, float, float)
@@ -5623,6 +7976,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         red, green, blue, alpha,
     )
 
+  @overload(list)
+  def glColor4dv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor4dv(const GLdouble *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor4dv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor4dv(const GLdouble *v)
+    v = (ctypes.c_double * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glColor4dvEPKd',
+        ctypes.addressof(v),
+    )
+
   @overload(float, float, float, float)
   def glColor4d(
       self,
@@ -5660,6 +8035,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         red, green, blue, alpha,
     )
 
+  @overload(list)
+  def glColor4bv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor4bv(const GLbyte *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor4bv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor4bv(const GLbyte *v)
+    v = (ctypes.c_byte * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glColor4bvEPKa',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int, int)
   def glColor4b(self, red: int, green: int, blue: int, alpha: int) -> None:
     """
@@ -5691,6 +8088,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         red, green, blue, alpha,
     )
 
+  @overload(list)
+  def glColor3usv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor3usv(const GLushort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor3usv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor3usv(const GLushort *v)
+    v = (ctypes.c_ushort * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glColor3usvEPKt',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int)
   def glColor3us(self, red: int, green: int, blue: int) -> None:
     """
@@ -5716,6 +8135,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #      GLushort blue)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_210glColor3usEttt', red, green, blue,
+    )
+
+  @overload(list)
+  def glColor3uiv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor3uiv(const GLuint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor3uiv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor3uiv(const GLuint *v)
+    v = (ctypes.c_uint * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glColor3uivEPKj',
+        ctypes.addressof(v),
     )
 
   @overload(int, int, int)
@@ -5745,6 +8186,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_210glColor3uiEjjj', red, green, blue,
     )
 
+  @overload(list)
+  def glColor3ubv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor3ubv(const GLubyte *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor3ubv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor3ubv(const GLubyte *v)
+    v = (ctypes.c_ubyte * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_211glColor3ubvEPKh',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int)
   def glColor3ub(self, red: int, green: int, blue: int) -> None:
     """
@@ -5770,6 +8233,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #      GLubyte blue)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_210glColor3ubEhhh', red, green, blue,
+    )
+
+  @overload(list)
+  def glColor3sv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor3sv(const GLshort *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor3sv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor3sv(const GLshort *v)
+    v = (ctypes.c_short * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glColor3svEPKs',
+        ctypes.addressof(v),
     )
 
   @overload(int, int, int)
@@ -5799,6 +8284,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_29glColor3sEsss', red, green, blue,
     )
 
+  @overload(list)
+  def glColor3iv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor3iv(const GLint *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor3iv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor3iv(const GLint *v)
+    v = (ctypes.c_int * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glColor3ivEPKi',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int)
   def glColor3i(self, red: int, green: int, blue: int) -> None:
     """
@@ -5824,6 +8331,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #      blue)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_29glColor3iEiii', red, green, blue,
+    )
+
+  @overload(list)
+  def glColor3fv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor3fv(const GLfloat *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor3fv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor3fv(const GLfloat *v)
+    v = (ctypes.c_float * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glColor3fvEPKf',
+        ctypes.addressof(v),
     )
 
   @overload(float, float, float)
@@ -5853,6 +8382,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_29glColor3fEfff', red, green, blue,
     )
 
+  @overload(list)
+  def glColor3dv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor3dv(const GLdouble *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor3dv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor3dv(const GLdouble *v)
+    v = (ctypes.c_double * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glColor3dvEPKd',
+        ctypes.addressof(v),
+    )
+
   @overload(float, float, float)
   def glColor3d(self, red: float, green: float, blue: float) -> None:
     """
@@ -5880,6 +8431,28 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         'ritual_ZN20QOpenGLFunctions_1_29glColor3dEddd', red, green, blue,
     )
 
+  @overload(list)
+  def glColor3bv(self, v: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColor3bv(const GLbyte *v)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColor3bv
+
+    Parameters
+    ----------
+
+    v : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColor3bv(const GLbyte *v)
+    v = (ctypes.c_byte * len(v))(*v)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_210glColor3bvEPKa',
+        ctypes.addressof(v),
+    )
+
   @overload(int, int, int)
   def glColor3b(self, red: int, green: int, blue: int) -> None:
     """
@@ -5905,6 +8478,58 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     #      blue)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_29glColor3bEaaa', red, green, blue,
+    )
+
+  @overload(int, int, float, float, float, float, list)
+  def glBitmap(
+      self,
+      width: int,
+      height: int,
+      xorig: float,
+      yorig: float,
+      xmove: float,
+      ymove: float,
+      bitmap: list,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glBitmap(GLsizei width, GLsizei
+    height, GLfloat xorig, GLfloat yorig, GLfloat xmove, GLfloat ymove, const
+    GLubyte *bitmap)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glBitmap
+
+    Parameters
+    ----------
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    xorig : float
+      Passed on as it is.
+
+    yorig : float
+      Passed on as it is.
+
+    xmove : float
+      Passed on as it is.
+
+    ymove : float
+      Passed on as it is.
+
+    bitmap : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glBitmap(GLsizei width, GLsizei height,
+    #      GLfloat xorig, GLfloat yorig, GLfloat xmove, GLfloat ymove, const
+    #      GLubyte *bitmap)
+    bitmap = (ctypes.c_ubyte * len(bitmap))(*bitmap)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_28glBitmapEiiffffPKh',
+        width, height, xorig, yorig, xmove, ymove, ctypes.addressof(bitmap),
     )
 
   @overload(int)
@@ -6063,6 +8688,78 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_217glPopClientAttribEv',
     )
+
+  @overload(int, list, list)
+  def glPrioritizeTextures(
+      self,
+      n: int,
+      textures: list,
+      priorities: list,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glPrioritizeTextures(GLsizei n,
+    const GLuint *textures, const GLfloat *priorities)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glPrioritizeTextures
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    textures : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    priorities : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glPrioritizeTextures(GLsizei n, const
+    #      GLuint *textures, const GLfloat *priorities)
+    textures = (ctypes.c_uint * len(textures))(*textures)
+    priorities = (ctypes.c_float * len(priorities))(*priorities)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_220glPrioritizeTexturesEiPKjPKf',
+        n, ctypes.addressof(textures), ctypes.addressof(priorities),
+    )
+
+  @overload(int, list)
+  def glAreTexturesResident(self, n: int, textures: list) -> Tuple[int, int]:
+    """
+    Calls Qt's 'GLboolean QOpenGLFunctions_1_2::glAreTexturesResident(GLsizei
+    n, const GLuint *textures, GLboolean *residences)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glAreTexturesResident
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    textures : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    Returns
+    -------
+
+    Tuple[int, int]
+      What Qt gave back. Then what Qt left in 'residences'.
+    """
+    #  GLboolean QOpenGLFunctions_1_2::glAreTexturesResident(GLsizei n, const
+    #      GLuint *textures, GLboolean *residences)
+    textures = (ctypes.c_uint * len(textures))(*textures)
+    residences = ctypes.c_ubyte()
+    given = self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_221glAreTexturesResidentEiPKjPh',
+        n, ctypes.addressof(textures), ctypes.addressof(residences),
+    )
+    return given, residences.value
 
   @overload(int)
   def glEnableClientState(self, array: int) -> None:
@@ -6511,6 +9208,41 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         target, internalformat, x, y, width,
     )
 
+  @overload(int, int, list)
+  def glConvolutionParameteriv(
+      self,
+      target: int,
+      pname: int,
+      params: list,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glConvolutionParameteriv(GLenum
+    target, GLenum pname, const GLint *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glConvolutionParameteriv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glConvolutionParameteriv(GLenum target,
+    #      GLenum pname, const GLint *params)
+    params = (ctypes.c_int * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_224glConvolutionParameterivEjjPKi',
+        target, pname, ctypes.addressof(params),
+    )
+
   @overload(int, int, int)
   def glConvolutionParameteri(
       self,
@@ -6542,6 +9274,41 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_223glConvolutionParameteriEjji',
         target, pname, params,
+    )
+
+  @overload(int, int, list)
+  def glConvolutionParameterfv(
+      self,
+      target: int,
+      pname: int,
+      params: list,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLFunctions_1_2::glConvolutionParameterfv(GLenum
+    target, GLenum pname, const GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glConvolutionParameterfv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glConvolutionParameterfv(GLenum target,
+    #      GLenum pname, const GLfloat *params)
+    params = (ctypes.c_float * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_224glConvolutionParameterfvEjjPKf',
+        target, pname, ctypes.addressof(params),
     )
 
   @overload(int, int, float)
@@ -6725,33 +9492,75 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         target, internalformat, x, y, width,
     )
 
-  @staticmethod
-  def glAreTexturesResident(*__, **_) -> Never:
+  @overload(int, int, list)
+  def glColorTableParameteriv(
+      self,
+      target: int,
+      pname: int,
+      params: list,
+  ) -> None:
     """
-    Qt's 'GLboolean QOpenGLFunctions_1_2::glAreTexturesResident(GLsizei n,
-    const GLuint *textures, GLboolean *residences)': names 'GLuint', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glAreTexturesResident' has no cute function "
-        "yet. Qt's 'GLboolean "
-        "QOpenGLFunctions_1_2::glAreTexturesResident(GLsizei n, const "
-        "GLuint *textures, GLboolean *residences)': names 'GLuint', which "
-        "has no cute class yet.")
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColorTableParameteriv(GLenum
+    target, GLenum pname, const GLint *params)'.
 
-  @staticmethod
-  def glBitmap(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColorTableParameteriv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
     """
-    Qt's 'void QOpenGLFunctions_1_2::glBitmap(GLsizei width, GLsizei height,
-    GLfloat xorig, GLfloat yorig, GLfloat xmove, GLfloat ymove, const GLubyte
-    *bitmap)': names 'GLubyte', which has no cute class yet.
+    #  void QOpenGLFunctions_1_2::glColorTableParameteriv(GLenum target,
+    #      GLenum pname, const GLint *params)
+    params = (ctypes.c_int * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_223glColorTableParameterivEjjPKi',
+        target, pname, ctypes.addressof(params),
+    )
+
+  @overload(int, int, list)
+  def glColorTableParameterfv(
+      self,
+      target: int,
+      pname: int,
+      params: list,
+  ) -> None:
     """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glBitmap' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glBitmap(GLsizei width, GLsizei "
-        "height, GLfloat xorig, GLfloat yorig, GLfloat xmove, GLfloat "
-        "ymove, const GLubyte *bitmap)': names 'GLubyte', which has no cute "
-        "class yet.")
+    Calls Qt's 'void QOpenGLFunctions_1_2::glColorTableParameterfv(GLenum
+    target, GLenum pname, const GLfloat *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2.html#glColorTableParameterfv
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLFunctions_1_2::glColorTableParameterfv(GLenum target,
+    #      GLenum pname, const GLfloat *params)
+    params = (ctypes.c_float * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLFunctions_1_223glColorTableParameterfvEjjPKf',
+        target, pname, ctypes.addressof(params),
+    )
 
   @staticmethod
   def glCallLists(*__, **_) -> Never:
@@ -6764,194 +9573,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         "'void QOpenGLFunctions_1_2::glCallLists(GLsizei n, GLenum type, "
         "const GLvoid *lists)': names 'GLvoid', which has no cute class yet."
     )
-
-  @staticmethod
-  def glClipPlane(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glClipPlane(GLenum plane, const GLdouble
-    *equation)': names 'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glClipPlane' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glClipPlane(GLenum plane, const "
-        "GLdouble *equation)': names 'GLdouble', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def glColor3bv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor3bv(const GLbyte *v)': names
-    'GLbyte', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor3bv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor3bv(const GLbyte *v)': names "
-        "'GLbyte', which has no cute class yet.")
-
-  @staticmethod
-  def glColor3dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor3dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor3dv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor3dv(const GLdouble *v)': names "
-        "'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glColor3fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor3fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor3fv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor3fv(const GLfloat *v)': names "
-        "'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glColor3iv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor3iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor3iv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor3iv(const GLint *v)': names "
-        "'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glColor3sv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor3sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor3sv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor3sv(const GLshort *v)': names "
-        "'GLshort', which has no cute class yet.")
-
-  @staticmethod
-  def glColor3ubv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor3ubv(const GLubyte *v)': names
-    'GLubyte', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor3ubv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor3ubv(const GLubyte *v)': names "
-        "'GLubyte', which has no cute class yet.")
-
-  @staticmethod
-  def glColor3uiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor3uiv(const GLuint *v)': names
-    'GLuint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor3uiv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor3uiv(const GLuint *v)': names "
-        "'GLuint', which has no cute class yet.")
-
-  @staticmethod
-  def glColor3usv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor3usv(const GLushort *v)': names
-    'GLushort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor3usv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor3usv(const GLushort *v)': names "
-        "'GLushort', which has no cute class yet.")
-
-  @staticmethod
-  def glColor4bv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor4bv(const GLbyte *v)': names
-    'GLbyte', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor4bv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor4bv(const GLbyte *v)': names "
-        "'GLbyte', which has no cute class yet.")
-
-  @staticmethod
-  def glColor4dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor4dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor4dv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor4dv(const GLdouble *v)': names "
-        "'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glColor4fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor4fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor4fv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor4fv(const GLfloat *v)': names "
-        "'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glColor4iv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor4iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor4iv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor4iv(const GLint *v)': names "
-        "'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glColor4sv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor4sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor4sv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor4sv(const GLshort *v)': names "
-        "'GLshort', which has no cute class yet.")
-
-  @staticmethod
-  def glColor4ubv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor4ubv(const GLubyte *v)': names
-    'GLubyte', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor4ubv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor4ubv(const GLubyte *v)': names "
-        "'GLubyte', which has no cute class yet.")
-
-  @staticmethod
-  def glColor4uiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor4uiv(const GLuint *v)': names
-    'GLuint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor4uiv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor4uiv(const GLuint *v)': names "
-        "'GLuint', which has no cute class yet.")
-
-  @staticmethod
-  def glColor4usv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColor4usv(const GLushort *v)': names
-    'GLushort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColor4usv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glColor4usv(const GLushort *v)': names "
-        "'GLushort', which has no cute class yet.")
 
   @staticmethod
   def glColorPointer(*__, **_) -> Never:
@@ -6993,34 +9614,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         "GLvoid *table)': names 'GLvoid', which has no cute class yet.")
 
   @staticmethod
-  def glColorTableParameterfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColorTableParameterfv(GLenum target,
-    GLenum pname, const GLfloat *params)': names 'GLfloat', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColorTableParameterfv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_1_2::glColorTableParameterfv(GLenum target, "
-        "GLenum pname, const GLfloat *params)': names 'GLfloat', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def glColorTableParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glColorTableParameteriv(GLenum target,
-    GLenum pname, const GLint *params)': names 'GLint', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glColorTableParameteriv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_1_2::glColorTableParameteriv(GLenum target, "
-        "GLenum pname, const GLint *params)': names 'GLint', which has no "
-        "cute class yet.")
-
-  @staticmethod
   def glConvolutionFilter1D(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_1_2::glConvolutionFilter1D(GLenum target,
@@ -7048,45 +9641,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         "target, GLenum internalformat, GLsizei width, GLsizei height, "
         "GLenum format, GLenum type, const GLvoid *image)': names 'GLvoid', "
         "which has no cute class yet.")
-
-  @staticmethod
-  def glConvolutionParameterfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glConvolutionParameterfv(GLenum target,
-    GLenum pname, const GLfloat *params)': names 'GLfloat', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glConvolutionParameterfv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_1_2::glConvolutionParameterfv(GLenum target, "
-        "GLenum pname, const GLfloat *params)': names 'GLfloat', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def glConvolutionParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glConvolutionParameteriv(GLenum target,
-    GLenum pname, const GLint *params)': names 'GLint', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glConvolutionParameteriv' has no cute "
-        "function yet. Qt's 'void "
-        "QOpenGLFunctions_1_2::glConvolutionParameteriv(GLenum target, "
-        "GLenum pname, const GLint *params)': names 'GLint', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def glDeleteTextures(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glDeleteTextures(GLsizei n, const GLuint
-    *textures)': names 'GLuint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glDeleteTextures' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glDeleteTextures(GLsizei n, const "
-        "GLuint *textures)': names 'GLuint', which has no cute class yet.")
 
   @staticmethod
   def glDrawElements(*__, **_) -> Never:
@@ -7138,83 +9692,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         "Qt's 'void QOpenGLFunctions_1_2::glEdgeFlagPointer(GLsizei stride, "
         "const GLvoid *pointer)': names 'GLvoid', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def glEdgeFlagv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glEdgeFlagv(const GLboolean *flag)':
-    names 'GLboolean', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glEdgeFlagv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glEdgeFlagv(const GLboolean *flag)': "
-        "names 'GLboolean', which has no cute class yet.")
-
-  @staticmethod
-  def glEvalCoord1dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glEvalCoord1dv(const GLdouble *u)':
-    names 'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glEvalCoord1dv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glEvalCoord1dv(const GLdouble "
-        "*u)': names 'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glEvalCoord1fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glEvalCoord1fv(const GLfloat *u)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glEvalCoord1fv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glEvalCoord1fv(const GLfloat "
-        "*u)': names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glEvalCoord2dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glEvalCoord2dv(const GLdouble *u)':
-    names 'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glEvalCoord2dv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glEvalCoord2dv(const GLdouble "
-        "*u)': names 'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glEvalCoord2fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glEvalCoord2fv(const GLfloat *u)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glEvalCoord2fv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glEvalCoord2fv(const GLfloat "
-        "*u)': names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glFogfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glFogfv(GLenum pname, const GLfloat
-    *params)': names 'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glFogfv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glFogfv(GLenum pname, const GLfloat "
-        "*params)': names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glFogiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glFogiv(GLenum pname, const GLint
-    *params)': names 'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glFogiv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glFogiv(GLenum pname, const GLint "
-        "*params)': names 'GLint', which has no cute class yet.")
 
   @staticmethod
   def glGetColorTable(*__, **_) -> Never:
@@ -7332,61 +9809,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         "no cute class yet.")
 
   @staticmethod
-  def glIndexdv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glIndexdv(const GLdouble *c)': names
-    'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glIndexdv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glIndexdv(const GLdouble *c)': names "
-        "'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glIndexfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glIndexfv(const GLfloat *c)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glIndexfv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glIndexfv(const GLfloat *c)': names "
-        "'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glIndexiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glIndexiv(const GLint *c)': names
-    'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glIndexiv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glIndexiv(const GLint *c)': names "
-        "'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glIndexsv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glIndexsv(const GLshort *c)': names
-    'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glIndexsv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glIndexsv(const GLshort *c)': names "
-        "'GLshort', which has no cute class yet.")
-
-  @staticmethod
-  def glIndexubv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glIndexubv(const GLubyte *c)': names
-    'GLubyte', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glIndexubv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glIndexubv(const GLubyte *c)': names "
-        "'GLubyte', which has no cute class yet.")
-
-  @staticmethod
   def glInterleavedArrays(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_1_2::glInterleavedArrays(GLenum format,
@@ -7398,231 +9820,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         "yet. Qt's 'void QOpenGLFunctions_1_2::glInterleavedArrays(GLenum "
         "format, GLsizei stride, const GLvoid *pointer)': names 'GLvoid', "
         "which has no cute class yet.")
-
-  @staticmethod
-  def glLightModelfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glLightModelfv(GLenum pname, const
-    GLfloat *params)': names 'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glLightModelfv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glLightModelfv(GLenum pname, "
-        "const GLfloat *params)': names 'GLfloat', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def glLightModeliv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glLightModeliv(GLenum pname, const GLint
-    *params)': names 'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glLightModeliv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glLightModeliv(GLenum pname, "
-        "const GLint *params)': names 'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glLightfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glLightfv(GLenum light, GLenum pname,
-    const GLfloat *params)': names 'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glLightfv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glLightfv(GLenum light, GLenum pname, "
-        "const GLfloat *params)': names 'GLfloat', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def glLightiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glLightiv(GLenum light, GLenum pname,
-    const GLint *params)': names 'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glLightiv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glLightiv(GLenum light, GLenum pname, "
-        "const GLint *params)': names 'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glLoadMatrixd(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glLoadMatrixd(const GLdouble *m)': names
-    'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glLoadMatrixd' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glLoadMatrixd(const GLdouble "
-        "*m)': names 'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glLoadMatrixf(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glLoadMatrixf(const GLfloat *m)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glLoadMatrixf' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glLoadMatrixf(const GLfloat *m)': "
-        "names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glMap1d(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glMap1d(GLenum target, GLdouble u1,
-    GLdouble u2, GLint stride, GLint order, const GLdouble *points)': names
-    'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glMap1d' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glMap1d(GLenum target, GLdouble u1, "
-        "GLdouble u2, GLint stride, GLint order, const GLdouble *points)': "
-        "names 'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glMap1f(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glMap1f(GLenum target, GLfloat u1,
-    GLfloat u2, GLint stride, GLint order, const GLfloat *points)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glMap1f' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glMap1f(GLenum target, GLfloat u1, "
-        "GLfloat u2, GLint stride, GLint order, const GLfloat *points)': "
-        "names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glMap2d(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glMap2d(GLenum target, GLdouble u1,
-    GLdouble u2, GLint ustride, GLint uorder, GLdouble v1, GLdouble v2, GLint
-    vstride, GLint vorder, const GLdouble *points)': names 'GLdouble', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glMap2d' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glMap2d(GLenum target, GLdouble u1, "
-        "GLdouble u2, GLint ustride, GLint uorder, GLdouble v1, GLdouble "
-        "v2, GLint vstride, GLint vorder, const GLdouble *points)': names "
-        "'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glMap2f(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glMap2f(GLenum target, GLfloat u1,
-    GLfloat u2, GLint ustride, GLint uorder, GLfloat v1, GLfloat v2, GLint
-    vstride, GLint vorder, const GLfloat *points)': names 'GLfloat', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glMap2f' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glMap2f(GLenum target, GLfloat u1, "
-        "GLfloat u2, GLint ustride, GLint uorder, GLfloat v1, GLfloat v2, "
-        "GLint vstride, GLint vorder, const GLfloat *points)': names "
-        "'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glMaterialfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glMaterialfv(GLenum face, GLenum pname,
-    const GLfloat *params)': names 'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glMaterialfv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glMaterialfv(GLenum face, GLenum "
-        "pname, const GLfloat *params)': names 'GLfloat', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def glMaterialiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glMaterialiv(GLenum face, GLenum pname,
-    const GLint *params)': names 'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glMaterialiv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glMaterialiv(GLenum face, GLenum "
-        "pname, const GLint *params)': names 'GLint', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def glMultMatrixd(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glMultMatrixd(const GLdouble *m)': names
-    'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glMultMatrixd' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glMultMatrixd(const GLdouble "
-        "*m)': names 'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glMultMatrixf(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glMultMatrixf(const GLfloat *m)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glMultMatrixf' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glMultMatrixf(const GLfloat *m)': "
-        "names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glNormal3bv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glNormal3bv(const GLbyte *v)': names
-    'GLbyte', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glNormal3bv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glNormal3bv(const GLbyte *v)': names "
-        "'GLbyte', which has no cute class yet.")
-
-  @staticmethod
-  def glNormal3dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glNormal3dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glNormal3dv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glNormal3dv(const GLdouble *v)': names "
-        "'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glNormal3fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glNormal3fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glNormal3fv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glNormal3fv(const GLfloat *v)': names "
-        "'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glNormal3iv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glNormal3iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glNormal3iv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glNormal3iv(const GLint *v)': names "
-        "'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glNormal3sv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glNormal3sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glNormal3sv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glNormal3sv(const GLshort *v)': names "
-        "'GLshort', which has no cute class yet.")
 
   @staticmethod
   def glNormalPointer(*__, **_) -> Never:
@@ -7638,198 +9835,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         "no cute class yet.")
 
   @staticmethod
-  def glPixelMapfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glPixelMapfv(GLenum map, GLint mapsize,
-    const GLfloat *values)': names 'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glPixelMapfv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glPixelMapfv(GLenum map, GLint "
-        "mapsize, const GLfloat *values)': names 'GLfloat', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def glPixelMapuiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glPixelMapuiv(GLenum map, GLint mapsize,
-    const GLuint *values)': names 'GLuint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glPixelMapuiv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glPixelMapuiv(GLenum map, GLint "
-        "mapsize, const GLuint *values)': names 'GLuint', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def glPixelMapusv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glPixelMapusv(GLenum map, GLint mapsize,
-    const GLushort *values)': names 'GLushort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glPixelMapusv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glPixelMapusv(GLenum map, GLint "
-        "mapsize, const GLushort *values)': names 'GLushort', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def glPolygonStipple(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glPolygonStipple(const GLubyte *mask)':
-    names 'GLubyte', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glPolygonStipple' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glPolygonStipple(const GLubyte "
-        "*mask)': names 'GLubyte', which has no cute class yet.")
-
-  @staticmethod
-  def glPrioritizeTextures(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glPrioritizeTextures(GLsizei n, const
-    GLuint *textures, const GLfloat *priorities)': names 'GLuint', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glPrioritizeTextures' has no cute function "
-        "yet. Qt's 'void QOpenGLFunctions_1_2::glPrioritizeTextures(GLsizei "
-        "n, const GLuint *textures, const GLfloat *priorities)': names "
-        "'GLuint', which has no cute class yet.")
-
-  @staticmethod
-  def glRasterPos2dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRasterPos2dv(const GLdouble *v)':
-    names 'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRasterPos2dv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glRasterPos2dv(const GLdouble "
-        "*v)': names 'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glRasterPos2fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRasterPos2fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRasterPos2fv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glRasterPos2fv(const GLfloat "
-        "*v)': names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glRasterPos2iv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRasterPos2iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRasterPos2iv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glRasterPos2iv(const GLint *v)': "
-        "names 'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glRasterPos2sv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRasterPos2sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRasterPos2sv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glRasterPos2sv(const GLshort "
-        "*v)': names 'GLshort', which has no cute class yet.")
-
-  @staticmethod
-  def glRasterPos3dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRasterPos3dv(const GLdouble *v)':
-    names 'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRasterPos3dv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glRasterPos3dv(const GLdouble "
-        "*v)': names 'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glRasterPos3fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRasterPos3fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRasterPos3fv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glRasterPos3fv(const GLfloat "
-        "*v)': names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glRasterPos3iv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRasterPos3iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRasterPos3iv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glRasterPos3iv(const GLint *v)': "
-        "names 'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glRasterPos3sv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRasterPos3sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRasterPos3sv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glRasterPos3sv(const GLshort "
-        "*v)': names 'GLshort', which has no cute class yet.")
-
-  @staticmethod
-  def glRasterPos4dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRasterPos4dv(const GLdouble *v)':
-    names 'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRasterPos4dv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glRasterPos4dv(const GLdouble "
-        "*v)': names 'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glRasterPos4fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRasterPos4fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRasterPos4fv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glRasterPos4fv(const GLfloat "
-        "*v)': names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glRasterPos4iv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRasterPos4iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRasterPos4iv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glRasterPos4iv(const GLint *v)': "
-        "names 'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glRasterPos4sv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRasterPos4sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRasterPos4sv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glRasterPos4sv(const GLshort "
-        "*v)': names 'GLshort', which has no cute class yet.")
-
-  @staticmethod
   def glReadPixels(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_1_2::glReadPixels(GLint x, GLint y, GLsizei
@@ -7841,50 +9846,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         "'void QOpenGLFunctions_1_2::glReadPixels(GLint x, GLint y, GLsizei "
         "width, GLsizei height, GLenum format, GLenum type, GLvoid "
         "*pixels)': names 'GLvoid', which has no cute class yet.")
-
-  @staticmethod
-  def glRectdv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRectdv(const GLdouble *v1, const
-    GLdouble *v2)': names 'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRectdv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glRectdv(const GLdouble *v1, const "
-        "GLdouble *v2)': names 'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glRectfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRectfv(const GLfloat *v1, const
-    GLfloat *v2)': names 'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRectfv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glRectfv(const GLfloat *v1, const "
-        "GLfloat *v2)': names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glRectiv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRectiv(const GLint *v1, const GLint
-    *v2)': names 'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRectiv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glRectiv(const GLint *v1, const GLint "
-        "*v2)': names 'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glRectsv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glRectsv(const GLshort *v1, const
-    GLshort *v2)': names 'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glRectsv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glRectsv(const GLshort *v1, const "
-        "GLshort *v2)': names 'GLshort', which has no cute class yet.")
 
   @staticmethod
   def glSeparableFilter2D(*__, **_) -> Never:
@@ -7902,182 +9863,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         "*column)': names 'GLvoid', which has no cute class yet.")
 
   @staticmethod
-  def glTexCoord1dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord1dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord1dv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord1dv(const GLdouble "
-        "*v)': names 'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord1fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord1fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord1fv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord1fv(const GLfloat *v)': "
-        "names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord1iv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord1iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord1iv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord1iv(const GLint *v)': "
-        "names 'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord1sv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord1sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord1sv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord1sv(const GLshort *v)': "
-        "names 'GLshort', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord2dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord2dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord2dv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord2dv(const GLdouble "
-        "*v)': names 'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord2fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord2fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord2fv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord2fv(const GLfloat *v)': "
-        "names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord2iv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord2iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord2iv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord2iv(const GLint *v)': "
-        "names 'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord2sv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord2sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord2sv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord2sv(const GLshort *v)': "
-        "names 'GLshort', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord3dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord3dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord3dv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord3dv(const GLdouble "
-        "*v)': names 'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord3fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord3fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord3fv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord3fv(const GLfloat *v)': "
-        "names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord3iv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord3iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord3iv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord3iv(const GLint *v)': "
-        "names 'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord3sv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord3sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord3sv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord3sv(const GLshort *v)': "
-        "names 'GLshort', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord4dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord4dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord4dv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord4dv(const GLdouble "
-        "*v)': names 'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord4fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord4fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord4fv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord4fv(const GLfloat *v)': "
-        "names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord4iv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord4iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord4iv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord4iv(const GLint *v)': "
-        "names 'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glTexCoord4sv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexCoord4sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexCoord4sv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexCoord4sv(const GLshort *v)': "
-        "names 'GLshort', which has no cute class yet.")
-
-  @staticmethod
   def glTexCoordPointer(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_1_2::glTexCoordPointer(GLint size, GLenum
@@ -8089,65 +9874,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         "Qt's 'void QOpenGLFunctions_1_2::glTexCoordPointer(GLint size, "
         "GLenum type, GLsizei stride, const GLvoid *pointer)': names "
         "'GLvoid', which has no cute class yet.")
-
-  @staticmethod
-  def glTexEnvfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexEnvfv(GLenum target, GLenum pname,
-    const GLfloat *params)': names 'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexEnvfv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glTexEnvfv(GLenum target, GLenum "
-        "pname, const GLfloat *params)': names 'GLfloat', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def glTexEnviv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexEnviv(GLenum target, GLenum pname,
-    const GLint *params)': names 'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexEnviv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glTexEnviv(GLenum target, GLenum "
-        "pname, const GLint *params)': names 'GLint', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def glTexGendv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexGendv(GLenum coord, GLenum pname,
-    const GLdouble *params)': names 'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexGendv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glTexGendv(GLenum coord, GLenum pname, "
-        "const GLdouble *params)': names 'GLdouble', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def glTexGenfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexGenfv(GLenum coord, GLenum pname,
-    const GLfloat *params)': names 'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexGenfv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glTexGenfv(GLenum coord, GLenum pname, "
-        "const GLfloat *params)': names 'GLfloat', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def glTexGeniv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexGeniv(GLenum coord, GLenum pname,
-    const GLint *params)': names 'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexGeniv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glTexGeniv(GLenum coord, GLenum pname, "
-        "const GLint *params)': names 'GLint', which has no cute class yet.")
 
   @staticmethod
   def glTexImage1D(*__, **_) -> Never:
@@ -8195,31 +9921,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         "GLvoid *pixels)': names 'GLvoid', which has no cute class yet.")
 
   @staticmethod
-  def glTexParameterfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexParameterfv(GLenum target, GLenum
-    pname, const GLfloat *params)': names 'GLfloat', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexParameterfv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexParameterfv(GLenum target, "
-        "GLenum pname, const GLfloat *params)': names 'GLfloat', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def glTexParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glTexParameteriv(GLenum target, GLenum
-    pname, const GLint *params)': names 'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glTexParameteriv' has no cute function yet. "
-        "Qt's 'void QOpenGLFunctions_1_2::glTexParameteriv(GLenum target, "
-        "GLenum pname, const GLint *params)': names 'GLint', which has no "
-        "cute class yet.")
-
-  @staticmethod
   def glTexSubImage1D(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLFunctions_1_2::glTexSubImage1D(GLenum target, GLint
@@ -8263,138 +9964,6 @@ class QOpenGLFunctions_1_2(QAbstractOpenGLFunctions):
         "width, GLsizei height, GLsizei depth, GLenum format, GLenum type, "
         "const GLvoid *pixels)': names 'GLvoid', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def glVertex2dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glVertex2dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glVertex2dv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glVertex2dv(const GLdouble *v)': names "
-        "'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glVertex2fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glVertex2fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glVertex2fv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glVertex2fv(const GLfloat *v)': names "
-        "'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glVertex2iv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glVertex2iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glVertex2iv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glVertex2iv(const GLint *v)': names "
-        "'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glVertex2sv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glVertex2sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glVertex2sv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glVertex2sv(const GLshort *v)': names "
-        "'GLshort', which has no cute class yet.")
-
-  @staticmethod
-  def glVertex3dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glVertex3dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glVertex3dv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glVertex3dv(const GLdouble *v)': names "
-        "'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glVertex3fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glVertex3fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glVertex3fv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glVertex3fv(const GLfloat *v)': names "
-        "'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glVertex3iv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glVertex3iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glVertex3iv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glVertex3iv(const GLint *v)': names "
-        "'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glVertex3sv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glVertex3sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glVertex3sv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glVertex3sv(const GLshort *v)': names "
-        "'GLshort', which has no cute class yet.")
-
-  @staticmethod
-  def glVertex4dv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glVertex4dv(const GLdouble *v)': names
-    'GLdouble', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glVertex4dv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glVertex4dv(const GLdouble *v)': names "
-        "'GLdouble', which has no cute class yet.")
-
-  @staticmethod
-  def glVertex4fv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glVertex4fv(const GLfloat *v)': names
-    'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glVertex4fv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glVertex4fv(const GLfloat *v)': names "
-        "'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glVertex4iv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glVertex4iv(const GLint *v)': names
-    'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glVertex4iv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glVertex4iv(const GLint *v)': names "
-        "'GLint', which has no cute class yet.")
-
-  @staticmethod
-  def glVertex4sv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLFunctions_1_2::glVertex4sv(const GLshort *v)': names
-    'GLshort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2.glVertex4sv' has no cute function yet. Qt's "
-        "'void QOpenGLFunctions_1_2::glVertex4sv(const GLshort *v)': names "
-        "'GLshort', which has no cute class yet.")
 
   @staticmethod
   def glVertexPointer(*__, **_) -> Never:

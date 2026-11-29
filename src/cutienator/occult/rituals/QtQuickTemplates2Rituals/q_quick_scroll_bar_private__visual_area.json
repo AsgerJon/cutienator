@@ -10,6 +10,21 @@
     ],
     "ritual_ZN22QQuickScrollBarPrivate10VisualAreaD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QQuickScrollBarPrivate10VisualAreaC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QQuickScrollBarPrivate10VisualArea8position": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickScrollBarPrivate10VisualArea8position": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickScrollBarPrivate10VisualArea4size": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickScrollBarPrivate10VisualArea4size": [
+      "nothing", "address", "double"
     ]
   }
 }

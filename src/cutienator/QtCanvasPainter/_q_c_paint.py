@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QCPaint(CuteMixin, metaclass=MetaCute):
@@ -29,14 +35,18 @@ class QCPaint(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCPaint yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's QCPaint yet. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QCPaint that Python can read are
+  attributes, 7 in all: 'transform', 'innerColor', 'outerColor', 'imageId',
+  'radius', 'feather', 'alpha'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCPaint::~QCPaint()': the destructor: Python removes its C++
     QCPaint by it, and has no other use for it.
+  - Qt's 'reads the data member QCanvasBrushType QCPaint::brushType': gives
+    the enum 'QCanvasBrushType', whose class cannot be named here.
 
   What to expect
   --------------
@@ -72,6 +82,18 @@ class QCPaint(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCPaint, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  transform = Field()
+  innerColor = Field()
+  outerColor = Field()
+  imageId = Field()
+  radius = Field()
+  feather = Field()
+  alpha = Field()
 
   #  Virtual Variables
 
@@ -79,9 +101,161 @@ class QCPaint(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @transform.GET
+  def _getTransform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform QCPaint::transform' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCPaint. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTransform QCPaint::transform
+    address = self.uglySide.call('ritual_get_7QCPaint9transform')
+    from ..QtGui import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @innerColor.GET
+  def _getInnerColor(self) -> QCColor:
+    """
+    Reads Qt's data member 'QCColor QCPaint::innerColor' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCPaint. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCColor QCPaint::innerColor
+    address = self.uglySide.call('ritual_get_7QCPaint10innerColor')
+    from . import QCColor
+    return QCColor._cuteInside(address, self)
+
+  @outerColor.GET
+  def _getOuterColor(self) -> QCColor:
+    """
+    Reads Qt's data member 'QCColor QCPaint::outerColor' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCPaint. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCColor QCPaint::outerColor
+    address = self.uglySide.call('ritual_get_7QCPaint10outerColor')
+    from . import QCColor
+    return QCColor._cuteInside(address, self)
+
+  @imageId.GET
+  def _getImageId(self) -> int:
+    """
+    Reads Qt's data member 'int QCPaint::imageId'.
+    """
+    #  reads the data member int QCPaint::imageId
+    return self.uglySide.call('ritual_get_7QCPaint7imageId')
+
+  @radius.GET
+  def _getRadius(self) -> float:
+    """
+    Reads Qt's data member 'float QCPaint::radius'.
+    """
+    #  reads the data member float QCPaint::radius
+    return self.uglySide.call('ritual_get_7QCPaint6radius')
+
+  @feather.GET
+  def _getFeather(self) -> float:
+    """
+    Reads Qt's data member 'float QCPaint::feather'.
+    """
+    #  reads the data member float QCPaint::feather
+    return self.uglySide.call('ritual_get_7QCPaint7feather')
+
+  @alpha.GET
+  def _getAlpha(self) -> float:
+    """
+    Reads Qt's data member 'float QCPaint::alpha'.
+    """
+    #  reads the data member float QCPaint::alpha
+    return self.uglySide.call('ritual_get_7QCPaint5alpha')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @transform.SET
+  def _setTransform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform QCPaint::transform'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('transform', value, QTransform)
+    #  writes the data member QTransform QCPaint::transform
+    self.uglySide.call('ritual_set_7QCPaint9transform', self._valueOf(value))
+
+  @innerColor.SET
+  def _setInnerColor(self, value: QCColor) -> None:
+    """
+    Writes Qt's data member 'QCColor QCPaint::innerColor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QCColor
+    if not isinstance(value, QCColor):
+      raise TypeException('innerColor', value, QCColor)
+    #  writes the data member QCColor QCPaint::innerColor
+    self.uglySide.call(
+        'ritual_set_7QCPaint10innerColor', self._valueOf(value),
+    )
+
+  @outerColor.SET
+  def _setOuterColor(self, value: QCColor) -> None:
+    """
+    Writes Qt's data member 'QCColor QCPaint::outerColor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QCColor
+    if not isinstance(value, QCColor):
+      raise TypeException('outerColor', value, QCColor)
+    #  writes the data member QCColor QCPaint::outerColor
+    self.uglySide.call(
+        'ritual_set_7QCPaint10outerColor', self._valueOf(value),
+    )
+
+  @imageId.SET
+  def _setImageId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCPaint::imageId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('imageId', value, int)
+    #  writes the data member int QCPaint::imageId
+    self.uglySide.call('ritual_set_7QCPaint7imageId', value)
+
+  @radius.SET
+  def _setRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCPaint::radius'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('radius', value, int, float)
+    #  writes the data member float QCPaint::radius
+    self.uglySide.call('ritual_set_7QCPaint6radius', value)
+
+  @feather.SET
+  def _setFeather(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCPaint::feather'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('feather', value, int, float)
+    #  writes the data member float QCPaint::feather
+    self.uglySide.call('ritual_set_7QCPaint7feather', value)
+
+  @alpha.SET
+  def _setAlpha(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCPaint::alpha'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('alpha', value, int, float)
+    #  writes the data member float QCPaint::alpha
+    self.uglySide.call('ritual_set_7QCPaint5alpha', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,9 +265,53 @@ class QCPaint(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCPaint:
+    """
+    Gives a new QCPaint made by Qt's copy constructor: a C++ QCPaint of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QCPaint(self)
+
+  def __deepcopy__(self, memo: dict) -> QCPaint:
+    """As '__copy__': C++ copies a QCPaint whole."""
+    return QCPaint(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QCPaint::QCPaint()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcpaint.html#QCPaint
+    """
+    #  QCPaint::QCPaint()
+    self._noteCreation(QCPaint, lambda: Rituals.call(
+        'ritual_ZN7QCPaintC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCPaint) -> None:
+    """
+    Notes what was given, for Qt's 'QCPaint::QCPaint(const QCPaint &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcpaint.html#QCPaint
+
+    Parameters
+    ----------
+
+    other : QCPaint
+      Passed on as a value: Qt reads the C++ QCPaint, which stays Python's
+      own.
+    """
+    #  QCPaint::QCPaint(const QCPaint &other)
+    self._noteCreation(QCPaint, lambda: Rituals.call(
+        'ritual_ZN7QCPaintC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

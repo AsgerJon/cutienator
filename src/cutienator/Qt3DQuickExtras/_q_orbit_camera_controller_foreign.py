@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QOrbitCameraControllerForeign(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class QOrbitCameraControllerForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QOrbitCameraControllerForeign yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QOrbitCameraControllerForeign yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,7 +50,7 @@ class QOrbitCameraControllerForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -104,9 +107,60 @@ class QOrbitCameraControllerForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOrbitCameraControllerForeign:
+    """
+    Gives a new QOrbitCameraControllerForeign made by Qt's copy constructor:
+    a C++ QOrbitCameraControllerForeign of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QOrbitCameraControllerForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QOrbitCameraControllerForeign:
+    """As '__copy__': C++ copies a QOrbitCameraControllerForeign whole."""
+    return QOrbitCameraControllerForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOrbitCameraControllerForeign::QOrbitCameraControllerForeign()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qorbitcameracontrollerforeign.html
+    """
+    #  QOrbitCameraControllerForeign::QOrbitCameraControllerForeign()
+    self._noteCreation(QOrbitCameraControllerForeign, lambda: Rituals.call(
+        'ritual_ZN29QOrbitCameraControllerForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOrbitCameraControllerForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOrbitCameraControllerForeign::QOrbitCameraControllerForeign(const
+    QOrbitCameraControllerForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qorbitcameracontrollerforeign.html
+
+    Parameters
+    ----------
+
+    other : QOrbitCameraControllerForeign
+      Passed on as a value: Qt reads the C++ QOrbitCameraControllerForeign,
+      which stays Python's own.
+    """
+    #  QOrbitCameraControllerForeign::QOrbitCameraControllerForeign(const
+    #      QOrbitCameraControllerForeign &other)
+    self._noteCreation(QOrbitCameraControllerForeign, lambda: Rituals.call(
+        'ritual_ZN29QOrbitCameraControllerForeignC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

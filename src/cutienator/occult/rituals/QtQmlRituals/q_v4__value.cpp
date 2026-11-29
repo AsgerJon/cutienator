@@ -444,3 +444,89 @@ QV4::QObjectWrapper * ritual_ZN3QV45Value4castINS_14QObjectWrapperEEEPT_v(
     QV4::Value *self) {
   return self->cast<QV4::QObjectWrapper>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QV4::Value::Value()
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_ZN3QV45ValueC1Ev() {
+  return new QV4::Value();
+}
+
+//  QV4::Value::Value(const QV4::Value &other)
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_ZN3QV45ValueC1ERKS0_(const QV4::Value *other) {
+  return new QV4::Value(*other);
+}
+
+//  QList<QV4::Value *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QV4::Value *> *ritual_list_make_QV4__Value_ptr() {
+  return new QList<QV4::Value *>();
+}
+
+//  void QList<QV4::Value *>::append(const QV4::Value * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QV4__Value_ptr(
+    QList<QV4::Value *> *self,
+    QV4::Value *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QV4::Value *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QV4__Value_ptr(const QList<QV4::Value *> *self) {
+  return self->size();
+}
+
+//  const QV4::Value * &QList<QV4::Value *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_list_at_QV4__Value_ptr(
+    const QList<QV4::Value *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QV4::Value *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QV4__Value_ptr(QList<QV4::Value *> *self) {
+  delete self;
+}
+
+//  QList<QV4::Value>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QV4::Value> *ritual_list_make_QV4__Value() {
+  return new QList<QV4::Value>();
+}
+
+//  void QList<QV4::Value>::append(const QV4::Value &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QV4__Value(
+    QList<QV4::Value> *self,
+    const QV4::Value *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QV4::Value>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QV4__Value(const QList<QV4::Value> *self) {
+  return self->size();
+}
+
+//  const QV4::Value &QList<QV4::Value>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_list_at_QV4__Value(
+    const QList<QV4::Value> *self,
+    long long index) {
+  return new QV4::Value(self->at(index));
+}
+
+//  QList<QV4::Value>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QV4__Value(QList<QV4::Value> *self) {
+  delete self;
+}

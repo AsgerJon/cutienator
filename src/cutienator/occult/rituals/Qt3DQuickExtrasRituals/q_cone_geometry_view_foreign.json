@@ -8,6 +8,8 @@
     "ritual_ZN24QConeGeometryViewForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN24QConeGeometryViewForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN24QConeGeometryViewForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN24QConeGeometryViewForeignC1Ev": ["address"],
+    "ritual_ZN24QConeGeometryViewForeignC1ERKS_": ["address", "address"]
   }
 }

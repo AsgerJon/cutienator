@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QSGDefaultNinePatchNode(QSGNinePatchNode):
   Every function of Qt's QSGDefaultNinePatchNode that has a ritual and that
   Python can call so far, 5 names in all: 'setTexture', 'setBounds',
   'setDevicePixelRatio', 'setPadding', 'update'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QSGDefaultNinePatchNode
+  that Python can read are attributes, 3 in all: 'm_bounds',
+  'm_devicePixelRatio', 'm_padding'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +98,14 @@ class QSGDefaultNinePatchNode(QSGNinePatchNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGDefaultNinePatchNode, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_bounds = Field()
+  m_devicePixelRatio = Field()
+  m_padding = Field()
 
   #  Virtual Variables
 
@@ -101,9 +113,96 @@ class QSGDefaultNinePatchNode(QSGNinePatchNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_bounds.GET
+  def _getM_bounds(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGDefaultNinePatchNode::m_bounds' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDefaultNinePatchNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF QSGDefaultNinePatchNode::m_bounds
+    address = self.uglySide.call(
+        'ritual_get_23QSGDefaultNinePatchNode8m_bounds',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_devicePixelRatio.GET
+  def _getM_devicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QSGDefaultNinePatchNode::m_devicePixelRatio'.
+    """
+    #  reads the data member qreal
+    #      QSGDefaultNinePatchNode::m_devicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_23QSGDefaultNinePatchNode18m_devicePixelRatio',
+    )
+
+  @m_padding.GET
+  def _getM_padding(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D QSGDefaultNinePatchNode::m_padding' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDefaultNinePatchNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector4D QSGDefaultNinePatchNode::m_padding
+    address = self.uglySide.call(
+        'ritual_get_23QSGDefaultNinePatchNode9m_padding',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_bounds.SET
+  def _setM_bounds(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGDefaultNinePatchNode::m_bounds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_bounds', value, QRectF)
+    #  writes the data member QRectF QSGDefaultNinePatchNode::m_bounds
+    self.uglySide.call(
+        'ritual_set_23QSGDefaultNinePatchNode8m_bounds',
+        self._valueOf(value),
+    )
+
+  @m_devicePixelRatio.SET
+  def _setM_devicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QSGDefaultNinePatchNode::m_devicePixelRatio'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_devicePixelRatio', value, int, float)
+    #  writes the data member qreal
+    #      QSGDefaultNinePatchNode::m_devicePixelRatio
+    self.uglySide.call(
+        'ritual_set_23QSGDefaultNinePatchNode18m_devicePixelRatio', value,
+    )
+
+  @m_padding.SET
+  def _setM_padding(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D QSGDefaultNinePatchNode::m_padding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_padding', value, QVector4D)
+    #  writes the data member QVector4D QSGDefaultNinePatchNode::m_padding
+    self.uglySide.call(
+        'ritual_set_23QSGDefaultNinePatchNode9m_padding',
+        self._valueOf(value),
+    )
 
   @overload(QSGTexture)
   @overload(NoneType)

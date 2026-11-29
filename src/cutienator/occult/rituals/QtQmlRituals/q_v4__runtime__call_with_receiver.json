@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime16CallWithReceiver4callEPNS_15ExecutionEngineERKNS_5ValueES6_PS4_i": [
       "unsigned long long", "address", "address", "address", "address", "int"
     ],
-    "ritual_ZN3QV47Runtime16CallWithReceiverD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime16CallWithReceiverD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime16CallWithReceiverC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime16CallWithReceiverC1ERKS1_": ["address", "address"]
   }
 }

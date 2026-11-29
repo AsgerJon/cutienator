@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -42,8 +45,8 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSpanCollection that has a ritual and that Python
   can call so far, 8 names in all: 'addSpan', 'updateSpan', 'spanAt',
   'clear', 'updateInsertedRows', 'updateInsertedColumns',
-  'updateRemovedRows', 'updateRemovedColumns'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'updateRemovedRows', 'updateRemovedColumns'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,7 +93,10 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QSpanCollection::Span that has a ritual and that
     Python can call so far, 6 names in all: 'top', 'left', 'bottom', 'right',
-    'height', 'width'. It can be made from Python, in 2 ways; see '__init__'.
+    'height', 'width'. It can be made from Python, in 3 ways; see '__init__'.
+    The data members of Qt's QSpanCollection::Span that Python can read are
+    attributes, 5 in all: 'm_top', 'm_left', 'm_bottom', 'm_right',
+    'will_be_deleted'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -134,12 +140,64 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSpanCollection::Span, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    m_top = Field()
+    m_left = Field()
+    m_bottom = Field()
+    m_right = Field()
+    will_be_deleted = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_top.GET
+    def _getM_top(self) -> int:
+      """
+      Reads Qt's data member 'int QSpanCollection::Span::m_top'.
+      """
+      #  reads the data member int QSpanCollection::Span::m_top
+      return self.uglySide.call('ritual_get_15QSpanCollection4Span5m_top')
+
+    @m_left.GET
+    def _getM_left(self) -> int:
+      """
+      Reads Qt's data member 'int QSpanCollection::Span::m_left'.
+      """
+      #  reads the data member int QSpanCollection::Span::m_left
+      return self.uglySide.call('ritual_get_15QSpanCollection4Span6m_left')
+
+    @m_bottom.GET
+    def _getM_bottom(self) -> int:
+      """
+      Reads Qt's data member 'int QSpanCollection::Span::m_bottom'.
+      """
+      #  reads the data member int QSpanCollection::Span::m_bottom
+      return self.uglySide.call('ritual_get_15QSpanCollection4Span8m_bottom')
+
+    @m_right.GET
+    def _getM_right(self) -> int:
+      """
+      Reads Qt's data member 'int QSpanCollection::Span::m_right'.
+      """
+      #  reads the data member int QSpanCollection::Span::m_right
+      return self.uglySide.call('ritual_get_15QSpanCollection4Span7m_right')
+
+    @will_be_deleted.GET
+    def _getWill_be_deleted(self) -> bool:
+      """
+      Reads Qt's data member 'bool QSpanCollection::Span::will_be_deleted'.
+      """
+      #  reads the data member bool QSpanCollection::Span::will_be_deleted
+      return self.uglySide.call(
+          'ritual_get_15QSpanCollection4Span15will_be_deleted',
+      )
 
     def top(self) -> int:
       """
@@ -199,6 +257,63 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_top.SET
+    def _setM_top(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QSpanCollection::Span::m_top'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_top', value, int)
+      #  writes the data member int QSpanCollection::Span::m_top
+      self.uglySide.call('ritual_set_15QSpanCollection4Span5m_top', value)
+
+    @m_left.SET
+    def _setM_left(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QSpanCollection::Span::m_left'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_left', value, int)
+      #  writes the data member int QSpanCollection::Span::m_left
+      self.uglySide.call('ritual_set_15QSpanCollection4Span6m_left', value)
+
+    @m_bottom.SET
+    def _setM_bottom(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QSpanCollection::Span::m_bottom'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_bottom', value, int)
+      #  writes the data member int QSpanCollection::Span::m_bottom
+      self.uglySide.call('ritual_set_15QSpanCollection4Span8m_bottom', value)
+
+    @m_right.SET
+    def _setM_right(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QSpanCollection::Span::m_right'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_right', value, int)
+      #  writes the data member int QSpanCollection::Span::m_right
+      self.uglySide.call('ritual_set_15QSpanCollection4Span7m_right', value)
+
+    @will_be_deleted.SET
+    def _setWill_be_deleted(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QSpanCollection::Span::will_be_deleted'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('will_be_deleted', value, bool)
+      #  writes the data member bool QSpanCollection::Span::will_be_deleted
+      self.uglySide.call(
+          'ritual_set_15QSpanCollection4Span15will_be_deleted', value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +321,18 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Span:
+      """
+      Gives a new QSpanCollection::Span made by Qt's copy constructor: a C++
+      QSpanCollection::Span of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QSpanCollection.Span(self)
+
+    def __deepcopy__(self, memo: dict) -> Span:
+      """As '__copy__': C++ copies a QSpanCollection::Span whole."""
+      return QSpanCollection.Span(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,6 +386,26 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QSpanCollection.Span, lambda: Rituals.call(
           'ritual_ZN15QSpanCollection4SpanC1Eiiii',
           row, column, rowCount, columnCount,
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSpanCollection.Span) -> None:
+      """
+      Notes what was given, for Qt's 'QSpanCollection::Span::Span(const
+      QSpanCollection::Span &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qspancollection-span.html#Span
+
+      Parameters
+      ----------
+
+      other : QSpanCollection.Span
+        Passed on as a value: Qt reads the C++ QSpanCollection::Span, which
+        stays Python's own.
+      """
+      #  QSpanCollection::Span::Span(const QSpanCollection::Span &other)
+      self._noteCreation(QSpanCollection.Span, lambda: Rituals.call(
+          'ritual_ZN15QSpanCollection4SpanC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,9 +498,56 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSpanCollection:
+    """
+    Gives a new QSpanCollection made by Qt's copy constructor: a C++
+    QSpanCollection of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSpanCollection(self)
+
+  def __deepcopy__(self, memo: dict) -> QSpanCollection:
+    """As '__copy__': C++ copies a QSpanCollection whole."""
+    return QSpanCollection(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSpanCollection::QSpanCollection()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qspancollection.html#QSpanCollection
+    """
+    #  QSpanCollection::QSpanCollection()
+    self._noteCreation(QSpanCollection, lambda: Rituals.call(
+        'ritual_ZN15QSpanCollectionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSpanCollection) -> None:
+    """
+    Notes what was given, for Qt's 'QSpanCollection::QSpanCollection(const
+    QSpanCollection &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qspancollection.html#QSpanCollection
+
+    Parameters
+    ----------
+
+    other : QSpanCollection
+      Passed on as a value: Qt reads the C++ QSpanCollection, which stays
+      Python's own.
+    """
+    #  QSpanCollection::QSpanCollection(const QSpanCollection &other)
+    self._noteCreation(QSpanCollection, lambda: Rituals.call(
+        'ritual_ZN15QSpanCollectionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

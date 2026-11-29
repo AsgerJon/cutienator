@@ -785,3 +785,23 @@ qreal ritual_ZNK11QWingedEdge5deltaEiii(
     int b) {
   return self->delta(vertex, a, b);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<qreal> QWingedEdge::m_splitPoints
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_11QWingedEdge13m_splitPoints(QWingedEdge *self) {
+  return &self->m_splitPoints;
+}
+
+//  writes the data member QList<qreal> QWingedEdge::m_splitPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QWingedEdge13m_splitPoints(
+    QWingedEdge *self,
+    const QList<double> *value) {
+  self->m_splitPoints = *value;
+}

@@ -47,6 +47,9 @@ class QPAEventDispatcherGlibPrivate(QEventDispatcherGlibPrivate):
     'QPAEventDispatcherGlib *QPAEventDispatcherGlibPrivate::q_func()' takes.
   - Qt's 'QPAEventDispatcherGlibPrivate::~QPAEventDispatcherGlibPrivate()':
     the destructor: Python never removes a C++ QPAEventDispatcherGlibPrivate.
+  - Qt's 'reads the data member GUserEventSource *
+    QPAEventDispatcherGlibPrivate::userEventSource': gives
+    'GUserEventSource', which has no cute class yet.
 
   What has no ritual
   ------------------

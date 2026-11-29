@@ -384,6 +384,18 @@ class PropertySheetIconValue(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> PropertySheetIconValue:
+    """
+    Gives a new qdesigner_internal::PropertySheetIconValue made by Qt's copy
+    constructor: a C++ qdesigner_internal::PropertySheetIconValue of its own,
+    which Python owns, holding what this one holds.
+    """
+    return PropertySheetIconValue(self)
+
+  def __deepcopy__(self, memo: dict) -> PropertySheetIconValue:
+    """As '__copy__': C++ copies a qdesigner_internal::PropertySheetIconValue whole."""
+    return PropertySheetIconValue(self)
+
   @overload(THIS)
   def __eq__(self, rhs: PropertySheetIconValue) -> bool:
     """

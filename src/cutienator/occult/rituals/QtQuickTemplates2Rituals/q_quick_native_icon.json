@@ -20,6 +20,16 @@
     "ritual_ZN16QQuickNativeIcon7setMaskEb": ["nothing", "address", "bool"],
     "ritual_ZNK16QQuickNativeIconeqERKS_": ["bool", "address", "address"],
     "ritual_ZNK16QQuickNativeIconneERKS_": ["bool", "address", "address"],
-    "ritual_ZN16QQuickNativeIconD1Ev": ["nothing", "address"]
+    "ritual_ZN16QQuickNativeIconD1Ev": ["nothing", "address"],
+    "ritual_ZN16QQuickNativeIconC1Ev": ["address"],
+    "ritual_ZN16QQuickNativeIconC1ERKS_": ["address", "address"],
+    "ritual_get_16QQuickNativeIcon6m_mask": ["bool", "address"],
+    "ritual_set_16QQuickNativeIcon6m_mask": ["nothing", "address", "bool"],
+    "ritual_get_16QQuickNativeIcon8m_source": ["address", "address"],
+    "ritual_set_16QQuickNativeIcon8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickNativeIcon6m_name": ["text", "address"],
+    "ritual_set_16QQuickNativeIcon6m_name": ["nothing", "address", "text"]
   }
 }

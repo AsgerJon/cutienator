@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -29,13 +33,19 @@ class BaselineAssembler(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::JIT::BaselineAssembler yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QV4::JIT::BaselineAssembler yet. It can be made from
+  Python, in 1 way; see '__init__'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member void * QV4::JIT::BaselineAssembler::d': gives
+    'void', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  84 of the 84 functions Qt declares: 84 Qt's library has no name for it, and
+  84 of the 85 functions Qt declares: 84 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -50,8 +60,8 @@ class BaselineAssembler(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QV4::JIT::BaselineAssembler.
   - Each name of Qt's QV4::JIT::BaselineAssembler that has no cute function
-    yet, '__init__', 'add', 'addLabel', 'bitAnd', 'bitAndConst', 'bitOr',
-    'bitOrConst', 'bitXor', 'bitXorConst', 'callRuntime', 'checkException',
+    yet, 'add', 'addLabel', 'bitAnd', 'bitAndConst', 'bitOr', 'bitOrConst',
+    'bitXor', 'bitXorConst', 'callRuntime', 'checkException',
     'clearUnwindHandler', 'cmp', 'cmpStrictEqual', 'cmpStrictNotEqual',
     'cmpeq', 'cmpeqInt', 'cmpeqNull', 'cmpge', 'cmpgt', 'cmple', 'cmplt',
     'cmpne', 'cmpneInt', 'cmpneNull', 'copyConst', 'deadTemporalZoneCheck',
@@ -111,22 +121,28 @@ class BaselineAssembler(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: BaselineAssembler) -> None:
     """
-    Qt's 'QV4::JIT::BaselineAssembler::BaselineAssembler(const Value
-    *constantTable)': Qt's library has no name for it, and its code in Qt's
-    source does not compile apart from its file: cannot initialize a new
-    value of type 'PlatformAssembler' (aka 'int') with an lvalue of type
-    'const Value *'.
+    Notes what was given, for Qt's
+    'QV4::JIT::BaselineAssembler::BaselineAssembler(const
+    QV4::JIT::BaselineAssembler &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-jit-baselineassembler.html#BaselineAssembler
+
+    Parameters
+    ----------
+
+    other : BaselineAssembler
+      Passed on as a value: Qt reads the C++ QV4::JIT::BaselineAssembler,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QV4.JIT.BaselineAssembler.__init__' has no cute function yet. "
-        "Qt's 'QV4::JIT::BaselineAssembler::BaselineAssembler(const Value "
-        "*constantTable)': Qt's library has no name for it, and its code in "
-        "Qt's source does not compile apart from its file: cannot "
-        "initialize a new value of type 'PlatformAssembler' (aka 'int') "
-        "with an lvalue of type 'const Value *'.")
+    #  QV4::JIT::BaselineAssembler::BaselineAssembler(const
+    #      QV4::JIT::BaselineAssembler &other)
+    self._noteCreation(BaselineAssembler, lambda: Rituals.call(
+        'ritual_ZN3QV43JIT17BaselineAssemblerC1ERKS1_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

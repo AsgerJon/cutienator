@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtGui import QGuiSvg
 from . import QtSvg
 
@@ -59,7 +62,11 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
   'options', 'animatorType', 'trustedSourceMode', 'startElement',
   'endElement', 'characters', 'processingInstruction', 'init', 'parse',
   'resolvePaintServers', 'resolveNodes'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QSvgHandler that Python can
+  read are attributes, 11 in all: 'm_toBeResolved', 'm_unresolvedStyles',
+  'm_defaultCoords', 'm_animEnd', 'xml', 'm_inStyle', 'm_cssHandler',
+  'm_defaultPen', 'm_ownsReader', 'm_options', 'm_animatorType'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,12 +122,148 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgHandler, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_toBeResolved = Field()
+  m_unresolvedStyles = Field()
+  m_defaultCoords = Field()
+  m_animEnd = Field()
+  xml = Field()
+  m_inStyle = Field()
+  m_cssHandler = Field()
+  m_defaultPen = Field()
+  m_ownsReader = Field()
+  m_options = Field()
+  m_animatorType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_toBeResolved.GET
+  def _getM_toBeResolved(self) -> QList[QSvgNode]:
+    """
+    Reads Qt's data member 'QList<QSvgNode *> QSvgHandler::m_toBeResolved' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgHandler. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QSvgNode *> QSvgHandler::m_toBeResolved
+    address = self.uglySide.call('ritual_get_11QSvgHandler14m_toBeResolved')
+    from . import QSvgNode
+    return QList[QSvgNode]._cuteInside(address, self)
+
+  @m_unresolvedStyles.GET
+  def _getM_unresolvedStyles(self) -> QList[QSvgStyleProperty]:
+    """
+    Reads Qt's data member 'QList<QSvgStyleProperty *>
+    QSvgHandler::m_unresolvedStyles' in place: what it gives stands for the
+    member itself, and a change made through it changes this QSvgHandler. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSvgStyleProperty *>
+    #      QSvgHandler::m_unresolvedStyles
+    address = self.uglySide.call(
+        'ritual_get_11QSvgHandler18m_unresolvedStyles',
+    )
+    from . import QSvgStyleProperty
+    return QList[QSvgStyleProperty]._cuteInside(address, self)
+
+  @m_defaultCoords.GET
+  def _getM_defaultCoords(self) -> QGuiSvg.LengthType:
+    """
+    Reads Qt's data member 'QGuiSvg::LengthType
+    QSvgHandler::m_defaultCoords'.
+    """
+    #  reads the data member QGuiSvg::LengthType QSvgHandler::m_defaultCoords
+    return QGuiSvg.LengthType(self.uglySide.call(
+        'ritual_get_11QSvgHandler15m_defaultCoords',
+    ))
+
+  @m_animEnd.GET
+  def _getM_animEnd(self) -> int:
+    """
+    Reads Qt's data member 'int QSvgHandler::m_animEnd'.
+    """
+    #  reads the data member int QSvgHandler::m_animEnd
+    return self.uglySide.call('ritual_get_11QSvgHandler9m_animEnd')
+
+  @xml.GET
+  def _getXml(self) -> Optional[QXmlStreamReader]:
+    """
+    Reads Qt's data member 'QXmlStreamReader * QSvgHandler::xml'.
+    """
+    #  reads the data member QXmlStreamReader *const QSvgHandler::xml
+    address = self.uglySide.call('ritual_get_11QSvgHandler3xml')
+    from ..QtCore import QXmlStreamReader
+    return QXmlStreamReader._cuteAt(address)
+
+  @m_inStyle.GET
+  def _getM_inStyle(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgHandler::m_inStyle'.
+    """
+    #  reads the data member bool QSvgHandler::m_inStyle
+    return self.uglySide.call('ritual_get_11QSvgHandler9m_inStyle')
+
+  @m_cssHandler.GET
+  def _getM_cssHandler(self) -> QSvgCssHandler:
+    """
+    Reads Qt's data member 'QSvgCssHandler QSvgHandler::m_cssHandler' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgHandler. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSvgCssHandler QSvgHandler::m_cssHandler
+    address = self.uglySide.call('ritual_get_11QSvgHandler12m_cssHandler')
+    from . import QSvgCssHandler
+    return QSvgCssHandler._cuteInside(address, self)
+
+  @m_defaultPen.GET
+  def _getM_defaultPen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QSvgHandler::m_defaultPen' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgHandler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPen QSvgHandler::m_defaultPen
+    address = self.uglySide.call('ritual_get_11QSvgHandler12m_defaultPen')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_ownsReader.GET
+  def _getM_ownsReader(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgHandler::m_ownsReader'.
+    """
+    #  reads the data member const bool QSvgHandler::m_ownsReader
+    return self.uglySide.call('ritual_get_11QSvgHandler12m_ownsReader')
+
+  @m_options.GET
+  def _getM_options(self) -> QtSvg.Options:
+    """
+    Reads Qt's data member 'QtSvg::Options QSvgHandler::m_options'.
+    """
+    #  reads the data member const QtSvg::Options QSvgHandler::m_options
+    return QtSvg.Options(self.uglySide.call(
+        'ritual_get_11QSvgHandler9m_options',
+    ))
+
+  @m_animatorType.GET
+  def _getM_animatorType(self) -> QtSvg.AnimatorType:
+    """
+    Reads Qt's data member 'QtSvg::AnimatorType QSvgHandler::m_animatorType'.
+    """
+    #  reads the data member const QtSvg::AnimatorType
+    #      QSvgHandler::m_animatorType
+    return QtSvg.AnimatorType(self.uglySide.call(
+        'ritual_get_11QSvgHandler14m_animatorType',
+    ))
 
   def device(self) -> Optional[QIODevice]:
     """
@@ -312,6 +455,106 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_toBeResolved.SET
+  def _setM_toBeResolved(self, value: QList[QSvgNode]) -> None:
+    """
+    Writes Qt's data member 'QList<QSvgNode *> QSvgHandler::m_toBeResolved'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgNode
+    if isinstance(value, (list, tuple)):
+      value = QList[QSvgNode](value)
+    if not isinstance(value, QList[QSvgNode]):
+      raise TypeException('m_toBeResolved', value, QList[QSvgNode])
+    #  writes the data member QList<QSvgNode *> QSvgHandler::m_toBeResolved
+    self.uglySide.call(
+        'ritual_set_11QSvgHandler14m_toBeResolved', self._valueOf(value),
+    )
+
+  @m_unresolvedStyles.SET
+  def _setM_unresolvedStyles(self, value: QList[QSvgStyleProperty]) -> None:
+    """
+    Writes Qt's data member 'QList<QSvgStyleProperty *>
+    QSvgHandler::m_unresolvedStyles'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSvgStyleProperty
+    if isinstance(value, (list, tuple)):
+      value = QList[QSvgStyleProperty](value)
+    if not isinstance(value, QList[QSvgStyleProperty]):
+      raise TypeException(
+          'm_unresolvedStyles', value, QList[QSvgStyleProperty])
+    #  writes the data member QList<QSvgStyleProperty *>
+    #      QSvgHandler::m_unresolvedStyles
+    self.uglySide.call(
+        'ritual_set_11QSvgHandler18m_unresolvedStyles', self._valueOf(value),
+    )
+
+  @m_defaultCoords.SET
+  def _setM_defaultCoords(self, value: QGuiSvg.LengthType) -> None:
+    """
+    Writes Qt's data member 'QGuiSvg::LengthType
+    QSvgHandler::m_defaultCoords'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QGuiSvg.LengthType):
+      raise TypeException('m_defaultCoords', value, QGuiSvg.LengthType)
+    #  writes the data member QGuiSvg::LengthType
+    #      QSvgHandler::m_defaultCoords
+    self.uglySide.call(
+        'ritual_set_11QSvgHandler15m_defaultCoords', value.value,
+    )
+
+  @m_animEnd.SET
+  def _setM_animEnd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSvgHandler::m_animEnd'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_animEnd', value, int)
+    #  writes the data member int QSvgHandler::m_animEnd
+    self.uglySide.call('ritual_set_11QSvgHandler9m_animEnd', value)
+
+  @m_inStyle.SET
+  def _setM_inStyle(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgHandler::m_inStyle'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_inStyle', value, bool)
+    #  writes the data member bool QSvgHandler::m_inStyle
+    self.uglySide.call('ritual_set_11QSvgHandler9m_inStyle', value)
+
+  @m_cssHandler.SET
+  def _setM_cssHandler(self, value: QSvgCssHandler) -> None:
+    """
+    Writes Qt's data member 'QSvgCssHandler QSvgHandler::m_cssHandler'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgCssHandler
+    if not isinstance(value, QSvgCssHandler):
+      raise TypeException('m_cssHandler', value, QSvgCssHandler)
+    #  writes the data member QSvgCssHandler QSvgHandler::m_cssHandler
+    self.uglySide.call(
+        'ritual_set_11QSvgHandler12m_cssHandler', self._valueOf(value),
+    )
+
+  @m_defaultPen.SET
+  def _setM_defaultPen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QSvgHandler::m_defaultPen'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_defaultPen', value, QPen)
+    #  writes the data member QPen QSvgHandler::m_defaultPen
+    self.uglySide.call(
+        'ritual_set_11QSvgHandler12m_defaultPen', self._valueOf(value),
+    )
 
   @overload(QGuiSvg.LengthType)
   def setDefaultCoordinateSystem(self, type: QGuiSvg.LengthType) -> None:

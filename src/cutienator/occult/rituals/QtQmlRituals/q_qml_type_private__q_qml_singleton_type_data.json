@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN15QQmlTypePrivate21QQmlSingletonTypeDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN15QQmlTypePrivate21QQmlSingletonTypeDataC1Ev": ["address"],
+    "ritual_ZN15QQmlTypePrivate21QQmlSingletonTypeDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_15QQmlTypePrivate21QQmlSingletonTypeData7extFunc": [
+      "address", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate21QQmlSingletonTypeData7extFunc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlTypePrivate21QQmlSingletonTypeData13extMetaObject": [
+      "address", "address"
+    ],
+    "ritual_set_15QQmlTypePrivate21QQmlSingletonTypeData13extMetaObject": [
+      "nothing", "address", "address"
     ]
   }
 }

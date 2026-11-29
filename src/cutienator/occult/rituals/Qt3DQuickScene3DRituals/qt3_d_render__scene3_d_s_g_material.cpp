@@ -65,3 +65,39 @@ bool ritual_ZNK10Qt3DRender17Scene3DSGMaterial7visibleEv(
     const Qt3DRender::Scene3DSGMaterial *self) {
   return self->visible();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGTexture *
+//      Qt3DRender::Scene3DSGMaterial::m_texture
+extern "C" Q_DECL_EXPORT
+QSGTexture *ritual_get_10Qt3DRender17Scene3DSGMaterial9m_texture(
+    Qt3DRender::Scene3DSGMaterial *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QSGTexture *
+//      Qt3DRender::Scene3DSGMaterial::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17Scene3DSGMaterial9m_texture(
+    Qt3DRender::Scene3DSGMaterial *self,
+    QSGTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member bool Qt3DRender::Scene3DSGMaterial::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender17Scene3DSGMaterial9m_visible(
+    Qt3DRender::Scene3DSGMaterial *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool Qt3DRender::Scene3DSGMaterial::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17Scene3DSGMaterial9m_visible(
+    Qt3DRender::Scene3DSGMaterial *self,
+    bool value) {
+  self->m_visible = value;
+}

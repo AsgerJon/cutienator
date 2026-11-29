@@ -10,6 +10,16 @@
     "ritual_ZNK11QFixedPoint8toPointFEv": ["address", "address"],
     "ritual_ZN11QFixedPoint10fromPointFERK7QPointF": ["address", "address"],
     "ritual_ZNK11QFixedPointeqERKS_": ["bool", "address", "address"],
-    "ritual_ZN11QFixedPointD1Ev": ["nothing", "address"]
+    "ritual_ZN11QFixedPointD1Ev": ["nothing", "address"],
+    "ritual_ZN11QFixedPointC1ERKS_": ["address", "address"],
+    "ritual_get_11QFixedPoint1x": ["address", "address"],
+    "ritual_set_11QFixedPoint1x": ["nothing", "address", "address"],
+    "ritual_get_11QFixedPoint1y": ["address", "address"],
+    "ritual_set_11QFixedPoint1y": ["nothing", "address", "address"],
+    "ritual_list_make_QFixedPoint": ["address"],
+    "ritual_list_add_QFixedPoint": ["nothing", "address", "address"],
+    "ritual_list_size_QFixedPoint": ["long long", "address"],
+    "ritual_list_at_QFixedPoint": ["address", "address", "long long"],
+    "ritual_list_drop_QFixedPoint": ["nothing", "address"]
   }
 }

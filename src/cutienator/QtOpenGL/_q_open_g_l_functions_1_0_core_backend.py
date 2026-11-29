@@ -9,6 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLVersionFunctionsBackend
@@ -35,9 +38,8 @@ class QOpenGLFunctions_1_0_CoreBackend(QOpenGLVersionFunctionsBackend):
   -----------
 
   Every function of Qt's QOpenGLFunctions_1_0_CoreBackend that has a ritual
-  and that Python can call so far, 1 name in all: 'versionStatus'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  and that Python can call so far, 1 name in all: 'versionStatus'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +52,7 @@ class QOpenGLFunctions_1_0_CoreBackend(QOpenGLVersionFunctionsBackend):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
+  2 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'QOpenGLFunctions_1_0_CoreBackend.
 
@@ -68,8 +70,8 @@ class QOpenGLFunctions_1_0_CoreBackend(QOpenGLVersionFunctionsBackend):
     the ritual made for Python, in a new cute
     QOpenGLFunctions_1_0_CoreBackend.
   - Each name of Qt's QOpenGLFunctions_1_0_CoreBackend that has no cute
-    function yet, '__init__', 'init', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, 'init', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The classes Qt writes inside QOpenGLFunctions_1_0_CoreBackend, each a
@@ -89,9 +91,8 @@ class QOpenGLFunctions_1_0_CoreBackend(QOpenGLVersionFunctionsBackend):
     What exists
     -----------
 
-    No function of Qt's QOpenGLFunctions_1_0_CoreBackend::Functions yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QOpenGLFunctions_1_0_CoreBackend::Functions yet. It
+    can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -100,6 +101,153 @@ class QOpenGLFunctions_1_0_CoreBackend(QOpenGLVersionFunctionsBackend):
       destructor: Python removes its C++
       QOpenGLFunctions_1_0_CoreBackend::Functions by it, and has no other use
       for it.
+    - Qt's 'reads the data member void (*)(GLint, GLint, GLsizei, GLsizei)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::Viewport': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLdouble, GLdouble)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::DepthRange': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member GLboolean (*)(GLenum)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::IsEnabled': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLint *)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::GetTexLevelParameteriv':
+      gives a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLfloat *)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::GetTexLevelParameterfv':
+      gives a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLint *)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::GetTexParameteriv': gives
+      a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLfloat *)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::GetTexParameterfv': gives
+      a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLenum,
+      GLvoid *) QOpenGLFunctions_1_0_CoreBackend::Functions::GetTexImage':
+      gives a type Python has no way to take yet.
+    - Qt's 'reads the data member const GLubyte *(*)(GLenum)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::GetString': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLint *)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::GetIntegerv': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLfloat *)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::GetFloatv': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member GLenum (*)()
+      QOpenGLFunctions_1_0_CoreBackend::Functions::GetError': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLdouble *)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::GetDoublev': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLboolean *)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::GetBooleanv': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLint, GLint, GLsizei, GLsizei,
+      GLenum, GLenum, GLvoid *)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::ReadPixels': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::ReadBuffer': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLint)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::PixelStorei': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLfloat)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::PixelStoref': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::DepthFunc': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLenum)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::StencilOp': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLint, GLuint)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::StencilFunc': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::LogicOp': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::BlendFunc': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)()
+      QOpenGLFunctions_1_0_CoreBackend::Functions::Flush': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)()
+      QOpenGLFunctions_1_0_CoreBackend::Functions::Finish': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::Enable': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::Disable': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLboolean)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::DepthMask': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLboolean, GLboolean, GLboolean,
+      GLboolean) QOpenGLFunctions_1_0_CoreBackend::Functions::ColorMask':
+      gives a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLuint)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::StencilMask': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLdouble)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::ClearDepth': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLint)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::ClearStencil': gives a
+      type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLfloat, GLfloat, GLfloat,
+      GLfloat) QOpenGLFunctions_1_0_CoreBackend::Functions::ClearColor':
+      gives a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLbitfield)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::Clear': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::DrawBuffer': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
+      GLsizei, GLint, GLenum, GLenum, const GLvoid *)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::TexImage2D': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
+      GLint, GLenum, GLenum, const GLvoid *)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::TexImage1D': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum, const GLint *)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::TexParameteriv': gives a
+      type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLint)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::TexParameteri': gives a
+      type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum, const GLfloat *)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::TexParameterfv': gives a
+      type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum, GLfloat)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::TexParameterf': gives a
+      type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLint, GLint, GLsizei, GLsizei)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::Scissor': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::PolygonMode': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLfloat)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::PointSize': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLfloat)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::LineWidth': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLenum)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::Hint': gives a type Python
+      has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::FrontFace': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum)
+      QOpenGLFunctions_1_0_CoreBackend::Functions::CullFace': gives a type
+      Python has no way to take yet.
 
     What to expect
     --------------
@@ -159,9 +307,68 @@ class QOpenGLFunctions_1_0_CoreBackend(QOpenGLVersionFunctionsBackend):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Functions:
+      """
+      Gives a new QOpenGLFunctions_1_0_CoreBackend::Functions made by Qt's
+      copy constructor: a C++ QOpenGLFunctions_1_0_CoreBackend::Functions of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QOpenGLFunctions_1_0_CoreBackend.Functions(self)
+
+    def __deepcopy__(self, memo: dict) -> Functions:
+      """As '__copy__': C++ copies a QOpenGLFunctions_1_0_CoreBackend::Functions whole."""
+      return QOpenGLFunctions_1_0_CoreBackend.Functions(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QOpenGLFunctions_1_0_CoreBackend::Functions::Functions()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopenglfunctions_1_0_corebackend-functions.html
+      """
+      #  QOpenGLFunctions_1_0_CoreBackend::Functions::Functions()
+      self._noteCreation(
+          QOpenGLFunctions_1_0_CoreBackend.Functions, lambda: Rituals.call(
+              'ritual_ZN32QOpenGLFunctions_1_0_CoreBackend9FunctionsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QOpenGLFunctions_1_0_CoreBackend.Functions,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QOpenGLFunctions_1_0_CoreBackend::Functions::Functions(const
+      QOpenGLFunctions_1_0_CoreBackend::Functions &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopenglfunctions_1_0_corebackend-functions.html
+
+      Parameters
+      ----------
+
+      other : QOpenGLFunctions_1_0_CoreBackend.Functions
+        Passed on as a value: Qt reads the C++
+        QOpenGLFunctions_1_0_CoreBackend::Functions, which stays Python's
+        own.
+      """
+      #  QOpenGLFunctions_1_0_CoreBackend::Functions::Functions(const
+      #      QOpenGLFunctions_1_0_CoreBackend::Functions &other)
+      self._noteCreation(
+          QOpenGLFunctions_1_0_CoreBackend.Functions, lambda: Rituals.call(
+              'ritual_ZN32QOpenGLFunctions_1_0_CoreBackend9FunctionsC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,26 +452,48 @@ class QOpenGLFunctions_1_0_CoreBackend(QOpenGLVersionFunctionsBackend):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpenGLFunctions_1_0_CoreBackend:
+    """
+    Gives a new QOpenGLFunctions_1_0_CoreBackend made by Qt's copy
+    constructor: a C++ QOpenGLFunctions_1_0_CoreBackend of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QOpenGLFunctions_1_0_CoreBackend(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLFunctions_1_0_CoreBackend:
+    """As '__copy__': C++ copies a QOpenGLFunctions_1_0_CoreBackend whole."""
+    return QOpenGLFunctions_1_0_CoreBackend(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QOpenGLFunctions_1_0_CoreBackend) -> None:
     """
-    Qt's 'QOpenGLFunctions_1_0_CoreBackend::QOpenGLFunctions_1_0_CoreBackend(
-    QOpenGLContext *c)': leans on 'QOpenGLFunctions_1_0_CoreBackend::init()',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    Notes what was given, for Qt's
+    'QOpenGLFunctions_1_0_CoreBackend::QOpenGLFunctions_1_0_CoreBackend(const
+    QOpenGLFunctions_1_0_CoreBackend &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_0_corebackend.html
+
+    Parameters
+    ----------
+
+    other : QOpenGLFunctions_1_0_CoreBackend
+      Passed on as a value: Qt reads the C++
+      QOpenGLFunctions_1_0_CoreBackend, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_0_CoreBackend.__init__' has no cute function "
-        "yet. Qt's "
-        "'QOpenGLFunctions_1_0_CoreBackend::QOpenGLFunctions_1_0_CoreBackend"
-        "(QOpenGLContext *c)': leans on "
-        "'QOpenGLFunctions_1_0_CoreBackend::init()', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+    #  QOpenGLFunctions_1_0_CoreBackend::
+    #      QOpenGLFunctions_1_0_CoreBackend(const
+    #      QOpenGLFunctions_1_0_CoreBackend &other)
+    self._noteCreation(
+        QOpenGLFunctions_1_0_CoreBackend, lambda: Rituals.call(
+            'ritual_ZN32QOpenGLFunctions_1_0_CoreBackendC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

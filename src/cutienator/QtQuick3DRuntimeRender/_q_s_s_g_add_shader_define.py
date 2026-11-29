@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +50,9 @@ class QSSGAddShaderDefine(QSSGCommand):
 
   Every function of Qt's QSSGAddShaderDefine that has a ritual and that
   Python can call so far, 1 name in all: 'addDebug'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QSSGAddShaderDefine that Python can read are attributes, 2 in all:
+  'm_name', 'm_value'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,6 +103,13 @@ class QSSGAddShaderDefine(QSSGCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGAddShaderDefine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_name = Field()
+  m_value = Field()
 
   #  Virtual Variables
 
@@ -105,9 +117,55 @@ class QSSGAddShaderDefine(QSSGCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_name.GET
+  def _getM_name(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGAddShaderDefine::m_name' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGAddShaderDefine. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QSSGAddShaderDefine::m_name
+    address = self.uglySide.call('ritual_get_19QSSGAddShaderDefine6m_name')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_value.GET
+  def _getM_value(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGAddShaderDefine::m_value'.
+    """
+    #  reads the data member int QSSGAddShaderDefine::m_value
+    return self.uglySide.call('ritual_get_19QSSGAddShaderDefine7m_value')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGAddShaderDefine::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_name', value, QByteArray)
+    #  writes the data member QByteArray QSSGAddShaderDefine::m_name
+    self.uglySide.call(
+        'ritual_set_19QSSGAddShaderDefine6m_name', self._valueOf(value),
+    )
+
+  @m_value.SET
+  def _setM_value(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGAddShaderDefine::m_value'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_value', value, int)
+    #  writes the data member int QSSGAddShaderDefine::m_value
+    self.uglySide.call('ritual_set_19QSSGAddShaderDefine7m_value', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,6 +174,18 @@ class QSSGAddShaderDefine(QSSGCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGAddShaderDefine:
+    """
+    Gives a new QSSGAddShaderDefine made by Qt's copy constructor: a C++
+    QSSGAddShaderDefine of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGAddShaderDefine(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGAddShaderDefine:
+    """As '__copy__': C++ copies a QSSGAddShaderDefine whole."""
+    return QSSGAddShaderDefine(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,6 +232,29 @@ class QSSGAddShaderDefine(QSSGCommand):
     self._noteCreation(QSSGAddShaderDefine, lambda: Rituals.call(
         'ritual_ZN19QSSGAddShaderDefineC1ERK10QByteArrayi',
         self._valueOf(name), value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGAddShaderDefine) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGAddShaderDefine::QSSGAddShaderDefine(const QSSGAddShaderDefine
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgaddshaderdefine.html#QSSGAddShaderDefine
+
+    Parameters
+    ----------
+
+    other : QSSGAddShaderDefine
+      Passed on as a value: Qt reads the C++ QSSGAddShaderDefine, which stays
+      Python's own.
+    """
+    #  QSSGAddShaderDefine::QSSGAddShaderDefine(const QSSGAddShaderDefine
+    #      &other)
+    self._noteCreation(QSSGAddShaderDefine, lambda: Rituals.call(
+        'ritual_ZN19QSSGAddShaderDefineC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

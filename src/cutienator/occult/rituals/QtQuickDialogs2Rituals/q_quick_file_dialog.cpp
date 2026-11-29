@@ -449,3 +449,54 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN16QQuickFileDialog6acceptEv(QQuickFileDialog *self) {
   static_cast<OwnQQuickFileDialog *>(self)->OwnQQuickFileDialog::accept();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member FileMode QQuickFileDialog::m_fileMode
+extern "C" Q_DECL_EXPORT
+QQuickFileDialog::FileMode ritual_get_16QQuickFileDialog10m_fileMode(
+    QQuickFileDialog *self) {
+  return self->m_fileMode;
+}
+
+//  writes the data member FileMode QQuickFileDialog::m_fileMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickFileDialog10m_fileMode(
+    QQuickFileDialog *self,
+    QQuickFileDialog::FileMode value) {
+  self->m_fileMode = value;
+}
+
+//  reads the data member QList<QUrl> QQuickFileDialog::m_selectedFiles
+extern "C" Q_DECL_EXPORT
+QList<QUrl> *ritual_get_16QQuickFileDialog15m_selectedFiles(
+    QQuickFileDialog *self) {
+  return &self->m_selectedFiles;
+}
+
+//  writes the data member QList<QUrl> QQuickFileDialog::m_selectedFiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickFileDialog15m_selectedFiles(
+    QQuickFileDialog *self,
+    const QList<QUrl> *value) {
+  self->m_selectedFiles = *value;
+}
+
+//  reads the data member QQuickFileNameFilter *
+//      QQuickFileDialog::m_selectedNameFilter
+extern "C" Q_DECL_EXPORT
+QQuickFileNameFilter *ritual_get_16QQuickFileDialog20m_selectedNameFilter(
+    QQuickFileDialog *self) {
+  return self->m_selectedNameFilter;
+}
+
+//  writes the data member QQuickFileNameFilter *
+//      QQuickFileDialog::m_selectedNameFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickFileDialog20m_selectedNameFilter(
+    QQuickFileDialog *self,
+    QQuickFileNameFilter *value) {
+  self->m_selectedNameFilter = value;
+}

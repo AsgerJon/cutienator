@@ -62,3 +62,64 @@ bool ritual_take_QQuickShapeGenericNode(
     void *call) {
   return static_cast<CuteQQuickShapeGenericNode *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickShapeGenericNode::QQuickShapeGenericNode()
+extern "C" Q_DECL_EXPORT
+QQuickShapeGenericNode *ritual_ZN22QQuickShapeGenericNodeC1Ev() {
+  return new CuteQQuickShapeGenericNode();
+}
+
+//  reads the data member QQuickShapeGenericStrokeFillNode *
+//      QQuickShapeGenericNode::m_fillNode
+extern "C" Q_DECL_EXPORT
+QQuickShapeGenericStrokeFillNode *ritual_get_22QQuickShapeGenericNode10m_fillNode(
+    QQuickShapeGenericNode *self) {
+  return self->m_fillNode;
+}
+
+//  writes the data member QQuickShapeGenericStrokeFillNode *
+//      QQuickShapeGenericNode::m_fillNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickShapeGenericNode10m_fillNode(
+    QQuickShapeGenericNode *self,
+    QQuickShapeGenericStrokeFillNode *value) {
+  self->m_fillNode = value;
+}
+
+//  reads the data member QQuickShapeGenericStrokeFillNode *
+//      QQuickShapeGenericNode::m_strokeNode
+extern "C" Q_DECL_EXPORT
+QQuickShapeGenericStrokeFillNode *ritual_get_22QQuickShapeGenericNode12m_strokeNode(
+    QQuickShapeGenericNode *self) {
+  return self->m_strokeNode;
+}
+
+//  writes the data member QQuickShapeGenericStrokeFillNode *
+//      QQuickShapeGenericNode::m_strokeNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickShapeGenericNode12m_strokeNode(
+    QQuickShapeGenericNode *self,
+    QQuickShapeGenericStrokeFillNode *value) {
+  self->m_strokeNode = value;
+}
+
+//  reads the data member QQuickShapeGenericNode *
+//      QQuickShapeGenericNode::m_next
+extern "C" Q_DECL_EXPORT
+QQuickShapeGenericNode *ritual_get_22QQuickShapeGenericNode6m_next(
+    QQuickShapeGenericNode *self) {
+  return self->m_next;
+}
+
+//  writes the data member QQuickShapeGenericNode *
+//      QQuickShapeGenericNode::m_next
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickShapeGenericNode6m_next(
+    QQuickShapeGenericNode *self,
+    QQuickShapeGenericNode *value) {
+  self->m_next = value;
+}

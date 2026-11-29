@@ -50,6 +50,58 @@
     "ritual_ZNK16QSSGRenderCamera26getLevelOfDetailMultiplierEv": [
       "float", "address"
     ],
-    "ritual_ZNK16QSSGRenderCamera6getDprEv": ["float", "address"]
+    "ritual_ZNK16QSSGRenderCamera6getDprEv": ["float", "address"],
+    "ritual_get_16QSSGRenderCamera10clipPlanes": ["address", "address"],
+    "ritual_set_16QSSGRenderCamera10clipPlanes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderCamera3fov": ["address", "address"],
+    "ritual_set_16QSSGRenderCamera3fov": ["nothing", "address", "address"],
+    "ritual_get_16QSSGRenderCamera13customFrustum": ["address", "address"],
+    "ritual_set_16QSSGRenderCamera13customFrustum": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderCamera13magnification": ["address", "address"],
+    "ritual_set_16QSSGRenderCamera13magnification": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderCamera10projection": ["address", "address"],
+    "ritual_set_16QSSGRenderCamera10projection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderCamera27levelOfDetailPixelThreshold": [
+      "float", "address"
+    ],
+    "ritual_set_16QSSGRenderCamera27levelOfDetailPixelThreshold": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSSGRenderCamera9layerMask": ["unsigned int", "address"],
+    "ritual_set_16QSSGRenderCamera9layerMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSSGRenderCamera21enableFrustumClipping": [
+      "bool", "address"
+    ],
+    "ritual_set_16QSSGRenderCamera21enableFrustumClipping": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSSGRenderCamera12frustumScale": ["address", "address"],
+    "ritual_set_16QSSGRenderCamera12frustumScale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderCamera18previousInViewport": [
+      "address", "address"
+    ],
+    "ritual_set_16QSSGRenderCamera18previousInViewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderCamera3dpr": ["float", "address"],
+    "ritual_set_16QSSGRenderCamera3dpr": ["nothing", "address", "float"],
+    "ritual_get_16QSSGRenderCamera16cameraDirtyFlags": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_16QSSGRenderCamera16cameraDirtyFlags": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

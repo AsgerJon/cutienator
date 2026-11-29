@@ -88,6 +88,67 @@
     ],
     "ritual_take_QQuick3DSceneManager": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_get_20QQuick3DSceneManager20dirtyBoundingBoxList": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DSceneManager20dirtyBoundingBoxList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DSceneManager20resourceCleanupQueue": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DSceneManager20resourceCleanupQueue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DSceneManager18qsgDynamicTextures": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DSceneManager18qsgDynamicTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DSceneManager24autoRegisteredExtensions": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DSceneManager24autoRegisteredExtensions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DSceneManager16userRenderPasses": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DSceneManager16userRenderPasses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DSceneManager8m_window": ["address", "address"],
+    "ritual_set_20QQuick3DSceneManager8m_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DSceneManager20inputHandlingEnabled": [
+      "int", "address"
+    ],
+    "ritual_set_20QQuick3DSceneManager20inputHandlingEnabled": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuick3DSceneManager21sharedResourceRemoved": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuick3DSceneManager21sharedResourceRemoved": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuick3DSceneManager29autoRegisteredExtensionsDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuick3DSceneManager29autoRegisteredExtensionsDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QQuick3DSceneManager_ptr": ["address"],
+    "ritual_list_add_QQuick3DSceneManager_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuick3DSceneManager_ptr": ["long long", "address"],
+    "ritual_list_at_QQuick3DSceneManager_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DSceneManager_ptr": ["nothing", "address"]
   }
 }

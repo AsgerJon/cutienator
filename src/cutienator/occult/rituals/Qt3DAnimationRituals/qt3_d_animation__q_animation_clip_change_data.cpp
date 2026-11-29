@@ -13,3 +13,40 @@ void ritual_ZN13Qt3DAnimation24QAnimationClipChangeDataD1Ev(
     Qt3DAnimation::QAnimationClipChangeData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DAnimation/qanimationclipdata.h>
+
+//  Qt3DAnimation::QAnimationClipChangeData::QAnimationClipChangeData()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAnimationClipChangeData *ritual_ZN13Qt3DAnimation24QAnimationClipChangeDataC1Ev() {
+  return new Qt3DAnimation::QAnimationClipChangeData();
+}
+
+//  Qt3DAnimation::QAnimationClipChangeData::QAnimationClipChangeData(const
+//      Qt3DAnimation::QAnimationClipChangeData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAnimationClipChangeData *ritual_ZN13Qt3DAnimation24QAnimationClipChangeDataC1ERKS0_(
+    const Qt3DAnimation::QAnimationClipChangeData *other) {
+  return new Qt3DAnimation::QAnimationClipChangeData(*other);
+}
+
+//  reads the data member QAnimationClipData
+//      Qt3DAnimation::QAnimationClipChangeData::clipData
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAnimationClipData *ritual_get_13Qt3DAnimation24QAnimationClipChangeData8clipData(
+    Qt3DAnimation::QAnimationClipChangeData *self) {
+  return &self->clipData;
+}
+
+//  writes the data member QAnimationClipData
+//      Qt3DAnimation::QAnimationClipChangeData::clipData
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation24QAnimationClipChangeData8clipData(
+    Qt3DAnimation::QAnimationClipChangeData *self,
+    const Qt3DAnimation::QAnimationClipData *value) {
+  self->clipData = *value;
+}

@@ -264,3 +264,58 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST14ThrowStatement18lastSourceLoc
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ThrowStatement::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::ThrowStatement::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST14ThrowStatement10expression(
+    QQmlJS::AST::ThrowStatement *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::ThrowStatement::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14ThrowStatement10expression(
+    QQmlJS::AST::ThrowStatement *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ThrowStatement::throwToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14ThrowStatement10throwToken(
+    QQmlJS::AST::ThrowStatement *self) {
+  return &self->throwToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ThrowStatement::throwToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14ThrowStatement10throwToken(
+    QQmlJS::AST::ThrowStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->throwToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ThrowStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14ThrowStatement14semicolonToken(
+    QQmlJS::AST::ThrowStatement *self) {
+  return &self->semicolonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ThrowStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14ThrowStatement14semicolonToken(
+    QQmlJS::AST::ThrowStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->semicolonToken = *value;
+}

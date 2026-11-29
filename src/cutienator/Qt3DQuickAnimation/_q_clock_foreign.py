@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QClockForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QClockForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QClockForeign yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QClockForeign yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,7 +47,7 @@ class QClockForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -100,9 +104,53 @@ class QClockForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QClockForeign:
+    """
+    Gives a new QClockForeign made by Qt's copy constructor: a C++
+    QClockForeign of its own, which Python owns, holding what this one holds.
+    """
+    return QClockForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QClockForeign:
+    """As '__copy__': C++ copies a QClockForeign whole."""
+    return QClockForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QClockForeign::QClockForeign()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qclockforeign.html#QClockForeign
+    """
+    #  QClockForeign::QClockForeign()
+    self._noteCreation(QClockForeign, lambda: Rituals.call(
+        'ritual_ZN13QClockForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QClockForeign) -> None:
+    """
+    Notes what was given, for Qt's 'QClockForeign::QClockForeign(const
+    QClockForeign &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qclockforeign.html#QClockForeign
+
+    Parameters
+    ----------
+
+    other : QClockForeign
+      Passed on as a value: Qt reads the C++ QClockForeign, which stays
+      Python's own.
+    """
+    #  QClockForeign::QClockForeign(const QClockForeign &other)
+    self._noteCreation(QClockForeign, lambda: Rituals.call(
+        'ritual_ZN13QClockForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

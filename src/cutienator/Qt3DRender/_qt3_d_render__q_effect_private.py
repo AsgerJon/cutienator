@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -40,7 +43,9 @@ class QEffectPrivate(Qt3DCore.QNodePrivate):
 
   Every function of Qt's Qt3DRender::QEffectPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QEffectPrivate that Python can read are attributes, 2 in all:
+  'm_parameters', 'm_techniques'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +88,13 @@ class QEffectPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QEffectPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_parameters = Field()
+  m_techniques = Field()
 
   #  Virtual Variables
 
@@ -90,9 +102,77 @@ class QEffectPrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_parameters.GET
+  def _getM_parameters(self) -> QList[Qt3DRender.QParameter]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QParameter *>
+    Qt3DRender::QEffectPrivate::m_parameters' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::QEffectPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QParameter *>
+    #      Qt3DRender::QEffectPrivate::m_parameters
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender14QEffectPrivate12m_parameters',
+    )
+    return QList[Qt3DRender.QParameter]._cuteInside(address, self)
+
+  @m_techniques.GET
+  def _getM_techniques(self) -> QList[Qt3DRender.QTechnique]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QTechnique *>
+    Qt3DRender::QEffectPrivate::m_techniques' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::QEffectPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QTechnique *>
+    #      Qt3DRender::QEffectPrivate::m_techniques
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender14QEffectPrivate12m_techniques',
+    )
+    return QList[Qt3DRender.QTechnique]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parameters.SET
+  def _setM_parameters(self, value: QList[Qt3DRender.QParameter]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QParameter *>
+    Qt3DRender::QEffectPrivate::m_parameters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QParameter](value)
+    if not isinstance(value, QList[Qt3DRender.QParameter]):
+      raise TypeException(
+          'm_parameters', value, QList[Qt3DRender.QParameter])
+    #  writes the data member QList<QParameter *>
+    #      Qt3DRender::QEffectPrivate::m_parameters
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender14QEffectPrivate12m_parameters',
+        self._valueOf(value),
+    )
+
+  @m_techniques.SET
+  def _setM_techniques(self, value: QList[Qt3DRender.QTechnique]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QTechnique *>
+    Qt3DRender::QEffectPrivate::m_techniques'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QTechnique](value)
+    if not isinstance(value, QList[Qt3DRender.QTechnique]):
+      raise TypeException(
+          'm_techniques', value, QList[Qt3DRender.QTechnique])
+    #  writes the data member QList<QTechnique *>
+    #      Qt3DRender::QEffectPrivate::m_techniques
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender14QEffectPrivate12m_techniques',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

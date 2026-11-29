@@ -59,6 +59,30 @@
     ],
     "ritual_own_ZN26QAbstractProxyModelPrivate23_q_sourceModelDestroyedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_26QAbstractProxyModelPrivate17sourceHadZeroRows": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QAbstractProxyModelPrivate17sourceHadZeroRows": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QAbstractProxyModelPrivate20sourceHadZeroColumns": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QAbstractProxyModelPrivate20sourceHadZeroColumns": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QAbstractProxyModelPrivate20updateVerticalHeader": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QAbstractProxyModelPrivate20updateVerticalHeader": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QAbstractProxyModelPrivate22updateHorizontalHeader": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QAbstractProxyModelPrivate22updateHorizontalHeader": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

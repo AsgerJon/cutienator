@@ -10,6 +10,22 @@
     ],
     "ritual_ZN3QV44Heap13InternalClass17IndexAndAttributeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Heap13InternalClass17IndexAndAttributeC1Ev": ["address"],
+    "ritual_ZN3QV44Heap13InternalClass17IndexAndAttributeC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Heap13InternalClass17IndexAndAttribute5index": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV44Heap13InternalClass17IndexAndAttribute5index": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV44Heap13InternalClass17IndexAndAttribute5attrs": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap13InternalClass17IndexAndAttribute5attrs": [
+      "nothing", "address", "address"
     ]
   }
 }

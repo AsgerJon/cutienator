@@ -27,3 +27,21 @@ void ritual_ZN28QQuickOverlayAttachedForeignD1Ev(
     QQuickOverlayAttachedForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickOverlayAttachedForeign::QQuickOverlayAttachedForeign()
+extern "C" Q_DECL_EXPORT
+QQuickOverlayAttachedForeign *ritual_ZN28QQuickOverlayAttachedForeignC1Ev() {
+  return new QQuickOverlayAttachedForeign();
+}
+
+//  QQuickOverlayAttachedForeign::QQuickOverlayAttachedForeign(const
+//      QQuickOverlayAttachedForeign &other)
+extern "C" Q_DECL_EXPORT
+QQuickOverlayAttachedForeign *ritual_ZN28QQuickOverlayAttachedForeignC1ERKS_(
+    const QQuickOverlayAttachedForeign *other) {
+  return new QQuickOverlayAttachedForeign(*other);
+}

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -69,7 +72,12 @@ class Bars3DController(Abstract3DController):
   'handleDataRowLabelsChanged', 'handleDataColumnLabelsChanged',
   'handleRowColorsChanged', 'primarySeriesChanged', 'selectedSeriesChanged',
   'createDefaultAxis', 'adjustSelectionPosition'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's Bars3DController that
+  Python can read are attributes, 13 in all: 'm_changeTracker',
+  'm_changedItems', 'm_changedRows', 'm_selectedBar', 'm_selectedBarSeries',
+  'm_primarySeries', 'm_isMultiSeriesUniform', 'm_isBarSpecRelative',
+  'm_barThicknessRatio', 'm_barSpacing', 'm_floorLevel', 'm_barSeriesMargin',
+  'm_renderer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,9 +126,10 @@ class Bars3DController(Abstract3DController):
     What exists
     -----------
 
-    No function of Qt's Bars3DController::ChangeItem yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's Bars3DController::ChangeItem yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    Bars3DController::ChangeItem that Python can read are attributes, 2 in
+    all: 'series', 'point'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -165,6 +174,14 @@ class Bars3DController(Abstract3DController):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's Bars3DController::ChangeItem, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    series = Field()
+    point = Field()
 
     #  Virtual Variables
 
@@ -172,9 +189,70 @@ class Bars3DController(Abstract3DController):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @series.GET
+    def _getSeries(self) -> Optional[QBar3DSeries]:
+      """
+      Reads Qt's data member 'QBar3DSeries *
+      Bars3DController::ChangeItem::series'.
+      """
+      #  reads the data member QBar3DSeries *
+      #      Bars3DController::ChangeItem::series
+      address = self.uglySide.call(
+          'ritual_get_16Bars3DController10ChangeItem6series',
+      )
+      from . import QBar3DSeries
+      return QBar3DSeries._cuteAt(address)
+
+    @point.GET
+    def _getPoint(self) -> QPoint:
+      """
+      Reads Qt's data member 'QPoint Bars3DController::ChangeItem::point' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this Bars3DController::ChangeItem. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPoint Bars3DController::ChangeItem::point
+      address = self.uglySide.call(
+          'ritual_get_16Bars3DController10ChangeItem5point',
+      )
+      from ..QtCore import QPoint
+      return QPoint._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @series.SET
+    def _setSeries(self, value: QBar3DSeries) -> None:
+      """
+      Writes Qt's data member 'QBar3DSeries *
+      Bars3DController::ChangeItem::series'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QBar3DSeries
+      if not isinstance(value, (QBar3DSeries, NoneType)):
+        raise TypeException('series', value, QBar3DSeries, NoneType)
+      #  writes the data member QBar3DSeries *
+      #      Bars3DController::ChangeItem::series
+      self.uglySide.call(
+          'ritual_set_16Bars3DController10ChangeItem6series',
+          self._addressOf(value),
+      )
+
+    @point.SET
+    def _setPoint(self, value: QPoint) -> None:
+      """
+      Writes Qt's data member 'QPoint Bars3DController::ChangeItem::point'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPoint
+      if not isinstance(value, QPoint):
+        raise TypeException('point', value, QPoint)
+      #  writes the data member QPoint Bars3DController::ChangeItem::point
+      self.uglySide.call(
+          'ritual_set_16Bars3DController10ChangeItem5point',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,9 +262,61 @@ class Bars3DController(Abstract3DController):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ChangeItem:
+      """
+      Gives a new Bars3DController::ChangeItem made by Qt's copy constructor:
+      a C++ Bars3DController::ChangeItem of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Bars3DController.ChangeItem(self)
+
+    def __deepcopy__(self, memo: dict) -> ChangeItem:
+      """As '__copy__': C++ copies a Bars3DController::ChangeItem whole."""
+      return Bars3DController.ChangeItem(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Bars3DController::ChangeItem::ChangeItem()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/bars3dcontroller-changeitem.html#ChangeItem
+      """
+      #  Bars3DController::ChangeItem::ChangeItem()
+      self._noteCreation(Bars3DController.ChangeItem, lambda: Rituals.call(
+          'ritual_ZN16Bars3DController10ChangeItemC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Bars3DController.ChangeItem) -> None:
+      """
+      Notes what was given, for Qt's
+      'Bars3DController::ChangeItem::ChangeItem(const
+      Bars3DController::ChangeItem &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/bars3dcontroller-changeitem.html#ChangeItem
+
+      Parameters
+      ----------
+
+      other : Bars3DController.ChangeItem
+        Passed on as a value: Qt reads the C++ Bars3DController::ChangeItem,
+        which stays Python's own.
+      """
+      #  Bars3DController::ChangeItem::ChangeItem(const
+      #      Bars3DController::ChangeItem &other)
+      self._noteCreation(Bars3DController.ChangeItem, lambda: Rituals.call(
+          'ritual_ZN16Bars3DController10ChangeItemC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,6 +338,19 @@ class Bars3DController(Abstract3DController):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<Bars3DController::ChangeItem>': the list of
+  #  Bars3DController::ChangeItem, which 'QList[ChangeItem]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  Bars3DController::ChangeItem.
+  QList.createKind(
+      ChangeItem, 'value',
+      make='ritual_list_make_Bars3DController__ChangeItem',
+      add='ritual_list_add_Bars3DController__ChangeItem',
+      size='ritual_list_size_Bars3DController__ChangeItem',
+      at='ritual_list_at_Bars3DController__ChangeItem',
+      drop='ritual_list_drop_Bars3DController__ChangeItem',
+  )
+
   class ChangeRow(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's Bars3DController::ChangeRow: a plain Python object
@@ -221,9 +364,10 @@ class Bars3DController(Abstract3DController):
     What exists
     -----------
 
-    No function of Qt's Bars3DController::ChangeRow yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's Bars3DController::ChangeRow yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    Bars3DController::ChangeRow that Python can read are attributes, 2 in
+    all: 'series', 'row'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -268,6 +412,14 @@ class Bars3DController(Abstract3DController):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's Bars3DController::ChangeRow, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    series = Field()
+    row = Field()
 
     #  Virtual Variables
 
@@ -275,9 +427,63 @@ class Bars3DController(Abstract3DController):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @series.GET
+    def _getSeries(self) -> Optional[QBar3DSeries]:
+      """
+      Reads Qt's data member 'QBar3DSeries *
+      Bars3DController::ChangeRow::series'.
+      """
+      #  reads the data member QBar3DSeries *
+      #      Bars3DController::ChangeRow::series
+      address = self.uglySide.call(
+          'ritual_get_16Bars3DController9ChangeRow6series',
+      )
+      from . import QBar3DSeries
+      return QBar3DSeries._cuteAt(address)
+
+    @row.GET
+    def _getRow(self) -> int:
+      """
+      Reads Qt's data member 'int Bars3DController::ChangeRow::row'.
+      """
+      #  reads the data member int Bars3DController::ChangeRow::row
+      return self.uglySide.call(
+          'ritual_get_16Bars3DController9ChangeRow3row',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @series.SET
+    def _setSeries(self, value: QBar3DSeries) -> None:
+      """
+      Writes Qt's data member 'QBar3DSeries *
+      Bars3DController::ChangeRow::series'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QBar3DSeries
+      if not isinstance(value, (QBar3DSeries, NoneType)):
+        raise TypeException('series', value, QBar3DSeries, NoneType)
+      #  writes the data member QBar3DSeries *
+      #      Bars3DController::ChangeRow::series
+      self.uglySide.call(
+          'ritual_set_16Bars3DController9ChangeRow6series',
+          self._addressOf(value),
+      )
+
+    @row.SET
+    def _setRow(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int Bars3DController::ChangeRow::row'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('row', value, int)
+      #  writes the data member int Bars3DController::ChangeRow::row
+      self.uglySide.call(
+          'ritual_set_16Bars3DController9ChangeRow3row', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,9 +493,60 @@ class Bars3DController(Abstract3DController):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ChangeRow:
+      """
+      Gives a new Bars3DController::ChangeRow made by Qt's copy constructor:
+      a C++ Bars3DController::ChangeRow of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Bars3DController.ChangeRow(self)
+
+    def __deepcopy__(self, memo: dict) -> ChangeRow:
+      """As '__copy__': C++ copies a Bars3DController::ChangeRow whole."""
+      return Bars3DController.ChangeRow(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Bars3DController::ChangeRow::ChangeRow()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/bars3dcontroller-changerow.html#ChangeRow
+      """
+      #  Bars3DController::ChangeRow::ChangeRow()
+      self._noteCreation(Bars3DController.ChangeRow, lambda: Rituals.call(
+          'ritual_ZN16Bars3DController9ChangeRowC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Bars3DController.ChangeRow) -> None:
+      """
+      Notes what was given, for Qt's
+      'Bars3DController::ChangeRow::ChangeRow(const
+      Bars3DController::ChangeRow &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/bars3dcontroller-changerow.html#ChangeRow
+
+      Parameters
+      ----------
+
+      other : Bars3DController.ChangeRow
+        Passed on as a value: Qt reads the C++ Bars3DController::ChangeRow,
+        which stays Python's own.
+      """
+      #  Bars3DController::ChangeRow::ChangeRow(const
+      #      Bars3DController::ChangeRow &other)
+      self._noteCreation(Bars3DController.ChangeRow, lambda: Rituals.call(
+          'ritual_ZN16Bars3DController9ChangeRowC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,6 +567,19 @@ class Bars3DController(Abstract3DController):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<Bars3DController::ChangeRow>': the list of
+  #  Bars3DController::ChangeRow, which 'QList[ChangeRow]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  Bars3DController::ChangeRow.
+  QList.createKind(
+      ChangeRow, 'value',
+      make='ritual_list_make_Bars3DController__ChangeRow',
+      add='ritual_list_add_Bars3DController__ChangeRow',
+      size='ritual_list_size_Bars3DController__ChangeRow',
+      at='ritual_list_at_Bars3DController__ChangeRow',
+      drop='ritual_list_drop_Bars3DController__ChangeRow',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,12 +696,195 @@ class Bars3DController(Abstract3DController):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Bars3DController, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_changeTracker = Field()
+  m_changedItems = Field()
+  m_changedRows = Field()
+  m_selectedBar = Field()
+  m_selectedBarSeries = Field()
+  m_primarySeries = Field()
+  m_isMultiSeriesUniform = Field()
+  m_isBarSpecRelative = Field()
+  m_barThicknessRatio = Field()
+  m_barSpacing = Field()
+  m_floorLevel = Field()
+  m_barSeriesMargin = Field()
+  m_renderer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_changeTracker.GET
+  def _getM_changeTracker(self) -> Bars3DChangeBitField:
+    """
+    Reads Qt's data member 'Bars3DChangeBitField
+    Bars3DController::m_changeTracker' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    Bars3DController. It keeps this object alive while it is held.
+    """
+    #  reads the data member Bars3DChangeBitField
+    #      Bars3DController::m_changeTracker
+    address = self.uglySide.call(
+        'ritual_get_16Bars3DController15m_changeTracker',
+    )
+    from . import Bars3DChangeBitField
+    return Bars3DChangeBitField._cuteInside(address, self)
+
+  @m_changedItems.GET
+  def _getM_changedItems(self) -> QList[ChangeItem]:
+    """
+    Reads Qt's data member 'QList<Bars3DController::ChangeItem>
+    Bars3DController::m_changedItems' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    Bars3DController. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ChangeItem>
+    #      Bars3DController::m_changedItems
+    address = self.uglySide.call(
+        'ritual_get_16Bars3DController14m_changedItems',
+    )
+    return QList[Bars3DController.ChangeItem]._cuteInside(address, self)
+
+  @m_changedRows.GET
+  def _getM_changedRows(self) -> QList[ChangeRow]:
+    """
+    Reads Qt's data member 'QList<Bars3DController::ChangeRow>
+    Bars3DController::m_changedRows' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    Bars3DController. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ChangeRow> Bars3DController::m_changedRows
+    address = self.uglySide.call(
+        'ritual_get_16Bars3DController13m_changedRows',
+    )
+    return QList[Bars3DController.ChangeRow]._cuteInside(address, self)
+
+  @m_selectedBar.GET
+  def _getM_selectedBar(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint Bars3DController::m_selectedBar' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Bars3DController. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint Bars3DController::m_selectedBar
+    address = self.uglySide.call(
+        'ritual_get_16Bars3DController13m_selectedBar',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_selectedBarSeries.GET
+  def _getM_selectedBarSeries(self) -> Optional[QBar3DSeries]:
+    """
+    Reads Qt's data member 'QBar3DSeries *
+    Bars3DController::m_selectedBarSeries'.
+    """
+    #  reads the data member QBar3DSeries *
+    #      Bars3DController::m_selectedBarSeries
+    address = self.uglySide.call(
+        'ritual_get_16Bars3DController19m_selectedBarSeries',
+    )
+    from . import QBar3DSeries
+    return QBar3DSeries._cuteAt(address)
+
+  @m_primarySeries.GET
+  def _getM_primarySeries(self) -> Optional[QBar3DSeries]:
+    """
+    Reads Qt's data member 'QBar3DSeries *
+    Bars3DController::m_primarySeries'.
+    """
+    #  reads the data member QBar3DSeries * Bars3DController::m_primarySeries
+    address = self.uglySide.call(
+        'ritual_get_16Bars3DController15m_primarySeries',
+    )
+    from . import QBar3DSeries
+    return QBar3DSeries._cuteAt(address)
+
+  @m_isMultiSeriesUniform.GET
+  def _getM_isMultiSeriesUniform(self) -> bool:
+    """
+    Reads Qt's data member 'bool Bars3DController::m_isMultiSeriesUniform'.
+    """
+    #  reads the data member bool Bars3DController::m_isMultiSeriesUniform
+    return self.uglySide.call(
+        'ritual_get_16Bars3DController22m_isMultiSeriesUniform',
+    )
+
+  @m_isBarSpecRelative.GET
+  def _getM_isBarSpecRelative(self) -> bool:
+    """
+    Reads Qt's data member 'bool Bars3DController::m_isBarSpecRelative'.
+    """
+    #  reads the data member bool Bars3DController::m_isBarSpecRelative
+    return self.uglySide.call(
+        'ritual_get_16Bars3DController19m_isBarSpecRelative',
+    )
+
+  @m_barThicknessRatio.GET
+  def _getM_barThicknessRatio(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Bars3DController::m_barThicknessRatio'.
+    """
+    #  reads the data member GLfloat Bars3DController::m_barThicknessRatio
+    return self.uglySide.call(
+        'ritual_get_16Bars3DController19m_barThicknessRatio',
+    )
+
+  @m_barSpacing.GET
+  def _getM_barSpacing(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF Bars3DController::m_barSpacing' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Bars3DController. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSizeF Bars3DController::m_barSpacing
+    address = self.uglySide.call(
+        'ritual_get_16Bars3DController12m_barSpacing',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_floorLevel.GET
+  def _getM_floorLevel(self) -> float:
+    """
+    Reads Qt's data member 'float Bars3DController::m_floorLevel'.
+    """
+    #  reads the data member float Bars3DController::m_floorLevel
+    return self.uglySide.call('ritual_get_16Bars3DController12m_floorLevel')
+
+  @m_barSeriesMargin.GET
+  def _getM_barSeriesMargin(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF Bars3DController::m_barSeriesMargin' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Bars3DController. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSizeF Bars3DController::m_barSeriesMargin
+    address = self.uglySide.call(
+        'ritual_get_16Bars3DController17m_barSeriesMargin',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[Bars3DRenderer]:
+    """
+    Reads Qt's data member 'Bars3DRenderer * Bars3DController::m_renderer'.
+    """
+    #  reads the data member Bars3DRenderer * Bars3DController::m_renderer
+    address = self.uglySide.call('ritual_get_16Bars3DController10m_renderer')
+    from . import Bars3DRenderer
+    return Bars3DRenderer._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -520,6 +973,202 @@ class Bars3DController(Abstract3DController):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_changeTracker.SET
+  def _setM_changeTracker(self, value: Bars3DChangeBitField) -> None:
+    """
+    Writes Qt's data member 'Bars3DChangeBitField
+    Bars3DController::m_changeTracker'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import Bars3DChangeBitField
+    if not isinstance(value, Bars3DChangeBitField):
+      raise TypeException('m_changeTracker', value, Bars3DChangeBitField)
+    #  writes the data member Bars3DChangeBitField
+    #      Bars3DController::m_changeTracker
+    self.uglySide.call(
+        'ritual_set_16Bars3DController15m_changeTracker',
+        self._valueOf(value),
+    )
+
+  @m_changedItems.SET
+  def _setM_changedItems(self, value: QList[ChangeItem]) -> None:
+    """
+    Writes Qt's data member 'QList<Bars3DController::ChangeItem>
+    Bars3DController::m_changedItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Bars3DController.ChangeItem](value)
+    if not isinstance(value, QList[Bars3DController.ChangeItem]):
+      raise TypeException(
+          'm_changedItems', value, QList[Bars3DController.ChangeItem])
+    #  writes the data member QList<ChangeItem>
+    #      Bars3DController::m_changedItems
+    self.uglySide.call(
+        'ritual_set_16Bars3DController14m_changedItems',
+        self._valueOf(value),
+    )
+
+  @m_changedRows.SET
+  def _setM_changedRows(self, value: QList[ChangeRow]) -> None:
+    """
+    Writes Qt's data member 'QList<Bars3DController::ChangeRow>
+    Bars3DController::m_changedRows'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Bars3DController.ChangeRow](value)
+    if not isinstance(value, QList[Bars3DController.ChangeRow]):
+      raise TypeException(
+          'm_changedRows', value, QList[Bars3DController.ChangeRow])
+    #  writes the data member QList<ChangeRow>
+    #      Bars3DController::m_changedRows
+    self.uglySide.call(
+        'ritual_set_16Bars3DController13m_changedRows', self._valueOf(value),
+    )
+
+  @m_selectedBar.SET
+  def _setM_selectedBar(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint Bars3DController::m_selectedBar'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_selectedBar', value, QPoint)
+    #  writes the data member QPoint Bars3DController::m_selectedBar
+    self.uglySide.call(
+        'ritual_set_16Bars3DController13m_selectedBar', self._valueOf(value),
+    )
+
+  @m_selectedBarSeries.SET
+  def _setM_selectedBarSeries(self, value: QBar3DSeries) -> None:
+    """
+    Writes Qt's data member 'QBar3DSeries *
+    Bars3DController::m_selectedBarSeries'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QBar3DSeries
+    if not isinstance(value, (QBar3DSeries, NoneType)):
+      raise TypeException(
+          'm_selectedBarSeries', value, QBar3DSeries, NoneType)
+    #  writes the data member QBar3DSeries *
+    #      Bars3DController::m_selectedBarSeries
+    self.uglySide.call(
+        'ritual_set_16Bars3DController19m_selectedBarSeries',
+        self._addressOf(value),
+    )
+
+  @m_primarySeries.SET
+  def _setM_primarySeries(self, value: QBar3DSeries) -> None:
+    """
+    Writes Qt's data member 'QBar3DSeries *
+    Bars3DController::m_primarySeries'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QBar3DSeries
+    if not isinstance(value, (QBar3DSeries, NoneType)):
+      raise TypeException('m_primarySeries', value, QBar3DSeries, NoneType)
+    #  writes the data member QBar3DSeries *
+    #      Bars3DController::m_primarySeries
+    self.uglySide.call(
+        'ritual_set_16Bars3DController15m_primarySeries',
+        self._addressOf(value),
+    )
+
+  @m_isMultiSeriesUniform.SET
+  def _setM_isMultiSeriesUniform(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Bars3DController::m_isMultiSeriesUniform'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isMultiSeriesUniform', value, bool)
+    #  writes the data member bool Bars3DController::m_isMultiSeriesUniform
+    self.uglySide.call(
+        'ritual_set_16Bars3DController22m_isMultiSeriesUniform', value,
+    )
+
+  @m_isBarSpecRelative.SET
+  def _setM_isBarSpecRelative(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Bars3DController::m_isBarSpecRelative'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isBarSpecRelative', value, bool)
+    #  writes the data member bool Bars3DController::m_isBarSpecRelative
+    self.uglySide.call(
+        'ritual_set_16Bars3DController19m_isBarSpecRelative', value,
+    )
+
+  @m_barThicknessRatio.SET
+  def _setM_barThicknessRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat Bars3DController::m_barThicknessRatio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_barThicknessRatio', value, int, float)
+    #  writes the data member GLfloat Bars3DController::m_barThicknessRatio
+    self.uglySide.call(
+        'ritual_set_16Bars3DController19m_barThicknessRatio', value,
+    )
+
+  @m_barSpacing.SET
+  def _setM_barSpacing(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF Bars3DController::m_barSpacing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_barSpacing', value, QSizeF)
+    #  writes the data member QSizeF Bars3DController::m_barSpacing
+    self.uglySide.call(
+        'ritual_set_16Bars3DController12m_barSpacing', self._valueOf(value),
+    )
+
+  @m_floorLevel.SET
+  def _setM_floorLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Bars3DController::m_floorLevel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_floorLevel', value, int, float)
+    #  writes the data member float Bars3DController::m_floorLevel
+    self.uglySide.call('ritual_set_16Bars3DController12m_floorLevel', value)
+
+  @m_barSeriesMargin.SET
+  def _setM_barSeriesMargin(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF Bars3DController::m_barSeriesMargin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_barSeriesMargin', value, QSizeF)
+    #  writes the data member QSizeF Bars3DController::m_barSeriesMargin
+    self.uglySide.call(
+        'ritual_set_16Bars3DController17m_barSeriesMargin',
+        self._valueOf(value),
+    )
+
+  @m_renderer.SET
+  def _setM_renderer(self, value: Bars3DRenderer) -> None:
+    """
+    Writes Qt's data member 'Bars3DRenderer * Bars3DController::m_renderer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import Bars3DRenderer
+    if not isinstance(value, (Bars3DRenderer, NoneType)):
+      raise TypeException('m_renderer', value, Bars3DRenderer, NoneType)
+    #  writes the data member Bars3DRenderer * Bars3DController::m_renderer
+    self.uglySide.call(
+        'ritual_set_16Bars3DController10m_renderer', self._addressOf(value),
+    )
 
   @overload(bool)
   def setMultiSeriesScaling(self, uniform: bool) -> None:

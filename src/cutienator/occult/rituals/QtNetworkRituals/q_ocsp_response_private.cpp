@@ -17,3 +17,90 @@ void ritual_ZN20QOcspResponsePrivateD1Ev(QOcspResponsePrivate *self) {
 }
 
 #endif  // QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(ssl)
+#include <QtNetwork/qsslcertificate.h>
+
+//  QOcspResponsePrivate::QOcspResponsePrivate()
+extern "C" Q_DECL_EXPORT
+QOcspResponsePrivate *ritual_ZN20QOcspResponsePrivateC1Ev() {
+  return new QOcspResponsePrivate();
+}
+
+//  QOcspResponsePrivate::QOcspResponsePrivate(const QOcspResponsePrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QOcspResponsePrivate *ritual_ZN20QOcspResponsePrivateC1ERKS_(
+    const QOcspResponsePrivate *other) {
+  return new QOcspResponsePrivate(*other);
+}
+
+//  reads the data member QOcspCertificateStatus
+//      QOcspResponsePrivate::certificateStatus
+extern "C" Q_DECL_EXPORT
+QOcspCertificateStatus ritual_get_20QOcspResponsePrivate17certificateStatus(
+    QOcspResponsePrivate *self) {
+  return self->certificateStatus;
+}
+
+//  writes the data member QOcspCertificateStatus
+//      QOcspResponsePrivate::certificateStatus
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOcspResponsePrivate17certificateStatus(
+    QOcspResponsePrivate *self,
+    QOcspCertificateStatus value) {
+  self->certificateStatus = value;
+}
+
+//  reads the data member QOcspRevocationReason
+//      QOcspResponsePrivate::revocationReason
+extern "C" Q_DECL_EXPORT
+QOcspRevocationReason ritual_get_20QOcspResponsePrivate16revocationReason(
+    QOcspResponsePrivate *self) {
+  return self->revocationReason;
+}
+
+//  writes the data member QOcspRevocationReason
+//      QOcspResponsePrivate::revocationReason
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOcspResponsePrivate16revocationReason(
+    QOcspResponsePrivate *self,
+    QOcspRevocationReason value) {
+  self->revocationReason = value;
+}
+
+//  reads the data member QSslCertificate QOcspResponsePrivate::signerCert
+extern "C" Q_DECL_EXPORT
+QSslCertificate *ritual_get_20QOcspResponsePrivate10signerCert(
+    QOcspResponsePrivate *self) {
+  return &self->signerCert;
+}
+
+//  writes the data member QSslCertificate QOcspResponsePrivate::signerCert
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOcspResponsePrivate10signerCert(
+    QOcspResponsePrivate *self,
+    const QSslCertificate *value) {
+  self->signerCert = *value;
+}
+
+//  reads the data member QSslCertificate QOcspResponsePrivate::subjectCert
+extern "C" Q_DECL_EXPORT
+QSslCertificate *ritual_get_20QOcspResponsePrivate11subjectCert(
+    QOcspResponsePrivate *self) {
+  return &self->subjectCert;
+}
+
+//  writes the data member QSslCertificate QOcspResponsePrivate::subjectCert
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOcspResponsePrivate11subjectCert(
+    QOcspResponsePrivate *self,
+    const QSslCertificate *value) {
+  self->subjectCert = *value;
+}
+
+#endif  // QT_CONFIG(ssl)

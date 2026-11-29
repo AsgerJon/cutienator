@@ -96,3 +96,54 @@ QGeoSatelliteInfoPrivate *ritual_ZN24QGeoSatelliteInfoPrivate3getERK17QGeoSatell
     const QGeoSatelliteInfo *info) {
   return QGeoSatelliteInfoPrivate::get(*info);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QGeoSatelliteInfoPrivate::signal
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QGeoSatelliteInfoPrivate6signal(
+    QGeoSatelliteInfoPrivate *self) {
+  return self->signal;
+}
+
+//  writes the data member int QGeoSatelliteInfoPrivate::signal
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoSatelliteInfoPrivate6signal(
+    QGeoSatelliteInfoPrivate *self,
+    int value) {
+  self->signal = value;
+}
+
+//  reads the data member int QGeoSatelliteInfoPrivate::satId
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QGeoSatelliteInfoPrivate5satId(
+    QGeoSatelliteInfoPrivate *self) {
+  return self->satId;
+}
+
+//  writes the data member int QGeoSatelliteInfoPrivate::satId
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoSatelliteInfoPrivate5satId(
+    QGeoSatelliteInfoPrivate *self,
+    int value) {
+  self->satId = value;
+}
+
+//  reads the data member QGeoSatelliteInfo::SatelliteSystem
+//      QGeoSatelliteInfoPrivate::system
+extern "C" Q_DECL_EXPORT
+QGeoSatelliteInfo::SatelliteSystem ritual_get_24QGeoSatelliteInfoPrivate6system(
+    QGeoSatelliteInfoPrivate *self) {
+  return self->system;
+}
+
+//  writes the data member QGeoSatelliteInfo::SatelliteSystem
+//      QGeoSatelliteInfoPrivate::system
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoSatelliteInfoPrivate6system(
+    QGeoSatelliteInfoPrivate *self,
+    QGeoSatelliteInfo::SatelliteSystem value) {
+  self->system = value;
+}

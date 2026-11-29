@@ -17,6 +17,15 @@
     "ritual_ZN16QQmlListAccessor3setExRK8QVariant": [
       "nothing", "address", "long long", "address"
     ],
-    "ritual_ZNK16QQmlListAccessor4typeEv": ["int", "address"]
+    "ritual_ZNK16QQmlListAccessor4typeEv": ["int", "address"],
+    "ritual_ZN16QQmlListAccessorC1ERKS_": ["address", "address"],
+    "ritual_get_16QQmlListAccessor6m_type": ["int", "address"],
+    "ritual_set_16QQmlListAccessor6m_type": ["nothing", "address", "int"],
+    "ritual_get_16QQmlListAccessor14m_metaSequence": ["address", "address"],
+    "ritual_set_16QQmlListAccessor14m_metaSequence": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlListAccessor1d": ["address", "address"],
+    "ritual_set_16QQmlListAccessor1d": ["nothing", "address", "address"]
   }
 }

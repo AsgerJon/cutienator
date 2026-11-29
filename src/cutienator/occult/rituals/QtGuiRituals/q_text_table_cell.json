@@ -32,6 +32,10 @@
     "ritual_ZNK14QTextTableCell20tableCellFormatIndexEv": ["int", "address"],
     "ritual_ZN14QTextTableCellC1EPK10QTextTablei": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_get_14QTextTableCell5table": ["address", "address"],
+    "ritual_set_14QTextTableCell5table": ["nothing", "address", "address"],
+    "ritual_get_14QTextTableCell8fragment": ["int", "address"],
+    "ritual_set_14QTextTableCell8fragment": ["nothing", "address", "int"]
   }
 }

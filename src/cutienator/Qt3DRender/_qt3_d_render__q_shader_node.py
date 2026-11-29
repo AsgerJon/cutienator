@@ -14,17 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QStringList
+from ..QtCore import QHash, QList, QStringList
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray, QUuid, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -47,19 +48,17 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::QShaderNode that has a ritual and that
-  Python can call so far, 14 names in all: 'type', 'uuid', 'setUuid',
-  'layers', 'setLayers', 'addPort', 'removePort', 'parameterNames',
+  Python can call so far, 16 names in all: 'type', 'uuid', 'setUuid',
+  'layers', 'setLayers', 'ports', 'addPort', 'removePort', 'parameterNames',
   'parameter', 'setParameter', 'clearParameter', 'addRule', 'removeRule',
-  'rule'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'availableFormats', 'rule'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's Qt3DRender::QShaderNode that Python
+  can read are attributes, 4 in all: 'm_uuid', 'm_layers', 'm_ports',
+  'm_parameters'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QList<QShaderNodePort> Qt3DRender::QShaderNode::ports() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<QShaderFormat> Qt3DRender::QShaderNode::availableFormats()
-    const': gives a type Python has no way to take yet.
   - Qt's 'Qt3DRender::QShaderNode::~QShaderNode()': the destructor: Python
     removes its C++ Qt3DRender::QShaderNode by it, and has no other use for
     it.
@@ -76,9 +75,6 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a Qt3DRender::QShaderNode back gives a copy the ritual
     made for Python, in a new cute Qt3DRender::QShaderNode.
-  - Each name of Qt's Qt3DRender::QShaderNode that has no cute function yet,
-    'availableFormats', 'ports', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::QShaderNode, each a class in here
@@ -112,7 +108,9 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's Qt3DRender::QShaderNode::Rule yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    Qt3DRender::QShaderNode::Rule that Python can read are attributes, 2 in
+    all: 'substitution', 'headerSnippets'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -163,6 +161,14 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's Qt3DRender::QShaderNode::Rule, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    substitution = Field()
+    headerSnippets = Field()
 
     #  Virtual Variables
 
@@ -170,9 +176,79 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @substitution.GET
+    def _getSubstitution(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      Qt3DRender::QShaderNode::Rule::substitution' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      Qt3DRender::QShaderNode::Rule. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArray
+      #      Qt3DRender::QShaderNode::Rule::substitution
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender11QShaderNode4Rule12substitution',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @headerSnippets.GET
+    def _getHeaderSnippets(self) -> QList[QByteArray]:
+      """
+      Reads Qt's data member 'QByteArrayList
+      Qt3DRender::QShaderNode::Rule::headerSnippets' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      Qt3DRender::QShaderNode::Rule. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QByteArrayList
+      #      Qt3DRender::QShaderNode::Rule::headerSnippets
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender11QShaderNode4Rule14headerSnippets',
+      )
+      from ..QtCore import QByteArray
+      return QList[QByteArray]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @substitution.SET
+    def _setSubstitution(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      Qt3DRender::QShaderNode::Rule::substitution'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('substitution', value, QByteArray)
+      #  writes the data member QByteArray
+      #      Qt3DRender::QShaderNode::Rule::substitution
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender11QShaderNode4Rule12substitution',
+          self._valueOf(value),
+      )
+
+    @headerSnippets.SET
+    def _setHeaderSnippets(self, value: QList[QByteArray]) -> None:
+      """
+      Writes Qt's data member 'QByteArrayList
+      Qt3DRender::QShaderNode::Rule::headerSnippets'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if isinstance(value, (list, tuple)):
+        value = QList[QByteArray](value)
+      if not isinstance(value, QList[QByteArray]):
+        raise TypeException('headerSnippets', value, QList[QByteArray])
+      #  writes the data member QByteArrayList
+      #      Qt3DRender::QShaderNode::Rule::headerSnippets
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender11QShaderNode4Rule14headerSnippets',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +257,18 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Rule:
+      """
+      Gives a new Qt3DRender::QShaderNode::Rule made by Qt's copy
+      constructor: a C++ Qt3DRender::QShaderNode::Rule of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QShaderNode.Rule(self)
+
+    def __deepcopy__(self, memo: dict) -> Rule:
+      """As '__copy__': C++ copies a Qt3DRender::QShaderNode::Rule whole."""
+      return QShaderNode.Rule(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,6 +307,31 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
           'ritual_ZN10Qt3DRender11QShaderNode4RuleC1ERK10QByteArrayRK5QList'
           'IS2_E',
           self._valueOf(substitution), self._valueOf(headerSnippets),
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QShaderNode.Rule) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DRender::QShaderNode::Rule::Rule(const
+      Qt3DRender::QShaderNode::Rule &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-qshadernode-rule.html#Rule
+
+      Parameters
+      ----------
+
+      other : QShaderNode.Rule
+        Passed on as a value: Qt reads the C++ Qt3DRender::QShaderNode::Rule,
+        which stays Python's own.
+      """
+      #  Qt3DRender::QShaderNode::Rule::Rule(const
+      #      Qt3DRender::QShaderNode::Rule &other)
+      self._noteCreation(QShaderNode.Rule, lambda: Rituals.call(
+          'ritual_ZN10Qt3DRender11QShaderNode4RuleC1ERKS1_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,12 +376,81 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QShaderNode, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_uuid = Field()
+  m_layers = Field()
+  m_ports = Field()
+  m_parameters = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_uuid.GET
+  def _getM_uuid(self) -> QUuid:
+    """
+    Reads Qt's data member 'QUuid Qt3DRender::QShaderNode::m_uuid' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::QShaderNode. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QUuid Qt3DRender::QShaderNode::m_uuid
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender11QShaderNode6m_uuid',
+    )
+    from ..QtCore import QUuid
+    return QUuid._cuteInside(address, self)
+
+  @m_layers.GET
+  def _getM_layers(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList Qt3DRender::QShaderNode::m_layers' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::QShaderNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QStringList Qt3DRender::QShaderNode::m_layers
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender11QShaderNode8m_layers',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_ports.GET
+  def _getM_ports(self) -> QList[Qt3DRender.QShaderNodePort]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QShaderNodePort>
+    Qt3DRender::QShaderNode::m_ports' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    Qt3DRender::QShaderNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QShaderNodePort>
+    #      Qt3DRender::QShaderNode::m_ports
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender11QShaderNode7m_ports',
+    )
+    return QList[Qt3DRender.QShaderNodePort]._cuteInside(address, self)
+
+  @m_parameters.GET
+  def _getM_parameters(self) -> QHash[str, QVariant]:
+    """
+    Reads Qt's data member 'QHash<QString, QVariant>
+    Qt3DRender::QShaderNode::m_parameters' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Qt3DRender::QShaderNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QString, QVariant>
+    #      Qt3DRender::QShaderNode::m_parameters
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender11QShaderNode12m_parameters',
+    )
+    from ..QtCore import QVariant
+    return QHash[str, QVariant]._cuteInside(address, self)
 
   def type(self) -> Type:
     """
@@ -325,6 +507,25 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
     )
     return QStringList._cuteOwning(address)
 
+  def ports(self) -> QList[Qt3DRender.QShaderNodePort]:
+    """
+    Calls Qt's 'QList<QShaderNodePort> Qt3DRender::QShaderNode::ports()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qshadernode.html#ports
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QShaderNodePort]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QShaderNodePort> Qt3DRender::QShaderNode::ports() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender11QShaderNode5portsEv',
+    )
+    return QList[Qt3DRender.QShaderNodePort]._cuteOwning(address)
+
   def parameterNames(self) -> QStringList:
     """
     Calls Qt's 'QStringList Qt3DRender::QShaderNode::parameterNames() const'.
@@ -372,6 +573,26 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  def availableFormats(self) -> QList[Qt3DRender.QShaderFormat]:
+    """
+    Calls Qt's 'QList<QShaderFormat>
+    Qt3DRender::QShaderNode::availableFormats() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qshadernode.html#availableFormats
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QShaderFormat]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QShaderFormat> Qt3DRender::QShaderNode::availableFormats() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender11QShaderNode16availableFormatsEv',
+    )
+    return QList[Qt3DRender.QShaderFormat]._cuteOwning(address)
+
   @overload(WAIT['Qt3DRender.QShaderFormat'])
   def rule(self, format: Qt3DRender.QShaderFormat) -> Rule:
     """
@@ -404,6 +625,73 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_uuid.SET
+  def _setM_uuid(self, value: QUuid) -> None:
+    """
+    Writes Qt's data member 'QUuid Qt3DRender::QShaderNode::m_uuid'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUuid
+    if not isinstance(value, QUuid):
+      raise TypeException('m_uuid', value, QUuid)
+    #  writes the data member QUuid Qt3DRender::QShaderNode::m_uuid
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11QShaderNode6m_uuid', self._valueOf(value),
+    )
+
+  @m_layers.SET
+  def _setM_layers(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList Qt3DRender::QShaderNode::m_layers'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_layers', value, QStringList)
+    #  writes the data member QStringList Qt3DRender::QShaderNode::m_layers
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11QShaderNode8m_layers',
+        self._valueOf(value),
+    )
+
+  @m_ports.SET
+  def _setM_ports(self, value: QList[Qt3DRender.QShaderNodePort]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QShaderNodePort>
+    Qt3DRender::QShaderNode::m_ports'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QShaderNodePort](value)
+    if not isinstance(value, QList[Qt3DRender.QShaderNodePort]):
+      raise TypeException(
+          'm_ports', value, QList[Qt3DRender.QShaderNodePort])
+    #  writes the data member QList<QShaderNodePort>
+    #      Qt3DRender::QShaderNode::m_ports
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11QShaderNode7m_ports', self._valueOf(value),
+    )
+
+  @m_parameters.SET
+  def _setM_parameters(self, value: QHash[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QHash<QString, QVariant>
+    Qt3DRender::QShaderNode::m_parameters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QVariant](value)
+    if not isinstance(value, QHash[str, QVariant]):
+      raise TypeException('m_parameters', value, QHash[str, QVariant])
+    #  writes the data member QHash<QString, QVariant>
+    #      Qt3DRender::QShaderNode::m_parameters
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11QShaderNode12m_parameters',
+        self._valueOf(value),
+    )
 
   @overload(QUuid)
   def setUuid(self, uuid: QUuid) -> None:
@@ -483,9 +771,58 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QShaderNode:
+    """
+    Gives a new Qt3DRender::QShaderNode made by Qt's copy constructor: a C++
+    Qt3DRender::QShaderNode of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QShaderNode(self)
+
+  def __deepcopy__(self, memo: dict) -> QShaderNode:
+    """As '__copy__': C++ copies a Qt3DRender::QShaderNode whole."""
+    return QShaderNode(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'Qt3DRender::QShaderNode::QShaderNode()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qshadernode.html#QShaderNode
+    """
+    #  Qt3DRender::QShaderNode::QShaderNode()
+    self._noteCreation(QShaderNode, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender11QShaderNodeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QShaderNode) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QShaderNode::QShaderNode(const Qt3DRender::QShaderNode
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qshadernode.html#QShaderNode
+
+    Parameters
+    ----------
+
+    other : QShaderNode
+      Passed on as a value: Qt reads the C++ Qt3DRender::QShaderNode, which
+      stays Python's own.
+    """
+    #  Qt3DRender::QShaderNode::QShaderNode(const Qt3DRender::QShaderNode
+    #      &other)
+    self._noteCreation(QShaderNode, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender11QShaderNodeC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -624,25 +961,16 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
         self._valueOf(format),
     )
 
-  @staticmethod
-  def availableFormats(*__, **_) -> Never:
-    """
-    Qt's 'QList<QShaderFormat> Qt3DRender::QShaderNode::availableFormats()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QShaderNode.availableFormats' has no cute function "
-        "yet. Qt's 'QList<QShaderFormat> "
-        "Qt3DRender::QShaderNode::availableFormats() const': gives a type "
-        "Python has no way to take yet.")
 
-  @staticmethod
-  def ports(*__, **_) -> Never:
-    """
-    Qt's 'QList<QShaderNodePort> Qt3DRender::QShaderNode::ports() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QShaderNode.ports' has no cute function yet. Qt's "
-        "'QList<QShaderNodePort> Qt3DRender::QShaderNode::ports() const': "
-        "gives a type Python has no way to take yet.")
+#  Qt's 'QList<Qt3DRender::QShaderNode>': the list of
+#  Qt3DRender::QShaderNode, which 'QList[QShaderNode]' gives. It is made
+#  here, so that there is one as soon as there can be a
+#  Qt3DRender::QShaderNode.
+QList.createKind(
+    QShaderNode, 'value',
+    make='ritual_list_make_Qt3DRender__QShaderNode',
+    add='ritual_list_add_Qt3DRender__QShaderNode',
+    size='ritual_list_size_Qt3DRender__QShaderNode',
+    at='ritual_list_at_Qt3DRender__QShaderNode',
+    drop='ritual_list_drop_Qt3DRender__QShaderNode',
+)

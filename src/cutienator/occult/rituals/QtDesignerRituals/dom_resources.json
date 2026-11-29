@@ -22,6 +22,18 @@
     "ritual_ZNK12DomResources14elementIncludeEv": ["address", "address"],
     "ritual_ZN12DomResources17setElementIncludeERK5QListIP11DomResourceE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_12DomResources11m_attr_name": ["text", "address"],
+    "ritual_set_12DomResources11m_attr_name": ["nothing", "address", "text"],
+    "ritual_get_12DomResources15m_has_attr_name": ["bool", "address"],
+    "ritual_set_12DomResources15m_has_attr_name": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12DomResources10m_children": ["unsigned int", "address"],
+    "ritual_set_12DomResources10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12DomResources9m_include": ["address", "address"],
+    "ritual_set_12DomResources9m_include": ["nothing", "address", "address"]
   }
 }

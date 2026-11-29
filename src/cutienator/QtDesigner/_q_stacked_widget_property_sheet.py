@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QStackedWidgetPropertySheet(QDesignerPropertySheet):
   Every function of Qt's QStackedWidgetPropertySheet that has a ritual and
   that Python can call so far, 5 names in all: 'setProperty', 'property',
   'reset', 'isEnabled', 'checkProperty'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QStackedWidgetPropertySheet
+  that Python can read are attributes, 1 in all: 'm_stackedWidget'; see the
+  section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -112,12 +116,32 @@ class QStackedWidgetPropertySheet(QDesignerPropertySheet):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStackedWidgetPropertySheet, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_stackedWidget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_stackedWidget.GET
+  def _getM_stackedWidget(self) -> Optional[QStackedWidget]:
+    """
+    Reads Qt's data member 'QStackedWidget *
+    QStackedWidgetPropertySheet::m_stackedWidget'.
+    """
+    #  reads the data member QStackedWidget *
+    #      QStackedWidgetPropertySheet::m_stackedWidget
+    address = self.uglySide.call(
+        'ritual_get_27QStackedWidgetPropertySheet15m_stackedWidget',
+    )
+    from ..QtWidgets import QStackedWidget
+    return QStackedWidget._cuteAt(address)
 
   @overload(int)
   def property(self, index: int) -> QVariant:
@@ -172,6 +196,23 @@ class QStackedWidgetPropertySheet(QDesignerPropertySheet):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_stackedWidget.SET
+  def _setM_stackedWidget(self, value: QStackedWidget) -> None:
+    """
+    Writes Qt's data member 'QStackedWidget *
+    QStackedWidgetPropertySheet::m_stackedWidget'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QStackedWidget
+    if not isinstance(value, (QStackedWidget, NoneType)):
+      raise TypeException('m_stackedWidget', value, QStackedWidget, NoneType)
+    #  writes the data member QStackedWidget *
+    #      QStackedWidgetPropertySheet::m_stackedWidget
+    self.uglySide.call(
+        'ritual_set_27QStackedWidgetPropertySheet15m_stackedWidget',
+        self._addressOf(value),
+    )
 
   @overload(int, QVariant)
   def setProperty(self, index: int, value: QVariant) -> None:

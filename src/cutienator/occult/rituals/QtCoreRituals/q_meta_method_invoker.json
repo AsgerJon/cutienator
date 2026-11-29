@@ -9,6 +9,7 @@
       "int", "address", "address", "int", "long long", "address", "address",
       "address"
     ],
-    "ritual_ZN18QMetaMethodInvokerD1Ev": ["nothing", "address"]
+    "ritual_ZN18QMetaMethodInvokerD1Ev": ["nothing", "address"],
+    "ritual_ZN18QMetaMethodInvokerC1ERKS_": ["address", "address"]
   }
 }

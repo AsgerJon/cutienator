@@ -11,6 +11,11 @@
     "ritual_ZNK13QArgumentType4nameEv": ["address", "address"],
     "ritual_ZeqRK13QArgumentTypeS1_": ["bool", "address", "address"],
     "ritual_ZneRK13QArgumentTypeS1_": ["bool", "address", "address"],
-    "ritual_ZN13QArgumentTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN13QArgumentTypeD1Ev": ["nothing", "address"],
+    "ritual_ZN13QArgumentTypeC1ERKS_": ["address", "address"],
+    "ritual_get_13QArgumentType9_metaType": ["address", "address"],
+    "ritual_set_13QArgumentType9_metaType": ["nothing", "address", "address"],
+    "ritual_get_13QArgumentType5_name": ["address", "address"],
+    "ritual_set_13QArgumentType5_name": ["nothing", "address", "address"]
   }
 }

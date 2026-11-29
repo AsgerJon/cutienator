@@ -125,6 +125,30 @@
     ],
     "ritual_own_ZN28QQuickLabsPlatformFileDialog6onHideEP21QPlatformDialogHelper": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickLabsPlatformFileDialog10m_fileMode": [
+      "int", "address"
+    ],
+    "ritual_set_28QQuickLabsPlatformFileDialog10m_fileMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickLabsPlatformFileDialog7m_files": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickLabsPlatformFileDialog7m_files": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickLabsPlatformFileDialog11m_firstShow": [
+      "bool", "address"
+    ],
+    "ritual_set_28QQuickLabsPlatformFileDialog11m_firstShow": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QQuickLabsPlatformFileDialog20m_selectedNameFilter": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickLabsPlatformFileDialog20m_selectedNameFilter": [
+      "nothing", "address", "address"
     ]
   }
 }

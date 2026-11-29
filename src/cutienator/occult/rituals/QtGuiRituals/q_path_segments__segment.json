@@ -8,6 +8,21 @@
     "ritual_ZN13QPathSegments7SegmentC1Eiii": [
       "address", "int", "int", "int"
     ],
-    "ritual_ZN13QPathSegments7SegmentD1Ev": ["nothing", "address"]
+    "ritual_ZN13QPathSegments7SegmentD1Ev": ["nothing", "address"],
+    "ritual_ZN13QPathSegments7SegmentC1ERKS0_": ["address", "address"],
+    "ritual_get_13QPathSegments7Segment4path": ["int", "address"],
+    "ritual_set_13QPathSegments7Segment4path": ["nothing", "address", "int"],
+    "ritual_get_13QPathSegments7Segment2va": ["int", "address"],
+    "ritual_set_13QPathSegments7Segment2va": ["nothing", "address", "int"],
+    "ritual_get_13QPathSegments7Segment2vb": ["int", "address"],
+    "ritual_set_13QPathSegments7Segment2vb": ["nothing", "address", "int"],
+    "ritual_get_13QPathSegments7Segment12intersection": ["int", "address"],
+    "ritual_set_13QPathSegments7Segment12intersection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QPathSegments7Segment6bounds": ["address", "address"],
+    "ritual_set_13QPathSegments7Segment6bounds": [
+      "nothing", "address", "address"
+    ]
   }
 }

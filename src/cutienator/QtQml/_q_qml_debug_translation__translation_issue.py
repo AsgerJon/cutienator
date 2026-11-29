@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,8 +51,10 @@ class TranslationIssue(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlDebugTranslation::TranslationIssue that has a
   ritual and that Python can call so far, 3 names in all: '__rlshift__',
-  '__eq__', 'toDebugString'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  '__eq__', 'toDebugString'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QQmlDebugTranslation::TranslationIssue
+  that Python can read are attributes, 3 in all: 'language', 'type',
+  'codeMarker'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +117,61 @@ class TranslationIssue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDebugTranslation::TranslationIssue, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  language = Field()
+  type = Field()
+  codeMarker = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @language.GET
+  def _getLanguage(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlDebugTranslation::TranslationIssue::language'.
+    """
+    #  reads the data member QString
+    #      QQmlDebugTranslation::TranslationIssue::language
+    return self.uglySide.call(
+        'ritual_get_20QQmlDebugTranslation16TranslationIssue8language',
+    )
+
+  @type.GET
+  def _getType(self) -> Type:
+    """
+    Reads Qt's data member 'QQmlDebugTranslation::TranslationIssue::Type
+    QQmlDebugTranslation::TranslationIssue::type'.
+    """
+    #  reads the data member Type
+    #      QQmlDebugTranslation::TranslationIssue::type
+    return TranslationIssue.Type(self.uglySide.call(
+        'ritual_get_20QQmlDebugTranslation16TranslationIssue4type',
+    ))
+
+  @codeMarker.GET
+  def _getCodeMarker(self) -> QQmlDebugTranslation.CodeMarker:
+    """
+    Reads Qt's data member 'QQmlDebugTranslation::CodeMarker
+    QQmlDebugTranslation::TranslationIssue::codeMarker' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlDebugTranslation::TranslationIssue. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member CodeMarker
+    #      QQmlDebugTranslation::TranslationIssue::codeMarker
+    address = self.uglySide.call(
+        'ritual_get_20QQmlDebugTranslation16TranslationIssue10codeMarker',
+    )
+    return QQmlDebugTranslation.CodeMarker._cuteInside(address, self)
 
   def toDebugString(self) -> str:
     """
@@ -144,6 +197,55 @@ class TranslationIssue(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @language.SET
+  def _setLanguage(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlDebugTranslation::TranslationIssue::language'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('language', value, str)
+    #  writes the data member QString
+    #      QQmlDebugTranslation::TranslationIssue::language
+    self.uglySide.call(
+        'ritual_set_20QQmlDebugTranslation16TranslationIssue8language',
+        value,
+    )
+
+  @type.SET
+  def _setType(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QQmlDebugTranslation::TranslationIssue::Type
+    QQmlDebugTranslation::TranslationIssue::type'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, TranslationIssue.Type):
+      raise TypeException('type', value, TranslationIssue.Type)
+    #  writes the data member Type
+    #      QQmlDebugTranslation::TranslationIssue::type
+    self.uglySide.call(
+        'ritual_set_20QQmlDebugTranslation16TranslationIssue4type',
+        value.value,
+    )
+
+  @codeMarker.SET
+  def _setCodeMarker(self, value: QQmlDebugTranslation.CodeMarker) -> None:
+    """
+    Writes Qt's data member 'QQmlDebugTranslation::CodeMarker
+    QQmlDebugTranslation::TranslationIssue::codeMarker'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlDebugTranslation.CodeMarker):
+      raise TypeException(
+          'codeMarker', value, QQmlDebugTranslation.CodeMarker)
+    #  writes the data member CodeMarker
+    #      QQmlDebugTranslation::TranslationIssue::codeMarker
+    self.uglySide.call(
+        'ritual_set_20QQmlDebugTranslation16TranslationIssue10codeMarker',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,6 +253,18 @@ class TranslationIssue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> TranslationIssue:
+    """
+    Gives a new QQmlDebugTranslation::TranslationIssue made by Qt's copy
+    constructor: a C++ QQmlDebugTranslation::TranslationIssue of its own,
+    which Python owns, holding what this one holds.
+    """
+    return TranslationIssue(self)
+
+  def __deepcopy__(self, memo: dict) -> TranslationIssue:
+    """As '__copy__': C++ copies a QQmlDebugTranslation::TranslationIssue whole."""
+    return TranslationIssue(self)
 
   @overload(QDataStream)
   def __rlshift__(self, stream: QDataStream) -> Optional[QDataStream]:
@@ -229,6 +343,46 @@ class TranslationIssue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlDebugTranslation::TranslationIssue::TranslationIssue()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldebugtranslation-translationissue.html
+    """
+    #  QQmlDebugTranslation::TranslationIssue::TranslationIssue()
+    self._noteCreation(TranslationIssue, lambda: Rituals.call(
+        'ritual_ZN20QQmlDebugTranslation16TranslationIssueC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: TranslationIssue) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlDebugTranslation::TranslationIssue::TranslationIssue(const
+    QQmlDebugTranslation::TranslationIssue &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldebugtranslation-translationissue.html
+
+    Parameters
+    ----------
+
+    other : TranslationIssue
+      Passed on as a value: Qt reads the C++
+      QQmlDebugTranslation::TranslationIssue, which stays Python's own.
+    """
+    #  QQmlDebugTranslation::TranslationIssue::TranslationIssue(const
+    #      QQmlDebugTranslation::TranslationIssue &other)
+    self._noteCreation(TranslationIssue, lambda: Rituals.call(
+        'ritual_ZN20QQmlDebugTranslation16TranslationIssueC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

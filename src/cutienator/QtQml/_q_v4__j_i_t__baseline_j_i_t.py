@@ -15,11 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class BaselineJIT(QV4.Moth.ByteCodeHandler):
@@ -38,7 +45,8 @@ class BaselineJIT(QV4.Moth.ByteCodeHandler):
   Python can call so far, 5 names in all: 'generate_Debug', 'generate_Yield',
   'generate_YieldStar', 'generate_Resume', 'endInstruction'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QV4::JIT::BaselineJIT that Python can read
+  are attributes, 1 in all: 'function'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -80,6 +88,12 @@ class BaselineJIT(QV4.Moth.ByteCodeHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::JIT::BaselineJIT, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  function = Field()
 
   #  Virtual Variables
 
@@ -87,9 +101,32 @@ class BaselineJIT(QV4.Moth.ByteCodeHandler):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @function.GET
+  def _getFunction(self) -> Optional[QV4.Function]:
+    """
+    Reads Qt's data member 'QV4::Function * QV4::JIT::BaselineJIT::function'.
+    """
+    #  reads the data member QV4::Function * QV4::JIT::BaselineJIT::function
+    address = self.uglySide.call('ritual_get_3QV43JIT11BaselineJIT8function')
+    return QV4.Function._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @function.SET
+  def _setFunction(self, value: QV4.Function) -> None:
+    """
+    Writes Qt's data member 'QV4::Function *
+    QV4::JIT::BaselineJIT::function'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Function, NoneType)):
+      raise TypeException('function', value, QV4.Function, NoneType)
+    #  writes the data member QV4::Function * QV4::JIT::BaselineJIT::function
+    self.uglySide.call(
+        'ritual_set_3QV43JIT11BaselineJIT8function', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

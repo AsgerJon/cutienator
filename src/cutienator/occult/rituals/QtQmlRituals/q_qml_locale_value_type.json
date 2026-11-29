@@ -94,6 +94,11 @@
     "ritual_ZN19QQmlLocaleValueTypeD1Ev": ["nothing", "address"],
     "ritual_drop_QQmlLocaleValueType__QList_QQmlLocale_DayOfWeek": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QQmlLocaleValueTypeC1ERKS_": ["address", "address"],
+    "ritual_get_19QQmlLocaleValueType6locale": ["address", "address"],
+    "ritual_set_19QQmlLocaleValueType6locale": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -9,6 +9,14 @@
     "ritual_ZN9QVkBuffer7destroyEv": ["nothing", "address"],
     "ritual_ZN9QVkBuffer12nativeBufferEv": ["address", "address"],
     "ritual_take_QVkBuffer": ["bool", "address", "chars", "address"],
-    "ritual_own_ZN9QVkBuffer7destroyEv": ["nothing", "address"]
+    "ritual_own_ZN9QVkBuffer7destroyEv": ["nothing", "address"],
+    "ritual_get_9QVkBuffer19lastActiveFrameSlot": ["int", "address"],
+    "ritual_set_9QVkBuffer19lastActiveFrameSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QVkBuffer10generation": ["unsigned int", "address"],
+    "ritual_set_9QVkBuffer10generation": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

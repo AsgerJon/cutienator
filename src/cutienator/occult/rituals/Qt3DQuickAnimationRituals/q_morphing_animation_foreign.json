@@ -11,6 +11,8 @@
     "ritual_ZN25QMorphingAnimationForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN25QMorphingAnimationForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN25QMorphingAnimationForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN25QMorphingAnimationForeignC1Ev": ["address"],
+    "ritual_ZN25QMorphingAnimationForeignC1ERKS_": ["address", "address"]
   }
 }

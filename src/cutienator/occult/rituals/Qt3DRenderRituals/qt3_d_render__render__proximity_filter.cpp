@@ -49,3 +49,41 @@ void ritual_own_ZN10Qt3DRender6Render15ProximityFilter16syncFromFrontEndEPKN8Qt3
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float
+//      Qt3DRender::Render::ProximityFilter::m_distanceThreshold
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render15ProximityFilter19m_distanceThreshold(
+    Qt3DRender::Render::ProximityFilter *self) {
+  return self->m_distanceThreshold;
+}
+
+//  writes the data member float
+//      Qt3DRender::Render::ProximityFilter::m_distanceThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render15ProximityFilter19m_distanceThreshold(
+    Qt3DRender::Render::ProximityFilter *self,
+    float value) {
+  self->m_distanceThreshold = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::ProximityFilter::m_entityId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render15ProximityFilter10m_entityId(
+    Qt3DRender::Render::ProximityFilter *self) {
+  return &self->m_entityId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::ProximityFilter::m_entityId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render15ProximityFilter10m_entityId(
+    Qt3DRender::Render::ProximityFilter *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_entityId = *value;
+}

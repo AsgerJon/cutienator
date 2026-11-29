@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QIODeviceBase
 
 
 class ProcessOpenModeResult(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,10 @@ class ProcessOpenModeResult(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's ProcessOpenModeResult yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's ProcessOpenModeResult yet. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's ProcessOpenModeResult
+  that Python can read are attributes, 3 in all: 'ok', 'openMode', 'error';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +84,14 @@ class ProcessOpenModeResult(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ProcessOpenModeResult, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ok = Field()
+  openMode = Field()
+  error = Field()
 
   #  Virtual Variables
 
@@ -82,9 +99,74 @@ class ProcessOpenModeResult(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ok.GET
+  def _getOk(self) -> bool:
+    """
+    Reads Qt's data member 'bool ProcessOpenModeResult::ok'.
+    """
+    #  reads the data member bool ProcessOpenModeResult::ok
+    return self.uglySide.call('ritual_get_21ProcessOpenModeResult2ok')
+
+  @openMode.GET
+  def _getOpenMode(self) -> QIODeviceBase.OpenMode:
+    """
+    Reads Qt's data member 'QIODevice::OpenMode
+    ProcessOpenModeResult::openMode'.
+    """
+    #  reads the data member QIODevice::OpenMode
+    #      ProcessOpenModeResult::openMode
+    return QIODeviceBase.OpenMode(self.uglySide.call(
+        'ritual_get_21ProcessOpenModeResult8openMode',
+    ))
+
+  @error.GET
+  def _getError(self) -> str:
+    """
+    Reads Qt's data member 'QString ProcessOpenModeResult::error'.
+    """
+    #  reads the data member QString ProcessOpenModeResult::error
+    return self.uglySide.call('ritual_get_21ProcessOpenModeResult5error')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ok.SET
+  def _setOk(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ProcessOpenModeResult::ok'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ok', value, bool)
+    #  writes the data member bool ProcessOpenModeResult::ok
+    self.uglySide.call('ritual_set_21ProcessOpenModeResult2ok', value)
+
+  @openMode.SET
+  def _setOpenMode(self, value: QIODeviceBase.OpenMode) -> None:
+    """
+    Writes Qt's data member 'QIODevice::OpenMode
+    ProcessOpenModeResult::openMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QIODeviceBase.OpenMode):
+      raise TypeException('openMode', value, QIODeviceBase.OpenMode)
+    #  writes the data member QIODevice::OpenMode
+    #      ProcessOpenModeResult::openMode
+    self.uglySide.call(
+        'ritual_set_21ProcessOpenModeResult8openMode', value.value,
+    )
+
+  @error.SET
+  def _setError(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString ProcessOpenModeResult::error'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('error', value, str)
+    #  writes the data member QString ProcessOpenModeResult::error
+    self.uglySide.call('ritual_set_21ProcessOpenModeResult5error', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +176,59 @@ class ProcessOpenModeResult(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ProcessOpenModeResult:
+    """
+    Gives a new ProcessOpenModeResult made by Qt's copy constructor: a C++
+    ProcessOpenModeResult of its own, which Python owns, holding what this
+    one holds.
+    """
+    return ProcessOpenModeResult(self)
+
+  def __deepcopy__(self, memo: dict) -> ProcessOpenModeResult:
+    """As '__copy__': C++ copies a ProcessOpenModeResult whole."""
+    return ProcessOpenModeResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'ProcessOpenModeResult::ProcessOpenModeResult()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/processopenmoderesult.html#ProcessOpenModeResult
+    """
+    #  ProcessOpenModeResult::ProcessOpenModeResult()
+    self._noteCreation(ProcessOpenModeResult, lambda: Rituals.call(
+        'ritual_ZN21ProcessOpenModeResultC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ProcessOpenModeResult) -> None:
+    """
+    Notes what was given, for Qt's
+    'ProcessOpenModeResult::ProcessOpenModeResult(const ProcessOpenModeResult
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/processopenmoderesult.html#ProcessOpenModeResult
+
+    Parameters
+    ----------
+
+    other : ProcessOpenModeResult
+      Passed on as a value: Qt reads the C++ ProcessOpenModeResult, which
+      stays Python's own.
+    """
+    #  ProcessOpenModeResult::ProcessOpenModeResult(const
+    #      ProcessOpenModeResult &other)
+    self._noteCreation(ProcessOpenModeResult, lambda: Rituals.call(
+        'ritual_ZN21ProcessOpenModeResultC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

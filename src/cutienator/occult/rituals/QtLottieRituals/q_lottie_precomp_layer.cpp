@@ -103,3 +103,22 @@ void ritual_drop_QLottiePrecompLayer__QLottieProperty_qreal(
     QLottieProperty<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QLottiePrecompLayer::m_refId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QLottiePrecompLayer7m_refId(
+    QLottiePrecompLayer *self) {
+  return new QString(self->m_refId);
+}
+
+//  writes the data member QString QLottiePrecompLayer::m_refId
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QLottiePrecompLayer7m_refId(
+    QLottiePrecompLayer *self,
+    const QString *value) {
+  self->m_refId = *value;
+}

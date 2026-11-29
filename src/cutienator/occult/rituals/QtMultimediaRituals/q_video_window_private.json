@@ -21,6 +21,52 @@
     ],
     "ritual_ZN19QVideoWindowPrivate14updateSubtitleEP23QRhiResourceUpdateBatchRK5QSize": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_19QVideoWindowPrivate1q": ["address", "address"],
+    "ritual_set_19QVideoWindowPrivate1q": ["nothing", "address", "address"],
+    "ritual_get_19QVideoWindowPrivate15aspectRatioMode": ["int", "address"],
+    "ritual_set_19QVideoWindowPrivate15aspectRatioMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QVideoWindowPrivate12backingStore": ["address", "address"],
+    "ritual_set_19QVideoWindowPrivate12backingStore": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QVideoWindowPrivate16m_vertexBufReady": ["bool", "address"],
+    "ritual_set_19QVideoWindowPrivate16m_vertexBufReady": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QVideoWindowPrivate13m_graphicsApi": ["int", "address"],
+    "ritual_set_19QVideoWindowPrivate13m_graphicsApi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QVideoWindowPrivate11initialized": ["bool", "address"],
+    "ritual_set_19QVideoWindowPrivate11initialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QVideoWindowPrivate9isExposed": ["bool", "address"],
+    "ritual_set_19QVideoWindowPrivate9isExposed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QVideoWindowPrivate8m_useRhi": ["bool", "address"],
+    "ritual_set_19QVideoWindowPrivate8m_useRhi": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QVideoWindowPrivate14m_hasSwapChain": ["bool", "address"],
+    "ritual_set_19QVideoWindowPrivate14m_hasSwapChain": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QVideoWindowPrivate15m_subtitleDirty": ["bool", "address"],
+    "ritual_set_19QVideoWindowPrivate15m_subtitleDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QVideoWindowPrivate13m_hasSubtitle": ["bool", "address"],
+    "ritual_set_19QVideoWindowPrivate13m_hasSubtitle": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QVideoWindowPrivate6format": ["address", "address"],
+    "ritual_set_19QVideoWindowPrivate6format": [
+      "nothing", "address", "address"
     ]
   }
 }

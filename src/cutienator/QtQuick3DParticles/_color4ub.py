@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class Color4ub(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,9 @@ class Color4ub(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Color4ub yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's Color4ub yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's Color4ub that Python can read are
+  attributes, 4 in all: 'r', 'g', 'b', 'a'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +81,15 @@ class Color4ub(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Color4ub, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  r = Field()
+  g = Field()
+  b = Field()
+  a = Field()
 
   #  Virtual Variables
 
@@ -81,9 +97,85 @@ class Color4ub(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @r.GET
+  def _getR(self) -> int:
+    """
+    Reads Qt's data member 'uchar Color4ub::r'.
+    """
+    #  reads the data member uchar Color4ub::r
+    return self.uglySide.call('ritual_get_8Color4ub1r')
+
+  @g.GET
+  def _getG(self) -> int:
+    """
+    Reads Qt's data member 'uchar Color4ub::g'.
+    """
+    #  reads the data member uchar Color4ub::g
+    return self.uglySide.call('ritual_get_8Color4ub1g')
+
+  @b.GET
+  def _getB(self) -> int:
+    """
+    Reads Qt's data member 'uchar Color4ub::b'.
+    """
+    #  reads the data member uchar Color4ub::b
+    return self.uglySide.call('ritual_get_8Color4ub1b')
+
+  @a.GET
+  def _getA(self) -> int:
+    """
+    Reads Qt's data member 'uchar Color4ub::a'.
+    """
+    #  reads the data member uchar Color4ub::a
+    return self.uglySide.call('ritual_get_8Color4ub1a')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @r.SET
+  def _setR(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uchar Color4ub::r'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('r', value, int)
+    #  writes the data member uchar Color4ub::r
+    self.uglySide.call('ritual_set_8Color4ub1r', value)
+
+  @g.SET
+  def _setG(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uchar Color4ub::g'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('g', value, int)
+    #  writes the data member uchar Color4ub::g
+    self.uglySide.call('ritual_set_8Color4ub1g', value)
+
+  @b.SET
+  def _setB(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uchar Color4ub::b'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('b', value, int)
+    #  writes the data member uchar Color4ub::b
+    self.uglySide.call('ritual_set_8Color4ub1b', value)
+
+  @a.SET
+  def _setA(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uchar Color4ub::a'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('a', value, int)
+    #  writes the data member uchar Color4ub::a
+    self.uglySide.call('ritual_set_8Color4ub1a', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +185,53 @@ class Color4ub(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Color4ub:
+    """
+    Gives a new Color4ub made by Qt's copy constructor: a C++ Color4ub of its
+    own, which Python owns, holding what this one holds.
+    """
+    return Color4ub(self)
+
+  def __deepcopy__(self, memo: dict) -> Color4ub:
+    """As '__copy__': C++ copies a Color4ub whole."""
+    return Color4ub(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'Color4ub::Color4ub()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/color4ub.html#Color4ub
+    """
+    #  Color4ub::Color4ub()
+    self._noteCreation(Color4ub, lambda: Rituals.call(
+        'ritual_ZN8Color4ubC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Color4ub) -> None:
+    """
+    Notes what was given, for Qt's 'Color4ub::Color4ub(const Color4ub
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/color4ub.html#Color4ub
+
+    Parameters
+    ----------
+
+    other : Color4ub
+      Passed on as a value: Qt reads the C++ Color4ub, which stays Python's
+      own.
+    """
+    #  Color4ub::Color4ub(const Color4ub &other)
+    self._noteCreation(Color4ub, lambda: Rituals.call(
+        'ritual_ZN8Color4ubC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

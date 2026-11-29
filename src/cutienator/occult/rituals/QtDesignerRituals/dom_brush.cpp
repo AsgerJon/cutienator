@@ -135,3 +135,83 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8DomBrush5clearEv(DomBrush *self) {
   self->clear();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomBrush::m_attr_brushStyle
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8DomBrush17m_attr_brushStyle(DomBrush *self) {
+  return new QString(self->m_attr_brushStyle);
+}
+
+//  writes the data member QString DomBrush::m_attr_brushStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomBrush17m_attr_brushStyle(
+    DomBrush *self,
+    const QString *value) {
+  self->m_attr_brushStyle = *value;
+}
+
+//  reads the data member bool DomBrush::m_has_attr_brushStyle
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8DomBrush21m_has_attr_brushStyle(DomBrush *self) {
+  return self->m_has_attr_brushStyle;
+}
+
+//  writes the data member bool DomBrush::m_has_attr_brushStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomBrush21m_has_attr_brushStyle(
+    DomBrush *self,
+    bool value) {
+  self->m_has_attr_brushStyle = value;
+}
+
+//  reads the data member Kind DomBrush::m_kind
+extern "C" Q_DECL_EXPORT
+DomBrush::Kind ritual_get_8DomBrush6m_kind(DomBrush *self) {
+  return self->m_kind;
+}
+
+//  writes the data member Kind DomBrush::m_kind
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomBrush6m_kind(DomBrush *self, DomBrush::Kind value) {
+  self->m_kind = value;
+}
+
+//  reads the data member DomColor * DomBrush::m_color
+extern "C" Q_DECL_EXPORT
+DomColor *ritual_get_8DomBrush7m_color(DomBrush *self) {
+  return self->m_color;
+}
+
+//  writes the data member DomColor * DomBrush::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomBrush7m_color(DomBrush *self, DomColor *value) {
+  self->m_color = value;
+}
+
+//  reads the data member DomProperty * DomBrush::m_texture
+extern "C" Q_DECL_EXPORT
+DomProperty *ritual_get_8DomBrush9m_texture(DomBrush *self) {
+  return self->m_texture;
+}
+
+//  writes the data member DomProperty * DomBrush::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomBrush9m_texture(DomBrush *self, DomProperty *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member DomGradient * DomBrush::m_gradient
+extern "C" Q_DECL_EXPORT
+DomGradient *ritual_get_8DomBrush10m_gradient(DomBrush *self) {
+  return self->m_gradient;
+}
+
+//  writes the data member DomGradient * DomBrush::m_gradient
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomBrush10m_gradient(DomBrush *self, DomGradient *value) {
+  self->m_gradient = value;
+}

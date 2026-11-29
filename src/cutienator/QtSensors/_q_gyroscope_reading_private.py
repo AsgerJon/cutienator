@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,7 +36,9 @@ class QGyroscopeReadingPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QGyroscopeReadingPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGyroscopeReadingPrivate that Python can read are attributes, 3 in all:
+  'x', 'y', 'z'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +83,14 @@ class QGyroscopeReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGyroscopeReadingPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  x = Field()
+  y = Field()
+  z = Field()
 
   #  Virtual Variables
 
@@ -85,9 +98,66 @@ class QGyroscopeReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGyroscopeReadingPrivate::x'.
+    """
+    #  reads the data member qreal QGyroscopeReadingPrivate::x
+    return self.uglySide.call('ritual_get_24QGyroscopeReadingPrivate1x')
+
+  @y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGyroscopeReadingPrivate::y'.
+    """
+    #  reads the data member qreal QGyroscopeReadingPrivate::y
+    return self.uglySide.call('ritual_get_24QGyroscopeReadingPrivate1y')
+
+  @z.GET
+  def _getZ(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGyroscopeReadingPrivate::z'.
+    """
+    #  reads the data member qreal QGyroscopeReadingPrivate::z
+    return self.uglySide.call('ritual_get_24QGyroscopeReadingPrivate1z')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGyroscopeReadingPrivate::x'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x', value, int, float)
+    #  writes the data member qreal QGyroscopeReadingPrivate::x
+    self.uglySide.call('ritual_set_24QGyroscopeReadingPrivate1x', value)
+
+  @y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGyroscopeReadingPrivate::y'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y', value, int, float)
+    #  writes the data member qreal QGyroscopeReadingPrivate::y
+    self.uglySide.call('ritual_set_24QGyroscopeReadingPrivate1y', value)
+
+  @z.SET
+  def _setZ(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGyroscopeReadingPrivate::z'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('z', value, int, float)
+    #  writes the data member qreal QGyroscopeReadingPrivate::z
+    self.uglySide.call('ritual_set_24QGyroscopeReadingPrivate1z', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +166,18 @@ class QGyroscopeReadingPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGyroscopeReadingPrivate:
+    """
+    Gives a new QGyroscopeReadingPrivate made by Qt's copy constructor: a C++
+    QGyroscopeReadingPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGyroscopeReadingPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGyroscopeReadingPrivate:
+    """As '__copy__': C++ copies a QGyroscopeReadingPrivate whole."""
+    return QGyroscopeReadingPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +196,29 @@ class QGyroscopeReadingPrivate(CuteMixin, metaclass=MetaCute):
     #  QGyroscopeReadingPrivate::QGyroscopeReadingPrivate()
     self._noteCreation(QGyroscopeReadingPrivate, lambda: Rituals.call(
         'ritual_ZN24QGyroscopeReadingPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGyroscopeReadingPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGyroscopeReadingPrivate::QGyroscopeReadingPrivate(const
+    QGyroscopeReadingPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgyroscopereadingprivate.html
+
+    Parameters
+    ----------
+
+    other : QGyroscopeReadingPrivate
+      Passed on as a value: Qt reads the C++ QGyroscopeReadingPrivate, which
+      stays Python's own.
+    """
+    #  QGyroscopeReadingPrivate::QGyroscopeReadingPrivate(const
+    #      QGyroscopeReadingPrivate &other)
+    self._noteCreation(QGyroscopeReadingPrivate, lambda: Rituals.call(
+        'ritual_ZN24QGyroscopeReadingPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -35,7 +38,10 @@ class QPathEdge(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QPathEdge that has a ritual and that Python can call
   so far, 4 names in all: 'next', 'setNext', 'directionTo', 'vertex'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPathEdge that Python can read are attributes, 7 in all: 'flag',
+  'windingA', 'windingB', 'first', 'second', 'angle', 'invAngle'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +108,80 @@ class QPathEdge(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPathEdge, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  flag = Field()
+  windingA = Field()
+  windingB = Field()
+  first = Field()
+  second = Field()
+  angle = Field()
+  invAngle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @flag.GET
+  def _getFlag(self) -> int:
+    """
+    Reads Qt's data member 'int QPathEdge::flag'.
+    """
+    #  reads the data member int QPathEdge::flag
+    return self.uglySide.call('ritual_get_9QPathEdge4flag')
+
+  @windingA.GET
+  def _getWindingA(self) -> int:
+    """
+    Reads Qt's data member 'int QPathEdge::windingA'.
+    """
+    #  reads the data member int QPathEdge::windingA
+    return self.uglySide.call('ritual_get_9QPathEdge8windingA')
+
+  @windingB.GET
+  def _getWindingB(self) -> int:
+    """
+    Reads Qt's data member 'int QPathEdge::windingB'.
+    """
+    #  reads the data member int QPathEdge::windingB
+    return self.uglySide.call('ritual_get_9QPathEdge8windingB')
+
+  @first.GET
+  def _getFirst(self) -> int:
+    """
+    Reads Qt's data member 'int QPathEdge::first'.
+    """
+    #  reads the data member int QPathEdge::first
+    return self.uglySide.call('ritual_get_9QPathEdge5first')
+
+  @second.GET
+  def _getSecond(self) -> int:
+    """
+    Reads Qt's data member 'int QPathEdge::second'.
+    """
+    #  reads the data member int QPathEdge::second
+    return self.uglySide.call('ritual_get_9QPathEdge6second')
+
+  @angle.GET
+  def _getAngle(self) -> float:
+    """
+    Reads Qt's data member 'double QPathEdge::angle'.
+    """
+    #  reads the data member double QPathEdge::angle
+    return self.uglySide.call('ritual_get_9QPathEdge5angle')
+
+  @invAngle.GET
+  def _getInvAngle(self) -> float:
+    """
+    Reads Qt's data member 'double QPathEdge::invAngle'.
+    """
+    #  reads the data member double QPathEdge::invAngle
+    return self.uglySide.call('ritual_get_9QPathEdge8invAngle')
 
   @overload(Traversal, Direction)
   def next(self, traversal: Traversal, direction: Direction) -> int:
@@ -179,6 +253,83 @@ class QPathEdge(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @flag.SET
+  def _setFlag(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPathEdge::flag'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flag', value, int)
+    #  writes the data member int QPathEdge::flag
+    self.uglySide.call('ritual_set_9QPathEdge4flag', value)
+
+  @windingA.SET
+  def _setWindingA(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPathEdge::windingA'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('windingA', value, int)
+    #  writes the data member int QPathEdge::windingA
+    self.uglySide.call('ritual_set_9QPathEdge8windingA', value)
+
+  @windingB.SET
+  def _setWindingB(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPathEdge::windingB'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('windingB', value, int)
+    #  writes the data member int QPathEdge::windingB
+    self.uglySide.call('ritual_set_9QPathEdge8windingB', value)
+
+  @first.SET
+  def _setFirst(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPathEdge::first'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('first', value, int)
+    #  writes the data member int QPathEdge::first
+    self.uglySide.call('ritual_set_9QPathEdge5first', value)
+
+  @second.SET
+  def _setSecond(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPathEdge::second'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('second', value, int)
+    #  writes the data member int QPathEdge::second
+    self.uglySide.call('ritual_set_9QPathEdge6second', value)
+
+  @angle.SET
+  def _setAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QPathEdge::angle'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('angle', value, int, float)
+    #  writes the data member double QPathEdge::angle
+    self.uglySide.call('ritual_set_9QPathEdge5angle', value)
+
+  @invAngle.SET
+  def _setInvAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QPathEdge::invAngle'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('invAngle', value, int, float)
+    #  writes the data member double QPathEdge::invAngle
+    self.uglySide.call('ritual_set_9QPathEdge8invAngle', value)
+
   @overload(Traversal, Direction, int)
   def setNext(
       self,
@@ -240,6 +391,17 @@ class QPathEdge(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPathEdge:
+    """
+    Gives a new QPathEdge made by Qt's copy constructor: a C++ QPathEdge of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QPathEdge(self)
+
+  def __deepcopy__(self, memo: dict) -> QPathEdge:
+    """As '__copy__': C++ copies a QPathEdge whole."""
+    return QPathEdge(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,6 +428,26 @@ class QPathEdge(CuteMixin, metaclass=MetaCute):
     #  QPathEdge::QPathEdge(int a, int b)
     self._noteCreation(QPathEdge, lambda: Rituals.call(
         'ritual_ZN9QPathEdgeC1Eii', a, b,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPathEdge) -> None:
+    """
+    Notes what was given, for Qt's 'QPathEdge::QPathEdge(const QPathEdge
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpathedge.html#QPathEdge
+
+    Parameters
+    ----------
+
+    other : QPathEdge
+      Passed on as a value: Qt reads the C++ QPathEdge, which stays Python's
+      own.
+    """
+    #  QPathEdge::QPathEdge(const QPathEdge &other)
+    self._noteCreation(QPathEdge, lambda: Rituals.call(
+        'ritual_ZN9QPathEdgeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

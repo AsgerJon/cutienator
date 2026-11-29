@@ -14,7 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
+from . import QSSGMesh
 
 
 class AssetMeshSubset(CuteMixin, metaclass=MetaCute):
@@ -29,8 +37,11 @@ class AssetMeshSubset(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGMesh::AssetMeshSubset yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGMesh::AssetMeshSubset yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGMesh::AssetMeshSubset that Python can read are attributes, 7 in all:
+  'name', 'count', 'offset', 'boundsPositionEntryIndex', 'lightmapWidth',
+  'lightmapHeight', 'lods'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +86,18 @@ class AssetMeshSubset(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGMesh::AssetMeshSubset, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  name = Field()
+  count = Field()
+  offset = Field()
+  boundsPositionEntryIndex = Field()
+  lightmapWidth = Field()
+  lightmapHeight = Field()
+  lods = Field()
 
   #  Virtual Variables
 
@@ -82,9 +105,179 @@ class AssetMeshSubset(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QSSGMesh::AssetMeshSubset::name'.
+    """
+    #  reads the data member QString QSSGMesh::AssetMeshSubset::name
+    return self.uglySide.call('ritual_get_8QSSGMesh15AssetMeshSubset4name')
+
+  @count.GET
+  def _getCount(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGMesh::AssetMeshSubset::count'.
+    """
+    #  reads the data member quint32 QSSGMesh::AssetMeshSubset::count
+    return self.uglySide.call('ritual_get_8QSSGMesh15AssetMeshSubset5count')
+
+  @offset.GET
+  def _getOffset(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGMesh::AssetMeshSubset::offset'.
+    """
+    #  reads the data member quint32 QSSGMesh::AssetMeshSubset::offset
+    return self.uglySide.call('ritual_get_8QSSGMesh15AssetMeshSubset6offset')
+
+  @boundsPositionEntryIndex.GET
+  def _getBoundsPositionEntryIndex(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QSSGMesh::AssetMeshSubset::boundsPositionEntryIndex'.
+    """
+    #  reads the data member quint32
+    #      QSSGMesh::AssetMeshSubset::boundsPositionEntryIndex
+    return self.uglySide.call(
+        'ritual_get_8QSSGMesh15AssetMeshSubset24boundsPositionEntryIndex',
+    )
+
+  @lightmapWidth.GET
+  def _getLightmapWidth(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QSSGMesh::AssetMeshSubset::lightmapWidth'.
+    """
+    #  reads the data member quint32 QSSGMesh::AssetMeshSubset::lightmapWidth
+    return self.uglySide.call(
+        'ritual_get_8QSSGMesh15AssetMeshSubset13lightmapWidth',
+    )
+
+  @lightmapHeight.GET
+  def _getLightmapHeight(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QSSGMesh::AssetMeshSubset::lightmapHeight'.
+    """
+    #  reads the data member quint32
+    #      QSSGMesh::AssetMeshSubset::lightmapHeight
+    return self.uglySide.call(
+        'ritual_get_8QSSGMesh15AssetMeshSubset14lightmapHeight',
+    )
+
+  @lods.GET
+  def _getLods(self) -> QList[QSSGMesh.Mesh.Lod]:
+    """
+    Reads Qt's data member 'QVector<QSSGMesh::Mesh::Lod>
+    QSSGMesh::AssetMeshSubset::lods' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGMesh::AssetMeshSubset. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<Mesh::Lod>
+    #      QSSGMesh::AssetMeshSubset::lods
+    address = self.uglySide.call(
+        'ritual_get_8QSSGMesh15AssetMeshSubset4lods',
+    )
+    return QList[QSSGMesh.Mesh.Lod]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSSGMesh::AssetMeshSubset::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QSSGMesh::AssetMeshSubset::name
+    self.uglySide.call('ritual_set_8QSSGMesh15AssetMeshSubset4name', value)
+
+  @count.SET
+  def _setCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGMesh::AssetMeshSubset::count'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('count', value, int)
+    #  writes the data member quint32 QSSGMesh::AssetMeshSubset::count
+    self.uglySide.call('ritual_set_8QSSGMesh15AssetMeshSubset5count', value)
+
+  @offset.SET
+  def _setOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGMesh::AssetMeshSubset::offset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('offset', value, int)
+    #  writes the data member quint32 QSSGMesh::AssetMeshSubset::offset
+    self.uglySide.call('ritual_set_8QSSGMesh15AssetMeshSubset6offset', value)
+
+  @boundsPositionEntryIndex.SET
+  def _setBoundsPositionEntryIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QSSGMesh::AssetMeshSubset::boundsPositionEntryIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('boundsPositionEntryIndex', value, int)
+    #  writes the data member quint32
+    #      QSSGMesh::AssetMeshSubset::boundsPositionEntryIndex
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh15AssetMeshSubset24boundsPositionEntryIndex',
+        value,
+    )
+
+  @lightmapWidth.SET
+  def _setLightmapWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QSSGMesh::AssetMeshSubset::lightmapWidth'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lightmapWidth', value, int)
+    #  writes the data member quint32
+    #      QSSGMesh::AssetMeshSubset::lightmapWidth
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh15AssetMeshSubset13lightmapWidth', value,
+    )
+
+  @lightmapHeight.SET
+  def _setLightmapHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QSSGMesh::AssetMeshSubset::lightmapHeight'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lightmapHeight', value, int)
+    #  writes the data member quint32
+    #      QSSGMesh::AssetMeshSubset::lightmapHeight
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh15AssetMeshSubset14lightmapHeight', value,
+    )
+
+  @lods.SET
+  def _setLods(self, value: QList[QSSGMesh.Mesh.Lod]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGMesh::Mesh::Lod>
+    QSSGMesh::AssetMeshSubset::lods'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGMesh.Mesh.Lod](value)
+    if not isinstance(value, QList[QSSGMesh.Mesh.Lod]):
+      raise TypeException('lods', value, QList[QSSGMesh.Mesh.Lod])
+    #  writes the data member QVector<Mesh::Lod>
+    #      QSSGMesh::AssetMeshSubset::lods
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh15AssetMeshSubset4lods', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +287,59 @@ class AssetMeshSubset(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> AssetMeshSubset:
+    """
+    Gives a new QSSGMesh::AssetMeshSubset made by Qt's copy constructor: a
+    C++ QSSGMesh::AssetMeshSubset of its own, which Python owns, holding what
+    this one holds.
+    """
+    return AssetMeshSubset(self)
+
+  def __deepcopy__(self, memo: dict) -> AssetMeshSubset:
+    """As '__copy__': C++ copies a QSSGMesh::AssetMeshSubset whole."""
+    return AssetMeshSubset(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGMesh::AssetMeshSubset::AssetMeshSubset()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmesh-assetmeshsubset.html#AssetMeshSubset
+    """
+    #  QSSGMesh::AssetMeshSubset::AssetMeshSubset()
+    self._noteCreation(AssetMeshSubset, lambda: Rituals.call(
+        'ritual_ZN8QSSGMesh15AssetMeshSubsetC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: AssetMeshSubset) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGMesh::AssetMeshSubset::AssetMeshSubset(const
+    QSSGMesh::AssetMeshSubset &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmesh-assetmeshsubset.html#AssetMeshSubset
+
+    Parameters
+    ----------
+
+    other : AssetMeshSubset
+      Passed on as a value: Qt reads the C++ QSSGMesh::AssetMeshSubset, which
+      stays Python's own.
+    """
+    #  QSSGMesh::AssetMeshSubset::AssetMeshSubset(const
+    #      QSSGMesh::AssetMeshSubset &other)
+    self._noteCreation(AssetMeshSubset, lambda: Rituals.call(
+        'ritual_ZN8QSSGMesh15AssetMeshSubsetC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

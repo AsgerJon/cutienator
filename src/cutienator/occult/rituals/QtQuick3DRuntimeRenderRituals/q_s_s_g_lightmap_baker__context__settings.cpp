@@ -13,3 +13,72 @@ void ritual_ZN17QSSGLightmapBaker7Context8SettingsD1Ev(
     QSSGLightmapBaker::Context::Settings *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGLightmapBaker::Context::Settings::Settings()
+extern "C" Q_DECL_EXPORT
+QSSGLightmapBaker::Context::Settings *ritual_ZN17QSSGLightmapBaker7Context8SettingsC1Ev() {
+  return new QSSGLightmapBaker::Context::Settings();
+}
+
+//  QSSGLightmapBaker::Context::Settings::Settings(const
+//      QSSGLightmapBaker::Context::Settings &other)
+extern "C" Q_DECL_EXPORT
+QSSGLightmapBaker::Context::Settings *ritual_ZN17QSSGLightmapBaker7Context8SettingsC1ERKS1_(
+    const QSSGLightmapBaker::Context::Settings *other) {
+  return new QSSGLightmapBaker::Context::Settings(*other);
+}
+
+//  reads the data member bool
+//      QSSGLightmapBaker::Context::Settings::bakeRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSSGLightmapBaker7Context8Settings13bakeRequested(
+    QSSGLightmapBaker::Context::Settings *self) {
+  return self->bakeRequested;
+}
+
+//  writes the data member bool
+//      QSSGLightmapBaker::Context::Settings::bakeRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGLightmapBaker7Context8Settings13bakeRequested(
+    QSSGLightmapBaker::Context::Settings *self,
+    bool value) {
+  self->bakeRequested = value;
+}
+
+//  reads the data member bool
+//      QSSGLightmapBaker::Context::Settings::denoiseRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSSGLightmapBaker7Context8Settings16denoiseRequested(
+    QSSGLightmapBaker::Context::Settings *self) {
+  return self->denoiseRequested;
+}
+
+//  writes the data member bool
+//      QSSGLightmapBaker::Context::Settings::denoiseRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGLightmapBaker7Context8Settings16denoiseRequested(
+    QSSGLightmapBaker::Context::Settings *self,
+    bool value) {
+  self->denoiseRequested = value;
+}
+
+//  reads the data member bool
+//      QSSGLightmapBaker::Context::Settings::quitWhenFinished
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSSGLightmapBaker7Context8Settings16quitWhenFinished(
+    QSSGLightmapBaker::Context::Settings *self) {
+  return self->quitWhenFinished;
+}
+
+//  writes the data member bool
+//      QSSGLightmapBaker::Context::Settings::quitWhenFinished
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGLightmapBaker7Context8Settings16quitWhenFinished(
+    QSSGLightmapBaker::Context::Settings *self,
+    bool value) {
+  self->quitWhenFinished = value;
+}

@@ -14,6 +14,7 @@
     "ritual_ZN21QSSGRenderDataHelpers27updateGlobalNodeDataIndexedEP14QSSGRenderNodetRSt6vectorI10QMatrix4x4SaIS3_EERS2_IfSaIfEE": [
       "bool", "address", "unsigned short", "address", "address"
     ],
-    "ritual_ZN21QSSGRenderDataHelpersD1Ev": ["nothing", "address"]
+    "ritual_ZN21QSSGRenderDataHelpersD1Ev": ["nothing", "address"],
+    "ritual_ZN21QSSGRenderDataHelpersC1ERKS_": ["address", "address"]
   }
 }

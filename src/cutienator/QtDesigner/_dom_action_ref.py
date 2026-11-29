@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,9 @@ class DomActionRef(CuteMixin, metaclass=MetaCute):
   Every function of Qt's DomActionRef that has a ritual and that Python can
   call so far, 6 names in all: 'read', 'write', 'hasAttributeName',
   'attributeName', 'setAttributeName', 'clearAttributeName'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  DomActionRef that Python can read are attributes, 2 in all: 'm_attr_name',
+  'm_has_attr_name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,12 +88,35 @@ class DomActionRef(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomActionRef, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_attr_name = Field()
+  m_has_attr_name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_name.GET
+  def _getM_attr_name(self) -> str:
+    """
+    Reads Qt's data member 'QString DomActionRef::m_attr_name'.
+    """
+    #  reads the data member QString DomActionRef::m_attr_name
+    return self.uglySide.call('ritual_get_12DomActionRef11m_attr_name')
+
+  @m_has_attr_name.GET
+  def _getM_has_attr_name(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomActionRef::m_has_attr_name'.
+    """
+    #  reads the data member bool DomActionRef::m_has_attr_name
+    return self.uglySide.call('ritual_get_12DomActionRef15m_has_attr_name')
 
   def hasAttributeName(self) -> bool:
     """
@@ -118,6 +145,28 @@ class DomActionRef(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_name.SET
+  def _setM_attr_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomActionRef::m_attr_name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_name', value, str)
+    #  writes the data member QString DomActionRef::m_attr_name
+    self.uglySide.call('ritual_set_12DomActionRef11m_attr_name', value)
+
+  @m_has_attr_name.SET
+  def _setM_has_attr_name(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomActionRef::m_has_attr_name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_name', value, bool)
+    #  writes the data member bool DomActionRef::m_has_attr_name
+    self.uglySide.call('ritual_set_12DomActionRef15m_has_attr_name', value)
 
   @overload(str)
   def setAttributeName(self, a: str) -> None:

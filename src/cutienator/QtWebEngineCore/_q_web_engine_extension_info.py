@@ -260,6 +260,18 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineExtensionInfo:
+    """
+    Gives a new QWebEngineExtensionInfo made by Qt's copy constructor: a C++
+    QWebEngineExtensionInfo of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QWebEngineExtensionInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineExtensionInfo:
+    """As '__copy__': C++ copies a QWebEngineExtensionInfo whole."""
+    return QWebEngineExtensionInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

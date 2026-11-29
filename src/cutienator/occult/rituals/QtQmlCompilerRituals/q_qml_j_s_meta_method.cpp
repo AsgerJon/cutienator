@@ -462,3 +462,286 @@ void ritual_drop_QQmlJSMetaMethod__std_pair_QList_QQmlJSMetaParameter_iterator_Q
     std::pair<QList<QQmlJSMetaParameter>::iterator, QList<QQmlJSMetaParameter>::iterator> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSMetaMethod::QQmlJSMetaMethod(const QQmlJSMetaMethod &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaMethod *ritual_ZN16QQmlJSMetaMethodC1ERKS_(
+    const QQmlJSMetaMethod *other) {
+  return new QQmlJSMetaMethod(*other);
+}
+
+//  reads the data member QString QQmlJSMetaMethod::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QQmlJSMetaMethod6m_name(QQmlJSMetaMethod *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QQmlJSMetaMethod::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod6m_name(
+    QQmlJSMetaMethod *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QQmlJS::SourceLocation
+//      QQmlJSMetaMethod::m_sourceLocation
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_16QQmlJSMetaMethod16m_sourceLocation(
+    QQmlJSMetaMethod *self) {
+  return &self->m_sourceLocation;
+}
+
+//  writes the data member QQmlJS::SourceLocation
+//      QQmlJSMetaMethod::m_sourceLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod16m_sourceLocation(
+    QQmlJSMetaMethod *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_sourceLocation = *value;
+}
+
+//  reads the data member QQmlJSMetaReturnType QQmlJSMetaMethod::m_returnType
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaParameter *ritual_get_16QQmlJSMetaMethod12m_returnType(
+    QQmlJSMetaMethod *self) {
+  return &self->m_returnType;
+}
+
+//  writes the data member QQmlJSMetaReturnType
+//      QQmlJSMetaMethod::m_returnType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod12m_returnType(
+    QQmlJSMetaMethod *self,
+    const QQmlJSMetaParameter *value) {
+  self->m_returnType = *value;
+}
+
+//  reads the data member QList<QQmlJSMetaParameter>
+//      QQmlJSMetaMethod::m_parameters
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSMetaParameter> *ritual_get_16QQmlJSMetaMethod12m_parameters(
+    QQmlJSMetaMethod *self) {
+  return &self->m_parameters;
+}
+
+//  writes the data member QList<QQmlJSMetaParameter>
+//      QQmlJSMetaMethod::m_parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod12m_parameters(
+    QQmlJSMetaMethod *self,
+    const QList<QQmlJSMetaParameter> *value) {
+  self->m_parameters = *value;
+}
+
+//  reads the data member QList<QQmlJSAnnotation>
+//      QQmlJSMetaMethod::m_annotations
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSAnnotation> *ritual_get_16QQmlJSMetaMethod13m_annotations(
+    QQmlJSMetaMethod *self) {
+  return &self->m_annotations;
+}
+
+//  writes the data member QList<QQmlJSAnnotation>
+//      QQmlJSMetaMethod::m_annotations
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod13m_annotations(
+    QQmlJSMetaMethod *self,
+    const QList<QQmlJSAnnotation> *value) {
+  self->m_annotations = *value;
+}
+
+//  reads the data member MethodType QQmlJSMetaMethod::m_methodType
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaMethod::MethodType ritual_get_16QQmlJSMetaMethod12m_methodType(
+    QQmlJSMetaMethod *self) {
+  return self->m_methodType;
+}
+
+//  writes the data member MethodType QQmlJSMetaMethod::m_methodType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod12m_methodType(
+    QQmlJSMetaMethod *self,
+    QQmlJSMetaMethod::MethodType value) {
+  self->m_methodType = value;
+}
+
+//  reads the data member Access QQmlJSMetaMethod::m_methodAccess
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaMethod::Access ritual_get_16QQmlJSMetaMethod14m_methodAccess(
+    QQmlJSMetaMethod *self) {
+  return self->m_methodAccess;
+}
+
+//  writes the data member Access QQmlJSMetaMethod::m_methodAccess
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod14m_methodAccess(
+    QQmlJSMetaMethod *self,
+    QQmlJSMetaMethod::Access value) {
+  self->m_methodAccess = value;
+}
+
+//  reads the data member int QQmlJSMetaMethod::m_revision
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQmlJSMetaMethod10m_revision(QQmlJSMetaMethod *self) {
+  return self->m_revision;
+}
+
+//  writes the data member int QQmlJSMetaMethod::m_revision
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod10m_revision(
+    QQmlJSMetaMethod *self,
+    int value) {
+  self->m_revision = value;
+}
+
+//  reads the data member RelativeFunctionIndex
+//      QQmlJSMetaMethod::m_relativeFunctionIndex
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaMethod::RelativeFunctionIndex ritual_get_16QQmlJSMetaMethod23m_relativeFunctionIndex(
+    QQmlJSMetaMethod *self) {
+  return self->m_relativeFunctionIndex;
+}
+
+//  writes the data member RelativeFunctionIndex
+//      QQmlJSMetaMethod::m_relativeFunctionIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod23m_relativeFunctionIndex(
+    QQmlJSMetaMethod *self,
+    QQmlJSMetaMethod::RelativeFunctionIndex value) {
+  self->m_relativeFunctionIndex = value;
+}
+
+//  reads the data member RelativeFunctionIndex
+//      QQmlJSMetaMethod::m_otherFunctionIndex
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaMethod::RelativeFunctionIndex ritual_get_16QQmlJSMetaMethod20m_otherFunctionIndex(
+    QQmlJSMetaMethod *self) {
+  return self->m_otherFunctionIndex;
+}
+
+//  writes the data member RelativeFunctionIndex
+//      QQmlJSMetaMethod::m_otherFunctionIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod20m_otherFunctionIndex(
+    QQmlJSMetaMethod *self,
+    QQmlJSMetaMethod::RelativeFunctionIndex value) {
+  self->m_otherFunctionIndex = value;
+}
+
+//  reads the data member bool QQmlJSMetaMethod::m_isCloned
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQmlJSMetaMethod10m_isCloned(QQmlJSMetaMethod *self) {
+  return self->m_isCloned;
+}
+
+//  writes the data member bool QQmlJSMetaMethod::m_isCloned
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod10m_isCloned(
+    QQmlJSMetaMethod *self,
+    bool value) {
+  self->m_isCloned = value;
+}
+
+//  reads the data member bool QQmlJSMetaMethod::m_isConstructor
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQmlJSMetaMethod15m_isConstructor(QQmlJSMetaMethod *self) {
+  return self->m_isConstructor;
+}
+
+//  writes the data member bool QQmlJSMetaMethod::m_isConstructor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod15m_isConstructor(
+    QQmlJSMetaMethod *self,
+    bool value) {
+  self->m_isConstructor = value;
+}
+
+//  reads the data member bool QQmlJSMetaMethod::m_isJavaScriptFunction
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQmlJSMetaMethod22m_isJavaScriptFunction(
+    QQmlJSMetaMethod *self) {
+  return self->m_isJavaScriptFunction;
+}
+
+//  writes the data member bool QQmlJSMetaMethod::m_isJavaScriptFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod22m_isJavaScriptFunction(
+    QQmlJSMetaMethod *self,
+    bool value) {
+  self->m_isJavaScriptFunction = value;
+}
+
+//  reads the data member bool
+//      QQmlJSMetaMethod::m_isImplicitQmlPropertyChangeSignal
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQmlJSMetaMethod35m_isImplicitQmlPropertyChangeSignal(
+    QQmlJSMetaMethod *self) {
+  return self->m_isImplicitQmlPropertyChangeSignal;
+}
+
+//  writes the data member bool
+//      QQmlJSMetaMethod::m_isImplicitQmlPropertyChangeSignal
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod35m_isImplicitQmlPropertyChangeSignal(
+    QQmlJSMetaMethod *self,
+    bool value) {
+  self->m_isImplicitQmlPropertyChangeSignal = value;
+}
+
+//  reads the data member bool QQmlJSMetaMethod::m_isConst
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQmlJSMetaMethod9m_isConst(QQmlJSMetaMethod *self) {
+  return self->m_isConst;
+}
+
+//  writes the data member bool QQmlJSMetaMethod::m_isConst
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlJSMetaMethod9m_isConst(
+    QQmlJSMetaMethod *self,
+    bool value) {
+  self->m_isConst = value;
+}
+
+//  QList<QQmlJSMetaMethod::AbsoluteFunctionIndex>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSMetaMethod::AbsoluteFunctionIndex> *ritual_list_make_QQmlJSMetaMethod__AbsoluteFunctionIndex() {
+  return new QList<QQmlJSMetaMethod::AbsoluteFunctionIndex>();
+}
+
+//  void QList<QQmlJSMetaMethod::AbsoluteFunctionIndex>::append(const
+//      QQmlJSMetaMethod::AbsoluteFunctionIndex &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlJSMetaMethod__AbsoluteFunctionIndex(
+    QList<QQmlJSMetaMethod::AbsoluteFunctionIndex> *self,
+    QQmlJSMetaMethod::AbsoluteFunctionIndex element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQmlJSMetaMethod::AbsoluteFunctionIndex>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlJSMetaMethod__AbsoluteFunctionIndex(
+    const QList<QQmlJSMetaMethod::AbsoluteFunctionIndex> *self) {
+  return self->size();
+}
+
+//  const QQmlJSMetaMethod::AbsoluteFunctionIndex
+//      &QList<QQmlJSMetaMethod::AbsoluteFunctionIndex>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaMethod::AbsoluteFunctionIndex ritual_list_at_QQmlJSMetaMethod__AbsoluteFunctionIndex(
+    const QList<QQmlJSMetaMethod::AbsoluteFunctionIndex> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQmlJSMetaMethod::AbsoluteFunctionIndex>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlJSMetaMethod__AbsoluteFunctionIndex(
+    QList<QQmlJSMetaMethod::AbsoluteFunctionIndex> *self) {
+  delete self;
+}

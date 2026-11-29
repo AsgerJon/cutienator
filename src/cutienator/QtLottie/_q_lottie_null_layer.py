@@ -139,6 +139,18 @@ class QLottieNullLayer(QLottieLayer):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLottieNullLayer:
+    """
+    Gives a new QLottieNullLayer made by Qt's copy constructor: a C++
+    QLottieNullLayer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLottieNullLayer(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieNullLayer:
+    """As '__copy__': C++ copies a QLottieNullLayer whole."""
+    return QLottieNullLayer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

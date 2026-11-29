@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -39,7 +41,9 @@ class QMemoryBarrierPrivate(Qt3DRender.QFrameGraphNodePrivate):
 
   Every function of Qt's Qt3DRender::QMemoryBarrierPrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QMemoryBarrierPrivate that Python can read are attributes, 1 in
+  all: 'm_waitOperations'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +87,12 @@ class QMemoryBarrierPrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QMemoryBarrierPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_waitOperations = Field()
 
   #  Virtual Variables
 
@@ -90,9 +100,41 @@ class QMemoryBarrierPrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_waitOperations.GET
+  def _getM_waitOperations(self) -> Qt3DRender.QMemoryBarrier.Operations:
+    """
+    Reads Qt's data member 'Qt3DRender::QMemoryBarrier::Operations
+    Qt3DRender::QMemoryBarrierPrivate::m_waitOperations'.
+    """
+    #  reads the data member QMemoryBarrier::Operations
+    #      Qt3DRender::QMemoryBarrierPrivate::m_waitOperations
+    return Qt3DRender.QMemoryBarrier.Operations(self.uglySide.call(
+        'ritual_get_10Qt3DRender21QMemoryBarrierPrivate16m_waitOperations',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_waitOperations.SET
+  def _setM_waitOperations(
+      self,
+      value: Qt3DRender.QMemoryBarrier.Operations,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QMemoryBarrier::Operations
+    Qt3DRender::QMemoryBarrierPrivate::m_waitOperations'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QMemoryBarrier.Operations):
+      raise TypeException(
+          'm_waitOperations', value, Qt3DRender.QMemoryBarrier.Operations)
+    #  writes the data member QMemoryBarrier::Operations
+    #      Qt3DRender::QMemoryBarrierPrivate::m_waitOperations
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender21QMemoryBarrierPrivate16m_waitOperations',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -130,6 +130,63 @@
     ],
     "ritual_own_ZN26QDeclarativeGeoMapItemBase20afterChildrenChangedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_26QDeclarativeGeoMapItemBase10m_itemType": ["int", "address"],
+    "ritual_set_26QDeclarativeGeoMapItemBase10m_itemType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QDeclarativeGeoMapItemBase9quickMap_": [
+      "address", "address"
+    ],
+    "ritual_set_26QDeclarativeGeoMapItemBase9quickMap_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QDeclarativeGeoMapItemBase12lastMapSize_": [
+      "address", "address"
+    ],
+    "ritual_set_26QDeclarativeGeoMapItemBase12lastMapSize_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QDeclarativeGeoMapItemBase15lastCameraData_": [
+      "address", "address"
+    ],
+    "ritual_set_26QDeclarativeGeoMapItemBase15lastCameraData_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QDeclarativeGeoMapItemBase12parentGroup_": [
+      "address", "address"
+    ],
+    "ritual_set_26QDeclarativeGeoMapItemBase12parentGroup_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QDeclarativeGeoMapItemBase12m_autoFadeIn": [
+      "bool", "address"
+    ],
+    "ritual_set_26QDeclarativeGeoMapItemBase12m_autoFadeIn": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QDeclarativeGeoMapItemBase18m_referenceSurface": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_26QDeclarativeGeoMapItemBase18m_referenceSurface": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_26QDeclarativeGeoMapItemBase14m_lodThreshold": [
+      "int", "address"
+    ],
+    "ritual_set_26QDeclarativeGeoMapItemBase14m_lodThreshold": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QDeclarativeGeoMapItemBase_ptr": ["address"],
+    "ritual_list_add_QDeclarativeGeoMapItemBase_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QDeclarativeGeoMapItemBase_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QDeclarativeGeoMapItemBase_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QDeclarativeGeoMapItemBase_ptr": ["nothing", "address"]
   }
 }

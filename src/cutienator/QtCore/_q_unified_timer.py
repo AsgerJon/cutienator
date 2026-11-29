@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import QObject
+from . import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -59,7 +61,13 @@ class QUnifiedTimer(QObject):
   'runningAnimationCount', 'startAnimationDriver', 'stopAnimationDriver',
   'elapsed', 'timerEvent', 'startTimers', 'stopTimer', 'localRestart',
   'closestPausedAnimationTimerTimeToFinish'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QUnifiedTimer that Python can
+  read are attributes, 17 in all: 'driver', 'time', 'lastTick',
+  'timingInterval', 'currentAnimationIdx', 'insideTick', 'insideRestart',
+  'consistentTiming', 'startTimersPending', 'stopTimerPending',
+  'allowNegativeDelta', 'speedModifier', 'animationTimers',
+  'animationTimersToStart', 'pausedAnimationTimers', 'driverStartTime',
+  'temporalDrift'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +80,9 @@ class QUnifiedTimer(QObject):
     removes a C++ QUnifiedTimer.
   - Qt's 'void QUnifiedTimer::registerProfilerCallback(void (*)(qint64) cb)':
     takes a type Python has no way to hand over yet.
+  - Qt's 'reads the data member void (*)(qint64)
+    QUnifiedTimer::profilerCallback': gives a type Python has no way to take
+    yet.
 
   What has no ritual
   ------------------
@@ -316,12 +327,206 @@ class QUnifiedTimer(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QUnifiedTimer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  driver = Field()
+  time = Field()
+  lastTick = Field()
+  timingInterval = Field()
+  currentAnimationIdx = Field()
+  insideTick = Field()
+  insideRestart = Field()
+  consistentTiming = Field()
+  startTimersPending = Field()
+  stopTimerPending = Field()
+  allowNegativeDelta = Field()
+  speedModifier = Field()
+  animationTimers = Field()
+  animationTimersToStart = Field()
+  pausedAnimationTimers = Field()
+  driverStartTime = Field()
+  temporalDrift = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @driver.GET
+  def _getDriver(self) -> Optional[QAnimationDriver]:
+    """
+    Reads Qt's data member 'QAnimationDriver * QUnifiedTimer::driver'.
+    """
+    #  reads the data member QAnimationDriver * QUnifiedTimer::driver
+    address = self.uglySide.call('ritual_get_13QUnifiedTimer6driver')
+    from . import QAnimationDriver
+    return QAnimationDriver._cuteAt(address)
+
+  @time.GET
+  def _getTime(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QUnifiedTimer::time' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QUnifiedTimer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QElapsedTimer QUnifiedTimer::time
+    address = self.uglySide.call('ritual_get_13QUnifiedTimer4time')
+    from . import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @lastTick.GET
+  def _getLastTick(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QUnifiedTimer::lastTick'.
+    """
+    #  reads the data member qint64 QUnifiedTimer::lastTick
+    return self.uglySide.call('ritual_get_13QUnifiedTimer8lastTick')
+
+  @timingInterval.GET
+  def _getTimingInterval(self) -> int:
+    """
+    Reads Qt's data member 'int QUnifiedTimer::timingInterval'.
+    """
+    #  reads the data member int QUnifiedTimer::timingInterval
+    return self.uglySide.call('ritual_get_13QUnifiedTimer14timingInterval')
+
+  @currentAnimationIdx.GET
+  def _getCurrentAnimationIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QUnifiedTimer::currentAnimationIdx'.
+    """
+    #  reads the data member int QUnifiedTimer::currentAnimationIdx
+    return self.uglySide.call(
+        'ritual_get_13QUnifiedTimer19currentAnimationIdx',
+    )
+
+  @insideTick.GET
+  def _getInsideTick(self) -> bool:
+    """
+    Reads Qt's data member 'bool QUnifiedTimer::insideTick'.
+    """
+    #  reads the data member bool QUnifiedTimer::insideTick
+    return self.uglySide.call('ritual_get_13QUnifiedTimer10insideTick')
+
+  @insideRestart.GET
+  def _getInsideRestart(self) -> bool:
+    """
+    Reads Qt's data member 'bool QUnifiedTimer::insideRestart'.
+    """
+    #  reads the data member bool QUnifiedTimer::insideRestart
+    return self.uglySide.call('ritual_get_13QUnifiedTimer13insideRestart')
+
+  @consistentTiming.GET
+  def _getConsistentTiming(self) -> bool:
+    """
+    Reads Qt's data member 'bool QUnifiedTimer::consistentTiming'.
+    """
+    #  reads the data member bool QUnifiedTimer::consistentTiming
+    return self.uglySide.call('ritual_get_13QUnifiedTimer16consistentTiming')
+
+  @startTimersPending.GET
+  def _getStartTimersPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QUnifiedTimer::startTimersPending'.
+    """
+    #  reads the data member bool QUnifiedTimer::startTimersPending
+    return self.uglySide.call(
+        'ritual_get_13QUnifiedTimer18startTimersPending',
+    )
+
+  @stopTimerPending.GET
+  def _getStopTimerPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QUnifiedTimer::stopTimerPending'.
+    """
+    #  reads the data member bool QUnifiedTimer::stopTimerPending
+    return self.uglySide.call('ritual_get_13QUnifiedTimer16stopTimerPending')
+
+  @allowNegativeDelta.GET
+  def _getAllowNegativeDelta(self) -> bool:
+    """
+    Reads Qt's data member 'bool QUnifiedTimer::allowNegativeDelta'.
+    """
+    #  reads the data member bool QUnifiedTimer::allowNegativeDelta
+    return self.uglySide.call(
+        'ritual_get_13QUnifiedTimer18allowNegativeDelta',
+    )
+
+  @speedModifier.GET
+  def _getSpeedModifier(self) -> float:
+    """
+    Reads Qt's data member 'qreal QUnifiedTimer::speedModifier'.
+    """
+    #  reads the data member qreal QUnifiedTimer::speedModifier
+    return self.uglySide.call('ritual_get_13QUnifiedTimer13speedModifier')
+
+  @animationTimers.GET
+  def _getAnimationTimers(self) -> QList[QAbstractAnimationTimer]:
+    """
+    Reads Qt's data member 'QList<QAbstractAnimationTimer *>
+    QUnifiedTimer::animationTimers' in place: what it gives stands for the
+    member itself, and a change made through it changes this QUnifiedTimer.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractAnimationTimer *>
+    #      QUnifiedTimer::animationTimers
+    address = self.uglySide.call(
+        'ritual_get_13QUnifiedTimer15animationTimers',
+    )
+    from . import QAbstractAnimationTimer
+    return QList[QAbstractAnimationTimer]._cuteInside(address, self)
+
+  @animationTimersToStart.GET
+  def _getAnimationTimersToStart(self) -> QList[QAbstractAnimationTimer]:
+    """
+    Reads Qt's data member 'QList<QAbstractAnimationTimer *>
+    QUnifiedTimer::animationTimersToStart' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QUnifiedTimer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractAnimationTimer *>
+    #      QUnifiedTimer::animationTimersToStart
+    address = self.uglySide.call(
+        'ritual_get_13QUnifiedTimer22animationTimersToStart',
+    )
+    from . import QAbstractAnimationTimer
+    return QList[QAbstractAnimationTimer]._cuteInside(address, self)
+
+  @pausedAnimationTimers.GET
+  def _getPausedAnimationTimers(self) -> QList[QAbstractAnimationTimer]:
+    """
+    Reads Qt's data member 'QList<QAbstractAnimationTimer *>
+    QUnifiedTimer::pausedAnimationTimers' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QUnifiedTimer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractAnimationTimer *>
+    #      QUnifiedTimer::pausedAnimationTimers
+    address = self.uglySide.call(
+        'ritual_get_13QUnifiedTimer21pausedAnimationTimers',
+    )
+    from . import QAbstractAnimationTimer
+    return QList[QAbstractAnimationTimer]._cuteInside(address, self)
+
+  @driverStartTime.GET
+  def _getDriverStartTime(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QUnifiedTimer::driverStartTime'.
+    """
+    #  reads the data member qint64 QUnifiedTimer::driverStartTime
+    return self.uglySide.call('ritual_get_13QUnifiedTimer15driverStartTime')
+
+  @temporalDrift.GET
+  def _getTemporalDrift(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QUnifiedTimer::temporalDrift'.
+    """
+    #  reads the data member qint64 QUnifiedTimer::temporalDrift
+    return self.uglySide.call('ritual_get_13QUnifiedTimer13temporalDrift')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -377,6 +582,240 @@ class QUnifiedTimer(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @driver.SET
+  def _setDriver(self, value: QAnimationDriver) -> None:
+    """
+    Writes Qt's data member 'QAnimationDriver * QUnifiedTimer::driver'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAnimationDriver
+    if not isinstance(value, (QAnimationDriver, NoneType)):
+      raise TypeException('driver', value, QAnimationDriver, NoneType)
+    #  writes the data member QAnimationDriver * QUnifiedTimer::driver
+    self.uglySide.call(
+        'ritual_set_13QUnifiedTimer6driver', self._addressOf(value),
+    )
+
+  @time.SET
+  def _setTime(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer QUnifiedTimer::time'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('time', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QUnifiedTimer::time
+    self.uglySide.call(
+        'ritual_set_13QUnifiedTimer4time', self._valueOf(value),
+    )
+
+  @lastTick.SET
+  def _setLastTick(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QUnifiedTimer::lastTick'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastTick', value, int)
+    #  writes the data member qint64 QUnifiedTimer::lastTick
+    self.uglySide.call('ritual_set_13QUnifiedTimer8lastTick', value)
+
+  @timingInterval.SET
+  def _setTimingInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QUnifiedTimer::timingInterval'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('timingInterval', value, int)
+    #  writes the data member int QUnifiedTimer::timingInterval
+    self.uglySide.call('ritual_set_13QUnifiedTimer14timingInterval', value)
+
+  @currentAnimationIdx.SET
+  def _setCurrentAnimationIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QUnifiedTimer::currentAnimationIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentAnimationIdx', value, int)
+    #  writes the data member int QUnifiedTimer::currentAnimationIdx
+    self.uglySide.call(
+        'ritual_set_13QUnifiedTimer19currentAnimationIdx', value,
+    )
+
+  @insideTick.SET
+  def _setInsideTick(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QUnifiedTimer::insideTick'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('insideTick', value, bool)
+    #  writes the data member bool QUnifiedTimer::insideTick
+    self.uglySide.call('ritual_set_13QUnifiedTimer10insideTick', value)
+
+  @insideRestart.SET
+  def _setInsideRestart(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QUnifiedTimer::insideRestart'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('insideRestart', value, bool)
+    #  writes the data member bool QUnifiedTimer::insideRestart
+    self.uglySide.call('ritual_set_13QUnifiedTimer13insideRestart', value)
+
+  @consistentTiming.SET
+  def _setConsistentTiming(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QUnifiedTimer::consistentTiming'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('consistentTiming', value, bool)
+    #  writes the data member bool QUnifiedTimer::consistentTiming
+    self.uglySide.call('ritual_set_13QUnifiedTimer16consistentTiming', value)
+
+  @startTimersPending.SET
+  def _setStartTimersPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QUnifiedTimer::startTimersPending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('startTimersPending', value, bool)
+    #  writes the data member bool QUnifiedTimer::startTimersPending
+    self.uglySide.call(
+        'ritual_set_13QUnifiedTimer18startTimersPending', value,
+    )
+
+  @stopTimerPending.SET
+  def _setStopTimerPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QUnifiedTimer::stopTimerPending'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('stopTimerPending', value, bool)
+    #  writes the data member bool QUnifiedTimer::stopTimerPending
+    self.uglySide.call('ritual_set_13QUnifiedTimer16stopTimerPending', value)
+
+  @allowNegativeDelta.SET
+  def _setAllowNegativeDelta(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QUnifiedTimer::allowNegativeDelta'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('allowNegativeDelta', value, bool)
+    #  writes the data member bool QUnifiedTimer::allowNegativeDelta
+    self.uglySide.call(
+        'ritual_set_13QUnifiedTimer18allowNegativeDelta', value,
+    )
+
+  @speedModifier.SET
+  def _setSpeedModifier(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QUnifiedTimer::speedModifier'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('speedModifier', value, int, float)
+    #  writes the data member qreal QUnifiedTimer::speedModifier
+    self.uglySide.call('ritual_set_13QUnifiedTimer13speedModifier', value)
+
+  @animationTimers.SET
+  def _setAnimationTimers(
+      self,
+      value: QList[QAbstractAnimationTimer],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractAnimationTimer *>
+    QUnifiedTimer::animationTimers'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractAnimationTimer
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractAnimationTimer](value)
+    if not isinstance(value, QList[QAbstractAnimationTimer]):
+      raise TypeException(
+          'animationTimers', value, QList[QAbstractAnimationTimer])
+    #  writes the data member QList<QAbstractAnimationTimer *>
+    #      QUnifiedTimer::animationTimers
+    self.uglySide.call(
+        'ritual_set_13QUnifiedTimer15animationTimers', self._valueOf(value),
+    )
+
+  @animationTimersToStart.SET
+  def _setAnimationTimersToStart(
+      self,
+      value: QList[QAbstractAnimationTimer],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractAnimationTimer *>
+    QUnifiedTimer::animationTimersToStart'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QAbstractAnimationTimer
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractAnimationTimer](value)
+    if not isinstance(value, QList[QAbstractAnimationTimer]):
+      raise TypeException(
+          'animationTimersToStart', value, QList[QAbstractAnimationTimer])
+    #  writes the data member QList<QAbstractAnimationTimer *>
+    #      QUnifiedTimer::animationTimersToStart
+    self.uglySide.call(
+        'ritual_set_13QUnifiedTimer22animationTimersToStart',
+        self._valueOf(value),
+    )
+
+  @pausedAnimationTimers.SET
+  def _setPausedAnimationTimers(
+      self,
+      value: QList[QAbstractAnimationTimer],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractAnimationTimer *>
+    QUnifiedTimer::pausedAnimationTimers'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QAbstractAnimationTimer
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractAnimationTimer](value)
+    if not isinstance(value, QList[QAbstractAnimationTimer]):
+      raise TypeException(
+          'pausedAnimationTimers', value, QList[QAbstractAnimationTimer])
+    #  writes the data member QList<QAbstractAnimationTimer *>
+    #      QUnifiedTimer::pausedAnimationTimers
+    self.uglySide.call(
+        'ritual_set_13QUnifiedTimer21pausedAnimationTimers',
+        self._valueOf(value),
+    )
+
+  @driverStartTime.SET
+  def _setDriverStartTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QUnifiedTimer::driverStartTime'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('driverStartTime', value, int)
+    #  writes the data member qint64 QUnifiedTimer::driverStartTime
+    self.uglySide.call('ritual_set_13QUnifiedTimer15driverStartTime', value)
+
+  @temporalDrift.SET
+  def _setTemporalDrift(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QUnifiedTimer::temporalDrift'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('temporalDrift', value, int)
+    #  writes the data member qint64 QUnifiedTimer::temporalDrift
+    self.uglySide.call('ritual_set_13QUnifiedTimer13temporalDrift', value)
 
   @overload(int)
   def setTimingInterval(self, interval: int) -> None:

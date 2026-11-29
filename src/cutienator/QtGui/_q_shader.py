@@ -11,14 +11,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray, QDebug
   from . import QShaderCode, QShaderDescription, QShaderKey
@@ -31,6 +33,10 @@ else:
   QShaderCode = WAIT['QShaderCode']
   QShaderDescription = WAIT['QShaderDescription']
   QShaderKey = WAIT['QShaderKey']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QShader(CuteMixin, metaclass=MetaCute):
@@ -46,12 +52,16 @@ class QShader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QShader that has a ritual and that Python can call
-  so far, 20 names in all: 'swap', 'detach', 'isValid', 'stage', 'setStage',
+  so far, 22 names in all: 'swap', 'detach', 'isValid', 'stage', 'setStage',
   'description', 'setDescription', 'availableShaders', 'shader', 'setShader',
   'removeShader', 'serialized', 'fromSerialized', 'removeResourceBindingMap',
+  'separateToCombinedImageSamplerMappingList',
+  'setSeparateToCombinedImageSamplerMappingList',
   'removeSeparateToCombinedImageSamplerMappingList', 'nativeShaderInfo',
   'setNativeShaderInfo', 'removeNativeShaderInfo', '__eq__', '__rlshift__'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QShader that Python can read are attributes, 1 in all: 'd'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,13 +79,6 @@ class QShader(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QShader::setResourceBindingMap(const QShaderKey &key, const
     NativeResourceBindingMap &map)': names
     'QShader::NativeResourceBindingMap', which has no cute class yet.
-  - Qt's 'SeparateToCombinedImageSamplerMappingList
-    QShader::separateToCombinedImageSamplerMappingList(const QShaderKey &key)
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QShader::setSeparateToCombinedImageSamplerMappingList(const
-    QShaderKey &key, const SeparateToCombinedImageSamplerMappingList &list)':
-    names 'QShader::SeparateToCombinedImageSamplerMappingList', which has no
-    cute class yet.
 
   What to expect
   --------------
@@ -89,10 +92,8 @@ class QShader(CuteMixin, metaclass=MetaCute):
   - A function giving a QShader back gives a copy the ritual made for Python,
     in a new cute QShader.
   - Each name of Qt's QShader that has no cute function yet,
-    'nativeResourceBindingMap', 'separateToCombinedImageSamplerMappingList',
-    'setResourceBindingMap', 'setSeparateToCombinedImageSamplerMappingList',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'nativeResourceBindingMap', 'setResourceBindingMap', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QShader, each a class in here as in C++, and
@@ -141,6 +142,18 @@ class QShader(CuteMixin, metaclass=MetaCute):
     NonIndexedVertexAsComputeShader = Kee[int](4)
     HdrCapableFragmentShader = Kee[int](5)
 
+  #  Qt's 'QList<QShader::Variant>': the list of QShader::Variant, which
+  #  'QList[Variant]' gives. It is made here, so that there is one as soon as
+  #  there can be a QShader::Variant.
+  QList.createKind(
+      Variant, 'enum',
+      make='ritual_list_make_QShader__Variant',
+      add='ritual_list_add_QShader__Variant',
+      size='ritual_list_size_QShader__Variant',
+      at='ritual_list_at_QShader__Variant',
+      drop='ritual_list_drop_QShader__Variant',
+  )
+
   #  The classes Qt writes inside QShader, each a class in here as in C++.
 
   class NativeShaderInfo(CuteMixin, metaclass=MetaCute):
@@ -156,8 +169,10 @@ class QShader(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QShader::NativeShaderInfo yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QShader::NativeShaderInfo yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QShader::NativeShaderInfo that Python can read are attributes, 1 in all:
+    'flags'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -202,6 +217,13 @@ class QShader(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QShader::NativeShaderInfo, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    flags = Field()
 
     #  Virtual Variables
 
@@ -209,9 +231,32 @@ class QShader(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @flags.GET
+    def _getFlags(self) -> int:
+      """
+      Reads Qt's data member 'int QShader::NativeShaderInfo::flags'.
+      """
+      #  reads the data member int QShader::NativeShaderInfo::flags
+      return self.uglySide.call(
+          'ritual_get_7QShader16NativeShaderInfo5flags',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @flags.SET
+    def _setFlags(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QShader::NativeShaderInfo::flags'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('flags', value, int)
+      #  writes the data member int QShader::NativeShaderInfo::flags
+      self.uglySide.call(
+          'ritual_set_7QShader16NativeShaderInfo5flags', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,9 +266,60 @@ class QShader(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> NativeShaderInfo:
+      """
+      Gives a new QShader::NativeShaderInfo made by Qt's copy constructor: a
+      C++ QShader::NativeShaderInfo of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QShader.NativeShaderInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> NativeShaderInfo:
+      """As '__copy__': C++ copies a QShader::NativeShaderInfo whole."""
+      return QShader.NativeShaderInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShader::NativeShaderInfo::NativeShaderInfo()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshader-nativeshaderinfo.html#NativeShaderInfo
+      """
+      #  QShader::NativeShaderInfo::NativeShaderInfo()
+      self._noteCreation(QShader.NativeShaderInfo, lambda: Rituals.call(
+          'ritual_ZN7QShader16NativeShaderInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QShader.NativeShaderInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShader::NativeShaderInfo::NativeShaderInfo(const
+      QShader::NativeShaderInfo &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshader-nativeshaderinfo.html#NativeShaderInfo
+
+      Parameters
+      ----------
+
+      other : QShader.NativeShaderInfo
+        Passed on as a value: Qt reads the C++ QShader::NativeShaderInfo,
+        which stays Python's own.
+      """
+      #  QShader::NativeShaderInfo::NativeShaderInfo(const
+      #      QShader::NativeShaderInfo &other)
+      self._noteCreation(QShader.NativeShaderInfo, lambda: Rituals.call(
+          'ritual_ZN7QShader16NativeShaderInfoC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,8 +356,10 @@ class QShader(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QShader::SeparateToCombinedImageSamplerMapping yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QShader::SeparateToCombinedImageSamplerMapping that Python can
+    read are attributes, 3 in all: 'combinedSamplerName', 'textureBinding',
+    'samplerBinding'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -311,6 +409,15 @@ class QShader(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QShader::SeparateToCombinedImageSamplerMapping, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    combinedSamplerName = Field()
+    textureBinding = Field()
+    samplerBinding = Field()
 
     #  Virtual Variables
 
@@ -318,9 +425,107 @@ class QShader(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @combinedSamplerName.GET
+    def _getCombinedSamplerName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QShader::SeparateToCombinedImageSamplerMapping::combinedSamplerName' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QShader::SeparateToCombinedImageSamplerMapping.
+      It keeps this object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QShader::SeparateToCombinedImageSamplerMapping::
+      #      combinedSamplerName
+      address = self.uglySide.call(
+          'ritual_get_7QShader37SeparateToCombinedImageSamplerMapping19comb'
+          'inedSamplerName',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @textureBinding.GET
+    def _getTextureBinding(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QShader::SeparateToCombinedImageSamplerMapping::textureBinding'.
+      """
+      #  reads the data member int
+      #      QShader::SeparateToCombinedImageSamplerMapping::textureBinding
+      return self.uglySide.call(
+          'ritual_get_7QShader37SeparateToCombinedImageSamplerMapping14text'
+          'ureBinding',
+      )
+
+    @samplerBinding.GET
+    def _getSamplerBinding(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QShader::SeparateToCombinedImageSamplerMapping::samplerBinding'.
+      """
+      #  reads the data member int
+      #      QShader::SeparateToCombinedImageSamplerMapping::samplerBinding
+      return self.uglySide.call(
+          'ritual_get_7QShader37SeparateToCombinedImageSamplerMapping14samp'
+          'lerBinding',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @combinedSamplerName.SET
+    def _setCombinedSamplerName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QShader::SeparateToCombinedImageSamplerMapping::combinedSamplerName'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('combinedSamplerName', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QShader::SeparateToCombinedImageSamplerMapping::
+      #      combinedSamplerName
+      self.uglySide.call(
+          'ritual_set_7QShader37SeparateToCombinedImageSamplerMapping19comb'
+          'inedSamplerName',
+          self._valueOf(value),
+      )
+
+    @textureBinding.SET
+    def _setTextureBinding(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShader::SeparateToCombinedImageSamplerMapping::textureBinding'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('textureBinding', value, int)
+      #  writes the data member int
+      #      QShader::SeparateToCombinedImageSamplerMapping::textureBinding
+      self.uglySide.call(
+          'ritual_set_7QShader37SeparateToCombinedImageSamplerMapping14text'
+          'ureBinding',
+          value,
+      )
+
+    @samplerBinding.SET
+    def _setSamplerBinding(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShader::SeparateToCombinedImageSamplerMapping::samplerBinding'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('samplerBinding', value, int)
+      #  writes the data member int
+      #      QShader::SeparateToCombinedImageSamplerMapping::samplerBinding
+      self.uglySide.call(
+          'ritual_set_7QShader37SeparateToCombinedImageSamplerMapping14samp'
+          'lerBinding',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,9 +535,72 @@ class QShader(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SeparateToCombinedImageSamplerMapping:
+      """
+      Gives a new QShader::SeparateToCombinedImageSamplerMapping made by Qt's
+      copy constructor: a C++ QShader::SeparateToCombinedImageSamplerMapping
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QShader.SeparateToCombinedImageSamplerMapping(self)
+
+    def __deepcopy__(self, memo: dict) -> SeparateToCombinedImageSamplerMapping:
+      """As '__copy__': C++ copies a QShader::SeparateToCombinedImageSamplerMapping whole."""
+      return QShader.SeparateToCombinedImageSamplerMapping(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShader::SeparateToCombinedImageSamplerMapping::
+      SeparateToCombinedImageSamplerMapping()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshader-separatetocombinedimagesamplermapping.html
+      """
+      #  QShader::SeparateToCombinedImageSamplerMapping::
+      #      SeparateToCombinedImageSamplerMapping()
+      self._noteCreation(
+          QShader.SeparateToCombinedImageSamplerMapping, lambda: Rituals.call(
+              'ritual_ZN7QShader37SeparateToCombinedImageSamplerMappingC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QShader.SeparateToCombinedImageSamplerMapping,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShader::SeparateToCombinedImageSamplerMapping::
+      SeparateToCombinedImageSamplerMapping(const
+      QShader::SeparateToCombinedImageSamplerMapping &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshader-separatetocombinedimagesamplermapping.html
+
+      Parameters
+      ----------
+
+      other : QShader.SeparateToCombinedImageSamplerMapping
+        Passed on as a value: Qt reads the C++
+        QShader::SeparateToCombinedImageSamplerMapping, which stays Python's
+        own.
+      """
+      #  QShader::SeparateToCombinedImageSamplerMapping::
+      #      SeparateToCombinedImageSamplerMapping(const
+      #      QShader::SeparateToCombinedImageSamplerMapping &other)
+      self._noteCreation(
+          QShader.SeparateToCombinedImageSamplerMapping, lambda: Rituals.call(
+              'ritual_ZN7QShader37SeparateToCombinedImageSamplerMappingC1ER'
+              'KS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -403,12 +671,28 @@ class QShader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QShader, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QShaderPrivate]:
+    """
+    Reads Qt's data member 'QShaderPrivate * QShader::d'.
+    """
+    #  reads the data member QShaderPrivate * QShader::d
+    address = self.uglySide.call('ritual_get_7QShader1d')
+    from . import QShaderPrivate
+    return QShaderPrivate._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -531,6 +815,42 @@ class QShader(CuteMixin, metaclass=MetaCute):
     return QByteArray._cuteOwning(address)
 
   @overload(QShaderKey)
+  def separateToCombinedImageSamplerMappingList(
+      self,
+      key: QShaderKey,
+  ) -> QList[SeparateToCombinedImageSamplerMapping]:
+    """
+    Calls Qt's 'SeparateToCombinedImageSamplerMappingList
+    QShader::separateToCombinedImageSamplerMappingList(const QShaderKey &key)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshader.html
+
+    Parameters
+    ----------
+
+    key : QShaderKey
+      Passed on as a value: Qt reads the C++ QShaderKey, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QList[SeparateToCombinedImageSamplerMapping]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  SeparateToCombinedImageSamplerMappingList
+    #      QShader::separateToCombinedImageSamplerMappingList(const
+    #      QShaderKey &key) const
+    address = self.uglySide.call(
+        'ritual_ZNK7QShader41separateToCombinedImageSamplerMappingListERK10'
+        'QShaderKey',
+        self._valueOf(key),
+    )
+    return QList[QShader.SeparateToCombinedImageSamplerMapping]._cuteOwning(address)
+
+  @overload(QShaderKey)
   def nativeShaderInfo(self, key: QShaderKey) -> NativeShaderInfo:
     """
     Calls Qt's 'NativeShaderInfo QShader::nativeShaderInfo(const QShaderKey
@@ -563,6 +883,18 @@ class QShader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QShaderPrivate) -> None:
+    """
+    Writes Qt's data member 'QShaderPrivate * QShader::d'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QShaderPrivate
+    if not isinstance(value, (QShaderPrivate, NoneType)):
+      raise TypeException('d', value, QShaderPrivate, NoneType)
+    #  writes the data member QShaderPrivate * QShader::d
+    self.uglySide.call('ritual_set_7QShader1d', self._addressOf(value))
 
   @overload(Stage)
   def setStage(self, stage: Stage) -> None:
@@ -627,6 +959,41 @@ class QShader(CuteMixin, metaclass=MetaCute):
         self._valueOf(key), self._valueOf(shader),
     )
 
+  @overload(QShaderKey, QList[SeparateToCombinedImageSamplerMapping])
+  def setSeparateToCombinedImageSamplerMappingList(
+      self,
+      key: QShaderKey,
+      list: QList[SeparateToCombinedImageSamplerMapping],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QShader::setSeparateToCombinedImageSamplerMappingList(const QShaderKey
+    &key, const SeparateToCombinedImageSamplerMappingList &list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshader.html
+
+    Parameters
+    ----------
+
+    key : QShaderKey
+      Passed on as a value: Qt reads the C++ QShaderKey, which stays Python's
+      own.
+
+    list : QList[SeparateToCombinedImageSamplerMapping]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QShader::setSeparateToCombinedImageSamplerMappingList(const
+    #      QShaderKey &key, const SeparateToCombinedImageSamplerMappingList
+    #      &list)
+    self.uglySide.call(
+        'ritual_ZN7QShader44setSeparateToCombinedImageSamplerMappingListERK'
+        '10QShaderKeyRK5QListINS_37SeparateToCombinedImageSamplerMappingEE',
+        self._valueOf(key), self._valueOf(list),
+    )
+
   @overload(QShaderKey, NativeShaderInfo)
   def setNativeShaderInfo(
       self,
@@ -665,6 +1032,17 @@ class QShader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QShader:
+    """
+    Gives a new QShader made by Qt's copy constructor: a C++ QShader of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QShader(self)
+
+  def __deepcopy__(self, memo: dict) -> QShader:
+    """As '__copy__': C++ copies a QShader whole."""
+    return QShader(self)
 
   @overload(THIS)
   def __eq__(self, a1: QShader) -> bool:
@@ -918,20 +1296,6 @@ class QShader(CuteMixin, metaclass=MetaCute):
         "yet.")
 
   @staticmethod
-  def separateToCombinedImageSamplerMappingList(*__, **_) -> Never:
-    """
-    Qt's 'SeparateToCombinedImageSamplerMappingList
-    QShader::separateToCombinedImageSamplerMappingList(const QShaderKey &key)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QShader.separateToCombinedImageSamplerMappingList' has no cute "
-        "function yet. Qt's 'SeparateToCombinedImageSamplerMappingList "
-        "QShader::separateToCombinedImageSamplerMappingList(const "
-        "QShaderKey &key) const': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
   def setResourceBindingMap(*__, **_) -> Never:
     """
     Qt's 'void QShader::setResourceBindingMap(const QShaderKey &key, const
@@ -943,20 +1307,3 @@ class QShader(CuteMixin, metaclass=MetaCute):
         "'void QShader::setResourceBindingMap(const QShaderKey &key, const "
         "NativeResourceBindingMap &map)': names "
         "'QShader::NativeResourceBindingMap', which has no cute class yet.")
-
-  @staticmethod
-  def setSeparateToCombinedImageSamplerMappingList(*__, **_) -> Never:
-    """
-    Qt's 'void QShader::setSeparateToCombinedImageSamplerMappingList(const
-    QShaderKey &key, const SeparateToCombinedImageSamplerMappingList &list)':
-    names 'QShader::SeparateToCombinedImageSamplerMappingList', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QShader.setSeparateToCombinedImageSamplerMappingList' has no cute "
-        "function yet. Qt's 'void "
-        "QShader::setSeparateToCombinedImageSamplerMappingList(const "
-        "QShaderKey &key, const SeparateToCombinedImageSamplerMappingList "
-        "&list)': names "
-        "'QShader::SeparateToCombinedImageSamplerMappingList', which has no "
-        "cute class yet.")

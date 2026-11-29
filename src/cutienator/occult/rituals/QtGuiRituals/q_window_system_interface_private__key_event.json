@@ -16,6 +16,63 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate8KeyEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate8KeyEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate8KeyEvent6source": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate8KeyEvent6source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate8KeyEvent3key": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate8KeyEvent3key": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate8KeyEvent7unicode": [
+      "text", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate8KeyEvent7unicode": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate8KeyEvent6repeat": [
+      "bool", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate8KeyEvent6repeat": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate8KeyEvent11repeatCount": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate8KeyEvent11repeatCount": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate8KeyEvent7keyType": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate8KeyEvent7keyType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate8KeyEvent14nativeScanCode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate8KeyEvent14nativeScanCode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate8KeyEvent16nativeVirtualKey": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate8KeyEvent16nativeVirtualKey": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate8KeyEvent15nativeModifiers": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate8KeyEvent15nativeModifiers": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

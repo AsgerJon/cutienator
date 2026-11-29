@@ -5,6 +5,24 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV48Compiler7Codegen9ArgumentsD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV48Compiler7Codegen9ArgumentsD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV48Compiler7Codegen9ArgumentsC1Ev": ["address"],
+    "ritual_ZN3QV48Compiler7Codegen9ArgumentsC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Arguments4argc": ["int", "address"],
+    "ritual_set_3QV48Compiler7Codegen9Arguments4argc": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Arguments4argv": ["int", "address"],
+    "ritual_set_3QV48Compiler7Codegen9Arguments4argv": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen9Arguments9hasSpread": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen9Arguments9hasSpread": [
+      "nothing", "address", "bool"
+    ]
   }
 }

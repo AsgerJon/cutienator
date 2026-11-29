@@ -37,6 +37,42 @@
     "ritual_own_ZNK17QSinglePointEvent13isUpdateEventEv": [
       "bool", "address"
     ],
-    "ritual_own_ZNK17QSinglePointEvent10isEndEventEv": ["bool", "address"]
+    "ritual_own_ZNK17QSinglePointEvent10isEndEventEv": ["bool", "address"],
+    "ritual_get_17QSinglePointEvent8m_button": ["int", "address"],
+    "ritual_set_17QSinglePointEvent8m_button": ["nothing", "address", "int"],
+    "ritual_get_17QSinglePointEvent12m_mouseState": ["int", "address"],
+    "ritual_set_17QSinglePointEvent12m_mouseState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSinglePointEvent8m_source": ["int", "address"],
+    "ritual_set_17QSinglePointEvent8m_source": ["nothing", "address", "int"],
+    "ritual_get_17QSinglePointEvent10m_reserved": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_17QSinglePointEvent10m_reserved": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_17QSinglePointEvent11m_reserved2": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_17QSinglePointEvent11m_reserved2": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_17QSinglePointEvent13m_doubleClick": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_17QSinglePointEvent13m_doubleClick": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_17QSinglePointEvent7m_phase": ["unsigned short", "address"],
+    "ritual_set_17QSinglePointEvent7m_phase": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_17QSinglePointEvent19m_invertedScrolling": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_17QSinglePointEvent19m_invertedScrolling": [
+      "nothing", "address", "unsigned short"
+    ]
   }
 }

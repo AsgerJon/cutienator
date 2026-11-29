@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class DomPointF(CuteMixin, metaclass=MetaCute):
   Every function of Qt's DomPointF that has a ritual and that Python can call
   so far, 10 names in all: 'read', 'write', 'elementX', 'setElementX',
   'hasElementX', 'clearElementX', 'elementY', 'setElementY', 'hasElementY',
-  'clearElementY'. It can be made from Python, in 1 way; see '__init__'.
+  'clearElementY'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's DomPointF that Python can read are attributes, 3 in
+  all: 'm_children', 'm_x', 'm_y'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,12 +86,44 @@ class DomPointF(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomPointF, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_children = Field()
+  m_x = Field()
+  m_y = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomPointF::m_children'.
+    """
+    #  reads the data member uint DomPointF::m_children
+    return self.uglySide.call('ritual_get_9DomPointF10m_children')
+
+  @m_x.GET
+  def _getM_x(self) -> float:
+    """
+    Reads Qt's data member 'double DomPointF::m_x'.
+    """
+    #  reads the data member double DomPointF::m_x
+    return self.uglySide.call('ritual_get_9DomPointF3m_x')
+
+  @m_y.GET
+  def _getM_y(self) -> float:
+    """
+    Reads Qt's data member 'double DomPointF::m_y'.
+    """
+    #  reads the data member double DomPointF::m_y
+    return self.uglySide.call('ritual_get_9DomPointF3m_y')
 
   def elementX(self) -> float:
     """
@@ -128,6 +164,39 @@ class DomPointF(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomPointF::m_children'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomPointF::m_children
+    self.uglySide.call('ritual_set_9DomPointF10m_children', value)
+
+  @m_x.SET
+  def _setM_x(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double DomPointF::m_x'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_x', value, int, float)
+    #  writes the data member double DomPointF::m_x
+    self.uglySide.call('ritual_set_9DomPointF3m_x', value)
+
+  @m_y.SET
+  def _setM_y(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double DomPointF::m_y'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_y', value, int, float)
+    #  writes the data member double DomPointF::m_y
+    self.uglySide.call('ritual_set_9DomPointF3m_y', value)
 
   @overload(float)
   def setElementX(self, a: float) -> None:

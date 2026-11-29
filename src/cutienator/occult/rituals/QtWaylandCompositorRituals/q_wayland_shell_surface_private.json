@@ -10,6 +10,11 @@
     ],
     "ritual_ZNK27QWaylandShellSurfacePrivate6q_funcEv": [
       "address", "address"
+    ],
+    "ritual_ZN27QWaylandShellSurfacePrivateC1Ev": ["address"],
+    "ritual_get_27QWaylandShellSurfacePrivate5modal": ["bool", "address"],
+    "ritual_set_27QWaylandShellSurfacePrivate5modal": [
+      "nothing", "address", "bool"
     ]
   }
 }

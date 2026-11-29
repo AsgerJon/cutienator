@@ -10,6 +10,22 @@
     ],
     "ritual_ZN22QDBusConnectionPrivate13ArgMatchRulesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QDBusConnectionPrivate13ArgMatchRulesC1Ev": ["address"],
+    "ritual_ZN22QDBusConnectionPrivate13ArgMatchRulesC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate13ArgMatchRules4args": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate13ArgMatchRules4args": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate13ArgMatchRules13arg0namespace": [
+      "text", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate13ArgMatchRules13arg0namespace": [
+      "nothing", "address", "text"
     ]
   }
 }

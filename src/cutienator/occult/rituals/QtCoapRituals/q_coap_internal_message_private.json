@@ -6,6 +6,30 @@
   ],
   "sigils": {
     "ritual_ZN27QCoapInternalMessagePrivateC1Ev": ["address"],
-    "ritual_ZN27QCoapInternalMessagePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN27QCoapInternalMessagePrivateD1Ev": ["nothing", "address"],
+    "ritual_get_27QCoapInternalMessagePrivate7message": [
+      "address", "address"
+    ],
+    "ritual_set_27QCoapInternalMessagePrivate7message": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QCoapInternalMessagePrivate18currentBlockNumber": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QCoapInternalMessagePrivate18currentBlockNumber": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QCoapInternalMessagePrivate12hasNextBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_27QCoapInternalMessagePrivate12hasNextBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QCoapInternalMessagePrivate9blockSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QCoapInternalMessagePrivate9blockSize": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

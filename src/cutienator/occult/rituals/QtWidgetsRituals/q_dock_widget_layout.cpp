@@ -883,3 +883,59 @@ void ritual_own_ZN17QDockWidgetLayout11setGeometryERK5QRect(
 
 #endif  // QT_CONFIG(dockwidget)
 #endif  // QT_CONFIG(dockwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(dockwidget)
+#include <QtWidgets/qlayoutitem.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QDockWidgetLayout::verticalTitleBar
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QDockWidgetLayout16verticalTitleBar(
+    QDockWidgetLayout *self) {
+  return self->verticalTitleBar;
+}
+
+//  writes the data member bool QDockWidgetLayout::verticalTitleBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDockWidgetLayout16verticalTitleBar(
+    QDockWidgetLayout *self,
+    bool value) {
+  self->verticalTitleBar = value;
+}
+
+//  reads the data member QList<QLayoutItem *> QDockWidgetLayout::item_list
+extern "C" Q_DECL_EXPORT
+QList<QLayoutItem *> *ritual_get_17QDockWidgetLayout9item_list(
+    QDockWidgetLayout *self) {
+  return &self->item_list;
+}
+
+//  writes the data member QList<QLayoutItem *> QDockWidgetLayout::item_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDockWidgetLayout9item_list(
+    QDockWidgetLayout *self,
+    const QList<QLayoutItem *> *value) {
+  self->item_list = *value;
+}
+
+//  reads the data member QRect QDockWidgetLayout::_titleArea
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_17QDockWidgetLayout10_titleArea(QDockWidgetLayout *self) {
+  return &self->_titleArea;
+}
+
+//  writes the data member QRect QDockWidgetLayout::_titleArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDockWidgetLayout10_titleArea(
+    QDockWidgetLayout *self,
+    const QRect *value) {
+  self->_titleArea = *value;
+}
+
+#endif  // QT_CONFIG(dockwidget)
+#endif  // QT_CONFIG(dockwidget)

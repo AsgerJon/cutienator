@@ -126,6 +126,44 @@
     ],
     "ritual_own_ZNK25QDeclarativeGeoRouteModel4dataERK11QModelIndexi": [
       "address", "address", "address", "int"
+    ],
+    "ritual_get_25QDeclarativeGeoRouteModel9complete_": ["bool", "address"],
+    "ritual_set_25QDeclarativeGeoRouteModel9complete_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QDeclarativeGeoRouteModel7plugin_": ["address", "address"],
+    "ritual_set_25QDeclarativeGeoRouteModel7plugin_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QDeclarativeGeoRouteModel11routeQuery_": [
+      "address", "address"
+    ],
+    "ritual_set_25QDeclarativeGeoRouteModel11routeQuery_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QDeclarativeGeoRouteModel7routes_": ["address", "address"],
+    "ritual_set_25QDeclarativeGeoRouteModel7routes_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QDeclarativeGeoRouteModel11autoUpdate_": [
+      "bool", "address"
+    ],
+    "ritual_set_25QDeclarativeGeoRouteModel11autoUpdate_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QDeclarativeGeoRouteModel7status_": ["int", "address"],
+    "ritual_set_25QDeclarativeGeoRouteModel7status_": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QDeclarativeGeoRouteModel12errorString_": [
+      "text", "address"
+    ],
+    "ritual_set_25QDeclarativeGeoRouteModel12errorString_": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_25QDeclarativeGeoRouteModel6error_": ["int", "address"],
+    "ritual_set_25QDeclarativeGeoRouteModel6error_": [
+      "nothing", "address", "int"
     ]
   }
 }

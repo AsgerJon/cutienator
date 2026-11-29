@@ -12,6 +12,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,17 +50,19 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStringRef that has a ritual and that Python can
-  call so far, 59 names in all: 'string', 'position', 'size', 'count',
+  call so far, 60 names in all: 'string', 'position', 'size', 'count',
   'length', 'indexOf', 'lastIndexOf', 'contains', 'split', 'left', 'right',
   'mid', 'chopped', 'truncate', 'chop', 'isRightToLeft', 'startsWith',
   'endsWith', 'unicode', 'data', 'constData', 'begin', 'cbegin',
   'constBegin', 'end', 'cend', 'constEnd', 'toLatin1', 'toUtf8',
-  'toLocal8Bit', 'clear', 'toString', 'isEmpty', 'isNull', 'appendTo', 'at',
-  '__getitem__', 'front', 'back', '__eq__', '__ne__', '__lt__', '__le__',
-  '__gt__', '__ge__', 'compare', 'localeAwareCompare', 'trimmed', 'toShort',
-  'toUShort', 'toInt', 'toUInt', 'toLong', 'toULong', 'toLongLong',
-  'toULongLong', 'toFloat', 'toDouble', 'compare_helper'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  'toLocal8Bit', 'toUcs4', 'clear', 'toString', 'isEmpty', 'isNull',
+  'appendTo', 'at', '__getitem__', 'front', 'back', '__eq__', '__ne__',
+  '__lt__', '__le__', '__gt__', '__ge__', 'compare', 'localeAwareCompare',
+  'trimmed', 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong', 'toULong',
+  'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'compare_helper'. It
+  can be made from Python, in 4 ways; see '__init__'. The data members of
+  Qt's QStringRef that Python can read are attributes, 3 in all: 'm_string',
+  'm_position', 'm_size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,8 +98,6 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     Python has no way to take yet.
   - Qt's 'const_reverse_iterator QStringRef::crend() const': gives a type
     Python has no way to take yet.
-  - Qt's 'QList<uint> QStringRef::toUcs4() const': gives a type Python has no
-    way to take yet.
   - Qt's 'bool operator==(const char *s1, const QStringRef &s2)': takes in
     Python what 'bool QStringRef::operator==(const char *s) const' takes.
   - Qt's 'bool operator!=(const char *s1, const QStringRef &s2)': takes in
@@ -123,7 +125,7 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   - A function giving a QStringRef back gives a copy the ritual made for
     Python, in a new cute QStringRef.
   - Each name of Qt's QStringRef that has no cute function yet, 'crbegin',
-    'crend', 'rbegin', 'rend', 'toUcs4', holds a function that raises
+    'crend', 'rbegin', 'rend', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -297,12 +299,46 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStringRef, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_string = Field()
+  m_position = Field()
+  m_size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_string.GET
+  def _getM_string(self) -> Optional[QString]:
+    """
+    Reads Qt's data member 'const QString * QStringRef::m_string'.
+    """
+    #  reads the data member const QString * QStringRef::m_string
+    address = self.uglySide.call('ritual_get_10QStringRef8m_string')
+    from ..QtCore import QString
+    return QString._cuteAt(address)
+
+  @m_position.GET
+  def _getM_position(self) -> int:
+    """
+    Reads Qt's data member 'int QStringRef::m_position'.
+    """
+    #  reads the data member int QStringRef::m_position
+    return self.uglySide.call('ritual_get_10QStringRef10m_position')
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'int QStringRef::m_size'.
+    """
+    #  reads the data member int QStringRef::m_size
+    return self.uglySide.call('ritual_get_10QStringRef6m_size')
 
   def string(self) -> Optional[QString]:
     """
@@ -1508,6 +1544,22 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
+  def toUcs4(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<uint> QStringRef::toUcs4() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#toUcs4
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<uint> QStringRef::toUcs4() const
+    address = self.uglySide.call('ritual_ZNK10QStringRef6toUcs4Ev')
+    return QList['quint32']._cuteOwning(address)
+
   def toString(self) -> str:
     """
     Calls Qt's 'QString QStringRef::toString() const'.
@@ -2254,6 +2306,42 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_string.SET
+  def _setM_string(self, value: QString) -> None:
+    """
+    Writes Qt's data member 'const QString * QStringRef::m_string'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QString
+    if not isinstance(value, (QString, NoneType)):
+      raise TypeException('m_string', value, QString, NoneType)
+    #  writes the data member const QString * QStringRef::m_string
+    self.uglySide.call(
+        'ritual_set_10QStringRef8m_string', self._addressOf(value),
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStringRef::m_position'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_position', value, int)
+    #  writes the data member int QStringRef::m_position
+    self.uglySide.call('ritual_set_10QStringRef10m_position', value)
+
+  @m_size.SET
+  def _setM_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStringRef::m_size'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_size', value, int)
+    #  writes the data member int QStringRef::m_size
+    self.uglySide.call('ritual_set_10QStringRef6m_size', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2261,6 +2349,17 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStringRef:
+    """
+    Gives a new QStringRef made by Qt's copy constructor: a C++ QStringRef of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QStringRef(self)
+
+  def __deepcopy__(self, memo: dict) -> QStringRef:
+    """As '__copy__': C++ copies a QStringRef whole."""
+    return QStringRef(self)
 
   @overload(int)
   def __getitem__(self, i: int) -> QChar:
@@ -2584,6 +2683,26 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QStringRefC1EPK7QString', self._addressOf(string),
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QStringRef) -> None:
+    """
+    Notes what was given, for Qt's 'QStringRef::QStringRef(const QStringRef
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#QStringRef
+
+    Parameters
+    ----------
+
+    other : QStringRef
+      Passed on as a value: Qt reads the C++ QStringRef, which stays Python's
+      own.
+    """
+    #  QStringRef::QStringRef(const QStringRef &other)
+    self._noteCreation(QStringRef, lambda: Rituals.call(
+        'ritual_ZN10QStringRefC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2688,17 +2807,6 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
         "'QStringRef.rend' has no cute function yet. Qt's "
         "'const_reverse_iterator QStringRef::rend() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def toUcs4(*__, **_) -> Never:
-    """
-    Qt's 'QList<uint> QStringRef::toUcs4() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QStringRef.toUcs4' has no cute function yet. Qt's 'QList<uint> "
-        "QStringRef::toUcs4() const': gives a type Python has no way to "
-        "take yet.")
 
 
 #  Qt's 'QList<QStringRef>': the list of QStringRef, which

@@ -5,6 +5,80 @@
   ],
   "sigils": {
     "ritual_ZN11QObjectDataD1Ev": ["nothing", "address"],
-    "ritual_ZNK11QObjectData17dynamicMetaObjectEv": ["address", "address"]
+    "ritual_ZNK11QObjectData17dynamicMetaObjectEv": ["address", "address"],
+    "ritual_get_11QObjectData5q_ptr": ["address", "address"],
+    "ritual_set_11QObjectData5q_ptr": ["nothing", "address", "address"],
+    "ritual_get_11QObjectData6parent": ["address", "address"],
+    "ritual_set_11QObjectData6parent": ["nothing", "address", "address"],
+    "ritual_get_11QObjectData8children": ["address", "address"],
+    "ritual_set_11QObjectData8children": ["nothing", "address", "address"],
+    "ritual_get_11QObjectData8isWidget": ["unsigned int", "address"],
+    "ritual_set_11QObjectData8isWidget": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QObjectData8blockSig": ["unsigned int", "address"],
+    "ritual_set_11QObjectData8blockSig": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QObjectData10wasDeleted": ["unsigned int", "address"],
+    "ritual_set_11QObjectData10wasDeleted": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QObjectData18isDeletingChildren": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QObjectData18isDeletingChildren": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QObjectData15sendChildEvents": ["unsigned int", "address"],
+    "ritual_set_11QObjectData15sendChildEvents": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QObjectData18receiveChildEvents": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QObjectData18receiveChildEvents": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QObjectData8isWindow": ["unsigned int", "address"],
+    "ritual_set_11QObjectData8isWindow": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QObjectData17deleteLaterCalled": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QObjectData17deleteLaterCalled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QObjectData11isQuickItem": ["unsigned int", "address"],
+    "ritual_set_11QObjectData11isQuickItem": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QObjectData12willBeWidget": ["unsigned int", "address"],
+    "ritual_set_11QObjectData12willBeWidget": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QObjectData9wasWidget": ["unsigned int", "address"],
+    "ritual_set_11QObjectData9wasWidget": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QObjectData19receiveParentEvents": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QObjectData19receiveParentEvents": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QObjectData6unused": ["unsigned int", "address"],
+    "ritual_set_11QObjectData6unused": ["nothing", "address", "unsigned int"],
+    "ritual_get_11QObjectData12postedEvents": ["address", "address"],
+    "ritual_set_11QObjectData12postedEvents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QObjectData10metaObject": ["address", "address"],
+    "ritual_set_11QObjectData10metaObject": ["nothing", "address", "address"],
+    "ritual_get_11QObjectData14bindingStorage": ["address", "address"],
+    "ritual_set_11QObjectData14bindingStorage": [
+      "nothing", "address", "address"
+    ]
   }
 }

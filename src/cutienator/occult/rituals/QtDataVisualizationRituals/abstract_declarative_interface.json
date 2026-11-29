@@ -11,6 +11,7 @@
     ],
     "ritual_take_AbstractDeclarativeInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN28AbstractDeclarativeInterfaceC1Ev": ["address"]
   }
 }

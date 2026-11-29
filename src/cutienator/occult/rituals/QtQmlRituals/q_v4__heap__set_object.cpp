@@ -150,3 +150,51 @@ void ritual_ZN3QV44Heap9SetObject18removeUnmarkedKeysEv(
     QV4::Heap::SetObject *self) {
   self->removeUnmarkedKeys();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ESTable * QV4::Heap::SetObject::esTable
+extern "C" Q_DECL_EXPORT
+QV4::ESTable *ritual_get_3QV44Heap9SetObject7esTable(
+    QV4::Heap::SetObject *self) {
+  return self->esTable;
+}
+
+//  writes the data member ESTable * QV4::Heap::SetObject::esTable
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap9SetObject7esTable(
+    QV4::Heap::SetObject *self,
+    QV4::ESTable *value) {
+  self->esTable = value;
+}
+
+//  reads the data member SetObject * QV4::Heap::SetObject::nextWeakSet
+extern "C" Q_DECL_EXPORT
+QV4::Heap::SetObject *ritual_get_3QV44Heap9SetObject11nextWeakSet(
+    QV4::Heap::SetObject *self) {
+  return self->nextWeakSet;
+}
+
+//  writes the data member SetObject * QV4::Heap::SetObject::nextWeakSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap9SetObject11nextWeakSet(
+    QV4::Heap::SetObject *self,
+    QV4::Heap::SetObject *value) {
+  self->nextWeakSet = value;
+}
+
+//  reads the data member bool QV4::Heap::SetObject::isWeakSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV44Heap9SetObject9isWeakSet(QV4::Heap::SetObject *self) {
+  return self->isWeakSet;
+}
+
+//  writes the data member bool QV4::Heap::SetObject::isWeakSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap9SetObject9isWeakSet(
+    QV4::Heap::SetObject *self,
+    bool value) {
+  self->isWeakSet = value;
+}

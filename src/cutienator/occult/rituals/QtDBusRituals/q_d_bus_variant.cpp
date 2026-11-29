@@ -117,3 +117,31 @@ void ritual_map_drop_QMap_QString_QDBusVariant(
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  QDBusVariant::QDBusVariant(const QDBusVariant &other)
+extern "C" Q_DECL_EXPORT
+QDBusVariant *ritual_ZN12QDBusVariantC1ERKS_(const QDBusVariant *other) {
+  return new QDBusVariant(*other);
+}
+
+//  reads the data member QVariant QDBusVariant::m_variant
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_12QDBusVariant9m_variant(QDBusVariant *self) {
+  return &self->m_variant;
+}
+
+//  writes the data member QVariant QDBusVariant::m_variant
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDBusVariant9m_variant(
+    QDBusVariant *self,
+    const QVariant *value) {
+  self->m_variant = *value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

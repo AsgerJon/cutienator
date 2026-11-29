@@ -73,6 +73,76 @@
     ],
     "ritual_own_ZN28QSGSoftwareInternalImageNode10preprocessEv": [
       "nothing", "address"
+    ],
+    "ritual_get_28QSGSoftwareInternalImageNode12m_targetRect": [
+      "address", "address"
+    ],
+    "ritual_set_28QSGSoftwareInternalImageNode12m_targetRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSGSoftwareInternalImageNode17m_innerTargetRect": [
+      "address", "address"
+    ],
+    "ritual_set_28QSGSoftwareInternalImageNode17m_innerTargetRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSGSoftwareInternalImageNode17m_innerSourceRect": [
+      "address", "address"
+    ],
+    "ritual_set_28QSGSoftwareInternalImageNode17m_innerSourceRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSGSoftwareInternalImageNode15m_subSourceRect": [
+      "address", "address"
+    ],
+    "ritual_set_28QSGSoftwareInternalImageNode15m_subSourceRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSGSoftwareInternalImageNode22m_cachedMirroredPixmap": [
+      "address", "address"
+    ],
+    "ritual_set_28QSGSoftwareInternalImageNode22m_cachedMirroredPixmap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSGSoftwareInternalImageNode20m_mirrorHorizontally": [
+      "bool", "address"
+    ],
+    "ritual_set_28QSGSoftwareInternalImageNode20m_mirrorHorizontally": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QSGSoftwareInternalImageNode18m_mirrorVertically": [
+      "bool", "address"
+    ],
+    "ritual_set_28QSGSoftwareInternalImageNode18m_mirrorVertically": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QSGSoftwareInternalImageNode16m_textureIsLayer": [
+      "bool", "address"
+    ],
+    "ritual_set_28QSGSoftwareInternalImageNode16m_textureIsLayer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QSGSoftwareInternalImageNode8m_smooth": ["bool", "address"],
+    "ritual_set_28QSGSoftwareInternalImageNode8m_smooth": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QSGSoftwareInternalImageNode16m_tileHorizontal": [
+      "bool", "address"
+    ],
+    "ritual_set_28QSGSoftwareInternalImageNode16m_tileHorizontal": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QSGSoftwareInternalImageNode14m_tileVertical": [
+      "bool", "address"
+    ],
+    "ritual_set_28QSGSoftwareInternalImageNode14m_tileVertical": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QSGSoftwareInternalImageNode29m_cachedMirroredPixmapIsDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_28QSGSoftwareInternalImageNode29m_cachedMirroredPixmapIsDirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -15,9 +15,14 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Tuple
@@ -38,9 +43,11 @@ class QGridLayoutRowData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGridLayoutRowData that has a ritual and that Python
-  can call so far, 3 names in all: 'reset', 'totalBox', 'stealBox'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  can call so far, 3 names in all: 'reset', 'totalBox', 'stealBox'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGridLayoutRowData that Python can read are attributes, 5 in all: 'ignore',
+  'boxes', 'stretches', 'spacings', 'hasIgnoreFlag'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,7 +58,7 @@ class QGridLayoutRowData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 1 Qt's library has no name for it, and
+  2 of the 8 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'QGridLayoutRowData.
 
@@ -94,12 +101,82 @@ class QGridLayoutRowData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGridLayoutRowData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ignore = Field()
+  boxes = Field()
+  stretches = Field()
+  spacings = Field()
+  hasIgnoreFlag = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ignore.GET
+  def _getIgnore(self) -> QBitArray:
+    """
+    Reads Qt's data member 'QBitArray QGridLayoutRowData::ignore' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGridLayoutRowData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBitArray QGridLayoutRowData::ignore
+    address = self.uglySide.call('ritual_get_18QGridLayoutRowData6ignore')
+    from ..QtCore import QBitArray
+    return QBitArray._cuteInside(address, self)
+
+  @boxes.GET
+  def _getBoxes(self) -> QList[QGridLayoutBox]:
+    """
+    Reads Qt's data member 'QList<QGridLayoutBox> QGridLayoutRowData::boxes'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGridLayoutRowData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QGridLayoutBox> QGridLayoutRowData::boxes
+    address = self.uglySide.call('ritual_get_18QGridLayoutRowData5boxes')
+    from . import QGridLayoutBox
+    return QList[QGridLayoutBox]._cuteInside(address, self)
+
+  @stretches.GET
+  def _getStretches(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QGridLayoutRowData::stretches' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGridLayoutRowData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QGridLayoutRowData::stretches
+    address = self.uglySide.call('ritual_get_18QGridLayoutRowData9stretches')
+    return QList[int]._cuteInside(address, self)
+
+  @spacings.GET
+  def _getSpacings(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QGridLayoutRowData::spacings' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGridLayoutRowData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<qreal> QGridLayoutRowData::spacings
+    address = self.uglySide.call('ritual_get_18QGridLayoutRowData8spacings')
+    return QList[float]._cuteInside(address, self)
+
+  @hasIgnoreFlag.GET
+  def _getHasIgnoreFlag(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGridLayoutRowData::hasIgnoreFlag'.
+    """
+    #  reads the data member bool QGridLayoutRowData::hasIgnoreFlag
+    return self.uglySide.call(
+        'ritual_get_18QGridLayoutRowData13hasIgnoreFlag',
+    )
 
   @overload(int, int)
   def totalBox(self, start: int, end: int) -> QGridLayoutBox:
@@ -135,6 +212,80 @@ class QGridLayoutRowData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ignore.SET
+  def _setIgnore(self, value: QBitArray) -> None:
+    """
+    Writes Qt's data member 'QBitArray QGridLayoutRowData::ignore'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QBitArray
+    if not isinstance(value, QBitArray):
+      raise TypeException('ignore', value, QBitArray)
+    #  writes the data member QBitArray QGridLayoutRowData::ignore
+    self.uglySide.call(
+        'ritual_set_18QGridLayoutRowData6ignore', self._valueOf(value),
+    )
+
+  @boxes.SET
+  def _setBoxes(self, value: QList[QGridLayoutBox]) -> None:
+    """
+    Writes Qt's data member 'QList<QGridLayoutBox>
+    QGridLayoutRowData::boxes'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QGridLayoutBox
+    if isinstance(value, (list, tuple)):
+      value = QList[QGridLayoutBox](value)
+    if not isinstance(value, QList[QGridLayoutBox]):
+      raise TypeException('boxes', value, QList[QGridLayoutBox])
+    #  writes the data member QList<QGridLayoutBox> QGridLayoutRowData::boxes
+    self.uglySide.call(
+        'ritual_set_18QGridLayoutRowData5boxes', self._valueOf(value),
+    )
+
+  @stretches.SET
+  def _setStretches(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QGridLayoutRowData::stretches'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('stretches', value, QList[int])
+    #  writes the data member QList<int> QGridLayoutRowData::stretches
+    self.uglySide.call(
+        'ritual_set_18QGridLayoutRowData9stretches', self._valueOf(value),
+    )
+
+  @spacings.SET
+  def _setSpacings(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal> QGridLayoutRowData::spacings'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('spacings', value, QList[float])
+    #  writes the data member QList<qreal> QGridLayoutRowData::spacings
+    self.uglySide.call(
+        'ritual_set_18QGridLayoutRowData8spacings', self._valueOf(value),
+    )
+
+  @hasIgnoreFlag.SET
+  def _setHasIgnoreFlag(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGridLayoutRowData::hasIgnoreFlag'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasIgnoreFlag', value, bool)
+    #  writes the data member bool QGridLayoutRowData::hasIgnoreFlag
+    self.uglySide.call(
+        'ritual_set_18QGridLayoutRowData13hasIgnoreFlag', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,9 +294,59 @@ class QGridLayoutRowData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGridLayoutRowData:
+    """
+    Gives a new QGridLayoutRowData made by Qt's copy constructor: a C++
+    QGridLayoutRowData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGridLayoutRowData(self)
+
+  def __deepcopy__(self, memo: dict) -> QGridLayoutRowData:
+    """As '__copy__': C++ copies a QGridLayoutRowData whole."""
+    return QGridLayoutRowData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGridLayoutRowData::QGridLayoutRowData()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgridlayoutrowdata.html#QGridLayoutRowData
+    """
+    #  QGridLayoutRowData::QGridLayoutRowData()
+    self._noteCreation(QGridLayoutRowData, lambda: Rituals.call(
+        'ritual_ZN18QGridLayoutRowDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGridLayoutRowData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGridLayoutRowData::QGridLayoutRowData(const QGridLayoutRowData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgridlayoutrowdata.html#QGridLayoutRowData
+
+    Parameters
+    ----------
+
+    other : QGridLayoutRowData
+      Passed on as a value: Qt reads the C++ QGridLayoutRowData, which stays
+      Python's own.
+    """
+    #  QGridLayoutRowData::QGridLayoutRowData(const QGridLayoutRowData
+    #      &other)
+    self._noteCreation(QGridLayoutRowData, lambda: Rituals.call(
+        'ritual_ZN18QGridLayoutRowDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -12,8 +12,10 @@ QOpenGLExtensions binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, WAIT
@@ -53,9 +55,9 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
   -----------
 
   Every function of Qt's QOpenGLExtensions that has a ritual and that Python
-  can call so far, 6 names in all: 'd_func', 'openGLExtensions',
-  'hasOpenGLExtension', 'flushShared', 'd', 'isInitialized'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  can call so far, 7 names in all: 'd_func', 'openGLExtensions',
+  'hasOpenGLExtension', 'flushShared', 'discardFramebuffer', 'd',
+  'isInitialized'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +72,6 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
   - Qt's 'void QOpenGLExtensions::glGetBufferSubData(GLenum target,
     qopengl_GLintptr offset, qopengl_GLsizeiptr size, GLvoid *data)': names
     'GLvoid', which has no cute class yet.
-  - Qt's 'void QOpenGLExtensions::discardFramebuffer(GLenum target, GLsizei
-    numAttachments, const GLenum *attachments)': names 'GLenum', which has no
-    cute class yet.
 
   What to expect
   --------------
@@ -87,8 +86,8 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
   - A function giving a QOpenGLExtensions back gives a copy the ritual made
     for Python, in a new cute QOpenGLExtensions.
   - Each name of Qt's QOpenGLExtensions that has no cute function yet,
-    'discardFramebuffer', 'glGetBufferSubData', 'glMapBuffer', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'glGetBufferSubData', 'glMapBuffer', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpenGLExtensions, each a class in here as in
@@ -250,6 +249,18 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpenGLExtensions:
+    """
+    Gives a new QOpenGLExtensions made by Qt's copy constructor: a C++
+    QOpenGLExtensions of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpenGLExtensions(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLExtensions:
+    """As '__copy__': C++ copies a QOpenGLExtensions whole."""
+    return QOpenGLExtensions(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,6 +301,28 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
     self._noteCreation(QOpenGLExtensions, lambda: Rituals.call(
         'ritual_ZN17QOpenGLExtensionsC1EP14QOpenGLContext',
         self._addressOf(context),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpenGLExtensions) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpenGLExtensions::QOpenGLExtensions(const QOpenGLExtensions &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglextensions.html#QOpenGLExtensions
+
+    Parameters
+    ----------
+
+    other : QOpenGLExtensions
+      Passed on as a value: Qt reads the C++ QOpenGLExtensions, which stays
+      Python's own.
+    """
+    #  QOpenGLExtensions::QOpenGLExtensions(const QOpenGLExtensions &other)
+    self._noteCreation(QOpenGLExtensions, lambda: Rituals.call(
+        'ritual_ZN17QOpenGLExtensionsC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -357,18 +390,40 @@ class QOpenGLExtensions(QOpenGLExtraFunctions):
     #  void QOpenGLExtensions::flushShared()
     self.uglySide.call('ritual_ZN17QOpenGLExtensions11flushSharedEv')
 
-  @staticmethod
-  def discardFramebuffer(*__, **_) -> Never:
+  @overload(int, int, list)
+  def discardFramebuffer(
+      self,
+      target: int,
+      numAttachments: int,
+      attachments: list,
+  ) -> None:
     """
-    Qt's 'void QOpenGLExtensions::discardFramebuffer(GLenum target, GLsizei
-    numAttachments, const GLenum *attachments)': names 'GLenum', which has no
-    cute class yet.
+    Calls Qt's 'void QOpenGLExtensions::discardFramebuffer(GLenum target,
+    GLsizei numAttachments, const GLenum *attachments)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglextensions.html#discardFramebuffer
+
+    Parameters
+    ----------
+
+    target : int
+      Passed on as it is.
+
+    numAttachments : int
+      Passed on as it is.
+
+    attachments : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
     """
-    raise NotImplementedError(
-        "'QOpenGLExtensions.discardFramebuffer' has no cute function yet. "
-        "Qt's 'void QOpenGLExtensions::discardFramebuffer(GLenum target, "
-        "GLsizei numAttachments, const GLenum *attachments)': names "
-        "'GLenum', which has no cute class yet.")
+    #  void QOpenGLExtensions::discardFramebuffer(GLenum target, GLsizei
+    #      numAttachments, const GLenum *attachments)
+    attachments = (ctypes.c_uint * len(attachments))(*attachments)
+    self.uglySide.call(
+        'ritual_ZN17QOpenGLExtensions18discardFramebufferEjiPKj',
+        target, numAttachments, ctypes.addressof(attachments),
+    )
 
   @staticmethod
   def glGetBufferSubData(*__, **_) -> Never:

@@ -73,6 +73,15 @@
     ],
     "ritual_own_ZN18qdesigner_internal11ActionModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex": [
       "bool", "address", "address", "int", "int", "int", "address"
+    ],
+    "ritual_get_18qdesigner_internal11ActionModel11m_emptyIcon": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal11ActionModel6m_core": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal11ActionModel6m_core": [
+      "nothing", "address", "address"
     ]
   }
 }

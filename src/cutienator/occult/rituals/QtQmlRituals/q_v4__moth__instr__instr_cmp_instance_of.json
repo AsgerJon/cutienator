@@ -7,6 +7,14 @@
   "sigils": {
     "ritual_ZN3QV44Moth5Instr19instr_CmpInstanceOfD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Moth5Instr19instr_CmpInstanceOfC1Ev": ["address"],
+    "ritual_ZN3QV44Moth5Instr19instr_CmpInstanceOfC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr19instr_CmpInstanceOf3lhs": ["int", "address"],
+    "ritual_set_3QV44Moth5Instr19instr_CmpInstanceOf3lhs": [
+      "nothing", "address", "int"
     ]
   }
 }

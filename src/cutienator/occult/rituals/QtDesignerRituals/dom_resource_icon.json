@@ -146,6 +146,60 @@
     ],
     "ritual_ZN15DomResourceIcon22clearElementSelectedOnEv": [
       "nothing", "address"
+    ],
+    "ritual_get_15DomResourceIcon6m_text": ["text", "address"],
+    "ritual_set_15DomResourceIcon6m_text": ["nothing", "address", "text"],
+    "ritual_get_15DomResourceIcon12m_attr_theme": ["text", "address"],
+    "ritual_set_15DomResourceIcon12m_attr_theme": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15DomResourceIcon16m_has_attr_theme": ["bool", "address"],
+    "ritual_set_15DomResourceIcon16m_has_attr_theme": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15DomResourceIcon15m_attr_resource": ["text", "address"],
+    "ritual_set_15DomResourceIcon15m_attr_resource": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15DomResourceIcon19m_has_attr_resource": ["bool", "address"],
+    "ritual_set_15DomResourceIcon19m_has_attr_resource": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15DomResourceIcon10m_children": ["unsigned int", "address"],
+    "ritual_set_15DomResourceIcon10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15DomResourceIcon11m_normalOff": ["address", "address"],
+    "ritual_set_15DomResourceIcon11m_normalOff": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15DomResourceIcon10m_normalOn": ["address", "address"],
+    "ritual_set_15DomResourceIcon10m_normalOn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15DomResourceIcon13m_disabledOff": ["address", "address"],
+    "ritual_set_15DomResourceIcon13m_disabledOff": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15DomResourceIcon12m_disabledOn": ["address", "address"],
+    "ritual_set_15DomResourceIcon12m_disabledOn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15DomResourceIcon11m_activeOff": ["address", "address"],
+    "ritual_set_15DomResourceIcon11m_activeOff": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15DomResourceIcon10m_activeOn": ["address", "address"],
+    "ritual_set_15DomResourceIcon10m_activeOn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15DomResourceIcon13m_selectedOff": ["address", "address"],
+    "ritual_set_15DomResourceIcon13m_selectedOff": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15DomResourceIcon12m_selectedOn": ["address", "address"],
+    "ritual_set_15DomResourceIcon12m_selectedOn": [
+      "nothing", "address", "address"
     ]
   }
 }

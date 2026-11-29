@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class QSGRenderNode(QSGNode):
   call so far, 12 names in all: 'changedStates', 'prepare', 'render',
   'releaseResources', 'flags', 'rect', 'projectionMatrix', 'matrix',
   'clipList', 'inheritedOpacity', 'renderTarget', 'commandBuffer'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGRenderNode that Python can read are attributes, 1 in all: 'd'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,8 +117,7 @@ class QSGRenderNode(QSGNode):
     Every function of Qt's QSGRenderNode::RenderState that has a ritual and
     that Python can call so far, 6 names in all: 'projectionMatrix',
     'scissorRect', 'scissorEnabled', 'stencilValue', 'stencilEnabled',
-    'clipRegion'. None can be made from Python: one comes out of a function
-    of another class that gives one back.
+    'clipRegion'. It can be made from Python, in 1 way; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -334,6 +337,21 @@ class QSGRenderNode(QSGNode):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGRenderNode::RenderState::RenderState()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgrendernode-renderstate.html#RenderState
+      """
+      #  QSGRenderNode::RenderState::RenderState()
+      self._noteCreation(QSGRenderNode.RenderState, lambda: Rituals.call(
+          'ritual_ZN13QSGRenderNode11RenderStateC1Ev',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,12 +439,28 @@ class QSGRenderNode(QSGNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRenderNode, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QSGRenderNodePrivate]:
+    """
+    Reads Qt's data member 'QSGRenderNodePrivate * QSGRenderNode::d'.
+    """
+    #  reads the data member QSGRenderNodePrivate * QSGRenderNode::d
+    address = self.uglySide.call('ritual_get_13QSGRenderNode1d')
+    from . import QSGRenderNodePrivate
+    return QSGRenderNodePrivate._cuteAt(address)
 
   def changedStates(self) -> StateFlags:
     """
@@ -625,6 +659,20 @@ class QSGRenderNode(QSGNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QSGRenderNodePrivate) -> None:
+    """
+    Writes Qt's data member 'QSGRenderNodePrivate * QSGRenderNode::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGRenderNodePrivate
+    if not isinstance(value, (QSGRenderNodePrivate, NoneType)):
+      raise TypeException('d', value, QSGRenderNodePrivate, NoneType)
+    #  writes the data member QSGRenderNodePrivate * QSGRenderNode::d
+    self.uglySide.call(
+        'ritual_set_13QSGRenderNode1d', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

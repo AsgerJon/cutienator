@@ -13,6 +13,16 @@
     "ritual_list_add_DataItemHolder": ["nothing", "address", "address"],
     "ritual_list_size_DataItemHolder": ["long long", "address"],
     "ritual_list_at_DataItemHolder": ["address", "address", "long long"],
-    "ritual_list_drop_DataItemHolder": ["nothing", "address"]
+    "ritual_list_drop_DataItemHolder": ["nothing", "address"],
+    "ritual_ZN14DataItemHolderC1Ev": ["address"],
+    "ritual_ZN14DataItemHolderC1ERKS_": ["address", "address"],
+    "ritual_get_14DataItemHolder8position": ["address", "address"],
+    "ritual_set_14DataItemHolder8position": ["nothing", "address", "address"],
+    "ritual_get_14DataItemHolder8rotation": ["address", "address"],
+    "ritual_set_14DataItemHolder8rotation": ["nothing", "address", "address"],
+    "ritual_get_14DataItemHolder5scale": ["address", "address"],
+    "ritual_set_14DataItemHolder5scale": ["nothing", "address", "address"],
+    "ritual_get_14DataItemHolder4hide": ["bool", "address"],
+    "ritual_set_14DataItemHolder4hide": ["nothing", "address", "bool"]
   }
 }

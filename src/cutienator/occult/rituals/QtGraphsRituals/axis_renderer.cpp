@@ -3082,3 +3082,242 @@ bool ritual_take_AxisRenderer(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  reads the data member QGraphsView * AxisRenderer::m_graph
+extern "C" Q_DECL_EXPORT
+QGraphsView *ritual_get_12AxisRenderer7m_graph(AxisRenderer *self) {
+  return self->m_graph;
+}
+
+//  writes the data member QGraphsView * AxisRenderer::m_graph
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer7m_graph(
+    AxisRenderer *self,
+    QGraphsView *value) {
+  self->m_graph = value;
+}
+
+//  reads the data member bool AxisRenderer::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12AxisRenderer13m_initialized(AxisRenderer *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool AxisRenderer::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer13m_initialized(
+    AxisRenderer *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+//  reads the data member bool AxisRenderer::m_wasVertical
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12AxisRenderer13m_wasVertical(AxisRenderer *self) {
+  return self->m_wasVertical;
+}
+
+//  writes the data member bool AxisRenderer::m_wasVertical
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer13m_wasVertical(
+    AxisRenderer *self,
+    bool value) {
+  self->m_wasVertical = value;
+}
+
+//  reads the data member QList<AxisProperties> * AxisRenderer::m_horzAxes
+extern "C" Q_DECL_EXPORT
+QList<AxisRenderer::AxisProperties> *ritual_get_12AxisRenderer10m_horzAxes(
+    AxisRenderer *self) {
+  return self->m_horzAxes;
+}
+
+//  writes the data member QList<AxisProperties> * AxisRenderer::m_horzAxes
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer10m_horzAxes(
+    AxisRenderer *self,
+    QList<AxisRenderer::AxisProperties> *value) {
+  self->m_horzAxes = value;
+}
+
+//  reads the data member QList<AxisProperties> * AxisRenderer::m_vertAxes
+extern "C" Q_DECL_EXPORT
+QList<AxisRenderer::AxisProperties> *ritual_get_12AxisRenderer10m_vertAxes(
+    AxisRenderer *self) {
+  return self->m_vertAxes;
+}
+
+//  writes the data member QList<AxisProperties> * AxisRenderer::m_vertAxes
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer10m_vertAxes(
+    AxisRenderer *self,
+    QList<AxisRenderer::AxisProperties> *value) {
+  self->m_vertAxes = value;
+}
+
+//  reads the data member AxisGrid * AxisRenderer::m_axisGrid
+extern "C" Q_DECL_EXPORT
+AxisGrid *ritual_get_12AxisRenderer10m_axisGrid(AxisRenderer *self) {
+  return self->m_axisGrid;
+}
+
+//  writes the data member AxisGrid * AxisRenderer::m_axisGrid
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer10m_axisGrid(
+    AxisRenderer *self,
+    AxisGrid *value) {
+  self->m_axisGrid = value;
+}
+
+//  reads the data member AxisGrid * AxisRenderer::m_axisGridShadow
+extern "C" Q_DECL_EXPORT
+AxisGrid *ritual_get_12AxisRenderer16m_axisGridShadow(AxisRenderer *self) {
+  return self->m_axisGridShadow;
+}
+
+//  writes the data member AxisGrid * AxisRenderer::m_axisGridShadow
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer16m_axisGridShadow(
+    AxisRenderer *self,
+    AxisGrid *value) {
+  self->m_axisGridShadow = value;
+}
+
+//  reads the data member bool AxisRenderer::m_gridHorizontalLinesVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12AxisRenderer28m_gridHorizontalLinesVisible(
+    AxisRenderer *self) {
+  return self->m_gridHorizontalLinesVisible;
+}
+
+//  writes the data member bool AxisRenderer::m_gridHorizontalLinesVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer28m_gridHorizontalLinesVisible(
+    AxisRenderer *self,
+    bool value) {
+  self->m_gridHorizontalLinesVisible = value;
+}
+
+//  reads the data member bool AxisRenderer::m_gridVerticalLinesVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12AxisRenderer26m_gridVerticalLinesVisible(
+    AxisRenderer *self) {
+  return self->m_gridVerticalLinesVisible;
+}
+
+//  writes the data member bool AxisRenderer::m_gridVerticalLinesVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer26m_gridVerticalLinesVisible(
+    AxisRenderer *self,
+    bool value) {
+  self->m_gridVerticalLinesVisible = value;
+}
+
+//  reads the data member bool AxisRenderer::m_gridHorizontalSubLinesVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12AxisRenderer31m_gridHorizontalSubLinesVisible(
+    AxisRenderer *self) {
+  return self->m_gridHorizontalSubLinesVisible;
+}
+
+//  writes the data member bool AxisRenderer::m_gridHorizontalSubLinesVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer31m_gridHorizontalSubLinesVisible(
+    AxisRenderer *self,
+    bool value) {
+  self->m_gridHorizontalSubLinesVisible = value;
+}
+
+//  reads the data member bool AxisRenderer::m_gridVerticalSubLinesVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12AxisRenderer29m_gridVerticalSubLinesVisible(
+    AxisRenderer *self) {
+  return self->m_gridVerticalSubLinesVisible;
+}
+
+//  writes the data member bool AxisRenderer::m_gridVerticalSubLinesVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer29m_gridVerticalSubLinesVisible(
+    AxisRenderer *self,
+    bool value) {
+  self->m_gridVerticalSubLinesVisible = value;
+}
+
+//  reads the data member qreal AxisRenderer::m_y1AxisWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12AxisRenderer13m_y1AxisWidth(AxisRenderer *self) {
+  return self->m_y1AxisWidth;
+}
+
+//  writes the data member qreal AxisRenderer::m_y1AxisWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer13m_y1AxisWidth(
+    AxisRenderer *self,
+    qreal value) {
+  self->m_y1AxisWidth = value;
+}
+
+//  reads the data member qreal AxisRenderer::m_y2AxisWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12AxisRenderer13m_y2AxisWidth(AxisRenderer *self) {
+  return self->m_y2AxisWidth;
+}
+
+//  writes the data member qreal AxisRenderer::m_y2AxisWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer13m_y2AxisWidth(
+    AxisRenderer *self,
+    qreal value) {
+  self->m_y2AxisWidth = value;
+}
+
+//  reads the data member qreal AxisRenderer::m_x1AxisHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12AxisRenderer14m_x1AxisHeight(AxisRenderer *self) {
+  return self->m_x1AxisHeight;
+}
+
+//  writes the data member qreal AxisRenderer::m_x1AxisHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer14m_x1AxisHeight(
+    AxisRenderer *self,
+    qreal value) {
+  self->m_x1AxisHeight = value;
+}
+
+//  reads the data member qreal AxisRenderer::m_x2AxisHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12AxisRenderer14m_x2AxisHeight(AxisRenderer *self) {
+  return self->m_x2AxisHeight;
+}
+
+//  writes the data member qreal AxisRenderer::m_x2AxisHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer14m_x2AxisHeight(
+    AxisRenderer *self,
+    qreal value) {
+  self->m_x2AxisHeight = value;
+}
+
+//  reads the data member QQuickDragHandler * AxisRenderer::m_dragHandler
+extern "C" Q_DECL_EXPORT
+QQuickDragHandler *ritual_get_12AxisRenderer13m_dragHandler(
+    AxisRenderer *self) {
+  return self->m_dragHandler;
+}
+
+//  writes the data member QQuickDragHandler * AxisRenderer::m_dragHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer13m_dragHandler(
+    AxisRenderer *self,
+    QQuickDragHandler *value) {
+  self->m_dragHandler = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))

@@ -63,6 +63,31 @@
     ],
     "ritual_take_QStrokerOps": ["bool", "address", "chars", "address"],
     "ritual_own_ZN11QStrokerOps5beginEPv": ["nothing", "address", "address"],
-    "ritual_own_ZN11QStrokerOps3endEv": ["nothing", "address"]
+    "ritual_own_ZN11QStrokerOps3endEv": ["nothing", "address"],
+    "ritual_listed_ZN11QStrokerOps13strokePolygonEPK7QPointFibPvRK10QTransform": [
+      "nothing", "address", "address", "bool", "address", "address"
+    ],
+    "ritual_get_11QStrokerOps11m_clip_rect": ["address", "address"],
+    "ritual_set_11QStrokerOps11m_clip_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QStrokerOps16m_curveThreshold": ["double", "address"],
+    "ritual_set_11QStrokerOps16m_curveThreshold": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QStrokerOps15m_dashThreshold": ["double", "address"],
+    "ritual_set_11QStrokerOps15m_dashThreshold": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QStrokerOps12m_customData": ["address", "address"],
+    "ritual_set_11QStrokerOps12m_customData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QStrokerOps8m_moveTo": ["address", "address"],
+    "ritual_set_11QStrokerOps8m_moveTo": ["nothing", "address", "address"],
+    "ritual_get_11QStrokerOps8m_lineTo": ["address", "address"],
+    "ritual_set_11QStrokerOps8m_lineTo": ["nothing", "address", "address"],
+    "ritual_get_11QStrokerOps9m_cubicTo": ["address", "address"],
+    "ritual_set_11QStrokerOps9m_cubicTo": ["nothing", "address", "address"]
   }
 }

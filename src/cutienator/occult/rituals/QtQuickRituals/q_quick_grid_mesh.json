@@ -31,6 +31,12 @@
     "ritual_own_ZN14QQuickGridMesh14updateGeometryEP11QSGGeometryiiRK6QRectFS4_": [
       "address", "address", "address", "int", "int", "address", "address"
     ],
-    "ritual_own_ZNK14QQuickGridMesh3logEv": ["text", "address"]
+    "ritual_own_ZNK14QQuickGridMesh3logEv": ["text", "address"],
+    "ritual_get_14QQuickGridMesh12m_resolution": ["address", "address"],
+    "ritual_set_14QQuickGridMesh12m_resolution": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuickGridMesh5m_log": ["text", "address"],
+    "ritual_set_14QQuickGridMesh5m_log": ["nothing", "address", "text"]
   }
 }

@@ -25,6 +25,8 @@
     "ritual_ZN9QtPrivate14ExceptionStoreD1Ev": ["nothing", "address"],
     "ritual_drop_QtPrivate_ExceptionStore__std_exception_ptr": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN9QtPrivate14ExceptionStoreC1Ev": ["address"],
+    "ritual_ZN9QtPrivate14ExceptionStoreC1ERKS0_": ["address", "address"]
   }
 }

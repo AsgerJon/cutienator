@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,8 +49,11 @@ class QClipData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QClipData that has a ritual and that Python can call
   so far, 6 names in all: 'initialize', 'clipLines', 'appendSpan',
-  'setClipRect', 'setClipRegion', 'fixup'. It can be made from Python, in 1
-  way; see '__init__'.
+  'setClipRect', 'setClipRegion', 'fixup'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QClipData that Python can
+  read are attributes, 12 in all: 'clipSpanHeight', 'allocated', 'count',
+  'xmin', 'xmax', 'ymin', 'ymax', 'clipRect', 'clipRegion', 'enabled',
+  'hasRectClip', 'hasRegionClip'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,6 +64,10 @@ class QClipData(CuteMixin, metaclass=MetaCute):
     has no cute class yet.
   - Qt's 'void QClipData::appendSpans(const QT_FT_Span *s, int num)': names
     'QT_FT_Span', which has no cute class yet.
+  - Qt's 'reads the data member struct ClipLine * QClipData::m_clipLines':
+    gives 'struct QClipData::ClipLine', which has no cute class yet.
+  - Qt's 'reads the data member QT_FT_Span * QClipData::m_spans': gives
+    'struct QT_FT_Span_', which has no cute class yet.
 
   What to expect
   --------------
@@ -89,14 +99,18 @@ class QClipData(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QClipData::ClipLine yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QClipData::ClipLine yet. It can be made from Python,
+    in 2 ways; see '__init__'. The data members of Qt's QClipData::ClipLine
+    that Python can read are attributes, 1 in all: 'count'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
     - Qt's 'QClipData::ClipLine::~ClipLine()': the destructor: Python removes
       its C++ QClipData::ClipLine by it, and has no other use for it.
+    - Qt's 'reads the data member QT_FT_Span * QClipData::ClipLine::spans':
+      gives 'struct QT_FT_Span_', which has no cute class yet.
 
     What to expect
     --------------
@@ -134,6 +148,12 @@ class QClipData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QClipData::ClipLine, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    count = Field()
 
     #  Virtual Variables
 
@@ -141,9 +161,28 @@ class QClipData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @count.GET
+    def _getCount(self) -> int:
+      """
+      Reads Qt's data member 'int QClipData::ClipLine::count'.
+      """
+      #  reads the data member int QClipData::ClipLine::count
+      return self.uglySide.call('ritual_get_9QClipData8ClipLine5count')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @count.SET
+    def _setCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QClipData::ClipLine::count'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('count', value, int)
+      #  writes the data member int QClipData::ClipLine::count
+      self.uglySide.call('ritual_set_9QClipData8ClipLine5count', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,9 +192,54 @@ class QClipData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ClipLine:
+      """
+      Gives a new QClipData::ClipLine made by Qt's copy constructor: a C++
+      QClipData::ClipLine of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QClipData.ClipLine(self)
+
+    def __deepcopy__(self, memo: dict) -> ClipLine:
+      """As '__copy__': C++ copies a QClipData::ClipLine whole."""
+      return QClipData.ClipLine(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QClipData::ClipLine::ClipLine()', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qclipdata-clipline.html#ClipLine
+      """
+      #  QClipData::ClipLine::ClipLine()
+      self._noteCreation(QClipData.ClipLine, lambda: Rituals.call(
+          'ritual_ZN9QClipData8ClipLineC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QClipData.ClipLine) -> None:
+      """
+      Notes what was given, for Qt's 'QClipData::ClipLine::ClipLine(const
+      QClipData::ClipLine &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qclipdata-clipline.html#ClipLine
+
+      Parameters
+      ----------
+
+      other : QClipData.ClipLine
+        Passed on as a value: Qt reads the C++ QClipData::ClipLine, which
+        stays Python's own.
+      """
+      #  QClipData::ClipLine::ClipLine(const QClipData::ClipLine &other)
+      self._noteCreation(QClipData.ClipLine, lambda: Rituals.call(
+          'ritual_ZN9QClipData8ClipLineC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,6 +288,23 @@ class QClipData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QClipData, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  clipSpanHeight = Field()
+  allocated = Field()
+  count = Field()
+  xmin = Field()
+  xmax = Field()
+  ymin = Field()
+  ymax = Field()
+  clipRect = Field()
+  clipRegion = Field()
+  enabled = Field()
+  hasRectClip = Field()
+  hasRegionClip = Field()
 
   #  Virtual Variables
 
@@ -211,9 +312,251 @@ class QClipData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @clipSpanHeight.GET
+  def _getClipSpanHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QClipData::clipSpanHeight'.
+    """
+    #  reads the data member int QClipData::clipSpanHeight
+    return self.uglySide.call('ritual_get_9QClipData14clipSpanHeight')
+
+  @allocated.GET
+  def _getAllocated(self) -> int:
+    """
+    Reads Qt's data member 'int QClipData::allocated'.
+    """
+    #  reads the data member int QClipData::allocated
+    return self.uglySide.call('ritual_get_9QClipData9allocated')
+
+  @count.GET
+  def _getCount(self) -> int:
+    """
+    Reads Qt's data member 'int QClipData::count'.
+    """
+    #  reads the data member int QClipData::count
+    return self.uglySide.call('ritual_get_9QClipData5count')
+
+  @xmin.GET
+  def _getXmin(self) -> int:
+    """
+    Reads Qt's data member 'int QClipData::xmin'.
+    """
+    #  reads the data member int QClipData::xmin
+    return self.uglySide.call('ritual_get_9QClipData4xmin')
+
+  @xmax.GET
+  def _getXmax(self) -> int:
+    """
+    Reads Qt's data member 'int QClipData::xmax'.
+    """
+    #  reads the data member int QClipData::xmax
+    return self.uglySide.call('ritual_get_9QClipData4xmax')
+
+  @ymin.GET
+  def _getYmin(self) -> int:
+    """
+    Reads Qt's data member 'int QClipData::ymin'.
+    """
+    #  reads the data member int QClipData::ymin
+    return self.uglySide.call('ritual_get_9QClipData4ymin')
+
+  @ymax.GET
+  def _getYmax(self) -> int:
+    """
+    Reads Qt's data member 'int QClipData::ymax'.
+    """
+    #  reads the data member int QClipData::ymax
+    return self.uglySide.call('ritual_get_9QClipData4ymax')
+
+  @clipRect.GET
+  def _getClipRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QClipData::clipRect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QClipData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QClipData::clipRect
+    address = self.uglySide.call('ritual_get_9QClipData8clipRect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @clipRegion.GET
+  def _getClipRegion(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QClipData::clipRegion' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QClipData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegion QClipData::clipRegion
+    address = self.uglySide.call('ritual_get_9QClipData10clipRegion')
+    from . import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @enabled.GET
+  def _getEnabled(self) -> int:
+    """
+    Reads Qt's data member 'uint QClipData::enabled'.
+    """
+    #  reads the data member uint QClipData::enabled
+    return self.uglySide.call('ritual_get_9QClipData7enabled')
+
+  @hasRectClip.GET
+  def _getHasRectClip(self) -> int:
+    """
+    Reads Qt's data member 'uint QClipData::hasRectClip'.
+    """
+    #  reads the data member uint QClipData::hasRectClip
+    return self.uglySide.call('ritual_get_9QClipData11hasRectClip')
+
+  @hasRegionClip.GET
+  def _getHasRegionClip(self) -> int:
+    """
+    Reads Qt's data member 'uint QClipData::hasRegionClip'.
+    """
+    #  reads the data member uint QClipData::hasRegionClip
+    return self.uglySide.call('ritual_get_9QClipData13hasRegionClip')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clipSpanHeight.SET
+  def _setClipSpanHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QClipData::clipSpanHeight'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('clipSpanHeight', value, int)
+    #  writes the data member int QClipData::clipSpanHeight
+    self.uglySide.call('ritual_set_9QClipData14clipSpanHeight', value)
+
+  @allocated.SET
+  def _setAllocated(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QClipData::allocated'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('allocated', value, int)
+    #  writes the data member int QClipData::allocated
+    self.uglySide.call('ritual_set_9QClipData9allocated', value)
+
+  @count.SET
+  def _setCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QClipData::count'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('count', value, int)
+    #  writes the data member int QClipData::count
+    self.uglySide.call('ritual_set_9QClipData5count', value)
+
+  @xmin.SET
+  def _setXmin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QClipData::xmin'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('xmin', value, int)
+    #  writes the data member int QClipData::xmin
+    self.uglySide.call('ritual_set_9QClipData4xmin', value)
+
+  @xmax.SET
+  def _setXmax(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QClipData::xmax'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('xmax', value, int)
+    #  writes the data member int QClipData::xmax
+    self.uglySide.call('ritual_set_9QClipData4xmax', value)
+
+  @ymin.SET
+  def _setYmin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QClipData::ymin'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('ymin', value, int)
+    #  writes the data member int QClipData::ymin
+    self.uglySide.call('ritual_set_9QClipData4ymin', value)
+
+  @ymax.SET
+  def _setYmax(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QClipData::ymax'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('ymax', value, int)
+    #  writes the data member int QClipData::ymax
+    self.uglySide.call('ritual_set_9QClipData4ymax', value)
+
+  @clipRect.SET
+  def _setClipRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QClipData::clipRect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('clipRect', value, QRect)
+    #  writes the data member QRect QClipData::clipRect
+    self.uglySide.call(
+        'ritual_set_9QClipData8clipRect', self._valueOf(value),
+    )
+
+  @clipRegion.SET
+  def _setClipRegion(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion QClipData::clipRegion'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('clipRegion', value, QRegion)
+    #  writes the data member QRegion QClipData::clipRegion
+    self.uglySide.call(
+        'ritual_set_9QClipData10clipRegion', self._valueOf(value),
+    )
+
+  @enabled.SET
+  def _setEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QClipData::enabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('enabled', value, int)
+    #  writes the data member uint QClipData::enabled
+    self.uglySide.call('ritual_set_9QClipData7enabled', value)
+
+  @hasRectClip.SET
+  def _setHasRectClip(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QClipData::hasRectClip'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasRectClip', value, int)
+    #  writes the data member uint QClipData::hasRectClip
+    self.uglySide.call('ritual_set_9QClipData11hasRectClip', value)
+
+  @hasRegionClip.SET
+  def _setHasRegionClip(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QClipData::hasRegionClip'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasRegionClip', value, int)
+    #  writes the data member uint QClipData::hasRegionClip
+    self.uglySide.call('ritual_set_9QClipData13hasRegionClip', value)
 
   @overload(QRect)
   def setClipRect(self, rect: QRect) -> None:
@@ -261,6 +604,17 @@ class QClipData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QClipData:
+    """
+    Gives a new QClipData made by Qt's copy constructor: a C++ QClipData of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QClipData(self)
+
+  def __deepcopy__(self, memo: dict) -> QClipData:
+    """As '__copy__': C++ copies a QClipData whole."""
+    return QClipData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,6 +636,26 @@ class QClipData(CuteMixin, metaclass=MetaCute):
     #  QClipData::QClipData(int height)
     self._noteCreation(QClipData, lambda: Rituals.call(
         'ritual_ZN9QClipDataC1Ei', height,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QClipData) -> None:
+    """
+    Notes what was given, for Qt's 'QClipData::QClipData(const QClipData
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qclipdata.html#QClipData
+
+    Parameters
+    ----------
+
+    other : QClipData
+      Passed on as a value: Qt reads the C++ QClipData, which stays Python's
+      own.
+    """
+    #  QClipData::QClipData(const QClipData &other)
+    self._noteCreation(QClipData, lambda: Rituals.call(
+        'ritual_ZN9QClipDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

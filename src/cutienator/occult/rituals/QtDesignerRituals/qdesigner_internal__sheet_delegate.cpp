@@ -102,3 +102,24 @@ QSize *ritual_own_ZNK18qdesigner_internal13SheetDelegate8sizeHintERK20QStyleOpti
           *opt,
           *index));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTreeView *
+//      qdesigner_internal::SheetDelegate::m_view
+extern "C" Q_DECL_EXPORT
+QTreeView *ritual_get_18qdesigner_internal13SheetDelegate6m_view(
+    qdesigner_internal::SheetDelegate *self) {
+  return self->m_view;
+}
+
+//  writes the data member QTreeView *
+//      qdesigner_internal::SheetDelegate::m_view
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13SheetDelegate6m_view(
+    qdesigner_internal::SheetDelegate *self,
+    QTreeView *value) {
+  self->m_view = value;
+}

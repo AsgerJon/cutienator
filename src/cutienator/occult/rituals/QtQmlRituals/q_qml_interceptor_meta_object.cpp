@@ -201,3 +201,49 @@ QMetaObject *ritual_own_ZN25QQmlInterceptorMetaObject19toDynamicMetaObjectEP7QOb
   return self->QQmlInterceptorMetaObject::toDynamicMetaObject(o);
 }
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlInterceptorMetaObject::QQmlInterceptorMetaObject(const
+//      QQmlInterceptorMetaObject &other)
+extern "C" Q_DECL_EXPORT
+QQmlInterceptorMetaObject *ritual_ZN25QQmlInterceptorMetaObjectC1ERKS_(
+    const QQmlInterceptorMetaObject *other) {
+  return new CuteQQmlInterceptorMetaObject(*other);
+}
+
+//  reads the data member QQmlPropertyCache::ConstPtr
+//      QQmlInterceptorMetaObject::cache
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCache::ConstPtr *ritual_get_25QQmlInterceptorMetaObject5cache(
+    QQmlInterceptorMetaObject *self) {
+  return &self->cache;
+}
+
+//  writes the data member QQmlPropertyCache::ConstPtr
+//      QQmlInterceptorMetaObject::cache
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlInterceptorMetaObject5cache(
+    QQmlInterceptorMetaObject *self,
+    const QQmlPropertyCache::ConstPtr *value) {
+  self->cache = *value;
+}
+
+//  reads the data member QQmlPropertyValueInterceptor *
+//      QQmlInterceptorMetaObject::interceptors
+extern "C" Q_DECL_EXPORT
+QQmlPropertyValueInterceptor *ritual_get_25QQmlInterceptorMetaObject12interceptors(
+    QQmlInterceptorMetaObject *self) {
+  return self->interceptors;
+}
+
+//  writes the data member QQmlPropertyValueInterceptor *
+//      QQmlInterceptorMetaObject::interceptors
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlInterceptorMetaObject12interceptors(
+    QQmlInterceptorMetaObject *self,
+    QQmlPropertyValueInterceptor *value) {
+  self->interceptors = value;
+}

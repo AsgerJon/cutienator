@@ -25,3 +25,49 @@ void ritual_ZN29QWindowSystemInterfacePrivate19ScreenGeometryEventD1Ev(
     QWindowSystemInterfacePrivate::ScreenGeometryEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::ScreenGeometryEvent::ScreenGeometryEvent(c
+//      onst QWindowSystemInterfacePrivate::ScreenGeometryEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::ScreenGeometryEvent *ritual_ZN29QWindowSystemInterfacePrivate19ScreenGeometryEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::ScreenGeometryEvent *other) {
+  return new QWindowSystemInterfacePrivate::ScreenGeometryEvent(*other);
+}
+
+//  reads the data member QRect
+//      QWindowSystemInterfacePrivate::ScreenGeometryEvent::geometry
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_29QWindowSystemInterfacePrivate19ScreenGeometryEvent8geometry(
+    QWindowSystemInterfacePrivate::ScreenGeometryEvent *self) {
+  return &self->geometry;
+}
+
+//  writes the data member QRect
+//      QWindowSystemInterfacePrivate::ScreenGeometryEvent::geometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate19ScreenGeometryEvent8geometry(
+    QWindowSystemInterfacePrivate::ScreenGeometryEvent *self,
+    const QRect *value) {
+  self->geometry = *value;
+}
+
+//  reads the data member QRect
+//      QWindowSystemInterfacePrivate::ScreenGeometryEvent::availableGeometry
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_29QWindowSystemInterfacePrivate19ScreenGeometryEvent17availableGeometry(
+    QWindowSystemInterfacePrivate::ScreenGeometryEvent *self) {
+  return &self->availableGeometry;
+}
+
+//  writes the data member QRect
+//      QWindowSystemInterfacePrivate::ScreenGeometryEvent::availableGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate19ScreenGeometryEvent17availableGeometry(
+    QWindowSystemInterfacePrivate::ScreenGeometryEvent *self,
+    const QRect *value) {
+  self->availableGeometry = *value;
+}

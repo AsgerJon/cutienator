@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -38,8 +39,8 @@ class SourceLocationPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlSA::SourceLocationPrivate that has a ritual and
   that Python can call so far, 3 names in all: 'sourceLocation',
-  'createQQmlSASourceLocation', 'sizeOfSourceLocation'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'createQQmlSASourceLocation', 'sizeOfSourceLocation'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -191,9 +192,60 @@ class SourceLocationPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> SourceLocationPrivate:
+    """
+    Gives a new QQmlSA::SourceLocationPrivate made by Qt's copy constructor:
+    a C++ QQmlSA::SourceLocationPrivate of its own, which Python owns,
+    holding what this one holds.
+    """
+    return SourceLocationPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> SourceLocationPrivate:
+    """As '__copy__': C++ copies a QQmlSA::SourceLocationPrivate whole."""
+    return SourceLocationPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSA::SourceLocationPrivate::SourceLocationPrivate()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-sourcelocationprivate.html
+    """
+    #  QQmlSA::SourceLocationPrivate::SourceLocationPrivate()
+    self._noteCreation(SourceLocationPrivate, lambda: Rituals.call(
+        'ritual_ZN6QQmlSA21SourceLocationPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: SourceLocationPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSA::SourceLocationPrivate::SourceLocationPrivate(const
+    QQmlSA::SourceLocationPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-sourcelocationprivate.html
+
+    Parameters
+    ----------
+
+    other : SourceLocationPrivate
+      Passed on as a value: Qt reads the C++ QQmlSA::SourceLocationPrivate,
+      which stays Python's own.
+    """
+    #  QQmlSA::SourceLocationPrivate::SourceLocationPrivate(const
+    #      QQmlSA::SourceLocationPrivate &other)
+    self._noteCreation(SourceLocationPrivate, lambda: Rituals.call(
+        'ritual_ZN6QQmlSA21SourceLocationPrivateC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

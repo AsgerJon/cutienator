@@ -25,6 +25,12 @@
       "nothing", "address", "double"
     ],
     "ritual_ZN19QQuickPathAttribute11nameChangedEv": ["nothing", "address"],
-    "ritual_ZN19QQuickPathAttribute12valueChangedEv": ["nothing", "address"]
+    "ritual_ZN19QQuickPathAttribute12valueChangedEv": ["nothing", "address"],
+    "ritual_get_19QQuickPathAttribute5_name": ["text", "address"],
+    "ritual_set_19QQuickPathAttribute5_name": ["nothing", "address", "text"],
+    "ritual_get_19QQuickPathAttribute6_value": ["double", "address"],
+    "ritual_set_19QQuickPathAttribute6_value": [
+      "nothing", "address", "double"
+    ]
   }
 }

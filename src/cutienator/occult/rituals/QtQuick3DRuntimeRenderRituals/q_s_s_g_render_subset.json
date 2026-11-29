@@ -14,6 +14,22 @@
     "ritual_ZNK16QSSGRenderSubset9lodOffsetEi": [
       "unsigned int", "address", "int"
     ],
-    "ritual_ZN16QSSGRenderSubsetD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSSGRenderSubsetD1Ev": ["nothing", "address"],
+    "ritual_get_16QSSGRenderSubset5count": ["unsigned int", "address"],
+    "ritual_set_16QSSGRenderSubset5count": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSSGRenderSubset6offset": ["unsigned int", "address"],
+    "ritual_set_16QSSGRenderSubset6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSSGRenderSubset6bounds": ["address", "address"],
+    "ritual_set_16QSSGRenderSubset6bounds": ["nothing", "address", "address"],
+    "ritual_get_16QSSGRenderSubset7bvhRoot": ["address", "address"],
+    "ritual_set_16QSSGRenderSubset7bvhRoot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderSubset4lods": ["address", "address"],
+    "ritual_set_16QSSGRenderSubset4lods": ["nothing", "address", "address"]
   }
 }

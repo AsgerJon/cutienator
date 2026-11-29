@@ -238,3 +238,14 @@ void ritual_drop_QCborMap_ConstIterator__QCborMap_ConstIterator_value_type(
     QCborMap::ConstIterator::value_type *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QCborValueConstRef QCborMap::ConstIterator::item
+extern "C" Q_DECL_EXPORT
+QCborValueConstRef *ritual_get_8QCborMap13ConstIterator4item(
+    QCborMap::ConstIterator *self) {
+  return &self->item;
+}

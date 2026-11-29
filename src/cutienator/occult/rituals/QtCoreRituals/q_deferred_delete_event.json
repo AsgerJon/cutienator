@@ -16,6 +16,14 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_own_ZNK20QDeferredDeleteEvent5cloneEv": ["address", "address"],
-    "ritual_ZN20QDeferredDeleteEventC2ERKS_": ["address", "address"]
+    "ritual_ZN20QDeferredDeleteEventC2ERKS_": ["address", "address"],
+    "ritual_get_20QDeferredDeleteEvent11m_loopLevel": ["int", "address"],
+    "ritual_set_20QDeferredDeleteEvent11m_loopLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QDeferredDeleteEvent12m_scopeLevel": ["int", "address"],
+    "ritual_set_20QDeferredDeleteEvent12m_scopeLevel": [
+      "nothing", "address", "int"
+    ]
   }
 }

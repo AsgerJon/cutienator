@@ -63,6 +63,56 @@
     ],
     "ritual_own_ZN26QQuick3DParticleModelShape16getSurfaceNormalEi": [
       "address", "address", "int"
+    ],
+    "ritual_get_26QQuick3DParticleModelShape10m_delegate": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuick3DParticleModelShape10m_delegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DParticleModelShape7m_model": ["address", "address"],
+    "ritual_set_26QQuick3DParticleModelShape7m_model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DParticleModelShape17m_vertexPositions": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuick3DParticleModelShape17m_vertexPositions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DParticleModelShape23m_modelTriangleAreasSum": [
+      "float", "address"
+    ],
+    "ritual_set_26QQuick3DParticleModelShape23m_modelTriangleAreasSum": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QQuick3DParticleModelShape20m_modelTriangleAreas": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuick3DParticleModelShape20m_modelTriangleAreas": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DParticleModelShape21m_modelTriangleCenter": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuick3DParticleModelShape21m_modelTriangleCenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DParticleModelShape14m_cachedNormal": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuick3DParticleModelShape14m_cachedNormal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DParticleModelShape13m_cachedIndex": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuick3DParticleModelShape13m_cachedIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuick3DParticleModelShape6m_fill": ["bool", "address"],
+    "ritual_set_26QQuick3DParticleModelShape6m_fill": [
+      "nothing", "address", "bool"
     ]
   }
 }

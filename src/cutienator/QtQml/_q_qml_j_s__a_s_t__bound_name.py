@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +46,9 @@ class BoundName(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlJS::AST::BoundName that has a ritual and that
   Python can call so far, 1 name in all: 'isInjected'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQmlJS::AST::BoundName that Python can read are attributes, 2 in all: 'id',
+  'location'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +105,40 @@ class BoundName(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::BoundName, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  id = Field()
+  location = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @id.GET
+  def _getId(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJS::AST::BoundName::id'.
+    """
+    #  reads the data member QString QQmlJS::AST::BoundName::id
+    return self.uglySide.call('ritual_get_6QQmlJS3AST9BoundName2id')
+
+  @location.GET
+  def _getLocation(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::BoundName::location' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJS::AST::BoundName. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJS::SourceLocation
+    #      QQmlJS::AST::BoundName::location
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST9BoundName8location')
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def isInjected(self) -> bool:
     """
@@ -123,6 +156,32 @@ class BoundName(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @id.SET
+  def _setId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJS::AST::BoundName::id'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('id', value, str)
+    #  writes the data member QString QQmlJS::AST::BoundName::id
+    self.uglySide.call('ritual_set_6QQmlJS3AST9BoundName2id', value)
+
+  @location.SET
+  def _setLocation(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::BoundName::location'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('location', value, QQmlJS.SourceLocation)
+    #  writes the data member QQmlJS::SourceLocation
+    #      QQmlJS::AST::BoundName::location
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST9BoundName8location', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +189,18 @@ class BoundName(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> BoundName:
+    """
+    Gives a new QQmlJS::AST::BoundName made by Qt's copy constructor: a C++
+    QQmlJS::AST::BoundName of its own, which Python owns, holding what this
+    one holds.
+    """
+    return BoundName(self)
+
+  def __deepcopy__(self, memo: dict) -> BoundName:
+    """As '__copy__': C++ copies a QQmlJS::AST::BoundName whole."""
+    return BoundName(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,6 +270,27 @@ class BoundName(CuteMixin, metaclass=MetaCute):
     #  QQmlJS::AST::BoundName::BoundName()
     self._noteCreation(BoundName, lambda: Rituals.call(
         'ritual_ZN6QQmlJS3AST9BoundNameC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: BoundName) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlJS::AST::BoundName::BoundName(const
+    QQmlJS::AST::BoundName &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-ast-boundname.html#BoundName
+
+    Parameters
+    ----------
+
+    other : BoundName
+      Passed on as a value: Qt reads the C++ QQmlJS::AST::BoundName, which
+      stays Python's own.
+    """
+    #  QQmlJS::AST::BoundName::BoundName(const QQmlJS::AST::BoundName &other)
+    self._noteCreation(BoundName, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS3AST9BoundNameC1ERKS1_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -91,3 +91,84 @@ void ritual_ZN16QSGBatchRenderer7Updater12updateStatesEP7QSGNode(
     QSGNode *n) {
   self->updateStates(n);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Renderer * QSGBatchRenderer::Updater::renderer
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Renderer *ritual_get_16QSGBatchRenderer7Updater8renderer(
+    QSGBatchRenderer::Updater *self) {
+  return self->renderer;
+}
+
+//  writes the data member Renderer * QSGBatchRenderer::Updater::renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer7Updater8renderer(
+    QSGBatchRenderer::Updater *self,
+    QSGBatchRenderer::Renderer *value) {
+  self->renderer = value;
+}
+
+//  reads the data member int QSGBatchRenderer::Updater::m_added
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer7Updater7m_added(
+    QSGBatchRenderer::Updater *self) {
+  return self->m_added;
+}
+
+//  writes the data member int QSGBatchRenderer::Updater::m_added
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer7Updater7m_added(
+    QSGBatchRenderer::Updater *self,
+    int value) {
+  self->m_added = value;
+}
+
+//  reads the data member int QSGBatchRenderer::Updater::m_transformChange
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer7Updater17m_transformChange(
+    QSGBatchRenderer::Updater *self) {
+  return self->m_transformChange;
+}
+
+//  writes the data member int QSGBatchRenderer::Updater::m_transformChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer7Updater17m_transformChange(
+    QSGBatchRenderer::Updater *self,
+    int value) {
+  self->m_transformChange = value;
+}
+
+//  reads the data member int QSGBatchRenderer::Updater::m_opacityChange
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer7Updater15m_opacityChange(
+    QSGBatchRenderer::Updater *self) {
+  return self->m_opacityChange;
+}
+
+//  writes the data member int QSGBatchRenderer::Updater::m_opacityChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer7Updater15m_opacityChange(
+    QSGBatchRenderer::Updater *self,
+    int value) {
+  self->m_opacityChange = value;
+}
+
+//  reads the data member QMatrix4x4
+//      QSGBatchRenderer::Updater::m_identityMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_16QSGBatchRenderer7Updater16m_identityMatrix(
+    QSGBatchRenderer::Updater *self) {
+  return &self->m_identityMatrix;
+}
+
+//  writes the data member QMatrix4x4
+//      QSGBatchRenderer::Updater::m_identityMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer7Updater16m_identityMatrix(
+    QSGBatchRenderer::Updater *self,
+    const QMatrix4x4 *value) {
+  self->m_identityMatrix = *value;
+}

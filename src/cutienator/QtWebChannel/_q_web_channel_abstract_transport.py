@@ -15,7 +15,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -307,3 +307,17 @@ class QWebChannelAbstractTransport(QObject):
         'ObjectPS_',
         self._valueOf(message), self._addressOf(transport),
     )
+
+
+#  Qt's 'QList<QWebChannelAbstractTransport *>': the list of
+#  QWebChannelAbstractTransport, which 'QList[QWebChannelAbstractTransport]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QWebChannelAbstractTransport.
+QList.createKind(
+    QWebChannelAbstractTransport, 'address',
+    make='ritual_list_make_QWebChannelAbstractTransport_ptr',
+    add='ritual_list_add_QWebChannelAbstractTransport_ptr',
+    size='ritual_list_size_QWebChannelAbstractTransport_ptr',
+    at='ritual_list_at_QWebChannelAbstractTransport_ptr',
+    drop='ritual_list_drop_QWebChannelAbstractTransport_ptr',
+)

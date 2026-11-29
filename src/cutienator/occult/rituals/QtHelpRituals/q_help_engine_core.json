@@ -142,6 +142,8 @@
     ],
     "ritual_drop_QHelpEngineCore__QFuture_QStringList": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_15QHelpEngineCore1d": ["address", "address"],
+    "ritual_set_15QHelpEngineCore1d": ["nothing", "address", "address"]
   }
 }

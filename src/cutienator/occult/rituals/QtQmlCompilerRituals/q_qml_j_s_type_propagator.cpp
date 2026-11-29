@@ -5262,3 +5262,24 @@ void ritual_own_ZN20QQmlJSTypePropagator23propagatePropertyLookupERK7QStringi(
       *name,
       lookupIndex);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlJSRegisterContent
+//      QQmlJSTypePropagator::m_returnType
+extern "C" Q_DECL_EXPORT
+QQmlJSRegisterContent *ritual_get_20QQmlJSTypePropagator12m_returnType(
+    QQmlJSTypePropagator *self) {
+  return &self->m_returnType;
+}
+
+//  writes the data member QQmlJSRegisterContent
+//      QQmlJSTypePropagator::m_returnType
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlJSTypePropagator12m_returnType(
+    QQmlJSTypePropagator *self,
+    const QQmlJSRegisterContent *value) {
+  self->m_returnType = *value;
+}

@@ -557,3 +557,64 @@ void ritual_own_ZN30QQuickScrollBarAttachedPrivate13itemDestroyedEP10QQuickItem(
     QQuickItem *item) {
   self->QQuickScrollBarAttachedPrivate::itemDestroyed(item);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickScrollBarAttachedPrivate::QQuickScrollBarAttachedPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickScrollBarAttachedPrivate *ritual_ZN30QQuickScrollBarAttachedPrivateC1Ev() {
+  return new CuteQQuickScrollBarAttachedPrivate();
+}
+
+//  reads the data member QQuickFlickable *
+//      QQuickScrollBarAttachedPrivate::flickable
+extern "C" Q_DECL_EXPORT
+QQuickFlickable *ritual_get_30QQuickScrollBarAttachedPrivate9flickable(
+    QQuickScrollBarAttachedPrivate *self) {
+  return self->flickable;
+}
+
+//  writes the data member QQuickFlickable *
+//      QQuickScrollBarAttachedPrivate::flickable
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickScrollBarAttachedPrivate9flickable(
+    QQuickScrollBarAttachedPrivate *self,
+    QQuickFlickable *value) {
+  self->flickable = value;
+}
+
+//  reads the data member QQuickScrollBar *
+//      QQuickScrollBarAttachedPrivate::horizontal
+extern "C" Q_DECL_EXPORT
+QQuickScrollBar *ritual_get_30QQuickScrollBarAttachedPrivate10horizontal(
+    QQuickScrollBarAttachedPrivate *self) {
+  return self->horizontal;
+}
+
+//  writes the data member QQuickScrollBar *
+//      QQuickScrollBarAttachedPrivate::horizontal
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickScrollBarAttachedPrivate10horizontal(
+    QQuickScrollBarAttachedPrivate *self,
+    QQuickScrollBar *value) {
+  self->horizontal = value;
+}
+
+//  reads the data member QQuickScrollBar *
+//      QQuickScrollBarAttachedPrivate::vertical
+extern "C" Q_DECL_EXPORT
+QQuickScrollBar *ritual_get_30QQuickScrollBarAttachedPrivate8vertical(
+    QQuickScrollBarAttachedPrivate *self) {
+  return self->vertical;
+}
+
+//  writes the data member QQuickScrollBar *
+//      QQuickScrollBarAttachedPrivate::vertical
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickScrollBarAttachedPrivate8vertical(
+    QQuickScrollBarAttachedPrivate *self,
+    QQuickScrollBar *value) {
+  self->vertical = value;
+}

@@ -40,6 +40,97 @@
     "ritual_ZNK17QHttpServerParser25getClientIpAddressAndPortEv": [
       "text", "address"
     ],
-    "ritual_ZN17QHttpServerParserD1Ev": ["nothing", "address"]
+    "ritual_ZN17QHttpServerParserD1Ev": ["nothing", "address"],
+    "ritual_ZN17QHttpServerParserC1ERKS_": ["address", "address"],
+    "ritual_get_17QHttpServerParser4port": ["unsigned short", "address"],
+    "ritual_set_17QHttpServerParser4port": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_17QHttpServerParser12headerParser": ["address", "address"],
+    "ritual_set_17QHttpServerParser12headerParser": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHttpServerParser13remoteAddress": ["address", "address"],
+    "ritual_set_17QHttpServerParser13remoteAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHttpServerParser10remotePort": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_17QHttpServerParser10remotePort": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_17QHttpServerParser12localAddress": ["address", "address"],
+    "ritual_set_17QHttpServerParser12localAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHttpServerParser9localPort": ["unsigned short", "address"],
+    "ritual_set_17QHttpServerParser9localPort": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_17QHttpServerParser6filter": ["address", "address"],
+    "ritual_set_17QHttpServerParser6filter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHttpServerParser3url": ["address", "address"],
+    "ritual_set_17QHttpServerParser3url": ["nothing", "address", "address"],
+    "ritual_get_17QHttpServerParser6method": ["int", "address"],
+    "ritual_set_17QHttpServerParser6method": ["nothing", "address", "int"],
+    "ritual_get_17QHttpServerParser7headers": ["address", "address"],
+    "ritual_set_17QHttpServerParser7headers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHttpServerParser4body": ["address", "address"],
+    "ritual_set_17QHttpServerParser4body": ["nothing", "address", "address"],
+    "ritual_get_17QHttpServerParser8handling": ["bool", "address"],
+    "ritual_set_17QHttpServerParser8handling": ["nothing", "address", "bool"],
+    "ritual_get_17QHttpServerParser10bodyLength": ["long long", "address"],
+    "ritual_set_17QHttpServerParser10bodyLength": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QHttpServerParser11contentRead": ["long long", "address"],
+    "ritual_set_17QHttpServerParser11contentRead": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QHttpServerParser23chunkedTransferEncoding": [
+      "bool", "address"
+    ],
+    "ritual_set_17QHttpServerParser23chunkedTransferEncoding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QHttpServerParser13lastChunkRead": ["bool", "address"],
+    "ritual_set_17QHttpServerParser13lastChunkRead": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QHttpServerParser16currentChunkRead": [
+      "long long", "address"
+    ],
+    "ritual_set_17QHttpServerParser16currentChunkRead": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QHttpServerParser16currentChunkSize": [
+      "long long", "address"
+    ],
+    "ritual_set_17QHttpServerParser16currentChunkSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QHttpServerParser7upgrade": ["bool", "address"],
+    "ritual_set_17QHttpServerParser7upgrade": ["nothing", "address", "bool"],
+    "ritual_get_17QHttpServerParser12majorVersion": ["int", "address"],
+    "ritual_set_17QHttpServerParser12majorVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QHttpServerParser12minorVersion": ["int", "address"],
+    "ritual_set_17QHttpServerParser12minorVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QHttpServerParser8fragment": ["address", "address"],
+    "ritual_set_17QHttpServerParser8fragment": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHttpServerParser10bodyBuffer": ["address", "address"],
+    "ritual_set_17QHttpServerParser10bodyBuffer": [
+      "nothing", "address", "address"
+    ]
   }
 }

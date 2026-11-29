@@ -238,3 +238,69 @@ bool ritual_own_ZN20QQuickCustomAffector14affectParticleEP18QQuickParticleDatad(
       d,
       dt);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickDirection * QQuickCustomAffector::m_position
+extern "C" Q_DECL_EXPORT
+QQuickDirection *ritual_get_20QQuickCustomAffector10m_position(
+    QQuickCustomAffector *self) {
+  return self->m_position;
+}
+
+//  writes the data member QQuickDirection * QQuickCustomAffector::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickCustomAffector10m_position(
+    QQuickCustomAffector *self,
+    QQuickDirection *value) {
+  self->m_position = value;
+}
+
+//  reads the data member QQuickDirection * QQuickCustomAffector::m_velocity
+extern "C" Q_DECL_EXPORT
+QQuickDirection *ritual_get_20QQuickCustomAffector10m_velocity(
+    QQuickCustomAffector *self) {
+  return self->m_velocity;
+}
+
+//  writes the data member QQuickDirection * QQuickCustomAffector::m_velocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickCustomAffector10m_velocity(
+    QQuickCustomAffector *self,
+    QQuickDirection *value) {
+  self->m_velocity = value;
+}
+
+//  reads the data member QQuickDirection *
+//      QQuickCustomAffector::m_acceleration
+extern "C" Q_DECL_EXPORT
+QQuickDirection *ritual_get_20QQuickCustomAffector14m_acceleration(
+    QQuickCustomAffector *self) {
+  return self->m_acceleration;
+}
+
+//  writes the data member QQuickDirection *
+//      QQuickCustomAffector::m_acceleration
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickCustomAffector14m_acceleration(
+    QQuickCustomAffector *self,
+    QQuickDirection *value) {
+  self->m_acceleration = value;
+}
+
+//  reads the data member bool QQuickCustomAffector::m_relative
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickCustomAffector10m_relative(
+    QQuickCustomAffector *self) {
+  return self->m_relative;
+}
+
+//  writes the data member bool QQuickCustomAffector::m_relative
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickCustomAffector10m_relative(
+    QQuickCustomAffector *self,
+    bool value) {
+  self->m_relative = value;
+}

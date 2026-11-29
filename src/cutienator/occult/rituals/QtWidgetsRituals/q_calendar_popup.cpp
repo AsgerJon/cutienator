@@ -654,3 +654,54 @@ bool ritual_own_ZN14QCalendarPopup5eventEP6QEvent(
 }
 
 #endif  // QT_CONFIG(datetimeedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(datetimeedit)
+
+//  reads the data member QDate QCalendarPopup::oldDate
+extern "C" Q_DECL_EXPORT
+QDate *ritual_get_14QCalendarPopup7oldDate(QCalendarPopup *self) {
+  return &self->oldDate;
+}
+
+//  writes the data member QDate QCalendarPopup::oldDate
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QCalendarPopup7oldDate(
+    QCalendarPopup *self,
+    const QDate *value) {
+  self->oldDate = *value;
+}
+
+//  reads the data member bool QCalendarPopup::dateChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QCalendarPopup11dateChanged(QCalendarPopup *self) {
+  return self->dateChanged;
+}
+
+//  writes the data member bool QCalendarPopup::dateChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QCalendarPopup11dateChanged(
+    QCalendarPopup *self,
+    bool value) {
+  self->dateChanged = value;
+}
+
+//  reads the data member QCalendar QCalendarPopup::calendarSystem
+extern "C" Q_DECL_EXPORT
+QCalendar *ritual_get_14QCalendarPopup14calendarSystem(
+    QCalendarPopup *self) {
+  return &self->calendarSystem;
+}
+
+//  writes the data member QCalendar QCalendarPopup::calendarSystem
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QCalendarPopup14calendarSystem(
+    QCalendarPopup *self,
+    const QCalendar *value) {
+  self->calendarSystem = *value;
+}
+
+#endif  // QT_CONFIG(datetimeedit)

@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -39,9 +40,10 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::QRenderPassFilter that has a ritual and
-  that Python can call so far, 7 names in all: 'metaObject', 'tr',
-  'addMatch', 'removeMatch', 'addParameter', 'removeParameter', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 9 names in all: 'metaObject', 'tr',
+  'matchAny', 'addMatch', 'removeMatch', 'addParameter', 'removeParameter',
+  'parameters', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,10 +54,6 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QRenderPassFilter::~QRenderPassFilter()': the
     destructor: Python never removes a C++ Qt3DRender::QRenderPassFilter.
-  - Qt's 'QList<QFilterKey *> Qt3DRender::QRenderPassFilter::matchAny()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QList<QParameter *> Qt3DRender::QRenderPassFilter::parameters()
-    const': gives a type Python has no way to take yet.
   - Qt's 'const QRenderPassFilterPrivate
     *Qt3DRender::QRenderPassFilter::d_func() const': takes in Python what
     'QRenderPassFilterPrivate *Qt3DRender::QRenderPassFilter::d_func()'
@@ -80,9 +78,6 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
   - Qt tells when it has removed the C++ Qt3DRender::QRenderPassFilter. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QRenderPassFilter that has no cute function
-    yet, 'matchAny', 'parameters', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,6 +175,46 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def matchAny(self) -> QList[Qt3DRender.QFilterKey]:
+    """
+    Calls Qt's 'QList<QFilterKey *> Qt3DRender::QRenderPassFilter::matchAny()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrenderpassfilter.html#matchAny
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QFilterKey]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QFilterKey *> Qt3DRender::QRenderPassFilter::matchAny() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender17QRenderPassFilter8matchAnyEv',
+    )
+    return QList[Qt3DRender.QFilterKey]._cuteOwning(address)
+
+  def parameters(self) -> QList[Qt3DRender.QParameter]:
+    """
+    Calls Qt's 'QList<QParameter *>
+    Qt3DRender::QRenderPassFilter::parameters() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrenderpassfilter.html#parameters
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QParameter]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QParameter *> Qt3DRender::QRenderPassFilter::parameters() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender17QRenderPassFilter10parametersEv',
+    )
+    return QList[Qt3DRender.QParameter]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,27 +435,3 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
         'ritual_ZN10Qt3DRender17QRenderPassFilter6d_funcEv',
     )
     return Qt3DRender.QRenderPassFilterPrivate._cuteAt(address)
-
-  @staticmethod
-  def matchAny(*__, **_) -> Never:
-    """
-    Qt's 'QList<QFilterKey *> Qt3DRender::QRenderPassFilter::matchAny()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QRenderPassFilter.matchAny' has no cute function yet. "
-        "Qt's 'QList<QFilterKey *> "
-        "Qt3DRender::QRenderPassFilter::matchAny() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def parameters(*__, **_) -> Never:
-    """
-    Qt's 'QList<QParameter *> Qt3DRender::QRenderPassFilter::parameters()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QRenderPassFilter.parameters' has no cute function "
-        "yet. Qt's 'QList<QParameter *> "
-        "Qt3DRender::QRenderPassFilter::parameters() const': gives a type "
-        "Python has no way to take yet.")

@@ -304,6 +304,18 @@ class QOpcUaDeleteReferenceItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaDeleteReferenceItem:
+    """
+    Gives a new QOpcUaDeleteReferenceItem made by Qt's copy constructor: a
+    C++ QOpcUaDeleteReferenceItem of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QOpcUaDeleteReferenceItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaDeleteReferenceItem:
+    """As '__copy__': C++ copies a QOpcUaDeleteReferenceItem whole."""
+    return QOpcUaDeleteReferenceItem(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +47,9 @@ class WaitFence(Qt3DRender.Render.FrameGraphNode):
 
   Every function of Qt's Qt3DRender::Render::WaitFence that has a ritual and
   that Python can call so far, 2 names in all: 'data', 'syncFromFrontEnd'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::WaitFence that Python can read are attributes, 1 in
+  all: 'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,9 +86,11 @@ class WaitFence(Qt3DRender.Render.FrameGraphNode):
     What exists
     -----------
 
-    No function of Qt's Qt3DRender::Render::WaitFence::Data yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's Qt3DRender::Render::WaitFence::Data yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    Qt3DRender::Render::WaitFence::Data that Python can read are attributes,
+    4 in all: 'handleType', 'handle', 'waitOnCPU', 'timeout'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -129,6 +136,16 @@ class WaitFence(Qt3DRender.Render.FrameGraphNode):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's Qt3DRender::Render::WaitFence::Data, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    handleType = Field()
+    handle = Field()
+    waitOnCPU = Field()
+    timeout = Field()
 
     #  Virtual Variables
 
@@ -136,9 +153,129 @@ class WaitFence(Qt3DRender.Render.FrameGraphNode):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @handleType.GET
+    def _getHandleType(self) -> Qt3DRender.QWaitFence.HandleType:
+      """
+      Reads Qt's data member 'Qt3DRender::QWaitFence::HandleType
+      Qt3DRender::Render::WaitFence::Data::handleType'.
+      """
+      #  reads the data member QWaitFence::HandleType
+      #      Qt3DRender::Render::WaitFence::Data::handleType
+      return Qt3DRender.QWaitFence.HandleType(self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render9WaitFence4Data10handleType',
+      ))
+
+    @handle.GET
+    def _getHandle(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant
+      Qt3DRender::Render::WaitFence::Data::handle' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      Qt3DRender::Render::WaitFence::Data. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QVariant
+      #      Qt3DRender::Render::WaitFence::Data::handle
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render9WaitFence4Data6handle',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
+    @waitOnCPU.GET
+    def _getWaitOnCPU(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Qt3DRender::Render::WaitFence::Data::waitOnCPU'.
+      """
+      #  reads the data member bool
+      #      Qt3DRender::Render::WaitFence::Data::waitOnCPU
+      return self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render9WaitFence4Data9waitOnCPU',
+      )
+
+    @timeout.GET
+    def _getTimeout(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      Qt3DRender::Render::WaitFence::Data::timeout'.
+      """
+      #  reads the data member quint64
+      #      Qt3DRender::Render::WaitFence::Data::timeout
+      return self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render9WaitFence4Data7timeout',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @handleType.SET
+    def _setHandleType(
+        self,
+        value: Qt3DRender.QWaitFence.HandleType,
+    ) -> None:
+      """
+      Writes Qt's data member 'Qt3DRender::QWaitFence::HandleType
+      Qt3DRender::Render::WaitFence::Data::handleType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt3DRender.QWaitFence.HandleType):
+        raise TypeException(
+            'handleType', value, Qt3DRender.QWaitFence.HandleType)
+      #  writes the data member QWaitFence::HandleType
+      #      Qt3DRender::Render::WaitFence::Data::handleType
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender6Render9WaitFence4Data10handleType',
+          value.value,
+      )
+
+    @handle.SET
+    def _setHandle(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant
+      Qt3DRender::Render::WaitFence::Data::handle'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('handle', value, QVariant)
+      #  writes the data member QVariant
+      #      Qt3DRender::Render::WaitFence::Data::handle
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender6Render9WaitFence4Data6handle',
+          self._valueOf(value),
+      )
+
+    @waitOnCPU.SET
+    def _setWaitOnCPU(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Qt3DRender::Render::WaitFence::Data::waitOnCPU'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('waitOnCPU', value, bool)
+      #  writes the data member bool
+      #      Qt3DRender::Render::WaitFence::Data::waitOnCPU
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender6Render9WaitFence4Data9waitOnCPU', value,
+      )
+
+    @timeout.SET
+    def _setTimeout(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      Qt3DRender::Render::WaitFence::Data::timeout'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('timeout', value, int)
+      #  writes the data member quint64
+      #      Qt3DRender::Render::WaitFence::Data::timeout
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender6Render9WaitFence4Data7timeout', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,9 +285,61 @@ class WaitFence(Qt3DRender.Render.FrameGraphNode):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Data:
+      """
+      Gives a new Qt3DRender::Render::WaitFence::Data made by Qt's copy
+      constructor: a C++ Qt3DRender::Render::WaitFence::Data of its own,
+      which Python owns, holding what this one holds.
+      """
+      return WaitFence.Data(self)
+
+    def __deepcopy__(self, memo: dict) -> Data:
+      """As '__copy__': C++ copies a Qt3DRender::Render::WaitFence::Data whole."""
+      return WaitFence.Data(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DRender::Render::WaitFence::Data::Data()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-render-waitfence-data.html#Data
+      """
+      #  Qt3DRender::Render::WaitFence::Data::Data()
+      self._noteCreation(WaitFence.Data, lambda: Rituals.call(
+          'ritual_ZN10Qt3DRender6Render9WaitFence4DataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: WaitFence.Data) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DRender::Render::WaitFence::Data::Data(const
+      Qt3DRender::Render::WaitFence::Data &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-render-waitfence-data.html#Data
+
+      Parameters
+      ----------
+
+      other : WaitFence.Data
+        Passed on as a value: Qt reads the C++
+        Qt3DRender::Render::WaitFence::Data, which stays Python's own.
+      """
+      #  Qt3DRender::Render::WaitFence::Data::Data(const
+      #      Qt3DRender::Render::WaitFence::Data &other)
+      self._noteCreation(WaitFence.Data, lambda: Rituals.call(
+          'ritual_ZN10Qt3DRender6Render9WaitFence4DataC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,12 +383,33 @@ class WaitFence(Qt3DRender.Render.FrameGraphNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::WaitFence, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.GET
+  def _getM_data(self) -> Data:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::WaitFence::Data
+    Qt3DRender::Render::WaitFence::m_data' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Qt3DRender::Render::WaitFence. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Data Qt3DRender::Render::WaitFence::m_data
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render9WaitFence6m_data',
+    )
+    return Qt3DRender.Render.WaitFence.Data._cuteInside(address, self)
 
   def data(self) -> Data:
     """
@@ -224,6 +434,21 @@ class WaitFence(Qt3DRender.Render.FrameGraphNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.SET
+  def _setM_data(self, value: Data) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::WaitFence::Data
+    Qt3DRender::Render::WaitFence::m_data'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.Render.WaitFence.Data):
+      raise TypeException('m_data', value, Qt3DRender.Render.WaitFence.Data)
+    #  writes the data member Data Qt3DRender::Render::WaitFence::m_data
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render9WaitFence6m_data',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

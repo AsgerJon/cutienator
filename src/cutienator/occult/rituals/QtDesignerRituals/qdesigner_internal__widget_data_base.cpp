@@ -507,3 +507,24 @@ int ritual_own_ZNK18qdesigner_internal14WidgetDataBase13indexOfObjectEP7QObjectb
       o,
       resolveName);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::WidgetDataBase::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal14WidgetDataBase6m_core(
+    qdesigner_internal::WidgetDataBase *self) {
+  return self->m_core;
+}
+
+//  writes the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::WidgetDataBase::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14WidgetDataBase6m_core(
+    qdesigner_internal::WidgetDataBase *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = value;
+}

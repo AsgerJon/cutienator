@@ -13,3 +13,38 @@ void ritual_ZN3QV44Moth5Instr22instr_SetUnwindHandlerD1Ev(
     QV4::Moth::Instr::instr_SetUnwindHandler *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_SetUnwindHandler::instr_SetUnwindHandler()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_SetUnwindHandler *ritual_ZN3QV44Moth5Instr22instr_SetUnwindHandlerC1Ev() {
+  return new QV4::Moth::Instr::instr_SetUnwindHandler();
+}
+
+//  QV4::Moth::Instr::instr_SetUnwindHandler::instr_SetUnwindHandler(const
+//      QV4::Moth::Instr::instr_SetUnwindHandler &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_SetUnwindHandler *ritual_ZN3QV44Moth5Instr22instr_SetUnwindHandlerC1ERKS2_(
+    const QV4::Moth::Instr::instr_SetUnwindHandler *other) {
+  return new QV4::Moth::Instr::instr_SetUnwindHandler(*other);
+}
+
+//  reads the data member int
+//      QV4::Moth::Instr::instr_SetUnwindHandler::offset
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr22instr_SetUnwindHandler6offset(
+    QV4::Moth::Instr::instr_SetUnwindHandler *self) {
+  return self->offset;
+}
+
+//  writes the data member int
+//      QV4::Moth::Instr::instr_SetUnwindHandler::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr22instr_SetUnwindHandler6offset(
+    QV4::Moth::Instr::instr_SetUnwindHandler *self,
+    int value) {
+  self->offset = value;
+}

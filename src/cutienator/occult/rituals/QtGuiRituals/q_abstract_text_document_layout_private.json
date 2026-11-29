@@ -32,6 +32,30 @@
     ],
     "ritual_ZN34QAbstractTextDocumentLayoutPrivate19_q_handlerDestroyedEP7QObject": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_34QAbstractTextDocumentLayoutPrivate8handlers": [
+      "address", "address"
+    ],
+    "ritual_set_34QAbstractTextDocumentLayoutPrivate8handlers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QAbstractTextDocumentLayoutPrivate11paintDevice": [
+      "address", "address"
+    ],
+    "ritual_set_34QAbstractTextDocumentLayoutPrivate11paintDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QAbstractTextDocumentLayoutPrivate8document": [
+      "address", "address"
+    ],
+    "ritual_set_34QAbstractTextDocumentLayoutPrivate8document": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QAbstractTextDocumentLayoutPrivate10docPrivate": [
+      "address", "address"
+    ],
+    "ritual_set_34QAbstractTextDocumentLayoutPrivate10docPrivate": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -29,6 +29,24 @@
     ],
     "ritual_take_QDBusMenuConnection": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_19QDBusMenuConnection13m_serviceName": ["text", "address"],
+    "ritual_set_19QDBusMenuConnection13m_serviceName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QDBusMenuConnection12m_connection": ["address", "address"],
+    "ritual_set_19QDBusMenuConnection12m_connection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QDBusMenuConnection13m_dbusWatcher": ["address", "address"],
+    "ritual_set_19QDBusMenuConnection13m_dbusWatcher": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QDBusMenuConnection19m_watcherRegistered": [
+      "bool", "address"
+    ],
+    "ritual_set_19QDBusMenuConnection19m_watcherRegistered": [
+      "nothing", "address", "bool"
     ]
   }
 }

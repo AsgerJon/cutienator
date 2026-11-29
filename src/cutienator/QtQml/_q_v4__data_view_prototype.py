@@ -37,8 +37,9 @@ class DataViewPrototype(QV4.Object):
   What has no ritual
   ------------------
 
-  10 of the 10 functions Qt declares: 6 a template; 3 leans on 'QV4; 1 leans
-  on 'unsigned long long QV4.
+  11 of the 11 functions Qt declares: 6 a template; 3 leans on 'QV4; 1 the
+  compiler refuses its ritual as it would be written here; 1 leans on
+  'unsigned long long QV4.
 
   What to expect
   --------------
@@ -52,7 +53,7 @@ class DataViewPrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::DataViewPrototype.
   - Each name of Qt's QV4::DataViewPrototype that has no cute function yet,
-    'init', 'method_get', 'method_getChar', 'method_getFloat',
+    '__init__', 'init', 'method_get', 'method_getChar', 'method_getFloat',
     'method_get_buffer', 'method_get_byteLength', 'method_get_byteOffset',
     'method_set', 'method_setChar', 'method_setFloat', holds a function that
     raises 'NotImplementedError', and its docstring says why.
@@ -97,6 +98,20 @@ class DataViewPrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::DataViewPrototype::DataViewPrototype()': the compiler refuses
+    its ritual as it would be written here: call to implicitly-deleted
+    default constructor of 'QV4::DataViewPrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.DataViewPrototype.__init__' has no cute function yet. Qt's "
+        "'QV4::DataViewPrototype::DataViewPrototype()': the compiler "
+        "refuses its ritual as it would be written here: call to "
+        "implicitly-deleted default constructor of 'QV4::DataViewPrototype'."
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

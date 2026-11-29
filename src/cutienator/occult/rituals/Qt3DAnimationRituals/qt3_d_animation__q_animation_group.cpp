@@ -167,3 +167,45 @@ void ritual_drop_Qt3DAnimation_QAnimationGroup__QList_Qt3DAnimation_QAbstractAni
     QList<Qt3DAnimation::QAbstractAnimation *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<Qt3DAnimation::QAnimationGroup *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::QAnimationGroup *> *ritual_list_make_Qt3DAnimation__QAnimationGroup_ptr() {
+  return new QList<Qt3DAnimation::QAnimationGroup *>();
+}
+
+//  void QList<Qt3DAnimation::QAnimationGroup *>::append(const
+//      Qt3DAnimation::QAnimationGroup * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DAnimation__QAnimationGroup_ptr(
+    QList<Qt3DAnimation::QAnimationGroup *> *self,
+    Qt3DAnimation::QAnimationGroup *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DAnimation::QAnimationGroup *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DAnimation__QAnimationGroup_ptr(
+    const QList<Qt3DAnimation::QAnimationGroup *> *self) {
+  return self->size();
+}
+
+//  const Qt3DAnimation::QAnimationGroup *
+//      &QList<Qt3DAnimation::QAnimationGroup *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAnimationGroup *ritual_list_at_Qt3DAnimation__QAnimationGroup_ptr(
+    const QList<Qt3DAnimation::QAnimationGroup *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DAnimation::QAnimationGroup *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DAnimation__QAnimationGroup_ptr(
+    QList<Qt3DAnimation::QAnimationGroup *> *self) {
+  delete self;
+}

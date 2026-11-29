@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,9 @@ class DomSize(CuteMixin, metaclass=MetaCute):
   so far, 10 names in all: 'read', 'write', 'elementWidth',
   'setElementWidth', 'hasElementWidth', 'clearElementWidth', 'elementHeight',
   'setElementHeight', 'hasElementHeight', 'clearElementHeight'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  DomSize that Python can read are attributes, 3 in all: 'm_children',
+  'm_width', 'm_height'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,12 +87,44 @@ class DomSize(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomSize, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_children = Field()
+  m_width = Field()
+  m_height = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomSize::m_children'.
+    """
+    #  reads the data member uint DomSize::m_children
+    return self.uglySide.call('ritual_get_7DomSize10m_children')
+
+  @m_width.GET
+  def _getM_width(self) -> int:
+    """
+    Reads Qt's data member 'int DomSize::m_width'.
+    """
+    #  reads the data member int DomSize::m_width
+    return self.uglySide.call('ritual_get_7DomSize7m_width')
+
+  @m_height.GET
+  def _getM_height(self) -> int:
+    """
+    Reads Qt's data member 'int DomSize::m_height'.
+    """
+    #  reads the data member int DomSize::m_height
+    return self.uglySide.call('ritual_get_7DomSize8m_height')
 
   def elementWidth(self) -> int:
     """
@@ -129,6 +165,39 @@ class DomSize(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomSize::m_children'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomSize::m_children
+    self.uglySide.call('ritual_set_7DomSize10m_children', value)
+
+  @m_width.SET
+  def _setM_width(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomSize::m_width'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_width', value, int)
+    #  writes the data member int DomSize::m_width
+    self.uglySide.call('ritual_set_7DomSize7m_width', value)
+
+  @m_height.SET
+  def _setM_height(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomSize::m_height'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_height', value, int)
+    #  writes the data member int DomSize::m_height
+    self.uglySide.call('ritual_set_7DomSize8m_height', value)
 
   @overload(int)
   def setElementWidth(self, a: int) -> None:

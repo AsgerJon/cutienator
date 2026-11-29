@@ -24,3 +24,49 @@ void ritual_ZN22QGuiApplicationPrivate20SynthesizedMouseDataD1Ev(
     QGuiApplicationPrivate::SynthesizedMouseData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGuiApplicationPrivate::SynthesizedMouseData::SynthesizedMouseData(const
+//      QGuiApplicationPrivate::SynthesizedMouseData &other)
+extern "C" Q_DECL_EXPORT
+QGuiApplicationPrivate::SynthesizedMouseData *ritual_ZN22QGuiApplicationPrivate20SynthesizedMouseDataC1ERKS0_(
+    const QGuiApplicationPrivate::SynthesizedMouseData *other) {
+  return new QGuiApplicationPrivate::SynthesizedMouseData(*other);
+}
+
+//  reads the data member QPointF
+//      QGuiApplicationPrivate::SynthesizedMouseData::pos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QGuiApplicationPrivate20SynthesizedMouseData3pos(
+    QGuiApplicationPrivate::SynthesizedMouseData *self) {
+  return &self->pos;
+}
+
+//  writes the data member QPointF
+//      QGuiApplicationPrivate::SynthesizedMouseData::pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate20SynthesizedMouseData3pos(
+    QGuiApplicationPrivate::SynthesizedMouseData *self,
+    const QPointF *value) {
+  self->pos = *value;
+}
+
+//  reads the data member QPointF
+//      QGuiApplicationPrivate::SynthesizedMouseData::screenPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QGuiApplicationPrivate20SynthesizedMouseData9screenPos(
+    QGuiApplicationPrivate::SynthesizedMouseData *self) {
+  return &self->screenPos;
+}
+
+//  writes the data member QPointF
+//      QGuiApplicationPrivate::SynthesizedMouseData::screenPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate20SynthesizedMouseData9screenPos(
+    QGuiApplicationPrivate::SynthesizedMouseData *self,
+    const QPointF *value) {
+  self->screenPos = *value;
+}

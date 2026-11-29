@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import Qt3DRender
@@ -34,7 +36,9 @@ class QClipPlanePrivate(Qt3DRender.QRenderStatePrivate):
   -----------
 
   No function of Qt's Qt3DRender::QClipPlanePrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QClipPlanePrivate that Python can read are attributes, 3 in
+  all: 'm_planeIndex', 'm_normal', 'm_distance'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -71,6 +75,14 @@ class QClipPlanePrivate(Qt3DRender.QRenderStatePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QClipPlanePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_planeIndex = Field()
+  m_normal = Field()
+  m_distance = Field()
 
   #  Virtual Variables
 
@@ -78,9 +90,91 @@ class QClipPlanePrivate(Qt3DRender.QRenderStatePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_planeIndex.GET
+  def _getM_planeIndex(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DRender::QClipPlanePrivate::m_planeIndex'.
+    """
+    #  reads the data member int Qt3DRender::QClipPlanePrivate::m_planeIndex
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender17QClipPlanePrivate12m_planeIndex',
+    )
+
+  @m_normal.GET
+  def _getM_normal(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DRender::QClipPlanePrivate::m_normal' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::QClipPlanePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DRender::QClipPlanePrivate::m_normal
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender17QClipPlanePrivate8m_normal',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_distance.GET
+  def _getM_distance(self) -> float:
+    """
+    Reads Qt's data member 'float Qt3DRender::QClipPlanePrivate::m_distance'.
+    """
+    #  reads the data member float Qt3DRender::QClipPlanePrivate::m_distance
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender17QClipPlanePrivate10m_distance',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_planeIndex.SET
+  def _setM_planeIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::QClipPlanePrivate::m_planeIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_planeIndex', value, int)
+    #  writes the data member int Qt3DRender::QClipPlanePrivate::m_planeIndex
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17QClipPlanePrivate12m_planeIndex', value,
+    )
+
+  @m_normal.SET
+  def _setM_normal(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DRender::QClipPlanePrivate::m_normal'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_normal', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DRender::QClipPlanePrivate::m_normal
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17QClipPlanePrivate8m_normal',
+        self._valueOf(value),
+    )
+
+  @m_distance.SET
+  def _setM_distance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::QClipPlanePrivate::m_distance'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_distance', value, int, float)
+    #  writes the data member float Qt3DRender::QClipPlanePrivate::m_distance
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17QClipPlanePrivate10m_distance', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

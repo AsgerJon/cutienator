@@ -20,3 +20,26 @@ void ritual_ZN15QQmlLocaleEnumsD1Ev(QQmlLocaleEnums *self) {
 
 #endif  // QT_CONFIG(qml_locale)
 #endif  // QT_CONFIG(qml_locale)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_locale)
+#if QT_CONFIG(qml_locale)
+
+//  QQmlLocaleEnums::QQmlLocaleEnums()
+extern "C" Q_DECL_EXPORT
+QQmlLocaleEnums *ritual_ZN15QQmlLocaleEnumsC1Ev() {
+  return new QQmlLocaleEnums();
+}
+
+//  QQmlLocaleEnums::QQmlLocaleEnums(const QQmlLocaleEnums &other)
+extern "C" Q_DECL_EXPORT
+QQmlLocaleEnums *ritual_ZN15QQmlLocaleEnumsC1ERKS_(
+    const QQmlLocaleEnums *other) {
+  return new QQmlLocaleEnums(*other);
+}
+
+#endif  // QT_CONFIG(qml_locale)
+#endif  // QT_CONFIG(qml_locale)

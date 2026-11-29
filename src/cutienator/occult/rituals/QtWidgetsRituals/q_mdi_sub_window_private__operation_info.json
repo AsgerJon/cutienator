@@ -10,6 +10,33 @@
     ],
     "ritual_ZN20QMdiSubWindowPrivate13OperationInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QMdiSubWindowPrivate13OperationInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate13OperationInfo11changeFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate13OperationInfo11changeFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate13OperationInfo11cursorShape": [
+      "int", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate13OperationInfo11cursorShape": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate13OperationInfo6region": [
+      "address", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate13OperationInfo6region": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate13OperationInfo5hover": [
+      "bool", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate13OperationInfo5hover": [
+      "nothing", "address", "bool"
     ]
   }
 }

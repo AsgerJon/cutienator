@@ -77,6 +77,8 @@
     "ritual_ZNK9QSqlQuery13executedQueryEv": ["text", "address"],
     "ritual_ZNK9QSqlQuery12lastInsertIdEv": ["address", "address"],
     "ritual_ZN9QSqlQuery6finishEv": ["nothing", "address"],
-    "ritual_ZN9QSqlQuery10nextResultEv": ["bool", "address"]
+    "ritual_ZN9QSqlQuery10nextResultEv": ["bool", "address"],
+    "ritual_get_9QSqlQuery1d": ["address", "address"],
+    "ritual_set_9QSqlQuery1d": ["nothing", "address", "address"]
   }
 }

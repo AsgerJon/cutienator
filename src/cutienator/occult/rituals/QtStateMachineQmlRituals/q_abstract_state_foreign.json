@@ -11,6 +11,8 @@
     "ritual_ZN21QAbstractStateForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QAbstractStateForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN21QAbstractStateForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN21QAbstractStateForeignC1Ev": ["address"],
+    "ritual_ZN21QAbstractStateForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -37,8 +38,7 @@ class QPlatformInputContextFactory(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QPlatformInputContextFactory that has a ritual and
   that Python can call so far, 3 names in all: 'keys', 'requested', 'create'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -229,9 +229,60 @@ class QPlatformInputContextFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlatformInputContextFactory:
+    """
+    Gives a new QPlatformInputContextFactory made by Qt's copy constructor: a
+    C++ QPlatformInputContextFactory of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QPlatformInputContextFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlatformInputContextFactory:
+    """As '__copy__': C++ copies a QPlatformInputContextFactory whole."""
+    return QPlatformInputContextFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformInputContextFactory::QPlatformInputContextFactory()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatforminputcontextfactory.html
+    """
+    #  QPlatformInputContextFactory::QPlatformInputContextFactory()
+    self._noteCreation(QPlatformInputContextFactory, lambda: Rituals.call(
+        'ritual_ZN28QPlatformInputContextFactoryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlatformInputContextFactory) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformInputContextFactory::QPlatformInputContextFactory(const
+    QPlatformInputContextFactory &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatforminputcontextfactory.html
+
+    Parameters
+    ----------
+
+    other : QPlatformInputContextFactory
+      Passed on as a value: Qt reads the C++ QPlatformInputContextFactory,
+      which stays Python's own.
+    """
+    #  QPlatformInputContextFactory::QPlatformInputContextFactory(const
+    #      QPlatformInputContextFactory &other)
+    self._noteCreation(QPlatformInputContextFactory, lambda: Rituals.call(
+        'ritual_ZN28QPlatformInputContextFactoryC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

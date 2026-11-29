@@ -36,6 +36,7 @@
     "ritual_ZN21QQmlMarginsFValueType9setBottomEd": [
       "nothing", "address", "double"
     ],
-    "ritual_ZN21QQmlMarginsFValueTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN21QQmlMarginsFValueTypeD1Ev": ["nothing", "address"],
+    "ritual_ZN21QQmlMarginsFValueTypeC1ERKS_": ["address", "address"]
   }
 }

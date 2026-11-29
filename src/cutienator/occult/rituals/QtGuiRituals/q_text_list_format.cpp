@@ -100,3 +100,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QTextListFormatD1Ev(QTextListFormat *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextListFormat::QTextListFormat(const QTextListFormat &other)
+extern "C" Q_DECL_EXPORT
+QTextListFormat *ritual_ZN15QTextListFormatC1ERKS_(
+    const QTextListFormat *other) {
+  return new QTextListFormat(*other);
+}

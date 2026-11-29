@@ -76,6 +76,8 @@
     ],
     "ritual_ZN12QDBusMessageC1ER19QDBusMessagePrivate": [
       "address", "address"
-    ]
+    ],
+    "ritual_get_12QDBusMessage5d_ptr": ["address", "address"],
+    "ritual_set_12QDBusMessage5d_ptr": ["nothing", "address", "address"]
   }
 }

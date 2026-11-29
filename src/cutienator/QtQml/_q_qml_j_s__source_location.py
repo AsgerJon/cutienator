@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -40,7 +43,10 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
   Python can call so far, 10 names in all: 'qSizeTypeCanHoldQuint32',
   'fromQSizeType', 'offsetFrom', 'isValid', 'begin', 'end',
   'startZeroLengthLocation', 'endZeroLengthLocation', '__eq__', '__ne__'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QQmlJS::SourceLocation that Python can read are attributes, 4 in all:
+  'offset', 'length', 'startLine', 'startColumn'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,7 +62,7 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 14 functions Qt declares: 1 a template.
+  1 of the 15 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -197,12 +203,55 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::SourceLocation, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  offset = Field()
+  length = Field()
+  startLine = Field()
+  startColumn = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @offset.GET
+  def _getOffset(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlJS::SourceLocation::offset'.
+    """
+    #  reads the data member quint32 QQmlJS::SourceLocation::offset
+    return self.uglySide.call('ritual_get_6QQmlJS14SourceLocation6offset')
+
+  @length.GET
+  def _getLength(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlJS::SourceLocation::length'.
+    """
+    #  reads the data member quint32 QQmlJS::SourceLocation::length
+    return self.uglySide.call('ritual_get_6QQmlJS14SourceLocation6length')
+
+  @startLine.GET
+  def _getStartLine(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlJS::SourceLocation::startLine'.
+    """
+    #  reads the data member quint32 QQmlJS::SourceLocation::startLine
+    return self.uglySide.call('ritual_get_6QQmlJS14SourceLocation9startLine')
+
+  @startColumn.GET
+  def _getStartColumn(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlJS::SourceLocation::startColumn'.
+    """
+    #  reads the data member quint32 QQmlJS::SourceLocation::startColumn
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS14SourceLocation11startColumn',
+    )
 
   def isValid(self) -> bool:
     """
@@ -288,6 +337,52 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @offset.SET
+  def _setOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlJS::SourceLocation::offset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('offset', value, int)
+    #  writes the data member quint32 QQmlJS::SourceLocation::offset
+    self.uglySide.call('ritual_set_6QQmlJS14SourceLocation6offset', value)
+
+  @length.SET
+  def _setLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlJS::SourceLocation::length'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('length', value, int)
+    #  writes the data member quint32 QQmlJS::SourceLocation::length
+    self.uglySide.call('ritual_set_6QQmlJS14SourceLocation6length', value)
+
+  @startLine.SET
+  def _setStartLine(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlJS::SourceLocation::startLine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('startLine', value, int)
+    #  writes the data member quint32 QQmlJS::SourceLocation::startLine
+    self.uglySide.call('ritual_set_6QQmlJS14SourceLocation9startLine', value)
+
+  @startColumn.SET
+  def _setStartColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlJS::SourceLocation::startColumn'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('startColumn', value, int)
+    #  writes the data member quint32 QQmlJS::SourceLocation::startColumn
+    self.uglySide.call(
+        'ritual_set_6QQmlJS14SourceLocation11startColumn', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,6 +390,18 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> SourceLocation:
+    """
+    Gives a new QQmlJS::SourceLocation made by Qt's copy constructor: a C++
+    QQmlJS::SourceLocation of its own, which Python owns, holding what this
+    one holds.
+    """
+    return SourceLocation(self)
+
+  def __deepcopy__(self, memo: dict) -> SourceLocation:
+    """As '__copy__': C++ copies a QQmlJS::SourceLocation whole."""
+    return SourceLocation(self)
 
   @overload(THIS)
   def __eq__(self, b: SourceLocation) -> bool:
@@ -404,6 +511,29 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
         offset, length, line, column,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: SourceLocation) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::SourceLocation::SourceLocation(const QQmlJS::SourceLocation
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-sourcelocation.html#SourceLocation
+
+    Parameters
+    ----------
+
+    other : SourceLocation
+      Passed on as a value: Qt reads the C++ QQmlJS::SourceLocation, which
+      stays Python's own.
+    """
+    #  QQmlJS::SourceLocation::SourceLocation(const QQmlJS::SourceLocation
+    #      &other)
+    self._noteCreation(SourceLocation, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS14SourceLocationC1ERKS0_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -449,3 +579,16 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
         "QQmlJS::SourceLocation::rowAndColumnFrom(QStringView text, quint32 "
         "offset, const SourceLocation &startHint)': gives a type Python has "
         "no way to take yet.")
+
+
+#  Qt's 'QList<QQmlJS::SourceLocation>': the list of QQmlJS::SourceLocation,
+#  which 'QList[SourceLocation]' gives. It is made here, so that there is one
+#  as soon as there can be a QQmlJS::SourceLocation.
+QList.createKind(
+    SourceLocation, 'value',
+    make='ritual_list_make_QQmlJS__SourceLocation',
+    add='ritual_list_add_QQmlJS__SourceLocation',
+    size='ritual_list_size_QQmlJS__SourceLocation',
+    at='ritual_list_at_QQmlJS__SourceLocation',
+    drop='ritual_list_drop_QQmlJS__SourceLocation',
+)

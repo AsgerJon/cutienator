@@ -42,6 +42,15 @@
       "bool", "address", "address"
     ],
     "ritual_ZN12RotationDataD1Ev": ["nothing", "address"],
-    "ritual_drop_RotationData__QMatrix3x3": ["nothing", "address"]
+    "ritual_drop_RotationData__QMatrix3x3": ["nothing", "address"],
+    "ritual_ZN12RotationDataC1ERKS_": ["address", "address"],
+    "ritual_get_12RotationData9m_quatRot": ["address", "address"],
+    "ritual_set_12RotationData9m_quatRot": ["nothing", "address", "address"],
+    "ritual_get_12RotationData10m_eulerRot": ["address", "address"],
+    "ritual_set_12RotationData10m_eulerRot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12RotationData7m_dirty": ["int", "address"],
+    "ritual_set_12RotationData7m_dirty": ["nothing", "address", "int"]
   }
 }

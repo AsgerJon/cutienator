@@ -279,3 +279,37 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST11CaseClauses18lastSourceLocati
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::CaseClauses::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member CaseClause * QQmlJS::AST::CaseClauses::clause
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::CaseClause *ritual_get_6QQmlJS3AST11CaseClauses6clause(
+    QQmlJS::AST::CaseClauses *self) {
+  return self->clause;
+}
+
+//  writes the data member CaseClause * QQmlJS::AST::CaseClauses::clause
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST11CaseClauses6clause(
+    QQmlJS::AST::CaseClauses *self,
+    QQmlJS::AST::CaseClause *value) {
+  self->clause = value;
+}
+
+//  reads the data member CaseClauses * QQmlJS::AST::CaseClauses::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::CaseClauses *ritual_get_6QQmlJS3AST11CaseClauses4next(
+    QQmlJS::AST::CaseClauses *self) {
+  return self->next;
+}
+
+//  writes the data member CaseClauses * QQmlJS::AST::CaseClauses::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST11CaseClauses4next(
+    QQmlJS::AST::CaseClauses *self,
+    QQmlJS::AST::CaseClauses *value) {
+  self->next = value;
+}

@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,7 +55,8 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
   'registerCustomBackend', 'availableCalendars', 'localeMonthIndexData',
   'setIndex', 'fromName', 'fromId', 'fromEnum', 'gregorian'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QCalendarBackend that Python can read are
+  attributes, 1 in all: 'm_id'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -413,12 +416,30 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCalendarBackend, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_id = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_id.GET
+  def _getM_id(self) -> QCalendar.SystemId:
+    """
+    Reads Qt's data member 'QCalendar::SystemId QCalendarBackend::m_id' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCalendarBackend. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QCalendar::SystemId QCalendarBackend::m_id
+    address = self.uglySide.call('ritual_get_16QCalendarBackend4m_id')
+    return QCalendar.SystemId._cuteInside(address, self)
 
   def name(self) -> str:
     """
@@ -1084,6 +1105,19 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_id.SET
+  def _setM_id(self, value: QCalendar.SystemId) -> None:
+    """
+    Writes Qt's data member 'QCalendar::SystemId QCalendarBackend::m_id'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCalendar.SystemId):
+      raise TypeException('m_id', value, QCalendar.SystemId)
+    #  writes the data member QCalendar::SystemId QCalendarBackend::m_id
+    self.uglySide.call(
+        'ritual_set_16QCalendarBackend4m_id', self._valueOf(value),
+    )
 
   @overload(int)
   def setIndex(self, index: int) -> None:

@@ -14,11 +14,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -39,10 +39,11 @@ class QNode(QObject):
   -----------
 
   Every function of Qt's Qt3DCore::QNode that has a ritual and that Python
-  can call so far, 13 names in all: 'metaObject', 'tr', 'id', 'parentNode',
-  'notificationsBlocked', 'blockNotifications', 'isEnabled', 'setParent',
-  'setEnabled', 'parentChanged', 'enabledChanged', 'nodeDestroyed', 'd_func'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 14 names in all: 'metaObject', 'tr', 'id', 'parentNode',
+  'notificationsBlocked', 'blockNotifications', 'childNodes', 'isEnabled',
+  'setParent', 'setEnabled', 'parentChanged', 'enabledChanged',
+  'nodeDestroyed', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +54,6 @@ class QNode(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QNode::~QNode()': the destructor: Python never removes a
     C++ Qt3DCore::QNode.
-  - Qt's 'QNodeVector Qt3DCore::QNode::childNodes() const': gives a type
-    Python has no way to take yet.
   - Qt's 'const QNodePrivate *Qt3DCore::QNode::d_func() const': takes in
     Python what 'QNodePrivate *Qt3DCore::QNode::d_func()' takes.
 
@@ -77,9 +76,6 @@ class QNode(QObject):
   - Qt tells when it has removed the C++ Qt3DCore::QNode. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DCore::QNode that has no cute function yet,
-    'childNodes', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,6 +213,22 @@ class QNode(QObject):
     return self.uglySide.call(
         'ritual_ZNK8Qt3DCore5QNode20notificationsBlockedEv',
     )
+
+  def childNodes(self) -> QList[QNode]:
+    """
+    Calls Qt's 'QNodeVector Qt3DCore::QNode::childNodes() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qnode.html#childNodes
+
+    Returns
+    -------
+
+    QList[QNode]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QNodeVector Qt3DCore::QNode::childNodes() const
+    address = self.uglySide.call('ritual_ZNK8Qt3DCore5QNode10childNodesEv')
+    return QList[QNode]._cuteOwning(address)
 
   def isEnabled(self) -> bool:
     """
@@ -434,13 +446,15 @@ class QNode(QObject):
     address = self.uglySide.call('ritual_ZN8Qt3DCore5QNode6d_funcEv')
     return Qt3DCore.QNodePrivate._cuteAt(address)
 
-  @staticmethod
-  def childNodes(*__, **_) -> Never:
-    """
-    Qt's 'QNodeVector Qt3DCore::QNode::childNodes() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QNode.childNodes' has no cute function yet. Qt's "
-        "'QNodeVector Qt3DCore::QNode::childNodes() const': gives a type "
-        "Python has no way to take yet.")
+
+#  Qt's 'QList<Qt3DCore::QNode *>': the list of Qt3DCore::QNode, which
+#  'QList[QNode]' gives. It is made here, so that there is one as soon as
+#  there can be a Qt3DCore::QNode.
+QList.createKind(
+    QNode, 'address',
+    make='ritual_list_make_Qt3DCore__QNode_ptr',
+    add='ritual_list_add_Qt3DCore__QNode_ptr',
+    size='ritual_list_size_Qt3DCore__QNode_ptr',
+    at='ritual_list_at_Qt3DCore__QNode_ptr',
+    drop='ritual_list_drop_Qt3DCore__QNode_ptr',
+)

@@ -1054,3 +1054,503 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK11QQmlJSScope17hasStructuredFlagEv(const QQmlJSScope *self) {
   return self->hasStructuredFlag();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/QHash>
+#include <QtCore/QString>
+#include <QtCore/QMultiHash>
+#include <utility>
+#include <optional>
+#include <QtCore/QList>
+
+//  QQmlJSScope::QQmlJSScope(QQmlJSScope &&a0)
+extern "C" Q_DECL_EXPORT
+QQmlJSScope *ritual_ZN11QQmlJSScopeC1EOS_(QQmlJSScope *a0) {
+  return new QQmlJSScope(std::move(*a0));
+}
+
+//  QQmlJSScope &QQmlJSScope::operator=(QQmlJSScope &&a0)
+extern "C" Q_DECL_EXPORT
+QQmlJSScope *ritual_ZN11QQmlJSScopeaSEOS_(
+    QQmlJSScope *self,
+    QQmlJSScope *a0) {
+  return &(self->operator=(std::move(*a0)));
+}
+
+//  QQmlJSScope::QQmlJSScope(const QQmlJSScope &a0)
+extern "C" Q_DECL_EXPORT
+QQmlJSScope *ritual_ZN11QQmlJSScopeC1ERKS_(const QQmlJSScope *a0) {
+  return new QQmlJSScope(*a0);
+}
+
+//  QQmlJSScope &QQmlJSScope::operator=(const QQmlJSScope &a0)
+extern "C" Q_DECL_EXPORT
+QQmlJSScope *ritual_ZN11QQmlJSScopeaSERKS_(
+    QQmlJSScope *self,
+    const QQmlJSScope *a0) {
+  return &(self->operator=(*a0));
+}
+
+//  reads the data member QHash<QString, QQmlJSMetaProperty>
+//      QQmlJSScope::m_properties
+extern "C" Q_DECL_EXPORT
+QHash<QString, QQmlJSMetaProperty> *ritual_get_11QQmlJSScope12m_properties(
+    QQmlJSScope *self) {
+  return &self->m_properties;
+}
+
+//  writes the data member QHash<QString, QQmlJSMetaProperty>
+//      QQmlJSScope::m_properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope12m_properties(
+    QQmlJSScope *self,
+    const QHash<QString, QQmlJSMetaProperty> *value) {
+  self->m_properties = *value;
+}
+
+//  reads the data member QList<QQmlJSMetaMethod::AbsoluteFunctionIndex>
+//      QQmlJSScope::m_runtimeFunctionIndices
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSMetaMethod::AbsoluteFunctionIndex> *ritual_get_11QQmlJSScope24m_runtimeFunctionIndices(
+    QQmlJSScope *self) {
+  return &self->m_runtimeFunctionIndices;
+}
+
+//  writes the data member QList<QQmlJSMetaMethod::AbsoluteFunctionIndex>
+//      QQmlJSScope::m_runtimeFunctionIndices
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope24m_runtimeFunctionIndices(
+    QQmlJSScope *self,
+    const QList<QQmlJSMetaMethod::AbsoluteFunctionIndex> *value) {
+  self->m_runtimeFunctionIndices = *value;
+}
+
+//  reads the data member QHash<QString, QQmlJSMetaEnum>
+//      QQmlJSScope::m_enumerations
+extern "C" Q_DECL_EXPORT
+QHash<QString, QQmlJSMetaEnum> *ritual_get_11QQmlJSScope14m_enumerations(
+    QQmlJSScope *self) {
+  return &self->m_enumerations;
+}
+
+//  writes the data member QHash<QString, QQmlJSMetaEnum>
+//      QQmlJSScope::m_enumerations
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope14m_enumerations(
+    QQmlJSScope *self,
+    const QHash<QString, QQmlJSMetaEnum> *value) {
+  self->m_enumerations = *value;
+}
+
+//  reads the data member QList<QQmlJSAnnotation> QQmlJSScope::m_annotations
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSAnnotation> *ritual_get_11QQmlJSScope13m_annotations(
+    QQmlJSScope *self) {
+  return &self->m_annotations;
+}
+
+//  writes the data member QList<QQmlJSAnnotation> QQmlJSScope::m_annotations
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope13m_annotations(
+    QQmlJSScope *self,
+    const QList<QQmlJSAnnotation> *value) {
+  self->m_annotations = *value;
+}
+
+//  reads the data member QString QQmlJSScope::m_filePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QQmlJSScope10m_filePath(QQmlJSScope *self) {
+  return new QString(self->m_filePath);
+}
+
+//  writes the data member QString QQmlJSScope::m_filePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope10m_filePath(
+    QQmlJSScope *self,
+    const QString *value) {
+  self->m_filePath = *value;
+}
+
+//  reads the data member QString QQmlJSScope::m_resolvedFilePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QQmlJSScope18m_resolvedFilePath(QQmlJSScope *self) {
+  return new QString(self->m_resolvedFilePath);
+}
+
+//  writes the data member QString QQmlJSScope::m_resolvedFilePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope18m_resolvedFilePath(
+    QQmlJSScope *self,
+    const QString *value) {
+  self->m_resolvedFilePath = *value;
+}
+
+//  reads the data member QString QQmlJSScope::m_internalName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QQmlJSScope14m_internalName(QQmlJSScope *self) {
+  return new QString(self->m_internalName);
+}
+
+//  writes the data member QString QQmlJSScope::m_internalName
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope14m_internalName(
+    QQmlJSScope *self,
+    const QString *value) {
+  self->m_internalName = *value;
+}
+
+//  reads the data member QString QQmlJSScope::m_baseTypeNameOrError
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QQmlJSScope21m_baseTypeNameOrError(QQmlJSScope *self) {
+  return new QString(self->m_baseTypeNameOrError);
+}
+
+//  writes the data member QString QQmlJSScope::m_baseTypeNameOrError
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope21m_baseTypeNameOrError(
+    QQmlJSScope *self,
+    const QString *value) {
+  self->m_baseTypeNameOrError = *value;
+}
+
+//  reads the data member ScopeType QQmlJSScope::m_scopeType
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::ScopeType ritual_get_11QQmlJSScope11m_scopeType(
+    QQmlJSScope *self) {
+  return self->m_scopeType;
+}
+
+//  writes the data member ScopeType QQmlJSScope::m_scopeType
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope11m_scopeType(
+    QQmlJSScope *self,
+    QQmlJSScope::ScopeType value) {
+  self->m_scopeType = value;
+}
+
+//  reads the data member QStringList QQmlJSScope::m_aliases
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_11QQmlJSScope9m_aliases(QQmlJSScope *self) {
+  return &self->m_aliases;
+}
+
+//  writes the data member QStringList QQmlJSScope::m_aliases
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope9m_aliases(
+    QQmlJSScope *self,
+    const QList<QString> *value) {
+  self->m_aliases = *value;
+}
+
+//  reads the data member QStringList QQmlJSScope::m_interfaceNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_11QQmlJSScope16m_interfaceNames(
+    QQmlJSScope *self) {
+  return &self->m_interfaceNames;
+}
+
+//  writes the data member QStringList QQmlJSScope::m_interfaceNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope16m_interfaceNames(
+    QQmlJSScope *self,
+    const QList<QString> *value) {
+  self->m_interfaceNames = *value;
+}
+
+//  reads the data member QStringList QQmlJSScope::m_ownDeferredNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_11QQmlJSScope18m_ownDeferredNames(
+    QQmlJSScope *self) {
+  return &self->m_ownDeferredNames;
+}
+
+//  writes the data member QStringList QQmlJSScope::m_ownDeferredNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope18m_ownDeferredNames(
+    QQmlJSScope *self,
+    const QList<QString> *value) {
+  self->m_ownDeferredNames = *value;
+}
+
+//  reads the data member QStringList QQmlJSScope::m_ownImmediateNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_11QQmlJSScope19m_ownImmediateNames(
+    QQmlJSScope *self) {
+  return &self->m_ownImmediateNames;
+}
+
+//  writes the data member QStringList QQmlJSScope::m_ownImmediateNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope19m_ownImmediateNames(
+    QQmlJSScope *self,
+    const QList<QString> *value) {
+  self->m_ownImmediateNames = *value;
+}
+
+//  reads the data member QString QQmlJSScope::m_defaultPropertyName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QQmlJSScope21m_defaultPropertyName(QQmlJSScope *self) {
+  return new QString(self->m_defaultPropertyName);
+}
+
+//  writes the data member QString QQmlJSScope::m_defaultPropertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope21m_defaultPropertyName(
+    QQmlJSScope *self,
+    const QString *value) {
+  self->m_defaultPropertyName = *value;
+}
+
+//  reads the data member QString QQmlJSScope::m_parentPropertyName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QQmlJSScope20m_parentPropertyName(QQmlJSScope *self) {
+  return new QString(self->m_parentPropertyName);
+}
+
+//  writes the data member QString QQmlJSScope::m_parentPropertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope20m_parentPropertyName(
+    QQmlJSScope *self,
+    const QString *value) {
+  self->m_parentPropertyName = *value;
+}
+
+//  reads the data member QString QQmlJSScope::m_attachedTypeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QQmlJSScope18m_attachedTypeName(QQmlJSScope *self) {
+  return new QString(self->m_attachedTypeName);
+}
+
+//  writes the data member QString QQmlJSScope::m_attachedTypeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope18m_attachedTypeName(
+    QQmlJSScope *self,
+    const QString *value) {
+  self->m_attachedTypeName = *value;
+}
+
+//  reads the data member QStringList QQmlJSScope::m_requiredPropertyNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_11QQmlJSScope23m_requiredPropertyNames(
+    QQmlJSScope *self) {
+  return &self->m_requiredPropertyNames;
+}
+
+//  writes the data member QStringList QQmlJSScope::m_requiredPropertyNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope23m_requiredPropertyNames(
+    QQmlJSScope *self,
+    const QList<QString> *value) {
+  self->m_requiredPropertyNames = *value;
+}
+
+//  reads the data member QString QQmlJSScope::m_elementTypeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QQmlJSScope17m_elementTypeName(QQmlJSScope *self) {
+  return new QString(self->m_elementTypeName);
+}
+
+//  writes the data member QString QQmlJSScope::m_elementTypeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope17m_elementTypeName(
+    QQmlJSScope *self,
+    const QString *value) {
+  self->m_elementTypeName = *value;
+}
+
+//  reads the data member QString QQmlJSScope::m_extensionTypeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QQmlJSScope19m_extensionTypeName(QQmlJSScope *self) {
+  return new QString(self->m_extensionTypeName);
+}
+
+//  writes the data member QString QQmlJSScope::m_extensionTypeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope19m_extensionTypeName(
+    QQmlJSScope *self,
+    const QString *value) {
+  self->m_extensionTypeName = *value;
+}
+
+//  reads the data member Flags QQmlJSScope::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QQmlJSScope7m_flags(QQmlJSScope *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member Flags QQmlJSScope::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope7m_flags(QQmlJSScope *self, int value) {
+  self->m_flags = QFlags<QQmlJSScope::Flag>::fromInt(value);
+}
+
+//  reads the data member AccessSemantics QQmlJSScope::m_semantics
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::AccessSemantics ritual_get_11QQmlJSScope11m_semantics(
+    QQmlJSScope *self) {
+  return self->m_semantics;
+}
+
+//  writes the data member AccessSemantics QQmlJSScope::m_semantics
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope11m_semantics(
+    QQmlJSScope *self,
+    QQmlJSScope::AccessSemantics value) {
+  self->m_semantics = value;
+}
+
+//  reads the data member QQmlJS::SourceLocation
+//      QQmlJSScope::m_sourceLocation
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_11QQmlJSScope16m_sourceLocation(
+    QQmlJSScope *self) {
+  return &self->m_sourceLocation;
+}
+
+//  writes the data member QQmlJS::SourceLocation
+//      QQmlJSScope::m_sourceLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope16m_sourceLocation(
+    QQmlJSScope *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_sourceLocation = *value;
+}
+
+//  reads the data member QQmlJS::SourceLocation
+//      QQmlJSScope::m_idSourceLocation
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_11QQmlJSScope18m_idSourceLocation(
+    QQmlJSScope *self) {
+  return &self->m_idSourceLocation;
+}
+
+//  writes the data member QQmlJS::SourceLocation
+//      QQmlJSScope::m_idSourceLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope18m_idSourceLocation(
+    QQmlJSScope *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_idSourceLocation = *value;
+}
+
+//  reads the data member QString QQmlJSScope::m_moduleName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QQmlJSScope12m_moduleName(QQmlJSScope *self) {
+  return new QString(self->m_moduleName);
+}
+
+//  writes the data member QString QQmlJSScope::m_moduleName
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope12m_moduleName(
+    QQmlJSScope *self,
+    const QString *value) {
+  self->m_moduleName = *value;
+}
+
+//  reads the data member quint32 QQmlJSScope::m_lineNumberInResolvedFile
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_11QQmlJSScope26m_lineNumberInResolvedFile(
+    QQmlJSScope *self) {
+  return self->m_lineNumberInResolvedFile;
+}
+
+//  writes the data member quint32 QQmlJSScope::m_lineNumberInResolvedFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope26m_lineNumberInResolvedFile(
+    QQmlJSScope *self,
+    quint32 value) {
+  self->m_lineNumberInResolvedFile = value;
+}
+
+//  a QQmlJSScope::Ptr a ritual of QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QQmlJSScope_Ptr(QQmlJSScope::Ptr *self) {
+  delete self;
+}
+
+//  a QQmlJSScope::ConstPtr a ritual of QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QQmlJSScope_ConstPtr(
+    QQmlJSScope::ConstPtr *self) {
+  delete self;
+}
+
+//  a QHash<QString, QQmlJSScope::JavaScriptIdentifier> a ritual of
+//      QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QHash_QString_QQmlJSScope_JavaScriptIdentifier(
+    QHash<QString, QQmlJSScope::JavaScriptIdentifier> *self) {
+  delete self;
+}
+
+//  a QMultiHash<QString, QQmlJSMetaMethod> a ritual of QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QMultiHash_QString_QQmlJSMetaMethod(
+    QMultiHash<QString, QQmlJSMetaMethod> *self) {
+  delete self;
+}
+
+//  a QMultiHash<QString, QQmlJSMetaPropertyBinding> a ritual of QQmlJSScope
+//      gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QMultiHash_QString_QQmlJSMetaPropertyBinding(
+    QMultiHash<QString, QQmlJSMetaPropertyBinding> *self) {
+  delete self;
+}
+
+//  a std::pair<QMultiHash<QString,
+//      QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString,
+//      QQmlJSMetaPropertyBinding>::const_iterator> a ritual of QQmlJSScope
+//      gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__std_pair_QMultiHash_QString_QQmlJSMetaPropertyBinding_const_iterator_QMultiHash_QString_QQmlJSMetaPropertyBinding_const_iterator(
+    std::pair<QMultiHash<QString, QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString, QQmlJSMetaPropertyBinding>::const_iterator> *self) {
+  delete self;
+}
+
+//  a std::optional<QQmlJSScope::JavaScriptIdentifier> a ritual of
+//      QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__std_optional_QQmlJSScope_JavaScriptIdentifier(
+    std::optional<QQmlJSScope::JavaScriptIdentifier> *self) {
+  delete self;
+}
+
+//  a QQmlJS::ChildScopesIterator a ritual of QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QQmlJS_ChildScopesIterator(
+    QQmlJS::ChildScopesIterator *self) {
+  delete self;
+}
+
+//  a std::optional<QString> a ritual of QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__std_optional_QString(
+    std::optional<QString> *self) {
+  delete self;
+}
+
+//  a QQmlJSScope::InlineComponentOrDocumentRootName a ritual of QQmlJSScope
+//      gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QQmlJSScope_InlineComponentOrDocumentRootName(
+    QQmlJSScope::InlineComponentOrDocumentRootName *self) {
+  delete self;
+}
+
+//  a QList<QQmlJSScope::Ptr> a ritual of QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QList_QQmlJSScope_Ptr(
+    QList<QQmlJSScope::Ptr> *self) {
+  delete self;
+}
+
+//  a QList<QQmlJSScope::ConstPtr> a ritual of QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QList_QQmlJSScope_ConstPtr(
+    QList<QQmlJSScope::ConstPtr> *self) {
+  delete self;
+}

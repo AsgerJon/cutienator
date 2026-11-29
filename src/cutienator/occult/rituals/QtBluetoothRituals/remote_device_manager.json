@@ -19,6 +19,18 @@
     "ritual_ZN19RemoteDeviceManager8runQueueEv": ["nothing", "address"],
     "ritual_ZN19RemoteDeviceManager14prepareNextJobEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19RemoteDeviceManager13jobInProgress": ["bool", "address"],
+    "ritual_set_19RemoteDeviceManager13jobInProgress": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19RemoteDeviceManager12localAddress": ["address", "address"],
+    "ritual_set_19RemoteDeviceManager12localAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19RemoteDeviceManager11adapterPath": ["text", "address"],
+    "ritual_set_19RemoteDeviceManager11adapterPath": [
+      "nothing", "address", "text"
     ]
   }
 }

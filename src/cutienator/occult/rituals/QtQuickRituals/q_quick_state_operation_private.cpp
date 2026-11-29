@@ -27,3 +27,22 @@ extern "C" Q_DECL_EXPORT
 QQuickStateOperationPrivate *ritual_ZN27QQuickStateOperationPrivateC1Ev() {
   return new QQuickStateOperationPrivate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickState * QQuickStateOperationPrivate::m_state
+extern "C" Q_DECL_EXPORT
+QQuickState *ritual_get_27QQuickStateOperationPrivate7m_state(
+    QQuickStateOperationPrivate *self) {
+  return self->m_state;
+}
+
+//  writes the data member QQuickState * QQuickStateOperationPrivate::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickStateOperationPrivate7m_state(
+    QQuickStateOperationPrivate *self,
+    QQuickState *value) {
+  self->m_state = value;
+}

@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN19QSSGLayerRenderData22GlobalRenderPropertiesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QSSGLayerRenderData22GlobalRenderPropertiesC1Ev": ["address"],
+    "ritual_ZN19QSSGLayerRenderData22GlobalRenderPropertiesC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData22GlobalRenderProperties18isYUpInFramebuffer": [
+      "bool", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData22GlobalRenderProperties18isYUpInFramebuffer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSSGLayerRenderData22GlobalRenderProperties10isYUpInNDC": [
+      "bool", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData22GlobalRenderProperties10isYUpInNDC": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSSGLayerRenderData22GlobalRenderProperties20isClipDepthZeroToOne": [
+      "bool", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData22GlobalRenderProperties20isClipDepthZeroToOne": [
+      "nothing", "address", "bool"
     ]
   }
 }

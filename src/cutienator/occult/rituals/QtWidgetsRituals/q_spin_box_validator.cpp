@@ -109,3 +109,43 @@ void ritual_ZNK17QSpinBoxValidator5fixupER7QString(
 
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(spinbox)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+
+//  reads the data member QAbstractSpinBox * QSpinBoxValidator::qptr
+extern "C" Q_DECL_EXPORT
+QAbstractSpinBox *ritual_get_17QSpinBoxValidator4qptr(
+    QSpinBoxValidator *self) {
+  return self->qptr;
+}
+
+//  writes the data member QAbstractSpinBox * QSpinBoxValidator::qptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSpinBoxValidator4qptr(
+    QSpinBoxValidator *self,
+    QAbstractSpinBox *value) {
+  self->qptr = value;
+}
+
+//  reads the data member QAbstractSpinBoxPrivate * QSpinBoxValidator::dptr
+extern "C" Q_DECL_EXPORT
+QAbstractSpinBoxPrivate *ritual_get_17QSpinBoxValidator4dptr(
+    QSpinBoxValidator *self) {
+  return self->dptr;
+}
+
+//  writes the data member QAbstractSpinBoxPrivate * QSpinBoxValidator::dptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSpinBoxValidator4dptr(
+    QSpinBoxValidator *self,
+    QAbstractSpinBoxPrivate *value) {
+  self->dptr = value;
+}
+
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(spinbox)

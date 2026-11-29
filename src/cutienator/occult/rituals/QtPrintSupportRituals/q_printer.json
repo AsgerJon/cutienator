@@ -102,6 +102,16 @@
     "ritual_own_ZNK8QPrinter6metricEN12QPaintDevice17PaintDeviceMetricE": [
       "int", "address", "int"
     ],
-    "ritual_drop_QPrinter__QList_int": ["nothing", "address"]
+    "ritual_drop_QPrinter__QList_int": ["nothing", "address"],
+    "ritual_list_make_QPrinter__DuplexMode": ["address"],
+    "ritual_list_add_QPrinter__DuplexMode": ["nothing", "address", "int"],
+    "ritual_list_size_QPrinter__DuplexMode": ["long long", "address"],
+    "ritual_list_at_QPrinter__DuplexMode": ["int", "address", "long long"],
+    "ritual_list_drop_QPrinter__DuplexMode": ["nothing", "address"],
+    "ritual_list_make_QPrinter__ColorMode": ["address"],
+    "ritual_list_add_QPrinter__ColorMode": ["nothing", "address", "int"],
+    "ritual_list_size_QPrinter__ColorMode": ["long long", "address"],
+    "ritual_list_at_QPrinter__ColorMode": ["int", "address", "long long"],
+    "ritual_list_drop_QPrinter__ColorMode": ["nothing", "address"]
   }
 }

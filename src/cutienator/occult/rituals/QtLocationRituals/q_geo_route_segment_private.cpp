@@ -146,3 +146,107 @@ void ritual_drop_QGeoRouteSegmentPrivate__QExplicitlySharedDataPointer_QGeoRoute
     QExplicitlySharedDataPointer<QGeoRouteSegmentPrivate> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoRouteSegmentPrivate::QGeoRouteSegmentPrivate(const
+//      QGeoRouteSegmentPrivate &other)
+extern "C" Q_DECL_EXPORT
+QGeoRouteSegmentPrivate *ritual_ZN23QGeoRouteSegmentPrivateC1ERKS_(
+    const QGeoRouteSegmentPrivate *other) {
+  return new QGeoRouteSegmentPrivate(*other);
+}
+
+//  reads the data member bool QGeoRouteSegmentPrivate::m_valid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QGeoRouteSegmentPrivate7m_valid(
+    QGeoRouteSegmentPrivate *self) {
+  return self->m_valid;
+}
+
+//  writes the data member bool QGeoRouteSegmentPrivate::m_valid
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteSegmentPrivate7m_valid(
+    QGeoRouteSegmentPrivate *self,
+    bool value) {
+  self->m_valid = value;
+}
+
+//  reads the data member bool QGeoRouteSegmentPrivate::m_legLastSegment
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QGeoRouteSegmentPrivate16m_legLastSegment(
+    QGeoRouteSegmentPrivate *self) {
+  return self->m_legLastSegment;
+}
+
+//  writes the data member bool QGeoRouteSegmentPrivate::m_legLastSegment
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteSegmentPrivate16m_legLastSegment(
+    QGeoRouteSegmentPrivate *self,
+    bool value) {
+  self->m_legLastSegment = value;
+}
+
+//  reads the data member int QGeoRouteSegmentPrivate::m_travelTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QGeoRouteSegmentPrivate12m_travelTime(
+    QGeoRouteSegmentPrivate *self) {
+  return self->m_travelTime;
+}
+
+//  writes the data member int QGeoRouteSegmentPrivate::m_travelTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteSegmentPrivate12m_travelTime(
+    QGeoRouteSegmentPrivate *self,
+    int value) {
+  self->m_travelTime = value;
+}
+
+//  reads the data member qreal QGeoRouteSegmentPrivate::m_distance
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QGeoRouteSegmentPrivate10m_distance(
+    QGeoRouteSegmentPrivate *self) {
+  return self->m_distance;
+}
+
+//  writes the data member qreal QGeoRouteSegmentPrivate::m_distance
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteSegmentPrivate10m_distance(
+    QGeoRouteSegmentPrivate *self,
+    qreal value) {
+  self->m_distance = value;
+}
+
+//  reads the data member QList<QGeoCoordinate>
+//      QGeoRouteSegmentPrivate::m_path
+extern "C" Q_DECL_EXPORT
+QList<QGeoCoordinate> *ritual_get_23QGeoRouteSegmentPrivate6m_path(
+    QGeoRouteSegmentPrivate *self) {
+  return &self->m_path;
+}
+
+//  writes the data member QList<QGeoCoordinate>
+//      QGeoRouteSegmentPrivate::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteSegmentPrivate6m_path(
+    QGeoRouteSegmentPrivate *self,
+    const QList<QGeoCoordinate> *value) {
+  self->m_path = *value;
+}
+
+//  reads the data member QGeoManeuver QGeoRouteSegmentPrivate::m_maneuver
+extern "C" Q_DECL_EXPORT
+QGeoManeuver *ritual_get_23QGeoRouteSegmentPrivate10m_maneuver(
+    QGeoRouteSegmentPrivate *self) {
+  return &self->m_maneuver;
+}
+
+//  writes the data member QGeoManeuver QGeoRouteSegmentPrivate::m_maneuver
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteSegmentPrivate10m_maneuver(
+    QGeoRouteSegmentPrivate *self,
+    const QGeoManeuver *value) {
+  self->m_maneuver = *value;
+}

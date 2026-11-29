@@ -51,8 +51,8 @@ class QPlatformVideoSource(QObject):
   Every function of Qt's QPlatformVideoSource that has a ritual and that
   Python can call so far, 11 names in all: 'metaObject', 'tr', 'setActive',
   'isActive', 'frameFormat', 'setCaptureSession', 'errorString', 'hasError',
-  'newVideoFrame', 'activeChanged', 'errorChanged'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'newVideoFrame', 'activeChanged', 'errorChanged'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +67,7 @@ class QPlatformVideoSource(QObject):
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  2 of the 17 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -351,6 +351,21 @@ class QPlatformVideoSource(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformVideoSource::QPlatformVideoSource()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformvideosource.html#QPlatformVideoSource
+    """
+    #  QPlatformVideoSource::QPlatformVideoSource()
+    self._noteCreation(QPlatformVideoSource, lambda: Rituals.call(
+        'ritual_ZN20QPlatformVideoSourceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -13,3 +13,21 @@ void ritual_ZN3QV44Heap17BoundFunctionDataD1Ev(
     QV4::Heap::BoundFunctionData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::BoundFunctionData::BoundFunctionData()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::BoundFunctionData *ritual_ZN3QV44Heap17BoundFunctionDataC1Ev() {
+  return new QV4::Heap::BoundFunctionData();
+}
+
+//  QV4::Heap::BoundFunctionData::BoundFunctionData(const
+//      QV4::Heap::BoundFunctionData &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::BoundFunctionData *ritual_ZN3QV44Heap17BoundFunctionDataC1ERKS1_(
+    const QV4::Heap::BoundFunctionData *other) {
+  return new QV4::Heap::BoundFunctionData(*other);
+}

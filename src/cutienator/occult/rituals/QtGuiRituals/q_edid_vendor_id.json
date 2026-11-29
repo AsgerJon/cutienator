@@ -5,6 +5,7 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN13QEdidVendorIdD1Ev": ["nothing", "address"]
+    "ritual_ZN13QEdidVendorIdD1Ev": ["nothing", "address"],
+    "ritual_ZN13QEdidVendorIdC1ERKS_": ["address", "address"]
   }
 }

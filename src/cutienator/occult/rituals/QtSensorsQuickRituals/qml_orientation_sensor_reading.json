@@ -53,6 +53,12 @@
     ],
     "ritual_drop_QmlOrientationSensorReading__QBindable_QOrientationReading_Orientation": [
       "nothing", "address"
+    ],
+    "ritual_get_27QmlOrientationSensorReading8m_sensor": [
+      "address", "address"
+    ],
+    "ritual_set_27QmlOrientationSensorReading8m_sensor": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,7 +15,10 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -70,7 +73,10 @@ class QListModeViewBase(QCommonListViewBase):
   'verticalOffset', 'viewportSize', 'updateHorizontalScrollBar',
   'updateVerticalScrollBar', 'dragMoveEvent', 'dropOn', 'initStaticLayout',
   'doStaticLayout', 'perItemScrollToValue', 'perItemScrollingPageSteps'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QListModeViewBase that Python can read are attributes, 6 in all:
+  'flowPositions', 'segmentPositions', 'segmentStartRows', 'segmentExtents',
+  'scrollValueMap', 'batchSavedPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -162,12 +168,103 @@ class QListModeViewBase(QCommonListViewBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QListModeViewBase, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  flowPositions = Field()
+  segmentPositions = Field()
+  segmentStartRows = Field()
+  segmentExtents = Field()
+  scrollValueMap = Field()
+  batchSavedPosition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @flowPositions.GET
+  def _getFlowPositions(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QListModeViewBase::flowPositions' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QListModeViewBase. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QListModeViewBase::flowPositions
+    address = self.uglySide.call(
+        'ritual_get_17QListModeViewBase13flowPositions',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @segmentPositions.GET
+  def _getSegmentPositions(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QListModeViewBase::segmentPositions'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QListModeViewBase. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QListModeViewBase::segmentPositions
+    address = self.uglySide.call(
+        'ritual_get_17QListModeViewBase16segmentPositions',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @segmentStartRows.GET
+  def _getSegmentStartRows(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QListModeViewBase::segmentStartRows'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QListModeViewBase. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QListModeViewBase::segmentStartRows
+    address = self.uglySide.call(
+        'ritual_get_17QListModeViewBase16segmentStartRows',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @segmentExtents.GET
+  def _getSegmentExtents(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QListModeViewBase::segmentExtents' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QListModeViewBase. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QListModeViewBase::segmentExtents
+    address = self.uglySide.call(
+        'ritual_get_17QListModeViewBase14segmentExtents',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @scrollValueMap.GET
+  def _getScrollValueMap(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QListModeViewBase::scrollValueMap' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QListModeViewBase. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QListModeViewBase::scrollValueMap
+    address = self.uglySide.call(
+        'ritual_get_17QListModeViewBase14scrollValueMap',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @batchSavedPosition.GET
+  def _getBatchSavedPosition(self) -> int:
+    """
+    Reads Qt's data member 'int QListModeViewBase::batchSavedPosition'.
+    """
+    #  reads the data member int QListModeViewBase::batchSavedPosition
+    return self.uglySide.call(
+        'ritual_get_17QListModeViewBase18batchSavedPosition',
+    )
 
   @overload(QListViewItem)
   def itemIndex(self, item: QListViewItem) -> int:
@@ -401,6 +498,99 @@ class QListModeViewBase(QCommonListViewBase):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @flowPositions.SET
+  def _setFlowPositions(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QListModeViewBase::flowPositions'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('flowPositions', value, QList[int])
+    #  writes the data member QList<int> QListModeViewBase::flowPositions
+    self.uglySide.call(
+        'ritual_set_17QListModeViewBase13flowPositions',
+        self._valueOf(value),
+    )
+
+  @segmentPositions.SET
+  def _setSegmentPositions(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QListModeViewBase::segmentPositions'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('segmentPositions', value, QList[int])
+    #  writes the data member QList<int> QListModeViewBase::segmentPositions
+    self.uglySide.call(
+        'ritual_set_17QListModeViewBase16segmentPositions',
+        self._valueOf(value),
+    )
+
+  @segmentStartRows.SET
+  def _setSegmentStartRows(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QListModeViewBase::segmentStartRows'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('segmentStartRows', value, QList[int])
+    #  writes the data member QList<int> QListModeViewBase::segmentStartRows
+    self.uglySide.call(
+        'ritual_set_17QListModeViewBase16segmentStartRows',
+        self._valueOf(value),
+    )
+
+  @segmentExtents.SET
+  def _setSegmentExtents(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QListModeViewBase::segmentExtents'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('segmentExtents', value, QList[int])
+    #  writes the data member QList<int> QListModeViewBase::segmentExtents
+    self.uglySide.call(
+        'ritual_set_17QListModeViewBase14segmentExtents',
+        self._valueOf(value),
+    )
+
+  @scrollValueMap.SET
+  def _setScrollValueMap(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QListModeViewBase::scrollValueMap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('scrollValueMap', value, QList[int])
+    #  writes the data member QList<int> QListModeViewBase::scrollValueMap
+    self.uglySide.call(
+        'ritual_set_17QListModeViewBase14scrollValueMap',
+        self._valueOf(value),
+    )
+
+  @batchSavedPosition.SET
+  def _setBatchSavedPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QListModeViewBase::batchSavedPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('batchSavedPosition', value, int)
+    #  writes the data member int QListModeViewBase::batchSavedPosition
+    self.uglySide.call(
+        'ritual_set_17QListModeViewBase18batchSavedPosition', value,
+    )
+
   @overload(int)
   def setRowCount(self, rowCount: int) -> None:
     """
@@ -427,6 +617,18 @@ class QListModeViewBase(QCommonListViewBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QListModeViewBase:
+    """
+    Gives a new QListModeViewBase made by Qt's copy constructor: a C++
+    QListModeViewBase of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QListModeViewBase(self)
+
+  def __deepcopy__(self, memo: dict) -> QListModeViewBase:
+    """As '__copy__': C++ copies a QListModeViewBase whole."""
+    return QListModeViewBase(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -465,6 +667,28 @@ class QListModeViewBase(QCommonListViewBase):
     self._noteCreation(QListModeViewBase, lambda: Rituals.call(
         'ritual_ZN17QListModeViewBaseC1EP9QListViewP16QListViewPrivate',
         self._addressOf(q), self._addressOf(d),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QListModeViewBase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QListModeViewBase::QListModeViewBase(const QListModeViewBase &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlistmodeviewbase.html#QListModeViewBase
+
+    Parameters
+    ----------
+
+    other : QListModeViewBase
+      Passed on as a value: Qt reads the C++ QListModeViewBase, which stays
+      Python's own.
+    """
+    #  QListModeViewBase::QListModeViewBase(const QListModeViewBase &other)
+    self._noteCreation(QListModeViewBase, lambda: Rituals.call(
+        'ritual_ZN17QListModeViewBaseC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

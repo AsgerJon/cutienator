@@ -9,7 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -28,9 +34,10 @@ class QVariantTypeCoercer(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtPrivate::QVariantTypeCoercer yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QtPrivate::QVariantTypeCoercer yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QtPrivate::QVariantTypeCoercer that Python can read are attributes, 1 in
+  all: 'converted'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +91,12 @@ class QVariantTypeCoercer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::QVariantTypeCoercer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  converted = Field()
 
   #  Virtual Variables
 
@@ -91,9 +104,43 @@ class QVariantTypeCoercer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @converted.GET
+  def _getConverted(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    QtPrivate::QVariantTypeCoercer::converted' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QtPrivate::QVariantTypeCoercer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVariant
+    #      QtPrivate::QVariantTypeCoercer::converted
+    address = self.uglySide.call(
+        'ritual_get_9QtPrivate19QVariantTypeCoercer9converted',
+    )
+    from . import QVariant
+    return QVariant._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @converted.SET
+  def _setConverted(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    QtPrivate::QVariantTypeCoercer::converted'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('converted', value, QVariant)
+    #  writes the data member QVariant
+    #      QtPrivate::QVariantTypeCoercer::converted
+    self.uglySide.call(
+        'ritual_set_9QtPrivate19QVariantTypeCoercer9converted',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,9 +150,61 @@ class QVariantTypeCoercer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QVariantTypeCoercer:
+    """
+    Gives a new QtPrivate::QVariantTypeCoercer made by Qt's copy constructor:
+    a C++ QtPrivate::QVariantTypeCoercer of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QVariantTypeCoercer(self)
+
+  def __deepcopy__(self, memo: dict) -> QVariantTypeCoercer:
+    """As '__copy__': C++ copies a QtPrivate::QVariantTypeCoercer whole."""
+    return QVariantTypeCoercer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QVariantTypeCoercer::QVariantTypeCoercer()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qvarianttypecoercer.html
+    """
+    #  QtPrivate::QVariantTypeCoercer::QVariantTypeCoercer()
+    self._noteCreation(QVariantTypeCoercer, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate19QVariantTypeCoercerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QVariantTypeCoercer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QVariantTypeCoercer::QVariantTypeCoercer(const
+    QtPrivate::QVariantTypeCoercer &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qvarianttypecoercer.html
+
+    Parameters
+    ----------
+
+    other : QVariantTypeCoercer
+      Passed on as a value: Qt reads the C++ QtPrivate::QVariantTypeCoercer,
+      which stays Python's own.
+    """
+    #  QtPrivate::QVariantTypeCoercer::QVariantTypeCoercer(const
+    #      QtPrivate::QVariantTypeCoercer &other)
+    self._noteCreation(QVariantTypeCoercer, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate19QVariantTypeCoercerC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

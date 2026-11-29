@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from . import QGeoManeuver
 
 
@@ -32,8 +36,8 @@ class QGeoManeuverDerived(QGeoManeuver):
   What exists
   -----------
 
-  No function of Qt's QGeoManeuverDerived yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QGeoManeuverDerived yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,7 +49,7 @@ class QGeoManeuverDerived(QGeoManeuver):
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 3 not a gap.
+  3 of the 6 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -102,9 +106,59 @@ class QGeoManeuverDerived(QGeoManeuver):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoManeuverDerived:
+    """
+    Gives a new QGeoManeuverDerived made by Qt's copy constructor: a C++
+    QGeoManeuverDerived of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoManeuverDerived(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoManeuverDerived:
+    """As '__copy__': C++ copies a QGeoManeuverDerived whole."""
+    return QGeoManeuverDerived(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoManeuverDerived::QGeoManeuverDerived()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeomaneuverderived.html#QGeoManeuverDerived
+    """
+    #  QGeoManeuverDerived::QGeoManeuverDerived()
+    self._noteCreation(QGeoManeuverDerived, lambda: Rituals.call(
+        'ritual_ZN19QGeoManeuverDerivedC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoManeuverDerived) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoManeuverDerived::QGeoManeuverDerived(const QGeoManeuverDerived
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeomaneuverderived.html#QGeoManeuverDerived
+
+    Parameters
+    ----------
+
+    other : QGeoManeuverDerived
+      Passed on as a value: Qt reads the C++ QGeoManeuverDerived, which stays
+      Python's own.
+    """
+    #  QGeoManeuverDerived::QGeoManeuverDerived(const QGeoManeuverDerived
+    #      &other)
+    self._noteCreation(QGeoManeuverDerived, lambda: Rituals.call(
+        'ritual_ZN19QGeoManeuverDerivedC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

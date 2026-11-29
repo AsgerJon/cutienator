@@ -14,16 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
-from ..QtCore import QObject
+from ..QtCore import QMetaObject, QObject
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
   from . import QQuick3DXrAbstractHapticEffect
 
 
@@ -46,7 +47,10 @@ class QQuick3DXrHapticFeedback(QObject, QQmlParserStatus):
   'testAndClear', 'controllerChanged', 'hapticEffectChanged',
   'triggerChanged', 'conditionChanged', 'start', 'stop'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QQuick3DXrHapticFeedback that Python can
+  read are attributes, 6 in all: 'm_triggerConnection', 'm_controller',
+  'm_condition', 'm_trigger', 'm_componentComplete', 'm_pending'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -147,12 +151,93 @@ class QQuick3DXrHapticFeedback(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrHapticFeedback, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_triggerConnection = Field()
+  m_controller = Field()
+  m_condition = Field()
+  m_trigger = Field()
+  m_componentComplete = Field()
+  m_pending = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_triggerConnection.GET
+  def _getM_triggerConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuick3DXrHapticFeedback::m_triggerConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DXrHapticFeedback. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuick3DXrHapticFeedback::m_triggerConnection
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DXrHapticFeedback19m_triggerConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_controller.GET
+  def _getM_controller(self) -> Controller:
+    """
+    Reads Qt's data member 'QQuick3DXrHapticFeedback::Controller
+    QQuick3DXrHapticFeedback::m_controller'.
+    """
+    #  reads the data member Controller
+    #      QQuick3DXrHapticFeedback::m_controller
+    return QQuick3DXrHapticFeedback.Controller(self.uglySide.call(
+        'ritual_get_24QQuick3DXrHapticFeedback12m_controller',
+    ))
+
+  @m_condition.GET
+  def _getM_condition(self) -> Condition:
+    """
+    Reads Qt's data member 'QQuick3DXrHapticFeedback::Condition
+    QQuick3DXrHapticFeedback::m_condition'.
+    """
+    #  reads the data member Condition QQuick3DXrHapticFeedback::m_condition
+    return QQuick3DXrHapticFeedback.Condition(self.uglySide.call(
+        'ritual_get_24QQuick3DXrHapticFeedback11m_condition',
+    ))
+
+  @m_trigger.GET
+  def _getM_trigger(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrHapticFeedback::m_trigger'.
+    """
+    #  reads the data member bool QQuick3DXrHapticFeedback::m_trigger
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DXrHapticFeedback9m_trigger',
+    )
+
+  @m_componentComplete.GET
+  def _getM_componentComplete(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DXrHapticFeedback::m_componentComplete'.
+    """
+    #  reads the data member bool
+    #      QQuick3DXrHapticFeedback::m_componentComplete
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DXrHapticFeedback19m_componentComplete',
+    )
+
+  @m_pending.GET
+  def _getM_pending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrHapticFeedback::m_pending'.
+    """
+    #  reads the data member bool QQuick3DXrHapticFeedback::m_pending
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DXrHapticFeedback9m_pending',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -173,7 +258,6 @@ class QQuick3DXrHapticFeedback(QObject, QQmlParserStatus):
     address = self.uglySide.call(
         'ritual_ZNK24QQuick3DXrHapticFeedback10metaObjectEv',
     )
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def hapticEffect(self) -> Optional[QQuick3DXrAbstractHapticEffect]:
@@ -222,6 +306,95 @@ class QQuick3DXrHapticFeedback(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_triggerConnection.SET
+  def _setM_triggerConnection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuick3DXrHapticFeedback::m_triggerConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_triggerConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuick3DXrHapticFeedback::m_triggerConnection
+    self.uglySide.call(
+        'ritual_set_24QQuick3DXrHapticFeedback19m_triggerConnection',
+        self._valueOf(value),
+    )
+
+  @m_controller.SET
+  def _setM_controller(self, value: Controller) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrHapticFeedback::Controller
+    QQuick3DXrHapticFeedback::m_controller'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DXrHapticFeedback.Controller):
+      raise TypeException(
+          'm_controller', value, QQuick3DXrHapticFeedback.Controller)
+    #  writes the data member Controller
+    #      QQuick3DXrHapticFeedback::m_controller
+    self.uglySide.call(
+        'ritual_set_24QQuick3DXrHapticFeedback12m_controller', value.value,
+    )
+
+  @m_condition.SET
+  def _setM_condition(self, value: Condition) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrHapticFeedback::Condition
+    QQuick3DXrHapticFeedback::m_condition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DXrHapticFeedback.Condition):
+      raise TypeException(
+          'm_condition', value, QQuick3DXrHapticFeedback.Condition)
+    #  writes the data member Condition QQuick3DXrHapticFeedback::m_condition
+    self.uglySide.call(
+        'ritual_set_24QQuick3DXrHapticFeedback11m_condition', value.value,
+    )
+
+  @m_trigger.SET
+  def _setM_trigger(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrHapticFeedback::m_trigger'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_trigger', value, bool)
+    #  writes the data member bool QQuick3DXrHapticFeedback::m_trigger
+    self.uglySide.call(
+        'ritual_set_24QQuick3DXrHapticFeedback9m_trigger', value,
+    )
+
+  @m_componentComplete.SET
+  def _setM_componentComplete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DXrHapticFeedback::m_componentComplete'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_componentComplete', value, bool)
+    #  writes the data member bool
+    #      QQuick3DXrHapticFeedback::m_componentComplete
+    self.uglySide.call(
+        'ritual_set_24QQuick3DXrHapticFeedback19m_componentComplete', value,
+    )
+
+  @m_pending.SET
+  def _setM_pending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrHapticFeedback::m_pending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pending', value, bool)
+    #  writes the data member bool QQuick3DXrHapticFeedback::m_pending
+    self.uglySide.call(
+        'ritual_set_24QQuick3DXrHapticFeedback9m_pending', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

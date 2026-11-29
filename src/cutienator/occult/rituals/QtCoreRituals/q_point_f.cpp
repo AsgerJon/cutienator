@@ -232,3 +232,37 @@ qreal *ritual_ZN7QPointF2ryEv(
     QPointF *self) {
   return &(self->ry());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPointF::QPointF(const QPointF &other)
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_ZN7QPointFC1ERKS_(const QPointF *other) {
+  return new QPointF(*other);
+}
+
+//  reads the data member qreal QPointF::xp
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_7QPointF2xp(QPointF *self) {
+  return self->xp;
+}
+
+//  writes the data member qreal QPointF::xp
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QPointF2xp(QPointF *self, qreal value) {
+  self->xp = value;
+}
+
+//  reads the data member qreal QPointF::yp
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_7QPointF2yp(QPointF *self) {
+  return self->yp;
+}
+
+//  writes the data member qreal QPointF::yp
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QPointF2yp(QPointF *self, qreal value) {
+  self->yp = value;
+}

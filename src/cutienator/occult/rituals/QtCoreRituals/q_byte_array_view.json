@@ -215,6 +215,11 @@
     "ritual_ZN14QByteArrayViewC1IPKcLb1EEERKT_": ["address", "chars"],
     "ritual_ZN14QByteArrayViewC1I10QByteArrayLb1EEERKT_": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN14QByteArrayViewC1ERKS_": ["address", "address"],
+    "ritual_get_14QByteArrayView6m_size": ["long long", "address"],
+    "ritual_set_14QByteArrayView6m_size": ["nothing", "address", "long long"],
+    "ritual_get_14QByteArrayView6m_data": ["address", "address"],
+    "ritual_set_14QByteArrayView6m_data": ["nothing", "address", "address"]
   }
 }

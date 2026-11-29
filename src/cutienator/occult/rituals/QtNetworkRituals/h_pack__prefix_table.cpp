@@ -38,3 +38,62 @@ void ritual_ZN5HPack11PrefixTableD1Ev(HPack::PrefixTable *self) {
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  HPack::PrefixTable::PrefixTable(const HPack::PrefixTable &other)
+extern "C" Q_DECL_EXPORT
+HPack::PrefixTable *ritual_ZN5HPack11PrefixTableC1ERKS0_(
+    const HPack::PrefixTable *other) {
+  return new HPack::PrefixTable(*other);
+}
+
+//  reads the data member quint32 HPack::PrefixTable::prefixLength
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5HPack11PrefixTable12prefixLength(
+    HPack::PrefixTable *self) {
+  return self->prefixLength;
+}
+
+//  writes the data member quint32 HPack::PrefixTable::prefixLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack11PrefixTable12prefixLength(
+    HPack::PrefixTable *self,
+    quint32 value) {
+  self->prefixLength = value;
+}
+
+//  reads the data member quint32 HPack::PrefixTable::indexLength
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5HPack11PrefixTable11indexLength(
+    HPack::PrefixTable *self) {
+  return self->indexLength;
+}
+
+//  writes the data member quint32 HPack::PrefixTable::indexLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack11PrefixTable11indexLength(
+    HPack::PrefixTable *self,
+    quint32 value) {
+  self->indexLength = value;
+}
+
+//  reads the data member quint32 HPack::PrefixTable::offset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5HPack11PrefixTable6offset(HPack::PrefixTable *self) {
+  return self->offset;
+}
+
+//  writes the data member quint32 HPack::PrefixTable::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack11PrefixTable6offset(
+    HPack::PrefixTable *self,
+    quint32 value) {
+  self->offset = value;
+}
+
+#endif  // QT_CONFIG(http)

@@ -11,12 +11,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..QtCore import QList
 
 
 class QPageRanges(CuteMixin, metaclass=MetaCute):
@@ -32,10 +32,10 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPageRanges that has a ritual and that Python can
-  call so far, 14 names in all: 'swap', '__eq__', '__ne__', 'addPage',
-  'addRange', 'clear', 'toString', 'fromString', 'contains', 'isEmpty',
-  'firstPage', 'lastPage', 'detach', 'isEqual'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  call so far, 15 names in all: 'swap', '__eq__', '__ne__', 'addPage',
+  'addRange', 'toRangeList', 'clear', 'toString', 'fromString', 'contains',
+  'isEmpty', 'firstPage', 'lastPage', 'detach', 'isEqual'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,8 +48,6 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'QPageRanges &QPageRanges::operator=(QPageRanges &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QList<Range> QPageRanges::toRangeList() const': gives a type Python
-    has no way to take yet.
 
   What to expect
   --------------
@@ -63,9 +61,6 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPageRanges back gives a copy the ritual made for
     Python, in a new cute QPageRanges.
-  - Each name of Qt's QPageRanges that has no cute function yet,
-    'toRangeList', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The classes Qt writes inside QPageRanges, each a class in here as in
@@ -85,8 +80,9 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QPageRanges::Range that has a ritual and that
     Python can call so far, 4 names in all: 'contains', '__eq__', '__ne__',
-    '__lt__'. None can be made from Python: one comes out of a function of
-    another class that gives one back.
+    '__lt__'. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QPageRanges::Range that Python can read are attributes, 2
+    in all: 'from_', 'to'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -130,12 +126,35 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QPageRanges::Range, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    from_ = Field()
+    to = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @from_.GET
+    def _getFrom_(self) -> int:
+      """
+      Reads Qt's data member 'int QPageRanges::Range::from'.
+      """
+      #  reads the data member int QPageRanges::Range::from
+      return self.uglySide.call('ritual_get_11QPageRanges5Range4from')
+
+    @to.GET
+    def _getTo(self) -> int:
+      """
+      Reads Qt's data member 'int QPageRanges::Range::to'.
+      """
+      #  reads the data member int QPageRanges::Range::to
+      return self.uglySide.call('ritual_get_11QPageRanges5Range2to')
 
     @overload(int)
     def contains(self, pageNumber: int) -> bool:
@@ -159,6 +178,28 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @from_.SET
+    def _setFrom_(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QPageRanges::Range::from'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('from_', value, int)
+      #  writes the data member int QPageRanges::Range::from
+      self.uglySide.call('ritual_set_11QPageRanges5Range4from', value)
+
+    @to.SET
+    def _setTo(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QPageRanges::Range::to'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('to', value, int)
+      #  writes the data member int QPageRanges::Range::to
+      self.uglySide.call('ritual_set_11QPageRanges5Range2to', value)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +207,18 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Range:
+      """
+      Gives a new QPageRanges::Range made by Qt's copy constructor: a C++
+      QPageRanges::Range of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QPageRanges.Range(self)
+
+    def __deepcopy__(self, memo: dict) -> Range:
+      """As '__copy__': C++ copies a QPageRanges::Range whole."""
+      return QPageRanges.Range(self)
 
     @overload(THIS)
     def __eq__(self, rhs: QPageRanges.Range) -> bool:
@@ -260,6 +313,39 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QPageRanges::Range::Range()', which is
+      called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qpageranges-range.html#Range
+      """
+      #  QPageRanges::Range::Range()
+      self._noteCreation(QPageRanges.Range, lambda: Rituals.call(
+          'ritual_ZN11QPageRanges5RangeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QPageRanges.Range) -> None:
+      """
+      Notes what was given, for Qt's 'QPageRanges::Range::Range(const
+      QPageRanges::Range &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qpageranges-range.html#Range
+
+      Parameters
+      ----------
+
+      other : QPageRanges.Range
+        Passed on as a value: Qt reads the C++ QPageRanges::Range, which
+        stays Python's own.
+      """
+      #  QPageRanges::Range::Range(const QPageRanges::Range &other)
+      self._noteCreation(QPageRanges.Range, lambda: Rituals.call(
+          'ritual_ZN11QPageRanges5RangeC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,6 +365,18 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QPageRanges::Range>': the list of QPageRanges::Range, which
+  #  'QList[Range]' gives. It is made here, so that there is one as soon as
+  #  there can be a QPageRanges::Range.
+  QList.createKind(
+      Range, 'value',
+      make='ritual_list_make_QPageRanges__Range',
+      add='ritual_list_add_QPageRanges__Range',
+      size='ritual_list_size_QPageRanges__Range',
+      at='ritual_list_at_QPageRanges__Range',
+      drop='ritual_list_drop_QPageRanges__Range',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,6 +431,22 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def toRangeList(self) -> QList[Range]:
+    """
+    Calls Qt's 'QList<Range> QPageRanges::toRangeList() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpageranges.html#toRangeList
+
+    Returns
+    -------
+
+    QList[Range]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Range> QPageRanges::toRangeList() const
+    address = self.uglySide.call('ritual_ZNK11QPageRanges11toRangeListEv')
+    return QList[QPageRanges.Range]._cuteOwning(address)
 
   def toString(self) -> str:
     """
@@ -424,6 +538,17 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPageRanges:
+    """
+    Gives a new QPageRanges made by Qt's copy constructor: a C++ QPageRanges
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QPageRanges(self)
+
+  def __deepcopy__(self, memo: dict) -> QPageRanges:
+    """As '__copy__': C++ copies a QPageRanges whole."""
+    return QPageRanges(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QPageRanges) -> bool:
@@ -613,14 +738,3 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
     """
     #  void QPageRanges::detach()
     self.uglySide.call('ritual_ZN11QPageRanges6detachEv')
-
-  @staticmethod
-  def toRangeList(*__, **_) -> Never:
-    """
-    Qt's 'QList<Range> QPageRanges::toRangeList() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPageRanges.toRangeList' has no cute function yet. Qt's "
-        "'QList<Range> QPageRanges::toRangeList() const': gives a type "
-        "Python has no way to take yet.")

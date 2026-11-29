@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -38,10 +39,11 @@ class QTechnique(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QTechnique that has a ritual and that
-  Python can call so far, 10 names in all: 'metaObject', 'tr',
-  'addFilterKey', 'removeFilterKey', 'addParameter', 'removeParameter',
-  'addRenderPass', 'removeRenderPass', 'graphicsApiFilter', 'd_func'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 13 names in all: 'metaObject', 'tr',
+  'addFilterKey', 'removeFilterKey', 'filterKeys', 'addParameter',
+  'removeParameter', 'parameters', 'addRenderPass', 'removeRenderPass',
+  'renderPasses', 'graphicsApiFilter', 'd_func'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,12 +54,6 @@ class QTechnique(Qt3DCore.QNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QTechnique::~QTechnique()': the destructor: Python
     never removes a C++ Qt3DRender::QTechnique.
-  - Qt's 'QList<QFilterKey *> Qt3DRender::QTechnique::filterKeys() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<QParameter *> Qt3DRender::QTechnique::parameters() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<QRenderPass *> Qt3DRender::QTechnique::renderPasses() const':
-    gives a type Python has no way to take yet.
   - Qt's 'const QGraphicsApiFilter
     *Qt3DRender::QTechnique::graphicsApiFilter() const': takes in Python what
     'QGraphicsApiFilter *Qt3DRender::QTechnique::graphicsApiFilter()' takes.
@@ -84,9 +80,6 @@ class QTechnique(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DRender::QTechnique. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QTechnique that has no cute function yet,
-    'filterKeys', 'parameters', 'renderPasses', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +176,66 @@ class QTechnique(Qt3DCore.QNode):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def filterKeys(self) -> QList[Qt3DRender.QFilterKey]:
+    """
+    Calls Qt's 'QList<QFilterKey *> Qt3DRender::QTechnique::filterKeys()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtechnique.html#filterKeys
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QFilterKey]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QFilterKey *> Qt3DRender::QTechnique::filterKeys() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender10QTechnique10filterKeysEv',
+    )
+    return QList[Qt3DRender.QFilterKey]._cuteOwning(address)
+
+  def parameters(self) -> QList[Qt3DRender.QParameter]:
+    """
+    Calls Qt's 'QList<QParameter *> Qt3DRender::QTechnique::parameters()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtechnique.html#parameters
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QParameter]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QParameter *> Qt3DRender::QTechnique::parameters() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender10QTechnique10parametersEv',
+    )
+    return QList[Qt3DRender.QParameter]._cuteOwning(address)
+
+  def renderPasses(self) -> QList[Qt3DRender.QRenderPass]:
+    """
+    Calls Qt's 'QList<QRenderPass *> Qt3DRender::QTechnique::renderPasses()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtechnique.html#renderPasses
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QRenderPass]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QRenderPass *> Qt3DRender::QTechnique::renderPasses() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender10QTechnique12renderPassesEv',
+    )
+    return QList[Qt3DRender.QRenderPass]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,35 +519,15 @@ class QTechnique(Qt3DCore.QNode):
     )
     return Qt3DRender.QTechniquePrivate._cuteAt(address)
 
-  @staticmethod
-  def filterKeys(*__, **_) -> Never:
-    """
-    Qt's 'QList<QFilterKey *> Qt3DRender::QTechnique::filterKeys() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QTechnique.filterKeys' has no cute function yet. Qt's "
-        "'QList<QFilterKey *> Qt3DRender::QTechnique::filterKeys() const': "
-        "gives a type Python has no way to take yet.")
 
-  @staticmethod
-  def parameters(*__, **_) -> Never:
-    """
-    Qt's 'QList<QParameter *> Qt3DRender::QTechnique::parameters() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QTechnique.parameters' has no cute function yet. Qt's "
-        "'QList<QParameter *> Qt3DRender::QTechnique::parameters() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def renderPasses(*__, **_) -> Never:
-    """
-    Qt's 'QList<QRenderPass *> Qt3DRender::QTechnique::renderPasses() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QTechnique.renderPasses' has no cute function yet. "
-        "Qt's 'QList<QRenderPass *> Qt3DRender::QTechnique::renderPasses() "
-        "const': gives a type Python has no way to take yet.")
+#  Qt's 'QList<Qt3DRender::QTechnique *>': the list of
+#  Qt3DRender::QTechnique, which 'QList[QTechnique]' gives. It is made here,
+#  so that there is one as soon as there can be a Qt3DRender::QTechnique.
+QList.createKind(
+    QTechnique, 'address',
+    make='ritual_list_make_Qt3DRender__QTechnique_ptr',
+    add='ritual_list_add_Qt3DRender__QTechnique_ptr',
+    size='ritual_list_size_Qt3DRender__QTechnique_ptr',
+    at='ritual_list_at_Qt3DRender__QTechnique_ptr',
+    drop='ritual_list_drop_Qt3DRender__QTechnique_ptr',
+)

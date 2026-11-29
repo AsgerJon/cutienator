@@ -11,6 +11,8 @@
     "ritual_ZNK3QV412CompiledData7QmlUnit8objectAtEi": [
       "address", "address", "int"
     ],
-    "ritual_ZN3QV412CompiledData7QmlUnitD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412CompiledData7QmlUnitD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412CompiledData7QmlUnitC1Ev": ["address"],
+    "ritual_ZN3QV412CompiledData7QmlUnitC1ERKS1_": ["address", "address"]
   }
 }

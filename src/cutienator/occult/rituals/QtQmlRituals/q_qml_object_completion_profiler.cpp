@@ -26,3 +26,36 @@ void ritual_ZN28QQmlObjectCompletionProfilerD1Ev(
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QQmlObjectCompletionProfiler::QQmlObjectCompletionProfiler(const
+//      QQmlObjectCompletionProfiler &other)
+extern "C" Q_DECL_EXPORT
+QQmlObjectCompletionProfiler *ritual_ZN28QQmlObjectCompletionProfilerC1ERKS_(
+    const QQmlObjectCompletionProfiler *other) {
+  return new QQmlObjectCompletionProfiler(*other);
+}
+
+//  reads the data member QQmlProfiler *
+//      QQmlObjectCompletionProfiler::profiler
+extern "C" Q_DECL_EXPORT
+QQmlProfiler *ritual_get_28QQmlObjectCompletionProfiler8profiler(
+    QQmlObjectCompletionProfiler *self) {
+  return self->profiler;
+}
+
+//  writes the data member QQmlProfiler *
+//      QQmlObjectCompletionProfiler::profiler
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQmlObjectCompletionProfiler8profiler(
+    QQmlObjectCompletionProfiler *self,
+    QQmlProfiler *value) {
+  self->profiler = value;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

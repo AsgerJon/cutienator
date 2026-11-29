@@ -10,6 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from . import QRhiNativeHandles
 
 
@@ -30,9 +34,8 @@ class QRhiVulkanCommandBufferNativeHandles(QRhiNativeHandles):
   What exists
   -----------
 
-  No function of Qt's QRhiVulkanCommandBufferNativeHandles yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QRhiVulkanCommandBufferNativeHandles yet. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -41,6 +44,9 @@ class QRhiVulkanCommandBufferNativeHandles(QRhiNativeHandles):
     ~QRhiVulkanCommandBufferNativeHandles()': the destructor: Python removes
     its C++ QRhiVulkanCommandBufferNativeHandles by it, and has no other use
     for it.
+  - Qt's 'reads the data member VkCommandBuffer
+    QRhiVulkanCommandBufferNativeHandles::commandBuffer': gives
+    'VkCommandBuffer', which has no cute class yet.
 
   What to expect
   --------------
@@ -98,9 +104,65 @@ class QRhiVulkanCommandBufferNativeHandles(QRhiNativeHandles):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiVulkanCommandBufferNativeHandles:
+    """
+    Gives a new QRhiVulkanCommandBufferNativeHandles made by Qt's copy
+    constructor: a C++ QRhiVulkanCommandBufferNativeHandles of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QRhiVulkanCommandBufferNativeHandles(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiVulkanCommandBufferNativeHandles:
+    """As '__copy__': C++ copies a QRhiVulkanCommandBufferNativeHandles whole."""
+    return QRhiVulkanCommandBufferNativeHandles(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QRhiVulkanCommandBufferNativeHandles::
+    QRhiVulkanCommandBufferNativeHandles()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivulkancommandbuffernativehandles.html
+    """
+    #  QRhiVulkanCommandBufferNativeHandles::
+    #      QRhiVulkanCommandBufferNativeHandles()
+    self._noteCreation(
+        QRhiVulkanCommandBufferNativeHandles, lambda: Rituals.call(
+            'ritual_ZN36QRhiVulkanCommandBufferNativeHandlesC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiVulkanCommandBufferNativeHandles) -> None:
+    """
+    Notes what was given, for Qt's 'QRhiVulkanCommandBufferNativeHandles::
+    QRhiVulkanCommandBufferNativeHandles(const
+    QRhiVulkanCommandBufferNativeHandles &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivulkancommandbuffernativehandles.html
+
+    Parameters
+    ----------
+
+    other : QRhiVulkanCommandBufferNativeHandles
+      Passed on as a value: Qt reads the C++
+      QRhiVulkanCommandBufferNativeHandles, which stays Python's own.
+    """
+    #  QRhiVulkanCommandBufferNativeHandles::
+    #      QRhiVulkanCommandBufferNativeHandles(const
+    #      QRhiVulkanCommandBufferNativeHandles &other)
+    self._noteCreation(
+        QRhiVulkanCommandBufferNativeHandles, lambda: Rituals.call(
+            'ritual_ZN36QRhiVulkanCommandBufferNativeHandlesC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

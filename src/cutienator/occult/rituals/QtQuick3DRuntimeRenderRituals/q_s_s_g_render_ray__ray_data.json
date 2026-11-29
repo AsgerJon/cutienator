@@ -5,6 +5,16 @@
     "y_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN13QSSGRenderRay7RayDataD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSSGRenderRay7RayDataD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSSGRenderRay7RayDataC1ERKS0_": ["address", "address"],
+    "ritual_get_13QSSGRenderRay7RayData15globalTransform": [
+      "address", "address"
+    ],
+    "ritual_get_13QSSGRenderRay7RayData3ray": ["address", "address"],
+    "ritual_get_13QSSGRenderRay7RayData6origin": ["address", "address"],
+    "ritual_get_13QSSGRenderRay7RayData15directionInvers": [
+      "address", "address"
+    ],
+    "ritual_get_13QSSGRenderRay7RayData9direction": ["address", "address"]
   }
 }

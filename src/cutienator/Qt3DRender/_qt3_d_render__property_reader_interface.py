@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QVariant
@@ -31,9 +32,8 @@ class PropertyReaderInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::PropertyReaderInterface that has a
-  ritual and that Python can call so far, 1 name in all: 'readProperty'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  ritual and that Python can call so far, 1 name in all: 'readProperty'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,6 +114,21 @@ class PropertyReaderInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::PropertyReaderInterface::PropertyReaderInterface()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-propertyreaderinterface.html
+    """
+    #  Qt3DRender::PropertyReaderInterface::PropertyReaderInterface()
+    self._noteCreation(PropertyReaderInterface, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender23PropertyReaderInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

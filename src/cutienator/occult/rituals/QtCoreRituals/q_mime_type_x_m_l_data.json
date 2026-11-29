@@ -9,6 +9,24 @@
     "ritual_ZN16QMimeTypeXMLData14addGlobPatternERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN16QMimeTypeXMLDataD1Ev": ["nothing", "address"]
+    "ritual_ZN16QMimeTypeXMLDataD1Ev": ["nothing", "address"],
+    "ritual_ZN16QMimeTypeXMLDataC1Ev": ["address"],
+    "ritual_ZN16QMimeTypeXMLDataC1ERKS_": ["address", "address"],
+    "ritual_get_16QMimeTypeXMLData16hasGlobDeleteAll": ["bool", "address"],
+    "ritual_set_16QMimeTypeXMLData16hasGlobDeleteAll": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QMimeTypeXMLData4name": ["text", "address"],
+    "ritual_set_16QMimeTypeXMLData4name": ["nothing", "address", "text"],
+    "ritual_get_16QMimeTypeXMLData15genericIconName": ["text", "address"],
+    "ritual_set_16QMimeTypeXMLData15genericIconName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QMimeTypeXMLData8iconName": ["text", "address"],
+    "ritual_set_16QMimeTypeXMLData8iconName": ["nothing", "address", "text"],
+    "ritual_get_16QMimeTypeXMLData12globPatterns": ["address", "address"],
+    "ritual_set_16QMimeTypeXMLData12globPatterns": [
+      "nothing", "address", "address"
+    ]
   }
 }

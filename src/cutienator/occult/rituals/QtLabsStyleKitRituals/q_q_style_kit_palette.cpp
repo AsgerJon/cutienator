@@ -994,3 +994,38 @@ void ritual_ZN17QQStyleKitPalette7markSetEN11QQuickTheme5ScopeE(
     QQuickTheme::Scope scope) {
   self->markSet(scope);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQStyleKitPalette *
+//      QQStyleKitPalette::m_fallbackPalette
+extern "C" Q_DECL_EXPORT
+QQStyleKitPalette *ritual_get_17QQStyleKitPalette17m_fallbackPalette(
+    QQStyleKitPalette *self) {
+  return self->m_fallbackPalette;
+}
+
+//  writes the data member QQStyleKitPalette *
+//      QQStyleKitPalette::m_fallbackPalette
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQStyleKitPalette17m_fallbackPalette(
+    QQStyleKitPalette *self,
+    QQStyleKitPalette *value) {
+  self->m_fallbackPalette = value;
+}
+
+//  reads the data member quint32 QQStyleKitPalette::m_setMask
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QQStyleKitPalette9m_setMask(QQStyleKitPalette *self) {
+  return self->m_setMask;
+}
+
+//  writes the data member quint32 QQStyleKitPalette::m_setMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQStyleKitPalette9m_setMask(
+    QQStyleKitPalette *self,
+    quint32 value) {
+  self->m_setMask = value;
+}

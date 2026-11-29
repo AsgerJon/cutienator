@@ -363,6 +363,17 @@ class QGeoPath(QGeoShape):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoPath:
+    """
+    Gives a new QGeoPath made by Qt's copy constructor: a C++ QGeoPath of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QGeoPath(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoPath:
+    """As '__copy__': C++ copies a QGeoPath whole."""
+    return QGeoPath(self)
+
   @overload(QDataStream)
   def __rlshift__(self, stream: QDataStream) -> Optional[QDataStream]:
     """

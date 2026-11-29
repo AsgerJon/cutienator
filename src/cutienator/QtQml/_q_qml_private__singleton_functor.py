@@ -9,9 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -44,9 +48,10 @@ class SingletonFunctor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlPrivate::SingletonFunctor that has a ritual and
-  that Python can call so far, 1 name in all: '__call__'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  that Python can call so far, 1 name in all: '__call__'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlPrivate::SingletonFunctor that Python can read are attributes, 1 in
+  all: 'alreadyCalled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,6 +96,12 @@ class SingletonFunctor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPrivate::SingletonFunctor, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  alreadyCalled = Field()
 
   #  Virtual Variables
 
@@ -98,9 +109,36 @@ class SingletonFunctor(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @alreadyCalled.GET
+  def _getAlreadyCalled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlPrivate::SingletonFunctor::alreadyCalled'.
+    """
+    #  reads the data member bool
+    #      QQmlPrivate::SingletonFunctor::alreadyCalled
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate16SingletonFunctor13alreadyCalled',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @alreadyCalled.SET
+  def _setAlreadyCalled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlPrivate::SingletonFunctor::alreadyCalled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('alreadyCalled', value, bool)
+    #  writes the data member bool
+    #      QQmlPrivate::SingletonFunctor::alreadyCalled
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate16SingletonFunctor13alreadyCalled', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,6 +147,18 @@ class SingletonFunctor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> SingletonFunctor:
+    """
+    Gives a new QQmlPrivate::SingletonFunctor made by Qt's copy constructor:
+    a C++ QQmlPrivate::SingletonFunctor of its own, which Python owns,
+    holding what this one holds.
+    """
+    return SingletonFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> SingletonFunctor:
+    """As '__copy__': C++ copies a QQmlPrivate::SingletonFunctor whole."""
+    return SingletonFunctor(self)
 
   @overload(QQmlEngine, QJSEngine)
   @overload(QQmlEngine, NoneType)
@@ -157,6 +207,45 @@ class SingletonFunctor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::SingletonFunctor::SingletonFunctor()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-singletonfunctor.html#SingletonFunctor
+    """
+    #  QQmlPrivate::SingletonFunctor::SingletonFunctor()
+    self._noteCreation(SingletonFunctor, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate16SingletonFunctorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: SingletonFunctor) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::SingletonFunctor::SingletonFunctor(const
+    QQmlPrivate::SingletonFunctor &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-singletonfunctor.html#SingletonFunctor
+
+    Parameters
+    ----------
+
+    other : SingletonFunctor
+      Passed on as a value: Qt reads the C++ QQmlPrivate::SingletonFunctor,
+      which stays Python's own.
+    """
+    #  QQmlPrivate::SingletonFunctor::SingletonFunctor(const
+    #      QQmlPrivate::SingletonFunctor &other)
+    self._noteCreation(SingletonFunctor, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate16SingletonFunctorC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

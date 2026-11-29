@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,7 +56,11 @@ class QTextLineItemIterator(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTextLineItemIterator that has a ritual and that
   Python can call so far, 5 names in all: 'atEnd', 'atBeginning', 'next',
   'getSelectionBounds', 'isOutsideSelection'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QTextLineItemIterator that
+  Python can read are attributes, 18 in all: 'eng', 'x', 'line', 'si',
+  'lineNum', 'lineEnd', 'firstItem', 'lastItem', 'nItems', 'logicalItem',
+  'item', 'itemLength', 'glyphsStart', 'glyphsEnd', 'itemStart', 'itemEnd',
+  'itemWidth', 'selection'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +105,208 @@ class QTextLineItemIterator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextLineItemIterator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  eng = Field()
+  x = Field()
+  line = Field()
+  si = Field()
+  lineNum = Field()
+  lineEnd = Field()
+  firstItem = Field()
+  lastItem = Field()
+  nItems = Field()
+  logicalItem = Field()
+  item = Field()
+  itemLength = Field()
+  glyphsStart = Field()
+  glyphsEnd = Field()
+  itemStart = Field()
+  itemEnd = Field()
+  itemWidth = Field()
+  selection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @eng.GET
+  def _getEng(self) -> Optional[QTextEngine]:
+    """
+    Reads Qt's data member 'QTextEngine * QTextLineItemIterator::eng'.
+    """
+    #  reads the data member QTextEngine * QTextLineItemIterator::eng
+    address = self.uglySide.call('ritual_get_21QTextLineItemIterator3eng')
+    from . import QTextEngine
+    return QTextEngine._cuteAt(address)
+
+  @x.GET
+  def _getX(self) -> QFixed:
+    """
+    Reads Qt's data member 'QFixed QTextLineItemIterator::x' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QTextLineItemIterator. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QFixed QTextLineItemIterator::x
+    address = self.uglySide.call('ritual_get_21QTextLineItemIterator1x')
+    from . import QFixed
+    return QFixed._cuteInside(address, self)
+
+  @line.GET
+  def _getLine(self) -> QScriptLine:
+    """
+    Reads Qt's data member 'const QScriptLine & QTextLineItemIterator::line'.
+    """
+    #  reads the data member const QScriptLine & QTextLineItemIterator::line
+    address = self.uglySide.call('ritual_get_21QTextLineItemIterator4line')
+    from . import QScriptLine
+    return QScriptLine._cuteOwning(address)
+
+  @si.GET
+  def _getSi(self) -> Optional[QScriptItem]:
+    """
+    Reads Qt's data member 'QScriptItem * QTextLineItemIterator::si'.
+    """
+    #  reads the data member QScriptItem * QTextLineItemIterator::si
+    address = self.uglySide.call('ritual_get_21QTextLineItemIterator2si')
+    from . import QScriptItem
+    return QScriptItem._cuteAt(address)
+
+  @lineNum.GET
+  def _getLineNum(self) -> int:
+    """
+    Reads Qt's data member 'int QTextLineItemIterator::lineNum'.
+    """
+    #  reads the data member const int QTextLineItemIterator::lineNum
+    return self.uglySide.call('ritual_get_21QTextLineItemIterator7lineNum')
+
+  @lineEnd.GET
+  def _getLineEnd(self) -> int:
+    """
+    Reads Qt's data member 'int QTextLineItemIterator::lineEnd'.
+    """
+    #  reads the data member const int QTextLineItemIterator::lineEnd
+    return self.uglySide.call('ritual_get_21QTextLineItemIterator7lineEnd')
+
+  @firstItem.GET
+  def _getFirstItem(self) -> int:
+    """
+    Reads Qt's data member 'int QTextLineItemIterator::firstItem'.
+    """
+    #  reads the data member const int QTextLineItemIterator::firstItem
+    return self.uglySide.call('ritual_get_21QTextLineItemIterator9firstItem')
+
+  @lastItem.GET
+  def _getLastItem(self) -> int:
+    """
+    Reads Qt's data member 'int QTextLineItemIterator::lastItem'.
+    """
+    #  reads the data member const int QTextLineItemIterator::lastItem
+    return self.uglySide.call('ritual_get_21QTextLineItemIterator8lastItem')
+
+  @nItems.GET
+  def _getNItems(self) -> int:
+    """
+    Reads Qt's data member 'int QTextLineItemIterator::nItems'.
+    """
+    #  reads the data member const int QTextLineItemIterator::nItems
+    return self.uglySide.call('ritual_get_21QTextLineItemIterator6nItems')
+
+  @logicalItem.GET
+  def _getLogicalItem(self) -> int:
+    """
+    Reads Qt's data member 'int QTextLineItemIterator::logicalItem'.
+    """
+    #  reads the data member int QTextLineItemIterator::logicalItem
+    return self.uglySide.call(
+        'ritual_get_21QTextLineItemIterator11logicalItem',
+    )
+
+  @item.GET
+  def _getItem(self) -> int:
+    """
+    Reads Qt's data member 'int QTextLineItemIterator::item'.
+    """
+    #  reads the data member int QTextLineItemIterator::item
+    return self.uglySide.call('ritual_get_21QTextLineItemIterator4item')
+
+  @itemLength.GET
+  def _getItemLength(self) -> int:
+    """
+    Reads Qt's data member 'int QTextLineItemIterator::itemLength'.
+    """
+    #  reads the data member int QTextLineItemIterator::itemLength
+    return self.uglySide.call(
+        'ritual_get_21QTextLineItemIterator10itemLength',
+    )
+
+  @glyphsStart.GET
+  def _getGlyphsStart(self) -> int:
+    """
+    Reads Qt's data member 'int QTextLineItemIterator::glyphsStart'.
+    """
+    #  reads the data member int QTextLineItemIterator::glyphsStart
+    return self.uglySide.call(
+        'ritual_get_21QTextLineItemIterator11glyphsStart',
+    )
+
+  @glyphsEnd.GET
+  def _getGlyphsEnd(self) -> int:
+    """
+    Reads Qt's data member 'int QTextLineItemIterator::glyphsEnd'.
+    """
+    #  reads the data member int QTextLineItemIterator::glyphsEnd
+    return self.uglySide.call('ritual_get_21QTextLineItemIterator9glyphsEnd')
+
+  @itemStart.GET
+  def _getItemStart(self) -> int:
+    """
+    Reads Qt's data member 'int QTextLineItemIterator::itemStart'.
+    """
+    #  reads the data member int QTextLineItemIterator::itemStart
+    return self.uglySide.call('ritual_get_21QTextLineItemIterator9itemStart')
+
+  @itemEnd.GET
+  def _getItemEnd(self) -> int:
+    """
+    Reads Qt's data member 'int QTextLineItemIterator::itemEnd'.
+    """
+    #  reads the data member int QTextLineItemIterator::itemEnd
+    return self.uglySide.call('ritual_get_21QTextLineItemIterator7itemEnd')
+
+  @itemWidth.GET
+  def _getItemWidth(self) -> QFixed:
+    """
+    Reads Qt's data member 'QFixed QTextLineItemIterator::itemWidth' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTextLineItemIterator. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QFixed QTextLineItemIterator::itemWidth
+    address = self.uglySide.call(
+        'ritual_get_21QTextLineItemIterator9itemWidth',
+    )
+    from . import QFixed
+    return QFixed._cuteInside(address, self)
+
+  @selection.GET
+  def _getSelection(self) -> Optional[QTextLayout.FormatRange]:
+    """
+    Reads Qt's data member 'const QTextLayout::FormatRange *
+    QTextLineItemIterator::selection'.
+    """
+    #  reads the data member const QTextLayout::FormatRange *
+    #      QTextLineItemIterator::selection
+    address = self.uglySide.call(
+        'ritual_get_21QTextLineItemIterator9selection',
+    )
+    return QTextLayout.FormatRange._cuteAt(address)
 
   def atEnd(self) -> bool:
     """
@@ -176,6 +379,162 @@ class QTextLineItemIterator(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @eng.SET
+  def _setEng(self, value: QTextEngine) -> None:
+    """
+    Writes Qt's data member 'QTextEngine * QTextLineItemIterator::eng'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextEngine
+    if not isinstance(value, (QTextEngine, NoneType)):
+      raise TypeException('eng', value, QTextEngine, NoneType)
+    #  writes the data member QTextEngine * QTextLineItemIterator::eng
+    self.uglySide.call(
+        'ritual_set_21QTextLineItemIterator3eng', self._addressOf(value),
+    )
+
+  @x.SET
+  def _setX(self, value: QFixed) -> None:
+    """
+    Writes Qt's data member 'QFixed QTextLineItemIterator::x'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QFixed
+    if not isinstance(value, QFixed):
+      raise TypeException('x', value, QFixed)
+    #  writes the data member QFixed QTextLineItemIterator::x
+    self.uglySide.call(
+        'ritual_set_21QTextLineItemIterator1x', self._valueOf(value),
+    )
+
+  @si.SET
+  def _setSi(self, value: QScriptItem) -> None:
+    """
+    Writes Qt's data member 'QScriptItem * QTextLineItemIterator::si'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QScriptItem
+    if not isinstance(value, (QScriptItem, NoneType)):
+      raise TypeException('si', value, QScriptItem, NoneType)
+    #  writes the data member QScriptItem * QTextLineItemIterator::si
+    self.uglySide.call(
+        'ritual_set_21QTextLineItemIterator2si', self._addressOf(value),
+    )
+
+  @logicalItem.SET
+  def _setLogicalItem(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextLineItemIterator::logicalItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('logicalItem', value, int)
+    #  writes the data member int QTextLineItemIterator::logicalItem
+    self.uglySide.call(
+        'ritual_set_21QTextLineItemIterator11logicalItem', value,
+    )
+
+  @item.SET
+  def _setItem(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextLineItemIterator::item'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('item', value, int)
+    #  writes the data member int QTextLineItemIterator::item
+    self.uglySide.call('ritual_set_21QTextLineItemIterator4item', value)
+
+  @itemLength.SET
+  def _setItemLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextLineItemIterator::itemLength'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('itemLength', value, int)
+    #  writes the data member int QTextLineItemIterator::itemLength
+    self.uglySide.call(
+        'ritual_set_21QTextLineItemIterator10itemLength', value,
+    )
+
+  @glyphsStart.SET
+  def _setGlyphsStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextLineItemIterator::glyphsStart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('glyphsStart', value, int)
+    #  writes the data member int QTextLineItemIterator::glyphsStart
+    self.uglySide.call(
+        'ritual_set_21QTextLineItemIterator11glyphsStart', value,
+    )
+
+  @glyphsEnd.SET
+  def _setGlyphsEnd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextLineItemIterator::glyphsEnd'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('glyphsEnd', value, int)
+    #  writes the data member int QTextLineItemIterator::glyphsEnd
+    self.uglySide.call('ritual_set_21QTextLineItemIterator9glyphsEnd', value)
+
+  @itemStart.SET
+  def _setItemStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextLineItemIterator::itemStart'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('itemStart', value, int)
+    #  writes the data member int QTextLineItemIterator::itemStart
+    self.uglySide.call('ritual_set_21QTextLineItemIterator9itemStart', value)
+
+  @itemEnd.SET
+  def _setItemEnd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextLineItemIterator::itemEnd'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('itemEnd', value, int)
+    #  writes the data member int QTextLineItemIterator::itemEnd
+    self.uglySide.call('ritual_set_21QTextLineItemIterator7itemEnd', value)
+
+  @itemWidth.SET
+  def _setItemWidth(self, value: QFixed) -> None:
+    """
+    Writes Qt's data member 'QFixed QTextLineItemIterator::itemWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QFixed
+    if not isinstance(value, QFixed):
+      raise TypeException('itemWidth', value, QFixed)
+    #  writes the data member QFixed QTextLineItemIterator::itemWidth
+    self.uglySide.call(
+        'ritual_set_21QTextLineItemIterator9itemWidth', self._valueOf(value),
+    )
+
+  @selection.SET
+  def _setSelection(self, value: QTextLayout.FormatRange) -> None:
+    """
+    Writes Qt's data member 'const QTextLayout::FormatRange *
+    QTextLineItemIterator::selection'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QTextLayout.FormatRange, NoneType)):
+      raise TypeException(
+          'selection', value, QTextLayout.FormatRange, NoneType)
+    #  writes the data member const QTextLayout::FormatRange *
+    #      QTextLineItemIterator::selection
+    self.uglySide.call(
+        'ritual_set_21QTextLineItemIterator9selection',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +542,18 @@ class QTextLineItemIterator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextLineItemIterator:
+    """
+    Gives a new QTextLineItemIterator made by Qt's copy constructor: a C++
+    QTextLineItemIterator of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QTextLineItemIterator(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextLineItemIterator:
+    """As '__copy__': C++ copies a QTextLineItemIterator whole."""
+    return QTextLineItemIterator(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,6 +612,29 @@ class QTextLineItemIterator(CuteMixin, metaclass=MetaCute):
         'TextLayout11FormatRangeE',
         self._addressOf(eng), lineNum, self._valueOf(pos, 'QPointF'),
         self._addressOf(_selection),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextLineItemIterator) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextLineItemIterator::QTextLineItemIterator(const QTextLineItemIterator
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextlineitemiterator.html#QTextLineItemIterator
+
+    Parameters
+    ----------
+
+    other : QTextLineItemIterator
+      Passed on as a value: Qt reads the C++ QTextLineItemIterator, which
+      stays Python's own.
+    """
+    #  QTextLineItemIterator::QTextLineItemIterator(const
+    #      QTextLineItemIterator &other)
+    self._noteCreation(QTextLineItemIterator, lambda: Rituals.call(
+        'ritual_ZN21QTextLineItemIteratorC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

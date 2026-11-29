@@ -15,8 +15,11 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -40,20 +43,24 @@ class BitIStream(CuteMixin, metaclass=MetaCute):
   Every function of Qt's HPack::BitIStream that has a ritual and that Python
   can call so far, 8 names in all: 'bitLength', 'hasMoreBits',
   'streamOffset', 'skipBits', 'rewindOffset', 'read', 'error', 'setError'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's HPack::BitIStream that Python can read are attributes, 2 in all:
+  'offset', 'streamError'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'HPack::BitIStream::BitIStream(const uchar *f, const uchar *l)':
-    names 'uchar', which has no cute class yet.
   - Qt's 'HPack::BitIStream::~BitIStream()': the destructor: Python removes
     its C++ HPack::BitIStream by it, and has no other use for it.
+  - Qt's 'reads the data member const uchar * HPack::BitIStream::first':
+    gives 'unsigned char', which has no cute class yet.
+  - Qt's 'reads the data member const uchar * HPack::BitIStream::last': gives
+    'unsigned char', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 1 a template; 1 leans on 'HPack.
+  2 of the 14 functions Qt declares: 1 a template; 1 leans on 'HPack.
 
   What to expect
   --------------
@@ -109,12 +116,38 @@ class BitIStream(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's HPack::BitIStream, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  offset = Field()
+  streamError = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @offset.GET
+  def _getOffset(self) -> int:
+    """
+    Reads Qt's data member 'quint64 HPack::BitIStream::offset'.
+    """
+    #  reads the data member quint64 HPack::BitIStream::offset
+    return self.uglySide.call('ritual_get_5HPack10BitIStream6offset')
+
+  @streamError.GET
+  def _getStreamError(self) -> Error:
+    """
+    Reads Qt's data member 'HPack::BitIStream::Error
+    HPack::BitIStream::streamError'.
+    """
+    #  reads the data member Error HPack::BitIStream::streamError
+    return BitIStream.Error(self.uglySide.call(
+        'ritual_get_5HPack10BitIStream11streamError',
+    ))
 
   def bitLength(self) -> int:
     """
@@ -165,6 +198,31 @@ class BitIStream(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @offset.SET
+  def _setOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 HPack::BitIStream::offset'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('offset', value, int)
+    #  writes the data member quint64 HPack::BitIStream::offset
+    self.uglySide.call('ritual_set_5HPack10BitIStream6offset', value)
+
+  @streamError.SET
+  def _setStreamError(self, value: Error) -> None:
+    """
+    Writes Qt's data member 'HPack::BitIStream::Error
+    HPack::BitIStream::streamError'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, BitIStream.Error):
+      raise TypeException('streamError', value, BitIStream.Error)
+    #  writes the data member Error HPack::BitIStream::streamError
+    self.uglySide.call(
+        'ritual_set_5HPack10BitIStream11streamError', value.value,
+    )
+
   @overload(Error)
   def setError(self, newState: Error) -> None:
     """
@@ -191,6 +249,18 @@ class BitIStream(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> BitIStream:
+    """
+    Gives a new HPack::BitIStream made by Qt's copy constructor: a C++
+    HPack::BitIStream of its own, which Python owns, holding what this one
+    holds.
+    """
+    return BitIStream(self)
+
+  def __deepcopy__(self, memo: dict) -> BitIStream:
+    """As '__copy__': C++ copies a HPack::BitIStream whole."""
+    return BitIStream(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +276,53 @@ class BitIStream(CuteMixin, metaclass=MetaCute):
     #  HPack::BitIStream::BitIStream()
     self._noteCreation(BitIStream, lambda: Rituals.call(
         'ritual_ZN5HPack10BitIStreamC1Ev',
+    ))
+
+  @overload(list, list)
+  def __init__(self, f: list, l: list) -> None:
+    """
+    Notes what was given, for Qt's 'HPack::BitIStream::BitIStream(const uchar
+    *f, const uchar *l)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/hpack-bitistream.html#BitIStream
+
+    Parameters
+    ----------
+
+    f : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    l : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  HPack::BitIStream::BitIStream(const uchar *f, const uchar *l)
+    f = (ctypes.c_ubyte * len(f))(*f)
+    l = (ctypes.c_ubyte * len(l))(*l)
+    self._noteCreation(BitIStream, lambda: Rituals.call(
+        'ritual_ZN5HPack10BitIStreamC1EPKhS2_',
+        ctypes.addressof(f), ctypes.addressof(l),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: BitIStream) -> None:
+    """
+    Notes what was given, for Qt's 'HPack::BitIStream::BitIStream(const
+    HPack::BitIStream &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/hpack-bitistream.html#BitIStream
+
+    Parameters
+    ----------
+
+    other : BitIStream
+      Passed on as a value: Qt reads the C++ HPack::BitIStream, which stays
+      Python's own.
+    """
+    #  HPack::BitIStream::BitIStream(const HPack::BitIStream &other)
+    self._noteCreation(BitIStream, lambda: Rituals.call(
+        'ritual_ZN5HPack10BitIStreamC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -13,3 +13,40 @@ void ritual_ZN16QSGBatchRenderer17ClipBatchRootInfoD1Ev(
     QSGBatchRenderer::ClipBatchRootInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qmatrix4x4.h>
+
+//  QSGBatchRenderer::ClipBatchRootInfo::ClipBatchRootInfo()
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::ClipBatchRootInfo *ritual_ZN16QSGBatchRenderer17ClipBatchRootInfoC1Ev() {
+  return new QSGBatchRenderer::ClipBatchRootInfo();
+}
+
+//  QSGBatchRenderer::ClipBatchRootInfo::ClipBatchRootInfo(const
+//      QSGBatchRenderer::ClipBatchRootInfo &other)
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::ClipBatchRootInfo *ritual_ZN16QSGBatchRenderer17ClipBatchRootInfoC1ERKS0_(
+    const QSGBatchRenderer::ClipBatchRootInfo *other) {
+  return new QSGBatchRenderer::ClipBatchRootInfo(*other);
+}
+
+//  reads the data member QMatrix4x4
+//      QSGBatchRenderer::ClipBatchRootInfo::matrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_16QSGBatchRenderer17ClipBatchRootInfo6matrix(
+    QSGBatchRenderer::ClipBatchRootInfo *self) {
+  return &self->matrix;
+}
+
+//  writes the data member QMatrix4x4
+//      QSGBatchRenderer::ClipBatchRootInfo::matrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer17ClipBatchRootInfo6matrix(
+    QSGBatchRenderer::ClipBatchRootInfo *self,
+    const QMatrix4x4 *value) {
+  self->matrix = *value;
+}

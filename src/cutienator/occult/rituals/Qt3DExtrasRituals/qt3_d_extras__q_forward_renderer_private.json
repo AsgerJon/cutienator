@@ -17,6 +17,42 @@
     ],
     "ritual_take_Qt3DExtras_QForwardRendererPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QForwardRendererPrivate17m_surfaceSelector": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QForwardRendererPrivate17m_surfaceSelector": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QForwardRendererPrivate10m_viewport": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QForwardRendererPrivate10m_viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QForwardRendererPrivate16m_cameraSelector": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QForwardRendererPrivate16m_cameraSelector": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QForwardRendererPrivate13m_clearBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QForwardRendererPrivate13m_clearBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QForwardRendererPrivate16m_frustumCulling": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QForwardRendererPrivate16m_frustumCulling": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QForwardRendererPrivate14m_debugOverlay": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QForwardRendererPrivate14m_debugOverlay": [
+      "nothing", "address", "address"
     ]
   }
 }

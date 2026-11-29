@@ -159,3 +159,88 @@ void ritual_ZN17QQuickViewSection23labelPositioningChangedEv(
 
 #endif  // QT_CONFIG(quick_listview)
 #endif  // QT_CONFIG(quick_listview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview)
+#if QT_CONFIG(quick_listview)
+
+//  reads the data member QString QQuickViewSection::m_property
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QQuickViewSection10m_property(
+    QQuickViewSection *self) {
+  return new QString(self->m_property);
+}
+
+//  writes the data member QString QQuickViewSection::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickViewSection10m_property(
+    QQuickViewSection *self,
+    const QString *value) {
+  self->m_property = *value;
+}
+
+//  reads the data member SectionCriteria QQuickViewSection::m_criteria
+extern "C" Q_DECL_EXPORT
+QQuickViewSection::SectionCriteria ritual_get_17QQuickViewSection10m_criteria(
+    QQuickViewSection *self) {
+  return self->m_criteria;
+}
+
+//  writes the data member SectionCriteria QQuickViewSection::m_criteria
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickViewSection10m_criteria(
+    QQuickViewSection *self,
+    QQuickViewSection::SectionCriteria value) {
+  self->m_criteria = value;
+}
+
+//  reads the data member QQmlComponent * QQuickViewSection::m_delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_17QQuickViewSection10m_delegate(
+    QQuickViewSection *self) {
+  return self->m_delegate;
+}
+
+//  writes the data member QQmlComponent * QQuickViewSection::m_delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickViewSection10m_delegate(
+    QQuickViewSection *self,
+    QQmlComponent *value) {
+  self->m_delegate = value;
+}
+
+//  reads the data member int QQuickViewSection::m_labelPositioning
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQuickViewSection18m_labelPositioning(
+    QQuickViewSection *self) {
+  return self->m_labelPositioning;
+}
+
+//  writes the data member int QQuickViewSection::m_labelPositioning
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickViewSection18m_labelPositioning(
+    QQuickViewSection *self,
+    int value) {
+  self->m_labelPositioning = value;
+}
+
+//  reads the data member QQuickListViewPrivate * QQuickViewSection::m_view
+extern "C" Q_DECL_EXPORT
+QQuickListViewPrivate *ritual_get_17QQuickViewSection6m_view(
+    QQuickViewSection *self) {
+  return self->m_view;
+}
+
+//  writes the data member QQuickListViewPrivate * QQuickViewSection::m_view
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickViewSection6m_view(
+    QQuickViewSection *self,
+    QQuickListViewPrivate *value) {
+  self->m_view = value;
+}
+
+#endif  // QT_CONFIG(quick_listview)
+#endif  // QT_CONFIG(quick_listview)

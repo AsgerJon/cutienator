@@ -195,3 +195,73 @@ void ritual_ZN9Qt3DLogic5Logic7Manager12setDeltaTimeEf(
     float dt) {
   self->setDeltaTime(dt);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DLogic::Logic::Manager::m_logicComponentIds
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_9Qt3DLogic5Logic7Manager19m_logicComponentIds(
+    Qt3DLogic::Logic::Manager *self) {
+  return &self->m_logicComponentIds;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DLogic::Logic::Manager::m_logicComponentIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DLogic5Logic7Manager19m_logicComponentIds(
+    Qt3DLogic::Logic::Manager *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_logicComponentIds = *value;
+}
+
+//  reads the data member QLogicAspect *
+//      Qt3DLogic::Logic::Manager::m_logicAspect
+extern "C" Q_DECL_EXPORT
+Qt3DLogic::QLogicAspect *ritual_get_9Qt3DLogic5Logic7Manager13m_logicAspect(
+    Qt3DLogic::Logic::Manager *self) {
+  return self->m_logicAspect;
+}
+
+//  writes the data member QLogicAspect *
+//      Qt3DLogic::Logic::Manager::m_logicAspect
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DLogic5Logic7Manager13m_logicAspect(
+    Qt3DLogic::Logic::Manager *self,
+    Qt3DLogic::QLogicAspect *value) {
+  self->m_logicAspect = value;
+}
+
+//  reads the data member Executor * Qt3DLogic::Logic::Manager::m_executor
+extern "C" Q_DECL_EXPORT
+Qt3DLogic::Logic::Executor *ritual_get_9Qt3DLogic5Logic7Manager10m_executor(
+    Qt3DLogic::Logic::Manager *self) {
+  return self->m_executor;
+}
+
+//  writes the data member Executor * Qt3DLogic::Logic::Manager::m_executor
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DLogic5Logic7Manager10m_executor(
+    Qt3DLogic::Logic::Manager *self,
+    Qt3DLogic::Logic::Executor *value) {
+  self->m_executor = value;
+}
+
+//  reads the data member float Qt3DLogic::Logic::Manager::m_dt
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DLogic5Logic7Manager4m_dt(
+    Qt3DLogic::Logic::Manager *self) {
+  return self->m_dt;
+}
+
+//  writes the data member float Qt3DLogic::Logic::Manager::m_dt
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DLogic5Logic7Manager4m_dt(
+    Qt3DLogic::Logic::Manager *self,
+    float value) {
+  self->m_dt = value;
+}

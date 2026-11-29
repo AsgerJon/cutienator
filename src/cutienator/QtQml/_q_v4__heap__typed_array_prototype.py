@@ -19,6 +19,9 @@ from worktoy.dispatch import overload
 
 from . import QV4
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
 
 class TypedArrayPrototype(QV4.Heap.Object):
   """
@@ -36,6 +39,19 @@ class TypedArrayPrototype(QV4.Heap.Object):
   that Python can call so far, 1 name in all: 'init'. None can be made from
   Python: one comes out of a function of another class that gives one back.
 
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member TypedArray::Type
+    QV4::Heap::TypedArrayPrototype::type': gives the enum
+    'QV4::Heap::TypedArray::Type', whose class cannot be named here.
+
+  What has no ritual
+  ------------------
+
+  1 of the 2 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -47,6 +63,9 @@ class TypedArrayPrototype(QV4.Heap.Object):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::TypedArrayPrototype.
+  - Each name of Qt's QV4::Heap::TypedArrayPrototype that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -88,6 +107,19 @@ class TypedArrayPrototype(QV4.Heap.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::TypedArrayPrototype::TypedArrayPrototype()': the
+    compiler refuses its ritual as it would be written here: call to deleted
+    function 'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.TypedArrayPrototype.__init__' has no cute function yet. "
+        "Qt's 'QV4::Heap::TypedArrayPrototype::TypedArrayPrototype()': the "
+        "compiler refuses its ritual as it would be written here: call to "
+        "deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

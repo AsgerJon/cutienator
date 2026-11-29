@@ -14,6 +14,33 @@
     ],
     "ritual_ZN3QV48Compiler7Codegen19ObjectPropertyValueD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV48Compiler7Codegen19ObjectPropertyValueC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen19ObjectPropertyValue6rvalue": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen19ObjectPropertyValue6rvalue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen19ObjectPropertyValue6getter": [
+      "int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen19ObjectPropertyValue6getter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen19ObjectPropertyValue6setter": [
+      "int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen19ObjectPropertyValue6setter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen19ObjectPropertyValue10keyAsIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen19ObjectPropertyValue10keyAsIndex": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,6 +58,8 @@ class QSpiApplicationAdaptor(QObject):
   'windowActivated', 'eventFilter', 'notifyKeyboardListenerCallback',
   'notifyKeyboardListenerError', 'copyKeyEvent'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QSpiApplicationAdaptor that Python can read are
+  attributes, 1 in all: 'dbusConnection'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -147,12 +151,34 @@ class QSpiApplicationAdaptor(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSpiApplicationAdaptor, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  dbusConnection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dbusConnection.GET
+  def _getDbusConnection(self) -> QDBusConnection:
+    """
+    Reads Qt's data member 'QDBusConnection
+    QSpiApplicationAdaptor::dbusConnection' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSpiApplicationAdaptor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDBusConnection
+    #      QSpiApplicationAdaptor::dbusConnection
+    address = self.uglySide.call(
+        'ritual_get_22QSpiApplicationAdaptor14dbusConnection',
+    )
+    from ..QtDBus import QDBusConnection
+    return QDBusConnection._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -179,6 +205,23 @@ class QSpiApplicationAdaptor(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dbusConnection.SET
+  def _setDbusConnection(self, value: QDBusConnection) -> None:
+    """
+    Writes Qt's data member 'QDBusConnection
+    QSpiApplicationAdaptor::dbusConnection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtDBus import QDBusConnection
+    if not isinstance(value, QDBusConnection):
+      raise TypeException('dbusConnection', value, QDBusConnection)
+    #  writes the data member QDBusConnection
+    #      QSpiApplicationAdaptor::dbusConnection
+    self.uglySide.call(
+        'ritual_set_22QSpiApplicationAdaptor14dbusConnection',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

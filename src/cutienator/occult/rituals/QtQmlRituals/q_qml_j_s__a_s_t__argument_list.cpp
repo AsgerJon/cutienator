@@ -279,3 +279,73 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST12ArgumentList18lastSourceLocat
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ArgumentList::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::ArgumentList::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST12ArgumentList10expression(
+    QQmlJS::AST::ArgumentList *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::ArgumentList::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ArgumentList10expression(
+    QQmlJS::AST::ArgumentList *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member ArgumentList * QQmlJS::AST::ArgumentList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ArgumentList *ritual_get_6QQmlJS3AST12ArgumentList4next(
+    QQmlJS::AST::ArgumentList *self) {
+  return self->next;
+}
+
+//  writes the data member ArgumentList * QQmlJS::AST::ArgumentList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ArgumentList4next(
+    QQmlJS::AST::ArgumentList *self,
+    QQmlJS::AST::ArgumentList *value) {
+  self->next = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ArgumentList::commaToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST12ArgumentList10commaToken(
+    QQmlJS::AST::ArgumentList *self) {
+  return &self->commaToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ArgumentList::commaToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ArgumentList10commaToken(
+    QQmlJS::AST::ArgumentList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->commaToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ArgumentList::spreadToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST12ArgumentList11spreadToken(
+    QQmlJS::AST::ArgumentList *self) {
+  return &self->spreadToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ArgumentList::spreadToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ArgumentList11spreadToken(
+    QQmlJS::AST::ArgumentList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->spreadToken = *value;
+}

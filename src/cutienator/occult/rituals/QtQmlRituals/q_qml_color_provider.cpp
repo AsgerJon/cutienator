@@ -318,3 +318,20 @@ QVariant *ritual_own_ZN17QQmlColorProvider4tintERK8QVariantS2_(
     const QVariant *a1) {
   return new QVariant(self->QQmlColorProvider::tint(*a0, *a1));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlColorProvider::QQmlColorProvider()
+extern "C" Q_DECL_EXPORT
+QQmlColorProvider *ritual_ZN17QQmlColorProviderC1Ev() {
+  return new CuteQQmlColorProvider();
+}
+
+//  QQmlColorProvider::QQmlColorProvider(const QQmlColorProvider &other)
+extern "C" Q_DECL_EXPORT
+QQmlColorProvider *ritual_ZN17QQmlColorProviderC1ERKS_(
+    const QQmlColorProvider *other) {
+  return new CuteQQmlColorProvider(*other);
+}

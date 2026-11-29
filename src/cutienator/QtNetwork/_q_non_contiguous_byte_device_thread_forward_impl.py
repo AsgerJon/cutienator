@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QNonContiguousByteDevice
@@ -50,7 +52,10 @@ class QNonContiguousByteDeviceThreadForwardImpl(QNonContiguousByteDevice):
   'pos', 'readPointer', 'advanceReadPointer', 'atEnd', 'reset', 'size',
   'haveDataSlot', 'wantData', 'processedData', 'resetData'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QNonContiguousByteDeviceThreadForwardImpl
+  that Python can read are attributes, 6 in all: 'wantDataPending',
+  'm_amount', 'm_dataArray', 'm_atEnd', 'm_size', 'm_pos'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +68,9 @@ class QNonContiguousByteDeviceThreadForwardImpl(QNonContiguousByteDevice):
   - Qt's 'QNonContiguousByteDeviceThreadForwardImpl::
     ~QNonContiguousByteDeviceThreadForwardImpl()': the destructor: Python
     never removes a C++ QNonContiguousByteDeviceThreadForwardImpl.
+  - Qt's 'reads the data member char *
+    QNonContiguousByteDeviceThreadForwardImpl::m_data': gives 'char', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -112,12 +120,103 @@ class QNonContiguousByteDeviceThreadForwardImpl(QNonContiguousByteDevice):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNonContiguousByteDeviceThreadForwardImpl, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  wantDataPending = Field()
+  m_amount = Field()
+  m_dataArray = Field()
+  m_atEnd = Field()
+  m_size = Field()
+  m_pos = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @wantDataPending.GET
+  def _getWantDataPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNonContiguousByteDeviceThreadForwardImpl::wantDataPending'.
+    """
+    #  reads the data member bool
+    #      QNonContiguousByteDeviceThreadForwardImpl::wantDataPending
+    return self.uglySide.call(
+        'ritual_get_41QNonContiguousByteDeviceThreadForwardImpl15wantDataPe'
+        'nding',
+    )
+
+  @m_amount.GET
+  def _getM_amount(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNonContiguousByteDeviceThreadForwardImpl::m_amount'.
+    """
+    #  reads the data member qint64
+    #      QNonContiguousByteDeviceThreadForwardImpl::m_amount
+    return self.uglySide.call(
+        'ritual_get_41QNonContiguousByteDeviceThreadForwardImpl8m_amount',
+    )
+
+  @m_dataArray.GET
+  def _getM_dataArray(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QNonContiguousByteDeviceThreadForwardImpl::m_dataArray' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QNonContiguousByteDeviceThreadForwardImpl. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QNonContiguousByteDeviceThreadForwardImpl::m_dataArray
+    address = self.uglySide.call(
+        'ritual_get_41QNonContiguousByteDeviceThreadForwardImpl11m_dataArra'
+        'y',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_atEnd.GET
+  def _getM_atEnd(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNonContiguousByteDeviceThreadForwardImpl::m_atEnd'.
+    """
+    #  reads the data member bool
+    #      QNonContiguousByteDeviceThreadForwardImpl::m_atEnd
+    return self.uglySide.call(
+        'ritual_get_41QNonContiguousByteDeviceThreadForwardImpl7m_atEnd',
+    )
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNonContiguousByteDeviceThreadForwardImpl::m_size'.
+    """
+    #  reads the data member qint64
+    #      QNonContiguousByteDeviceThreadForwardImpl::m_size
+    return self.uglySide.call(
+        'ritual_get_41QNonContiguousByteDeviceThreadForwardImpl6m_size',
+    )
+
+  @m_pos.GET
+  def _getM_pos(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNonContiguousByteDeviceThreadForwardImpl::m_pos'.
+    """
+    #  reads the data member qint64
+    #      QNonContiguousByteDeviceThreadForwardImpl::m_pos
+    return self.uglySide.call(
+        'ritual_get_41QNonContiguousByteDeviceThreadForwardImpl5m_pos',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -192,6 +291,105 @@ class QNonContiguousByteDeviceThreadForwardImpl(QNonContiguousByteDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @wantDataPending.SET
+  def _setWantDataPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNonContiguousByteDeviceThreadForwardImpl::wantDataPending'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('wantDataPending', value, bool)
+    #  writes the data member bool
+    #      QNonContiguousByteDeviceThreadForwardImpl::wantDataPending
+    self.uglySide.call(
+        'ritual_set_41QNonContiguousByteDeviceThreadForwardImpl15wantDataPe'
+        'nding',
+        value,
+    )
+
+  @m_amount.SET
+  def _setM_amount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNonContiguousByteDeviceThreadForwardImpl::m_amount'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_amount', value, int)
+    #  writes the data member qint64
+    #      QNonContiguousByteDeviceThreadForwardImpl::m_amount
+    self.uglySide.call(
+        'ritual_set_41QNonContiguousByteDeviceThreadForwardImpl8m_amount',
+        value,
+    )
+
+  @m_dataArray.SET
+  def _setM_dataArray(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QNonContiguousByteDeviceThreadForwardImpl::m_dataArray'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_dataArray', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QNonContiguousByteDeviceThreadForwardImpl::m_dataArray
+    self.uglySide.call(
+        'ritual_set_41QNonContiguousByteDeviceThreadForwardImpl11m_dataArra'
+        'y',
+        self._valueOf(value),
+    )
+
+  @m_atEnd.SET
+  def _setM_atEnd(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNonContiguousByteDeviceThreadForwardImpl::m_atEnd'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_atEnd', value, bool)
+    #  writes the data member bool
+    #      QNonContiguousByteDeviceThreadForwardImpl::m_atEnd
+    self.uglySide.call(
+        'ritual_set_41QNonContiguousByteDeviceThreadForwardImpl7m_atEnd',
+        value,
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNonContiguousByteDeviceThreadForwardImpl::m_size'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_size', value, int)
+    #  writes the data member qint64
+    #      QNonContiguousByteDeviceThreadForwardImpl::m_size
+    self.uglySide.call(
+        'ritual_set_41QNonContiguousByteDeviceThreadForwardImpl6m_size',
+        value,
+    )
+
+  @m_pos.SET
+  def _setM_pos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNonContiguousByteDeviceThreadForwardImpl::m_pos'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pos', value, int)
+    #  writes the data member qint64
+    #      QNonContiguousByteDeviceThreadForwardImpl::m_pos
+    self.uglySide.call(
+        'ritual_set_41QNonContiguousByteDeviceThreadForwardImpl5m_pos',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

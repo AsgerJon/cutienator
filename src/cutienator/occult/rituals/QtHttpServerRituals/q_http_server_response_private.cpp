@@ -63,3 +63,65 @@ void ritual_ZN26QHttpServerResponsePrivateD1Ev(
     QHttpServerResponsePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+#include <QtNetwork/qhttpheaders.h>
+
+//  QHttpServerResponsePrivate::QHttpServerResponsePrivate(const
+//      QHttpServerResponsePrivate &other)
+extern "C" Q_DECL_EXPORT
+QHttpServerResponsePrivate *ritual_ZN26QHttpServerResponsePrivateC1ERKS_(
+    const QHttpServerResponsePrivate *other) {
+  return new QHttpServerResponsePrivate(*other);
+}
+
+//  reads the data member QByteArray QHttpServerResponsePrivate::data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_26QHttpServerResponsePrivate4data(
+    QHttpServerResponsePrivate *self) {
+  return &self->data;
+}
+
+//  writes the data member QByteArray QHttpServerResponsePrivate::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpServerResponsePrivate4data(
+    QHttpServerResponsePrivate *self,
+    const QByteArray *value) {
+  self->data = *value;
+}
+
+//  reads the data member QHttpServerResponse::StatusCode
+//      QHttpServerResponsePrivate::statusCode
+extern "C" Q_DECL_EXPORT
+QHttpServerResponse::StatusCode ritual_get_26QHttpServerResponsePrivate10statusCode(
+    QHttpServerResponsePrivate *self) {
+  return self->statusCode;
+}
+
+//  writes the data member QHttpServerResponse::StatusCode
+//      QHttpServerResponsePrivate::statusCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpServerResponsePrivate10statusCode(
+    QHttpServerResponsePrivate *self,
+    QHttpServerResponse::StatusCode value) {
+  self->statusCode = value;
+}
+
+//  reads the data member QHttpHeaders QHttpServerResponsePrivate::headers
+extern "C" Q_DECL_EXPORT
+QHttpHeaders *ritual_get_26QHttpServerResponsePrivate7headers(
+    QHttpServerResponsePrivate *self) {
+  return &self->headers;
+}
+
+//  writes the data member QHttpHeaders QHttpServerResponsePrivate::headers
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpServerResponsePrivate7headers(
+    QHttpServerResponsePrivate *self,
+    const QHttpHeaders *value) {
+  self->headers = *value;
+}

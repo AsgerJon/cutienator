@@ -15,14 +15,21 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
+from . import QAbstractSocket
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QLocalServer
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QLocalServerPrivate(QObjectPrivate):
@@ -39,7 +46,10 @@ class QLocalServerPrivate(QObjectPrivate):
   Every function of Qt's QLocalServerPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func',
   '_qt_property_socketOptions_offset'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QLocalServerPrivate that Python
+  can read are attributes, 8 in all: 'listenSocket', 'socketNotifier',
+  'serverName', 'fullServerName', 'maxPendingConnections', 'errorString',
+  'error', 'listenBacklog'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,6 +112,19 @@ class QLocalServerPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLocalServerPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  listenSocket = Field()
+  socketNotifier = Field()
+  serverName = Field()
+  fullServerName = Field()
+  maxPendingConnections = Field()
+  errorString = Field()
+  error = Field()
+  listenBacklog = Field()
 
   #  Virtual Variables
 
@@ -109,9 +132,199 @@ class QLocalServerPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @listenSocket.GET
+  def _getListenSocket(self) -> int:
+    """
+    Reads Qt's data member 'int QLocalServerPrivate::listenSocket'.
+    """
+    #  reads the data member int QLocalServerPrivate::listenSocket
+    return self.uglySide.call(
+        'ritual_get_19QLocalServerPrivate12listenSocket',
+    )
+
+  @socketNotifier.GET
+  def _getSocketNotifier(self) -> Optional[QSocketNotifier]:
+    """
+    Reads Qt's data member 'QSocketNotifier *
+    QLocalServerPrivate::socketNotifier'.
+    """
+    #  reads the data member QSocketNotifier *
+    #      QLocalServerPrivate::socketNotifier
+    address = self.uglySide.call(
+        'ritual_get_19QLocalServerPrivate14socketNotifier',
+    )
+    from ..QtCore import QSocketNotifier
+    return QSocketNotifier._cuteAt(address)
+
+  @serverName.GET
+  def _getServerName(self) -> str:
+    """
+    Reads Qt's data member 'QString QLocalServerPrivate::serverName'.
+    """
+    #  reads the data member QString QLocalServerPrivate::serverName
+    return self.uglySide.call('ritual_get_19QLocalServerPrivate10serverName')
+
+  @fullServerName.GET
+  def _getFullServerName(self) -> str:
+    """
+    Reads Qt's data member 'QString QLocalServerPrivate::fullServerName'.
+    """
+    #  reads the data member QString QLocalServerPrivate::fullServerName
+    return self.uglySide.call(
+        'ritual_get_19QLocalServerPrivate14fullServerName',
+    )
+
+  @maxPendingConnections.GET
+  def _getMaxPendingConnections(self) -> int:
+    """
+    Reads Qt's data member 'int QLocalServerPrivate::maxPendingConnections'.
+    """
+    #  reads the data member int QLocalServerPrivate::maxPendingConnections
+    return self.uglySide.call(
+        'ritual_get_19QLocalServerPrivate21maxPendingConnections',
+    )
+
+  @errorString.GET
+  def _getErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QLocalServerPrivate::errorString'.
+    """
+    #  reads the data member QString QLocalServerPrivate::errorString
+    return self.uglySide.call(
+        'ritual_get_19QLocalServerPrivate11errorString',
+    )
+
+  @error.GET
+  def _getError(self) -> QAbstractSocket.SocketError:
+    """
+    Reads Qt's data member 'QAbstractSocket::SocketError
+    QLocalServerPrivate::error'.
+    """
+    #  reads the data member QAbstractSocket::SocketError
+    #      QLocalServerPrivate::error
+    return QAbstractSocket.SocketError(self.uglySide.call(
+        'ritual_get_19QLocalServerPrivate5error',
+    ))
+
+  @listenBacklog.GET
+  def _getListenBacklog(self) -> int:
+    """
+    Reads Qt's data member 'int QLocalServerPrivate::listenBacklog'.
+    """
+    #  reads the data member int QLocalServerPrivate::listenBacklog
+    return self.uglySide.call(
+        'ritual_get_19QLocalServerPrivate13listenBacklog',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @listenSocket.SET
+  def _setListenSocket(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLocalServerPrivate::listenSocket'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('listenSocket', value, int)
+    #  writes the data member int QLocalServerPrivate::listenSocket
+    self.uglySide.call(
+        'ritual_set_19QLocalServerPrivate12listenSocket', value,
+    )
+
+  @socketNotifier.SET
+  def _setSocketNotifier(self, value: QSocketNotifier) -> None:
+    """
+    Writes Qt's data member 'QSocketNotifier *
+    QLocalServerPrivate::socketNotifier'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QSocketNotifier
+    if not isinstance(value, (QSocketNotifier, NoneType)):
+      raise TypeException('socketNotifier', value, QSocketNotifier, NoneType)
+    #  writes the data member QSocketNotifier *
+    #      QLocalServerPrivate::socketNotifier
+    self.uglySide.call(
+        'ritual_set_19QLocalServerPrivate14socketNotifier',
+        self._addressOf(value),
+    )
+
+  @serverName.SET
+  def _setServerName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QLocalServerPrivate::serverName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('serverName', value, str)
+    #  writes the data member QString QLocalServerPrivate::serverName
+    self.uglySide.call('ritual_set_19QLocalServerPrivate10serverName', value)
+
+  @fullServerName.SET
+  def _setFullServerName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QLocalServerPrivate::fullServerName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('fullServerName', value, str)
+    #  writes the data member QString QLocalServerPrivate::fullServerName
+    self.uglySide.call(
+        'ritual_set_19QLocalServerPrivate14fullServerName', value,
+    )
+
+  @maxPendingConnections.SET
+  def _setMaxPendingConnections(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLocalServerPrivate::maxPendingConnections'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxPendingConnections', value, int)
+    #  writes the data member int QLocalServerPrivate::maxPendingConnections
+    self.uglySide.call(
+        'ritual_set_19QLocalServerPrivate21maxPendingConnections', value,
+    )
+
+  @errorString.SET
+  def _setErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QLocalServerPrivate::errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString', value, str)
+    #  writes the data member QString QLocalServerPrivate::errorString
+    self.uglySide.call(
+        'ritual_set_19QLocalServerPrivate11errorString', value,
+    )
+
+  @error.SET
+  def _setError(self, value: QAbstractSocket.SocketError) -> None:
+    """
+    Writes Qt's data member 'QAbstractSocket::SocketError
+    QLocalServerPrivate::error'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSocket.SocketError):
+      raise TypeException('error', value, QAbstractSocket.SocketError)
+    #  writes the data member QAbstractSocket::SocketError
+    #      QLocalServerPrivate::error
+    self.uglySide.call('ritual_set_19QLocalServerPrivate5error', value.value)
+
+  @listenBacklog.SET
+  def _setListenBacklog(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLocalServerPrivate::listenBacklog'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('listenBacklog', value, int)
+    #  writes the data member int QLocalServerPrivate::listenBacklog
+    self.uglySide.call(
+        'ritual_set_19QLocalServerPrivate13listenBacklog', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

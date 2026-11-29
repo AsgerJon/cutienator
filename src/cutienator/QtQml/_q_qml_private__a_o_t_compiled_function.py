@@ -9,7 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class AOTCompiledFunction(CuteMixin, metaclass=MetaCute):
@@ -25,9 +31,10 @@ class AOTCompiledFunction(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlPrivate::AOTCompiledFunction yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QQmlPrivate::AOTCompiledFunction yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlPrivate::AOTCompiledFunction that Python can read are attributes, 2 in
+  all: 'functionIndex', 'numArguments'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -35,6 +42,12 @@ class AOTCompiledFunction(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlPrivate::AOTCompiledFunction::~AOTCompiledFunction()': the
     destructor: Python removes its C++ QQmlPrivate::AOTCompiledFunction by
     it, and has no other use for it.
+  - Qt's 'reads the data member void (*)(QV4::ExecutableCompilationUnit *,
+    QMetaType *) QQmlPrivate::AOTCompiledFunction::signature': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(const AOTCompiledContext *, void **)
+    QQmlPrivate::AOTCompiledFunction::functionPtr': gives a type Python has
+    no way to take yet.
 
   What to expect
   --------------
@@ -73,6 +86,13 @@ class AOTCompiledFunction(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPrivate::AOTCompiledFunction, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  functionIndex = Field()
+  numArguments = Field()
 
   #  Virtual Variables
 
@@ -80,9 +100,64 @@ class AOTCompiledFunction(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @functionIndex.GET
+  def _getFunctionIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlPrivate::AOTCompiledFunction::functionIndex'.
+    """
+    #  reads the data member int
+    #      QQmlPrivate::AOTCompiledFunction::functionIndex
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate19AOTCompiledFunction13functionIndex',
+    )
+
+  @numArguments.GET
+  def _getNumArguments(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlPrivate::AOTCompiledFunction::numArguments'.
+    """
+    #  reads the data member int
+    #      QQmlPrivate::AOTCompiledFunction::numArguments
+    return self.uglySide.call(
+        'ritual_get_11QQmlPrivate19AOTCompiledFunction12numArguments',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @functionIndex.SET
+  def _setFunctionIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQmlPrivate::AOTCompiledFunction::functionIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('functionIndex', value, int)
+    #  writes the data member int
+    #      QQmlPrivate::AOTCompiledFunction::functionIndex
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate19AOTCompiledFunction13functionIndex',
+        value,
+    )
+
+  @numArguments.SET
+  def _setNumArguments(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQmlPrivate::AOTCompiledFunction::numArguments'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('numArguments', value, int)
+    #  writes the data member int
+    #      QQmlPrivate::AOTCompiledFunction::numArguments
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate19AOTCompiledFunction12numArguments', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,9 +167,61 @@ class AOTCompiledFunction(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> AOTCompiledFunction:
+    """
+    Gives a new QQmlPrivate::AOTCompiledFunction made by Qt's copy
+    constructor: a C++ QQmlPrivate::AOTCompiledFunction of its own, which
+    Python owns, holding what this one holds.
+    """
+    return AOTCompiledFunction(self)
+
+  def __deepcopy__(self, memo: dict) -> AOTCompiledFunction:
+    """As '__copy__': C++ copies a QQmlPrivate::AOTCompiledFunction whole."""
+    return AOTCompiledFunction(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::AOTCompiledFunction::AOTCompiledFunction()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledfunction.html
+    """
+    #  QQmlPrivate::AOTCompiledFunction::AOTCompiledFunction()
+    self._noteCreation(AOTCompiledFunction, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate19AOTCompiledFunctionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: AOTCompiledFunction) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::AOTCompiledFunction::AOTCompiledFunction(const
+    QQmlPrivate::AOTCompiledFunction &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledfunction.html
+
+    Parameters
+    ----------
+
+    other : AOTCompiledFunction
+      Passed on as a value: Qt reads the C++
+      QQmlPrivate::AOTCompiledFunction, which stays Python's own.
+    """
+    #  QQmlPrivate::AOTCompiledFunction::AOTCompiledFunction(const
+    #      QQmlPrivate::AOTCompiledFunction &other)
+    self._noteCreation(AOTCompiledFunction, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate19AOTCompiledFunctionC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

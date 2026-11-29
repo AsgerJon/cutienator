@@ -45,3 +45,54 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QSSGApplyInstanceValueD1Ev(QSSGApplyInstanceValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray QSSGApplyInstanceValue::m_propertyName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_22QSSGApplyInstanceValue14m_propertyName(
+    QSSGApplyInstanceValue *self) {
+  return &self->m_propertyName;
+}
+
+//  writes the data member QByteArray QSSGApplyInstanceValue::m_propertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGApplyInstanceValue14m_propertyName(
+    QSSGApplyInstanceValue *self,
+    const QByteArray *value) {
+  self->m_propertyName = *value;
+}
+
+//  reads the data member QSSGRenderShaderValue::Type
+//      QSSGApplyInstanceValue::m_valueType
+extern "C" Q_DECL_EXPORT
+QSSGRenderShaderValue::Type ritual_get_22QSSGApplyInstanceValue11m_valueType(
+    QSSGApplyInstanceValue *self) {
+  return self->m_valueType;
+}
+
+//  writes the data member QSSGRenderShaderValue::Type
+//      QSSGApplyInstanceValue::m_valueType
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGApplyInstanceValue11m_valueType(
+    QSSGApplyInstanceValue *self,
+    QSSGRenderShaderValue::Type value) {
+  self->m_valueType = value;
+}
+
+//  reads the data member quint32 QSSGApplyInstanceValue::m_valueOffset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QSSGApplyInstanceValue13m_valueOffset(
+    QSSGApplyInstanceValue *self) {
+  return self->m_valueOffset;
+}
+
+//  writes the data member quint32 QSSGApplyInstanceValue::m_valueOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGApplyInstanceValue13m_valueOffset(
+    QSSGApplyInstanceValue *self,
+    quint32 value) {
+  self->m_valueOffset = value;
+}

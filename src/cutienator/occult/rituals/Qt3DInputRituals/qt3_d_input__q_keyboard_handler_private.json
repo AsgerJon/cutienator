@@ -17,6 +17,18 @@
     ],
     "ritual_take_Qt3DInput_QKeyboardHandlerPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_9Qt3DInput23QKeyboardHandlerPrivate16m_keyboardDevice": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput23QKeyboardHandlerPrivate16m_keyboardDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput23QKeyboardHandlerPrivate7m_focus": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput23QKeyboardHandlerPrivate7m_focus": [
+      "nothing", "address", "bool"
     ]
   }
 }

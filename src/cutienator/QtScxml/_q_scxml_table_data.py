@@ -45,8 +45,9 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 11 functions Qt declares: 2 takes or gives a type that cannot be
-  passed yet.
+  3 of the 12 functions Qt declares: 2 takes or gives a type that cannot be
+  passed yet; 1 the class is abstract, so C++ cannot make one, and the C++
+  class of ours does not fill in every function it leaves open.
 
   What to expect
   --------------
@@ -60,8 +61,8 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QScxmlTableData.
   - Each name of Qt's QScxmlTableData that has no cute function yet,
-    'dataNames', 'instructions', 'stateMachineTable', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'dataNames', 'instructions', 'stateMachineTable', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,6 +365,19 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QScxmlTableData::QScxmlTableData()': the class is abstract, so C++
+    cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QScxmlTableData.__init__' has no cute function yet. Qt's "
+        "'QScxmlTableData::QScxmlTableData()': the class is abstract, so "
+        "C++ cannot make one, and the C++ class of ours does not fill in "
+        "every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

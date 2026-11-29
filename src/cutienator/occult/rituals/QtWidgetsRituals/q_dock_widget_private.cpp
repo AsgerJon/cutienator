@@ -382,3 +382,196 @@ void ritual_ZN18QDockWidgetPrivate19recalculatePressPosEP12QResizeEvent(
 
 #endif  // QT_CONFIG(dockwidget)
 #endif  // QT_CONFIG(dockwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(dockwidget)
+#include <QtGui/qfont.h>
+#include <QtCore/qrect.h>
+
+//  QDockWidgetPrivate::QDockWidgetPrivate()
+extern "C" Q_DECL_EXPORT
+QDockWidgetPrivate *ritual_ZN18QDockWidgetPrivateC1Ev() {
+  return new QDockWidgetPrivate();
+}
+
+#if QT_CONFIG(tabwidget)
+//  reads the data member QTabWidget::TabPosition
+//      QDockWidgetPrivate::tabPosition
+extern "C" Q_DECL_EXPORT
+QTabWidget::TabPosition ritual_get_18QDockWidgetPrivate11tabPosition(
+    QDockWidgetPrivate *self) {
+  return self->tabPosition;
+}
+#endif  // QT_CONFIG(tabwidget)
+
+#if QT_CONFIG(tabwidget)
+//  writes the data member QTabWidget::TabPosition
+//      QDockWidgetPrivate::tabPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDockWidgetPrivate11tabPosition(
+    QDockWidgetPrivate *self,
+    QTabWidget::TabPosition value) {
+  self->tabPosition = value;
+}
+#endif  // QT_CONFIG(tabwidget)
+
+//  reads the data member DragState * QDockWidgetPrivate::state
+extern "C" Q_DECL_EXPORT
+QDockWidgetPrivate::DragState *ritual_get_18QDockWidgetPrivate5state(
+    QDockWidgetPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member DragState * QDockWidgetPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDockWidgetPrivate5state(
+    QDockWidgetPrivate *self,
+    QDockWidgetPrivate::DragState *value) {
+  self->state = value;
+}
+
+//  reads the data member QDockWidget::DockWidgetFeatures
+//      QDockWidgetPrivate::features
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QDockWidgetPrivate8features(QDockWidgetPrivate *self) {
+  return static_cast<int>(self->features.toInt());
+}
+
+//  writes the data member QDockWidget::DockWidgetFeatures
+//      QDockWidgetPrivate::features
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDockWidgetPrivate8features(
+    QDockWidgetPrivate *self,
+    int value) {
+  self->features = QFlags<QDockWidget::DockWidgetFeature>::fromInt(value);
+}
+
+//  reads the data member Qt::DockWidgetAreas
+//      QDockWidgetPrivate::allowedAreas
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QDockWidgetPrivate12allowedAreas(QDockWidgetPrivate *self) {
+  return static_cast<int>(self->allowedAreas.toInt());
+}
+
+//  writes the data member Qt::DockWidgetAreas
+//      QDockWidgetPrivate::allowedAreas
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDockWidgetPrivate12allowedAreas(
+    QDockWidgetPrivate *self,
+    int value) {
+  self->allowedAreas = QFlags<Qt::DockWidgetArea>::fromInt(value);
+}
+
+//  reads the data member QFont QDockWidgetPrivate::font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_18QDockWidgetPrivate4font(QDockWidgetPrivate *self) {
+  return &self->font;
+}
+
+//  writes the data member QFont QDockWidgetPrivate::font
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDockWidgetPrivate4font(
+    QDockWidgetPrivate *self,
+    const QFont *value) {
+  self->font = *value;
+}
+
+#if !defined(QT_NO_ACTION)
+//  reads the data member QAction * QDockWidgetPrivate::toggleViewAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18QDockWidgetPrivate16toggleViewAction(
+    QDockWidgetPrivate *self) {
+  return self->toggleViewAction;
+}
+#endif  // !defined(QT_NO_ACTION)
+
+#if !defined(QT_NO_ACTION)
+//  writes the data member QAction * QDockWidgetPrivate::toggleViewAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDockWidgetPrivate16toggleViewAction(
+    QDockWidgetPrivate *self,
+    QAction *value) {
+  self->toggleViewAction = value;
+}
+#endif  // !defined(QT_NO_ACTION)
+
+//  reads the data member QRect QDockWidgetPrivate::undockedGeometry
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18QDockWidgetPrivate16undockedGeometry(
+    QDockWidgetPrivate *self) {
+  return &self->undockedGeometry;
+}
+
+//  writes the data member QRect QDockWidgetPrivate::undockedGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDockWidgetPrivate16undockedGeometry(
+    QDockWidgetPrivate *self,
+    const QRect *value) {
+  self->undockedGeometry = *value;
+}
+
+//  reads the data member QString QDockWidgetPrivate::fixedWindowTitle
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QDockWidgetPrivate16fixedWindowTitle(
+    QDockWidgetPrivate *self) {
+  return new QString(self->fixedWindowTitle);
+}
+
+//  writes the data member QString QDockWidgetPrivate::fixedWindowTitle
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDockWidgetPrivate16fixedWindowTitle(
+    QDockWidgetPrivate *self,
+    const QString *value) {
+  self->fixedWindowTitle = *value;
+}
+
+//  reads the data member QString QDockWidgetPrivate::dockedWindowTitle
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QDockWidgetPrivate17dockedWindowTitle(
+    QDockWidgetPrivate *self) {
+  return new QString(self->dockedWindowTitle);
+}
+
+//  writes the data member QString QDockWidgetPrivate::dockedWindowTitle
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDockWidgetPrivate17dockedWindowTitle(
+    QDockWidgetPrivate *self,
+    const QString *value) {
+  self->dockedWindowTitle = *value;
+}
+
+//  reads the data member bool QDockWidgetPrivate::closed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QDockWidgetPrivate6closed(QDockWidgetPrivate *self) {
+  return self->closed;
+}
+
+//  writes the data member bool QDockWidgetPrivate::closed
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDockWidgetPrivate6closed(
+    QDockWidgetPrivate *self,
+    bool value) {
+  self->closed = value;
+}
+
+//  reads the data member QWidgetResizeHandler * QDockWidgetPrivate::resizer
+extern "C" Q_DECL_EXPORT
+QWidgetResizeHandler *ritual_get_18QDockWidgetPrivate7resizer(
+    QDockWidgetPrivate *self) {
+  return self->resizer;
+}
+
+//  writes the data member QWidgetResizeHandler * QDockWidgetPrivate::resizer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDockWidgetPrivate7resizer(
+    QDockWidgetPrivate *self,
+    QWidgetResizeHandler *value) {
+  self->resizer = value;
+}
+
+#endif  // QT_CONFIG(dockwidget)
+#endif  // QT_CONFIG(dockwidget)

@@ -46,3 +46,41 @@ QtPrivate::QSlotObjectBase *ritual_cast_QtPrivate_QPropertyAdaptorSlotObject_QtP
     QtPrivate::QPropertyAdaptorSlotObject *self) {
   return static_cast<QtPrivate::QSlotObjectBase *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QObject *
+//      QtPrivate::QPropertyAdaptorSlotObject::obj
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_9QtPrivate26QPropertyAdaptorSlotObject3obj(
+    QtPrivate::QPropertyAdaptorSlotObject *self) {
+  return self->obj;
+}
+
+//  writes the data member QObject *
+//      QtPrivate::QPropertyAdaptorSlotObject::obj
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate26QPropertyAdaptorSlotObject3obj(
+    QtPrivate::QPropertyAdaptorSlotObject *self,
+    QObject *value) {
+  self->obj = value;
+}
+
+//  reads the data member QMetaProperty
+//      QtPrivate::QPropertyAdaptorSlotObject::metaProperty_
+extern "C" Q_DECL_EXPORT
+QMetaProperty *ritual_get_9QtPrivate26QPropertyAdaptorSlotObject13metaProperty_(
+    QtPrivate::QPropertyAdaptorSlotObject *self) {
+  return &self->metaProperty_;
+}
+
+//  writes the data member QMetaProperty
+//      QtPrivate::QPropertyAdaptorSlotObject::metaProperty_
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate26QPropertyAdaptorSlotObject13metaProperty_(
+    QtPrivate::QPropertyAdaptorSlotObject *self,
+    const QMetaProperty *value) {
+  self->metaProperty_ = *value;
+}

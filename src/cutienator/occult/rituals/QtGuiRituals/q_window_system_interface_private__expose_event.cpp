@@ -61,3 +61,49 @@ void ritual_ZN29QWindowSystemInterfacePrivate11ExposeEventD1Ev(
     QWindowSystemInterfacePrivate::ExposeEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::ExposeEvent::ExposeEvent(const
+//      QWindowSystemInterfacePrivate::ExposeEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::ExposeEvent *ritual_ZN29QWindowSystemInterfacePrivate11ExposeEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::ExposeEvent *other) {
+  return new QWindowSystemInterfacePrivate::ExposeEvent(*other);
+}
+
+//  reads the data member bool
+//      QWindowSystemInterfacePrivate::ExposeEvent::isExposed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QWindowSystemInterfacePrivate11ExposeEvent9isExposed(
+    QWindowSystemInterfacePrivate::ExposeEvent *self) {
+  return self->isExposed;
+}
+
+//  writes the data member bool
+//      QWindowSystemInterfacePrivate::ExposeEvent::isExposed
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate11ExposeEvent9isExposed(
+    QWindowSystemInterfacePrivate::ExposeEvent *self,
+    bool value) {
+  self->isExposed = value;
+}
+
+//  reads the data member QRegion
+//      QWindowSystemInterfacePrivate::ExposeEvent::region
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_29QWindowSystemInterfacePrivate11ExposeEvent6region(
+    QWindowSystemInterfacePrivate::ExposeEvent *self) {
+  return &self->region;
+}
+
+//  writes the data member QRegion
+//      QWindowSystemInterfacePrivate::ExposeEvent::region
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate11ExposeEvent6region(
+    QWindowSystemInterfacePrivate::ExposeEvent *self,
+    const QRegion *value) {
+  self->region = *value;
+}

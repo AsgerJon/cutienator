@@ -41,7 +41,7 @@ class PropertyAttributes(CuteMixin, metaclass=MetaCute):
   'hasEnumerable', 'setWritable', 'setConfigurable', 'setEnumerable',
   'resolve', 'isWritable', 'isEnumerable', 'isConfigurable', 'clearType',
   'clearWritable', 'clearEnumerable', 'clearConfigurable', 'clear',
-  'isEmpty', 'all', '__eq__', '__ne__'. It can be made from Python, in 2
+  'isEmpty', 'all', '__eq__', '__ne__'. It can be made from Python, in 3
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -354,6 +354,18 @@ class PropertyAttributes(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> PropertyAttributes:
+    """
+    Gives a new QV4::PropertyAttributes made by Qt's copy constructor: a C++
+    QV4::PropertyAttributes of its own, which Python owns, holding what this
+    one holds.
+    """
+    return PropertyAttributes(self)
+
+  def __deepcopy__(self, memo: dict) -> PropertyAttributes:
+    """As '__copy__': C++ copies a QV4::PropertyAttributes whole."""
+    return PropertyAttributes(self)
+
   @overload(THIS)
   def __eq__(self, other: PropertyAttributes) -> bool:
     """
@@ -452,6 +464,29 @@ class PropertyAttributes(CuteMixin, metaclass=MetaCute):
     #  QV4::PropertyAttributes::PropertyAttributes(PropertyFlag f)
     self._noteCreation(PropertyAttributes, lambda: Rituals.call(
         'ritual_ZN3QV418PropertyAttributesC1ENS_12PropertyFlagE', f.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PropertyAttributes) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::PropertyAttributes::PropertyAttributes(const
+    QV4::PropertyAttributes &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-propertyattributes.html#PropertyAttributes
+
+    Parameters
+    ----------
+
+    other : PropertyAttributes
+      Passed on as a value: Qt reads the C++ QV4::PropertyAttributes, which
+      stays Python's own.
+    """
+    #  QV4::PropertyAttributes::PropertyAttributes(const
+    #      QV4::PropertyAttributes &other)
+    self._noteCreation(PropertyAttributes, lambda: Rituals.call(
+        'ritual_ZN3QV418PropertyAttributesC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

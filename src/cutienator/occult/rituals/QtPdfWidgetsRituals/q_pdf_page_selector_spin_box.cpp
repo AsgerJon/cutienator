@@ -1300,3 +1300,26 @@ QString *ritual_own_ZNK23QPdfPageSelectorSpinBox13textFromValueEi(
       static_cast<const OwnQPdfPageSelectorSpinBox *>(self)->OwnQPdfPageSelectorSpinBox::textFromValue(
           value));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QMetaObject::Connection
+//      QPdfPageSelectorSpinBox::m_documentStatusChangedConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_23QPdfPageSelectorSpinBox33m_documentStatusChangedConnection(
+    QPdfPageSelectorSpinBox *self) {
+  return &self->m_documentStatusChangedConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QPdfPageSelectorSpinBox::m_documentStatusChangedConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPdfPageSelectorSpinBox33m_documentStatusChangedConnection(
+    QPdfPageSelectorSpinBox *self,
+    const QMetaObject::Connection *value) {
+  self->m_documentStatusChangedConnection = *value;
+}

@@ -13,6 +13,72 @@
     "ritual_ZN19QWaylandViewPrivateC1Ev": ["address"],
     "ritual_ZN19QWaylandViewPrivate16clearFrontBufferEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19QWaylandViewPrivate12renderObject": ["address", "address"],
+    "ritual_set_19QWaylandViewPrivate12renderObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QWaylandViewPrivate7surface": ["address", "address"],
+    "ritual_set_19QWaylandViewPrivate7surface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QWaylandViewPrivate6output": ["address", "address"],
+    "ritual_set_19QWaylandViewPrivate6output": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QWaylandViewPrivate12requestedPos": ["address", "address"],
+    "ritual_set_19QWaylandViewPrivate12requestedPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QWaylandViewPrivate13currentBuffer": ["address", "address"],
+    "ritual_set_19QWaylandViewPrivate13currentBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QWaylandViewPrivate13currentDamage": ["address", "address"],
+    "ritual_set_19QWaylandViewPrivate13currentDamage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QWaylandViewPrivate10nextBuffer": ["address", "address"],
+    "ritual_set_19QWaylandViewPrivate10nextBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QWaylandViewPrivate10nextDamage": ["address", "address"],
+    "ritual_set_19QWaylandViewPrivate10nextDamage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QWaylandViewPrivate19nextBufferCommitted": [
+      "bool", "address"
+    ],
+    "ritual_set_19QWaylandViewPrivate19nextBufferCommitted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QWaylandViewPrivate12bufferLocked": ["bool", "address"],
+    "ritual_set_19QWaylandViewPrivate12bufferLocked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QWaylandViewPrivate33broadcastRequestedPositionChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_19QWaylandViewPrivate33broadcastRequestedPositionChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QWaylandViewPrivate19forceAdvanceSucceed": [
+      "bool", "address"
+    ],
+    "ritual_set_19QWaylandViewPrivate19forceAdvanceSucceed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QWaylandViewPrivate23allowDiscardFrontBuffer": [
+      "bool", "address"
+    ],
+    "ritual_set_19QWaylandViewPrivate23allowDiscardFrontBuffer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QWaylandViewPrivate24independentFrameCallback": [
+      "bool", "address"
+    ],
+    "ritual_set_19QWaylandViewPrivate24independentFrameCallback": [
+      "nothing", "address", "bool"
     ]
   }
 }

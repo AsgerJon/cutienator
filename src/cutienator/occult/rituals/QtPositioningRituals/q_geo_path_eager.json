@@ -11,6 +11,7 @@
     ],
     "ritual_ZN13QGeoPathEagerC1ERK8QGeoPath": ["address", "address"],
     "ritual_ZN13QGeoPathEagerC1ERK9QGeoShape": ["address", "address"],
-    "ritual_ZN13QGeoPathEagerD1Ev": ["nothing", "address"]
+    "ritual_ZN13QGeoPathEagerD1Ev": ["nothing", "address"],
+    "ritual_ZN13QGeoPathEagerC1ERKS_": ["address", "address"]
   }
 }

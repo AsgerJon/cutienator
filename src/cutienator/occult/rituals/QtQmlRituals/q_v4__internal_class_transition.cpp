@@ -31,3 +31,53 @@ void ritual_ZN3QV423InternalClassTransitionD1Ev(
     QV4::InternalClassTransition *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::InternalClassTransition::InternalClassTransition()
+extern "C" Q_DECL_EXPORT
+QV4::InternalClassTransition *ritual_ZN3QV423InternalClassTransitionC1Ev() {
+  return new QV4::InternalClassTransition();
+}
+
+//  QV4::InternalClassTransition::InternalClassTransition(const
+//      QV4::InternalClassTransition &other)
+extern "C" Q_DECL_EXPORT
+QV4::InternalClassTransition *ritual_ZN3QV423InternalClassTransitionC1ERKS0_(
+    const QV4::InternalClassTransition *other) {
+  return new QV4::InternalClassTransition(*other);
+}
+
+//  reads the data member Heap::InternalClass *
+//      QV4::InternalClassTransition::lookup
+extern "C" Q_DECL_EXPORT
+QV4::Heap::InternalClass *ritual_get_3QV423InternalClassTransition6lookup(
+    QV4::InternalClassTransition *self) {
+  return self->lookup;
+}
+
+//  writes the data member Heap::InternalClass *
+//      QV4::InternalClassTransition::lookup
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV423InternalClassTransition6lookup(
+    QV4::InternalClassTransition *self,
+    QV4::Heap::InternalClass *value) {
+  self->lookup = value;
+}
+
+//  reads the data member int QV4::InternalClassTransition::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV423InternalClassTransition5flags(
+    QV4::InternalClassTransition *self) {
+  return self->flags;
+}
+
+//  writes the data member int QV4::InternalClassTransition::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV423InternalClassTransition5flags(
+    QV4::InternalClassTransition *self,
+    int value) {
+  self->flags = value;
+}

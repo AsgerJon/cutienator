@@ -13,6 +13,21 @@
     ],
     "ritual_ZNK24IssueLocationWithContext9issueTextEv": ["text", "address"],
     "ritual_ZNK24IssueLocationWithContext9afterTextEv": ["text", "address"],
-    "ritual_ZN24IssueLocationWithContextD1Ev": ["nothing", "address"]
+    "ritual_ZN24IssueLocationWithContextD1Ev": ["nothing", "address"],
+    "ritual_ZN24IssueLocationWithContextC1ERKS_": ["address", "address"],
+    "ritual_get_24IssueLocationWithContext12m_beforeText": [
+      "text", "address"
+    ],
+    "ritual_set_24IssueLocationWithContext12m_beforeText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24IssueLocationWithContext11m_issueText": ["text", "address"],
+    "ritual_set_24IssueLocationWithContext11m_issueText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24IssueLocationWithContext11m_afterText": ["text", "address"],
+    "ritual_set_24IssueLocationWithContext11m_afterText": [
+      "nothing", "address", "text"
+    ]
   }
 }

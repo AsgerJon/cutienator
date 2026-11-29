@@ -38,6 +38,8 @@
     "ritual_take_QAudioInput": ["bool", "address", "chars", "address"],
     "ritual_callback_ZN11QAudioInput21setDisconnectFunctionESt8functionIFvvEE": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_11QAudioInput1d": ["address", "address"],
+    "ritual_set_11QAudioInput1d": ["nothing", "address", "address"]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList, QObject, QStringList
@@ -55,6 +57,10 @@ class QQuickImageSelector(QObject, QQmlParserStatus, QQmlPropertyValueIntercepto
   'sourceChanged', 'classBegin', 'componentComplete', 'fileExtensions',
   'cacheKey', 'updateActiveStates', 'calculateScore'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQuickImageSelector that Python can read are
+  attributes, 9 in all: 'm_cache', 'm_complete', 'm_source', 'm_path',
+  'm_name', 'm_separator', 'm_allStates', 'm_activeStates', 'm_property'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,12 +136,125 @@ class QQuickImageSelector(QObject, QQmlParserStatus, QQmlPropertyValueIntercepto
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickImageSelector, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_cache = Field()
+  m_complete = Field()
+  m_source = Field()
+  m_path = Field()
+  m_name = Field()
+  m_separator = Field()
+  m_allStates = Field()
+  m_activeStates = Field()
+  m_property = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cache.GET
+  def _getM_cache(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImageSelector::m_cache'.
+    """
+    #  reads the data member bool QQuickImageSelector::m_cache
+    return self.uglySide.call('ritual_get_19QQuickImageSelector7m_cache')
+
+  @m_complete.GET
+  def _getM_complete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImageSelector::m_complete'.
+    """
+    #  reads the data member bool QQuickImageSelector::m_complete
+    return self.uglySide.call('ritual_get_19QQuickImageSelector10m_complete')
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickImageSelector::m_source' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickImageSelector. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QQuickImageSelector::m_source
+    address = self.uglySide.call('ritual_get_19QQuickImageSelector8m_source')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_path.GET
+  def _getM_path(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickImageSelector::m_path'.
+    """
+    #  reads the data member QString QQuickImageSelector::m_path
+    return self.uglySide.call('ritual_get_19QQuickImageSelector6m_path')
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickImageSelector::m_name'.
+    """
+    #  reads the data member QString QQuickImageSelector::m_name
+    return self.uglySide.call('ritual_get_19QQuickImageSelector6m_name')
+
+  @m_separator.GET
+  def _getM_separator(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickImageSelector::m_separator'.
+    """
+    #  reads the data member QString QQuickImageSelector::m_separator
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageSelector11m_separator',
+    )
+
+  @m_allStates.GET
+  def _getM_allStates(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QVariantList QQuickImageSelector::m_allStates' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickImageSelector. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariantList QQuickImageSelector::m_allStates
+    address = self.uglySide.call(
+        'ritual_get_19QQuickImageSelector11m_allStates',
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
+
+  @m_activeStates.GET
+  def _getM_activeStates(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQuickImageSelector::m_activeStates'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickImageSelector. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QQuickImageSelector::m_activeStates
+    address = self.uglySide.call(
+        'ritual_get_19QQuickImageSelector14m_activeStates',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_property.GET
+  def _getM_property(self) -> QQmlProperty:
+    """
+    Reads Qt's data member 'QQmlProperty QQuickImageSelector::m_property' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickImageSelector. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQmlProperty QQuickImageSelector::m_property
+    address = self.uglySide.call(
+        'ritual_get_19QQuickImageSelector10m_property',
+    )
+    from ..QtQml import QQmlProperty
+    return QQmlProperty._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -307,6 +426,125 @@ class QQuickImageSelector(QObject, QQmlParserStatus, QQmlPropertyValueIntercepto
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cache.SET
+  def _setM_cache(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImageSelector::m_cache'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_cache', value, bool)
+    #  writes the data member bool QQuickImageSelector::m_cache
+    self.uglySide.call('ritual_set_19QQuickImageSelector7m_cache', value)
+
+  @m_complete.SET
+  def _setM_complete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImageSelector::m_complete'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_complete', value, bool)
+    #  writes the data member bool QQuickImageSelector::m_complete
+    self.uglySide.call('ritual_set_19QQuickImageSelector10m_complete', value)
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickImageSelector::m_source'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl QQuickImageSelector::m_source
+    self.uglySide.call(
+        'ritual_set_19QQuickImageSelector8m_source', self._valueOf(value),
+    )
+
+  @m_path.SET
+  def _setM_path(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickImageSelector::m_path'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_path', value, str)
+    #  writes the data member QString QQuickImageSelector::m_path
+    self.uglySide.call('ritual_set_19QQuickImageSelector6m_path', value)
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickImageSelector::m_name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QQuickImageSelector::m_name
+    self.uglySide.call('ritual_set_19QQuickImageSelector6m_name', value)
+
+  @m_separator.SET
+  def _setM_separator(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickImageSelector::m_separator'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_separator', value, str)
+    #  writes the data member QString QQuickImageSelector::m_separator
+    self.uglySide.call(
+        'ritual_set_19QQuickImageSelector11m_separator', value,
+    )
+
+  @m_allStates.SET
+  def _setM_allStates(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantList QQuickImageSelector::m_allStates'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('m_allStates', value, QList[QVariant])
+    #  writes the data member QVariantList QQuickImageSelector::m_allStates
+    self.uglySide.call(
+        'ritual_set_19QQuickImageSelector11m_allStates',
+        self._valueOf(value),
+    )
+
+  @m_activeStates.SET
+  def _setM_activeStates(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQuickImageSelector::m_activeStates'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_activeStates', value, QStringList)
+    #  writes the data member QStringList QQuickImageSelector::m_activeStates
+    self.uglySide.call(
+        'ritual_set_19QQuickImageSelector14m_activeStates',
+        self._valueOf(value),
+    )
+
+  @m_property.SET
+  def _setM_property(self, value: QQmlProperty) -> None:
+    """
+    Writes Qt's data member 'QQmlProperty QQuickImageSelector::m_property'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlProperty
+    if not isinstance(value, QQmlProperty):
+      raise TypeException('m_property', value, QQmlProperty)
+    #  writes the data member QQmlProperty QQuickImageSelector::m_property
+    self.uglySide.call(
+        'ritual_set_19QQuickImageSelector10m_property', self._valueOf(value),
+    )
 
   @overload(bool)
   def setCache(self, cache: bool) -> None:

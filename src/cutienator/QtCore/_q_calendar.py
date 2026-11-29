@@ -9,14 +9,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from . import QLocale, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from . import QDate, QDateTime, QTime
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -25,6 +30,10 @@ else:
   QDate = WAIT['QDate']
   QDateTime = WAIT['QDateTime']
   QTime = WAIT['QTime']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QCalendar(CuteMixin, metaclass=MetaCute):
@@ -46,8 +55,9 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
   'maximumDaysInMonth', 'minimumDaysInMonth', 'maximumMonthsInYear', 'name',
   'dateFromParts', 'matchCenturyToWeekday', 'partsFromDate', 'dayOfWeek',
   'monthName', 'standaloneMonthName', 'weekDayName', 'standaloneWeekDayName',
-  'dateTimeToString', 'availableCalendars'. It can be made from Python, in 4
-  ways; see '__init__'.
+  'dateTimeToString', 'availableCalendars'. It can be made from Python, in 5
+  ways; see '__init__'. The data members of Qt's QCalendar that Python can
+  read are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +68,7 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 35 functions Qt declares: 3 not a gap.
+  3 of the 36 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -107,7 +117,9 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QCalendar::SystemId that has a ritual and that
     Python can call so far, 3 names in all: 'isInEnum', 'index', 'isValid'.
-    It can be made from Python, in 2 ways; see '__init__'.
+    It can be made from Python, in 3 ways; see '__init__'. The data members
+    of Qt's QCalendar::SystemId that Python can read are attributes, 1 in
+    all: 'id'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -153,12 +165,26 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCalendar::SystemId, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    id = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @id.GET
+    def _getId(self) -> int:
+      """
+      Reads Qt's data member 'size_t QCalendar::SystemId::id'.
+      """
+      #  reads the data member size_t QCalendar::SystemId::id
+      return self.uglySide.call('ritual_get_9QCalendar8SystemId2id')
 
     def isInEnum(self) -> bool:
       """
@@ -191,6 +217,17 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @id.SET
+    def _setId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'size_t QCalendar::SystemId::id'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('id', value, int)
+      #  writes the data member size_t QCalendar::SystemId::id
+      self.uglySide.call('ritual_set_9QCalendar8SystemId2id', value)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,6 +235,18 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SystemId:
+      """
+      Gives a new QCalendar::SystemId made by Qt's copy constructor: a C++
+      QCalendar::SystemId of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QCalendar.SystemId(self)
+
+    def __deepcopy__(self, memo: dict) -> SystemId:
+      """As '__copy__': C++ copies a QCalendar::SystemId whole."""
+      return QCalendar.SystemId(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,6 +284,26 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
           'ritual_ZN9QCalendar8SystemIdC1Ev',
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QCalendar.SystemId) -> None:
+      """
+      Notes what was given, for Qt's 'QCalendar::SystemId::SystemId(const
+      QCalendar::SystemId &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qcalendar-systemid.html#SystemId
+
+      Parameters
+      ----------
+
+      other : QCalendar.SystemId
+        Passed on as a value: Qt reads the C++ QCalendar::SystemId, which
+        stays Python's own.
+      """
+      #  QCalendar::SystemId::SystemId(const QCalendar::SystemId &other)
+      self._noteCreation(QCalendar.SystemId, lambda: Rituals.call(
+          'ritual_ZN9QCalendar8SystemIdC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,7 +338,9 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QCalendar::YearMonthDay that has a ritual and that
     Python can call so far, 1 name in all: 'isValid'. It can be made from
-    Python, in 2 ways; see '__init__'.
+    Python, in 3 ways; see '__init__'. The data members of Qt's
+    QCalendar::YearMonthDay that Python can read are attributes, 3 in all:
+    'year', 'month', 'day'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -320,12 +391,45 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCalendar::YearMonthDay, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    year = Field()
+    month = Field()
+    day = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @year.GET
+    def _getYear(self) -> int:
+      """
+      Reads Qt's data member 'int QCalendar::YearMonthDay::year'.
+      """
+      #  reads the data member int QCalendar::YearMonthDay::year
+      return self.uglySide.call('ritual_get_9QCalendar12YearMonthDay4year')
+
+    @month.GET
+    def _getMonth(self) -> int:
+      """
+      Reads Qt's data member 'int QCalendar::YearMonthDay::month'.
+      """
+      #  reads the data member int QCalendar::YearMonthDay::month
+      return self.uglySide.call('ritual_get_9QCalendar12YearMonthDay5month')
+
+    @day.GET
+    def _getDay(self) -> int:
+      """
+      Reads Qt's data member 'int QCalendar::YearMonthDay::day'.
+      """
+      #  reads the data member int QCalendar::YearMonthDay::day
+      return self.uglySide.call('ritual_get_9QCalendar12YearMonthDay3day')
 
     def isValid(self) -> bool:
       """
@@ -343,6 +447,39 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @year.SET
+    def _setYear(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QCalendar::YearMonthDay::year'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('year', value, int)
+      #  writes the data member int QCalendar::YearMonthDay::year
+      self.uglySide.call('ritual_set_9QCalendar12YearMonthDay4year', value)
+
+    @month.SET
+    def _setMonth(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QCalendar::YearMonthDay::month'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('month', value, int)
+      #  writes the data member int QCalendar::YearMonthDay::month
+      self.uglySide.call('ritual_set_9QCalendar12YearMonthDay5month', value)
+
+    @day.SET
+    def _setDay(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QCalendar::YearMonthDay::day'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('day', value, int)
+      #  writes the data member int QCalendar::YearMonthDay::day
+      self.uglySide.call('ritual_set_9QCalendar12YearMonthDay3day', value)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,6 +487,18 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> YearMonthDay:
+      """
+      Gives a new QCalendar::YearMonthDay made by Qt's copy constructor: a
+      C++ QCalendar::YearMonthDay of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QCalendar.YearMonthDay(self)
+
+    def __deepcopy__(self, memo: dict) -> YearMonthDay:
+      """As '__copy__': C++ copies a QCalendar::YearMonthDay whole."""
+      return QCalendar.YearMonthDay(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,6 +546,29 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       #  QCalendar::YearMonthDay::YearMonthDay(int y, int m, int d)
       self._noteCreation(QCalendar.YearMonthDay, lambda: Rituals.call(
           'ritual_ZN9QCalendar12YearMonthDayC1Eiii', y, m, d,
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QCalendar.YearMonthDay) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCalendar::YearMonthDay::YearMonthDay(const QCalendar::YearMonthDay
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcalendar-yearmonthday.html#YearMonthDay
+
+      Parameters
+      ----------
+
+      other : QCalendar.YearMonthDay
+        Passed on as a value: Qt reads the C++ QCalendar::YearMonthDay, which
+        stays Python's own.
+      """
+      #  QCalendar::YearMonthDay::YearMonthDay(const QCalendar::YearMonthDay
+      #      &other)
+      self._noteCreation(QCalendar.YearMonthDay, lambda: Rituals.call(
+          'ritual_ZN9QCalendar12YearMonthDayC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,12 +629,28 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCalendar, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QCalendarBackend]:
+    """
+    Reads Qt's data member 'const QCalendarBackend * QCalendar::d_ptr'.
+    """
+    #  reads the data member const QCalendarBackend * QCalendar::d_ptr
+    address = self.uglySide.call('ritual_get_9QCalendar5d_ptr')
+    from . import QCalendarBackend
+    return QCalendarBackend._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -1037,6 +1225,18 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d_ptr.SET
+  def _setD_ptr(self, value: QCalendarBackend) -> None:
+    """
+    Writes Qt's data member 'const QCalendarBackend * QCalendar::d_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCalendarBackend
+    if not isinstance(value, (QCalendarBackend, NoneType)):
+      raise TypeException('d_ptr', value, QCalendarBackend, NoneType)
+    #  writes the data member const QCalendarBackend * QCalendar::d_ptr
+    self.uglySide.call('ritual_set_9QCalendar5d_ptr', self._addressOf(value))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1044,6 +1244,17 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCalendar:
+    """
+    Gives a new QCalendar made by Qt's copy constructor: a C++ QCalendar of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QCalendar(self)
+
+  def __deepcopy__(self, memo: dict) -> QCalendar:
+    """As '__copy__': C++ copies a QCalendar whole."""
+    return QCalendar(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1118,6 +1329,26 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     #  QCalendar::QCalendar(SystemId id)
     self._noteCreation(QCalendar, lambda: Rituals.call(
         'ritual_ZN9QCalendarC1ENS_8SystemIdE', self._valueOf(id),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCalendar) -> None:
+    """
+    Notes what was given, for Qt's 'QCalendar::QCalendar(const QCalendar
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcalendar.html#QCalendar
+
+    Parameters
+    ----------
+
+    other : QCalendar
+      Passed on as a value: Qt reads the C++ QCalendar, which stays Python's
+      own.
+    """
+    #  QCalendar::QCalendar(const QCalendar &other)
+    self._noteCreation(QCalendar, lambda: Rituals.call(
+        'ritual_ZN9QCalendarC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

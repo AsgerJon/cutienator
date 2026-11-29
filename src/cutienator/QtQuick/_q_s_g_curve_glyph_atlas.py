@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,16 +55,16 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGCurveGlyphAtlas that has a ritual and that Python
-  can call so far, 2 names in all: 'addGlyph', 'fontSize'. It can be made
-  from Python, in 1 way; see '__init__'.
+  can call so far, 3 names in all: 'populate', 'addGlyph', 'fontSize'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSGCurveGlyphAtlas that Python can read are attributes, 1 in all: 'm_font';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGCurveGlyphAtlas::~QSGCurveGlyphAtlas()': the destructor: Python
     removes its C++ QSGCurveGlyphAtlas by it, and has no other use for it.
-  - Qt's 'void QSGCurveGlyphAtlas::populate(const QList<glyph_t> &glyphs)':
-    names 'QList<glyph_t>', which has no cute class yet.
   - Qt's 'void QSGCurveGlyphAtlas::addStroke(QSGCurveStrokeNode *node,
     glyph_t glyph, const QPointF &position) const': names
     'QSGCurveStrokeNode', which has no cute class yet.
@@ -78,8 +82,8 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
   - A function giving a QSGCurveGlyphAtlas back gives a copy the ritual made
     for Python, in a new cute QSGCurveGlyphAtlas.
   - Each name of Qt's QSGCurveGlyphAtlas that has no cute function yet,
-    'addStroke', 'populate', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'addStroke', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,12 +114,31 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGCurveGlyphAtlas, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_font = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_font.GET
+  def _getM_font(self) -> QRawFont:
+    """
+    Reads Qt's data member 'QRawFont QSGCurveGlyphAtlas::m_font' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGCurveGlyphAtlas. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRawFont QSGCurveGlyphAtlas::m_font
+    address = self.uglySide.call('ritual_get_18QSGCurveGlyphAtlas6m_font')
+    from ..QtGui import QRawFont
+    return QRawFont._cuteInside(address, self)
 
   def fontSize(self) -> float:
     """
@@ -130,6 +153,20 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_font.SET
+  def _setM_font(self, value: QRawFont) -> None:
+    """
+    Writes Qt's data member 'QRawFont QSGCurveGlyphAtlas::m_font'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRawFont
+    if not isinstance(value, QRawFont):
+      raise TypeException('m_font', value, QRawFont)
+    #  writes the data member QRawFont QSGCurveGlyphAtlas::m_font
+    self.uglySide.call(
+        'ritual_set_18QSGCurveGlyphAtlas6m_font', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,6 +174,18 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSGCurveGlyphAtlas:
+    """
+    Gives a new QSGCurveGlyphAtlas made by Qt's copy constructor: a C++
+    QSGCurveGlyphAtlas of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSGCurveGlyphAtlas(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGCurveGlyphAtlas:
+    """As '__copy__': C++ copies a QSGCurveGlyphAtlas whole."""
+    return QSGCurveGlyphAtlas(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +213,29 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QSGCurveGlyphAtlasC1ERK8QRawFont', self._valueOf(font),
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QSGCurveGlyphAtlas) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGCurveGlyphAtlas::QSGCurveGlyphAtlas(const QSGCurveGlyphAtlas
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgcurveglyphatlas.html#QSGCurveGlyphAtlas
+
+    Parameters
+    ----------
+
+    other : QSGCurveGlyphAtlas
+      Passed on as a value: Qt reads the C++ QSGCurveGlyphAtlas, which stays
+      Python's own.
+    """
+    #  QSGCurveGlyphAtlas::QSGCurveGlyphAtlas(const QSGCurveGlyphAtlas
+    #      &other)
+    self._noteCreation(QSGCurveGlyphAtlas, lambda: Rituals.call(
+        'ritual_ZN18QSGCurveGlyphAtlasC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +255,28 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList['quint32'])
+  def populate(self, glyphs: QList['quint32']) -> None:
+    """
+    Calls Qt's 'void QSGCurveGlyphAtlas::populate(const QList<glyph_t>
+    &glyphs)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgcurveglyphatlas.html#populate
+
+    Parameters
+    ----------
+
+    glyphs : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QSGCurveGlyphAtlas::populate(const QList<glyph_t> &glyphs)
+    self.uglySide.call(
+        'ritual_ZN18QSGCurveGlyphAtlas8populateERK5QListIjE',
+        self._valueOf(glyphs),
+    )
 
   @overload(QSGCurveFillNode, int, QPointF, float)
   @overload(NoneType, int, QPointF, float)
@@ -237,14 +331,3 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
         "'void QSGCurveGlyphAtlas::addStroke(QSGCurveStrokeNode *node, "
         "glyph_t glyph, const QPointF &position) const': names "
         "'QSGCurveStrokeNode', which has no cute class yet.")
-
-  @staticmethod
-  def populate(*__, **_) -> Never:
-    """
-    Qt's 'void QSGCurveGlyphAtlas::populate(const QList<glyph_t> &glyphs)':
-    names 'QList<glyph_t>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGCurveGlyphAtlas.populate' has no cute function yet. Qt's 'void "
-        "QSGCurveGlyphAtlas::populate(const QList<glyph_t> &glyphs)': names "
-        "'QList<glyph_t>', which has no cute class yet.")

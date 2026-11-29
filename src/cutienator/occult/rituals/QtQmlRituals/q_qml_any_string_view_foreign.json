@@ -11,6 +11,8 @@
     "ritual_ZN24QQmlAnyStringViewForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN24QQmlAnyStringViewForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN24QQmlAnyStringViewForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN24QQmlAnyStringViewForeignC1Ev": ["address"],
+    "ritual_ZN24QQmlAnyStringViewForeignC1ERKS_": ["address", "address"]
   }
 }

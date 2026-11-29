@@ -21,6 +21,53 @@
     "ritual_ZN17QTextHtmlImporterD1Ev": ["nothing", "address"],
     "ritual_drop_QTextHtmlImporter__QTextHtmlImporter_Table": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QTextHtmlImporterC1ERKS_": ["address", "address"],
+    "ritual_get_17QTextHtmlImporter6indent": ["int", "address"],
+    "ritual_set_17QTextHtmlImporter6indent": ["nothing", "address", "int"],
+    "ritual_get_17QTextHtmlImporter12headingLevel": ["int", "address"],
+    "ritual_set_17QTextHtmlImporter12headingLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QTextHtmlImporter12namedAnchors": ["address", "address"],
+    "ritual_set_17QTextHtmlImporter12namedAnchors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTextHtmlImporter22compressNextWhitespace": [
+      "int", "address"
+    ],
+    "ritual_set_17QTextHtmlImporter22compressNextWhitespace": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QTextHtmlImporter3doc": ["address", "address"],
+    "ritual_set_17QTextHtmlImporter3doc": ["nothing", "address", "address"],
+    "ritual_get_17QTextHtmlImporter6cursor": ["address", "address"],
+    "ritual_set_17QTextHtmlImporter6cursor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTextHtmlImporter3wsm": ["int", "address"],
+    "ritual_set_17QTextHtmlImporter3wsm": ["nothing", "address", "int"],
+    "ritual_get_17QTextHtmlImporter10importMode": ["int", "address"],
+    "ritual_set_17QTextHtmlImporter10importMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QTextHtmlImporter8hasBlock": ["bool", "address"],
+    "ritual_set_17QTextHtmlImporter8hasBlock": ["nothing", "address", "bool"],
+    "ritual_get_17QTextHtmlImporter17forceBlockMerging": ["bool", "address"],
+    "ritual_set_17QTextHtmlImporter17forceBlockMerging": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QTextHtmlImporter14blockTagClosed": ["bool", "address"],
+    "ritual_set_17QTextHtmlImporter14blockTagClosed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QTextHtmlImporter14currentNodeIdx": ["int", "address"],
+    "ritual_set_17QTextHtmlImporter14currentNodeIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QTextHtmlImporter11currentNode": ["address", "address"],
+    "ritual_set_17QTextHtmlImporter11currentNode": [
+      "nothing", "address", "address"
     ]
   }
 }

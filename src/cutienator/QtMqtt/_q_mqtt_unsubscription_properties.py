@@ -155,6 +155,18 @@ class QMqttUnsubscriptionProperties(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMqttUnsubscriptionProperties:
+    """
+    Gives a new QMqttUnsubscriptionProperties made by Qt's copy constructor:
+    a C++ QMqttUnsubscriptionProperties of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QMqttUnsubscriptionProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> QMqttUnsubscriptionProperties:
+    """As '__copy__': C++ copies a QMqttUnsubscriptionProperties whole."""
+    return QMqttUnsubscriptionProperties(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

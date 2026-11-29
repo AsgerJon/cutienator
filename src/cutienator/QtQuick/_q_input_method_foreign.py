@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QInputMethodForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QInputMethodForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QInputMethodForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QInputMethodForeign yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +50,7 @@ class QInputMethodForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -103,9 +107,59 @@ class QInputMethodForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QInputMethodForeign:
+    """
+    Gives a new QInputMethodForeign made by Qt's copy constructor: a C++
+    QInputMethodForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QInputMethodForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QInputMethodForeign:
+    """As '__copy__': C++ copies a QInputMethodForeign whole."""
+    return QInputMethodForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QInputMethodForeign::QInputMethodForeign()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qinputmethodforeign.html#QInputMethodForeign
+    """
+    #  QInputMethodForeign::QInputMethodForeign()
+    self._noteCreation(QInputMethodForeign, lambda: Rituals.call(
+        'ritual_ZN19QInputMethodForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QInputMethodForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QInputMethodForeign::QInputMethodForeign(const QInputMethodForeign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qinputmethodforeign.html#QInputMethodForeign
+
+    Parameters
+    ----------
+
+    other : QInputMethodForeign
+      Passed on as a value: Qt reads the C++ QInputMethodForeign, which stays
+      Python's own.
+    """
+    #  QInputMethodForeign::QInputMethodForeign(const QInputMethodForeign
+    #      &other)
+    self._noteCreation(QInputMethodForeign, lambda: Rituals.call(
+        'ritual_ZN19QInputMethodForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

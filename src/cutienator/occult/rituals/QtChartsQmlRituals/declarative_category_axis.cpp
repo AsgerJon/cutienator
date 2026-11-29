@@ -531,3 +531,24 @@ void ritual_drop_DeclarativeCategoryAxis__QQmlListProperty_QObject(
     QQmlListProperty<QObject> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member AxisLabelsPosition
+//      DeclarativeCategoryAxis::m_labelsPosition
+extern "C" Q_DECL_EXPORT
+DeclarativeCategoryAxis::AxisLabelsPosition ritual_get_23DeclarativeCategoryAxis16m_labelsPosition(
+    DeclarativeCategoryAxis *self) {
+  return self->m_labelsPosition;
+}
+
+//  writes the data member AxisLabelsPosition
+//      DeclarativeCategoryAxis::m_labelsPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_23DeclarativeCategoryAxis16m_labelsPosition(
+    DeclarativeCategoryAxis *self,
+    DeclarativeCategoryAxis::AxisLabelsPosition value) {
+  self->m_labelsPosition = value;
+}

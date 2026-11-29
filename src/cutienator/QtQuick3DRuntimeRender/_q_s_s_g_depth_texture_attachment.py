@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -50,7 +51,7 @@ class QSSGDepthTextureAttachment(QSSGColorAttachment):
 
   Every function of Qt's QSSGDepthTextureAttachment that has a ritual and
   that Python can call so far, 1 name in all: 'addDebug'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,6 +122,18 @@ class QSSGDepthTextureAttachment(QSSGColorAttachment):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGDepthTextureAttachment:
+    """
+    Gives a new QSSGDepthTextureAttachment made by Qt's copy constructor: a
+    C++ QSSGDepthTextureAttachment of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSSGDepthTextureAttachment(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGDepthTextureAttachment:
+    """As '__copy__': C++ copies a QSSGDepthTextureAttachment whole."""
+    return QSSGDepthTextureAttachment(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +160,29 @@ class QSSGDepthTextureAttachment(QSSGColorAttachment):
     self._noteCreation(QSSGDepthTextureAttachment, lambda: Rituals.call(
         'ritual_ZN26QSSGDepthTextureAttachmentC1ERK10QByteArray',
         self._valueOf(name),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGDepthTextureAttachment) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGDepthTextureAttachment::QSSGDepthTextureAttachment(const
+    QSSGDepthTextureAttachment &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgdepthtextureattachment.html
+
+    Parameters
+    ----------
+
+    other : QSSGDepthTextureAttachment
+      Passed on as a value: Qt reads the C++ QSSGDepthTextureAttachment,
+      which stays Python's own.
+    """
+    #  QSSGDepthTextureAttachment::QSSGDepthTextureAttachment(const
+    #      QSSGDepthTextureAttachment &other)
+    self._noteCreation(QSSGDepthTextureAttachment, lambda: Rituals.call(
+        'ritual_ZN26QSSGDepthTextureAttachmentC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

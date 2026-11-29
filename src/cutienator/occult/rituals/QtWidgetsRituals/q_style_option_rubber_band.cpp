@@ -40,3 +40,41 @@ void ritual_ZN22QStyleOptionRubberBandD1Ev(QStyleOptionRubberBand *self) {
 }
 
 #endif  // QT_CONFIG(rubberband)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(rubberband)
+
+//  reads the data member QRubberBand::Shape QStyleOptionRubberBand::shape
+extern "C" Q_DECL_EXPORT
+QRubberBand::Shape ritual_get_22QStyleOptionRubberBand5shape(
+    QStyleOptionRubberBand *self) {
+  return self->shape;
+}
+
+//  writes the data member QRubberBand::Shape QStyleOptionRubberBand::shape
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionRubberBand5shape(
+    QStyleOptionRubberBand *self,
+    QRubberBand::Shape value) {
+  self->shape = value;
+}
+
+//  reads the data member bool QStyleOptionRubberBand::opaque
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QStyleOptionRubberBand6opaque(
+    QStyleOptionRubberBand *self) {
+  return self->opaque;
+}
+
+//  writes the data member bool QStyleOptionRubberBand::opaque
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionRubberBand6opaque(
+    QStyleOptionRubberBand *self,
+    bool value) {
+  self->opaque = value;
+}
+
+#endif  // QT_CONFIG(rubberband)

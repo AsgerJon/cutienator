@@ -46,3 +46,22 @@ void ritual_ZN29QPhysicsCommandSetIsKinematic7executeERK17QDynamicRigidBodyRN5ph
     physx::PxRigidBody *body) {
   self->execute(*rigidBody, *body);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QPhysicsCommandSetIsKinematic::isKinematic
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QPhysicsCommandSetIsKinematic11isKinematic(
+    QPhysicsCommandSetIsKinematic *self) {
+  return self->isKinematic;
+}
+
+//  writes the data member bool QPhysicsCommandSetIsKinematic::isKinematic
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QPhysicsCommandSetIsKinematic11isKinematic(
+    QPhysicsCommandSetIsKinematic *self,
+    bool value) {
+  self->isKinematic = value;
+}

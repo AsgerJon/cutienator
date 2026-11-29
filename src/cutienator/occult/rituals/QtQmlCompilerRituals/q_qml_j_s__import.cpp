@@ -116,3 +116,82 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QQmlJS6ImportD1Ev(QQmlJS::Import *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJS::Import::Import(const QQmlJS::Import &other)
+extern "C" Q_DECL_EXPORT
+QQmlJS::Import *ritual_ZN6QQmlJS6ImportC1ERKS0_(
+    const QQmlJS::Import *other) {
+  return new QQmlJS::Import(*other);
+}
+
+//  reads the data member QString QQmlJS::Import::m_prefix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS6Import8m_prefix(QQmlJS::Import *self) {
+  return new QString(self->m_prefix);
+}
+
+//  writes the data member QString QQmlJS::Import::m_prefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS6Import8m_prefix(
+    QQmlJS::Import *self,
+    const QString *value) {
+  self->m_prefix = *value;
+}
+
+//  reads the data member QString QQmlJS::Import::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS6Import6m_name(QQmlJS::Import *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QQmlJS::Import::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS6Import6m_name(
+    QQmlJS::Import *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QTypeRevision QQmlJS::Import::m_version
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_6QQmlJS6Import9m_version(QQmlJS::Import *self) {
+  return &self->m_version;
+}
+
+//  writes the data member QTypeRevision QQmlJS::Import::m_version
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS6Import9m_version(
+    QQmlJS::Import *self,
+    const QTypeRevision *value) {
+  self->m_version = *value;
+}
+
+//  reads the data member bool QQmlJS::Import::m_isFile
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlJS6Import8m_isFile(QQmlJS::Import *self) {
+  return self->m_isFile;
+}
+
+//  writes the data member bool QQmlJS::Import::m_isFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS6Import8m_isFile(QQmlJS::Import *self, bool value) {
+  self->m_isFile = value;
+}
+
+//  reads the data member bool QQmlJS::Import::m_isDependency
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlJS6Import14m_isDependency(QQmlJS::Import *self) {
+  return self->m_isDependency;
+}
+
+//  writes the data member bool QQmlJS::Import::m_isDependency
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS6Import14m_isDependency(
+    QQmlJS::Import *self,
+    bool value) {
+  self->m_isDependency = value;
+}

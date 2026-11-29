@@ -15,6 +15,7 @@
     "ritual_ZNK21QQmlPropertyBindingJS9asBindingEv": ["address", "address"],
     "ritual_own_ZN21QQmlPropertyBindingJS17expressionChangedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN21QQmlPropertyBindingJSC1Ev": ["address"]
   }
 }

@@ -210,3 +210,90 @@ extern "C" Q_DECL_EXPORT
 QSvgNode::Type ritual_own_ZNK11QSvgPattern4typeEv(const QSvgPattern *self) {
   return self->QSvgPattern::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTransform QSvgPattern::m_appliedTransform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_11QSvgPattern18m_appliedTransform(QSvgPattern *self) {
+  return &self->m_appliedTransform;
+}
+
+//  writes the data member QTransform QSvgPattern::m_appliedTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgPattern18m_appliedTransform(
+    QSvgPattern *self,
+    const QTransform *value) {
+  self->m_appliedTransform = *value;
+}
+
+//  reads the data member QSvgRectF QSvgPattern::m_rect
+extern "C" Q_DECL_EXPORT
+QSvgRectF *ritual_get_11QSvgPattern6m_rect(QSvgPattern *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QSvgRectF QSvgPattern::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgPattern6m_rect(
+    QSvgPattern *self,
+    const QSvgRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QRectF QSvgPattern::m_viewBox
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_11QSvgPattern9m_viewBox(QSvgPattern *self) {
+  return &self->m_viewBox;
+}
+
+//  writes the data member QRectF QSvgPattern::m_viewBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgPattern9m_viewBox(
+    QSvgPattern *self,
+    const QRectF *value) {
+  self->m_viewBox = *value;
+}
+
+//  reads the data member QtSvg::UnitTypes QSvgPattern::m_contentUnits
+extern "C" Q_DECL_EXPORT
+QtSvg::UnitTypes ritual_get_11QSvgPattern14m_contentUnits(
+    QSvgPattern *self) {
+  return self->m_contentUnits;
+}
+
+//  writes the data member QtSvg::UnitTypes QSvgPattern::m_contentUnits
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgPattern14m_contentUnits(
+    QSvgPattern *self,
+    QtSvg::UnitTypes value) {
+  self->m_contentUnits = value;
+}
+
+//  reads the data member bool QSvgPattern::m_isRendering
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QSvgPattern13m_isRendering(QSvgPattern *self) {
+  return self->m_isRendering;
+}
+
+//  writes the data member bool QSvgPattern::m_isRendering
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgPattern13m_isRendering(QSvgPattern *self, bool value) {
+  self->m_isRendering = value;
+}
+
+//  reads the data member QTransform QSvgPattern::m_transform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_11QSvgPattern11m_transform(QSvgPattern *self) {
+  return &self->m_transform;
+}
+
+//  writes the data member QTransform QSvgPattern::m_transform
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgPattern11m_transform(
+    QSvgPattern *self,
+    const QTransform *value) {
+  self->m_transform = *value;
+}

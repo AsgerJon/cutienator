@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QQuickViewSection(QObject):
   'sectionString', 'labelPositioning', 'setLabelPositioning',
   'sectionsChanged', 'propertyChanged', 'criteriaChanged', 'delegateChanged',
   'labelPositioningChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickViewSection that Python can read
+  are attributes, 4 in all: 'm_property', 'm_criteria', 'm_delegate',
+  'm_labelPositioning'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,6 +69,9 @@ class QQuickViewSection(QObject):
     own inner workings.
   - Qt's 'int QQuickViewSection::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
+  - Qt's 'reads the data member QQuickListViewPrivate *
+    QQuickViewSection::m_view': gives 'QQuickListViewPrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -175,12 +182,62 @@ class QQuickViewSection(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickViewSection, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_property = Field()
+  m_criteria = Field()
+  m_delegate = Field()
+  m_labelPositioning = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_property.GET
+  def _getM_property(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickViewSection::m_property'.
+    """
+    #  reads the data member QString QQuickViewSection::m_property
+    return self.uglySide.call('ritual_get_17QQuickViewSection10m_property')
+
+  @m_criteria.GET
+  def _getM_criteria(self) -> SectionCriteria:
+    """
+    Reads Qt's data member 'QQuickViewSection::SectionCriteria
+    QQuickViewSection::m_criteria'.
+    """
+    #  reads the data member SectionCriteria QQuickViewSection::m_criteria
+    return QQuickViewSection.SectionCriteria(self.uglySide.call(
+        'ritual_get_17QQuickViewSection10m_criteria',
+    ))
+
+  @m_delegate.GET
+  def _getM_delegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent * QQuickViewSection::m_delegate'.
+    """
+    #  reads the data member QQmlComponent * QQuickViewSection::m_delegate
+    address = self.uglySide.call(
+        'ritual_get_17QQuickViewSection10m_delegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_labelPositioning.GET
+  def _getM_labelPositioning(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickViewSection::m_labelPositioning'.
+    """
+    #  reads the data member int QQuickViewSection::m_labelPositioning
+    return self.uglySide.call(
+        'ritual_get_17QQuickViewSection18m_labelPositioning',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -269,6 +326,59 @@ class QQuickViewSection(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_property.SET
+  def _setM_property(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickViewSection::m_property'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_property', value, str)
+    #  writes the data member QString QQuickViewSection::m_property
+    self.uglySide.call('ritual_set_17QQuickViewSection10m_property', value)
+
+  @m_criteria.SET
+  def _setM_criteria(self, value: SectionCriteria) -> None:
+    """
+    Writes Qt's data member 'QQuickViewSection::SectionCriteria
+    QQuickViewSection::m_criteria'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickViewSection.SectionCriteria):
+      raise TypeException(
+          'm_criteria', value, QQuickViewSection.SectionCriteria)
+    #  writes the data member SectionCriteria QQuickViewSection::m_criteria
+    self.uglySide.call(
+        'ritual_set_17QQuickViewSection10m_criteria', value.value,
+    )
+
+  @m_delegate.SET
+  def _setM_delegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent * QQuickViewSection::m_delegate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('m_delegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent * QQuickViewSection::m_delegate
+    self.uglySide.call(
+        'ritual_set_17QQuickViewSection10m_delegate', self._addressOf(value),
+    )
+
+  @m_labelPositioning.SET
+  def _setM_labelPositioning(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickViewSection::m_labelPositioning'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_labelPositioning', value, int)
+    #  writes the data member int QQuickViewSection::m_labelPositioning
+    self.uglySide.call(
+        'ritual_set_17QQuickViewSection18m_labelPositioning', value,
+    )
 
   @overload(str)
   def setProperty(self, property: str) -> None:

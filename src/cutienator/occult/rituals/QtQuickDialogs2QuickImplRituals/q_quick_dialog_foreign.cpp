@@ -26,3 +26,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QQuickDialogForeignD1Ev(QQuickDialogForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickDialogForeign::QQuickDialogForeign()
+extern "C" Q_DECL_EXPORT
+QQuickDialogForeign *ritual_ZN19QQuickDialogForeignC1Ev() {
+  return new QQuickDialogForeign();
+}
+
+//  QQuickDialogForeign::QQuickDialogForeign(const QQuickDialogForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickDialogForeign *ritual_ZN19QQuickDialogForeignC1ERKS_(
+    const QQuickDialogForeign *other) {
+  return new QQuickDialogForeign(*other);
+}

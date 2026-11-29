@@ -17,9 +17,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash, QList
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,7 +58,9 @@ class ItemData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's qdesigner_internal::ItemData that has a ritual and
   that Python can call so far, 6 names in all: 'createListItem',
   'createTableItem', 'fillTreeItemColumn', 'isValid', '__eq__', '__ne__'. It
-  can be made from Python, in 4 ways; see '__init__'.
+  can be made from Python, in 5 ways; see '__init__'. The data members of
+  Qt's qdesigner_internal::ItemData that Python can read are attributes, 1 in
+  all: 'm_properties'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +105,35 @@ class ItemData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ItemData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_properties = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_properties.GET
+  def _getM_properties(self) -> QHash[int, QVariant]:
+    """
+    Reads Qt's data member 'QHash<int, QVariant>
+    qdesigner_internal::ItemData::m_properties' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::ItemData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<int, QVariant>
+    #      qdesigner_internal::ItemData::m_properties
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal8ItemData12m_properties',
+    )
+    from ..QtCore import QVariant
+    return QHash[int, QVariant]._cuteInside(address, self)
 
   @overload(WAIT['qdesigner_internal.DesignerIconCache'], bool)
   @overload(NoneType, bool)
@@ -209,6 +237,25 @@ class ItemData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_properties.SET
+  def _setM_properties(self, value: QHash[int, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QVariant>
+    qdesigner_internal::ItemData::m_properties'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QVariant](value)
+    if not isinstance(value, QHash[int, QVariant]):
+      raise TypeException('m_properties', value, QHash[int, QVariant])
+    #  writes the data member QHash<int, QVariant>
+    #      qdesigner_internal::ItemData::m_properties
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal8ItemData12m_properties',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,6 +263,18 @@ class ItemData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ItemData:
+    """
+    Gives a new qdesigner_internal::ItemData made by Qt's copy constructor: a
+    C++ qdesigner_internal::ItemData of its own, which Python owns, holding
+    what this one holds.
+    """
+    return ItemData(self)
+
+  def __deepcopy__(self, memo: dict) -> ItemData:
+    """As '__copy__': C++ copies a qdesigner_internal::ItemData whole."""
+    return ItemData(self)
 
   @overload(THIS)
   def __eq__(self, rhs: ItemData) -> bool:
@@ -379,6 +438,30 @@ class ItemData(CuteMixin, metaclass=MetaCute):
         self._addressOf(item), column,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: ItemData) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::ItemData::ItemData(const
+    qdesigner_internal::ItemData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-itemdata.html#ItemData
+
+    Parameters
+    ----------
+
+    other : ItemData
+      Passed on as a value: Qt reads the C++ qdesigner_internal::ItemData,
+      which stays Python's own.
+    """
+    #  qdesigner_internal::ItemData::ItemData(const
+    #      qdesigner_internal::ItemData &other)
+    self._noteCreation(ItemData, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal8ItemDataC1ERKS0_',
+        self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,3 +523,17 @@ class ItemData(CuteMixin, metaclass=MetaCute):
         'eeWidgetItemiPNS_17DesignerIconCacheE',
         self._addressOf(item), column, self._addressOf(iconCache),
     )
+
+
+#  Qt's 'QList<qdesigner_internal::ItemData>': the list of
+#  qdesigner_internal::ItemData, which 'QList[ItemData]' gives. It is made
+#  here, so that there is one as soon as there can be a
+#  qdesigner_internal::ItemData.
+QList.createKind(
+    ItemData, 'value',
+    make='ritual_list_make_qdesigner_internal__ItemData',
+    add='ritual_list_add_qdesigner_internal__ItemData',
+    size='ritual_list_size_qdesigner_internal__ItemData',
+    at='ritual_list_at_qdesigner_internal__ItemData',
+    drop='ritual_list_drop_qdesigner_internal__ItemData',
+)

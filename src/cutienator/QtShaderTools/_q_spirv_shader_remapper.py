@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QSpirvShader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,9 +47,10 @@ class QSpirvShaderRemapper(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSpirvShaderRemapper that has a ritual and that
-  Python can call so far, 2 names in all: 'remap', 'errorMessage'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 2 names in all: 'remap', 'errorMessage'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSpirvShaderRemapper that Python can read are attributes, 1 in all:
+  'remapErrorMsg'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +102,28 @@ class QSpirvShaderRemapper(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSpirvShaderRemapper, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  remapErrorMsg = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @remapErrorMsg.GET
+  def _getRemapErrorMsg(self) -> str:
+    """
+    Reads Qt's data member 'QString QSpirvShaderRemapper::remapErrorMsg'.
+    """
+    #  reads the data member QString QSpirvShaderRemapper::remapErrorMsg
+    return self.uglySide.call(
+        'ritual_get_20QSpirvShaderRemapper13remapErrorMsg',
+    )
 
   def errorMessage(self) -> str:
     """
@@ -126,6 +147,19 @@ class QSpirvShaderRemapper(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @remapErrorMsg.SET
+  def _setRemapErrorMsg(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSpirvShaderRemapper::remapErrorMsg'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('remapErrorMsg', value, str)
+    #  writes the data member QString QSpirvShaderRemapper::remapErrorMsg
+    self.uglySide.call(
+        'ritual_set_20QSpirvShaderRemapper13remapErrorMsg', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,9 +168,59 @@ class QSpirvShaderRemapper(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSpirvShaderRemapper:
+    """
+    Gives a new QSpirvShaderRemapper made by Qt's copy constructor: a C++
+    QSpirvShaderRemapper of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSpirvShaderRemapper(self)
+
+  def __deepcopy__(self, memo: dict) -> QSpirvShaderRemapper:
+    """As '__copy__': C++ copies a QSpirvShaderRemapper whole."""
+    return QSpirvShaderRemapper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSpirvShaderRemapper::QSpirvShaderRemapper()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qspirvshaderremapper.html#QSpirvShaderRemapper
+    """
+    #  QSpirvShaderRemapper::QSpirvShaderRemapper()
+    self._noteCreation(QSpirvShaderRemapper, lambda: Rituals.call(
+        'ritual_ZN20QSpirvShaderRemapperC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSpirvShaderRemapper) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSpirvShaderRemapper::QSpirvShaderRemapper(const QSpirvShaderRemapper
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qspirvshaderremapper.html#QSpirvShaderRemapper
+
+    Parameters
+    ----------
+
+    other : QSpirvShaderRemapper
+      Passed on as a value: Qt reads the C++ QSpirvShaderRemapper, which
+      stays Python's own.
+    """
+    #  QSpirvShaderRemapper::QSpirvShaderRemapper(const QSpirvShaderRemapper
+    #      &other)
+    self._noteCreation(QSpirvShaderRemapper, lambda: Rituals.call(
+        'ritual_ZN20QSpirvShaderRemapperC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,6 +7,34 @@
   "sigils": {
     "ritual_ZN20QRhiGraphicsPipeline14StencilOpStateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QRhiGraphicsPipeline14StencilOpStateC1Ev": ["address"],
+    "ritual_ZN20QRhiGraphicsPipeline14StencilOpStateC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline14StencilOpState6failOp": [
+      "int", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline14StencilOpState6failOp": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline14StencilOpState11depthFailOp": [
+      "int", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline14StencilOpState11depthFailOp": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline14StencilOpState6passOp": [
+      "int", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline14StencilOpState6passOp": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline14StencilOpState9compareOp": [
+      "int", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline14StencilOpState9compareOp": [
+      "nothing", "address", "int"
     ]
   }
 }

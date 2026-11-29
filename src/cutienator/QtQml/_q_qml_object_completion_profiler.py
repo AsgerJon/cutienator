@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +52,9 @@ class QQmlObjectCompletionProfiler(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQmlObjectCompletionProfiler yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlObjectCompletionProfiler that Python can read are attributes, 1 in all:
+  'profiler'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,6 +106,12 @@ class QQmlObjectCompletionProfiler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlObjectCompletionProfiler, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  profiler = Field()
 
   #  Virtual Variables
 
@@ -108,9 +119,40 @@ class QQmlObjectCompletionProfiler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @profiler.GET
+  def _getProfiler(self) -> Optional[QQmlProfiler]:
+    """
+    Reads Qt's data member 'QQmlProfiler *
+    QQmlObjectCompletionProfiler::profiler'.
+    """
+    #  reads the data member QQmlProfiler *
+    #      QQmlObjectCompletionProfiler::profiler
+    address = self.uglySide.call(
+        'ritual_get_28QQmlObjectCompletionProfiler8profiler',
+    )
+    from . import QQmlProfiler
+    return QQmlProfiler._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @profiler.SET
+  def _setProfiler(self, value: QQmlProfiler) -> None:
+    """
+    Writes Qt's data member 'QQmlProfiler *
+    QQmlObjectCompletionProfiler::profiler'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlProfiler
+    if not isinstance(value, (QQmlProfiler, NoneType)):
+      raise TypeException('profiler', value, QQmlProfiler, NoneType)
+    #  writes the data member QQmlProfiler *
+    #      QQmlObjectCompletionProfiler::profiler
+    self.uglySide.call(
+        'ritual_set_28QQmlObjectCompletionProfiler8profiler',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,6 +161,18 @@ class QQmlObjectCompletionProfiler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlObjectCompletionProfiler:
+    """
+    Gives a new QQmlObjectCompletionProfiler made by Qt's copy constructor: a
+    C++ QQmlObjectCompletionProfiler of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQmlObjectCompletionProfiler(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlObjectCompletionProfiler:
+    """As '__copy__': C++ copies a QQmlObjectCompletionProfiler whole."""
+    return QQmlObjectCompletionProfiler(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +201,30 @@ class QQmlObjectCompletionProfiler(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlObjectCompletionProfiler, lambda: Rituals.call(
         'ritual_ZN28QQmlObjectCompletionProfilerC1EP15QQmlVmeProfiler',
         self._addressOf(parent),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlObjectCompletionProfiler) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlObjectCompletionProfiler::QQmlObjectCompletionProfiler(const
+    QQmlObjectCompletionProfiler &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlobjectcompletionprofiler.html
+
+    Parameters
+    ----------
+
+    other : QQmlObjectCompletionProfiler
+      Passed on as a value: Qt reads the C++ QQmlObjectCompletionProfiler,
+      which stays Python's own.
+    """
+    #  QQmlObjectCompletionProfiler::QQmlObjectCompletionProfiler(const
+    #      QQmlObjectCompletionProfiler &other)
+    self._noteCreation(QQmlObjectCompletionProfiler, lambda: Rituals.call(
+        'ritual_ZN28QQmlObjectCompletionProfilerC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

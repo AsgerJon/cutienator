@@ -16,6 +16,19 @@
     ],
     "ritual_ZN27QMediaCaptureSessionPrivate12setVideoSinkEP10QVideoSink": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN27QMediaCaptureSessionPrivateC1Ev": ["address"],
+    "ritual_get_27QMediaCaptureSessionPrivate10audioInput": [
+      "address", "address"
+    ],
+    "ritual_set_27QMediaCaptureSessionPrivate10audioInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QMediaCaptureSessionPrivate11audioOutput": [
+      "address", "address"
+    ],
+    "ritual_set_27QMediaCaptureSessionPrivate11audioOutput": [
+      "nothing", "address", "address"
     ]
   }
 }

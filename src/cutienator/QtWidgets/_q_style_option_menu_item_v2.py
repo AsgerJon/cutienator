@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
@@ -35,7 +37,9 @@ class QStyleOptionMenuItemV2(QStyleOptionMenuItem):
   -----------
 
   No function of Qt's QStyleOptionMenuItemV2 yet. It can be made from Python,
-  in 3 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QStyleOptionMenuItemV2
+  that Python can read are attributes, 2 in all: 'mouseDown', 'unused'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +98,13 @@ class QStyleOptionMenuItemV2(QStyleOptionMenuItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionMenuItemV2, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  mouseDown = Field()
+  unused = Field()
 
   #  Virtual Variables
 
@@ -101,9 +112,51 @@ class QStyleOptionMenuItemV2(QStyleOptionMenuItem):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mouseDown.GET
+  def _getMouseDown(self) -> bool:
+    """
+    Reads Qt's data member 'bool QStyleOptionMenuItemV2::mouseDown'.
+    """
+    #  reads the data member bool QStyleOptionMenuItemV2::mouseDown
+    return self.uglySide.call(
+        'ritual_get_22QStyleOptionMenuItemV29mouseDown',
+    )
+
+  @unused.GET
+  def _getUnused(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionMenuItemV2::unused'.
+    """
+    #  reads the data member int QStyleOptionMenuItemV2::unused
+    return self.uglySide.call('ritual_get_22QStyleOptionMenuItemV26unused')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mouseDown.SET
+  def _setMouseDown(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QStyleOptionMenuItemV2::mouseDown'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('mouseDown', value, bool)
+    #  writes the data member bool QStyleOptionMenuItemV2::mouseDown
+    self.uglySide.call(
+        'ritual_set_22QStyleOptionMenuItemV29mouseDown', value,
+    )
+
+  @unused.SET
+  def _setUnused(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionMenuItemV2::unused'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('unused', value, int)
+    #  writes the data member int QStyleOptionMenuItemV2::unused
+    self.uglySide.call('ritual_set_22QStyleOptionMenuItemV26unused', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,6 +165,18 @@ class QStyleOptionMenuItemV2(QStyleOptionMenuItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionMenuItemV2:
+    """
+    Gives a new QStyleOptionMenuItemV2 made by Qt's copy constructor: a C++
+    QStyleOptionMenuItemV2 of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QStyleOptionMenuItemV2(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionMenuItemV2:
+    """As '__copy__': C++ copies a QStyleOptionMenuItemV2 whole."""
+    return QStyleOptionMenuItemV2(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

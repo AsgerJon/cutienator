@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
@@ -39,7 +42,9 @@ class QActionPrivate(Qt3DCore.QNodePrivate):
 
   Every function of Qt's Qt3DInput::QActionPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'setActive'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::QActionPrivate that Python can read are attributes, 2 in all:
+  'm_inputs', 'm_active'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +87,13 @@ class QActionPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QActionPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_inputs = Field()
+  m_active = Field()
 
   #  Virtual Variables
 
@@ -89,9 +101,69 @@ class QActionPrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_inputs.GET
+  def _getM_inputs(self) -> QList[Qt3DInput.QAbstractActionInput]:
+    """
+    Reads Qt's data member 'QList<Qt3DInput::QAbstractActionInput *>
+    Qt3DInput::QActionPrivate::m_inputs' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Qt3DInput::QActionPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractActionInput *>
+    #      Qt3DInput::QActionPrivate::m_inputs
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput14QActionPrivate8m_inputs',
+    )
+    return QList[Qt3DInput.QAbstractActionInput]._cuteInside(address, self)
+
+  @m_active.GET
+  def _getM_active(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DInput::QActionPrivate::m_active'.
+    """
+    #  reads the data member bool Qt3DInput::QActionPrivate::m_active
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput14QActionPrivate8m_active',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inputs.SET
+  def _setM_inputs(
+      self,
+      value: QList[Qt3DInput.QAbstractActionInput],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DInput::QAbstractActionInput *>
+    Qt3DInput::QActionPrivate::m_inputs'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DInput.QAbstractActionInput](value)
+    if not isinstance(value, QList[Qt3DInput.QAbstractActionInput]):
+      raise TypeException(
+          'm_inputs', value, QList[Qt3DInput.QAbstractActionInput])
+    #  writes the data member QList<QAbstractActionInput *>
+    #      Qt3DInput::QActionPrivate::m_inputs
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput14QActionPrivate8m_inputs',
+        self._valueOf(value),
+    )
+
+  @m_active.SET
+  def _setM_active(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DInput::QActionPrivate::m_active'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_active', value, bool)
+    #  writes the data member bool Qt3DInput::QActionPrivate::m_active
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput14QActionPrivate8m_active', value,
+    )
 
   @overload(bool)
   def setActive(self, active: bool) -> None:

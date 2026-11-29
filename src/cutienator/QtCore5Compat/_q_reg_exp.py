@@ -58,6 +58,8 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     QRegExp::pos(int nth) const' takes.
   - Qt's 'QString QRegExp::errorString()': takes in Python what 'QString
     QRegExp::errorString() const' takes.
+  - Qt's 'reads the data member QRegExpPrivate * QRegExp::priv': gives
+    'QRegExpPrivate', which has no cute class yet.
 
   What to expect
   --------------
@@ -720,6 +722,17 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRegExp:
+    """
+    Gives a new QRegExp made by Qt's copy constructor: a C++ QRegExp of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QRegExp(self)
+
+  def __deepcopy__(self, memo: dict) -> QRegExp:
+    """As '__copy__': C++ copies a QRegExp whole."""
+    return QRegExp(self)
 
   @overload(THIS)
   def __eq__(self, rx: QRegExp) -> bool:

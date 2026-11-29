@@ -16,8 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..QtCore import QSharedData
+from ..occult import Rituals
+from ..QtCore import QList, QSharedData
+from . import QGeoRouteRequest
 
 
 class QGeoRouteRequestPrivate(QSharedData):
@@ -36,8 +40,12 @@ class QGeoRouteRequestPrivate(QSharedData):
   -----------
 
   Every function of Qt's QGeoRouteRequestPrivate that has a ritual and that
-  Python can call so far, 1 name in all: '__eq__'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: '__eq__'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGeoRouteRequestPrivate that Python can read are attributes, 8 in all:
+  'waypoints', 'excludeAreas', 'numberAlternativeRoutes', 'travelModes',
+  'routeOptimization', 'segmentDetail', 'maneuverDetail', 'departureTime';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +90,19 @@ class QGeoRouteRequestPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoRouteRequestPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  waypoints = Field()
+  excludeAreas = Field()
+  numberAlternativeRoutes = Field()
+  travelModes = Field()
+  routeOptimization = Field()
+  segmentDetail = Field()
+  maneuverDetail = Field()
+  departureTime = Field()
 
   #  Virtual Variables
 
@@ -89,9 +110,257 @@ class QGeoRouteRequestPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @waypoints.GET
+  def _getWaypoints(self) -> QList[QGeoCoordinate]:
+    """
+    Reads Qt's data member 'QList<QGeoCoordinate>
+    QGeoRouteRequestPrivate::waypoints' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGeoRouteRequestPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGeoCoordinate>
+    #      QGeoRouteRequestPrivate::waypoints
+    address = self.uglySide.call(
+        'ritual_get_23QGeoRouteRequestPrivate9waypoints',
+    )
+    from ..QtPositioning import QGeoCoordinate
+    return QList[QGeoCoordinate]._cuteInside(address, self)
+
+  @excludeAreas.GET
+  def _getExcludeAreas(self) -> QList[QGeoRectangle]:
+    """
+    Reads Qt's data member 'QList<QGeoRectangle>
+    QGeoRouteRequestPrivate::excludeAreas' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGeoRouteRequestPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGeoRectangle>
+    #      QGeoRouteRequestPrivate::excludeAreas
+    address = self.uglySide.call(
+        'ritual_get_23QGeoRouteRequestPrivate12excludeAreas',
+    )
+    from ..QtPositioning import QGeoRectangle
+    return QList[QGeoRectangle]._cuteInside(address, self)
+
+  @numberAlternativeRoutes.GET
+  def _getNumberAlternativeRoutes(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QGeoRouteRequestPrivate::numberAlternativeRoutes'.
+    """
+    #  reads the data member int
+    #      QGeoRouteRequestPrivate::numberAlternativeRoutes
+    return self.uglySide.call(
+        'ritual_get_23QGeoRouteRequestPrivate23numberAlternativeRoutes',
+    )
+
+  @travelModes.GET
+  def _getTravelModes(self) -> QGeoRouteRequest.TravelModes:
+    """
+    Reads Qt's data member 'QGeoRouteRequest::TravelModes
+    QGeoRouteRequestPrivate::travelModes'.
+    """
+    #  reads the data member QGeoRouteRequest::TravelModes
+    #      QGeoRouteRequestPrivate::travelModes
+    return QGeoRouteRequest.TravelModes(self.uglySide.call(
+        'ritual_get_23QGeoRouteRequestPrivate11travelModes',
+    ))
+
+  @routeOptimization.GET
+  def _getRouteOptimization(self) -> QGeoRouteRequest.RouteOptimizations:
+    """
+    Reads Qt's data member 'QGeoRouteRequest::RouteOptimizations
+    QGeoRouteRequestPrivate::routeOptimization'.
+    """
+    #  reads the data member QGeoRouteRequest::RouteOptimizations
+    #      QGeoRouteRequestPrivate::routeOptimization
+    return QGeoRouteRequest.RouteOptimizations(self.uglySide.call(
+        'ritual_get_23QGeoRouteRequestPrivate17routeOptimization',
+    ))
+
+  @segmentDetail.GET
+  def _getSegmentDetail(self) -> QGeoRouteRequest.SegmentDetail:
+    """
+    Reads Qt's data member 'QGeoRouteRequest::SegmentDetail
+    QGeoRouteRequestPrivate::segmentDetail'.
+    """
+    #  reads the data member QGeoRouteRequest::SegmentDetail
+    #      QGeoRouteRequestPrivate::segmentDetail
+    return QGeoRouteRequest.SegmentDetail(self.uglySide.call(
+        'ritual_get_23QGeoRouteRequestPrivate13segmentDetail',
+    ))
+
+  @maneuverDetail.GET
+  def _getManeuverDetail(self) -> QGeoRouteRequest.ManeuverDetail:
+    """
+    Reads Qt's data member 'QGeoRouteRequest::ManeuverDetail
+    QGeoRouteRequestPrivate::maneuverDetail'.
+    """
+    #  reads the data member QGeoRouteRequest::ManeuverDetail
+    #      QGeoRouteRequestPrivate::maneuverDetail
+    return QGeoRouteRequest.ManeuverDetail(self.uglySide.call(
+        'ritual_get_23QGeoRouteRequestPrivate14maneuverDetail',
+    ))
+
+  @departureTime.GET
+  def _getDepartureTime(self) -> QDateTime:
+    """
+    Reads Qt's data member 'QDateTime QGeoRouteRequestPrivate::departureTime'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoRouteRequestPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QDateTime QGeoRouteRequestPrivate::departureTime
+    address = self.uglySide.call(
+        'ritual_get_23QGeoRouteRequestPrivate13departureTime',
+    )
+    from ..QtCore import QDateTime
+    return QDateTime._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @waypoints.SET
+  def _setWaypoints(self, value: QList[QGeoCoordinate]) -> None:
+    """
+    Writes Qt's data member 'QList<QGeoCoordinate>
+    QGeoRouteRequestPrivate::waypoints'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoCoordinate
+    if isinstance(value, (list, tuple)):
+      value = QList[QGeoCoordinate](value)
+    if not isinstance(value, QList[QGeoCoordinate]):
+      raise TypeException('waypoints', value, QList[QGeoCoordinate])
+    #  writes the data member QList<QGeoCoordinate>
+    #      QGeoRouteRequestPrivate::waypoints
+    self.uglySide.call(
+        'ritual_set_23QGeoRouteRequestPrivate9waypoints',
+        self._valueOf(value),
+    )
+
+  @excludeAreas.SET
+  def _setExcludeAreas(self, value: QList[QGeoRectangle]) -> None:
+    """
+    Writes Qt's data member 'QList<QGeoRectangle>
+    QGeoRouteRequestPrivate::excludeAreas'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoRectangle
+    if isinstance(value, (list, tuple)):
+      value = QList[QGeoRectangle](value)
+    if not isinstance(value, QList[QGeoRectangle]):
+      raise TypeException('excludeAreas', value, QList[QGeoRectangle])
+    #  writes the data member QList<QGeoRectangle>
+    #      QGeoRouteRequestPrivate::excludeAreas
+    self.uglySide.call(
+        'ritual_set_23QGeoRouteRequestPrivate12excludeAreas',
+        self._valueOf(value),
+    )
+
+  @numberAlternativeRoutes.SET
+  def _setNumberAlternativeRoutes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QGeoRouteRequestPrivate::numberAlternativeRoutes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('numberAlternativeRoutes', value, int)
+    #  writes the data member int
+    #      QGeoRouteRequestPrivate::numberAlternativeRoutes
+    self.uglySide.call(
+        'ritual_set_23QGeoRouteRequestPrivate23numberAlternativeRoutes',
+        value,
+    )
+
+  @travelModes.SET
+  def _setTravelModes(self, value: QGeoRouteRequest.TravelModes) -> None:
+    """
+    Writes Qt's data member 'QGeoRouteRequest::TravelModes
+    QGeoRouteRequestPrivate::travelModes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoRouteRequest.TravelModes):
+      raise TypeException('travelModes', value, QGeoRouteRequest.TravelModes)
+    #  writes the data member QGeoRouteRequest::TravelModes
+    #      QGeoRouteRequestPrivate::travelModes
+    self.uglySide.call(
+        'ritual_set_23QGeoRouteRequestPrivate11travelModes', value.value,
+    )
+
+  @routeOptimization.SET
+  def _setRouteOptimization(
+      self,
+      value: QGeoRouteRequest.RouteOptimizations,
+  ) -> None:
+    """
+    Writes Qt's data member 'QGeoRouteRequest::RouteOptimizations
+    QGeoRouteRequestPrivate::routeOptimization'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoRouteRequest.RouteOptimizations):
+      raise TypeException(
+          'routeOptimization', value, QGeoRouteRequest.RouteOptimizations)
+    #  writes the data member QGeoRouteRequest::RouteOptimizations
+    #      QGeoRouteRequestPrivate::routeOptimization
+    self.uglySide.call(
+        'ritual_set_23QGeoRouteRequestPrivate17routeOptimization',
+        value.value,
+    )
+
+  @segmentDetail.SET
+  def _setSegmentDetail(self, value: QGeoRouteRequest.SegmentDetail) -> None:
+    """
+    Writes Qt's data member 'QGeoRouteRequest::SegmentDetail
+    QGeoRouteRequestPrivate::segmentDetail'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoRouteRequest.SegmentDetail):
+      raise TypeException(
+          'segmentDetail', value, QGeoRouteRequest.SegmentDetail)
+    #  writes the data member QGeoRouteRequest::SegmentDetail
+    #      QGeoRouteRequestPrivate::segmentDetail
+    self.uglySide.call(
+        'ritual_set_23QGeoRouteRequestPrivate13segmentDetail', value.value,
+    )
+
+  @maneuverDetail.SET
+  def _setManeuverDetail(
+      self,
+      value: QGeoRouteRequest.ManeuverDetail,
+  ) -> None:
+    """
+    Writes Qt's data member 'QGeoRouteRequest::ManeuverDetail
+    QGeoRouteRequestPrivate::maneuverDetail'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoRouteRequest.ManeuverDetail):
+      raise TypeException(
+          'maneuverDetail', value, QGeoRouteRequest.ManeuverDetail)
+    #  writes the data member QGeoRouteRequest::ManeuverDetail
+    #      QGeoRouteRequestPrivate::maneuverDetail
+    self.uglySide.call(
+        'ritual_set_23QGeoRouteRequestPrivate14maneuverDetail', value.value,
+    )
+
+  @departureTime.SET
+  def _setDepartureTime(self, value: QDateTime) -> None:
+    """
+    Writes Qt's data member 'QDateTime
+    QGeoRouteRequestPrivate::departureTime'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QDateTime
+    if not isinstance(value, QDateTime):
+      raise TypeException('departureTime', value, QDateTime)
+    #  writes the data member QDateTime
+    #      QGeoRouteRequestPrivate::departureTime
+    self.uglySide.call(
+        'ritual_set_23QGeoRouteRequestPrivate13departureTime',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +369,18 @@ class QGeoRouteRequestPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGeoRouteRequestPrivate:
+    """
+    Gives a new QGeoRouteRequestPrivate made by Qt's copy constructor: a C++
+    QGeoRouteRequestPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGeoRouteRequestPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoRouteRequestPrivate:
+    """As '__copy__': C++ copies a QGeoRouteRequestPrivate whole."""
+    return QGeoRouteRequestPrivate(self)
 
   @overload(THIS)
   def __eq__(self, other: QGeoRouteRequestPrivate) -> bool:
@@ -135,6 +416,44 @@ class QGeoRouteRequestPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoRouteRequestPrivate::QGeoRouteRequestPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeorouterequestprivate.html
+    """
+    #  QGeoRouteRequestPrivate::QGeoRouteRequestPrivate()
+    self._noteCreation(QGeoRouteRequestPrivate, lambda: Rituals.call(
+        'ritual_ZN23QGeoRouteRequestPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoRouteRequestPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoRouteRequestPrivate::QGeoRouteRequestPrivate(const
+    QGeoRouteRequestPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeorouterequestprivate.html
+
+    Parameters
+    ----------
+
+    other : QGeoRouteRequestPrivate
+      Passed on as a value: Qt reads the C++ QGeoRouteRequestPrivate, which
+      stays Python's own.
+    """
+    #  QGeoRouteRequestPrivate::QGeoRouteRequestPrivate(const
+    #      QGeoRouteRequestPrivate &other)
+    self._noteCreation(QGeoRouteRequestPrivate, lambda: Rituals.call(
+        'ritual_ZN23QGeoRouteRequestPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

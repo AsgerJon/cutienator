@@ -166,6 +166,52 @@
     ],
     "ritual_ZNK28QQuickFontDialogImplAttached6d_funcEv": [
       "address", "address"
+    ],
+    "ritual_get_28QQuickFontDialogImplAttached15m_writingSystem": [
+      "int", "address"
+    ],
+    "ritual_set_28QQuickFontDialogImplAttached15m_writingSystem": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickFontDialogImplAttached16m_selectedFamily": [
+      "text", "address"
+    ],
+    "ritual_set_28QQuickFontDialogImplAttached16m_selectedFamily": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QQuickFontDialogImplAttached15m_selectedStyle": [
+      "text", "address"
+    ],
+    "ritual_set_28QQuickFontDialogImplAttached15m_selectedStyle": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QQuickFontDialogImplAttached8m_search": ["text", "address"],
+    "ritual_set_28QQuickFontDialogImplAttached8m_search": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QQuickFontDialogImplAttached14m_selectedSize": [
+      "int", "address"
+    ],
+    "ritual_set_28QQuickFontDialogImplAttached14m_selectedSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickFontDialogImplAttached18m_smoothlyScalable": [
+      "bool", "address"
+    ],
+    "ritual_set_28QQuickFontDialogImplAttached18m_smoothlyScalable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QQuickFontDialogImplAttached20m_ignoreFamilyUpdate": [
+      "bool", "address"
+    ],
+    "ritual_set_28QQuickFontDialogImplAttached20m_ignoreFamilyUpdate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QQuickFontDialogImplAttached19m_ignoreStyleUpdate": [
+      "bool", "address"
+    ],
+    "ritual_set_28QQuickFontDialogImplAttached19m_ignoreStyleUpdate": [
+      "nothing", "address", "bool"
     ]
   }
 }

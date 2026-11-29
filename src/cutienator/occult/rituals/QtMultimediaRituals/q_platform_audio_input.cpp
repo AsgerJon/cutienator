@@ -141,3 +141,64 @@ void ritual_own_ZN19QPlatformAudioInput9setVolumeEf(
     float a0) {
   self->QPlatformAudioInput::setVolume(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlatformAudioInput::QPlatformAudioInput(const QPlatformAudioInput
+//      &other)
+extern "C" Q_DECL_EXPORT
+QPlatformAudioInput *ritual_ZN19QPlatformAudioInputC1ERKS_(
+    const QPlatformAudioInput *other) {
+  return new CuteQPlatformAudioInput(*other);
+}
+
+//  reads the data member QAudioInput *const QPlatformAudioInput::q
+extern "C" Q_DECL_EXPORT
+QAudioInput *ritual_get_19QPlatformAudioInput1q(QPlatformAudioInput *self) {
+  return self->q;
+}
+
+//  reads the data member QAudioDevice QPlatformAudioInput::device
+extern "C" Q_DECL_EXPORT
+QAudioDevice *ritual_get_19QPlatformAudioInput6device(
+    QPlatformAudioInput *self) {
+  return &self->device;
+}
+
+//  writes the data member QAudioDevice QPlatformAudioInput::device
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPlatformAudioInput6device(
+    QPlatformAudioInput *self,
+    const QAudioDevice *value) {
+  self->device = *value;
+}
+
+//  reads the data member float QPlatformAudioInput::volume
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QPlatformAudioInput6volume(QPlatformAudioInput *self) {
+  return self->volume;
+}
+
+//  writes the data member float QPlatformAudioInput::volume
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPlatformAudioInput6volume(
+    QPlatformAudioInput *self,
+    float value) {
+  self->volume = value;
+}
+
+//  reads the data member bool QPlatformAudioInput::muted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QPlatformAudioInput5muted(QPlatformAudioInput *self) {
+  return self->muted;
+}
+
+//  writes the data member bool QPlatformAudioInput::muted
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPlatformAudioInput5muted(
+    QPlatformAudioInput *self,
+    bool value) {
+  self->muted = value;
+}

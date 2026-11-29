@@ -8,6 +8,54 @@
     "ritual_ZN25QQuick3DInstancingPrivateC1Ev": ["address"],
     "ritual_take_QQuick3DInstancingPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_25QQuick3DInstancingPrivate23m_instanceCountOverride": [
+      "int", "address"
+    ],
+    "ritual_set_25QQuick3DInstancingPrivate23m_instanceCountOverride": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuick3DInstancingPrivate15m_instanceCount": [
+      "int", "address"
+    ],
+    "ritual_set_25QQuick3DInstancingPrivate15m_instanceCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuick3DInstancingPrivate17m_hasTransparency": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuick3DInstancingPrivate17m_hasTransparency": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuick3DInstancingPrivate21m_instanceDataChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuick3DInstancingPrivate21m_instanceDataChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuick3DInstancingPrivate30m_instanceCountOverrideChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuick3DInstancingPrivate30m_instanceCountOverrideChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuick3DInstancingPrivate21m_depthSortingEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuick3DInstancingPrivate21m_depthSortingEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuick3DInstancingPrivate21m_shadowBoundsMinimum": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuick3DInstancingPrivate21m_shadowBoundsMinimum": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuick3DInstancingPrivate21m_shadowBoundsMaximum": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuick3DInstancingPrivate21m_shadowBoundsMaximum": [
+      "nothing", "address", "address"
     ]
   }
 }

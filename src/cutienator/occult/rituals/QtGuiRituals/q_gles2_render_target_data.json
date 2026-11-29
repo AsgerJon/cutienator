@@ -9,6 +9,37 @@
       "address", "address"
     ],
     "ritual_ZNK22QGles2RenderTargetData7isValidEv": ["bool", "address"],
-    "ritual_ZN22QGles2RenderTargetDataD1Ev": ["nothing", "address"]
+    "ritual_ZN22QGles2RenderTargetDataD1Ev": ["nothing", "address"],
+    "ritual_ZN22QGles2RenderTargetDataC1ERKS_": ["address", "address"],
+    "ritual_get_22QGles2RenderTargetData2rp": ["address", "address"],
+    "ritual_set_22QGles2RenderTargetData2rp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGles2RenderTargetData9pixelSize": ["address", "address"],
+    "ritual_set_22QGles2RenderTargetData9pixelSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGles2RenderTargetData3dpr": ["float", "address"],
+    "ritual_set_22QGles2RenderTargetData3dpr": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QGles2RenderTargetData11sampleCount": ["int", "address"],
+    "ritual_set_22QGles2RenderTargetData11sampleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QGles2RenderTargetData13colorAttCount": ["int", "address"],
+    "ritual_set_22QGles2RenderTargetData13colorAttCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QGles2RenderTargetData10dsAttCount": ["int", "address"],
+    "ritual_set_22QGles2RenderTargetData10dsAttCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QGles2RenderTargetData18srgbUpdateAndBlend": [
+      "bool", "address"
+    ],
+    "ritual_set_22QGles2RenderTargetData18srgbUpdateAndBlend": [
+      "nothing", "address", "bool"
+    ]
   }
 }

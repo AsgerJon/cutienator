@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,7 +57,9 @@ class QQuick3DEffect(QQuick3DObject):
   call so far, 10 names in all: 'metaObject', 'tr', 'effectChainDirty',
   'updateSpatialNode', 'itemChange', 'onPropertyDirty', 'onTextureDirty',
   'onPassDirty', 'setDynamicTextureMap', 'updateSceneManager'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DEffect that Python can read are attributes, 2 in all:
+  'm_dirtyAttributes', 'm_passes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -170,12 +175,43 @@ class QQuick3DEffect(QQuick3DObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DEffect, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_dirtyAttributes = Field()
+  m_passes = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirtyAttributes.GET
+  def _getM_dirtyAttributes(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuick3DEffect::m_dirtyAttributes'.
+    """
+    #  reads the data member quint32 QQuick3DEffect::m_dirtyAttributes
+    return self.uglySide.call(
+        'ritual_get_14QQuick3DEffect17m_dirtyAttributes',
+    )
+
+  @m_passes.GET
+  def _getM_passes(self) -> QList[QQuick3DShaderUtilsRenderPass]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DShaderUtilsRenderPass *>
+    QQuick3DEffect::m_passes' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQuick3DEffect. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QQuick3DShaderUtilsRenderPass *>
+    #      QQuick3DEffect::m_passes
+    address = self.uglySide.call('ritual_get_14QQuick3DEffect8m_passes')
+    from . import QQuick3DShaderUtilsRenderPass
+    return QList[QQuick3DShaderUtilsRenderPass]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -198,6 +234,41 @@ class QQuick3DEffect(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirtyAttributes.SET
+  def _setM_dirtyAttributes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuick3DEffect::m_dirtyAttributes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyAttributes', value, int)
+    #  writes the data member quint32 QQuick3DEffect::m_dirtyAttributes
+    self.uglySide.call(
+        'ritual_set_14QQuick3DEffect17m_dirtyAttributes', value,
+    )
+
+  @m_passes.SET
+  def _setM_passes(
+      self,
+      value: QList[QQuick3DShaderUtilsRenderPass],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DShaderUtilsRenderPass *>
+    QQuick3DEffect::m_passes'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQuick3DShaderUtilsRenderPass
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DShaderUtilsRenderPass](value)
+    if not isinstance(value, QList[QQuick3DShaderUtilsRenderPass]):
+      raise TypeException(
+          'm_passes', value, QList[QQuick3DShaderUtilsRenderPass])
+    #  writes the data member QVector<QQuick3DShaderUtilsRenderPass *>
+    #      QQuick3DEffect::m_passes
+    self.uglySide.call(
+        'ritual_set_14QQuick3DEffect8m_passes', self._valueOf(value),
+    )
 
   @overload(QQuick3DShaderUtilsTextureInput)
   @overload(NoneType)

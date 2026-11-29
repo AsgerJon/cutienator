@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -29,7 +31,9 @@ class QFontEngineData(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QFontEngineData yet. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QFontEngineData that Python
+  can read are attributes, 2 in all: 'ref', 'fontCacheId'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +76,13 @@ class QFontEngineData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFontEngineData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ref = Field()
+  fontCacheId = Field()
 
   #  Virtual Variables
 
@@ -79,9 +90,44 @@ class QFontEngineData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QFontEngineData::ref' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QFontEngineData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QAtomicInt QFontEngineData::ref
+    address = self.uglySide.call('ritual_get_15QFontEngineData3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @fontCacheId.GET
+  def _getFontCacheId(self) -> int:
+    """
+    Reads Qt's data member 'int QFontEngineData::fontCacheId'.
+    """
+    #  reads the data member const int QFontEngineData::fontCacheId
+    return self.uglySide.call('ritual_get_15QFontEngineData11fontCacheId')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QFontEngineData::ref'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QFontEngineData::ref
+    self.uglySide.call(
+        'ritual_set_15QFontEngineData3ref', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

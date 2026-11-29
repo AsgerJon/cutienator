@@ -6,6 +6,12 @@
   ],
   "sigils": {
     "ritual_ZN17QStretchParameterC1Ev": ["address"],
-    "ritual_ZN17QStretchParameterD1Ev": ["nothing", "address"]
+    "ritual_ZN17QStretchParameterD1Ev": ["nothing", "address"],
+    "ritual_ZN17QStretchParameterC1ERKS_": ["address", "address"],
+    "ritual_list_make_QStretchParameter": ["address"],
+    "ritual_list_add_QStretchParameter": ["nothing", "address", "address"],
+    "ritual_list_size_QStretchParameter": ["long long", "address"],
+    "ritual_list_at_QStretchParameter": ["address", "address", "long long"],
+    "ritual_list_drop_QStretchParameter": ["nothing", "address"]
   }
 }

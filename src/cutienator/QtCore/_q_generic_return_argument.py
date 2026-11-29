@@ -9,10 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QGenericArgument
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..occult import Rituals
+from . import QGenericArgument
 
 
 class QGenericReturnArgument(QGenericArgument):
@@ -30,8 +31,8 @@ class QGenericReturnArgument(QGenericArgument):
   What exists
   -----------
 
-  No function of Qt's QGenericReturnArgument yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QGenericReturnArgument yet. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,9 +55,6 @@ class QGenericReturnArgument(QGenericArgument):
     is as in C++.
   - A function giving a QGenericReturnArgument back gives a copy the ritual
     made for Python, in a new cute QGenericReturnArgument.
-  - Each name of Qt's QGenericReturnArgument that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,20 +98,44 @@ class QGenericReturnArgument(QGenericArgument):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGenericReturnArgument:
+    """
+    Gives a new QGenericReturnArgument made by Qt's copy constructor: a C++
+    QGenericReturnArgument of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGenericReturnArgument(self)
+
+  def __deepcopy__(self, memo: dict) -> QGenericReturnArgument:
+    """As '__copy__': C++ copies a QGenericReturnArgument whole."""
+    return QGenericReturnArgument(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QGenericReturnArgument) -> None:
     """
-    Qt's 'QGenericReturnArgument::QGenericReturnArgument(const char *aName,
-    void *aData)': names 'void', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QGenericReturnArgument::QGenericReturnArgument(const
+    QGenericReturnArgument &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgenericreturnargument.html#QGenericReturnArgument
+
+    Parameters
+    ----------
+
+    other : QGenericReturnArgument
+      Passed on as a value: Qt reads the C++ QGenericReturnArgument, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QGenericReturnArgument.__init__' has no cute function yet. Qt's "
-        "'QGenericReturnArgument::QGenericReturnArgument(const char *aName, "
-        "void *aData)': names 'void', which has no cute class yet.")
+    #  QGenericReturnArgument::QGenericReturnArgument(const
+    #      QGenericReturnArgument &other)
+    self._noteCreation(QGenericReturnArgument, lambda: Rituals.call(
+        'ritual_ZN22QGenericReturnArgumentC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

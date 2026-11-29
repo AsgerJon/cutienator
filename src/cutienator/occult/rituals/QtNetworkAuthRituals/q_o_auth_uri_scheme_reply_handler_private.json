@@ -14,6 +14,25 @@
     ],
     "ritual_ZNK34QOAuthUriSchemeReplyHandlerPrivate19hasValidRedirectUrlEv": [
       "bool", "address"
+    ],
+    "ritual_ZN34QOAuthUriSchemeReplyHandlerPrivateC1Ev": ["address"],
+    "ritual_get_34QOAuthUriSchemeReplyHandlerPrivate11redirectUrl": [
+      "address", "address"
+    ],
+    "ritual_set_34QOAuthUriSchemeReplyHandlerPrivate11redirectUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QOAuthUriSchemeReplyHandlerPrivate20forwardUnhandledUrls": [
+      "bool", "address"
+    ],
+    "ritual_set_34QOAuthUriSchemeReplyHandlerPrivate20forwardUnhandledUrls": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_34QOAuthUriSchemeReplyHandlerPrivate9listening": [
+      "bool", "address"
+    ],
+    "ritual_set_34QOAuthUriSchemeReplyHandlerPrivate9listening": [
+      "nothing", "address", "bool"
     ]
   }
 }

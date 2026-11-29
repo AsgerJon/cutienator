@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QmlAccelerometer(QmlSensor):
   Every function of Qt's QmlAccelerometer that has a ritual and that Python
   can call so far, 7 names in all: 'metaObject', 'tr', 'accelerationMode',
   'setAccelerationMode', 'sensor', 'accelerationModeChanged',
-  'createReading'. It can be made from Python, in 1 way; see '__init__'.
+  'createReading'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QmlAccelerometer that Python can read are attributes,
+  1 in all: 'm_sensor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -159,12 +163,28 @@ class QmlAccelerometer(QmlSensor):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlAccelerometer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sensor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sensor.GET
+  def _getM_sensor(self) -> Optional[QAccelerometer]:
+    """
+    Reads Qt's data member 'QAccelerometer * QmlAccelerometer::m_sensor'.
+    """
+    #  reads the data member QAccelerometer * QmlAccelerometer::m_sensor
+    address = self.uglySide.call('ritual_get_16QmlAccelerometer8m_sensor')
+    from ..QtSensors import QAccelerometer
+    return QAccelerometer._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -252,6 +272,20 @@ class QmlAccelerometer(QmlSensor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sensor.SET
+  def _setM_sensor(self, value: QAccelerometer) -> None:
+    """
+    Writes Qt's data member 'QAccelerometer * QmlAccelerometer::m_sensor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtSensors import QAccelerometer
+    if not isinstance(value, (QAccelerometer, NoneType)):
+      raise TypeException('m_sensor', value, QAccelerometer, NoneType)
+    #  writes the data member QAccelerometer * QmlAccelerometer::m_sensor
+    self.uglySide.call(
+        'ritual_set_16QmlAccelerometer8m_sensor', self._addressOf(value),
+    )
 
   @overload(AccelerationMode)
   def setAccelerationMode(self, accelerationMode: AccelerationMode) -> None:

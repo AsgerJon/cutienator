@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QSGTexturePlatformOpenGL(QNativeInterface.QSGOpenGLTexture):
 
   Every function of Qt's QSGTexturePlatformOpenGL that has a ritual and that
   Python can call so far, 1 name in all: 'nativeTexture'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGTexturePlatformOpenGL that Python can read are attributes, 1 in all:
+  'm_texture'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -92,12 +96,31 @@ class QSGTexturePlatformOpenGL(QNativeInterface.QSGOpenGLTexture):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGTexturePlatformOpenGL, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_texture = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QSGTexture]:
+    """
+    Reads Qt's data member 'QSGTexture *
+    QSGTexturePlatformOpenGL::m_texture'.
+    """
+    #  reads the data member QSGTexture * QSGTexturePlatformOpenGL::m_texture
+    address = self.uglySide.call(
+        'ritual_get_24QSGTexturePlatformOpenGL9m_texture',
+    )
+    from . import QSGTexture
+    return QSGTexture._cuteAt(address)
 
   def nativeTexture(self) -> int:
     """
@@ -115,6 +138,23 @@ class QSGTexturePlatformOpenGL(QNativeInterface.QSGOpenGLTexture):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.SET
+  def _setM_texture(self, value: QSGTexture) -> None:
+    """
+    Writes Qt's data member 'QSGTexture *
+    QSGTexturePlatformOpenGL::m_texture'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGTexture
+    if not isinstance(value, (QSGTexture, NoneType)):
+      raise TypeException('m_texture', value, QSGTexture, NoneType)
+    #  writes the data member QSGTexture *
+    #      QSGTexturePlatformOpenGL::m_texture
+    self.uglySide.call(
+        'ritual_set_24QSGTexturePlatformOpenGL9m_texture',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

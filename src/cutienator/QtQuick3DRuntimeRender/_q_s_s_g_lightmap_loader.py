@@ -63,6 +63,9 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
     *QSSGLightmapLoader::createTexture(QSharedPointer<QIODevice> stream,
     const QSSGRenderTextureFormat &format, const QString &key)': takes a type
     Python has no way to hand over yet.
+  - Qt's 'reads the data member struct QSSGLightmapIOPrivate *
+    QSSGLightmapLoader::d': gives 'struct QSSGLightmapIOPrivate', which has
+    no cute class yet.
 
   What has no ritual
   ------------------

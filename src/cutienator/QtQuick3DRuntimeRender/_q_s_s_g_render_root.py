@@ -15,14 +15,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
 from . import QSSGRenderNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRenderRoot(QSSGRenderNode):
@@ -39,7 +45,9 @@ class QSSGRenderRoot(QSSGRenderNode):
   Every function of Qt's QSSGRenderRoot that has a ritual and that Python can
   call so far, 6 names in all: 'isDirty', 'markDirty', 'clearDirty',
   'setStartVersion', 'startVersion', 'reindex'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QSSGRenderRoot that
+  Python can read are attributes, 3 in all: 'self', 'm_startVersion',
+  'm_rootDirtyFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +105,49 @@ class QSSGRenderRoot(QSSGRenderNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderRoot, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  self = Field()
+  m_startVersion = Field()
+  m_rootDirtyFlags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @self.GET
+  def _getSelf(self) -> Optional[QSSGRenderRoot]:
+    """
+    Reads Qt's data member 'QSSGRenderRoot * QSSGRenderRoot::self'.
+    """
+    #  reads the data member QSSGRenderRoot * QSSGRenderRoot::self
+    address = self.uglySide.call('ritual_get_14QSSGRenderRoot4self')
+    return QSSGRenderRoot._cuteAt(address)
+
+  @m_startVersion.GET
+  def _getM_startVersion(self) -> int:
+    """
+    Reads Qt's data member 'QSSGRenderRoot::VersionType
+    QSSGRenderRoot::m_startVersion'.
+    """
+    #  reads the data member VersionType QSSGRenderRoot::m_startVersion
+    return self.uglySide.call('ritual_get_14QSSGRenderRoot14m_startVersion')
+
+  @m_rootDirtyFlags.GET
+  def _getM_rootDirtyFlags(self) -> int:
+    """
+    Reads Qt's data member 'QSSGRenderRoot::FlagT
+    QSSGRenderRoot::m_rootDirtyFlags'.
+    """
+    #  reads the data member FlagT QSSGRenderRoot::m_rootDirtyFlags
+    return self.uglySide.call(
+        'ritual_get_14QSSGRenderRoot16m_rootDirtyFlags',
+    )
 
   @overload(DirtyFlag)
   def isDirty(self, dirtyFlag: DirtyFlag) -> bool:
@@ -134,6 +179,45 @@ class QSSGRenderRoot(QSSGRenderNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @self.SET
+  def _setSelf(self, value: QSSGRenderRoot) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderRoot * QSSGRenderRoot::self'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSSGRenderRoot, NoneType)):
+      raise TypeException('self', value, QSSGRenderRoot, NoneType)
+    #  writes the data member QSSGRenderRoot * QSSGRenderRoot::self
+    self.uglySide.call(
+        'ritual_set_14QSSGRenderRoot4self', self._addressOf(value),
+    )
+
+  @m_startVersion.SET
+  def _setM_startVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderRoot::VersionType
+    QSSGRenderRoot::m_startVersion'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startVersion', value, int)
+    #  writes the data member VersionType QSSGRenderRoot::m_startVersion
+    self.uglySide.call('ritual_set_14QSSGRenderRoot14m_startVersion', value)
+
+  @m_rootDirtyFlags.SET
+  def _setM_rootDirtyFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderRoot::FlagT
+    QSSGRenderRoot::m_rootDirtyFlags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rootDirtyFlags', value, int)
+    #  writes the data member FlagT QSSGRenderRoot::m_rootDirtyFlags
+    self.uglySide.call(
+        'ritual_set_14QSSGRenderRoot16m_rootDirtyFlags', value,
+    )
 
   @overload(int)
   def setStartVersion(self, startVersion: int) -> None:

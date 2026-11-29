@@ -43,7 +43,7 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QPolygonF that has a ritual and that Python can call
   so far, 11 names in all: 'swap', 'translate', 'translated', 'toPolygon',
   'isClosed', 'boundingRect', 'containsPoint', 'united', 'intersected',
-  'subtracted', 'intersects'. It can be made from Python, in 4 ways; see
+  'subtracted', 'intersects'. It can be made from Python, in 5 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -330,6 +330,17 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPolygonF:
+    """
+    Gives a new QPolygonF made by Qt's copy constructor: a C++ QPolygonF of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QPolygonF(self)
+
+  def __deepcopy__(self, memo: dict) -> QPolygonF:
+    """As '__copy__': C++ copies a QPolygonF whole."""
+    return QPolygonF(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,6 +417,26 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
     #  QPolygonF::QPolygonF(const QPolygon &a)
     self._noteCreation(QPolygonF, lambda: Rituals.call(
         'ritual_ZN9QPolygonFC1ERK8QPolygon', self._valueOf(a),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPolygonF) -> None:
+    """
+    Notes what was given, for Qt's 'QPolygonF::QPolygonF(const QPolygonF
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpolygonf.html#QPolygonF
+
+    Parameters
+    ----------
+
+    other : QPolygonF
+      Passed on as a value: Qt reads the C++ QPolygonF, which stays Python's
+      own.
+    """
+    #  QPolygonF::QPolygonF(const QPolygonF &other)
+    self._noteCreation(QPolygonF, lambda: Rituals.call(
+        'ritual_ZN9QPolygonFC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

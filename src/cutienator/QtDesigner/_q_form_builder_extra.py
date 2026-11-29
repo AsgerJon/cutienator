@@ -15,12 +15,15 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList, QMap, QStringList
 from ..QtGui import QPalette
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -83,7 +86,13 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
   'loadPalette', 'setupColorGroup', 'saveColorGroup', 'savePalette',
   'setupBrush', 'saveBrush', 'propertyByName', 'isQFontComboBox',
   'clearResourceBuilder', 'clearTextBuilder'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QFormBuilderExtra that
+  Python can read are attributes, 15 in all: 'm_pluginPaths',
+  'm_customWidgets', 'm_actions', 'm_actionGroups', 'm_fullyQualifiedEnums',
+  'm_saveVersion', 'm_defaultMargin', 'm_defaultSpacing',
+  'm_workingDirectory', 'm_errorString', 'm_language', 'm_layoutWidget',
+  'm_resourceBuilder', 'm_textBuilder', 'm_parentWidgetIsSet'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,7 +164,10 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QFormBuilderExtra::CustomWidgetData yet. It can be
-    made from Python, in 2 ways; see '__init__'.
+    made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QFormBuilderExtra::CustomWidgetData that Python can read are attributes,
+    4 in all: 'addPageMethod', 'script', 'baseClass', 'isContainer'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -207,6 +219,16 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFormBuilderExtra::CustomWidgetData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    addPageMethod = Field()
+    script = Field()
+    baseClass = Field()
+    isContainer = Field()
 
     #  Virtual Variables
 
@@ -214,9 +236,120 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @addPageMethod.GET
+    def _getAddPageMethod(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QFormBuilderExtra::CustomWidgetData::addPageMethod'.
+      """
+      #  reads the data member QString
+      #      QFormBuilderExtra::CustomWidgetData::addPageMethod
+      return self.uglySide.call(
+          'ritual_get_17QFormBuilderExtra16CustomWidgetData13addPageMethod',
+      )
+
+    @script.GET
+    def _getScript(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QFormBuilderExtra::CustomWidgetData::script'.
+      """
+      #  reads the data member QString
+      #      QFormBuilderExtra::CustomWidgetData::script
+      return self.uglySide.call(
+          'ritual_get_17QFormBuilderExtra16CustomWidgetData6script',
+      )
+
+    @baseClass.GET
+    def _getBaseClass(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QFormBuilderExtra::CustomWidgetData::baseClass'.
+      """
+      #  reads the data member QString
+      #      QFormBuilderExtra::CustomWidgetData::baseClass
+      return self.uglySide.call(
+          'ritual_get_17QFormBuilderExtra16CustomWidgetData9baseClass',
+      )
+
+    @isContainer.GET
+    def _getIsContainer(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QFormBuilderExtra::CustomWidgetData::isContainer'.
+      """
+      #  reads the data member bool
+      #      QFormBuilderExtra::CustomWidgetData::isContainer
+      return self.uglySide.call(
+          'ritual_get_17QFormBuilderExtra16CustomWidgetData11isContainer',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @addPageMethod.SET
+    def _setAddPageMethod(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QFormBuilderExtra::CustomWidgetData::addPageMethod'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('addPageMethod', value, str)
+      #  writes the data member QString
+      #      QFormBuilderExtra::CustomWidgetData::addPageMethod
+      self.uglySide.call(
+          'ritual_set_17QFormBuilderExtra16CustomWidgetData13addPageMethod',
+          value,
+      )
+
+    @script.SET
+    def _setScript(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QFormBuilderExtra::CustomWidgetData::script'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('script', value, str)
+      #  writes the data member QString
+      #      QFormBuilderExtra::CustomWidgetData::script
+      self.uglySide.call(
+          'ritual_set_17QFormBuilderExtra16CustomWidgetData6script', value,
+      )
+
+    @baseClass.SET
+    def _setBaseClass(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QFormBuilderExtra::CustomWidgetData::baseClass'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('baseClass', value, str)
+      #  writes the data member QString
+      #      QFormBuilderExtra::CustomWidgetData::baseClass
+      self.uglySide.call(
+          'ritual_set_17QFormBuilderExtra16CustomWidgetData9baseClass',
+          value,
+      )
+
+    @isContainer.SET
+    def _setIsContainer(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QFormBuilderExtra::CustomWidgetData::isContainer'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isContainer', value, bool)
+      #  writes the data member bool
+      #      QFormBuilderExtra::CustomWidgetData::isContainer
+      self.uglySide.call(
+          'ritual_set_17QFormBuilderExtra16CustomWidgetData11isContainer',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,6 +358,18 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> CustomWidgetData:
+      """
+      Gives a new QFormBuilderExtra::CustomWidgetData made by Qt's copy
+      constructor: a C++ QFormBuilderExtra::CustomWidgetData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QFormBuilderExtra.CustomWidgetData(self)
+
+    def __deepcopy__(self, memo: dict) -> CustomWidgetData:
+      """As '__copy__': C++ copies a QFormBuilderExtra::CustomWidgetData whole."""
+      return QFormBuilderExtra.CustomWidgetData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,6 +416,32 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
               'ritual_ZN17QFormBuilderExtra16CustomWidgetDataC1EPK15DomCust'
               'omWidget',
               self._addressOf(dc),
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QFormBuilderExtra.CustomWidgetData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFormBuilderExtra::CustomWidgetData::CustomWidgetData(const
+      QFormBuilderExtra::CustomWidgetData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qformbuilderextra-customwidgetdata.html
+
+      Parameters
+      ----------
+
+      other : QFormBuilderExtra.CustomWidgetData
+        Passed on as a value: Qt reads the C++
+        QFormBuilderExtra::CustomWidgetData, which stays Python's own.
+      """
+      #  QFormBuilderExtra::CustomWidgetData::CustomWidgetData(const
+      #      QFormBuilderExtra::CustomWidgetData &other)
+      self._noteCreation(
+          QFormBuilderExtra.CustomWidgetData, lambda: Rituals.call(
+              'ritual_ZN17QFormBuilderExtra16CustomWidgetDataC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1105,12 +1276,216 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFormBuilderExtra, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_pluginPaths = Field()
+  m_customWidgets = Field()
+  m_actions = Field()
+  m_actionGroups = Field()
+  m_fullyQualifiedEnums = Field()
+  m_saveVersion = Field()
+  m_defaultMargin = Field()
+  m_defaultSpacing = Field()
+  m_workingDirectory = Field()
+  m_errorString = Field()
+  m_language = Field()
+  m_layoutWidget = Field()
+  m_resourceBuilder = Field()
+  m_textBuilder = Field()
+  m_parentWidgetIsSet = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pluginPaths.GET
+  def _getM_pluginPaths(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QFormBuilderExtra::m_pluginPaths' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QFormBuilderExtra. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QFormBuilderExtra::m_pluginPaths
+    address = self.uglySide.call(
+        'ritual_get_17QFormBuilderExtra13m_pluginPaths',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_customWidgets.GET
+  def _getM_customWidgets(self) -> QMap[str, QDesignerCustomWidgetInterface]:
+    """
+    Reads Qt's data member 'QMap<QString, QDesignerCustomWidgetInterface *>
+    QFormBuilderExtra::m_customWidgets' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QFormBuilderExtra. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QString, QDesignerCustomWidgetInterface *>
+    #      QFormBuilderExtra::m_customWidgets
+    address = self.uglySide.call(
+        'ritual_get_17QFormBuilderExtra15m_customWidgets',
+    )
+    from ..QtUiPlugin import QDesignerCustomWidgetInterface
+    return QMap[str, QDesignerCustomWidgetInterface]._cuteInside(address, self)
+
+  @m_actions.GET
+  def _getM_actions(self) -> QHash[str, QAction]:
+    """
+    Reads Qt's data member 'QHash<QString, QAction *>
+    QFormBuilderExtra::m_actions' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QFormBuilderExtra. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QString, QAction *>
+    #      QFormBuilderExtra::m_actions
+    address = self.uglySide.call('ritual_get_17QFormBuilderExtra9m_actions')
+    from ..QtGui import QAction
+    return QHash[str, QAction]._cuteInside(address, self)
+
+  @m_actionGroups.GET
+  def _getM_actionGroups(self) -> QHash[str, QActionGroup]:
+    """
+    Reads Qt's data member 'QHash<QString, QActionGroup *>
+    QFormBuilderExtra::m_actionGroups' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QFormBuilderExtra. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QString, QActionGroup *>
+    #      QFormBuilderExtra::m_actionGroups
+    address = self.uglySide.call(
+        'ritual_get_17QFormBuilderExtra14m_actionGroups',
+    )
+    from ..QtGui import QActionGroup
+    return QHash[str, QActionGroup]._cuteInside(address, self)
+
+  @m_fullyQualifiedEnums.GET
+  def _getM_fullyQualifiedEnums(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFormBuilderExtra::m_fullyQualifiedEnums'.
+    """
+    #  reads the data member bool QFormBuilderExtra::m_fullyQualifiedEnums
+    return self.uglySide.call(
+        'ritual_get_17QFormBuilderExtra21m_fullyQualifiedEnums',
+    )
+
+  @m_saveVersion.GET
+  def _getM_saveVersion(self) -> QVersionNumber:
+    """
+    Reads Qt's data member 'QVersionNumber QFormBuilderExtra::m_saveVersion'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QFormBuilderExtra. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVersionNumber QFormBuilderExtra::m_saveVersion
+    address = self.uglySide.call(
+        'ritual_get_17QFormBuilderExtra13m_saveVersion',
+    )
+    from ..QtCore import QVersionNumber
+    return QVersionNumber._cuteInside(address, self)
+
+  @m_defaultMargin.GET
+  def _getM_defaultMargin(self) -> int:
+    """
+    Reads Qt's data member 'int QFormBuilderExtra::m_defaultMargin'.
+    """
+    #  reads the data member int QFormBuilderExtra::m_defaultMargin
+    return self.uglySide.call(
+        'ritual_get_17QFormBuilderExtra15m_defaultMargin',
+    )
+
+  @m_defaultSpacing.GET
+  def _getM_defaultSpacing(self) -> int:
+    """
+    Reads Qt's data member 'int QFormBuilderExtra::m_defaultSpacing'.
+    """
+    #  reads the data member int QFormBuilderExtra::m_defaultSpacing
+    return self.uglySide.call(
+        'ritual_get_17QFormBuilderExtra16m_defaultSpacing',
+    )
+
+  @m_workingDirectory.GET
+  def _getM_workingDirectory(self) -> QDir:
+    """
+    Reads Qt's data member 'QDir QFormBuilderExtra::m_workingDirectory' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QFormBuilderExtra. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QDir QFormBuilderExtra::m_workingDirectory
+    address = self.uglySide.call(
+        'ritual_get_17QFormBuilderExtra18m_workingDirectory',
+    )
+    from ..QtCore import QDir
+    return QDir._cuteInside(address, self)
+
+  @m_errorString.GET
+  def _getM_errorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QFormBuilderExtra::m_errorString'.
+    """
+    #  reads the data member QString QFormBuilderExtra::m_errorString
+    return self.uglySide.call(
+        'ritual_get_17QFormBuilderExtra13m_errorString',
+    )
+
+  @m_language.GET
+  def _getM_language(self) -> str:
+    """
+    Reads Qt's data member 'QString QFormBuilderExtra::m_language'.
+    """
+    #  reads the data member QString QFormBuilderExtra::m_language
+    return self.uglySide.call('ritual_get_17QFormBuilderExtra10m_language')
+
+  @m_layoutWidget.GET
+  def _getM_layoutWidget(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFormBuilderExtra::m_layoutWidget'.
+    """
+    #  reads the data member bool QFormBuilderExtra::m_layoutWidget
+    return self.uglySide.call(
+        'ritual_get_17QFormBuilderExtra14m_layoutWidget',
+    )
+
+  @m_resourceBuilder.GET
+  def _getM_resourceBuilder(self) -> Optional[QResourceBuilder]:
+    """
+    Reads Qt's data member 'QResourceBuilder *
+    QFormBuilderExtra::m_resourceBuilder'.
+    """
+    #  reads the data member QResourceBuilder *
+    #      QFormBuilderExtra::m_resourceBuilder
+    address = self.uglySide.call(
+        'ritual_get_17QFormBuilderExtra17m_resourceBuilder',
+    )
+    from . import QResourceBuilder
+    return QResourceBuilder._cuteAt(address)
+
+  @m_textBuilder.GET
+  def _getM_textBuilder(self) -> Optional[QTextBuilder]:
+    """
+    Reads Qt's data member 'QTextBuilder * QFormBuilderExtra::m_textBuilder'.
+    """
+    #  reads the data member QTextBuilder * QFormBuilderExtra::m_textBuilder
+    address = self.uglySide.call(
+        'ritual_get_17QFormBuilderExtra13m_textBuilder',
+    )
+    from . import QTextBuilder
+    return QTextBuilder._cuteAt(address)
+
+  @m_parentWidgetIsSet.GET
+  def _getM_parentWidgetIsSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFormBuilderExtra::m_parentWidgetIsSet'.
+    """
+    #  reads the data member bool QFormBuilderExtra::m_parentWidgetIsSet
+    return self.uglySide.call(
+        'ritual_get_17QFormBuilderExtra19m_parentWidgetIsSet',
+    )
 
   def parentWidgetIsSet(self) -> bool:
     """
@@ -1260,6 +1635,236 @@ class QFormBuilderExtra(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pluginPaths.SET
+  def _setM_pluginPaths(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QFormBuilderExtra::m_pluginPaths'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_pluginPaths', value, QStringList)
+    #  writes the data member QStringList QFormBuilderExtra::m_pluginPaths
+    self.uglySide.call(
+        'ritual_set_17QFormBuilderExtra13m_pluginPaths',
+        self._valueOf(value),
+    )
+
+  @m_customWidgets.SET
+  def _setM_customWidgets(
+      self,
+      value: QMap[str, QDesignerCustomWidgetInterface],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QString, QDesignerCustomWidgetInterface *>
+    QFormBuilderExtra::m_customWidgets'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtUiPlugin import QDesignerCustomWidgetInterface
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QDesignerCustomWidgetInterface](value)
+    if not isinstance(value, QMap[str, QDesignerCustomWidgetInterface]):
+      raise TypeException(
+          'm_customWidgets', value, QMap[str, QDesignerCustomWidgetInterface])
+    #  writes the data member QMap<QString, QDesignerCustomWidgetInterface *>
+    #      QFormBuilderExtra::m_customWidgets
+    self.uglySide.call(
+        'ritual_set_17QFormBuilderExtra15m_customWidgets',
+        self._valueOf(value),
+    )
+
+  @m_actions.SET
+  def _setM_actions(self, value: QHash[str, QAction]) -> None:
+    """
+    Writes Qt's data member 'QHash<QString, QAction *>
+    QFormBuilderExtra::m_actions'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QAction](value)
+    if not isinstance(value, QHash[str, QAction]):
+      raise TypeException('m_actions', value, QHash[str, QAction])
+    #  writes the data member QHash<QString, QAction *>
+    #      QFormBuilderExtra::m_actions
+    self.uglySide.call(
+        'ritual_set_17QFormBuilderExtra9m_actions', self._valueOf(value),
+    )
+
+  @m_actionGroups.SET
+  def _setM_actionGroups(self, value: QHash[str, QActionGroup]) -> None:
+    """
+    Writes Qt's data member 'QHash<QString, QActionGroup *>
+    QFormBuilderExtra::m_actionGroups'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QActionGroup
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QActionGroup](value)
+    if not isinstance(value, QHash[str, QActionGroup]):
+      raise TypeException('m_actionGroups', value, QHash[str, QActionGroup])
+    #  writes the data member QHash<QString, QActionGroup *>
+    #      QFormBuilderExtra::m_actionGroups
+    self.uglySide.call(
+        'ritual_set_17QFormBuilderExtra14m_actionGroups',
+        self._valueOf(value),
+    )
+
+  @m_fullyQualifiedEnums.SET
+  def _setM_fullyQualifiedEnums(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFormBuilderExtra::m_fullyQualifiedEnums'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_fullyQualifiedEnums', value, bool)
+    #  writes the data member bool QFormBuilderExtra::m_fullyQualifiedEnums
+    self.uglySide.call(
+        'ritual_set_17QFormBuilderExtra21m_fullyQualifiedEnums', value,
+    )
+
+  @m_saveVersion.SET
+  def _setM_saveVersion(self, value: QVersionNumber) -> None:
+    """
+    Writes Qt's data member 'QVersionNumber
+    QFormBuilderExtra::m_saveVersion'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QVersionNumber
+    if not isinstance(value, QVersionNumber):
+      raise TypeException('m_saveVersion', value, QVersionNumber)
+    #  writes the data member QVersionNumber QFormBuilderExtra::m_saveVersion
+    self.uglySide.call(
+        'ritual_set_17QFormBuilderExtra13m_saveVersion',
+        self._valueOf(value),
+    )
+
+  @m_defaultMargin.SET
+  def _setM_defaultMargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFormBuilderExtra::m_defaultMargin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_defaultMargin', value, int)
+    #  writes the data member int QFormBuilderExtra::m_defaultMargin
+    self.uglySide.call(
+        'ritual_set_17QFormBuilderExtra15m_defaultMargin', value,
+    )
+
+  @m_defaultSpacing.SET
+  def _setM_defaultSpacing(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFormBuilderExtra::m_defaultSpacing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_defaultSpacing', value, int)
+    #  writes the data member int QFormBuilderExtra::m_defaultSpacing
+    self.uglySide.call(
+        'ritual_set_17QFormBuilderExtra16m_defaultSpacing', value,
+    )
+
+  @m_workingDirectory.SET
+  def _setM_workingDirectory(self, value: QDir) -> None:
+    """
+    Writes Qt's data member 'QDir QFormBuilderExtra::m_workingDirectory'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QDir
+    if not isinstance(value, QDir):
+      raise TypeException('m_workingDirectory', value, QDir)
+    #  writes the data member QDir QFormBuilderExtra::m_workingDirectory
+    self.uglySide.call(
+        'ritual_set_17QFormBuilderExtra18m_workingDirectory',
+        self._valueOf(value),
+    )
+
+  @m_errorString.SET
+  def _setM_errorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QFormBuilderExtra::m_errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_errorString', value, str)
+    #  writes the data member QString QFormBuilderExtra::m_errorString
+    self.uglySide.call(
+        'ritual_set_17QFormBuilderExtra13m_errorString', value,
+    )
+
+  @m_language.SET
+  def _setM_language(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QFormBuilderExtra::m_language'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_language', value, str)
+    #  writes the data member QString QFormBuilderExtra::m_language
+    self.uglySide.call('ritual_set_17QFormBuilderExtra10m_language', value)
+
+  @m_layoutWidget.SET
+  def _setM_layoutWidget(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFormBuilderExtra::m_layoutWidget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_layoutWidget', value, bool)
+    #  writes the data member bool QFormBuilderExtra::m_layoutWidget
+    self.uglySide.call(
+        'ritual_set_17QFormBuilderExtra14m_layoutWidget', value,
+    )
+
+  @m_resourceBuilder.SET
+  def _setM_resourceBuilder(self, value: QResourceBuilder) -> None:
+    """
+    Writes Qt's data member 'QResourceBuilder *
+    QFormBuilderExtra::m_resourceBuilder'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QResourceBuilder
+    if not isinstance(value, (QResourceBuilder, NoneType)):
+      raise TypeException(
+          'm_resourceBuilder', value, QResourceBuilder, NoneType)
+    #  writes the data member QResourceBuilder *
+    #      QFormBuilderExtra::m_resourceBuilder
+    self.uglySide.call(
+        'ritual_set_17QFormBuilderExtra17m_resourceBuilder',
+        self._addressOf(value),
+    )
+
+  @m_textBuilder.SET
+  def _setM_textBuilder(self, value: QTextBuilder) -> None:
+    """
+    Writes Qt's data member 'QTextBuilder *
+    QFormBuilderExtra::m_textBuilder'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTextBuilder
+    if not isinstance(value, (QTextBuilder, NoneType)):
+      raise TypeException('m_textBuilder', value, QTextBuilder, NoneType)
+    #  writes the data member QTextBuilder * QFormBuilderExtra::m_textBuilder
+    self.uglySide.call(
+        'ritual_set_17QFormBuilderExtra13m_textBuilder',
+        self._addressOf(value),
+    )
+
+  @m_parentWidgetIsSet.SET
+  def _setM_parentWidgetIsSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFormBuilderExtra::m_parentWidgetIsSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_parentWidgetIsSet', value, bool)
+    #  writes the data member bool QFormBuilderExtra::m_parentWidgetIsSet
+    self.uglySide.call(
+        'ritual_set_17QFormBuilderExtra19m_parentWidgetIsSet', value,
+    )
 
   @overload(bool)
   def setProcessingLayoutWidget(self, processing: bool) -> None:

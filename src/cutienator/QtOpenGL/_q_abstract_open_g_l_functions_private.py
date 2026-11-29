@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,8 +49,10 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QAbstractOpenGLFunctionsPrivate that has a ritual
   and that Python can call so far, 3 names in all: 'insertExternalFunctions',
-  'removeExternalFunctions', 'get'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'removeExternalFunctions', 'get'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QAbstractOpenGLFunctionsPrivate
+  that Python can read are attributes, 2 in all: 'owningContext',
+  'initialized'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +65,7 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 6 functions Qt declares: 1 leans on
+  1 of the 7 functions Qt declares: 1 leans on
   'QOpenGLFunctions_1_0_CoreBackend.
 
   What to expect
@@ -210,6 +215,13 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractOpenGLFunctionsPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  owningContext = Field()
+  initialized = Field()
 
   #  Virtual Variables
 
@@ -217,9 +229,67 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @owningContext.GET
+  def _getOwningContext(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext *
+    QAbstractOpenGLFunctionsPrivate::owningContext'.
+    """
+    #  reads the data member QOpenGLContext *
+    #      QAbstractOpenGLFunctionsPrivate::owningContext
+    address = self.uglySide.call(
+        'ritual_get_31QAbstractOpenGLFunctionsPrivate13owningContext',
+    )
+    from ..QtGui import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @initialized.GET
+  def _getInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractOpenGLFunctionsPrivate::initialized'.
+    """
+    #  reads the data member bool
+    #      QAbstractOpenGLFunctionsPrivate::initialized
+    return self.uglySide.call(
+        'ritual_get_31QAbstractOpenGLFunctionsPrivate11initialized',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @owningContext.SET
+  def _setOwningContext(self, value: QOpenGLContext) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContext *
+    QAbstractOpenGLFunctionsPrivate::owningContext'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLContext
+    if not isinstance(value, (QOpenGLContext, NoneType)):
+      raise TypeException('owningContext', value, QOpenGLContext, NoneType)
+    #  writes the data member QOpenGLContext *
+    #      QAbstractOpenGLFunctionsPrivate::owningContext
+    self.uglySide.call(
+        'ritual_set_31QAbstractOpenGLFunctionsPrivate13owningContext',
+        self._addressOf(value),
+    )
+
+  @initialized.SET
+  def _setInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractOpenGLFunctionsPrivate::initialized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('initialized', value, bool)
+    #  writes the data member bool
+    #      QAbstractOpenGLFunctionsPrivate::initialized
+    self.uglySide.call(
+        'ritual_set_31QAbstractOpenGLFunctionsPrivate11initialized', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,6 +298,18 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QAbstractOpenGLFunctionsPrivate:
+    """
+    Gives a new QAbstractOpenGLFunctionsPrivate made by Qt's copy
+    constructor: a C++ QAbstractOpenGLFunctionsPrivate of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QAbstractOpenGLFunctionsPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QAbstractOpenGLFunctionsPrivate:
+    """As '__copy__': C++ copies a QAbstractOpenGLFunctionsPrivate whole."""
+    return QAbstractOpenGLFunctionsPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -246,6 +328,31 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
     #  QAbstractOpenGLFunctionsPrivate::QAbstractOpenGLFunctionsPrivate()
     self._noteCreation(QAbstractOpenGLFunctionsPrivate, lambda: Rituals.call(
         'ritual_ZN31QAbstractOpenGLFunctionsPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAbstractOpenGLFunctionsPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractOpenGLFunctionsPrivate::QAbstractOpenGLFunctionsPrivate(const
+    QAbstractOpenGLFunctionsPrivate &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractopenglfunctionsprivate.html
+
+    Parameters
+    ----------
+
+    other : QAbstractOpenGLFunctionsPrivate
+      Passed on as a value: Qt reads the C++ QAbstractOpenGLFunctionsPrivate,
+      which stays Python's own.
+    """
+    #  QAbstractOpenGLFunctionsPrivate::QAbstractOpenGLFunctionsPrivate(const
+    #      QAbstractOpenGLFunctionsPrivate &other)
+    self._noteCreation(QAbstractOpenGLFunctionsPrivate, lambda: Rituals.call(
+        'ritual_ZN31QAbstractOpenGLFunctionsPrivateC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

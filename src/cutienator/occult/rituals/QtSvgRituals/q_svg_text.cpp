@@ -245,3 +245,71 @@ bool ritual_own_ZNK8QSvgText18separateFillStrokeEPK8QPainterRK15QSvgExtraStates(
     const QSvgExtraStates *a1) {
   return self->QSvgText::separateFillStroke(a0, *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPointF QSvgText::m_coord
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_8QSvgText7m_coord(QSvgText *self) {
+  return &self->m_coord;
+}
+
+//  writes the data member QPointF QSvgText::m_coord
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgText7m_coord(QSvgText *self, const QPointF *value) {
+  self->m_coord = *value;
+}
+
+//  reads the data member QSizeF QSvgText::m_size
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_8QSvgText6m_size(QSvgText *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSizeF QSvgText::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgText6m_size(QSvgText *self, const QSizeF *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member QList<QSvgTspan *> QSvgText::m_tspans
+extern "C" Q_DECL_EXPORT
+QList<QSvgTspan *> *ritual_get_8QSvgText8m_tspans(QSvgText *self) {
+  return &self->m_tspans;
+}
+
+//  writes the data member QList<QSvgTspan *> QSvgText::m_tspans
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgText8m_tspans(
+    QSvgText *self,
+    const QList<QSvgTspan *> *value) {
+  self->m_tspans = *value;
+}
+
+//  reads the data member Type QSvgText::m_type
+extern "C" Q_DECL_EXPORT
+QSvgNode::Type ritual_get_8QSvgText6m_type(QSvgText *self) {
+  return self->m_type;
+}
+
+//  writes the data member Type QSvgText::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgText6m_type(QSvgText *self, QSvgNode::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member WhitespaceMode QSvgText::m_mode
+extern "C" Q_DECL_EXPORT
+QSvgText::WhitespaceMode ritual_get_8QSvgText6m_mode(QSvgText *self) {
+  return self->m_mode;
+}
+
+//  writes the data member WhitespaceMode QSvgText::m_mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgText6m_mode(
+    QSvgText *self,
+    QSvgText::WhitespaceMode value) {
+  self->m_mode = value;
+}

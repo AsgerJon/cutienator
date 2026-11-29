@@ -14,6 +14,8 @@
     "ritual_ZN28QQmlProtobufFloatListForeign21qt_qmlMarker_sequenceEv": [
       "nothing", "address"
     ],
-    "ritual_ZN28QQmlProtobufFloatListForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN28QQmlProtobufFloatListForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN28QQmlProtobufFloatListForeignC1Ev": ["address"],
+    "ritual_ZN28QQmlProtobufFloatListForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -16,13 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class ShaderManager(CuteMixin, metaclass=MetaCute):
@@ -34,19 +34,12 @@ class ShaderManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::Render::ShaderManager that has a ritual
-  and that Python can call so far, 3 names in all: 'addShaderIdToCleanup',
-  'removeShaderIdFromIdsToCleanup', 'hasShaderIdToCleanup'. It can be made
-  from Python, in 1 way; see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::ShaderManager::shaderIdsToCleanup() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::ShaderManager::takeShaderIdsToCleanup()': gives a
-    type Python has no way to take yet.
+  and that Python can call so far, 5 names in all: 'addShaderIdToCleanup',
+  'removeShaderIdFromIdsToCleanup', 'hasShaderIdToCleanup',
+  'shaderIdsToCleanup', 'takeShaderIdsToCleanup'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::ShaderManager that Python can read are attributes, 1 in
+  all: 'm_shaderIdsToCleanup'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -59,9 +52,6 @@ class ShaderManager(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::ShaderManager.
-  - Each name of Qt's Qt3DRender::Render::ShaderManager that has no cute
-    function yet, 'shaderIdsToCleanup', 'takeShaderIdsToCleanup', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -81,12 +71,35 @@ class ShaderManager(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::ShaderManager, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_shaderIdsToCleanup = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shaderIdsToCleanup.GET
+  def _getM_shaderIdsToCleanup(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::ShaderManager::m_shaderIdsToCleanup' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::Render::ShaderManager. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::ShaderManager::m_shaderIdsToCleanup
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13ShaderManager20m_shaderIdsToCleanu'
+        'p',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def hasShaderIdToCleanup(self, id: Qt3DCore.QNodeId) -> bool:
@@ -113,9 +126,50 @@ class ShaderManager(CuteMixin, metaclass=MetaCute):
         self._valueOf(id),
     )
 
+  def shaderIdsToCleanup(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::ShaderManager::shaderIdsToCleanup() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-shadermanager.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::ShaderManager::shaderIdsToCleanup() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render13ShaderManager18shaderIdsToCleanupEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shaderIdsToCleanup.SET
+  def _setM_shaderIdsToCleanup(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::ShaderManager::m_shaderIdsToCleanup'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException(
+          'm_shaderIdsToCleanup', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::ShaderManager::m_shaderIdsToCleanup
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13ShaderManager20m_shaderIdsToCleanu'
+        'p',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,28 +269,24 @@ class ShaderManager(CuteMixin, metaclass=MetaCute):
         self._valueOf(id),
     )
 
-  @staticmethod
-  def shaderIdsToCleanup(*__, **_) -> Never:
+  def takeShaderIdsToCleanup(self) -> QList[Qt3DCore.QNodeId]:
     """
-    Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::ShaderManager::shaderIdsToCleanup() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.ShaderManager.shaderIdsToCleanup' has no cute "
-        "function yet. Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DRender::Render::ShaderManager::shaderIdsToCleanup() const': "
-        "gives a type Python has no way to take yet.")
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::ShaderManager::takeShaderIdsToCleanup()'.
 
-  @staticmethod
-  def takeShaderIdsToCleanup(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-shadermanager.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
     """
-    Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::ShaderManager::takeShaderIdsToCleanup()': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.ShaderManager.takeShaderIdsToCleanup' has no "
-        "cute function yet. Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DRender::Render::ShaderManager::takeShaderIdsToCleanup()': "
-        "gives a type Python has no way to take yet.")
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::ShaderManager::takeShaderIdsToCleanup()
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render13ShaderManager22takeShaderIdsToCleanu'
+        'pEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)

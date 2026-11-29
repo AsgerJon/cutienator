@@ -598,6 +598,17 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoRoute:
+    """
+    Gives a new QGeoRoute made by Qt's copy constructor: a C++ QGeoRoute of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QGeoRoute(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoRoute:
+    """As '__copy__': C++ copies a QGeoRoute whole."""
+    return QGeoRoute(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGeoRoute) -> bool:
     """

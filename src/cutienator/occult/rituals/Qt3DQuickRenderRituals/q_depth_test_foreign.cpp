@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QDepthTestForeignD1Ev(QDepthTestForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDepthTestForeign::QDepthTestForeign()
+extern "C" Q_DECL_EXPORT
+QDepthTestForeign *ritual_ZN17QDepthTestForeignC1Ev() {
+  return new QDepthTestForeign();
+}
+
+//  QDepthTestForeign::QDepthTestForeign(const QDepthTestForeign &other)
+extern "C" Q_DECL_EXPORT
+QDepthTestForeign *ritual_ZN17QDepthTestForeignC1ERKS_(
+    const QDepthTestForeign *other) {
+  return new QDepthTestForeign(*other);
+}

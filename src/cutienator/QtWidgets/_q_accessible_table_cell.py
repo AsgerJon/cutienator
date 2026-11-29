@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -63,7 +65,9 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
   'rowExtent', 'rowHeaderCells', 'rowIndex', 'isSelected', 'table',
   'actionNames', 'doAction', 'keyBindingsForAction', 'verticalHeader',
   'horizontalHeader', 'selectCell', 'unselectCell'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QAccessibleTableCell that Python can read are attributes, 2 in all:
+  'm_index', 'm_role'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +117,43 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleTableCell, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_index = Field()
+  m_role = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.GET
+  def _getM_index(self) -> QPersistentModelIndex:
+    """
+    Reads Qt's data member 'QPersistentModelIndex
+    QAccessibleTableCell::m_index' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QAccessibleTableCell. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPersistentModelIndex
+    #      QAccessibleTableCell::m_index
+    address = self.uglySide.call('ritual_get_20QAccessibleTableCell7m_index')
+    from ..QtCore import QPersistentModelIndex
+    return QPersistentModelIndex._cuteInside(address, self)
+
+  @m_role.GET
+  def _getM_role(self) -> QAccessible.Role:
+    """
+    Reads Qt's data member 'QAccessible::Role QAccessibleTableCell::m_role'.
+    """
+    #  reads the data member QAccessible::Role QAccessibleTableCell::m_role
+    return QAccessible.Role(self.uglySide.call(
+        'ritual_get_20QAccessibleTableCell6m_role',
+    ))
 
   def object(self) -> Optional[QObject]:
     """
@@ -582,6 +617,35 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.SET
+  def _setM_index(self, value: QPersistentModelIndex) -> None:
+    """
+    Writes Qt's data member 'QPersistentModelIndex
+    QAccessibleTableCell::m_index'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if not isinstance(value, QPersistentModelIndex):
+      raise TypeException('m_index', value, QPersistentModelIndex)
+    #  writes the data member QPersistentModelIndex
+    #      QAccessibleTableCell::m_index
+    self.uglySide.call(
+        'ritual_set_20QAccessibleTableCell7m_index', self._valueOf(value),
+    )
+
+  @m_role.SET
+  def _setM_role(self, value: QAccessible.Role) -> None:
+    """
+    Writes Qt's data member 'QAccessible::Role QAccessibleTableCell::m_role'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAccessible.Role):
+      raise TypeException('m_role', value, QAccessible.Role)
+    #  writes the data member QAccessible::Role QAccessibleTableCell::m_role
+    self.uglySide.call(
+        'ritual_set_20QAccessibleTableCell6m_role', value.value,
+    )
 
   @overload(QAccessible.Text, str)
   def setText(self, t: QAccessible.Text, text: str) -> None:

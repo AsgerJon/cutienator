@@ -358,3 +358,95 @@ int ritual_own_ZNK18QTextureGlyphCache16maxTextureHeightEv(
     const QTextureGlyphCache *self) {
   return self->QTextureGlyphCache::maxTextureHeight();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QFontEngine *
+//      QTextureGlyphCache::m_current_fontengine
+extern "C" Q_DECL_EXPORT
+QFontEngine *ritual_get_18QTextureGlyphCache20m_current_fontengine(
+    QTextureGlyphCache *self) {
+  return self->m_current_fontengine;
+}
+
+//  writes the data member QFontEngine *
+//      QTextureGlyphCache::m_current_fontengine
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextureGlyphCache20m_current_fontengine(
+    QTextureGlyphCache *self,
+    QFontEngine *value) {
+  self->m_current_fontengine = value;
+}
+
+//  reads the data member int QTextureGlyphCache::m_w
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextureGlyphCache3m_w(QTextureGlyphCache *self) {
+  return self->m_w;
+}
+
+//  writes the data member int QTextureGlyphCache::m_w
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextureGlyphCache3m_w(
+    QTextureGlyphCache *self,
+    int value) {
+  self->m_w = value;
+}
+
+//  reads the data member int QTextureGlyphCache::m_h
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextureGlyphCache3m_h(QTextureGlyphCache *self) {
+  return self->m_h;
+}
+
+//  writes the data member int QTextureGlyphCache::m_h
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextureGlyphCache3m_h(
+    QTextureGlyphCache *self,
+    int value) {
+  self->m_h = value;
+}
+
+//  reads the data member int QTextureGlyphCache::m_cx
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextureGlyphCache4m_cx(QTextureGlyphCache *self) {
+  return self->m_cx;
+}
+
+//  writes the data member int QTextureGlyphCache::m_cx
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextureGlyphCache4m_cx(
+    QTextureGlyphCache *self,
+    int value) {
+  self->m_cx = value;
+}
+
+//  reads the data member int QTextureGlyphCache::m_cy
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextureGlyphCache4m_cy(QTextureGlyphCache *self) {
+  return self->m_cy;
+}
+
+//  writes the data member int QTextureGlyphCache::m_cy
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextureGlyphCache4m_cy(
+    QTextureGlyphCache *self,
+    int value) {
+  self->m_cy = value;
+}
+
+//  reads the data member int QTextureGlyphCache::m_currentRowHeight
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextureGlyphCache18m_currentRowHeight(
+    QTextureGlyphCache *self) {
+  return self->m_currentRowHeight;
+}
+
+//  writes the data member int QTextureGlyphCache::m_currentRowHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextureGlyphCache18m_currentRowHeight(
+    QTextureGlyphCache *self,
+    int value) {
+  self->m_currentRowHeight = value;
+}

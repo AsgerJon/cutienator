@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class DomRect(CuteMixin, metaclass=MetaCute):
   'clearElementY', 'elementWidth', 'setElementWidth', 'hasElementWidth',
   'clearElementWidth', 'elementHeight', 'setElementHeight',
   'hasElementHeight', 'clearElementHeight'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's DomRect that Python can read
+  are attributes, 5 in all: 'm_children', 'm_x', 'm_y', 'm_width',
+  'm_height'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +89,62 @@ class DomRect(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomRect, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_children = Field()
+  m_x = Field()
+  m_y = Field()
+  m_width = Field()
+  m_height = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomRect::m_children'.
+    """
+    #  reads the data member uint DomRect::m_children
+    return self.uglySide.call('ritual_get_7DomRect10m_children')
+
+  @m_x.GET
+  def _getM_x(self) -> int:
+    """
+    Reads Qt's data member 'int DomRect::m_x'.
+    """
+    #  reads the data member int DomRect::m_x
+    return self.uglySide.call('ritual_get_7DomRect3m_x')
+
+  @m_y.GET
+  def _getM_y(self) -> int:
+    """
+    Reads Qt's data member 'int DomRect::m_y'.
+    """
+    #  reads the data member int DomRect::m_y
+    return self.uglySide.call('ritual_get_7DomRect3m_y')
+
+  @m_width.GET
+  def _getM_width(self) -> int:
+    """
+    Reads Qt's data member 'int DomRect::m_width'.
+    """
+    #  reads the data member int DomRect::m_width
+    return self.uglySide.call('ritual_get_7DomRect7m_width')
+
+  @m_height.GET
+  def _getM_height(self) -> int:
+    """
+    Reads Qt's data member 'int DomRect::m_height'.
+    """
+    #  reads the data member int DomRect::m_height
+    return self.uglySide.call('ritual_get_7DomRect8m_height')
 
   def elementX(self) -> int:
     """
@@ -167,6 +221,61 @@ class DomRect(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomRect::m_children'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomRect::m_children
+    self.uglySide.call('ritual_set_7DomRect10m_children', value)
+
+  @m_x.SET
+  def _setM_x(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomRect::m_x'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_x', value, int)
+    #  writes the data member int DomRect::m_x
+    self.uglySide.call('ritual_set_7DomRect3m_x', value)
+
+  @m_y.SET
+  def _setM_y(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomRect::m_y'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_y', value, int)
+    #  writes the data member int DomRect::m_y
+    self.uglySide.call('ritual_set_7DomRect3m_y', value)
+
+  @m_width.SET
+  def _setM_width(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomRect::m_width'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_width', value, int)
+    #  writes the data member int DomRect::m_width
+    self.uglySide.call('ritual_set_7DomRect7m_width', value)
+
+  @m_height.SET
+  def _setM_height(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomRect::m_height'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_height', value, int)
+    #  writes the data member int DomRect::m_height
+    self.uglySide.call('ritual_set_7DomRect8m_height', value)
 
   @overload(int)
   def setElementX(self, a: int) -> None:

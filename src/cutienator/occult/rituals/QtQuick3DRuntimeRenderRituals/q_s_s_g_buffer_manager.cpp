@@ -537,3 +537,161 @@ void ritual_drop_QSSGBufferManager__std_unique_ptr_QSSGMeshBVH(
     std::unique_ptr<QSSGMeshBVH> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSSGRenderContextInterface *
+//      QSSGBufferManager::m_contextInterface
+extern "C" Q_DECL_EXPORT
+QSSGRenderContextInterface *ritual_get_17QSSGBufferManager18m_contextInterface(
+    QSSGBufferManager *self) {
+  return self->m_contextInterface;
+}
+
+//  writes the data member QSSGRenderContextInterface *
+//      QSSGBufferManager::m_contextInterface
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGBufferManager18m_contextInterface(
+    QSSGBufferManager *self,
+    QSSGRenderContextInterface *value) {
+  self->m_contextInterface = value;
+}
+
+//  reads the data member QRhiResourceUpdateBatch *
+//      QSSGBufferManager::meshBufferUpdates
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatch *ritual_get_17QSSGBufferManager17meshBufferUpdates(
+    QSSGBufferManager *self) {
+  return self->meshBufferUpdates;
+}
+
+//  writes the data member QRhiResourceUpdateBatch *
+//      QSSGBufferManager::meshBufferUpdates
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGBufferManager17meshBufferUpdates(
+    QSSGBufferManager *self,
+    QRhiResourceUpdateBatch *value) {
+  self->meshBufferUpdates = value;
+}
+
+//  reads the data member quint32 QSSGBufferManager::frameCleanupIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QSSGBufferManager17frameCleanupIndex(
+    QSSGBufferManager *self) {
+  return self->frameCleanupIndex;
+}
+
+//  writes the data member quint32 QSSGBufferManager::frameCleanupIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGBufferManager17frameCleanupIndex(
+    QSSGBufferManager *self,
+    quint32 value) {
+  self->frameCleanupIndex = value;
+}
+
+//  reads the data member quint32 QSSGBufferManager::frameResetIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_17QSSGBufferManager15frameResetIndex(
+    QSSGBufferManager *self) {
+  return self->frameResetIndex;
+}
+
+//  writes the data member quint32 QSSGBufferManager::frameResetIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGBufferManager15frameResetIndex(
+    QSSGBufferManager *self,
+    quint32 value) {
+  self->frameResetIndex = value;
+}
+
+//  reads the data member QSSGRenderLayer * QSSGBufferManager::currentLayer
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer *ritual_get_17QSSGBufferManager12currentLayer(
+    QSSGBufferManager *self) {
+  return self->currentLayer;
+}
+
+//  writes the data member QSSGRenderLayer * QSSGBufferManager::currentLayer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGBufferManager12currentLayer(
+    QSSGBufferManager *self,
+    QSSGRenderLayer *value) {
+  self->currentLayer = value;
+}
+
+//  reads the data member MemoryStats QSSGBufferManager::stats
+extern "C" Q_DECL_EXPORT
+QSSGBufferManager::MemoryStats *ritual_get_17QSSGBufferManager5stats(
+    QSSGBufferManager *self) {
+  return &self->stats;
+}
+
+//  writes the data member MemoryStats QSSGBufferManager::stats
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGBufferManager5stats(
+    QSSGBufferManager *self,
+    const QSSGBufferManager::MemoryStats *value) {
+  self->stats = *value;
+}
+
+//  reads the data member QString QSSGBufferManager::lightmapSource
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QSSGBufferManager14lightmapSource(
+    QSSGBufferManager *self) {
+  return new QString(self->lightmapSource);
+}
+
+//  writes the data member QString QSSGBufferManager::lightmapSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGBufferManager14lightmapSource(
+    QSSGBufferManager *self,
+    const QString *value) {
+  self->lightmapSource = *value;
+}
+
+//  reads the data member bool QSSGBufferManager::lightmapFileValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSSGBufferManager17lightmapFileValid(
+    QSSGBufferManager *self) {
+  return self->lightmapFileValid;
+}
+
+//  writes the data member bool QSSGBufferManager::lightmapFileValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGBufferManager17lightmapFileValid(
+    QSSGBufferManager *self,
+    bool value) {
+  self->lightmapFileValid = value;
+}
+
+//  reads the data member bool QSSGBufferManager::lightmapSourceDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSSGBufferManager19lightmapSourceDirty(
+    QSSGBufferManager *self) {
+  return self->lightmapSourceDirty;
+}
+
+//  writes the data member bool QSSGBufferManager::lightmapSourceDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGBufferManager19lightmapSourceDirty(
+    QSSGBufferManager *self,
+    bool value) {
+  self->lightmapSourceDirty = value;
+}
+
+//  reads the data member bool QSSGBufferManager::currentlyLightmapBaking
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSSGBufferManager23currentlyLightmapBaking(
+    QSSGBufferManager *self) {
+  return self->currentlyLightmapBaking;
+}
+
+//  writes the data member bool QSSGBufferManager::currentlyLightmapBaking
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGBufferManager23currentlyLightmapBaking(
+    QSSGBufferManager *self,
+    bool value) {
+  self->currentlyLightmapBaking = value;
+}

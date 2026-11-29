@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QQmlJS
@@ -41,7 +43,8 @@ class StatementList(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 4 names in all: 'append',
   'firstSourceLocation', 'lastSourceLocation', 'finish'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QQmlJS::AST::StatementList that Python can
+  read are attributes, 1 in all: 'next'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,6 +53,9 @@ class StatementList(CuteMixin, metaclass=MetaCute):
     'QQmlJS::AST::Node', which has no cute class yet.
   - Qt's 'void QQmlJS::AST::StatementList::accept0(BaseVisitor *visitor)':
     names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  - Qt's 'reads the data member Node *
+    QQmlJS::AST::StatementList::statement': gives 'QQmlJS::AST::Node', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -89,12 +95,30 @@ class StatementList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::StatementList, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  next = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.GET
+  def _getNext(self) -> Optional[StatementList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::StatementList *
+    QQmlJS::AST::StatementList::next'.
+    """
+    #  reads the data member StatementList * QQmlJS::AST::StatementList::next
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST13StatementList4next',
+    )
+    return StatementList._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -145,6 +169,21 @@ class StatementList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.SET
+  def _setNext(self, value: StatementList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::StatementList *
+    QQmlJS::AST::StatementList::next'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (StatementList, NoneType)):
+      raise TypeException('next', value, StatementList, NoneType)
+    #  writes the data member StatementList *
+    #      QQmlJS::AST::StatementList::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST13StatementList4next', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -27,6 +27,8 @@
     ],
     "ritual_ZN20QXmlNamespaceSupport11pushContextEv": ["nothing", "address"],
     "ritual_ZN20QXmlNamespaceSupport10popContextEv": ["nothing", "address"],
-    "ritual_ZN20QXmlNamespaceSupport5resetEv": ["nothing", "address"]
+    "ritual_ZN20QXmlNamespaceSupport5resetEv": ["nothing", "address"],
+    "ritual_get_20QXmlNamespaceSupport1d": ["address", "address"],
+    "ritual_set_20QXmlNamespaceSupport1d": ["nothing", "address", "address"]
   }
 }

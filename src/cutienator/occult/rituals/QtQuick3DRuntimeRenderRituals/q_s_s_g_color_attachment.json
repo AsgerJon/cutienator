@@ -15,6 +15,11 @@
     "ritual_ZN19QSSGColorAttachmentC1ERK10QByteArray11CommandType": [
       "address", "address", "int"
     ],
-    "ritual_ZN19QSSGColorAttachmentD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSSGColorAttachmentD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSSGColorAttachmentC1ERKS_": ["address", "address"],
+    "ritual_get_19QSSGColorAttachment6m_name": ["address", "address"],
+    "ritual_set_19QSSGColorAttachment6m_name": [
+      "nothing", "address", "address"
+    ]
   }
 }

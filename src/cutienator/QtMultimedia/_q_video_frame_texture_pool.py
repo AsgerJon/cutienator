@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -43,8 +46,9 @@ class QVideoFrameTexturePool(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QVideoFrameTexturePool that has a ritual and that
   Python can call so far, 6 names in all: 'texturesDirty', 'currentFrame',
   'setCurrentFrame', 'updateTextures', 'onFrameEndInvoked', 'clearTextures'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QVideoFrameTexturePool that Python can read are attributes, 2 in all:
+  'm_currentFrame', 'm_texturesDirty'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -76,12 +80,45 @@ class QVideoFrameTexturePool(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVideoFrameTexturePool, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_currentFrame = Field()
+  m_texturesDirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentFrame.GET
+  def _getM_currentFrame(self) -> QVideoFrame:
+    """
+    Reads Qt's data member 'QVideoFrame
+    QVideoFrameTexturePool::m_currentFrame' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QVideoFrameTexturePool. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVideoFrame
+    #      QVideoFrameTexturePool::m_currentFrame
+    address = self.uglySide.call(
+        'ritual_get_22QVideoFrameTexturePool14m_currentFrame',
+    )
+    from . import QVideoFrame
+    return QVideoFrame._cuteInside(address, self)
+
+  @m_texturesDirty.GET
+  def _getM_texturesDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QVideoFrameTexturePool::m_texturesDirty'.
+    """
+    #  reads the data member bool QVideoFrameTexturePool::m_texturesDirty
+    return self.uglySide.call(
+        'ritual_get_22QVideoFrameTexturePool15m_texturesDirty',
+    )
 
   def texturesDirty(self) -> bool:
     """
@@ -120,6 +157,36 @@ class QVideoFrameTexturePool(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_currentFrame.SET
+  def _setM_currentFrame(self, value: QVideoFrame) -> None:
+    """
+    Writes Qt's data member 'QVideoFrame
+    QVideoFrameTexturePool::m_currentFrame'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QVideoFrame
+    if not isinstance(value, QVideoFrame):
+      raise TypeException('m_currentFrame', value, QVideoFrame)
+    #  writes the data member QVideoFrame
+    #      QVideoFrameTexturePool::m_currentFrame
+    self.uglySide.call(
+        'ritual_set_22QVideoFrameTexturePool14m_currentFrame',
+        self._valueOf(value),
+    )
+
+  @m_texturesDirty.SET
+  def _setM_texturesDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QVideoFrameTexturePool::m_texturesDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_texturesDirty', value, bool)
+    #  writes the data member bool QVideoFrameTexturePool::m_texturesDirty
+    self.uglySide.call(
+        'ritual_set_22QVideoFrameTexturePool15m_texturesDirty', value,
+    )
+
   @overload(QVideoFrame)
   def setCurrentFrame(self, frame: QVideoFrame) -> None:
     """
@@ -153,6 +220,21 @@ class QVideoFrameTexturePool(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVideoFrameTexturePool::QVideoFrameTexturePool()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvideoframetexturepool.html#QVideoFrameTexturePool
+    """
+    #  QVideoFrameTexturePool::QVideoFrameTexturePool()
+    self._noteCreation(QVideoFrameTexturePool, lambda: Rituals.call(
+        'ritual_ZN22QVideoFrameTexturePoolC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

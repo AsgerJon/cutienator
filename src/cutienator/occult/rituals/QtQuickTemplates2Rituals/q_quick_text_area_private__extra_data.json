@@ -5,6 +5,76 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN21QQuickTextAreaPrivate9ExtraDataD1Ev": ["nothing", "address"]
+    "ritual_ZN21QQuickTextAreaPrivate9ExtraDataD1Ev": ["nothing", "address"],
+    "ritual_ZN21QQuickTextAreaPrivate9ExtraDataC1Ev": ["address"],
+    "ritual_ZN21QQuickTextAreaPrivate9ExtraDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_21QQuickTextAreaPrivate9ExtraData11hasTopInset": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickTextAreaPrivate9ExtraData11hasTopInset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickTextAreaPrivate9ExtraData12hasLeftInset": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickTextAreaPrivate9ExtraData12hasLeftInset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickTextAreaPrivate9ExtraData13hasRightInset": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickTextAreaPrivate9ExtraData13hasRightInset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickTextAreaPrivate9ExtraData14hasBottomInset": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickTextAreaPrivate9ExtraData14hasBottomInset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickTextAreaPrivate9ExtraData18hasBackgroundWidth": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickTextAreaPrivate9ExtraData18hasBackgroundWidth": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickTextAreaPrivate9ExtraData19hasBackgroundHeight": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickTextAreaPrivate9ExtraData19hasBackgroundHeight": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickTextAreaPrivate9ExtraData8topInset": [
+      "double", "address"
+    ],
+    "ritual_set_21QQuickTextAreaPrivate9ExtraData8topInset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickTextAreaPrivate9ExtraData9leftInset": [
+      "double", "address"
+    ],
+    "ritual_set_21QQuickTextAreaPrivate9ExtraData9leftInset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickTextAreaPrivate9ExtraData10rightInset": [
+      "double", "address"
+    ],
+    "ritual_set_21QQuickTextAreaPrivate9ExtraData10rightInset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickTextAreaPrivate9ExtraData11bottomInset": [
+      "double", "address"
+    ],
+    "ritual_set_21QQuickTextAreaPrivate9ExtraData11bottomInset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickTextAreaPrivate9ExtraData13requestedFont": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickTextAreaPrivate9ExtraData13requestedFont": [
+      "nothing", "address", "address"
+    ]
   }
 }

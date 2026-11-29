@@ -14,6 +14,8 @@
     "ritual_ZN28QQmlProtobufInt64ListForeign21qt_qmlMarker_sequenceEv": [
       "nothing", "address"
     ],
-    "ritual_ZN28QQmlProtobufInt64ListForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN28QQmlProtobufInt64ListForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN28QQmlProtobufInt64ListForeignC1Ev": ["address"],
+    "ritual_ZN28QQmlProtobufInt64ListForeignC1ERKS_": ["address", "address"]
   }
 }

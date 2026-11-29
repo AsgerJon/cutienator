@@ -35,3 +35,19 @@ void ritual_ZN18QQmlListCompositor6InsertD1Ev(
 }
 
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+
+//  QQmlListCompositor::Insert::Insert(const QQmlListCompositor::Insert
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlListCompositor::Insert *ritual_ZN18QQmlListCompositor6InsertC1ERKS0_(
+    const QQmlListCompositor::Insert *other) {
+  return new QQmlListCompositor::Insert(*other);
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)

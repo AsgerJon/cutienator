@@ -287,3 +287,146 @@ void ritual_own_ZN22QQuick3DParticleWander14affectParticleERK20QQuick3DParticleD
       d,
       time);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVector3D QQuick3DParticleWander::m_globalAmount
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_22QQuick3DParticleWander14m_globalAmount(
+    QQuick3DParticleWander *self) {
+  return &self->m_globalAmount;
+}
+
+//  writes the data member QVector3D QQuick3DParticleWander::m_globalAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleWander14m_globalAmount(
+    QQuick3DParticleWander *self,
+    const QVector3D *value) {
+  self->m_globalAmount = *value;
+}
+
+//  reads the data member QVector3D QQuick3DParticleWander::m_globalPace
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_22QQuick3DParticleWander12m_globalPace(
+    QQuick3DParticleWander *self) {
+  return &self->m_globalPace;
+}
+
+//  writes the data member QVector3D QQuick3DParticleWander::m_globalPace
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleWander12m_globalPace(
+    QQuick3DParticleWander *self,
+    const QVector3D *value) {
+  self->m_globalPace = *value;
+}
+
+//  reads the data member QVector3D QQuick3DParticleWander::m_globalPaceStart
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_22QQuick3DParticleWander17m_globalPaceStart(
+    QQuick3DParticleWander *self) {
+  return &self->m_globalPaceStart;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleWander::m_globalPaceStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleWander17m_globalPaceStart(
+    QQuick3DParticleWander *self,
+    const QVector3D *value) {
+  self->m_globalPaceStart = *value;
+}
+
+//  reads the data member QVector3D QQuick3DParticleWander::m_uniqueAmount
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_22QQuick3DParticleWander14m_uniqueAmount(
+    QQuick3DParticleWander *self) {
+  return &self->m_uniqueAmount;
+}
+
+//  writes the data member QVector3D QQuick3DParticleWander::m_uniqueAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleWander14m_uniqueAmount(
+    QQuick3DParticleWander *self,
+    const QVector3D *value) {
+  self->m_uniqueAmount = *value;
+}
+
+//  reads the data member QVector3D QQuick3DParticleWander::m_uniquePace
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_22QQuick3DParticleWander12m_uniquePace(
+    QQuick3DParticleWander *self) {
+  return &self->m_uniquePace;
+}
+
+//  writes the data member QVector3D QQuick3DParticleWander::m_uniquePace
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleWander12m_uniquePace(
+    QQuick3DParticleWander *self,
+    const QVector3D *value) {
+  self->m_uniquePace = *value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleWander::m_uniqueAmountVariation
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QQuick3DParticleWander23m_uniqueAmountVariation(
+    QQuick3DParticleWander *self) {
+  return self->m_uniqueAmountVariation;
+}
+
+//  writes the data member float
+//      QQuick3DParticleWander::m_uniqueAmountVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleWander23m_uniqueAmountVariation(
+    QQuick3DParticleWander *self,
+    float value) {
+  self->m_uniqueAmountVariation = value;
+}
+
+//  reads the data member float QQuick3DParticleWander::m_uniquePaceVariation
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QQuick3DParticleWander21m_uniquePaceVariation(
+    QQuick3DParticleWander *self) {
+  return self->m_uniquePaceVariation;
+}
+
+//  writes the data member float
+//      QQuick3DParticleWander::m_uniquePaceVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleWander21m_uniquePaceVariation(
+    QQuick3DParticleWander *self,
+    float value) {
+  self->m_uniquePaceVariation = value;
+}
+
+//  reads the data member int QQuick3DParticleWander::m_fadeInDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DParticleWander16m_fadeInDuration(
+    QQuick3DParticleWander *self) {
+  return self->m_fadeInDuration;
+}
+
+//  writes the data member int QQuick3DParticleWander::m_fadeInDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleWander16m_fadeInDuration(
+    QQuick3DParticleWander *self,
+    int value) {
+  self->m_fadeInDuration = value;
+}
+
+//  reads the data member int QQuick3DParticleWander::m_fadeOutDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DParticleWander17m_fadeOutDuration(
+    QQuick3DParticleWander *self) {
+  return self->m_fadeOutDuration;
+}
+
+//  writes the data member int QQuick3DParticleWander::m_fadeOutDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleWander17m_fadeOutDuration(
+    QQuick3DParticleWander *self,
+    int value) {
+  self->m_fadeOutDuration = value;
+}

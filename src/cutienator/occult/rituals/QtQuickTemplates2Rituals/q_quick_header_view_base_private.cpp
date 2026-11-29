@@ -1242,3 +1242,44 @@ void ritual_drop_QQuickHeaderViewBasePrivate__QPointer_QQuickItem(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_tableview)
+#include <QtCore/qstring.h>
+
+//  reads the data member bool
+//      QQuickHeaderViewBasePrivate::m_modelExplicitlySet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickHeaderViewBasePrivate20m_modelExplicitlySet(
+    QQuickHeaderViewBasePrivate *self) {
+  return self->m_modelExplicitlySet;
+}
+
+//  writes the data member bool
+//      QQuickHeaderViewBasePrivate::m_modelExplicitlySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickHeaderViewBasePrivate20m_modelExplicitlySet(
+    QQuickHeaderViewBasePrivate *self,
+    bool value) {
+  self->m_modelExplicitlySet = value;
+}
+
+//  reads the data member QString QQuickHeaderViewBasePrivate::m_textRole
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QQuickHeaderViewBasePrivate10m_textRole(
+    QQuickHeaderViewBasePrivate *self) {
+  return new QString(self->m_textRole);
+}
+
+//  writes the data member QString QQuickHeaderViewBasePrivate::m_textRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickHeaderViewBasePrivate10m_textRole(
+    QQuickHeaderViewBasePrivate *self,
+    const QString *value) {
+  self->m_textRole = *value;
+}
+
+#endif  // QT_CONFIG(quick_tableview)

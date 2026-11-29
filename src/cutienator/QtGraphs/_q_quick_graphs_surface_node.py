@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -61,7 +63,9 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
   'doPicking', 'doRayPicking', 'componentComplete', 'axisXChanged',
   'axisYChanged', 'axisZChanged', 'selectedSeriesChanged',
   'flipHorizontalGridChanged', 'graphSurface'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QQuickGraphsSurfaceNode
+  that Python can read are attributes, 1 in all: 'm_flipHorizontalGrid'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -183,12 +187,30 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGraphsSurfaceNode, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_flipHorizontalGrid = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_flipHorizontalGrid.GET
+  def _getM_flipHorizontalGrid(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickGraphsSurfaceNode::m_flipHorizontalGrid'.
+    """
+    #  reads the data member bool
+    #      QQuickGraphsSurfaceNode::m_flipHorizontalGrid
+    return self.uglySide.call(
+        'ritual_get_23QQuickGraphsSurfaceNode20m_flipHorizontalGrid',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -309,6 +331,21 @@ class QQuickGraphsSurfaceNode(QQuickGraphsNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_flipHorizontalGrid.SET
+  def _setM_flipHorizontalGrid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickGraphsSurfaceNode::m_flipHorizontalGrid'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_flipHorizontalGrid', value, bool)
+    #  writes the data member bool
+    #      QQuickGraphsSurfaceNode::m_flipHorizontalGrid
+    self.uglySide.call(
+        'ritual_set_23QQuickGraphsSurfaceNode20m_flipHorizontalGrid', value,
+    )
 
   @overload(QValue3DAxis)
   @overload(NoneType)

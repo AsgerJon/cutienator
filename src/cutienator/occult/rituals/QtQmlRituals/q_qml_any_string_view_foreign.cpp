@@ -27,3 +27,21 @@ void ritual_ZN24QQmlAnyStringViewForeignD1Ev(
     QQmlAnyStringViewForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlAnyStringViewForeign::QQmlAnyStringViewForeign()
+extern "C" Q_DECL_EXPORT
+QQmlAnyStringViewForeign *ritual_ZN24QQmlAnyStringViewForeignC1Ev() {
+  return new QQmlAnyStringViewForeign();
+}
+
+//  QQmlAnyStringViewForeign::QQmlAnyStringViewForeign(const
+//      QQmlAnyStringViewForeign &other)
+extern "C" Q_DECL_EXPORT
+QQmlAnyStringViewForeign *ritual_ZN24QQmlAnyStringViewForeignC1ERKS_(
+    const QQmlAnyStringViewForeign *other) {
+  return new QQmlAnyStringViewForeign(*other);
+}

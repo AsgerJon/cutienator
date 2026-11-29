@@ -73,3 +73,55 @@ extern "C" Q_DECL_EXPORT
 bool ritual_take_QRunnable(QRunnable *self, const char *key, void *call) {
   return static_cast<CuteQRunnable *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QRunnable::m_autoDelete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QRunnable12m_autoDelete(QRunnable *self) {
+  return self->m_autoDelete;
+}
+
+//  writes the data member bool QRunnable::m_autoDelete
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRunnable12m_autoDelete(QRunnable *self, bool value) {
+  self->m_autoDelete = value;
+}
+
+//  QList<QRunnable *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRunnable *> *ritual_list_make_QRunnable_ptr() {
+  return new QList<QRunnable *>();
+}
+
+//  void QList<QRunnable *>::append(const QRunnable * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRunnable_ptr(
+    QList<QRunnable *> *self,
+    QRunnable *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QRunnable *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRunnable_ptr(const QList<QRunnable *> *self) {
+  return self->size();
+}
+
+//  const QRunnable * &QList<QRunnable *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QRunnable *ritual_list_at_QRunnable_ptr(
+    const QList<QRunnable *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QRunnable *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRunnable_ptr(QList<QRunnable *> *self) {
+  delete self;
+}

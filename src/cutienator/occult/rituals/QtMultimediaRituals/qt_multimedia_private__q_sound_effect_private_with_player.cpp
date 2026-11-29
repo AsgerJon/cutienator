@@ -274,3 +274,200 @@ void ritual_drop_QtMultimediaPrivate_QSoundEffectPrivateWithPlayer__std_optional
     std::optional<QtMultimediaPrivate::VoiceId> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QSoundEffect *
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::q_ptr
+extern "C" Q_DECL_EXPORT
+QSoundEffect *ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer5q_ptr(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QSoundEffect *
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer5q_ptr(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self,
+    QSoundEffect *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QAudioDevice
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_audioDevice
+extern "C" Q_DECL_EXPORT
+QAudioDevice *ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer13m_audioDevice(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self) {
+  return &self->m_audioDevice;
+}
+
+//  writes the data member QAudioDevice
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_audioDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer13m_audioDevice(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self,
+    const QAudioDevice *value) {
+  self->m_audioDevice = *value;
+}
+
+//  reads the data member QAudioDevice
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_resolvedAudioDe
+//      vice
+extern "C" Q_DECL_EXPORT
+QAudioDevice *ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer21m_resolvedAudioDevice(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self) {
+  return &self->m_resolvedAudioDevice;
+}
+
+//  writes the data member QAudioDevice
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_resolvedAudioDe
+//      vice
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer21m_resolvedAudioDevice(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self,
+    const QAudioDevice *value) {
+  self->m_resolvedAudioDevice = *value;
+}
+
+//  reads the data member QMetaObject::Connection QtMultimediaPrivate::QSound
+//      EffectPrivateWithPlayer::m_voiceFinishedConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer25m_voiceFinishedConnection(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self) {
+  return &self->m_voiceFinishedConnection;
+}
+
+//  writes the data member QMetaObject::Connection QtMultimediaPrivate::QSoun
+//      dEffectPrivateWithPlayer::m_voiceFinishedConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer25m_voiceFinishedConnection(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self,
+    const QMetaObject::Connection *value) {
+  self->m_voiceFinishedConnection = *value;
+}
+
+//  reads the data member int
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_loopsRemaining
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer16m_loopsRemaining(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self) {
+  return self->m_loopsRemaining;
+}
+
+//  writes the data member int
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_loopsRemaining
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer16m_loopsRemaining(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self,
+    int value) {
+  self->m_loopsRemaining = value;
+}
+
+//  reads the data member float
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_volume
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_volume(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self) {
+  return self->m_volume;
+}
+
+//  writes the data member float
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_volume
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_volume(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self,
+    float value) {
+  self->m_volume = value;
+}
+
+//  reads the data member bool
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_muted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer7m_muted(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self) {
+  return self->m_muted;
+}
+
+//  writes the data member bool
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_muted
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer7m_muted(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self,
+    bool value) {
+  self->m_muted = value;
+}
+
+//  reads the data member int
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_loopCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer11m_loopCount(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self) {
+  return self->m_loopCount;
+}
+
+//  writes the data member int
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_loopCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer11m_loopCount(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self,
+    int value) {
+  self->m_loopCount = value;
+}
+
+//  reads the data member bool
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_playPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer13m_playPending(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self) {
+  return self->m_playPending;
+}
+
+//  writes the data member bool
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_playPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer13m_playPending(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self,
+    bool value) {
+  self->m_playPending = value;
+}
+
+//  reads the data member QSoundEffect::Status
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_status
+extern "C" Q_DECL_EXPORT
+QSoundEffect::Status ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_status(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self) {
+  return self->m_status;
+}
+
+//  writes the data member QSoundEffect::Status
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer8m_status(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self,
+    QSoundEffect::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member QAudioDevice
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_defaultAudioDev
+//      ice
+extern "C" Q_DECL_EXPORT
+QAudioDevice *ritual_get_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer20m_defaultAudioDevice(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self) {
+  return &self->m_defaultAudioDevice;
+}
+
+//  writes the data member QAudioDevice
+//      QtMultimediaPrivate::QSoundEffectPrivateWithPlayer::m_defaultAudioDev
+//      ice
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate29QSoundEffectPrivateWithPlayer20m_defaultAudioDevice(
+    QtMultimediaPrivate::QSoundEffectPrivateWithPlayer *self,
+    const QAudioDevice *value) {
+  self->m_defaultAudioDevice = *value;
+}

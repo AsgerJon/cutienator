@@ -14,10 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 
 class RegExp(CuteMixin, metaclass=MetaCute):
@@ -34,7 +36,7 @@ class RegExp(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::CompiledData::RegExp that has a ritual and that
   Python can call so far, 2 names in all: 'flags', 'stringIndex'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,6 +141,18 @@ class RegExp(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> RegExp:
+    """
+    Gives a new QV4::CompiledData::RegExp made by Qt's copy constructor: a
+    C++ QV4::CompiledData::RegExp of its own, which Python owns, holding what
+    this one holds.
+    """
+    return RegExp(self)
+
+  def __deepcopy__(self, memo: dict) -> RegExp:
+    """As '__copy__': C++ copies a QV4::CompiledData::RegExp whole."""
+    return RegExp(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,6 +194,28 @@ class RegExp(CuteMixin, metaclass=MetaCute):
         'ritual_ZN3QV412CompiledData6RegExpC1Ejj', flags, stringIndex,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: RegExp) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CompiledData::RegExp::RegExp(const
+    QV4::CompiledData::RegExp &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-regexp.html#RegExp
+
+    Parameters
+    ----------
+
+    other : RegExp
+      Passed on as a value: Qt reads the C++ QV4::CompiledData::RegExp, which
+      stays Python's own.
+    """
+    #  QV4::CompiledData::RegExp::RegExp(const QV4::CompiledData::RegExp
+    #      &other)
+    self._noteCreation(RegExp, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData6RegExpC1ERKS1_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,3 +235,16 @@ class RegExp(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QV4::CompiledData::RegExp>': the list of
+#  QV4::CompiledData::RegExp, which 'QList[RegExp]' gives. It is made here,
+#  so that there is one as soon as there can be a QV4::CompiledData::RegExp.
+QList.createKind(
+    RegExp, 'value',
+    make='ritual_list_make_QV4__CompiledData__RegExp',
+    add='ritual_list_add_QV4__CompiledData__RegExp',
+    size='ritual_list_size_QV4__CompiledData__RegExp',
+    at='ritual_list_at_QV4__CompiledData__RegExp',
+    drop='ritual_list_drop_QV4__CompiledData__RegExp',
+)

@@ -8,6 +8,70 @@
     "ritual_ZN10Qt3DRender17QPickEventPrivateC1Ev": ["address"],
     "ritual_ZN10Qt3DRender17QPickEventPrivate3getEPNS_10QPickEventE": [
       "address", "address"
+    ],
+    "ritual_get_10Qt3DRender17QPickEventPrivate10m_accepted": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender17QPickEventPrivate10m_accepted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender17QPickEventPrivate10m_position": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender17QPickEventPrivate10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender17QPickEventPrivate19m_worldIntersection": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender17QPickEventPrivate19m_worldIntersection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender17QPickEventPrivate19m_localIntersection": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender17QPickEventPrivate19m_localIntersection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender17QPickEventPrivate10m_distance": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender17QPickEventPrivate10m_distance": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender17QPickEventPrivate8m_button": ["int", "address"],
+    "ritual_set_10Qt3DRender17QPickEventPrivate8m_button": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender17QPickEventPrivate9m_buttons": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender17QPickEventPrivate9m_buttons": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender17QPickEventPrivate11m_modifiers": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender17QPickEventPrivate11m_modifiers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender17QPickEventPrivate8m_entity": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender17QPickEventPrivate8m_entity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender17QPickEventPrivate11m_entityPtr": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender17QPickEventPrivate11m_entityPtr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender17QPickEventPrivate10m_viewport": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender17QPickEventPrivate10m_viewport": [
+      "nothing", "address", "address"
     ]
   }
 }

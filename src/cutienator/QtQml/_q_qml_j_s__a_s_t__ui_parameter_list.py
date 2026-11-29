@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,10 @@ class UiParameterList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::UiParameterList that has a ritual and
   that Python can call so far, 4 names in all: 'firstSourceLocation',
   'lastSourceLocation', 'lastOwnSourceLocation', 'finish'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlJS::AST::UiParameterList that Python can read are attributes, 7 in all:
+  'type', 'name', 'next', 'commaToken', 'propertyTypeToken',
+  'identifierToken', 'colonToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +92,121 @@ class UiParameterList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiParameterList, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  type = Field()
+  name = Field()
+  next = Field()
+  commaToken = Field()
+  propertyTypeToken = Field()
+  identifierToken = Field()
+  colonToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.GET
+  def _getType(self) -> Optional[QQmlJS.AST.Type]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::Type *
+    QQmlJS::AST::UiParameterList::type'.
+    """
+    #  reads the data member Type * QQmlJS::AST::UiParameterList::type
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15UiParameterList4type',
+    )
+    return QQmlJS.AST.Type._cuteAt(address)
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QStringView QQmlJS::AST::UiParameterList::name'.
+    """
+    #  reads the data member QStringView QQmlJS::AST::UiParameterList::name
+    return self.uglySide.call('ritual_get_6QQmlJS3AST15UiParameterList4name')
+
+  @next.GET
+  def _getNext(self) -> Optional[UiParameterList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiParameterList *
+    QQmlJS::AST::UiParameterList::next'.
+    """
+    #  reads the data member UiParameterList *
+    #      QQmlJS::AST::UiParameterList::next
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15UiParameterList4next',
+    )
+    return UiParameterList._cuteAt(address)
+
+  @commaToken.GET
+  def _getCommaToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiParameterList::commaToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiParameterList. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiParameterList::commaToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15UiParameterList10commaToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @propertyTypeToken.GET
+  def _getPropertyTypeToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiParameterList::propertyTypeToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiParameterList. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiParameterList::propertyTypeToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15UiParameterList17propertyTypeToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @identifierToken.GET
+  def _getIdentifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiParameterList::identifierToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiParameterList. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiParameterList::identifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15UiParameterList15identifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @colonToken.GET
+  def _getColonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiParameterList::colonToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiParameterList. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiParameterList::colonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15UiParameterList10colonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -168,6 +282,112 @@ class UiParameterList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: QQmlJS.AST.Type) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::Type *
+    QQmlJS::AST::UiParameterList::type'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.Type, NoneType)):
+      raise TypeException('type', value, QQmlJS.AST.Type, NoneType)
+    #  writes the data member Type * QQmlJS::AST::UiParameterList::type
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15UiParameterList4type',
+        self._addressOf(value),
+    )
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView QQmlJS::AST::UiParameterList::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QStringView QQmlJS::AST::UiParameterList::name
+    self.uglySide.call('ritual_set_6QQmlJS3AST15UiParameterList4name', value)
+
+  @next.SET
+  def _setNext(self, value: UiParameterList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiParameterList *
+    QQmlJS::AST::UiParameterList::next'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (UiParameterList, NoneType)):
+      raise TypeException('next', value, UiParameterList, NoneType)
+    #  writes the data member UiParameterList *
+    #      QQmlJS::AST::UiParameterList::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15UiParameterList4next',
+        self._addressOf(value),
+    )
+
+  @commaToken.SET
+  def _setCommaToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiParameterList::commaToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('commaToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiParameterList::commaToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15UiParameterList10commaToken',
+        self._valueOf(value),
+    )
+
+  @propertyTypeToken.SET
+  def _setPropertyTypeToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiParameterList::propertyTypeToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('propertyTypeToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiParameterList::propertyTypeToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15UiParameterList17propertyTypeToken',
+        self._valueOf(value),
+    )
+
+  @identifierToken.SET
+  def _setIdentifierToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiParameterList::identifierToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('identifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiParameterList::identifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15UiParameterList15identifierToken',
+        self._valueOf(value),
+    )
+
+  @colonToken.SET
+  def _setColonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiParameterList::colonToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('colonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiParameterList::colonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15UiParameterList10colonToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

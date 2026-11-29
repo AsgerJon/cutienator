@@ -117,3 +117,20 @@ bool ritual_take_QQuickDropEventEx(
 
 #endif  // QT_CONFIG(quick_draganddrop)
 #endif  // QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_draganddrop)
+#if QT_CONFIG(quick_draganddrop)
+
+//  QQuickDropEventEx::QQuickDropEventEx(const QQuickDropEventEx &other)
+extern "C" Q_DECL_EXPORT
+QQuickDropEventEx *ritual_ZN17QQuickDropEventExC1ERKS_(
+    const QQuickDropEventEx *other) {
+  return new CuteQQuickDropEventEx(*other);
+}
+
+#endif  // QT_CONFIG(quick_draganddrop)
+#endif  // QT_CONFIG(quick_draganddrop)

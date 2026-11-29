@@ -12,6 +12,16 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN20QSSGApplyBufferValueC1ERKS_": ["address", "address"],
-    "ritual_ZN20QSSGApplyBufferValueD1Ev": ["nothing", "address"]
+    "ritual_ZN20QSSGApplyBufferValueD1Ev": ["nothing", "address"],
+    "ritual_get_20QSSGApplyBufferValue12m_bufferName": ["address", "address"],
+    "ritual_set_20QSSGApplyBufferValue12m_bufferName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGApplyBufferValue13m_samplerName": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGApplyBufferValue13m_samplerName": [
+      "nothing", "address", "address"
+    ]
   }
 }

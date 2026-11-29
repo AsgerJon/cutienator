@@ -41,3 +41,54 @@ void ritual_ZN3QV412CompiledData6RegExpD1Ev(
     QV4::CompiledData::RegExp *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QV4::CompiledData::RegExp::RegExp(const QV4::CompiledData::RegExp &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::RegExp *ritual_ZN3QV412CompiledData6RegExpC1ERKS1_(
+    const QV4::CompiledData::RegExp *other) {
+  return new QV4::CompiledData::RegExp(*other);
+}
+
+//  QList<QV4::CompiledData::RegExp>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QV4::CompiledData::RegExp> *ritual_list_make_QV4__CompiledData__RegExp() {
+  return new QList<QV4::CompiledData::RegExp>();
+}
+
+//  void QList<QV4::CompiledData::RegExp>::append(const
+//      QV4::CompiledData::RegExp &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QV4__CompiledData__RegExp(
+    QList<QV4::CompiledData::RegExp> *self,
+    const QV4::CompiledData::RegExp *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QV4::CompiledData::RegExp>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QV4__CompiledData__RegExp(
+    const QList<QV4::CompiledData::RegExp> *self) {
+  return self->size();
+}
+
+//  const QV4::CompiledData::RegExp
+//      &QList<QV4::CompiledData::RegExp>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::RegExp *ritual_list_at_QV4__CompiledData__RegExp(
+    const QList<QV4::CompiledData::RegExp> *self,
+    long long index) {
+  return new QV4::CompiledData::RegExp(self->at(index));
+}
+
+//  QList<QV4::CompiledData::RegExp>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QV4__CompiledData__RegExp(
+    QList<QV4::CompiledData::RegExp> *self) {
+  delete self;
+}

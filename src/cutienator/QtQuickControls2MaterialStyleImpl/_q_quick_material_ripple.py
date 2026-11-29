@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..QtQuick import QQuickItem
@@ -53,7 +55,10 @@ class QQuickMaterialRipple(CuteMixin, metaclass=MetaCute):
   'setPressed', 'trigger', 'setTrigger', 'anchorPoint', 'anchor',
   'setAnchor', 'diameter', 'itemChange', 'updatePaintNode', 'timerEvent',
   'prepareWave', 'enterWave', 'exitWave'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQuickMaterialRipple that Python can read are attributes, 8
+  in all: 'm_active', 'm_pressed', 'm_waves', 'm_enterDelay', 'm_trigger',
+  'm_clipRadius', 'm_color', 'm_anchor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,12 +124,104 @@ class QQuickMaterialRipple(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickMaterialRipple, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_active = Field()
+  m_pressed = Field()
+  m_waves = Field()
+  m_enterDelay = Field()
+  m_trigger = Field()
+  m_clipRadius = Field()
+  m_color = Field()
+  m_anchor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_active.GET
+  def _getM_active(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMaterialRipple::m_active'.
+    """
+    #  reads the data member bool QQuickMaterialRipple::m_active
+    return self.uglySide.call('ritual_get_20QQuickMaterialRipple8m_active')
+
+  @m_pressed.GET
+  def _getM_pressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMaterialRipple::m_pressed'.
+    """
+    #  reads the data member bool QQuickMaterialRipple::m_pressed
+    return self.uglySide.call('ritual_get_20QQuickMaterialRipple9m_pressed')
+
+  @m_waves.GET
+  def _getM_waves(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickMaterialRipple::m_waves'.
+    """
+    #  reads the data member int QQuickMaterialRipple::m_waves
+    return self.uglySide.call('ritual_get_20QQuickMaterialRipple7m_waves')
+
+  @m_enterDelay.GET
+  def _getM_enterDelay(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickMaterialRipple::m_enterDelay'.
+    """
+    #  reads the data member int QQuickMaterialRipple::m_enterDelay
+    return self.uglySide.call(
+        'ritual_get_20QQuickMaterialRipple12m_enterDelay',
+    )
+
+  @m_trigger.GET
+  def _getM_trigger(self) -> Trigger:
+    """
+    Reads Qt's data member 'QQuickMaterialRipple::Trigger
+    QQuickMaterialRipple::m_trigger'.
+    """
+    #  reads the data member Trigger QQuickMaterialRipple::m_trigger
+    return QQuickMaterialRipple.Trigger(self.uglySide.call(
+        'ritual_get_20QQuickMaterialRipple9m_trigger',
+    ))
+
+  @m_clipRadius.GET
+  def _getM_clipRadius(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickMaterialRipple::m_clipRadius'.
+    """
+    #  reads the data member qreal QQuickMaterialRipple::m_clipRadius
+    return self.uglySide.call(
+        'ritual_get_20QQuickMaterialRipple12m_clipRadius',
+    )
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickMaterialRipple::m_color' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickMaterialRipple. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QQuickMaterialRipple::m_color
+    address = self.uglySide.call('ritual_get_20QQuickMaterialRipple7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_anchor.GET
+  def _getM_anchor(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickMaterialRipple::m_anchor'.
+    """
+    #  reads the data member QQuickItem * QQuickMaterialRipple::m_anchor
+    address = self.uglySide.call(
+        'ritual_get_20QQuickMaterialRipple8m_anchor',
+    )
+    return QQuickItem._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -262,6 +359,106 @@ class QQuickMaterialRipple(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_active.SET
+  def _setM_active(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMaterialRipple::m_active'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_active', value, bool)
+    #  writes the data member bool QQuickMaterialRipple::m_active
+    self.uglySide.call('ritual_set_20QQuickMaterialRipple8m_active', value)
+
+  @m_pressed.SET
+  def _setM_pressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMaterialRipple::m_pressed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pressed', value, bool)
+    #  writes the data member bool QQuickMaterialRipple::m_pressed
+    self.uglySide.call('ritual_set_20QQuickMaterialRipple9m_pressed', value)
+
+  @m_waves.SET
+  def _setM_waves(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickMaterialRipple::m_waves'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_waves', value, int)
+    #  writes the data member int QQuickMaterialRipple::m_waves
+    self.uglySide.call('ritual_set_20QQuickMaterialRipple7m_waves', value)
+
+  @m_enterDelay.SET
+  def _setM_enterDelay(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickMaterialRipple::m_enterDelay'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_enterDelay', value, int)
+    #  writes the data member int QQuickMaterialRipple::m_enterDelay
+    self.uglySide.call(
+        'ritual_set_20QQuickMaterialRipple12m_enterDelay', value,
+    )
+
+  @m_trigger.SET
+  def _setM_trigger(self, value: Trigger) -> None:
+    """
+    Writes Qt's data member 'QQuickMaterialRipple::Trigger
+    QQuickMaterialRipple::m_trigger'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickMaterialRipple.Trigger):
+      raise TypeException('m_trigger', value, QQuickMaterialRipple.Trigger)
+    #  writes the data member Trigger QQuickMaterialRipple::m_trigger
+    self.uglySide.call(
+        'ritual_set_20QQuickMaterialRipple9m_trigger', value.value,
+    )
+
+  @m_clipRadius.SET
+  def _setM_clipRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickMaterialRipple::m_clipRadius'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_clipRadius', value, int, float)
+    #  writes the data member qreal QQuickMaterialRipple::m_clipRadius
+    self.uglySide.call(
+        'ritual_set_20QQuickMaterialRipple12m_clipRadius', value,
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickMaterialRipple::m_color'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuickMaterialRipple::m_color
+    self.uglySide.call(
+        'ritual_set_20QQuickMaterialRipple7m_color', self._valueOf(value),
+    )
+
+  @m_anchor.SET
+  def _setM_anchor(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickMaterialRipple::m_anchor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_anchor', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickMaterialRipple::m_anchor
+    self.uglySide.call(
+        'ritual_set_20QQuickMaterialRipple8m_anchor', self._addressOf(value),
+    )
 
   @overload(QColor)
   def setColor(self, color: QColor) -> None:

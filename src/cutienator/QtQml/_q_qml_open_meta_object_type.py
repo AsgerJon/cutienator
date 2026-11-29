@@ -58,6 +58,9 @@ class QQmlOpenMetaObjectType(CuteMixin, metaclass=MetaCute):
     Python never removes a C++ QQmlOpenMetaObjectType.
   - Qt's 'QQmlPropertyCache::Ptr QQmlOpenMetaObjectType::cache() const':
     gives a type Python has no way to take yet.
+  - Qt's 'reads the data member QQmlOpenMetaObjectTypePrivate *
+    QQmlOpenMetaObjectType::d': gives 'QQmlOpenMetaObjectTypePrivate', which
+    has no cute class yet.
 
   What to expect
   --------------

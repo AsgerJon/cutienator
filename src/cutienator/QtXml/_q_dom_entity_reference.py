@@ -140,6 +140,18 @@ class QDomEntityReference(QDomNode):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomEntityReference:
+    """
+    Gives a new QDomEntityReference made by Qt's copy constructor: a C++
+    QDomEntityReference of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDomEntityReference(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomEntityReference:
+    """As '__copy__': C++ copies a QDomEntityReference whole."""
+    return QDomEntityReference(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

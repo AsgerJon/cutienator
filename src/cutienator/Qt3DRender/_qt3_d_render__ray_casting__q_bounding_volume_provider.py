@@ -15,7 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..QtCore import QList
+from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -30,9 +32,10 @@ class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::RayCasting::QBoundingVolumeProvider yet.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  Every function of Qt's Qt3DRender::RayCasting::QBoundingVolumeProvider that
+  has a ritual and that Python can call so far, 1 name in all:
+  'boundingVolumes'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -40,9 +43,13 @@ class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::RayCasting::QBoundingVolumeProvider::
     ~QBoundingVolumeProvider()': the destructor: Python never removes a C++
     Qt3DRender::RayCasting::QBoundingVolumeProvider.
-  - Qt's 'QList<QBoundingVolume *>
-    Qt3DRender::RayCasting::QBoundingVolumeProvider::boundingVolumes()
-    const': gives a type Python has no way to take yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
 
   What to expect
   --------------
@@ -57,7 +64,7 @@ class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++
     Qt3DRender::RayCasting::QBoundingVolumeProvider.
   - Each name of Qt's Qt3DRender::RayCasting::QBoundingVolumeProvider that
-    has no cute function yet, 'boundingVolumes', holds a function that raises
+    has no cute function yet, '__init__', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -98,6 +105,30 @@ class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def boundingVolumes(self) -> QList[Qt3DRender.RayCasting.QBoundingVolume]:
+    """
+    Calls Qt's 'QList<QBoundingVolume *>
+    Qt3DRender::RayCasting::QBoundingVolumeProvider::boundingVolumes()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-raycasting-qboundingvolumeprovider.html
+
+    Returns
+    -------
+
+    QList[Qt3DRender.RayCasting.QBoundingVolume]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QBoundingVolume *>
+    #      Qt3DRender::RayCasting::QBoundingVolumeProvider::boundingVolumes()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender10RayCasting23QBoundingVolumeProvider15bound'
+        'ingVolumesEv',
+    )
+    return QList[Qt3DRender.RayCasting.QBoundingVolume]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,6 +144,21 @@ class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'Qt3DRender::RayCasting::QBoundingVolumeProvider::
+    QBoundingVolumeProvider()': the class is abstract, so C++ cannot make
+    one, and the C++ class of ours does not fill in every function it leaves
+    open.
+    """
+    raise NotImplementedError(
+        "'Qt3DRender.RayCasting.QBoundingVolumeProvider.__init__' has no "
+        "cute function yet. Qt's "
+        "'Qt3DRender::RayCasting::QBoundingVolumeProvider::QBoundingVolumePr"
+        "ovider()': the class is abstract, so C++ cannot make one, and the "
+        "C++ class of ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -133,16 +179,3 @@ class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def boundingVolumes(*__, **_) -> Never:
-    """
-    Qt's 'QList<QBoundingVolume *>
-    Qt3DRender::RayCasting::QBoundingVolumeProvider::boundingVolumes()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.RayCasting.QBoundingVolumeProvider.boundingVolumes' "
-        "has no cute function yet. Qt's 'QList<QBoundingVolume *> "
-        "Qt3DRender::RayCasting::QBoundingVolumeProvider::boundingVolumes() "
-        "const': gives a type Python has no way to take yet.")

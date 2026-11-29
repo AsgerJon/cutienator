@@ -15,9 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
@@ -38,17 +43,27 @@ class InputHandler(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DInput::Input::InputHandler that has a ritual and
-  that Python can call so far, 24 names in all: 'setScene',
+  that Python can call so far, 25 names in all: 'setScene',
   'keyboardDeviceManager', 'keyboardInputManager', 'mouseDeviceManager',
   'mouseInputManager', 'axisManager', 'axisAccumulatorManager',
   'actionManager', 'axisSettingManager', 'actionInputManager',
   'analogAxisInputManager', 'buttonAxisInputManager', 'inputChordManager',
   'inputSequenceManager', 'logicalDeviceManager',
   'genericDeviceBackendNodeManager', 'physicalDeviceProxyManager',
-  'inputSettings', 'resetMouseAxisState', 'addInputDeviceIntegration',
-  'setInputSettings', 'updateEventSource', 'setEventFilterService',
-  'lookupActionInput'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'inputSettings', 'resetMouseAxisState', 'inputDeviceIntegrations',
+  'addInputDeviceIntegration', 'setInputSettings', 'updateEventSource',
+  'setEventFilterService', 'lookupActionInput'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::Input::InputHandler that Python can read are attributes, 21 in
+  all: 'm_scene', 'm_keyboardDeviceManager', 'm_keyboardInputManager',
+  'm_mouseDeviceManager', 'm_mouseInputManager', 'm_axisManager',
+  'm_axisAccumulatorManager', 'm_actionManager', 'm_axisSettingManager',
+  'm_actionInputManager', 'm_analogAxisInputManager',
+  'm_buttonAxisInputManager', 'm_inputChordManager',
+  'm_inputSequenceManager', 'm_logicalDeviceManager',
+  'm_genericPhysicalDeviceBackendNodeManager',
+  'm_physicalDeviceProxyManager', 'm_inputDeviceIntegrations', 'm_settings',
+  'm_service', 'm_lastEventSource'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,14 +84,11 @@ class InputHandler(CuteMixin, metaclass=MetaCute):
   - Qt's 'void Qt3DInput::Input::InputHandler::removeGenericDevice(
     HGenericDeviceBackendNode device)': takes a type Python has no way to
     hand over yet.
-  - Qt's 'QList<Qt3DInput::QInputDeviceIntegration *>
-    Qt3DInput::Input::InputHandler::inputDeviceIntegrations() const': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
 
-  5 of the 36 functions Qt declares: 4 Qt's library has no name for it, and
+  5 of the 37 functions Qt declares: 4 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'vtable for Qt3DInput.
 
@@ -92,11 +104,11 @@ class InputHandler(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ Qt3DInput::Input::InputHandler.
   - Each name of Qt's Qt3DInput::Input::InputHandler that has no cute
-    function yet, '__init__', 'appendGenericDevice', 'appendKeyboardDevice',
-    'appendMouseDevice', 'createPhysicalDevice', 'inputDeviceIntegrations',
-    'registerEventFilters', 'removeGenericDevice', 'removeKeyboardDevice',
-    'removeMouseDevice', 'unregisterEventFilters', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, 'appendGenericDevice', 'appendKeyboardDevice',
+    'appendMouseDevice', 'createPhysicalDevice', 'registerEventFilters',
+    'removeGenericDevice', 'removeKeyboardDevice', 'removeMouseDevice',
+    'unregisterEventFilters', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,12 +128,353 @@ class InputHandler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::InputHandler, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_scene = Field()
+  m_keyboardDeviceManager = Field()
+  m_keyboardInputManager = Field()
+  m_mouseDeviceManager = Field()
+  m_mouseInputManager = Field()
+  m_axisManager = Field()
+  m_axisAccumulatorManager = Field()
+  m_actionManager = Field()
+  m_axisSettingManager = Field()
+  m_actionInputManager = Field()
+  m_analogAxisInputManager = Field()
+  m_buttonAxisInputManager = Field()
+  m_inputChordManager = Field()
+  m_inputSequenceManager = Field()
+  m_logicalDeviceManager = Field()
+  m_genericPhysicalDeviceBackendNodeManager = Field()
+  m_physicalDeviceProxyManager = Field()
+  m_inputDeviceIntegrations = Field()
+  m_settings = Field()
+  m_service = Field()
+  m_lastEventSource = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scene.GET
+  def _getM_scene(self) -> Optional[Qt3DCore.QScene]:
+    """
+    Reads Qt's data member 'Qt3DCore::QScene *
+    Qt3DInput::Input::InputHandler::m_scene'.
+    """
+    #  reads the data member Qt3DCore::QScene *
+    #      Qt3DInput::Input::InputHandler::m_scene
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler7m_scene',
+    )
+    return Qt3DCore.QScene._cuteAt(address)
+
+  @m_keyboardDeviceManager.GET
+  def _getM_keyboardDeviceManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.KeyboardDeviceManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::KeyboardDeviceManager *
+    Qt3DInput::Input::InputHandler::m_keyboardDeviceManager'.
+    """
+    #  reads the data member KeyboardDeviceManager *
+    #      Qt3DInput::Input::InputHandler::m_keyboardDeviceManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler23m_keyboardDeviceManager',
+    )
+    return Qt3DInput.Input.KeyboardDeviceManager._cuteAt(address)
+
+  @m_keyboardInputManager.GET
+  def _getM_keyboardInputManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.KeyboardInputManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::KeyboardInputManager *
+    Qt3DInput::Input::InputHandler::m_keyboardInputManager'.
+    """
+    #  reads the data member KeyboardInputManager *
+    #      Qt3DInput::Input::InputHandler::m_keyboardInputManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler22m_keyboardInputManager',
+    )
+    return Qt3DInput.Input.KeyboardInputManager._cuteAt(address)
+
+  @m_mouseDeviceManager.GET
+  def _getM_mouseDeviceManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.MouseDeviceManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::MouseDeviceManager *
+    Qt3DInput::Input::InputHandler::m_mouseDeviceManager'.
+    """
+    #  reads the data member MouseDeviceManager *
+    #      Qt3DInput::Input::InputHandler::m_mouseDeviceManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler20m_mouseDeviceManager',
+    )
+    return Qt3DInput.Input.MouseDeviceManager._cuteAt(address)
+
+  @m_mouseInputManager.GET
+  def _getM_mouseInputManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.MouseInputManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::MouseInputManager *
+    Qt3DInput::Input::InputHandler::m_mouseInputManager'.
+    """
+    #  reads the data member MouseInputManager *
+    #      Qt3DInput::Input::InputHandler::m_mouseInputManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler19m_mouseInputManager',
+    )
+    return Qt3DInput.Input.MouseInputManager._cuteAt(address)
+
+  @m_axisManager.GET
+  def _getM_axisManager(self) -> Optional[Qt3DInput.Input.AxisManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::AxisManager *
+    Qt3DInput::Input::InputHandler::m_axisManager'.
+    """
+    #  reads the data member AxisManager *
+    #      Qt3DInput::Input::InputHandler::m_axisManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler13m_axisManager',
+    )
+    return Qt3DInput.Input.AxisManager._cuteAt(address)
+
+  @m_axisAccumulatorManager.GET
+  def _getM_axisAccumulatorManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.AxisAccumulatorManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::AxisAccumulatorManager *
+    Qt3DInput::Input::InputHandler::m_axisAccumulatorManager'.
+    """
+    #  reads the data member AxisAccumulatorManager *
+    #      Qt3DInput::Input::InputHandler::m_axisAccumulatorManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler24m_axisAccumulatorManage'
+        'r',
+    )
+    return Qt3DInput.Input.AxisAccumulatorManager._cuteAt(address)
+
+  @m_actionManager.GET
+  def _getM_actionManager(self) -> Optional[Qt3DInput.Input.ActionManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::ActionManager *
+    Qt3DInput::Input::InputHandler::m_actionManager'.
+    """
+    #  reads the data member ActionManager *
+    #      Qt3DInput::Input::InputHandler::m_actionManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler15m_actionManager',
+    )
+    return Qt3DInput.Input.ActionManager._cuteAt(address)
+
+  @m_axisSettingManager.GET
+  def _getM_axisSettingManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.AxisSettingManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::AxisSettingManager *
+    Qt3DInput::Input::InputHandler::m_axisSettingManager'.
+    """
+    #  reads the data member AxisSettingManager *
+    #      Qt3DInput::Input::InputHandler::m_axisSettingManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler20m_axisSettingManager',
+    )
+    return Qt3DInput.Input.AxisSettingManager._cuteAt(address)
+
+  @m_actionInputManager.GET
+  def _getM_actionInputManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.ActionInputManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::ActionInputManager *
+    Qt3DInput::Input::InputHandler::m_actionInputManager'.
+    """
+    #  reads the data member ActionInputManager *
+    #      Qt3DInput::Input::InputHandler::m_actionInputManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler20m_actionInputManager',
+    )
+    return Qt3DInput.Input.ActionInputManager._cuteAt(address)
+
+  @m_analogAxisInputManager.GET
+  def _getM_analogAxisInputManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.AnalogAxisInputManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::AnalogAxisInputManager *
+    Qt3DInput::Input::InputHandler::m_analogAxisInputManager'.
+    """
+    #  reads the data member AnalogAxisInputManager *
+    #      Qt3DInput::Input::InputHandler::m_analogAxisInputManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler24m_analogAxisInputManage'
+        'r',
+    )
+    return Qt3DInput.Input.AnalogAxisInputManager._cuteAt(address)
+
+  @m_buttonAxisInputManager.GET
+  def _getM_buttonAxisInputManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.ButtonAxisInputManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::ButtonAxisInputManager *
+    Qt3DInput::Input::InputHandler::m_buttonAxisInputManager'.
+    """
+    #  reads the data member ButtonAxisInputManager *
+    #      Qt3DInput::Input::InputHandler::m_buttonAxisInputManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler24m_buttonAxisInputManage'
+        'r',
+    )
+    return Qt3DInput.Input.ButtonAxisInputManager._cuteAt(address)
+
+  @m_inputChordManager.GET
+  def _getM_inputChordManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.InputChordManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::InputChordManager *
+    Qt3DInput::Input::InputHandler::m_inputChordManager'.
+    """
+    #  reads the data member InputChordManager *
+    #      Qt3DInput::Input::InputHandler::m_inputChordManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler19m_inputChordManager',
+    )
+    return Qt3DInput.Input.InputChordManager._cuteAt(address)
+
+  @m_inputSequenceManager.GET
+  def _getM_inputSequenceManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.InputSequenceManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::InputSequenceManager *
+    Qt3DInput::Input::InputHandler::m_inputSequenceManager'.
+    """
+    #  reads the data member InputSequenceManager *
+    #      Qt3DInput::Input::InputHandler::m_inputSequenceManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler22m_inputSequenceManager',
+    )
+    return Qt3DInput.Input.InputSequenceManager._cuteAt(address)
+
+  @m_logicalDeviceManager.GET
+  def _getM_logicalDeviceManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.LogicalDeviceManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::LogicalDeviceManager *
+    Qt3DInput::Input::InputHandler::m_logicalDeviceManager'.
+    """
+    #  reads the data member LogicalDeviceManager *
+    #      Qt3DInput::Input::InputHandler::m_logicalDeviceManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler22m_logicalDeviceManager',
+    )
+    return Qt3DInput.Input.LogicalDeviceManager._cuteAt(address)
+
+  @m_genericPhysicalDeviceBackendNodeManager.GET
+  def _getM_genericPhysicalDeviceBackendNodeManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.GenericDeviceBackendNodeManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::GenericDeviceBackendNodeManager
+    *
+    Qt3DInput::Input::InputHandler::m_genericPhysicalDeviceBackendNodeManager'.
+    """
+    #  reads the data member GenericDeviceBackendNodeManager *
+    #      Qt3DInput::Input::InputHandler::
+    #      m_genericPhysicalDeviceBackendNodeManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler41m_genericPhysicalDevice'
+        'BackendNodeManager',
+    )
+    return Qt3DInput.Input.GenericDeviceBackendNodeManager._cuteAt(address)
+
+  @m_physicalDeviceProxyManager.GET
+  def _getM_physicalDeviceProxyManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.PhysicalDeviceProxyManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::PhysicalDeviceProxyManager *
+    Qt3DInput::Input::InputHandler::m_physicalDeviceProxyManager'.
+    """
+    #  reads the data member PhysicalDeviceProxyManager *
+    #      Qt3DInput::Input::InputHandler::m_physicalDeviceProxyManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler28m_physicalDeviceProxyMa'
+        'nager',
+    )
+    return Qt3DInput.Input.PhysicalDeviceProxyManager._cuteAt(address)
+
+  @m_inputDeviceIntegrations.GET
+  def _getM_inputDeviceIntegrations(
+      self,
+  ) -> QList[Qt3DInput.QInputDeviceIntegration]:
+    """
+    Reads Qt's data member 'QList<Qt3DInput::QInputDeviceIntegration *>
+    Qt3DInput::Input::InputHandler::m_inputDeviceIntegrations' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DInput::Input::InputHandler. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<Qt3DInput::QInputDeviceIntegration *>
+    #      Qt3DInput::Input::InputHandler::m_inputDeviceIntegrations
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler25m_inputDeviceIntegratio'
+        'ns',
+    )
+    return QList[Qt3DInput.QInputDeviceIntegration]._cuteInside(address, self)
+
+  @m_settings.GET
+  def _getM_settings(self) -> Optional[Qt3DInput.Input.InputSettings]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::InputSettings *
+    Qt3DInput::Input::InputHandler::m_settings'.
+    """
+    #  reads the data member InputSettings *
+    #      Qt3DInput::Input::InputHandler::m_settings
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler10m_settings',
+    )
+    return Qt3DInput.Input.InputSettings._cuteAt(address)
+
+  @m_service.GET
+  def _getM_service(self) -> Optional[Qt3DCore.QEventFilterService]:
+    """
+    Reads Qt's data member 'Qt3DCore::QEventFilterService *
+    Qt3DInput::Input::InputHandler::m_service'.
+    """
+    #  reads the data member Qt3DCore::QEventFilterService *
+    #      Qt3DInput::Input::InputHandler::m_service
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler9m_service',
+    )
+    return Qt3DCore.QEventFilterService._cuteAt(address)
+
+  @m_lastEventSource.GET
+  def _getM_lastEventSource(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    Qt3DInput::Input::InputHandler::m_lastEventSource'.
+    """
+    #  reads the data member QObject *
+    #      Qt3DInput::Input::InputHandler::m_lastEventSource
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12InputHandler17m_lastEventSource',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   def keyboardDeviceManager(
       self,
@@ -523,6 +876,30 @@ class InputHandler(CuteMixin, metaclass=MetaCute):
     )
     return Qt3DInput.Input.InputSettings._cuteAt(address)
 
+  def inputDeviceIntegrations(
+      self,
+  ) -> QList[Qt3DInput.QInputDeviceIntegration]:
+    """
+    Calls Qt's 'QList<Qt3DInput::QInputDeviceIntegration *>
+    Qt3DInput::Input::InputHandler::inputDeviceIntegrations() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-input-inputhandler.html
+
+    Returns
+    -------
+
+    QList[Qt3DInput.QInputDeviceIntegration]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DInput::QInputDeviceIntegration *>
+    #      Qt3DInput::Input::InputHandler::inputDeviceIntegrations() const
+    address = self.uglySide.call(
+        'ritual_ZNK9Qt3DInput5Input12InputHandler23inputDeviceIntegrationsE'
+        'v',
+    )
+    return QList[Qt3DInput.QInputDeviceIntegration]._cuteOwning(address)
+
   @overload(WAIT['Qt3DCore.QNodeId'])
   def lookupActionInput(
       self,
@@ -563,6 +940,420 @@ class InputHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scene.SET
+  def _setM_scene(self, value: Qt3DCore.QScene) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QScene *
+    Qt3DInput::Input::InputHandler::m_scene'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QScene, NoneType)):
+      raise TypeException('m_scene', value, Qt3DCore.QScene, NoneType)
+    #  writes the data member Qt3DCore::QScene *
+    #      Qt3DInput::Input::InputHandler::m_scene
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler7m_scene',
+        self._addressOf(value),
+    )
+
+  @m_keyboardDeviceManager.SET
+  def _setM_keyboardDeviceManager(
+      self,
+      value: Qt3DInput.Input.KeyboardDeviceManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::KeyboardDeviceManager *
+    Qt3DInput::Input::InputHandler::m_keyboardDeviceManager'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.KeyboardDeviceManager, NoneType)):
+      raise TypeException(
+          'm_keyboardDeviceManager', value, Qt3DInput.Input.KeyboardDeviceManager, NoneType)
+    #  writes the data member KeyboardDeviceManager *
+    #      Qt3DInput::Input::InputHandler::m_keyboardDeviceManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler23m_keyboardDeviceManager',
+        self._addressOf(value),
+    )
+
+  @m_keyboardInputManager.SET
+  def _setM_keyboardInputManager(
+      self,
+      value: Qt3DInput.Input.KeyboardInputManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::KeyboardInputManager *
+    Qt3DInput::Input::InputHandler::m_keyboardInputManager'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.KeyboardInputManager, NoneType)):
+      raise TypeException(
+          'm_keyboardInputManager', value, Qt3DInput.Input.KeyboardInputManager, NoneType)
+    #  writes the data member KeyboardInputManager *
+    #      Qt3DInput::Input::InputHandler::m_keyboardInputManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler22m_keyboardInputManager',
+        self._addressOf(value),
+    )
+
+  @m_mouseDeviceManager.SET
+  def _setM_mouseDeviceManager(
+      self,
+      value: Qt3DInput.Input.MouseDeviceManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::MouseDeviceManager *
+    Qt3DInput::Input::InputHandler::m_mouseDeviceManager'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.MouseDeviceManager, NoneType)):
+      raise TypeException(
+          'm_mouseDeviceManager', value, Qt3DInput.Input.MouseDeviceManager, NoneType)
+    #  writes the data member MouseDeviceManager *
+    #      Qt3DInput::Input::InputHandler::m_mouseDeviceManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler20m_mouseDeviceManager',
+        self._addressOf(value),
+    )
+
+  @m_mouseInputManager.SET
+  def _setM_mouseInputManager(
+      self,
+      value: Qt3DInput.Input.MouseInputManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::MouseInputManager *
+    Qt3DInput::Input::InputHandler::m_mouseInputManager'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.MouseInputManager, NoneType)):
+      raise TypeException(
+          'm_mouseInputManager', value, Qt3DInput.Input.MouseInputManager, NoneType)
+    #  writes the data member MouseInputManager *
+    #      Qt3DInput::Input::InputHandler::m_mouseInputManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler19m_mouseInputManager',
+        self._addressOf(value),
+    )
+
+  @m_axisManager.SET
+  def _setM_axisManager(self, value: Qt3DInput.Input.AxisManager) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::AxisManager *
+    Qt3DInput::Input::InputHandler::m_axisManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.AxisManager, NoneType)):
+      raise TypeException(
+          'm_axisManager', value, Qt3DInput.Input.AxisManager, NoneType)
+    #  writes the data member AxisManager *
+    #      Qt3DInput::Input::InputHandler::m_axisManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler13m_axisManager',
+        self._addressOf(value),
+    )
+
+  @m_axisAccumulatorManager.SET
+  def _setM_axisAccumulatorManager(
+      self,
+      value: Qt3DInput.Input.AxisAccumulatorManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::AxisAccumulatorManager *
+    Qt3DInput::Input::InputHandler::m_axisAccumulatorManager'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.AxisAccumulatorManager, NoneType)):
+      raise TypeException(
+          'm_axisAccumulatorManager', value, Qt3DInput.Input.AxisAccumulatorManager, NoneType)
+    #  writes the data member AxisAccumulatorManager *
+    #      Qt3DInput::Input::InputHandler::m_axisAccumulatorManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler24m_axisAccumulatorManage'
+        'r',
+        self._addressOf(value),
+    )
+
+  @m_actionManager.SET
+  def _setM_actionManager(
+      self,
+      value: Qt3DInput.Input.ActionManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::ActionManager *
+    Qt3DInput::Input::InputHandler::m_actionManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.ActionManager, NoneType)):
+      raise TypeException(
+          'm_actionManager', value, Qt3DInput.Input.ActionManager, NoneType)
+    #  writes the data member ActionManager *
+    #      Qt3DInput::Input::InputHandler::m_actionManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler15m_actionManager',
+        self._addressOf(value),
+    )
+
+  @m_axisSettingManager.SET
+  def _setM_axisSettingManager(
+      self,
+      value: Qt3DInput.Input.AxisSettingManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::AxisSettingManager *
+    Qt3DInput::Input::InputHandler::m_axisSettingManager'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.AxisSettingManager, NoneType)):
+      raise TypeException(
+          'm_axisSettingManager', value, Qt3DInput.Input.AxisSettingManager, NoneType)
+    #  writes the data member AxisSettingManager *
+    #      Qt3DInput::Input::InputHandler::m_axisSettingManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler20m_axisSettingManager',
+        self._addressOf(value),
+    )
+
+  @m_actionInputManager.SET
+  def _setM_actionInputManager(
+      self,
+      value: Qt3DInput.Input.ActionInputManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::ActionInputManager *
+    Qt3DInput::Input::InputHandler::m_actionInputManager'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.ActionInputManager, NoneType)):
+      raise TypeException(
+          'm_actionInputManager', value, Qt3DInput.Input.ActionInputManager, NoneType)
+    #  writes the data member ActionInputManager *
+    #      Qt3DInput::Input::InputHandler::m_actionInputManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler20m_actionInputManager',
+        self._addressOf(value),
+    )
+
+  @m_analogAxisInputManager.SET
+  def _setM_analogAxisInputManager(
+      self,
+      value: Qt3DInput.Input.AnalogAxisInputManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::AnalogAxisInputManager *
+    Qt3DInput::Input::InputHandler::m_analogAxisInputManager'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.AnalogAxisInputManager, NoneType)):
+      raise TypeException(
+          'm_analogAxisInputManager', value, Qt3DInput.Input.AnalogAxisInputManager, NoneType)
+    #  writes the data member AnalogAxisInputManager *
+    #      Qt3DInput::Input::InputHandler::m_analogAxisInputManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler24m_analogAxisInputManage'
+        'r',
+        self._addressOf(value),
+    )
+
+  @m_buttonAxisInputManager.SET
+  def _setM_buttonAxisInputManager(
+      self,
+      value: Qt3DInput.Input.ButtonAxisInputManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::ButtonAxisInputManager *
+    Qt3DInput::Input::InputHandler::m_buttonAxisInputManager'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.ButtonAxisInputManager, NoneType)):
+      raise TypeException(
+          'm_buttonAxisInputManager', value, Qt3DInput.Input.ButtonAxisInputManager, NoneType)
+    #  writes the data member ButtonAxisInputManager *
+    #      Qt3DInput::Input::InputHandler::m_buttonAxisInputManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler24m_buttonAxisInputManage'
+        'r',
+        self._addressOf(value),
+    )
+
+  @m_inputChordManager.SET
+  def _setM_inputChordManager(
+      self,
+      value: Qt3DInput.Input.InputChordManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::InputChordManager *
+    Qt3DInput::Input::InputHandler::m_inputChordManager'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.InputChordManager, NoneType)):
+      raise TypeException(
+          'm_inputChordManager', value, Qt3DInput.Input.InputChordManager, NoneType)
+    #  writes the data member InputChordManager *
+    #      Qt3DInput::Input::InputHandler::m_inputChordManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler19m_inputChordManager',
+        self._addressOf(value),
+    )
+
+  @m_inputSequenceManager.SET
+  def _setM_inputSequenceManager(
+      self,
+      value: Qt3DInput.Input.InputSequenceManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::InputSequenceManager *
+    Qt3DInput::Input::InputHandler::m_inputSequenceManager'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.InputSequenceManager, NoneType)):
+      raise TypeException(
+          'm_inputSequenceManager', value, Qt3DInput.Input.InputSequenceManager, NoneType)
+    #  writes the data member InputSequenceManager *
+    #      Qt3DInput::Input::InputHandler::m_inputSequenceManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler22m_inputSequenceManager',
+        self._addressOf(value),
+    )
+
+  @m_logicalDeviceManager.SET
+  def _setM_logicalDeviceManager(
+      self,
+      value: Qt3DInput.Input.LogicalDeviceManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::LogicalDeviceManager *
+    Qt3DInput::Input::InputHandler::m_logicalDeviceManager'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.LogicalDeviceManager, NoneType)):
+      raise TypeException(
+          'm_logicalDeviceManager', value, Qt3DInput.Input.LogicalDeviceManager, NoneType)
+    #  writes the data member LogicalDeviceManager *
+    #      Qt3DInput::Input::InputHandler::m_logicalDeviceManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler22m_logicalDeviceManager',
+        self._addressOf(value),
+    )
+
+  @m_genericPhysicalDeviceBackendNodeManager.SET
+  def _setM_genericPhysicalDeviceBackendNodeManager(
+      self,
+      value: Qt3DInput.Input.GenericDeviceBackendNodeManager,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DInput::Input::GenericDeviceBackendNodeManager *
+    Qt3DInput::Input::InputHandler::m_genericPhysicalDeviceBackendNodeManager'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.GenericDeviceBackendNodeManager, NoneType)):
+      raise TypeException(
+          'm_genericPhysicalDeviceBackendNodeManager', value, Qt3DInput.Input.GenericDeviceBackendNodeManager, NoneType)
+    #  writes the data member GenericDeviceBackendNodeManager *
+    #      Qt3DInput::Input::InputHandler::
+    #      m_genericPhysicalDeviceBackendNodeManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler41m_genericPhysicalDevice'
+        'BackendNodeManager',
+        self._addressOf(value),
+    )
+
+  @m_physicalDeviceProxyManager.SET
+  def _setM_physicalDeviceProxyManager(
+      self,
+      value: Qt3DInput.Input.PhysicalDeviceProxyManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::PhysicalDeviceProxyManager *
+    Qt3DInput::Input::InputHandler::m_physicalDeviceProxyManager'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.PhysicalDeviceProxyManager, NoneType)):
+      raise TypeException(
+          'm_physicalDeviceProxyManager', value, Qt3DInput.Input.PhysicalDeviceProxyManager, NoneType)
+    #  writes the data member PhysicalDeviceProxyManager *
+    #      Qt3DInput::Input::InputHandler::m_physicalDeviceProxyManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler28m_physicalDeviceProxyMa'
+        'nager',
+        self._addressOf(value),
+    )
+
+  @m_inputDeviceIntegrations.SET
+  def _setM_inputDeviceIntegrations(
+      self,
+      value: QList[Qt3DInput.QInputDeviceIntegration],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DInput::QInputDeviceIntegration *>
+    Qt3DInput::Input::InputHandler::m_inputDeviceIntegrations'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DInput.QInputDeviceIntegration](value)
+    if not isinstance(value, QList[Qt3DInput.QInputDeviceIntegration]):
+      raise TypeException(
+          'm_inputDeviceIntegrations', value, QList[Qt3DInput.QInputDeviceIntegration])
+    #  writes the data member QList<Qt3DInput::QInputDeviceIntegration *>
+    #      Qt3DInput::Input::InputHandler::m_inputDeviceIntegrations
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler25m_inputDeviceIntegratio'
+        'ns',
+        self._valueOf(value),
+    )
+
+  @m_settings.SET
+  def _setM_settings(self, value: Qt3DInput.Input.InputSettings) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::InputSettings *
+    Qt3DInput::Input::InputHandler::m_settings'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.InputSettings, NoneType)):
+      raise TypeException(
+          'm_settings', value, Qt3DInput.Input.InputSettings, NoneType)
+    #  writes the data member InputSettings *
+    #      Qt3DInput::Input::InputHandler::m_settings
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler10m_settings',
+        self._addressOf(value),
+    )
+
+  @m_service.SET
+  def _setM_service(self, value: Qt3DCore.QEventFilterService) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QEventFilterService *
+    Qt3DInput::Input::InputHandler::m_service'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QEventFilterService, NoneType)):
+      raise TypeException(
+          'm_service', value, Qt3DCore.QEventFilterService, NoneType)
+    #  writes the data member Qt3DCore::QEventFilterService *
+    #      Qt3DInput::Input::InputHandler::m_service
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler9m_service',
+        self._addressOf(value),
+    )
+
+  @m_lastEventSource.SET
+  def _setM_lastEventSource(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    Qt3DInput::Input::InputHandler::m_lastEventSource'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_lastEventSource', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      Qt3DInput::Input::InputHandler::m_lastEventSource
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12InputHandler17m_lastEventSource',
+        self._addressOf(value, 'QObject'),
+    )
 
   @overload(WAIT['Qt3DCore.QScene'])
   @overload(NoneType)
@@ -658,19 +1449,30 @@ class InputHandler(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: InputHandler) -> None:
     """
-    Qt's 'Qt3DInput::Input::InputHandler::InputHandler()': Qt's library has
-    no name for it, and its code in Qt's source does not compile apart from
-    its file: member access into incomplete type 'InternalEventFilter'.
+    Notes what was given, for Qt's
+    'Qt3DInput::Input::InputHandler::InputHandler(const
+    Qt3DInput::Input::InputHandler &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-input-inputhandler.html#InputHandler
+
+    Parameters
+    ----------
+
+    other : InputHandler
+      Passed on as a value: Qt reads the C++ Qt3DInput::Input::InputHandler,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'Qt3DInput.Input.InputHandler.__init__' has no cute function yet. "
-        "Qt's 'Qt3DInput::Input::InputHandler::InputHandler()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'InternalEventFilter'.")
+    #  Qt3DInput::Input::InputHandler::InputHandler(const
+    #      Qt3DInput::Input::InputHandler &other)
+    self._noteCreation(InputHandler, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput5Input12InputHandlerC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -802,19 +1604,6 @@ class InputHandler(CuteMixin, metaclass=MetaCute):
         "Qt's source does not compile apart from its file: unknown type "
         "name 'QAbstractPhysicalDevice'; did you mean "
         "'Qt3DInput::QAbstractPhysicalDevice'?.")
-
-  @staticmethod
-  def inputDeviceIntegrations(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DInput::QInputDeviceIntegration *>
-    Qt3DInput::Input::InputHandler::inputDeviceIntegrations() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.Input.InputHandler.inputDeviceIntegrations' has no cute "
-        "function yet. Qt's 'QList<Qt3DInput::QInputDeviceIntegration *> "
-        "Qt3DInput::Input::InputHandler::inputDeviceIntegrations() const': "
-        "gives a type Python has no way to take yet.")
 
   @staticmethod
   def registerEventFilters(*__, **_) -> Never:

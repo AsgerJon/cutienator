@@ -38,6 +38,9 @@
       "address", "address"
     ],
     "ritual_ZN13QSSGFrameDataD1Ev": ["nothing", "address"],
-    "ritual_drop_QSSGFrameData__QSSGNodeIdList": ["nothing", "address"]
+    "ritual_drop_QSSGFrameData__QSSGNodeIdList": ["nothing", "address"],
+    "ritual_ZN13QSSGFrameDataC1ERKS_": ["address", "address"],
+    "ritual_get_13QSSGFrameData5m_ctx": ["address", "address"],
+    "ritual_set_13QSSGFrameData5m_ctx": ["nothing", "address", "address"]
   }
 }

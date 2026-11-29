@@ -134,3 +134,207 @@ void ritual_drop_QGeoCameraTilesPrivate__QSet_QGeoTileSpec(
     QSet<QGeoTileSpec> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtLocation/6.12.0/QtLocation/private/qgeomaptype_p.h>
+#include <QtLocation/6.12.0/QtLocation/private/qgeocameradata_p.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qrect.h>
+
+//  QGeoCameraTilesPrivate::QGeoCameraTilesPrivate()
+extern "C" Q_DECL_EXPORT
+QGeoCameraTilesPrivate *ritual_ZN22QGeoCameraTilesPrivateC1Ev() {
+  return new QGeoCameraTilesPrivate();
+}
+
+//  QGeoCameraTilesPrivate::QGeoCameraTilesPrivate(const
+//      QGeoCameraTilesPrivate &other)
+extern "C" Q_DECL_EXPORT
+QGeoCameraTilesPrivate *ritual_ZN22QGeoCameraTilesPrivateC1ERKS_(
+    const QGeoCameraTilesPrivate *other) {
+  return new QGeoCameraTilesPrivate(*other);
+}
+
+//  reads the data member QString QGeoCameraTilesPrivate::m_pluginString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QGeoCameraTilesPrivate14m_pluginString(
+    QGeoCameraTilesPrivate *self) {
+  return new QString(self->m_pluginString);
+}
+
+//  writes the data member QString QGeoCameraTilesPrivate::m_pluginString
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate14m_pluginString(
+    QGeoCameraTilesPrivate *self,
+    const QString *value) {
+  self->m_pluginString = *value;
+}
+
+//  reads the data member QGeoMapType QGeoCameraTilesPrivate::m_mapType
+extern "C" Q_DECL_EXPORT
+QGeoMapType *ritual_get_22QGeoCameraTilesPrivate9m_mapType(
+    QGeoCameraTilesPrivate *self) {
+  return &self->m_mapType;
+}
+
+//  writes the data member QGeoMapType QGeoCameraTilesPrivate::m_mapType
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate9m_mapType(
+    QGeoCameraTilesPrivate *self,
+    const QGeoMapType *value) {
+  self->m_mapType = *value;
+}
+
+//  reads the data member int QGeoCameraTilesPrivate::m_mapVersion
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QGeoCameraTilesPrivate12m_mapVersion(
+    QGeoCameraTilesPrivate *self) {
+  return self->m_mapVersion;
+}
+
+//  writes the data member int QGeoCameraTilesPrivate::m_mapVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate12m_mapVersion(
+    QGeoCameraTilesPrivate *self,
+    int value) {
+  self->m_mapVersion = value;
+}
+
+//  reads the data member QGeoCameraData QGeoCameraTilesPrivate::m_camera
+extern "C" Q_DECL_EXPORT
+QGeoCameraData *ritual_get_22QGeoCameraTilesPrivate8m_camera(
+    QGeoCameraTilesPrivate *self) {
+  return &self->m_camera;
+}
+
+//  writes the data member QGeoCameraData QGeoCameraTilesPrivate::m_camera
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate8m_camera(
+    QGeoCameraTilesPrivate *self,
+    const QGeoCameraData *value) {
+  self->m_camera = *value;
+}
+
+//  reads the data member QSize QGeoCameraTilesPrivate::m_screenSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QGeoCameraTilesPrivate12m_screenSize(
+    QGeoCameraTilesPrivate *self) {
+  return &self->m_screenSize;
+}
+
+//  writes the data member QSize QGeoCameraTilesPrivate::m_screenSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate12m_screenSize(
+    QGeoCameraTilesPrivate *self,
+    const QSize *value) {
+  self->m_screenSize = *value;
+}
+
+//  reads the data member QRectF QGeoCameraTilesPrivate::m_visibleArea
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_22QGeoCameraTilesPrivate13m_visibleArea(
+    QGeoCameraTilesPrivate *self) {
+  return &self->m_visibleArea;
+}
+
+//  writes the data member QRectF QGeoCameraTilesPrivate::m_visibleArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate13m_visibleArea(
+    QGeoCameraTilesPrivate *self,
+    const QRectF *value) {
+  self->m_visibleArea = *value;
+}
+
+//  reads the data member int QGeoCameraTilesPrivate::m_tileSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QGeoCameraTilesPrivate10m_tileSize(
+    QGeoCameraTilesPrivate *self) {
+  return self->m_tileSize;
+}
+
+//  writes the data member int QGeoCameraTilesPrivate::m_tileSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate10m_tileSize(
+    QGeoCameraTilesPrivate *self,
+    int value) {
+  self->m_tileSize = value;
+}
+
+//  reads the data member int QGeoCameraTilesPrivate::m_intZoomLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QGeoCameraTilesPrivate14m_intZoomLevel(
+    QGeoCameraTilesPrivate *self) {
+  return self->m_intZoomLevel;
+}
+
+//  writes the data member int QGeoCameraTilesPrivate::m_intZoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate14m_intZoomLevel(
+    QGeoCameraTilesPrivate *self,
+    int value) {
+  self->m_intZoomLevel = value;
+}
+
+//  reads the data member int QGeoCameraTilesPrivate::m_sideLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QGeoCameraTilesPrivate12m_sideLength(
+    QGeoCameraTilesPrivate *self) {
+  return self->m_sideLength;
+}
+
+//  writes the data member int QGeoCameraTilesPrivate::m_sideLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate12m_sideLength(
+    QGeoCameraTilesPrivate *self,
+    int value) {
+  self->m_sideLength = value;
+}
+
+//  reads the data member bool QGeoCameraTilesPrivate::m_dirtyGeometry
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QGeoCameraTilesPrivate15m_dirtyGeometry(
+    QGeoCameraTilesPrivate *self) {
+  return self->m_dirtyGeometry;
+}
+
+//  writes the data member bool QGeoCameraTilesPrivate::m_dirtyGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate15m_dirtyGeometry(
+    QGeoCameraTilesPrivate *self,
+    bool value) {
+  self->m_dirtyGeometry = value;
+}
+
+//  reads the data member bool QGeoCameraTilesPrivate::m_dirtyMetadata
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QGeoCameraTilesPrivate15m_dirtyMetadata(
+    QGeoCameraTilesPrivate *self) {
+  return self->m_dirtyMetadata;
+}
+
+//  writes the data member bool QGeoCameraTilesPrivate::m_dirtyMetadata
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate15m_dirtyMetadata(
+    QGeoCameraTilesPrivate *self,
+    bool value) {
+  self->m_dirtyMetadata = value;
+}
+
+//  reads the data member double QGeoCameraTilesPrivate::m_viewExpansion
+extern "C" Q_DECL_EXPORT
+double ritual_get_22QGeoCameraTilesPrivate15m_viewExpansion(
+    QGeoCameraTilesPrivate *self) {
+  return self->m_viewExpansion;
+}
+
+//  writes the data member double QGeoCameraTilesPrivate::m_viewExpansion
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate15m_viewExpansion(
+    QGeoCameraTilesPrivate *self,
+    double value) {
+  self->m_viewExpansion = value;
+}

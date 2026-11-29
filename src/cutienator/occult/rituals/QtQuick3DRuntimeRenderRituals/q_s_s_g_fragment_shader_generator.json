@@ -12,6 +12,7 @@
     "ritual_ZN27QSSGFragmentShaderGenerator20addShaderOutgoingMapEv": [
       "nothing", "address"
     ],
-    "ritual_ZN27QSSGFragmentShaderGeneratorD1Ev": ["nothing", "address"]
+    "ritual_ZN27QSSGFragmentShaderGeneratorD1Ev": ["nothing", "address"],
+    "ritual_ZN27QSSGFragmentShaderGeneratorC1ERKS_": ["address", "address"]
   }
 }

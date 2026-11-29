@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QSGDistanceFieldStyledTextMaterial(QSGDistanceFieldTextMaterial):
   Every function of Qt's QSGDistanceFieldStyledTextMaterial that has a ritual
   and that Python can call so far, 5 names in all: 'type', 'createShader',
   'compare', 'setStyleColor', 'styleColor'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's
+  QSGDistanceFieldStyledTextMaterial that Python can read are attributes, 1
+  in all: 'm_styleColor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +101,35 @@ class QSGDistanceFieldStyledTextMaterial(QSGDistanceFieldTextMaterial):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGDistanceFieldStyledTextMaterial, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_styleColor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_styleColor.GET
+  def _getM_styleColor(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D
+    QSGDistanceFieldStyledTextMaterial::m_styleColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGDistanceFieldStyledTextMaterial. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector4D
+    #      QSGDistanceFieldStyledTextMaterial::m_styleColor
+    address = self.uglySide.call(
+        'ritual_get_34QSGDistanceFieldStyledTextMaterial12m_styleColor',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
 
   def type(self) -> Optional[QSGMaterialType]:
     """
@@ -215,6 +242,23 @@ class QSGDistanceFieldStyledTextMaterial(QSGDistanceFieldTextMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_styleColor.SET
+  def _setM_styleColor(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D
+    QSGDistanceFieldStyledTextMaterial::m_styleColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_styleColor', value, QVector4D)
+    #  writes the data member QVector4D
+    #      QSGDistanceFieldStyledTextMaterial::m_styleColor
+    self.uglySide.call(
+        'ritual_set_34QSGDistanceFieldStyledTextMaterial12m_styleColor',
+        self._valueOf(value),
+    )
 
   @overload(QColor)
   def setStyleColor(self, color: QColor) -> None:

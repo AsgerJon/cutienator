@@ -278,3 +278,60 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST18UiVersionSpecifier18lastSourc
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::UiVersionSpecifier::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qtyperevision.h>
+
+//  reads the data member QTypeRevision
+//      QQmlJS::AST::UiVersionSpecifier::version
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_6QQmlJS3AST18UiVersionSpecifier7version(
+    QQmlJS::AST::UiVersionSpecifier *self) {
+  return &self->version;
+}
+
+//  writes the data member QTypeRevision
+//      QQmlJS::AST::UiVersionSpecifier::version
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18UiVersionSpecifier7version(
+    QQmlJS::AST::UiVersionSpecifier *self,
+    const QTypeRevision *value) {
+  self->version = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiVersionSpecifier::majorToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST18UiVersionSpecifier10majorToken(
+    QQmlJS::AST::UiVersionSpecifier *self) {
+  return &self->majorToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiVersionSpecifier::majorToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18UiVersionSpecifier10majorToken(
+    QQmlJS::AST::UiVersionSpecifier *self,
+    const QQmlJS::SourceLocation *value) {
+  self->majorToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiVersionSpecifier::minorToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST18UiVersionSpecifier10minorToken(
+    QQmlJS::AST::UiVersionSpecifier *self) {
+  return &self->minorToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiVersionSpecifier::minorToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18UiVersionSpecifier10minorToken(
+    QQmlJS::AST::UiVersionSpecifier *self,
+    const QQmlJS::SourceLocation *value) {
+  self->minorToken = *value;
+}

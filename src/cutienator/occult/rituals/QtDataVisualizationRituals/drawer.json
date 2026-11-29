@@ -30,6 +30,20 @@
     ],
     "ritual_ZN6Drawer13drawerChangedEv": ["nothing", "address"],
     "ritual_cast_Drawer_QOpenGLFunctions": ["address", "address"],
-    "ritual_take_Drawer": ["bool", "address", "chars", "address"]
+    "ritual_take_Drawer": ["bool", "address", "chars", "address"],
+    "ritual_get_6Drawer7m_theme": ["address", "address"],
+    "ritual_set_6Drawer7m_theme": ["nothing", "address", "address"],
+    "ritual_get_6Drawer15m_textureHelper": ["address", "address"],
+    "ritual_set_6Drawer15m_textureHelper": ["nothing", "address", "address"],
+    "ritual_get_6Drawer13m_pointbuffer": ["unsigned int", "address"],
+    "ritual_set_6Drawer13m_pointbuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_6Drawer12m_linebuffer": ["unsigned int", "address"],
+    "ritual_set_6Drawer12m_linebuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_6Drawer16m_scaledFontSize": ["float", "address"],
+    "ritual_set_6Drawer16m_scaledFontSize": ["nothing", "address", "float"]
   }
 }

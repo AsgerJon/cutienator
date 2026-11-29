@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class QTimerEvent(QEvent):
 
   Every function of Qt's QTimerEvent that has a ritual and that Python can
   call so far, 4 names in all: 'clone', 'timerId', 'id', 'matches'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QTimerEvent that Python can read are attributes, 1 in all: 'm_id'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +94,26 @@ class QTimerEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTimerEvent, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_id = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_id.GET
+  def _getM_id(self) -> Qt.TimerId:
+    """
+    Reads Qt's data member 'Qt::TimerId QTimerEvent::m_id'.
+    """
+    #  reads the data member Qt::TimerId QTimerEvent::m_id
+    return Qt.TimerId(self.uglySide.call('ritual_get_11QTimerEvent4m_id'))
 
   def clone(self) -> Optional[QTimerEvent]:
     """
@@ -166,6 +184,17 @@ class QTimerEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_id.SET
+  def _setM_id(self, value: Qt.TimerId) -> None:
+    """
+    Writes Qt's data member 'Qt::TimerId QTimerEvent::m_id'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.TimerId):
+      raise TypeException('m_id', value, Qt.TimerId)
+    #  writes the data member Qt::TimerId QTimerEvent::m_id
+    self.uglySide.call('ritual_set_11QTimerEvent4m_id', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

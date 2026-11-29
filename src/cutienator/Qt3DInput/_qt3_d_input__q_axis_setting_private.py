@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 
 
@@ -34,7 +37,9 @@ class QAxisSettingPrivate(Qt3DCore.QNodePrivate):
   -----------
 
   No function of Qt's Qt3DInput::QAxisSettingPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::QAxisSettingPrivate that Python can read are attributes, 3 in
+  all: 'm_deadZoneRadius', 'm_axes', 'm_smooth'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -71,6 +76,14 @@ class QAxisSettingPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QAxisSettingPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_deadZoneRadius = Field()
+  m_axes = Field()
+  m_smooth = Field()
 
   #  Virtual Variables
 
@@ -78,9 +91,94 @@ class QAxisSettingPrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_deadZoneRadius.GET
+  def _getM_deadZoneRadius(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DInput::QAxisSettingPrivate::m_deadZoneRadius'.
+    """
+    #  reads the data member float
+    #      Qt3DInput::QAxisSettingPrivate::m_deadZoneRadius
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput19QAxisSettingPrivate16m_deadZoneRadius',
+    )
+
+  @m_axes.GET
+  def _getM_axes(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    Qt3DInput::QAxisSettingPrivate::m_axes' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DInput::QAxisSettingPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int>
+    #      Qt3DInput::QAxisSettingPrivate::m_axes
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput19QAxisSettingPrivate6m_axes',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_smooth.GET
+  def _getM_smooth(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DInput::QAxisSettingPrivate::m_smooth'.
+    """
+    #  reads the data member bool Qt3DInput::QAxisSettingPrivate::m_smooth
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput19QAxisSettingPrivate8m_smooth',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_deadZoneRadius.SET
+  def _setM_deadZoneRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DInput::QAxisSettingPrivate::m_deadZoneRadius'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_deadZoneRadius', value, int, float)
+    #  writes the data member float
+    #      Qt3DInput::QAxisSettingPrivate::m_deadZoneRadius
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput19QAxisSettingPrivate16m_deadZoneRadius',
+        value,
+    )
+
+  @m_axes.SET
+  def _setM_axes(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    Qt3DInput::QAxisSettingPrivate::m_axes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_axes', value, QList[int])
+    #  writes the data member QList<int>
+    #      Qt3DInput::QAxisSettingPrivate::m_axes
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput19QAxisSettingPrivate6m_axes',
+        self._valueOf(value),
+    )
+
+  @m_smooth.SET
+  def _setM_smooth(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DInput::QAxisSettingPrivate::m_smooth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_smooth', value, bool)
+    #  writes the data member bool Qt3DInput::QAxisSettingPrivate::m_smooth
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput19QAxisSettingPrivate8m_smooth', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

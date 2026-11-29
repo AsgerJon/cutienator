@@ -18,3 +18,15 @@ void ritual_ZN10QtProtobuf18ProtoTypeRegistrarD1Ev(
     QtProtobuf::ProtoTypeRegistrar *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtProtobuf::ProtoTypeRegistrar::ProtoTypeRegistrar(const
+//      QtProtobuf::ProtoTypeRegistrar &other)
+extern "C" Q_DECL_EXPORT
+QtProtobuf::ProtoTypeRegistrar *ritual_ZN10QtProtobuf18ProtoTypeRegistrarC1ERKS0_(
+    const QtProtobuf::ProtoTypeRegistrar *other) {
+  return new QtProtobuf::ProtoTypeRegistrar(*other);
+}

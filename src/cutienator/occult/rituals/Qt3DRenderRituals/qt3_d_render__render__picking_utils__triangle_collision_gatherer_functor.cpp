@@ -46,3 +46,59 @@ void ritual_drop_Qt3DRender_Render_PickingUtils_TriangleCollisionGathererFunctor
     Qt3DRender::Render::PickingUtils::HitList *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor::Trian
+//      gleCollisionGathererFunctor()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor *ritual_ZN10Qt3DRender6Render12PickingUtils32TriangleCollisionGathererFunctorC1Ev() {
+  return new Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor();
+}
+
+//  Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor::Trian
+//      gleCollisionGathererFunctor(const
+//      Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor
+//      &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor *ritual_ZN10Qt3DRender6Render12PickingUtils32TriangleCollisionGathererFunctorC1ERKS2_(
+    const Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor *other) {
+  return new Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor(
+      *other);
+}
+
+//  reads the data member bool Qt3DRender::Render::PickingUtils::TriangleColl
+//      isionGathererFunctor::m_frontFaceRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render12PickingUtils32TriangleCollisionGathererFunctor20m_frontFaceRequested(
+    Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor *self) {
+  return self->m_frontFaceRequested;
+}
+
+//  writes the data member bool Qt3DRender::Render::PickingUtils::TriangleCol
+//      lisionGathererFunctor::m_frontFaceRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils32TriangleCollisionGathererFunctor20m_frontFaceRequested(
+    Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor *self,
+    bool value) {
+  self->m_frontFaceRequested = value;
+}
+
+//  reads the data member bool Qt3DRender::Render::PickingUtils::TriangleColl
+//      isionGathererFunctor::m_backFaceRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render12PickingUtils32TriangleCollisionGathererFunctor19m_backFaceRequested(
+    Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor *self) {
+  return self->m_backFaceRequested;
+}
+
+//  writes the data member bool Qt3DRender::Render::PickingUtils::TriangleCol
+//      lisionGathererFunctor::m_backFaceRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils32TriangleCollisionGathererFunctor19m_backFaceRequested(
+    Qt3DRender::Render::PickingUtils::TriangleCollisionGathererFunctor *self,
+    bool value) {
+  self->m_backFaceRequested = value;
+}

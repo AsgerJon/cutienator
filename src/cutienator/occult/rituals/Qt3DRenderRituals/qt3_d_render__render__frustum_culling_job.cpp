@@ -146,3 +146,75 @@ bool ritual_own_ZN10Qt3DRender6Render17FrustumCullingJob10isRequiredEv(
     Qt3DRender::Render::FrustumCullingJob *self) {
   return self->Qt3DRender::Render::FrustumCullingJob::isRequired();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Matrix4x4
+//      Qt3DRender::Render::FrustumCullingJob::m_viewProjection
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_10Qt3DRender6Render17FrustumCullingJob16m_viewProjection(
+    Qt3DRender::Render::FrustumCullingJob *self) {
+  return &self->m_viewProjection;
+}
+
+//  writes the data member Matrix4x4
+//      Qt3DRender::Render::FrustumCullingJob::m_viewProjection
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render17FrustumCullingJob16m_viewProjection(
+    Qt3DRender::Render::FrustumCullingJob *self,
+    const QMatrix4x4 *value) {
+  self->m_viewProjection = *value;
+}
+
+//  reads the data member Entity *
+//      Qt3DRender::Render::FrustumCullingJob::m_root
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Entity *ritual_get_10Qt3DRender6Render17FrustumCullingJob6m_root(
+    Qt3DRender::Render::FrustumCullingJob *self) {
+  return self->m_root;
+}
+
+//  writes the data member Entity *
+//      Qt3DRender::Render::FrustumCullingJob::m_root
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render17FrustumCullingJob6m_root(
+    Qt3DRender::Render::FrustumCullingJob *self,
+    Qt3DRender::Render::Entity *value) {
+  self->m_root = value;
+}
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::FrustumCullingJob::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render17FrustumCullingJob9m_manager(
+    Qt3DRender::Render::FrustumCullingJob *self) {
+  return self->m_manager;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::FrustumCullingJob::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render17FrustumCullingJob9m_manager(
+    Qt3DRender::Render::FrustumCullingJob *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::FrustumCullingJob::m_active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render17FrustumCullingJob8m_active(
+    Qt3DRender::Render::FrustumCullingJob *self) {
+  return self->m_active;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::FrustumCullingJob::m_active
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render17FrustumCullingJob8m_active(
+    Qt3DRender::Render::FrustumCullingJob *self,
+    bool value) {
+  self->m_active = value;
+}

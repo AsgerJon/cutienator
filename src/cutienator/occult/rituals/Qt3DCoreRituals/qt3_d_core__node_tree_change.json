@@ -5,6 +5,33 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN8Qt3DCore14NodeTreeChangeD1Ev": ["nothing", "address"]
+    "ritual_ZN8Qt3DCore14NodeTreeChangeD1Ev": ["nothing", "address"],
+    "ritual_ZN8Qt3DCore14NodeTreeChangeC1Ev": ["address"],
+    "ritual_ZN8Qt3DCore14NodeTreeChangeC1ERKS0_": ["address", "address"],
+    "ritual_get_8Qt3DCore14NodeTreeChange2id": ["address", "address"],
+    "ritual_set_8Qt3DCore14NodeTreeChange2id": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14NodeTreeChange7metaObj": ["address", "address"],
+    "ritual_set_8Qt3DCore14NodeTreeChange7metaObj": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14NodeTreeChange4type": ["int", "address"],
+    "ritual_set_8Qt3DCore14NodeTreeChange4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore14NodeTreeChange4node": ["address", "address"],
+    "ritual_set_8Qt3DCore14NodeTreeChange4node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_Qt3DCore__NodeTreeChange": ["address"],
+    "ritual_list_add_Qt3DCore__NodeTreeChange": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DCore__NodeTreeChange": ["long long", "address"],
+    "ritual_list_at_Qt3DCore__NodeTreeChange": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DCore__NodeTreeChange": ["nothing", "address"]
   }
 }

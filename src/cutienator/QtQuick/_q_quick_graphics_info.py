@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..QtCore import QObject
@@ -55,7 +57,11 @@ class QQuickGraphicsInfo(QObject):
   'shaderSourceTypeChanged', 'majorVersionChanged', 'minorVersionChanged',
   'profileChanged', 'renderableTypeChanged', 'updateInfo', 'setWindow'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QQuickGraphicsInfo that Python can
+  read are attributes, 8 in all: 'm_api', 'm_shaderType',
+  'm_shaderCompilationType', 'm_shaderSourceType', 'm_majorVersion',
+  'm_minorVersion', 'm_profile', 'm_renderableType'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -186,12 +192,115 @@ class QQuickGraphicsInfo(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGraphicsInfo, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_api = Field()
+  m_shaderType = Field()
+  m_shaderCompilationType = Field()
+  m_shaderSourceType = Field()
+  m_majorVersion = Field()
+  m_minorVersion = Field()
+  m_profile = Field()
+  m_renderableType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_api.GET
+  def _getM_api(self) -> GraphicsApi:
+    """
+    Reads Qt's data member 'QQuickGraphicsInfo::GraphicsApi
+    QQuickGraphicsInfo::m_api'.
+    """
+    #  reads the data member GraphicsApi QQuickGraphicsInfo::m_api
+    return QQuickGraphicsInfo.GraphicsApi(self.uglySide.call(
+        'ritual_get_18QQuickGraphicsInfo5m_api',
+    ))
+
+  @m_shaderType.GET
+  def _getM_shaderType(self) -> ShaderType:
+    """
+    Reads Qt's data member 'QQuickGraphicsInfo::ShaderType
+    QQuickGraphicsInfo::m_shaderType'.
+    """
+    #  reads the data member ShaderType QQuickGraphicsInfo::m_shaderType
+    return QQuickGraphicsInfo.ShaderType(self.uglySide.call(
+        'ritual_get_18QQuickGraphicsInfo12m_shaderType',
+    ))
+
+  @m_shaderCompilationType.GET
+  def _getM_shaderCompilationType(self) -> ShaderCompilationType:
+    """
+    Reads Qt's data member 'QQuickGraphicsInfo::ShaderCompilationType
+    QQuickGraphicsInfo::m_shaderCompilationType'.
+    """
+    #  reads the data member ShaderCompilationType
+    #      QQuickGraphicsInfo::m_shaderCompilationType
+    return QQuickGraphicsInfo.ShaderCompilationType(self.uglySide.call(
+        'ritual_get_18QQuickGraphicsInfo23m_shaderCompilationType',
+    ))
+
+  @m_shaderSourceType.GET
+  def _getM_shaderSourceType(self) -> ShaderSourceType:
+    """
+    Reads Qt's data member 'QQuickGraphicsInfo::ShaderSourceType
+    QQuickGraphicsInfo::m_shaderSourceType'.
+    """
+    #  reads the data member ShaderSourceType
+    #      QQuickGraphicsInfo::m_shaderSourceType
+    return QQuickGraphicsInfo.ShaderSourceType(self.uglySide.call(
+        'ritual_get_18QQuickGraphicsInfo18m_shaderSourceType',
+    ))
+
+  @m_majorVersion.GET
+  def _getM_majorVersion(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGraphicsInfo::m_majorVersion'.
+    """
+    #  reads the data member int QQuickGraphicsInfo::m_majorVersion
+    return self.uglySide.call(
+        'ritual_get_18QQuickGraphicsInfo14m_majorVersion',
+    )
+
+  @m_minorVersion.GET
+  def _getM_minorVersion(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGraphicsInfo::m_minorVersion'.
+    """
+    #  reads the data member int QQuickGraphicsInfo::m_minorVersion
+    return self.uglySide.call(
+        'ritual_get_18QQuickGraphicsInfo14m_minorVersion',
+    )
+
+  @m_profile.GET
+  def _getM_profile(self) -> OpenGLContextProfile:
+    """
+    Reads Qt's data member 'QQuickGraphicsInfo::OpenGLContextProfile
+    QQuickGraphicsInfo::m_profile'.
+    """
+    #  reads the data member OpenGLContextProfile
+    #      QQuickGraphicsInfo::m_profile
+    return QQuickGraphicsInfo.OpenGLContextProfile(self.uglySide.call(
+        'ritual_get_18QQuickGraphicsInfo9m_profile',
+    ))
+
+  @m_renderableType.GET
+  def _getM_renderableType(self) -> RenderableType:
+    """
+    Reads Qt's data member 'QQuickGraphicsInfo::RenderableType
+    QQuickGraphicsInfo::m_renderableType'.
+    """
+    #  reads the data member RenderableType
+    #      QQuickGraphicsInfo::m_renderableType
+    return QQuickGraphicsInfo.RenderableType(self.uglySide.call(
+        'ritual_get_18QQuickGraphicsInfo16m_renderableType',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -360,6 +469,127 @@ class QQuickGraphicsInfo(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_api.SET
+  def _setM_api(self, value: GraphicsApi) -> None:
+    """
+    Writes Qt's data member 'QQuickGraphicsInfo::GraphicsApi
+    QQuickGraphicsInfo::m_api'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQuickGraphicsInfo.GraphicsApi):
+      raise TypeException('m_api', value, QQuickGraphicsInfo.GraphicsApi)
+    #  writes the data member GraphicsApi QQuickGraphicsInfo::m_api
+    self.uglySide.call('ritual_set_18QQuickGraphicsInfo5m_api', value.value)
+
+  @m_shaderType.SET
+  def _setM_shaderType(self, value: ShaderType) -> None:
+    """
+    Writes Qt's data member 'QQuickGraphicsInfo::ShaderType
+    QQuickGraphicsInfo::m_shaderType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickGraphicsInfo.ShaderType):
+      raise TypeException(
+          'm_shaderType', value, QQuickGraphicsInfo.ShaderType)
+    #  writes the data member ShaderType QQuickGraphicsInfo::m_shaderType
+    self.uglySide.call(
+        'ritual_set_18QQuickGraphicsInfo12m_shaderType', value.value,
+    )
+
+  @m_shaderCompilationType.SET
+  def _setM_shaderCompilationType(
+      self,
+      value: ShaderCompilationType,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickGraphicsInfo::ShaderCompilationType
+    QQuickGraphicsInfo::m_shaderCompilationType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickGraphicsInfo.ShaderCompilationType):
+      raise TypeException(
+          'm_shaderCompilationType', value, QQuickGraphicsInfo.ShaderCompilationType)
+    #  writes the data member ShaderCompilationType
+    #      QQuickGraphicsInfo::m_shaderCompilationType
+    self.uglySide.call(
+        'ritual_set_18QQuickGraphicsInfo23m_shaderCompilationType',
+        value.value,
+    )
+
+  @m_shaderSourceType.SET
+  def _setM_shaderSourceType(self, value: ShaderSourceType) -> None:
+    """
+    Writes Qt's data member 'QQuickGraphicsInfo::ShaderSourceType
+    QQuickGraphicsInfo::m_shaderSourceType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickGraphicsInfo.ShaderSourceType):
+      raise TypeException(
+          'm_shaderSourceType', value, QQuickGraphicsInfo.ShaderSourceType)
+    #  writes the data member ShaderSourceType
+    #      QQuickGraphicsInfo::m_shaderSourceType
+    self.uglySide.call(
+        'ritual_set_18QQuickGraphicsInfo18m_shaderSourceType', value.value,
+    )
+
+  @m_majorVersion.SET
+  def _setM_majorVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGraphicsInfo::m_majorVersion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_majorVersion', value, int)
+    #  writes the data member int QQuickGraphicsInfo::m_majorVersion
+    self.uglySide.call(
+        'ritual_set_18QQuickGraphicsInfo14m_majorVersion', value,
+    )
+
+  @m_minorVersion.SET
+  def _setM_minorVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGraphicsInfo::m_minorVersion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_minorVersion', value, int)
+    #  writes the data member int QQuickGraphicsInfo::m_minorVersion
+    self.uglySide.call(
+        'ritual_set_18QQuickGraphicsInfo14m_minorVersion', value,
+    )
+
+  @m_profile.SET
+  def _setM_profile(self, value: OpenGLContextProfile) -> None:
+    """
+    Writes Qt's data member 'QQuickGraphicsInfo::OpenGLContextProfile
+    QQuickGraphicsInfo::m_profile'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickGraphicsInfo.OpenGLContextProfile):
+      raise TypeException(
+          'm_profile', value, QQuickGraphicsInfo.OpenGLContextProfile)
+    #  writes the data member OpenGLContextProfile
+    #      QQuickGraphicsInfo::m_profile
+    self.uglySide.call(
+        'ritual_set_18QQuickGraphicsInfo9m_profile', value.value,
+    )
+
+  @m_renderableType.SET
+  def _setM_renderableType(self, value: RenderableType) -> None:
+    """
+    Writes Qt's data member 'QQuickGraphicsInfo::RenderableType
+    QQuickGraphicsInfo::m_renderableType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickGraphicsInfo.RenderableType):
+      raise TypeException(
+          'm_renderableType', value, QQuickGraphicsInfo.RenderableType)
+    #  writes the data member RenderableType
+    #      QQuickGraphicsInfo::m_renderableType
+    self.uglySide.call(
+        'ritual_set_18QQuickGraphicsInfo16m_renderableType', value.value,
+    )
 
   @overload(QQuickWindow)
   @overload(NoneType)

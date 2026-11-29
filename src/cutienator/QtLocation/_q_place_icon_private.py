@@ -16,8 +16,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..QtCore import QSharedData
+from ..occult import Rituals
+from ..QtCore import QMap, QSharedData
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QPlaceIconPrivate(QSharedData):
@@ -36,8 +46,10 @@ class QPlaceIconPrivate(QSharedData):
   -----------
 
   Every function of Qt's QPlaceIconPrivate that has a ritual and that Python
-  can call so far, 1 name in all: '__eq__'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: '__eq__'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QPlaceIconPrivate that
+  Python can read are attributes, 2 in all: 'manager', 'parameters'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +93,13 @@ class QPlaceIconPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceIconPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  manager = Field()
+  parameters = Field()
 
   #  Virtual Variables
 
@@ -88,9 +107,64 @@ class QPlaceIconPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @manager.GET
+  def _getManager(self) -> Optional[QPlaceManager]:
+    """
+    Reads Qt's data member 'QPlaceManager * QPlaceIconPrivate::manager'.
+    """
+    #  reads the data member QPlaceManager * QPlaceIconPrivate::manager
+    address = self.uglySide.call('ritual_get_17QPlaceIconPrivate7manager')
+    from . import QPlaceManager
+    return QPlaceManager._cuteAt(address)
+
+  @parameters.GET
+  def _getParameters(self) -> QMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantMap QPlaceIconPrivate::parameters' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPlaceIconPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariantMap QPlaceIconPrivate::parameters
+    address = self.uglySide.call(
+        'ritual_get_17QPlaceIconPrivate10parameters',
+    )
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @manager.SET
+  def _setManager(self, value: QPlaceManager) -> None:
+    """
+    Writes Qt's data member 'QPlaceManager * QPlaceIconPrivate::manager'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPlaceManager
+    if not isinstance(value, (QPlaceManager, NoneType)):
+      raise TypeException('manager', value, QPlaceManager, NoneType)
+    #  writes the data member QPlaceManager * QPlaceIconPrivate::manager
+    self.uglySide.call(
+        'ritual_set_17QPlaceIconPrivate7manager', self._addressOf(value),
+    )
+
+  @parameters.SET
+  def _setParameters(self, value: QMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantMap QPlaceIconPrivate::parameters'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QVariant](value)
+    if not isinstance(value, QMap[str, QVariant]):
+      raise TypeException('parameters', value, QMap[str, QVariant])
+    #  writes the data member QVariantMap QPlaceIconPrivate::parameters
+    self.uglySide.call(
+        'ritual_set_17QPlaceIconPrivate10parameters', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +173,18 @@ class QPlaceIconPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPlaceIconPrivate:
+    """
+    Gives a new QPlaceIconPrivate made by Qt's copy constructor: a C++
+    QPlaceIconPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlaceIconPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceIconPrivate:
+    """As '__copy__': C++ copies a QPlaceIconPrivate whole."""
+    return QPlaceIconPrivate(self)
 
   @overload(THIS)
   def __eq__(self, other: QPlaceIconPrivate) -> bool:
@@ -133,6 +219,42 @@ class QPlaceIconPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QPlaceIconPrivate::QPlaceIconPrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaceiconprivate.html#QPlaceIconPrivate
+    """
+    #  QPlaceIconPrivate::QPlaceIconPrivate()
+    self._noteCreation(QPlaceIconPrivate, lambda: Rituals.call(
+        'ritual_ZN17QPlaceIconPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaceIconPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceIconPrivate::QPlaceIconPrivate(const QPlaceIconPrivate &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaceiconprivate.html#QPlaceIconPrivate
+
+    Parameters
+    ----------
+
+    other : QPlaceIconPrivate
+      Passed on as a value: Qt reads the C++ QPlaceIconPrivate, which stays
+      Python's own.
+    """
+    #  QPlaceIconPrivate::QPlaceIconPrivate(const QPlaceIconPrivate &other)
+    self._noteCreation(QPlaceIconPrivate, lambda: Rituals.call(
+        'ritual_ZN17QPlaceIconPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

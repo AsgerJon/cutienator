@@ -25,3 +25,25 @@ void ritual_ZN19CppQVBarModelMapperD1Ev(CppQVBarModelMapper *self) {
 }
 
 #endif  // QT_CONFIG(charts_bar_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_bar_chart)
+
+//  CppQVBarModelMapper::CppQVBarModelMapper()
+extern "C" Q_DECL_EXPORT
+CppQVBarModelMapper *ritual_ZN19CppQVBarModelMapperC1Ev() {
+  return new CppQVBarModelMapper();
+}
+
+//  CppQVBarModelMapper::CppQVBarModelMapper(const CppQVBarModelMapper
+//      &other)
+extern "C" Q_DECL_EXPORT
+CppQVBarModelMapper *ritual_ZN19CppQVBarModelMapperC1ERKS_(
+    const CppQVBarModelMapper *other) {
+  return new CppQVBarModelMapper(*other);
+}
+
+#endif  // QT_CONFIG(charts_bar_chart)

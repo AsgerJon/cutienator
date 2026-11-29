@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -48,7 +50,11 @@ class QWebSocketHandshakeResponse(QObject):
   'canUpgrade', 'acceptedProtocol', 'acceptedExtension', 'acceptedVersion',
   'error', 'errorString', 'calculateAcceptKey', 'writeToStream'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QWebSocketHandshakeResponse that Python
+  can read are attributes, 8 in all: 'm_isValid', 'm_canUpgrade',
+  'm_response', 'm_acceptedProtocol', 'm_acceptedExtension',
+  'm_acceptedVersion', 'm_error', 'm_errorString'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,12 +115,115 @@ class QWebSocketHandshakeResponse(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebSocketHandshakeResponse, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_isValid = Field()
+  m_canUpgrade = Field()
+  m_response = Field()
+  m_acceptedProtocol = Field()
+  m_acceptedExtension = Field()
+  m_acceptedVersion = Field()
+  m_error = Field()
+  m_errorString = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_isValid.GET
+  def _getM_isValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketHandshakeResponse::m_isValid'.
+    """
+    #  reads the data member bool QWebSocketHandshakeResponse::m_isValid
+    return self.uglySide.call(
+        'ritual_get_27QWebSocketHandshakeResponse9m_isValid',
+    )
+
+  @m_canUpgrade.GET
+  def _getM_canUpgrade(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketHandshakeResponse::m_canUpgrade'.
+    """
+    #  reads the data member bool QWebSocketHandshakeResponse::m_canUpgrade
+    return self.uglySide.call(
+        'ritual_get_27QWebSocketHandshakeResponse12m_canUpgrade',
+    )
+
+  @m_response.GET
+  def _getM_response(self) -> str:
+    """
+    Reads Qt's data member 'QString QWebSocketHandshakeResponse::m_response'.
+    """
+    #  reads the data member QString QWebSocketHandshakeResponse::m_response
+    return self.uglySide.call(
+        'ritual_get_27QWebSocketHandshakeResponse10m_response',
+    )
+
+  @m_acceptedProtocol.GET
+  def _getM_acceptedProtocol(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QWebSocketHandshakeResponse::m_acceptedProtocol'.
+    """
+    #  reads the data member QString
+    #      QWebSocketHandshakeResponse::m_acceptedProtocol
+    return self.uglySide.call(
+        'ritual_get_27QWebSocketHandshakeResponse18m_acceptedProtocol',
+    )
+
+  @m_acceptedExtension.GET
+  def _getM_acceptedExtension(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QWebSocketHandshakeResponse::m_acceptedExtension'.
+    """
+    #  reads the data member QString
+    #      QWebSocketHandshakeResponse::m_acceptedExtension
+    return self.uglySide.call(
+        'ritual_get_27QWebSocketHandshakeResponse19m_acceptedExtension',
+    )
+
+  @m_acceptedVersion.GET
+  def _getM_acceptedVersion(self) -> QWebSocketProtocol.Version:
+    """
+    Reads Qt's data member 'QWebSocketProtocol::Version
+    QWebSocketHandshakeResponse::m_acceptedVersion'.
+    """
+    #  reads the data member QWebSocketProtocol::Version
+    #      QWebSocketHandshakeResponse::m_acceptedVersion
+    return QWebSocketProtocol.Version(self.uglySide.call(
+        'ritual_get_27QWebSocketHandshakeResponse17m_acceptedVersion',
+    ))
+
+  @m_error.GET
+  def _getM_error(self) -> QWebSocketProtocol.CloseCode:
+    """
+    Reads Qt's data member 'QWebSocketProtocol::CloseCode
+    QWebSocketHandshakeResponse::m_error'.
+    """
+    #  reads the data member QWebSocketProtocol::CloseCode
+    #      QWebSocketHandshakeResponse::m_error
+    return QWebSocketProtocol.CloseCode(self.uglySide.call(
+        'ritual_get_27QWebSocketHandshakeResponse7m_error',
+    ))
+
+  @m_errorString.GET
+  def _getM_errorString(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QWebSocketHandshakeResponse::m_errorString'.
+    """
+    #  reads the data member QString
+    #      QWebSocketHandshakeResponse::m_errorString
+    return self.uglySide.call(
+        'ritual_get_27QWebSocketHandshakeResponse13m_errorString',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -328,6 +437,125 @@ class QWebSocketHandshakeResponse(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_isValid.SET
+  def _setM_isValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketHandshakeResponse::m_isValid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isValid', value, bool)
+    #  writes the data member bool QWebSocketHandshakeResponse::m_isValid
+    self.uglySide.call(
+        'ritual_set_27QWebSocketHandshakeResponse9m_isValid', value,
+    )
+
+  @m_canUpgrade.SET
+  def _setM_canUpgrade(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketHandshakeResponse::m_canUpgrade'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_canUpgrade', value, bool)
+    #  writes the data member bool QWebSocketHandshakeResponse::m_canUpgrade
+    self.uglySide.call(
+        'ritual_set_27QWebSocketHandshakeResponse12m_canUpgrade', value,
+    )
+
+  @m_response.SET
+  def _setM_response(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QWebSocketHandshakeResponse::m_response'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_response', value, str)
+    #  writes the data member QString QWebSocketHandshakeResponse::m_response
+    self.uglySide.call(
+        'ritual_set_27QWebSocketHandshakeResponse10m_response', value,
+    )
+
+  @m_acceptedProtocol.SET
+  def _setM_acceptedProtocol(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QWebSocketHandshakeResponse::m_acceptedProtocol'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_acceptedProtocol', value, str)
+    #  writes the data member QString
+    #      QWebSocketHandshakeResponse::m_acceptedProtocol
+    self.uglySide.call(
+        'ritual_set_27QWebSocketHandshakeResponse18m_acceptedProtocol',
+        value,
+    )
+
+  @m_acceptedExtension.SET
+  def _setM_acceptedExtension(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QWebSocketHandshakeResponse::m_acceptedExtension'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_acceptedExtension', value, str)
+    #  writes the data member QString
+    #      QWebSocketHandshakeResponse::m_acceptedExtension
+    self.uglySide.call(
+        'ritual_set_27QWebSocketHandshakeResponse19m_acceptedExtension',
+        value,
+    )
+
+  @m_acceptedVersion.SET
+  def _setM_acceptedVersion(self, value: QWebSocketProtocol.Version) -> None:
+    """
+    Writes Qt's data member 'QWebSocketProtocol::Version
+    QWebSocketHandshakeResponse::m_acceptedVersion'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QWebSocketProtocol.Version):
+      raise TypeException(
+          'm_acceptedVersion', value, QWebSocketProtocol.Version)
+    #  writes the data member QWebSocketProtocol::Version
+    #      QWebSocketHandshakeResponse::m_acceptedVersion
+    self.uglySide.call(
+        'ritual_set_27QWebSocketHandshakeResponse17m_acceptedVersion',
+        value.value,
+    )
+
+  @m_error.SET
+  def _setM_error(self, value: QWebSocketProtocol.CloseCode) -> None:
+    """
+    Writes Qt's data member 'QWebSocketProtocol::CloseCode
+    QWebSocketHandshakeResponse::m_error'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QWebSocketProtocol.CloseCode):
+      raise TypeException('m_error', value, QWebSocketProtocol.CloseCode)
+    #  writes the data member QWebSocketProtocol::CloseCode
+    #      QWebSocketHandshakeResponse::m_error
+    self.uglySide.call(
+        'ritual_set_27QWebSocketHandshakeResponse7m_error', value.value,
+    )
+
+  @m_errorString.SET
+  def _setM_errorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QWebSocketHandshakeResponse::m_errorString'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_errorString', value, str)
+    #  writes the data member QString
+    #      QWebSocketHandshakeResponse::m_errorString
+    self.uglySide.call(
+        'ritual_set_27QWebSocketHandshakeResponse13m_errorString', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

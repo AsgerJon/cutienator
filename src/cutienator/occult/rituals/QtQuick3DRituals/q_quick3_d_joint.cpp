@@ -412,3 +412,81 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN13QQuick3DJoint12markAllDirtyEv(QQuick3DJoint *self) {
   static_cast<OwnQQuick3DJoint *>(self)->OwnQQuick3DJoint::markAllDirty();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member bool QQuick3DJoint::m_indexDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQuick3DJoint12m_indexDirty(QQuick3DJoint *self) {
+  return self->m_indexDirty;
+}
+
+//  writes the data member bool QQuick3DJoint::m_indexDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DJoint12m_indexDirty(
+    QQuick3DJoint *self,
+    bool value) {
+  self->m_indexDirty = value;
+}
+
+//  reads the data member bool QQuick3DJoint::m_skeletonRootDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQuick3DJoint19m_skeletonRootDirty(QQuick3DJoint *self) {
+  return self->m_skeletonRootDirty;
+}
+
+//  writes the data member bool QQuick3DJoint::m_skeletonRootDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DJoint19m_skeletonRootDirty(
+    QQuick3DJoint *self,
+    bool value) {
+  self->m_skeletonRootDirty = value;
+}
+
+//  reads the data member int QQuick3DJoint::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QQuick3DJoint7m_index(QQuick3DJoint *self) {
+  return self->m_index;
+}
+
+//  writes the data member int QQuick3DJoint::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DJoint7m_index(QQuick3DJoint *self, int value) {
+  self->m_index = value;
+}
+
+//  reads the data member QQuick3DSkeleton * QQuick3DJoint::m_skeletonRoot
+extern "C" Q_DECL_EXPORT
+QQuick3DSkeleton *ritual_get_13QQuick3DJoint14m_skeletonRoot(
+    QQuick3DJoint *self) {
+  return self->m_skeletonRoot;
+}
+
+//  writes the data member QQuick3DSkeleton * QQuick3DJoint::m_skeletonRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DJoint14m_skeletonRoot(
+    QQuick3DJoint *self,
+    QQuick3DSkeleton *value) {
+  self->m_skeletonRoot = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuick3DJoint::m_skeletonConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_13QQuick3DJoint20m_skeletonConnection(
+    QQuick3DJoint *self) {
+  return &self->m_skeletonConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuick3DJoint::m_skeletonConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DJoint20m_skeletonConnection(
+    QQuick3DJoint *self,
+    const QMetaObject::Connection *value) {
+  self->m_skeletonConnection = *value;
+}

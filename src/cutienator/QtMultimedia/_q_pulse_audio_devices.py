@@ -60,6 +60,9 @@ class QPulseAudioDevices(QPlatformAudioDevices):
 
   - Qt's 'QPulseAudioDevices::~QPulseAudioDevices()': the destructor: Python
     never removes a C++ QPulseAudioDevices.
+  - Qt's 'reads the data member QPulseAudioContextManager *
+    QPulseAudioDevices::pulseEngine': gives 'QPulseAudioContextManager',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

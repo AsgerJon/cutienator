@@ -141,6 +141,8 @@
     "ritual_ZNK25QSSGRenderableObjectFlags25isMotionVectorParticipantEv": [
       "bool", "address"
     ],
-    "ritual_ZN25QSSGRenderableObjectFlagsD1Ev": ["nothing", "address"]
+    "ritual_ZN25QSSGRenderableObjectFlagsD1Ev": ["nothing", "address"],
+    "ritual_ZN25QSSGRenderableObjectFlagsC1Ev": ["address"],
+    "ritual_ZN25QSSGRenderableObjectFlagsC1ERKS_": ["address", "address"]
   }
 }

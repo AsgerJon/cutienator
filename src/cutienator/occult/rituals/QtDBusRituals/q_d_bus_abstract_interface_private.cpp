@@ -414,3 +414,153 @@ void ritual_ZN29QDBusAbstractInterfacePrivate22_q_serviceOwnerChangedERK7QString
 #endif  // !defined(QT_NO_DBUS)
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+#include <QtDBus/qdbuserror.h>
+
+//  reads the data member QDBusConnection
+//      QDBusAbstractInterfacePrivate::connection
+extern "C" Q_DECL_EXPORT
+QDBusConnection *ritual_get_29QDBusAbstractInterfacePrivate10connection(
+    QDBusAbstractInterfacePrivate *self) {
+  return &self->connection;
+}
+
+//  writes the data member QDBusConnection
+//      QDBusAbstractInterfacePrivate::connection
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDBusAbstractInterfacePrivate10connection(
+    QDBusAbstractInterfacePrivate *self,
+    const QDBusConnection *value) {
+  self->connection = *value;
+}
+
+//  reads the data member QString QDBusAbstractInterfacePrivate::service
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QDBusAbstractInterfacePrivate7service(
+    QDBusAbstractInterfacePrivate *self) {
+  return new QString(self->service);
+}
+
+//  writes the data member QString QDBusAbstractInterfacePrivate::service
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDBusAbstractInterfacePrivate7service(
+    QDBusAbstractInterfacePrivate *self,
+    const QString *value) {
+  self->service = *value;
+}
+
+//  reads the data member QString QDBusAbstractInterfacePrivate::currentOwner
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QDBusAbstractInterfacePrivate12currentOwner(
+    QDBusAbstractInterfacePrivate *self) {
+  return new QString(self->currentOwner);
+}
+
+//  writes the data member QString
+//      QDBusAbstractInterfacePrivate::currentOwner
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDBusAbstractInterfacePrivate12currentOwner(
+    QDBusAbstractInterfacePrivate *self,
+    const QString *value) {
+  self->currentOwner = *value;
+}
+
+//  reads the data member QString QDBusAbstractInterfacePrivate::path
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QDBusAbstractInterfacePrivate4path(
+    QDBusAbstractInterfacePrivate *self) {
+  return new QString(self->path);
+}
+
+//  writes the data member QString QDBusAbstractInterfacePrivate::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDBusAbstractInterfacePrivate4path(
+    QDBusAbstractInterfacePrivate *self,
+    const QString *value) {
+  self->path = *value;
+}
+
+//  reads the data member QString QDBusAbstractInterfacePrivate::interface
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QDBusAbstractInterfacePrivate9interface(
+    QDBusAbstractInterfacePrivate *self) {
+  return new QString(self->interface);
+}
+
+//  writes the data member QString QDBusAbstractInterfacePrivate::interface
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDBusAbstractInterfacePrivate9interface(
+    QDBusAbstractInterfacePrivate *self,
+    const QString *value) {
+  self->interface = *value;
+}
+
+//  reads the data member QDBusError QDBusAbstractInterfacePrivate::lastError
+extern "C" Q_DECL_EXPORT
+QDBusError *ritual_get_29QDBusAbstractInterfacePrivate9lastError(
+    QDBusAbstractInterfacePrivate *self) {
+  return &self->lastError;
+}
+
+//  writes the data member QDBusError
+//      QDBusAbstractInterfacePrivate::lastError
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDBusAbstractInterfacePrivate9lastError(
+    QDBusAbstractInterfacePrivate *self,
+    const QDBusError *value) {
+  self->lastError = *value;
+}
+
+//  reads the data member int QDBusAbstractInterfacePrivate::timeout
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QDBusAbstractInterfacePrivate7timeout(
+    QDBusAbstractInterfacePrivate *self) {
+  return self->timeout;
+}
+
+//  writes the data member int QDBusAbstractInterfacePrivate::timeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDBusAbstractInterfacePrivate7timeout(
+    QDBusAbstractInterfacePrivate *self,
+    int value) {
+  self->timeout = value;
+}
+
+//  reads the data member bool
+//      QDBusAbstractInterfacePrivate::interactiveAuthorizationAllowed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QDBusAbstractInterfacePrivate31interactiveAuthorizationAllowed(
+    QDBusAbstractInterfacePrivate *self) {
+  return self->interactiveAuthorizationAllowed;
+}
+
+//  writes the data member bool
+//      QDBusAbstractInterfacePrivate::interactiveAuthorizationAllowed
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDBusAbstractInterfacePrivate31interactiveAuthorizationAllowed(
+    QDBusAbstractInterfacePrivate *self,
+    bool value) {
+  self->interactiveAuthorizationAllowed = value;
+}
+
+//  reads the data member bool QDBusAbstractInterfacePrivate::isValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QDBusAbstractInterfacePrivate7isValid(
+    QDBusAbstractInterfacePrivate *self) {
+  return self->isValid;
+}
+
+//  writes the data member bool QDBusAbstractInterfacePrivate::isValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDBusAbstractInterfacePrivate7isValid(
+    QDBusAbstractInterfacePrivate *self,
+    bool value) {
+  self->isValid = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

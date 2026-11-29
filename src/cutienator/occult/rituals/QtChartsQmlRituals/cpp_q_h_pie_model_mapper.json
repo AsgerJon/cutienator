@@ -8,6 +8,8 @@
     "ritual_ZN19CppQHPieModelMapper20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19CppQHPieModelMapperD1Ev": ["nothing", "address"]
+    "ritual_ZN19CppQHPieModelMapperD1Ev": ["nothing", "address"],
+    "ritual_ZN19CppQHPieModelMapperC1Ev": ["address"],
+    "ritual_ZN19CppQHPieModelMapperC1ERKS_": ["address", "address"]
   }
 }

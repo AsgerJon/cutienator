@@ -39,6 +39,14 @@
     ],
     "ritual_take_QSvgAnimateNode": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK15QSvgAnimateNode13animationTypeEv": ["int", "address"],
-    "ritual_own_ZNK15QSvgAnimateNode8isActiveEv": ["bool", "address"]
+    "ritual_own_ZNK15QSvgAnimateNode8isActiveEv": ["bool", "address"],
+    "ritual_get_15QSvgAnimateNode5m_end": ["double", "address"],
+    "ritual_set_15QSvgAnimateNode5m_end": ["nothing", "address", "double"],
+    "ritual_get_15QSvgAnimateNode6m_fill": ["int", "address"],
+    "ritual_set_15QSvgAnimateNode6m_fill": ["nothing", "address", "int"],
+    "ritual_get_15QSvgAnimateNode10m_additive": ["int", "address"],
+    "ritual_set_15QSvgAnimateNode10m_additive": ["nothing", "address", "int"],
+    "ritual_get_15QSvgAnimateNode8m_linkId": ["text", "address"],
+    "ritual_set_15QSvgAnimateNode8m_linkId": ["nothing", "address", "text"]
   }
 }

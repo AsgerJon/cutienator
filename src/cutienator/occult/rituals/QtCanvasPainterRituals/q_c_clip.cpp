@@ -12,3 +12,46 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QCClipD1Ev(QCClip *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qtransform.h>
+#include <QtCore/qrect.h>
+
+//  QCClip::QCClip()
+extern "C" Q_DECL_EXPORT
+QCClip *ritual_ZN6QCClipC1Ev() {
+  return new QCClip();
+}
+
+//  QCClip::QCClip(const QCClip &other)
+extern "C" Q_DECL_EXPORT
+QCClip *ritual_ZN6QCClipC1ERKS_(const QCClip *other) {
+  return new QCClip(*other);
+}
+
+//  reads the data member QTransform QCClip::transform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_6QCClip9transform(QCClip *self) {
+  return &self->transform;
+}
+
+//  writes the data member QTransform QCClip::transform
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QCClip9transform(QCClip *self, const QTransform *value) {
+  self->transform = *value;
+}
+
+//  reads the data member QRectF QCClip::rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_6QCClip4rect(QCClip *self) {
+  return &self->rect;
+}
+
+//  writes the data member QRectF QCClip::rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QCClip4rect(QCClip *self, const QRectF *value) {
+  self->rect = *value;
+}

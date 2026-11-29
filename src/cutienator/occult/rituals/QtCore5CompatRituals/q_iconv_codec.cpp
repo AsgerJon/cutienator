@@ -624,3 +624,27 @@ void ritual_drop_QIconvCodec__iconv_t(iconv_t *self) {
 
 #endif  // QT_CONFIG(iconv)
 #endif  // QT_CONFIG(iconv) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(iconv) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+#if QT_CONFIG(iconv)
+
+//  reads the data member QTextCodec * QIconvCodec::utf16Codec
+extern "C" Q_DECL_EXPORT
+QTextCodec *ritual_get_11QIconvCodec10utf16Codec(QIconvCodec *self) {
+  return self->utf16Codec;
+}
+
+//  writes the data member QTextCodec * QIconvCodec::utf16Codec
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QIconvCodec10utf16Codec(
+    QIconvCodec *self,
+    QTextCodec *value) {
+  self->utf16Codec = value;
+}
+
+#endif  // QT_CONFIG(iconv)
+#endif  // QT_CONFIG(iconv) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)

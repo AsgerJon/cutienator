@@ -50,6 +50,34 @@
     ],
     "ritual_drop_QConfFileSettingsPrivate__std_optional_QVariant": [
       "nothing", "address"
+    ],
+    "ritual_get_24QConfFileSettingsPrivate9confFiles": ["address", "address"],
+    "ritual_set_24QConfFileSettingsPrivate9confFiles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QConfFileSettingsPrivate8readFunc": ["address", "address"],
+    "ritual_set_24QConfFileSettingsPrivate8readFunc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QConfFileSettingsPrivate9writeFunc": ["address", "address"],
+    "ritual_set_24QConfFileSettingsPrivate9writeFunc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QConfFileSettingsPrivate9extension": ["text", "address"],
+    "ritual_set_24QConfFileSettingsPrivate9extension": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QConfFileSettingsPrivate15caseSensitivity": [
+      "int", "address"
+    ],
+    "ritual_set_24QConfFileSettingsPrivate15caseSensitivity": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QConfFileSettingsPrivate12nextPosition": [
+      "long long", "address"
+    ],
+    "ritual_set_24QConfFileSettingsPrivate12nextPosition": [
+      "nothing", "address", "long long"
     ]
   }
 }

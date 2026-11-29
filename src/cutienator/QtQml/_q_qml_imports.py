@@ -14,12 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -55,12 +58,16 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlImports that has a ritual and that Python can
-  call so far, 17 names in all: 'tr', 'setBaseUrl', 'baseUrl',
-  'populateCache', 'completeQmldirPaths', 'versionString', 'isLocal',
+  call so far, 19 names in all: 'tr', 'setBaseUrl', 'baseUrl',
+  'populateCache', 'resolvedScripts', 'resolvedCompositeSingletons',
+  'completeQmldirPaths', 'versionString', 'isLocal',
   'urlFromLocalFileOrQrcOrUrl', 'setDesignerSupportRequired', 'validVersion',
   'moduleNotFoundError', 'redirectQmldirContent', 'insertImport',
   'importNamespace', 'findQualifiedNamespace', 'registerBuiltinModuleTypes',
-  'resolvedUri'. It can be made from Python, in 1 way; see '__init__'.
+  'resolvedUri'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQmlImports that Python can read are attributes, 3 in
+  all: 'm_baseUrl', 'm_base', 'm_unqualifiedset'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,11 +98,6 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     &prefix, const QString &qmldirIdentifier, const QString &qmldirUrl,
     QList<QQmlError> *errors)': names 'QList<QQmlError>', which has no cute
     class yet.
-  - Qt's 'QList<ScriptReference> QQmlImports::resolvedScripts() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'QList<CompositeSingletonReference>
-    QQmlImports::resolvedCompositeSingletons() const': gives a type Python
-    has no way to take yet.
   - Qt's 'bool QQmlImports::resolveType(QQmlTypeLoader *typeLoader, const
     QHashedStringRef &type, QTypeRevision *version_return, QQmlType
     *type_return, QList<QQmlError> *errors, QQmlType::RegistrationType
@@ -132,9 +134,8 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     'addFileImport', 'addImplicitImport', 'addImportToNamespace',
     'addInlineComponentImport', 'addLibraryImport', 'finalizeImport',
     'getQmldirContent', 'importExtension', 'resolveType',
-    'resolvedCompositeSingletons', 'resolvedScripts', 'updateQmldirContent',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'updateQmldirContent', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlImports, each a class in here as in C++,
@@ -178,9 +179,11 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlImports::CompositeSingletonReference yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QQmlImports::CompositeSingletonReference yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlImports::CompositeSingletonReference that Python can read are
+    attributes, 3 in all: 'typeName', 'prefix', 'version'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -229,6 +232,15 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlImports::CompositeSingletonReference,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    typeName = Field()
+    prefix = Field()
+    version = Field()
 
     #  Virtual Variables
 
@@ -236,9 +248,99 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @typeName.GET
+    def _getTypeName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlImports::CompositeSingletonReference::typeName'.
+      """
+      #  reads the data member QString
+      #      QQmlImports::CompositeSingletonReference::typeName
+      return self.uglySide.call(
+          'ritual_get_11QQmlImports27CompositeSingletonReference8typeName',
+      )
+
+    @prefix.GET
+    def _getPrefix(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlImports::CompositeSingletonReference::prefix'.
+      """
+      #  reads the data member QString
+      #      QQmlImports::CompositeSingletonReference::prefix
+      return self.uglySide.call(
+          'ritual_get_11QQmlImports27CompositeSingletonReference6prefix',
+      )
+
+    @version.GET
+    def _getVersion(self) -> QTypeRevision:
+      """
+      Reads Qt's data member 'QTypeRevision
+      QQmlImports::CompositeSingletonReference::version' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQmlImports::CompositeSingletonReference. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QTypeRevision
+      #      QQmlImports::CompositeSingletonReference::version
+      address = self.uglySide.call(
+          'ritual_get_11QQmlImports27CompositeSingletonReference7version',
+      )
+      from ..QtCore import QTypeRevision
+      return QTypeRevision._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @typeName.SET
+    def _setTypeName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlImports::CompositeSingletonReference::typeName'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('typeName', value, str)
+      #  writes the data member QString
+      #      QQmlImports::CompositeSingletonReference::typeName
+      self.uglySide.call(
+          'ritual_set_11QQmlImports27CompositeSingletonReference8typeName',
+          value,
+      )
+
+    @prefix.SET
+    def _setPrefix(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlImports::CompositeSingletonReference::prefix'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('prefix', value, str)
+      #  writes the data member QString
+      #      QQmlImports::CompositeSingletonReference::prefix
+      self.uglySide.call(
+          'ritual_set_11QQmlImports27CompositeSingletonReference6prefix',
+          value,
+      )
+
+    @version.SET
+    def _setVersion(self, value: QTypeRevision) -> None:
+      """
+      Writes Qt's data member 'QTypeRevision
+      QQmlImports::CompositeSingletonReference::version'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QTypeRevision
+      if not isinstance(value, QTypeRevision):
+        raise TypeException('version', value, QTypeRevision)
+      #  writes the data member QTypeRevision
+      #      QQmlImports::CompositeSingletonReference::version
+      self.uglySide.call(
+          'ritual_set_11QQmlImports27CompositeSingletonReference7version',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,9 +350,68 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> CompositeSingletonReference:
+      """
+      Gives a new QQmlImports::CompositeSingletonReference made by Qt's copy
+      constructor: a C++ QQmlImports::CompositeSingletonReference of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlImports.CompositeSingletonReference(self)
+
+    def __deepcopy__(self, memo: dict) -> CompositeSingletonReference:
+      """As '__copy__': C++ copies a QQmlImports::CompositeSingletonReference whole."""
+      return QQmlImports.CompositeSingletonReference(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlImports::CompositeSingletonReference::CompositeSingletonReference(
+      )', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlimports-compositesingletonreference.html
+      """
+      #  QQmlImports::CompositeSingletonReference::
+      #      CompositeSingletonReference()
+      self._noteCreation(
+          QQmlImports.CompositeSingletonReference, lambda: Rituals.call(
+              'ritual_ZN11QQmlImports27CompositeSingletonReferenceC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlImports.CompositeSingletonReference,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlImports::CompositeSingletonReference::CompositeSingletonReference(
+      const QQmlImports::CompositeSingletonReference &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlimports-compositesingletonreference.html
+
+      Parameters
+      ----------
+
+      other : QQmlImports.CompositeSingletonReference
+        Passed on as a value: Qt reads the C++
+        QQmlImports::CompositeSingletonReference, which stays Python's own.
+      """
+      #  QQmlImports::CompositeSingletonReference::
+      #      CompositeSingletonReference(const
+      #      QQmlImports::CompositeSingletonReference &other)
+      self._noteCreation(
+          QQmlImports.CompositeSingletonReference, lambda: Rituals.call(
+              'ritual_ZN11QQmlImports27CompositeSingletonReferenceC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,6 +433,20 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QQmlImports::CompositeSingletonReference>': the list of
+  #  QQmlImports::CompositeSingletonReference, which
+  #  'QList[CompositeSingletonReference]' gives. It is made here, so that
+  #  there is one as soon as there can be a
+  #  QQmlImports::CompositeSingletonReference.
+  QList.createKind(
+      CompositeSingletonReference, 'value',
+      make='ritual_list_make_QQmlImports__CompositeSingletonReference',
+      add='ritual_list_add_QQmlImports__CompositeSingletonReference',
+      size='ritual_list_size_QQmlImports__CompositeSingletonReference',
+      at='ritual_list_at_QQmlImports__CompositeSingletonReference',
+      drop='ritual_list_drop_QQmlImports__CompositeSingletonReference',
+  )
+
   class ScriptReference(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QQmlImports::ScriptReference: a plain Python object
@@ -285,9 +460,11 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlImports::ScriptReference yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQmlImports::ScriptReference yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlImports::ScriptReference that Python can read are attributes, 4 in
+    all: 'nameSpace', 'qualifier', 'fileName', 'location'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -332,6 +509,16 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlImports::ScriptReference, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    nameSpace = Field()
+    qualifier = Field()
+    fileName = Field()
+    location = Field()
 
     #  Virtual Variables
 
@@ -339,9 +526,123 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @nameSpace.GET
+    def _getNameSpace(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlImports::ScriptReference::nameSpace'.
+      """
+      #  reads the data member QString
+      #      QQmlImports::ScriptReference::nameSpace
+      return self.uglySide.call(
+          'ritual_get_11QQmlImports15ScriptReference9nameSpace',
+      )
+
+    @qualifier.GET
+    def _getQualifier(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlImports::ScriptReference::qualifier'.
+      """
+      #  reads the data member QString
+      #      QQmlImports::ScriptReference::qualifier
+      return self.uglySide.call(
+          'ritual_get_11QQmlImports15ScriptReference9qualifier',
+      )
+
+    @fileName.GET
+    def _getFileName(self) -> QUrl:
+      """
+      Reads Qt's data member 'QUrl QQmlImports::ScriptReference::fileName' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQmlImports::ScriptReference. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QUrl QQmlImports::ScriptReference::fileName
+      address = self.uglySide.call(
+          'ritual_get_11QQmlImports15ScriptReference8fileName',
+      )
+      from ..QtCore import QUrl
+      return QUrl._cuteInside(address, self)
+
+    @location.GET
+    def _getLocation(self) -> QUrl:
+      """
+      Reads Qt's data member 'QUrl QQmlImports::ScriptReference::location' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQmlImports::ScriptReference. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QUrl QQmlImports::ScriptReference::location
+      address = self.uglySide.call(
+          'ritual_get_11QQmlImports15ScriptReference8location',
+      )
+      from ..QtCore import QUrl
+      return QUrl._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @nameSpace.SET
+    def _setNameSpace(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlImports::ScriptReference::nameSpace'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('nameSpace', value, str)
+      #  writes the data member QString
+      #      QQmlImports::ScriptReference::nameSpace
+      self.uglySide.call(
+          'ritual_set_11QQmlImports15ScriptReference9nameSpace', value,
+      )
+
+    @qualifier.SET
+    def _setQualifier(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlImports::ScriptReference::qualifier'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('qualifier', value, str)
+      #  writes the data member QString
+      #      QQmlImports::ScriptReference::qualifier
+      self.uglySide.call(
+          'ritual_set_11QQmlImports15ScriptReference9qualifier', value,
+      )
+
+    @fileName.SET
+    def _setFileName(self, value: QUrl) -> None:
+      """
+      Writes Qt's data member 'QUrl QQmlImports::ScriptReference::fileName'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QUrl
+      if not isinstance(value, QUrl):
+        raise TypeException('fileName', value, QUrl)
+      #  writes the data member QUrl QQmlImports::ScriptReference::fileName
+      self.uglySide.call(
+          'ritual_set_11QQmlImports15ScriptReference8fileName',
+          self._valueOf(value),
+      )
+
+    @location.SET
+    def _setLocation(self, value: QUrl) -> None:
+      """
+      Writes Qt's data member 'QUrl QQmlImports::ScriptReference::location'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QUrl
+      if not isinstance(value, QUrl):
+        raise TypeException('location', value, QUrl)
+      #  writes the data member QUrl QQmlImports::ScriptReference::location
+      self.uglySide.call(
+          'ritual_set_11QQmlImports15ScriptReference8location',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,9 +652,61 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ScriptReference:
+      """
+      Gives a new QQmlImports::ScriptReference made by Qt's copy constructor:
+      a C++ QQmlImports::ScriptReference of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQmlImports.ScriptReference(self)
+
+    def __deepcopy__(self, memo: dict) -> ScriptReference:
+      """As '__copy__': C++ copies a QQmlImports::ScriptReference whole."""
+      return QQmlImports.ScriptReference(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlImports::ScriptReference::ScriptReference()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlimports-scriptreference.html#ScriptReference
+      """
+      #  QQmlImports::ScriptReference::ScriptReference()
+      self._noteCreation(QQmlImports.ScriptReference, lambda: Rituals.call(
+          'ritual_ZN11QQmlImports15ScriptReferenceC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlImports.ScriptReference) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlImports::ScriptReference::ScriptReference(const
+      QQmlImports::ScriptReference &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlimports-scriptreference.html#ScriptReference
+
+      Parameters
+      ----------
+
+      other : QQmlImports.ScriptReference
+        Passed on as a value: Qt reads the C++ QQmlImports::ScriptReference,
+        which stays Python's own.
+      """
+      #  QQmlImports::ScriptReference::ScriptReference(const
+      #      QQmlImports::ScriptReference &other)
+      self._noteCreation(QQmlImports.ScriptReference, lambda: Rituals.call(
+          'ritual_ZN11QQmlImports15ScriptReferenceC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -374,6 +727,19 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlImports::ScriptReference>': the list of
+  #  QQmlImports::ScriptReference, which 'QList[ScriptReference]' gives. It
+  #  is made here, so that there is one as soon as there can be a
+  #  QQmlImports::ScriptReference.
+  QList.createKind(
+      ScriptReference, 'value',
+      make='ritual_list_make_QQmlImports__ScriptReference',
+      add='ritual_list_add_QQmlImports__ScriptReference',
+      size='ritual_list_size_QQmlImports__ScriptReference',
+      at='ritual_list_at_QQmlImports__ScriptReference',
+      drop='ritual_list_drop_QQmlImports__ScriptReference',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -751,12 +1117,56 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlImports, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_baseUrl = Field()
+  m_base = Field()
+  m_unqualifiedset = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_baseUrl.GET
+  def _getM_baseUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQmlImports::m_baseUrl' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlImports. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QQmlImports::m_baseUrl
+    address = self.uglySide.call('ritual_get_11QQmlImports9m_baseUrl')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_base.GET
+  def _getM_base(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlImports::m_base'.
+    """
+    #  reads the data member QString QQmlImports::m_base
+    return self.uglySide.call('ritual_get_11QQmlImports6m_base')
+
+  @m_unqualifiedset.GET
+  def _getM_unqualifiedset(self) -> QQmlImportNamespace:
+    """
+    Reads Qt's data member 'QQmlImportNamespace
+    QQmlImports::m_unqualifiedset' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQmlImports. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlImportNamespace
+    #      QQmlImports::m_unqualifiedset
+    address = self.uglySide.call(
+        'ritual_get_11QQmlImports16m_unqualifiedset',
+    )
+    from . import QQmlImportNamespace
+    return QQmlImportNamespace._cuteInside(address, self)
 
   def baseUrl(self) -> QUrl:
     """
@@ -774,6 +1184,47 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK11QQmlImports7baseUrlEv')
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
+
+  def resolvedScripts(self) -> QList[ScriptReference]:
+    """
+    Calls Qt's 'QList<ScriptReference> QQmlImports::resolvedScripts() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlimports.html#resolvedScripts
+
+    Returns
+    -------
+
+    QList[ScriptReference]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<ScriptReference> QQmlImports::resolvedScripts() const
+    address = self.uglySide.call(
+        'ritual_ZNK11QQmlImports15resolvedScriptsEv',
+    )
+    return QList[QQmlImports.ScriptReference]._cuteOwning(address)
+
+  def resolvedCompositeSingletons(
+      self,
+  ) -> QList[CompositeSingletonReference]:
+    """
+    Calls Qt's 'QList<CompositeSingletonReference>
+    QQmlImports::resolvedCompositeSingletons() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlimports.html#resolvedCompositeSingletons
+
+    Returns
+    -------
+
+    QList[CompositeSingletonReference]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<CompositeSingletonReference>
+    #      QQmlImports::resolvedCompositeSingletons() const
+    address = self.uglySide.call(
+        'ritual_ZNK11QQmlImports27resolvedCompositeSingletonsEv',
+    )
+    return QList[QQmlImports.CompositeSingletonReference]._cuteOwning(address)
 
   @overload(QHashedStringRef)
   def findQualifiedNamespace(
@@ -814,6 +1265,47 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_baseUrl.SET
+  def _setM_baseUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQmlImports::m_baseUrl'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_baseUrl', value, QUrl)
+    #  writes the data member QUrl QQmlImports::m_baseUrl
+    self.uglySide.call(
+        'ritual_set_11QQmlImports9m_baseUrl', self._valueOf(value),
+    )
+
+  @m_base.SET
+  def _setM_base(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlImports::m_base'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_base', value, str)
+    #  writes the data member QString QQmlImports::m_base
+    self.uglySide.call('ritual_set_11QQmlImports6m_base', value)
+
+  @m_unqualifiedset.SET
+  def _setM_unqualifiedset(self, value: QQmlImportNamespace) -> None:
+    """
+    Writes Qt's data member 'QQmlImportNamespace
+    QQmlImports::m_unqualifiedset'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlImportNamespace
+    if not isinstance(value, QQmlImportNamespace):
+      raise TypeException('m_unqualifiedset', value, QQmlImportNamespace)
+    #  writes the data member QQmlImportNamespace
+    #      QQmlImports::m_unqualifiedset
+    self.uglySide.call(
+        'ritual_set_11QQmlImports16m_unqualifiedset', self._valueOf(value),
+    )
 
   @overload(QUrl)
   @overload(QUrl, str)
@@ -1149,30 +1641,6 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
         "QQmlType::RegistrationType registrationType, bool "
         "*typeRecursionDetected) const': names 'QList<QQmlError>', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def resolvedCompositeSingletons(*__, **_) -> Never:
-    """
-    Qt's 'QList<CompositeSingletonReference>
-    QQmlImports::resolvedCompositeSingletons() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlImports.resolvedCompositeSingletons' has no cute function "
-        "yet. Qt's 'QList<CompositeSingletonReference> "
-        "QQmlImports::resolvedCompositeSingletons() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def resolvedScripts(*__, **_) -> Never:
-    """
-    Qt's 'QList<ScriptReference> QQmlImports::resolvedScripts() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlImports.resolvedScripts' has no cute function yet. Qt's "
-        "'QList<ScriptReference> QQmlImports::resolvedScripts() const': "
-        "gives a type Python has no way to take yet.")
 
   @staticmethod
   def updateQmldirContent(*__, **_) -> Never:

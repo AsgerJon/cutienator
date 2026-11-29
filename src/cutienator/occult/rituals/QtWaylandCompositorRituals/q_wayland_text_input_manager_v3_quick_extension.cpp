@@ -105,3 +105,37 @@ void ritual_drop_QWaylandTextInputManagerV3QuickExtension__QQmlListProperty_QObj
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  QWaylandTextInputManagerV3QuickExtension::QWaylandTextInputManagerV3Quick
+//      Extension()
+extern "C" Q_DECL_EXPORT
+QWaylandTextInputManagerV3QuickExtension *ritual_ZN40QWaylandTextInputManagerV3QuickExtensionC1Ev() {
+  return new QWaylandTextInputManagerV3QuickExtension();
+}
+
+//  reads the data member QList<QObject *>
+//      QWaylandTextInputManagerV3QuickExtension::m_objects
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_40QWaylandTextInputManagerV3QuickExtension9m_objects(
+    QWaylandTextInputManagerV3QuickExtension *self) {
+  return &self->m_objects;
+}
+
+//  writes the data member QList<QObject *>
+//      QWaylandTextInputManagerV3QuickExtension::m_objects
+extern "C" Q_DECL_EXPORT
+void ritual_set_40QWaylandTextInputManagerV3QuickExtension9m_objects(
+    QWaylandTextInputManagerV3QuickExtension *self,
+    const QList<QObject *> *value) {
+  self->m_objects = *value;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)

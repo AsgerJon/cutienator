@@ -308,6 +308,33 @@ class Ugly:
     RuntimeError
       An address has been set on this Ugly already.
     """
+    self.setInnerAddress(address)
+    type(self).__by_address__[address] = self
+
+  def setInnerAddress(self, address: int) -> None:
+    """
+    Tells this Ugly where its C++ object is, for an object that lives
+    inside another, as a data member of a struct read in place, without
+    letting 'Ugly.at' find it by that address. The address of the first
+    member of a struct is the address of the struct itself, and 'Ugly.at'
+    must keep giving the struct for it. Such an object is reached through
+    the one it lives in, never by its address alone.
+
+    It can be called once, as 'setAddress': an Ugly stands for one C++
+    object for as long as it exists.
+
+    Raises
+    ------
+
+    TypeException
+      'address' is not an 'int'.
+
+    ValueError
+      'address' is zero or negative, which is no place in memory.
+
+    RuntimeError
+      An address has been set on this Ugly already.
+    """
     if isinstance(address, bool) or not isinstance(address, int):
       raise TypeException('address', address, int)
     if address <= 0:
@@ -320,7 +347,6 @@ class Ugly:
       info = infoSpec % (hex(self.__cpp_address__), hex(address))
       raise RuntimeError(' '.join(info.split()))
     self.__cpp_address__ = address
-    type(self).__by_address__[address] = self
 
   def setPartName(self, partName: str) -> None:
     """

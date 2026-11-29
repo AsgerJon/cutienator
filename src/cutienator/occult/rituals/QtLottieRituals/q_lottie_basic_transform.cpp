@@ -458,3 +458,73 @@ void ritual_drop_QLottieBasicTransform__QLottieProperty2D_QPointF(
     QLottieProperty2D<QPointF> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QLottieSpatialProperty
+//      QLottieBasicTransform::m_anchorPoint
+extern "C" Q_DECL_EXPORT
+QLottieSpatialProperty *ritual_get_21QLottieBasicTransform13m_anchorPoint(
+    QLottieBasicTransform *self) {
+  return &self->m_anchorPoint;
+}
+
+//  writes the data member QLottieSpatialProperty
+//      QLottieBasicTransform::m_anchorPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieBasicTransform13m_anchorPoint(
+    QLottieBasicTransform *self,
+    const QLottieSpatialProperty *value) {
+  self->m_anchorPoint = *value;
+}
+
+//  reads the data member bool QLottieBasicTransform::m_splitPosition
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QLottieBasicTransform15m_splitPosition(
+    QLottieBasicTransform *self) {
+  return self->m_splitPosition;
+}
+
+//  writes the data member bool QLottieBasicTransform::m_splitPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieBasicTransform15m_splitPosition(
+    QLottieBasicTransform *self,
+    bool value) {
+  self->m_splitPosition = value;
+}
+
+//  reads the data member QLottieSpatialProperty
+//      QLottieBasicTransform::m_position
+extern "C" Q_DECL_EXPORT
+QLottieSpatialProperty *ritual_get_21QLottieBasicTransform10m_position(
+    QLottieBasicTransform *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QLottieSpatialProperty
+//      QLottieBasicTransform::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieBasicTransform10m_position(
+    QLottieBasicTransform *self,
+    const QLottieSpatialProperty *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member bool
+//      QLottieBasicTransform::m_hasLinkedLayerTransform
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QLottieBasicTransform25m_hasLinkedLayerTransform(
+    QLottieBasicTransform *self) {
+  return self->m_hasLinkedLayerTransform;
+}
+
+//  writes the data member bool
+//      QLottieBasicTransform::m_hasLinkedLayerTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieBasicTransform25m_hasLinkedLayerTransform(
+    QLottieBasicTransform *self,
+    bool value) {
+  self->m_hasLinkedLayerTransform = value;
+}

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -56,7 +57,7 @@ class QSwipeGestureRecognizer(QGestureRecognizer):
 
   Every function of Qt's QSwipeGestureRecognizer that has a ritual and that
   Python can call so far, 3 names in all: 'create', 'recognize', 'reset'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,6 +126,18 @@ class QSwipeGestureRecognizer(QGestureRecognizer):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSwipeGestureRecognizer:
+    """
+    Gives a new QSwipeGestureRecognizer made by Qt's copy constructor: a C++
+    QSwipeGestureRecognizer of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSwipeGestureRecognizer(self)
+
+  def __deepcopy__(self, memo: dict) -> QSwipeGestureRecognizer:
+    """As '__copy__': C++ copies a QSwipeGestureRecognizer whole."""
+    return QSwipeGestureRecognizer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +155,29 @@ class QSwipeGestureRecognizer(QGestureRecognizer):
     #  QSwipeGestureRecognizer::QSwipeGestureRecognizer()
     self._noteCreation(QSwipeGestureRecognizer, lambda: Rituals.call(
         'ritual_ZN23QSwipeGestureRecognizerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSwipeGestureRecognizer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSwipeGestureRecognizer::QSwipeGestureRecognizer(const
+    QSwipeGestureRecognizer &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qswipegesturerecognizer.html
+
+    Parameters
+    ----------
+
+    other : QSwipeGestureRecognizer
+      Passed on as a value: Qt reads the C++ QSwipeGestureRecognizer, which
+      stays Python's own.
+    """
+    #  QSwipeGestureRecognizer::QSwipeGestureRecognizer(const
+    #      QSwipeGestureRecognizer &other)
+    self._noteCreation(QSwipeGestureRecognizer, lambda: Rituals.call(
+        'ritual_ZN23QSwipeGestureRecognizerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,7 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -27,8 +33,10 @@ class QThreadStorageData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QThreadStorageData yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QThreadStorageData yet. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's QThreadStorageData that
+  Python can read are attributes, 1 in all: 'id'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,8 +63,8 @@ class QThreadStorageData(CuteMixin, metaclass=MetaCute):
   - A function giving a QThreadStorageData back gives a copy the ritual made
     for Python, in a new cute QThreadStorageData.
   - Each name of Qt's QThreadStorageData that has no cute function yet,
-    '__init__', 'get', 'set', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'get', 'set', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -81,6 +89,12 @@ class QThreadStorageData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QThreadStorageData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  id = Field()
 
   #  Virtual Variables
 
@@ -88,9 +102,28 @@ class QThreadStorageData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @id.GET
+  def _getId(self) -> int:
+    """
+    Reads Qt's data member 'int QThreadStorageData::id'.
+    """
+    #  reads the data member int QThreadStorageData::id
+    return self.uglySide.call('ritual_get_18QThreadStorageData2id')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @id.SET
+  def _setId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QThreadStorageData::id'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('id', value, int)
+    #  writes the data member int QThreadStorageData::id
+    self.uglySide.call('ritual_set_18QThreadStorageData2id', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,20 +133,44 @@ class QThreadStorageData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QThreadStorageData:
+    """
+    Gives a new QThreadStorageData made by Qt's copy constructor: a C++
+    QThreadStorageData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QThreadStorageData(self)
+
+  def __deepcopy__(self, memo: dict) -> QThreadStorageData:
+    """As '__copy__': C++ copies a QThreadStorageData whole."""
+    return QThreadStorageData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QThreadStorageData) -> None:
     """
-    Qt's 'QThreadStorageData::QThreadStorageData(void (*)(void *) func)':
-    takes a type Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QThreadStorageData::QThreadStorageData(const QThreadStorageData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qthreadstoragedata.html#QThreadStorageData
+
+    Parameters
+    ----------
+
+    other : QThreadStorageData
+      Passed on as a value: Qt reads the C++ QThreadStorageData, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QThreadStorageData.__init__' has no cute function yet. Qt's "
-        "'QThreadStorageData::QThreadStorageData(void (*)(void *) func)': "
-        "takes a type Python has no way to hand over yet.")
+    #  QThreadStorageData::QThreadStorageData(const QThreadStorageData
+    #      &other)
+    self._noteCreation(QThreadStorageData, lambda: Rituals.call(
+        'ritual_ZN18QThreadStorageDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -314,6 +314,11 @@
     "ritual_ZN11QStringViewC1I7QStringLb1EEERKT_": ["address", "address"],
     "ritual_ZNK11QStringView11lastIndexOfI23QRegularExpressionMatchLb0EEExRK18QRegularExpressionPT_": [
       "long long", "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN11QStringViewC1ERKS_": ["address", "text"],
+    "ritual_get_11QStringView6m_size": ["long long", "address"],
+    "ritual_set_11QStringView6m_size": ["nothing", "address", "long long"],
+    "ritual_get_11QStringView6m_data": ["address", "address"],
+    "ritual_set_11QStringView6m_data": ["nothing", "address", "address"]
   }
 }

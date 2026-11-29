@@ -8,6 +8,10 @@
     "ritual_ZN13ScalableEntry6pixmapERK5QSizeN5QIcon4ModeENS3_5StateEd": [
       "address", "address", "address", "int", "int", "double"
     ],
-    "ritual_ZN13ScalableEntryD1Ev": ["nothing", "address"]
+    "ritual_ZN13ScalableEntryD1Ev": ["nothing", "address"],
+    "ritual_ZN13ScalableEntryC1Ev": ["address"],
+    "ritual_ZN13ScalableEntryC1ERKS_": ["address", "address"],
+    "ritual_get_13ScalableEntry7svgIcon": ["address", "address"],
+    "ritual_set_13ScalableEntry7svgIcon": ["nothing", "address", "address"]
   }
 }

@@ -10,6 +10,10 @@
     "ritual_ZNK14QSSGBindBuffer8addDebugER6QDebug": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN14QSSGBindBufferD1Ev": ["nothing", "address"]
+    "ritual_ZN14QSSGBindBufferD1Ev": ["nothing", "address"],
+    "ritual_get_14QSSGBindBuffer12m_bufferName": ["address", "address"],
+    "ritual_set_14QSSGBindBuffer12m_bufferName": [
+      "nothing", "address", "address"
+    ]
   }
 }

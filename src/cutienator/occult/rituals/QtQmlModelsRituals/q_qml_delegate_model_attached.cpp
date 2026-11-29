@@ -460,3 +460,45 @@ bool ritual_take_QQmlDelegateModelAttached(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QQmlDelegateModelItem *
+//      QQmlDelegateModelAttached::m_cacheItem
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModelItem *ritual_get_25QQmlDelegateModelAttached11m_cacheItem(
+    QQmlDelegateModelAttached *self) {
+  return self->m_cacheItem;
+}
+
+//  writes the data member QQmlDelegateModelItem *
+//      QQmlDelegateModelAttached::m_cacheItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlDelegateModelAttached11m_cacheItem(
+    QQmlDelegateModelAttached *self,
+    QQmlDelegateModelItem *value) {
+  self->m_cacheItem = value;
+}
+
+//  reads the data member int QQmlDelegateModelAttached::m_previousGroups
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQmlDelegateModelAttached16m_previousGroups(
+    QQmlDelegateModelAttached *self) {
+  return self->m_previousGroups;
+}
+
+//  writes the data member int QQmlDelegateModelAttached::m_previousGroups
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlDelegateModelAttached16m_previousGroups(
+    QQmlDelegateModelAttached *self,
+    int value) {
+  self->m_previousGroups = value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

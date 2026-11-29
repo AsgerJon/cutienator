@@ -81,3 +81,49 @@ void ritual_own_ZN10Qt3DRender6Render15SceneDownloader11onCompletedEv(
     Qt3DRender::Render::SceneDownloader *self) {
   self->Qt3DRender::Render::SceneDownloader::onCompleted();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::SceneDownloader::SceneDownloader(const
+//      Qt3DRender::Render::SceneDownloader &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::SceneDownloader *ritual_ZN10Qt3DRender6Render15SceneDownloaderC1ERKS1_(
+    const Qt3DRender::Render::SceneDownloader *other) {
+  return new Qt3DRender::Render::SceneDownloader(*other);
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::SceneDownloader::m_sceneComponent
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render15SceneDownloader16m_sceneComponent(
+    Qt3DRender::Render::SceneDownloader *self) {
+  return &self->m_sceneComponent;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::SceneDownloader::m_sceneComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render15SceneDownloader16m_sceneComponent(
+    Qt3DRender::Render::SceneDownloader *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_sceneComponent = *value;
+}
+
+//  reads the data member SceneManager *
+//      Qt3DRender::Render::SceneDownloader::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::SceneManager *ritual_get_10Qt3DRender6Render15SceneDownloader9m_manager(
+    Qt3DRender::Render::SceneDownloader *self) {
+  return self->m_manager;
+}
+
+//  writes the data member SceneManager *
+//      Qt3DRender::Render::SceneDownloader::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render15SceneDownloader9m_manager(
+    Qt3DRender::Render::SceneDownloader *self,
+    Qt3DRender::Render::SceneManager *value) {
+  self->m_manager = value;
+}

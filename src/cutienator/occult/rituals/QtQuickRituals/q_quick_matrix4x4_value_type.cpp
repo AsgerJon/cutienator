@@ -469,3 +469,15 @@ void ritual_ZN24QQuickMatrix4x4ValueTypeD1Ev(
     QQuickMatrix4x4ValueType *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickMatrix4x4ValueType::QQuickMatrix4x4ValueType(const
+//      QQuickMatrix4x4ValueType &other)
+extern "C" Q_DECL_EXPORT
+QQuickMatrix4x4ValueType *ritual_ZN24QQuickMatrix4x4ValueTypeC1ERKS_(
+    const QQuickMatrix4x4ValueType *other) {
+  return new QQuickMatrix4x4ValueType(*other);
+}

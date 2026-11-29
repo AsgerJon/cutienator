@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QLatin1String
@@ -177,6 +177,18 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMqttTopicName:
+    """
+    Gives a new QMqttTopicName made by Qt's copy constructor: a C++
+    QMqttTopicName of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMqttTopicName(self)
+
+  def __deepcopy__(self, memo: dict) -> QMqttTopicName:
+    """As '__copy__': C++ copies a QMqttTopicName whole."""
+    return QMqttTopicName(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QMqttTopicName) -> bool:
@@ -371,3 +383,16 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN14QMqttTopicName4swapERS_', self._addressOf(other),
     )
+
+
+#  Qt's 'QList<QMqttTopicName>': the list of QMqttTopicName, which
+#  'QList[QMqttTopicName]' gives. It is made here, so that there is one as
+#  soon as there can be a QMqttTopicName.
+QList.createKind(
+    QMqttTopicName, 'value',
+    make='ritual_list_make_QMqttTopicName',
+    add='ritual_list_add_QMqttTopicName',
+    size='ritual_list_size_QMqttTopicName',
+    at='ritual_list_at_QMqttTopicName',
+    drop='ritual_list_drop_QMqttTopicName',
+)

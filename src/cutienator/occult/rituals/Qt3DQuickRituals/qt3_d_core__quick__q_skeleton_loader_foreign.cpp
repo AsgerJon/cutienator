@@ -20,3 +20,21 @@ void ritual_ZN8Qt3DCore5Quick22QSkeletonLoaderForeignD1Ev(
     Qt3DCore::Quick::QSkeletonLoaderForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DCore::Quick::QSkeletonLoaderForeign::QSkeletonLoaderForeign()
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QSkeletonLoaderForeign *ritual_ZN8Qt3DCore5Quick22QSkeletonLoaderForeignC1Ev() {
+  return new Qt3DCore::Quick::QSkeletonLoaderForeign();
+}
+
+//  Qt3DCore::Quick::QSkeletonLoaderForeign::QSkeletonLoaderForeign(const
+//      Qt3DCore::Quick::QSkeletonLoaderForeign &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QSkeletonLoaderForeign *ritual_ZN8Qt3DCore5Quick22QSkeletonLoaderForeignC1ERKS1_(
+    const Qt3DCore::Quick::QSkeletonLoaderForeign *other) {
+  return new Qt3DCore::Quick::QSkeletonLoaderForeign(*other);
+}

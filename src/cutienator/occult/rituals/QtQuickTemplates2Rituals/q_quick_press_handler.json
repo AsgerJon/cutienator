@@ -23,6 +23,35 @@
     "ritual_ZN18QQuickPressHandler8isActiveEv": ["bool", "address"],
     "ritual_ZN18QQuickPressHandler17isSignalConnectedEP10QQuickItemPKcRi": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN18QQuickPressHandlerC1Ev": ["address"],
+    "ritual_get_18QQuickPressHandler7control": ["address", "address"],
+    "ritual_set_18QQuickPressHandler7control": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickPressHandler8pressPos": ["address", "address"],
+    "ritual_set_18QQuickPressHandler8pressPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickPressHandler9longPress": ["bool", "address"],
+    "ritual_set_18QQuickPressHandler9longPress": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickPressHandler23pressAndHoldSignalIndex": [
+      "int", "address"
+    ],
+    "ritual_set_18QQuickPressHandler23pressAndHoldSignalIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickPressHandler18pressedSignalIndex": ["int", "address"],
+    "ritual_set_18QQuickPressHandler18pressedSignalIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickPressHandler19releasedSignalIndex": [
+      "int", "address"
+    ],
+    "ritual_set_18QQuickPressHandler19releasedSignalIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -137,3 +137,33 @@ void ritual_drop_QSvgCssHandler__QSvgCssEasingPtr(QSvgCssEasingPtr *self) {
 }
 
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+
+//  QSvgCssHandler::QSvgCssHandler(const QSvgCssHandler &other)
+extern "C" Q_DECL_EXPORT
+QSvgCssHandler *ritual_ZN14QSvgCssHandlerC1ERKS_(
+    const QSvgCssHandler *other) {
+  return new QSvgCssHandler(*other);
+}
+
+//  reads the data member QSvgStyleSelector * QSvgCssHandler::m_selector
+extern "C" Q_DECL_EXPORT
+QSvgStyleSelector *ritual_get_14QSvgCssHandler10m_selector(
+    QSvgCssHandler *self) {
+  return self->m_selector;
+}
+
+//  writes the data member QSvgStyleSelector * QSvgCssHandler::m_selector
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSvgCssHandler10m_selector(
+    QSvgCssHandler *self,
+    QSvgStyleSelector *value) {
+  self->m_selector = value;
+}
+
+#endif  // QT_CONFIG(cssparser)

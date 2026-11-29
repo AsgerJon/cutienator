@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -60,8 +61,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
   'setUniqueId', 'setPosition', 'setScenePosition', 'setGlobalPosition',
   'setGlobalPressPosition', 'setGlobalGrabPosition', 'setGlobalLastPosition',
   'setEllipseDiameters', 'setPressure', 'setRotation', 'setVelocity',
-  'window', 'setWindow', 'target', 'setTarget'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'window', 'setWindow', 'target', 'setTarget'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -786,9 +787,59 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMutableEventPoint:
+    """
+    Gives a new QMutableEventPoint made by Qt's copy constructor: a C++
+    QMutableEventPoint of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMutableEventPoint(self)
+
+  def __deepcopy__(self, memo: dict) -> QMutableEventPoint:
+    """As '__copy__': C++ copies a QMutableEventPoint whole."""
+    return QMutableEventPoint(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMutableEventPoint::QMutableEventPoint()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmutableeventpoint.html#QMutableEventPoint
+    """
+    #  QMutableEventPoint::QMutableEventPoint()
+    self._noteCreation(QMutableEventPoint, lambda: Rituals.call(
+        'ritual_ZN18QMutableEventPointC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMutableEventPoint) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMutableEventPoint::QMutableEventPoint(const QMutableEventPoint
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmutableeventpoint.html#QMutableEventPoint
+
+    Parameters
+    ----------
+
+    other : QMutableEventPoint
+      Passed on as a value: Qt reads the C++ QMutableEventPoint, which stays
+      Python's own.
+    """
+    #  QMutableEventPoint::QMutableEventPoint(const QMutableEventPoint
+    #      &other)
+    self._noteCreation(QMutableEventPoint, lambda: Rituals.call(
+        'ritual_ZN18QMutableEventPointC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

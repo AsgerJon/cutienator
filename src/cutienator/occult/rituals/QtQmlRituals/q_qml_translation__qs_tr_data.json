@@ -13,6 +13,23 @@
     "ritual_ZNK15QQmlTranslation8QsTrData4textEv": ["address", "address"],
     "ritual_ZNK15QQmlTranslation8QsTrData7commentEv": ["address", "address"],
     "ritual_ZNK15QQmlTranslation8QsTrData6numberEv": ["int", "address"],
-    "ritual_ZN15QQmlTranslation8QsTrDataD1Ev": ["nothing", "address"]
+    "ritual_ZN15QQmlTranslation8QsTrDataD1Ev": ["nothing", "address"],
+    "ritual_ZN15QQmlTranslation8QsTrDataC1ERKS0_": ["address", "address"],
+    "ritual_get_15QQmlTranslation8QsTrData9m_context": ["address", "address"],
+    "ritual_set_15QQmlTranslation8QsTrData9m_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlTranslation8QsTrData6m_text": ["address", "address"],
+    "ritual_set_15QQmlTranslation8QsTrData6m_text": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlTranslation8QsTrData9m_comment": ["address", "address"],
+    "ritual_set_15QQmlTranslation8QsTrData9m_comment": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlTranslation8QsTrData8m_number": ["int", "address"],
+    "ritual_set_15QQmlTranslation8QsTrData8m_number": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -89,3 +89,183 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QTextUndoCommandD1Ev(QTextUndoCommand *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QTextUndoCommand::QTextUndoCommand()
+extern "C" Q_DECL_EXPORT
+QTextUndoCommand *ritual_ZN16QTextUndoCommandC1Ev() {
+  return new QTextUndoCommand();
+}
+
+//  QTextUndoCommand::QTextUndoCommand(const QTextUndoCommand &other)
+extern "C" Q_DECL_EXPORT
+QTextUndoCommand *ritual_ZN16QTextUndoCommandC1ERKS_(
+    const QTextUndoCommand *other) {
+  return new QTextUndoCommand(*other);
+}
+
+//  reads the data member quint16 QTextUndoCommand::command
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_16QTextUndoCommand7command(QTextUndoCommand *self) {
+  return self->command;
+}
+
+//  writes the data member quint16 QTextUndoCommand::command
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextUndoCommand7command(
+    QTextUndoCommand *self,
+    quint16 value) {
+  self->command = value;
+}
+
+//  reads the data member uint QTextUndoCommand::block_part
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QTextUndoCommand10block_part(QTextUndoCommand *self) {
+  return self->block_part;
+}
+
+//  writes the data member uint QTextUndoCommand::block_part
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextUndoCommand10block_part(
+    QTextUndoCommand *self,
+    uint value) {
+  self->block_part = value;
+}
+
+//  reads the data member uint QTextUndoCommand::block_end
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QTextUndoCommand9block_end(QTextUndoCommand *self) {
+  return self->block_end;
+}
+
+//  writes the data member uint QTextUndoCommand::block_end
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextUndoCommand9block_end(
+    QTextUndoCommand *self,
+    uint value) {
+  self->block_end = value;
+}
+
+//  reads the data member uint QTextUndoCommand::block_padding
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QTextUndoCommand13block_padding(QTextUndoCommand *self) {
+  return self->block_padding;
+}
+
+//  writes the data member uint QTextUndoCommand::block_padding
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextUndoCommand13block_padding(
+    QTextUndoCommand *self,
+    uint value) {
+  self->block_padding = value;
+}
+
+//  reads the data member quint8 QTextUndoCommand::operation
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_16QTextUndoCommand9operation(QTextUndoCommand *self) {
+  return self->operation;
+}
+
+//  writes the data member quint8 QTextUndoCommand::operation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextUndoCommand9operation(
+    QTextUndoCommand *self,
+    quint8 value) {
+  self->operation = value;
+}
+
+//  reads the data member int QTextUndoCommand::format
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QTextUndoCommand6format(QTextUndoCommand *self) {
+  return self->format;
+}
+
+//  writes the data member int QTextUndoCommand::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextUndoCommand6format(
+    QTextUndoCommand *self,
+    int value) {
+  self->format = value;
+}
+
+//  reads the data member quint32 QTextUndoCommand::strPos
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QTextUndoCommand6strPos(QTextUndoCommand *self) {
+  return self->strPos;
+}
+
+//  writes the data member quint32 QTextUndoCommand::strPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextUndoCommand6strPos(
+    QTextUndoCommand *self,
+    quint32 value) {
+  self->strPos = value;
+}
+
+//  reads the data member quint32 QTextUndoCommand::pos
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QTextUndoCommand3pos(QTextUndoCommand *self) {
+  return self->pos;
+}
+
+//  writes the data member quint32 QTextUndoCommand::pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextUndoCommand3pos(
+    QTextUndoCommand *self,
+    quint32 value) {
+  self->pos = value;
+}
+
+//  reads the data member quint32 QTextUndoCommand::revision
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QTextUndoCommand8revision(QTextUndoCommand *self) {
+  return self->revision;
+}
+
+//  writes the data member quint32 QTextUndoCommand::revision
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextUndoCommand8revision(
+    QTextUndoCommand *self,
+    quint32 value) {
+  self->revision = value;
+}
+
+//  QList<QTextUndoCommand>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QTextUndoCommand> *ritual_list_make_QTextUndoCommand() {
+  return new QList<QTextUndoCommand>();
+}
+
+//  void QList<QTextUndoCommand>::append(const QTextUndoCommand &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QTextUndoCommand(
+    QList<QTextUndoCommand> *self,
+    const QTextUndoCommand *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QTextUndoCommand>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QTextUndoCommand(
+    const QList<QTextUndoCommand> *self) {
+  return self->size();
+}
+
+//  const QTextUndoCommand &QList<QTextUndoCommand>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QTextUndoCommand *ritual_list_at_QTextUndoCommand(
+    const QList<QTextUndoCommand> *self,
+    long long index) {
+  return new QTextUndoCommand(self->at(index));
+}
+
+//  QList<QTextUndoCommand>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QTextUndoCommand(QList<QTextUndoCommand> *self) {
+  delete self;
+}

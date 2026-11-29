@@ -59,6 +59,7 @@
     ],
     "ritual_ZN8QPolygon9putPointsEiiiiz": [
       "nothing", "address", "int", "int", "address"
-    ]
+    ],
+    "ritual_ZN8QPolygonC1ERKS_": ["address", "address"]
   }
 }

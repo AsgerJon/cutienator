@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -65,7 +67,11 @@ class DomCustomWidget(CuteMixin, metaclass=MetaCute):
   'clearElementSlots', 'elementPropertyspecifications',
   'takeElementPropertyspecifications', 'setElementPropertyspecifications',
   'hasElementPropertyspecifications', 'clearElementPropertyspecifications'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's DomCustomWidget that Python can read are attributes, 10 in all:
+  'm_children', 'm_class', 'm_extends', 'm_header', 'm_sizeHint',
+  'm_addPageMethod', 'm_container', 'm_pixmap', 'm_slots',
+  'm_propertyspecifications'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +114,123 @@ class DomCustomWidget(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomCustomWidget, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_children = Field()
+  m_class = Field()
+  m_extends = Field()
+  m_header = Field()
+  m_sizeHint = Field()
+  m_addPageMethod = Field()
+  m_container = Field()
+  m_pixmap = Field()
+  m_slots = Field()
+  m_propertyspecifications = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomCustomWidget::m_children'.
+    """
+    #  reads the data member uint DomCustomWidget::m_children
+    return self.uglySide.call('ritual_get_15DomCustomWidget10m_children')
+
+  @m_class.GET
+  def _getM_class(self) -> str:
+    """
+    Reads Qt's data member 'QString DomCustomWidget::m_class'.
+    """
+    #  reads the data member QString DomCustomWidget::m_class
+    return self.uglySide.call('ritual_get_15DomCustomWidget7m_class')
+
+  @m_extends.GET
+  def _getM_extends(self) -> str:
+    """
+    Reads Qt's data member 'QString DomCustomWidget::m_extends'.
+    """
+    #  reads the data member QString DomCustomWidget::m_extends
+    return self.uglySide.call('ritual_get_15DomCustomWidget9m_extends')
+
+  @m_header.GET
+  def _getM_header(self) -> Optional[DomHeader]:
+    """
+    Reads Qt's data member 'DomHeader * DomCustomWidget::m_header'.
+    """
+    #  reads the data member DomHeader * DomCustomWidget::m_header
+    address = self.uglySide.call('ritual_get_15DomCustomWidget8m_header')
+    from . import DomHeader
+    return DomHeader._cuteAt(address)
+
+  @m_sizeHint.GET
+  def _getM_sizeHint(self) -> Optional[DomSize]:
+    """
+    Reads Qt's data member 'DomSize * DomCustomWidget::m_sizeHint'.
+    """
+    #  reads the data member DomSize * DomCustomWidget::m_sizeHint
+    address = self.uglySide.call('ritual_get_15DomCustomWidget10m_sizeHint')
+    from . import DomSize
+    return DomSize._cuteAt(address)
+
+  @m_addPageMethod.GET
+  def _getM_addPageMethod(self) -> str:
+    """
+    Reads Qt's data member 'QString DomCustomWidget::m_addPageMethod'.
+    """
+    #  reads the data member QString DomCustomWidget::m_addPageMethod
+    return self.uglySide.call(
+        'ritual_get_15DomCustomWidget15m_addPageMethod',
+    )
+
+  @m_container.GET
+  def _getM_container(self) -> int:
+    """
+    Reads Qt's data member 'int DomCustomWidget::m_container'.
+    """
+    #  reads the data member int DomCustomWidget::m_container
+    return self.uglySide.call('ritual_get_15DomCustomWidget11m_container')
+
+  @m_pixmap.GET
+  def _getM_pixmap(self) -> str:
+    """
+    Reads Qt's data member 'QString DomCustomWidget::m_pixmap'.
+    """
+    #  reads the data member QString DomCustomWidget::m_pixmap
+    return self.uglySide.call('ritual_get_15DomCustomWidget8m_pixmap')
+
+  @m_slots.GET
+  def _getM_slots(self) -> Optional[DomSlots]:
+    """
+    Reads Qt's data member 'DomSlots * DomCustomWidget::m_slots'.
+    """
+    #  reads the data member DomSlots * DomCustomWidget::m_slots
+    address = self.uglySide.call('ritual_get_15DomCustomWidget7m_slots')
+    from . import DomSlots
+    return DomSlots._cuteAt(address)
+
+  @m_propertyspecifications.GET
+  def _getM_propertyspecifications(
+      self,
+  ) -> Optional[DomPropertySpecifications]:
+    """
+    Reads Qt's data member 'DomPropertySpecifications *
+    DomCustomWidget::m_propertyspecifications'.
+    """
+    #  reads the data member DomPropertySpecifications *
+    #      DomCustomWidget::m_propertyspecifications
+    address = self.uglySide.call(
+        'ritual_get_15DomCustomWidget24m_propertyspecifications',
+    )
+    from . import DomPropertySpecifications
+    return DomPropertySpecifications._cuteAt(address)
 
   def elementClass(self) -> str:
     """
@@ -391,6 +508,137 @@ class DomCustomWidget(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomCustomWidget::m_children'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomCustomWidget::m_children
+    self.uglySide.call('ritual_set_15DomCustomWidget10m_children', value)
+
+  @m_class.SET
+  def _setM_class(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomCustomWidget::m_class'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_class', value, str)
+    #  writes the data member QString DomCustomWidget::m_class
+    self.uglySide.call('ritual_set_15DomCustomWidget7m_class', value)
+
+  @m_extends.SET
+  def _setM_extends(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomCustomWidget::m_extends'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_extends', value, str)
+    #  writes the data member QString DomCustomWidget::m_extends
+    self.uglySide.call('ritual_set_15DomCustomWidget9m_extends', value)
+
+  @m_header.SET
+  def _setM_header(self, value: DomHeader) -> None:
+    """
+    Writes Qt's data member 'DomHeader * DomCustomWidget::m_header'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomHeader
+    if not isinstance(value, (DomHeader, NoneType)):
+      raise TypeException('m_header', value, DomHeader, NoneType)
+    #  writes the data member DomHeader * DomCustomWidget::m_header
+    self.uglySide.call(
+        'ritual_set_15DomCustomWidget8m_header', self._addressOf(value),
+    )
+
+  @m_sizeHint.SET
+  def _setM_sizeHint(self, value: DomSize) -> None:
+    """
+    Writes Qt's data member 'DomSize * DomCustomWidget::m_sizeHint'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomSize
+    if not isinstance(value, (DomSize, NoneType)):
+      raise TypeException('m_sizeHint', value, DomSize, NoneType)
+    #  writes the data member DomSize * DomCustomWidget::m_sizeHint
+    self.uglySide.call(
+        'ritual_set_15DomCustomWidget10m_sizeHint', self._addressOf(value),
+    )
+
+  @m_addPageMethod.SET
+  def _setM_addPageMethod(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomCustomWidget::m_addPageMethod'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_addPageMethod', value, str)
+    #  writes the data member QString DomCustomWidget::m_addPageMethod
+    self.uglySide.call(
+        'ritual_set_15DomCustomWidget15m_addPageMethod', value,
+    )
+
+  @m_container.SET
+  def _setM_container(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomCustomWidget::m_container'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_container', value, int)
+    #  writes the data member int DomCustomWidget::m_container
+    self.uglySide.call('ritual_set_15DomCustomWidget11m_container', value)
+
+  @m_pixmap.SET
+  def _setM_pixmap(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomCustomWidget::m_pixmap'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_pixmap', value, str)
+    #  writes the data member QString DomCustomWidget::m_pixmap
+    self.uglySide.call('ritual_set_15DomCustomWidget8m_pixmap', value)
+
+  @m_slots.SET
+  def _setM_slots(self, value: DomSlots) -> None:
+    """
+    Writes Qt's data member 'DomSlots * DomCustomWidget::m_slots'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomSlots
+    if not isinstance(value, (DomSlots, NoneType)):
+      raise TypeException('m_slots', value, DomSlots, NoneType)
+    #  writes the data member DomSlots * DomCustomWidget::m_slots
+    self.uglySide.call(
+        'ritual_set_15DomCustomWidget7m_slots', self._addressOf(value),
+    )
+
+  @m_propertyspecifications.SET
+  def _setM_propertyspecifications(
+      self,
+      value: DomPropertySpecifications,
+  ) -> None:
+    """
+    Writes Qt's data member 'DomPropertySpecifications *
+    DomCustomWidget::m_propertyspecifications'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import DomPropertySpecifications
+    if not isinstance(value, (DomPropertySpecifications, NoneType)):
+      raise TypeException(
+          'm_propertyspecifications', value, DomPropertySpecifications, NoneType)
+    #  writes the data member DomPropertySpecifications *
+    #      DomCustomWidget::m_propertyspecifications
+    self.uglySide.call(
+        'ritual_set_15DomCustomWidget24m_propertyspecifications',
+        self._addressOf(value),
+    )
 
   @overload(str)
   def setElementClass(self, a: str) -> None:

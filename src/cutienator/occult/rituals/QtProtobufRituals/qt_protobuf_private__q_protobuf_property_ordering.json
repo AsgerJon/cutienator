@@ -46,6 +46,18 @@
     ],
     "ritual_ZNK17QtProtobufPrivate25QProtobufPropertyOrdering9uint_dataENS0_11NonConstTagE": [
       "address", "address"
+    ],
+    "ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrderingC1Ev": [
+      "address"
+    ],
+    "ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrderingC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QtProtobufPrivate25QProtobufPropertyOrdering4data": [
+      "address", "address"
+    ],
+    "ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4data": [
+      "nothing", "address", "address"
     ]
   }
 }

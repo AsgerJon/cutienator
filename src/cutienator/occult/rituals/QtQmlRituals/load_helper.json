@@ -19,6 +19,20 @@
     "ritual_ZN10LoadHelper24initializeFromCachedUnitEPKN11QQmlPrivate13CachedQmlUnitE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK10LoadHelper15couldFindModuleEv": ["bool", "address"]
+    "ritual_ZNK10LoadHelper15couldFindModuleEv": ["bool", "address"],
+    "ritual_get_10LoadHelper5m_uri": ["text", "address"],
+    "ritual_set_10LoadHelper5m_uri": ["nothing", "address", "text"],
+    "ritual_get_10LoadHelper10m_typeName": ["text", "address"],
+    "ritual_set_10LoadHelper10m_typeName": ["nothing", "address", "text"],
+    "ritual_get_10LoadHelper6m_type": ["address", "address"],
+    "ritual_set_10LoadHelper6m_type": ["nothing", "address", "address"],
+    "ritual_get_10LoadHelper10m_callback": ["address", "address"],
+    "ritual_set_10LoadHelper10m_callback": ["nothing", "address", "address"],
+    "ritual_get_10LoadHelper6m_mode": ["int", "address"],
+    "ritual_set_10LoadHelper6m_mode": ["nothing", "address", "int"],
+    "ritual_get_10LoadHelper19m_resolveTypeResult": ["int", "address"],
+    "ritual_set_10LoadHelper19m_resolveTypeResult": [
+      "nothing", "address", "int"
+    ]
   }
 }

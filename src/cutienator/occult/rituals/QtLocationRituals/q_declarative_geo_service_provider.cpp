@@ -568,3 +568,105 @@ void ritual_drop_QDeclarativeGeoServiceProvider__QQmlListProperty_QDeclarativePl
     QQmlListProperty<QDeclarativePluginParameter> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioningQuick/QtPositioningQuick>
+#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qdeclarativepluginparameter_p.h>
+
+//  reads the data member QString QDeclarativeGeoServiceProvider::name_
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_30QDeclarativeGeoServiceProvider5name_(
+    QDeclarativeGeoServiceProvider *self) {
+  return new QString(self->name_);
+}
+
+//  writes the data member QString QDeclarativeGeoServiceProvider::name_
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QDeclarativeGeoServiceProvider5name_(
+    QDeclarativeGeoServiceProvider *self,
+    const QString *value) {
+  self->name_ = *value;
+}
+
+//  reads the data member QList<QDeclarativePluginParameter *>
+//      QDeclarativeGeoServiceProvider::parameters_
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativePluginParameter *> *ritual_get_30QDeclarativeGeoServiceProvider11parameters_(
+    QDeclarativeGeoServiceProvider *self) {
+  return &self->parameters_;
+}
+
+//  writes the data member QList<QDeclarativePluginParameter *>
+//      QDeclarativeGeoServiceProvider::parameters_
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QDeclarativeGeoServiceProvider11parameters_(
+    QDeclarativeGeoServiceProvider *self,
+    const QList<QDeclarativePluginParameter *> *value) {
+  self->parameters_ = *value;
+}
+
+//  reads the data member bool QDeclarativeGeoServiceProvider::complete_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QDeclarativeGeoServiceProvider9complete_(
+    QDeclarativeGeoServiceProvider *self) {
+  return self->complete_;
+}
+
+//  writes the data member bool QDeclarativeGeoServiceProvider::complete_
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QDeclarativeGeoServiceProvider9complete_(
+    QDeclarativeGeoServiceProvider *self,
+    bool value) {
+  self->complete_ = value;
+}
+
+//  reads the data member bool QDeclarativeGeoServiceProvider::experimental_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QDeclarativeGeoServiceProvider13experimental_(
+    QDeclarativeGeoServiceProvider *self) {
+  return self->experimental_;
+}
+
+//  writes the data member bool QDeclarativeGeoServiceProvider::experimental_
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QDeclarativeGeoServiceProvider13experimental_(
+    QDeclarativeGeoServiceProvider *self,
+    bool value) {
+  self->experimental_ = value;
+}
+
+//  reads the data member QStringList
+//      QDeclarativeGeoServiceProvider::locales_
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_30QDeclarativeGeoServiceProvider8locales_(
+    QDeclarativeGeoServiceProvider *self) {
+  return &self->locales_;
+}
+
+//  writes the data member QStringList
+//      QDeclarativeGeoServiceProvider::locales_
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QDeclarativeGeoServiceProvider8locales_(
+    QDeclarativeGeoServiceProvider *self,
+    const QList<QString> *value) {
+  self->locales_ = *value;
+}
+
+//  reads the data member QStringList QDeclarativeGeoServiceProvider::prefer_
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_30QDeclarativeGeoServiceProvider7prefer_(
+    QDeclarativeGeoServiceProvider *self) {
+  return &self->prefer_;
+}
+
+//  writes the data member QStringList
+//      QDeclarativeGeoServiceProvider::prefer_
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QDeclarativeGeoServiceProvider7prefer_(
+    QDeclarativeGeoServiceProvider *self,
+    const QList<QString> *value) {
+  self->prefer_ = *value;
+}

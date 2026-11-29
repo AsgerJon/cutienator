@@ -44,6 +44,25 @@
     "ritual_list_drop_QQmlJSMetaParameter": ["nothing", "address"],
     "ritual_drop_QQmlJSMetaParameter__QSharedPointer_const_QQmlJSScope": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QQmlJSMetaParameterC1ERKS_": ["address", "address"],
+    "ritual_get_19QQmlJSMetaParameter6m_name": ["text", "address"],
+    "ritual_set_19QQmlJSMetaParameter6m_name": ["nothing", "address", "text"],
+    "ritual_get_19QQmlJSMetaParameter10m_typeName": ["text", "address"],
+    "ritual_set_19QQmlJSMetaParameter10m_typeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QQmlJSMetaParameter15m_typeQualifier": ["int", "address"],
+    "ritual_set_19QQmlJSMetaParameter15m_typeQualifier": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQmlJSMetaParameter11m_isPointer": ["bool", "address"],
+    "ritual_set_19QQmlJSMetaParameter11m_isPointer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQmlJSMetaParameter8m_isList": ["bool", "address"],
+    "ritual_set_19QQmlJSMetaParameter8m_isList": [
+      "nothing", "address", "bool"
     ]
   }
 }

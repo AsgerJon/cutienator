@@ -49,6 +49,9 @@ class ComputedPropertyName(QQmlJS.AST.PropertyName):
   - Qt's 'void QQmlJS::AST::ComputedPropertyName::accept0(BaseVisitor
     *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
     yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::ComputedPropertyName::expression': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
 
   What to expect
   --------------

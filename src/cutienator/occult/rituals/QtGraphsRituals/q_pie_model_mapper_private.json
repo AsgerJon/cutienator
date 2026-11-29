@@ -53,6 +53,54 @@
     ],
     "ritual_ZN22QPieModelMapperPrivate18blockSeriesSignalsEb": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_22QPieModelMapperPrivate8m_series": ["address", "address"],
+    "ritual_set_22QPieModelMapperPrivate8m_series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QPieModelMapperPrivate8m_slices": ["address", "address"],
+    "ritual_set_22QPieModelMapperPrivate8m_slices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QPieModelMapperPrivate7m_model": ["address", "address"],
+    "ritual_set_22QPieModelMapperPrivate7m_model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QPieModelMapperPrivate7m_first": ["long long", "address"],
+    "ritual_set_22QPieModelMapperPrivate7m_first": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_22QPieModelMapperPrivate7m_count": ["long long", "address"],
+    "ritual_set_22QPieModelMapperPrivate7m_count": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_22QPieModelMapperPrivate13m_orientation": ["int", "address"],
+    "ritual_set_22QPieModelMapperPrivate13m_orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QPieModelMapperPrivate15m_valuesSection": [
+      "long long", "address"
+    ],
+    "ritual_set_22QPieModelMapperPrivate15m_valuesSection": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_22QPieModelMapperPrivate15m_labelsSection": [
+      "long long", "address"
+    ],
+    "ritual_set_22QPieModelMapperPrivate15m_labelsSection": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_22QPieModelMapperPrivate20m_seriesSignalsBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_22QPieModelMapperPrivate20m_seriesSignalsBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QPieModelMapperPrivate19m_modelSignalsBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_22QPieModelMapperPrivate19m_modelSignalsBlock": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class IdentifierHashEntry(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class IdentifierHashEntry(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::IdentifierHashEntry yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QV4::IdentifierHashEntry yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::IdentifierHashEntry that Python can read are attributes, 2 in all:
+  'identifier', 'value'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +83,13 @@ class IdentifierHashEntry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::IdentifierHashEntry, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  identifier = Field()
+  value = Field()
 
   #  Virtual Variables
 
@@ -82,9 +97,58 @@ class IdentifierHashEntry(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @identifier.GET
+  def _getIdentifier(self) -> QV4.PropertyKey:
+    """
+    Reads Qt's data member 'QV4::PropertyKey
+    QV4::IdentifierHashEntry::identifier' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::IdentifierHashEntry. It keeps this object alive while it is held.
+    """
+    #  reads the data member PropertyKey QV4::IdentifierHashEntry::identifier
+    address = self.uglySide.call(
+        'ritual_get_3QV419IdentifierHashEntry10identifier',
+    )
+    return QV4.PropertyKey._cuteInside(address, self)
+
+  @value.GET
+  def _getValue(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::IdentifierHashEntry::value'.
+    """
+    #  reads the data member int QV4::IdentifierHashEntry::value
+    return self.uglySide.call('ritual_get_3QV419IdentifierHashEntry5value')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @identifier.SET
+  def _setIdentifier(self, value: QV4.PropertyKey) -> None:
+    """
+    Writes Qt's data member 'QV4::PropertyKey
+    QV4::IdentifierHashEntry::identifier'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PropertyKey):
+      raise TypeException('identifier', value, QV4.PropertyKey)
+    #  writes the data member PropertyKey
+    #      QV4::IdentifierHashEntry::identifier
+    self.uglySide.call(
+        'ritual_set_3QV419IdentifierHashEntry10identifier',
+        self._valueOf(value),
+    )
+
+  @value.SET
+  def _setValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::IdentifierHashEntry::value'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('value', value, int)
+    #  writes the data member int QV4::IdentifierHashEntry::value
+    self.uglySide.call('ritual_set_3QV419IdentifierHashEntry5value', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +158,59 @@ class IdentifierHashEntry(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> IdentifierHashEntry:
+    """
+    Gives a new QV4::IdentifierHashEntry made by Qt's copy constructor: a C++
+    QV4::IdentifierHashEntry of its own, which Python owns, holding what this
+    one holds.
+    """
+    return IdentifierHashEntry(self)
+
+  def __deepcopy__(self, memo: dict) -> IdentifierHashEntry:
+    """As '__copy__': C++ copies a QV4::IdentifierHashEntry whole."""
+    return IdentifierHashEntry(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::IdentifierHashEntry::IdentifierHashEntry()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-identifierhashentry.html#IdentifierHashEntry
+    """
+    #  QV4::IdentifierHashEntry::IdentifierHashEntry()
+    self._noteCreation(IdentifierHashEntry, lambda: Rituals.call(
+        'ritual_ZN3QV419IdentifierHashEntryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: IdentifierHashEntry) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::IdentifierHashEntry::IdentifierHashEntry(const
+    QV4::IdentifierHashEntry &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-identifierhashentry.html#IdentifierHashEntry
+
+    Parameters
+    ----------
+
+    other : IdentifierHashEntry
+      Passed on as a value: Qt reads the C++ QV4::IdentifierHashEntry, which
+      stays Python's own.
+    """
+    #  QV4::IdentifierHashEntry::IdentifierHashEntry(const
+    #      QV4::IdentifierHashEntry &other)
+    self._noteCreation(IdentifierHashEntry, lambda: Rituals.call(
+        'ritual_ZN3QV419IdentifierHashEntryC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

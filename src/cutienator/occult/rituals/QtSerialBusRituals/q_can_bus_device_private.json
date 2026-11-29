@@ -7,6 +7,40 @@
   "sigils": {
     "ritual_ZN20QCanBusDevicePrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK20QCanBusDevicePrivate6q_funcEv": ["address", "address"],
-    "ritual_ZN20QCanBusDevicePrivateC1Ev": ["address"]
+    "ritual_ZN20QCanBusDevicePrivateC1Ev": ["address"],
+    "ritual_get_20QCanBusDevicePrivate9lastError": ["int", "address"],
+    "ritual_set_20QCanBusDevicePrivate9lastError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QCanBusDevicePrivate5state": ["int", "address"],
+    "ritual_set_20QCanBusDevicePrivate5state": ["nothing", "address", "int"],
+    "ritual_get_20QCanBusDevicePrivate9errorText": ["text", "address"],
+    "ritual_set_20QCanBusDevicePrivate9errorText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QCanBusDevicePrivate14incomingFrames": [
+      "address", "address"
+    ],
+    "ritual_set_20QCanBusDevicePrivate14incomingFrames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCanBusDevicePrivate14outgoingFrames": [
+      "address", "address"
+    ],
+    "ritual_set_20QCanBusDevicePrivate14outgoingFrames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCanBusDevicePrivate22waitForReceivedEntered": [
+      "bool", "address"
+    ],
+    "ritual_set_20QCanBusDevicePrivate22waitForReceivedEntered": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QCanBusDevicePrivate21waitForWrittenEntered": [
+      "bool", "address"
+    ],
+    "ritual_set_20QCanBusDevicePrivate21waitForWrittenEntered": [
+      "nothing", "address", "bool"
+    ]
   }
 }

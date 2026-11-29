@@ -53,6 +53,8 @@ class QPlatformDrag(CuteMixin, metaclass=MetaCute):
     'QPlatformDragPrivate', which has no cute class yet.
   - Qt's 'QPlatformDrag::~QPlatformDrag()': the destructor: Python never
     removes a C++ QPlatformDrag.
+  - Qt's 'reads the data member QPlatformDragPrivate * QPlatformDrag::d_ptr':
+    gives 'QPlatformDragPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

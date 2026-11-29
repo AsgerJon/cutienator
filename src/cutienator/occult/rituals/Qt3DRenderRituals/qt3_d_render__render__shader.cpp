@@ -198,3 +198,88 @@ void ritual_own_ZN10Qt3DRender6Render6Shader16syncFromFrontEndEPKN8Qt3DCore5QNod
     bool firstTime) {
   self->Qt3DRender::Render::Shader::syncFromFrontEnd(frontEnd, firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString Qt3DRender::Render::Shader::m_log
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10Qt3DRender6Render6Shader5m_log(
+    Qt3DRender::Render::Shader *self) {
+  return new QString(self->m_log);
+}
+
+//  writes the data member QString Qt3DRender::Render::Shader::m_log
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Shader5m_log(
+    Qt3DRender::Render::Shader *self,
+    const QString *value) {
+  self->m_log = *value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::Shader::m_requiresFrontendSync
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render6Shader22m_requiresFrontendSync(
+    Qt3DRender::Render::Shader *self) {
+  return self->m_requiresFrontendSync;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::Shader::m_requiresFrontendSync
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Shader22m_requiresFrontendSync(
+    Qt3DRender::Render::Shader *self,
+    bool value) {
+  self->m_requiresFrontendSync = value;
+}
+
+//  reads the data member QShaderProgram::Status
+//      Qt3DRender::Render::Shader::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram::Status ritual_get_10Qt3DRender6Render6Shader8m_status(
+    Qt3DRender::Render::Shader *self) {
+  return self->m_status;
+}
+
+//  writes the data member QShaderProgram::Status
+//      Qt3DRender::Render::Shader::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Shader8m_status(
+    Qt3DRender::Render::Shader *self,
+    Qt3DRender::QShaderProgram::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member QShaderProgram::Format
+//      Qt3DRender::Render::Shader::m_format
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram::Format ritual_get_10Qt3DRender6Render6Shader8m_format(
+    Qt3DRender::Render::Shader *self) {
+  return self->m_format;
+}
+
+//  writes the data member QShaderProgram::Format
+//      Qt3DRender::Render::Shader::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Shader8m_format(
+    Qt3DRender::Render::Shader *self,
+    Qt3DRender::QShaderProgram::Format value) {
+  self->m_format = value;
+}
+
+//  reads the data member bool Qt3DRender::Render::Shader::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render6Shader7m_dirty(
+    Qt3DRender::Render::Shader *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool Qt3DRender::Render::Shader::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Shader7m_dirty(
+    Qt3DRender::Render::Shader *self,
+    bool value) {
+  self->m_dirty = value;
+}

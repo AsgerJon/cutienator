@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QStyleOptionGraphicsItem(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQC2::QStyleOptionGraphicsItem that has a ritual and
   that Python can call so far, 1 name in all: 'levelOfDetailFromTransform'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QQC2::QStyleOptionGraphicsItem that Python can read are attributes, 2
+  in all: 'exposedRect', 'levelOfDetail'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -147,6 +151,13 @@ class QStyleOptionGraphicsItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QStyleOptionGraphicsItem, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  exposedRect = Field()
+  levelOfDetail = Field()
 
   #  Virtual Variables
 
@@ -154,9 +165,70 @@ class QStyleOptionGraphicsItem(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @exposedRect.GET
+  def _getExposedRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QQC2::QStyleOptionGraphicsItem::exposedRect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQC2::QStyleOptionGraphicsItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF
+    #      QQC2::QStyleOptionGraphicsItem::exposedRect
+    address = self.uglySide.call(
+        'ritual_get_4QQC224QStyleOptionGraphicsItem11exposedRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @levelOfDetail.GET
+  def _getLevelOfDetail(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQC2::QStyleOptionGraphicsItem::levelOfDetail'.
+    """
+    #  reads the data member qreal
+    #      QQC2::QStyleOptionGraphicsItem::levelOfDetail
+    return self.uglySide.call(
+        'ritual_get_4QQC224QStyleOptionGraphicsItem13levelOfDetail',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @exposedRect.SET
+  def _setExposedRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QQC2::QStyleOptionGraphicsItem::exposedRect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('exposedRect', value, QRectF)
+    #  writes the data member QRectF
+    #      QQC2::QStyleOptionGraphicsItem::exposedRect
+    self.uglySide.call(
+        'ritual_set_4QQC224QStyleOptionGraphicsItem11exposedRect',
+        self._valueOf(value),
+    )
+
+  @levelOfDetail.SET
+  def _setLevelOfDetail(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQC2::QStyleOptionGraphicsItem::levelOfDetail'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('levelOfDetail', value, int, float)
+    #  writes the data member qreal
+    #      QQC2::QStyleOptionGraphicsItem::levelOfDetail
+    self.uglySide.call(
+        'ritual_set_4QQC224QStyleOptionGraphicsItem13levelOfDetail', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +237,18 @@ class QStyleOptionGraphicsItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionGraphicsItem:
+    """
+    Gives a new QQC2::QStyleOptionGraphicsItem made by Qt's copy constructor:
+    a C++ QQC2::QStyleOptionGraphicsItem of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QStyleOptionGraphicsItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionGraphicsItem:
+    """As '__copy__': C++ copies a QQC2::QStyleOptionGraphicsItem whole."""
+    return QStyleOptionGraphicsItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

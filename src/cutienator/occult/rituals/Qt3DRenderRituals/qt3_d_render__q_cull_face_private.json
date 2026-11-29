@@ -14,6 +14,10 @@
     ],
     "ritual_take_Qt3DRender_QCullFacePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender16QCullFacePrivate6m_mode": ["int", "address"],
+    "ritual_set_10Qt3DRender16QCullFacePrivate6m_mode": [
+      "nothing", "address", "int"
     ]
   }
 }

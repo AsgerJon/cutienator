@@ -9,10 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,7 +47,9 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's Qt3DCore::QNodeIdTypePair yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  Qt3DCore::QNodeIdTypePair that Python can read are attributes, 2 in all:
+  'id', 'type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,6 +94,13 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QNodeIdTypePair, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  id = Field()
+  type = Field()
 
   #  Virtual Variables
 
@@ -95,9 +108,66 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @id.GET
+  def _getId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId Qt3DCore::QNodeIdTypePair::id'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DCore::QNodeIdTypePair. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QNodeId Qt3DCore::QNodeIdTypePair::id
+    address = self.uglySide.call('ritual_get_8Qt3DCore15QNodeIdTypePair2id')
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @type.GET
+  def _getType(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject *
+    Qt3DCore::QNodeIdTypePair::type'.
+    """
+    #  reads the data member const QMetaObject *
+    #      Qt3DCore::QNodeIdTypePair::type
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore15QNodeIdTypePair4type',
+    )
+    from ..QtCore import QMetaObject
+    return QMetaObject._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @id.SET
+  def _setId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DCore::QNodeIdTypePair::id'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('id', value, Qt3DCore.QNodeId)
+    #  writes the data member QNodeId Qt3DCore::QNodeIdTypePair::id
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore15QNodeIdTypePair2id', self._valueOf(value),
+    )
+
+  @type.SET
+  def _setType(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject *
+    Qt3DCore::QNodeIdTypePair::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaObject
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('type', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject *
+    #      Qt3DCore::QNodeIdTypePair::type
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore15QNodeIdTypePair4type',
+        self._addressOf(value, 'QMetaObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +176,18 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QNodeIdTypePair:
+    """
+    Gives a new Qt3DCore::QNodeIdTypePair made by Qt's copy constructor: a
+    C++ Qt3DCore::QNodeIdTypePair of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QNodeIdTypePair(self)
+
+  def __deepcopy__(self, memo: dict) -> QNodeIdTypePair:
+    """As '__copy__': C++ copies a Qt3DCore::QNodeIdTypePair whole."""
+    return QNodeIdTypePair(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -159,6 +241,29 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
         self._valueOf(_id), self._addressOf(_type, 'QMetaObject'),
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QNodeIdTypePair) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QNodeIdTypePair::QNodeIdTypePair(const
+    Qt3DCore::QNodeIdTypePair &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qnodeidtypepair.html#QNodeIdTypePair
+
+    Parameters
+    ----------
+
+    other : QNodeIdTypePair
+      Passed on as a value: Qt reads the C++ Qt3DCore::QNodeIdTypePair, which
+      stays Python's own.
+    """
+    #  Qt3DCore::QNodeIdTypePair::QNodeIdTypePair(const
+    #      Qt3DCore::QNodeIdTypePair &other)
+    self._noteCreation(QNodeIdTypePair, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore15QNodeIdTypePairC1ERKS0_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,3 +283,17 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<Qt3DCore::QNodeIdTypePair>': the list of
+#  Qt3DCore::QNodeIdTypePair, which 'QList[QNodeIdTypePair]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  Qt3DCore::QNodeIdTypePair.
+QList.createKind(
+    QNodeIdTypePair, 'value',
+    make='ritual_list_make_Qt3DCore__QNodeIdTypePair',
+    add='ritual_list_add_Qt3DCore__QNodeIdTypePair',
+    size='ritual_list_size_Qt3DCore__QNodeIdTypePair',
+    at='ritual_list_at_Qt3DCore__QNodeIdTypePair',
+    drop='ritual_list_drop_Qt3DCore__QNodeIdTypePair',
+)

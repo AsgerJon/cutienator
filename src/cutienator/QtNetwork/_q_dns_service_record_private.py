@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QDnsRecordPrivate
@@ -37,7 +40,9 @@ class QDnsServiceRecordPrivate(QDnsRecordPrivate):
   -----------
 
   No function of Qt's QDnsServiceRecordPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QDnsServiceRecordPrivate that Python can read are attributes, 4 in all:
+  'target', 'port', 'priority', 'weight'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +87,15 @@ class QDnsServiceRecordPrivate(QDnsRecordPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDnsServiceRecordPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  target = Field()
+  port = Field()
+  priority = Field()
+  weight = Field()
 
   #  Virtual Variables
 
@@ -89,9 +103,89 @@ class QDnsServiceRecordPrivate(QDnsRecordPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @target.GET
+  def _getTarget(self) -> str:
+    """
+    Reads Qt's data member 'QString QDnsServiceRecordPrivate::target'.
+    """
+    #  reads the data member QString QDnsServiceRecordPrivate::target
+    return self.uglySide.call('ritual_get_24QDnsServiceRecordPrivate6target')
+
+  @port.GET
+  def _getPort(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QDnsServiceRecordPrivate::port'.
+    """
+    #  reads the data member quint16 QDnsServiceRecordPrivate::port
+    return self.uglySide.call('ritual_get_24QDnsServiceRecordPrivate4port')
+
+  @priority.GET
+  def _getPriority(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QDnsServiceRecordPrivate::priority'.
+    """
+    #  reads the data member quint16 QDnsServiceRecordPrivate::priority
+    return self.uglySide.call(
+        'ritual_get_24QDnsServiceRecordPrivate8priority',
+    )
+
+  @weight.GET
+  def _getWeight(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QDnsServiceRecordPrivate::weight'.
+    """
+    #  reads the data member quint16 QDnsServiceRecordPrivate::weight
+    return self.uglySide.call('ritual_get_24QDnsServiceRecordPrivate6weight')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @target.SET
+  def _setTarget(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDnsServiceRecordPrivate::target'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('target', value, str)
+    #  writes the data member QString QDnsServiceRecordPrivate::target
+    self.uglySide.call('ritual_set_24QDnsServiceRecordPrivate6target', value)
+
+  @port.SET
+  def _setPort(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QDnsServiceRecordPrivate::port'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('port', value, int)
+    #  writes the data member quint16 QDnsServiceRecordPrivate::port
+    self.uglySide.call('ritual_set_24QDnsServiceRecordPrivate4port', value)
+
+  @priority.SET
+  def _setPriority(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QDnsServiceRecordPrivate::priority'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('priority', value, int)
+    #  writes the data member quint16 QDnsServiceRecordPrivate::priority
+    self.uglySide.call(
+        'ritual_set_24QDnsServiceRecordPrivate8priority', value,
+    )
+
+  @weight.SET
+  def _setWeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QDnsServiceRecordPrivate::weight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('weight', value, int)
+    #  writes the data member quint16 QDnsServiceRecordPrivate::weight
+    self.uglySide.call('ritual_set_24QDnsServiceRecordPrivate6weight', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +194,18 @@ class QDnsServiceRecordPrivate(QDnsRecordPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDnsServiceRecordPrivate:
+    """
+    Gives a new QDnsServiceRecordPrivate made by Qt's copy constructor: a C++
+    QDnsServiceRecordPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QDnsServiceRecordPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QDnsServiceRecordPrivate:
+    """As '__copy__': C++ copies a QDnsServiceRecordPrivate whole."""
+    return QDnsServiceRecordPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +224,29 @@ class QDnsServiceRecordPrivate(QDnsRecordPrivate):
     #  QDnsServiceRecordPrivate::QDnsServiceRecordPrivate()
     self._noteCreation(QDnsServiceRecordPrivate, lambda: Rituals.call(
         'ritual_ZN24QDnsServiceRecordPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDnsServiceRecordPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDnsServiceRecordPrivate::QDnsServiceRecordPrivate(const
+    QDnsServiceRecordPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdnsservicerecordprivate.html
+
+    Parameters
+    ----------
+
+    other : QDnsServiceRecordPrivate
+      Passed on as a value: Qt reads the C++ QDnsServiceRecordPrivate, which
+      stays Python's own.
+    """
+    #  QDnsServiceRecordPrivate::QDnsServiceRecordPrivate(const
+    #      QDnsServiceRecordPrivate &other)
+    self._noteCreation(QDnsServiceRecordPrivate, lambda: Rituals.call(
+        'ritual_ZN24QDnsServiceRecordPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

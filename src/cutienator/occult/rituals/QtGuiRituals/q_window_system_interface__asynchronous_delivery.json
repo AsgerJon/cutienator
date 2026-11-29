@@ -7,6 +7,12 @@
   "sigils": {
     "ritual_ZN22QWindowSystemInterface20AsynchronousDeliveryD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QWindowSystemInterface20AsynchronousDeliveryC1Ev": [
+      "address"
+    ],
+    "ritual_ZN22QWindowSystemInterface20AsynchronousDeliveryC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

@@ -137,3 +137,64 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomGradientStop_ptr(QList<DomGradientStop *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member double DomGradientStop::m_attr_position
+extern "C" Q_DECL_EXPORT
+double ritual_get_15DomGradientStop15m_attr_position(DomGradientStop *self) {
+  return self->m_attr_position;
+}
+
+//  writes the data member double DomGradientStop::m_attr_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomGradientStop15m_attr_position(
+    DomGradientStop *self,
+    double value) {
+  self->m_attr_position = value;
+}
+
+//  reads the data member bool DomGradientStop::m_has_attr_position
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15DomGradientStop19m_has_attr_position(
+    DomGradientStop *self) {
+  return self->m_has_attr_position;
+}
+
+//  writes the data member bool DomGradientStop::m_has_attr_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomGradientStop19m_has_attr_position(
+    DomGradientStop *self,
+    bool value) {
+  self->m_has_attr_position = value;
+}
+
+//  reads the data member uint DomGradientStop::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15DomGradientStop10m_children(DomGradientStop *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomGradientStop::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomGradientStop10m_children(
+    DomGradientStop *self,
+    uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member DomColor * DomGradientStop::m_color
+extern "C" Q_DECL_EXPORT
+DomColor *ritual_get_15DomGradientStop7m_color(DomGradientStop *self) {
+  return self->m_color;
+}
+
+//  writes the data member DomColor * DomGradientStop::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomGradientStop7m_color(
+    DomGradientStop *self,
+    DomColor *value) {
+  self->m_color = value;
+}

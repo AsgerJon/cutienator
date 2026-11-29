@@ -53,3 +53,40 @@ void ritual_ZN20QNativeIpcKeyPrivateD1Ev(QNativeIpcKeyPrivate *self) {
 }
 
 #endif  // QT_CONFIG(sharedmemory) || QT_CONFIG(systemsemaphore)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(sharedmemory) || QT_CONFIG(systemsemaphore)
+
+//  QNativeIpcKeyPrivate::QNativeIpcKeyPrivate()
+extern "C" Q_DECL_EXPORT
+QNativeIpcKeyPrivate *ritual_ZN20QNativeIpcKeyPrivateC1Ev() {
+  return new QNativeIpcKeyPrivate();
+}
+
+//  QNativeIpcKeyPrivate::QNativeIpcKeyPrivate(const QNativeIpcKeyPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QNativeIpcKeyPrivate *ritual_ZN20QNativeIpcKeyPrivateC1ERKS_(
+    const QNativeIpcKeyPrivate *other) {
+  return new QNativeIpcKeyPrivate(*other);
+}
+
+//  reads the data member QString QNativeIpcKeyPrivate::legacyKey_
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QNativeIpcKeyPrivate10legacyKey_(
+    QNativeIpcKeyPrivate *self) {
+  return new QString(self->legacyKey_);
+}
+
+//  writes the data member QString QNativeIpcKeyPrivate::legacyKey_
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNativeIpcKeyPrivate10legacyKey_(
+    QNativeIpcKeyPrivate *self,
+    const QString *value) {
+  self->legacyKey_ = *value;
+}
+
+#endif  // QT_CONFIG(sharedmemory) || QT_CONFIG(systemsemaphore)

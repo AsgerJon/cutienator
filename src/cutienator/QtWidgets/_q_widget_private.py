@@ -15,13 +15,16 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObjectPrivate
-from ..QtGui import QPlatformTextureList
+from ..QtGui import QPalette, QPlatformTextureList
 from . import QStyle, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -30,9 +33,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QLocale, QMargins, QObject, QPoint, QPointF
   from ..QtCore import QRect, QSize
   from ..QtGui import QBrush, QCursor, QFont, QImage, QPaintDevice
-  from ..QtGui import QPaintEngine, QPainter, QPalette
-  from ..QtGui import QPlatformBackingStoreRhiConfig, QRegion, QRhi, QScreen
-  from ..QtGui import QWindow
+  from ..QtGui import QPaintEngine, QPainter, QPlatformBackingStoreRhiConfig
+  from ..QtGui import QRegion, QRhi, QScreen, QWindow
   from . import QGraphicsProxyWidget, QStyleOption, QTLWExtra, QWExtra
   from . import QWidgetRepaintManager
 else:
@@ -48,7 +50,6 @@ else:
   QPaintDevice = WAIT['QPaintDevice']
   QPaintEngine = WAIT['QPaintEngine']
   QPainter = WAIT['QPainter']
-  QPalette = WAIT['QPalette']
   QPoint = WAIT['QPoint']
   QPointF = WAIT['QPointF']
   QRect = WAIT['QRect']
@@ -134,7 +135,25 @@ class QWidgetPrivate(QObjectPrivate):
   'initFocusChain', 'isInFocusChain', 'isFocusChainConsistent',
   'setNetWmWindowTypes', 'stealKeyboardGrab', 'stealMouseGrab',
   'hasChildWithFocusPolicy'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QWidgetPrivate that Python can read are attributes, 56 in all:
+  'focus_next', 'focus_prev', 'focus_child', 'layout', 'needsFlush',
+  'redirectDev', 'widgetItem', 'extraPaintEngine', 'polished',
+  'graphicsEffect', 'imHints', 'opaqueChildren', 'dirty', 'toolTip',
+  'toolTipDuration', 'statusTip', 'whatsThis', 'accessibleName',
+  'accessibleDescription', 'accessibleIdentifier', 'directFontResolveMask',
+  'inheritedFontResolveMask', 'directPaletteResolveMask',
+  'inheritedPaletteResolveMask', 'leftmargin', 'topmargin', 'rightmargin',
+  'bottommargin', 'leftLayoutItemMargin', 'topLayoutItemMargin',
+  'rightLayoutItemMargin', 'bottomLayoutItemMargin', 'data', 'size_policy',
+  'locale', 'redirectOffset', 'actions', 'fg_role', 'bg_role',
+  'dirtyOpaqueChildren', 'isOpaque', 'retainSizeWhenHiddenChanged',
+  'inDirtyList', 'isScrolled', 'isMoved', 'usesDoubleBufferedGLContext',
+  'mustHaveWindowHandle', 'renderToTexture', 'textureChildSeen',
+  'inheritsInputMethodHints', 'renderToTextureReallyDirty', 'usesRhiFlush',
+  'childrenHiddenByWState', 'childrenShownByExpose',
+  'dontSetExplicitShowHide', 'inheritStyleRecursionGuard'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,6 +171,8 @@ class QWidgetPrivate(QObjectPrivate):
     *w)': names 'Qt::WindowFlags', which has no cute class yet.
   - Qt's 'std::string QWidgetPrivate::flagsForDumping() const': gives a type
     Python has no way to take yet.
+  - Qt's 'reads the data member Qt::HANDLE QWidgetPrivate::hd': gives 'void',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -268,9 +289,10 @@ class QWidgetPrivate(QObjectPrivate):
     What exists
     -----------
 
-    No function of Qt's QWidgetPrivate::TextureData yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QWidgetPrivate::TextureData yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QWidgetPrivate::TextureData that Python can read are attributes, 2 in
+    all: 'textureLeft', 'textureRight'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -315,6 +337,14 @@ class QWidgetPrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWidgetPrivate::TextureData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    textureLeft = Field()
+    textureRight = Field()
 
     #  Virtual Variables
 
@@ -322,9 +352,71 @@ class QWidgetPrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @textureLeft.GET
+    def _getTextureLeft(self) -> Optional[QRhiTexture]:
+      """
+      Reads Qt's data member 'QRhiTexture *
+      QWidgetPrivate::TextureData::textureLeft'.
+      """
+      #  reads the data member QRhiTexture *
+      #      QWidgetPrivate::TextureData::textureLeft
+      address = self.uglySide.call(
+          'ritual_get_14QWidgetPrivate11TextureData11textureLeft',
+      )
+      from ..QtGui import QRhiTexture
+      return QRhiTexture._cuteAt(address)
+
+    @textureRight.GET
+    def _getTextureRight(self) -> Optional[QRhiTexture]:
+      """
+      Reads Qt's data member 'QRhiTexture *
+      QWidgetPrivate::TextureData::textureRight'.
+      """
+      #  reads the data member QRhiTexture *
+      #      QWidgetPrivate::TextureData::textureRight
+      address = self.uglySide.call(
+          'ritual_get_14QWidgetPrivate11TextureData12textureRight',
+      )
+      from ..QtGui import QRhiTexture
+      return QRhiTexture._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @textureLeft.SET
+    def _setTextureLeft(self, value: QRhiTexture) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture *
+      QWidgetPrivate::TextureData::textureLeft'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiTexture
+      if not isinstance(value, (QRhiTexture, NoneType)):
+        raise TypeException('textureLeft', value, QRhiTexture, NoneType)
+      #  writes the data member QRhiTexture *
+      #      QWidgetPrivate::TextureData::textureLeft
+      self.uglySide.call(
+          'ritual_set_14QWidgetPrivate11TextureData11textureLeft',
+          self._addressOf(value),
+      )
+
+    @textureRight.SET
+    def _setTextureRight(self, value: QRhiTexture) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture *
+      QWidgetPrivate::TextureData::textureRight'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiTexture
+      if not isinstance(value, (QRhiTexture, NoneType)):
+        raise TypeException('textureRight', value, QRhiTexture, NoneType)
+      #  writes the data member QRhiTexture *
+      #      QWidgetPrivate::TextureData::textureRight
+      self.uglySide.call(
+          'ritual_set_14QWidgetPrivate11TextureData12textureRight',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,9 +426,60 @@ class QWidgetPrivate(QObjectPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TextureData:
+      """
+      Gives a new QWidgetPrivate::TextureData made by Qt's copy constructor:
+      a C++ QWidgetPrivate::TextureData of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QWidgetPrivate.TextureData(self)
+
+    def __deepcopy__(self, memo: dict) -> TextureData:
+      """As '__copy__': C++ copies a QWidgetPrivate::TextureData whole."""
+      return QWidgetPrivate.TextureData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWidgetPrivate::TextureData::TextureData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwidgetprivate-texturedata.html#TextureData
+      """
+      #  QWidgetPrivate::TextureData::TextureData()
+      self._noteCreation(QWidgetPrivate.TextureData, lambda: Rituals.call(
+          'ritual_ZN14QWidgetPrivate11TextureDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QWidgetPrivate.TextureData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWidgetPrivate::TextureData::TextureData(const
+      QWidgetPrivate::TextureData &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwidgetprivate-texturedata.html#TextureData
+
+      Parameters
+      ----------
+
+      other : QWidgetPrivate.TextureData
+        Passed on as a value: Qt reads the C++ QWidgetPrivate::TextureData,
+        which stays Python's own.
+      """
+      #  QWidgetPrivate::TextureData::TextureData(const
+      #      QWidgetPrivate::TextureData &other)
+      self._noteCreation(QWidgetPrivate.TextureData, lambda: Rituals.call(
+          'ritual_ZN14QWidgetPrivate11TextureDataC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -931,12 +1074,636 @@ class QWidgetPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWidgetPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  focus_next = Field()
+  focus_prev = Field()
+  focus_child = Field()
+  layout = Field()
+  needsFlush = Field()
+  redirectDev = Field()
+  widgetItem = Field()
+  extraPaintEngine = Field()
+  polished = Field()
+  graphicsEffect = Field()
+  imHints = Field()
+  opaqueChildren = Field()
+  dirty = Field()
+  toolTip = Field()
+  toolTipDuration = Field()
+  statusTip = Field()
+  whatsThis = Field()
+  accessibleName = Field()
+  accessibleDescription = Field()
+  accessibleIdentifier = Field()
+  directFontResolveMask = Field()
+  inheritedFontResolveMask = Field()
+  directPaletteResolveMask = Field()
+  inheritedPaletteResolveMask = Field()
+  leftmargin = Field()
+  topmargin = Field()
+  rightmargin = Field()
+  bottommargin = Field()
+  leftLayoutItemMargin = Field()
+  topLayoutItemMargin = Field()
+  rightLayoutItemMargin = Field()
+  bottomLayoutItemMargin = Field()
+  data = Field()
+  size_policy = Field()
+  locale = Field()
+  redirectOffset = Field()
+  actions = Field()
+  fg_role = Field()
+  bg_role = Field()
+  dirtyOpaqueChildren = Field()
+  isOpaque = Field()
+  retainSizeWhenHiddenChanged = Field()
+  inDirtyList = Field()
+  isScrolled = Field()
+  isMoved = Field()
+  usesDoubleBufferedGLContext = Field()
+  mustHaveWindowHandle = Field()
+  renderToTexture = Field()
+  textureChildSeen = Field()
+  inheritsInputMethodHints = Field()
+  renderToTextureReallyDirty = Field()
+  usesRhiFlush = Field()
+  childrenHiddenByWState = Field()
+  childrenShownByExpose = Field()
+  dontSetExplicitShowHide = Field()
+  inheritStyleRecursionGuard = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @focus_next.GET
+  def _getFocus_next(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QWidgetPrivate::focus_next'.
+    """
+    #  reads the data member QWidget * QWidgetPrivate::focus_next
+    address = self.uglySide.call('ritual_get_14QWidgetPrivate10focus_next')
+    return QWidget._cuteAt(address)
+
+  @focus_prev.GET
+  def _getFocus_prev(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QWidgetPrivate::focus_prev'.
+    """
+    #  reads the data member QWidget * QWidgetPrivate::focus_prev
+    address = self.uglySide.call('ritual_get_14QWidgetPrivate10focus_prev')
+    return QWidget._cuteAt(address)
+
+  @focus_child.GET
+  def _getFocus_child(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QWidgetPrivate::focus_child'.
+    """
+    #  reads the data member QWidget * QWidgetPrivate::focus_child
+    address = self.uglySide.call('ritual_get_14QWidgetPrivate11focus_child')
+    return QWidget._cuteAt(address)
+
+  @layout.GET
+  def _getLayout(self) -> Optional[QLayout]:
+    """
+    Reads Qt's data member 'QLayout * QWidgetPrivate::layout'.
+    """
+    #  reads the data member QLayout * QWidgetPrivate::layout
+    address = self.uglySide.call('ritual_get_14QWidgetPrivate6layout')
+    from . import QLayout
+    return QLayout._cuteAt(address)
+
+  @needsFlush.GET
+  def _getNeedsFlush(self) -> Optional[QRegion]:
+    """
+    Reads Qt's data member 'QRegion * QWidgetPrivate::needsFlush'.
+    """
+    #  reads the data member QRegion * QWidgetPrivate::needsFlush
+    address = self.uglySide.call('ritual_get_14QWidgetPrivate10needsFlush')
+    from ..QtGui import QRegion
+    return QRegion._cuteAt(address)
+
+  @redirectDev.GET
+  def _getRedirectDev(self) -> Optional[QPaintDevice]:
+    """
+    Reads Qt's data member 'QPaintDevice * QWidgetPrivate::redirectDev'.
+    """
+    #  reads the data member QPaintDevice * QWidgetPrivate::redirectDev
+    address = self.uglySide.call('ritual_get_14QWidgetPrivate11redirectDev')
+    from ..QtGui import QPaintDevice
+    return QPaintDevice._cuteAt(address)
+
+  @widgetItem.GET
+  def _getWidgetItem(self) -> Optional[QWidgetItemV2]:
+    """
+    Reads Qt's data member 'QWidgetItemV2 * QWidgetPrivate::widgetItem'.
+    """
+    #  reads the data member QWidgetItemV2 * QWidgetPrivate::widgetItem
+    address = self.uglySide.call('ritual_get_14QWidgetPrivate10widgetItem')
+    from . import QWidgetItemV2
+    return QWidgetItemV2._cuteAt(address)
+
+  @extraPaintEngine.GET
+  def _getExtraPaintEngine(self) -> Optional[QPaintEngine]:
+    """
+    Reads Qt's data member 'QPaintEngine * QWidgetPrivate::extraPaintEngine'.
+    """
+    #  reads the data member QPaintEngine * QWidgetPrivate::extraPaintEngine
+    address = self.uglySide.call(
+        'ritual_get_14QWidgetPrivate16extraPaintEngine',
+    )
+    from ..QtGui import QPaintEngine
+    return QPaintEngine._cuteAt(address)
+
+  @polished.GET
+  def _getPolished(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject * QWidgetPrivate::polished'.
+    """
+    #  reads the data member const QMetaObject * QWidgetPrivate::polished
+    address = self.uglySide.call('ritual_get_14QWidgetPrivate8polished')
+    from ..QtCore import QMetaObject
+    return QMetaObject._cuteAt(address)
+
+  @graphicsEffect.GET
+  def _getGraphicsEffect(self) -> Optional[QGraphicsEffect]:
+    """
+    Reads Qt's data member 'QGraphicsEffect *
+    QWidgetPrivate::graphicsEffect'.
+    """
+    #  reads the data member QGraphicsEffect * QWidgetPrivate::graphicsEffect
+    address = self.uglySide.call(
+        'ritual_get_14QWidgetPrivate14graphicsEffect',
+    )
+    from . import QGraphicsEffect
+    return QGraphicsEffect._cuteAt(address)
+
+  @imHints.GET
+  def _getImHints(self) -> Qt.InputMethodHints:
+    """
+    Reads Qt's data member 'Qt::InputMethodHints QWidgetPrivate::imHints'.
+    """
+    #  reads the data member Qt::InputMethodHints QWidgetPrivate::imHints
+    return Qt.InputMethodHints(self.uglySide.call(
+        'ritual_get_14QWidgetPrivate7imHints',
+    ))
+
+  @opaqueChildren.GET
+  def _getOpaqueChildren(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QWidgetPrivate::opaqueChildren' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QWidgetPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegion QWidgetPrivate::opaqueChildren
+    address = self.uglySide.call(
+        'ritual_get_14QWidgetPrivate14opaqueChildren',
+    )
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @dirty.GET
+  def _getDirty(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QWidgetPrivate::dirty' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QWidgetPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegion QWidgetPrivate::dirty
+    address = self.uglySide.call('ritual_get_14QWidgetPrivate5dirty')
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @toolTip.GET
+  def _getToolTip(self) -> str:
+    """
+    Reads Qt's data member 'QString QWidgetPrivate::toolTip'.
+    """
+    #  reads the data member QString QWidgetPrivate::toolTip
+    return self.uglySide.call('ritual_get_14QWidgetPrivate7toolTip')
+
+  @toolTipDuration.GET
+  def _getToolTipDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetPrivate::toolTipDuration'.
+    """
+    #  reads the data member int QWidgetPrivate::toolTipDuration
+    return self.uglySide.call('ritual_get_14QWidgetPrivate15toolTipDuration')
+
+  @statusTip.GET
+  def _getStatusTip(self) -> str:
+    """
+    Reads Qt's data member 'QString QWidgetPrivate::statusTip'.
+    """
+    #  reads the data member QString QWidgetPrivate::statusTip
+    return self.uglySide.call('ritual_get_14QWidgetPrivate9statusTip')
+
+  @whatsThis.GET
+  def _getWhatsThis(self) -> str:
+    """
+    Reads Qt's data member 'QString QWidgetPrivate::whatsThis'.
+    """
+    #  reads the data member QString QWidgetPrivate::whatsThis
+    return self.uglySide.call('ritual_get_14QWidgetPrivate9whatsThis')
+
+  @accessibleName.GET
+  def _getAccessibleName(self) -> str:
+    """
+    Reads Qt's data member 'QString QWidgetPrivate::accessibleName'.
+    """
+    #  reads the data member QString QWidgetPrivate::accessibleName
+    return self.uglySide.call('ritual_get_14QWidgetPrivate14accessibleName')
+
+  @accessibleDescription.GET
+  def _getAccessibleDescription(self) -> str:
+    """
+    Reads Qt's data member 'QString QWidgetPrivate::accessibleDescription'.
+    """
+    #  reads the data member QString QWidgetPrivate::accessibleDescription
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate21accessibleDescription',
+    )
+
+  @accessibleIdentifier.GET
+  def _getAccessibleIdentifier(self) -> str:
+    """
+    Reads Qt's data member 'QString QWidgetPrivate::accessibleIdentifier'.
+    """
+    #  reads the data member QString QWidgetPrivate::accessibleIdentifier
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate20accessibleIdentifier',
+    )
+
+  @directFontResolveMask.GET
+  def _getDirectFontResolveMask(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::directFontResolveMask'.
+    """
+    #  reads the data member uint QWidgetPrivate::directFontResolveMask
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate21directFontResolveMask',
+    )
+
+  @inheritedFontResolveMask.GET
+  def _getInheritedFontResolveMask(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::inheritedFontResolveMask'.
+    """
+    #  reads the data member uint QWidgetPrivate::inheritedFontResolveMask
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate24inheritedFontResolveMask',
+    )
+
+  @directPaletteResolveMask.GET
+  def _getDirectPaletteResolveMask(self) -> int:
+    """
+    Reads Qt's data member 'decltype(std::declval<QPalette>().resolveMask())
+    QWidgetPrivate::directPaletteResolveMask'.
+    """
+    #  reads the data member decltype(std::declval<QPalette>().resolveMask())
+    #      QWidgetPrivate::directPaletteResolveMask
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate24directPaletteResolveMask',
+    )
+
+  @inheritedPaletteResolveMask.GET
+  def _getInheritedPaletteResolveMask(self) -> int:
+    """
+    Reads Qt's data member 'QPalette::ResolveMask
+    QWidgetPrivate::inheritedPaletteResolveMask'.
+    """
+    #  reads the data member QPalette::ResolveMask
+    #      QWidgetPrivate::inheritedPaletteResolveMask
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate27inheritedPaletteResolveMask',
+    )
+
+  @leftmargin.GET
+  def _getLeftmargin(self) -> int:
+    """
+    Reads Qt's data member 'short QWidgetPrivate::leftmargin'.
+    """
+    #  reads the data member short QWidgetPrivate::leftmargin
+    return self.uglySide.call('ritual_get_14QWidgetPrivate10leftmargin')
+
+  @topmargin.GET
+  def _getTopmargin(self) -> int:
+    """
+    Reads Qt's data member 'short QWidgetPrivate::topmargin'.
+    """
+    #  reads the data member short QWidgetPrivate::topmargin
+    return self.uglySide.call('ritual_get_14QWidgetPrivate9topmargin')
+
+  @rightmargin.GET
+  def _getRightmargin(self) -> int:
+    """
+    Reads Qt's data member 'short QWidgetPrivate::rightmargin'.
+    """
+    #  reads the data member short QWidgetPrivate::rightmargin
+    return self.uglySide.call('ritual_get_14QWidgetPrivate11rightmargin')
+
+  @bottommargin.GET
+  def _getBottommargin(self) -> int:
+    """
+    Reads Qt's data member 'short QWidgetPrivate::bottommargin'.
+    """
+    #  reads the data member short QWidgetPrivate::bottommargin
+    return self.uglySide.call('ritual_get_14QWidgetPrivate12bottommargin')
+
+  @leftLayoutItemMargin.GET
+  def _getLeftLayoutItemMargin(self) -> int:
+    """
+    Reads Qt's data member 'signed char
+    QWidgetPrivate::leftLayoutItemMargin'.
+    """
+    #  reads the data member signed char QWidgetPrivate::leftLayoutItemMargin
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate20leftLayoutItemMargin',
+    )
+
+  @topLayoutItemMargin.GET
+  def _getTopLayoutItemMargin(self) -> int:
+    """
+    Reads Qt's data member 'signed char QWidgetPrivate::topLayoutItemMargin'.
+    """
+    #  reads the data member signed char QWidgetPrivate::topLayoutItemMargin
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate19topLayoutItemMargin',
+    )
+
+  @rightLayoutItemMargin.GET
+  def _getRightLayoutItemMargin(self) -> int:
+    """
+    Reads Qt's data member 'signed char
+    QWidgetPrivate::rightLayoutItemMargin'.
+    """
+    #  reads the data member signed char
+    #      QWidgetPrivate::rightLayoutItemMargin
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate21rightLayoutItemMargin',
+    )
+
+  @bottomLayoutItemMargin.GET
+  def _getBottomLayoutItemMargin(self) -> int:
+    """
+    Reads Qt's data member 'signed char
+    QWidgetPrivate::bottomLayoutItemMargin'.
+    """
+    #  reads the data member signed char
+    #      QWidgetPrivate::bottomLayoutItemMargin
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate22bottomLayoutItemMargin',
+    )
+
+  @data.GET
+  def _getData(self) -> QWidgetData:
+    """
+    Reads Qt's data member 'QWidgetData QWidgetPrivate::data' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QWidgetPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QWidgetData QWidgetPrivate::data
+    address = self.uglySide.call('ritual_get_14QWidgetPrivate4data')
+    from . import QWidgetData
+    return QWidgetData._cuteInside(address, self)
+
+  @size_policy.GET
+  def _getSize_policy(self) -> QSizePolicy:
+    """
+    Reads Qt's data member 'QSizePolicy QWidgetPrivate::size_policy' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWidgetPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSizePolicy QWidgetPrivate::size_policy
+    address = self.uglySide.call('ritual_get_14QWidgetPrivate11size_policy')
+    from . import QSizePolicy
+    return QSizePolicy._cuteInside(address, self)
+
+  @locale.GET
+  def _getLocale(self) -> QLocale:
+    """
+    Reads Qt's data member 'QLocale QWidgetPrivate::locale' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QWidgetPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QLocale QWidgetPrivate::locale
+    address = self.uglySide.call('ritual_get_14QWidgetPrivate6locale')
+    from ..QtCore import QLocale
+    return QLocale._cuteInside(address, self)
+
+  @redirectOffset.GET
+  def _getRedirectOffset(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QWidgetPrivate::redirectOffset' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QWidgetPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint QWidgetPrivate::redirectOffset
+    address = self.uglySide.call(
+        'ritual_get_14QWidgetPrivate14redirectOffset',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @actions.GET
+  def _getActions(self) -> QList[QAction]:
+    """
+    Reads Qt's data member 'QList<QAction *> QWidgetPrivate::actions' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWidgetPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QAction *> QWidgetPrivate::actions
+    address = self.uglySide.call('ritual_get_14QWidgetPrivate7actions')
+    from ..QtGui import QAction
+    return QList[QAction]._cuteInside(address, self)
+
+  @fg_role.GET
+  def _getFg_role(self) -> QPalette.ColorRole:
+    """
+    Reads Qt's data member 'QPalette::ColorRole QWidgetPrivate::fg_role'.
+    """
+    #  reads the data member QPalette::ColorRole QWidgetPrivate::fg_role
+    return QPalette.ColorRole(self.uglySide.call(
+        'ritual_get_14QWidgetPrivate7fg_role',
+    ))
+
+  @bg_role.GET
+  def _getBg_role(self) -> QPalette.ColorRole:
+    """
+    Reads Qt's data member 'QPalette::ColorRole QWidgetPrivate::bg_role'.
+    """
+    #  reads the data member QPalette::ColorRole QWidgetPrivate::bg_role
+    return QPalette.ColorRole(self.uglySide.call(
+        'ritual_get_14QWidgetPrivate7bg_role',
+    ))
+
+  @dirtyOpaqueChildren.GET
+  def _getDirtyOpaqueChildren(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::dirtyOpaqueChildren'.
+    """
+    #  reads the data member uint QWidgetPrivate::dirtyOpaqueChildren
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate19dirtyOpaqueChildren',
+    )
+
+  @isOpaque.GET
+  def _getIsOpaque(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::isOpaque'.
+    """
+    #  reads the data member uint QWidgetPrivate::isOpaque
+    return self.uglySide.call('ritual_get_14QWidgetPrivate8isOpaque')
+
+  @retainSizeWhenHiddenChanged.GET
+  def _getRetainSizeWhenHiddenChanged(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QWidgetPrivate::retainSizeWhenHiddenChanged'.
+    """
+    #  reads the data member uint QWidgetPrivate::retainSizeWhenHiddenChanged
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate27retainSizeWhenHiddenChanged',
+    )
+
+  @inDirtyList.GET
+  def _getInDirtyList(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::inDirtyList'.
+    """
+    #  reads the data member uint QWidgetPrivate::inDirtyList
+    return self.uglySide.call('ritual_get_14QWidgetPrivate11inDirtyList')
+
+  @isScrolled.GET
+  def _getIsScrolled(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::isScrolled'.
+    """
+    #  reads the data member uint QWidgetPrivate::isScrolled
+    return self.uglySide.call('ritual_get_14QWidgetPrivate10isScrolled')
+
+  @isMoved.GET
+  def _getIsMoved(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::isMoved'.
+    """
+    #  reads the data member uint QWidgetPrivate::isMoved
+    return self.uglySide.call('ritual_get_14QWidgetPrivate7isMoved')
+
+  @usesDoubleBufferedGLContext.GET
+  def _getUsesDoubleBufferedGLContext(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QWidgetPrivate::usesDoubleBufferedGLContext'.
+    """
+    #  reads the data member uint QWidgetPrivate::usesDoubleBufferedGLContext
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate27usesDoubleBufferedGLContext',
+    )
+
+  @mustHaveWindowHandle.GET
+  def _getMustHaveWindowHandle(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::mustHaveWindowHandle'.
+    """
+    #  reads the data member uint QWidgetPrivate::mustHaveWindowHandle
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate20mustHaveWindowHandle',
+    )
+
+  @renderToTexture.GET
+  def _getRenderToTexture(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::renderToTexture'.
+    """
+    #  reads the data member uint QWidgetPrivate::renderToTexture
+    return self.uglySide.call('ritual_get_14QWidgetPrivate15renderToTexture')
+
+  @textureChildSeen.GET
+  def _getTextureChildSeen(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::textureChildSeen'.
+    """
+    #  reads the data member uint QWidgetPrivate::textureChildSeen
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate16textureChildSeen',
+    )
+
+  @inheritsInputMethodHints.GET
+  def _getInheritsInputMethodHints(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::inheritsInputMethodHints'.
+    """
+    #  reads the data member uint QWidgetPrivate::inheritsInputMethodHints
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate24inheritsInputMethodHints',
+    )
+
+  @renderToTextureReallyDirty.GET
+  def _getRenderToTextureReallyDirty(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::renderToTextureReallyDirty'.
+    """
+    #  reads the data member uint QWidgetPrivate::renderToTextureReallyDirty
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate26renderToTextureReallyDirty',
+    )
+
+  @usesRhiFlush.GET
+  def _getUsesRhiFlush(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::usesRhiFlush'.
+    """
+    #  reads the data member uint QWidgetPrivate::usesRhiFlush
+    return self.uglySide.call('ritual_get_14QWidgetPrivate12usesRhiFlush')
+
+  @childrenHiddenByWState.GET
+  def _getChildrenHiddenByWState(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::childrenHiddenByWState'.
+    """
+    #  reads the data member uint QWidgetPrivate::childrenHiddenByWState
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate22childrenHiddenByWState',
+    )
+
+  @childrenShownByExpose.GET
+  def _getChildrenShownByExpose(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::childrenShownByExpose'.
+    """
+    #  reads the data member uint QWidgetPrivate::childrenShownByExpose
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate21childrenShownByExpose',
+    )
+
+  @dontSetExplicitShowHide.GET
+  def _getDontSetExplicitShowHide(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::dontSetExplicitShowHide'.
+    """
+    #  reads the data member uint QWidgetPrivate::dontSetExplicitShowHide
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate23dontSetExplicitShowHide',
+    )
+
+  @inheritStyleRecursionGuard.GET
+  def _getInheritStyleRecursionGuard(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetPrivate::inheritStyleRecursionGuard'.
+    """
+    #  reads the data member uint QWidgetPrivate::inheritStyleRecursionGuard
+    return self.uglySide.call(
+        'ritual_get_14QWidgetPrivate26inheritStyleRecursionGuard',
+    )
 
   def extraData(self) -> Optional[QWExtra]:
     """
@@ -1157,7 +1924,6 @@ class QWidgetPrivate(QObjectPrivate):
     address = self.uglySide.call(
         'ritual_ZNK14QWidgetPrivate20naturalWidgetPaletteEy', inheritedMask,
     )
-    from ..QtGui import QPalette
     return QPalette._cuteOwning(address)
 
   def deepestFocusProxy(self) -> Optional[QWidget]:
@@ -1929,6 +2695,740 @@ class QWidgetPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @focus_next.SET
+  def _setFocus_next(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QWidgetPrivate::focus_next'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('focus_next', value, QWidget, NoneType)
+    #  writes the data member QWidget * QWidgetPrivate::focus_next
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate10focus_next', self._addressOf(value),
+    )
+
+  @focus_prev.SET
+  def _setFocus_prev(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QWidgetPrivate::focus_prev'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('focus_prev', value, QWidget, NoneType)
+    #  writes the data member QWidget * QWidgetPrivate::focus_prev
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate10focus_prev', self._addressOf(value),
+    )
+
+  @focus_child.SET
+  def _setFocus_child(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QWidgetPrivate::focus_child'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('focus_child', value, QWidget, NoneType)
+    #  writes the data member QWidget * QWidgetPrivate::focus_child
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate11focus_child', self._addressOf(value),
+    )
+
+  @layout.SET
+  def _setLayout(self, value: QLayout) -> None:
+    """
+    Writes Qt's data member 'QLayout * QWidgetPrivate::layout'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QLayout
+    if not isinstance(value, (QLayout, NoneType)):
+      raise TypeException('layout', value, QLayout, NoneType)
+    #  writes the data member QLayout * QWidgetPrivate::layout
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate6layout', self._addressOf(value),
+    )
+
+  @needsFlush.SET
+  def _setNeedsFlush(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion * QWidgetPrivate::needsFlush'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, (QRegion, NoneType)):
+      raise TypeException('needsFlush', value, QRegion, NoneType)
+    #  writes the data member QRegion * QWidgetPrivate::needsFlush
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate10needsFlush', self._addressOf(value),
+    )
+
+  @redirectDev.SET
+  def _setRedirectDev(self, value: QPaintDevice) -> None:
+    """
+    Writes Qt's data member 'QPaintDevice * QWidgetPrivate::redirectDev'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPaintDevice
+    if not isinstance(value, (QPaintDevice, NoneType)):
+      raise TypeException('redirectDev', value, QPaintDevice, NoneType)
+    #  writes the data member QPaintDevice * QWidgetPrivate::redirectDev
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate11redirectDev',
+        self._addressOf(value, 'QPaintDevice'),
+    )
+
+  @widgetItem.SET
+  def _setWidgetItem(self, value: QWidgetItemV2) -> None:
+    """
+    Writes Qt's data member 'QWidgetItemV2 * QWidgetPrivate::widgetItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWidgetItemV2
+    if not isinstance(value, (QWidgetItemV2, NoneType)):
+      raise TypeException('widgetItem', value, QWidgetItemV2, NoneType)
+    #  writes the data member QWidgetItemV2 * QWidgetPrivate::widgetItem
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate10widgetItem',
+        self._addressOf(value, 'QWidgetItemV2'),
+    )
+
+  @extraPaintEngine.SET
+  def _setExtraPaintEngine(self, value: QPaintEngine) -> None:
+    """
+    Writes Qt's data member 'QPaintEngine *
+    QWidgetPrivate::extraPaintEngine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QPaintEngine
+    if not isinstance(value, (QPaintEngine, NoneType)):
+      raise TypeException('extraPaintEngine', value, QPaintEngine, NoneType)
+    #  writes the data member QPaintEngine * QWidgetPrivate::extraPaintEngine
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate16extraPaintEngine',
+        self._addressOf(value),
+    )
+
+  @polished.SET
+  def _setPolished(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject * QWidgetPrivate::polished'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaObject
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('polished', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject * QWidgetPrivate::polished
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate8polished',
+        self._addressOf(value, 'QMetaObject'),
+    )
+
+  @graphicsEffect.SET
+  def _setGraphicsEffect(self, value: QGraphicsEffect) -> None:
+    """
+    Writes Qt's data member 'QGraphicsEffect *
+    QWidgetPrivate::graphicsEffect'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGraphicsEffect
+    if not isinstance(value, (QGraphicsEffect, NoneType)):
+      raise TypeException('graphicsEffect', value, QGraphicsEffect, NoneType)
+    #  writes the data member QGraphicsEffect *
+    #      QWidgetPrivate::graphicsEffect
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate14graphicsEffect',
+        self._addressOf(value),
+    )
+
+  @imHints.SET
+  def _setImHints(self, value: Qt.InputMethodHints) -> None:
+    """
+    Writes Qt's data member 'Qt::InputMethodHints QWidgetPrivate::imHints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.InputMethodHints):
+      raise TypeException('imHints', value, Qt.InputMethodHints)
+    #  writes the data member Qt::InputMethodHints QWidgetPrivate::imHints
+    self.uglySide.call('ritual_set_14QWidgetPrivate7imHints', value.value)
+
+  @opaqueChildren.SET
+  def _setOpaqueChildren(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion QWidgetPrivate::opaqueChildren'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('opaqueChildren', value, QRegion)
+    #  writes the data member QRegion QWidgetPrivate::opaqueChildren
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate14opaqueChildren', self._valueOf(value),
+    )
+
+  @dirty.SET
+  def _setDirty(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion QWidgetPrivate::dirty'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('dirty', value, QRegion)
+    #  writes the data member QRegion QWidgetPrivate::dirty
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate5dirty', self._valueOf(value),
+    )
+
+  @toolTip.SET
+  def _setToolTip(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWidgetPrivate::toolTip'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('toolTip', value, str)
+    #  writes the data member QString QWidgetPrivate::toolTip
+    self.uglySide.call('ritual_set_14QWidgetPrivate7toolTip', value)
+
+  @toolTipDuration.SET
+  def _setToolTipDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetPrivate::toolTipDuration'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('toolTipDuration', value, int)
+    #  writes the data member int QWidgetPrivate::toolTipDuration
+    self.uglySide.call('ritual_set_14QWidgetPrivate15toolTipDuration', value)
+
+  @statusTip.SET
+  def _setStatusTip(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWidgetPrivate::statusTip'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('statusTip', value, str)
+    #  writes the data member QString QWidgetPrivate::statusTip
+    self.uglySide.call('ritual_set_14QWidgetPrivate9statusTip', value)
+
+  @whatsThis.SET
+  def _setWhatsThis(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWidgetPrivate::whatsThis'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('whatsThis', value, str)
+    #  writes the data member QString QWidgetPrivate::whatsThis
+    self.uglySide.call('ritual_set_14QWidgetPrivate9whatsThis', value)
+
+  @accessibleName.SET
+  def _setAccessibleName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWidgetPrivate::accessibleName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('accessibleName', value, str)
+    #  writes the data member QString QWidgetPrivate::accessibleName
+    self.uglySide.call('ritual_set_14QWidgetPrivate14accessibleName', value)
+
+  @accessibleDescription.SET
+  def _setAccessibleDescription(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWidgetPrivate::accessibleDescription'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('accessibleDescription', value, str)
+    #  writes the data member QString QWidgetPrivate::accessibleDescription
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate21accessibleDescription', value,
+    )
+
+  @accessibleIdentifier.SET
+  def _setAccessibleIdentifier(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWidgetPrivate::accessibleIdentifier'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('accessibleIdentifier', value, str)
+    #  writes the data member QString QWidgetPrivate::accessibleIdentifier
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate20accessibleIdentifier', value,
+    )
+
+  @directFontResolveMask.SET
+  def _setDirectFontResolveMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::directFontResolveMask'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('directFontResolveMask', value, int)
+    #  writes the data member uint QWidgetPrivate::directFontResolveMask
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate21directFontResolveMask', value,
+    )
+
+  @inheritedFontResolveMask.SET
+  def _setInheritedFontResolveMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::inheritedFontResolveMask'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inheritedFontResolveMask', value, int)
+    #  writes the data member uint QWidgetPrivate::inheritedFontResolveMask
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate24inheritedFontResolveMask', value,
+    )
+
+  @directPaletteResolveMask.SET
+  def _setDirectPaletteResolveMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'decltype(std::declval<QPalette>().resolveMask())
+    QWidgetPrivate::directPaletteResolveMask'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('directPaletteResolveMask', value, int)
+    #  writes the data member
+    #      decltype(std::declval<QPalette>().resolveMask())
+    #      QWidgetPrivate::directPaletteResolveMask
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate24directPaletteResolveMask', value,
+    )
+
+  @inheritedPaletteResolveMask.SET
+  def _setInheritedPaletteResolveMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QPalette::ResolveMask
+    QWidgetPrivate::inheritedPaletteResolveMask'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inheritedPaletteResolveMask', value, int)
+    #  writes the data member QPalette::ResolveMask
+    #      QWidgetPrivate::inheritedPaletteResolveMask
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate27inheritedPaletteResolveMask', value,
+    )
+
+  @leftmargin.SET
+  def _setLeftmargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QWidgetPrivate::leftmargin'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('leftmargin', value, int)
+    #  writes the data member short QWidgetPrivate::leftmargin
+    self.uglySide.call('ritual_set_14QWidgetPrivate10leftmargin', value)
+
+  @topmargin.SET
+  def _setTopmargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QWidgetPrivate::topmargin'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('topmargin', value, int)
+    #  writes the data member short QWidgetPrivate::topmargin
+    self.uglySide.call('ritual_set_14QWidgetPrivate9topmargin', value)
+
+  @rightmargin.SET
+  def _setRightmargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QWidgetPrivate::rightmargin'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('rightmargin', value, int)
+    #  writes the data member short QWidgetPrivate::rightmargin
+    self.uglySide.call('ritual_set_14QWidgetPrivate11rightmargin', value)
+
+  @bottommargin.SET
+  def _setBottommargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QWidgetPrivate::bottommargin'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bottommargin', value, int)
+    #  writes the data member short QWidgetPrivate::bottommargin
+    self.uglySide.call('ritual_set_14QWidgetPrivate12bottommargin', value)
+
+  @leftLayoutItemMargin.SET
+  def _setLeftLayoutItemMargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'signed char
+    QWidgetPrivate::leftLayoutItemMargin'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('leftLayoutItemMargin', value, int)
+    #  writes the data member signed char
+    #      QWidgetPrivate::leftLayoutItemMargin
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate20leftLayoutItemMargin', value,
+    )
+
+  @topLayoutItemMargin.SET
+  def _setTopLayoutItemMargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'signed char
+    QWidgetPrivate::topLayoutItemMargin'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('topLayoutItemMargin', value, int)
+    #  writes the data member signed char QWidgetPrivate::topLayoutItemMargin
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate19topLayoutItemMargin', value,
+    )
+
+  @rightLayoutItemMargin.SET
+  def _setRightLayoutItemMargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'signed char
+    QWidgetPrivate::rightLayoutItemMargin'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('rightLayoutItemMargin', value, int)
+    #  writes the data member signed char
+    #      QWidgetPrivate::rightLayoutItemMargin
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate21rightLayoutItemMargin', value,
+    )
+
+  @bottomLayoutItemMargin.SET
+  def _setBottomLayoutItemMargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'signed char
+    QWidgetPrivate::bottomLayoutItemMargin'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bottomLayoutItemMargin', value, int)
+    #  writes the data member signed char
+    #      QWidgetPrivate::bottomLayoutItemMargin
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate22bottomLayoutItemMargin', value,
+    )
+
+  @data.SET
+  def _setData(self, value: QWidgetData) -> None:
+    """
+    Writes Qt's data member 'QWidgetData QWidgetPrivate::data'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QWidgetData
+    if not isinstance(value, QWidgetData):
+      raise TypeException('data', value, QWidgetData)
+    #  writes the data member QWidgetData QWidgetPrivate::data
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate4data', self._valueOf(value),
+    )
+
+  @size_policy.SET
+  def _setSize_policy(self, value: QSizePolicy) -> None:
+    """
+    Writes Qt's data member 'QSizePolicy QWidgetPrivate::size_policy'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSizePolicy
+    if not isinstance(value, QSizePolicy):
+      raise TypeException('size_policy', value, QSizePolicy)
+    #  writes the data member QSizePolicy QWidgetPrivate::size_policy
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate11size_policy', self._valueOf(value),
+    )
+
+  @locale.SET
+  def _setLocale(self, value: QLocale) -> None:
+    """
+    Writes Qt's data member 'QLocale QWidgetPrivate::locale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QLocale
+    if not isinstance(value, QLocale):
+      raise TypeException('locale', value, QLocale)
+    #  writes the data member QLocale QWidgetPrivate::locale
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate6locale', self._valueOf(value),
+    )
+
+  @redirectOffset.SET
+  def _setRedirectOffset(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QWidgetPrivate::redirectOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('redirectOffset', value, QPoint)
+    #  writes the data member QPoint QWidgetPrivate::redirectOffset
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate14redirectOffset', self._valueOf(value),
+    )
+
+  @actions.SET
+  def _setActions(self, value: QList[QAction]) -> None:
+    """
+    Writes Qt's data member 'QList<QAction *> QWidgetPrivate::actions'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if isinstance(value, (list, tuple)):
+      value = QList[QAction](value)
+    if not isinstance(value, QList[QAction]):
+      raise TypeException('actions', value, QList[QAction])
+    #  writes the data member QList<QAction *> QWidgetPrivate::actions
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate7actions', self._valueOf(value),
+    )
+
+  @fg_role.SET
+  def _setFg_role(self, value: QPalette.ColorRole) -> None:
+    """
+    Writes Qt's data member 'QPalette::ColorRole QWidgetPrivate::fg_role'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPalette.ColorRole):
+      raise TypeException('fg_role', value, QPalette.ColorRole)
+    #  writes the data member QPalette::ColorRole QWidgetPrivate::fg_role
+    self.uglySide.call('ritual_set_14QWidgetPrivate7fg_role', value.value)
+
+  @bg_role.SET
+  def _setBg_role(self, value: QPalette.ColorRole) -> None:
+    """
+    Writes Qt's data member 'QPalette::ColorRole QWidgetPrivate::bg_role'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPalette.ColorRole):
+      raise TypeException('bg_role', value, QPalette.ColorRole)
+    #  writes the data member QPalette::ColorRole QWidgetPrivate::bg_role
+    self.uglySide.call('ritual_set_14QWidgetPrivate7bg_role', value.value)
+
+  @dirtyOpaqueChildren.SET
+  def _setDirtyOpaqueChildren(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::dirtyOpaqueChildren'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dirtyOpaqueChildren', value, int)
+    #  writes the data member uint QWidgetPrivate::dirtyOpaqueChildren
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate19dirtyOpaqueChildren', value,
+    )
+
+  @isOpaque.SET
+  def _setIsOpaque(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::isOpaque'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isOpaque', value, int)
+    #  writes the data member uint QWidgetPrivate::isOpaque
+    self.uglySide.call('ritual_set_14QWidgetPrivate8isOpaque', value)
+
+  @retainSizeWhenHiddenChanged.SET
+  def _setRetainSizeWhenHiddenChanged(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QWidgetPrivate::retainSizeWhenHiddenChanged'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('retainSizeWhenHiddenChanged', value, int)
+    #  writes the data member uint
+    #      QWidgetPrivate::retainSizeWhenHiddenChanged
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate27retainSizeWhenHiddenChanged', value,
+    )
+
+  @inDirtyList.SET
+  def _setInDirtyList(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::inDirtyList'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inDirtyList', value, int)
+    #  writes the data member uint QWidgetPrivate::inDirtyList
+    self.uglySide.call('ritual_set_14QWidgetPrivate11inDirtyList', value)
+
+  @isScrolled.SET
+  def _setIsScrolled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::isScrolled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isScrolled', value, int)
+    #  writes the data member uint QWidgetPrivate::isScrolled
+    self.uglySide.call('ritual_set_14QWidgetPrivate10isScrolled', value)
+
+  @isMoved.SET
+  def _setIsMoved(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::isMoved'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isMoved', value, int)
+    #  writes the data member uint QWidgetPrivate::isMoved
+    self.uglySide.call('ritual_set_14QWidgetPrivate7isMoved', value)
+
+  @usesDoubleBufferedGLContext.SET
+  def _setUsesDoubleBufferedGLContext(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QWidgetPrivate::usesDoubleBufferedGLContext'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('usesDoubleBufferedGLContext', value, int)
+    #  writes the data member uint
+    #      QWidgetPrivate::usesDoubleBufferedGLContext
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate27usesDoubleBufferedGLContext', value,
+    )
+
+  @mustHaveWindowHandle.SET
+  def _setMustHaveWindowHandle(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::mustHaveWindowHandle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mustHaveWindowHandle', value, int)
+    #  writes the data member uint QWidgetPrivate::mustHaveWindowHandle
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate20mustHaveWindowHandle', value,
+    )
+
+  @renderToTexture.SET
+  def _setRenderToTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::renderToTexture'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('renderToTexture', value, int)
+    #  writes the data member uint QWidgetPrivate::renderToTexture
+    self.uglySide.call('ritual_set_14QWidgetPrivate15renderToTexture', value)
+
+  @textureChildSeen.SET
+  def _setTextureChildSeen(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::textureChildSeen'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('textureChildSeen', value, int)
+    #  writes the data member uint QWidgetPrivate::textureChildSeen
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate16textureChildSeen', value,
+    )
+
+  @inheritsInputMethodHints.SET
+  def _setInheritsInputMethodHints(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::inheritsInputMethodHints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inheritsInputMethodHints', value, int)
+    #  writes the data member uint QWidgetPrivate::inheritsInputMethodHints
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate24inheritsInputMethodHints', value,
+    )
+
+  @renderToTextureReallyDirty.SET
+  def _setRenderToTextureReallyDirty(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QWidgetPrivate::renderToTextureReallyDirty'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('renderToTextureReallyDirty', value, int)
+    #  writes the data member uint QWidgetPrivate::renderToTextureReallyDirty
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate26renderToTextureReallyDirty', value,
+    )
+
+  @usesRhiFlush.SET
+  def _setUsesRhiFlush(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::usesRhiFlush'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('usesRhiFlush', value, int)
+    #  writes the data member uint QWidgetPrivate::usesRhiFlush
+    self.uglySide.call('ritual_set_14QWidgetPrivate12usesRhiFlush', value)
+
+  @childrenHiddenByWState.SET
+  def _setChildrenHiddenByWState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::childrenHiddenByWState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('childrenHiddenByWState', value, int)
+    #  writes the data member uint QWidgetPrivate::childrenHiddenByWState
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate22childrenHiddenByWState', value,
+    )
+
+  @childrenShownByExpose.SET
+  def _setChildrenShownByExpose(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::childrenShownByExpose'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('childrenShownByExpose', value, int)
+    #  writes the data member uint QWidgetPrivate::childrenShownByExpose
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate21childrenShownByExpose', value,
+    )
+
+  @dontSetExplicitShowHide.SET
+  def _setDontSetExplicitShowHide(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetPrivate::dontSetExplicitShowHide'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dontSetExplicitShowHide', value, int)
+    #  writes the data member uint QWidgetPrivate::dontSetExplicitShowHide
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate23dontSetExplicitShowHide', value,
+    )
+
+  @inheritStyleRecursionGuard.SET
+  def _setInheritStyleRecursionGuard(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QWidgetPrivate::inheritStyleRecursionGuard'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inheritStyleRecursionGuard', value, int)
+    #  writes the data member uint QWidgetPrivate::inheritStyleRecursionGuard
+    self.uglySide.call(
+        'ritual_set_14QWidgetPrivate26inheritStyleRecursionGuard', value,
+    )
 
   @overload(QPainter)
   @overload(NoneType)

@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -62,7 +64,10 @@ class TextPropertyEditor(QWidget):
   'editingFinished', 'setText', 'selectAll', 'clear', 'resizeEvent',
   'slotTextChanged', 'slotTextEdited', 'slotEditingFinished',
   'setRegularExpressionValidator', 'markIntermediateState'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::TextPropertyEditor that Python can read are attributes,
+  5 in all: 'm_validationMode', 'm_updateMode', 'm_lineEdit', 'm_cachedText',
+  'm_textEdited'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -296,12 +301,88 @@ class TextPropertyEditor(QWidget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::TextPropertyEditor, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_validationMode = Field()
+  m_updateMode = Field()
+  m_lineEdit = Field()
+  m_cachedText = Field()
+  m_textEdited = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_validationMode.GET
+  def _getM_validationMode(
+      self,
+  ) -> qdesigner_internal.TextPropertyValidationMode:
+    """
+    Reads Qt's data member 'qdesigner_internal::TextPropertyValidationMode
+    qdesigner_internal::TextPropertyEditor::m_validationMode'.
+    """
+    #  reads the data member TextPropertyValidationMode
+    #      qdesigner_internal::TextPropertyEditor::m_validationMode
+    return qdesigner_internal.TextPropertyValidationMode(self.uglySide.call(
+        'ritual_get_18qdesigner_internal18TextPropertyEditor16m_validationM'
+        'ode',
+    ))
+
+  @m_updateMode.GET
+  def _getM_updateMode(self) -> UpdateMode:
+    """
+    Reads Qt's data member
+    'qdesigner_internal::TextPropertyEditor::UpdateMode
+    qdesigner_internal::TextPropertyEditor::m_updateMode'.
+    """
+    #  reads the data member UpdateMode
+    #      qdesigner_internal::TextPropertyEditor::m_updateMode
+    return TextPropertyEditor.UpdateMode(self.uglySide.call(
+        'ritual_get_18qdesigner_internal18TextPropertyEditor12m_updateMode',
+    ))
+
+  @m_lineEdit.GET
+  def _getM_lineEdit(self) -> Optional[qdesigner_internal.PropertyLineEdit]:
+    """
+    Reads Qt's data member 'qdesigner_internal::PropertyLineEdit *
+    qdesigner_internal::TextPropertyEditor::m_lineEdit'.
+    """
+    #  reads the data member PropertyLineEdit *
+    #      qdesigner_internal::TextPropertyEditor::m_lineEdit
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18TextPropertyEditor10m_lineEdit',
+    )
+    return qdesigner_internal.PropertyLineEdit._cuteAt(address)
+
+  @m_cachedText.GET
+  def _getM_cachedText(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::TextPropertyEditor::m_cachedText'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::TextPropertyEditor::m_cachedText
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18TextPropertyEditor12m_cachedText',
+    )
+
+  @m_textEdited.GET
+  def _getM_textEdited(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::TextPropertyEditor::m_textEdited'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::TextPropertyEditor::m_textEdited
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18TextPropertyEditor12m_textEdited',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -460,6 +541,97 @@ class TextPropertyEditor(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_validationMode.SET
+  def _setM_validationMode(
+      self,
+      value: qdesigner_internal.TextPropertyValidationMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::TextPropertyValidationMode
+    qdesigner_internal::TextPropertyEditor::m_validationMode'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.TextPropertyValidationMode):
+      raise TypeException(
+          'm_validationMode', value, qdesigner_internal.TextPropertyValidationMode)
+    #  writes the data member TextPropertyValidationMode
+    #      qdesigner_internal::TextPropertyEditor::m_validationMode
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18TextPropertyEditor16m_validationM'
+        'ode',
+        value.value,
+    )
+
+  @m_updateMode.SET
+  def _setM_updateMode(self, value: UpdateMode) -> None:
+    """
+    Writes Qt's data member
+    'qdesigner_internal::TextPropertyEditor::UpdateMode
+    qdesigner_internal::TextPropertyEditor::m_updateMode'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, TextPropertyEditor.UpdateMode):
+      raise TypeException(
+          'm_updateMode', value, TextPropertyEditor.UpdateMode)
+    #  writes the data member UpdateMode
+    #      qdesigner_internal::TextPropertyEditor::m_updateMode
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18TextPropertyEditor12m_updateMode',
+        value.value,
+    )
+
+  @m_lineEdit.SET
+  def _setM_lineEdit(
+      self,
+      value: qdesigner_internal.PropertyLineEdit,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::PropertyLineEdit *
+    qdesigner_internal::TextPropertyEditor::m_lineEdit'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.PropertyLineEdit, NoneType)):
+      raise TypeException(
+          'm_lineEdit', value, qdesigner_internal.PropertyLineEdit, NoneType)
+    #  writes the data member PropertyLineEdit *
+    #      qdesigner_internal::TextPropertyEditor::m_lineEdit
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18TextPropertyEditor10m_lineEdit',
+        self._addressOf(value),
+    )
+
+  @m_cachedText.SET
+  def _setM_cachedText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::TextPropertyEditor::m_cachedText'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_cachedText', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::TextPropertyEditor::m_cachedText
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18TextPropertyEditor12m_cachedText',
+        value,
+    )
+
+  @m_textEdited.SET
+  def _setM_textEdited(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::TextPropertyEditor::m_textEdited'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_textEdited', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::TextPropertyEditor::m_textEdited
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18TextPropertyEditor12m_textEdited',
+        value,
+    )
 
   @overload(qdesigner_internal.TextPropertyValidationMode)
   def setTextPropertyValidationMode(

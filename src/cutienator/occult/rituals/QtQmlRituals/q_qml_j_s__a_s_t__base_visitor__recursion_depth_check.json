@@ -13,6 +13,12 @@
     ],
     "ritual_ZNK6QQmlJS3AST11BaseVisitor19RecursionDepthCheckclEv": [
       "bool", "address"
+    ],
+    "ritual_get_6QQmlJS3AST11BaseVisitor19RecursionDepthCheck9m_visitor": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST11BaseVisitor19RecursionDepthCheck9m_visitor": [
+      "nothing", "address", "address"
     ]
   }
 }

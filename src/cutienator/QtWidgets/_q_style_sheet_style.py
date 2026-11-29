@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -72,7 +74,9 @@ class QStyleSheetStyle(QWindowsStyle):
   'styleHint', 'subElementRect', 'subControlRect', 'unpolish', 'ref',
   'deref', 'saveWidgetFont', 'clearWidgetFont', 'event', 'resolveAlignment',
   'isNaturalChild', 'loadPixmap'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QStyleSheetStyle that Python can read are attributes, 3 in all:
+  'base', 'refcount', 'parser'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -235,12 +239,49 @@ class QStyleSheetStyle(QWindowsStyle):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleSheetStyle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  base = Field()
+  refcount = Field()
+  parser = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @base.GET
+  def _getBase(self) -> Optional[QStyle]:
+    """
+    Reads Qt's data member 'QStyle * QStyleSheetStyle::base'.
+    """
+    #  reads the data member QStyle * QStyleSheetStyle::base
+    address = self.uglySide.call('ritual_get_16QStyleSheetStyle4base')
+    return QStyle._cuteAt(address)
+
+  @refcount.GET
+  def _getRefcount(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleSheetStyle::refcount'.
+    """
+    #  reads the data member int QStyleSheetStyle::refcount
+    return self.uglySide.call('ritual_get_16QStyleSheetStyle8refcount')
+
+  @parser.GET
+  def _getParser(self) -> QCss.Parser:
+    """
+    Reads Qt's data member 'QCss::Parser QStyleSheetStyle::parser' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QStyleSheetStyle. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QCss::Parser QStyleSheetStyle::parser
+    address = self.uglySide.call('ritual_get_16QStyleSheetStyle6parser')
+    return QCss.Parser._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -910,6 +951,43 @@ class QStyleSheetStyle(QWindowsStyle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @base.SET
+  def _setBase(self, value: QStyle) -> None:
+    """
+    Writes Qt's data member 'QStyle * QStyleSheetStyle::base'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QStyle, NoneType)):
+      raise TypeException('base', value, QStyle, NoneType)
+    #  writes the data member QStyle * QStyleSheetStyle::base
+    self.uglySide.call(
+        'ritual_set_16QStyleSheetStyle4base', self._addressOf(value),
+    )
+
+  @refcount.SET
+  def _setRefcount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleSheetStyle::refcount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('refcount', value, int)
+    #  writes the data member int QStyleSheetStyle::refcount
+    self.uglySide.call('ritual_set_16QStyleSheetStyle8refcount', value)
+
+  @parser.SET
+  def _setParser(self, value: QCss.Parser) -> None:
+    """
+    Writes Qt's data member 'QCss::Parser QStyleSheetStyle::parser'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCss.Parser):
+      raise TypeException('parser', value, QCss.Parser)
+    #  writes the data member QCss::Parser QStyleSheetStyle::parser
+    self.uglySide.call(
+        'ritual_set_16QStyleSheetStyle6parser', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

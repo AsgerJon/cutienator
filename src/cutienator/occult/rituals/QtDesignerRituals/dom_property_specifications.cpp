@@ -75,3 +75,56 @@ void ritual_ZN25DomPropertySpecifications37setElementStringpropertyspecification
     const QList<DomStringPropertySpecification *> *a) {
   self->setElementStringpropertyspecification(*a);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomPropertySpecifications::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_25DomPropertySpecifications10m_children(
+    DomPropertySpecifications *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomPropertySpecifications::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_25DomPropertySpecifications10m_children(
+    DomPropertySpecifications *self,
+    uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomPropertyToolTip *>
+//      DomPropertySpecifications::m_tooltip
+extern "C" Q_DECL_EXPORT
+QList<DomPropertyToolTip *> *ritual_get_25DomPropertySpecifications9m_tooltip(
+    DomPropertySpecifications *self) {
+  return &self->m_tooltip;
+}
+
+//  writes the data member QList<DomPropertyToolTip *>
+//      DomPropertySpecifications::m_tooltip
+extern "C" Q_DECL_EXPORT
+void ritual_set_25DomPropertySpecifications9m_tooltip(
+    DomPropertySpecifications *self,
+    const QList<DomPropertyToolTip *> *value) {
+  self->m_tooltip = *value;
+}
+
+//  reads the data member QList<DomStringPropertySpecification *>
+//      DomPropertySpecifications::m_stringpropertyspecification
+extern "C" Q_DECL_EXPORT
+QList<DomStringPropertySpecification *> *ritual_get_25DomPropertySpecifications29m_stringpropertyspecification(
+    DomPropertySpecifications *self) {
+  return &self->m_stringpropertyspecification;
+}
+
+//  writes the data member QList<DomStringPropertySpecification *>
+//      DomPropertySpecifications::m_stringpropertyspecification
+extern "C" Q_DECL_EXPORT
+void ritual_set_25DomPropertySpecifications29m_stringpropertyspecification(
+    DomPropertySpecifications *self,
+    const QList<DomStringPropertySpecification *> *value) {
+  self->m_stringpropertyspecification = *value;
+}

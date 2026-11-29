@@ -119,6 +119,36 @@
       "nothing", "address", "unsigned int", "text"
     ],
     "ritual_take_QHttp2Stream": ["bool", "address", "chars", "address"],
-    "ritual_drop_QHttp2Stream__HPack_HttpHeader": ["nothing", "address"]
+    "ritual_drop_QHttp2Stream__HPack_HttpHeader": ["nothing", "address"],
+    "ritual_get_12QHttp2Stream10m_streamID": ["unsigned int", "address"],
+    "ritual_get_12QHttp2Stream12m_recvWindow": ["int", "address"],
+    "ritual_set_12QHttp2Stream12m_recvWindow": ["nothing", "address", "int"],
+    "ritual_get_12QHttp2Stream12m_sendWindow": ["int", "address"],
+    "ritual_set_12QHttp2Stream12m_sendWindow": ["nothing", "address", "int"],
+    "ritual_get_12QHttp2Stream20m_endStreamAfterDATA": ["bool", "address"],
+    "ritual_set_12QHttp2Stream20m_endStreamAfterDATA": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QHttp2Stream14m_uploadDevice": ["address", "address"],
+    "ritual_set_12QHttp2Stream14m_uploadDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QHttp2Stream18m_uploadByteDevice": ["address", "address"],
+    "ritual_set_12QHttp2Stream18m_uploadByteDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QHttp2Stream16m_downloadBuffer": ["address", "address"],
+    "ritual_set_12QHttp2Stream16m_downloadBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QHttp2Stream7m_state": ["int", "address"],
+    "ritual_set_12QHttp2Stream7m_state": ["nothing", "address", "int"],
+    "ritual_get_12QHttp2Stream12m_isReserved": ["bool", "address"],
+    "ritual_set_12QHttp2Stream12m_isReserved": ["nothing", "address", "bool"],
+    "ritual_get_12QHttp2Stream18m_owningByteDevice": ["bool", "address"],
+    "ritual_set_12QHttp2Stream18m_owningByteDevice": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QHttp2Stream15m_configuration": ["address", "address"]
   }
 }

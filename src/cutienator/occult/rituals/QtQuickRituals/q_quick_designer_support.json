@@ -91,6 +91,7 @@
     ],
     "ritual_drop_QQuickDesignerSupport__std_pair_QString_QObject": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN21QQuickDesignerSupportC1ERKS_": ["address", "address"]
   }
 }

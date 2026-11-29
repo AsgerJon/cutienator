@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,7 +51,10 @@ class QSSGApplyInstanceValue(QSSGCommand):
 
   Every function of Qt's QSSGApplyInstanceValue that has a ritual and that
   Python can call so far, 1 name in all: 'addDebug'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QSSGApplyInstanceValue that Python can read are attributes, 3 in all:
+  'm_propertyName', 'm_valueType', 'm_valueOffset'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +99,14 @@ class QSSGApplyInstanceValue(QSSGCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGApplyInstanceValue, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_propertyName = Field()
+  m_valueType = Field()
+  m_valueOffset = Field()
 
   #  Virtual Variables
 
@@ -101,9 +114,92 @@ class QSSGApplyInstanceValue(QSSGCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_propertyName.GET
+  def _getM_propertyName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSSGApplyInstanceValue::m_propertyName' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGApplyInstanceValue. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QSSGApplyInstanceValue::m_propertyName
+    address = self.uglySide.call(
+        'ritual_get_22QSSGApplyInstanceValue14m_propertyName',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_valueType.GET
+  def _getM_valueType(self) -> QSSGRenderShaderValue.Type:
+    """
+    Reads Qt's data member 'QSSGRenderShaderValue::Type
+    QSSGApplyInstanceValue::m_valueType'.
+    """
+    #  reads the data member QSSGRenderShaderValue::Type
+    #      QSSGApplyInstanceValue::m_valueType
+    return QSSGRenderShaderValue.Type(self.uglySide.call(
+        'ritual_get_22QSSGApplyInstanceValue11m_valueType',
+    ))
+
+  @m_valueOffset.GET
+  def _getM_valueOffset(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGApplyInstanceValue::m_valueOffset'.
+    """
+    #  reads the data member quint32 QSSGApplyInstanceValue::m_valueOffset
+    return self.uglySide.call(
+        'ritual_get_22QSSGApplyInstanceValue13m_valueOffset',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_propertyName.SET
+  def _setM_propertyName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGApplyInstanceValue::m_propertyName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_propertyName', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSSGApplyInstanceValue::m_propertyName
+    self.uglySide.call(
+        'ritual_set_22QSSGApplyInstanceValue14m_propertyName',
+        self._valueOf(value),
+    )
+
+  @m_valueType.SET
+  def _setM_valueType(self, value: QSSGRenderShaderValue.Type) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderShaderValue::Type
+    QSSGApplyInstanceValue::m_valueType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderShaderValue.Type):
+      raise TypeException('m_valueType', value, QSSGRenderShaderValue.Type)
+    #  writes the data member QSSGRenderShaderValue::Type
+    #      QSSGApplyInstanceValue::m_valueType
+    self.uglySide.call(
+        'ritual_set_22QSSGApplyInstanceValue11m_valueType', value.value,
+    )
+
+  @m_valueOffset.SET
+  def _setM_valueOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGApplyInstanceValue::m_valueOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_valueOffset', value, int)
+    #  writes the data member quint32 QSSGApplyInstanceValue::m_valueOffset
+    self.uglySide.call(
+        'ritual_set_22QSSGApplyInstanceValue13m_valueOffset', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,6 +208,18 @@ class QSSGApplyInstanceValue(QSSGCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGApplyInstanceValue:
+    """
+    Gives a new QSSGApplyInstanceValue made by Qt's copy constructor: a C++
+    QSSGApplyInstanceValue of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSSGApplyInstanceValue(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGApplyInstanceValue:
+    """As '__copy__': C++ copies a QSSGApplyInstanceValue whole."""
+    return QSSGApplyInstanceValue(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

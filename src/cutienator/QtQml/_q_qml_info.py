@@ -88,6 +88,8 @@ class QQmlInfo(QDebug):
     type Python has no way to hand over yet.
   - Qt's 'QQmlInfo::QQmlInfo(QQmlInfoPrivate *a0)': names 'QQmlInfoPrivate',
     which has no cute class yet.
+  - Qt's 'reads the data member QQmlInfoPrivate * QQmlInfo::d': gives
+    'QQmlInfoPrivate', which has no cute class yet.
 
   What to expect
   --------------
@@ -141,6 +143,17 @@ class QQmlInfo(QDebug):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlInfo:
+    """
+    Gives a new QQmlInfo made by Qt's copy constructor: a C++ QQmlInfo of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QQmlInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlInfo:
+    """As '__copy__': C++ copies a QQmlInfo whole."""
+    return QQmlInfo(self)
 
   @overload(QChar)
   def __lshift__(self, t: QChar) -> Optional[QQmlInfo]:

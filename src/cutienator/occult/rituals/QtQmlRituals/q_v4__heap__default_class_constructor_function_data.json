@@ -7,6 +7,12 @@
   "sigils": {
     "ritual_ZN3QV44Heap35DefaultClassConstructorFunctionDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Heap35DefaultClassConstructorFunctionDataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN3QV44Heap35DefaultClassConstructorFunctionDataC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

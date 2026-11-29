@@ -41,6 +41,33 @@
     ],
     "ritual_ZN3QV48Compiler20StringTableGeneratorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV48Compiler20StringTableGeneratorC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV48Compiler20StringTableGenerator7strings": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler20StringTableGenerator7strings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler20StringTableGenerator14stringDataSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler20StringTableGenerator14stringDataSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler20StringTableGenerator20backingUnitTableSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler20StringTableGenerator20backingUnitTableSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler20StringTableGenerator6frozen": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler20StringTableGenerator6frozen": [
+      "nothing", "address", "bool"
     ]
   }
 }

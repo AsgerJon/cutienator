@@ -62,6 +62,21 @@
     ],
     "ritual_ZN10Qt3DRender23QAxisAlignedBoundingBoxD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender23QAxisAlignedBoundingBoxC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender23QAxisAlignedBoundingBox8m_center": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAxisAlignedBoundingBox8m_center": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender23QAxisAlignedBoundingBox7m_radii": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAxisAlignedBoundingBox7m_radii": [
+      "nothing", "address", "address"
     ]
   }
 }

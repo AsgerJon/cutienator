@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -62,7 +64,10 @@ class QAbstractSeriesPrivate(QObject):
   'defaultAxisType', 'createDefaultAxis', 'chartItem', 'setDomain', 'domain',
   'setPresenter', 'presenter', 'chart', 'setBlockOpenGL', 'countChanged'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QAbstractSeriesPrivate that
+  Python can read are attributes, 9 in all: 'q_ptr', 'm_chart', 'm_axes',
+  'm_name', 'm_visible', 'm_opacity', 'm_presenter', 'm_useOpenGL',
+  'm_blockOpenGL'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -246,12 +251,124 @@ class QAbstractSeriesPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractSeriesPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_chart = Field()
+  m_axes = Field()
+  m_name = Field()
+  m_visible = Field()
+  m_opacity = Field()
+  m_presenter = Field()
+  m_useOpenGL = Field()
+  m_blockOpenGL = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QAbstractSeries]:
+    """
+    Reads Qt's data member 'QAbstractSeries * QAbstractSeriesPrivate::q_ptr'.
+    """
+    #  reads the data member QAbstractSeries * QAbstractSeriesPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_22QAbstractSeriesPrivate5q_ptr')
+    from . import QAbstractSeries
+    return QAbstractSeries._cuteAt(address)
+
+  @m_chart.GET
+  def _getM_chart(self) -> Optional[QChart]:
+    """
+    Reads Qt's data member 'QChart * QAbstractSeriesPrivate::m_chart'.
+    """
+    #  reads the data member QChart * QAbstractSeriesPrivate::m_chart
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractSeriesPrivate7m_chart',
+    )
+    return QChart._cuteAt(address)
+
+  @m_axes.GET
+  def _getM_axes(self) -> QList[QAbstractAxis]:
+    """
+    Reads Qt's data member 'QList<QAbstractAxis *>
+    QAbstractSeriesPrivate::m_axes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QAbstractSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractAxis *>
+    #      QAbstractSeriesPrivate::m_axes
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractSeriesPrivate6m_axes',
+    )
+    return QList[QAbstractAxis]._cuteInside(address, self)
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractSeriesPrivate::m_name'.
+    """
+    #  reads the data member QString QAbstractSeriesPrivate::m_name
+    return self.uglySide.call('ritual_get_22QAbstractSeriesPrivate6m_name')
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractSeriesPrivate::m_visible'.
+    """
+    #  reads the data member bool QAbstractSeriesPrivate::m_visible
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSeriesPrivate9m_visible',
+    )
+
+  @m_opacity.GET
+  def _getM_opacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QAbstractSeriesPrivate::m_opacity'.
+    """
+    #  reads the data member qreal QAbstractSeriesPrivate::m_opacity
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSeriesPrivate9m_opacity',
+    )
+
+  @m_presenter.GET
+  def _getM_presenter(self) -> Optional[ChartPresenter]:
+    """
+    Reads Qt's data member 'ChartPresenter *
+    QAbstractSeriesPrivate::m_presenter'.
+    """
+    #  reads the data member ChartPresenter *
+    #      QAbstractSeriesPrivate::m_presenter
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractSeriesPrivate11m_presenter',
+    )
+    from . import ChartPresenter
+    return ChartPresenter._cuteAt(address)
+
+  @m_useOpenGL.GET
+  def _getM_useOpenGL(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractSeriesPrivate::m_useOpenGL'.
+    """
+    #  reads the data member bool QAbstractSeriesPrivate::m_useOpenGL
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSeriesPrivate11m_useOpenGL',
+    )
+
+  @m_blockOpenGL.GET
+  def _getM_blockOpenGL(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractSeriesPrivate::m_blockOpenGL'.
+    """
+    #  reads the data member bool QAbstractSeriesPrivate::m_blockOpenGL
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSeriesPrivate13m_blockOpenGL',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -368,6 +485,132 @@ class QAbstractSeriesPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QAbstractSeries) -> None:
+    """
+    Writes Qt's data member 'QAbstractSeries *
+    QAbstractSeriesPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractSeries
+    if not isinstance(value, (QAbstractSeries, NoneType)):
+      raise TypeException('q_ptr', value, QAbstractSeries, NoneType)
+    #  writes the data member QAbstractSeries * QAbstractSeriesPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_22QAbstractSeriesPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_chart.SET
+  def _setM_chart(self, value: QChart) -> None:
+    """
+    Writes Qt's data member 'QChart * QAbstractSeriesPrivate::m_chart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QChart, NoneType)):
+      raise TypeException('m_chart', value, QChart, NoneType)
+    #  writes the data member QChart * QAbstractSeriesPrivate::m_chart
+    self.uglySide.call(
+        'ritual_set_22QAbstractSeriesPrivate7m_chart',
+        self._addressOf(value),
+    )
+
+  @m_axes.SET
+  def _setM_axes(self, value: QList[QAbstractAxis]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractAxis *>
+    QAbstractSeriesPrivate::m_axes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractAxis](value)
+    if not isinstance(value, QList[QAbstractAxis]):
+      raise TypeException('m_axes', value, QList[QAbstractAxis])
+    #  writes the data member QList<QAbstractAxis *>
+    #      QAbstractSeriesPrivate::m_axes
+    self.uglySide.call(
+        'ritual_set_22QAbstractSeriesPrivate6m_axes', self._valueOf(value),
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractSeriesPrivate::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QAbstractSeriesPrivate::m_name
+    self.uglySide.call('ritual_set_22QAbstractSeriesPrivate6m_name', value)
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractSeriesPrivate::m_visible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool QAbstractSeriesPrivate::m_visible
+    self.uglySide.call(
+        'ritual_set_22QAbstractSeriesPrivate9m_visible', value,
+    )
+
+  @m_opacity.SET
+  def _setM_opacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QAbstractSeriesPrivate::m_opacity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_opacity', value, int, float)
+    #  writes the data member qreal QAbstractSeriesPrivate::m_opacity
+    self.uglySide.call(
+        'ritual_set_22QAbstractSeriesPrivate9m_opacity', value,
+    )
+
+  @m_presenter.SET
+  def _setM_presenter(self, value: ChartPresenter) -> None:
+    """
+    Writes Qt's data member 'ChartPresenter *
+    QAbstractSeriesPrivate::m_presenter'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import ChartPresenter
+    if not isinstance(value, (ChartPresenter, NoneType)):
+      raise TypeException('m_presenter', value, ChartPresenter, NoneType)
+    #  writes the data member ChartPresenter *
+    #      QAbstractSeriesPrivate::m_presenter
+    self.uglySide.call(
+        'ritual_set_22QAbstractSeriesPrivate11m_presenter',
+        self._addressOf(value),
+    )
+
+  @m_useOpenGL.SET
+  def _setM_useOpenGL(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractSeriesPrivate::m_useOpenGL'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useOpenGL', value, bool)
+    #  writes the data member bool QAbstractSeriesPrivate::m_useOpenGL
+    self.uglySide.call(
+        'ritual_set_22QAbstractSeriesPrivate11m_useOpenGL', value,
+    )
+
+  @m_blockOpenGL.SET
+  def _setM_blockOpenGL(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractSeriesPrivate::m_blockOpenGL'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_blockOpenGL', value, bool)
+    #  writes the data member bool QAbstractSeriesPrivate::m_blockOpenGL
+    self.uglySide.call(
+        'ritual_set_22QAbstractSeriesPrivate13m_blockOpenGL', value,
+    )
 
   @overload(AbstractDomain)
   @overload(NoneType)

@@ -13,3 +13,21 @@ void ritual_ZN3QV48Function19AOTCompiledFunctionD1Ev(
     QV4::Function::AOTCompiledFunction *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Function::AOTCompiledFunction::AOTCompiledFunction()
+extern "C" Q_DECL_EXPORT
+QV4::Function::AOTCompiledFunction *ritual_ZN3QV48Function19AOTCompiledFunctionC1Ev() {
+  return new QV4::Function::AOTCompiledFunction();
+}
+
+//  QV4::Function::AOTCompiledFunction::AOTCompiledFunction(const
+//      QV4::Function::AOTCompiledFunction &other)
+extern "C" Q_DECL_EXPORT
+QV4::Function::AOTCompiledFunction *ritual_ZN3QV48Function19AOTCompiledFunctionC1ERKS1_(
+    const QV4::Function::AOTCompiledFunction *other) {
+  return new QV4::Function::AOTCompiledFunction(*other);
+}

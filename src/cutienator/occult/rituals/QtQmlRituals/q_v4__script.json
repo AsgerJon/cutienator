@@ -37,6 +37,30 @@
     ],
     "ritual_drop_QV4_Script__QQmlRefPointer_QV4_ExecutableCompilationUnit": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_3QV46Script12m_sourceFile": ["text", "address"],
+    "ritual_set_3QV46Script12m_sourceFile": ["nothing", "address", "text"],
+    "ritual_get_3QV46Script12m_sourceCode": ["text", "address"],
+    "ritual_set_3QV46Script12m_sourceCode": ["nothing", "address", "text"],
+    "ritual_get_3QV46Script12m_qmlContext": ["address", "address"],
+    "ritual_set_3QV46Script12m_qmlContext": ["nothing", "address", "address"],
+    "ritual_get_3QV46Script9m_context": ["address", "address"],
+    "ritual_set_3QV46Script9m_context": ["nothing", "address", "address"],
+    "ritual_get_3QV46Script6m_line": ["int", "address"],
+    "ritual_set_3QV46Script6m_line": ["nothing", "address", "int"],
+    "ritual_get_3QV46Script13m_contextType": ["int", "address"],
+    "ritual_set_3QV46Script13m_contextType": ["nothing", "address", "int"],
+    "ritual_get_3QV46Script12m_strictMode": ["bool", "address"],
+    "ritual_set_3QV46Script12m_strictMode": ["nothing", "address", "bool"],
+    "ritual_get_3QV46Script16m_parseAsBinding": ["bool", "address"],
+    "ritual_set_3QV46Script16m_parseAsBinding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV46Script16m_inheritContext": ["bool", "address"],
+    "ritual_set_3QV46Script16m_inheritContext": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV46Script8m_parsed": ["bool", "address"],
+    "ritual_set_3QV46Script8m_parsed": ["nothing", "address", "bool"]
   }
 }

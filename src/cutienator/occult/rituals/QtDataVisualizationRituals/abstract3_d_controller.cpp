@@ -2859,3 +2859,625 @@ void ritual_own_ZN20Abstract3DController31startRecordingRemovesAndInsertsEv(
     Abstract3DController *self) {
   static_cast<OwnAbstract3DController *>(self)->OwnAbstract3DController::startRecordingRemovesAndInserts();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member Abstract3DChangeBitField
+//      Abstract3DController::m_changeTracker
+extern "C" Q_DECL_EXPORT
+Abstract3DChangeBitField *ritual_get_20Abstract3DController15m_changeTracker(
+    Abstract3DController *self) {
+  return &self->m_changeTracker;
+}
+
+//  writes the data member Abstract3DChangeBitField
+//      Abstract3DController::m_changeTracker
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController15m_changeTracker(
+    Abstract3DController *self,
+    const Abstract3DChangeBitField *value) {
+  self->m_changeTracker = *value;
+}
+
+//  reads the data member ThemeManager * Abstract3DController::m_themeManager
+extern "C" Q_DECL_EXPORT
+ThemeManager *ritual_get_20Abstract3DController14m_themeManager(
+    Abstract3DController *self) {
+  return self->m_themeManager;
+}
+
+//  writes the data member ThemeManager *
+//      Abstract3DController::m_themeManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController14m_themeManager(
+    Abstract3DController *self,
+    ThemeManager *value) {
+  self->m_themeManager = value;
+}
+
+//  reads the data member QAbstract3DGraph::SelectionFlags
+//      Abstract3DController::m_selectionMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_20Abstract3DController15m_selectionMode(
+    Abstract3DController *self) {
+  return static_cast<int>(self->m_selectionMode.toInt());
+}
+
+//  writes the data member QAbstract3DGraph::SelectionFlags
+//      Abstract3DController::m_selectionMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController15m_selectionMode(
+    Abstract3DController *self,
+    int value) {
+  self->m_selectionMode = QFlags<QAbstract3DGraph::SelectionFlag>::fromInt(value);
+}
+
+//  reads the data member QAbstract3DGraph::ShadowQuality
+//      Abstract3DController::m_shadowQuality
+extern "C" Q_DECL_EXPORT
+QAbstract3DGraph::ShadowQuality ritual_get_20Abstract3DController15m_shadowQuality(
+    Abstract3DController *self) {
+  return self->m_shadowQuality;
+}
+
+//  writes the data member QAbstract3DGraph::ShadowQuality
+//      Abstract3DController::m_shadowQuality
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController15m_shadowQuality(
+    Abstract3DController *self,
+    QAbstract3DGraph::ShadowQuality value) {
+  self->m_shadowQuality = value;
+}
+
+//  reads the data member bool Abstract3DController::m_useOrthoProjection
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20Abstract3DController20m_useOrthoProjection(
+    Abstract3DController *self) {
+  return self->m_useOrthoProjection;
+}
+
+//  writes the data member bool Abstract3DController::m_useOrthoProjection
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController20m_useOrthoProjection(
+    Abstract3DController *self,
+    bool value) {
+  self->m_useOrthoProjection = value;
+}
+
+//  reads the data member qreal Abstract3DController::m_aspectRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20Abstract3DController13m_aspectRatio(
+    Abstract3DController *self) {
+  return self->m_aspectRatio;
+}
+
+//  writes the data member qreal Abstract3DController::m_aspectRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController13m_aspectRatio(
+    Abstract3DController *self,
+    qreal value) {
+  self->m_aspectRatio = value;
+}
+
+//  reads the data member qreal Abstract3DController::m_horizontalAspectRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20Abstract3DController23m_horizontalAspectRatio(
+    Abstract3DController *self) {
+  return self->m_horizontalAspectRatio;
+}
+
+//  writes the data member qreal
+//      Abstract3DController::m_horizontalAspectRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController23m_horizontalAspectRatio(
+    Abstract3DController *self,
+    qreal value) {
+  self->m_horizontalAspectRatio = value;
+}
+
+//  reads the data member QAbstract3DGraph::OptimizationHints
+//      Abstract3DController::m_optimizationHints
+extern "C" Q_DECL_EXPORT
+int ritual_get_20Abstract3DController19m_optimizationHints(
+    Abstract3DController *self) {
+  return static_cast<int>(self->m_optimizationHints.toInt());
+}
+
+//  writes the data member QAbstract3DGraph::OptimizationHints
+//      Abstract3DController::m_optimizationHints
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController19m_optimizationHints(
+    Abstract3DController *self,
+    int value) {
+  self->m_optimizationHints = QFlags<QAbstract3DGraph::OptimizationHint>::fromInt(value);
+}
+
+//  reads the data member bool Abstract3DController::m_reflectionEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20Abstract3DController19m_reflectionEnabled(
+    Abstract3DController *self) {
+  return self->m_reflectionEnabled;
+}
+
+//  writes the data member bool Abstract3DController::m_reflectionEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController19m_reflectionEnabled(
+    Abstract3DController *self,
+    bool value) {
+  self->m_reflectionEnabled = value;
+}
+
+//  reads the data member qreal Abstract3DController::m_reflectivity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20Abstract3DController14m_reflectivity(
+    Abstract3DController *self) {
+  return self->m_reflectivity;
+}
+
+//  writes the data member qreal Abstract3DController::m_reflectivity
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController14m_reflectivity(
+    Abstract3DController *self,
+    qreal value) {
+  self->m_reflectivity = value;
+}
+
+//  reads the data member QLocale Abstract3DController::m_locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_20Abstract3DController8m_locale(
+    Abstract3DController *self) {
+  return &self->m_locale;
+}
+
+//  writes the data member QLocale Abstract3DController::m_locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController8m_locale(
+    Abstract3DController *self,
+    const QLocale *value) {
+  self->m_locale = *value;
+}
+
+//  reads the data member QVector3D
+//      Abstract3DController::m_queriedGraphPosition
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_20Abstract3DController22m_queriedGraphPosition(
+    Abstract3DController *self) {
+  return &self->m_queriedGraphPosition;
+}
+
+//  writes the data member QVector3D
+//      Abstract3DController::m_queriedGraphPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController22m_queriedGraphPosition(
+    Abstract3DController *self,
+    const QVector3D *value) {
+  self->m_queriedGraphPosition = *value;
+}
+
+//  reads the data member Q3DScene * Abstract3DController::m_scene
+extern "C" Q_DECL_EXPORT
+Q3DScene *ritual_get_20Abstract3DController7m_scene(
+    Abstract3DController *self) {
+  return self->m_scene;
+}
+
+//  writes the data member Q3DScene * Abstract3DController::m_scene
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController7m_scene(
+    Abstract3DController *self,
+    Q3DScene *value) {
+  self->m_scene = value;
+}
+
+//  reads the data member QList<QAbstract3DInputHandler *>
+//      Abstract3DController::m_inputHandlers
+extern "C" Q_DECL_EXPORT
+QList<QAbstract3DInputHandler *> *ritual_get_20Abstract3DController15m_inputHandlers(
+    Abstract3DController *self) {
+  return &self->m_inputHandlers;
+}
+
+//  writes the data member QList<QAbstract3DInputHandler *>
+//      Abstract3DController::m_inputHandlers
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController15m_inputHandlers(
+    Abstract3DController *self,
+    const QList<QAbstract3DInputHandler *> *value) {
+  self->m_inputHandlers = *value;
+}
+
+//  reads the data member QAbstract3DInputHandler *
+//      Abstract3DController::m_activeInputHandler
+extern "C" Q_DECL_EXPORT
+QAbstract3DInputHandler *ritual_get_20Abstract3DController20m_activeInputHandler(
+    Abstract3DController *self) {
+  return self->m_activeInputHandler;
+}
+
+//  writes the data member QAbstract3DInputHandler *
+//      Abstract3DController::m_activeInputHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController20m_activeInputHandler(
+    Abstract3DController *self,
+    QAbstract3DInputHandler *value) {
+  self->m_activeInputHandler = value;
+}
+
+//  reads the data member QAbstract3DAxis * Abstract3DController::m_axisX
+extern "C" Q_DECL_EXPORT
+QAbstract3DAxis *ritual_get_20Abstract3DController7m_axisX(
+    Abstract3DController *self) {
+  return self->m_axisX;
+}
+
+//  writes the data member QAbstract3DAxis * Abstract3DController::m_axisX
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController7m_axisX(
+    Abstract3DController *self,
+    QAbstract3DAxis *value) {
+  self->m_axisX = value;
+}
+
+//  reads the data member QAbstract3DAxis * Abstract3DController::m_axisY
+extern "C" Q_DECL_EXPORT
+QAbstract3DAxis *ritual_get_20Abstract3DController7m_axisY(
+    Abstract3DController *self) {
+  return self->m_axisY;
+}
+
+//  writes the data member QAbstract3DAxis * Abstract3DController::m_axisY
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController7m_axisY(
+    Abstract3DController *self,
+    QAbstract3DAxis *value) {
+  self->m_axisY = value;
+}
+
+//  reads the data member QAbstract3DAxis * Abstract3DController::m_axisZ
+extern "C" Q_DECL_EXPORT
+QAbstract3DAxis *ritual_get_20Abstract3DController7m_axisZ(
+    Abstract3DController *self) {
+  return self->m_axisZ;
+}
+
+//  writes the data member QAbstract3DAxis * Abstract3DController::m_axisZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController7m_axisZ(
+    Abstract3DController *self,
+    QAbstract3DAxis *value) {
+  self->m_axisZ = value;
+}
+
+//  reads the data member QList<QAbstract3DAxis *>
+//      Abstract3DController::m_axes
+extern "C" Q_DECL_EXPORT
+QList<QAbstract3DAxis *> *ritual_get_20Abstract3DController6m_axes(
+    Abstract3DController *self) {
+  return &self->m_axes;
+}
+
+//  writes the data member QList<QAbstract3DAxis *>
+//      Abstract3DController::m_axes
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController6m_axes(
+    Abstract3DController *self,
+    const QList<QAbstract3DAxis *> *value) {
+  self->m_axes = *value;
+}
+
+//  reads the data member Abstract3DRenderer *
+//      Abstract3DController::m_renderer
+extern "C" Q_DECL_EXPORT
+Abstract3DRenderer *ritual_get_20Abstract3DController10m_renderer(
+    Abstract3DController *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member Abstract3DRenderer *
+//      Abstract3DController::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController10m_renderer(
+    Abstract3DController *self,
+    Abstract3DRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member bool Abstract3DController::m_isDataDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20Abstract3DController13m_isDataDirty(
+    Abstract3DController *self) {
+  return self->m_isDataDirty;
+}
+
+//  writes the data member bool Abstract3DController::m_isDataDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController13m_isDataDirty(
+    Abstract3DController *self,
+    bool value) {
+  self->m_isDataDirty = value;
+}
+
+//  reads the data member bool Abstract3DController::m_isCustomDataDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20Abstract3DController19m_isCustomDataDirty(
+    Abstract3DController *self) {
+  return self->m_isCustomDataDirty;
+}
+
+//  writes the data member bool Abstract3DController::m_isCustomDataDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController19m_isCustomDataDirty(
+    Abstract3DController *self,
+    bool value) {
+  self->m_isCustomDataDirty = value;
+}
+
+//  reads the data member bool Abstract3DController::m_isCustomItemDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20Abstract3DController19m_isCustomItemDirty(
+    Abstract3DController *self) {
+  return self->m_isCustomItemDirty;
+}
+
+//  writes the data member bool Abstract3DController::m_isCustomItemDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController19m_isCustomItemDirty(
+    Abstract3DController *self,
+    bool value) {
+  self->m_isCustomItemDirty = value;
+}
+
+//  reads the data member bool Abstract3DController::m_isSeriesVisualsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20Abstract3DController22m_isSeriesVisualsDirty(
+    Abstract3DController *self) {
+  return self->m_isSeriesVisualsDirty;
+}
+
+//  writes the data member bool Abstract3DController::m_isSeriesVisualsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController22m_isSeriesVisualsDirty(
+    Abstract3DController *self,
+    bool value) {
+  self->m_isSeriesVisualsDirty = value;
+}
+
+//  reads the data member bool Abstract3DController::m_renderPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20Abstract3DController15m_renderPending(
+    Abstract3DController *self) {
+  return self->m_renderPending;
+}
+
+//  writes the data member bool Abstract3DController::m_renderPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController15m_renderPending(
+    Abstract3DController *self,
+    bool value) {
+  self->m_renderPending = value;
+}
+
+//  reads the data member bool Abstract3DController::m_isPolar
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20Abstract3DController9m_isPolar(
+    Abstract3DController *self) {
+  return self->m_isPolar;
+}
+
+//  writes the data member bool Abstract3DController::m_isPolar
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController9m_isPolar(
+    Abstract3DController *self,
+    bool value) {
+  self->m_isPolar = value;
+}
+
+//  reads the data member float Abstract3DController::m_radialLabelOffset
+extern "C" Q_DECL_EXPORT
+float ritual_get_20Abstract3DController19m_radialLabelOffset(
+    Abstract3DController *self) {
+  return self->m_radialLabelOffset;
+}
+
+//  writes the data member float Abstract3DController::m_radialLabelOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController19m_radialLabelOffset(
+    Abstract3DController *self,
+    float value) {
+  self->m_radialLabelOffset = value;
+}
+
+//  reads the data member QList<QAbstract3DSeries *>
+//      Abstract3DController::m_seriesList
+extern "C" Q_DECL_EXPORT
+QList<QAbstract3DSeries *> *ritual_get_20Abstract3DController12m_seriesList(
+    Abstract3DController *self) {
+  return &self->m_seriesList;
+}
+
+//  writes the data member QList<QAbstract3DSeries *>
+//      Abstract3DController::m_seriesList
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController12m_seriesList(
+    Abstract3DController *self,
+    const QList<QAbstract3DSeries *> *value) {
+  self->m_seriesList = *value;
+}
+
+//  reads the data member bool Abstract3DController::m_measureFps
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20Abstract3DController12m_measureFps(
+    Abstract3DController *self) {
+  return self->m_measureFps;
+}
+
+//  writes the data member bool Abstract3DController::m_measureFps
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController12m_measureFps(
+    Abstract3DController *self,
+    bool value) {
+  self->m_measureFps = value;
+}
+
+//  reads the data member QElapsedTimer Abstract3DController::m_frameTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_20Abstract3DController12m_frameTimer(
+    Abstract3DController *self) {
+  return &self->m_frameTimer;
+}
+
+//  writes the data member QElapsedTimer Abstract3DController::m_frameTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController12m_frameTimer(
+    Abstract3DController *self,
+    const QElapsedTimer *value) {
+  self->m_frameTimer = *value;
+}
+
+//  reads the data member int Abstract3DController::m_numFrames
+extern "C" Q_DECL_EXPORT
+int ritual_get_20Abstract3DController11m_numFrames(
+    Abstract3DController *self) {
+  return self->m_numFrames;
+}
+
+//  writes the data member int Abstract3DController::m_numFrames
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController11m_numFrames(
+    Abstract3DController *self,
+    int value) {
+  self->m_numFrames = value;
+}
+
+//  reads the data member qreal Abstract3DController::m_currentFps
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20Abstract3DController12m_currentFps(
+    Abstract3DController *self) {
+  return self->m_currentFps;
+}
+
+//  writes the data member qreal Abstract3DController::m_currentFps
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController12m_currentFps(
+    Abstract3DController *self,
+    qreal value) {
+  self->m_currentFps = value;
+}
+
+//  reads the data member QList<QAbstract3DSeries *>
+//      Abstract3DController::m_changedSeriesList
+extern "C" Q_DECL_EXPORT
+QList<QAbstract3DSeries *> *ritual_get_20Abstract3DController19m_changedSeriesList(
+    Abstract3DController *self) {
+  return &self->m_changedSeriesList;
+}
+
+//  writes the data member QList<QAbstract3DSeries *>
+//      Abstract3DController::m_changedSeriesList
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController19m_changedSeriesList(
+    Abstract3DController *self,
+    const QList<QAbstract3DSeries *> *value) {
+  self->m_changedSeriesList = *value;
+}
+
+//  reads the data member QList<QCustom3DItem *>
+//      Abstract3DController::m_customItems
+extern "C" Q_DECL_EXPORT
+QList<QCustom3DItem *> *ritual_get_20Abstract3DController13m_customItems(
+    Abstract3DController *self) {
+  return &self->m_customItems;
+}
+
+//  writes the data member QList<QCustom3DItem *>
+//      Abstract3DController::m_customItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController13m_customItems(
+    Abstract3DController *self,
+    const QList<QCustom3DItem *> *value) {
+  self->m_customItems = *value;
+}
+
+//  reads the data member QAbstract3DGraph::ElementType
+//      Abstract3DController::m_clickedType
+extern "C" Q_DECL_EXPORT
+QAbstract3DGraph::ElementType ritual_get_20Abstract3DController13m_clickedType(
+    Abstract3DController *self) {
+  return self->m_clickedType;
+}
+
+//  writes the data member QAbstract3DGraph::ElementType
+//      Abstract3DController::m_clickedType
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController13m_clickedType(
+    Abstract3DController *self,
+    QAbstract3DGraph::ElementType value) {
+  self->m_clickedType = value;
+}
+
+//  reads the data member int Abstract3DController::m_selectedLabelIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_20Abstract3DController20m_selectedLabelIndex(
+    Abstract3DController *self) {
+  return self->m_selectedLabelIndex;
+}
+
+//  writes the data member int Abstract3DController::m_selectedLabelIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController20m_selectedLabelIndex(
+    Abstract3DController *self,
+    int value) {
+  self->m_selectedLabelIndex = value;
+}
+
+//  reads the data member int Abstract3DController::m_selectedCustomItemIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_20Abstract3DController25m_selectedCustomItemIndex(
+    Abstract3DController *self) {
+  return self->m_selectedCustomItemIndex;
+}
+
+//  writes the data member int
+//      Abstract3DController::m_selectedCustomItemIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController25m_selectedCustomItemIndex(
+    Abstract3DController *self,
+    int value) {
+  self->m_selectedCustomItemIndex = value;
+}
+
+//  reads the data member qreal Abstract3DController::m_margin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20Abstract3DController8m_margin(
+    Abstract3DController *self) {
+  return self->m_margin;
+}
+
+//  writes the data member qreal Abstract3DController::m_margin
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController8m_margin(
+    Abstract3DController *self,
+    qreal value) {
+  self->m_margin = value;
+}
+
+//  reads the data member AbstractDeclarativeInterface *
+//      Abstract3DController::m_qml
+extern "C" Q_DECL_EXPORT
+AbstractDeclarativeInterface *ritual_get_20Abstract3DController5m_qml(
+    Abstract3DController *self) {
+  return self->m_qml;
+}
+
+//  writes the data member AbstractDeclarativeInterface *
+//      Abstract3DController::m_qml
+extern "C" Q_DECL_EXPORT
+void ritual_set_20Abstract3DController5m_qml(
+    Abstract3DController *self,
+    AbstractDeclarativeInterface *value) {
+  self->m_qml = value;
+}

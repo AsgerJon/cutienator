@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QCuboidMeshForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QCuboidMeshForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCuboidMeshForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QCuboidMeshForeign yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,7 +47,7 @@ class QCuboidMeshForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -100,9 +104,59 @@ class QCuboidMeshForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCuboidMeshForeign:
+    """
+    Gives a new QCuboidMeshForeign made by Qt's copy constructor: a C++
+    QCuboidMeshForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCuboidMeshForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QCuboidMeshForeign:
+    """As '__copy__': C++ copies a QCuboidMeshForeign whole."""
+    return QCuboidMeshForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCuboidMeshForeign::QCuboidMeshForeign()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcuboidmeshforeign.html#QCuboidMeshForeign
+    """
+    #  QCuboidMeshForeign::QCuboidMeshForeign()
+    self._noteCreation(QCuboidMeshForeign, lambda: Rituals.call(
+        'ritual_ZN18QCuboidMeshForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCuboidMeshForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCuboidMeshForeign::QCuboidMeshForeign(const QCuboidMeshForeign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcuboidmeshforeign.html#QCuboidMeshForeign
+
+    Parameters
+    ----------
+
+    other : QCuboidMeshForeign
+      Passed on as a value: Qt reads the C++ QCuboidMeshForeign, which stays
+      Python's own.
+    """
+    #  QCuboidMeshForeign::QCuboidMeshForeign(const QCuboidMeshForeign
+    #      &other)
+    self._noteCreation(QCuboidMeshForeign, lambda: Rituals.call(
+        'ritual_ZN18QCuboidMeshForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -345,3 +345,64 @@ bool ritual_own_ZNK11QXbmHandler14supportsOptionEN15QImageIOHandler11ImageOption
 #endif  // !defined(QT_NO_IMAGEFORMAT_XBM)
 
 #endif  // !defined(QT_NO_IMAGEFORMAT_XBM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_IMAGEFORMAT_XBM)
+#include <QtCore/qstring.h>
+
+//  reads the data member State QXbmHandler::state
+extern "C" Q_DECL_EXPORT
+QXbmHandler::State ritual_get_11QXbmHandler5state(QXbmHandler *self) {
+  return self->state;
+}
+
+//  writes the data member State QXbmHandler::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QXbmHandler5state(
+    QXbmHandler *self,
+    QXbmHandler::State value) {
+  self->state = value;
+}
+
+//  reads the data member int QXbmHandler::width
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QXbmHandler5width(QXbmHandler *self) {
+  return self->width;
+}
+
+//  writes the data member int QXbmHandler::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QXbmHandler5width(QXbmHandler *self, int value) {
+  self->width = value;
+}
+
+//  reads the data member int QXbmHandler::height
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QXbmHandler6height(QXbmHandler *self) {
+  return self->height;
+}
+
+//  writes the data member int QXbmHandler::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QXbmHandler6height(QXbmHandler *self, int value) {
+  self->height = value;
+}
+
+//  reads the data member QString QXbmHandler::fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QXbmHandler8fileName(QXbmHandler *self) {
+  return new QString(self->fileName);
+}
+
+//  writes the data member QString QXbmHandler::fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QXbmHandler8fileName(
+    QXbmHandler *self,
+    const QString *value) {
+  self->fileName = *value;
+}
+
+#endif  // !defined(QT_NO_IMAGEFORMAT_XBM)

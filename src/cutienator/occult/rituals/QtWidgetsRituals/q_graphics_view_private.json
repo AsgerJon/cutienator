@@ -120,6 +120,318 @@
     ],
     "ritual_own_ZNK20QGraphicsViewPrivate19canStartScrollingAtERK6QPoint": [
       "bool", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate11renderHints": ["int", "address"],
+    "ritual_set_20QGraphicsViewPrivate11renderHints": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate8dragMode": ["int", "address"],
+    "ritual_set_20QGraphicsViewPrivate8dragMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate23sceneInteractionAllowed": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate23sceneInteractionAllowed": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate12hasSceneRect": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate12hasSceneRect": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate16connectedToScene": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate16connectedToScene": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate17useLastMouseEvent": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate17useLastMouseEvent": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate14identityMatrix": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate14identityMatrix": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate11dirtyScroll": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate11dirtyScroll": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate19accelerateScrolling": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate19accelerateScrolling": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate19keepLastCenterPoint": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate19keepLastCenterPoint": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate12transforming": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate12transforming": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate13handScrolling": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate13handScrolling": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate24mustAllocateStyleOptions": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate24mustAllocateStyleOptions": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate26mustResizeBackgroundPixmap": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate26mustResizeBackgroundPixmap": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate17fullUpdatePending": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate17fullUpdatePending": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate13hasUpdateClip": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate13hasUpdateClip": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate7padding": ["unsigned int", "address"],
+    "ritual_set_20QGraphicsViewPrivate7padding": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate9sceneRect": ["address", "address"],
+    "ritual_set_20QGraphicsViewPrivate9sceneRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate10updateClip": ["address", "address"],
+    "ritual_set_20QGraphicsViewPrivate10updateClip": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate19mousePressItemPoint": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate19mousePressItemPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate20mousePressScenePoint": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate20mousePressScenePoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate19mousePressViewPoint": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate19mousePressViewPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate21mousePressScreenPoint": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate21mousePressScreenPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate23lastMouseMoveScenePoint": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate23lastMouseMoveScenePoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate24lastRubberbandScenePoint": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate24lastRubberbandScenePoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate24lastMouseMoveScreenPoint": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate24lastMouseMoveScreenPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate17dirtyScrollOffset": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate17dirtyScrollOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate16mousePressButton": ["int", "address"],
+    "ritual_set_20QGraphicsViewPrivate16mousePressButton": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate6matrix": ["address", "address"],
+    "ritual_set_20QGraphicsViewPrivate6matrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate7scrollX": ["long long", "address"],
+    "ritual_set_20QGraphicsViewPrivate7scrollX": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QGraphicsViewPrivate7scrollY": ["long long", "address"],
+    "ritual_set_20QGraphicsViewPrivate7scrollY": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QGraphicsViewPrivate10leftIndent": ["double", "address"],
+    "ritual_set_20QGraphicsViewPrivate10leftIndent": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QGraphicsViewPrivate9topIndent": ["double", "address"],
+    "ritual_set_20QGraphicsViewPrivate9topIndent": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QGraphicsViewPrivate15lastCenterPoint": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate15lastCenterPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate9alignment": ["int", "address"],
+    "ritual_set_20QGraphicsViewPrivate9alignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate20transformationAnchor": [
+      "int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate20transformationAnchor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate12resizeAnchor": ["int", "address"],
+    "ritual_set_20QGraphicsViewPrivate12resizeAnchor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate18viewportUpdateMode": [
+      "int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate18viewportUpdateMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate17optimizationFlags": [
+      "int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate17optimizationFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate13stereoEnabled": ["bool", "address"],
+    "ritual_set_20QGraphicsViewPrivate13stereoEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QGraphicsViewPrivate14rubberBandRect": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate14rubberBandRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate13rubberBanding": ["bool", "address"],
+    "ritual_set_20QGraphicsViewPrivate13rubberBanding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QGraphicsViewPrivate23rubberBandSelectionMode": [
+      "int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate23rubberBandSelectionMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate28rubberBandSelectionOperation": [
+      "int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate28rubberBandSelectionOperation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate17handScrollMotions": [
+      "int", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate17handScrollMotions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate9cacheMode": ["int", "address"],
+    "ritual_set_20QGraphicsViewPrivate9cacheMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QGraphicsViewPrivate12styleOptions": ["address", "address"],
+    "ritual_set_20QGraphicsViewPrivate12styleOptions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate15backgroundBrush": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate15backgroundBrush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate15foregroundBrush": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate15foregroundBrush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate16backgroundPixmap": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate16backgroundPixmap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate23backgroundPixmapExposed": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate23backgroundPixmapExposed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate14originalCursor": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate14originalCursor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate23hasStoredOriginalCursor": [
+      "bool", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate23hasStoredOriginalCursor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QGraphicsViewPrivate17lastDragDropEvent": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate17lastDragDropEvent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate11dirtyRegion": ["address", "address"],
+    "ritual_set_20QGraphicsViewPrivate11dirtyRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate17dirtyBoundingRect": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate17dirtyBoundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsViewPrivate35updateSceneSlotReimplementedChecked": [
+      "bool", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate35updateSceneSlotReimplementedChecked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QGraphicsViewPrivate13exposedRegion": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsViewPrivate13exposedRegion": [
+      "nothing", "address", "address"
     ]
   }
 }

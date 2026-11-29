@@ -69,3 +69,25 @@ void ritual_drop_Qt3DCore_QNodeVisitor__Qt3DCore_QNodeVector(
     Qt3DCore::QNodeVector *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnode.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QNodeVector Qt3DCore::QNodeVisitor::m_path
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNode *> *ritual_get_8Qt3DCore12QNodeVisitor6m_path(
+    Qt3DCore::QNodeVisitor *self) {
+  return &self->m_path;
+}
+
+//  writes the data member QNodeVector Qt3DCore::QNodeVisitor::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore12QNodeVisitor6m_path(
+    Qt3DCore::QNodeVisitor *self,
+    const QList<Qt3DCore::QNode *> *value) {
+  self->m_path = *value;
+}

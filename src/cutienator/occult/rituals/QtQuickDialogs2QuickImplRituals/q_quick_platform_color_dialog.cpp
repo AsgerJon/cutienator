@@ -438,3 +438,24 @@ void ritual_own_ZN25QQuickPlatformColorDialog4hideEv(
     QQuickPlatformColorDialog *self) {
   self->QQuickPlatformColorDialog::hide();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickColorDialogImpl *
+//      QQuickPlatformColorDialog::m_dialog
+extern "C" Q_DECL_EXPORT
+QQuickColorDialogImpl *ritual_get_25QQuickPlatformColorDialog8m_dialog(
+    QQuickPlatformColorDialog *self) {
+  return self->m_dialog;
+}
+
+//  writes the data member QQuickColorDialogImpl *
+//      QQuickPlatformColorDialog::m_dialog
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickPlatformColorDialog8m_dialog(
+    QQuickPlatformColorDialog *self,
+    QQuickColorDialogImpl *value) {
+  self->m_dialog = value;
+}

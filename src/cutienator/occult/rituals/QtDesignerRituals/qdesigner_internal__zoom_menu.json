@@ -39,6 +39,12 @@
     ],
     "ritual_drop_qdesigner_internal_ZoomMenu__QList_int": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal8ZoomMenu13m_menuActions": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal8ZoomMenu13m_menuActions": [
+      "nothing", "address", "address"
     ]
   }
 }

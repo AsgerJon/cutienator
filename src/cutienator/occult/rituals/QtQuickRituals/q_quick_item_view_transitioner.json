@@ -39,6 +39,55 @@
     ],
     "ritual_ZN26QQuickItemViewTransitioner18finishedTransitionEP27QQuickItemViewTransitionJobP32QQuickItemViewTransitionableItem": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN26QQuickItemViewTransitionerC1ERKS_": ["address", "address"],
+    "ritual_get_26QQuickItemViewTransitioner20addTransitionIndexes": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickItemViewTransitioner20addTransitionIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickItemViewTransitioner21moveTransitionIndexes": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickItemViewTransitioner21moveTransitionIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickItemViewTransitioner23removeTransitionIndexes": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickItemViewTransitioner23removeTransitionIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickItemViewTransitioner20addTransitionTargets": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickItemViewTransitioner20addTransitionTargets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickItemViewTransitioner21moveTransitionTargets": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickItemViewTransitioner21moveTransitionTargets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickItemViewTransitioner23removeTransitionTargets": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickItemViewTransitioner23removeTransitionTargets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickItemViewTransitioner14changeListener": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickItemViewTransitioner14changeListener": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickItemViewTransitioner21usePopulateTransition": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickItemViewTransitioner21usePopulateTransition": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -11,6 +11,8 @@
     "ritual_ZN19QLayerFilterForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19QLayerFilterForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN19QLayerFilterForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN19QLayerFilterForeignC1Ev": ["address"],
+    "ritual_ZN19QLayerFilterForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -1223,3 +1223,100 @@ void ritual_own_ZN16BoxPlotChartItem19handleDomainUpdatedEv(
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_boxplot_chart)
+#include <QtCharts/6.12.0/QtCharts/private/boxwhiskers_p.h>
+
+//  reads the data member QBoxPlotSeries * BoxPlotChartItem::m_series
+extern "C" Q_DECL_EXPORT
+QBoxPlotSeries *ritual_get_16BoxPlotChartItem8m_series(
+    BoxPlotChartItem *self) {
+  return self->m_series;
+}
+
+//  writes the data member QBoxPlotSeries * BoxPlotChartItem::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_16BoxPlotChartItem8m_series(
+    BoxPlotChartItem *self,
+    QBoxPlotSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member QList<BoxWhiskers *> BoxPlotChartItem::m_boxes
+extern "C" Q_DECL_EXPORT
+QList<BoxWhiskers *> *ritual_get_16BoxPlotChartItem7m_boxes(
+    BoxPlotChartItem *self) {
+  return &self->m_boxes;
+}
+
+//  writes the data member QList<BoxWhiskers *> BoxPlotChartItem::m_boxes
+extern "C" Q_DECL_EXPORT
+void ritual_set_16BoxPlotChartItem7m_boxes(
+    BoxPlotChartItem *self,
+    const QList<BoxWhiskers *> *value) {
+  self->m_boxes = *value;
+}
+
+//  reads the data member int BoxPlotChartItem::m_seriesIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_16BoxPlotChartItem13m_seriesIndex(BoxPlotChartItem *self) {
+  return self->m_seriesIndex;
+}
+
+//  writes the data member int BoxPlotChartItem::m_seriesIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16BoxPlotChartItem13m_seriesIndex(
+    BoxPlotChartItem *self,
+    int value) {
+  self->m_seriesIndex = value;
+}
+
+//  reads the data member int BoxPlotChartItem::m_seriesCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_16BoxPlotChartItem13m_seriesCount(BoxPlotChartItem *self) {
+  return self->m_seriesCount;
+}
+
+//  writes the data member int BoxPlotChartItem::m_seriesCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_16BoxPlotChartItem13m_seriesCount(
+    BoxPlotChartItem *self,
+    int value) {
+  self->m_seriesCount = value;
+}
+
+//  reads the data member BoxPlotAnimation * BoxPlotChartItem::m_animation
+extern "C" Q_DECL_EXPORT
+BoxPlotAnimation *ritual_get_16BoxPlotChartItem11m_animation(
+    BoxPlotChartItem *self) {
+  return self->m_animation;
+}
+
+//  writes the data member BoxPlotAnimation * BoxPlotChartItem::m_animation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16BoxPlotChartItem11m_animation(
+    BoxPlotChartItem *self,
+    BoxPlotAnimation *value) {
+  self->m_animation = value;
+}
+
+//  reads the data member QRectF BoxPlotChartItem::m_boundingRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_16BoxPlotChartItem14m_boundingRect(
+    BoxPlotChartItem *self) {
+  return &self->m_boundingRect;
+}
+
+//  writes the data member QRectF BoxPlotChartItem::m_boundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_16BoxPlotChartItem14m_boundingRect(
+    BoxPlotChartItem *self,
+    const QRectF *value) {
+  self->m_boundingRect = *value;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

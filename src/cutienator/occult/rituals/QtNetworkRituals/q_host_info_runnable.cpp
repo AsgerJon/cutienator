@@ -58,3 +58,74 @@ bool ritual_take_QHostInfoRunnable(
     void *call) {
   return static_cast<CuteQHostInfoRunnable *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QString QHostInfoRunnable::toBeLookedUp
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QHostInfoRunnable12toBeLookedUp(
+    QHostInfoRunnable *self) {
+  return new QString(self->toBeLookedUp);
+}
+
+//  writes the data member QString QHostInfoRunnable::toBeLookedUp
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHostInfoRunnable12toBeLookedUp(
+    QHostInfoRunnable *self,
+    const QString *value) {
+  self->toBeLookedUp = *value;
+}
+
+//  reads the data member int QHostInfoRunnable::id
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QHostInfoRunnable2id(QHostInfoRunnable *self) {
+  return self->id;
+}
+
+//  writes the data member int QHostInfoRunnable::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHostInfoRunnable2id(QHostInfoRunnable *self, int value) {
+  self->id = value;
+}
+
+//  QList<QHostInfoRunnable *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QHostInfoRunnable *> *ritual_list_make_QHostInfoRunnable_ptr() {
+  return new QList<QHostInfoRunnable *>();
+}
+
+//  void QList<QHostInfoRunnable *>::append(const QHostInfoRunnable * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QHostInfoRunnable_ptr(
+    QList<QHostInfoRunnable *> *self,
+    QHostInfoRunnable *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QHostInfoRunnable *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QHostInfoRunnable_ptr(
+    const QList<QHostInfoRunnable *> *self) {
+  return self->size();
+}
+
+//  const QHostInfoRunnable * &QList<QHostInfoRunnable *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QHostInfoRunnable *ritual_list_at_QHostInfoRunnable_ptr(
+    const QList<QHostInfoRunnable *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QHostInfoRunnable *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QHostInfoRunnable_ptr(
+    QList<QHostInfoRunnable *> *self) {
+  delete self;
+}

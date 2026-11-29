@@ -16,6 +16,9 @@
     "ritual_ZN10Qt3DRender5Quick12Scene2DEventD1Ev": ["nothing", "address"],
     "ritual_take_Qt3DRender_Quick_Scene2DEvent": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN10Qt3DRender5Quick12Scene2DEventC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

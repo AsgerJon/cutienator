@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -64,7 +66,10 @@ class QQStyleKitControlProperties(QQStyleKitPropertyGroup):
   'indicatorChanged', 'spacingChanged', 'paddingChanged',
   'leftPaddingChanged', 'rightPaddingChanged', 'topPaddingChanged',
   'bottomPaddingChanged', 'transitionChanged', 'textChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQStyleKitControlProperties that Python can read are attributes, 4 in all:
+  'm_background', 'm_handle', 'm_indicator', 'm_text'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -173,12 +178,77 @@ class QQStyleKitControlProperties(QQStyleKitPropertyGroup):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQStyleKitControlProperties, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_background = Field()
+  m_handle = Field()
+  m_indicator = Field()
+  m_text = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_background.GET
+  def _getM_background(self) -> Optional[QQStyleKitDelegateProperties]:
+    """
+    Reads Qt's data member 'QQStyleKitDelegateProperties *
+    QQStyleKitControlProperties::m_background'.
+    """
+    #  reads the data member QQStyleKitDelegateProperties *
+    #      QQStyleKitControlProperties::m_background
+    address = self.uglySide.call(
+        'ritual_get_27QQStyleKitControlProperties12m_background',
+    )
+    from . import QQStyleKitDelegateProperties
+    return QQStyleKitDelegateProperties._cuteAt(address)
+
+  @m_handle.GET
+  def _getM_handle(self) -> Optional[QQStyleKitHandleProperties]:
+    """
+    Reads Qt's data member 'QQStyleKitHandleProperties *
+    QQStyleKitControlProperties::m_handle'.
+    """
+    #  reads the data member QQStyleKitHandleProperties *
+    #      QQStyleKitControlProperties::m_handle
+    address = self.uglySide.call(
+        'ritual_get_27QQStyleKitControlProperties8m_handle',
+    )
+    from . import QQStyleKitHandleProperties
+    return QQStyleKitHandleProperties._cuteAt(address)
+
+  @m_indicator.GET
+  def _getM_indicator(self) -> Optional[QQStyleKitIndicatorWithSubTypes]:
+    """
+    Reads Qt's data member 'QQStyleKitIndicatorWithSubTypes *
+    QQStyleKitControlProperties::m_indicator'.
+    """
+    #  reads the data member QQStyleKitIndicatorWithSubTypes *
+    #      QQStyleKitControlProperties::m_indicator
+    address = self.uglySide.call(
+        'ritual_get_27QQStyleKitControlProperties11m_indicator',
+    )
+    from . import QQStyleKitIndicatorWithSubTypes
+    return QQStyleKitIndicatorWithSubTypes._cuteAt(address)
+
+  @m_text.GET
+  def _getM_text(self) -> Optional[QQStyleKitTextProperties]:
+    """
+    Reads Qt's data member 'QQStyleKitTextProperties *
+    QQStyleKitControlProperties::m_text'.
+    """
+    #  reads the data member QQStyleKitTextProperties *
+    #      QQStyleKitControlProperties::m_text
+    address = self.uglySide.call(
+        'ritual_get_27QQStyleKitControlProperties6m_text',
+    )
+    from . import QQStyleKitTextProperties
+    return QQStyleKitTextProperties._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -478,6 +548,78 @@ class QQStyleKitControlProperties(QQStyleKitPropertyGroup):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_background.SET
+  def _setM_background(self, value: QQStyleKitDelegateProperties) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitDelegateProperties *
+    QQStyleKitControlProperties::m_background'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQStyleKitDelegateProperties
+    if not isinstance(value, (QQStyleKitDelegateProperties, NoneType)):
+      raise TypeException(
+          'm_background', value, QQStyleKitDelegateProperties, NoneType)
+    #  writes the data member QQStyleKitDelegateProperties *
+    #      QQStyleKitControlProperties::m_background
+    self.uglySide.call(
+        'ritual_set_27QQStyleKitControlProperties12m_background',
+        self._addressOf(value),
+    )
+
+  @m_handle.SET
+  def _setM_handle(self, value: QQStyleKitHandleProperties) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitHandleProperties *
+    QQStyleKitControlProperties::m_handle'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQStyleKitHandleProperties
+    if not isinstance(value, (QQStyleKitHandleProperties, NoneType)):
+      raise TypeException(
+          'm_handle', value, QQStyleKitHandleProperties, NoneType)
+    #  writes the data member QQStyleKitHandleProperties *
+    #      QQStyleKitControlProperties::m_handle
+    self.uglySide.call(
+        'ritual_set_27QQStyleKitControlProperties8m_handle',
+        self._addressOf(value),
+    )
+
+  @m_indicator.SET
+  def _setM_indicator(self, value: QQStyleKitIndicatorWithSubTypes) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitIndicatorWithSubTypes *
+    QQStyleKitControlProperties::m_indicator'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQStyleKitIndicatorWithSubTypes
+    if not isinstance(value, (QQStyleKitIndicatorWithSubTypes, NoneType)):
+      raise TypeException(
+          'm_indicator', value, QQStyleKitIndicatorWithSubTypes, NoneType)
+    #  writes the data member QQStyleKitIndicatorWithSubTypes *
+    #      QQStyleKitControlProperties::m_indicator
+    self.uglySide.call(
+        'ritual_set_27QQStyleKitControlProperties11m_indicator',
+        self._addressOf(value),
+    )
+
+  @m_text.SET
+  def _setM_text(self, value: QQStyleKitTextProperties) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitTextProperties *
+    QQStyleKitControlProperties::m_text'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQStyleKitTextProperties
+    if not isinstance(value, (QQStyleKitTextProperties, NoneType)):
+      raise TypeException(
+          'm_text', value, QQStyleKitTextProperties, NoneType)
+    #  writes the data member QQStyleKitTextProperties *
+    #      QQStyleKitControlProperties::m_text
+    self.uglySide.call(
+        'ritual_set_27QQStyleKitControlProperties6m_text',
+        self._addressOf(value),
+    )
 
   @overload(float)
   def setSpacing(self, spacing: float) -> None:

@@ -319,3 +319,173 @@ bool ritual_take_Qt3DExtras_QText2DEntityPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_QText2DEntityPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qfont.h>
+#include <QtGui/qcolor.h>
+#include <QtCore/qstring.h>
+#include <Qt3DExtras/6.12.0/Qt3DExtras/private/distancefieldtextrenderer_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QGlyphRun>
+//      Qt3DExtras::QText2DEntityPrivate::m_currentGlyphRuns
+extern "C" Q_DECL_EXPORT
+QList<QGlyphRun> *ritual_get_10Qt3DExtras20QText2DEntityPrivate18m_currentGlyphRuns(
+    Qt3DExtras::QText2DEntityPrivate *self) {
+  return &self->m_currentGlyphRuns;
+}
+
+//  writes the data member QList<QGlyphRun>
+//      Qt3DExtras::QText2DEntityPrivate::m_currentGlyphRuns
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QText2DEntityPrivate18m_currentGlyphRuns(
+    Qt3DExtras::QText2DEntityPrivate *self,
+    const QList<QGlyphRun> *value) {
+  self->m_currentGlyphRuns = *value;
+}
+
+//  reads the data member QDistanceFieldGlyphCache *
+//      Qt3DExtras::QText2DEntityPrivate::m_glyphCache
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::QDistanceFieldGlyphCache *ritual_get_10Qt3DExtras20QText2DEntityPrivate12m_glyphCache(
+    Qt3DExtras::QText2DEntityPrivate *self) {
+  return self->m_glyphCache;
+}
+
+//  writes the data member QDistanceFieldGlyphCache *
+//      Qt3DExtras::QText2DEntityPrivate::m_glyphCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QText2DEntityPrivate12m_glyphCache(
+    Qt3DExtras::QText2DEntityPrivate *self,
+    Qt3DExtras::QDistanceFieldGlyphCache *value) {
+  self->m_glyphCache = value;
+}
+
+//  reads the data member QFont Qt3DExtras::QText2DEntityPrivate::m_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_10Qt3DExtras20QText2DEntityPrivate6m_font(
+    Qt3DExtras::QText2DEntityPrivate *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QFont Qt3DExtras::QText2DEntityPrivate::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QText2DEntityPrivate6m_font(
+    Qt3DExtras::QText2DEntityPrivate *self,
+    const QFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member QFont
+//      Qt3DExtras::QText2DEntityPrivate::m_scaledFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_10Qt3DExtras20QText2DEntityPrivate12m_scaledFont(
+    Qt3DExtras::QText2DEntityPrivate *self) {
+  return &self->m_scaledFont;
+}
+
+//  writes the data member QFont
+//      Qt3DExtras::QText2DEntityPrivate::m_scaledFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QText2DEntityPrivate12m_scaledFont(
+    Qt3DExtras::QText2DEntityPrivate *self,
+    const QFont *value) {
+  self->m_scaledFont = *value;
+}
+
+//  reads the data member QColor Qt3DExtras::QText2DEntityPrivate::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_10Qt3DExtras20QText2DEntityPrivate7m_color(
+    Qt3DExtras::QText2DEntityPrivate *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor Qt3DExtras::QText2DEntityPrivate::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QText2DEntityPrivate7m_color(
+    Qt3DExtras::QText2DEntityPrivate *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QString Qt3DExtras::QText2DEntityPrivate::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10Qt3DExtras20QText2DEntityPrivate6m_text(
+    Qt3DExtras::QText2DEntityPrivate *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString Qt3DExtras::QText2DEntityPrivate::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QText2DEntityPrivate6m_text(
+    Qt3DExtras::QText2DEntityPrivate *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member float Qt3DExtras::QText2DEntityPrivate::m_width
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DExtras20QText2DEntityPrivate7m_width(
+    Qt3DExtras::QText2DEntityPrivate *self) {
+  return self->m_width;
+}
+
+//  writes the data member float Qt3DExtras::QText2DEntityPrivate::m_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QText2DEntityPrivate7m_width(
+    Qt3DExtras::QText2DEntityPrivate *self,
+    float value) {
+  self->m_width = value;
+}
+
+//  reads the data member float Qt3DExtras::QText2DEntityPrivate::m_height
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DExtras20QText2DEntityPrivate8m_height(
+    Qt3DExtras::QText2DEntityPrivate *self) {
+  return self->m_height;
+}
+
+//  writes the data member float Qt3DExtras::QText2DEntityPrivate::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QText2DEntityPrivate8m_height(
+    Qt3DExtras::QText2DEntityPrivate *self,
+    float value) {
+  self->m_height = value;
+}
+
+//  reads the data member Qt::Alignment
+//      Qt3DExtras::QText2DEntityPrivate::m_alignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DExtras20QText2DEntityPrivate11m_alignment(
+    Qt3DExtras::QText2DEntityPrivate *self) {
+  return static_cast<int>(self->m_alignment.toInt());
+}
+
+//  writes the data member Qt::Alignment
+//      Qt3DExtras::QText2DEntityPrivate::m_alignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QText2DEntityPrivate11m_alignment(
+    Qt3DExtras::QText2DEntityPrivate *self,
+    int value) {
+  self->m_alignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member QList<DistanceFieldTextRenderer *>
+//      Qt3DExtras::QText2DEntityPrivate::m_renderers
+extern "C" Q_DECL_EXPORT
+QList<Qt3DExtras::DistanceFieldTextRenderer *> *ritual_get_10Qt3DExtras20QText2DEntityPrivate11m_renderers(
+    Qt3DExtras::QText2DEntityPrivate *self) {
+  return &self->m_renderers;
+}
+
+//  writes the data member QList<DistanceFieldTextRenderer *>
+//      Qt3DExtras::QText2DEntityPrivate::m_renderers
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QText2DEntityPrivate11m_renderers(
+    Qt3DExtras::QText2DEntityPrivate *self,
+    const QList<Qt3DExtras::DistanceFieldTextRenderer *> *value) {
+  self->m_renderers = *value;
+}

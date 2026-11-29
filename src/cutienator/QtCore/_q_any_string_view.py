@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +50,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   'max_size', 'isNull', 'isEmpty', 'length', 'isUtf16', 'isUtf8', 'isLatin1',
   'asStringView', 'asLatin1StringView', 'charSize', 'setSize',
   'decreaseSize', 'advanceData', 'verify'. It can be made from Python, in 4
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QAnyStringView that Python
+  can read are attributes, 1 in all: 'm_size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,13 +84,16 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     'QAnyStringView::Tag', whose class cannot be named here.
   - Qt's 'q_no_char8_t::QUtf8StringView QAnyStringView::asUtf8StringView()
     const': gives a type Python has no way to take yet.
+  - Qt's 'QAnyStringView::QAnyStringView(const QAnyStringView &other)': takes
+    in Python what 'QAnyStringView::QAnyStringView(const QString &str)'
+    takes.
   - Qt's 'QAnyStringView::~QAnyStringView()': the destructor: Python removes
     its C++ QAnyStringView by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  18 of the 73 functions Qt declares: 18 a template.
+  18 of the 74 functions Qt declares: 18 a template.
 
   What to expect
   --------------
@@ -247,12 +253,26 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAnyStringView, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'size_t QAnyStringView::m_size'.
+    """
+    #  reads the data member size_t QAnyStringView::m_size
+    return self.uglySide.call('ritual_get_14QAnyStringView6m_size')
 
   @overload(int)
   @overload(int, int)
@@ -627,6 +647,17 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.SET
+  def _setM_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QAnyStringView::m_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_size', value, int)
+    #  writes the data member size_t QAnyStringView::m_size
+    self.uglySide.call('ritual_set_14QAnyStringView6m_size', value)
 
   @overload(int)
   def setSize(self, sz: int) -> None:

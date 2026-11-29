@@ -46,6 +46,72 @@
     ],
     "ritual_ZN31QHttpServerHttp1ProtocolHandler15closeConnectionEv": [
       "nothing", "address"
+    ],
+    "ritual_get_31QHttpServerHttp1ProtocolHandler6server": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp1ProtocolHandler6server": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QHttpServerHttp1ProtocolHandler6socket": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp1ProtocolHandler6socket": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QHttpServerHttp1ProtocolHandler9tcpSocket": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp1ProtocolHandler9tcpSocket": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QHttpServerHttp1ProtocolHandler11localSocket": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp1ProtocolHandler11localSocket": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QHttpServerHttp1ProtocolHandler8m_filter": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp1ProtocolHandler8m_filter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QHttpServerHttp1ProtocolHandler15m_configuration": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp1ProtocolHandler15m_configuration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QHttpServerHttp1ProtocolHandler15handlingRequest": [
+      "bool", "address"
+    ],
+    "ritual_set_31QHttpServerHttp1ProtocolHandler15handlingRequest": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QHttpServerHttp1ProtocolHandler15protocolChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_31QHttpServerHttp1ProtocolHandler15protocolChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QHttpServerHttp1ProtocolHandler15lastActiveTimer": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp1ProtocolHandler15lastActiveTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QHttpServerHttp1ProtocolHandler10useHttp1_1": [
+      "bool", "address"
+    ],
+    "ritual_set_31QHttpServerHttp1ProtocolHandler10useHttp1_1": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QHttpServerHttp1ProtocolHandler9keepAlive": [
+      "bool", "address"
+    ],
+    "ritual_set_31QHttpServerHttp1ProtocolHandler9keepAlive": [
+      "nothing", "address", "bool"
     ]
   }
 }

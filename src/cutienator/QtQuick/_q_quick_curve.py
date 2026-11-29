@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QQuickPathElement
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -448,3 +448,16 @@ class QQuickCurve(QQuickPathElement):
     """
     #  void QQuickCurve::relativeYChanged()
     self.uglySide.call('ritual_ZN11QQuickCurve16relativeYChangedEv')
+
+
+#  Qt's 'QList<QQuickCurve *>': the list of QQuickCurve, which
+#  'QList[QQuickCurve]' gives. It is made here, so that there is one as soon
+#  as there can be a QQuickCurve.
+QList.createKind(
+    QQuickCurve, 'address',
+    make='ritual_list_make_QQuickCurve_ptr',
+    add='ritual_list_add_QQuickCurve_ptr',
+    size='ritual_list_size_QQuickCurve_ptr',
+    at='ritual_list_at_QQuickCurve_ptr',
+    drop='ritual_list_drop_QQuickCurve_ptr',
+)

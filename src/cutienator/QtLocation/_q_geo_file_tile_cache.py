@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -62,6 +64,11 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
   'printStats', 'loadTiles', 'directory', 'addToDiskCache',
   'addToMemoryCache', 'isTileBogus', 'tileSpecToFilename',
   'filenameToTileSpec'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QGeoFileTileCache that Python can read are
+  attributes, 9 in all: 'directory_', 'minTextureUsage_',
+  'extraTextureUsage_', 'costStrategyDisk_', 'costStrategyMemory_',
+  'costStrategyTexture_', 'isDiskCostSet_', 'isMemoryCostSet_',
+  'isTextureCostSet_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -314,12 +321,120 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoFileTileCache, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  directory_ = Field()
+  minTextureUsage_ = Field()
+  extraTextureUsage_ = Field()
+  costStrategyDisk_ = Field()
+  costStrategyMemory_ = Field()
+  costStrategyTexture_ = Field()
+  isDiskCostSet_ = Field()
+  isMemoryCostSet_ = Field()
+  isTextureCostSet_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @directory_.GET
+  def _getDirectory_(self) -> str:
+    """
+    Reads Qt's data member 'QString QGeoFileTileCache::directory_'.
+    """
+    #  reads the data member QString QGeoFileTileCache::directory_
+    return self.uglySide.call('ritual_get_17QGeoFileTileCache10directory_')
+
+  @minTextureUsage_.GET
+  def _getMinTextureUsage_(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoFileTileCache::minTextureUsage_'.
+    """
+    #  reads the data member int QGeoFileTileCache::minTextureUsage_
+    return self.uglySide.call(
+        'ritual_get_17QGeoFileTileCache16minTextureUsage_',
+    )
+
+  @extraTextureUsage_.GET
+  def _getExtraTextureUsage_(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoFileTileCache::extraTextureUsage_'.
+    """
+    #  reads the data member int QGeoFileTileCache::extraTextureUsage_
+    return self.uglySide.call(
+        'ritual_get_17QGeoFileTileCache18extraTextureUsage_',
+    )
+
+  @costStrategyDisk_.GET
+  def _getCostStrategyDisk_(self) -> QAbstractGeoTileCache.CostStrategy:
+    """
+    Reads Qt's data member 'QAbstractGeoTileCache::CostStrategy
+    QGeoFileTileCache::costStrategyDisk_'.
+    """
+    #  reads the data member CostStrategy
+    #      QGeoFileTileCache::costStrategyDisk_
+    return QAbstractGeoTileCache.CostStrategy(self.uglySide.call(
+        'ritual_get_17QGeoFileTileCache17costStrategyDisk_',
+    ))
+
+  @costStrategyMemory_.GET
+  def _getCostStrategyMemory_(self) -> QAbstractGeoTileCache.CostStrategy:
+    """
+    Reads Qt's data member 'QAbstractGeoTileCache::CostStrategy
+    QGeoFileTileCache::costStrategyMemory_'.
+    """
+    #  reads the data member CostStrategy
+    #      QGeoFileTileCache::costStrategyMemory_
+    return QAbstractGeoTileCache.CostStrategy(self.uglySide.call(
+        'ritual_get_17QGeoFileTileCache19costStrategyMemory_',
+    ))
+
+  @costStrategyTexture_.GET
+  def _getCostStrategyTexture_(self) -> QAbstractGeoTileCache.CostStrategy:
+    """
+    Reads Qt's data member 'QAbstractGeoTileCache::CostStrategy
+    QGeoFileTileCache::costStrategyTexture_'.
+    """
+    #  reads the data member CostStrategy
+    #      QGeoFileTileCache::costStrategyTexture_
+    return QAbstractGeoTileCache.CostStrategy(self.uglySide.call(
+        'ritual_get_17QGeoFileTileCache20costStrategyTexture_',
+    ))
+
+  @isDiskCostSet_.GET
+  def _getIsDiskCostSet_(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoFileTileCache::isDiskCostSet_'.
+    """
+    #  reads the data member bool QGeoFileTileCache::isDiskCostSet_
+    return self.uglySide.call(
+        'ritual_get_17QGeoFileTileCache14isDiskCostSet_',
+    )
+
+  @isMemoryCostSet_.GET
+  def _getIsMemoryCostSet_(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoFileTileCache::isMemoryCostSet_'.
+    """
+    #  reads the data member bool QGeoFileTileCache::isMemoryCostSet_
+    return self.uglySide.call(
+        'ritual_get_17QGeoFileTileCache16isMemoryCostSet_',
+    )
+
+  @isTextureCostSet_.GET
+  def _getIsTextureCostSet_(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoFileTileCache::isTextureCostSet_'.
+    """
+    #  reads the data member bool QGeoFileTileCache::isTextureCostSet_
+    return self.uglySide.call(
+        'ritual_get_17QGeoFileTileCache17isTextureCostSet_',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -609,6 +724,139 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @directory_.SET
+  def _setDirectory_(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QGeoFileTileCache::directory_'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('directory_', value, str)
+    #  writes the data member QString QGeoFileTileCache::directory_
+    self.uglySide.call('ritual_set_17QGeoFileTileCache10directory_', value)
+
+  @minTextureUsage_.SET
+  def _setMinTextureUsage_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoFileTileCache::minTextureUsage_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minTextureUsage_', value, int)
+    #  writes the data member int QGeoFileTileCache::minTextureUsage_
+    self.uglySide.call(
+        'ritual_set_17QGeoFileTileCache16minTextureUsage_', value,
+    )
+
+  @extraTextureUsage_.SET
+  def _setExtraTextureUsage_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoFileTileCache::extraTextureUsage_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('extraTextureUsage_', value, int)
+    #  writes the data member int QGeoFileTileCache::extraTextureUsage_
+    self.uglySide.call(
+        'ritual_set_17QGeoFileTileCache18extraTextureUsage_', value,
+    )
+
+  @costStrategyDisk_.SET
+  def _setCostStrategyDisk_(
+      self,
+      value: QAbstractGeoTileCache.CostStrategy,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractGeoTileCache::CostStrategy
+    QGeoFileTileCache::costStrategyDisk_'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractGeoTileCache.CostStrategy):
+      raise TypeException(
+          'costStrategyDisk_', value, QAbstractGeoTileCache.CostStrategy)
+    #  writes the data member CostStrategy
+    #      QGeoFileTileCache::costStrategyDisk_
+    self.uglySide.call(
+        'ritual_set_17QGeoFileTileCache17costStrategyDisk_', value.value,
+    )
+
+  @costStrategyMemory_.SET
+  def _setCostStrategyMemory_(
+      self,
+      value: QAbstractGeoTileCache.CostStrategy,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractGeoTileCache::CostStrategy
+    QGeoFileTileCache::costStrategyMemory_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractGeoTileCache.CostStrategy):
+      raise TypeException(
+          'costStrategyMemory_', value, QAbstractGeoTileCache.CostStrategy)
+    #  writes the data member CostStrategy
+    #      QGeoFileTileCache::costStrategyMemory_
+    self.uglySide.call(
+        'ritual_set_17QGeoFileTileCache19costStrategyMemory_', value.value,
+    )
+
+  @costStrategyTexture_.SET
+  def _setCostStrategyTexture_(
+      self,
+      value: QAbstractGeoTileCache.CostStrategy,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractGeoTileCache::CostStrategy
+    QGeoFileTileCache::costStrategyTexture_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractGeoTileCache.CostStrategy):
+      raise TypeException(
+          'costStrategyTexture_', value, QAbstractGeoTileCache.CostStrategy)
+    #  writes the data member CostStrategy
+    #      QGeoFileTileCache::costStrategyTexture_
+    self.uglySide.call(
+        'ritual_set_17QGeoFileTileCache20costStrategyTexture_', value.value,
+    )
+
+  @isDiskCostSet_.SET
+  def _setIsDiskCostSet_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoFileTileCache::isDiskCostSet_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isDiskCostSet_', value, bool)
+    #  writes the data member bool QGeoFileTileCache::isDiskCostSet_
+    self.uglySide.call(
+        'ritual_set_17QGeoFileTileCache14isDiskCostSet_', value,
+    )
+
+  @isMemoryCostSet_.SET
+  def _setIsMemoryCostSet_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoFileTileCache::isMemoryCostSet_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isMemoryCostSet_', value, bool)
+    #  writes the data member bool QGeoFileTileCache::isMemoryCostSet_
+    self.uglySide.call(
+        'ritual_set_17QGeoFileTileCache16isMemoryCostSet_', value,
+    )
+
+  @isTextureCostSet_.SET
+  def _setIsTextureCostSet_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoFileTileCache::isTextureCostSet_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isTextureCostSet_', value, bool)
+    #  writes the data member bool QGeoFileTileCache::isTextureCostSet_
+    self.uglySide.call(
+        'ritual_set_17QGeoFileTileCache17isTextureCostSet_', value,
+    )
 
   @overload(int)
   def setMaxDiskUsage(self, diskUsage: int) -> None:

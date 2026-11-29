@@ -346,3 +346,97 @@ bool ritual_take_QLegendMarkerPrivate(
     void *call) {
   return static_cast<CuteQLegendMarkerPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member LegendMarkerItem * QLegendMarkerPrivate::m_item
+extern "C" Q_DECL_EXPORT
+LegendMarkerItem *ritual_get_20QLegendMarkerPrivate6m_item(
+    QLegendMarkerPrivate *self) {
+  return self->m_item;
+}
+
+//  writes the data member LegendMarkerItem * QLegendMarkerPrivate::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLegendMarkerPrivate6m_item(
+    QLegendMarkerPrivate *self,
+    LegendMarkerItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QLegend * QLegendMarkerPrivate::m_legend
+extern "C" Q_DECL_EXPORT
+QLegend *ritual_get_20QLegendMarkerPrivate8m_legend(
+    QLegendMarkerPrivate *self) {
+  return self->m_legend;
+}
+
+//  writes the data member QLegend * QLegendMarkerPrivate::m_legend
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLegendMarkerPrivate8m_legend(
+    QLegendMarkerPrivate *self,
+    QLegend *value) {
+  self->m_legend = value;
+}
+
+//  reads the data member bool QLegendMarkerPrivate::m_customLabel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QLegendMarkerPrivate13m_customLabel(
+    QLegendMarkerPrivate *self) {
+  return self->m_customLabel;
+}
+
+//  writes the data member bool QLegendMarkerPrivate::m_customLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLegendMarkerPrivate13m_customLabel(
+    QLegendMarkerPrivate *self,
+    bool value) {
+  self->m_customLabel = value;
+}
+
+//  reads the data member bool QLegendMarkerPrivate::m_customBrush
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QLegendMarkerPrivate13m_customBrush(
+    QLegendMarkerPrivate *self) {
+  return self->m_customBrush;
+}
+
+//  writes the data member bool QLegendMarkerPrivate::m_customBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLegendMarkerPrivate13m_customBrush(
+    QLegendMarkerPrivate *self,
+    bool value) {
+  self->m_customBrush = value;
+}
+
+//  reads the data member bool QLegendMarkerPrivate::m_customPen
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QLegendMarkerPrivate11m_customPen(
+    QLegendMarkerPrivate *self) {
+  return self->m_customPen;
+}
+
+//  writes the data member bool QLegendMarkerPrivate::m_customPen
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLegendMarkerPrivate11m_customPen(
+    QLegendMarkerPrivate *self,
+    bool value) {
+  self->m_customPen = value;
+}
+
+//  reads the data member QLegendMarker * QLegendMarkerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QLegendMarker *ritual_get_20QLegendMarkerPrivate5q_ptr(
+    QLegendMarkerPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QLegendMarker * QLegendMarkerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLegendMarkerPrivate5q_ptr(
+    QLegendMarkerPrivate *self,
+    QLegendMarker *value) {
+  self->q_ptr = value;
+}

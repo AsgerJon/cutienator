@@ -14,20 +14,23 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
-from . import QStyle, QWidgetPrivate
+from . import QMdiSubWindow, QStyle, QWidgetPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QPoint, QRect, QSize
   from ..QtGui import QPalette
-  from . import QMdiSubWindow, QStyleOptionTitleBar
+  from . import QStyleOptionTitleBar
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -65,7 +68,19 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
   'originalWindowTitle', 'originalWindowTitleHelper', 'setNewWindowTitle',
   'getSubControl', 'setNewGeometry', 'hasBorder', 'autoRaise',
   'isResizeOperation', 'isMoveOperation'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QMdiSubWindowPrivate that Python can read are attributes,
+  33 in all: 'rubberBand', 'mousePressPosition', 'oldGeometry',
+  'internalMinimumSize', 'userMinimumSize', 'restoreSize', 'resizeEnabled',
+  'moveEnabled', 'isInInteractiveMode', 'isInRubberBandMode', 'isShadeMode',
+  'ignoreWindowTitleChange', 'ignoreNextActivationEvent',
+  'activationEnabled', 'isShadeRequestFromMinimizeMode', 'isMaximizeMode',
+  'isWidgetHiddenByUs', 'isActive', 'isExplicitlyDeactivated',
+  'keyboardSingleStep', 'keyboardPageStep', 'currentOperation',
+  'hoveredSubControl', 'activeSubControl', 'focusInReason', 'options',
+  'lastChildWindowTitle', 'titleBarPalette', 'windowTitle', 'font',
+  'menuIcon', 'cachedStyleOptions', 'originalTitle'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -165,7 +180,10 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
     -----------
 
     No function of Qt's QMdiSubWindowPrivate::OperationInfo yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QMdiSubWindowPrivate::OperationInfo that Python can read are attributes,
+    4 in all: 'changeFlags', 'cursorShape', 'region', 'hover'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -211,6 +229,16 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QMdiSubWindowPrivate::OperationInfo, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    changeFlags = Field()
+    cursorShape = Field()
+    region = Field()
+    hover = Field()
 
     #  Virtual Variables
 
@@ -218,9 +246,126 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @changeFlags.GET
+    def _getChangeFlags(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QMdiSubWindowPrivate::OperationInfo::changeFlags'.
+      """
+      #  reads the data member uint
+      #      QMdiSubWindowPrivate::OperationInfo::changeFlags
+      return self.uglySide.call(
+          'ritual_get_20QMdiSubWindowPrivate13OperationInfo11changeFlags',
+      )
+
+    @cursorShape.GET
+    def _getCursorShape(self) -> Qt.CursorShape:
+      """
+      Reads Qt's data member 'Qt::CursorShape
+      QMdiSubWindowPrivate::OperationInfo::cursorShape'.
+      """
+      #  reads the data member Qt::CursorShape
+      #      QMdiSubWindowPrivate::OperationInfo::cursorShape
+      return Qt.CursorShape(self.uglySide.call(
+          'ritual_get_20QMdiSubWindowPrivate13OperationInfo11cursorShape',
+      ))
+
+    @region.GET
+    def _getRegion(self) -> QRegion:
+      """
+      Reads Qt's data member 'QRegion
+      QMdiSubWindowPrivate::OperationInfo::region' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QMdiSubWindowPrivate::OperationInfo. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QRegion
+      #      QMdiSubWindowPrivate::OperationInfo::region
+      address = self.uglySide.call(
+          'ritual_get_20QMdiSubWindowPrivate13OperationInfo6region',
+      )
+      from ..QtGui import QRegion
+      return QRegion._cuteInside(address, self)
+
+    @hover.GET
+    def _getHover(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QMdiSubWindowPrivate::OperationInfo::hover'.
+      """
+      #  reads the data member bool
+      #      QMdiSubWindowPrivate::OperationInfo::hover
+      return self.uglySide.call(
+          'ritual_get_20QMdiSubWindowPrivate13OperationInfo5hover',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @changeFlags.SET
+    def _setChangeFlags(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QMdiSubWindowPrivate::OperationInfo::changeFlags'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('changeFlags', value, int)
+      #  writes the data member uint
+      #      QMdiSubWindowPrivate::OperationInfo::changeFlags
+      self.uglySide.call(
+          'ritual_set_20QMdiSubWindowPrivate13OperationInfo11changeFlags',
+          value,
+      )
+
+    @cursorShape.SET
+    def _setCursorShape(self, value: Qt.CursorShape) -> None:
+      """
+      Writes Qt's data member 'Qt::CursorShape
+      QMdiSubWindowPrivate::OperationInfo::cursorShape'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.CursorShape):
+        raise TypeException('cursorShape', value, Qt.CursorShape)
+      #  writes the data member Qt::CursorShape
+      #      QMdiSubWindowPrivate::OperationInfo::cursorShape
+      self.uglySide.call(
+          'ritual_set_20QMdiSubWindowPrivate13OperationInfo11cursorShape',
+          value.value,
+      )
+
+    @region.SET
+    def _setRegion(self, value: QRegion) -> None:
+      """
+      Writes Qt's data member 'QRegion
+      QMdiSubWindowPrivate::OperationInfo::region'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRegion
+      if not isinstance(value, QRegion):
+        raise TypeException('region', value, QRegion)
+      #  writes the data member QRegion
+      #      QMdiSubWindowPrivate::OperationInfo::region
+      self.uglySide.call(
+          'ritual_set_20QMdiSubWindowPrivate13OperationInfo6region',
+          self._valueOf(value),
+      )
+
+    @hover.SET
+    def _setHover(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QMdiSubWindowPrivate::OperationInfo::hover'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hover', value, bool)
+      #  writes the data member bool
+      #      QMdiSubWindowPrivate::OperationInfo::hover
+      self.uglySide.call(
+          'ritual_set_20QMdiSubWindowPrivate13OperationInfo5hover', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,6 +374,18 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> OperationInfo:
+      """
+      Gives a new QMdiSubWindowPrivate::OperationInfo made by Qt's copy
+      constructor: a C++ QMdiSubWindowPrivate::OperationInfo of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QMdiSubWindowPrivate.OperationInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> OperationInfo:
+      """As '__copy__': C++ copies a QMdiSubWindowPrivate::OperationInfo whole."""
+      return QMdiSubWindowPrivate.OperationInfo(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,6 +427,32 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
               'ritual_ZN20QMdiSubWindowPrivate13OperationInfoC1EjN2Qt11Curs'
               'orShapeEb',
               changeFlags, cursorShape.value, hover,
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QMdiSubWindowPrivate.OperationInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMdiSubWindowPrivate::OperationInfo::OperationInfo(const
+      QMdiSubWindowPrivate::OperationInfo &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmdisubwindowprivate-operationinfo.html
+
+      Parameters
+      ----------
+
+      other : QMdiSubWindowPrivate.OperationInfo
+        Passed on as a value: Qt reads the C++
+        QMdiSubWindowPrivate::OperationInfo, which stays Python's own.
+      """
+      #  QMdiSubWindowPrivate::OperationInfo::OperationInfo(const
+      #      QMdiSubWindowPrivate::OperationInfo &other)
+      self._noteCreation(
+          QMdiSubWindowPrivate.OperationInfo, lambda: Rituals.call(
+              'ritual_ZN20QMdiSubWindowPrivate13OperationInfoC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,12 +497,443 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMdiSubWindowPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  rubberBand = Field()
+  mousePressPosition = Field()
+  oldGeometry = Field()
+  internalMinimumSize = Field()
+  userMinimumSize = Field()
+  restoreSize = Field()
+  resizeEnabled = Field()
+  moveEnabled = Field()
+  isInInteractiveMode = Field()
+  isInRubberBandMode = Field()
+  isShadeMode = Field()
+  ignoreWindowTitleChange = Field()
+  ignoreNextActivationEvent = Field()
+  activationEnabled = Field()
+  isShadeRequestFromMinimizeMode = Field()
+  isMaximizeMode = Field()
+  isWidgetHiddenByUs = Field()
+  isActive = Field()
+  isExplicitlyDeactivated = Field()
+  keyboardSingleStep = Field()
+  keyboardPageStep = Field()
+  currentOperation = Field()
+  hoveredSubControl = Field()
+  activeSubControl = Field()
+  focusInReason = Field()
+  options = Field()
+  lastChildWindowTitle = Field()
+  titleBarPalette = Field()
+  windowTitle = Field()
+  font = Field()
+  menuIcon = Field()
+  cachedStyleOptions = Field()
+  originalTitle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rubberBand.GET
+  def _getRubberBand(self) -> Optional[QRubberBand]:
+    """
+    Reads Qt's data member 'QRubberBand * QMdiSubWindowPrivate::rubberBand'.
+    """
+    #  reads the data member QRubberBand * QMdiSubWindowPrivate::rubberBand
+    address = self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate10rubberBand',
+    )
+    from . import QRubberBand
+    return QRubberBand._cuteAt(address)
+
+  @mousePressPosition.GET
+  def _getMousePressPosition(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QMdiSubWindowPrivate::mousePressPosition'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QMdiSubWindowPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint QMdiSubWindowPrivate::mousePressPosition
+    address = self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate18mousePressPosition',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @oldGeometry.GET
+  def _getOldGeometry(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QMdiSubWindowPrivate::oldGeometry' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMdiSubWindowPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRect QMdiSubWindowPrivate::oldGeometry
+    address = self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate11oldGeometry',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @internalMinimumSize.GET
+  def _getInternalMinimumSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QMdiSubWindowPrivate::internalMinimumSize'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QMdiSubWindowPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QMdiSubWindowPrivate::internalMinimumSize
+    address = self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate19internalMinimumSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @userMinimumSize.GET
+  def _getUserMinimumSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QMdiSubWindowPrivate::userMinimumSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMdiSubWindowPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QMdiSubWindowPrivate::userMinimumSize
+    address = self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate15userMinimumSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @restoreSize.GET
+  def _getRestoreSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QMdiSubWindowPrivate::restoreSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMdiSubWindowPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QMdiSubWindowPrivate::restoreSize
+    address = self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate11restoreSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @resizeEnabled.GET
+  def _getResizeEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiSubWindowPrivate::resizeEnabled'.
+    """
+    #  reads the data member bool QMdiSubWindowPrivate::resizeEnabled
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate13resizeEnabled',
+    )
+
+  @moveEnabled.GET
+  def _getMoveEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiSubWindowPrivate::moveEnabled'.
+    """
+    #  reads the data member bool QMdiSubWindowPrivate::moveEnabled
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate11moveEnabled',
+    )
+
+  @isInInteractiveMode.GET
+  def _getIsInInteractiveMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiSubWindowPrivate::isInInteractiveMode'.
+    """
+    #  reads the data member bool QMdiSubWindowPrivate::isInInteractiveMode
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate19isInInteractiveMode',
+    )
+
+  @isInRubberBandMode.GET
+  def _getIsInRubberBandMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiSubWindowPrivate::isInRubberBandMode'.
+    """
+    #  reads the data member bool QMdiSubWindowPrivate::isInRubberBandMode
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate18isInRubberBandMode',
+    )
+
+  @isShadeMode.GET
+  def _getIsShadeMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiSubWindowPrivate::isShadeMode'.
+    """
+    #  reads the data member bool QMdiSubWindowPrivate::isShadeMode
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate11isShadeMode',
+    )
+
+  @ignoreWindowTitleChange.GET
+  def _getIgnoreWindowTitleChange(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QMdiSubWindowPrivate::ignoreWindowTitleChange'.
+    """
+    #  reads the data member bool
+    #      QMdiSubWindowPrivate::ignoreWindowTitleChange
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate23ignoreWindowTitleChange',
+    )
+
+  @ignoreNextActivationEvent.GET
+  def _getIgnoreNextActivationEvent(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QMdiSubWindowPrivate::ignoreNextActivationEvent'.
+    """
+    #  reads the data member bool
+    #      QMdiSubWindowPrivate::ignoreNextActivationEvent
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate25ignoreNextActivationEvent',
+    )
+
+  @activationEnabled.GET
+  def _getActivationEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiSubWindowPrivate::activationEnabled'.
+    """
+    #  reads the data member bool QMdiSubWindowPrivate::activationEnabled
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate17activationEnabled',
+    )
+
+  @isShadeRequestFromMinimizeMode.GET
+  def _getIsShadeRequestFromMinimizeMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QMdiSubWindowPrivate::isShadeRequestFromMinimizeMode'.
+    """
+    #  reads the data member bool
+    #      QMdiSubWindowPrivate::isShadeRequestFromMinimizeMode
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate30isShadeRequestFromMinimizeMode',
+    )
+
+  @isMaximizeMode.GET
+  def _getIsMaximizeMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiSubWindowPrivate::isMaximizeMode'.
+    """
+    #  reads the data member bool QMdiSubWindowPrivate::isMaximizeMode
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate14isMaximizeMode',
+    )
+
+  @isWidgetHiddenByUs.GET
+  def _getIsWidgetHiddenByUs(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiSubWindowPrivate::isWidgetHiddenByUs'.
+    """
+    #  reads the data member bool QMdiSubWindowPrivate::isWidgetHiddenByUs
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate18isWidgetHiddenByUs',
+    )
+
+  @isActive.GET
+  def _getIsActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiSubWindowPrivate::isActive'.
+    """
+    #  reads the data member bool QMdiSubWindowPrivate::isActive
+    return self.uglySide.call('ritual_get_20QMdiSubWindowPrivate8isActive')
+
+  @isExplicitlyDeactivated.GET
+  def _getIsExplicitlyDeactivated(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QMdiSubWindowPrivate::isExplicitlyDeactivated'.
+    """
+    #  reads the data member bool
+    #      QMdiSubWindowPrivate::isExplicitlyDeactivated
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate23isExplicitlyDeactivated',
+    )
+
+  @keyboardSingleStep.GET
+  def _getKeyboardSingleStep(self) -> int:
+    """
+    Reads Qt's data member 'int QMdiSubWindowPrivate::keyboardSingleStep'.
+    """
+    #  reads the data member int QMdiSubWindowPrivate::keyboardSingleStep
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate18keyboardSingleStep',
+    )
+
+  @keyboardPageStep.GET
+  def _getKeyboardPageStep(self) -> int:
+    """
+    Reads Qt's data member 'int QMdiSubWindowPrivate::keyboardPageStep'.
+    """
+    #  reads the data member int QMdiSubWindowPrivate::keyboardPageStep
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate16keyboardPageStep',
+    )
+
+  @currentOperation.GET
+  def _getCurrentOperation(self) -> Operation:
+    """
+    Reads Qt's data member 'QMdiSubWindowPrivate::Operation
+    QMdiSubWindowPrivate::currentOperation'.
+    """
+    #  reads the data member Operation QMdiSubWindowPrivate::currentOperation
+    return QMdiSubWindowPrivate.Operation(self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate16currentOperation',
+    ))
+
+  @hoveredSubControl.GET
+  def _getHoveredSubControl(self) -> QStyle.SubControl:
+    """
+    Reads Qt's data member 'QStyle::SubControl
+    QMdiSubWindowPrivate::hoveredSubControl'.
+    """
+    #  reads the data member QStyle::SubControl
+    #      QMdiSubWindowPrivate::hoveredSubControl
+    return QStyle.SubControl(self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate17hoveredSubControl',
+    ))
+
+  @activeSubControl.GET
+  def _getActiveSubControl(self) -> QStyle.SubControl:
+    """
+    Reads Qt's data member 'QStyle::SubControl
+    QMdiSubWindowPrivate::activeSubControl'.
+    """
+    #  reads the data member QStyle::SubControl
+    #      QMdiSubWindowPrivate::activeSubControl
+    return QStyle.SubControl(self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate16activeSubControl',
+    ))
+
+  @focusInReason.GET
+  def _getFocusInReason(self) -> Qt.FocusReason:
+    """
+    Reads Qt's data member 'Qt::FocusReason
+    QMdiSubWindowPrivate::focusInReason'.
+    """
+    #  reads the data member Qt::FocusReason
+    #      QMdiSubWindowPrivate::focusInReason
+    return Qt.FocusReason(self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate13focusInReason',
+    ))
+
+  @options.GET
+  def _getOptions(self) -> QMdiSubWindow.SubWindowOptions:
+    """
+    Reads Qt's data member 'QMdiSubWindow::SubWindowOptions
+    QMdiSubWindowPrivate::options'.
+    """
+    #  reads the data member QMdiSubWindow::SubWindowOptions
+    #      QMdiSubWindowPrivate::options
+    return QMdiSubWindow.SubWindowOptions(self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate7options',
+    ))
+
+  @lastChildWindowTitle.GET
+  def _getLastChildWindowTitle(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QMdiSubWindowPrivate::lastChildWindowTitle'.
+    """
+    #  reads the data member QString
+    #      QMdiSubWindowPrivate::lastChildWindowTitle
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate20lastChildWindowTitle',
+    )
+
+  @titleBarPalette.GET
+  def _getTitleBarPalette(self) -> QPalette:
+    """
+    Reads Qt's data member 'QPalette QMdiSubWindowPrivate::titleBarPalette'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QMdiSubWindowPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPalette QMdiSubWindowPrivate::titleBarPalette
+    address = self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate15titleBarPalette',
+    )
+    from ..QtGui import QPalette
+    return QPalette._cuteInside(address, self)
+
+  @windowTitle.GET
+  def _getWindowTitle(self) -> str:
+    """
+    Reads Qt's data member 'QString QMdiSubWindowPrivate::windowTitle'.
+    """
+    #  reads the data member QString QMdiSubWindowPrivate::windowTitle
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate11windowTitle',
+    )
+
+  @font.GET
+  def _getFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QMdiSubWindowPrivate::font' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QMdiSubWindowPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QFont QMdiSubWindowPrivate::font
+    address = self.uglySide.call('ritual_get_20QMdiSubWindowPrivate4font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @menuIcon.GET
+  def _getMenuIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QMdiSubWindowPrivate::menuIcon' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QMdiSubWindowPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QIcon QMdiSubWindowPrivate::menuIcon
+    address = self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate8menuIcon',
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @cachedStyleOptions.GET
+  def _getCachedStyleOptions(self) -> QStyleOptionTitleBar:
+    """
+    Reads Qt's data member 'QStyleOptionTitleBar
+    QMdiSubWindowPrivate::cachedStyleOptions' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QMdiSubWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStyleOptionTitleBar
+    #      QMdiSubWindowPrivate::cachedStyleOptions
+    address = self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate18cachedStyleOptions',
+    )
+    from . import QStyleOptionTitleBar
+    return QStyleOptionTitleBar._cuteInside(address, self)
+
+  @originalTitle.GET
+  def _getOriginalTitle(self) -> str:
+    """
+    Reads Qt's data member 'QString QMdiSubWindowPrivate::originalTitle'.
+    """
+    #  reads the data member QString QMdiSubWindowPrivate::originalTitle
+    return self.uglySide.call(
+        'ritual_get_20QMdiSubWindowPrivate13originalTitle',
+    )
 
   @overload(QPoint)
   def getOperation(self, pos: QPoint) -> Operation:
@@ -573,6 +1187,478 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rubberBand.SET
+  def _setRubberBand(self, value: QRubberBand) -> None:
+    """
+    Writes Qt's data member 'QRubberBand * QMdiSubWindowPrivate::rubberBand'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRubberBand
+    if not isinstance(value, (QRubberBand, NoneType)):
+      raise TypeException('rubberBand', value, QRubberBand, NoneType)
+    #  writes the data member QRubberBand * QMdiSubWindowPrivate::rubberBand
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate10rubberBand',
+        self._addressOf(value),
+    )
+
+  @mousePressPosition.SET
+  def _setMousePressPosition(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QMdiSubWindowPrivate::mousePressPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('mousePressPosition', value, QPoint)
+    #  writes the data member QPoint QMdiSubWindowPrivate::mousePressPosition
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate18mousePressPosition',
+        self._valueOf(value),
+    )
+
+  @oldGeometry.SET
+  def _setOldGeometry(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QMdiSubWindowPrivate::oldGeometry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('oldGeometry', value, QRect)
+    #  writes the data member QRect QMdiSubWindowPrivate::oldGeometry
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate11oldGeometry',
+        self._valueOf(value),
+    )
+
+  @internalMinimumSize.SET
+  def _setInternalMinimumSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    QMdiSubWindowPrivate::internalMinimumSize'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('internalMinimumSize', value, QSize)
+    #  writes the data member QSize QMdiSubWindowPrivate::internalMinimumSize
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate19internalMinimumSize',
+        self._valueOf(value),
+    )
+
+  @userMinimumSize.SET
+  def _setUserMinimumSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QMdiSubWindowPrivate::userMinimumSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('userMinimumSize', value, QSize)
+    #  writes the data member QSize QMdiSubWindowPrivate::userMinimumSize
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate15userMinimumSize',
+        self._valueOf(value),
+    )
+
+  @restoreSize.SET
+  def _setRestoreSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QMdiSubWindowPrivate::restoreSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('restoreSize', value, QSize)
+    #  writes the data member QSize QMdiSubWindowPrivate::restoreSize
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate11restoreSize',
+        self._valueOf(value),
+    )
+
+  @resizeEnabled.SET
+  def _setResizeEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiSubWindowPrivate::resizeEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('resizeEnabled', value, bool)
+    #  writes the data member bool QMdiSubWindowPrivate::resizeEnabled
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate13resizeEnabled', value,
+    )
+
+  @moveEnabled.SET
+  def _setMoveEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiSubWindowPrivate::moveEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('moveEnabled', value, bool)
+    #  writes the data member bool QMdiSubWindowPrivate::moveEnabled
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate11moveEnabled', value,
+    )
+
+  @isInInteractiveMode.SET
+  def _setIsInInteractiveMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiSubWindowPrivate::isInInteractiveMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isInInteractiveMode', value, bool)
+    #  writes the data member bool QMdiSubWindowPrivate::isInInteractiveMode
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate19isInInteractiveMode', value,
+    )
+
+  @isInRubberBandMode.SET
+  def _setIsInRubberBandMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiSubWindowPrivate::isInRubberBandMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isInRubberBandMode', value, bool)
+    #  writes the data member bool QMdiSubWindowPrivate::isInRubberBandMode
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate18isInRubberBandMode', value,
+    )
+
+  @isShadeMode.SET
+  def _setIsShadeMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiSubWindowPrivate::isShadeMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isShadeMode', value, bool)
+    #  writes the data member bool QMdiSubWindowPrivate::isShadeMode
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate11isShadeMode', value,
+    )
+
+  @ignoreWindowTitleChange.SET
+  def _setIgnoreWindowTitleChange(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QMdiSubWindowPrivate::ignoreWindowTitleChange'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ignoreWindowTitleChange', value, bool)
+    #  writes the data member bool
+    #      QMdiSubWindowPrivate::ignoreWindowTitleChange
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate23ignoreWindowTitleChange', value,
+    )
+
+  @ignoreNextActivationEvent.SET
+  def _setIgnoreNextActivationEvent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QMdiSubWindowPrivate::ignoreNextActivationEvent'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ignoreNextActivationEvent', value, bool)
+    #  writes the data member bool
+    #      QMdiSubWindowPrivate::ignoreNextActivationEvent
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate25ignoreNextActivationEvent',
+        value,
+    )
+
+  @activationEnabled.SET
+  def _setActivationEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiSubWindowPrivate::activationEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('activationEnabled', value, bool)
+    #  writes the data member bool QMdiSubWindowPrivate::activationEnabled
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate17activationEnabled', value,
+    )
+
+  @isShadeRequestFromMinimizeMode.SET
+  def _setIsShadeRequestFromMinimizeMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QMdiSubWindowPrivate::isShadeRequestFromMinimizeMode'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isShadeRequestFromMinimizeMode', value, bool)
+    #  writes the data member bool
+    #      QMdiSubWindowPrivate::isShadeRequestFromMinimizeMode
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate30isShadeRequestFromMinimizeMode',
+        value,
+    )
+
+  @isMaximizeMode.SET
+  def _setIsMaximizeMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiSubWindowPrivate::isMaximizeMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isMaximizeMode', value, bool)
+    #  writes the data member bool QMdiSubWindowPrivate::isMaximizeMode
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate14isMaximizeMode', value,
+    )
+
+  @isWidgetHiddenByUs.SET
+  def _setIsWidgetHiddenByUs(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiSubWindowPrivate::isWidgetHiddenByUs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isWidgetHiddenByUs', value, bool)
+    #  writes the data member bool QMdiSubWindowPrivate::isWidgetHiddenByUs
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate18isWidgetHiddenByUs', value,
+    )
+
+  @isActive.SET
+  def _setIsActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiSubWindowPrivate::isActive'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isActive', value, bool)
+    #  writes the data member bool QMdiSubWindowPrivate::isActive
+    self.uglySide.call('ritual_set_20QMdiSubWindowPrivate8isActive', value)
+
+  @isExplicitlyDeactivated.SET
+  def _setIsExplicitlyDeactivated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QMdiSubWindowPrivate::isExplicitlyDeactivated'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isExplicitlyDeactivated', value, bool)
+    #  writes the data member bool
+    #      QMdiSubWindowPrivate::isExplicitlyDeactivated
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate23isExplicitlyDeactivated', value,
+    )
+
+  @keyboardSingleStep.SET
+  def _setKeyboardSingleStep(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMdiSubWindowPrivate::keyboardSingleStep'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('keyboardSingleStep', value, int)
+    #  writes the data member int QMdiSubWindowPrivate::keyboardSingleStep
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate18keyboardSingleStep', value,
+    )
+
+  @keyboardPageStep.SET
+  def _setKeyboardPageStep(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMdiSubWindowPrivate::keyboardPageStep'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('keyboardPageStep', value, int)
+    #  writes the data member int QMdiSubWindowPrivate::keyboardPageStep
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate16keyboardPageStep', value,
+    )
+
+  @currentOperation.SET
+  def _setCurrentOperation(self, value: Operation) -> None:
+    """
+    Writes Qt's data member 'QMdiSubWindowPrivate::Operation
+    QMdiSubWindowPrivate::currentOperation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMdiSubWindowPrivate.Operation):
+      raise TypeException(
+          'currentOperation', value, QMdiSubWindowPrivate.Operation)
+    #  writes the data member Operation
+    #      QMdiSubWindowPrivate::currentOperation
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate16currentOperation', value.value,
+    )
+
+  @hoveredSubControl.SET
+  def _setHoveredSubControl(self, value: QStyle.SubControl) -> None:
+    """
+    Writes Qt's data member 'QStyle::SubControl
+    QMdiSubWindowPrivate::hoveredSubControl'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyle.SubControl):
+      raise TypeException('hoveredSubControl', value, QStyle.SubControl)
+    #  writes the data member QStyle::SubControl
+    #      QMdiSubWindowPrivate::hoveredSubControl
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate17hoveredSubControl', value.value,
+    )
+
+  @activeSubControl.SET
+  def _setActiveSubControl(self, value: QStyle.SubControl) -> None:
+    """
+    Writes Qt's data member 'QStyle::SubControl
+    QMdiSubWindowPrivate::activeSubControl'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyle.SubControl):
+      raise TypeException('activeSubControl', value, QStyle.SubControl)
+    #  writes the data member QStyle::SubControl
+    #      QMdiSubWindowPrivate::activeSubControl
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate16activeSubControl', value.value,
+    )
+
+  @focusInReason.SET
+  def _setFocusInReason(self, value: Qt.FocusReason) -> None:
+    """
+    Writes Qt's data member 'Qt::FocusReason
+    QMdiSubWindowPrivate::focusInReason'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.FocusReason):
+      raise TypeException('focusInReason', value, Qt.FocusReason)
+    #  writes the data member Qt::FocusReason
+    #      QMdiSubWindowPrivate::focusInReason
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate13focusInReason', value.value,
+    )
+
+  @options.SET
+  def _setOptions(self, value: QMdiSubWindow.SubWindowOptions) -> None:
+    """
+    Writes Qt's data member 'QMdiSubWindow::SubWindowOptions
+    QMdiSubWindowPrivate::options'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QMdiSubWindow.SubWindowOptions):
+      raise TypeException('options', value, QMdiSubWindow.SubWindowOptions)
+    #  writes the data member QMdiSubWindow::SubWindowOptions
+    #      QMdiSubWindowPrivate::options
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate7options', value.value,
+    )
+
+  @lastChildWindowTitle.SET
+  def _setLastChildWindowTitle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QMdiSubWindowPrivate::lastChildWindowTitle'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('lastChildWindowTitle', value, str)
+    #  writes the data member QString
+    #      QMdiSubWindowPrivate::lastChildWindowTitle
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate20lastChildWindowTitle', value,
+    )
+
+  @titleBarPalette.SET
+  def _setTitleBarPalette(self, value: QPalette) -> None:
+    """
+    Writes Qt's data member 'QPalette QMdiSubWindowPrivate::titleBarPalette'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPalette
+    if not isinstance(value, QPalette):
+      raise TypeException('titleBarPalette', value, QPalette)
+    #  writes the data member QPalette QMdiSubWindowPrivate::titleBarPalette
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate15titleBarPalette',
+        self._valueOf(value),
+    )
+
+  @windowTitle.SET
+  def _setWindowTitle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QMdiSubWindowPrivate::windowTitle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('windowTitle', value, str)
+    #  writes the data member QString QMdiSubWindowPrivate::windowTitle
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate11windowTitle', value,
+    )
+
+  @font.SET
+  def _setFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QMdiSubWindowPrivate::font'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('font', value, QFont)
+    #  writes the data member QFont QMdiSubWindowPrivate::font
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate4font', self._valueOf(value),
+    )
+
+  @menuIcon.SET
+  def _setMenuIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QMdiSubWindowPrivate::menuIcon'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('menuIcon', value, QIcon)
+    #  writes the data member QIcon QMdiSubWindowPrivate::menuIcon
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate8menuIcon', self._valueOf(value),
+    )
+
+  @cachedStyleOptions.SET
+  def _setCachedStyleOptions(self, value: QStyleOptionTitleBar) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionTitleBar
+    QMdiSubWindowPrivate::cachedStyleOptions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QStyleOptionTitleBar
+    if not isinstance(value, QStyleOptionTitleBar):
+      raise TypeException('cachedStyleOptions', value, QStyleOptionTitleBar)
+    #  writes the data member QStyleOptionTitleBar
+    #      QMdiSubWindowPrivate::cachedStyleOptions
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate18cachedStyleOptions',
+        self._valueOf(value),
+    )
+
+  @originalTitle.SET
+  def _setOriginalTitle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QMdiSubWindowPrivate::originalTitle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('originalTitle', value, str)
+    #  writes the data member QString QMdiSubWindowPrivate::originalTitle
+    self.uglySide.call(
+        'ritual_set_20QMdiSubWindowPrivate13originalTitle', value,
+    )
+
   def setFocusWidget(self) -> None:
     """
     Calls Qt's 'void QMdiSubWindowPrivate::setFocusWidget()'.
@@ -753,7 +1839,6 @@ class QMdiSubWindowPrivate(QWidgetPrivate):
     """
     #  QMdiSubWindow *QMdiSubWindowPrivate::q_func()
     address = self.uglySide.call('ritual_ZN20QMdiSubWindowPrivate6q_funcEv')
-    from . import QMdiSubWindow
     return QMdiSubWindow._cuteAt(address)
 
   def _q_updateStaysOnTopHint(self) -> None:

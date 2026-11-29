@@ -432,6 +432,17 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoManeuver:
+    """
+    Gives a new QGeoManeuver made by Qt's copy constructor: a C++
+    QGeoManeuver of its own, which Python owns, holding what this one holds.
+    """
+    return QGeoManeuver(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoManeuver:
+    """As '__copy__': C++ copies a QGeoManeuver whole."""
+    return QGeoManeuver(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGeoManeuver) -> bool:
     """

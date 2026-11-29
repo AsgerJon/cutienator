@@ -170,3 +170,22 @@ void ritual_ZN29QDeclarativeGeoMapPainterPath9addToPathER12QPainterPathRK14QQuic
     const QQuickPathData *a1) {
   self->addToPath(*path, *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPainterPath QDeclarativeGeoMapPainterPath::m_path
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_29QDeclarativeGeoMapPainterPath6m_path(
+    QDeclarativeGeoMapPainterPath *self) {
+  return &self->m_path;
+}
+
+//  writes the data member QPainterPath QDeclarativeGeoMapPainterPath::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativeGeoMapPainterPath6m_path(
+    QDeclarativeGeoMapPainterPath *self,
+    const QPainterPath *value) {
+  self->m_path = *value;
+}

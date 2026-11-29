@@ -195,3 +195,63 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QLoggingRule(QList<QLoggingRule> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLoggingRule::QLoggingRule(const QLoggingRule &other)
+extern "C" Q_DECL_EXPORT
+QLoggingRule *ritual_ZN12QLoggingRuleC1ERKS_(const QLoggingRule *other) {
+  return new QLoggingRule(*other);
+}
+
+//  reads the data member QString QLoggingRule::category
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QLoggingRule8category(QLoggingRule *self) {
+  return new QString(self->category);
+}
+
+//  writes the data member QString QLoggingRule::category
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLoggingRule8category(
+    QLoggingRule *self,
+    const QString *value) {
+  self->category = *value;
+}
+
+//  reads the data member int QLoggingRule::messageType
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QLoggingRule11messageType(QLoggingRule *self) {
+  return self->messageType;
+}
+
+//  writes the data member int QLoggingRule::messageType
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLoggingRule11messageType(QLoggingRule *self, int value) {
+  self->messageType = value;
+}
+
+//  reads the data member PatternFlags QLoggingRule::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QLoggingRule5flags(QLoggingRule *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member PatternFlags QLoggingRule::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLoggingRule5flags(QLoggingRule *self, int value) {
+  self->flags = QFlags<QLoggingRule::PatternFlag>::fromInt(value);
+}
+
+//  reads the data member bool QLoggingRule::enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QLoggingRule7enabled(QLoggingRule *self) {
+  return self->enabled;
+}
+
+//  writes the data member bool QLoggingRule::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLoggingRule7enabled(QLoggingRule *self, bool value) {
+  self->enabled = value;
+}

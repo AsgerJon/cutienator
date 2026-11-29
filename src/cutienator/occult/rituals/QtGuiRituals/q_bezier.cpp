@@ -250,3 +250,115 @@ void ritual_drop_QBezier__std_pair_QBezier_QBezier(
     std::pair<QBezier, QBezier> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBezier::QBezier()
+extern "C" Q_DECL_EXPORT
+QBezier *ritual_ZN7QBezierC1Ev() {
+  return new QBezier();
+}
+
+//  QBezier::QBezier(const QBezier &other)
+extern "C" Q_DECL_EXPORT
+QBezier *ritual_ZN7QBezierC1ERKS_(const QBezier *other) {
+  return new QBezier(*other);
+}
+
+//  reads the data member qreal QBezier::x1
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_7QBezier2x1(QBezier *self) {
+  return self->x1;
+}
+
+//  writes the data member qreal QBezier::x1
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QBezier2x1(QBezier *self, qreal value) {
+  self->x1 = value;
+}
+
+//  reads the data member qreal QBezier::y1
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_7QBezier2y1(QBezier *self) {
+  return self->y1;
+}
+
+//  writes the data member qreal QBezier::y1
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QBezier2y1(QBezier *self, qreal value) {
+  self->y1 = value;
+}
+
+//  reads the data member qreal QBezier::x2
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_7QBezier2x2(QBezier *self) {
+  return self->x2;
+}
+
+//  writes the data member qreal QBezier::x2
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QBezier2x2(QBezier *self, qreal value) {
+  self->x2 = value;
+}
+
+//  reads the data member qreal QBezier::y2
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_7QBezier2y2(QBezier *self) {
+  return self->y2;
+}
+
+//  writes the data member qreal QBezier::y2
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QBezier2y2(QBezier *self, qreal value) {
+  self->y2 = value;
+}
+
+//  reads the data member qreal QBezier::x3
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_7QBezier2x3(QBezier *self) {
+  return self->x3;
+}
+
+//  writes the data member qreal QBezier::x3
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QBezier2x3(QBezier *self, qreal value) {
+  self->x3 = value;
+}
+
+//  reads the data member qreal QBezier::y3
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_7QBezier2y3(QBezier *self) {
+  return self->y3;
+}
+
+//  writes the data member qreal QBezier::y3
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QBezier2y3(QBezier *self, qreal value) {
+  self->y3 = value;
+}
+
+//  reads the data member qreal QBezier::x4
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_7QBezier2x4(QBezier *self) {
+  return self->x4;
+}
+
+//  writes the data member qreal QBezier::x4
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QBezier2x4(QBezier *self, qreal value) {
+  self->x4 = value;
+}
+
+//  reads the data member qreal QBezier::y4
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_7QBezier2y4(QBezier *self) {
+  return self->y4;
+}
+
+//  writes the data member qreal QBezier::y4
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QBezier2y4(QBezier *self, qreal value) {
+  self->y4 = value;
+}

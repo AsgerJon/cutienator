@@ -13,3 +13,140 @@ void ritual_ZN16QSGBatchRenderer16StencilClipState15StencilDrawCallD1Ev(
     QSGBatchRenderer::StencilClipState::StencilDrawCall *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGBatchRenderer::StencilClipState::StencilDrawCall::StencilDrawCall()
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::StencilClipState::StencilDrawCall *ritual_ZN16QSGBatchRenderer16StencilClipState15StencilDrawCallC1Ev() {
+  return new QSGBatchRenderer::StencilClipState::StencilDrawCall();
+}
+
+//  QSGBatchRenderer::StencilClipState::StencilDrawCall::StencilDrawCall(cons
+//      t QSGBatchRenderer::StencilClipState::StencilDrawCall &other)
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::StencilClipState::StencilDrawCall *ritual_ZN16QSGBatchRenderer16StencilClipState15StencilDrawCallC1ERKS1_(
+    const QSGBatchRenderer::StencilClipState::StencilDrawCall *other) {
+  return new QSGBatchRenderer::StencilClipState::StencilDrawCall(*other);
+}
+
+//  reads the data member int
+//      QSGBatchRenderer::StencilClipState::StencilDrawCall::stencilRef
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer16StencilClipState15StencilDrawCall10stencilRef(
+    QSGBatchRenderer::StencilClipState::StencilDrawCall *self) {
+  return self->stencilRef;
+}
+
+//  writes the data member int
+//      QSGBatchRenderer::StencilClipState::StencilDrawCall::stencilRef
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall10stencilRef(
+    QSGBatchRenderer::StencilClipState::StencilDrawCall *self,
+    int value) {
+  self->stencilRef = value;
+}
+
+//  reads the data member int
+//      QSGBatchRenderer::StencilClipState::StencilDrawCall::vertexCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer16StencilClipState15StencilDrawCall11vertexCount(
+    QSGBatchRenderer::StencilClipState::StencilDrawCall *self) {
+  return self->vertexCount;
+}
+
+//  writes the data member int
+//      QSGBatchRenderer::StencilClipState::StencilDrawCall::vertexCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall11vertexCount(
+    QSGBatchRenderer::StencilClipState::StencilDrawCall *self,
+    int value) {
+  self->vertexCount = value;
+}
+
+//  reads the data member int
+//      QSGBatchRenderer::StencilClipState::StencilDrawCall::indexCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer16StencilClipState15StencilDrawCall10indexCount(
+    QSGBatchRenderer::StencilClipState::StencilDrawCall *self) {
+  return self->indexCount;
+}
+
+//  writes the data member int
+//      QSGBatchRenderer::StencilClipState::StencilDrawCall::indexCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall10indexCount(
+    QSGBatchRenderer::StencilClipState::StencilDrawCall *self,
+    int value) {
+  self->indexCount = value;
+}
+
+//  reads the data member QRhiCommandBuffer::IndexFormat
+//      QSGBatchRenderer::StencilClipState::StencilDrawCall::indexFormat
+extern "C" Q_DECL_EXPORT
+QRhiCommandBuffer::IndexFormat ritual_get_16QSGBatchRenderer16StencilClipState15StencilDrawCall11indexFormat(
+    QSGBatchRenderer::StencilClipState::StencilDrawCall *self) {
+  return self->indexFormat;
+}
+
+//  writes the data member QRhiCommandBuffer::IndexFormat
+//      QSGBatchRenderer::StencilClipState::StencilDrawCall::indexFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall11indexFormat(
+    QSGBatchRenderer::StencilClipState::StencilDrawCall *self,
+    QRhiCommandBuffer::IndexFormat value) {
+  self->indexFormat = value;
+}
+
+//  reads the data member quint32
+//      QSGBatchRenderer::StencilClipState::StencilDrawCall::vbufOffset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QSGBatchRenderer16StencilClipState15StencilDrawCall10vbufOffset(
+    QSGBatchRenderer::StencilClipState::StencilDrawCall *self) {
+  return self->vbufOffset;
+}
+
+//  writes the data member quint32
+//      QSGBatchRenderer::StencilClipState::StencilDrawCall::vbufOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall10vbufOffset(
+    QSGBatchRenderer::StencilClipState::StencilDrawCall *self,
+    quint32 value) {
+  self->vbufOffset = value;
+}
+
+//  reads the data member quint32
+//      QSGBatchRenderer::StencilClipState::StencilDrawCall::ibufOffset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QSGBatchRenderer16StencilClipState15StencilDrawCall10ibufOffset(
+    QSGBatchRenderer::StencilClipState::StencilDrawCall *self) {
+  return self->ibufOffset;
+}
+
+//  writes the data member quint32
+//      QSGBatchRenderer::StencilClipState::StencilDrawCall::ibufOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall10ibufOffset(
+    QSGBatchRenderer::StencilClipState::StencilDrawCall *self,
+    quint32 value) {
+  self->ibufOffset = value;
+}
+
+//  reads the data member quint32
+//      QSGBatchRenderer::StencilClipState::StencilDrawCall::ubufOffset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QSGBatchRenderer16StencilClipState15StencilDrawCall10ubufOffset(
+    QSGBatchRenderer::StencilClipState::StencilDrawCall *self) {
+  return self->ubufOffset;
+}
+
+//  writes the data member quint32
+//      QSGBatchRenderer::StencilClipState::StencilDrawCall::ubufOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall10ubufOffset(
+    QSGBatchRenderer::StencilClipState::StencilDrawCall *self,
+    quint32 value) {
+  self->ubufOffset = value;
+}

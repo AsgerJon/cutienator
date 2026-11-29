@@ -276,3 +276,16 @@ class QOpenGLContextGroup(QObject):
     address = self.uglySide.call('ritual_ZN19QOpenGLContextGroup6d_funcEv')
     from . import QOpenGLContextGroupPrivate
     return QOpenGLContextGroupPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<QOpenGLContextGroup *>': the list of QOpenGLContextGroup,
+#  which 'QList[QOpenGLContextGroup]' gives. It is made here, so that there
+#  is one as soon as there can be a QOpenGLContextGroup.
+QList.createKind(
+    QOpenGLContextGroup, 'address',
+    make='ritual_list_make_QOpenGLContextGroup_ptr',
+    add='ritual_list_add_QOpenGLContextGroup_ptr',
+    size='ritual_list_size_QOpenGLContextGroup_ptr',
+    at='ritual_list_at_QOpenGLContextGroup_ptr',
+    drop='ritual_list_drop_QOpenGLContextGroup_ptr',
+)

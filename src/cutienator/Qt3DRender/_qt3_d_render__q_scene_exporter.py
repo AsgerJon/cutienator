@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QSceneExporter(QObject):
   that Python can call so far, 7 names in all: 'metaObject', 'tr',
   'exportScene', 'errors', 'errorsChanged', 'logError', 'logInfo'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's Qt3DRender::QSceneExporter that
+  Python can read are attributes, 1 in all: 'm_errors'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -168,12 +172,32 @@ class QSceneExporter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QSceneExporter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_errors = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_errors.GET
+  def _getM_errors(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList Qt3DRender::QSceneExporter::m_errors'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::QSceneExporter. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QStringList Qt3DRender::QSceneExporter::m_errors
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender14QSceneExporter8m_errors',
+    )
+    return QStringList._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -219,6 +243,24 @@ class QSceneExporter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_errors.SET
+  def _setM_errors(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    Qt3DRender::QSceneExporter::m_errors'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_errors', value, QStringList)
+    #  writes the data member QStringList
+    #      Qt3DRender::QSceneExporter::m_errors
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender14QSceneExporter8m_errors',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

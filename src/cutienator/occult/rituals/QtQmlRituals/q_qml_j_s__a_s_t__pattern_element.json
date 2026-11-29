@@ -67,6 +67,68 @@
     ],
     "ritual_own_ZN6QQmlJS3AST14PatternElement10boundNamesEPNS0_10BoundNamesE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14PatternElement15identifierToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14PatternElement15identifierToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14PatternElement10equalToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14PatternElement10equalToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14PatternElement17bindingIdentifier": [
+      "text", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14PatternElement17bindingIdentifier": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS3AST14PatternElement13bindingTarget": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14PatternElement13bindingTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14PatternElement11initializer": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14PatternElement11initializer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14PatternElement4type": ["int", "address"],
+    "ritual_set_6QQmlJS3AST14PatternElement4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_6QQmlJS3AST14PatternElement14typeAnnotation": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14PatternElement14typeAnnotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14PatternElement20declarationKindToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14PatternElement20declarationKindToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14PatternElement5scope": ["int", "address"],
+    "ritual_set_6QQmlJS3AST14PatternElement5scope": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_6QQmlJS3AST14PatternElement16isForDeclaration": [
+      "bool", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14PatternElement16isForDeclaration": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_6QQmlJS3AST14PatternElement25isInjectedSignalParameter": [
+      "bool", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14PatternElement25isInjectedSignalParameter": [
+      "nothing", "address", "bool"
     ]
   }
 }

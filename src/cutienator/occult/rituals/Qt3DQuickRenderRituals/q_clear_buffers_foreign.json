@@ -8,6 +8,8 @@
     "ritual_ZN20QClearBuffersForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN20QClearBuffersForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN20QClearBuffersForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN20QClearBuffersForeignC1Ev": ["address"],
+    "ritual_ZN20QClearBuffersForeignC1ERKS_": ["address", "address"]
   }
 }

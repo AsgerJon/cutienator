@@ -747,3 +747,21 @@ void ritual_own_ZN13LocalClientIo22doDisconnectFromServerEv(
     LocalClientIo *self) {
   static_cast<OwnLocalClientIo *>(self)->OwnLocalClientIo::doDisconnectFromServer();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QLocalSocket * LocalClientIo::m_socket
+extern "C" Q_DECL_EXPORT
+QLocalSocket *ritual_get_13LocalClientIo8m_socket(LocalClientIo *self) {
+  return self->m_socket;
+}
+
+//  writes the data member QLocalSocket * LocalClientIo::m_socket
+extern "C" Q_DECL_EXPORT
+void ritual_set_13LocalClientIo8m_socket(
+    LocalClientIo *self,
+    QLocalSocket *value) {
+  self->m_socket = value;
+}

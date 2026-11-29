@@ -36,3 +36,44 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QSSGAddShaderDefineD1Ev(QSSGAddShaderDefine *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGAddShaderDefine::QSSGAddShaderDefine(const QSSGAddShaderDefine
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGAddShaderDefine *ritual_ZN19QSSGAddShaderDefineC1ERKS_(
+    const QSSGAddShaderDefine *other) {
+  return new QSSGAddShaderDefine(*other);
+}
+
+//  reads the data member QByteArray QSSGAddShaderDefine::m_name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QSSGAddShaderDefine6m_name(
+    QSSGAddShaderDefine *self) {
+  return &self->m_name;
+}
+
+//  writes the data member QByteArray QSSGAddShaderDefine::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGAddShaderDefine6m_name(
+    QSSGAddShaderDefine *self,
+    const QByteArray *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member int QSSGAddShaderDefine::m_value
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QSSGAddShaderDefine7m_value(QSSGAddShaderDefine *self) {
+  return self->m_value;
+}
+
+//  writes the data member int QSSGAddShaderDefine::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGAddShaderDefine7m_value(
+    QSSGAddShaderDefine *self,
+    int value) {
+  self->m_value = value;
+}

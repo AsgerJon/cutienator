@@ -9,6 +9,13 @@
     "ritual_ZN13QtFontFoundryD1Ev": ["nothing", "address"],
     "ritual_ZN13QtFontFoundry5styleERKN11QtFontStyle3KeyERK7QStringNS_19StyleRetrievalFlagsE": [
       "address", "address", "address", "text", "unsigned char"
-    ]
+    ],
+    "ritual_ZN13QtFontFoundryC1ERKS_": ["address", "address"],
+    "ritual_get_13QtFontFoundry4name": ["text", "address"],
+    "ritual_set_13QtFontFoundry4name": ["nothing", "address", "text"],
+    "ritual_get_13QtFontFoundry5count": ["int", "address"],
+    "ritual_set_13QtFontFoundry5count": ["nothing", "address", "int"],
+    "ritual_get_13QtFontFoundry6styles": ["address", "address"],
+    "ritual_set_13QtFontFoundry6styles": ["nothing", "address", "address"]
   }
 }

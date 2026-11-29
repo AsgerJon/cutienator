@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -169,6 +170,18 @@ class Binding(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Bindings:
+      """
+      Gives a new QQmlSA::Binding::Bindings made by Qt's copy constructor: a
+      C++ QQmlSA::Binding::Bindings of its own, which Python owns, holding
+      what this one holds.
+      """
+      return Binding.Bindings(self)
+
+    def __deepcopy__(self, memo: dict) -> Bindings:
+      """As '__copy__': C++ copies a QQmlSA::Binding::Bindings whole."""
+      return Binding.Bindings(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -590,6 +603,18 @@ class Binding(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Binding:
+    """
+    Gives a new QQmlSA::Binding made by Qt's copy constructor: a C++
+    QQmlSA::Binding of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Binding(self)
+
+  def __deepcopy__(self, memo: dict) -> Binding:
+    """As '__copy__': C++ copies a QQmlSA::Binding whole."""
+    return Binding(self)
+
   @overload(THIS)
   def __eq__(self, rhs: Binding) -> bool:
     """
@@ -721,3 +746,16 @@ class Binding(CuteMixin, metaclass=MetaCute):
     #  BindingPrivate *QQmlSA::Binding::d_func()
     address = self.uglySide.call('ritual_ZN6QQmlSA7Binding6d_funcEv')
     return QQmlSA.BindingPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<QQmlSA::Binding>': the list of QQmlSA::Binding, which
+#  'QList[Binding]' gives. It is made here, so that there is one as soon as
+#  there can be a QQmlSA::Binding.
+QList.createKind(
+    Binding, 'value',
+    make='ritual_list_make_QQmlSA__Binding',
+    add='ritual_list_add_QQmlSA__Binding',
+    size='ritual_list_size_QQmlSA__Binding',
+    at='ritual_list_at_QQmlSA__Binding',
+    drop='ritual_list_drop_QQmlSA__Binding',
+)

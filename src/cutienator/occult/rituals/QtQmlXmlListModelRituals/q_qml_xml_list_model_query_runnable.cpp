@@ -260,3 +260,24 @@ void ritual_drop_QQmlXmlListModelQueryRunnable__QFuture_QQmlXmlListModelQueryRes
     QFuture<QQmlXmlListModelQueryResult> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlXmlListModelQueryJob
+//      QQmlXmlListModelQueryRunnable::m_job
+extern "C" Q_DECL_EXPORT
+QQmlXmlListModelQueryJob *ritual_get_29QQmlXmlListModelQueryRunnable5m_job(
+    QQmlXmlListModelQueryRunnable *self) {
+  return &self->m_job;
+}
+
+//  writes the data member QQmlXmlListModelQueryJob
+//      QQmlXmlListModelQueryRunnable::m_job
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQmlXmlListModelQueryRunnable5m_job(
+    QQmlXmlListModelQueryRunnable *self,
+    const QQmlXmlListModelQueryJob *value) {
+  self->m_job = *value;
+}

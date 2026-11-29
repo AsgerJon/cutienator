@@ -321,3 +321,40 @@ QRectF *ritual_own_ZNK29QQuickShapeSoftwareRenderNode4rectEv(
     const QQuickShapeSoftwareRenderNode *self) {
   return new QRectF(self->QQuickShapeSoftwareRenderNode::rect());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickShape * QQuickShapeSoftwareRenderNode::m_item
+extern "C" Q_DECL_EXPORT
+QQuickShape *ritual_get_29QQuickShapeSoftwareRenderNode6m_item(
+    QQuickShapeSoftwareRenderNode *self) {
+  return self->m_item;
+}
+
+//  writes the data member QQuickShape *
+//      QQuickShapeSoftwareRenderNode::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickShapeSoftwareRenderNode6m_item(
+    QQuickShapeSoftwareRenderNode *self,
+    QQuickShape *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QRectF
+//      QQuickShapeSoftwareRenderNode::m_boundingRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_29QQuickShapeSoftwareRenderNode14m_boundingRect(
+    QQuickShapeSoftwareRenderNode *self) {
+  return &self->m_boundingRect;
+}
+
+//  writes the data member QRectF
+//      QQuickShapeSoftwareRenderNode::m_boundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickShapeSoftwareRenderNode14m_boundingRect(
+    QQuickShapeSoftwareRenderNode *self,
+    const QRectF *value) {
+  self->m_boundingRect = *value;
+}

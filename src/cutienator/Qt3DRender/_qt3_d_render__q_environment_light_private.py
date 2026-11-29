@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -24,6 +26,10 @@ from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QEnvironmentLightPrivate(Qt3DCore.QComponentPrivate):
@@ -41,7 +47,9 @@ class QEnvironmentLightPrivate(Qt3DCore.QComponentPrivate):
   Every function of Qt's Qt3DRender::QEnvironmentLightPrivate that has a
   ritual and that Python can call so far, 2 names in all: 'q_func',
   '_q_updateEnvMapsSize'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DRender::QEnvironmentLightPrivate
+  that Python can read are attributes, 3 in all: 'm_shaderData',
+  'm_irradiance', 'm_specular'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +97,14 @@ class QEnvironmentLightPrivate(Qt3DCore.QComponentPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QEnvironmentLightPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_shaderData = Field()
+  m_irradiance = Field()
+  m_specular = Field()
 
   #  Virtual Variables
 
@@ -96,9 +112,99 @@ class QEnvironmentLightPrivate(Qt3DCore.QComponentPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_shaderData.GET
+  def _getM_shaderData(self) -> Optional[Qt3DRender.QShaderData]:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderData *
+    Qt3DRender::QEnvironmentLightPrivate::m_shaderData'.
+    """
+    #  reads the data member QShaderData *
+    #      Qt3DRender::QEnvironmentLightPrivate::m_shaderData
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender24QEnvironmentLightPrivate12m_shaderData',
+    )
+    return Qt3DRender.QShaderData._cuteAt(address)
+
+  @m_irradiance.GET
+  def _getM_irradiance(self) -> Optional[Qt3DRender.QAbstractTexture]:
+    """
+    Reads Qt's data member 'Qt3DRender::QAbstractTexture *
+    Qt3DRender::QEnvironmentLightPrivate::m_irradiance'.
+    """
+    #  reads the data member QAbstractTexture *
+    #      Qt3DRender::QEnvironmentLightPrivate::m_irradiance
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender24QEnvironmentLightPrivate12m_irradiance',
+    )
+    return Qt3DRender.QAbstractTexture._cuteAt(address)
+
+  @m_specular.GET
+  def _getM_specular(self) -> Optional[Qt3DRender.QAbstractTexture]:
+    """
+    Reads Qt's data member 'Qt3DRender::QAbstractTexture *
+    Qt3DRender::QEnvironmentLightPrivate::m_specular'.
+    """
+    #  reads the data member QAbstractTexture *
+    #      Qt3DRender::QEnvironmentLightPrivate::m_specular
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender24QEnvironmentLightPrivate10m_specular',
+    )
+    return Qt3DRender.QAbstractTexture._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shaderData.SET
+  def _setM_shaderData(self, value: Qt3DRender.QShaderData) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderData *
+    Qt3DRender::QEnvironmentLightPrivate::m_shaderData'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QShaderData, NoneType)):
+      raise TypeException(
+          'm_shaderData', value, Qt3DRender.QShaderData, NoneType)
+    #  writes the data member QShaderData *
+    #      Qt3DRender::QEnvironmentLightPrivate::m_shaderData
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender24QEnvironmentLightPrivate12m_shaderData',
+        self._addressOf(value),
+    )
+
+  @m_irradiance.SET
+  def _setM_irradiance(self, value: Qt3DRender.QAbstractTexture) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QAbstractTexture *
+    Qt3DRender::QEnvironmentLightPrivate::m_irradiance'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QAbstractTexture, NoneType)):
+      raise TypeException(
+          'm_irradiance', value, Qt3DRender.QAbstractTexture, NoneType)
+    #  writes the data member QAbstractTexture *
+    #      Qt3DRender::QEnvironmentLightPrivate::m_irradiance
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender24QEnvironmentLightPrivate12m_irradiance',
+        self._addressOf(value),
+    )
+
+  @m_specular.SET
+  def _setM_specular(self, value: Qt3DRender.QAbstractTexture) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QAbstractTexture *
+    Qt3DRender::QEnvironmentLightPrivate::m_specular'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QAbstractTexture, NoneType)):
+      raise TypeException(
+          'm_specular', value, Qt3DRender.QAbstractTexture, NoneType)
+    #  writes the data member QAbstractTexture *
+    #      Qt3DRender::QEnvironmentLightPrivate::m_specular
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender24QEnvironmentLightPrivate10m_specular',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

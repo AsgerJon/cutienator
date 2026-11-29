@@ -13,6 +13,12 @@
     ],
     "ritual_ZN45QQmlTranslationPropertyTranslationDataFunctorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN45QQmlTranslationPropertyTranslationDataFunctorC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_45QQmlTranslationPropertyTranslationDataFunctor15translationData": [
+      "address", "address"
     ]
   }
 }

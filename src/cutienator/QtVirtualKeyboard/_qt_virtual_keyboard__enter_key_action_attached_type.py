@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -48,7 +50,10 @@ class EnterKeyActionAttachedType(QObject):
   has a ritual and that Python can call so far, 11 names in all:
   'metaObject', 'tr', 'actionId', 'setActionId', 'label', 'setLabel',
   'enabled', 'setEnabled', 'actionIdChanged', 'labelChanged',
-  'enabledChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'enabledChanged'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QtVirtualKeyboard::EnterKeyActionAttachedType that
+  Python can read are attributes, 3 in all: 'm_actionId', 'm_label',
+  'm_enabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,12 +155,59 @@ class EnterKeyActionAttachedType(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtVirtualKeyboard::EnterKeyActionAttachedType,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_actionId = Field()
+  m_label = Field()
+  m_enabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_actionId.GET
+  def _getM_actionId(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QtVirtualKeyboard::EnterKeyActionAttachedType::m_actionId'.
+    """
+    #  reads the data member int
+    #      QtVirtualKeyboard::EnterKeyActionAttachedType::m_actionId
+    return self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard26EnterKeyActionAttachedType10m_acti'
+        'onId',
+    )
+
+  @m_label.GET
+  def _getM_label(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QtVirtualKeyboard::EnterKeyActionAttachedType::m_label'.
+    """
+    #  reads the data member QString
+    #      QtVirtualKeyboard::EnterKeyActionAttachedType::m_label
+    return self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard26EnterKeyActionAttachedType7m_label',
+    )
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QtVirtualKeyboard::EnterKeyActionAttachedType::m_enabled'.
+    """
+    #  reads the data member bool
+    #      QtVirtualKeyboard::EnterKeyActionAttachedType::m_enabled
+    return self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard26EnterKeyActionAttachedType9m_enabl'
+        'ed',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -231,6 +283,56 @@ class EnterKeyActionAttachedType(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_actionId.SET
+  def _setM_actionId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QtVirtualKeyboard::EnterKeyActionAttachedType::m_actionId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_actionId', value, int)
+    #  writes the data member int
+    #      QtVirtualKeyboard::EnterKeyActionAttachedType::m_actionId
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard26EnterKeyActionAttachedType10m_acti'
+        'onId',
+        value,
+    )
+
+  @m_label.SET
+  def _setM_label(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QtVirtualKeyboard::EnterKeyActionAttachedType::m_label'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_label', value, str)
+    #  writes the data member QString
+    #      QtVirtualKeyboard::EnterKeyActionAttachedType::m_label
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard26EnterKeyActionAttachedType7m_label',
+        value,
+    )
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QtVirtualKeyboard::EnterKeyActionAttachedType::m_enabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool
+    #      QtVirtualKeyboard::EnterKeyActionAttachedType::m_enabled
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard26EnterKeyActionAttachedType9m_enabl'
+        'ed',
+        value,
+    )
 
   @overload(int)
   def setActionId(self, actionId: int) -> None:

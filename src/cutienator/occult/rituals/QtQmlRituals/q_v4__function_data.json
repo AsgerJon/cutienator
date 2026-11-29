@@ -8,6 +8,7 @@
     "ritual_ZN3QV412FunctionDataC1EPNS_10EngineBaseEPNS_25ExecutableCompilationUnitE": [
       "address", "address", "address"
     ],
-    "ritual_ZN3QV412FunctionDataD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412FunctionDataD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412FunctionDataC1ERKS0_": ["address", "address"]
   }
 }

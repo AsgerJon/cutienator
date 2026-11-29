@@ -13,3 +13,75 @@ void ritual_ZN16QSGBatchRenderer19ShaderManagerShaderD1Ev(
     QSGBatchRenderer::ShaderManagerShader *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+
+//  QSGBatchRenderer::ShaderManagerShader::ShaderManagerShader()
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::ShaderManagerShader *ritual_ZN16QSGBatchRenderer19ShaderManagerShaderC1Ev() {
+  return new QSGBatchRenderer::ShaderManagerShader();
+}
+
+//  QSGBatchRenderer::ShaderManagerShader::ShaderManagerShader(const
+//      QSGBatchRenderer::ShaderManagerShader &other)
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::ShaderManagerShader *ritual_ZN16QSGBatchRenderer19ShaderManagerShaderC1ERKS0_(
+    const QSGBatchRenderer::ShaderManagerShader *other) {
+  return new QSGBatchRenderer::ShaderManagerShader(*other);
+}
+
+//  reads the data member QSGMaterialShader *
+//      QSGBatchRenderer::ShaderManagerShader::materialShader
+extern "C" Q_DECL_EXPORT
+QSGMaterialShader *ritual_get_16QSGBatchRenderer19ShaderManagerShader14materialShader(
+    QSGBatchRenderer::ShaderManagerShader *self) {
+  return self->materialShader;
+}
+
+//  writes the data member QSGMaterialShader *
+//      QSGBatchRenderer::ShaderManagerShader::materialShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer19ShaderManagerShader14materialShader(
+    QSGBatchRenderer::ShaderManagerShader *self,
+    QSGMaterialShader *value) {
+  self->materialShader = value;
+}
+
+//  reads the data member QRhiVertexInputLayout
+//      QSGBatchRenderer::ShaderManagerShader::inputLayout
+extern "C" Q_DECL_EXPORT
+QRhiVertexInputLayout *ritual_get_16QSGBatchRenderer19ShaderManagerShader11inputLayout(
+    QSGBatchRenderer::ShaderManagerShader *self) {
+  return &self->inputLayout;
+}
+
+//  writes the data member QRhiVertexInputLayout
+//      QSGBatchRenderer::ShaderManagerShader::inputLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer19ShaderManagerShader11inputLayout(
+    QSGBatchRenderer::ShaderManagerShader *self,
+    const QRhiVertexInputLayout *value) {
+  self->inputLayout = *value;
+}
+
+//  reads the data member float
+//      QSGBatchRenderer::ShaderManagerShader::lastOpacity
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QSGBatchRenderer19ShaderManagerShader11lastOpacity(
+    QSGBatchRenderer::ShaderManagerShader *self) {
+  return self->lastOpacity;
+}
+
+//  writes the data member float
+//      QSGBatchRenderer::ShaderManagerShader::lastOpacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer19ShaderManagerShader11lastOpacity(
+    QSGBatchRenderer::ShaderManagerShader *self,
+    float value) {
+  self->lastOpacity = value;
+}

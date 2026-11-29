@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -571,3 +571,16 @@ class QtROIoDeviceBase(QObject):
         "'QtROIoDeviceBase.remoteObjects' has no cute function yet. Qt's "
         "'QSet<QString> QtROIoDeviceBase::remoteObjects() const': gives a "
         "type Python has no way to take yet.")
+
+
+#  Qt's 'QList<QtROIoDeviceBase *>': the list of QtROIoDeviceBase, which
+#  'QList[QtROIoDeviceBase]' gives. It is made here, so that there is one as
+#  soon as there can be a QtROIoDeviceBase.
+QList.createKind(
+    QtROIoDeviceBase, 'address',
+    make='ritual_list_make_QtROIoDeviceBase_ptr',
+    add='ritual_list_add_QtROIoDeviceBase_ptr',
+    size='ritual_list_size_QtROIoDeviceBase_ptr',
+    at='ritual_list_at_QtROIoDeviceBase_ptr',
+    drop='ritual_list_drop_QtROIoDeviceBase_ptr',
+)

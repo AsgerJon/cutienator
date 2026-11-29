@@ -50,6 +50,34 @@
     "ritual_ZN16QQmlAdaptorModel9fetchMoreEv": ["nothing", "address"],
     "ritual_ZN16QQmlAdaptorModel19objectDestroyedImplEP13QQmlGuardImpl": [
       "nothing", "address"
+    ],
+    "ritual_get_16QQmlAdaptorModel9accessors": ["address", "address"],
+    "ritual_set_16QQmlAdaptorModel9accessors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlAdaptorModel9rootIndex": ["address", "address"],
+    "ritual_set_16QQmlAdaptorModel9rootIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlAdaptorModel4list": ["address", "address"],
+    "ritual_set_16QQmlAdaptorModel4list": ["nothing", "address", "address"],
+    "ritual_get_16QQmlAdaptorModel20modelStrongReference": [
+      "address", "address"
+    ],
+    "ritual_set_16QQmlAdaptorModel20modelStrongReference": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlAdaptorModel17modelItemRevision": [
+      "address", "address"
+    ],
+    "ritual_set_16QQmlAdaptorModel17modelItemRevision": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlAdaptorModel19delegateModelAccess": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_16QQmlAdaptorModel19delegateModelAccess": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

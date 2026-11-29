@@ -599,3 +599,69 @@ void ritual_drop_QQmlTableModelColumn__QHash_int_QString(
 
 #endif  // QT_CONFIG(qml_table_model)
 #endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_table_model)
+#if QT_CONFIG(qml_table_model)
+#include <QtCore/qlist.h>
+
+//  reads the data member QHash<QString, QJSValue>
+//      QQmlTableModelColumn::mGetters
+extern "C" Q_DECL_EXPORT
+QHash<QString, QJSValue> *ritual_get_20QQmlTableModelColumn8mGetters(
+    QQmlTableModelColumn *self) {
+  return &self->mGetters;
+}
+
+//  writes the data member QHash<QString, QJSValue>
+//      QQmlTableModelColumn::mGetters
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlTableModelColumn8mGetters(
+    QQmlTableModelColumn *self,
+    const QHash<QString, QJSValue> *value) {
+  self->mGetters = *value;
+}
+
+//  QList<QQmlTableModelColumn *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlTableModelColumn *> *ritual_list_make_QQmlTableModelColumn_ptr() {
+  return new QList<QQmlTableModelColumn *>();
+}
+
+//  void QList<QQmlTableModelColumn *>::append(const QQmlTableModelColumn *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlTableModelColumn_ptr(
+    QList<QQmlTableModelColumn *> *self,
+    QQmlTableModelColumn *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQmlTableModelColumn *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlTableModelColumn_ptr(
+    const QList<QQmlTableModelColumn *> *self) {
+  return self->size();
+}
+
+//  const QQmlTableModelColumn * &QList<QQmlTableModelColumn *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQmlTableModelColumn *ritual_list_at_QQmlTableModelColumn_ptr(
+    const QList<QQmlTableModelColumn *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQmlTableModelColumn *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlTableModelColumn_ptr(
+    QList<QQmlTableModelColumn *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qml_table_model)
+#endif  // QT_CONFIG(qml_table_model)

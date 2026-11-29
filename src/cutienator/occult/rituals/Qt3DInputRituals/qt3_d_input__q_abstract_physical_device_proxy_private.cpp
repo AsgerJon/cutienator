@@ -123,3 +123,58 @@ bool ritual_take_Qt3DInput_QAbstractPhysicalDeviceProxyPrivate(
     void *call) {
   return static_cast<CuteQt3DInput_QAbstractPhysicalDeviceProxyPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString
+//      Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_deviceName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9Qt3DInput35QAbstractPhysicalDeviceProxyPrivate12m_deviceName(
+    Qt3DInput::QAbstractPhysicalDeviceProxyPrivate *self) {
+  return new QString(self->m_deviceName);
+}
+
+//  writes the data member QString
+//      Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_deviceName
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput35QAbstractPhysicalDeviceProxyPrivate12m_deviceName(
+    Qt3DInput::QAbstractPhysicalDeviceProxyPrivate *self,
+    const QString *value) {
+  self->m_deviceName = *value;
+}
+
+//  reads the data member QAbstractPhysicalDeviceProxy::DeviceStatus
+//      Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QAbstractPhysicalDeviceProxy::DeviceStatus ritual_get_9Qt3DInput35QAbstractPhysicalDeviceProxyPrivate8m_status(
+    Qt3DInput::QAbstractPhysicalDeviceProxyPrivate *self) {
+  return self->m_status;
+}
+
+//  writes the data member QAbstractPhysicalDeviceProxy::DeviceStatus
+//      Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput35QAbstractPhysicalDeviceProxyPrivate8m_status(
+    Qt3DInput::QAbstractPhysicalDeviceProxyPrivate *self,
+    Qt3DInput::QAbstractPhysicalDeviceProxy::DeviceStatus value) {
+  self->m_status = value;
+}
+
+//  reads the data member QAbstractPhysicalDevice *
+//      Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_device
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QAbstractPhysicalDevice *ritual_get_9Qt3DInput35QAbstractPhysicalDeviceProxyPrivate8m_device(
+    Qt3DInput::QAbstractPhysicalDeviceProxyPrivate *self) {
+  return self->m_device;
+}
+
+//  writes the data member QAbstractPhysicalDevice *
+//      Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput35QAbstractPhysicalDeviceProxyPrivate8m_device(
+    Qt3DInput::QAbstractPhysicalDeviceProxyPrivate *self,
+    Qt3DInput::QAbstractPhysicalDevice *value) {
+  self->m_device = value;
+}

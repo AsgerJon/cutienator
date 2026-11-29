@@ -251,3 +251,48 @@ bool ritual_take_Qt3DAnimation_QAbstractChannelMapping(
     void *call) {
   return static_cast<CuteQt3DAnimation_QAbstractChannelMapping *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<Qt3DAnimation::QAbstractChannelMapping *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::QAbstractChannelMapping *> *ritual_list_make_Qt3DAnimation__QAbstractChannelMapping_ptr() {
+  return new QList<Qt3DAnimation::QAbstractChannelMapping *>();
+}
+
+//  void QList<Qt3DAnimation::QAbstractChannelMapping *>::append(const
+//      Qt3DAnimation::QAbstractChannelMapping * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DAnimation__QAbstractChannelMapping_ptr(
+    QList<Qt3DAnimation::QAbstractChannelMapping *> *self,
+    Qt3DAnimation::QAbstractChannelMapping *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DAnimation::QAbstractChannelMapping *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DAnimation__QAbstractChannelMapping_ptr(
+    const QList<Qt3DAnimation::QAbstractChannelMapping *> *self) {
+  return self->size();
+}
+
+//  const Qt3DAnimation::QAbstractChannelMapping *
+//      &QList<Qt3DAnimation::QAbstractChannelMapping *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAbstractChannelMapping *ritual_list_at_Qt3DAnimation__QAbstractChannelMapping_ptr(
+    const QList<Qt3DAnimation::QAbstractChannelMapping *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DAnimation::QAbstractChannelMapping *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DAnimation__QAbstractChannelMapping_ptr(
+    QList<Qt3DAnimation::QAbstractChannelMapping *> *self) {
+  delete self;
+}

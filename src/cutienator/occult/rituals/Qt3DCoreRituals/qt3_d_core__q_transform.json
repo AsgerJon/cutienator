@@ -110,6 +110,15 @@
     "ritual_ZNK8Qt3DCore10QTransform6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QTransform": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_list_make_Qt3DCore__QTransform_ptr": ["address"],
+    "ritual_list_add_Qt3DCore__QTransform_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DCore__QTransform_ptr": ["long long", "address"],
+    "ritual_list_at_Qt3DCore__QTransform_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DCore__QTransform_ptr": ["nothing", "address"]
   }
 }

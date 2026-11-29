@@ -5,5 +5,9 @@
     "made here are lost."
   ],
   "sigils": {
+    "ritual_get_3QV44Heap14TypedArrayCtor4type": ["int", "address"],
+    "ritual_set_3QV44Heap14TypedArrayCtor4type": [
+      "nothing", "address", "int"
+    ]
   }
 }

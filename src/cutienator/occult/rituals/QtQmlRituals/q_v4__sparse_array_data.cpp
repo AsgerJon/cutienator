@@ -178,3 +178,33 @@ uint ritual_ZN3QV415SparseArrayData6lengthEPKNS_4Heap9ArrayDataE(
     const QV4::Heap::ArrayData *d) {
   return QV4::SparseArrayData::length(d);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  bool QV4::SparseArrayData::putArray(Object *o, uint index, const
+//      QList<QV4::Value> &values)
+extern "C" Q_DECL_EXPORT
+bool ritual_listed_ZN3QV415SparseArrayData8putArrayEPNS_6ObjectEjPKNS_5ValueEj(
+    QV4::Object *o,
+    uint index,
+    const QList<QV4::Value> *values) {
+  return QV4::SparseArrayData::putArray(
+      o,
+      index,
+      values->constData(), uint(values->size()));
+}
+
+//  void QV4::SparseArrayData::push_front(Object *o, const QList<QV4::Value>
+//      &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN3QV415SparseArrayData10push_frontEPNS_6ObjectEPKNS_5ValueEj(
+    QV4::Object *o,
+    const QList<QV4::Value> *values) {
+  QV4::SparseArrayData::push_front(
+      o,
+      values->constData(), uint(values->size()));
+}

@@ -873,3 +873,136 @@ void ritual_drop_QQuickGraphsScatterNode__QQmlListProperty_QScatter3DSeries(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+#include <QtCore/qsize.h>
+
+//  reads the data member bool QQuickGraphsScatterNode::m_multiSeriesUniform
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuickGraphsScatterNode20m_multiSeriesUniform(
+    QQuickGraphsScatterNode *self) {
+  return self->m_multiSeriesUniform;
+}
+
+//  writes the data member bool QQuickGraphsScatterNode::m_multiSeriesUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickGraphsScatterNode20m_multiSeriesUniform(
+    QQuickGraphsScatterNode *self,
+    bool value) {
+  self->m_multiSeriesUniform = value;
+}
+
+//  reads the data member QSizeF QQuickGraphsScatterNode::m_barSpacing
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_23QQuickGraphsScatterNode12m_barSpacing(
+    QQuickGraphsScatterNode *self) {
+  return &self->m_barSpacing;
+}
+
+//  writes the data member QSizeF QQuickGraphsScatterNode::m_barSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickGraphsScatterNode12m_barSpacing(
+    QQuickGraphsScatterNode *self,
+    const QSizeF *value) {
+  self->m_barSpacing = *value;
+}
+
+//  reads the data member float QQuickGraphsScatterNode::m_barThickness
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuickGraphsScatterNode14m_barThickness(
+    QQuickGraphsScatterNode *self) {
+  return self->m_barThickness;
+}
+
+//  writes the data member float QQuickGraphsScatterNode::m_barThickness
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickGraphsScatterNode14m_barThickness(
+    QQuickGraphsScatterNode *self,
+    float value) {
+  self->m_barThickness = value;
+}
+
+//  reads the data member bool QQuickGraphsScatterNode::m_barSpacingRelative
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuickGraphsScatterNode20m_barSpacingRelative(
+    QQuickGraphsScatterNode *self) {
+  return self->m_barSpacingRelative;
+}
+
+//  writes the data member bool QQuickGraphsScatterNode::m_barSpacingRelative
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickGraphsScatterNode20m_barSpacingRelative(
+    QQuickGraphsScatterNode *self,
+    bool value) {
+  self->m_barSpacingRelative = value;
+}
+
+//  reads the data member QSizeF QQuickGraphsScatterNode::m_barSeriesMargin
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_23QQuickGraphsScatterNode17m_barSeriesMargin(
+    QQuickGraphsScatterNode *self) {
+  return &self->m_barSeriesMargin;
+}
+
+//  writes the data member QSizeF QQuickGraphsScatterNode::m_barSeriesMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickGraphsScatterNode17m_barSeriesMargin(
+    QQuickGraphsScatterNode *self,
+    const QSizeF *value) {
+  self->m_barSeriesMargin = *value;
+}
+
+//  reads the data member QBar3DSeries *
+//      QQuickGraphsScatterNode::m_primarySeries
+extern "C" Q_DECL_EXPORT
+QBar3DSeries *ritual_get_23QQuickGraphsScatterNode15m_primarySeries(
+    QQuickGraphsScatterNode *self) {
+  return self->m_primarySeries;
+}
+
+//  writes the data member QBar3DSeries *
+//      QQuickGraphsScatterNode::m_primarySeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickGraphsScatterNode15m_primarySeries(
+    QQuickGraphsScatterNode *self,
+    QBar3DSeries *value) {
+  self->m_primarySeries = value;
+}
+
+//  reads the data member QBar3DSeries *
+//      QQuickGraphsScatterNode::m_selectedSeries
+extern "C" Q_DECL_EXPORT
+QBar3DSeries *ritual_get_23QQuickGraphsScatterNode16m_selectedSeries(
+    QQuickGraphsScatterNode *self) {
+  return self->m_selectedSeries;
+}
+
+//  writes the data member QBar3DSeries *
+//      QQuickGraphsScatterNode::m_selectedSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickGraphsScatterNode16m_selectedSeries(
+    QQuickGraphsScatterNode *self,
+    QBar3DSeries *value) {
+  self->m_selectedSeries = value;
+}
+
+//  reads the data member float QQuickGraphsScatterNode::m_floorLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuickGraphsScatterNode12m_floorLevel(
+    QQuickGraphsScatterNode *self) {
+  return self->m_floorLevel;
+}
+
+//  writes the data member float QQuickGraphsScatterNode::m_floorLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickGraphsScatterNode12m_floorLevel(
+    QQuickGraphsScatterNode *self,
+    float value) {
+  self->m_floorLevel = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))

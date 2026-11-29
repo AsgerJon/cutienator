@@ -13,3 +13,100 @@ void ritual_ZN8QSSGMesh16AssetVertexEntryD1Ev(
     QSSGMesh::AssetVertexEntry *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  QSSGMesh::AssetVertexEntry::AssetVertexEntry()
+extern "C" Q_DECL_EXPORT
+QSSGMesh::AssetVertexEntry *ritual_ZN8QSSGMesh16AssetVertexEntryC1Ev() {
+  return new QSSGMesh::AssetVertexEntry();
+}
+
+//  QSSGMesh::AssetVertexEntry::AssetVertexEntry(const
+//      QSSGMesh::AssetVertexEntry &other)
+extern "C" Q_DECL_EXPORT
+QSSGMesh::AssetVertexEntry *ritual_ZN8QSSGMesh16AssetVertexEntryC1ERKS0_(
+    const QSSGMesh::AssetVertexEntry *other) {
+  return new QSSGMesh::AssetVertexEntry(*other);
+}
+
+//  reads the data member QByteArray QSSGMesh::AssetVertexEntry::name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_8QSSGMesh16AssetVertexEntry4name(
+    QSSGMesh::AssetVertexEntry *self) {
+  return &self->name;
+}
+
+//  writes the data member QByteArray QSSGMesh::AssetVertexEntry::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh16AssetVertexEntry4name(
+    QSSGMesh::AssetVertexEntry *self,
+    const QByteArray *value) {
+  self->name = *value;
+}
+
+//  reads the data member QByteArray QSSGMesh::AssetVertexEntry::data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_8QSSGMesh16AssetVertexEntry4data(
+    QSSGMesh::AssetVertexEntry *self) {
+  return &self->data;
+}
+
+//  writes the data member QByteArray QSSGMesh::AssetVertexEntry::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh16AssetVertexEntry4data(
+    QSSGMesh::AssetVertexEntry *self,
+    const QByteArray *value) {
+  self->data = *value;
+}
+
+//  reads the data member Mesh::ComponentType
+//      QSSGMesh::AssetVertexEntry::componentType
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::ComponentType ritual_get_8QSSGMesh16AssetVertexEntry13componentType(
+    QSSGMesh::AssetVertexEntry *self) {
+  return self->componentType;
+}
+
+//  writes the data member Mesh::ComponentType
+//      QSSGMesh::AssetVertexEntry::componentType
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh16AssetVertexEntry13componentType(
+    QSSGMesh::AssetVertexEntry *self,
+    QSSGMesh::Mesh::ComponentType value) {
+  self->componentType = value;
+}
+
+//  reads the data member quint32 QSSGMesh::AssetVertexEntry::componentCount
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QSSGMesh16AssetVertexEntry14componentCount(
+    QSSGMesh::AssetVertexEntry *self) {
+  return self->componentCount;
+}
+
+//  writes the data member quint32 QSSGMesh::AssetVertexEntry::componentCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh16AssetVertexEntry14componentCount(
+    QSSGMesh::AssetVertexEntry *self,
+    quint32 value) {
+  self->componentCount = value;
+}
+
+//  reads the data member qint32 QSSGMesh::AssetVertexEntry::morphTargetId
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_8QSSGMesh16AssetVertexEntry13morphTargetId(
+    QSSGMesh::AssetVertexEntry *self) {
+  return self->morphTargetId;
+}
+
+//  writes the data member qint32 QSSGMesh::AssetVertexEntry::morphTargetId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh16AssetVertexEntry13morphTargetId(
+    QSSGMesh::AssetVertexEntry *self,
+    qint32 value) {
+  self->morphTargetId = value;
+}

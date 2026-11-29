@@ -173,3 +173,65 @@ QPlaceSearchResult::SearchResultType ritual_own_ZNK19QPlaceResultPrivate4typeEv(
     const QPlaceResultPrivate *self) {
   return self->QPlaceResultPrivate::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtLocation/qplace.h>
+
+//  QPlaceResultPrivate::QPlaceResultPrivate()
+extern "C" Q_DECL_EXPORT
+QPlaceResultPrivate *ritual_ZN19QPlaceResultPrivateC1Ev() {
+  return new CuteQPlaceResultPrivate();
+}
+
+//  QPlaceResultPrivate::QPlaceResultPrivate(const QPlaceResultPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QPlaceResultPrivate *ritual_ZN19QPlaceResultPrivateC1ERKS_(
+    const QPlaceResultPrivate *other) {
+  return new CuteQPlaceResultPrivate(*other);
+}
+
+//  reads the data member qreal QPlaceResultPrivate::distance
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QPlaceResultPrivate8distance(QPlaceResultPrivate *self) {
+  return self->distance;
+}
+
+//  writes the data member qreal QPlaceResultPrivate::distance
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPlaceResultPrivate8distance(
+    QPlaceResultPrivate *self,
+    qreal value) {
+  self->distance = value;
+}
+
+//  reads the data member QPlace QPlaceResultPrivate::place
+extern "C" Q_DECL_EXPORT
+QPlace *ritual_get_19QPlaceResultPrivate5place(QPlaceResultPrivate *self) {
+  return &self->place;
+}
+
+//  writes the data member QPlace QPlaceResultPrivate::place
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPlaceResultPrivate5place(
+    QPlaceResultPrivate *self,
+    const QPlace *value) {
+  self->place = *value;
+}
+
+//  reads the data member bool QPlaceResultPrivate::sponsored
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QPlaceResultPrivate9sponsored(QPlaceResultPrivate *self) {
+  return self->sponsored;
+}
+
+//  writes the data member bool QPlaceResultPrivate::sponsored
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPlaceResultPrivate9sponsored(
+    QPlaceResultPrivate *self,
+    bool value) {
+  self->sponsored = value;
+}

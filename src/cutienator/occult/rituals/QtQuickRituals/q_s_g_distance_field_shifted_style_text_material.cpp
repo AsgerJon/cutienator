@@ -183,3 +183,24 @@ int ritual_own_ZNK40QSGDistanceFieldShiftedStyleTextMaterial7compareEPK11QSGMate
     const QSGMaterial *other) {
   return self->QSGDistanceFieldShiftedStyleTextMaterial::compare(other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPointF
+//      QSGDistanceFieldShiftedStyleTextMaterial::m_shift
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_40QSGDistanceFieldShiftedStyleTextMaterial7m_shift(
+    QSGDistanceFieldShiftedStyleTextMaterial *self) {
+  return &self->m_shift;
+}
+
+//  writes the data member QPointF
+//      QSGDistanceFieldShiftedStyleTextMaterial::m_shift
+extern "C" Q_DECL_EXPORT
+void ritual_set_40QSGDistanceFieldShiftedStyleTextMaterial7m_shift(
+    QSGDistanceFieldShiftedStyleTextMaterial *self,
+    const QPointF *value) {
+  self->m_shift = *value;
+}

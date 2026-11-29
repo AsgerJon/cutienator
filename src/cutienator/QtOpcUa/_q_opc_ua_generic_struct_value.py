@@ -317,6 +317,18 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaGenericStructValue:
+    """
+    Gives a new QOpcUaGenericStructValue made by Qt's copy constructor: a C++
+    QOpcUaGenericStructValue of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOpcUaGenericStructValue(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaGenericStructValue:
+    """As '__copy__': C++ copies a QOpcUaGenericStructValue whole."""
+    return QOpcUaGenericStructValue(self)
+
   @overload(QDebug)
   def __rlshift__(self, debug: QDebug) -> QDebug:
     """

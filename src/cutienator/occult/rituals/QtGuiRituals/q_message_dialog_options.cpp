@@ -283,3 +283,24 @@ void ritual_drop_QMessageDialogOptions__QSharedPointer_QMessageDialogOptions(
     QSharedPointer<QMessageDialogOptions> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMessageDialogOptionsPrivate *
+//      QMessageDialogOptions::d
+extern "C" Q_DECL_EXPORT
+QMessageDialogOptionsPrivate *ritual_get_21QMessageDialogOptions1d(
+    QMessageDialogOptions *self) {
+  return self->d;
+}
+
+//  writes the data member QMessageDialogOptionsPrivate *
+//      QMessageDialogOptions::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QMessageDialogOptions1d(
+    QMessageDialogOptions *self,
+    QMessageDialogOptionsPrivate *value) {
+  self->d = value;
+}

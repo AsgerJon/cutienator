@@ -111,6 +111,15 @@
     "ritual_drop_QQuaternion__QMatrix3x3": ["nothing", "address"],
     "ritual_ZN11QQuaternion15fromEulerAnglesENS_11EulerAnglesIfEE": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN11QQuaternionC1ERKS_": ["address", "address"],
+    "ritual_get_11QQuaternion2wp": ["float", "address"],
+    "ritual_set_11QQuaternion2wp": ["nothing", "address", "float"],
+    "ritual_get_11QQuaternion2xp": ["float", "address"],
+    "ritual_set_11QQuaternion2xp": ["nothing", "address", "float"],
+    "ritual_get_11QQuaternion2yp": ["float", "address"],
+    "ritual_set_11QQuaternion2yp": ["nothing", "address", "float"],
+    "ritual_get_11QQuaternion2zp": ["float", "address"],
+    "ritual_set_11QQuaternion2zp": ["nothing", "address", "float"]
   }
 }

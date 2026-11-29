@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -42,8 +43,8 @@ class QQmlComponentAndAliasResolverBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlComponentAndAliasResolverBase that has a ritual
-  and that Python can call so far, 1 name in all: 'tr'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  and that Python can call so far, 1 name in all: 'tr'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -159,9 +160,64 @@ class QQmlComponentAndAliasResolverBase(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlComponentAndAliasResolverBase:
+    """
+    Gives a new QQmlComponentAndAliasResolverBase made by Qt's copy
+    constructor: a C++ QQmlComponentAndAliasResolverBase of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQmlComponentAndAliasResolverBase(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlComponentAndAliasResolverBase:
+    """As '__copy__': C++ copies a QQmlComponentAndAliasResolverBase whole."""
+    return QQmlComponentAndAliasResolverBase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlComponentAndAliasResolverBase::QQmlComponentAndAliasResolverBase()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcomponentandaliasresolverbase.html
+    """
+    #  QQmlComponentAndAliasResolverBase::QQmlComponentAndAliasResolverBase()
+    self._noteCreation(
+        QQmlComponentAndAliasResolverBase, lambda: Rituals.call(
+            'ritual_ZN33QQmlComponentAndAliasResolverBaseC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlComponentAndAliasResolverBase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlComponentAndAliasResolverBase::QQmlComponentAndAliasResolverBase(
+    const QQmlComponentAndAliasResolverBase &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcomponentandaliasresolverbase.html
+
+    Parameters
+    ----------
+
+    other : QQmlComponentAndAliasResolverBase
+      Passed on as a value: Qt reads the C++
+      QQmlComponentAndAliasResolverBase, which stays Python's own.
+    """
+    #  QQmlComponentAndAliasResolverBase::
+    #      QQmlComponentAndAliasResolverBase(const
+    #      QQmlComponentAndAliasResolverBase &other)
+    self._noteCreation(
+        QQmlComponentAndAliasResolverBase, lambda: Rituals.call(
+            'ritual_ZN33QQmlComponentAndAliasResolverBaseC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

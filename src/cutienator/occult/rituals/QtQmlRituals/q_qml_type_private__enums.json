@@ -5,6 +5,8 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QQmlTypePrivate5EnumsD1Ev": ["nothing", "address"]
+    "ritual_ZN15QQmlTypePrivate5EnumsD1Ev": ["nothing", "address"],
+    "ritual_ZN15QQmlTypePrivate5EnumsC1Ev": ["address"],
+    "ritual_ZN15QQmlTypePrivate5EnumsC1ERKS0_": ["address", "address"]
   }
 }

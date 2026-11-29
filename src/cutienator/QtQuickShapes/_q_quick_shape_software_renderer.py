@@ -17,13 +17,16 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
+from ..QtCore import QList
 from . import QQuickAbstractPathRenderer, QQuickShapePath
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QQuickShapeGradient, QQuickShapeSoftwareRenderNode
   from ..QtGui import QColor, QPainterPath
@@ -63,24 +66,27 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
   -----------
 
   Every function of Qt's QQuickShapeSoftwareRenderer that has a ritual and
-  that Python can call so far, 18 names in all: 'beginSync', 'setPath',
+  that Python can call so far, 19 names in all: 'beginSync', 'setPath',
   'setStrokeColor', 'setStrokeWidth', 'setCosmeticStroke', 'setFillColor',
-  'setFillRule', 'setJoinStyle', 'setCapStyle', 'setFillGradient',
-  'setStrokeGradient', 'setFillTextureProvider', 'setFillTransform',
-  'setTriangulationScale', 'endSync', 'handleSceneChange', 'updateNode',
-  'setNode'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'setFillRule', 'setJoinStyle', 'setCapStyle', 'setStrokeStyle',
+  'setFillGradient', 'setStrokeGradient', 'setFillTextureProvider',
+  'setFillTransform', 'setTriangulationScale', 'endSync',
+  'handleSceneChange', 'updateNode', 'setNode'. None can be made from Python:
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QQuickShapeSoftwareRenderer that Python can read are
+  attributes, 2 in all: 'm_node', 'm_accDirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QQuickShapeSoftwareRenderer::setStrokeStyle(int index,
-    QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
-    QList<qreal> &dashPattern)': names 'QList<qreal>', which has no cute
-    class yet.
   - Qt's 'QQuickShapeSoftwareRenderer::~QQuickShapeSoftwareRenderer()': the
     destructor: Python removes its C++ QQuickShapeSoftwareRenderer by it, and
     has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  2 of the 22 functions Qt declares: 2 leans on 'QQuickShapeSoftwareRenderer.
 
   What to expect
   --------------
@@ -94,6 +100,9 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
     is as in C++.
   - A function giving a QQuickShapeSoftwareRenderer back gives a copy the
     ritual made for Python, in a new cute QQuickShapeSoftwareRenderer.
+  - Each name of Qt's QQuickShapeSoftwareRenderer that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickShapeSoftwareRenderer, each a class in
@@ -134,6 +143,13 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeSoftwareRenderer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_node = Field()
+  m_accDirty = Field()
 
   #  Virtual Variables
 
@@ -141,9 +157,64 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_node.GET
+  def _getM_node(self) -> Optional[QQuickShapeSoftwareRenderNode]:
+    """
+    Reads Qt's data member 'QQuickShapeSoftwareRenderNode *
+    QQuickShapeSoftwareRenderer::m_node'.
+    """
+    #  reads the data member QQuickShapeSoftwareRenderNode *
+    #      QQuickShapeSoftwareRenderer::m_node
+    address = self.uglySide.call(
+        'ritual_get_27QQuickShapeSoftwareRenderer6m_node',
+    )
+    from . import QQuickShapeSoftwareRenderNode
+    return QQuickShapeSoftwareRenderNode._cuteAt(address)
+
+  @m_accDirty.GET
+  def _getM_accDirty(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickShapeSoftwareRenderer::m_accDirty'.
+    """
+    #  reads the data member int QQuickShapeSoftwareRenderer::m_accDirty
+    return self.uglySide.call(
+        'ritual_get_27QQuickShapeSoftwareRenderer10m_accDirty',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_node.SET
+  def _setM_node(self, value: QQuickShapeSoftwareRenderNode) -> None:
+    """
+    Writes Qt's data member 'QQuickShapeSoftwareRenderNode *
+    QQuickShapeSoftwareRenderer::m_node'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickShapeSoftwareRenderNode
+    if not isinstance(value, (QQuickShapeSoftwareRenderNode, NoneType)):
+      raise TypeException(
+          'm_node', value, QQuickShapeSoftwareRenderNode, NoneType)
+    #  writes the data member QQuickShapeSoftwareRenderNode *
+    #      QQuickShapeSoftwareRenderer::m_node
+    self.uglySide.call(
+        'ritual_set_27QQuickShapeSoftwareRenderer6m_node',
+        self._addressOf(value),
+    )
+
+  @m_accDirty.SET
+  def _setM_accDirty(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickShapeSoftwareRenderer::m_accDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_accDirty', value, int)
+    #  writes the data member int QQuickShapeSoftwareRenderer::m_accDirty
+    self.uglySide.call(
+        'ritual_set_27QQuickShapeSoftwareRenderer10m_accDirty', value,
+    )
 
   @overload(int, QPainterPath)
   @overload(int, QPainterPath, QQuickShapePath.PathHints)
@@ -396,6 +467,48 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
           'ckShapePath8CapStyleE')
     self.uglySide.call(ritual, index, capStyle.value)
 
+  @overload(int, QQuickShapePath.StrokeStyle, float, QList[float])
+  def setStrokeStyle(
+      self,
+      index: int,
+      strokeStyle: QQuickShapePath.StrokeStyle,
+      dashOffset: float,
+      dashPattern: QList[float],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickShapeSoftwareRenderer::setStrokeStyle(int index,
+    QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
+    QList<qreal> &dashPattern)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapesoftwarerenderer.html#setStrokeStyle
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    strokeStyle : QQuickShapePath.StrokeStyle
+      Passed on as its number.
+
+    dashOffset : float
+      Passed on as it is.
+
+    dashPattern : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQuickShapeSoftwareRenderer::setStrokeStyle(int index,
+    #      QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
+    #      QList<qreal> &dashPattern)
+    self.uglySide.call(
+        'ritual_ZN27QQuickShapeSoftwareRenderer14setStrokeStyleEiN15QQuickS'
+        'hapePath11StrokeStyleEdRK5QListIdE',
+        index, strokeStyle.value, dashOffset, self._valueOf(dashPattern),
+    )
+
   @overload(int, QQuickShapeGradient)
   @overload(int, NoneType)
   def setFillGradient(
@@ -591,6 +704,31 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer()':
+      leans on 'QQuickShapeSoftwareRenderer::setFillGradient(int,
+      QQuickShapeGradient*)', which Qt's source does not mark for use from
+      outside Qt and has no code for that could be taken.
+    - Qt's 'QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer(const
+      QQuickShapeSoftwareRenderer &other)': leans on
+      'QQuickShapeSoftwareRenderer::setFillGradient(int,
+      QQuickShapeGradient*)', which Qt's source does not mark for use from
+      outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQuickShapeSoftwareRenderer.__init__' has no cute function yet. "
+        "Qt's 'QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer()': "
+        "leans on 'QQuickShapeSoftwareRenderer::setFillGradient(int, "
+        "QQuickShapeGradient*)', which Qt's source does not mark for use "
+        "from outside Qt and has no code for that could be taken. Qt's "
+        "'QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer(const "
+        "QQuickShapeSoftwareRenderer &other)': leans on "
+        "'QQuickShapeSoftwareRenderer::setFillGradient(int, "
+        "QQuickShapeGradient*)', which Qt's source does not mark for use "
+        "from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

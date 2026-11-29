@@ -820,3 +820,42 @@ QPalette *ritual_own_ZNK19QQuickButtonPrivate14defaultPaletteEv(
     const QQuickButtonPrivate *self) {
   return new QPalette(self->QQuickButtonPrivate::defaultPalette());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickButtonPrivate::QQuickButtonPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickButtonPrivate *ritual_ZN19QQuickButtonPrivateC1Ev() {
+  return new CuteQQuickButtonPrivate();
+}
+
+//  reads the data member bool QQuickButtonPrivate::flat
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickButtonPrivate4flat(QQuickButtonPrivate *self) {
+  return self->flat;
+}
+
+//  writes the data member bool QQuickButtonPrivate::flat
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickButtonPrivate4flat(
+    QQuickButtonPrivate *self,
+    bool value) {
+  self->flat = value;
+}
+
+//  reads the data member bool QQuickButtonPrivate::highlighted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickButtonPrivate11highlighted(
+    QQuickButtonPrivate *self) {
+  return self->highlighted;
+}
+
+//  writes the data member bool QQuickButtonPrivate::highlighted
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickButtonPrivate11highlighted(
+    QQuickButtonPrivate *self,
+    bool value) {
+  self->highlighted = value;
+}

@@ -1249,3 +1249,193 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QQuick3DXrSpatialAnchor__QSet_QUuid(QSet<QUuid> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QtQuick3DXr::XrSpaceId
+//      QQuick3DXrSpatialAnchor::m_space
+extern "C" Q_DECL_EXPORT
+QtQuick3DXr::XrSpaceId ritual_get_23QQuick3DXrSpatialAnchor7m_space(
+    QQuick3DXrSpatialAnchor *self) {
+  return self->m_space;
+}
+
+//  writes the data member QtQuick3DXr::XrSpaceId
+//      QQuick3DXrSpatialAnchor::m_space
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrSpatialAnchor7m_space(
+    QQuick3DXrSpatialAnchor *self,
+    QtQuick3DXr::XrSpaceId value) {
+  self->m_space = value;
+}
+
+//  reads the data member QUuid QQuick3DXrSpatialAnchor::m_uuid
+extern "C" Q_DECL_EXPORT
+QUuid *ritual_get_23QQuick3DXrSpatialAnchor6m_uuid(
+    QQuick3DXrSpatialAnchor *self) {
+  return &self->m_uuid;
+}
+
+//  writes the data member QUuid QQuick3DXrSpatialAnchor::m_uuid
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrSpatialAnchor6m_uuid(
+    QQuick3DXrSpatialAnchor *self,
+    const QUuid *value) {
+  self->m_uuid = *value;
+}
+
+//  reads the data member QVector3D QQuick3DXrSpatialAnchor::m_offset3D
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QQuick3DXrSpatialAnchor10m_offset3D(
+    QQuick3DXrSpatialAnchor *self) {
+  return &self->m_offset3D;
+}
+
+//  writes the data member QVector3D QQuick3DXrSpatialAnchor::m_offset3D
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrSpatialAnchor10m_offset3D(
+    QQuick3DXrSpatialAnchor *self,
+    const QVector3D *value) {
+  self->m_offset3D = *value;
+}
+
+//  reads the data member QVector3D QQuick3DXrSpatialAnchor::m_extent3D
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QQuick3DXrSpatialAnchor10m_extent3D(
+    QQuick3DXrSpatialAnchor *self) {
+  return &self->m_extent3D;
+}
+
+//  writes the data member QVector3D QQuick3DXrSpatialAnchor::m_extent3D
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrSpatialAnchor10m_extent3D(
+    QQuick3DXrSpatialAnchor *self,
+    const QVector3D *value) {
+  self->m_extent3D = *value;
+}
+
+//  reads the data member QVector3D QQuick3DXrSpatialAnchor::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QQuick3DXrSpatialAnchor10m_position(
+    QQuick3DXrSpatialAnchor *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D QQuick3DXrSpatialAnchor::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrSpatialAnchor10m_position(
+    QQuick3DXrSpatialAnchor *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QQuaternion QQuick3DXrSpatialAnchor::m_rotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_23QQuick3DXrSpatialAnchor10m_rotation(
+    QQuick3DXrSpatialAnchor *self) {
+  return &self->m_rotation;
+}
+
+//  writes the data member QQuaternion QQuick3DXrSpatialAnchor::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrSpatialAnchor10m_rotation(
+    QQuick3DXrSpatialAnchor *self,
+    const QQuaternion *value) {
+  self->m_rotation = *value;
+}
+
+//  reads the data member Classification
+//      QQuick3DXrSpatialAnchor::m_classification
+extern "C" Q_DECL_EXPORT
+QQuick3DXrSpatialAnchor::Classification ritual_get_23QQuick3DXrSpatialAnchor16m_classification(
+    QQuick3DXrSpatialAnchor *self) {
+  return self->m_classification;
+}
+
+//  writes the data member Classification
+//      QQuick3DXrSpatialAnchor::m_classification
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrSpatialAnchor16m_classification(
+    QQuick3DXrSpatialAnchor *self,
+    QQuick3DXrSpatialAnchor::Classification value) {
+  self->m_classification = value;
+}
+
+//  reads the data member QString
+//      QQuick3DXrSpatialAnchor::m_classificationString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QQuick3DXrSpatialAnchor22m_classificationString(
+    QQuick3DXrSpatialAnchor *self) {
+  return new QString(self->m_classificationString);
+}
+
+//  writes the data member QString
+//      QQuick3DXrSpatialAnchor::m_classificationString
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrSpatialAnchor22m_classificationString(
+    QQuick3DXrSpatialAnchor *self,
+    const QString *value) {
+  self->m_classificationString = *value;
+}
+
+//  reads the data member bool QQuick3DXrSpatialAnchor::m_has2DBounds
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuick3DXrSpatialAnchor13m_has2DBounds(
+    QQuick3DXrSpatialAnchor *self) {
+  return self->m_has2DBounds;
+}
+
+//  writes the data member bool QQuick3DXrSpatialAnchor::m_has2DBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrSpatialAnchor13m_has2DBounds(
+    QQuick3DXrSpatialAnchor *self,
+    bool value) {
+  self->m_has2DBounds = value;
+}
+
+//  reads the data member bool QQuick3DXrSpatialAnchor::m_has3DBounds
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuick3DXrSpatialAnchor13m_has3DBounds(
+    QQuick3DXrSpatialAnchor *self) {
+  return self->m_has3DBounds;
+}
+
+//  writes the data member bool QQuick3DXrSpatialAnchor::m_has3DBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrSpatialAnchor13m_has3DBounds(
+    QQuick3DXrSpatialAnchor *self,
+    bool value) {
+  self->m_has3DBounds = value;
+}
+
+//  reads the data member QVector2D QQuick3DXrSpatialAnchor::m_offset2D
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_23QQuick3DXrSpatialAnchor10m_offset2D(
+    QQuick3DXrSpatialAnchor *self) {
+  return &self->m_offset2D;
+}
+
+//  writes the data member QVector2D QQuick3DXrSpatialAnchor::m_offset2D
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrSpatialAnchor10m_offset2D(
+    QQuick3DXrSpatialAnchor *self,
+    const QVector2D *value) {
+  self->m_offset2D = *value;
+}
+
+//  reads the data member QVector2D QQuick3DXrSpatialAnchor::m_extent2D
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_23QQuick3DXrSpatialAnchor10m_extent2D(
+    QQuick3DXrSpatialAnchor *self) {
+  return &self->m_extent2D;
+}
+
+//  writes the data member QVector2D QQuick3DXrSpatialAnchor::m_extent2D
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrSpatialAnchor10m_extent2D(
+    QQuick3DXrSpatialAnchor *self,
+    const QVector2D *value) {
+  self->m_extent2D = *value;
+}

@@ -359,3 +359,33 @@ QPainterPath *ritual_own_ZNK12QLottieShape12fallbackPathEv(
     const QLottieShape *self) {
   return new QPainterPath(self->QLottieShape::fallbackPath());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPainterPath QLottieShape::m_path
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_12QLottieShape6m_path(QLottieShape *self) {
+  return &self->m_path;
+}
+
+//  writes the data member QPainterPath QLottieShape::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieShape6m_path(
+    QLottieShape *self,
+    const QPainterPath *value) {
+  self->m_path = *value;
+}
+
+//  reads the data member int QLottieShape::m_direction
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QLottieShape11m_direction(QLottieShape *self) {
+  return self->m_direction;
+}
+
+//  writes the data member int QLottieShape::m_direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieShape11m_direction(QLottieShape *self, int value) {
+  self->m_direction = value;
+}

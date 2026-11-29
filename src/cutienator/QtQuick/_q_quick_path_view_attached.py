@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -30,6 +32,10 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QVariant = WAIT['QVariant']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickPathViewAttached(QObject):
@@ -47,7 +53,10 @@ class QQuickPathViewAttached(QObject):
   Python can call so far, 8 names in all: 'metaObject', 'view',
   'isCurrentItem', 'value', 'setValue', 'isOnPath', 'currentItemChanged',
   'pathChanged'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QQuickPathViewAttached that Python can read are attributes, 5 in all:
+  'm_percent', 'm_view', 'm_metaobject', 'm_onPath', 'm_isCurrent'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,12 +116,76 @@ class QQuickPathViewAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathViewAttached, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_percent = Field()
+  m_view = Field()
+  m_metaobject = Field()
+  m_onPath = Field()
+  m_isCurrent = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_percent.GET
+  def _getM_percent(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathViewAttached::m_percent'.
+    """
+    #  reads the data member qreal QQuickPathViewAttached::m_percent
+    return self.uglySide.call(
+        'ritual_get_22QQuickPathViewAttached9m_percent',
+    )
+
+  @m_view.GET
+  def _getM_view(self) -> Optional[QQuickPathView]:
+    """
+    Reads Qt's data member 'QQuickPathView * QQuickPathViewAttached::m_view'.
+    """
+    #  reads the data member QQuickPathView * QQuickPathViewAttached::m_view
+    address = self.uglySide.call(
+        'ritual_get_22QQuickPathViewAttached6m_view',
+    )
+    from . import QQuickPathView
+    return QQuickPathView._cuteAt(address)
+
+  @m_metaobject.GET
+  def _getM_metaobject(self) -> Optional[QQmlOpenMetaObject]:
+    """
+    Reads Qt's data member 'QQmlOpenMetaObject *
+    QQuickPathViewAttached::m_metaobject'.
+    """
+    #  reads the data member QQmlOpenMetaObject *
+    #      QQuickPathViewAttached::m_metaobject
+    address = self.uglySide.call(
+        'ritual_get_22QQuickPathViewAttached12m_metaobject',
+    )
+    from ..QtQml import QQmlOpenMetaObject
+    return QQmlOpenMetaObject._cuteAt(address)
+
+  @m_onPath.GET
+  def _getM_onPath(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewAttached::m_onPath'.
+    """
+    #  reads the data member bool QQuickPathViewAttached::m_onPath
+    return self.uglySide.call('ritual_get_22QQuickPathViewAttached8m_onPath')
+
+  @m_isCurrent.GET
+  def _getM_isCurrent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathViewAttached::m_isCurrent'.
+    """
+    #  reads the data member bool QQuickPathViewAttached::m_isCurrent
+    return self.uglySide.call(
+        'ritual_get_22QQuickPathViewAttached11m_isCurrent',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -210,6 +283,76 @@ class QQuickPathViewAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_percent.SET
+  def _setM_percent(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathViewAttached::m_percent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_percent', value, int, float)
+    #  writes the data member qreal QQuickPathViewAttached::m_percent
+    self.uglySide.call(
+        'ritual_set_22QQuickPathViewAttached9m_percent', value,
+    )
+
+  @m_view.SET
+  def _setM_view(self, value: QQuickPathView) -> None:
+    """
+    Writes Qt's data member 'QQuickPathView *
+    QQuickPathViewAttached::m_view'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickPathView
+    if not isinstance(value, (QQuickPathView, NoneType)):
+      raise TypeException('m_view', value, QQuickPathView, NoneType)
+    #  writes the data member QQuickPathView * QQuickPathViewAttached::m_view
+    self.uglySide.call(
+        'ritual_set_22QQuickPathViewAttached6m_view', self._addressOf(value),
+    )
+
+  @m_metaobject.SET
+  def _setM_metaobject(self, value: QQmlOpenMetaObject) -> None:
+    """
+    Writes Qt's data member 'QQmlOpenMetaObject *
+    QQuickPathViewAttached::m_metaobject'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlOpenMetaObject
+    if not isinstance(value, (QQmlOpenMetaObject, NoneType)):
+      raise TypeException(
+          'm_metaobject', value, QQmlOpenMetaObject, NoneType)
+    #  writes the data member QQmlOpenMetaObject *
+    #      QQuickPathViewAttached::m_metaobject
+    self.uglySide.call(
+        'ritual_set_22QQuickPathViewAttached12m_metaobject',
+        self._addressOf(value),
+    )
+
+  @m_onPath.SET
+  def _setM_onPath(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewAttached::m_onPath'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_onPath', value, bool)
+    #  writes the data member bool QQuickPathViewAttached::m_onPath
+    self.uglySide.call('ritual_set_22QQuickPathViewAttached8m_onPath', value)
+
+  @m_isCurrent.SET
+  def _setM_isCurrent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathViewAttached::m_isCurrent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isCurrent', value, bool)
+    #  writes the data member bool QQuickPathViewAttached::m_isCurrent
+    self.uglySide.call(
+        'ritual_set_22QQuickPathViewAttached11m_isCurrent', value,
+    )
 
   @overload(QByteArray, QVariant)
   def setValue(self, name: QByteArray, val: QVariant) -> None:

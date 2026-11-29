@@ -126,3 +126,82 @@ qreal ritual_ZN12QIconPrivate22pixmapDevicePixelRatioEdRK5QSizeS2_(
 #endif  // !defined(QT_NO_ICON)
 
 #endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_ICON)
+#include <QtCore/qatomic.h>
+
+//  QIconPrivate::QIconPrivate(const QIconPrivate &other)
+extern "C" Q_DECL_EXPORT
+QIconPrivate *ritual_ZN12QIconPrivateC1ERKS_(const QIconPrivate *other) {
+  return new QIconPrivate(*other);
+}
+
+//  reads the data member QIconEngine * QIconPrivate::engine
+extern "C" Q_DECL_EXPORT
+QIconEngine *ritual_get_12QIconPrivate6engine(QIconPrivate *self) {
+  return self->engine;
+}
+
+//  writes the data member QIconEngine * QIconPrivate::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIconPrivate6engine(
+    QIconPrivate *self,
+    QIconEngine *value) {
+  self->engine = value;
+}
+
+//  reads the data member QAtomicInt QIconPrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_12QIconPrivate3ref(QIconPrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QIconPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIconPrivate3ref(
+    QIconPrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member int QIconPrivate::serialNum
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QIconPrivate9serialNum(QIconPrivate *self) {
+  return self->serialNum;
+}
+
+//  writes the data member int QIconPrivate::serialNum
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIconPrivate9serialNum(QIconPrivate *self, int value) {
+  self->serialNum = value;
+}
+
+//  reads the data member int QIconPrivate::detach_no
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QIconPrivate9detach_no(QIconPrivate *self) {
+  return self->detach_no;
+}
+
+//  writes the data member int QIconPrivate::detach_no
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIconPrivate9detach_no(QIconPrivate *self, int value) {
+  self->detach_no = value;
+}
+
+//  reads the data member bool QIconPrivate::is_mask
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QIconPrivate7is_mask(QIconPrivate *self) {
+  return self->is_mask;
+}
+
+//  writes the data member bool QIconPrivate::is_mask
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIconPrivate7is_mask(QIconPrivate *self, bool value) {
+  self->is_mask = value;
+}
+
+#endif  // !defined(QT_NO_ICON)

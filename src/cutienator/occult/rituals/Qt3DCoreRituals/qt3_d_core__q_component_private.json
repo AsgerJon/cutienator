@@ -19,6 +19,18 @@
     ],
     "ritual_take_Qt3DCore_QComponentPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_8Qt3DCore17QComponentPrivate11m_shareable": [
+      "bool", "address"
+    ],
+    "ritual_set_8Qt3DCore17QComponentPrivate11m_shareable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8Qt3DCore17QComponentPrivate10m_entities": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore17QComponentPrivate10m_entities": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -505,3 +505,118 @@ QPainterPath::ElementType *ritual_ZNK14QOutlineMapper12elementTypesEv(
     const QOutlineMapper *self) {
   return self->elementTypes();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRect QOutlineMapper::m_clip_rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_14QOutlineMapper11m_clip_rect(QOutlineMapper *self) {
+  return &self->m_clip_rect;
+}
+
+//  writes the data member QRect QOutlineMapper::m_clip_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOutlineMapper11m_clip_rect(
+    QOutlineMapper *self,
+    const QRect *value) {
+  self->m_clip_rect = *value;
+}
+
+//  reads the data member QRectF QOutlineMapper::m_clip_trigger_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_14QOutlineMapper19m_clip_trigger_rect(
+    QOutlineMapper *self) {
+  return &self->m_clip_trigger_rect;
+}
+
+//  writes the data member QRectF QOutlineMapper::m_clip_trigger_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOutlineMapper19m_clip_trigger_rect(
+    QOutlineMapper *self,
+    const QRectF *value) {
+  self->m_clip_trigger_rect = *value;
+}
+
+//  reads the data member QRectF QOutlineMapper::controlPointRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_14QOutlineMapper16controlPointRect(QOutlineMapper *self) {
+  return &self->controlPointRect;
+}
+
+//  writes the data member QRectF QOutlineMapper::controlPointRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOutlineMapper16controlPointRect(
+    QOutlineMapper *self,
+    const QRectF *value) {
+  self->controlPointRect = *value;
+}
+
+//  reads the data member int QOutlineMapper::m_subpath_start
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QOutlineMapper15m_subpath_start(QOutlineMapper *self) {
+  return self->m_subpath_start;
+}
+
+//  writes the data member int QOutlineMapper::m_subpath_start
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOutlineMapper15m_subpath_start(
+    QOutlineMapper *self,
+    int value) {
+  self->m_subpath_start = value;
+}
+
+//  reads the data member QTransform QOutlineMapper::m_transform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_14QOutlineMapper11m_transform(QOutlineMapper *self) {
+  return &self->m_transform;
+}
+
+//  writes the data member QTransform QOutlineMapper::m_transform
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOutlineMapper11m_transform(
+    QOutlineMapper *self,
+    const QTransform *value) {
+  self->m_transform = *value;
+}
+
+//  reads the data member qreal QOutlineMapper::m_curve_threshold
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QOutlineMapper17m_curve_threshold(QOutlineMapper *self) {
+  return self->m_curve_threshold;
+}
+
+//  writes the data member qreal QOutlineMapper::m_curve_threshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOutlineMapper17m_curve_threshold(
+    QOutlineMapper *self,
+    qreal value) {
+  self->m_curve_threshold = value;
+}
+
+//  reads the data member bool QOutlineMapper::m_valid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QOutlineMapper7m_valid(QOutlineMapper *self) {
+  return self->m_valid;
+}
+
+//  writes the data member bool QOutlineMapper::m_valid
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOutlineMapper7m_valid(QOutlineMapper *self, bool value) {
+  self->m_valid = value;
+}
+
+//  reads the data member bool QOutlineMapper::m_in_clip_elements
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QOutlineMapper18m_in_clip_elements(QOutlineMapper *self) {
+  return self->m_in_clip_elements;
+}
+
+//  writes the data member bool QOutlineMapper::m_in_clip_elements
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOutlineMapper18m_in_clip_elements(
+    QOutlineMapper *self,
+    bool value) {
+  self->m_in_clip_elements = value;
+}

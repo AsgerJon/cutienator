@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QJsonParseError
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,7 +53,9 @@ class JsonParser(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::JsonParser that has a ritual and that Python
   can call so far, 1 name in all: 'nextToken'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QV4::JsonParser that
+  Python can read are attributes, 6 in all: 'engine', 'head', 'json', 'end',
+  'nestingLevel', 'lastError'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +66,7 @@ class JsonParser(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  8 of the 11 functions Qt declares: 8 Qt's library has no name for it, and
+  8 of the 12 functions Qt declares: 8 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -103,6 +109,17 @@ class JsonParser(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::JsonParser, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  engine = Field()
+  head = Field()
+  json = Field()
+  end = Field()
+  nestingLevel = Field()
+  lastError = Field()
 
   #  Virtual Variables
 
@@ -110,9 +127,147 @@ class JsonParser(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @engine.GET
+  def _getEngine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine * QV4::JsonParser::engine'.
+    """
+    #  reads the data member ExecutionEngine * QV4::JsonParser::engine
+    address = self.uglySide.call('ritual_get_3QV410JsonParser6engine')
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @head.GET
+  def _getHead(self) -> Optional[QChar]:
+    """
+    Reads Qt's data member 'const QChar * QV4::JsonParser::head'.
+    """
+    #  reads the data member const QChar * QV4::JsonParser::head
+    address = self.uglySide.call('ritual_get_3QV410JsonParser4head')
+    from ..QtCore import QChar
+    return QChar._cuteAt(address)
+
+  @json.GET
+  def _getJson(self) -> Optional[QChar]:
+    """
+    Reads Qt's data member 'const QChar * QV4::JsonParser::json'.
+    """
+    #  reads the data member const QChar * QV4::JsonParser::json
+    address = self.uglySide.call('ritual_get_3QV410JsonParser4json')
+    from ..QtCore import QChar
+    return QChar._cuteAt(address)
+
+  @end.GET
+  def _getEnd(self) -> Optional[QChar]:
+    """
+    Reads Qt's data member 'const QChar * QV4::JsonParser::end'.
+    """
+    #  reads the data member const QChar * QV4::JsonParser::end
+    address = self.uglySide.call('ritual_get_3QV410JsonParser3end')
+    from ..QtCore import QChar
+    return QChar._cuteAt(address)
+
+  @nestingLevel.GET
+  def _getNestingLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::JsonParser::nestingLevel'.
+    """
+    #  reads the data member int QV4::JsonParser::nestingLevel
+    return self.uglySide.call('ritual_get_3QV410JsonParser12nestingLevel')
+
+  @lastError.GET
+  def _getLastError(self) -> QJsonParseError.ParseError:
+    """
+    Reads Qt's data member 'QJsonParseError::ParseError
+    QV4::JsonParser::lastError'.
+    """
+    #  reads the data member QJsonParseError::ParseError
+    #      QV4::JsonParser::lastError
+    return QJsonParseError.ParseError(self.uglySide.call(
+        'ritual_get_3QV410JsonParser9lastError',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.SET
+  def _setEngine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine * QV4::JsonParser::engine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member ExecutionEngine * QV4::JsonParser::engine
+    self.uglySide.call(
+        'ritual_set_3QV410JsonParser6engine', self._addressOf(value),
+    )
+
+  @head.SET
+  def _setHead(self, value: QChar) -> None:
+    """
+    Writes Qt's data member 'const QChar * QV4::JsonParser::head'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QChar
+    if not isinstance(value, (QChar, NoneType)):
+      raise TypeException('head', value, QChar, NoneType)
+    #  writes the data member const QChar * QV4::JsonParser::head
+    self.uglySide.call(
+        'ritual_set_3QV410JsonParser4head', self._addressOf(value),
+    )
+
+  @json.SET
+  def _setJson(self, value: QChar) -> None:
+    """
+    Writes Qt's data member 'const QChar * QV4::JsonParser::json'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QChar
+    if not isinstance(value, (QChar, NoneType)):
+      raise TypeException('json', value, QChar, NoneType)
+    #  writes the data member const QChar * QV4::JsonParser::json
+    self.uglySide.call(
+        'ritual_set_3QV410JsonParser4json', self._addressOf(value),
+    )
+
+  @end.SET
+  def _setEnd(self, value: QChar) -> None:
+    """
+    Writes Qt's data member 'const QChar * QV4::JsonParser::end'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QChar
+    if not isinstance(value, (QChar, NoneType)):
+      raise TypeException('end', value, QChar, NoneType)
+    #  writes the data member const QChar * QV4::JsonParser::end
+    self.uglySide.call(
+        'ritual_set_3QV410JsonParser3end', self._addressOf(value),
+    )
+
+  @nestingLevel.SET
+  def _setNestingLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::JsonParser::nestingLevel'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nestingLevel', value, int)
+    #  writes the data member int QV4::JsonParser::nestingLevel
+    self.uglySide.call('ritual_set_3QV410JsonParser12nestingLevel', value)
+
+  @lastError.SET
+  def _setLastError(self, value: QJsonParseError.ParseError) -> None:
+    """
+    Writes Qt's data member 'QJsonParseError::ParseError
+    QV4::JsonParser::lastError'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QJsonParseError.ParseError):
+      raise TypeException('lastError', value, QJsonParseError.ParseError)
+    #  writes the data member QJsonParseError::ParseError
+    #      QV4::JsonParser::lastError
+    self.uglySide.call('ritual_set_3QV410JsonParser9lastError', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -121,6 +276,18 @@ class JsonParser(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> JsonParser:
+    """
+    Gives a new QV4::JsonParser made by Qt's copy constructor: a C++
+    QV4::JsonParser of its own, which Python owns, holding what this one
+    holds.
+    """
+    return JsonParser(self)
+
+  def __deepcopy__(self, memo: dict) -> JsonParser:
+    """As '__copy__': C++ copies a QV4::JsonParser whole."""
+    return JsonParser(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,6 +329,26 @@ class JsonParser(CuteMixin, metaclass=MetaCute):
     self._noteCreation(JsonParser, lambda: Rituals.call(
         'ritual_ZN3QV410JsonParserC1EPNS_15ExecutionEngineEPK5QChari',
         self._addressOf(engine), self._addressOf(json), length,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: JsonParser) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::JsonParser::JsonParser(const
+    QV4::JsonParser &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-jsonparser.html#JsonParser
+
+    Parameters
+    ----------
+
+    other : JsonParser
+      Passed on as a value: Qt reads the C++ QV4::JsonParser, which stays
+      Python's own.
+    """
+    #  QV4::JsonParser::JsonParser(const QV4::JsonParser &other)
+    self._noteCreation(JsonParser, lambda: Rituals.call(
+        'ritual_ZN3QV410JsonParserC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

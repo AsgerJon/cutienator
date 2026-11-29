@@ -67,3 +67,35 @@ QSemaphore *ritual_ZN18QSemaphoreReleaser6cancelEv(
     QSemaphoreReleaser *self) {
   return self->cancel();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSemaphore * QSemaphoreReleaser::m_sem
+extern "C" Q_DECL_EXPORT
+QSemaphore *ritual_get_18QSemaphoreReleaser5m_sem(QSemaphoreReleaser *self) {
+  return self->m_sem;
+}
+
+//  writes the data member QSemaphore * QSemaphoreReleaser::m_sem
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSemaphoreReleaser5m_sem(
+    QSemaphoreReleaser *self,
+    QSemaphore *value) {
+  self->m_sem = value;
+}
+
+//  reads the data member int QSemaphoreReleaser::m_n
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSemaphoreReleaser3m_n(QSemaphoreReleaser *self) {
+  return self->m_n;
+}
+
+//  writes the data member int QSemaphoreReleaser::m_n
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSemaphoreReleaser3m_n(
+    QSemaphoreReleaser *self,
+    int value) {
+  self->m_n = value;
+}

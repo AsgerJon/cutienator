@@ -17,6 +17,21 @@
     ],
     "ritual_ZNK9QPathEdge11directionToEi": ["int", "address", "int"],
     "ritual_ZNK9QPathEdge6vertexENS_9DirectionE": ["int", "address", "int"],
-    "ritual_ZN9QPathEdgeD1Ev": ["nothing", "address"]
+    "ritual_ZN9QPathEdgeD1Ev": ["nothing", "address"],
+    "ritual_ZN9QPathEdgeC1ERKS_": ["address", "address"],
+    "ritual_get_9QPathEdge4flag": ["int", "address"],
+    "ritual_set_9QPathEdge4flag": ["nothing", "address", "int"],
+    "ritual_get_9QPathEdge8windingA": ["int", "address"],
+    "ritual_set_9QPathEdge8windingA": ["nothing", "address", "int"],
+    "ritual_get_9QPathEdge8windingB": ["int", "address"],
+    "ritual_set_9QPathEdge8windingB": ["nothing", "address", "int"],
+    "ritual_get_9QPathEdge5first": ["int", "address"],
+    "ritual_set_9QPathEdge5first": ["nothing", "address", "int"],
+    "ritual_get_9QPathEdge6second": ["int", "address"],
+    "ritual_set_9QPathEdge6second": ["nothing", "address", "int"],
+    "ritual_get_9QPathEdge5angle": ["double", "address"],
+    "ritual_set_9QPathEdge5angle": ["nothing", "address", "double"],
+    "ritual_get_9QPathEdge8invAngle": ["double", "address"],
+    "ritual_set_9QPathEdge8invAngle": ["nothing", "address", "double"]
   }
 }

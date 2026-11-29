@@ -222,3 +222,117 @@ void ritual_ZN14QOAuth1Private22_q_onTokenRequestErrorEN13QNetworkReply12Network
     QNetworkReply::NetworkError error) {
   self->_q_onTokenRequestError(error);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QOAuth1Private::clientIdentifierSharedKey
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QOAuth1Private25clientIdentifierSharedKey(
+    QOAuth1Private *self) {
+  return new QString(self->clientIdentifierSharedKey);
+}
+
+//  writes the data member QString QOAuth1Private::clientIdentifierSharedKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOAuth1Private25clientIdentifierSharedKey(
+    QOAuth1Private *self,
+    const QString *value) {
+  self->clientIdentifierSharedKey = *value;
+}
+
+//  reads the data member QString QOAuth1Private::tokenSecret
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QOAuth1Private11tokenSecret(QOAuth1Private *self) {
+  return new QString(self->tokenSecret);
+}
+
+//  writes the data member QString QOAuth1Private::tokenSecret
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOAuth1Private11tokenSecret(
+    QOAuth1Private *self,
+    const QString *value) {
+  self->tokenSecret = *value;
+}
+
+//  reads the data member QString QOAuth1Private::verifier
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QOAuth1Private8verifier(QOAuth1Private *self) {
+  return new QString(self->verifier);
+}
+
+//  writes the data member QString QOAuth1Private::verifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOAuth1Private8verifier(
+    QOAuth1Private *self,
+    const QString *value) {
+  self->verifier = *value;
+}
+
+//  reads the data member QUrl QOAuth1Private::temporaryCredentialsUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_14QOAuth1Private23temporaryCredentialsUrl(
+    QOAuth1Private *self) {
+  return &self->temporaryCredentialsUrl;
+}
+
+//  writes the data member QUrl QOAuth1Private::temporaryCredentialsUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOAuth1Private23temporaryCredentialsUrl(
+    QOAuth1Private *self,
+    const QUrl *value) {
+  self->temporaryCredentialsUrl = *value;
+}
+
+//  reads the data member QUrl QOAuth1Private::tokenCredentialsUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_14QOAuth1Private19tokenCredentialsUrl(
+    QOAuth1Private *self) {
+  return &self->tokenCredentialsUrl;
+}
+
+//  writes the data member QUrl QOAuth1Private::tokenCredentialsUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOAuth1Private19tokenCredentialsUrl(
+    QOAuth1Private *self,
+    const QUrl *value) {
+  self->tokenCredentialsUrl = *value;
+}
+
+//  reads the data member QOAuth1::SignatureMethod
+//      QOAuth1Private::signatureMethod
+extern "C" Q_DECL_EXPORT
+QOAuth1::SignatureMethod ritual_get_14QOAuth1Private15signatureMethod(
+    QOAuth1Private *self) {
+  return self->signatureMethod;
+}
+
+//  writes the data member QOAuth1::SignatureMethod
+//      QOAuth1Private::signatureMethod
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOAuth1Private15signatureMethod(
+    QOAuth1Private *self,
+    QOAuth1::SignatureMethod value) {
+  self->signatureMethod = value;
+}
+
+//  reads the data member const QString QOAuth1Private::oauthVersion
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QOAuth1Private12oauthVersion(QOAuth1Private *self) {
+  return new QString(self->oauthVersion);
+}
+
+//  reads the data member bool QOAuth1Private::tokenRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QOAuth1Private14tokenRequested(QOAuth1Private *self) {
+  return self->tokenRequested;
+}
+
+//  writes the data member bool QOAuth1Private::tokenRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOAuth1Private14tokenRequested(
+    QOAuth1Private *self,
+    bool value) {
+  self->tokenRequested = value;
+}

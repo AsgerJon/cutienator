@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -112,7 +115,25 @@ class QQuickGraphsBars(QQuickGraphsItem):
   'deleteBarItemHolders', 'createTexture', 'updateSelectedBar',
   'resetClickedStatus', 'removeSlicedBarModels', 'updateBarSpecs',
   'updateBarSeriesMargin', 'adjustSelectionPosition'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QQuickGraphsBars
+  that Python can read are attributes, 58 in all: 'm_changeTracker',
+  'm_changedItems', 'm_changedRows', 'm_primarySeries',
+  'm_isMultiSeriesUniform', 'm_isBarSpecRelative', 'm_barThicknessRatio',
+  'm_barSpacing', 'm_floorLevel', 'm_barSeriesMargin', 'm_cachedRowCount',
+  'm_cachedColumnCount', 'm_minRow', 'm_maxRow', 'm_minCol', 'm_maxCol',
+  'm_newRows', 'm_newCols', 'm_maxSceneSize', 'm_rowWidth', 'm_columnDepth',
+  'm_maxDimension', 'm_scaleFactor', 'm_xScaleFactor', 'm_zScaleFactor',
+  'm_cachedBarSeriesMargin', 'm_cachedBarThickness', 'm_cachedBarSpacing',
+  'm_xScale', 'm_yScale', 'm_zScale', 'm_vBackgroundMargin',
+  'm_hBackgroundMargin', 'm_hasNegativeValues', 'm_noZeroInRange',
+  'm_actualFloorLevel', 'm_heightNormalizer', 'm_backgroundAdjustment',
+  'm_floorBackground', 'm_floorBackgroundScale', 'm_floorBackgroundRotation',
+  'm_selectedBarSeries', 'm_selectedBar', 'm_selectedBarPos', 'm_meshType',
+  'm_smooth', 'm_keepSeriesUniform', 'm_hasHighlightTexture',
+  'm_seriesScaleX', 'm_seriesScaleZ', 'm_seriesStep', 'm_seriesStart',
+  'm_zeroPosition', 'm_visibleSeriesCount', 'm_highlightTexture',
+  'm_multiHighlightTexture', 'm_selectionDirty', 'm_grabresult'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -190,9 +211,10 @@ class QQuickGraphsBars(QQuickGraphsItem):
     What exists
     -----------
 
-    No function of Qt's QQuickGraphsBars::ChangeItem yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQuickGraphsBars::ChangeItem yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickGraphsBars::ChangeItem that Python can read are attributes, 2 in
+    all: 'series', 'point'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -237,6 +259,14 @@ class QQuickGraphsBars(QQuickGraphsItem):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickGraphsBars::ChangeItem, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    series = Field()
+    point = Field()
 
     #  Virtual Variables
 
@@ -244,9 +274,70 @@ class QQuickGraphsBars(QQuickGraphsItem):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @series.GET
+    def _getSeries(self) -> Optional[QBar3DSeries]:
+      """
+      Reads Qt's data member 'QBar3DSeries *
+      QQuickGraphsBars::ChangeItem::series'.
+      """
+      #  reads the data member QBar3DSeries *
+      #      QQuickGraphsBars::ChangeItem::series
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars10ChangeItem6series',
+      )
+      from . import QBar3DSeries
+      return QBar3DSeries._cuteAt(address)
+
+    @point.GET
+    def _getPoint(self) -> QPoint:
+      """
+      Reads Qt's data member 'QPoint QQuickGraphsBars::ChangeItem::point' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickGraphsBars::ChangeItem. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPoint QQuickGraphsBars::ChangeItem::point
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars10ChangeItem5point',
+      )
+      from ..QtCore import QPoint
+      return QPoint._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @series.SET
+    def _setSeries(self, value: QBar3DSeries) -> None:
+      """
+      Writes Qt's data member 'QBar3DSeries *
+      QQuickGraphsBars::ChangeItem::series'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QBar3DSeries
+      if not isinstance(value, (QBar3DSeries, NoneType)):
+        raise TypeException('series', value, QBar3DSeries, NoneType)
+      #  writes the data member QBar3DSeries *
+      #      QQuickGraphsBars::ChangeItem::series
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars10ChangeItem6series',
+          self._addressOf(value),
+      )
+
+    @point.SET
+    def _setPoint(self, value: QPoint) -> None:
+      """
+      Writes Qt's data member 'QPoint QQuickGraphsBars::ChangeItem::point'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPoint
+      if not isinstance(value, QPoint):
+        raise TypeException('point', value, QPoint)
+      #  writes the data member QPoint QQuickGraphsBars::ChangeItem::point
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars10ChangeItem5point',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,9 +347,61 @@ class QQuickGraphsBars(QQuickGraphsItem):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ChangeItem:
+      """
+      Gives a new QQuickGraphsBars::ChangeItem made by Qt's copy constructor:
+      a C++ QQuickGraphsBars::ChangeItem of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQuickGraphsBars.ChangeItem(self)
+
+    def __deepcopy__(self, memo: dict) -> ChangeItem:
+      """As '__copy__': C++ copies a QQuickGraphsBars::ChangeItem whole."""
+      return QQuickGraphsBars.ChangeItem(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsBars::ChangeItem::ChangeItem()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsbars-changeitem.html#ChangeItem
+      """
+      #  QQuickGraphsBars::ChangeItem::ChangeItem()
+      self._noteCreation(QQuickGraphsBars.ChangeItem, lambda: Rituals.call(
+          'ritual_ZN16QQuickGraphsBars10ChangeItemC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickGraphsBars.ChangeItem) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsBars::ChangeItem::ChangeItem(const
+      QQuickGraphsBars::ChangeItem &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsbars-changeitem.html#ChangeItem
+
+      Parameters
+      ----------
+
+      other : QQuickGraphsBars.ChangeItem
+        Passed on as a value: Qt reads the C++ QQuickGraphsBars::ChangeItem,
+        which stays Python's own.
+      """
+      #  QQuickGraphsBars::ChangeItem::ChangeItem(const
+      #      QQuickGraphsBars::ChangeItem &other)
+      self._noteCreation(QQuickGraphsBars.ChangeItem, lambda: Rituals.call(
+          'ritual_ZN16QQuickGraphsBars10ChangeItemC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,6 +423,19 @@ class QQuickGraphsBars(QQuickGraphsItem):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QQuickGraphsBars::ChangeItem>': the list of
+  #  QQuickGraphsBars::ChangeItem, which 'QList[ChangeItem]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QQuickGraphsBars::ChangeItem.
+  QList.createKind(
+      ChangeItem, 'value',
+      make='ritual_list_make_QQuickGraphsBars__ChangeItem',
+      add='ritual_list_add_QQuickGraphsBars__ChangeItem',
+      size='ritual_list_size_QQuickGraphsBars__ChangeItem',
+      at='ritual_list_at_QQuickGraphsBars__ChangeItem',
+      drop='ritual_list_drop_QQuickGraphsBars__ChangeItem',
+  )
+
   class ChangeRow(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QQuickGraphsBars::ChangeRow: a plain Python object
@@ -293,9 +449,10 @@ class QQuickGraphsBars(QQuickGraphsItem):
     What exists
     -----------
 
-    No function of Qt's QQuickGraphsBars::ChangeRow yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQuickGraphsBars::ChangeRow yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickGraphsBars::ChangeRow that Python can read are attributes, 2 in
+    all: 'series', 'row'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -340,6 +497,14 @@ class QQuickGraphsBars(QQuickGraphsItem):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickGraphsBars::ChangeRow, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    series = Field()
+    row = Field()
 
     #  Virtual Variables
 
@@ -347,9 +512,63 @@ class QQuickGraphsBars(QQuickGraphsItem):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @series.GET
+    def _getSeries(self) -> Optional[QBar3DSeries]:
+      """
+      Reads Qt's data member 'QBar3DSeries *
+      QQuickGraphsBars::ChangeRow::series'.
+      """
+      #  reads the data member QBar3DSeries *
+      #      QQuickGraphsBars::ChangeRow::series
+      address = self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars9ChangeRow6series',
+      )
+      from . import QBar3DSeries
+      return QBar3DSeries._cuteAt(address)
+
+    @row.GET
+    def _getRow(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype QQuickGraphsBars::ChangeRow::row'.
+      """
+      #  reads the data member qsizetype QQuickGraphsBars::ChangeRow::row
+      return self.uglySide.call(
+          'ritual_get_16QQuickGraphsBars9ChangeRow3row',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @series.SET
+    def _setSeries(self, value: QBar3DSeries) -> None:
+      """
+      Writes Qt's data member 'QBar3DSeries *
+      QQuickGraphsBars::ChangeRow::series'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QBar3DSeries
+      if not isinstance(value, (QBar3DSeries, NoneType)):
+        raise TypeException('series', value, QBar3DSeries, NoneType)
+      #  writes the data member QBar3DSeries *
+      #      QQuickGraphsBars::ChangeRow::series
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars9ChangeRow6series',
+          self._addressOf(value),
+      )
+
+    @row.SET
+    def _setRow(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype QQuickGraphsBars::ChangeRow::row'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('row', value, int)
+      #  writes the data member qsizetype QQuickGraphsBars::ChangeRow::row
+      self.uglySide.call(
+          'ritual_set_16QQuickGraphsBars9ChangeRow3row', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,9 +578,60 @@ class QQuickGraphsBars(QQuickGraphsItem):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ChangeRow:
+      """
+      Gives a new QQuickGraphsBars::ChangeRow made by Qt's copy constructor:
+      a C++ QQuickGraphsBars::ChangeRow of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQuickGraphsBars.ChangeRow(self)
+
+    def __deepcopy__(self, memo: dict) -> ChangeRow:
+      """As '__copy__': C++ copies a QQuickGraphsBars::ChangeRow whole."""
+      return QQuickGraphsBars.ChangeRow(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsBars::ChangeRow::ChangeRow()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsbars-changerow.html#ChangeRow
+      """
+      #  QQuickGraphsBars::ChangeRow::ChangeRow()
+      self._noteCreation(QQuickGraphsBars.ChangeRow, lambda: Rituals.call(
+          'ritual_ZN16QQuickGraphsBars9ChangeRowC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickGraphsBars.ChangeRow) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsBars::ChangeRow::ChangeRow(const
+      QQuickGraphsBars::ChangeRow &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsbars-changerow.html#ChangeRow
+
+      Parameters
+      ----------
+
+      other : QQuickGraphsBars.ChangeRow
+        Passed on as a value: Qt reads the C++ QQuickGraphsBars::ChangeRow,
+        which stays Python's own.
+      """
+      #  QQuickGraphsBars::ChangeRow::ChangeRow(const
+      #      QQuickGraphsBars::ChangeRow &other)
+      self._noteCreation(QQuickGraphsBars.ChangeRow, lambda: Rituals.call(
+          'ritual_ZN16QQuickGraphsBars9ChangeRowC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -382,6 +652,19 @@ class QQuickGraphsBars(QQuickGraphsItem):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuickGraphsBars::ChangeRow>': the list of
+  #  QQuickGraphsBars::ChangeRow, which 'QList[ChangeRow]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QQuickGraphsBars::ChangeRow.
+  QList.createKind(
+      ChangeRow, 'value',
+      make='ritual_list_make_QQuickGraphsBars__ChangeRow',
+      add='ritual_list_add_QQuickGraphsBars__ChangeRow',
+      size='ritual_list_size_QQuickGraphsBars__ChangeRow',
+      at='ritual_list_at_QQuickGraphsBars__ChangeRow',
+      drop='ritual_list_drop_QQuickGraphsBars__ChangeRow',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -469,12 +752,704 @@ class QQuickGraphsBars(QQuickGraphsItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGraphsBars, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_changeTracker = Field()
+  m_changedItems = Field()
+  m_changedRows = Field()
+  m_primarySeries = Field()
+  m_isMultiSeriesUniform = Field()
+  m_isBarSpecRelative = Field()
+  m_barThicknessRatio = Field()
+  m_barSpacing = Field()
+  m_floorLevel = Field()
+  m_barSeriesMargin = Field()
+  m_cachedRowCount = Field()
+  m_cachedColumnCount = Field()
+  m_minRow = Field()
+  m_maxRow = Field()
+  m_minCol = Field()
+  m_maxCol = Field()
+  m_newRows = Field()
+  m_newCols = Field()
+  m_maxSceneSize = Field()
+  m_rowWidth = Field()
+  m_columnDepth = Field()
+  m_maxDimension = Field()
+  m_scaleFactor = Field()
+  m_xScaleFactor = Field()
+  m_zScaleFactor = Field()
+  m_cachedBarSeriesMargin = Field()
+  m_cachedBarThickness = Field()
+  m_cachedBarSpacing = Field()
+  m_xScale = Field()
+  m_yScale = Field()
+  m_zScale = Field()
+  m_vBackgroundMargin = Field()
+  m_hBackgroundMargin = Field()
+  m_hasNegativeValues = Field()
+  m_noZeroInRange = Field()
+  m_actualFloorLevel = Field()
+  m_heightNormalizer = Field()
+  m_backgroundAdjustment = Field()
+  m_floorBackground = Field()
+  m_floorBackgroundScale = Field()
+  m_floorBackgroundRotation = Field()
+  m_selectedBarSeries = Field()
+  m_selectedBar = Field()
+  m_selectedBarPos = Field()
+  m_meshType = Field()
+  m_smooth = Field()
+  m_keepSeriesUniform = Field()
+  m_hasHighlightTexture = Field()
+  m_seriesScaleX = Field()
+  m_seriesScaleZ = Field()
+  m_seriesStep = Field()
+  m_seriesStart = Field()
+  m_zeroPosition = Field()
+  m_visibleSeriesCount = Field()
+  m_highlightTexture = Field()
+  m_multiHighlightTexture = Field()
+  m_selectionDirty = Field()
+  m_grabresult = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_changeTracker.GET
+  def _getM_changeTracker(self) -> Bars3DChangeBitField:
+    """
+    Reads Qt's data member 'Bars3DChangeBitField
+    QQuickGraphsBars::m_changeTracker' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickGraphsBars. It keeps this object alive while it is held.
+    """
+    #  reads the data member Bars3DChangeBitField
+    #      QQuickGraphsBars::m_changeTracker
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars15m_changeTracker',
+    )
+    from . import Bars3DChangeBitField
+    return Bars3DChangeBitField._cuteInside(address, self)
+
+  @m_changedItems.GET
+  def _getM_changedItems(self) -> QList[ChangeItem]:
+    """
+    Reads Qt's data member 'QList<QQuickGraphsBars::ChangeItem>
+    QQuickGraphsBars::m_changedItems' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickGraphsBars. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ChangeItem>
+    #      QQuickGraphsBars::m_changedItems
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars14m_changedItems',
+    )
+    return QList[QQuickGraphsBars.ChangeItem]._cuteInside(address, self)
+
+  @m_changedRows.GET
+  def _getM_changedRows(self) -> QList[ChangeRow]:
+    """
+    Reads Qt's data member 'QList<QQuickGraphsBars::ChangeRow>
+    QQuickGraphsBars::m_changedRows' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickGraphsBars. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ChangeRow> QQuickGraphsBars::m_changedRows
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars13m_changedRows',
+    )
+    return QList[QQuickGraphsBars.ChangeRow]._cuteInside(address, self)
+
+  @m_primarySeries.GET
+  def _getM_primarySeries(self) -> Optional[QBar3DSeries]:
+    """
+    Reads Qt's data member 'QBar3DSeries *
+    QQuickGraphsBars::m_primarySeries'.
+    """
+    #  reads the data member QBar3DSeries * QQuickGraphsBars::m_primarySeries
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars15m_primarySeries',
+    )
+    from . import QBar3DSeries
+    return QBar3DSeries._cuteAt(address)
+
+  @m_isMultiSeriesUniform.GET
+  def _getM_isMultiSeriesUniform(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsBars::m_isMultiSeriesUniform'.
+    """
+    #  reads the data member bool QQuickGraphsBars::m_isMultiSeriesUniform
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars22m_isMultiSeriesUniform',
+    )
+
+  @m_isBarSpecRelative.GET
+  def _getM_isBarSpecRelative(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsBars::m_isBarSpecRelative'.
+    """
+    #  reads the data member bool QQuickGraphsBars::m_isBarSpecRelative
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars19m_isBarSpecRelative',
+    )
+
+  @m_barThicknessRatio.GET
+  def _getM_barThicknessRatio(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_barThicknessRatio'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_barThicknessRatio
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars19m_barThicknessRatio',
+    )
+
+  @m_barSpacing.GET
+  def _getM_barSpacing(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QQuickGraphsBars::m_barSpacing' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickGraphsBars. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSizeF QQuickGraphsBars::m_barSpacing
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars12m_barSpacing',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_floorLevel.GET
+  def _getM_floorLevel(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_floorLevel'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_floorLevel
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars12m_floorLevel')
+
+  @m_barSeriesMargin.GET
+  def _getM_barSeriesMargin(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QQuickGraphsBars::m_barSeriesMargin' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsBars. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSizeF QQuickGraphsBars::m_barSeriesMargin
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars17m_barSeriesMargin',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_cachedRowCount.GET
+  def _getM_cachedRowCount(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QQuickGraphsBars::m_cachedRowCount'.
+    """
+    #  reads the data member qsizetype QQuickGraphsBars::m_cachedRowCount
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars16m_cachedRowCount',
+    )
+
+  @m_cachedColumnCount.GET
+  def _getM_cachedColumnCount(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QQuickGraphsBars::m_cachedColumnCount'.
+    """
+    #  reads the data member qsizetype QQuickGraphsBars::m_cachedColumnCount
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars19m_cachedColumnCount',
+    )
+
+  @m_minRow.GET
+  def _getM_minRow(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QQuickGraphsBars::m_minRow'.
+    """
+    #  reads the data member qsizetype QQuickGraphsBars::m_minRow
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars8m_minRow')
+
+  @m_maxRow.GET
+  def _getM_maxRow(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QQuickGraphsBars::m_maxRow'.
+    """
+    #  reads the data member qsizetype QQuickGraphsBars::m_maxRow
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars8m_maxRow')
+
+  @m_minCol.GET
+  def _getM_minCol(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QQuickGraphsBars::m_minCol'.
+    """
+    #  reads the data member qsizetype QQuickGraphsBars::m_minCol
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars8m_minCol')
+
+  @m_maxCol.GET
+  def _getM_maxCol(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QQuickGraphsBars::m_maxCol'.
+    """
+    #  reads the data member qsizetype QQuickGraphsBars::m_maxCol
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars8m_maxCol')
+
+  @m_newRows.GET
+  def _getM_newRows(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QQuickGraphsBars::m_newRows'.
+    """
+    #  reads the data member qsizetype QQuickGraphsBars::m_newRows
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars9m_newRows')
+
+  @m_newCols.GET
+  def _getM_newCols(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QQuickGraphsBars::m_newCols'.
+    """
+    #  reads the data member qsizetype QQuickGraphsBars::m_newCols
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars9m_newCols')
+
+  @m_maxSceneSize.GET
+  def _getM_maxSceneSize(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_maxSceneSize'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_maxSceneSize
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars14m_maxSceneSize',
+    )
+
+  @m_rowWidth.GET
+  def _getM_rowWidth(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_rowWidth'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_rowWidth
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars10m_rowWidth')
+
+  @m_columnDepth.GET
+  def _getM_columnDepth(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_columnDepth'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_columnDepth
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars13m_columnDepth')
+
+  @m_maxDimension.GET
+  def _getM_maxDimension(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_maxDimension'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_maxDimension
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars14m_maxDimension',
+    )
+
+  @m_scaleFactor.GET
+  def _getM_scaleFactor(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_scaleFactor'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_scaleFactor
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars13m_scaleFactor')
+
+  @m_xScaleFactor.GET
+  def _getM_xScaleFactor(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_xScaleFactor'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_xScaleFactor
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars14m_xScaleFactor',
+    )
+
+  @m_zScaleFactor.GET
+  def _getM_zScaleFactor(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_zScaleFactor'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_zScaleFactor
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars14m_zScaleFactor',
+    )
+
+  @m_cachedBarSeriesMargin.GET
+  def _getM_cachedBarSeriesMargin(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QQuickGraphsBars::m_cachedBarSeriesMargin'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsBars. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSizeF QQuickGraphsBars::m_cachedBarSeriesMargin
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars23m_cachedBarSeriesMargin',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_cachedBarThickness.GET
+  def _getM_cachedBarThickness(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QQuickGraphsBars::m_cachedBarThickness' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsBars. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSizeF QQuickGraphsBars::m_cachedBarThickness
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars20m_cachedBarThickness',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_cachedBarSpacing.GET
+  def _getM_cachedBarSpacing(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QQuickGraphsBars::m_cachedBarSpacing' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsBars. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSizeF QQuickGraphsBars::m_cachedBarSpacing
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars18m_cachedBarSpacing',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_xScale.GET
+  def _getM_xScale(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_xScale'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_xScale
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars8m_xScale')
+
+  @m_yScale.GET
+  def _getM_yScale(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_yScale'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_yScale
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars8m_yScale')
+
+  @m_zScale.GET
+  def _getM_zScale(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_zScale'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_zScale
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars8m_zScale')
+
+  @m_vBackgroundMargin.GET
+  def _getM_vBackgroundMargin(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_vBackgroundMargin'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_vBackgroundMargin
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars19m_vBackgroundMargin',
+    )
+
+  @m_hBackgroundMargin.GET
+  def _getM_hBackgroundMargin(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_hBackgroundMargin'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_hBackgroundMargin
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars19m_hBackgroundMargin',
+    )
+
+  @m_hasNegativeValues.GET
+  def _getM_hasNegativeValues(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsBars::m_hasNegativeValues'.
+    """
+    #  reads the data member bool QQuickGraphsBars::m_hasNegativeValues
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars19m_hasNegativeValues',
+    )
+
+  @m_noZeroInRange.GET
+  def _getM_noZeroInRange(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsBars::m_noZeroInRange'.
+    """
+    #  reads the data member bool QQuickGraphsBars::m_noZeroInRange
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars15m_noZeroInRange',
+    )
+
+  @m_actualFloorLevel.GET
+  def _getM_actualFloorLevel(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_actualFloorLevel'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_actualFloorLevel
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars18m_actualFloorLevel',
+    )
+
+  @m_heightNormalizer.GET
+  def _getM_heightNormalizer(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_heightNormalizer'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_heightNormalizer
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars18m_heightNormalizer',
+    )
+
+  @m_backgroundAdjustment.GET
+  def _getM_backgroundAdjustment(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_backgroundAdjustment'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_backgroundAdjustment
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars22m_backgroundAdjustment',
+    )
+
+  @m_floorBackground.GET
+  def _getM_floorBackground(self) -> Optional[QQuick3DModel]:
+    """
+    Reads Qt's data member 'QQuick3DModel *
+    QQuickGraphsBars::m_floorBackground'.
+    """
+    #  reads the data member QQuick3DModel *
+    #      QQuickGraphsBars::m_floorBackground
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars17m_floorBackground',
+    )
+    from ..QtQuick3D import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @m_floorBackgroundScale.GET
+  def _getM_floorBackgroundScale(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuickGraphsBars::m_floorBackgroundScale'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuickGraphsBars::m_floorBackgroundScale
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars22m_floorBackgroundScale',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_floorBackgroundRotation.GET
+  def _getM_floorBackgroundRotation(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuickGraphsBars::m_floorBackgroundRotation'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuickGraphsBars::m_floorBackgroundRotation
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars25m_floorBackgroundRotation',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_selectedBarSeries.GET
+  def _getM_selectedBarSeries(self) -> Optional[QBar3DSeries]:
+    """
+    Reads Qt's data member 'QBar3DSeries *
+    QQuickGraphsBars::m_selectedBarSeries'.
+    """
+    #  reads the data member QBar3DSeries *
+    #      QQuickGraphsBars::m_selectedBarSeries
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars19m_selectedBarSeries',
+    )
+    from . import QBar3DSeries
+    return QBar3DSeries._cuteAt(address)
+
+  @m_selectedBar.GET
+  def _getM_selectedBar(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QQuickGraphsBars::m_selectedBar' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickGraphsBars. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint QQuickGraphsBars::m_selectedBar
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars13m_selectedBar',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_selectedBarPos.GET
+  def _getM_selectedBarPos(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuickGraphsBars::m_selectedBarPos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsBars. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QQuickGraphsBars::m_selectedBarPos
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars16m_selectedBarPos',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_meshType.GET
+  def _getM_meshType(self) -> QAbstract3DSeries.Mesh:
+    """
+    Reads Qt's data member 'QAbstract3DSeries::Mesh
+    QQuickGraphsBars::m_meshType'.
+    """
+    #  reads the data member QAbstract3DSeries::Mesh
+    #      QQuickGraphsBars::m_meshType
+    return QAbstract3DSeries.Mesh(self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars10m_meshType',
+    ))
+
+  @m_smooth.GET
+  def _getM_smooth(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsBars::m_smooth'.
+    """
+    #  reads the data member bool QQuickGraphsBars::m_smooth
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars8m_smooth')
+
+  @m_keepSeriesUniform.GET
+  def _getM_keepSeriesUniform(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsBars::m_keepSeriesUniform'.
+    """
+    #  reads the data member bool QQuickGraphsBars::m_keepSeriesUniform
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars19m_keepSeriesUniform',
+    )
+
+  @m_hasHighlightTexture.GET
+  def _getM_hasHighlightTexture(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsBars::m_hasHighlightTexture'.
+    """
+    #  reads the data member bool QQuickGraphsBars::m_hasHighlightTexture
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars21m_hasHighlightTexture',
+    )
+
+  @m_seriesScaleX.GET
+  def _getM_seriesScaleX(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_seriesScaleX'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_seriesScaleX
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars14m_seriesScaleX',
+    )
+
+  @m_seriesScaleZ.GET
+  def _getM_seriesScaleZ(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_seriesScaleZ'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_seriesScaleZ
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars14m_seriesScaleZ',
+    )
+
+  @m_seriesStep.GET
+  def _getM_seriesStep(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_seriesStep'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_seriesStep
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars12m_seriesStep')
+
+  @m_seriesStart.GET
+  def _getM_seriesStart(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_seriesStart'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_seriesStart
+    return self.uglySide.call('ritual_get_16QQuickGraphsBars13m_seriesStart')
+
+  @m_zeroPosition.GET
+  def _getM_zeroPosition(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsBars::m_zeroPosition'.
+    """
+    #  reads the data member float QQuickGraphsBars::m_zeroPosition
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars14m_zeroPosition',
+    )
+
+  @m_visibleSeriesCount.GET
+  def _getM_visibleSeriesCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGraphsBars::m_visibleSeriesCount'.
+    """
+    #  reads the data member int QQuickGraphsBars::m_visibleSeriesCount
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars20m_visibleSeriesCount',
+    )
+
+  @m_highlightTexture.GET
+  def _getM_highlightTexture(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuickGraphsBars::m_highlightTexture'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuickGraphsBars::m_highlightTexture
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars18m_highlightTexture',
+    )
+    from ..QtQuick3D import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_multiHighlightTexture.GET
+  def _getM_multiHighlightTexture(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuickGraphsBars::m_multiHighlightTexture'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuickGraphsBars::m_multiHighlightTexture
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars23m_multiHighlightTexture',
+    )
+    from ..QtQuick3D import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_selectionDirty.GET
+  def _getM_selectionDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsBars::m_selectionDirty'.
+    """
+    #  reads the data member bool QQuickGraphsBars::m_selectionDirty
+    return self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars16m_selectionDirty',
+    )
+
+  @m_grabresult.GET
+  def _getM_grabresult(self) -> Optional[QImage]:
+    """
+    Reads Qt's data member 'QImage * QQuickGraphsBars::m_grabresult'.
+    """
+    #  reads the data member QImage * QQuickGraphsBars::m_grabresult
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsBars12m_grabresult',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -711,6 +1686,796 @@ class QQuickGraphsBars(QQuickGraphsItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_changeTracker.SET
+  def _setM_changeTracker(self, value: Bars3DChangeBitField) -> None:
+    """
+    Writes Qt's data member 'Bars3DChangeBitField
+    QQuickGraphsBars::m_changeTracker'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import Bars3DChangeBitField
+    if not isinstance(value, Bars3DChangeBitField):
+      raise TypeException('m_changeTracker', value, Bars3DChangeBitField)
+    #  writes the data member Bars3DChangeBitField
+    #      QQuickGraphsBars::m_changeTracker
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars15m_changeTracker',
+        self._valueOf(value),
+    )
+
+  @m_changedItems.SET
+  def _setM_changedItems(self, value: QList[ChangeItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickGraphsBars::ChangeItem>
+    QQuickGraphsBars::m_changedItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickGraphsBars.ChangeItem](value)
+    if not isinstance(value, QList[QQuickGraphsBars.ChangeItem]):
+      raise TypeException(
+          'm_changedItems', value, QList[QQuickGraphsBars.ChangeItem])
+    #  writes the data member QList<ChangeItem>
+    #      QQuickGraphsBars::m_changedItems
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars14m_changedItems',
+        self._valueOf(value),
+    )
+
+  @m_changedRows.SET
+  def _setM_changedRows(self, value: QList[ChangeRow]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickGraphsBars::ChangeRow>
+    QQuickGraphsBars::m_changedRows'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickGraphsBars.ChangeRow](value)
+    if not isinstance(value, QList[QQuickGraphsBars.ChangeRow]):
+      raise TypeException(
+          'm_changedRows', value, QList[QQuickGraphsBars.ChangeRow])
+    #  writes the data member QList<ChangeRow>
+    #      QQuickGraphsBars::m_changedRows
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars13m_changedRows', self._valueOf(value),
+    )
+
+  @m_primarySeries.SET
+  def _setM_primarySeries(self, value: QBar3DSeries) -> None:
+    """
+    Writes Qt's data member 'QBar3DSeries *
+    QQuickGraphsBars::m_primarySeries'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QBar3DSeries
+    if not isinstance(value, (QBar3DSeries, NoneType)):
+      raise TypeException('m_primarySeries', value, QBar3DSeries, NoneType)
+    #  writes the data member QBar3DSeries *
+    #      QQuickGraphsBars::m_primarySeries
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars15m_primarySeries',
+        self._addressOf(value),
+    )
+
+  @m_isMultiSeriesUniform.SET
+  def _setM_isMultiSeriesUniform(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsBars::m_isMultiSeriesUniform'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isMultiSeriesUniform', value, bool)
+    #  writes the data member bool QQuickGraphsBars::m_isMultiSeriesUniform
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars22m_isMultiSeriesUniform', value,
+    )
+
+  @m_isBarSpecRelative.SET
+  def _setM_isBarSpecRelative(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsBars::m_isBarSpecRelative'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isBarSpecRelative', value, bool)
+    #  writes the data member bool QQuickGraphsBars::m_isBarSpecRelative
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars19m_isBarSpecRelative', value,
+    )
+
+  @m_barThicknessRatio.SET
+  def _setM_barThicknessRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_barThicknessRatio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_barThicknessRatio', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_barThicknessRatio
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars19m_barThicknessRatio', value,
+    )
+
+  @m_barSpacing.SET
+  def _setM_barSpacing(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QQuickGraphsBars::m_barSpacing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_barSpacing', value, QSizeF)
+    #  writes the data member QSizeF QQuickGraphsBars::m_barSpacing
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars12m_barSpacing', self._valueOf(value),
+    )
+
+  @m_floorLevel.SET
+  def _setM_floorLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_floorLevel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_floorLevel', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_floorLevel
+    self.uglySide.call('ritual_set_16QQuickGraphsBars12m_floorLevel', value)
+
+  @m_barSeriesMargin.SET
+  def _setM_barSeriesMargin(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QQuickGraphsBars::m_barSeriesMargin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_barSeriesMargin', value, QSizeF)
+    #  writes the data member QSizeF QQuickGraphsBars::m_barSeriesMargin
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars17m_barSeriesMargin',
+        self._valueOf(value),
+    )
+
+  @m_cachedRowCount.SET
+  def _setM_cachedRowCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QQuickGraphsBars::m_cachedRowCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cachedRowCount', value, int)
+    #  writes the data member qsizetype QQuickGraphsBars::m_cachedRowCount
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars16m_cachedRowCount', value,
+    )
+
+  @m_cachedColumnCount.SET
+  def _setM_cachedColumnCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QQuickGraphsBars::m_cachedColumnCount'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cachedColumnCount', value, int)
+    #  writes the data member qsizetype QQuickGraphsBars::m_cachedColumnCount
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars19m_cachedColumnCount', value,
+    )
+
+  @m_minRow.SET
+  def _setM_minRow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QQuickGraphsBars::m_minRow'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_minRow', value, int)
+    #  writes the data member qsizetype QQuickGraphsBars::m_minRow
+    self.uglySide.call('ritual_set_16QQuickGraphsBars8m_minRow', value)
+
+  @m_maxRow.SET
+  def _setM_maxRow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QQuickGraphsBars::m_maxRow'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxRow', value, int)
+    #  writes the data member qsizetype QQuickGraphsBars::m_maxRow
+    self.uglySide.call('ritual_set_16QQuickGraphsBars8m_maxRow', value)
+
+  @m_minCol.SET
+  def _setM_minCol(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QQuickGraphsBars::m_minCol'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_minCol', value, int)
+    #  writes the data member qsizetype QQuickGraphsBars::m_minCol
+    self.uglySide.call('ritual_set_16QQuickGraphsBars8m_minCol', value)
+
+  @m_maxCol.SET
+  def _setM_maxCol(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QQuickGraphsBars::m_maxCol'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxCol', value, int)
+    #  writes the data member qsizetype QQuickGraphsBars::m_maxCol
+    self.uglySide.call('ritual_set_16QQuickGraphsBars8m_maxCol', value)
+
+  @m_newRows.SET
+  def _setM_newRows(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QQuickGraphsBars::m_newRows'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_newRows', value, int)
+    #  writes the data member qsizetype QQuickGraphsBars::m_newRows
+    self.uglySide.call('ritual_set_16QQuickGraphsBars9m_newRows', value)
+
+  @m_newCols.SET
+  def _setM_newCols(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QQuickGraphsBars::m_newCols'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_newCols', value, int)
+    #  writes the data member qsizetype QQuickGraphsBars::m_newCols
+    self.uglySide.call('ritual_set_16QQuickGraphsBars9m_newCols', value)
+
+  @m_maxSceneSize.SET
+  def _setM_maxSceneSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_maxSceneSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxSceneSize', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_maxSceneSize
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars14m_maxSceneSize', value,
+    )
+
+  @m_rowWidth.SET
+  def _setM_rowWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_rowWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rowWidth', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_rowWidth
+    self.uglySide.call('ritual_set_16QQuickGraphsBars10m_rowWidth', value)
+
+  @m_columnDepth.SET
+  def _setM_columnDepth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_columnDepth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_columnDepth', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_columnDepth
+    self.uglySide.call('ritual_set_16QQuickGraphsBars13m_columnDepth', value)
+
+  @m_maxDimension.SET
+  def _setM_maxDimension(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_maxDimension'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxDimension', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_maxDimension
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars14m_maxDimension', value,
+    )
+
+  @m_scaleFactor.SET
+  def _setM_scaleFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_scaleFactor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleFactor', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_scaleFactor
+    self.uglySide.call('ritual_set_16QQuickGraphsBars13m_scaleFactor', value)
+
+  @m_xScaleFactor.SET
+  def _setM_xScaleFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_xScaleFactor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_xScaleFactor', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_xScaleFactor
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars14m_xScaleFactor', value,
+    )
+
+  @m_zScaleFactor.SET
+  def _setM_zScaleFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_zScaleFactor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zScaleFactor', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_zScaleFactor
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars14m_zScaleFactor', value,
+    )
+
+  @m_cachedBarSeriesMargin.SET
+  def _setM_cachedBarSeriesMargin(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF
+    QQuickGraphsBars::m_cachedBarSeriesMargin'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_cachedBarSeriesMargin', value, QSizeF)
+    #  writes the data member QSizeF
+    #      QQuickGraphsBars::m_cachedBarSeriesMargin
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars23m_cachedBarSeriesMargin',
+        self._valueOf(value),
+    )
+
+  @m_cachedBarThickness.SET
+  def _setM_cachedBarThickness(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QQuickGraphsBars::m_cachedBarThickness'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_cachedBarThickness', value, QSizeF)
+    #  writes the data member QSizeF QQuickGraphsBars::m_cachedBarThickness
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars20m_cachedBarThickness',
+        self._valueOf(value),
+    )
+
+  @m_cachedBarSpacing.SET
+  def _setM_cachedBarSpacing(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QQuickGraphsBars::m_cachedBarSpacing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_cachedBarSpacing', value, QSizeF)
+    #  writes the data member QSizeF QQuickGraphsBars::m_cachedBarSpacing
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars18m_cachedBarSpacing',
+        self._valueOf(value),
+    )
+
+  @m_xScale.SET
+  def _setM_xScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_xScale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_xScale', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_xScale
+    self.uglySide.call('ritual_set_16QQuickGraphsBars8m_xScale', value)
+
+  @m_yScale.SET
+  def _setM_yScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_yScale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_yScale', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_yScale
+    self.uglySide.call('ritual_set_16QQuickGraphsBars8m_yScale', value)
+
+  @m_zScale.SET
+  def _setM_zScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_zScale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zScale', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_zScale
+    self.uglySide.call('ritual_set_16QQuickGraphsBars8m_zScale', value)
+
+  @m_vBackgroundMargin.SET
+  def _setM_vBackgroundMargin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_vBackgroundMargin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_vBackgroundMargin', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_vBackgroundMargin
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars19m_vBackgroundMargin', value,
+    )
+
+  @m_hBackgroundMargin.SET
+  def _setM_hBackgroundMargin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_hBackgroundMargin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_hBackgroundMargin', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_hBackgroundMargin
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars19m_hBackgroundMargin', value,
+    )
+
+  @m_hasNegativeValues.SET
+  def _setM_hasNegativeValues(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsBars::m_hasNegativeValues'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasNegativeValues', value, bool)
+    #  writes the data member bool QQuickGraphsBars::m_hasNegativeValues
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars19m_hasNegativeValues', value,
+    )
+
+  @m_noZeroInRange.SET
+  def _setM_noZeroInRange(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsBars::m_noZeroInRange'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_noZeroInRange', value, bool)
+    #  writes the data member bool QQuickGraphsBars::m_noZeroInRange
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars15m_noZeroInRange', value,
+    )
+
+  @m_actualFloorLevel.SET
+  def _setM_actualFloorLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_actualFloorLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_actualFloorLevel', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_actualFloorLevel
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars18m_actualFloorLevel', value,
+    )
+
+  @m_heightNormalizer.SET
+  def _setM_heightNormalizer(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_heightNormalizer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_heightNormalizer', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_heightNormalizer
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars18m_heightNormalizer', value,
+    )
+
+  @m_backgroundAdjustment.SET
+  def _setM_backgroundAdjustment(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_backgroundAdjustment'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_backgroundAdjustment', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_backgroundAdjustment
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars22m_backgroundAdjustment', value,
+    )
+
+  @m_floorBackground.SET
+  def _setM_floorBackground(self, value: QQuick3DModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DModel *
+    QQuickGraphsBars::m_floorBackground'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DModel
+    if not isinstance(value, (QQuick3DModel, NoneType)):
+      raise TypeException(
+          'm_floorBackground', value, QQuick3DModel, NoneType)
+    #  writes the data member QQuick3DModel *
+    #      QQuickGraphsBars::m_floorBackground
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars17m_floorBackground',
+        self._addressOf(value),
+    )
+
+  @m_floorBackgroundScale.SET
+  def _setM_floorBackgroundScale(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuickGraphsBars::m_floorBackgroundScale'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException(
+          'm_floorBackgroundScale', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuickGraphsBars::m_floorBackgroundScale
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars22m_floorBackgroundScale',
+        self._addressOf(value),
+    )
+
+  @m_floorBackgroundRotation.SET
+  def _setM_floorBackgroundRotation(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuickGraphsBars::m_floorBackgroundRotation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException(
+          'm_floorBackgroundRotation', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuickGraphsBars::m_floorBackgroundRotation
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars25m_floorBackgroundRotation',
+        self._addressOf(value),
+    )
+
+  @m_selectedBarSeries.SET
+  def _setM_selectedBarSeries(self, value: QBar3DSeries) -> None:
+    """
+    Writes Qt's data member 'QBar3DSeries *
+    QQuickGraphsBars::m_selectedBarSeries'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QBar3DSeries
+    if not isinstance(value, (QBar3DSeries, NoneType)):
+      raise TypeException(
+          'm_selectedBarSeries', value, QBar3DSeries, NoneType)
+    #  writes the data member QBar3DSeries *
+    #      QQuickGraphsBars::m_selectedBarSeries
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars19m_selectedBarSeries',
+        self._addressOf(value),
+    )
+
+  @m_selectedBar.SET
+  def _setM_selectedBar(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QQuickGraphsBars::m_selectedBar'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_selectedBar', value, QPoint)
+    #  writes the data member QPoint QQuickGraphsBars::m_selectedBar
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars13m_selectedBar', self._valueOf(value),
+    )
+
+  @m_selectedBarPos.SET
+  def _setM_selectedBarPos(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuickGraphsBars::m_selectedBarPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_selectedBarPos', value, QVector3D)
+    #  writes the data member QVector3D QQuickGraphsBars::m_selectedBarPos
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars16m_selectedBarPos',
+        self._valueOf(value),
+    )
+
+  @m_meshType.SET
+  def _setM_meshType(self, value: QAbstract3DSeries.Mesh) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DSeries::Mesh
+    QQuickGraphsBars::m_meshType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstract3DSeries.Mesh):
+      raise TypeException('m_meshType', value, QAbstract3DSeries.Mesh)
+    #  writes the data member QAbstract3DSeries::Mesh
+    #      QQuickGraphsBars::m_meshType
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars10m_meshType', value.value,
+    )
+
+  @m_smooth.SET
+  def _setM_smooth(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsBars::m_smooth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_smooth', value, bool)
+    #  writes the data member bool QQuickGraphsBars::m_smooth
+    self.uglySide.call('ritual_set_16QQuickGraphsBars8m_smooth', value)
+
+  @m_keepSeriesUniform.SET
+  def _setM_keepSeriesUniform(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsBars::m_keepSeriesUniform'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_keepSeriesUniform', value, bool)
+    #  writes the data member bool QQuickGraphsBars::m_keepSeriesUniform
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars19m_keepSeriesUniform', value,
+    )
+
+  @m_hasHighlightTexture.SET
+  def _setM_hasHighlightTexture(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsBars::m_hasHighlightTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasHighlightTexture', value, bool)
+    #  writes the data member bool QQuickGraphsBars::m_hasHighlightTexture
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars21m_hasHighlightTexture', value,
+    )
+
+  @m_seriesScaleX.SET
+  def _setM_seriesScaleX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_seriesScaleX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_seriesScaleX', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_seriesScaleX
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars14m_seriesScaleX', value,
+    )
+
+  @m_seriesScaleZ.SET
+  def _setM_seriesScaleZ(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_seriesScaleZ'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_seriesScaleZ', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_seriesScaleZ
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars14m_seriesScaleZ', value,
+    )
+
+  @m_seriesStep.SET
+  def _setM_seriesStep(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_seriesStep'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_seriesStep', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_seriesStep
+    self.uglySide.call('ritual_set_16QQuickGraphsBars12m_seriesStep', value)
+
+  @m_seriesStart.SET
+  def _setM_seriesStart(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_seriesStart'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_seriesStart', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_seriesStart
+    self.uglySide.call('ritual_set_16QQuickGraphsBars13m_seriesStart', value)
+
+  @m_zeroPosition.SET
+  def _setM_zeroPosition(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsBars::m_zeroPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zeroPosition', value, int, float)
+    #  writes the data member float QQuickGraphsBars::m_zeroPosition
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars14m_zeroPosition', value,
+    )
+
+  @m_visibleSeriesCount.SET
+  def _setM_visibleSeriesCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGraphsBars::m_visibleSeriesCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_visibleSeriesCount', value, int)
+    #  writes the data member int QQuickGraphsBars::m_visibleSeriesCount
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars20m_visibleSeriesCount', value,
+    )
+
+  @m_highlightTexture.SET
+  def _setM_highlightTexture(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuickGraphsBars::m_highlightTexture'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException(
+          'm_highlightTexture', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuickGraphsBars::m_highlightTexture
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars18m_highlightTexture',
+        self._addressOf(value),
+    )
+
+  @m_multiHighlightTexture.SET
+  def _setM_multiHighlightTexture(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuickGraphsBars::m_multiHighlightTexture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException(
+          'm_multiHighlightTexture', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuickGraphsBars::m_multiHighlightTexture
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars23m_multiHighlightTexture',
+        self._addressOf(value),
+    )
+
+  @m_selectionDirty.SET
+  def _setM_selectionDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsBars::m_selectionDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_selectionDirty', value, bool)
+    #  writes the data member bool QQuickGraphsBars::m_selectionDirty
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars16m_selectionDirty', value,
+    )
+
+  @m_grabresult.SET
+  def _setM_grabresult(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage * QQuickGraphsBars::m_grabresult'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, (QImage, NoneType)):
+      raise TypeException('m_grabresult', value, QImage, NoneType)
+    #  writes the data member QImage * QQuickGraphsBars::m_grabresult
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsBars12m_grabresult',
+        self._addressOf(value),
+    )
 
   @overload(QCategory3DAxis)
   @overload(NoneType)

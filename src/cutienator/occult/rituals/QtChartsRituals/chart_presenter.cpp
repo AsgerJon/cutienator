@@ -758,3 +758,287 @@ bool ritual_take_ChartPresenter(
     void *call) {
   return static_cast<CuteChartPresenter *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCharts/qabstractseries.h>
+#include <QtCharts/qabstractaxis.h>
+
+//  reads the data member QChart * ChartPresenter::m_chart
+extern "C" Q_DECL_EXPORT
+QChart *ritual_get_14ChartPresenter7m_chart(ChartPresenter *self) {
+  return self->m_chart;
+}
+
+//  writes the data member QChart * ChartPresenter::m_chart
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter7m_chart(
+    ChartPresenter *self,
+    QChart *value) {
+  self->m_chart = value;
+}
+
+//  reads the data member QList<ChartItem *> ChartPresenter::m_chartItems
+extern "C" Q_DECL_EXPORT
+QList<ChartItem *> *ritual_get_14ChartPresenter12m_chartItems(
+    ChartPresenter *self) {
+  return &self->m_chartItems;
+}
+
+//  writes the data member QList<ChartItem *> ChartPresenter::m_chartItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter12m_chartItems(
+    ChartPresenter *self,
+    const QList<ChartItem *> *value) {
+  self->m_chartItems = *value;
+}
+
+//  reads the data member QList<ChartAxisElement *>
+//      ChartPresenter::m_axisItems
+extern "C" Q_DECL_EXPORT
+QList<ChartAxisElement *> *ritual_get_14ChartPresenter11m_axisItems(
+    ChartPresenter *self) {
+  return &self->m_axisItems;
+}
+
+//  writes the data member QList<ChartAxisElement *>
+//      ChartPresenter::m_axisItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter11m_axisItems(
+    ChartPresenter *self,
+    const QList<ChartAxisElement *> *value) {
+  self->m_axisItems = *value;
+}
+
+//  reads the data member QList<QAbstractSeries *> ChartPresenter::m_series
+extern "C" Q_DECL_EXPORT
+QList<QAbstractSeries *> *ritual_get_14ChartPresenter8m_series(
+    ChartPresenter *self) {
+  return &self->m_series;
+}
+
+//  writes the data member QList<QAbstractSeries *> ChartPresenter::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter8m_series(
+    ChartPresenter *self,
+    const QList<QAbstractSeries *> *value) {
+  self->m_series = *value;
+}
+
+//  reads the data member QList<QAbstractAxis *> ChartPresenter::m_axes
+extern "C" Q_DECL_EXPORT
+QList<QAbstractAxis *> *ritual_get_14ChartPresenter6m_axes(
+    ChartPresenter *self) {
+  return &self->m_axes;
+}
+
+//  writes the data member QList<QAbstractAxis *> ChartPresenter::m_axes
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter6m_axes(
+    ChartPresenter *self,
+    const QList<QAbstractAxis *> *value) {
+  self->m_axes = *value;
+}
+
+//  reads the data member QChart::AnimationOptions ChartPresenter::m_options
+extern "C" Q_DECL_EXPORT
+int ritual_get_14ChartPresenter9m_options(ChartPresenter *self) {
+  return static_cast<int>(self->m_options.toInt());
+}
+
+//  writes the data member QChart::AnimationOptions ChartPresenter::m_options
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter9m_options(ChartPresenter *self, int value) {
+  self->m_options = QFlags<QChart::AnimationOption>::fromInt(value);
+}
+
+//  reads the data member int ChartPresenter::m_animationDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_14ChartPresenter19m_animationDuration(ChartPresenter *self) {
+  return self->m_animationDuration;
+}
+
+//  writes the data member int ChartPresenter::m_animationDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter19m_animationDuration(
+    ChartPresenter *self,
+    int value) {
+  self->m_animationDuration = value;
+}
+
+//  reads the data member QEasingCurve ChartPresenter::m_animationCurve
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_14ChartPresenter16m_animationCurve(
+    ChartPresenter *self) {
+  return &self->m_animationCurve;
+}
+
+//  writes the data member QEasingCurve ChartPresenter::m_animationCurve
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter16m_animationCurve(
+    ChartPresenter *self,
+    const QEasingCurve *value) {
+  self->m_animationCurve = *value;
+}
+
+//  reads the data member State ChartPresenter::m_state
+extern "C" Q_DECL_EXPORT
+ChartPresenter::State ritual_get_14ChartPresenter7m_state(
+    ChartPresenter *self) {
+  return self->m_state;
+}
+
+//  writes the data member State ChartPresenter::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter7m_state(
+    ChartPresenter *self,
+    ChartPresenter::State value) {
+  self->m_state = value;
+}
+
+//  reads the data member QPointF ChartPresenter::m_statePoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_14ChartPresenter12m_statePoint(ChartPresenter *self) {
+  return &self->m_statePoint;
+}
+
+//  writes the data member QPointF ChartPresenter::m_statePoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter12m_statePoint(
+    ChartPresenter *self,
+    const QPointF *value) {
+  self->m_statePoint = *value;
+}
+
+//  reads the data member AbstractChartLayout * ChartPresenter::m_layout
+extern "C" Q_DECL_EXPORT
+AbstractChartLayout *ritual_get_14ChartPresenter8m_layout(
+    ChartPresenter *self) {
+  return self->m_layout;
+}
+
+//  writes the data member AbstractChartLayout * ChartPresenter::m_layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter8m_layout(
+    ChartPresenter *self,
+    AbstractChartLayout *value) {
+  self->m_layout = value;
+}
+
+//  reads the data member ChartBackground * ChartPresenter::m_background
+extern "C" Q_DECL_EXPORT
+ChartBackground *ritual_get_14ChartPresenter12m_background(
+    ChartPresenter *self) {
+  return self->m_background;
+}
+
+//  writes the data member ChartBackground * ChartPresenter::m_background
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter12m_background(
+    ChartPresenter *self,
+    ChartBackground *value) {
+  self->m_background = value;
+}
+
+//  reads the data member QAbstractGraphicsShapeItem *
+//      ChartPresenter::m_plotAreaBackground
+extern "C" Q_DECL_EXPORT
+QAbstractGraphicsShapeItem *ritual_get_14ChartPresenter20m_plotAreaBackground(
+    ChartPresenter *self) {
+  return self->m_plotAreaBackground;
+}
+
+//  writes the data member QAbstractGraphicsShapeItem *
+//      ChartPresenter::m_plotAreaBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter20m_plotAreaBackground(
+    ChartPresenter *self,
+    QAbstractGraphicsShapeItem *value) {
+  self->m_plotAreaBackground = value;
+}
+
+//  reads the data member ChartTitle * ChartPresenter::m_title
+extern "C" Q_DECL_EXPORT
+ChartTitle *ritual_get_14ChartPresenter7m_title(ChartPresenter *self) {
+  return self->m_title;
+}
+
+//  writes the data member ChartTitle * ChartPresenter::m_title
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter7m_title(
+    ChartPresenter *self,
+    ChartTitle *value) {
+  self->m_title = value;
+}
+
+//  reads the data member QRectF ChartPresenter::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_14ChartPresenter6m_rect(ChartPresenter *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF ChartPresenter::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter6m_rect(
+    ChartPresenter *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member bool ChartPresenter::m_localizeNumbers
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14ChartPresenter17m_localizeNumbers(ChartPresenter *self) {
+  return self->m_localizeNumbers;
+}
+
+//  writes the data member bool ChartPresenter::m_localizeNumbers
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter17m_localizeNumbers(
+    ChartPresenter *self,
+    bool value) {
+  self->m_localizeNumbers = value;
+}
+
+//  reads the data member QLocale ChartPresenter::m_locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_14ChartPresenter8m_locale(ChartPresenter *self) {
+  return &self->m_locale;
+}
+
+//  writes the data member QLocale ChartPresenter::m_locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter8m_locale(
+    ChartPresenter *self,
+    const QLocale *value) {
+  self->m_locale = *value;
+}
+
+//  reads the data member bool ChartPresenter::m_glUseWidget
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14ChartPresenter13m_glUseWidget(ChartPresenter *self) {
+  return self->m_glUseWidget;
+}
+
+//  writes the data member bool ChartPresenter::m_glUseWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter13m_glUseWidget(
+    ChartPresenter *self,
+    bool value) {
+  self->m_glUseWidget = value;
+}
+
+//  reads the data member QRectF ChartPresenter::m_fixedRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_14ChartPresenter11m_fixedRect(ChartPresenter *self) {
+  return &self->m_fixedRect;
+}
+
+//  writes the data member QRectF ChartPresenter::m_fixedRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ChartPresenter11m_fixedRect(
+    ChartPresenter *self,
+    const QRectF *value) {
+  self->m_fixedRect = *value;
+}

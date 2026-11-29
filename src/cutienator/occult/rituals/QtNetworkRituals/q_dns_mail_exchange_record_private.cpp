@@ -26,3 +26,52 @@ void ritual_ZN29QDnsMailExchangeRecordPrivateD1Ev(
 
 #endif  // QT_CONFIG(dnslookup)
 #endif  // QT_CONFIG(dnslookup)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dnslookup)
+#if QT_CONFIG(dnslookup)
+#include <QtCore/qstring.h>
+
+//  QDnsMailExchangeRecordPrivate::QDnsMailExchangeRecordPrivate(const
+//      QDnsMailExchangeRecordPrivate &other)
+extern "C" Q_DECL_EXPORT
+QDnsMailExchangeRecordPrivate *ritual_ZN29QDnsMailExchangeRecordPrivateC1ERKS_(
+    const QDnsMailExchangeRecordPrivate *other) {
+  return new QDnsMailExchangeRecordPrivate(*other);
+}
+
+//  reads the data member QString QDnsMailExchangeRecordPrivate::exchange
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QDnsMailExchangeRecordPrivate8exchange(
+    QDnsMailExchangeRecordPrivate *self) {
+  return new QString(self->exchange);
+}
+
+//  writes the data member QString QDnsMailExchangeRecordPrivate::exchange
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDnsMailExchangeRecordPrivate8exchange(
+    QDnsMailExchangeRecordPrivate *self,
+    const QString *value) {
+  self->exchange = *value;
+}
+
+//  reads the data member quint16 QDnsMailExchangeRecordPrivate::preference
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_29QDnsMailExchangeRecordPrivate10preference(
+    QDnsMailExchangeRecordPrivate *self) {
+  return self->preference;
+}
+
+//  writes the data member quint16 QDnsMailExchangeRecordPrivate::preference
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDnsMailExchangeRecordPrivate10preference(
+    QDnsMailExchangeRecordPrivate *self,
+    quint16 value) {
+  self->preference = value;
+}
+
+#endif  // QT_CONFIG(dnslookup)
+#endif  // QT_CONFIG(dnslookup)

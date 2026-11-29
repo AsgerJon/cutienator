@@ -14,6 +14,12 @@
     "ritual_ZNK17UserExtensionPass8passTypeEv": ["int", "address"],
     "ritual_ZN17UserExtensionPass13resetForFrameEv": ["nothing", "address"],
     "ritual_ZNK17UserExtensionPass7hasDataEv": ["bool", "address"],
-    "ritual_ZN17UserExtensionPassD1Ev": ["nothing", "address"]
+    "ritual_ZN17UserExtensionPassD1Ev": ["nothing", "address"],
+    "ritual_ZN17UserExtensionPassC1Ev": ["address"],
+    "ritual_ZN17UserExtensionPassC1ERKS_": ["address", "address"],
+    "ritual_get_17UserExtensionPass10extensions": ["address", "address"],
+    "ritual_set_17UserExtensionPass10extensions": [
+      "nothing", "address", "address"
+    ]
   }
 }

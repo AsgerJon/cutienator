@@ -179,6 +179,260 @@
     ],
     "ritual_drop_QGeoProjectionWebMercator__QPair_QGeoCoordinate_qreal": [
       "nothing", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator12m_cameraData": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator12m_cameraData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator13m_mapEdgeSize": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator13m_mapEdgeSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator13m_minimumZoom": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator13m_minimumZoom": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator23m_cameraCenterXMercator": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator23m_cameraCenterXMercator": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator23m_cameraCenterYMercator": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator23m_cameraCenterYMercator": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator15m_viewportWidth": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator15m_viewportWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator16m_viewportHeight": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator16m_viewportHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator17m_1_viewportWidth": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator17m_1_viewportWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator18m_1_viewportHeight": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator18m_1_viewportHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator14m_cameraMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator14m_cameraMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator15m_cameraMatrix0": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator15m_cameraMatrix0": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator16m_transformation": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator16m_transformation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator17m_transformation0": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator17m_transformation0": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator25m_quickItemTransformation": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator25m_quickItemTransformation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator5m_eye": ["address", "address"],
+    "ritual_set_25QGeoProjectionWebMercator5m_eye": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator4m_up": ["address", "address"],
+    "ritual_set_25QGeoProjectionWebMercator4m_up": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator8m_center": ["address", "address"],
+    "ritual_set_25QGeoProjectionWebMercator8m_center": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator6m_view": ["address", "address"],
+    "ritual_set_25QGeoProjectionWebMercator6m_view": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator16m_viewNormalized": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator16m_viewNormalized": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator6m_side": ["address", "address"],
+    "ritual_set_25QGeoProjectionWebMercator6m_side": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator17m_centerNearPlane": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator17m_centerNearPlane": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator18m_sideLengthPixels": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator18m_sideLengthPixels": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator10m_aperture": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator10m_aperture": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator11m_nearPlane": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator11m_nearPlane": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator10m_farPlane": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator10m_farPlane": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator11m_halfWidth": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator11m_halfWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator12m_halfHeight": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator12m_halfHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator23m_minimumUnprojectableY": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator23m_minimumUnprojectableY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator22m_verticalEstateToSkip": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator22m_verticalEstateToSkip": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator16m_centerMercator": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator16m_centerMercator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator13m_eyeMercator": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator13m_eyeMercator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator14m_eyeMercator0": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator14m_eyeMercator0": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator14m_viewMercator": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator14m_viewMercator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator12m_upMercator": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator12m_upMercator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator14m_sideMercator": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator14m_sideMercator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator25m_centerNearPlaneMercator": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator25m_centerNearPlaneMercator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator19m_nearPlaneMercator": [
+      "double", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator19m_nearPlaneMercator": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator26m_nearPlaneMapIntersection": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator26m_nearPlaneMapIntersection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator15m_visibleRegion": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator15m_visibleRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator23m_visibleRegionExpanded": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator23m_visibleRegionExpanded": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator19m_projectableRegion": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator19m_projectableRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator20m_visibleRegionDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator20m_visibleRegionDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator14m_qsgTransform": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator14m_qsgTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator13m_visibleArea": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator13m_visibleArea": [
+      "nothing", "address", "address"
     ]
   }
 }

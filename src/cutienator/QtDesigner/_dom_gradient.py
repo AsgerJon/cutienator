@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -61,7 +63,16 @@ class DomGradient(CuteMixin, metaclass=MetaCute):
   'attributeCoordinateMode', 'setAttributeCoordinateMode',
   'clearAttributeCoordinateMode', 'elementGradientStop',
   'setElementGradientStop'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's DomGradient that Python can read are
+  attributes, 28 in all: 'm_attr_startX', 'm_has_attr_startX',
+  'm_attr_startY', 'm_has_attr_startY', 'm_attr_endX', 'm_has_attr_endX',
+  'm_attr_endY', 'm_has_attr_endY', 'm_attr_centralX', 'm_has_attr_centralX',
+  'm_attr_centralY', 'm_has_attr_centralY', 'm_attr_focalX',
+  'm_has_attr_focalX', 'm_attr_focalY', 'm_has_attr_focalY', 'm_attr_radius',
+  'm_has_attr_radius', 'm_attr_angle', 'm_has_attr_angle', 'm_attr_type',
+  'm_has_attr_type', 'm_attr_spread', 'm_has_attr_spread',
+  'm_attr_coordinateMode', 'm_has_attr_coordinateMode', 'm_children',
+  'm_gradientStop'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +115,283 @@ class DomGradient(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomGradient, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_attr_startX = Field()
+  m_has_attr_startX = Field()
+  m_attr_startY = Field()
+  m_has_attr_startY = Field()
+  m_attr_endX = Field()
+  m_has_attr_endX = Field()
+  m_attr_endY = Field()
+  m_has_attr_endY = Field()
+  m_attr_centralX = Field()
+  m_has_attr_centralX = Field()
+  m_attr_centralY = Field()
+  m_has_attr_centralY = Field()
+  m_attr_focalX = Field()
+  m_has_attr_focalX = Field()
+  m_attr_focalY = Field()
+  m_has_attr_focalY = Field()
+  m_attr_radius = Field()
+  m_has_attr_radius = Field()
+  m_attr_angle = Field()
+  m_has_attr_angle = Field()
+  m_attr_type = Field()
+  m_has_attr_type = Field()
+  m_attr_spread = Field()
+  m_has_attr_spread = Field()
+  m_attr_coordinateMode = Field()
+  m_has_attr_coordinateMode = Field()
+  m_children = Field()
+  m_gradientStop = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_startX.GET
+  def _getM_attr_startX(self) -> float:
+    """
+    Reads Qt's data member 'double DomGradient::m_attr_startX'.
+    """
+    #  reads the data member double DomGradient::m_attr_startX
+    return self.uglySide.call('ritual_get_11DomGradient13m_attr_startX')
+
+  @m_has_attr_startX.GET
+  def _getM_has_attr_startX(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomGradient::m_has_attr_startX'.
+    """
+    #  reads the data member bool DomGradient::m_has_attr_startX
+    return self.uglySide.call('ritual_get_11DomGradient17m_has_attr_startX')
+
+  @m_attr_startY.GET
+  def _getM_attr_startY(self) -> float:
+    """
+    Reads Qt's data member 'double DomGradient::m_attr_startY'.
+    """
+    #  reads the data member double DomGradient::m_attr_startY
+    return self.uglySide.call('ritual_get_11DomGradient13m_attr_startY')
+
+  @m_has_attr_startY.GET
+  def _getM_has_attr_startY(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomGradient::m_has_attr_startY'.
+    """
+    #  reads the data member bool DomGradient::m_has_attr_startY
+    return self.uglySide.call('ritual_get_11DomGradient17m_has_attr_startY')
+
+  @m_attr_endX.GET
+  def _getM_attr_endX(self) -> float:
+    """
+    Reads Qt's data member 'double DomGradient::m_attr_endX'.
+    """
+    #  reads the data member double DomGradient::m_attr_endX
+    return self.uglySide.call('ritual_get_11DomGradient11m_attr_endX')
+
+  @m_has_attr_endX.GET
+  def _getM_has_attr_endX(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomGradient::m_has_attr_endX'.
+    """
+    #  reads the data member bool DomGradient::m_has_attr_endX
+    return self.uglySide.call('ritual_get_11DomGradient15m_has_attr_endX')
+
+  @m_attr_endY.GET
+  def _getM_attr_endY(self) -> float:
+    """
+    Reads Qt's data member 'double DomGradient::m_attr_endY'.
+    """
+    #  reads the data member double DomGradient::m_attr_endY
+    return self.uglySide.call('ritual_get_11DomGradient11m_attr_endY')
+
+  @m_has_attr_endY.GET
+  def _getM_has_attr_endY(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomGradient::m_has_attr_endY'.
+    """
+    #  reads the data member bool DomGradient::m_has_attr_endY
+    return self.uglySide.call('ritual_get_11DomGradient15m_has_attr_endY')
+
+  @m_attr_centralX.GET
+  def _getM_attr_centralX(self) -> float:
+    """
+    Reads Qt's data member 'double DomGradient::m_attr_centralX'.
+    """
+    #  reads the data member double DomGradient::m_attr_centralX
+    return self.uglySide.call('ritual_get_11DomGradient15m_attr_centralX')
+
+  @m_has_attr_centralX.GET
+  def _getM_has_attr_centralX(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomGradient::m_has_attr_centralX'.
+    """
+    #  reads the data member bool DomGradient::m_has_attr_centralX
+    return self.uglySide.call(
+        'ritual_get_11DomGradient19m_has_attr_centralX',
+    )
+
+  @m_attr_centralY.GET
+  def _getM_attr_centralY(self) -> float:
+    """
+    Reads Qt's data member 'double DomGradient::m_attr_centralY'.
+    """
+    #  reads the data member double DomGradient::m_attr_centralY
+    return self.uglySide.call('ritual_get_11DomGradient15m_attr_centralY')
+
+  @m_has_attr_centralY.GET
+  def _getM_has_attr_centralY(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomGradient::m_has_attr_centralY'.
+    """
+    #  reads the data member bool DomGradient::m_has_attr_centralY
+    return self.uglySide.call(
+        'ritual_get_11DomGradient19m_has_attr_centralY',
+    )
+
+  @m_attr_focalX.GET
+  def _getM_attr_focalX(self) -> float:
+    """
+    Reads Qt's data member 'double DomGradient::m_attr_focalX'.
+    """
+    #  reads the data member double DomGradient::m_attr_focalX
+    return self.uglySide.call('ritual_get_11DomGradient13m_attr_focalX')
+
+  @m_has_attr_focalX.GET
+  def _getM_has_attr_focalX(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomGradient::m_has_attr_focalX'.
+    """
+    #  reads the data member bool DomGradient::m_has_attr_focalX
+    return self.uglySide.call('ritual_get_11DomGradient17m_has_attr_focalX')
+
+  @m_attr_focalY.GET
+  def _getM_attr_focalY(self) -> float:
+    """
+    Reads Qt's data member 'double DomGradient::m_attr_focalY'.
+    """
+    #  reads the data member double DomGradient::m_attr_focalY
+    return self.uglySide.call('ritual_get_11DomGradient13m_attr_focalY')
+
+  @m_has_attr_focalY.GET
+  def _getM_has_attr_focalY(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomGradient::m_has_attr_focalY'.
+    """
+    #  reads the data member bool DomGradient::m_has_attr_focalY
+    return self.uglySide.call('ritual_get_11DomGradient17m_has_attr_focalY')
+
+  @m_attr_radius.GET
+  def _getM_attr_radius(self) -> float:
+    """
+    Reads Qt's data member 'double DomGradient::m_attr_radius'.
+    """
+    #  reads the data member double DomGradient::m_attr_radius
+    return self.uglySide.call('ritual_get_11DomGradient13m_attr_radius')
+
+  @m_has_attr_radius.GET
+  def _getM_has_attr_radius(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomGradient::m_has_attr_radius'.
+    """
+    #  reads the data member bool DomGradient::m_has_attr_radius
+    return self.uglySide.call('ritual_get_11DomGradient17m_has_attr_radius')
+
+  @m_attr_angle.GET
+  def _getM_attr_angle(self) -> float:
+    """
+    Reads Qt's data member 'double DomGradient::m_attr_angle'.
+    """
+    #  reads the data member double DomGradient::m_attr_angle
+    return self.uglySide.call('ritual_get_11DomGradient12m_attr_angle')
+
+  @m_has_attr_angle.GET
+  def _getM_has_attr_angle(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomGradient::m_has_attr_angle'.
+    """
+    #  reads the data member bool DomGradient::m_has_attr_angle
+    return self.uglySide.call('ritual_get_11DomGradient16m_has_attr_angle')
+
+  @m_attr_type.GET
+  def _getM_attr_type(self) -> str:
+    """
+    Reads Qt's data member 'QString DomGradient::m_attr_type'.
+    """
+    #  reads the data member QString DomGradient::m_attr_type
+    return self.uglySide.call('ritual_get_11DomGradient11m_attr_type')
+
+  @m_has_attr_type.GET
+  def _getM_has_attr_type(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomGradient::m_has_attr_type'.
+    """
+    #  reads the data member bool DomGradient::m_has_attr_type
+    return self.uglySide.call('ritual_get_11DomGradient15m_has_attr_type')
+
+  @m_attr_spread.GET
+  def _getM_attr_spread(self) -> str:
+    """
+    Reads Qt's data member 'QString DomGradient::m_attr_spread'.
+    """
+    #  reads the data member QString DomGradient::m_attr_spread
+    return self.uglySide.call('ritual_get_11DomGradient13m_attr_spread')
+
+  @m_has_attr_spread.GET
+  def _getM_has_attr_spread(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomGradient::m_has_attr_spread'.
+    """
+    #  reads the data member bool DomGradient::m_has_attr_spread
+    return self.uglySide.call('ritual_get_11DomGradient17m_has_attr_spread')
+
+  @m_attr_coordinateMode.GET
+  def _getM_attr_coordinateMode(self) -> str:
+    """
+    Reads Qt's data member 'QString DomGradient::m_attr_coordinateMode'.
+    """
+    #  reads the data member QString DomGradient::m_attr_coordinateMode
+    return self.uglySide.call(
+        'ritual_get_11DomGradient21m_attr_coordinateMode',
+    )
+
+  @m_has_attr_coordinateMode.GET
+  def _getM_has_attr_coordinateMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomGradient::m_has_attr_coordinateMode'.
+    """
+    #  reads the data member bool DomGradient::m_has_attr_coordinateMode
+    return self.uglySide.call(
+        'ritual_get_11DomGradient25m_has_attr_coordinateMode',
+    )
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomGradient::m_children'.
+    """
+    #  reads the data member uint DomGradient::m_children
+    return self.uglySide.call('ritual_get_11DomGradient10m_children')
+
+  @m_gradientStop.GET
+  def _getM_gradientStop(self) -> QList[DomGradientStop]:
+    """
+    Reads Qt's data member 'QList<DomGradientStop *>
+    DomGradient::m_gradientStop' in place: what it gives stands for the
+    member itself, and a change made through it changes this DomGradient. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DomGradientStop *>
+    #      DomGradient::m_gradientStop
+    address = self.uglySide.call('ritual_get_11DomGradient14m_gradientStop')
+    from . import DomGradientStop
+    return QList[DomGradientStop]._cuteInside(address, self)
 
   def hasAttributeStartX(self) -> bool:
     """
@@ -417,6 +699,329 @@ class DomGradient(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_startX.SET
+  def _setM_attr_startX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double DomGradient::m_attr_startX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_attr_startX', value, int, float)
+    #  writes the data member double DomGradient::m_attr_startX
+    self.uglySide.call('ritual_set_11DomGradient13m_attr_startX', value)
+
+  @m_has_attr_startX.SET
+  def _setM_has_attr_startX(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomGradient::m_has_attr_startX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_startX', value, bool)
+    #  writes the data member bool DomGradient::m_has_attr_startX
+    self.uglySide.call('ritual_set_11DomGradient17m_has_attr_startX', value)
+
+  @m_attr_startY.SET
+  def _setM_attr_startY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double DomGradient::m_attr_startY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_attr_startY', value, int, float)
+    #  writes the data member double DomGradient::m_attr_startY
+    self.uglySide.call('ritual_set_11DomGradient13m_attr_startY', value)
+
+  @m_has_attr_startY.SET
+  def _setM_has_attr_startY(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomGradient::m_has_attr_startY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_startY', value, bool)
+    #  writes the data member bool DomGradient::m_has_attr_startY
+    self.uglySide.call('ritual_set_11DomGradient17m_has_attr_startY', value)
+
+  @m_attr_endX.SET
+  def _setM_attr_endX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double DomGradient::m_attr_endX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_attr_endX', value, int, float)
+    #  writes the data member double DomGradient::m_attr_endX
+    self.uglySide.call('ritual_set_11DomGradient11m_attr_endX', value)
+
+  @m_has_attr_endX.SET
+  def _setM_has_attr_endX(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomGradient::m_has_attr_endX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_endX', value, bool)
+    #  writes the data member bool DomGradient::m_has_attr_endX
+    self.uglySide.call('ritual_set_11DomGradient15m_has_attr_endX', value)
+
+  @m_attr_endY.SET
+  def _setM_attr_endY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double DomGradient::m_attr_endY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_attr_endY', value, int, float)
+    #  writes the data member double DomGradient::m_attr_endY
+    self.uglySide.call('ritual_set_11DomGradient11m_attr_endY', value)
+
+  @m_has_attr_endY.SET
+  def _setM_has_attr_endY(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomGradient::m_has_attr_endY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_endY', value, bool)
+    #  writes the data member bool DomGradient::m_has_attr_endY
+    self.uglySide.call('ritual_set_11DomGradient15m_has_attr_endY', value)
+
+  @m_attr_centralX.SET
+  def _setM_attr_centralX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double DomGradient::m_attr_centralX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_attr_centralX', value, int, float)
+    #  writes the data member double DomGradient::m_attr_centralX
+    self.uglySide.call('ritual_set_11DomGradient15m_attr_centralX', value)
+
+  @m_has_attr_centralX.SET
+  def _setM_has_attr_centralX(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomGradient::m_has_attr_centralX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_centralX', value, bool)
+    #  writes the data member bool DomGradient::m_has_attr_centralX
+    self.uglySide.call(
+        'ritual_set_11DomGradient19m_has_attr_centralX', value,
+    )
+
+  @m_attr_centralY.SET
+  def _setM_attr_centralY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double DomGradient::m_attr_centralY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_attr_centralY', value, int, float)
+    #  writes the data member double DomGradient::m_attr_centralY
+    self.uglySide.call('ritual_set_11DomGradient15m_attr_centralY', value)
+
+  @m_has_attr_centralY.SET
+  def _setM_has_attr_centralY(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomGradient::m_has_attr_centralY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_centralY', value, bool)
+    #  writes the data member bool DomGradient::m_has_attr_centralY
+    self.uglySide.call(
+        'ritual_set_11DomGradient19m_has_attr_centralY', value,
+    )
+
+  @m_attr_focalX.SET
+  def _setM_attr_focalX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double DomGradient::m_attr_focalX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_attr_focalX', value, int, float)
+    #  writes the data member double DomGradient::m_attr_focalX
+    self.uglySide.call('ritual_set_11DomGradient13m_attr_focalX', value)
+
+  @m_has_attr_focalX.SET
+  def _setM_has_attr_focalX(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomGradient::m_has_attr_focalX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_focalX', value, bool)
+    #  writes the data member bool DomGradient::m_has_attr_focalX
+    self.uglySide.call('ritual_set_11DomGradient17m_has_attr_focalX', value)
+
+  @m_attr_focalY.SET
+  def _setM_attr_focalY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double DomGradient::m_attr_focalY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_attr_focalY', value, int, float)
+    #  writes the data member double DomGradient::m_attr_focalY
+    self.uglySide.call('ritual_set_11DomGradient13m_attr_focalY', value)
+
+  @m_has_attr_focalY.SET
+  def _setM_has_attr_focalY(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomGradient::m_has_attr_focalY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_focalY', value, bool)
+    #  writes the data member bool DomGradient::m_has_attr_focalY
+    self.uglySide.call('ritual_set_11DomGradient17m_has_attr_focalY', value)
+
+  @m_attr_radius.SET
+  def _setM_attr_radius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double DomGradient::m_attr_radius'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_attr_radius', value, int, float)
+    #  writes the data member double DomGradient::m_attr_radius
+    self.uglySide.call('ritual_set_11DomGradient13m_attr_radius', value)
+
+  @m_has_attr_radius.SET
+  def _setM_has_attr_radius(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomGradient::m_has_attr_radius'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_radius', value, bool)
+    #  writes the data member bool DomGradient::m_has_attr_radius
+    self.uglySide.call('ritual_set_11DomGradient17m_has_attr_radius', value)
+
+  @m_attr_angle.SET
+  def _setM_attr_angle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double DomGradient::m_attr_angle'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_attr_angle', value, int, float)
+    #  writes the data member double DomGradient::m_attr_angle
+    self.uglySide.call('ritual_set_11DomGradient12m_attr_angle', value)
+
+  @m_has_attr_angle.SET
+  def _setM_has_attr_angle(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomGradient::m_has_attr_angle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_angle', value, bool)
+    #  writes the data member bool DomGradient::m_has_attr_angle
+    self.uglySide.call('ritual_set_11DomGradient16m_has_attr_angle', value)
+
+  @m_attr_type.SET
+  def _setM_attr_type(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomGradient::m_attr_type'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_type', value, str)
+    #  writes the data member QString DomGradient::m_attr_type
+    self.uglySide.call('ritual_set_11DomGradient11m_attr_type', value)
+
+  @m_has_attr_type.SET
+  def _setM_has_attr_type(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomGradient::m_has_attr_type'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_type', value, bool)
+    #  writes the data member bool DomGradient::m_has_attr_type
+    self.uglySide.call('ritual_set_11DomGradient15m_has_attr_type', value)
+
+  @m_attr_spread.SET
+  def _setM_attr_spread(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomGradient::m_attr_spread'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_spread', value, str)
+    #  writes the data member QString DomGradient::m_attr_spread
+    self.uglySide.call('ritual_set_11DomGradient13m_attr_spread', value)
+
+  @m_has_attr_spread.SET
+  def _setM_has_attr_spread(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomGradient::m_has_attr_spread'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_spread', value, bool)
+    #  writes the data member bool DomGradient::m_has_attr_spread
+    self.uglySide.call('ritual_set_11DomGradient17m_has_attr_spread', value)
+
+  @m_attr_coordinateMode.SET
+  def _setM_attr_coordinateMode(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomGradient::m_attr_coordinateMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_coordinateMode', value, str)
+    #  writes the data member QString DomGradient::m_attr_coordinateMode
+    self.uglySide.call(
+        'ritual_set_11DomGradient21m_attr_coordinateMode', value,
+    )
+
+  @m_has_attr_coordinateMode.SET
+  def _setM_has_attr_coordinateMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomGradient::m_has_attr_coordinateMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_coordinateMode', value, bool)
+    #  writes the data member bool DomGradient::m_has_attr_coordinateMode
+    self.uglySide.call(
+        'ritual_set_11DomGradient25m_has_attr_coordinateMode', value,
+    )
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomGradient::m_children'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomGradient::m_children
+    self.uglySide.call('ritual_set_11DomGradient10m_children', value)
+
+  @m_gradientStop.SET
+  def _setM_gradientStop(self, value: QList[DomGradientStop]) -> None:
+    """
+    Writes Qt's data member 'QList<DomGradientStop *>
+    DomGradient::m_gradientStop'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomGradientStop
+    if isinstance(value, (list, tuple)):
+      value = QList[DomGradientStop](value)
+    if not isinstance(value, QList[DomGradientStop]):
+      raise TypeException('m_gradientStop', value, QList[DomGradientStop])
+    #  writes the data member QList<DomGradientStop *>
+    #      DomGradient::m_gradientStop
+    self.uglySide.call(
+        'ritual_set_11DomGradient14m_gradientStop', self._valueOf(value),
+    )
 
   @overload(float)
   def setAttributeStartX(self, a: float) -> None:

@@ -555,3 +555,58 @@ void ritual_own_ZN16QSGBatchRenderer13RhiVisualizer16releaseResourcesEv(
     QSGBatchRenderer::RhiVisualizer *self) {
   self->QSGBatchRenderer::RhiVisualizer::releaseResources();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/rhi/qshader.h>
+#include <QtCore/qrandom.h>
+
+//  reads the data member QShader QSGBatchRenderer::RhiVisualizer::m_vs
+extern "C" Q_DECL_EXPORT
+QShader *ritual_get_16QSGBatchRenderer13RhiVisualizer4m_vs(
+    QSGBatchRenderer::RhiVisualizer *self) {
+  return &self->m_vs;
+}
+
+//  writes the data member QShader QSGBatchRenderer::RhiVisualizer::m_vs
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer13RhiVisualizer4m_vs(
+    QSGBatchRenderer::RhiVisualizer *self,
+    const QShader *value) {
+  self->m_vs = *value;
+}
+
+//  reads the data member QShader QSGBatchRenderer::RhiVisualizer::m_fs
+extern "C" Q_DECL_EXPORT
+QShader *ritual_get_16QSGBatchRenderer13RhiVisualizer4m_fs(
+    QSGBatchRenderer::RhiVisualizer *self) {
+  return &self->m_fs;
+}
+
+//  writes the data member QShader QSGBatchRenderer::RhiVisualizer::m_fs
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer13RhiVisualizer4m_fs(
+    QSGBatchRenderer::RhiVisualizer *self,
+    const QShader *value) {
+  self->m_fs = *value;
+}
+
+//  reads the data member QRandomGenerator
+//      QSGBatchRenderer::RhiVisualizer::m_randomGenerator
+extern "C" Q_DECL_EXPORT
+QRandomGenerator *ritual_get_16QSGBatchRenderer13RhiVisualizer17m_randomGenerator(
+    QSGBatchRenderer::RhiVisualizer *self) {
+  return &self->m_randomGenerator;
+}
+
+//  writes the data member QRandomGenerator
+//      QSGBatchRenderer::RhiVisualizer::m_randomGenerator
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer13RhiVisualizer17m_randomGenerator(
+    QSGBatchRenderer::RhiVisualizer *self,
+    const QRandomGenerator *value) {
+  self->m_randomGenerator = *value;
+}

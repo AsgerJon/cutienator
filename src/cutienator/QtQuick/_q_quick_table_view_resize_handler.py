@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtGui import QPointingDevice
@@ -54,6 +56,10 @@ class QQuickTableViewResizeHandler(QQuickTableViewPointerHandler):
   that Python can call so far, 5 names in all: 'metaObject', 'updateState',
   'updateDrag', 'handleEventPoint', 'onGrabChanged'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQuickTableViewResizeHandler that Python can read
+  are attributes, 6 in all: 'm_row', 'm_rowStartY', 'm_rowStartHeight',
+  'm_column', 'm_columnStartX', 'm_columnStartWidth'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,12 +116,89 @@ class QQuickTableViewResizeHandler(QQuickTableViewPointerHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTableViewResizeHandler, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_row = Field()
+  m_rowStartY = Field()
+  m_rowStartHeight = Field()
+  m_column = Field()
+  m_columnStartX = Field()
+  m_columnStartWidth = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_row.GET
+  def _getM_row(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTableViewResizeHandler::m_row'.
+    """
+    #  reads the data member int QQuickTableViewResizeHandler::m_row
+    return self.uglySide.call(
+        'ritual_get_28QQuickTableViewResizeHandler5m_row',
+    )
+
+  @m_rowStartY.GET
+  def _getM_rowStartY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTableViewResizeHandler::m_rowStartY'.
+    """
+    #  reads the data member qreal QQuickTableViewResizeHandler::m_rowStartY
+    return self.uglySide.call(
+        'ritual_get_28QQuickTableViewResizeHandler11m_rowStartY',
+    )
+
+  @m_rowStartHeight.GET
+  def _getM_rowStartHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickTableViewResizeHandler::m_rowStartHeight'.
+    """
+    #  reads the data member qreal
+    #      QQuickTableViewResizeHandler::m_rowStartHeight
+    return self.uglySide.call(
+        'ritual_get_28QQuickTableViewResizeHandler16m_rowStartHeight',
+    )
+
+  @m_column.GET
+  def _getM_column(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTableViewResizeHandler::m_column'.
+    """
+    #  reads the data member int QQuickTableViewResizeHandler::m_column
+    return self.uglySide.call(
+        'ritual_get_28QQuickTableViewResizeHandler8m_column',
+    )
+
+  @m_columnStartX.GET
+  def _getM_columnStartX(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickTableViewResizeHandler::m_columnStartX'.
+    """
+    #  reads the data member qreal
+    #      QQuickTableViewResizeHandler::m_columnStartX
+    return self.uglySide.call(
+        'ritual_get_28QQuickTableViewResizeHandler14m_columnStartX',
+    )
+
+  @m_columnStartWidth.GET
+  def _getM_columnStartWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickTableViewResizeHandler::m_columnStartWidth'.
+    """
+    #  reads the data member qreal
+    #      QQuickTableViewResizeHandler::m_columnStartWidth
+    return self.uglySide.call(
+        'ritual_get_28QQuickTableViewResizeHandler18m_columnStartWidth',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -142,6 +225,92 @@ class QQuickTableViewResizeHandler(QQuickTableViewPointerHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_row.SET
+  def _setM_row(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTableViewResizeHandler::m_row'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_row', value, int)
+    #  writes the data member int QQuickTableViewResizeHandler::m_row
+    self.uglySide.call(
+        'ritual_set_28QQuickTableViewResizeHandler5m_row', value,
+    )
+
+  @m_rowStartY.SET
+  def _setM_rowStartY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickTableViewResizeHandler::m_rowStartY'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rowStartY', value, int, float)
+    #  writes the data member qreal QQuickTableViewResizeHandler::m_rowStartY
+    self.uglySide.call(
+        'ritual_set_28QQuickTableViewResizeHandler11m_rowStartY', value,
+    )
+
+  @m_rowStartHeight.SET
+  def _setM_rowStartHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickTableViewResizeHandler::m_rowStartHeight'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rowStartHeight', value, int, float)
+    #  writes the data member qreal
+    #      QQuickTableViewResizeHandler::m_rowStartHeight
+    self.uglySide.call(
+        'ritual_set_28QQuickTableViewResizeHandler16m_rowStartHeight', value,
+    )
+
+  @m_column.SET
+  def _setM_column(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTableViewResizeHandler::m_column'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_column', value, int)
+    #  writes the data member int QQuickTableViewResizeHandler::m_column
+    self.uglySide.call(
+        'ritual_set_28QQuickTableViewResizeHandler8m_column', value,
+    )
+
+  @m_columnStartX.SET
+  def _setM_columnStartX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickTableViewResizeHandler::m_columnStartX'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_columnStartX', value, int, float)
+    #  writes the data member qreal
+    #      QQuickTableViewResizeHandler::m_columnStartX
+    self.uglySide.call(
+        'ritual_set_28QQuickTableViewResizeHandler14m_columnStartX', value,
+    )
+
+  @m_columnStartWidth.SET
+  def _setM_columnStartWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickTableViewResizeHandler::m_columnStartWidth'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_columnStartWidth', value, int, float)
+    #  writes the data member qreal
+    #      QQuickTableViewResizeHandler::m_columnStartWidth
+    self.uglySide.call(
+        'ritual_set_28QQuickTableViewResizeHandler18m_columnStartWidth',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

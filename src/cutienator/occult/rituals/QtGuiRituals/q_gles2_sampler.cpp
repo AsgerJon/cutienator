@@ -191,3 +191,39 @@ void ritual_own_ZN13QGles2Sampler7destroyEv(QGles2Sampler *self) {
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member QGles2SamplerData QGles2Sampler::d
+extern "C" Q_DECL_EXPORT
+QGles2SamplerData *ritual_get_13QGles2Sampler1d(QGles2Sampler *self) {
+  return &self->d;
+}
+
+//  writes the data member QGles2SamplerData QGles2Sampler::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Sampler1d(
+    QGles2Sampler *self,
+    const QGles2SamplerData *value) {
+  self->d = *value;
+}
+
+//  reads the data member uint QGles2Sampler::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QGles2Sampler10generation(QGles2Sampler *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QGles2Sampler::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Sampler10generation(
+    QGles2Sampler *self,
+    uint value) {
+  self->generation = value;
+}
+
+#endif  // QT_CONFIG(opengl)

@@ -12,6 +12,36 @@
       "address", "address"
     ],
     "ritual_ZN29QGraphicsOpacityEffectPrivateC1Ev": ["address"],
-    "ritual_ZN29QGraphicsOpacityEffectPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN29QGraphicsOpacityEffectPrivateD1Ev": ["nothing", "address"],
+    "ritual_get_29QGraphicsOpacityEffectPrivate7opacity": [
+      "double", "address"
+    ],
+    "ritual_set_29QGraphicsOpacityEffectPrivate7opacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_29QGraphicsOpacityEffectPrivate11opacityMask": [
+      "address", "address"
+    ],
+    "ritual_set_29QGraphicsOpacityEffectPrivate11opacityMask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QGraphicsOpacityEffectPrivate18isFullyTransparent": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QGraphicsOpacityEffectPrivate18isFullyTransparent": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_29QGraphicsOpacityEffectPrivate13isFullyOpaque": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QGraphicsOpacityEffectPrivate13isFullyOpaque": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_29QGraphicsOpacityEffectPrivate14hasOpacityMask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QGraphicsOpacityEffectPrivate14hasOpacityMask": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

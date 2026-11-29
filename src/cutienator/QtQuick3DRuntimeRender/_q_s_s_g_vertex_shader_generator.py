@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -37,7 +38,7 @@ class QSSGVertexShaderGenerator(QSSGStageGeneratorBase):
   -----------
 
   No function of Qt's QSSGVertexShaderGenerator yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,6 +102,18 @@ class QSSGVertexShaderGenerator(QSSGStageGeneratorBase):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGVertexShaderGenerator:
+    """
+    Gives a new QSSGVertexShaderGenerator made by Qt's copy constructor: a
+    C++ QSSGVertexShaderGenerator of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QSSGVertexShaderGenerator(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGVertexShaderGenerator:
+    """As '__copy__': C++ copies a QSSGVertexShaderGenerator whole."""
+    return QSSGVertexShaderGenerator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +131,29 @@ class QSSGVertexShaderGenerator(QSSGStageGeneratorBase):
     #  QSSGVertexShaderGenerator::QSSGVertexShaderGenerator()
     self._noteCreation(QSSGVertexShaderGenerator, lambda: Rituals.call(
         'ritual_ZN25QSSGVertexShaderGeneratorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGVertexShaderGenerator) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGVertexShaderGenerator::QSSGVertexShaderGenerator(const
+    QSSGVertexShaderGenerator &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgvertexshadergenerator.html
+
+    Parameters
+    ----------
+
+    other : QSSGVertexShaderGenerator
+      Passed on as a value: Qt reads the C++ QSSGVertexShaderGenerator, which
+      stays Python's own.
+    """
+    #  QSSGVertexShaderGenerator::QSSGVertexShaderGenerator(const
+    #      QSSGVertexShaderGenerator &other)
+    self._noteCreation(QSSGVertexShaderGenerator, lambda: Rituals.call(
+        'ritual_ZN25QSSGVertexShaderGeneratorC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

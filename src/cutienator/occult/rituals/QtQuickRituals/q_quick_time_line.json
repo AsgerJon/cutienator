@@ -86,6 +86,8 @@
     ],
     "ritual_own_ZNK14QQuickTimeLine14debugAnimationE6QDebug": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_14QQuickTimeLine1d": ["address", "address"],
+    "ritual_set_14QQuickTimeLine1d": ["nothing", "address", "address"]
   }
 }

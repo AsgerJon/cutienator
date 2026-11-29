@@ -444,3 +444,28 @@ void ritual_own_ZN24QQuickPlatformFontDialog4hideEv(
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  reads the data member QQuickFontDialogImpl *
+//      QQuickPlatformFontDialog::m_dialog
+extern "C" Q_DECL_EXPORT
+QQuickFontDialogImpl *ritual_get_24QQuickPlatformFontDialog8m_dialog(
+    QQuickPlatformFontDialog *self) {
+  return self->m_dialog;
+}
+
+//  writes the data member QQuickFontDialogImpl *
+//      QQuickPlatformFontDialog::m_dialog
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPlatformFontDialog8m_dialog(
+    QQuickPlatformFontDialog *self,
+    QQuickFontDialogImpl *value) {
+  self->m_dialog = value;
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

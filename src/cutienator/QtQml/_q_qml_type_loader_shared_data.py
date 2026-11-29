@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -29,7 +31,9 @@ class QQmlTypeLoaderSharedData(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQmlTypeLoaderSharedData yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlTypeLoaderSharedData that Python can read are attributes, 1 in all:
+  'typeCacheTrimThreshold'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -66,6 +70,12 @@ class QQmlTypeLoaderSharedData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTypeLoaderSharedData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  typeCacheTrimThreshold = Field()
 
   #  Virtual Variables
 
@@ -73,9 +83,37 @@ class QQmlTypeLoaderSharedData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @typeCacheTrimThreshold.GET
+  def _getTypeCacheTrimThreshold(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlTypeLoaderSharedData::typeCacheTrimThreshold'.
+    """
+    #  reads the data member int
+    #      QQmlTypeLoaderSharedData::typeCacheTrimThreshold
+    return self.uglySide.call(
+        'ritual_get_24QQmlTypeLoaderSharedData22typeCacheTrimThreshold',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @typeCacheTrimThreshold.SET
+  def _setTypeCacheTrimThreshold(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQmlTypeLoaderSharedData::typeCacheTrimThreshold'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('typeCacheTrimThreshold', value, int)
+    #  writes the data member int
+    #      QQmlTypeLoaderSharedData::typeCacheTrimThreshold
+    self.uglySide.call(
+        'ritual_set_24QQmlTypeLoaderSharedData22typeCacheTrimThreshold',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

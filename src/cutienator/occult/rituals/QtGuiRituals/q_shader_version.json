@@ -20,6 +20,11 @@
     "ritual_list_add_QShaderVersion": ["nothing", "address", "address"],
     "ritual_list_size_QShaderVersion": ["long long", "address"],
     "ritual_list_at_QShaderVersion": ["address", "address", "long long"],
-    "ritual_list_drop_QShaderVersion": ["nothing", "address"]
+    "ritual_list_drop_QShaderVersion": ["nothing", "address"],
+    "ritual_ZN14QShaderVersionC1ERKS_": ["address", "address"],
+    "ritual_get_14QShaderVersion9m_version": ["int", "address"],
+    "ritual_set_14QShaderVersion9m_version": ["nothing", "address", "int"],
+    "ritual_get_14QShaderVersion7m_flags": ["int", "address"],
+    "ritual_set_14QShaderVersion7m_flags": ["nothing", "address", "int"]
   }
 }

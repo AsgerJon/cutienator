@@ -8,6 +8,8 @@
     "ritual_ZNK18QListModelLessThanclEP15QListWidgetItemS1_": [
       "bool", "address", "address", "address"
     ],
-    "ritual_ZN18QListModelLessThanD1Ev": ["nothing", "address"]
+    "ritual_ZN18QListModelLessThanD1Ev": ["nothing", "address"],
+    "ritual_ZN18QListModelLessThanC1Ev": ["address"],
+    "ritual_ZN18QListModelLessThanC1ERKS_": ["address", "address"]
   }
 }

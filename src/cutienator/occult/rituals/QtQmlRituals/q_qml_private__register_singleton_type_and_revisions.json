@@ -6,6 +6,66 @@
   "sigils": {
     "ritual_ZN11QQmlPrivate33RegisterSingletonTypeAndRevisionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QQmlPrivate33RegisterSingletonTypeAndRevisionsC1Ev": [
+      "address"
+    ],
+    "ritual_ZN11QQmlPrivate33RegisterSingletonTypeAndRevisionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate33RegisterSingletonTypeAndRevisions13structVersion": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlPrivate33RegisterSingletonTypeAndRevisions13structVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QQmlPrivate33RegisterSingletonTypeAndRevisions3uri": [
+      "chars", "address"
+    ],
+    "ritual_set_11QQmlPrivate33RegisterSingletonTypeAndRevisions3uri": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_11QQmlPrivate33RegisterSingletonTypeAndRevisions7version": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate33RegisterSingletonTypeAndRevisions7version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate33RegisterSingletonTypeAndRevisions18instanceMetaObject": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate33RegisterSingletonTypeAndRevisions18instanceMetaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate33RegisterSingletonTypeAndRevisions19classInfoMetaObject": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate33RegisterSingletonTypeAndRevisions19classInfoMetaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate33RegisterSingletonTypeAndRevisions6typeId": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate33RegisterSingletonTypeAndRevisions6typeId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate33RegisterSingletonTypeAndRevisions21extensionObjectCreate": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate33RegisterSingletonTypeAndRevisions21extensionObjectCreate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate33RegisterSingletonTypeAndRevisions19extensionMetaObject": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate33RegisterSingletonTypeAndRevisions19extensionMetaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate33RegisterSingletonTypeAndRevisions10qmlTypeIds": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate33RegisterSingletonTypeAndRevisions10qmlTypeIds": [
+      "nothing", "address", "address"
     ]
   }
 }

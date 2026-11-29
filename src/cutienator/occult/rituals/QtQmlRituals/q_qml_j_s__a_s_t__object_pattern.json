@@ -35,6 +35,24 @@
     ],
     "ritual_own_ZN6QQmlJS3AST13ObjectPattern33convertLiteralToAssignmentPatternEPNS_14SourceLocationEP7QString": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST13ObjectPattern10properties": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST13ObjectPattern10properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST13ObjectPattern11lbraceToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST13ObjectPattern11lbraceToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST13ObjectPattern11rbraceToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST13ObjectPattern11rbraceToken": [
+      "nothing", "address", "address"
     ]
   }
 }

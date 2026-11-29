@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSensorChangesInterface(CuteMixin, metaclass=MetaCute):
@@ -21,9 +24,8 @@ class QSensorChangesInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSensorChangesInterface that has a ritual and that
-  Python can call so far, 1 name in all: 'sensorsChanged'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Python can call so far, 1 name in all: 'sensorsChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +102,21 @@ class QSensorChangesInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSensorChangesInterface::QSensorChangesInterface()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsensorchangesinterface.html
+    """
+    #  QSensorChangesInterface::QSensorChangesInterface()
+    self._noteCreation(QSensorChangesInterface, lambda: Rituals.call(
+        'ritual_ZN23QSensorChangesInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

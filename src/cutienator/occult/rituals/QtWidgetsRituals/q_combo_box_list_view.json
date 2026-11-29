@@ -31,6 +31,8 @@
     ],
     "ritual_own_ZN17QComboBoxListView10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_17QComboBoxListView5combo": ["address", "address"],
+    "ritual_set_17QComboBoxListView5combo": ["nothing", "address", "address"]
   }
 }

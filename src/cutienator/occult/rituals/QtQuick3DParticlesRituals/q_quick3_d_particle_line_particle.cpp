@@ -912,3 +912,154 @@ void ritual_own_ZN28QQuick3DParticleLineParticle17resetParticleDataEi(
     int particleIndex) {
   self->QQuick3DParticleLineParticle::resetParticleData(particleIndex);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QQuick3DParticleLineParticle::m_alphaFade
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QQuick3DParticleLineParticle11m_alphaFade(
+    QQuick3DParticleLineParticle *self) {
+  return self->m_alphaFade;
+}
+
+//  writes the data member float QQuick3DParticleLineParticle::m_alphaFade
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleLineParticle11m_alphaFade(
+    QQuick3DParticleLineParticle *self,
+    float value) {
+  self->m_alphaFade = value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleLineParticle::m_scaleMultiplier
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QQuick3DParticleLineParticle17m_scaleMultiplier(
+    QQuick3DParticleLineParticle *self) {
+  return self->m_scaleMultiplier;
+}
+
+//  writes the data member float
+//      QQuick3DParticleLineParticle::m_scaleMultiplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleLineParticle17m_scaleMultiplier(
+    QQuick3DParticleLineParticle *self,
+    float value) {
+  self->m_scaleMultiplier = value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleLineParticle::m_texcoordMultiplier
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QQuick3DParticleLineParticle20m_texcoordMultiplier(
+    QQuick3DParticleLineParticle *self) {
+  return self->m_texcoordMultiplier;
+}
+
+//  writes the data member float
+//      QQuick3DParticleLineParticle::m_texcoordMultiplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleLineParticle20m_texcoordMultiplier(
+    QQuick3DParticleLineParticle *self,
+    float value) {
+  self->m_texcoordMultiplier = value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleLineParticle::m_lengthDeltaMin
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QQuick3DParticleLineParticle16m_lengthDeltaMin(
+    QQuick3DParticleLineParticle *self) {
+  return self->m_lengthDeltaMin;
+}
+
+//  writes the data member float
+//      QQuick3DParticleLineParticle::m_lengthDeltaMin
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleLineParticle16m_lengthDeltaMin(
+    QQuick3DParticleLineParticle *self,
+    float value) {
+  self->m_lengthDeltaMin = value;
+}
+
+//  reads the data member float QQuick3DParticleLineParticle::m_length
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QQuick3DParticleLineParticle8m_length(
+    QQuick3DParticleLineParticle *self) {
+  return self->m_length;
+}
+
+//  writes the data member float QQuick3DParticleLineParticle::m_length
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleLineParticle8m_length(
+    QQuick3DParticleLineParticle *self,
+    float value) {
+  self->m_length = value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleLineParticle::m_lengthVariation
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QQuick3DParticleLineParticle17m_lengthVariation(
+    QQuick3DParticleLineParticle *self) {
+  return self->m_lengthVariation;
+}
+
+//  writes the data member float
+//      QQuick3DParticleLineParticle::m_lengthVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleLineParticle17m_lengthVariation(
+    QQuick3DParticleLineParticle *self,
+    float value) {
+  self->m_lengthVariation = value;
+}
+
+//  reads the data member int QQuick3DParticleLineParticle::m_segmentCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuick3DParticleLineParticle14m_segmentCount(
+    QQuick3DParticleLineParticle *self) {
+  return self->m_segmentCount;
+}
+
+//  writes the data member int QQuick3DParticleLineParticle::m_segmentCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleLineParticle14m_segmentCount(
+    QQuick3DParticleLineParticle *self,
+    int value) {
+  self->m_segmentCount = value;
+}
+
+//  reads the data member int
+//      QQuick3DParticleLineParticle::m_eolFadeOutDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuick3DParticleLineParticle20m_eolFadeOutDuration(
+    QQuick3DParticleLineParticle *self) {
+  return self->m_eolFadeOutDuration;
+}
+
+//  writes the data member int
+//      QQuick3DParticleLineParticle::m_eolFadeOutDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleLineParticle20m_eolFadeOutDuration(
+    QQuick3DParticleLineParticle *self,
+    int value) {
+  self->m_eolFadeOutDuration = value;
+}
+
+//  reads the data member TexcoordMode
+//      QQuick3DParticleLineParticle::m_texcoordMode
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleLineParticle::TexcoordMode ritual_get_28QQuick3DParticleLineParticle14m_texcoordMode(
+    QQuick3DParticleLineParticle *self) {
+  return self->m_texcoordMode;
+}
+
+//  writes the data member TexcoordMode
+//      QQuick3DParticleLineParticle::m_texcoordMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleLineParticle14m_texcoordMode(
+    QQuick3DParticleLineParticle *self,
+    QQuick3DParticleLineParticle::TexcoordMode value) {
+  self->m_texcoordMode = value;
+}

@@ -15,10 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QLayout, QLayoutItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,7 +59,9 @@ class QDockWidgetLayout(QLayout):
   'sizeFromContent', 'setGeometry', 'widgetForRole', 'setWidgetForRole',
   'itemForRole', 'titleArea', 'minimumTitleWidth', 'titleHeight',
   'wmSupportsNativeWindowDeco', 'nativeWindowDeco', 'setVerticalTitleBar'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDockWidgetLayout that Python can read are attributes, 3 in all:
+  'verticalTitleBar', 'item_list', '_titleArea'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -186,12 +191,58 @@ class QDockWidgetLayout(QLayout):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDockWidgetLayout, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  verticalTitleBar = Field()
+  item_list = Field()
+  _titleArea = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @verticalTitleBar.GET
+  def _getVerticalTitleBar(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDockWidgetLayout::verticalTitleBar'.
+    """
+    #  reads the data member bool QDockWidgetLayout::verticalTitleBar
+    return self.uglySide.call(
+        'ritual_get_17QDockWidgetLayout16verticalTitleBar',
+    )
+
+  @item_list.GET
+  def _getItem_list(self) -> QList[QLayoutItem]:
+    """
+    Reads Qt's data member 'QList<QLayoutItem *>
+    QDockWidgetLayout::item_list' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QDockWidgetLayout. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QLayoutItem *>
+    #      QDockWidgetLayout::item_list
+    address = self.uglySide.call('ritual_get_17QDockWidgetLayout9item_list')
+    return QList[QLayoutItem]._cuteInside(address, self)
+
+  @_titleArea.GET
+  def _getTitleArea(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QDockWidgetLayout::_titleArea' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QDockWidgetLayout. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect QDockWidgetLayout::_titleArea
+    address = self.uglySide.call(
+        'ritual_get_17QDockWidgetLayout10_titleArea',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -473,6 +524,50 @@ class QDockWidgetLayout(QLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @verticalTitleBar.SET
+  def _setVerticalTitleBar(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDockWidgetLayout::verticalTitleBar'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('verticalTitleBar', value, bool)
+    #  writes the data member bool QDockWidgetLayout::verticalTitleBar
+    self.uglySide.call(
+        'ritual_set_17QDockWidgetLayout16verticalTitleBar', value,
+    )
+
+  @item_list.SET
+  def _setItem_list(self, value: QList[QLayoutItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QLayoutItem *>
+    QDockWidgetLayout::item_list'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QLayoutItem](value)
+    if not isinstance(value, QList[QLayoutItem]):
+      raise TypeException('item_list', value, QList[QLayoutItem])
+    #  writes the data member QList<QLayoutItem *>
+    #      QDockWidgetLayout::item_list
+    self.uglySide.call(
+        'ritual_set_17QDockWidgetLayout9item_list', self._valueOf(value),
+    )
+
+  @_titleArea.SET
+  def _setTitleArea(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QDockWidgetLayout::_titleArea'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('_titleArea', value, QRect)
+    #  writes the data member QRect QDockWidgetLayout::_titleArea
+    self.uglySide.call(
+        'ritual_set_17QDockWidgetLayout10_titleArea', self._valueOf(value),
+    )
 
   @overload(QRect)
   def setGeometry(self, r: QRect) -> None:

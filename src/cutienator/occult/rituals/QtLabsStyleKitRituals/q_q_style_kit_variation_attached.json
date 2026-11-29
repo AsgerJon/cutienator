@@ -37,6 +37,18 @@
     ],
     "ritual_ZN27QQStyleKitVariationAttached18controlTypeChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_27QQStyleKitVariationAttached12m_variations": [
+      "address", "address"
+    ],
+    "ritual_set_27QQStyleKitVariationAttached12m_variations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQStyleKitVariationAttached13m_controlType": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QQStyleKitVariationAttached13m_controlType": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

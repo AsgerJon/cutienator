@@ -15,6 +15,18 @@
     "ritual_ZN17QLeDBusAdvertiserD1Ev": ["nothing", "address"],
     "ritual_ZN17QLeDBusAdvertiser7ReleaseEv": ["nothing", "address"],
     "ritual_ZN17QLeDBusAdvertiser13errorOccurredEv": ["nothing", "address"],
-    "ritual_take_QLeDBusAdvertiser": ["bool", "address", "chars", "address"]
+    "ritual_take_QLeDBusAdvertiser": ["bool", "address", "chars", "address"],
+    "ritual_get_17QLeDBusAdvertiser11m_advParams": ["address", "address"],
+    "ritual_get_17QLeDBusAdvertiser9m_advData": ["address", "address"],
+    "ritual_set_17QLeDBusAdvertiser9m_advData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QLeDBusAdvertiser15m_advObjectPath": ["text", "address"],
+    "ritual_get_17QLeDBusAdvertiser13m_advDataDBus": ["address", "address"],
+    "ritual_get_17QLeDBusAdvertiser12m_advManager": ["address", "address"],
+    "ritual_get_17QLeDBusAdvertiser13m_advertising": ["bool", "address"],
+    "ritual_set_17QLeDBusAdvertiser13m_advertising": [
+      "nothing", "address", "bool"
+    ]
   }
 }

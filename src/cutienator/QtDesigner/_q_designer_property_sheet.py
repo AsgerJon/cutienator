@@ -84,6 +84,9 @@ class QDesignerPropertySheet(QObject, QDesignerPropertySheetExtension, QDesigner
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDesignerPropertySheet::~QDesignerPropertySheet()': the destructor:
     Python never removes a C++ QDesignerPropertySheet.
+  - Qt's 'reads the data member QDesignerPropertySheetPrivate *
+    QDesignerPropertySheet::d': gives 'QDesignerPropertySheetPrivate', which
+    has no cute class yet.
 
   What has no ritual
   ------------------

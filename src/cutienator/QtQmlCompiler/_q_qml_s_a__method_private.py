@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlSA::MethodPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'q_func', 'methodName',
   'sourceLocation', 'methodType', 'createMethod', 'method'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQmlSA::MethodPrivate that Python can read are attributes, 2 in all:
+  'm_method', 'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,12 +164,43 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlSA::MethodPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_method = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_method.GET
+  def _getM_method(self) -> QQmlJSMetaMethod:
+    """
+    Reads Qt's data member 'QQmlJSMetaMethod QQmlSA::MethodPrivate::m_method'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlSA::MethodPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQmlJSMetaMethod QQmlSA::MethodPrivate::m_method
+    address = self.uglySide.call(
+        'ritual_get_6QQmlSA13MethodPrivate8m_method',
+    )
+    from . import QQmlJSMetaMethod
+    return QQmlJSMetaMethod._cuteInside(address, self)
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QQmlSA.Method]:
+    """
+    Reads Qt's data member 'QQmlSA::Method * QQmlSA::MethodPrivate::q_ptr'.
+    """
+    #  reads the data member Method * QQmlSA::MethodPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_6QQmlSA13MethodPrivate5q_ptr')
+    return QQmlSA.Method._cuteAt(address)
 
   def methodName(self) -> str:
     """
@@ -230,6 +265,35 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_method.SET
+  def _setM_method(self, value: QQmlJSMetaMethod) -> None:
+    """
+    Writes Qt's data member 'QQmlJSMetaMethod
+    QQmlSA::MethodPrivate::m_method'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlJSMetaMethod
+    if not isinstance(value, QQmlJSMetaMethod):
+      raise TypeException('m_method', value, QQmlJSMetaMethod)
+    #  writes the data member QQmlJSMetaMethod
+    #      QQmlSA::MethodPrivate::m_method
+    self.uglySide.call(
+        'ritual_set_6QQmlSA13MethodPrivate8m_method', self._valueOf(value),
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QQmlSA.Method) -> None:
+    """
+    Writes Qt's data member 'QQmlSA::Method * QQmlSA::MethodPrivate::q_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlSA.Method, NoneType)):
+      raise TypeException('q_ptr', value, QQmlSA.Method, NoneType)
+    #  writes the data member Method * QQmlSA::MethodPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_6QQmlSA13MethodPrivate5q_ptr', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,6 +301,18 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> MethodPrivate:
+    """
+    Gives a new QQmlSA::MethodPrivate made by Qt's copy constructor: a C++
+    QQmlSA::MethodPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return MethodPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> MethodPrivate:
+    """As '__copy__': C++ copies a QQmlSA::MethodPrivate whole."""
+    return MethodPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,6 +373,29 @@ class MethodPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(MethodPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA13MethodPrivateC1EPNS_6MethodERKS0_',
         self._addressOf(iface), self._valueOf(other),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: MethodPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSA::MethodPrivate::MethodPrivate(const QQmlSA::MethodPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-methodprivate.html#MethodPrivate
+
+    Parameters
+    ----------
+
+    other : MethodPrivate
+      Passed on as a value: Qt reads the C++ QQmlSA::MethodPrivate, which
+      stays Python's own.
+    """
+    #  QQmlSA::MethodPrivate::MethodPrivate(const QQmlSA::MethodPrivate
+    #      &other)
+    self._noteCreation(MethodPrivate, lambda: Rituals.call(
+        'ritual_ZN6QQmlSA13MethodPrivateC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

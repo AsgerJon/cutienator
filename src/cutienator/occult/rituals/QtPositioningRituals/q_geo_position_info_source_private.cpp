@@ -62,3 +62,30 @@ void ritual_drop_QGeoPositionInfoSourcePrivate__QMultiHash_QString_QCborMap(
     QMultiHash<QString, QCborMap> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QGeoPositionInfoSourcePrivate::QGeoPositionInfoSourcePrivate()
+extern "C" Q_DECL_EXPORT
+QGeoPositionInfoSourcePrivate *ritual_ZN29QGeoPositionInfoSourcePrivateC1Ev() {
+  return new QGeoPositionInfoSourcePrivate();
+}
+
+//  reads the data member QString QGeoPositionInfoSourcePrivate::sourceName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QGeoPositionInfoSourcePrivate10sourceName(
+    QGeoPositionInfoSourcePrivate *self) {
+  return new QString(self->sourceName);
+}
+
+//  writes the data member QString QGeoPositionInfoSourcePrivate::sourceName
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QGeoPositionInfoSourcePrivate10sourceName(
+    QGeoPositionInfoSourcePrivate *self,
+    const QString *value) {
+  self->sourceName = *value;
+}

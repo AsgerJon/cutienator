@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QGraphicsApiFilterForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QGraphicsApiFilterForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGraphicsApiFilterForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QGraphicsApiFilterForeign yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class QGraphicsApiFilterForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,9 +105,59 @@ class QGraphicsApiFilterForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGraphicsApiFilterForeign:
+    """
+    Gives a new QGraphicsApiFilterForeign made by Qt's copy constructor: a
+    C++ QGraphicsApiFilterForeign of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QGraphicsApiFilterForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QGraphicsApiFilterForeign:
+    """As '__copy__': C++ copies a QGraphicsApiFilterForeign whole."""
+    return QGraphicsApiFilterForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGraphicsApiFilterForeign::QGraphicsApiFilterForeign()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsapifilterforeign.html
+    """
+    #  QGraphicsApiFilterForeign::QGraphicsApiFilterForeign()
+    self._noteCreation(QGraphicsApiFilterForeign, lambda: Rituals.call(
+        'ritual_ZN25QGraphicsApiFilterForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGraphicsApiFilterForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGraphicsApiFilterForeign::QGraphicsApiFilterForeign(const
+    QGraphicsApiFilterForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsapifilterforeign.html
+
+    Parameters
+    ----------
+
+    other : QGraphicsApiFilterForeign
+      Passed on as a value: Qt reads the C++ QGraphicsApiFilterForeign, which
+      stays Python's own.
+    """
+    #  QGraphicsApiFilterForeign::QGraphicsApiFilterForeign(const
+    #      QGraphicsApiFilterForeign &other)
+    self._noteCreation(QGraphicsApiFilterForeign, lambda: Rituals.call(
+        'ritual_ZN25QGraphicsApiFilterForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

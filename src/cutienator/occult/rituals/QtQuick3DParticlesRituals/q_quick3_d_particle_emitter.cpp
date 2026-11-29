@@ -1113,3 +1113,455 @@ void ritual_drop_QQuick3DParticleEmitter__QQmlListProperty_QQuick3DParticleEmitB
     QQmlListProperty<QQuick3DParticleEmitBurst> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticleemitburst_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QQuick3DParticleDirection *
+//      QQuick3DParticleEmitter::m_velocity
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleDirection *ritual_get_23QQuick3DParticleEmitter10m_velocity(
+    QQuick3DParticleEmitter *self) {
+  return self->m_velocity;
+}
+
+//  writes the data member QQuick3DParticleDirection *
+//      QQuick3DParticleEmitter::m_velocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter10m_velocity(
+    QQuick3DParticleEmitter *self,
+    QQuick3DParticleDirection *value) {
+  self->m_velocity = value;
+}
+
+//  reads the data member QQuick3DParticleSystem *
+//      QQuick3DParticleEmitter::m_system
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSystem *ritual_get_23QQuick3DParticleEmitter8m_system(
+    QQuick3DParticleEmitter *self) {
+  return self->m_system;
+}
+
+//  writes the data member QQuick3DParticleSystem *
+//      QQuick3DParticleEmitter::m_system
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter8m_system(
+    QQuick3DParticleEmitter *self,
+    QQuick3DParticleSystem *value) {
+  self->m_system = value;
+}
+
+//  reads the data member float QQuick3DParticleEmitter::m_emitRate
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DParticleEmitter10m_emitRate(
+    QQuick3DParticleEmitter *self) {
+  return self->m_emitRate;
+}
+
+//  writes the data member float QQuick3DParticleEmitter::m_emitRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter10m_emitRate(
+    QQuick3DParticleEmitter *self,
+    float value) {
+  self->m_emitRate = value;
+}
+
+//  reads the data member int QQuick3DParticleEmitter::m_prevEmitTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuick3DParticleEmitter14m_prevEmitTime(
+    QQuick3DParticleEmitter *self) {
+  return self->m_prevEmitTime;
+}
+
+//  writes the data member int QQuick3DParticleEmitter::m_prevEmitTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter14m_prevEmitTime(
+    QQuick3DParticleEmitter *self,
+    int value) {
+  self->m_prevEmitTime = value;
+}
+
+//  reads the data member int QQuick3DParticleEmitter::m_prevBurstTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuick3DParticleEmitter15m_prevBurstTime(
+    QQuick3DParticleEmitter *self) {
+  return self->m_prevBurstTime;
+}
+
+//  writes the data member int QQuick3DParticleEmitter::m_prevBurstTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter15m_prevBurstTime(
+    QQuick3DParticleEmitter *self,
+    int value) {
+  self->m_prevBurstTime = value;
+}
+
+//  reads the data member float QQuick3DParticleEmitter::m_particleScale
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DParticleEmitter15m_particleScale(
+    QQuick3DParticleEmitter *self) {
+  return self->m_particleScale;
+}
+
+//  writes the data member float QQuick3DParticleEmitter::m_particleScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter15m_particleScale(
+    QQuick3DParticleEmitter *self,
+    float value) {
+  self->m_particleScale = value;
+}
+
+//  reads the data member float QQuick3DParticleEmitter::m_particleEndScale
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DParticleEmitter18m_particleEndScale(
+    QQuick3DParticleEmitter *self) {
+  return self->m_particleEndScale;
+}
+
+//  writes the data member float QQuick3DParticleEmitter::m_particleEndScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter18m_particleEndScale(
+    QQuick3DParticleEmitter *self,
+    float value) {
+  self->m_particleEndScale = value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleEmitter::m_particleScaleVariation
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DParticleEmitter24m_particleScaleVariation(
+    QQuick3DParticleEmitter *self) {
+  return self->m_particleScaleVariation;
+}
+
+//  writes the data member float
+//      QQuick3DParticleEmitter::m_particleScaleVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter24m_particleScaleVariation(
+    QQuick3DParticleEmitter *self,
+    float value) {
+  self->m_particleScaleVariation = value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleEmitter::m_particleEndScaleVariation
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DParticleEmitter27m_particleEndScaleVariation(
+    QQuick3DParticleEmitter *self) {
+  return self->m_particleEndScaleVariation;
+}
+
+//  writes the data member float
+//      QQuick3DParticleEmitter::m_particleEndScaleVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter27m_particleEndScaleVariation(
+    QQuick3DParticleEmitter *self,
+    float value) {
+  self->m_particleEndScaleVariation = value;
+}
+
+//  reads the data member int QQuick3DParticleEmitter::m_lifeSpan
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuick3DParticleEmitter10m_lifeSpan(
+    QQuick3DParticleEmitter *self) {
+  return self->m_lifeSpan;
+}
+
+//  writes the data member int QQuick3DParticleEmitter::m_lifeSpan
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter10m_lifeSpan(
+    QQuick3DParticleEmitter *self,
+    int value) {
+  self->m_lifeSpan = value;
+}
+
+//  reads the data member int QQuick3DParticleEmitter::m_lifeSpanVariation
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuick3DParticleEmitter19m_lifeSpanVariation(
+    QQuick3DParticleEmitter *self) {
+  return self->m_lifeSpanVariation;
+}
+
+//  writes the data member int QQuick3DParticleEmitter::m_lifeSpanVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter19m_lifeSpanVariation(
+    QQuick3DParticleEmitter *self,
+    int value) {
+  self->m_lifeSpanVariation = value;
+}
+
+//  reads the data member float QQuick3DParticleEmitter::m_unemittedF
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DParticleEmitter12m_unemittedF(
+    QQuick3DParticleEmitter *self) {
+  return self->m_unemittedF;
+}
+
+//  writes the data member float QQuick3DParticleEmitter::m_unemittedF
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter12m_unemittedF(
+    QQuick3DParticleEmitter *self,
+    float value) {
+  self->m_unemittedF = value;
+}
+
+//  reads the data member float QQuick3DParticleEmitter::m_depthBias
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QQuick3DParticleEmitter11m_depthBias(
+    QQuick3DParticleEmitter *self) {
+  return self->m_depthBias;
+}
+
+//  writes the data member float QQuick3DParticleEmitter::m_depthBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter11m_depthBias(
+    QQuick3DParticleEmitter *self,
+    float value) {
+  self->m_depthBias = value;
+}
+
+//  reads the data member QQuick3DParticle *
+//      QQuick3DParticleEmitter::m_particle
+extern "C" Q_DECL_EXPORT
+QQuick3DParticle *ritual_get_23QQuick3DParticleEmitter10m_particle(
+    QQuick3DParticleEmitter *self) {
+  return self->m_particle;
+}
+
+//  writes the data member QQuick3DParticle *
+//      QQuick3DParticleEmitter::m_particle
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter10m_particle(
+    QQuick3DParticleEmitter *self,
+    QQuick3DParticle *value) {
+  self->m_particle = value;
+}
+
+//  reads the data member QQuick3DParticleAbstractShape *
+//      QQuick3DParticleEmitter::m_shape
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleAbstractShape *ritual_get_23QQuick3DParticleEmitter7m_shape(
+    QQuick3DParticleEmitter *self) {
+  return self->m_shape;
+}
+
+//  writes the data member QQuick3DParticleAbstractShape *
+//      QQuick3DParticleEmitter::m_shape
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter7m_shape(
+    QQuick3DParticleEmitter *self,
+    QQuick3DParticleAbstractShape *value) {
+  self->m_shape = value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleEmitter::m_particleRotation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QQuick3DParticleEmitter18m_particleRotation(
+    QQuick3DParticleEmitter *self) {
+  return &self->m_particleRotation;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleEmitter::m_particleRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter18m_particleRotation(
+    QQuick3DParticleEmitter *self,
+    const QVector3D *value) {
+  self->m_particleRotation = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleEmitter::m_particleRotationVariation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QQuick3DParticleEmitter27m_particleRotationVariation(
+    QQuick3DParticleEmitter *self) {
+  return &self->m_particleRotationVariation;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleEmitter::m_particleRotationVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter27m_particleRotationVariation(
+    QQuick3DParticleEmitter *self,
+    const QVector3D *value) {
+  self->m_particleRotationVariation = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleEmitter::m_particleRotationVelocity
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QQuick3DParticleEmitter26m_particleRotationVelocity(
+    QQuick3DParticleEmitter *self) {
+  return &self->m_particleRotationVelocity;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleEmitter::m_particleRotationVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter26m_particleRotationVelocity(
+    QQuick3DParticleEmitter *self,
+    const QVector3D *value) {
+  self->m_particleRotationVelocity = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleEmitter::m_particleRotationVelocityVariation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QQuick3DParticleEmitter35m_particleRotationVelocityVariation(
+    QQuick3DParticleEmitter *self) {
+  return &self->m_particleRotationVelocityVariation;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleEmitter::m_particleRotationVelocityVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter35m_particleRotationVelocityVariation(
+    QQuick3DParticleEmitter *self,
+    const QVector3D *value) {
+  self->m_particleRotationVelocityVariation = *value;
+}
+
+//  reads the data member bool QQuick3DParticleEmitter::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuick3DParticleEmitter9m_enabled(
+    QQuick3DParticleEmitter *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuick3DParticleEmitter::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter9m_enabled(
+    QQuick3DParticleEmitter *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member const QQuick3DParticleData
+//      QQuick3DParticleEmitter::m_clearData
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleData *ritual_get_23QQuick3DParticleEmitter11m_clearData(
+    QQuick3DParticleEmitter *self) {
+  return new QQuick3DParticleData(self->m_clearData);
+}
+
+//  reads the data member bool QQuick3DParticleEmitter::m_burstGenerated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuick3DParticleEmitter16m_burstGenerated(
+    QQuick3DParticleEmitter *self) {
+  return self->m_burstGenerated;
+}
+
+//  writes the data member bool QQuick3DParticleEmitter::m_burstGenerated
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter16m_burstGenerated(
+    QQuick3DParticleEmitter *self,
+    bool value) {
+  self->m_burstGenerated = value;
+}
+
+//  reads the data member QQuick3DNode *
+//      QQuick3DParticleEmitter::m_systemSharedParent
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_23QQuick3DParticleEmitter20m_systemSharedParent(
+    QQuick3DParticleEmitter *self) {
+  return self->m_systemSharedParent;
+}
+
+//  writes the data member QQuick3DNode *
+//      QQuick3DParticleEmitter::m_systemSharedParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter20m_systemSharedParent(
+    QQuick3DParticleEmitter *self,
+    QQuick3DNode *value) {
+  self->m_systemSharedParent = value;
+}
+
+//  reads the data member QList<QQuick3DParticleEmitBurst *>
+//      QQuick3DParticleEmitter::m_emitBursts
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleEmitBurst *> *ritual_get_23QQuick3DParticleEmitter12m_emitBursts(
+    QQuick3DParticleEmitter *self) {
+  return &self->m_emitBursts;
+}
+
+//  writes the data member QList<QQuick3DParticleEmitBurst *>
+//      QQuick3DParticleEmitter::m_emitBursts
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter12m_emitBursts(
+    QQuick3DParticleEmitter *self,
+    const QList<QQuick3DParticleEmitBurst *> *value) {
+  self->m_emitBursts = *value;
+}
+
+//  reads the data member bool QQuick3DParticleEmitter::m_reversed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuick3DParticleEmitter10m_reversed(
+    QQuick3DParticleEmitter *self) {
+  return self->m_reversed;
+}
+
+//  writes the data member bool QQuick3DParticleEmitter::m_reversed
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter10m_reversed(
+    QQuick3DParticleEmitter *self,
+    bool value) {
+  self->m_reversed = value;
+}
+
+//  reads the data member EmitMode QQuick3DParticleEmitter::m_emitMode
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleEmitter::EmitMode ritual_get_23QQuick3DParticleEmitter10m_emitMode(
+    QQuick3DParticleEmitter *self) {
+  return self->m_emitMode;
+}
+
+//  writes the data member EmitMode QQuick3DParticleEmitter::m_emitMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter10m_emitMode(
+    QQuick3DParticleEmitter *self,
+    QQuick3DParticleEmitter::EmitMode value) {
+  self->m_emitMode = value;
+}
+
+//  QList<QQuick3DParticleEmitter *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleEmitter *> *ritual_list_make_QQuick3DParticleEmitter_ptr() {
+  return new QList<QQuick3DParticleEmitter *>();
+}
+
+//  void QList<QQuick3DParticleEmitter *>::append(const
+//      QQuick3DParticleEmitter * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DParticleEmitter_ptr(
+    QList<QQuick3DParticleEmitter *> *self,
+    QQuick3DParticleEmitter *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DParticleEmitter *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DParticleEmitter_ptr(
+    const QList<QQuick3DParticleEmitter *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DParticleEmitter * &QList<QQuick3DParticleEmitter
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleEmitter *ritual_list_at_QQuick3DParticleEmitter_ptr(
+    const QList<QQuick3DParticleEmitter *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DParticleEmitter *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DParticleEmitter_ptr(
+    QList<QQuick3DParticleEmitter *> *self) {
+  delete self;
+}

@@ -45,6 +45,15 @@
     ],
     "ritual_own_ZN19QQuickItemKeyFilter17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QQuickItemKeyFilterC1ERKS_": ["address", "address"],
+    "ritual_get_19QQuickItemKeyFilter13m_processPost": ["bool", "address"],
+    "ritual_set_19QQuickItemKeyFilter13m_processPost": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickItemKeyFilter6m_next": ["address", "address"],
+    "ritual_set_19QQuickItemKeyFilter6m_next": [
+      "nothing", "address", "address"
     ]
   }
 }

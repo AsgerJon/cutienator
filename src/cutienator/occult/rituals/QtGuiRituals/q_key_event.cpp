@@ -239,3 +239,93 @@ extern "C" Q_DECL_EXPORT
 QKeyEvent *ritual_own_ZNK9QKeyEvent5cloneEv(const QKeyEvent *self) {
   return self->QKeyEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QKeyEvent::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9QKeyEvent6m_text(QKeyEvent *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString QKeyEvent::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QKeyEvent6m_text(QKeyEvent *self, const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member int QKeyEvent::m_key
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QKeyEvent5m_key(QKeyEvent *self) {
+  return self->m_key;
+}
+
+//  writes the data member int QKeyEvent::m_key
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QKeyEvent5m_key(QKeyEvent *self, int value) {
+  self->m_key = value;
+}
+
+//  reads the data member quint32 QKeyEvent::m_scanCode
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QKeyEvent10m_scanCode(QKeyEvent *self) {
+  return self->m_scanCode;
+}
+
+//  writes the data member quint32 QKeyEvent::m_scanCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QKeyEvent10m_scanCode(QKeyEvent *self, quint32 value) {
+  self->m_scanCode = value;
+}
+
+//  reads the data member quint32 QKeyEvent::m_virtualKey
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QKeyEvent12m_virtualKey(QKeyEvent *self) {
+  return self->m_virtualKey;
+}
+
+//  writes the data member quint32 QKeyEvent::m_virtualKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QKeyEvent12m_virtualKey(QKeyEvent *self, quint32 value) {
+  self->m_virtualKey = value;
+}
+
+//  reads the data member quint32 QKeyEvent::m_nativeModifiers
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QKeyEvent17m_nativeModifiers(QKeyEvent *self) {
+  return self->m_nativeModifiers;
+}
+
+//  writes the data member quint32 QKeyEvent::m_nativeModifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QKeyEvent17m_nativeModifiers(
+    QKeyEvent *self,
+    quint32 value) {
+  self->m_nativeModifiers = value;
+}
+
+//  reads the data member quint16 QKeyEvent::m_count
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_9QKeyEvent7m_count(QKeyEvent *self) {
+  return self->m_count;
+}
+
+//  writes the data member quint16 QKeyEvent::m_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QKeyEvent7m_count(QKeyEvent *self, quint16 value) {
+  self->m_count = value;
+}
+
+//  reads the data member quint16 QKeyEvent::m_autoRepeat
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_9QKeyEvent12m_autoRepeat(QKeyEvent *self) {
+  return self->m_autoRepeat;
+}
+
+//  writes the data member quint16 QKeyEvent::m_autoRepeat
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QKeyEvent12m_autoRepeat(QKeyEvent *self, quint16 value) {
+  self->m_autoRepeat = value;
+}

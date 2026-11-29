@@ -46,10 +46,10 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QProtobufMessage that has a ritual and that Python
-  can call so far, 9 names in all: 'property', 'setProperty',
-  'unknownFieldData', 'serialize', 'deserialize', 'propertyOrdering', 'swap',
-  'metaObject', 'd_func'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  can call so far, 10 names in all: 'property', 'setProperty',
+  'unknownFieldNumbers', 'unknownFieldData', 'serialize', 'deserialize',
+  'propertyOrdering', 'swap', 'metaObject', 'd_func'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +58,6 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     QVariant &&value)': takes a type Python has no way to hand over yet.
   - Qt's 'QProtobufMessagePointer QProtobufMessage::constructByName(const
     QString &messageType)': gives a type Python has no way to take yet.
-  - Qt's 'QList<qint32> QProtobufMessage::unknownFieldNumbers() const': gives
-    a type Python has no way to take yet.
   - Qt's 'QProtobufMessage::~QProtobufMessage()': the destructor: Python
     never removes a C++ QProtobufMessage.
   - Qt's 'QProtobufMessage &QProtobufMessage::operator=(const
@@ -94,8 +92,8 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QProtobufMessage.
   - Each name of Qt's QProtobufMessage that has no cute function yet,
-    'constructByName', 'unknownFieldNumbers', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'constructByName', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +147,25 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
+
+  def unknownFieldNumbers(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<qint32> QProtobufMessage::unknownFieldNumbers() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufmessage.html#unknownFieldNumbers
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qint32> QProtobufMessage::unknownFieldNumbers() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QProtobufMessage19unknownFieldNumbersEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   @overload(int)
   def unknownFieldData(self, field: int) -> QList[QByteArray]:
@@ -484,14 +501,3 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
         "'QProtobufMessagePointer QProtobufMessage::constructByName(const "
         "QString &messageType)': gives a type Python has no way to take yet."
     )
-
-  @staticmethod
-  def unknownFieldNumbers(*__, **_) -> Never:
-    """
-    Qt's 'QList<qint32> QProtobufMessage::unknownFieldNumbers() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QProtobufMessage.unknownFieldNumbers' has no cute function yet. "
-        "Qt's 'QList<qint32> QProtobufMessage::unknownFieldNumbers() "
-        "const': gives a type Python has no way to take yet.")

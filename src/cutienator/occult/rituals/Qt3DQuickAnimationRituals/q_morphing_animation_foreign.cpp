@@ -27,3 +27,21 @@ void ritual_ZN25QMorphingAnimationForeignD1Ev(
     QMorphingAnimationForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMorphingAnimationForeign::QMorphingAnimationForeign()
+extern "C" Q_DECL_EXPORT
+QMorphingAnimationForeign *ritual_ZN25QMorphingAnimationForeignC1Ev() {
+  return new QMorphingAnimationForeign();
+}
+
+//  QMorphingAnimationForeign::QMorphingAnimationForeign(const
+//      QMorphingAnimationForeign &other)
+extern "C" Q_DECL_EXPORT
+QMorphingAnimationForeign *ritual_ZN25QMorphingAnimationForeignC1ERKS_(
+    const QMorphingAnimationForeign *other) {
+  return new QMorphingAnimationForeign(*other);
+}

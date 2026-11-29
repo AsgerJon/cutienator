@@ -15,8 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QV4
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
 
 
 class BooleanObject(QV4.Heap.Object):
@@ -34,6 +39,14 @@ class BooleanObject(QV4.Heap.Object):
   Every function of Qt's QV4::Heap::BooleanObject that has a ritual and that
   Python can call so far, 1 name in all: 'init'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QV4::Heap::BooleanObject that Python can read are
+  attributes, 1 in all: 'b'; see the section 'NAMESPACE'.
+
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -46,6 +59,9 @@ class BooleanObject(QV4.Heap.Object):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::BooleanObject.
+  - Each name of Qt's QV4::Heap::BooleanObject that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -65,6 +81,12 @@ class BooleanObject(QV4.Heap.Object):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::BooleanObject, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  b = Field()
 
   #  Virtual Variables
 
@@ -72,9 +94,28 @@ class BooleanObject(QV4.Heap.Object):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @b.GET
+  def _getB(self) -> bool:
+    """
+    Reads Qt's data member 'bool QV4::Heap::BooleanObject::b'.
+    """
+    #  reads the data member bool QV4::Heap::BooleanObject::b
+    return self.uglySide.call('ritual_get_3QV44Heap13BooleanObject1b')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @b.SET
+  def _setB(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QV4::Heap::BooleanObject::b'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('b', value, bool)
+    #  writes the data member bool QV4::Heap::BooleanObject::b
+    self.uglySide.call('ritual_set_3QV44Heap13BooleanObject1b', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,6 +128,19 @@ class BooleanObject(QV4.Heap.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::BooleanObject::BooleanObject()': the compiler refuses
+    its ritual as it would be written here: call to deleted function
+    'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.BooleanObject.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::BooleanObject::BooleanObject()': the compiler refuses "
+        "its ritual as it would be written here: call to deleted function "
+        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

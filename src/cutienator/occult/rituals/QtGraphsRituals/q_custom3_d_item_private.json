@@ -23,6 +23,70 @@
     ],
     "ritual_ZN20QCustom3DItemPrivate14resetDirtyBitsEv": [
       "nothing", "address"
+    ],
+    "ritual_get_20QCustom3DItemPrivate14m_textureImage": [
+      "address", "address"
+    ],
+    "ritual_set_20QCustom3DItemPrivate14m_textureImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCustom3DItemPrivate13m_textureFile": ["text", "address"],
+    "ritual_set_20QCustom3DItemPrivate13m_textureFile": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QCustom3DItemPrivate10m_meshFile": ["text", "address"],
+    "ritual_set_20QCustom3DItemPrivate10m_meshFile": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QCustom3DItemPrivate10m_position": ["address", "address"],
+    "ritual_set_20QCustom3DItemPrivate10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCustom3DItemPrivate18m_positionAbsolute": [
+      "bool", "address"
+    ],
+    "ritual_set_20QCustom3DItemPrivate18m_positionAbsolute": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QCustom3DItemPrivate9m_scaling": ["address", "address"],
+    "ritual_set_20QCustom3DItemPrivate9m_scaling": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCustom3DItemPrivate17m_scalingAbsolute": [
+      "bool", "address"
+    ],
+    "ritual_set_20QCustom3DItemPrivate17m_scalingAbsolute": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QCustom3DItemPrivate10m_rotation": ["address", "address"],
+    "ritual_set_20QCustom3DItemPrivate10m_rotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCustom3DItemPrivate18m_rotationAbsolute": [
+      "bool", "address"
+    ],
+    "ritual_set_20QCustom3DItemPrivate18m_rotationAbsolute": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QCustom3DItemPrivate9m_visible": ["bool", "address"],
+    "ritual_set_20QCustom3DItemPrivate9m_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QCustom3DItemPrivate15m_shadowCasting": ["bool", "address"],
+    "ritual_set_20QCustom3DItemPrivate15m_shadowCasting": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QCustom3DItemPrivate13m_isLabelItem": ["bool", "address"],
+    "ritual_set_20QCustom3DItemPrivate13m_isLabelItem": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QCustom3DItemPrivate14m_isVolumeItem": ["bool", "address"],
+    "ritual_set_20QCustom3DItemPrivate14m_isVolumeItem": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QCustom3DItemPrivate11m_dirtyBits": ["address", "address"],
+    "ritual_set_20QCustom3DItemPrivate11m_dirtyBits": [
+      "nothing", "address", "address"
     ]
   }
 }

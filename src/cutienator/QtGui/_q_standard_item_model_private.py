@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractItemModelPrivate
+from ..QtCore import QAbstractItemModelPrivate, QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,12 +53,16 @@ class QStandardItemModelPrivate(QAbstractItemModelPrivate):
   -----------
 
   Every function of Qt's QStandardItemModelPrivate that has a ritual and that
-  Python can call so far, 15 names in all: 'q_func', 'init', 'createItem',
-  'itemFromIndex', 'rowsAboutToBeInserted', 'columnsAboutToBeInserted',
-  'rowsAboutToBeRemoved', 'columnsAboutToBeRemoved', 'rowsInserted',
-  'columnsInserted', 'rowsRemoved', 'columnsRemoved', '_q_emitItemChanged',
+  Python can call so far, 16 names in all: 'q_func', 'init', 'createItem',
+  'itemFromIndex', 'itemChanged', 'rowsAboutToBeInserted',
+  'columnsAboutToBeInserted', 'rowsAboutToBeRemoved',
+  'columnsAboutToBeRemoved', 'rowsInserted', 'columnsInserted',
+  'rowsRemoved', 'columnsRemoved', '_q_emitItemChanged',
   'decodeDataRecursive', '_qt_property_sortRole_offset'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QStandardItemModelPrivate that Python can read are attributes, 4 in all:
+  'columnHeaderItems', 'rowHeaderItems', 'roleNames', 'itemPrototype'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +72,6 @@ class QStandardItemModelPrivate(QAbstractItemModelPrivate):
     *QStandardItemModelPrivate::q_func()' takes.
   - Qt's 'QStandardItemModelPrivate::~QStandardItemModelPrivate()': the
     destructor: Python never removes a C++ QStandardItemModelPrivate.
-  - Qt's 'void QStandardItemModelPrivate::itemChanged(QStandardItem *item,
-    const QList<int> &roles)': names 'QList<int>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -88,8 +91,8 @@ class QStandardItemModelPrivate(QAbstractItemModelPrivate):
     is as in C++.
   - Python never removes the C++ QStandardItemModelPrivate.
   - Each name of Qt's QStandardItemModelPrivate that has no cute function
-    yet, 'itemChanged', 'sort', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'sort', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,12 +132,83 @@ class QStandardItemModelPrivate(QAbstractItemModelPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStandardItemModelPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  columnHeaderItems = Field()
+  rowHeaderItems = Field()
+  roleNames = Field()
+  itemPrototype = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @columnHeaderItems.GET
+  def _getColumnHeaderItems(self) -> QList[QStandardItem]:
+    """
+    Reads Qt's data member 'QList<QStandardItem *>
+    QStandardItemModelPrivate::columnHeaderItems' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QStandardItemModelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QStandardItem *>
+    #      QStandardItemModelPrivate::columnHeaderItems
+    address = self.uglySide.call(
+        'ritual_get_25QStandardItemModelPrivate17columnHeaderItems',
+    )
+    from . import QStandardItem
+    return QList[QStandardItem]._cuteInside(address, self)
+
+  @rowHeaderItems.GET
+  def _getRowHeaderItems(self) -> QList[QStandardItem]:
+    """
+    Reads Qt's data member 'QList<QStandardItem *>
+    QStandardItemModelPrivate::rowHeaderItems' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QStandardItemModelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QStandardItem *>
+    #      QStandardItemModelPrivate::rowHeaderItems
+    address = self.uglySide.call(
+        'ritual_get_25QStandardItemModelPrivate14rowHeaderItems',
+    )
+    from . import QStandardItem
+    return QList[QStandardItem]._cuteInside(address, self)
+
+  @roleNames.GET
+  def _getRoleNames(self) -> QHash[int, QByteArray]:
+    """
+    Reads Qt's data member 'QHash<int, QByteArray>
+    QStandardItemModelPrivate::roleNames' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QStandardItemModelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, QByteArray>
+    #      QStandardItemModelPrivate::roleNames
+    address = self.uglySide.call(
+        'ritual_get_25QStandardItemModelPrivate9roleNames',
+    )
+    from ..QtCore import QByteArray
+    return QHash[int, QByteArray]._cuteInside(address, self)
+
+  @itemPrototype.GET
+  def _getItemPrototype(self) -> Optional[QStandardItem]:
+    """
+    Reads Qt's data member 'const QStandardItem *
+    QStandardItemModelPrivate::itemPrototype'.
+    """
+    #  reads the data member const QStandardItem *
+    #      QStandardItemModelPrivate::itemPrototype
+    address = self.uglySide.call(
+        'ritual_get_25QStandardItemModelPrivate13itemPrototype',
+    )
+    from . import QStandardItem
+    return QStandardItem._cuteAt(address)
 
   def createItem(self) -> Optional[QStandardItem]:
     """
@@ -194,6 +268,80 @@ class QStandardItemModelPrivate(QAbstractItemModelPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @columnHeaderItems.SET
+  def _setColumnHeaderItems(self, value: QList[QStandardItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QStandardItem *>
+    QStandardItemModelPrivate::columnHeaderItems'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QStandardItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QStandardItem](value)
+    if not isinstance(value, QList[QStandardItem]):
+      raise TypeException('columnHeaderItems', value, QList[QStandardItem])
+    #  writes the data member QList<QStandardItem *>
+    #      QStandardItemModelPrivate::columnHeaderItems
+    self.uglySide.call(
+        'ritual_set_25QStandardItemModelPrivate17columnHeaderItems',
+        self._valueOf(value),
+    )
+
+  @rowHeaderItems.SET
+  def _setRowHeaderItems(self, value: QList[QStandardItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QStandardItem *>
+    QStandardItemModelPrivate::rowHeaderItems'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QStandardItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QStandardItem](value)
+    if not isinstance(value, QList[QStandardItem]):
+      raise TypeException('rowHeaderItems', value, QList[QStandardItem])
+    #  writes the data member QList<QStandardItem *>
+    #      QStandardItemModelPrivate::rowHeaderItems
+    self.uglySide.call(
+        'ritual_set_25QStandardItemModelPrivate14rowHeaderItems',
+        self._valueOf(value),
+    )
+
+  @roleNames.SET
+  def _setRoleNames(self, value: QHash[int, QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QByteArray>
+    QStandardItemModelPrivate::roleNames'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QByteArray](value)
+    if not isinstance(value, QHash[int, QByteArray]):
+      raise TypeException('roleNames', value, QHash[int, QByteArray])
+    #  writes the data member QHash<int, QByteArray>
+    #      QStandardItemModelPrivate::roleNames
+    self.uglySide.call(
+        'ritual_set_25QStandardItemModelPrivate9roleNames',
+        self._valueOf(value),
+    )
+
+  @itemPrototype.SET
+  def _setItemPrototype(self, value: QStandardItem) -> None:
+    """
+    Writes Qt's data member 'const QStandardItem *
+    QStandardItemModelPrivate::itemPrototype'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QStandardItem
+    if not isinstance(value, (QStandardItem, NoneType)):
+      raise TypeException('itemPrototype', value, QStandardItem, NoneType)
+    #  writes the data member const QStandardItem *
+    #      QStandardItemModelPrivate::itemPrototype
+    self.uglySide.call(
+        'ritual_set_25QStandardItemModelPrivate13itemPrototype',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,6 +420,40 @@ class QStandardItemModelPrivate(QAbstractItemModelPrivate):
     """
     #  void QStandardItemModelPrivate::init()
     self.uglySide.call('ritual_ZN25QStandardItemModelPrivate4initEv')
+
+  @overload(QStandardItem, QList[int])
+  @overload(NoneType, QList[int])
+  def itemChanged(
+      self,
+      item: Optional[QStandardItem],
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QStandardItemModelPrivate::itemChanged(QStandardItem
+    *item, const QList<int> &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstandarditemmodelprivate.html#itemChanged
+
+    Parameters
+    ----------
+
+    item : Optional[QStandardItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QStandardItemModelPrivate::itemChanged(QStandardItem *item, const
+    #      QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN25QStandardItemModelPrivate11itemChangedEP13QStandardItem'
+        'RK5QListIiE',
+        self._addressOf(item), self._valueOf(roles),
+    )
 
   @overload(QStandardItem, int, int)
   @overload(NoneType, int, int)
@@ -630,19 +812,6 @@ class QStandardItemModelPrivate(QAbstractItemModelPrivate):
         'StreamP13QStandardItem',
         self._addressOf(stream), self._addressOf(item),
     )
-
-  @staticmethod
-  def itemChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QStandardItemModelPrivate::itemChanged(QStandardItem *item,
-    const QList<int> &roles)': names 'QList<int>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QStandardItemModelPrivate.itemChanged' has no cute function yet. "
-        "Qt's 'void QStandardItemModelPrivate::itemChanged(QStandardItem "
-        "*item, const QList<int> &roles)': names 'QList<int>', which has no "
-        "cute class yet.")
 
   @staticmethod
   def sort(*__, **_) -> Never:

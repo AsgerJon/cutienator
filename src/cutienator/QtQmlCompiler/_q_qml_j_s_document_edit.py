@@ -16,8 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
@@ -35,8 +37,10 @@ class QQmlJSDocumentEdit(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSDocumentEdit that has a ritual and that Python
-  can call so far, 2 names in all: '__eq__', '__ne__'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 2 names in all: '__eq__', '__ne__'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlJSDocumentEdit that Python can read are attributes, 3 in all:
+  'm_filename', 'm_location', 'm_replacement'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +84,14 @@ class QQmlJSDocumentEdit(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSDocumentEdit, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_filename = Field()
+  m_location = Field()
+  m_replacement = Field()
 
   #  Virtual Variables
 
@@ -87,9 +99,81 @@ class QQmlJSDocumentEdit(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_filename.GET
+  def _getM_filename(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSDocumentEdit::m_filename'.
+    """
+    #  reads the data member QString QQmlJSDocumentEdit::m_filename
+    return self.uglySide.call('ritual_get_18QQmlJSDocumentEdit10m_filename')
+
+  @m_location.GET
+  def _getM_location(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSDocumentEdit::m_location' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJSDocumentEdit. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJS::SourceLocation
+    #      QQmlJSDocumentEdit::m_location
+    address = self.uglySide.call(
+        'ritual_get_18QQmlJSDocumentEdit10m_location',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @m_replacement.GET
+  def _getM_replacement(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSDocumentEdit::m_replacement'.
+    """
+    #  reads the data member QString QQmlJSDocumentEdit::m_replacement
+    return self.uglySide.call(
+        'ritual_get_18QQmlJSDocumentEdit13m_replacement',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_filename.SET
+  def _setM_filename(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSDocumentEdit::m_filename'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_filename', value, str)
+    #  writes the data member QString QQmlJSDocumentEdit::m_filename
+    self.uglySide.call('ritual_set_18QQmlJSDocumentEdit10m_filename', value)
+
+  @m_location.SET
+  def _setM_location(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSDocumentEdit::m_location'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('m_location', value, QQmlJS.SourceLocation)
+    #  writes the data member QQmlJS::SourceLocation
+    #      QQmlJSDocumentEdit::m_location
+    self.uglySide.call(
+        'ritual_set_18QQmlJSDocumentEdit10m_location', self._valueOf(value),
+    )
+
+  @m_replacement.SET
+  def _setM_replacement(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSDocumentEdit::m_replacement'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_replacement', value, str)
+    #  writes the data member QString QQmlJSDocumentEdit::m_replacement
+    self.uglySide.call(
+        'ritual_set_18QQmlJSDocumentEdit13m_replacement', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,6 +182,18 @@ class QQmlJSDocumentEdit(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlJSDocumentEdit:
+    """
+    Gives a new QQmlJSDocumentEdit made by Qt's copy constructor: a C++
+    QQmlJSDocumentEdit of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlJSDocumentEdit(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSDocumentEdit:
+    """As '__copy__': C++ copies a QQmlJSDocumentEdit whole."""
+    return QQmlJSDocumentEdit(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QQmlJSDocumentEdit) -> bool:
@@ -164,6 +260,44 @@ class QQmlJSDocumentEdit(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJSDocumentEdit::QQmlJSDocumentEdit()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsdocumentedit.html#QQmlJSDocumentEdit
+    """
+    #  QQmlJSDocumentEdit::QQmlJSDocumentEdit()
+    self._noteCreation(QQmlJSDocumentEdit, lambda: Rituals.call(
+        'ritual_ZN18QQmlJSDocumentEditC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlJSDocumentEdit) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJSDocumentEdit::QQmlJSDocumentEdit(const QQmlJSDocumentEdit
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsdocumentedit.html#QQmlJSDocumentEdit
+
+    Parameters
+    ----------
+
+    other : QQmlJSDocumentEdit
+      Passed on as a value: Qt reads the C++ QQmlJSDocumentEdit, which stays
+      Python's own.
+    """
+    #  QQmlJSDocumentEdit::QQmlJSDocumentEdit(const QQmlJSDocumentEdit
+    #      &other)
+    self._noteCreation(QQmlJSDocumentEdit, lambda: Rituals.call(
+        'ritual_ZN18QQmlJSDocumentEditC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

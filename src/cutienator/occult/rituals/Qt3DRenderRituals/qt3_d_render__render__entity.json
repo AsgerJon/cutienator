@@ -168,6 +168,143 @@
     ],
     "ritual_ZNK10Qt3DRender6Render6Entity14componentsUuidINS0_5LightEEE5QListIN8Qt3DCore7QNodeIdEEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity14m_nodeManagers": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity14m_nodeManagers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity21m_parentLessTransform": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity21m_parentLessTransform": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity20m_transformComponent": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity20m_transformComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity19m_materialComponent": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity19m_materialComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity17m_cameraComponent": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity17m_cameraComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity17m_layerComponents": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity17m_layerComponents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity25m_levelOfDetailComponents": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity25m_levelOfDetailComponents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity21m_rayCasterComponents": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity21m_rayCasterComponents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity22m_shaderDataComponents": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity22m_shaderDataComponents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity17m_lightComponents": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity17m_lightComponents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity28m_environmentLightComponents": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity28m_environmentLightComponents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity27m_geometryRendererComponent": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity27m_geometryRendererComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity23m_pickingProxyComponent": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity23m_pickingProxyComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity23m_objectPickerComponent": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity23m_objectPickerComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity30m_boundingVolumeDebugComponent": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity30m_boundingVolumeDebugComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity18m_computeComponent": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity18m_computeComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity19m_armatureComponent": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity19m_armatureComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity26m_recursiveLayerComponents": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity26m_recursiveLayerComponents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity12m_objectName": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity12m_objectName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity15m_boundingDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity15m_boundingDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render6Entity13m_treeEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render6Entity13m_treeEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_Qt3DRender__Render__Entity_ptr": ["address"],
+    "ritual_list_add_Qt3DRender__Render__Entity_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DRender__Render__Entity_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DRender__Render__Entity_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__Render__Entity_ptr": ["nothing", "address"]
   }
 }

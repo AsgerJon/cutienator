@@ -347,6 +347,18 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpenGLDebugMessage:
+    """
+    Gives a new QOpenGLDebugMessage made by Qt's copy constructor: a C++
+    QOpenGLDebugMessage of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpenGLDebugMessage(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLDebugMessage:
+    """As '__copy__': C++ copies a QOpenGLDebugMessage whole."""
+    return QOpenGLDebugMessage(self)
+
   @overload(THIS)
   def __eq__(self, debugMessage: QOpenGLDebugMessage) -> bool:
     """

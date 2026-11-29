@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class UrlObjectData(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class UrlObjectData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::UrlObjectData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QV4::Heap::UrlObjectData yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,9 +98,60 @@ class UrlObjectData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> UrlObjectData:
+    """
+    Gives a new QV4::Heap::UrlObjectData made by Qt's copy constructor: a C++
+    QV4::Heap::UrlObjectData of its own, which Python owns, holding what this
+    one holds.
+    """
+    return UrlObjectData(self)
+
+  def __deepcopy__(self, memo: dict) -> UrlObjectData:
+    """As '__copy__': C++ copies a QV4::Heap::UrlObjectData whole."""
+    return UrlObjectData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::UrlObjectData::UrlObjectData()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-urlobjectdata.html#UrlObjectData
+    """
+    #  QV4::Heap::UrlObjectData::UrlObjectData()
+    self._noteCreation(UrlObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap13UrlObjectDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: UrlObjectData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::UrlObjectData::UrlObjectData(const QV4::Heap::UrlObjectData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-urlobjectdata.html#UrlObjectData
+
+    Parameters
+    ----------
+
+    other : UrlObjectData
+      Passed on as a value: Qt reads the C++ QV4::Heap::UrlObjectData, which
+      stays Python's own.
+    """
+    #  QV4::Heap::UrlObjectData::UrlObjectData(const QV4::Heap::UrlObjectData
+    #      &other)
+    self._noteCreation(UrlObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap13UrlObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::UrlObjectData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

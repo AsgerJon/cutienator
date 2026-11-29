@@ -14,10 +14,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QHash
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
@@ -33,7 +44,9 @@ class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QTextObjectHandler yet. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QTextObjectHandler that
+  Python can read are attributes, 1 in all: 'iface'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +90,12 @@ class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextObjectHandler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  iface = Field()
 
   #  Virtual Variables
 
@@ -84,9 +103,37 @@ class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @iface.GET
+  def _getIface(self) -> Optional[QTextObjectInterface]:
+    """
+    Reads Qt's data member 'QTextObjectInterface *
+    QTextObjectHandler::iface'.
+    """
+    #  reads the data member QTextObjectInterface * QTextObjectHandler::iface
+    address = self.uglySide.call('ritual_get_18QTextObjectHandler5iface')
+    from . import QTextObjectInterface
+    return QTextObjectInterface._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @iface.SET
+  def _setIface(self, value: QTextObjectInterface) -> None:
+    """
+    Writes Qt's data member 'QTextObjectInterface *
+    QTextObjectHandler::iface'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QTextObjectInterface
+    if not isinstance(value, (QTextObjectInterface, NoneType)):
+      raise TypeException('iface', value, QTextObjectInterface, NoneType)
+    #  writes the data member QTextObjectInterface *
+    #      QTextObjectHandler::iface
+    self.uglySide.call(
+        'ritual_set_18QTextObjectHandler5iface',
+        self._addressOf(value, 'QTextObjectInterface'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +142,18 @@ class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextObjectHandler:
+    """
+    Gives a new QTextObjectHandler made by Qt's copy constructor: a C++
+    QTextObjectHandler of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextObjectHandler(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextObjectHandler:
+    """As '__copy__': C++ copies a QTextObjectHandler whole."""
+    return QTextObjectHandler(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,6 +172,29 @@ class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
     #  QTextObjectHandler::QTextObjectHandler()
     self._noteCreation(QTextObjectHandler, lambda: Rituals.call(
         'ritual_ZN18QTextObjectHandlerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextObjectHandler) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextObjectHandler::QTextObjectHandler(const QTextObjectHandler
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextobjecthandler.html#QTextObjectHandler
+
+    Parameters
+    ----------
+
+    other : QTextObjectHandler
+      Passed on as a value: Qt reads the C++ QTextObjectHandler, which stays
+      Python's own.
+    """
+    #  QTextObjectHandler::QTextObjectHandler(const QTextObjectHandler
+    #      &other)
+    self._noteCreation(QTextObjectHandler, lambda: Rituals.call(
+        'ritual_ZN18QTextObjectHandlerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,3 +216,21 @@ class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<int, QTextObjectHandler>': the QHash from a number to
+#  QTextObjectHandler, which 'QHash[int, QTextObjectHandler]' gives. It is
+#  completed here, in the file of the class of its values. Qt has a name of
+#  its own for it.
+HandlerHash = QHash.createKind(
+    int, QTextObjectHandler, 'value',
+    name='HandlerHash',
+    make='ritual_map_make_QHash_int_QTextObjectHandler',
+    put='ritual_map_put_QHash_int_QTextObjectHandler',
+    size='ritual_map_size_QHash_int_QTextObjectHandler',
+    key='ritual_map_key_QHash_int_QTextObjectHandler',
+    value='ritual_map_value_QHash_int_QTextObjectHandler',
+    has='ritual_map_has_QHash_int_QTextObjectHandler',
+    get='ritual_map_get_QHash_int_QTextObjectHandler',
+    drop='ritual_map_drop_QHash_int_QTextObjectHandler',
+)

@@ -154,3 +154,44 @@ void ritual_drop_QQsbIODeviceCollection__QQsbCollection_EntryMap(
     QQsbCollection::EntryMap *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QIODevice & QQsbIODeviceCollection::device
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_22QQsbIODeviceCollection6device(
+    QQsbIODeviceCollection *self) {
+  return &(self->device);
+}
+
+//  reads the data member DeviceOwner QQsbIODeviceCollection::devOwner
+extern "C" Q_DECL_EXPORT
+QQsbIODeviceCollection::DeviceOwner ritual_get_22QQsbIODeviceCollection8devOwner(
+    QQsbIODeviceCollection *self) {
+  return self->devOwner;
+}
+
+//  writes the data member DeviceOwner QQsbIODeviceCollection::devOwner
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQsbIODeviceCollection8devOwner(
+    QQsbIODeviceCollection *self,
+    QQsbIODeviceCollection::DeviceOwner value) {
+  self->devOwner = value;
+}
+
+//  reads the data member quint8 QQsbIODeviceCollection::version
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_22QQsbIODeviceCollection7version(
+    QQsbIODeviceCollection *self) {
+  return self->version;
+}
+
+//  writes the data member quint8 QQsbIODeviceCollection::version
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQsbIODeviceCollection7version(
+    QQsbIODeviceCollection *self,
+    quint8 value) {
+  self->version = value;
+}

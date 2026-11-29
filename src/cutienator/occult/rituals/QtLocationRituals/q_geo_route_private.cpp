@@ -226,3 +226,207 @@ QGeoRoute *ritual_ZNK16QGeoRoutePrivate15containingRouteEv(
     const QGeoRoutePrivate *self) {
   return new QGeoRoute(self->containingRoute());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoRoutePrivate::QGeoRoutePrivate()
+extern "C" Q_DECL_EXPORT
+QGeoRoutePrivate *ritual_ZN16QGeoRoutePrivateC1Ev() {
+  return new QGeoRoutePrivate();
+}
+
+//  reads the data member QString QGeoRoutePrivate::m_id
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QGeoRoutePrivate4m_id(QGeoRoutePrivate *self) {
+  return new QString(self->m_id);
+}
+
+//  writes the data member QString QGeoRoutePrivate::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGeoRoutePrivate4m_id(
+    QGeoRoutePrivate *self,
+    const QString *value) {
+  self->m_id = *value;
+}
+
+//  reads the data member QGeoRouteRequest QGeoRoutePrivate::m_request
+extern "C" Q_DECL_EXPORT
+QGeoRouteRequest *ritual_get_16QGeoRoutePrivate9m_request(
+    QGeoRoutePrivate *self) {
+  return &self->m_request;
+}
+
+//  writes the data member QGeoRouteRequest QGeoRoutePrivate::m_request
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGeoRoutePrivate9m_request(
+    QGeoRoutePrivate *self,
+    const QGeoRouteRequest *value) {
+  self->m_request = *value;
+}
+
+//  reads the data member QGeoRectangle QGeoRoutePrivate::m_bounds
+extern "C" Q_DECL_EXPORT
+QGeoRectangle *ritual_get_16QGeoRoutePrivate8m_bounds(
+    QGeoRoutePrivate *self) {
+  return &self->m_bounds;
+}
+
+//  writes the data member QGeoRectangle QGeoRoutePrivate::m_bounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGeoRoutePrivate8m_bounds(
+    QGeoRoutePrivate *self,
+    const QGeoRectangle *value) {
+  self->m_bounds = *value;
+}
+
+//  reads the data member QList<QGeoRouteSegment>
+//      QGeoRoutePrivate::m_routeSegments
+extern "C" Q_DECL_EXPORT
+QList<QGeoRouteSegment> *ritual_get_16QGeoRoutePrivate15m_routeSegments(
+    QGeoRoutePrivate *self) {
+  return &self->m_routeSegments;
+}
+
+//  writes the data member QList<QGeoRouteSegment>
+//      QGeoRoutePrivate::m_routeSegments
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGeoRoutePrivate15m_routeSegments(
+    QGeoRoutePrivate *self,
+    const QList<QGeoRouteSegment> *value) {
+  self->m_routeSegments = *value;
+}
+
+//  reads the data member int QGeoRoutePrivate::m_travelTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QGeoRoutePrivate12m_travelTime(QGeoRoutePrivate *self) {
+  return self->m_travelTime;
+}
+
+//  writes the data member int QGeoRoutePrivate::m_travelTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGeoRoutePrivate12m_travelTime(
+    QGeoRoutePrivate *self,
+    int value) {
+  self->m_travelTime = value;
+}
+
+//  reads the data member qreal QGeoRoutePrivate::m_distance
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QGeoRoutePrivate10m_distance(QGeoRoutePrivate *self) {
+  return self->m_distance;
+}
+
+//  writes the data member qreal QGeoRoutePrivate::m_distance
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGeoRoutePrivate10m_distance(
+    QGeoRoutePrivate *self,
+    qreal value) {
+  self->m_distance = value;
+}
+
+//  reads the data member QGeoRouteRequest::TravelMode
+//      QGeoRoutePrivate::m_travelMode
+extern "C" Q_DECL_EXPORT
+QGeoRouteRequest::TravelMode ritual_get_16QGeoRoutePrivate12m_travelMode(
+    QGeoRoutePrivate *self) {
+  return self->m_travelMode;
+}
+
+//  writes the data member QGeoRouteRequest::TravelMode
+//      QGeoRoutePrivate::m_travelMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGeoRoutePrivate12m_travelMode(
+    QGeoRoutePrivate *self,
+    QGeoRouteRequest::TravelMode value) {
+  self->m_travelMode = value;
+}
+
+//  reads the data member QList<QGeoCoordinate> QGeoRoutePrivate::m_path
+extern "C" Q_DECL_EXPORT
+QList<QGeoCoordinate> *ritual_get_16QGeoRoutePrivate6m_path(
+    QGeoRoutePrivate *self) {
+  return &self->m_path;
+}
+
+//  writes the data member QList<QGeoCoordinate> QGeoRoutePrivate::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGeoRoutePrivate6m_path(
+    QGeoRoutePrivate *self,
+    const QList<QGeoCoordinate> *value) {
+  self->m_path = *value;
+}
+
+//  reads the data member QList<QGeoRoute> QGeoRoutePrivate::m_legs
+extern "C" Q_DECL_EXPORT
+QList<QGeoRoute> *ritual_get_16QGeoRoutePrivate6m_legs(
+    QGeoRoutePrivate *self) {
+  return &self->m_legs;
+}
+
+//  writes the data member QList<QGeoRoute> QGeoRoutePrivate::m_legs
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGeoRoutePrivate6m_legs(
+    QGeoRoutePrivate *self,
+    const QList<QGeoRoute> *value) {
+  self->m_legs = *value;
+}
+
+//  reads the data member QGeoRouteSegment QGeoRoutePrivate::m_firstSegment
+extern "C" Q_DECL_EXPORT
+QGeoRouteSegment *ritual_get_16QGeoRoutePrivate14m_firstSegment(
+    QGeoRoutePrivate *self) {
+  return &self->m_firstSegment;
+}
+
+//  writes the data member QGeoRouteSegment QGeoRoutePrivate::m_firstSegment
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGeoRoutePrivate14m_firstSegment(
+    QGeoRoutePrivate *self,
+    const QGeoRouteSegment *value) {
+  self->m_firstSegment = *value;
+}
+
+//  reads the data member int QGeoRoutePrivate::m_numSegments
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QGeoRoutePrivate13m_numSegments(QGeoRoutePrivate *self) {
+  return self->m_numSegments;
+}
+
+//  writes the data member int QGeoRoutePrivate::m_numSegments
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGeoRoutePrivate13m_numSegments(
+    QGeoRoutePrivate *self,
+    int value) {
+  self->m_numSegments = value;
+}
+
+//  reads the data member QVariantMap QGeoRoutePrivate::m_extendedAttributes
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_16QGeoRoutePrivate20m_extendedAttributes(
+    QGeoRoutePrivate *self) {
+  return &self->m_extendedAttributes;
+}
+
+//  writes the data member QVariantMap QGeoRoutePrivate::m_extendedAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGeoRoutePrivate20m_extendedAttributes(
+    QGeoRoutePrivate *self,
+    const QMap<QString, QVariant> *value) {
+  self->m_extendedAttributes = *value;
+}
+
+//  reads the data member int QGeoRoutePrivate::m_legIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QGeoRoutePrivate10m_legIndex(QGeoRoutePrivate *self) {
+  return self->m_legIndex;
+}
+
+//  writes the data member int QGeoRoutePrivate::m_legIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGeoRoutePrivate10m_legIndex(
+    QGeoRoutePrivate *self,
+    int value) {
+  self->m_legIndex = value;
+}

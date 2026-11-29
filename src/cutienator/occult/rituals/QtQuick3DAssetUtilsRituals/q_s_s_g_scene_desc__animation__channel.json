@@ -5,6 +5,34 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN13QSSGSceneDesc9Animation7ChannelD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSSGSceneDesc9Animation7ChannelD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSSGSceneDesc9Animation7ChannelC1Ev": ["address"],
+    "ritual_ZN13QSSGSceneDesc9Animation7ChannelC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc9Animation7Channel6target": [
+      "address", "address"
+    ],
+    "ritual_set_13QSSGSceneDesc9Animation7Channel6target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc9Animation7Channel4keys": [
+      "address", "address"
+    ],
+    "ritual_set_13QSSGSceneDesc9Animation7Channel4keys": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc9Animation7Channel10targetType": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_13QSSGSceneDesc9Animation7Channel10targetType": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_13QSSGSceneDesc9Animation7Channel14targetProperty": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_13QSSGSceneDesc9Animation7Channel14targetProperty": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

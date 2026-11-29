@@ -5,6 +5,52 @@
     "sult.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QSSGRenderPickResultD1Ev": ["nothing", "address"]
+    "ritual_ZN20QSSGRenderPickResultD1Ev": ["nothing", "address"],
+    "ritual_ZN20QSSGRenderPickResultC1Ev": ["address"],
+    "ritual_ZN20QSSGRenderPickResultC1ERKS_": ["address", "address"],
+    "ritual_get_20QSSGRenderPickResult11m_hitObject": ["address", "address"],
+    "ritual_set_20QSSGRenderPickResult11m_hitObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGRenderPickResult12m_distanceSq": ["float", "address"],
+    "ritual_set_20QSSGRenderPickResult12m_distanceSq": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QSSGRenderPickResult15m_localUVCoords": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGRenderPickResult15m_localUVCoords": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGRenderPickResult15m_scenePosition": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGRenderPickResult15m_scenePosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGRenderPickResult15m_localPosition": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGRenderPickResult15m_localPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGRenderPickResult12m_faceNormal": ["address", "address"],
+    "ritual_set_20QSSGRenderPickResult12m_faceNormal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGRenderPickResult13m_sceneNormal": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGRenderPickResult13m_sceneNormal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGRenderPickResult8m_subset": ["int", "address"],
+    "ritual_set_20QSSGRenderPickResult8m_subset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QSSGRenderPickResult15m_instanceIndex": ["int", "address"],
+    "ritual_set_20QSSGRenderPickResult15m_instanceIndex": [
+      "nothing", "address", "int"
+    ]
   }
 }

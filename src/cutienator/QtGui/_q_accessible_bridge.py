@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,8 +40,8 @@ class QAccessibleBridge(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QAccessibleBridge that has a ritual and that Python
   can call so far, 2 names in all: 'setRootObject',
-  'notifyAccessibilityUpdate'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'notifyAccessibilityUpdate'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,6 +152,20 @@ class QAccessibleBridge(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QAccessibleBridge::QAccessibleBridge()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblebridge.html#QAccessibleBridge
+    """
+    #  QAccessibleBridge::QAccessibleBridge()
+    self._noteCreation(QAccessibleBridge, lambda: Rituals.call(
+        'ritual_ZN17QAccessibleBridgeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

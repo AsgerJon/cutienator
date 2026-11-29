@@ -32,6 +32,16 @@
     "ritual_own_ZNK20QSGCurveFillMaterial4typeEv": ["address", "address"],
     "ritual_own_ZNK20QSGCurveFillMaterial12createShaderEN20QSGRendererInterface10RenderModeE": [
       "address", "address", "int"
+    ],
+    "ritual_get_20QSGCurveFillMaterial6m_node": ["address", "address"],
+    "ritual_set_20QSGCurveFillMaterial6m_node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSGCurveFillMaterial14m_dummyTexture": [
+      "address", "address"
+    ],
+    "ritual_set_20QSGCurveFillMaterial14m_dummyTexture": [
+      "nothing", "address", "address"
     ]
   }
 }

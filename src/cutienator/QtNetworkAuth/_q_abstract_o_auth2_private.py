@@ -14,19 +14,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QMap
-from . import QAbstractOAuth, QAbstractOAuthPrivate
+from . import QAbstractOAuth, QAbstractOAuth2, QAbstractOAuthPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QDateTime, QLatin1String, QObject, QUrl, QVariant
   from ..QtNetwork import QNetworkRequest
-  from . import QAbstractOAuth2
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -62,7 +64,12 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   'createRefreshRequestAndBody', 'logAuthorizationStageWarning',
   'logTokenStageWarning', 'callNetworkRequestModifier',
   'verifyThreadAffinity'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QAbstractOAuth2Private that Python can read are attributes, 16 in all:
+  'clientIdentifierSharedKey', 'state', 'userAgent', 'responseType',
+  'bearerFormat', 'expiresAtUtc', 'refreshToken', 'legacyScope',
+  'legacyScopeWasSetByUser', 'autoRefresh', 'nonceMode', 'nonce', 'idToken',
+  'tokenType', 'tokenUrl', 'tokenLifetime'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +91,9 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   - Qt's 'QNetworkRequest QAbstractOAuth2Private::createRequest(QUrl url,
     const QVariantMap *parameters)': names 'QVariantMap', which has no cute
     class yet.
+  - Qt's 'reads the data member std::chrono::seconds
+    QAbstractOAuth2Private::refreshLeadTime': gives a type Python has no way
+    to take yet.
 
   What has no ritual
   ------------------
@@ -122,9 +132,8 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     What exists
     -----------
 
-    No function of Qt's QAbstractOAuth2Private::CallerInfo yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QAbstractOAuth2Private::CallerInfo yet. It can be
+    made from Python, in 1 way; see '__init__'.
 
     What to expect
     --------------
@@ -179,6 +188,22 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractOAuth2Private::CallerInfo::CallerInfo()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstractoauth2private-callerinfo.html
+      """
+      #  QAbstractOAuth2Private::CallerInfo::CallerInfo()
+      self._noteCreation(
+          QAbstractOAuth2Private.CallerInfo, lambda: Rituals.call(
+              'ritual_ZN22QAbstractOAuth2Private10CallerInfoC1Ev',
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,9 +238,10 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     What exists
     -----------
 
-    No function of Qt's QAbstractOAuth2Private::RequestAndBody yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QAbstractOAuth2Private::RequestAndBody yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QAbstractOAuth2Private::RequestAndBody that Python can read are
+    attributes, 2 in all: 'request', 'body'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -264,6 +290,14 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QAbstractOAuth2Private::RequestAndBody, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    request = Field()
+    body = Field()
 
     #  Virtual Variables
 
@@ -271,9 +305,77 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @request.GET
+    def _getRequest(self) -> QNetworkRequest:
+      """
+      Reads Qt's data member 'QNetworkRequest
+      QAbstractOAuth2Private::RequestAndBody::request' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QAbstractOAuth2Private::RequestAndBody. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QNetworkRequest
+      #      QAbstractOAuth2Private::RequestAndBody::request
+      address = self.uglySide.call(
+          'ritual_get_22QAbstractOAuth2Private14RequestAndBody7request',
+      )
+      from ..QtNetwork import QNetworkRequest
+      return QNetworkRequest._cuteInside(address, self)
+
+    @body.GET
+    def _getBody(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QAbstractOAuth2Private::RequestAndBody::body' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QAbstractOAuth2Private::RequestAndBody. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QAbstractOAuth2Private::RequestAndBody::body
+      address = self.uglySide.call(
+          'ritual_get_22QAbstractOAuth2Private14RequestAndBody4body',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @request.SET
+    def _setRequest(self, value: QNetworkRequest) -> None:
+      """
+      Writes Qt's data member 'QNetworkRequest
+      QAbstractOAuth2Private::RequestAndBody::request'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtNetwork import QNetworkRequest
+      if not isinstance(value, QNetworkRequest):
+        raise TypeException('request', value, QNetworkRequest)
+      #  writes the data member QNetworkRequest
+      #      QAbstractOAuth2Private::RequestAndBody::request
+      self.uglySide.call(
+          'ritual_set_22QAbstractOAuth2Private14RequestAndBody7request',
+          self._valueOf(value),
+      )
+
+    @body.SET
+    def _setBody(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QAbstractOAuth2Private::RequestAndBody::body'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('body', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QAbstractOAuth2Private::RequestAndBody::body
+      self.uglySide.call(
+          'ritual_set_22QAbstractOAuth2Private14RequestAndBody4body',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,9 +385,63 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> RequestAndBody:
+      """
+      Gives a new QAbstractOAuth2Private::RequestAndBody made by Qt's copy
+      constructor: a C++ QAbstractOAuth2Private::RequestAndBody of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QAbstractOAuth2Private.RequestAndBody(self)
+
+    def __deepcopy__(self, memo: dict) -> RequestAndBody:
+      """As '__copy__': C++ copies a QAbstractOAuth2Private::RequestAndBody whole."""
+      return QAbstractOAuth2Private.RequestAndBody(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractOAuth2Private::RequestAndBody::RequestAndBody()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstractoauth2private-requestandbody.html
+      """
+      #  QAbstractOAuth2Private::RequestAndBody::RequestAndBody()
+      self._noteCreation(
+          QAbstractOAuth2Private.RequestAndBody, lambda: Rituals.call(
+              'ritual_ZN22QAbstractOAuth2Private14RequestAndBodyC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QAbstractOAuth2Private.RequestAndBody) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractOAuth2Private::RequestAndBody::RequestAndBody(const
+      QAbstractOAuth2Private::RequestAndBody &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstractoauth2private-requestandbody.html
+
+      Parameters
+      ----------
+
+      other : QAbstractOAuth2Private.RequestAndBody
+        Passed on as a value: Qt reads the C++
+        QAbstractOAuth2Private::RequestAndBody, which stays Python's own.
+      """
+      #  QAbstractOAuth2Private::RequestAndBody::RequestAndBody(const
+      #      QAbstractOAuth2Private::RequestAndBody &other)
+      self._noteCreation(
+          QAbstractOAuth2Private.RequestAndBody, lambda: Rituals.call(
+              'ritual_ZN22QAbstractOAuth2Private14RequestAndBodyC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,12 +516,204 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractOAuth2Private, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  clientIdentifierSharedKey = Field()
+  state = Field()
+  userAgent = Field()
+  responseType = Field()
+  bearerFormat = Field()
+  expiresAtUtc = Field()
+  refreshToken = Field()
+  legacyScope = Field()
+  legacyScopeWasSetByUser = Field()
+  autoRefresh = Field()
+  nonceMode = Field()
+  nonce = Field()
+  idToken = Field()
+  tokenType = Field()
+  tokenUrl = Field()
+  tokenLifetime = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clientIdentifierSharedKey.GET
+  def _getClientIdentifierSharedKey(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QAbstractOAuth2Private::clientIdentifierSharedKey'.
+    """
+    #  reads the data member QString
+    #      QAbstractOAuth2Private::clientIdentifierSharedKey
+    return self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private25clientIdentifierSharedKey',
+    )
+
+  @state.GET
+  def _getState(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractOAuth2Private::state'.
+    """
+    #  reads the data member QString QAbstractOAuth2Private::state
+    return self.uglySide.call('ritual_get_22QAbstractOAuth2Private5state')
+
+  @userAgent.GET
+  def _getUserAgent(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractOAuth2Private::userAgent'.
+    """
+    #  reads the data member QString QAbstractOAuth2Private::userAgent
+    return self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private9userAgent',
+    )
+
+  @responseType.GET
+  def _getResponseType(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractOAuth2Private::responseType'.
+    """
+    #  reads the data member QString QAbstractOAuth2Private::responseType
+    return self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private12responseType',
+    )
+
+  @bearerFormat.GET
+  def _getBearerFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractOAuth2Private::bearerFormat'.
+    """
+    #  reads the data member const QString
+    #      QAbstractOAuth2Private::bearerFormat
+    return self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private12bearerFormat',
+    )
+
+  @expiresAtUtc.GET
+  def _getExpiresAtUtc(self) -> QDateTime:
+    """
+    Reads Qt's data member 'QDateTime QAbstractOAuth2Private::expiresAtUtc'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractOAuth2Private. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QDateTime QAbstractOAuth2Private::expiresAtUtc
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private12expiresAtUtc',
+    )
+    from ..QtCore import QDateTime
+    return QDateTime._cuteInside(address, self)
+
+  @refreshToken.GET
+  def _getRefreshToken(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractOAuth2Private::refreshToken'.
+    """
+    #  reads the data member QString QAbstractOAuth2Private::refreshToken
+    return self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private12refreshToken',
+    )
+
+  @legacyScope.GET
+  def _getLegacyScope(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractOAuth2Private::legacyScope'.
+    """
+    #  reads the data member QString QAbstractOAuth2Private::legacyScope
+    return self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private11legacyScope',
+    )
+
+  @legacyScopeWasSetByUser.GET
+  def _getLegacyScopeWasSetByUser(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractOAuth2Private::legacyScopeWasSetByUser'.
+    """
+    #  reads the data member bool
+    #      QAbstractOAuth2Private::legacyScopeWasSetByUser
+    return self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private23legacyScopeWasSetByUser',
+    )
+
+  @autoRefresh.GET
+  def _getAutoRefresh(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractOAuth2Private::autoRefresh'.
+    """
+    #  reads the data member bool QAbstractOAuth2Private::autoRefresh
+    return self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private11autoRefresh',
+    )
+
+  @nonceMode.GET
+  def _getNonceMode(self) -> QAbstractOAuth2.NonceMode:
+    """
+    Reads Qt's data member 'QAbstractOAuth2::NonceMode
+    QAbstractOAuth2Private::nonceMode'.
+    """
+    #  reads the data member QAbstractOAuth2::NonceMode
+    #      QAbstractOAuth2Private::nonceMode
+    return QAbstractOAuth2.NonceMode(self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private9nonceMode',
+    ))
+
+  @nonce.GET
+  def _getNonce(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractOAuth2Private::nonce'.
+    """
+    #  reads the data member QString QAbstractOAuth2Private::nonce
+    return self.uglySide.call('ritual_get_22QAbstractOAuth2Private5nonce')
+
+  @idToken.GET
+  def _getIdToken(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractOAuth2Private::idToken'.
+    """
+    #  reads the data member QString QAbstractOAuth2Private::idToken
+    return self.uglySide.call('ritual_get_22QAbstractOAuth2Private7idToken')
+
+  @tokenType.GET
+  def _getTokenType(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractOAuth2Private::tokenType'.
+    """
+    #  reads the data member QString QAbstractOAuth2Private::tokenType
+    return self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private9tokenType',
+    )
+
+  @tokenUrl.GET
+  def _getTokenUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QAbstractOAuth2Private::tokenUrl' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QAbstractOAuth2Private. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QUrl QAbstractOAuth2Private::tokenUrl
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private8tokenUrl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @tokenLifetime.GET
+  def _getTokenLifetime(self) -> int:
+    """
+    Reads Qt's data member 'qlonglong QAbstractOAuth2Private::tokenLifetime'.
+    """
+    #  reads the data member qlonglong QAbstractOAuth2Private::tokenLifetime
+    return self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private13tokenLifetime',
+    )
 
   def authorizationShouldIncludeNonce(self) -> bool:
     """
@@ -384,6 +732,207 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clientIdentifierSharedKey.SET
+  def _setClientIdentifierSharedKey(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QAbstractOAuth2Private::clientIdentifierSharedKey'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('clientIdentifierSharedKey', value, str)
+    #  writes the data member QString
+    #      QAbstractOAuth2Private::clientIdentifierSharedKey
+    self.uglySide.call(
+        'ritual_set_22QAbstractOAuth2Private25clientIdentifierSharedKey',
+        value,
+    )
+
+  @state.SET
+  def _setState(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractOAuth2Private::state'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('state', value, str)
+    #  writes the data member QString QAbstractOAuth2Private::state
+    self.uglySide.call('ritual_set_22QAbstractOAuth2Private5state', value)
+
+  @userAgent.SET
+  def _setUserAgent(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractOAuth2Private::userAgent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('userAgent', value, str)
+    #  writes the data member QString QAbstractOAuth2Private::userAgent
+    self.uglySide.call(
+        'ritual_set_22QAbstractOAuth2Private9userAgent', value,
+    )
+
+  @responseType.SET
+  def _setResponseType(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractOAuth2Private::responseType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('responseType', value, str)
+    #  writes the data member QString QAbstractOAuth2Private::responseType
+    self.uglySide.call(
+        'ritual_set_22QAbstractOAuth2Private12responseType', value,
+    )
+
+  @expiresAtUtc.SET
+  def _setExpiresAtUtc(self, value: QDateTime) -> None:
+    """
+    Writes Qt's data member 'QDateTime QAbstractOAuth2Private::expiresAtUtc'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QDateTime
+    if not isinstance(value, QDateTime):
+      raise TypeException('expiresAtUtc', value, QDateTime)
+    #  writes the data member QDateTime QAbstractOAuth2Private::expiresAtUtc
+    self.uglySide.call(
+        'ritual_set_22QAbstractOAuth2Private12expiresAtUtc',
+        self._valueOf(value),
+    )
+
+  @refreshToken.SET
+  def _setRefreshToken(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractOAuth2Private::refreshToken'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('refreshToken', value, str)
+    #  writes the data member QString QAbstractOAuth2Private::refreshToken
+    self.uglySide.call(
+        'ritual_set_22QAbstractOAuth2Private12refreshToken', value,
+    )
+
+  @legacyScope.SET
+  def _setLegacyScope(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractOAuth2Private::legacyScope'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('legacyScope', value, str)
+    #  writes the data member QString QAbstractOAuth2Private::legacyScope
+    self.uglySide.call(
+        'ritual_set_22QAbstractOAuth2Private11legacyScope', value,
+    )
+
+  @legacyScopeWasSetByUser.SET
+  def _setLegacyScopeWasSetByUser(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractOAuth2Private::legacyScopeWasSetByUser'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('legacyScopeWasSetByUser', value, bool)
+    #  writes the data member bool
+    #      QAbstractOAuth2Private::legacyScopeWasSetByUser
+    self.uglySide.call(
+        'ritual_set_22QAbstractOAuth2Private23legacyScopeWasSetByUser',
+        value,
+    )
+
+  @autoRefresh.SET
+  def _setAutoRefresh(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractOAuth2Private::autoRefresh'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoRefresh', value, bool)
+    #  writes the data member bool QAbstractOAuth2Private::autoRefresh
+    self.uglySide.call(
+        'ritual_set_22QAbstractOAuth2Private11autoRefresh', value,
+    )
+
+  @nonceMode.SET
+  def _setNonceMode(self, value: QAbstractOAuth2.NonceMode) -> None:
+    """
+    Writes Qt's data member 'QAbstractOAuth2::NonceMode
+    QAbstractOAuth2Private::nonceMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractOAuth2.NonceMode):
+      raise TypeException('nonceMode', value, QAbstractOAuth2.NonceMode)
+    #  writes the data member QAbstractOAuth2::NonceMode
+    #      QAbstractOAuth2Private::nonceMode
+    self.uglySide.call(
+        'ritual_set_22QAbstractOAuth2Private9nonceMode', value.value,
+    )
+
+  @nonce.SET
+  def _setNonce(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractOAuth2Private::nonce'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('nonce', value, str)
+    #  writes the data member QString QAbstractOAuth2Private::nonce
+    self.uglySide.call('ritual_set_22QAbstractOAuth2Private5nonce', value)
+
+  @idToken.SET
+  def _setIdToken(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractOAuth2Private::idToken'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('idToken', value, str)
+    #  writes the data member QString QAbstractOAuth2Private::idToken
+    self.uglySide.call('ritual_set_22QAbstractOAuth2Private7idToken', value)
+
+  @tokenType.SET
+  def _setTokenType(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractOAuth2Private::tokenType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('tokenType', value, str)
+    #  writes the data member QString QAbstractOAuth2Private::tokenType
+    self.uglySide.call(
+        'ritual_set_22QAbstractOAuth2Private9tokenType', value,
+    )
+
+  @tokenUrl.SET
+  def _setTokenUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QAbstractOAuth2Private::tokenUrl'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('tokenUrl', value, QUrl)
+    #  writes the data member QUrl QAbstractOAuth2Private::tokenUrl
+    self.uglySide.call(
+        'ritual_set_22QAbstractOAuth2Private8tokenUrl', self._valueOf(value),
+    )
+
+  @tokenLifetime.SET
+  def _setTokenLifetime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qlonglong
+    QAbstractOAuth2Private::tokenLifetime'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tokenLifetime', value, int)
+    #  writes the data member qlonglong QAbstractOAuth2Private::tokenLifetime
+    self.uglySide.call(
+        'ritual_set_22QAbstractOAuth2Private13tokenLifetime', value,
+    )
 
   @overload(QDateTime)
   def setExpiresAt(self, expiration: QDateTime) -> None:
@@ -491,7 +1040,6 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     address = self.uglySide.call(
         'ritual_ZN22QAbstractOAuth2Private6q_funcEv',
     )
-    from . import QAbstractOAuth2
     return QAbstractOAuth2._cuteAt(address)
 
   @overload(QAbstractOAuth.Error, str)

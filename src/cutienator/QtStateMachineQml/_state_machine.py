@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class StateMachine(QStateMachine, QQmlParserStatus):
   'componentComplete', 'isRunning', 'setRunning', 'checkChildMode',
   'childrenChanged', 'qmlRunningChanged', 'childrenContentChanged',
   '_qt_property_m_childrenComputedProperty_offset'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's StateMachine
+  that Python can read are attributes, 2 in all: 'm_completed', 'm_running';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -174,12 +178,35 @@ class StateMachine(QStateMachine, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's StateMachine, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_completed = Field()
+  m_running = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_completed.GET
+  def _getM_completed(self) -> bool:
+    """
+    Reads Qt's data member 'bool StateMachine::m_completed'.
+    """
+    #  reads the data member bool StateMachine::m_completed
+    return self.uglySide.call('ritual_get_12StateMachine11m_completed')
+
+  @m_running.GET
+  def _getM_running(self) -> bool:
+    """
+    Reads Qt's data member 'bool StateMachine::m_running'.
+    """
+    #  reads the data member bool StateMachine::m_running
+    return self.uglySide.call('ritual_get_12StateMachine9m_running')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -211,6 +238,28 @@ class StateMachine(QStateMachine, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_completed.SET
+  def _setM_completed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool StateMachine::m_completed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_completed', value, bool)
+    #  writes the data member bool StateMachine::m_completed
+    self.uglySide.call('ritual_set_12StateMachine11m_completed', value)
+
+  @m_running.SET
+  def _setM_running(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool StateMachine::m_running'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_running', value, bool)
+    #  writes the data member bool StateMachine::m_running
+    self.uglySide.call('ritual_set_12StateMachine9m_running', value)
 
   @overload(bool)
   def setRunning(self, running: bool) -> None:

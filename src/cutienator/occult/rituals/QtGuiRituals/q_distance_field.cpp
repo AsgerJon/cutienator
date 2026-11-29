@@ -231,3 +231,14 @@ uchar *ritual_ZN14QDistanceField8scanLineEi(
     int a0) {
   return self->scanLine(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDistanceField::QDistanceField(const QDistanceField &other)
+extern "C" Q_DECL_EXPORT
+QDistanceField *ritual_ZN14QDistanceFieldC1ERKS_(
+    const QDistanceField *other) {
+  return new QDistanceField(*other);
+}

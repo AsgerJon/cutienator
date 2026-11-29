@@ -7,6 +7,8 @@
     "ritual_ZN17QJSListIndexClamp5clampExxx": [
       "long long", "long long", "long long", "long long"
     ],
-    "ritual_ZN17QJSListIndexClampD1Ev": ["nothing", "address"]
+    "ritual_ZN17QJSListIndexClampD1Ev": ["nothing", "address"],
+    "ritual_ZN17QJSListIndexClampC1Ev": ["address"],
+    "ritual_ZN17QJSListIndexClampC1ERKS_": ["address", "address"]
   }
 }

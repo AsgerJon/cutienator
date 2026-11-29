@@ -516,6 +516,18 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoCoordinate:
+    """
+    Gives a new QGeoCoordinate made by Qt's copy constructor: a C++
+    QGeoCoordinate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoCoordinate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoCoordinate:
+    """As '__copy__': C++ copies a QGeoCoordinate whole."""
+    return QGeoCoordinate(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGeoCoordinate) -> bool:
     """

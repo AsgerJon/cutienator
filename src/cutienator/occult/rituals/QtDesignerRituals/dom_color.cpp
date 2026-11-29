@@ -168,3 +168,79 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomColor_ptr(QList<DomColor *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int DomColor::m_attr_alpha
+extern "C" Q_DECL_EXPORT
+int ritual_get_8DomColor12m_attr_alpha(DomColor *self) {
+  return self->m_attr_alpha;
+}
+
+//  writes the data member int DomColor::m_attr_alpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomColor12m_attr_alpha(DomColor *self, int value) {
+  self->m_attr_alpha = value;
+}
+
+//  reads the data member bool DomColor::m_has_attr_alpha
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8DomColor16m_has_attr_alpha(DomColor *self) {
+  return self->m_has_attr_alpha;
+}
+
+//  writes the data member bool DomColor::m_has_attr_alpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomColor16m_has_attr_alpha(DomColor *self, bool value) {
+  self->m_has_attr_alpha = value;
+}
+
+//  reads the data member uint DomColor::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8DomColor10m_children(DomColor *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomColor::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomColor10m_children(DomColor *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member int DomColor::m_red
+extern "C" Q_DECL_EXPORT
+int ritual_get_8DomColor5m_red(DomColor *self) {
+  return self->m_red;
+}
+
+//  writes the data member int DomColor::m_red
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomColor5m_red(DomColor *self, int value) {
+  self->m_red = value;
+}
+
+//  reads the data member int DomColor::m_green
+extern "C" Q_DECL_EXPORT
+int ritual_get_8DomColor7m_green(DomColor *self) {
+  return self->m_green;
+}
+
+//  writes the data member int DomColor::m_green
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomColor7m_green(DomColor *self, int value) {
+  self->m_green = value;
+}
+
+//  reads the data member int DomColor::m_blue
+extern "C" Q_DECL_EXPORT
+int ritual_get_8DomColor6m_blue(DomColor *self) {
+  return self->m_blue;
+}
+
+//  writes the data member int DomColor::m_blue
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomColor6m_blue(DomColor *self, int value) {
+  self->m_blue = value;
+}

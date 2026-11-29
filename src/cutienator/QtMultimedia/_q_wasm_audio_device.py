@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -42,8 +43,8 @@ class QWasmAudioDevice(QAudioDevicePrivate):
   What exists
   -----------
 
-  No function of Qt's QWasmAudioDevice yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QWasmAudioDevice yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,6 +107,18 @@ class QWasmAudioDevice(QAudioDevicePrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWasmAudioDevice:
+    """
+    Gives a new QWasmAudioDevice made by Qt's copy constructor: a C++
+    QWasmAudioDevice of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QWasmAudioDevice(self)
+
+  def __deepcopy__(self, memo: dict) -> QWasmAudioDevice:
+    """As '__copy__': C++ copies a QWasmAudioDevice whole."""
+    return QWasmAudioDevice(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +163,27 @@ class QWasmAudioDevice(QAudioDevicePrivate):
         'ritual_ZN16QWasmAudioDeviceC1EPKcS1_bN12QAudioDevice4ModeE',
         self._bytesOf(device), self._bytesOf(description), isDefault,
         mode.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWasmAudioDevice) -> None:
+    """
+    Notes what was given, for Qt's 'QWasmAudioDevice::QWasmAudioDevice(const
+    QWasmAudioDevice &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwasmaudiodevice.html#QWasmAudioDevice
+
+    Parameters
+    ----------
+
+    other : QWasmAudioDevice
+      Passed on as a value: Qt reads the C++ QWasmAudioDevice, which stays
+      Python's own.
+    """
+    #  QWasmAudioDevice::QWasmAudioDevice(const QWasmAudioDevice &other)
+    self._noteCreation(QWasmAudioDevice, lambda: Rituals.call(
+        'ritual_ZN16QWasmAudioDeviceC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

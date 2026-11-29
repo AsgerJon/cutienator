@@ -223,6 +223,18 @@ class QMqttSubscriptionProperties(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMqttSubscriptionProperties:
+    """
+    Gives a new QMqttSubscriptionProperties made by Qt's copy constructor: a
+    C++ QMqttSubscriptionProperties of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QMqttSubscriptionProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> QMqttSubscriptionProperties:
+    """As '__copy__': C++ copies a QMqttSubscriptionProperties whole."""
+    return QMqttSubscriptionProperties(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

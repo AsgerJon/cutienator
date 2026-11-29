@@ -5,6 +5,26 @@
     "p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QHttpServerHttp2DataD1Ev": ["nothing", "address"]
+    "ritual_ZN20QHttpServerHttp2DataD1Ev": ["nothing", "address"],
+    "ritual_ZN20QHttpServerHttp2DataC1Ev": ["address"],
+    "ritual_ZN20QHttpServerHttp2DataC1ERKS_": ["address", "address"],
+    "ritual_get_20QHttpServerHttp2Data15numberOfHeaders": [
+      "long long", "address"
+    ],
+    "ritual_set_20QHttpServerHttp2Data15numberOfHeaders": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QHttpServerHttp2Data11headersSize": [
+      "long long", "address"
+    ],
+    "ritual_set_20QHttpServerHttp2Data11headersSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QHttpServerHttp2Data8dataSize": ["long long", "address"],
+    "ritual_set_20QHttpServerHttp2Data8dataSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QHttpServerHttp2Data4done": ["bool", "address"],
+    "ritual_set_20QHttpServerHttp2Data4done": ["nothing", "address", "bool"]
   }
 }

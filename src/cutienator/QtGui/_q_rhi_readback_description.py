@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +49,9 @@ class QRhiReadbackDescription(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QRhiReadbackDescription that has a ritual and that
   Python can call so far, 8 names in all: 'texture', 'setTexture', 'layer',
   'setLayer', 'level', 'setLevel', 'rect', 'setRect'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QRhiReadbackDescription that Python can read are attributes, 4 in all:
+  'm_texture', 'm_layer', 'm_level', 'm_rect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +102,65 @@ class QRhiReadbackDescription(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiReadbackDescription, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_texture = Field()
+  m_layer = Field()
+  m_level = Field()
+  m_rect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture *
+    QRhiReadbackDescription::m_texture'.
+    """
+    #  reads the data member QRhiTexture * QRhiReadbackDescription::m_texture
+    address = self.uglySide.call(
+        'ritual_get_23QRhiReadbackDescription9m_texture',
+    )
+    from . import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @m_layer.GET
+  def _getM_layer(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiReadbackDescription::m_layer'.
+    """
+    #  reads the data member int QRhiReadbackDescription::m_layer
+    return self.uglySide.call('ritual_get_23QRhiReadbackDescription7m_layer')
+
+  @m_level.GET
+  def _getM_level(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiReadbackDescription::m_level'.
+    """
+    #  reads the data member int QRhiReadbackDescription::m_level
+    return self.uglySide.call('ritual_get_23QRhiReadbackDescription7m_level')
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QRhiReadbackDescription::m_rect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QRhiReadbackDescription. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QRect QRhiReadbackDescription::m_rect
+    address = self.uglySide.call(
+        'ritual_get_23QRhiReadbackDescription6m_rect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
 
   def texture(self) -> Optional[QRhiTexture]:
     """
@@ -165,6 +223,59 @@ class QRhiReadbackDescription(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.SET
+  def _setM_texture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QRhiReadbackDescription::m_texture'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_texture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture *
+    #      QRhiReadbackDescription::m_texture
+    self.uglySide.call(
+        'ritual_set_23QRhiReadbackDescription9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_layer.SET
+  def _setM_layer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiReadbackDescription::m_layer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_layer', value, int)
+    #  writes the data member int QRhiReadbackDescription::m_layer
+    self.uglySide.call('ritual_set_23QRhiReadbackDescription7m_layer', value)
+
+  @m_level.SET
+  def _setM_level(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiReadbackDescription::m_level'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_level', value, int)
+    #  writes the data member int QRhiReadbackDescription::m_level
+    self.uglySide.call('ritual_set_23QRhiReadbackDescription7m_level', value)
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QRhiReadbackDescription::m_rect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_rect', value, QRect)
+    #  writes the data member QRect QRhiReadbackDescription::m_rect
+    self.uglySide.call(
+        'ritual_set_23QRhiReadbackDescription6m_rect', self._valueOf(value),
+    )
 
   @overload(QRhiTexture)
   @overload(NoneType)
@@ -255,6 +366,18 @@ class QRhiReadbackDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiReadbackDescription:
+    """
+    Gives a new QRhiReadbackDescription made by Qt's copy constructor: a C++
+    QRhiReadbackDescription of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QRhiReadbackDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiReadbackDescription:
+    """As '__copy__': C++ copies a QRhiReadbackDescription whole."""
+    return QRhiReadbackDescription(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,6 +419,29 @@ class QRhiReadbackDescription(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRhiReadbackDescription, lambda: Rituals.call(
         'ritual_ZN23QRhiReadbackDescriptionC1EP11QRhiTexture',
         self._addressOf(texture),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiReadbackDescription) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiReadbackDescription::QRhiReadbackDescription(const
+    QRhiReadbackDescription &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhireadbackdescription.html
+
+    Parameters
+    ----------
+
+    other : QRhiReadbackDescription
+      Passed on as a value: Qt reads the C++ QRhiReadbackDescription, which
+      stays Python's own.
+    """
+    #  QRhiReadbackDescription::QRhiReadbackDescription(const
+    #      QRhiReadbackDescription &other)
+    self._noteCreation(QRhiReadbackDescription, lambda: Rituals.call(
+        'ritual_ZN23QRhiReadbackDescriptionC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

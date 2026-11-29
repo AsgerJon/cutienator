@@ -51,6 +51,10 @@
     "ritual_ZN18QTreeWidgetPrivate16selectionChangedERK14QItemSelectionS2_": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_take_QTreeWidgetPrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_QTreeWidgetPrivate": ["bool", "address", "chars", "address"],
+    "ritual_get_18QTreeWidgetPrivate18explicitSortColumn": ["int", "address"],
+    "ritual_set_18QTreeWidgetPrivate18explicitSortColumn": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -361,3 +361,215 @@ QCPaint *ritual_own_ZNK23QCanvasBoxShadowPrivate11createPaintEP14QCanvasPainter(
     QCanvasPainter *painter) {
   return new QCPaint(self->QCanvasBoxShadowPrivate::createPaint(painter));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QCPaint QCanvasBoxShadowPrivate::paint
+extern "C" Q_DECL_EXPORT
+QCPaint *ritual_get_23QCanvasBoxShadowPrivate5paint(
+    QCanvasBoxShadowPrivate *self) {
+  return &self->paint;
+}
+
+//  writes the data member QCPaint QCanvasBoxShadowPrivate::paint
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCanvasBoxShadowPrivate5paint(
+    QCanvasBoxShadowPrivate *self,
+    const QCPaint *value) {
+  self->paint = *value;
+}
+
+//  reads the data member qreal QCanvasBoxShadowPrivate::x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QCanvasBoxShadowPrivate1x(QCanvasBoxShadowPrivate *self) {
+  return self->x;
+}
+
+//  writes the data member qreal QCanvasBoxShadowPrivate::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCanvasBoxShadowPrivate1x(
+    QCanvasBoxShadowPrivate *self,
+    qreal value) {
+  self->x = value;
+}
+
+//  reads the data member qreal QCanvasBoxShadowPrivate::y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QCanvasBoxShadowPrivate1y(QCanvasBoxShadowPrivate *self) {
+  return self->y;
+}
+
+//  writes the data member qreal QCanvasBoxShadowPrivate::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCanvasBoxShadowPrivate1y(
+    QCanvasBoxShadowPrivate *self,
+    qreal value) {
+  self->y = value;
+}
+
+//  reads the data member qreal QCanvasBoxShadowPrivate::width
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QCanvasBoxShadowPrivate5width(
+    QCanvasBoxShadowPrivate *self) {
+  return self->width;
+}
+
+//  writes the data member qreal QCanvasBoxShadowPrivate::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCanvasBoxShadowPrivate5width(
+    QCanvasBoxShadowPrivate *self,
+    qreal value) {
+  self->width = value;
+}
+
+//  reads the data member qreal QCanvasBoxShadowPrivate::height
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QCanvasBoxShadowPrivate6height(
+    QCanvasBoxShadowPrivate *self) {
+  return self->height;
+}
+
+//  writes the data member qreal QCanvasBoxShadowPrivate::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCanvasBoxShadowPrivate6height(
+    QCanvasBoxShadowPrivate *self,
+    qreal value) {
+  self->height = value;
+}
+
+//  reads the data member qreal QCanvasBoxShadowPrivate::radius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QCanvasBoxShadowPrivate6radius(
+    QCanvasBoxShadowPrivate *self) {
+  return self->radius;
+}
+
+//  writes the data member qreal QCanvasBoxShadowPrivate::radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCanvasBoxShadowPrivate6radius(
+    QCanvasBoxShadowPrivate *self,
+    qreal value) {
+  self->radius = value;
+}
+
+//  reads the data member qreal QCanvasBoxShadowPrivate::spread
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QCanvasBoxShadowPrivate6spread(
+    QCanvasBoxShadowPrivate *self) {
+  return self->spread;
+}
+
+//  writes the data member qreal QCanvasBoxShadowPrivate::spread
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCanvasBoxShadowPrivate6spread(
+    QCanvasBoxShadowPrivate *self,
+    qreal value) {
+  self->spread = value;
+}
+
+//  reads the data member qreal QCanvasBoxShadowPrivate::topLeftRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QCanvasBoxShadowPrivate13topLeftRadius(
+    QCanvasBoxShadowPrivate *self) {
+  return self->topLeftRadius;
+}
+
+//  writes the data member qreal QCanvasBoxShadowPrivate::topLeftRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCanvasBoxShadowPrivate13topLeftRadius(
+    QCanvasBoxShadowPrivate *self,
+    qreal value) {
+  self->topLeftRadius = value;
+}
+
+//  reads the data member qreal QCanvasBoxShadowPrivate::topRightRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QCanvasBoxShadowPrivate14topRightRadius(
+    QCanvasBoxShadowPrivate *self) {
+  return self->topRightRadius;
+}
+
+//  writes the data member qreal QCanvasBoxShadowPrivate::topRightRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCanvasBoxShadowPrivate14topRightRadius(
+    QCanvasBoxShadowPrivate *self,
+    qreal value) {
+  self->topRightRadius = value;
+}
+
+//  reads the data member qreal QCanvasBoxShadowPrivate::bottomLeftRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QCanvasBoxShadowPrivate16bottomLeftRadius(
+    QCanvasBoxShadowPrivate *self) {
+  return self->bottomLeftRadius;
+}
+
+//  writes the data member qreal QCanvasBoxShadowPrivate::bottomLeftRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCanvasBoxShadowPrivate16bottomLeftRadius(
+    QCanvasBoxShadowPrivate *self,
+    qreal value) {
+  self->bottomLeftRadius = value;
+}
+
+//  reads the data member qreal QCanvasBoxShadowPrivate::bottomRightRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QCanvasBoxShadowPrivate17bottomRightRadius(
+    QCanvasBoxShadowPrivate *self) {
+  return self->bottomRightRadius;
+}
+
+//  writes the data member qreal QCanvasBoxShadowPrivate::bottomRightRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCanvasBoxShadowPrivate17bottomRightRadius(
+    QCanvasBoxShadowPrivate *self,
+    qreal value) {
+  self->bottomRightRadius = value;
+}
+
+//  reads the data member qreal QCanvasBoxShadowPrivate::blur
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QCanvasBoxShadowPrivate4blur(
+    QCanvasBoxShadowPrivate *self) {
+  return self->blur;
+}
+
+//  writes the data member qreal QCanvasBoxShadowPrivate::blur
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCanvasBoxShadowPrivate4blur(
+    QCanvasBoxShadowPrivate *self,
+    qreal value) {
+  self->blur = value;
+}
+
+//  reads the data member QColor QCanvasBoxShadowPrivate::color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_23QCanvasBoxShadowPrivate5color(
+    QCanvasBoxShadowPrivate *self) {
+  return &self->color;
+}
+
+//  writes the data member QColor QCanvasBoxShadowPrivate::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCanvasBoxShadowPrivate5color(
+    QCanvasBoxShadowPrivate *self,
+    const QColor *value) {
+  self->color = *value;
+}
+
+//  reads the data member bool QCanvasBoxShadowPrivate::changed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QCanvasBoxShadowPrivate7changed(
+    QCanvasBoxShadowPrivate *self) {
+  return self->changed;
+}
+
+//  writes the data member bool QCanvasBoxShadowPrivate::changed
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCanvasBoxShadowPrivate7changed(
+    QCanvasBoxShadowPrivate *self,
+    bool value) {
+  self->changed = value;
+}

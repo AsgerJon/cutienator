@@ -20,7 +20,7 @@ from ..cute import WAIT
 from . import QDateTimeEdit
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QDateTime, QMetaObject
 else:
@@ -57,7 +57,7 @@ class QItemEditorDateTimeEdit(QDateTimeEdit):
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 2 not a gap; 1 leans on
+  4 of the 8 functions Qt declares: 2 not a gap; 2 leans on
   'QItemEditorDateTimeEdit.
 
   What to expect
@@ -74,6 +74,9 @@ class QItemEditorDateTimeEdit(QDateTimeEdit):
   - Qt tells when it has removed the C++ QItemEditorDateTimeEdit. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QItemEditorDateTimeEdit that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +169,21 @@ class QItemEditorDateTimeEdit(QDateTimeEdit):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QItemEditorDateTimeEdit::QItemEditorDateTimeEdit()': leans on
+    'QItemEditorDateTimeEdit::qt_metacall(QMetaObject::Call, int, void**)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QItemEditorDateTimeEdit.__init__' has no cute function yet. Qt's "
+        "'QItemEditorDateTimeEdit::QItemEditorDateTimeEdit()': leans on "
+        "'QItemEditorDateTimeEdit::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

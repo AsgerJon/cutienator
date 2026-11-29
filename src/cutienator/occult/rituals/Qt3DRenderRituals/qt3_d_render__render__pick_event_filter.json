@@ -28,6 +28,12 @@
     ],
     "ritual_take_Qt3DRender_Render_PickEventFilter": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render15PickEventFilter8m_aspect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render15PickEventFilter8m_aspect": [
+      "nothing", "address", "address"
     ]
   }
 }

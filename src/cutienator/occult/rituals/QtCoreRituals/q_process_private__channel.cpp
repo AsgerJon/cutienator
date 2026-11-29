@@ -109,3 +109,125 @@ void ritual_ZN15QProcessPrivate7ChannelD1Ev(QProcessPrivate::Channel *self) {
 #endif  // QT_CONFIG(process)
 #endif  // QT_CONFIG(processenvironment)
 #endif  // QT_CONFIG(processenvironment)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(process)
+
+//  QProcessPrivate::Channel::Channel()
+extern "C" Q_DECL_EXPORT
+QProcessPrivate::Channel *ritual_ZN15QProcessPrivate7ChannelC1Ev() {
+  return new QProcessPrivate::Channel();
+}
+
+//  QProcessPrivate::Channel::Channel(const QProcessPrivate::Channel &other)
+extern "C" Q_DECL_EXPORT
+QProcessPrivate::Channel *ritual_ZN15QProcessPrivate7ChannelC1ERKS0_(
+    const QProcessPrivate::Channel *other) {
+  return new QProcessPrivate::Channel(*other);
+}
+
+//  reads the data member QString QProcessPrivate::Channel::file
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QProcessPrivate7Channel4file(
+    QProcessPrivate::Channel *self) {
+  return new QString(self->file);
+}
+
+//  writes the data member QString QProcessPrivate::Channel::file
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate7Channel4file(
+    QProcessPrivate::Channel *self,
+    const QString *value) {
+  self->file = *value;
+}
+
+//  reads the data member QProcessPrivate * QProcessPrivate::Channel::process
+extern "C" Q_DECL_EXPORT
+QProcessPrivate *ritual_get_15QProcessPrivate7Channel7process(
+    QProcessPrivate::Channel *self) {
+  return self->process;
+}
+
+//  writes the data member QProcessPrivate *
+//      QProcessPrivate::Channel::process
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate7Channel7process(
+    QProcessPrivate::Channel *self,
+    QProcessPrivate *value) {
+  self->process = value;
+}
+
+#if defined(Q_OS_UNIX)
+//  reads the data member QSocketNotifier *
+//      QProcessPrivate::Channel::notifier
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_get_15QProcessPrivate7Channel8notifier(
+    QProcessPrivate::Channel *self) {
+  return self->notifier;
+}
+#endif  // defined(Q_OS_UNIX)
+
+#if defined(Q_OS_UNIX)
+//  writes the data member QSocketNotifier *
+//      QProcessPrivate::Channel::notifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate7Channel8notifier(
+    QProcessPrivate::Channel *self,
+    QSocketNotifier *value) {
+  self->notifier = value;
+}
+#endif  // defined(Q_OS_UNIX)
+
+//  reads the data member ProcessChannelType QProcessPrivate::Channel::type
+extern "C" Q_DECL_EXPORT
+QProcessPrivate::Channel::ProcessChannelType ritual_get_15QProcessPrivate7Channel4type(
+    QProcessPrivate::Channel *self) {
+  return self->type;
+}
+
+//  writes the data member ProcessChannelType QProcessPrivate::Channel::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate7Channel4type(
+    QProcessPrivate::Channel *self,
+    QProcessPrivate::Channel::ProcessChannelType value) {
+  self->type = value;
+}
+
+//  reads the data member bool QProcessPrivate::Channel::closed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QProcessPrivate7Channel6closed(
+    QProcessPrivate::Channel *self) {
+  return self->closed;
+}
+
+//  writes the data member bool QProcessPrivate::Channel::closed
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate7Channel6closed(
+    QProcessPrivate::Channel *self,
+    bool value) {
+  self->closed = value;
+}
+
+//  reads the data member bool QProcessPrivate::Channel::append
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QProcessPrivate7Channel6append(
+    QProcessPrivate::Channel *self) {
+  return self->append;
+}
+
+//  writes the data member bool QProcessPrivate::Channel::append
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate7Channel6append(
+    QProcessPrivate::Channel *self,
+    bool value) {
+  self->append = value;
+}
+
+#endif  // QT_CONFIG(process)
+#endif  // QT_CONFIG(processenvironment)
+#endif  // QT_CONFIG(processenvironment)

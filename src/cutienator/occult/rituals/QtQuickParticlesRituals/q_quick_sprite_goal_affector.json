@@ -51,6 +51,36 @@
     ],
     "ritual_own_ZN24QQuickSpriteGoalAffector14affectParticleEP18QQuickParticleDatad": [
       "bool", "address", "address", "double"
+    ],
+    "ritual_get_24QQuickSpriteGoalAffector11m_goalState": ["text", "address"],
+    "ritual_set_24QQuickSpriteGoalAffector11m_goalState": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QQuickSpriteGoalAffector9m_goalIdx": ["int", "address"],
+    "ritual_set_24QQuickSpriteGoalAffector9m_goalIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickSpriteGoalAffector12m_lastEngine": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickSpriteGoalAffector12m_lastEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickSpriteGoalAffector6m_jump": ["bool", "address"],
+    "ritual_set_24QQuickSpriteGoalAffector6m_jump": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickSpriteGoalAffector14m_systemStates": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickSpriteGoalAffector14m_systemStates": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickSpriteGoalAffector16m_notUsingEngine": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickSpriteGoalAffector16m_notUsingEngine": [
+      "nothing", "address", "bool"
     ]
   }
 }

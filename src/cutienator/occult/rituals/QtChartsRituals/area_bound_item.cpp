@@ -1135,3 +1135,25 @@ void ritual_own_ZN13AreaBoundItem14updateGeometryEv(AreaBoundItem *self) {
 }
 
 #endif  // QT_CONFIG(charts_area_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_area_chart)
+
+//  reads the data member AreaChartItem * AreaBoundItem::m_item
+extern "C" Q_DECL_EXPORT
+AreaChartItem *ritual_get_13AreaBoundItem6m_item(AreaBoundItem *self) {
+  return self->m_item;
+}
+
+//  writes the data member AreaChartItem * AreaBoundItem::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AreaBoundItem6m_item(
+    AreaBoundItem *self,
+    AreaChartItem *value) {
+  self->m_item = value;
+}
+
+#endif  // QT_CONFIG(charts_area_chart)

@@ -49,7 +49,7 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
   'dotProduct', '__eq__', '__ne__', '__add__', '__sub__', '__rmul__',
   '__mul__', '__neg__', '__truediv__', 'toVector2D', 'toVector2DAffine',
   'toVector3D', 'toVector3DAffine', 'toPoint', 'toPointF'. It can be made
-  from Python, in 9 ways; see '__init__'.
+  from Python, in 10 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +62,7 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 51 functions Qt declares: 1 takes or gives a type that cannot be
+  2 of the 52 functions Qt declares: 1 takes or gives a type that cannot be
   passed yet; 1 written with the class 'QMatrix4x4', which declares it as
   well and stands first in it.
 
@@ -388,6 +388,17 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QVector4D:
+    """
+    Gives a new QVector4D made by Qt's copy constructor: a C++ QVector4D of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QVector4D(self)
+
+  def __deepcopy__(self, memo: dict) -> QVector4D:
+    """As '__copy__': C++ copies a QVector4D whole."""
+    return QVector4D(self)
 
   @overload(int)
   def __getitem__(self, i: int) -> float:
@@ -1075,6 +1086,26 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     #  QVector4D::QVector4D(QVector3D vector, float wpos)
     self._noteCreation(QVector4D, lambda: Rituals.call(
         'ritual_ZN9QVector4DC1E9QVector3Df', self._valueOf(vector), wpos,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QVector4D) -> None:
+    """
+    Notes what was given, for Qt's 'QVector4D::QVector4D(const QVector4D
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvector4d.html#QVector4D
+
+    Parameters
+    ----------
+
+    other : QVector4D
+      Passed on as a value: Qt reads the C++ QVector4D, which stays Python's
+      own.
+    """
+    #  QVector4D::QVector4D(const QVector4D &other)
+    self._noteCreation(QVector4D, lambda: Rituals.call(
+        'ritual_ZN9QVector4DC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

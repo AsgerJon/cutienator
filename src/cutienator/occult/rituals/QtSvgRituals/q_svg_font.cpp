@@ -229,3 +229,59 @@ void ritual_drop_QSvgFont__QList_const_QSvgGlyph(
     QList<const QSvgGlyph *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QSvgFont::m_unitsPerEm
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8QSvgFont12m_unitsPerEm(QSvgFont *self) {
+  return self->m_unitsPerEm;
+}
+
+//  writes the data member qreal QSvgFont::m_unitsPerEm
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgFont12m_unitsPerEm(QSvgFont *self, qreal value) {
+  self->m_unitsPerEm = value;
+}
+
+//  reads the data member qreal QSvgFont::m_horizAdvX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8QSvgFont11m_horizAdvX(QSvgFont *self) {
+  return self->m_horizAdvX;
+}
+
+//  writes the data member qreal QSvgFont::m_horizAdvX
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgFont11m_horizAdvX(QSvgFont *self, qreal value) {
+  self->m_horizAdvX = value;
+}
+
+//  reads the data member QList<QSvgGlyph> QSvgFont::m_glyphs
+extern "C" Q_DECL_EXPORT
+QList<QSvgGlyph> *ritual_get_8QSvgFont8m_glyphs(QSvgFont *self) {
+  return &self->m_glyphs;
+}
+
+//  writes the data member QList<QSvgGlyph> QSvgFont::m_glyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgFont8m_glyphs(
+    QSvgFont *self,
+    const QList<QSvgGlyph> *value) {
+  self->m_glyphs = *value;
+}
+
+//  reads the data member qsizetype QSvgFont::m_firstUnscannedGlyphIdx
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_8QSvgFont24m_firstUnscannedGlyphIdx(QSvgFont *self) {
+  return self->m_firstUnscannedGlyphIdx;
+}
+
+//  writes the data member qsizetype QSvgFont::m_firstUnscannedGlyphIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgFont24m_firstUnscannedGlyphIdx(
+    QSvgFont *self,
+    qsizetype value) {
+  self->m_firstUnscannedGlyphIdx = value;
+}

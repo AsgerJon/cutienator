@@ -43,6 +43,18 @@
     ],
     "ritual_take_QQuickWebEngineColorDialogRequest": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_33QQuickWebEngineColorDialogRequest7m_color": [
+      "address", "address"
+    ],
+    "ritual_set_33QQuickWebEngineColorDialogRequest7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QQuickWebEngineColorDialogRequest10m_accepted": [
+      "bool", "address"
+    ],
+    "ritual_set_33QQuickWebEngineColorDialogRequest10m_accepted": [
+      "nothing", "address", "bool"
     ]
   }
 }

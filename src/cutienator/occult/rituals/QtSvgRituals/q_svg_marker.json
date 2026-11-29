@@ -27,6 +27,18 @@
       "nothing", "address", "address", "address", "address"
     ],
     "ritual_take_QSvgMarker": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK10QSvgMarker4typeEv": ["int", "address"]
+    "ritual_own_ZNK10QSvgMarker4typeEv": ["int", "address"],
+    "ritual_get_10QSvgMarker13m_orientation": ["unsigned char", "address"],
+    "ritual_set_10QSvgMarker13m_orientation": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_10QSvgMarker18m_orientationAngle": ["double", "address"],
+    "ritual_set_10QSvgMarker18m_orientationAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_10QSvgMarker13m_markerUnits": ["unsigned char", "address"],
+    "ritual_set_10QSvgMarker13m_markerUnits": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

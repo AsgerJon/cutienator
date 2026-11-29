@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QSvgCssValues, QSvgEasingInterface
@@ -33,7 +35,9 @@ class QSvgCssEasing(QSvgEasingInterface):
 
   Every function of Qt's QSvgCssEasing that has a ritual and that Python can
   call so far, 1 name in all: 'easingFunction'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QSvgCssEasing that
+  Python can read are attributes, 1 in all: 'm_easingFunction'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,12 +80,30 @@ class QSvgCssEasing(QSvgEasingInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgCssEasing, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_easingFunction = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_easingFunction.GET
+  def _getM_easingFunction(self) -> QSvgCssValues.EasingFunction:
+    """
+    Reads Qt's data member 'QSvgCssValues::EasingFunction
+    QSvgCssEasing::m_easingFunction'.
+    """
+    #  reads the data member QSvgCssValues::EasingFunction
+    #      QSvgCssEasing::m_easingFunction
+    return QSvgCssValues.EasingFunction(self.uglySide.call(
+        'ritual_get_13QSvgCssEasing16m_easingFunction',
+    ))
 
   def easingFunction(self) -> QSvgCssValues.EasingFunction:
     """
@@ -106,6 +128,25 @@ class QSvgCssEasing(QSvgEasingInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_easingFunction.SET
+  def _setM_easingFunction(
+      self,
+      value: QSvgCssValues.EasingFunction,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSvgCssValues::EasingFunction
+    QSvgCssEasing::m_easingFunction'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgCssValues.EasingFunction):
+      raise TypeException(
+          'm_easingFunction', value, QSvgCssValues.EasingFunction)
+    #  writes the data member QSvgCssValues::EasingFunction
+    #      QSvgCssEasing::m_easingFunction
+    self.uglySide.call(
+        'ritual_set_13QSvgCssEasing16m_easingFunction', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

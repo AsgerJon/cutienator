@@ -96,3 +96,43 @@ void ritual_own_ZN10Qt3DRender6Render18RenderTargetOutput16syncFromFrontEndEPKN8
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/attachmentpack_p.h>
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::RenderTargetOutput::m_attachmentUuid
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render18RenderTargetOutput16m_attachmentUuid(
+    Qt3DRender::Render::RenderTargetOutput *self) {
+  return &self->m_attachmentUuid;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::RenderTargetOutput::m_attachmentUuid
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render18RenderTargetOutput16m_attachmentUuid(
+    Qt3DRender::Render::RenderTargetOutput *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_attachmentUuid = *value;
+}
+
+//  reads the data member Attachment
+//      Qt3DRender::Render::RenderTargetOutput::m_attachmentData
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Attachment *ritual_get_10Qt3DRender6Render18RenderTargetOutput16m_attachmentData(
+    Qt3DRender::Render::RenderTargetOutput *self) {
+  return &self->m_attachmentData;
+}
+
+//  writes the data member Attachment
+//      Qt3DRender::Render::RenderTargetOutput::m_attachmentData
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render18RenderTargetOutput16m_attachmentData(
+    Qt3DRender::Render::RenderTargetOutput *self,
+    const Qt3DRender::Render::Attachment *value) {
+  self->m_attachmentData = *value;
+}

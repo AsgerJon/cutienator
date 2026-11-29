@@ -44,3 +44,59 @@ const QSGInternalTextNode::RecycleBin::UnusedNode *ritual_ZN19QSGInternalTextNod
     QSGInternalTextNode::RecycleBin::NodeType type) {
   return self->peekNextReusableNode(type);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/qsgtexture.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member qsizetype
+//      QSGInternalTextNode::RecycleBin::reusedNodes
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_19QSGInternalTextNode10RecycleBin11reusedNodes(
+    QSGInternalTextNode::RecycleBin *self) {
+  return self->reusedNodes;
+}
+
+//  writes the data member qsizetype
+//      QSGInternalTextNode::RecycleBin::reusedNodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode10RecycleBin11reusedNodes(
+    QSGInternalTextNode::RecycleBin *self,
+    qsizetype value) {
+  self->reusedNodes = value;
+}
+
+//  reads the data member bool QSGInternalTextNode::RecycleBin::reuseStopped
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSGInternalTextNode10RecycleBin12reuseStopped(
+    QSGInternalTextNode::RecycleBin *self) {
+  return self->reuseStopped;
+}
+
+//  writes the data member bool QSGInternalTextNode::RecycleBin::reuseStopped
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode10RecycleBin12reuseStopped(
+    QSGInternalTextNode::RecycleBin *self,
+    bool value) {
+  self->reuseStopped = value;
+}
+
+//  reads the data member QList<QSGTexture *>
+//      QSGInternalTextNode::RecycleBin::unusedTextures
+extern "C" Q_DECL_EXPORT
+QList<QSGTexture *> *ritual_get_19QSGInternalTextNode10RecycleBin14unusedTextures(
+    QSGInternalTextNode::RecycleBin *self) {
+  return &self->unusedTextures;
+}
+
+//  writes the data member QList<QSGTexture *>
+//      QSGInternalTextNode::RecycleBin::unusedTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode10RecycleBin14unusedTextures(
+    QSGInternalTextNode::RecycleBin *self,
+    const QList<QSGTexture *> *value) {
+  self->unusedTextures = *value;
+}

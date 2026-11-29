@@ -697,6 +697,121 @@
     ],
     "ritual_ZN3QV415ExecutionEngine10typeLoaderI14QQmlTypeLoaderEEPT_v": [
       "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine19executableAllocator": [
+      "address", "address"
+    ],
+    "ritual_set_3QV415ExecutionEngine19executableAllocator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine15regExpAllocator": [
+      "address", "address"
+    ],
+    "ritual_set_3QV415ExecutionEngine15regExpAllocator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine22bumperPointerAllocator": [
+      "address", "address"
+    ],
+    "ritual_set_3QV415ExecutionEngine22bumperPointerAllocator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine7jsStack": ["address", "address"],
+    "ritual_set_3QV415ExecutionEngine7jsStack": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine7gcStack": ["address", "address"],
+    "ritual_set_3QV415ExecutionEngine7gcStack": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine10globalCode": ["address", "address"],
+    "ritual_set_3QV415ExecutionEngine10globalCode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine12publicEngine": ["address", "address"],
+    "ritual_set_3QV415ExecutionEngine12publicEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine9jsObjects": ["address", "address"],
+    "ritual_set_3QV415ExecutionEngine9jsObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine15typedArrayCtors": [
+      "address", "address"
+    ],
+    "ritual_set_3QV415ExecutionEngine15typedArrayCtors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine19typedArrayPrototype": [
+      "address", "address"
+    ],
+    "ritual_set_3QV415ExecutionEngine19typedArrayPrototype": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine20networkAccessManager": [
+      "address", "address"
+    ],
+    "ritual_set_3QV415ExecutionEngine20networkAccessManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine9jsStrings": ["address", "address"],
+    "ritual_set_3QV415ExecutionEngine9jsStrings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine9jsSymbols": ["address", "address"],
+    "ritual_set_3QV415ExecutionEngine9jsSymbols": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine10m_engineId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV415ExecutionEngine10m_engineId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV415ExecutionEngine25m_multiplyWrappedQObjects": [
+      "address", "address"
+    ],
+    "ritual_set_3QV415ExecutionEngine25m_multiplyWrappedQObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine29m_canAllocateExecutableMemory": [
+      "bool", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine12protoIdCount": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_3QV415ExecutionEngine12protoIdCount": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_3QV415ExecutionEngine19exceptionStackTrace": [
+      "address", "address"
+    ],
+    "ritual_set_3QV415ExecutionEngine19exceptionStackTrace": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine8localTZA": ["double", "address"],
+    "ritual_set_3QV415ExecutionEngine8localTZA": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_3QV415ExecutionEngine20m_xmlHttpRequestData": [
+      "address", "address"
+    ],
+    "ritual_set_3QV415ExecutionEngine20m_xmlHttpRequestData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine11m_qmlEngine": ["address", "address"],
+    "ritual_set_3QV415ExecutionEngine11m_qmlEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine6m_time": ["address", "address"],
+    "ritual_set_3QV415ExecutionEngine6m_time": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415ExecutionEngine15m_extensionData": [
+      "address", "address"
+    ],
+    "ritual_set_3QV415ExecutionEngine15m_extensionData": [
+      "nothing", "address", "address"
     ]
   }
 }

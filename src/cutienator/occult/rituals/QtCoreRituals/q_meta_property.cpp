@@ -394,3 +394,41 @@ void ritual_drop_QMetaProperty__QMetaProperty_Data(
     QMetaProperty::Data *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMetaProperty::QMetaProperty(const QMetaProperty &other)
+extern "C" Q_DECL_EXPORT
+QMetaProperty *ritual_ZN13QMetaPropertyC1ERKS_(const QMetaProperty *other) {
+  return new QMetaProperty(*other);
+}
+
+//  reads the data member const QMetaObject * QMetaProperty::mobj
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_13QMetaProperty4mobj(QMetaProperty *self) {
+  return self->mobj;
+}
+
+//  writes the data member const QMetaObject * QMetaProperty::mobj
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMetaProperty4mobj(
+    QMetaProperty *self,
+    const QMetaObject *value) {
+  self->mobj = value;
+}
+
+//  reads the data member QMetaEnum QMetaProperty::menum
+extern "C" Q_DECL_EXPORT
+QMetaEnum *ritual_get_13QMetaProperty5menum(QMetaProperty *self) {
+  return &self->menum;
+}
+
+//  writes the data member QMetaEnum QMetaProperty::menum
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMetaProperty5menum(
+    QMetaProperty *self,
+    const QMetaEnum *value) {
+  self->menum = *value;
+}

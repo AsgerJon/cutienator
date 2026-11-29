@@ -59,6 +59,18 @@
     ],
     "ritual_own_ZN27QDeclarativeGeoMapItemGroup17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_27QDeclarativeGeoMapItemGroup10m_quickMap": [
+      "address", "address"
+    ],
+    "ritual_set_27QDeclarativeGeoMapItemGroup10m_quickMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QDeclarativeGeoMapItemGroup13m_parentGroup": [
+      "address", "address"
+    ],
+    "ritual_set_27QDeclarativeGeoMapItemGroup13m_parentGroup": [
+      "nothing", "address", "address"
     ]
   }
 }

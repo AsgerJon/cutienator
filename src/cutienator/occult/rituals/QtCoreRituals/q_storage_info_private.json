@@ -22,6 +22,53 @@
     ],
     "ritual_ZN19QStorageInfoPrivate10isParentOfI13QLatin1StringEEbRKT_RK7QString": [
       "bool", "address", "text"
-    ]
+    ],
+    "ritual_ZN19QStorageInfoPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_19QStorageInfoPrivate8rootPath": ["text", "address"],
+    "ritual_set_19QStorageInfoPrivate8rootPath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QStorageInfoPrivate6device": ["address", "address"],
+    "ritual_set_19QStorageInfoPrivate6device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QStorageInfoPrivate9subvolume": ["address", "address"],
+    "ritual_set_19QStorageInfoPrivate9subvolume": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QStorageInfoPrivate14fileSystemType": [
+      "address", "address"
+    ],
+    "ritual_set_19QStorageInfoPrivate14fileSystemType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QStorageInfoPrivate4name": ["text", "address"],
+    "ritual_set_19QStorageInfoPrivate4name": ["nothing", "address", "text"],
+    "ritual_get_19QStorageInfoPrivate10bytesTotal": ["long long", "address"],
+    "ritual_set_19QStorageInfoPrivate10bytesTotal": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QStorageInfoPrivate9bytesFree": ["long long", "address"],
+    "ritual_set_19QStorageInfoPrivate9bytesFree": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QStorageInfoPrivate14bytesAvailable": [
+      "long long", "address"
+    ],
+    "ritual_set_19QStorageInfoPrivate14bytesAvailable": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QStorageInfoPrivate9blockSize": ["int", "address"],
+    "ritual_set_19QStorageInfoPrivate9blockSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QStorageInfoPrivate8readOnly": ["bool", "address"],
+    "ritual_set_19QStorageInfoPrivate8readOnly": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QStorageInfoPrivate5ready": ["bool", "address"],
+    "ritual_set_19QStorageInfoPrivate5ready": ["nothing", "address", "bool"],
+    "ritual_get_19QStorageInfoPrivate5valid": ["bool", "address"],
+    "ritual_set_19QStorageInfoPrivate5valid": ["nothing", "address", "bool"]
   }
 }

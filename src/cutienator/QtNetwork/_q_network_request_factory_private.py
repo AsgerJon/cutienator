@@ -15,17 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QSharedData
+from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
   from ..QtCore import QUrl
-  from . import QNetworkRequest
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -52,7 +55,10 @@ class QNetworkRequestFactoryPrivate(QSharedData):
 
   Every function of Qt's QNetworkRequestFactoryPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'newRequest'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QNetworkRequestFactoryPrivate that Python can read are attributes, 8 in
+  all: 'sslConfig', 'baseUrl', 'headers', 'bearerToken', 'userName',
+  'password', 'queryParameters', 'priority'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,11 +66,14 @@ class QNetworkRequestFactoryPrivate(QSharedData):
   - Qt's 'QNetworkRequestFactoryPrivate::~QNetworkRequestFactoryPrivate()':
     the destructor: Python removes its C++ QNetworkRequestFactoryPrivate by
     it, and has no other use for it.
+  - Qt's 'reads the data member std::chrono::milliseconds
+    QNetworkRequestFactoryPrivate::transferTimeout': gives a type Python has
+    no way to take yet.
 
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 6 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -106,12 +115,140 @@ class QNetworkRequestFactoryPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNetworkRequestFactoryPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  sslConfig = Field()
+  baseUrl = Field()
+  headers = Field()
+  bearerToken = Field()
+  userName = Field()
+  password = Field()
+  queryParameters = Field()
+  priority = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sslConfig.GET
+  def _getSslConfig(self) -> QSslConfiguration:
+    """
+    Reads Qt's data member 'QSslConfiguration
+    QNetworkRequestFactoryPrivate::sslConfig' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QNetworkRequestFactoryPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSslConfiguration
+    #      QNetworkRequestFactoryPrivate::sslConfig
+    address = self.uglySide.call(
+        'ritual_get_29QNetworkRequestFactoryPrivate9sslConfig',
+    )
+    from . import QSslConfiguration
+    return QSslConfiguration._cuteInside(address, self)
+
+  @baseUrl.GET
+  def _getBaseUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QNetworkRequestFactoryPrivate::baseUrl' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QNetworkRequestFactoryPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl QNetworkRequestFactoryPrivate::baseUrl
+    address = self.uglySide.call(
+        'ritual_get_29QNetworkRequestFactoryPrivate7baseUrl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @headers.GET
+  def _getHeaders(self) -> QHttpHeaders:
+    """
+    Reads Qt's data member 'QHttpHeaders
+    QNetworkRequestFactoryPrivate::headers' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QNetworkRequestFactoryPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHttpHeaders
+    #      QNetworkRequestFactoryPrivate::headers
+    address = self.uglySide.call(
+        'ritual_get_29QNetworkRequestFactoryPrivate7headers',
+    )
+    from . import QHttpHeaders
+    return QHttpHeaders._cuteInside(address, self)
+
+  @bearerToken.GET
+  def _getBearerToken(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QNetworkRequestFactoryPrivate::bearerToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QNetworkRequestFactoryPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      QNetworkRequestFactoryPrivate::bearerToken
+    address = self.uglySide.call(
+        'ritual_get_29QNetworkRequestFactoryPrivate11bearerToken',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @userName.GET
+  def _getUserName(self) -> str:
+    """
+    Reads Qt's data member 'QString QNetworkRequestFactoryPrivate::userName'.
+    """
+    #  reads the data member QString QNetworkRequestFactoryPrivate::userName
+    return self.uglySide.call(
+        'ritual_get_29QNetworkRequestFactoryPrivate8userName',
+    )
+
+  @password.GET
+  def _getPassword(self) -> str:
+    """
+    Reads Qt's data member 'QString QNetworkRequestFactoryPrivate::password'.
+    """
+    #  reads the data member QString QNetworkRequestFactoryPrivate::password
+    return self.uglySide.call(
+        'ritual_get_29QNetworkRequestFactoryPrivate8password',
+    )
+
+  @queryParameters.GET
+  def _getQueryParameters(self) -> QUrlQuery:
+    """
+    Reads Qt's data member 'QUrlQuery
+    QNetworkRequestFactoryPrivate::queryParameters' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QNetworkRequestFactoryPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrlQuery
+    #      QNetworkRequestFactoryPrivate::queryParameters
+    address = self.uglySide.call(
+        'ritual_get_29QNetworkRequestFactoryPrivate15queryParameters',
+    )
+    from ..QtCore import QUrlQuery
+    return QUrlQuery._cuteInside(address, self)
+
+  @priority.GET
+  def _getPriority(self) -> QNetworkRequest.Priority:
+    """
+    Reads Qt's data member 'QNetworkRequest::Priority
+    QNetworkRequestFactoryPrivate::priority'.
+    """
+    #  reads the data member QNetworkRequest::Priority
+    #      QNetworkRequestFactoryPrivate::priority
+    return QNetworkRequest.Priority(self.uglySide.call(
+        'ritual_get_29QNetworkRequestFactoryPrivate8priority',
+    ))
 
   @overload(QUrl)
   def newRequest(self, url: QUrl) -> QNetworkRequest:
@@ -141,12 +278,137 @@ class QNetworkRequestFactoryPrivate(QSharedData):
         'ritual_ZNK29QNetworkRequestFactoryPrivate10newRequestERK4QUrl',
         self._valueOf(url),
     )
-    from . import QNetworkRequest
     return QNetworkRequest._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sslConfig.SET
+  def _setSslConfig(self, value: QSslConfiguration) -> None:
+    """
+    Writes Qt's data member 'QSslConfiguration
+    QNetworkRequestFactoryPrivate::sslConfig'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSslConfiguration
+    if not isinstance(value, QSslConfiguration):
+      raise TypeException('sslConfig', value, QSslConfiguration)
+    #  writes the data member QSslConfiguration
+    #      QNetworkRequestFactoryPrivate::sslConfig
+    self.uglySide.call(
+        'ritual_set_29QNetworkRequestFactoryPrivate9sslConfig',
+        self._valueOf(value),
+    )
+
+  @baseUrl.SET
+  def _setBaseUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QNetworkRequestFactoryPrivate::baseUrl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('baseUrl', value, QUrl)
+    #  writes the data member QUrl QNetworkRequestFactoryPrivate::baseUrl
+    self.uglySide.call(
+        'ritual_set_29QNetworkRequestFactoryPrivate7baseUrl',
+        self._valueOf(value),
+    )
+
+  @headers.SET
+  def _setHeaders(self, value: QHttpHeaders) -> None:
+    """
+    Writes Qt's data member 'QHttpHeaders
+    QNetworkRequestFactoryPrivate::headers'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QHttpHeaders
+    if not isinstance(value, QHttpHeaders):
+      raise TypeException('headers', value, QHttpHeaders)
+    #  writes the data member QHttpHeaders
+    #      QNetworkRequestFactoryPrivate::headers
+    self.uglySide.call(
+        'ritual_set_29QNetworkRequestFactoryPrivate7headers',
+        self._valueOf(value),
+    )
+
+  @bearerToken.SET
+  def _setBearerToken(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QNetworkRequestFactoryPrivate::bearerToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('bearerToken', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QNetworkRequestFactoryPrivate::bearerToken
+    self.uglySide.call(
+        'ritual_set_29QNetworkRequestFactoryPrivate11bearerToken',
+        self._valueOf(value),
+    )
+
+  @userName.SET
+  def _setUserName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QNetworkRequestFactoryPrivate::userName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('userName', value, str)
+    #  writes the data member QString QNetworkRequestFactoryPrivate::userName
+    self.uglySide.call(
+        'ritual_set_29QNetworkRequestFactoryPrivate8userName', value,
+    )
+
+  @password.SET
+  def _setPassword(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QNetworkRequestFactoryPrivate::password'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('password', value, str)
+    #  writes the data member QString QNetworkRequestFactoryPrivate::password
+    self.uglySide.call(
+        'ritual_set_29QNetworkRequestFactoryPrivate8password', value,
+    )
+
+  @queryParameters.SET
+  def _setQueryParameters(self, value: QUrlQuery) -> None:
+    """
+    Writes Qt's data member 'QUrlQuery
+    QNetworkRequestFactoryPrivate::queryParameters'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrlQuery
+    if not isinstance(value, QUrlQuery):
+      raise TypeException('queryParameters', value, QUrlQuery)
+    #  writes the data member QUrlQuery
+    #      QNetworkRequestFactoryPrivate::queryParameters
+    self.uglySide.call(
+        'ritual_set_29QNetworkRequestFactoryPrivate15queryParameters',
+        self._valueOf(value),
+    )
+
+  @priority.SET
+  def _setPriority(self, value: QNetworkRequest.Priority) -> None:
+    """
+    Writes Qt's data member 'QNetworkRequest::Priority
+    QNetworkRequestFactoryPrivate::priority'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QNetworkRequest.Priority):
+      raise TypeException('priority', value, QNetworkRequest.Priority)
+    #  writes the data member QNetworkRequest::Priority
+    #      QNetworkRequestFactoryPrivate::priority
+    self.uglySide.call(
+        'ritual_set_29QNetworkRequestFactoryPrivate8priority', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +417,18 @@ class QNetworkRequestFactoryPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QNetworkRequestFactoryPrivate:
+    """
+    Gives a new QNetworkRequestFactoryPrivate made by Qt's copy constructor:
+    a C++ QNetworkRequestFactoryPrivate of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QNetworkRequestFactoryPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QNetworkRequestFactoryPrivate:
+    """As '__copy__': C++ copies a QNetworkRequestFactoryPrivate whole."""
+    return QNetworkRequestFactoryPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,6 +470,30 @@ class QNetworkRequestFactoryPrivate(QSharedData):
     self._noteCreation(QNetworkRequestFactoryPrivate, lambda: Rituals.call(
         'ritual_ZN29QNetworkRequestFactoryPrivateC1ERK4QUrl',
         self._valueOf(baseUrl),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QNetworkRequestFactoryPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNetworkRequestFactoryPrivate::QNetworkRequestFactoryPrivate(const
+    QNetworkRequestFactoryPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkrequestfactoryprivate.html
+
+    Parameters
+    ----------
+
+    other : QNetworkRequestFactoryPrivate
+      Passed on as a value: Qt reads the C++ QNetworkRequestFactoryPrivate,
+      which stays Python's own.
+    """
+    #  QNetworkRequestFactoryPrivate::QNetworkRequestFactoryPrivate(const
+    #      QNetworkRequestFactoryPrivate &other)
+    self._noteCreation(QNetworkRequestFactoryPrivate, lambda: Rituals.call(
+        'ritual_ZN29QNetworkRequestFactoryPrivateC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

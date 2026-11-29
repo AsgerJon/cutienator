@@ -13,11 +13,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QItemSelectionModel
+from ..QtCore import QItemSelectionModel, QList
 from . import QAbstractItemView, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QAbstractItemModel, QItemSelection, QMetaObject
   from ..QtCore import QModelIndex, QPoint, QRect, QSize
@@ -52,15 +52,15 @@ class QColumnView(QAbstractItemView):
   -----------
 
   Every function of Qt's QColumnView that has a ritual and that Python can
-  call so far, 29 names in all: 'metaObject', 'tr', 'updatePreviewWidget',
+  call so far, 31 names in all: 'metaObject', 'tr', 'updatePreviewWidget',
   'indexAt', 'scrollTo', 'sizeHint', 'visualRect', 'setModel',
   'setSelectionModel', 'setRootIndex', 'selectAll', 'setResizeGripsVisible',
   'resizeGripsVisible', 'setPreviewColumnVisible', 'isPreviewColumnVisible',
-  'previewWidget', 'setPreviewWidget', 'isIndexHidden', 'resizeEvent',
-  'setSelection', 'visualRegionForSelection', 'horizontalOffset',
-  'verticalOffset', 'rowsInserted', 'currentChanged', 'scrollContentsBy',
-  'createColumn', 'initializeColumn', 'd_func'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'previewWidget', 'setPreviewWidget', 'setColumnWidths', 'columnWidths',
+  'isIndexHidden', 'resizeEvent', 'setSelection', 'visualRegionForSelection',
+  'horizontalOffset', 'verticalOffset', 'rowsInserted', 'currentChanged',
+  'scrollContentsBy', 'createColumn', 'initializeColumn', 'd_func'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +71,6 @@ class QColumnView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QColumnView::~QColumnView()': the destructor: Python never removes
     a C++ QColumnView.
-  - Qt's 'void QColumnView::setColumnWidths(const QList<int> &list)': names
-    'QList<int>', which has no cute class yet.
-  - Qt's 'QList<int> QColumnView::columnWidths() const': gives a type Python
-    has no way to take yet.
   - Qt's 'QModelIndex QColumnView::moveCursor(CursorAction cursorAction,
     Qt::KeyboardModifiers modifiers)': names the enum
     'QAbstractItemView::CursorAction', whose class cannot be named here.
@@ -100,9 +96,6 @@ class QColumnView(QAbstractItemView):
   - Qt tells when it has removed the C++ QColumnView. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QColumnView that has no cute function yet,
-    'columnWidths', 'setColumnWidths', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,6 +326,22 @@ class QColumnView(QAbstractItemView):
     address = self.uglySide.call('ritual_ZNK11QColumnView13previewWidgetEv')
     return QWidget._cuteAt(address)
 
+  def columnWidths(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QColumnView::columnWidths() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolumnview.html#columnWidths
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QColumnView::columnWidths() const
+    address = self.uglySide.call('ritual_ZNK11QColumnView12columnWidthsEv')
+    return QList[int]._cuteOwning(address)
+
   @overload(QModelIndex)
   def isIndexHidden(self, index: QModelIndex) -> bool:
     """
@@ -544,6 +553,27 @@ class QColumnView(QAbstractItemView):
     self.uglySide.call(
         'ritual_ZN11QColumnView16setPreviewWidgetEP7QWidget',
         self._addressOf(widget),
+    )
+
+  @overload(QList[int])
+  def setColumnWidths(self, list: QList[int]) -> None:
+    """
+    Calls Qt's 'void QColumnView::setColumnWidths(const QList<int> &list)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolumnview.html#setColumnWidths
+
+    Parameters
+    ----------
+
+    list : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QColumnView::setColumnWidths(const QList<int> &list)
+    self.uglySide.call(
+        'ritual_ZN11QColumnView15setColumnWidthsERK5QListIiE',
+        self._valueOf(list),
     )
 
   @overload(QRect, QItemSelectionModel.SelectionFlags)
@@ -909,25 +939,3 @@ class QColumnView(QAbstractItemView):
     address = self.uglySide.call('ritual_ZN11QColumnView6d_funcEv')
     from . import QColumnViewPrivate
     return QColumnViewPrivate._cuteAt(address)
-
-  @staticmethod
-  def columnWidths(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QColumnView::columnWidths() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QColumnView.columnWidths' has no cute function yet. Qt's "
-        "'QList<int> QColumnView::columnWidths() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def setColumnWidths(*__, **_) -> Never:
-    """
-    Qt's 'void QColumnView::setColumnWidths(const QList<int> &list)': names
-    'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QColumnView.setColumnWidths' has no cute function yet. Qt's 'void "
-        "QColumnView::setColumnWidths(const QList<int> &list)': names "
-        "'QList<int>', which has no cute class yet.")

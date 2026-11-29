@@ -238,3 +238,13 @@ bool ritual_take_Qt3DRender_QGeometryLoaderInterface(
     void *call) {
   return static_cast<CuteQt3DRender_QGeometryLoaderInterface *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::QGeometryLoaderInterface::QGeometryLoaderInterface()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QGeometryLoaderInterface *ritual_ZN10Qt3DRender24QGeometryLoaderInterfaceC1Ev() {
+  return new CuteQt3DRender_QGeometryLoaderInterface();
+}

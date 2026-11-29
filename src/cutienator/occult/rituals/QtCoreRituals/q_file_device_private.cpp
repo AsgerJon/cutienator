@@ -394,3 +394,68 @@ bool ritual_own_ZN18QFileDevicePrivate13putCharHelperEc(
   return static_cast<OwnQFileDevicePrivate *>(self)->OwnQFileDevicePrivate::putCharHelper(
       c);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qint64 QFileDevicePrivate::cachedSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_18QFileDevicePrivate10cachedSize(
+    QFileDevicePrivate *self) {
+  return self->cachedSize;
+}
+
+//  writes the data member qint64 QFileDevicePrivate::cachedSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDevicePrivate10cachedSize(
+    QFileDevicePrivate *self,
+    qint64 value) {
+  self->cachedSize = value;
+}
+
+//  reads the data member QFileDevice::FileHandleFlags
+//      QFileDevicePrivate::handleFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QFileDevicePrivate11handleFlags(QFileDevicePrivate *self) {
+  return static_cast<int>(self->handleFlags.toInt());
+}
+
+//  writes the data member QFileDevice::FileHandleFlags
+//      QFileDevicePrivate::handleFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDevicePrivate11handleFlags(
+    QFileDevicePrivate *self,
+    int value) {
+  self->handleFlags = QFlags<QFileDevice::FileHandleFlag>::fromInt(value);
+}
+
+//  reads the data member QFileDevice::FileError QFileDevicePrivate::error
+extern "C" Q_DECL_EXPORT
+QFileDevice::FileError ritual_get_18QFileDevicePrivate5error(
+    QFileDevicePrivate *self) {
+  return self->error;
+}
+
+//  writes the data member QFileDevice::FileError QFileDevicePrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDevicePrivate5error(
+    QFileDevicePrivate *self,
+    QFileDevice::FileError value) {
+  self->error = value;
+}
+
+//  reads the data member bool QFileDevicePrivate::lastWasWrite
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QFileDevicePrivate12lastWasWrite(
+    QFileDevicePrivate *self) {
+  return self->lastWasWrite;
+}
+
+//  writes the data member bool QFileDevicePrivate::lastWasWrite
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDevicePrivate12lastWasWrite(
+    QFileDevicePrivate *self,
+    bool value) {
+  self->lastWasWrite = value;
+}

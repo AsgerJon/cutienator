@@ -154,3 +154,58 @@ void ritual_own_ZN18qdesigner_internal20CreateSubmenuCommand4undoEv(
     qdesigner_internal::CreateSubmenuCommand *self) {
   self->qdesigner_internal::CreateSubmenuCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAction *
+//      qdesigner_internal::CreateSubmenuCommand::m_action
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal20CreateSubmenuCommand8m_action(
+    qdesigner_internal::CreateSubmenuCommand *self) {
+  return self->m_action;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::CreateSubmenuCommand::m_action
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20CreateSubmenuCommand8m_action(
+    qdesigner_internal::CreateSubmenuCommand *self,
+    QAction *value) {
+  self->m_action = value;
+}
+
+//  reads the data member QDesignerMenu *
+//      qdesigner_internal::CreateSubmenuCommand::m_menu
+extern "C" Q_DECL_EXPORT
+QDesignerMenu *ritual_get_18qdesigner_internal20CreateSubmenuCommand6m_menu(
+    qdesigner_internal::CreateSubmenuCommand *self) {
+  return self->m_menu;
+}
+
+//  writes the data member QDesignerMenu *
+//      qdesigner_internal::CreateSubmenuCommand::m_menu
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20CreateSubmenuCommand6m_menu(
+    qdesigner_internal::CreateSubmenuCommand *self,
+    QDesignerMenu *value) {
+  self->m_menu = value;
+}
+
+//  reads the data member QObject *
+//      qdesigner_internal::CreateSubmenuCommand::m_objectToSelect
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_18qdesigner_internal20CreateSubmenuCommand16m_objectToSelect(
+    qdesigner_internal::CreateSubmenuCommand *self) {
+  return self->m_objectToSelect;
+}
+
+//  writes the data member QObject *
+//      qdesigner_internal::CreateSubmenuCommand::m_objectToSelect
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20CreateSubmenuCommand16m_objectToSelect(
+    qdesigner_internal::CreateSubmenuCommand *self,
+    QObject *value) {
+  self->m_objectToSelect = value;
+}

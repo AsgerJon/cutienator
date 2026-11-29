@@ -574,3 +574,120 @@ void ritual_own_ZN21QSGSoftwareSpriteNode6updateEv(
 
 #endif  // QT_CONFIG(quick_sprite)
 #endif  // QT_CONFIG(quick_sprite)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_sprite)
+#if QT_CONFIG(quick_sprite)
+
+//  reads the data member QSGSoftwarePixmapTexture *
+//      QSGSoftwareSpriteNode::m_texture
+extern "C" Q_DECL_EXPORT
+QSGSoftwarePixmapTexture *ritual_get_21QSGSoftwareSpriteNode9m_texture(
+    QSGSoftwareSpriteNode *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QSGSoftwarePixmapTexture *
+//      QSGSoftwareSpriteNode::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSoftwareSpriteNode9m_texture(
+    QSGSoftwareSpriteNode *self,
+    QSGSoftwarePixmapTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member float QSGSoftwareSpriteNode::m_time
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QSGSoftwareSpriteNode6m_time(
+    QSGSoftwareSpriteNode *self) {
+  return self->m_time;
+}
+
+//  writes the data member float QSGSoftwareSpriteNode::m_time
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSoftwareSpriteNode6m_time(
+    QSGSoftwareSpriteNode *self,
+    float value) {
+  self->m_time = value;
+}
+
+//  reads the data member QPoint QSGSoftwareSpriteNode::m_sourceA
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_21QSGSoftwareSpriteNode9m_sourceA(
+    QSGSoftwareSpriteNode *self) {
+  return &self->m_sourceA;
+}
+
+//  writes the data member QPoint QSGSoftwareSpriteNode::m_sourceA
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSoftwareSpriteNode9m_sourceA(
+    QSGSoftwareSpriteNode *self,
+    const QPoint *value) {
+  self->m_sourceA = *value;
+}
+
+//  reads the data member QPoint QSGSoftwareSpriteNode::m_sourceB
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_21QSGSoftwareSpriteNode9m_sourceB(
+    QSGSoftwareSpriteNode *self) {
+  return &self->m_sourceB;
+}
+
+//  writes the data member QPoint QSGSoftwareSpriteNode::m_sourceB
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSoftwareSpriteNode9m_sourceB(
+    QSGSoftwareSpriteNode *self,
+    const QPoint *value) {
+  self->m_sourceB = *value;
+}
+
+//  reads the data member QSize QSGSoftwareSpriteNode::m_spriteSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_21QSGSoftwareSpriteNode12m_spriteSize(
+    QSGSoftwareSpriteNode *self) {
+  return &self->m_spriteSize;
+}
+
+//  writes the data member QSize QSGSoftwareSpriteNode::m_spriteSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSoftwareSpriteNode12m_spriteSize(
+    QSGSoftwareSpriteNode *self,
+    const QSize *value) {
+  self->m_spriteSize = *value;
+}
+
+//  reads the data member QSize QSGSoftwareSpriteNode::m_sheetSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_21QSGSoftwareSpriteNode11m_sheetSize(
+    QSGSoftwareSpriteNode *self) {
+  return &self->m_sheetSize;
+}
+
+//  writes the data member QSize QSGSoftwareSpriteNode::m_sheetSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSoftwareSpriteNode11m_sheetSize(
+    QSGSoftwareSpriteNode *self,
+    const QSize *value) {
+  self->m_sheetSize = *value;
+}
+
+//  reads the data member QSizeF QSGSoftwareSpriteNode::m_size
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_21QSGSoftwareSpriteNode6m_size(
+    QSGSoftwareSpriteNode *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSizeF QSGSoftwareSpriteNode::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSoftwareSpriteNode6m_size(
+    QSGSoftwareSpriteNode *self,
+    const QSizeF *value) {
+  self->m_size = *value;
+}
+
+#endif  // QT_CONFIG(quick_sprite)
+#endif  // QT_CONFIG(quick_sprite)

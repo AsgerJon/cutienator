@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,7 +36,9 @@ class PrefixTableEntry(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's HPack::PrefixTableEntry yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  HPack::PrefixTableEntry that Python can read are attributes, 3 in all:
+  'bitLength', 'nextTable', 'byteValue'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +83,14 @@ class PrefixTableEntry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's HPack::PrefixTableEntry, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  bitLength = Field()
+  nextTable = Field()
+  byteValue = Field()
 
   #  Virtual Variables
 
@@ -85,9 +98,78 @@ class PrefixTableEntry(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @bitLength.GET
+  def _getBitLength(self) -> int:
+    """
+    Reads Qt's data member 'quint32 HPack::PrefixTableEntry::bitLength'.
+    """
+    #  reads the data member quint32 HPack::PrefixTableEntry::bitLength
+    return self.uglySide.call(
+        'ritual_get_5HPack16PrefixTableEntry9bitLength',
+    )
+
+  @nextTable.GET
+  def _getNextTable(self) -> int:
+    """
+    Reads Qt's data member 'quint32 HPack::PrefixTableEntry::nextTable'.
+    """
+    #  reads the data member quint32 HPack::PrefixTableEntry::nextTable
+    return self.uglySide.call(
+        'ritual_get_5HPack16PrefixTableEntry9nextTable',
+    )
+
+  @byteValue.GET
+  def _getByteValue(self) -> int:
+    """
+    Reads Qt's data member 'quint32 HPack::PrefixTableEntry::byteValue'.
+    """
+    #  reads the data member quint32 HPack::PrefixTableEntry::byteValue
+    return self.uglySide.call(
+        'ritual_get_5HPack16PrefixTableEntry9byteValue',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @bitLength.SET
+  def _setBitLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 HPack::PrefixTableEntry::bitLength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bitLength', value, int)
+    #  writes the data member quint32 HPack::PrefixTableEntry::bitLength
+    self.uglySide.call(
+        'ritual_set_5HPack16PrefixTableEntry9bitLength', value,
+    )
+
+  @nextTable.SET
+  def _setNextTable(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 HPack::PrefixTableEntry::nextTable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nextTable', value, int)
+    #  writes the data member quint32 HPack::PrefixTableEntry::nextTable
+    self.uglySide.call(
+        'ritual_set_5HPack16PrefixTableEntry9nextTable', value,
+    )
+
+  @byteValue.SET
+  def _setByteValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 HPack::PrefixTableEntry::byteValue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('byteValue', value, int)
+    #  writes the data member quint32 HPack::PrefixTableEntry::byteValue
+    self.uglySide.call(
+        'ritual_set_5HPack16PrefixTableEntry9byteValue', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +178,18 @@ class PrefixTableEntry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> PrefixTableEntry:
+    """
+    Gives a new HPack::PrefixTableEntry made by Qt's copy constructor: a C++
+    HPack::PrefixTableEntry of its own, which Python owns, holding what this
+    one holds.
+    """
+    return PrefixTableEntry(self)
+
+  def __deepcopy__(self, memo: dict) -> PrefixTableEntry:
+    """As '__copy__': C++ copies a HPack::PrefixTableEntry whole."""
+    return PrefixTableEntry(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +208,29 @@ class PrefixTableEntry(CuteMixin, metaclass=MetaCute):
     #  HPack::PrefixTableEntry::PrefixTableEntry()
     self._noteCreation(PrefixTableEntry, lambda: Rituals.call(
         'ritual_ZN5HPack16PrefixTableEntryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PrefixTableEntry) -> None:
+    """
+    Notes what was given, for Qt's
+    'HPack::PrefixTableEntry::PrefixTableEntry(const HPack::PrefixTableEntry
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/hpack-prefixtableentry.html#PrefixTableEntry
+
+    Parameters
+    ----------
+
+    other : PrefixTableEntry
+      Passed on as a value: Qt reads the C++ HPack::PrefixTableEntry, which
+      stays Python's own.
+    """
+    #  HPack::PrefixTableEntry::PrefixTableEntry(const
+    #      HPack::PrefixTableEntry &other)
+    self._noteCreation(PrefixTableEntry, lambda: Rituals.call(
+        'ritual_ZN5HPack16PrefixTableEntryC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

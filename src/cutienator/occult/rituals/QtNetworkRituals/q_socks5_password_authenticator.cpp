@@ -147,3 +147,43 @@ QString *ritual_own_ZN28QSocks5PasswordAuthenticator11errorStringEv(
 
 #endif  // QT_CONFIG(socks5)
 #endif  // QT_CONFIG(socks5)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(socks5)
+#if QT_CONFIG(socks5)
+
+//  reads the data member QString QSocks5PasswordAuthenticator::userName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QSocks5PasswordAuthenticator8userName(
+    QSocks5PasswordAuthenticator *self) {
+  return new QString(self->userName);
+}
+
+//  writes the data member QString QSocks5PasswordAuthenticator::userName
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSocks5PasswordAuthenticator8userName(
+    QSocks5PasswordAuthenticator *self,
+    const QString *value) {
+  self->userName = *value;
+}
+
+//  reads the data member QString QSocks5PasswordAuthenticator::password
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QSocks5PasswordAuthenticator8password(
+    QSocks5PasswordAuthenticator *self) {
+  return new QString(self->password);
+}
+
+//  writes the data member QString QSocks5PasswordAuthenticator::password
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSocks5PasswordAuthenticator8password(
+    QSocks5PasswordAuthenticator *self,
+    const QString *value) {
+  self->password = *value;
+}
+
+#endif  // QT_CONFIG(socks5)
+#endif  // QT_CONFIG(socks5)

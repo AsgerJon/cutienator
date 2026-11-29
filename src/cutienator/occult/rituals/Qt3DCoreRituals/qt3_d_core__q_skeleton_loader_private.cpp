@@ -99,3 +99,75 @@ bool ritual_take_Qt3DCore_QSkeletonLoaderPrivate(
     void *call) {
   return static_cast<CuteQt3DCore_QSkeletonLoaderPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+
+//  reads the data member QUrl Qt3DCore::QSkeletonLoaderPrivate::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_8Qt3DCore22QSkeletonLoaderPrivate8m_source(
+    Qt3DCore::QSkeletonLoaderPrivate *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl Qt3DCore::QSkeletonLoaderPrivate::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QSkeletonLoaderPrivate8m_source(
+    Qt3DCore::QSkeletonLoaderPrivate *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member bool
+//      Qt3DCore::QSkeletonLoaderPrivate::m_createJoints
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore22QSkeletonLoaderPrivate14m_createJoints(
+    Qt3DCore::QSkeletonLoaderPrivate *self) {
+  return self->m_createJoints;
+}
+
+//  writes the data member bool
+//      Qt3DCore::QSkeletonLoaderPrivate::m_createJoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QSkeletonLoaderPrivate14m_createJoints(
+    Qt3DCore::QSkeletonLoaderPrivate *self,
+    bool value) {
+  self->m_createJoints = value;
+}
+
+//  reads the data member QSkeletonLoader::Status
+//      Qt3DCore::QSkeletonLoaderPrivate::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QSkeletonLoader::Status ritual_get_8Qt3DCore22QSkeletonLoaderPrivate8m_status(
+    Qt3DCore::QSkeletonLoaderPrivate *self) {
+  return self->m_status;
+}
+
+//  writes the data member QSkeletonLoader::Status
+//      Qt3DCore::QSkeletonLoaderPrivate::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QSkeletonLoaderPrivate8m_status(
+    Qt3DCore::QSkeletonLoaderPrivate *self,
+    Qt3DCore::QSkeletonLoader::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member Qt3DCore::QJoint *
+//      Qt3DCore::QSkeletonLoaderPrivate::m_rootJoint
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QJoint *ritual_get_8Qt3DCore22QSkeletonLoaderPrivate11m_rootJoint(
+    Qt3DCore::QSkeletonLoaderPrivate *self) {
+  return self->m_rootJoint;
+}
+
+//  writes the data member Qt3DCore::QJoint *
+//      Qt3DCore::QSkeletonLoaderPrivate::m_rootJoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QSkeletonLoaderPrivate11m_rootJoint(
+    Qt3DCore::QSkeletonLoaderPrivate *self,
+    Qt3DCore::QJoint *value) {
+  self->m_rootJoint = value;
+}

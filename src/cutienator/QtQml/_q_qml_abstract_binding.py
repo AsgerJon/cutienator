@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
   'setAddedToObject', 'isAddedToObject', 'setNextBinding', 'updatingFlag',
   'setUpdatingFlag', 'enabledFlag', 'setEnabledFlag', 'updateCanUseAccessor',
   'setState', 'hasState'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlAbstractBinding that Python can
+  read are attributes, 2 in all: 'ref', 'm_targetIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,7 +141,9 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QQmlAbstractBinding::RefCount that has a ritual
     and that Python can call so far, 2 names in all: 'ref', 'deref'. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlAbstractBinding::RefCount that Python can read are attributes, 1 in
+    all: 'refCount'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -184,6 +190,13 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlAbstractBinding::RefCount, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    refCount = Field()
 
     #  Virtual Variables
 
@@ -191,9 +204,32 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @refCount.GET
+    def _getRefCount(self) -> int:
+      """
+      Reads Qt's data member 'int QQmlAbstractBinding::RefCount::refCount'.
+      """
+      #  reads the data member int QQmlAbstractBinding::RefCount::refCount
+      return self.uglySide.call(
+          'ritual_get_19QQmlAbstractBinding8RefCount8refCount',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @refCount.SET
+    def _setRefCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQmlAbstractBinding::RefCount::refCount'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('refCount', value, int)
+      #  writes the data member int QQmlAbstractBinding::RefCount::refCount
+      self.uglySide.call(
+          'ritual_set_19QQmlAbstractBinding8RefCount8refCount', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,6 +238,18 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> RefCount:
+      """
+      Gives a new QQmlAbstractBinding::RefCount made by Qt's copy
+      constructor: a C++ QQmlAbstractBinding::RefCount of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlAbstractBinding.RefCount(self)
+
+    def __deepcopy__(self, memo: dict) -> RefCount:
+      """As '__copy__': C++ copies a QQmlAbstractBinding::RefCount whole."""
+      return QQmlAbstractBinding.RefCount(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,6 +268,31 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
       #  QQmlAbstractBinding::RefCount::RefCount()
       self._noteCreation(QQmlAbstractBinding.RefCount, lambda: Rituals.call(
           'ritual_ZN19QQmlAbstractBinding8RefCountC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlAbstractBinding.RefCount) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlAbstractBinding::RefCount::RefCount(const
+      QQmlAbstractBinding::RefCount &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlabstractbinding-refcount.html#RefCount
+
+      Parameters
+      ----------
+
+      other : QQmlAbstractBinding.RefCount
+        Passed on as a value: Qt reads the C++ QQmlAbstractBinding::RefCount,
+        which stays Python's own.
+      """
+      #  QQmlAbstractBinding::RefCount::RefCount(const
+      #      QQmlAbstractBinding::RefCount &other)
+      self._noteCreation(QQmlAbstractBinding.RefCount, lambda: Rituals.call(
+          'ritual_ZN19QQmlAbstractBinding8RefCountC1ERKS0_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,12 +393,50 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlAbstractBinding, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ref = Field()
+  m_targetIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.GET
+  def _getRef(self) -> RefCount:
+    """
+    Reads Qt's data member 'QQmlAbstractBinding::RefCount
+    QQmlAbstractBinding::ref' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlAbstractBinding. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member RefCount QQmlAbstractBinding::ref
+    address = self._callAs(
+        'QQmlAbstractBinding', 'ritual_get_19QQmlAbstractBinding3ref',
+    )
+    return QQmlAbstractBinding.RefCount._cuteInside(address, self)
+
+  @m_targetIndex.GET
+  def _getM_targetIndex(self) -> QQmlPropertyIndex:
+    """
+    Reads Qt's data member 'QQmlPropertyIndex
+    QQmlAbstractBinding::m_targetIndex' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlAbstractBinding. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlPropertyIndex
+    #      QQmlAbstractBinding::m_targetIndex
+    address = self._callAs(
+        'QQmlAbstractBinding',
+        'ritual_get_19QQmlAbstractBinding13m_targetIndex',
+    )
+    from . import QQmlPropertyIndex
+    return QQmlPropertyIndex._cuteInside(address, self)
 
   def expression(self) -> str:
     """
@@ -517,6 +628,39 @@ class QQmlAbstractBinding(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: RefCount) -> None:
+    """
+    Writes Qt's data member 'QQmlAbstractBinding::RefCount
+    QQmlAbstractBinding::ref'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQmlAbstractBinding.RefCount):
+      raise TypeException('ref', value, QQmlAbstractBinding.RefCount)
+    #  writes the data member RefCount QQmlAbstractBinding::ref
+    self._callAs(
+        'QQmlAbstractBinding', 'ritual_set_19QQmlAbstractBinding3ref',
+        self._valueOf(value),
+    )
+
+  @m_targetIndex.SET
+  def _setM_targetIndex(self, value: QQmlPropertyIndex) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyIndex
+    QQmlAbstractBinding::m_targetIndex'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlPropertyIndex
+    if not isinstance(value, QQmlPropertyIndex):
+      raise TypeException('m_targetIndex', value, QQmlPropertyIndex)
+    #  writes the data member QQmlPropertyIndex
+    #      QQmlAbstractBinding::m_targetIndex
+    self._callAs(
+        'QQmlAbstractBinding',
+        'ritual_set_19QQmlAbstractBinding13m_targetIndex',
+        self._valueOf(value),
+    )
 
   @overload(QQmlProperty)
   def setTarget(self, prop: QQmlProperty) -> None:

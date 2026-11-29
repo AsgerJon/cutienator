@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGCustomMaterialSystem that has a ritual and that
   Python can call so far, 3 names in all: 'setRenderContextInterface',
   'releaseCachedResources', 'prepareForRender'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QSSGCustomMaterialSystem
+  that Python can read are attributes, 1 in all: 'context'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +62,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     const QSSGRenderCustomMaterial &inMaterial, const QByteArray
     &inPropertyName, const QVariant &propertyValue,
     QSSGRenderShaderValue::Type inPropertyType, QSSGRhiShaderPipeline
-    &shaderPipeline)': names 'char', which has no cute class yet.
+    &shaderPipeline)': takes the address of numbers Qt writes, 'char', and
+    Python cannot know how many Qt writes there.
   - Qt's 'QSSGCustomMaterialSystem::~QSSGCustomMaterialSystem()': the
     destructor: Python never removes a C++ QSSGCustomMaterialSystem.
   - Qt's 'QSSGRhiShaderPipelinePtr
@@ -74,8 +79,9 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     QSSGLayerRenderData &inData, char *ubufData, QSSGRhiGraphicsPipelineState
     *ps, const QSSGRenderCustomMaterial &material, QSSGSubsetRenderable
     &renderable, const QSSGRenderCameraList &cameras, const QVector2D
-    *depthAdjust, const QMatrix4x4 *alteredModelViewProjection)': names
-    'char', which has no cute class yet.
+    *depthAdjust, const QMatrix4x4 *alteredModelViewProjection)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
   - Qt's 'void QSSGCustomMaterialSystem::rhiPrepareRenderable(
     QSSGRhiGraphicsPipelineState *ps, QSSGPassKey passKey,
     QSSGSubsetRenderable &renderable, const QSSGShaderFeatures &featureSet,
@@ -87,8 +93,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     cute class yet.
   - Qt's 'void QSSGCustomMaterialSystem::applyRhiShaderPropertyValues(char
     *ubufData, const QSSGRenderCustomMaterial &inMaterial,
-    QSSGRhiShaderPipeline &shaderPipeline)': names 'char', which has no cute
-    class yet.
+    QSSGRhiShaderPipeline &shaderPipeline)': takes the address of numbers Qt
+    writes, 'char', and Python cannot know how many Qt writes there.
   - Qt's 'void QSSGCustomMaterialSystem::rhiRenderRenderable(QSSGRhiContext
     *rhiCtx, QSSGSubsetRenderable &renderable, bool *needsSetViewport,
     QSSGRenderTextureCubeFace cubeFace, const QSSGRhiGraphicsPipelineState
@@ -135,6 +141,12 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGCustomMaterialSystem, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  context = Field()
 
   #  Virtual Variables
 
@@ -142,9 +154,41 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @context.GET
+  def _getContext(self) -> Optional[QSSGRenderContextInterface]:
+    """
+    Reads Qt's data member 'QSSGRenderContextInterface *
+    QSSGCustomMaterialSystem::context'.
+    """
+    #  reads the data member QSSGRenderContextInterface *
+    #      QSSGCustomMaterialSystem::context
+    address = self.uglySide.call(
+        'ritual_get_24QSSGCustomMaterialSystem7context',
+    )
+    from . import QSSGRenderContextInterface
+    return QSSGRenderContextInterface._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @context.SET
+  def _setContext(self, value: QSSGRenderContextInterface) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderContextInterface *
+    QSSGCustomMaterialSystem::context'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRenderContextInterface
+    if not isinstance(value, (QSSGRenderContextInterface, NoneType)):
+      raise TypeException(
+          'context', value, QSSGRenderContextInterface, NoneType)
+    #  writes the data member QSSGRenderContextInterface *
+    #      QSSGCustomMaterialSystem::context
+    self.uglySide.call(
+        'ritual_set_24QSSGCustomMaterialSystem7context',
+        self._addressOf(value),
+    )
 
   @overload(QSSGRenderContextInterface)
   @overload(NoneType)
@@ -278,16 +322,17 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QSSGCustomMaterialSystem::applyRhiShaderPropertyValues(char
     *ubufData, const QSSGRenderCustomMaterial &inMaterial,
-    QSSGRhiShaderPipeline &shaderPipeline)': names 'char', which has no cute
-    class yet.
+    QSSGRhiShaderPipeline &shaderPipeline)': takes the address of numbers Qt
+    writes, 'char', and Python cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QSSGCustomMaterialSystem.applyRhiShaderPropertyValues' has no "
         "cute function yet. Qt's 'void "
         "QSSGCustomMaterialSystem::applyRhiShaderPropertyValues(char "
         "*ubufData, const QSSGRenderCustomMaterial &inMaterial, "
-        "QSSGRhiShaderPipeline &shaderPipeline)': names 'char', which has "
-        "no cute class yet.")
+        "QSSGRhiShaderPipeline &shaderPipeline)': takes the address of "
+        "numbers Qt writes, 'char', and Python cannot know how many Qt "
+        "writes there.")
 
   @staticmethod
   def rhiPrepareRenderable(*__, **_) -> Never:
@@ -341,7 +386,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     const QSSGRenderCustomMaterial &inMaterial, const QByteArray
     &inPropertyName, const QVariant &propertyValue,
     QSSGRenderShaderValue::Type inPropertyType, QSSGRhiShaderPipeline
-    &shaderPipeline)': names 'char', which has no cute class yet.
+    &shaderPipeline)': takes the address of numbers Qt writes, 'char', and
+    Python cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QSSGCustomMaterialSystem.setShaderResources' has no cute function "
@@ -349,7 +395,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         "*ubufData, const QSSGRenderCustomMaterial &inMaterial, const "
         "QByteArray &inPropertyName, const QVariant &propertyValue, "
         "QSSGRenderShaderValue::Type inPropertyType, QSSGRhiShaderPipeline "
-        "&shaderPipeline)': names 'char', which has no cute class yet.")
+        "&shaderPipeline)': takes the address of numbers Qt writes, 'char', "
+        "and Python cannot know how many Qt writes there.")
 
   @staticmethod
   def shadersForCustomMaterial(*__, **_) -> Never:
@@ -382,8 +429,9 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     QSSGLayerRenderData &inData, char *ubufData, QSSGRhiGraphicsPipelineState
     *ps, const QSSGRenderCustomMaterial &material, QSSGSubsetRenderable
     &renderable, const QSSGRenderCameraList &cameras, const QVector2D
-    *depthAdjust, const QMatrix4x4 *alteredModelViewProjection)': names
-    'char', which has no cute class yet.
+    *depthAdjust, const QMatrix4x4 *alteredModelViewProjection)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
     """
     raise NotImplementedError(
         "'QSSGCustomMaterialSystem.updateUniformsForCustomMaterial' has no "
@@ -394,5 +442,6 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         "QSSGRhiGraphicsPipelineState *ps, const QSSGRenderCustomMaterial "
         "&material, QSSGSubsetRenderable &renderable, const "
         "QSSGRenderCameraList &cameras, const QVector2D *depthAdjust, const "
-        "QMatrix4x4 *alteredModelViewProjection)': names 'char', which has "
-        "no cute class yet.")
+        "QMatrix4x4 *alteredModelViewProjection)': takes the address of "
+        "numbers Qt writes, 'char', and Python cannot know how many Qt "
+        "writes there.")

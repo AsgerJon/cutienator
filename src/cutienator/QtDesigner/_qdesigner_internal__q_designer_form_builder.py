@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -72,7 +74,11 @@ class QDesignerFormBuilder(QFormBuilder):
   'core', 'systemStyle', 'createPreview', 'createPreviewPixmap', 'create',
   'createDom', 'createResources', 'addItem', 'nameToIcon', 'nameToPixmap',
   'applyProperties', 'loadExtraInfo', 'internalResourceSet', 'deviceProfile'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's qdesigner_internal::QDesignerFormBuilder that Python can read are
+  attributes, 5 in all: 'm_core', 'm_deviceProfile',
+  'm_ignoreCreateResources', 'm_tempResourceSet', 'm_mainWidget'; see the
+  section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -423,12 +429,92 @@ class QDesignerFormBuilder(QFormBuilder):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::QDesignerFormBuilder, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_core = Field()
+  m_deviceProfile = Field()
+  m_ignoreCreateResources = Field()
+  m_tempResourceSet = Field()
+  m_mainWidget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_core.GET
+  def _getM_core(self) -> Optional[QDesignerFormEditorInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::QDesignerFormBuilder::m_core'.
+    """
+    #  reads the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::QDesignerFormBuilder::m_core
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20QDesignerFormBuilder6m_core',
+    )
+    from . import QDesignerFormEditorInterface
+    return QDesignerFormEditorInterface._cuteAt(address)
+
+  @m_deviceProfile.GET
+  def _getM_deviceProfile(self) -> qdesigner_internal.DeviceProfile:
+    """
+    Reads Qt's data member 'qdesigner_internal::DeviceProfile
+    qdesigner_internal::QDesignerFormBuilder::m_deviceProfile'.
+    """
+    #  reads the data member const DeviceProfile
+    #      qdesigner_internal::QDesignerFormBuilder::m_deviceProfile
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20QDesignerFormBuilder15m_devicePro'
+        'file',
+    )
+    return qdesigner_internal.DeviceProfile._cuteOwning(address)
+
+  @m_ignoreCreateResources.GET
+  def _getM_ignoreCreateResources(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::QDesignerFormBuilder::m_ignoreCreateResources'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::QDesignerFormBuilder::m_ignoreCreateResources
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal20QDesignerFormBuilder23m_ignoreCre'
+        'ateResources',
+    )
+
+  @m_tempResourceSet.GET
+  def _getM_tempResourceSet(self) -> Optional[QtResourceSet]:
+    """
+    Reads Qt's data member 'QtResourceSet *
+    qdesigner_internal::QDesignerFormBuilder::m_tempResourceSet'.
+    """
+    #  reads the data member QtResourceSet *
+    #      qdesigner_internal::QDesignerFormBuilder::m_tempResourceSet
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20QDesignerFormBuilder17m_tempResou'
+        'rceSet',
+    )
+    from . import QtResourceSet
+    return QtResourceSet._cuteAt(address)
+
+  @m_mainWidget.GET
+  def _getM_mainWidget(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::QDesignerFormBuilder::m_mainWidget'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::QDesignerFormBuilder::m_mainWidget
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal20QDesignerFormBuilder12m_mainWidge'
+        't',
+    )
 
   def core(self) -> Optional[QDesignerFormEditorInterface]:
     """
@@ -524,6 +610,77 @@ class QDesignerFormBuilder(QFormBuilder):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_core.SET
+  def _setM_core(self, value: QDesignerFormEditorInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::QDesignerFormBuilder::m_core'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormEditorInterface
+    if not isinstance(value, (QDesignerFormEditorInterface, NoneType)):
+      raise TypeException(
+          'm_core', value, QDesignerFormEditorInterface, NoneType)
+    #  writes the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::QDesignerFormBuilder::m_core
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20QDesignerFormBuilder6m_core',
+        self._addressOf(value),
+    )
+
+  @m_ignoreCreateResources.SET
+  def _setM_ignoreCreateResources(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::QDesignerFormBuilder::m_ignoreCreateResources'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_ignoreCreateResources', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::QDesignerFormBuilder::m_ignoreCreateResources
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20QDesignerFormBuilder23m_ignoreCre'
+        'ateResources',
+        value,
+    )
+
+  @m_tempResourceSet.SET
+  def _setM_tempResourceSet(self, value: QtResourceSet) -> None:
+    """
+    Writes Qt's data member 'QtResourceSet *
+    qdesigner_internal::QDesignerFormBuilder::m_tempResourceSet'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QtResourceSet
+    if not isinstance(value, (QtResourceSet, NoneType)):
+      raise TypeException(
+          'm_tempResourceSet', value, QtResourceSet, NoneType)
+    #  writes the data member QtResourceSet *
+    #      qdesigner_internal::QDesignerFormBuilder::m_tempResourceSet
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20QDesignerFormBuilder17m_tempResou'
+        'rceSet',
+        self._addressOf(value),
+    )
+
+  @m_mainWidget.SET
+  def _setM_mainWidget(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::QDesignerFormBuilder::m_mainWidget'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mainWidget', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::QDesignerFormBuilder::m_mainWidget
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20QDesignerFormBuilder12m_mainWidge'
+        't',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

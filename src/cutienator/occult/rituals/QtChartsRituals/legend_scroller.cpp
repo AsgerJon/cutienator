@@ -242,3 +242,52 @@ void ritual_own_ZN14LegendScroller15hoverLeaveEventEP24QGraphicsSceneHoverEvent(
     QGraphicsSceneHoverEvent *event) {
   self->LegendScroller::hoverLeaveEvent(event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool LegendScroller::m_forwardMouseEvents
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14LegendScroller20m_forwardMouseEvents(
+    LegendScroller *self) {
+  return self->m_forwardMouseEvents;
+}
+
+//  writes the data member bool LegendScroller::m_forwardMouseEvents
+extern "C" Q_DECL_EXPORT
+void ritual_set_14LegendScroller20m_forwardMouseEvents(
+    LegendScroller *self,
+    bool value) {
+  self->m_forwardMouseEvents = value;
+}
+
+//  reads the data member bool LegendScroller::m_forwardHoverEvents
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14LegendScroller20m_forwardHoverEvents(
+    LegendScroller *self) {
+  return self->m_forwardHoverEvents;
+}
+
+//  writes the data member bool LegendScroller::m_forwardHoverEvents
+extern "C" Q_DECL_EXPORT
+void ritual_set_14LegendScroller20m_forwardHoverEvents(
+    LegendScroller *self,
+    bool value) {
+  self->m_forwardHoverEvents = value;
+}
+
+//  reads the data member bool LegendScroller::m_cachedShouldShowMoveEvents
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14LegendScroller28m_cachedShouldShowMoveEvents(
+    LegendScroller *self) {
+  return self->m_cachedShouldShowMoveEvents;
+}
+
+//  writes the data member bool LegendScroller::m_cachedShouldShowMoveEvents
+extern "C" Q_DECL_EXPORT
+void ritual_set_14LegendScroller28m_cachedShouldShowMoveEvents(
+    LegendScroller *self,
+    bool value) {
+  self->m_cachedShouldShowMoveEvents = value;
+}

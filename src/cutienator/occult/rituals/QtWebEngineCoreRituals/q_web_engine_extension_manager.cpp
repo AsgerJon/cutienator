@@ -363,3 +363,28 @@ bool ritual_own_ZN26QWebEngineExtensionManager5eventEP6QEvent(
 }
 
 #endif  // QT_CONFIG(webengine_extensions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(webengine_extensions)
+
+//  reads the data member QtWebEngineCore::ExtensionManager *
+//      QWebEngineExtensionManager::d_ptr
+extern "C" Q_DECL_EXPORT
+QtWebEngineCore::ExtensionManager *ritual_get_26QWebEngineExtensionManager5d_ptr(
+    QWebEngineExtensionManager *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QtWebEngineCore::ExtensionManager *
+//      QWebEngineExtensionManager::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWebEngineExtensionManager5d_ptr(
+    QWebEngineExtensionManager *self,
+    QtWebEngineCore::ExtensionManager *value) {
+  self->d_ptr = value;
+}
+
+#endif  // QT_CONFIG(webengine_extensions)

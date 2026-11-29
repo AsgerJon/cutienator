@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZNK5QmlIR8Function12formalsBeginEv": ["address", "address"],
     "ritual_ZNK5QmlIR8Function10formalsEndEv": ["address", "address"],
-    "ritual_ZN5QmlIR8FunctionD1Ev": ["nothing", "address"]
+    "ritual_ZN5QmlIR8FunctionD1Ev": ["nothing", "address"],
+    "ritual_ZN5QmlIR8FunctionC1Ev": ["address"],
+    "ritual_ZN5QmlIR8FunctionC1ERKS0_": ["address", "address"],
+    "ritual_get_5QmlIR8Function8location": ["address", "address"],
+    "ritual_set_5QmlIR8Function8location": ["nothing", "address", "address"],
+    "ritual_get_5QmlIR8Function9nameIndex": ["unsigned int", "address"],
+    "ritual_set_5QmlIR8Function9nameIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5QmlIR8Function13isQmlFunction": ["unsigned int", "address"],
+    "ritual_set_5QmlIR8Function13isQmlFunction": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5QmlIR8Function5index": ["unsigned int", "address"],
+    "ritual_set_5QmlIR8Function5index": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5QmlIR8Function10returnType": ["address", "address"],
+    "ritual_set_5QmlIR8Function10returnType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_5QmlIR8Function4next": ["address", "address"],
+    "ritual_set_5QmlIR8Function4next": ["nothing", "address", "address"]
   }
 }

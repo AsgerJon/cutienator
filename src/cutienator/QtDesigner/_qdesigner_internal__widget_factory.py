@@ -17,10 +17,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QHash, QMap, QObject
 from . import QDesignerWidgetFactoryInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -65,7 +67,10 @@ class WidgetFactory(QDesignerWidgetFactoryInterface):
   'applyStyleTopLevel', 'applyStyleToTopLevel', 'isFormEditorObject',
   'loadPlugins', 'activeFormWindowChanged', 'formWindowAdded',
   'createCustomWidget', 'setFormWindowStyle'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::WidgetFactory that Python can read are attributes, 5 in
+  all: 'm_core', 'm_customFactory', 'm_formWindow', 'm_currentStyle',
+  'm_styleCache'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -312,12 +317,98 @@ class WidgetFactory(QDesignerWidgetFactoryInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::WidgetFactory, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_core = Field()
+  m_customFactory = Field()
+  m_formWindow = Field()
+  m_currentStyle = Field()
+  m_styleCache = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_core.GET
+  def _getM_core(self) -> Optional[QDesignerFormEditorInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::WidgetFactory::m_core'.
+    """
+    #  reads the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::WidgetFactory::m_core
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal13WidgetFactory6m_core',
+    )
+    from . import QDesignerFormEditorInterface
+    return QDesignerFormEditorInterface._cuteAt(address)
+
+  @m_customFactory.GET
+  def _getM_customFactory(self) -> QMap[str, QDesignerCustomWidgetInterface]:
+    """
+    Reads Qt's data member 'QMap<QString, QDesignerCustomWidgetInterface *>
+    qdesigner_internal::WidgetFactory::m_customFactory' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::WidgetFactory. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QMap<QString, QDesignerCustomWidgetInterface *>
+    #      qdesigner_internal::WidgetFactory::m_customFactory
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal13WidgetFactory15m_customFactory',
+    )
+    from ..QtUiPlugin import QDesignerCustomWidgetInterface
+    return QMap[str, QDesignerCustomWidgetInterface]._cuteInside(address, self)
+
+  @m_formWindow.GET
+  def _getM_formWindow(self) -> Optional[QDesignerFormWindowInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormWindowInterface *
+    qdesigner_internal::WidgetFactory::m_formWindow'.
+    """
+    #  reads the data member QDesignerFormWindowInterface *
+    #      qdesigner_internal::WidgetFactory::m_formWindow
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal13WidgetFactory12m_formWindow',
+    )
+    from . import QDesignerFormWindowInterface
+    return QDesignerFormWindowInterface._cuteAt(address)
+
+  @m_currentStyle.GET
+  def _getM_currentStyle(self) -> Optional[QStyle]:
+    """
+    Reads Qt's data member 'QStyle *
+    qdesigner_internal::WidgetFactory::m_currentStyle'.
+    """
+    #  reads the data member QStyle *
+    #      qdesigner_internal::WidgetFactory::m_currentStyle
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal13WidgetFactory14m_currentStyle',
+    )
+    from ..QtWidgets import QStyle
+    return QStyle._cuteAt(address)
+
+  @m_styleCache.GET
+  def _getM_styleCache(self) -> QHash[str, QStyle]:
+    """
+    Reads Qt's data member 'QHash<QString, QStyle *>
+    qdesigner_internal::WidgetFactory::m_styleCache' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::WidgetFactory. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<QString, QStyle *>
+    #      qdesigner_internal::WidgetFactory::m_styleCache
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal13WidgetFactory12m_styleCache',
+    )
+    from ..QtWidgets import QStyle
+    return QHash[str, QStyle]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -679,6 +770,101 @@ class WidgetFactory(QDesignerWidgetFactoryInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_core.SET
+  def _setM_core(self, value: QDesignerFormEditorInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::WidgetFactory::m_core'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormEditorInterface
+    if not isinstance(value, (QDesignerFormEditorInterface, NoneType)):
+      raise TypeException(
+          'm_core', value, QDesignerFormEditorInterface, NoneType)
+    #  writes the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::WidgetFactory::m_core
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal13WidgetFactory6m_core',
+        self._addressOf(value),
+    )
+
+  @m_customFactory.SET
+  def _setM_customFactory(
+      self,
+      value: QMap[str, QDesignerCustomWidgetInterface],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QString, QDesignerCustomWidgetInterface *>
+    qdesigner_internal::WidgetFactory::m_customFactory'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtUiPlugin import QDesignerCustomWidgetInterface
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QDesignerCustomWidgetInterface](value)
+    if not isinstance(value, QMap[str, QDesignerCustomWidgetInterface]):
+      raise TypeException(
+          'm_customFactory', value, QMap[str, QDesignerCustomWidgetInterface])
+    #  writes the data member QMap<QString, QDesignerCustomWidgetInterface *>
+    #      qdesigner_internal::WidgetFactory::m_customFactory
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal13WidgetFactory15m_customFactory',
+        self._valueOf(value),
+    )
+
+  @m_formWindow.SET
+  def _setM_formWindow(self, value: QDesignerFormWindowInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormWindowInterface *
+    qdesigner_internal::WidgetFactory::m_formWindow'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormWindowInterface
+    if not isinstance(value, (QDesignerFormWindowInterface, NoneType)):
+      raise TypeException(
+          'm_formWindow', value, QDesignerFormWindowInterface, NoneType)
+    #  writes the data member QDesignerFormWindowInterface *
+    #      qdesigner_internal::WidgetFactory::m_formWindow
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal13WidgetFactory12m_formWindow',
+        self._addressOf(value),
+    )
+
+  @m_currentStyle.SET
+  def _setM_currentStyle(self, value: QStyle) -> None:
+    """
+    Writes Qt's data member 'QStyle *
+    qdesigner_internal::WidgetFactory::m_currentStyle'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QStyle
+    if not isinstance(value, (QStyle, NoneType)):
+      raise TypeException('m_currentStyle', value, QStyle, NoneType)
+    #  writes the data member QStyle *
+    #      qdesigner_internal::WidgetFactory::m_currentStyle
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal13WidgetFactory14m_currentStyle',
+        self._addressOf(value),
+    )
+
+  @m_styleCache.SET
+  def _setM_styleCache(self, value: QHash[str, QStyle]) -> None:
+    """
+    Writes Qt's data member 'QHash<QString, QStyle *>
+    qdesigner_internal::WidgetFactory::m_styleCache'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QStyle
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QStyle](value)
+    if not isinstance(value, QHash[str, QStyle]):
+      raise TypeException('m_styleCache', value, QHash[str, QStyle])
+    #  writes the data member QHash<QString, QStyle *>
+    #      qdesigner_internal::WidgetFactory::m_styleCache
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal13WidgetFactory12m_styleCache',
+        self._valueOf(value),
+    )
 
   @overload(str)
   def setStyleName(self, styleName: str) -> None:

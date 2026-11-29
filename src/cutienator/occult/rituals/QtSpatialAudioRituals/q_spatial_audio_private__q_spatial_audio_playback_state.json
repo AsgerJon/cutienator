@@ -22,6 +22,21 @@
     ],
     "ritual_ZNK20QSpatialAudioPrivate26QSpatialAudioPlaybackState6formatEv": [
       "address", "address"
+    ],
+    "ritual_get_20QSpatialAudioPrivate26QSpatialAudioPlaybackState15m_currentSample": [
+      "int", "address"
+    ],
+    "ritual_set_20QSpatialAudioPrivate26QSpatialAudioPlaybackState15m_currentSample": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QSpatialAudioPrivate26QSpatialAudioPlaybackState13m_currentLoop": [
+      "int", "address"
+    ],
+    "ritual_set_20QSpatialAudioPrivate26QSpatialAudioPlaybackState13m_currentLoop": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QSpatialAudioPrivate26QSpatialAudioPlaybackState8m_buffer": [
+      "address", "address"
     ]
   }
 }

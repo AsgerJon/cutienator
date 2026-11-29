@@ -21,6 +21,10 @@
     ],
     "ritual_take_QQuick3DSceneRootNode": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRootNode8m_view3D": ["address", "address"],
+    "ritual_set_21QQuick3DSceneRootNode8m_view3D": [
+      "nothing", "address", "address"
     ]
   }
 }

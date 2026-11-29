@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,8 +57,10 @@ class QSvgAnimatedStyle(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSvgAnimatedStyle that has a ritual and that Python
   can call so far, 5 names in all: 'apply', 'revert', 'savePaintingState',
-  'fetchStyleState', 'applyStyle'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'fetchStyleState', 'applyStyle'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QSvgAnimatedStyle that Python can read
+  are attributes, 3 in all: 'm_worldTransform', 'm_transformToNode',
+  'm_static'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +104,14 @@ class QSvgAnimatedStyle(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgAnimatedStyle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_worldTransform = Field()
+  m_transformToNode = Field()
+  m_static = Field()
 
   #  Virtual Variables
 
@@ -106,9 +119,97 @@ class QSvgAnimatedStyle(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_worldTransform.GET
+  def _getM_worldTransform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform QSvgAnimatedStyle::m_worldTransform'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgAnimatedStyle. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QTransform QSvgAnimatedStyle::m_worldTransform
+    address = self.uglySide.call(
+        'ritual_get_17QSvgAnimatedStyle16m_worldTransform',
+    )
+    from ..QtGui import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @m_transformToNode.GET
+  def _getM_transformToNode(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform QSvgAnimatedStyle::m_transformToNode'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgAnimatedStyle. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QTransform QSvgAnimatedStyle::m_transformToNode
+    address = self.uglySide.call(
+        'ritual_get_17QSvgAnimatedStyle17m_transformToNode',
+    )
+    from ..QtGui import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @m_static.GET
+  def _getM_static(self) -> QSvgStyleState:
+    """
+    Reads Qt's data member 'QSvgStyleState QSvgAnimatedStyle::m_static' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgAnimatedStyle. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSvgStyleState QSvgAnimatedStyle::m_static
+    address = self.uglySide.call('ritual_get_17QSvgAnimatedStyle8m_static')
+    from . import QSvgStyleState
+    return QSvgStyleState._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_worldTransform.SET
+  def _setM_worldTransform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform QSvgAnimatedStyle::m_worldTransform'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('m_worldTransform', value, QTransform)
+    #  writes the data member QTransform QSvgAnimatedStyle::m_worldTransform
+    self.uglySide.call(
+        'ritual_set_17QSvgAnimatedStyle16m_worldTransform',
+        self._valueOf(value),
+    )
+
+  @m_transformToNode.SET
+  def _setM_transformToNode(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform
+    QSvgAnimatedStyle::m_transformToNode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('m_transformToNode', value, QTransform)
+    #  writes the data member QTransform QSvgAnimatedStyle::m_transformToNode
+    self.uglySide.call(
+        'ritual_set_17QSvgAnimatedStyle17m_transformToNode',
+        self._valueOf(value),
+    )
+
+  @m_static.SET
+  def _setM_static(self, value: QSvgStyleState) -> None:
+    """
+    Writes Qt's data member 'QSvgStyleState QSvgAnimatedStyle::m_static'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgStyleState
+    if not isinstance(value, QSvgStyleState):
+      raise TypeException('m_static', value, QSvgStyleState)
+    #  writes the data member QSvgStyleState QSvgAnimatedStyle::m_static
+    self.uglySide.call(
+        'ritual_set_17QSvgAnimatedStyle8m_static', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +218,18 @@ class QSvgAnimatedStyle(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSvgAnimatedStyle:
+    """
+    Gives a new QSvgAnimatedStyle made by Qt's copy constructor: a C++
+    QSvgAnimatedStyle of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSvgAnimatedStyle(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgAnimatedStyle:
+    """As '__copy__': C++ copies a QSvgAnimatedStyle whole."""
+    return QSvgAnimatedStyle(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +247,28 @@ class QSvgAnimatedStyle(CuteMixin, metaclass=MetaCute):
     #  QSvgAnimatedStyle::QSvgAnimatedStyle()
     self._noteCreation(QSvgAnimatedStyle, lambda: Rituals.call(
         'ritual_ZN17QSvgAnimatedStyleC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgAnimatedStyle) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSvgAnimatedStyle::QSvgAnimatedStyle(const QSvgAnimatedStyle &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvganimatedstyle.html#QSvgAnimatedStyle
+
+    Parameters
+    ----------
+
+    other : QSvgAnimatedStyle
+      Passed on as a value: Qt reads the C++ QSvgAnimatedStyle, which stays
+      Python's own.
+    """
+    #  QSvgAnimatedStyle::QSvgAnimatedStyle(const QSvgAnimatedStyle &other)
+    self._noteCreation(QSvgAnimatedStyle, lambda: Rituals.call(
+        'ritual_ZN17QSvgAnimatedStyleC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

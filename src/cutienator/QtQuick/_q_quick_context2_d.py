@@ -14,14 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QStringList
+from ..QtCore import Qt, QList, QMap, QStringList
+from ..QtGui import QPainter
 from ..QtQml import QV4
-from . import QQuickCanvasContext
+from . import QQuickCanvasContext, QQuickCanvasItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -29,15 +33,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QPointF, QRect, QRectF, QSize, QThread
   from ..QtCore import QVariant
   from ..QtGui import QImage, QPainterPath, QSurface
-  from . import QQuickCanvasItem, QQuickContext2DCommandBuffer
-  from . import QQuickContext2DTexture
+  from . import QQuickContext2DCommandBuffer, QQuickContext2DTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QImage = WAIT['QImage']
   QPointF = WAIT['QPointF']
-  QQuickCanvasItem = WAIT['QQuickCanvasItem']
   QRect = WAIT['QRect']
   QRectF = WAIT['QRectF']
   QSize = WAIT['QSize']
@@ -69,7 +71,12 @@ class QQuickContext2D(QQuickCanvasContext):
   'quadraticCurveTo', 'bezierCurveTo', 'arcTo', 'rect', 'roundedRect',
   'ellipse', 'text', 'arc', 'addArcTo', 'createTextGlyphs', 'surface',
   'setGrabbedImage'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickContext2D that Python can read are attributes, 15 in all: 'state',
+  'm_canvas', 'm_buffer', 'm_path', 'm_fillStyle', 'm_strokeStyle',
+  'm_v4path', 'm_v4engine', 'm_v4value', 'm_texture', 'm_renderTarget',
+  'm_renderStrategy', 'm_thread', 'm_grabbedImage', 'm_grabbed'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -174,6 +181,19 @@ class QQuickContext2D(QQuickCanvasContext):
     Bottom = Kee[int](3)
     Hanging = Kee[int](4)
 
+  #  Qt's 'QList<QQuickContext2D::PaintCommand>': the list of
+  #  QQuickContext2D::PaintCommand, which 'QList[PaintCommand]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QQuickContext2D::PaintCommand.
+  QList.createKind(
+      PaintCommand, 'enum',
+      make='ritual_list_make_QQuickContext2D__PaintCommand',
+      add='ritual_list_add_QQuickContext2D__PaintCommand',
+      size='ritual_list_size_QQuickContext2D__PaintCommand',
+      at='ritual_list_at_QQuickContext2D__PaintCommand',
+      drop='ritual_list_drop_QQuickContext2D__PaintCommand',
+  )
+
   #  The classes Qt writes inside QQuickContext2D, each a class in here as in
   #  C++.
 
@@ -190,13 +210,26 @@ class QQuickContext2D(QQuickCanvasContext):
     -----------
 
     No function of Qt's QQuickContext2D::State yet. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickContext2D::State that Python can read are attributes, 24 in all:
+    'matrix', 'clipPath', 'strokeStyle', 'fillStyle', 'fillPatternRepeatX',
+    'fillPatternRepeatY', 'strokePatternRepeatX', 'strokePatternRepeatY',
+    'invertibleCTM', 'clip', 'fillRule', 'globalAlpha', 'lineWidth',
+    'lineCap', 'lineJoin', 'lineDash', 'lineDashOffset', 'miterLimit',
+    'shadowOffsetX', 'shadowOffsetY', 'shadowBlur', 'shadowColor',
+    'globalCompositeOperation', 'font'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
     - Qt's 'QQuickContext2D::State::~State()': the destructor: Python removes
       its C++ QQuickContext2D::State by it, and has no other use for it.
+    - Qt's 'reads the data member QQuickContext2D::TextAlignType
+      QQuickContext2D::State::textAlign': gives the enum
+      'QQuickContext2D::TextAlignType', whose class cannot be named here.
+    - Qt's 'reads the data member QQuickContext2D::TextBaseLineType
+      QQuickContext2D::State::textBaseline': gives the enum
+      'QQuickContext2D::TextBaseLineType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -234,6 +267,35 @@ class QQuickContext2D(QQuickCanvasContext):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickContext2D::State, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    matrix = Field()
+    clipPath = Field()
+    strokeStyle = Field()
+    fillStyle = Field()
+    fillPatternRepeatX = Field()
+    fillPatternRepeatY = Field()
+    strokePatternRepeatX = Field()
+    strokePatternRepeatY = Field()
+    invertibleCTM = Field()
+    clip = Field()
+    fillRule = Field()
+    globalAlpha = Field()
+    lineWidth = Field()
+    lineCap = Field()
+    lineJoin = Field()
+    lineDash = Field()
+    lineDashOffset = Field()
+    miterLimit = Field()
+    shadowOffsetX = Field()
+    shadowOffsetY = Field()
+    shadowBlur = Field()
+    shadowColor = Field()
+    globalCompositeOperation = Field()
+    font = Field()
 
     #  Virtual Variables
 
@@ -241,9 +303,638 @@ class QQuickContext2D(QQuickCanvasContext):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @matrix.GET
+    def _getMatrix(self) -> QTransform:
+      """
+      Reads Qt's data member 'QTransform QQuickContext2D::State::matrix' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickContext2D::State. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QTransform QQuickContext2D::State::matrix
+      address = self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State6matrix',
+      )
+      from ..QtGui import QTransform
+      return QTransform._cuteInside(address, self)
+
+    @clipPath.GET
+    def _getClipPath(self) -> QPainterPath:
+      """
+      Reads Qt's data member 'QPainterPath QQuickContext2D::State::clipPath'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickContext2D::State. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QPainterPath QQuickContext2D::State::clipPath
+      address = self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State8clipPath',
+      )
+      from ..QtGui import QPainterPath
+      return QPainterPath._cuteInside(address, self)
+
+    @strokeStyle.GET
+    def _getStrokeStyle(self) -> QBrush:
+      """
+      Reads Qt's data member 'QBrush QQuickContext2D::State::strokeStyle' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickContext2D::State. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QBrush QQuickContext2D::State::strokeStyle
+      address = self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State11strokeStyle',
+      )
+      from ..QtGui import QBrush
+      return QBrush._cuteInside(address, self)
+
+    @fillStyle.GET
+    def _getFillStyle(self) -> QBrush:
+      """
+      Reads Qt's data member 'QBrush QQuickContext2D::State::fillStyle' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickContext2D::State. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QBrush QQuickContext2D::State::fillStyle
+      address = self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State9fillStyle',
+      )
+      from ..QtGui import QBrush
+      return QBrush._cuteInside(address, self)
+
+    @fillPatternRepeatX.GET
+    def _getFillPatternRepeatX(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickContext2D::State::fillPatternRepeatX'.
+      """
+      #  reads the data member bool
+      #      QQuickContext2D::State::fillPatternRepeatX
+      return self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State18fillPatternRepeatX',
+      )
+
+    @fillPatternRepeatY.GET
+    def _getFillPatternRepeatY(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickContext2D::State::fillPatternRepeatY'.
+      """
+      #  reads the data member bool
+      #      QQuickContext2D::State::fillPatternRepeatY
+      return self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State18fillPatternRepeatY',
+      )
+
+    @strokePatternRepeatX.GET
+    def _getStrokePatternRepeatX(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickContext2D::State::strokePatternRepeatX'.
+      """
+      #  reads the data member bool
+      #      QQuickContext2D::State::strokePatternRepeatX
+      return self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State20strokePatternRepeatX',
+      )
+
+    @strokePatternRepeatY.GET
+    def _getStrokePatternRepeatY(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickContext2D::State::strokePatternRepeatY'.
+      """
+      #  reads the data member bool
+      #      QQuickContext2D::State::strokePatternRepeatY
+      return self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State20strokePatternRepeatY',
+      )
+
+    @invertibleCTM.GET
+    def _getInvertibleCTM(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQuickContext2D::State::invertibleCTM'.
+      """
+      #  reads the data member bool QQuickContext2D::State::invertibleCTM
+      return self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State13invertibleCTM',
+      )
+
+    @clip.GET
+    def _getClip(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQuickContext2D::State::clip'.
+      """
+      #  reads the data member bool QQuickContext2D::State::clip
+      return self.uglySide.call('ritual_get_15QQuickContext2D5State4clip')
+
+    @fillRule.GET
+    def _getFillRule(self) -> Qt.FillRule:
+      """
+      Reads Qt's data member 'Qt::FillRule QQuickContext2D::State::fillRule'.
+      """
+      #  reads the data member Qt::FillRule QQuickContext2D::State::fillRule
+      return Qt.FillRule(self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State8fillRule',
+      ))
+
+    @globalAlpha.GET
+    def _getGlobalAlpha(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickContext2D::State::globalAlpha'.
+      """
+      #  reads the data member qreal QQuickContext2D::State::globalAlpha
+      return self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State11globalAlpha',
+      )
+
+    @lineWidth.GET
+    def _getLineWidth(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickContext2D::State::lineWidth'.
+      """
+      #  reads the data member qreal QQuickContext2D::State::lineWidth
+      return self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State9lineWidth',
+      )
+
+    @lineCap.GET
+    def _getLineCap(self) -> Qt.PenCapStyle:
+      """
+      Reads Qt's data member 'Qt::PenCapStyle
+      QQuickContext2D::State::lineCap'.
+      """
+      #  reads the data member Qt::PenCapStyle
+      #      QQuickContext2D::State::lineCap
+      return Qt.PenCapStyle(self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State7lineCap',
+      ))
+
+    @lineJoin.GET
+    def _getLineJoin(self) -> Qt.PenJoinStyle:
+      """
+      Reads Qt's data member 'Qt::PenJoinStyle
+      QQuickContext2D::State::lineJoin'.
+      """
+      #  reads the data member Qt::PenJoinStyle
+      #      QQuickContext2D::State::lineJoin
+      return Qt.PenJoinStyle(self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State8lineJoin',
+      ))
+
+    @lineDash.GET
+    def _getLineDash(self) -> QList[float]:
+      """
+      Reads Qt's data member 'QList<qreal> QQuickContext2D::State::lineDash'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickContext2D::State. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QList<qreal> QQuickContext2D::State::lineDash
+      address = self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State8lineDash',
+      )
+      return QList[float]._cuteInside(address, self)
+
+    @lineDashOffset.GET
+    def _getLineDashOffset(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickContext2D::State::lineDashOffset'.
+      """
+      #  reads the data member qreal QQuickContext2D::State::lineDashOffset
+      return self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State14lineDashOffset',
+      )
+
+    @miterLimit.GET
+    def _getMiterLimit(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickContext2D::State::miterLimit'.
+      """
+      #  reads the data member qreal QQuickContext2D::State::miterLimit
+      return self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State10miterLimit',
+      )
+
+    @shadowOffsetX.GET
+    def _getShadowOffsetX(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickContext2D::State::shadowOffsetX'.
+      """
+      #  reads the data member qreal QQuickContext2D::State::shadowOffsetX
+      return self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State13shadowOffsetX',
+      )
+
+    @shadowOffsetY.GET
+    def _getShadowOffsetY(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickContext2D::State::shadowOffsetY'.
+      """
+      #  reads the data member qreal QQuickContext2D::State::shadowOffsetY
+      return self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State13shadowOffsetY',
+      )
+
+    @shadowBlur.GET
+    def _getShadowBlur(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickContext2D::State::shadowBlur'.
+      """
+      #  reads the data member qreal QQuickContext2D::State::shadowBlur
+      return self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State10shadowBlur',
+      )
+
+    @shadowColor.GET
+    def _getShadowColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor QQuickContext2D::State::shadowColor' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickContext2D::State. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QColor QQuickContext2D::State::shadowColor
+      address = self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State11shadowColor',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @globalCompositeOperation.GET
+    def _getGlobalCompositeOperation(self) -> QPainter.CompositionMode:
+      """
+      Reads Qt's data member 'QPainter::CompositionMode
+      QQuickContext2D::State::globalCompositeOperation'.
+      """
+      #  reads the data member QPainter::CompositionMode
+      #      QQuickContext2D::State::globalCompositeOperation
+      return QPainter.CompositionMode(self.uglySide.call(
+          'ritual_get_15QQuickContext2D5State24globalCompositeOperation',
+      ))
+
+    @font.GET
+    def _getFont(self) -> QFont:
+      """
+      Reads Qt's data member 'QFont QQuickContext2D::State::font' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuickContext2D::State. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QFont QQuickContext2D::State::font
+      address = self.uglySide.call('ritual_get_15QQuickContext2D5State4font')
+      from ..QtGui import QFont
+      return QFont._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @matrix.SET
+    def _setMatrix(self, value: QTransform) -> None:
+      """
+      Writes Qt's data member 'QTransform QQuickContext2D::State::matrix'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QTransform
+      if not isinstance(value, QTransform):
+        raise TypeException('matrix', value, QTransform)
+      #  writes the data member QTransform QQuickContext2D::State::matrix
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State6matrix', self._valueOf(value),
+      )
+
+    @clipPath.SET
+    def _setClipPath(self, value: QPainterPath) -> None:
+      """
+      Writes Qt's data member 'QPainterPath
+      QQuickContext2D::State::clipPath'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtGui import QPainterPath
+      if not isinstance(value, QPainterPath):
+        raise TypeException('clipPath', value, QPainterPath)
+      #  writes the data member QPainterPath QQuickContext2D::State::clipPath
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State8clipPath',
+          self._valueOf(value),
+      )
+
+    @strokeStyle.SET
+    def _setStrokeStyle(self, value: QBrush) -> None:
+      """
+      Writes Qt's data member 'QBrush QQuickContext2D::State::strokeStyle'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QBrush
+      if not isinstance(value, QBrush):
+        raise TypeException('strokeStyle', value, QBrush)
+      #  writes the data member QBrush QQuickContext2D::State::strokeStyle
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State11strokeStyle',
+          self._valueOf(value),
+      )
+
+    @fillStyle.SET
+    def _setFillStyle(self, value: QBrush) -> None:
+      """
+      Writes Qt's data member 'QBrush QQuickContext2D::State::fillStyle'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QBrush
+      if not isinstance(value, QBrush):
+        raise TypeException('fillStyle', value, QBrush)
+      #  writes the data member QBrush QQuickContext2D::State::fillStyle
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State9fillStyle',
+          self._valueOf(value),
+      )
+
+    @fillPatternRepeatX.SET
+    def _setFillPatternRepeatX(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickContext2D::State::fillPatternRepeatX'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('fillPatternRepeatX', value, bool)
+      #  writes the data member bool
+      #      QQuickContext2D::State::fillPatternRepeatX
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State18fillPatternRepeatX', value,
+      )
+
+    @fillPatternRepeatY.SET
+    def _setFillPatternRepeatY(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickContext2D::State::fillPatternRepeatY'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('fillPatternRepeatY', value, bool)
+      #  writes the data member bool
+      #      QQuickContext2D::State::fillPatternRepeatY
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State18fillPatternRepeatY', value,
+      )
+
+    @strokePatternRepeatX.SET
+    def _setStrokePatternRepeatX(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickContext2D::State::strokePatternRepeatX'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('strokePatternRepeatX', value, bool)
+      #  writes the data member bool
+      #      QQuickContext2D::State::strokePatternRepeatX
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State20strokePatternRepeatX', value,
+      )
+
+    @strokePatternRepeatY.SET
+    def _setStrokePatternRepeatY(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickContext2D::State::strokePatternRepeatY'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('strokePatternRepeatY', value, bool)
+      #  writes the data member bool
+      #      QQuickContext2D::State::strokePatternRepeatY
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State20strokePatternRepeatY', value,
+      )
+
+    @invertibleCTM.SET
+    def _setInvertibleCTM(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQuickContext2D::State::invertibleCTM'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('invertibleCTM', value, bool)
+      #  writes the data member bool QQuickContext2D::State::invertibleCTM
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State13invertibleCTM', value,
+      )
+
+    @clip.SET
+    def _setClip(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQuickContext2D::State::clip'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('clip', value, bool)
+      #  writes the data member bool QQuickContext2D::State::clip
+      self.uglySide.call('ritual_set_15QQuickContext2D5State4clip', value)
+
+    @fillRule.SET
+    def _setFillRule(self, value: Qt.FillRule) -> None:
+      """
+      Writes Qt's data member 'Qt::FillRule
+      QQuickContext2D::State::fillRule'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.FillRule):
+        raise TypeException('fillRule', value, Qt.FillRule)
+      #  writes the data member Qt::FillRule QQuickContext2D::State::fillRule
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State8fillRule', value.value,
+      )
+
+    @globalAlpha.SET
+    def _setGlobalAlpha(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QQuickContext2D::State::globalAlpha'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('globalAlpha', value, int, float)
+      #  writes the data member qreal QQuickContext2D::State::globalAlpha
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State11globalAlpha', value,
+      )
+
+    @lineWidth.SET
+    def _setLineWidth(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QQuickContext2D::State::lineWidth'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('lineWidth', value, int, float)
+      #  writes the data member qreal QQuickContext2D::State::lineWidth
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State9lineWidth', value,
+      )
+
+    @lineCap.SET
+    def _setLineCap(self, value: Qt.PenCapStyle) -> None:
+      """
+      Writes Qt's data member 'Qt::PenCapStyle
+      QQuickContext2D::State::lineCap'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.PenCapStyle):
+        raise TypeException('lineCap', value, Qt.PenCapStyle)
+      #  writes the data member Qt::PenCapStyle
+      #      QQuickContext2D::State::lineCap
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State7lineCap', value.value,
+      )
+
+    @lineJoin.SET
+    def _setLineJoin(self, value: Qt.PenJoinStyle) -> None:
+      """
+      Writes Qt's data member 'Qt::PenJoinStyle
+      QQuickContext2D::State::lineJoin'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.PenJoinStyle):
+        raise TypeException('lineJoin', value, Qt.PenJoinStyle)
+      #  writes the data member Qt::PenJoinStyle
+      #      QQuickContext2D::State::lineJoin
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State8lineJoin', value.value,
+      )
+
+    @lineDash.SET
+    def _setLineDash(self, value: QList[float]) -> None:
+      """
+      Writes Qt's data member 'QList<qreal>
+      QQuickContext2D::State::lineDash'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[float](value)
+      if not isinstance(value, QList[float]):
+        raise TypeException('lineDash', value, QList[float])
+      #  writes the data member QList<qreal> QQuickContext2D::State::lineDash
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State8lineDash',
+          self._valueOf(value),
+      )
+
+    @lineDashOffset.SET
+    def _setLineDashOffset(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QQuickContext2D::State::lineDashOffset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('lineDashOffset', value, int, float)
+      #  writes the data member qreal QQuickContext2D::State::lineDashOffset
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State14lineDashOffset', value,
+      )
+
+    @miterLimit.SET
+    def _setMiterLimit(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QQuickContext2D::State::miterLimit'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('miterLimit', value, int, float)
+      #  writes the data member qreal QQuickContext2D::State::miterLimit
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State10miterLimit', value,
+      )
+
+    @shadowOffsetX.SET
+    def _setShadowOffsetX(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QQuickContext2D::State::shadowOffsetX'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('shadowOffsetX', value, int, float)
+      #  writes the data member qreal QQuickContext2D::State::shadowOffsetX
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State13shadowOffsetX', value,
+      )
+
+    @shadowOffsetY.SET
+    def _setShadowOffsetY(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QQuickContext2D::State::shadowOffsetY'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('shadowOffsetY', value, int, float)
+      #  writes the data member qreal QQuickContext2D::State::shadowOffsetY
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State13shadowOffsetY', value,
+      )
+
+    @shadowBlur.SET
+    def _setShadowBlur(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QQuickContext2D::State::shadowBlur'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('shadowBlur', value, int, float)
+      #  writes the data member qreal QQuickContext2D::State::shadowBlur
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State10shadowBlur', value,
+      )
+
+    @shadowColor.SET
+    def _setShadowColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor QQuickContext2D::State::shadowColor'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('shadowColor', value, QColor)
+      #  writes the data member QColor QQuickContext2D::State::shadowColor
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State11shadowColor',
+          self._valueOf(value),
+      )
+
+    @globalCompositeOperation.SET
+    def _setGlobalCompositeOperation(
+        self,
+        value: QPainter.CompositionMode,
+    ) -> None:
+      """
+      Writes Qt's data member 'QPainter::CompositionMode
+      QQuickContext2D::State::globalCompositeOperation'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QPainter.CompositionMode):
+        raise TypeException(
+            'globalCompositeOperation', value, QPainter.CompositionMode)
+      #  writes the data member QPainter::CompositionMode
+      #      QQuickContext2D::State::globalCompositeOperation
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State24globalCompositeOperation',
+          value.value,
+      )
+
+    @font.SET
+    def _setFont(self, value: QFont) -> None:
+      """
+      Writes Qt's data member 'QFont QQuickContext2D::State::font'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QFont
+      if not isinstance(value, QFont):
+        raise TypeException('font', value, QFont)
+      #  writes the data member QFont QQuickContext2D::State::font
+      self.uglySide.call(
+          'ritual_set_15QQuickContext2D5State4font', self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,6 +943,18 @@ class QQuickContext2D(QQuickCanvasContext):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> State:
+      """
+      Gives a new QQuickContext2D::State made by Qt's copy constructor: a C++
+      QQuickContext2D::State of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QQuickContext2D.State(self)
+
+    def __deepcopy__(self, memo: dict) -> State:
+      """As '__copy__': C++ copies a QQuickContext2D::State whole."""
+      return QQuickContext2D.State(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,6 +971,26 @@ class QQuickContext2D(QQuickCanvasContext):
       #  QQuickContext2D::State::State()
       self._noteCreation(QQuickContext2D.State, lambda: Rituals.call(
           'ritual_ZN15QQuickContext2D5StateC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickContext2D.State) -> None:
+      """
+      Notes what was given, for Qt's 'QQuickContext2D::State::State(const
+      QQuickContext2D::State &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qquickcontext2d-state.html#State
+
+      Parameters
+      ----------
+
+      other : QQuickContext2D.State
+        Passed on as a value: Qt reads the C++ QQuickContext2D::State, which
+        stays Python's own.
+      """
+      #  QQuickContext2D::State::State(const QQuickContext2D::State &other)
+      self._noteCreation(QQuickContext2D.State, lambda: Rituals.call(
+          'ritual_ZN15QQuickContext2D5StateC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,12 +1035,210 @@ class QQuickContext2D(QQuickCanvasContext):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickContext2D, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  state = Field()
+  m_canvas = Field()
+  m_buffer = Field()
+  m_path = Field()
+  m_fillStyle = Field()
+  m_strokeStyle = Field()
+  m_v4path = Field()
+  m_v4engine = Field()
+  m_v4value = Field()
+  m_texture = Field()
+  m_renderTarget = Field()
+  m_renderStrategy = Field()
+  m_thread = Field()
+  m_grabbedImage = Field()
+  m_grabbed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @state.GET
+  def _getState(self) -> State:
+    """
+    Reads Qt's data member 'QQuickContext2D::State QQuickContext2D::state' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickContext2D. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member State QQuickContext2D::state
+    address = self.uglySide.call('ritual_get_15QQuickContext2D5state')
+    return QQuickContext2D.State._cuteInside(address, self)
+
+  @m_canvas.GET
+  def _getM_canvas(self) -> Optional[QQuickCanvasItem]:
+    """
+    Reads Qt's data member 'QQuickCanvasItem * QQuickContext2D::m_canvas'.
+    """
+    #  reads the data member QQuickCanvasItem * QQuickContext2D::m_canvas
+    address = self.uglySide.call('ritual_get_15QQuickContext2D8m_canvas')
+    return QQuickCanvasItem._cuteAt(address)
+
+  @m_buffer.GET
+  def _getM_buffer(self) -> Optional[QQuickContext2DCommandBuffer]:
+    """
+    Reads Qt's data member 'QQuickContext2DCommandBuffer *
+    QQuickContext2D::m_buffer'.
+    """
+    #  reads the data member QQuickContext2DCommandBuffer *
+    #      QQuickContext2D::m_buffer
+    address = self.uglySide.call('ritual_get_15QQuickContext2D8m_buffer')
+    from . import QQuickContext2DCommandBuffer
+    return QQuickContext2DCommandBuffer._cuteAt(address)
+
+  @m_path.GET
+  def _getM_path(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath QQuickContext2D::m_path' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickContext2D. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPainterPath QQuickContext2D::m_path
+    address = self.uglySide.call('ritual_get_15QQuickContext2D6m_path')
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @m_fillStyle.GET
+  def _getM_fillStyle(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QQuickContext2D::m_fillStyle' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQuickContext2D.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QQuickContext2D::m_fillStyle
+    address = self.uglySide.call('ritual_get_15QQuickContext2D11m_fillStyle')
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @m_strokeStyle.GET
+  def _getM_strokeStyle(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QQuickContext2D::m_strokeStyle' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQuickContext2D.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QQuickContext2D::m_strokeStyle
+    address = self.uglySide.call(
+        'ritual_get_15QQuickContext2D13m_strokeStyle',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @m_v4path.GET
+  def _getM_v4path(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue QQuickContext2D::m_v4path'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickContext2D. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QV4::PersistentValue QQuickContext2D::m_v4path
+    address = self.uglySide.call('ritual_get_15QQuickContext2D8m_v4path')
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @m_v4engine.GET
+  def _getM_v4engine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QQuickContext2D::m_v4engine'.
+    """
+    #  reads the data member QV4::ExecutionEngine *
+    #      QQuickContext2D::m_v4engine
+    address = self.uglySide.call('ritual_get_15QQuickContext2D10m_v4engine')
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @m_v4value.GET
+  def _getM_v4value(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue QQuickContext2D::m_v4value'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickContext2D. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QV4::PersistentValue QQuickContext2D::m_v4value
+    address = self.uglySide.call('ritual_get_15QQuickContext2D9m_v4value')
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QQuickContext2DTexture]:
+    """
+    Reads Qt's data member 'QQuickContext2DTexture *
+    QQuickContext2D::m_texture'.
+    """
+    #  reads the data member QQuickContext2DTexture *
+    #      QQuickContext2D::m_texture
+    address = self.uglySide.call('ritual_get_15QQuickContext2D9m_texture')
+    from . import QQuickContext2DTexture
+    return QQuickContext2DTexture._cuteAt(address)
+
+  @m_renderTarget.GET
+  def _getM_renderTarget(self) -> QQuickCanvasItem.RenderTarget:
+    """
+    Reads Qt's data member 'QQuickCanvasItem::RenderTarget
+    QQuickContext2D::m_renderTarget'.
+    """
+    #  reads the data member QQuickCanvasItem::RenderTarget
+    #      QQuickContext2D::m_renderTarget
+    return QQuickCanvasItem.RenderTarget(self.uglySide.call(
+        'ritual_get_15QQuickContext2D14m_renderTarget',
+    ))
+
+  @m_renderStrategy.GET
+  def _getM_renderStrategy(self) -> QQuickCanvasItem.RenderStrategy:
+    """
+    Reads Qt's data member 'QQuickCanvasItem::RenderStrategy
+    QQuickContext2D::m_renderStrategy'.
+    """
+    #  reads the data member QQuickCanvasItem::RenderStrategy
+    #      QQuickContext2D::m_renderStrategy
+    return QQuickCanvasItem.RenderStrategy(self.uglySide.call(
+        'ritual_get_15QQuickContext2D16m_renderStrategy',
+    ))
+
+  @m_thread.GET
+  def _getM_thread(self) -> Optional[QThread]:
+    """
+    Reads Qt's data member 'QThread * QQuickContext2D::m_thread'.
+    """
+    #  reads the data member QThread * QQuickContext2D::m_thread
+    address = self.uglySide.call('ritual_get_15QQuickContext2D8m_thread')
+    from ..QtCore import QThread
+    return QThread._cuteAt(address)
+
+  @m_grabbedImage.GET
+  def _getM_grabbedImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QQuickContext2D::m_grabbedImage' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickContext2D. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage QQuickContext2D::m_grabbedImage
+    address = self.uglySide.call(
+        'ritual_get_15QQuickContext2D14m_grabbedImage',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_grabbed.GET
+  def _getM_grabbed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickContext2D::m_grabbed'.
+    """
+    #  reads the data member bool QQuickContext2D::m_grabbed
+    return self.uglySide.call('ritual_get_15QQuickContext2D9m_grabbed')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -438,7 +1359,6 @@ class QQuickContext2D(QQuickCanvasContext):
     """
     #  QQuickCanvasItem *QQuickContext2D::canvas() const
     address = self.uglySide.call('ritual_ZNK15QQuickContext2D6canvasEv')
-    from . import QQuickCanvasItem
     return QQuickCanvasItem._cuteAt(address)
 
   def buffer(self) -> Optional[QQuickContext2DCommandBuffer]:
@@ -490,6 +1410,226 @@ class QQuickContext2D(QQuickCanvasContext):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @state.SET
+  def _setState(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QQuickContext2D::State QQuickContext2D::state'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickContext2D.State):
+      raise TypeException('state', value, QQuickContext2D.State)
+    #  writes the data member State QQuickContext2D::state
+    self.uglySide.call(
+        'ritual_set_15QQuickContext2D5state', self._valueOf(value),
+    )
+
+  @m_canvas.SET
+  def _setM_canvas(self, value: QQuickCanvasItem) -> None:
+    """
+    Writes Qt's data member 'QQuickCanvasItem * QQuickContext2D::m_canvas'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickCanvasItem, NoneType)):
+      raise TypeException('m_canvas', value, QQuickCanvasItem, NoneType)
+    #  writes the data member QQuickCanvasItem * QQuickContext2D::m_canvas
+    self.uglySide.call(
+        'ritual_set_15QQuickContext2D8m_canvas', self._addressOf(value),
+    )
+
+  @m_buffer.SET
+  def _setM_buffer(self, value: QQuickContext2DCommandBuffer) -> None:
+    """
+    Writes Qt's data member 'QQuickContext2DCommandBuffer *
+    QQuickContext2D::m_buffer'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQuickContext2DCommandBuffer
+    if not isinstance(value, (QQuickContext2DCommandBuffer, NoneType)):
+      raise TypeException(
+          'm_buffer', value, QQuickContext2DCommandBuffer, NoneType)
+    #  writes the data member QQuickContext2DCommandBuffer *
+    #      QQuickContext2D::m_buffer
+    self.uglySide.call(
+        'ritual_set_15QQuickContext2D8m_buffer', self._addressOf(value),
+    )
+
+  @m_path.SET
+  def _setM_path(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath QQuickContext2D::m_path'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('m_path', value, QPainterPath)
+    #  writes the data member QPainterPath QQuickContext2D::m_path
+    self.uglySide.call(
+        'ritual_set_15QQuickContext2D6m_path', self._valueOf(value),
+    )
+
+  @m_fillStyle.SET
+  def _setM_fillStyle(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QQuickContext2D::m_fillStyle'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('m_fillStyle', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QQuickContext2D::m_fillStyle
+    self.uglySide.call(
+        'ritual_set_15QQuickContext2D11m_fillStyle', self._valueOf(value),
+    )
+
+  @m_strokeStyle.SET
+  def _setM_strokeStyle(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QQuickContext2D::m_strokeStyle'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('m_strokeStyle', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QQuickContext2D::m_strokeStyle
+    self.uglySide.call(
+        'ritual_set_15QQuickContext2D13m_strokeStyle', self._valueOf(value),
+    )
+
+  @m_v4path.SET
+  def _setM_v4path(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue QQuickContext2D::m_v4path'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('m_v4path', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue QQuickContext2D::m_v4path
+    self.uglySide.call(
+        'ritual_set_15QQuickContext2D8m_v4path', self._valueOf(value),
+    )
+
+  @m_v4engine.SET
+  def _setM_v4engine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QQuickContext2D::m_v4engine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('m_v4engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member QV4::ExecutionEngine *
+    #      QQuickContext2D::m_v4engine
+    self.uglySide.call(
+        'ritual_set_15QQuickContext2D10m_v4engine', self._addressOf(value),
+    )
+
+  @m_v4value.SET
+  def _setM_v4value(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QQuickContext2D::m_v4value'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('m_v4value', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue QQuickContext2D::m_v4value
+    self.uglySide.call(
+        'ritual_set_15QQuickContext2D9m_v4value', self._valueOf(value),
+    )
+
+  @m_texture.SET
+  def _setM_texture(self, value: QQuickContext2DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuickContext2DTexture *
+    QQuickContext2D::m_texture'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickContext2DTexture
+    if not isinstance(value, (QQuickContext2DTexture, NoneType)):
+      raise TypeException(
+          'm_texture', value, QQuickContext2DTexture, NoneType)
+    #  writes the data member QQuickContext2DTexture *
+    #      QQuickContext2D::m_texture
+    self.uglySide.call(
+        'ritual_set_15QQuickContext2D9m_texture', self._addressOf(value),
+    )
+
+  @m_renderTarget.SET
+  def _setM_renderTarget(self, value: QQuickCanvasItem.RenderTarget) -> None:
+    """
+    Writes Qt's data member 'QQuickCanvasItem::RenderTarget
+    QQuickContext2D::m_renderTarget'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickCanvasItem.RenderTarget):
+      raise TypeException(
+          'm_renderTarget', value, QQuickCanvasItem.RenderTarget)
+    #  writes the data member QQuickCanvasItem::RenderTarget
+    #      QQuickContext2D::m_renderTarget
+    self.uglySide.call(
+        'ritual_set_15QQuickContext2D14m_renderTarget', value.value,
+    )
+
+  @m_renderStrategy.SET
+  def _setM_renderStrategy(
+      self,
+      value: QQuickCanvasItem.RenderStrategy,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickCanvasItem::RenderStrategy
+    QQuickContext2D::m_renderStrategy'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickCanvasItem.RenderStrategy):
+      raise TypeException(
+          'm_renderStrategy', value, QQuickCanvasItem.RenderStrategy)
+    #  writes the data member QQuickCanvasItem::RenderStrategy
+    #      QQuickContext2D::m_renderStrategy
+    self.uglySide.call(
+        'ritual_set_15QQuickContext2D16m_renderStrategy', value.value,
+    )
+
+  @m_thread.SET
+  def _setM_thread(self, value: QThread) -> None:
+    """
+    Writes Qt's data member 'QThread * QQuickContext2D::m_thread'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QThread
+    if not isinstance(value, (QThread, NoneType)):
+      raise TypeException('m_thread', value, QThread, NoneType)
+    #  writes the data member QThread * QQuickContext2D::m_thread
+    self.uglySide.call(
+        'ritual_set_15QQuickContext2D8m_thread', self._addressOf(value),
+    )
+
+  @m_grabbedImage.SET
+  def _setM_grabbedImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QQuickContext2D::m_grabbedImage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_grabbedImage', value, QImage)
+    #  writes the data member QImage QQuickContext2D::m_grabbedImage
+    self.uglySide.call(
+        'ritual_set_15QQuickContext2D14m_grabbedImage', self._valueOf(value),
+    )
+
+  @m_grabbed.SET
+  def _setM_grabbed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickContext2D::m_grabbed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_grabbed', value, bool)
+    #  writes the data member bool QQuickContext2D::m_grabbed
+    self.uglySide.call('ritual_set_15QQuickContext2D9m_grabbed', value)
 
   @overload(WAIT['QV4.ExecutionEngine'])
   @overload(NoneType)

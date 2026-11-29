@@ -13,6 +13,11 @@
     "ritual_ZN15QQmlVmeProfiler4pushEPKN3QV412CompiledData6ObjectE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN15QQmlVmeProfilerD1Ev": ["nothing", "address"]
+    "ritual_ZN15QQmlVmeProfilerD1Ev": ["nothing", "address"],
+    "ritual_ZN15QQmlVmeProfilerC1ERKS_": ["address", "address"],
+    "ritual_get_15QQmlVmeProfiler8profiler": ["address", "address"],
+    "ritual_set_15QQmlVmeProfiler8profiler": [
+      "nothing", "address", "address"
+    ]
   }
 }

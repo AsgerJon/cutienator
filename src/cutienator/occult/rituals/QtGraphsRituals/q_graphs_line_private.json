@@ -13,6 +13,50 @@
     "ritual_ZN18QGraphsLinePrivateC1ERKS_": ["address", "address"],
     "ritual_ZN18QGraphsLinePrivate15resetCustomBitsEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18QGraphsLinePrivate11m_mainColor": ["address", "address"],
+    "ritual_set_18QGraphsLinePrivate11m_mainColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGraphsLinePrivate10m_subColor": ["address", "address"],
+    "ritual_set_18QGraphsLinePrivate10m_subColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGraphsLinePrivate11m_mainWidth": ["double", "address"],
+    "ritual_set_18QGraphsLinePrivate11m_mainWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QGraphsLinePrivate10m_subWidth": ["double", "address"],
+    "ritual_set_18QGraphsLinePrivate10m_subWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QGraphsLinePrivate16m_labelTextColor": [
+      "address", "address"
+    ],
+    "ritual_set_18QGraphsLinePrivate16m_labelTextColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGraphsLinePrivate16m_mainThemeColor": [
+      "address", "address"
+    ],
+    "ritual_set_18QGraphsLinePrivate16m_mainThemeColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGraphsLinePrivate15m_subThemeColor": [
+      "address", "address"
+    ],
+    "ritual_set_18QGraphsLinePrivate15m_subThemeColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGraphsLinePrivate21m_labelTextThemeColor": [
+      "address", "address"
+    ],
+    "ritual_set_18QGraphsLinePrivate21m_labelTextThemeColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGraphsLinePrivate6m_bits": ["address", "address"],
+    "ritual_set_18QGraphsLinePrivate6m_bits": [
+      "nothing", "address", "address"
     ]
   }
 }

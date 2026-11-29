@@ -10,6 +10,106 @@
       "address", "address"
     ],
     "ritual_ZN26QSocks5SocketEnginePrivateC1Ev": ["address"],
-    "ritual_ZN26QSocks5SocketEnginePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN26QSocks5SocketEnginePrivateD1Ev": ["nothing", "address"],
+    "ritual_get_26QSocks5SocketEnginePrivate11socks5State": [
+      "int", "address"
+    ],
+    "ritual_set_26QSocks5SocketEnginePrivate11socks5State": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate4mode": ["int", "address"],
+    "ritual_set_26QSocks5SocketEnginePrivate4mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate9proxyInfo": [
+      "address", "address"
+    ],
+    "ritual_set_26QSocks5SocketEnginePrivate9proxyInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate23readNotificationEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSocks5SocketEnginePrivate23readNotificationEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate24writeNotificationEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSocks5SocketEnginePrivate24writeNotificationEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate25exceptNotificationEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSocks5SocketEnginePrivate25exceptNotificationEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate16socketDescriptor": [
+      "long long", "address"
+    ],
+    "ritual_set_26QSocks5SocketEnginePrivate16socketDescriptor": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate4data": ["address", "address"],
+    "ritual_set_26QSocks5SocketEnginePrivate4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate11connectData": [
+      "address", "address"
+    ],
+    "ritual_set_26QSocks5SocketEnginePrivate11connectData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate7udpData": ["address", "address"],
+    "ritual_set_26QSocks5SocketEnginePrivate7udpData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate8bindData": [
+      "address", "address"
+    ],
+    "ritual_set_26QSocks5SocketEnginePrivate8bindData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate8peerName": ["text", "address"],
+    "ritual_set_26QSocks5SocketEnginePrivate8peerName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate22receivedHeaderFragment": [
+      "address", "address"
+    ],
+    "ritual_set_26QSocks5SocketEnginePrivate22receivedHeaderFragment": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate25readNotificationActivated": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSocks5SocketEnginePrivate25readNotificationActivated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate26writeNotificationActivated": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSocks5SocketEnginePrivate26writeNotificationActivated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate23readNotificationPending": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSocks5SocketEnginePrivate23readNotificationPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate24writeNotificationPending": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSocks5SocketEnginePrivate24writeNotificationPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSocks5SocketEnginePrivate29connectionNotificationPending": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSocks5SocketEnginePrivate29connectionNotificationPending": [
+      "nothing", "address", "bool"
+    ]
   }
 }

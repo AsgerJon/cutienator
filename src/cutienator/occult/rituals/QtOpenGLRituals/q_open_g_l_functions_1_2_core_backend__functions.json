@@ -7,6 +7,46 @@
   "sigils": {
     "ritual_ZN32QOpenGLFunctions_1_2_CoreBackend9FunctionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN32QOpenGLFunctions_1_2_CoreBackend9FunctionsC1Ev": ["address"],
+    "ritual_ZN32QOpenGLFunctions_1_2_CoreBackend9FunctionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_2_CoreBackend9Functions17CopyTexSubImage3D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_2_CoreBackend9Functions17CopyTexSubImage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_2_CoreBackend9Functions13TexSubImage3D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_2_CoreBackend9Functions13TexSubImage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_2_CoreBackend9Functions10TexImage3D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_2_CoreBackend9Functions10TexImage3D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_2_CoreBackend9Functions17DrawRangeElements": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_2_CoreBackend9Functions17DrawRangeElements": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_2_CoreBackend9Functions13BlendEquation": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_2_CoreBackend9Functions13BlendEquation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_2_CoreBackend9Functions10BlendColor": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_2_CoreBackend9Functions10BlendColor": [
+      "nothing", "address", "address"
     ]
   }
 }

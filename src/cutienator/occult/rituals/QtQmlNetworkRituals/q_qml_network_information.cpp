@@ -35,3 +35,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QQmlNetworkInformationD1Ev(QQmlNetworkInformation *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlNetworkInformation::QQmlNetworkInformation()
+extern "C" Q_DECL_EXPORT
+QQmlNetworkInformation *ritual_ZN22QQmlNetworkInformationC1Ev() {
+  return new QQmlNetworkInformation();
+}
+
+//  QQmlNetworkInformation::QQmlNetworkInformation(const
+//      QQmlNetworkInformation &other)
+extern "C" Q_DECL_EXPORT
+QQmlNetworkInformation *ritual_ZN22QQmlNetworkInformationC1ERKS_(
+    const QQmlNetworkInformation *other) {
+  return new QQmlNetworkInformation(*other);
+}

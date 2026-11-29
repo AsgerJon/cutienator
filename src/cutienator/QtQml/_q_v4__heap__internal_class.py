@@ -16,9 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -47,7 +51,11 @@ class InternalClass(QV4.Heap.Base):
   'findValueOrGetter', 'findValueOrSetter', 'indexOfValueOrGetter',
   'verifyIndex', 'isImplicitlyFrozen', 'asProtoClass', 'changePrototype',
   'changePrototypeImpl', 'removeChildEntry'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QV4::Heap::InternalClass that Python can read are
+  attributes, 8 in all: 'engine', 'protoId', 'prototype', 'parent',
+  'propertyTable', 'size', 'numRedundantTransitions', 'flags'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,13 +64,16 @@ class InternalClass(QV4.Heap.Base):
     *vt)': names 'QV4::VTable', which has no cute class yet.
   - Qt's 'InternalClass *QV4::Heap::InternalClass::changeVTableImpl(const
     VTable *vt)': names 'QV4::VTable', which has no cute class yet.
+  - Qt's 'reads the data member const VTable *
+    QV4::Heap::InternalClass::vtable': gives 'QV4::VTable', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
 
-  14 of the 37 functions Qt declares: 12 leans on 'QV4; 2 Qt's library has no
+  15 of the 38 functions Qt declares: 12 leans on 'QV4; 2 Qt's library has no
   name for it, and its code in Qt's source does not compile apart from its
-  file.
+  file; 1 the compiler refuses its ritual as it would be written here.
 
   What to expect
   --------------
@@ -76,10 +87,10 @@ class InternalClass(QV4.Heap.Base):
     is as in C++.
   - Python never removes the C++ QV4::Heap::InternalClass.
   - Each name of Qt's QV4::Heap::InternalClass that has no cute function yet,
-    'addMember', 'addMemberImpl', 'canned', 'changeMember', 'changeVTable',
-    'changeVTableImpl', 'cryopreserved', 'frozen', 'removeMember', 'sealed',
-    'updateProtoUsage', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    '__init__', 'addMember', 'addMemberImpl', 'canned', 'changeMember',
+    'changeVTable', 'changeVTableImpl', 'cryopreserved', 'frozen',
+    'removeMember', 'sealed', 'updateProtoUsage', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Heap::InternalClass, each a class in
@@ -117,8 +128,9 @@ class InternalClass(QV4.Heap.Base):
 
     Every function of Qt's QV4::Heap::InternalClass::IndexAndAttribute that
     has a ritual and that Python can call so far, 1 name in all: 'isValid'.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QV4::Heap::InternalClass::IndexAndAttribute that Python can read
+    are attributes, 2 in all: 'index', 'attrs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -168,12 +180,48 @@ class InternalClass(QV4.Heap.Base):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Heap::InternalClass::IndexAndAttribute,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    index = Field()
+    attrs = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QV4::Heap::InternalClass::IndexAndAttribute::index'.
+      """
+      #  reads the data member uint
+      #      QV4::Heap::InternalClass::IndexAndAttribute::index
+      return self.uglySide.call(
+          'ritual_get_3QV44Heap13InternalClass17IndexAndAttribute5index',
+      )
+
+    @attrs.GET
+    def _getAttrs(self) -> QV4.PropertyAttributes:
+      """
+      Reads Qt's data member 'QV4::PropertyAttributes
+      QV4::Heap::InternalClass::IndexAndAttribute::attrs' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QV4::Heap::InternalClass::IndexAndAttribute. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member PropertyAttributes
+      #      QV4::Heap::InternalClass::IndexAndAttribute::attrs
+      address = self.uglySide.call(
+          'ritual_get_3QV44Heap13InternalClass17IndexAndAttribute5attrs',
+      )
+      return QV4.PropertyAttributes._cuteInside(address, self)
 
     def isValid(self) -> bool:
       """
@@ -192,6 +240,38 @@ class InternalClass(QV4.Heap.Base):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QV4::Heap::InternalClass::IndexAndAttribute::index'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member uint
+      #      QV4::Heap::InternalClass::IndexAndAttribute::index
+      self.uglySide.call(
+          'ritual_set_3QV44Heap13InternalClass17IndexAndAttribute5index',
+          value,
+      )
+
+    @attrs.SET
+    def _setAttrs(self, value: QV4.PropertyAttributes) -> None:
+      """
+      Writes Qt's data member 'QV4::PropertyAttributes
+      QV4::Heap::InternalClass::IndexAndAttribute::attrs'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QV4.PropertyAttributes):
+        raise TypeException('attrs', value, QV4.PropertyAttributes)
+      #  writes the data member PropertyAttributes
+      #      QV4::Heap::InternalClass::IndexAndAttribute::attrs
+      self.uglySide.call(
+          'ritual_set_3QV44Heap13InternalClass17IndexAndAttribute5attrs',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,9 +280,64 @@ class InternalClass(QV4.Heap.Base):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> IndexAndAttribute:
+      """
+      Gives a new QV4::Heap::InternalClass::IndexAndAttribute made by Qt's
+      copy constructor: a C++ QV4::Heap::InternalClass::IndexAndAttribute of
+      its own, which Python owns, holding what this one holds.
+      """
+      return InternalClass.IndexAndAttribute(self)
+
+    def __deepcopy__(self, memo: dict) -> IndexAndAttribute:
+      """As '__copy__': C++ copies a QV4::Heap::InternalClass::IndexAndAttribute whole."""
+      return InternalClass.IndexAndAttribute(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Heap::InternalClass::IndexAndAttribute::IndexAndAttribute()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-heap-internalclass-indexandattribute.html
+      """
+      #  QV4::Heap::InternalClass::IndexAndAttribute::IndexAndAttribute()
+      self._noteCreation(
+          InternalClass.IndexAndAttribute, lambda: Rituals.call(
+              'ritual_ZN3QV44Heap13InternalClass17IndexAndAttributeC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: InternalClass.IndexAndAttribute) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Heap::InternalClass::IndexAndAttribute::IndexAndAttribute(const
+      QV4::Heap::InternalClass::IndexAndAttribute &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-heap-internalclass-indexandattribute.html
+
+      Parameters
+      ----------
+
+      other : InternalClass.IndexAndAttribute
+        Passed on as a value: Qt reads the C++
+        QV4::Heap::InternalClass::IndexAndAttribute, which stays Python's
+        own.
+      """
+      #  QV4::Heap::InternalClass::IndexAndAttribute::IndexAndAttribute(const
+      #      QV4::Heap::InternalClass::IndexAndAttribute &other)
+      self._noteCreation(
+          InternalClass.IndexAndAttribute, lambda: Rituals.call(
+              'ritual_ZN3QV44Heap13InternalClass17IndexAndAttributeC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,12 +376,114 @@ class InternalClass(QV4.Heap.Base):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::InternalClass, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  engine = Field()
+  protoId = Field()
+  prototype = Field()
+  parent = Field()
+  propertyTable = Field()
+  size = Field()
+  numRedundantTransitions = Field()
+  flags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QV4::Heap::InternalClass::engine'.
+    """
+    #  reads the data member ExecutionEngine *
+    #      QV4::Heap::InternalClass::engine
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap13InternalClass6engine',
+    )
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @protoId.GET
+  def _getProtoId(self) -> int:
+    """
+    Reads Qt's data member 'quintptr QV4::Heap::InternalClass::protoId'.
+    """
+    #  reads the data member quintptr QV4::Heap::InternalClass::protoId
+    return self.uglySide.call('ritual_get_3QV44Heap13InternalClass7protoId')
+
+  @prototype.GET
+  def _getPrototype(self) -> Optional[QV4.Heap.Object]:
+    """
+    Reads Qt's data member 'QV4::Heap::Object *
+    QV4::Heap::InternalClass::prototype'.
+    """
+    #  reads the data member Heap::Object *
+    #      QV4::Heap::InternalClass::prototype
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap13InternalClass9prototype',
+    )
+    return QV4.Heap.Object._cuteAt(address)
+
+  @parent.GET
+  def _getParent(self) -> Optional[InternalClass]:
+    """
+    Reads Qt's data member 'QV4::Heap::InternalClass *
+    QV4::Heap::InternalClass::parent'.
+    """
+    #  reads the data member InternalClass * QV4::Heap::InternalClass::parent
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap13InternalClass6parent',
+    )
+    return InternalClass._cuteAt(address)
+
+  @propertyTable.GET
+  def _getPropertyTable(self) -> QV4.PropertyHash:
+    """
+    Reads Qt's data member 'QV4::PropertyHash
+    QV4::Heap::InternalClass::propertyTable' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::Heap::InternalClass. It keeps this object alive while it is held.
+    """
+    #  reads the data member PropertyHash
+    #      QV4::Heap::InternalClass::propertyTable
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap13InternalClass13propertyTable',
+    )
+    return QV4.PropertyHash._cuteInside(address, self)
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::Heap::InternalClass::size'.
+    """
+    #  reads the data member uint QV4::Heap::InternalClass::size
+    return self.uglySide.call('ritual_get_3QV44Heap13InternalClass4size')
+
+  @numRedundantTransitions.GET
+  def _getNumRedundantTransitions(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QV4::Heap::InternalClass::numRedundantTransitions'.
+    """
+    #  reads the data member quint8
+    #      QV4::Heap::InternalClass::numRedundantTransitions
+    return self.uglySide.call(
+        'ritual_get_3QV44Heap13InternalClass23numRedundantTransitions',
+    )
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QV4::Heap::InternalClass::flags'.
+    """
+    #  reads the data member quint8 QV4::Heap::InternalClass::flags
+    return self.uglySide.call('ritual_get_3QV44Heap13InternalClass5flags')
 
   def isExtensible(self) -> bool:
     """
@@ -343,6 +580,117 @@ class InternalClass(QV4.Heap.Base):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @engine.SET
+  def _setEngine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QV4::Heap::InternalClass::engine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member ExecutionEngine *
+    #      QV4::Heap::InternalClass::engine
+    self.uglySide.call(
+        'ritual_set_3QV44Heap13InternalClass6engine', self._addressOf(value),
+    )
+
+  @protoId.SET
+  def _setProtoId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quintptr QV4::Heap::InternalClass::protoId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('protoId', value, int)
+    #  writes the data member quintptr QV4::Heap::InternalClass::protoId
+    self.uglySide.call('ritual_set_3QV44Heap13InternalClass7protoId', value)
+
+  @prototype.SET
+  def _setPrototype(self, value: QV4.Heap.Object) -> None:
+    """
+    Writes Qt's data member 'QV4::Heap::Object *
+    QV4::Heap::InternalClass::prototype'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Heap.Object, NoneType)):
+      raise TypeException('prototype', value, QV4.Heap.Object, NoneType)
+    #  writes the data member Heap::Object *
+    #      QV4::Heap::InternalClass::prototype
+    self.uglySide.call(
+        'ritual_set_3QV44Heap13InternalClass9prototype',
+        self._addressOf(value),
+    )
+
+  @parent.SET
+  def _setParent(self, value: InternalClass) -> None:
+    """
+    Writes Qt's data member 'QV4::Heap::InternalClass *
+    QV4::Heap::InternalClass::parent'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (InternalClass, NoneType)):
+      raise TypeException('parent', value, InternalClass, NoneType)
+    #  writes the data member InternalClass *
+    #      QV4::Heap::InternalClass::parent
+    self.uglySide.call(
+        'ritual_set_3QV44Heap13InternalClass6parent', self._addressOf(value),
+    )
+
+  @propertyTable.SET
+  def _setPropertyTable(self, value: QV4.PropertyHash) -> None:
+    """
+    Writes Qt's data member 'QV4::PropertyHash
+    QV4::Heap::InternalClass::propertyTable'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PropertyHash):
+      raise TypeException('propertyTable', value, QV4.PropertyHash)
+    #  writes the data member PropertyHash
+    #      QV4::Heap::InternalClass::propertyTable
+    self.uglySide.call(
+        'ritual_set_3QV44Heap13InternalClass13propertyTable',
+        self._valueOf(value),
+    )
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::Heap::InternalClass::size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member uint QV4::Heap::InternalClass::size
+    self.uglySide.call('ritual_set_3QV44Heap13InternalClass4size', value)
+
+  @numRedundantTransitions.SET
+  def _setNumRedundantTransitions(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QV4::Heap::InternalClass::numRedundantTransitions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('numRedundantTransitions', value, int)
+    #  writes the data member quint8
+    #      QV4::Heap::InternalClass::numRedundantTransitions
+    self.uglySide.call(
+        'ritual_set_3QV44Heap13InternalClass23numRedundantTransitions',
+        value,
+    )
+
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QV4::Heap::InternalClass::flags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member quint8 QV4::Heap::InternalClass::flags
+    self.uglySide.call('ritual_set_3QV44Heap13InternalClass5flags', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,6 +702,19 @@ class InternalClass(QV4.Heap.Base):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::InternalClass::InternalClass()': the compiler refuses
+    its ritual as it would be written here: call to deleted function
+    'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.InternalClass.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::InternalClass::InternalClass()': the compiler refuses "
+        "its ritual as it would be written here: call to deleted function "
+        "'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -965,3 +1326,17 @@ class InternalClass(QV4.Heap.Base):
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: no member named 'updateProtoUsage' in "
         "namespace 'QV4::Heap'; did you mean simply 'updateProtoUsage'?.")
+
+
+#  Qt's 'QList<QV4::Heap::InternalClass *>': the list of
+#  QV4::Heap::InternalClass, which 'QList[InternalClass]' gives. It is made
+#  here, so that there is one as soon as there can be a
+#  QV4::Heap::InternalClass.
+QList.createKind(
+    InternalClass, 'address',
+    make='ritual_list_make_QV4__Heap__InternalClass_ptr',
+    add='ritual_list_add_QV4__Heap__InternalClass_ptr',
+    size='ritual_list_size_QV4__Heap__InternalClass_ptr',
+    at='ritual_list_at_QV4__Heap__InternalClass_ptr',
+    drop='ritual_list_drop_QV4__Heap__InternalClass_ptr',
+)

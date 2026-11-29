@@ -26,6 +26,12 @@
     ],
     "ritual_take_QSmoothedAnimationTimer": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_23QSmoothedAnimationTimer11m_animation": [
+      "address", "address"
+    ],
+    "ritual_set_23QSmoothedAnimationTimer11m_animation": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -35,7 +37,9 @@ class QHolder(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QHolder that has a ritual and that Python can call
   so far, 2 names in all: '__eq__', '__ne__'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QHolder that Python can
+  read are attributes, 2 in all: 'holderName', 'holderPos'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +87,13 @@ class QHolder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHolder, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  holderName = Field()
+  holderPos = Field()
 
   #  Virtual Variables
 
@@ -90,9 +101,47 @@ class QHolder(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @holderName.GET
+  def _getHolderName(self) -> str:
+    """
+    Reads Qt's data member 'QString QHolder::holderName'.
+    """
+    #  reads the data member QString QHolder::holderName
+    return self.uglySide.call('ritual_get_7QHolder10holderName')
+
+  @holderPos.GET
+  def _getHolderPos(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QHolder::holderPos'.
+    """
+    #  reads the data member qsizetype QHolder::holderPos
+    return self.uglySide.call('ritual_get_7QHolder9holderPos')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @holderName.SET
+  def _setHolderName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QHolder::holderName'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('holderName', value, str)
+    #  writes the data member QString QHolder::holderName
+    self.uglySide.call('ritual_set_7QHolder10holderName', value)
+
+  @holderPos.SET
+  def _setHolderPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QHolder::holderPos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('holderPos', value, int)
+    #  writes the data member qsizetype QHolder::holderPos
+    self.uglySide.call('ritual_set_7QHolder9holderPos', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -101,6 +150,17 @@ class QHolder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHolder:
+    """
+    Gives a new QHolder made by Qt's copy constructor: a C++ QHolder of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QHolder(self)
+
+  def __deepcopy__(self, memo: dict) -> QHolder:
+    """As '__copy__': C++ copies a QHolder whole."""
+    return QHolder(self)
 
   @overload(THIS)
   def __eq__(self, h: QHolder) -> bool:
@@ -181,6 +241,26 @@ class QHolder(CuteMixin, metaclass=MetaCute):
     #  QHolder::QHolder(const QString &hldr, qsizetype index)
     self._noteCreation(QHolder, lambda: Rituals.call(
         'ritual_ZN7QHolderC1ERK7QStringx', hldr, index,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHolder) -> None:
+    """
+    Notes what was given, for Qt's 'QHolder::QHolder(const QHolder &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qholder.html#QHolder
+
+    Parameters
+    ----------
+
+    other : QHolder
+      Passed on as a value: Qt reads the C++ QHolder, which stays Python's
+      own.
+    """
+    #  QHolder::QHolder(const QHolder &other)
+    self._noteCreation(QHolder, lambda: Rituals.call(
+        'ritual_ZN7QHolderC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

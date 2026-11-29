@@ -16,6 +16,25 @@
     ],
     "ritual_ZN28QGStreamerVideoSourcePrivate20createPlatformCameraEP21QGStreamerVideoSourceSt7variantIJ7QStringP11_GstElementEEb": [
       "nothing", "address", "address", "address", "bool"
+    ],
+    "ritual_ZN28QGStreamerVideoSourcePrivateC1Ev": ["address"],
+    "ritual_get_28QGStreamerVideoSourcePrivate17gstBinDescription": [
+      "text", "address"
+    ],
+    "ritual_set_28QGStreamerVideoSourcePrivate17gstBinDescription": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QGStreamerVideoSourcePrivate14platformCamera": [
+      "address", "address"
+    ],
+    "ritual_set_28QGStreamerVideoSourcePrivate14platformCamera": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QGStreamerVideoSourcePrivate14captureSession": [
+      "address", "address"
+    ],
+    "ritual_set_28QGStreamerVideoSourcePrivate14captureSession": [
+      "nothing", "address", "address"
     ]
   }
 }

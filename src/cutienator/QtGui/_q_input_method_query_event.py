@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class QInputMethodQueryEvent(QEvent):
 
   Every function of Qt's QInputMethodQueryEvent that has a ritual and that
   Python can call so far, 4 names in all: 'clone', 'queries', 'setValue',
-  'value'. It can be made from Python, in 2 ways; see '__init__'.
+  'value'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QInputMethodQueryEvent that Python can read are attributes,
+  1 in all: 'm_queries'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,12 +95,30 @@ class QInputMethodQueryEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QInputMethodQueryEvent, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_queries = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_queries.GET
+  def _getM_queries(self) -> Qt.InputMethodQueries:
+    """
+    Reads Qt's data member 'Qt::InputMethodQueries
+    QInputMethodQueryEvent::m_queries'.
+    """
+    #  reads the data member Qt::InputMethodQueries
+    #      QInputMethodQueryEvent::m_queries
+    return Qt.InputMethodQueries(self.uglySide.call(
+        'ritual_get_22QInputMethodQueryEvent9m_queries',
+    ))
 
   def clone(self) -> Optional[QInputMethodQueryEvent]:
     """
@@ -170,6 +192,21 @@ class QInputMethodQueryEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_queries.SET
+  def _setM_queries(self, value: Qt.InputMethodQueries) -> None:
+    """
+    Writes Qt's data member 'Qt::InputMethodQueries
+    QInputMethodQueryEvent::m_queries'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.InputMethodQueries):
+      raise TypeException('m_queries', value, Qt.InputMethodQueries)
+    #  writes the data member Qt::InputMethodQueries
+    #      QInputMethodQueryEvent::m_queries
+    self.uglySide.call(
+        'ritual_set_22QInputMethodQueryEvent9m_queries', value.value,
+    )
 
   @overload(Qt.InputMethodQuery, QVariant)
   def setValue(self, query: Qt.InputMethodQuery, value: QVariant) -> None:

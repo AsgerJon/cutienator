@@ -64,3 +64,23 @@ bool ritual_ZN15QRecursiveMutex12try_lock_forIlSt5ratioILl1ELl1000EEEEbNSt6chron
 }
 
 #endif  // QT_CONFIG(thread) || defined(Q_QDOC)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(thread) || defined(Q_QDOC)
+
+//  reads the data member uint QRecursiveMutex::count
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QRecursiveMutex5count(QRecursiveMutex *self) {
+  return self->count;
+}
+
+//  writes the data member uint QRecursiveMutex::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QRecursiveMutex5count(QRecursiveMutex *self, uint value) {
+  self->count = value;
+}
+
+#endif  // QT_CONFIG(thread) || defined(Q_QDOC)

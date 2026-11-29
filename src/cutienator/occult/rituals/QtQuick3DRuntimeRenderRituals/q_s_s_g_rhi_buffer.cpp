@@ -57,3 +57,58 @@ QRhiCommandBuffer::IndexFormat ritual_ZNK13QSSGRhiBuffer11indexFormatEv(
     const QSSGRhiBuffer *self) {
   return self->indexFormat();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSSGRhiContext & QSSGRhiBuffer::m_context
+extern "C" Q_DECL_EXPORT
+QSSGRhiContext *ritual_get_13QSSGRhiBuffer9m_context(QSSGRhiBuffer *self) {
+  return &(self->m_context);
+}
+
+//  reads the data member QRhiBuffer * QSSGRhiBuffer::m_buffer
+extern "C" Q_DECL_EXPORT
+QRhiBuffer *ritual_get_13QSSGRhiBuffer8m_buffer(QSSGRhiBuffer *self) {
+  return self->m_buffer;
+}
+
+//  writes the data member QRhiBuffer * QSSGRhiBuffer::m_buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGRhiBuffer8m_buffer(
+    QSSGRhiBuffer *self,
+    QRhiBuffer *value) {
+  self->m_buffer = value;
+}
+
+//  reads the data member quint32 QSSGRhiBuffer::m_stride
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_13QSSGRhiBuffer8m_stride(QSSGRhiBuffer *self) {
+  return self->m_stride;
+}
+
+//  writes the data member quint32 QSSGRhiBuffer::m_stride
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGRhiBuffer8m_stride(
+    QSSGRhiBuffer *self,
+    quint32 value) {
+  self->m_stride = value;
+}
+
+//  reads the data member QRhiCommandBuffer::IndexFormat
+//      QSSGRhiBuffer::m_indexFormat
+extern "C" Q_DECL_EXPORT
+QRhiCommandBuffer::IndexFormat ritual_get_13QSSGRhiBuffer13m_indexFormat(
+    QSSGRhiBuffer *self) {
+  return self->m_indexFormat;
+}
+
+//  writes the data member QRhiCommandBuffer::IndexFormat
+//      QSSGRhiBuffer::m_indexFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGRhiBuffer13m_indexFormat(
+    QSSGRhiBuffer *self,
+    QRhiCommandBuffer::IndexFormat value) {
+  self->m_indexFormat = value;
+}

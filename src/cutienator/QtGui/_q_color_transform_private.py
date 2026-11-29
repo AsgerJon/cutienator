@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
@@ -52,9 +55,10 @@ class QColorTransformPrivate(QSharedData):
   -----------
 
   Every function of Qt's QColorTransformPrivate that has a ritual and that
-  Python can call so far, 3 names in all: 'get', 'prepare', 'pcsAdapt'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 3 names in all: 'get', 'prepare', 'pcsAdapt'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QColorTransformPrivate that Python can read are attributes, 1 in all:
+  'colorMatrix'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,7 +70,7 @@ class QColorTransformPrivate(QSharedData):
   What has no ritual
   ------------------
 
-  8 of the 12 functions Qt declares: 3 a template; 3 leans on
+  8 of the 14 functions Qt declares: 3 a template; 3 leans on
   'QColorSpacePrivate; 2 Qt's library has no name for it, and its code in
   Qt's source does not compile apart from its file.
 
@@ -159,6 +163,12 @@ class QColorTransformPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColorTransformPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  colorMatrix = Field()
 
   #  Virtual Variables
 
@@ -166,9 +176,41 @@ class QColorTransformPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @colorMatrix.GET
+  def _getColorMatrix(self) -> QColorMatrix:
+    """
+    Reads Qt's data member 'QColorMatrix QColorTransformPrivate::colorMatrix'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QColorTransformPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColorMatrix QColorTransformPrivate::colorMatrix
+    address = self.uglySide.call(
+        'ritual_get_22QColorTransformPrivate11colorMatrix',
+    )
+    from . import QColorMatrix
+    return QColorMatrix._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @colorMatrix.SET
+  def _setColorMatrix(self, value: QColorMatrix) -> None:
+    """
+    Writes Qt's data member 'QColorMatrix
+    QColorTransformPrivate::colorMatrix'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QColorMatrix
+    if not isinstance(value, QColorMatrix):
+      raise TypeException('colorMatrix', value, QColorMatrix)
+    #  writes the data member QColorMatrix
+    #      QColorTransformPrivate::colorMatrix
+    self.uglySide.call(
+        'ritual_set_22QColorTransformPrivate11colorMatrix',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,9 +220,59 @@ class QColorTransformPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QColorTransformPrivate:
+    """
+    Gives a new QColorTransformPrivate made by Qt's copy constructor: a C++
+    QColorTransformPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QColorTransformPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QColorTransformPrivate:
+    """As '__copy__': C++ copies a QColorTransformPrivate whole."""
+    return QColorTransformPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QColorTransformPrivate::QColorTransformPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolortransformprivate.html#QColorTransformPrivate
+    """
+    #  QColorTransformPrivate::QColorTransformPrivate()
+    self._noteCreation(QColorTransformPrivate, lambda: Rituals.call(
+        'ritual_ZN22QColorTransformPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QColorTransformPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QColorTransformPrivate::QColorTransformPrivate(const
+    QColorTransformPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolortransformprivate.html#QColorTransformPrivate
+
+    Parameters
+    ----------
+
+    other : QColorTransformPrivate
+      Passed on as a value: Qt reads the C++ QColorTransformPrivate, which
+      stays Python's own.
+    """
+    #  QColorTransformPrivate::QColorTransformPrivate(const
+    #      QColorTransformPrivate &other)
+    self._noteCreation(QColorTransformPrivate, lambda: Rituals.call(
+        'ritual_ZN22QColorTransformPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

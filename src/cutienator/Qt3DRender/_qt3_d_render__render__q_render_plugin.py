@@ -18,6 +18,8 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -45,8 +47,8 @@ class QRenderPlugin(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DRender::Render::QRenderPlugin that has a ritual
   and that Python can call so far, 3 names in all: 'registerBackendTypes',
-  'unregisterBackendTypes', 'unregisterBackendType'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'unregisterBackendTypes', 'unregisterBackendType'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,6 +144,21 @@ class QRenderPlugin(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::QRenderPlugin::QRenderPlugin()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-qrenderplugin.html#QRenderPlugin
+    """
+    #  Qt3DRender::Render::QRenderPlugin::QRenderPlugin()
+    self._noteCreation(QRenderPlugin, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render13QRenderPluginC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,3 +298,17 @@ class QRenderPlugin(CuteMixin, metaclass=MetaCute):
         "t *aspect, const QMetaObject &obj, const "
         "Qt3DCore::QBackendNodeMapperPtr &functor)': names "
         "'Qt3DCore::QBackendNodeMapperPtr', which has no cute class yet.")
+
+
+#  Qt's 'QList<Qt3DRender::Render::QRenderPlugin *>': the list of
+#  Qt3DRender::Render::QRenderPlugin, which 'QList[QRenderPlugin]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  Qt3DRender::Render::QRenderPlugin.
+QList.createKind(
+    QRenderPlugin, 'address',
+    make='ritual_list_make_Qt3DRender__Render__QRenderPlugin_ptr',
+    add='ritual_list_add_Qt3DRender__Render__QRenderPlugin_ptr',
+    size='ritual_list_size_Qt3DRender__Render__QRenderPlugin_ptr',
+    at='ritual_list_at_Qt3DRender__Render__QRenderPlugin_ptr',
+    drop='ritual_list_drop_Qt3DRender__Render__QRenderPlugin_ptr',
+)

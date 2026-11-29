@@ -101,3 +101,147 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QGeoMapTypePrivateD1Ev(QGeoMapTypePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoMapTypePrivate::QGeoMapTypePrivate(const QGeoMapTypePrivate &other)
+extern "C" Q_DECL_EXPORT
+QGeoMapTypePrivate *ritual_ZN18QGeoMapTypePrivateC1ERKS_(
+    const QGeoMapTypePrivate *other) {
+  return new QGeoMapTypePrivate(*other);
+}
+
+//  reads the data member QString QGeoMapTypePrivate::name_
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QGeoMapTypePrivate5name_(QGeoMapTypePrivate *self) {
+  return new QString(self->name_);
+}
+
+//  writes the data member QString QGeoMapTypePrivate::name_
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoMapTypePrivate5name_(
+    QGeoMapTypePrivate *self,
+    const QString *value) {
+  self->name_ = *value;
+}
+
+//  reads the data member QString QGeoMapTypePrivate::description_
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QGeoMapTypePrivate12description_(
+    QGeoMapTypePrivate *self) {
+  return new QString(self->description_);
+}
+
+//  writes the data member QString QGeoMapTypePrivate::description_
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoMapTypePrivate12description_(
+    QGeoMapTypePrivate *self,
+    const QString *value) {
+  self->description_ = *value;
+}
+
+//  reads the data member QByteArray QGeoMapTypePrivate::pluginName_
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QGeoMapTypePrivate11pluginName_(
+    QGeoMapTypePrivate *self) {
+  return &self->pluginName_;
+}
+
+//  writes the data member QByteArray QGeoMapTypePrivate::pluginName_
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoMapTypePrivate11pluginName_(
+    QGeoMapTypePrivate *self,
+    const QByteArray *value) {
+  self->pluginName_ = *value;
+}
+
+//  reads the data member QGeoCameraCapabilities
+//      QGeoMapTypePrivate::cameraCapabilities_
+extern "C" Q_DECL_EXPORT
+QGeoCameraCapabilities *ritual_get_18QGeoMapTypePrivate19cameraCapabilities_(
+    QGeoMapTypePrivate *self) {
+  return &self->cameraCapabilities_;
+}
+
+//  writes the data member QGeoCameraCapabilities
+//      QGeoMapTypePrivate::cameraCapabilities_
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoMapTypePrivate19cameraCapabilities_(
+    QGeoMapTypePrivate *self,
+    const QGeoCameraCapabilities *value) {
+  self->cameraCapabilities_ = *value;
+}
+
+//  reads the data member QVariantMap QGeoMapTypePrivate::metadata_
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_18QGeoMapTypePrivate9metadata_(
+    QGeoMapTypePrivate *self) {
+  return &self->metadata_;
+}
+
+//  writes the data member QVariantMap QGeoMapTypePrivate::metadata_
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoMapTypePrivate9metadata_(
+    QGeoMapTypePrivate *self,
+    const QMap<QString, QVariant> *value) {
+  self->metadata_ = *value;
+}
+
+//  reads the data member QGeoMapType::MapStyle QGeoMapTypePrivate::style_
+extern "C" Q_DECL_EXPORT
+QGeoMapType::MapStyle ritual_get_18QGeoMapTypePrivate6style_(
+    QGeoMapTypePrivate *self) {
+  return self->style_;
+}
+
+//  writes the data member QGeoMapType::MapStyle QGeoMapTypePrivate::style_
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoMapTypePrivate6style_(
+    QGeoMapTypePrivate *self,
+    QGeoMapType::MapStyle value) {
+  self->style_ = value;
+}
+
+//  reads the data member int QGeoMapTypePrivate::mapId_
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QGeoMapTypePrivate6mapId_(QGeoMapTypePrivate *self) {
+  return self->mapId_;
+}
+
+//  writes the data member int QGeoMapTypePrivate::mapId_
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoMapTypePrivate6mapId_(
+    QGeoMapTypePrivate *self,
+    int value) {
+  self->mapId_ = value;
+}
+
+//  reads the data member bool QGeoMapTypePrivate::mobile_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QGeoMapTypePrivate7mobile_(QGeoMapTypePrivate *self) {
+  return self->mobile_;
+}
+
+//  writes the data member bool QGeoMapTypePrivate::mobile_
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoMapTypePrivate7mobile_(
+    QGeoMapTypePrivate *self,
+    bool value) {
+  self->mobile_ = value;
+}
+
+//  reads the data member bool QGeoMapTypePrivate::night_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QGeoMapTypePrivate6night_(QGeoMapTypePrivate *self) {
+  return self->night_;
+}
+
+//  writes the data member bool QGeoMapTypePrivate::night_
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoMapTypePrivate6night_(
+    QGeoMapTypePrivate *self,
+    bool value) {
+  self->night_ = value;
+}

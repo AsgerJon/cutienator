@@ -14,6 +14,16 @@
     "ritual_ZN13QQmlGuardImpl9setObjectEP7QObject": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK13QQmlGuardImpl6isNullEv": ["bool", "address"]
+    "ritual_ZNK13QQmlGuardImpl6isNullEv": ["bool", "address"],
+    "ritual_get_13QQmlGuardImpl1o": ["address", "address"],
+    "ritual_set_13QQmlGuardImpl1o": ["nothing", "address", "address"],
+    "ritual_get_13QQmlGuardImpl4next": ["address", "address"],
+    "ritual_set_13QQmlGuardImpl4next": ["nothing", "address", "address"],
+    "ritual_get_13QQmlGuardImpl4prev": ["address", "address"],
+    "ritual_set_13QQmlGuardImpl4prev": ["nothing", "address", "address"],
+    "ritual_get_13QQmlGuardImpl15objectDestroyed": ["address", "address"],
+    "ritual_set_13QQmlGuardImpl15objectDestroyed": [
+      "nothing", "address", "address"
+    ]
   }
 }

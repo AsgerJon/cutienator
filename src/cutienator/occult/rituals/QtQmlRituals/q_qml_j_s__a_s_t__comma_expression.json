@@ -28,6 +28,20 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST15CommaExpression18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15CommaExpression4left": ["address", "address"],
+    "ritual_set_6QQmlJS3AST15CommaExpression4left": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15CommaExpression5right": ["address", "address"],
+    "ritual_set_6QQmlJS3AST15CommaExpression5right": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15CommaExpression10commaToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15CommaExpression10commaToken": [
+      "nothing", "address", "address"
     ]
   }
 }

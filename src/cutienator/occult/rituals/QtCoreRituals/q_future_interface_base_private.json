@@ -36,6 +36,96 @@
     ],
     "ritual_ZN27QFutureInterfaceBasePrivate8setStateEN20QFutureInterfaceBase5StateE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate17outputConnections": [
+      "address", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate17outputConnections": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate12progressTime": [
+      "address", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate12progressTime": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate8runnable": [
+      "address", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate8runnable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate6m_pool": ["address", "address"],
+    "ritual_set_27QFutureInterfaceBasePrivate6m_pool": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate16continuationData": [
+      "address", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate16continuationData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate18nonConcludedParent": [
+      "address", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate18nonConcludedParent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate8refCount": [
+      "address", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate8refCount": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate5state": ["address", "address"],
+    "ritual_set_27QFutureInterfaceBasePrivate5state": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate15m_progressValue": [
+      "int", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate15m_progressValue": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate21m_expectedResultCount": [
+      "int", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate21m_expectedResultCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate11launchAsync": [
+      "bool", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate11launchAsync": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate7isValid": ["bool", "address"],
+    "ritual_set_27QFutureInterfaceBasePrivate7isValid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate12hasException": [
+      "bool", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate12hasException": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate20addResultsIfCanceled": [
+      "bool", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate20addResultsIfCanceled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate20continuationExecuted": [
+      "bool", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate20continuationExecuted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QFutureInterfaceBasePrivate16continuationType": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QFutureInterfaceBasePrivate16continuationType": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

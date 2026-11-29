@@ -6,6 +6,43 @@
   ],
   "sigils": {
     "ritual_ZN20Bars3DChangeBitFieldC1Ev": ["address"],
-    "ritual_ZN20Bars3DChangeBitFieldD1Ev": ["nothing", "address"]
+    "ritual_ZN20Bars3DChangeBitFieldD1Ev": ["nothing", "address"],
+    "ritual_ZN20Bars3DChangeBitFieldC1ERKS_": ["address", "address"],
+    "ritual_get_20Bars3DChangeBitField25multiSeriesScalingChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_20Bars3DChangeBitField25multiSeriesScalingChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Bars3DChangeBitField15barSpecsChanged": ["bool", "address"],
+    "ritual_set_20Bars3DChangeBitField15barSpecsChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Bars3DChangeBitField18selectedBarChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_20Bars3DChangeBitField18selectedBarChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Bars3DChangeBitField11rowsChanged": ["bool", "address"],
+    "ritual_set_20Bars3DChangeBitField11rowsChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Bars3DChangeBitField11itemChanged": ["bool", "address"],
+    "ritual_set_20Bars3DChangeBitField11itemChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Bars3DChangeBitField17floorLevelChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_20Bars3DChangeBitField17floorLevelChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20Bars3DChangeBitField22barSeriesMarginChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_20Bars3DChangeBitField22barSeriesMarginChanged": [
+      "nothing", "address", "bool"
+    ]
   }
 }

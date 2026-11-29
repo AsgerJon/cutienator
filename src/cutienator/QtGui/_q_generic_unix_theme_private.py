@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QPlatformThemePrivate
@@ -37,7 +40,9 @@ class QGenericUnixThemePrivate(QPlatformThemePrivate):
   -----------
 
   No function of Qt's QGenericUnixThemePrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGenericUnixThemePrivate that Python can read are attributes, 2 in all:
+  'systemFont', 'fixedFont'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +87,13 @@ class QGenericUnixThemePrivate(QPlatformThemePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGenericUnixThemePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  systemFont = Field()
+  fixedFont = Field()
 
   #  Virtual Variables
 
@@ -89,9 +101,51 @@ class QGenericUnixThemePrivate(QPlatformThemePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @systemFont.GET
+  def _getSystemFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QGenericUnixThemePrivate::systemFont'.
+    """
+    #  reads the data member const QFont QGenericUnixThemePrivate::systemFont
+    address = self.uglySide.call(
+        'ritual_get_24QGenericUnixThemePrivate10systemFont',
+    )
+    from . import QFont
+    return QFont._cuteOwning(address)
+
+  @fixedFont.GET
+  def _getFixedFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QGenericUnixThemePrivate::fixedFont' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGenericUnixThemePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QFont QGenericUnixThemePrivate::fixedFont
+    address = self.uglySide.call(
+        'ritual_get_24QGenericUnixThemePrivate9fixedFont',
+    )
+    from . import QFont
+    return QFont._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fixedFont.SET
+  def _setFixedFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QGenericUnixThemePrivate::fixedFont'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('fixedFont', value, QFont)
+    #  writes the data member QFont QGenericUnixThemePrivate::fixedFont
+    self.uglySide.call(
+        'ritual_set_24QGenericUnixThemePrivate9fixedFont',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +154,18 @@ class QGenericUnixThemePrivate(QPlatformThemePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGenericUnixThemePrivate:
+    """
+    Gives a new QGenericUnixThemePrivate made by Qt's copy constructor: a C++
+    QGenericUnixThemePrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGenericUnixThemePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGenericUnixThemePrivate:
+    """As '__copy__': C++ copies a QGenericUnixThemePrivate whole."""
+    return QGenericUnixThemePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +184,29 @@ class QGenericUnixThemePrivate(QPlatformThemePrivate):
     #  QGenericUnixThemePrivate::QGenericUnixThemePrivate()
     self._noteCreation(QGenericUnixThemePrivate, lambda: Rituals.call(
         'ritual_ZN24QGenericUnixThemePrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGenericUnixThemePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGenericUnixThemePrivate::QGenericUnixThemePrivate(const
+    QGenericUnixThemePrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgenericunixthemeprivate.html
+
+    Parameters
+    ----------
+
+    other : QGenericUnixThemePrivate
+      Passed on as a value: Qt reads the C++ QGenericUnixThemePrivate, which
+      stays Python's own.
+    """
+    #  QGenericUnixThemePrivate::QGenericUnixThemePrivate(const
+    #      QGenericUnixThemePrivate &other)
+    self._noteCreation(QGenericUnixThemePrivate, lambda: Rituals.call(
+        'ritual_ZN24QGenericUnixThemePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

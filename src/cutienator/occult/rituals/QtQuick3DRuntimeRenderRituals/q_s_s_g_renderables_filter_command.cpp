@@ -27,3 +27,47 @@ void ritual_ZN28QSSGRenderablesFilterCommandD1Ev(
     QSSGRenderablesFilterCommand *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderablesFilterCommand::QSSGRenderablesFilterCommand(const
+//      QSSGRenderablesFilterCommand &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderablesFilterCommand *ritual_ZN28QSSGRenderablesFilterCommandC1ERKS_(
+    const QSSGRenderablesFilterCommand *other) {
+  return new QSSGRenderablesFilterCommand(*other);
+}
+
+//  reads the data member quint32 QSSGRenderablesFilterCommand::layerMask
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_28QSSGRenderablesFilterCommand9layerMask(
+    QSSGRenderablesFilterCommand *self) {
+  return self->layerMask;
+}
+
+//  writes the data member quint32 QSSGRenderablesFilterCommand::layerMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderablesFilterCommand9layerMask(
+    QSSGRenderablesFilterCommand *self,
+    quint32 value) {
+  self->layerMask = value;
+}
+
+//  reads the data member RenderableTypeT
+//      QSSGRenderablesFilterCommand::renderableTypes
+extern "C" Q_DECL_EXPORT
+QSSGRenderablesFilterCommand::RenderableTypeT ritual_get_28QSSGRenderablesFilterCommand15renderableTypes(
+    QSSGRenderablesFilterCommand *self) {
+  return self->renderableTypes;
+}
+
+//  writes the data member RenderableTypeT
+//      QSSGRenderablesFilterCommand::renderableTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderablesFilterCommand15renderableTypes(
+    QSSGRenderablesFilterCommand *self,
+    QSSGRenderablesFilterCommand::RenderableTypeT value) {
+  self->renderableTypes = value;
+}

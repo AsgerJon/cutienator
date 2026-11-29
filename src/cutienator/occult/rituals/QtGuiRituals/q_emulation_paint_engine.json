@@ -132,6 +132,10 @@
     ],
     "ritual_own_ZNK21QEmulationPaintEngine5flagsEv": [
       "unsigned int", "address"
+    ],
+    "ritual_get_21QEmulationPaintEngine11real_engine": ["address", "address"],
+    "ritual_set_21QEmulationPaintEngine11real_engine": [
+      "nothing", "address", "address"
     ]
   }
 }

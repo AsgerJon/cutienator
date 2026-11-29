@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class TimeoutTransition(QSignalTransition, QQmlParserStatus):
   Every function of Qt's TimeoutTransition that has a ritual and that Python
   can call so far, 6 names in all: 'metaObject', 'tr', 'timeout',
   'setTimeout', 'classBegin', 'componentComplete'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  TimeoutTransition that Python can read are attributes, 1 in all: 'm_timer';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -170,12 +174,28 @@ class TimeoutTransition(QSignalTransition, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's TimeoutTransition, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_timer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_timer.GET
+  def _getM_timer(self) -> Optional[QTimer]:
+    """
+    Reads Qt's data member 'QTimer * TimeoutTransition::m_timer'.
+    """
+    #  reads the data member QTimer * TimeoutTransition::m_timer
+    address = self.uglySide.call('ritual_get_17TimeoutTransition7m_timer')
+    from ..QtCore import QTimer
+    return QTimer._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -209,6 +229,20 @@ class TimeoutTransition(QSignalTransition, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_timer.SET
+  def _setM_timer(self, value: QTimer) -> None:
+    """
+    Writes Qt's data member 'QTimer * TimeoutTransition::m_timer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTimer
+    if not isinstance(value, (QTimer, NoneType)):
+      raise TypeException('m_timer', value, QTimer, NoneType)
+    #  writes the data member QTimer * TimeoutTransition::m_timer
+    self.uglySide.call(
+        'ritual_set_17TimeoutTransition7m_timer', self._addressOf(value),
+    )
 
   @overload(int)
   def setTimeout(self, timeout: int) -> None:

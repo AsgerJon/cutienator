@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QBlendEquationForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QBlendEquationForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QBlendEquationForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QBlendEquationForeign yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class QBlendEquationForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,9 +105,59 @@ class QBlendEquationForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBlendEquationForeign:
+    """
+    Gives a new QBlendEquationForeign made by Qt's copy constructor: a C++
+    QBlendEquationForeign of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QBlendEquationForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QBlendEquationForeign:
+    """As '__copy__': C++ copies a QBlendEquationForeign whole."""
+    return QBlendEquationForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QBlendEquationForeign::QBlendEquationForeign()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qblendequationforeign.html#QBlendEquationForeign
+    """
+    #  QBlendEquationForeign::QBlendEquationForeign()
+    self._noteCreation(QBlendEquationForeign, lambda: Rituals.call(
+        'ritual_ZN21QBlendEquationForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QBlendEquationForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QBlendEquationForeign::QBlendEquationForeign(const QBlendEquationForeign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qblendequationforeign.html#QBlendEquationForeign
+
+    Parameters
+    ----------
+
+    other : QBlendEquationForeign
+      Passed on as a value: Qt reads the C++ QBlendEquationForeign, which
+      stays Python's own.
+    """
+    #  QBlendEquationForeign::QBlendEquationForeign(const
+    #      QBlendEquationForeign &other)
+    self._noteCreation(QBlendEquationForeign, lambda: Rituals.call(
+        'ritual_ZN21QBlendEquationForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN25QCDistanceFieldGlyphCache15GlyphCacheValueD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QCDistanceFieldGlyphCache15GlyphCacheValueC1Ev": ["address"],
+    "ritual_ZN25QCDistanceFieldGlyphCache15GlyphCacheValueC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache15GlyphCacheValue4runs": [
+      "address", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache15GlyphCacheValue4runs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache15GlyphCacheValue4rect": [
+      "address", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache15GlyphCacheValue4rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache15GlyphCacheValue12usageCounter": [
+      "int", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache15GlyphCacheValue12usageCounter": [
+      "nothing", "address", "int"
     ]
   }
 }

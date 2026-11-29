@@ -93,3 +93,43 @@ bool ritual_take_Qt3DInput_QActionInputPrivate(
     void *call) {
   return static_cast<CuteQt3DInput_QActionInputPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<int>
+//      Qt3DInput::QActionInputPrivate::m_buttons
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_9Qt3DInput19QActionInputPrivate9m_buttons(
+    Qt3DInput::QActionInputPrivate *self) {
+  return &self->m_buttons;
+}
+
+//  writes the data member QList<int>
+//      Qt3DInput::QActionInputPrivate::m_buttons
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput19QActionInputPrivate9m_buttons(
+    Qt3DInput::QActionInputPrivate *self,
+    const QList<int> *value) {
+  self->m_buttons = *value;
+}
+
+//  reads the data member QAbstractPhysicalDevice *
+//      Qt3DInput::QActionInputPrivate::m_sourceDevice
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QAbstractPhysicalDevice *ritual_get_9Qt3DInput19QActionInputPrivate14m_sourceDevice(
+    Qt3DInput::QActionInputPrivate *self) {
+  return self->m_sourceDevice;
+}
+
+//  writes the data member QAbstractPhysicalDevice *
+//      Qt3DInput::QActionInputPrivate::m_sourceDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput19QActionInputPrivate14m_sourceDevice(
+    Qt3DInput::QActionInputPrivate *self,
+    Qt3DInput::QAbstractPhysicalDevice *value) {
+  self->m_sourceDevice = value;
+}

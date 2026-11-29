@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,10 @@ class ClearBuffers(Qt3DRender.Render.FrameGraphNode):
   and that Python can call so far, 8 names in all: 'type', 'clearDepthValue',
   'clearStencilValue', 'bufferId', 'clearColor', 'clearColorAsColor',
   'clearsAllColorBuffers', 'syncFromFrontEnd'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::ClearBuffers that Python can read are attributes, 6 in
+  all: 'm_type', 'm_clearColorAsColor', 'm_clearColor', 'm_clearDepthValue',
+  'm_clearStencilValue', 'm_colorBufferId'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -80,12 +85,109 @@ class ClearBuffers(Qt3DRender.Render.FrameGraphNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::ClearBuffers, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_type = Field()
+  m_clearColorAsColor = Field()
+  m_clearColor = Field()
+  m_clearDepthValue = Field()
+  m_clearStencilValue = Field()
+  m_colorBufferId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Qt3DRender.QClearBuffers.BufferType:
+    """
+    Reads Qt's data member 'Qt3DRender::QClearBuffers::BufferType
+    Qt3DRender::Render::ClearBuffers::m_type'.
+    """
+    #  reads the data member QClearBuffers::BufferType
+    #      Qt3DRender::Render::ClearBuffers::m_type
+    return Qt3DRender.QClearBuffers.BufferType(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12ClearBuffers6m_type',
+    ))
+
+  @m_clearColorAsColor.GET
+  def _getM_clearColorAsColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    Qt3DRender::Render::ClearBuffers::m_clearColorAsColor' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::ClearBuffers. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QColor
+    #      Qt3DRender::Render::ClearBuffers::m_clearColorAsColor
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12ClearBuffers19m_clearColorAsColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_clearColor.GET
+  def _getM_clearColor(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D
+    Qt3DRender::Render::ClearBuffers::m_clearColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::ClearBuffers. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector4D
+    #      Qt3DRender::Render::ClearBuffers::m_clearColor
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12ClearBuffers12m_clearColor',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @m_clearDepthValue.GET
+  def _getM_clearDepthValue(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::Render::ClearBuffers::m_clearDepthValue'.
+    """
+    #  reads the data member float
+    #      Qt3DRender::Render::ClearBuffers::m_clearDepthValue
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12ClearBuffers17m_clearDepthValue',
+    )
+
+  @m_clearStencilValue.GET
+  def _getM_clearStencilValue(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::Render::ClearBuffers::m_clearStencilValue'.
+    """
+    #  reads the data member int
+    #      Qt3DRender::Render::ClearBuffers::m_clearStencilValue
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12ClearBuffers19m_clearStencilValue',
+    )
+
+  @m_colorBufferId.GET
+  def _getM_colorBufferId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::ClearBuffers::m_colorBufferId' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::ClearBuffers. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::ClearBuffers::m_colorBufferId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12ClearBuffers15m_colorBufferId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
 
   def type(self) -> Qt3DRender.QClearBuffers.BufferType:
     """
@@ -215,6 +317,104 @@ class ClearBuffers(Qt3DRender.Render.FrameGraphNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: Qt3DRender.QClearBuffers.BufferType) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QClearBuffers::BufferType
+    Qt3DRender::Render::ClearBuffers::m_type'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QClearBuffers.BufferType):
+      raise TypeException(
+          'm_type', value, Qt3DRender.QClearBuffers.BufferType)
+    #  writes the data member QClearBuffers::BufferType
+    #      Qt3DRender::Render::ClearBuffers::m_type
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12ClearBuffers6m_type', value.value,
+    )
+
+  @m_clearColorAsColor.SET
+  def _setM_clearColorAsColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    Qt3DRender::Render::ClearBuffers::m_clearColorAsColor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_clearColorAsColor', value, QColor)
+    #  writes the data member QColor
+    #      Qt3DRender::Render::ClearBuffers::m_clearColorAsColor
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12ClearBuffers19m_clearColorAsColor',
+        self._valueOf(value),
+    )
+
+  @m_clearColor.SET
+  def _setM_clearColor(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D
+    Qt3DRender::Render::ClearBuffers::m_clearColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_clearColor', value, QVector4D)
+    #  writes the data member QVector4D
+    #      Qt3DRender::Render::ClearBuffers::m_clearColor
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12ClearBuffers12m_clearColor',
+        self._valueOf(value),
+    )
+
+  @m_clearDepthValue.SET
+  def _setM_clearDepthValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::Render::ClearBuffers::m_clearDepthValue'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_clearDepthValue', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::Render::ClearBuffers::m_clearDepthValue
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12ClearBuffers17m_clearDepthValue',
+        value,
+    )
+
+  @m_clearStencilValue.SET
+  def _setM_clearStencilValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::Render::ClearBuffers::m_clearStencilValue'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_clearStencilValue', value, int)
+    #  writes the data member int
+    #      Qt3DRender::Render::ClearBuffers::m_clearStencilValue
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12ClearBuffers19m_clearStencilValue',
+        value,
+    )
+
+  @m_colorBufferId.SET
+  def _setM_colorBufferId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::ClearBuffers::m_colorBufferId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_colorBufferId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::ClearBuffers::m_colorBufferId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12ClearBuffers15m_colorBufferId',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

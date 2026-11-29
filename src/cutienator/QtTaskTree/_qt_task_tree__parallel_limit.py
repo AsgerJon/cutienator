@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -32,7 +33,7 @@ class ParallelLimit(QtTaskTree.ExecutionMode):
   -----------
 
   No function of Qt's QtTaskTree::ParallelLimit yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,6 +97,18 @@ class ParallelLimit(QtTaskTree.ExecutionMode):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ParallelLimit:
+    """
+    Gives a new QtTaskTree::ParallelLimit made by Qt's copy constructor: a
+    C++ QtTaskTree::ParallelLimit of its own, which Python owns, holding what
+    this one holds.
+    """
+    return ParallelLimit(self)
+
+  def __deepcopy__(self, memo: dict) -> ParallelLimit:
+    """As '__copy__': C++ copies a QtTaskTree::ParallelLimit whole."""
+    return ParallelLimit(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,6 +132,29 @@ class ParallelLimit(QtTaskTree.ExecutionMode):
     #  QtTaskTree::ParallelLimit::ParallelLimit(int limit)
     self._noteCreation(ParallelLimit, lambda: Rituals.call(
         'ritual_ZN10QtTaskTree13ParallelLimitC1Ei', limit,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ParallelLimit) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtTaskTree::ParallelLimit::ParallelLimit(const QtTaskTree::ParallelLimit
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-parallellimit.html#ParallelLimit
+
+    Parameters
+    ----------
+
+    other : ParallelLimit
+      Passed on as a value: Qt reads the C++ QtTaskTree::ParallelLimit, which
+      stays Python's own.
+    """
+    #  QtTaskTree::ParallelLimit::ParallelLimit(const
+    #      QtTaskTree::ParallelLimit &other)
+    self._noteCreation(ParallelLimit, lambda: Rituals.call(
+        'ritual_ZN10QtTaskTree13ParallelLimitC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

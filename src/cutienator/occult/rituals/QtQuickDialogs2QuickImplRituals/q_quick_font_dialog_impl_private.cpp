@@ -528,3 +528,27 @@ void ritual_own_ZN27QQuickFontDialogImplPrivate11handleClickEP20QQuickAbstractBu
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+#include <QtGui/qfont.h>
+
+//  reads the data member QFont QQuickFontDialogImplPrivate::currentFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_27QQuickFontDialogImplPrivate11currentFont(
+    QQuickFontDialogImplPrivate *self) {
+  return &self->currentFont;
+}
+
+//  writes the data member QFont QQuickFontDialogImplPrivate::currentFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickFontDialogImplPrivate11currentFont(
+    QQuickFontDialogImplPrivate *self,
+    const QFont *value) {
+  self->currentFont = *value;
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

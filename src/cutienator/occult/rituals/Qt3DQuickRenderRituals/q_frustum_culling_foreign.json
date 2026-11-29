@@ -8,6 +8,8 @@
     "ritual_ZN22QFrustumCullingForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QFrustumCullingForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN22QFrustumCullingForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN22QFrustumCullingForeignC1Ev": ["address"],
+    "ritual_ZN22QFrustumCullingForeignC1ERKS_": ["address", "address"]
   }
 }

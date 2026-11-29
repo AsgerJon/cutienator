@@ -9,6 +9,14 @@
     "ritual_ZN10QBrushDataC1ERKS_": ["address", "address"],
     "ritual_ZN10QBrushDataC1EOS_": ["address", "address"],
     "ritual_ZN10QBrushDataaSERKS_": ["address", "address", "address"],
-    "ritual_ZN10QBrushDataaSEOS_": ["address", "address", "address"]
+    "ritual_ZN10QBrushDataaSEOS_": ["address", "address", "address"],
+    "ritual_get_10QBrushData3ref": ["address", "address"],
+    "ritual_set_10QBrushData3ref": ["nothing", "address", "address"],
+    "ritual_get_10QBrushData5style": ["int", "address"],
+    "ritual_set_10QBrushData5style": ["nothing", "address", "int"],
+    "ritual_get_10QBrushData5color": ["address", "address"],
+    "ritual_set_10QBrushData5color": ["nothing", "address", "address"],
+    "ritual_get_10QBrushData9transform": ["address", "address"],
+    "ritual_set_10QBrushData9transform": ["nothing", "address", "address"]
   }
 }

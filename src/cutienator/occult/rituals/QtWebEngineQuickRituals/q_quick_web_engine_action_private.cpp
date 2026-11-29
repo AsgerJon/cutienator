@@ -117,3 +117,92 @@ void ritual_ZN28QQuickWebEngineActionPrivate7triggerEv(
     QQuickWebEngineActionPrivate *self) {
   self->trigger();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickWebEngineActionPrivate::QQuickWebEngineActionPrivate(const
+//      QQuickWebEngineActionPrivate &other)
+extern "C" Q_DECL_EXPORT
+QQuickWebEngineActionPrivate *ritual_ZN28QQuickWebEngineActionPrivateC1ERKS_(
+    const QQuickWebEngineActionPrivate *other) {
+  return new QQuickWebEngineActionPrivate(*other);
+}
+
+//  reads the data member QVariant QQuickWebEngineActionPrivate::m_data
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_28QQuickWebEngineActionPrivate6m_data(
+    QQuickWebEngineActionPrivate *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QVariant QQuickWebEngineActionPrivate::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickWebEngineActionPrivate6m_data(
+    QQuickWebEngineActionPrivate *self,
+    const QVariant *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QString QQuickWebEngineActionPrivate::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QQuickWebEngineActionPrivate6m_text(
+    QQuickWebEngineActionPrivate *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString QQuickWebEngineActionPrivate::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickWebEngineActionPrivate6m_text(
+    QQuickWebEngineActionPrivate *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QString QQuickWebEngineActionPrivate::m_iconName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QQuickWebEngineActionPrivate10m_iconName(
+    QQuickWebEngineActionPrivate *self) {
+  return new QString(self->m_iconName);
+}
+
+//  writes the data member QString QQuickWebEngineActionPrivate::m_iconName
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickWebEngineActionPrivate10m_iconName(
+    QQuickWebEngineActionPrivate *self,
+    const QString *value) {
+  self->m_iconName = *value;
+}
+
+//  reads the data member bool QQuickWebEngineActionPrivate::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickWebEngineActionPrivate9m_enabled(
+    QQuickWebEngineActionPrivate *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuickWebEngineActionPrivate::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickWebEngineActionPrivate9m_enabled(
+    QQuickWebEngineActionPrivate *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member QQuickWebEngineAction *
+//      QQuickWebEngineActionPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QQuickWebEngineAction *ritual_get_28QQuickWebEngineActionPrivate5q_ptr(
+    QQuickWebEngineActionPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QQuickWebEngineAction *
+//      QQuickWebEngineActionPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickWebEngineActionPrivate5q_ptr(
+    QQuickWebEngineActionPrivate *self,
+    QQuickWebEngineAction *value) {
+  self->q_ptr = value;
+}

@@ -5,6 +5,22 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN32QQmlPropertyCacheMethodArgumentsD1Ev": ["nothing", "address"]
+    "ritual_ZN32QQmlPropertyCacheMethodArgumentsD1Ev": ["nothing", "address"],
+    "ritual_ZN32QQmlPropertyCacheMethodArgumentsC1Ev": ["address"],
+    "ritual_ZN32QQmlPropertyCacheMethodArgumentsC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_32QQmlPropertyCacheMethodArguments4next": [
+      "address", "address"
+    ],
+    "ritual_set_32QQmlPropertyCacheMethodArguments4next": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQmlPropertyCacheMethodArguments5names": [
+      "address", "address"
+    ],
+    "ritual_set_32QQmlPropertyCacheMethodArguments5names": [
+      "nothing", "address", "address"
+    ]
   }
 }

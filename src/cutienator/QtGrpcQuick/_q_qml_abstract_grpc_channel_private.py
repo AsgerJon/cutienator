@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 
 
@@ -30,9 +33,8 @@ class QQmlAbstractGrpcChannelPrivate(QObjectPrivate):
   What exists
   -----------
 
-  No function of Qt's QQmlAbstractGrpcChannelPrivate yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QQmlAbstractGrpcChannelPrivate yet. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -86,6 +88,21 @@ class QQmlAbstractGrpcChannelPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlAbstractGrpcChannelPrivate::QQmlAbstractGrpcChannelPrivate()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlabstractgrpcchannelprivate.html
+    """
+    #  QQmlAbstractGrpcChannelPrivate::QQmlAbstractGrpcChannelPrivate()
+    self._noteCreation(QQmlAbstractGrpcChannelPrivate, lambda: Rituals.call(
+        'ritual_ZN30QQmlAbstractGrpcChannelPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

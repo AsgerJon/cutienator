@@ -125,3 +125,34 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN5QmlIR9ParameterD1Ev(QmlIR::Parameter *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QmlIR::Parameter::Parameter()
+extern "C" Q_DECL_EXPORT
+QmlIR::Parameter *ritual_ZN5QmlIR9ParameterC1Ev() {
+  return new QmlIR::Parameter();
+}
+
+//  QmlIR::Parameter::Parameter(const QmlIR::Parameter &other)
+extern "C" Q_DECL_EXPORT
+QmlIR::Parameter *ritual_ZN5QmlIR9ParameterC1ERKS0_(
+    const QmlIR::Parameter *other) {
+  return new QmlIR::Parameter(*other);
+}
+
+//  reads the data member Parameter * QmlIR::Parameter::next
+extern "C" Q_DECL_EXPORT
+QmlIR::Parameter *ritual_get_5QmlIR9Parameter4next(QmlIR::Parameter *self) {
+  return self->next;
+}
+
+//  writes the data member Parameter * QmlIR::Parameter::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR9Parameter4next(
+    QmlIR::Parameter *self,
+    QmlIR::Parameter *value) {
+  self->next = value;
+}

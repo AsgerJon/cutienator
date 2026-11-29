@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -38,7 +39,7 @@ class Camera(QSSGSceneDesc.Node):
   -----------
 
   No function of Qt's QSSGSceneDesc::Camera yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,6 +102,18 @@ class Camera(QSSGSceneDesc.Node):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Camera:
+    """
+    Gives a new QSSGSceneDesc::Camera made by Qt's copy constructor: a C++
+    QSSGSceneDesc::Camera of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Camera(self)
+
+  def __deepcopy__(self, memo: dict) -> Camera:
+    """As '__copy__': C++ copies a QSSGSceneDesc::Camera whole."""
+    return Camera(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +136,26 @@ class Camera(QSSGSceneDesc.Node):
     self._noteCreation(Camera, lambda: Rituals.call(
         'ritual_ZN13QSSGSceneDesc6CameraC1EN21QSSGRenderGraphObject4TypeE',
         rt.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Camera) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGSceneDesc::Camera::Camera(const
+    QSSGSceneDesc::Camera &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgscenedesc-camera.html#Camera
+
+    Parameters
+    ----------
+
+    other : Camera
+      Passed on as a value: Qt reads the C++ QSSGSceneDesc::Camera, which
+      stays Python's own.
+    """
+    #  QSSGSceneDesc::Camera::Camera(const QSSGSceneDesc::Camera &other)
+    self._noteCreation(Camera, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc6CameraC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

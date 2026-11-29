@@ -216,3 +216,17 @@ bool ritual_take_QPrintEngine(
 }
 
 #endif  // !defined(QT_NO_PRINTER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_PRINTER)
+
+//  QPrintEngine::QPrintEngine()
+extern "C" Q_DECL_EXPORT
+QPrintEngine *ritual_ZN12QPrintEngineC1Ev() {
+  return new CuteQPrintEngine();
+}
+
+#endif  // !defined(QT_NO_PRINTER)

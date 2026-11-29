@@ -161,3 +161,87 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QRingChunkD1Ev(QRingChunk *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QRingChunk::QRingChunk(const QRingChunk &other)
+extern "C" Q_DECL_EXPORT
+QRingChunk *ritual_ZN10QRingChunkC1ERKS_(const QRingChunk *other) {
+  return new QRingChunk(*other);
+}
+
+//  reads the data member QByteArray QRingChunk::chunk
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10QRingChunk5chunk(QRingChunk *self) {
+  return &self->chunk;
+}
+
+//  writes the data member QByteArray QRingChunk::chunk
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRingChunk5chunk(
+    QRingChunk *self,
+    const QByteArray *value) {
+  self->chunk = *value;
+}
+
+//  reads the data member qsizetype QRingChunk::headOffset
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_10QRingChunk10headOffset(QRingChunk *self) {
+  return self->headOffset;
+}
+
+//  writes the data member qsizetype QRingChunk::headOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRingChunk10headOffset(QRingChunk *self, qsizetype value) {
+  self->headOffset = value;
+}
+
+//  reads the data member qsizetype QRingChunk::tailOffset
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_10QRingChunk10tailOffset(QRingChunk *self) {
+  return self->tailOffset;
+}
+
+//  writes the data member qsizetype QRingChunk::tailOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRingChunk10tailOffset(QRingChunk *self, qsizetype value) {
+  self->tailOffset = value;
+}
+
+//  QList<QRingChunk>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRingChunk> *ritual_list_make_QRingChunk() {
+  return new QList<QRingChunk>();
+}
+
+//  void QList<QRingChunk>::append(const QRingChunk &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRingChunk(
+    QList<QRingChunk> *self,
+    const QRingChunk *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QRingChunk>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRingChunk(const QList<QRingChunk> *self) {
+  return self->size();
+}
+
+//  const QRingChunk &QList<QRingChunk>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QRingChunk *ritual_list_at_QRingChunk(
+    const QList<QRingChunk> *self,
+    long long index) {
+  return new QRingChunk(self->at(index));
+}
+
+//  QList<QRingChunk>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRingChunk(QList<QRingChunk> *self) {
+  delete self;
+}

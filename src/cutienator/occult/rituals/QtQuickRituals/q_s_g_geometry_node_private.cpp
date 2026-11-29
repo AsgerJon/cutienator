@@ -18,3 +18,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QSGGeometryNodePrivateD1Ev(QSGGeometryNodePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGGeometryNodePrivate::QSGGeometryNodePrivate(const
+//      QSGGeometryNodePrivate &other)
+extern "C" Q_DECL_EXPORT
+QSGGeometryNodePrivate *ritual_ZN22QSGGeometryNodePrivateC1ERKS_(
+    const QSGGeometryNodePrivate *other) {
+  return new QSGGeometryNodePrivate(*other);
+}

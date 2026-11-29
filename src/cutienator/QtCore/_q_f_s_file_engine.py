@@ -79,10 +79,12 @@ class QFSFileEngine(QAbstractFileEngine):
   - Qt's 'IteratorUniquePtr QFSFileEngine::beginEntryList(const QString
     &path, QDirListing::IteratorFlags filters, const QStringList
     &filterNames)': gives a type Python has no way to take yet.
-  - Qt's 'qint64 QFSFileEngine::read(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
-  - Qt's 'qint64 QFSFileEngine::readLine(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QFSFileEngine::read(char *data, qint64 maxlen)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
+  - Qt's 'qint64 QFSFileEngine::readLine(char *data, qint64 maxlen)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
   - Qt's 'bool QFSFileEngine::open(QIODevice::OpenMode flags, FILE *fh,
     QFile::FileHandleFlags handleFlags)': names 'FILE', which has no cute
     class yet.
@@ -805,9 +807,8 @@ class QFSFileEngine(QAbstractFileEngine):
       ritual = 'ritual_own_ZN13QFSFileEngine4linkERK7QString'
     return self.uglySide.call(ritual, newName)
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def write(self, data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def write(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QFSFileEngine::write(const char *data, qint64 len)'.
 
@@ -816,15 +817,13 @@ class QFSFileEngine(QAbstractFileEngine):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QFSFileEngine::write(const char *data, qint64 len)
     return self.uglySide.call(
-        'ritual_ZN13QFSFileEngine5writeEPKcx', self._bytesOf(data), len,
+        'ritual_ZN13QFSFileEngine5writeEPKcx', data, len(data),
     )
 
   @overload(QAbstractFileEngine)

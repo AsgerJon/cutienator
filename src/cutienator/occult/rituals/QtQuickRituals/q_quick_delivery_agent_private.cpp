@@ -821,3 +821,398 @@ void ritual_ZN26QQuickDeliveryAgentPrivate23deliverContextMenuEventEP17QContextM
     QContextMenuEvent *event) {
   self->deliverContextMenuEvent(event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member QQuickItem * QQuickDeliveryAgentPrivate::rootItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_26QQuickDeliveryAgentPrivate8rootItem(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->rootItem;
+}
+
+//  writes the data member QQuickItem * QQuickDeliveryAgentPrivate::rootItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate8rootItem(
+    QQuickDeliveryAgentPrivate *self,
+    QQuickItem *value) {
+  self->rootItem = value;
+}
+
+//  reads the data member QQuickItem *
+//      QQuickDeliveryAgentPrivate::activeFocusItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_26QQuickDeliveryAgentPrivate15activeFocusItem(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->activeFocusItem;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickDeliveryAgentPrivate::activeFocusItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate15activeFocusItem(
+    QQuickDeliveryAgentPrivate *self,
+    QQuickItem *value) {
+  self->activeFocusItem = value;
+}
+
+#if QT_CONFIG(quick_draganddrop)
+//  reads the data member QQuickDragGrabber *
+//      QQuickDeliveryAgentPrivate::dragGrabber
+extern "C" Q_DECL_EXPORT
+QQuickDragGrabber *ritual_get_26QQuickDeliveryAgentPrivate11dragGrabber(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->dragGrabber;
+}
+#endif  // QT_CONFIG(quick_draganddrop)
+
+#if QT_CONFIG(quick_draganddrop)
+//  writes the data member QQuickDragGrabber *
+//      QQuickDeliveryAgentPrivate::dragGrabber
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate11dragGrabber(
+    QQuickDeliveryAgentPrivate *self,
+    QQuickDragGrabber *value) {
+  self->dragGrabber = value;
+}
+#endif  // QT_CONFIG(quick_draganddrop)
+
+//  reads the data member QQuickItem *
+//      QQuickDeliveryAgentPrivate::lastUngrabbed
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_26QQuickDeliveryAgentPrivate13lastUngrabbed(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->lastUngrabbed;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickDeliveryAgentPrivate::lastUngrabbed
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate13lastUngrabbed(
+    QQuickDeliveryAgentPrivate *self,
+    QQuickItem *value) {
+  self->lastUngrabbed = value;
+}
+
+//  reads the data member HoverItems QQuickDeliveryAgentPrivate::hoverItems
+extern "C" Q_DECL_EXPORT
+QList<QQuickDeliveryAgentPrivate::HoverItemState> *ritual_get_26QQuickDeliveryAgentPrivate10hoverItems(
+    QQuickDeliveryAgentPrivate *self) {
+  return &self->hoverItems;
+}
+
+//  writes the data member HoverItems QQuickDeliveryAgentPrivate::hoverItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate10hoverItems(
+    QQuickDeliveryAgentPrivate *self,
+    const QList<QQuickDeliveryAgentPrivate::HoverItemState> *value) {
+  self->hoverItems = *value;
+}
+
+//  reads the data member QList<QQuickItem *>
+//      QQuickDeliveryAgentPrivate::hasFiltered
+extern "C" Q_DECL_EXPORT
+QList<QQuickItem *> *ritual_get_26QQuickDeliveryAgentPrivate11hasFiltered(
+    QQuickDeliveryAgentPrivate *self) {
+  return &self->hasFiltered;
+}
+
+//  writes the data member QList<QQuickItem *>
+//      QQuickDeliveryAgentPrivate::hasFiltered
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate11hasFiltered(
+    QQuickDeliveryAgentPrivate *self,
+    const QList<QQuickItem *> *value) {
+  self->hasFiltered = *value;
+}
+
+//  reads the data member QList<QQuickItem *>
+//      QQuickDeliveryAgentPrivate::skipDelivery
+extern "C" Q_DECL_EXPORT
+QList<QQuickItem *> *ritual_get_26QQuickDeliveryAgentPrivate12skipDelivery(
+    QQuickDeliveryAgentPrivate *self) {
+  return &self->skipDelivery;
+}
+
+//  writes the data member QList<QQuickItem *>
+//      QQuickDeliveryAgentPrivate::skipDelivery
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate12skipDelivery(
+    QQuickDeliveryAgentPrivate *self,
+    const QList<QQuickItem *> *value) {
+  self->skipDelivery = *value;
+}
+
+//  reads the data member uint QQuickDeliveryAgentPrivate::currentHoverId
+extern "C" Q_DECL_EXPORT
+uint ritual_get_26QQuickDeliveryAgentPrivate14currentHoverId(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->currentHoverId;
+}
+
+//  writes the data member uint QQuickDeliveryAgentPrivate::currentHoverId
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate14currentHoverId(
+    QQuickDeliveryAgentPrivate *self,
+    uint value) {
+  self->currentHoverId = value;
+}
+
+#if QT_CONFIG(wheelevent)
+//  reads the data member uint
+//      QQuickDeliveryAgentPrivate::lastWheelEventAccepted
+extern "C" Q_DECL_EXPORT
+uint ritual_get_26QQuickDeliveryAgentPrivate22lastWheelEventAccepted(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->lastWheelEventAccepted;
+}
+#endif  // QT_CONFIG(wheelevent)
+
+#if QT_CONFIG(wheelevent)
+//  writes the data member uint
+//      QQuickDeliveryAgentPrivate::lastWheelEventAccepted
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate22lastWheelEventAccepted(
+    QQuickDeliveryAgentPrivate *self,
+    uint value) {
+  self->lastWheelEventAccepted = value;
+}
+#endif  // QT_CONFIG(wheelevent)
+
+//  reads the data member uchar
+//      QQuickDeliveryAgentPrivate::compressedTouchCount
+extern "C" Q_DECL_EXPORT
+uchar ritual_get_26QQuickDeliveryAgentPrivate20compressedTouchCount(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->compressedTouchCount;
+}
+
+//  writes the data member uchar
+//      QQuickDeliveryAgentPrivate::compressedTouchCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate20compressedTouchCount(
+    QQuickDeliveryAgentPrivate *self,
+    uchar value) {
+  self->compressedTouchCount = value;
+}
+
+//  reads the data member bool
+//      QQuickDeliveryAgentPrivate::allowChildEventFiltering
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickDeliveryAgentPrivate24allowChildEventFiltering(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->allowChildEventFiltering;
+}
+
+//  writes the data member bool
+//      QQuickDeliveryAgentPrivate::allowChildEventFiltering
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate24allowChildEventFiltering(
+    QQuickDeliveryAgentPrivate *self,
+    bool value) {
+  self->allowChildEventFiltering = value;
+}
+
+//  reads the data member bool
+//      QQuickDeliveryAgentPrivate::hoveredLeafItemFound
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickDeliveryAgentPrivate20hoveredLeafItemFound(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->hoveredLeafItemFound;
+}
+
+//  writes the data member bool
+//      QQuickDeliveryAgentPrivate::hoveredLeafItemFound
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate20hoveredLeafItemFound(
+    QQuickDeliveryAgentPrivate *self,
+    bool value) {
+  self->hoveredLeafItemFound = value;
+}
+
+//  reads the data member bool QQuickDeliveryAgentPrivate::isSubsceneAgent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickDeliveryAgentPrivate15isSubsceneAgent(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->isSubsceneAgent;
+}
+
+//  writes the data member bool QQuickDeliveryAgentPrivate::isSubsceneAgent
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate15isSubsceneAgent(
+    QQuickDeliveryAgentPrivate *self,
+    bool value) {
+  self->isSubsceneAgent = value;
+}
+
+//  reads the data member int
+//      QQuickDeliveryAgentPrivate::frameSynchronousHoverInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuickDeliveryAgentPrivate29frameSynchronousHoverInterval(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->frameSynchronousHoverInterval;
+}
+
+//  writes the data member int
+//      QQuickDeliveryAgentPrivate::frameSynchronousHoverInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate29frameSynchronousHoverInterval(
+    QQuickDeliveryAgentPrivate *self,
+    int value) {
+  self->frameSynchronousHoverInterval = value;
+}
+
+//  reads the data member QElapsedTimer
+//      QQuickDeliveryAgentPrivate::frameSynchronousHoverTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_26QQuickDeliveryAgentPrivate26frameSynchronousHoverTimer(
+    QQuickDeliveryAgentPrivate *self) {
+  return &self->frameSynchronousHoverTimer;
+}
+
+//  writes the data member QElapsedTimer
+//      QQuickDeliveryAgentPrivate::frameSynchronousHoverTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate26frameSynchronousHoverTimer(
+    QQuickDeliveryAgentPrivate *self,
+    const QElapsedTimer *value) {
+  self->frameSynchronousHoverTimer = *value;
+}
+
+//  reads the data member Qt::FocusReason
+//      QQuickDeliveryAgentPrivate::lastFocusReason
+extern "C" Q_DECL_EXPORT
+Qt::FocusReason ritual_get_26QQuickDeliveryAgentPrivate15lastFocusReason(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->lastFocusReason;
+}
+
+//  writes the data member Qt::FocusReason
+//      QQuickDeliveryAgentPrivate::lastFocusReason
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate15lastFocusReason(
+    QQuickDeliveryAgentPrivate *self,
+    Qt::FocusReason value) {
+  self->lastFocusReason = value;
+}
+
+//  reads the data member int
+//      QQuickDeliveryAgentPrivate::pointerEventRecursionGuard
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuickDeliveryAgentPrivate26pointerEventRecursionGuard(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->pointerEventRecursionGuard;
+}
+
+//  writes the data member int
+//      QQuickDeliveryAgentPrivate::pointerEventRecursionGuard
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate26pointerEventRecursionGuard(
+    QQuickDeliveryAgentPrivate *self,
+    int value) {
+  self->pointerEventRecursionGuard = value;
+}
+
+//  reads the data member int QQuickDeliveryAgentPrivate::touchMouseId
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuickDeliveryAgentPrivate12touchMouseId(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->touchMouseId;
+}
+
+//  writes the data member int QQuickDeliveryAgentPrivate::touchMouseId
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate12touchMouseId(
+    QQuickDeliveryAgentPrivate *self,
+    int value) {
+  self->touchMouseId = value;
+}
+
+//  reads the data member const QPointingDevice *
+//      QQuickDeliveryAgentPrivate::touchMouseDevice
+extern "C" Q_DECL_EXPORT
+const QPointingDevice *ritual_get_26QQuickDeliveryAgentPrivate16touchMouseDevice(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->touchMouseDevice;
+}
+
+//  writes the data member const QPointingDevice *
+//      QQuickDeliveryAgentPrivate::touchMouseDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate16touchMouseDevice(
+    QQuickDeliveryAgentPrivate *self,
+    const QPointingDevice *value) {
+  self->touchMouseDevice = value;
+}
+
+//  reads the data member ulong
+//      QQuickDeliveryAgentPrivate::touchMousePressTimestamp
+extern "C" Q_DECL_EXPORT
+ulong ritual_get_26QQuickDeliveryAgentPrivate24touchMousePressTimestamp(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->touchMousePressTimestamp;
+}
+
+//  writes the data member ulong
+//      QQuickDeliveryAgentPrivate::touchMousePressTimestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate24touchMousePressTimestamp(
+    QQuickDeliveryAgentPrivate *self,
+    ulong value) {
+  self->touchMousePressTimestamp = value;
+}
+
+//  reads the data member QPoint
+//      QQuickDeliveryAgentPrivate::touchMousePressPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_26QQuickDeliveryAgentPrivate18touchMousePressPos(
+    QQuickDeliveryAgentPrivate *self) {
+  return &self->touchMousePressPos;
+}
+
+//  writes the data member QPoint
+//      QQuickDeliveryAgentPrivate::touchMousePressPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate18touchMousePressPos(
+    QQuickDeliveryAgentPrivate *self,
+    const QPoint *value) {
+  self->touchMousePressPos = *value;
+}
+
+//  reads the data member QQuickDeliveryAgent::Transform *
+//      QQuickDeliveryAgentPrivate::sceneTransform
+extern "C" Q_DECL_EXPORT
+QQuickDeliveryAgent::Transform *ritual_get_26QQuickDeliveryAgentPrivate14sceneTransform(
+    QQuickDeliveryAgentPrivate *self) {
+  return self->sceneTransform;
+}
+
+//  writes the data member QQuickDeliveryAgent::Transform *
+//      QQuickDeliveryAgentPrivate::sceneTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate14sceneTransform(
+    QQuickDeliveryAgentPrivate *self,
+    QQuickDeliveryAgent::Transform *value) {
+  self->sceneTransform = value;
+}
+
+//  reads the data member QPointF
+//      QQuickDeliveryAgentPrivate::lastMousePosition
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_26QQuickDeliveryAgentPrivate17lastMousePosition(
+    QQuickDeliveryAgentPrivate *self) {
+  return &self->lastMousePosition;
+}
+
+//  writes the data member QPointF
+//      QQuickDeliveryAgentPrivate::lastMousePosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate17lastMousePosition(
+    QQuickDeliveryAgentPrivate *self,
+    const QPointF *value) {
+  self->lastMousePosition = *value;
+}

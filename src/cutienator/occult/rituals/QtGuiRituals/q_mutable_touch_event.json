@@ -21,6 +21,7 @@
     "ritual_ZN18QMutableTouchEvent8addPointEP11QTouchEventRK11QEventPoint": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QMutableTouchEvent": ["bool", "address", "chars", "address"]
+    "ritual_take_QMutableTouchEvent": ["bool", "address", "chars", "address"],
+    "ritual_ZN18QMutableTouchEventC1ERKS_": ["address", "address"]
   }
 }

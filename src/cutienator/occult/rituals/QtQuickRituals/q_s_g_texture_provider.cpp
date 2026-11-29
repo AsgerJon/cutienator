@@ -247,3 +247,53 @@ bool ritual_take_QSGTextureProvider(
     void *call) {
   return static_cast<CuteQSGTextureProvider *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QSGTextureProvider::QSGTextureProvider()
+extern "C" Q_DECL_EXPORT
+QSGTextureProvider *ritual_ZN18QSGTextureProviderC1Ev() {
+  return new CuteQSGTextureProvider();
+}
+
+//  QList<QSGTextureProvider *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSGTextureProvider *> *ritual_list_make_QSGTextureProvider_ptr() {
+  return new QList<QSGTextureProvider *>();
+}
+
+//  void QList<QSGTextureProvider *>::append(const QSGTextureProvider *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSGTextureProvider_ptr(
+    QList<QSGTextureProvider *> *self,
+    QSGTextureProvider *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSGTextureProvider *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSGTextureProvider_ptr(
+    const QList<QSGTextureProvider *> *self) {
+  return self->size();
+}
+
+//  const QSGTextureProvider * &QList<QSGTextureProvider *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QSGTextureProvider *ritual_list_at_QSGTextureProvider_ptr(
+    const QList<QSGTextureProvider *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSGTextureProvider *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSGTextureProvider_ptr(
+    QList<QSGTextureProvider *> *self) {
+  delete self;
+}

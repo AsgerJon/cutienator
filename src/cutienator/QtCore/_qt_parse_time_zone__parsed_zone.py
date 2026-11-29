@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QDateTime, QtParseCommon
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
+from . import QDateTime, QDateTimePrivate, QtParseCommon
 
 
 class ParsedZone(QtParseCommon.ParsedText):
@@ -36,9 +42,10 @@ class ParsedZone(QtParseCommon.ParsedText):
   -----------
 
   Every function of Qt's QtParseTimeZone::ParsedZone that has a ritual and
-  that Python can call so far, 1 name in all: 'resolveType'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  that Python can call so far, 1 name in all: 'resolveType'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QtParseTimeZone::ParsedZone that Python can read are attributes, 2 in all:
+  'zone', 'timeType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,12 +90,46 @@ class ParsedZone(QtParseCommon.ParsedText):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtParseTimeZone::ParsedZone, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  zone = Field()
+  timeType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @zone.GET
+  def _getZone(self) -> QTimeZone:
+    """
+    Reads Qt's data member 'QTimeZone QtParseTimeZone::ParsedZone::zone' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QtParseTimeZone::ParsedZone. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QTimeZone QtParseTimeZone::ParsedZone::zone
+    address = self.uglySide.call(
+        'ritual_get_15QtParseTimeZone10ParsedZone4zone',
+    )
+    from . import QTimeZone
+    return QTimeZone._cuteInside(address, self)
+
+  @timeType.GET
+  def _getTimeType(self) -> QDateTimePrivate.DaylightStatus:
+    """
+    Reads Qt's data member 'QDateTimePrivate::DaylightStatus
+    QtParseTimeZone::ParsedZone::timeType'.
+    """
+    #  reads the data member QDateTimePrivate::DaylightStatus
+    #      QtParseTimeZone::ParsedZone::timeType
+    return QDateTimePrivate.DaylightStatus(self.uglySide.call(
+        'ritual_get_15QtParseTimeZone10ParsedZone8timeType',
+    ))
 
   def resolveType(self) -> QDateTime.TransitionResolution:
     """
@@ -116,6 +157,36 @@ class ParsedZone(QtParseCommon.ParsedText):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @zone.SET
+  def _setZone(self, value: QTimeZone) -> None:
+    """
+    Writes Qt's data member 'QTimeZone QtParseTimeZone::ParsedZone::zone'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTimeZone
+    if not isinstance(value, QTimeZone):
+      raise TypeException('zone', value, QTimeZone)
+    #  writes the data member QTimeZone QtParseTimeZone::ParsedZone::zone
+    self.uglySide.call(
+        'ritual_set_15QtParseTimeZone10ParsedZone4zone',
+        self._valueOf(value),
+    )
+
+  @timeType.SET
+  def _setTimeType(self, value: QDateTimePrivate.DaylightStatus) -> None:
+    """
+    Writes Qt's data member 'QDateTimePrivate::DaylightStatus
+    QtParseTimeZone::ParsedZone::timeType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDateTimePrivate.DaylightStatus):
+      raise TypeException('timeType', value, QDateTimePrivate.DaylightStatus)
+    #  writes the data member QDateTimePrivate::DaylightStatus
+    #      QtParseTimeZone::ParsedZone::timeType
+    self.uglySide.call(
+        'ritual_set_15QtParseTimeZone10ParsedZone8timeType', value.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,9 +195,60 @@ class ParsedZone(QtParseCommon.ParsedText):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ParsedZone:
+    """
+    Gives a new QtParseTimeZone::ParsedZone made by Qt's copy constructor: a
+    C++ QtParseTimeZone::ParsedZone of its own, which Python owns, holding
+    what this one holds.
+    """
+    return ParsedZone(self)
+
+  def __deepcopy__(self, memo: dict) -> ParsedZone:
+    """As '__copy__': C++ copies a QtParseTimeZone::ParsedZone whole."""
+    return ParsedZone(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtParseTimeZone::ParsedZone::ParsedZone()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtparsetimezone-parsedzone.html#ParsedZone
+    """
+    #  QtParseTimeZone::ParsedZone::ParsedZone()
+    self._noteCreation(ParsedZone, lambda: Rituals.call(
+        'ritual_ZN15QtParseTimeZone10ParsedZoneC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ParsedZone) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtParseTimeZone::ParsedZone::ParsedZone(const
+    QtParseTimeZone::ParsedZone &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtparsetimezone-parsedzone.html#ParsedZone
+
+    Parameters
+    ----------
+
+    other : ParsedZone
+      Passed on as a value: Qt reads the C++ QtParseTimeZone::ParsedZone,
+      which stays Python's own.
+    """
+    #  QtParseTimeZone::ParsedZone::ParsedZone(const
+    #      QtParseTimeZone::ParsedZone &other)
+    self._noteCreation(ParsedZone, lambda: Rituals.call(
+        'ritual_ZN15QtParseTimeZone10ParsedZoneC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,8 +50,9 @@ class QQuick3DQuaternionValueType(CuteMixin, metaclass=MetaCute):
   Every function of Qt's Qt3DCore::Quick::QQuick3DQuaternionValueType that
   has a ritual and that Python can call so far, 10 names in all: 'create',
   'toString', 'scalar', 'x', 'y', 'z', 'setScalar', 'setX', 'setY', 'setZ'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's Qt3DCore::Quick::QQuick3DQuaternionValueType that Python can read are
+  attributes, 1 in all: 'v'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +71,7 @@ class QQuick3DQuaternionValueType(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 16 functions Qt declares: 3 not a gap.
+  3 of the 18 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -142,12 +146,36 @@ class QQuick3DQuaternionValueType(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::Quick::QQuick3DQuaternionValueType,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  v = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @v.GET
+  def _getV(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion
+    Qt3DCore::Quick::QQuick3DQuaternionValueType::v' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DCore::Quick::QQuick3DQuaternionValueType. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQuaternion
+    #      Qt3DCore::Quick::QQuick3DQuaternionValueType::v
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Quick27QQuick3DQuaternionValueType1v',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
 
   def toString(self) -> str:
     """
@@ -223,6 +251,23 @@ class QQuick3DQuaternionValueType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @v.SET
+  def _setV(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion
+    Qt3DCore::Quick::QQuick3DQuaternionValueType::v'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('v', value, QQuaternion)
+    #  writes the data member QQuaternion
+    #      Qt3DCore::Quick::QQuick3DQuaternionValueType::v
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Quick27QQuick3DQuaternionValueType1v',
+        self._valueOf(value),
+    )
 
   @overload(float)
   def setScalar(self, scalar: float) -> None:
@@ -313,9 +358,64 @@ class QQuick3DQuaternionValueType(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuick3DQuaternionValueType:
+    """
+    Gives a new Qt3DCore::Quick::QQuick3DQuaternionValueType made by Qt's
+    copy constructor: a C++ Qt3DCore::Quick::QQuick3DQuaternionValueType of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QQuick3DQuaternionValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3DQuaternionValueType:
+    """As '__copy__': C++ copies a Qt3DCore::Quick::QQuick3DQuaternionValueType whole."""
+    return QQuick3DQuaternionValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::Quick::QQuick3DQuaternionValueType::
+    QQuick3DQuaternionValueType()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-qquick3dquaternionvaluetype.html
+    """
+    #  Qt3DCore::Quick::QQuick3DQuaternionValueType::
+    #      QQuick3DQuaternionValueType()
+    self._noteCreation(QQuick3DQuaternionValueType, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore5Quick27QQuick3DQuaternionValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3DQuaternionValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::Quick::QQuick3DQuaternionValueType::
+    QQuick3DQuaternionValueType(const
+    Qt3DCore::Quick::QQuick3DQuaternionValueType &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-qquick3dquaternionvaluetype.html
+
+    Parameters
+    ----------
+
+    other : QQuick3DQuaternionValueType
+      Passed on as a value: Qt reads the C++
+      Qt3DCore::Quick::QQuick3DQuaternionValueType, which stays Python's own.
+    """
+    #  Qt3DCore::Quick::QQuick3DQuaternionValueType::
+    #      QQuick3DQuaternionValueType(const
+    #      Qt3DCore::Quick::QQuick3DQuaternionValueType &other)
+    self._noteCreation(QQuick3DQuaternionValueType, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore5Quick27QQuick3DQuaternionValueTypeC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

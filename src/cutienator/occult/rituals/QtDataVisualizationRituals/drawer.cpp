@@ -698,3 +698,69 @@ extern "C" Q_DECL_EXPORT
 bool ritual_take_Drawer(Drawer *self, const char *key, void *call) {
   return static_cast<CuteDrawer *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Q3DTheme * Drawer::m_theme
+extern "C" Q_DECL_EXPORT
+Q3DTheme *ritual_get_6Drawer7m_theme(Drawer *self) {
+  return self->m_theme;
+}
+
+//  writes the data member Q3DTheme * Drawer::m_theme
+extern "C" Q_DECL_EXPORT
+void ritual_set_6Drawer7m_theme(Drawer *self, Q3DTheme *value) {
+  self->m_theme = value;
+}
+
+//  reads the data member TextureHelper * Drawer::m_textureHelper
+extern "C" Q_DECL_EXPORT
+TextureHelper *ritual_get_6Drawer15m_textureHelper(Drawer *self) {
+  return self->m_textureHelper;
+}
+
+//  writes the data member TextureHelper * Drawer::m_textureHelper
+extern "C" Q_DECL_EXPORT
+void ritual_set_6Drawer15m_textureHelper(
+    Drawer *self,
+    TextureHelper *value) {
+  self->m_textureHelper = value;
+}
+
+//  reads the data member GLuint Drawer::m_pointbuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_6Drawer13m_pointbuffer(Drawer *self) {
+  return self->m_pointbuffer;
+}
+
+//  writes the data member GLuint Drawer::m_pointbuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_6Drawer13m_pointbuffer(Drawer *self, GLuint value) {
+  self->m_pointbuffer = value;
+}
+
+//  reads the data member GLuint Drawer::m_linebuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_6Drawer12m_linebuffer(Drawer *self) {
+  return self->m_linebuffer;
+}
+
+//  writes the data member GLuint Drawer::m_linebuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_6Drawer12m_linebuffer(Drawer *self, GLuint value) {
+  self->m_linebuffer = value;
+}
+
+//  reads the data member GLfloat Drawer::m_scaledFontSize
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_6Drawer16m_scaledFontSize(Drawer *self) {
+  return self->m_scaledFontSize;
+}
+
+//  writes the data member GLfloat Drawer::m_scaledFontSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_6Drawer16m_scaledFontSize(Drawer *self, GLfloat value) {
+  self->m_scaledFontSize = value;
+}

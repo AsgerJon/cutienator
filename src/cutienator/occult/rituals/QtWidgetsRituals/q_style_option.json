@@ -10,6 +10,26 @@
     "ritual_ZN12QStyleOption8initFromEPK7QWidget": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN12QStyleOptionaSERKS_": ["address", "address", "address"]
+    "ritual_ZN12QStyleOptionaSERKS_": ["address", "address", "address"],
+    "ritual_get_12QStyleOption7version": ["int", "address"],
+    "ritual_set_12QStyleOption7version": ["nothing", "address", "int"],
+    "ritual_get_12QStyleOption4type": ["int", "address"],
+    "ritual_set_12QStyleOption4type": ["nothing", "address", "int"],
+    "ritual_get_12QStyleOption5state": ["int", "address"],
+    "ritual_set_12QStyleOption5state": ["nothing", "address", "int"],
+    "ritual_get_12QStyleOption9direction": ["int", "address"],
+    "ritual_set_12QStyleOption9direction": ["nothing", "address", "int"],
+    "ritual_get_12QStyleOption4rect": ["address", "address"],
+    "ritual_set_12QStyleOption4rect": ["nothing", "address", "address"],
+    "ritual_get_12QStyleOption11fontMetrics": ["address", "address"],
+    "ritual_set_12QStyleOption11fontMetrics": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QStyleOption7palette": ["address", "address"],
+    "ritual_set_12QStyleOption7palette": ["nothing", "address", "address"],
+    "ritual_get_12QStyleOption11styleObject": ["address", "address"],
+    "ritual_set_12QStyleOption11styleObject": [
+      "nothing", "address", "address"
+    ]
   }
 }

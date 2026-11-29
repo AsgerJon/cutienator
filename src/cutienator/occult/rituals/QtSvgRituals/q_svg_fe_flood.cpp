@@ -168,3 +168,21 @@ extern "C" Q_DECL_EXPORT
 QSvgNode::Type ritual_own_ZNK11QSvgFeFlood4typeEv(const QSvgFeFlood *self) {
   return self->QSvgFeFlood::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QColor QSvgFeFlood::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_11QSvgFeFlood7m_color(QSvgFeFlood *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QSvgFeFlood::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgFeFlood7m_color(
+    QSvgFeFlood *self,
+    const QColor *value) {
+  self->m_color = *value;
+}

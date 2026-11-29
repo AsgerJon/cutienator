@@ -51,6 +51,29 @@
     ],
     "ritual_ZN3QV415IdentifierTable18resolveStringEntryERK7QStringjj": [
       "address", "address", "text", "unsigned int", "unsigned int"
+    ],
+    "ritual_ZN3QV415IdentifierTableC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV415IdentifierTable6engine": ["address", "address"],
+    "ritual_set_3QV415IdentifierTable6engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415IdentifierTable5alloc": ["unsigned int", "address"],
+    "ritual_set_3QV415IdentifierTable5alloc": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV415IdentifierTable4size": ["unsigned int", "address"],
+    "ritual_set_3QV415IdentifierTable4size": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV415IdentifierTable7numBits": ["int", "address"],
+    "ritual_set_3QV415IdentifierTable7numBits": ["nothing", "address", "int"],
+    "ritual_get_3QV415IdentifierTable13entriesByHash": ["address", "address"],
+    "ritual_set_3QV415IdentifierTable13entriesByHash": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415IdentifierTable11entriesById": ["address", "address"],
+    "ritual_set_3QV415IdentifierTable11entriesById": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -42,7 +44,9 @@ class Log(DocumentModel.Instruction):
 
   Every function of Qt's DocumentModel::Log that has a ritual and that Python
   can call so far, 1 name in all: 'accept'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's DocumentModel::Log that
+  Python can read are attributes, 2 in all: 'label', 'expr'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -85,6 +89,13 @@ class Log(DocumentModel.Instruction):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DocumentModel::Log, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  label = Field()
+  expr = Field()
 
   #  Virtual Variables
 
@@ -92,9 +103,47 @@ class Log(DocumentModel.Instruction):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @label.GET
+  def _getLabel(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Log::label'.
+    """
+    #  reads the data member QString DocumentModel::Log::label
+    return self.uglySide.call('ritual_get_13DocumentModel3Log5label')
+
+  @expr.GET
+  def _getExpr(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Log::expr'.
+    """
+    #  reads the data member QString DocumentModel::Log::expr
+    return self.uglySide.call('ritual_get_13DocumentModel3Log4expr')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @label.SET
+  def _setLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Log::label'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('label', value, str)
+    #  writes the data member QString DocumentModel::Log::label
+    self.uglySide.call('ritual_set_13DocumentModel3Log5label', value)
+
+  @expr.SET
+  def _setExpr(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Log::expr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('expr', value, str)
+    #  writes the data member QString DocumentModel::Log::expr
+    self.uglySide.call('ritual_set_13DocumentModel3Log4expr', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

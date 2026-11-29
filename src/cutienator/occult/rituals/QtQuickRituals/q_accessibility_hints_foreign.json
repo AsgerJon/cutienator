@@ -11,6 +11,8 @@
     "ritual_ZN26QAccessibilityHintsForeign22qt_qmlMarker_anonymousEv": [
       "nothing", "address"
     ],
-    "ritual_ZN26QAccessibilityHintsForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN26QAccessibilityHintsForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN26QAccessibilityHintsForeignC1Ev": ["address"],
+    "ritual_ZN26QAccessibilityHintsForeignC1ERKS_": ["address", "address"]
   }
 }

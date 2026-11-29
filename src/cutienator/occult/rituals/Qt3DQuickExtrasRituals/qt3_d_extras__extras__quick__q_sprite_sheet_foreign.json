@@ -13,6 +13,12 @@
     ],
     "ritual_ZN10Qt3DExtras6Extras5Quick19QSpriteSheetForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DExtras6Extras5Quick19QSpriteSheetForeignC1Ev": [
+      "address"
+    ],
+    "ritual_ZN10Qt3DExtras6Extras5Quick19QSpriteSheetForeignC1ERKS2_": [
+      "address", "address"
     ]
   }
 }

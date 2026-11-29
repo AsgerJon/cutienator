@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QtTaskTree
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -29,14 +30,12 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::GroupItem that has a ritual and that
-  Python can call so far, 1 name in all: 'swap'. It can be made from Python,
-  in 4 ways; see '__init__'.
+  Python can call so far, 2 names in all: 'swap', 'addChildren'. It can be
+  made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QtTaskTree::GroupItem::GroupItem(const GroupItems &children)':
-    names 'QtTaskTree::GroupItems', which has no cute class yet.
   - Qt's 'QtTaskTree::GroupItem::GroupItem(std::initializer_list<GroupItem>
     children)': takes a type Python has no way to hand over yet.
   - Qt's 'GroupItem &QtTaskTree::GroupItem::operator=(const GroupItem
@@ -49,8 +48,6 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     'QtTaskTree::GroupItem::GroupData', which has no cute class yet.
   - Qt's 'QtTaskTree::GroupItem::GroupItem(const TaskHandler &handler)':
     names 'QtTaskTree::GroupItem::TaskHandler', which has no cute class yet.
-  - Qt's 'void QtTaskTree::GroupItem::addChildren(const GroupItems
-    &children)': names 'QtTaskTree::GroupItems', which has no cute class yet.
   - Qt's 'GroupItem QtTaskTree::GroupItem::groupHandler(const GroupHandler
     &handler)': names 'QtTaskTree::GroupItem::GroupHandler', which has no
     cute class yet.
@@ -76,8 +73,8 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QtTaskTree::GroupItem.
   - Each name of Qt's QtTaskTree::GroupItem that has no cute function yet,
-    'addChildren', 'groupHandler', 'taskHandler', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'groupHandler', 'taskHandler', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,6 +116,29 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[WAIT['QtTaskTree.GroupItem']])
+  def __init__(self, children: QList[GroupItem]) -> None:
+    """
+    Notes what was given, for Qt's 'QtTaskTree::GroupItem::GroupItem(const
+    GroupItems &children)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-groupitem.html#GroupItem
+
+    Parameters
+    ----------
+
+    children : QList[GroupItem]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QtTaskTree::GroupItem::GroupItem(const GroupItems &children)
+    self._noteCreation(GroupItem, lambda: Rituals.call(
+        'ritual_ZN10QtTaskTree9GroupItemC1ERK5QListIS0_E',
+        self._valueOf(children),
+    ))
 
   @overload(THIS)
   def __init__(self, other: GroupItem) -> None:
@@ -238,17 +258,28 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QtTaskTree9GroupItem4swapERS0_', self._addressOf(other),
     )
 
-  @staticmethod
-  def addChildren(*__, **_) -> Never:
+  @overload(QList[WAIT['QtTaskTree.GroupItem']])
+  def addChildren(self, children: QList[GroupItem]) -> None:
     """
-    Qt's 'void QtTaskTree::GroupItem::addChildren(const GroupItems
-    &children)': names 'QtTaskTree::GroupItems', which has no cute class yet.
+    Calls Qt's 'void QtTaskTree::GroupItem::addChildren(const GroupItems
+    &children)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-groupitem.html#addChildren
+
+    Parameters
+    ----------
+
+    children : QList[GroupItem]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.GroupItem.addChildren' has no cute function yet. Qt's "
-        "'void QtTaskTree::GroupItem::addChildren(const GroupItems "
-        "&children)': names 'QtTaskTree::GroupItems', which has no cute "
-        "class yet.")
+    #  void QtTaskTree::GroupItem::addChildren(const GroupItems &children)
+    self.uglySide.call(
+        'ritual_ZN10QtTaskTree9GroupItem11addChildrenERK5QListIS0_E',
+        self._valueOf(children),
+    )
 
   @staticmethod
   def groupHandler(*__, **_) -> Never:

@@ -5,6 +5,14 @@
     "ymaterialmanager_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN21QSSGSkyIblFaceTargetsD1Ev": ["nothing", "address"]
+    "ritual_ZN21QSSGSkyIblFaceTargetsD1Ev": ["nothing", "address"],
+    "ritual_ZN21QSSGSkyIblFaceTargetsC1Ev": ["address"],
+    "ritual_ZN21QSSGSkyIblFaceTargetsC1ERKS_": ["address", "address"],
+    "ritual_get_21QSSGSkyIblFaceTargets14renderPassDesc": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGSkyIblFaceTargets14renderPassDesc": [
+      "nothing", "address", "address"
+    ]
   }
 }

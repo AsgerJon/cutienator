@@ -18,6 +18,12 @@
     ],
     "ritual_take_QQuickSmoothedAnimationPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_30QQuickSmoothedAnimationPrivate4anim": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickSmoothedAnimationPrivate4anim": [
+      "nothing", "address", "address"
     ]
   }
 }

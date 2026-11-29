@@ -11,11 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt, QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -60,7 +62,9 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
   'textAlignment', 'setTextAlignment', 'background', 'setBackground',
   'foreground', 'setForeground', 'checkState', 'setCheckState', 'sizeHint',
   'setSizeHint', 'data', 'setData', '__lt__', 'read', 'write', 'type',
-  'listModel'. It can be made from Python, in 4 ways; see '__init__'.
+  'listModel'. It can be made from Python, in 4 ways; see '__init__'. The
+  data members of Qt's QListWidgetItem that Python can read are attributes, 4
+  in all: 'rtti', 'view', 'd', 'itemFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -166,12 +170,59 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QListWidgetItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  rtti = Field()
+  view = Field()
+  d = Field()
+  itemFlags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rtti.GET
+  def _getRtti(self) -> int:
+    """
+    Reads Qt's data member 'int QListWidgetItem::rtti'.
+    """
+    #  reads the data member int QListWidgetItem::rtti
+    return self.uglySide.call('ritual_get_15QListWidgetItem4rtti')
+
+  @view.GET
+  def _getView(self) -> Optional[QListWidget]:
+    """
+    Reads Qt's data member 'QListWidget * QListWidgetItem::view'.
+    """
+    #  reads the data member QListWidget * QListWidgetItem::view
+    address = self.uglySide.call('ritual_get_15QListWidgetItem4view')
+    from . import QListWidget
+    return QListWidget._cuteAt(address)
+
+  @d.GET
+  def _getD(self) -> Optional[QListWidgetItemPrivate]:
+    """
+    Reads Qt's data member 'QListWidgetItemPrivate * QListWidgetItem::d'.
+    """
+    #  reads the data member QListWidgetItemPrivate * QListWidgetItem::d
+    address = self.uglySide.call('ritual_get_15QListWidgetItem1d')
+    from . import QListWidgetItemPrivate
+    return QListWidgetItemPrivate._cuteAt(address)
+
+  @itemFlags.GET
+  def _getItemFlags(self) -> Qt.ItemFlags:
+    """
+    Reads Qt's data member 'Qt::ItemFlags QListWidgetItem::itemFlags'.
+    """
+    #  reads the data member Qt::ItemFlags QListWidgetItem::itemFlags
+    return Qt.ItemFlags(self.uglySide.call(
+        'ritual_get_15QListWidgetItem9itemFlags',
+    ))
 
   def clone(self) -> Optional[QListWidgetItem]:
     """
@@ -476,6 +527,56 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rtti.SET
+  def _setRtti(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QListWidgetItem::rtti'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('rtti', value, int)
+    #  writes the data member int QListWidgetItem::rtti
+    self.uglySide.call('ritual_set_15QListWidgetItem4rtti', value)
+
+  @view.SET
+  def _setView(self, value: QListWidget) -> None:
+    """
+    Writes Qt's data member 'QListWidget * QListWidgetItem::view'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QListWidget
+    if not isinstance(value, (QListWidget, NoneType)):
+      raise TypeException('view', value, QListWidget, NoneType)
+    #  writes the data member QListWidget * QListWidgetItem::view
+    self.uglySide.call(
+        'ritual_set_15QListWidgetItem4view', self._addressOf(value),
+    )
+
+  @d.SET
+  def _setD(self, value: QListWidgetItemPrivate) -> None:
+    """
+    Writes Qt's data member 'QListWidgetItemPrivate * QListWidgetItem::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QListWidgetItemPrivate
+    if not isinstance(value, (QListWidgetItemPrivate, NoneType)):
+      raise TypeException('d', value, QListWidgetItemPrivate, NoneType)
+    #  writes the data member QListWidgetItemPrivate * QListWidgetItem::d
+    self.uglySide.call(
+        'ritual_set_15QListWidgetItem1d', self._addressOf(value),
+    )
+
+  @itemFlags.SET
+  def _setItemFlags(self, value: Qt.ItemFlags) -> None:
+    """
+    Writes Qt's data member 'Qt::ItemFlags QListWidgetItem::itemFlags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.ItemFlags):
+      raise TypeException('itemFlags', value, Qt.ItemFlags)
+    #  writes the data member Qt::ItemFlags QListWidgetItem::itemFlags
+    self.uglySide.call('ritual_set_15QListWidgetItem9itemFlags', value.value)
 
   @overload(bool)
   def setSelected(self, select: bool) -> None:
@@ -786,6 +887,18 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QListWidgetItem:
+    """
+    Gives a new QListWidgetItem made by Qt's copy constructor: a C++
+    QListWidgetItem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QListWidgetItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QListWidgetItem:
+    """As '__copy__': C++ copies a QListWidgetItem whole."""
+    return QListWidgetItem(self)
+
   @overload(THIS)
   def __lt__(self, other: QListWidgetItem) -> bool:
     """
@@ -1027,4 +1140,20 @@ QList.createKind(
     size='ritual_list_size_QListWidgetItem_ptr',
     at='ritual_list_at_QListWidgetItem_ptr',
     drop='ritual_list_drop_QListWidgetItem_ptr',
+)
+
+
+#  Qt's 'QHash<QString, QListWidgetItem *>': the QHash from text to
+#  QListWidgetItem, which 'QHash[str, QListWidgetItem]' gives. It is
+#  completed here, in the file of the class of its values.
+QHash.createKind(
+    str, QListWidgetItem, 'address',
+    make='ritual_map_make_QHash_QString_QListWidgetItem_ptr',
+    put='ritual_map_put_QHash_QString_QListWidgetItem_ptr',
+    size='ritual_map_size_QHash_QString_QListWidgetItem_ptr',
+    key='ritual_map_key_QHash_QString_QListWidgetItem_ptr',
+    value='ritual_map_value_QHash_QString_QListWidgetItem_ptr',
+    has='ritual_map_has_QHash_QString_QListWidgetItem_ptr',
+    get='ritual_map_get_QHash_QString_QListWidgetItem_ptr',
+    drop='ritual_map_drop_QHash_QString_QListWidgetItem_ptr',
 )

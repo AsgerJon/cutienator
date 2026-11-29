@@ -49,6 +49,30 @@
     ],
     "ritual_take_QQuickWebEngineFileDialogRequest": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_32QQuickWebEngineFileDialogRequest10m_filename": [
+      "text", "address"
+    ],
+    "ritual_set_32QQuickWebEngineFileDialogRequest10m_filename": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_32QQuickWebEngineFileDialogRequest19m_acceptedMimeTypes": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickWebEngineFileDialogRequest19m_acceptedMimeTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickWebEngineFileDialogRequest6m_mode": [
+      "int", "address"
+    ],
+    "ritual_set_32QQuickWebEngineFileDialogRequest6m_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QQuickWebEngineFileDialogRequest10m_accepted": [
+      "bool", "address"
+    ],
+    "ritual_set_32QQuickWebEngineFileDialogRequest10m_accepted": [
+      "nothing", "address", "bool"
     ]
   }
 }

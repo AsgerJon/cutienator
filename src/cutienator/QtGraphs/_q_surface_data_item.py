@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -38,8 +41,9 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSurfaceDataItem that has a ritual and that Python
   can call so far, 8 names in all: 'setPosition', 'position', 'setX', 'setY',
-  'setZ', 'x', 'y', 'z'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'setZ', 'x', 'y', 'z'. It can be made from Python, in 4 ways; see
+  '__init__'. The data members of Qt's QSurfaceDataItem that Python can read
+  are attributes, 1 in all: 'm_position'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +89,31 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSurfaceDataItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_position = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.GET
+  def _getM_position(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QSurfaceDataItem::m_position' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSurfaceDataItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D QSurfaceDataItem::m_position
+    address = self.uglySide.call('ritual_get_16QSurfaceDataItem10m_position')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
 
   def position(self) -> QVector3D:
     """
@@ -139,6 +162,20 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.SET
+  def _setM_position(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QSurfaceDataItem::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_position', value, QVector3D)
+    #  writes the data member QVector3D QSurfaceDataItem::m_position
+    self.uglySide.call(
+        'ritual_set_16QSurfaceDataItem10m_position', self._valueOf(value),
+    )
 
   @overload(QVector3D)
   def setPosition(self, pos: QVector3D) -> None:
@@ -216,6 +253,18 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSurfaceDataItem:
+    """
+    Gives a new QSurfaceDataItem made by Qt's copy constructor: a C++
+    QSurfaceDataItem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSurfaceDataItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QSurfaceDataItem:
+    """As '__copy__': C++ copies a QSurfaceDataItem whole."""
+    return QSurfaceDataItem(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,6 +329,27 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
     #  QSurfaceDataItem::QSurfaceDataItem(float x, float y, float z)
     self._noteCreation(QSurfaceDataItem, lambda: Rituals.call(
         'ritual_ZN16QSurfaceDataItemC1Efff', x, y, z,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSurfaceDataItem) -> None:
+    """
+    Notes what was given, for Qt's 'QSurfaceDataItem::QSurfaceDataItem(const
+    QSurfaceDataItem &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsurfacedataitem.html#QSurfaceDataItem
+
+    Parameters
+    ----------
+
+    other : QSurfaceDataItem
+      Passed on as a value: Qt reads the C++ QSurfaceDataItem, which stays
+      Python's own.
+    """
+    #  QSurfaceDataItem::QSurfaceDataItem(const QSurfaceDataItem &other)
+    self._noteCreation(QSurfaceDataItem, lambda: Rituals.call(
+        'ritual_ZN16QSurfaceDataItemC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

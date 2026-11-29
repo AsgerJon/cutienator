@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class MoveTabPageCommand(qdesigner_internal.TabWidgetCommand):
 
   Every function of Qt's qdesigner_internal::MoveTabPageCommand that has a
   ritual and that Python can call so far, 3 names in all: 'init', 'redo',
-  'undo'. It can be made from Python, in 1 way; see '__init__'.
+  'undo'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's qdesigner_internal::MoveTabPageCommand that Python can read
+  are attributes, 4 in all: 'm_newIndex', 'm_oldIndex', 'm_label', 'm_icon';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +105,16 @@ class MoveTabPageCommand(qdesigner_internal.TabWidgetCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::MoveTabPageCommand, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_newIndex = Field()
+  m_oldIndex = Field()
+  m_label = Field()
+  m_icon = Field()
 
   #  Virtual Variables
 
@@ -107,9 +122,126 @@ class MoveTabPageCommand(qdesigner_internal.TabWidgetCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_newIndex.GET
+  def _getM_newIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    qdesigner_internal::MoveTabPageCommand::m_newIndex'.
+    """
+    #  reads the data member int
+    #      qdesigner_internal::MoveTabPageCommand::m_newIndex
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18MoveTabPageCommand10m_newIndex',
+    )
+
+  @m_oldIndex.GET
+  def _getM_oldIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    qdesigner_internal::MoveTabPageCommand::m_oldIndex'.
+    """
+    #  reads the data member int
+    #      qdesigner_internal::MoveTabPageCommand::m_oldIndex
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18MoveTabPageCommand10m_oldIndex',
+    )
+
+  @m_label.GET
+  def _getM_label(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::MoveTabPageCommand::m_label'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::MoveTabPageCommand::m_label
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18MoveTabPageCommand7m_label',
+    )
+
+  @m_icon.GET
+  def _getM_icon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon
+    qdesigner_internal::MoveTabPageCommand::m_icon' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::MoveTabPageCommand. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QIcon
+    #      qdesigner_internal::MoveTabPageCommand::m_icon
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18MoveTabPageCommand6m_icon',
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_newIndex.SET
+  def _setM_newIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    qdesigner_internal::MoveTabPageCommand::m_newIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_newIndex', value, int)
+    #  writes the data member int
+    #      qdesigner_internal::MoveTabPageCommand::m_newIndex
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18MoveTabPageCommand10m_newIndex',
+        value,
+    )
+
+  @m_oldIndex.SET
+  def _setM_oldIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    qdesigner_internal::MoveTabPageCommand::m_oldIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_oldIndex', value, int)
+    #  writes the data member int
+    #      qdesigner_internal::MoveTabPageCommand::m_oldIndex
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18MoveTabPageCommand10m_oldIndex',
+        value,
+    )
+
+  @m_label.SET
+  def _setM_label(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::MoveTabPageCommand::m_label'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_label', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::MoveTabPageCommand::m_label
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18MoveTabPageCommand7m_label', value,
+    )
+
+  @m_icon.SET
+  def _setM_icon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon
+    qdesigner_internal::MoveTabPageCommand::m_icon'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('m_icon', value, QIcon)
+    #  writes the data member QIcon
+    #      qdesigner_internal::MoveTabPageCommand::m_icon
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18MoveTabPageCommand6m_icon',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

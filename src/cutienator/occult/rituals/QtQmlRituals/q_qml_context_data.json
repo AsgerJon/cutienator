@@ -210,6 +210,143 @@
     ],
     "ritual_drop_QQmlContextData__QQmlRefPointer_QQmlTypeNameCache": [
       "nothing", "address"
+    ],
+    "ritual_get_15QQmlContextData8m_parent": ["address", "address"],
+    "ritual_set_15QQmlContextData8m_parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlContextData8m_engine": ["address", "address"],
+    "ritual_set_15QQmlContextData8m_engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlContextData10m_refCount": ["unsigned int", "address"],
+    "ritual_set_15QQmlContextData10m_refCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QQmlContextData12m_isInternal": ["unsigned int", "address"],
+    "ritual_set_15QQmlContextData12m_isInternal": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QQmlContextData13m_isJSContext": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QQmlContextData13m_isJSContext": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QQmlContextData24m_isPragmaLibraryContext": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QQmlContextData24m_isPragmaLibraryContext": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QQmlContextData17m_unresolvedNames": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QQmlContextData17m_unresolvedNames": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QQmlContextData23m_hasEmittedDestruction": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QQmlContextData23m_hasEmittedDestruction": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QQmlContextData24m_isRootObjectInCreation": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QQmlContextData24m_isRootObjectInCreation": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QQmlContextData15m_ownedByParent": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QQmlContextData15m_ownedByParent": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QQmlContextData22m_ownedByPublicContext": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QQmlContextData22m_ownedByPublicContext": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QQmlContextData16m_hasExtraObject": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QQmlContextData16m_hasExtraObject": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QQmlContextData24m_hasWeakImportedScripts": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QQmlContextData24m_hasWeakImportedScripts": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QQmlContextData7m_dummy": ["unsigned int", "address"],
+    "ritual_set_15QQmlContextData7m_dummy": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QQmlContextData15m_publicContext": ["address", "address"],
+    "ritual_set_15QQmlContextData15m_publicContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlContextData22m_componentObjectIndex": [
+      "int", "address"
+    ],
+    "ritual_set_15QQmlContextData22m_componentObjectIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQmlContextData19m_propertyNameCache": [
+      "address", "address"
+    ],
+    "ritual_get_15QQmlContextData15m_contextObject": ["address", "address"],
+    "ritual_set_15QQmlContextData15m_contextObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlContextData9m_baseUrl": ["address", "address"],
+    "ritual_set_15QQmlContextData9m_baseUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlContextData15m_baseUrlString": ["text", "address"],
+    "ritual_set_15QQmlContextData15m_baseUrlString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QQmlContextData15m_childContexts": ["address", "address"],
+    "ritual_set_15QQmlContextData15m_childContexts": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlContextData11m_nextChild": ["address", "address"],
+    "ritual_set_15QQmlContextData11m_nextChild": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlContextData11m_prevChild": ["address", "address"],
+    "ritual_set_15QQmlContextData11m_prevChild": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlContextData13m_expressions": ["address", "address"],
+    "ritual_set_15QQmlContextData13m_expressions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlContextData14m_ownedObjects": ["address", "address"],
+    "ritual_set_15QQmlContextData14m_ownedObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlContextData15m_contextGuards": ["address", "address"],
+    "ritual_set_15QQmlContextData15m_contextGuards": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlContextData10m_idValues": ["address", "address"],
+    "ritual_set_15QQmlContextData10m_idValues": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlContextData14m_idValueCount": ["int", "address"],
+    "ritual_set_15QQmlContextData14m_idValueCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQmlContextData20m_componentAttacheds": [
+      "address", "address"
+    ],
+    "ritual_set_15QQmlContextData20m_componentAttacheds": [
+      "nothing", "address", "address"
     ]
   }
 }

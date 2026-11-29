@@ -433,3 +433,41 @@ void ritual_own_ZN17PieSliceAnimation18updateCurrentValueERK8QVariant(
 }
 
 #endif  // QT_CONFIG(charts_pie_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_pie_chart)
+
+//  reads the data member PieSliceItem * PieSliceAnimation::m_sliceItem
+extern "C" Q_DECL_EXPORT
+PieSliceItem *ritual_get_17PieSliceAnimation11m_sliceItem(
+    PieSliceAnimation *self) {
+  return self->m_sliceItem;
+}
+
+//  writes the data member PieSliceItem * PieSliceAnimation::m_sliceItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_17PieSliceAnimation11m_sliceItem(
+    PieSliceAnimation *self,
+    PieSliceItem *value) {
+  self->m_sliceItem = value;
+}
+
+//  reads the data member PieSliceData PieSliceAnimation::m_currentValue
+extern "C" Q_DECL_EXPORT
+PieSliceData *ritual_get_17PieSliceAnimation14m_currentValue(
+    PieSliceAnimation *self) {
+  return &self->m_currentValue;
+}
+
+//  writes the data member PieSliceData PieSliceAnimation::m_currentValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_17PieSliceAnimation14m_currentValue(
+    PieSliceAnimation *self,
+    const PieSliceData *value) {
+  self->m_currentValue = *value;
+}
+
+#endif  // QT_CONFIG(charts_pie_chart)

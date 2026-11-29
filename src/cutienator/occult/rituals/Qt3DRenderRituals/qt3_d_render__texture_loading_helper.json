@@ -10,6 +10,10 @@
     ],
     "ritual_drop_Qt3DRender_TextureLoadingHelper__Qt3DRender_QTextureImageDataPtr": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender20TextureLoadingHelperC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender20TextureLoadingHelperC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

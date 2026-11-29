@@ -46,3 +46,76 @@ bool ritual_ZNK18QGnomeThemePrivate23hasRequestedColorSchemeEv(
 }
 
 #endif  // defined(Q_OS_UNIX) && (((QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))) || QT_CONFIG(wayland))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_UNIX) && (((QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))) || QT_CONFIG(wayland))
+
+//  reads the data member QFont * QGnomeThemePrivate::systemFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_18QGnomeThemePrivate10systemFont(
+    QGnomeThemePrivate *self) {
+  return self->systemFont;
+}
+
+//  writes the data member QFont * QGnomeThemePrivate::systemFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGnomeThemePrivate10systemFont(
+    QGnomeThemePrivate *self,
+    QFont *value) {
+  self->systemFont = value;
+}
+
+//  reads the data member QFont * QGnomeThemePrivate::fixedFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_18QGnomeThemePrivate9fixedFont(QGnomeThemePrivate *self) {
+  return self->fixedFont;
+}
+
+//  writes the data member QFont * QGnomeThemePrivate::fixedFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGnomeThemePrivate9fixedFont(
+    QGnomeThemePrivate *self,
+    QFont *value) {
+  self->fixedFont = value;
+}
+
+//  reads the data member Qt::ColorScheme
+//      QGnomeThemePrivate::m_requestedColorScheme
+extern "C" Q_DECL_EXPORT
+Qt::ColorScheme ritual_get_18QGnomeThemePrivate22m_requestedColorScheme(
+    QGnomeThemePrivate *self) {
+  return self->m_requestedColorScheme;
+}
+
+//  writes the data member Qt::ColorScheme
+//      QGnomeThemePrivate::m_requestedColorScheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGnomeThemePrivate22m_requestedColorScheme(
+    QGnomeThemePrivate *self,
+    Qt::ColorScheme value) {
+  self->m_requestedColorScheme = value;
+}
+
+#if QT_CONFIG(dbus)
+//  reads the data member QString QGnomeThemePrivate::m_themeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QGnomeThemePrivate11m_themeName(
+    QGnomeThemePrivate *self) {
+  return new QString(self->m_themeName);
+}
+#endif  // QT_CONFIG(dbus)
+
+#if QT_CONFIG(dbus)
+//  writes the data member QString QGnomeThemePrivate::m_themeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGnomeThemePrivate11m_themeName(
+    QGnomeThemePrivate *self,
+    const QString *value) {
+  self->m_themeName = *value;
+}
+#endif  // QT_CONFIG(dbus)
+
+#endif  // defined(Q_OS_UNIX) && (((QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))) || QT_CONFIG(wayland))

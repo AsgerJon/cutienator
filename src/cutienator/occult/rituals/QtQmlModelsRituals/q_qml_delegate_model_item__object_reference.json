@@ -10,6 +10,12 @@
     ],
     "ritual_ZN21QQmlDelegateModelItem15ObjectReferenceD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_21QQmlDelegateModelItem15ObjectReference4item": [
+      "address", "address"
+    ],
+    "ritual_set_21QQmlDelegateModelItem15ObjectReference4item": [
+      "nothing", "address", "address"
     ]
   }
 }

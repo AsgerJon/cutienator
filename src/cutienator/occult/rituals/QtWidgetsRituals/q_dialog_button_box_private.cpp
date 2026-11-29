@@ -1026,3 +1026,90 @@ bool ritual_take_QDialogButtonBoxPrivate(
 }
 
 #endif  // QT_CONFIG(dialogbuttonbox)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dialogbuttonbox)
+
+//  reads the data member Qt::Orientation
+//      QDialogButtonBoxPrivate::orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_23QDialogButtonBoxPrivate11orientation(
+    QDialogButtonBoxPrivate *self) {
+  return self->orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QDialogButtonBoxPrivate::orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDialogButtonBoxPrivate11orientation(
+    QDialogButtonBoxPrivate *self,
+    Qt::Orientation value) {
+  self->orientation = value;
+}
+
+//  reads the data member QDialogButtonBox::ButtonLayout
+//      QDialogButtonBoxPrivate::layoutPolicy
+extern "C" Q_DECL_EXPORT
+QDialogButtonBox::ButtonLayout ritual_get_23QDialogButtonBoxPrivate12layoutPolicy(
+    QDialogButtonBoxPrivate *self) {
+  return self->layoutPolicy;
+}
+
+//  writes the data member QDialogButtonBox::ButtonLayout
+//      QDialogButtonBoxPrivate::layoutPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDialogButtonBoxPrivate12layoutPolicy(
+    QDialogButtonBoxPrivate *self,
+    QDialogButtonBox::ButtonLayout value) {
+  self->layoutPolicy = value;
+}
+
+//  reads the data member QBoxLayout * QDialogButtonBoxPrivate::buttonLayout
+extern "C" Q_DECL_EXPORT
+QBoxLayout *ritual_get_23QDialogButtonBoxPrivate12buttonLayout(
+    QDialogButtonBoxPrivate *self) {
+  return self->buttonLayout;
+}
+
+//  writes the data member QBoxLayout * QDialogButtonBoxPrivate::buttonLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDialogButtonBoxPrivate12buttonLayout(
+    QDialogButtonBoxPrivate *self,
+    QBoxLayout *value) {
+  self->buttonLayout = value;
+}
+
+//  reads the data member bool QDialogButtonBoxPrivate::center
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QDialogButtonBoxPrivate6center(
+    QDialogButtonBoxPrivate *self) {
+  return self->center;
+}
+
+//  writes the data member bool QDialogButtonBoxPrivate::center
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDialogButtonBoxPrivate6center(
+    QDialogButtonBoxPrivate *self,
+    bool value) {
+  self->center = value;
+}
+
+//  reads the data member bool QDialogButtonBoxPrivate::ignoreShowAndHide
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QDialogButtonBoxPrivate17ignoreShowAndHide(
+    QDialogButtonBoxPrivate *self) {
+  return self->ignoreShowAndHide;
+}
+
+//  writes the data member bool QDialogButtonBoxPrivate::ignoreShowAndHide
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDialogButtonBoxPrivate17ignoreShowAndHide(
+    QDialogButtonBoxPrivate *self,
+    bool value) {
+  self->ignoreShowAndHide = value;
+}
+
+#endif  // QT_CONFIG(dialogbuttonbox)

@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -32,7 +34,9 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QKeyCombination that has a ritual and that Python
   can call so far, 6 names in all: 'keyboardModifiers', 'key',
   'fromCombined', 'toCombined', '__eq__', '__ne__'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 4 ways; see '__init__'. The data members of Qt's QKeyCombination
+  that Python can read are attributes, 1 in all: 'combination'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,7 +49,7 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 12 functions Qt declares: 1 forbidden.
+  1 of the 13 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -116,12 +120,26 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QKeyCombination, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  combination = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @combination.GET
+  def _getCombination(self) -> int:
+    """
+    Reads Qt's data member 'int QKeyCombination::combination'.
+    """
+    #  reads the data member int QKeyCombination::combination
+    return self.uglySide.call('ritual_get_15QKeyCombination11combination')
 
   def keyboardModifiers(self) -> Qt.KeyboardModifiers:
     """
@@ -171,6 +189,17 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @combination.SET
+  def _setCombination(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QKeyCombination::combination'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('combination', value, int)
+    #  writes the data member int QKeyCombination::combination
+    self.uglySide.call('ritual_set_15QKeyCombination11combination', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +207,18 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QKeyCombination:
+    """
+    Gives a new QKeyCombination made by Qt's copy constructor: a C++
+    QKeyCombination of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QKeyCombination(self)
+
+  def __deepcopy__(self, memo: dict) -> QKeyCombination:
+    """As '__copy__': C++ copies a QKeyCombination whole."""
+    return QKeyCombination(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QKeyCombination) -> bool:
@@ -329,6 +370,27 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QKeyCombinationC1E6QFlagsIN2Qt16KeyboardModifierEENS1_3'
         'KeyE',
         modifiers.value, key.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QKeyCombination) -> None:
+    """
+    Notes what was given, for Qt's 'QKeyCombination::QKeyCombination(const
+    QKeyCombination &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qkeycombination.html#QKeyCombination
+
+    Parameters
+    ----------
+
+    other : QKeyCombination
+      Passed on as a value: Qt reads the C++ QKeyCombination, which stays
+      Python's own.
+    """
+    #  QKeyCombination::QKeyCombination(const QKeyCombination &other)
+    self._noteCreation(QKeyCombination, lambda: Rituals.call(
+        'ritual_ZN15QKeyCombinationC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

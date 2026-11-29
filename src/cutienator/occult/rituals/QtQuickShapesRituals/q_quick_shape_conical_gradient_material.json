@@ -25,6 +25,12 @@
     ],
     "ritual_own_ZNK34QQuickShapeConicalGradientMaterial7compareEPK11QSGMaterial": [
       "int", "address", "address"
+    ],
+    "ritual_get_34QQuickShapeConicalGradientMaterial6m_node": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuickShapeConicalGradientMaterial6m_node": [
+      "nothing", "address", "address"
     ]
   }
 }

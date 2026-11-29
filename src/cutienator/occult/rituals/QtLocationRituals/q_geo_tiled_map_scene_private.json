@@ -29,6 +29,108 @@
     ],
     "ritual_ZNK24QGeoTiledMapScenePrivate17isTiltedOrRotatedEv": [
       "bool", "address"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate12m_screenSize": [
+      "address", "address"
+    ],
+    "ritual_set_24QGeoTiledMapScenePrivate12m_screenSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate10m_tileSize": ["int", "address"],
+    "ritual_set_24QGeoTiledMapScenePrivate10m_tileSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate12m_cameraData": [
+      "address", "address"
+    ],
+    "ritual_set_24QGeoTiledMapScenePrivate12m_cameraData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate13m_visibleArea": [
+      "address", "address"
+    ],
+    "ritual_set_24QGeoTiledMapScenePrivate13m_visibleArea": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate10m_cameraUp": [
+      "address", "address"
+    ],
+    "ritual_set_24QGeoTiledMapScenePrivate10m_cameraUp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate11m_cameraEye": [
+      "address", "address"
+    ],
+    "ritual_set_24QGeoTiledMapScenePrivate11m_cameraEye": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate14m_cameraCenter": [
+      "address", "address"
+    ],
+    "ritual_set_24QGeoTiledMapScenePrivate14m_cameraCenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate18m_projectionMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_24QGeoTiledMapScenePrivate18m_projectionMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate13m_scaleFactor": [
+      "double", "address"
+    ],
+    "ritual_set_24QGeoTiledMapScenePrivate13m_scaleFactor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate14m_intZoomLevel": [
+      "int", "address"
+    ],
+    "ritual_set_24QGeoTiledMapScenePrivate14m_intZoomLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate12m_sideLength": ["int", "address"],
+    "ritual_set_24QGeoTiledMapScenePrivate12m_sideLength": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate17m_updatedTextures": [
+      "address", "address"
+    ],
+    "ritual_set_24QGeoTiledMapScenePrivate17m_updatedTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate10m_minTileX": ["int", "address"],
+    "ritual_set_24QGeoTiledMapScenePrivate10m_minTileX": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate10m_minTileY": ["int", "address"],
+    "ritual_set_24QGeoTiledMapScenePrivate10m_minTileY": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate10m_maxTileX": ["int", "address"],
+    "ritual_set_24QGeoTiledMapScenePrivate10m_maxTileX": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate10m_maxTileY": ["int", "address"],
+    "ritual_set_24QGeoTiledMapScenePrivate10m_maxTileY": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate17m_tileXWrapsBelow": [
+      "int", "address"
+    ],
+    "ritual_set_24QGeoTiledMapScenePrivate17m_tileXWrapsBelow": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate15m_linearScaling": [
+      "bool", "address"
+    ],
+    "ritual_set_24QGeoTiledMapScenePrivate15m_linearScaling": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QGeoTiledMapScenePrivate14m_dropTextures": [
+      "bool", "address"
+    ],
+    "ritual_set_24QGeoTiledMapScenePrivate14m_dropTextures": [
+      "nothing", "address", "bool"
     ]
   }
 }

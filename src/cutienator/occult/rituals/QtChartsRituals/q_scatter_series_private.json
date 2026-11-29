@@ -24,6 +24,10 @@
     ],
     "ritual_own_ZN21QScatterSeriesPrivate15initializeThemeEiP10ChartThemeb": [
       "nothing", "address", "int", "address", "bool"
+    ],
+    "ritual_get_21QScatterSeriesPrivate7m_shape": ["int", "address"],
+    "ritual_set_21QScatterSeriesPrivate7m_shape": [
+      "nothing", "address", "int"
     ]
   }
 }

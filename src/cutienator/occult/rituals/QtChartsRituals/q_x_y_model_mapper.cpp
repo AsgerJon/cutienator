@@ -331,3 +331,14 @@ bool ritual_take_QXYModelMapper(
     void *call) {
   return static_cast<CuteQXYModelMapper *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QXYModelMapperPrivate *const QXYModelMapper::d_ptr
+extern "C" Q_DECL_EXPORT
+QXYModelMapperPrivate *ritual_get_14QXYModelMapper5d_ptr(
+    QXYModelMapper *self) {
+  return self->d_ptr;
+}

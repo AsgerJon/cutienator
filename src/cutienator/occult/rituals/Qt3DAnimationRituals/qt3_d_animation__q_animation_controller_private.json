@@ -26,6 +26,60 @@
     ],
     "ritual_ZNK13Qt3DAnimation27QAnimationControllerPrivate6q_funcEv": [
       "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation27QAnimationControllerPrivate6m_name": [
+      "text", "address"
+    ],
+    "ritual_set_13Qt3DAnimation27QAnimationControllerPrivate6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation27QAnimationControllerPrivate22m_activeAnimationGroup": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation27QAnimationControllerPrivate22m_activeAnimationGroup": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation27QAnimationControllerPrivate17m_animationGroups": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation27QAnimationControllerPrivate17m_animationGroups": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation27QAnimationControllerPrivate10m_position": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation27QAnimationControllerPrivate10m_position": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13Qt3DAnimation27QAnimationControllerPrivate16m_scaledPosition": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation27QAnimationControllerPrivate16m_scaledPosition": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13Qt3DAnimation27QAnimationControllerPrivate15m_positionScale": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation27QAnimationControllerPrivate15m_positionScale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13Qt3DAnimation27QAnimationControllerPrivate16m_positionOffset": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation27QAnimationControllerPrivate16m_positionOffset": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13Qt3DAnimation27QAnimationControllerPrivate8m_entity": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation27QAnimationControllerPrivate8m_entity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation27QAnimationControllerPrivate11m_recursive": [
+      "bool", "address"
+    ],
+    "ritual_set_13Qt3DAnimation27QAnimationControllerPrivate11m_recursive": [
+      "nothing", "address", "bool"
     ]
   }
 }

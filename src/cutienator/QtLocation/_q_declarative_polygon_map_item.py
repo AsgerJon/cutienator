@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -69,7 +71,10 @@ class QDeclarativePolygonMapItem(QDeclarativeGeoMapItemBase):
   'setPath', 'color', 'setColor', 'border', 'contains', 'geoShape',
   'setGeoShape', 'pathChanged', 'colorChanged', 'markSourceDirtyAndUpdate',
   'onLinePropertiesChanged', 'afterViewportChanged', 'geometryChange',
-  'updatePolish'. It can be made from Python, in 1 way; see '__init__'.
+  'updatePolish'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QDeclarativePolygonMapItem that Python can read are
+  attributes, 3 in all: 'm_geopoly', 'm_color', 'm_updatingGeometry'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -168,12 +173,63 @@ class QDeclarativePolygonMapItem(QDeclarativeGeoMapItemBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativePolygonMapItem, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_geopoly = Field()
+  m_color = Field()
+  m_updatingGeometry = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_geopoly.GET
+  def _getM_geopoly(self) -> QGeoPolygon:
+    """
+    Reads Qt's data member 'QGeoPolygon
+    QDeclarativePolygonMapItem::m_geopoly' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QDeclarativePolygonMapItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGeoPolygon
+    #      QDeclarativePolygonMapItem::m_geopoly
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativePolygonMapItem9m_geopoly',
+    )
+    from ..QtPositioning import QGeoPolygon
+    return QGeoPolygon._cuteInside(address, self)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QDeclarativePolygonMapItem::m_color' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativePolygonMapItem. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QDeclarativePolygonMapItem::m_color
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativePolygonMapItem7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_updatingGeometry.GET
+  def _getM_updatingGeometry(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDeclarativePolygonMapItem::m_updatingGeometry'.
+    """
+    #  reads the data member bool
+    #      QDeclarativePolygonMapItem::m_updatingGeometry
+    return self.uglySide.call(
+        'ritual_get_26QDeclarativePolygonMapItem18m_updatingGeometry',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -286,6 +342,53 @@ class QDeclarativePolygonMapItem(QDeclarativeGeoMapItemBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_geopoly.SET
+  def _setM_geopoly(self, value: QGeoPolygon) -> None:
+    """
+    Writes Qt's data member 'QGeoPolygon
+    QDeclarativePolygonMapItem::m_geopoly'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoPolygon
+    if not isinstance(value, QGeoPolygon):
+      raise TypeException('m_geopoly', value, QGeoPolygon)
+    #  writes the data member QGeoPolygon
+    #      QDeclarativePolygonMapItem::m_geopoly
+    self.uglySide.call(
+        'ritual_set_26QDeclarativePolygonMapItem9m_geopoly',
+        self._valueOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QDeclarativePolygonMapItem::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QDeclarativePolygonMapItem::m_color
+    self.uglySide.call(
+        'ritual_set_26QDeclarativePolygonMapItem7m_color',
+        self._valueOf(value),
+    )
+
+  @m_updatingGeometry.SET
+  def _setM_updatingGeometry(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDeclarativePolygonMapItem::m_updatingGeometry'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_updatingGeometry', value, bool)
+    #  writes the data member bool
+    #      QDeclarativePolygonMapItem::m_updatingGeometry
+    self.uglySide.call(
+        'ritual_set_26QDeclarativePolygonMapItem18m_updatingGeometry', value,
+    )
 
   @overload(QDeclarativeGeoMap, QGeoMap)
   @overload(QDeclarativeGeoMap, NoneType)

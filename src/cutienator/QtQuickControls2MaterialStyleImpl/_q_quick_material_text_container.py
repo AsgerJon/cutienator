@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 
@@ -59,7 +61,12 @@ class QQuickMaterialTextContainer(CuteMixin, metaclass=MetaCute):
   'shouldAnimateOutline', 'textControl', 'controlGotActiveFocus',
   'controlLostActiveFocus', 'updateFocusAnimation', 'componentComplete'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QQuickMaterialTextContainer that
+  Python can read are attributes, 11 in all: 'm_fillColor', 'm_outlineColor',
+  'm_focusedOutlineColor', 'm_focusAnimationProgress',
+  'm_placeholderTextWidth', 'm_filled', 'm_controlHasActiveFocus',
+  'm_controlHasText', 'm_placeholderHasText', 'm_horizontalPadding',
+  'm_placeholderTextHAlign'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -129,12 +136,173 @@ class QQuickMaterialTextContainer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickMaterialTextContainer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_fillColor = Field()
+  m_outlineColor = Field()
+  m_focusedOutlineColor = Field()
+  m_focusAnimationProgress = Field()
+  m_placeholderTextWidth = Field()
+  m_filled = Field()
+  m_controlHasActiveFocus = Field()
+  m_controlHasText = Field()
+  m_placeholderHasText = Field()
+  m_horizontalPadding = Field()
+  m_placeholderTextHAlign = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fillColor.GET
+  def _getM_fillColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickMaterialTextContainer::m_fillColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickMaterialTextContainer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QQuickMaterialTextContainer::m_fillColor
+    address = self.uglySide.call(
+        'ritual_get_27QQuickMaterialTextContainer11m_fillColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_outlineColor.GET
+  def _getM_outlineColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QQuickMaterialTextContainer::m_outlineColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickMaterialTextContainer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      QQuickMaterialTextContainer::m_outlineColor
+    address = self.uglySide.call(
+        'ritual_get_27QQuickMaterialTextContainer14m_outlineColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_focusedOutlineColor.GET
+  def _getM_focusedOutlineColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QQuickMaterialTextContainer::m_focusedOutlineColor' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickMaterialTextContainer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor
+    #      QQuickMaterialTextContainer::m_focusedOutlineColor
+    address = self.uglySide.call(
+        'ritual_get_27QQuickMaterialTextContainer21m_focusedOutlineColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_focusAnimationProgress.GET
+  def _getM_focusAnimationProgress(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickMaterialTextContainer::m_focusAnimationProgress'.
+    """
+    #  reads the data member qreal
+    #      QQuickMaterialTextContainer::m_focusAnimationProgress
+    return self.uglySide.call(
+        'ritual_get_27QQuickMaterialTextContainer24m_focusAnimationProgress',
+    )
+
+  @m_placeholderTextWidth.GET
+  def _getM_placeholderTextWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickMaterialTextContainer::m_placeholderTextWidth'.
+    """
+    #  reads the data member qreal
+    #      QQuickMaterialTextContainer::m_placeholderTextWidth
+    return self.uglySide.call(
+        'ritual_get_27QQuickMaterialTextContainer22m_placeholderTextWidth',
+    )
+
+  @m_filled.GET
+  def _getM_filled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMaterialTextContainer::m_filled'.
+    """
+    #  reads the data member bool QQuickMaterialTextContainer::m_filled
+    return self.uglySide.call(
+        'ritual_get_27QQuickMaterialTextContainer8m_filled',
+    )
+
+  @m_controlHasActiveFocus.GET
+  def _getM_controlHasActiveFocus(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickMaterialTextContainer::m_controlHasActiveFocus'.
+    """
+    #  reads the data member bool
+    #      QQuickMaterialTextContainer::m_controlHasActiveFocus
+    return self.uglySide.call(
+        'ritual_get_27QQuickMaterialTextContainer23m_controlHasActiveFocus',
+    )
+
+  @m_controlHasText.GET
+  def _getM_controlHasText(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickMaterialTextContainer::m_controlHasText'.
+    """
+    #  reads the data member bool
+    #      QQuickMaterialTextContainer::m_controlHasText
+    return self.uglySide.call(
+        'ritual_get_27QQuickMaterialTextContainer16m_controlHasText',
+    )
+
+  @m_placeholderHasText.GET
+  def _getM_placeholderHasText(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickMaterialTextContainer::m_placeholderHasText'.
+    """
+    #  reads the data member bool
+    #      QQuickMaterialTextContainer::m_placeholderHasText
+    return self.uglySide.call(
+        'ritual_get_27QQuickMaterialTextContainer20m_placeholderHasText',
+    )
+
+  @m_horizontalPadding.GET
+  def _getM_horizontalPadding(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickMaterialTextContainer::m_horizontalPadding'.
+    """
+    #  reads the data member int
+    #      QQuickMaterialTextContainer::m_horizontalPadding
+    return self.uglySide.call(
+        'ritual_get_27QQuickMaterialTextContainer19m_horizontalPadding',
+    )
+
+  @m_placeholderTextHAlign.GET
+  def _getM_placeholderTextHAlign(self) -> PlaceHolderHAlignment:
+    """
+    Reads Qt's data member
+    'QQuickMaterialTextContainer::PlaceHolderHAlignment
+    QQuickMaterialTextContainer::m_placeholderTextHAlign'.
+    """
+    #  reads the data member PlaceHolderHAlignment
+    #      QQuickMaterialTextContainer::m_placeholderTextHAlign
+    return QQuickMaterialTextContainer.PlaceHolderHAlignment(
+        self.uglySide.call(
+            'ritual_get_27QQuickMaterialTextContainer23m_placeholderTextHAl'
+            'ign',
+        ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -369,6 +537,185 @@ class QQuickMaterialTextContainer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fillColor.SET
+  def _setM_fillColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QQuickMaterialTextContainer::m_fillColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_fillColor', value, QColor)
+    #  writes the data member QColor QQuickMaterialTextContainer::m_fillColor
+    self.uglySide.call(
+        'ritual_set_27QQuickMaterialTextContainer11m_fillColor',
+        self._valueOf(value),
+    )
+
+  @m_outlineColor.SET
+  def _setM_outlineColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QQuickMaterialTextContainer::m_outlineColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_outlineColor', value, QColor)
+    #  writes the data member QColor
+    #      QQuickMaterialTextContainer::m_outlineColor
+    self.uglySide.call(
+        'ritual_set_27QQuickMaterialTextContainer14m_outlineColor',
+        self._valueOf(value),
+    )
+
+  @m_focusedOutlineColor.SET
+  def _setM_focusedOutlineColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QQuickMaterialTextContainer::m_focusedOutlineColor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_focusedOutlineColor', value, QColor)
+    #  writes the data member QColor
+    #      QQuickMaterialTextContainer::m_focusedOutlineColor
+    self.uglySide.call(
+        'ritual_set_27QQuickMaterialTextContainer21m_focusedOutlineColor',
+        self._valueOf(value),
+    )
+
+  @m_focusAnimationProgress.SET
+  def _setM_focusAnimationProgress(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickMaterialTextContainer::m_focusAnimationProgress'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_focusAnimationProgress', value, int, float)
+    #  writes the data member qreal
+    #      QQuickMaterialTextContainer::m_focusAnimationProgress
+    self.uglySide.call(
+        'ritual_set_27QQuickMaterialTextContainer24m_focusAnimationProgress',
+        value,
+    )
+
+  @m_placeholderTextWidth.SET
+  def _setM_placeholderTextWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickMaterialTextContainer::m_placeholderTextWidth'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_placeholderTextWidth', value, int, float)
+    #  writes the data member qreal
+    #      QQuickMaterialTextContainer::m_placeholderTextWidth
+    self.uglySide.call(
+        'ritual_set_27QQuickMaterialTextContainer22m_placeholderTextWidth',
+        value,
+    )
+
+  @m_filled.SET
+  def _setM_filled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMaterialTextContainer::m_filled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_filled', value, bool)
+    #  writes the data member bool QQuickMaterialTextContainer::m_filled
+    self.uglySide.call(
+        'ritual_set_27QQuickMaterialTextContainer8m_filled', value,
+    )
+
+  @m_controlHasActiveFocus.SET
+  def _setM_controlHasActiveFocus(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickMaterialTextContainer::m_controlHasActiveFocus'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_controlHasActiveFocus', value, bool)
+    #  writes the data member bool
+    #      QQuickMaterialTextContainer::m_controlHasActiveFocus
+    self.uglySide.call(
+        'ritual_set_27QQuickMaterialTextContainer23m_controlHasActiveFocus',
+        value,
+    )
+
+  @m_controlHasText.SET
+  def _setM_controlHasText(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickMaterialTextContainer::m_controlHasText'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_controlHasText', value, bool)
+    #  writes the data member bool
+    #      QQuickMaterialTextContainer::m_controlHasText
+    self.uglySide.call(
+        'ritual_set_27QQuickMaterialTextContainer16m_controlHasText', value,
+    )
+
+  @m_placeholderHasText.SET
+  def _setM_placeholderHasText(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickMaterialTextContainer::m_placeholderHasText'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_placeholderHasText', value, bool)
+    #  writes the data member bool
+    #      QQuickMaterialTextContainer::m_placeholderHasText
+    self.uglySide.call(
+        'ritual_set_27QQuickMaterialTextContainer20m_placeholderHasText',
+        value,
+    )
+
+  @m_horizontalPadding.SET
+  def _setM_horizontalPadding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickMaterialTextContainer::m_horizontalPadding'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_horizontalPadding', value, int)
+    #  writes the data member int
+    #      QQuickMaterialTextContainer::m_horizontalPadding
+    self.uglySide.call(
+        'ritual_set_27QQuickMaterialTextContainer19m_horizontalPadding',
+        value,
+    )
+
+  @m_placeholderTextHAlign.SET
+  def _setM_placeholderTextHAlign(
+      self,
+      value: PlaceHolderHAlignment,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QQuickMaterialTextContainer::PlaceHolderHAlignment
+    QQuickMaterialTextContainer::m_placeholderTextHAlign'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickMaterialTextContainer.PlaceHolderHAlignment):
+      raise TypeException(
+          'm_placeholderTextHAlign', value, QQuickMaterialTextContainer.PlaceHolderHAlignment)
+    #  writes the data member PlaceHolderHAlignment
+    #      QQuickMaterialTextContainer::m_placeholderTextHAlign
+    self.uglySide.call(
+        'ritual_set_27QQuickMaterialTextContainer23m_placeholderTextHAlign',
+        value.value,
+    )
 
   @overload(bool)
   def setFilled(self, filled: bool) -> None:

@@ -5,6 +5,68 @@
     "h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN22QSSGLightmapperOptionsD1Ev": ["nothing", "address"]
+    "ritual_ZN22QSSGLightmapperOptionsD1Ev": ["nothing", "address"],
+    "ritual_ZN22QSSGLightmapperOptionsC1Ev": ["address"],
+    "ritual_ZN22QSSGLightmapperOptionsC1ERKS_": ["address", "address"],
+    "ritual_get_22QSSGLightmapperOptions16opacityThreshold": [
+      "float", "address"
+    ],
+    "ritual_set_22QSSGLightmapperOptions16opacityThreshold": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QSSGLightmapperOptions4bias": ["float", "address"],
+    "ritual_set_22QSSGLightmapperOptions4bias": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QSSGLightmapperOptions15useAdaptiveBias": [
+      "bool", "address"
+    ],
+    "ritual_set_22QSSGLightmapperOptions15useAdaptiveBias": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QSSGLightmapperOptions20indirectLightEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_22QSSGLightmapperOptions20indirectLightEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QSSGLightmapperOptions20indirectLightSamples": [
+      "int", "address"
+    ],
+    "ritual_set_22QSSGLightmapperOptions20indirectLightSamples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QSSGLightmapperOptions26indirectLightWorkgroupSize": [
+      "int", "address"
+    ],
+    "ritual_set_22QSSGLightmapperOptions26indirectLightWorkgroupSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QSSGLightmapperOptions20indirectLightBounces": [
+      "int", "address"
+    ],
+    "ritual_set_22QSSGLightmapperOptions20indirectLightBounces": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QSSGLightmapperOptions19indirectLightFactor": [
+      "float", "address"
+    ],
+    "ritual_set_22QSSGLightmapperOptions19indirectLightFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QSSGLightmapperOptions6source": ["text", "address"],
+    "ritual_set_22QSSGLightmapperOptions6source": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QSSGLightmapperOptions5sigma": ["float", "address"],
+    "ritual_set_22QSSGLightmapperOptions5sigma": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QSSGLightmapperOptions13texelsPerUnit": [
+      "float", "address"
+    ],
+    "ritual_set_22QSSGLightmapperOptions13texelsPerUnit": [
+      "nothing", "address", "float"
+    ]
   }
 }

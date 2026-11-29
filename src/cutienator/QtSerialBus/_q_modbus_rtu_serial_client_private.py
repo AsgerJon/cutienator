@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QModbusClientPrivate, QModbusReply
@@ -34,6 +36,10 @@ else:
   QModbusDataUnit = WAIT['QModbusDataUnit']
   QModbusRequest = WAIT['QModbusRequest']
   QModbusResponse = WAIT['QModbusResponse']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QModbusRtuSerialClientPrivate(QModbusClientPrivate):
@@ -54,7 +60,9 @@ class QModbusRtuSerialClientPrivate(QModbusClientPrivate):
   'setupEnvironment', 'enqueueRequest', 'scheduleNextRequest',
   'processQueue', 'canMatchRequestAndResponse', 'isOpen', 'device'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QModbusRtuSerialClientPrivate that
+  Python can read are attributes, 3 in all: 'm_responseBuffer',
+  'm_serialPort', 'm_turnaroundDelay'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,7 +74,9 @@ class QModbusRtuSerialClientPrivate(QModbusClientPrivate):
   What has no ritual
   ------------------
 
-  1 of the 15 functions Qt declares: 1 leans on 'Timer.
+  2 of the 16 functions Qt declares: 1 leans on 'Timer; 1 leans on 'vtable
+  for Timer', which Qt's source does not mark for use from outside Qt and has
+  no code for that could be taken.
 
   What to expect
   --------------
@@ -80,7 +90,7 @@ class QModbusRtuSerialClientPrivate(QModbusClientPrivate):
     is as in C++.
   - Python never removes the C++ QModbusRtuSerialClientPrivate.
   - Each name of Qt's QModbusRtuSerialClientPrivate that has no cute function
-    yet, 'setupSerialPort', holds a function that raises
+    yet, '__init__', 'setupSerialPort', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -106,12 +116,62 @@ class QModbusRtuSerialClientPrivate(QModbusClientPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QModbusRtuSerialClientPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_responseBuffer = Field()
+  m_serialPort = Field()
+  m_turnaroundDelay = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_responseBuffer.GET
+  def _getM_responseBuffer(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QModbusRtuSerialClientPrivate::m_responseBuffer' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QModbusRtuSerialClientPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      QModbusRtuSerialClientPrivate::m_responseBuffer
+    address = self.uglySide.call(
+        'ritual_get_29QModbusRtuSerialClientPrivate16m_responseBuffer',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_serialPort.GET
+  def _getM_serialPort(self) -> Optional[QSerialPort]:
+    """
+    Reads Qt's data member 'QSerialPort *
+    QModbusRtuSerialClientPrivate::m_serialPort'.
+    """
+    #  reads the data member QSerialPort *
+    #      QModbusRtuSerialClientPrivate::m_serialPort
+    address = self.uglySide.call(
+        'ritual_get_29QModbusRtuSerialClientPrivate12m_serialPort',
+    )
+    return QSerialPort._cuteAt(address)
+
+  @m_turnaroundDelay.GET
+  def _getM_turnaroundDelay(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QModbusRtuSerialClientPrivate::m_turnaroundDelay'.
+    """
+    #  reads the data member int
+    #      QModbusRtuSerialClientPrivate::m_turnaroundDelay
+    return self.uglySide.call(
+        'ritual_get_29QModbusRtuSerialClientPrivate17m_turnaroundDelay',
+    )
 
   @overload(QModbusResponse, int)
   def canMatchRequestAndResponse(
@@ -184,6 +244,55 @@ class QModbusRtuSerialClientPrivate(QModbusClientPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_responseBuffer.SET
+  def _setM_responseBuffer(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QModbusRtuSerialClientPrivate::m_responseBuffer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_responseBuffer', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QModbusRtuSerialClientPrivate::m_responseBuffer
+    self.uglySide.call(
+        'ritual_set_29QModbusRtuSerialClientPrivate16m_responseBuffer',
+        self._valueOf(value),
+    )
+
+  @m_serialPort.SET
+  def _setM_serialPort(self, value: QSerialPort) -> None:
+    """
+    Writes Qt's data member 'QSerialPort *
+    QModbusRtuSerialClientPrivate::m_serialPort'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSerialPort, NoneType)):
+      raise TypeException('m_serialPort', value, QSerialPort, NoneType)
+    #  writes the data member QSerialPort *
+    #      QModbusRtuSerialClientPrivate::m_serialPort
+    self.uglySide.call(
+        'ritual_set_29QModbusRtuSerialClientPrivate12m_serialPort',
+        self._addressOf(value),
+    )
+
+  @m_turnaroundDelay.SET
+  def _setM_turnaroundDelay(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QModbusRtuSerialClientPrivate::m_turnaroundDelay'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_turnaroundDelay', value, int)
+    #  writes the data member int
+    #      QModbusRtuSerialClientPrivate::m_turnaroundDelay
+    self.uglySide.call(
+        'ritual_set_29QModbusRtuSerialClientPrivate17m_turnaroundDelay',
+        value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,6 +304,20 @@ class QModbusRtuSerialClientPrivate(QModbusClientPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QModbusRtuSerialClientPrivate::QModbusRtuSerialClientPrivate()':
+    leans on 'vtable for Timer', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QModbusRtuSerialClientPrivate.__init__' has no cute function yet. "
+        "Qt's "
+        "'QModbusRtuSerialClientPrivate::QModbusRtuSerialClientPrivate()': "
+        "leans on 'vtable for Timer', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

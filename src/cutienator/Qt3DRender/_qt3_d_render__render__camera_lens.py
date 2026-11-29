@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +55,10 @@ class CameraLens(Qt3DRender.Render.BackendNode):
   that Python can call so far, 10 names in all: 'cleanup', 'setRenderAspect',
   'viewMatrix', 'setProjection', 'projection', 'setExposure', 'exposure',
   'syncFromFrontEnd', 'processViewAllResult', 'computeSceneBoundingVolume'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's Qt3DRender::Render::CameraLens that Python can read are attributes, 4
+  in all: 'm_renderAspect', 'm_pendingViewAllRequest', 'm_projection',
+  'm_exposure'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,12 +108,79 @@ class CameraLens(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::CameraLens, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_renderAspect = Field()
+  m_pendingViewAllRequest = Field()
+  m_projection = Field()
+  m_exposure = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderAspect.GET
+  def _getM_renderAspect(self) -> Optional[Qt3DRender.QRenderAspect]:
+    """
+    Reads Qt's data member 'Qt3DRender::QRenderAspect *
+    Qt3DRender::Render::CameraLens::m_renderAspect'.
+    """
+    #  reads the data member QRenderAspect *
+    #      Qt3DRender::Render::CameraLens::m_renderAspect
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render10CameraLens14m_renderAspect',
+    )
+    return Qt3DRender.QRenderAspect._cuteAt(address)
+
+  @m_pendingViewAllRequest.GET
+  def _getM_pendingViewAllRequest(self) -> Qt3DRender.CameraLensRequest:
+    """
+    Reads Qt's data member 'Qt3DRender::CameraLensRequest
+    Qt3DRender::Render::CameraLens::m_pendingViewAllRequest' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::Render::CameraLens. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member CameraLensRequest
+    #      Qt3DRender::Render::CameraLens::m_pendingViewAllRequest
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render10CameraLens23m_pendingViewAllReques'
+        't',
+    )
+    return Qt3DRender.CameraLensRequest._cuteInside(address, self)
+
+  @m_projection.GET
+  def _getM_projection(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'Matrix4x4
+    Qt3DRender::Render::CameraLens::m_projection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::CameraLens. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Matrix4x4
+    #      Qt3DRender::Render::CameraLens::m_projection
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render10CameraLens12m_projection',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_exposure.GET
+  def _getM_exposure(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::Render::CameraLens::m_exposure'.
+    """
+    #  reads the data member float Qt3DRender::Render::CameraLens::m_exposure
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render10CameraLens10m_exposure',
+    )
 
   def projection(self) -> QMatrix4x4:
     """
@@ -146,6 +218,76 @@ class CameraLens(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderAspect.SET
+  def _setM_renderAspect(self, value: Qt3DRender.QRenderAspect) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRenderAspect *
+    Qt3DRender::Render::CameraLens::m_renderAspect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QRenderAspect, NoneType)):
+      raise TypeException(
+          'm_renderAspect', value, Qt3DRender.QRenderAspect, NoneType)
+    #  writes the data member QRenderAspect *
+    #      Qt3DRender::Render::CameraLens::m_renderAspect
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render10CameraLens14m_renderAspect',
+        self._addressOf(value),
+    )
+
+  @m_pendingViewAllRequest.SET
+  def _setM_pendingViewAllRequest(
+      self,
+      value: Qt3DRender.CameraLensRequest,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::CameraLensRequest
+    Qt3DRender::Render::CameraLens::m_pendingViewAllRequest'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.CameraLensRequest):
+      raise TypeException(
+          'm_pendingViewAllRequest', value, Qt3DRender.CameraLensRequest)
+    #  writes the data member CameraLensRequest
+    #      Qt3DRender::Render::CameraLens::m_pendingViewAllRequest
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render10CameraLens23m_pendingViewAllReques'
+        't',
+        self._valueOf(value),
+    )
+
+  @m_projection.SET
+  def _setM_projection(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'Matrix4x4
+    Qt3DRender::Render::CameraLens::m_projection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_projection', value, QMatrix4x4)
+    #  writes the data member Matrix4x4
+    #      Qt3DRender::Render::CameraLens::m_projection
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render10CameraLens12m_projection',
+        self._valueOf(value),
+    )
+
+  @m_exposure.SET
+  def _setM_exposure(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::Render::CameraLens::m_exposure'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_exposure', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::Render::CameraLens::m_exposure
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render10CameraLens10m_exposure', value,
+    )
 
   @overload(WAIT['Qt3DRender.QRenderAspect'])
   @overload(NoneType)

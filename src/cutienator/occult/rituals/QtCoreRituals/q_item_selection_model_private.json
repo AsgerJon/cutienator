@@ -46,6 +46,64 @@
     ],
     "ritual_ZN26QItemSelectionModelPrivate25_qt_property_model_offsetEv": [
       "size_t"
+    ],
+    "ritual_get_26QItemSelectionModelPrivate6ranges": ["address", "address"],
+    "ritual_set_26QItemSelectionModelPrivate6ranges": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QItemSelectionModelPrivate16currentSelection": [
+      "address", "address"
+    ],
+    "ritual_set_26QItemSelectionModelPrivate16currentSelection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QItemSelectionModelPrivate12currentIndex": [
+      "address", "address"
+    ],
+    "ritual_set_26QItemSelectionModelPrivate12currentIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QItemSelectionModelPrivate14currentCommand": [
+      "int", "address"
+    ],
+    "ritual_set_26QItemSelectionModelPrivate14currentCommand": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QItemSelectionModelPrivate22savedPersistentIndexes": [
+      "address", "address"
+    ],
+    "ritual_set_26QItemSelectionModelPrivate22savedPersistentIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QItemSelectionModelPrivate29savedPersistentCurrentIndexes": [
+      "address", "address"
+    ],
+    "ritual_set_26QItemSelectionModelPrivate29savedPersistentCurrentIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QItemSelectionModelPrivate13tableSelected": [
+      "bool", "address"
+    ],
+    "ritual_set_26QItemSelectionModelPrivate13tableSelected": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QItemSelectionModelPrivate11tableParent": [
+      "address", "address"
+    ],
+    "ritual_set_26QItemSelectionModelPrivate11tableParent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QItemSelectionModelPrivate13tableColCount": [
+      "int", "address"
+    ],
+    "ritual_set_26QItemSelectionModelPrivate13tableColCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QItemSelectionModelPrivate13tableRowCount": [
+      "int", "address"
+    ],
+    "ritual_set_26QItemSelectionModelPrivate13tableRowCount": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -49,7 +49,7 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   '__mod__', '__pos__', '__neg__', 'strictlyEquals', 'equals', '__eq__',
   '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'asBoolean', 'asInteger',
   'asDouble', 'asString', 'parsedEquals', 'numberFromString',
-  'isNanOrUndefined'. It can be made from Python, in 9 ways; see '__init__'.
+  'isNanOrUndefined'. It can be made from Python, in 10 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,7 +76,7 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 52 functions Qt declares: 3 a template; 2 leans on 'QtPrivate; 1
+  6 of the 53 functions Qt declares: 3 a template; 2 leans on 'QtPrivate; 1
   forbidden.
 
   What to expect
@@ -396,6 +396,18 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QJSPrimitiveValue:
+    """
+    Gives a new QJSPrimitiveValue made by Qt's copy constructor: a C++
+    QJSPrimitiveValue of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QJSPrimitiveValue(self)
+
+  def __deepcopy__(self, memo: dict) -> QJSPrimitiveValue:
+    """As '__copy__': C++ copies a QJSPrimitiveValue whole."""
+    return QJSPrimitiveValue(self)
 
   @overload(THIS)
   def __add__(self, rhs: QJSPrimitiveValue) -> QJSPrimitiveValue:
@@ -1000,6 +1012,28 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #  QJSPrimitiveValue::QJSPrimitiveValue(const QVariant &variant)
     self._noteCreation(QJSPrimitiveValue, lambda: Rituals.call(
         'ritual_ZN17QJSPrimitiveValueC1ERK8QVariant', self._valueOf(variant),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QJSPrimitiveValue) -> None:
+    """
+    Notes what was given, for Qt's
+    'QJSPrimitiveValue::QJSPrimitiveValue(const QJSPrimitiveValue &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qjsprimitivevalue.html#QJSPrimitiveValue
+
+    Parameters
+    ----------
+
+    other : QJSPrimitiveValue
+      Passed on as a value: Qt reads the C++ QJSPrimitiveValue, which stays
+      Python's own.
+    """
+    #  QJSPrimitiveValue::QJSPrimitiveValue(const QJSPrimitiveValue &other)
+    self._noteCreation(QJSPrimitiveValue, lambda: Rituals.call(
+        'ritual_ZN17QJSPrimitiveValueC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

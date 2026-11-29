@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -30,6 +33,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QVariant = WAIT['QVariant']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickWebEngineActionPrivate(CuteMixin, metaclass=MetaCute):
@@ -47,7 +54,10 @@ class QQuickWebEngineActionPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickWebEngineActionPrivate that has a ritual and
   that Python can call so far, 4 names in all: 'q_func', 'setEnabled',
-  'data', 'trigger'. It can be made from Python, in 1 way; see '__init__'.
+  'data', 'trigger'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QQuickWebEngineActionPrivate that Python can read
+  are attributes, 5 in all: 'm_data', 'm_text', 'm_iconName', 'm_enabled',
+  'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +105,82 @@ class QQuickWebEngineActionPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWebEngineActionPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_data = Field()
+  m_text = Field()
+  m_iconName = Field()
+  m_enabled = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.GET
+  def _getM_data(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQuickWebEngineActionPrivate::m_data' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickWebEngineActionPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVariant QQuickWebEngineActionPrivate::m_data
+    address = self.uglySide.call(
+        'ritual_get_28QQuickWebEngineActionPrivate6m_data',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickWebEngineActionPrivate::m_text'.
+    """
+    #  reads the data member QString QQuickWebEngineActionPrivate::m_text
+    return self.uglySide.call(
+        'ritual_get_28QQuickWebEngineActionPrivate6m_text',
+    )
+
+  @m_iconName.GET
+  def _getM_iconName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickWebEngineActionPrivate::m_iconName'.
+    """
+    #  reads the data member QString QQuickWebEngineActionPrivate::m_iconName
+    return self.uglySide.call(
+        'ritual_get_28QQuickWebEngineActionPrivate10m_iconName',
+    )
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickWebEngineActionPrivate::m_enabled'.
+    """
+    #  reads the data member bool QQuickWebEngineActionPrivate::m_enabled
+    return self.uglySide.call(
+        'ritual_get_28QQuickWebEngineActionPrivate9m_enabled',
+    )
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QQuickWebEngineAction]:
+    """
+    Reads Qt's data member 'QQuickWebEngineAction *
+    QQuickWebEngineActionPrivate::q_ptr'.
+    """
+    #  reads the data member QQuickWebEngineAction *
+    #      QQuickWebEngineActionPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_28QQuickWebEngineActionPrivate5q_ptr',
+    )
+    from . import QQuickWebEngineAction
+    return QQuickWebEngineAction._cuteAt(address)
 
   def data(self) -> QVariant:
     """
@@ -125,6 +205,79 @@ class QQuickWebEngineActionPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.SET
+  def _setM_data(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QQuickWebEngineActionPrivate::m_data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_data', value, QVariant)
+    #  writes the data member QVariant QQuickWebEngineActionPrivate::m_data
+    self.uglySide.call(
+        'ritual_set_28QQuickWebEngineActionPrivate6m_data',
+        self._valueOf(value),
+    )
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickWebEngineActionPrivate::m_text'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString QQuickWebEngineActionPrivate::m_text
+    self.uglySide.call(
+        'ritual_set_28QQuickWebEngineActionPrivate6m_text', value,
+    )
+
+  @m_iconName.SET
+  def _setM_iconName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickWebEngineActionPrivate::m_iconName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_iconName', value, str)
+    #  writes the data member QString
+    #      QQuickWebEngineActionPrivate::m_iconName
+    self.uglySide.call(
+        'ritual_set_28QQuickWebEngineActionPrivate10m_iconName', value,
+    )
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickWebEngineActionPrivate::m_enabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuickWebEngineActionPrivate::m_enabled
+    self.uglySide.call(
+        'ritual_set_28QQuickWebEngineActionPrivate9m_enabled', value,
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QQuickWebEngineAction) -> None:
+    """
+    Writes Qt's data member 'QQuickWebEngineAction *
+    QQuickWebEngineActionPrivate::q_ptr'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickWebEngineAction
+    if not isinstance(value, (QQuickWebEngineAction, NoneType)):
+      raise TypeException('q_ptr', value, QQuickWebEngineAction, NoneType)
+    #  writes the data member QQuickWebEngineAction *
+    #      QQuickWebEngineActionPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_28QQuickWebEngineActionPrivate5q_ptr',
+        self._addressOf(value),
+    )
 
   @overload(bool)
   def setEnabled(self, enabled: bool) -> None:
@@ -152,6 +305,18 @@ class QQuickWebEngineActionPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickWebEngineActionPrivate:
+    """
+    Gives a new QQuickWebEngineActionPrivate made by Qt's copy constructor: a
+    C++ QQuickWebEngineActionPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQuickWebEngineActionPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickWebEngineActionPrivate:
+    """As '__copy__': C++ copies a QQuickWebEngineActionPrivate whole."""
+    return QQuickWebEngineActionPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,6 +362,30 @@ class QQuickWebEngineActionPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN28QQuickWebEngineActionPrivateC1ERK8QVariantRK7QStringS5_'
         'b',
         self._valueOf(data), text, iconName, enabled,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickWebEngineActionPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickWebEngineActionPrivate::QQuickWebEngineActionPrivate(const
+    QQuickWebEngineActionPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwebengineactionprivate.html
+
+    Parameters
+    ----------
+
+    other : QQuickWebEngineActionPrivate
+      Passed on as a value: Qt reads the C++ QQuickWebEngineActionPrivate,
+      which stays Python's own.
+    """
+    #  QQuickWebEngineActionPrivate::QQuickWebEngineActionPrivate(const
+    #      QQuickWebEngineActionPrivate &other)
+    self._noteCreation(QQuickWebEngineActionPrivate, lambda: Rituals.call(
+        'ritual_ZN28QQuickWebEngineActionPrivateC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

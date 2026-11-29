@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -45,7 +48,9 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
 
   Every function of Qt's QQuick3DShaderUtilsRenderPass that has a ritual and
   that Python can call so far, 3 names in all: 'metaObject', 'tr', 'changed'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuick3DShaderUtilsRenderPass that Python can read are attributes, 2
+  in all: 'm_commands', 'outputBuffer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -192,12 +197,50 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DShaderUtilsRenderPass, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_commands = Field()
+  outputBuffer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_commands.GET
+  def _getM_commands(self) -> QList[QQuick3DShaderUtilsRenderCommand]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DShaderUtilsRenderCommand *>
+    QQuick3DShaderUtilsRenderPass::m_commands' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DShaderUtilsRenderPass. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector<QQuick3DShaderUtilsRenderCommand *>
+    #      QQuick3DShaderUtilsRenderPass::m_commands
+    address = self.uglySide.call(
+        'ritual_get_29QQuick3DShaderUtilsRenderPass10m_commands',
+    )
+    from . import QQuick3DShaderUtilsRenderCommand
+    return QList[QQuick3DShaderUtilsRenderCommand]._cuteInside(address, self)
+
+  @outputBuffer.GET
+  def _getOutputBuffer(self) -> Optional[QQuick3DShaderUtilsBuffer]:
+    """
+    Reads Qt's data member 'QQuick3DShaderUtilsBuffer *
+    QQuick3DShaderUtilsRenderPass::outputBuffer'.
+    """
+    #  reads the data member QQuick3DShaderUtilsBuffer *
+    #      QQuick3DShaderUtilsRenderPass::outputBuffer
+    address = self.uglySide.call(
+        'ritual_get_29QQuick3DShaderUtilsRenderPass12outputBuffer',
+    )
+    from . import QQuick3DShaderUtilsBuffer
+    return QQuick3DShaderUtilsBuffer._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -224,6 +267,47 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_commands.SET
+  def _setM_commands(
+      self,
+      value: QList[QQuick3DShaderUtilsRenderCommand],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DShaderUtilsRenderCommand *>
+    QQuick3DShaderUtilsRenderPass::m_commands'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DShaderUtilsRenderCommand
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DShaderUtilsRenderCommand](value)
+    if not isinstance(value, QList[QQuick3DShaderUtilsRenderCommand]):
+      raise TypeException(
+          'm_commands', value, QList[QQuick3DShaderUtilsRenderCommand])
+    #  writes the data member QVector<QQuick3DShaderUtilsRenderCommand *>
+    #      QQuick3DShaderUtilsRenderPass::m_commands
+    self.uglySide.call(
+        'ritual_set_29QQuick3DShaderUtilsRenderPass10m_commands',
+        self._valueOf(value),
+    )
+
+  @outputBuffer.SET
+  def _setOutputBuffer(self, value: QQuick3DShaderUtilsBuffer) -> None:
+    """
+    Writes Qt's data member 'QQuick3DShaderUtilsBuffer *
+    QQuick3DShaderUtilsRenderPass::outputBuffer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DShaderUtilsBuffer
+    if not isinstance(value, (QQuick3DShaderUtilsBuffer, NoneType)):
+      raise TypeException(
+          'outputBuffer', value, QQuick3DShaderUtilsBuffer, NoneType)
+    #  writes the data member QQuick3DShaderUtilsBuffer *
+    #      QQuick3DShaderUtilsRenderPass::outputBuffer
+    self.uglySide.call(
+        'ritual_set_29QQuick3DShaderUtilsRenderPass12outputBuffer',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

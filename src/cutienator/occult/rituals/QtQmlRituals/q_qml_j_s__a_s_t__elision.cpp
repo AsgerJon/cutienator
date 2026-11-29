@@ -276,3 +276,37 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST7Elision18lastSourceLocationEv(
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::Elision::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Elision * QQmlJS::AST::Elision::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Elision *ritual_get_6QQmlJS3AST7Elision4next(
+    QQmlJS::AST::Elision *self) {
+  return self->next;
+}
+
+//  writes the data member Elision * QQmlJS::AST::Elision::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST7Elision4next(
+    QQmlJS::AST::Elision *self,
+    QQmlJS::AST::Elision *value) {
+  self->next = value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::Elision::commaToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST7Elision10commaToken(
+    QQmlJS::AST::Elision *self) {
+  return &self->commaToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::Elision::commaToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST7Elision10commaToken(
+    QQmlJS::AST::Elision *self,
+    const QQmlJS::SourceLocation *value) {
+  self->commaToken = *value;
+}

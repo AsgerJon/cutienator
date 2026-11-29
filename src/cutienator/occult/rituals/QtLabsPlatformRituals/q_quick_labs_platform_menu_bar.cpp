@@ -672,3 +672,90 @@ void ritual_drop_QQuickLabsPlatformMenuBar__QQmlListProperty_QQuickLabsPlatformM
     QQmlListProperty<QQuickLabsPlatformMenu> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobject.h>
+#include <QtLabsPlatform/6.12.0/QtLabsPlatform/private/qquicklabsplatformmenu_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QQuickLabsPlatformMenuBar::m_complete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickLabsPlatformMenuBar10m_complete(
+    QQuickLabsPlatformMenuBar *self) {
+  return self->m_complete;
+}
+
+//  writes the data member bool QQuickLabsPlatformMenuBar::m_complete
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickLabsPlatformMenuBar10m_complete(
+    QQuickLabsPlatformMenuBar *self,
+    bool value) {
+  self->m_complete = value;
+}
+
+//  reads the data member QWindow * QQuickLabsPlatformMenuBar::m_window
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_25QQuickLabsPlatformMenuBar8m_window(
+    QQuickLabsPlatformMenuBar *self) {
+  return self->m_window;
+}
+
+//  writes the data member QWindow * QQuickLabsPlatformMenuBar::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickLabsPlatformMenuBar8m_window(
+    QQuickLabsPlatformMenuBar *self,
+    QWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member QList<QObject *> QQuickLabsPlatformMenuBar::m_data
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_25QQuickLabsPlatformMenuBar6m_data(
+    QQuickLabsPlatformMenuBar *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QList<QObject *> QQuickLabsPlatformMenuBar::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickLabsPlatformMenuBar6m_data(
+    QQuickLabsPlatformMenuBar *self,
+    const QList<QObject *> *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QList<QQuickLabsPlatformMenu *>
+//      QQuickLabsPlatformMenuBar::m_menus
+extern "C" Q_DECL_EXPORT
+QList<QQuickLabsPlatformMenu *> *ritual_get_25QQuickLabsPlatformMenuBar7m_menus(
+    QQuickLabsPlatformMenuBar *self) {
+  return &self->m_menus;
+}
+
+//  writes the data member QList<QQuickLabsPlatformMenu *>
+//      QQuickLabsPlatformMenuBar::m_menus
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickLabsPlatformMenuBar7m_menus(
+    QQuickLabsPlatformMenuBar *self,
+    const QList<QQuickLabsPlatformMenu *> *value) {
+  self->m_menus = *value;
+}
+
+//  reads the data member QPlatformMenuBar *
+//      QQuickLabsPlatformMenuBar::m_handle
+extern "C" Q_DECL_EXPORT
+QPlatformMenuBar *ritual_get_25QQuickLabsPlatformMenuBar8m_handle(
+    QQuickLabsPlatformMenuBar *self) {
+  return self->m_handle;
+}
+
+//  writes the data member QPlatformMenuBar *
+//      QQuickLabsPlatformMenuBar::m_handle
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickLabsPlatformMenuBar8m_handle(
+    QQuickLabsPlatformMenuBar *self,
+    QPlatformMenuBar *value) {
+  self->m_handle = value;
+}

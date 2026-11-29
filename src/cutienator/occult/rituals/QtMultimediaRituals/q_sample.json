@@ -18,6 +18,17 @@
     "ritual_ZN7QSampleC1E10QByteArray12QAudioFormat": [
       "address", "address", "address"
     ],
-    "ritual_ZN7QSample11clearParentEv": ["nothing", "address"]
+    "ritual_ZN7QSample11clearParentEv": ["nothing", "address"],
+    "ritual_ZN7QSampleC1ERKS_": ["address", "address"],
+    "ritual_get_7QSample8m_parent": ["address", "address"],
+    "ritual_set_7QSample8m_parent": ["nothing", "address", "address"],
+    "ritual_get_7QSample11m_soundData": ["address", "address"],
+    "ritual_set_7QSample11m_soundData": ["nothing", "address", "address"],
+    "ritual_get_7QSample13m_audioFormat": ["address", "address"],
+    "ritual_set_7QSample13m_audioFormat": ["nothing", "address", "address"],
+    "ritual_get_7QSample5m_url": ["address", "address"],
+    "ritual_get_7QSample7m_state": ["unsigned char", "address"],
+    "ritual_set_7QSample7m_state": ["nothing", "address", "unsigned char"],
+    "ritual_drop_QSample__QSpan_const_float": ["nothing", "address"]
   }
 }

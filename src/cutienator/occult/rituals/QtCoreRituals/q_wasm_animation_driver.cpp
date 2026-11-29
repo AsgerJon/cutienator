@@ -395,3 +395,58 @@ void ritual_own_ZN20QWasmAnimationDriver4stopEv(QWasmAnimationDriver *self) {
 }
 
 #endif  // defined(Q_OS_WASM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_WASM)
+
+//  reads the data member uint32_t
+//      QWasmAnimationDriver::m_animateCallbackHandle
+extern "C" Q_DECL_EXPORT
+uint32_t ritual_get_20QWasmAnimationDriver23m_animateCallbackHandle(
+    QWasmAnimationDriver *self) {
+  return self->m_animateCallbackHandle;
+}
+
+//  writes the data member uint32_t
+//      QWasmAnimationDriver::m_animateCallbackHandle
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWasmAnimationDriver23m_animateCallbackHandle(
+    QWasmAnimationDriver *self,
+    uint32_t value) {
+  self->m_animateCallbackHandle = value;
+}
+
+//  reads the data member double QWasmAnimationDriver::m_startTimestamp
+extern "C" Q_DECL_EXPORT
+double ritual_get_20QWasmAnimationDriver16m_startTimestamp(
+    QWasmAnimationDriver *self) {
+  return self->m_startTimestamp;
+}
+
+//  writes the data member double QWasmAnimationDriver::m_startTimestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWasmAnimationDriver16m_startTimestamp(
+    QWasmAnimationDriver *self,
+    double value) {
+  self->m_startTimestamp = value;
+}
+
+//  reads the data member double QWasmAnimationDriver::m_currentTimestamp
+extern "C" Q_DECL_EXPORT
+double ritual_get_20QWasmAnimationDriver18m_currentTimestamp(
+    QWasmAnimationDriver *self) {
+  return self->m_currentTimestamp;
+}
+
+//  writes the data member double QWasmAnimationDriver::m_currentTimestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWasmAnimationDriver18m_currentTimestamp(
+    QWasmAnimationDriver *self,
+    double value) {
+  self->m_currentTimestamp = value;
+}
+
+#endif  // defined(Q_OS_WASM)

@@ -15,12 +15,15 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QObjectPrivate
+from . import QIODeviceBase, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -49,7 +52,13 @@ class QIODevicePrivate(QObjectPrivate):
   'setCurrentReadChannel', 'setCurrentWriteChannel', 'setReadChannelCount',
   'setWriteChannelCount', 'peek', 'skipByReading', 'skipLine', 'write',
   'isWriteChunkCached'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QIODevicePrivate that Python can read are attributes, 17 in all: 'pos',
+  'devicePos', 'transactionPos', 'buffer', 'writeBuffer',
+  'currentWriteChunk', 'readChannelCount', 'writeChannelCount',
+  'currentReadChannel', 'currentWriteChannel', 'readBufferChunkSize',
+  'writeBufferChunkSize', 'errorString', 'openMode', 'transactionStarted',
+  'baseReadLineDataCalled', 'accessMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,11 +73,14 @@ class QIODevicePrivate(QObjectPrivate):
   - Qt's 'bool QIODevicePrivate::putCharHelper(char c)': takes a single
     letter as C has it.
   - Qt's 'qint64 QIODevicePrivate::read(char *data, qint64 maxSize, bool
-    peeking)': names 'char', which has no cute class yet.
+    peeking)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
   - Qt's 'qint64 QIODevicePrivate::readLine(char *data, qint64 maxSize,
-    ReadLineOption option)': names 'char', which has no cute class yet.
-  - Qt's 'qint64 QIODevicePrivate::peek(char *data, qint64 maxSize)': names
-    'char', which has no cute class yet.
+    ReadLineOption option)': takes the address of numbers Qt writes, 'char',
+    and Python cannot know how many Qt writes there.
+  - Qt's 'qint64 QIODevicePrivate::peek(char *data, qint64 maxSize)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
 
   What has no ritual
   ------------------
@@ -137,8 +149,10 @@ class QIODevicePrivate(QObjectPrivate):
     and that Python can call so far, 16 names in all: 'setChunkSize',
     'chunkSize', 'nextDataBlockSize', 'readPointer', 'readPointerAtPosition',
     'free', 'truncate', 'chop', 'isEmpty', 'getChar', 'size', 'clear',
-    'read', 'append', 'skip', 'canReadLine'. It can be made from Python, in 1
-    way; see '__init__'.
+    'read', 'append', 'skip', 'canReadLine'. It can be made from Python, in 2
+    ways; see '__init__'. The data members of Qt's
+    QIODevicePrivate::QRingBufferRef that Python can read are attributes, 1
+    in all: 'm_buf'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -156,13 +170,15 @@ class QIODevicePrivate(QObjectPrivate):
     - Qt's 'qint64 QIODevicePrivate::QRingBufferRef::indexOf(char c, qint64
       maxLength, qint64 pos) const': takes a single letter as C has it.
     - Qt's 'qint64 QIODevicePrivate::QRingBufferRef::read(char *data, qint64
-      maxLength)': names 'char', which has no cute class yet.
+      maxLength)': takes the address of numbers Qt writes, 'char', and Python
+      cannot know how many Qt writes there.
     - Qt's 'qint64 QIODevicePrivate::QRingBufferRef::peek(char *data, qint64
-      maxLength, qint64 pos) const': names 'char', which has no cute class
-      yet.
+      maxLength, qint64 pos) const': takes the address of numbers Qt writes,
+      'char', and Python cannot know how many Qt writes there.
     - Qt's 'qint64 QIODevicePrivate::QRingBufferRef::readLine(char *data,
-      qint64 maxLength, ReadLineOptions option)': names 'char', which has no
-      cute class yet.
+      qint64 maxLength, ReadLineOptions option)': takes the address of
+      numbers Qt writes, 'char', and Python cannot know how many Qt writes
+      there.
     - Qt's 'QIODevicePrivate::QRingBufferRef::~QRingBufferRef()': the
       destructor: Python removes its C++ QIODevicePrivate::QRingBufferRef by
       it, and has no other use for it.
@@ -214,12 +230,33 @@ class QIODevicePrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QIODevicePrivate::QRingBufferRef, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_buf = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_buf.GET
+    def _getM_buf(self) -> Optional[QRingBuffer]:
+      """
+      Reads Qt's data member 'QRingBuffer *
+      QIODevicePrivate::QRingBufferRef::m_buf'.
+      """
+      #  reads the data member QRingBuffer *
+      #      QIODevicePrivate::QRingBufferRef::m_buf
+      address = self.uglySide.call(
+          'ritual_get_16QIODevicePrivate14QRingBufferRef5m_buf',
+      )
+      from . import QRingBuffer
+      return QRingBuffer._cuteAt(address)
 
     def chunkSize(self) -> int:
       """
@@ -351,6 +388,23 @@ class QIODevicePrivate(QObjectPrivate):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_buf.SET
+    def _setM_buf(self, value: QRingBuffer) -> None:
+      """
+      Writes Qt's data member 'QRingBuffer *
+      QIODevicePrivate::QRingBufferRef::m_buf'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QRingBuffer
+      if not isinstance(value, (QRingBuffer, NoneType)):
+        raise TypeException('m_buf', value, QRingBuffer, NoneType)
+      #  writes the data member QRingBuffer *
+      #      QIODevicePrivate::QRingBufferRef::m_buf
+      self.uglySide.call(
+          'ritual_set_16QIODevicePrivate14QRingBufferRef5m_buf',
+          self._addressOf(value),
+      )
+
     @overload(int)
     def setChunkSize(self, size: int) -> None:
       """
@@ -380,6 +434,18 @@ class QIODevicePrivate(QObjectPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> QRingBufferRef:
+      """
+      Gives a new QIODevicePrivate::QRingBufferRef made by Qt's copy
+      constructor: a C++ QIODevicePrivate::QRingBufferRef of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QIODevicePrivate.QRingBufferRef(self)
+
+    def __deepcopy__(self, memo: dict) -> QRingBufferRef:
+      """As '__copy__': C++ copies a QIODevicePrivate::QRingBufferRef whole."""
+      return QIODevicePrivate.QRingBufferRef(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -398,6 +464,32 @@ class QIODevicePrivate(QObjectPrivate):
       self._noteCreation(
           QIODevicePrivate.QRingBufferRef, lambda: Rituals.call(
               'ritual_ZN16QIODevicePrivate14QRingBufferRefC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QIODevicePrivate.QRingBufferRef) -> None:
+      """
+      Notes what was given, for Qt's
+      'QIODevicePrivate::QRingBufferRef::QRingBufferRef(const
+      QIODevicePrivate::QRingBufferRef &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qiodeviceprivate-qringbufferref.html
+
+      Parameters
+      ----------
+
+      other : QIODevicePrivate.QRingBufferRef
+        Passed on as a value: Qt reads the C++
+        QIODevicePrivate::QRingBufferRef, which stays Python's own.
+      """
+      #  QIODevicePrivate::QRingBufferRef::QRingBufferRef(const
+      #      QIODevicePrivate::QRingBufferRef &other)
+      self._noteCreation(
+          QIODevicePrivate.QRingBufferRef, lambda: Rituals.call(
+              'ritual_ZN16QIODevicePrivate14QRingBufferRefC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -522,9 +614,8 @@ class QIODevicePrivate(QObjectPrivate):
       from . import QByteArray
       return QByteArray._cuteOwning(address)
 
-    @overload(str, int)
-    @overload(NoneType, int)
-    def append(self, data: Optional[str], size: int) -> None:
+    @overload(bytes)
+    def append(self, data: bytes) -> None:
       """
       Calls Qt's 'void QIODevicePrivate::QRingBufferRef::append(const char
       *data, qint64 size)'.
@@ -535,17 +626,15 @@ class QIODevicePrivate(QObjectPrivate):
       Parameters
       ----------
 
-      data : Optional[str]
-        Passed on as the bytes of the text. None is passed on as no text.
-
-      size : int
-        Passed on as it is.
+      data : bytes
+        Passed on as Qt takes them: where the bytes begin, and how many there
+        are.
       """
       #  void QIODevicePrivate::QRingBufferRef::append(const char *data,
       #      qint64 size)
       self.uglySide.call(
           'ritual_ZN16QIODevicePrivate14QRingBufferRef6appendEPKcx',
-          self._bytesOf(data), size,
+          data, len(data),
       )
 
     @overload(QByteArray)
@@ -611,14 +700,15 @@ class QIODevicePrivate(QObjectPrivate):
     def peek(*__, **_) -> Never:
       """
       Qt's 'qint64 QIODevicePrivate::QRingBufferRef::peek(char *data, qint64
-      maxLength, qint64 pos) const': names 'char', which has no cute class
-      yet.
+      maxLength, qint64 pos) const': takes the address of numbers Qt writes,
+      'char', and Python cannot know how many Qt writes there.
       """
       raise NotImplementedError(
           "'QIODevicePrivate.QRingBufferRef.peek' has no cute function yet. "
           "Qt's 'qint64 QIODevicePrivate::QRingBufferRef::peek(char *data, "
-          "qint64 maxLength, qint64 pos) const': names 'char', which has no "
-          "cute class yet.")
+          "qint64 maxLength, qint64 pos) const': takes the address of "
+          "numbers Qt writes, 'char', and Python cannot know how many Qt "
+          "writes there.")
 
     @staticmethod
     def putChar(*__, **_) -> Never:
@@ -635,15 +725,17 @@ class QIODevicePrivate(QObjectPrivate):
     def readLine(*__, **_) -> Never:
       """
       Qt's 'qint64 QIODevicePrivate::QRingBufferRef::readLine(char *data,
-      qint64 maxLength, ReadLineOptions option)': names 'char', which has no
-      cute class yet.
+      qint64 maxLength, ReadLineOptions option)': takes the address of
+      numbers Qt writes, 'char', and Python cannot know how many Qt writes
+      there.
       """
       raise NotImplementedError(
           "'QIODevicePrivate.QRingBufferRef.readLine' has no cute function "
           "yet. Qt's 'qint64 "
           "QIODevicePrivate::QRingBufferRef::readLine(char *data, qint64 "
-          "maxLength, ReadLineOptions option)': names 'char', which has no "
-          "cute class yet.")
+          "maxLength, ReadLineOptions option)': takes the address of "
+          "numbers Qt writes, 'char', and Python cannot know how many Qt "
+          "writes there.")
 
     @staticmethod
     def reserve(*__, **_) -> Never:
@@ -723,12 +815,209 @@ class QIODevicePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QIODevicePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  pos = Field()
+  devicePos = Field()
+  transactionPos = Field()
+  buffer = Field()
+  writeBuffer = Field()
+  currentWriteChunk = Field()
+  readChannelCount = Field()
+  writeChannelCount = Field()
+  currentReadChannel = Field()
+  currentWriteChannel = Field()
+  readBufferChunkSize = Field()
+  writeBufferChunkSize = Field()
+  errorString = Field()
+  openMode = Field()
+  transactionStarted = Field()
+  baseReadLineDataCalled = Field()
+  accessMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pos.GET
+  def _getPos(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QIODevicePrivate::pos'.
+    """
+    #  reads the data member qint64 QIODevicePrivate::pos
+    return self.uglySide.call('ritual_get_16QIODevicePrivate3pos')
+
+  @devicePos.GET
+  def _getDevicePos(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QIODevicePrivate::devicePos'.
+    """
+    #  reads the data member qint64 QIODevicePrivate::devicePos
+    return self.uglySide.call('ritual_get_16QIODevicePrivate9devicePos')
+
+  @transactionPos.GET
+  def _getTransactionPos(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QIODevicePrivate::transactionPos'.
+    """
+    #  reads the data member qint64 QIODevicePrivate::transactionPos
+    return self.uglySide.call(
+        'ritual_get_16QIODevicePrivate14transactionPos',
+    )
+
+  @buffer.GET
+  def _getBuffer(self) -> QRingBufferRef:
+    """
+    Reads Qt's data member 'QIODevicePrivate::QRingBufferRef
+    QIODevicePrivate::buffer' in place: what it gives stands for the member
+    itself, and a change made through it changes this QIODevicePrivate. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QRingBufferRef QIODevicePrivate::buffer
+    address = self.uglySide.call('ritual_get_16QIODevicePrivate6buffer')
+    return QIODevicePrivate.QRingBufferRef._cuteInside(address, self)
+
+  @writeBuffer.GET
+  def _getWriteBuffer(self) -> QRingBufferRef:
+    """
+    Reads Qt's data member 'QIODevicePrivate::QRingBufferRef
+    QIODevicePrivate::writeBuffer' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QIODevicePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRingBufferRef QIODevicePrivate::writeBuffer
+    address = self.uglySide.call(
+        'ritual_get_16QIODevicePrivate11writeBuffer',
+    )
+    return QIODevicePrivate.QRingBufferRef._cuteInside(address, self)
+
+  @currentWriteChunk.GET
+  def _getCurrentWriteChunk(self) -> Optional[QByteArray]:
+    """
+    Reads Qt's data member 'const QByteArray *
+    QIODevicePrivate::currentWriteChunk'.
+    """
+    #  reads the data member const QByteArray *
+    #      QIODevicePrivate::currentWriteChunk
+    address = self.uglySide.call(
+        'ritual_get_16QIODevicePrivate17currentWriteChunk',
+    )
+    from . import QByteArray
+    return QByteArray._cuteAt(address)
+
+  @readChannelCount.GET
+  def _getReadChannelCount(self) -> int:
+    """
+    Reads Qt's data member 'int QIODevicePrivate::readChannelCount'.
+    """
+    #  reads the data member int QIODevicePrivate::readChannelCount
+    return self.uglySide.call(
+        'ritual_get_16QIODevicePrivate16readChannelCount',
+    )
+
+  @writeChannelCount.GET
+  def _getWriteChannelCount(self) -> int:
+    """
+    Reads Qt's data member 'int QIODevicePrivate::writeChannelCount'.
+    """
+    #  reads the data member int QIODevicePrivate::writeChannelCount
+    return self.uglySide.call(
+        'ritual_get_16QIODevicePrivate17writeChannelCount',
+    )
+
+  @currentReadChannel.GET
+  def _getCurrentReadChannel(self) -> int:
+    """
+    Reads Qt's data member 'int QIODevicePrivate::currentReadChannel'.
+    """
+    #  reads the data member int QIODevicePrivate::currentReadChannel
+    return self.uglySide.call(
+        'ritual_get_16QIODevicePrivate18currentReadChannel',
+    )
+
+  @currentWriteChannel.GET
+  def _getCurrentWriteChannel(self) -> int:
+    """
+    Reads Qt's data member 'int QIODevicePrivate::currentWriteChannel'.
+    """
+    #  reads the data member int QIODevicePrivate::currentWriteChannel
+    return self.uglySide.call(
+        'ritual_get_16QIODevicePrivate19currentWriteChannel',
+    )
+
+  @readBufferChunkSize.GET
+  def _getReadBufferChunkSize(self) -> int:
+    """
+    Reads Qt's data member 'int QIODevicePrivate::readBufferChunkSize'.
+    """
+    #  reads the data member int QIODevicePrivate::readBufferChunkSize
+    return self.uglySide.call(
+        'ritual_get_16QIODevicePrivate19readBufferChunkSize',
+    )
+
+  @writeBufferChunkSize.GET
+  def _getWriteBufferChunkSize(self) -> int:
+    """
+    Reads Qt's data member 'int QIODevicePrivate::writeBufferChunkSize'.
+    """
+    #  reads the data member int QIODevicePrivate::writeBufferChunkSize
+    return self.uglySide.call(
+        'ritual_get_16QIODevicePrivate20writeBufferChunkSize',
+    )
+
+  @errorString.GET
+  def _getErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QIODevicePrivate::errorString'.
+    """
+    #  reads the data member QString QIODevicePrivate::errorString
+    return self.uglySide.call('ritual_get_16QIODevicePrivate11errorString')
+
+  @openMode.GET
+  def _getOpenMode(self) -> QIODeviceBase.OpenMode:
+    """
+    Reads Qt's data member 'QIODevice::OpenMode QIODevicePrivate::openMode'.
+    """
+    #  reads the data member QIODevice::OpenMode QIODevicePrivate::openMode
+    return QIODeviceBase.OpenMode(self.uglySide.call(
+        'ritual_get_16QIODevicePrivate8openMode',
+    ))
+
+  @transactionStarted.GET
+  def _getTransactionStarted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QIODevicePrivate::transactionStarted'.
+    """
+    #  reads the data member bool QIODevicePrivate::transactionStarted
+    return self.uglySide.call(
+        'ritual_get_16QIODevicePrivate18transactionStarted',
+    )
+
+  @baseReadLineDataCalled.GET
+  def _getBaseReadLineDataCalled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QIODevicePrivate::baseReadLineDataCalled'.
+    """
+    #  reads the data member bool QIODevicePrivate::baseReadLineDataCalled
+    return self.uglySide.call(
+        'ritual_get_16QIODevicePrivate22baseReadLineDataCalled',
+    )
+
+  @accessMode.GET
+  def _getAccessMode(self) -> AccessMode:
+    """
+    Reads Qt's data member 'QIODevicePrivate::AccessMode
+    QIODevicePrivate::accessMode'.
+    """
+    #  reads the data member AccessMode QIODevicePrivate::accessMode
+    return QIODevicePrivate.AccessMode(self.uglySide.call(
+        'ritual_get_16QIODevicePrivate10accessMode',
+    ))
 
   def isSequential(self) -> bool:
     """
@@ -763,9 +1052,8 @@ class QIODevicePrivate(QObjectPrivate):
         'ritual_ZNK16QIODevicePrivate20allWriteBuffersEmptyEv',
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def isWriteChunkCached(self, data: Optional[str], size: int) -> bool:
+  @overload(bytes)
+  def isWriteChunkCached(self, data: bytes) -> bool:
     """
     Calls Qt's 'bool QIODevicePrivate::isWriteChunkCached(const char *data,
     qint64 size) const'.
@@ -776,22 +1064,241 @@ class QIODevicePrivate(QObjectPrivate):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  bool QIODevicePrivate::isWriteChunkCached(const char *data, qint64
     #      size) const
     return self.uglySide.call(
         'ritual_ZNK16QIODevicePrivate18isWriteChunkCachedEPKcx',
-        self._bytesOf(data), size,
+        data, len(data),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pos.SET
+  def _setPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QIODevicePrivate::pos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pos', value, int)
+    #  writes the data member qint64 QIODevicePrivate::pos
+    self.uglySide.call('ritual_set_16QIODevicePrivate3pos', value)
+
+  @devicePos.SET
+  def _setDevicePos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QIODevicePrivate::devicePos'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('devicePos', value, int)
+    #  writes the data member qint64 QIODevicePrivate::devicePos
+    self.uglySide.call('ritual_set_16QIODevicePrivate9devicePos', value)
+
+  @transactionPos.SET
+  def _setTransactionPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QIODevicePrivate::transactionPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('transactionPos', value, int)
+    #  writes the data member qint64 QIODevicePrivate::transactionPos
+    self.uglySide.call(
+        'ritual_set_16QIODevicePrivate14transactionPos', value,
+    )
+
+  @buffer.SET
+  def _setBuffer(self, value: QRingBufferRef) -> None:
+    """
+    Writes Qt's data member 'QIODevicePrivate::QRingBufferRef
+    QIODevicePrivate::buffer'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QIODevicePrivate.QRingBufferRef):
+      raise TypeException('buffer', value, QIODevicePrivate.QRingBufferRef)
+    #  writes the data member QRingBufferRef QIODevicePrivate::buffer
+    self.uglySide.call(
+        'ritual_set_16QIODevicePrivate6buffer', self._valueOf(value),
+    )
+
+  @writeBuffer.SET
+  def _setWriteBuffer(self, value: QRingBufferRef) -> None:
+    """
+    Writes Qt's data member 'QIODevicePrivate::QRingBufferRef
+    QIODevicePrivate::writeBuffer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QIODevicePrivate.QRingBufferRef):
+      raise TypeException(
+          'writeBuffer', value, QIODevicePrivate.QRingBufferRef)
+    #  writes the data member QRingBufferRef QIODevicePrivate::writeBuffer
+    self.uglySide.call(
+        'ritual_set_16QIODevicePrivate11writeBuffer', self._valueOf(value),
+    )
+
+  @currentWriteChunk.SET
+  def _setCurrentWriteChunk(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'const QByteArray *
+    QIODevicePrivate::currentWriteChunk'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, (QByteArray, NoneType)):
+      raise TypeException('currentWriteChunk', value, QByteArray, NoneType)
+    #  writes the data member const QByteArray *
+    #      QIODevicePrivate::currentWriteChunk
+    self.uglySide.call(
+        'ritual_set_16QIODevicePrivate17currentWriteChunk',
+        self._addressOf(value),
+    )
+
+  @readChannelCount.SET
+  def _setReadChannelCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QIODevicePrivate::readChannelCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('readChannelCount', value, int)
+    #  writes the data member int QIODevicePrivate::readChannelCount
+    self.uglySide.call(
+        'ritual_set_16QIODevicePrivate16readChannelCount', value,
+    )
+
+  @writeChannelCount.SET
+  def _setWriteChannelCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QIODevicePrivate::writeChannelCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('writeChannelCount', value, int)
+    #  writes the data member int QIODevicePrivate::writeChannelCount
+    self.uglySide.call(
+        'ritual_set_16QIODevicePrivate17writeChannelCount', value,
+    )
+
+  @currentReadChannel.SET
+  def _setCurrentReadChannel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QIODevicePrivate::currentReadChannel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentReadChannel', value, int)
+    #  writes the data member int QIODevicePrivate::currentReadChannel
+    self.uglySide.call(
+        'ritual_set_16QIODevicePrivate18currentReadChannel', value,
+    )
+
+  @currentWriteChannel.SET
+  def _setCurrentWriteChannel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QIODevicePrivate::currentWriteChannel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentWriteChannel', value, int)
+    #  writes the data member int QIODevicePrivate::currentWriteChannel
+    self.uglySide.call(
+        'ritual_set_16QIODevicePrivate19currentWriteChannel', value,
+    )
+
+  @readBufferChunkSize.SET
+  def _setReadBufferChunkSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QIODevicePrivate::readBufferChunkSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('readBufferChunkSize', value, int)
+    #  writes the data member int QIODevicePrivate::readBufferChunkSize
+    self.uglySide.call(
+        'ritual_set_16QIODevicePrivate19readBufferChunkSize', value,
+    )
+
+  @writeBufferChunkSize.SET
+  def _setWriteBufferChunkSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QIODevicePrivate::writeBufferChunkSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('writeBufferChunkSize', value, int)
+    #  writes the data member int QIODevicePrivate::writeBufferChunkSize
+    self.uglySide.call(
+        'ritual_set_16QIODevicePrivate20writeBufferChunkSize', value,
+    )
+
+  @errorString.SET
+  def _setErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QIODevicePrivate::errorString'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString', value, str)
+    #  writes the data member QString QIODevicePrivate::errorString
+    self.uglySide.call('ritual_set_16QIODevicePrivate11errorString', value)
+
+  @openMode.SET
+  def _setOpenMode(self, value: QIODeviceBase.OpenMode) -> None:
+    """
+    Writes Qt's data member 'QIODevice::OpenMode QIODevicePrivate::openMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QIODeviceBase.OpenMode):
+      raise TypeException('openMode', value, QIODeviceBase.OpenMode)
+    #  writes the data member QIODevice::OpenMode QIODevicePrivate::openMode
+    self.uglySide.call('ritual_set_16QIODevicePrivate8openMode', value.value)
+
+  @transactionStarted.SET
+  def _setTransactionStarted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QIODevicePrivate::transactionStarted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('transactionStarted', value, bool)
+    #  writes the data member bool QIODevicePrivate::transactionStarted
+    self.uglySide.call(
+        'ritual_set_16QIODevicePrivate18transactionStarted', value,
+    )
+
+  @baseReadLineDataCalled.SET
+  def _setBaseReadLineDataCalled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QIODevicePrivate::baseReadLineDataCalled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('baseReadLineDataCalled', value, bool)
+    #  writes the data member bool QIODevicePrivate::baseReadLineDataCalled
+    self.uglySide.call(
+        'ritual_set_16QIODevicePrivate22baseReadLineDataCalled', value,
+    )
+
+  @accessMode.SET
+  def _setAccessMode(self, value: AccessMode) -> None:
+    """
+    Writes Qt's data member 'QIODevicePrivate::AccessMode
+    QIODevicePrivate::accessMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QIODevicePrivate.AccessMode):
+      raise TypeException('accessMode', value, QIODevicePrivate.AccessMode)
+    #  writes the data member AccessMode QIODevicePrivate::accessMode
+    self.uglySide.call(
+        'ritual_set_16QIODevicePrivate10accessMode', value.value,
+    )
 
   @overload(int)
   def setCurrentReadChannel(self, channel: int) -> None:
@@ -1003,9 +1510,8 @@ class QIODevicePrivate(QObjectPrivate):
     #  qint64 QIODevicePrivate::skipLine()
     return self.uglySide.call('ritual_ZN16QIODevicePrivate8skipLineEv')
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def write(self, data: Optional[str], size: int) -> None:
+  @overload(bytes)
+  def write(self, data: bytes) -> None:
     """
     Calls Qt's 'void QIODevicePrivate::write(const char *data, qint64 size)'.
 
@@ -1014,15 +1520,13 @@ class QIODevicePrivate(QObjectPrivate):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void QIODevicePrivate::write(const char *data, qint64 size)
     self.uglySide.call(
-        'ritual_ZN16QIODevicePrivate5writeEPKcx', self._bytesOf(data), size,
+        'ritual_ZN16QIODevicePrivate5writeEPKcx', data, len(data),
     )
 
   @staticmethod
@@ -1040,21 +1544,24 @@ class QIODevicePrivate(QObjectPrivate):
   def read(*__, **_) -> Never:
     """
     Qt's 'qint64 QIODevicePrivate::read(char *data, qint64 maxSize, bool
-    peeking)': names 'char', which has no cute class yet.
+    peeking)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QIODevicePrivate.read' has no cute function yet. Qt's 'qint64 "
         "QIODevicePrivate::read(char *data, qint64 maxSize, bool peeking)': "
-        "names 'char', which has no cute class yet.")
+        "takes the address of numbers Qt writes, 'char', and Python cannot "
+        "know how many Qt writes there.")
 
   @staticmethod
   def readLine(*__, **_) -> Never:
     """
     Qt's 'qint64 QIODevicePrivate::readLine(char *data, qint64 maxSize,
-    ReadLineOption option)': names 'char', which has no cute class yet.
+    ReadLineOption option)': takes the address of numbers Qt writes, 'char',
+    and Python cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QIODevicePrivate.readLine' has no cute function yet. Qt's 'qint64 "
         "QIODevicePrivate::readLine(char *data, qint64 maxSize, "
-        "ReadLineOption option)': names 'char', which has no cute class yet."
-    )
+        "ReadLineOption option)': takes the address of numbers Qt writes, "
+        "'char', and Python cannot know how many Qt writes there.")

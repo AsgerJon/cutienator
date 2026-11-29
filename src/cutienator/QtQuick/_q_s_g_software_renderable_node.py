@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -59,8 +62,12 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
   'isDirtyRegionEmpty', 'handle', 'setTransform', 'setClipRegion',
   'setOpacity', 'transform', 'clipRegion', 'opacity', 'markGeometryDirty',
   'markMaterialDirty', 'addDirtyRegion', 'subtractDirtyRegion',
-  'previousDirtyRegion', 'dirtyRegion'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'previousDirtyRegion', 'dirtyRegion'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QSGSoftwareRenderableNode
+  that Python can read are attributes, 11 in all: 'm_nodeType', 'm_isOpaque',
+  'm_isDirty', 'm_dirtyRegion', 'm_previousDirtyRegion', 'm_transform',
+  'm_clipRegion', 'm_hasClipRegion', 'm_opacity', 'm_boundingRectMin',
+  'm_boundingRectMax'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -128,12 +135,174 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSoftwareRenderableNode, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_nodeType = Field()
+  m_isOpaque = Field()
+  m_isDirty = Field()
+  m_dirtyRegion = Field()
+  m_previousDirtyRegion = Field()
+  m_transform = Field()
+  m_clipRegion = Field()
+  m_hasClipRegion = Field()
+  m_opacity = Field()
+  m_boundingRectMin = Field()
+  m_boundingRectMax = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nodeType.GET
+  def _getM_nodeType(self) -> NodeType:
+    """
+    Reads Qt's data member 'QSGSoftwareRenderableNode::NodeType
+    QSGSoftwareRenderableNode::m_nodeType'.
+    """
+    #  reads the data member const NodeType
+    #      QSGSoftwareRenderableNode::m_nodeType
+    return QSGSoftwareRenderableNode.NodeType(self.uglySide.call(
+        'ritual_get_25QSGSoftwareRenderableNode10m_nodeType',
+    ))
+
+  @m_isOpaque.GET
+  def _getM_isOpaque(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGSoftwareRenderableNode::m_isOpaque'.
+    """
+    #  reads the data member bool QSGSoftwareRenderableNode::m_isOpaque
+    return self.uglySide.call(
+        'ritual_get_25QSGSoftwareRenderableNode10m_isOpaque',
+    )
+
+  @m_isDirty.GET
+  def _getM_isDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGSoftwareRenderableNode::m_isDirty'.
+    """
+    #  reads the data member bool QSGSoftwareRenderableNode::m_isDirty
+    return self.uglySide.call(
+        'ritual_get_25QSGSoftwareRenderableNode9m_isDirty',
+    )
+
+  @m_dirtyRegion.GET
+  def _getM_dirtyRegion(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QSGSoftwareRenderableNode::m_dirtyRegion'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareRenderableNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRegion QSGSoftwareRenderableNode::m_dirtyRegion
+    address = self.uglySide.call(
+        'ritual_get_25QSGSoftwareRenderableNode13m_dirtyRegion',
+    )
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @m_previousDirtyRegion.GET
+  def _getM_previousDirtyRegion(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion
+    QSGSoftwareRenderableNode::m_previousDirtyRegion' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGSoftwareRenderableNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegion
+    #      QSGSoftwareRenderableNode::m_previousDirtyRegion
+    address = self.uglySide.call(
+        'ritual_get_25QSGSoftwareRenderableNode21m_previousDirtyRegion',
+    )
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @m_transform.GET
+  def _getM_transform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform
+    QSGSoftwareRenderableNode::m_transform' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSGSoftwareRenderableNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTransform
+    #      QSGSoftwareRenderableNode::m_transform
+    address = self.uglySide.call(
+        'ritual_get_25QSGSoftwareRenderableNode11m_transform',
+    )
+    from ..QtGui import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @m_clipRegion.GET
+  def _getM_clipRegion(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QSGSoftwareRenderableNode::m_clipRegion'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareRenderableNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRegion QSGSoftwareRenderableNode::m_clipRegion
+    address = self.uglySide.call(
+        'ritual_get_25QSGSoftwareRenderableNode12m_clipRegion',
+    )
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @m_hasClipRegion.GET
+  def _getM_hasClipRegion(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGSoftwareRenderableNode::m_hasClipRegion'.
+    """
+    #  reads the data member bool QSGSoftwareRenderableNode::m_hasClipRegion
+    return self.uglySide.call(
+        'ritual_get_25QSGSoftwareRenderableNode15m_hasClipRegion',
+    )
+
+  @m_opacity.GET
+  def _getM_opacity(self) -> float:
+    """
+    Reads Qt's data member 'float QSGSoftwareRenderableNode::m_opacity'.
+    """
+    #  reads the data member float QSGSoftwareRenderableNode::m_opacity
+    return self.uglySide.call(
+        'ritual_get_25QSGSoftwareRenderableNode9m_opacity',
+    )
+
+  @m_boundingRectMin.GET
+  def _getM_boundingRectMin(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    QSGSoftwareRenderableNode::m_boundingRectMin' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGSoftwareRenderableNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect
+    #      QSGSoftwareRenderableNode::m_boundingRectMin
+    address = self.uglySide.call(
+        'ritual_get_25QSGSoftwareRenderableNode17m_boundingRectMin',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_boundingRectMax.GET
+  def _getM_boundingRectMax(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    QSGSoftwareRenderableNode::m_boundingRectMax' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGSoftwareRenderableNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect
+    #      QSGSoftwareRenderableNode::m_boundingRectMax
+    address = self.uglySide.call(
+        'ritual_get_25QSGSoftwareRenderableNode17m_boundingRectMax',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
 
   def boundingRectMin(self) -> QRect:
     """
@@ -358,6 +527,160 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_isOpaque.SET
+  def _setM_isOpaque(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGSoftwareRenderableNode::m_isOpaque'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isOpaque', value, bool)
+    #  writes the data member bool QSGSoftwareRenderableNode::m_isOpaque
+    self.uglySide.call(
+        'ritual_set_25QSGSoftwareRenderableNode10m_isOpaque', value,
+    )
+
+  @m_isDirty.SET
+  def _setM_isDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGSoftwareRenderableNode::m_isDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isDirty', value, bool)
+    #  writes the data member bool QSGSoftwareRenderableNode::m_isDirty
+    self.uglySide.call(
+        'ritual_set_25QSGSoftwareRenderableNode9m_isDirty', value,
+    )
+
+  @m_dirtyRegion.SET
+  def _setM_dirtyRegion(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion
+    QSGSoftwareRenderableNode::m_dirtyRegion'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('m_dirtyRegion', value, QRegion)
+    #  writes the data member QRegion
+    #      QSGSoftwareRenderableNode::m_dirtyRegion
+    self.uglySide.call(
+        'ritual_set_25QSGSoftwareRenderableNode13m_dirtyRegion',
+        self._valueOf(value),
+    )
+
+  @m_previousDirtyRegion.SET
+  def _setM_previousDirtyRegion(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion
+    QSGSoftwareRenderableNode::m_previousDirtyRegion'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('m_previousDirtyRegion', value, QRegion)
+    #  writes the data member QRegion
+    #      QSGSoftwareRenderableNode::m_previousDirtyRegion
+    self.uglySide.call(
+        'ritual_set_25QSGSoftwareRenderableNode21m_previousDirtyRegion',
+        self._valueOf(value),
+    )
+
+  @m_transform.SET
+  def _setM_transform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform
+    QSGSoftwareRenderableNode::m_transform'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('m_transform', value, QTransform)
+    #  writes the data member QTransform
+    #      QSGSoftwareRenderableNode::m_transform
+    self.uglySide.call(
+        'ritual_set_25QSGSoftwareRenderableNode11m_transform',
+        self._valueOf(value),
+    )
+
+  @m_clipRegion.SET
+  def _setM_clipRegion(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion
+    QSGSoftwareRenderableNode::m_clipRegion'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('m_clipRegion', value, QRegion)
+    #  writes the data member QRegion QSGSoftwareRenderableNode::m_clipRegion
+    self.uglySide.call(
+        'ritual_set_25QSGSoftwareRenderableNode12m_clipRegion',
+        self._valueOf(value),
+    )
+
+  @m_hasClipRegion.SET
+  def _setM_hasClipRegion(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGSoftwareRenderableNode::m_hasClipRegion'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasClipRegion', value, bool)
+    #  writes the data member bool QSGSoftwareRenderableNode::m_hasClipRegion
+    self.uglySide.call(
+        'ritual_set_25QSGSoftwareRenderableNode15m_hasClipRegion', value,
+    )
+
+  @m_opacity.SET
+  def _setM_opacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSGSoftwareRenderableNode::m_opacity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_opacity', value, int, float)
+    #  writes the data member float QSGSoftwareRenderableNode::m_opacity
+    self.uglySide.call(
+        'ritual_set_25QSGSoftwareRenderableNode9m_opacity', value,
+    )
+
+  @m_boundingRectMin.SET
+  def _setM_boundingRectMin(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    QSGSoftwareRenderableNode::m_boundingRectMin'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_boundingRectMin', value, QRect)
+    #  writes the data member QRect
+    #      QSGSoftwareRenderableNode::m_boundingRectMin
+    self.uglySide.call(
+        'ritual_set_25QSGSoftwareRenderableNode17m_boundingRectMin',
+        self._valueOf(value),
+    )
+
+  @m_boundingRectMax.SET
+  def _setM_boundingRectMax(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    QSGSoftwareRenderableNode::m_boundingRectMax'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_boundingRectMax', value, QRect)
+    #  writes the data member QRect
+    #      QSGSoftwareRenderableNode::m_boundingRectMax
+    self.uglySide.call(
+        'ritual_set_25QSGSoftwareRenderableNode17m_boundingRectMax',
+        self._valueOf(value),
+    )
+
   @overload(QTransform)
   def setTransform(self, transform: QTransform) -> None:
     """
@@ -439,6 +762,18 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSGSoftwareRenderableNode:
+    """
+    Gives a new QSGSoftwareRenderableNode made by Qt's copy constructor: a
+    C++ QSGSoftwareRenderableNode of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QSGSoftwareRenderableNode(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGSoftwareRenderableNode:
+    """As '__copy__': C++ copies a QSGSoftwareRenderableNode whole."""
+    return QSGSoftwareRenderableNode(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -469,6 +804,29 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSGSoftwareRenderableNode, lambda: Rituals.call(
         'ritual_ZN25QSGSoftwareRenderableNodeC1ENS_8NodeTypeEP7QSGNode',
         type.value, self._addressOf(node, 'QSGNode'),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGSoftwareRenderableNode) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGSoftwareRenderableNode::QSGSoftwareRenderableNode(const
+    QSGSoftwareRenderableNode &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgsoftwarerenderablenode.html
+
+    Parameters
+    ----------
+
+    other : QSGSoftwareRenderableNode
+      Passed on as a value: Qt reads the C++ QSGSoftwareRenderableNode, which
+      stays Python's own.
+    """
+    #  QSGSoftwareRenderableNode::QSGSoftwareRenderableNode(const
+    #      QSGSoftwareRenderableNode &other)
+    self._noteCreation(QSGSoftwareRenderableNode, lambda: Rituals.call(
+        'ritual_ZN25QSGSoftwareRenderableNodeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

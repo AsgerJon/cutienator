@@ -8,6 +8,8 @@
     "ritual_ZN19QShaderImageForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19QShaderImageForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN19QShaderImageForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN19QShaderImageForeignC1Ev": ["address"],
+    "ritual_ZN19QShaderImageForeignC1ERKS_": ["address", "address"]
   }
 }

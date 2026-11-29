@@ -9,6 +9,24 @@
     "ritual_ZN19QGeoLocationPrivateC1ERKS_": ["address", "address"],
     "ritual_ZN19QGeoLocationPrivateD1Ev": ["nothing", "address"],
     "ritual_ZNK19QGeoLocationPrivateeqERKS_": ["bool", "address", "address"],
-    "ritual_ZNK19QGeoLocationPrivate7isEmptyEv": ["bool", "address"]
+    "ritual_ZNK19QGeoLocationPrivate7isEmptyEv": ["bool", "address"],
+    "ritual_get_19QGeoLocationPrivate7address": ["address", "address"],
+    "ritual_set_19QGeoLocationPrivate7address": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoLocationPrivate10coordinate": ["address", "address"],
+    "ritual_set_19QGeoLocationPrivate10coordinate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoLocationPrivate8viewport": ["address", "address"],
+    "ritual_set_19QGeoLocationPrivate8viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoLocationPrivate18extendedAttributes": [
+      "address", "address"
+    ],
+    "ritual_set_19QGeoLocationPrivate18extendedAttributes": [
+      "nothing", "address", "address"
+    ]
   }
 }

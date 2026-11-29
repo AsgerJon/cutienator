@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -56,8 +57,7 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
   'fromReturnedValue', 'takeManagedValue', 'asPrimitiveType', 'asQString',
   'asReturnedValue', 'setString', 'adoptPersistentValue', 'setValue',
   'manageStringOnV4Heap', 'convertToReturnedValue', 'engine', 'checkEngine',
-  'free'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'free'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,7 +74,7 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 32 functions Qt declares: 1 takes or gives a type that cannot be
+  2 of the 34 functions Qt declares: 1 takes or gives a type that cannot be
   passed yet; 1 a template.
 
   What to expect
@@ -780,9 +780,56 @@ class QJSValuePrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QJSValuePrivate:
+    """
+    Gives a new QJSValuePrivate made by Qt's copy constructor: a C++
+    QJSValuePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QJSValuePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QJSValuePrivate:
+    """As '__copy__': C++ copies a QJSValuePrivate whole."""
+    return QJSValuePrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QJSValuePrivate::QJSValuePrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qjsvalueprivate.html#QJSValuePrivate
+    """
+    #  QJSValuePrivate::QJSValuePrivate()
+    self._noteCreation(QJSValuePrivate, lambda: Rituals.call(
+        'ritual_ZN15QJSValuePrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QJSValuePrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QJSValuePrivate::QJSValuePrivate(const
+    QJSValuePrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qjsvalueprivate.html#QJSValuePrivate
+
+    Parameters
+    ----------
+
+    other : QJSValuePrivate
+      Passed on as a value: Qt reads the C++ QJSValuePrivate, which stays
+      Python's own.
+    """
+    #  QJSValuePrivate::QJSValuePrivate(const QJSValuePrivate &other)
+    self._noteCreation(QJSValuePrivate, lambda: Rituals.call(
+        'ritual_ZN15QJSValuePrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

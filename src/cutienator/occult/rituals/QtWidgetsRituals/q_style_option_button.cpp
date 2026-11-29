@@ -35,3 +35,67 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QStyleOptionButtonD1Ev(QStyleOptionButton *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtGui/qicon.h>
+#include <QtCore/qsize.h>
+
+//  reads the data member ButtonFeatures QStyleOptionButton::features
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleOptionButton8features(QStyleOptionButton *self) {
+  return static_cast<int>(self->features.toInt());
+}
+
+//  writes the data member ButtonFeatures QStyleOptionButton::features
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleOptionButton8features(
+    QStyleOptionButton *self,
+    int value) {
+  self->features = QFlags<QStyleOptionButton::ButtonFeature>::fromInt(value);
+}
+
+//  reads the data member QString QStyleOptionButton::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QStyleOptionButton4text(QStyleOptionButton *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QStyleOptionButton::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleOptionButton4text(
+    QStyleOptionButton *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QIcon QStyleOptionButton::icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_18QStyleOptionButton4icon(QStyleOptionButton *self) {
+  return &self->icon;
+}
+
+//  writes the data member QIcon QStyleOptionButton::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleOptionButton4icon(
+    QStyleOptionButton *self,
+    const QIcon *value) {
+  self->icon = *value;
+}
+
+//  reads the data member QSize QStyleOptionButton::iconSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_18QStyleOptionButton8iconSize(QStyleOptionButton *self) {
+  return &self->iconSize;
+}
+
+//  writes the data member QSize QStyleOptionButton::iconSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleOptionButton8iconSize(
+    QStyleOptionButton *self,
+    const QSize *value) {
+  self->iconSize = *value;
+}

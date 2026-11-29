@@ -18,3 +18,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QSSGSceneDesc5JointD1Ev(QSSGSceneDesc::Joint *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGSceneDesc::Joint::Joint(const QSSGSceneDesc::Joint &other)
+extern "C" Q_DECL_EXPORT
+QSSGSceneDesc::Joint *ritual_ZN13QSSGSceneDesc5JointC1ERKS0_(
+    const QSSGSceneDesc::Joint *other) {
+  return new QSSGSceneDesc::Joint(*other);
+}

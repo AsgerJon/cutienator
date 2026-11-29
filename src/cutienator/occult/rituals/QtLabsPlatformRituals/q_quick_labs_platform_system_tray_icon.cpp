@@ -874,3 +874,110 @@ void ritual_own_ZN32QQuickLabsPlatformSystemTrayIcon10classBeginEv(
 
 #endif  // QT_CONFIG(systemtrayicon)
 #endif  // QT_CONFIG(systemtrayicon)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(systemtrayicon)
+#if QT_CONFIG(systemtrayicon)
+
+//  reads the data member bool QQuickLabsPlatformSystemTrayIcon::m_complete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_32QQuickLabsPlatformSystemTrayIcon10m_complete(
+    QQuickLabsPlatformSystemTrayIcon *self) {
+  return self->m_complete;
+}
+
+//  writes the data member bool QQuickLabsPlatformSystemTrayIcon::m_complete
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickLabsPlatformSystemTrayIcon10m_complete(
+    QQuickLabsPlatformSystemTrayIcon *self,
+    bool value) {
+  self->m_complete = value;
+}
+
+//  reads the data member bool QQuickLabsPlatformSystemTrayIcon::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_32QQuickLabsPlatformSystemTrayIcon9m_visible(
+    QQuickLabsPlatformSystemTrayIcon *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool QQuickLabsPlatformSystemTrayIcon::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickLabsPlatformSystemTrayIcon9m_visible(
+    QQuickLabsPlatformSystemTrayIcon *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member QString QQuickLabsPlatformSystemTrayIcon::m_tooltip
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_32QQuickLabsPlatformSystemTrayIcon9m_tooltip(
+    QQuickLabsPlatformSystemTrayIcon *self) {
+  return new QString(self->m_tooltip);
+}
+
+//  writes the data member QString
+//      QQuickLabsPlatformSystemTrayIcon::m_tooltip
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickLabsPlatformSystemTrayIcon9m_tooltip(
+    QQuickLabsPlatformSystemTrayIcon *self,
+    const QString *value) {
+  self->m_tooltip = *value;
+}
+
+//  reads the data member QQuickLabsPlatformMenu *
+//      QQuickLabsPlatformSystemTrayIcon::m_menu
+extern "C" Q_DECL_EXPORT
+QQuickLabsPlatformMenu *ritual_get_32QQuickLabsPlatformSystemTrayIcon6m_menu(
+    QQuickLabsPlatformSystemTrayIcon *self) {
+  return self->m_menu;
+}
+
+//  writes the data member QQuickLabsPlatformMenu *
+//      QQuickLabsPlatformSystemTrayIcon::m_menu
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickLabsPlatformSystemTrayIcon6m_menu(
+    QQuickLabsPlatformSystemTrayIcon *self,
+    QQuickLabsPlatformMenu *value) {
+  self->m_menu = value;
+}
+
+//  reads the data member QQuickLabsPlatformIconLoader *
+//      QQuickLabsPlatformSystemTrayIcon::m_iconLoader
+extern "C" Q_DECL_EXPORT
+QQuickLabsPlatformIconLoader *ritual_get_32QQuickLabsPlatformSystemTrayIcon12m_iconLoader(
+    QQuickLabsPlatformSystemTrayIcon *self) {
+  return self->m_iconLoader;
+}
+
+//  writes the data member QQuickLabsPlatformIconLoader *
+//      QQuickLabsPlatformSystemTrayIcon::m_iconLoader
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickLabsPlatformSystemTrayIcon12m_iconLoader(
+    QQuickLabsPlatformSystemTrayIcon *self,
+    QQuickLabsPlatformIconLoader *value) {
+  self->m_iconLoader = value;
+}
+
+//  reads the data member QPlatformSystemTrayIcon *
+//      QQuickLabsPlatformSystemTrayIcon::m_handle
+extern "C" Q_DECL_EXPORT
+QPlatformSystemTrayIcon *ritual_get_32QQuickLabsPlatformSystemTrayIcon8m_handle(
+    QQuickLabsPlatformSystemTrayIcon *self) {
+  return self->m_handle;
+}
+
+//  writes the data member QPlatformSystemTrayIcon *
+//      QQuickLabsPlatformSystemTrayIcon::m_handle
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickLabsPlatformSystemTrayIcon8m_handle(
+    QQuickLabsPlatformSystemTrayIcon *self,
+    QPlatformSystemTrayIcon *value) {
+  self->m_handle = value;
+}
+
+#endif  // QT_CONFIG(systemtrayicon)
+#endif  // QT_CONFIG(systemtrayicon)

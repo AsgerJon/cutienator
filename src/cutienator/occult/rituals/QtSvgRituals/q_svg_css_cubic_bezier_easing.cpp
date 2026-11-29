@@ -100,3 +100,59 @@ qreal ritual_own_ZNK24QSvgCssCubicBezierEasing8progressEd(
 }
 
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+#include <QtCore/qeasingcurve.h>
+
+//  reads the data member QEasingCurve
+//      QSvgCssCubicBezierEasing::m_easingCurve
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_24QSvgCssCubicBezierEasing13m_easingCurve(
+    QSvgCssCubicBezierEasing *self) {
+  return &self->m_easingCurve;
+}
+
+//  writes the data member QEasingCurve
+//      QSvgCssCubicBezierEasing::m_easingCurve
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSvgCssCubicBezierEasing13m_easingCurve(
+    QSvgCssCubicBezierEasing *self,
+    const QEasingCurve *value) {
+  self->m_easingCurve = *value;
+}
+
+//  reads the data member QPointF QSvgCssCubicBezierEasing::m_c1
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_24QSvgCssCubicBezierEasing4m_c1(
+    QSvgCssCubicBezierEasing *self) {
+  return &self->m_c1;
+}
+
+//  writes the data member QPointF QSvgCssCubicBezierEasing::m_c1
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSvgCssCubicBezierEasing4m_c1(
+    QSvgCssCubicBezierEasing *self,
+    const QPointF *value) {
+  self->m_c1 = *value;
+}
+
+//  reads the data member QPointF QSvgCssCubicBezierEasing::m_c2
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_24QSvgCssCubicBezierEasing4m_c2(
+    QSvgCssCubicBezierEasing *self) {
+  return &self->m_c2;
+}
+
+//  writes the data member QPointF QSvgCssCubicBezierEasing::m_c2
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSvgCssCubicBezierEasing4m_c2(
+    QSvgCssCubicBezierEasing *self,
+    const QPointF *value) {
+  self->m_c2 = *value;
+}
+
+#endif  // QT_CONFIG(cssparser)

@@ -5,6 +5,28 @@
     "are lost."
   ],
   "sigils": {
-    "ritual_ZN23QRhiPassResourceTracker6BufferD1Ev": ["nothing", "address"]
+    "ritual_ZN23QRhiPassResourceTracker6BufferD1Ev": ["nothing", "address"],
+    "ritual_ZN23QRhiPassResourceTracker6BufferC1Ev": ["address"],
+    "ritual_ZN23QRhiPassResourceTracker6BufferC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QRhiPassResourceTracker6Buffer4slot": ["int", "address"],
+    "ritual_set_23QRhiPassResourceTracker6Buffer4slot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QRhiPassResourceTracker6Buffer6access": ["int", "address"],
+    "ritual_set_23QRhiPassResourceTracker6Buffer6access": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QRhiPassResourceTracker6Buffer5stage": ["int", "address"],
+    "ritual_set_23QRhiPassResourceTracker6Buffer5stage": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QRhiPassResourceTracker6Buffer16stateAtPassBegin": [
+      "address", "address"
+    ],
+    "ritual_set_23QRhiPassResourceTracker6Buffer16stateAtPassBegin": [
+      "nothing", "address", "address"
+    ]
   }
 }

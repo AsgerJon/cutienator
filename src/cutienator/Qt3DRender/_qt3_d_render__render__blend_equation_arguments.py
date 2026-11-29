@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -44,8 +46,7 @@ class BlendEquationArguments(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DRender::Render::BlendEquationArguments that has
   a ritual and that Python can call so far, 1 name in all:
-  'updateProperties'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'updateProperties'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -135,9 +136,62 @@ class BlendEquationArguments(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> BlendEquationArguments:
+    """
+    Gives a new Qt3DRender::Render::BlendEquationArguments made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::BlendEquationArguments of its own,
+    which Python owns, holding what this one holds.
+    """
+    return BlendEquationArguments(self)
+
+  def __deepcopy__(self, memo: dict) -> BlendEquationArguments:
+    """As '__copy__': C++ copies a Qt3DRender::Render::BlendEquationArguments whole."""
+    return BlendEquationArguments(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::BlendEquationArguments::BlendEquationArguments()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-blendequationarguments.html
+    """
+    #  Qt3DRender::Render::BlendEquationArguments::BlendEquationArguments()
+    self._noteCreation(BlendEquationArguments, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render22BlendEquationArgumentsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: BlendEquationArguments) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::BlendEquationArguments::BlendEquationArguments(const
+    Qt3DRender::Render::BlendEquationArguments &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-blendequationarguments.html
+
+    Parameters
+    ----------
+
+    other : BlendEquationArguments
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::BlendEquationArguments, which stays Python's own.
+    """
+    #  Qt3DRender::Render::BlendEquationArguments::
+    #      BlendEquationArguments(const
+    #      Qt3DRender::Render::BlendEquationArguments &other)
+    self._noteCreation(BlendEquationArguments, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render22BlendEquationArgumentsC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

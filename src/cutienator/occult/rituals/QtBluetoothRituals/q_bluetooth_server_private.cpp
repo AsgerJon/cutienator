@@ -92,3 +92,132 @@ void ritual_ZN23QBluetoothServerPrivate16_q_newConnectionEv(
 #endif  // QT_CONFIG(bluez)
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBluetoothServerPrivate::QBluetoothServerPrivate(const
+//      QBluetoothServerPrivate &other)
+extern "C" Q_DECL_EXPORT
+QBluetoothServerPrivate *ritual_ZN23QBluetoothServerPrivateC1ERKS_(
+    const QBluetoothServerPrivate *other) {
+  return new QBluetoothServerPrivate(*other);
+}
+
+//  reads the data member QBluetoothSocket * QBluetoothServerPrivate::socket
+extern "C" Q_DECL_EXPORT
+QBluetoothSocket *ritual_get_23QBluetoothServerPrivate6socket(
+    QBluetoothServerPrivate *self) {
+  return self->socket;
+}
+
+//  writes the data member QBluetoothSocket * QBluetoothServerPrivate::socket
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBluetoothServerPrivate6socket(
+    QBluetoothServerPrivate *self,
+    QBluetoothSocket *value) {
+  self->socket = value;
+}
+
+//  reads the data member int QBluetoothServerPrivate::maxPendingConnections
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QBluetoothServerPrivate21maxPendingConnections(
+    QBluetoothServerPrivate *self) {
+  return self->maxPendingConnections;
+}
+
+//  writes the data member int QBluetoothServerPrivate::maxPendingConnections
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBluetoothServerPrivate21maxPendingConnections(
+    QBluetoothServerPrivate *self,
+    int value) {
+  self->maxPendingConnections = value;
+}
+
+//  reads the data member QBluetooth::SecurityFlags
+//      QBluetoothServerPrivate::securityFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QBluetoothServerPrivate13securityFlags(
+    QBluetoothServerPrivate *self) {
+  return static_cast<int>(self->securityFlags.toInt());
+}
+
+//  writes the data member QBluetooth::SecurityFlags
+//      QBluetoothServerPrivate::securityFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBluetoothServerPrivate13securityFlags(
+    QBluetoothServerPrivate *self,
+    int value) {
+  self->securityFlags = QFlags<QBluetooth::Security>::fromInt(value);
+}
+
+//  reads the data member QBluetoothServiceInfo::Protocol
+//      QBluetoothServerPrivate::serverType
+extern "C" Q_DECL_EXPORT
+QBluetoothServiceInfo::Protocol ritual_get_23QBluetoothServerPrivate10serverType(
+    QBluetoothServerPrivate *self) {
+  return self->serverType;
+}
+
+//  writes the data member QBluetoothServiceInfo::Protocol
+//      QBluetoothServerPrivate::serverType
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBluetoothServerPrivate10serverType(
+    QBluetoothServerPrivate *self,
+    QBluetoothServiceInfo::Protocol value) {
+  self->serverType = value;
+}
+
+//  reads the data member QBluetoothServer * QBluetoothServerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QBluetoothServer *ritual_get_23QBluetoothServerPrivate5q_ptr(
+    QBluetoothServerPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QBluetoothServer * QBluetoothServerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBluetoothServerPrivate5q_ptr(
+    QBluetoothServerPrivate *self,
+    QBluetoothServer *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QBluetoothServer::Error
+//      QBluetoothServerPrivate::m_lastError
+extern "C" Q_DECL_EXPORT
+QBluetoothServer::Error ritual_get_23QBluetoothServerPrivate11m_lastError(
+    QBluetoothServerPrivate *self) {
+  return self->m_lastError;
+}
+
+//  writes the data member QBluetoothServer::Error
+//      QBluetoothServerPrivate::m_lastError
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBluetoothServerPrivate11m_lastError(
+    QBluetoothServerPrivate *self,
+    QBluetoothServer::Error value) {
+  self->m_lastError = value;
+}
+
+#if QT_CONFIG(bluez)
+//  reads the data member QSocketNotifier *
+//      QBluetoothServerPrivate::socketNotifier
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_get_23QBluetoothServerPrivate14socketNotifier(
+    QBluetoothServerPrivate *self) {
+  return self->socketNotifier;
+}
+#endif  // QT_CONFIG(bluez)
+
+#if QT_CONFIG(bluez)
+//  writes the data member QSocketNotifier *
+//      QBluetoothServerPrivate::socketNotifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QBluetoothServerPrivate14socketNotifier(
+    QBluetoothServerPrivate *self,
+    QSocketNotifier *value) {
+  self->socketNotifier = value;
+}
+#endif  // QT_CONFIG(bluez)

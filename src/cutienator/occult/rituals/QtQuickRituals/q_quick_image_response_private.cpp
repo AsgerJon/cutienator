@@ -28,3 +28,13 @@ void ritual_ZN26QQuickImageResponsePrivate11_q_finishedEv(
     QQuickImageResponsePrivate *self) {
   self->_q_finished();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickImageResponsePrivate::QQuickImageResponsePrivate()
+extern "C" Q_DECL_EXPORT
+QQuickImageResponsePrivate *ritual_ZN26QQuickImageResponsePrivateC1Ev() {
+  return new QQuickImageResponsePrivate();
+}

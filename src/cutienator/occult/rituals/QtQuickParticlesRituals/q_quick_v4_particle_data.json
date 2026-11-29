@@ -167,6 +167,17 @@
     "ritual_list_at_QQuickV4ParticleData": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuickV4ParticleData": ["nothing", "address"]
+    "ritual_list_drop_QQuickV4ParticleData": ["nothing", "address"],
+    "ritual_ZN20QQuickV4ParticleDataC1ERKS_": ["address", "address"],
+    "ritual_get_20QQuickV4ParticleData5datum": ["address", "address"],
+    "ritual_set_20QQuickV4ParticleData5datum": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickV4ParticleData14particleSystem": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickV4ParticleData14particleSystem": [
+      "nothing", "address", "address"
+    ]
   }
 }

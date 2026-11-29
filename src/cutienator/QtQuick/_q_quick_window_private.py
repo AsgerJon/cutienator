@@ -14,14 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList, QMetaObject
 from ..QtGui import QWindowPrivate
-from . import QQuickWindow
+from . import QQuickItem, QQuickWindow
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -29,7 +32,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QPointF, QSize, QString
   from ..QtGui import QMouseEvent, QOpenGLContext, QPalette
   from ..QtGui import QRhiCommandBuffer, QRhiRenderTarget
-  from . import QQuickDeliveryAgentPrivate, QQuickItem, QQuickPalette
+  from . import QQuickDeliveryAgentPrivate, QQuickPalette
   from . import QQuickRenderControl, QSGNode, QSGTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -38,7 +41,6 @@ else:
   QMouseEvent = WAIT['QMouseEvent']
   QPalette = WAIT['QPalette']
   QPointF = WAIT['QPointF']
-  QQuickItem = WAIT['QQuickItem']
   QQuickPalette = WAIT['QQuickPalette']
   QQuickRenderControl = WAIT['QQuickRenderControl']
   QRhiCommandBuffer = WAIT['QRhiCommandBuffer']
@@ -77,7 +79,22 @@ class QQuickWindowPrivate(QWindowPrivate):
   'cleanupNodesOnShutdown', 'updateDirtyNode', 'fireFrameSwapped',
   'fireAboutToStop', 'updateChildWindowStackingOrder', 'multiViewCount',
   'activeCustomRhiRenderTarget', 'rhiCreationFailureMessage',
-  'openglContext'. It can be made from Python, in 1 way; see '__init__'.
+  'openglContext'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickWindowPrivate that Python can read are
+  attributes, 40 in all: 'contentItem', 'deliveryAgent', 'cursorItem',
+  'cursorHandler', 'updatePaintNodeData', 'dirtyItemList', 'cleanupNodeList',
+  'itemsToPolish', 'lastReportedItemDevicePixelRatio',
+  'physicalDpiChangedConnection', 'needsChildWindowStackingOrderUpdate',
+  'context', 'renderer', 'visualizationMode', 'windowManager',
+  'renderControl', 'clearColor', 'persistentGraphics',
+  'persistentSceneGraph', 'inDestructor', 'customRenderTarget',
+  'customDeviceObjects', 'graphicsConfig', 'beforeSynchronizingJobs',
+  'afterSynchronizingJobs', 'beforeRenderingJobs', 'afterRenderingJobs',
+  'afterSwapJobs', 'rhiStateInfo', 'rhi', 'swapchain',
+  'depthStencilForSwapchain', 'rpDescForSwapchain', 'hasActiveSwapchain',
+  'hasRenderableSwapchain', 'swapchainJustBecameRenderable',
+  'updatesEnabled', 'pendingFontUpdate', 'windowEventDispatch',
+  'rmbContextMenuEventEnabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,6 +130,9 @@ class QQuickWindowPrivate(QWindowPrivate):
     names 'void', which has no cute class yet.
   - Qt's 'void QQuickWindowPrivate::runAndClearJobs(QList<QRunnable *>
     *jobs)': names 'QList<QRunnable *>', which has no cute class yet.
+  - Qt's 'reads the data member QQuickWindowIncubationController *
+    QQuickWindowPrivate::incubationController': gives
+    'QQuickWindowIncubationController', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -179,9 +199,11 @@ class QQuickWindowPrivate(QWindowPrivate):
     What exists
     -----------
 
-    No function of Qt's QQuickWindowPrivate::Redirect yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQuickWindowPrivate::Redirect yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickWindowPrivate::Redirect that Python can read are attributes, 3 in
+    all: 'commandBuffer', 'rt', 'renderTargetDirty'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -226,6 +248,15 @@ class QQuickWindowPrivate(QWindowPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickWindowPrivate::Redirect, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    commandBuffer = Field()
+    rt = Field()
+    renderTargetDirty = Field()
 
     #  Virtual Variables
 
@@ -233,9 +264,103 @@ class QQuickWindowPrivate(QWindowPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @commandBuffer.GET
+    def _getCommandBuffer(self) -> Optional[QRhiCommandBuffer]:
+      """
+      Reads Qt's data member 'QRhiCommandBuffer *
+      QQuickWindowPrivate::Redirect::commandBuffer'.
+      """
+      #  reads the data member QRhiCommandBuffer *
+      #      QQuickWindowPrivate::Redirect::commandBuffer
+      address = self.uglySide.call(
+          'ritual_get_19QQuickWindowPrivate8Redirect13commandBuffer',
+      )
+      from ..QtGui import QRhiCommandBuffer
+      return QRhiCommandBuffer._cuteAt(address)
+
+    @rt.GET
+    def _getRt(self) -> QQuickWindowRenderTarget:
+      """
+      Reads Qt's data member 'QQuickWindowRenderTarget
+      QQuickWindowPrivate::Redirect::rt' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QQuickWindowPrivate::Redirect. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QQuickWindowRenderTarget
+      #      QQuickWindowPrivate::Redirect::rt
+      address = self.uglySide.call(
+          'ritual_get_19QQuickWindowPrivate8Redirect2rt',
+      )
+      from . import QQuickWindowRenderTarget
+      return QQuickWindowRenderTarget._cuteInside(address, self)
+
+    @renderTargetDirty.GET
+    def _getRenderTargetDirty(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickWindowPrivate::Redirect::renderTargetDirty'.
+      """
+      #  reads the data member bool
+      #      QQuickWindowPrivate::Redirect::renderTargetDirty
+      return self.uglySide.call(
+          'ritual_get_19QQuickWindowPrivate8Redirect17renderTargetDirty',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @commandBuffer.SET
+    def _setCommandBuffer(self, value: QRhiCommandBuffer) -> None:
+      """
+      Writes Qt's data member 'QRhiCommandBuffer *
+      QQuickWindowPrivate::Redirect::commandBuffer'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiCommandBuffer
+      if not isinstance(value, (QRhiCommandBuffer, NoneType)):
+        raise TypeException(
+            'commandBuffer', value, QRhiCommandBuffer, NoneType)
+      #  writes the data member QRhiCommandBuffer *
+      #      QQuickWindowPrivate::Redirect::commandBuffer
+      self.uglySide.call(
+          'ritual_set_19QQuickWindowPrivate8Redirect13commandBuffer',
+          self._addressOf(value),
+      )
+
+    @rt.SET
+    def _setRt(self, value: QQuickWindowRenderTarget) -> None:
+      """
+      Writes Qt's data member 'QQuickWindowRenderTarget
+      QQuickWindowPrivate::Redirect::rt'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QQuickWindowRenderTarget
+      if not isinstance(value, QQuickWindowRenderTarget):
+        raise TypeException('rt', value, QQuickWindowRenderTarget)
+      #  writes the data member QQuickWindowRenderTarget
+      #      QQuickWindowPrivate::Redirect::rt
+      self.uglySide.call(
+          'ritual_set_19QQuickWindowPrivate8Redirect2rt',
+          self._valueOf(value),
+      )
+
+    @renderTargetDirty.SET
+    def _setRenderTargetDirty(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickWindowPrivate::Redirect::renderTargetDirty'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('renderTargetDirty', value, bool)
+      #  writes the data member bool
+      #      QQuickWindowPrivate::Redirect::renderTargetDirty
+      self.uglySide.call(
+          'ritual_set_19QQuickWindowPrivate8Redirect17renderTargetDirty',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,9 +370,61 @@ class QQuickWindowPrivate(QWindowPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Redirect:
+      """
+      Gives a new QQuickWindowPrivate::Redirect made by Qt's copy
+      constructor: a C++ QQuickWindowPrivate::Redirect of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickWindowPrivate.Redirect(self)
+
+    def __deepcopy__(self, memo: dict) -> Redirect:
+      """As '__copy__': C++ copies a QQuickWindowPrivate::Redirect whole."""
+      return QQuickWindowPrivate.Redirect(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickWindowPrivate::Redirect::Redirect()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickwindowprivate-redirect.html#Redirect
+      """
+      #  QQuickWindowPrivate::Redirect::Redirect()
+      self._noteCreation(QQuickWindowPrivate.Redirect, lambda: Rituals.call(
+          'ritual_ZN19QQuickWindowPrivate8RedirectC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickWindowPrivate.Redirect) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickWindowPrivate::Redirect::Redirect(const
+      QQuickWindowPrivate::Redirect &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickwindowprivate-redirect.html#Redirect
+
+      Parameters
+      ----------
+
+      other : QQuickWindowPrivate.Redirect
+        Passed on as a value: Qt reads the C++ QQuickWindowPrivate::Redirect,
+        which stays Python's own.
+      """
+      #  QQuickWindowPrivate::Redirect::Redirect(const
+      #      QQuickWindowPrivate::Redirect &other)
+      self._noteCreation(QQuickWindowPrivate.Redirect, lambda: Rituals.call(
+          'ritual_ZN19QQuickWindowPrivate8RedirectC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,12 +562,584 @@ class QQuickWindowPrivate(QWindowPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWindowPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  contentItem = Field()
+  deliveryAgent = Field()
+  cursorItem = Field()
+  cursorHandler = Field()
+  updatePaintNodeData = Field()
+  dirtyItemList = Field()
+  cleanupNodeList = Field()
+  itemsToPolish = Field()
+  lastReportedItemDevicePixelRatio = Field()
+  physicalDpiChangedConnection = Field()
+  needsChildWindowStackingOrderUpdate = Field()
+  context = Field()
+  renderer = Field()
+  visualizationMode = Field()
+  windowManager = Field()
+  renderControl = Field()
+  clearColor = Field()
+  persistentGraphics = Field()
+  persistentSceneGraph = Field()
+  inDestructor = Field()
+  customRenderTarget = Field()
+  customDeviceObjects = Field()
+  graphicsConfig = Field()
+  beforeSynchronizingJobs = Field()
+  afterSynchronizingJobs = Field()
+  beforeRenderingJobs = Field()
+  afterRenderingJobs = Field()
+  afterSwapJobs = Field()
+  rhiStateInfo = Field()
+  rhi = Field()
+  swapchain = Field()
+  depthStencilForSwapchain = Field()
+  rpDescForSwapchain = Field()
+  hasActiveSwapchain = Field()
+  hasRenderableSwapchain = Field()
+  swapchainJustBecameRenderable = Field()
+  updatesEnabled = Field()
+  pendingFontUpdate = Field()
+  windowEventDispatch = Field()
+  rmbContextMenuEventEnabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @contentItem.GET
+  def _getContentItem(self) -> Optional[QQuickRootItem]:
+    """
+    Reads Qt's data member 'QQuickRootItem *
+    QQuickWindowPrivate::contentItem'.
+    """
+    #  reads the data member QQuickRootItem *
+    #      QQuickWindowPrivate::contentItem
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate11contentItem',
+    )
+    from . import QQuickRootItem
+    return QQuickRootItem._cuteAt(address)
+
+  @deliveryAgent.GET
+  def _getDeliveryAgent(self) -> Optional[QQuickDeliveryAgent]:
+    """
+    Reads Qt's data member 'QQuickDeliveryAgent *
+    QQuickWindowPrivate::deliveryAgent'.
+    """
+    #  reads the data member QQuickDeliveryAgent *
+    #      QQuickWindowPrivate::deliveryAgent
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate13deliveryAgent',
+    )
+    from . import QQuickDeliveryAgent
+    return QQuickDeliveryAgent._cuteAt(address)
+
+  @cursorItem.GET
+  def _getCursorItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickWindowPrivate::cursorItem'.
+    """
+    #  reads the data member QQuickItem * QQuickWindowPrivate::cursorItem
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate10cursorItem',
+    )
+    return QQuickItem._cuteAt(address)
+
+  @cursorHandler.GET
+  def _getCursorHandler(self) -> Optional[QQuickPointerHandler]:
+    """
+    Reads Qt's data member 'QQuickPointerHandler *
+    QQuickWindowPrivate::cursorHandler'.
+    """
+    #  reads the data member QQuickPointerHandler *
+    #      QQuickWindowPrivate::cursorHandler
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate13cursorHandler',
+    )
+    from . import QQuickPointerHandler
+    return QQuickPointerHandler._cuteAt(address)
+
+  @updatePaintNodeData.GET
+  def _getUpdatePaintNodeData(self) -> QQuickItem.UpdatePaintNodeData:
+    """
+    Reads Qt's data member 'QQuickItem::UpdatePaintNodeData
+    QQuickWindowPrivate::updatePaintNodeData' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuickItem::UpdatePaintNodeData
+    #      QQuickWindowPrivate::updatePaintNodeData
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate19updatePaintNodeData',
+    )
+    return QQuickItem.UpdatePaintNodeData._cuteInside(address, self)
+
+  @dirtyItemList.GET
+  def _getDirtyItemList(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickWindowPrivate::dirtyItemList'.
+    """
+    #  reads the data member QQuickItem * QQuickWindowPrivate::dirtyItemList
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate13dirtyItemList',
+    )
+    return QQuickItem._cuteAt(address)
+
+  @cleanupNodeList.GET
+  def _getCleanupNodeList(self) -> QList[QSGNode]:
+    """
+    Reads Qt's data member 'QList<QSGNode *>
+    QQuickWindowPrivate::cleanupNodeList' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSGNode *>
+    #      QQuickWindowPrivate::cleanupNodeList
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate15cleanupNodeList',
+    )
+    from . import QSGNode
+    return QList[QSGNode]._cuteInside(address, self)
+
+  @itemsToPolish.GET
+  def _getItemsToPolish(self) -> QList[QQuickItem]:
+    """
+    Reads Qt's data member 'QList<QQuickItem *>
+    QQuickWindowPrivate::itemsToPolish' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickItem *>
+    #      QQuickWindowPrivate::itemsToPolish
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate13itemsToPolish',
+    )
+    return QList[QQuickItem]._cuteInside(address, self)
+
+  @lastReportedItemDevicePixelRatio.GET
+  def _getLastReportedItemDevicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickWindowPrivate::lastReportedItemDevicePixelRatio'.
+    """
+    #  reads the data member qreal
+    #      QQuickWindowPrivate::lastReportedItemDevicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate32lastReportedItemDevicePixelRatio',
+    )
+
+  @physicalDpiChangedConnection.GET
+  def _getPhysicalDpiChangedConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuickWindowPrivate::physicalDpiChangedConnection' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuickWindowPrivate::physicalDpiChangedConnection
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate28physicalDpiChangedConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @needsChildWindowStackingOrderUpdate.GET
+  def _getNeedsChildWindowStackingOrderUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickWindowPrivate::needsChildWindowStackingOrderUpdate'.
+    """
+    #  reads the data member bool
+    #      QQuickWindowPrivate::needsChildWindowStackingOrderUpdate
+    return self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate35needsChildWindowStackingOrderUpd'
+        'ate',
+    )
+
+  @context.GET
+  def _getContext(self) -> Optional[QSGRenderContext]:
+    """
+    Reads Qt's data member 'QSGRenderContext * QQuickWindowPrivate::context'.
+    """
+    #  reads the data member QSGRenderContext * QQuickWindowPrivate::context
+    address = self.uglySide.call('ritual_get_19QQuickWindowPrivate7context')
+    from . import QSGRenderContext
+    return QSGRenderContext._cuteAt(address)
+
+  @renderer.GET
+  def _getRenderer(self) -> Optional[QSGRenderer]:
+    """
+    Reads Qt's data member 'QSGRenderer * QQuickWindowPrivate::renderer'.
+    """
+    #  reads the data member QSGRenderer * QQuickWindowPrivate::renderer
+    address = self.uglySide.call('ritual_get_19QQuickWindowPrivate8renderer')
+    from . import QSGRenderer
+    return QSGRenderer._cuteAt(address)
+
+  @visualizationMode.GET
+  def _getVisualizationMode(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QQuickWindowPrivate::visualizationMode' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QQuickWindowPrivate::visualizationMode
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate17visualizationMode',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @windowManager.GET
+  def _getWindowManager(self) -> Optional[QSGRenderLoop]:
+    """
+    Reads Qt's data member 'QSGRenderLoop *
+    QQuickWindowPrivate::windowManager'.
+    """
+    #  reads the data member QSGRenderLoop *
+    #      QQuickWindowPrivate::windowManager
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate13windowManager',
+    )
+    from . import QSGRenderLoop
+    return QSGRenderLoop._cuteAt(address)
+
+  @renderControl.GET
+  def _getRenderControl(self) -> Optional[QQuickRenderControl]:
+    """
+    Reads Qt's data member 'QQuickRenderControl *
+    QQuickWindowPrivate::renderControl'.
+    """
+    #  reads the data member QQuickRenderControl *
+    #      QQuickWindowPrivate::renderControl
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate13renderControl',
+    )
+    from . import QQuickRenderControl
+    return QQuickRenderControl._cuteAt(address)
+
+  @clearColor.GET
+  def _getClearColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickWindowPrivate::clearColor' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickWindowPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QQuickWindowPrivate::clearColor
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate10clearColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @persistentGraphics.GET
+  def _getPersistentGraphics(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickWindowPrivate::persistentGraphics'.
+    """
+    #  reads the data member uint QQuickWindowPrivate::persistentGraphics
+    return self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate18persistentGraphics',
+    )
+
+  @persistentSceneGraph.GET
+  def _getPersistentSceneGraph(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickWindowPrivate::persistentSceneGraph'.
+    """
+    #  reads the data member uint QQuickWindowPrivate::persistentSceneGraph
+    return self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate20persistentSceneGraph',
+    )
+
+  @inDestructor.GET
+  def _getInDestructor(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickWindowPrivate::inDestructor'.
+    """
+    #  reads the data member uint QQuickWindowPrivate::inDestructor
+    return self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate12inDestructor',
+    )
+
+  @customRenderTarget.GET
+  def _getCustomRenderTarget(self) -> QQuickRenderTarget:
+    """
+    Reads Qt's data member 'QQuickRenderTarget
+    QQuickWindowPrivate::customRenderTarget' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuickRenderTarget
+    #      QQuickWindowPrivate::customRenderTarget
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate18customRenderTarget',
+    )
+    from . import QQuickRenderTarget
+    return QQuickRenderTarget._cuteInside(address, self)
+
+  @customDeviceObjects.GET
+  def _getCustomDeviceObjects(self) -> QQuickGraphicsDevice:
+    """
+    Reads Qt's data member 'QQuickGraphicsDevice
+    QQuickWindowPrivate::customDeviceObjects' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuickGraphicsDevice
+    #      QQuickWindowPrivate::customDeviceObjects
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate19customDeviceObjects',
+    )
+    from . import QQuickGraphicsDevice
+    return QQuickGraphicsDevice._cuteInside(address, self)
+
+  @graphicsConfig.GET
+  def _getGraphicsConfig(self) -> QQuickGraphicsConfiguration:
+    """
+    Reads Qt's data member 'QQuickGraphicsConfiguration
+    QQuickWindowPrivate::graphicsConfig' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuickGraphicsConfiguration
+    #      QQuickWindowPrivate::graphicsConfig
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate14graphicsConfig',
+    )
+    from . import QQuickGraphicsConfiguration
+    return QQuickGraphicsConfiguration._cuteInside(address, self)
+
+  @beforeSynchronizingJobs.GET
+  def _getBeforeSynchronizingJobs(self) -> QList[QRunnable]:
+    """
+    Reads Qt's data member 'QList<QRunnable *>
+    QQuickWindowPrivate::beforeSynchronizingJobs' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QRunnable *>
+    #      QQuickWindowPrivate::beforeSynchronizingJobs
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate23beforeSynchronizingJobs',
+    )
+    from ..QtCore import QRunnable
+    return QList[QRunnable]._cuteInside(address, self)
+
+  @afterSynchronizingJobs.GET
+  def _getAfterSynchronizingJobs(self) -> QList[QRunnable]:
+    """
+    Reads Qt's data member 'QList<QRunnable *>
+    QQuickWindowPrivate::afterSynchronizingJobs' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QRunnable *>
+    #      QQuickWindowPrivate::afterSynchronizingJobs
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate22afterSynchronizingJobs',
+    )
+    from ..QtCore import QRunnable
+    return QList[QRunnable]._cuteInside(address, self)
+
+  @beforeRenderingJobs.GET
+  def _getBeforeRenderingJobs(self) -> QList[QRunnable]:
+    """
+    Reads Qt's data member 'QList<QRunnable *>
+    QQuickWindowPrivate::beforeRenderingJobs' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QRunnable *>
+    #      QQuickWindowPrivate::beforeRenderingJobs
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate19beforeRenderingJobs',
+    )
+    from ..QtCore import QRunnable
+    return QList[QRunnable]._cuteInside(address, self)
+
+  @afterRenderingJobs.GET
+  def _getAfterRenderingJobs(self) -> QList[QRunnable]:
+    """
+    Reads Qt's data member 'QList<QRunnable *>
+    QQuickWindowPrivate::afterRenderingJobs' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QRunnable *>
+    #      QQuickWindowPrivate::afterRenderingJobs
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate18afterRenderingJobs',
+    )
+    from ..QtCore import QRunnable
+    return QList[QRunnable]._cuteInside(address, self)
+
+  @afterSwapJobs.GET
+  def _getAfterSwapJobs(self) -> QList[QRunnable]:
+    """
+    Reads Qt's data member 'QList<QRunnable *>
+    QQuickWindowPrivate::afterSwapJobs' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QRunnable *>
+    #      QQuickWindowPrivate::afterSwapJobs
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate13afterSwapJobs',
+    )
+    from ..QtCore import QRunnable
+    return QList[QRunnable]._cuteInside(address, self)
+
+  @rhiStateInfo.GET
+  def _getRhiStateInfo(self) -> QQuickWindow.GraphicsStateInfo:
+    """
+    Reads Qt's data member 'QQuickWindow::GraphicsStateInfo
+    QQuickWindowPrivate::rhiStateInfo' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuickWindow::GraphicsStateInfo
+    #      QQuickWindowPrivate::rhiStateInfo
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate12rhiStateInfo',
+    )
+    return QQuickWindow.GraphicsStateInfo._cuteInside(address, self)
+
+  @rhi.GET
+  def _getRhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QQuickWindowPrivate::rhi'.
+    """
+    #  reads the data member QRhi * QQuickWindowPrivate::rhi
+    address = self.uglySide.call('ritual_get_19QQuickWindowPrivate3rhi')
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @swapchain.GET
+  def _getSwapchain(self) -> Optional[QRhiSwapChain]:
+    """
+    Reads Qt's data member 'QRhiSwapChain * QQuickWindowPrivate::swapchain'.
+    """
+    #  reads the data member QRhiSwapChain * QQuickWindowPrivate::swapchain
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate9swapchain',
+    )
+    from ..QtGui import QRhiSwapChain
+    return QRhiSwapChain._cuteAt(address)
+
+  @depthStencilForSwapchain.GET
+  def _getDepthStencilForSwapchain(self) -> Optional[QRhiRenderBuffer]:
+    """
+    Reads Qt's data member 'QRhiRenderBuffer *
+    QQuickWindowPrivate::depthStencilForSwapchain'.
+    """
+    #  reads the data member QRhiRenderBuffer *
+    #      QQuickWindowPrivate::depthStencilForSwapchain
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate24depthStencilForSwapchain',
+    )
+    from ..QtGui import QRhiRenderBuffer
+    return QRhiRenderBuffer._cuteAt(address)
+
+  @rpDescForSwapchain.GET
+  def _getRpDescForSwapchain(self) -> Optional[QRhiRenderPassDescriptor]:
+    """
+    Reads Qt's data member 'QRhiRenderPassDescriptor *
+    QQuickWindowPrivate::rpDescForSwapchain'.
+    """
+    #  reads the data member QRhiRenderPassDescriptor *
+    #      QQuickWindowPrivate::rpDescForSwapchain
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate18rpDescForSwapchain',
+    )
+    from ..QtGui import QRhiRenderPassDescriptor
+    return QRhiRenderPassDescriptor._cuteAt(address)
+
+  @hasActiveSwapchain.GET
+  def _getHasActiveSwapchain(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickWindowPrivate::hasActiveSwapchain'.
+    """
+    #  reads the data member uint QQuickWindowPrivate::hasActiveSwapchain
+    return self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate18hasActiveSwapchain',
+    )
+
+  @hasRenderableSwapchain.GET
+  def _getHasRenderableSwapchain(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QQuickWindowPrivate::hasRenderableSwapchain'.
+    """
+    #  reads the data member uint QQuickWindowPrivate::hasRenderableSwapchain
+    return self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate22hasRenderableSwapchain',
+    )
+
+  @swapchainJustBecameRenderable.GET
+  def _getSwapchainJustBecameRenderable(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QQuickWindowPrivate::swapchainJustBecameRenderable'.
+    """
+    #  reads the data member uint
+    #      QQuickWindowPrivate::swapchainJustBecameRenderable
+    return self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate29swapchainJustBecameRenderable',
+    )
+
+  @updatesEnabled.GET
+  def _getUpdatesEnabled(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickWindowPrivate::updatesEnabled'.
+    """
+    #  reads the data member uint QQuickWindowPrivate::updatesEnabled
+    return self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate14updatesEnabled',
+    )
+
+  @pendingFontUpdate.GET
+  def _getPendingFontUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickWindowPrivate::pendingFontUpdate'.
+    """
+    #  reads the data member bool QQuickWindowPrivate::pendingFontUpdate
+    return self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate17pendingFontUpdate',
+    )
+
+  @windowEventDispatch.GET
+  def _getWindowEventDispatch(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickWindowPrivate::windowEventDispatch'.
+    """
+    #  reads the data member bool QQuickWindowPrivate::windowEventDispatch
+    return self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate19windowEventDispatch',
+    )
+
+  @rmbContextMenuEventEnabled.GET
+  def _getRmbContextMenuEventEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickWindowPrivate::rmbContextMenuEventEnabled'.
+    """
+    #  reads the data member bool
+    #      QQuickWindowPrivate::rmbContextMenuEventEnabled
+    return self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate26rmbContextMenuEventEnabled',
+    )
 
   def deliveryAgentPrivate(self) -> Optional[QQuickDeliveryAgentPrivate]:
     """
@@ -562,6 +1311,660 @@ class QQuickWindowPrivate(QWindowPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @contentItem.SET
+  def _setContentItem(self, value: QQuickRootItem) -> None:
+    """
+    Writes Qt's data member 'QQuickRootItem *
+    QQuickWindowPrivate::contentItem'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickRootItem
+    if not isinstance(value, (QQuickRootItem, NoneType)):
+      raise TypeException('contentItem', value, QQuickRootItem, NoneType)
+    #  writes the data member QQuickRootItem *
+    #      QQuickWindowPrivate::contentItem
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate11contentItem',
+        self._addressOf(value),
+    )
+
+  @deliveryAgent.SET
+  def _setDeliveryAgent(self, value: QQuickDeliveryAgent) -> None:
+    """
+    Writes Qt's data member 'QQuickDeliveryAgent *
+    QQuickWindowPrivate::deliveryAgent'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickDeliveryAgent
+    if not isinstance(value, (QQuickDeliveryAgent, NoneType)):
+      raise TypeException(
+          'deliveryAgent', value, QQuickDeliveryAgent, NoneType)
+    #  writes the data member QQuickDeliveryAgent *
+    #      QQuickWindowPrivate::deliveryAgent
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate13deliveryAgent',
+        self._addressOf(value),
+    )
+
+  @cursorItem.SET
+  def _setCursorItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickWindowPrivate::cursorItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('cursorItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickWindowPrivate::cursorItem
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate10cursorItem',
+        self._addressOf(value),
+    )
+
+  @cursorHandler.SET
+  def _setCursorHandler(self, value: QQuickPointerHandler) -> None:
+    """
+    Writes Qt's data member 'QQuickPointerHandler *
+    QQuickWindowPrivate::cursorHandler'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickPointerHandler
+    if not isinstance(value, (QQuickPointerHandler, NoneType)):
+      raise TypeException(
+          'cursorHandler', value, QQuickPointerHandler, NoneType)
+    #  writes the data member QQuickPointerHandler *
+    #      QQuickWindowPrivate::cursorHandler
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate13cursorHandler',
+        self._addressOf(value),
+    )
+
+  @updatePaintNodeData.SET
+  def _setUpdatePaintNodeData(
+      self,
+      value: QQuickItem.UpdatePaintNodeData,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickItem::UpdatePaintNodeData
+    QQuickWindowPrivate::updatePaintNodeData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickItem.UpdatePaintNodeData):
+      raise TypeException(
+          'updatePaintNodeData', value, QQuickItem.UpdatePaintNodeData)
+    #  writes the data member QQuickItem::UpdatePaintNodeData
+    #      QQuickWindowPrivate::updatePaintNodeData
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate19updatePaintNodeData',
+        self._valueOf(value),
+    )
+
+  @dirtyItemList.SET
+  def _setDirtyItemList(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickWindowPrivate::dirtyItemList'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('dirtyItemList', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickWindowPrivate::dirtyItemList
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate13dirtyItemList',
+        self._addressOf(value),
+    )
+
+  @cleanupNodeList.SET
+  def _setCleanupNodeList(self, value: QList[QSGNode]) -> None:
+    """
+    Writes Qt's data member 'QList<QSGNode *>
+    QQuickWindowPrivate::cleanupNodeList'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGNode
+    if isinstance(value, (list, tuple)):
+      value = QList[QSGNode](value)
+    if not isinstance(value, QList[QSGNode]):
+      raise TypeException('cleanupNodeList', value, QList[QSGNode])
+    #  writes the data member QList<QSGNode *>
+    #      QQuickWindowPrivate::cleanupNodeList
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate15cleanupNodeList',
+        self._valueOf(value),
+    )
+
+  @itemsToPolish.SET
+  def _setItemsToPolish(self, value: QList[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickItem *>
+    QQuickWindowPrivate::itemsToPolish'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickItem](value)
+    if not isinstance(value, QList[QQuickItem]):
+      raise TypeException('itemsToPolish', value, QList[QQuickItem])
+    #  writes the data member QList<QQuickItem *>
+    #      QQuickWindowPrivate::itemsToPolish
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate13itemsToPolish',
+        self._valueOf(value),
+    )
+
+  @lastReportedItemDevicePixelRatio.SET
+  def _setLastReportedItemDevicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickWindowPrivate::lastReportedItemDevicePixelRatio'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException(
+          'lastReportedItemDevicePixelRatio', value, int, float)
+    #  writes the data member qreal
+    #      QQuickWindowPrivate::lastReportedItemDevicePixelRatio
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate32lastReportedItemDevicePixelRatio',
+        value,
+    )
+
+  @physicalDpiChangedConnection.SET
+  def _setPhysicalDpiChangedConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuickWindowPrivate::physicalDpiChangedConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'physicalDpiChangedConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuickWindowPrivate::physicalDpiChangedConnection
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate28physicalDpiChangedConnection',
+        self._valueOf(value),
+    )
+
+  @needsChildWindowStackingOrderUpdate.SET
+  def _setNeedsChildWindowStackingOrderUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickWindowPrivate::needsChildWindowStackingOrderUpdate'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('needsChildWindowStackingOrderUpdate', value, bool)
+    #  writes the data member bool
+    #      QQuickWindowPrivate::needsChildWindowStackingOrderUpdate
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate35needsChildWindowStackingOrderUpd'
+        'ate',
+        value,
+    )
+
+  @context.SET
+  def _setContext(self, value: QSGRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGRenderContext *
+    QQuickWindowPrivate::context'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGRenderContext
+    if not isinstance(value, (QSGRenderContext, NoneType)):
+      raise TypeException('context', value, QSGRenderContext, NoneType)
+    #  writes the data member QSGRenderContext * QQuickWindowPrivate::context
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate7context', self._addressOf(value),
+    )
+
+  @renderer.SET
+  def _setRenderer(self, value: QSGRenderer) -> None:
+    """
+    Writes Qt's data member 'QSGRenderer * QQuickWindowPrivate::renderer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGRenderer
+    if not isinstance(value, (QSGRenderer, NoneType)):
+      raise TypeException('renderer', value, QSGRenderer, NoneType)
+    #  writes the data member QSGRenderer * QQuickWindowPrivate::renderer
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate8renderer', self._addressOf(value),
+    )
+
+  @visualizationMode.SET
+  def _setVisualizationMode(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QQuickWindowPrivate::visualizationMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('visualizationMode', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QQuickWindowPrivate::visualizationMode
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate17visualizationMode',
+        self._valueOf(value),
+    )
+
+  @windowManager.SET
+  def _setWindowManager(self, value: QSGRenderLoop) -> None:
+    """
+    Writes Qt's data member 'QSGRenderLoop *
+    QQuickWindowPrivate::windowManager'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGRenderLoop
+    if not isinstance(value, (QSGRenderLoop, NoneType)):
+      raise TypeException('windowManager', value, QSGRenderLoop, NoneType)
+    #  writes the data member QSGRenderLoop *
+    #      QQuickWindowPrivate::windowManager
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate13windowManager',
+        self._addressOf(value),
+    )
+
+  @renderControl.SET
+  def _setRenderControl(self, value: QQuickRenderControl) -> None:
+    """
+    Writes Qt's data member 'QQuickRenderControl *
+    QQuickWindowPrivate::renderControl'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickRenderControl
+    if not isinstance(value, (QQuickRenderControl, NoneType)):
+      raise TypeException(
+          'renderControl', value, QQuickRenderControl, NoneType)
+    #  writes the data member QQuickRenderControl *
+    #      QQuickWindowPrivate::renderControl
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate13renderControl',
+        self._addressOf(value),
+    )
+
+  @clearColor.SET
+  def _setClearColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickWindowPrivate::clearColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('clearColor', value, QColor)
+    #  writes the data member QColor QQuickWindowPrivate::clearColor
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate10clearColor', self._valueOf(value),
+    )
+
+  @persistentGraphics.SET
+  def _setPersistentGraphics(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickWindowPrivate::persistentGraphics'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('persistentGraphics', value, int)
+    #  writes the data member uint QQuickWindowPrivate::persistentGraphics
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate18persistentGraphics', value,
+    )
+
+  @persistentSceneGraph.SET
+  def _setPersistentSceneGraph(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickWindowPrivate::persistentSceneGraph'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('persistentSceneGraph', value, int)
+    #  writes the data member uint QQuickWindowPrivate::persistentSceneGraph
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate20persistentSceneGraph', value,
+    )
+
+  @inDestructor.SET
+  def _setInDestructor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickWindowPrivate::inDestructor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inDestructor', value, int)
+    #  writes the data member uint QQuickWindowPrivate::inDestructor
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate12inDestructor', value,
+    )
+
+  @customRenderTarget.SET
+  def _setCustomRenderTarget(self, value: QQuickRenderTarget) -> None:
+    """
+    Writes Qt's data member 'QQuickRenderTarget
+    QQuickWindowPrivate::customRenderTarget'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickRenderTarget
+    if not isinstance(value, QQuickRenderTarget):
+      raise TypeException('customRenderTarget', value, QQuickRenderTarget)
+    #  writes the data member QQuickRenderTarget
+    #      QQuickWindowPrivate::customRenderTarget
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate18customRenderTarget',
+        self._valueOf(value),
+    )
+
+  @customDeviceObjects.SET
+  def _setCustomDeviceObjects(self, value: QQuickGraphicsDevice) -> None:
+    """
+    Writes Qt's data member 'QQuickGraphicsDevice
+    QQuickWindowPrivate::customDeviceObjects'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickGraphicsDevice
+    if not isinstance(value, QQuickGraphicsDevice):
+      raise TypeException('customDeviceObjects', value, QQuickGraphicsDevice)
+    #  writes the data member QQuickGraphicsDevice
+    #      QQuickWindowPrivate::customDeviceObjects
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate19customDeviceObjects',
+        self._valueOf(value),
+    )
+
+  @graphicsConfig.SET
+  def _setGraphicsConfig(self, value: QQuickGraphicsConfiguration) -> None:
+    """
+    Writes Qt's data member 'QQuickGraphicsConfiguration
+    QQuickWindowPrivate::graphicsConfig'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickGraphicsConfiguration
+    if not isinstance(value, QQuickGraphicsConfiguration):
+      raise TypeException(
+          'graphicsConfig', value, QQuickGraphicsConfiguration)
+    #  writes the data member QQuickGraphicsConfiguration
+    #      QQuickWindowPrivate::graphicsConfig
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate14graphicsConfig',
+        self._valueOf(value),
+    )
+
+  @beforeSynchronizingJobs.SET
+  def _setBeforeSynchronizingJobs(self, value: QList[QRunnable]) -> None:
+    """
+    Writes Qt's data member 'QList<QRunnable *>
+    QQuickWindowPrivate::beforeSynchronizingJobs'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRunnable
+    if isinstance(value, (list, tuple)):
+      value = QList[QRunnable](value)
+    if not isinstance(value, QList[QRunnable]):
+      raise TypeException('beforeSynchronizingJobs', value, QList[QRunnable])
+    #  writes the data member QList<QRunnable *>
+    #      QQuickWindowPrivate::beforeSynchronizingJobs
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate23beforeSynchronizingJobs',
+        self._valueOf(value),
+    )
+
+  @afterSynchronizingJobs.SET
+  def _setAfterSynchronizingJobs(self, value: QList[QRunnable]) -> None:
+    """
+    Writes Qt's data member 'QList<QRunnable *>
+    QQuickWindowPrivate::afterSynchronizingJobs'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRunnable
+    if isinstance(value, (list, tuple)):
+      value = QList[QRunnable](value)
+    if not isinstance(value, QList[QRunnable]):
+      raise TypeException('afterSynchronizingJobs', value, QList[QRunnable])
+    #  writes the data member QList<QRunnable *>
+    #      QQuickWindowPrivate::afterSynchronizingJobs
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate22afterSynchronizingJobs',
+        self._valueOf(value),
+    )
+
+  @beforeRenderingJobs.SET
+  def _setBeforeRenderingJobs(self, value: QList[QRunnable]) -> None:
+    """
+    Writes Qt's data member 'QList<QRunnable *>
+    QQuickWindowPrivate::beforeRenderingJobs'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRunnable
+    if isinstance(value, (list, tuple)):
+      value = QList[QRunnable](value)
+    if not isinstance(value, QList[QRunnable]):
+      raise TypeException('beforeRenderingJobs', value, QList[QRunnable])
+    #  writes the data member QList<QRunnable *>
+    #      QQuickWindowPrivate::beforeRenderingJobs
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate19beforeRenderingJobs',
+        self._valueOf(value),
+    )
+
+  @afterRenderingJobs.SET
+  def _setAfterRenderingJobs(self, value: QList[QRunnable]) -> None:
+    """
+    Writes Qt's data member 'QList<QRunnable *>
+    QQuickWindowPrivate::afterRenderingJobs'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRunnable
+    if isinstance(value, (list, tuple)):
+      value = QList[QRunnable](value)
+    if not isinstance(value, QList[QRunnable]):
+      raise TypeException('afterRenderingJobs', value, QList[QRunnable])
+    #  writes the data member QList<QRunnable *>
+    #      QQuickWindowPrivate::afterRenderingJobs
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate18afterRenderingJobs',
+        self._valueOf(value),
+    )
+
+  @afterSwapJobs.SET
+  def _setAfterSwapJobs(self, value: QList[QRunnable]) -> None:
+    """
+    Writes Qt's data member 'QList<QRunnable *>
+    QQuickWindowPrivate::afterSwapJobs'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QRunnable
+    if isinstance(value, (list, tuple)):
+      value = QList[QRunnable](value)
+    if not isinstance(value, QList[QRunnable]):
+      raise TypeException('afterSwapJobs', value, QList[QRunnable])
+    #  writes the data member QList<QRunnable *>
+    #      QQuickWindowPrivate::afterSwapJobs
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate13afterSwapJobs',
+        self._valueOf(value),
+    )
+
+  @rhiStateInfo.SET
+  def _setRhiStateInfo(self, value: QQuickWindow.GraphicsStateInfo) -> None:
+    """
+    Writes Qt's data member 'QQuickWindow::GraphicsStateInfo
+    QQuickWindowPrivate::rhiStateInfo'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickWindow.GraphicsStateInfo):
+      raise TypeException(
+          'rhiStateInfo', value, QQuickWindow.GraphicsStateInfo)
+    #  writes the data member QQuickWindow::GraphicsStateInfo
+    #      QQuickWindowPrivate::rhiStateInfo
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate12rhiStateInfo',
+        self._valueOf(value),
+    )
+
+  @rhi.SET
+  def _setRhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QQuickWindowPrivate::rhi'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QQuickWindowPrivate::rhi
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate3rhi', self._addressOf(value),
+    )
+
+  @swapchain.SET
+  def _setSwapchain(self, value: QRhiSwapChain) -> None:
+    """
+    Writes Qt's data member 'QRhiSwapChain * QQuickWindowPrivate::swapchain'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiSwapChain
+    if not isinstance(value, (QRhiSwapChain, NoneType)):
+      raise TypeException('swapchain', value, QRhiSwapChain, NoneType)
+    #  writes the data member QRhiSwapChain * QQuickWindowPrivate::swapchain
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate9swapchain', self._addressOf(value),
+    )
+
+  @depthStencilForSwapchain.SET
+  def _setDepthStencilForSwapchain(self, value: QRhiRenderBuffer) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderBuffer *
+    QQuickWindowPrivate::depthStencilForSwapchain'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiRenderBuffer
+    if not isinstance(value, (QRhiRenderBuffer, NoneType)):
+      raise TypeException(
+          'depthStencilForSwapchain', value, QRhiRenderBuffer, NoneType)
+    #  writes the data member QRhiRenderBuffer *
+    #      QQuickWindowPrivate::depthStencilForSwapchain
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate24depthStencilForSwapchain',
+        self._addressOf(value),
+    )
+
+  @rpDescForSwapchain.SET
+  def _setRpDescForSwapchain(self, value: QRhiRenderPassDescriptor) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderPassDescriptor *
+    QQuickWindowPrivate::rpDescForSwapchain'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiRenderPassDescriptor
+    if not isinstance(value, (QRhiRenderPassDescriptor, NoneType)):
+      raise TypeException(
+          'rpDescForSwapchain', value, QRhiRenderPassDescriptor, NoneType)
+    #  writes the data member QRhiRenderPassDescriptor *
+    #      QQuickWindowPrivate::rpDescForSwapchain
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate18rpDescForSwapchain',
+        self._addressOf(value),
+    )
+
+  @hasActiveSwapchain.SET
+  def _setHasActiveSwapchain(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickWindowPrivate::hasActiveSwapchain'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasActiveSwapchain', value, int)
+    #  writes the data member uint QQuickWindowPrivate::hasActiveSwapchain
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate18hasActiveSwapchain', value,
+    )
+
+  @hasRenderableSwapchain.SET
+  def _setHasRenderableSwapchain(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QQuickWindowPrivate::hasRenderableSwapchain'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasRenderableSwapchain', value, int)
+    #  writes the data member uint
+    #      QQuickWindowPrivate::hasRenderableSwapchain
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate22hasRenderableSwapchain', value,
+    )
+
+  @swapchainJustBecameRenderable.SET
+  def _setSwapchainJustBecameRenderable(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QQuickWindowPrivate::swapchainJustBecameRenderable'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('swapchainJustBecameRenderable', value, int)
+    #  writes the data member uint
+    #      QQuickWindowPrivate::swapchainJustBecameRenderable
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate29swapchainJustBecameRenderable',
+        value,
+    )
+
+  @updatesEnabled.SET
+  def _setUpdatesEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickWindowPrivate::updatesEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('updatesEnabled', value, int)
+    #  writes the data member uint QQuickWindowPrivate::updatesEnabled
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate14updatesEnabled', value,
+    )
+
+  @pendingFontUpdate.SET
+  def _setPendingFontUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickWindowPrivate::pendingFontUpdate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pendingFontUpdate', value, bool)
+    #  writes the data member bool QQuickWindowPrivate::pendingFontUpdate
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate17pendingFontUpdate', value,
+    )
+
+  @windowEventDispatch.SET
+  def _setWindowEventDispatch(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickWindowPrivate::windowEventDispatch'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('windowEventDispatch', value, bool)
+    #  writes the data member bool QQuickWindowPrivate::windowEventDispatch
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate19windowEventDispatch', value,
+    )
+
+  @rmbContextMenuEventEnabled.SET
+  def _setRmbContextMenuEventEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickWindowPrivate::rmbContextMenuEventEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('rmbContextMenuEventEnabled', value, bool)
+    #  writes the data member bool
+    #      QQuickWindowPrivate::rmbContextMenuEventEnabled
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate26rmbContextMenuEventEnabled',
+        value,
+    )
 
   @overload(QQuickPalette)
   @overload(NoneType)

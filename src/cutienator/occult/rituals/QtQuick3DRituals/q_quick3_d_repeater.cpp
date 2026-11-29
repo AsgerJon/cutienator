@@ -601,3 +601,82 @@ void ritual_own_ZN16QQuick3DRepeater12initDelegateEiP12QQuick3DNode(
       a0,
       a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuick3DRepeater::m_itemCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuick3DRepeater11m_itemCount(QQuick3DRepeater *self) {
+  return self->m_itemCount;
+}
+
+//  writes the data member int QQuick3DRepeater::m_itemCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DRepeater11m_itemCount(
+    QQuick3DRepeater *self,
+    int value) {
+  self->m_itemCount = value;
+}
+
+//  reads the data member bool QQuick3DRepeater::m_ownModel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuick3DRepeater10m_ownModel(QQuick3DRepeater *self) {
+  return self->m_ownModel;
+}
+
+//  writes the data member bool QQuick3DRepeater::m_ownModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DRepeater10m_ownModel(
+    QQuick3DRepeater *self,
+    bool value) {
+  self->m_ownModel = value;
+}
+
+//  reads the data member bool QQuick3DRepeater::m_delegateValidated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuick3DRepeater19m_delegateValidated(
+    QQuick3DRepeater *self) {
+  return self->m_delegateValidated;
+}
+
+//  writes the data member bool QQuick3DRepeater::m_delegateValidated
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DRepeater19m_delegateValidated(
+    QQuick3DRepeater *self,
+    bool value) {
+  self->m_delegateValidated = value;
+}
+
+//  reads the data member bool QQuick3DRepeater::m_explicitDelegate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuick3DRepeater18m_explicitDelegate(
+    QQuick3DRepeater *self) {
+  return self->m_explicitDelegate;
+}
+
+//  writes the data member bool QQuick3DRepeater::m_explicitDelegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DRepeater18m_explicitDelegate(
+    QQuick3DRepeater *self,
+    bool value) {
+  self->m_explicitDelegate = value;
+}
+
+//  reads the data member bool
+//      QQuick3DRepeater::m_explicitDelegateModelAccess
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuick3DRepeater29m_explicitDelegateModelAccess(
+    QQuick3DRepeater *self) {
+  return self->m_explicitDelegateModelAccess;
+}
+
+//  writes the data member bool
+//      QQuick3DRepeater::m_explicitDelegateModelAccess
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DRepeater29m_explicitDelegateModelAccess(
+    QQuick3DRepeater *self,
+    bool value) {
+  self->m_explicitDelegateModelAccess = value;
+}

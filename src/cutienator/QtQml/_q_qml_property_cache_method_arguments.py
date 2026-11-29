@@ -15,7 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlPropertyCacheMethodArguments(CuteMixin, metaclass=MetaCute):
@@ -31,9 +44,10 @@ class QQmlPropertyCacheMethodArguments(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlPropertyCacheMethodArguments yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QQmlPropertyCacheMethodArguments yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlPropertyCacheMethodArguments that Python can read are attributes, 1 in
+  all: 'next'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -42,6 +56,9 @@ class QQmlPropertyCacheMethodArguments(CuteMixin, metaclass=MetaCute):
     'QQmlPropertyCacheMethodArguments::~QQmlPropertyCacheMethodArguments()':
     the destructor: Python removes its C++ QQmlPropertyCacheMethodArguments
     by it, and has no other use for it.
+  - Qt's 'reads the data member QList<QByteArray> *
+    QQmlPropertyCacheMethodArguments::names': gives 'QList<QByteArray>',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -80,6 +97,12 @@ class QQmlPropertyCacheMethodArguments(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPropertyCacheMethodArguments, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  next = Field()
 
   #  Virtual Variables
 
@@ -87,9 +110,39 @@ class QQmlPropertyCacheMethodArguments(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @next.GET
+  def _getNext(self) -> Optional[QQmlPropertyCacheMethodArguments]:
+    """
+    Reads Qt's data member 'QQmlPropertyCacheMethodArguments *
+    QQmlPropertyCacheMethodArguments::next'.
+    """
+    #  reads the data member QQmlPropertyCacheMethodArguments *
+    #      QQmlPropertyCacheMethodArguments::next
+    address = self.uglySide.call(
+        'ritual_get_32QQmlPropertyCacheMethodArguments4next',
+    )
+    return QQmlPropertyCacheMethodArguments._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.SET
+  def _setNext(self, value: QQmlPropertyCacheMethodArguments) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyCacheMethodArguments *
+    QQmlPropertyCacheMethodArguments::next'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlPropertyCacheMethodArguments, NoneType)):
+      raise TypeException(
+          'next', value, QQmlPropertyCacheMethodArguments, NoneType)
+    #  writes the data member QQmlPropertyCacheMethodArguments *
+    #      QQmlPropertyCacheMethodArguments::next
+    self.uglySide.call(
+        'ritual_set_32QQmlPropertyCacheMethodArguments4next',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,9 +152,64 @@ class QQmlPropertyCacheMethodArguments(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlPropertyCacheMethodArguments:
+    """
+    Gives a new QQmlPropertyCacheMethodArguments made by Qt's copy
+    constructor: a C++ QQmlPropertyCacheMethodArguments of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQmlPropertyCacheMethodArguments(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlPropertyCacheMethodArguments:
+    """As '__copy__': C++ copies a QQmlPropertyCacheMethodArguments whole."""
+    return QQmlPropertyCacheMethodArguments(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPropertyCacheMethodArguments::QQmlPropertyCacheMethodArguments()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertycachemethodarguments.html
+    """
+    #  QQmlPropertyCacheMethodArguments::QQmlPropertyCacheMethodArguments()
+    self._noteCreation(
+        QQmlPropertyCacheMethodArguments, lambda: Rituals.call(
+            'ritual_ZN32QQmlPropertyCacheMethodArgumentsC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlPropertyCacheMethodArguments) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPropertyCacheMethodArguments::QQmlPropertyCacheMethodArguments(const
+    QQmlPropertyCacheMethodArguments &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertycachemethodarguments.html
+
+    Parameters
+    ----------
+
+    other : QQmlPropertyCacheMethodArguments
+      Passed on as a value: Qt reads the C++
+      QQmlPropertyCacheMethodArguments, which stays Python's own.
+    """
+    #  QQmlPropertyCacheMethodArguments::
+    #      QQmlPropertyCacheMethodArguments(const
+    #      QQmlPropertyCacheMethodArguments &other)
+    self._noteCreation(
+        QQmlPropertyCacheMethodArguments, lambda: Rituals.call(
+            'ritual_ZN32QQmlPropertyCacheMethodArgumentsC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

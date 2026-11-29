@@ -231,6 +231,144 @@
     ],
     "ritual_ZN26QQuickDeliveryAgentPrivate23deliverContextMenuEventEP17QContextMenuEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate8rootItem": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate8rootItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate15activeFocusItem": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate15activeFocusItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate11dragGrabber": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate11dragGrabber": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate13lastUngrabbed": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate13lastUngrabbed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate10hoverItems": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate10hoverItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate11hasFiltered": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate11hasFiltered": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate12skipDelivery": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate12skipDelivery": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate14currentHoverId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate14currentHoverId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate22lastWheelEventAccepted": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate22lastWheelEventAccepted": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate20compressedTouchCount": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate20compressedTouchCount": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate24allowChildEventFiltering": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate24allowChildEventFiltering": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate20hoveredLeafItemFound": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate20hoveredLeafItemFound": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate15isSubsceneAgent": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate15isSubsceneAgent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate29frameSynchronousHoverInterval": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate29frameSynchronousHoverInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate26frameSynchronousHoverTimer": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate26frameSynchronousHoverTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate15lastFocusReason": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate15lastFocusReason": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate26pointerEventRecursionGuard": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate26pointerEventRecursionGuard": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate12touchMouseId": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate12touchMouseId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate16touchMouseDevice": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate16touchMouseDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate24touchMousePressTimestamp": [
+      "unsigned long", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate24touchMousePressTimestamp": [
+      "nothing", "address", "unsigned long"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate18touchMousePressPos": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate18touchMousePressPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate14sceneTransform": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate14sceneTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate17lastMousePosition": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate17lastMousePosition": [
+      "nothing", "address", "address"
     ]
   }
 }

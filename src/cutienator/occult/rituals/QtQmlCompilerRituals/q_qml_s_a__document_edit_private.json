@@ -34,6 +34,17 @@
     ],
     "ritual_ZN6QQmlSA19DocumentEditPrivate24createQQmlSADocumentEditERK18QQmlJSDocumentEdit": [
       "address", "address"
+    ],
+    "ritual_ZN6QQmlSA19DocumentEditPrivateC1ERKS0_": ["address", "address"],
+    "ritual_get_6QQmlSA19DocumentEditPrivate14m_documentEdit": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlSA19DocumentEditPrivate14m_documentEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlSA19DocumentEditPrivate5q_ptr": ["address", "address"],
+    "ritual_set_6QQmlSA19DocumentEditPrivate5q_ptr": [
+      "nothing", "address", "address"
     ]
   }
 }

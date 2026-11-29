@@ -76,6 +76,73 @@
     ],
     "ritual_own_ZN22QQuickIconLabelPrivate13displayChangeEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QQuickIconLabelPrivateC1Ev": ["address"],
+    "ritual_get_22QQuickIconLabelPrivate8mirrored": ["bool", "address"],
+    "ritual_set_22QQuickIconLabelPrivate8mirrored": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickIconLabelPrivate7display": ["int", "address"],
+    "ritual_set_22QQuickIconLabelPrivate7display": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickIconLabelPrivate9alignment": ["int", "address"],
+    "ritual_set_22QQuickIconLabelPrivate9alignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickIconLabelPrivate7spacing": ["double", "address"],
+    "ritual_set_22QQuickIconLabelPrivate7spacing": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickIconLabelPrivate10topPadding": ["double", "address"],
+    "ritual_set_22QQuickIconLabelPrivate10topPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickIconLabelPrivate11leftPadding": ["double", "address"],
+    "ritual_set_22QQuickIconLabelPrivate11leftPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickIconLabelPrivate12rightPadding": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickIconLabelPrivate12rightPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickIconLabelPrivate13bottomPadding": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickIconLabelPrivate13bottomPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickIconLabelPrivate4font": ["address", "address"],
+    "ritual_set_22QQuickIconLabelPrivate4font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickIconLabelPrivate5color": ["address", "address"],
+    "ritual_set_22QQuickIconLabelPrivate5color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickIconLabelPrivate4text": ["text", "address"],
+    "ritual_set_22QQuickIconLabelPrivate4text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QQuickIconLabelPrivate4icon": ["address", "address"],
+    "ritual_set_22QQuickIconLabelPrivate4icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickIconLabelPrivate16defaultIconColor": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickIconLabelPrivate16defaultIconColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickIconLabelPrivate5image": ["address", "address"],
+    "ritual_set_22QQuickIconLabelPrivate5image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickIconLabelPrivate5label": ["address", "address"],
+    "ritual_set_22QQuickIconLabelPrivate5label": [
+      "nothing", "address", "address"
     ]
   }
 }

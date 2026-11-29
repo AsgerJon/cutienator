@@ -32,3 +32,13 @@ void ritual_ZN11ChartConfigD1Ev(ChartConfig *self) {
 }
 
 #endif  // !defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ChartConfig::ChartConfig(const ChartConfig &other)
+extern "C" Q_DECL_EXPORT
+ChartConfig *ritual_ZN11ChartConfigC1ERKS_(const ChartConfig *other) {
+  return new ChartConfig(*other);
+}

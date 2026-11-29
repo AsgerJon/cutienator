@@ -33,6 +33,48 @@
     "ritual_ZN20QWidgetResizeHandler14setMouseCursorENS_13MousePositionE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZNK20QWidgetResizeHandler10isResizingEv": ["bool", "address"]
+    "ritual_ZNK20QWidgetResizeHandler10isResizingEv": ["bool", "address"],
+    "ritual_get_20QWidgetResizeHandler6widget": ["address", "address"],
+    "ritual_set_20QWidgetResizeHandler6widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QWidgetResizeHandler11childWidget": ["address", "address"],
+    "ritual_set_20QWidgetResizeHandler11childWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QWidgetResizeHandler10moveOffset": ["address", "address"],
+    "ritual_set_20QWidgetResizeHandler10moveOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QWidgetResizeHandler18invertedMoveOffset": [
+      "address", "address"
+    ],
+    "ritual_set_20QWidgetResizeHandler18invertedMoveOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QWidgetResizeHandler4mode": ["int", "address"],
+    "ritual_set_20QWidgetResizeHandler4mode": ["nothing", "address", "int"],
+    "ritual_get_20QWidgetResizeHandler2fw": ["int", "address"],
+    "ritual_set_20QWidgetResizeHandler2fw": ["nothing", "address", "int"],
+    "ritual_get_20QWidgetResizeHandler8extrahei": ["int", "address"],
+    "ritual_set_20QWidgetResizeHandler8extrahei": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QWidgetResizeHandler5range": ["int", "address"],
+    "ritual_set_20QWidgetResizeHandler5range": ["nothing", "address", "int"],
+    "ritual_get_20QWidgetResizeHandler10buttonDown": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QWidgetResizeHandler10buttonDown": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QWidgetResizeHandler6active": ["unsigned int", "address"],
+    "ritual_set_20QWidgetResizeHandler6active": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QWidgetResizeHandler7enabled": ["unsigned int", "address"],
+    "ritual_set_20QWidgetResizeHandler7enabled": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

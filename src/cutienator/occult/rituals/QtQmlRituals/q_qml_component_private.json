@@ -109,6 +109,23 @@
     ],
     "ritual_drop_QQmlComponentPrivate__QQmlRefPointer_QV4_ExecutableCompilationUnit": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QQmlComponentPrivateC1Ev": ["address"],
+    "ritual_get_20QQmlComponentPrivate8m_engine": ["address", "address"],
+    "ritual_set_20QQmlComponentPrivate8m_engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlComponentPrivate5m_url": ["address", "address"],
+    "ritual_set_20QQmlComponentPrivate5m_url": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlComponentPrivate10m_progress": ["double", "address"],
+    "ritual_set_20QQmlComponentPrivate10m_progress": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQmlComponentPrivate7m_start": ["int", "address"],
+    "ritual_set_20QQmlComponentPrivate7m_start": [
+      "nothing", "address", "int"
     ]
   }
 }

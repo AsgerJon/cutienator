@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +52,9 @@ class QQmlNotifier(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlNotifier that has a ritual and that Python can
   call so far, 2 names in all: 'notify', 'connect'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QQmlNotifier
+  that Python can read are attributes, 1 in all: 'endpoints'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +102,12 @@ class QQmlNotifier(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlNotifier, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  endpoints = Field()
 
   #  Virtual Variables
 
@@ -104,9 +115,34 @@ class QQmlNotifier(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @endpoints.GET
+  def _getEndpoints(self) -> Optional[QQmlNotifierEndpoint]:
+    """
+    Reads Qt's data member 'QQmlNotifierEndpoint * QQmlNotifier::endpoints'.
+    """
+    #  reads the data member QQmlNotifierEndpoint * QQmlNotifier::endpoints
+    address = self.uglySide.call('ritual_get_12QQmlNotifier9endpoints')
+    from . import QQmlNotifierEndpoint
+    return QQmlNotifierEndpoint._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @endpoints.SET
+  def _setEndpoints(self, value: QQmlNotifierEndpoint) -> None:
+    """
+    Writes Qt's data member 'QQmlNotifierEndpoint * QQmlNotifier::endpoints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlNotifierEndpoint
+    if not isinstance(value, (QQmlNotifierEndpoint, NoneType)):
+      raise TypeException('endpoints', value, QQmlNotifierEndpoint, NoneType)
+    #  writes the data member QQmlNotifierEndpoint * QQmlNotifier::endpoints
+    self.uglySide.call(
+        'ritual_set_12QQmlNotifier9endpoints',
+        self._addressOf(value, 'QQmlNotifierEndpoint'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,6 +151,17 @@ class QQmlNotifier(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlNotifier:
+    """
+    Gives a new QQmlNotifier made by Qt's copy constructor: a C++
+    QQmlNotifier of its own, which Python owns, holding what this one holds.
+    """
+    return QQmlNotifier(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlNotifier:
+    """As '__copy__': C++ copies a QQmlNotifier whole."""
+    return QQmlNotifier(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -131,6 +178,26 @@ class QQmlNotifier(CuteMixin, metaclass=MetaCute):
     #  QQmlNotifier::QQmlNotifier()
     self._noteCreation(QQmlNotifier, lambda: Rituals.call(
         'ritual_ZN12QQmlNotifierC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlNotifier) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlNotifier::QQmlNotifier(const
+    QQmlNotifier &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlnotifier.html#QQmlNotifier
+
+    Parameters
+    ----------
+
+    other : QQmlNotifier
+      Passed on as a value: Qt reads the C++ QQmlNotifier, which stays
+      Python's own.
+    """
+    #  QQmlNotifier::QQmlNotifier(const QQmlNotifier &other)
+    self._noteCreation(QQmlNotifier, lambda: Rituals.call(
+        'ritual_ZN12QQmlNotifierC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

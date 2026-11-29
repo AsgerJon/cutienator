@@ -18,6 +18,7 @@
     "ritual_ZNK16QConvexMeshShape9shapeTypeEv": ["int", "address"],
     "ritual_ZNK16QConvexMeshShape13isStaticShapeEv": ["bool", "address"],
     "ritual_own_ZNK16QConvexMeshShape9shapeTypeEv": ["int", "address"],
-    "ritual_own_ZNK16QConvexMeshShape13isStaticShapeEv": ["bool", "address"]
+    "ritual_own_ZNK16QConvexMeshShape13isStaticShapeEv": ["bool", "address"],
+    "ritual_ZN16QConvexMeshShapeC1Ev": ["address"]
   }
 }

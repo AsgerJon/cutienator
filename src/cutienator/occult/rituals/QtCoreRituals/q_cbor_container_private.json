@@ -73,6 +73,14 @@
     ],
     "ritual_ZN21QCborContainerPrivate14findCborMapKeyIxEE10QCborValueRKS1_T_": [
       "address", "address", "long long"
+    ],
+    "ritual_get_21QCborContainerPrivate4data": ["address", "address"],
+    "ritual_set_21QCborContainerPrivate4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QCborContainerPrivate8elements": ["address", "address"],
+    "ritual_set_21QCborContainerPrivate8elements": [
+      "nothing", "address", "address"
     ]
   }
 }

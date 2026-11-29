@@ -51,3 +51,71 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17SkyboxCubeMapPassD1Ev(SkyboxCubeMapPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+
+//  reads the data member QSSGRenderLayer * SkyboxCubeMapPass::layer
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer *ritual_get_17SkyboxCubeMapPass5layer(
+    SkyboxCubeMapPass *self) {
+  return self->layer;
+}
+
+//  writes the data member QSSGRenderLayer * SkyboxCubeMapPass::layer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SkyboxCubeMapPass5layer(
+    SkyboxCubeMapPass *self,
+    QSSGRenderLayer *value) {
+  self->layer = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      SkyboxCubeMapPass::rpDesc
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_17SkyboxCubeMapPass6rpDesc(
+    SkyboxCubeMapPass *self) {
+  return self->rpDesc;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      SkyboxCubeMapPass::rpDesc
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SkyboxCubeMapPass6rpDesc(
+    SkyboxCubeMapPass *self,
+    QRhiRenderPassDescriptor *value) {
+  self->rpDesc = value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState SkyboxCubeMapPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_17SkyboxCubeMapPass2ps(
+    SkyboxCubeMapPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState SkyboxCubeMapPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SkyboxCubeMapPass2ps(
+    SkyboxCubeMapPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member bool SkyboxCubeMapPass::skipTonemapping
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17SkyboxCubeMapPass15skipTonemapping(
+    SkyboxCubeMapPass *self) {
+  return self->skipTonemapping;
+}
+
+//  writes the data member bool SkyboxCubeMapPass::skipTonemapping
+extern "C" Q_DECL_EXPORT
+void ritual_set_17SkyboxCubeMapPass15skipTonemapping(
+    SkyboxCubeMapPass *self,
+    bool value) {
+  self->skipTonemapping = value;
+}

@@ -227,3 +227,103 @@ void ritual_ZN17QOpenGLCompositor19ensureCorrectZOrderEv(
 }
 
 #endif  // QT_CONFIG(egl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(egl)
+#include <QtGui/qmatrix4x4.h>
+
+//  reads the data member QOpenGLContext * QOpenGLCompositor::m_context
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_17QOpenGLCompositor9m_context(
+    QOpenGLCompositor *self) {
+  return self->m_context;
+}
+
+//  writes the data member QOpenGLContext * QOpenGLCompositor::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QOpenGLCompositor9m_context(
+    QOpenGLCompositor *self,
+    QOpenGLContext *value) {
+  self->m_context = value;
+}
+
+//  reads the data member QWindow * QOpenGLCompositor::m_targetWindow
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_17QOpenGLCompositor14m_targetWindow(
+    QOpenGLCompositor *self) {
+  return self->m_targetWindow;
+}
+
+//  writes the data member QWindow * QOpenGLCompositor::m_targetWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QOpenGLCompositor14m_targetWindow(
+    QOpenGLCompositor *self,
+    QWindow *value) {
+  self->m_targetWindow = value;
+}
+
+//  reads the data member QRect QOpenGLCompositor::m_nativeTargetGeometry
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_17QOpenGLCompositor22m_nativeTargetGeometry(
+    QOpenGLCompositor *self) {
+  return &self->m_nativeTargetGeometry;
+}
+
+//  writes the data member QRect QOpenGLCompositor::m_nativeTargetGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QOpenGLCompositor22m_nativeTargetGeometry(
+    QOpenGLCompositor *self,
+    const QRect *value) {
+  self->m_nativeTargetGeometry = *value;
+}
+
+//  reads the data member int QOpenGLCompositor::m_rotation
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QOpenGLCompositor10m_rotation(QOpenGLCompositor *self) {
+  return self->m_rotation;
+}
+
+//  writes the data member int QOpenGLCompositor::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QOpenGLCompositor10m_rotation(
+    QOpenGLCompositor *self,
+    int value) {
+  self->m_rotation = value;
+}
+
+//  reads the data member QMatrix4x4 QOpenGLCompositor::m_rotationMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_17QOpenGLCompositor16m_rotationMatrix(
+    QOpenGLCompositor *self) {
+  return &self->m_rotationMatrix;
+}
+
+//  writes the data member QMatrix4x4 QOpenGLCompositor::m_rotationMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QOpenGLCompositor16m_rotationMatrix(
+    QOpenGLCompositor *self,
+    const QMatrix4x4 *value) {
+  self->m_rotationMatrix = *value;
+}
+
+//  reads the data member QList<QOpenGLCompositorWindow *>
+//      QOpenGLCompositor::m_windows
+extern "C" Q_DECL_EXPORT
+QList<QOpenGLCompositorWindow *> *ritual_get_17QOpenGLCompositor9m_windows(
+    QOpenGLCompositor *self) {
+  return &self->m_windows;
+}
+
+//  writes the data member QList<QOpenGLCompositorWindow *>
+//      QOpenGLCompositor::m_windows
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QOpenGLCompositor9m_windows(
+    QOpenGLCompositor *self,
+    const QList<QOpenGLCompositorWindow *> *value) {
+  self->m_windows = *value;
+}
+
+#endif  // QT_CONFIG(egl)

@@ -31,6 +31,49 @@
     "ritual_list_add_QQuick3DPickResult": ["nothing", "address", "address"],
     "ritual_list_size_QQuick3DPickResult": ["long long", "address"],
     "ritual_list_at_QQuick3DPickResult": ["address", "address", "long long"],
-    "ritual_list_drop_QQuick3DPickResult": ["nothing", "address"]
+    "ritual_list_drop_QQuick3DPickResult": ["nothing", "address"],
+    "ritual_ZN18QQuick3DPickResultC1ERKS_": ["address", "address"],
+    "ritual_get_18QQuick3DPickResult11m_objectHit": ["address", "address"],
+    "ritual_set_18QQuick3DPickResult11m_objectHit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuick3DPickResult10m_distance": ["float", "address"],
+    "ritual_set_18QQuick3DPickResult10m_distance": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_18QQuick3DPickResult12m_uvPosition": ["address", "address"],
+    "ritual_set_18QQuick3DPickResult12m_uvPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuick3DPickResult15m_scenePosition": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuick3DPickResult15m_scenePosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuick3DPickResult10m_position": ["address", "address"],
+    "ritual_set_18QQuick3DPickResult10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuick3DPickResult8m_normal": ["address", "address"],
+    "ritual_set_18QQuick3DPickResult8m_normal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuick3DPickResult13m_sceneNormal": ["address", "address"],
+    "ritual_set_18QQuick3DPickResult13m_sceneNormal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuick3DPickResult15m_instanceIndex": ["int", "address"],
+    "ritual_set_18QQuick3DPickResult15m_instanceIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuick3DPickResult9m_itemHit": ["address", "address"],
+    "ritual_set_18QQuick3DPickResult9m_itemHit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuick3DPickResult9m_hitType": ["int", "address"],
+    "ritual_set_18QQuick3DPickResult9m_hitType": [
+      "nothing", "address", "int"
+    ]
   }
 }

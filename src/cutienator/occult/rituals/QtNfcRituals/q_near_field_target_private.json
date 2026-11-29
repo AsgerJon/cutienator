@@ -89,6 +89,10 @@
     ],
     "ritual_own_ZN23QNearFieldTargetPrivate21setResponseForRequestERKN16QNearFieldTarget9RequestIdERK8QVariantb": [
       "nothing", "address", "address", "address", "bool"
+    ],
+    "ritual_get_23QNearFieldTargetPrivate5q_ptr": ["address", "address"],
+    "ritual_set_23QNearFieldTargetPrivate5q_ptr": [
+      "nothing", "address", "address"
     ]
   }
 }

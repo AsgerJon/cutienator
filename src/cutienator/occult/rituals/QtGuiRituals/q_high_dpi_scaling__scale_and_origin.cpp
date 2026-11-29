@@ -18,3 +18,56 @@ void ritual_ZN15QHighDpiScaling14ScaleAndOriginD1Ev(
 }
 
 #endif  // !defined(QT_NO_HIGHDPISCALING)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_HIGHDPISCALING)
+#include <QtCore/qpoint.h>
+
+//  QHighDpiScaling::ScaleAndOrigin::ScaleAndOrigin()
+extern "C" Q_DECL_EXPORT
+QHighDpiScaling::ScaleAndOrigin *ritual_ZN15QHighDpiScaling14ScaleAndOriginC1Ev() {
+  return new QHighDpiScaling::ScaleAndOrigin();
+}
+
+//  QHighDpiScaling::ScaleAndOrigin::ScaleAndOrigin(const
+//      QHighDpiScaling::ScaleAndOrigin &other)
+extern "C" Q_DECL_EXPORT
+QHighDpiScaling::ScaleAndOrigin *ritual_ZN15QHighDpiScaling14ScaleAndOriginC1ERKS0_(
+    const QHighDpiScaling::ScaleAndOrigin *other) {
+  return new QHighDpiScaling::ScaleAndOrigin(*other);
+}
+
+//  reads the data member qreal QHighDpiScaling::ScaleAndOrigin::factor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QHighDpiScaling14ScaleAndOrigin6factor(
+    QHighDpiScaling::ScaleAndOrigin *self) {
+  return self->factor;
+}
+
+//  writes the data member qreal QHighDpiScaling::ScaleAndOrigin::factor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QHighDpiScaling14ScaleAndOrigin6factor(
+    QHighDpiScaling::ScaleAndOrigin *self,
+    qreal value) {
+  self->factor = value;
+}
+
+//  reads the data member QPoint QHighDpiScaling::ScaleAndOrigin::origin
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_15QHighDpiScaling14ScaleAndOrigin6origin(
+    QHighDpiScaling::ScaleAndOrigin *self) {
+  return &self->origin;
+}
+
+//  writes the data member QPoint QHighDpiScaling::ScaleAndOrigin::origin
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QHighDpiScaling14ScaleAndOrigin6origin(
+    QHighDpiScaling::ScaleAndOrigin *self,
+    const QPoint *value) {
+  self->origin = *value;
+}
+
+#endif  // !defined(QT_NO_HIGHDPISCALING)

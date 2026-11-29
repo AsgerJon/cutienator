@@ -5,6 +5,30 @@
     "ffermanager_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QSSGBufferManager13ImageCacheKeyD1Ev": ["nothing", "address"]
+    "ritual_ZN17QSSGBufferManager13ImageCacheKeyD1Ev": ["nothing", "address"],
+    "ritual_ZN17QSSGBufferManager13ImageCacheKeyC1Ev": ["address"],
+    "ritual_ZN17QSSGBufferManager13ImageCacheKeyC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QSSGBufferManager13ImageCacheKey4path": [
+      "address", "address"
+    ],
+    "ritual_set_17QSSGBufferManager13ImageCacheKey4path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSSGBufferManager13ImageCacheKey7mipMode": [
+      "int", "address"
+    ],
+    "ritual_set_17QSSGBufferManager13ImageCacheKey7mipMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSSGBufferManager13ImageCacheKey4type": ["int", "address"],
+    "ritual_set_17QSSGBufferManager13ImageCacheKey4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSSGBufferManager13ImageCacheKey3key": ["text", "address"],
+    "ritual_set_17QSSGBufferManager13ImageCacheKey3key": [
+      "nothing", "address", "text"
+    ]
   }
 }

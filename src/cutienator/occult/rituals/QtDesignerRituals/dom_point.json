@@ -20,6 +20,14 @@
     "ritual_ZNK8DomPoint8elementYEv": ["int", "address"],
     "ritual_ZN8DomPoint11setElementYEi": ["nothing", "address", "int"],
     "ritual_ZNK8DomPoint11hasElementYEv": ["bool", "address"],
-    "ritual_ZN8DomPoint13clearElementYEv": ["nothing", "address"]
+    "ritual_ZN8DomPoint13clearElementYEv": ["nothing", "address"],
+    "ritual_get_8DomPoint10m_children": ["unsigned int", "address"],
+    "ritual_set_8DomPoint10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8DomPoint3m_x": ["int", "address"],
+    "ritual_set_8DomPoint3m_x": ["nothing", "address", "int"],
+    "ritual_get_8DomPoint3m_y": ["int", "address"],
+    "ritual_set_8DomPoint3m_y": ["nothing", "address", "int"]
   }
 }

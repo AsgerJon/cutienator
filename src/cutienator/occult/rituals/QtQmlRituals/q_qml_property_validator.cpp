@@ -394,3 +394,80 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QQmlPropertyValidatorD1Ev(QQmlPropertyValidator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlPropertyValidator::QQmlPropertyValidator(const QQmlPropertyValidator
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlPropertyValidator *ritual_ZN21QQmlPropertyValidatorC1ERKS_(
+    const QQmlPropertyValidator *other) {
+  return new QQmlPropertyValidator(*other);
+}
+
+//  reads the data member QQmlTypeLoader *
+//      QQmlPropertyValidator::m_typeLoader
+extern "C" Q_DECL_EXPORT
+QQmlTypeLoader *ritual_get_21QQmlPropertyValidator12m_typeLoader(
+    QQmlPropertyValidator *self) {
+  return self->m_typeLoader;
+}
+
+//  writes the data member QQmlTypeLoader *
+//      QQmlPropertyValidator::m_typeLoader
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlPropertyValidator12m_typeLoader(
+    QQmlPropertyValidator *self,
+    QQmlTypeLoader *value) {
+  self->m_typeLoader = value;
+}
+
+//  reads the data member const QQmlImports * QQmlPropertyValidator::imports
+extern "C" Q_DECL_EXPORT
+const QQmlImports *ritual_get_21QQmlPropertyValidator7imports(
+    QQmlPropertyValidator *self) {
+  return self->imports;
+}
+
+//  writes the data member const QQmlImports * QQmlPropertyValidator::imports
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlPropertyValidator7imports(
+    QQmlPropertyValidator *self,
+    const QQmlImports *value) {
+  self->imports = value;
+}
+
+//  reads the data member const QV4::CompiledData::Unit *
+//      QQmlPropertyValidator::qmlUnit
+extern "C" Q_DECL_EXPORT
+const QV4::CompiledData::Unit *ritual_get_21QQmlPropertyValidator7qmlUnit(
+    QQmlPropertyValidator *self) {
+  return self->qmlUnit;
+}
+
+//  writes the data member const QV4::CompiledData::Unit *
+//      QQmlPropertyValidator::qmlUnit
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlPropertyValidator7qmlUnit(
+    QQmlPropertyValidator *self,
+    const QV4::CompiledData::Unit *value) {
+  self->qmlUnit = value;
+}
+
+//  reads the data member const QQmlPropertyCacheVector &
+//      QQmlPropertyValidator::propertyCaches
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyCacheVector *ritual_get_21QQmlPropertyValidator14propertyCaches(
+    QQmlPropertyValidator *self) {
+  return &(self->propertyCaches);
+}
+
+//  reads the data member QList<QV4::CompiledData::BindingPropertyData>
+//      *const QQmlPropertyValidator::bindingPropertyDataPerObject
+extern "C" Q_DECL_EXPORT
+QList<QV4::CompiledData::BindingPropertyData> *ritual_get_21QQmlPropertyValidator28bindingPropertyDataPerObject(
+    QQmlPropertyValidator *self) {
+  return self->bindingPropertyDataPerObject;
+}

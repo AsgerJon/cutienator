@@ -9,6 +9,22 @@
     "ritual_ZN18MouseEventResponseC1ENS_14MouseEventTypeERK6QPointPK9QXYSeries": [
       "address", "int", "address", "address"
     ],
-    "ritual_ZN18MouseEventResponseD1Ev": ["nothing", "address"]
+    "ritual_ZN18MouseEventResponseD1Ev": ["nothing", "address"],
+    "ritual_ZN18MouseEventResponseC1ERKS_": ["address", "address"],
+    "ritual_get_18MouseEventResponse4type": ["int", "address"],
+    "ritual_set_18MouseEventResponse4type": ["nothing", "address", "int"],
+    "ritual_get_18MouseEventResponse5point": ["address", "address"],
+    "ritual_set_18MouseEventResponse5point": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18MouseEventResponse6series": ["address", "address"],
+    "ritual_set_18MouseEventResponse6series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_MouseEventResponse": ["address"],
+    "ritual_list_add_MouseEventResponse": ["nothing", "address", "address"],
+    "ritual_list_size_MouseEventResponse": ["long long", "address"],
+    "ritual_list_at_MouseEventResponse": ["address", "address", "long long"],
+    "ritual_list_drop_MouseEventResponse": ["nothing", "address"]
   }
 }

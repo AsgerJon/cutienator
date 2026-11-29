@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from . import QV4
@@ -89,7 +91,9 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
   'generate_ThrowOnNullOrUndefined', 'generate_GetTemplateObject',
   'generate_TailCall', 'generate_Debug', 'endInstruction'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QV4::Moth::ByteCodeHandler that Python can
+  read are attributes, 2 in all: '_currentOffset', '_nextOffset'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -1092,12 +1096,39 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Moth::ByteCodeHandler, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  _currentOffset = Field()
+  _nextOffset = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_currentOffset.GET
+  def _getCurrentOffset(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::Moth::ByteCodeHandler::_currentOffset'.
+    """
+    #  reads the data member int QV4::Moth::ByteCodeHandler::_currentOffset
+    return self.uglySide.call(
+        'ritual_get_3QV44Moth15ByteCodeHandler14_currentOffset',
+    )
+
+  @_nextOffset.GET
+  def _getNextOffset(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::Moth::ByteCodeHandler::_nextOffset'.
+    """
+    #  reads the data member int QV4::Moth::ByteCodeHandler::_nextOffset
+    return self.uglySide.call(
+        'ritual_get_3QV44Moth15ByteCodeHandler11_nextOffset',
+    )
 
   def currentInstructionOffset(self) -> int:
     """
@@ -1150,6 +1181,32 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_currentOffset.SET
+  def _setCurrentOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::Moth::ByteCodeHandler::_currentOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_currentOffset', value, int)
+    #  writes the data member int QV4::Moth::ByteCodeHandler::_currentOffset
+    self.uglySide.call(
+        'ritual_set_3QV44Moth15ByteCodeHandler14_currentOffset', value,
+    )
+
+  @_nextOffset.SET
+  def _setNextOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::Moth::ByteCodeHandler::_nextOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_nextOffset', value, int)
+    #  writes the data member int QV4::Moth::ByteCodeHandler::_nextOffset
+    self.uglySide.call(
+        'ritual_set_3QV44Moth15ByteCodeHandler11_nextOffset', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

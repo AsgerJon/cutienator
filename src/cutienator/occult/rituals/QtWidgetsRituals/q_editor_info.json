@@ -7,6 +7,9 @@
   "sigils": {
     "ritual_ZN11QEditorInfoC1EP7QWidgetb": ["address", "address", "bool"],
     "ritual_ZN11QEditorInfoC1Ev": ["address"],
-    "ritual_ZN11QEditorInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN11QEditorInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN11QEditorInfoC1ERKS_": ["address", "address"],
+    "ritual_get_11QEditorInfo8isStatic": ["bool", "address"],
+    "ritual_set_11QEditorInfo8isStatic": ["nothing", "address", "bool"]
   }
 }

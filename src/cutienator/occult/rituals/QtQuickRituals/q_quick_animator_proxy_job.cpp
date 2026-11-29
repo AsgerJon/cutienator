@@ -553,3 +553,39 @@ void ritual_own_ZNK22QQuickAnimatorProxyJob14debugAnimationE6QDebug(
   static_cast<const OwnQQuickAnimatorProxyJob *>(self)->OwnQQuickAnimatorProxyJob::debugAnimation(
       *d);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuickAnimatorProxyJob::m_duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickAnimatorProxyJob10m_duration(
+    QQuickAnimatorProxyJob *self) {
+  return self->m_duration;
+}
+
+//  writes the data member int QQuickAnimatorProxyJob::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickAnimatorProxyJob10m_duration(
+    QQuickAnimatorProxyJob *self,
+    int value) {
+  self->m_duration = value;
+}
+
+//  reads the data member InternalState
+//      QQuickAnimatorProxyJob::m_internalState
+extern "C" Q_DECL_EXPORT
+QQuickAnimatorProxyJob::InternalState ritual_get_22QQuickAnimatorProxyJob15m_internalState(
+    QQuickAnimatorProxyJob *self) {
+  return self->m_internalState;
+}
+
+//  writes the data member InternalState
+//      QQuickAnimatorProxyJob::m_internalState
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickAnimatorProxyJob15m_internalState(
+    QQuickAnimatorProxyJob *self,
+    QQuickAnimatorProxyJob::InternalState value) {
+  self->m_internalState = value;
+}

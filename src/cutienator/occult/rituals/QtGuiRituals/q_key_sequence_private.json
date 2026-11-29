@@ -10,6 +10,8 @@
     "ritual_ZN19QKeySequencePrivate7keyNameEN2Qt3KeyEN12QKeySequence14SequenceFormatE": [
       "text", "int", "int"
     ],
-    "ritual_ZN19QKeySequencePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN19QKeySequencePrivateD1Ev": ["nothing", "address"],
+    "ritual_get_19QKeySequencePrivate3ref": ["address", "address"],
+    "ritual_set_19QKeySequencePrivate3ref": ["nothing", "address", "address"]
   }
 }

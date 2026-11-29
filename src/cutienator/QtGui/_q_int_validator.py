@@ -11,6 +11,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -41,7 +43,9 @@ class QIntValidator(QValidator):
   Every function of Qt's QIntValidator that has a ritual and that Python can
   call so far, 11 names in all: 'metaObject', 'tr', 'validate', 'fixup',
   'setBottom', 'setTop', 'setRange', 'bottom', 'top', 'bottomChanged',
-  'topChanged'. It can be made from Python, in 2 ways; see '__init__'.
+  'topChanged'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QIntValidator that Python can read are attributes, 2
+  in all: 'b', 't'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,12 +143,35 @@ class QIntValidator(QValidator):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QIntValidator, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  b = Field()
+  t = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @b.GET
+  def _getB(self) -> int:
+    """
+    Reads Qt's data member 'int QIntValidator::b'.
+    """
+    #  reads the data member int QIntValidator::b
+    return self.uglySide.call('ritual_get_13QIntValidator1b')
+
+  @t.GET
+  def _getT(self) -> int:
+    """
+    Reads Qt's data member 'int QIntValidator::t'.
+    """
+    #  reads the data member int QIntValidator::t
+    return self.uglySide.call('ritual_get_13QIntValidator1t')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -225,6 +252,28 @@ class QIntValidator(QValidator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @b.SET
+  def _setB(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QIntValidator::b'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('b', value, int)
+    #  writes the data member int QIntValidator::b
+    self.uglySide.call('ritual_set_13QIntValidator1b', value)
+
+  @t.SET
+  def _setT(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QIntValidator::t'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('t', value, int)
+    #  writes the data member int QIntValidator::t
+    self.uglySide.call('ritual_set_13QIntValidator1t', value)
 
   @overload(int)
   def setBottom(self, bottom: int) -> None:

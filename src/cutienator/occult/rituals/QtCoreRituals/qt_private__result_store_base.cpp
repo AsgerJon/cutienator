@@ -348,3 +348,81 @@ void ritual_ZN9QtPrivate15ResultStoreBase5clearI8QVariantEEvv(
 
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+
+//  QtPrivate::ResultStoreBase::ResultStoreBase(const
+//      QtPrivate::ResultStoreBase &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::ResultStoreBase *ritual_ZN9QtPrivate15ResultStoreBaseC1ERKS0_(
+    const QtPrivate::ResultStoreBase *other) {
+  return new QtPrivate::ResultStoreBase(*other);
+}
+
+//  reads the data member int QtPrivate::ResultStoreBase::insertIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QtPrivate15ResultStoreBase11insertIndex(
+    QtPrivate::ResultStoreBase *self) {
+  return self->insertIndex;
+}
+
+//  writes the data member int QtPrivate::ResultStoreBase::insertIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate15ResultStoreBase11insertIndex(
+    QtPrivate::ResultStoreBase *self,
+    int value) {
+  self->insertIndex = value;
+}
+
+//  reads the data member int QtPrivate::ResultStoreBase::resultCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QtPrivate15ResultStoreBase11resultCount(
+    QtPrivate::ResultStoreBase *self) {
+  return self->resultCount;
+}
+
+//  writes the data member int QtPrivate::ResultStoreBase::resultCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate15ResultStoreBase11resultCount(
+    QtPrivate::ResultStoreBase *self,
+    int value) {
+  self->resultCount = value;
+}
+
+//  reads the data member bool QtPrivate::ResultStoreBase::m_filterMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QtPrivate15ResultStoreBase12m_filterMode(
+    QtPrivate::ResultStoreBase *self) {
+  return self->m_filterMode;
+}
+
+//  writes the data member bool QtPrivate::ResultStoreBase::m_filterMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate15ResultStoreBase12m_filterMode(
+    QtPrivate::ResultStoreBase *self,
+    bool value) {
+  self->m_filterMode = value;
+}
+
+//  reads the data member int QtPrivate::ResultStoreBase::filteredResults
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QtPrivate15ResultStoreBase15filteredResults(
+    QtPrivate::ResultStoreBase *self) {
+  return self->filteredResults;
+}
+
+//  writes the data member int QtPrivate::ResultStoreBase::filteredResults
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate15ResultStoreBase15filteredResults(
+    QtPrivate::ResultStoreBase *self,
+    int value) {
+  self->filteredResults = value;
+}
+
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

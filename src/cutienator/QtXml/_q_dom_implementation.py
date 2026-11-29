@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +50,8 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
   can call so far, 8 names in all: '__eq__', '__ne__', 'hasFeature',
   'createDocumentType', 'createDocument', 'invalidDataPolicy',
   'setInvalidDataPolicy', 'isNull'. It can be made from Python, in 3 ways;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QDomImplementation that Python can
+  read are attributes, 1 in all: 'impl'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -159,12 +162,30 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDomImplementation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  impl = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @impl.GET
+  def _getImpl(self) -> Optional[QDomImplementationPrivate]:
+    """
+    Reads Qt's data member 'QDomImplementationPrivate *
+    QDomImplementation::impl'.
+    """
+    #  reads the data member QDomImplementationPrivate *
+    #      QDomImplementation::impl
+    address = self.uglySide.call('ritual_get_18QDomImplementation4impl')
+    from . import QDomImplementationPrivate
+    return QDomImplementationPrivate._cuteAt(address)
 
   @overload(str, str)
   def hasFeature(self, feature: str, version: str) -> bool:
@@ -194,6 +215,22 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @impl.SET
+  def _setImpl(self, value: QDomImplementationPrivate) -> None:
+    """
+    Writes Qt's data member 'QDomImplementationPrivate *
+    QDomImplementation::impl'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QDomImplementationPrivate
+    if not isinstance(value, (QDomImplementationPrivate, NoneType)):
+      raise TypeException('impl', value, QDomImplementationPrivate, NoneType)
+    #  writes the data member QDomImplementationPrivate *
+    #      QDomImplementation::impl
+    self.uglySide.call(
+        'ritual_set_18QDomImplementation4impl', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,6 +238,18 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDomImplementation:
+    """
+    Gives a new QDomImplementation made by Qt's copy constructor: a C++
+    QDomImplementation of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDomImplementation(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomImplementation:
+    """As '__copy__': C++ copies a QDomImplementation whole."""
+    return QDomImplementation(self)
 
   @overload(THIS)
   def __eq__(self, other: QDomImplementation) -> bool:

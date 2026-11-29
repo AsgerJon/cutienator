@@ -21,3 +21,28 @@ void ritual_ZN35QOpenGLContextVersionFunctionHelperD1Ev(
 
 #endif  // !defined(QT_NO_OPENGL)
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+#if !defined(QT_NO_OPENGL)
+
+//  QOpenGLContextVersionFunctionHelper::QOpenGLContextVersionFunctionHelper(
+//      )
+extern "C" Q_DECL_EXPORT
+QOpenGLContextVersionFunctionHelper *ritual_ZN35QOpenGLContextVersionFunctionHelperC1Ev() {
+  return new QOpenGLContextVersionFunctionHelper();
+}
+
+//  QOpenGLContextVersionFunctionHelper::QOpenGLContextVersionFunctionHelper(
+//      const QOpenGLContextVersionFunctionHelper &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLContextVersionFunctionHelper *ritual_ZN35QOpenGLContextVersionFunctionHelperC1ERKS_(
+    const QOpenGLContextVersionFunctionHelper *other) {
+  return new QOpenGLContextVersionFunctionHelper(*other);
+}
+
+#endif  // !defined(QT_NO_OPENGL)
+#endif  // QT_CONFIG(opengl)

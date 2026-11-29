@@ -53,3 +53,33 @@ void ritual_ZN11DomTabStops17setElementTabStopERK5QListI7QStringE(
     const QList<QString> *a) {
   self->setElementTabStop(*a);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomTabStops::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11DomTabStops10m_children(DomTabStops *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomTabStops::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomTabStops10m_children(DomTabStops *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QStringList DomTabStops::m_tabStop
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_11DomTabStops9m_tabStop(DomTabStops *self) {
+  return &self->m_tabStop;
+}
+
+//  writes the data member QStringList DomTabStops::m_tabStop
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomTabStops9m_tabStop(
+    DomTabStops *self,
+    const QList<QString> *value) {
+  self->m_tabStop = *value;
+}

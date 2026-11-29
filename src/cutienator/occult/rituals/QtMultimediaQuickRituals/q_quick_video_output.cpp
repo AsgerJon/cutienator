@@ -1142,3 +1142,236 @@ void ritual_own_ZN17QQuickVideoOutput16releaseResourcesEv(
     QQuickVideoOutput *self) {
   static_cast<OwnQQuickVideoOutput *>(self)->OwnQQuickVideoOutput::releaseResources();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtMultimedia/qvideoframeformat.h>
+
+//  reads the data member QSize QQuickVideoOutput::m_nativeSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_17QQuickVideoOutput12m_nativeSize(
+    QQuickVideoOutput *self) {
+  return &self->m_nativeSize;
+}
+
+//  writes the data member QSize QQuickVideoOutput::m_nativeSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput12m_nativeSize(
+    QQuickVideoOutput *self,
+    const QSize *value) {
+  self->m_nativeSize = *value;
+}
+
+//  reads the data member bool QQuickVideoOutput::m_geometryDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickVideoOutput15m_geometryDirty(
+    QQuickVideoOutput *self) {
+  return self->m_geometryDirty;
+}
+
+//  writes the data member bool QQuickVideoOutput::m_geometryDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput15m_geometryDirty(
+    QQuickVideoOutput *self,
+    bool value) {
+  self->m_geometryDirty = value;
+}
+
+//  reads the data member QRectF QQuickVideoOutput::m_lastRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_17QQuickVideoOutput10m_lastRect(QQuickVideoOutput *self) {
+  return &self->m_lastRect;
+}
+
+//  writes the data member QRectF QQuickVideoOutput::m_lastRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput10m_lastRect(
+    QQuickVideoOutput *self,
+    const QRectF *value) {
+  self->m_lastRect = *value;
+}
+
+//  reads the data member QRectF QQuickVideoOutput::m_contentRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_17QQuickVideoOutput13m_contentRect(
+    QQuickVideoOutput *self) {
+  return &self->m_contentRect;
+}
+
+//  writes the data member QRectF QQuickVideoOutput::m_contentRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput13m_contentRect(
+    QQuickVideoOutput *self,
+    const QRectF *value) {
+  self->m_contentRect = *value;
+}
+
+//  reads the data member int QQuickVideoOutput::m_orientation
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQuickVideoOutput13m_orientation(QQuickVideoOutput *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member int QQuickVideoOutput::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput13m_orientation(
+    QQuickVideoOutput *self,
+    int value) {
+  self->m_orientation = value;
+}
+
+//  reads the data member bool QQuickVideoOutput::m_mirrored
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickVideoOutput10m_mirrored(QQuickVideoOutput *self) {
+  return self->m_mirrored;
+}
+
+//  writes the data member bool QQuickVideoOutput::m_mirrored
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput10m_mirrored(
+    QQuickVideoOutput *self,
+    bool value) {
+  self->m_mirrored = value;
+}
+
+//  reads the data member QtVideo::Rotation
+//      QQuickVideoOutput::m_frameDisplayingRotation
+extern "C" Q_DECL_EXPORT
+QtVideo::Rotation ritual_get_17QQuickVideoOutput25m_frameDisplayingRotation(
+    QQuickVideoOutput *self) {
+  return self->m_frameDisplayingRotation;
+}
+
+//  writes the data member QtVideo::Rotation
+//      QQuickVideoOutput::m_frameDisplayingRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput25m_frameDisplayingRotation(
+    QQuickVideoOutput *self,
+    QtVideo::Rotation value) {
+  self->m_frameDisplayingRotation = value;
+}
+
+//  reads the data member Qt::AspectRatioMode
+//      QQuickVideoOutput::m_aspectRatioMode
+extern "C" Q_DECL_EXPORT
+Qt::AspectRatioMode ritual_get_17QQuickVideoOutput17m_aspectRatioMode(
+    QQuickVideoOutput *self) {
+  return self->m_aspectRatioMode;
+}
+
+//  writes the data member Qt::AspectRatioMode
+//      QQuickVideoOutput::m_aspectRatioMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput17m_aspectRatioMode(
+    QQuickVideoOutput *self,
+    Qt::AspectRatioMode value) {
+  self->m_aspectRatioMode = value;
+}
+
+//  reads the data member QVideoSink * QQuickVideoOutput::m_sink
+extern "C" Q_DECL_EXPORT
+QVideoSink *ritual_get_17QQuickVideoOutput6m_sink(QQuickVideoOutput *self) {
+  return self->m_sink;
+}
+
+//  writes the data member QVideoSink * QQuickVideoOutput::m_sink
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput6m_sink(
+    QQuickVideoOutput *self,
+    QVideoSink *value) {
+  self->m_sink = value;
+}
+
+//  reads the data member QVideoFrameFormat QQuickVideoOutput::m_videoFormat
+extern "C" Q_DECL_EXPORT
+QVideoFrameFormat *ritual_get_17QQuickVideoOutput13m_videoFormat(
+    QQuickVideoOutput *self) {
+  return &self->m_videoFormat;
+}
+
+//  writes the data member QVideoFrameFormat QQuickVideoOutput::m_videoFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput13m_videoFormat(
+    QQuickVideoOutput *self,
+    const QVideoFrameFormat *value) {
+  self->m_videoFormat = *value;
+}
+
+//  reads the data member QVideoFrame QQuickVideoOutput::m_frame
+extern "C" Q_DECL_EXPORT
+QVideoFrame *ritual_get_17QQuickVideoOutput7m_frame(
+    QQuickVideoOutput *self) {
+  return &self->m_frame;
+}
+
+//  writes the data member QVideoFrame QQuickVideoOutput::m_frame
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput7m_frame(
+    QQuickVideoOutput *self,
+    const QVideoFrame *value) {
+  self->m_frame = *value;
+}
+
+//  reads the data member bool QQuickVideoOutput::m_frameChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickVideoOutput14m_frameChanged(
+    QQuickVideoOutput *self) {
+  return self->m_frameChanged;
+}
+
+//  writes the data member bool QQuickVideoOutput::m_frameChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput14m_frameChanged(
+    QQuickVideoOutput *self,
+    bool value) {
+  self->m_frameChanged = value;
+}
+
+//  reads the data member QRectF QQuickVideoOutput::m_renderedRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_17QQuickVideoOutput14m_renderedRect(
+    QQuickVideoOutput *self) {
+  return &self->m_renderedRect;
+}
+
+//  writes the data member QRectF QQuickVideoOutput::m_renderedRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput14m_renderedRect(
+    QQuickVideoOutput *self,
+    const QRectF *value) {
+  self->m_renderedRect = *value;
+}
+
+//  reads the data member QRectF QQuickVideoOutput::m_sourceTextureRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_17QQuickVideoOutput19m_sourceTextureRect(
+    QQuickVideoOutput *self) {
+  return &self->m_sourceTextureRect;
+}
+
+//  writes the data member QRectF QQuickVideoOutput::m_sourceTextureRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput19m_sourceTextureRect(
+    QQuickVideoOutput *self,
+    const QRectF *value) {
+  self->m_sourceTextureRect = *value;
+}
+
+//  reads the data member EndOfStreamPolicy
+//      QQuickVideoOutput::m_endOfStreamPolicy
+extern "C" Q_DECL_EXPORT
+QQuickVideoOutput::EndOfStreamPolicy ritual_get_17QQuickVideoOutput19m_endOfStreamPolicy(
+    QQuickVideoOutput *self) {
+  return self->m_endOfStreamPolicy;
+}
+
+//  writes the data member EndOfStreamPolicy
+//      QQuickVideoOutput::m_endOfStreamPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickVideoOutput19m_endOfStreamPolicy(
+    QQuickVideoOutput *self,
+    QQuickVideoOutput::EndOfStreamPolicy value) {
+  self->m_endOfStreamPolicy = value;
+}

@@ -70,3 +70,132 @@ void ritual_ZN3QV48Compiler7Context6MemberD1Ev(
     QV4::Compiler::Context::Member *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Compiler::Context::Member::Member()
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Context::Member *ritual_ZN3QV48Compiler7Context6MemberC1Ev() {
+  return new QV4::Compiler::Context::Member();
+}
+
+//  QV4::Compiler::Context::Member::Member(const
+//      QV4::Compiler::Context::Member &other)
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Context::Member *ritual_ZN3QV48Compiler7Context6MemberC1ERKS2_(
+    const QV4::Compiler::Context::Member *other) {
+  return new QV4::Compiler::Context::Member(*other);
+}
+
+//  reads the data member MemberType QV4::Compiler::Context::Member::type
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Context::MemberType ritual_get_3QV48Compiler7Context6Member4type(
+    QV4::Compiler::Context::Member *self) {
+  return self->type;
+}
+
+//  writes the data member MemberType QV4::Compiler::Context::Member::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Context6Member4type(
+    QV4::Compiler::Context::Member *self,
+    QV4::Compiler::Context::MemberType value) {
+  self->type = value;
+}
+
+//  reads the data member int QV4::Compiler::Context::Member::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV48Compiler7Context6Member5index(
+    QV4::Compiler::Context::Member *self) {
+  return self->index;
+}
+
+//  writes the data member int QV4::Compiler::Context::Member::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Context6Member5index(
+    QV4::Compiler::Context::Member *self,
+    int value) {
+  self->index = value;
+}
+
+//  reads the data member QQmlJS::AST::VariableScope
+//      QV4::Compiler::Context::Member::scope
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::VariableScope ritual_get_3QV48Compiler7Context6Member5scope(
+    QV4::Compiler::Context::Member *self) {
+  return self->scope;
+}
+
+//  writes the data member QQmlJS::AST::VariableScope
+//      QV4::Compiler::Context::Member::scope
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Context6Member5scope(
+    QV4::Compiler::Context::Member *self,
+    QQmlJS::AST::VariableScope value) {
+  self->scope = value;
+}
+
+//  reads the data member bool QV4::Compiler::Context::Member::canEscape
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler7Context6Member9canEscape(
+    QV4::Compiler::Context::Member *self) {
+  return self->canEscape;
+}
+
+//  writes the data member bool QV4::Compiler::Context::Member::canEscape
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Context6Member9canEscape(
+    QV4::Compiler::Context::Member *self,
+    bool value) {
+  self->canEscape = value;
+}
+
+//  reads the data member bool QV4::Compiler::Context::Member::isInjected
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler7Context6Member10isInjected(
+    QV4::Compiler::Context::Member *self) {
+  return self->isInjected;
+}
+
+//  writes the data member bool QV4::Compiler::Context::Member::isInjected
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Context6Member10isInjected(
+    QV4::Compiler::Context::Member *self,
+    bool value) {
+  self->isInjected = value;
+}
+
+//  reads the data member QQmlJS::AST::FunctionExpression *
+//      QV4::Compiler::Context::Member::function
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::FunctionExpression *ritual_get_3QV48Compiler7Context6Member8function(
+    QV4::Compiler::Context::Member *self) {
+  return self->function;
+}
+
+//  writes the data member QQmlJS::AST::FunctionExpression *
+//      QV4::Compiler::Context::Member::function
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Context6Member8function(
+    QV4::Compiler::Context::Member *self,
+    QQmlJS::AST::FunctionExpression *value) {
+  self->function = value;
+}
+
+//  reads the data member QQmlJS::SourceLocation
+//      QV4::Compiler::Context::Member::declarationLocation
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_3QV48Compiler7Context6Member19declarationLocation(
+    QV4::Compiler::Context::Member *self) {
+  return &self->declarationLocation;
+}
+
+//  writes the data member QQmlJS::SourceLocation
+//      QV4::Compiler::Context::Member::declarationLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Context6Member19declarationLocation(
+    QV4::Compiler::Context::Member *self,
+    const QQmlJS::SourceLocation *value) {
+  self->declarationLocation = *value;
+}

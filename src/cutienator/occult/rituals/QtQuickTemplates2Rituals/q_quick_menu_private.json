@@ -205,6 +205,64 @@
     ],
     "ritual_own_ZNK17QQuickMenuPrivate17resolvedPopupTypeEv": [
       "int", "address"
+    ],
+    "ritual_get_17QQuickMenuPrivate7cascade": ["bool", "address"],
+    "ritual_set_17QQuickMenuPrivate7cascade": ["nothing", "address", "bool"],
+    "ritual_get_17QQuickMenuPrivate21collapsibleSeparators": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQuickMenuPrivate21collapsibleSeparators": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickMenuPrivate27updatingCollapsedSeparators": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQuickMenuPrivate27updatingCollapsedSeparators": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickMenuPrivate23triedToCreateNativeMenu": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQuickMenuPrivate23triedToCreateNativeMenu": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickMenuPrivate10hoverTimer": ["int", "address"],
+    "ritual_set_17QQuickMenuPrivate10hoverTimer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickMenuPrivate12currentIndex": ["int", "address"],
+    "ritual_set_17QQuickMenuPrivate12currentIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickMenuPrivate7overlap": ["double", "address"],
+    "ritual_set_17QQuickMenuPrivate7overlap": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickMenuPrivate11textPadding": ["double", "address"],
+    "ritual_set_17QQuickMenuPrivate11textPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickMenuPrivate11contentData": ["address", "address"],
+    "ritual_set_17QQuickMenuPrivate11contentData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickMenuPrivate8delegate": ["address", "address"],
+    "ritual_set_17QQuickMenuPrivate8delegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickMenuPrivate5title": ["text", "address"],
+    "ritual_set_17QQuickMenuPrivate5title": ["nothing", "address", "text"],
+    "ritual_get_17QQuickMenuPrivate4icon": ["address", "address"],
+    "ritual_set_17QQuickMenuPrivate4icon": ["nothing", "address", "address"],
+    "ritual_get_17QQuickMenuPrivate11nativeItems": ["address", "address"],
+    "ritual_set_17QQuickMenuPrivate11nativeItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickMenuPrivate20lastDevicePixelRatio": [
+      "double", "address"
+    ],
+    "ritual_set_17QQuickMenuPrivate20lastDevicePixelRatio": [
+      "nothing", "address", "double"
     ]
   }
 }

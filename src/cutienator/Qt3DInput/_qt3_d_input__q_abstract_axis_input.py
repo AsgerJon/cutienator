@@ -13,6 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
@@ -352,3 +353,17 @@ class QAbstractAxisInput(Qt3DCore.QNode):
         'ritual_ZN9Qt3DInput18QAbstractAxisInput6d_funcEv',
     )
     return Qt3DInput.QAbstractAxisInputPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<Qt3DInput::QAbstractAxisInput *>': the list of
+#  Qt3DInput::QAbstractAxisInput, which 'QList[QAbstractAxisInput]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  Qt3DInput::QAbstractAxisInput.
+QList.createKind(
+    QAbstractAxisInput, 'address',
+    make='ritual_list_make_Qt3DInput__QAbstractAxisInput_ptr',
+    add='ritual_list_add_Qt3DInput__QAbstractAxisInput_ptr',
+    size='ritual_list_size_Qt3DInput__QAbstractAxisInput_ptr',
+    at='ritual_list_at_Qt3DInput__QAbstractAxisInput_ptr',
+    drop='ritual_list_drop_Qt3DInput__QAbstractAxisInput_ptr',
+)

@@ -525,3 +525,123 @@ void ritual_own_ZNK17QQuickAnimatorJob14debugAnimationE6QDebug(
   static_cast<const OwnQQuickAnimatorJob *>(self)->OwnQQuickAnimatorJob::debugAnimation(
       *d);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickAnimatorController *
+//      QQuickAnimatorJob::m_controller
+extern "C" Q_DECL_EXPORT
+QQuickAnimatorController *ritual_get_17QQuickAnimatorJob12m_controller(
+    QQuickAnimatorJob *self) {
+  return self->m_controller;
+}
+
+//  writes the data member QQuickAnimatorController *
+//      QQuickAnimatorJob::m_controller
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickAnimatorJob12m_controller(
+    QQuickAnimatorJob *self,
+    QQuickAnimatorController *value) {
+  self->m_controller = value;
+}
+
+//  reads the data member qreal QQuickAnimatorJob::m_from
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickAnimatorJob6m_from(QQuickAnimatorJob *self) {
+  return self->m_from;
+}
+
+//  writes the data member qreal QQuickAnimatorJob::m_from
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickAnimatorJob6m_from(
+    QQuickAnimatorJob *self,
+    qreal value) {
+  self->m_from = value;
+}
+
+//  reads the data member qreal QQuickAnimatorJob::m_to
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickAnimatorJob4m_to(QQuickAnimatorJob *self) {
+  return self->m_to;
+}
+
+//  writes the data member qreal QQuickAnimatorJob::m_to
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickAnimatorJob4m_to(
+    QQuickAnimatorJob *self,
+    qreal value) {
+  self->m_to = value;
+}
+
+//  reads the data member qreal QQuickAnimatorJob::m_value
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickAnimatorJob7m_value(QQuickAnimatorJob *self) {
+  return self->m_value;
+}
+
+//  writes the data member qreal QQuickAnimatorJob::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickAnimatorJob7m_value(
+    QQuickAnimatorJob *self,
+    qreal value) {
+  self->m_value = value;
+}
+
+//  reads the data member QEasingCurve QQuickAnimatorJob::m_easing
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_17QQuickAnimatorJob8m_easing(
+    QQuickAnimatorJob *self) {
+  return &self->m_easing;
+}
+
+//  writes the data member QEasingCurve QQuickAnimatorJob::m_easing
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickAnimatorJob8m_easing(
+    QQuickAnimatorJob *self,
+    const QEasingCurve *value) {
+  self->m_easing = *value;
+}
+
+//  reads the data member int QQuickAnimatorJob::m_duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQuickAnimatorJob10m_duration(QQuickAnimatorJob *self) {
+  return self->m_duration;
+}
+
+//  writes the data member int QQuickAnimatorJob::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickAnimatorJob10m_duration(
+    QQuickAnimatorJob *self,
+    int value) {
+  self->m_duration = value;
+}
+
+//  reads the data member uint QQuickAnimatorJob::m_isTransform
+extern "C" Q_DECL_EXPORT
+uint ritual_get_17QQuickAnimatorJob13m_isTransform(QQuickAnimatorJob *self) {
+  return self->m_isTransform;
+}
+
+//  writes the data member uint QQuickAnimatorJob::m_isTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickAnimatorJob13m_isTransform(
+    QQuickAnimatorJob *self,
+    uint value) {
+  self->m_isTransform = value;
+}
+
+//  reads the data member uint QQuickAnimatorJob::m_isUniform
+extern "C" Q_DECL_EXPORT
+uint ritual_get_17QQuickAnimatorJob11m_isUniform(QQuickAnimatorJob *self) {
+  return self->m_isUniform;
+}
+
+//  writes the data member uint QQuickAnimatorJob::m_isUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickAnimatorJob11m_isUniform(
+    QQuickAnimatorJob *self,
+    uint value) {
+  self->m_isUniform = value;
+}

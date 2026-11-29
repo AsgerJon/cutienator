@@ -27,3 +27,21 @@ void ritual_ZN18QBinaryJsonPrivate6HeaderD1Ev(
     QBinaryJsonPrivate::Header *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBinaryJsonPrivate::Header::Header()
+extern "C" Q_DECL_EXPORT
+QBinaryJsonPrivate::Header *ritual_ZN18QBinaryJsonPrivate6HeaderC1Ev() {
+  return new QBinaryJsonPrivate::Header();
+}
+
+//  QBinaryJsonPrivate::Header::Header(const QBinaryJsonPrivate::Header
+//      &other)
+extern "C" Q_DECL_EXPORT
+QBinaryJsonPrivate::Header *ritual_ZN18QBinaryJsonPrivate6HeaderC1ERKS0_(
+    const QBinaryJsonPrivate::Header *other) {
+  return new QBinaryJsonPrivate::Header(*other);
+}

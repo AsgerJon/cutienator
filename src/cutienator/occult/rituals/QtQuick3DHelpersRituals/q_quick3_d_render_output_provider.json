@@ -61,6 +61,36 @@
     ],
     "ritual_own_ZN28QQuick3DRenderOutputProvider12markAllDirtyEv": [
       "nothing", "address"
+    ],
+    "ritual_get_28QQuick3DRenderOutputProvider12m_renderPass": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DRenderOutputProvider12m_renderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuick3DRenderOutputProvider15m_textureSource": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuick3DRenderOutputProvider15m_textureSource": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuick3DRenderOutputProvider17m_dirtyAttributes": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuick3DRenderOutputProvider17m_dirtyAttributes": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QQuick3DRenderOutputProvider13m_userPassKey": [
+      "text", "address"
+    ],
+    "ritual_set_28QQuick3DRenderOutputProvider13m_userPassKey": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QQuick3DRenderOutputProvider20m_attachmentSelector": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QQuick3DRenderOutputProvider20m_attachmentSelector": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

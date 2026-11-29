@@ -14,12 +14,13 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from ..Qt3DRender import Qt3DRender
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtQuick import QQuickItem
@@ -47,10 +48,10 @@ class QScene2D(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::Quick::QScene2D that has a ritual and
-  that Python can call so far, 17 names in all: 'metaObject', 'tr', 'output',
-  'renderPolicy', 'item', 'isMouseEnabled', 'addEntity', 'removeEntity',
-  'setOutput', 'setRenderPolicy', 'setItem', 'setMouseEnabled',
-  'outputChanged', 'renderPolicyChanged', 'itemChanged',
+  that Python can call so far, 18 names in all: 'metaObject', 'tr', 'output',
+  'renderPolicy', 'item', 'isMouseEnabled', 'entities', 'addEntity',
+  'removeEntity', 'setOutput', 'setRenderPolicy', 'setItem',
+  'setMouseEnabled', 'outputChanged', 'renderPolicyChanged', 'itemChanged',
   'mouseEnabledChanged', 'd_func'. It can be made from Python, in 1 way; see
   '__init__'.
 
@@ -61,8 +62,6 @@ class QScene2D(Qt3DCore.QNode):
     one of Qt's own inner workings.
   - Qt's 'int Qt3DRender::Quick::QScene2D::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QList<Qt3DCore::QEntity *> Qt3DRender::Quick::QScene2D::entities()
-    const': gives a type Python has no way to take yet.
   - Qt's 'const QScene2DPrivate *Qt3DRender::Quick::QScene2D::d_func()
     const': takes in Python what 'QScene2DPrivate
     *Qt3DRender::Quick::QScene2D::d_func()' takes.
@@ -86,9 +85,6 @@ class QScene2D(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DRender::Quick::QScene2D. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::Quick::QScene2D that has no cute function
-    yet, 'entities', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::Quick::QScene2D, each a class in
@@ -275,6 +271,27 @@ class QScene2D(Qt3DCore.QNode):
     return self.uglySide.call(
         'ritual_ZNK10Qt3DRender5Quick8QScene2D14isMouseEnabledEv',
     )
+
+  def entities(self) -> QList[Qt3DCore.QEntity]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QEntity *>
+    Qt3DRender::Quick::QScene2D::entities() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-quick-qscene2d.html#entities
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QEntity]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QEntity *> Qt3DRender::Quick::QScene2D::entities()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender5Quick8QScene2D8entitiesEv',
+    )
+    return QList[Qt3DCore.QEntity]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -596,15 +613,3 @@ class QScene2D(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender5Quick8QScene2D6d_funcEv',
     )
     return Qt3DRender.Quick.QScene2DPrivate._cuteAt(address)
-
-  @staticmethod
-  def entities(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DCore::QEntity *> Qt3DRender::Quick::QScene2D::entities()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Quick.QScene2D.entities' has no cute function yet. "
-        "Qt's 'QList<Qt3DCore::QEntity *> "
-        "Qt3DRender::Quick::QScene2D::entities() const': gives a type "
-        "Python has no way to take yet.")

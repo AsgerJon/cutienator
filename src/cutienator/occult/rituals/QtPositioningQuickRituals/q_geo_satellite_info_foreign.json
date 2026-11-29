@@ -8,6 +8,8 @@
     "ritual_ZN24QGeoSatelliteInfoForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN24QGeoSatelliteInfoForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN24QGeoSatelliteInfoForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN24QGeoSatelliteInfoForeignC1Ev": ["address"],
+    "ritual_ZN24QGeoSatelliteInfoForeignC1ERKS_": ["address", "address"]
   }
 }

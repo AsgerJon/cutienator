@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QQmlComponentAttached(QObject):
   Every function of Qt's QQmlComponentAttached that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr',
   'removeFromList', 'next', 'completed', 'destruction'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlComponentAttached that Python can read are attributes, 1 in all:
+  'm_next'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,6 +61,9 @@ class QQmlComponentAttached(QObject):
     Python never removes a C++ QQmlComponentAttached.
   - Qt's 'void QQmlComponentAttached::insertIntoList(QQmlComponentAttached
     **listHead)': takes a type Python has no way to hand over yet.
+  - Qt's 'reads the data member QQmlComponentAttached **
+    QQmlComponentAttached::m_prev': gives a type Python has no way to take
+    yet.
 
   What has no ritual
   ------------------
@@ -153,12 +160,29 @@ class QQmlComponentAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlComponentAttached, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_next = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_next.GET
+  def _getM_next(self) -> Optional[QQmlComponentAttached]:
+    """
+    Reads Qt's data member 'QQmlComponentAttached *
+    QQmlComponentAttached::m_next'.
+    """
+    #  reads the data member QQmlComponentAttached *
+    #      QQmlComponentAttached::m_next
+    address = self.uglySide.call('ritual_get_21QQmlComponentAttached6m_next')
+    return QQmlComponentAttached._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -202,6 +226,21 @@ class QQmlComponentAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_next.SET
+  def _setM_next(self, value: QQmlComponentAttached) -> None:
+    """
+    Writes Qt's data member 'QQmlComponentAttached *
+    QQmlComponentAttached::m_next'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlComponentAttached, NoneType)):
+      raise TypeException('m_next', value, QQmlComponentAttached, NoneType)
+    #  writes the data member QQmlComponentAttached *
+    #      QQmlComponentAttached::m_next
+    self.uglySide.call(
+        'ritual_set_21QQmlComponentAttached6m_next', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

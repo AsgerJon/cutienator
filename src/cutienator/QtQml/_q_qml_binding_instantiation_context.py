@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +48,11 @@ class QQmlBindingInstantiationContext(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlBindingInstantiationContext that has a ritual
   and that Python can call so far, 2 names in all:
   'resolveInstantiatingProperty', 'instantiatingPropertyCache'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQmlBindingInstantiationContext that Python can read are attributes, 5 in
+  all: 'referencingObjectIndex', 'instantiatingBinding',
+  'instantiatingPropertyName', 'referencingObjectPropertyCache',
+  'instantiatingProperty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,12 +98,93 @@ class QQmlBindingInstantiationContext(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlBindingInstantiationContext, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  referencingObjectIndex = Field()
+  instantiatingBinding = Field()
+  instantiatingPropertyName = Field()
+  referencingObjectPropertyCache = Field()
+  instantiatingProperty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @referencingObjectIndex.GET
+  def _getReferencingObjectIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlBindingInstantiationContext::referencingObjectIndex'.
+    """
+    #  reads the data member int
+    #      QQmlBindingInstantiationContext::referencingObjectIndex
+    return self.uglySide.call(
+        'ritual_get_31QQmlBindingInstantiationContext22referencingObjectInd'
+        'ex',
+    )
+
+  @instantiatingBinding.GET
+  def _getInstantiatingBinding(self) -> Optional[QV4.CompiledData.Binding]:
+    """
+    Reads Qt's data member 'const QV4::CompiledData::Binding *
+    QQmlBindingInstantiationContext::instantiatingBinding'.
+    """
+    #  reads the data member const QV4::CompiledData::Binding *
+    #      QQmlBindingInstantiationContext::instantiatingBinding
+    address = self.uglySide.call(
+        'ritual_get_31QQmlBindingInstantiationContext20instantiatingBinding',
+    )
+    return QV4.CompiledData.Binding._cuteAt(address)
+
+  @instantiatingPropertyName.GET
+  def _getInstantiatingPropertyName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlBindingInstantiationContext::instantiatingPropertyName'.
+    """
+    #  reads the data member QString
+    #      QQmlBindingInstantiationContext::instantiatingPropertyName
+    return self.uglySide.call(
+        'ritual_get_31QQmlBindingInstantiationContext25instantiatingPropert'
+        'yName',
+    )
+
+  @referencingObjectPropertyCache.GET
+  def _getReferencingObjectPropertyCache(self) -> QQmlPropertyCache.ConstPtr:
+    """
+    Reads Qt's data member 'QQmlPropertyCache::ConstPtr
+    QQmlBindingInstantiationContext::referencingObjectPropertyCache' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlBindingInstantiationContext. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QQmlPropertyCache::ConstPtr
+    #      QQmlBindingInstantiationContext::referencingObjectPropertyCache
+    address = self.uglySide.call(
+        'ritual_get_31QQmlBindingInstantiationContext30referencingObjectPro'
+        'pertyCache',
+    )
+    return QQmlPropertyCache.ConstPtr._cuteInside(address, self)
+
+  @instantiatingProperty.GET
+  def _getInstantiatingProperty(self) -> Optional[QQmlPropertyData]:
+    """
+    Reads Qt's data member 'const QQmlPropertyData *
+    QQmlBindingInstantiationContext::instantiatingProperty'.
+    """
+    #  reads the data member const QQmlPropertyData *
+    #      QQmlBindingInstantiationContext::instantiatingProperty
+    address = self.uglySide.call(
+        'ritual_get_31QQmlBindingInstantiationContext21instantiatingPropert'
+        'y',
+    )
+    from . import QQmlPropertyData
+    return QQmlPropertyData._cuteAt(address)
 
   def instantiatingPropertyCache(self) -> QQmlPropertyCache.ConstPtr:
     """
@@ -126,6 +214,100 @@ class QQmlBindingInstantiationContext(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @referencingObjectIndex.SET
+  def _setReferencingObjectIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQmlBindingInstantiationContext::referencingObjectIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('referencingObjectIndex', value, int)
+    #  writes the data member int
+    #      QQmlBindingInstantiationContext::referencingObjectIndex
+    self.uglySide.call(
+        'ritual_set_31QQmlBindingInstantiationContext22referencingObjectInd'
+        'ex',
+        value,
+    )
+
+  @instantiatingBinding.SET
+  def _setInstantiatingBinding(
+      self,
+      value: QV4.CompiledData.Binding,
+  ) -> None:
+    """
+    Writes Qt's data member 'const QV4::CompiledData::Binding *
+    QQmlBindingInstantiationContext::instantiatingBinding'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.CompiledData.Binding, NoneType)):
+      raise TypeException(
+          'instantiatingBinding', value, QV4.CompiledData.Binding, NoneType)
+    #  writes the data member const QV4::CompiledData::Binding *
+    #      QQmlBindingInstantiationContext::instantiatingBinding
+    self.uglySide.call(
+        'ritual_set_31QQmlBindingInstantiationContext20instantiatingBinding',
+        self._addressOf(value),
+    )
+
+  @instantiatingPropertyName.SET
+  def _setInstantiatingPropertyName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlBindingInstantiationContext::instantiatingPropertyName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('instantiatingPropertyName', value, str)
+    #  writes the data member QString
+    #      QQmlBindingInstantiationContext::instantiatingPropertyName
+    self.uglySide.call(
+        'ritual_set_31QQmlBindingInstantiationContext25instantiatingPropert'
+        'yName',
+        value,
+    )
+
+  @referencingObjectPropertyCache.SET
+  def _setReferencingObjectPropertyCache(
+      self,
+      value: QQmlPropertyCache.ConstPtr,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyCache::ConstPtr
+    QQmlBindingInstantiationContext::referencingObjectPropertyCache'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlPropertyCache.ConstPtr):
+      raise TypeException(
+          'referencingObjectPropertyCache', value, QQmlPropertyCache.ConstPtr)
+    #  writes the data member QQmlPropertyCache::ConstPtr
+    #      QQmlBindingInstantiationContext::referencingObjectPropertyCache
+    self.uglySide.call(
+        'ritual_set_31QQmlBindingInstantiationContext30referencingObjectPro'
+        'pertyCache',
+        self._valueOf(value),
+    )
+
+  @instantiatingProperty.SET
+  def _setInstantiatingProperty(self, value: QQmlPropertyData) -> None:
+    """
+    Writes Qt's data member 'const QQmlPropertyData *
+    QQmlBindingInstantiationContext::instantiatingProperty'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlPropertyData
+    if not isinstance(value, (QQmlPropertyData, NoneType)):
+      raise TypeException(
+          'instantiatingProperty', value, QQmlPropertyData, NoneType)
+    #  writes the data member const QQmlPropertyData *
+    #      QQmlBindingInstantiationContext::instantiatingProperty
+    self.uglySide.call(
+        'ritual_set_31QQmlBindingInstantiationContext21instantiatingPropert'
+        'y',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -133,6 +315,18 @@ class QQmlBindingInstantiationContext(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlBindingInstantiationContext:
+    """
+    Gives a new QQmlBindingInstantiationContext made by Qt's copy
+    constructor: a C++ QQmlBindingInstantiationContext of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQmlBindingInstantiationContext(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlBindingInstantiationContext:
+    """As '__copy__': C++ copies a QQmlBindingInstantiationContext whole."""
+    return QQmlBindingInstantiationContext(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,6 +396,31 @@ class QQmlBindingInstantiationContext(CuteMixin, metaclass=MetaCute):
         referencingObjectIndex, self._addressOf(instantiatingBinding),
         instantiatingPropertyName,
         self._valueOf(referencingObjectPropertyCache),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlBindingInstantiationContext) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlBindingInstantiationContext::QQmlBindingInstantiationContext(const
+    QQmlBindingInstantiationContext &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlbindinginstantiationcontext.html
+
+    Parameters
+    ----------
+
+    other : QQmlBindingInstantiationContext
+      Passed on as a value: Qt reads the C++ QQmlBindingInstantiationContext,
+      which stays Python's own.
+    """
+    #  QQmlBindingInstantiationContext::QQmlBindingInstantiationContext(const
+    #      QQmlBindingInstantiationContext &other)
+    self._noteCreation(QQmlBindingInstantiationContext, lambda: Rituals.call(
+        'ritual_ZN31QQmlBindingInstantiationContextC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

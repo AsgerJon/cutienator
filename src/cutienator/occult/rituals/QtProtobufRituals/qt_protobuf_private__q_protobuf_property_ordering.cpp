@@ -213,3 +213,38 @@ uint *ritual_ZNK17QtProtobufPrivate25QProtobufPropertyOrdering9uint_dataENS0_11N
   return self->uint_data(
       QtProtobufPrivate::QProtobufPropertyOrdering::NonConstTag());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtProtobufPrivate::QProtobufPropertyOrdering::QProtobufPropertyOrdering()
+extern "C" Q_DECL_EXPORT
+QtProtobufPrivate::QProtobufPropertyOrdering *ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrderingC1Ev() {
+  return new QtProtobufPrivate::QProtobufPropertyOrdering();
+}
+
+//  QtProtobufPrivate::QProtobufPropertyOrdering::QProtobufPropertyOrdering(c
+//      onst QtProtobufPrivate::QProtobufPropertyOrdering &other)
+extern "C" Q_DECL_EXPORT
+QtProtobufPrivate::QProtobufPropertyOrdering *ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrderingC1ERKS0_(
+    const QtProtobufPrivate::QProtobufPropertyOrdering *other) {
+  return new QtProtobufPrivate::QProtobufPropertyOrdering(*other);
+}
+
+//  reads the data member const struct Data *
+//      QtProtobufPrivate::QProtobufPropertyOrdering::data
+extern "C" Q_DECL_EXPORT
+const struct QtProtobufPrivate::QProtobufPropertyOrdering::Data *ritual_get_17QtProtobufPrivate25QProtobufPropertyOrdering4data(
+    QtProtobufPrivate::QProtobufPropertyOrdering *self) {
+  return self->data;
+}
+
+//  writes the data member const struct Data *
+//      QtProtobufPrivate::QProtobufPropertyOrdering::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4data(
+    QtProtobufPrivate::QProtobufPropertyOrdering *self,
+    const struct QtProtobufPrivate::QProtobufPropertyOrdering::Data *value) {
+  self->data = value;
+}

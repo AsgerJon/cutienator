@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -61,7 +64,10 @@ class Scatter3DController(Abstract3DController):
   'handleArrayReset', 'handleItemsAdded', 'handleItemsChanged',
   'handleItemsRemoved', 'handleItemsInserted', 'selectedSeriesChanged',
   'startRecordingRemovesAndInserts'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's Scatter3DController that Python
+  can read are attributes, 6 in all: 'm_changeTracker', 'm_changedItems',
+  'm_renderer', 'm_selectedItem', 'm_selectedItemSeries',
+  'm_recordInsertsAndRemoves'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,9 +116,10 @@ class Scatter3DController(Abstract3DController):
     What exists
     -----------
 
-    No function of Qt's Scatter3DController::ChangeItem yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's Scatter3DController::ChangeItem yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    Scatter3DController::ChangeItem that Python can read are attributes, 2 in
+    all: 'series', 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -158,6 +165,14 @@ class Scatter3DController(Abstract3DController):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's Scatter3DController::ChangeItem, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    series = Field()
+    index = Field()
 
     #  Virtual Variables
 
@@ -165,9 +180,63 @@ class Scatter3DController(Abstract3DController):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @series.GET
+    def _getSeries(self) -> Optional[QScatter3DSeries]:
+      """
+      Reads Qt's data member 'QScatter3DSeries *
+      Scatter3DController::ChangeItem::series'.
+      """
+      #  reads the data member QScatter3DSeries *
+      #      Scatter3DController::ChangeItem::series
+      address = self.uglySide.call(
+          'ritual_get_19Scatter3DController10ChangeItem6series',
+      )
+      from . import QScatter3DSeries
+      return QScatter3DSeries._cuteAt(address)
+
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int Scatter3DController::ChangeItem::index'.
+      """
+      #  reads the data member int Scatter3DController::ChangeItem::index
+      return self.uglySide.call(
+          'ritual_get_19Scatter3DController10ChangeItem5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @series.SET
+    def _setSeries(self, value: QScatter3DSeries) -> None:
+      """
+      Writes Qt's data member 'QScatter3DSeries *
+      Scatter3DController::ChangeItem::series'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QScatter3DSeries
+      if not isinstance(value, (QScatter3DSeries, NoneType)):
+        raise TypeException('series', value, QScatter3DSeries, NoneType)
+      #  writes the data member QScatter3DSeries *
+      #      Scatter3DController::ChangeItem::series
+      self.uglySide.call(
+          'ritual_set_19Scatter3DController10ChangeItem6series',
+          self._addressOf(value),
+      )
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int Scatter3DController::ChangeItem::index'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int Scatter3DController::ChangeItem::index
+      self.uglySide.call(
+          'ritual_set_19Scatter3DController10ChangeItem5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,9 +246,63 @@ class Scatter3DController(Abstract3DController):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ChangeItem:
+      """
+      Gives a new Scatter3DController::ChangeItem made by Qt's copy
+      constructor: a C++ Scatter3DController::ChangeItem of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Scatter3DController.ChangeItem(self)
+
+    def __deepcopy__(self, memo: dict) -> ChangeItem:
+      """As '__copy__': C++ copies a Scatter3DController::ChangeItem whole."""
+      return Scatter3DController.ChangeItem(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Scatter3DController::ChangeItem::ChangeItem()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/scatter3dcontroller-changeitem.html#ChangeItem
+      """
+      #  Scatter3DController::ChangeItem::ChangeItem()
+      self._noteCreation(
+          Scatter3DController.ChangeItem, lambda: Rituals.call(
+              'ritual_ZN19Scatter3DController10ChangeItemC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Scatter3DController.ChangeItem) -> None:
+      """
+      Notes what was given, for Qt's
+      'Scatter3DController::ChangeItem::ChangeItem(const
+      Scatter3DController::ChangeItem &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/scatter3dcontroller-changeitem.html#ChangeItem
+
+      Parameters
+      ----------
+
+      other : Scatter3DController.ChangeItem
+        Passed on as a value: Qt reads the C++
+        Scatter3DController::ChangeItem, which stays Python's own.
+      """
+      #  Scatter3DController::ChangeItem::ChangeItem(const
+      #      Scatter3DController::ChangeItem &other)
+      self._noteCreation(
+          Scatter3DController.ChangeItem, lambda: Rituals.call(
+              'ritual_ZN19Scatter3DController10ChangeItemC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,6 +323,19 @@ class Scatter3DController(Abstract3DController):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<Scatter3DController::ChangeItem>': the list of
+  #  Scatter3DController::ChangeItem, which 'QList[ChangeItem]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  Scatter3DController::ChangeItem.
+  QList.createKind(
+      ChangeItem, 'value',
+      make='ritual_list_make_Scatter3DController__ChangeItem',
+      add='ritual_list_add_Scatter3DController__ChangeItem',
+      size='ritual_list_size_Scatter3DController__ChangeItem',
+      at='ritual_list_at_Scatter3DController__ChangeItem',
+      drop='ritual_list_drop_Scatter3DController__ChangeItem',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,12 +426,104 @@ class Scatter3DController(Abstract3DController):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Scatter3DController, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_changeTracker = Field()
+  m_changedItems = Field()
+  m_renderer = Field()
+  m_selectedItem = Field()
+  m_selectedItemSeries = Field()
+  m_recordInsertsAndRemoves = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_changeTracker.GET
+  def _getM_changeTracker(self) -> Scatter3DChangeBitField:
+    """
+    Reads Qt's data member 'Scatter3DChangeBitField
+    Scatter3DController::m_changeTracker' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Scatter3DController. It keeps this object alive while it is held.
+    """
+    #  reads the data member Scatter3DChangeBitField
+    #      Scatter3DController::m_changeTracker
+    address = self.uglySide.call(
+        'ritual_get_19Scatter3DController15m_changeTracker',
+    )
+    from . import Scatter3DChangeBitField
+    return Scatter3DChangeBitField._cuteInside(address, self)
+
+  @m_changedItems.GET
+  def _getM_changedItems(self) -> QList[ChangeItem]:
+    """
+    Reads Qt's data member 'QList<Scatter3DController::ChangeItem>
+    Scatter3DController::m_changedItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Scatter3DController. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ChangeItem>
+    #      Scatter3DController::m_changedItems
+    address = self.uglySide.call(
+        'ritual_get_19Scatter3DController14m_changedItems',
+    )
+    return QList[Scatter3DController.ChangeItem]._cuteInside(address, self)
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[Scatter3DRenderer]:
+    """
+    Reads Qt's data member 'Scatter3DRenderer *
+    Scatter3DController::m_renderer'.
+    """
+    #  reads the data member Scatter3DRenderer *
+    #      Scatter3DController::m_renderer
+    address = self.uglySide.call(
+        'ritual_get_19Scatter3DController10m_renderer',
+    )
+    from . import Scatter3DRenderer
+    return Scatter3DRenderer._cuteAt(address)
+
+  @m_selectedItem.GET
+  def _getM_selectedItem(self) -> int:
+    """
+    Reads Qt's data member 'int Scatter3DController::m_selectedItem'.
+    """
+    #  reads the data member int Scatter3DController::m_selectedItem
+    return self.uglySide.call(
+        'ritual_get_19Scatter3DController14m_selectedItem',
+    )
+
+  @m_selectedItemSeries.GET
+  def _getM_selectedItemSeries(self) -> Optional[QScatter3DSeries]:
+    """
+    Reads Qt's data member 'QScatter3DSeries *
+    Scatter3DController::m_selectedItemSeries'.
+    """
+    #  reads the data member QScatter3DSeries *
+    #      Scatter3DController::m_selectedItemSeries
+    address = self.uglySide.call(
+        'ritual_get_19Scatter3DController20m_selectedItemSeries',
+    )
+    from . import QScatter3DSeries
+    return QScatter3DSeries._cuteAt(address)
+
+  @m_recordInsertsAndRemoves.GET
+  def _getM_recordInsertsAndRemoves(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Scatter3DController::m_recordInsertsAndRemoves'.
+    """
+    #  reads the data member bool
+    #      Scatter3DController::m_recordInsertsAndRemoves
+    return self.uglySide.call(
+        'ritual_get_19Scatter3DController25m_recordInsertsAndRemoves',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -343,6 +571,105 @@ class Scatter3DController(Abstract3DController):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_changeTracker.SET
+  def _setM_changeTracker(self, value: Scatter3DChangeBitField) -> None:
+    """
+    Writes Qt's data member 'Scatter3DChangeBitField
+    Scatter3DController::m_changeTracker'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import Scatter3DChangeBitField
+    if not isinstance(value, Scatter3DChangeBitField):
+      raise TypeException('m_changeTracker', value, Scatter3DChangeBitField)
+    #  writes the data member Scatter3DChangeBitField
+    #      Scatter3DController::m_changeTracker
+    self.uglySide.call(
+        'ritual_set_19Scatter3DController15m_changeTracker',
+        self._valueOf(value),
+    )
+
+  @m_changedItems.SET
+  def _setM_changedItems(self, value: QList[ChangeItem]) -> None:
+    """
+    Writes Qt's data member 'QList<Scatter3DController::ChangeItem>
+    Scatter3DController::m_changedItems'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Scatter3DController.ChangeItem](value)
+    if not isinstance(value, QList[Scatter3DController.ChangeItem]):
+      raise TypeException(
+          'm_changedItems', value, QList[Scatter3DController.ChangeItem])
+    #  writes the data member QList<ChangeItem>
+    #      Scatter3DController::m_changedItems
+    self.uglySide.call(
+        'ritual_set_19Scatter3DController14m_changedItems',
+        self._valueOf(value),
+    )
+
+  @m_renderer.SET
+  def _setM_renderer(self, value: Scatter3DRenderer) -> None:
+    """
+    Writes Qt's data member 'Scatter3DRenderer *
+    Scatter3DController::m_renderer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import Scatter3DRenderer
+    if not isinstance(value, (Scatter3DRenderer, NoneType)):
+      raise TypeException('m_renderer', value, Scatter3DRenderer, NoneType)
+    #  writes the data member Scatter3DRenderer *
+    #      Scatter3DController::m_renderer
+    self.uglySide.call(
+        'ritual_set_19Scatter3DController10m_renderer',
+        self._addressOf(value),
+    )
+
+  @m_selectedItem.SET
+  def _setM_selectedItem(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Scatter3DController::m_selectedItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectedItem', value, int)
+    #  writes the data member int Scatter3DController::m_selectedItem
+    self.uglySide.call(
+        'ritual_set_19Scatter3DController14m_selectedItem', value,
+    )
+
+  @m_selectedItemSeries.SET
+  def _setM_selectedItemSeries(self, value: QScatter3DSeries) -> None:
+    """
+    Writes Qt's data member 'QScatter3DSeries *
+    Scatter3DController::m_selectedItemSeries'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QScatter3DSeries
+    if not isinstance(value, (QScatter3DSeries, NoneType)):
+      raise TypeException(
+          'm_selectedItemSeries', value, QScatter3DSeries, NoneType)
+    #  writes the data member QScatter3DSeries *
+    #      Scatter3DController::m_selectedItemSeries
+    self.uglySide.call(
+        'ritual_set_19Scatter3DController20m_selectedItemSeries',
+        self._addressOf(value),
+    )
+
+  @m_recordInsertsAndRemoves.SET
+  def _setM_recordInsertsAndRemoves(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Scatter3DController::m_recordInsertsAndRemoves'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_recordInsertsAndRemoves', value, bool)
+    #  writes the data member bool
+    #      Scatter3DController::m_recordInsertsAndRemoves
+    self.uglySide.call(
+        'ritual_set_19Scatter3DController25m_recordInsertsAndRemoves', value,
+    )
 
   @overload(QAbstract3DGraph.SelectionFlags)
   def setSelectionMode(self, mode: QAbstract3DGraph.SelectionFlags) -> None:

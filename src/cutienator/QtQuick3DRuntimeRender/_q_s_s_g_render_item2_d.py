@@ -15,9 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QSSGRenderNode
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRenderItem2D(QSSGRenderNode):
@@ -32,7 +41,9 @@ class QSSGRenderItem2D(QSSGRenderNode):
   -----------
 
   No function of Qt's QSSGRenderItem2D yet. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QSSGRenderItem2D that Python
+  can read are attributes, 1 in all: 'm_rootNode'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +86,12 @@ class QSSGRenderItem2D(QSSGRenderNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderItem2D, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rootNode = Field()
 
   #  Virtual Variables
 
@@ -82,9 +99,34 @@ class QSSGRenderItem2D(QSSGRenderNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_rootNode.GET
+  def _getM_rootNode(self) -> Optional[QSGRootNode]:
+    """
+    Reads Qt's data member 'QSGRootNode * QSSGRenderItem2D::m_rootNode'.
+    """
+    #  reads the data member QSGRootNode * QSSGRenderItem2D::m_rootNode
+    address = self.uglySide.call('ritual_get_16QSSGRenderItem2D10m_rootNode')
+    from ..QtQuick import QSGRootNode
+    return QSGRootNode._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rootNode.SET
+  def _setM_rootNode(self, value: QSGRootNode) -> None:
+    """
+    Writes Qt's data member 'QSGRootNode * QSSGRenderItem2D::m_rootNode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGRootNode
+    if not isinstance(value, (QSGRootNode, NoneType)):
+      raise TypeException('m_rootNode', value, QSGRootNode, NoneType)
+    #  writes the data member QSGRootNode * QSSGRenderItem2D::m_rootNode
+    self.uglySide.call(
+        'ritual_set_16QSSGRenderItem2D10m_rootNode',
+        self._addressOf(value, 'QSGRootNode'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

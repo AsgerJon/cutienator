@@ -21,6 +21,10 @@
     "ritual_ZN20QFileSelectorPrivateC1Ev": ["address"],
     "ritual_ZNK20QFileSelectorPrivate6selectERK7QString": [
       "text", "address", "text"
+    ],
+    "ritual_get_20QFileSelectorPrivate6extras": ["address", "address"],
+    "ritual_set_20QFileSelectorPrivate6extras": [
+      "nothing", "address", "address"
     ]
   }
 }

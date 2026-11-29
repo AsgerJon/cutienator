@@ -13,6 +13,15 @@
     ],
     "ritual_take_QQuickContext2DTexture_PaintEvent": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN22QQuickContext2DTexture10PaintEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture10PaintEvent6buffer": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture10PaintEvent6buffer": [
+      "nothing", "address", "address"
     ]
   }
 }

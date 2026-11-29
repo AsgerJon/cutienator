@@ -5,6 +5,48 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN10QRhiVulkan15TextureReadbackD1Ev": ["nothing", "address"]
+    "ritual_ZN10QRhiVulkan15TextureReadbackD1Ev": ["nothing", "address"],
+    "ritual_ZN10QRhiVulkan15TextureReadbackC1Ev": ["address"],
+    "ritual_ZN10QRhiVulkan15TextureReadbackC1ERKS0_": ["address", "address"],
+    "ritual_get_10QRhiVulkan15TextureReadback15activeFrameSlot": [
+      "int", "address"
+    ],
+    "ritual_set_10QRhiVulkan15TextureReadback15activeFrameSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10QRhiVulkan15TextureReadback4desc": ["address", "address"],
+    "ritual_set_10QRhiVulkan15TextureReadback4desc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan15TextureReadback6result": ["address", "address"],
+    "ritual_set_10QRhiVulkan15TextureReadback6result": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan15TextureReadback10stagingBuf": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan15TextureReadback10stagingBuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan15TextureReadback12stagingAlloc": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan15TextureReadback12stagingAlloc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan15TextureReadback8byteSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10QRhiVulkan15TextureReadback8byteSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QRhiVulkan15TextureReadback4rect": ["address", "address"],
+    "ritual_set_10QRhiVulkan15TextureReadback4rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan15TextureReadback6format": ["int", "address"],
+    "ritual_set_10QRhiVulkan15TextureReadback6format": [
+      "nothing", "address", "int"
+    ]
   }
 }

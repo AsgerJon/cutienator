@@ -20,6 +20,8 @@
     ],
     "ritual_ZN28QQuickProfilerSceneGraphData7timingsILN23QQmlProfilerDefinitions19SceneGraphFrameTypeE9EEEPxv": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN28QQuickProfilerSceneGraphDataC1Ev": ["address"],
+    "ritual_ZN28QQuickProfilerSceneGraphDataC1ERKS_": ["address", "address"]
   }
 }

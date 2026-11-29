@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class QQuickGeometryChange(CuteMixin, metaclass=MetaCute):
   'sizeChange', 'horizontalChange', 'verticalChange', 'setXChange',
   'setYChange', 'setWidthChange', 'setHeightChange', 'setSizeChange',
   'setAllChanged', 'setHorizontalChange', 'setVerticalChange', 'set',
-  'matches'. It can be made from Python, in 1 way; see '__init__'.
+  'matches'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QQuickGeometryChange that Python can read are attributes, 1
+  in all: 'kind'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +112,26 @@ class QQuickGeometryChange(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGeometryChange, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  kind = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @kind.GET
+  def _getKind(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGeometryChange::kind'.
+    """
+    #  reads the data member int QQuickGeometryChange::kind
+    return self.uglySide.call('ritual_get_20QQuickGeometryChange4kind')
 
   def noChange(self) -> bool:
     """
@@ -247,6 +265,17 @@ class QQuickGeometryChange(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @kind.SET
+  def _setKind(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGeometryChange::kind'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('kind', value, int)
+    #  writes the data member int QQuickGeometryChange::kind
+    self.uglySide.call('ritual_set_20QQuickGeometryChange4kind', value)
 
   @overload(bool)
   def setXChange(self, enabled: bool) -> None:
@@ -409,6 +438,18 @@ class QQuickGeometryChange(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickGeometryChange:
+    """
+    Gives a new QQuickGeometryChange made by Qt's copy constructor: a C++
+    QQuickGeometryChange of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickGeometryChange(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickGeometryChange:
+    """As '__copy__': C++ copies a QQuickGeometryChange whole."""
+    return QQuickGeometryChange(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -433,6 +474,29 @@ class QQuickGeometryChange(CuteMixin, metaclass=MetaCute):
     #  QQuickGeometryChange::QQuickGeometryChange(int change)
     self._noteCreation(QQuickGeometryChange, lambda: Rituals.call(
         'ritual_ZN20QQuickGeometryChangeC1Ei', change,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickGeometryChange) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickGeometryChange::QQuickGeometryChange(const QQuickGeometryChange
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgeometrychange.html#QQuickGeometryChange
+
+    Parameters
+    ----------
+
+    other : QQuickGeometryChange
+      Passed on as a value: Qt reads the C++ QQuickGeometryChange, which
+      stays Python's own.
+    """
+    #  QQuickGeometryChange::QQuickGeometryChange(const QQuickGeometryChange
+    #      &other)
+    self._noteCreation(QQuickGeometryChange, lambda: Rituals.call(
+        'ritual_ZN20QQuickGeometryChangeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

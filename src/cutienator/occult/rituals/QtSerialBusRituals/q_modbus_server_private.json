@@ -46,6 +46,16 @@
     ],
     "ritual_take_QModbusServerPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20QModbusServerPrivate15m_serverAddress": ["int", "address"],
+    "ritual_set_20QModbusServerPrivate15m_serverAddress": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QModbusServerPrivate15m_serverOptions": [
+      "address", "address"
+    ],
+    "ritual_set_20QModbusServerPrivate15m_serverOptions": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -25,6 +25,20 @@
     "ritual_cast_QNmeaSimulatedReader_QNmeaReader": ["address", "address"],
     "ritual_take_QNmeaSimulatedReader": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20QNmeaSimulatedReader10m_nextLine": ["address", "address"],
+    "ritual_set_20QNmeaSimulatedReader10m_nextLine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QNmeaSimulatedReader13m_currTimerId": ["int", "address"],
+    "ritual_set_20QNmeaSimulatedReader13m_currTimerId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QNmeaSimulatedReader18m_hasValidDateTime": [
+      "bool", "address"
+    ],
+    "ritual_set_20QNmeaSimulatedReader18m_hasValidDateTime": [
+      "nothing", "address", "bool"
     ]
   }
 }

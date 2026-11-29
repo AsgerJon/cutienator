@@ -79,3 +79,109 @@ void ritual_own_ZN10Qt3DRender6Render21RenderSurfaceSelector16syncFromFrontEndEP
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QObject *
+//      Qt3DRender::Render::RenderSurfaceSelector::m_surfaceObj
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_10Qt3DRender6Render21RenderSurfaceSelector12m_surfaceObj(
+    Qt3DRender::Render::RenderSurfaceSelector *self) {
+  return self->m_surfaceObj;
+}
+
+//  writes the data member QObject *
+//      Qt3DRender::Render::RenderSurfaceSelector::m_surfaceObj
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render21RenderSurfaceSelector12m_surfaceObj(
+    Qt3DRender::Render::RenderSurfaceSelector *self,
+    QObject *value) {
+  self->m_surfaceObj = value;
+}
+
+//  reads the data member QSurface *
+//      Qt3DRender::Render::RenderSurfaceSelector::m_surface
+extern "C" Q_DECL_EXPORT
+QSurface *ritual_get_10Qt3DRender6Render21RenderSurfaceSelector9m_surface(
+    Qt3DRender::Render::RenderSurfaceSelector *self) {
+  return self->m_surface;
+}
+
+//  writes the data member QSurface *
+//      Qt3DRender::Render::RenderSurfaceSelector::m_surface
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render21RenderSurfaceSelector9m_surface(
+    Qt3DRender::Render::RenderSurfaceSelector *self,
+    QSurface *value) {
+  self->m_surface = value;
+}
+
+//  reads the data member QSize
+//      Qt3DRender::Render::RenderSurfaceSelector::m_renderTargetSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_10Qt3DRender6Render21RenderSurfaceSelector18m_renderTargetSize(
+    Qt3DRender::Render::RenderSurfaceSelector *self) {
+  return &self->m_renderTargetSize;
+}
+
+//  writes the data member QSize
+//      Qt3DRender::Render::RenderSurfaceSelector::m_renderTargetSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render21RenderSurfaceSelector18m_renderTargetSize(
+    Qt3DRender::Render::RenderSurfaceSelector *self,
+    const QSize *value) {
+  self->m_renderTargetSize = *value;
+}
+
+//  reads the data member int
+//      Qt3DRender::Render::RenderSurfaceSelector::m_width
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render21RenderSurfaceSelector7m_width(
+    Qt3DRender::Render::RenderSurfaceSelector *self) {
+  return self->m_width;
+}
+
+//  writes the data member int
+//      Qt3DRender::Render::RenderSurfaceSelector::m_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render21RenderSurfaceSelector7m_width(
+    Qt3DRender::Render::RenderSurfaceSelector *self,
+    int value) {
+  self->m_width = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::Render::RenderSurfaceSelector::m_height
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render21RenderSurfaceSelector8m_height(
+    Qt3DRender::Render::RenderSurfaceSelector *self) {
+  return self->m_height;
+}
+
+//  writes the data member int
+//      Qt3DRender::Render::RenderSurfaceSelector::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render21RenderSurfaceSelector8m_height(
+    Qt3DRender::Render::RenderSurfaceSelector *self,
+    int value) {
+  self->m_height = value;
+}
+
+//  reads the data member float
+//      Qt3DRender::Render::RenderSurfaceSelector::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render21RenderSurfaceSelector18m_devicePixelRatio(
+    Qt3DRender::Render::RenderSurfaceSelector *self) {
+  return self->m_devicePixelRatio;
+}
+
+//  writes the data member float
+//      Qt3DRender::Render::RenderSurfaceSelector::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render21RenderSurfaceSelector18m_devicePixelRatio(
+    Qt3DRender::Render::RenderSurfaceSelector *self,
+    float value) {
+  self->m_devicePixelRatio = value;
+}

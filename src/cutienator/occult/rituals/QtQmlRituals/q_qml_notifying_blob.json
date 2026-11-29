@@ -18,6 +18,10 @@
     "ritual_own_ZN17QQmlNotifyingBlob9completedEv": ["nothing", "address"],
     "ritual_own_ZN17QQmlNotifyingBlob23downloadProgressChangedEd": [
       "nothing", "address", "double"
+    ],
+    "ritual_get_17QQmlNotifyingBlob11m_callbacks": ["address", "address"],
+    "ritual_set_17QQmlNotifyingBlob11m_callbacks": [
+      "nothing", "address", "address"
     ]
   }
 }

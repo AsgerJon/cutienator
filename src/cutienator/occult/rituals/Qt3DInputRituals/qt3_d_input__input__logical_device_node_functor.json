@@ -19,6 +19,15 @@
     ],
     "ritual_ZN9Qt3DInput5Input24LogicalDeviceNodeFunctorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN9Qt3DInput5Input24LogicalDeviceNodeFunctorC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input24LogicalDeviceNodeFunctor9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input24LogicalDeviceNodeFunctor9m_manager": [
+      "nothing", "address", "address"
     ]
   }
 }

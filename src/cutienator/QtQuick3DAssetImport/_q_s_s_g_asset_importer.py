@@ -18,11 +18,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject, QStringList
+from ..QtCore import QMap, QObject, QStringList
 from ..QtQuick3DAssetUtils import QSSGSceneDesc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QJsonObject, QMetaObject, QUrl
 else:
@@ -68,7 +68,9 @@ class QSSGAssetImporter(QObject):
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 2 not a gap.
+  3 of the 15 functions Qt declares: 2 not a gap; 1 the class is abstract, so
+  C++ cannot make one, and the C++ class of ours does not fill in every
+  function it leaves open.
 
   What to expect
   --------------
@@ -84,6 +86,9 @@ class QSSGAssetImporter(QObject):
   - Qt tells when it has removed the C++ QSSGAssetImporter. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QSSGAssetImporter that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,6 +352,19 @@ class QSSGAssetImporter(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QSSGAssetImporter::QSSGAssetImporter()': the class is abstract, so
+    C++ cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QSSGAssetImporter.__init__' has no cute function yet. Qt's "
+        "'QSSGAssetImporter::QSSGAssetImporter()': the class is abstract, "
+        "so C++ cannot make one, and the C++ class of ours does not fill in "
+        "every function it leaves open.")
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,3 +425,19 @@ class QSSGAssetImporter(QObject):
         'SceneDesc5SceneE',
         self._valueOf(url), self._valueOf(options), self._addressOf(scene),
     )
+
+
+#  Qt's 'QMap<QString, QSSGAssetImporter *>': the QMap from text to
+#  QSSGAssetImporter, which 'QMap[str, QSSGAssetImporter]' gives. It is
+#  completed here, in the file of the class of its values.
+QMap.createKind(
+    str, QSSGAssetImporter, 'address',
+    make='ritual_map_make_QMap_QString_QSSGAssetImporter_ptr',
+    put='ritual_map_put_QMap_QString_QSSGAssetImporter_ptr',
+    size='ritual_map_size_QMap_QString_QSSGAssetImporter_ptr',
+    key='ritual_map_key_QMap_QString_QSSGAssetImporter_ptr',
+    value='ritual_map_value_QMap_QString_QSSGAssetImporter_ptr',
+    has='ritual_map_has_QMap_QString_QSSGAssetImporter_ptr',
+    get='ritual_map_get_QMap_QString_QSSGAssetImporter_ptr',
+    drop='ritual_map_drop_QMap_QString_QSSGAssetImporter_ptr',
+)

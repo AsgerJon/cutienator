@@ -170,3 +170,115 @@ bool ritual_own_ZNK18QQmlDelegateChoice5matchEiiRK8QVariant(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+#include <QtCore/qlist.h>
+
+//  QQmlDelegateChoice::QQmlDelegateChoice()
+extern "C" Q_DECL_EXPORT
+QQmlDelegateChoice *ritual_ZN18QQmlDelegateChoiceC1Ev() {
+  return new QQmlDelegateChoice();
+}
+
+//  reads the data member QVariant QQmlDelegateChoice::m_value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_18QQmlDelegateChoice7m_value(QQmlDelegateChoice *self) {
+  return &self->m_value;
+}
+
+//  writes the data member QVariant QQmlDelegateChoice::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlDelegateChoice7m_value(
+    QQmlDelegateChoice *self,
+    const QVariant *value) {
+  self->m_value = *value;
+}
+
+//  reads the data member int QQmlDelegateChoice::m_row
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQmlDelegateChoice5m_row(QQmlDelegateChoice *self) {
+  return self->m_row;
+}
+
+//  writes the data member int QQmlDelegateChoice::m_row
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlDelegateChoice5m_row(
+    QQmlDelegateChoice *self,
+    int value) {
+  self->m_row = value;
+}
+
+//  reads the data member int QQmlDelegateChoice::m_column
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQmlDelegateChoice8m_column(QQmlDelegateChoice *self) {
+  return self->m_column;
+}
+
+//  writes the data member int QQmlDelegateChoice::m_column
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlDelegateChoice8m_column(
+    QQmlDelegateChoice *self,
+    int value) {
+  self->m_column = value;
+}
+
+//  reads the data member QQmlComponent * QQmlDelegateChoice::m_delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_18QQmlDelegateChoice10m_delegate(
+    QQmlDelegateChoice *self) {
+  return self->m_delegate;
+}
+
+//  writes the data member QQmlComponent * QQmlDelegateChoice::m_delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlDelegateChoice10m_delegate(
+    QQmlDelegateChoice *self,
+    QQmlComponent *value) {
+  self->m_delegate = value;
+}
+
+//  QList<QQmlDelegateChoice *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlDelegateChoice *> *ritual_list_make_QQmlDelegateChoice_ptr() {
+  return new QList<QQmlDelegateChoice *>();
+}
+
+//  void QList<QQmlDelegateChoice *>::append(const QQmlDelegateChoice *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlDelegateChoice_ptr(
+    QList<QQmlDelegateChoice *> *self,
+    QQmlDelegateChoice *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQmlDelegateChoice *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlDelegateChoice_ptr(
+    const QList<QQmlDelegateChoice *> *self) {
+  return self->size();
+}
+
+//  const QQmlDelegateChoice * &QList<QQmlDelegateChoice *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQmlDelegateChoice *ritual_list_at_QQmlDelegateChoice_ptr(
+    const QList<QQmlDelegateChoice *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQmlDelegateChoice *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlDelegateChoice_ptr(
+    QList<QQmlDelegateChoice *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

@@ -282,3 +282,31 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV44DateD1Ev(QV4::Date *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Date::Date()
+extern "C" Q_DECL_EXPORT
+QV4::Date *ritual_ZN3QV44DateC1Ev() {
+  return new QV4::Date();
+}
+
+//  QV4::Date::Date(const QV4::Date &other)
+extern "C" Q_DECL_EXPORT
+QV4::Date *ritual_ZN3QV44DateC1ERKS0_(const QV4::Date *other) {
+  return new QV4::Date(*other);
+}
+
+//  reads the data member quint64 QV4::Date::storage
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_3QV44Date7storage(QV4::Date *self) {
+  return self->storage;
+}
+
+//  writes the data member quint64 QV4::Date::storage
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Date7storage(QV4::Date *self, quint64 value) {
+  self->storage = value;
+}

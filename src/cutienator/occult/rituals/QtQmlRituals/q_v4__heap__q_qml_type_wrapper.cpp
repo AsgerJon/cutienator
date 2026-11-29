@@ -191,3 +191,22 @@ QQmlTypeNameCache::Result *ritual_ZNK3QV44Heap15QQmlTypeWrapper14queryNamespaceE
     QV4::ExecutionEngine *engine) {
   return new QQmlTypeNameCache::Result(self->queryNamespace(name, engine));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quint8 QV4::Heap::QQmlTypeWrapper::flags
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_3QV44Heap15QQmlTypeWrapper5flags(
+    QV4::Heap::QQmlTypeWrapper *self) {
+  return self->flags;
+}
+
+//  writes the data member quint8 QV4::Heap::QQmlTypeWrapper::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap15QQmlTypeWrapper5flags(
+    QV4::Heap::QQmlTypeWrapper *self,
+    quint8 value) {
+  self->flags = value;
+}

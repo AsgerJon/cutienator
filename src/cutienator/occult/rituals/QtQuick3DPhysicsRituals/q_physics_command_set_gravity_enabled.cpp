@@ -46,3 +46,24 @@ void ritual_ZN32QPhysicsCommandSetGravityEnabled7executeERK17QDynamicRigidBodyRN
     physx::PxRigidBody *body) {
   self->execute(*rigidBody, *body);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool
+//      QPhysicsCommandSetGravityEnabled::gravityEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_32QPhysicsCommandSetGravityEnabled14gravityEnabled(
+    QPhysicsCommandSetGravityEnabled *self) {
+  return self->gravityEnabled;
+}
+
+//  writes the data member bool
+//      QPhysicsCommandSetGravityEnabled::gravityEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QPhysicsCommandSetGravityEnabled14gravityEnabled(
+    QPhysicsCommandSetGravityEnabled *self,
+    bool value) {
+  self->gravityEnabled = value;
+}

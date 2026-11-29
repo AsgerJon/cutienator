@@ -16,6 +16,8 @@
     "ritual_take_QKtxHandler": ["bool", "address", "chars", "address"],
     "ritual_drop_QKtxHandler__std_optional_QMap_QByteArray_QByteArray": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_11QKtxHandler13inverseEndian": ["bool", "address"],
+    "ritual_set_11QKtxHandler13inverseEndian": ["nothing", "address", "bool"]
   }
 }

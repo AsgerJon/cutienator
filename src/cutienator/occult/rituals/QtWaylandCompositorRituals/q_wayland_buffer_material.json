@@ -17,6 +17,13 @@
     ],
     "ritual_take_QWaylandBufferMaterial": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QWaylandBufferMaterial8m_format": ["int", "address"],
+    "ritual_get_22QWaylandBufferMaterial11m_bufferRef": [
+      "address", "address"
+    ],
+    "ritual_set_22QWaylandBufferMaterial11m_bufferRef": [
+      "nothing", "address", "address"
     ]
   }
 }

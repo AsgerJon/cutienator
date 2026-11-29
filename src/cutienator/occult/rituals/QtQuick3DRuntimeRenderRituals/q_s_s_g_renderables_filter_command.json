@@ -9,6 +9,19 @@
     "ritual_ZNK28QSSGRenderablesFilterCommand8addDebugER6QDebug": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN28QSSGRenderablesFilterCommandD1Ev": ["nothing", "address"]
+    "ritual_ZN28QSSGRenderablesFilterCommandD1Ev": ["nothing", "address"],
+    "ritual_ZN28QSSGRenderablesFilterCommandC1ERKS_": ["address", "address"],
+    "ritual_get_28QSSGRenderablesFilterCommand9layerMask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QSSGRenderablesFilterCommand9layerMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QSSGRenderablesFilterCommand15renderableTypes": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QSSGRenderablesFilterCommand15renderableTypes": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

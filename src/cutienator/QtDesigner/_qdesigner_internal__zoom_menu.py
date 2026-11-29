@@ -16,13 +16,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QAction
@@ -51,9 +53,12 @@ class ZoomMenu(QObject):
   -----------
 
   Every function of Qt's qdesigner_internal::ZoomMenu that has a ritual and
-  that Python can call so far, 8 names in all: 'metaObject', 'tr',
-  'addActions', 'zoom', 'setZoom', 'zoomChanged', 'slotZoomMenu', 'zoomOf'.
-  It can be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 9 names in all: 'metaObject', 'tr',
+  'addActions', 'zoom', 'zoomValues', 'setZoom', 'zoomChanged',
+  'slotZoomMenu', 'zoomOf'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's qdesigner_internal::ZoomMenu that
+  Python can read are attributes, 1 in all: 'm_menuActions'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +67,6 @@ class ZoomMenu(QObject):
     one of Qt's own inner workings.
   - Qt's 'int qdesigner_internal::ZoomMenu::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QList<int> qdesigner_internal::ZoomMenu::zoomValues()': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -84,9 +87,6 @@ class ZoomMenu(QObject):
   - Qt tells when it has removed the C++ qdesigner_internal::ZoomMenu. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's qdesigner_internal::ZoomMenu that has no cute function
-    yet, 'zoomValues', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,6 +139,26 @@ class ZoomMenu(QObject):
     )
 
   @staticmethod
+  def zoomValues() -> QList[int]:
+    """
+    Calls Qt's 'QList<int> qdesigner_internal::ZoomMenu::zoomValues()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-zoommenu.html#zoomValues
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> qdesigner_internal::ZoomMenu::zoomValues()
+    address = Rituals.call(
+        'ritual_ZN18qdesigner_internal8ZoomMenu10zoomValuesEv',
+    )
+    return QList[int]._cuteOwning(address)
+
+  @staticmethod
   @overload(QAction)
   @overload(NoneType)
   def zoomOf(a: Optional[QAction]) -> int:
@@ -181,12 +201,32 @@ class ZoomMenu(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ZoomMenu, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_menuActions = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_menuActions.GET
+  def _getM_menuActions(self) -> Optional[QActionGroup]:
+    """
+    Reads Qt's data member 'QActionGroup *
+    qdesigner_internal::ZoomMenu::m_menuActions'.
+    """
+    #  reads the data member QActionGroup *
+    #      qdesigner_internal::ZoomMenu::m_menuActions
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal8ZoomMenu13m_menuActions',
+    )
+    from ..QtGui import QActionGroup
+    return QActionGroup._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -225,6 +265,23 @@ class ZoomMenu(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_menuActions.SET
+  def _setM_menuActions(self, value: QActionGroup) -> None:
+    """
+    Writes Qt's data member 'QActionGroup *
+    qdesigner_internal::ZoomMenu::m_menuActions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QActionGroup
+    if not isinstance(value, (QActionGroup, NoneType)):
+      raise TypeException('m_menuActions', value, QActionGroup, NoneType)
+    #  writes the data member QActionGroup *
+    #      qdesigner_internal::ZoomMenu::m_menuActions
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal8ZoomMenu13m_menuActions',
+        self._addressOf(value),
+    )
 
   @overload(int)
   def setZoom(self, percent: int) -> None:
@@ -365,14 +422,3 @@ class ZoomMenu(QObject):
         'ritual_ZN18qdesigner_internal8ZoomMenu12slotZoomMenuEP7QAction',
         self._addressOf(a),
     )
-
-  @staticmethod
-  def zoomValues(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> qdesigner_internal::ZoomMenu::zoomValues()': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.ZoomMenu.zoomValues' has no cute function yet. "
-        "Qt's 'QList<int> qdesigner_internal::ZoomMenu::zoomValues()': "
-        "gives a type Python has no way to take yet.")

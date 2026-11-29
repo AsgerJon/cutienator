@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QSharedData
@@ -35,8 +38,9 @@ class QMimeTypePrivate(QSharedData):
   What exists
   -----------
 
-  No function of Qt's QMimeTypePrivate yet. It can be made from Python, in 2
-  ways; see '__init__'.
+  No function of Qt's QMimeTypePrivate yet. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QMimeTypePrivate that Python
+  can read are attributes, 1 in all: 'name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +84,12 @@ class QMimeTypePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMimeTypePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name = Field()
 
   #  Virtual Variables
 
@@ -87,9 +97,28 @@ class QMimeTypePrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QMimeTypePrivate::name'.
+    """
+    #  reads the data member QString QMimeTypePrivate::name
+    return self.uglySide.call('ritual_get_16QMimeTypePrivate4name')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QMimeTypePrivate::name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QMimeTypePrivate::name
+    self.uglySide.call('ritual_set_16QMimeTypePrivate4name', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,6 +127,18 @@ class QMimeTypePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMimeTypePrivate:
+    """
+    Gives a new QMimeTypePrivate made by Qt's copy constructor: a C++
+    QMimeTypePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMimeTypePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QMimeTypePrivate:
+    """As '__copy__': C++ copies a QMimeTypePrivate whole."""
+    return QMimeTypePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,6 +176,27 @@ class QMimeTypePrivate(QSharedData):
     #  QMimeTypePrivate::QMimeTypePrivate(const QString &name)
     self._noteCreation(QMimeTypePrivate, lambda: Rituals.call(
         'ritual_ZN16QMimeTypePrivateC1ERK7QString', name,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMimeTypePrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QMimeTypePrivate::QMimeTypePrivate(const
+    QMimeTypePrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimetypeprivate.html#QMimeTypePrivate
+
+    Parameters
+    ----------
+
+    other : QMimeTypePrivate
+      Passed on as a value: Qt reads the C++ QMimeTypePrivate, which stays
+      Python's own.
+    """
+    #  QMimeTypePrivate::QMimeTypePrivate(const QMimeTypePrivate &other)
+    self._noteCreation(QMimeTypePrivate, lambda: Rituals.call(
+        'ritual_ZN16QMimeTypePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

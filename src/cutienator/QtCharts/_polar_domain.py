@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,6 +56,8 @@ class PolarDomain(AbstractDomain):
   'calculateGeometryPoint', 'calculateGeometryPoints', 'toAngularCoordinate',
   'toRadialCoordinate', 'polarCoordinateToPoint'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's PolarDomain that Python can read are attributes, 2
+  in all: 'm_center', 'm_radius'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -169,12 +173,39 @@ class PolarDomain(AbstractDomain):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's PolarDomain, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_center = Field()
+  m_radius = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_center.GET
+  def _getM_center(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF PolarDomain::m_center' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this PolarDomain. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF PolarDomain::m_center
+    address = self.uglySide.call('ritual_get_11PolarDomain8m_center')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_radius.GET
+  def _getM_radius(self) -> float:
+    """
+    Reads Qt's data member 'qreal PolarDomain::m_radius'.
+    """
+    #  reads the data member qreal PolarDomain::m_radius
+    return self.uglySide.call('ritual_get_11PolarDomain8m_radius')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -379,6 +410,31 @@ class PolarDomain(AbstractDomain):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_center.SET
+  def _setM_center(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF PolarDomain::m_center'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_center', value, QPointF)
+    #  writes the data member QPointF PolarDomain::m_center
+    self.uglySide.call(
+        'ritual_set_11PolarDomain8m_center', self._valueOf(value, 'QPointF'),
+    )
+
+  @m_radius.SET
+  def _setM_radius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal PolarDomain::m_radius'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_radius', value, int, float)
+    #  writes the data member qreal PolarDomain::m_radius
+    self.uglySide.call('ritual_set_11PolarDomain8m_radius', value)
 
   @overload(QSizeF)
   def setSize(self, size: QSizeF) -> None:

@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -44,14 +46,17 @@ class String(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QBinaryJsonPrivate::String that has a ritual and
   that Python can call so far, 5 names in all: 'byteSize', 'isValid',
-  'fillTrailingZeros', '__eq__', 'toString'. It can be made from Python, in 1
-  way; see '__init__'.
+  'fillTrailingZeros', '__eq__', 'toString'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QBinaryJsonPrivate::String
+  that Python can read are attributes, 1 in all: 'd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QBinaryJsonPrivate::String::copy(char *dest, QStringView
-    str)': names 'char', which has no cute class yet.
+    str)': takes the address of numbers Qt writes, 'char', and Python cannot
+    know how many Qt writes there.
   - Qt's 'QBinaryJsonPrivate::String::~String()': the destructor: Python
     removes its C++ QBinaryJsonPrivate::String by it, and has no other use
     for it.
@@ -89,9 +94,8 @@ class String(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QBinaryJsonPrivate::String::Data yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QBinaryJsonPrivate::String::Data yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -156,9 +160,61 @@ class String(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Data:
+      """
+      Gives a new QBinaryJsonPrivate::String::Data made by Qt's copy
+      constructor: a C++ QBinaryJsonPrivate::String::Data of its own, which
+      Python owns, holding what this one holds.
+      """
+      return String.Data(self)
+
+    def __deepcopy__(self, memo: dict) -> Data:
+      """As '__copy__': C++ copies a QBinaryJsonPrivate::String::Data whole."""
+      return String.Data(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QBinaryJsonPrivate::String::Data::Data()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbinaryjsonprivate-string-data.html#Data
+      """
+      #  QBinaryJsonPrivate::String::Data::Data()
+      self._noteCreation(String.Data, lambda: Rituals.call(
+          'ritual_ZN18QBinaryJsonPrivate6String4DataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: String.Data) -> None:
+      """
+      Notes what was given, for Qt's
+      'QBinaryJsonPrivate::String::Data::Data(const
+      QBinaryJsonPrivate::String::Data &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbinaryjsonprivate-string-data.html#Data
+
+      Parameters
+      ----------
+
+      other : String.Data
+        Passed on as a value: Qt reads the C++
+        QBinaryJsonPrivate::String::Data, which stays Python's own.
+      """
+      #  QBinaryJsonPrivate::String::Data::Data(const
+      #      QBinaryJsonPrivate::String::Data &other)
+      self._noteCreation(String.Data, lambda: Rituals.call(
+          'ritual_ZN18QBinaryJsonPrivate6String4DataC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,12 +283,28 @@ class String(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBinaryJsonPrivate::String, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[Data]:
+    """
+    Reads Qt's data member 'const QBinaryJsonPrivate::String::Data *
+    QBinaryJsonPrivate::String::d'.
+    """
+    #  reads the data member const Data * QBinaryJsonPrivate::String::d
+    address = self.uglySide.call('ritual_get_18QBinaryJsonPrivate6String1d')
+    return QBinaryJsonPrivate.String.Data._cuteAt(address)
 
   def byteSize(self) -> int:
     """
@@ -288,6 +360,21 @@ class String(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: Data) -> None:
+    """
+    Writes Qt's data member 'const QBinaryJsonPrivate::String::Data *
+    QBinaryJsonPrivate::String::d'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QBinaryJsonPrivate.String.Data, NoneType)):
+      raise TypeException(
+          'd', value, QBinaryJsonPrivate.String.Data, NoneType)
+    #  writes the data member const Data * QBinaryJsonPrivate::String::d
+    self.uglySide.call(
+        'ritual_set_18QBinaryJsonPrivate6String1d', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,6 +382,18 @@ class String(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> String:
+    """
+    Gives a new QBinaryJsonPrivate::String made by Qt's copy constructor: a
+    C++ QBinaryJsonPrivate::String of its own, which Python owns, holding
+    what this one holds.
+    """
+    return String(self)
+
+  def __deepcopy__(self, memo: dict) -> String:
+    """As '__copy__': C++ copies a QBinaryJsonPrivate::String whole."""
+    return String(self)
 
   @overload(str)
   def __eq__(self, str: str) -> bool:
@@ -371,6 +470,28 @@ class String(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QBinaryJsonPrivate6StringC1EPKc', self._bytesOf(data),
     ))
 
+  @overload(THIS)
+  def __init__(self, other: String) -> None:
+    """
+    Notes what was given, for Qt's 'QBinaryJsonPrivate::String::String(const
+    QBinaryJsonPrivate::String &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-string.html#String
+
+    Parameters
+    ----------
+
+    other : String
+      Passed on as a value: Qt reads the C++ QBinaryJsonPrivate::String,
+      which stays Python's own.
+    """
+    #  QBinaryJsonPrivate::String::String(const QBinaryJsonPrivate::String
+    #      &other)
+    self._noteCreation(String, lambda: Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate6StringC1ERKS0_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,9 +516,11 @@ class String(CuteMixin, metaclass=MetaCute):
   def copy(*__, **_) -> Never:
     """
     Qt's 'void QBinaryJsonPrivate::String::copy(char *dest, QStringView
-    str)': names 'char', which has no cute class yet.
+    str)': takes the address of numbers Qt writes, 'char', and Python cannot
+    know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QBinaryJsonPrivate.String.copy' has no cute function yet. Qt's "
         "'void QBinaryJsonPrivate::String::copy(char *dest, QStringView "
-        "str)': names 'char', which has no cute class yet.")
+        "str)': takes the address of numbers Qt writes, 'char', and Python "
+        "cannot know how many Qt writes there.")

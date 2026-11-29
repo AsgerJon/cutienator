@@ -99,3 +99,42 @@ void ritual_ZN24QGenericUnixThemePrivateD1Ev(
 }
 
 #endif  // defined(Q_OS_UNIX) && (((QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))) || QT_CONFIG(wayland))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_UNIX) && (((QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))) || QT_CONFIG(wayland))
+#include <QtGui/qfont.h>
+
+//  QGenericUnixThemePrivate::QGenericUnixThemePrivate(const
+//      QGenericUnixThemePrivate &other)
+extern "C" Q_DECL_EXPORT
+QGenericUnixThemePrivate *ritual_ZN24QGenericUnixThemePrivateC1ERKS_(
+    const QGenericUnixThemePrivate *other) {
+  return new QGenericUnixThemePrivate(*other);
+}
+
+//  reads the data member const QFont QGenericUnixThemePrivate::systemFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_24QGenericUnixThemePrivate10systemFont(
+    QGenericUnixThemePrivate *self) {
+  return new QFont(self->systemFont);
+}
+
+//  reads the data member QFont QGenericUnixThemePrivate::fixedFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_24QGenericUnixThemePrivate9fixedFont(
+    QGenericUnixThemePrivate *self) {
+  return &self->fixedFont;
+}
+
+//  writes the data member QFont QGenericUnixThemePrivate::fixedFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGenericUnixThemePrivate9fixedFont(
+    QGenericUnixThemePrivate *self,
+    const QFont *value) {
+  self->fixedFont = *value;
+}
+
+#endif  // defined(Q_OS_UNIX) && (((QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))) || QT_CONFIG(wayland))

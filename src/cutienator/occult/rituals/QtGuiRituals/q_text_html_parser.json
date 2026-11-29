@@ -39,6 +39,28 @@
     ],
     "ritual_ZNK15QTextHtmlParser13nodeIsChildOfEi17QTextHTMLElements": [
       "bool", "address", "int", "int"
+    ],
+    "ritual_ZN15QTextHtmlParserC1Ev": ["address"],
+    "ritual_ZN15QTextHtmlParserC1ERKS_": ["address", "address"],
+    "ritual_get_15QTextHtmlParser5nodes": ["address", "address"],
+    "ritual_set_15QTextHtmlParser5nodes": ["nothing", "address", "address"],
+    "ritual_get_15QTextHtmlParser3txt": ["text", "address"],
+    "ritual_set_15QTextHtmlParser3txt": ["nothing", "address", "text"],
+    "ritual_get_15QTextHtmlParser3pos": ["int", "address"],
+    "ritual_set_15QTextHtmlParser3pos": ["nothing", "address", "int"],
+    "ritual_get_15QTextHtmlParser3len": ["int", "address"],
+    "ritual_set_15QTextHtmlParser3len": ["nothing", "address", "int"],
+    "ritual_get_15QTextHtmlParser12textEditMode": ["bool", "address"],
+    "ritual_set_15QTextHtmlParser12textEditMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QTextHtmlParser17inlineStyleSheets": ["address", "address"],
+    "ritual_set_15QTextHtmlParser17inlineStyleSheets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QTextHtmlParser16resourceProvider": ["address", "address"],
+    "ritual_set_15QTextHtmlParser16resourceProvider": [
+      "nothing", "address", "address"
     ]
   }
 }

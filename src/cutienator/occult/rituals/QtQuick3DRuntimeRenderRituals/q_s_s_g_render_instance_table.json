@@ -47,6 +47,46 @@
     ],
     "ritual_ZNK23QSSGRenderInstanceTable22getShadowBoundsMaximumEv": [
       "address", "address"
+    ],
+    "ritual_get_23QSSGRenderInstanceTable13instanceCount": ["int", "address"],
+    "ritual_set_23QSSGRenderInstanceTable13instanceCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QSSGRenderInstanceTable14instanceSerial": [
+      "int", "address"
+    ],
+    "ritual_set_23QSSGRenderInstanceTable14instanceSerial": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QSSGRenderInstanceTable14instanceStride": [
+      "int", "address"
+    ],
+    "ritual_set_23QSSGRenderInstanceTable14instanceStride": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QSSGRenderInstanceTable12transparency": ["bool", "address"],
+    "ritual_set_23QSSGRenderInstanceTable12transparency": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QSSGRenderInstanceTable12depthSorting": ["bool", "address"],
+    "ritual_set_23QSSGRenderInstanceTable12depthSorting": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QSSGRenderInstanceTable19shadowBoundsMinimum": [
+      "address", "address"
+    ],
+    "ritual_set_23QSSGRenderInstanceTable19shadowBoundsMinimum": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSSGRenderInstanceTable19shadowBoundsMaximum": [
+      "address", "address"
+    ],
+    "ritual_set_23QSSGRenderInstanceTable19shadowBoundsMaximum": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSSGRenderInstanceTable5table": ["address", "address"],
+    "ritual_set_23QSSGRenderInstanceTable5table": [
+      "nothing", "address", "address"
     ]
   }
 }

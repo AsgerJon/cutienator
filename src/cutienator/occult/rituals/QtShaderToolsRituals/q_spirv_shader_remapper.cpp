@@ -50,3 +50,36 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QSpirvShaderRemapperD1Ev(QSpirvShaderRemapper *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSpirvShaderRemapper::QSpirvShaderRemapper()
+extern "C" Q_DECL_EXPORT
+QSpirvShaderRemapper *ritual_ZN20QSpirvShaderRemapperC1Ev() {
+  return new QSpirvShaderRemapper();
+}
+
+//  QSpirvShaderRemapper::QSpirvShaderRemapper(const QSpirvShaderRemapper
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSpirvShaderRemapper *ritual_ZN20QSpirvShaderRemapperC1ERKS_(
+    const QSpirvShaderRemapper *other) {
+  return new QSpirvShaderRemapper(*other);
+}
+
+//  reads the data member QString QSpirvShaderRemapper::remapErrorMsg
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QSpirvShaderRemapper13remapErrorMsg(
+    QSpirvShaderRemapper *self) {
+  return new QString(self->remapErrorMsg);
+}
+
+//  writes the data member QString QSpirvShaderRemapper::remapErrorMsg
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSpirvShaderRemapper13remapErrorMsg(
+    QSpirvShaderRemapper *self,
+    const QString *value) {
+  self->remapErrorMsg = *value;
+}

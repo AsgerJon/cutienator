@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,9 @@ class VariableDeclarationList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::VariableDeclarationList that has a
   ritual and that Python can call so far, 3 names in all:
   'firstSourceLocation', 'lastSourceLocation', 'finish'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlJS::AST::VariableDeclarationList that Python can read are attributes, 3
+  in all: 'declaration', 'next', 'commaToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +92,62 @@ class VariableDeclarationList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::VariableDeclarationList, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  declaration = Field()
+  next = Field()
+  commaToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @declaration.GET
+  def _getDeclaration(self) -> Optional[QQmlJS.AST.PatternElement]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::PatternElement *
+    QQmlJS::AST::VariableDeclarationList::declaration'.
+    """
+    #  reads the data member PatternElement *
+    #      QQmlJS::AST::VariableDeclarationList::declaration
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST23VariableDeclarationList11declaration',
+    )
+    return QQmlJS.AST.PatternElement._cuteAt(address)
+
+  @next.GET
+  def _getNext(self) -> Optional[VariableDeclarationList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::VariableDeclarationList *
+    QQmlJS::AST::VariableDeclarationList::next'.
+    """
+    #  reads the data member VariableDeclarationList *
+    #      QQmlJS::AST::VariableDeclarationList::next
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST23VariableDeclarationList4next',
+    )
+    return VariableDeclarationList._cuteAt(address)
+
+  @commaToken.GET
+  def _getCommaToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::VariableDeclarationList::commaToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::VariableDeclarationList. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::VariableDeclarationList::commaToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST23VariableDeclarationList10commaToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -152,6 +206,55 @@ class VariableDeclarationList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @declaration.SET
+  def _setDeclaration(self, value: QQmlJS.AST.PatternElement) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::PatternElement *
+    QQmlJS::AST::VariableDeclarationList::declaration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.PatternElement, NoneType)):
+      raise TypeException(
+          'declaration', value, QQmlJS.AST.PatternElement, NoneType)
+    #  writes the data member PatternElement *
+    #      QQmlJS::AST::VariableDeclarationList::declaration
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST23VariableDeclarationList11declaration',
+        self._addressOf(value),
+    )
+
+  @next.SET
+  def _setNext(self, value: VariableDeclarationList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::VariableDeclarationList *
+    QQmlJS::AST::VariableDeclarationList::next'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (VariableDeclarationList, NoneType)):
+      raise TypeException('next', value, VariableDeclarationList, NoneType)
+    #  writes the data member VariableDeclarationList *
+    #      QQmlJS::AST::VariableDeclarationList::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST23VariableDeclarationList4next',
+        self._addressOf(value),
+    )
+
+  @commaToken.SET
+  def _setCommaToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::VariableDeclarationList::commaToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('commaToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::VariableDeclarationList::commaToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST23VariableDeclarationList10commaToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

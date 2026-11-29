@@ -28,6 +28,36 @@
     ],
     "ritual_own_ZNK18QPushButtonPrivate16styleButtonStateE6QFlagsIN6QStyle9StateFlagEE": [
       "int", "address", "int"
+    ],
+    "ritual_get_18QPushButtonPrivate11autoDefault": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QPushButtonPrivate11autoDefault": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QPushButtonPrivate13defaultButton": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QPushButtonPrivate13defaultButton": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QPushButtonPrivate4flat": ["unsigned int", "address"],
+    "ritual_set_18QPushButtonPrivate4flat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QPushButtonPrivate8menuOpen": ["unsigned int", "address"],
+    "ritual_set_18QPushButtonPrivate8menuOpen": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QPushButtonPrivate8hovering": ["unsigned int", "address"],
+    "ritual_set_18QPushButtonPrivate8hovering": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QPushButtonPrivate15lastAutoDefault": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QPushButtonPrivate15lastAutoDefault": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

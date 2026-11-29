@@ -168,3 +168,60 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QSSGRhiContextStatsD1Ev(QSSGRhiContextStats *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRhiContextStats::QSSGRhiContextStats(const QSSGRhiContextStats
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGRhiContextStats *ritual_ZN19QSSGRhiContextStatsC1ERKS_(
+    const QSSGRhiContextStats *other) {
+  return new QSSGRhiContextStats(*other);
+}
+
+//  reads the data member GlobalInfo QSSGRhiContextStats::globalInfo
+extern "C" Q_DECL_EXPORT
+QSSGRhiContextStats::GlobalInfo *ritual_get_19QSSGRhiContextStats10globalInfo(
+    QSSGRhiContextStats *self) {
+  return &self->globalInfo;
+}
+
+//  writes the data member GlobalInfo QSSGRhiContextStats::globalInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiContextStats10globalInfo(
+    QSSGRhiContextStats *self,
+    const QSSGRhiContextStats::GlobalInfo *value) {
+  self->globalInfo = *value;
+}
+
+//  reads the data member QSSGRhiContext * QSSGRhiContextStats::rhiCtx
+extern "C" Q_DECL_EXPORT
+QSSGRhiContext *ritual_get_19QSSGRhiContextStats6rhiCtx(
+    QSSGRhiContextStats *self) {
+  return self->rhiCtx;
+}
+
+//  writes the data member QSSGRhiContext * QSSGRhiContextStats::rhiCtx
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiContextStats6rhiCtx(
+    QSSGRhiContextStats *self,
+    QSSGRhiContext *value) {
+  self->rhiCtx = value;
+}
+
+//  reads the data member QSSGRenderLayer * QSSGRhiContextStats::layerKey
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer *ritual_get_19QSSGRhiContextStats8layerKey(
+    QSSGRhiContextStats *self) {
+  return self->layerKey;
+}
+
+//  writes the data member QSSGRenderLayer * QSSGRhiContextStats::layerKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiContextStats8layerKey(
+    QSSGRhiContextStats *self,
+    QSSGRenderLayer *value) {
+  self->layerKey = value;
+}

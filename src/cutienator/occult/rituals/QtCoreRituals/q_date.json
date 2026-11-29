@@ -125,6 +125,9 @@
     "ritual_ZmmR5QDatei": ["address", "address", "int"],
     "ritual_ZlsR11QDataStream5QDate": ["address", "address", "address"],
     "ritual_ZrsR11QDataStreamR5QDate": ["address", "address", "address"],
-    "ritual_ZN5QDateD1Ev": ["nothing", "address"]
+    "ritual_ZN5QDateD1Ev": ["nothing", "address"],
+    "ritual_ZN5QDateC1ERKS_": ["address", "address"],
+    "ritual_get_5QDate2jd": ["long long", "address"],
+    "ritual_set_5QDate2jd": ["nothing", "address", "long long"]
   }
 }

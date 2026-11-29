@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -33,8 +39,10 @@ class QMutexPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMutexPrivate that has a ritual and that Python can
-  call so far, 1 name in all: 'ref'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  call so far, 1 name in all: 'ref'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QMutexPrivate that Python can read
+  are attributes, 4 in all: 'refCount', 'id', 'waiters', 'possiblyUnlocked';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,9 +53,9 @@ class QMutexPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  7 of the 9 functions Qt declares: 4 leans on 'QMutexPrivate; 3 Qt's library
-  has no name for it, and its code in Qt's source does not compile apart from
-  its file.
+  7 of the 10 functions Qt declares: 4 leans on 'QMutexPrivate; 3 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file.
 
   What to expect
   --------------
@@ -62,9 +70,8 @@ class QMutexPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QMutexPrivate back gives a copy the ritual made for
     Python, in a new cute QMutexPrivate.
   - Each name of Qt's QMutexPrivate that has no cute function yet,
-    '__init__', 'allocate', 'deref', 'derefWaiters', 'release', 'wait',
-    'wakeUp', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'allocate', 'deref', 'derefWaiters', 'release', 'wait', 'wakeUp', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -89,6 +96,15 @@ class QMutexPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMutexPrivate, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  refCount = Field()
+  id = Field()
+  waiters = Field()
+  possiblyUnlocked = Field()
 
   #  Virtual Variables
 
@@ -96,9 +112,109 @@ class QMutexPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @refCount.GET
+  def _getRefCount(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QMutexPrivate::refCount' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QMutexPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAtomicInt QMutexPrivate::refCount
+    address = self.uglySide.call('ritual_get_13QMutexPrivate8refCount')
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @id.GET
+  def _getId(self) -> int:
+    """
+    Reads Qt's data member 'int QMutexPrivate::id'.
+    """
+    #  reads the data member int QMutexPrivate::id
+    return self.uglySide.call('ritual_get_13QMutexPrivate2id')
+
+  @waiters.GET
+  def _getWaiters(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QMutexPrivate::waiters' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QMutexPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAtomicInt QMutexPrivate::waiters
+    address = self.uglySide.call('ritual_get_13QMutexPrivate7waiters')
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @possiblyUnlocked.GET
+  def _getPossiblyUnlocked(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QMutexPrivate::possiblyUnlocked' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMutexPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QAtomicInt QMutexPrivate::possiblyUnlocked
+    address = self.uglySide.call(
+        'ritual_get_13QMutexPrivate16possiblyUnlocked',
+    )
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @refCount.SET
+  def _setRefCount(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QMutexPrivate::refCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('refCount', value, QAtomicInt)
+    #  writes the data member QAtomicInt QMutexPrivate::refCount
+    self.uglySide.call(
+        'ritual_set_13QMutexPrivate8refCount', self._valueOf(value),
+    )
+
+  @id.SET
+  def _setId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMutexPrivate::id'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('id', value, int)
+    #  writes the data member int QMutexPrivate::id
+    self.uglySide.call('ritual_set_13QMutexPrivate2id', value)
+
+  @waiters.SET
+  def _setWaiters(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QMutexPrivate::waiters'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('waiters', value, QAtomicInt)
+    #  writes the data member QAtomicInt QMutexPrivate::waiters
+    self.uglySide.call(
+        'ritual_set_13QMutexPrivate7waiters', self._valueOf(value),
+    )
+
+  @possiblyUnlocked.SET
+  def _setPossiblyUnlocked(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QMutexPrivate::possiblyUnlocked'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('possiblyUnlocked', value, QAtomicInt)
+    #  writes the data member QAtomicInt QMutexPrivate::possiblyUnlocked
+    self.uglySide.call(
+        'ritual_set_13QMutexPrivate16possiblyUnlocked', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,22 +224,40 @@ class QMutexPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMutexPrivate:
+    """
+    Gives a new QMutexPrivate made by Qt's copy constructor: a C++
+    QMutexPrivate of its own, which Python owns, holding what this one holds.
+    """
+    return QMutexPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QMutexPrivate:
+    """As '__copy__': C++ copies a QMutexPrivate whole."""
+    return QMutexPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QMutexPrivate) -> None:
     """
-    Qt's 'QMutexPrivate::QMutexPrivate()': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'qt_report_error'.
+    Notes what was given, for Qt's 'QMutexPrivate::QMutexPrivate(const
+    QMutexPrivate &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmutexprivate.html#QMutexPrivate
+
+    Parameters
+    ----------
+
+    other : QMutexPrivate
+      Passed on as a value: Qt reads the C++ QMutexPrivate, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QMutexPrivate.__init__' has no cute function yet. Qt's "
-        "'QMutexPrivate::QMutexPrivate()': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "use of undeclared identifier 'qt_report_error'.")
+    #  QMutexPrivate::QMutexPrivate(const QMutexPrivate &other)
+    self._noteCreation(QMutexPrivate, lambda: Rituals.call(
+        'ritual_ZN13QMutexPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

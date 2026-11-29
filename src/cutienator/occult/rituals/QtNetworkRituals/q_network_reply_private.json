@@ -16,6 +16,56 @@
     ],
     "ritual_take_QNetworkReplyPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20QNetworkReplyPrivate7request": ["address", "address"],
+    "ritual_set_20QNetworkReplyPrivate7request": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QNetworkReplyPrivate15originalRequest": [
+      "address", "address"
+    ],
+    "ritual_set_20QNetworkReplyPrivate15originalRequest": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QNetworkReplyPrivate3url": ["address", "address"],
+    "ritual_set_20QNetworkReplyPrivate3url": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QNetworkReplyPrivate17readBufferMaxSize": [
+      "long long", "address"
+    ],
+    "ritual_set_20QNetworkReplyPrivate17readBufferMaxSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QNetworkReplyPrivate27downloadProgressSignalChoke": [
+      "address", "address"
+    ],
+    "ritual_set_20QNetworkReplyPrivate27downloadProgressSignalChoke": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QNetworkReplyPrivate25uploadProgressSignalChoke": [
+      "address", "address"
+    ],
+    "ritual_set_20QNetworkReplyPrivate25uploadProgressSignalChoke": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QNetworkReplyPrivate28emitAllUploadProgressSignals": [
+      "bool", "address"
+    ],
+    "ritual_set_20QNetworkReplyPrivate28emitAllUploadProgressSignals": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QNetworkReplyPrivate9operation": ["int", "address"],
+    "ritual_set_20QNetworkReplyPrivate9operation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QNetworkReplyPrivate9errorCode": ["int", "address"],
+    "ritual_set_20QNetworkReplyPrivate9errorCode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QNetworkReplyPrivate10isFinished": ["bool", "address"],
+    "ritual_set_20QNetworkReplyPrivate10isFinished": [
+      "nothing", "address", "bool"
     ]
   }
 }

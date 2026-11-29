@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -64,7 +66,12 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
   'srcAlphaBlendChanged', 'dstAlphaBlendChanged', 'alwaysDirtyChanged',
   'lineWidthChanged', 'updateSpatialNode', 'itemChange', 'markAllDirty',
   'onPropertyDirty', 'onTextureDirty', 'setDynamicTextureMap'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DCustomMaterial that Python can read are attributes, 12 in all:
+  'm_dirtyAttributes', 'm_srcBlend', 'm_dstBlend', 'm_srcAlphaBlend',
+  'm_dstAlphaBlend', 'm_shadingMode', 'm_vertexShader', 'm_fragmentShader',
+  'm_vertexShaderCode', 'm_fragmentShaderCode', 'm_alwaysDirty',
+  'm_lineWidth'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -206,12 +213,173 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DCustomMaterial, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_dirtyAttributes = Field()
+  m_srcBlend = Field()
+  m_dstBlend = Field()
+  m_srcAlphaBlend = Field()
+  m_dstAlphaBlend = Field()
+  m_shadingMode = Field()
+  m_vertexShader = Field()
+  m_fragmentShader = Field()
+  m_vertexShaderCode = Field()
+  m_fragmentShaderCode = Field()
+  m_alwaysDirty = Field()
+  m_lineWidth = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirtyAttributes.GET
+  def _getM_dirtyAttributes(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQuick3DCustomMaterial::m_dirtyAttributes'.
+    """
+    #  reads the data member quint32
+    #      QQuick3DCustomMaterial::m_dirtyAttributes
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DCustomMaterial17m_dirtyAttributes',
+    )
+
+  @m_srcBlend.GET
+  def _getM_srcBlend(self) -> BlendMode:
+    """
+    Reads Qt's data member 'QQuick3DCustomMaterial::BlendMode
+    QQuick3DCustomMaterial::m_srcBlend'.
+    """
+    #  reads the data member BlendMode QQuick3DCustomMaterial::m_srcBlend
+    return QQuick3DCustomMaterial.BlendMode(self.uglySide.call(
+        'ritual_get_22QQuick3DCustomMaterial10m_srcBlend',
+    ))
+
+  @m_dstBlend.GET
+  def _getM_dstBlend(self) -> BlendMode:
+    """
+    Reads Qt's data member 'QQuick3DCustomMaterial::BlendMode
+    QQuick3DCustomMaterial::m_dstBlend'.
+    """
+    #  reads the data member BlendMode QQuick3DCustomMaterial::m_dstBlend
+    return QQuick3DCustomMaterial.BlendMode(self.uglySide.call(
+        'ritual_get_22QQuick3DCustomMaterial10m_dstBlend',
+    ))
+
+  @m_srcAlphaBlend.GET
+  def _getM_srcAlphaBlend(self) -> BlendMode:
+    """
+    Reads Qt's data member 'QQuick3DCustomMaterial::BlendMode
+    QQuick3DCustomMaterial::m_srcAlphaBlend'.
+    """
+    #  reads the data member BlendMode
+    #      QQuick3DCustomMaterial::m_srcAlphaBlend
+    return QQuick3DCustomMaterial.BlendMode(self.uglySide.call(
+        'ritual_get_22QQuick3DCustomMaterial15m_srcAlphaBlend',
+    ))
+
+  @m_dstAlphaBlend.GET
+  def _getM_dstAlphaBlend(self) -> BlendMode:
+    """
+    Reads Qt's data member 'QQuick3DCustomMaterial::BlendMode
+    QQuick3DCustomMaterial::m_dstAlphaBlend'.
+    """
+    #  reads the data member BlendMode
+    #      QQuick3DCustomMaterial::m_dstAlphaBlend
+    return QQuick3DCustomMaterial.BlendMode(self.uglySide.call(
+        'ritual_get_22QQuick3DCustomMaterial15m_dstAlphaBlend',
+    ))
+
+  @m_shadingMode.GET
+  def _getM_shadingMode(self) -> ShadingMode:
+    """
+    Reads Qt's data member 'QQuick3DCustomMaterial::ShadingMode
+    QQuick3DCustomMaterial::m_shadingMode'.
+    """
+    #  reads the data member ShadingMode
+    #      QQuick3DCustomMaterial::m_shadingMode
+    return QQuick3DCustomMaterial.ShadingMode(self.uglySide.call(
+        'ritual_get_22QQuick3DCustomMaterial13m_shadingMode',
+    ))
+
+  @m_vertexShader.GET
+  def _getM_vertexShader(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuick3DCustomMaterial::m_vertexShader' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DCustomMaterial. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QQuick3DCustomMaterial::m_vertexShader
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DCustomMaterial14m_vertexShader',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_fragmentShader.GET
+  def _getM_fragmentShader(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuick3DCustomMaterial::m_fragmentShader' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DCustomMaterial. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QQuick3DCustomMaterial::m_fragmentShader
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DCustomMaterial16m_fragmentShader',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_vertexShaderCode.GET
+  def _getM_vertexShaderCode(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuick3DCustomMaterial::m_vertexShaderCode'.
+    """
+    #  reads the data member QString
+    #      QQuick3DCustomMaterial::m_vertexShaderCode
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DCustomMaterial18m_vertexShaderCode',
+    )
+
+  @m_fragmentShaderCode.GET
+  def _getM_fragmentShaderCode(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuick3DCustomMaterial::m_fragmentShaderCode'.
+    """
+    #  reads the data member QString
+    #      QQuick3DCustomMaterial::m_fragmentShaderCode
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DCustomMaterial20m_fragmentShaderCode',
+    )
+
+  @m_alwaysDirty.GET
+  def _getM_alwaysDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DCustomMaterial::m_alwaysDirty'.
+    """
+    #  reads the data member bool QQuick3DCustomMaterial::m_alwaysDirty
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DCustomMaterial13m_alwaysDirty',
+    )
+
+  @m_lineWidth.GET
+  def _getM_lineWidth(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DCustomMaterial::m_lineWidth'.
+    """
+    #  reads the data member float QQuick3DCustomMaterial::m_lineWidth
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DCustomMaterial11m_lineWidth',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -434,6 +602,185 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirtyAttributes.SET
+  def _setM_dirtyAttributes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuick3DCustomMaterial::m_dirtyAttributes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyAttributes', value, int)
+    #  writes the data member quint32
+    #      QQuick3DCustomMaterial::m_dirtyAttributes
+    self.uglySide.call(
+        'ritual_set_22QQuick3DCustomMaterial17m_dirtyAttributes', value,
+    )
+
+  @m_srcBlend.SET
+  def _setM_srcBlend(self, value: BlendMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DCustomMaterial::BlendMode
+    QQuick3DCustomMaterial::m_srcBlend'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DCustomMaterial.BlendMode):
+      raise TypeException(
+          'm_srcBlend', value, QQuick3DCustomMaterial.BlendMode)
+    #  writes the data member BlendMode QQuick3DCustomMaterial::m_srcBlend
+    self.uglySide.call(
+        'ritual_set_22QQuick3DCustomMaterial10m_srcBlend', value.value,
+    )
+
+  @m_dstBlend.SET
+  def _setM_dstBlend(self, value: BlendMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DCustomMaterial::BlendMode
+    QQuick3DCustomMaterial::m_dstBlend'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DCustomMaterial.BlendMode):
+      raise TypeException(
+          'm_dstBlend', value, QQuick3DCustomMaterial.BlendMode)
+    #  writes the data member BlendMode QQuick3DCustomMaterial::m_dstBlend
+    self.uglySide.call(
+        'ritual_set_22QQuick3DCustomMaterial10m_dstBlend', value.value,
+    )
+
+  @m_srcAlphaBlend.SET
+  def _setM_srcAlphaBlend(self, value: BlendMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DCustomMaterial::BlendMode
+    QQuick3DCustomMaterial::m_srcAlphaBlend'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DCustomMaterial.BlendMode):
+      raise TypeException(
+          'm_srcAlphaBlend', value, QQuick3DCustomMaterial.BlendMode)
+    #  writes the data member BlendMode
+    #      QQuick3DCustomMaterial::m_srcAlphaBlend
+    self.uglySide.call(
+        'ritual_set_22QQuick3DCustomMaterial15m_srcAlphaBlend', value.value,
+    )
+
+  @m_dstAlphaBlend.SET
+  def _setM_dstAlphaBlend(self, value: BlendMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DCustomMaterial::BlendMode
+    QQuick3DCustomMaterial::m_dstAlphaBlend'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DCustomMaterial.BlendMode):
+      raise TypeException(
+          'm_dstAlphaBlend', value, QQuick3DCustomMaterial.BlendMode)
+    #  writes the data member BlendMode
+    #      QQuick3DCustomMaterial::m_dstAlphaBlend
+    self.uglySide.call(
+        'ritual_set_22QQuick3DCustomMaterial15m_dstAlphaBlend', value.value,
+    )
+
+  @m_shadingMode.SET
+  def _setM_shadingMode(self, value: ShadingMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DCustomMaterial::ShadingMode
+    QQuick3DCustomMaterial::m_shadingMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DCustomMaterial.ShadingMode):
+      raise TypeException(
+          'm_shadingMode', value, QQuick3DCustomMaterial.ShadingMode)
+    #  writes the data member ShadingMode
+    #      QQuick3DCustomMaterial::m_shadingMode
+    self.uglySide.call(
+        'ritual_set_22QQuick3DCustomMaterial13m_shadingMode', value.value,
+    )
+
+  @m_vertexShader.SET
+  def _setM_vertexShader(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuick3DCustomMaterial::m_vertexShader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_vertexShader', value, QUrl)
+    #  writes the data member QUrl QQuick3DCustomMaterial::m_vertexShader
+    self.uglySide.call(
+        'ritual_set_22QQuick3DCustomMaterial14m_vertexShader',
+        self._valueOf(value),
+    )
+
+  @m_fragmentShader.SET
+  def _setM_fragmentShader(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuick3DCustomMaterial::m_fragmentShader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_fragmentShader', value, QUrl)
+    #  writes the data member QUrl QQuick3DCustomMaterial::m_fragmentShader
+    self.uglySide.call(
+        'ritual_set_22QQuick3DCustomMaterial16m_fragmentShader',
+        self._valueOf(value),
+    )
+
+  @m_vertexShaderCode.SET
+  def _setM_vertexShaderCode(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuick3DCustomMaterial::m_vertexShaderCode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_vertexShaderCode', value, str)
+    #  writes the data member QString
+    #      QQuick3DCustomMaterial::m_vertexShaderCode
+    self.uglySide.call(
+        'ritual_set_22QQuick3DCustomMaterial18m_vertexShaderCode', value,
+    )
+
+  @m_fragmentShaderCode.SET
+  def _setM_fragmentShaderCode(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuick3DCustomMaterial::m_fragmentShaderCode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_fragmentShaderCode', value, str)
+    #  writes the data member QString
+    #      QQuick3DCustomMaterial::m_fragmentShaderCode
+    self.uglySide.call(
+        'ritual_set_22QQuick3DCustomMaterial20m_fragmentShaderCode', value,
+    )
+
+  @m_alwaysDirty.SET
+  def _setM_alwaysDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DCustomMaterial::m_alwaysDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_alwaysDirty', value, bool)
+    #  writes the data member bool QQuick3DCustomMaterial::m_alwaysDirty
+    self.uglySide.call(
+        'ritual_set_22QQuick3DCustomMaterial13m_alwaysDirty', value,
+    )
+
+  @m_lineWidth.SET
+  def _setM_lineWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DCustomMaterial::m_lineWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lineWidth', value, int, float)
+    #  writes the data member float QQuick3DCustomMaterial::m_lineWidth
+    self.uglySide.call(
+        'ritual_set_22QQuick3DCustomMaterial11m_lineWidth', value,
+    )
 
   @overload(ShadingMode)
   def setShadingMode(self, mode: ShadingMode) -> None:

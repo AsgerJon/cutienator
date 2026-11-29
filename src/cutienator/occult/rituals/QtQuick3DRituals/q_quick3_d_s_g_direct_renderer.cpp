@@ -502,3 +502,101 @@ bool ritual_take_QQuick3DSGDirectRenderer(
     void *call) {
   return static_cast<CuteQQuick3DSGDirectRenderer *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DSceneRenderer *
+//      QQuick3DSGDirectRenderer::m_renderer
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneRenderer *ritual_get_24QQuick3DSGDirectRenderer10m_renderer(
+    QQuick3DSGDirectRenderer *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member QQuick3DSceneRenderer *
+//      QQuick3DSGDirectRenderer::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSGDirectRenderer10m_renderer(
+    QQuick3DSGDirectRenderer *self,
+    QQuick3DSceneRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member QQuickWindow * QQuick3DSGDirectRenderer::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_24QQuick3DSGDirectRenderer8m_window(
+    QQuick3DSGDirectRenderer *self) {
+  return self->m_window;
+}
+
+//  writes the data member QQuickWindow * QQuick3DSGDirectRenderer::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSGDirectRenderer8m_window(
+    QQuick3DSGDirectRenderer *self,
+    QQuickWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member QRectF QQuick3DSGDirectRenderer::m_viewport
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_24QQuick3DSGDirectRenderer10m_viewport(
+    QQuick3DSGDirectRenderer *self) {
+  return &self->m_viewport;
+}
+
+//  writes the data member QRectF QQuick3DSGDirectRenderer::m_viewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSGDirectRenderer10m_viewport(
+    QQuick3DSGDirectRenderer *self,
+    const QRectF *value) {
+  self->m_viewport = *value;
+}
+
+//  reads the data member bool QQuick3DSGDirectRenderer::m_isVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DSGDirectRenderer11m_isVisible(
+    QQuick3DSGDirectRenderer *self) {
+  return self->m_isVisible;
+}
+
+//  writes the data member bool QQuick3DSGDirectRenderer::m_isVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSGDirectRenderer11m_isVisible(
+    QQuick3DSGDirectRenderer *self,
+    bool value) {
+  self->m_isVisible = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QQuick3DSGDirectRenderer::m_rhiTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_24QQuick3DSGDirectRenderer12m_rhiTexture(
+    QQuick3DSGDirectRenderer *self) {
+  return self->m_rhiTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QQuick3DSGDirectRenderer::m_rhiTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSGDirectRenderer12m_rhiTexture(
+    QQuick3DSGDirectRenderer *self,
+    QRhiTexture *value) {
+  self->m_rhiTexture = value;
+}
+
+//  reads the data member bool QQuick3DSGDirectRenderer::renderPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DSGDirectRenderer13renderPending(
+    QQuick3DSGDirectRenderer *self) {
+  return self->renderPending;
+}
+
+//  writes the data member bool QQuick3DSGDirectRenderer::renderPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSGDirectRenderer13renderPending(
+    QQuick3DSGDirectRenderer *self,
+    bool value) {
+  self->renderPending = value;
+}

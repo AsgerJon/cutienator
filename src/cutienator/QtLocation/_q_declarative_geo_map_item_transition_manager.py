@@ -16,10 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick import QQuickTransitionManager
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,7 +57,10 @@ class QDeclarativeGeoMapItemTransitionManager(QQuickTransitionManager):
   ritual and that Python can call so far, 7 names in all: 'transitionEnter',
   'transitionExit', 'prepareEnterTransition', 'prepareExitTransition',
   'finalizeEnterTransition', 'finalizeExitTransition', 'finished'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativeGeoMapItemTransitionManager that Python can read are
+  attributes, 5 in all: 'm_mapItem', 'm_view', 'enterActions', 'exitActions',
+  'm_transitionState'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -112,6 +118,17 @@ class QDeclarativeGeoMapItemTransitionManager(QQuickTransitionManager):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoMapItemTransitionManager, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_mapItem = Field()
+  m_view = Field()
+  enterActions = Field()
+  exitActions = Field()
+  m_transitionState = Field()
 
   #  Virtual Variables
 
@@ -119,9 +136,178 @@ class QDeclarativeGeoMapItemTransitionManager(QQuickTransitionManager):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_mapItem.GET
+  def _getM_mapItem(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    QDeclarativeGeoMapItemTransitionManager::m_mapItem'.
+    """
+    #  reads the data member QObject *
+    #      QDeclarativeGeoMapItemTransitionManager::m_mapItem
+    address = self.uglySide.call(
+        'ritual_get_39QDeclarativeGeoMapItemTransitionManager9m_mapItem',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @m_view.GET
+  def _getM_view(self) -> Optional[QDeclarativeGeoMapItemView]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoMapItemView *
+    QDeclarativeGeoMapItemTransitionManager::m_view'.
+    """
+    #  reads the data member QDeclarativeGeoMapItemView *
+    #      QDeclarativeGeoMapItemTransitionManager::m_view
+    address = self.uglySide.call(
+        'ritual_get_39QDeclarativeGeoMapItemTransitionManager6m_view',
+    )
+    from . import QDeclarativeGeoMapItemView
+    return QDeclarativeGeoMapItemView._cuteAt(address)
+
+  @enterActions.GET
+  def _getEnterActions(self) -> QList[QQuickStateAction]:
+    """
+    Reads Qt's data member 'QList<QQuickStateAction>
+    QDeclarativeGeoMapItemTransitionManager::enterActions' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QDeclarativeGeoMapItemTransitionManager. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QQuickStateAction>
+    #      QDeclarativeGeoMapItemTransitionManager::enterActions
+    address = self.uglySide.call(
+        'ritual_get_39QDeclarativeGeoMapItemTransitionManager12enterActions',
+    )
+    from ..QtQuick import QQuickStateAction
+    return QList[QQuickStateAction]._cuteInside(address, self)
+
+  @exitActions.GET
+  def _getExitActions(self) -> QList[QQuickStateAction]:
+    """
+    Reads Qt's data member 'QList<QQuickStateAction>
+    QDeclarativeGeoMapItemTransitionManager::exitActions' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QDeclarativeGeoMapItemTransitionManager. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QQuickStateAction>
+    #      QDeclarativeGeoMapItemTransitionManager::exitActions
+    address = self.uglySide.call(
+        'ritual_get_39QDeclarativeGeoMapItemTransitionManager11exitActions',
+    )
+    from ..QtQuick import QQuickStateAction
+    return QList[QQuickStateAction]._cuteInside(address, self)
+
+  @m_transitionState.GET
+  def _getM_transitionState(self) -> TransitionState:
+    """
+    Reads Qt's data member
+    'QDeclarativeGeoMapItemTransitionManager::TransitionState
+    QDeclarativeGeoMapItemTransitionManager::m_transitionState'.
+    """
+    #  reads the data member TransitionState
+    #      QDeclarativeGeoMapItemTransitionManager::m_transitionState
+    return QDeclarativeGeoMapItemTransitionManager.TransitionState(
+        self.uglySide.call(
+            'ritual_get_39QDeclarativeGeoMapItemTransitionManager17m_transi'
+            'tionState',
+        ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mapItem.SET
+  def _setM_mapItem(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    QDeclarativeGeoMapItemTransitionManager::m_mapItem'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_mapItem', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      QDeclarativeGeoMapItemTransitionManager::m_mapItem
+    self.uglySide.call(
+        'ritual_set_39QDeclarativeGeoMapItemTransitionManager9m_mapItem',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @m_view.SET
+  def _setM_view(self, value: QDeclarativeGeoMapItemView) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoMapItemView *
+    QDeclarativeGeoMapItemTransitionManager::m_view'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoMapItemView
+    if not isinstance(value, (QDeclarativeGeoMapItemView, NoneType)):
+      raise TypeException(
+          'm_view', value, QDeclarativeGeoMapItemView, NoneType)
+    #  writes the data member QDeclarativeGeoMapItemView *
+    #      QDeclarativeGeoMapItemTransitionManager::m_view
+    self.uglySide.call(
+        'ritual_set_39QDeclarativeGeoMapItemTransitionManager6m_view',
+        self._addressOf(value),
+    )
+
+  @enterActions.SET
+  def _setEnterActions(self, value: QList[QQuickStateAction]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickStateAction>
+    QDeclarativeGeoMapItemTransitionManager::enterActions'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickStateAction
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickStateAction](value)
+    if not isinstance(value, QList[QQuickStateAction]):
+      raise TypeException('enterActions', value, QList[QQuickStateAction])
+    #  writes the data member QList<QQuickStateAction>
+    #      QDeclarativeGeoMapItemTransitionManager::enterActions
+    self.uglySide.call(
+        'ritual_set_39QDeclarativeGeoMapItemTransitionManager12enterActions',
+        self._valueOf(value),
+    )
+
+  @exitActions.SET
+  def _setExitActions(self, value: QList[QQuickStateAction]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickStateAction>
+    QDeclarativeGeoMapItemTransitionManager::exitActions'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickStateAction
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickStateAction](value)
+    if not isinstance(value, QList[QQuickStateAction]):
+      raise TypeException('exitActions', value, QList[QQuickStateAction])
+    #  writes the data member QList<QQuickStateAction>
+    #      QDeclarativeGeoMapItemTransitionManager::exitActions
+    self.uglySide.call(
+        'ritual_set_39QDeclarativeGeoMapItemTransitionManager11exitActions',
+        self._valueOf(value),
+    )
+
+  @m_transitionState.SET
+  def _setM_transitionState(self, value: TransitionState) -> None:
+    """
+    Writes Qt's data member
+    'QDeclarativeGeoMapItemTransitionManager::TransitionState
+    QDeclarativeGeoMapItemTransitionManager::m_transitionState'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativeGeoMapItemTransitionManager.TransitionState):
+      raise TypeException(
+          'm_transitionState', value, QDeclarativeGeoMapItemTransitionManager.TransitionState)
+    #  writes the data member TransitionState
+    #      QDeclarativeGeoMapItemTransitionManager::m_transitionState
+    self.uglySide.call(
+        'ritual_set_39QDeclarativeGeoMapItemTransitionManager17m_transition'
+        'State',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

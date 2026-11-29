@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQmlRegexpForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QQmlRegexpForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlRegexpForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QQmlRegexpForeign yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,7 +47,7 @@ class QQmlRegexpForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -100,9 +104,57 @@ class QQmlRegexpForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlRegexpForeign:
+    """
+    Gives a new QQmlRegexpForeign made by Qt's copy constructor: a C++
+    QQmlRegexpForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlRegexpForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlRegexpForeign:
+    """As '__copy__': C++ copies a QQmlRegexpForeign whole."""
+    return QQmlRegexpForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlRegexpForeign::QQmlRegexpForeign()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlregexpforeign.html#QQmlRegexpForeign
+    """
+    #  QQmlRegexpForeign::QQmlRegexpForeign()
+    self._noteCreation(QQmlRegexpForeign, lambda: Rituals.call(
+        'ritual_ZN17QQmlRegexpForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlRegexpForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlRegexpForeign::QQmlRegexpForeign(const QQmlRegexpForeign &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlregexpforeign.html#QQmlRegexpForeign
+
+    Parameters
+    ----------
+
+    other : QQmlRegexpForeign
+      Passed on as a value: Qt reads the C++ QQmlRegexpForeign, which stays
+      Python's own.
+    """
+    #  QQmlRegexpForeign::QQmlRegexpForeign(const QQmlRegexpForeign &other)
+    self._noteCreation(QQmlRegexpForeign, lambda: Rituals.call(
+        'ritual_ZN17QQmlRegexpForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

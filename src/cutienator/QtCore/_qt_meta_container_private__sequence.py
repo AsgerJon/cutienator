@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -42,7 +43,7 @@ class Sequence(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QtMetaContainerPrivate::Sequence that has a ritual
   and that Python can call so far, 9 names in all: 'at', 'setAt', 'append',
   'prepend', 'removeLast', 'removeFirst', 'addValue', 'removeValue',
-  'valueMetaType'. It can be made from Python, in 1 way; see '__init__'.
+  'valueMetaType'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,7 +78,7 @@ class Sequence(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 25 functions Qt declares: 3 a template; 1 forbidden.
+  4 of the 26 functions Qt declares: 3 a template; 1 forbidden.
 
   What to expect
   --------------
@@ -228,6 +229,18 @@ class Sequence(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Sequence:
+    """
+    Gives a new QtMetaContainerPrivate::Sequence made by Qt's copy
+    constructor: a C++ QtMetaContainerPrivate::Sequence of its own, which
+    Python owns, holding what this one holds.
+    """
+    return Sequence(self)
+
+  def __deepcopy__(self, memo: dict) -> Sequence:
+    """As '__copy__': C++ copies a QtMetaContainerPrivate::Sequence whole."""
+    return Sequence(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,6 +258,31 @@ class Sequence(CuteMixin, metaclass=MetaCute):
     #  QtMetaContainerPrivate::Sequence::Sequence()
     self._noteCreation(Sequence, lambda: Rituals.call(
         'ritual_ZN22QtMetaContainerPrivate8SequenceC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Sequence) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMetaContainerPrivate::Sequence::Sequence(const
+    QtMetaContainerPrivate::Sequence &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#Sequence
+
+    Parameters
+    ----------
+
+    other : Sequence
+      Passed on as a value: Qt reads the C++
+      QtMetaContainerPrivate::Sequence, which stays Python's own.
+    """
+    #  QtMetaContainerPrivate::Sequence::Sequence(const
+    #      QtMetaContainerPrivate::Sequence &other)
+    self._noteCreation(Sequence, lambda: Rituals.call(
+        'ritual_ZN22QtMetaContainerPrivate8SequenceC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

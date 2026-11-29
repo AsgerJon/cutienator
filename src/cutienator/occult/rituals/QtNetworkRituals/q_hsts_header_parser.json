@@ -14,6 +14,32 @@
     "ritual_ZN17QHstsHeaderParser16processDirectiveERK10QByteArrayS2_": [
       "bool", "address", "address", "address"
     ],
-    "ritual_ZN17QHstsHeaderParserD1Ev": ["nothing", "address"]
+    "ritual_ZN17QHstsHeaderParserD1Ev": ["nothing", "address"],
+    "ritual_ZN17QHstsHeaderParserC1Ev": ["address"],
+    "ritual_ZN17QHstsHeaderParserC1ERKS_": ["address", "address"],
+    "ritual_get_17QHstsHeaderParser6header": ["address", "address"],
+    "ritual_set_17QHstsHeaderParser6header": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHstsHeaderParser5token": ["address", "address"],
+    "ritual_set_17QHstsHeaderParser5token": ["nothing", "address", "address"],
+    "ritual_get_17QHstsHeaderParser6expiry": ["address", "address"],
+    "ritual_set_17QHstsHeaderParser6expiry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHstsHeaderParser8tokenPos": ["int", "address"],
+    "ritual_set_17QHstsHeaderParser8tokenPos": ["nothing", "address", "int"],
+    "ritual_get_17QHstsHeaderParser11maxAgeFound": ["bool", "address"],
+    "ritual_set_17QHstsHeaderParser11maxAgeFound": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QHstsHeaderParser6maxAge": ["long long", "address"],
+    "ritual_set_17QHstsHeaderParser6maxAge": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QHstsHeaderParser15subDomainsFound": ["bool", "address"],
+    "ritual_set_17QHstsHeaderParser15subDomainsFound": [
+      "nothing", "address", "bool"
+    ]
   }
 }

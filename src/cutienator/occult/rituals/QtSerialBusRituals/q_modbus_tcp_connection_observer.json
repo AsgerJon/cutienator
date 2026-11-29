@@ -11,6 +11,7 @@
     ],
     "ritual_take_QModbusTcpConnectionObserver": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN28QModbusTcpConnectionObserverC1Ev": ["address"]
   }
 }

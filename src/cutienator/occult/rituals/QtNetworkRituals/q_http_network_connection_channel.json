@@ -88,6 +88,164 @@
     ],
     "ritual_ZNK29QHttpNetworkConnectionChannel15isSocketReadingEv": [
       "bool", "address"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel6socket": [
+      "address", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel6socket": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel3ssl": ["bool", "address"],
+    "ritual_set_29QHttpNetworkConnectionChannel3ssl": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel13isInitialized": [
+      "bool", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel13isInitialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel24waitingForPotentialAbort": [
+      "bool", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel24waitingForPotentialAbort": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel22needInvokeReceiveReply": [
+      "bool", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel22needInvokeReceiveReply": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel19needInvokeReadyRead": [
+      "bool", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel19needInvokeReadyRead": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel21needInvokeSendRequest": [
+      "bool", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel21needInvokeSendRequest": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel5state": ["int", "address"],
+    "ritual_set_29QHttpNetworkConnectionChannel5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel7request": [
+      "address", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel7request": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel5reply": [
+      "address", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel5reply": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel7written": [
+      "long long", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel7written": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel10bytesTotal": [
+      "long long", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel10bytesTotal": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel13resendCurrent": [
+      "bool", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel13resendCurrent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel10lastStatus": [
+      "int", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel10lastStatus": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel14pendingEncrypt": [
+      "bool", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel14pendingEncrypt": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel17reconnectAttempts": [
+      "int", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel17reconnectAttempts": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel13authenticator": [
+      "address", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel13authenticator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel18proxyAuthenticator": [
+      "address", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel18proxyAuthenticator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel29authenticationCredentialsSent": [
+      "bool", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel29authenticationCredentialsSent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel20proxyCredentialsSent": [
+      "bool", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel20proxyCredentialsSent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel15switchedToHttp2": [
+      "bool", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel15switchedToHttp2": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel18ignoreAllSslErrors": [
+      "bool", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel18ignoreAllSslErrors": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel19ignoreSslErrorsList": [
+      "address", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel19ignoreSslErrorsList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel19pipeliningSupported": [
+      "int", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel19pipeliningSupported": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel8pipeline": [
+      "address", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel8pipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel22networkLayerPreference": [
+      "int", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel22networkLayerPreference": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel5proxy": [
+      "address", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel5proxy": [
+      "nothing", "address", "address"
     ]
   }
 }

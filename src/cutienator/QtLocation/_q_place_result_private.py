@@ -14,8 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..occult import Rituals
 from . import QPlaceSearchResult, QPlaceSearchResultPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,9 +47,10 @@ class QPlaceResultPrivate(QPlaceSearchResultPrivate):
   -----------
 
   Every function of Qt's QPlaceResultPrivate that has a ritual and that
-  Python can call so far, 3 names in all: 'compare', 'clone', 'type'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 3 names in all: 'compare', 'clone', 'type'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPlaceResultPrivate that Python can read are attributes, 3 in all:
+  'distance', 'place', 'sponsored'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +105,49 @@ class QPlaceResultPrivate(QPlaceSearchResultPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceResultPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  distance = Field()
+  place = Field()
+  sponsored = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @distance.GET
+  def _getDistance(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPlaceResultPrivate::distance'.
+    """
+    #  reads the data member qreal QPlaceResultPrivate::distance
+    return self.uglySide.call('ritual_get_19QPlaceResultPrivate8distance')
+
+  @place.GET
+  def _getPlace(self) -> QPlace:
+    """
+    Reads Qt's data member 'QPlace QPlaceResultPrivate::place' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QPlaceResultPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPlace QPlaceResultPrivate::place
+    address = self.uglySide.call('ritual_get_19QPlaceResultPrivate5place')
+    from . import QPlace
+    return QPlace._cuteInside(address, self)
+
+  @sponsored.GET
+  def _getSponsored(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlaceResultPrivate::sponsored'.
+    """
+    #  reads the data member bool QPlaceResultPrivate::sponsored
+    return self.uglySide.call('ritual_get_19QPlaceResultPrivate9sponsored')
 
   @overload(QPlaceSearchResultPrivate)
   @overload(NoneType)
@@ -180,6 +222,42 @@ class QPlaceResultPrivate(QPlaceSearchResultPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @distance.SET
+  def _setDistance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPlaceResultPrivate::distance'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('distance', value, int, float)
+    #  writes the data member qreal QPlaceResultPrivate::distance
+    self.uglySide.call('ritual_set_19QPlaceResultPrivate8distance', value)
+
+  @place.SET
+  def _setPlace(self, value: QPlace) -> None:
+    """
+    Writes Qt's data member 'QPlace QPlaceResultPrivate::place'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QPlace
+    if not isinstance(value, QPlace):
+      raise TypeException('place', value, QPlace)
+    #  writes the data member QPlace QPlaceResultPrivate::place
+    self.uglySide.call(
+        'ritual_set_19QPlaceResultPrivate5place', self._valueOf(value),
+    )
+
+  @sponsored.SET
+  def _setSponsored(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlaceResultPrivate::sponsored'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('sponsored', value, bool)
+    #  writes the data member bool QPlaceResultPrivate::sponsored
+    self.uglySide.call('ritual_set_19QPlaceResultPrivate9sponsored', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,9 +266,59 @@ class QPlaceResultPrivate(QPlaceSearchResultPrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceResultPrivate:
+    """
+    Gives a new QPlaceResultPrivate made by Qt's copy constructor: a C++
+    QPlaceResultPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlaceResultPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceResultPrivate:
+    """As '__copy__': C++ copies a QPlaceResultPrivate whole."""
+    return QPlaceResultPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceResultPrivate::QPlaceResultPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaceresultprivate.html#QPlaceResultPrivate
+    """
+    #  QPlaceResultPrivate::QPlaceResultPrivate()
+    self._noteCreation(QPlaceResultPrivate, lambda: Rituals.call(
+        'ritual_ZN19QPlaceResultPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaceResultPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceResultPrivate::QPlaceResultPrivate(const QPlaceResultPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaceresultprivate.html#QPlaceResultPrivate
+
+    Parameters
+    ----------
+
+    other : QPlaceResultPrivate
+      Passed on as a value: Qt reads the C++ QPlaceResultPrivate, which stays
+      Python's own.
+    """
+    #  QPlaceResultPrivate::QPlaceResultPrivate(const QPlaceResultPrivate
+    #      &other)
+    self._noteCreation(QPlaceResultPrivate, lambda: Rituals.call(
+        'ritual_ZN19QPlaceResultPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

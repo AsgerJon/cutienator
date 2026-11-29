@@ -65,6 +65,69 @@
     "ritual_ZN13PointRenderer18forgetPressedPointEP9QXYSeries": [
       "nothing", "address", "address"
     ],
-    "ritual_take_PointRenderer": ["bool", "address", "chars", "address"]
+    "ritual_take_PointRenderer": ["bool", "address", "chars", "address"],
+    "ritual_get_13PointRenderer20m_pointPaintSnapshot": [
+      "address", "address"
+    ],
+    "ritual_set_13PointRenderer20m_pointPaintSnapshot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13PointRenderer12m_tempMarker": ["address", "address"],
+    "ritual_set_13PointRenderer12m_tempMarker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13PointRenderer7m_graph": ["address", "address"],
+    "ritual_set_13PointRenderer7m_graph": ["nothing", "address", "address"],
+    "ritual_get_13PointRenderer23m_currentShapePathIndex": [
+      "long long", "address"
+    ],
+    "ritual_set_13PointRenderer23m_currentShapePathIndex": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_13PointRenderer15m_previousDelta": ["address", "address"],
+    "ritual_set_13PointRenderer15m_previousDelta": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13PointRenderer14m_pressedGroup": ["address", "address"],
+    "ritual_set_13PointRenderer14m_pressedGroup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13PointRenderer19m_pressedPointIndex": [
+      "long long", "address"
+    ],
+    "ritual_set_13PointRenderer19m_pressedPointIndex": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_13PointRenderer13m_maxVertical": ["double", "address"],
+    "ritual_set_13PointRenderer13m_maxVertical": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_13PointRenderer15m_maxHorizontal": ["double", "address"],
+    "ritual_set_13PointRenderer15m_maxHorizontal": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_13PointRenderer16m_verticalOffset": ["double", "address"],
+    "ritual_set_13PointRenderer16m_verticalOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_13PointRenderer18m_horizontalOffset": ["double", "address"],
+    "ritual_set_13PointRenderer18m_horizontalOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_13PointRenderer11m_areaWidth": ["double", "address"],
+    "ritual_set_13PointRenderer11m_areaWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_13PointRenderer12m_areaHeight": ["double", "address"],
+    "ritual_set_13PointRenderer12m_areaHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_13PointRenderer12m_tapHandler": ["address", "address"],
+    "ritual_set_13PointRenderer12m_tapHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_PointRenderer__PointRenderer_SeriesStyle": [
+      "nothing", "address"
+    ]
   }
 }

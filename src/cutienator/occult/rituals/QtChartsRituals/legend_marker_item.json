@@ -112,6 +112,78 @@
     ],
     "ritual_own_ZN16LegendMarkerItem15hoverLeaveEventEP24QGraphicsSceneHoverEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16LegendMarkerItem8m_marker": ["address", "address"],
+    "ritual_set_16LegendMarkerItem8m_marker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16LegendMarkerItem19m_defaultMarkerRect": [
+      "address", "address"
+    ],
+    "ritual_set_16LegendMarkerItem19m_defaultMarkerRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16LegendMarkerItem12m_markerRect": ["address", "address"],
+    "ritual_set_16LegendMarkerItem12m_markerRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16LegendMarkerItem14m_boundingRect": ["address", "address"],
+    "ritual_set_16LegendMarkerItem14m_boundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16LegendMarkerItem10m_textItem": ["address", "address"],
+    "ritual_set_16LegendMarkerItem10m_textItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16LegendMarkerItem12m_markerItem": ["address", "address"],
+    "ritual_set_16LegendMarkerItem12m_markerItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16LegendMarkerItem8m_margin": ["double", "address"],
+    "ritual_set_16LegendMarkerItem8m_margin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16LegendMarkerItem7m_space": ["double", "address"],
+    "ritual_set_16LegendMarkerItem7m_space": ["nothing", "address", "double"],
+    "ritual_get_16LegendMarkerItem7m_label": ["text", "address"],
+    "ritual_set_16LegendMarkerItem7m_label": ["nothing", "address", "text"],
+    "ritual_get_16LegendMarkerItem13m_markerShape": ["int", "address"],
+    "ritual_set_16LegendMarkerItem13m_markerShape": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16LegendMarkerItem19m_seriesLightMarker": [
+      "address", "address"
+    ],
+    "ritual_set_16LegendMarkerItem19m_seriesLightMarker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16LegendMarkerItem12m_labelBrush": ["address", "address"],
+    "ritual_set_16LegendMarkerItem12m_labelBrush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16LegendMarkerItem5m_pen": ["address", "address"],
+    "ritual_set_16LegendMarkerItem5m_pen": ["nothing", "address", "address"],
+    "ritual_get_16LegendMarkerItem7m_brush": ["address", "address"],
+    "ritual_set_16LegendMarkerItem7m_brush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16LegendMarkerItem11m_seriesPen": ["address", "address"],
+    "ritual_set_16LegendMarkerItem11m_seriesPen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16LegendMarkerItem13m_seriesBrush": ["address", "address"],
+    "ritual_set_16LegendMarkerItem13m_seriesBrush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16LegendMarkerItem6m_font": ["address", "address"],
+    "ritual_set_16LegendMarkerItem6m_font": ["nothing", "address", "address"],
+    "ritual_get_16LegendMarkerItem10m_hovering": ["bool", "address"],
+    "ritual_set_16LegendMarkerItem10m_hovering": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16LegendMarkerItem10m_itemType": ["int", "address"],
+    "ritual_set_16LegendMarkerItem10m_itemType": [
+      "nothing", "address", "int"
     ]
   }
 }

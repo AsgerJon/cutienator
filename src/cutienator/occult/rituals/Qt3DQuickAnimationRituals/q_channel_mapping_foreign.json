@@ -8,6 +8,8 @@
     "ritual_ZN22QChannelMappingForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QChannelMappingForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN22QChannelMappingForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN22QChannelMappingForeignC1Ev": ["address"],
+    "ritual_ZN22QChannelMappingForeignC1ERKS_": ["address", "address"]
   }
 }

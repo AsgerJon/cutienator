@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QQuickScriptActionPrivate(QQuickAbstractAnimationPrivate):
   Every function of Qt's QQuickScriptActionPrivate that has a ritual and that
   Python can call so far, 4 names in all: 'q_func', 'execute',
   'createAction', 'debugAction'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickScriptActionPrivate that Python
+  can read are attributes, 5 in all: 'script', 'name', 'runScriptScript',
+  'hasRunScriptScript', 'reversing'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,6 +95,16 @@ class QQuickScriptActionPrivate(QQuickAbstractAnimationPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickScriptActionPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  script = Field()
+  name = Field()
+  runScriptScript = Field()
+  hasRunScriptScript = Field()
+  reversing = Field()
 
   #  Virtual Variables
 
@@ -98,9 +112,144 @@ class QQuickScriptActionPrivate(QQuickAbstractAnimationPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @script.GET
+  def _getScript(self) -> QQmlScriptString:
+    """
+    Reads Qt's data member 'QQmlScriptString
+    QQuickScriptActionPrivate::script' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickScriptActionPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlScriptString
+    #      QQuickScriptActionPrivate::script
+    address = self.uglySide.call(
+        'ritual_get_25QQuickScriptActionPrivate6script',
+    )
+    from ..QtQml import QQmlScriptString
+    return QQmlScriptString._cuteInside(address, self)
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickScriptActionPrivate::name'.
+    """
+    #  reads the data member QString QQuickScriptActionPrivate::name
+    return self.uglySide.call('ritual_get_25QQuickScriptActionPrivate4name')
+
+  @runScriptScript.GET
+  def _getRunScriptScript(self) -> QQmlScriptString:
+    """
+    Reads Qt's data member 'QQmlScriptString
+    QQuickScriptActionPrivate::runScriptScript' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickScriptActionPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlScriptString
+    #      QQuickScriptActionPrivate::runScriptScript
+    address = self.uglySide.call(
+        'ritual_get_25QQuickScriptActionPrivate15runScriptScript',
+    )
+    from ..QtQml import QQmlScriptString
+    return QQmlScriptString._cuteInside(address, self)
+
+  @hasRunScriptScript.GET
+  def _getHasRunScriptScript(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickScriptActionPrivate::hasRunScriptScript'.
+    """
+    #  reads the data member bool
+    #      QQuickScriptActionPrivate::hasRunScriptScript
+    return self.uglySide.call(
+        'ritual_get_25QQuickScriptActionPrivate18hasRunScriptScript',
+    )
+
+  @reversing.GET
+  def _getReversing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickScriptActionPrivate::reversing'.
+    """
+    #  reads the data member bool QQuickScriptActionPrivate::reversing
+    return self.uglySide.call(
+        'ritual_get_25QQuickScriptActionPrivate9reversing',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @script.SET
+  def _setScript(self, value: QQmlScriptString) -> None:
+    """
+    Writes Qt's data member 'QQmlScriptString
+    QQuickScriptActionPrivate::script'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlScriptString
+    if not isinstance(value, QQmlScriptString):
+      raise TypeException('script', value, QQmlScriptString)
+    #  writes the data member QQmlScriptString
+    #      QQuickScriptActionPrivate::script
+    self.uglySide.call(
+        'ritual_set_25QQuickScriptActionPrivate6script',
+        self._valueOf(value),
+    )
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickScriptActionPrivate::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QQuickScriptActionPrivate::name
+    self.uglySide.call('ritual_set_25QQuickScriptActionPrivate4name', value)
+
+  @runScriptScript.SET
+  def _setRunScriptScript(self, value: QQmlScriptString) -> None:
+    """
+    Writes Qt's data member 'QQmlScriptString
+    QQuickScriptActionPrivate::runScriptScript'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlScriptString
+    if not isinstance(value, QQmlScriptString):
+      raise TypeException('runScriptScript', value, QQmlScriptString)
+    #  writes the data member QQmlScriptString
+    #      QQuickScriptActionPrivate::runScriptScript
+    self.uglySide.call(
+        'ritual_set_25QQuickScriptActionPrivate15runScriptScript',
+        self._valueOf(value),
+    )
+
+  @hasRunScriptScript.SET
+  def _setHasRunScriptScript(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickScriptActionPrivate::hasRunScriptScript'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasRunScriptScript', value, bool)
+    #  writes the data member bool
+    #      QQuickScriptActionPrivate::hasRunScriptScript
+    self.uglySide.call(
+        'ritual_set_25QQuickScriptActionPrivate18hasRunScriptScript', value,
+    )
+
+  @reversing.SET
+  def _setReversing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickScriptActionPrivate::reversing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('reversing', value, bool)
+    #  writes the data member bool QQuickScriptActionPrivate::reversing
+    self.uglySide.call(
+        'ritual_set_25QQuickScriptActionPrivate9reversing', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

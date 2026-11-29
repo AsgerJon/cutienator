@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,8 +59,13 @@ class QQuickHandlerPoint(CuteMixin, metaclass=MetaCute):
   can call so far, 16 names in all: 'id', 'pressedButtons', 'modifiers',
   'pressPosition', 'scenePressPosition', 'sceneGrabPosition', 'position',
   'scenePosition', 'velocity', 'rotation', 'pressure', 'ellipseDiameters',
-  'uniqueId', 'device', 'localize', 'reset'. It can be made from Python, in 1
-  way; see '__init__'.
+  'uniqueId', 'device', 'localize', 'reset'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QQuickHandlerPoint that
+  Python can read are attributes, 14 in all: 'm_id', 'm_device',
+  'm_uniqueId', 'm_pressedButtons', 'm_pressedModifiers', 'm_position',
+  'm_scenePosition', 'm_pressPosition', 'm_scenePressPosition',
+  'm_sceneGrabPosition', 'm_velocity', 'm_rotation', 'm_pressure',
+  'm_ellipseDiameters'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,7 +78,7 @@ class QQuickHandlerPoint(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 24 functions Qt declares: 3 not a gap.
+  3 of the 25 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -108,12 +116,212 @@ class QQuickHandlerPoint(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickHandlerPoint, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_id = Field()
+  m_device = Field()
+  m_uniqueId = Field()
+  m_pressedButtons = Field()
+  m_pressedModifiers = Field()
+  m_position = Field()
+  m_scenePosition = Field()
+  m_pressPosition = Field()
+  m_scenePressPosition = Field()
+  m_sceneGrabPosition = Field()
+  m_velocity = Field()
+  m_rotation = Field()
+  m_pressure = Field()
+  m_ellipseDiameters = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_id.GET
+  def _getM_id(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickHandlerPoint::m_id'.
+    """
+    #  reads the data member int QQuickHandlerPoint::m_id
+    return self.uglySide.call('ritual_get_18QQuickHandlerPoint4m_id')
+
+  @m_device.GET
+  def _getM_device(self) -> Optional[QPointingDevice]:
+    """
+    Reads Qt's data member 'const QPointingDevice *
+    QQuickHandlerPoint::m_device'.
+    """
+    #  reads the data member const QPointingDevice *
+    #      QQuickHandlerPoint::m_device
+    address = self.uglySide.call('ritual_get_18QQuickHandlerPoint8m_device')
+    from ..QtGui import QPointingDevice
+    return QPointingDevice._cuteAt(address)
+
+  @m_uniqueId.GET
+  def _getM_uniqueId(self) -> QPointingDeviceUniqueId:
+    """
+    Reads Qt's data member 'QPointingDeviceUniqueId
+    QQuickHandlerPoint::m_uniqueId' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickHandlerPoint. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointingDeviceUniqueId
+    #      QQuickHandlerPoint::m_uniqueId
+    address = self.uglySide.call(
+        'ritual_get_18QQuickHandlerPoint10m_uniqueId',
+    )
+    from ..QtGui import QPointingDeviceUniqueId
+    return QPointingDeviceUniqueId._cuteInside(address, self)
+
+  @m_pressedButtons.GET
+  def _getM_pressedButtons(self) -> Qt.MouseButtons:
+    """
+    Reads Qt's data member 'Qt::MouseButtons
+    QQuickHandlerPoint::m_pressedButtons'.
+    """
+    #  reads the data member Qt::MouseButtons
+    #      QQuickHandlerPoint::m_pressedButtons
+    return Qt.MouseButtons(self.uglySide.call(
+        'ritual_get_18QQuickHandlerPoint16m_pressedButtons',
+    ))
+
+  @m_pressedModifiers.GET
+  def _getM_pressedModifiers(self) -> Qt.KeyboardModifiers:
+    """
+    Reads Qt's data member 'Qt::KeyboardModifiers
+    QQuickHandlerPoint::m_pressedModifiers'.
+    """
+    #  reads the data member Qt::KeyboardModifiers
+    #      QQuickHandlerPoint::m_pressedModifiers
+    return Qt.KeyboardModifiers(self.uglySide.call(
+        'ritual_get_18QQuickHandlerPoint18m_pressedModifiers',
+    ))
+
+  @m_position.GET
+  def _getM_position(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickHandlerPoint::m_position' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickHandlerPoint. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QQuickHandlerPoint::m_position
+    address = self.uglySide.call(
+        'ritual_get_18QQuickHandlerPoint10m_position',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_scenePosition.GET
+  def _getM_scenePosition(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickHandlerPoint::m_scenePosition' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickHandlerPoint. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuickHandlerPoint::m_scenePosition
+    address = self.uglySide.call(
+        'ritual_get_18QQuickHandlerPoint15m_scenePosition',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_pressPosition.GET
+  def _getM_pressPosition(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickHandlerPoint::m_pressPosition' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickHandlerPoint. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuickHandlerPoint::m_pressPosition
+    address = self.uglySide.call(
+        'ritual_get_18QQuickHandlerPoint15m_pressPosition',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_scenePressPosition.GET
+  def _getM_scenePressPosition(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickHandlerPoint::m_scenePressPosition'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickHandlerPoint. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuickHandlerPoint::m_scenePressPosition
+    address = self.uglySide.call(
+        'ritual_get_18QQuickHandlerPoint20m_scenePressPosition',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_sceneGrabPosition.GET
+  def _getM_sceneGrabPosition(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickHandlerPoint::m_sceneGrabPosition'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickHandlerPoint. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuickHandlerPoint::m_sceneGrabPosition
+    address = self.uglySide.call(
+        'ritual_get_18QQuickHandlerPoint19m_sceneGrabPosition',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_velocity.GET
+  def _getM_velocity(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D QQuickHandlerPoint::m_velocity' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickHandlerPoint. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector2D QQuickHandlerPoint::m_velocity
+    address = self.uglySide.call(
+        'ritual_get_18QQuickHandlerPoint10m_velocity',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @m_rotation.GET
+  def _getM_rotation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickHandlerPoint::m_rotation'.
+    """
+    #  reads the data member qreal QQuickHandlerPoint::m_rotation
+    return self.uglySide.call('ritual_get_18QQuickHandlerPoint10m_rotation')
+
+  @m_pressure.GET
+  def _getM_pressure(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickHandlerPoint::m_pressure'.
+    """
+    #  reads the data member qreal QQuickHandlerPoint::m_pressure
+    return self.uglySide.call('ritual_get_18QQuickHandlerPoint10m_pressure')
+
+  @m_ellipseDiameters.GET
+  def _getM_ellipseDiameters(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QQuickHandlerPoint::m_ellipseDiameters' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickHandlerPoint. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSizeF QQuickHandlerPoint::m_ellipseDiameters
+    address = self.uglySide.call(
+        'ritual_get_18QQuickHandlerPoint18m_ellipseDiameters',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
 
   def id(self) -> int:
     """
@@ -352,6 +560,208 @@ class QQuickHandlerPoint(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_id.SET
+  def _setM_id(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickHandlerPoint::m_id'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_id', value, int)
+    #  writes the data member int QQuickHandlerPoint::m_id
+    self.uglySide.call('ritual_set_18QQuickHandlerPoint4m_id', value)
+
+  @m_device.SET
+  def _setM_device(self, value: QPointingDevice) -> None:
+    """
+    Writes Qt's data member 'const QPointingDevice *
+    QQuickHandlerPoint::m_device'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QPointingDevice
+    if not isinstance(value, (QPointingDevice, NoneType)):
+      raise TypeException('m_device', value, QPointingDevice, NoneType)
+    #  writes the data member const QPointingDevice *
+    #      QQuickHandlerPoint::m_device
+    self.uglySide.call(
+        'ritual_set_18QQuickHandlerPoint8m_device', self._addressOf(value),
+    )
+
+  @m_uniqueId.SET
+  def _setM_uniqueId(self, value: QPointingDeviceUniqueId) -> None:
+    """
+    Writes Qt's data member 'QPointingDeviceUniqueId
+    QQuickHandlerPoint::m_uniqueId'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QPointingDeviceUniqueId
+    if not isinstance(value, QPointingDeviceUniqueId):
+      raise TypeException('m_uniqueId', value, QPointingDeviceUniqueId)
+    #  writes the data member QPointingDeviceUniqueId
+    #      QQuickHandlerPoint::m_uniqueId
+    self.uglySide.call(
+        'ritual_set_18QQuickHandlerPoint10m_uniqueId', self._valueOf(value),
+    )
+
+  @m_pressedButtons.SET
+  def _setM_pressedButtons(self, value: Qt.MouseButtons) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseButtons
+    QQuickHandlerPoint::m_pressedButtons'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseButtons):
+      raise TypeException('m_pressedButtons', value, Qt.MouseButtons)
+    #  writes the data member Qt::MouseButtons
+    #      QQuickHandlerPoint::m_pressedButtons
+    self.uglySide.call(
+        'ritual_set_18QQuickHandlerPoint16m_pressedButtons', value.value,
+    )
+
+  @m_pressedModifiers.SET
+  def _setM_pressedModifiers(self, value: Qt.KeyboardModifiers) -> None:
+    """
+    Writes Qt's data member 'Qt::KeyboardModifiers
+    QQuickHandlerPoint::m_pressedModifiers'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.KeyboardModifiers):
+      raise TypeException('m_pressedModifiers', value, Qt.KeyboardModifiers)
+    #  writes the data member Qt::KeyboardModifiers
+    #      QQuickHandlerPoint::m_pressedModifiers
+    self.uglySide.call(
+        'ritual_set_18QQuickHandlerPoint18m_pressedModifiers', value.value,
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickHandlerPoint::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_position', value, QPointF)
+    #  writes the data member QPointF QQuickHandlerPoint::m_position
+    self.uglySide.call(
+        'ritual_set_18QQuickHandlerPoint10m_position',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_scenePosition.SET
+  def _setM_scenePosition(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickHandlerPoint::m_scenePosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_scenePosition', value, QPointF)
+    #  writes the data member QPointF QQuickHandlerPoint::m_scenePosition
+    self.uglySide.call(
+        'ritual_set_18QQuickHandlerPoint15m_scenePosition',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_pressPosition.SET
+  def _setM_pressPosition(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickHandlerPoint::m_pressPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_pressPosition', value, QPointF)
+    #  writes the data member QPointF QQuickHandlerPoint::m_pressPosition
+    self.uglySide.call(
+        'ritual_set_18QQuickHandlerPoint15m_pressPosition',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_scenePressPosition.SET
+  def _setM_scenePressPosition(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickHandlerPoint::m_scenePressPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_scenePressPosition', value, QPointF)
+    #  writes the data member QPointF
+    #      QQuickHandlerPoint::m_scenePressPosition
+    self.uglySide.call(
+        'ritual_set_18QQuickHandlerPoint20m_scenePressPosition',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_sceneGrabPosition.SET
+  def _setM_sceneGrabPosition(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickHandlerPoint::m_sceneGrabPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_sceneGrabPosition', value, QPointF)
+    #  writes the data member QPointF QQuickHandlerPoint::m_sceneGrabPosition
+    self.uglySide.call(
+        'ritual_set_18QQuickHandlerPoint19m_sceneGrabPosition',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_velocity.SET
+  def _setM_velocity(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D QQuickHandlerPoint::m_velocity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_velocity', value, QVector2D)
+    #  writes the data member QVector2D QQuickHandlerPoint::m_velocity
+    self.uglySide.call(
+        'ritual_set_18QQuickHandlerPoint10m_velocity', self._valueOf(value),
+    )
+
+  @m_rotation.SET
+  def _setM_rotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickHandlerPoint::m_rotation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rotation', value, int, float)
+    #  writes the data member qreal QQuickHandlerPoint::m_rotation
+    self.uglySide.call('ritual_set_18QQuickHandlerPoint10m_rotation', value)
+
+  @m_pressure.SET
+  def _setM_pressure(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickHandlerPoint::m_pressure'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pressure', value, int, float)
+    #  writes the data member qreal QQuickHandlerPoint::m_pressure
+    self.uglySide.call('ritual_set_18QQuickHandlerPoint10m_pressure', value)
+
+  @m_ellipseDiameters.SET
+  def _setM_ellipseDiameters(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QQuickHandlerPoint::m_ellipseDiameters'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_ellipseDiameters', value, QSizeF)
+    #  writes the data member QSizeF QQuickHandlerPoint::m_ellipseDiameters
+    self.uglySide.call(
+        'ritual_set_18QQuickHandlerPoint18m_ellipseDiameters',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,6 +769,18 @@ class QQuickHandlerPoint(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickHandlerPoint:
+    """
+    Gives a new QQuickHandlerPoint made by Qt's copy constructor: a C++
+    QQuickHandlerPoint of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickHandlerPoint(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickHandlerPoint:
+    """As '__copy__': C++ copies a QQuickHandlerPoint whole."""
+    return QQuickHandlerPoint(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,6 +799,29 @@ class QQuickHandlerPoint(CuteMixin, metaclass=MetaCute):
     #  QQuickHandlerPoint::QQuickHandlerPoint()
     self._noteCreation(QQuickHandlerPoint, lambda: Rituals.call(
         'ritual_ZN18QQuickHandlerPointC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickHandlerPoint) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickHandlerPoint::QQuickHandlerPoint(const QQuickHandlerPoint
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickhandlerpoint.html#QQuickHandlerPoint
+
+    Parameters
+    ----------
+
+    other : QQuickHandlerPoint
+      Passed on as a value: Qt reads the C++ QQuickHandlerPoint, which stays
+      Python's own.
+    """
+    #  QQuickHandlerPoint::QQuickHandlerPoint(const QQuickHandlerPoint
+    #      &other)
+    self._noteCreation(QQuickHandlerPoint, lambda: Rituals.call(
+        'ritual_ZN18QQuickHandlerPointC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

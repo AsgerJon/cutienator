@@ -138,3 +138,67 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QColorTrcD1Ev(QColorTrc *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QColorTrc::QColorTrc(const QColorTrc &other)
+extern "C" Q_DECL_EXPORT
+QColorTrc *ritual_ZN9QColorTrcC1ERKS_(const QColorTrc *other) {
+  return new QColorTrc(*other);
+}
+
+//  reads the data member Type QColorTrc::m_type
+extern "C" Q_DECL_EXPORT
+QColorTrc::Type ritual_get_9QColorTrc6m_type(QColorTrc *self) {
+  return self->m_type;
+}
+
+//  writes the data member Type QColorTrc::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QColorTrc6m_type(QColorTrc *self, QColorTrc::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member QColorTransferFunction QColorTrc::m_fun
+extern "C" Q_DECL_EXPORT
+QColorTransferFunction *ritual_get_9QColorTrc5m_fun(QColorTrc *self) {
+  return &self->m_fun;
+}
+
+//  writes the data member QColorTransferFunction QColorTrc::m_fun
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QColorTrc5m_fun(
+    QColorTrc *self,
+    const QColorTransferFunction *value) {
+  self->m_fun = *value;
+}
+
+//  reads the data member QColorTransferTable QColorTrc::m_table
+extern "C" Q_DECL_EXPORT
+QColorTransferTable *ritual_get_9QColorTrc7m_table(QColorTrc *self) {
+  return &self->m_table;
+}
+
+//  writes the data member QColorTransferTable QColorTrc::m_table
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QColorTrc7m_table(
+    QColorTrc *self,
+    const QColorTransferTable *value) {
+  self->m_table = *value;
+}
+
+//  reads the data member QColorTransferGenericFunction QColorTrc::m_hdr
+extern "C" Q_DECL_EXPORT
+QColorTransferGenericFunction *ritual_get_9QColorTrc5m_hdr(QColorTrc *self) {
+  return &self->m_hdr;
+}
+
+//  writes the data member QColorTransferGenericFunction QColorTrc::m_hdr
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QColorTrc5m_hdr(
+    QColorTrc *self,
+    const QColorTransferGenericFunction *value) {
+  self->m_hdr = *value;
+}

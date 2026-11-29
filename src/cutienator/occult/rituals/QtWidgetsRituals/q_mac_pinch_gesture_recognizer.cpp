@@ -287,3 +287,21 @@ void ritual_own_ZN26QMacPinchGestureRecognizer5resetEP8QGesture(
 
 #endif  // !defined(QT_NO_GESTURES)
 #endif  // defined(Q_OS_MACOS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_MACOS)
+#if !defined(QT_NO_GESTURES)
+
+//  QMacPinchGestureRecognizer::QMacPinchGestureRecognizer(const
+//      QMacPinchGestureRecognizer &other)
+extern "C" Q_DECL_EXPORT
+QMacPinchGestureRecognizer *ritual_ZN26QMacPinchGestureRecognizerC1ERKS_(
+    const QMacPinchGestureRecognizer *other) {
+  return new CuteQMacPinchGestureRecognizer(*other);
+}
+
+#endif  // !defined(QT_NO_GESTURES)
+#endif  // defined(Q_OS_MACOS)

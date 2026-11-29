@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -40,7 +43,9 @@ class QSpriteSheetPrivate(Qt3DExtras.QAbstractSpriteSheetPrivate):
   Every function of Qt's Qt3DExtras::QSpriteSheetPrivate that has a ritual
   and that Python can call so far, 4 names in all: 'maxIndex', 'updateSizes',
   'updateTransform', 'q_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DExtras::QSpriteSheetPrivate that
+  Python can read are attributes, 1 in all: 'm_sprites'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,12 +84,34 @@ class QSpriteSheetPrivate(Qt3DExtras.QAbstractSpriteSheetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DExtras::QSpriteSheetPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sprites = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sprites.GET
+  def _getM_sprites(self) -> QList[Qt3DExtras.QSpriteSheetItem]:
+    """
+    Reads Qt's data member 'QList<Qt3DExtras::QSpriteSheetItem *>
+    Qt3DExtras::QSpriteSheetPrivate::m_sprites' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DExtras::QSpriteSheetPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QSpriteSheetItem *>
+    #      Qt3DExtras::QSpriteSheetPrivate::m_sprites
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras19QSpriteSheetPrivate9m_sprites',
+    )
+    return QList[Qt3DExtras.QSpriteSheetItem]._cuteInside(address, self)
 
   def maxIndex(self) -> int:
     """
@@ -102,6 +129,25 @@ class QSpriteSheetPrivate(Qt3DExtras.QAbstractSpriteSheetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sprites.SET
+  def _setM_sprites(self, value: QList[Qt3DExtras.QSpriteSheetItem]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DExtras::QSpriteSheetItem *>
+    Qt3DExtras::QSpriteSheetPrivate::m_sprites'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DExtras.QSpriteSheetItem](value)
+    if not isinstance(value, QList[Qt3DExtras.QSpriteSheetItem]):
+      raise TypeException(
+          'm_sprites', value, QList[Qt3DExtras.QSpriteSheetItem])
+    #  writes the data member QList<QSpriteSheetItem *>
+    #      Qt3DExtras::QSpriteSheetPrivate::m_sprites
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras19QSpriteSheetPrivate9m_sprites',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

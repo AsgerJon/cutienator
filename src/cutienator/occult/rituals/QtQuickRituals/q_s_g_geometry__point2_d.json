@@ -7,6 +7,12 @@
     "ritual_ZN11QSGGeometry7Point2D3setEff": [
       "nothing", "address", "float", "float"
     ],
-    "ritual_ZN11QSGGeometry7Point2DD1Ev": ["nothing", "address"]
+    "ritual_ZN11QSGGeometry7Point2DD1Ev": ["nothing", "address"],
+    "ritual_ZN11QSGGeometry7Point2DC1Ev": ["address"],
+    "ritual_ZN11QSGGeometry7Point2DC1ERKS0_": ["address", "address"],
+    "ritual_get_11QSGGeometry7Point2D1x": ["float", "address"],
+    "ritual_set_11QSGGeometry7Point2D1x": ["nothing", "address", "float"],
+    "ritual_get_11QSGGeometry7Point2D1y": ["float", "address"],
+    "ritual_set_11QSGGeometry7Point2D1y": ["nothing", "address", "float"]
   }
 }

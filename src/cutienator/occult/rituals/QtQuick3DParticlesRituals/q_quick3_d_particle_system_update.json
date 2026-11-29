@@ -34,6 +34,16 @@
     ],
     "ritual_own_ZNK28QQuick3DParticleSystemUpdate8durationEv": [
       "int", "address"
+    ],
+    "ritual_get_28QQuick3DParticleSystemUpdate8m_system": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticleSystemUpdate8m_system": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuick3DParticleSystemUpdate7m_dirty": ["bool", "address"],
+    "ritual_set_28QQuick3DParticleSystemUpdate7m_dirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

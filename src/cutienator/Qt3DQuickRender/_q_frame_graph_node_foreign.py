@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QFrameGraphNodeForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QFrameGraphNodeForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QFrameGraphNodeForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QFrameGraphNodeForeign yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class QFrameGraphNodeForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,9 +105,59 @@ class QFrameGraphNodeForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFrameGraphNodeForeign:
+    """
+    Gives a new QFrameGraphNodeForeign made by Qt's copy constructor: a C++
+    QFrameGraphNodeForeign of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QFrameGraphNodeForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QFrameGraphNodeForeign:
+    """As '__copy__': C++ copies a QFrameGraphNodeForeign whole."""
+    return QFrameGraphNodeForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFrameGraphNodeForeign::QFrameGraphNodeForeign()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qframegraphnodeforeign.html#QFrameGraphNodeForeign
+    """
+    #  QFrameGraphNodeForeign::QFrameGraphNodeForeign()
+    self._noteCreation(QFrameGraphNodeForeign, lambda: Rituals.call(
+        'ritual_ZN22QFrameGraphNodeForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QFrameGraphNodeForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFrameGraphNodeForeign::QFrameGraphNodeForeign(const
+    QFrameGraphNodeForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qframegraphnodeforeign.html#QFrameGraphNodeForeign
+
+    Parameters
+    ----------
+
+    other : QFrameGraphNodeForeign
+      Passed on as a value: Qt reads the C++ QFrameGraphNodeForeign, which
+      stays Python's own.
+    """
+    #  QFrameGraphNodeForeign::QFrameGraphNodeForeign(const
+    #      QFrameGraphNodeForeign &other)
+    self._noteCreation(QFrameGraphNodeForeign, lambda: Rituals.call(
+        'ritual_ZN22QFrameGraphNodeForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

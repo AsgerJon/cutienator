@@ -275,6 +275,24 @@
     ],
     "ritual_ZN28QQStyleKitDelegateProperties17fillHeightChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_28QQStyleKitDelegateProperties8m_border": [
+      "address", "address"
+    ],
+    "ritual_set_28QQStyleKitDelegateProperties8m_border": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQStyleKitDelegateProperties8m_shadow": [
+      "address", "address"
+    ],
+    "ritual_set_28QQStyleKitDelegateProperties8m_shadow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQStyleKitDelegateProperties7m_image": [
+      "address", "address"
+    ],
+    "ritual_set_28QQStyleKitDelegateProperties7m_image": [
+      "nothing", "address", "address"
     ]
   }
 }

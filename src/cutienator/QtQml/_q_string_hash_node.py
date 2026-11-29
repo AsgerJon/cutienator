@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QStringHashNode that has a ritual and that Python
   can call so far, 6 names in all: 'key', 'isQString', 'setQString', 'size',
   'cStrData', 'equals'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QStringHashNode that Python can read
+  are attributes, 3 in all: 'length', 'hash', 'symbolId'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,6 +68,9 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
     removes its C++ QStringHashNode by it, and has no other use for it.
   - Qt's 'const char16_t *QStringHashNode::utf16Data() const': gives
     'unsigned short', which has no cute class yet.
+  - Qt's 'reads the data member QTypedArrayData<char16_t> *
+    QStringHashNode::arrayData': gives 'QTypedArrayData<char16_t>', which has
+    no cute class yet.
 
   What to expect
   --------------
@@ -121,12 +128,44 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStringHashNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  length = Field()
+  hash = Field()
+  symbolId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @length.GET
+  def _getLength(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QStringHashNode::length'.
+    """
+    #  reads the data member qint32 QStringHashNode::length
+    return self.uglySide.call('ritual_get_15QStringHashNode6length')
+
+  @hash.GET
+  def _getHash(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QStringHashNode::hash'.
+    """
+    #  reads the data member quint32 QStringHashNode::hash
+    return self.uglySide.call('ritual_get_15QStringHashNode4hash')
+
+  @symbolId.GET
+  def _getSymbolId(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QStringHashNode::symbolId'.
+    """
+    #  reads the data member quint32 QStringHashNode::symbolId
+    return self.uglySide.call('ritual_get_15QStringHashNode8symbolId')
 
   def key(self) -> QHashedString:
     """
@@ -268,6 +307,39 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @length.SET
+  def _setLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QStringHashNode::length'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('length', value, int)
+    #  writes the data member qint32 QStringHashNode::length
+    self.uglySide.call('ritual_set_15QStringHashNode6length', value)
+
+  @hash.SET
+  def _setHash(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QStringHashNode::hash'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hash', value, int)
+    #  writes the data member quint32 QStringHashNode::hash
+    self.uglySide.call('ritual_set_15QStringHashNode4hash', value)
+
+  @symbolId.SET
+  def _setSymbolId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QStringHashNode::symbolId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('symbolId', value, int)
+    #  writes the data member quint32 QStringHashNode::symbolId
+    self.uglySide.call('ritual_set_15QStringHashNode8symbolId', value)
+
   @overload(bool)
   def setQString(self, v: bool) -> None:
     """
@@ -291,6 +363,18 @@ class QStringHashNode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStringHashNode:
+    """
+    Gives a new QStringHashNode made by Qt's copy constructor: a C++
+    QStringHashNode of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStringHashNode(self)
+
+  def __deepcopy__(self, memo: dict) -> QStringHashNode:
+    """As '__copy__': C++ copies a QStringHashNode whole."""
+    return QStringHashNode(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

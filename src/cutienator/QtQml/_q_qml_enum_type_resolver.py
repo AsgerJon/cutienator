@@ -15,10 +15,14 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQmlCompilePass, QQmlPropertyCache, QmlIR
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,7 +59,9 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
   Every function of Qt's QQmlEnumTypeResolver that has a ritual and that
   Python can call so far, 5 names in all: 'tr', 'resolveEnumBindings',
   'assignEnumToBinding', 'tryQualifiedEnumAssignment', 'evaluateEnum'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlEnumTypeResolver that Python can read are attributes, 3 in all:
+  'qmlObjects', 'propertyCaches', 'imports'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -159,12 +165,59 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlEnumTypeResolver, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  qmlObjects = Field()
+  propertyCaches = Field()
+  imports = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qmlObjects.GET
+  def _getQmlObjects(self) -> QList[QmlIR.Object]:
+    """
+    Reads Qt's data member 'const QList<QmlIR::Object *> &
+    QQmlEnumTypeResolver::qmlObjects'.
+    """
+    #  reads the data member const QList<QmlIR::Object *> &
+    #      QQmlEnumTypeResolver::qmlObjects
+    address = self.uglySide.call(
+        'ritual_get_20QQmlEnumTypeResolver10qmlObjects',
+    )
+    return QList[QmlIR.Object]._cuteOwning(address)
+
+  @propertyCaches.GET
+  def _getPropertyCaches(self) -> Optional[QQmlPropertyCacheVector]:
+    """
+    Reads Qt's data member 'const QQmlPropertyCacheVector *
+    QQmlEnumTypeResolver::propertyCaches'.
+    """
+    #  reads the data member const QQmlPropertyCacheVector *const
+    #      QQmlEnumTypeResolver::propertyCaches
+    address = self.uglySide.call(
+        'ritual_get_20QQmlEnumTypeResolver14propertyCaches',
+    )
+    from . import QQmlPropertyCacheVector
+    return QQmlPropertyCacheVector._cuteAt(address)
+
+  @imports.GET
+  def _getImports(self) -> Optional[QQmlImports]:
+    """
+    Reads Qt's data member 'const QQmlImports *
+    QQmlEnumTypeResolver::imports'.
+    """
+    #  reads the data member const QQmlImports *
+    #      QQmlEnumTypeResolver::imports
+    address = self.uglySide.call('ritual_get_20QQmlEnumTypeResolver7imports')
+    from . import QQmlImports
+    return QQmlImports._cuteAt(address)
 
   @overload(str, str, str)
   def evaluateEnum(
@@ -212,6 +265,22 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @imports.SET
+  def _setImports(self, value: QQmlImports) -> None:
+    """
+    Writes Qt's data member 'const QQmlImports *
+    QQmlEnumTypeResolver::imports'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlImports
+    if not isinstance(value, (QQmlImports, NoneType)):
+      raise TypeException('imports', value, QQmlImports, NoneType)
+    #  writes the data member const QQmlImports *
+    #      QQmlEnumTypeResolver::imports
+    self.uglySide.call(
+        'ritual_set_20QQmlEnumTypeResolver7imports', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,6 +288,18 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlEnumTypeResolver:
+    """
+    Gives a new QQmlEnumTypeResolver made by Qt's copy constructor: a C++
+    QQmlEnumTypeResolver of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlEnumTypeResolver(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlEnumTypeResolver:
+    """As '__copy__': C++ copies a QQmlEnumTypeResolver whole."""
+    return QQmlEnumTypeResolver(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,6 +328,29 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
     self._noteCreation(QQmlEnumTypeResolver, lambda: Rituals.call(
         'ritual_ZN20QQmlEnumTypeResolverC1EP16QQmlTypeCompiler',
         self._addressOf(typeCompiler),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlEnumTypeResolver) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlEnumTypeResolver::QQmlEnumTypeResolver(const QQmlEnumTypeResolver
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlenumtyperesolver.html#QQmlEnumTypeResolver
+
+    Parameters
+    ----------
+
+    other : QQmlEnumTypeResolver
+      Passed on as a value: Qt reads the C++ QQmlEnumTypeResolver, which
+      stays Python's own.
+    """
+    #  QQmlEnumTypeResolver::QQmlEnumTypeResolver(const QQmlEnumTypeResolver
+    #      &other)
+    self._noteCreation(QQmlEnumTypeResolver, lambda: Rituals.call(
+        'ritual_ZN20QQmlEnumTypeResolverC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

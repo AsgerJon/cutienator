@@ -48,3 +48,67 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QVertexIndexVectorD1Ev(QVertexIndexVector *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QVertexIndexVector::QVertexIndexVector()
+extern "C" Q_DECL_EXPORT
+QVertexIndexVector *ritual_ZN18QVertexIndexVectorC1Ev() {
+  return new QVertexIndexVector();
+}
+
+//  QVertexIndexVector::QVertexIndexVector(const QVertexIndexVector &other)
+extern "C" Q_DECL_EXPORT
+QVertexIndexVector *ritual_ZN18QVertexIndexVectorC1ERKS_(
+    const QVertexIndexVector *other) {
+  return new QVertexIndexVector(*other);
+}
+
+//  reads the data member Type QVertexIndexVector::t
+extern "C" Q_DECL_EXPORT
+QVertexIndexVector::Type ritual_get_18QVertexIndexVector1t(
+    QVertexIndexVector *self) {
+  return self->t;
+}
+
+//  writes the data member Type QVertexIndexVector::t
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QVertexIndexVector1t(
+    QVertexIndexVector *self,
+    QVertexIndexVector::Type value) {
+  self->t = value;
+}
+
+//  reads the data member QList<quint32> QVertexIndexVector::indices32
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_18QVertexIndexVector9indices32(
+    QVertexIndexVector *self) {
+  return &self->indices32;
+}
+
+//  writes the data member QList<quint32> QVertexIndexVector::indices32
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QVertexIndexVector9indices32(
+    QVertexIndexVector *self,
+    const QList<unsigned int> *value) {
+  self->indices32 = *value;
+}
+
+//  reads the data member QList<quint16> QVertexIndexVector::indices16
+extern "C" Q_DECL_EXPORT
+QList<unsigned short> *ritual_get_18QVertexIndexVector9indices16(
+    QVertexIndexVector *self) {
+  return &self->indices16;
+}
+
+//  writes the data member QList<quint16> QVertexIndexVector::indices16
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QVertexIndexVector9indices16(
+    QVertexIndexVector *self,
+    const QList<unsigned short> *value) {
+  self->indices16 = *value;
+}

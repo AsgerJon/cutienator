@@ -227,3 +227,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QQmlValueTypeProviderD1Ev(QQmlValueTypeProvider *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlValueTypeProvider::QQmlValueTypeProvider()
+extern "C" Q_DECL_EXPORT
+QQmlValueTypeProvider *ritual_ZN21QQmlValueTypeProviderC1Ev() {
+  return new QQmlValueTypeProvider();
+}
+
+//  QQmlValueTypeProvider::QQmlValueTypeProvider(const QQmlValueTypeProvider
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlValueTypeProvider *ritual_ZN21QQmlValueTypeProviderC1ERKS_(
+    const QQmlValueTypeProvider *other) {
+  return new QQmlValueTypeProvider(*other);
+}

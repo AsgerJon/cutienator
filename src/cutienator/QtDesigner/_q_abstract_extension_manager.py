@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -40,8 +41,8 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QAbstractExtensionManager that has a ritual and that
   Python can call so far, 3 names in all: 'registerExtensions',
-  'unregisterExtensions', 'extension'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'unregisterExtensions', 'extension'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -183,6 +184,21 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractExtensionManager::QAbstractExtensionManager()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractextensionmanager.html
+    """
+    #  QAbstractExtensionManager::QAbstractExtensionManager()
+    self._noteCreation(QAbstractExtensionManager, lambda: Rituals.call(
+        'ritual_ZN25QAbstractExtensionManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -157,3 +157,317 @@ void ritual_ZN26QSocks5SocketEnginePrivateD1Ev(
 
 #endif  // QT_CONFIG(socks5)
 #endif  // QT_CONFIG(socks5)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(socks5)
+#if QT_CONFIG(socks5)
+#include <QtCore/qstring.h>
+#include <QtCore/qbytearray.h>
+
+//  reads the data member Socks5State QSocks5SocketEnginePrivate::socks5State
+extern "C" Q_DECL_EXPORT
+QSocks5SocketEnginePrivate::Socks5State ritual_get_26QSocks5SocketEnginePrivate11socks5State(
+    QSocks5SocketEnginePrivate *self) {
+  return self->socks5State;
+}
+
+//  writes the data member Socks5State
+//      QSocks5SocketEnginePrivate::socks5State
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate11socks5State(
+    QSocks5SocketEnginePrivate *self,
+    QSocks5SocketEnginePrivate::Socks5State value) {
+  self->socks5State = value;
+}
+
+//  reads the data member Socks5Mode QSocks5SocketEnginePrivate::mode
+extern "C" Q_DECL_EXPORT
+QSocks5SocketEnginePrivate::Socks5Mode ritual_get_26QSocks5SocketEnginePrivate4mode(
+    QSocks5SocketEnginePrivate *self) {
+  return self->mode;
+}
+
+//  writes the data member Socks5Mode QSocks5SocketEnginePrivate::mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate4mode(
+    QSocks5SocketEnginePrivate *self,
+    QSocks5SocketEnginePrivate::Socks5Mode value) {
+  self->mode = value;
+}
+
+//  reads the data member QNetworkProxy QSocks5SocketEnginePrivate::proxyInfo
+extern "C" Q_DECL_EXPORT
+QNetworkProxy *ritual_get_26QSocks5SocketEnginePrivate9proxyInfo(
+    QSocks5SocketEnginePrivate *self) {
+  return &self->proxyInfo;
+}
+
+//  writes the data member QNetworkProxy
+//      QSocks5SocketEnginePrivate::proxyInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate9proxyInfo(
+    QSocks5SocketEnginePrivate *self,
+    const QNetworkProxy *value) {
+  self->proxyInfo = *value;
+}
+
+//  reads the data member bool
+//      QSocks5SocketEnginePrivate::readNotificationEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSocks5SocketEnginePrivate23readNotificationEnabled(
+    QSocks5SocketEnginePrivate *self) {
+  return self->readNotificationEnabled;
+}
+
+//  writes the data member bool
+//      QSocks5SocketEnginePrivate::readNotificationEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate23readNotificationEnabled(
+    QSocks5SocketEnginePrivate *self,
+    bool value) {
+  self->readNotificationEnabled = value;
+}
+
+//  reads the data member bool
+//      QSocks5SocketEnginePrivate::writeNotificationEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSocks5SocketEnginePrivate24writeNotificationEnabled(
+    QSocks5SocketEnginePrivate *self) {
+  return self->writeNotificationEnabled;
+}
+
+//  writes the data member bool
+//      QSocks5SocketEnginePrivate::writeNotificationEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate24writeNotificationEnabled(
+    QSocks5SocketEnginePrivate *self,
+    bool value) {
+  self->writeNotificationEnabled = value;
+}
+
+//  reads the data member bool
+//      QSocks5SocketEnginePrivate::exceptNotificationEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSocks5SocketEnginePrivate25exceptNotificationEnabled(
+    QSocks5SocketEnginePrivate *self) {
+  return self->exceptNotificationEnabled;
+}
+
+//  writes the data member bool
+//      QSocks5SocketEnginePrivate::exceptNotificationEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate25exceptNotificationEnabled(
+    QSocks5SocketEnginePrivate *self,
+    bool value) {
+  self->exceptNotificationEnabled = value;
+}
+
+//  reads the data member qintptr
+//      QSocks5SocketEnginePrivate::socketDescriptor
+extern "C" Q_DECL_EXPORT
+qintptr ritual_get_26QSocks5SocketEnginePrivate16socketDescriptor(
+    QSocks5SocketEnginePrivate *self) {
+  return self->socketDescriptor;
+}
+
+//  writes the data member qintptr
+//      QSocks5SocketEnginePrivate::socketDescriptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate16socketDescriptor(
+    QSocks5SocketEnginePrivate *self,
+    qintptr value) {
+  self->socketDescriptor = value;
+}
+
+//  reads the data member QSocks5Data * QSocks5SocketEnginePrivate::data
+extern "C" Q_DECL_EXPORT
+QSocks5Data *ritual_get_26QSocks5SocketEnginePrivate4data(
+    QSocks5SocketEnginePrivate *self) {
+  return self->data;
+}
+
+//  writes the data member QSocks5Data * QSocks5SocketEnginePrivate::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate4data(
+    QSocks5SocketEnginePrivate *self,
+    QSocks5Data *value) {
+  self->data = value;
+}
+
+//  reads the data member QSocks5ConnectData *
+//      QSocks5SocketEnginePrivate::connectData
+extern "C" Q_DECL_EXPORT
+QSocks5ConnectData *ritual_get_26QSocks5SocketEnginePrivate11connectData(
+    QSocks5SocketEnginePrivate *self) {
+  return self->connectData;
+}
+
+//  writes the data member QSocks5ConnectData *
+//      QSocks5SocketEnginePrivate::connectData
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate11connectData(
+    QSocks5SocketEnginePrivate *self,
+    QSocks5ConnectData *value) {
+  self->connectData = value;
+}
+
+#if !defined(QT_NO_UDPSOCKET)
+//  reads the data member QSocks5UdpAssociateData *
+//      QSocks5SocketEnginePrivate::udpData
+extern "C" Q_DECL_EXPORT
+QSocks5UdpAssociateData *ritual_get_26QSocks5SocketEnginePrivate7udpData(
+    QSocks5SocketEnginePrivate *self) {
+  return self->udpData;
+}
+#endif  // !defined(QT_NO_UDPSOCKET)
+
+#if !defined(QT_NO_UDPSOCKET)
+//  writes the data member QSocks5UdpAssociateData *
+//      QSocks5SocketEnginePrivate::udpData
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate7udpData(
+    QSocks5SocketEnginePrivate *self,
+    QSocks5UdpAssociateData *value) {
+  self->udpData = value;
+}
+#endif  // !defined(QT_NO_UDPSOCKET)
+
+//  reads the data member QSocks5BindData *
+//      QSocks5SocketEnginePrivate::bindData
+extern "C" Q_DECL_EXPORT
+QSocks5BindData *ritual_get_26QSocks5SocketEnginePrivate8bindData(
+    QSocks5SocketEnginePrivate *self) {
+  return self->bindData;
+}
+
+//  writes the data member QSocks5BindData *
+//      QSocks5SocketEnginePrivate::bindData
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate8bindData(
+    QSocks5SocketEnginePrivate *self,
+    QSocks5BindData *value) {
+  self->bindData = value;
+}
+
+//  reads the data member QString QSocks5SocketEnginePrivate::peerName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QSocks5SocketEnginePrivate8peerName(
+    QSocks5SocketEnginePrivate *self) {
+  return new QString(self->peerName);
+}
+
+//  writes the data member QString QSocks5SocketEnginePrivate::peerName
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate8peerName(
+    QSocks5SocketEnginePrivate *self,
+    const QString *value) {
+  self->peerName = *value;
+}
+
+//  reads the data member QByteArray
+//      QSocks5SocketEnginePrivate::receivedHeaderFragment
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_26QSocks5SocketEnginePrivate22receivedHeaderFragment(
+    QSocks5SocketEnginePrivate *self) {
+  return &self->receivedHeaderFragment;
+}
+
+//  writes the data member QByteArray
+//      QSocks5SocketEnginePrivate::receivedHeaderFragment
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate22receivedHeaderFragment(
+    QSocks5SocketEnginePrivate *self,
+    const QByteArray *value) {
+  self->receivedHeaderFragment = *value;
+}
+
+//  reads the data member bool
+//      QSocks5SocketEnginePrivate::readNotificationActivated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSocks5SocketEnginePrivate25readNotificationActivated(
+    QSocks5SocketEnginePrivate *self) {
+  return self->readNotificationActivated;
+}
+
+//  writes the data member bool
+//      QSocks5SocketEnginePrivate::readNotificationActivated
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate25readNotificationActivated(
+    QSocks5SocketEnginePrivate *self,
+    bool value) {
+  self->readNotificationActivated = value;
+}
+
+//  reads the data member bool
+//      QSocks5SocketEnginePrivate::writeNotificationActivated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSocks5SocketEnginePrivate26writeNotificationActivated(
+    QSocks5SocketEnginePrivate *self) {
+  return self->writeNotificationActivated;
+}
+
+//  writes the data member bool
+//      QSocks5SocketEnginePrivate::writeNotificationActivated
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate26writeNotificationActivated(
+    QSocks5SocketEnginePrivate *self,
+    bool value) {
+  self->writeNotificationActivated = value;
+}
+
+//  reads the data member bool
+//      QSocks5SocketEnginePrivate::readNotificationPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSocks5SocketEnginePrivate23readNotificationPending(
+    QSocks5SocketEnginePrivate *self) {
+  return self->readNotificationPending;
+}
+
+//  writes the data member bool
+//      QSocks5SocketEnginePrivate::readNotificationPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate23readNotificationPending(
+    QSocks5SocketEnginePrivate *self,
+    bool value) {
+  self->readNotificationPending = value;
+}
+
+//  reads the data member bool
+//      QSocks5SocketEnginePrivate::writeNotificationPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSocks5SocketEnginePrivate24writeNotificationPending(
+    QSocks5SocketEnginePrivate *self) {
+  return self->writeNotificationPending;
+}
+
+//  writes the data member bool
+//      QSocks5SocketEnginePrivate::writeNotificationPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate24writeNotificationPending(
+    QSocks5SocketEnginePrivate *self,
+    bool value) {
+  self->writeNotificationPending = value;
+}
+
+//  reads the data member bool
+//      QSocks5SocketEnginePrivate::connectionNotificationPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QSocks5SocketEnginePrivate29connectionNotificationPending(
+    QSocks5SocketEnginePrivate *self) {
+  return self->connectionNotificationPending;
+}
+
+//  writes the data member bool
+//      QSocks5SocketEnginePrivate::connectionNotificationPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSocks5SocketEnginePrivate29connectionNotificationPending(
+    QSocks5SocketEnginePrivate *self,
+    bool value) {
+  self->connectionNotificationPending = value;
+}
+
+#endif  // QT_CONFIG(socks5)
+#endif  // QT_CONFIG(socks5)

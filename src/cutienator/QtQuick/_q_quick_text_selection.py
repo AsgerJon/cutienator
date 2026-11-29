@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -65,7 +67,10 @@ class QQuickTextSelection(QObject, QQmlParserStatus):
   'documentChanged', 'selectionStartChanged', 'selectionEndChanged',
   'textChanged', 'fontChanged', 'colorChanged', 'alignmentChanged', 'cursor',
   'updateFromCharFormat', 'updateFromBlockFormat'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickTextSelection that Python can read are attributes, 5 in all:
+  'm_cursor', 'm_charFormat', 'm_blockFormat', 'm_doc', 'm_control'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -199,12 +204,91 @@ class QQuickTextSelection(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTextSelection, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_cursor = Field()
+  m_charFormat = Field()
+  m_blockFormat = Field()
+  m_doc = Field()
+  m_control = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cursor.GET
+  def _getM_cursor(self) -> QTextCursor:
+    """
+    Reads Qt's data member 'QTextCursor QQuickTextSelection::m_cursor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextSelection. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QTextCursor QQuickTextSelection::m_cursor
+    address = self.uglySide.call('ritual_get_19QQuickTextSelection8m_cursor')
+    from ..QtGui import QTextCursor
+    return QTextCursor._cuteInside(address, self)
+
+  @m_charFormat.GET
+  def _getM_charFormat(self) -> QTextCharFormat:
+    """
+    Reads Qt's data member 'QTextCharFormat
+    QQuickTextSelection::m_charFormat' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickTextSelection. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTextCharFormat
+    #      QQuickTextSelection::m_charFormat
+    address = self.uglySide.call(
+        'ritual_get_19QQuickTextSelection12m_charFormat',
+    )
+    from ..QtGui import QTextCharFormat
+    return QTextCharFormat._cuteInside(address, self)
+
+  @m_blockFormat.GET
+  def _getM_blockFormat(self) -> QTextBlockFormat:
+    """
+    Reads Qt's data member 'QTextBlockFormat
+    QQuickTextSelection::m_blockFormat' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickTextSelection. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTextBlockFormat
+    #      QQuickTextSelection::m_blockFormat
+    address = self.uglySide.call(
+        'ritual_get_19QQuickTextSelection13m_blockFormat',
+    )
+    from ..QtGui import QTextBlockFormat
+    return QTextBlockFormat._cuteInside(address, self)
+
+  @m_doc.GET
+  def _getM_doc(self) -> Optional[QQuickTextDocument]:
+    """
+    Reads Qt's data member 'QQuickTextDocument * QQuickTextSelection::m_doc'.
+    """
+    #  reads the data member QQuickTextDocument * QQuickTextSelection::m_doc
+    address = self.uglySide.call('ritual_get_19QQuickTextSelection5m_doc')
+    from . import QQuickTextDocument
+    return QQuickTextDocument._cuteAt(address)
+
+  @m_control.GET
+  def _getM_control(self) -> Optional[QQuickTextControl]:
+    """
+    Reads Qt's data member 'QQuickTextControl *
+    QQuickTextSelection::m_control'.
+    """
+    #  reads the data member QQuickTextControl *
+    #      QQuickTextSelection::m_control
+    address = self.uglySide.call(
+        'ritual_get_19QQuickTextSelection9m_control',
+    )
+    from . import QQuickTextControl
+    return QQuickTextControl._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -357,6 +441,85 @@ class QQuickTextSelection(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cursor.SET
+  def _setM_cursor(self, value: QTextCursor) -> None:
+    """
+    Writes Qt's data member 'QTextCursor QQuickTextSelection::m_cursor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTextCursor
+    if not isinstance(value, QTextCursor):
+      raise TypeException('m_cursor', value, QTextCursor)
+    #  writes the data member QTextCursor QQuickTextSelection::m_cursor
+    self.uglySide.call(
+        'ritual_set_19QQuickTextSelection8m_cursor', self._valueOf(value),
+    )
+
+  @m_charFormat.SET
+  def _setM_charFormat(self, value: QTextCharFormat) -> None:
+    """
+    Writes Qt's data member 'QTextCharFormat
+    QQuickTextSelection::m_charFormat'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QTextCharFormat
+    if not isinstance(value, QTextCharFormat):
+      raise TypeException('m_charFormat', value, QTextCharFormat)
+    #  writes the data member QTextCharFormat
+    #      QQuickTextSelection::m_charFormat
+    self.uglySide.call(
+        'ritual_set_19QQuickTextSelection12m_charFormat',
+        self._valueOf(value),
+    )
+
+  @m_blockFormat.SET
+  def _setM_blockFormat(self, value: QTextBlockFormat) -> None:
+    """
+    Writes Qt's data member 'QTextBlockFormat
+    QQuickTextSelection::m_blockFormat'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QTextBlockFormat
+    if not isinstance(value, QTextBlockFormat):
+      raise TypeException('m_blockFormat', value, QTextBlockFormat)
+    #  writes the data member QTextBlockFormat
+    #      QQuickTextSelection::m_blockFormat
+    self.uglySide.call(
+        'ritual_set_19QQuickTextSelection13m_blockFormat',
+        self._valueOf(value),
+    )
+
+  @m_doc.SET
+  def _setM_doc(self, value: QQuickTextDocument) -> None:
+    """
+    Writes Qt's data member 'QQuickTextDocument *
+    QQuickTextSelection::m_doc'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickTextDocument
+    if not isinstance(value, (QQuickTextDocument, NoneType)):
+      raise TypeException('m_doc', value, QQuickTextDocument, NoneType)
+    #  writes the data member QQuickTextDocument * QQuickTextSelection::m_doc
+    self.uglySide.call(
+        'ritual_set_19QQuickTextSelection5m_doc', self._addressOf(value),
+    )
+
+  @m_control.SET
+  def _setM_control(self, value: QQuickTextControl) -> None:
+    """
+    Writes Qt's data member 'QQuickTextControl *
+    QQuickTextSelection::m_control'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickTextControl
+    if not isinstance(value, (QQuickTextControl, NoneType)):
+      raise TypeException('m_control', value, QQuickTextControl, NoneType)
+    #  writes the data member QQuickTextControl *
+    #      QQuickTextSelection::m_control
+    self.uglySide.call(
+        'ritual_set_19QQuickTextSelection9m_control', self._addressOf(value),
+    )
 
   @overload(QQuickTextDocument)
   @overload(NoneType)

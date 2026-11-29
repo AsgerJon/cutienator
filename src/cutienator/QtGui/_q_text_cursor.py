@@ -694,6 +694,17 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextCursor:
+    """
+    Gives a new QTextCursor made by Qt's copy constructor: a C++ QTextCursor
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QTextCursor(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextCursor:
+    """As '__copy__': C++ copies a QTextCursor whole."""
+    return QTextCursor(self)
+
   @overload(THIS)
   def __ne__(self, rhs: QTextCursor) -> bool:
     """

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,8 +55,9 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
   'peekNextUnchecked', 'peekNext', 'nextUnchecked', 'next',
   'nextOrRawCodeUnit', 'hasPrevious', 'recede', 'recedeUnchecked',
   'peekPreviousUnchecked', 'peekPrevious', 'previousUnchecked', 'previous',
-  'previousOrRawCodeUnit'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'previousOrRawCodeUnit'. It can be made from Python, in 4 ways; see
+  '__init__'. The data members of Qt's QStringIterator that Python can read
+  are attributes, 3 in all: 'i', 'pos', 'e'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,12 +130,50 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStringIterator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  i = Field()
+  pos = Field()
+  e = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @i.GET
+  def _getI(self) -> Optional[QChar]:
+    """
+    Reads Qt's data member 'QString::const_iterator QStringIterator::i'.
+    """
+    #  reads the data member QString::const_iterator QStringIterator::i
+    address = self.uglySide.call('ritual_get_15QStringIterator1i')
+    from . import QChar
+    return QChar._cuteAt(address)
+
+  @pos.GET
+  def _getPos(self) -> Optional[QChar]:
+    """
+    Reads Qt's data member 'QString::const_iterator QStringIterator::pos'.
+    """
+    #  reads the data member QString::const_iterator QStringIterator::pos
+    address = self.uglySide.call('ritual_get_15QStringIterator3pos')
+    from . import QChar
+    return QChar._cuteAt(address)
+
+  @e.GET
+  def _getE(self) -> Optional[QChar]:
+    """
+    Reads Qt's data member 'QString::const_iterator QStringIterator::e'.
+    """
+    #  reads the data member QString::const_iterator QStringIterator::e
+    address = self.uglySide.call('ritual_get_15QStringIterator1e')
+    from . import QChar
+    return QChar._cuteAt(address)
 
   def position(self) -> Optional[QChar]:
     """
@@ -246,6 +288,48 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @i.SET
+  def _setI(self, value: QChar) -> None:
+    """
+    Writes Qt's data member 'QString::const_iterator QStringIterator::i'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QChar
+    if not isinstance(value, (QChar, NoneType)):
+      raise TypeException('i', value, QChar, NoneType)
+    #  writes the data member QString::const_iterator QStringIterator::i
+    self.uglySide.call(
+        'ritual_set_15QStringIterator1i', self._addressOf(value),
+    )
+
+  @pos.SET
+  def _setPos(self, value: QChar) -> None:
+    """
+    Writes Qt's data member 'QString::const_iterator QStringIterator::pos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QChar
+    if not isinstance(value, (QChar, NoneType)):
+      raise TypeException('pos', value, QChar, NoneType)
+    #  writes the data member QString::const_iterator QStringIterator::pos
+    self.uglySide.call(
+        'ritual_set_15QStringIterator3pos', self._addressOf(value),
+    )
+
+  @e.SET
+  def _setE(self, value: QChar) -> None:
+    """
+    Writes Qt's data member 'QString::const_iterator QStringIterator::e'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QChar
+    if not isinstance(value, (QChar, NoneType)):
+      raise TypeException('e', value, QChar, NoneType)
+    #  writes the data member QString::const_iterator QStringIterator::e
+    self.uglySide.call(
+        'ritual_set_15QStringIterator1e', self._addressOf(value),
+    )
+
   @overload(QChar)
   @overload(NoneType)
   def setPosition(self, position: Optional[QChar]) -> None:
@@ -275,6 +359,18 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStringIterator:
+    """
+    Gives a new QStringIterator made by Qt's copy constructor: a C++
+    QStringIterator of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStringIterator(self)
+
+  def __deepcopy__(self, memo: dict) -> QStringIterator:
+    """As '__copy__': C++ copies a QStringIterator whole."""
+    return QStringIterator(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,6 +467,27 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QStringIterator, lambda: Rituals.call(
         'ritual_ZN15QStringIteratorC1EPK5QCharxS2_',
         self._addressOf(begin), idx, self._addressOf(end),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QStringIterator) -> None:
+    """
+    Notes what was given, for Qt's 'QStringIterator::QStringIterator(const
+    QStringIterator &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstringiterator.html#QStringIterator
+
+    Parameters
+    ----------
+
+    other : QStringIterator
+      Passed on as a value: Qt reads the C++ QStringIterator, which stays
+      Python's own.
+    """
+    #  QStringIterator::QStringIterator(const QStringIterator &other)
+    self._noteCreation(QStringIterator, lambda: Rituals.call(
+        'ritual_ZN15QStringIteratorC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

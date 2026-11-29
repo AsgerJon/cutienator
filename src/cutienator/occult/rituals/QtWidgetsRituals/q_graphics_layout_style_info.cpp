@@ -417,3 +417,63 @@ void ritual_own_ZN24QGraphicsLayoutStyleInfo10invalidateEv(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtWidgets/qstyleoption.h>
+
+//  reads the data member const QGraphicsLayoutPrivate *
+//      QGraphicsLayoutStyleInfo::m_layout
+extern "C" Q_DECL_EXPORT
+const QGraphicsLayoutPrivate *ritual_get_24QGraphicsLayoutStyleInfo8m_layout(
+    QGraphicsLayoutStyleInfo *self) {
+  return self->m_layout;
+}
+
+//  writes the data member const QGraphicsLayoutPrivate *
+//      QGraphicsLayoutStyleInfo::m_layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGraphicsLayoutStyleInfo8m_layout(
+    QGraphicsLayoutStyleInfo *self,
+    const QGraphicsLayoutPrivate *value) {
+  self->m_layout = value;
+}
+
+//  reads the data member QStyle * QGraphicsLayoutStyleInfo::m_style
+extern "C" Q_DECL_EXPORT
+QStyle *ritual_get_24QGraphicsLayoutStyleInfo7m_style(
+    QGraphicsLayoutStyleInfo *self) {
+  return self->m_style;
+}
+
+//  writes the data member QStyle * QGraphicsLayoutStyleInfo::m_style
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGraphicsLayoutStyleInfo7m_style(
+    QGraphicsLayoutStyleInfo *self,
+    QStyle *value) {
+  self->m_style = value;
+}
+
+//  reads the data member QStyleOption
+//      QGraphicsLayoutStyleInfo::m_styleOption
+extern "C" Q_DECL_EXPORT
+QStyleOption *ritual_get_24QGraphicsLayoutStyleInfo13m_styleOption(
+    QGraphicsLayoutStyleInfo *self) {
+  return &self->m_styleOption;
+}
+
+//  writes the data member QStyleOption
+//      QGraphicsLayoutStyleInfo::m_styleOption
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGraphicsLayoutStyleInfo13m_styleOption(
+    QGraphicsLayoutStyleInfo *self,
+    const QStyleOption *value) {
+  self->m_styleOption = *value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

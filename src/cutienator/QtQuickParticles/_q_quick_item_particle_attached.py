@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -22,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QQuickItemParticle
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickItemParticleAttached(QObject):
@@ -38,7 +45,9 @@ class QQuickItemParticleAttached(QObject):
   Every function of Qt's QQuickItemParticleAttached that has a ritual and
   that Python can call so far, 4 names in all: 'metaObject', 'particle',
   'detached', 'attached'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickItemParticleAttached that Python can read are attributes, 1 in all:
+  'm_mp'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +104,32 @@ class QQuickItemParticleAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickItemParticleAttached, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_mp = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mp.GET
+  def _getM_mp(self) -> Optional[QQuickItemParticle]:
+    """
+    Reads Qt's data member 'QQuickItemParticle *
+    QQuickItemParticleAttached::m_mp'.
+    """
+    #  reads the data member QQuickItemParticle *
+    #      QQuickItemParticleAttached::m_mp
+    address = self.uglySide.call(
+        'ritual_get_26QQuickItemParticleAttached4m_mp',
+    )
+    from . import QQuickItemParticle
+    return QQuickItemParticle._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -149,6 +178,23 @@ class QQuickItemParticleAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mp.SET
+  def _setM_mp(self, value: QQuickItemParticle) -> None:
+    """
+    Writes Qt's data member 'QQuickItemParticle *
+    QQuickItemParticleAttached::m_mp'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickItemParticle
+    if not isinstance(value, (QQuickItemParticle, NoneType)):
+      raise TypeException('m_mp', value, QQuickItemParticle, NoneType)
+    #  writes the data member QQuickItemParticle *
+    #      QQuickItemParticleAttached::m_mp
+    self.uglySide.call(
+        'ritual_set_26QQuickItemParticleAttached4m_mp',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

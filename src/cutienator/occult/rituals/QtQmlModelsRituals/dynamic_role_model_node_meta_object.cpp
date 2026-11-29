@@ -307,3 +307,45 @@ void ritual_own_ZN30DynamicRoleModelNodeMetaObject13propertyWriteEi(
 
 #endif  // QT_CONFIG(qml_list_model)
 #endif  // QT_CONFIG(qml_list_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+
+//  reads the data member bool DynamicRoleModelNodeMetaObject::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30DynamicRoleModelNodeMetaObject9m_enabled(
+    DynamicRoleModelNodeMetaObject *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool DynamicRoleModelNodeMetaObject::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_30DynamicRoleModelNodeMetaObject9m_enabled(
+    DynamicRoleModelNodeMetaObject *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member DynamicRoleModelNode *
+//      DynamicRoleModelNodeMetaObject::m_owner
+extern "C" Q_DECL_EXPORT
+DynamicRoleModelNode *ritual_get_30DynamicRoleModelNodeMetaObject7m_owner(
+    DynamicRoleModelNodeMetaObject *self) {
+  return self->m_owner;
+}
+
+//  writes the data member DynamicRoleModelNode *
+//      DynamicRoleModelNodeMetaObject::m_owner
+extern "C" Q_DECL_EXPORT
+void ritual_set_30DynamicRoleModelNodeMetaObject7m_owner(
+    DynamicRoleModelNodeMetaObject *self,
+    DynamicRoleModelNode *value) {
+  self->m_owner = value;
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)

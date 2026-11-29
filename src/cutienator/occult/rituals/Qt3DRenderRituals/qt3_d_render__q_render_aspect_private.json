@@ -85,6 +85,69 @@
     ],
     "ritual_drop_Qt3DRender_QRenderAspectPrivate__std_vector_Qt3DCore_QAspectJobPtr": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate14m_nodeManagers": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate14m_nodeManagers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate10m_renderer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate10m_renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate13m_initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate13m_initialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate17m_renderAfterJobs": [
+      "bool", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate22m_sceneImportersLoaded": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate22m_sceneImportersLoaded": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate16m_sceneImporters": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate16m_sceneImporters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate15m_loadedPlugins": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate15m_loadedPlugins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate15m_renderPlugins": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate15m_renderPlugins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate17m_offscreenHelper": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate17m_offscreenHelper": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate8m_screen": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate8m_screen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender20QRenderAspectPrivate16m_submissionType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender20QRenderAspectPrivate16m_submissionType": [
+      "nothing", "address", "int"
     ]
   }
 }

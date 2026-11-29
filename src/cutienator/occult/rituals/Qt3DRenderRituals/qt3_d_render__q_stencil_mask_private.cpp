@@ -68,3 +68,41 @@ bool ritual_take_Qt3DRender_QStencilMaskPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QStencilMaskPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint
+//      Qt3DRender::QStencilMaskPrivate::m_frontOutputMask
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10Qt3DRender19QStencilMaskPrivate17m_frontOutputMask(
+    Qt3DRender::QStencilMaskPrivate *self) {
+  return self->m_frontOutputMask;
+}
+
+//  writes the data member uint
+//      Qt3DRender::QStencilMaskPrivate::m_frontOutputMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender19QStencilMaskPrivate17m_frontOutputMask(
+    Qt3DRender::QStencilMaskPrivate *self,
+    uint value) {
+  self->m_frontOutputMask = value;
+}
+
+//  reads the data member uint
+//      Qt3DRender::QStencilMaskPrivate::m_backOutputMask
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10Qt3DRender19QStencilMaskPrivate16m_backOutputMask(
+    Qt3DRender::QStencilMaskPrivate *self) {
+  return self->m_backOutputMask;
+}
+
+//  writes the data member uint
+//      Qt3DRender::QStencilMaskPrivate::m_backOutputMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender19QStencilMaskPrivate16m_backOutputMask(
+    Qt3DRender::QStencilMaskPrivate *self,
+    uint value) {
+  self->m_backOutputMask = value;
+}

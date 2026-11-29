@@ -345,3 +345,24 @@ QImage *ritual_own_ZN34QQuickWebEngineTouchHandleProvider12requestImageERK7QStri
           size,
           *requestedSize));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMap<int, QImage>
+//      QQuickWebEngineTouchHandleProvider::m_touchHandleMap
+extern "C" Q_DECL_EXPORT
+QMap<int, QImage> *ritual_get_34QQuickWebEngineTouchHandleProvider16m_touchHandleMap(
+    QQuickWebEngineTouchHandleProvider *self) {
+  return &self->m_touchHandleMap;
+}
+
+//  writes the data member QMap<int, QImage>
+//      QQuickWebEngineTouchHandleProvider::m_touchHandleMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuickWebEngineTouchHandleProvider16m_touchHandleMap(
+    QQuickWebEngineTouchHandleProvider *self,
+    const QMap<int, QImage> *value) {
+  self->m_touchHandleMap = *value;
+}

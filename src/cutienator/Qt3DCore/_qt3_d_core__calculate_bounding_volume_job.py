@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class CalculateBoundingVolumeJob(Qt3DCore.QAspectJob):
   Every function of Qt's Qt3DCore::CalculateBoundingVolumeJob that has a
   ritual and that Python can call so far, 4 names in all: 'setRoot',
   'isRequired', 'run', 'postFrame'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DCore::CalculateBoundingVolumeJob
+  that Python can read are attributes, 2 in all: 'm_aspect', 'm_root'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,6 +99,13 @@ class CalculateBoundingVolumeJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::CalculateBoundingVolumeJob, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_aspect = Field()
+  m_root = Field()
 
   #  Virtual Variables
 
@@ -102,9 +113,67 @@ class CalculateBoundingVolumeJob(Qt3DCore.QAspectJob):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_aspect.GET
+  def _getM_aspect(self) -> Optional[Qt3DCore.QCoreAspect]:
+    """
+    Reads Qt's data member 'Qt3DCore::QCoreAspect *
+    Qt3DCore::CalculateBoundingVolumeJob::m_aspect'.
+    """
+    #  reads the data member QCoreAspect *
+    #      Qt3DCore::CalculateBoundingVolumeJob::m_aspect
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore26CalculateBoundingVolumeJob8m_aspect',
+    )
+    return Qt3DCore.QCoreAspect._cuteAt(address)
+
+  @m_root.GET
+  def _getM_root(self) -> Optional[Qt3DCore.QEntity]:
+    """
+    Reads Qt's data member 'Qt3DCore::QEntity *
+    Qt3DCore::CalculateBoundingVolumeJob::m_root'.
+    """
+    #  reads the data member QEntity *
+    #      Qt3DCore::CalculateBoundingVolumeJob::m_root
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore26CalculateBoundingVolumeJob6m_root',
+    )
+    return Qt3DCore.QEntity._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_aspect.SET
+  def _setM_aspect(self, value: Qt3DCore.QCoreAspect) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QCoreAspect *
+    Qt3DCore::CalculateBoundingVolumeJob::m_aspect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QCoreAspect, NoneType)):
+      raise TypeException('m_aspect', value, Qt3DCore.QCoreAspect, NoneType)
+    #  writes the data member QCoreAspect *
+    #      Qt3DCore::CalculateBoundingVolumeJob::m_aspect
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore26CalculateBoundingVolumeJob8m_aspect',
+        self._addressOf(value),
+    )
+
+  @m_root.SET
+  def _setM_root(self, value: Qt3DCore.QEntity) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QEntity *
+    Qt3DCore::CalculateBoundingVolumeJob::m_root'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QEntity, NoneType)):
+      raise TypeException('m_root', value, Qt3DCore.QEntity, NoneType)
+    #  writes the data member QEntity *
+    #      Qt3DCore::CalculateBoundingVolumeJob::m_root
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore26CalculateBoundingVolumeJob6m_root',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DCore.QEntity'])
   @overload(NoneType)

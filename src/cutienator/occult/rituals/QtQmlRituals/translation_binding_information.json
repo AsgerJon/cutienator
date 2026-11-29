@@ -8,6 +8,38 @@
     "ritual_ZN29TranslationBindingInformation6createERK14QQmlRefPointerIN3QV425ExecutableCompilationUnitEEPKNS1_12CompiledData7BindingEP7QObjectS0_I15QQmlContextDataE": [
       "address", "address", "address", "address", "address"
     ],
-    "ritual_ZN29TranslationBindingInformationD1Ev": ["nothing", "address"]
+    "ritual_ZN29TranslationBindingInformationD1Ev": ["nothing", "address"],
+    "ritual_ZN29TranslationBindingInformationC1Ev": ["address"],
+    "ritual_ZN29TranslationBindingInformationC1ERKS_": ["address", "address"],
+    "ritual_get_29TranslationBindingInformation11scopeObject": [
+      "address", "address"
+    ],
+    "ritual_set_29TranslationBindingInformation11scopeObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29TranslationBindingInformation12propertyName": [
+      "text", "address"
+    ],
+    "ritual_set_29TranslationBindingInformation12propertyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29TranslationBindingInformation11translation": [
+      "address", "address"
+    ],
+    "ritual_set_29TranslationBindingInformation11translation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29TranslationBindingInformation4line": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29TranslationBindingInformation4line": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_29TranslationBindingInformation6column": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29TranslationBindingInformation6column": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

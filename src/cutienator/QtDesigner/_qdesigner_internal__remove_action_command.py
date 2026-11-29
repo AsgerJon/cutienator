@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,7 +59,10 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
 
   Every function of Qt's qdesigner_internal::RemoveActionCommand that has a
   ritual and that Python can call so far, 3 names in all: 'init', 'redo',
-  'undo'. It can be made from Python, in 1 way; see '__init__'.
+  'undo'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's qdesigner_internal::RemoveActionCommand that Python can
+  read are attributes, 2 in all: 'm_action', 'm_actionData'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -91,7 +98,10 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
 
     No function of Qt's
     qdesigner_internal::RemoveActionCommand::ActionDataItem yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    qdesigner_internal::RemoveActionCommand::ActionDataItem that Python can
+    read are attributes, 2 in all: 'before', 'widget'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -158,6 +168,15 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  qdesigner_internal::RemoveActionCommand::ActionDataItem, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    before = Field()
+    widget = Field()
 
     #  Virtual Variables
 
@@ -165,9 +184,75 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @before.GET
+    def _getBefore(self) -> Optional[QAction]:
+      """
+      Reads Qt's data member 'QAction *
+      qdesigner_internal::RemoveActionCommand::ActionDataItem::before'.
+      """
+      #  reads the data member QAction *
+      #      qdesigner_internal::RemoveActionCommand::ActionDataItem::before
+      address = self.uglySide.call(
+          'ritual_get_18qdesigner_internal19RemoveActionCommand14ActionData'
+          'Item6before',
+      )
+      from ..QtGui import QAction
+      return QAction._cuteAt(address)
+
+    @widget.GET
+    def _getWidget(self) -> Optional[QWidget]:
+      """
+      Reads Qt's data member 'QWidget *
+      qdesigner_internal::RemoveActionCommand::ActionDataItem::widget'.
+      """
+      #  reads the data member QWidget *
+      #      qdesigner_internal::RemoveActionCommand::ActionDataItem::widget
+      address = self.uglySide.call(
+          'ritual_get_18qdesigner_internal19RemoveActionCommand14ActionData'
+          'Item6widget',
+      )
+      from ..QtWidgets import QWidget
+      return QWidget._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @before.SET
+    def _setBefore(self, value: QAction) -> None:
+      """
+      Writes Qt's data member 'QAction *
+      qdesigner_internal::RemoveActionCommand::ActionDataItem::before'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QAction
+      if not isinstance(value, (QAction, NoneType)):
+        raise TypeException('before', value, QAction, NoneType)
+      #  writes the data member QAction *
+      #      qdesigner_internal::RemoveActionCommand::ActionDataItem::before
+      self.uglySide.call(
+          'ritual_set_18qdesigner_internal19RemoveActionCommand14ActionData'
+          'Item6before',
+          self._addressOf(value),
+      )
+
+    @widget.SET
+    def _setWidget(self, value: QWidget) -> None:
+      """
+      Writes Qt's data member 'QWidget *
+      qdesigner_internal::RemoveActionCommand::ActionDataItem::widget'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtWidgets import QWidget
+      if not isinstance(value, (QWidget, NoneType)):
+        raise TypeException('widget', value, QWidget, NoneType)
+      #  writes the data member QWidget *
+      #      qdesigner_internal::RemoveActionCommand::ActionDataItem::widget
+      self.uglySide.call(
+          'ritual_set_18qdesigner_internal19RemoveActionCommand14ActionData'
+          'Item6widget',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,6 +261,19 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ActionDataItem:
+      """
+      Gives a new qdesigner_internal::RemoveActionCommand::ActionDataItem
+      made by Qt's copy constructor: a C++
+      qdesigner_internal::RemoveActionCommand::ActionDataItem of its own,
+      which Python owns, holding what this one holds.
+      """
+      return RemoveActionCommand.ActionDataItem(self)
+
+    def __deepcopy__(self, memo: dict) -> ActionDataItem:
+      """As '__copy__': C++ copies a qdesigner_internal::RemoveActionCommand::ActionDataItem whole."""
+      return RemoveActionCommand.ActionDataItem(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,6 +320,36 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
               self._addressOf(_before), self._addressOf(_widget),
           ))
 
+    @overload(THIS)
+    def __init__(self, other: RemoveActionCommand.ActionDataItem) -> None:
+      """
+      Notes what was given, for Qt's
+      'qdesigner_internal::RemoveActionCommand::ActionDataItem::
+      ActionDataItem(const
+      qdesigner_internal::RemoveActionCommand::ActionDataItem &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdesigner_internal-removeactioncommand-actiondataitem.html
+
+      Parameters
+      ----------
+
+      other : RemoveActionCommand.ActionDataItem
+        Passed on as a value: Qt reads the C++
+        qdesigner_internal::RemoveActionCommand::ActionDataItem, which stays
+        Python's own.
+      """
+      #  qdesigner_internal::RemoveActionCommand::ActionDataItem::
+      #      ActionDataItem(const
+      #      qdesigner_internal::RemoveActionCommand::ActionDataItem &other)
+      self._noteCreation(
+          RemoveActionCommand.ActionDataItem, lambda: Rituals.call(
+              'ritual_ZN18qdesigner_internal19RemoveActionCommand14ActionDa'
+              'taItemC1ERKS1_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,6 +387,14 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::RemoveActionCommand, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_action = Field()
+  m_actionData = Field()
 
   #  Virtual Variables
 
@@ -266,9 +402,77 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_action.GET
+  def _getM_action(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::RemoveActionCommand::m_action'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::RemoveActionCommand::m_action
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal19RemoveActionCommand8m_action',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionData.GET
+  def _getM_actionData(self) -> QList[ActionDataItem]:
+    """
+    Reads Qt's data member
+    'qdesigner_internal::RemoveActionCommand::ActionData
+    qdesigner_internal::RemoveActionCommand::m_actionData' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::RemoveActionCommand. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member ActionData
+    #      qdesigner_internal::RemoveActionCommand::m_actionData
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal19RemoveActionCommand12m_actionData',
+    )
+    return QList[qdesigner_internal.RemoveActionCommand.ActionDataItem]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_action.SET
+  def _setM_action(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::RemoveActionCommand::m_action'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_action', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::RemoveActionCommand::m_action
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal19RemoveActionCommand8m_action',
+        self._addressOf(value),
+    )
+
+  @m_actionData.SET
+  def _setM_actionData(self, value: QList[ActionDataItem]) -> None:
+    """
+    Writes Qt's data member
+    'qdesigner_internal::RemoveActionCommand::ActionData
+    qdesigner_internal::RemoveActionCommand::m_actionData'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[qdesigner_internal.RemoveActionCommand.ActionDataItem](value)
+    if not isinstance(value, QList[qdesigner_internal.RemoveActionCommand.ActionDataItem]):
+      raise TypeException(
+          'm_actionData', value, QList[qdesigner_internal.RemoveActionCommand.ActionDataItem])
+    #  writes the data member ActionData
+    #      qdesigner_internal::RemoveActionCommand::m_actionData
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal19RemoveActionCommand12m_actionData',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

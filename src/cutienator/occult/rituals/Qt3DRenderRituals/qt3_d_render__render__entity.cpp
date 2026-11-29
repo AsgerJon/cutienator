@@ -529,3 +529,398 @@ QList<Qt3DCore::QNodeId> * ritual_ZNK10Qt3DRender6Render6Entity14componentsUuidI
     const Qt3DRender::Render::Entity *self) {
   return new QList<Qt3DCore::QNodeId>(self->componentsUuid<Qt3DRender::Render::Light>());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::Entity::m_nodeManagers
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render6Entity14m_nodeManagers(
+    Qt3DRender::Render::Entity *self) {
+  return self->m_nodeManagers;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::Entity::m_nodeManagers
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity14m_nodeManagers(
+    Qt3DRender::Render::Entity *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_nodeManagers = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::Entity::m_parentLessTransform
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render6Entity21m_parentLessTransform(
+    Qt3DRender::Render::Entity *self) {
+  return self->m_parentLessTransform;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::Entity::m_parentLessTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity21m_parentLessTransform(
+    Qt3DRender::Render::Entity *self,
+    bool value) {
+  self->m_parentLessTransform = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_transformComponent
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render6Entity20m_transformComponent(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_transformComponent;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_transformComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity20m_transformComponent(
+    Qt3DRender::Render::Entity *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_transformComponent = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_materialComponent
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render6Entity19m_materialComponent(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_materialComponent;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_materialComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity19m_materialComponent(
+    Qt3DRender::Render::Entity *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_materialComponent = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_cameraComponent
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render6Entity17m_cameraComponent(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_cameraComponent;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_cameraComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity17m_cameraComponent(
+    Qt3DRender::Render::Entity *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_cameraComponent = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Entity::m_layerComponents
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render6Entity17m_layerComponents(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_layerComponents;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Entity::m_layerComponents
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity17m_layerComponents(
+    Qt3DRender::Render::Entity *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_layerComponents = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Entity::m_levelOfDetailComponents
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render6Entity25m_levelOfDetailComponents(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_levelOfDetailComponents;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Entity::m_levelOfDetailComponents
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity25m_levelOfDetailComponents(
+    Qt3DRender::Render::Entity *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_levelOfDetailComponents = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Entity::m_rayCasterComponents
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render6Entity21m_rayCasterComponents(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_rayCasterComponents;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Entity::m_rayCasterComponents
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity21m_rayCasterComponents(
+    Qt3DRender::Render::Entity *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_rayCasterComponents = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Entity::m_shaderDataComponents
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render6Entity22m_shaderDataComponents(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_shaderDataComponents;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Entity::m_shaderDataComponents
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity22m_shaderDataComponents(
+    Qt3DRender::Render::Entity *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_shaderDataComponents = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Entity::m_lightComponents
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render6Entity17m_lightComponents(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_lightComponents;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Entity::m_lightComponents
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity17m_lightComponents(
+    Qt3DRender::Render::Entity *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_lightComponents = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Entity::m_environmentLightComponents
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render6Entity28m_environmentLightComponents(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_environmentLightComponents;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Entity::m_environmentLightComponents
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity28m_environmentLightComponents(
+    Qt3DRender::Render::Entity *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_environmentLightComponents = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_geometryRendererComponent
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render6Entity27m_geometryRendererComponent(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_geometryRendererComponent;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_geometryRendererComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity27m_geometryRendererComponent(
+    Qt3DRender::Render::Entity *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_geometryRendererComponent = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_pickingProxyComponent
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render6Entity23m_pickingProxyComponent(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_pickingProxyComponent;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_pickingProxyComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity23m_pickingProxyComponent(
+    Qt3DRender::Render::Entity *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_pickingProxyComponent = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_objectPickerComponent
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render6Entity23m_objectPickerComponent(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_objectPickerComponent;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_objectPickerComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity23m_objectPickerComponent(
+    Qt3DRender::Render::Entity *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_objectPickerComponent = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_boundingVolumeDebugComponent
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render6Entity30m_boundingVolumeDebugComponent(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_boundingVolumeDebugComponent;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_boundingVolumeDebugComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity30m_boundingVolumeDebugComponent(
+    Qt3DRender::Render::Entity *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_boundingVolumeDebugComponent = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_computeComponent
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render6Entity18m_computeComponent(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_computeComponent;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_computeComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity18m_computeComponent(
+    Qt3DRender::Render::Entity *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_computeComponent = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_armatureComponent
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render6Entity19m_armatureComponent(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_armatureComponent;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Entity::m_armatureComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity19m_armatureComponent(
+    Qt3DRender::Render::Entity *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_armatureComponent = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeIdVector
+//      Qt3DRender::Render::Entity::m_recursiveLayerComponents
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render6Entity26m_recursiveLayerComponents(
+    Qt3DRender::Render::Entity *self) {
+  return &self->m_recursiveLayerComponents;
+}
+
+//  writes the data member Qt3DCore::QNodeIdVector
+//      Qt3DRender::Render::Entity::m_recursiveLayerComponents
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity26m_recursiveLayerComponents(
+    Qt3DRender::Render::Entity *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_recursiveLayerComponents = *value;
+}
+
+//  reads the data member QString Qt3DRender::Render::Entity::m_objectName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10Qt3DRender6Render6Entity12m_objectName(
+    Qt3DRender::Render::Entity *self) {
+  return new QString(self->m_objectName);
+}
+
+//  writes the data member QString Qt3DRender::Render::Entity::m_objectName
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity12m_objectName(
+    Qt3DRender::Render::Entity *self,
+    const QString *value) {
+  self->m_objectName = *value;
+}
+
+//  reads the data member bool Qt3DRender::Render::Entity::m_boundingDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render6Entity15m_boundingDirty(
+    Qt3DRender::Render::Entity *self) {
+  return self->m_boundingDirty;
+}
+
+//  writes the data member bool Qt3DRender::Render::Entity::m_boundingDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity15m_boundingDirty(
+    Qt3DRender::Render::Entity *self,
+    bool value) {
+  self->m_boundingDirty = value;
+}
+
+//  reads the data member bool Qt3DRender::Render::Entity::m_treeEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render6Entity13m_treeEnabled(
+    Qt3DRender::Render::Entity *self) {
+  return self->m_treeEnabled;
+}
+
+//  writes the data member bool Qt3DRender::Render::Entity::m_treeEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Entity13m_treeEnabled(
+    Qt3DRender::Render::Entity *self,
+    bool value) {
+  self->m_treeEnabled = value;
+}
+
+//  QList<Qt3DRender::Render::Entity *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::Render::Entity *> *ritual_list_make_Qt3DRender__Render__Entity_ptr() {
+  return new QList<Qt3DRender::Render::Entity *>();
+}
+
+//  void QList<Qt3DRender::Render::Entity *>::append(const
+//      Qt3DRender::Render::Entity * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__Render__Entity_ptr(
+    QList<Qt3DRender::Render::Entity *> *self,
+    Qt3DRender::Render::Entity *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DRender::Render::Entity *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__Render__Entity_ptr(
+    const QList<Qt3DRender::Render::Entity *> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::Render::Entity * &QList<Qt3DRender::Render::Entity
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Entity *ritual_list_at_Qt3DRender__Render__Entity_ptr(
+    const QList<Qt3DRender::Render::Entity *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DRender::Render::Entity *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__Render__Entity_ptr(
+    QList<Qt3DRender::Render::Entity *> *self) {
+  delete self;
+}

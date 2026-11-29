@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -71,7 +73,16 @@ class Renderer(QSGRenderer):
   'releaseElement', 'setVisualizationMode',
   'hasVisualizationModeWithContinuousUpdate', 'mergedIndexElemSize',
   'useDepthBuffer', 'setStateForDepthPostPass'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's
+  QSGBatchRenderer::Renderer that Python can read are attributes, 26 in all:
+  'm_context', 'm_renderMode', 'm_nextRenderOrder', 'm_partialRebuild',
+  'm_partialRebuildRoot', 'm_forceNoDepthBuffer', 'm_vboPoolCost',
+  'm_iboPoolCost', 'm_rebuild', 'm_zRange', 'm_batchNodeThreshold',
+  'm_batchVertexThreshold', 'm_srbPoolThreshold', 'm_bufferPoolSizeLimit',
+  'm_minimumOrderPadding', 'm_visualizer', 'm_shaderManager',
+  'm_currentMaterial', 'm_currentProgram', 'm_currentClipState',
+  'm_resourceUpdates', 'm_ubufAlignment', 'm_uint32IndexForRhi', 'm_gstate',
+  'm_pstate', 'm_dummyTexture'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -138,6 +149,9 @@ class Renderer(QSGRenderer):
     QSGBatchRenderer::Renderer::setActiveRhiShader(QSGMaterialShader
     *program, ShaderManager::Shader *shader)': names
     'QSGBatchRenderer::ShaderManager::Shader', which has no cute class yet.
+  - Qt's 'reads the data member ShaderManager::Shader *
+    QSGBatchRenderer::Renderer::m_currentShader': gives
+    'ShaderManagerShader', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -197,12 +211,372 @@ class Renderer(QSGRenderer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBatchRenderer::Renderer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_context = Field()
+  m_renderMode = Field()
+  m_nextRenderOrder = Field()
+  m_partialRebuild = Field()
+  m_partialRebuildRoot = Field()
+  m_forceNoDepthBuffer = Field()
+  m_vboPoolCost = Field()
+  m_iboPoolCost = Field()
+  m_rebuild = Field()
+  m_zRange = Field()
+  m_batchNodeThreshold = Field()
+  m_batchVertexThreshold = Field()
+  m_srbPoolThreshold = Field()
+  m_bufferPoolSizeLimit = Field()
+  m_minimumOrderPadding = Field()
+  m_visualizer = Field()
+  m_shaderManager = Field()
+  m_currentMaterial = Field()
+  m_currentProgram = Field()
+  m_currentClipState = Field()
+  m_resourceUpdates = Field()
+  m_ubufAlignment = Field()
+  m_uint32IndexForRhi = Field()
+  m_gstate = Field()
+  m_pstate = Field()
+  m_dummyTexture = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QSGDefaultRenderContext]:
+    """
+    Reads Qt's data member 'QSGDefaultRenderContext *
+    QSGBatchRenderer::Renderer::m_context'.
+    """
+    #  reads the data member QSGDefaultRenderContext *
+    #      QSGBatchRenderer::Renderer::m_context
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer9m_context',
+    )
+    from . import QSGDefaultRenderContext
+    return QSGDefaultRenderContext._cuteAt(address)
+
+  @m_renderMode.GET
+  def _getM_renderMode(self) -> QSGRendererInterface.RenderMode:
+    """
+    Reads Qt's data member 'QSGRendererInterface::RenderMode
+    QSGBatchRenderer::Renderer::m_renderMode'.
+    """
+    #  reads the data member QSGRendererInterface::RenderMode
+    #      QSGBatchRenderer::Renderer::m_renderMode
+    return QSGRendererInterface.RenderMode(self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer12m_renderMode',
+    ))
+
+  @m_nextRenderOrder.GET
+  def _getM_nextRenderOrder(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGBatchRenderer::Renderer::m_nextRenderOrder'.
+    """
+    #  reads the data member int
+    #      QSGBatchRenderer::Renderer::m_nextRenderOrder
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer17m_nextRenderOrder',
+    )
+
+  @m_partialRebuild.GET
+  def _getM_partialRebuild(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSGBatchRenderer::Renderer::m_partialRebuild'.
+    """
+    #  reads the data member bool
+    #      QSGBatchRenderer::Renderer::m_partialRebuild
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer16m_partialRebuild',
+    )
+
+  @m_partialRebuildRoot.GET
+  def _getM_partialRebuildRoot(self) -> Optional[QSGNode]:
+    """
+    Reads Qt's data member 'QSGNode *
+    QSGBatchRenderer::Renderer::m_partialRebuildRoot'.
+    """
+    #  reads the data member QSGNode *
+    #      QSGBatchRenderer::Renderer::m_partialRebuildRoot
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer20m_partialRebuildRoot',
+    )
+    return QSGNode._cuteAt(address)
+
+  @m_forceNoDepthBuffer.GET
+  def _getM_forceNoDepthBuffer(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSGBatchRenderer::Renderer::m_forceNoDepthBuffer'.
+    """
+    #  reads the data member bool
+    #      QSGBatchRenderer::Renderer::m_forceNoDepthBuffer
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer20m_forceNoDepthBuffer',
+    )
+
+  @m_vboPoolCost.GET
+  def _getM_vboPoolCost(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QSGBatchRenderer::Renderer::m_vboPoolCost'.
+    """
+    #  reads the data member quint32
+    #      QSGBatchRenderer::Renderer::m_vboPoolCost
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer13m_vboPoolCost',
+    )
+
+  @m_iboPoolCost.GET
+  def _getM_iboPoolCost(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QSGBatchRenderer::Renderer::m_iboPoolCost'.
+    """
+    #  reads the data member quint32
+    #      QSGBatchRenderer::Renderer::m_iboPoolCost
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer13m_iboPoolCost',
+    )
+
+  @m_rebuild.GET
+  def _getM_rebuild(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGBatchRenderer::Renderer::m_rebuild'.
+    """
+    #  reads the data member uint QSGBatchRenderer::Renderer::m_rebuild
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer9m_rebuild',
+    )
+
+  @m_zRange.GET
+  def _getM_zRange(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGBatchRenderer::Renderer::m_zRange'.
+    """
+    #  reads the data member qreal QSGBatchRenderer::Renderer::m_zRange
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer8m_zRange',
+    )
+
+  @m_batchNodeThreshold.GET
+  def _getM_batchNodeThreshold(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGBatchRenderer::Renderer::m_batchNodeThreshold'.
+    """
+    #  reads the data member int
+    #      QSGBatchRenderer::Renderer::m_batchNodeThreshold
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer20m_batchNodeThreshold',
+    )
+
+  @m_batchVertexThreshold.GET
+  def _getM_batchVertexThreshold(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGBatchRenderer::Renderer::m_batchVertexThreshold'.
+    """
+    #  reads the data member int
+    #      QSGBatchRenderer::Renderer::m_batchVertexThreshold
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer22m_batchVertexThreshold',
+    )
+
+  @m_srbPoolThreshold.GET
+  def _getM_srbPoolThreshold(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGBatchRenderer::Renderer::m_srbPoolThreshold'.
+    """
+    #  reads the data member int
+    #      QSGBatchRenderer::Renderer::m_srbPoolThreshold
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer18m_srbPoolThreshold',
+    )
+
+  @m_bufferPoolSizeLimit.GET
+  def _getM_bufferPoolSizeLimit(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGBatchRenderer::Renderer::m_bufferPoolSizeLimit'.
+    """
+    #  reads the data member int
+    #      QSGBatchRenderer::Renderer::m_bufferPoolSizeLimit
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer21m_bufferPoolSizeLimit',
+    )
+
+  @m_minimumOrderPadding.GET
+  def _getM_minimumOrderPadding(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGBatchRenderer::Renderer::m_minimumOrderPadding'.
+    """
+    #  reads the data member int
+    #      QSGBatchRenderer::Renderer::m_minimumOrderPadding
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer21m_minimumOrderPadding',
+    )
+
+  @m_visualizer.GET
+  def _getM_visualizer(self) -> Optional[QSGBatchRenderer.Visualizer]:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::Visualizer *
+    QSGBatchRenderer::Renderer::m_visualizer'.
+    """
+    #  reads the data member Visualizer *
+    #      QSGBatchRenderer::Renderer::m_visualizer
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer12m_visualizer',
+    )
+    return QSGBatchRenderer.Visualizer._cuteAt(address)
+
+  @m_shaderManager.GET
+  def _getM_shaderManager(self) -> Optional[QSGBatchRenderer.ShaderManager]:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::ShaderManager *
+    QSGBatchRenderer::Renderer::m_shaderManager'.
+    """
+    #  reads the data member ShaderManager *
+    #      QSGBatchRenderer::Renderer::m_shaderManager
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer15m_shaderManager',
+    )
+    return QSGBatchRenderer.ShaderManager._cuteAt(address)
+
+  @m_currentMaterial.GET
+  def _getM_currentMaterial(self) -> Optional[QSGMaterial]:
+    """
+    Reads Qt's data member 'QSGMaterial *
+    QSGBatchRenderer::Renderer::m_currentMaterial'.
+    """
+    #  reads the data member QSGMaterial *
+    #      QSGBatchRenderer::Renderer::m_currentMaterial
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer17m_currentMaterial',
+    )
+    from . import QSGMaterial
+    return QSGMaterial._cuteAt(address)
+
+  @m_currentProgram.GET
+  def _getM_currentProgram(self) -> Optional[QSGMaterialShader]:
+    """
+    Reads Qt's data member 'QSGMaterialShader *
+    QSGBatchRenderer::Renderer::m_currentProgram'.
+    """
+    #  reads the data member QSGMaterialShader *
+    #      QSGBatchRenderer::Renderer::m_currentProgram
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer16m_currentProgram',
+    )
+    from . import QSGMaterialShader
+    return QSGMaterialShader._cuteAt(address)
+
+  @m_currentClipState.GET
+  def _getM_currentClipState(self) -> QSGBatchRenderer.ClipState:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::ClipState
+    QSGBatchRenderer::Renderer::m_currentClipState' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGBatchRenderer::Renderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member ClipState
+    #      QSGBatchRenderer::Renderer::m_currentClipState
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer18m_currentClipState',
+    )
+    return QSGBatchRenderer.ClipState._cuteInside(address, self)
+
+  @m_resourceUpdates.GET
+  def _getM_resourceUpdates(self) -> Optional[QRhiResourceUpdateBatch]:
+    """
+    Reads Qt's data member 'QRhiResourceUpdateBatch *
+    QSGBatchRenderer::Renderer::m_resourceUpdates'.
+    """
+    #  reads the data member QRhiResourceUpdateBatch *
+    #      QSGBatchRenderer::Renderer::m_resourceUpdates
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer17m_resourceUpdates',
+    )
+    from ..QtGui import QRhiResourceUpdateBatch
+    return QRhiResourceUpdateBatch._cuteAt(address)
+
+  @m_ubufAlignment.GET
+  def _getM_ubufAlignment(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGBatchRenderer::Renderer::m_ubufAlignment'.
+    """
+    #  reads the data member uint QSGBatchRenderer::Renderer::m_ubufAlignment
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer15m_ubufAlignment',
+    )
+
+  @m_uint32IndexForRhi.GET
+  def _getM_uint32IndexForRhi(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSGBatchRenderer::Renderer::m_uint32IndexForRhi'.
+    """
+    #  reads the data member bool
+    #      QSGBatchRenderer::Renderer::m_uint32IndexForRhi
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer19m_uint32IndexForRhi',
+    )
+
+  @m_gstate.GET
+  def _getM_gstate(self) -> QSGBatchRenderer.GraphicsState:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::GraphicsState
+    QSGBatchRenderer::Renderer::m_gstate' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSGBatchRenderer::Renderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member GraphicsState
+    #      QSGBatchRenderer::Renderer::m_gstate
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer8m_gstate',
+    )
+    return QSGBatchRenderer.GraphicsState._cuteInside(address, self)
+
+  @m_pstate.GET
+  def _getM_pstate(self) -> QSGBatchRenderer.RenderPassState:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::RenderPassState
+    QSGBatchRenderer::Renderer::m_pstate' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSGBatchRenderer::Renderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member RenderPassState
+    #      QSGBatchRenderer::Renderer::m_pstate
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer8m_pstate',
+    )
+    return QSGBatchRenderer.RenderPassState._cuteInside(address, self)
+
+  @m_dummyTexture.GET
+  def _getM_dummyTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture *
+    QSGBatchRenderer::Renderer::m_dummyTexture'.
+    """
+    #  reads the data member QRhiTexture *
+    #      QSGBatchRenderer::Renderer::m_dummyTexture
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer14m_dummyTexture',
+    )
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
 
   def hasVisualizationModeWithContinuousUpdate(self) -> bool:
     """
@@ -251,6 +625,427 @@ class Renderer(QSGRenderer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_context.SET
+  def _setM_context(self, value: QSGDefaultRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGDefaultRenderContext *
+    QSGBatchRenderer::Renderer::m_context'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSGDefaultRenderContext
+    if not isinstance(value, (QSGDefaultRenderContext, NoneType)):
+      raise TypeException(
+          'm_context', value, QSGDefaultRenderContext, NoneType)
+    #  writes the data member QSGDefaultRenderContext *
+    #      QSGBatchRenderer::Renderer::m_context
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer9m_context',
+        self._addressOf(value),
+    )
+
+  @m_renderMode.SET
+  def _setM_renderMode(self, value: QSGRendererInterface.RenderMode) -> None:
+    """
+    Writes Qt's data member 'QSGRendererInterface::RenderMode
+    QSGBatchRenderer::Renderer::m_renderMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGRendererInterface.RenderMode):
+      raise TypeException(
+          'm_renderMode', value, QSGRendererInterface.RenderMode)
+    #  writes the data member QSGRendererInterface::RenderMode
+    #      QSGBatchRenderer::Renderer::m_renderMode
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer12m_renderMode', value.value,
+    )
+
+  @m_nextRenderOrder.SET
+  def _setM_nextRenderOrder(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGBatchRenderer::Renderer::m_nextRenderOrder'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_nextRenderOrder', value, int)
+    #  writes the data member int
+    #      QSGBatchRenderer::Renderer::m_nextRenderOrder
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer17m_nextRenderOrder', value,
+    )
+
+  @m_partialRebuild.SET
+  def _setM_partialRebuild(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGBatchRenderer::Renderer::m_partialRebuild'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_partialRebuild', value, bool)
+    #  writes the data member bool
+    #      QSGBatchRenderer::Renderer::m_partialRebuild
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer16m_partialRebuild', value,
+    )
+
+  @m_partialRebuildRoot.SET
+  def _setM_partialRebuildRoot(self, value: QSGNode) -> None:
+    """
+    Writes Qt's data member 'QSGNode *
+    QSGBatchRenderer::Renderer::m_partialRebuildRoot'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGNode, NoneType)):
+      raise TypeException('m_partialRebuildRoot', value, QSGNode, NoneType)
+    #  writes the data member QSGNode *
+    #      QSGBatchRenderer::Renderer::m_partialRebuildRoot
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer20m_partialRebuildRoot',
+        self._addressOf(value, 'QSGNode'),
+    )
+
+  @m_forceNoDepthBuffer.SET
+  def _setM_forceNoDepthBuffer(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGBatchRenderer::Renderer::m_forceNoDepthBuffer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_forceNoDepthBuffer', value, bool)
+    #  writes the data member bool
+    #      QSGBatchRenderer::Renderer::m_forceNoDepthBuffer
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer20m_forceNoDepthBuffer',
+        value,
+    )
+
+  @m_vboPoolCost.SET
+  def _setM_vboPoolCost(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QSGBatchRenderer::Renderer::m_vboPoolCost'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_vboPoolCost', value, int)
+    #  writes the data member quint32
+    #      QSGBatchRenderer::Renderer::m_vboPoolCost
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer13m_vboPoolCost', value,
+    )
+
+  @m_iboPoolCost.SET
+  def _setM_iboPoolCost(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QSGBatchRenderer::Renderer::m_iboPoolCost'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_iboPoolCost', value, int)
+    #  writes the data member quint32
+    #      QSGBatchRenderer::Renderer::m_iboPoolCost
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer13m_iboPoolCost', value,
+    )
+
+  @m_rebuild.SET
+  def _setM_rebuild(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGBatchRenderer::Renderer::m_rebuild'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rebuild', value, int)
+    #  writes the data member uint QSGBatchRenderer::Renderer::m_rebuild
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer9m_rebuild', value,
+    )
+
+  @m_zRange.SET
+  def _setM_zRange(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSGBatchRenderer::Renderer::m_zRange'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zRange', value, int, float)
+    #  writes the data member qreal QSGBatchRenderer::Renderer::m_zRange
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer8m_zRange', value,
+    )
+
+  @m_batchNodeThreshold.SET
+  def _setM_batchNodeThreshold(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGBatchRenderer::Renderer::m_batchNodeThreshold'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_batchNodeThreshold', value, int)
+    #  writes the data member int
+    #      QSGBatchRenderer::Renderer::m_batchNodeThreshold
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer20m_batchNodeThreshold',
+        value,
+    )
+
+  @m_batchVertexThreshold.SET
+  def _setM_batchVertexThreshold(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGBatchRenderer::Renderer::m_batchVertexThreshold'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_batchVertexThreshold', value, int)
+    #  writes the data member int
+    #      QSGBatchRenderer::Renderer::m_batchVertexThreshold
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer22m_batchVertexThreshold',
+        value,
+    )
+
+  @m_srbPoolThreshold.SET
+  def _setM_srbPoolThreshold(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGBatchRenderer::Renderer::m_srbPoolThreshold'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_srbPoolThreshold', value, int)
+    #  writes the data member int
+    #      QSGBatchRenderer::Renderer::m_srbPoolThreshold
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer18m_srbPoolThreshold', value,
+    )
+
+  @m_bufferPoolSizeLimit.SET
+  def _setM_bufferPoolSizeLimit(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGBatchRenderer::Renderer::m_bufferPoolSizeLimit'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_bufferPoolSizeLimit', value, int)
+    #  writes the data member int
+    #      QSGBatchRenderer::Renderer::m_bufferPoolSizeLimit
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer21m_bufferPoolSizeLimit',
+        value,
+    )
+
+  @m_minimumOrderPadding.SET
+  def _setM_minimumOrderPadding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGBatchRenderer::Renderer::m_minimumOrderPadding'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_minimumOrderPadding', value, int)
+    #  writes the data member int
+    #      QSGBatchRenderer::Renderer::m_minimumOrderPadding
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer21m_minimumOrderPadding',
+        value,
+    )
+
+  @m_visualizer.SET
+  def _setM_visualizer(self, value: QSGBatchRenderer.Visualizer) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::Visualizer *
+    QSGBatchRenderer::Renderer::m_visualizer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGBatchRenderer.Visualizer, NoneType)):
+      raise TypeException(
+          'm_visualizer', value, QSGBatchRenderer.Visualizer, NoneType)
+    #  writes the data member Visualizer *
+    #      QSGBatchRenderer::Renderer::m_visualizer
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer12m_visualizer',
+        self._addressOf(value),
+    )
+
+  @m_shaderManager.SET
+  def _setM_shaderManager(
+      self,
+      value: QSGBatchRenderer.ShaderManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::ShaderManager *
+    QSGBatchRenderer::Renderer::m_shaderManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGBatchRenderer.ShaderManager, NoneType)):
+      raise TypeException(
+          'm_shaderManager', value, QSGBatchRenderer.ShaderManager, NoneType)
+    #  writes the data member ShaderManager *
+    #      QSGBatchRenderer::Renderer::m_shaderManager
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer15m_shaderManager',
+        self._addressOf(value),
+    )
+
+  @m_currentMaterial.SET
+  def _setM_currentMaterial(self, value: QSGMaterial) -> None:
+    """
+    Writes Qt's data member 'QSGMaterial *
+    QSGBatchRenderer::Renderer::m_currentMaterial'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSGMaterial
+    if not isinstance(value, (QSGMaterial, NoneType)):
+      raise TypeException('m_currentMaterial', value, QSGMaterial, NoneType)
+    #  writes the data member QSGMaterial *
+    #      QSGBatchRenderer::Renderer::m_currentMaterial
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer17m_currentMaterial',
+        self._addressOf(value),
+    )
+
+  @m_currentProgram.SET
+  def _setM_currentProgram(self, value: QSGMaterialShader) -> None:
+    """
+    Writes Qt's data member 'QSGMaterialShader *
+    QSGBatchRenderer::Renderer::m_currentProgram'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSGMaterialShader
+    if not isinstance(value, (QSGMaterialShader, NoneType)):
+      raise TypeException(
+          'm_currentProgram', value, QSGMaterialShader, NoneType)
+    #  writes the data member QSGMaterialShader *
+    #      QSGBatchRenderer::Renderer::m_currentProgram
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer16m_currentProgram',
+        self._addressOf(value),
+    )
+
+  @m_currentClipState.SET
+  def _setM_currentClipState(
+      self,
+      value: QSGBatchRenderer.ClipState,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::ClipState
+    QSGBatchRenderer::Renderer::m_currentClipState'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGBatchRenderer.ClipState):
+      raise TypeException(
+          'm_currentClipState', value, QSGBatchRenderer.ClipState)
+    #  writes the data member ClipState
+    #      QSGBatchRenderer::Renderer::m_currentClipState
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer18m_currentClipState',
+        self._valueOf(value),
+    )
+
+  @m_resourceUpdates.SET
+  def _setM_resourceUpdates(self, value: QRhiResourceUpdateBatch) -> None:
+    """
+    Writes Qt's data member 'QRhiResourceUpdateBatch *
+    QSGBatchRenderer::Renderer::m_resourceUpdates'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiResourceUpdateBatch
+    if not isinstance(value, (QRhiResourceUpdateBatch, NoneType)):
+      raise TypeException(
+          'm_resourceUpdates', value, QRhiResourceUpdateBatch, NoneType)
+    #  writes the data member QRhiResourceUpdateBatch *
+    #      QSGBatchRenderer::Renderer::m_resourceUpdates
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer17m_resourceUpdates',
+        self._addressOf(value),
+    )
+
+  @m_ubufAlignment.SET
+  def _setM_ubufAlignment(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGBatchRenderer::Renderer::m_ubufAlignment'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_ubufAlignment', value, int)
+    #  writes the data member uint
+    #      QSGBatchRenderer::Renderer::m_ubufAlignment
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer15m_ubufAlignment', value,
+    )
+
+  @m_uint32IndexForRhi.SET
+  def _setM_uint32IndexForRhi(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGBatchRenderer::Renderer::m_uint32IndexForRhi'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_uint32IndexForRhi', value, bool)
+    #  writes the data member bool
+    #      QSGBatchRenderer::Renderer::m_uint32IndexForRhi
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer19m_uint32IndexForRhi', value,
+    )
+
+  @m_gstate.SET
+  def _setM_gstate(self, value: QSGBatchRenderer.GraphicsState) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::GraphicsState
+    QSGBatchRenderer::Renderer::m_gstate'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGBatchRenderer.GraphicsState):
+      raise TypeException('m_gstate', value, QSGBatchRenderer.GraphicsState)
+    #  writes the data member GraphicsState
+    #      QSGBatchRenderer::Renderer::m_gstate
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer8m_gstate',
+        self._valueOf(value),
+    )
+
+  @m_pstate.SET
+  def _setM_pstate(self, value: QSGBatchRenderer.RenderPassState) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::RenderPassState
+    QSGBatchRenderer::Renderer::m_pstate'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGBatchRenderer.RenderPassState):
+      raise TypeException(
+          'm_pstate', value, QSGBatchRenderer.RenderPassState)
+    #  writes the data member RenderPassState
+    #      QSGBatchRenderer::Renderer::m_pstate
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer8m_pstate',
+        self._valueOf(value),
+    )
+
+  @m_dummyTexture.SET
+  def _setM_dummyTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QSGBatchRenderer::Renderer::m_dummyTexture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_dummyTexture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture *
+    #      QSGBatchRenderer::Renderer::m_dummyTexture
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer14m_dummyTexture',
+        self._addressOf(value),
+    )
 
   @overload(QRhiCommandBuffer, WAIT['QSGBatchRenderer.Batch'])
   @overload(QRhiCommandBuffer, NoneType)

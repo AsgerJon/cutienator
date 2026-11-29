@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -45,7 +48,10 @@ class QHostInfoLookupManager(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QHostInfoLookupManager that has a ritual and that
   Python can call so far, 5 names in all: 'clear', 'scheduleLookup',
   'abortLookup', 'lookupFinished', 'wasAborted'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QHostInfoLookupManager
+  that Python can read are attributes, 5 in all: 'currentLookups',
+  'postponedLookups', 'finishedLookups', 'abortedLookups', 'wasDeleted'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +98,16 @@ class QHostInfoLookupManager(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHostInfoLookupManager, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  currentLookups = Field()
+  postponedLookups = Field()
+  finishedLookups = Field()
+  abortedLookups = Field()
+  wasDeleted = Field()
 
   #  Virtual Variables
 
@@ -99,9 +115,171 @@ class QHostInfoLookupManager(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @currentLookups.GET
+  def _getCurrentLookups(self) -> QList[QHostInfoRunnable]:
+    """
+    Reads Qt's data member 'QList<QHostInfoRunnable *>
+    QHostInfoLookupManager::currentLookups' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QHostInfoLookupManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QHostInfoRunnable *>
+    #      QHostInfoLookupManager::currentLookups
+    address = self.uglySide.call(
+        'ritual_get_22QHostInfoLookupManager14currentLookups',
+    )
+    from . import QHostInfoRunnable
+    return QList[QHostInfoRunnable]._cuteInside(address, self)
+
+  @postponedLookups.GET
+  def _getPostponedLookups(self) -> QList[QHostInfoRunnable]:
+    """
+    Reads Qt's data member 'QList<QHostInfoRunnable *>
+    QHostInfoLookupManager::postponedLookups' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QHostInfoLookupManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QHostInfoRunnable *>
+    #      QHostInfoLookupManager::postponedLookups
+    address = self.uglySide.call(
+        'ritual_get_22QHostInfoLookupManager16postponedLookups',
+    )
+    from . import QHostInfoRunnable
+    return QList[QHostInfoRunnable]._cuteInside(address, self)
+
+  @finishedLookups.GET
+  def _getFinishedLookups(self) -> QList[QHostInfoRunnable]:
+    """
+    Reads Qt's data member 'QList<QHostInfoRunnable *>
+    QHostInfoLookupManager::finishedLookups' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QHostInfoLookupManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QHostInfoRunnable *>
+    #      QHostInfoLookupManager::finishedLookups
+    address = self.uglySide.call(
+        'ritual_get_22QHostInfoLookupManager15finishedLookups',
+    )
+    from . import QHostInfoRunnable
+    return QList[QHostInfoRunnable]._cuteInside(address, self)
+
+  @abortedLookups.GET
+  def _getAbortedLookups(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QHostInfoLookupManager::abortedLookups' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QHostInfoLookupManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<int>
+    #      QHostInfoLookupManager::abortedLookups
+    address = self.uglySide.call(
+        'ritual_get_22QHostInfoLookupManager14abortedLookups',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @wasDeleted.GET
+  def _getWasDeleted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHostInfoLookupManager::wasDeleted'.
+    """
+    #  reads the data member bool QHostInfoLookupManager::wasDeleted
+    return self.uglySide.call(
+        'ritual_get_22QHostInfoLookupManager10wasDeleted',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentLookups.SET
+  def _setCurrentLookups(self, value: QList[QHostInfoRunnable]) -> None:
+    """
+    Writes Qt's data member 'QList<QHostInfoRunnable *>
+    QHostInfoLookupManager::currentLookups'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QHostInfoRunnable
+    if isinstance(value, (list, tuple)):
+      value = QList[QHostInfoRunnable](value)
+    if not isinstance(value, QList[QHostInfoRunnable]):
+      raise TypeException('currentLookups', value, QList[QHostInfoRunnable])
+    #  writes the data member QList<QHostInfoRunnable *>
+    #      QHostInfoLookupManager::currentLookups
+    self.uglySide.call(
+        'ritual_set_22QHostInfoLookupManager14currentLookups',
+        self._valueOf(value),
+    )
+
+  @postponedLookups.SET
+  def _setPostponedLookups(self, value: QList[QHostInfoRunnable]) -> None:
+    """
+    Writes Qt's data member 'QList<QHostInfoRunnable *>
+    QHostInfoLookupManager::postponedLookups'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QHostInfoRunnable
+    if isinstance(value, (list, tuple)):
+      value = QList[QHostInfoRunnable](value)
+    if not isinstance(value, QList[QHostInfoRunnable]):
+      raise TypeException(
+          'postponedLookups', value, QList[QHostInfoRunnable])
+    #  writes the data member QList<QHostInfoRunnable *>
+    #      QHostInfoLookupManager::postponedLookups
+    self.uglySide.call(
+        'ritual_set_22QHostInfoLookupManager16postponedLookups',
+        self._valueOf(value),
+    )
+
+  @finishedLookups.SET
+  def _setFinishedLookups(self, value: QList[QHostInfoRunnable]) -> None:
+    """
+    Writes Qt's data member 'QList<QHostInfoRunnable *>
+    QHostInfoLookupManager::finishedLookups'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QHostInfoRunnable
+    if isinstance(value, (list, tuple)):
+      value = QList[QHostInfoRunnable](value)
+    if not isinstance(value, QList[QHostInfoRunnable]):
+      raise TypeException('finishedLookups', value, QList[QHostInfoRunnable])
+    #  writes the data member QList<QHostInfoRunnable *>
+    #      QHostInfoLookupManager::finishedLookups
+    self.uglySide.call(
+        'ritual_set_22QHostInfoLookupManager15finishedLookups',
+        self._valueOf(value),
+    )
+
+  @abortedLookups.SET
+  def _setAbortedLookups(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QHostInfoLookupManager::abortedLookups'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('abortedLookups', value, QList[int])
+    #  writes the data member QList<int>
+    #      QHostInfoLookupManager::abortedLookups
+    self.uglySide.call(
+        'ritual_set_22QHostInfoLookupManager14abortedLookups',
+        self._valueOf(value),
+    )
+
+  @wasDeleted.SET
+  def _setWasDeleted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHostInfoLookupManager::wasDeleted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('wasDeleted', value, bool)
+    #  writes the data member bool QHostInfoLookupManager::wasDeleted
+    self.uglySide.call(
+        'ritual_set_22QHostInfoLookupManager10wasDeleted', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

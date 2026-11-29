@@ -12,7 +12,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +44,10 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QHttpServerWebSocketUpgradeResponse that has a
   ritual and that Python can call so far, 7 names in all: 'swap', 'type',
   'denyStatus', 'denyMessage', 'accept', 'deny', 'passToNext'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QHttpServerWebSocketUpgradeResponse that Python can read are attributes, 3
+  in all: 'responseType', 'errorStatus', 'errorMessage'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,6 +67,9 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
     &QHttpServerWebSocketUpgradeResponse::operator=(
     QHttpServerWebSocketUpgradeResponse &&other)': assignment: Python binds a
     name and has no operator for it.
+  - Qt's 'reads the data member void *
+    QHttpServerWebSocketUpgradeResponse::reserved': gives 'void', which has
+    no cute class yet.
 
   What has no ritual
   ------------------
@@ -237,12 +245,62 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpServerWebSocketUpgradeResponse, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  responseType = Field()
+  errorStatus = Field()
+  errorMessage = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @responseType.GET
+  def _getResponseType(self) -> ResponseType:
+    """
+    Reads Qt's data member 'QHttpServerWebSocketUpgradeResponse::ResponseType
+    QHttpServerWebSocketUpgradeResponse::responseType'.
+    """
+    #  reads the data member ResponseType
+    #      QHttpServerWebSocketUpgradeResponse::responseType
+    return QHttpServerWebSocketUpgradeResponse.ResponseType(
+        self.uglySide.call(
+            'ritual_get_35QHttpServerWebSocketUpgradeResponse12responseType',
+        ))
+
+  @errorStatus.GET
+  def _getErrorStatus(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QHttpServerWebSocketUpgradeResponse::errorStatus'.
+    """
+    #  reads the data member int
+    #      QHttpServerWebSocketUpgradeResponse::errorStatus
+    return self.uglySide.call(
+        'ritual_get_35QHttpServerWebSocketUpgradeResponse11errorStatus',
+    )
+
+  @errorMessage.GET
+  def _getErrorMessage(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QHttpServerWebSocketUpgradeResponse::errorMessage' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QHttpServerWebSocketUpgradeResponse. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QHttpServerWebSocketUpgradeResponse::errorMessage
+    address = self.uglySide.call(
+        'ritual_get_35QHttpServerWebSocketUpgradeResponse12errorMessage',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def type(self) -> ResponseType:
     """
@@ -304,6 +362,57 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @responseType.SET
+  def _setResponseType(self, value: ResponseType) -> None:
+    """
+    Writes Qt's data member
+    'QHttpServerWebSocketUpgradeResponse::ResponseType
+    QHttpServerWebSocketUpgradeResponse::responseType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QHttpServerWebSocketUpgradeResponse.ResponseType):
+      raise TypeException(
+          'responseType', value, QHttpServerWebSocketUpgradeResponse.ResponseType)
+    #  writes the data member ResponseType
+    #      QHttpServerWebSocketUpgradeResponse::responseType
+    self.uglySide.call(
+        'ritual_set_35QHttpServerWebSocketUpgradeResponse12responseType',
+        value.value,
+    )
+
+  @errorStatus.SET
+  def _setErrorStatus(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QHttpServerWebSocketUpgradeResponse::errorStatus'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('errorStatus', value, int)
+    #  writes the data member int
+    #      QHttpServerWebSocketUpgradeResponse::errorStatus
+    self.uglySide.call(
+        'ritual_set_35QHttpServerWebSocketUpgradeResponse11errorStatus',
+        value,
+    )
+
+  @errorMessage.SET
+  def _setErrorMessage(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QHttpServerWebSocketUpgradeResponse::errorMessage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('errorMessage', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QHttpServerWebSocketUpgradeResponse::errorMessage
+    self.uglySide.call(
+        'ritual_set_35QHttpServerWebSocketUpgradeResponse12errorMessage',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,6 +420,18 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHttpServerWebSocketUpgradeResponse:
+    """
+    Gives a new QHttpServerWebSocketUpgradeResponse made by Qt's copy
+    constructor: a C++ QHttpServerWebSocketUpgradeResponse of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QHttpServerWebSocketUpgradeResponse(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpServerWebSocketUpgradeResponse:
+    """As '__copy__': C++ copies a QHttpServerWebSocketUpgradeResponse whole."""
+    return QHttpServerWebSocketUpgradeResponse(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

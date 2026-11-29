@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -51,7 +53,10 @@ class QNmeaSimulatedReader(QObject, QNmeaReader):
   Every function of Qt's QNmeaSimulatedReader that has a ritual and that
   Python can call so far, 4 names in all: 'metaObject', 'readAvailableData',
   'timerEvent', 'simulatePendingUpdate'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QNmeaSimulatedReader that Python can read are attributes, 3
+  in all: 'm_nextLine', 'm_currTimerId', 'm_hasValidDateTime'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,12 +124,55 @@ class QNmeaSimulatedReader(QObject, QNmeaReader):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNmeaSimulatedReader, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_nextLine = Field()
+  m_currTimerId = Field()
+  m_hasValidDateTime = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nextLine.GET
+  def _getM_nextLine(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QNmeaSimulatedReader::m_nextLine' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QNmeaSimulatedReader. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QNmeaSimulatedReader::m_nextLine
+    address = self.uglySide.call(
+        'ritual_get_20QNmeaSimulatedReader10m_nextLine',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_currTimerId.GET
+  def _getM_currTimerId(self) -> int:
+    """
+    Reads Qt's data member 'int QNmeaSimulatedReader::m_currTimerId'.
+    """
+    #  reads the data member int QNmeaSimulatedReader::m_currTimerId
+    return self.uglySide.call(
+        'ritual_get_20QNmeaSimulatedReader13m_currTimerId',
+    )
+
+  @m_hasValidDateTime.GET
+  def _getM_hasValidDateTime(self) -> bool:
+    """
+    Reads Qt's data member 'bool QNmeaSimulatedReader::m_hasValidDateTime'.
+    """
+    #  reads the data member bool QNmeaSimulatedReader::m_hasValidDateTime
+    return self.uglySide.call(
+        'ritual_get_20QNmeaSimulatedReader18m_hasValidDateTime',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -150,6 +198,47 @@ class QNmeaSimulatedReader(QObject, QNmeaReader):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nextLine.SET
+  def _setM_nextLine(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QNmeaSimulatedReader::m_nextLine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_nextLine', value, QByteArray)
+    #  writes the data member QByteArray QNmeaSimulatedReader::m_nextLine
+    self.uglySide.call(
+        'ritual_set_20QNmeaSimulatedReader10m_nextLine',
+        self._valueOf(value),
+    )
+
+  @m_currTimerId.SET
+  def _setM_currTimerId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QNmeaSimulatedReader::m_currTimerId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currTimerId', value, int)
+    #  writes the data member int QNmeaSimulatedReader::m_currTimerId
+    self.uglySide.call(
+        'ritual_set_20QNmeaSimulatedReader13m_currTimerId', value,
+    )
+
+  @m_hasValidDateTime.SET
+  def _setM_hasValidDateTime(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QNmeaSimulatedReader::m_hasValidDateTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasValidDateTime', value, bool)
+    #  writes the data member bool QNmeaSimulatedReader::m_hasValidDateTime
+    self.uglySide.call(
+        'ritual_set_20QNmeaSimulatedReader18m_hasValidDateTime', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

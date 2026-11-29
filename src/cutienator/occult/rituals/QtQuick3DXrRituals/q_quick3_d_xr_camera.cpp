@@ -415,3 +415,35 @@ void ritual_own_ZN16QQuick3DXrCamera10itemChangeEN14QQuick3DObject10ItemChangeER
       change,
       *data);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QQuick3DXrCamera::m_clipNear
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuick3DXrCamera10m_clipNear(QQuick3DXrCamera *self) {
+  return self->m_clipNear;
+}
+
+//  writes the data member float QQuick3DXrCamera::m_clipNear
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DXrCamera10m_clipNear(
+    QQuick3DXrCamera *self,
+    float value) {
+  self->m_clipNear = value;
+}
+
+//  reads the data member float QQuick3DXrCamera::m_clipFar
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuick3DXrCamera9m_clipFar(QQuick3DXrCamera *self) {
+  return self->m_clipFar;
+}
+
+//  writes the data member float QQuick3DXrCamera::m_clipFar
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DXrCamera9m_clipFar(
+    QQuick3DXrCamera *self,
+    float value) {
+  self->m_clipFar = value;
+}

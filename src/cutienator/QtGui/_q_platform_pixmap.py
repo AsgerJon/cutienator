@@ -8,11 +8,14 @@ QPlatformPixmap binding of the Qt C++
 #  lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -20,7 +23,7 @@ from ..QtCore import Qt, QSharedData
 from . import QPaintDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRect
   from . import QBitmap, QColor, QImage, QImageReader, QPaintEngine, QPixmap
@@ -53,23 +56,23 @@ class QPlatformPixmap(QSharedData):
   -----------
 
   Every function of Qt's QPlatformPixmap that has a ritual and that Python
-  can call so far, 32 names in all: 'createCompatiblePlatformPixmap',
+  can call so far, 33 names in all: 'createCompatiblePlatformPixmap',
   'resize', 'fromImage', 'fromImageInPlace', 'fromImageReader', 'fromFile',
-  'copy', 'scroll', 'metric', 'fill', 'mask', 'setMask', 'hasAlphaChannel',
-  'transformed', 'toImage', 'paintEngine', 'serialNumber', 'pixelType',
-  'classId', 'devicePixelRatio', 'setDevicePixelRatio', 'buffer', 'width',
-  'height', 'colorCount', 'depth', 'isNull', 'cacheKey', 'create',
-  'setSerialNumber', 'setDetachNumber', 'callDestructionHooks'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'fromData', 'copy', 'scroll', 'metric', 'fill', 'mask', 'setMask',
+  'hasAlphaChannel', 'transformed', 'toImage', 'paintEngine', 'serialNumber',
+  'pixelType', 'classId', 'devicePixelRatio', 'setDevicePixelRatio',
+  'buffer', 'width', 'height', 'colorCount', 'depth', 'isNull', 'cacheKey',
+  'create', 'setSerialNumber', 'setDetachNumber', 'callDestructionHooks'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlatformPixmap that Python can read are attributes, 9 in all: 'w', 'h',
+  'd', 'is_null', 'detach_no', 'type', 'id', 'ser_no', 'is_cached'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPlatformPixmap::~QPlatformPixmap()': the destructor: Python never
     removes a C++ QPlatformPixmap.
-  - Qt's 'bool QPlatformPixmap::fromData(const uchar *buffer, uint len, const
-    char *format, Qt::ImageConversionFlags flags)': names 'uchar', which has
-    no cute class yet.
 
   What to expect
   --------------
@@ -82,9 +85,6 @@ class QPlatformPixmap(QSharedData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPlatformPixmap.
-  - Each name of Qt's QPlatformPixmap that has no cute function yet,
-    'fromData', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QPlatformPixmap, each a class in here as in
@@ -315,12 +315,101 @@ class QPlatformPixmap(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformPixmap, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  w = Field()
+  h = Field()
+  d = Field()
+  is_null = Field()
+  detach_no = Field()
+  type = Field()
+  id = Field()
+  ser_no = Field()
+  is_cached = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @w.GET
+  def _getW(self) -> int:
+    """
+    Reads Qt's data member 'int QPlatformPixmap::w'.
+    """
+    #  reads the data member int QPlatformPixmap::w
+    return self.uglySide.call('ritual_get_15QPlatformPixmap1w')
+
+  @h.GET
+  def _getH(self) -> int:
+    """
+    Reads Qt's data member 'int QPlatformPixmap::h'.
+    """
+    #  reads the data member int QPlatformPixmap::h
+    return self.uglySide.call('ritual_get_15QPlatformPixmap1h')
+
+  @d.GET
+  def _getD(self) -> int:
+    """
+    Reads Qt's data member 'int QPlatformPixmap::d'.
+    """
+    #  reads the data member int QPlatformPixmap::d
+    return self.uglySide.call('ritual_get_15QPlatformPixmap1d')
+
+  @is_null.GET
+  def _getIs_null(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlatformPixmap::is_null'.
+    """
+    #  reads the data member bool QPlatformPixmap::is_null
+    return self.uglySide.call('ritual_get_15QPlatformPixmap7is_null')
+
+  @detach_no.GET
+  def _getDetach_no(self) -> int:
+    """
+    Reads Qt's data member 'int QPlatformPixmap::detach_no'.
+    """
+    #  reads the data member int QPlatformPixmap::detach_no
+    return self.uglySide.call('ritual_get_15QPlatformPixmap9detach_no')
+
+  @type.GET
+  def _getType(self) -> PixelType:
+    """
+    Reads Qt's data member 'QPlatformPixmap::PixelType
+    QPlatformPixmap::type'.
+    """
+    #  reads the data member PixelType QPlatformPixmap::type
+    return QPlatformPixmap.PixelType(self.uglySide.call(
+        'ritual_get_15QPlatformPixmap4type',
+    ))
+
+  @id.GET
+  def _getId(self) -> int:
+    """
+    Reads Qt's data member 'int QPlatformPixmap::id'.
+    """
+    #  reads the data member int QPlatformPixmap::id
+    return self.uglySide.call('ritual_get_15QPlatformPixmap2id')
+
+  @ser_no.GET
+  def _getSer_no(self) -> int:
+    """
+    Reads Qt's data member 'int QPlatformPixmap::ser_no'.
+    """
+    #  reads the data member int QPlatformPixmap::ser_no
+    return self.uglySide.call('ritual_get_15QPlatformPixmap6ser_no')
+
+  @is_cached.GET
+  def _getIs_cached(self) -> int:
+    """
+    Reads Qt's data member 'uint QPlatformPixmap::is_cached'.
+    """
+    #  reads the data member uint QPlatformPixmap::is_cached
+    return self.uglySide.call('ritual_get_15QPlatformPixmap9is_cached')
 
   def createCompatiblePlatformPixmap(self) -> Optional[QPlatformPixmap]:
     """
@@ -622,6 +711,106 @@ class QPlatformPixmap(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @w.SET
+  def _setW(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPlatformPixmap::w'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('w', value, int)
+    #  writes the data member int QPlatformPixmap::w
+    self.uglySide.call('ritual_set_15QPlatformPixmap1w', value)
+
+  @h.SET
+  def _setH(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPlatformPixmap::h'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('h', value, int)
+    #  writes the data member int QPlatformPixmap::h
+    self.uglySide.call('ritual_set_15QPlatformPixmap1h', value)
+
+  @d.SET
+  def _setD(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPlatformPixmap::d'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('d', value, int)
+    #  writes the data member int QPlatformPixmap::d
+    self.uglySide.call('ritual_set_15QPlatformPixmap1d', value)
+
+  @is_null.SET
+  def _setIs_null(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlatformPixmap::is_null'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('is_null', value, bool)
+    #  writes the data member bool QPlatformPixmap::is_null
+    self.uglySide.call('ritual_set_15QPlatformPixmap7is_null', value)
+
+  @detach_no.SET
+  def _setDetach_no(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPlatformPixmap::detach_no'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('detach_no', value, int)
+    #  writes the data member int QPlatformPixmap::detach_no
+    self.uglySide.call('ritual_set_15QPlatformPixmap9detach_no', value)
+
+  @type.SET
+  def _setType(self, value: PixelType) -> None:
+    """
+    Writes Qt's data member 'QPlatformPixmap::PixelType
+    QPlatformPixmap::type'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QPlatformPixmap.PixelType):
+      raise TypeException('type', value, QPlatformPixmap.PixelType)
+    #  writes the data member PixelType QPlatformPixmap::type
+    self.uglySide.call('ritual_set_15QPlatformPixmap4type', value.value)
+
+  @id.SET
+  def _setId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPlatformPixmap::id'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('id', value, int)
+    #  writes the data member int QPlatformPixmap::id
+    self.uglySide.call('ritual_set_15QPlatformPixmap2id', value)
+
+  @ser_no.SET
+  def _setSer_no(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPlatformPixmap::ser_no'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('ser_no', value, int)
+    #  writes the data member int QPlatformPixmap::ser_no
+    self.uglySide.call('ritual_set_15QPlatformPixmap6ser_no', value)
+
+  @is_cached.SET
+  def _setIs_cached(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPlatformPixmap::is_cached'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('is_cached', value, int)
+    #  writes the data member uint QPlatformPixmap::is_cached
+    self.uglySide.call('ritual_set_15QPlatformPixmap9is_cached', value)
+
   @overload(QBitmap)
   def setMask(self, mask: QBitmap) -> None:
     """
@@ -902,6 +1091,46 @@ class QPlatformPixmap(QSharedData):
         filename, self._bytesOf(format), flags.value,
     )
 
+  @overload(list, int, str, Qt.ImageConversionFlags)
+  @overload(list, int, NoneType, Qt.ImageConversionFlags)
+  def fromData(
+      self,
+      buffer: list,
+      len: int,
+      format: Optional[str],
+      flags: Qt.ImageConversionFlags,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QPlatformPixmap::fromData(const uchar *buffer, uint len,
+    const char *format, Qt::ImageConversionFlags flags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplatformpixmap.html#fromData
+
+    Parameters
+    ----------
+
+    buffer : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    len : int
+      Passed on as it is.
+
+    format : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    flags : Qt.ImageConversionFlags
+      Passed on as its number.
+    """
+    #  bool QPlatformPixmap::fromData(const uchar *buffer, uint len, const
+    #      char *format, Qt::ImageConversionFlags flags)
+    buffer = (ctypes.c_ubyte * len(buffer))(*buffer)
+    return self.uglySide.call(
+        'ritual_ZN15QPlatformPixmap8fromDataEPKhjPKc6QFlagsIN2Qt19ImageConv'
+        'ersionFlagEE',
+        ctypes.addressof(buffer), len, self._bytesOf(format), flags.value,
+    )
+
   @overload(THIS, QRect)
   @overload(NoneType, QRect)
   def copy(self, data: Optional[QPlatformPixmap], rect: QRect) -> None:
@@ -1003,16 +1232,3 @@ class QPlatformPixmap(QSharedData):
     """
     #  void QPlatformPixmap::callDestructionHooks()
     self.uglySide.call('ritual_ZN15QPlatformPixmap20callDestructionHooksEv')
-
-  @staticmethod
-  def fromData(*__, **_) -> Never:
-    """
-    Qt's 'bool QPlatformPixmap::fromData(const uchar *buffer, uint len, const
-    char *format, Qt::ImageConversionFlags flags)': names 'uchar', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformPixmap.fromData' has no cute function yet. Qt's 'bool "
-        "QPlatformPixmap::fromData(const uchar *buffer, uint len, const "
-        "char *format, Qt::ImageConversionFlags flags)': names 'uchar', "
-        "which has no cute class yet.")

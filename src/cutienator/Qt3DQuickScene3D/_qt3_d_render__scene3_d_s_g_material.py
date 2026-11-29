@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtQuick import QSGMaterial
@@ -50,7 +52,9 @@ class Scene3DSGMaterial(QSGMaterial):
   Every function of Qt's Qt3DRender::Scene3DSGMaterial that has a ritual and
   that Python can call so far, 4 names in all: 'setTexture', 'texture',
   'show', 'visible'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  Qt3DRender::Scene3DSGMaterial that Python can read are attributes, 2 in
+  all: 'm_texture', 'm_visible'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -91,12 +95,43 @@ class Scene3DSGMaterial(QSGMaterial):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Scene3DSGMaterial, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_texture = Field()
+  m_visible = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QSGTexture]:
+    """
+    Reads Qt's data member 'QSGTexture *
+    Qt3DRender::Scene3DSGMaterial::m_texture'.
+    """
+    #  reads the data member QSGTexture *
+    #      Qt3DRender::Scene3DSGMaterial::m_texture
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender17Scene3DSGMaterial9m_texture',
+    )
+    from ..QtQuick import QSGTexture
+    return QSGTexture._cuteAt(address)
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DRender::Scene3DSGMaterial::m_visible'.
+    """
+    #  reads the data member bool Qt3DRender::Scene3DSGMaterial::m_visible
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender17Scene3DSGMaterial9m_visible',
+    )
 
   def texture(self) -> Optional[QSGTexture]:
     """
@@ -134,6 +169,36 @@ class Scene3DSGMaterial(QSGMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.SET
+  def _setM_texture(self, value: QSGTexture) -> None:
+    """
+    Writes Qt's data member 'QSGTexture *
+    Qt3DRender::Scene3DSGMaterial::m_texture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGTexture
+    if not isinstance(value, (QSGTexture, NoneType)):
+      raise TypeException('m_texture', value, QSGTexture, NoneType)
+    #  writes the data member QSGTexture *
+    #      Qt3DRender::Scene3DSGMaterial::m_texture
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17Scene3DSGMaterial9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DRender::Scene3DSGMaterial::m_visible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool Qt3DRender::Scene3DSGMaterial::m_visible
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17Scene3DSGMaterial9m_visible', value,
+    )
 
   @overload(QSGTexture)
   @overload(NoneType)

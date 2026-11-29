@@ -2273,3 +2273,27 @@ void ritual_own_ZN17QComboBoxListView10paintEventEP11QPaintEvent(
 
 #endif  // QT_CONFIG(combobox)
 #endif  // QT_CONFIG(combobox)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(combobox)
+#if QT_CONFIG(combobox)
+
+//  reads the data member QComboBox * QComboBoxListView::combo
+extern "C" Q_DECL_EXPORT
+QComboBox *ritual_get_17QComboBoxListView5combo(QComboBoxListView *self) {
+  return self->combo;
+}
+
+//  writes the data member QComboBox * QComboBoxListView::combo
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QComboBoxListView5combo(
+    QComboBoxListView *self,
+    QComboBox *value) {
+  self->combo = value;
+}
+
+#endif  // QT_CONFIG(combobox)
+#endif  // QT_CONFIG(combobox)

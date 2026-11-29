@@ -59,3 +59,15 @@ void ritual_drop_QtMetaContainerPrivate_AssociativeConstIterator__QtMetaContaine
     QtMetaContainerPrivate::AssociativeConstIterator::pointer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtMetaContainerPrivate::AssociativeConstIterator::AssociativeConstIterato
+//      r(const QtMetaContainerPrivate::AssociativeConstIterator &other)
+extern "C" Q_DECL_EXPORT
+QtMetaContainerPrivate::AssociativeConstIterator *ritual_ZN22QtMetaContainerPrivate24AssociativeConstIteratorC1ERKS0_(
+    const QtMetaContainerPrivate::AssociativeConstIterator *other) {
+  return new QtMetaContainerPrivate::AssociativeConstIterator(*other);
+}

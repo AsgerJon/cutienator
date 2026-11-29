@@ -202,6 +202,18 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCoapPrivateKey:
+    """
+    Gives a new QCoapPrivateKey made by Qt's copy constructor: a C++
+    QCoapPrivateKey of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCoapPrivateKey(self)
+
+  def __deepcopy__(self, memo: dict) -> QCoapPrivateKey:
+    """As '__copy__': C++ copies a QCoapPrivateKey whole."""
+    return QCoapPrivateKey(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

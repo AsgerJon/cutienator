@@ -15,16 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import QQuickImageBasePrivate
+from . import QQuickBorderImage, QQuickImageBasePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QRectF, QSize, QSizeF
-  from . import QQuickBorderImage, QQuickScaleGrid
+  from . import QQuickScaleGrid
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,7 +55,11 @@ class QQuickBorderImagePrivate(QQuickImageBasePrivate):
 
   Every function of Qt's QQuickBorderImagePrivate that has a ritual and that
   Python can call so far, 3 names in all: 'q_func', 'getScaleGrid',
-  'calculateRects'. It can be made from Python, in 1 way; see '__init__'.
+  'calculateRects'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickBorderImagePrivate that Python can read are
+  attributes, 6 in all: 'sciurl', 'border', 'horizontalTileMode',
+  'verticalTileMode', 'pixmapChanged', 'sciReply'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -305,6 +311,17 @@ class QQuickBorderImagePrivate(QQuickImageBasePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickBorderImagePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  sciurl = Field()
+  border = Field()
+  horizontalTileMode = Field()
+  verticalTileMode = Field()
+  pixmapChanged = Field()
+  sciReply = Field()
 
   #  Virtual Variables
 
@@ -312,9 +329,184 @@ class QQuickBorderImagePrivate(QQuickImageBasePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sciurl.GET
+  def _getSciurl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickBorderImagePrivate::sciurl' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickBorderImagePrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QUrl QQuickBorderImagePrivate::sciurl
+    address = self.uglySide.call(
+        'ritual_get_24QQuickBorderImagePrivate6sciurl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @border.GET
+  def _getBorder(self) -> Optional[QQuickScaleGrid]:
+    """
+    Reads Qt's data member 'QQuickScaleGrid *
+    QQuickBorderImagePrivate::border'.
+    """
+    #  reads the data member QQuickScaleGrid *
+    #      QQuickBorderImagePrivate::border
+    address = self.uglySide.call(
+        'ritual_get_24QQuickBorderImagePrivate6border',
+    )
+    from . import QQuickScaleGrid
+    return QQuickScaleGrid._cuteAt(address)
+
+  @horizontalTileMode.GET
+  def _getHorizontalTileMode(self) -> QQuickBorderImage.TileMode:
+    """
+    Reads Qt's data member 'QQuickBorderImage::TileMode
+    QQuickBorderImagePrivate::horizontalTileMode'.
+    """
+    #  reads the data member QQuickBorderImage::TileMode
+    #      QQuickBorderImagePrivate::horizontalTileMode
+    return QQuickBorderImage.TileMode(self.uglySide.call(
+        'ritual_get_24QQuickBorderImagePrivate18horizontalTileMode',
+    ))
+
+  @verticalTileMode.GET
+  def _getVerticalTileMode(self) -> QQuickBorderImage.TileMode:
+    """
+    Reads Qt's data member 'QQuickBorderImage::TileMode
+    QQuickBorderImagePrivate::verticalTileMode'.
+    """
+    #  reads the data member QQuickBorderImage::TileMode
+    #      QQuickBorderImagePrivate::verticalTileMode
+    return QQuickBorderImage.TileMode(self.uglySide.call(
+        'ritual_get_24QQuickBorderImagePrivate16verticalTileMode',
+    ))
+
+  @pixmapChanged.GET
+  def _getPixmapChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickBorderImagePrivate::pixmapChanged'.
+    """
+    #  reads the data member bool QQuickBorderImagePrivate::pixmapChanged
+    return self.uglySide.call(
+        'ritual_get_24QQuickBorderImagePrivate13pixmapChanged',
+    )
+
+  @sciReply.GET
+  def _getSciReply(self) -> Optional[QNetworkReply]:
+    """
+    Reads Qt's data member 'QNetworkReply *
+    QQuickBorderImagePrivate::sciReply'.
+    """
+    #  reads the data member QNetworkReply *
+    #      QQuickBorderImagePrivate::sciReply
+    address = self.uglySide.call(
+        'ritual_get_24QQuickBorderImagePrivate8sciReply',
+    )
+    from ..QtNetwork import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sciurl.SET
+  def _setSciurl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickBorderImagePrivate::sciurl'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('sciurl', value, QUrl)
+    #  writes the data member QUrl QQuickBorderImagePrivate::sciurl
+    self.uglySide.call(
+        'ritual_set_24QQuickBorderImagePrivate6sciurl', self._valueOf(value),
+    )
+
+  @border.SET
+  def _setBorder(self, value: QQuickScaleGrid) -> None:
+    """
+    Writes Qt's data member 'QQuickScaleGrid *
+    QQuickBorderImagePrivate::border'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickScaleGrid
+    if not isinstance(value, (QQuickScaleGrid, NoneType)):
+      raise TypeException('border', value, QQuickScaleGrid, NoneType)
+    #  writes the data member QQuickScaleGrid *
+    #      QQuickBorderImagePrivate::border
+    self.uglySide.call(
+        'ritual_set_24QQuickBorderImagePrivate6border',
+        self._addressOf(value),
+    )
+
+  @horizontalTileMode.SET
+  def _setHorizontalTileMode(
+      self,
+      value: QQuickBorderImage.TileMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickBorderImage::TileMode
+    QQuickBorderImagePrivate::horizontalTileMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickBorderImage.TileMode):
+      raise TypeException(
+          'horizontalTileMode', value, QQuickBorderImage.TileMode)
+    #  writes the data member QQuickBorderImage::TileMode
+    #      QQuickBorderImagePrivate::horizontalTileMode
+    self.uglySide.call(
+        'ritual_set_24QQuickBorderImagePrivate18horizontalTileMode',
+        value.value,
+    )
+
+  @verticalTileMode.SET
+  def _setVerticalTileMode(self, value: QQuickBorderImage.TileMode) -> None:
+    """
+    Writes Qt's data member 'QQuickBorderImage::TileMode
+    QQuickBorderImagePrivate::verticalTileMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickBorderImage.TileMode):
+      raise TypeException(
+          'verticalTileMode', value, QQuickBorderImage.TileMode)
+    #  writes the data member QQuickBorderImage::TileMode
+    #      QQuickBorderImagePrivate::verticalTileMode
+    self.uglySide.call(
+        'ritual_set_24QQuickBorderImagePrivate16verticalTileMode',
+        value.value,
+    )
+
+  @pixmapChanged.SET
+  def _setPixmapChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickBorderImagePrivate::pixmapChanged'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pixmapChanged', value, bool)
+    #  writes the data member bool QQuickBorderImagePrivate::pixmapChanged
+    self.uglySide.call(
+        'ritual_set_24QQuickBorderImagePrivate13pixmapChanged', value,
+    )
+
+  @sciReply.SET
+  def _setSciReply(self, value: QNetworkReply) -> None:
+    """
+    Writes Qt's data member 'QNetworkReply *
+    QQuickBorderImagePrivate::sciReply'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QNetworkReply
+    if not isinstance(value, (QNetworkReply, NoneType)):
+      raise TypeException('sciReply', value, QNetworkReply, NoneType)
+    #  writes the data member QNetworkReply *
+    #      QQuickBorderImagePrivate::sciReply
+    self.uglySide.call(
+        'ritual_set_24QQuickBorderImagePrivate8sciReply',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -381,7 +573,6 @@ class QQuickBorderImagePrivate(QQuickImageBasePrivate):
     address = self.uglySide.call(
         'ritual_ZN24QQuickBorderImagePrivate6q_funcEv',
     )
-    from . import QQuickBorderImage
     return QQuickBorderImage._cuteAt(address)
 
   def getScaleGrid(self) -> Optional[QQuickScaleGrid]:

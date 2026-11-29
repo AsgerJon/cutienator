@@ -106,3 +106,37 @@ bool ritual_take_QTextureFileHandler(
     void *call) {
   return static_cast<CuteQTextureFileHandler *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QIODevice * QTextureFileHandler::m_device
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_19QTextureFileHandler8m_device(
+    QTextureFileHandler *self) {
+  return self->m_device;
+}
+
+//  writes the data member QIODevice * QTextureFileHandler::m_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextureFileHandler8m_device(
+    QTextureFileHandler *self,
+    QIODevice *value) {
+  self->m_device = value;
+}
+
+//  reads the data member QByteArray QTextureFileHandler::m_logName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QTextureFileHandler9m_logName(
+    QTextureFileHandler *self) {
+  return &self->m_logName;
+}
+
+//  writes the data member QByteArray QTextureFileHandler::m_logName
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextureFileHandler9m_logName(
+    QTextureFileHandler *self,
+    const QByteArray *value) {
+  self->m_logName = *value;
+}

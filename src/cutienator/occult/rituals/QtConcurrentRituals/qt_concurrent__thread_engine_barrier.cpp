@@ -178,3 +178,28 @@ bool ritual_ZN12QtConcurrent19ThreadEngineBarrier17releaseUnlessLastEv(
 #endif  // !defined(QT_NO_CONCURRENT) || defined(Q_QDOC)
 
 #endif  // !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
+#include <QtCore/qatomic.h>
+
+//  reads the data member QAtomicInt QtConcurrent::ThreadEngineBarrier::count
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_12QtConcurrent19ThreadEngineBarrier5count(
+    QtConcurrent::ThreadEngineBarrier *self) {
+  return &self->count;
+}
+
+//  writes the data member QAtomicInt
+//      QtConcurrent::ThreadEngineBarrier::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtConcurrent19ThreadEngineBarrier5count(
+    QtConcurrent::ThreadEngineBarrier *self,
+    const QAtomicInt *value) {
+  self->count = *value;
+}
+
+#endif  // !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)

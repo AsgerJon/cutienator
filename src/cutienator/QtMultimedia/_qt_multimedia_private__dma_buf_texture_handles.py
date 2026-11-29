@@ -15,13 +15,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QVideoFrameTexturesHandles
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from ..QtGui import QRhi
 else:
@@ -50,9 +53,11 @@ class DmaBufTextureHandles(QVideoFrameTexturesHandles):
   -----------
 
   Every function of Qt's QtMultimediaPrivate::DmaBufTextureHandles that has a
-  ritual and that Python can call so far, 1 name in all: 'textureHandle'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  ritual and that Python can call so far, 1 name in all: 'textureHandle'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QtMultimediaPrivate::DmaBufTextureHandles that Python can read are
+  attributes, 3 in all: 'm_rhi', 'm_glContext', 'm_nPlanes'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,9 +86,6 @@ class DmaBufTextureHandles(QVideoFrameTexturesHandles):
   - A function giving a QtMultimediaPrivate::DmaBufTextureHandles back gives
     a copy the ritual made for Python, in a new cute
     QtMultimediaPrivate::DmaBufTextureHandles.
-  - Each name of Qt's QtMultimediaPrivate::DmaBufTextureHandles that has no
-    cute function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,12 +112,62 @@ class DmaBufTextureHandles(QVideoFrameTexturesHandles):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtMultimediaPrivate::DmaBufTextureHandles, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_rhi = Field()
+  m_glContext = Field()
+  m_nPlanes = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi &
+    QtMultimediaPrivate::DmaBufTextureHandles::m_rhi'.
+    """
+    #  reads the data member QRhi &
+    #      QtMultimediaPrivate::DmaBufTextureHandles::m_rhi
+    address = self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate20DmaBufTextureHandles5m_rhi',
+    )
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_glContext.GET
+  def _getM_glContext(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext *
+    QtMultimediaPrivate::DmaBufTextureHandles::m_glContext'.
+    """
+    #  reads the data member QOpenGLContext *const
+    #      QtMultimediaPrivate::DmaBufTextureHandles::m_glContext
+    address = self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate20DmaBufTextureHandles11m_glContex'
+        't',
+    )
+    from ..QtGui import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @m_nPlanes.GET
+  def _getM_nPlanes(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QtMultimediaPrivate::DmaBufTextureHandles::m_nPlanes'.
+    """
+    #  reads the data member const int
+    #      QtMultimediaPrivate::DmaBufTextureHandles::m_nPlanes
+    return self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate20DmaBufTextureHandles9m_nPlanes',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,27 +181,46 @@ class DmaBufTextureHandles(QVideoFrameTexturesHandles):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> DmaBufTextureHandles:
+    """
+    Gives a new QtMultimediaPrivate::DmaBufTextureHandles made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::DmaBufTextureHandles of its own,
+    which Python owns, holding what this one holds.
+    """
+    return DmaBufTextureHandles(self)
+
+  def __deepcopy__(self, memo: dict) -> DmaBufTextureHandles:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::DmaBufTextureHandles whole."""
+    return DmaBufTextureHandles(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: DmaBufTextureHandles) -> None:
     """
-    Qt's
-    'QtMultimediaPrivate::DmaBufTextureHandles::DmaBufTextureHandles(QRhi
-    &rhi, QOpenGLContext *glContext, int nPlanes, std::array<GLuint, 4>
-    textures, std::shared_ptr<void> parentKeepAlive)': takes a type Python
-    has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::DmaBufTextureHandles::DmaBufTextureHandles(const
+    QtMultimediaPrivate::DmaBufTextureHandles &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-dmabuftexturehandles.html
+
+    Parameters
+    ----------
+
+    other : DmaBufTextureHandles
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::DmaBufTextureHandles, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QtMultimediaPrivate.DmaBufTextureHandles.__init__' has no cute "
-        "function yet. Qt's "
-        "'QtMultimediaPrivate::DmaBufTextureHandles::DmaBufTextureHandles(QR"
-        "hi &rhi, QOpenGLContext *glContext, int nPlanes, "
-        "std::array<GLuint, 4> textures, std::shared_ptr<void> "
-        "parentKeepAlive)': takes a type Python has no way to hand over yet."
-    )
+    #  QtMultimediaPrivate::DmaBufTextureHandles::DmaBufTextureHandles(const
+    #      QtMultimediaPrivate::DmaBufTextureHandles &other)
+    self._noteCreation(DmaBufTextureHandles, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate20DmaBufTextureHandlesC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

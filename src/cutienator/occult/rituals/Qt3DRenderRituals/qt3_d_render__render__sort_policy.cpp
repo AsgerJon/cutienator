@@ -51,3 +51,24 @@ void ritual_drop_Qt3DRender_Render_SortPolicy__QList_Qt3DRender_QSortPolicy_Sort
     QList<Qt3DRender::QSortPolicy::SortType> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<Qt3DRender::QSortPolicy::SortType>
+//      Qt3DRender::Render::SortPolicy::m_sortTypes
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QSortPolicy::SortType> *ritual_get_10Qt3DRender6Render10SortPolicy11m_sortTypes(
+    Qt3DRender::Render::SortPolicy *self) {
+  return &self->m_sortTypes;
+}
+
+//  writes the data member QList<Qt3DRender::QSortPolicy::SortType>
+//      Qt3DRender::Render::SortPolicy::m_sortTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render10SortPolicy11m_sortTypes(
+    Qt3DRender::Render::SortPolicy *self,
+    const QList<Qt3DRender::QSortPolicy::SortType> *value) {
+  self->m_sortTypes = *value;
+}

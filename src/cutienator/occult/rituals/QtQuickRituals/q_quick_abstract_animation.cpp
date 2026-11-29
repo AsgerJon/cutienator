@@ -665,3 +665,47 @@ void ritual_own_ZN23QQuickAbstractAnimation9setTargetERK12QQmlProperty(
     const QQmlProperty *a0) {
   self->QQuickAbstractAnimation::setTarget(*a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQuickAbstractAnimation *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickAbstractAnimation *> *ritual_list_make_QQuickAbstractAnimation_ptr() {
+  return new QList<QQuickAbstractAnimation *>();
+}
+
+//  void QList<QQuickAbstractAnimation *>::append(const
+//      QQuickAbstractAnimation * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickAbstractAnimation_ptr(
+    QList<QQuickAbstractAnimation *> *self,
+    QQuickAbstractAnimation *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickAbstractAnimation *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickAbstractAnimation_ptr(
+    const QList<QQuickAbstractAnimation *> *self) {
+  return self->size();
+}
+
+//  const QQuickAbstractAnimation * &QList<QQuickAbstractAnimation
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickAbstractAnimation *ritual_list_at_QQuickAbstractAnimation_ptr(
+    const QList<QQuickAbstractAnimation *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickAbstractAnimation *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickAbstractAnimation_ptr(
+    QList<QQuickAbstractAnimation *> *self) {
+  delete self;
+}

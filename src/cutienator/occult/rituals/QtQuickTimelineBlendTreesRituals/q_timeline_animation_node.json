@@ -46,6 +46,34 @@
     ],
     "ritual_ZN22QTimelineAnimationNode21updateAnimationTargetEv": [
       "nothing", "address"
+    ],
+    "ritual_get_22QTimelineAnimationNode11m_animation": [
+      "address", "address"
+    ],
+    "ritual_set_22QTimelineAnimationNode11m_animation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QTimelineAnimationNode10m_timeline": ["address", "address"],
+    "ritual_set_22QTimelineAnimationNode10m_timeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QTimelineAnimationNode14m_currentFrame": [
+      "double", "address"
+    ],
+    "ritual_set_22QTimelineAnimationNode14m_currentFrame": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QTimelineAnimationNode30m_animationDestroyedConnection": [
+      "address", "address"
+    ],
+    "ritual_set_22QTimelineAnimationNode30m_animationDestroyedConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QTimelineAnimationNode29m_timelineDestroyedConnection": [
+      "address", "address"
+    ],
+    "ritual_set_22QTimelineAnimationNode29m_timelineDestroyedConnection": [
+      "nothing", "address", "address"
     ]
   }
 }

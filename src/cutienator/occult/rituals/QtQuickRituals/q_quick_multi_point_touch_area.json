@@ -164,6 +164,84 @@
     ],
     "ritual_drop_QQuickMultiPointTouchArea__QQmlListProperty_QQuickTouchPoint": [
       "nothing", "address"
+    ],
+    "ritual_get_25QQuickMultiPointTouchArea16_touchPrototypes": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickMultiPointTouchArea16_touchPrototypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickMultiPointTouchArea12_touchPoints": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickMultiPointTouchArea12_touchPoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickMultiPointTouchArea20_releasedTouchPoints": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickMultiPointTouchArea20_releasedTouchPoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickMultiPointTouchArea19_pressedTouchPoints": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickMultiPointTouchArea19_pressedTouchPoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickMultiPointTouchArea17_movedTouchPoints": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickMultiPointTouchArea17_movedTouchPoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickMultiPointTouchArea19_minimumTouchPoints": [
+      "int", "address"
+    ],
+    "ritual_set_25QQuickMultiPointTouchArea19_minimumTouchPoints": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuickMultiPointTouchArea19_maximumTouchPoints": [
+      "int", "address"
+    ],
+    "ritual_set_25QQuickMultiPointTouchArea19_maximumTouchPoints": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuickMultiPointTouchArea28_lastFilterableTouchPointIds": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickMultiPointTouchArea28_lastFilterableTouchPointIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickMultiPointTouchArea19_mouseQpaTouchPoint": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickMultiPointTouchArea19_mouseQpaTouchPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickMultiPointTouchArea17_touchMouseDevice": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickMultiPointTouchArea17_touchMouseDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickMultiPointTouchArea9_mousePos": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickMultiPointTouchArea9_mousePos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickMultiPointTouchArea11_stealMouse": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickMultiPointTouchArea11_stealMouse": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickMultiPointTouchArea13_mouseEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickMultiPointTouchArea13_mouseEnabled": [
+      "nothing", "address", "bool"
     ]
   }
 }

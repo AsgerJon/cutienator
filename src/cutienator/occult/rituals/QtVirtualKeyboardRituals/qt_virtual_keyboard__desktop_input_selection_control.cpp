@@ -364,3 +364,240 @@ bool ritual_own_ZN17QtVirtualKeyboard28DesktopInputSelectionControl11eventFilter
       object,
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qimage.h>
+#include <QtCore/qpoint.h>
+#include <QtGui/qevent.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QVirtualKeyboardInputContext *
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_inputContext
+extern "C" Q_DECL_EXPORT
+QVirtualKeyboardInputContext *ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl14m_inputContext(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return self->m_inputContext;
+}
+
+//  writes the data member QVirtualKeyboardInputContext *
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_inputContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl14m_inputContext(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    QVirtualKeyboardInputContext *value) {
+  self->m_inputContext = value;
+}
+
+//  reads the data member QImage
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_handleImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl13m_handleImage(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return &self->m_handleImage;
+}
+
+//  writes the data member QImage
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_handleImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl13m_handleImage(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    const QImage *value) {
+  self->m_handleImage = *value;
+}
+
+//  reads the data member unsigned int
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_handleState
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl13m_handleState(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return self->m_handleState;
+}
+
+//  writes the data member unsigned int
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_handleState
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl13m_handleState(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    unsigned int value) {
+  self->m_handleState = value;
+}
+
+//  reads the data member unsigned int
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_currentDragHandle
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl19m_currentDragHandle(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return self->m_currentDragHandle;
+}
+
+//  writes the data member unsigned int
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_currentDragHandle
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl19m_currentDragHandle(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    unsigned int value) {
+  self->m_currentDragHandle = value;
+}
+
+//  reads the data member unsigned int
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_enabled
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl9m_enabled(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member unsigned int
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl9m_enabled(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    unsigned int value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member unsigned int
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_anchorHandleVisibl
+//      e
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl21m_anchorHandleVisible(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return self->m_anchorHandleVisible;
+}
+
+//  writes the data member unsigned int
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_anchorHandleVisibl
+//      e
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl21m_anchorHandleVisible(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    unsigned int value) {
+  self->m_anchorHandleVisible = value;
+}
+
+//  reads the data member unsigned int
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_cursorHandleVisibl
+//      e
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl21m_cursorHandleVisible(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return self->m_cursorHandleVisible;
+}
+
+//  writes the data member unsigned int
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_cursorHandleVisibl
+//      e
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl21m_cursorHandleVisible(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    unsigned int value) {
+  self->m_cursorHandleVisible = value;
+}
+
+//  reads the data member unsigned int
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_eventFilterEnabled
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl20m_eventFilterEnabled(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return self->m_eventFilterEnabled;
+}
+
+//  writes the data member unsigned int
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_eventFilterEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl20m_eventFilterEnabled(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    unsigned int value) {
+  self->m_eventFilterEnabled = value;
+}
+
+//  reads the data member QPoint
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_otherSelectionPoin
+//      t
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl21m_otherSelectionPoint(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return &self->m_otherSelectionPoint;
+}
+
+//  writes the data member QPoint
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_otherSelectionPoin
+//      t
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl21m_otherSelectionPoint(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    const QPoint *value) {
+  self->m_otherSelectionPoint = *value;
+}
+
+//  reads the data member QList<QMouseEvent *>
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_eventQueue
+extern "C" Q_DECL_EXPORT
+QList<QMouseEvent *> *ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl12m_eventQueue(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return &self->m_eventQueue;
+}
+
+//  writes the data member QList<QMouseEvent *>
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_eventQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl12m_eventQueue(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    const QList<QMouseEvent *> *value) {
+  self->m_eventQueue = *value;
+}
+
+//  reads the data member QPoint QtVirtualKeyboard::DesktopInputSelectionCont
+//      rol::m_distanceBetweenMouseAndCursor
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl31m_distanceBetweenMouseAndCursor(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return &self->m_distanceBetweenMouseAndCursor;
+}
+
+//  writes the data member QPoint QtVirtualKeyboard::DesktopInputSelectionCon
+//      trol::m_distanceBetweenMouseAndCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl31m_distanceBetweenMouseAndCursor(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    const QPoint *value) {
+  self->m_distanceBetweenMouseAndCursor = *value;
+}
+
+//  reads the data member QPoint QtVirtualKeyboard::DesktopInputSelectionCont
+//      rol::m_handleDragStartedPosition
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl27m_handleDragStartedPosition(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return &self->m_handleDragStartedPosition;
+}
+
+//  writes the data member QPoint QtVirtualKeyboard::DesktopInputSelectionCon
+//      trol::m_handleDragStartedPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl27m_handleDragStartedPosition(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    const QPoint *value) {
+  self->m_handleDragStartedPosition = *value;
+}
+
+//  reads the data member QSize
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_handleWindowSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl18m_handleWindowSize(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self) {
+  return &self->m_handleWindowSize;
+}
+
+//  writes the data member QSize
+//      QtVirtualKeyboard::DesktopInputSelectionControl::m_handleWindowSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl18m_handleWindowSize(
+    QtVirtualKeyboard::DesktopInputSelectionControl *self,
+    const QSize *value) {
+  self->m_handleWindowSize = *value;
+}

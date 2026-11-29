@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
@@ -41,7 +43,9 @@ class QAbstractHttpServerPrivate(QObjectPrivate):
   Every function of Qt's QAbstractHttpServerPrivate that has a ritual and
   that Python can call so far, 2 names in all: 'q_func',
   'restartHeartbeatTimer'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QAbstractHttpServerPrivate that Python
+  can read are attributes, 4 in all: 'h2Configuration', 'configuration',
+  'requestFilter', 'totalConnections'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,6 +99,15 @@ class QAbstractHttpServerPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractHttpServerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  h2Configuration = Field()
+  configuration = Field()
+  requestFilter = Field()
+  totalConnections = Field()
 
   #  Virtual Variables
 
@@ -102,9 +115,135 @@ class QAbstractHttpServerPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @h2Configuration.GET
+  def _getH2Configuration(self) -> QHttp2Configuration:
+    """
+    Reads Qt's data member 'QHttp2Configuration
+    QAbstractHttpServerPrivate::h2Configuration' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstractHttpServerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHttp2Configuration
+    #      QAbstractHttpServerPrivate::h2Configuration
+    address = self.uglySide.call(
+        'ritual_get_26QAbstractHttpServerPrivate15h2Configuration',
+    )
+    from ..QtNetwork import QHttp2Configuration
+    return QHttp2Configuration._cuteInside(address, self)
+
+  @configuration.GET
+  def _getConfiguration(self) -> QHttpServerConfiguration:
+    """
+    Reads Qt's data member 'QHttpServerConfiguration
+    QAbstractHttpServerPrivate::configuration' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstractHttpServerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHttpServerConfiguration
+    #      QAbstractHttpServerPrivate::configuration
+    address = self.uglySide.call(
+        'ritual_get_26QAbstractHttpServerPrivate13configuration',
+    )
+    from . import QHttpServerConfiguration
+    return QHttpServerConfiguration._cuteInside(address, self)
+
+  @requestFilter.GET
+  def _getRequestFilter(self) -> QHttpServerRequestFilter:
+    """
+    Reads Qt's data member 'QHttpServerRequestFilter
+    QAbstractHttpServerPrivate::requestFilter' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstractHttpServerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHttpServerRequestFilter
+    #      QAbstractHttpServerPrivate::requestFilter
+    address = self.uglySide.call(
+        'ritual_get_26QAbstractHttpServerPrivate13requestFilter',
+    )
+    from . import QHttpServerRequestFilter
+    return QHttpServerRequestFilter._cuteInside(address, self)
+
+  @totalConnections.GET
+  def _getTotalConnections(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QAbstractHttpServerPrivate::totalConnections'.
+    """
+    #  reads the data member quint32
+    #      QAbstractHttpServerPrivate::totalConnections
+    return self.uglySide.call(
+        'ritual_get_26QAbstractHttpServerPrivate16totalConnections',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @h2Configuration.SET
+  def _setH2Configuration(self, value: QHttp2Configuration) -> None:
+    """
+    Writes Qt's data member 'QHttp2Configuration
+    QAbstractHttpServerPrivate::h2Configuration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QHttp2Configuration
+    if not isinstance(value, QHttp2Configuration):
+      raise TypeException('h2Configuration', value, QHttp2Configuration)
+    #  writes the data member QHttp2Configuration
+    #      QAbstractHttpServerPrivate::h2Configuration
+    self.uglySide.call(
+        'ritual_set_26QAbstractHttpServerPrivate15h2Configuration',
+        self._valueOf(value),
+    )
+
+  @configuration.SET
+  def _setConfiguration(self, value: QHttpServerConfiguration) -> None:
+    """
+    Writes Qt's data member 'QHttpServerConfiguration
+    QAbstractHttpServerPrivate::configuration'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QHttpServerConfiguration
+    if not isinstance(value, QHttpServerConfiguration):
+      raise TypeException('configuration', value, QHttpServerConfiguration)
+    #  writes the data member QHttpServerConfiguration
+    #      QAbstractHttpServerPrivate::configuration
+    self.uglySide.call(
+        'ritual_set_26QAbstractHttpServerPrivate13configuration',
+        self._valueOf(value),
+    )
+
+  @requestFilter.SET
+  def _setRequestFilter(self, value: QHttpServerRequestFilter) -> None:
+    """
+    Writes Qt's data member 'QHttpServerRequestFilter
+    QAbstractHttpServerPrivate::requestFilter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QHttpServerRequestFilter
+    if not isinstance(value, QHttpServerRequestFilter):
+      raise TypeException('requestFilter', value, QHttpServerRequestFilter)
+    #  writes the data member QHttpServerRequestFilter
+    #      QAbstractHttpServerPrivate::requestFilter
+    self.uglySide.call(
+        'ritual_set_26QAbstractHttpServerPrivate13requestFilter',
+        self._valueOf(value),
+    )
+
+  @totalConnections.SET
+  def _setTotalConnections(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QAbstractHttpServerPrivate::totalConnections'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('totalConnections', value, int)
+    #  writes the data member quint32
+    #      QAbstractHttpServerPrivate::totalConnections
+    self.uglySide.call(
+        'ritual_set_26QAbstractHttpServerPrivate16totalConnections', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

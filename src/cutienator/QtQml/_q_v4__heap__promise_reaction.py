@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -48,12 +50,15 @@ class PromiseReaction(QV4.Heap.Object, QV4.Heap.PromiseReactionData):
   Every function of Qt's QV4::Heap::PromiseReaction that has a ritual and
   that Python can call so far, 2 names in all: 'markObjects',
   'triggerWithValue'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QV4::Heap::PromiseReaction that Python can read are attributes, 1 in all:
+  'type'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 2 leans on 'QV4.
+  3 of the 5 functions Qt declares: 2 leans on 'QV4; 1 the compiler refuses
+  its ritual as it would be written here.
 
   What to expect
   --------------
@@ -67,8 +72,8 @@ class PromiseReaction(QV4.Heap.Object, QV4.Heap.PromiseReactionData):
     is as in C++.
   - Python never removes the C++ QV4::Heap::PromiseReaction.
   - Each name of Qt's QV4::Heap::PromiseReaction that has no cute function
-    yet, 'createFulfillReaction', 'createRejectReaction', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'createFulfillReaction', 'createRejectReaction', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Heap::PromiseReaction, each a class in
@@ -146,6 +151,12 @@ class PromiseReaction(QV4.Heap.Object, QV4.Heap.PromiseReactionData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::PromiseReaction, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  type = Field()
 
   #  Virtual Variables
 
@@ -153,9 +164,34 @@ class PromiseReaction(QV4.Heap.Object, QV4.Heap.PromiseReactionData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.GET
+  def _getType(self) -> Type:
+    """
+    Reads Qt's data member 'QV4::Heap::PromiseReaction::Type
+    QV4::Heap::PromiseReaction::type'.
+    """
+    #  reads the data member Type QV4::Heap::PromiseReaction::type
+    return PromiseReaction.Type(self.uglySide.call(
+        'ritual_get_3QV44Heap15PromiseReaction4type',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QV4::Heap::PromiseReaction::Type
+    QV4::Heap::PromiseReaction::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, PromiseReaction.Type):
+      raise TypeException('type', value, PromiseReaction.Type)
+    #  writes the data member Type QV4::Heap::PromiseReaction::type
+    self.uglySide.call(
+        'ritual_set_3QV44Heap15PromiseReaction4type', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,6 +204,19 @@ class PromiseReaction(QV4.Heap.Object, QV4.Heap.PromiseReactionData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::PromiseReaction::PromiseReaction()': the compiler
+    refuses its ritual as it would be written here: call to deleted function
+    'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.PromiseReaction.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::PromiseReaction::PromiseReaction()': the compiler "
+        "refuses its ritual as it would be written here: call to deleted "
+        "function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

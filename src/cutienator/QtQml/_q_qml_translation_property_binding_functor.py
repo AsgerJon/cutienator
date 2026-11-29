@@ -15,10 +15,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlTranslationPropertyBindingFunctorBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlTranslationPropertyBindingFunctor(QQmlTranslationPropertyBindingFunctorBase):
@@ -39,9 +50,10 @@ class QQmlTranslationPropertyBindingFunctor(QQmlTranslationPropertyBindingFuncto
   What exists
   -----------
 
-  No function of Qt's QQmlTranslationPropertyBindingFunctor yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QQmlTranslationPropertyBindingFunctor yet. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlTranslationPropertyBindingFunctor that Python can read are attributes,
+  1 in all: 'binding'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +84,6 @@ class QQmlTranslationPropertyBindingFunctor(QQmlTranslationPropertyBindingFuncto
   - A function giving a QQmlTranslationPropertyBindingFunctor back gives a
     copy the ritual made for Python, in a new cute
     QQmlTranslationPropertyBindingFunctor.
-  - Each name of Qt's QQmlTranslationPropertyBindingFunctor that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +108,13 @@ class QQmlTranslationPropertyBindingFunctor(QQmlTranslationPropertyBindingFuncto
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTranslationPropertyBindingFunctor, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  binding = Field()
 
   #  Virtual Variables
 
@@ -106,9 +122,39 @@ class QQmlTranslationPropertyBindingFunctor(QQmlTranslationPropertyBindingFuncto
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @binding.GET
+  def _getBinding(self) -> Optional[QV4.CompiledData.Binding]:
+    """
+    Reads Qt's data member 'const QV4::CompiledData::Binding *
+    QQmlTranslationPropertyBindingFunctor::binding'.
+    """
+    #  reads the data member const QV4::CompiledData::Binding *
+    #      QQmlTranslationPropertyBindingFunctor::binding
+    address = self.uglySide.call(
+        'ritual_get_37QQmlTranslationPropertyBindingFunctor7binding',
+    )
+    return QV4.CompiledData.Binding._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @binding.SET
+  def _setBinding(self, value: QV4.CompiledData.Binding) -> None:
+    """
+    Writes Qt's data member 'const QV4::CompiledData::Binding *
+    QQmlTranslationPropertyBindingFunctor::binding'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.CompiledData.Binding, NoneType)):
+      raise TypeException(
+          'binding', value, QV4.CompiledData.Binding, NoneType)
+    #  writes the data member const QV4::CompiledData::Binding *
+    #      QQmlTranslationPropertyBindingFunctor::binding
+    self.uglySide.call(
+        'ritual_set_37QQmlTranslationPropertyBindingFunctor7binding',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,28 +164,48 @@ class QQmlTranslationPropertyBindingFunctor(QQmlTranslationPropertyBindingFuncto
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlTranslationPropertyBindingFunctor:
+    """
+    Gives a new QQmlTranslationPropertyBindingFunctor made by Qt's copy
+    constructor: a C++ QQmlTranslationPropertyBindingFunctor of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QQmlTranslationPropertyBindingFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlTranslationPropertyBindingFunctor:
+    """As '__copy__': C++ copies a QQmlTranslationPropertyBindingFunctor whole."""
+    return QQmlTranslationPropertyBindingFunctor(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QQmlTranslationPropertyBindingFunctor) -> None:
     """
-    Qt's 'QQmlTranslationPropertyBindingFunctor::
+    Notes what was given, for Qt's 'QQmlTranslationPropertyBindingFunctor::
     QQmlTranslationPropertyBindingFunctor(const
-    QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit, const
-    QV4::CompiledData::Binding *binding)': names
-    'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
-    yet.
+    QQmlTranslationPropertyBindingFunctor &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltranslationpropertybindingfunctor.html
+
+    Parameters
+    ----------
+
+    other : QQmlTranslationPropertyBindingFunctor
+      Passed on as a value: Qt reads the C++
+      QQmlTranslationPropertyBindingFunctor, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QQmlTranslationPropertyBindingFunctor.__init__' has no cute "
-        "function yet. Qt's "
-        "'QQmlTranslationPropertyBindingFunctor::QQmlTranslationPropertyBind"
-        "ingFunctor(const QQmlRefPointer<QV4::ExecutableCompilationUnit> "
-        "&compilationUnit, const QV4::CompiledData::Binding *binding)': "
-        "names 'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has "
-        "no cute class yet.")
+    #  QQmlTranslationPropertyBindingFunctor::
+    #      QQmlTranslationPropertyBindingFunctor(const
+    #      QQmlTranslationPropertyBindingFunctor &other)
+    self._noteCreation(
+        QQmlTranslationPropertyBindingFunctor, lambda: Rituals.call(
+            'ritual_ZN37QQmlTranslationPropertyBindingFunctorC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

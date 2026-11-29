@@ -16,9 +16,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtGui import QFontDatabase
 from . import QDialogPrivate, QFontDialog
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,6 +58,14 @@ class QFontDialogPrivate(QDialogPrivate):
   'getFont', 'writingSystemHighlighted', 'updateSampleFont',
   'retranslateStrings', 'canBeNativeDialog', 'setVisible', 'initHelper',
   'helperPrepareShow'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QFontDialogPrivate that Python can read are
+  attributes, 27 in all: 'familyAccel', 'familyEdit', 'styleAccel',
+  'styleEdit', 'sizeAccel', 'sizeEdit', 'effects', 'strikeout', 'underline',
+  'color', 'sample', 'sampleEdit', 'writingSystemAccel',
+  'writingSystemCombo', 'buttonLayout', 'effectsLayout', 'sampleLayout',
+  'sampleEditLayout', 'buttonBox', 'family', 'writingSystem', 'style',
+  'size', 'smoothScalable', 'selectedFont', 'memberToDisconnectOnClose',
+  'optionsExplicitlySet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +74,15 @@ class QFontDialogPrivate(QDialogPrivate):
     Python what 'QFontDialog *QFontDialogPrivate::q_func()' takes.
   - Qt's 'QFontDialogPrivate::~QFontDialogPrivate()': the destructor: Python
     never removes a C++ QFontDialogPrivate.
+  - Qt's 'reads the data member QFontListView *
+    QFontDialogPrivate::familyList': gives 'QFontListView', which has no cute
+    class yet.
+  - Qt's 'reads the data member QFontListView *
+    QFontDialogPrivate::styleList': gives 'QFontListView', which has no cute
+    class yet.
+  - Qt's 'reads the data member QFontListView *
+    QFontDialogPrivate::sizeList': gives 'QFontListView', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -164,12 +184,346 @@ class QFontDialogPrivate(QDialogPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFontDialogPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  familyAccel = Field()
+  familyEdit = Field()
+  styleAccel = Field()
+  styleEdit = Field()
+  sizeAccel = Field()
+  sizeEdit = Field()
+  effects = Field()
+  strikeout = Field()
+  underline = Field()
+  color = Field()
+  sample = Field()
+  sampleEdit = Field()
+  writingSystemAccel = Field()
+  writingSystemCombo = Field()
+  buttonLayout = Field()
+  effectsLayout = Field()
+  sampleLayout = Field()
+  sampleEditLayout = Field()
+  buttonBox = Field()
+  family = Field()
+  writingSystem = Field()
+  style = Field()
+  size = Field()
+  smoothScalable = Field()
+  selectedFont = Field()
+  memberToDisconnectOnClose = Field()
+  optionsExplicitlySet = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @familyAccel.GET
+  def _getFamilyAccel(self) -> Optional[QLabel]:
+    """
+    Reads Qt's data member 'QLabel * QFontDialogPrivate::familyAccel'.
+    """
+    #  reads the data member QLabel * QFontDialogPrivate::familyAccel
+    address = self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate11familyAccel',
+    )
+    from . import QLabel
+    return QLabel._cuteAt(address)
+
+  @familyEdit.GET
+  def _getFamilyEdit(self) -> Optional[QLineEdit]:
+    """
+    Reads Qt's data member 'QLineEdit * QFontDialogPrivate::familyEdit'.
+    """
+    #  reads the data member QLineEdit * QFontDialogPrivate::familyEdit
+    address = self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate10familyEdit',
+    )
+    from . import QLineEdit
+    return QLineEdit._cuteAt(address)
+
+  @styleAccel.GET
+  def _getStyleAccel(self) -> Optional[QLabel]:
+    """
+    Reads Qt's data member 'QLabel * QFontDialogPrivate::styleAccel'.
+    """
+    #  reads the data member QLabel * QFontDialogPrivate::styleAccel
+    address = self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate10styleAccel',
+    )
+    from . import QLabel
+    return QLabel._cuteAt(address)
+
+  @styleEdit.GET
+  def _getStyleEdit(self) -> Optional[QLineEdit]:
+    """
+    Reads Qt's data member 'QLineEdit * QFontDialogPrivate::styleEdit'.
+    """
+    #  reads the data member QLineEdit * QFontDialogPrivate::styleEdit
+    address = self.uglySide.call('ritual_get_18QFontDialogPrivate9styleEdit')
+    from . import QLineEdit
+    return QLineEdit._cuteAt(address)
+
+  @sizeAccel.GET
+  def _getSizeAccel(self) -> Optional[QLabel]:
+    """
+    Reads Qt's data member 'QLabel * QFontDialogPrivate::sizeAccel'.
+    """
+    #  reads the data member QLabel * QFontDialogPrivate::sizeAccel
+    address = self.uglySide.call('ritual_get_18QFontDialogPrivate9sizeAccel')
+    from . import QLabel
+    return QLabel._cuteAt(address)
+
+  @sizeEdit.GET
+  def _getSizeEdit(self) -> Optional[QLineEdit]:
+    """
+    Reads Qt's data member 'QLineEdit * QFontDialogPrivate::sizeEdit'.
+    """
+    #  reads the data member QLineEdit * QFontDialogPrivate::sizeEdit
+    address = self.uglySide.call('ritual_get_18QFontDialogPrivate8sizeEdit')
+    from . import QLineEdit
+    return QLineEdit._cuteAt(address)
+
+  @effects.GET
+  def _getEffects(self) -> Optional[QGroupBox]:
+    """
+    Reads Qt's data member 'QGroupBox * QFontDialogPrivate::effects'.
+    """
+    #  reads the data member QGroupBox * QFontDialogPrivate::effects
+    address = self.uglySide.call('ritual_get_18QFontDialogPrivate7effects')
+    from . import QGroupBox
+    return QGroupBox._cuteAt(address)
+
+  @strikeout.GET
+  def _getStrikeout(self) -> Optional[QCheckBox]:
+    """
+    Reads Qt's data member 'QCheckBox * QFontDialogPrivate::strikeout'.
+    """
+    #  reads the data member QCheckBox * QFontDialogPrivate::strikeout
+    address = self.uglySide.call('ritual_get_18QFontDialogPrivate9strikeout')
+    from . import QCheckBox
+    return QCheckBox._cuteAt(address)
+
+  @underline.GET
+  def _getUnderline(self) -> Optional[QCheckBox]:
+    """
+    Reads Qt's data member 'QCheckBox * QFontDialogPrivate::underline'.
+    """
+    #  reads the data member QCheckBox * QFontDialogPrivate::underline
+    address = self.uglySide.call('ritual_get_18QFontDialogPrivate9underline')
+    from . import QCheckBox
+    return QCheckBox._cuteAt(address)
+
+  @color.GET
+  def _getColor(self) -> Optional[QComboBox]:
+    """
+    Reads Qt's data member 'QComboBox * QFontDialogPrivate::color'.
+    """
+    #  reads the data member QComboBox * QFontDialogPrivate::color
+    address = self.uglySide.call('ritual_get_18QFontDialogPrivate5color')
+    from . import QComboBox
+    return QComboBox._cuteAt(address)
+
+  @sample.GET
+  def _getSample(self) -> Optional[QGroupBox]:
+    """
+    Reads Qt's data member 'QGroupBox * QFontDialogPrivate::sample'.
+    """
+    #  reads the data member QGroupBox * QFontDialogPrivate::sample
+    address = self.uglySide.call('ritual_get_18QFontDialogPrivate6sample')
+    from . import QGroupBox
+    return QGroupBox._cuteAt(address)
+
+  @sampleEdit.GET
+  def _getSampleEdit(self) -> Optional[QLineEdit]:
+    """
+    Reads Qt's data member 'QLineEdit * QFontDialogPrivate::sampleEdit'.
+    """
+    #  reads the data member QLineEdit * QFontDialogPrivate::sampleEdit
+    address = self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate10sampleEdit',
+    )
+    from . import QLineEdit
+    return QLineEdit._cuteAt(address)
+
+  @writingSystemAccel.GET
+  def _getWritingSystemAccel(self) -> Optional[QLabel]:
+    """
+    Reads Qt's data member 'QLabel * QFontDialogPrivate::writingSystemAccel'.
+    """
+    #  reads the data member QLabel * QFontDialogPrivate::writingSystemAccel
+    address = self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate18writingSystemAccel',
+    )
+    from . import QLabel
+    return QLabel._cuteAt(address)
+
+  @writingSystemCombo.GET
+  def _getWritingSystemCombo(self) -> Optional[QComboBox]:
+    """
+    Reads Qt's data member 'QComboBox *
+    QFontDialogPrivate::writingSystemCombo'.
+    """
+    #  reads the data member QComboBox *
+    #      QFontDialogPrivate::writingSystemCombo
+    address = self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate18writingSystemCombo',
+    )
+    from . import QComboBox
+    return QComboBox._cuteAt(address)
+
+  @buttonLayout.GET
+  def _getButtonLayout(self) -> Optional[QBoxLayout]:
+    """
+    Reads Qt's data member 'QBoxLayout * QFontDialogPrivate::buttonLayout'.
+    """
+    #  reads the data member QBoxLayout * QFontDialogPrivate::buttonLayout
+    address = self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate12buttonLayout',
+    )
+    from . import QBoxLayout
+    return QBoxLayout._cuteAt(address)
+
+  @effectsLayout.GET
+  def _getEffectsLayout(self) -> Optional[QBoxLayout]:
+    """
+    Reads Qt's data member 'QBoxLayout * QFontDialogPrivate::effectsLayout'.
+    """
+    #  reads the data member QBoxLayout * QFontDialogPrivate::effectsLayout
+    address = self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate13effectsLayout',
+    )
+    from . import QBoxLayout
+    return QBoxLayout._cuteAt(address)
+
+  @sampleLayout.GET
+  def _getSampleLayout(self) -> Optional[QBoxLayout]:
+    """
+    Reads Qt's data member 'QBoxLayout * QFontDialogPrivate::sampleLayout'.
+    """
+    #  reads the data member QBoxLayout * QFontDialogPrivate::sampleLayout
+    address = self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate12sampleLayout',
+    )
+    from . import QBoxLayout
+    return QBoxLayout._cuteAt(address)
+
+  @sampleEditLayout.GET
+  def _getSampleEditLayout(self) -> Optional[QBoxLayout]:
+    """
+    Reads Qt's data member 'QBoxLayout *
+    QFontDialogPrivate::sampleEditLayout'.
+    """
+    #  reads the data member QBoxLayout *
+    #      QFontDialogPrivate::sampleEditLayout
+    address = self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate16sampleEditLayout',
+    )
+    from . import QBoxLayout
+    return QBoxLayout._cuteAt(address)
+
+  @buttonBox.GET
+  def _getButtonBox(self) -> Optional[QDialogButtonBox]:
+    """
+    Reads Qt's data member 'QDialogButtonBox *
+    QFontDialogPrivate::buttonBox'.
+    """
+    #  reads the data member QDialogButtonBox * QFontDialogPrivate::buttonBox
+    address = self.uglySide.call('ritual_get_18QFontDialogPrivate9buttonBox')
+    from . import QDialogButtonBox
+    return QDialogButtonBox._cuteAt(address)
+
+  @family.GET
+  def _getFamily(self) -> str:
+    """
+    Reads Qt's data member 'QString QFontDialogPrivate::family'.
+    """
+    #  reads the data member QString QFontDialogPrivate::family
+    return self.uglySide.call('ritual_get_18QFontDialogPrivate6family')
+
+  @writingSystem.GET
+  def _getWritingSystem(self) -> QFontDatabase.WritingSystem:
+    """
+    Reads Qt's data member 'QFontDatabase::WritingSystem
+    QFontDialogPrivate::writingSystem'.
+    """
+    #  reads the data member QFontDatabase::WritingSystem
+    #      QFontDialogPrivate::writingSystem
+    return QFontDatabase.WritingSystem(self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate13writingSystem',
+    ))
+
+  @style.GET
+  def _getStyle(self) -> str:
+    """
+    Reads Qt's data member 'QString QFontDialogPrivate::style'.
+    """
+    #  reads the data member QString QFontDialogPrivate::style
+    return self.uglySide.call('ritual_get_18QFontDialogPrivate5style')
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'int QFontDialogPrivate::size'.
+    """
+    #  reads the data member int QFontDialogPrivate::size
+    return self.uglySide.call('ritual_get_18QFontDialogPrivate4size')
+
+  @smoothScalable.GET
+  def _getSmoothScalable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFontDialogPrivate::smoothScalable'.
+    """
+    #  reads the data member bool QFontDialogPrivate::smoothScalable
+    return self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate14smoothScalable',
+    )
+
+  @selectedFont.GET
+  def _getSelectedFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QFontDialogPrivate::selectedFont' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QFontDialogPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QFont QFontDialogPrivate::selectedFont
+    address = self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate12selectedFont',
+    )
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @memberToDisconnectOnClose.GET
+  def _getMemberToDisconnectOnClose(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QFontDialogPrivate::memberToDisconnectOnClose' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QFontDialogPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QFontDialogPrivate::memberToDisconnectOnClose
+    address = self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate25memberToDisconnectOnClose',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @optionsExplicitlySet.GET
+  def _getOptionsExplicitlySet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFontDialogPrivate::optionsExplicitlySet'.
+    """
+    #  reads the data member bool QFontDialogPrivate::optionsExplicitlySet
+    return self.uglySide.call(
+        'ritual_get_18QFontDialogPrivate20optionsExplicitlySet',
+    )
 
   def platformFontDialogHelper(self) -> Optional[QPlatformFontDialogHelper]:
     """
@@ -210,6 +564,396 @@ class QFontDialogPrivate(QDialogPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @familyAccel.SET
+  def _setFamilyAccel(self, value: QLabel) -> None:
+    """
+    Writes Qt's data member 'QLabel * QFontDialogPrivate::familyAccel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLabel
+    if not isinstance(value, (QLabel, NoneType)):
+      raise TypeException('familyAccel', value, QLabel, NoneType)
+    #  writes the data member QLabel * QFontDialogPrivate::familyAccel
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate11familyAccel',
+        self._addressOf(value),
+    )
+
+  @familyEdit.SET
+  def _setFamilyEdit(self, value: QLineEdit) -> None:
+    """
+    Writes Qt's data member 'QLineEdit * QFontDialogPrivate::familyEdit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLineEdit
+    if not isinstance(value, (QLineEdit, NoneType)):
+      raise TypeException('familyEdit', value, QLineEdit, NoneType)
+    #  writes the data member QLineEdit * QFontDialogPrivate::familyEdit
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate10familyEdit',
+        self._addressOf(value),
+    )
+
+  @styleAccel.SET
+  def _setStyleAccel(self, value: QLabel) -> None:
+    """
+    Writes Qt's data member 'QLabel * QFontDialogPrivate::styleAccel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLabel
+    if not isinstance(value, (QLabel, NoneType)):
+      raise TypeException('styleAccel', value, QLabel, NoneType)
+    #  writes the data member QLabel * QFontDialogPrivate::styleAccel
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate10styleAccel',
+        self._addressOf(value),
+    )
+
+  @styleEdit.SET
+  def _setStyleEdit(self, value: QLineEdit) -> None:
+    """
+    Writes Qt's data member 'QLineEdit * QFontDialogPrivate::styleEdit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLineEdit
+    if not isinstance(value, (QLineEdit, NoneType)):
+      raise TypeException('styleEdit', value, QLineEdit, NoneType)
+    #  writes the data member QLineEdit * QFontDialogPrivate::styleEdit
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate9styleEdit', self._addressOf(value),
+    )
+
+  @sizeAccel.SET
+  def _setSizeAccel(self, value: QLabel) -> None:
+    """
+    Writes Qt's data member 'QLabel * QFontDialogPrivate::sizeAccel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLabel
+    if not isinstance(value, (QLabel, NoneType)):
+      raise TypeException('sizeAccel', value, QLabel, NoneType)
+    #  writes the data member QLabel * QFontDialogPrivate::sizeAccel
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate9sizeAccel', self._addressOf(value),
+    )
+
+  @sizeEdit.SET
+  def _setSizeEdit(self, value: QLineEdit) -> None:
+    """
+    Writes Qt's data member 'QLineEdit * QFontDialogPrivate::sizeEdit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLineEdit
+    if not isinstance(value, (QLineEdit, NoneType)):
+      raise TypeException('sizeEdit', value, QLineEdit, NoneType)
+    #  writes the data member QLineEdit * QFontDialogPrivate::sizeEdit
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate8sizeEdit', self._addressOf(value),
+    )
+
+  @effects.SET
+  def _setEffects(self, value: QGroupBox) -> None:
+    """
+    Writes Qt's data member 'QGroupBox * QFontDialogPrivate::effects'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGroupBox
+    if not isinstance(value, (QGroupBox, NoneType)):
+      raise TypeException('effects', value, QGroupBox, NoneType)
+    #  writes the data member QGroupBox * QFontDialogPrivate::effects
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate7effects', self._addressOf(value),
+    )
+
+  @strikeout.SET
+  def _setStrikeout(self, value: QCheckBox) -> None:
+    """
+    Writes Qt's data member 'QCheckBox * QFontDialogPrivate::strikeout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCheckBox
+    if not isinstance(value, (QCheckBox, NoneType)):
+      raise TypeException('strikeout', value, QCheckBox, NoneType)
+    #  writes the data member QCheckBox * QFontDialogPrivate::strikeout
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate9strikeout', self._addressOf(value),
+    )
+
+  @underline.SET
+  def _setUnderline(self, value: QCheckBox) -> None:
+    """
+    Writes Qt's data member 'QCheckBox * QFontDialogPrivate::underline'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCheckBox
+    if not isinstance(value, (QCheckBox, NoneType)):
+      raise TypeException('underline', value, QCheckBox, NoneType)
+    #  writes the data member QCheckBox * QFontDialogPrivate::underline
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate9underline', self._addressOf(value),
+    )
+
+  @color.SET
+  def _setColor(self, value: QComboBox) -> None:
+    """
+    Writes Qt's data member 'QComboBox * QFontDialogPrivate::color'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QComboBox
+    if not isinstance(value, (QComboBox, NoneType)):
+      raise TypeException('color', value, QComboBox, NoneType)
+    #  writes the data member QComboBox * QFontDialogPrivate::color
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate5color', self._addressOf(value),
+    )
+
+  @sample.SET
+  def _setSample(self, value: QGroupBox) -> None:
+    """
+    Writes Qt's data member 'QGroupBox * QFontDialogPrivate::sample'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGroupBox
+    if not isinstance(value, (QGroupBox, NoneType)):
+      raise TypeException('sample', value, QGroupBox, NoneType)
+    #  writes the data member QGroupBox * QFontDialogPrivate::sample
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate6sample', self._addressOf(value),
+    )
+
+  @sampleEdit.SET
+  def _setSampleEdit(self, value: QLineEdit) -> None:
+    """
+    Writes Qt's data member 'QLineEdit * QFontDialogPrivate::sampleEdit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLineEdit
+    if not isinstance(value, (QLineEdit, NoneType)):
+      raise TypeException('sampleEdit', value, QLineEdit, NoneType)
+    #  writes the data member QLineEdit * QFontDialogPrivate::sampleEdit
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate10sampleEdit',
+        self._addressOf(value),
+    )
+
+  @writingSystemAccel.SET
+  def _setWritingSystemAccel(self, value: QLabel) -> None:
+    """
+    Writes Qt's data member 'QLabel *
+    QFontDialogPrivate::writingSystemAccel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QLabel
+    if not isinstance(value, (QLabel, NoneType)):
+      raise TypeException('writingSystemAccel', value, QLabel, NoneType)
+    #  writes the data member QLabel * QFontDialogPrivate::writingSystemAccel
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate18writingSystemAccel',
+        self._addressOf(value),
+    )
+
+  @writingSystemCombo.SET
+  def _setWritingSystemCombo(self, value: QComboBox) -> None:
+    """
+    Writes Qt's data member 'QComboBox *
+    QFontDialogPrivate::writingSystemCombo'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QComboBox
+    if not isinstance(value, (QComboBox, NoneType)):
+      raise TypeException('writingSystemCombo', value, QComboBox, NoneType)
+    #  writes the data member QComboBox *
+    #      QFontDialogPrivate::writingSystemCombo
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate18writingSystemCombo',
+        self._addressOf(value),
+    )
+
+  @buttonLayout.SET
+  def _setButtonLayout(self, value: QBoxLayout) -> None:
+    """
+    Writes Qt's data member 'QBoxLayout * QFontDialogPrivate::buttonLayout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QBoxLayout
+    if not isinstance(value, (QBoxLayout, NoneType)):
+      raise TypeException('buttonLayout', value, QBoxLayout, NoneType)
+    #  writes the data member QBoxLayout * QFontDialogPrivate::buttonLayout
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate12buttonLayout',
+        self._addressOf(value),
+    )
+
+  @effectsLayout.SET
+  def _setEffectsLayout(self, value: QBoxLayout) -> None:
+    """
+    Writes Qt's data member 'QBoxLayout * QFontDialogPrivate::effectsLayout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QBoxLayout
+    if not isinstance(value, (QBoxLayout, NoneType)):
+      raise TypeException('effectsLayout', value, QBoxLayout, NoneType)
+    #  writes the data member QBoxLayout * QFontDialogPrivate::effectsLayout
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate13effectsLayout',
+        self._addressOf(value),
+    )
+
+  @sampleLayout.SET
+  def _setSampleLayout(self, value: QBoxLayout) -> None:
+    """
+    Writes Qt's data member 'QBoxLayout * QFontDialogPrivate::sampleLayout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QBoxLayout
+    if not isinstance(value, (QBoxLayout, NoneType)):
+      raise TypeException('sampleLayout', value, QBoxLayout, NoneType)
+    #  writes the data member QBoxLayout * QFontDialogPrivate::sampleLayout
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate12sampleLayout',
+        self._addressOf(value),
+    )
+
+  @sampleEditLayout.SET
+  def _setSampleEditLayout(self, value: QBoxLayout) -> None:
+    """
+    Writes Qt's data member 'QBoxLayout *
+    QFontDialogPrivate::sampleEditLayout'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QBoxLayout
+    if not isinstance(value, (QBoxLayout, NoneType)):
+      raise TypeException('sampleEditLayout', value, QBoxLayout, NoneType)
+    #  writes the data member QBoxLayout *
+    #      QFontDialogPrivate::sampleEditLayout
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate16sampleEditLayout',
+        self._addressOf(value),
+    )
+
+  @buttonBox.SET
+  def _setButtonBox(self, value: QDialogButtonBox) -> None:
+    """
+    Writes Qt's data member 'QDialogButtonBox *
+    QFontDialogPrivate::buttonBox'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDialogButtonBox
+    if not isinstance(value, (QDialogButtonBox, NoneType)):
+      raise TypeException('buttonBox', value, QDialogButtonBox, NoneType)
+    #  writes the data member QDialogButtonBox *
+    #      QFontDialogPrivate::buttonBox
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate9buttonBox', self._addressOf(value),
+    )
+
+  @family.SET
+  def _setFamily(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QFontDialogPrivate::family'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('family', value, str)
+    #  writes the data member QString QFontDialogPrivate::family
+    self.uglySide.call('ritual_set_18QFontDialogPrivate6family', value)
+
+  @writingSystem.SET
+  def _setWritingSystem(self, value: QFontDatabase.WritingSystem) -> None:
+    """
+    Writes Qt's data member 'QFontDatabase::WritingSystem
+    QFontDialogPrivate::writingSystem'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QFontDatabase.WritingSystem):
+      raise TypeException(
+          'writingSystem', value, QFontDatabase.WritingSystem)
+    #  writes the data member QFontDatabase::WritingSystem
+    #      QFontDialogPrivate::writingSystem
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate13writingSystem', value.value,
+    )
+
+  @style.SET
+  def _setStyle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QFontDialogPrivate::style'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('style', value, str)
+    #  writes the data member QString QFontDialogPrivate::style
+    self.uglySide.call('ritual_set_18QFontDialogPrivate5style', value)
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFontDialogPrivate::size'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member int QFontDialogPrivate::size
+    self.uglySide.call('ritual_set_18QFontDialogPrivate4size', value)
+
+  @smoothScalable.SET
+  def _setSmoothScalable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFontDialogPrivate::smoothScalable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('smoothScalable', value, bool)
+    #  writes the data member bool QFontDialogPrivate::smoothScalable
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate14smoothScalable', value,
+    )
+
+  @selectedFont.SET
+  def _setSelectedFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QFontDialogPrivate::selectedFont'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('selectedFont', value, QFont)
+    #  writes the data member QFont QFontDialogPrivate::selectedFont
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate12selectedFont',
+        self._valueOf(value),
+    )
+
+  @memberToDisconnectOnClose.SET
+  def _setMemberToDisconnectOnClose(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QFontDialogPrivate::memberToDisconnectOnClose'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('memberToDisconnectOnClose', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QFontDialogPrivate::memberToDisconnectOnClose
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate25memberToDisconnectOnClose',
+        self._valueOf(value),
+    )
+
+  @optionsExplicitlySet.SET
+  def _setOptionsExplicitlySet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFontDialogPrivate::optionsExplicitlySet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('optionsExplicitlySet', value, bool)
+    #  writes the data member bool QFontDialogPrivate::optionsExplicitlySet
+    self.uglySide.call(
+        'ritual_set_18QFontDialogPrivate20optionsExplicitlySet', value,
+    )
 
   @overload(bool)
   def setVisible(self, visible: bool) -> None:

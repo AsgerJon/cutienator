@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObjectPrivate
+from ..QtCore import Qt, QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -30,6 +32,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QModelIndex = WAIT['QModelIndex']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QBarModelMapperPrivate(QObjectPrivate):
@@ -47,7 +53,11 @@ class QBarModelMapperPrivate(QObjectPrivate):
   Python can call so far, 9 names in all: 'q_func', 'barModelIndex',
   'blockSeriesSignals', 'blockModelSignals', 'barSet', 'modelUpdated',
   'modelHeaderDataUpdated', 'handleModelDestroyed', 'handleSeriesDestroyed'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QBarModelMapperPrivate that Python can read are attributes, 10 in all:
+  'm_model', 'm_series', 'm_barSets', 'm_firstBarSetSection',
+  'm_lastBarSetSection', 'm_count', 'm_first', 'm_orientation',
+  'm_seriesSignalsBlock', 'm_modelSignalsBlock'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,6 +114,21 @@ class QBarModelMapperPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBarModelMapperPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_model = Field()
+  m_series = Field()
+  m_barSets = Field()
+  m_firstBarSetSection = Field()
+  m_lastBarSetSection = Field()
+  m_count = Field()
+  m_first = Field()
+  m_orientation = Field()
+  m_seriesSignalsBlock = Field()
+  m_modelSignalsBlock = Field()
 
   #  Virtual Variables
 
@@ -111,9 +136,274 @@ class QBarModelMapperPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_model.GET
+  def _getM_model(self) -> Optional[QAbstractItemModel]:
+    """
+    Reads Qt's data member 'QAbstractItemModel *
+    QBarModelMapperPrivate::m_model'.
+    """
+    #  reads the data member QAbstractItemModel *
+    #      QBarModelMapperPrivate::m_model
+    address = self.uglySide.call(
+        'ritual_get_22QBarModelMapperPrivate7m_model',
+    )
+    from ..QtCore import QAbstractItemModel
+    return QAbstractItemModel._cuteAt(address)
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QBarSeries]:
+    """
+    Reads Qt's data member 'QBarSeries * QBarModelMapperPrivate::m_series'.
+    """
+    #  reads the data member QBarSeries * QBarModelMapperPrivate::m_series
+    address = self.uglySide.call(
+        'ritual_get_22QBarModelMapperPrivate8m_series',
+    )
+    from . import QBarSeries
+    return QBarSeries._cuteAt(address)
+
+  @m_barSets.GET
+  def _getM_barSets(self) -> QList[QBarSet]:
+    """
+    Reads Qt's data member 'QList<QBarSet *>
+    QBarModelMapperPrivate::m_barSets' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QBarModelMapperPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QBarSet *>
+    #      QBarModelMapperPrivate::m_barSets
+    address = self.uglySide.call(
+        'ritual_get_22QBarModelMapperPrivate9m_barSets',
+    )
+    from . import QBarSet
+    return QList[QBarSet]._cuteInside(address, self)
+
+  @m_firstBarSetSection.GET
+  def _getM_firstBarSetSection(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QBarModelMapperPrivate::m_firstBarSetSection'.
+    """
+    #  reads the data member qsizetype
+    #      QBarModelMapperPrivate::m_firstBarSetSection
+    return self.uglySide.call(
+        'ritual_get_22QBarModelMapperPrivate20m_firstBarSetSection',
+    )
+
+  @m_lastBarSetSection.GET
+  def _getM_lastBarSetSection(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QBarModelMapperPrivate::m_lastBarSetSection'.
+    """
+    #  reads the data member qsizetype
+    #      QBarModelMapperPrivate::m_lastBarSetSection
+    return self.uglySide.call(
+        'ritual_get_22QBarModelMapperPrivate19m_lastBarSetSection',
+    )
+
+  @m_count.GET
+  def _getM_count(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QBarModelMapperPrivate::m_count'.
+    """
+    #  reads the data member qsizetype QBarModelMapperPrivate::m_count
+    return self.uglySide.call('ritual_get_22QBarModelMapperPrivate7m_count')
+
+  @m_first.GET
+  def _getM_first(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QBarModelMapperPrivate::m_first'.
+    """
+    #  reads the data member qsizetype QBarModelMapperPrivate::m_first
+    return self.uglySide.call('ritual_get_22QBarModelMapperPrivate7m_first')
+
+  @m_orientation.GET
+  def _getM_orientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QBarModelMapperPrivate::m_orientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      QBarModelMapperPrivate::m_orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_22QBarModelMapperPrivate13m_orientation',
+    ))
+
+  @m_seriesSignalsBlock.GET
+  def _getM_seriesSignalsBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QBarModelMapperPrivate::m_seriesSignalsBlock'.
+    """
+    #  reads the data member bool
+    #      QBarModelMapperPrivate::m_seriesSignalsBlock
+    return self.uglySide.call(
+        'ritual_get_22QBarModelMapperPrivate20m_seriesSignalsBlock',
+    )
+
+  @m_modelSignalsBlock.GET
+  def _getM_modelSignalsBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QBarModelMapperPrivate::m_modelSignalsBlock'.
+    """
+    #  reads the data member bool QBarModelMapperPrivate::m_modelSignalsBlock
+    return self.uglySide.call(
+        'ritual_get_22QBarModelMapperPrivate19m_modelSignalsBlock',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_model.SET
+  def _setM_model(self, value: QAbstractItemModel) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemModel *
+    QBarModelMapperPrivate::m_model'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QAbstractItemModel
+    if not isinstance(value, (QAbstractItemModel, NoneType)):
+      raise TypeException('m_model', value, QAbstractItemModel, NoneType)
+    #  writes the data member QAbstractItemModel *
+    #      QBarModelMapperPrivate::m_model
+    self.uglySide.call(
+        'ritual_set_22QBarModelMapperPrivate7m_model',
+        self._addressOf(value),
+    )
+
+  @m_series.SET
+  def _setM_series(self, value: QBarSeries) -> None:
+    """
+    Writes Qt's data member 'QBarSeries * QBarModelMapperPrivate::m_series'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QBarSeries
+    if not isinstance(value, (QBarSeries, NoneType)):
+      raise TypeException('m_series', value, QBarSeries, NoneType)
+    #  writes the data member QBarSeries * QBarModelMapperPrivate::m_series
+    self.uglySide.call(
+        'ritual_set_22QBarModelMapperPrivate8m_series',
+        self._addressOf(value),
+    )
+
+  @m_barSets.SET
+  def _setM_barSets(self, value: QList[QBarSet]) -> None:
+    """
+    Writes Qt's data member 'QList<QBarSet *>
+    QBarModelMapperPrivate::m_barSets'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QBarSet
+    if isinstance(value, (list, tuple)):
+      value = QList[QBarSet](value)
+    if not isinstance(value, QList[QBarSet]):
+      raise TypeException('m_barSets', value, QList[QBarSet])
+    #  writes the data member QList<QBarSet *>
+    #      QBarModelMapperPrivate::m_barSets
+    self.uglySide.call(
+        'ritual_set_22QBarModelMapperPrivate9m_barSets',
+        self._valueOf(value),
+    )
+
+  @m_firstBarSetSection.SET
+  def _setM_firstBarSetSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QBarModelMapperPrivate::m_firstBarSetSection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_firstBarSetSection', value, int)
+    #  writes the data member qsizetype
+    #      QBarModelMapperPrivate::m_firstBarSetSection
+    self.uglySide.call(
+        'ritual_set_22QBarModelMapperPrivate20m_firstBarSetSection', value,
+    )
+
+  @m_lastBarSetSection.SET
+  def _setM_lastBarSetSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QBarModelMapperPrivate::m_lastBarSetSection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastBarSetSection', value, int)
+    #  writes the data member qsizetype
+    #      QBarModelMapperPrivate::m_lastBarSetSection
+    self.uglySide.call(
+        'ritual_set_22QBarModelMapperPrivate19m_lastBarSetSection', value,
+    )
+
+  @m_count.SET
+  def _setM_count(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QBarModelMapperPrivate::m_count'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_count', value, int)
+    #  writes the data member qsizetype QBarModelMapperPrivate::m_count
+    self.uglySide.call('ritual_set_22QBarModelMapperPrivate7m_count', value)
+
+  @m_first.SET
+  def _setM_first(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QBarModelMapperPrivate::m_first'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_first', value, int)
+    #  writes the data member qsizetype QBarModelMapperPrivate::m_first
+    self.uglySide.call('ritual_set_22QBarModelMapperPrivate7m_first', value)
+
+  @m_orientation.SET
+  def _setM_orientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QBarModelMapperPrivate::m_orientation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('m_orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QBarModelMapperPrivate::m_orientation
+    self.uglySide.call(
+        'ritual_set_22QBarModelMapperPrivate13m_orientation', value.value,
+    )
+
+  @m_seriesSignalsBlock.SET
+  def _setM_seriesSignalsBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QBarModelMapperPrivate::m_seriesSignalsBlock'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_seriesSignalsBlock', value, bool)
+    #  writes the data member bool
+    #      QBarModelMapperPrivate::m_seriesSignalsBlock
+    self.uglySide.call(
+        'ritual_set_22QBarModelMapperPrivate20m_seriesSignalsBlock', value,
+    )
+
+  @m_modelSignalsBlock.SET
+  def _setM_modelSignalsBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QBarModelMapperPrivate::m_modelSignalsBlock'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_modelSignalsBlock', value, bool)
+    #  writes the data member bool
+    #      QBarModelMapperPrivate::m_modelSignalsBlock
+    self.uglySide.call(
+        'ritual_set_22QBarModelMapperPrivate19m_modelSignalsBlock', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

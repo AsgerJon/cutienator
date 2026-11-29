@@ -339,3 +339,109 @@ QString *ritual_own_ZNK28QGraphicsFrameCapturePrivate16capturedFileNameEv(
 }
 
 #endif  // QT_CONFIG(graphicsframecapture)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsframecapture)
+
+//  reads the data member QRhi * QGraphicsFrameCapturePrivate::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_28QGraphicsFrameCapturePrivate5m_rhi(
+    QGraphicsFrameCapturePrivate *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QGraphicsFrameCapturePrivate::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGraphicsFrameCapturePrivate5m_rhi(
+    QGraphicsFrameCapturePrivate *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member QRhiNativeHandles *
+//      QGraphicsFrameCapturePrivate::m_rhiHandles
+extern "C" Q_DECL_EXPORT
+QRhiNativeHandles *ritual_get_28QGraphicsFrameCapturePrivate12m_rhiHandles(
+    QGraphicsFrameCapturePrivate *self) {
+  return self->m_rhiHandles;
+}
+
+//  writes the data member QRhiNativeHandles *
+//      QGraphicsFrameCapturePrivate::m_rhiHandles
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGraphicsFrameCapturePrivate12m_rhiHandles(
+    QGraphicsFrameCapturePrivate *self,
+    QRhiNativeHandles *value) {
+  self->m_rhiHandles = value;
+}
+
+//  reads the data member void * QGraphicsFrameCapturePrivate::m_nativeHandle
+extern "C" Q_DECL_EXPORT
+void *ritual_get_28QGraphicsFrameCapturePrivate14m_nativeHandle(
+    QGraphicsFrameCapturePrivate *self) {
+  return self->m_nativeHandle;
+}
+
+//  writes the data member void *
+//      QGraphicsFrameCapturePrivate::m_nativeHandle
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGraphicsFrameCapturePrivate14m_nativeHandle(
+    QGraphicsFrameCapturePrivate *self,
+    void *value) {
+  self->m_nativeHandle = value;
+}
+
+//  reads the data member QString QGraphicsFrameCapturePrivate::m_capturePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QGraphicsFrameCapturePrivate13m_capturePath(
+    QGraphicsFrameCapturePrivate *self) {
+  return new QString(self->m_capturePath);
+}
+
+//  writes the data member QString
+//      QGraphicsFrameCapturePrivate::m_capturePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGraphicsFrameCapturePrivate13m_capturePath(
+    QGraphicsFrameCapturePrivate *self,
+    const QString *value) {
+  self->m_capturePath = *value;
+}
+
+//  reads the data member QString
+//      QGraphicsFrameCapturePrivate::m_capturePrefix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QGraphicsFrameCapturePrivate15m_capturePrefix(
+    QGraphicsFrameCapturePrivate *self) {
+  return new QString(self->m_capturePrefix);
+}
+
+//  writes the data member QString
+//      QGraphicsFrameCapturePrivate::m_capturePrefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGraphicsFrameCapturePrivate15m_capturePrefix(
+    QGraphicsFrameCapturePrivate *self,
+    const QString *value) {
+  self->m_capturePrefix = *value;
+}
+
+//  reads the data member QStringList
+//      QGraphicsFrameCapturePrivate::m_capturedFilesNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_28QGraphicsFrameCapturePrivate20m_capturedFilesNames(
+    QGraphicsFrameCapturePrivate *self) {
+  return &self->m_capturedFilesNames;
+}
+
+//  writes the data member QStringList
+//      QGraphicsFrameCapturePrivate::m_capturedFilesNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGraphicsFrameCapturePrivate20m_capturedFilesNames(
+    QGraphicsFrameCapturePrivate *self,
+    const QList<QString> *value) {
+  self->m_capturedFilesNames = *value;
+}
+
+#endif  // QT_CONFIG(graphicsframecapture)

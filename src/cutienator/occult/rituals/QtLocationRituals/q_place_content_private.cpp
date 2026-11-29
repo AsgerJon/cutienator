@@ -55,3 +55,23 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QPlaceContentPrivateD1Ev(QPlaceContentPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlaceContentPrivate::QPlaceContentPrivate(const QPlaceContentPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QPlaceContentPrivate *ritual_ZN20QPlaceContentPrivateC1ERKS_(
+    const QPlaceContentPrivate *other) {
+  return new QPlaceContentPrivate(*other);
+}
+
+//  reads the data member const QPlaceContent::Type
+//      QPlaceContentPrivate::m_type
+extern "C" Q_DECL_EXPORT
+QPlaceContent::Type ritual_get_20QPlaceContentPrivate6m_type(
+    QPlaceContentPrivate *self) {
+  return self->m_type;
+}

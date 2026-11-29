@@ -302,3 +302,124 @@ bool ritual_own_ZNK17QSinglePointEvent10isEndEventEv(
     const QSinglePointEvent *self) {
   return self->QSinglePointEvent::isEndEvent();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt::MouseButton QSinglePointEvent::m_button
+extern "C" Q_DECL_EXPORT
+Qt::MouseButton ritual_get_17QSinglePointEvent8m_button(
+    QSinglePointEvent *self) {
+  return self->m_button;
+}
+
+//  writes the data member Qt::MouseButton QSinglePointEvent::m_button
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSinglePointEvent8m_button(
+    QSinglePointEvent *self,
+    Qt::MouseButton value) {
+  self->m_button = value;
+}
+
+//  reads the data member Qt::MouseButtons QSinglePointEvent::m_mouseState
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QSinglePointEvent12m_mouseState(QSinglePointEvent *self) {
+  return static_cast<int>(self->m_mouseState.toInt());
+}
+
+//  writes the data member Qt::MouseButtons QSinglePointEvent::m_mouseState
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSinglePointEvent12m_mouseState(
+    QSinglePointEvent *self,
+    int value) {
+  self->m_mouseState = QFlags<Qt::MouseButton>::fromInt(value);
+}
+
+//  reads the data member Qt::MouseEventSource QSinglePointEvent::m_source
+extern "C" Q_DECL_EXPORT
+Qt::MouseEventSource ritual_get_17QSinglePointEvent8m_source(
+    QSinglePointEvent *self) {
+  return self->m_source;
+}
+
+//  writes the data member Qt::MouseEventSource QSinglePointEvent::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSinglePointEvent8m_source(
+    QSinglePointEvent *self,
+    Qt::MouseEventSource value) {
+  self->m_source = value;
+}
+
+//  reads the data member quint16 QSinglePointEvent::m_reserved
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_17QSinglePointEvent10m_reserved(QSinglePointEvent *self) {
+  return self->m_reserved;
+}
+
+//  writes the data member quint16 QSinglePointEvent::m_reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSinglePointEvent10m_reserved(
+    QSinglePointEvent *self,
+    quint16 value) {
+  self->m_reserved = value;
+}
+
+//  reads the data member quint16 QSinglePointEvent::m_reserved2
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_17QSinglePointEvent11m_reserved2(
+    QSinglePointEvent *self) {
+  return self->m_reserved2;
+}
+
+//  writes the data member quint16 QSinglePointEvent::m_reserved2
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSinglePointEvent11m_reserved2(
+    QSinglePointEvent *self,
+    quint16 value) {
+  self->m_reserved2 = value;
+}
+
+//  reads the data member quint16 QSinglePointEvent::m_doubleClick
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_17QSinglePointEvent13m_doubleClick(
+    QSinglePointEvent *self) {
+  return self->m_doubleClick;
+}
+
+//  writes the data member quint16 QSinglePointEvent::m_doubleClick
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSinglePointEvent13m_doubleClick(
+    QSinglePointEvent *self,
+    quint16 value) {
+  self->m_doubleClick = value;
+}
+
+//  reads the data member quint16 QSinglePointEvent::m_phase
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_17QSinglePointEvent7m_phase(QSinglePointEvent *self) {
+  return self->m_phase;
+}
+
+//  writes the data member quint16 QSinglePointEvent::m_phase
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSinglePointEvent7m_phase(
+    QSinglePointEvent *self,
+    quint16 value) {
+  self->m_phase = value;
+}
+
+//  reads the data member quint16 QSinglePointEvent::m_invertedScrolling
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_17QSinglePointEvent19m_invertedScrolling(
+    QSinglePointEvent *self) {
+  return self->m_invertedScrolling;
+}
+
+//  writes the data member quint16 QSinglePointEvent::m_invertedScrolling
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSinglePointEvent19m_invertedScrolling(
+    QSinglePointEvent *self,
+    quint16 value) {
+  self->m_invertedScrolling = value;
+}

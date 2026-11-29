@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -37,7 +40,9 @@ class QtROIoDeviceBasePrivate(QObjectPrivate):
   Every function of Qt's QtROIoDeviceBasePrivate that has a ritual and that
   Python can call so far, 2 names in all: 'stream', 'q_func'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QtROIoDeviceBasePrivate that Python can
+  read are attributes, 2 in all: 'm_isClosing', 'm_curReadSize'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,6 +90,13 @@ class QtROIoDeviceBasePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtROIoDeviceBasePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_isClosing = Field()
+  m_curReadSize = Field()
 
   #  Virtual Variables
 
@@ -92,9 +104,55 @@ class QtROIoDeviceBasePrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_isClosing.GET
+  def _getM_isClosing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QtROIoDeviceBasePrivate::m_isClosing'.
+    """
+    #  reads the data member bool QtROIoDeviceBasePrivate::m_isClosing
+    return self.uglySide.call(
+        'ritual_get_23QtROIoDeviceBasePrivate11m_isClosing',
+    )
+
+  @m_curReadSize.GET
+  def _getM_curReadSize(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QtROIoDeviceBasePrivate::m_curReadSize'.
+    """
+    #  reads the data member quint32 QtROIoDeviceBasePrivate::m_curReadSize
+    return self.uglySide.call(
+        'ritual_get_23QtROIoDeviceBasePrivate13m_curReadSize',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_isClosing.SET
+  def _setM_isClosing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QtROIoDeviceBasePrivate::m_isClosing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isClosing', value, bool)
+    #  writes the data member bool QtROIoDeviceBasePrivate::m_isClosing
+    self.uglySide.call(
+        'ritual_set_23QtROIoDeviceBasePrivate11m_isClosing', value,
+    )
+
+  @m_curReadSize.SET
+  def _setM_curReadSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QtROIoDeviceBasePrivate::m_curReadSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_curReadSize', value, int)
+    #  writes the data member quint32 QtROIoDeviceBasePrivate::m_curReadSize
+    self.uglySide.call(
+        'ritual_set_23QtROIoDeviceBasePrivate13m_curReadSize', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -578,3 +578,182 @@ void ritual_own_ZN25QSGBasicInternalImageNode10preprocessEv(
     QSGBasicInternalImageNode *self) {
   self->QSGBasicInternalImageNode::preprocess();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF QSGBasicInternalImageNode::m_targetRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_25QSGBasicInternalImageNode12m_targetRect(
+    QSGBasicInternalImageNode *self) {
+  return &self->m_targetRect;
+}
+
+//  writes the data member QRectF QSGBasicInternalImageNode::m_targetRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGBasicInternalImageNode12m_targetRect(
+    QSGBasicInternalImageNode *self,
+    const QRectF *value) {
+  self->m_targetRect = *value;
+}
+
+//  reads the data member QRectF QSGBasicInternalImageNode::m_innerTargetRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_25QSGBasicInternalImageNode17m_innerTargetRect(
+    QSGBasicInternalImageNode *self) {
+  return &self->m_innerTargetRect;
+}
+
+//  writes the data member QRectF
+//      QSGBasicInternalImageNode::m_innerTargetRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGBasicInternalImageNode17m_innerTargetRect(
+    QSGBasicInternalImageNode *self,
+    const QRectF *value) {
+  self->m_innerTargetRect = *value;
+}
+
+//  reads the data member QRectF QSGBasicInternalImageNode::m_innerSourceRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_25QSGBasicInternalImageNode17m_innerSourceRect(
+    QSGBasicInternalImageNode *self) {
+  return &self->m_innerSourceRect;
+}
+
+//  writes the data member QRectF
+//      QSGBasicInternalImageNode::m_innerSourceRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGBasicInternalImageNode17m_innerSourceRect(
+    QSGBasicInternalImageNode *self,
+    const QRectF *value) {
+  self->m_innerSourceRect = *value;
+}
+
+//  reads the data member QRectF QSGBasicInternalImageNode::m_subSourceRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_25QSGBasicInternalImageNode15m_subSourceRect(
+    QSGBasicInternalImageNode *self) {
+  return &self->m_subSourceRect;
+}
+
+//  writes the data member QRectF QSGBasicInternalImageNode::m_subSourceRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGBasicInternalImageNode15m_subSourceRect(
+    QSGBasicInternalImageNode *self,
+    const QRectF *value) {
+  self->m_subSourceRect = *value;
+}
+
+//  reads the data member uint QSGBasicInternalImageNode::m_antialiasing
+extern "C" Q_DECL_EXPORT
+uint ritual_get_25QSGBasicInternalImageNode14m_antialiasing(
+    QSGBasicInternalImageNode *self) {
+  return self->m_antialiasing;
+}
+
+//  writes the data member uint QSGBasicInternalImageNode::m_antialiasing
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGBasicInternalImageNode14m_antialiasing(
+    QSGBasicInternalImageNode *self,
+    uint value) {
+  self->m_antialiasing = value;
+}
+
+//  reads the data member uint
+//      QSGBasicInternalImageNode::m_mirrorHorizontally
+extern "C" Q_DECL_EXPORT
+uint ritual_get_25QSGBasicInternalImageNode20m_mirrorHorizontally(
+    QSGBasicInternalImageNode *self) {
+  return self->m_mirrorHorizontally;
+}
+
+//  writes the data member uint
+//      QSGBasicInternalImageNode::m_mirrorHorizontally
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGBasicInternalImageNode20m_mirrorHorizontally(
+    QSGBasicInternalImageNode *self,
+    uint value) {
+  self->m_mirrorHorizontally = value;
+}
+
+//  reads the data member uint QSGBasicInternalImageNode::m_mirrorVertically
+extern "C" Q_DECL_EXPORT
+uint ritual_get_25QSGBasicInternalImageNode18m_mirrorVertically(
+    QSGBasicInternalImageNode *self) {
+  return self->m_mirrorVertically;
+}
+
+//  writes the data member uint QSGBasicInternalImageNode::m_mirrorVertically
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGBasicInternalImageNode18m_mirrorVertically(
+    QSGBasicInternalImageNode *self,
+    uint value) {
+  self->m_mirrorVertically = value;
+}
+
+//  reads the data member uint QSGBasicInternalImageNode::m_dirtyGeometry
+extern "C" Q_DECL_EXPORT
+uint ritual_get_25QSGBasicInternalImageNode15m_dirtyGeometry(
+    QSGBasicInternalImageNode *self) {
+  return self->m_dirtyGeometry;
+}
+
+//  writes the data member uint QSGBasicInternalImageNode::m_dirtyGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGBasicInternalImageNode15m_dirtyGeometry(
+    QSGBasicInternalImageNode *self,
+    uint value) {
+  self->m_dirtyGeometry = value;
+}
+
+//  reads the data member QSGDynamicTexture *
+//      QSGBasicInternalImageNode::m_dynamicTexture
+extern "C" Q_DECL_EXPORT
+QSGDynamicTexture *ritual_get_25QSGBasicInternalImageNode16m_dynamicTexture(
+    QSGBasicInternalImageNode *self) {
+  return self->m_dynamicTexture;
+}
+
+//  writes the data member QSGDynamicTexture *
+//      QSGBasicInternalImageNode::m_dynamicTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGBasicInternalImageNode16m_dynamicTexture(
+    QSGBasicInternalImageNode *self,
+    QSGDynamicTexture *value) {
+  self->m_dynamicTexture = value;
+}
+
+//  reads the data member QSize
+//      QSGBasicInternalImageNode::m_dynamicTextureSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_25QSGBasicInternalImageNode20m_dynamicTextureSize(
+    QSGBasicInternalImageNode *self) {
+  return &self->m_dynamicTextureSize;
+}
+
+//  writes the data member QSize
+//      QSGBasicInternalImageNode::m_dynamicTextureSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGBasicInternalImageNode20m_dynamicTextureSize(
+    QSGBasicInternalImageNode *self,
+    const QSize *value) {
+  self->m_dynamicTextureSize = *value;
+}
+
+//  reads the data member QRectF
+//      QSGBasicInternalImageNode::m_dynamicTextureSubRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_25QSGBasicInternalImageNode23m_dynamicTextureSubRect(
+    QSGBasicInternalImageNode *self) {
+  return &self->m_dynamicTextureSubRect;
+}
+
+//  writes the data member QRectF
+//      QSGBasicInternalImageNode::m_dynamicTextureSubRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGBasicInternalImageNode23m_dynamicTextureSubRect(
+    QSGBasicInternalImageNode *self,
+    const QRectF *value) {
+  self->m_dynamicTextureSubRect = *value;
+}

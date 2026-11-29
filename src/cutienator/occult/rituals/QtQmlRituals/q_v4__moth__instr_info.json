@@ -6,6 +6,8 @@
   ],
   "sigils": {
     "ritual_ZN3QV44Moth9InstrInfo4sizeENS0_5Instr4TypeE": ["int", "int"],
-    "ritual_ZN3QV44Moth9InstrInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV44Moth9InstrInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV44Moth9InstrInfoC1Ev": ["address"],
+    "ritual_ZN3QV44Moth9InstrInfoC1ERKS1_": ["address", "address"]
   }
 }

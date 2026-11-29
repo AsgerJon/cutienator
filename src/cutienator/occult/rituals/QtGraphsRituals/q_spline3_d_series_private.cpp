@@ -331,3 +331,102 @@ bool ritual_take_QSpline3DSeriesPrivate(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+#include <QtGui/qcolor.h>
+
+//  reads the data member bool QSpline3DSeriesPrivate::m_splineVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QSpline3DSeriesPrivate15m_splineVisible(
+    QSpline3DSeriesPrivate *self) {
+  return self->m_splineVisible;
+}
+
+//  writes the data member bool QSpline3DSeriesPrivate::m_splineVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSpline3DSeriesPrivate15m_splineVisible(
+    QSpline3DSeriesPrivate *self,
+    bool value) {
+  self->m_splineVisible = value;
+}
+
+//  reads the data member qreal QSpline3DSeriesPrivate::m_tension
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QSpline3DSeriesPrivate9m_tension(
+    QSpline3DSeriesPrivate *self) {
+  return self->m_tension;
+}
+
+//  writes the data member qreal QSpline3DSeriesPrivate::m_tension
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSpline3DSeriesPrivate9m_tension(
+    QSpline3DSeriesPrivate *self,
+    qreal value) {
+  self->m_tension = value;
+}
+
+//  reads the data member qreal QSpline3DSeriesPrivate::m_knotting
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QSpline3DSeriesPrivate10m_knotting(
+    QSpline3DSeriesPrivate *self) {
+  return self->m_knotting;
+}
+
+//  writes the data member qreal QSpline3DSeriesPrivate::m_knotting
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSpline3DSeriesPrivate10m_knotting(
+    QSpline3DSeriesPrivate *self,
+    qreal value) {
+  self->m_knotting = value;
+}
+
+//  reads the data member bool QSpline3DSeriesPrivate::m_looping
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QSpline3DSeriesPrivate9m_looping(
+    QSpline3DSeriesPrivate *self) {
+  return self->m_looping;
+}
+
+//  writes the data member bool QSpline3DSeriesPrivate::m_looping
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSpline3DSeriesPrivate9m_looping(
+    QSpline3DSeriesPrivate *self,
+    bool value) {
+  self->m_looping = value;
+}
+
+//  reads the data member QColor QSpline3DSeriesPrivate::m_splineColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_22QSpline3DSeriesPrivate13m_splineColor(
+    QSpline3DSeriesPrivate *self) {
+  return &self->m_splineColor;
+}
+
+//  writes the data member QColor QSpline3DSeriesPrivate::m_splineColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSpline3DSeriesPrivate13m_splineColor(
+    QSpline3DSeriesPrivate *self,
+    const QColor *value) {
+  self->m_splineColor = *value;
+}
+
+//  reads the data member qsizetype QSpline3DSeriesPrivate::m_resolution
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_22QSpline3DSeriesPrivate12m_resolution(
+    QSpline3DSeriesPrivate *self) {
+  return self->m_resolution;
+}
+
+//  writes the data member qsizetype QSpline3DSeriesPrivate::m_resolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSpline3DSeriesPrivate12m_resolution(
+    QSpline3DSeriesPrivate *self,
+    qsizetype value) {
+  self->m_resolution = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))

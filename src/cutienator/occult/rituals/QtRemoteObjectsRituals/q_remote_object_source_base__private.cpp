@@ -54,3 +54,101 @@ void ritual_ZN23QRemoteObjectSourceBase7PrivateD1Ev(
     QRemoteObjectSourceBase::Private *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtRemoteObjects/qconnectionfactories.h>
+#include <QtCore/qlist.h>
+
+//  QRemoteObjectSourceBase::Private::Private(const
+//      QRemoteObjectSourceBase::Private &other)
+extern "C" Q_DECL_EXPORT
+QRemoteObjectSourceBase::Private *ritual_ZN23QRemoteObjectSourceBase7PrivateC1ERKS0_(
+    const QRemoteObjectSourceBase::Private *other) {
+  return new QRemoteObjectSourceBase::Private(*other);
+}
+
+//  reads the data member QRemoteObjectSourceIo *
+//      QRemoteObjectSourceBase::Private::m_sourceIo
+extern "C" Q_DECL_EXPORT
+QRemoteObjectSourceIo *ritual_get_23QRemoteObjectSourceBase7Private10m_sourceIo(
+    QRemoteObjectSourceBase::Private *self) {
+  return self->m_sourceIo;
+}
+
+//  writes the data member QRemoteObjectSourceIo *
+//      QRemoteObjectSourceBase::Private::m_sourceIo
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRemoteObjectSourceBase7Private10m_sourceIo(
+    QRemoteObjectSourceBase::Private *self,
+    QRemoteObjectSourceIo *value) {
+  self->m_sourceIo = value;
+}
+
+//  reads the data member QList<QtROIoDeviceBase *>
+//      QRemoteObjectSourceBase::Private::m_listeners
+extern "C" Q_DECL_EXPORT
+QList<QtROIoDeviceBase *> *ritual_get_23QRemoteObjectSourceBase7Private11m_listeners(
+    QRemoteObjectSourceBase::Private *self) {
+  return &self->m_listeners;
+}
+
+//  writes the data member QList<QtROIoDeviceBase *>
+//      QRemoteObjectSourceBase::Private::m_listeners
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRemoteObjectSourceBase7Private11m_listeners(
+    QRemoteObjectSourceBase::Private *self,
+    const QList<QtROIoDeviceBase *> *value) {
+  self->m_listeners = *value;
+}
+
+//  reads the data member QRemoteObjectPackets::CodecBase *
+//      QRemoteObjectSourceBase::Private::codec
+extern "C" Q_DECL_EXPORT
+QRemoteObjectPackets::CodecBase *ritual_get_23QRemoteObjectSourceBase7Private5codec(
+    QRemoteObjectSourceBase::Private *self) {
+  return self->codec;
+}
+
+//  writes the data member QRemoteObjectPackets::CodecBase *
+//      QRemoteObjectSourceBase::Private::codec
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRemoteObjectSourceBase7Private5codec(
+    QRemoteObjectSourceBase::Private *self,
+    QRemoteObjectPackets::CodecBase *value) {
+  self->codec = value;
+}
+
+//  reads the data member bool QRemoteObjectSourceBase::Private::isDynamic
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QRemoteObjectSourceBase7Private9isDynamic(
+    QRemoteObjectSourceBase::Private *self) {
+  return self->isDynamic;
+}
+
+//  writes the data member bool QRemoteObjectSourceBase::Private::isDynamic
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRemoteObjectSourceBase7Private9isDynamic(
+    QRemoteObjectSourceBase::Private *self,
+    bool value) {
+  self->isDynamic = value;
+}
+
+//  reads the data member QRemoteObjectRootSource *
+//      QRemoteObjectSourceBase::Private::root
+extern "C" Q_DECL_EXPORT
+QRemoteObjectRootSource *ritual_get_23QRemoteObjectSourceBase7Private4root(
+    QRemoteObjectSourceBase::Private *self) {
+  return self->root;
+}
+
+//  writes the data member QRemoteObjectRootSource *
+//      QRemoteObjectSourceBase::Private::root
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRemoteObjectSourceBase7Private4root(
+    QRemoteObjectSourceBase::Private *self,
+    QRemoteObjectRootSource *value) {
+  self->root = value;
+}

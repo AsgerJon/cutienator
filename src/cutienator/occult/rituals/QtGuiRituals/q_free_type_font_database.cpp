@@ -481,3 +481,25 @@ bool ritual_own_ZNK21QFreeTypeFontDatabase19supportsColrv0FontsEv(
 }
 
 #endif  // QT_CONFIG(freetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(freetype)
+
+//  QFreeTypeFontDatabase::QFreeTypeFontDatabase()
+extern "C" Q_DECL_EXPORT
+QFreeTypeFontDatabase *ritual_ZN21QFreeTypeFontDatabaseC1Ev() {
+  return new CuteQFreeTypeFontDatabase();
+}
+
+//  QFreeTypeFontDatabase::QFreeTypeFontDatabase(const QFreeTypeFontDatabase
+//      &other)
+extern "C" Q_DECL_EXPORT
+QFreeTypeFontDatabase *ritual_ZN21QFreeTypeFontDatabaseC1ERKS_(
+    const QFreeTypeFontDatabase *other) {
+  return new CuteQFreeTypeFontDatabase(*other);
+}
+
+#endif  // QT_CONFIG(freetype)

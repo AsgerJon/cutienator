@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime10TypeofName4callEPNS_15ExecutionEngineEi": [
       "unsigned long long", "address", "int"
     ],
-    "ritual_ZN3QV47Runtime10TypeofNameD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime10TypeofNameD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime10TypeofNameC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime10TypeofNameC1ERKS1_": ["address", "address"]
   }
 }

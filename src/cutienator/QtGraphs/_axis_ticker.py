@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtQuick import QQuickShaderEffect
@@ -54,7 +56,12 @@ class AxisTicker(QQuickShaderEffect):
   'tickLineWidthChanged', 'subTickScaleChanged', 'subTickLengthChanged',
   'isHorizontalChanged', 'flippedChanged', 'logarithmicChanged',
   'baseChanged'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's AxisTicker that
+  Python can read are attributes, 16 in all: 'm_iResolution', 'm_smoothing',
+  'm_origo', 'm_subTicksVisible', 'm_spacing', 'm_displacement',
+  'm_subTickColor', 'm_tickColor', 'm_subTickLineWidth', 'm_tickLineWidth',
+  'm_subTickScale', 'm_subTickLength', 'm_isHorizontal', 'm_flipped',
+  'm_isLogarithmic', 'm_base'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,12 +122,173 @@ class AxisTicker(QQuickShaderEffect):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's AxisTicker, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_iResolution = Field()
+  m_smoothing = Field()
+  m_origo = Field()
+  m_subTicksVisible = Field()
+  m_spacing = Field()
+  m_displacement = Field()
+  m_subTickColor = Field()
+  m_tickColor = Field()
+  m_subTickLineWidth = Field()
+  m_tickLineWidth = Field()
+  m_subTickScale = Field()
+  m_subTickLength = Field()
+  m_isHorizontal = Field()
+  m_flipped = Field()
+  m_isLogarithmic = Field()
+  m_base = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_iResolution.GET
+  def _getM_iResolution(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D AxisTicker::m_iResolution' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this AxisTicker. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D AxisTicker::m_iResolution
+    address = self.uglySide.call('ritual_get_10AxisTicker13m_iResolution')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_smoothing.GET
+  def _getM_smoothing(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisTicker::m_smoothing'.
+    """
+    #  reads the data member qreal AxisTicker::m_smoothing
+    return self.uglySide.call('ritual_get_10AxisTicker11m_smoothing')
+
+  @m_origo.GET
+  def _getM_origo(self) -> int:
+    """
+    Reads Qt's data member 'int AxisTicker::m_origo'.
+    """
+    #  reads the data member int AxisTicker::m_origo
+    return self.uglySide.call('ritual_get_10AxisTicker7m_origo')
+
+  @m_subTicksVisible.GET
+  def _getM_subTicksVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisTicker::m_subTicksVisible'.
+    """
+    #  reads the data member bool AxisTicker::m_subTicksVisible
+    return self.uglySide.call('ritual_get_10AxisTicker17m_subTicksVisible')
+
+  @m_spacing.GET
+  def _getM_spacing(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisTicker::m_spacing'.
+    """
+    #  reads the data member qreal AxisTicker::m_spacing
+    return self.uglySide.call('ritual_get_10AxisTicker9m_spacing')
+
+  @m_displacement.GET
+  def _getM_displacement(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisTicker::m_displacement'.
+    """
+    #  reads the data member qreal AxisTicker::m_displacement
+    return self.uglySide.call('ritual_get_10AxisTicker14m_displacement')
+
+  @m_subTickColor.GET
+  def _getM_subTickColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor AxisTicker::m_subTickColor' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this AxisTicker. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor AxisTicker::m_subTickColor
+    address = self.uglySide.call('ritual_get_10AxisTicker14m_subTickColor')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_tickColor.GET
+  def _getM_tickColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor AxisTicker::m_tickColor' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this AxisTicker. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor AxisTicker::m_tickColor
+    address = self.uglySide.call('ritual_get_10AxisTicker11m_tickColor')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_subTickLineWidth.GET
+  def _getM_subTickLineWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisTicker::m_subTickLineWidth'.
+    """
+    #  reads the data member qreal AxisTicker::m_subTickLineWidth
+    return self.uglySide.call('ritual_get_10AxisTicker18m_subTickLineWidth')
+
+  @m_tickLineWidth.GET
+  def _getM_tickLineWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisTicker::m_tickLineWidth'.
+    """
+    #  reads the data member qreal AxisTicker::m_tickLineWidth
+    return self.uglySide.call('ritual_get_10AxisTicker15m_tickLineWidth')
+
+  @m_subTickScale.GET
+  def _getM_subTickScale(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisTicker::m_subTickScale'.
+    """
+    #  reads the data member qreal AxisTicker::m_subTickScale
+    return self.uglySide.call('ritual_get_10AxisTicker14m_subTickScale')
+
+  @m_subTickLength.GET
+  def _getM_subTickLength(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisTicker::m_subTickLength'.
+    """
+    #  reads the data member qreal AxisTicker::m_subTickLength
+    return self.uglySide.call('ritual_get_10AxisTicker15m_subTickLength')
+
+  @m_isHorizontal.GET
+  def _getM_isHorizontal(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisTicker::m_isHorizontal'.
+    """
+    #  reads the data member bool AxisTicker::m_isHorizontal
+    return self.uglySide.call('ritual_get_10AxisTicker14m_isHorizontal')
+
+  @m_flipped.GET
+  def _getM_flipped(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisTicker::m_flipped'.
+    """
+    #  reads the data member bool AxisTicker::m_flipped
+    return self.uglySide.call('ritual_get_10AxisTicker9m_flipped')
+
+  @m_isLogarithmic.GET
+  def _getM_isLogarithmic(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisTicker::m_isLogarithmic'.
+    """
+    #  reads the data member bool AxisTicker::m_isLogarithmic
+    return self.uglySide.call('ritual_get_10AxisTicker15m_isLogarithmic')
+
+  @m_base.GET
+  def _getM_base(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisTicker::m_base'.
+    """
+    #  reads the data member qreal AxisTicker::m_base
+    return self.uglySide.call('ritual_get_10AxisTicker6m_base')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -311,6 +479,191 @@ class AxisTicker(QQuickShaderEffect):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_iResolution.SET
+  def _setM_iResolution(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D AxisTicker::m_iResolution'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_iResolution', value, QVector3D)
+    #  writes the data member QVector3D AxisTicker::m_iResolution
+    self.uglySide.call(
+        'ritual_set_10AxisTicker13m_iResolution', self._valueOf(value),
+    )
+
+  @m_smoothing.SET
+  def _setM_smoothing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisTicker::m_smoothing'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_smoothing', value, int, float)
+    #  writes the data member qreal AxisTicker::m_smoothing
+    self.uglySide.call('ritual_set_10AxisTicker11m_smoothing', value)
+
+  @m_origo.SET
+  def _setM_origo(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int AxisTicker::m_origo'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_origo', value, int)
+    #  writes the data member int AxisTicker::m_origo
+    self.uglySide.call('ritual_set_10AxisTicker7m_origo', value)
+
+  @m_subTicksVisible.SET
+  def _setM_subTicksVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AxisTicker::m_subTicksVisible'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_subTicksVisible', value, bool)
+    #  writes the data member bool AxisTicker::m_subTicksVisible
+    self.uglySide.call('ritual_set_10AxisTicker17m_subTicksVisible', value)
+
+  @m_spacing.SET
+  def _setM_spacing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisTicker::m_spacing'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_spacing', value, int, float)
+    #  writes the data member qreal AxisTicker::m_spacing
+    self.uglySide.call('ritual_set_10AxisTicker9m_spacing', value)
+
+  @m_displacement.SET
+  def _setM_displacement(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisTicker::m_displacement'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_displacement', value, int, float)
+    #  writes the data member qreal AxisTicker::m_displacement
+    self.uglySide.call('ritual_set_10AxisTicker14m_displacement', value)
+
+  @m_subTickColor.SET
+  def _setM_subTickColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor AxisTicker::m_subTickColor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_subTickColor', value, QColor)
+    #  writes the data member QColor AxisTicker::m_subTickColor
+    self.uglySide.call(
+        'ritual_set_10AxisTicker14m_subTickColor', self._valueOf(value),
+    )
+
+  @m_tickColor.SET
+  def _setM_tickColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor AxisTicker::m_tickColor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_tickColor', value, QColor)
+    #  writes the data member QColor AxisTicker::m_tickColor
+    self.uglySide.call(
+        'ritual_set_10AxisTicker11m_tickColor', self._valueOf(value),
+    )
+
+  @m_subTickLineWidth.SET
+  def _setM_subTickLineWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisTicker::m_subTickLineWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_subTickLineWidth', value, int, float)
+    #  writes the data member qreal AxisTicker::m_subTickLineWidth
+    self.uglySide.call('ritual_set_10AxisTicker18m_subTickLineWidth', value)
+
+  @m_tickLineWidth.SET
+  def _setM_tickLineWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisTicker::m_tickLineWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_tickLineWidth', value, int, float)
+    #  writes the data member qreal AxisTicker::m_tickLineWidth
+    self.uglySide.call('ritual_set_10AxisTicker15m_tickLineWidth', value)
+
+  @m_subTickScale.SET
+  def _setM_subTickScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisTicker::m_subTickScale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_subTickScale', value, int, float)
+    #  writes the data member qreal AxisTicker::m_subTickScale
+    self.uglySide.call('ritual_set_10AxisTicker14m_subTickScale', value)
+
+  @m_subTickLength.SET
+  def _setM_subTickLength(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisTicker::m_subTickLength'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_subTickLength', value, int, float)
+    #  writes the data member qreal AxisTicker::m_subTickLength
+    self.uglySide.call('ritual_set_10AxisTicker15m_subTickLength', value)
+
+  @m_isHorizontal.SET
+  def _setM_isHorizontal(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AxisTicker::m_isHorizontal'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isHorizontal', value, bool)
+    #  writes the data member bool AxisTicker::m_isHorizontal
+    self.uglySide.call('ritual_set_10AxisTicker14m_isHorizontal', value)
+
+  @m_flipped.SET
+  def _setM_flipped(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AxisTicker::m_flipped'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_flipped', value, bool)
+    #  writes the data member bool AxisTicker::m_flipped
+    self.uglySide.call('ritual_set_10AxisTicker9m_flipped', value)
+
+  @m_isLogarithmic.SET
+  def _setM_isLogarithmic(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AxisTicker::m_isLogarithmic'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isLogarithmic', value, bool)
+    #  writes the data member bool AxisTicker::m_isLogarithmic
+    self.uglySide.call('ritual_set_10AxisTicker15m_isLogarithmic', value)
+
+  @m_base.SET
+  def _setM_base(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisTicker::m_base'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_base', value, int, float)
+    #  writes the data member qreal AxisTicker::m_base
+    self.uglySide.call('ritual_set_10AxisTicker6m_base', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

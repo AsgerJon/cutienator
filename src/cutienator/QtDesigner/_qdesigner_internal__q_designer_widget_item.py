@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -64,7 +66,11 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
   'nonLaidOutMinSize', 'setNonLaidOutMinSize', 'nonLaidOutSizeHint',
   'setNonLaidOutSizeHint', 'install', 'deinstall', 'isContainer',
   'subjectToStretch', 'eventFilter', 'layoutChanged', 'expand'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::QDesignerWidgetItem that Python can read are
+  attributes, 4 in all: 'm_orientations', 'm_nonLaidOutMinSize',
+  'm_nonLaidOutSizeHint', 'm_cachedContainingLayout'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -288,12 +294,86 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::QDesignerWidgetItem, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_orientations = Field()
+  m_nonLaidOutMinSize = Field()
+  m_nonLaidOutSizeHint = Field()
+  m_cachedContainingLayout = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_orientations.GET
+  def _getM_orientations(self) -> Qt.Orientations:
+    """
+    Reads Qt's data member 'Qt::Orientations
+    qdesigner_internal::QDesignerWidgetItem::m_orientations'.
+    """
+    #  reads the data member const Qt::Orientations
+    #      qdesigner_internal::QDesignerWidgetItem::m_orientations
+    return Qt.Orientations(self.uglySide.call(
+        'ritual_get_18qdesigner_internal19QDesignerWidgetItem14m_orientatio'
+        'ns',
+    ))
+
+  @m_nonLaidOutMinSize.GET
+  def _getM_nonLaidOutMinSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    qdesigner_internal::QDesignerWidgetItem::m_nonLaidOutMinSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::QDesignerWidgetItem. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QSize
+    #      qdesigner_internal::QDesignerWidgetItem::m_nonLaidOutMinSize
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal19QDesignerWidgetItem19m_nonLaidOut'
+        'MinSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_nonLaidOutSizeHint.GET
+  def _getM_nonLaidOutSizeHint(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    qdesigner_internal::QDesignerWidgetItem::m_nonLaidOutSizeHint' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::QDesignerWidgetItem. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QSize
+    #      qdesigner_internal::QDesignerWidgetItem::m_nonLaidOutSizeHint
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal19QDesignerWidgetItem20m_nonLaidOut'
+        'SizeHint',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_cachedContainingLayout.GET
+  def _getM_cachedContainingLayout(self) -> Optional[QLayout]:
+    """
+    Reads Qt's data member 'const QLayout *
+    qdesigner_internal::QDesignerWidgetItem::m_cachedContainingLayout'.
+    """
+    #  reads the data member const QLayout *
+    #      qdesigner_internal::QDesignerWidgetItem::m_cachedContainingLayout
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal19QDesignerWidgetItem24m_cachedCont'
+        'ainingLayout',
+    )
+    from ..QtWidgets import QLayout
+    return QLayout._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -462,6 +542,61 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nonLaidOutMinSize.SET
+  def _setM_nonLaidOutMinSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    qdesigner_internal::QDesignerWidgetItem::m_nonLaidOutMinSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_nonLaidOutMinSize', value, QSize)
+    #  writes the data member QSize
+    #      qdesigner_internal::QDesignerWidgetItem::m_nonLaidOutMinSize
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal19QDesignerWidgetItem19m_nonLaidOut'
+        'MinSize',
+        self._valueOf(value),
+    )
+
+  @m_nonLaidOutSizeHint.SET
+  def _setM_nonLaidOutSizeHint(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    qdesigner_internal::QDesignerWidgetItem::m_nonLaidOutSizeHint'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_nonLaidOutSizeHint', value, QSize)
+    #  writes the data member QSize
+    #      qdesigner_internal::QDesignerWidgetItem::m_nonLaidOutSizeHint
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal19QDesignerWidgetItem20m_nonLaidOut'
+        'SizeHint',
+        self._valueOf(value),
+    )
+
+  @m_cachedContainingLayout.SET
+  def _setM_cachedContainingLayout(self, value: QLayout) -> None:
+    """
+    Writes Qt's data member 'const QLayout *
+    qdesigner_internal::QDesignerWidgetItem::m_cachedContainingLayout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QLayout
+    if not isinstance(value, (QLayout, NoneType)):
+      raise TypeException(
+          'm_cachedContainingLayout', value, QLayout, NoneType)
+    #  writes the data member const QLayout *
+    #      qdesigner_internal::QDesignerWidgetItem::m_cachedContainingLayout
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal19QDesignerWidgetItem24m_cachedCont'
+        'ainingLayout',
+        self._addressOf(value),
+    )
 
   @overload(QSize)
   def setNonLaidOutMinSize(self, s: QSize) -> None:

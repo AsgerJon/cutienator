@@ -54,6 +54,12 @@ class QPngHandler(QImageIOHandler):
   'setOption', 'supportsOption'. None can be made from Python: one comes out
   of a function of another class that gives one back.
 
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member QPngHandlerPrivate * QPngHandler::d': gives
+    'QPngHandlerPrivate', which has no cute class yet.
+
   What has no ritual
   ------------------
 

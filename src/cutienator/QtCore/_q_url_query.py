@@ -412,6 +412,17 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QUrlQuery:
+    """
+    Gives a new QUrlQuery made by Qt's copy constructor: a C++ QUrlQuery of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QUrlQuery(self)
+
+  def __deepcopy__(self, memo: dict) -> QUrlQuery:
+    """As '__copy__': C++ copies a QUrlQuery whole."""
+    return QUrlQuery(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QUrlQuery) -> bool:
     """

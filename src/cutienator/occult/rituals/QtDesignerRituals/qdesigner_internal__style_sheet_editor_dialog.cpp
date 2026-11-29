@@ -1221,3 +1221,177 @@ void ritual_own_ZN18qdesigner_internal22StyleSheetEditorDialog13keyPressEventEP9
   static_cast<Ownqdesigner_internal_StyleSheetEditorDialog *>(self)->Ownqdesigner_internal_StyleSheetEditorDialog::keyPressEvent(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDialogButtonBox *
+//      qdesigner_internal::StyleSheetEditorDialog::m_buttonBox
+extern "C" Q_DECL_EXPORT
+QDialogButtonBox *ritual_get_18qdesigner_internal22StyleSheetEditorDialog11m_buttonBox(
+    qdesigner_internal::StyleSheetEditorDialog *self) {
+  return self->m_buttonBox;
+}
+
+//  writes the data member QDialogButtonBox *
+//      qdesigner_internal::StyleSheetEditorDialog::m_buttonBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22StyleSheetEditorDialog11m_buttonBox(
+    qdesigner_internal::StyleSheetEditorDialog *self,
+    QDialogButtonBox *value) {
+  self->m_buttonBox = value;
+}
+
+//  reads the data member StyleSheetEditor *
+//      qdesigner_internal::StyleSheetEditorDialog::m_editor
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::StyleSheetEditor *ritual_get_18qdesigner_internal22StyleSheetEditorDialog8m_editor(
+    qdesigner_internal::StyleSheetEditorDialog *self) {
+  return self->m_editor;
+}
+
+//  writes the data member StyleSheetEditor *
+//      qdesigner_internal::StyleSheetEditorDialog::m_editor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22StyleSheetEditorDialog8m_editor(
+    qdesigner_internal::StyleSheetEditorDialog *self,
+    qdesigner_internal::StyleSheetEditor *value) {
+  self->m_editor = value;
+}
+
+//  reads the data member TextEditFindWidget *
+//      qdesigner_internal::StyleSheetEditorDialog::m_findWidget
+extern "C" Q_DECL_EXPORT
+TextEditFindWidget *ritual_get_18qdesigner_internal22StyleSheetEditorDialog12m_findWidget(
+    qdesigner_internal::StyleSheetEditorDialog *self) {
+  return self->m_findWidget;
+}
+
+//  writes the data member TextEditFindWidget *
+//      qdesigner_internal::StyleSheetEditorDialog::m_findWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22StyleSheetEditorDialog12m_findWidget(
+    qdesigner_internal::StyleSheetEditorDialog *self,
+    TextEditFindWidget *value) {
+  self->m_findWidget = value;
+}
+
+//  reads the data member QLabel *
+//      qdesigner_internal::StyleSheetEditorDialog::m_validityLabel
+extern "C" Q_DECL_EXPORT
+QLabel *ritual_get_18qdesigner_internal22StyleSheetEditorDialog15m_validityLabel(
+    qdesigner_internal::StyleSheetEditorDialog *self) {
+  return self->m_validityLabel;
+}
+
+//  writes the data member QLabel *
+//      qdesigner_internal::StyleSheetEditorDialog::m_validityLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22StyleSheetEditorDialog15m_validityLabel(
+    qdesigner_internal::StyleSheetEditorDialog *self,
+    QLabel *value) {
+  self->m_validityLabel = value;
+}
+
+//  reads the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::StyleSheetEditorDialog::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal22StyleSheetEditorDialog6m_core(
+    qdesigner_internal::StyleSheetEditorDialog *self) {
+  return self->m_core;
+}
+
+//  writes the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::StyleSheetEditorDialog::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22StyleSheetEditorDialog6m_core(
+    qdesigner_internal::StyleSheetEditorDialog *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::StyleSheetEditorDialog::m_addResourceAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal22StyleSheetEditorDialog19m_addResourceAction(
+    qdesigner_internal::StyleSheetEditorDialog *self) {
+  return self->m_addResourceAction;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::StyleSheetEditorDialog::m_addResourceAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22StyleSheetEditorDialog19m_addResourceAction(
+    qdesigner_internal::StyleSheetEditorDialog *self,
+    QAction *value) {
+  self->m_addResourceAction = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::StyleSheetEditorDialog::m_addGradientAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal22StyleSheetEditorDialog19m_addGradientAction(
+    qdesigner_internal::StyleSheetEditorDialog *self) {
+  return self->m_addGradientAction;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::StyleSheetEditorDialog::m_addGradientAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22StyleSheetEditorDialog19m_addGradientAction(
+    qdesigner_internal::StyleSheetEditorDialog *self,
+    QAction *value) {
+  self->m_addGradientAction = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::StyleSheetEditorDialog::m_addColorAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal22StyleSheetEditorDialog16m_addColorAction(
+    qdesigner_internal::StyleSheetEditorDialog *self) {
+  return self->m_addColorAction;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::StyleSheetEditorDialog::m_addColorAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22StyleSheetEditorDialog16m_addColorAction(
+    qdesigner_internal::StyleSheetEditorDialog *self,
+    QAction *value) {
+  self->m_addColorAction = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::StyleSheetEditorDialog::m_addFontAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal22StyleSheetEditorDialog15m_addFontAction(
+    qdesigner_internal::StyleSheetEditorDialog *self) {
+  return self->m_addFontAction;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::StyleSheetEditorDialog::m_addFontAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22StyleSheetEditorDialog15m_addFontAction(
+    qdesigner_internal::StyleSheetEditorDialog *self,
+    QAction *value) {
+  self->m_addFontAction = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::StyleSheetEditorDialog::m_findAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal22StyleSheetEditorDialog12m_findAction(
+    qdesigner_internal::StyleSheetEditorDialog *self) {
+  return self->m_findAction;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::StyleSheetEditorDialog::m_findAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal22StyleSheetEditorDialog12m_findAction(
+    qdesigner_internal::StyleSheetEditorDialog *self,
+    QAction *value) {
+  self->m_findAction = value;
+}

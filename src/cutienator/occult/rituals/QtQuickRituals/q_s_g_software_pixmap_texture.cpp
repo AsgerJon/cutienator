@@ -258,3 +258,22 @@ bool ritual_own_ZNK24QSGSoftwarePixmapTexture10hasMipmapsEv(
     const QSGSoftwarePixmapTexture *self) {
   return self->QSGSoftwarePixmapTexture::hasMipmaps();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPixmap QSGSoftwarePixmapTexture::m_pixmap
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_24QSGSoftwarePixmapTexture8m_pixmap(
+    QSGSoftwarePixmapTexture *self) {
+  return &self->m_pixmap;
+}
+
+//  writes the data member QPixmap QSGSoftwarePixmapTexture::m_pixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGSoftwarePixmapTexture8m_pixmap(
+    QSGSoftwarePixmapTexture *self,
+    const QPixmap *value) {
+  self->m_pixmap = *value;
+}

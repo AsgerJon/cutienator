@@ -23,6 +23,27 @@
     "ritual_ZN22QMainWindowLayoutState5clearEv": ["nothing", "address"],
     "ritual_ZNK22QMainWindowLayoutState7isValidEv": ["bool", "address"],
     "ritual_ZN22QMainWindowLayoutStateD1Ev": ["nothing", "address"],
-    "ritual_drop_QMainWindowLayoutState__QList_int": ["nothing", "address"]
+    "ritual_drop_QMainWindowLayoutState__QList_int": ["nothing", "address"],
+    "ritual_ZN22QMainWindowLayoutStateC1ERKS_": ["address", "address"],
+    "ritual_get_22QMainWindowLayoutState4rect": ["address", "address"],
+    "ritual_set_22QMainWindowLayoutState4rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QMainWindowLayoutState10mainWindow": ["address", "address"],
+    "ritual_set_22QMainWindowLayoutState10mainWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QMainWindowLayoutState17toolBarAreaLayout": [
+      "address", "address"
+    ],
+    "ritual_set_22QMainWindowLayoutState17toolBarAreaLayout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QMainWindowLayoutState14dockAreaLayout": [
+      "address", "address"
+    ],
+    "ritual_set_22QMainWindowLayoutState14dockAreaLayout": [
+      "nothing", "address", "address"
+    ]
   }
 }

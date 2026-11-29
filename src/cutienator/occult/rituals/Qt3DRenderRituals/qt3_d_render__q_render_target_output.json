@@ -75,6 +75,34 @@
     ],
     "ritual_take_Qt3DRender_QRenderTargetOutput": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_list_make_Qt3DRender__QRenderTargetOutput__AttachmentPoint": [
+      "address"
+    ],
+    "ritual_list_add_Qt3DRender__QRenderTargetOutput__AttachmentPoint": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_Qt3DRender__QRenderTargetOutput__AttachmentPoint": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DRender__QRenderTargetOutput__AttachmentPoint": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__QRenderTargetOutput__AttachmentPoint": [
+      "nothing", "address"
+    ],
+    "ritual_list_make_Qt3DRender__QRenderTargetOutput_ptr": ["address"],
+    "ritual_list_add_Qt3DRender__QRenderTargetOutput_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DRender__QRenderTargetOutput_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DRender__QRenderTargetOutput_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__QRenderTargetOutput_ptr": [
+      "nothing", "address"
     ]
   }
 }

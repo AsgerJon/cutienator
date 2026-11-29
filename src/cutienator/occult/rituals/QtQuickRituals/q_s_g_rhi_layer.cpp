@@ -986,3 +986,317 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN11QSGRhiLayer11invalidatedEv(QSGRhiLayer *self) {
   self->QSGRhiLayer::invalidated();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGNode * QSGRhiLayer::m_item
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_get_11QSGRhiLayer6m_item(QSGRhiLayer *self) {
+  return self->m_item;
+}
+
+//  writes the data member QSGNode * QSGRhiLayer::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer6m_item(QSGRhiLayer *self, QSGNode *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QRectF QSGRhiLayer::m_logicalRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_11QSGRhiLayer13m_logicalRect(QSGRhiLayer *self) {
+  return &self->m_logicalRect;
+}
+
+//  writes the data member QRectF QSGRhiLayer::m_logicalRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer13m_logicalRect(
+    QSGRhiLayer *self,
+    const QRectF *value) {
+  self->m_logicalRect = *value;
+}
+
+//  reads the data member QSize QSGRhiLayer::m_pixelSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_11QSGRhiLayer11m_pixelSize(QSGRhiLayer *self) {
+  return &self->m_pixelSize;
+}
+
+//  writes the data member QSize QSGRhiLayer::m_pixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer11m_pixelSize(
+    QSGRhiLayer *self,
+    const QSize *value) {
+  self->m_pixelSize = *value;
+}
+
+//  reads the data member qreal QSGRhiLayer::m_dpr
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QSGRhiLayer5m_dpr(QSGRhiLayer *self) {
+  return self->m_dpr;
+}
+
+//  writes the data member qreal QSGRhiLayer::m_dpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer5m_dpr(QSGRhiLayer *self, qreal value) {
+  self->m_dpr = value;
+}
+
+//  reads the data member QRhiTexture::Format QSGRhiLayer::m_format
+extern "C" Q_DECL_EXPORT
+QRhiTexture::Format ritual_get_11QSGRhiLayer8m_format(QSGRhiLayer *self) {
+  return self->m_format;
+}
+
+//  writes the data member QRhiTexture::Format QSGRhiLayer::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer8m_format(
+    QSGRhiLayer *self,
+    QRhiTexture::Format value) {
+  self->m_format = value;
+}
+
+//  reads the data member QSGRenderer * QSGRhiLayer::m_renderer
+extern "C" Q_DECL_EXPORT
+QSGRenderer *ritual_get_11QSGRhiLayer10m_renderer(QSGRhiLayer *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member QSGRenderer * QSGRhiLayer::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer10m_renderer(
+    QSGRhiLayer *self,
+    QSGRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member QRhiTexture * QSGRhiLayer::m_texture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_11QSGRhiLayer9m_texture(QSGRhiLayer *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QRhiTexture * QSGRhiLayer::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer9m_texture(
+    QSGRhiLayer *self,
+    QRhiTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member QRhiTexture * QSGRhiLayer::m_prevTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_11QSGRhiLayer13m_prevTexture(QSGRhiLayer *self) {
+  return self->m_prevTexture;
+}
+
+//  writes the data member QRhiTexture * QSGRhiLayer::m_prevTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer13m_prevTexture(
+    QSGRhiLayer *self,
+    QRhiTexture *value) {
+  self->m_prevTexture = value;
+}
+
+//  reads the data member QRhiRenderBuffer * QSGRhiLayer::m_msaaColorBuffer
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_11QSGRhiLayer17m_msaaColorBuffer(
+    QSGRhiLayer *self) {
+  return self->m_msaaColorBuffer;
+}
+
+//  writes the data member QRhiRenderBuffer * QSGRhiLayer::m_msaaColorBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer17m_msaaColorBuffer(
+    QSGRhiLayer *self,
+    QRhiRenderBuffer *value) {
+  self->m_msaaColorBuffer = value;
+}
+
+//  reads the data member QRhiTexture * QSGRhiLayer::m_secondaryTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_11QSGRhiLayer18m_secondaryTexture(
+    QSGRhiLayer *self) {
+  return self->m_secondaryTexture;
+}
+
+//  writes the data member QRhiTexture * QSGRhiLayer::m_secondaryTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer18m_secondaryTexture(
+    QSGRhiLayer *self,
+    QRhiTexture *value) {
+  self->m_secondaryTexture = value;
+}
+
+//  reads the data member QRhiTextureRenderTarget * QSGRhiLayer::m_rt
+extern "C" Q_DECL_EXPORT
+QRhiTextureRenderTarget *ritual_get_11QSGRhiLayer4m_rt(QSGRhiLayer *self) {
+  return self->m_rt;
+}
+
+//  writes the data member QRhiTextureRenderTarget * QSGRhiLayer::m_rt
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer4m_rt(
+    QSGRhiLayer *self,
+    QRhiTextureRenderTarget *value) {
+  self->m_rt = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor * QSGRhiLayer::m_rtRp
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_11QSGRhiLayer6m_rtRp(
+    QSGRhiLayer *self) {
+  return self->m_rtRp;
+}
+
+//  writes the data member QRhiRenderPassDescriptor * QSGRhiLayer::m_rtRp
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer6m_rtRp(
+    QSGRhiLayer *self,
+    QRhiRenderPassDescriptor *value) {
+  self->m_rtRp = value;
+}
+
+//  reads the data member QSGDefaultRenderContext * QSGRhiLayer::m_context
+extern "C" Q_DECL_EXPORT
+QSGDefaultRenderContext *ritual_get_11QSGRhiLayer9m_context(
+    QSGRhiLayer *self) {
+  return self->m_context;
+}
+
+//  writes the data member QSGDefaultRenderContext * QSGRhiLayer::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer9m_context(
+    QSGRhiLayer *self,
+    QSGDefaultRenderContext *value) {
+  self->m_context = value;
+}
+
+//  reads the data member QRhi * QSGRhiLayer::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_11QSGRhiLayer5m_rhi(QSGRhiLayer *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QSGRhiLayer::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer5m_rhi(QSGRhiLayer *self, QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member int QSGRhiLayer::m_samples
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QSGRhiLayer9m_samples(QSGRhiLayer *self) {
+  return self->m_samples;
+}
+
+//  writes the data member int QSGRhiLayer::m_samples
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer9m_samples(QSGRhiLayer *self, int value) {
+  self->m_samples = value;
+}
+
+//  reads the data member uint QSGRhiLayer::m_mipmap
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QSGRhiLayer8m_mipmap(QSGRhiLayer *self) {
+  return self->m_mipmap;
+}
+
+//  writes the data member uint QSGRhiLayer::m_mipmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer8m_mipmap(QSGRhiLayer *self, uint value) {
+  self->m_mipmap = value;
+}
+
+//  reads the data member uint QSGRhiLayer::m_live
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QSGRhiLayer6m_live(QSGRhiLayer *self) {
+  return self->m_live;
+}
+
+//  writes the data member uint QSGRhiLayer::m_live
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer6m_live(QSGRhiLayer *self, uint value) {
+  self->m_live = value;
+}
+
+//  reads the data member uint QSGRhiLayer::m_recursive
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QSGRhiLayer11m_recursive(QSGRhiLayer *self) {
+  return self->m_recursive;
+}
+
+//  writes the data member uint QSGRhiLayer::m_recursive
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer11m_recursive(QSGRhiLayer *self, uint value) {
+  self->m_recursive = value;
+}
+
+//  reads the data member uint QSGRhiLayer::m_dirtyTexture
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QSGRhiLayer14m_dirtyTexture(QSGRhiLayer *self) {
+  return self->m_dirtyTexture;
+}
+
+//  writes the data member uint QSGRhiLayer::m_dirtyTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer14m_dirtyTexture(
+    QSGRhiLayer *self,
+    uint value) {
+  self->m_dirtyTexture = value;
+}
+
+//  reads the data member uint QSGRhiLayer::m_multisampling
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QSGRhiLayer15m_multisampling(QSGRhiLayer *self) {
+  return self->m_multisampling;
+}
+
+//  writes the data member uint QSGRhiLayer::m_multisampling
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer15m_multisampling(
+    QSGRhiLayer *self,
+    uint value) {
+  self->m_multisampling = value;
+}
+
+//  reads the data member uint QSGRhiLayer::m_grab
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QSGRhiLayer6m_grab(QSGRhiLayer *self) {
+  return self->m_grab;
+}
+
+//  writes the data member uint QSGRhiLayer::m_grab
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer6m_grab(QSGRhiLayer *self, uint value) {
+  self->m_grab = value;
+}
+
+//  reads the data member uint QSGRhiLayer::m_mirrorHorizontal
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QSGRhiLayer18m_mirrorHorizontal(QSGRhiLayer *self) {
+  return self->m_mirrorHorizontal;
+}
+
+//  writes the data member uint QSGRhiLayer::m_mirrorHorizontal
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer18m_mirrorHorizontal(
+    QSGRhiLayer *self,
+    uint value) {
+  self->m_mirrorHorizontal = value;
+}
+
+//  reads the data member uint QSGRhiLayer::m_mirrorVertical
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QSGRhiLayer16m_mirrorVertical(QSGRhiLayer *self) {
+  return self->m_mirrorVertical;
+}
+
+//  writes the data member uint QSGRhiLayer::m_mirrorVertical
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRhiLayer16m_mirrorVertical(
+    QSGRhiLayer *self,
+    uint value) {
+  self->m_mirrorVertical = value;
+}

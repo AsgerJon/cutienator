@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 
@@ -58,7 +60,9 @@ class QQuick3DSpatialSound(CuteMixin, metaclass=MetaCute):
   'directivityOrderChanged', 'nearFieldGainChanged', 'loopsChanged',
   'autoPlayChanged', 'updatePosition', 'updateRotation', 'updateSpatialNode'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QQuick3DSpatialSound that
+  Python can read are attributes, 1 in all: 'm_sound'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,12 +143,28 @@ class QQuick3DSpatialSound(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DSpatialSound, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sound = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sound.GET
+  def _getM_sound(self) -> Optional[QSpatialSound]:
+    """
+    Reads Qt's data member 'QSpatialSound * QQuick3DSpatialSound::m_sound'.
+    """
+    #  reads the data member QSpatialSound * QQuick3DSpatialSound::m_sound
+    address = self.uglySide.call('ritual_get_20QQuick3DSpatialSound7m_sound')
+    from ..QtSpatialAudio import QSpatialSound
+    return QSpatialSound._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -315,6 +335,20 @@ class QQuick3DSpatialSound(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sound.SET
+  def _setM_sound(self, value: QSpatialSound) -> None:
+    """
+    Writes Qt's data member 'QSpatialSound * QQuick3DSpatialSound::m_sound'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtSpatialAudio import QSpatialSound
+    if not isinstance(value, (QSpatialSound, NoneType)):
+      raise TypeException('m_sound', value, QSpatialSound, NoneType)
+    #  writes the data member QSpatialSound * QQuick3DSpatialSound::m_sound
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSpatialSound7m_sound', self._addressOf(value),
+    )
 
   @overload(QUrl)
   def setSource(self, source: QUrl) -> None:

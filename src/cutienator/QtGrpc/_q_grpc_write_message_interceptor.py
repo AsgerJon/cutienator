@@ -14,6 +14,8 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from ..QtProtobuf import QProtobufMessage
   from . import QGrpcInterceptionContext
 else:
@@ -43,6 +45,13 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGrpcWriteMessageInterceptor::~QGrpcWriteMessageInterceptor()': the
     destructor: Python never removes a C++ QGrpcWriteMessageInterceptor.
 
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -54,6 +63,9 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGrpcWriteMessageInterceptor.
+  - Each name of Qt's QGrpcWriteMessageInterceptor that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +120,20 @@ class QGrpcWriteMessageInterceptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QGrpcWriteMessageInterceptor::QGrpcWriteMessageInterceptor()': the
+    class is abstract, so C++ cannot make one, and the C++ class of ours does
+    not fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QGrpcWriteMessageInterceptor.__init__' has no cute function yet. "
+        "Qt's "
+        "'QGrpcWriteMessageInterceptor::QGrpcWriteMessageInterceptor()': "
+        "the class is abstract, so C++ cannot make one, and the C++ class "
+        "of ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

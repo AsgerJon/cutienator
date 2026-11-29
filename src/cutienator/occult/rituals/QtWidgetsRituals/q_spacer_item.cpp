@@ -405,3 +405,63 @@ extern "C" Q_DECL_EXPORT
 QSpacerItem *ritual_own_ZN11QSpacerItem10spacerItemEv(QSpacerItem *self) {
   return self->QSpacerItem::spacerItem();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSpacerItem::QSpacerItem(const QSpacerItem &other)
+extern "C" Q_DECL_EXPORT
+QSpacerItem *ritual_ZN11QSpacerItemC1ERKS_(const QSpacerItem *other) {
+  return new CuteQSpacerItem(*other);
+}
+
+//  reads the data member int QSpacerItem::width
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QSpacerItem5width(QSpacerItem *self) {
+  return self->width;
+}
+
+//  writes the data member int QSpacerItem::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSpacerItem5width(QSpacerItem *self, int value) {
+  self->width = value;
+}
+
+//  reads the data member int QSpacerItem::height
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QSpacerItem6height(QSpacerItem *self) {
+  return self->height;
+}
+
+//  writes the data member int QSpacerItem::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSpacerItem6height(QSpacerItem *self, int value) {
+  self->height = value;
+}
+
+//  reads the data member QSizePolicy QSpacerItem::sizeP
+extern "C" Q_DECL_EXPORT
+QSizePolicy *ritual_get_11QSpacerItem5sizeP(QSpacerItem *self) {
+  return &self->sizeP;
+}
+
+//  writes the data member QSizePolicy QSpacerItem::sizeP
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSpacerItem5sizeP(
+    QSpacerItem *self,
+    const QSizePolicy *value) {
+  self->sizeP = *value;
+}
+
+//  reads the data member QRect QSpacerItem::rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_11QSpacerItem4rect(QSpacerItem *self) {
+  return &self->rect;
+}
+
+//  writes the data member QRect QSpacerItem::rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSpacerItem4rect(QSpacerItem *self, const QRect *value) {
+  self->rect = *value;
+}

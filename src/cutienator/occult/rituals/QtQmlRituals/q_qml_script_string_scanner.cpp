@@ -121,3 +121,34 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QQmlScriptStringScannerD1Ev(QQmlScriptStringScanner *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmlirbuilder_p.h>
+#include <QtCore/qlist.h>
+
+//  QQmlScriptStringScanner::QQmlScriptStringScanner(const
+//      QQmlScriptStringScanner &other)
+extern "C" Q_DECL_EXPORT
+QQmlScriptStringScanner *ritual_ZN23QQmlScriptStringScannerC1ERKS_(
+    const QQmlScriptStringScanner *other) {
+  return new QQmlScriptStringScanner(*other);
+}
+
+//  reads the data member const QList<QmlIR::Object *> &
+//      QQmlScriptStringScanner::qmlObjects
+extern "C" Q_DECL_EXPORT
+QList<QmlIR::Object *> *ritual_get_23QQmlScriptStringScanner10qmlObjects(
+    QQmlScriptStringScanner *self) {
+  return new QList<QmlIR::Object *>(self->qmlObjects);
+}
+
+//  reads the data member const QQmlPropertyCacheVector *const
+//      QQmlScriptStringScanner::propertyCaches
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyCacheVector *ritual_get_23QQmlScriptStringScanner14propertyCaches(
+    QQmlScriptStringScanner *self) {
+  return self->propertyCaches;
+}

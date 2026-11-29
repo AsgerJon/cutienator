@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -66,7 +68,9 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
   'handleMaximizedSizeChanged', 'handlePopupClosed', 'handlePopupRemoved',
   'devicePixelRatio', 'filterMouseMoveEvent', 'filterMouseReleaseEvent'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QtWayland::WlShellIntegration that
+  Python can read are attributes, 4 in all: 'm_item', 'isPopup',
+  'normalPosition', 'finalPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +81,16 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QtWayland::WlShellIntegration::~WlShellIntegration()': the
     destructor: Python never removes a C++ QtWayland::WlShellIntegration.
+  - Qt's 'reads the data member GrabberState
+    QtWayland::WlShellIntegration::grabberState': gives the enum
+    'QtWayland::WlShellIntegration::GrabberState', whose class cannot be
+    named here.
+  - Qt's 'reads the data member State
+    QtWayland::WlShellIntegration::currentState': gives the enum
+    'QtWayland::WlShellIntegration::State', whose class cannot be named here.
+  - Qt's 'reads the data member State
+    QtWayland::WlShellIntegration::nextState': gives the enum
+    'QtWayland::WlShellIntegration::State', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -124,12 +138,79 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtWayland::WlShellIntegration, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_item = Field()
+  isPopup = Field()
+  normalPosition = Field()
+  finalPosition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QWaylandQuickShellSurfaceItem]:
+    """
+    Reads Qt's data member 'QWaylandQuickShellSurfaceItem *
+    QtWayland::WlShellIntegration::m_item'.
+    """
+    #  reads the data member QWaylandQuickShellSurfaceItem *
+    #      QtWayland::WlShellIntegration::m_item
+    address = self.uglySide.call(
+        'ritual_get_9QtWayland18WlShellIntegration6m_item',
+    )
+    from . import QWaylandQuickShellSurfaceItem
+    return QWaylandQuickShellSurfaceItem._cuteAt(address)
+
+  @isPopup.GET
+  def _getIsPopup(self) -> bool:
+    """
+    Reads Qt's data member 'bool QtWayland::WlShellIntegration::isPopup'.
+    """
+    #  reads the data member bool QtWayland::WlShellIntegration::isPopup
+    return self.uglySide.call(
+        'ritual_get_9QtWayland18WlShellIntegration7isPopup',
+    )
+
+  @normalPosition.GET
+  def _getNormalPosition(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QtWayland::WlShellIntegration::normalPosition' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QtWayland::WlShellIntegration. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF
+    #      QtWayland::WlShellIntegration::normalPosition
+    address = self.uglySide.call(
+        'ritual_get_9QtWayland18WlShellIntegration14normalPosition',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @finalPosition.GET
+  def _getFinalPosition(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QtWayland::WlShellIntegration::finalPosition' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QtWayland::WlShellIntegration. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF
+    #      QtWayland::WlShellIntegration::finalPosition
+    address = self.uglySide.call(
+        'ritual_get_9QtWayland18WlShellIntegration13finalPosition',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -169,6 +250,71 @@ class WlShellIntegration(QWaylandQuickShellIntegration):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.SET
+  def _setM_item(self, value: QWaylandQuickShellSurfaceItem) -> None:
+    """
+    Writes Qt's data member 'QWaylandQuickShellSurfaceItem *
+    QtWayland::WlShellIntegration::m_item'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWaylandQuickShellSurfaceItem
+    if not isinstance(value, (QWaylandQuickShellSurfaceItem, NoneType)):
+      raise TypeException(
+          'm_item', value, QWaylandQuickShellSurfaceItem, NoneType)
+    #  writes the data member QWaylandQuickShellSurfaceItem *
+    #      QtWayland::WlShellIntegration::m_item
+    self.uglySide.call(
+        'ritual_set_9QtWayland18WlShellIntegration6m_item',
+        self._addressOf(value),
+    )
+
+  @isPopup.SET
+  def _setIsPopup(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QtWayland::WlShellIntegration::isPopup'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isPopup', value, bool)
+    #  writes the data member bool QtWayland::WlShellIntegration::isPopup
+    self.uglySide.call(
+        'ritual_set_9QtWayland18WlShellIntegration7isPopup', value,
+    )
+
+  @normalPosition.SET
+  def _setNormalPosition(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QtWayland::WlShellIntegration::normalPosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('normalPosition', value, QPointF)
+    #  writes the data member QPointF
+    #      QtWayland::WlShellIntegration::normalPosition
+    self.uglySide.call(
+        'ritual_set_9QtWayland18WlShellIntegration14normalPosition',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @finalPosition.SET
+  def _setFinalPosition(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QtWayland::WlShellIntegration::finalPosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('finalPosition', value, QPointF)
+    #  writes the data member QPointF
+    #      QtWayland::WlShellIntegration::finalPosition
+    self.uglySide.call(
+        'ritual_set_9QtWayland18WlShellIntegration13finalPosition',
+        self._valueOf(value, 'QPointF'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -39,7 +43,10 @@ class QQStyleKitLayout(CuteMixin, metaclass=MetaCute):
   'spacingChanged', 'mirroredChanged', 'implicitWidthChanged',
   'implicitHeightChanged', 'enabledChanged', 'updatePolish'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QQStyleKitLayout that Python can read are
+  attributes, 8 in all: 'm_layoutItems', 'm_contentMargins', 'm_padding',
+  'm_spacing', 'm_implicitWidth', 'm_implicitHeight', 'm_mirrored',
+  'm_enabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +101,113 @@ class QQStyleKitLayout(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQStyleKitLayout, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_layoutItems = Field()
+  m_contentMargins = Field()
+  m_padding = Field()
+  m_spacing = Field()
+  m_implicitWidth = Field()
+  m_implicitHeight = Field()
+  m_mirrored = Field()
+  m_enabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_layoutItems.GET
+  def _getM_layoutItems(self) -> QList[QQStyleKitLayoutItem]:
+    """
+    Reads Qt's data member 'QList<QQStyleKitLayoutItem *>
+    QQStyleKitLayout::m_layoutItems' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQStyleKitLayout. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQStyleKitLayoutItem *>
+    #      QQStyleKitLayout::m_layoutItems
+    address = self.uglySide.call(
+        'ritual_get_16QQStyleKitLayout13m_layoutItems',
+    )
+    from . import QQStyleKitLayoutItem
+    return QList[QQStyleKitLayoutItem]._cuteInside(address, self)
+
+  @m_contentMargins.GET
+  def _getM_contentMargins(self) -> QMarginsF:
+    """
+    Reads Qt's data member 'QMarginsF QQStyleKitLayout::m_contentMargins' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQStyleKitLayout. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMarginsF QQStyleKitLayout::m_contentMargins
+    address = self.uglySide.call(
+        'ritual_get_16QQStyleKitLayout16m_contentMargins',
+    )
+    from ..QtCore import QMarginsF
+    return QMarginsF._cuteInside(address, self)
+
+  @m_padding.GET
+  def _getM_padding(self) -> QMarginsF:
+    """
+    Reads Qt's data member 'QMarginsF QQStyleKitLayout::m_padding' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQStyleKitLayout. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMarginsF QQStyleKitLayout::m_padding
+    address = self.uglySide.call('ritual_get_16QQStyleKitLayout9m_padding')
+    from ..QtCore import QMarginsF
+    return QMarginsF._cuteInside(address, self)
+
+  @m_spacing.GET
+  def _getM_spacing(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQStyleKitLayout::m_spacing'.
+    """
+    #  reads the data member qreal QQStyleKitLayout::m_spacing
+    return self.uglySide.call('ritual_get_16QQStyleKitLayout9m_spacing')
+
+  @m_implicitWidth.GET
+  def _getM_implicitWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQStyleKitLayout::m_implicitWidth'.
+    """
+    #  reads the data member qreal QQStyleKitLayout::m_implicitWidth
+    return self.uglySide.call(
+        'ritual_get_16QQStyleKitLayout15m_implicitWidth',
+    )
+
+  @m_implicitHeight.GET
+  def _getM_implicitHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQStyleKitLayout::m_implicitHeight'.
+    """
+    #  reads the data member qreal QQStyleKitLayout::m_implicitHeight
+    return self.uglySide.call(
+        'ritual_get_16QQStyleKitLayout16m_implicitHeight',
+    )
+
+  @m_mirrored.GET
+  def _getM_mirrored(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQStyleKitLayout::m_mirrored'.
+    """
+    #  reads the data member bool QQStyleKitLayout::m_mirrored
+    return self.uglySide.call('ritual_get_16QQStyleKitLayout10m_mirrored')
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQStyleKitLayout::m_enabled'.
+    """
+    #  reads the data member bool QQStyleKitLayout::m_enabled
+    return self.uglySide.call('ritual_get_16QQStyleKitLayout9m_enabled')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -230,6 +338,113 @@ class QQStyleKitLayout(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_layoutItems.SET
+  def _setM_layoutItems(self, value: QList[QQStyleKitLayoutItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQStyleKitLayoutItem *>
+    QQStyleKitLayout::m_layoutItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQStyleKitLayoutItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QQStyleKitLayoutItem](value)
+    if not isinstance(value, QList[QQStyleKitLayoutItem]):
+      raise TypeException(
+          'm_layoutItems', value, QList[QQStyleKitLayoutItem])
+    #  writes the data member QList<QQStyleKitLayoutItem *>
+    #      QQStyleKitLayout::m_layoutItems
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitLayout13m_layoutItems', self._valueOf(value),
+    )
+
+  @m_contentMargins.SET
+  def _setM_contentMargins(self, value: QMarginsF) -> None:
+    """
+    Writes Qt's data member 'QMarginsF QQStyleKitLayout::m_contentMargins'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMarginsF
+    if not isinstance(value, QMarginsF):
+      raise TypeException('m_contentMargins', value, QMarginsF)
+    #  writes the data member QMarginsF QQStyleKitLayout::m_contentMargins
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitLayout16m_contentMargins',
+        self._valueOf(value),
+    )
+
+  @m_padding.SET
+  def _setM_padding(self, value: QMarginsF) -> None:
+    """
+    Writes Qt's data member 'QMarginsF QQStyleKitLayout::m_padding'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMarginsF
+    if not isinstance(value, QMarginsF):
+      raise TypeException('m_padding', value, QMarginsF)
+    #  writes the data member QMarginsF QQStyleKitLayout::m_padding
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitLayout9m_padding', self._valueOf(value),
+    )
+
+  @m_spacing.SET
+  def _setM_spacing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQStyleKitLayout::m_spacing'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_spacing', value, int, float)
+    #  writes the data member qreal QQStyleKitLayout::m_spacing
+    self.uglySide.call('ritual_set_16QQStyleKitLayout9m_spacing', value)
+
+  @m_implicitWidth.SET
+  def _setM_implicitWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQStyleKitLayout::m_implicitWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_implicitWidth', value, int, float)
+    #  writes the data member qreal QQStyleKitLayout::m_implicitWidth
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitLayout15m_implicitWidth', value,
+    )
+
+  @m_implicitHeight.SET
+  def _setM_implicitHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQStyleKitLayout::m_implicitHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_implicitHeight', value, int, float)
+    #  writes the data member qreal QQStyleKitLayout::m_implicitHeight
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitLayout16m_implicitHeight', value,
+    )
+
+  @m_mirrored.SET
+  def _setM_mirrored(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQStyleKitLayout::m_mirrored'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mirrored', value, bool)
+    #  writes the data member bool QQStyleKitLayout::m_mirrored
+    self.uglySide.call('ritual_set_16QQStyleKitLayout10m_mirrored', value)
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQStyleKitLayout::m_enabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQStyleKitLayout::m_enabled
+    self.uglySide.call('ritual_set_16QQStyleKitLayout9m_enabled', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

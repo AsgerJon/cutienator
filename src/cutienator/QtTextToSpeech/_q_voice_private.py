@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,8 +49,10 @@ class QVoicePrivate(QSharedData):
   What exists
   -----------
 
-  No function of Qt's QVoicePrivate yet. It can be made from Python, in 2
-  ways; see '__init__'.
+  No function of Qt's QVoicePrivate yet. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QVoicePrivate that Python
+  can read are attributes, 5 in all: 'name', 'locale', 'gender', 'age',
+  'data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,6 +96,16 @@ class QVoicePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVoicePrivate, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  name = Field()
+  locale = Field()
+  gender = Field()
+  age = Field()
+  data = Field()
 
   #  Virtual Variables
 
@@ -98,9 +113,120 @@ class QVoicePrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QVoicePrivate::name'.
+    """
+    #  reads the data member QString QVoicePrivate::name
+    return self.uglySide.call('ritual_get_13QVoicePrivate4name')
+
+  @locale.GET
+  def _getLocale(self) -> QLocale:
+    """
+    Reads Qt's data member 'QLocale QVoicePrivate::locale' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QVoicePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QLocale QVoicePrivate::locale
+    address = self.uglySide.call('ritual_get_13QVoicePrivate6locale')
+    from ..QtCore import QLocale
+    return QLocale._cuteInside(address, self)
+
+  @gender.GET
+  def _getGender(self) -> QVoice.Gender:
+    """
+    Reads Qt's data member 'QVoice::Gender QVoicePrivate::gender'.
+    """
+    #  reads the data member QVoice::Gender QVoicePrivate::gender
+    return QVoice.Gender(self.uglySide.call(
+        'ritual_get_13QVoicePrivate6gender',
+    ))
+
+  @age.GET
+  def _getAge(self) -> QVoice.Age:
+    """
+    Reads Qt's data member 'QVoice::Age QVoicePrivate::age'.
+    """
+    #  reads the data member QVoice::Age QVoicePrivate::age
+    return QVoice.Age(self.uglySide.call('ritual_get_13QVoicePrivate3age'))
+
+  @data.GET
+  def _getData(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QVoicePrivate::data' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QVoicePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariant QVoicePrivate::data
+    address = self.uglySide.call('ritual_get_13QVoicePrivate4data')
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QVoicePrivate::name'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QVoicePrivate::name
+    self.uglySide.call('ritual_set_13QVoicePrivate4name', value)
+
+  @locale.SET
+  def _setLocale(self, value: QLocale) -> None:
+    """
+    Writes Qt's data member 'QLocale QVoicePrivate::locale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QLocale
+    if not isinstance(value, QLocale):
+      raise TypeException('locale', value, QLocale)
+    #  writes the data member QLocale QVoicePrivate::locale
+    self.uglySide.call(
+        'ritual_set_13QVoicePrivate6locale', self._valueOf(value),
+    )
+
+  @gender.SET
+  def _setGender(self, value: QVoice.Gender) -> None:
+    """
+    Writes Qt's data member 'QVoice::Gender QVoicePrivate::gender'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QVoice.Gender):
+      raise TypeException('gender', value, QVoice.Gender)
+    #  writes the data member QVoice::Gender QVoicePrivate::gender
+    self.uglySide.call('ritual_set_13QVoicePrivate6gender', value.value)
+
+  @age.SET
+  def _setAge(self, value: QVoice.Age) -> None:
+    """
+    Writes Qt's data member 'QVoice::Age QVoicePrivate::age'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QVoice.Age):
+      raise TypeException('age', value, QVoice.Age)
+    #  writes the data member QVoice::Age QVoicePrivate::age
+    self.uglySide.call('ritual_set_13QVoicePrivate3age', value.value)
+
+  @data.SET
+  def _setData(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QVoicePrivate::data'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('data', value, QVariant)
+    #  writes the data member QVariant QVoicePrivate::data
+    self.uglySide.call(
+        'ritual_set_13QVoicePrivate4data', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,6 +235,17 @@ class QVoicePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QVoicePrivate:
+    """
+    Gives a new QVoicePrivate made by Qt's copy constructor: a C++
+    QVoicePrivate of its own, which Python owns, holding what this one holds.
+    """
+    return QVoicePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QVoicePrivate:
+    """As '__copy__': C++ copies a QVoicePrivate whole."""
+    return QVoicePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,6 +306,26 @@ class QVoicePrivate(QSharedData):
         'ritual_ZN13QVoicePrivateC1ERK7QStringRK7QLocaleN6QVoice6GenderENS6'
         '_3AgeERK8QVariant',
         n, self._valueOf(l), g.value, a.value, self._valueOf(d),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QVoicePrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QVoicePrivate::QVoicePrivate(const
+    QVoicePrivate &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvoiceprivate.html#QVoicePrivate
+
+    Parameters
+    ----------
+
+    other : QVoicePrivate
+      Passed on as a value: Qt reads the C++ QVoicePrivate, which stays
+      Python's own.
+    """
+    #  QVoicePrivate::QVoicePrivate(const QVoicePrivate &other)
+    self._noteCreation(QVoicePrivate, lambda: Rituals.call(
+        'ritual_ZN13QVoicePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

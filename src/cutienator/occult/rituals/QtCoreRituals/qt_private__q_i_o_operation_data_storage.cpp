@@ -140,3 +140,19 @@ QByteArray * ritual_ZNK9QtPrivate23QIOOperationDataStorage8getValueI10QByteArray
 }
 
 #endif  // QT_CONFIG(async_io)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(async_io)
+
+//  QtPrivate::QIOOperationDataStorage::QIOOperationDataStorage(const
+//      QtPrivate::QIOOperationDataStorage &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::QIOOperationDataStorage *ritual_ZN9QtPrivate23QIOOperationDataStorageC1ERKS0_(
+    const QtPrivate::QIOOperationDataStorage *other) {
+  return new QtPrivate::QIOOperationDataStorage(*other);
+}
+
+#endif  // QT_CONFIG(async_io)

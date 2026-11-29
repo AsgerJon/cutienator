@@ -482,3 +482,28 @@ void ritual_drop_DeclarativeStackedBarSeries__QQmlListProperty_QObject(
 }
 
 #endif  // QT_CONFIG(charts_bar_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_bar_chart)
+
+//  reads the data member DeclarativeAxes *
+//      DeclarativeStackedBarSeries::m_axes
+extern "C" Q_DECL_EXPORT
+DeclarativeAxes *ritual_get_27DeclarativeStackedBarSeries6m_axes(
+    DeclarativeStackedBarSeries *self) {
+  return self->m_axes;
+}
+
+//  writes the data member DeclarativeAxes *
+//      DeclarativeStackedBarSeries::m_axes
+extern "C" Q_DECL_EXPORT
+void ritual_set_27DeclarativeStackedBarSeries6m_axes(
+    DeclarativeStackedBarSeries *self,
+    DeclarativeAxes *value) {
+  self->m_axes = value;
+}
+
+#endif  // QT_CONFIG(charts_bar_chart)

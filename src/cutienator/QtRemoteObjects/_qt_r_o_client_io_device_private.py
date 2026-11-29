@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QtROIoDeviceBasePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -37,6 +40,8 @@ class QtROClientIoDevicePrivate(QtROIoDeviceBasePrivate):
   Every function of Qt's QtROClientIoDevicePrivate that has a ritual and that
   Python can call so far, 1 name in all: 'q_func'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QtROClientIoDevicePrivate that Python can read are
+  attributes, 1 in all: 'm_url'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +88,12 @@ class QtROClientIoDevicePrivate(QtROIoDeviceBasePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtROClientIoDevicePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_url = Field()
 
   #  Virtual Variables
 
@@ -90,9 +101,38 @@ class QtROClientIoDevicePrivate(QtROIoDeviceBasePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_url.GET
+  def _getM_url(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QtROClientIoDevicePrivate::m_url' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QtROClientIoDevicePrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QUrl QtROClientIoDevicePrivate::m_url
+    address = self.uglySide.call(
+        'ritual_get_25QtROClientIoDevicePrivate5m_url',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_url.SET
+  def _setM_url(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QtROClientIoDevicePrivate::m_url'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_url', value, QUrl)
+    #  writes the data member QUrl QtROClientIoDevicePrivate::m_url
+    self.uglySide.call(
+        'ritual_set_25QtROClientIoDevicePrivate5m_url', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

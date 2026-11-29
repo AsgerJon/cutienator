@@ -5,6 +5,32 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN23QWebSocketConfigurationC1Ev": ["address"]
+    "ritual_ZN23QWebSocketConfigurationC1Ev": ["address"],
+    "ritual_get_23QWebSocketConfiguration18m_sslConfiguration": [
+      "address", "address"
+    ],
+    "ritual_set_23QWebSocketConfiguration18m_sslConfiguration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QWebSocketConfiguration18m_ignoredSslErrors": [
+      "address", "address"
+    ],
+    "ritual_set_23QWebSocketConfiguration18m_ignoredSslErrors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QWebSocketConfiguration17m_ignoreSslErrors": [
+      "bool", "address"
+    ],
+    "ritual_set_23QWebSocketConfiguration17m_ignoreSslErrors": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QWebSocketConfiguration7m_proxy": ["address", "address"],
+    "ritual_set_23QWebSocketConfiguration7m_proxy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QWebSocketConfiguration9m_pSocket": ["address", "address"],
+    "ritual_set_23QWebSocketConfiguration9m_pSocket": [
+      "nothing", "address", "address"
+    ]
   }
 }

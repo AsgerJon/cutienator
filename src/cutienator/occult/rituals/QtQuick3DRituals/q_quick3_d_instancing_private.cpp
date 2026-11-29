@@ -75,3 +75,141 @@ bool ritual_take_QQuick3DInstancingPrivate(
     void *call) {
   return static_cast<CuteQQuick3DInstancingPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  reads the data member int
+//      QQuick3DInstancingPrivate::m_instanceCountOverride
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQuick3DInstancingPrivate23m_instanceCountOverride(
+    QQuick3DInstancingPrivate *self) {
+  return self->m_instanceCountOverride;
+}
+
+//  writes the data member int
+//      QQuick3DInstancingPrivate::m_instanceCountOverride
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstancingPrivate23m_instanceCountOverride(
+    QQuick3DInstancingPrivate *self,
+    int value) {
+  self->m_instanceCountOverride = value;
+}
+
+//  reads the data member int QQuick3DInstancingPrivate::m_instanceCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQuick3DInstancingPrivate15m_instanceCount(
+    QQuick3DInstancingPrivate *self) {
+  return self->m_instanceCount;
+}
+
+//  writes the data member int QQuick3DInstancingPrivate::m_instanceCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstancingPrivate15m_instanceCount(
+    QQuick3DInstancingPrivate *self,
+    int value) {
+  self->m_instanceCount = value;
+}
+
+//  reads the data member bool QQuick3DInstancingPrivate::m_hasTransparency
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuick3DInstancingPrivate17m_hasTransparency(
+    QQuick3DInstancingPrivate *self) {
+  return self->m_hasTransparency;
+}
+
+//  writes the data member bool QQuick3DInstancingPrivate::m_hasTransparency
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstancingPrivate17m_hasTransparency(
+    QQuick3DInstancingPrivate *self,
+    bool value) {
+  self->m_hasTransparency = value;
+}
+
+//  reads the data member bool
+//      QQuick3DInstancingPrivate::m_instanceDataChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuick3DInstancingPrivate21m_instanceDataChanged(
+    QQuick3DInstancingPrivate *self) {
+  return self->m_instanceDataChanged;
+}
+
+//  writes the data member bool
+//      QQuick3DInstancingPrivate::m_instanceDataChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstancingPrivate21m_instanceDataChanged(
+    QQuick3DInstancingPrivate *self,
+    bool value) {
+  self->m_instanceDataChanged = value;
+}
+
+//  reads the data member bool
+//      QQuick3DInstancingPrivate::m_instanceCountOverrideChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuick3DInstancingPrivate30m_instanceCountOverrideChanged(
+    QQuick3DInstancingPrivate *self) {
+  return self->m_instanceCountOverrideChanged;
+}
+
+//  writes the data member bool
+//      QQuick3DInstancingPrivate::m_instanceCountOverrideChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstancingPrivate30m_instanceCountOverrideChanged(
+    QQuick3DInstancingPrivate *self,
+    bool value) {
+  self->m_instanceCountOverrideChanged = value;
+}
+
+//  reads the data member bool
+//      QQuick3DInstancingPrivate::m_depthSortingEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuick3DInstancingPrivate21m_depthSortingEnabled(
+    QQuick3DInstancingPrivate *self) {
+  return self->m_depthSortingEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DInstancingPrivate::m_depthSortingEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstancingPrivate21m_depthSortingEnabled(
+    QQuick3DInstancingPrivate *self,
+    bool value) {
+  self->m_depthSortingEnabled = value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DInstancingPrivate::m_shadowBoundsMinimum
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_25QQuick3DInstancingPrivate21m_shadowBoundsMinimum(
+    QQuick3DInstancingPrivate *self) {
+  return &self->m_shadowBoundsMinimum;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DInstancingPrivate::m_shadowBoundsMinimum
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstancingPrivate21m_shadowBoundsMinimum(
+    QQuick3DInstancingPrivate *self,
+    const QVector3D *value) {
+  self->m_shadowBoundsMinimum = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DInstancingPrivate::m_shadowBoundsMaximum
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_25QQuick3DInstancingPrivate21m_shadowBoundsMaximum(
+    QQuick3DInstancingPrivate *self) {
+  return &self->m_shadowBoundsMaximum;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DInstancingPrivate::m_shadowBoundsMaximum
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DInstancingPrivate21m_shadowBoundsMaximum(
+    QQuick3DInstancingPrivate *self,
+    const QVector3D *value) {
+  self->m_shadowBoundsMaximum = *value;
+}

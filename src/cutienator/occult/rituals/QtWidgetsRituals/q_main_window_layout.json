@@ -109,6 +109,68 @@
     "ritual_own_ZN17QMainWindowLayout10invalidateEv": ["nothing", "address"],
     "ritual_own_ZN17QMainWindowLayout10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QMainWindowLayout11layoutState": ["address", "address"],
+    "ritual_set_17QMainWindowLayout11layoutState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QMainWindowLayout10savedState": ["address", "address"],
+    "ritual_set_17QMainWindowLayout10savedState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QMainWindowLayout11dockOptions": ["int", "address"],
+    "ritual_set_17QMainWindowLayout11dockOptions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QMainWindowLayout9statusbar": ["address", "address"],
+    "ritual_set_17QMainWindowLayout9statusbar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QMainWindowLayout13_documentMode": ["bool", "address"],
+    "ritual_set_17QMainWindowLayout13_documentMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QMainWindowLayout19verticalTabsEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_17QMainWindowLayout19verticalTabsEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QMainWindowLayout3sep": ["int", "address"],
+    "ritual_set_17QMainWindowLayout3sep": ["nothing", "address", "int"],
+    "ritual_get_17QMainWindowLayout9_tabShape": ["int", "address"],
+    "ritual_set_17QMainWindowLayout9_tabShape": ["nothing", "address", "int"],
+    "ritual_get_17QMainWindowLayout6szHint": ["address", "address"],
+    "ritual_set_17QMainWindowLayout6szHint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QMainWindowLayout7minSize": ["address", "address"],
+    "ritual_set_17QMainWindowLayout7minSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QMainWindowLayout13currentGapPos": ["address", "address"],
+    "ritual_set_17QMainWindowLayout13currentGapPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QMainWindowLayout14currentGapRect": ["address", "address"],
+    "ritual_set_17QMainWindowLayout14currentGapRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QMainWindowLayout14pluggingWidget": ["address", "address"],
+    "ritual_set_17QMainWindowLayout14pluggingWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QMainWindowLayout14isInApplyState": ["bool", "address"],
+    "ritual_set_17QMainWindowLayout14isInApplyState": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QMainWindowLayout14draggingWidget": ["address", "address"],
+    "ritual_set_17QMainWindowLayout14draggingWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QMainWindowLayout16isInRestoreState": ["bool", "address"],
+    "ritual_set_17QMainWindowLayout16isInRestoreState": [
+      "nothing", "address", "bool"
     ]
   }
 }

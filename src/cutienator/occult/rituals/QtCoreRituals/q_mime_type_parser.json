@@ -39,6 +39,7 @@
     ],
     "ritual_own_ZN15QMimeTypeParser19processMagicMatcherERK21QMimeMagicRuleMatcher": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_15QMimeTypeParser10m_provider": ["address", "address"]
   }
 }

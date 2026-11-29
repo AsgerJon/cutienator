@@ -22,3 +22,25 @@ void ritual_ZN16QVkCommandBuffer7Command4ArgsD1Ev(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  QVkCommandBuffer::Command::Args::Args()
+extern "C" Q_DECL_EXPORT
+QVkCommandBuffer::Command::Args *ritual_ZN16QVkCommandBuffer7Command4ArgsC1Ev() {
+  return new QVkCommandBuffer::Command::Args();
+}
+
+//  QVkCommandBuffer::Command::Args::Args(const
+//      QVkCommandBuffer::Command::Args &other)
+extern "C" Q_DECL_EXPORT
+QVkCommandBuffer::Command::Args *ritual_ZN16QVkCommandBuffer7Command4ArgsC1ERKS1_(
+    const QVkCommandBuffer::Command::Args *other) {
+  return new QVkCommandBuffer::Command::Args(*other);
+}
+
+#endif  // QT_CONFIG(vulkan)

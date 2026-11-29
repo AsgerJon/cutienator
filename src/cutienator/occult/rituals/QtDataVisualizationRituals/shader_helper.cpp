@@ -764,3 +764,526 @@ extern "C" Q_DECL_EXPORT
 GLint ritual_ZN12ShaderHelper9normalAttEv(ShaderHelper *self) {
   return self->normalAtt();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ShaderHelper::ShaderHelper(const ShaderHelper &other)
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_ZN12ShaderHelperC1ERKS_(const ShaderHelper *other) {
+  return new ShaderHelper(*other);
+}
+
+//  reads the data member QObject * ShaderHelper::m_caller
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_12ShaderHelper8m_caller(ShaderHelper *self) {
+  return self->m_caller;
+}
+
+//  writes the data member QObject * ShaderHelper::m_caller
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper8m_caller(ShaderHelper *self, QObject *value) {
+  self->m_caller = value;
+}
+
+//  reads the data member QOpenGLShaderProgram * ShaderHelper::m_program
+extern "C" Q_DECL_EXPORT
+QOpenGLShaderProgram *ritual_get_12ShaderHelper9m_program(
+    ShaderHelper *self) {
+  return self->m_program;
+}
+
+//  writes the data member QOpenGLShaderProgram * ShaderHelper::m_program
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper9m_program(
+    ShaderHelper *self,
+    QOpenGLShaderProgram *value) {
+  self->m_program = value;
+}
+
+//  reads the data member QString ShaderHelper::m_vertexShaderFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12ShaderHelper18m_vertexShaderFile(ShaderHelper *self) {
+  return new QString(self->m_vertexShaderFile);
+}
+
+//  writes the data member QString ShaderHelper::m_vertexShaderFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper18m_vertexShaderFile(
+    ShaderHelper *self,
+    const QString *value) {
+  self->m_vertexShaderFile = *value;
+}
+
+//  reads the data member QString ShaderHelper::m_fragmentShaderFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12ShaderHelper20m_fragmentShaderFile(
+    ShaderHelper *self) {
+  return new QString(self->m_fragmentShaderFile);
+}
+
+//  writes the data member QString ShaderHelper::m_fragmentShaderFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper20m_fragmentShaderFile(
+    ShaderHelper *self,
+    const QString *value) {
+  self->m_fragmentShaderFile = *value;
+}
+
+//  reads the data member QString ShaderHelper::m_textureFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12ShaderHelper13m_textureFile(ShaderHelper *self) {
+  return new QString(self->m_textureFile);
+}
+
+//  writes the data member QString ShaderHelper::m_textureFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper13m_textureFile(
+    ShaderHelper *self,
+    const QString *value) {
+  self->m_textureFile = *value;
+}
+
+//  reads the data member QString ShaderHelper::m_depthTextureFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12ShaderHelper18m_depthTextureFile(ShaderHelper *self) {
+  return new QString(self->m_depthTextureFile);
+}
+
+//  writes the data member QString ShaderHelper::m_depthTextureFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper18m_depthTextureFile(
+    ShaderHelper *self,
+    const QString *value) {
+  self->m_depthTextureFile = *value;
+}
+
+//  reads the data member GLint ShaderHelper::m_positionAttr
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper14m_positionAttr(ShaderHelper *self) {
+  return self->m_positionAttr;
+}
+
+//  writes the data member GLint ShaderHelper::m_positionAttr
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper14m_positionAttr(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_positionAttr = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_uvAttr
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper8m_uvAttr(ShaderHelper *self) {
+  return self->m_uvAttr;
+}
+
+//  writes the data member GLint ShaderHelper::m_uvAttr
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper8m_uvAttr(ShaderHelper *self, GLint value) {
+  self->m_uvAttr = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_normalAttr
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper12m_normalAttr(ShaderHelper *self) {
+  return self->m_normalAttr;
+}
+
+//  writes the data member GLint ShaderHelper::m_normalAttr
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper12m_normalAttr(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_normalAttr = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_colorUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper14m_colorUniform(ShaderHelper *self) {
+  return self->m_colorUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_colorUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper14m_colorUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_colorUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_viewMatrixUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper19m_viewMatrixUniform(ShaderHelper *self) {
+  return self->m_viewMatrixUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_viewMatrixUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper19m_viewMatrixUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_viewMatrixUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_modelMatrixUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper20m_modelMatrixUniform(ShaderHelper *self) {
+  return self->m_modelMatrixUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_modelMatrixUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper20m_modelMatrixUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_modelMatrixUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_invTransModelMatrixUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper28m_invTransModelMatrixUniform(
+    ShaderHelper *self) {
+  return self->m_invTransModelMatrixUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_invTransModelMatrixUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper28m_invTransModelMatrixUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_invTransModelMatrixUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_depthMatrixUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper20m_depthMatrixUniform(ShaderHelper *self) {
+  return self->m_depthMatrixUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_depthMatrixUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper20m_depthMatrixUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_depthMatrixUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_mvpMatrixUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper18m_mvpMatrixUniform(ShaderHelper *self) {
+  return self->m_mvpMatrixUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_mvpMatrixUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper18m_mvpMatrixUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_mvpMatrixUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_lightPositionUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper22m_lightPositionUniform(ShaderHelper *self) {
+  return self->m_lightPositionUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_lightPositionUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper22m_lightPositionUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_lightPositionUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_lightStrengthUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper22m_lightStrengthUniform(ShaderHelper *self) {
+  return self->m_lightStrengthUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_lightStrengthUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper22m_lightStrengthUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_lightStrengthUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_ambientStrengthUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper24m_ambientStrengthUniform(
+    ShaderHelper *self) {
+  return self->m_ambientStrengthUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_ambientStrengthUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper24m_ambientStrengthUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_ambientStrengthUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_shadowQualityUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper22m_shadowQualityUniform(ShaderHelper *self) {
+  return self->m_shadowQualityUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_shadowQualityUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper22m_shadowQualityUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_shadowQualityUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_textureUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper16m_textureUniform(ShaderHelper *self) {
+  return self->m_textureUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_textureUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper16m_textureUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_textureUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_shadowUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper15m_shadowUniform(ShaderHelper *self) {
+  return self->m_shadowUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_shadowUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper15m_shadowUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_shadowUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_gradientMinUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper20m_gradientMinUniform(ShaderHelper *self) {
+  return self->m_gradientMinUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_gradientMinUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper20m_gradientMinUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_gradientMinUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_gradientHeightUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper23m_gradientHeightUniform(
+    ShaderHelper *self) {
+  return self->m_gradientHeightUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_gradientHeightUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper23m_gradientHeightUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_gradientHeightUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_lightColorUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper19m_lightColorUniform(ShaderHelper *self) {
+  return self->m_lightColorUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_lightColorUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper19m_lightColorUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_lightColorUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_volumeSliceIndicesUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper27m_volumeSliceIndicesUniform(
+    ShaderHelper *self) {
+  return self->m_volumeSliceIndicesUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_volumeSliceIndicesUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper27m_volumeSliceIndicesUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_volumeSliceIndicesUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_colorIndexUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper19m_colorIndexUniform(ShaderHelper *self) {
+  return self->m_colorIndexUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_colorIndexUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper19m_colorIndexUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_colorIndexUniform = value;
+}
+
+//  reads the data member GLint
+//      ShaderHelper::m_cameraPositionRelativeToModelUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper38m_cameraPositionRelativeToModelUniform(
+    ShaderHelper *self) {
+  return self->m_cameraPositionRelativeToModelUniform;
+}
+
+//  writes the data member GLint
+//      ShaderHelper::m_cameraPositionRelativeToModelUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper38m_cameraPositionRelativeToModelUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_cameraPositionRelativeToModelUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_color8BitUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper18m_color8BitUniform(ShaderHelper *self) {
+  return self->m_color8BitUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_color8BitUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper18m_color8BitUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_color8BitUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_textureDimensionsUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper26m_textureDimensionsUniform(
+    ShaderHelper *self) {
+  return self->m_textureDimensionsUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_textureDimensionsUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper26m_textureDimensionsUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_textureDimensionsUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_sampleCountUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper20m_sampleCountUniform(ShaderHelper *self) {
+  return self->m_sampleCountUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_sampleCountUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper20m_sampleCountUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_sampleCountUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_alphaMultiplierUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper24m_alphaMultiplierUniform(
+    ShaderHelper *self) {
+  return self->m_alphaMultiplierUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_alphaMultiplierUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper24m_alphaMultiplierUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_alphaMultiplierUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_preserveOpacityUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper24m_preserveOpacityUniform(
+    ShaderHelper *self) {
+  return self->m_preserveOpacityUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_preserveOpacityUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper24m_preserveOpacityUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_preserveOpacityUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_minBoundsUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper18m_minBoundsUniform(ShaderHelper *self) {
+  return self->m_minBoundsUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_minBoundsUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper18m_minBoundsUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_minBoundsUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_maxBoundsUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper18m_maxBoundsUniform(ShaderHelper *self) {
+  return self->m_maxBoundsUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_maxBoundsUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper18m_maxBoundsUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_maxBoundsUniform = value;
+}
+
+//  reads the data member GLint ShaderHelper::m_sliceFrameWidthUniform
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_12ShaderHelper24m_sliceFrameWidthUniform(
+    ShaderHelper *self) {
+  return self->m_sliceFrameWidthUniform;
+}
+
+//  writes the data member GLint ShaderHelper::m_sliceFrameWidthUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper24m_sliceFrameWidthUniform(
+    ShaderHelper *self,
+    GLint value) {
+  self->m_sliceFrameWidthUniform = value;
+}
+
+//  reads the data member GLboolean ShaderHelper::m_initialized
+extern "C" Q_DECL_EXPORT
+GLboolean ritual_get_12ShaderHelper13m_initialized(ShaderHelper *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member GLboolean ShaderHelper::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ShaderHelper13m_initialized(
+    ShaderHelper *self,
+    GLboolean value) {
+  self->m_initialized = value;
+}

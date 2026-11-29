@@ -95,3 +95,65 @@ void ritual_ZN16DomLayoutDefault20clearAttributeMarginEv(
     DomLayoutDefault *self) {
   self->clearAttributeMargin();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int DomLayoutDefault::m_attr_spacing
+extern "C" Q_DECL_EXPORT
+int ritual_get_16DomLayoutDefault14m_attr_spacing(DomLayoutDefault *self) {
+  return self->m_attr_spacing;
+}
+
+//  writes the data member int DomLayoutDefault::m_attr_spacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DomLayoutDefault14m_attr_spacing(
+    DomLayoutDefault *self,
+    int value) {
+  self->m_attr_spacing = value;
+}
+
+//  reads the data member bool DomLayoutDefault::m_has_attr_spacing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16DomLayoutDefault18m_has_attr_spacing(
+    DomLayoutDefault *self) {
+  return self->m_has_attr_spacing;
+}
+
+//  writes the data member bool DomLayoutDefault::m_has_attr_spacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DomLayoutDefault18m_has_attr_spacing(
+    DomLayoutDefault *self,
+    bool value) {
+  self->m_has_attr_spacing = value;
+}
+
+//  reads the data member int DomLayoutDefault::m_attr_margin
+extern "C" Q_DECL_EXPORT
+int ritual_get_16DomLayoutDefault13m_attr_margin(DomLayoutDefault *self) {
+  return self->m_attr_margin;
+}
+
+//  writes the data member int DomLayoutDefault::m_attr_margin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DomLayoutDefault13m_attr_margin(
+    DomLayoutDefault *self,
+    int value) {
+  self->m_attr_margin = value;
+}
+
+//  reads the data member bool DomLayoutDefault::m_has_attr_margin
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16DomLayoutDefault17m_has_attr_margin(
+    DomLayoutDefault *self) {
+  return self->m_has_attr_margin;
+}
+
+//  writes the data member bool DomLayoutDefault::m_has_attr_margin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DomLayoutDefault17m_has_attr_margin(
+    DomLayoutDefault *self,
+    bool value) {
+  self->m_has_attr_margin = value;
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QPlatformMenuBar
@@ -51,7 +53,9 @@ class QDBusMenuBar(QPlatformMenuBar):
   call so far, 7 names in all: 'metaObject', 'insertMenu', 'removeMenu',
   'syncMenu', 'handleReparent', 'menuForTag', 'createMenu'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QDBusMenuBar that Python can read are
+  attributes, 4 in all: 'm_menu', 'm_menuAdaptor', 'm_windowId',
+  'm_objectPath'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +118,57 @@ class QDBusMenuBar(QPlatformMenuBar):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusMenuBar, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_menu = Field()
+  m_menuAdaptor = Field()
+  m_windowId = Field()
+  m_objectPath = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_menu.GET
+  def _getM_menu(self) -> Optional[QDBusPlatformMenu]:
+    """
+    Reads Qt's data member 'QDBusPlatformMenu * QDBusMenuBar::m_menu'.
+    """
+    #  reads the data member QDBusPlatformMenu * QDBusMenuBar::m_menu
+    address = self.uglySide.call('ritual_get_12QDBusMenuBar6m_menu')
+    from . import QDBusPlatformMenu
+    return QDBusPlatformMenu._cuteAt(address)
+
+  @m_menuAdaptor.GET
+  def _getM_menuAdaptor(self) -> Optional[QDBusMenuAdaptor]:
+    """
+    Reads Qt's data member 'QDBusMenuAdaptor * QDBusMenuBar::m_menuAdaptor'.
+    """
+    #  reads the data member QDBusMenuAdaptor * QDBusMenuBar::m_menuAdaptor
+    address = self.uglySide.call('ritual_get_12QDBusMenuBar13m_menuAdaptor')
+    from . import QDBusMenuAdaptor
+    return QDBusMenuAdaptor._cuteAt(address)
+
+  @m_windowId.GET
+  def _getM_windowId(self) -> int:
+    """
+    Reads Qt's data member 'WId QDBusMenuBar::m_windowId'.
+    """
+    #  reads the data member WId QDBusMenuBar::m_windowId
+    return self.uglySide.call('ritual_get_12QDBusMenuBar10m_windowId')
+
+  @m_objectPath.GET
+  def _getM_objectPath(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusMenuBar::m_objectPath'.
+    """
+    #  reads the data member QString QDBusMenuBar::m_objectPath
+    return self.uglySide.call('ritual_get_12QDBusMenuBar12m_objectPath')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -188,6 +237,56 @@ class QDBusMenuBar(QPlatformMenuBar):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_menu.SET
+  def _setM_menu(self, value: QDBusPlatformMenu) -> None:
+    """
+    Writes Qt's data member 'QDBusPlatformMenu * QDBusMenuBar::m_menu'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDBusPlatformMenu
+    if not isinstance(value, (QDBusPlatformMenu, NoneType)):
+      raise TypeException('m_menu', value, QDBusPlatformMenu, NoneType)
+    #  writes the data member QDBusPlatformMenu * QDBusMenuBar::m_menu
+    self.uglySide.call(
+        'ritual_set_12QDBusMenuBar6m_menu', self._addressOf(value),
+    )
+
+  @m_menuAdaptor.SET
+  def _setM_menuAdaptor(self, value: QDBusMenuAdaptor) -> None:
+    """
+    Writes Qt's data member 'QDBusMenuAdaptor * QDBusMenuBar::m_menuAdaptor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDBusMenuAdaptor
+    if not isinstance(value, (QDBusMenuAdaptor, NoneType)):
+      raise TypeException('m_menuAdaptor', value, QDBusMenuAdaptor, NoneType)
+    #  writes the data member QDBusMenuAdaptor * QDBusMenuBar::m_menuAdaptor
+    self.uglySide.call(
+        'ritual_set_12QDBusMenuBar13m_menuAdaptor', self._addressOf(value),
+    )
+
+  @m_windowId.SET
+  def _setM_windowId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'WId QDBusMenuBar::m_windowId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_windowId', value, int)
+    #  writes the data member WId QDBusMenuBar::m_windowId
+    self.uglySide.call('ritual_set_12QDBusMenuBar10m_windowId', value)
+
+  @m_objectPath.SET
+  def _setM_objectPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusMenuBar::m_objectPath'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_objectPath', value, str)
+    #  writes the data member QString QDBusMenuBar::m_objectPath
+    self.uglySide.call('ritual_set_12QDBusMenuBar12m_objectPath', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

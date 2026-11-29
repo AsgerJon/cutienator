@@ -131,6 +131,68 @@
     "ritual_own_ZNK20QQuickParticleSystem8durationEv": ["int", "address"],
     "ritual_own_ZN20QQuickParticleSystem17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_20QQuickParticleSystem8bySysIdx": ["address", "address"],
+    "ritual_set_20QQuickParticleSystem8bySysIdx": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickParticleSystem11stateEngine": ["address", "address"],
+    "ritual_set_20QQuickParticleSystem11stateEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickParticleSystem15nextFreeGroupId": ["int", "address"],
+    "ritual_set_20QQuickParticleSystem15nextFreeGroupId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickParticleSystem11m_animation": ["address", "address"],
+    "ritual_set_20QQuickParticleSystem11m_animation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickParticleSystem9m_running": ["bool", "address"],
+    "ritual_set_20QQuickParticleSystem9m_running": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickParticleSystem11m_debugMode": ["bool", "address"],
+    "ritual_set_20QQuickParticleSystem11m_debugMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickParticleSystem7timeInt": ["int", "address"],
+    "ritual_set_20QQuickParticleSystem7timeInt": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickParticleSystem11initialized": ["bool", "address"],
+    "ritual_set_20QQuickParticleSystem11initialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickParticleSystem13particleCount": ["int", "address"],
+    "ritual_set_20QQuickParticleSystem13particleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickParticleSystem8m_groups": ["address", "address"],
+    "ritual_set_20QQuickParticleSystem8m_groups": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickParticleSystem11m_nextIndex": ["int", "address"],
+    "ritual_set_20QQuickParticleSystem11m_nextIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickParticleSystem19m_componentComplete": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickParticleSystem19m_componentComplete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickParticleSystem8m_paused": ["bool", "address"],
+    "ritual_set_20QQuickParticleSystem8m_paused": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickParticleSystem9m_allDead": ["bool", "address"],
+    "ritual_set_20QQuickParticleSystem9m_allDead": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickParticleSystem7m_empty": ["bool", "address"],
+    "ritual_set_20QQuickParticleSystem7m_empty": [
+      "nothing", "address", "bool"
     ]
   }
 }

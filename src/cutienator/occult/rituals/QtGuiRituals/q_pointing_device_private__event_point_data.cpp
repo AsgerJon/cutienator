@@ -13,3 +13,40 @@ void ritual_ZN22QPointingDevicePrivate14EventPointDataD1Ev(
     QPointingDevicePrivate::EventPointData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qeventpoint.h>
+
+//  QPointingDevicePrivate::EventPointData::EventPointData()
+extern "C" Q_DECL_EXPORT
+QPointingDevicePrivate::EventPointData *ritual_ZN22QPointingDevicePrivate14EventPointDataC1Ev() {
+  return new QPointingDevicePrivate::EventPointData();
+}
+
+//  QPointingDevicePrivate::EventPointData::EventPointData(const
+//      QPointingDevicePrivate::EventPointData &other)
+extern "C" Q_DECL_EXPORT
+QPointingDevicePrivate::EventPointData *ritual_ZN22QPointingDevicePrivate14EventPointDataC1ERKS0_(
+    const QPointingDevicePrivate::EventPointData *other) {
+  return new QPointingDevicePrivate::EventPointData(*other);
+}
+
+//  reads the data member QEventPoint
+//      QPointingDevicePrivate::EventPointData::eventPoint
+extern "C" Q_DECL_EXPORT
+QEventPoint *ritual_get_22QPointingDevicePrivate14EventPointData10eventPoint(
+    QPointingDevicePrivate::EventPointData *self) {
+  return &self->eventPoint;
+}
+
+//  writes the data member QEventPoint
+//      QPointingDevicePrivate::EventPointData::eventPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPointingDevicePrivate14EventPointData10eventPoint(
+    QPointingDevicePrivate::EventPointData *self,
+    const QEventPoint *value) {
+  self->eventPoint = *value;
+}

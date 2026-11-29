@@ -994,6 +994,10 @@
     ],
     "ritual_own_ZN20QQmlJSTypePropagator23propagatePropertyLookupERK7QStringi": [
       "nothing", "address", "text", "int"
+    ],
+    "ritual_get_20QQmlJSTypePropagator12m_returnType": ["address", "address"],
+    "ritual_set_20QQmlJSTypePropagator12m_returnType": [
+      "nothing", "address", "address"
     ]
   }
 }

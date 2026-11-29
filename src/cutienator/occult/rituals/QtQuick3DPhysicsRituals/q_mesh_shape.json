@@ -37,6 +37,25 @@
     ],
     "ritual_ZN10QMeshShape19updatePhysXGeometryEv": ["nothing", "address"],
     "ritual_take_QMeshShape": ["bool", "address", "chars", "address"],
-    "ritual_own_ZN10QMeshShape16getPhysXGeometryEv": ["address", "address"]
+    "ritual_own_ZN10QMeshShape16getPhysXGeometryEv": ["address", "address"],
+    "ritual_ZN10QMeshShapeC1Ev": ["address"],
+    "ritual_get_10QMeshShape12m_dirtyPhysx": ["bool", "address"],
+    "ritual_set_10QMeshShape12m_dirtyPhysx": ["nothing", "address", "bool"],
+    "ritual_get_10QMeshShape16m_convexGeometry": ["address", "address"],
+    "ritual_set_10QMeshShape16m_convexGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QMeshShape18m_triangleGeometry": ["address", "address"],
+    "ritual_set_10QMeshShape18m_triangleGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QMeshShape12m_meshSource": ["address", "address"],
+    "ritual_set_10QMeshShape12m_meshSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QMeshShape6m_mesh": ["address", "address"],
+    "ritual_set_10QMeshShape6m_mesh": ["nothing", "address", "address"],
+    "ritual_get_10QMeshShape10m_geometry": ["address", "address"],
+    "ritual_set_10QMeshShape10m_geometry": ["nothing", "address", "address"]
   }
 }

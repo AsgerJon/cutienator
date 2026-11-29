@@ -14,7 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,8 +46,10 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlJS::AotStatsReporter that has a ritual and that
   Python can call so far, 4 names in all: 'format', 'formatDetailedStats',
-  'formatSummary', 'formatSuccessRate'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'formatSummary', 'formatSuccessRate'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QQmlJS::AotStatsReporter
+  that Python can read are attributes, 3 in all: 'm_aotstats',
+  'm_emptyModules', 'm_onlyBytecodeModules'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +94,59 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AotStatsReporter, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_aotstats = Field()
+  m_emptyModules = Field()
+  m_onlyBytecodeModules = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_aotstats.GET
+  def _getM_aotstats(self) -> QQmlJS.AotStats:
+    """
+    Reads Qt's data member 'const QQmlJS::AotStats &
+    QQmlJS::AotStatsReporter::m_aotstats'.
+    """
+    #  reads the data member const AotStats &
+    #      QQmlJS::AotStatsReporter::m_aotstats
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS16AotStatsReporter10m_aotstats',
+    )
+    return QQmlJS.AotStats._cuteOwning(address)
+
+  @m_emptyModules.GET
+  def _getM_emptyModules(self) -> QStringList:
+    """
+    Reads Qt's data member 'const QStringList &
+    QQmlJS::AotStatsReporter::m_emptyModules'.
+    """
+    #  reads the data member const QStringList &
+    #      QQmlJS::AotStatsReporter::m_emptyModules
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS16AotStatsReporter14m_emptyModules',
+    )
+    return QStringList._cuteOwning(address)
+
+  @m_onlyBytecodeModules.GET
+  def _getM_onlyBytecodeModules(self) -> QStringList:
+    """
+    Reads Qt's data member 'const QStringList &
+    QQmlJS::AotStatsReporter::m_onlyBytecodeModules'.
+    """
+    #  reads the data member const QStringList &
+    #      QQmlJS::AotStatsReporter::m_onlyBytecodeModules
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS16AotStatsReporter21m_onlyBytecodeModules',
+    )
+    return QStringList._cuteOwning(address)
 
   def format(self) -> str:
     """
@@ -164,6 +215,18 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> AotStatsReporter:
+    """
+    Gives a new QQmlJS::AotStatsReporter made by Qt's copy constructor: a C++
+    QQmlJS::AotStatsReporter of its own, which Python owns, holding what this
+    one holds.
+    """
+    return AotStatsReporter(self)
+
+  def __deepcopy__(self, memo: dict) -> AotStatsReporter:
+    """As '__copy__': C++ copies a QQmlJS::AotStatsReporter whole."""
+    return AotStatsReporter(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,6 +272,29 @@ class AotStatsReporter(CuteMixin, metaclass=MetaCute):
         'ingES8_',
         self._valueOf(stats), self._valueOf(emptyModules),
         self._valueOf(onlyBytecodeModules),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: AotStatsReporter) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::AotStatsReporter::AotStatsReporter(const
+    QQmlJS::AotStatsReporter &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-aotstatsreporter.html#AotStatsReporter
+
+    Parameters
+    ----------
+
+    other : AotStatsReporter
+      Passed on as a value: Qt reads the C++ QQmlJS::AotStatsReporter, which
+      stays Python's own.
+    """
+    #  QQmlJS::AotStatsReporter::AotStatsReporter(const
+    #      QQmlJS::AotStatsReporter &other)
+    self._noteCreation(AotStatsReporter, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS16AotStatsReporterC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

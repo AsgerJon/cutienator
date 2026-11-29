@@ -85,3 +85,56 @@ const QString *ritual_ZNK8QVariant7Private3getI7QStringEERKT_v(
     const QVariant::Private *self) {
   return &(self->get<QString>());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QVariant::Private::Private(const QVariant::Private &other)
+extern "C" Q_DECL_EXPORT
+QVariant::Private *ritual_ZN8QVariant7PrivateC1ERKS0_(
+    const QVariant::Private *other) {
+  return new QVariant::Private(*other);
+}
+
+//  reads the data member quintptr QVariant::Private::is_shared
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_8QVariant7Private9is_shared(QVariant::Private *self) {
+  return self->is_shared;
+}
+
+//  writes the data member quintptr QVariant::Private::is_shared
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QVariant7Private9is_shared(
+    QVariant::Private *self,
+    quintptr value) {
+  self->is_shared = value;
+}
+
+//  reads the data member quintptr QVariant::Private::is_null
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_8QVariant7Private7is_null(QVariant::Private *self) {
+  return self->is_null;
+}
+
+//  writes the data member quintptr QVariant::Private::is_null
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QVariant7Private7is_null(
+    QVariant::Private *self,
+    quintptr value) {
+  self->is_null = value;
+}
+
+//  reads the data member quintptr QVariant::Private::packedType
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_8QVariant7Private10packedType(QVariant::Private *self) {
+  return self->packedType;
+}
+
+//  writes the data member quintptr QVariant::Private::packedType
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QVariant7Private10packedType(
+    QVariant::Private *self,
+    quintptr value) {
+  self->packedType = value;
+}

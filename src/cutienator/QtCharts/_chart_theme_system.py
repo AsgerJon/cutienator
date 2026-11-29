@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -35,8 +36,8 @@ class ChartThemeSystem(ChartTheme):
   What exists
   -----------
 
-  No function of Qt's ChartThemeSystem yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's ChartThemeSystem yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +100,18 @@ class ChartThemeSystem(ChartTheme):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ChartThemeSystem:
+    """
+    Gives a new ChartThemeSystem made by Qt's copy constructor: a C++
+    ChartThemeSystem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return ChartThemeSystem(self)
+
+  def __deepcopy__(self, memo: dict) -> ChartThemeSystem:
+    """As '__copy__': C++ copies a ChartThemeSystem whole."""
+    return ChartThemeSystem(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,6 +128,27 @@ class ChartThemeSystem(ChartTheme):
     #  ChartThemeSystem::ChartThemeSystem()
     self._noteCreation(ChartThemeSystem, lambda: Rituals.call(
         'ritual_ZN16ChartThemeSystemC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ChartThemeSystem) -> None:
+    """
+    Notes what was given, for Qt's 'ChartThemeSystem::ChartThemeSystem(const
+    ChartThemeSystem &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/chartthemesystem.html#ChartThemeSystem
+
+    Parameters
+    ----------
+
+    other : ChartThemeSystem
+      Passed on as a value: Qt reads the C++ ChartThemeSystem, which stays
+      Python's own.
+    """
+    #  ChartThemeSystem::ChartThemeSystem(const ChartThemeSystem &other)
+    self._noteCreation(ChartThemeSystem, lambda: Rituals.call(
+        'ritual_ZN16ChartThemeSystemC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

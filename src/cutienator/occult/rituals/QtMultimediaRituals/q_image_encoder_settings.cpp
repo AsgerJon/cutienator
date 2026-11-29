@@ -85,3 +85,70 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QImageEncoderSettingsD1Ev(QImageEncoderSettings *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QImageEncoderSettings::QImageEncoderSettings()
+extern "C" Q_DECL_EXPORT
+QImageEncoderSettings *ritual_ZN21QImageEncoderSettingsC1Ev() {
+  return new QImageEncoderSettings();
+}
+
+//  QImageEncoderSettings::QImageEncoderSettings(const QImageEncoderSettings
+//      &other)
+extern "C" Q_DECL_EXPORT
+QImageEncoderSettings *ritual_ZN21QImageEncoderSettingsC1ERKS_(
+    const QImageEncoderSettings *other) {
+  return new QImageEncoderSettings(*other);
+}
+
+//  reads the data member QImageCapture::FileFormat
+//      QImageEncoderSettings::m_format
+extern "C" Q_DECL_EXPORT
+QImageCapture::FileFormat ritual_get_21QImageEncoderSettings8m_format(
+    QImageEncoderSettings *self) {
+  return self->m_format;
+}
+
+//  writes the data member QImageCapture::FileFormat
+//      QImageEncoderSettings::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QImageEncoderSettings8m_format(
+    QImageEncoderSettings *self,
+    QImageCapture::FileFormat value) {
+  self->m_format = value;
+}
+
+//  reads the data member QSize QImageEncoderSettings::m_resolution
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_21QImageEncoderSettings12m_resolution(
+    QImageEncoderSettings *self) {
+  return &self->m_resolution;
+}
+
+//  writes the data member QSize QImageEncoderSettings::m_resolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QImageEncoderSettings12m_resolution(
+    QImageEncoderSettings *self,
+    const QSize *value) {
+  self->m_resolution = *value;
+}
+
+//  reads the data member QImageCapture::Quality
+//      QImageEncoderSettings::m_quality
+extern "C" Q_DECL_EXPORT
+QImageCapture::Quality ritual_get_21QImageEncoderSettings9m_quality(
+    QImageEncoderSettings *self) {
+  return self->m_quality;
+}
+
+//  writes the data member QImageCapture::Quality
+//      QImageEncoderSettings::m_quality
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QImageEncoderSettings9m_quality(
+    QImageEncoderSettings *self,
+    QImageCapture::Quality value) {
+  self->m_quality = value;
+}

@@ -177,3 +177,24 @@ int ritual_own_ZNK31QQuick3DParticleSystemAnimation8durationEv(
     const QQuick3DParticleSystemAnimation *self) {
   return static_cast<const OwnQQuick3DParticleSystemAnimation *>(self)->OwnQQuick3DParticleSystemAnimation::duration();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DParticleSystem *
+//      QQuick3DParticleSystemAnimation::m_system
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSystem *ritual_get_31QQuick3DParticleSystemAnimation8m_system(
+    QQuick3DParticleSystemAnimation *self) {
+  return self->m_system;
+}
+
+//  writes the data member QQuick3DParticleSystem *
+//      QQuick3DParticleSystemAnimation::m_system
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuick3DParticleSystemAnimation8m_system(
+    QQuick3DParticleSystemAnimation *self,
+    QQuick3DParticleSystem *value) {
+  self->m_system = value;
+}

@@ -152,3 +152,60 @@ void ritual_drop_QGrpcOperationPrivate__std_optional_QByteArray(
     std::optional<QByteArray> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGrpcOperationPrivate::QGrpcOperationPrivate()
+extern "C" Q_DECL_EXPORT
+QGrpcOperationPrivate *ritual_ZN21QGrpcOperationPrivateC1Ev() {
+  return new QGrpcOperationPrivate();
+}
+
+//  reads the data member QByteArray QGrpcOperationPrivate::data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_21QGrpcOperationPrivate4data(
+    QGrpcOperationPrivate *self) {
+  return &self->data;
+}
+
+//  writes the data member QByteArray QGrpcOperationPrivate::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGrpcOperationPrivate4data(
+    QGrpcOperationPrivate *self,
+    const QByteArray *value) {
+  self->data = *value;
+}
+
+//  reads the data member QGrpcOperationContext *
+//      QGrpcOperationPrivate::operationContext
+extern "C" Q_DECL_EXPORT
+QGrpcOperationContext *ritual_get_21QGrpcOperationPrivate16operationContext(
+    QGrpcOperationPrivate *self) {
+  return self->operationContext;
+}
+
+//  writes the data member QGrpcOperationContext *
+//      QGrpcOperationPrivate::operationContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGrpcOperationPrivate16operationContext(
+    QGrpcOperationPrivate *self,
+    QGrpcOperationContext *value) {
+  self->operationContext = value;
+}
+
+//  reads the data member State QGrpcOperationPrivate::state
+extern "C" Q_DECL_EXPORT
+QGrpcOperationPrivate::State ritual_get_21QGrpcOperationPrivate5state(
+    QGrpcOperationPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member State QGrpcOperationPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGrpcOperationPrivate5state(
+    QGrpcOperationPrivate *self,
+    QGrpcOperationPrivate::State value) {
+  self->state = value;
+}

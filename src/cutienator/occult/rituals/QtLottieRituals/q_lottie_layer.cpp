@@ -465,3 +465,248 @@ QLottieLayer *ritual_own_ZNK12QLottieLayer11linkedLayerEv(
     const QLottieLayer *self) {
   return static_cast<const OwnQLottieLayer *>(self)->OwnQLottieLayer::linkedLayer();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QLottieLayer::m_layerIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QLottieLayer12m_layerIndex(QLottieLayer *self) {
+  return self->m_layerIndex;
+}
+
+//  writes the data member int QLottieLayer::m_layerIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer12m_layerIndex(QLottieLayer *self, int value) {
+  self->m_layerIndex = value;
+}
+
+//  reads the data member int QLottieLayer::m_startFrame
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QLottieLayer12m_startFrame(QLottieLayer *self) {
+  return self->m_startFrame;
+}
+
+//  writes the data member int QLottieLayer::m_startFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer12m_startFrame(QLottieLayer *self, int value) {
+  self->m_startFrame = value;
+}
+
+//  reads the data member int QLottieLayer::m_endFrame
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QLottieLayer10m_endFrame(QLottieLayer *self) {
+  return self->m_endFrame;
+}
+
+//  writes the data member int QLottieLayer::m_endFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer10m_endFrame(QLottieLayer *self, int value) {
+  self->m_endFrame = value;
+}
+
+//  reads the data member qreal QLottieLayer::m_startTime
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12QLottieLayer11m_startTime(QLottieLayer *self) {
+  return self->m_startTime;
+}
+
+//  writes the data member qreal QLottieLayer::m_startTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer11m_startTime(
+    QLottieLayer *self,
+    qreal value) {
+  self->m_startTime = value;
+}
+
+//  reads the data member int QLottieLayer::m_blendMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QLottieLayer11m_blendMode(QLottieLayer *self) {
+  return self->m_blendMode;
+}
+
+//  writes the data member int QLottieLayer::m_blendMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer11m_blendMode(QLottieLayer *self, int value) {
+  self->m_blendMode = value;
+}
+
+//  reads the data member bool QLottieLayer::m_autoOrient
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QLottieLayer12m_autoOrient(QLottieLayer *self) {
+  return self->m_autoOrient;
+}
+
+//  writes the data member bool QLottieLayer::m_autoOrient
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer12m_autoOrient(
+    QLottieLayer *self,
+    bool value) {
+  self->m_autoOrient = value;
+}
+
+//  reads the data member bool QLottieLayer::m_3dLayer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QLottieLayer9m_3dLayer(QLottieLayer *self) {
+  return self->m_3dLayer;
+}
+
+//  writes the data member bool QLottieLayer::m_3dLayer
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer9m_3dLayer(QLottieLayer *self, bool value) {
+  self->m_3dLayer = value;
+}
+
+//  reads the data member QLottieBase * QLottieLayer::m_effects
+extern "C" Q_DECL_EXPORT
+QLottieBase *ritual_get_12QLottieLayer9m_effects(QLottieLayer *self) {
+  return self->m_effects;
+}
+
+//  writes the data member QLottieBase * QLottieLayer::m_effects
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer9m_effects(
+    QLottieLayer *self,
+    QLottieBase *value) {
+  self->m_effects = value;
+}
+
+//  reads the data member qreal QLottieLayer::m_stretch
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12QLottieLayer9m_stretch(QLottieLayer *self) {
+  return self->m_stretch;
+}
+
+//  writes the data member qreal QLottieLayer::m_stretch
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer9m_stretch(QLottieLayer *self, qreal value) {
+  self->m_stretch = value;
+}
+
+//  reads the data member QLottieBasicTransform *
+//      QLottieLayer::m_layerTransform
+extern "C" Q_DECL_EXPORT
+QLottieBasicTransform *ritual_get_12QLottieLayer16m_layerTransform(
+    QLottieLayer *self) {
+  return self->m_layerTransform;
+}
+
+//  writes the data member QLottieBasicTransform *
+//      QLottieLayer::m_layerTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer16m_layerTransform(
+    QLottieLayer *self,
+    QLottieBasicTransform *value) {
+  self->m_layerTransform = value;
+}
+
+//  reads the data member bool QLottieLayer::m_hasLinkedLayer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QLottieLayer16m_hasLinkedLayer(QLottieLayer *self) {
+  return self->m_hasLinkedLayer;
+}
+
+//  writes the data member bool QLottieLayer::m_hasLinkedLayer
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer16m_hasLinkedLayer(
+    QLottieLayer *self,
+    bool value) {
+  self->m_hasLinkedLayer = value;
+}
+
+//  reads the data member int QLottieLayer::m_linkedLayerId
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QLottieLayer15m_linkedLayerId(QLottieLayer *self) {
+  return self->m_linkedLayerId;
+}
+
+//  writes the data member int QLottieLayer::m_linkedLayerId
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer15m_linkedLayerId(
+    QLottieLayer *self,
+    int value) {
+  self->m_linkedLayerId = value;
+}
+
+//  reads the data member bool QLottieLayer::m_isMatte
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QLottieLayer9m_isMatte(QLottieLayer *self) {
+  return self->m_isMatte;
+}
+
+//  writes the data member bool QLottieLayer::m_isMatte
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer9m_isMatte(QLottieLayer *self, bool value) {
+  self->m_isMatte = value;
+}
+
+//  reads the data member MatteClipMode QLottieLayer::m_matteMode
+extern "C" Q_DECL_EXPORT
+QLottieLayer::MatteClipMode ritual_get_12QLottieLayer11m_matteMode(
+    QLottieLayer *self) {
+  return self->m_matteMode;
+}
+
+//  writes the data member MatteClipMode QLottieLayer::m_matteMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer11m_matteMode(
+    QLottieLayer *self,
+    QLottieLayer::MatteClipMode value) {
+  self->m_matteMode = value;
+}
+
+//  reads the data member bool QLottieLayer::m_isActive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QLottieLayer10m_isActive(QLottieLayer *self) {
+  return self->m_isActive;
+}
+
+//  writes the data member bool QLottieLayer::m_isActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer10m_isActive(QLottieLayer *self, bool value) {
+  self->m_isActive = value;
+}
+
+//  reads the data member QSize QLottieLayer::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_12QLottieLayer6m_size(QLottieLayer *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QLottieLayer::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer6m_size(
+    QLottieLayer *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member bool QLottieLayer::m_applyingLayerTransform
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QLottieLayer24m_applyingLayerTransform(
+    QLottieLayer *self) {
+  return self->m_applyingLayerTransform;
+}
+
+//  writes the data member bool QLottieLayer::m_applyingLayerTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer24m_applyingLayerTransform(
+    QLottieLayer *self,
+    bool value) {
+  self->m_applyingLayerTransform = value;
+}
+
+//  reads the data member QLottieLayer * QLottieLayer::m_linkedLayer
+extern "C" Q_DECL_EXPORT
+QLottieLayer *ritual_get_12QLottieLayer13m_linkedLayer(QLottieLayer *self) {
+  return self->m_linkedLayer;
+}
+
+//  writes the data member QLottieLayer * QLottieLayer::m_linkedLayer
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieLayer13m_linkedLayer(
+    QLottieLayer *self,
+    QLottieLayer *value) {
+  self->m_linkedLayer = value;
+}

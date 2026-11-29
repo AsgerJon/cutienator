@@ -149,3 +149,86 @@ void ritual_ZN22QQuickPathInterpolator14_q_pathUpdatedEv(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+
+//  reads the data member QQuickPath * QQuickPathInterpolator::_path
+extern "C" Q_DECL_EXPORT
+QQuickPath *ritual_get_22QQuickPathInterpolator5_path(
+    QQuickPathInterpolator *self) {
+  return self->_path;
+}
+
+//  writes the data member QQuickPath * QQuickPathInterpolator::_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPathInterpolator5_path(
+    QQuickPathInterpolator *self,
+    QQuickPath *value) {
+  self->_path = value;
+}
+
+//  reads the data member qreal QQuickPathInterpolator::_x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickPathInterpolator2_x(QQuickPathInterpolator *self) {
+  return self->_x;
+}
+
+//  writes the data member qreal QQuickPathInterpolator::_x
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPathInterpolator2_x(
+    QQuickPathInterpolator *self,
+    qreal value) {
+  self->_x = value;
+}
+
+//  reads the data member qreal QQuickPathInterpolator::_y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickPathInterpolator2_y(QQuickPathInterpolator *self) {
+  return self->_y;
+}
+
+//  writes the data member qreal QQuickPathInterpolator::_y
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPathInterpolator2_y(
+    QQuickPathInterpolator *self,
+    qreal value) {
+  self->_y = value;
+}
+
+//  reads the data member qreal QQuickPathInterpolator::_angle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickPathInterpolator6_angle(
+    QQuickPathInterpolator *self) {
+  return self->_angle;
+}
+
+//  writes the data member qreal QQuickPathInterpolator::_angle
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPathInterpolator6_angle(
+    QQuickPathInterpolator *self,
+    qreal value) {
+  self->_angle = value;
+}
+
+//  reads the data member qreal QQuickPathInterpolator::_progress
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickPathInterpolator9_progress(
+    QQuickPathInterpolator *self) {
+  return self->_progress;
+}
+
+//  writes the data member qreal QQuickPathInterpolator::_progress
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickPathInterpolator9_progress(
+    QQuickPathInterpolator *self,
+    qreal value) {
+  self->_progress = value;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

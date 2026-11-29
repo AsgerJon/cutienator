@@ -477,3 +477,101 @@ bool ritual_take_QQuick3DXrManager(
     void *call) {
   return static_cast<CuteQQuick3DXrManager *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickWindow * QQuick3DXrManager::m_quickWindow
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_17QQuick3DXrManager13m_quickWindow(
+    QQuick3DXrManager *self) {
+  return self->m_quickWindow;
+}
+
+//  writes the data member QQuickWindow * QQuick3DXrManager::m_quickWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuick3DXrManager13m_quickWindow(
+    QQuick3DXrManager *self,
+    QQuickWindow *value) {
+  self->m_quickWindow = value;
+}
+
+//  reads the data member QQuickRenderControl *
+//      QQuick3DXrManager::m_renderControl
+extern "C" Q_DECL_EXPORT
+QQuickRenderControl *ritual_get_17QQuick3DXrManager15m_renderControl(
+    QQuick3DXrManager *self) {
+  return self->m_renderControl;
+}
+
+//  writes the data member QQuickRenderControl *
+//      QQuick3DXrManager::m_renderControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuick3DXrManager15m_renderControl(
+    QQuick3DXrManager *self,
+    QQuickRenderControl *value) {
+  self->m_renderControl = value;
+}
+
+//  reads the data member QQuick3DViewport * QQuick3DXrManager::m_vrViewport
+extern "C" Q_DECL_EXPORT
+QQuick3DViewport *ritual_get_17QQuick3DXrManager12m_vrViewport(
+    QQuick3DXrManager *self) {
+  return self->m_vrViewport;
+}
+
+//  writes the data member QQuick3DViewport * QQuick3DXrManager::m_vrViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuick3DXrManager12m_vrViewport(
+    QQuick3DXrManager *self,
+    QQuick3DViewport *value) {
+  self->m_vrViewport = value;
+}
+
+//  reads the data member QQuick3DXrOrigin * QQuick3DXrManager::m_xrOrigin
+extern "C" Q_DECL_EXPORT
+QQuick3DXrOrigin *ritual_get_17QQuick3DXrManager10m_xrOrigin(
+    QQuick3DXrManager *self) {
+  return self->m_xrOrigin;
+}
+
+//  writes the data member QQuick3DXrOrigin * QQuick3DXrManager::m_xrOrigin
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuick3DXrManager10m_xrOrigin(
+    QQuick3DXrManager *self,
+    QQuick3DXrOrigin *value) {
+  self->m_xrOrigin = value;
+}
+
+//  reads the data member QQuick3DXrAnimationDriver *
+//      QQuick3DXrManager::m_animationDriver
+extern "C" Q_DECL_EXPORT
+QQuick3DXrAnimationDriver *ritual_get_17QQuick3DXrManager17m_animationDriver(
+    QQuick3DXrManager *self) {
+  return self->m_animationDriver;
+}
+
+//  writes the data member QQuick3DXrAnimationDriver *
+//      QQuick3DXrManager::m_animationDriver
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuick3DXrManager17m_animationDriver(
+    QQuick3DXrManager *self,
+    QQuick3DXrAnimationDriver *value) {
+  self->m_animationDriver = value;
+}
+
+//  reads the data member bool QQuick3DXrManager::m_xrOriginWarningShown
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuick3DXrManager22m_xrOriginWarningShown(
+    QQuick3DXrManager *self) {
+  return self->m_xrOriginWarningShown;
+}
+
+//  writes the data member bool QQuick3DXrManager::m_xrOriginWarningShown
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuick3DXrManager22m_xrOriginWarningShown(
+    QQuick3DXrManager *self,
+    bool value) {
+  self->m_xrOriginWarningShown = value;
+}

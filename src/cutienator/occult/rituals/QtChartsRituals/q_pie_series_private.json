@@ -96,6 +96,44 @@
     ],
     "ritual_own_ZNK17QPieSeriesPrivate17createDefaultAxisEN2Qt11OrientationE": [
       "address", "address", "int"
+    ],
+    "ritual_get_17QPieSeriesPrivate8m_slices": ["address", "address"],
+    "ritual_set_17QPieSeriesPrivate8m_slices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QPieSeriesPrivate19m_pieRelativeHorPos": [
+      "double", "address"
+    ],
+    "ritual_set_17QPieSeriesPrivate19m_pieRelativeHorPos": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QPieSeriesPrivate19m_pieRelativeVerPos": [
+      "double", "address"
+    ],
+    "ritual_set_17QPieSeriesPrivate19m_pieRelativeVerPos": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QPieSeriesPrivate17m_pieRelativeSize": [
+      "double", "address"
+    ],
+    "ritual_set_17QPieSeriesPrivate17m_pieRelativeSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QPieSeriesPrivate15m_pieStartAngle": ["double", "address"],
+    "ritual_set_17QPieSeriesPrivate15m_pieStartAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QPieSeriesPrivate13m_pieEndAngle": ["double", "address"],
+    "ritual_set_17QPieSeriesPrivate13m_pieEndAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QPieSeriesPrivate5m_sum": ["double", "address"],
+    "ritual_set_17QPieSeriesPrivate5m_sum": ["nothing", "address", "double"],
+    "ritual_get_17QPieSeriesPrivate18m_holeRelativeSize": [
+      "double", "address"
+    ],
+    "ritual_set_17QPieSeriesPrivate18m_holeRelativeSize": [
+      "nothing", "address", "double"
     ]
   }
 }

@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObject
+from ..QtCore import QList, QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -657,3 +657,17 @@ class QDeclarativeGeoLocation(QObject):
         "function yet. Qt's 'QBindable<QVariantMap> "
         "QDeclarativeGeoLocation::bindableExtendedAttributes()': gives a "
         "type Python has no way to take yet.")
+
+
+#  Qt's 'QList<QDeclarativeGeoLocation *>': the list of
+#  QDeclarativeGeoLocation, which 'QList[QDeclarativeGeoLocation]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  QDeclarativeGeoLocation.
+QList.createKind(
+    QDeclarativeGeoLocation, 'address',
+    make='ritual_list_make_QDeclarativeGeoLocation_ptr',
+    add='ritual_list_add_QDeclarativeGeoLocation_ptr',
+    size='ritual_list_size_QDeclarativeGeoLocation_ptr',
+    at='ritual_list_at_QDeclarativeGeoLocation_ptr',
+    drop='ritual_list_drop_QDeclarativeGeoLocation_ptr',
+)

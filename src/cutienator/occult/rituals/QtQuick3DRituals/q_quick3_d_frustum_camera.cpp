@@ -164,3 +164,66 @@ QSSGRenderGraphObject *ritual_own_ZN21QQuick3DFrustumCamera17updateSpatialNodeEP
   return static_cast<OwnQQuick3DFrustumCamera *>(self)->OwnQQuick3DFrustumCamera::updateSpatialNode(
       node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QQuick3DFrustumCamera::m_top
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QQuick3DFrustumCamera5m_top(QQuick3DFrustumCamera *self) {
+  return self->m_top;
+}
+
+//  writes the data member float QQuick3DFrustumCamera::m_top
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DFrustumCamera5m_top(
+    QQuick3DFrustumCamera *self,
+    float value) {
+  self->m_top = value;
+}
+
+//  reads the data member float QQuick3DFrustumCamera::m_bottom
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QQuick3DFrustumCamera8m_bottom(
+    QQuick3DFrustumCamera *self) {
+  return self->m_bottom;
+}
+
+//  writes the data member float QQuick3DFrustumCamera::m_bottom
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DFrustumCamera8m_bottom(
+    QQuick3DFrustumCamera *self,
+    float value) {
+  self->m_bottom = value;
+}
+
+//  reads the data member float QQuick3DFrustumCamera::m_right
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QQuick3DFrustumCamera7m_right(
+    QQuick3DFrustumCamera *self) {
+  return self->m_right;
+}
+
+//  writes the data member float QQuick3DFrustumCamera::m_right
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DFrustumCamera7m_right(
+    QQuick3DFrustumCamera *self,
+    float value) {
+  self->m_right = value;
+}
+
+//  reads the data member float QQuick3DFrustumCamera::m_left
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QQuick3DFrustumCamera6m_left(
+    QQuick3DFrustumCamera *self) {
+  return self->m_left;
+}
+
+//  writes the data member float QQuick3DFrustumCamera::m_left
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DFrustumCamera6m_left(
+    QQuick3DFrustumCamera *self,
+    float value) {
+  self->m_left = value;
+}

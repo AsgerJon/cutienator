@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
@@ -43,7 +45,8 @@ class QQmlListModelParser(QQmlCustomParser):
   Every function of Qt's QQmlListModelParser that has a ritual and that
   Python can call so far, 1 name in all: 'definesEmptyList'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QQmlListModelParser that Python can read are
+  attributes, 1 in all: 'listElementTypeName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +68,7 @@ class QQmlListModelParser(QQmlCustomParser):
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 2 leans on 'ListLayout; 1 leans on
+  4 of the 8 functions Qt declares: 3 leans on 'ListLayout; 1 leans on
   'QQmlListElement.
 
   What to expect
@@ -142,6 +145,12 @@ class QQmlListModelParser(QQmlCustomParser):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlListModelParser, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  listElementTypeName = Field()
 
   #  Virtual Variables
 
@@ -149,9 +158,35 @@ class QQmlListModelParser(QQmlCustomParser):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @listElementTypeName.GET
+  def _getListElementTypeName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlListModelParser::listElementTypeName'.
+    """
+    #  reads the data member QString QQmlListModelParser::listElementTypeName
+    return self.uglySide.call(
+        'ritual_get_19QQmlListModelParser19listElementTypeName',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @listElementTypeName.SET
+  def _setListElementTypeName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlListModelParser::listElementTypeName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('listElementTypeName', value, str)
+    #  writes the data member QString
+    #      QQmlListModelParser::listElementTypeName
+    self.uglySide.call(
+        'ritual_set_19QQmlListModelParser19listElementTypeName', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,14 +203,24 @@ class QQmlListModelParser(QQmlCustomParser):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QQmlListModelParser::QQmlListModelParser()': leans on
-    'ListLayout::getRoleOrCreate(QString const&,
-    ListLayout::Role::DataType)', which Qt's source does not mark for use
-    from outside Qt and has no code for that could be taken.
+    - Qt's 'QQmlListModelParser::QQmlListModelParser()': leans on
+      'ListLayout::getRoleOrCreate(QString const&,
+      ListLayout::Role::DataType)', which Qt's source does not mark for use
+      from outside Qt and has no code for that could be taken.
+    - Qt's 'QQmlListModelParser::QQmlListModelParser(const
+      QQmlListModelParser &other)': leans on
+      'ListLayout::getRoleOrCreate(QString const&,
+      ListLayout::Role::DataType)', which Qt's source does not mark for use
+      from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQmlListModelParser.__init__' has no cute function yet. Qt's "
         "'QQmlListModelParser::QQmlListModelParser()': leans on "
+        "'ListLayout::getRoleOrCreate(QString const&, "
+        "ListLayout::Role::DataType)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken. Qt's "
+        "'QQmlListModelParser::QQmlListModelParser(const "
+        "QQmlListModelParser &other)': leans on "
         "'ListLayout::getRoleOrCreate(QString const&, "
         "ListLayout::Role::DataType)', which Qt's source does not mark for "
         "use from outside Qt and has no code for that could be taken.")

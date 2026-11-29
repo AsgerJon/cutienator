@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..QtCore import QObject
@@ -50,7 +52,9 @@ class QQuickEyeDropperEventFilter(QObject):
   Every function of Qt's QQuickEyeDropperEventFilter that has a ritual and
   that Python can call so far, 1 name in all: 'eventFilter'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QQuickEyeDropperEventFilter that Python can
+  read are attributes, 1 in all: 'm_lastPosition'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,6 +114,12 @@ class QQuickEyeDropperEventFilter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickEyeDropperEventFilter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_lastPosition = Field()
 
   #  Virtual Variables
 
@@ -117,9 +127,42 @@ class QQuickEyeDropperEventFilter(QObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_lastPosition.GET
+  def _getM_lastPosition(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    QQuickEyeDropperEventFilter::m_lastPosition' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickEyeDropperEventFilter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      QQuickEyeDropperEventFilter::m_lastPosition
+    address = self.uglySide.call(
+        'ritual_get_27QQuickEyeDropperEventFilter14m_lastPosition',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lastPosition.SET
+  def _setM_lastPosition(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QQuickEyeDropperEventFilter::m_lastPosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_lastPosition', value, QPoint)
+    #  writes the data member QPoint
+    #      QQuickEyeDropperEventFilter::m_lastPosition
+    self.uglySide.call(
+        'ritual_set_27QQuickEyeDropperEventFilter14m_lastPosition',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

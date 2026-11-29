@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,8 +48,8 @@ class QScreenPrivate(QObjectPrivate, QScreenData):
 
   Every function of Qt's QScreenPrivate that has a ritual and that Python can
   call so far, 3 names in all: 'q_func', 'updateGeometry',
-  'updatePrimaryOrientation'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'updatePrimaryOrientation'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,7 +82,9 @@ class QScreenPrivate(QObjectPrivate, QScreenData):
     -----------
 
     No function of Qt's QScreenPrivate::UpdateEmitter yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 1 way; see '__init__'. The data members of Qt's
+    QScreenPrivate::UpdateEmitter that Python can read are attributes, 1 in
+    all: 'initialState'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -131,6 +135,13 @@ class QScreenPrivate(QObjectPrivate, QScreenData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QScreenPrivate::UpdateEmitter, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    initialState = Field()
 
     #  Virtual Variables
 
@@ -138,9 +149,43 @@ class QScreenPrivate(QObjectPrivate, QScreenData):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @initialState.GET
+    def _getInitialState(self) -> QScreenData:
+      """
+      Reads Qt's data member 'QScreenData
+      QScreenPrivate::UpdateEmitter::initialState' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QScreenPrivate::UpdateEmitter. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QScreenData
+      #      QScreenPrivate::UpdateEmitter::initialState
+      address = self.uglySide.call(
+          'ritual_get_14QScreenPrivate13UpdateEmitter12initialState',
+      )
+      from . import QScreenData
+      return QScreenData._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @initialState.SET
+    def _setInitialState(self, value: QScreenData) -> None:
+      """
+      Writes Qt's data member 'QScreenData
+      QScreenPrivate::UpdateEmitter::initialState'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QScreenData
+      if not isinstance(value, QScreenData):
+        raise TypeException('initialState', value, QScreenData)
+      #  writes the data member QScreenData
+      #      QScreenPrivate::UpdateEmitter::initialState
+      self.uglySide.call(
+          'ritual_set_14QScreenPrivate13UpdateEmitter12initialState',
+          self._valueOf(value, 'QScreenData'),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,6 +290,19 @@ class QScreenPrivate(QObjectPrivate, QScreenData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QScreenPrivate::QScreenPrivate()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscreenprivate.html#QScreenPrivate
+    """
+    #  QScreenPrivate::QScreenPrivate()
+    self._noteCreation(QScreenPrivate, lambda: Rituals.call(
+        'ritual_ZN14QScreenPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -76,9 +79,10 @@ class QRhiShadingRateMap(QRhiResource):
     What exists
     -----------
 
-    No function of Qt's QRhiShadingRateMap::NativeShadingRateMap yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QRhiShadingRateMap::NativeShadingRateMap yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiShadingRateMap::NativeShadingRateMap that Python can read are
+    attributes, 1 in all: 'object'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -128,6 +132,13 @@ class QRhiShadingRateMap(QRhiResource):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiShadingRateMap::NativeShadingRateMap,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    object = Field()
 
     #  Virtual Variables
 
@@ -135,9 +146,37 @@ class QRhiShadingRateMap(QRhiResource):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @object.GET
+    def _getObject(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QRhiShadingRateMap::NativeShadingRateMap::object'.
+      """
+      #  reads the data member quint64
+      #      QRhiShadingRateMap::NativeShadingRateMap::object
+      return self.uglySide.call(
+          'ritual_get_18QRhiShadingRateMap20NativeShadingRateMap6object',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @object.SET
+    def _setObject(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QRhiShadingRateMap::NativeShadingRateMap::object'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('object', value, int)
+      #  writes the data member quint64
+      #      QRhiShadingRateMap::NativeShadingRateMap::object
+      self.uglySide.call(
+          'ritual_set_18QRhiShadingRateMap20NativeShadingRateMap6object',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,9 +186,66 @@ class QRhiShadingRateMap(QRhiResource):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> NativeShadingRateMap:
+      """
+      Gives a new QRhiShadingRateMap::NativeShadingRateMap made by Qt's copy
+      constructor: a C++ QRhiShadingRateMap::NativeShadingRateMap of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QRhiShadingRateMap.NativeShadingRateMap(self)
+
+    def __deepcopy__(self, memo: dict) -> NativeShadingRateMap:
+      """As '__copy__': C++ copies a QRhiShadingRateMap::NativeShadingRateMap whole."""
+      return QRhiShadingRateMap.NativeShadingRateMap(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiShadingRateMap::NativeShadingRateMap::NativeShadingRateMap()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhishadingratemap-nativeshadingratemap.html
+      """
+      #  QRhiShadingRateMap::NativeShadingRateMap::NativeShadingRateMap()
+      self._noteCreation(
+          QRhiShadingRateMap.NativeShadingRateMap, lambda: Rituals.call(
+              'ritual_ZN18QRhiShadingRateMap20NativeShadingRateMapC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QRhiShadingRateMap.NativeShadingRateMap,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiShadingRateMap::NativeShadingRateMap::NativeShadingRateMap(const
+      QRhiShadingRateMap::NativeShadingRateMap &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhishadingratemap-nativeshadingratemap.html
+
+      Parameters
+      ----------
+
+      other : QRhiShadingRateMap.NativeShadingRateMap
+        Passed on as a value: Qt reads the C++
+        QRhiShadingRateMap::NativeShadingRateMap, which stays Python's own.
+      """
+      #  QRhiShadingRateMap::NativeShadingRateMap::NativeShadingRateMap(const
+      #      QRhiShadingRateMap::NativeShadingRateMap &other)
+      self._noteCreation(
+          QRhiShadingRateMap.NativeShadingRateMap, lambda: Rituals.call(
+              'ritual_ZN18QRhiShadingRateMap20NativeShadingRateMapC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

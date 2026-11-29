@@ -19,3 +19,60 @@ void ritual_ZN35QRhiMetalCommandBufferNativeHandlesD1Ev(
 }
 
 #endif  // QT_CONFIG(metal) || defined(Q_QDOC)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal) || defined(Q_QDOC)
+
+//  QRhiMetalCommandBufferNativeHandles::QRhiMetalCommandBufferNativeHandles(
+//      )
+extern "C" Q_DECL_EXPORT
+QRhiMetalCommandBufferNativeHandles *ritual_ZN35QRhiMetalCommandBufferNativeHandlesC1Ev() {
+  return new QRhiMetalCommandBufferNativeHandles();
+}
+
+//  QRhiMetalCommandBufferNativeHandles::QRhiMetalCommandBufferNativeHandles(
+//      const QRhiMetalCommandBufferNativeHandles &other)
+extern "C" Q_DECL_EXPORT
+QRhiMetalCommandBufferNativeHandles *ritual_ZN35QRhiMetalCommandBufferNativeHandlesC1ERKS_(
+    const QRhiMetalCommandBufferNativeHandles *other) {
+  return new QRhiMetalCommandBufferNativeHandles(*other);
+}
+
+//  reads the data member MTLCommandBuffer *
+//      QRhiMetalCommandBufferNativeHandles::commandBuffer
+extern "C" Q_DECL_EXPORT
+MTLCommandBuffer *ritual_get_35QRhiMetalCommandBufferNativeHandles13commandBuffer(
+    QRhiMetalCommandBufferNativeHandles *self) {
+  return self->commandBuffer;
+}
+
+//  writes the data member MTLCommandBuffer *
+//      QRhiMetalCommandBufferNativeHandles::commandBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QRhiMetalCommandBufferNativeHandles13commandBuffer(
+    QRhiMetalCommandBufferNativeHandles *self,
+    MTLCommandBuffer *value) {
+  self->commandBuffer = value;
+}
+
+//  reads the data member MTLRenderCommandEncoder *
+//      QRhiMetalCommandBufferNativeHandles::encoder
+extern "C" Q_DECL_EXPORT
+MTLRenderCommandEncoder *ritual_get_35QRhiMetalCommandBufferNativeHandles7encoder(
+    QRhiMetalCommandBufferNativeHandles *self) {
+  return self->encoder;
+}
+
+//  writes the data member MTLRenderCommandEncoder *
+//      QRhiMetalCommandBufferNativeHandles::encoder
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QRhiMetalCommandBufferNativeHandles7encoder(
+    QRhiMetalCommandBufferNativeHandles *self,
+    MTLRenderCommandEncoder *value) {
+  self->encoder = value;
+}
+
+#endif  // QT_CONFIG(metal) || defined(Q_QDOC)

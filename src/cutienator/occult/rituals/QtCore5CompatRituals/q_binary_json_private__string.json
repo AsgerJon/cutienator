@@ -25,6 +25,11 @@
       "bool", "address", "address"
     ],
     "ritual_ZNK18QBinaryJsonPrivate6String8toStringEv": ["text", "address"],
-    "ritual_ZN18QBinaryJsonPrivate6StringD1Ev": ["nothing", "address"]
+    "ritual_ZN18QBinaryJsonPrivate6StringD1Ev": ["nothing", "address"],
+    "ritual_ZN18QBinaryJsonPrivate6StringC1ERKS0_": ["address", "address"],
+    "ritual_get_18QBinaryJsonPrivate6String1d": ["address", "address"],
+    "ritual_set_18QBinaryJsonPrivate6String1d": [
+      "nothing", "address", "address"
+    ]
   }
 }

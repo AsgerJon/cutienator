@@ -144,6 +144,184 @@
     "ritual_own_ZN10QRhiVulkan22releaseCachedResourcesEv": [
       "nothing", "address"
     ],
-    "ritual_own_ZNK10QRhiVulkan12isDeviceLostEv": ["bool", "address"]
+    "ritual_own_ZNK10QRhiVulkan12isDeviceLostEv": ["bool", "address"],
+    "ritual_get_10QRhiVulkan4inst": ["address", "address"],
+    "ritual_set_10QRhiVulkan4inst": ["nothing", "address", "address"],
+    "ritual_get_10QRhiVulkan11maybeWindow": ["address", "address"],
+    "ritual_set_10QRhiVulkan11maybeWindow": ["nothing", "address", "address"],
+    "ritual_get_10QRhiVulkan25requestedDeviceExtensions": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan25requestedDeviceExtensions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan14importedDevice": ["bool", "address"],
+    "ritual_set_10QRhiVulkan14importedDevice": ["nothing", "address", "bool"],
+    "ritual_get_10QRhiVulkan7physDev": ["address", "address"],
+    "ritual_set_10QRhiVulkan7physDev": ["nothing", "address", "address"],
+    "ritual_get_10QRhiVulkan3dev": ["address", "address"],
+    "ritual_set_10QRhiVulkan3dev": ["nothing", "address", "address"],
+    "ritual_get_10QRhiVulkan17gfxQueueFamilyIdx": ["unsigned int", "address"],
+    "ritual_set_10QRhiVulkan17gfxQueueFamilyIdx": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QRhiVulkan11gfxQueueIdx": ["unsigned int", "address"],
+    "ritual_set_10QRhiVulkan11gfxQueueIdx": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QRhiVulkan8gfxQueue": ["address", "address"],
+    "ritual_set_10QRhiVulkan8gfxQueue": ["nothing", "address", "address"],
+    "ritual_get_10QRhiVulkan18timestampValidBits": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10QRhiVulkan18timestampValidBits": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QRhiVulkan17importedAllocator": ["bool", "address"],
+    "ritual_set_10QRhiVulkan17importedAllocator": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10QRhiVulkan9allocator": ["address", "address"],
+    "ritual_set_10QRhiVulkan9allocator": ["nothing", "address", "address"],
+    "ritual_get_10QRhiVulkan1f": ["address", "address"],
+    "ritual_set_10QRhiVulkan1f": ["nothing", "address", "address"],
+    "ritual_get_10QRhiVulkan2df": ["address", "address"],
+    "ritual_set_10QRhiVulkan2df": ["nothing", "address", "address"],
+    "ritual_get_10QRhiVulkan8rhiFlags": ["int", "address"],
+    "ritual_set_10QRhiVulkan8rhiFlags": ["nothing", "address", "int"],
+    "ritual_get_10QRhiVulkan9ubufAlign": ["unsigned long long", "address"],
+    "ritual_set_10QRhiVulkan9ubufAlign": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_10QRhiVulkan11texbufAlign": ["unsigned long long", "address"],
+    "ritual_set_10QRhiVulkan11texbufAlign": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_10QRhiVulkan10deviceLost": ["bool", "address"],
+    "ritual_set_10QRhiVulkan10deviceLost": ["nothing", "address", "bool"],
+    "ritual_get_10QRhiVulkan44releaseCachedResourcesCalledBeforeFrameStart": [
+      "bool", "address"
+    ],
+    "ritual_set_10QRhiVulkan44releaseCachedResourcesCalledBeforeFrameStart": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10QRhiVulkan28vkSetDebugUtilsObjectNameEXT": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan28vkSetDebugUtilsObjectNameEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan28vkCmdBeginDebugUtilsLabelEXT": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan28vkCmdBeginDebugUtilsLabelEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan26vkCmdEndDebugUtilsLabelEXT": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan26vkCmdEndDebugUtilsLabelEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan29vkCmdInsertDebugUtilsLabelEXT": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan29vkCmdInsertDebugUtilsLabelEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan20vkCreateSwapchainKHR": ["address", "address"],
+    "ritual_set_10QRhiVulkan20vkCreateSwapchainKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan21vkDestroySwapchainKHR": ["address", "address"],
+    "ritual_set_10QRhiVulkan21vkDestroySwapchainKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan23vkGetSwapchainImagesKHR": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan23vkGetSwapchainImagesKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan21vkAcquireNextImageKHR": ["address", "address"],
+    "ritual_set_10QRhiVulkan21vkAcquireNextImageKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan17vkQueuePresentKHR": ["address", "address"],
+    "ritual_set_10QRhiVulkan17vkQueuePresentKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan41vkGetPhysicalDeviceSurfaceCapabilitiesKHR": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan41vkGetPhysicalDeviceSurfaceCapabilitiesKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan36vkGetPhysicalDeviceSurfaceFormatsKHR": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan36vkGetPhysicalDeviceSurfaceFormatsKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan41vkGetPhysicalDeviceSurfacePresentModesKHR": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan41vkGetPhysicalDeviceSurfacePresentModesKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan22vkCreateRenderPass2KHR": ["address", "address"],
+    "ritual_set_10QRhiVulkan22vkCreateRenderPass2KHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan23vkGetDeviceFaultInfoEXT": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan23vkGetDeviceFaultInfoEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan13pipelineCache": ["address", "address"],
+    "ritual_set_10QRhiVulkan13pipelineCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan18timestampQueryPool": ["address", "address"],
+    "ritual_set_10QRhiVulkan18timestampQueryPool": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan21timestampQueryPoolMap": ["address", "address"],
+    "ritual_set_10QRhiVulkan21timestampQueryPoolMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan17clipCorrectMatrix": ["address", "address"],
+    "ritual_set_10QRhiVulkan17clipCorrectMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan16currentSwapChain": ["address", "address"],
+    "ritual_set_10QRhiVulkan16currentSwapChain": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan19nativeHandlesStruct": ["address", "address"],
+    "ritual_set_10QRhiVulkan19nativeHandlesStruct": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan16driverInfoStruct": ["address", "address"],
+    "ritual_set_10QRhiVulkan16driverInfoStruct": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan12releaseQueue": ["address", "address"],
+    "ritual_set_10QRhiVulkan12releaseQueue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan30vkCmdSetFragmentShadingRateKHR": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan30vkCmdSetFragmentShadingRateKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_QRhiVulkan__VkResult": ["nothing", "address"],
+    "ritual_drop_QRhiVulkan__VkFormat": ["nothing", "address"],
+    "ritual_drop_QRhiVulkan__VkSampleCountFlagBits": ["nothing", "address"],
+    "ritual_drop_QRhiVulkan__VkShaderModule": ["nothing", "address"],
+    "ritual_drop_QRhiVulkan__VkCommandBuffer": ["nothing", "address"],
+    "ritual_drop_QRhiVulkan__VkDeviceSize": ["nothing", "address"]
   }
 }

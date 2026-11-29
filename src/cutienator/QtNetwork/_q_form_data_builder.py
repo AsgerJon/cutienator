@@ -49,6 +49,9 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
     'QFormDataBuilderPrivate', which has no cute class yet.
   - Qt's 'const QFormDataBuilderPrivate *QFormDataBuilder::d_func() const':
     gives 'QFormDataBuilderPrivate', which has no cute class yet.
+  - Qt's 'reads the data member QFormDataBuilderPrivate *
+    QFormDataBuilder::d_ptr': gives 'QFormDataBuilderPrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------

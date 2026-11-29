@@ -20,6 +20,90 @@
     "ritual_ZN25QShaderDescriptionPrivate14loadFromStreamEP11QDataStreami": [
       "nothing", "address", "address", "int"
     ],
-    "ritual_ZN25QShaderDescriptionPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN25QShaderDescriptionPrivateD1Ev": ["nothing", "address"],
+    "ritual_get_25QShaderDescriptionPrivate3ref": ["address", "address"],
+    "ritual_set_25QShaderDescriptionPrivate3ref": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate6inVars": ["address", "address"],
+    "ritual_set_25QShaderDescriptionPrivate6inVars": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate7outVars": ["address", "address"],
+    "ritual_set_25QShaderDescriptionPrivate7outVars": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate13uniformBlocks": [
+      "address", "address"
+    ],
+    "ritual_set_25QShaderDescriptionPrivate13uniformBlocks": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate18pushConstantBlocks": [
+      "address", "address"
+    ],
+    "ritual_set_25QShaderDescriptionPrivate18pushConstantBlocks": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate13storageBlocks": [
+      "address", "address"
+    ],
+    "ritual_set_25QShaderDescriptionPrivate13storageBlocks": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate21combinedImageSamplers": [
+      "address", "address"
+    ],
+    "ritual_set_25QShaderDescriptionPrivate21combinedImageSamplers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate14separateImages": [
+      "address", "address"
+    ],
+    "ritual_set_25QShaderDescriptionPrivate14separateImages": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate16separateSamplers": [
+      "address", "address"
+    ],
+    "ritual_set_25QShaderDescriptionPrivate16separateSamplers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate13storageImages": [
+      "address", "address"
+    ],
+    "ritual_set_25QShaderDescriptionPrivate13storageImages": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate10inBuiltins": [
+      "address", "address"
+    ],
+    "ritual_set_25QShaderDescriptionPrivate10inBuiltins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate11outBuiltins": [
+      "address", "address"
+    ],
+    "ritual_set_25QShaderDescriptionPrivate11outBuiltins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate16tessOutVertCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QShaderDescriptionPrivate16tessOutVertCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate8tessMode": ["int", "address"],
+    "ritual_set_25QShaderDescriptionPrivate8tessMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate8tessWind": ["int", "address"],
+    "ritual_set_25QShaderDescriptionPrivate8tessWind": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QShaderDescriptionPrivate8tessPart": ["int", "address"],
+    "ritual_set_25QShaderDescriptionPrivate8tessPart": [
+      "nothing", "address", "int"
+    ]
   }
 }

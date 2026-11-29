@@ -6,6 +6,35 @@
   ],
   "sigils": {
     "ritual_ZN22QQuickStyledTextImgTagC1Ev": ["address"],
-    "ritual_ZN22QQuickStyledTextImgTagD1Ev": ["nothing", "address"]
+    "ritual_ZN22QQuickStyledTextImgTagD1Ev": ["nothing", "address"],
+    "ritual_get_22QQuickStyledTextImgTag3url": ["address", "address"],
+    "ritual_set_22QQuickStyledTextImgTag3url": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickStyledTextImgTag3pos": ["address", "address"],
+    "ritual_set_22QQuickStyledTextImgTag3pos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickStyledTextImgTag4size": ["address", "address"],
+    "ritual_set_22QQuickStyledTextImgTag4size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickStyledTextImgTag8position": ["int", "address"],
+    "ritual_set_22QQuickStyledTextImgTag8position": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickStyledTextImgTag5align": ["int", "address"],
+    "ritual_set_22QQuickStyledTextImgTag5align": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQuickStyledTextImgTag_ptr": ["address"],
+    "ritual_list_add_QQuickStyledTextImgTag_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickStyledTextImgTag_ptr": ["long long", "address"],
+    "ritual_list_at_QQuickStyledTextImgTag_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickStyledTextImgTag_ptr": ["nothing", "address"]
   }
 }

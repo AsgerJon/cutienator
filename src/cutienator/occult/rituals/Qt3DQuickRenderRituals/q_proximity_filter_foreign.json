@@ -8,6 +8,8 @@
     "ritual_ZN23QProximityFilterForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN23QProximityFilterForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN23QProximityFilterForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN23QProximityFilterForeignC1Ev": ["address"],
+    "ritual_ZN23QProximityFilterForeignC1ERKS_": ["address", "address"]
   }
 }

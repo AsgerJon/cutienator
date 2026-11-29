@@ -262,6 +262,17 @@ class QCameraDevice(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCameraDevice:
+    """
+    Gives a new QCameraDevice made by Qt's copy constructor: a C++
+    QCameraDevice of its own, which Python owns, holding what this one holds.
+    """
+    return QCameraDevice(self)
+
+  def __deepcopy__(self, memo: dict) -> QCameraDevice:
+    """As '__copy__': C++ copies a QCameraDevice whole."""
+    return QCameraDevice(self)
+
   @overload(THIS)
   def __eq__(self, other: QCameraDevice) -> bool:
     """

@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class QExposeEvent(QEvent):
 
   Every function of Qt's QExposeEvent that has a ritual and that Python can
   call so far, 2 names in all: 'clone', 'region'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QExposeEvent that
+  Python can read are attributes, 1 in all: 'm_region'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +94,30 @@ class QExposeEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QExposeEvent, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_region = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_region.GET
+  def _getM_region(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QExposeEvent::m_region' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QExposeEvent. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegion QExposeEvent::m_region
+    address = self.uglySide.call('ritual_get_12QExposeEvent8m_region')
+    from . import QRegion
+    return QRegion._cuteInside(address, self)
 
   def clone(self) -> Optional[QExposeEvent]:
     """
@@ -137,6 +159,20 @@ class QExposeEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_region.SET
+  def _setM_region(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion QExposeEvent::m_region'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('m_region', value, QRegion)
+    #  writes the data member QRegion QExposeEvent::m_region
+    self.uglySide.call(
+        'ritual_set_12QExposeEvent8m_region', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

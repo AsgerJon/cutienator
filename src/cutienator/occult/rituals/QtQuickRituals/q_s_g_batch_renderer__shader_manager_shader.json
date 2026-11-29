@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN16QSGBatchRenderer19ShaderManagerShaderD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer19ShaderManagerShaderC1Ev": ["address"],
+    "ritual_ZN16QSGBatchRenderer19ShaderManagerShaderC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer19ShaderManagerShader14materialShader": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer19ShaderManagerShader14materialShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer19ShaderManagerShader11inputLayout": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer19ShaderManagerShader11inputLayout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer19ShaderManagerShader11lastOpacity": [
+      "float", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer19ShaderManagerShader11lastOpacity": [
+      "nothing", "address", "float"
     ]
   }
 }

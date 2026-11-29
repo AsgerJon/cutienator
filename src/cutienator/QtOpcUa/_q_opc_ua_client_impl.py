@@ -15,11 +15,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject, QStringList
 from . import QOpcUa, QOpcUaClient, QOpcUaMonitoringParameters
+from . import QOpcUaUserTokenPolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -77,13 +80,13 @@ class QOpcUaClientImpl(QObject):
   -----------
 
   Every function of Qt's QOpcUaClientImpl that has a ritual and that Python
-  can call so far, 45 names in all: 'metaObject', 'tr', 'connectToEndpoint',
+  can call so far, 46 names in all: 'metaObject', 'tr', 'connectToEndpoint',
   'disconnectFromEndpoint', 'node', 'backend', 'requestEndpoints',
   'findServers', 'readNodeAttributes', 'writeNodeAttributes',
   'readHistoryData', 'readHistoryEvents', 'addNode', 'deleteNode',
   'addReference', 'deleteReference', 'connectBackendWithClient',
-  'supportedSecurityPolicies', 'registerNodes', 'unregisterNodes',
-  'handleAttributesRead', 'handleAttributeWritten',
+  'supportedSecurityPolicies', 'supportedUserTokenTypes', 'registerNodes',
+  'unregisterNodes', 'handleAttributesRead', 'handleAttributeWritten',
   'handleDataChangeOccurred', 'handleMonitoringEnableDisable',
   'handleMonitoringStatusChanged', 'handleMethodCallFinished',
   'handleBrowseFinished', 'handleResolveBrowsePathFinished',
@@ -94,7 +97,9 @@ class QOpcUaClientImpl(QObject):
   'deleteReferenceFinished', 'connectError', 'passwordForPrivateKeyRequired',
   'registerNodesFinished', 'unregisterNodesFinished',
   'connectionSettingsChanged'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  a function of another class that gives one back. The data members of Qt's
+  QOpcUaClientImpl that Python can read are attributes, 2 in all: 'm_client',
+  'm_handleCounter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,9 +114,6 @@ class QOpcUaClientImpl(QObject):
     takes a type Python has no way to hand over yet.
   - Qt's 'void QOpcUaClientImpl::unregisterNode(QPointer<QOpcUaNodeImpl>
     obj)': takes a type Python has no way to hand over yet.
-  - Qt's 'QList<QOpcUaUserTokenPolicy::TokenType>
-    QOpcUaClientImpl::supportedUserTokenTypes() const': gives a type Python
-    has no way to take yet.
 
   What has no ritual
   ------------------
@@ -135,9 +137,8 @@ class QOpcUaClientImpl(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QOpcUaClientImpl that has no cute function yet,
-    '__init__', 'registerNode', 'supportedUserTokenTypes', 'unregisterNode',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    '__init__', 'registerNode', 'unregisterNode', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,12 +323,38 @@ class QOpcUaClientImpl(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpcUaClientImpl, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_client = Field()
+  m_handleCounter = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_client.GET
+  def _getM_client(self) -> Optional[QOpcUaClient]:
+    """
+    Reads Qt's data member 'QOpcUaClient * QOpcUaClientImpl::m_client'.
+    """
+    #  reads the data member QOpcUaClient * QOpcUaClientImpl::m_client
+    address = self.uglySide.call('ritual_get_16QOpcUaClientImpl8m_client')
+    return QOpcUaClient._cuteAt(address)
+
+  @m_handleCounter.GET
+  def _getM_handleCounter(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QOpcUaClientImpl::m_handleCounter'.
+    """
+    #  reads the data member quint64 QOpcUaClientImpl::m_handleCounter
+    return self.uglySide.call(
+        'ritual_get_16QOpcUaClientImpl15m_handleCounter',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -384,9 +411,58 @@ class QOpcUaClientImpl(QObject):
     )
     return QStringList._cuteOwning(address)
 
+  def supportedUserTokenTypes(
+      self,
+  ) -> QList[QOpcUaUserTokenPolicy.TokenType]:
+    """
+    Calls Qt's 'QList<QOpcUaUserTokenPolicy::TokenType>
+    QOpcUaClientImpl::supportedUserTokenTypes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaclientimpl.html#supportedUserTokenTypes
+
+    Returns
+    -------
+
+    QList[QOpcUaUserTokenPolicy.TokenType]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QOpcUaUserTokenPolicy::TokenType>
+    #      QOpcUaClientImpl::supportedUserTokenTypes() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QOpcUaClientImpl23supportedUserTokenTypesEv',
+    )
+    return QList[QOpcUaUserTokenPolicy.TokenType]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_client.SET
+  def _setM_client(self, value: QOpcUaClient) -> None:
+    """
+    Writes Qt's data member 'QOpcUaClient * QOpcUaClientImpl::m_client'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QOpcUaClient, NoneType)):
+      raise TypeException('m_client', value, QOpcUaClient, NoneType)
+    #  writes the data member QOpcUaClient * QOpcUaClientImpl::m_client
+    self.uglySide.call(
+        'ritual_set_16QOpcUaClientImpl8m_client', self._addressOf(value),
+    )
+
+  @m_handleCounter.SET
+  def _setM_handleCounter(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QOpcUaClientImpl::m_handleCounter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_handleCounter', value, int)
+    #  writes the data member quint64 QOpcUaClientImpl::m_handleCounter
+    self.uglySide.call(
+        'ritual_set_16QOpcUaClientImpl15m_handleCounter', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1730,19 +1806,6 @@ class QOpcUaClientImpl(QObject):
         "'QOpcUaClientImpl.registerNode' has no cute function yet. Qt's "
         "'bool QOpcUaClientImpl::registerNode(QPointer<QOpcUaNodeImpl> "
         "obj)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def supportedUserTokenTypes(*__, **_) -> Never:
-    """
-    Qt's 'QList<QOpcUaUserTokenPolicy::TokenType>
-    QOpcUaClientImpl::supportedUserTokenTypes() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaClientImpl.supportedUserTokenTypes' has no cute function "
-        "yet. Qt's 'QList<QOpcUaUserTokenPolicy::TokenType> "
-        "QOpcUaClientImpl::supportedUserTokenTypes() const': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def unregisterNode(*__, **_) -> Never:

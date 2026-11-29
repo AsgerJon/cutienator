@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
   'setDeadline', 'setPreciseDeadline', 'addNSecs', 'current', '__add__',
   '__radd__', '__sub__', '__iadd__', '__isub__', '__eq__', '__ne__',
   '__lt__', '__gt__', '__le__', '__ge__', 'rawRemainingTimeNSecs'. It can be
-  made from Python, in 4 ways; see '__init__'.
+  made from Python, in 5 ways; see '__init__'. The data members of Qt's
+  QDeadlineTimer that Python can read are attributes, 3 in all: 't1', 't2',
+  'type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +57,7 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  7 of the 41 functions Qt declares: 7 a template.
+  7 of the 42 functions Qt declares: 7 a template.
 
   What to expect
   --------------
@@ -176,12 +180,44 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeadlineTimer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  t1 = Field()
+  t2 = Field()
+  type = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @t1.GET
+  def _getT1(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QDeadlineTimer::t1'.
+    """
+    #  reads the data member qint64 QDeadlineTimer::t1
+    return self.uglySide.call('ritual_get_14QDeadlineTimer2t1')
+
+  @t2.GET
+  def _getT2(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int QDeadlineTimer::t2'.
+    """
+    #  reads the data member unsigned int QDeadlineTimer::t2
+    return self.uglySide.call('ritual_get_14QDeadlineTimer2t2')
+
+  @type.GET
+  def _getType(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int QDeadlineTimer::type'.
+    """
+    #  reads the data member unsigned int QDeadlineTimer::type
+    return self.uglySide.call('ritual_get_14QDeadlineTimer4type')
 
   def isForever(self) -> bool:
     """
@@ -274,6 +310,39 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @t1.SET
+  def _setT1(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QDeadlineTimer::t1'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('t1', value, int)
+    #  writes the data member qint64 QDeadlineTimer::t1
+    self.uglySide.call('ritual_set_14QDeadlineTimer2t1', value)
+
+  @t2.SET
+  def _setT2(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int QDeadlineTimer::t2'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('t2', value, int)
+    #  writes the data member unsigned int QDeadlineTimer::t2
+    self.uglySide.call('ritual_set_14QDeadlineTimer2t2', value)
+
+  @type.SET
+  def _setType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int QDeadlineTimer::type'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('type', value, int)
+    #  writes the data member unsigned int QDeadlineTimer::type
+    self.uglySide.call('ritual_set_14QDeadlineTimer4type', value)
 
   @overload(Qt.TimerType)
   def setTimerType(self, type: Qt.TimerType) -> None:
@@ -435,6 +504,18 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDeadlineTimer:
+    """
+    Gives a new QDeadlineTimer made by Qt's copy constructor: a C++
+    QDeadlineTimer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDeadlineTimer(self)
+
+  def __deepcopy__(self, memo: dict) -> QDeadlineTimer:
+    """As '__copy__': C++ copies a QDeadlineTimer whole."""
+    return QDeadlineTimer(self)
 
   @overload(int)
   def __add__(self, msecs: int) -> QDeadlineTimer:
@@ -884,6 +965,26 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
     #  QDeadlineTimer::QDeadlineTimer(qint64 msecs, Qt::TimerType type)
     self._noteCreation(QDeadlineTimer, lambda: Rituals.call(
         'ritual_ZN14QDeadlineTimerC1ExN2Qt9TimerTypeE', msecs, type.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDeadlineTimer) -> None:
+    """
+    Notes what was given, for Qt's 'QDeadlineTimer::QDeadlineTimer(const
+    QDeadlineTimer &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdeadlinetimer.html#QDeadlineTimer
+
+    Parameters
+    ----------
+
+    other : QDeadlineTimer
+      Passed on as a value: Qt reads the C++ QDeadlineTimer, which stays
+      Python's own.
+    """
+    #  QDeadlineTimer::QDeadlineTimer(const QDeadlineTimer &other)
+    self._noteCreation(QDeadlineTimer, lambda: Rituals.call(
+        'ritual_ZN14QDeadlineTimerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

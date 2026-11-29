@@ -5,6 +5,26 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN13QSSGSceneDesc9AnimationD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSSGSceneDesc9AnimationD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSSGSceneDesc9AnimationC1Ev": ["address"],
+    "ritual_ZN13QSSGSceneDesc9AnimationC1ERKS0_": ["address", "address"],
+    "ritual_get_13QSSGSceneDesc9Animation8channels": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc9Animation8channels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc9Animation6length": ["float", "address"],
+    "ritual_set_13QSSGSceneDesc9Animation6length": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QSSGSceneDesc9Animation15framesPerSecond": [
+      "float", "address"
+    ],
+    "ritual_set_13QSSGSceneDesc9Animation15framesPerSecond": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QSSGSceneDesc9Animation4name": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc9Animation4name": [
+      "nothing", "address", "address"
+    ]
   }
 }

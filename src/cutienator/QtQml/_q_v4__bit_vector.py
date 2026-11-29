@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -35,7 +36,7 @@ class BitVector(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QV4::BitVector that has a ritual and that Python can
   call so far, 9 names in all: 'clear', 'reserve', 'size', 'resize',
   'assign', 'findNext', 'at', 'setBit', 'clearBit'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -171,6 +172,18 @@ class BitVector(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> BitVector:
+    """
+    Gives a new QV4::BitVector made by Qt's copy constructor: a C++
+    QV4::BitVector of its own, which Python owns, holding what this one
+    holds.
+    """
+    return BitVector(self)
+
+  def __deepcopy__(self, memo: dict) -> BitVector:
+    """As '__copy__': C++ copies a QV4::BitVector whole."""
+    return BitVector(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,6 +210,26 @@ class BitVector(CuteMixin, metaclass=MetaCute):
     #  QV4::BitVector::BitVector(int size, bool value)
     self._noteCreation(BitVector, lambda: Rituals.call(
         'ritual_ZN3QV49BitVectorC1Eib', size, value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: BitVector) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::BitVector::BitVector(const
+    QV4::BitVector &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-bitvector.html#BitVector
+
+    Parameters
+    ----------
+
+    other : BitVector
+      Passed on as a value: Qt reads the C++ QV4::BitVector, which stays
+      Python's own.
+    """
+    #  QV4::BitVector::BitVector(const QV4::BitVector &other)
+    self._noteCreation(BitVector, lambda: Rituals.call(
+        'ritual_ZN3QV49BitVectorC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

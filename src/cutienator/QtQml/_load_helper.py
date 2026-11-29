@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from . import QQmlPrivate, QQmlTypeLoader
@@ -48,6 +50,9 @@ class LoadHelper(CuteMixin, metaclass=MetaCute):
   'registerCallback', 'unregisterCallback', 'done', 'completed',
   'initializeFromCachedUnit', 'couldFindModule'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's LoadHelper that Python can read are attributes, 6
+  in all: 'm_uri', 'm_typeName', 'm_type', 'm_callback', 'm_mode',
+  'm_resolveTypeResult'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -101,12 +106,83 @@ class LoadHelper(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's LoadHelper, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_uri = Field()
+  m_typeName = Field()
+  m_type = Field()
+  m_callback = Field()
+  m_mode = Field()
+  m_resolveTypeResult = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_uri.GET
+  def _getM_uri(self) -> str:
+    """
+    Reads Qt's data member 'QString LoadHelper::m_uri'.
+    """
+    #  reads the data member QString LoadHelper::m_uri
+    return self.uglySide.call('ritual_get_10LoadHelper5m_uri')
+
+  @m_typeName.GET
+  def _getM_typeName(self) -> str:
+    """
+    Reads Qt's data member 'QString LoadHelper::m_typeName'.
+    """
+    #  reads the data member QString LoadHelper::m_typeName
+    return self.uglySide.call('ritual_get_10LoadHelper10m_typeName')
+
+  @m_type.GET
+  def _getM_type(self) -> QQmlType:
+    """
+    Reads Qt's data member 'QQmlType LoadHelper::m_type' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this LoadHelper. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlType LoadHelper::m_type
+    address = self.uglySide.call('ritual_get_10LoadHelper6m_type')
+    from . import QQmlType
+    return QQmlType._cuteInside(address, self)
+
+  @m_callback.GET
+  def _getM_callback(self) -> Optional[QQmlComponentPrivate]:
+    """
+    Reads Qt's data member 'QQmlComponentPrivate * LoadHelper::m_callback'.
+    """
+    #  reads the data member QQmlComponentPrivate * LoadHelper::m_callback
+    address = self.uglySide.call('ritual_get_10LoadHelper10m_callback')
+    from . import QQmlComponentPrivate
+    return QQmlComponentPrivate._cuteAt(address)
+
+  @m_mode.GET
+  def _getM_mode(self) -> QQmlTypeLoader.Mode:
+    """
+    Reads Qt's data member 'QQmlTypeLoader::Mode LoadHelper::m_mode'.
+    """
+    #  reads the data member QQmlTypeLoader::Mode LoadHelper::m_mode
+    return QQmlTypeLoader.Mode(self.uglySide.call(
+        'ritual_get_10LoadHelper6m_mode',
+    ))
+
+  @m_resolveTypeResult.GET
+  def _getM_resolveTypeResult(self) -> ResolveTypeResult:
+    """
+    Reads Qt's data member 'LoadHelper::ResolveTypeResult
+    LoadHelper::m_resolveTypeResult'.
+    """
+    #  reads the data member ResolveTypeResult
+    #      LoadHelper::m_resolveTypeResult
+    return LoadHelper.ResolveTypeResult(self.uglySide.call(
+        'ritual_get_10LoadHelper19m_resolveTypeResult',
+    ))
 
   def type(self) -> QQmlType:
     """
@@ -175,6 +251,84 @@ class LoadHelper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_uri.SET
+  def _setM_uri(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString LoadHelper::m_uri'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_uri', value, str)
+    #  writes the data member QString LoadHelper::m_uri
+    self.uglySide.call('ritual_set_10LoadHelper5m_uri', value)
+
+  @m_typeName.SET
+  def _setM_typeName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString LoadHelper::m_typeName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_typeName', value, str)
+    #  writes the data member QString LoadHelper::m_typeName
+    self.uglySide.call('ritual_set_10LoadHelper10m_typeName', value)
+
+  @m_type.SET
+  def _setM_type(self, value: QQmlType) -> None:
+    """
+    Writes Qt's data member 'QQmlType LoadHelper::m_type'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlType
+    if not isinstance(value, QQmlType):
+      raise TypeException('m_type', value, QQmlType)
+    #  writes the data member QQmlType LoadHelper::m_type
+    self.uglySide.call(
+        'ritual_set_10LoadHelper6m_type', self._valueOf(value),
+    )
+
+  @m_callback.SET
+  def _setM_callback(self, value: QQmlComponentPrivate) -> None:
+    """
+    Writes Qt's data member 'QQmlComponentPrivate * LoadHelper::m_callback'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlComponentPrivate
+    if not isinstance(value, (QQmlComponentPrivate, NoneType)):
+      raise TypeException(
+          'm_callback', value, QQmlComponentPrivate, NoneType)
+    #  writes the data member QQmlComponentPrivate * LoadHelper::m_callback
+    self.uglySide.call(
+        'ritual_set_10LoadHelper10m_callback', self._addressOf(value),
+    )
+
+  @m_mode.SET
+  def _setM_mode(self, value: QQmlTypeLoader.Mode) -> None:
+    """
+    Writes Qt's data member 'QQmlTypeLoader::Mode LoadHelper::m_mode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlTypeLoader.Mode):
+      raise TypeException('m_mode', value, QQmlTypeLoader.Mode)
+    #  writes the data member QQmlTypeLoader::Mode LoadHelper::m_mode
+    self.uglySide.call('ritual_set_10LoadHelper6m_mode', value.value)
+
+  @m_resolveTypeResult.SET
+  def _setM_resolveTypeResult(self, value: ResolveTypeResult) -> None:
+    """
+    Writes Qt's data member 'LoadHelper::ResolveTypeResult
+    LoadHelper::m_resolveTypeResult'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, LoadHelper.ResolveTypeResult):
+      raise TypeException(
+          'm_resolveTypeResult', value, LoadHelper.ResolveTypeResult)
+    #  writes the data member ResolveTypeResult
+    #      LoadHelper::m_resolveTypeResult
+    self.uglySide.call(
+        'ritual_set_10LoadHelper19m_resolveTypeResult', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

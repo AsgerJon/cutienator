@@ -31,6 +31,48 @@
     ],
     "ritual_drop_Qt3DRender_QTextureFromSourceGenerator__Qt3DRender_QTextureDataPtr": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender27QTextureFromSourceGenerator5m_url": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender27QTextureFromSourceGenerator5m_url": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender27QTextureFromSourceGenerator8m_status": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender27QTextureFromSourceGenerator8m_status": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender27QTextureFromSourceGenerator10m_mirrored": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender27QTextureFromSourceGenerator10m_mirrored": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender27QTextureFromSourceGenerator12m_sourceData": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender27QTextureFromSourceGenerator12m_sourceData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender27QTextureFromSourceGenerator9m_texture": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender27QTextureFromSourceGenerator9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender27QTextureFromSourceGenerator8m_engine": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender27QTextureFromSourceGenerator8m_engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender27QTextureFromSourceGenerator8m_format": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender27QTextureFromSourceGenerator8m_format": [
+      "nothing", "address", "int"
     ]
   }
 }

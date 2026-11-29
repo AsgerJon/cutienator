@@ -17,6 +17,10 @@
     "ritual_ZNK12QSvgFeOffset2dxEv": ["double", "address"],
     "ritual_ZNK12QSvgFeOffset2dyEv": ["double", "address"],
     "ritual_take_QSvgFeOffset": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK12QSvgFeOffset4typeEv": ["int", "address"]
+    "ritual_own_ZNK12QSvgFeOffset4typeEv": ["int", "address"],
+    "ritual_get_12QSvgFeOffset4m_dx": ["double", "address"],
+    "ritual_set_12QSvgFeOffset4m_dx": ["nothing", "address", "double"],
+    "ritual_get_12QSvgFeOffset4m_dy": ["double", "address"],
+    "ritual_set_12QSvgFeOffset4m_dy": ["nothing", "address", "double"]
   }
 }

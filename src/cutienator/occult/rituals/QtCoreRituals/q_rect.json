@@ -130,6 +130,7 @@
     "ritual_list_add_QRect": ["nothing", "address", "address"],
     "ritual_list_size_QRect": ["long long", "address"],
     "ritual_list_at_QRect": ["address", "address", "long long"],
-    "ritual_list_drop_QRect": ["nothing", "address"]
+    "ritual_list_drop_QRect": ["nothing", "address"],
+    "ritual_ZN5QRectC1ERKS_": ["address", "address"]
   }
 }

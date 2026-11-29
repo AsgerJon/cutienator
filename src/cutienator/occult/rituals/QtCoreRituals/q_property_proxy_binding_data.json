@@ -4,6 +4,26 @@
     "QtCore/qpropertyprivate.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN25QPropertyProxyBindingDataD1Ev": ["nothing", "address"]
+    "ritual_ZN25QPropertyProxyBindingDataD1Ev": ["nothing", "address"],
+    "ritual_ZN25QPropertyProxyBindingDataC1Ev": ["address"],
+    "ritual_ZN25QPropertyProxyBindingDataC1ERKS_": ["address", "address"],
+    "ritual_get_25QPropertyProxyBindingData5d_ptr": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_25QPropertyProxyBindingData5d_ptr": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_25QPropertyProxyBindingData19originalBindingData": [
+      "address", "address"
+    ],
+    "ritual_set_25QPropertyProxyBindingData19originalBindingData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QPropertyProxyBindingData12propertyData": [
+      "address", "address"
+    ],
+    "ritual_set_25QPropertyProxyBindingData12propertyData": [
+      "nothing", "address", "address"
+    ]
   }
 }

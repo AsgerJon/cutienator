@@ -773,3 +773,44 @@ bool ritual_take_QModbusServerPrivate(
     void *call) {
   return static_cast<CuteQModbusServerPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member int QModbusServerPrivate::m_serverAddress
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QModbusServerPrivate15m_serverAddress(
+    QModbusServerPrivate *self) {
+  return self->m_serverAddress;
+}
+
+//  writes the data member int QModbusServerPrivate::m_serverAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QModbusServerPrivate15m_serverAddress(
+    QModbusServerPrivate *self,
+    int value) {
+  self->m_serverAddress = value;
+}
+
+//  reads the data member QHash<int, QVariant>
+//      QModbusServerPrivate::m_serverOptions
+extern "C" Q_DECL_EXPORT
+QHash<int, QVariant> *ritual_get_20QModbusServerPrivate15m_serverOptions(
+    QModbusServerPrivate *self) {
+  return &self->m_serverOptions;
+}
+
+//  writes the data member QHash<int, QVariant>
+//      QModbusServerPrivate::m_serverOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QModbusServerPrivate15m_serverOptions(
+    QModbusServerPrivate *self,
+    const QHash<int, QVariant> *value) {
+  self->m_serverOptions = *value;
+}

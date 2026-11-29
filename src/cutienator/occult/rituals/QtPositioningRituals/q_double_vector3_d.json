@@ -66,6 +66,13 @@
     "ritual_list_add_QDoubleVector3D": ["nothing", "address", "address"],
     "ritual_list_size_QDoubleVector3D": ["long long", "address"],
     "ritual_list_at_QDoubleVector3D": ["address", "address", "long long"],
-    "ritual_list_drop_QDoubleVector3D": ["nothing", "address"]
+    "ritual_list_drop_QDoubleVector3D": ["nothing", "address"],
+    "ritual_ZN15QDoubleVector3DC1ERKS_": ["address", "address"],
+    "ritual_get_15QDoubleVector3D2xp": ["double", "address"],
+    "ritual_set_15QDoubleVector3D2xp": ["nothing", "address", "double"],
+    "ritual_get_15QDoubleVector3D2yp": ["double", "address"],
+    "ritual_set_15QDoubleVector3D2yp": ["nothing", "address", "double"],
+    "ritual_get_15QDoubleVector3D2zp": ["double", "address"],
+    "ritual_set_15QDoubleVector3D2zp": ["nothing", "address", "double"]
   }
 }

@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QAudioEnginePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -37,6 +40,9 @@ class QAudioEngineWithPlayer(QAudioEnginePrivate):
   Every function of Qt's QAudioEngineWithPlayer that has a ritual and that
   Python can call so far, 1 name in all: 'audioFormat'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QAudioEngineWithPlayer that Python can read are
+  attributes, 3 in all: 'm_device', 'm_format', 'm_paused'; see the section
+  'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -77,12 +83,58 @@ class QAudioEngineWithPlayer(QAudioEnginePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAudioEngineWithPlayer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_device = Field()
+  m_format = Field()
+  m_paused = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_device.GET
+  def _getM_device(self) -> QAudioDevice:
+    """
+    Reads Qt's data member 'QAudioDevice QAudioEngineWithPlayer::m_device' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAudioEngineWithPlayer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAudioDevice QAudioEngineWithPlayer::m_device
+    address = self.uglySide.call(
+        'ritual_get_22QAudioEngineWithPlayer8m_device',
+    )
+    from ..QtMultimedia import QAudioDevice
+    return QAudioDevice._cuteInside(address, self)
+
+  @m_format.GET
+  def _getM_format(self) -> QAudioFormat:
+    """
+    Reads Qt's data member 'QAudioFormat QAudioEngineWithPlayer::m_format' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAudioEngineWithPlayer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAudioFormat QAudioEngineWithPlayer::m_format
+    address = self.uglySide.call(
+        'ritual_get_22QAudioEngineWithPlayer8m_format',
+    )
+    from ..QtMultimedia import QAudioFormat
+    return QAudioFormat._cuteInside(address, self)
+
+  @m_paused.GET
+  def _getM_paused(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAudioEngineWithPlayer::m_paused'.
+    """
+    #  reads the data member bool QAudioEngineWithPlayer::m_paused
+    return self.uglySide.call('ritual_get_22QAudioEngineWithPlayer8m_paused')
 
   def audioFormat(self) -> QAudioFormat:
     """
@@ -107,6 +159,45 @@ class QAudioEngineWithPlayer(QAudioEnginePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_device.SET
+  def _setM_device(self, value: QAudioDevice) -> None:
+    """
+    Writes Qt's data member 'QAudioDevice QAudioEngineWithPlayer::m_device'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtMultimedia import QAudioDevice
+    if not isinstance(value, QAudioDevice):
+      raise TypeException('m_device', value, QAudioDevice)
+    #  writes the data member QAudioDevice QAudioEngineWithPlayer::m_device
+    self.uglySide.call(
+        'ritual_set_22QAudioEngineWithPlayer8m_device', self._valueOf(value),
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: QAudioFormat) -> None:
+    """
+    Writes Qt's data member 'QAudioFormat QAudioEngineWithPlayer::m_format'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtMultimedia import QAudioFormat
+    if not isinstance(value, QAudioFormat):
+      raise TypeException('m_format', value, QAudioFormat)
+    #  writes the data member QAudioFormat QAudioEngineWithPlayer::m_format
+    self.uglySide.call(
+        'ritual_set_22QAudioEngineWithPlayer8m_format', self._valueOf(value),
+    )
+
+  @m_paused.SET
+  def _setM_paused(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAudioEngineWithPlayer::m_paused'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_paused', value, bool)
+    #  writes the data member bool QAudioEngineWithPlayer::m_paused
+    self.uglySide.call('ritual_set_22QAudioEngineWithPlayer8m_paused', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

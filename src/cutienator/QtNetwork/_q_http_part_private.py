@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -58,7 +60,10 @@ class QHttpPartPrivate(QSharedData, QNetworkHeadersPrivate):
   Every function of Qt's QHttpPartPrivate that has a ritual and that Python
   can call so far, 7 names in all: '__eq__', 'setBodyDevice', 'setBody',
   'bytesAvailable', 'size', 'reset', 'checkHeaderCreated'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QHttpPartPrivate that Python can read are attributes, 5 in all: 'body',
+  'bodyDevice', 'header', 'headerCreated', 'readPointer'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,7 +71,8 @@ class QHttpPartPrivate(QSharedData, QNetworkHeadersPrivate):
   - Qt's 'QHttpPartPrivate::~QHttpPartPrivate()': the destructor: Python
     removes its C++ QHttpPartPrivate by it, and has no other use for it.
   - Qt's 'qint64 QHttpPartPrivate::readData(char *data, qint64 maxSize)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
 
   What to expect
   --------------
@@ -116,12 +122,74 @@ class QHttpPartPrivate(QSharedData, QNetworkHeadersPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpPartPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  body = Field()
+  bodyDevice = Field()
+  header = Field()
+  headerCreated = Field()
+  readPointer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @body.GET
+  def _getBody(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QHttpPartPrivate::body' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QHttpPartPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QHttpPartPrivate::body
+    address = self.uglySide.call('ritual_get_16QHttpPartPrivate4body')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @bodyDevice.GET
+  def _getBodyDevice(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * QHttpPartPrivate::bodyDevice'.
+    """
+    #  reads the data member QIODevice * QHttpPartPrivate::bodyDevice
+    address = self.uglySide.call('ritual_get_16QHttpPartPrivate10bodyDevice')
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @header.GET
+  def _getHeader(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QHttpPartPrivate::header' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QHttpPartPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QHttpPartPrivate::header
+    address = self.uglySide.call('ritual_get_16QHttpPartPrivate6header')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @headerCreated.GET
+  def _getHeaderCreated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpPartPrivate::headerCreated'.
+    """
+    #  reads the data member bool QHttpPartPrivate::headerCreated
+    return self.uglySide.call('ritual_get_16QHttpPartPrivate13headerCreated')
+
+  @readPointer.GET
+  def _getReadPointer(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QHttpPartPrivate::readPointer'.
+    """
+    #  reads the data member qint64 QHttpPartPrivate::readPointer
+    return self.uglySide.call('ritual_get_16QHttpPartPrivate11readPointer')
 
   def bytesAvailable(self) -> int:
     """
@@ -147,6 +215,70 @@ class QHttpPartPrivate(QSharedData, QNetworkHeadersPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @body.SET
+  def _setBody(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QHttpPartPrivate::body'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('body', value, QByteArray)
+    #  writes the data member QByteArray QHttpPartPrivate::body
+    self.uglySide.call(
+        'ritual_set_16QHttpPartPrivate4body', self._valueOf(value),
+    )
+
+  @bodyDevice.SET
+  def _setBodyDevice(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * QHttpPartPrivate::bodyDevice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('bodyDevice', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * QHttpPartPrivate::bodyDevice
+    self.uglySide.call(
+        'ritual_set_16QHttpPartPrivate10bodyDevice', self._addressOf(value),
+    )
+
+  @header.SET
+  def _setHeader(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QHttpPartPrivate::header'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('header', value, QByteArray)
+    #  writes the data member QByteArray QHttpPartPrivate::header
+    self.uglySide.call(
+        'ritual_set_16QHttpPartPrivate6header', self._valueOf(value),
+    )
+
+  @headerCreated.SET
+  def _setHeaderCreated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpPartPrivate::headerCreated'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('headerCreated', value, bool)
+    #  writes the data member bool QHttpPartPrivate::headerCreated
+    self.uglySide.call('ritual_set_16QHttpPartPrivate13headerCreated', value)
+
+  @readPointer.SET
+  def _setReadPointer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QHttpPartPrivate::readPointer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('readPointer', value, int)
+    #  writes the data member qint64 QHttpPartPrivate::readPointer
+    self.uglySide.call('ritual_set_16QHttpPartPrivate11readPointer', value)
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -197,6 +329,18 @@ class QHttpPartPrivate(QSharedData, QNetworkHeadersPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHttpPartPrivate:
+    """
+    Gives a new QHttpPartPrivate made by Qt's copy constructor: a C++
+    QHttpPartPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHttpPartPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpPartPrivate:
+    """As '__copy__': C++ copies a QHttpPartPrivate whole."""
+    return QHttpPartPrivate(self)
 
   @overload(THIS)
   def __eq__(self, other: QHttpPartPrivate) -> bool:
@@ -309,9 +453,11 @@ class QHttpPartPrivate(QSharedData, QNetworkHeadersPrivate):
   def readData(*__, **_) -> Never:
     """
     Qt's 'qint64 QHttpPartPrivate::readData(char *data, qint64 maxSize)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
     """
     raise NotImplementedError(
         "'QHttpPartPrivate.readData' has no cute function yet. Qt's 'qint64 "
-        "QHttpPartPrivate::readData(char *data, qint64 maxSize)': names "
-        "'char', which has no cute class yet.")
+        "QHttpPartPrivate::readData(char *data, qint64 maxSize)': takes the "
+        "address of numbers Qt writes, 'char', and Python cannot know how "
+        "many Qt writes there.")

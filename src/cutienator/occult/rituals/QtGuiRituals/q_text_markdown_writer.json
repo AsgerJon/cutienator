@@ -32,6 +32,54 @@
     "ritual_ZN19QTextMarkdownWriterD1Ev": ["nothing", "address"],
     "ritual_drop_QTextMarkdownWriter__QTextMarkdownWriter_ListInfo": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QTextMarkdownWriterC1ERKS_": ["address", "address"],
+    "ritual_get_19QTextMarkdownWriter8m_stream": ["address", "address"],
+    "ritual_get_19QTextMarkdownWriter10m_features": ["int", "address"],
+    "ritual_set_19QTextMarkdownWriter10m_features": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QTextMarkdownWriter12m_linePrefix": ["text", "address"],
+    "ritual_set_19QTextMarkdownWriter12m_linePrefix": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QTextMarkdownWriter16m_codeBlockFence": ["text", "address"],
+    "ritual_set_19QTextMarkdownWriter16m_codeBlockFence": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QTextMarkdownWriter19m_wrappedLineIndent": [
+      "int", "address"
+    ],
+    "ritual_set_19QTextMarkdownWriter19m_wrappedLineIndent": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QTextMarkdownWriter16m_lastListIndent": ["int", "address"],
+    "ritual_set_19QTextMarkdownWriter16m_lastListIndent": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QTextMarkdownWriter22m_doubleNewlineWritten": [
+      "bool", "address"
+    ],
+    "ritual_set_19QTextMarkdownWriter22m_doubleNewlineWritten": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QTextMarkdownWriter19m_linePrefixWritten": [
+      "bool", "address"
+    ],
+    "ritual_set_19QTextMarkdownWriter19m_linePrefixWritten": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QTextMarkdownWriter19m_indentedCodeBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_19QTextMarkdownWriter19m_indentedCodeBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QTextMarkdownWriter17m_fencedCodeBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_19QTextMarkdownWriter17m_fencedCodeBlock": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -11,9 +11,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QBarDataItem(CuteMixin, metaclass=MetaCute):
@@ -31,7 +40,9 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QBarDataItem that has a ritual and that Python can
   call so far, 5 names in all: 'setValue', 'value', 'setRotation',
   'rotation', 'createExtraData'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QBarDataItem that Python can read are
+  attributes, 3 in all: 'd_ptr', 'm_value', 'm_angle'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,12 +95,46 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBarDataItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
+  m_value = Field()
+  m_angle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QBarDataItemPrivate]:
+    """
+    Reads Qt's data member 'QBarDataItemPrivate * QBarDataItem::d_ptr'.
+    """
+    #  reads the data member QBarDataItemPrivate * QBarDataItem::d_ptr
+    address = self.uglySide.call('ritual_get_12QBarDataItem5d_ptr')
+    from . import QBarDataItemPrivate
+    return QBarDataItemPrivate._cuteAt(address)
+
+  @m_value.GET
+  def _getM_value(self) -> float:
+    """
+    Reads Qt's data member 'float QBarDataItem::m_value'.
+    """
+    #  reads the data member float QBarDataItem::m_value
+    return self.uglySide.call('ritual_get_12QBarDataItem7m_value')
+
+  @m_angle.GET
+  def _getM_angle(self) -> float:
+    """
+    Reads Qt's data member 'float QBarDataItem::m_angle'.
+    """
+    #  reads the data member float QBarDataItem::m_angle
+    return self.uglySide.call('ritual_get_12QBarDataItem7m_angle')
 
   def value(self) -> float:
     """
@@ -112,6 +157,42 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QBarDataItemPrivate) -> None:
+    """
+    Writes Qt's data member 'QBarDataItemPrivate * QBarDataItem::d_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QBarDataItemPrivate
+    if not isinstance(value, (QBarDataItemPrivate, NoneType)):
+      raise TypeException('d_ptr', value, QBarDataItemPrivate, NoneType)
+    #  writes the data member QBarDataItemPrivate * QBarDataItem::d_ptr
+    self.uglySide.call(
+        'ritual_set_12QBarDataItem5d_ptr', self._addressOf(value),
+    )
+
+  @m_value.SET
+  def _setM_value(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QBarDataItem::m_value'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_value', value, int, float)
+    #  writes the data member float QBarDataItem::m_value
+    self.uglySide.call('ritual_set_12QBarDataItem7m_value', value)
+
+  @m_angle.SET
+  def _setM_angle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QBarDataItem::m_angle'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_angle', value, int, float)
+    #  writes the data member float QBarDataItem::m_angle
+    self.uglySide.call('ritual_set_12QBarDataItem7m_angle', value)
 
   @overload(float)
   def setValue(self, val: float) -> None:
@@ -152,6 +233,17 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QBarDataItem:
+    """
+    Gives a new QBarDataItem made by Qt's copy constructor: a C++
+    QBarDataItem of its own, which Python owns, holding what this one holds.
+    """
+    return QBarDataItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QBarDataItem:
+    """As '__copy__': C++ copies a QBarDataItem whole."""
+    return QBarDataItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

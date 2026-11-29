@@ -505,3 +505,22 @@ void ritual_own_ZN17Q3DSurfacePrivate18handleAxisZChangedEP15QAbstract3DAxis(
     QAbstract3DAxis *axis) {
   self->Q3DSurfacePrivate::handleAxisZChanged(axis);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Surface3DController * Q3DSurfacePrivate::m_shared
+extern "C" Q_DECL_EXPORT
+Surface3DController *ritual_get_17Q3DSurfacePrivate8m_shared(
+    Q3DSurfacePrivate *self) {
+  return self->m_shared;
+}
+
+//  writes the data member Surface3DController * Q3DSurfacePrivate::m_shared
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Q3DSurfacePrivate8m_shared(
+    Q3DSurfacePrivate *self,
+    Surface3DController *value) {
+  self->m_shared = value;
+}

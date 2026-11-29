@@ -1007,3 +1007,100 @@ QPixmap *ritual_own_ZNK19QApplicationPrivate21applyQIconStyleHelperEN5QIcon4Mode
           mode,
           *base));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(graphicsview)
+//  reads the data member QList<QGraphicsScene *>
+//      QApplicationPrivate::scene_list
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsScene *> *ritual_get_19QApplicationPrivate10scene_list(
+    QApplicationPrivate *self) {
+  return &self->scene_list;
+}
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+//  writes the data member QList<QGraphicsScene *>
+//      QApplicationPrivate::scene_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QApplicationPrivate10scene_list(
+    QApplicationPrivate *self,
+    const QList<QGraphicsScene *> *value) {
+  self->scene_list = *value;
+}
+#endif  // QT_CONFIG(graphicsview)
+
+//  reads the data member QPoint QApplicationPrivate::toolTipPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_19QApplicationPrivate10toolTipPos(
+    QApplicationPrivate *self) {
+  return &self->toolTipPos;
+}
+
+//  writes the data member QPoint QApplicationPrivate::toolTipPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QApplicationPrivate10toolTipPos(
+    QApplicationPrivate *self,
+    const QPoint *value) {
+  self->toolTipPos = *value;
+}
+
+//  reads the data member QPoint QApplicationPrivate::toolTipGlobalPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_19QApplicationPrivate16toolTipGlobalPos(
+    QApplicationPrivate *self) {
+  return &self->toolTipGlobalPos;
+}
+
+//  writes the data member QPoint QApplicationPrivate::toolTipGlobalPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QApplicationPrivate16toolTipGlobalPos(
+    QApplicationPrivate *self,
+    const QPoint *value) {
+  self->toolTipGlobalPos = *value;
+}
+
+#if !defined(QT_NO_GESTURES)
+//  reads the data member QGestureManager *
+//      QApplicationPrivate::gestureManager
+extern "C" Q_DECL_EXPORT
+QGestureManager *ritual_get_19QApplicationPrivate14gestureManager(
+    QApplicationPrivate *self) {
+  return self->gestureManager;
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+#if !defined(QT_NO_GESTURES)
+//  writes the data member QGestureManager *
+//      QApplicationPrivate::gestureManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QApplicationPrivate14gestureManager(
+    QApplicationPrivate *self,
+    QGestureManager *value) {
+  self->gestureManager = value;
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+#if !defined(QT_NO_GESTURES)
+//  reads the data member QWidget * QApplicationPrivate::gestureWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_19QApplicationPrivate13gestureWidget(
+    QApplicationPrivate *self) {
+  return self->gestureWidget;
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+#if !defined(QT_NO_GESTURES)
+//  writes the data member QWidget * QApplicationPrivate::gestureWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QApplicationPrivate13gestureWidget(
+    QApplicationPrivate *self,
+    QWidget *value) {
+  self->gestureWidget = value;
+}
+#endif  // !defined(QT_NO_GESTURES)

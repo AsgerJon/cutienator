@@ -278,3 +278,59 @@ bool ritual_take_qdesigner_internal_TabWidgetCommand(
     void *call) {
   return static_cast<Cuteqdesigner_internal_TabWidgetCommand *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtGui/qicon.h>
+
+//  reads the data member int qdesigner_internal::TabWidgetCommand::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal16TabWidgetCommand7m_index(
+    qdesigner_internal::TabWidgetCommand *self) {
+  return self->m_index;
+}
+
+//  writes the data member int qdesigner_internal::TabWidgetCommand::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16TabWidgetCommand7m_index(
+    qdesigner_internal::TabWidgetCommand *self,
+    int value) {
+  self->m_index = value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::TabWidgetCommand::m_itemText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal16TabWidgetCommand10m_itemText(
+    qdesigner_internal::TabWidgetCommand *self) {
+  return new QString(self->m_itemText);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::TabWidgetCommand::m_itemText
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16TabWidgetCommand10m_itemText(
+    qdesigner_internal::TabWidgetCommand *self,
+    const QString *value) {
+  self->m_itemText = *value;
+}
+
+//  reads the data member QIcon
+//      qdesigner_internal::TabWidgetCommand::m_itemIcon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_18qdesigner_internal16TabWidgetCommand10m_itemIcon(
+    qdesigner_internal::TabWidgetCommand *self) {
+  return &self->m_itemIcon;
+}
+
+//  writes the data member QIcon
+//      qdesigner_internal::TabWidgetCommand::m_itemIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16TabWidgetCommand10m_itemIcon(
+    qdesigner_internal::TabWidgetCommand *self,
+    const QIcon *value) {
+  self->m_itemIcon = *value;
+}

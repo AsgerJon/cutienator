@@ -55,6 +55,12 @@
     ],
     "ritual_own_ZNK39QRandomAccessAsyncFileThreadPoolBackend4sizeEv": [
       "long long", "address"
+    ],
+    "ritual_get_39QRandomAccessAsyncFileThreadPoolBackend19numProcessedBuffers": [
+      "long long", "address"
+    ],
+    "ritual_set_39QRandomAccessAsyncFileThreadPoolBackend19numProcessedBuffers": [
+      "nothing", "address", "long long"
     ]
   }
 }

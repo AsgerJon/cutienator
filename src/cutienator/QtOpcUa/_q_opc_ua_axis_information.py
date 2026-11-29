@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,10 +43,10 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaAxisInformation that has a ritual and that
-  Python can call so far, 9 names in all: '__eq__', 'engineeringUnits',
+  Python can call so far, 11 names in all: '__eq__', 'engineeringUnits',
   'setEngineeringUnits', 'eURange', 'setEURange', 'title', 'setTitle',
-  'axisScaleType', 'setAxisScaleType'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'axisScaleType', 'setAxisScaleType', 'axisSteps', 'setAxisSteps'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +64,6 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaAxisInformation::~QOpcUaAxisInformation()': the destructor:
     Python removes its C++ QOpcUaAxisInformation by it, and has no other use
     for it.
-  - Qt's 'QList<double> QOpcUaAxisInformation::axisSteps() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'void QOpcUaAxisInformation::setAxisSteps(const QList<double>
-    &axisSteps)': names 'QList<double>', which has no cute class yet.
   - Qt's 'QList<double> &QOpcUaAxisInformation::axisStepsRef()': gives
     'QList<double>', which has no cute class yet.
 
@@ -83,8 +80,8 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpcUaAxisInformation back gives a copy the ritual
     made for Python, in a new cute QOpcUaAxisInformation.
   - Each name of Qt's QOpcUaAxisInformation that has no cute function yet,
-    'axisSteps', 'axisStepsRef', 'setAxisSteps', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'axisStepsRef', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,6 +193,25 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK21QOpcUaAxisInformation13axisScaleTypeEv',
     ))
 
+  def axisSteps(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<double> QOpcUaAxisInformation::axisSteps() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaaxisinformation.html#axisSteps
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<double> QOpcUaAxisInformation::axisSteps() const
+    address = self.uglySide.call(
+        'ritual_ZNK21QOpcUaAxisInformation9axisStepsEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,6 +311,30 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
         axisScaleType.value,
     )
 
+  @overload(QList[float])
+  def setAxisSteps(self, axisSteps: QList[float]) -> None:
+    """
+    Calls Qt's 'void QOpcUaAxisInformation::setAxisSteps(const QList<double>
+    &axisSteps)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaaxisinformation.html#setAxisSteps
+
+    Parameters
+    ----------
+
+    axisSteps : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QOpcUaAxisInformation::setAxisSteps(const QList<double>
+    #      &axisSteps)
+    self.uglySide.call(
+        'ritual_ZN21QOpcUaAxisInformation12setAxisStepsERK5QListIdE',
+        self._valueOf(axisSteps),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,6 +342,18 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpcUaAxisInformation:
+    """
+    Gives a new QOpcUaAxisInformation made by Qt's copy constructor: a C++
+    QOpcUaAxisInformation of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOpcUaAxisInformation(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaAxisInformation:
+    """As '__copy__': C++ copies a QOpcUaAxisInformation whole."""
+    return QOpcUaAxisInformation(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaAxisInformation) -> bool:
@@ -397,17 +449,6 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def axisSteps(*__, **_) -> Never:
-    """
-    Qt's 'QList<double> QOpcUaAxisInformation::axisSteps() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaAxisInformation.axisSteps' has no cute function yet. Qt's "
-        "'QList<double> QOpcUaAxisInformation::axisSteps() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
   def axisStepsRef(*__, **_) -> Never:
     """
     Qt's 'QList<double> &QOpcUaAxisInformation::axisStepsRef()': gives
@@ -417,14 +458,3 @@ class QOpcUaAxisInformation(CuteMixin, metaclass=MetaCute):
         "'QOpcUaAxisInformation.axisStepsRef' has no cute function yet. "
         "Qt's 'QList<double> &QOpcUaAxisInformation::axisStepsRef()': gives "
         "'QList<double>', which has no cute class yet.")
-
-  @staticmethod
-  def setAxisSteps(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaAxisInformation::setAxisSteps(const QList<double>
-    &axisSteps)': names 'QList<double>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaAxisInformation.setAxisSteps' has no cute function yet. "
-        "Qt's 'void QOpcUaAxisInformation::setAxisSteps(const QList<double> "
-        "&axisSteps)': names 'QList<double>', which has no cute class yet.")

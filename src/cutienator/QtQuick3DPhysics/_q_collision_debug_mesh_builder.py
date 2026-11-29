@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -47,8 +51,10 @@ class QCollisionDebugMeshBuilder(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QCollisionDebugMeshBuilder that has a ritual and
   that Python can call so far, 3 names in all: 'reset', 'addLine',
-  'generateVertexArray'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'generateVertexArray'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QCollisionDebugMeshBuilder that Python
+  can read are attributes, 2 in all: 'm_vertices', 'm_normals'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +99,13 @@ class QCollisionDebugMeshBuilder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCollisionDebugMeshBuilder, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_vertices = Field()
+  m_normals = Field()
 
   #  Virtual Variables
 
@@ -100,9 +113,79 @@ class QCollisionDebugMeshBuilder(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_vertices.GET
+  def _getM_vertices(self) -> QList[QVector3D]:
+    """
+    Reads Qt's data member 'QVector<QVector3D>
+    QCollisionDebugMeshBuilder::m_vertices' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QCollisionDebugMeshBuilder. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QVector3D>
+    #      QCollisionDebugMeshBuilder::m_vertices
+    address = self.uglySide.call(
+        'ritual_get_26QCollisionDebugMeshBuilder10m_vertices',
+    )
+    from ..QtGui import QVector3D
+    return QList[QVector3D]._cuteInside(address, self)
+
+  @m_normals.GET
+  def _getM_normals(self) -> QList[QVector3D]:
+    """
+    Reads Qt's data member 'QVector<QVector3D>
+    QCollisionDebugMeshBuilder::m_normals' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QCollisionDebugMeshBuilder. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QVector3D>
+    #      QCollisionDebugMeshBuilder::m_normals
+    address = self.uglySide.call(
+        'ritual_get_26QCollisionDebugMeshBuilder9m_normals',
+    )
+    from ..QtGui import QVector3D
+    return QList[QVector3D]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_vertices.SET
+  def _setM_vertices(self, value: QList[QVector3D]) -> None:
+    """
+    Writes Qt's data member 'QVector<QVector3D>
+    QCollisionDebugMeshBuilder::m_vertices'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector3D](value)
+    if not isinstance(value, QList[QVector3D]):
+      raise TypeException('m_vertices', value, QList[QVector3D])
+    #  writes the data member QVector<QVector3D>
+    #      QCollisionDebugMeshBuilder::m_vertices
+    self.uglySide.call(
+        'ritual_set_26QCollisionDebugMeshBuilder10m_vertices',
+        self._valueOf(value),
+    )
+
+  @m_normals.SET
+  def _setM_normals(self, value: QList[QVector3D]) -> None:
+    """
+    Writes Qt's data member 'QVector<QVector3D>
+    QCollisionDebugMeshBuilder::m_normals'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector3D](value)
+    if not isinstance(value, QList[QVector3D]):
+      raise TypeException('m_normals', value, QList[QVector3D])
+    #  writes the data member QVector<QVector3D>
+    #      QCollisionDebugMeshBuilder::m_normals
+    self.uglySide.call(
+        'ritual_set_26QCollisionDebugMeshBuilder9m_normals',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +194,18 @@ class QCollisionDebugMeshBuilder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCollisionDebugMeshBuilder:
+    """
+    Gives a new QCollisionDebugMeshBuilder made by Qt's copy constructor: a
+    C++ QCollisionDebugMeshBuilder of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QCollisionDebugMeshBuilder(self)
+
+  def __deepcopy__(self, memo: dict) -> QCollisionDebugMeshBuilder:
+    """As '__copy__': C++ copies a QCollisionDebugMeshBuilder whole."""
+    return QCollisionDebugMeshBuilder(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,6 +224,29 @@ class QCollisionDebugMeshBuilder(CuteMixin, metaclass=MetaCute):
     #  QCollisionDebugMeshBuilder::QCollisionDebugMeshBuilder()
     self._noteCreation(QCollisionDebugMeshBuilder, lambda: Rituals.call(
         'ritual_ZN26QCollisionDebugMeshBuilderC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCollisionDebugMeshBuilder) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCollisionDebugMeshBuilder::QCollisionDebugMeshBuilder(const
+    QCollisionDebugMeshBuilder &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcollisiondebugmeshbuilder.html
+
+    Parameters
+    ----------
+
+    other : QCollisionDebugMeshBuilder
+      Passed on as a value: Qt reads the C++ QCollisionDebugMeshBuilder,
+      which stays Python's own.
+    """
+    #  QCollisionDebugMeshBuilder::QCollisionDebugMeshBuilder(const
+    #      QCollisionDebugMeshBuilder &other)
+    self._noteCreation(QCollisionDebugMeshBuilder, lambda: Rituals.call(
+        'ritual_ZN26QCollisionDebugMeshBuilderC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

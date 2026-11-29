@@ -23,6 +23,21 @@
     "ritual_ZNK16QLayoutStyleInfo14perItemSpacingEN11QSizePolicy11ControlTypeES1_N2Qt11OrientationE": [
       "double", "address", "int", "int", "int"
     ],
-    "ritual_ZN16QLayoutStyleInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN16QLayoutStyleInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN16QLayoutStyleInfoC1ERKS_": ["address", "address"],
+    "ritual_get_16QLayoutStyleInfo7m_valid": ["bool", "address"],
+    "ritual_set_16QLayoutStyleInfo7m_valid": ["nothing", "address", "bool"],
+    "ritual_get_16QLayoutStyleInfo7m_style": ["address", "address"],
+    "ritual_set_16QLayoutStyleInfo7m_style": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLayoutStyleInfo8m_widget": ["address", "address"],
+    "ritual_set_16QLayoutStyleInfo8m_widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLayoutStyleInfo13m_styleOption": ["address", "address"],
+    "ritual_set_16QLayoutStyleInfo13m_styleOption": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -12,6 +12,28 @@
     "ritual_ZN18QGridLayoutRowData8stealBoxEiiiPdS0_": [
       "nothing", "address", "int", "int", "int", "address", "address"
     ],
-    "ritual_ZN18QGridLayoutRowDataD1Ev": ["nothing", "address"]
+    "ritual_ZN18QGridLayoutRowDataD1Ev": ["nothing", "address"],
+    "ritual_ZN18QGridLayoutRowDataC1Ev": ["address"],
+    "ritual_ZN18QGridLayoutRowDataC1ERKS_": ["address", "address"],
+    "ritual_get_18QGridLayoutRowData6ignore": ["address", "address"],
+    "ritual_set_18QGridLayoutRowData6ignore": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGridLayoutRowData5boxes": ["address", "address"],
+    "ritual_set_18QGridLayoutRowData5boxes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGridLayoutRowData9stretches": ["address", "address"],
+    "ritual_set_18QGridLayoutRowData9stretches": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGridLayoutRowData8spacings": ["address", "address"],
+    "ritual_set_18QGridLayoutRowData8spacings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGridLayoutRowData13hasIgnoreFlag": ["bool", "address"],
+    "ritual_set_18QGridLayoutRowData13hasIgnoreFlag": [
+      "nothing", "address", "bool"
+    ]
   }
 }

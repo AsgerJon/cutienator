@@ -45,6 +45,30 @@
     ],
     "ritual_own_ZN21QQmlExpressionPrivate17expressionChangedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_21QQmlExpressionPrivate23expressionFunctionValid": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQmlExpressionPrivate23expressionFunctionValid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQmlExpressionPrivate10expression": ["text", "address"],
+    "ritual_set_21QQmlExpressionPrivate10expression": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QQmlExpressionPrivate3url": ["text", "address"],
+    "ritual_set_21QQmlExpressionPrivate3url": ["nothing", "address", "text"],
+    "ritual_get_21QQmlExpressionPrivate4line": ["unsigned short", "address"],
+    "ritual_set_21QQmlExpressionPrivate4line": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_21QQmlExpressionPrivate6column": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_21QQmlExpressionPrivate6column": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_21QQmlExpressionPrivate4name": ["text", "address"],
+    "ritual_set_21QQmlExpressionPrivate4name": ["nothing", "address", "text"]
   }
 }

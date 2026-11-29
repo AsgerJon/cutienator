@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +47,9 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlInstantiationInterrupt that has a ritual and
   that Python can call so far, 1 name in all: 'shouldInterrupt'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQmlInstantiationInterrupt that Python can read are attributes, 1 in all:
+  'deadline'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,6 +61,12 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlInstantiationInterrupt::~QQmlInstantiationInterrupt()': the
     destructor: Python removes its C++ QQmlInstantiationInterrupt by it, and
     has no other use for it.
+  - Qt's 'reads the data member Mode QQmlInstantiationInterrupt::mode': gives
+    the enum 'QQmlInstantiationInterrupt::Mode', whose class cannot be named
+    here.
+  - Qt's 'reads the data member std::atomic<bool> *
+    QQmlInstantiationInterrupt::runWhile': gives 'std::atomic<bool>', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -100,12 +111,34 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlInstantiationInterrupt, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  deadline = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @deadline.GET
+  def _getDeadline(self) -> QDeadlineTimer:
+    """
+    Reads Qt's data member 'QDeadlineTimer
+    QQmlInstantiationInterrupt::deadline' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlInstantiationInterrupt. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDeadlineTimer
+    #      QQmlInstantiationInterrupt::deadline
+    address = self.uglySide.call(
+        'ritual_get_26QQmlInstantiationInterrupt8deadline',
+    )
+    from ..QtCore import QDeadlineTimer
+    return QDeadlineTimer._cuteInside(address, self)
 
   def shouldInterrupt(self) -> bool:
     """
@@ -123,6 +156,23 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @deadline.SET
+  def _setDeadline(self, value: QDeadlineTimer) -> None:
+    """
+    Writes Qt's data member 'QDeadlineTimer
+    QQmlInstantiationInterrupt::deadline'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QDeadlineTimer
+    if not isinstance(value, QDeadlineTimer):
+      raise TypeException('deadline', value, QDeadlineTimer)
+    #  writes the data member QDeadlineTimer
+    #      QQmlInstantiationInterrupt::deadline
+    self.uglySide.call(
+        'ritual_set_26QQmlInstantiationInterrupt8deadline',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +180,18 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlInstantiationInterrupt:
+    """
+    Gives a new QQmlInstantiationInterrupt made by Qt's copy constructor: a
+    C++ QQmlInstantiationInterrupt of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQmlInstantiationInterrupt(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlInstantiationInterrupt:
+    """As '__copy__': C++ copies a QQmlInstantiationInterrupt whole."""
+    return QQmlInstantiationInterrupt(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,6 +234,29 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlInstantiationInterrupt, lambda: Rituals.call(
         'ritual_ZN26QQmlInstantiationInterruptC1E14QDeadlineTimer',
         self._valueOf(deadline),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlInstantiationInterrupt) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlInstantiationInterrupt::QQmlInstantiationInterrupt(const
+    QQmlInstantiationInterrupt &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlinstantiationinterrupt.html
+
+    Parameters
+    ----------
+
+    other : QQmlInstantiationInterrupt
+      Passed on as a value: Qt reads the C++ QQmlInstantiationInterrupt,
+      which stays Python's own.
+    """
+    #  QQmlInstantiationInterrupt::QQmlInstantiationInterrupt(const
+    #      QQmlInstantiationInterrupt &other)
+    self._noteCreation(QQmlInstantiationInterrupt, lambda: Rituals.call(
+        'ritual_ZN26QQmlInstantiationInterruptC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

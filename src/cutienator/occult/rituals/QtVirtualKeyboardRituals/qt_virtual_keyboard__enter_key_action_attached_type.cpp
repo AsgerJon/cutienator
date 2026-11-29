@@ -135,3 +135,58 @@ void ritual_ZN17QtVirtualKeyboard26EnterKeyActionAttachedType14enabledChangedEv(
     QtVirtualKeyboard::EnterKeyActionAttachedType *self) {
   self->enabledChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      QtVirtualKeyboard::EnterKeyActionAttachedType::m_actionId
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QtVirtualKeyboard26EnterKeyActionAttachedType10m_actionId(
+    QtVirtualKeyboard::EnterKeyActionAttachedType *self) {
+  return self->m_actionId;
+}
+
+//  writes the data member int
+//      QtVirtualKeyboard::EnterKeyActionAttachedType::m_actionId
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard26EnterKeyActionAttachedType10m_actionId(
+    QtVirtualKeyboard::EnterKeyActionAttachedType *self,
+    int value) {
+  self->m_actionId = value;
+}
+
+//  reads the data member QString
+//      QtVirtualKeyboard::EnterKeyActionAttachedType::m_label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QtVirtualKeyboard26EnterKeyActionAttachedType7m_label(
+    QtVirtualKeyboard::EnterKeyActionAttachedType *self) {
+  return new QString(self->m_label);
+}
+
+//  writes the data member QString
+//      QtVirtualKeyboard::EnterKeyActionAttachedType::m_label
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard26EnterKeyActionAttachedType7m_label(
+    QtVirtualKeyboard::EnterKeyActionAttachedType *self,
+    const QString *value) {
+  self->m_label = *value;
+}
+
+//  reads the data member bool
+//      QtVirtualKeyboard::EnterKeyActionAttachedType::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QtVirtualKeyboard26EnterKeyActionAttachedType9m_enabled(
+    QtVirtualKeyboard::EnterKeyActionAttachedType *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool
+//      QtVirtualKeyboard::EnterKeyActionAttachedType::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard26EnterKeyActionAttachedType9m_enabled(
+    QtVirtualKeyboard::EnterKeyActionAttachedType *self,
+    bool value) {
+  self->m_enabled = value;
+}

@@ -22,6 +22,34 @@
     ],
     "ritual_ZN8QSSGMesh12MeshInternal14MeshDataHeaderD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN8QSSGMesh12MeshInternal14MeshDataHeaderC1Ev": ["address"],
+    "ritual_ZN8QSSGMesh12MeshInternal14MeshDataHeaderC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_8QSSGMesh12MeshInternal14MeshDataHeader6fileId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8QSSGMesh12MeshInternal14MeshDataHeader6fileId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_8QSSGMesh12MeshInternal14MeshDataHeader11fileVersion": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_8QSSGMesh12MeshInternal14MeshDataHeader11fileVersion": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_8QSSGMesh12MeshInternal14MeshDataHeader5flags": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_8QSSGMesh12MeshInternal14MeshDataHeader5flags": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_8QSSGMesh12MeshInternal14MeshDataHeader11sizeInBytes": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_8QSSGMesh12MeshInternal14MeshDataHeader11sizeInBytes": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

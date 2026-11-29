@@ -313,3 +313,24 @@ void ritual_ZN10Qt3DRender6Render21PlatformSurfaceFilter10setSurfaceI17QOffscree
     QOffscreenSurface *surface) {
   self->setSurface<QOffscreenSurface>(surface);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSurface *
+//      Qt3DRender::Render::PlatformSurfaceFilter::m_surface
+extern "C" Q_DECL_EXPORT
+QSurface *ritual_get_10Qt3DRender6Render21PlatformSurfaceFilter9m_surface(
+    Qt3DRender::Render::PlatformSurfaceFilter *self) {
+  return self->m_surface;
+}
+
+//  writes the data member QSurface *
+//      Qt3DRender::Render::PlatformSurfaceFilter::m_surface
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render21PlatformSurfaceFilter9m_surface(
+    Qt3DRender::Render::PlatformSurfaceFilter *self,
+    QSurface *value) {
+  self->m_surface = value;
+}

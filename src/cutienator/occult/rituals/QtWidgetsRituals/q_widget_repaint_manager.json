@@ -82,6 +82,68 @@
     ],
     "ritual_ZN21QWidgetRepaintManager9markDirtyI7QRegionEEvRKT_P7QWidgetNS_10UpdateTimeENS_11BufferStateE": [
       "nothing", "address", "address", "address", "int", "int"
+    ],
+    "ritual_get_21QWidgetRepaintManager3tlw": ["address", "address"],
+    "ritual_set_21QWidgetRepaintManager3tlw": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QWidgetRepaintManager5store": ["address", "address"],
+    "ritual_set_21QWidgetRepaintManager5store": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QWidgetRepaintManager5dirty": ["address", "address"],
+    "ritual_set_21QWidgetRepaintManager5dirty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QWidgetRepaintManager12dirtyWidgets": [
+      "address", "address"
+    ],
+    "ritual_set_21QWidgetRepaintManager12dirtyWidgets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QWidgetRepaintManager27dirtyRenderToTextureWidgets": [
+      "address", "address"
+    ],
+    "ritual_set_21QWidgetRepaintManager27dirtyRenderToTextureWidgets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QWidgetRepaintManager18topLevelNeedsFlush": [
+      "address", "address"
+    ],
+    "ritual_set_21QWidgetRepaintManager18topLevelNeedsFlush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QWidgetRepaintManager17needsFlushWidgets": [
+      "address", "address"
+    ],
+    "ritual_set_21QWidgetRepaintManager17needsFlushWidgets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QWidgetRepaintManager13staticWidgets": [
+      "address", "address"
+    ],
+    "ritual_set_21QWidgetRepaintManager13staticWidgets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QWidgetRepaintManager18textureListWatcher": [
+      "address", "address"
+    ],
+    "ritual_set_21QWidgetRepaintManager18textureListWatcher": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QWidgetRepaintManager17updateRequestSent": [
+      "bool", "address"
+    ],
+    "ritual_set_21QWidgetRepaintManager17updateRequestSent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QWidgetRepaintManager8perfTime": ["address", "address"],
+    "ritual_set_21QWidgetRepaintManager8perfTime": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QWidgetRepaintManager10perfFrames": ["int", "address"],
+    "ritual_set_21QWidgetRepaintManager10perfFrames": [
+      "nothing", "address", "int"
     ]
   }
 }

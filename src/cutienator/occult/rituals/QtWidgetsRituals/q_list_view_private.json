@@ -135,6 +135,64 @@
     "ritual_own_ZNK16QListViewPrivate20accessibleChildIndexERK11QModelIndex": [
       "int", "address", "address"
     ],
-    "ritual_drop_QListViewPrivate__QList_int": ["nothing", "address"]
+    "ritual_drop_QListViewPrivate__QList_int": ["nothing", "address"],
+    "ritual_get_16QListViewPrivate14commonListView": ["address", "address"],
+    "ritual_set_16QListViewPrivate14commonListView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QListViewPrivate4wrap": ["bool", "address"],
+    "ritual_set_16QListViewPrivate4wrap": ["nothing", "address", "bool"],
+    "ritual_get_16QListViewPrivate5space": ["int", "address"],
+    "ritual_set_16QListViewPrivate5space": ["nothing", "address", "int"],
+    "ritual_get_16QListViewPrivate4grid": ["address", "address"],
+    "ritual_set_16QListViewPrivate4grid": ["nothing", "address", "address"],
+    "ritual_get_16QListViewPrivate4flow": ["int", "address"],
+    "ritual_set_16QListViewPrivate4flow": ["nothing", "address", "int"],
+    "ritual_get_16QListViewPrivate8movement": ["int", "address"],
+    "ritual_set_16QListViewPrivate8movement": ["nothing", "address", "int"],
+    "ritual_get_16QListViewPrivate10resizeMode": ["int", "address"],
+    "ritual_set_16QListViewPrivate10resizeMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QListViewPrivate10layoutMode": ["int", "address"],
+    "ritual_set_16QListViewPrivate10layoutMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QListViewPrivate8viewMode": ["int", "address"],
+    "ritual_set_16QListViewPrivate8viewMode": ["nothing", "address", "int"],
+    "ritual_get_16QListViewPrivate14modeProperties": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QListViewPrivate14modeProperties": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QListViewPrivate12layoutBounds": ["address", "address"],
+    "ritual_set_16QListViewPrivate12layoutBounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QListViewPrivate6column": ["int", "address"],
+    "ritual_set_16QListViewPrivate6column": ["nothing", "address", "int"],
+    "ritual_get_16QListViewPrivate16uniformItemSizes": ["bool", "address"],
+    "ritual_set_16QListViewPrivate16uniformItemSizes": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QListViewPrivate14cachedItemSize": ["address", "address"],
+    "ritual_set_16QListViewPrivate14cachedItemSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QListViewPrivate9batchSize": ["int", "address"],
+    "ritual_set_16QListViewPrivate9batchSize": ["nothing", "address", "int"],
+    "ritual_get_16QListViewPrivate11elasticBand": ["address", "address"],
+    "ritual_set_16QListViewPrivate11elasticBand": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QListViewPrivate15showElasticBand": ["bool", "address"],
+    "ritual_set_16QListViewPrivate15showElasticBand": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QListViewPrivate13itemAlignment": ["int", "address"],
+    "ritual_set_16QListViewPrivate13itemAlignment": [
+      "nothing", "address", "int"
+    ]
   }
 }

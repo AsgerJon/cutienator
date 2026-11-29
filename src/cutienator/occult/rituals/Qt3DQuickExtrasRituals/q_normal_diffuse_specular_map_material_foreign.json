@@ -10,6 +10,10 @@
     ],
     "ritual_ZN40QNormalDiffuseSpecularMapMaterialForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN40QNormalDiffuseSpecularMapMaterialForeignC1Ev": ["address"],
+    "ritual_ZN40QNormalDiffuseSpecularMapMaterialForeignC1ERKS_": [
+      "address", "address"
     ]
   }
 }

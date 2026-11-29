@@ -15,6 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -39,9 +43,8 @@ class ControlFlowUnwind(QV4.Compiler.ControlFlow):
   -----------
 
   Every function of Qt's QV4::Compiler::ControlFlowUnwind that has a ritual
-  and that Python can call so far, 1 name in all: 'setupUnwindHandler'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  and that Python can call so far, 1 name in all: 'setupUnwindHandler'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,7 +58,7 @@ class ControlFlowUnwind(QV4.Compiler.ControlFlow):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 1 the compiler refuses its ritual as it
+  2 of the 6 functions Qt declares: 1 the compiler refuses its ritual as it
   would be written here; 1 leans on 'QV4.
 
   What to expect
@@ -72,8 +75,8 @@ class ControlFlowUnwind(QV4.Compiler.ControlFlow):
     the ritual made for Python, in a new cute
     QV4::Compiler::ControlFlowUnwind.
   - Each name of Qt's QV4::Compiler::ControlFlowUnwind that has no cute
-    function yet, '__init__', 'emitUnwindHandler', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, 'emitUnwindHandler', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,22 +125,46 @@ class ControlFlowUnwind(QV4.Compiler.ControlFlow):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ControlFlowUnwind:
+    """
+    Gives a new QV4::Compiler::ControlFlowUnwind made by Qt's copy
+    constructor: a C++ QV4::Compiler::ControlFlowUnwind of its own, which
+    Python owns, holding what this one holds.
+    """
+    return ControlFlowUnwind(self)
+
+  def __deepcopy__(self, memo: dict) -> ControlFlowUnwind:
+    """As '__copy__': C++ copies a QV4::Compiler::ControlFlowUnwind whole."""
+    return ControlFlowUnwind(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: ControlFlowUnwind) -> None:
     """
-    Qt's 'QV4::Compiler::ControlFlowUnwind::ControlFlowUnwind(Codegen *cg,
-    Type type)': names 'QV4::Compiler::Codegen', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QV4::Compiler::ControlFlowUnwind::ControlFlowUnwind(const
+    QV4::Compiler::ControlFlowUnwind &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-controlflowunwind.html
+
+    Parameters
+    ----------
+
+    other : ControlFlowUnwind
+      Passed on as a value: Qt reads the C++
+      QV4::Compiler::ControlFlowUnwind, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QV4.Compiler.ControlFlowUnwind.__init__' has no cute function "
-        "yet. Qt's "
-        "'QV4::Compiler::ControlFlowUnwind::ControlFlowUnwind(Codegen *cg, "
-        "Type type)': names 'QV4::Compiler::Codegen', which has no cute "
-        "class yet.")
+    #  QV4::Compiler::ControlFlowUnwind::ControlFlowUnwind(const
+    #      QV4::Compiler::ControlFlowUnwind &other)
+    self._noteCreation(ControlFlowUnwind, lambda: Rituals.call(
+        'ritual_ZN3QV48Compiler17ControlFlowUnwindC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

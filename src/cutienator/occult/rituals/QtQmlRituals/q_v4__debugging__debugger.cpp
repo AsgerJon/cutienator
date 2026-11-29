@@ -376,3 +376,17 @@ bool ritual_take_QV4_Debugging_Debugger(
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QV4::Debugging::Debugger::Debugger()
+extern "C" Q_DECL_EXPORT
+QV4::Debugging::Debugger *ritual_ZN3QV49Debugging8DebuggerC1Ev() {
+  return new CuteQV4_Debugging_Debugger();
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

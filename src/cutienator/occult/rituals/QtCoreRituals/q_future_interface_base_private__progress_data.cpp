@@ -20,3 +20,79 @@ void ritual_ZN27QFutureInterfaceBasePrivate12ProgressDataD1Ev(
 
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+#include <QtCore/qstring.h>
+
+//  QFutureInterfaceBasePrivate::ProgressData::ProgressData()
+extern "C" Q_DECL_EXPORT
+QFutureInterfaceBasePrivate::ProgressData *ritual_ZN27QFutureInterfaceBasePrivate12ProgressDataC1Ev() {
+  return new QFutureInterfaceBasePrivate::ProgressData();
+}
+
+//  QFutureInterfaceBasePrivate::ProgressData::ProgressData(const
+//      QFutureInterfaceBasePrivate::ProgressData &other)
+extern "C" Q_DECL_EXPORT
+QFutureInterfaceBasePrivate::ProgressData *ritual_ZN27QFutureInterfaceBasePrivate12ProgressDataC1ERKS0_(
+    const QFutureInterfaceBasePrivate::ProgressData *other) {
+  return new QFutureInterfaceBasePrivate::ProgressData(*other);
+}
+
+//  reads the data member int
+//      QFutureInterfaceBasePrivate::ProgressData::minimum
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QFutureInterfaceBasePrivate12ProgressData7minimum(
+    QFutureInterfaceBasePrivate::ProgressData *self) {
+  return self->minimum;
+}
+
+//  writes the data member int
+//      QFutureInterfaceBasePrivate::ProgressData::minimum
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate12ProgressData7minimum(
+    QFutureInterfaceBasePrivate::ProgressData *self,
+    int value) {
+  self->minimum = value;
+}
+
+//  reads the data member int
+//      QFutureInterfaceBasePrivate::ProgressData::maximum
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QFutureInterfaceBasePrivate12ProgressData7maximum(
+    QFutureInterfaceBasePrivate::ProgressData *self) {
+  return self->maximum;
+}
+
+//  writes the data member int
+//      QFutureInterfaceBasePrivate::ProgressData::maximum
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate12ProgressData7maximum(
+    QFutureInterfaceBasePrivate::ProgressData *self,
+    int value) {
+  self->maximum = value;
+}
+
+//  reads the data member QString
+//      QFutureInterfaceBasePrivate::ProgressData::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QFutureInterfaceBasePrivate12ProgressData4text(
+    QFutureInterfaceBasePrivate::ProgressData *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString
+//      QFutureInterfaceBasePrivate::ProgressData::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate12ProgressData4text(
+    QFutureInterfaceBasePrivate::ProgressData *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

@@ -37,3 +37,23 @@ QReadWriteLock *ritual_ZNK11QReadLocker13readWriteLockEv(
 }
 
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(thread)
+
+//  reads the data member quintptr QReadLocker::q_val
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_11QReadLocker5q_val(QReadLocker *self) {
+  return self->q_val;
+}
+
+//  writes the data member quintptr QReadLocker::q_val
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QReadLocker5q_val(QReadLocker *self, quintptr value) {
+  self->q_val = value;
+}
+
+#endif  // QT_CONFIG(thread)

@@ -14,11 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -46,7 +50,9 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QBspTree that has a ritual and that Python can call
   so far, 7 names in all: 'create', 'destroy', 'leafCount', 'insertLeaf',
   'removeLeaf', 'parentIndex', 'firstChildIndex'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QBspTree that Python
+  can read are attributes, 3 in all: 'depth', 'visited', 'nodes'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,8 +109,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QBspTree::Data yet. It can be made from Python, in 1
-    way; see '__init__'.
+    No function of Qt's QBspTree::Data yet. It can be made from Python, in 2
+    ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -175,6 +181,18 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Data:
+      """
+      Gives a new QBspTree::Data made by Qt's copy constructor: a C++
+      QBspTree::Data of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QBspTree.Data(self)
+
+    def __deepcopy__(self, memo: dict) -> Data:
+      """As '__copy__': C++ copies a QBspTree::Data whole."""
+      return QBspTree.Data(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,6 +214,26 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
       #  QBspTree::Data::Data(int n)
       self._noteCreation(QBspTree.Data, lambda: Rituals.call(
           'ritual_ZN8QBspTree4DataC1Ei', n,
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QBspTree.Data) -> None:
+      """
+      Notes what was given, for Qt's 'QBspTree::Data::Data(const
+      QBspTree::Data &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qbsptree-data.html#Data
+
+      Parameters
+      ----------
+
+      other : QBspTree.Data
+        Passed on as a value: Qt reads the C++ QBspTree::Data, which stays
+        Python's own.
+      """
+      #  QBspTree::Data::Data(const QBspTree::Data &other)
+      self._noteCreation(QBspTree.Data, lambda: Rituals.call(
+          'ritual_ZN8QBspTree4DataC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,8 +268,10 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QBspTree::Node yet. It can be made from Python, in 1
-    way; see '__init__'.
+    No function of Qt's QBspTree::Node yet. It can be made from Python, in 2
+    ways; see '__init__'. The data members of Qt's QBspTree::Node that Python
+    can read are attributes, 2 in all: 'pos', 'type'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -288,6 +328,13 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QBspTree::Node, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    pos = Field()
+    type = Field()
 
     #  Virtual Variables
 
@@ -295,9 +342,49 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @pos.GET
+    def _getPos(self) -> int:
+      """
+      Reads Qt's data member 'int QBspTree::Node::pos'.
+      """
+      #  reads the data member int QBspTree::Node::pos
+      return self.uglySide.call('ritual_get_8QBspTree4Node3pos')
+
+    @type.GET
+    def _getType(self) -> Type:
+      """
+      Reads Qt's data member 'QBspTree::Node::Type QBspTree::Node::type'.
+      """
+      #  reads the data member Type QBspTree::Node::type
+      return QBspTree.Node.Type(self.uglySide.call(
+          'ritual_get_8QBspTree4Node4type',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @pos.SET
+    def _setPos(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QBspTree::Node::pos'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('pos', value, int)
+      #  writes the data member int QBspTree::Node::pos
+      self.uglySide.call('ritual_set_8QBspTree4Node3pos', value)
+
+    @type.SET
+    def _setType(self, value: Type) -> None:
+      """
+      Writes Qt's data member 'QBspTree::Node::Type QBspTree::Node::type'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QBspTree.Node.Type):
+        raise TypeException('type', value, QBspTree.Node.Type)
+      #  writes the data member Type QBspTree::Node::type
+      self.uglySide.call('ritual_set_8QBspTree4Node4type', value.value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,6 +393,18 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Node:
+      """
+      Gives a new QBspTree::Node made by Qt's copy constructor: a C++
+      QBspTree::Node of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QBspTree.Node(self)
+
+    def __deepcopy__(self, memo: dict) -> Node:
+      """As '__copy__': C++ copies a QBspTree::Node whole."""
+      return QBspTree.Node(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,6 +421,26 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
       #  QBspTree::Node::Node()
       self._noteCreation(QBspTree.Node, lambda: Rituals.call(
           'ritual_ZN8QBspTree4NodeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QBspTree.Node) -> None:
+      """
+      Notes what was given, for Qt's 'QBspTree::Node::Node(const
+      QBspTree::Node &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qbsptree-node.html#Node
+
+      Parameters
+      ----------
+
+      other : QBspTree.Node
+        Passed on as a value: Qt reads the C++ QBspTree::Node, which stays
+        Python's own.
+      """
+      #  QBspTree::Node::Node(const QBspTree::Node &other)
+      self._noteCreation(QBspTree.Node, lambda: Rituals.call(
+          'ritual_ZN8QBspTree4NodeC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,6 +463,18 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QBspTree::Node>': the list of QBspTree::Node, which
+  #  'QList[Node]' gives. It is made here, so that there is one as soon as
+  #  there can be a QBspTree::Node.
+  QList.createKind(
+      Node, 'value',
+      make='ritual_list_make_QBspTree__Node',
+      add='ritual_list_add_QBspTree__Node',
+      size='ritual_list_size_QBspTree__Node',
+      at='ritual_list_at_QBspTree__Node',
+      drop='ritual_list_drop_QBspTree__Node',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,12 +496,47 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBspTree, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  depth = Field()
+  visited = Field()
+  nodes = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @depth.GET
+  def _getDepth(self) -> int:
+    """
+    Reads Qt's data member 'uint QBspTree::depth'.
+    """
+    #  reads the data member uint QBspTree::depth
+    return self.uglySide.call('ritual_get_8QBspTree5depth')
+
+  @visited.GET
+  def _getVisited(self) -> int:
+    """
+    Reads Qt's data member 'uint QBspTree::visited'.
+    """
+    #  reads the data member uint QBspTree::visited
+    return self.uglySide.call('ritual_get_8QBspTree7visited')
+
+  @nodes.GET
+  def _getNodes(self) -> QList[Node]:
+    """
+    Reads Qt's data member 'QList<QBspTree::Node> QBspTree::nodes' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QBspTree. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Node> QBspTree::nodes
+    address = self.uglySide.call('ritual_get_8QBspTree5nodes')
+    return QList[QBspTree.Node]._cuteInside(address, self)
 
   def leafCount(self) -> int:
     """
@@ -417,6 +583,41 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @depth.SET
+  def _setDepth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QBspTree::depth'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('depth', value, int)
+    #  writes the data member uint QBspTree::depth
+    self.uglySide.call('ritual_set_8QBspTree5depth', value)
+
+  @visited.SET
+  def _setVisited(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QBspTree::visited'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('visited', value, int)
+    #  writes the data member uint QBspTree::visited
+    self.uglySide.call('ritual_set_8QBspTree7visited', value)
+
+  @nodes.SET
+  def _setNodes(self, value: QList[Node]) -> None:
+    """
+    Writes Qt's data member 'QList<QBspTree::Node> QBspTree::nodes'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QBspTree.Node](value)
+    if not isinstance(value, QList[QBspTree.Node]):
+      raise TypeException('nodes', value, QList[QBspTree.Node])
+    #  writes the data member QList<Node> QBspTree::nodes
+    self.uglySide.call('ritual_set_8QBspTree5nodes', self._valueOf(value))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,6 +625,17 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QBspTree:
+    """
+    Gives a new QBspTree made by Qt's copy constructor: a C++ QBspTree of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QBspTree(self)
+
+  def __deepcopy__(self, memo: dict) -> QBspTree:
+    """As '__copy__': C++ copies a QBspTree whole."""
+    return QBspTree(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,6 +652,26 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     #  QBspTree::QBspTree()
     self._noteCreation(QBspTree, lambda: Rituals.call(
         'ritual_ZN8QBspTreeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QBspTree) -> None:
+    """
+    Notes what was given, for Qt's 'QBspTree::QBspTree(const QBspTree
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbsptree.html#QBspTree
+
+    Parameters
+    ----------
+
+    other : QBspTree
+      Passed on as a value: Qt reads the C++ QBspTree, which stays Python's
+      own.
+    """
+    #  QBspTree::QBspTree(const QBspTree &other)
+    self._noteCreation(QBspTree, lambda: Rituals.call(
+        'ritual_ZN8QBspTreeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

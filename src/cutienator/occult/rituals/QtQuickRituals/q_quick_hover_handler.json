@@ -56,6 +56,18 @@
     ],
     "ritual_own_ZN18QQuickHoverHandler17wantsPointerEventEP13QPointerEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_get_18QQuickHoverHandler9m_hovered": ["bool", "address"],
+    "ritual_set_18QQuickHoverHandler9m_hovered": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickHoverHandler15m_hoveredTablet": ["bool", "address"],
+    "ritual_set_18QQuickHoverHandler15m_hoveredTablet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickHoverHandler10m_blocking": ["bool", "address"],
+    "ritual_set_18QQuickHoverHandler10m_blocking": [
+      "nothing", "address", "bool"
     ]
   }
 }

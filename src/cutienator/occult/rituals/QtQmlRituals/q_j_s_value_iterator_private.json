@@ -12,6 +12,24 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK23QJSValueIteratorPrivate7isValidEv": ["bool", "address"],
-    "ritual_ZN23QJSValueIteratorPrivate4nextEv": ["nothing", "address"]
+    "ritual_ZN23QJSValueIteratorPrivate4nextEv": ["nothing", "address"],
+    "ritual_get_23QJSValueIteratorPrivate6engine": ["address", "address"],
+    "ritual_set_23QJSValueIteratorPrivate6engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QJSValueIteratorPrivate6object": ["address", "address"],
+    "ritual_set_23QJSValueIteratorPrivate6object": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QJSValueIteratorPrivate10currentKey": [
+      "address", "address"
+    ],
+    "ritual_set_23QJSValueIteratorPrivate10currentKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QJSValueIteratorPrivate7nextKey": ["address", "address"],
+    "ritual_set_23QJSValueIteratorPrivate7nextKey": [
+      "nothing", "address", "address"
+    ]
   }
 }

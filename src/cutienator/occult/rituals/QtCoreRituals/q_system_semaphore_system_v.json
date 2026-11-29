@@ -16,6 +16,32 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN23QSystemSemaphoreSystemVD1Ev": ["nothing", "address"],
-    "ritual_drop_QSystemSemaphoreSystemV__key_t": ["nothing", "address"]
+    "ritual_drop_QSystemSemaphoreSystemV__key_t": ["nothing", "address"],
+    "ritual_ZN23QSystemSemaphoreSystemVC1Ev": ["address"],
+    "ritual_ZN23QSystemSemaphoreSystemVC1ERKS_": ["address", "address"],
+    "ritual_get_23QSystemSemaphoreSystemV13nativeKeyFile": [
+      "address", "address"
+    ],
+    "ritual_set_23QSystemSemaphoreSystemV13nativeKeyFile": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSystemSemaphoreSystemV8unix_key": ["int", "address"],
+    "ritual_set_23QSystemSemaphoreSystemV8unix_key": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QSystemSemaphoreSystemV9semaphore": ["int", "address"],
+    "ritual_set_23QSystemSemaphoreSystemV9semaphore": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QSystemSemaphoreSystemV11createdFile": ["bool", "address"],
+    "ritual_set_23QSystemSemaphoreSystemV11createdFile": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QSystemSemaphoreSystemV16createdSemaphore": [
+      "bool", "address"
+    ],
+    "ritual_set_23QSystemSemaphoreSystemV16createdSemaphore": [
+      "nothing", "address", "bool"
+    ]
   }
 }

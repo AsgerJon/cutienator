@@ -7,6 +7,106 @@
   "sigils": {
     "ritual_ZN32QOpenGLFunctions_1_1_CoreBackend9FunctionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN32QOpenGLFunctions_1_1_CoreBackend9FunctionsC1Ev": ["address"],
+    "ritual_ZN32QOpenGLFunctions_1_1_CoreBackend9FunctionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions8Indexubv": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions8Indexubv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions7Indexub": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions7Indexub": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions9IsTexture": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions9IsTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions11GenTextures": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions11GenTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions14DeleteTextures": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions14DeleteTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions11BindTexture": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions11BindTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions13TexSubImage2D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions13TexSubImage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions13TexSubImage1D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions13TexSubImage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions17CopyTexSubImage2D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions17CopyTexSubImage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions17CopyTexSubImage1D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions17CopyTexSubImage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions14CopyTexImage2D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions14CopyTexImage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions14CopyTexImage1D": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions14CopyTexImage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions13PolygonOffset": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions13PolygonOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions11GetPointerv": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions11GetPointerv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions12DrawElements": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions12DrawElements": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_1_1_CoreBackend9Functions10DrawArrays": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_1_1_CoreBackend9Functions10DrawArrays": [
+      "nothing", "address", "address"
     ]
   }
 }

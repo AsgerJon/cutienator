@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -57,7 +60,12 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
   'setDuration', 'duration', 'channelIndex', 'channelCount',
   'channelComponentBaseIndex', 'loadAnimationFromData', 'clearData',
   'findDuration', 'findChannelComponentCount'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's
+  Qt3DAnimation::Animation::AnimationClip that Python can read are
+  attributes, 9 in all: 'm_source', 'm_status', 'm_clipData', 'm_name',
+  'm_channels', 'm_duration', 'm_channelComponentCount',
+  'm_dependingAnimators', 'm_dependingBlendedAnimators'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,6 +74,10 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
     &Qt3DAnimation::Animation::AnimationClip::channels() const': gives
     'QVector<Qt3DAnimation::Animation::Channel>', which has no cute class
     yet.
+  - Qt's 'reads the data member ClipDataType
+    Qt3DAnimation::Animation::AnimationClip::m_dataType': gives the enum
+    'Qt3DAnimation::Animation::AnimationClip::ClipDataType', whose class
+    cannot be named here.
 
   What has no ritual
   ------------------
@@ -108,12 +120,160 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::AnimationClip, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_source = Field()
+  m_status = Field()
+  m_clipData = Field()
+  m_name = Field()
+  m_channels = Field()
+  m_duration = Field()
+  m_channelComponentCount = Field()
+  m_dependingAnimators = Field()
+  m_dependingBlendedAnimators = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    Qt3DAnimation::Animation::AnimationClip::m_source' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::AnimationClip. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QUrl
+    #      Qt3DAnimation::Animation::AnimationClip::m_source
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation13AnimationClip8m_source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_status.GET
+  def _getM_status(self) -> Qt3DAnimation.QAnimationClipLoader.Status:
+    """
+    Reads Qt's data member 'Qt3DAnimation::QAnimationClipLoader::Status
+    Qt3DAnimation::Animation::AnimationClip::m_status'.
+    """
+    #  reads the data member QAnimationClipLoader::Status
+    #      Qt3DAnimation::Animation::AnimationClip::m_status
+    return Qt3DAnimation.QAnimationClipLoader.Status(self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation13AnimationClip8m_status',
+    ))
+
+  @m_clipData.GET
+  def _getM_clipData(self) -> Qt3DAnimation.QAnimationClipData:
+    """
+    Reads Qt's data member 'Qt3DAnimation::QAnimationClipData
+    Qt3DAnimation::Animation::AnimationClip::m_clipData' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::AnimationClip. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QAnimationClipData
+    #      Qt3DAnimation::Animation::AnimationClip::m_clipData
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation13AnimationClip10m_clipData',
+    )
+    return Qt3DAnimation.QAnimationClipData._cuteInside(address, self)
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    Qt3DAnimation::Animation::AnimationClip::m_name'.
+    """
+    #  reads the data member QString
+    #      Qt3DAnimation::Animation::AnimationClip::m_name
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation13AnimationClip6m_name',
+    )
+
+  @m_channels.GET
+  def _getM_channels(self) -> QList[Qt3DAnimation.Animation.Channel]:
+    """
+    Reads Qt's data member 'QVector<Qt3DAnimation::Animation::Channel>
+    Qt3DAnimation::Animation::AnimationClip::m_channels' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::AnimationClip. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector<Channel>
+    #      Qt3DAnimation::Animation::AnimationClip::m_channels
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation13AnimationClip10m_channels',
+    )
+    return QList[Qt3DAnimation.Animation.Channel]._cuteInside(address, self)
+
+  @m_duration.GET
+  def _getM_duration(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::Animation::AnimationClip::m_duration'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::Animation::AnimationClip::m_duration
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation13AnimationClip10m_duration',
+    )
+
+  @m_channelComponentCount.GET
+  def _getM_channelComponentCount(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    Qt3DAnimation::Animation::AnimationClip::m_channelComponentCount'.
+    """
+    #  reads the data member qsizetype
+    #      Qt3DAnimation::Animation::AnimationClip::m_channelComponentCount
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation13AnimationClip23m_channelComp'
+        'onentCount',
+    )
+
+  @m_dependingAnimators.GET
+  def _getM_dependingAnimators(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeIdVector
+    Qt3DAnimation::Animation::AnimationClip::m_dependingAnimators' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DAnimation::Animation::AnimationClip. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeIdVector
+    #      Qt3DAnimation::Animation::AnimationClip::m_dependingAnimators
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation13AnimationClip20m_dependingAn'
+        'imators',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @m_dependingBlendedAnimators.GET
+  def _getM_dependingBlendedAnimators(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeIdVector
+    Qt3DAnimation::Animation::AnimationClip::m_dependingBlendedAnimators' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DAnimation::Animation::AnimationClip. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeIdVector
+    #      Qt3DAnimation::Animation::AnimationClip::
+    #      m_dependingBlendedAnimators
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation13AnimationClip27m_dependingBl'
+        'endedAnimators',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
 
   def source(self) -> QUrl:
     """
@@ -258,6 +418,174 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    Qt3DAnimation::Animation::AnimationClip::m_source'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl
+    #      Qt3DAnimation::Animation::AnimationClip::m_source
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation13AnimationClip8m_source',
+        self._valueOf(value),
+    )
+
+  @m_status.SET
+  def _setM_status(
+      self,
+      value: Qt3DAnimation.QAnimationClipLoader.Status,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DAnimation::QAnimationClipLoader::Status
+    Qt3DAnimation::Animation::AnimationClip::m_status'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DAnimation.QAnimationClipLoader.Status):
+      raise TypeException(
+          'm_status', value, Qt3DAnimation.QAnimationClipLoader.Status)
+    #  writes the data member QAnimationClipLoader::Status
+    #      Qt3DAnimation::Animation::AnimationClip::m_status
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation13AnimationClip8m_status',
+        value.value,
+    )
+
+  @m_clipData.SET
+  def _setM_clipData(self, value: Qt3DAnimation.QAnimationClipData) -> None:
+    """
+    Writes Qt's data member 'Qt3DAnimation::QAnimationClipData
+    Qt3DAnimation::Animation::AnimationClip::m_clipData'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DAnimation.QAnimationClipData):
+      raise TypeException(
+          'm_clipData', value, Qt3DAnimation.QAnimationClipData)
+    #  writes the data member QAnimationClipData
+    #      Qt3DAnimation::Animation::AnimationClip::m_clipData
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation13AnimationClip10m_clipData',
+        self._valueOf(value),
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Qt3DAnimation::Animation::AnimationClip::m_name'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString
+    #      Qt3DAnimation::Animation::AnimationClip::m_name
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation13AnimationClip6m_name', value,
+    )
+
+  @m_channels.SET
+  def _setM_channels(
+      self,
+      value: QList[Qt3DAnimation.Animation.Channel],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<Qt3DAnimation::Animation::Channel>
+    Qt3DAnimation::Animation::AnimationClip::m_channels'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.Animation.Channel](value)
+    if not isinstance(value, QList[Qt3DAnimation.Animation.Channel]):
+      raise TypeException(
+          'm_channels', value, QList[Qt3DAnimation.Animation.Channel])
+    #  writes the data member QVector<Channel>
+    #      Qt3DAnimation::Animation::AnimationClip::m_channels
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation13AnimationClip10m_channels',
+        self._valueOf(value),
+    )
+
+  @m_duration.SET
+  def _setM_duration(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::Animation::AnimationClip::m_duration'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_duration', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::Animation::AnimationClip::m_duration
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation13AnimationClip10m_duration',
+        value,
+    )
+
+  @m_channelComponentCount.SET
+  def _setM_channelComponentCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    Qt3DAnimation::Animation::AnimationClip::m_channelComponentCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_channelComponentCount', value, int)
+    #  writes the data member qsizetype
+    #      Qt3DAnimation::Animation::AnimationClip::m_channelComponentCount
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation13AnimationClip23m_channelComp'
+        'onentCount',
+        value,
+    )
+
+  @m_dependingAnimators.SET
+  def _setM_dependingAnimators(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeIdVector
+    Qt3DAnimation::Animation::AnimationClip::m_dependingAnimators'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException(
+          'm_dependingAnimators', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member Qt3DCore::QNodeIdVector
+    #      Qt3DAnimation::Animation::AnimationClip::m_dependingAnimators
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation13AnimationClip20m_dependingAn'
+        'imators',
+        self._valueOf(value),
+    )
+
+  @m_dependingBlendedAnimators.SET
+  def _setM_dependingBlendedAnimators(
+      self,
+      value: QList[Qt3DCore.QNodeId],
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeIdVector
+    Qt3DAnimation::Animation::AnimationClip::m_dependingBlendedAnimators'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException(
+          'm_dependingBlendedAnimators', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member Qt3DCore::QNodeIdVector
+    #      Qt3DAnimation::Animation::AnimationClip::
+    #      m_dependingBlendedAnimators
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation13AnimationClip27m_dependingBl'
+        'endedAnimators',
+        self._valueOf(value),
+    )
 
   @overload(QUrl)
   def setSource(self, source: QUrl) -> None:

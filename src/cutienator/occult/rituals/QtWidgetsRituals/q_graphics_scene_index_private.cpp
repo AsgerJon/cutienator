@@ -263,3 +263,28 @@ void ritual_ZNK26QGraphicsSceneIndexPrivate12items_helperERK6QRectFPFbPK13QGraph
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  reads the data member QGraphicsScene * QGraphicsSceneIndexPrivate::scene
+extern "C" Q_DECL_EXPORT
+QGraphicsScene *ritual_get_26QGraphicsSceneIndexPrivate5scene(
+    QGraphicsSceneIndexPrivate *self) {
+  return self->scene;
+}
+
+//  writes the data member QGraphicsScene * QGraphicsSceneIndexPrivate::scene
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QGraphicsSceneIndexPrivate5scene(
+    QGraphicsSceneIndexPrivate *self,
+    QGraphicsScene *value) {
+  self->scene = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

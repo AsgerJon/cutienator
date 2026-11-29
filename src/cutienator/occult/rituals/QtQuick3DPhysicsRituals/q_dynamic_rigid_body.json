@@ -178,6 +178,76 @@
     "ritual_ZN17QDynamicRigidBody17isSleepingChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_take_QDynamicRigidBody": ["bool", "address", "chars", "address"]
+    "ritual_take_QDynamicRigidBody": ["bool", "address", "chars", "address"],
+    "ritual_get_17QDynamicRigidBody6m_mass": ["float", "address"],
+    "ritual_set_17QDynamicRigidBody6m_mass": ["nothing", "address", "float"],
+    "ritual_get_17QDynamicRigidBody9m_density": ["float", "address"],
+    "ritual_set_17QDynamicRigidBody9m_density": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17QDynamicRigidBody22m_centerOfMassPosition": [
+      "address", "address"
+    ],
+    "ritual_set_17QDynamicRigidBody22m_centerOfMassPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDynamicRigidBody22m_centerOfMassRotation": [
+      "address", "address"
+    ],
+    "ritual_set_17QDynamicRigidBody22m_centerOfMassRotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDynamicRigidBody19m_inertiaMatrixList": [
+      "address", "address"
+    ],
+    "ritual_set_17QDynamicRigidBody19m_inertiaMatrixList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDynamicRigidBody15m_inertiaTensor": ["address", "address"],
+    "ritual_set_17QDynamicRigidBody15m_inertiaTensor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDynamicRigidBody13m_isKinematic": ["bool", "address"],
+    "ritual_set_17QDynamicRigidBody13m_isKinematic": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QDynamicRigidBody16m_linearAxisLock": ["int", "address"],
+    "ritual_set_17QDynamicRigidBody16m_linearAxisLock": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QDynamicRigidBody17m_angularAxisLock": ["int", "address"],
+    "ritual_set_17QDynamicRigidBody17m_angularAxisLock": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QDynamicRigidBody16m_gravityEnabled": ["bool", "address"],
+    "ritual_set_17QDynamicRigidBody16m_gravityEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QDynamicRigidBody10m_massMode": ["int", "address"],
+    "ritual_set_17QDynamicRigidBody10m_massMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QDynamicRigidBody19m_kinematicPosition": [
+      "address", "address"
+    ],
+    "ritual_set_17QDynamicRigidBody19m_kinematicPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDynamicRigidBody19m_kinematicRotation": [
+      "address", "address"
+    ],
+    "ritual_set_17QDynamicRigidBody19m_kinematicRotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDynamicRigidBody16m_kinematicPivot": [
+      "address", "address"
+    ],
+    "ritual_set_17QDynamicRigidBody16m_kinematicPivot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QDynamicRigidBody12m_isSleeping": ["bool", "address"],
+    "ritual_set_17QDynamicRigidBody12m_isSleeping": [
+      "nothing", "address", "bool"
+    ]
   }
 }

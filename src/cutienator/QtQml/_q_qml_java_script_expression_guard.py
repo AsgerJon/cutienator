@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +59,9 @@ class QQmlJavaScriptExpressionGuard(QQmlNotifierEndpoint):
 
   Every function of Qt's QQmlJavaScriptExpressionGuard that has a ritual and
   that Python can call so far, 2 names in all: 'New', 'Delete'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlJavaScriptExpressionGuard that Python can read are attributes, 2 in
+  all: 'expression', 'next'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,6 +159,13 @@ class QQmlJavaScriptExpressionGuard(QQmlNotifierEndpoint):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJavaScriptExpressionGuard, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  expression = Field()
+  next = Field()
 
   #  Virtual Variables
 
@@ -161,9 +173,71 @@ class QQmlJavaScriptExpressionGuard(QQmlNotifierEndpoint):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @expression.GET
+  def _getExpression(self) -> Optional[QQmlJavaScriptExpression]:
+    """
+    Reads Qt's data member 'QQmlJavaScriptExpression *
+    QQmlJavaScriptExpressionGuard::expression'.
+    """
+    #  reads the data member QQmlJavaScriptExpression *
+    #      QQmlJavaScriptExpressionGuard::expression
+    address = self.uglySide.call(
+        'ritual_get_29QQmlJavaScriptExpressionGuard10expression',
+    )
+    from . import QQmlJavaScriptExpression
+    return QQmlJavaScriptExpression._cuteAt(address)
+
+  @next.GET
+  def _getNext(self) -> Optional[QQmlJavaScriptExpressionGuard]:
+    """
+    Reads Qt's data member 'QQmlJavaScriptExpressionGuard *
+    QQmlJavaScriptExpressionGuard::next'.
+    """
+    #  reads the data member QQmlJavaScriptExpressionGuard *
+    #      QQmlJavaScriptExpressionGuard::next
+    address = self.uglySide.call(
+        'ritual_get_29QQmlJavaScriptExpressionGuard4next',
+    )
+    return QQmlJavaScriptExpressionGuard._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @expression.SET
+  def _setExpression(self, value: QQmlJavaScriptExpression) -> None:
+    """
+    Writes Qt's data member 'QQmlJavaScriptExpression *
+    QQmlJavaScriptExpressionGuard::expression'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlJavaScriptExpression
+    if not isinstance(value, (QQmlJavaScriptExpression, NoneType)):
+      raise TypeException(
+          'expression', value, QQmlJavaScriptExpression, NoneType)
+    #  writes the data member QQmlJavaScriptExpression *
+    #      QQmlJavaScriptExpressionGuard::expression
+    self.uglySide.call(
+        'ritual_set_29QQmlJavaScriptExpressionGuard10expression',
+        self._addressOf(value, 'QQmlJavaScriptExpression'),
+    )
+
+  @next.SET
+  def _setNext(self, value: QQmlJavaScriptExpressionGuard) -> None:
+    """
+    Writes Qt's data member 'QQmlJavaScriptExpressionGuard *
+    QQmlJavaScriptExpressionGuard::next'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJavaScriptExpressionGuard, NoneType)):
+      raise TypeException(
+          'next', value, QQmlJavaScriptExpressionGuard, NoneType)
+    #  writes the data member QQmlJavaScriptExpressionGuard *
+    #      QQmlJavaScriptExpressionGuard::next
+    self.uglySide.call(
+        'ritual_set_29QQmlJavaScriptExpressionGuard4next',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,6 +246,18 @@ class QQmlJavaScriptExpressionGuard(QQmlNotifierEndpoint):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlJavaScriptExpressionGuard:
+    """
+    Gives a new QQmlJavaScriptExpressionGuard made by Qt's copy constructor:
+    a C++ QQmlJavaScriptExpressionGuard of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QQmlJavaScriptExpressionGuard(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJavaScriptExpressionGuard:
+    """As '__copy__': C++ copies a QQmlJavaScriptExpressionGuard whole."""
+    return QQmlJavaScriptExpressionGuard(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,6 +287,30 @@ class QQmlJavaScriptExpressionGuard(QQmlNotifierEndpoint):
         'ritual_ZN29QQmlJavaScriptExpressionGuardC1EP24QQmlJavaScriptExpres'
         'sion',
         self._addressOf(a0, 'QQmlJavaScriptExpression'),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlJavaScriptExpressionGuard) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJavaScriptExpressionGuard::QQmlJavaScriptExpressionGuard(const
+    QQmlJavaScriptExpressionGuard &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljavascriptexpressionguard.html
+
+    Parameters
+    ----------
+
+    other : QQmlJavaScriptExpressionGuard
+      Passed on as a value: Qt reads the C++ QQmlJavaScriptExpressionGuard,
+      which stays Python's own.
+    """
+    #  QQmlJavaScriptExpressionGuard::QQmlJavaScriptExpressionGuard(const
+    #      QQmlJavaScriptExpressionGuard &other)
+    self._noteCreation(QQmlJavaScriptExpressionGuard, lambda: Rituals.call(
+        'ritual_ZN29QQmlJavaScriptExpressionGuardC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

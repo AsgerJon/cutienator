@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -50,7 +52,10 @@ class QSGAbstractRendererPrivate(QObjectPrivate):
 
   Every function of Qt's QSGAbstractRendererPrivate that has a ritual and
   that Python can call so far, 2 names in all: 'q_func', 'get'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGAbstractRendererPrivate that Python can read are attributes, 5 in all:
+  'm_root_node', 'm_clear_color', 'm_device_rect', 'm_viewport_rect',
+  'm_invertFrontFace'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -133,6 +138,16 @@ class QSGAbstractRendererPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGAbstractRendererPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_root_node = Field()
+  m_clear_color = Field()
+  m_device_rect = Field()
+  m_viewport_rect = Field()
+  m_invertFrontFace = Field()
 
   #  Virtual Variables
 
@@ -140,9 +155,163 @@ class QSGAbstractRendererPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_root_node.GET
+  def _getM_root_node(self) -> Optional[QSGRootNode]:
+    """
+    Reads Qt's data member 'QSGRootNode *
+    QSGAbstractRendererPrivate::m_root_node'.
+    """
+    #  reads the data member QSGRootNode *
+    #      QSGAbstractRendererPrivate::m_root_node
+    address = self.uglySide.call(
+        'ritual_get_26QSGAbstractRendererPrivate11m_root_node',
+    )
+    from . import QSGRootNode
+    return QSGRootNode._cuteAt(address)
+
+  @m_clear_color.GET
+  def _getM_clear_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGAbstractRendererPrivate::m_clear_color'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGAbstractRendererPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QSGAbstractRendererPrivate::m_clear_color
+    address = self.uglySide.call(
+        'ritual_get_26QSGAbstractRendererPrivate13m_clear_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_device_rect.GET
+  def _getM_device_rect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QSGAbstractRendererPrivate::m_device_rect'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGAbstractRendererPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRect QSGAbstractRendererPrivate::m_device_rect
+    address = self.uglySide.call(
+        'ritual_get_26QSGAbstractRendererPrivate13m_device_rect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_viewport_rect.GET
+  def _getM_viewport_rect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    QSGAbstractRendererPrivate::m_viewport_rect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGAbstractRendererPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect
+    #      QSGAbstractRendererPrivate::m_viewport_rect
+    address = self.uglySide.call(
+        'ritual_get_26QSGAbstractRendererPrivate15m_viewport_rect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_invertFrontFace.GET
+  def _getM_invertFrontFace(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGAbstractRendererPrivate::m_invertFrontFace'.
+    """
+    #  reads the data member uint
+    #      QSGAbstractRendererPrivate::m_invertFrontFace
+    return self.uglySide.call(
+        'ritual_get_26QSGAbstractRendererPrivate17m_invertFrontFace',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_root_node.SET
+  def _setM_root_node(self, value: QSGRootNode) -> None:
+    """
+    Writes Qt's data member 'QSGRootNode *
+    QSGAbstractRendererPrivate::m_root_node'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSGRootNode
+    if not isinstance(value, (QSGRootNode, NoneType)):
+      raise TypeException('m_root_node', value, QSGRootNode, NoneType)
+    #  writes the data member QSGRootNode *
+    #      QSGAbstractRendererPrivate::m_root_node
+    self.uglySide.call(
+        'ritual_set_26QSGAbstractRendererPrivate11m_root_node',
+        self._addressOf(value, 'QSGRootNode'),
+    )
+
+  @m_clear_color.SET
+  def _setM_clear_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QSGAbstractRendererPrivate::m_clear_color'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_clear_color', value, QColor)
+    #  writes the data member QColor
+    #      QSGAbstractRendererPrivate::m_clear_color
+    self.uglySide.call(
+        'ritual_set_26QSGAbstractRendererPrivate13m_clear_color',
+        self._valueOf(value),
+    )
+
+  @m_device_rect.SET
+  def _setM_device_rect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    QSGAbstractRendererPrivate::m_device_rect'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_device_rect', value, QRect)
+    #  writes the data member QRect QSGAbstractRendererPrivate::m_device_rect
+    self.uglySide.call(
+        'ritual_set_26QSGAbstractRendererPrivate13m_device_rect',
+        self._valueOf(value),
+    )
+
+  @m_viewport_rect.SET
+  def _setM_viewport_rect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    QSGAbstractRendererPrivate::m_viewport_rect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_viewport_rect', value, QRect)
+    #  writes the data member QRect
+    #      QSGAbstractRendererPrivate::m_viewport_rect
+    self.uglySide.call(
+        'ritual_set_26QSGAbstractRendererPrivate15m_viewport_rect',
+        self._valueOf(value),
+    )
+
+  @m_invertFrontFace.SET
+  def _setM_invertFrontFace(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGAbstractRendererPrivate::m_invertFrontFace'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_invertFrontFace', value, int)
+    #  writes the data member uint
+    #      QSGAbstractRendererPrivate::m_invertFrontFace
+    self.uglySide.call(
+        'ritual_set_26QSGAbstractRendererPrivate17m_invertFrontFace', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

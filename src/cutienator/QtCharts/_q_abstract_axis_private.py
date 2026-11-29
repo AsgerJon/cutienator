@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QList, QObject
 from . import QChart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -60,7 +62,16 @@ class QAbstractAxisPrivate(QObject):
   'initializeGraphics', 'initializeTheme', 'initializeAnimations', 'setMin',
   'setMax', 'setRange', 'min', 'max', 'axisItem', 'handleRangeChanged',
   'rangeChanged', 'q_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QAbstractAxisPrivate that Python can
+  read are attributes, 30 in all: 'q_ptr', 'm_chart', 'm_series',
+  'm_alignment', 'm_orientation', 'm_visible', 'm_arrowVisible', 'm_axisPen',
+  'm_axisBrush', 'm_gridLineVisible', 'm_gridLinePen',
+  'm_minorGridLineVisible', 'm_minorGridLinePen', 'm_labelsVisible',
+  'm_labelsEditable', 'm_labelsBrush', 'm_labelsFont', 'm_labelsAngle',
+  'm_labelsTruncated', 'm_truncateLabels', 'm_titleVisible', 'm_titleBrush',
+  'm_titleFont', 'm_title', 'm_shadesVisible', 'm_shadesPen',
+  'm_shadesBrush', 'm_shadesOpacity', 'm_dirty', 'm_reverse'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -247,12 +258,398 @@ class QAbstractAxisPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractAxisPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_chart = Field()
+  m_series = Field()
+  m_alignment = Field()
+  m_orientation = Field()
+  m_visible = Field()
+  m_arrowVisible = Field()
+  m_axisPen = Field()
+  m_axisBrush = Field()
+  m_gridLineVisible = Field()
+  m_gridLinePen = Field()
+  m_minorGridLineVisible = Field()
+  m_minorGridLinePen = Field()
+  m_labelsVisible = Field()
+  m_labelsEditable = Field()
+  m_labelsBrush = Field()
+  m_labelsFont = Field()
+  m_labelsAngle = Field()
+  m_labelsTruncated = Field()
+  m_truncateLabels = Field()
+  m_titleVisible = Field()
+  m_titleBrush = Field()
+  m_titleFont = Field()
+  m_title = Field()
+  m_shadesVisible = Field()
+  m_shadesPen = Field()
+  m_shadesBrush = Field()
+  m_shadesOpacity = Field()
+  m_dirty = Field()
+  m_reverse = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QAbstractAxis]:
+    """
+    Reads Qt's data member 'QAbstractAxis * QAbstractAxisPrivate::q_ptr'.
+    """
+    #  reads the data member QAbstractAxis * QAbstractAxisPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_20QAbstractAxisPrivate5q_ptr')
+    from . import QAbstractAxis
+    return QAbstractAxis._cuteAt(address)
+
+  @m_chart.GET
+  def _getM_chart(self) -> Optional[QChart]:
+    """
+    Reads Qt's data member 'QChart * QAbstractAxisPrivate::m_chart'.
+    """
+    #  reads the data member QChart * QAbstractAxisPrivate::m_chart
+    address = self.uglySide.call('ritual_get_20QAbstractAxisPrivate7m_chart')
+    return QChart._cuteAt(address)
+
+  @m_series.GET
+  def _getM_series(self) -> QList[QAbstractSeries]:
+    """
+    Reads Qt's data member 'QList<QAbstractSeries *>
+    QAbstractAxisPrivate::m_series' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QAbstractAxisPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractSeries *>
+    #      QAbstractAxisPrivate::m_series
+    address = self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate8m_series',
+    )
+    from . import QAbstractSeries
+    return QList[QAbstractSeries]._cuteInside(address, self)
+
+  @m_alignment.GET
+  def _getM_alignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment QAbstractAxisPrivate::m_alignment'.
+    """
+    #  reads the data member Qt::Alignment QAbstractAxisPrivate::m_alignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate11m_alignment',
+    ))
+
+  @m_orientation.GET
+  def _getM_orientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QAbstractAxisPrivate::m_orientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      QAbstractAxisPrivate::m_orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate13m_orientation',
+    ))
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAxisPrivate::m_visible'.
+    """
+    #  reads the data member bool QAbstractAxisPrivate::m_visible
+    return self.uglySide.call('ritual_get_20QAbstractAxisPrivate9m_visible')
+
+  @m_arrowVisible.GET
+  def _getM_arrowVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAxisPrivate::m_arrowVisible'.
+    """
+    #  reads the data member bool QAbstractAxisPrivate::m_arrowVisible
+    return self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate14m_arrowVisible',
+    )
+
+  @m_axisPen.GET
+  def _getM_axisPen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QAbstractAxisPrivate::m_axisPen' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QAbstractAxisPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPen QAbstractAxisPrivate::m_axisPen
+    address = self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate9m_axisPen',
+    )
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_axisBrush.GET
+  def _getM_axisBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QAbstractAxisPrivate::m_axisBrush' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractAxisPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QBrush QAbstractAxisPrivate::m_axisBrush
+    address = self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate11m_axisBrush',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_gridLineVisible.GET
+  def _getM_gridLineVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAxisPrivate::m_gridLineVisible'.
+    """
+    #  reads the data member bool QAbstractAxisPrivate::m_gridLineVisible
+    return self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate17m_gridLineVisible',
+    )
+
+  @m_gridLinePen.GET
+  def _getM_gridLinePen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QAbstractAxisPrivate::m_gridLinePen' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractAxisPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPen QAbstractAxisPrivate::m_gridLinePen
+    address = self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate13m_gridLinePen',
+    )
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_minorGridLineVisible.GET
+  def _getM_minorGridLineVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractAxisPrivate::m_minorGridLineVisible'.
+    """
+    #  reads the data member bool
+    #      QAbstractAxisPrivate::m_minorGridLineVisible
+    return self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate22m_minorGridLineVisible',
+    )
+
+  @m_minorGridLinePen.GET
+  def _getM_minorGridLinePen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QAbstractAxisPrivate::m_minorGridLinePen' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractAxisPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPen QAbstractAxisPrivate::m_minorGridLinePen
+    address = self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate18m_minorGridLinePen',
+    )
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_labelsVisible.GET
+  def _getM_labelsVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAxisPrivate::m_labelsVisible'.
+    """
+    #  reads the data member bool QAbstractAxisPrivate::m_labelsVisible
+    return self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate15m_labelsVisible',
+    )
+
+  @m_labelsEditable.GET
+  def _getM_labelsEditable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAxisPrivate::m_labelsEditable'.
+    """
+    #  reads the data member bool QAbstractAxisPrivate::m_labelsEditable
+    return self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate16m_labelsEditable',
+    )
+
+  @m_labelsBrush.GET
+  def _getM_labelsBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QAbstractAxisPrivate::m_labelsBrush' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractAxisPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QBrush QAbstractAxisPrivate::m_labelsBrush
+    address = self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate13m_labelsBrush',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_labelsFont.GET
+  def _getM_labelsFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QAbstractAxisPrivate::m_labelsFont' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractAxisPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QFont QAbstractAxisPrivate::m_labelsFont
+    address = self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate12m_labelsFont',
+    )
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_labelsAngle.GET
+  def _getM_labelsAngle(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractAxisPrivate::m_labelsAngle'.
+    """
+    #  reads the data member int QAbstractAxisPrivate::m_labelsAngle
+    return self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate13m_labelsAngle',
+    )
+
+  @m_labelsTruncated.GET
+  def _getM_labelsTruncated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAxisPrivate::m_labelsTruncated'.
+    """
+    #  reads the data member bool QAbstractAxisPrivate::m_labelsTruncated
+    return self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate17m_labelsTruncated',
+    )
+
+  @m_truncateLabels.GET
+  def _getM_truncateLabels(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAxisPrivate::m_truncateLabels'.
+    """
+    #  reads the data member bool QAbstractAxisPrivate::m_truncateLabels
+    return self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate16m_truncateLabels',
+    )
+
+  @m_titleVisible.GET
+  def _getM_titleVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAxisPrivate::m_titleVisible'.
+    """
+    #  reads the data member bool QAbstractAxisPrivate::m_titleVisible
+    return self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate14m_titleVisible',
+    )
+
+  @m_titleBrush.GET
+  def _getM_titleBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QAbstractAxisPrivate::m_titleBrush' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractAxisPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QBrush QAbstractAxisPrivate::m_titleBrush
+    address = self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate12m_titleBrush',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_titleFont.GET
+  def _getM_titleFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QAbstractAxisPrivate::m_titleFont' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractAxisPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QFont QAbstractAxisPrivate::m_titleFont
+    address = self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate11m_titleFont',
+    )
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_title.GET
+  def _getM_title(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractAxisPrivate::m_title'.
+    """
+    #  reads the data member QString QAbstractAxisPrivate::m_title
+    return self.uglySide.call('ritual_get_20QAbstractAxisPrivate7m_title')
+
+  @m_shadesVisible.GET
+  def _getM_shadesVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAxisPrivate::m_shadesVisible'.
+    """
+    #  reads the data member bool QAbstractAxisPrivate::m_shadesVisible
+    return self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate15m_shadesVisible',
+    )
+
+  @m_shadesPen.GET
+  def _getM_shadesPen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QAbstractAxisPrivate::m_shadesPen' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QAbstractAxisPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPen QAbstractAxisPrivate::m_shadesPen
+    address = self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate11m_shadesPen',
+    )
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_shadesBrush.GET
+  def _getM_shadesBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QAbstractAxisPrivate::m_shadesBrush' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractAxisPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QBrush QAbstractAxisPrivate::m_shadesBrush
+    address = self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate13m_shadesBrush',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_shadesOpacity.GET
+  def _getM_shadesOpacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QAbstractAxisPrivate::m_shadesOpacity'.
+    """
+    #  reads the data member qreal QAbstractAxisPrivate::m_shadesOpacity
+    return self.uglySide.call(
+        'ritual_get_20QAbstractAxisPrivate15m_shadesOpacity',
+    )
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAxisPrivate::m_dirty'.
+    """
+    #  reads the data member bool QAbstractAxisPrivate::m_dirty
+    return self.uglySide.call('ritual_get_20QAbstractAxisPrivate7m_dirty')
+
+  @m_reverse.GET
+  def _getM_reverse(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAxisPrivate::m_reverse'.
+    """
+    #  reads the data member bool QAbstractAxisPrivate::m_reverse
+    return self.uglySide.call('ritual_get_20QAbstractAxisPrivate9m_reverse')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -316,6 +713,418 @@ class QAbstractAxisPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QAbstractAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstractAxis * QAbstractAxisPrivate::q_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAbstractAxis
+    if not isinstance(value, (QAbstractAxis, NoneType)):
+      raise TypeException('q_ptr', value, QAbstractAxis, NoneType)
+    #  writes the data member QAbstractAxis * QAbstractAxisPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_chart.SET
+  def _setM_chart(self, value: QChart) -> None:
+    """
+    Writes Qt's data member 'QChart * QAbstractAxisPrivate::m_chart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QChart, NoneType)):
+      raise TypeException('m_chart', value, QChart, NoneType)
+    #  writes the data member QChart * QAbstractAxisPrivate::m_chart
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate7m_chart', self._addressOf(value),
+    )
+
+  @m_series.SET
+  def _setM_series(self, value: QList[QAbstractSeries]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractSeries *>
+    QAbstractAxisPrivate::m_series'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractSeries
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractSeries](value)
+    if not isinstance(value, QList[QAbstractSeries]):
+      raise TypeException('m_series', value, QList[QAbstractSeries])
+    #  writes the data member QList<QAbstractSeries *>
+    #      QAbstractAxisPrivate::m_series
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate8m_series', self._valueOf(value),
+    )
+
+  @m_alignment.SET
+  def _setM_alignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    QAbstractAxisPrivate::m_alignment'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('m_alignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment QAbstractAxisPrivate::m_alignment
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate11m_alignment', value.value,
+    )
+
+  @m_orientation.SET
+  def _setM_orientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QAbstractAxisPrivate::m_orientation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('m_orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QAbstractAxisPrivate::m_orientation
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate13m_orientation', value.value,
+    )
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAxisPrivate::m_visible'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool QAbstractAxisPrivate::m_visible
+    self.uglySide.call('ritual_set_20QAbstractAxisPrivate9m_visible', value)
+
+  @m_arrowVisible.SET
+  def _setM_arrowVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAxisPrivate::m_arrowVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_arrowVisible', value, bool)
+    #  writes the data member bool QAbstractAxisPrivate::m_arrowVisible
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate14m_arrowVisible', value,
+    )
+
+  @m_axisPen.SET
+  def _setM_axisPen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QAbstractAxisPrivate::m_axisPen'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_axisPen', value, QPen)
+    #  writes the data member QPen QAbstractAxisPrivate::m_axisPen
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate9m_axisPen', self._valueOf(value),
+    )
+
+  @m_axisBrush.SET
+  def _setM_axisBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QAbstractAxisPrivate::m_axisBrush'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_axisBrush', value, QBrush)
+    #  writes the data member QBrush QAbstractAxisPrivate::m_axisBrush
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate11m_axisBrush',
+        self._valueOf(value),
+    )
+
+  @m_gridLineVisible.SET
+  def _setM_gridLineVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAxisPrivate::m_gridLineVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gridLineVisible', value, bool)
+    #  writes the data member bool QAbstractAxisPrivate::m_gridLineVisible
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate17m_gridLineVisible', value,
+    )
+
+  @m_gridLinePen.SET
+  def _setM_gridLinePen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QAbstractAxisPrivate::m_gridLinePen'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_gridLinePen', value, QPen)
+    #  writes the data member QPen QAbstractAxisPrivate::m_gridLinePen
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate13m_gridLinePen',
+        self._valueOf(value),
+    )
+
+  @m_minorGridLineVisible.SET
+  def _setM_minorGridLineVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractAxisPrivate::m_minorGridLineVisible'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_minorGridLineVisible', value, bool)
+    #  writes the data member bool
+    #      QAbstractAxisPrivate::m_minorGridLineVisible
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate22m_minorGridLineVisible', value,
+    )
+
+  @m_minorGridLinePen.SET
+  def _setM_minorGridLinePen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QAbstractAxisPrivate::m_minorGridLinePen'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_minorGridLinePen', value, QPen)
+    #  writes the data member QPen QAbstractAxisPrivate::m_minorGridLinePen
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate18m_minorGridLinePen',
+        self._valueOf(value),
+    )
+
+  @m_labelsVisible.SET
+  def _setM_labelsVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAxisPrivate::m_labelsVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_labelsVisible', value, bool)
+    #  writes the data member bool QAbstractAxisPrivate::m_labelsVisible
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate15m_labelsVisible', value,
+    )
+
+  @m_labelsEditable.SET
+  def _setM_labelsEditable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAxisPrivate::m_labelsEditable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_labelsEditable', value, bool)
+    #  writes the data member bool QAbstractAxisPrivate::m_labelsEditable
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate16m_labelsEditable', value,
+    )
+
+  @m_labelsBrush.SET
+  def _setM_labelsBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QAbstractAxisPrivate::m_labelsBrush'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_labelsBrush', value, QBrush)
+    #  writes the data member QBrush QAbstractAxisPrivate::m_labelsBrush
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate13m_labelsBrush',
+        self._valueOf(value),
+    )
+
+  @m_labelsFont.SET
+  def _setM_labelsFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QAbstractAxisPrivate::m_labelsFont'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_labelsFont', value, QFont)
+    #  writes the data member QFont QAbstractAxisPrivate::m_labelsFont
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate12m_labelsFont',
+        self._valueOf(value),
+    )
+
+  @m_labelsAngle.SET
+  def _setM_labelsAngle(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractAxisPrivate::m_labelsAngle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_labelsAngle', value, int)
+    #  writes the data member int QAbstractAxisPrivate::m_labelsAngle
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate13m_labelsAngle', value,
+    )
+
+  @m_labelsTruncated.SET
+  def _setM_labelsTruncated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAxisPrivate::m_labelsTruncated'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_labelsTruncated', value, bool)
+    #  writes the data member bool QAbstractAxisPrivate::m_labelsTruncated
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate17m_labelsTruncated', value,
+    )
+
+  @m_truncateLabels.SET
+  def _setM_truncateLabels(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAxisPrivate::m_truncateLabels'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_truncateLabels', value, bool)
+    #  writes the data member bool QAbstractAxisPrivate::m_truncateLabels
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate16m_truncateLabels', value,
+    )
+
+  @m_titleVisible.SET
+  def _setM_titleVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAxisPrivate::m_titleVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_titleVisible', value, bool)
+    #  writes the data member bool QAbstractAxisPrivate::m_titleVisible
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate14m_titleVisible', value,
+    )
+
+  @m_titleBrush.SET
+  def _setM_titleBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QAbstractAxisPrivate::m_titleBrush'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_titleBrush', value, QBrush)
+    #  writes the data member QBrush QAbstractAxisPrivate::m_titleBrush
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate12m_titleBrush',
+        self._valueOf(value),
+    )
+
+  @m_titleFont.SET
+  def _setM_titleFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QAbstractAxisPrivate::m_titleFont'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_titleFont', value, QFont)
+    #  writes the data member QFont QAbstractAxisPrivate::m_titleFont
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate11m_titleFont',
+        self._valueOf(value),
+    )
+
+  @m_title.SET
+  def _setM_title(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractAxisPrivate::m_title'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_title', value, str)
+    #  writes the data member QString QAbstractAxisPrivate::m_title
+    self.uglySide.call('ritual_set_20QAbstractAxisPrivate7m_title', value)
+
+  @m_shadesVisible.SET
+  def _setM_shadesVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAxisPrivate::m_shadesVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_shadesVisible', value, bool)
+    #  writes the data member bool QAbstractAxisPrivate::m_shadesVisible
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate15m_shadesVisible', value,
+    )
+
+  @m_shadesPen.SET
+  def _setM_shadesPen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QAbstractAxisPrivate::m_shadesPen'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_shadesPen', value, QPen)
+    #  writes the data member QPen QAbstractAxisPrivate::m_shadesPen
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate11m_shadesPen',
+        self._valueOf(value),
+    )
+
+  @m_shadesBrush.SET
+  def _setM_shadesBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QAbstractAxisPrivate::m_shadesBrush'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_shadesBrush', value, QBrush)
+    #  writes the data member QBrush QAbstractAxisPrivate::m_shadesBrush
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate13m_shadesBrush',
+        self._valueOf(value),
+    )
+
+  @m_shadesOpacity.SET
+  def _setM_shadesOpacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QAbstractAxisPrivate::m_shadesOpacity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shadesOpacity', value, int, float)
+    #  writes the data member qreal QAbstractAxisPrivate::m_shadesOpacity
+    self.uglySide.call(
+        'ritual_set_20QAbstractAxisPrivate15m_shadesOpacity', value,
+    )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAxisPrivate::m_dirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool QAbstractAxisPrivate::m_dirty
+    self.uglySide.call('ritual_set_20QAbstractAxisPrivate7m_dirty', value)
+
+  @m_reverse.SET
+  def _setM_reverse(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAxisPrivate::m_reverse'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reverse', value, bool)
+    #  writes the data member bool QAbstractAxisPrivate::m_reverse
+    self.uglySide.call('ritual_set_20QAbstractAxisPrivate9m_reverse', value)
 
   @overload(Qt.Alignment)
   def setAlignment(self, alignment: Qt.Alignment) -> None:

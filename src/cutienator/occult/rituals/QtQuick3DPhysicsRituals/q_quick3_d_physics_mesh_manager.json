@@ -5,6 +5,8 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN26QQuick3DPhysicsMeshManagerD1Ev": ["nothing", "address"]
+    "ritual_ZN26QQuick3DPhysicsMeshManagerD1Ev": ["nothing", "address"],
+    "ritual_ZN26QQuick3DPhysicsMeshManagerC1Ev": ["address"],
+    "ritual_ZN26QQuick3DPhysicsMeshManagerC1ERKS_": ["address", "address"]
   }
 }

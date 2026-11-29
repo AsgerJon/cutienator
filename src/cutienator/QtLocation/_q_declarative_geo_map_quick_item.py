@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -64,7 +66,11 @@ class QDeclarativeGeoMapQuickItem(QDeclarativeGeoMapItemBase):
   'setGeoShape', 'contains', 'coordinateChanged', 'sourceItemChanged',
   'anchorPointChanged', 'zoomLevelChanged', 'geometryChange', 'updatePolish',
   'afterChildrenChanged', 'afterViewportChanged', 'scaleFactor'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativeGeoMapQuickItem that Python can read are attributes, 8 in all:
+  'coordinate_', 'geoshape_', 'opacityContainer_', 'anchorPoint_',
+  'zoomLevel_', 'mapAndSourceItemSet_', 'updatingGeometry_', 'matrix_'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -164,12 +170,134 @@ class QDeclarativeGeoMapQuickItem(QDeclarativeGeoMapItemBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoMapQuickItem, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  coordinate_ = Field()
+  geoshape_ = Field()
+  opacityContainer_ = Field()
+  anchorPoint_ = Field()
+  zoomLevel_ = Field()
+  mapAndSourceItemSet_ = Field()
+  updatingGeometry_ = Field()
+  matrix_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @coordinate_.GET
+  def _getCoordinate_(self) -> QGeoCoordinate:
+    """
+    Reads Qt's data member 'QGeoCoordinate
+    QDeclarativeGeoMapQuickItem::coordinate_' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeGeoMapQuickItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGeoCoordinate
+    #      QDeclarativeGeoMapQuickItem::coordinate_
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeGeoMapQuickItem11coordinate_',
+    )
+    from ..QtPositioning import QGeoCoordinate
+    return QGeoCoordinate._cuteInside(address, self)
+
+  @geoshape_.GET
+  def _getGeoshape_(self) -> QGeoRectangle:
+    """
+    Reads Qt's data member 'QGeoRectangle
+    QDeclarativeGeoMapQuickItem::geoshape_' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeGeoMapQuickItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGeoRectangle
+    #      QDeclarativeGeoMapQuickItem::geoshape_
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeGeoMapQuickItem9geoshape_',
+    )
+    from ..QtPositioning import QGeoRectangle
+    return QGeoRectangle._cuteInside(address, self)
+
+  @opacityContainer_.GET
+  def _getOpacityContainer_(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QDeclarativeGeoMapQuickItem::opacityContainer_'.
+    """
+    #  reads the data member QQuickItem *
+    #      QDeclarativeGeoMapQuickItem::opacityContainer_
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeGeoMapQuickItem17opacityContainer_',
+    )
+    return QQuickItem._cuteAt(address)
+
+  @anchorPoint_.GET
+  def _getAnchorPoint_(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QDeclarativeGeoMapQuickItem::anchorPoint_' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativeGeoMapQuickItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF
+    #      QDeclarativeGeoMapQuickItem::anchorPoint_
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeGeoMapQuickItem12anchorPoint_',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @zoomLevel_.GET
+  def _getZoomLevel_(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDeclarativeGeoMapQuickItem::zoomLevel_'.
+    """
+    #  reads the data member qreal QDeclarativeGeoMapQuickItem::zoomLevel_
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeGeoMapQuickItem10zoomLevel_',
+    )
+
+  @mapAndSourceItemSet_.GET
+  def _getMapAndSourceItemSet_(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDeclarativeGeoMapQuickItem::mapAndSourceItemSet_'.
+    """
+    #  reads the data member bool
+    #      QDeclarativeGeoMapQuickItem::mapAndSourceItemSet_
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeGeoMapQuickItem20mapAndSourceItemSet_',
+    )
+
+  @updatingGeometry_.GET
+  def _getUpdatingGeometry_(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDeclarativeGeoMapQuickItem::updatingGeometry_'.
+    """
+    #  reads the data member bool
+    #      QDeclarativeGeoMapQuickItem::updatingGeometry_
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeGeoMapQuickItem17updatingGeometry_',
+    )
+
+  @matrix_.GET
+  def _getMatrix_(self) -> Optional[QMapQuickItemMatrix4x4]:
+    """
+    Reads Qt's data member 'QMapQuickItemMatrix4x4 *
+    QDeclarativeGeoMapQuickItem::matrix_'.
+    """
+    #  reads the data member QMapQuickItemMatrix4x4 *
+    #      QDeclarativeGeoMapQuickItem::matrix_
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativeGeoMapQuickItem7matrix_',
+    )
+    from . import QMapQuickItemMatrix4x4
+    return QMapQuickItemMatrix4x4._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -273,6 +401,134 @@ class QDeclarativeGeoMapQuickItem(QDeclarativeGeoMapItemBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @coordinate_.SET
+  def _setCoordinate_(self, value: QGeoCoordinate) -> None:
+    """
+    Writes Qt's data member 'QGeoCoordinate
+    QDeclarativeGeoMapQuickItem::coordinate_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoCoordinate
+    if not isinstance(value, QGeoCoordinate):
+      raise TypeException('coordinate_', value, QGeoCoordinate)
+    #  writes the data member QGeoCoordinate
+    #      QDeclarativeGeoMapQuickItem::coordinate_
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeGeoMapQuickItem11coordinate_',
+        self._valueOf(value),
+    )
+
+  @geoshape_.SET
+  def _setGeoshape_(self, value: QGeoRectangle) -> None:
+    """
+    Writes Qt's data member 'QGeoRectangle
+    QDeclarativeGeoMapQuickItem::geoshape_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoRectangle
+    if not isinstance(value, QGeoRectangle):
+      raise TypeException('geoshape_', value, QGeoRectangle)
+    #  writes the data member QGeoRectangle
+    #      QDeclarativeGeoMapQuickItem::geoshape_
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeGeoMapQuickItem9geoshape_',
+        self._valueOf(value),
+    )
+
+  @opacityContainer_.SET
+  def _setOpacityContainer_(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QDeclarativeGeoMapQuickItem::opacityContainer_'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('opacityContainer_', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QDeclarativeGeoMapQuickItem::opacityContainer_
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeGeoMapQuickItem17opacityContainer_',
+        self._addressOf(value),
+    )
+
+  @anchorPoint_.SET
+  def _setAnchorPoint_(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QDeclarativeGeoMapQuickItem::anchorPoint_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('anchorPoint_', value, QPointF)
+    #  writes the data member QPointF
+    #      QDeclarativeGeoMapQuickItem::anchorPoint_
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeGeoMapQuickItem12anchorPoint_',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @zoomLevel_.SET
+  def _setZoomLevel_(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDeclarativeGeoMapQuickItem::zoomLevel_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('zoomLevel_', value, int, float)
+    #  writes the data member qreal QDeclarativeGeoMapQuickItem::zoomLevel_
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeGeoMapQuickItem10zoomLevel_', value,
+    )
+
+  @mapAndSourceItemSet_.SET
+  def _setMapAndSourceItemSet_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDeclarativeGeoMapQuickItem::mapAndSourceItemSet_'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('mapAndSourceItemSet_', value, bool)
+    #  writes the data member bool
+    #      QDeclarativeGeoMapQuickItem::mapAndSourceItemSet_
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeGeoMapQuickItem20mapAndSourceItemSet_',
+        value,
+    )
+
+  @updatingGeometry_.SET
+  def _setUpdatingGeometry_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDeclarativeGeoMapQuickItem::updatingGeometry_'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('updatingGeometry_', value, bool)
+    #  writes the data member bool
+    #      QDeclarativeGeoMapQuickItem::updatingGeometry_
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeGeoMapQuickItem17updatingGeometry_', value,
+    )
+
+  @matrix_.SET
+  def _setMatrix_(self, value: QMapQuickItemMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMapQuickItemMatrix4x4 *
+    QDeclarativeGeoMapQuickItem::matrix_'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QMapQuickItemMatrix4x4
+    if not isinstance(value, (QMapQuickItemMatrix4x4, NoneType)):
+      raise TypeException('matrix_', value, QMapQuickItemMatrix4x4, NoneType)
+    #  writes the data member QMapQuickItemMatrix4x4 *
+    #      QDeclarativeGeoMapQuickItem::matrix_
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeGeoMapQuickItem7matrix_',
+        self._addressOf(value),
+    )
 
   @overload(QDeclarativeGeoMap, QGeoMap)
   @overload(QDeclarativeGeoMap, NoneType)

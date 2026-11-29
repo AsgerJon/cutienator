@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -39,6 +41,9 @@ class FromClause(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::FromClause that has a ritual and that
   Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::FromClause that Python can read are
+  attributes, 3 in all: 'fromToken', 'moduleSpecifierToken',
+  'moduleSpecifier'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,12 +89,62 @@ class FromClause(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::FromClause, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  fromToken = Field()
+  moduleSpecifierToken = Field()
+  moduleSpecifier = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fromToken.GET
+  def _getFromToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FromClause::fromToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::FromClause. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::FromClause::fromToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST10FromClause9fromToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @moduleSpecifierToken.GET
+  def _getModuleSpecifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FromClause::moduleSpecifierToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::FromClause. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::FromClause::moduleSpecifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST10FromClause20moduleSpecifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @moduleSpecifier.GET
+  def _getModuleSpecifier(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    QQmlJS::AST::FromClause::moduleSpecifier'.
+    """
+    #  reads the data member QStringView
+    #      QQmlJS::AST::FromClause::moduleSpecifier
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST10FromClause15moduleSpecifier',
+    )
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -138,6 +193,53 @@ class FromClause(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fromToken.SET
+  def _setFromToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FromClause::fromToken'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('fromToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::FromClause::fromToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST10FromClause9fromToken', self._valueOf(value),
+    )
+
+  @moduleSpecifierToken.SET
+  def _setModuleSpecifierToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FromClause::moduleSpecifierToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException(
+          'moduleSpecifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::FromClause::moduleSpecifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST10FromClause20moduleSpecifierToken',
+        self._valueOf(value),
+    )
+
+  @moduleSpecifier.SET
+  def _setModuleSpecifier(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QQmlJS::AST::FromClause::moduleSpecifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('moduleSpecifier', value, str)
+    #  writes the data member QStringView
+    #      QQmlJS::AST::FromClause::moduleSpecifier
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST10FromClause15moduleSpecifier', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

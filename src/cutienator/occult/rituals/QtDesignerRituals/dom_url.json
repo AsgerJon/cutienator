@@ -19,6 +19,10 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK6DomUrl16hasElementStringEv": ["bool", "address"],
-    "ritual_ZN6DomUrl18clearElementStringEv": ["nothing", "address"]
+    "ritual_ZN6DomUrl18clearElementStringEv": ["nothing", "address"],
+    "ritual_get_6DomUrl10m_children": ["unsigned int", "address"],
+    "ritual_set_6DomUrl10m_children": ["nothing", "address", "unsigned int"],
+    "ritual_get_6DomUrl8m_string": ["address", "address"],
+    "ritual_set_6DomUrl8m_string": ["nothing", "address", "address"]
   }
 }

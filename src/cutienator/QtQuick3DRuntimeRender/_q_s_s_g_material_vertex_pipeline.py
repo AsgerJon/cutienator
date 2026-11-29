@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QSSGShaderKeyVertexAttribute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -62,7 +66,13 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
   'addConstantBufferParam', 'addDefinition', '__lshift__', 'append',
   'assignOutput', 'endFragmentGeneration', 'activeStage',
   'addInterpolationParameter', 'addFlatParameter'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGMaterialVertexPipeline that Python can read are attributes, 14 in all:
+  'm_programGenerator', 'm_tempString', 'm_generationFlags', 'm_hasSkinning',
+  'm_needsSkinning', 'm_hasMorphing', 'm_addedFunctions', 'm_viewCount',
+  'defaultMaterialShaderKeyProperties', 'materialAdapter',
+  'useFloatJointIndices', 'hasCustomShadedMain', 'usesInstancing',
+  'skipCustomFragmentSnippet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,7 +129,7 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 42 functions Qt declares: 3 Qt's library has no name for it, and
+  3 of the 43 functions Qt declares: 3 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -193,12 +203,202 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGMaterialVertexPipeline, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_programGenerator = Field()
+  m_tempString = Field()
+  m_generationFlags = Field()
+  m_hasSkinning = Field()
+  m_needsSkinning = Field()
+  m_hasMorphing = Field()
+  m_addedFunctions = Field()
+  m_viewCount = Field()
+  defaultMaterialShaderKeyProperties = Field()
+  materialAdapter = Field()
+  useFloatJointIndices = Field()
+  hasCustomShadedMain = Field()
+  usesInstancing = Field()
+  skipCustomFragmentSnippet = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_programGenerator.GET
+  def _getM_programGenerator(self) -> Optional[QSSGProgramGenerator]:
+    """
+    Reads Qt's data member 'QSSGProgramGenerator *
+    QSSGMaterialVertexPipeline::m_programGenerator'.
+    """
+    #  reads the data member QSSGProgramGenerator *
+    #      QSSGMaterialVertexPipeline::m_programGenerator
+    address = self.uglySide.call(
+        'ritual_get_26QSSGMaterialVertexPipeline18m_programGenerator',
+    )
+    from . import QSSGProgramGenerator
+    return QSSGProgramGenerator._cuteAt(address)
+
+  @m_tempString.GET
+  def _getM_tempString(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QSSGMaterialVertexPipeline::m_tempString'.
+    """
+    #  reads the data member QString QSSGMaterialVertexPipeline::m_tempString
+    return self.uglySide.call(
+        'ritual_get_26QSSGMaterialVertexPipeline12m_tempString',
+    )
+
+  @m_generationFlags.GET
+  def _getM_generationFlags(self) -> GenerationFlags:
+    """
+    Reads Qt's data member 'QSSGMaterialVertexPipeline::GenerationFlags
+    QSSGMaterialVertexPipeline::m_generationFlags'.
+    """
+    #  reads the data member GenerationFlags
+    #      QSSGMaterialVertexPipeline::m_generationFlags
+    return QSSGMaterialVertexPipeline.GenerationFlags(self.uglySide.call(
+        'ritual_get_26QSSGMaterialVertexPipeline17m_generationFlags',
+    ))
+
+  @m_hasSkinning.GET
+  def _getM_hasSkinning(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGMaterialVertexPipeline::m_hasSkinning'.
+    """
+    #  reads the data member bool QSSGMaterialVertexPipeline::m_hasSkinning
+    return self.uglySide.call(
+        'ritual_get_26QSSGMaterialVertexPipeline13m_hasSkinning',
+    )
+
+  @m_needsSkinning.GET
+  def _getM_needsSkinning(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGMaterialVertexPipeline::m_needsSkinning'.
+    """
+    #  reads the data member bool QSSGMaterialVertexPipeline::m_needsSkinning
+    return self.uglySide.call(
+        'ritual_get_26QSSGMaterialVertexPipeline15m_needsSkinning',
+    )
+
+  @m_hasMorphing.GET
+  def _getM_hasMorphing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGMaterialVertexPipeline::m_hasMorphing'.
+    """
+    #  reads the data member bool QSSGMaterialVertexPipeline::m_hasMorphing
+    return self.uglySide.call(
+        'ritual_get_26QSSGMaterialVertexPipeline13m_hasMorphing',
+    )
+
+  @m_addedFunctions.GET
+  def _getM_addedFunctions(self) -> QList[QByteArray]:
+    """
+    Reads Qt's data member 'QList<QByteArray>
+    QSSGMaterialVertexPipeline::m_addedFunctions' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGMaterialVertexPipeline. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QByteArray>
+    #      QSSGMaterialVertexPipeline::m_addedFunctions
+    address = self.uglySide.call(
+        'ritual_get_26QSSGMaterialVertexPipeline16m_addedFunctions',
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteInside(address, self)
+
+  @m_viewCount.GET
+  def _getM_viewCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGMaterialVertexPipeline::m_viewCount'.
+    """
+    #  reads the data member int QSSGMaterialVertexPipeline::m_viewCount
+    return self.uglySide.call(
+        'ritual_get_26QSSGMaterialVertexPipeline11m_viewCount',
+    )
+
+  @defaultMaterialShaderKeyProperties.GET
+  def _getDefaultMaterialShaderKeyProperties(
+      self,
+  ) -> QSSGShaderDefaultMaterialKeyProperties:
+    """
+    Reads Qt's data member 'const QSSGShaderDefaultMaterialKeyProperties &
+    QSSGMaterialVertexPipeline::defaultMaterialShaderKeyProperties'.
+    """
+    #  reads the data member const QSSGShaderDefaultMaterialKeyProperties &
+    #      QSSGMaterialVertexPipeline::defaultMaterialShaderKeyProperties
+    address = self.uglySide.call(
+        'ritual_get_26QSSGMaterialVertexPipeline34defaultMaterialShaderKeyP'
+        'roperties',
+    )
+    from . import QSSGShaderDefaultMaterialKeyProperties
+    return QSSGShaderDefaultMaterialKeyProperties._cuteOwning(address)
+
+  @materialAdapter.GET
+  def _getMaterialAdapter(self) -> Optional[QSSGShaderMaterialAdapter]:
+    """
+    Reads Qt's data member 'QSSGShaderMaterialAdapter *
+    QSSGMaterialVertexPipeline::materialAdapter'.
+    """
+    #  reads the data member QSSGShaderMaterialAdapter *
+    #      QSSGMaterialVertexPipeline::materialAdapter
+    address = self.uglySide.call(
+        'ritual_get_26QSSGMaterialVertexPipeline15materialAdapter',
+    )
+    from . import QSSGShaderMaterialAdapter
+    return QSSGShaderMaterialAdapter._cuteAt(address)
+
+  @useFloatJointIndices.GET
+  def _getUseFloatJointIndices(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGMaterialVertexPipeline::useFloatJointIndices'.
+    """
+    #  reads the data member bool
+    #      QSSGMaterialVertexPipeline::useFloatJointIndices
+    return self.uglySide.call(
+        'ritual_get_26QSSGMaterialVertexPipeline20useFloatJointIndices',
+    )
+
+  @hasCustomShadedMain.GET
+  def _getHasCustomShadedMain(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGMaterialVertexPipeline::hasCustomShadedMain'.
+    """
+    #  reads the data member bool
+    #      QSSGMaterialVertexPipeline::hasCustomShadedMain
+    return self.uglySide.call(
+        'ritual_get_26QSSGMaterialVertexPipeline19hasCustomShadedMain',
+    )
+
+  @usesInstancing.GET
+  def _getUsesInstancing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGMaterialVertexPipeline::usesInstancing'.
+    """
+    #  reads the data member bool QSSGMaterialVertexPipeline::usesInstancing
+    return self.uglySide.call(
+        'ritual_get_26QSSGMaterialVertexPipeline14usesInstancing',
+    )
+
+  @skipCustomFragmentSnippet.GET
+  def _getSkipCustomFragmentSnippet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGMaterialVertexPipeline::skipCustomFragmentSnippet'.
+    """
+    #  reads the data member bool
+    #      QSSGMaterialVertexPipeline::skipCustomFragmentSnippet
+    return self.uglySide.call(
+        'ritual_get_26QSSGMaterialVertexPipeline25skipCustomFragmentSnippet',
+    )
 
   def programGenerator(self) -> Optional[QSSGProgramGenerator]:
     """
@@ -226,6 +426,209 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_programGenerator.SET
+  def _setM_programGenerator(self, value: QSSGProgramGenerator) -> None:
+    """
+    Writes Qt's data member 'QSSGProgramGenerator *
+    QSSGMaterialVertexPipeline::m_programGenerator'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSSGProgramGenerator
+    if not isinstance(value, (QSSGProgramGenerator, NoneType)):
+      raise TypeException(
+          'm_programGenerator', value, QSSGProgramGenerator, NoneType)
+    #  writes the data member QSSGProgramGenerator *
+    #      QSSGMaterialVertexPipeline::m_programGenerator
+    self.uglySide.call(
+        'ritual_set_26QSSGMaterialVertexPipeline18m_programGenerator',
+        self._addressOf(value),
+    )
+
+  @m_tempString.SET
+  def _setM_tempString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QSSGMaterialVertexPipeline::m_tempString'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_tempString', value, str)
+    #  writes the data member QString
+    #      QSSGMaterialVertexPipeline::m_tempString
+    self.uglySide.call(
+        'ritual_set_26QSSGMaterialVertexPipeline12m_tempString', value,
+    )
+
+  @m_generationFlags.SET
+  def _setM_generationFlags(self, value: GenerationFlags) -> None:
+    """
+    Writes Qt's data member 'QSSGMaterialVertexPipeline::GenerationFlags
+    QSSGMaterialVertexPipeline::m_generationFlags'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGMaterialVertexPipeline.GenerationFlags):
+      raise TypeException(
+          'm_generationFlags', value, QSSGMaterialVertexPipeline.GenerationFlags)
+    #  writes the data member GenerationFlags
+    #      QSSGMaterialVertexPipeline::m_generationFlags
+    self.uglySide.call(
+        'ritual_set_26QSSGMaterialVertexPipeline17m_generationFlags',
+        value.value,
+    )
+
+  @m_hasSkinning.SET
+  def _setM_hasSkinning(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGMaterialVertexPipeline::m_hasSkinning'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasSkinning', value, bool)
+    #  writes the data member bool QSSGMaterialVertexPipeline::m_hasSkinning
+    self.uglySide.call(
+        'ritual_set_26QSSGMaterialVertexPipeline13m_hasSkinning', value,
+    )
+
+  @m_needsSkinning.SET
+  def _setM_needsSkinning(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGMaterialVertexPipeline::m_needsSkinning'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_needsSkinning', value, bool)
+    #  writes the data member bool
+    #      QSSGMaterialVertexPipeline::m_needsSkinning
+    self.uglySide.call(
+        'ritual_set_26QSSGMaterialVertexPipeline15m_needsSkinning', value,
+    )
+
+  @m_hasMorphing.SET
+  def _setM_hasMorphing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGMaterialVertexPipeline::m_hasMorphing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasMorphing', value, bool)
+    #  writes the data member bool QSSGMaterialVertexPipeline::m_hasMorphing
+    self.uglySide.call(
+        'ritual_set_26QSSGMaterialVertexPipeline13m_hasMorphing', value,
+    )
+
+  @m_addedFunctions.SET
+  def _setM_addedFunctions(self, value: QList[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QList<QByteArray>
+    QSSGMaterialVertexPipeline::m_addedFunctions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QList[QByteArray](value)
+    if not isinstance(value, QList[QByteArray]):
+      raise TypeException('m_addedFunctions', value, QList[QByteArray])
+    #  writes the data member QList<QByteArray>
+    #      QSSGMaterialVertexPipeline::m_addedFunctions
+    self.uglySide.call(
+        'ritual_set_26QSSGMaterialVertexPipeline16m_addedFunctions',
+        self._valueOf(value),
+    )
+
+  @m_viewCount.SET
+  def _setM_viewCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGMaterialVertexPipeline::m_viewCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_viewCount', value, int)
+    #  writes the data member int QSSGMaterialVertexPipeline::m_viewCount
+    self.uglySide.call(
+        'ritual_set_26QSSGMaterialVertexPipeline11m_viewCount', value,
+    )
+
+  @materialAdapter.SET
+  def _setMaterialAdapter(self, value: QSSGShaderMaterialAdapter) -> None:
+    """
+    Writes Qt's data member 'QSSGShaderMaterialAdapter *
+    QSSGMaterialVertexPipeline::materialAdapter'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSSGShaderMaterialAdapter
+    if not isinstance(value, (QSSGShaderMaterialAdapter, NoneType)):
+      raise TypeException(
+          'materialAdapter', value, QSSGShaderMaterialAdapter, NoneType)
+    #  writes the data member QSSGShaderMaterialAdapter *
+    #      QSSGMaterialVertexPipeline::materialAdapter
+    self.uglySide.call(
+        'ritual_set_26QSSGMaterialVertexPipeline15materialAdapter',
+        self._addressOf(value),
+    )
+
+  @useFloatJointIndices.SET
+  def _setUseFloatJointIndices(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGMaterialVertexPipeline::useFloatJointIndices'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('useFloatJointIndices', value, bool)
+    #  writes the data member bool
+    #      QSSGMaterialVertexPipeline::useFloatJointIndices
+    self.uglySide.call(
+        'ritual_set_26QSSGMaterialVertexPipeline20useFloatJointIndices',
+        value,
+    )
+
+  @hasCustomShadedMain.SET
+  def _setHasCustomShadedMain(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGMaterialVertexPipeline::hasCustomShadedMain'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasCustomShadedMain', value, bool)
+    #  writes the data member bool
+    #      QSSGMaterialVertexPipeline::hasCustomShadedMain
+    self.uglySide.call(
+        'ritual_set_26QSSGMaterialVertexPipeline19hasCustomShadedMain',
+        value,
+    )
+
+  @usesInstancing.SET
+  def _setUsesInstancing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGMaterialVertexPipeline::usesInstancing'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('usesInstancing', value, bool)
+    #  writes the data member bool QSSGMaterialVertexPipeline::usesInstancing
+    self.uglySide.call(
+        'ritual_set_26QSSGMaterialVertexPipeline14usesInstancing', value,
+    )
+
+  @skipCustomFragmentSnippet.SET
+  def _setSkipCustomFragmentSnippet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGMaterialVertexPipeline::skipCustomFragmentSnippet'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('skipCustomFragmentSnippet', value, bool)
+    #  writes the data member bool
+    #      QSSGMaterialVertexPipeline::skipCustomFragmentSnippet
+    self.uglySide.call(
+        'ritual_set_26QSSGMaterialVertexPipeline25skipCustomFragmentSnippet',
+        value,
+    )
 
   @overload(GenerationFlag)
   def setCode(self, inCode: GenerationFlag) -> bool:
@@ -255,6 +658,18 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGMaterialVertexPipeline:
+    """
+    Gives a new QSSGMaterialVertexPipeline made by Qt's copy constructor: a
+    C++ QSSGMaterialVertexPipeline of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSSGMaterialVertexPipeline(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGMaterialVertexPipeline:
+    """As '__copy__': C++ copies a QSSGMaterialVertexPipeline whole."""
+    return QSSGMaterialVertexPipeline(self)
 
   @overload(QByteArray)
   def __lshift__(self, data: QByteArray) -> Optional[QSSGStageGeneratorBase]:
@@ -350,6 +765,29 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
         'r',
         self._addressOf(inProgram), self._valueOf(materialProperties),
         self._addressOf(materialAdapter),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGMaterialVertexPipeline) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGMaterialVertexPipeline::QSSGMaterialVertexPipeline(const
+    QSSGMaterialVertexPipeline &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmaterialvertexpipeline.html
+
+    Parameters
+    ----------
+
+    other : QSSGMaterialVertexPipeline
+      Passed on as a value: Qt reads the C++ QSSGMaterialVertexPipeline,
+      which stays Python's own.
+    """
+    #  QSSGMaterialVertexPipeline::QSSGMaterialVertexPipeline(const
+    #      QSSGMaterialVertexPipeline &other)
+    self._noteCreation(QSSGMaterialVertexPipeline, lambda: Rituals.call(
+        'ritual_ZN26QSSGMaterialVertexPipelineC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

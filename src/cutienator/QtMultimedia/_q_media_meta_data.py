@@ -42,23 +42,21 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMediaMetaData that has a ritual and that Python can
-  call so far, 12 names in all: 'value', 'insert', 'remove', '__getitem__',
-  'clear', 'isEmpty', 'stringValue', 'metaDataKeyToString', '__rlshift__',
-  '__eq__', '__ne__', 'keyType'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  call so far, 13 names in all: 'value', 'insert', 'remove', 'keys',
+  '__getitem__', 'clear', 'isEmpty', 'stringValue', 'metaDataKeyToString',
+  '__rlshift__', '__eq__', '__ne__', 'keyType'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QList<Key> QMediaMetaData::keys() const': gives a type Python has
-    no way to take yet.
   - Qt's 'QMediaMetaData::~QMediaMetaData()': the destructor: Python removes
     its C++ QMediaMetaData by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  4 of the 18 functions Qt declares: 3 not a gap; 1 a template.
+  4 of the 20 functions Qt declares: 3 not a gap; 1 a template.
 
   What to expect
   --------------
@@ -73,8 +71,8 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
   - A function giving a QMediaMetaData back gives a copy the ritual made for
     Python, in a new cute QMediaMetaData.
   - Each name of Qt's QMediaMetaData that has no cute function yet,
-    'asKeyValueRange', 'keys', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'asKeyValueRange', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QMediaMetaData, each a class in here as in
@@ -114,6 +112,18 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
     Orientation = Kee[int](26)
     Resolution = Kee[int](27)
     HasHdrContent = Kee[int](28)
+
+  #  Qt's 'QList<QMediaMetaData::Key>': the list of QMediaMetaData::Key,
+  #  which 'QList[Key]' gives. It is made here, so that there is one as soon
+  #  as there can be a QMediaMetaData::Key.
+  QList.createKind(
+      Key, 'enum',
+      make='ritual_list_make_QMediaMetaData__Key',
+      add='ritual_list_add_QMediaMetaData__Key',
+      size='ritual_list_size_QMediaMetaData__Key',
+      at='ritual_list_at_QMediaMetaData__Key',
+      drop='ritual_list_drop_QMediaMetaData__Key',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,6 +233,22 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  def keys(self) -> QList[Key]:
+    """
+    Calls Qt's 'QList<Key> QMediaMetaData::keys() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmediametadata.html#keys
+
+    Returns
+    -------
+
+    QList[Key]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Key> QMediaMetaData::keys() const
+    address = self.uglySide.call('ritual_ZNK14QMediaMetaData4keysEv')
+    return QList[QMediaMetaData.Key]._cuteOwning(address)
+
   def isEmpty(self) -> bool:
     """
     Calls Qt's 'bool QMediaMetaData::isEmpty() const'.
@@ -267,6 +293,18 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMediaMetaData:
+    """
+    Gives a new QMediaMetaData made by Qt's copy constructor: a C++
+    QMediaMetaData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMediaMetaData(self)
+
+  def __deepcopy__(self, memo: dict) -> QMediaMetaData:
+    """As '__copy__': C++ copies a QMediaMetaData whole."""
+    return QMediaMetaData(self)
 
   @overload(Key)
   def __getitem__(self, k: Key) -> Optional[QVariant]:
@@ -396,6 +434,39 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QMediaMetaData::QMediaMetaData()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmediametadata.html#QMediaMetaData
+    """
+    #  QMediaMetaData::QMediaMetaData()
+    self._noteCreation(QMediaMetaData, lambda: Rituals.call(
+        'ritual_ZN14QMediaMetaDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMediaMetaData) -> None:
+    """
+    Notes what was given, for Qt's 'QMediaMetaData::QMediaMetaData(const
+    QMediaMetaData &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmediametadata.html#QMediaMetaData
+
+    Parameters
+    ----------
+
+    other : QMediaMetaData
+      Passed on as a value: Qt reads the C++ QMediaMetaData, which stays
+      Python's own.
+    """
+    #  QMediaMetaData::QMediaMetaData(const QMediaMetaData &other)
+    self._noteCreation(QMediaMetaData, lambda: Rituals.call(
+        'ritual_ZN14QMediaMetaDataC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,17 +545,6 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
         "'QMediaMetaData.asKeyValueRange' has no cute function yet. Qt's "
         "'QMediaMetaData::asKeyValueRange': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def keys(*__, **_) -> Never:
-    """
-    Qt's 'QList<Key> QMediaMetaData::keys() const': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QMediaMetaData.keys' has no cute function yet. Qt's 'QList<Key> "
-        "QMediaMetaData::keys() const': gives a type Python has no way to "
-        "take yet.")
 
 
 #  Qt's 'QList<QMediaMetaData>': the list of QMediaMetaData, which

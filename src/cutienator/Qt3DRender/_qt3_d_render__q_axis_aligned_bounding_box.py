@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,10 @@ class QAxisAlignedBoundingBox(CuteMixin, metaclass=MetaCute):
   ritual and that Python can call so far, 15 names in all: 'clear', 'isNull',
   'center', 'radii', 'minPoint', 'maxPoint', 'xExtent', 'yExtent', 'zExtent',
   'maxExtent', 'minExtent', 'contains', 'expandToContain', 'transformBy',
-  'transform'. It can be made from Python, in 1 way; see '__init__'.
+  'transform'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's Qt3DRender::QAxisAlignedBoundingBox that Python can
+  read are attributes, 2 in all: 'm_center', 'm_radii'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +110,53 @@ class QAxisAlignedBoundingBox(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QAxisAlignedBoundingBox, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_center = Field()
+  m_radii = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_center.GET
+  def _getM_center(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DRender::QAxisAlignedBoundingBox::m_center' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QAxisAlignedBoundingBox. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DRender::QAxisAlignedBoundingBox::m_center
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender23QAxisAlignedBoundingBox8m_center',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_radii.GET
+  def _getM_radii(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DRender::QAxisAlignedBoundingBox::m_radii' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QAxisAlignedBoundingBox. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DRender::QAxisAlignedBoundingBox::m_radii
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender23QAxisAlignedBoundingBox7m_radii',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
 
   def isNull(self) -> bool:
     """
@@ -332,6 +378,40 @@ class QAxisAlignedBoundingBox(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_center.SET
+  def _setM_center(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DRender::QAxisAlignedBoundingBox::m_center'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_center', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DRender::QAxisAlignedBoundingBox::m_center
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender23QAxisAlignedBoundingBox8m_center',
+        self._valueOf(value),
+    )
+
+  @m_radii.SET
+  def _setM_radii(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DRender::QAxisAlignedBoundingBox::m_radii'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_radii', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DRender::QAxisAlignedBoundingBox::m_radii
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender23QAxisAlignedBoundingBox7m_radii',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,6 +419,18 @@ class QAxisAlignedBoundingBox(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QAxisAlignedBoundingBox:
+    """
+    Gives a new Qt3DRender::QAxisAlignedBoundingBox made by Qt's copy
+    constructor: a C++ Qt3DRender::QAxisAlignedBoundingBox of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QAxisAlignedBoundingBox(self)
+
+  def __deepcopy__(self, memo: dict) -> QAxisAlignedBoundingBox:
+    """As '__copy__': C++ copies a Qt3DRender::QAxisAlignedBoundingBox whole."""
+    return QAxisAlignedBoundingBox(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -357,6 +449,31 @@ class QAxisAlignedBoundingBox(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::QAxisAlignedBoundingBox::QAxisAlignedBoundingBox()
     self._noteCreation(QAxisAlignedBoundingBox, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender23QAxisAlignedBoundingBoxC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAxisAlignedBoundingBox) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QAxisAlignedBoundingBox::QAxisAlignedBoundingBox(const
+    Qt3DRender::QAxisAlignedBoundingBox &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qaxisalignedboundingbox.html
+
+    Parameters
+    ----------
+
+    other : QAxisAlignedBoundingBox
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::QAxisAlignedBoundingBox, which stays Python's own.
+    """
+    #  Qt3DRender::QAxisAlignedBoundingBox::QAxisAlignedBoundingBox(const
+    #      Qt3DRender::QAxisAlignedBoundingBox &other)
+    self._noteCreation(QAxisAlignedBoundingBox, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender23QAxisAlignedBoundingBoxC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

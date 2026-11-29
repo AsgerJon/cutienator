@@ -45,6 +45,42 @@
     "ritual_own_ZN23QBarCategoryAxisPrivate3maxEv": ["double", "address"],
     "ritual_own_ZN23QBarCategoryAxisPrivate8setRangeEdd": [
       "nothing", "address", "double", "double"
+    ],
+    "ritual_get_23QBarCategoryAxisPrivate12m_categories": [
+      "address", "address"
+    ],
+    "ritual_set_23QBarCategoryAxisPrivate12m_categories": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QBarCategoryAxisPrivate13m_minCategory": [
+      "text", "address"
+    ],
+    "ritual_set_23QBarCategoryAxisPrivate13m_minCategory": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QBarCategoryAxisPrivate13m_maxCategory": [
+      "text", "address"
+    ],
+    "ritual_set_23QBarCategoryAxisPrivate13m_maxCategory": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QBarCategoryAxisPrivate5m_min": ["double", "address"],
+    "ritual_set_23QBarCategoryAxisPrivate5m_min": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QBarCategoryAxisPrivate5m_max": ["double", "address"],
+    "ritual_set_23QBarCategoryAxisPrivate5m_max": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QBarCategoryAxisPrivate7m_count": ["int", "address"],
+    "ritual_set_23QBarCategoryAxisPrivate7m_count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QBarCategoryAxisPrivate15m_labelPosition": [
+      "int", "address"
+    ],
+    "ritual_set_23QBarCategoryAxisPrivate15m_labelPosition": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from . import QGeoMapPrivate
+from . import QGeoMapPrivate, QGeoTiledMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -26,7 +28,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QRectF, QSize
   from ..QtQuick import QQuickWindow, QSGNode
   from . import QGeoCameraCapabilities, QGeoCameraData, QGeoMapType
-  from . import QGeoTileSpec, QGeoTiledMap, QGeoTiledMappingManagerEngine
+  from . import QGeoTileSpec, QGeoTiledMappingManagerEngine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -63,7 +65,11 @@ class QGeoTiledMapPrivate(QGeoMapPrivate):
   'onCameraCapabilitiesChanged', 'changeViewportSize', 'changeCameraData',
   'changeActiveMapType', 'changeTileVersion', 'clearScene', 'updateScene',
   'setVisibleArea', 'visibleArea'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QGeoTiledMapPrivate that Python can
+  read are attributes, 9 in all: 'm_cache', 'm_visibleTiles',
+  'm_prefetchTiles', 'm_mapScene', 'm_tileRequests', 'm_visibleArea',
+  'm_maxZoomLevel', 'm_minZoomLevel', 'm_prefetchStyle'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,12 +125,141 @@ class QGeoTiledMapPrivate(QGeoMapPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoTiledMapPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_cache = Field()
+  m_visibleTiles = Field()
+  m_prefetchTiles = Field()
+  m_mapScene = Field()
+  m_tileRequests = Field()
+  m_visibleArea = Field()
+  m_maxZoomLevel = Field()
+  m_minZoomLevel = Field()
+  m_prefetchStyle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cache.GET
+  def _getM_cache(self) -> Optional[QAbstractGeoTileCache]:
+    """
+    Reads Qt's data member 'QAbstractGeoTileCache *
+    QGeoTiledMapPrivate::m_cache'.
+    """
+    #  reads the data member QAbstractGeoTileCache *
+    #      QGeoTiledMapPrivate::m_cache
+    address = self.uglySide.call('ritual_get_19QGeoTiledMapPrivate7m_cache')
+    from . import QAbstractGeoTileCache
+    return QAbstractGeoTileCache._cuteAt(address)
+
+  @m_visibleTiles.GET
+  def _getM_visibleTiles(self) -> Optional[QGeoCameraTiles]:
+    """
+    Reads Qt's data member 'QGeoCameraTiles *
+    QGeoTiledMapPrivate::m_visibleTiles'.
+    """
+    #  reads the data member QGeoCameraTiles *
+    #      QGeoTiledMapPrivate::m_visibleTiles
+    address = self.uglySide.call(
+        'ritual_get_19QGeoTiledMapPrivate14m_visibleTiles',
+    )
+    from . import QGeoCameraTiles
+    return QGeoCameraTiles._cuteAt(address)
+
+  @m_prefetchTiles.GET
+  def _getM_prefetchTiles(self) -> Optional[QGeoCameraTiles]:
+    """
+    Reads Qt's data member 'QGeoCameraTiles *
+    QGeoTiledMapPrivate::m_prefetchTiles'.
+    """
+    #  reads the data member QGeoCameraTiles *
+    #      QGeoTiledMapPrivate::m_prefetchTiles
+    address = self.uglySide.call(
+        'ritual_get_19QGeoTiledMapPrivate15m_prefetchTiles',
+    )
+    from . import QGeoCameraTiles
+    return QGeoCameraTiles._cuteAt(address)
+
+  @m_mapScene.GET
+  def _getM_mapScene(self) -> Optional[QGeoTiledMapScene]:
+    """
+    Reads Qt's data member 'QGeoTiledMapScene *
+    QGeoTiledMapPrivate::m_mapScene'.
+    """
+    #  reads the data member QGeoTiledMapScene *
+    #      QGeoTiledMapPrivate::m_mapScene
+    address = self.uglySide.call(
+        'ritual_get_19QGeoTiledMapPrivate10m_mapScene',
+    )
+    from . import QGeoTiledMapScene
+    return QGeoTiledMapScene._cuteAt(address)
+
+  @m_tileRequests.GET
+  def _getM_tileRequests(self) -> Optional[QGeoTileRequestManager]:
+    """
+    Reads Qt's data member 'QGeoTileRequestManager *
+    QGeoTiledMapPrivate::m_tileRequests'.
+    """
+    #  reads the data member QGeoTileRequestManager *
+    #      QGeoTiledMapPrivate::m_tileRequests
+    address = self.uglySide.call(
+        'ritual_get_19QGeoTiledMapPrivate14m_tileRequests',
+    )
+    from . import QGeoTileRequestManager
+    return QGeoTileRequestManager._cuteAt(address)
+
+  @m_visibleArea.GET
+  def _getM_visibleArea(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QGeoTiledMapPrivate::m_visibleArea' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoTiledMapPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF QGeoTiledMapPrivate::m_visibleArea
+    address = self.uglySide.call(
+        'ritual_get_19QGeoTiledMapPrivate13m_visibleArea',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_maxZoomLevel.GET
+  def _getM_maxZoomLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTiledMapPrivate::m_maxZoomLevel'.
+    """
+    #  reads the data member int QGeoTiledMapPrivate::m_maxZoomLevel
+    return self.uglySide.call(
+        'ritual_get_19QGeoTiledMapPrivate14m_maxZoomLevel',
+    )
+
+  @m_minZoomLevel.GET
+  def _getM_minZoomLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTiledMapPrivate::m_minZoomLevel'.
+    """
+    #  reads the data member int QGeoTiledMapPrivate::m_minZoomLevel
+    return self.uglySide.call(
+        'ritual_get_19QGeoTiledMapPrivate14m_minZoomLevel',
+    )
+
+  @m_prefetchStyle.GET
+  def _getM_prefetchStyle(self) -> QGeoTiledMap.PrefetchStyle:
+    """
+    Reads Qt's data member 'QGeoTiledMap::PrefetchStyle
+    QGeoTiledMapPrivate::m_prefetchStyle'.
+    """
+    #  reads the data member QGeoTiledMap::PrefetchStyle
+    #      QGeoTiledMapPrivate::m_prefetchStyle
+    return QGeoTiledMap.PrefetchStyle(self.uglySide.call(
+        'ritual_get_19QGeoTiledMapPrivate15m_prefetchStyle',
+    ))
 
   def activeMapType(self) -> QGeoMapType:
     """
@@ -170,6 +305,149 @@ class QGeoTiledMapPrivate(QGeoMapPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cache.SET
+  def _setM_cache(self, value: QAbstractGeoTileCache) -> None:
+    """
+    Writes Qt's data member 'QAbstractGeoTileCache *
+    QGeoTiledMapPrivate::m_cache'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractGeoTileCache
+    if not isinstance(value, (QAbstractGeoTileCache, NoneType)):
+      raise TypeException('m_cache', value, QAbstractGeoTileCache, NoneType)
+    #  writes the data member QAbstractGeoTileCache *
+    #      QGeoTiledMapPrivate::m_cache
+    self.uglySide.call(
+        'ritual_set_19QGeoTiledMapPrivate7m_cache', self._addressOf(value),
+    )
+
+  @m_visibleTiles.SET
+  def _setM_visibleTiles(self, value: QGeoCameraTiles) -> None:
+    """
+    Writes Qt's data member 'QGeoCameraTiles *
+    QGeoTiledMapPrivate::m_visibleTiles'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGeoCameraTiles
+    if not isinstance(value, (QGeoCameraTiles, NoneType)):
+      raise TypeException('m_visibleTiles', value, QGeoCameraTiles, NoneType)
+    #  writes the data member QGeoCameraTiles *
+    #      QGeoTiledMapPrivate::m_visibleTiles
+    self.uglySide.call(
+        'ritual_set_19QGeoTiledMapPrivate14m_visibleTiles',
+        self._addressOf(value),
+    )
+
+  @m_prefetchTiles.SET
+  def _setM_prefetchTiles(self, value: QGeoCameraTiles) -> None:
+    """
+    Writes Qt's data member 'QGeoCameraTiles *
+    QGeoTiledMapPrivate::m_prefetchTiles'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGeoCameraTiles
+    if not isinstance(value, (QGeoCameraTiles, NoneType)):
+      raise TypeException(
+          'm_prefetchTiles', value, QGeoCameraTiles, NoneType)
+    #  writes the data member QGeoCameraTiles *
+    #      QGeoTiledMapPrivate::m_prefetchTiles
+    self.uglySide.call(
+        'ritual_set_19QGeoTiledMapPrivate15m_prefetchTiles',
+        self._addressOf(value),
+    )
+
+  @m_mapScene.SET
+  def _setM_mapScene(self, value: QGeoTiledMapScene) -> None:
+    """
+    Writes Qt's data member 'QGeoTiledMapScene *
+    QGeoTiledMapPrivate::m_mapScene'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGeoTiledMapScene
+    if not isinstance(value, (QGeoTiledMapScene, NoneType)):
+      raise TypeException('m_mapScene', value, QGeoTiledMapScene, NoneType)
+    #  writes the data member QGeoTiledMapScene *
+    #      QGeoTiledMapPrivate::m_mapScene
+    self.uglySide.call(
+        'ritual_set_19QGeoTiledMapPrivate10m_mapScene',
+        self._addressOf(value),
+    )
+
+  @m_tileRequests.SET
+  def _setM_tileRequests(self, value: QGeoTileRequestManager) -> None:
+    """
+    Writes Qt's data member 'QGeoTileRequestManager *
+    QGeoTiledMapPrivate::m_tileRequests'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGeoTileRequestManager
+    if not isinstance(value, (QGeoTileRequestManager, NoneType)):
+      raise TypeException(
+          'm_tileRequests', value, QGeoTileRequestManager, NoneType)
+    #  writes the data member QGeoTileRequestManager *
+    #      QGeoTiledMapPrivate::m_tileRequests
+    self.uglySide.call(
+        'ritual_set_19QGeoTiledMapPrivate14m_tileRequests',
+        self._addressOf(value),
+    )
+
+  @m_visibleArea.SET
+  def _setM_visibleArea(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QGeoTiledMapPrivate::m_visibleArea'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_visibleArea', value, QRectF)
+    #  writes the data member QRectF QGeoTiledMapPrivate::m_visibleArea
+    self.uglySide.call(
+        'ritual_set_19QGeoTiledMapPrivate13m_visibleArea',
+        self._valueOf(value),
+    )
+
+  @m_maxZoomLevel.SET
+  def _setM_maxZoomLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoTiledMapPrivate::m_maxZoomLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxZoomLevel', value, int)
+    #  writes the data member int QGeoTiledMapPrivate::m_maxZoomLevel
+    self.uglySide.call(
+        'ritual_set_19QGeoTiledMapPrivate14m_maxZoomLevel', value,
+    )
+
+  @m_minZoomLevel.SET
+  def _setM_minZoomLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoTiledMapPrivate::m_minZoomLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_minZoomLevel', value, int)
+    #  writes the data member int QGeoTiledMapPrivate::m_minZoomLevel
+    self.uglySide.call(
+        'ritual_set_19QGeoTiledMapPrivate14m_minZoomLevel', value,
+    )
+
+  @m_prefetchStyle.SET
+  def _setM_prefetchStyle(self, value: QGeoTiledMap.PrefetchStyle) -> None:
+    """
+    Writes Qt's data member 'QGeoTiledMap::PrefetchStyle
+    QGeoTiledMapPrivate::m_prefetchStyle'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoTiledMap.PrefetchStyle):
+      raise TypeException(
+          'm_prefetchStyle', value, QGeoTiledMap.PrefetchStyle)
+    #  writes the data member QGeoTiledMap::PrefetchStyle
+    #      QGeoTiledMapPrivate::m_prefetchStyle
+    self.uglySide.call(
+        'ritual_set_19QGeoTiledMapPrivate15m_prefetchStyle', value.value,
+    )
 
   @overload(QRectF)
   def setVisibleArea(self, visibleArea: QRectF) -> None:
@@ -268,7 +546,6 @@ class QGeoTiledMapPrivate(QGeoMapPrivate):
     """
     #  QGeoTiledMap *QGeoTiledMapPrivate::q_func()
     address = self.uglySide.call('ritual_ZN19QGeoTiledMapPrivate6q_funcEv')
-    from . import QGeoTiledMap
     return QGeoTiledMap._cuteAt(address)
 
   @overload(QSGNode, QQuickWindow)

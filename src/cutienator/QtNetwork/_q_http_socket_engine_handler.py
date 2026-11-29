@@ -20,7 +20,7 @@ from ..cute import WAIT
 from . import QAbstractSocket, QSocketEngineHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QObject
   from . import QAbstractSocketEngine, QNetworkProxy
@@ -64,6 +64,11 @@ class QHttpSocketEngineHandler(QSocketEngineHandler):
     destructor: Python removes its C++ QHttpSocketEngineHandler by it, and
     has no other use for it.
 
+  What has no ritual
+  ------------------
+
+  2 of the 5 functions Qt declares: 2 leans on 'QSocketEngineHandler.
+
   What to expect
   --------------
 
@@ -76,6 +81,9 @@ class QHttpSocketEngineHandler(QSocketEngineHandler):
     is as in C++.
   - A function giving a QHttpSocketEngineHandler back gives a copy the ritual
     made for Python, in a new cute QHttpSocketEngineHandler.
+  - Each name of Qt's QHttpSocketEngineHandler that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +135,31 @@ class QHttpSocketEngineHandler(QSocketEngineHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'QHttpSocketEngineHandler::QHttpSocketEngineHandler()': leans on
+      'QSocketEngineHandler::QSocketEngineHandler()', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
+    - Qt's 'QHttpSocketEngineHandler::QHttpSocketEngineHandler(const
+      QHttpSocketEngineHandler &other)': leans on
+      'QSocketEngineHandler::~QSocketEngineHandler()', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
+    """
+    raise NotImplementedError(
+        "'QHttpSocketEngineHandler.__init__' has no cute function yet. Qt's "
+        "'QHttpSocketEngineHandler::QHttpSocketEngineHandler()': leans on "
+        "'QSocketEngineHandler::QSocketEngineHandler()', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken. Qt's "
+        "'QHttpSocketEngineHandler::QHttpSocketEngineHandler(const "
+        "QHttpSocketEngineHandler &other)': leans on "
+        "'QSocketEngineHandler::~QSocketEngineHandler()', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

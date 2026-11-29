@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +55,10 @@ class QGeoTiledMapRootNode(QSGClipNode):
 
   Every function of Qt's QGeoTiledMapRootNode that has a ritual and that
   Python can call so far, 2 names in all: 'setClipRect', 'updateTiles'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGeoTiledMapRootNode that Python can read are attributes, 6 in all:
+  'isTextureLinear', 'clipRect', 'root', 'tiles', 'wrapLeft', 'wrapRight';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,6 +101,17 @@ class QGeoTiledMapRootNode(QSGClipNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoTiledMapRootNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  isTextureLinear = Field()
+  clipRect = Field()
+  root = Field()
+  tiles = Field()
+  wrapLeft = Field()
+  wrapRight = Field()
 
   #  Virtual Variables
 
@@ -103,9 +119,178 @@ class QGeoTiledMapRootNode(QSGClipNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @isTextureLinear.GET
+  def _getIsTextureLinear(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoTiledMapRootNode::isTextureLinear'.
+    """
+    #  reads the data member bool QGeoTiledMapRootNode::isTextureLinear
+    return self.uglySide.call(
+        'ritual_get_20QGeoTiledMapRootNode15isTextureLinear',
+    )
+
+  @clipRect.GET
+  def _getClipRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QGeoTiledMapRootNode::clipRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGeoTiledMapRootNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect QGeoTiledMapRootNode::clipRect
+    address = self.uglySide.call(
+        'ritual_get_20QGeoTiledMapRootNode8clipRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @root.GET
+  def _getRoot(self) -> Optional[QSGTransformNode]:
+    """
+    Reads Qt's data member 'QSGTransformNode * QGeoTiledMapRootNode::root'.
+    """
+    #  reads the data member QSGTransformNode * QGeoTiledMapRootNode::root
+    address = self.uglySide.call('ritual_get_20QGeoTiledMapRootNode4root')
+    from ..QtQuick import QSGTransformNode
+    return QSGTransformNode._cuteAt(address)
+
+  @tiles.GET
+  def _getTiles(self) -> Optional[QGeoTiledMapTileContainerNode]:
+    """
+    Reads Qt's data member 'QGeoTiledMapTileContainerNode *
+    QGeoTiledMapRootNode::tiles'.
+    """
+    #  reads the data member QGeoTiledMapTileContainerNode *
+    #      QGeoTiledMapRootNode::tiles
+    address = self.uglySide.call('ritual_get_20QGeoTiledMapRootNode5tiles')
+    from . import QGeoTiledMapTileContainerNode
+    return QGeoTiledMapTileContainerNode._cuteAt(address)
+
+  @wrapLeft.GET
+  def _getWrapLeft(self) -> Optional[QGeoTiledMapTileContainerNode]:
+    """
+    Reads Qt's data member 'QGeoTiledMapTileContainerNode *
+    QGeoTiledMapRootNode::wrapLeft'.
+    """
+    #  reads the data member QGeoTiledMapTileContainerNode *
+    #      QGeoTiledMapRootNode::wrapLeft
+    address = self.uglySide.call(
+        'ritual_get_20QGeoTiledMapRootNode8wrapLeft',
+    )
+    from . import QGeoTiledMapTileContainerNode
+    return QGeoTiledMapTileContainerNode._cuteAt(address)
+
+  @wrapRight.GET
+  def _getWrapRight(self) -> Optional[QGeoTiledMapTileContainerNode]:
+    """
+    Reads Qt's data member 'QGeoTiledMapTileContainerNode *
+    QGeoTiledMapRootNode::wrapRight'.
+    """
+    #  reads the data member QGeoTiledMapTileContainerNode *
+    #      QGeoTiledMapRootNode::wrapRight
+    address = self.uglySide.call(
+        'ritual_get_20QGeoTiledMapRootNode9wrapRight',
+    )
+    from . import QGeoTiledMapTileContainerNode
+    return QGeoTiledMapTileContainerNode._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @isTextureLinear.SET
+  def _setIsTextureLinear(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoTiledMapRootNode::isTextureLinear'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isTextureLinear', value, bool)
+    #  writes the data member bool QGeoTiledMapRootNode::isTextureLinear
+    self.uglySide.call(
+        'ritual_set_20QGeoTiledMapRootNode15isTextureLinear', value,
+    )
+
+  @clipRect.SET
+  def _setClipRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QGeoTiledMapRootNode::clipRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('clipRect', value, QRect)
+    #  writes the data member QRect QGeoTiledMapRootNode::clipRect
+    self.uglySide.call(
+        'ritual_set_20QGeoTiledMapRootNode8clipRect', self._valueOf(value),
+    )
+
+  @root.SET
+  def _setRoot(self, value: QSGTransformNode) -> None:
+    """
+    Writes Qt's data member 'QSGTransformNode * QGeoTiledMapRootNode::root'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGTransformNode
+    if not isinstance(value, (QSGTransformNode, NoneType)):
+      raise TypeException('root', value, QSGTransformNode, NoneType)
+    #  writes the data member QSGTransformNode * QGeoTiledMapRootNode::root
+    self.uglySide.call(
+        'ritual_set_20QGeoTiledMapRootNode4root',
+        self._addressOf(value, 'QSGTransformNode'),
+    )
+
+  @tiles.SET
+  def _setTiles(self, value: QGeoTiledMapTileContainerNode) -> None:
+    """
+    Writes Qt's data member 'QGeoTiledMapTileContainerNode *
+    QGeoTiledMapRootNode::tiles'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGeoTiledMapTileContainerNode
+    if not isinstance(value, (QGeoTiledMapTileContainerNode, NoneType)):
+      raise TypeException(
+          'tiles', value, QGeoTiledMapTileContainerNode, NoneType)
+    #  writes the data member QGeoTiledMapTileContainerNode *
+    #      QGeoTiledMapRootNode::tiles
+    self.uglySide.call(
+        'ritual_set_20QGeoTiledMapRootNode5tiles', self._addressOf(value),
+    )
+
+  @wrapLeft.SET
+  def _setWrapLeft(self, value: QGeoTiledMapTileContainerNode) -> None:
+    """
+    Writes Qt's data member 'QGeoTiledMapTileContainerNode *
+    QGeoTiledMapRootNode::wrapLeft'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGeoTiledMapTileContainerNode
+    if not isinstance(value, (QGeoTiledMapTileContainerNode, NoneType)):
+      raise TypeException(
+          'wrapLeft', value, QGeoTiledMapTileContainerNode, NoneType)
+    #  writes the data member QGeoTiledMapTileContainerNode *
+    #      QGeoTiledMapRootNode::wrapLeft
+    self.uglySide.call(
+        'ritual_set_20QGeoTiledMapRootNode8wrapLeft', self._addressOf(value),
+    )
+
+  @wrapRight.SET
+  def _setWrapRight(self, value: QGeoTiledMapTileContainerNode) -> None:
+    """
+    Writes Qt's data member 'QGeoTiledMapTileContainerNode *
+    QGeoTiledMapRootNode::wrapRight'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGeoTiledMapTileContainerNode
+    if not isinstance(value, (QGeoTiledMapTileContainerNode, NoneType)):
+      raise TypeException(
+          'wrapRight', value, QGeoTiledMapTileContainerNode, NoneType)
+    #  writes the data member QGeoTiledMapTileContainerNode *
+    #      QGeoTiledMapRootNode::wrapRight
+    self.uglySide.call(
+        'ritual_set_20QGeoTiledMapRootNode9wrapRight',
+        self._addressOf(value),
+    )
 
   @overload(QRect)
   def setClipRect(self, rect: QRect) -> None:

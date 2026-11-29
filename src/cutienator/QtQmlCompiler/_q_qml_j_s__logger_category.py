@@ -20,6 +20,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQmlSA, QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -249,6 +250,18 @@ class LoggerCategory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> LoggerCategory:
+    """
+    Gives a new QQmlJS::LoggerCategory made by Qt's copy constructor: a C++
+    QQmlJS::LoggerCategory of its own, which Python owns, holding what this
+    one holds.
+    """
+    return LoggerCategory(self)
+
+  def __deepcopy__(self, memo: dict) -> LoggerCategory:
+    """As '__copy__': C++ copies a QQmlJS::LoggerCategory whole."""
+    return LoggerCategory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,3 +386,16 @@ class LoggerCategory(CuteMixin, metaclass=MetaCute):
     #  LoggerCategoryPrivate *QQmlJS::LoggerCategory::d_func()
     address = self.uglySide.call('ritual_ZN6QQmlJS14LoggerCategory6d_funcEv')
     return QQmlJS.LoggerCategoryPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<QQmlJS::LoggerCategory>': the list of QQmlJS::LoggerCategory,
+#  which 'QList[LoggerCategory]' gives. It is made here, so that there is one
+#  as soon as there can be a QQmlJS::LoggerCategory.
+QList.createKind(
+    LoggerCategory, 'value',
+    make='ritual_list_make_QQmlJS__LoggerCategory',
+    add='ritual_list_add_QQmlJS__LoggerCategory',
+    size='ritual_list_size_QQmlJS__LoggerCategory',
+    at='ritual_list_at_QQmlJS__LoggerCategory',
+    drop='ritual_list_drop_QQmlJS__LoggerCategory',
+)

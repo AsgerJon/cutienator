@@ -52,3 +52,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QWebMercatorD1Ev(QWebMercator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWebMercator::QWebMercator()
+extern "C" Q_DECL_EXPORT
+QWebMercator *ritual_ZN12QWebMercatorC1Ev() {
+  return new QWebMercator();
+}
+
+//  QWebMercator::QWebMercator(const QWebMercator &other)
+extern "C" Q_DECL_EXPORT
+QWebMercator *ritual_ZN12QWebMercatorC1ERKS_(const QWebMercator *other) {
+  return new QWebMercator(*other);
+}

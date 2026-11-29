@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QIconLoaderEngine(QIconEngine):
   Every function of Qt's QIconLoaderEngine that has a ritual and that Python
   can call so far, 11 names in all: 'paint', 'pixmap', 'actualSize', 'clone',
   'iconName', 'isNull', 'scaledPixmap', 'availableSizes', 'entryForSize',
-  'key', 'hasIcon'. It can be made from Python, in 1 way; see '__init__'.
+  'key', 'hasIcon'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QIconLoaderEngine that Python can read are attributes,
+  2 in all: 'm_iconName', 'm_info'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +157,40 @@ class QIconLoaderEngine(QIconEngine):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QIconLoaderEngine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_iconName = Field()
+  m_info = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_iconName.GET
+  def _getM_iconName(self) -> str:
+    """
+    Reads Qt's data member 'QString QIconLoaderEngine::m_iconName'.
+    """
+    #  reads the data member QString QIconLoaderEngine::m_iconName
+    return self.uglySide.call('ritual_get_17QIconLoaderEngine10m_iconName')
+
+  @m_info.GET
+  def _getM_info(self) -> QThemeIconInfo:
+    """
+    Reads Qt's data member 'QThemeIconInfo QIconLoaderEngine::m_info' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QIconLoaderEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QThemeIconInfo QIconLoaderEngine::m_info
+    address = self.uglySide.call('ritual_get_17QIconLoaderEngine6m_info')
+    from . import QThemeIconInfo
+    return QThemeIconInfo._cuteInside(address, self)
 
   def clone(self) -> Optional[QIconEngine]:
     """
@@ -210,6 +242,17 @@ class QIconLoaderEngine(QIconEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_iconName.SET
+  def _setM_iconName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QIconLoaderEngine::m_iconName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_iconName', value, str)
+    #  writes the data member QString QIconLoaderEngine::m_iconName
+    self.uglySide.call('ritual_set_17QIconLoaderEngine10m_iconName', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

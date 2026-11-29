@@ -40,3 +40,25 @@ void ritual_ZN27QModelIndexStdVectorForeignD1Ev(
 }
 
 #endif  // QT_CONFIG(qml_itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_itemmodel)
+
+//  QModelIndexStdVectorForeign::QModelIndexStdVectorForeign()
+extern "C" Q_DECL_EXPORT
+QModelIndexStdVectorForeign *ritual_ZN27QModelIndexStdVectorForeignC1Ev() {
+  return new QModelIndexStdVectorForeign();
+}
+
+//  QModelIndexStdVectorForeign::QModelIndexStdVectorForeign(const
+//      QModelIndexStdVectorForeign &other)
+extern "C" Q_DECL_EXPORT
+QModelIndexStdVectorForeign *ritual_ZN27QModelIndexStdVectorForeignC1ERKS_(
+    const QModelIndexStdVectorForeign *other) {
+  return new QModelIndexStdVectorForeign(*other);
+}
+
+#endif  // QT_CONFIG(qml_itemmodel)

@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class hci_filter(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class hci_filter(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's hci_filter yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's hci_filter yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's hci_filter that Python can read
+  are attributes, 2 in all: 'type_mask', 'opcode'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +80,13 @@ class hci_filter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's hci_filter, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  type_mask = Field()
+  opcode = Field()
 
   #  Virtual Variables
 
@@ -79,9 +94,47 @@ class hci_filter(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type_mask.GET
+  def _getType_mask(self) -> int:
+    """
+    Reads Qt's data member 'quint32 hci_filter::type_mask'.
+    """
+    #  reads the data member quint32 hci_filter::type_mask
+    return self.uglySide.call('ritual_get_10hci_filter9type_mask')
+
+  @opcode.GET
+  def _getOpcode(self) -> int:
+    """
+    Reads Qt's data member 'quint16 hci_filter::opcode'.
+    """
+    #  reads the data member quint16 hci_filter::opcode
+    return self.uglySide.call('ritual_get_10hci_filter6opcode')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type_mask.SET
+  def _setType_mask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 hci_filter::type_mask'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('type_mask', value, int)
+    #  writes the data member quint32 hci_filter::type_mask
+    self.uglySide.call('ritual_set_10hci_filter9type_mask', value)
+
+  @opcode.SET
+  def _setOpcode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 hci_filter::opcode'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('opcode', value, int)
+    #  writes the data member quint16 hci_filter::opcode
+    self.uglySide.call('ritual_set_10hci_filter6opcode', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,9 +144,53 @@ class hci_filter(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> hci_filter:
+    """
+    Gives a new hci_filter made by Qt's copy constructor: a C++ hci_filter of
+    its own, which Python owns, holding what this one holds.
+    """
+    return hci_filter(self)
+
+  def __deepcopy__(self, memo: dict) -> hci_filter:
+    """As '__copy__': C++ copies a hci_filter whole."""
+    return hci_filter(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'hci_filter::hci_filter()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/hci_filter.html#hci_filter
+    """
+    #  hci_filter::hci_filter()
+    self._noteCreation(hci_filter, lambda: Rituals.call(
+        'ritual_ZN10hci_filterC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: hci_filter) -> None:
+    """
+    Notes what was given, for Qt's 'hci_filter::hci_filter(const hci_filter
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/hci_filter.html#hci_filter
+
+    Parameters
+    ----------
+
+    other : hci_filter
+      Passed on as a value: Qt reads the C++ hci_filter, which stays Python's
+      own.
+    """
+    #  hci_filter::hci_filter(const hci_filter &other)
+    self._noteCreation(hci_filter, lambda: Rituals.call(
+        'ritual_ZN10hci_filterC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

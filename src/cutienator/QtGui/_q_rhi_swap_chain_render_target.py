@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QRhiSwapChainRenderTarget(QRhiRenderTarget):
 
   Every function of Qt's QRhiSwapChainRenderTarget that has a ritual and that
   Python can call so far, 2 names in all: 'resourceType', 'swapChain'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QRhiSwapChainRenderTarget that Python can read are attributes, 1 in all:
+  'm_swapchain'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -82,12 +86,32 @@ class QRhiSwapChainRenderTarget(QRhiRenderTarget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiSwapChainRenderTarget, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_swapchain = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_swapchain.GET
+  def _getM_swapchain(self) -> Optional[QRhiSwapChain]:
+    """
+    Reads Qt's data member 'QRhiSwapChain *
+    QRhiSwapChainRenderTarget::m_swapchain'.
+    """
+    #  reads the data member QRhiSwapChain *
+    #      QRhiSwapChainRenderTarget::m_swapchain
+    address = self.uglySide.call(
+        'ritual_get_25QRhiSwapChainRenderTarget11m_swapchain',
+    )
+    from . import QRhiSwapChain
+    return QRhiSwapChain._cuteAt(address)
 
   def resourceType(self) -> QRhiResource.Type:
     """
@@ -135,6 +159,23 @@ class QRhiSwapChainRenderTarget(QRhiRenderTarget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_swapchain.SET
+  def _setM_swapchain(self, value: QRhiSwapChain) -> None:
+    """
+    Writes Qt's data member 'QRhiSwapChain *
+    QRhiSwapChainRenderTarget::m_swapchain'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QRhiSwapChain
+    if not isinstance(value, (QRhiSwapChain, NoneType)):
+      raise TypeException('m_swapchain', value, QRhiSwapChain, NoneType)
+    #  writes the data member QRhiSwapChain *
+    #      QRhiSwapChainRenderTarget::m_swapchain
+    self.uglySide.call(
+        'ritual_set_25QRhiSwapChainRenderTarget11m_swapchain',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

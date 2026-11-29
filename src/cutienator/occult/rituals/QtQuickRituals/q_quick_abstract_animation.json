@@ -131,6 +131,15 @@
     ],
     "ritual_own_ZN23QQuickAbstractAnimation9setTargetERK12QQmlProperty": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_list_make_QQuickAbstractAnimation_ptr": ["address"],
+    "ritual_list_add_QQuickAbstractAnimation_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickAbstractAnimation_ptr": ["long long", "address"],
+    "ritual_list_at_QQuickAbstractAnimation_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickAbstractAnimation_ptr": ["nothing", "address"]
   }
 }

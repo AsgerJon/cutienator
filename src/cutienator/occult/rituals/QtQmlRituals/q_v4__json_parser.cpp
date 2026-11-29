@@ -136,3 +136,102 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV410JsonParserD1Ev(QV4::JsonParser *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::JsonParser::JsonParser(const QV4::JsonParser &other)
+extern "C" Q_DECL_EXPORT
+QV4::JsonParser *ritual_ZN3QV410JsonParserC1ERKS0_(
+    const QV4::JsonParser *other) {
+  return new QV4::JsonParser(*other);
+}
+
+//  reads the data member ExecutionEngine * QV4::JsonParser::engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_3QV410JsonParser6engine(
+    QV4::JsonParser *self) {
+  return self->engine;
+}
+
+//  writes the data member ExecutionEngine * QV4::JsonParser::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV410JsonParser6engine(
+    QV4::JsonParser *self,
+    QV4::ExecutionEngine *value) {
+  self->engine = value;
+}
+
+//  reads the data member const QChar * QV4::JsonParser::head
+extern "C" Q_DECL_EXPORT
+const QChar *ritual_get_3QV410JsonParser4head(QV4::JsonParser *self) {
+  return self->head;
+}
+
+//  writes the data member const QChar * QV4::JsonParser::head
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV410JsonParser4head(
+    QV4::JsonParser *self,
+    const QChar *value) {
+  self->head = value;
+}
+
+//  reads the data member const QChar * QV4::JsonParser::json
+extern "C" Q_DECL_EXPORT
+const QChar *ritual_get_3QV410JsonParser4json(QV4::JsonParser *self) {
+  return self->json;
+}
+
+//  writes the data member const QChar * QV4::JsonParser::json
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV410JsonParser4json(
+    QV4::JsonParser *self,
+    const QChar *value) {
+  self->json = value;
+}
+
+//  reads the data member const QChar * QV4::JsonParser::end
+extern "C" Q_DECL_EXPORT
+const QChar *ritual_get_3QV410JsonParser3end(QV4::JsonParser *self) {
+  return self->end;
+}
+
+//  writes the data member const QChar * QV4::JsonParser::end
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV410JsonParser3end(
+    QV4::JsonParser *self,
+    const QChar *value) {
+  self->end = value;
+}
+
+//  reads the data member int QV4::JsonParser::nestingLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV410JsonParser12nestingLevel(QV4::JsonParser *self) {
+  return self->nestingLevel;
+}
+
+//  writes the data member int QV4::JsonParser::nestingLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV410JsonParser12nestingLevel(
+    QV4::JsonParser *self,
+    int value) {
+  self->nestingLevel = value;
+}
+
+//  reads the data member QJsonParseError::ParseError
+//      QV4::JsonParser::lastError
+extern "C" Q_DECL_EXPORT
+QJsonParseError::ParseError ritual_get_3QV410JsonParser9lastError(
+    QV4::JsonParser *self) {
+  return self->lastError;
+}
+
+//  writes the data member QJsonParseError::ParseError
+//      QV4::JsonParser::lastError
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV410JsonParser9lastError(
+    QV4::JsonParser *self,
+    QJsonParseError::ParseError value) {
+  self->lastError = value;
+}

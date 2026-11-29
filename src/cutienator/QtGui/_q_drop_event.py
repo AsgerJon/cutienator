@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QDropEvent(QEvent):
   'keyboardModifiers', 'position', 'buttons', 'modifiers', 'possibleActions',
   'proposedAction', 'acceptProposedAction', 'dropAction', 'setDropAction',
   'source', 'mimeData'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDropEvent that Python can read are
+  attributes, 7 in all: 'm_pos', 'm_mouseState', 'm_modState', 'm_actions',
+  'm_dropAction', 'm_defaultAction', 'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +101,96 @@ class QDropEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDropEvent, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_pos = Field()
+  m_mouseState = Field()
+  m_modState = Field()
+  m_actions = Field()
+  m_dropAction = Field()
+  m_defaultAction = Field()
+  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pos.GET
+  def _getM_pos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QDropEvent::m_pos' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QDropEvent. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF QDropEvent::m_pos
+    address = self.uglySide.call('ritual_get_10QDropEvent5m_pos')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_mouseState.GET
+  def _getM_mouseState(self) -> Qt.MouseButtons:
+    """
+    Reads Qt's data member 'Qt::MouseButtons QDropEvent::m_mouseState'.
+    """
+    #  reads the data member Qt::MouseButtons QDropEvent::m_mouseState
+    return Qt.MouseButtons(self.uglySide.call(
+        'ritual_get_10QDropEvent12m_mouseState',
+    ))
+
+  @m_modState.GET
+  def _getM_modState(self) -> Qt.KeyboardModifiers:
+    """
+    Reads Qt's data member 'Qt::KeyboardModifiers QDropEvent::m_modState'.
+    """
+    #  reads the data member Qt::KeyboardModifiers QDropEvent::m_modState
+    return Qt.KeyboardModifiers(self.uglySide.call(
+        'ritual_get_10QDropEvent10m_modState',
+    ))
+
+  @m_actions.GET
+  def _getM_actions(self) -> Qt.DropActions:
+    """
+    Reads Qt's data member 'Qt::DropActions QDropEvent::m_actions'.
+    """
+    #  reads the data member Qt::DropActions QDropEvent::m_actions
+    return Qt.DropActions(self.uglySide.call(
+        'ritual_get_10QDropEvent9m_actions',
+    ))
+
+  @m_dropAction.GET
+  def _getM_dropAction(self) -> Qt.DropAction:
+    """
+    Reads Qt's data member 'Qt::DropAction QDropEvent::m_dropAction'.
+    """
+    #  reads the data member Qt::DropAction QDropEvent::m_dropAction
+    return Qt.DropAction(self.uglySide.call(
+        'ritual_get_10QDropEvent12m_dropAction',
+    ))
+
+  @m_defaultAction.GET
+  def _getM_defaultAction(self) -> Qt.DropAction:
+    """
+    Reads Qt's data member 'Qt::DropAction QDropEvent::m_defaultAction'.
+    """
+    #  reads the data member Qt::DropAction QDropEvent::m_defaultAction
+    return Qt.DropAction(self.uglySide.call(
+        'ritual_get_10QDropEvent15m_defaultAction',
+    ))
+
+  @m_data.GET
+  def _getM_data(self) -> Optional[QMimeData]:
+    """
+    Reads Qt's data member 'const QMimeData * QDropEvent::m_data'.
+    """
+    #  reads the data member const QMimeData * QDropEvent::m_data
+    address = self.uglySide.call('ritual_get_10QDropEvent6m_data')
+    from ..QtCore import QMimeData
+    return QMimeData._cuteAt(address)
 
   def clone(self) -> Optional[QDropEvent]:
     """
@@ -337,6 +425,91 @@ class QDropEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pos.SET
+  def _setM_pos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QDropEvent::m_pos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_pos', value, QPointF)
+    #  writes the data member QPointF QDropEvent::m_pos
+    self.uglySide.call(
+        'ritual_set_10QDropEvent5m_pos', self._valueOf(value, 'QPointF'),
+    )
+
+  @m_mouseState.SET
+  def _setM_mouseState(self, value: Qt.MouseButtons) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseButtons QDropEvent::m_mouseState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseButtons):
+      raise TypeException('m_mouseState', value, Qt.MouseButtons)
+    #  writes the data member Qt::MouseButtons QDropEvent::m_mouseState
+    self.uglySide.call('ritual_set_10QDropEvent12m_mouseState', value.value)
+
+  @m_modState.SET
+  def _setM_modState(self, value: Qt.KeyboardModifiers) -> None:
+    """
+    Writes Qt's data member 'Qt::KeyboardModifiers QDropEvent::m_modState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.KeyboardModifiers):
+      raise TypeException('m_modState', value, Qt.KeyboardModifiers)
+    #  writes the data member Qt::KeyboardModifiers QDropEvent::m_modState
+    self.uglySide.call('ritual_set_10QDropEvent10m_modState', value.value)
+
+  @m_actions.SET
+  def _setM_actions(self, value: Qt.DropActions) -> None:
+    """
+    Writes Qt's data member 'Qt::DropActions QDropEvent::m_actions'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.DropActions):
+      raise TypeException('m_actions', value, Qt.DropActions)
+    #  writes the data member Qt::DropActions QDropEvent::m_actions
+    self.uglySide.call('ritual_set_10QDropEvent9m_actions', value.value)
+
+  @m_dropAction.SET
+  def _setM_dropAction(self, value: Qt.DropAction) -> None:
+    """
+    Writes Qt's data member 'Qt::DropAction QDropEvent::m_dropAction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.DropAction):
+      raise TypeException('m_dropAction', value, Qt.DropAction)
+    #  writes the data member Qt::DropAction QDropEvent::m_dropAction
+    self.uglySide.call('ritual_set_10QDropEvent12m_dropAction', value.value)
+
+  @m_defaultAction.SET
+  def _setM_defaultAction(self, value: Qt.DropAction) -> None:
+    """
+    Writes Qt's data member 'Qt::DropAction QDropEvent::m_defaultAction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.DropAction):
+      raise TypeException('m_defaultAction', value, Qt.DropAction)
+    #  writes the data member Qt::DropAction QDropEvent::m_defaultAction
+    self.uglySide.call(
+        'ritual_set_10QDropEvent15m_defaultAction', value.value,
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QMimeData) -> None:
+    """
+    Writes Qt's data member 'const QMimeData * QDropEvent::m_data'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMimeData
+    if not isinstance(value, (QMimeData, NoneType)):
+      raise TypeException('m_data', value, QMimeData, NoneType)
+    #  writes the data member const QMimeData * QDropEvent::m_data
+    self.uglySide.call(
+        'ritual_set_10QDropEvent6m_data', self._addressOf(value),
+    )
 
   @overload(Qt.DropAction)
   def setDropAction(self, action: Qt.DropAction) -> None:

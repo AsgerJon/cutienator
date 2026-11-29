@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QQuick3DXrAbstractHapticEffect
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -39,7 +42,9 @@ class QQuick3DXrSimpleHapticEffect(QQuick3DXrAbstractHapticEffect):
   that Python can call so far, 7 names in all: 'metaObject', 'amplitude',
   'duration', 'frequency', 'amplitudeChanged', 'durationChanged',
   'frequencyChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuick3DXrSimpleHapticEffect that Python can read are attributes, 3 in all:
+  'm_amplitude', 'm_duration', 'm_frequency'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +57,10 @@ class QQuick3DXrSimpleHapticEffect(QQuick3DXrAbstractHapticEffect):
   What has no ritual
   ------------------
 
-  6 of the 15 functions Qt declares: 4 leans on
-  'QQuick3DXrSimpleHapticEffect; 2 not a gap.
+  7 of the 16 functions Qt declares: 4 leans on
+  'QQuick3DXrSimpleHapticEffect; 2 not a gap; 1 leans on 'vtable for
+  QQuick3DXrSimpleHapticEffect', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -70,8 +77,8 @@ class QQuick3DXrSimpleHapticEffect(QQuick3DXrAbstractHapticEffect):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DXrSimpleHapticEffect that has no cute function
-    yet, 'setAmplitude', 'setDuration', 'setFrequency', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'setAmplitude', 'setDuration', 'setFrequency', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,12 +98,50 @@ class QQuick3DXrSimpleHapticEffect(QQuick3DXrAbstractHapticEffect):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrSimpleHapticEffect, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_amplitude = Field()
+  m_duration = Field()
+  m_frequency = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_amplitude.GET
+  def _getM_amplitude(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DXrSimpleHapticEffect::m_amplitude'.
+    """
+    #  reads the data member float QQuick3DXrSimpleHapticEffect::m_amplitude
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DXrSimpleHapticEffect11m_amplitude',
+    )
+
+  @m_duration.GET
+  def _getM_duration(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DXrSimpleHapticEffect::m_duration'.
+    """
+    #  reads the data member float QQuick3DXrSimpleHapticEffect::m_duration
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DXrSimpleHapticEffect10m_duration',
+    )
+
+  @m_frequency.GET
+  def _getM_frequency(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DXrSimpleHapticEffect::m_frequency'.
+    """
+    #  reads the data member float QQuick3DXrSimpleHapticEffect::m_frequency
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DXrSimpleHapticEffect11m_frequency',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -124,6 +169,47 @@ class QQuick3DXrSimpleHapticEffect(QQuick3DXrAbstractHapticEffect):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_amplitude.SET
+  def _setM_amplitude(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DXrSimpleHapticEffect::m_amplitude'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_amplitude', value, int, float)
+    #  writes the data member float QQuick3DXrSimpleHapticEffect::m_amplitude
+    self.uglySide.call(
+        'ritual_set_28QQuick3DXrSimpleHapticEffect11m_amplitude', value,
+    )
+
+  @m_duration.SET
+  def _setM_duration(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DXrSimpleHapticEffect::m_duration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_duration', value, int, float)
+    #  writes the data member float QQuick3DXrSimpleHapticEffect::m_duration
+    self.uglySide.call(
+        'ritual_set_28QQuick3DXrSimpleHapticEffect10m_duration', value,
+    )
+
+  @m_frequency.SET
+  def _setM_frequency(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DXrSimpleHapticEffect::m_frequency'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_frequency', value, int, float)
+    #  writes the data member float QQuick3DXrSimpleHapticEffect::m_frequency
+    self.uglySide.call(
+        'ritual_set_28QQuick3DXrSimpleHapticEffect11m_frequency', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,6 +221,22 @@ class QQuick3DXrSimpleHapticEffect(QQuick3DXrAbstractHapticEffect):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQuick3DXrSimpleHapticEffect::QQuick3DXrSimpleHapticEffect()':
+    leans on 'vtable for QQuick3DXrSimpleHapticEffect', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
+    """
+    raise NotImplementedError(
+        "'QQuick3DXrSimpleHapticEffect.__init__' has no cute function yet. "
+        "Qt's "
+        "'QQuick3DXrSimpleHapticEffect::QQuick3DXrSimpleHapticEffect()': "
+        "leans on 'vtable for QQuick3DXrSimpleHapticEffect', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -95,6 +95,8 @@
       "bool", "text"
     ],
     "ritual_ZN12QSqlDatabaseC1ERK7QString": ["address", "text"],
-    "ritual_ZN12QSqlDatabaseC1EP10QSqlDriver": ["address", "address"]
+    "ritual_ZN12QSqlDatabaseC1EP10QSqlDriver": ["address", "address"],
+    "ritual_get_12QSqlDatabase1d": ["address", "address"],
+    "ritual_set_12QSqlDatabase1d": ["nothing", "address", "address"]
   }
 }

@@ -15,10 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QSharedData
+from . import QSslDiffieHellmanParameters
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray
@@ -48,8 +53,10 @@ class QSslDiffieHellmanParametersPrivate(QSharedData):
 
   Every function of Qt's QSslDiffieHellmanParametersPrivate that has a ritual
   and that Python can call so far, 2 names in all: 'initFromDer',
-  'initFromPem'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'initFromPem'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QSslDiffieHellmanParametersPrivate that Python can
+  read are attributes, 2 in all: 'error', 'derData'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,6 +103,13 @@ class QSslDiffieHellmanParametersPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSslDiffieHellmanParametersPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  error = Field()
+  derData = Field()
 
   #  Virtual Variables
 
@@ -103,9 +117,70 @@ class QSslDiffieHellmanParametersPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @error.GET
+  def _getError(self) -> QSslDiffieHellmanParameters.Error:
+    """
+    Reads Qt's data member 'QSslDiffieHellmanParameters::Error
+    QSslDiffieHellmanParametersPrivate::error'.
+    """
+    #  reads the data member QSslDiffieHellmanParameters::Error
+    #      QSslDiffieHellmanParametersPrivate::error
+    return QSslDiffieHellmanParameters.Error(self.uglySide.call(
+        'ritual_get_34QSslDiffieHellmanParametersPrivate5error',
+    ))
+
+  @derData.GET
+  def _getDerData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSslDiffieHellmanParametersPrivate::derData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSslDiffieHellmanParametersPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QByteArray
+    #      QSslDiffieHellmanParametersPrivate::derData
+    address = self.uglySide.call(
+        'ritual_get_34QSslDiffieHellmanParametersPrivate7derData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @error.SET
+  def _setError(self, value: QSslDiffieHellmanParameters.Error) -> None:
+    """
+    Writes Qt's data member 'QSslDiffieHellmanParameters::Error
+    QSslDiffieHellmanParametersPrivate::error'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSslDiffieHellmanParameters.Error):
+      raise TypeException('error', value, QSslDiffieHellmanParameters.Error)
+    #  writes the data member QSslDiffieHellmanParameters::Error
+    #      QSslDiffieHellmanParametersPrivate::error
+    self.uglySide.call(
+        'ritual_set_34QSslDiffieHellmanParametersPrivate5error', value.value,
+    )
+
+  @derData.SET
+  def _setDerData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSslDiffieHellmanParametersPrivate::derData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('derData', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSslDiffieHellmanParametersPrivate::derData
+    self.uglySide.call(
+        'ritual_set_34QSslDiffieHellmanParametersPrivate7derData',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,9 +190,65 @@ class QSslDiffieHellmanParametersPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSslDiffieHellmanParametersPrivate:
+    """
+    Gives a new QSslDiffieHellmanParametersPrivate made by Qt's copy
+    constructor: a C++ QSslDiffieHellmanParametersPrivate of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QSslDiffieHellmanParametersPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QSslDiffieHellmanParametersPrivate:
+    """As '__copy__': C++ copies a QSslDiffieHellmanParametersPrivate whole."""
+    return QSslDiffieHellmanParametersPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSslDiffieHellmanParametersPrivate::QSslDiffieHellmanParametersPrivate(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssldiffiehellmanparametersprivate.html
+    """
+    #  QSslDiffieHellmanParametersPrivate::
+    #      QSslDiffieHellmanParametersPrivate()
+    self._noteCreation(
+        QSslDiffieHellmanParametersPrivate, lambda: Rituals.call(
+            'ritual_ZN34QSslDiffieHellmanParametersPrivateC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QSslDiffieHellmanParametersPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSslDiffieHellmanParametersPrivate::QSslDiffieHellmanParametersPrivate(
+    const QSslDiffieHellmanParametersPrivate &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssldiffiehellmanparametersprivate.html
+
+    Parameters
+    ----------
+
+    other : QSslDiffieHellmanParametersPrivate
+      Passed on as a value: Qt reads the C++
+      QSslDiffieHellmanParametersPrivate, which stays Python's own.
+    """
+    #  QSslDiffieHellmanParametersPrivate::
+    #      QSslDiffieHellmanParametersPrivate(const
+    #      QSslDiffieHellmanParametersPrivate &other)
+    self._noteCreation(
+        QSslDiffieHellmanParametersPrivate, lambda: Rituals.call(
+            'ritual_ZN34QSslDiffieHellmanParametersPrivateC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

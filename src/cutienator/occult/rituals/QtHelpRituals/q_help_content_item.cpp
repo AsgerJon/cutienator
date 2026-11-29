@@ -67,3 +67,22 @@ QHelpContentItem *ritual_ZN16QHelpContentItemC1ERK7QStringRK4QUrlPS_(
     QHelpContentItem *parent) {
   return new QHelpContentItem(*name, *link, parent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QHelpContentItemPrivate * QHelpContentItem::d
+extern "C" Q_DECL_EXPORT
+QHelpContentItemPrivate *ritual_get_16QHelpContentItem1d(
+    QHelpContentItem *self) {
+  return self->d;
+}
+
+//  writes the data member QHelpContentItemPrivate * QHelpContentItem::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHelpContentItem1d(
+    QHelpContentItem *self,
+    QHelpContentItemPrivate *value) {
+  self->d = value;
+}

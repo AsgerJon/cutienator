@@ -95,3 +95,29 @@ extern "C" Q_DECL_EXPORT
 QList<QByteArray> *ritual_ZN16QSGTextureReader20supportedFileFormatsEv() {
   return new QList<QByteArray>(QSGTextureReader::supportedFileFormats());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGTextureReader::QSGTextureReader(const QSGTextureReader &other)
+extern "C" Q_DECL_EXPORT
+QSGTextureReader *ritual_ZN16QSGTextureReaderC1ERKS_(
+    const QSGTextureReader *other) {
+  return new QSGTextureReader(*other);
+}
+
+//  reads the data member QTextureFileReader * QSGTextureReader::m_reader
+extern "C" Q_DECL_EXPORT
+QTextureFileReader *ritual_get_16QSGTextureReader8m_reader(
+    QSGTextureReader *self) {
+  return self->m_reader;
+}
+
+//  writes the data member QTextureFileReader * QSGTextureReader::m_reader
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGTextureReader8m_reader(
+    QSGTextureReader *self,
+    QTextureFileReader *value) {
+  self->m_reader = value;
+}

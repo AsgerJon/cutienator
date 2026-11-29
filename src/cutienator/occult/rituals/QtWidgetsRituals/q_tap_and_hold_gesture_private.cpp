@@ -32,3 +32,27 @@ QTapAndHoldGesturePrivate *ritual_ZN25QTapAndHoldGesturePrivateC1Ev() {
 }
 
 #endif  // !defined(QT_NO_GESTURES)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_GESTURES)
+#include <QtCore/qpoint.h>
+
+//  reads the data member QPointF QTapAndHoldGesturePrivate::position
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_25QTapAndHoldGesturePrivate8position(
+    QTapAndHoldGesturePrivate *self) {
+  return &self->position;
+}
+
+//  writes the data member QPointF QTapAndHoldGesturePrivate::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QTapAndHoldGesturePrivate8position(
+    QTapAndHoldGesturePrivate *self,
+    const QPointF *value) {
+  self->position = *value;
+}
+
+#endif  // !defined(QT_NO_GESTURES)

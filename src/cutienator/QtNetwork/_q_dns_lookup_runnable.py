@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject, QRunnable
+from . import QDnsLookup
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -47,7 +50,9 @@ class QDnsLookupRunnable(QObject, QRunnable):
   Every function of Qt's QDnsLookupRunnable that has a ritual and that Python
   can call so far, 3 names in all: 'metaObject', 'run', 'finished'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QDnsLookupRunnable that Python can
+  read are attributes, 5 in all: 'requestName', 'nameserver', 'requestType',
+  'port', 'protocol'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,12 +117,83 @@ class QDnsLookupRunnable(QObject, QRunnable):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDnsLookupRunnable, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  requestName = Field()
+  nameserver = Field()
+  requestType = Field()
+  port = Field()
+  protocol = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @requestName.GET
+  def _getRequestName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QDnsLookupRunnable::EncodedLabel
+    QDnsLookupRunnable::requestName' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QDnsLookupRunnable. It keeps this object alive while it is held.
+    """
+    #  reads the data member EncodedLabel QDnsLookupRunnable::requestName
+    address = self.uglySide.call(
+        'ritual_get_18QDnsLookupRunnable11requestName',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @nameserver.GET
+  def _getNameserver(self) -> QHostAddress:
+    """
+    Reads Qt's data member 'QHostAddress QDnsLookupRunnable::nameserver' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDnsLookupRunnable. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHostAddress QDnsLookupRunnable::nameserver
+    address = self.uglySide.call(
+        'ritual_get_18QDnsLookupRunnable10nameserver',
+    )
+    from . import QHostAddress
+    return QHostAddress._cuteInside(address, self)
+
+  @requestType.GET
+  def _getRequestType(self) -> QDnsLookup.Type:
+    """
+    Reads Qt's data member 'QDnsLookup::Type
+    QDnsLookupRunnable::requestType'.
+    """
+    #  reads the data member QDnsLookup::Type QDnsLookupRunnable::requestType
+    return QDnsLookup.Type(self.uglySide.call(
+        'ritual_get_18QDnsLookupRunnable11requestType',
+    ))
+
+  @port.GET
+  def _getPort(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QDnsLookupRunnable::port'.
+    """
+    #  reads the data member quint16 QDnsLookupRunnable::port
+    return self.uglySide.call('ritual_get_18QDnsLookupRunnable4port')
+
+  @protocol.GET
+  def _getProtocol(self) -> QDnsLookup.Protocol:
+    """
+    Reads Qt's data member 'QDnsLookup::Protocol
+    QDnsLookupRunnable::protocol'.
+    """
+    #  reads the data member QDnsLookup::Protocol
+    #      QDnsLookupRunnable::protocol
+    return QDnsLookup.Protocol(self.uglySide.call(
+        'ritual_get_18QDnsLookupRunnable8protocol',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -142,6 +218,76 @@ class QDnsLookupRunnable(QObject, QRunnable):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @requestName.SET
+  def _setRequestName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QDnsLookupRunnable::EncodedLabel
+    QDnsLookupRunnable::requestName'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('requestName', value, QByteArray)
+    #  writes the data member EncodedLabel QDnsLookupRunnable::requestName
+    self.uglySide.call(
+        'ritual_set_18QDnsLookupRunnable11requestName', self._valueOf(value),
+    )
+
+  @nameserver.SET
+  def _setNameserver(self, value: QHostAddress) -> None:
+    """
+    Writes Qt's data member 'QHostAddress QDnsLookupRunnable::nameserver'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QHostAddress
+    if not isinstance(value, QHostAddress):
+      raise TypeException('nameserver', value, QHostAddress)
+    #  writes the data member QHostAddress QDnsLookupRunnable::nameserver
+    self.uglySide.call(
+        'ritual_set_18QDnsLookupRunnable10nameserver', self._valueOf(value),
+    )
+
+  @requestType.SET
+  def _setRequestType(self, value: QDnsLookup.Type) -> None:
+    """
+    Writes Qt's data member 'QDnsLookup::Type
+    QDnsLookupRunnable::requestType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QDnsLookup.Type):
+      raise TypeException('requestType', value, QDnsLookup.Type)
+    #  writes the data member QDnsLookup::Type
+    #      QDnsLookupRunnable::requestType
+    self.uglySide.call(
+        'ritual_set_18QDnsLookupRunnable11requestType', value.value,
+    )
+
+  @port.SET
+  def _setPort(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QDnsLookupRunnable::port'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('port', value, int)
+    #  writes the data member quint16 QDnsLookupRunnable::port
+    self.uglySide.call('ritual_set_18QDnsLookupRunnable4port', value)
+
+  @protocol.SET
+  def _setProtocol(self, value: QDnsLookup.Protocol) -> None:
+    """
+    Writes Qt's data member 'QDnsLookup::Protocol
+    QDnsLookupRunnable::protocol'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QDnsLookup.Protocol):
+      raise TypeException('protocol', value, QDnsLookup.Protocol)
+    #  writes the data member QDnsLookup::Protocol
+    #      QDnsLookupRunnable::protocol
+    self.uglySide.call(
+        'ritual_set_18QDnsLookupRunnable8protocol', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -492,3 +492,25 @@ QFont *ritual_own_ZNK19QFontconfigDatabase11defaultFontEv(
 }
 
 #endif  // QT_CONFIG(fontconfig) && QT_CONFIG(freetype) && defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(fontconfig) && QT_CONFIG(freetype) && defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)
+
+//  QFontconfigDatabase::QFontconfigDatabase()
+extern "C" Q_DECL_EXPORT
+QFontconfigDatabase *ritual_ZN19QFontconfigDatabaseC1Ev() {
+  return new CuteQFontconfigDatabase();
+}
+
+//  QFontconfigDatabase::QFontconfigDatabase(const QFontconfigDatabase
+//      &other)
+extern "C" Q_DECL_EXPORT
+QFontconfigDatabase *ritual_ZN19QFontconfigDatabaseC1ERKS_(
+    const QFontconfigDatabase *other) {
+  return new CuteQFontconfigDatabase(*other);
+}
+
+#endif  // QT_CONFIG(fontconfig) && QT_CONFIG(freetype) && defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)

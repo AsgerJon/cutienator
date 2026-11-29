@@ -769,3 +769,109 @@ void ritual_drop_QConfFileSettingsPrivate__std_optional_QVariant(
 }
 
 #endif  // QT_CONFIG(settings)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(settings)
+
+//  reads the data member QList<QConfFile *>
+//      QConfFileSettingsPrivate::confFiles
+extern "C" Q_DECL_EXPORT
+QList<QConfFile *> *ritual_get_24QConfFileSettingsPrivate9confFiles(
+    QConfFileSettingsPrivate *self) {
+  return &self->confFiles;
+}
+
+//  writes the data member QList<QConfFile *>
+//      QConfFileSettingsPrivate::confFiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QConfFileSettingsPrivate9confFiles(
+    QConfFileSettingsPrivate *self,
+    const QList<QConfFile *> *value) {
+  self->confFiles = *value;
+}
+
+//  reads the data member QSettings::ReadFunc
+//      QConfFileSettingsPrivate::readFunc
+extern "C" Q_DECL_EXPORT
+void *ritual_get_24QConfFileSettingsPrivate8readFunc(
+    QConfFileSettingsPrivate *self) {
+  return reinterpret_cast<void *>(self->readFunc);
+}
+
+//  writes the data member QSettings::ReadFunc
+//      QConfFileSettingsPrivate::readFunc
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QConfFileSettingsPrivate8readFunc(
+    QConfFileSettingsPrivate *self,
+    void *value) {
+  self->readFunc = reinterpret_cast<QSettings::ReadFunc>(value);
+}
+
+//  reads the data member QSettings::WriteFunc
+//      QConfFileSettingsPrivate::writeFunc
+extern "C" Q_DECL_EXPORT
+void *ritual_get_24QConfFileSettingsPrivate9writeFunc(
+    QConfFileSettingsPrivate *self) {
+  return reinterpret_cast<void *>(self->writeFunc);
+}
+
+//  writes the data member QSettings::WriteFunc
+//      QConfFileSettingsPrivate::writeFunc
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QConfFileSettingsPrivate9writeFunc(
+    QConfFileSettingsPrivate *self,
+    void *value) {
+  self->writeFunc = reinterpret_cast<QSettings::WriteFunc>(value);
+}
+
+//  reads the data member QString QConfFileSettingsPrivate::extension
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QConfFileSettingsPrivate9extension(
+    QConfFileSettingsPrivate *self) {
+  return new QString(self->extension);
+}
+
+//  writes the data member QString QConfFileSettingsPrivate::extension
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QConfFileSettingsPrivate9extension(
+    QConfFileSettingsPrivate *self,
+    const QString *value) {
+  self->extension = *value;
+}
+
+//  reads the data member Qt::CaseSensitivity
+//      QConfFileSettingsPrivate::caseSensitivity
+extern "C" Q_DECL_EXPORT
+Qt::CaseSensitivity ritual_get_24QConfFileSettingsPrivate15caseSensitivity(
+    QConfFileSettingsPrivate *self) {
+  return self->caseSensitivity;
+}
+
+//  writes the data member Qt::CaseSensitivity
+//      QConfFileSettingsPrivate::caseSensitivity
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QConfFileSettingsPrivate15caseSensitivity(
+    QConfFileSettingsPrivate *self,
+    Qt::CaseSensitivity value) {
+  self->caseSensitivity = value;
+}
+
+//  reads the data member qsizetype QConfFileSettingsPrivate::nextPosition
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_24QConfFileSettingsPrivate12nextPosition(
+    QConfFileSettingsPrivate *self) {
+  return self->nextPosition;
+}
+
+//  writes the data member qsizetype QConfFileSettingsPrivate::nextPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QConfFileSettingsPrivate12nextPosition(
+    QConfFileSettingsPrivate *self,
+    qsizetype value) {
+  self->nextPosition = value;
+}
+
+#endif  // QT_CONFIG(settings)

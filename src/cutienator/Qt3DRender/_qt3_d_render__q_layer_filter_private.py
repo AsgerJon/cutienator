@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -39,7 +42,9 @@ class QLayerFilterPrivate(Qt3DRender.QFrameGraphNodePrivate):
 
   Every function of Qt's Qt3DRender::QLayerFilterPrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QLayerFilterPrivate that Python can read are attributes, 2 in
+  all: 'm_layers', 'm_filterMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +88,13 @@ class QLayerFilterPrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QLayerFilterPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_layers = Field()
+  m_filterMode = Field()
 
   #  Virtual Variables
 
@@ -90,9 +102,75 @@ class QLayerFilterPrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_layers.GET
+  def _getM_layers(self) -> QList[Qt3DRender.QLayer]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QLayer *>
+    Qt3DRender::QLayerFilterPrivate::m_layers' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::QLayerFilterPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QLayer *>
+    #      Qt3DRender::QLayerFilterPrivate::m_layers
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender19QLayerFilterPrivate8m_layers',
+    )
+    return QList[Qt3DRender.QLayer]._cuteInside(address, self)
+
+  @m_filterMode.GET
+  def _getM_filterMode(self) -> Qt3DRender.QLayerFilter.FilterMode:
+    """
+    Reads Qt's data member 'Qt3DRender::QLayerFilter::FilterMode
+    Qt3DRender::QLayerFilterPrivate::m_filterMode'.
+    """
+    #  reads the data member QLayerFilter::FilterMode
+    #      Qt3DRender::QLayerFilterPrivate::m_filterMode
+    return Qt3DRender.QLayerFilter.FilterMode(self.uglySide.call(
+        'ritual_get_10Qt3DRender19QLayerFilterPrivate12m_filterMode',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_layers.SET
+  def _setM_layers(self, value: QList[Qt3DRender.QLayer]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QLayer *>
+    Qt3DRender::QLayerFilterPrivate::m_layers'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QLayer](value)
+    if not isinstance(value, QList[Qt3DRender.QLayer]):
+      raise TypeException('m_layers', value, QList[Qt3DRender.QLayer])
+    #  writes the data member QList<QLayer *>
+    #      Qt3DRender::QLayerFilterPrivate::m_layers
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender19QLayerFilterPrivate8m_layers',
+        self._valueOf(value),
+    )
+
+  @m_filterMode.SET
+  def _setM_filterMode(
+      self,
+      value: Qt3DRender.QLayerFilter.FilterMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QLayerFilter::FilterMode
+    Qt3DRender::QLayerFilterPrivate::m_filterMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QLayerFilter.FilterMode):
+      raise TypeException(
+          'm_filterMode', value, Qt3DRender.QLayerFilter.FilterMode)
+    #  writes the data member QLayerFilter::FilterMode
+    #      Qt3DRender::QLayerFilterPrivate::m_filterMode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender19QLayerFilterPrivate12m_filterMode',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

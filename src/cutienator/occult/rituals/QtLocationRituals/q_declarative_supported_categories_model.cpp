@@ -1362,3 +1362,109 @@ QVariant *ritual_own_ZNK36QDeclarativeSupportedCategoriesModel4dataERK11QModelIn
           *index,
           role));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPlaceReply *
+//      QDeclarativeSupportedCategoriesModel::m_response
+extern "C" Q_DECL_EXPORT
+QPlaceReply *ritual_get_36QDeclarativeSupportedCategoriesModel10m_response(
+    QDeclarativeSupportedCategoriesModel *self) {
+  return self->m_response;
+}
+
+//  writes the data member QPlaceReply *
+//      QDeclarativeSupportedCategoriesModel::m_response
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QDeclarativeSupportedCategoriesModel10m_response(
+    QDeclarativeSupportedCategoriesModel *self,
+    QPlaceReply *value) {
+  self->m_response = value;
+}
+
+//  reads the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativeSupportedCategoriesModel::m_plugin
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoServiceProvider *ritual_get_36QDeclarativeSupportedCategoriesModel8m_plugin(
+    QDeclarativeSupportedCategoriesModel *self) {
+  return self->m_plugin;
+}
+
+//  writes the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativeSupportedCategoriesModel::m_plugin
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QDeclarativeSupportedCategoriesModel8m_plugin(
+    QDeclarativeSupportedCategoriesModel *self,
+    QDeclarativeGeoServiceProvider *value) {
+  self->m_plugin = value;
+}
+
+//  reads the data member bool
+//      QDeclarativeSupportedCategoriesModel::m_hierarchical
+extern "C" Q_DECL_EXPORT
+bool ritual_get_36QDeclarativeSupportedCategoriesModel14m_hierarchical(
+    QDeclarativeSupportedCategoriesModel *self) {
+  return self->m_hierarchical;
+}
+
+//  writes the data member bool
+//      QDeclarativeSupportedCategoriesModel::m_hierarchical
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QDeclarativeSupportedCategoriesModel14m_hierarchical(
+    QDeclarativeSupportedCategoriesModel *self,
+    bool value) {
+  self->m_hierarchical = value;
+}
+
+//  reads the data member bool
+//      QDeclarativeSupportedCategoriesModel::m_complete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_36QDeclarativeSupportedCategoriesModel10m_complete(
+    QDeclarativeSupportedCategoriesModel *self) {
+  return self->m_complete;
+}
+
+//  writes the data member bool
+//      QDeclarativeSupportedCategoriesModel::m_complete
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QDeclarativeSupportedCategoriesModel10m_complete(
+    QDeclarativeSupportedCategoriesModel *self,
+    bool value) {
+  self->m_complete = value;
+}
+
+//  reads the data member Status
+//      QDeclarativeSupportedCategoriesModel::m_status
+extern "C" Q_DECL_EXPORT
+QDeclarativeSupportedCategoriesModel::Status ritual_get_36QDeclarativeSupportedCategoriesModel8m_status(
+    QDeclarativeSupportedCategoriesModel *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status
+//      QDeclarativeSupportedCategoriesModel::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QDeclarativeSupportedCategoriesModel8m_status(
+    QDeclarativeSupportedCategoriesModel *self,
+    QDeclarativeSupportedCategoriesModel::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member QString
+//      QDeclarativeSupportedCategoriesModel::m_errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_36QDeclarativeSupportedCategoriesModel13m_errorString(
+    QDeclarativeSupportedCategoriesModel *self) {
+  return new QString(self->m_errorString);
+}
+
+//  writes the data member QString
+//      QDeclarativeSupportedCategoriesModel::m_errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QDeclarativeSupportedCategoriesModel13m_errorString(
+    QDeclarativeSupportedCategoriesModel *self,
+    const QString *value) {
+  self->m_errorString = *value;
+}

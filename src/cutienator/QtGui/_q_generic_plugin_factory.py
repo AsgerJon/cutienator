@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -34,9 +35,8 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGenericPluginFactory that has a ritual and that
-  Python can call so far, 2 names in all: 'keys', 'create'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Python can call so far, 2 names in all: 'keys', 'create'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,9 +151,59 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGenericPluginFactory:
+    """
+    Gives a new QGenericPluginFactory made by Qt's copy constructor: a C++
+    QGenericPluginFactory of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGenericPluginFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> QGenericPluginFactory:
+    """As '__copy__': C++ copies a QGenericPluginFactory whole."""
+    return QGenericPluginFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGenericPluginFactory::QGenericPluginFactory()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgenericpluginfactory.html#QGenericPluginFactory
+    """
+    #  QGenericPluginFactory::QGenericPluginFactory()
+    self._noteCreation(QGenericPluginFactory, lambda: Rituals.call(
+        'ritual_ZN21QGenericPluginFactoryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGenericPluginFactory) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGenericPluginFactory::QGenericPluginFactory(const QGenericPluginFactory
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgenericpluginfactory.html#QGenericPluginFactory
+
+    Parameters
+    ----------
+
+    other : QGenericPluginFactory
+      Passed on as a value: Qt reads the C++ QGenericPluginFactory, which
+      stays Python's own.
+    """
+    #  QGenericPluginFactory::QGenericPluginFactory(const
+    #      QGenericPluginFactory &other)
+    self._noteCreation(QGenericPluginFactory, lambda: Rituals.call(
+        'ritual_ZN21QGenericPluginFactoryC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -49,9 +49,10 @@ class RegExpPrototype(QV4.Object):
   What has no ritual
   ------------------
 
-  13 of the 23 functions Qt declares: 9 Qt's library has no name for it, and
+  14 of the 24 functions Qt declares: 9 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 3 leans on
-  'QV4; 1 a template.
+  'QV4; 1 a template; 1 the compiler refuses its ritual as it would be
+  written here.
 
   What to expect
   --------------
@@ -65,12 +66,12 @@ class RegExpPrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::RegExpPrototype.
   - Each name of Qt's QV4::RegExpPrototype that has no cute function yet,
-    'execFirstMatch', 'init', 'method_get_global', 'method_get_ignoreCase',
-    'method_get_lastMatch_n', 'method_get_leftContext',
-    'method_get_multiline', 'method_get_rightContext', 'method_get_sticky',
-    'method_get_unicode', 'method_match', 'method_replace', 'method_split',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    '__init__', 'execFirstMatch', 'init', 'method_get_global',
+    'method_get_ignoreCase', 'method_get_lastMatch_n',
+    'method_get_leftContext', 'method_get_multiline',
+    'method_get_rightContext', 'method_get_sticky', 'method_get_unicode',
+    'method_match', 'method_replace', 'method_split', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -612,6 +613,19 @@ class RegExpPrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::RegExpPrototype::RegExpPrototype()': the compiler refuses its
+    ritual as it would be written here: call to implicitly-deleted default
+    constructor of 'QV4::RegExpPrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.RegExpPrototype.__init__' has no cute function yet. Qt's "
+        "'QV4::RegExpPrototype::RegExpPrototype()': the compiler refuses "
+        "its ritual as it would be written here: call to implicitly-deleted "
+        "default constructor of 'QV4::RegExpPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

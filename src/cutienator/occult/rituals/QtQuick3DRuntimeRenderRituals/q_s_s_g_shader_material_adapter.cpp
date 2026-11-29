@@ -1440,3 +1440,13 @@ bool ritual_own_ZN25QSSGShaderMaterialAdapter19usesSharedVariablesEv(
     QSSGShaderMaterialAdapter *self) {
   return self->QSSGShaderMaterialAdapter::usesSharedVariables();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGShaderMaterialAdapter::QSSGShaderMaterialAdapter()
+extern "C" Q_DECL_EXPORT
+QSSGShaderMaterialAdapter *ritual_ZN25QSSGShaderMaterialAdapterC1Ev() {
+  return new CuteQSSGShaderMaterialAdapter();
+}

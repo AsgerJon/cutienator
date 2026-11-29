@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   Python can call so far, 10 names in all: 'initialize', 'synchronize',
   'render', 'update', 'rhi', 'colorTexture', 'msaaColorBuffer',
   'resolveTexture', 'depthStencilBuffer', 'renderTarget'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickRhiItemRenderer that Python can read are attributes, 1 in all:
+  'node'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,12 +124,28 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickRhiItemRenderer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  node = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @node.GET
+  def _getNode(self) -> Optional[QQuickRhiItemNode]:
+    """
+    Reads Qt's data member 'QQuickRhiItemNode * QQuickRhiItemRenderer::node'.
+    """
+    #  reads the data member QQuickRhiItemNode * QQuickRhiItemRenderer::node
+    address = self.uglySide.call('ritual_get_21QQuickRhiItemRenderer4node')
+    from . import QQuickRhiItemNode
+    return QQuickRhiItemNode._cuteAt(address)
 
   def rhi(self) -> Optional[QRhi]:
     """
@@ -256,6 +276,21 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @node.SET
+  def _setNode(self, value: QQuickRhiItemNode) -> None:
+    """
+    Writes Qt's data member 'QQuickRhiItemNode *
+    QQuickRhiItemRenderer::node'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickRhiItemNode
+    if not isinstance(value, (QQuickRhiItemNode, NoneType)):
+      raise TypeException('node', value, QQuickRhiItemNode, NoneType)
+    #  writes the data member QQuickRhiItemNode * QQuickRhiItemRenderer::node
+    self.uglySide.call(
+        'ritual_set_21QQuickRhiItemRenderer4node', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

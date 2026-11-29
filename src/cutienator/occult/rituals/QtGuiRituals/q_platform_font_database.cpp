@@ -696,3 +696,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QPlatformFontDatabase__QList_int(QList<int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlatformFontDatabase::QPlatformFontDatabase()
+extern "C" Q_DECL_EXPORT
+QPlatformFontDatabase *ritual_ZN21QPlatformFontDatabaseC1Ev() {
+  return new CuteQPlatformFontDatabase();
+}
+
+//  QPlatformFontDatabase::QPlatformFontDatabase(const QPlatformFontDatabase
+//      &other)
+extern "C" Q_DECL_EXPORT
+QPlatformFontDatabase *ritual_ZN21QPlatformFontDatabaseC1ERKS_(
+    const QPlatformFontDatabase *other) {
+  return new CuteQPlatformFontDatabase(*other);
+}

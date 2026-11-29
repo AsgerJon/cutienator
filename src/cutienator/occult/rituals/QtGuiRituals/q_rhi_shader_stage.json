@@ -23,6 +23,22 @@
     ],
     "ritual_ZeqRK15QRhiShaderStageS1_": ["bool", "address", "address"],
     "ritual_ZneRK15QRhiShaderStageS1_": ["bool", "address", "address"],
-    "ritual_ZN15QRhiShaderStageD1Ev": ["nothing", "address"]
+    "ritual_ZN15QRhiShaderStageD1Ev": ["nothing", "address"],
+    "ritual_ZN15QRhiShaderStageC1ERKS_": ["address", "address"],
+    "ritual_get_15QRhiShaderStage6m_type": ["int", "address"],
+    "ritual_set_15QRhiShaderStage6m_type": ["nothing", "address", "int"],
+    "ritual_get_15QRhiShaderStage8m_shader": ["address", "address"],
+    "ritual_set_15QRhiShaderStage8m_shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QRhiShaderStage15m_shaderVariant": ["int", "address"],
+    "ritual_set_15QRhiShaderStage15m_shaderVariant": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QRhiShaderStage": ["address"],
+    "ritual_list_add_QRhiShaderStage": ["nothing", "address", "address"],
+    "ritual_list_size_QRhiShaderStage": ["long long", "address"],
+    "ritual_list_at_QRhiShaderStage": ["address", "address", "long long"],
+    "ritual_list_drop_QRhiShaderStage": ["nothing", "address"]
   }
 }

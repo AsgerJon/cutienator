@@ -240,3 +240,63 @@ bool ritual_own_ZN12QUndoCommand9mergeWithEPKS_(
 
 #endif  // QT_CONFIG(undocommand)
 #endif  // QT_CONFIG(undocommand)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(undocommand)
+#if QT_CONFIG(undocommand)
+#include <QtCore/qlist.h>
+
+//  reads the data member QUndoCommandPrivate * QUndoCommand::d
+extern "C" Q_DECL_EXPORT
+QUndoCommandPrivate *ritual_get_12QUndoCommand1d(QUndoCommand *self) {
+  return self->d;
+}
+
+//  writes the data member QUndoCommandPrivate * QUndoCommand::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QUndoCommand1d(
+    QUndoCommand *self,
+    QUndoCommandPrivate *value) {
+  self->d = value;
+}
+
+//  QList<QUndoCommand *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QUndoCommand *> *ritual_list_make_QUndoCommand_ptr() {
+  return new QList<QUndoCommand *>();
+}
+
+//  void QList<QUndoCommand *>::append(const QUndoCommand * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QUndoCommand_ptr(
+    QList<QUndoCommand *> *self,
+    QUndoCommand *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QUndoCommand *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QUndoCommand_ptr(
+    const QList<QUndoCommand *> *self) {
+  return self->size();
+}
+
+//  const QUndoCommand * &QList<QUndoCommand *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QUndoCommand *ritual_list_at_QUndoCommand_ptr(
+    const QList<QUndoCommand *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QUndoCommand *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QUndoCommand_ptr(QList<QUndoCommand *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(undocommand)
+#endif  // QT_CONFIG(undocommand)

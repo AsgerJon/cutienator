@@ -109,3 +109,55 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN7DomDate15clearElementDayEv(DomDate *self) {
   self->clearElementDay();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomDate::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_7DomDate10m_children(DomDate *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomDate::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomDate10m_children(DomDate *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member int DomDate::m_year
+extern "C" Q_DECL_EXPORT
+int ritual_get_7DomDate6m_year(DomDate *self) {
+  return self->m_year;
+}
+
+//  writes the data member int DomDate::m_year
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomDate6m_year(DomDate *self, int value) {
+  self->m_year = value;
+}
+
+//  reads the data member int DomDate::m_month
+extern "C" Q_DECL_EXPORT
+int ritual_get_7DomDate7m_month(DomDate *self) {
+  return self->m_month;
+}
+
+//  writes the data member int DomDate::m_month
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomDate7m_month(DomDate *self, int value) {
+  self->m_month = value;
+}
+
+//  reads the data member int DomDate::m_day
+extern "C" Q_DECL_EXPORT
+int ritual_get_7DomDate5m_day(DomDate *self) {
+  return self->m_day;
+}
+
+//  writes the data member int DomDate::m_day
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomDate5m_day(DomDate *self, int value) {
+  self->m_day = value;
+}

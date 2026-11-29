@@ -212,6 +212,18 @@ class QOpcUaExpandedNodeId(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaExpandedNodeId:
+    """
+    Gives a new QOpcUaExpandedNodeId made by Qt's copy constructor: a C++
+    QOpcUaExpandedNodeId of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaExpandedNodeId(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaExpandedNodeId:
+    """As '__copy__': C++ copies a QOpcUaExpandedNodeId whole."""
+    return QOpcUaExpandedNodeId(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaExpandedNodeId) -> bool:
     """

@@ -17,6 +17,180 @@
     ],
     "ritual_ZNK10Qt3DExtras20QSkyboxEntityPrivate6q_funcEv": [
       "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate8m_effect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate8m_effect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate10m_material": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate10m_material": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate15m_skyboxTexture": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate15m_skyboxTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate15m_loadedTexture": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate15m_loadedTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_gl3Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_gl3Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate14m_gl2es2Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate14m_gl2es2Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_rhiShader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_rhiShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate14m_gl2Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate14m_gl2Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate14m_es2Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate14m_es2Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate14m_gl3Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate14m_gl3Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate14m_rhiTechnique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate14m_rhiTechnique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_filterKey": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_filterKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate15m_gl2RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate15m_gl2RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate15m_es2RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate15m_es2RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate15m_gl3RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate15m_gl3RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate15m_rhiRenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate15m_rhiRenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate6m_mesh": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate6m_mesh": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate24m_gammaStrengthParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate24m_gammaStrengthParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate18m_textureParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate18m_textureParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_posXImage": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_posXImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_posYImage": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_posYImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_posZImage": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_posZImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_negXImage": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_negXImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_negYImage": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_negYImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_negZImage": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_negZImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_extension": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_extension": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate10m_baseName": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate10m_baseName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate10m_position": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QSkyboxEntityPrivate29m_hasPendingReloadTextureCall": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QSkyboxEntityPrivate29m_hasPendingReloadTextureCall": [
+      "nothing", "address", "bool"
     ]
   }
 }

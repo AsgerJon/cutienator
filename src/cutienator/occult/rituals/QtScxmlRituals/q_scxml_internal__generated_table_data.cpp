@@ -206,3 +206,174 @@ QScxmlExecutableContent::StringId *ritual_own_ZNK14QScxmlInternal18GeneratedTabl
     int *count) {
   return self->QScxmlInternal::GeneratedTableData::dataNames(count);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QScxmlInternal::GeneratedTableData::GeneratedTableData()
+extern "C" Q_DECL_EXPORT
+QScxmlInternal::GeneratedTableData *ritual_ZN14QScxmlInternal18GeneratedTableDataC1Ev() {
+  return new CuteQScxmlInternal_GeneratedTableData();
+}
+
+//  QScxmlInternal::GeneratedTableData::GeneratedTableData(const
+//      QScxmlInternal::GeneratedTableData &other)
+extern "C" Q_DECL_EXPORT
+QScxmlInternal::GeneratedTableData *ritual_ZN14QScxmlInternal18GeneratedTableDataC1ERKS0_(
+    const QScxmlInternal::GeneratedTableData *other) {
+  return new CuteQScxmlInternal_GeneratedTableData(*other);
+}
+
+//  reads the data member QList<qint32>
+//      QScxmlInternal::GeneratedTableData::theStateMachineTable
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_14QScxmlInternal18GeneratedTableData20theStateMachineTable(
+    QScxmlInternal::GeneratedTableData *self) {
+  return &self->theStateMachineTable;
+}
+
+//  writes the data member QList<qint32>
+//      QScxmlInternal::GeneratedTableData::theStateMachineTable
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlInternal18GeneratedTableData20theStateMachineTable(
+    QScxmlInternal::GeneratedTableData *self,
+    const QList<int> *value) {
+  self->theStateMachineTable = *value;
+}
+
+//  reads the data member QStringList
+//      QScxmlInternal::GeneratedTableData::theStrings
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_14QScxmlInternal18GeneratedTableData10theStrings(
+    QScxmlInternal::GeneratedTableData *self) {
+  return &self->theStrings;
+}
+
+//  writes the data member QStringList
+//      QScxmlInternal::GeneratedTableData::theStrings
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlInternal18GeneratedTableData10theStrings(
+    QScxmlInternal::GeneratedTableData *self,
+    const QList<QString> *value) {
+  self->theStrings = *value;
+}
+
+//  reads the data member QList<qint32>
+//      QScxmlInternal::GeneratedTableData::theInstructions
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_14QScxmlInternal18GeneratedTableData15theInstructions(
+    QScxmlInternal::GeneratedTableData *self) {
+  return &self->theInstructions;
+}
+
+//  writes the data member QList<qint32>
+//      QScxmlInternal::GeneratedTableData::theInstructions
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlInternal18GeneratedTableData15theInstructions(
+    QScxmlInternal::GeneratedTableData *self,
+    const QList<int> *value) {
+  self->theInstructions = *value;
+}
+
+//  reads the data member QList<QScxmlExecutableContent::EvaluatorInfo>
+//      QScxmlInternal::GeneratedTableData::theEvaluators
+extern "C" Q_DECL_EXPORT
+QList<QScxmlExecutableContent::EvaluatorInfo> *ritual_get_14QScxmlInternal18GeneratedTableData13theEvaluators(
+    QScxmlInternal::GeneratedTableData *self) {
+  return &self->theEvaluators;
+}
+
+//  writes the data member QList<QScxmlExecutableContent::EvaluatorInfo>
+//      QScxmlInternal::GeneratedTableData::theEvaluators
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlInternal18GeneratedTableData13theEvaluators(
+    QScxmlInternal::GeneratedTableData *self,
+    const QList<QScxmlExecutableContent::EvaluatorInfo> *value) {
+  self->theEvaluators = *value;
+}
+
+//  reads the data member QList<QScxmlExecutableContent::AssignmentInfo>
+//      QScxmlInternal::GeneratedTableData::theAssignments
+extern "C" Q_DECL_EXPORT
+QList<QScxmlExecutableContent::AssignmentInfo> *ritual_get_14QScxmlInternal18GeneratedTableData14theAssignments(
+    QScxmlInternal::GeneratedTableData *self) {
+  return &self->theAssignments;
+}
+
+//  writes the data member QList<QScxmlExecutableContent::AssignmentInfo>
+//      QScxmlInternal::GeneratedTableData::theAssignments
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlInternal18GeneratedTableData14theAssignments(
+    QScxmlInternal::GeneratedTableData *self,
+    const QList<QScxmlExecutableContent::AssignmentInfo> *value) {
+  self->theAssignments = *value;
+}
+
+//  reads the data member QList<QScxmlExecutableContent::ForeachInfo>
+//      QScxmlInternal::GeneratedTableData::theForeaches
+extern "C" Q_DECL_EXPORT
+QList<QScxmlExecutableContent::ForeachInfo> *ritual_get_14QScxmlInternal18GeneratedTableData12theForeaches(
+    QScxmlInternal::GeneratedTableData *self) {
+  return &self->theForeaches;
+}
+
+//  writes the data member QList<QScxmlExecutableContent::ForeachInfo>
+//      QScxmlInternal::GeneratedTableData::theForeaches
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlInternal18GeneratedTableData12theForeaches(
+    QScxmlInternal::GeneratedTableData *self,
+    const QList<QScxmlExecutableContent::ForeachInfo> *value) {
+  self->theForeaches = *value;
+}
+
+//  reads the data member QList<QScxmlExecutableContent::StringId>
+//      QScxmlInternal::GeneratedTableData::theDataNameIds
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_14QScxmlInternal18GeneratedTableData14theDataNameIds(
+    QScxmlInternal::GeneratedTableData *self) {
+  return &self->theDataNameIds;
+}
+
+//  writes the data member QList<QScxmlExecutableContent::StringId>
+//      QScxmlInternal::GeneratedTableData::theDataNameIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlInternal18GeneratedTableData14theDataNameIds(
+    QScxmlInternal::GeneratedTableData *self,
+    const QList<int> *value) {
+  self->theDataNameIds = *value;
+}
+
+//  reads the data member QScxmlExecutableContent::ContainerId
+//      QScxmlInternal::GeneratedTableData::theInitialSetup
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::ContainerId ritual_get_14QScxmlInternal18GeneratedTableData15theInitialSetup(
+    QScxmlInternal::GeneratedTableData *self) {
+  return self->theInitialSetup;
+}
+
+//  writes the data member QScxmlExecutableContent::ContainerId
+//      QScxmlInternal::GeneratedTableData::theInitialSetup
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlInternal18GeneratedTableData15theInitialSetup(
+    QScxmlInternal::GeneratedTableData *self,
+    QScxmlExecutableContent::ContainerId value) {
+  self->theInitialSetup = value;
+}
+
+//  reads the data member int QScxmlInternal::GeneratedTableData::theName
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QScxmlInternal18GeneratedTableData7theName(
+    QScxmlInternal::GeneratedTableData *self) {
+  return self->theName;
+}
+
+//  writes the data member int QScxmlInternal::GeneratedTableData::theName
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlInternal18GeneratedTableData7theName(
+    QScxmlInternal::GeneratedTableData *self,
+    int value) {
+  self->theName = value;
+}

@@ -19,3 +19,53 @@ void ritual_ZN24QSSGRuntimeObjectNameKeyD1Ev(
     QSSGRuntimeObjectNameKey *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QSSGRuntimeObjectNameKey::QSSGRuntimeObjectNameKey()
+extern "C" Q_DECL_EXPORT
+QSSGRuntimeObjectNameKey *ritual_ZN24QSSGRuntimeObjectNameKeyC1Ev() {
+  return new QSSGRuntimeObjectNameKey();
+}
+
+//  QSSGRuntimeObjectNameKey::QSSGRuntimeObjectNameKey(const
+//      QSSGRuntimeObjectNameKey &other)
+extern "C" Q_DECL_EXPORT
+QSSGRuntimeObjectNameKey *ritual_ZN24QSSGRuntimeObjectNameKeyC1ERKS_(
+    const QSSGRuntimeObjectNameKey *other) {
+  return new QSSGRuntimeObjectNameKey(*other);
+}
+
+//  reads the data member QString QSSGRuntimeObjectNameKey::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QSSGRuntimeObjectNameKey4name(
+    QSSGRuntimeObjectNameKey *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QSSGRuntimeObjectNameKey::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRuntimeObjectNameKey4name(
+    QSSGRuntimeObjectNameKey *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString QSSGRuntimeObjectNameKey::path
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QSSGRuntimeObjectNameKey4path(
+    QSSGRuntimeObjectNameKey *self) {
+  return new QString(self->path);
+}
+
+//  writes the data member QString QSSGRuntimeObjectNameKey::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRuntimeObjectNameKey4path(
+    QSSGRuntimeObjectNameKey *self,
+    const QString *value) {
+  self->path = *value;
+}

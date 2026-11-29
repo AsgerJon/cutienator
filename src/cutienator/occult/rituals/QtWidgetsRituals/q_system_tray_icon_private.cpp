@@ -280,3 +280,107 @@ void ritual_ZNK22QSystemTrayIconPrivate15addPlatformMenuEP5QMenu(
 #endif  // !defined(QT_NO_SYSTEMTRAYICON)
 
 #endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_SYSTEMTRAYICON)
+#include <QtGui/qicon.h>
+#include <QtCore/qstring.h>
+
+//  reads the data member QIcon QSystemTrayIconPrivate::icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_22QSystemTrayIconPrivate4icon(
+    QSystemTrayIconPrivate *self) {
+  return &self->icon;
+}
+
+//  writes the data member QIcon QSystemTrayIconPrivate::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSystemTrayIconPrivate4icon(
+    QSystemTrayIconPrivate *self,
+    const QIcon *value) {
+  self->icon = *value;
+}
+
+//  reads the data member QString QSystemTrayIconPrivate::toolTip
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QSystemTrayIconPrivate7toolTip(
+    QSystemTrayIconPrivate *self) {
+  return new QString(self->toolTip);
+}
+
+//  writes the data member QString QSystemTrayIconPrivate::toolTip
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSystemTrayIconPrivate7toolTip(
+    QSystemTrayIconPrivate *self,
+    const QString *value) {
+  self->toolTip = *value;
+}
+
+//  reads the data member QSystemTrayIconSys * QSystemTrayIconPrivate::sys
+extern "C" Q_DECL_EXPORT
+QSystemTrayIconSys *ritual_get_22QSystemTrayIconPrivate3sys(
+    QSystemTrayIconPrivate *self) {
+  return self->sys;
+}
+
+//  writes the data member QSystemTrayIconSys * QSystemTrayIconPrivate::sys
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSystemTrayIconPrivate3sys(
+    QSystemTrayIconPrivate *self,
+    QSystemTrayIconSys *value) {
+  self->sys = value;
+}
+
+//  reads the data member QPlatformSystemTrayIcon *
+//      QSystemTrayIconPrivate::qpa_sys
+extern "C" Q_DECL_EXPORT
+QPlatformSystemTrayIcon *ritual_get_22QSystemTrayIconPrivate7qpa_sys(
+    QSystemTrayIconPrivate *self) {
+  return self->qpa_sys;
+}
+
+//  writes the data member QPlatformSystemTrayIcon *
+//      QSystemTrayIconPrivate::qpa_sys
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSystemTrayIconPrivate7qpa_sys(
+    QSystemTrayIconPrivate *self,
+    QPlatformSystemTrayIcon *value) {
+  self->qpa_sys = value;
+}
+
+//  reads the data member bool QSystemTrayIconPrivate::visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QSystemTrayIconPrivate7visible(
+    QSystemTrayIconPrivate *self) {
+  return self->visible;
+}
+
+//  writes the data member bool QSystemTrayIconPrivate::visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSystemTrayIconPrivate7visible(
+    QSystemTrayIconPrivate *self,
+    bool value) {
+  self->visible = value;
+}
+
+//  reads the data member QSystemTrayWatcher *
+//      QSystemTrayIconPrivate::trayWatcher
+extern "C" Q_DECL_EXPORT
+QSystemTrayWatcher *ritual_get_22QSystemTrayIconPrivate11trayWatcher(
+    QSystemTrayIconPrivate *self) {
+  return self->trayWatcher;
+}
+
+//  writes the data member QSystemTrayWatcher *
+//      QSystemTrayIconPrivate::trayWatcher
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSystemTrayIconPrivate11trayWatcher(
+    QSystemTrayIconPrivate *self,
+    QSystemTrayWatcher *value) {
+  self->trayWatcher = value;
+}
+
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)

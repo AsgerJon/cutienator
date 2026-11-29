@@ -62,6 +62,56 @@
     ],
     "ritual_own_ZNK19QQuickLoaderPrivate17getImplicitHeightEv": [
       "double", "address"
-    ]
+    ],
+    "ritual_get_19QQuickLoaderPrivate6source": ["address", "address"],
+    "ritual_set_19QQuickLoaderPrivate6source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickLoaderPrivate4item": ["address", "address"],
+    "ritual_set_19QQuickLoaderPrivate4item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickLoaderPrivate6object": ["address", "address"],
+    "ritual_set_19QQuickLoaderPrivate6object": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickLoaderPrivate11itemContext": ["address", "address"],
+    "ritual_set_19QQuickLoaderPrivate11itemContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickLoaderPrivate9incubator": ["address", "address"],
+    "ritual_set_19QQuickLoaderPrivate9incubator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickLoaderPrivate21initialPropertyValues": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickLoaderPrivate21initialPropertyValues": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickLoaderPrivate17qmlCallingContext": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickLoaderPrivate17qmlCallingContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickLoaderPrivate12updatingSize": ["bool", "address"],
+    "ritual_set_19QQuickLoaderPrivate12updatingSize": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickLoaderPrivate6active": ["bool", "address"],
+    "ritual_set_19QQuickLoaderPrivate6active": ["nothing", "address", "bool"],
+    "ritual_get_19QQuickLoaderPrivate17loadingFromSource": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickLoaderPrivate17loadingFromSource": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickLoaderPrivate12asynchronous": ["bool", "address"],
+    "ritual_set_19QQuickLoaderPrivate12asynchronous": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickLoaderPrivate6status": ["char", "address"],
+    "ritual_set_19QQuickLoaderPrivate6status": ["nothing", "address", "char"]
   }
 }

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QDistanceFieldData(QSharedData):
 
   Every function of Qt's QDistanceFieldData that has a ritual and that Python
   can call so far, 1 name in all: 'create'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QDistanceFieldData that
+  Python can read are attributes, 4 in all: 'glyph', 'width', 'height',
+  'nbytes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -202,6 +206,15 @@ class QDistanceFieldData(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDistanceFieldData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  glyph = Field()
+  width = Field()
+  height = Field()
+  nbytes = Field()
 
   #  Virtual Variables
 
@@ -209,9 +222,85 @@ class QDistanceFieldData(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @glyph.GET
+  def _getGlyph(self) -> int:
+    """
+    Reads Qt's data member 'glyph_t QDistanceFieldData::glyph'.
+    """
+    #  reads the data member glyph_t QDistanceFieldData::glyph
+    return self.uglySide.call('ritual_get_18QDistanceFieldData5glyph')
+
+  @width.GET
+  def _getWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QDistanceFieldData::width'.
+    """
+    #  reads the data member int QDistanceFieldData::width
+    return self.uglySide.call('ritual_get_18QDistanceFieldData5width')
+
+  @height.GET
+  def _getHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QDistanceFieldData::height'.
+    """
+    #  reads the data member int QDistanceFieldData::height
+    return self.uglySide.call('ritual_get_18QDistanceFieldData6height')
+
+  @nbytes.GET
+  def _getNbytes(self) -> int:
+    """
+    Reads Qt's data member 'int QDistanceFieldData::nbytes'.
+    """
+    #  reads the data member int QDistanceFieldData::nbytes
+    return self.uglySide.call('ritual_get_18QDistanceFieldData6nbytes')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @glyph.SET
+  def _setGlyph(self, value: int) -> None:
+    """
+    Writes Qt's data member 'glyph_t QDistanceFieldData::glyph'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('glyph', value, int)
+    #  writes the data member glyph_t QDistanceFieldData::glyph
+    self.uglySide.call('ritual_set_18QDistanceFieldData5glyph', value)
+
+  @width.SET
+  def _setWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDistanceFieldData::width'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('width', value, int)
+    #  writes the data member int QDistanceFieldData::width
+    self.uglySide.call('ritual_set_18QDistanceFieldData5width', value)
+
+  @height.SET
+  def _setHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDistanceFieldData::height'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('height', value, int)
+    #  writes the data member int QDistanceFieldData::height
+    self.uglySide.call('ritual_set_18QDistanceFieldData6height', value)
+
+  @nbytes.SET
+  def _setNbytes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDistanceFieldData::nbytes'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nbytes', value, int)
+    #  writes the data member int QDistanceFieldData::nbytes
+    self.uglySide.call('ritual_set_18QDistanceFieldData6nbytes', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,6 +309,18 @@ class QDistanceFieldData(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDistanceFieldData:
+    """
+    Gives a new QDistanceFieldData made by Qt's copy constructor: a C++
+    QDistanceFieldData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDistanceFieldData(self)
+
+  def __deepcopy__(self, memo: dict) -> QDistanceFieldData:
+    """As '__copy__': C++ copies a QDistanceFieldData whole."""
+    return QDistanceFieldData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

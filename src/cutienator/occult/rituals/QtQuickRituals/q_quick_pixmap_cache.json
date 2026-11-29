@@ -16,6 +16,28 @@
     "ritual_ZN17QQuickPixmapCache10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QQuickPixmapCache": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickPixmapCache": ["bool", "address", "chars", "address"],
+    "ritual_get_17QQuickPixmapCache21m_unreferencedPixmaps": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickPixmapCache21m_unreferencedPixmaps": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickPixmapCache24m_lastUnreferencedPixmap": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickPixmapCache24m_lastUnreferencedPixmap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickPixmapCache18m_unreferencedCost": ["int", "address"],
+    "ritual_set_17QQuickPixmapCache18m_unreferencedCost": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickPixmapCache9m_timerId": ["int", "address"],
+    "ritual_set_17QQuickPixmapCache9m_timerId": ["nothing", "address", "int"],
+    "ritual_get_17QQuickPixmapCache12m_destroying": ["bool", "address"],
+    "ritual_set_17QQuickPixmapCache12m_destroying": [
+      "nothing", "address", "bool"
+    ]
   }
 }

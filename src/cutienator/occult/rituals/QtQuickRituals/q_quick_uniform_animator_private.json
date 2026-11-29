@@ -7,6 +7,11 @@
   "sigils": {
     "ritual_take_QQuickUniformAnimatorPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN28QQuickUniformAnimatorPrivateC1Ev": ["address"],
+    "ritual_get_28QQuickUniformAnimatorPrivate7uniform": ["text", "address"],
+    "ritual_set_28QQuickUniformAnimatorPrivate7uniform": [
+      "nothing", "address", "text"
     ]
   }
 }

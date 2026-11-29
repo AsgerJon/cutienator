@@ -59,6 +59,8 @@ class QImageWriter(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QImageWriter::~QImageWriter()': the destructor: Python never
     removes a C++ QImageWriter.
+  - Qt's 'reads the data member QImageWriterPrivate * QImageWriter::d': gives
+    'QImageWriterPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

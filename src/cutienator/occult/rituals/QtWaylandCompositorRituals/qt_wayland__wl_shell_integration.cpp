@@ -1249,3 +1249,124 @@ bool ritual_own_ZN9QtWayland18WlShellIntegration11eventFilterEP7QObjectP6QEvent(
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+
+//  reads the data member QWaylandQuickShellSurfaceItem *
+//      QtWayland::WlShellIntegration::m_item
+extern "C" Q_DECL_EXPORT
+QWaylandQuickShellSurfaceItem *ritual_get_9QtWayland18WlShellIntegration6m_item(
+    QtWayland::WlShellIntegration *self) {
+  return self->m_item;
+}
+
+//  writes the data member QWaylandQuickShellSurfaceItem *
+//      QtWayland::WlShellIntegration::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland18WlShellIntegration6m_item(
+    QtWayland::WlShellIntegration *self,
+    QWaylandQuickShellSurfaceItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member GrabberState
+//      QtWayland::WlShellIntegration::grabberState
+extern "C" Q_DECL_EXPORT
+QtWayland::WlShellIntegration::GrabberState ritual_get_9QtWayland18WlShellIntegration12grabberState(
+    QtWayland::WlShellIntegration *self) {
+  return self->grabberState;
+}
+
+//  writes the data member GrabberState
+//      QtWayland::WlShellIntegration::grabberState
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland18WlShellIntegration12grabberState(
+    QtWayland::WlShellIntegration *self,
+    QtWayland::WlShellIntegration::GrabberState value) {
+  self->grabberState = value;
+}
+
+//  reads the data member bool QtWayland::WlShellIntegration::isPopup
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QtWayland18WlShellIntegration7isPopup(
+    QtWayland::WlShellIntegration *self) {
+  return self->isPopup;
+}
+
+//  writes the data member bool QtWayland::WlShellIntegration::isPopup
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland18WlShellIntegration7isPopup(
+    QtWayland::WlShellIntegration *self,
+    bool value) {
+  self->isPopup = value;
+}
+
+//  reads the data member State QtWayland::WlShellIntegration::currentState
+extern "C" Q_DECL_EXPORT
+QtWayland::WlShellIntegration::State ritual_get_9QtWayland18WlShellIntegration12currentState(
+    QtWayland::WlShellIntegration *self) {
+  return self->currentState;
+}
+
+//  writes the data member State QtWayland::WlShellIntegration::currentState
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland18WlShellIntegration12currentState(
+    QtWayland::WlShellIntegration *self,
+    QtWayland::WlShellIntegration::State value) {
+  self->currentState = value;
+}
+
+//  reads the data member State QtWayland::WlShellIntegration::nextState
+extern "C" Q_DECL_EXPORT
+QtWayland::WlShellIntegration::State ritual_get_9QtWayland18WlShellIntegration9nextState(
+    QtWayland::WlShellIntegration *self) {
+  return self->nextState;
+}
+
+//  writes the data member State QtWayland::WlShellIntegration::nextState
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland18WlShellIntegration9nextState(
+    QtWayland::WlShellIntegration *self,
+    QtWayland::WlShellIntegration::State value) {
+  self->nextState = value;
+}
+
+//  reads the data member QPointF
+//      QtWayland::WlShellIntegration::normalPosition
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_9QtWayland18WlShellIntegration14normalPosition(
+    QtWayland::WlShellIntegration *self) {
+  return &self->normalPosition;
+}
+
+//  writes the data member QPointF
+//      QtWayland::WlShellIntegration::normalPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland18WlShellIntegration14normalPosition(
+    QtWayland::WlShellIntegration *self,
+    const QPointF *value) {
+  self->normalPosition = *value;
+}
+
+//  reads the data member QPointF
+//      QtWayland::WlShellIntegration::finalPosition
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_9QtWayland18WlShellIntegration13finalPosition(
+    QtWayland::WlShellIntegration *self) {
+  return &self->finalPosition;
+}
+
+//  writes the data member QPointF
+//      QtWayland::WlShellIntegration::finalPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland18WlShellIntegration13finalPosition(
+    QtWayland::WlShellIntegration *self,
+    const QPointF *value) {
+  self->finalPosition = *value;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)

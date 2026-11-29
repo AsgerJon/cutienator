@@ -31,3 +31,15 @@ void ritual_ZN29QWindowSystemInterfacePrivate12PointerEventD1Ev(
     QWindowSystemInterfacePrivate::PointerEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::PointerEvent::PointerEvent(const
+//      QWindowSystemInterfacePrivate::PointerEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::PointerEvent *ritual_ZN29QWindowSystemInterfacePrivate12PointerEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::PointerEvent *other) {
+  return new QWindowSystemInterfacePrivate::PointerEvent(*other);
+}

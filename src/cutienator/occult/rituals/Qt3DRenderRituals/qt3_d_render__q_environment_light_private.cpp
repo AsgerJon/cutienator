@@ -97,3 +97,58 @@ bool ritual_take_Qt3DRender_QEnvironmentLightPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QEnvironmentLightPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QShaderData *
+//      Qt3DRender::QEnvironmentLightPrivate::m_shaderData
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderData *ritual_get_10Qt3DRender24QEnvironmentLightPrivate12m_shaderData(
+    Qt3DRender::QEnvironmentLightPrivate *self) {
+  return self->m_shaderData;
+}
+
+//  writes the data member QShaderData *
+//      Qt3DRender::QEnvironmentLightPrivate::m_shaderData
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender24QEnvironmentLightPrivate12m_shaderData(
+    Qt3DRender::QEnvironmentLightPrivate *self,
+    Qt3DRender::QShaderData *value) {
+  self->m_shaderData = value;
+}
+
+//  reads the data member QAbstractTexture *
+//      Qt3DRender::QEnvironmentLightPrivate::m_irradiance
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTexture *ritual_get_10Qt3DRender24QEnvironmentLightPrivate12m_irradiance(
+    Qt3DRender::QEnvironmentLightPrivate *self) {
+  return self->m_irradiance;
+}
+
+//  writes the data member QAbstractTexture *
+//      Qt3DRender::QEnvironmentLightPrivate::m_irradiance
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender24QEnvironmentLightPrivate12m_irradiance(
+    Qt3DRender::QEnvironmentLightPrivate *self,
+    Qt3DRender::QAbstractTexture *value) {
+  self->m_irradiance = value;
+}
+
+//  reads the data member QAbstractTexture *
+//      Qt3DRender::QEnvironmentLightPrivate::m_specular
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTexture *ritual_get_10Qt3DRender24QEnvironmentLightPrivate10m_specular(
+    Qt3DRender::QEnvironmentLightPrivate *self) {
+  return self->m_specular;
+}
+
+//  writes the data member QAbstractTexture *
+//      Qt3DRender::QEnvironmentLightPrivate::m_specular
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender24QEnvironmentLightPrivate10m_specular(
+    Qt3DRender::QEnvironmentLightPrivate *self,
+    Qt3DRender::QAbstractTexture *value) {
+  self->m_specular = value;
+}

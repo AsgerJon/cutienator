@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -78,7 +80,19 @@ class QQuickLayoutAttached(QObject):
   'rowChanged', 'columnChanged', 'rowSpanChanged', 'columnSpanChanged',
   'alignmentChanged', 'horizontalStretchFactorChanged',
   'verticalStretchFactorChanged', 'invalidateItem', 'parentLayout', 'item'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuickLayoutAttached that Python can read are attributes, 34 in all:
+  'm_minimumWidth', 'm_minimumHeight', 'm_preferredWidth',
+  'm_preferredHeight', 'm_maximumWidth', 'm_maximumHeight',
+  'm_defaultMargins', 'm_margins', 'm_fallbackWidth', 'm_fallbackHeight',
+  'm_row', 'm_column', 'm_rowSpan', 'm_columnSpan', 'm_fillWidth',
+  'm_fillHeight', 'm_isFillWidthSet', 'm_isFillHeightSet',
+  'm_isUseDefaultSizePolicySet', 'm_useDefaultSizePolicy',
+  'm_isMinimumWidthSet', 'm_isMinimumHeightSet', 'm_isMaximumWidthSet',
+  'm_isMaximumHeightSet', 'm_changesNotificationEnabled', 'm_isMarginsSet',
+  'm_isLeftMarginSet', 'm_isTopMarginSet', 'm_isRightMarginSet',
+  'm_isBottomMarginSet', 'm_isAlignmentSet', 'm_alignment',
+  'm_horizontalStretch', 'm_verticalStretch'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -175,12 +189,420 @@ class QQuickLayoutAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLayoutAttached, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_minimumWidth = Field()
+  m_minimumHeight = Field()
+  m_preferredWidth = Field()
+  m_preferredHeight = Field()
+  m_maximumWidth = Field()
+  m_maximumHeight = Field()
+  m_defaultMargins = Field()
+  m_margins = Field()
+  m_fallbackWidth = Field()
+  m_fallbackHeight = Field()
+  m_row = Field()
+  m_column = Field()
+  m_rowSpan = Field()
+  m_columnSpan = Field()
+  m_fillWidth = Field()
+  m_fillHeight = Field()
+  m_isFillWidthSet = Field()
+  m_isFillHeightSet = Field()
+  m_isUseDefaultSizePolicySet = Field()
+  m_useDefaultSizePolicy = Field()
+  m_isMinimumWidthSet = Field()
+  m_isMinimumHeightSet = Field()
+  m_isMaximumWidthSet = Field()
+  m_isMaximumHeightSet = Field()
+  m_changesNotificationEnabled = Field()
+  m_isMarginsSet = Field()
+  m_isLeftMarginSet = Field()
+  m_isTopMarginSet = Field()
+  m_isRightMarginSet = Field()
+  m_isBottomMarginSet = Field()
+  m_isAlignmentSet = Field()
+  m_alignment = Field()
+  m_horizontalStretch = Field()
+  m_verticalStretch = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_minimumWidth.GET
+  def _getM_minimumWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickLayoutAttached::m_minimumWidth'.
+    """
+    #  reads the data member qreal QQuickLayoutAttached::m_minimumWidth
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached14m_minimumWidth',
+    )
+
+  @m_minimumHeight.GET
+  def _getM_minimumHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickLayoutAttached::m_minimumHeight'.
+    """
+    #  reads the data member qreal QQuickLayoutAttached::m_minimumHeight
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached15m_minimumHeight',
+    )
+
+  @m_preferredWidth.GET
+  def _getM_preferredWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickLayoutAttached::m_preferredWidth'.
+    """
+    #  reads the data member qreal QQuickLayoutAttached::m_preferredWidth
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached16m_preferredWidth',
+    )
+
+  @m_preferredHeight.GET
+  def _getM_preferredHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickLayoutAttached::m_preferredHeight'.
+    """
+    #  reads the data member qreal QQuickLayoutAttached::m_preferredHeight
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached17m_preferredHeight',
+    )
+
+  @m_maximumWidth.GET
+  def _getM_maximumWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickLayoutAttached::m_maximumWidth'.
+    """
+    #  reads the data member qreal QQuickLayoutAttached::m_maximumWidth
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached14m_maximumWidth',
+    )
+
+  @m_maximumHeight.GET
+  def _getM_maximumHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickLayoutAttached::m_maximumHeight'.
+    """
+    #  reads the data member qreal QQuickLayoutAttached::m_maximumHeight
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached15m_maximumHeight',
+    )
+
+  @m_defaultMargins.GET
+  def _getM_defaultMargins(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickLayoutAttached::m_defaultMargins'.
+    """
+    #  reads the data member qreal QQuickLayoutAttached::m_defaultMargins
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached16m_defaultMargins',
+    )
+
+  @m_margins.GET
+  def _getM_margins(self) -> QMarginsF:
+    """
+    Reads Qt's data member 'QMarginsF QQuickLayoutAttached::m_margins' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickLayoutAttached. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMarginsF QQuickLayoutAttached::m_margins
+    address = self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached9m_margins',
+    )
+    from ..QtCore import QMarginsF
+    return QMarginsF._cuteInside(address, self)
+
+  @m_fallbackWidth.GET
+  def _getM_fallbackWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickLayoutAttached::m_fallbackWidth'.
+    """
+    #  reads the data member qreal QQuickLayoutAttached::m_fallbackWidth
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached15m_fallbackWidth',
+    )
+
+  @m_fallbackHeight.GET
+  def _getM_fallbackHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickLayoutAttached::m_fallbackHeight'.
+    """
+    #  reads the data member qreal QQuickLayoutAttached::m_fallbackHeight
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached16m_fallbackHeight',
+    )
+
+  @m_row.GET
+  def _getM_row(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickLayoutAttached::m_row'.
+    """
+    #  reads the data member int QQuickLayoutAttached::m_row
+    return self.uglySide.call('ritual_get_20QQuickLayoutAttached5m_row')
+
+  @m_column.GET
+  def _getM_column(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickLayoutAttached::m_column'.
+    """
+    #  reads the data member int QQuickLayoutAttached::m_column
+    return self.uglySide.call('ritual_get_20QQuickLayoutAttached8m_column')
+
+  @m_rowSpan.GET
+  def _getM_rowSpan(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickLayoutAttached::m_rowSpan'.
+    """
+    #  reads the data member int QQuickLayoutAttached::m_rowSpan
+    return self.uglySide.call('ritual_get_20QQuickLayoutAttached9m_rowSpan')
+
+  @m_columnSpan.GET
+  def _getM_columnSpan(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickLayoutAttached::m_columnSpan'.
+    """
+    #  reads the data member int QQuickLayoutAttached::m_columnSpan
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached12m_columnSpan',
+    )
+
+  @m_fillWidth.GET
+  def _getM_fillWidth(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int QQuickLayoutAttached::m_fillWidth'.
+    """
+    #  reads the data member unsigned int QQuickLayoutAttached::m_fillWidth
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached11m_fillWidth',
+    )
+
+  @m_fillHeight.GET
+  def _getM_fillHeight(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int QQuickLayoutAttached::m_fillHeight'.
+    """
+    #  reads the data member unsigned int QQuickLayoutAttached::m_fillHeight
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached12m_fillHeight',
+    )
+
+  @m_isFillWidthSet.GET
+  def _getM_isFillWidthSet(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isFillWidthSet'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutAttached::m_isFillWidthSet
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached16m_isFillWidthSet',
+    )
+
+  @m_isFillHeightSet.GET
+  def _getM_isFillHeightSet(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isFillHeightSet'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutAttached::m_isFillHeightSet
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached17m_isFillHeightSet',
+    )
+
+  @m_isUseDefaultSizePolicySet.GET
+  def _getM_isUseDefaultSizePolicySet(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isUseDefaultSizePolicySet'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutAttached::m_isUseDefaultSizePolicySet
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached27m_isUseDefaultSizePolicySet',
+    )
+
+  @m_useDefaultSizePolicy.GET
+  def _getM_useDefaultSizePolicy(self) -> QQuickLayout.SizePolicy:
+    """
+    Reads Qt's data member 'QQuickLayout::SizePolicy
+    QQuickLayoutAttached::m_useDefaultSizePolicy'.
+    """
+    #  reads the data member QQuickLayout::SizePolicy
+    #      QQuickLayoutAttached::m_useDefaultSizePolicy
+    return QQuickLayout.SizePolicy(self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached22m_useDefaultSizePolicy',
+    ))
+
+  @m_isMinimumWidthSet.GET
+  def _getM_isMinimumWidthSet(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isMinimumWidthSet'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutAttached::m_isMinimumWidthSet
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached19m_isMinimumWidthSet',
+    )
+
+  @m_isMinimumHeightSet.GET
+  def _getM_isMinimumHeightSet(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isMinimumHeightSet'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutAttached::m_isMinimumHeightSet
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached20m_isMinimumHeightSet',
+    )
+
+  @m_isMaximumWidthSet.GET
+  def _getM_isMaximumWidthSet(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isMaximumWidthSet'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutAttached::m_isMaximumWidthSet
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached19m_isMaximumWidthSet',
+    )
+
+  @m_isMaximumHeightSet.GET
+  def _getM_isMaximumHeightSet(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isMaximumHeightSet'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutAttached::m_isMaximumHeightSet
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached20m_isMaximumHeightSet',
+    )
+
+  @m_changesNotificationEnabled.GET
+  def _getM_changesNotificationEnabled(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_changesNotificationEnabled'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutAttached::m_changesNotificationEnabled
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached28m_changesNotificationEnabled',
+    )
+
+  @m_isMarginsSet.GET
+  def _getM_isMarginsSet(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isMarginsSet'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutAttached::m_isMarginsSet
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached14m_isMarginsSet',
+    )
+
+  @m_isLeftMarginSet.GET
+  def _getM_isLeftMarginSet(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isLeftMarginSet'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutAttached::m_isLeftMarginSet
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached17m_isLeftMarginSet',
+    )
+
+  @m_isTopMarginSet.GET
+  def _getM_isTopMarginSet(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isTopMarginSet'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutAttached::m_isTopMarginSet
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached16m_isTopMarginSet',
+    )
+
+  @m_isRightMarginSet.GET
+  def _getM_isRightMarginSet(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isRightMarginSet'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutAttached::m_isRightMarginSet
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached18m_isRightMarginSet',
+    )
+
+  @m_isBottomMarginSet.GET
+  def _getM_isBottomMarginSet(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isBottomMarginSet'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutAttached::m_isBottomMarginSet
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached19m_isBottomMarginSet',
+    )
+
+  @m_isAlignmentSet.GET
+  def _getM_isAlignmentSet(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isAlignmentSet'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayoutAttached::m_isAlignmentSet
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached16m_isAlignmentSet',
+    )
+
+  @m_alignment.GET
+  def _getM_alignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment QQuickLayoutAttached::m_alignment'.
+    """
+    #  reads the data member Qt::Alignment QQuickLayoutAttached::m_alignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached11m_alignment',
+    ))
+
+  @m_horizontalStretch.GET
+  def _getM_horizontalStretch(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickLayoutAttached::m_horizontalStretch'.
+    """
+    #  reads the data member int QQuickLayoutAttached::m_horizontalStretch
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached19m_horizontalStretch',
+    )
+
+  @m_verticalStretch.GET
+  def _getM_verticalStretch(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickLayoutAttached::m_verticalStretch'.
+    """
+    #  reads the data member int QQuickLayoutAttached::m_verticalStretch
+    return self.uglySide.call(
+        'ritual_get_20QQuickLayoutAttached17m_verticalStretch',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -843,6 +1265,482 @@ class QQuickLayoutAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_minimumWidth.SET
+  def _setM_minimumWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickLayoutAttached::m_minimumWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minimumWidth', value, int, float)
+    #  writes the data member qreal QQuickLayoutAttached::m_minimumWidth
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached14m_minimumWidth', value,
+    )
+
+  @m_minimumHeight.SET
+  def _setM_minimumHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickLayoutAttached::m_minimumHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minimumHeight', value, int, float)
+    #  writes the data member qreal QQuickLayoutAttached::m_minimumHeight
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached15m_minimumHeight', value,
+    )
+
+  @m_preferredWidth.SET
+  def _setM_preferredWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickLayoutAttached::m_preferredWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_preferredWidth', value, int, float)
+    #  writes the data member qreal QQuickLayoutAttached::m_preferredWidth
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached16m_preferredWidth', value,
+    )
+
+  @m_preferredHeight.SET
+  def _setM_preferredHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickLayoutAttached::m_preferredHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_preferredHeight', value, int, float)
+    #  writes the data member qreal QQuickLayoutAttached::m_preferredHeight
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached17m_preferredHeight', value,
+    )
+
+  @m_maximumWidth.SET
+  def _setM_maximumWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickLayoutAttached::m_maximumWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maximumWidth', value, int, float)
+    #  writes the data member qreal QQuickLayoutAttached::m_maximumWidth
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached14m_maximumWidth', value,
+    )
+
+  @m_maximumHeight.SET
+  def _setM_maximumHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickLayoutAttached::m_maximumHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maximumHeight', value, int, float)
+    #  writes the data member qreal QQuickLayoutAttached::m_maximumHeight
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached15m_maximumHeight', value,
+    )
+
+  @m_defaultMargins.SET
+  def _setM_defaultMargins(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickLayoutAttached::m_defaultMargins'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_defaultMargins', value, int, float)
+    #  writes the data member qreal QQuickLayoutAttached::m_defaultMargins
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached16m_defaultMargins', value,
+    )
+
+  @m_margins.SET
+  def _setM_margins(self, value: QMarginsF) -> None:
+    """
+    Writes Qt's data member 'QMarginsF QQuickLayoutAttached::m_margins'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMarginsF
+    if not isinstance(value, QMarginsF):
+      raise TypeException('m_margins', value, QMarginsF)
+    #  writes the data member QMarginsF QQuickLayoutAttached::m_margins
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached9m_margins', self._valueOf(value),
+    )
+
+  @m_fallbackWidth.SET
+  def _setM_fallbackWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickLayoutAttached::m_fallbackWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_fallbackWidth', value, int, float)
+    #  writes the data member qreal QQuickLayoutAttached::m_fallbackWidth
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached15m_fallbackWidth', value,
+    )
+
+  @m_fallbackHeight.SET
+  def _setM_fallbackHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickLayoutAttached::m_fallbackHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_fallbackHeight', value, int, float)
+    #  writes the data member qreal QQuickLayoutAttached::m_fallbackHeight
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached16m_fallbackHeight', value,
+    )
+
+  @m_row.SET
+  def _setM_row(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickLayoutAttached::m_row'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_row', value, int)
+    #  writes the data member int QQuickLayoutAttached::m_row
+    self.uglySide.call('ritual_set_20QQuickLayoutAttached5m_row', value)
+
+  @m_column.SET
+  def _setM_column(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickLayoutAttached::m_column'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_column', value, int)
+    #  writes the data member int QQuickLayoutAttached::m_column
+    self.uglySide.call('ritual_set_20QQuickLayoutAttached8m_column', value)
+
+  @m_rowSpan.SET
+  def _setM_rowSpan(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickLayoutAttached::m_rowSpan'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rowSpan', value, int)
+    #  writes the data member int QQuickLayoutAttached::m_rowSpan
+    self.uglySide.call('ritual_set_20QQuickLayoutAttached9m_rowSpan', value)
+
+  @m_columnSpan.SET
+  def _setM_columnSpan(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickLayoutAttached::m_columnSpan'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_columnSpan', value, int)
+    #  writes the data member int QQuickLayoutAttached::m_columnSpan
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached12m_columnSpan', value,
+    )
+
+  @m_fillWidth.SET
+  def _setM_fillWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int QQuickLayoutAttached::m_fillWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fillWidth', value, int)
+    #  writes the data member unsigned int QQuickLayoutAttached::m_fillWidth
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached11m_fillWidth', value,
+    )
+
+  @m_fillHeight.SET
+  def _setM_fillHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_fillHeight'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fillHeight', value, int)
+    #  writes the data member unsigned int QQuickLayoutAttached::m_fillHeight
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached12m_fillHeight', value,
+    )
+
+  @m_isFillWidthSet.SET
+  def _setM_isFillWidthSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isFillWidthSet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isFillWidthSet', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutAttached::m_isFillWidthSet
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached16m_isFillWidthSet', value,
+    )
+
+  @m_isFillHeightSet.SET
+  def _setM_isFillHeightSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isFillHeightSet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isFillHeightSet', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutAttached::m_isFillHeightSet
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached17m_isFillHeightSet', value,
+    )
+
+  @m_isUseDefaultSizePolicySet.SET
+  def _setM_isUseDefaultSizePolicySet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isUseDefaultSizePolicySet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isUseDefaultSizePolicySet', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutAttached::m_isUseDefaultSizePolicySet
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached27m_isUseDefaultSizePolicySet',
+        value,
+    )
+
+  @m_useDefaultSizePolicy.SET
+  def _setM_useDefaultSizePolicy(
+      self,
+      value: QQuickLayout.SizePolicy,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickLayout::SizePolicy
+    QQuickLayoutAttached::m_useDefaultSizePolicy'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickLayout.SizePolicy):
+      raise TypeException(
+          'm_useDefaultSizePolicy', value, QQuickLayout.SizePolicy)
+    #  writes the data member QQuickLayout::SizePolicy
+    #      QQuickLayoutAttached::m_useDefaultSizePolicy
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached22m_useDefaultSizePolicy',
+        value.value,
+    )
+
+  @m_isMinimumWidthSet.SET
+  def _setM_isMinimumWidthSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isMinimumWidthSet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isMinimumWidthSet', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutAttached::m_isMinimumWidthSet
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached19m_isMinimumWidthSet', value,
+    )
+
+  @m_isMinimumHeightSet.SET
+  def _setM_isMinimumHeightSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isMinimumHeightSet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isMinimumHeightSet', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutAttached::m_isMinimumHeightSet
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached20m_isMinimumHeightSet', value,
+    )
+
+  @m_isMaximumWidthSet.SET
+  def _setM_isMaximumWidthSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isMaximumWidthSet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isMaximumWidthSet', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutAttached::m_isMaximumWidthSet
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached19m_isMaximumWidthSet', value,
+    )
+
+  @m_isMaximumHeightSet.SET
+  def _setM_isMaximumHeightSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isMaximumHeightSet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isMaximumHeightSet', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutAttached::m_isMaximumHeightSet
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached20m_isMaximumHeightSet', value,
+    )
+
+  @m_changesNotificationEnabled.SET
+  def _setM_changesNotificationEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_changesNotificationEnabled'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_changesNotificationEnabled', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutAttached::m_changesNotificationEnabled
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached28m_changesNotificationEnabled',
+        value,
+    )
+
+  @m_isMarginsSet.SET
+  def _setM_isMarginsSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isMarginsSet'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isMarginsSet', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutAttached::m_isMarginsSet
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached14m_isMarginsSet', value,
+    )
+
+  @m_isLeftMarginSet.SET
+  def _setM_isLeftMarginSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isLeftMarginSet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isLeftMarginSet', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutAttached::m_isLeftMarginSet
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached17m_isLeftMarginSet', value,
+    )
+
+  @m_isTopMarginSet.SET
+  def _setM_isTopMarginSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isTopMarginSet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isTopMarginSet', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutAttached::m_isTopMarginSet
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached16m_isTopMarginSet', value,
+    )
+
+  @m_isRightMarginSet.SET
+  def _setM_isRightMarginSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isRightMarginSet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isRightMarginSet', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutAttached::m_isRightMarginSet
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached18m_isRightMarginSet', value,
+    )
+
+  @m_isBottomMarginSet.SET
+  def _setM_isBottomMarginSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isBottomMarginSet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isBottomMarginSet', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutAttached::m_isBottomMarginSet
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached19m_isBottomMarginSet', value,
+    )
+
+  @m_isAlignmentSet.SET
+  def _setM_isAlignmentSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayoutAttached::m_isAlignmentSet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isAlignmentSet', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayoutAttached::m_isAlignmentSet
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached16m_isAlignmentSet', value,
+    )
+
+  @m_alignment.SET
+  def _setM_alignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    QQuickLayoutAttached::m_alignment'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('m_alignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment QQuickLayoutAttached::m_alignment
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached11m_alignment', value.value,
+    )
+
+  @m_horizontalStretch.SET
+  def _setM_horizontalStretch(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickLayoutAttached::m_horizontalStretch'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_horizontalStretch', value, int)
+    #  writes the data member int QQuickLayoutAttached::m_horizontalStretch
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached19m_horizontalStretch', value,
+    )
+
+  @m_verticalStretch.SET
+  def _setM_verticalStretch(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickLayoutAttached::m_verticalStretch'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_verticalStretch', value, int)
+    #  writes the data member int QQuickLayoutAttached::m_verticalStretch
+    self.uglySide.call(
+        'ritual_set_20QQuickLayoutAttached17m_verticalStretch', value,
+    )
 
   @overload(float)
   def setMinimumWidth(self, width: float) -> None:

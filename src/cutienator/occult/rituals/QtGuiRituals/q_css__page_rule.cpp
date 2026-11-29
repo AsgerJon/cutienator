@@ -19,3 +19,92 @@ void ritual_ZN4QCss8PageRuleD1Ev(QCss::PageRule *self) {
 
 #endif  // !defined(QT_NO_CSSPARSER)
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+#if !defined(QT_NO_CSSPARSER)
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  QCss::PageRule::PageRule()
+extern "C" Q_DECL_EXPORT
+QCss::PageRule *ritual_ZN4QCss8PageRuleC1Ev() {
+  return new QCss::PageRule();
+}
+
+//  QCss::PageRule::PageRule(const QCss::PageRule &other)
+extern "C" Q_DECL_EXPORT
+QCss::PageRule *ritual_ZN4QCss8PageRuleC1ERKS0_(
+    const QCss::PageRule *other) {
+  return new QCss::PageRule(*other);
+}
+
+//  reads the data member QString QCss::PageRule::selector
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_4QCss8PageRule8selector(QCss::PageRule *self) {
+  return new QString(self->selector);
+}
+
+//  writes the data member QString QCss::PageRule::selector
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss8PageRule8selector(
+    QCss::PageRule *self,
+    const QString *value) {
+  self->selector = *value;
+}
+
+//  reads the data member QList<Declaration> QCss::PageRule::declarations
+extern "C" Q_DECL_EXPORT
+QList<QCss::Declaration> *ritual_get_4QCss8PageRule12declarations(
+    QCss::PageRule *self) {
+  return &self->declarations;
+}
+
+//  writes the data member QList<Declaration> QCss::PageRule::declarations
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss8PageRule12declarations(
+    QCss::PageRule *self,
+    const QList<QCss::Declaration> *value) {
+  self->declarations = *value;
+}
+
+//  QList<QCss::PageRule>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QCss::PageRule> *ritual_list_make_QCss__PageRule() {
+  return new QList<QCss::PageRule>();
+}
+
+//  void QList<QCss::PageRule>::append(const QCss::PageRule &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QCss__PageRule(
+    QList<QCss::PageRule> *self,
+    const QCss::PageRule *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QCss::PageRule>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QCss__PageRule(
+    const QList<QCss::PageRule> *self) {
+  return self->size();
+}
+
+//  const QCss::PageRule &QList<QCss::PageRule>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QCss::PageRule *ritual_list_at_QCss__PageRule(
+    const QList<QCss::PageRule> *self,
+    long long index) {
+  return new QCss::PageRule(self->at(index));
+}
+
+//  QList<QCss::PageRule>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QCss__PageRule(QList<QCss::PageRule> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_CSSPARSER)
+#endif  // QT_CONFIG(cssparser)

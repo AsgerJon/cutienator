@@ -229,3 +229,61 @@ void ritual_ZN19QQStyleKitVariation23resetVariationsForStyleEP15QQStyleKitStyle(
     QQStyleKitStyle *style) {
   QQStyleKitVariation::resetVariationsForStyle(style);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QString QQStyleKitVariation::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQStyleKitVariation6m_name(QQStyleKitVariation *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QQStyleKitVariation::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQStyleKitVariation6m_name(
+    QQStyleKitVariation *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  QList<QQStyleKitVariation *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQStyleKitVariation *> *ritual_list_make_QQStyleKitVariation_ptr() {
+  return new QList<QQStyleKitVariation *>();
+}
+
+//  void QList<QQStyleKitVariation *>::append(const QQStyleKitVariation *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQStyleKitVariation_ptr(
+    QList<QQStyleKitVariation *> *self,
+    QQStyleKitVariation *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQStyleKitVariation *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQStyleKitVariation_ptr(
+    const QList<QQStyleKitVariation *> *self) {
+  return self->size();
+}
+
+//  const QQStyleKitVariation * &QList<QQStyleKitVariation *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQStyleKitVariation *ritual_list_at_QQStyleKitVariation_ptr(
+    const QList<QQStyleKitVariation *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQStyleKitVariation *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQStyleKitVariation_ptr(
+    QList<QQStyleKitVariation *> *self) {
+  delete self;
+}

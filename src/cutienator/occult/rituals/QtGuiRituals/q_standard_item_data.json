@@ -13,6 +13,16 @@
       "address", "address"
     ],
     "ritual_ZNK17QStandardItemDataeqERKS_": ["bool", "address", "address"],
-    "ritual_ZN17QStandardItemDataD1Ev": ["nothing", "address"]
+    "ritual_ZN17QStandardItemDataD1Ev": ["nothing", "address"],
+    "ritual_ZN17QStandardItemDataC1ERKS_": ["address", "address"],
+    "ritual_get_17QStandardItemData4role": ["int", "address"],
+    "ritual_set_17QStandardItemData4role": ["nothing", "address", "int"],
+    "ritual_get_17QStandardItemData5value": ["address", "address"],
+    "ritual_set_17QStandardItemData5value": ["nothing", "address", "address"],
+    "ritual_list_make_QStandardItemData": ["address"],
+    "ritual_list_add_QStandardItemData": ["nothing", "address", "address"],
+    "ritual_list_size_QStandardItemData": ["long long", "address"],
+    "ritual_list_at_QStandardItemData": ["address", "address", "long long"],
+    "ritual_list_drop_QStandardItemData": ["nothing", "address"]
   }
 }

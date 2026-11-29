@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QBufferUpdate(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class QBufferUpdate(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DCore::QBufferUpdate yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's Qt3DCore::QBufferUpdate yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DCore::QBufferUpdate that Python can read are attributes, 2 in all:
+  'offset', 'data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +83,13 @@ class QBufferUpdate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QBufferUpdate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  offset = Field()
+  data = Field()
 
   #  Virtual Variables
 
@@ -82,9 +97,55 @@ class QBufferUpdate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @offset.GET
+  def _getOffset(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype Qt3DCore::QBufferUpdate::offset'.
+    """
+    #  reads the data member qsizetype Qt3DCore::QBufferUpdate::offset
+    return self.uglySide.call('ritual_get_8Qt3DCore13QBufferUpdate6offset')
+
+  @data.GET
+  def _getData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray Qt3DCore::QBufferUpdate::data' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DCore::QBufferUpdate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray Qt3DCore::QBufferUpdate::data
+    address = self.uglySide.call('ritual_get_8Qt3DCore13QBufferUpdate4data')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @offset.SET
+  def _setOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype Qt3DCore::QBufferUpdate::offset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('offset', value, int)
+    #  writes the data member qsizetype Qt3DCore::QBufferUpdate::offset
+    self.uglySide.call('ritual_set_8Qt3DCore13QBufferUpdate6offset', value)
+
+  @data.SET
+  def _setData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray Qt3DCore::QBufferUpdate::data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('data', value, QByteArray)
+    #  writes the data member QByteArray Qt3DCore::QBufferUpdate::data
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore13QBufferUpdate4data', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +155,59 @@ class QBufferUpdate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBufferUpdate:
+    """
+    Gives a new Qt3DCore::QBufferUpdate made by Qt's copy constructor: a C++
+    Qt3DCore::QBufferUpdate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QBufferUpdate(self)
+
+  def __deepcopy__(self, memo: dict) -> QBufferUpdate:
+    """As '__copy__': C++ copies a Qt3DCore::QBufferUpdate whole."""
+    return QBufferUpdate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QBufferUpdate::QBufferUpdate()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qbufferupdate.html#QBufferUpdate
+    """
+    #  Qt3DCore::QBufferUpdate::QBufferUpdate()
+    self._noteCreation(QBufferUpdate, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore13QBufferUpdateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QBufferUpdate) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::QBufferUpdate::QBufferUpdate(const Qt3DCore::QBufferUpdate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qbufferupdate.html#QBufferUpdate
+
+    Parameters
+    ----------
+
+    other : QBufferUpdate
+      Passed on as a value: Qt reads the C++ Qt3DCore::QBufferUpdate, which
+      stays Python's own.
+    """
+    #  Qt3DCore::QBufferUpdate::QBufferUpdate(const Qt3DCore::QBufferUpdate
+    #      &other)
+    self._noteCreation(QBufferUpdate, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore13QBufferUpdateC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -38,6 +38,8 @@
     ],
     "ritual_ZN16QDomNamedNodeMapC1EP23QDomNamedNodeMapPrivate": [
       "address", "address"
-    ]
+    ],
+    "ritual_get_16QDomNamedNodeMap4impl": ["address", "address"],
+    "ritual_set_16QDomNamedNodeMap4impl": ["nothing", "address", "address"]
   }
 }

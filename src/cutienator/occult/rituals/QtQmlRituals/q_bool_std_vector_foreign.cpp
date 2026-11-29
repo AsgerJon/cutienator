@@ -33,3 +33,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QBoolStdVectorForeignD1Ev(QBoolStdVectorForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBoolStdVectorForeign::QBoolStdVectorForeign()
+extern "C" Q_DECL_EXPORT
+QBoolStdVectorForeign *ritual_ZN21QBoolStdVectorForeignC1Ev() {
+  return new QBoolStdVectorForeign();
+}
+
+//  QBoolStdVectorForeign::QBoolStdVectorForeign(const QBoolStdVectorForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QBoolStdVectorForeign *ritual_ZN21QBoolStdVectorForeignC1ERKS_(
+    const QBoolStdVectorForeign *other) {
+  return new QBoolStdVectorForeign(*other);
+}

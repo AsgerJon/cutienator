@@ -8,6 +8,38 @@
     "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
   ],
   "sigils": {
-    "ritual_ZN12AreaRenderer13AreaPaintDataD1Ev": ["nothing", "address"]
+    "ritual_ZN12AreaRenderer13AreaPaintDataD1Ev": ["nothing", "address"],
+    "ritual_ZN12AreaRenderer13AreaPaintDataC1Ev": ["address"],
+    "ritual_ZN12AreaRenderer13AreaPaintDataC1ERKS0_": ["address", "address"],
+    "ritual_get_12AreaRenderer13AreaPaintData8gradient": [
+      "address", "address"
+    ],
+    "ritual_set_12AreaRenderer13AreaPaintData8gradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12AreaRenderer13AreaPaintData11painterPath": [
+      "address", "address"
+    ],
+    "ritual_set_12AreaRenderer13AreaPaintData11painterPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12AreaRenderer13AreaPaintData19resolvedBorderWidth": [
+      "double", "address"
+    ],
+    "ritual_set_12AreaRenderer13AreaPaintData19resolvedBorderWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12AreaRenderer13AreaPaintData19resolvedBorderColor": [
+      "address", "address"
+    ],
+    "ritual_set_12AreaRenderer13AreaPaintData19resolvedBorderColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12AreaRenderer13AreaPaintData13resolvedColor": [
+      "address", "address"
+    ],
+    "ritual_set_12AreaRenderer13AreaPaintData13resolvedColor": [
+      "nothing", "address", "address"
+    ]
   }
 }

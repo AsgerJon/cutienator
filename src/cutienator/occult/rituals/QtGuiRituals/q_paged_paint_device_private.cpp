@@ -184,3 +184,54 @@ bool ritual_take_QPagedPaintDevicePrivate(
     void *call) {
   return static_cast<CuteQPagedPaintDevicePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qpageranges.h>
+
+//  reads the data member QPageRanges QPagedPaintDevicePrivate::pageRanges
+extern "C" Q_DECL_EXPORT
+QPageRanges *ritual_get_24QPagedPaintDevicePrivate10pageRanges(
+    QPagedPaintDevicePrivate *self) {
+  return &self->pageRanges;
+}
+
+//  writes the data member QPageRanges QPagedPaintDevicePrivate::pageRanges
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QPagedPaintDevicePrivate10pageRanges(
+    QPagedPaintDevicePrivate *self,
+    const QPageRanges *value) {
+  self->pageRanges = *value;
+}
+
+//  reads the data member bool QPagedPaintDevicePrivate::pageOrderAscending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QPagedPaintDevicePrivate18pageOrderAscending(
+    QPagedPaintDevicePrivate *self) {
+  return self->pageOrderAscending;
+}
+
+//  writes the data member bool QPagedPaintDevicePrivate::pageOrderAscending
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QPagedPaintDevicePrivate18pageOrderAscending(
+    QPagedPaintDevicePrivate *self,
+    bool value) {
+  self->pageOrderAscending = value;
+}
+
+//  reads the data member bool QPagedPaintDevicePrivate::printSelectionOnly
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QPagedPaintDevicePrivate18printSelectionOnly(
+    QPagedPaintDevicePrivate *self) {
+  return self->printSelectionOnly;
+}
+
+//  writes the data member bool QPagedPaintDevicePrivate::printSelectionOnly
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QPagedPaintDevicePrivate18printSelectionOnly(
+    QPagedPaintDevicePrivate *self,
+    bool value) {
+  self->printSelectionOnly = value;
+}

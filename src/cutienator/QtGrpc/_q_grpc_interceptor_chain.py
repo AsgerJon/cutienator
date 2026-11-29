@@ -17,9 +17,7 @@ from ..occult import Rituals
 from . import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
-
-  from . import QGrpcInterceptorChainPrivate
+  from typing import Never
 
 
 class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
@@ -31,9 +29,9 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcInterceptorChain that has a ritual and that
-  Python can call so far, 8 names in all: 'swap', 'clear', 'size', 'isEmpty',
-  'empty', 'hasHandlerFor', 'warnNullInterceptor', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  Python can call so far, 7 names in all: 'swap', 'clear', 'size', 'isEmpty',
+  'empty', 'hasHandlerFor', 'warnNullInterceptor'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,9 +46,14 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QGrpcInterceptorChain::addImpl(void *interceptor, DeleterFn
     deleter, QSpan<const QtGrpcPrivate::InterceptorCapabilityBinding>
     bindings)': names 'void', which has no cute class yet.
+  - Qt's 'QGrpcInterceptorChainPrivate *QGrpcInterceptorChain::d_func()':
+    gives 'QGrpcInterceptorChainPrivate', which has no cute class yet.
   - Qt's 'const QGrpcInterceptorChainPrivate *QGrpcInterceptorChain::d_func()
-    const': takes in Python what 'QGrpcInterceptorChainPrivate
-    *QGrpcInterceptorChain::d_func()' takes.
+    const': gives 'QGrpcInterceptorChainPrivate', which has no cute class
+    yet.
+  - Qt's 'reads the data member QGrpcInterceptorChainPrivate *
+    QGrpcInterceptorChain::d_ptr': gives 'QGrpcInterceptorChainPrivate',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -70,9 +73,9 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QGrpcInterceptorChain.
   - Each name of Qt's QGrpcInterceptorChain that has no cute function yet,
-    'add', 'addHelper', 'addImpl', 'capabilities', 'capabilitiesAt', 'set',
-    'setHelper', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'add', 'addHelper', 'addImpl', 'capabilities', 'capabilitiesAt',
+    'd_func', 'set', 'setHelper', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,25 +261,6 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
         index, total,
     )
 
-  def d_func(self) -> Optional[QGrpcInterceptorChainPrivate]:
-    """
-    Calls Qt's 'QGrpcInterceptorChainPrivate
-    *QGrpcInterceptorChain::d_func()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgrpcinterceptorchain.html#d_func
-
-    Returns
-    -------
-
-    Optional[QGrpcInterceptorChainPrivate]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  QGrpcInterceptorChainPrivate *QGrpcInterceptorChain::d_func()
-    address = self.uglySide.call('ritual_ZN21QGrpcInterceptorChain6d_funcEv')
-    from . import QGrpcInterceptorChainPrivate
-    return QGrpcInterceptorChainPrivate._cuteAt(address)
-
   @staticmethod
   def add(*__, **_) -> Never:
     """
@@ -341,6 +325,23 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
         "QGrpcInterceptorChain::capabilitiesAt(qsizetype index) const': "
         "takes or gives a number that is not equally wide on every system: "
         "QtGrpc::InterceptorCapabilities.")
+
+  @staticmethod
+  def d_func(*__, **_) -> Never:
+    """
+    - Qt's 'QGrpcInterceptorChainPrivate *QGrpcInterceptorChain::d_func()':
+      gives 'QGrpcInterceptorChainPrivate', which has no cute class yet.
+    - Qt's 'const QGrpcInterceptorChainPrivate
+      *QGrpcInterceptorChain::d_func() const': gives
+      'QGrpcInterceptorChainPrivate', which has no cute class yet.
+    """
+    raise NotImplementedError(
+        "'QGrpcInterceptorChain.d_func' has no cute function yet. Qt's "
+        "'QGrpcInterceptorChainPrivate *QGrpcInterceptorChain::d_func()': "
+        "gives 'QGrpcInterceptorChainPrivate', which has no cute class yet. "
+        "Qt's 'const QGrpcInterceptorChainPrivate "
+        "*QGrpcInterceptorChain::d_func() const': gives "
+        "'QGrpcInterceptorChainPrivate', which has no cute class yet.")
 
   @staticmethod
   def set(*__, **_) -> Never:

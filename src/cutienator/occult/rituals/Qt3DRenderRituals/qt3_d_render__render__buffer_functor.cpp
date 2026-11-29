@@ -133,3 +133,49 @@ void ritual_own_ZNK10Qt3DRender6Render13BufferFunctor7destroyEN8Qt3DCore7QNodeId
     const Qt3DCore::QNodeId *id) {
   self->Qt3DRender::Render::BufferFunctor::destroy(*id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::BufferFunctor::BufferFunctor(const
+//      Qt3DRender::Render::BufferFunctor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::BufferFunctor *ritual_ZN10Qt3DRender6Render13BufferFunctorC1ERKS1_(
+    const Qt3DRender::Render::BufferFunctor *other) {
+  return new Qt3DRender::Render::BufferFunctor(*other);
+}
+
+//  reads the data member BufferManager *
+//      Qt3DRender::Render::BufferFunctor::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::BufferManager *ritual_get_10Qt3DRender6Render13BufferFunctor9m_manager(
+    Qt3DRender::Render::BufferFunctor *self) {
+  return self->m_manager;
+}
+
+//  writes the data member BufferManager *
+//      Qt3DRender::Render::BufferFunctor::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13BufferFunctor9m_manager(
+    Qt3DRender::Render::BufferFunctor *self,
+    Qt3DRender::Render::BufferManager *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member AbstractRenderer *
+//      Qt3DRender::Render::BufferFunctor::m_renderer
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::AbstractRenderer *ritual_get_10Qt3DRender6Render13BufferFunctor10m_renderer(
+    Qt3DRender::Render::BufferFunctor *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member AbstractRenderer *
+//      Qt3DRender::Render::BufferFunctor::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13BufferFunctor10m_renderer(
+    Qt3DRender::Render::BufferFunctor *self,
+    Qt3DRender::Render::AbstractRenderer *value) {
+  self->m_renderer = value;
+}

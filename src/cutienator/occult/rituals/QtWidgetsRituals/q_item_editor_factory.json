@@ -28,6 +28,11 @@
     ],
     "ritual_own_ZNK18QItemEditorFactory17valuePropertyNameEi": [
       "address", "address", "int"
+    ],
+    "ritual_ZN18QItemEditorFactoryC1ERKS_": ["address", "address"],
+    "ritual_get_18QItemEditorFactory10creatorMap": ["address", "address"],
+    "ritual_set_18QItemEditorFactory10creatorMap": [
+      "nothing", "address", "address"
     ]
   }
 }

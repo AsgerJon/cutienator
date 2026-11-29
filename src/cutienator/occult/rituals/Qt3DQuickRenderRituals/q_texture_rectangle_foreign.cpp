@@ -27,3 +27,21 @@ void ritual_ZN24QTextureRectangleForeignD1Ev(
     QTextureRectangleForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextureRectangleForeign::QTextureRectangleForeign()
+extern "C" Q_DECL_EXPORT
+QTextureRectangleForeign *ritual_ZN24QTextureRectangleForeignC1Ev() {
+  return new QTextureRectangleForeign();
+}
+
+//  QTextureRectangleForeign::QTextureRectangleForeign(const
+//      QTextureRectangleForeign &other)
+extern "C" Q_DECL_EXPORT
+QTextureRectangleForeign *ritual_ZN24QTextureRectangleForeignC1ERKS_(
+    const QTextureRectangleForeign *other) {
+  return new QTextureRectangleForeign(*other);
+}

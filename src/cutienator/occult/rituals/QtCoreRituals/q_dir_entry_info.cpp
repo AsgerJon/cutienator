@@ -197,3 +197,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QDirEntryInfoD1Ev(QDirEntryInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDirEntryInfo::QDirEntryInfo(const QDirEntryInfo &other)
+extern "C" Q_DECL_EXPORT
+QDirEntryInfo *ritual_ZN13QDirEntryInfoC1ERKS_(const QDirEntryInfo *other) {
+  return new QDirEntryInfo(*other);
+}

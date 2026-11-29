@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,8 +50,10 @@ class StringTableGenerator(CuteMixin, metaclass=MetaCute):
   ritual and that Python can call so far, 11 names in all: 'registerString',
   'getStringId', 'hasStringId', 'stringForIndex', 'stringCount',
   'sizeOfTableAndData', 'freeze', 'clear', 'initializeFromBackingUnit',
-  'serialize', 'allStrings'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'serialize', 'allStrings'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QV4::Compiler::StringTableGenerator
+  that Python can read are attributes, 4 in all: 'strings', 'stringDataSize',
+  'backingUnitTableSize', 'frozen'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +99,73 @@ class StringTableGenerator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Compiler::StringTableGenerator, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  strings = Field()
+  stringDataSize = Field()
+  backingUnitTableSize = Field()
+  frozen = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @strings.GET
+  def _getStrings(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QV4::Compiler::StringTableGenerator::strings' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::Compiler::StringTableGenerator. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QStringList
+    #      QV4::Compiler::StringTableGenerator::strings
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler20StringTableGenerator7strings',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @stringDataSize.GET
+  def _getStringDataSize(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QV4::Compiler::StringTableGenerator::stringDataSize'.
+    """
+    #  reads the data member uint
+    #      QV4::Compiler::StringTableGenerator::stringDataSize
+    return self.uglySide.call(
+        'ritual_get_3QV48Compiler20StringTableGenerator14stringDataSize',
+    )
+
+  @backingUnitTableSize.GET
+  def _getBackingUnitTableSize(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QV4::Compiler::StringTableGenerator::backingUnitTableSize'.
+    """
+    #  reads the data member uint
+    #      QV4::Compiler::StringTableGenerator::backingUnitTableSize
+    return self.uglySide.call(
+        'ritual_get_3QV48Compiler20StringTableGenerator20backingUnitTableSi'
+        'ze',
+    )
+
+  @frozen.GET
+  def _getFrozen(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QV4::Compiler::StringTableGenerator::frozen'.
+    """
+    #  reads the data member bool QV4::Compiler::StringTableGenerator::frozen
+    return self.uglySide.call(
+        'ritual_get_3QV48Compiler20StringTableGenerator6frozen',
+    )
 
   @overload(str)
   def getStringId(self, string: str) -> int:
@@ -226,6 +292,72 @@ class StringTableGenerator(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @strings.SET
+  def _setStrings(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QV4::Compiler::StringTableGenerator::strings'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('strings', value, QStringList)
+    #  writes the data member QStringList
+    #      QV4::Compiler::StringTableGenerator::strings
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler20StringTableGenerator7strings',
+        self._valueOf(value),
+    )
+
+  @stringDataSize.SET
+  def _setStringDataSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QV4::Compiler::StringTableGenerator::stringDataSize'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stringDataSize', value, int)
+    #  writes the data member uint
+    #      QV4::Compiler::StringTableGenerator::stringDataSize
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler20StringTableGenerator14stringDataSize',
+        value,
+    )
+
+  @backingUnitTableSize.SET
+  def _setBackingUnitTableSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QV4::Compiler::StringTableGenerator::backingUnitTableSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('backingUnitTableSize', value, int)
+    #  writes the data member uint
+    #      QV4::Compiler::StringTableGenerator::backingUnitTableSize
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler20StringTableGenerator20backingUnitTableSi'
+        'ze',
+        value,
+    )
+
+  @frozen.SET
+  def _setFrozen(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QV4::Compiler::StringTableGenerator::frozen'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('frozen', value, bool)
+    #  writes the data member bool
+    #      QV4::Compiler::StringTableGenerator::frozen
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler20StringTableGenerator6frozen', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,6 +365,18 @@ class StringTableGenerator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> StringTableGenerator:
+    """
+    Gives a new QV4::Compiler::StringTableGenerator made by Qt's copy
+    constructor: a C++ QV4::Compiler::StringTableGenerator of its own, which
+    Python owns, holding what this one holds.
+    """
+    return StringTableGenerator(self)
+
+  def __deepcopy__(self, memo: dict) -> StringTableGenerator:
+    """As '__copy__': C++ copies a QV4::Compiler::StringTableGenerator whole."""
+    return StringTableGenerator(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,6 +395,31 @@ class StringTableGenerator(CuteMixin, metaclass=MetaCute):
     #  QV4::Compiler::StringTableGenerator::StringTableGenerator()
     self._noteCreation(StringTableGenerator, lambda: Rituals.call(
         'ritual_ZN3QV48Compiler20StringTableGeneratorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: StringTableGenerator) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Compiler::StringTableGenerator::StringTableGenerator(const
+    QV4::Compiler::StringTableGenerator &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-stringtablegenerator.html
+
+    Parameters
+    ----------
+
+    other : StringTableGenerator
+      Passed on as a value: Qt reads the C++
+      QV4::Compiler::StringTableGenerator, which stays Python's own.
+    """
+    #  QV4::Compiler::StringTableGenerator::StringTableGenerator(const
+    #      QV4::Compiler::StringTableGenerator &other)
+    self._noteCreation(StringTableGenerator, lambda: Rituals.call(
+        'ritual_ZN3QV48Compiler20StringTableGeneratorC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

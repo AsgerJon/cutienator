@@ -79,3 +79,66 @@ void ritual_ZN29QQmlPropertyToPropertyBindingD1Ev(
     QQmlPropertyToPropertyBinding *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmlpropertyindex_p.h>
+
+//  QQmlPropertyToPropertyBinding::QQmlPropertyToPropertyBinding(const
+//      QQmlPropertyToPropertyBinding &other)
+extern "C" Q_DECL_EXPORT
+QQmlPropertyToPropertyBinding *ritual_ZN29QQmlPropertyToPropertyBindingC1ERKS_(
+    const QQmlPropertyToPropertyBinding *other) {
+  return new QQmlPropertyToPropertyBinding(*other);
+}
+
+//  reads the data member QQmlEngine * QQmlPropertyToPropertyBinding::engine
+extern "C" Q_DECL_EXPORT
+QQmlEngine *ritual_get_29QQmlPropertyToPropertyBinding6engine(
+    QQmlPropertyToPropertyBinding *self) {
+  return self->engine;
+}
+
+//  writes the data member QQmlEngine * QQmlPropertyToPropertyBinding::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQmlPropertyToPropertyBinding6engine(
+    QQmlPropertyToPropertyBinding *self,
+    QQmlEngine *value) {
+  self->engine = value;
+}
+
+//  reads the data member QObject *
+//      QQmlPropertyToPropertyBinding::sourceObject
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_29QQmlPropertyToPropertyBinding12sourceObject(
+    QQmlPropertyToPropertyBinding *self) {
+  return self->sourceObject;
+}
+
+//  writes the data member QObject *
+//      QQmlPropertyToPropertyBinding::sourceObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQmlPropertyToPropertyBinding12sourceObject(
+    QQmlPropertyToPropertyBinding *self,
+    QObject *value) {
+  self->sourceObject = value;
+}
+
+//  reads the data member QQmlPropertyIndex
+//      QQmlPropertyToPropertyBinding::sourcePropertyIndex
+extern "C" Q_DECL_EXPORT
+QQmlPropertyIndex *ritual_get_29QQmlPropertyToPropertyBinding19sourcePropertyIndex(
+    QQmlPropertyToPropertyBinding *self) {
+  return &self->sourcePropertyIndex;
+}
+
+//  writes the data member QQmlPropertyIndex
+//      QQmlPropertyToPropertyBinding::sourcePropertyIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQmlPropertyToPropertyBinding19sourcePropertyIndex(
+    QQmlPropertyToPropertyBinding *self,
+    const QQmlPropertyIndex *value) {
+  self->sourcePropertyIndex = *value;
+}

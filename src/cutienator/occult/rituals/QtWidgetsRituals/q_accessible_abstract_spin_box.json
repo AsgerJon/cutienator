@@ -168,6 +168,12 @@
     ],
     "ritual_own_ZN26QAccessibleAbstractSpinBox11replaceTextEiiRK7QString": [
       "nothing", "address", "int", "int", "text"
+    ],
+    "ritual_get_26QAccessibleAbstractSpinBox8lineEdit": [
+      "address", "address"
+    ],
+    "ritual_set_26QAccessibleAbstractSpinBox8lineEdit": [
+      "nothing", "address", "address"
     ]
   }
 }

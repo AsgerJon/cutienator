@@ -45,6 +45,30 @@
     ],
     "ritual_take_QRandomAccessAsyncFileBackend": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_29QRandomAccessAsyncFileBackend10m_filePath": [
+      "text", "address"
+    ],
+    "ritual_set_29QRandomAccessAsyncFileBackend10m_filePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_29QRandomAccessAsyncFileBackend7m_owner": [
+      "address", "address"
+    ],
+    "ritual_set_29QRandomAccessAsyncFileBackend7m_owner": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QRandomAccessAsyncFileBackend10m_openMode": [
+      "int", "address"
+    ],
+    "ritual_set_29QRandomAccessAsyncFileBackend10m_openMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QRandomAccessAsyncFileBackend11m_fileState": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_29QRandomAccessAsyncFileBackend11m_fileState": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

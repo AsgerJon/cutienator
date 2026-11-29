@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +55,9 @@ class QSGNodeDumper(QSGNodeVisitor):
 
   Every function of Qt's QSGNodeDumper that has a ritual and that Python can
   call so far, 3 names in all: 'dump', 'visitNode', 'visitChildren'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSGNodeDumper that Python can read are attributes, 1 in all: 'm_indent';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,6 +123,12 @@ class QSGNodeDumper(QSGNodeVisitor):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGNodeDumper, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_indent = Field()
 
   #  Virtual Variables
 
@@ -125,9 +136,28 @@ class QSGNodeDumper(QSGNodeVisitor):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_indent.GET
+  def _getM_indent(self) -> int:
+    """
+    Reads Qt's data member 'int QSGNodeDumper::m_indent'.
+    """
+    #  reads the data member int QSGNodeDumper::m_indent
+    return self.uglySide.call('ritual_get_13QSGNodeDumper8m_indent')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_indent.SET
+  def _setM_indent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGNodeDumper::m_indent'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_indent', value, int)
+    #  writes the data member int QSGNodeDumper::m_indent
+    self.uglySide.call('ritual_set_13QSGNodeDumper8m_indent', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,6 +166,17 @@ class QSGNodeDumper(QSGNodeVisitor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSGNodeDumper:
+    """
+    Gives a new QSGNodeDumper made by Qt's copy constructor: a C++
+    QSGNodeDumper of its own, which Python owns, holding what this one holds.
+    """
+    return QSGNodeDumper(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGNodeDumper:
+    """As '__copy__': C++ copies a QSGNodeDumper whole."""
+    return QSGNodeDumper(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +193,26 @@ class QSGNodeDumper(QSGNodeVisitor):
     #  QSGNodeDumper::QSGNodeDumper()
     self._noteCreation(QSGNodeDumper, lambda: Rituals.call(
         'ritual_ZN13QSGNodeDumperC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGNodeDumper) -> None:
+    """
+    Notes what was given, for Qt's 'QSGNodeDumper::QSGNodeDumper(const
+    QSGNodeDumper &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgnodedumper.html#QSGNodeDumper
+
+    Parameters
+    ----------
+
+    other : QSGNodeDumper
+      Passed on as a value: Qt reads the C++ QSGNodeDumper, which stays
+      Python's own.
+    """
+    #  QSGNodeDumper::QSGNodeDumper(const QSGNodeDumper &other)
+    self._noteCreation(QSGNodeDumper, lambda: Rituals.call(
+        'ritual_ZN13QSGNodeDumperC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

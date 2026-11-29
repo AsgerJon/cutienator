@@ -15,6 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from . import QQuickItemDelegatePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -37,9 +42,10 @@ class QQuickTableViewDelegatePrivate(QQuickItemDelegatePrivate):
   -----------
 
   Every function of Qt's QQuickTableViewDelegatePrivate that has a ritual and
-  that Python can call so far, 2 names in all: 'q_func', 'defaultPalette'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that Python can call so far, 2 names in all: 'q_func', 'defaultPalette'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickTableViewDelegatePrivate that Python can read are attributes, 3 in
+  all: 'current', 'selected', 'editing'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,12 +90,50 @@ class QQuickTableViewDelegatePrivate(QQuickItemDelegatePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTableViewDelegatePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  current = Field()
+  selected = Field()
+  editing = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @current.GET
+  def _getCurrent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTableViewDelegatePrivate::current'.
+    """
+    #  reads the data member bool QQuickTableViewDelegatePrivate::current
+    return self.uglySide.call(
+        'ritual_get_30QQuickTableViewDelegatePrivate7current',
+    )
+
+  @selected.GET
+  def _getSelected(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTableViewDelegatePrivate::selected'.
+    """
+    #  reads the data member bool QQuickTableViewDelegatePrivate::selected
+    return self.uglySide.call(
+        'ritual_get_30QQuickTableViewDelegatePrivate8selected',
+    )
+
+  @editing.GET
+  def _getEditing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTableViewDelegatePrivate::editing'.
+    """
+    #  reads the data member bool QQuickTableViewDelegatePrivate::editing
+    return self.uglySide.call(
+        'ritual_get_30QQuickTableViewDelegatePrivate7editing',
+    )
 
   def defaultPalette(self) -> QPalette:
     """
@@ -118,6 +162,45 @@ class QQuickTableViewDelegatePrivate(QQuickItemDelegatePrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @current.SET
+  def _setCurrent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTableViewDelegatePrivate::current'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('current', value, bool)
+    #  writes the data member bool QQuickTableViewDelegatePrivate::current
+    self.uglySide.call(
+        'ritual_set_30QQuickTableViewDelegatePrivate7current', value,
+    )
+
+  @selected.SET
+  def _setSelected(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTableViewDelegatePrivate::selected'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('selected', value, bool)
+    #  writes the data member bool QQuickTableViewDelegatePrivate::selected
+    self.uglySide.call(
+        'ritual_set_30QQuickTableViewDelegatePrivate8selected', value,
+    )
+
+  @editing.SET
+  def _setEditing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTableViewDelegatePrivate::editing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('editing', value, bool)
+    #  writes the data member bool QQuickTableViewDelegatePrivate::editing
+    self.uglySide.call(
+        'ritual_set_30QQuickTableViewDelegatePrivate7editing', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,6 +212,21 @@ class QQuickTableViewDelegatePrivate(QQuickItemDelegatePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTableViewDelegatePrivate::QQuickTableViewDelegatePrivate()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktableviewdelegateprivate.html
+    """
+    #  QQuickTableViewDelegatePrivate::QQuickTableViewDelegatePrivate()
+    self._noteCreation(QQuickTableViewDelegatePrivate, lambda: Rituals.call(
+        'ritual_ZN30QQuickTableViewDelegatePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

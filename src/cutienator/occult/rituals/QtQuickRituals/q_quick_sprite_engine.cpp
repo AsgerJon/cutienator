@@ -496,3 +496,73 @@ void ritual_drop_QQuickSpriteEngine__QQmlListProperty_QQuickSprite(
 
 #endif  // QT_CONFIG(quick_sprite)
 #endif  // QT_CONFIG(quick_sprite)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_sprite)
+#if QT_CONFIG(quick_sprite)
+
+//  reads the data member QList<QQuickSprite *> QQuickSpriteEngine::m_sprites
+extern "C" Q_DECL_EXPORT
+QList<QQuickSprite *> *ritual_get_18QQuickSpriteEngine9m_sprites(
+    QQuickSpriteEngine *self) {
+  return &self->m_sprites;
+}
+
+//  writes the data member QList<QQuickSprite *>
+//      QQuickSpriteEngine::m_sprites
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickSpriteEngine9m_sprites(
+    QQuickSpriteEngine *self,
+    const QList<QQuickSprite *> *value) {
+  self->m_sprites = *value;
+}
+
+//  reads the data member bool QQuickSpriteEngine::m_startedImageAssembly
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickSpriteEngine22m_startedImageAssembly(
+    QQuickSpriteEngine *self) {
+  return self->m_startedImageAssembly;
+}
+
+//  writes the data member bool QQuickSpriteEngine::m_startedImageAssembly
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickSpriteEngine22m_startedImageAssembly(
+    QQuickSpriteEngine *self,
+    bool value) {
+  self->m_startedImageAssembly = value;
+}
+
+//  reads the data member bool QQuickSpriteEngine::m_loaded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickSpriteEngine8m_loaded(QQuickSpriteEngine *self) {
+  return self->m_loaded;
+}
+
+//  writes the data member bool QQuickSpriteEngine::m_loaded
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickSpriteEngine8m_loaded(
+    QQuickSpriteEngine *self,
+    bool value) {
+  self->m_loaded = value;
+}
+
+//  reads the data member bool QQuickSpriteEngine::m_errorsPrinted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickSpriteEngine15m_errorsPrinted(
+    QQuickSpriteEngine *self) {
+  return self->m_errorsPrinted;
+}
+
+//  writes the data member bool QQuickSpriteEngine::m_errorsPrinted
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickSpriteEngine15m_errorsPrinted(
+    QQuickSpriteEngine *self,
+    bool value) {
+  self->m_errorsPrinted = value;
+}
+
+#endif  // QT_CONFIG(quick_sprite)
+#endif  // QT_CONFIG(quick_sprite)

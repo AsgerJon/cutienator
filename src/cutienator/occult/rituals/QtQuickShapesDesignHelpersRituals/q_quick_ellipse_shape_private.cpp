@@ -551,3 +551,99 @@ bool ritual_take_QQuickEllipseShapePrivate(
     void *call) {
   return static_cast<CuteQQuickEllipseShapePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickShapePath * QQuickEllipseShapePrivate::path
+extern "C" Q_DECL_EXPORT
+QQuickShapePath *ritual_get_25QQuickEllipseShapePrivate4path(
+    QQuickEllipseShapePrivate *self) {
+  return self->path;
+}
+
+//  writes the data member QQuickShapePath * QQuickEllipseShapePrivate::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickEllipseShapePrivate4path(
+    QQuickEllipseShapePrivate *self,
+    QQuickShapePath *value) {
+  self->path = value;
+}
+
+//  reads the data member qreal QQuickEllipseShapePrivate::startAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickEllipseShapePrivate10startAngle(
+    QQuickEllipseShapePrivate *self) {
+  return self->startAngle;
+}
+
+//  writes the data member qreal QQuickEllipseShapePrivate::startAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickEllipseShapePrivate10startAngle(
+    QQuickEllipseShapePrivate *self,
+    qreal value) {
+  self->startAngle = value;
+}
+
+//  reads the data member qreal QQuickEllipseShapePrivate::sweepAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickEllipseShapePrivate10sweepAngle(
+    QQuickEllipseShapePrivate *self) {
+  return self->sweepAngle;
+}
+
+//  writes the data member qreal QQuickEllipseShapePrivate::sweepAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickEllipseShapePrivate10sweepAngle(
+    QQuickEllipseShapePrivate *self,
+    qreal value) {
+  self->sweepAngle = value;
+}
+
+//  reads the data member qreal QQuickEllipseShapePrivate::innerArcRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickEllipseShapePrivate13innerArcRatio(
+    QQuickEllipseShapePrivate *self) {
+  return self->innerArcRatio;
+}
+
+//  writes the data member qreal QQuickEllipseShapePrivate::innerArcRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickEllipseShapePrivate13innerArcRatio(
+    QQuickEllipseShapePrivate *self,
+    qreal value) {
+  self->innerArcRatio = value;
+}
+
+//  reads the data member qreal QQuickEllipseShapePrivate::cornerRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickEllipseShapePrivate12cornerRadius(
+    QQuickEllipseShapePrivate *self) {
+  return self->cornerRadius;
+}
+
+//  writes the data member qreal QQuickEllipseShapePrivate::cornerRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickEllipseShapePrivate12cornerRadius(
+    QQuickEllipseShapePrivate *self,
+    qreal value) {
+  self->cornerRadius = value;
+}
+
+//  reads the data member QQuickEllipseShape::BorderMode
+//      QQuickEllipseShapePrivate::borderMode
+extern "C" Q_DECL_EXPORT
+QQuickEllipseShape::BorderMode ritual_get_25QQuickEllipseShapePrivate10borderMode(
+    QQuickEllipseShapePrivate *self) {
+  return self->borderMode;
+}
+
+//  writes the data member QQuickEllipseShape::BorderMode
+//      QQuickEllipseShapePrivate::borderMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickEllipseShapePrivate10borderMode(
+    QQuickEllipseShapePrivate *self,
+    QQuickEllipseShape::BorderMode value) {
+  self->borderMode = value;
+}

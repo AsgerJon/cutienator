@@ -11,6 +11,8 @@
     "ritual_ZN22QQmlQVariantMapForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QQmlQVariantMapForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN22QQmlQVariantMapForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN22QQmlQVariantMapForeignC1Ev": ["address"],
+    "ritual_ZN22QQmlQVariantMapForeignC1ERKS_": ["address", "address"]
   }
 }

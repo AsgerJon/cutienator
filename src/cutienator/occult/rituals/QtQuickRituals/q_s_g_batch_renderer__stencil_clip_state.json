@@ -8,6 +8,36 @@
     "ritual_ZN16QSGBatchRenderer16StencilClipStateC1Ev": ["address"],
     "ritual_ZN16QSGBatchRenderer16StencilClipState5resetEv": [
       "nothing", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer16StencilClipState19updateStencilBuffer": [
+      "bool", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer16StencilClipState19updateStencilBuffer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSGBatchRenderer16StencilClipState3srb": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer16StencilClipState3srb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer16StencilClipState4vbuf": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer16StencilClipState4vbuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer16StencilClipState4ibuf": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer16StencilClipState4ibuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer16StencilClipState4ubuf": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer16StencilClipState4ubuf": [
+      "nothing", "address", "address"
     ]
   }
 }

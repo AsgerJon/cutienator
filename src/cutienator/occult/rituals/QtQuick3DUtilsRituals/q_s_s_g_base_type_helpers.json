@@ -51,6 +51,7 @@
     "ritual_ZN19QSSGBaseTypeHelpers15indexOfCubeFaceE25QSSGRenderTextureCubeFace": [
       "unsigned char", "unsigned char"
     ],
-    "ritual_ZN19QSSGBaseTypeHelpersD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSSGBaseTypeHelpersD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSSGBaseTypeHelpersC1ERKS_": ["address", "address"]
   }
 }

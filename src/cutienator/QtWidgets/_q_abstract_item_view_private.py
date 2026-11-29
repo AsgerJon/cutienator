@@ -16,9 +16,11 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QItemSelectionModel, QList
+from ..QtCore import Qt, QItemSelectionModel, QList, QMetaObject
 from . import QAbstractItemView, QAbstractScrollAreaPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -63,7 +65,7 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   -----------
 
   Every function of Qt's QAbstractItemViewPrivate that has a ritual and that
-  Python can call so far, 72 names in all: 'q_func', 'init', 'rowsRemoved',
+  Python can call so far, 73 names in all: 'q_func', 'init', 'rowsRemoved',
   'rowsInserted', 'columnsAboutToBeRemoved', 'columnsRemoved',
   'columnsInserted', 'modelDestroyed', 'layoutChanged', 'rowsMoved',
   'columnsMoved', 'intersectedRect', 'headerDataChanged',
@@ -81,11 +83,29 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   'editorForIndex', 'hasEditor', 'indexForEditor', 'addEditor',
   'removeEditor', 'isAnimating', 'isIndexValid', 'isIndexSelectable',
   'isIndexEnabled', 'isIndexDropEnabled', 'isIndexDragEnabled',
-  'selectionAllowed', 'accessibleChildIndex', 'contentsOffset',
-  'delegateRefCount', 'isPersistent', 'selectedDraggableIndexes',
-  'maybeStartDrag', 'doDelayedReset', 'visualRect', 'delegateForIndex'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'selectionAllowed', 'accessibleChildIndex', 'updateItemAccessibility',
+  'contentsOffset', 'delegateRefCount', 'isPersistent',
+  'selectedDraggableIndexes', 'maybeStartDrag', 'doDelayedReset',
+  'visualRect', 'delegateForIndex'. None can be made from Python: one comes
+  out of a function of another class that gives one back. The data members of
+  Qt's QAbstractItemViewPrivate that Python can read are attributes, 55 in
+  all: 'model', 'ctrlDragSelectionFlag', 'noSelectionOnMousePress',
+  'selectionMode', 'selectionBehavior', 'currentlyCommittingEditor',
+  'lastEditedIndex', 'pressClosedEditor', 'waitForIMCommit', 'enteredIndex',
+  'pressedIndex', 'currentSelectionStartIndex', 'pressedModifiers',
+  'pressedPosition', 'draggedPosition', 'pressedAlreadySelected',
+  'releaseFromDoubleClick', 'viewportEnteredNeeded', 'editTriggers',
+  'lastTrigger', 'root', 'hover', 'tabKeyNavigation', 'showDropIndicator',
+  'dropIndicatorRect', 'dragEnabled', 'dragDropMode', 'overwrite',
+  'dropEventMoved', 'defaultDropAction', 'keyboardInput',
+  'keyboardInputTime', 'keyboardSearchFlags', 'autoScroll',
+  'autoScrollMargin', 'autoScrollCount', 'shouldScrollToCurrentOnShow',
+  'shouldClearStatusTip', 'alternatingColors', 'iconSize', 'textElideMode',
+  'updateRegion', 'scrollDelayOffset', 'verticalScrollMode',
+  'horizontalScrollMode', 'oldSelection', 'oldCurrent', 'currentIndexSet',
+  'wrapItemText', 'delayedPendingLayout', 'moveCursorUpdatedView',
+  'verticalScrollModeSet', 'horizontalScrollModeSet', 'updateThreshold',
+  'scollerConnection'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,9 +120,16 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     const QModelIndex &idx) const': gives the enum
     'QAbstractItemView::DropIndicatorPosition', whose class cannot be named
     here.
-  - Qt's 'void QAbstractItemViewPrivate::updateItemAccessibility(const
-    QModelIndex &index, const QList<int> &roles)': names 'QList<int>', which
-    has no cute class yet.
+  - Qt's 'reads the data member QAbstractItemView::State
+    QAbstractItemViewPrivate::state': gives the enum
+    'QAbstractItemView::State', whose class cannot be named here.
+  - Qt's 'reads the data member QAbstractItemView::State
+    QAbstractItemViewPrivate::stateBeforeAnimation': gives the enum
+    'QAbstractItemView::State', whose class cannot be named here.
+  - Qt's 'reads the data member QAbstractItemView::DropIndicatorPosition
+    QAbstractItemViewPrivate::dropIndicatorPosition': gives the enum
+    'QAbstractItemView::DropIndicatorPosition', whose class cannot be named
+    here.
 
   What has no ritual
   ------------------
@@ -124,9 +151,8 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   - Python never removes the C++ QAbstractItemViewPrivate.
   - Each name of Qt's QAbstractItemViewPrivate that has no cute function yet,
     '__init__', 'connectDelegate', 'delegateSizeHintChanged',
-    'disconnectAll', 'disconnectDelegate', 'position',
-    'updateItemAccessibility', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'disconnectAll', 'disconnectDelegate', 'position', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,12 +335,768 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractItemViewPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  model = Field()
+  ctrlDragSelectionFlag = Field()
+  noSelectionOnMousePress = Field()
+  selectionMode = Field()
+  selectionBehavior = Field()
+  currentlyCommittingEditor = Field()
+  lastEditedIndex = Field()
+  pressClosedEditor = Field()
+  waitForIMCommit = Field()
+  enteredIndex = Field()
+  pressedIndex = Field()
+  currentSelectionStartIndex = Field()
+  pressedModifiers = Field()
+  pressedPosition = Field()
+  draggedPosition = Field()
+  pressedAlreadySelected = Field()
+  releaseFromDoubleClick = Field()
+  viewportEnteredNeeded = Field()
+  editTriggers = Field()
+  lastTrigger = Field()
+  root = Field()
+  hover = Field()
+  tabKeyNavigation = Field()
+  showDropIndicator = Field()
+  dropIndicatorRect = Field()
+  dragEnabled = Field()
+  dragDropMode = Field()
+  overwrite = Field()
+  dropEventMoved = Field()
+  defaultDropAction = Field()
+  keyboardInput = Field()
+  keyboardInputTime = Field()
+  keyboardSearchFlags = Field()
+  autoScroll = Field()
+  autoScrollMargin = Field()
+  autoScrollCount = Field()
+  shouldScrollToCurrentOnShow = Field()
+  shouldClearStatusTip = Field()
+  alternatingColors = Field()
+  iconSize = Field()
+  textElideMode = Field()
+  updateRegion = Field()
+  scrollDelayOffset = Field()
+  verticalScrollMode = Field()
+  horizontalScrollMode = Field()
+  oldSelection = Field()
+  oldCurrent = Field()
+  currentIndexSet = Field()
+  wrapItemText = Field()
+  delayedPendingLayout = Field()
+  moveCursorUpdatedView = Field()
+  verticalScrollModeSet = Field()
+  horizontalScrollModeSet = Field()
+  updateThreshold = Field()
+  scollerConnection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.GET
+  def _getModel(self) -> Optional[QAbstractItemModel]:
+    """
+    Reads Qt's data member 'QAbstractItemModel *
+    QAbstractItemViewPrivate::model'.
+    """
+    #  reads the data member QAbstractItemModel *
+    #      QAbstractItemViewPrivate::model
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate5model',
+    )
+    from ..QtCore import QAbstractItemModel
+    return QAbstractItemModel._cuteAt(address)
+
+  @ctrlDragSelectionFlag.GET
+  def _getCtrlDragSelectionFlag(self) -> QItemSelectionModel.SelectionFlag:
+    """
+    Reads Qt's data member 'QItemSelectionModel::SelectionFlag
+    QAbstractItemViewPrivate::ctrlDragSelectionFlag'.
+    """
+    #  reads the data member QItemSelectionModel::SelectionFlag
+    #      QAbstractItemViewPrivate::ctrlDragSelectionFlag
+    return QItemSelectionModel.SelectionFlag(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate21ctrlDragSelectionFlag',
+    ))
+
+  @noSelectionOnMousePress.GET
+  def _getNoSelectionOnMousePress(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractItemViewPrivate::noSelectionOnMousePress'.
+    """
+    #  reads the data member bool
+    #      QAbstractItemViewPrivate::noSelectionOnMousePress
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate23noSelectionOnMousePress',
+    )
+
+  @selectionMode.GET
+  def _getSelectionMode(self) -> QAbstractItemView.SelectionMode:
+    """
+    Reads Qt's data member 'QAbstractItemView::SelectionMode
+    QAbstractItemViewPrivate::selectionMode'.
+    """
+    #  reads the data member QAbstractItemView::SelectionMode
+    #      QAbstractItemViewPrivate::selectionMode
+    return QAbstractItemView.SelectionMode(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate13selectionMode',
+    ))
+
+  @selectionBehavior.GET
+  def _getSelectionBehavior(self) -> QAbstractItemView.SelectionBehavior:
+    """
+    Reads Qt's data member 'QAbstractItemView::SelectionBehavior
+    QAbstractItemViewPrivate::selectionBehavior'.
+    """
+    #  reads the data member QAbstractItemView::SelectionBehavior
+    #      QAbstractItemViewPrivate::selectionBehavior
+    return QAbstractItemView.SelectionBehavior(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate17selectionBehavior',
+    ))
+
+  @currentlyCommittingEditor.GET
+  def _getCurrentlyCommittingEditor(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    QAbstractItemViewPrivate::currentlyCommittingEditor'.
+    """
+    #  reads the data member QWidget *
+    #      QAbstractItemViewPrivate::currentlyCommittingEditor
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate25currentlyCommittingEditor',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @lastEditedIndex.GET
+  def _getLastEditedIndex(self) -> QPersistentModelIndex:
+    """
+    Reads Qt's data member 'QPersistentModelIndex
+    QAbstractItemViewPrivate::lastEditedIndex' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstractItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPersistentModelIndex
+    #      QAbstractItemViewPrivate::lastEditedIndex
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate15lastEditedIndex',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QPersistentModelIndex._cuteInside(address, self)
+
+  @pressClosedEditor.GET
+  def _getPressClosedEditor(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractItemViewPrivate::pressClosedEditor'.
+    """
+    #  reads the data member bool QAbstractItemViewPrivate::pressClosedEditor
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate17pressClosedEditor',
+    )
+
+  @waitForIMCommit.GET
+  def _getWaitForIMCommit(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractItemViewPrivate::waitForIMCommit'.
+    """
+    #  reads the data member bool QAbstractItemViewPrivate::waitForIMCommit
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate15waitForIMCommit',
+    )
+
+  @enteredIndex.GET
+  def _getEnteredIndex(self) -> QPersistentModelIndex:
+    """
+    Reads Qt's data member 'QPersistentModelIndex
+    QAbstractItemViewPrivate::enteredIndex' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstractItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPersistentModelIndex
+    #      QAbstractItemViewPrivate::enteredIndex
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate12enteredIndex',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QPersistentModelIndex._cuteInside(address, self)
+
+  @pressedIndex.GET
+  def _getPressedIndex(self) -> QPersistentModelIndex:
+    """
+    Reads Qt's data member 'QPersistentModelIndex
+    QAbstractItemViewPrivate::pressedIndex' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstractItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPersistentModelIndex
+    #      QAbstractItemViewPrivate::pressedIndex
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate12pressedIndex',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QPersistentModelIndex._cuteInside(address, self)
+
+  @currentSelectionStartIndex.GET
+  def _getCurrentSelectionStartIndex(self) -> QPersistentModelIndex:
+    """
+    Reads Qt's data member 'QPersistentModelIndex
+    QAbstractItemViewPrivate::currentSelectionStartIndex' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QAbstractItemViewPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPersistentModelIndex
+    #      QAbstractItemViewPrivate::currentSelectionStartIndex
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate26currentSelectionStartIndex',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QPersistentModelIndex._cuteInside(address, self)
+
+  @pressedModifiers.GET
+  def _getPressedModifiers(self) -> Qt.KeyboardModifiers:
+    """
+    Reads Qt's data member 'Qt::KeyboardModifiers
+    QAbstractItemViewPrivate::pressedModifiers'.
+    """
+    #  reads the data member Qt::KeyboardModifiers
+    #      QAbstractItemViewPrivate::pressedModifiers
+    return Qt.KeyboardModifiers(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate16pressedModifiers',
+    ))
+
+  @pressedPosition.GET
+  def _getPressedPosition(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QAbstractItemViewPrivate::pressedPosition'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractItemViewPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPoint QAbstractItemViewPrivate::pressedPosition
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate15pressedPosition',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @draggedPosition.GET
+  def _getDraggedPosition(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QAbstractItemViewPrivate::draggedPosition'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractItemViewPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPoint QAbstractItemViewPrivate::draggedPosition
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate15draggedPosition',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @pressedAlreadySelected.GET
+  def _getPressedAlreadySelected(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractItemViewPrivate::pressedAlreadySelected'.
+    """
+    #  reads the data member bool
+    #      QAbstractItemViewPrivate::pressedAlreadySelected
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate22pressedAlreadySelected',
+    )
+
+  @releaseFromDoubleClick.GET
+  def _getReleaseFromDoubleClick(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractItemViewPrivate::releaseFromDoubleClick'.
+    """
+    #  reads the data member bool
+    #      QAbstractItemViewPrivate::releaseFromDoubleClick
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate22releaseFromDoubleClick',
+    )
+
+  @viewportEnteredNeeded.GET
+  def _getViewportEnteredNeeded(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractItemViewPrivate::viewportEnteredNeeded'.
+    """
+    #  reads the data member bool
+    #      QAbstractItemViewPrivate::viewportEnteredNeeded
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate21viewportEnteredNeeded',
+    )
+
+  @editTriggers.GET
+  def _getEditTriggers(self) -> QAbstractItemView.EditTriggers:
+    """
+    Reads Qt's data member 'QAbstractItemView::EditTriggers
+    QAbstractItemViewPrivate::editTriggers'.
+    """
+    #  reads the data member QAbstractItemView::EditTriggers
+    #      QAbstractItemViewPrivate::editTriggers
+    return QAbstractItemView.EditTriggers(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate12editTriggers',
+    ))
+
+  @lastTrigger.GET
+  def _getLastTrigger(self) -> QAbstractItemView.EditTrigger:
+    """
+    Reads Qt's data member 'QAbstractItemView::EditTrigger
+    QAbstractItemViewPrivate::lastTrigger'.
+    """
+    #  reads the data member QAbstractItemView::EditTrigger
+    #      QAbstractItemViewPrivate::lastTrigger
+    return QAbstractItemView.EditTrigger(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate11lastTrigger',
+    ))
+
+  @root.GET
+  def _getRoot(self) -> QPersistentModelIndex:
+    """
+    Reads Qt's data member 'QPersistentModelIndex
+    QAbstractItemViewPrivate::root' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QAbstractItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPersistentModelIndex
+    #      QAbstractItemViewPrivate::root
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate4root',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QPersistentModelIndex._cuteInside(address, self)
+
+  @hover.GET
+  def _getHover(self) -> QPersistentModelIndex:
+    """
+    Reads Qt's data member 'QPersistentModelIndex
+    QAbstractItemViewPrivate::hover' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QAbstractItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPersistentModelIndex
+    #      QAbstractItemViewPrivate::hover
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate5hover',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QPersistentModelIndex._cuteInside(address, self)
+
+  @tabKeyNavigation.GET
+  def _getTabKeyNavigation(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractItemViewPrivate::tabKeyNavigation'.
+    """
+    #  reads the data member bool QAbstractItemViewPrivate::tabKeyNavigation
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate16tabKeyNavigation',
+    )
+
+  @showDropIndicator.GET
+  def _getShowDropIndicator(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractItemViewPrivate::showDropIndicator'.
+    """
+    #  reads the data member bool QAbstractItemViewPrivate::showDropIndicator
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate17showDropIndicator',
+    )
+
+  @dropIndicatorRect.GET
+  def _getDropIndicatorRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    QAbstractItemViewPrivate::dropIndicatorRect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstractItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect
+    #      QAbstractItemViewPrivate::dropIndicatorRect
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate17dropIndicatorRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @dragEnabled.GET
+  def _getDragEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractItemViewPrivate::dragEnabled'.
+    """
+    #  reads the data member bool QAbstractItemViewPrivate::dragEnabled
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate11dragEnabled',
+    )
+
+  @dragDropMode.GET
+  def _getDragDropMode(self) -> QAbstractItemView.DragDropMode:
+    """
+    Reads Qt's data member 'QAbstractItemView::DragDropMode
+    QAbstractItemViewPrivate::dragDropMode'.
+    """
+    #  reads the data member QAbstractItemView::DragDropMode
+    #      QAbstractItemViewPrivate::dragDropMode
+    return QAbstractItemView.DragDropMode(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate12dragDropMode',
+    ))
+
+  @overwrite.GET
+  def _getOverwrite(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractItemViewPrivate::overwrite'.
+    """
+    #  reads the data member bool QAbstractItemViewPrivate::overwrite
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate9overwrite',
+    )
+
+  @dropEventMoved.GET
+  def _getDropEventMoved(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractItemViewPrivate::dropEventMoved'.
+    """
+    #  reads the data member bool QAbstractItemViewPrivate::dropEventMoved
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate14dropEventMoved',
+    )
+
+  @defaultDropAction.GET
+  def _getDefaultDropAction(self) -> Qt.DropAction:
+    """
+    Reads Qt's data member 'Qt::DropAction
+    QAbstractItemViewPrivate::defaultDropAction'.
+    """
+    #  reads the data member Qt::DropAction
+    #      QAbstractItemViewPrivate::defaultDropAction
+    return Qt.DropAction(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate17defaultDropAction',
+    ))
+
+  @keyboardInput.GET
+  def _getKeyboardInput(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractItemViewPrivate::keyboardInput'.
+    """
+    #  reads the data member QString QAbstractItemViewPrivate::keyboardInput
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate13keyboardInput',
+    )
+
+  @keyboardInputTime.GET
+  def _getKeyboardInputTime(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer
+    QAbstractItemViewPrivate::keyboardInputTime' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstractItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QElapsedTimer
+    #      QAbstractItemViewPrivate::keyboardInputTime
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate17keyboardInputTime',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @keyboardSearchFlags.GET
+  def _getKeyboardSearchFlags(self) -> Qt.MatchFlags:
+    """
+    Reads Qt's data member 'Qt::MatchFlags
+    QAbstractItemViewPrivate::keyboardSearchFlags'.
+    """
+    #  reads the data member Qt::MatchFlags
+    #      QAbstractItemViewPrivate::keyboardSearchFlags
+    return Qt.MatchFlags(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate19keyboardSearchFlags',
+    ))
+
+  @autoScroll.GET
+  def _getAutoScroll(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractItemViewPrivate::autoScroll'.
+    """
+    #  reads the data member bool QAbstractItemViewPrivate::autoScroll
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate10autoScroll',
+    )
+
+  @autoScrollMargin.GET
+  def _getAutoScrollMargin(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractItemViewPrivate::autoScrollMargin'.
+    """
+    #  reads the data member int QAbstractItemViewPrivate::autoScrollMargin
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate16autoScrollMargin',
+    )
+
+  @autoScrollCount.GET
+  def _getAutoScrollCount(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractItemViewPrivate::autoScrollCount'.
+    """
+    #  reads the data member int QAbstractItemViewPrivate::autoScrollCount
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate15autoScrollCount',
+    )
+
+  @shouldScrollToCurrentOnShow.GET
+  def _getShouldScrollToCurrentOnShow(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractItemViewPrivate::shouldScrollToCurrentOnShow'.
+    """
+    #  reads the data member bool
+    #      QAbstractItemViewPrivate::shouldScrollToCurrentOnShow
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate27shouldScrollToCurrentOnShow',
+    )
+
+  @shouldClearStatusTip.GET
+  def _getShouldClearStatusTip(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractItemViewPrivate::shouldClearStatusTip'.
+    """
+    #  reads the data member bool
+    #      QAbstractItemViewPrivate::shouldClearStatusTip
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate20shouldClearStatusTip',
+    )
+
+  @alternatingColors.GET
+  def _getAlternatingColors(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractItemViewPrivate::alternatingColors'.
+    """
+    #  reads the data member bool QAbstractItemViewPrivate::alternatingColors
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate17alternatingColors',
+    )
+
+  @iconSize.GET
+  def _getIconSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QAbstractItemViewPrivate::iconSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractItemViewPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QAbstractItemViewPrivate::iconSize
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate8iconSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @textElideMode.GET
+  def _getTextElideMode(self) -> Qt.TextElideMode:
+    """
+    Reads Qt's data member 'Qt::TextElideMode
+    QAbstractItemViewPrivate::textElideMode'.
+    """
+    #  reads the data member Qt::TextElideMode
+    #      QAbstractItemViewPrivate::textElideMode
+    return Qt.TextElideMode(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate13textElideMode',
+    ))
+
+  @updateRegion.GET
+  def _getUpdateRegion(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QAbstractItemViewPrivate::updateRegion'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractItemViewPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRegion QAbstractItemViewPrivate::updateRegion
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate12updateRegion',
+    )
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @scrollDelayOffset.GET
+  def _getScrollDelayOffset(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    QAbstractItemViewPrivate::scrollDelayOffset' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstractItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      QAbstractItemViewPrivate::scrollDelayOffset
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate17scrollDelayOffset',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @verticalScrollMode.GET
+  def _getVerticalScrollMode(self) -> QAbstractItemView.ScrollMode:
+    """
+    Reads Qt's data member 'QAbstractItemView::ScrollMode
+    QAbstractItemViewPrivate::verticalScrollMode'.
+    """
+    #  reads the data member QAbstractItemView::ScrollMode
+    #      QAbstractItemViewPrivate::verticalScrollMode
+    return QAbstractItemView.ScrollMode(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate18verticalScrollMode',
+    ))
+
+  @horizontalScrollMode.GET
+  def _getHorizontalScrollMode(self) -> QAbstractItemView.ScrollMode:
+    """
+    Reads Qt's data member 'QAbstractItemView::ScrollMode
+    QAbstractItemViewPrivate::horizontalScrollMode'.
+    """
+    #  reads the data member QAbstractItemView::ScrollMode
+    #      QAbstractItemViewPrivate::horizontalScrollMode
+    return QAbstractItemView.ScrollMode(self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate20horizontalScrollMode',
+    ))
+
+  @oldSelection.GET
+  def _getOldSelection(self) -> QItemSelection:
+    """
+    Reads Qt's data member 'QItemSelection
+    QAbstractItemViewPrivate::oldSelection' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstractItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QItemSelection
+    #      QAbstractItemViewPrivate::oldSelection
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate12oldSelection',
+    )
+    from ..QtCore import QItemSelection
+    return QItemSelection._cuteInside(address, self)
+
+  @oldCurrent.GET
+  def _getOldCurrent(self) -> QModelIndex:
+    """
+    Reads Qt's data member 'QModelIndex QAbstractItemViewPrivate::oldCurrent'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractItemViewPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QModelIndex QAbstractItemViewPrivate::oldCurrent
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate10oldCurrent',
+    )
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteInside(address, self)
+
+  @currentIndexSet.GET
+  def _getCurrentIndexSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractItemViewPrivate::currentIndexSet'.
+    """
+    #  reads the data member bool QAbstractItemViewPrivate::currentIndexSet
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate15currentIndexSet',
+    )
+
+  @wrapItemText.GET
+  def _getWrapItemText(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractItemViewPrivate::wrapItemText'.
+    """
+    #  reads the data member bool QAbstractItemViewPrivate::wrapItemText
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate12wrapItemText',
+    )
+
+  @delayedPendingLayout.GET
+  def _getDelayedPendingLayout(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractItemViewPrivate::delayedPendingLayout'.
+    """
+    #  reads the data member bool
+    #      QAbstractItemViewPrivate::delayedPendingLayout
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate20delayedPendingLayout',
+    )
+
+  @moveCursorUpdatedView.GET
+  def _getMoveCursorUpdatedView(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractItemViewPrivate::moveCursorUpdatedView'.
+    """
+    #  reads the data member bool
+    #      QAbstractItemViewPrivate::moveCursorUpdatedView
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate21moveCursorUpdatedView',
+    )
+
+  @verticalScrollModeSet.GET
+  def _getVerticalScrollModeSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractItemViewPrivate::verticalScrollModeSet'.
+    """
+    #  reads the data member bool
+    #      QAbstractItemViewPrivate::verticalScrollModeSet
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate21verticalScrollModeSet',
+    )
+
+  @horizontalScrollModeSet.GET
+  def _getHorizontalScrollModeSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractItemViewPrivate::horizontalScrollModeSet'.
+    """
+    #  reads the data member bool
+    #      QAbstractItemViewPrivate::horizontalScrollModeSet
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate23horizontalScrollModeSet',
+    )
+
+  @updateThreshold.GET
+  def _getUpdateThreshold(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractItemViewPrivate::updateThreshold'.
+    """
+    #  reads the data member int QAbstractItemViewPrivate::updateThreshold
+    return self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate15updateThreshold',
+    )
+
+  @scollerConnection.GET
+  def _getScollerConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QAbstractItemViewPrivate::scollerConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstractItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QAbstractItemViewPrivate::scollerConnection
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate17scollerConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
 
   @overload(QRect, QModelIndex, QModelIndex)
   def intersectedRect(
@@ -1179,6 +1961,881 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.SET
+  def _setModel(self, value: QAbstractItemModel) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemModel *
+    QAbstractItemViewPrivate::model'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QAbstractItemModel
+    if not isinstance(value, (QAbstractItemModel, NoneType)):
+      raise TypeException('model', value, QAbstractItemModel, NoneType)
+    #  writes the data member QAbstractItemModel *
+    #      QAbstractItemViewPrivate::model
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate5model',
+        self._addressOf(value),
+    )
+
+  @ctrlDragSelectionFlag.SET
+  def _setCtrlDragSelectionFlag(
+      self,
+      value: QItemSelectionModel.SelectionFlag,
+  ) -> None:
+    """
+    Writes Qt's data member 'QItemSelectionModel::SelectionFlag
+    QAbstractItemViewPrivate::ctrlDragSelectionFlag'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QItemSelectionModel.SelectionFlag):
+      raise TypeException(
+          'ctrlDragSelectionFlag', value, QItemSelectionModel.SelectionFlag)
+    #  writes the data member QItemSelectionModel::SelectionFlag
+    #      QAbstractItemViewPrivate::ctrlDragSelectionFlag
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate21ctrlDragSelectionFlag',
+        value.value,
+    )
+
+  @noSelectionOnMousePress.SET
+  def _setNoSelectionOnMousePress(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractItemViewPrivate::noSelectionOnMousePress'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('noSelectionOnMousePress', value, bool)
+    #  writes the data member bool
+    #      QAbstractItemViewPrivate::noSelectionOnMousePress
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate23noSelectionOnMousePress',
+        value,
+    )
+
+  @selectionMode.SET
+  def _setSelectionMode(
+      self,
+      value: QAbstractItemView.SelectionMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemView::SelectionMode
+    QAbstractItemViewPrivate::selectionMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractItemView.SelectionMode):
+      raise TypeException(
+          'selectionMode', value, QAbstractItemView.SelectionMode)
+    #  writes the data member QAbstractItemView::SelectionMode
+    #      QAbstractItemViewPrivate::selectionMode
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate13selectionMode', value.value,
+    )
+
+  @selectionBehavior.SET
+  def _setSelectionBehavior(
+      self,
+      value: QAbstractItemView.SelectionBehavior,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemView::SelectionBehavior
+    QAbstractItemViewPrivate::selectionBehavior'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractItemView.SelectionBehavior):
+      raise TypeException(
+          'selectionBehavior', value, QAbstractItemView.SelectionBehavior)
+    #  writes the data member QAbstractItemView::SelectionBehavior
+    #      QAbstractItemViewPrivate::selectionBehavior
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate17selectionBehavior',
+        value.value,
+    )
+
+  @currentlyCommittingEditor.SET
+  def _setCurrentlyCommittingEditor(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    QAbstractItemViewPrivate::currentlyCommittingEditor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException(
+          'currentlyCommittingEditor', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      QAbstractItemViewPrivate::currentlyCommittingEditor
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate25currentlyCommittingEditor',
+        self._addressOf(value),
+    )
+
+  @lastEditedIndex.SET
+  def _setLastEditedIndex(self, value: QPersistentModelIndex) -> None:
+    """
+    Writes Qt's data member 'QPersistentModelIndex
+    QAbstractItemViewPrivate::lastEditedIndex'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if not isinstance(value, QPersistentModelIndex):
+      raise TypeException('lastEditedIndex', value, QPersistentModelIndex)
+    #  writes the data member QPersistentModelIndex
+    #      QAbstractItemViewPrivate::lastEditedIndex
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate15lastEditedIndex',
+        self._valueOf(value),
+    )
+
+  @pressClosedEditor.SET
+  def _setPressClosedEditor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractItemViewPrivate::pressClosedEditor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pressClosedEditor', value, bool)
+    #  writes the data member bool
+    #      QAbstractItemViewPrivate::pressClosedEditor
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate17pressClosedEditor', value,
+    )
+
+  @waitForIMCommit.SET
+  def _setWaitForIMCommit(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractItemViewPrivate::waitForIMCommit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('waitForIMCommit', value, bool)
+    #  writes the data member bool QAbstractItemViewPrivate::waitForIMCommit
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate15waitForIMCommit', value,
+    )
+
+  @enteredIndex.SET
+  def _setEnteredIndex(self, value: QPersistentModelIndex) -> None:
+    """
+    Writes Qt's data member 'QPersistentModelIndex
+    QAbstractItemViewPrivate::enteredIndex'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if not isinstance(value, QPersistentModelIndex):
+      raise TypeException('enteredIndex', value, QPersistentModelIndex)
+    #  writes the data member QPersistentModelIndex
+    #      QAbstractItemViewPrivate::enteredIndex
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate12enteredIndex',
+        self._valueOf(value),
+    )
+
+  @pressedIndex.SET
+  def _setPressedIndex(self, value: QPersistentModelIndex) -> None:
+    """
+    Writes Qt's data member 'QPersistentModelIndex
+    QAbstractItemViewPrivate::pressedIndex'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if not isinstance(value, QPersistentModelIndex):
+      raise TypeException('pressedIndex', value, QPersistentModelIndex)
+    #  writes the data member QPersistentModelIndex
+    #      QAbstractItemViewPrivate::pressedIndex
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate12pressedIndex',
+        self._valueOf(value),
+    )
+
+  @currentSelectionStartIndex.SET
+  def _setCurrentSelectionStartIndex(
+      self,
+      value: QPersistentModelIndex,
+  ) -> None:
+    """
+    Writes Qt's data member 'QPersistentModelIndex
+    QAbstractItemViewPrivate::currentSelectionStartIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if not isinstance(value, QPersistentModelIndex):
+      raise TypeException(
+          'currentSelectionStartIndex', value, QPersistentModelIndex)
+    #  writes the data member QPersistentModelIndex
+    #      QAbstractItemViewPrivate::currentSelectionStartIndex
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate26currentSelectionStartIndex',
+        self._valueOf(value),
+    )
+
+  @pressedModifiers.SET
+  def _setPressedModifiers(self, value: Qt.KeyboardModifiers) -> None:
+    """
+    Writes Qt's data member 'Qt::KeyboardModifiers
+    QAbstractItemViewPrivate::pressedModifiers'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.KeyboardModifiers):
+      raise TypeException('pressedModifiers', value, Qt.KeyboardModifiers)
+    #  writes the data member Qt::KeyboardModifiers
+    #      QAbstractItemViewPrivate::pressedModifiers
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate16pressedModifiers',
+        value.value,
+    )
+
+  @pressedPosition.SET
+  def _setPressedPosition(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QAbstractItemViewPrivate::pressedPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('pressedPosition', value, QPoint)
+    #  writes the data member QPoint
+    #      QAbstractItemViewPrivate::pressedPosition
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate15pressedPosition',
+        self._valueOf(value),
+    )
+
+  @draggedPosition.SET
+  def _setDraggedPosition(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QAbstractItemViewPrivate::draggedPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('draggedPosition', value, QPoint)
+    #  writes the data member QPoint
+    #      QAbstractItemViewPrivate::draggedPosition
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate15draggedPosition',
+        self._valueOf(value),
+    )
+
+  @pressedAlreadySelected.SET
+  def _setPressedAlreadySelected(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractItemViewPrivate::pressedAlreadySelected'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pressedAlreadySelected', value, bool)
+    #  writes the data member bool
+    #      QAbstractItemViewPrivate::pressedAlreadySelected
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate22pressedAlreadySelected',
+        value,
+    )
+
+  @releaseFromDoubleClick.SET
+  def _setReleaseFromDoubleClick(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractItemViewPrivate::releaseFromDoubleClick'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('releaseFromDoubleClick', value, bool)
+    #  writes the data member bool
+    #      QAbstractItemViewPrivate::releaseFromDoubleClick
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate22releaseFromDoubleClick',
+        value,
+    )
+
+  @viewportEnteredNeeded.SET
+  def _setViewportEnteredNeeded(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractItemViewPrivate::viewportEnteredNeeded'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('viewportEnteredNeeded', value, bool)
+    #  writes the data member bool
+    #      QAbstractItemViewPrivate::viewportEnteredNeeded
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate21viewportEnteredNeeded',
+        value,
+    )
+
+  @editTriggers.SET
+  def _setEditTriggers(self, value: QAbstractItemView.EditTriggers) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemView::EditTriggers
+    QAbstractItemViewPrivate::editTriggers'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractItemView.EditTriggers):
+      raise TypeException(
+          'editTriggers', value, QAbstractItemView.EditTriggers)
+    #  writes the data member QAbstractItemView::EditTriggers
+    #      QAbstractItemViewPrivate::editTriggers
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate12editTriggers', value.value,
+    )
+
+  @lastTrigger.SET
+  def _setLastTrigger(self, value: QAbstractItemView.EditTrigger) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemView::EditTrigger
+    QAbstractItemViewPrivate::lastTrigger'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractItemView.EditTrigger):
+      raise TypeException(
+          'lastTrigger', value, QAbstractItemView.EditTrigger)
+    #  writes the data member QAbstractItemView::EditTrigger
+    #      QAbstractItemViewPrivate::lastTrigger
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate11lastTrigger', value.value,
+    )
+
+  @root.SET
+  def _setRoot(self, value: QPersistentModelIndex) -> None:
+    """
+    Writes Qt's data member 'QPersistentModelIndex
+    QAbstractItemViewPrivate::root'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if not isinstance(value, QPersistentModelIndex):
+      raise TypeException('root', value, QPersistentModelIndex)
+    #  writes the data member QPersistentModelIndex
+    #      QAbstractItemViewPrivate::root
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate4root', self._valueOf(value),
+    )
+
+  @hover.SET
+  def _setHover(self, value: QPersistentModelIndex) -> None:
+    """
+    Writes Qt's data member 'QPersistentModelIndex
+    QAbstractItemViewPrivate::hover'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if not isinstance(value, QPersistentModelIndex):
+      raise TypeException('hover', value, QPersistentModelIndex)
+    #  writes the data member QPersistentModelIndex
+    #      QAbstractItemViewPrivate::hover
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate5hover', self._valueOf(value),
+    )
+
+  @tabKeyNavigation.SET
+  def _setTabKeyNavigation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractItemViewPrivate::tabKeyNavigation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('tabKeyNavigation', value, bool)
+    #  writes the data member bool QAbstractItemViewPrivate::tabKeyNavigation
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate16tabKeyNavigation', value,
+    )
+
+  @showDropIndicator.SET
+  def _setShowDropIndicator(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractItemViewPrivate::showDropIndicator'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showDropIndicator', value, bool)
+    #  writes the data member bool
+    #      QAbstractItemViewPrivate::showDropIndicator
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate17showDropIndicator', value,
+    )
+
+  @dropIndicatorRect.SET
+  def _setDropIndicatorRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    QAbstractItemViewPrivate::dropIndicatorRect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('dropIndicatorRect', value, QRect)
+    #  writes the data member QRect
+    #      QAbstractItemViewPrivate::dropIndicatorRect
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate17dropIndicatorRect',
+        self._valueOf(value),
+    )
+
+  @dragEnabled.SET
+  def _setDragEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractItemViewPrivate::dragEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('dragEnabled', value, bool)
+    #  writes the data member bool QAbstractItemViewPrivate::dragEnabled
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate11dragEnabled', value,
+    )
+
+  @dragDropMode.SET
+  def _setDragDropMode(self, value: QAbstractItemView.DragDropMode) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemView::DragDropMode
+    QAbstractItemViewPrivate::dragDropMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractItemView.DragDropMode):
+      raise TypeException(
+          'dragDropMode', value, QAbstractItemView.DragDropMode)
+    #  writes the data member QAbstractItemView::DragDropMode
+    #      QAbstractItemViewPrivate::dragDropMode
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate12dragDropMode', value.value,
+    )
+
+  @overwrite.SET
+  def _setOverwrite(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractItemViewPrivate::overwrite'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('overwrite', value, bool)
+    #  writes the data member bool QAbstractItemViewPrivate::overwrite
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate9overwrite', value,
+    )
+
+  @dropEventMoved.SET
+  def _setDropEventMoved(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractItemViewPrivate::dropEventMoved'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('dropEventMoved', value, bool)
+    #  writes the data member bool QAbstractItemViewPrivate::dropEventMoved
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate14dropEventMoved', value,
+    )
+
+  @defaultDropAction.SET
+  def _setDefaultDropAction(self, value: Qt.DropAction) -> None:
+    """
+    Writes Qt's data member 'Qt::DropAction
+    QAbstractItemViewPrivate::defaultDropAction'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.DropAction):
+      raise TypeException('defaultDropAction', value, Qt.DropAction)
+    #  writes the data member Qt::DropAction
+    #      QAbstractItemViewPrivate::defaultDropAction
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate17defaultDropAction',
+        value.value,
+    )
+
+  @keyboardInput.SET
+  def _setKeyboardInput(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QAbstractItemViewPrivate::keyboardInput'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('keyboardInput', value, str)
+    #  writes the data member QString QAbstractItemViewPrivate::keyboardInput
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate13keyboardInput', value,
+    )
+
+  @keyboardInputTime.SET
+  def _setKeyboardInputTime(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QAbstractItemViewPrivate::keyboardInputTime'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('keyboardInputTime', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer
+    #      QAbstractItemViewPrivate::keyboardInputTime
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate17keyboardInputTime',
+        self._valueOf(value),
+    )
+
+  @keyboardSearchFlags.SET
+  def _setKeyboardSearchFlags(self, value: Qt.MatchFlags) -> None:
+    """
+    Writes Qt's data member 'Qt::MatchFlags
+    QAbstractItemViewPrivate::keyboardSearchFlags'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MatchFlags):
+      raise TypeException('keyboardSearchFlags', value, Qt.MatchFlags)
+    #  writes the data member Qt::MatchFlags
+    #      QAbstractItemViewPrivate::keyboardSearchFlags
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate19keyboardSearchFlags',
+        value.value,
+    )
+
+  @autoScroll.SET
+  def _setAutoScroll(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractItemViewPrivate::autoScroll'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoScroll', value, bool)
+    #  writes the data member bool QAbstractItemViewPrivate::autoScroll
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate10autoScroll', value,
+    )
+
+  @autoScrollMargin.SET
+  def _setAutoScrollMargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractItemViewPrivate::autoScrollMargin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('autoScrollMargin', value, int)
+    #  writes the data member int QAbstractItemViewPrivate::autoScrollMargin
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate16autoScrollMargin', value,
+    )
+
+  @autoScrollCount.SET
+  def _setAutoScrollCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractItemViewPrivate::autoScrollCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('autoScrollCount', value, int)
+    #  writes the data member int QAbstractItemViewPrivate::autoScrollCount
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate15autoScrollCount', value,
+    )
+
+  @shouldScrollToCurrentOnShow.SET
+  def _setShouldScrollToCurrentOnShow(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractItemViewPrivate::shouldScrollToCurrentOnShow'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('shouldScrollToCurrentOnShow', value, bool)
+    #  writes the data member bool
+    #      QAbstractItemViewPrivate::shouldScrollToCurrentOnShow
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate27shouldScrollToCurrentOnShow',
+        value,
+    )
+
+  @shouldClearStatusTip.SET
+  def _setShouldClearStatusTip(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractItemViewPrivate::shouldClearStatusTip'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('shouldClearStatusTip', value, bool)
+    #  writes the data member bool
+    #      QAbstractItemViewPrivate::shouldClearStatusTip
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate20shouldClearStatusTip', value,
+    )
+
+  @alternatingColors.SET
+  def _setAlternatingColors(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractItemViewPrivate::alternatingColors'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('alternatingColors', value, bool)
+    #  writes the data member bool
+    #      QAbstractItemViewPrivate::alternatingColors
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate17alternatingColors', value,
+    )
+
+  @iconSize.SET
+  def _setIconSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QAbstractItemViewPrivate::iconSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('iconSize', value, QSize)
+    #  writes the data member QSize QAbstractItemViewPrivate::iconSize
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate8iconSize',
+        self._valueOf(value),
+    )
+
+  @textElideMode.SET
+  def _setTextElideMode(self, value: Qt.TextElideMode) -> None:
+    """
+    Writes Qt's data member 'Qt::TextElideMode
+    QAbstractItemViewPrivate::textElideMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.TextElideMode):
+      raise TypeException('textElideMode', value, Qt.TextElideMode)
+    #  writes the data member Qt::TextElideMode
+    #      QAbstractItemViewPrivate::textElideMode
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate13textElideMode', value.value,
+    )
+
+  @updateRegion.SET
+  def _setUpdateRegion(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion QAbstractItemViewPrivate::updateRegion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('updateRegion', value, QRegion)
+    #  writes the data member QRegion QAbstractItemViewPrivate::updateRegion
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate12updateRegion',
+        self._valueOf(value),
+    )
+
+  @scrollDelayOffset.SET
+  def _setScrollDelayOffset(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QAbstractItemViewPrivate::scrollDelayOffset'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('scrollDelayOffset', value, QPoint)
+    #  writes the data member QPoint
+    #      QAbstractItemViewPrivate::scrollDelayOffset
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate17scrollDelayOffset',
+        self._valueOf(value),
+    )
+
+  @verticalScrollMode.SET
+  def _setVerticalScrollMode(
+      self,
+      value: QAbstractItemView.ScrollMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemView::ScrollMode
+    QAbstractItemViewPrivate::verticalScrollMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractItemView.ScrollMode):
+      raise TypeException(
+          'verticalScrollMode', value, QAbstractItemView.ScrollMode)
+    #  writes the data member QAbstractItemView::ScrollMode
+    #      QAbstractItemViewPrivate::verticalScrollMode
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate18verticalScrollMode',
+        value.value,
+    )
+
+  @horizontalScrollMode.SET
+  def _setHorizontalScrollMode(
+      self,
+      value: QAbstractItemView.ScrollMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemView::ScrollMode
+    QAbstractItemViewPrivate::horizontalScrollMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractItemView.ScrollMode):
+      raise TypeException(
+          'horizontalScrollMode', value, QAbstractItemView.ScrollMode)
+    #  writes the data member QAbstractItemView::ScrollMode
+    #      QAbstractItemViewPrivate::horizontalScrollMode
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate20horizontalScrollMode',
+        value.value,
+    )
+
+  @oldSelection.SET
+  def _setOldSelection(self, value: QItemSelection) -> None:
+    """
+    Writes Qt's data member 'QItemSelection
+    QAbstractItemViewPrivate::oldSelection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QItemSelection
+    if not isinstance(value, QItemSelection):
+      raise TypeException('oldSelection', value, QItemSelection)
+    #  writes the data member QItemSelection
+    #      QAbstractItemViewPrivate::oldSelection
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate12oldSelection',
+        self._valueOf(value),
+    )
+
+  @oldCurrent.SET
+  def _setOldCurrent(self, value: QModelIndex) -> None:
+    """
+    Writes Qt's data member 'QModelIndex
+    QAbstractItemViewPrivate::oldCurrent'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QModelIndex
+    if not isinstance(value, QModelIndex):
+      raise TypeException('oldCurrent', value, QModelIndex)
+    #  writes the data member QModelIndex
+    #      QAbstractItemViewPrivate::oldCurrent
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate10oldCurrent',
+        self._valueOf(value),
+    )
+
+  @currentIndexSet.SET
+  def _setCurrentIndexSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractItemViewPrivate::currentIndexSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('currentIndexSet', value, bool)
+    #  writes the data member bool QAbstractItemViewPrivate::currentIndexSet
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate15currentIndexSet', value,
+    )
+
+  @wrapItemText.SET
+  def _setWrapItemText(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractItemViewPrivate::wrapItemText'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('wrapItemText', value, bool)
+    #  writes the data member bool QAbstractItemViewPrivate::wrapItemText
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate12wrapItemText', value,
+    )
+
+  @delayedPendingLayout.SET
+  def _setDelayedPendingLayout(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractItemViewPrivate::delayedPendingLayout'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('delayedPendingLayout', value, bool)
+    #  writes the data member bool
+    #      QAbstractItemViewPrivate::delayedPendingLayout
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate20delayedPendingLayout', value,
+    )
+
+  @moveCursorUpdatedView.SET
+  def _setMoveCursorUpdatedView(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractItemViewPrivate::moveCursorUpdatedView'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('moveCursorUpdatedView', value, bool)
+    #  writes the data member bool
+    #      QAbstractItemViewPrivate::moveCursorUpdatedView
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate21moveCursorUpdatedView',
+        value,
+    )
+
+  @verticalScrollModeSet.SET
+  def _setVerticalScrollModeSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractItemViewPrivate::verticalScrollModeSet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('verticalScrollModeSet', value, bool)
+    #  writes the data member bool
+    #      QAbstractItemViewPrivate::verticalScrollModeSet
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate21verticalScrollModeSet',
+        value,
+    )
+
+  @horizontalScrollModeSet.SET
+  def _setHorizontalScrollModeSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractItemViewPrivate::horizontalScrollModeSet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('horizontalScrollModeSet', value, bool)
+    #  writes the data member bool
+    #      QAbstractItemViewPrivate::horizontalScrollModeSet
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate23horizontalScrollModeSet',
+        value,
+    )
+
+  @updateThreshold.SET
+  def _setUpdateThreshold(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractItemViewPrivate::updateThreshold'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('updateThreshold', value, int)
+    #  writes the data member int QAbstractItemViewPrivate::updateThreshold
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate15updateThreshold', value,
+    )
+
+  @scollerConnection.SET
+  def _setScollerConnection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QAbstractItemViewPrivate::scollerConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException('scollerConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QAbstractItemViewPrivate::scollerConnection
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate17scollerConnection',
+        self._valueOf(value),
+    )
 
   @overload(QPersistentModelIndex)
   def setHoverIndex(self, index: QPersistentModelIndex) -> None:
@@ -2269,6 +3926,39 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
         self._addressOf(editor),
     )
 
+  @overload(QModelIndex, QList[int])
+  def updateItemAccessibility(
+      self,
+      index: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractItemViewPrivate::updateItemAccessibility(const
+    QModelIndex &index, const QList<int> &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemviewprivate.html
+
+    Parameters
+    ----------
+
+    index : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QAbstractItemViewPrivate::updateItemAccessibility(const
+    #      QModelIndex &index, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN24QAbstractItemViewPrivate23updateItemAccessibilityERK11Q'
+        'ModelIndexRK5QListIiE',
+        self._valueOf(index), self._valueOf(roles),
+    )
+
   @overload(QPoint)
   def maybeStartDrag(self, eventPoint: QPoint) -> None:
     """
@@ -2388,17 +4078,3 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
         "&rect, const QModelIndex &idx) const': gives the enum "
         "'QAbstractItemView::DropIndicatorPosition', whose class cannot be "
         "named here.")
-
-  @staticmethod
-  def updateItemAccessibility(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractItemViewPrivate::updateItemAccessibility(const
-    QModelIndex &index, const QList<int> &roles)': names 'QList<int>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemViewPrivate.updateItemAccessibility' has no cute "
-        "function yet. Qt's 'void "
-        "QAbstractItemViewPrivate::updateItemAccessibility(const "
-        "QModelIndex &index, const QList<int> &roles)': names 'QList<int>', "
-        "which has no cute class yet.")

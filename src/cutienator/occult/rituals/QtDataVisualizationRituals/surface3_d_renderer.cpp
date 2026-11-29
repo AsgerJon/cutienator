@@ -2659,3 +2659,477 @@ void ritual_own_ZN17Surface3DRenderer17updateDepthBufferEv(
     Surface3DRenderer *self) {
   self->Surface3DRenderer::updateDepthBuffer();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtDataVisualization/6.12.0/QtDataVisualization/private/abstractrenderitem_p.h>
+
+//  reads the data member bool Surface3DRenderer::m_cachedIsSlicingActivated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17Surface3DRenderer26m_cachedIsSlicingActivated(
+    Surface3DRenderer *self) {
+  return self->m_cachedIsSlicingActivated;
+}
+
+//  writes the data member bool Surface3DRenderer::m_cachedIsSlicingActivated
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer26m_cachedIsSlicingActivated(
+    Surface3DRenderer *self,
+    bool value) {
+  self->m_cachedIsSlicingActivated = value;
+}
+
+//  reads the data member ShaderHelper * Surface3DRenderer::m_depthShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Surface3DRenderer13m_depthShader(
+    Surface3DRenderer *self) {
+  return self->m_depthShader;
+}
+
+//  writes the data member ShaderHelper * Surface3DRenderer::m_depthShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer13m_depthShader(
+    Surface3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_depthShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Surface3DRenderer::m_backgroundShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Surface3DRenderer18m_backgroundShader(
+    Surface3DRenderer *self) {
+  return self->m_backgroundShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Surface3DRenderer::m_backgroundShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer18m_backgroundShader(
+    Surface3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_backgroundShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Surface3DRenderer::m_surfaceFlatShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Surface3DRenderer19m_surfaceFlatShader(
+    Surface3DRenderer *self) {
+  return self->m_surfaceFlatShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Surface3DRenderer::m_surfaceFlatShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer19m_surfaceFlatShader(
+    Surface3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_surfaceFlatShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Surface3DRenderer::m_surfaceSmoothShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Surface3DRenderer21m_surfaceSmoothShader(
+    Surface3DRenderer *self) {
+  return self->m_surfaceSmoothShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Surface3DRenderer::m_surfaceSmoothShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer21m_surfaceSmoothShader(
+    Surface3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_surfaceSmoothShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Surface3DRenderer::m_surfaceTexturedSmoothShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Surface3DRenderer29m_surfaceTexturedSmoothShader(
+    Surface3DRenderer *self) {
+  return self->m_surfaceTexturedSmoothShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Surface3DRenderer::m_surfaceTexturedSmoothShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer29m_surfaceTexturedSmoothShader(
+    Surface3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_surfaceTexturedSmoothShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Surface3DRenderer::m_surfaceTexturedFlatShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Surface3DRenderer27m_surfaceTexturedFlatShader(
+    Surface3DRenderer *self) {
+  return self->m_surfaceTexturedFlatShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Surface3DRenderer::m_surfaceTexturedFlatShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer27m_surfaceTexturedFlatShader(
+    Surface3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_surfaceTexturedFlatShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Surface3DRenderer::m_surfaceGridShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Surface3DRenderer19m_surfaceGridShader(
+    Surface3DRenderer *self) {
+  return self->m_surfaceGridShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Surface3DRenderer::m_surfaceGridShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer19m_surfaceGridShader(
+    Surface3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_surfaceGridShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Surface3DRenderer::m_surfaceSliceFlatShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Surface3DRenderer24m_surfaceSliceFlatShader(
+    Surface3DRenderer *self) {
+  return self->m_surfaceSliceFlatShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Surface3DRenderer::m_surfaceSliceFlatShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer24m_surfaceSliceFlatShader(
+    Surface3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_surfaceSliceFlatShader = value;
+}
+
+//  reads the data member ShaderHelper *
+//      Surface3DRenderer::m_surfaceSliceSmoothShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Surface3DRenderer26m_surfaceSliceSmoothShader(
+    Surface3DRenderer *self) {
+  return self->m_surfaceSliceSmoothShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Surface3DRenderer::m_surfaceSliceSmoothShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer26m_surfaceSliceSmoothShader(
+    Surface3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_surfaceSliceSmoothShader = value;
+}
+
+//  reads the data member ShaderHelper * Surface3DRenderer::m_selectionShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_17Surface3DRenderer17m_selectionShader(
+    Surface3DRenderer *self) {
+  return self->m_selectionShader;
+}
+
+//  writes the data member ShaderHelper *
+//      Surface3DRenderer::m_selectionShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer17m_selectionShader(
+    Surface3DRenderer *self,
+    ShaderHelper *value) {
+  self->m_selectionShader = value;
+}
+
+//  reads the data member float Surface3DRenderer::m_heightNormalizer
+extern "C" Q_DECL_EXPORT
+float ritual_get_17Surface3DRenderer18m_heightNormalizer(
+    Surface3DRenderer *self) {
+  return self->m_heightNormalizer;
+}
+
+//  writes the data member float Surface3DRenderer::m_heightNormalizer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer18m_heightNormalizer(
+    Surface3DRenderer *self,
+    float value) {
+  self->m_heightNormalizer = value;
+}
+
+//  reads the data member float Surface3DRenderer::m_scaleX
+extern "C" Q_DECL_EXPORT
+float ritual_get_17Surface3DRenderer8m_scaleX(Surface3DRenderer *self) {
+  return self->m_scaleX;
+}
+
+//  writes the data member float Surface3DRenderer::m_scaleX
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer8m_scaleX(
+    Surface3DRenderer *self,
+    float value) {
+  self->m_scaleX = value;
+}
+
+//  reads the data member float Surface3DRenderer::m_scaleY
+extern "C" Q_DECL_EXPORT
+float ritual_get_17Surface3DRenderer8m_scaleY(Surface3DRenderer *self) {
+  return self->m_scaleY;
+}
+
+//  writes the data member float Surface3DRenderer::m_scaleY
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer8m_scaleY(
+    Surface3DRenderer *self,
+    float value) {
+  self->m_scaleY = value;
+}
+
+//  reads the data member float Surface3DRenderer::m_scaleZ
+extern "C" Q_DECL_EXPORT
+float ritual_get_17Surface3DRenderer8m_scaleZ(Surface3DRenderer *self) {
+  return self->m_scaleZ;
+}
+
+//  writes the data member float Surface3DRenderer::m_scaleZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer8m_scaleZ(
+    Surface3DRenderer *self,
+    float value) {
+  self->m_scaleZ = value;
+}
+
+//  reads the data member GLuint Surface3DRenderer::m_depthFrameBuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_17Surface3DRenderer18m_depthFrameBuffer(
+    Surface3DRenderer *self) {
+  return self->m_depthFrameBuffer;
+}
+
+//  writes the data member GLuint Surface3DRenderer::m_depthFrameBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer18m_depthFrameBuffer(
+    Surface3DRenderer *self,
+    GLuint value) {
+  self->m_depthFrameBuffer = value;
+}
+
+//  reads the data member GLuint Surface3DRenderer::m_selectionFrameBuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_17Surface3DRenderer22m_selectionFrameBuffer(
+    Surface3DRenderer *self) {
+  return self->m_selectionFrameBuffer;
+}
+
+//  writes the data member GLuint Surface3DRenderer::m_selectionFrameBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer22m_selectionFrameBuffer(
+    Surface3DRenderer *self,
+    GLuint value) {
+  self->m_selectionFrameBuffer = value;
+}
+
+//  reads the data member GLuint Surface3DRenderer::m_selectionDepthBuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_17Surface3DRenderer22m_selectionDepthBuffer(
+    Surface3DRenderer *self) {
+  return self->m_selectionDepthBuffer;
+}
+
+//  writes the data member GLuint Surface3DRenderer::m_selectionDepthBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer22m_selectionDepthBuffer(
+    Surface3DRenderer *self,
+    GLuint value) {
+  self->m_selectionDepthBuffer = value;
+}
+
+//  reads the data member GLuint Surface3DRenderer::m_selectionResultTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_17Surface3DRenderer24m_selectionResultTexture(
+    Surface3DRenderer *self) {
+  return self->m_selectionResultTexture;
+}
+
+//  writes the data member GLuint Surface3DRenderer::m_selectionResultTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer24m_selectionResultTexture(
+    Surface3DRenderer *self,
+    GLuint value) {
+  self->m_selectionResultTexture = value;
+}
+
+//  reads the data member GLfloat Surface3DRenderer::m_shadowQualityToShader
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_17Surface3DRenderer23m_shadowQualityToShader(
+    Surface3DRenderer *self) {
+  return self->m_shadowQualityToShader;
+}
+
+//  writes the data member GLfloat Surface3DRenderer::m_shadowQualityToShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer23m_shadowQualityToShader(
+    Surface3DRenderer *self,
+    GLfloat value) {
+  self->m_shadowQualityToShader = value;
+}
+
+//  reads the data member bool Surface3DRenderer::m_flatSupported
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17Surface3DRenderer15m_flatSupported(
+    Surface3DRenderer *self) {
+  return self->m_flatSupported;
+}
+
+//  writes the data member bool Surface3DRenderer::m_flatSupported
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer15m_flatSupported(
+    Surface3DRenderer *self,
+    bool value) {
+  self->m_flatSupported = value;
+}
+
+//  reads the data member bool Surface3DRenderer::m_selectionActive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17Surface3DRenderer17m_selectionActive(
+    Surface3DRenderer *self) {
+  return self->m_selectionActive;
+}
+
+//  writes the data member bool Surface3DRenderer::m_selectionActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer17m_selectionActive(
+    Surface3DRenderer *self,
+    bool value) {
+  self->m_selectionActive = value;
+}
+
+//  reads the data member AbstractRenderItem
+//      Surface3DRenderer::m_dummyRenderItem
+extern "C" Q_DECL_EXPORT
+AbstractRenderItem *ritual_get_17Surface3DRenderer17m_dummyRenderItem(
+    Surface3DRenderer *self) {
+  return &self->m_dummyRenderItem;
+}
+
+//  writes the data member AbstractRenderItem
+//      Surface3DRenderer::m_dummyRenderItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer17m_dummyRenderItem(
+    Surface3DRenderer *self,
+    const AbstractRenderItem *value) {
+  self->m_dummyRenderItem = *value;
+}
+
+//  reads the data member GLint Surface3DRenderer::m_shadowQualityMultiplier
+extern "C" Q_DECL_EXPORT
+GLint ritual_get_17Surface3DRenderer25m_shadowQualityMultiplier(
+    Surface3DRenderer *self) {
+  return self->m_shadowQualityMultiplier;
+}
+
+//  writes the data member GLint Surface3DRenderer::m_shadowQualityMultiplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer25m_shadowQualityMultiplier(
+    Surface3DRenderer *self,
+    GLint value) {
+  self->m_shadowQualityMultiplier = value;
+}
+
+//  reads the data member QPoint Surface3DRenderer::m_selectedPoint
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_17Surface3DRenderer15m_selectedPoint(
+    Surface3DRenderer *self) {
+  return &self->m_selectedPoint;
+}
+
+//  writes the data member QPoint Surface3DRenderer::m_selectedPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer15m_selectedPoint(
+    Surface3DRenderer *self,
+    const QPoint *value) {
+  self->m_selectedPoint = *value;
+}
+
+//  reads the data member QSurface3DSeries *
+//      Surface3DRenderer::m_selectedSeries
+extern "C" Q_DECL_EXPORT
+QSurface3DSeries *ritual_get_17Surface3DRenderer16m_selectedSeries(
+    Surface3DRenderer *self) {
+  return self->m_selectedSeries;
+}
+
+//  writes the data member QSurface3DSeries *
+//      Surface3DRenderer::m_selectedSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer16m_selectedSeries(
+    Surface3DRenderer *self,
+    QSurface3DSeries *value) {
+  self->m_selectedSeries = value;
+}
+
+//  reads the data member QPoint Surface3DRenderer::m_clickedPosition
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_17Surface3DRenderer17m_clickedPosition(
+    Surface3DRenderer *self) {
+  return &self->m_clickedPosition;
+}
+
+//  writes the data member QPoint Surface3DRenderer::m_clickedPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer17m_clickedPosition(
+    Surface3DRenderer *self,
+    const QPoint *value) {
+  self->m_clickedPosition = *value;
+}
+
+//  reads the data member bool Surface3DRenderer::m_selectionTexturesDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17Surface3DRenderer24m_selectionTexturesDirty(
+    Surface3DRenderer *self) {
+  return self->m_selectionTexturesDirty;
+}
+
+//  writes the data member bool Surface3DRenderer::m_selectionTexturesDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer24m_selectionTexturesDirty(
+    Surface3DRenderer *self,
+    bool value) {
+  self->m_selectionTexturesDirty = value;
+}
+
+//  reads the data member GLuint Surface3DRenderer::m_noShadowTexture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_17Surface3DRenderer17m_noShadowTexture(
+    Surface3DRenderer *self) {
+  return self->m_noShadowTexture;
+}
+
+//  writes the data member GLuint Surface3DRenderer::m_noShadowTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer17m_noShadowTexture(
+    Surface3DRenderer *self,
+    GLuint value) {
+  self->m_noShadowTexture = value;
+}
+
+//  reads the data member bool Surface3DRenderer::m_flipHorizontalGrid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17Surface3DRenderer20m_flipHorizontalGrid(
+    Surface3DRenderer *self) {
+  return self->m_flipHorizontalGrid;
+}
+
+//  writes the data member bool Surface3DRenderer::m_flipHorizontalGrid
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Surface3DRenderer20m_flipHorizontalGrid(
+    Surface3DRenderer *self,
+    bool value) {
+  self->m_flipHorizontalGrid = value;
+}

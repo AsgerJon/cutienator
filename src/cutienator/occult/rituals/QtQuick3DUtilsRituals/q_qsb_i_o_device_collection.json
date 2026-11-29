@@ -38,6 +38,19 @@
     ],
     "ritual_drop_QQsbIODeviceCollection__QQsbCollection_EntryMap": [
       "nothing", "address"
+    ],
+    "ritual_get_22QQsbIODeviceCollection6device": ["address", "address"],
+    "ritual_get_22QQsbIODeviceCollection8devOwner": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_22QQsbIODeviceCollection8devOwner": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_22QQsbIODeviceCollection7version": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_22QQsbIODeviceCollection7version": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

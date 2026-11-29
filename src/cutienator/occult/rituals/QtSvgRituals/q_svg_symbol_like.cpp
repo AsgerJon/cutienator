@@ -199,3 +199,80 @@ bool ritual_own_ZNK14QSvgSymbolLike22requiresGroupRenderingEv(
     const QSvgSymbolLike *self) {
   return self->QSvgSymbolLike::requiresGroupRendering();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF QSvgSymbolLike::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_14QSvgSymbolLike6m_rect(QSvgSymbolLike *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF QSvgSymbolLike::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSvgSymbolLike6m_rect(
+    QSvgSymbolLike *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QRectF QSvgSymbolLike::m_viewBox
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_14QSvgSymbolLike9m_viewBox(QSvgSymbolLike *self) {
+  return &self->m_viewBox;
+}
+
+//  writes the data member QRectF QSvgSymbolLike::m_viewBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSvgSymbolLike9m_viewBox(
+    QSvgSymbolLike *self,
+    const QRectF *value) {
+  self->m_viewBox = *value;
+}
+
+//  reads the data member QPointF QSvgSymbolLike::m_refP
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_14QSvgSymbolLike6m_refP(QSvgSymbolLike *self) {
+  return &self->m_refP;
+}
+
+//  writes the data member QPointF QSvgSymbolLike::m_refP
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSvgSymbolLike6m_refP(
+    QSvgSymbolLike *self,
+    const QPointF *value) {
+  self->m_refP = *value;
+}
+
+//  reads the data member PreserveAspectRatios
+//      QSvgSymbolLike::m_pAspectRatios
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QSvgSymbolLike15m_pAspectRatios(QSvgSymbolLike *self) {
+  return static_cast<int>(self->m_pAspectRatios.toInt());
+}
+
+//  writes the data member PreserveAspectRatios
+//      QSvgSymbolLike::m_pAspectRatios
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSvgSymbolLike15m_pAspectRatios(
+    QSvgSymbolLike *self,
+    int value) {
+  self->m_pAspectRatios = QFlags<QSvgSymbolLike::PreserveAspectRatio>::fromInt(value);
+}
+
+//  reads the data member Overflow QSvgSymbolLike::m_overflow
+extern "C" Q_DECL_EXPORT
+QSvgSymbolLike::Overflow ritual_get_14QSvgSymbolLike10m_overflow(
+    QSvgSymbolLike *self) {
+  return self->m_overflow;
+}
+
+//  writes the data member Overflow QSvgSymbolLike::m_overflow
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSvgSymbolLike10m_overflow(
+    QSvgSymbolLike *self,
+    QSvgSymbolLike::Overflow value) {
+  self->m_overflow = value;
+}

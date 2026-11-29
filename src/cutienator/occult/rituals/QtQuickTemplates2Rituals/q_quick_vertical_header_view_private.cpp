@@ -1058,3 +1058,27 @@ bool ritual_take_QQuickVerticalHeaderViewPrivate(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_tableview)
+
+//  reads the data member bool QQuickVerticalHeaderViewPrivate::m_movableRows
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQuickVerticalHeaderViewPrivate13m_movableRows(
+    QQuickVerticalHeaderViewPrivate *self) {
+  return self->m_movableRows;
+}
+
+//  writes the data member bool
+//      QQuickVerticalHeaderViewPrivate::m_movableRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickVerticalHeaderViewPrivate13m_movableRows(
+    QQuickVerticalHeaderViewPrivate *self,
+    bool value) {
+  self->m_movableRows = value;
+}
+
+#endif  // QT_CONFIG(quick_tableview)

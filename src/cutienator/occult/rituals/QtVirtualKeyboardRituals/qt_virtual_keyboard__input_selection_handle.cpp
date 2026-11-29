@@ -106,3 +106,41 @@ bool ritual_own_ZN17QtVirtualKeyboard20InputSelectionHandle5eventEP6QEvent(
   return static_cast<OwnQtVirtualKeyboard_InputSelectionHandle *>(self)->OwnQtVirtualKeyboard_InputSelectionHandle::event(
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member DesktopInputSelectionControl *
+//      QtVirtualKeyboard::InputSelectionHandle::m_control
+extern "C" Q_DECL_EXPORT
+QtVirtualKeyboard::DesktopInputSelectionControl *ritual_get_17QtVirtualKeyboard20InputSelectionHandle9m_control(
+    QtVirtualKeyboard::InputSelectionHandle *self) {
+  return self->m_control;
+}
+
+//  writes the data member DesktopInputSelectionControl *
+//      QtVirtualKeyboard::InputSelectionHandle::m_control
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard20InputSelectionHandle9m_control(
+    QtVirtualKeyboard::InputSelectionHandle *self,
+    QtVirtualKeyboard::DesktopInputSelectionControl *value) {
+  self->m_control = value;
+}
+
+//  reads the data member QWindow *
+//      QtVirtualKeyboard::InputSelectionHandle::m_eventWindow
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_17QtVirtualKeyboard20InputSelectionHandle13m_eventWindow(
+    QtVirtualKeyboard::InputSelectionHandle *self) {
+  return self->m_eventWindow;
+}
+
+//  writes the data member QWindow *
+//      QtVirtualKeyboard::InputSelectionHandle::m_eventWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard20InputSelectionHandle13m_eventWindow(
+    QtVirtualKeyboard::InputSelectionHandle *self,
+    QWindow *value) {
+  self->m_eventWindow = value;
+}

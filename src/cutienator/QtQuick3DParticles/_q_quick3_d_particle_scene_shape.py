@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -63,7 +65,11 @@ class QQuick3DParticleSceneShape(QQuick3DParticleAbstractShape):
   'excludedNodesChanged', 'randomPositionModel', 'createShapeData',
   'clearModelVertexPositions', 'calculateModelVertexPositions',
   'excludeTriangles', 'updateGeometry', 'isVisibleRecursive', 'isExcluded',
-  'markDirty'. It can be made from Python, in 1 way; see '__init__'.
+  'markDirty'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuick3DParticleSceneShape that Python can read are
+  attributes, 9 in all: 'm_excludeList', 'm_geometry', 'm_root', 'm_scene',
+  'm_cachedNormal', 'm_sceneCenter', 'm_sceneExtents', 'm_shapeResolution',
+  'm_cachedIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -162,12 +168,154 @@ class QQuick3DParticleSceneShape(QQuick3DParticleAbstractShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleSceneShape, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_excludeList = Field()
+  m_geometry = Field()
+  m_root = Field()
+  m_scene = Field()
+  m_cachedNormal = Field()
+  m_sceneCenter = Field()
+  m_sceneExtents = Field()
+  m_shapeResolution = Field()
+  m_cachedIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_excludeList.GET
+  def _getM_excludeList(self) -> QList[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QList<QQuick3DNode *>
+    QQuick3DParticleSceneShape::m_excludeList' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleSceneShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DNode *>
+    #      QQuick3DParticleSceneShape::m_excludeList
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DParticleSceneShape13m_excludeList',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QList[QQuick3DNode]._cuteInside(address, self)
+
+  @m_geometry.GET
+  def _getM_geometry(self) -> Optional[QQuick3DGeometry]:
+    """
+    Reads Qt's data member 'QQuick3DGeometry *
+    QQuick3DParticleSceneShape::m_geometry'.
+    """
+    #  reads the data member QQuick3DGeometry *
+    #      QQuick3DParticleSceneShape::m_geometry
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DParticleSceneShape10m_geometry',
+    )
+    from ..QtQuick3D import QQuick3DGeometry
+    return QQuick3DGeometry._cuteAt(address)
+
+  @m_root.GET
+  def _getM_root(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuick3DParticleSceneShape::m_root'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuick3DParticleSceneShape::m_root
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DParticleSceneShape6m_root',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_scene.GET
+  def _getM_scene(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuick3DParticleSceneShape::m_scene'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuick3DParticleSceneShape::m_scene
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DParticleSceneShape7m_scene',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_cachedNormal.GET
+  def _getM_cachedNormal(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleSceneShape::m_cachedNormal' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleSceneShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleSceneShape::m_cachedNormal
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DParticleSceneShape14m_cachedNormal',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_sceneCenter.GET
+  def _getM_sceneCenter(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleSceneShape::m_sceneCenter' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleSceneShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleSceneShape::m_sceneCenter
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DParticleSceneShape13m_sceneCenter',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_sceneExtents.GET
+  def _getM_sceneExtents(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleSceneShape::m_sceneExtents' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleSceneShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleSceneShape::m_sceneExtents
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DParticleSceneShape14m_sceneExtents',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_shapeResolution.GET
+  def _getM_shapeResolution(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleSceneShape::m_shapeResolution'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleSceneShape::m_shapeResolution
+    return self.uglySide.call(
+        'ritual_get_26QQuick3DParticleSceneShape17m_shapeResolution',
+    )
+
+  @m_cachedIndex.GET
+  def _getM_cachedIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleSceneShape::m_cachedIndex'.
+    """
+    #  reads the data member int QQuick3DParticleSceneShape::m_cachedIndex
+    return self.uglySide.call(
+        'ritual_get_26QQuick3DParticleSceneShape13m_cachedIndex',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -311,6 +459,155 @@ class QQuick3DParticleSceneShape(QQuick3DParticleAbstractShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_excludeList.SET
+  def _setM_excludeList(self, value: QList[QQuick3DNode]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DNode *>
+    QQuick3DParticleSceneShape::m_excludeList'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DNode](value)
+    if not isinstance(value, QList[QQuick3DNode]):
+      raise TypeException('m_excludeList', value, QList[QQuick3DNode])
+    #  writes the data member QList<QQuick3DNode *>
+    #      QQuick3DParticleSceneShape::m_excludeList
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleSceneShape13m_excludeList',
+        self._valueOf(value),
+    )
+
+  @m_geometry.SET
+  def _setM_geometry(self, value: QQuick3DGeometry) -> None:
+    """
+    Writes Qt's data member 'QQuick3DGeometry *
+    QQuick3DParticleSceneShape::m_geometry'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DGeometry
+    if not isinstance(value, (QQuick3DGeometry, NoneType)):
+      raise TypeException('m_geometry', value, QQuick3DGeometry, NoneType)
+    #  writes the data member QQuick3DGeometry *
+    #      QQuick3DParticleSceneShape::m_geometry
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleSceneShape10m_geometry',
+        self._addressOf(value),
+    )
+
+  @m_root.SET
+  def _setM_root(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuick3DParticleSceneShape::m_root'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_root', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuick3DParticleSceneShape::m_root
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleSceneShape6m_root',
+        self._addressOf(value),
+    )
+
+  @m_scene.SET
+  def _setM_scene(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuick3DParticleSceneShape::m_scene'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_scene', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuick3DParticleSceneShape::m_scene
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleSceneShape7m_scene',
+        self._addressOf(value),
+    )
+
+  @m_cachedNormal.SET
+  def _setM_cachedNormal(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleSceneShape::m_cachedNormal'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_cachedNormal', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleSceneShape::m_cachedNormal
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleSceneShape14m_cachedNormal',
+        self._valueOf(value),
+    )
+
+  @m_sceneCenter.SET
+  def _setM_sceneCenter(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleSceneShape::m_sceneCenter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_sceneCenter', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleSceneShape::m_sceneCenter
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleSceneShape13m_sceneCenter',
+        self._valueOf(value),
+    )
+
+  @m_sceneExtents.SET
+  def _setM_sceneExtents(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleSceneShape::m_sceneExtents'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_sceneExtents', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleSceneShape::m_sceneExtents
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleSceneShape14m_sceneExtents',
+        self._valueOf(value),
+    )
+
+  @m_shapeResolution.SET
+  def _setM_shapeResolution(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleSceneShape::m_shapeResolution'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shapeResolution', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleSceneShape::m_shapeResolution
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleSceneShape17m_shapeResolution', value,
+    )
+
+  @m_cachedIndex.SET
+  def _setM_cachedIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleSceneShape::m_cachedIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cachedIndex', value, int)
+    #  writes the data member int QQuick3DParticleSceneShape::m_cachedIndex
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleSceneShape13m_cachedIndex', value,
+    )
 
   @overload(QQuick3DNode)
   @overload(NoneType)

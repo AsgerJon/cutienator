@@ -25,6 +25,28 @@
     ],
     "ritual_ZN28QQuickLabsPlatformIconLoader8loadIconEv": [
       "nothing", "address"
+    ],
+    "ritual_get_28QQuickLabsPlatformIconLoader8m_parent": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickLabsPlatformIconLoader8m_parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickLabsPlatformIconLoader6m_slot": ["int", "address"],
+    "ritual_set_28QQuickLabsPlatformIconLoader6m_slot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickLabsPlatformIconLoader9m_enabled": [
+      "bool", "address"
+    ],
+    "ritual_set_28QQuickLabsPlatformIconLoader9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QQuickLabsPlatformIconLoader6m_icon": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickLabsPlatformIconLoader6m_icon": [
+      "nothing", "address", "address"
     ]
   }
 }

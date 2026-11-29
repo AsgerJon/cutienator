@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -66,7 +67,7 @@ class QTextCharFormat(QTextFormat):
   'setBaselineOffset', 'baselineOffset', 'setAnchor', 'isAnchor',
   'setAnchorHref', 'anchorHref', 'setAnchorNames', 'anchorNames',
   'setTableCellRowSpan', 'tableCellRowSpan', 'setTableCellColumnSpan',
-  'tableCellColumnSpan', '__rlshift__'. It can be made from Python, in 2
+  'tableCellColumnSpan', '__rlshift__'. It can be made from Python, in 3
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -1368,6 +1369,18 @@ class QTextCharFormat(QTextFormat):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextCharFormat:
+    """
+    Gives a new QTextCharFormat made by Qt's copy constructor: a C++
+    QTextCharFormat of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextCharFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextCharFormat:
+    """As '__copy__': C++ copies a QTextCharFormat whole."""
+    return QTextCharFormat(self)
+
   @overload(QDataStream)
   def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
     """
@@ -1423,6 +1436,27 @@ class QTextCharFormat(QTextFormat):
     #  QTextCharFormat::QTextCharFormat()
     self._noteCreation(QTextCharFormat, lambda: Rituals.call(
         'ritual_ZN15QTextCharFormatC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextCharFormat) -> None:
+    """
+    Notes what was given, for Qt's 'QTextCharFormat::QTextCharFormat(const
+    QTextCharFormat &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextcharformat.html#QTextCharFormat
+
+    Parameters
+    ----------
+
+    other : QTextCharFormat
+      Passed on as a value: Qt reads the C++ QTextCharFormat, which stays
+      Python's own.
+    """
+    #  QTextCharFormat::QTextCharFormat(const QTextCharFormat &other)
+    self._noteCreation(QTextCharFormat, lambda: Rituals.call(
+        'ritual_ZN15QTextCharFormatC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QTextFormat)

@@ -10,6 +10,12 @@
     "ritual_ZN10Qt3DRender6Render15LoadGeometryJobD1Ev": ["nothing", "address"],
     "ritual_ZN10Qt3DRender6Render15LoadGeometryJob15setNodeManagersEPNS0_12NodeManagersE": ["nothing", "address", "address"],
     "ritual_take_Qt3DRender_Render_LoadGeometryJob": ["bool", "address", "chars", "address"],
-    "ritual_own_ZN10Qt3DRender6Render15LoadGeometryJob3runEv": ["nothing", "address"]
+    "ritual_own_ZN10Qt3DRender6Render15LoadGeometryJob3runEv": ["nothing", "address"],
+    "ritual_get_10Qt3DRender6Render15LoadGeometryJob14m_nodeManagers": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render15LoadGeometryJob14m_nodeManagers": [
+      "nothing", "address", "address"
+    ]
   }
 }

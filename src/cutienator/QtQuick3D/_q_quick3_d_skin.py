@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,10 @@ class QQuick3DSkin(QQuick3DObject):
   Every function of Qt's QQuick3DSkin that has a ritual and that Python can
   call so far, 6 names in all: 'metaObject', 'tr', 'inverseBindPoses',
   'setInverseBindPoses', 'inverseBindPosesChanged', 'updateSpatialNode'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DSkin that Python can read are attributes, 4 in all: 'm_joints',
+  'm_boneData', 'm_inverseBindPoses', 'm_updatedByNewInverseBindPoses'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -169,12 +174,73 @@ class QQuick3DSkin(QQuick3DObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DSkin, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_joints = Field()
+  m_boneData = Field()
+  m_inverseBindPoses = Field()
+  m_updatedByNewInverseBindPoses = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_joints.GET
+  def _getM_joints(self) -> QList[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DNode *> QQuick3DSkin::m_joints'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DSkin. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector<QQuick3DNode *> QQuick3DSkin::m_joints
+    address = self.uglySide.call('ritual_get_12QQuick3DSkin8m_joints')
+    from . import QQuick3DNode
+    return QList[QQuick3DNode]._cuteInside(address, self)
+
+  @m_boneData.GET
+  def _getM_boneData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QQuick3DSkin::m_boneData' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DSkin. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QQuick3DSkin::m_boneData
+    address = self.uglySide.call('ritual_get_12QQuick3DSkin10m_boneData')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_inverseBindPoses.GET
+  def _getM_inverseBindPoses(self) -> QList[QMatrix4x4]:
+    """
+    Reads Qt's data member 'QList<QMatrix4x4>
+    QQuick3DSkin::m_inverseBindPoses' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQuick3DSkin. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QMatrix4x4>
+    #      QQuick3DSkin::m_inverseBindPoses
+    address = self.uglySide.call(
+        'ritual_get_12QQuick3DSkin18m_inverseBindPoses',
+    )
+    from ..QtGui import QMatrix4x4
+    return QList[QMatrix4x4]._cuteInside(address, self)
+
+  @m_updatedByNewInverseBindPoses.GET
+  def _getM_updatedByNewInverseBindPoses(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DSkin::m_updatedByNewInverseBindPoses'.
+    """
+    #  reads the data member int QQuick3DSkin::m_updatedByNewInverseBindPoses
+    return self.uglySide.call(
+        'ritual_get_12QQuick3DSkin30m_updatedByNewInverseBindPoses',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -216,6 +282,70 @@ class QQuick3DSkin(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_joints.SET
+  def _setM_joints(self, value: QList[QQuick3DNode]) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DNode *> QQuick3DSkin::m_joints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DNode
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DNode](value)
+    if not isinstance(value, QList[QQuick3DNode]):
+      raise TypeException('m_joints', value, QList[QQuick3DNode])
+    #  writes the data member QVector<QQuick3DNode *> QQuick3DSkin::m_joints
+    self.uglySide.call(
+        'ritual_set_12QQuick3DSkin8m_joints', self._valueOf(value),
+    )
+
+  @m_boneData.SET
+  def _setM_boneData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QQuick3DSkin::m_boneData'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_boneData', value, QByteArray)
+    #  writes the data member QByteArray QQuick3DSkin::m_boneData
+    self.uglySide.call(
+        'ritual_set_12QQuick3DSkin10m_boneData', self._valueOf(value),
+    )
+
+  @m_inverseBindPoses.SET
+  def _setM_inverseBindPoses(self, value: QList[QMatrix4x4]) -> None:
+    """
+    Writes Qt's data member 'QList<QMatrix4x4>
+    QQuick3DSkin::m_inverseBindPoses'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if isinstance(value, (list, tuple)):
+      value = QList[QMatrix4x4](value)
+    if not isinstance(value, QList[QMatrix4x4]):
+      raise TypeException('m_inverseBindPoses', value, QList[QMatrix4x4])
+    #  writes the data member QList<QMatrix4x4>
+    #      QQuick3DSkin::m_inverseBindPoses
+    self.uglySide.call(
+        'ritual_set_12QQuick3DSkin18m_inverseBindPoses',
+        self._valueOf(value),
+    )
+
+  @m_updatedByNewInverseBindPoses.SET
+  def _setM_updatedByNewInverseBindPoses(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DSkin::m_updatedByNewInverseBindPoses'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_updatedByNewInverseBindPoses', value, int)
+    #  writes the data member int
+    #      QQuick3DSkin::m_updatedByNewInverseBindPoses
+    self.uglySide.call(
+        'ritual_set_12QQuick3DSkin30m_updatedByNewInverseBindPoses', value,
+    )
 
   @overload(QList[QMatrix4x4])
   def setInverseBindPoses(self, poses: QList[QMatrix4x4]) -> None:

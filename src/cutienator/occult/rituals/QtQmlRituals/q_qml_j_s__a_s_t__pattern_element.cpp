@@ -420,3 +420,188 @@ void ritual_own_ZN6QQmlJS3AST14PatternElement10boundNamesEPNS0_10BoundNamesE(
     QQmlJS::AST::BoundNames *names) {
   self->QQmlJS::AST::PatternElement::boundNames(names);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::PatternElement::identifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14PatternElement15identifierToken(
+    QQmlJS::AST::PatternElement *self) {
+  return &self->identifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::PatternElement::identifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14PatternElement15identifierToken(
+    QQmlJS::AST::PatternElement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->identifierToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::PatternElement::equalToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14PatternElement10equalToken(
+    QQmlJS::AST::PatternElement *self) {
+  return &self->equalToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::PatternElement::equalToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14PatternElement10equalToken(
+    QQmlJS::AST::PatternElement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->equalToken = *value;
+}
+
+//  reads the data member QStringView
+//      QQmlJS::AST::PatternElement::bindingIdentifier
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST14PatternElement17bindingIdentifier(
+    QQmlJS::AST::PatternElement *self) {
+  return new QString(self->bindingIdentifier.toString());
+}
+
+//  writes the data member QStringView
+//      QQmlJS::AST::PatternElement::bindingIdentifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14PatternElement17bindingIdentifier(
+    QQmlJS::AST::PatternElement *self,
+    const QString *value) {
+  self->bindingIdentifier = QStringView(*value);
+}
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::PatternElement::bindingTarget
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST14PatternElement13bindingTarget(
+    QQmlJS::AST::PatternElement *self) {
+  return self->bindingTarget;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::PatternElement::bindingTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14PatternElement13bindingTarget(
+    QQmlJS::AST::PatternElement *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->bindingTarget = value;
+}
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::PatternElement::initializer
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST14PatternElement11initializer(
+    QQmlJS::AST::PatternElement *self) {
+  return self->initializer;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::PatternElement::initializer
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14PatternElement11initializer(
+    QQmlJS::AST::PatternElement *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->initializer = value;
+}
+
+//  reads the data member Type QQmlJS::AST::PatternElement::type
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::PatternElement::Type ritual_get_6QQmlJS3AST14PatternElement4type(
+    QQmlJS::AST::PatternElement *self) {
+  return self->type;
+}
+
+//  writes the data member Type QQmlJS::AST::PatternElement::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14PatternElement4type(
+    QQmlJS::AST::PatternElement *self,
+    QQmlJS::AST::PatternElement::Type value) {
+  self->type = value;
+}
+
+//  reads the data member TypeAnnotation *
+//      QQmlJS::AST::PatternElement::typeAnnotation
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::TypeAnnotation *ritual_get_6QQmlJS3AST14PatternElement14typeAnnotation(
+    QQmlJS::AST::PatternElement *self) {
+  return self->typeAnnotation;
+}
+
+//  writes the data member TypeAnnotation *
+//      QQmlJS::AST::PatternElement::typeAnnotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14PatternElement14typeAnnotation(
+    QQmlJS::AST::PatternElement *self,
+    QQmlJS::AST::TypeAnnotation *value) {
+  self->typeAnnotation = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::PatternElement::declarationKindToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14PatternElement20declarationKindToken(
+    QQmlJS::AST::PatternElement *self) {
+  return &self->declarationKindToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::PatternElement::declarationKindToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14PatternElement20declarationKindToken(
+    QQmlJS::AST::PatternElement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->declarationKindToken = *value;
+}
+
+//  reads the data member VariableScope QQmlJS::AST::PatternElement::scope
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::VariableScope ritual_get_6QQmlJS3AST14PatternElement5scope(
+    QQmlJS::AST::PatternElement *self) {
+  return self->scope;
+}
+
+//  writes the data member VariableScope QQmlJS::AST::PatternElement::scope
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14PatternElement5scope(
+    QQmlJS::AST::PatternElement *self,
+    QQmlJS::AST::VariableScope value) {
+  self->scope = value;
+}
+
+//  reads the data member bool QQmlJS::AST::PatternElement::isForDeclaration
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlJS3AST14PatternElement16isForDeclaration(
+    QQmlJS::AST::PatternElement *self) {
+  return self->isForDeclaration;
+}
+
+//  writes the data member bool QQmlJS::AST::PatternElement::isForDeclaration
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14PatternElement16isForDeclaration(
+    QQmlJS::AST::PatternElement *self,
+    bool value) {
+  self->isForDeclaration = value;
+}
+
+//  reads the data member bool
+//      QQmlJS::AST::PatternElement::isInjectedSignalParameter
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlJS3AST14PatternElement25isInjectedSignalParameter(
+    QQmlJS::AST::PatternElement *self) {
+  return self->isInjectedSignalParameter;
+}
+
+//  writes the data member bool
+//      QQmlJS::AST::PatternElement::isInjectedSignalParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14PatternElement25isInjectedSignalParameter(
+    QQmlJS::AST::PatternElement *self,
+    bool value) {
+  self->isInjectedSignalParameter = value;
+}

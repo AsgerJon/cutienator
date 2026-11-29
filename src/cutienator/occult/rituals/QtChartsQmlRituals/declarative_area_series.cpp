@@ -301,3 +301,57 @@ void ritual_ZN21DeclarativeAreaSeries18handleBrushChangedEv(
 }
 
 #endif  // QT_CONFIG(charts_area_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_area_chart)
+#include <QtGui/qimage.h>
+
+//  reads the data member DeclarativeAxes * DeclarativeAreaSeries::m_axes
+extern "C" Q_DECL_EXPORT
+DeclarativeAxes *ritual_get_21DeclarativeAreaSeries6m_axes(
+    DeclarativeAreaSeries *self) {
+  return self->m_axes;
+}
+
+//  writes the data member DeclarativeAxes * DeclarativeAreaSeries::m_axes
+extern "C" Q_DECL_EXPORT
+void ritual_set_21DeclarativeAreaSeries6m_axes(
+    DeclarativeAreaSeries *self,
+    DeclarativeAxes *value) {
+  self->m_axes = value;
+}
+
+//  reads the data member QString DeclarativeAreaSeries::m_brushFilename
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21DeclarativeAreaSeries15m_brushFilename(
+    DeclarativeAreaSeries *self) {
+  return new QString(self->m_brushFilename);
+}
+
+//  writes the data member QString DeclarativeAreaSeries::m_brushFilename
+extern "C" Q_DECL_EXPORT
+void ritual_set_21DeclarativeAreaSeries15m_brushFilename(
+    DeclarativeAreaSeries *self,
+    const QString *value) {
+  self->m_brushFilename = *value;
+}
+
+//  reads the data member QImage DeclarativeAreaSeries::m_brushImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_21DeclarativeAreaSeries12m_brushImage(
+    DeclarativeAreaSeries *self) {
+  return &self->m_brushImage;
+}
+
+//  writes the data member QImage DeclarativeAreaSeries::m_brushImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_21DeclarativeAreaSeries12m_brushImage(
+    DeclarativeAreaSeries *self,
+    const QImage *value) {
+  self->m_brushImage = *value;
+}
+
+#endif  // QT_CONFIG(charts_area_chart)

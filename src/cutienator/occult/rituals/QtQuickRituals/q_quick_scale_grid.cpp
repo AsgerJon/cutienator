@@ -140,3 +140,55 @@ void ritual_ZN15QQuickScaleGrid19bottomBorderChangedEv(
     QQuickScaleGrid *self) {
   self->bottomBorderChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuickScaleGrid::_left
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQuickScaleGrid5_left(QQuickScaleGrid *self) {
+  return self->_left;
+}
+
+//  writes the data member int QQuickScaleGrid::_left
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickScaleGrid5_left(QQuickScaleGrid *self, int value) {
+  self->_left = value;
+}
+
+//  reads the data member int QQuickScaleGrid::_top
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQuickScaleGrid4_top(QQuickScaleGrid *self) {
+  return self->_top;
+}
+
+//  writes the data member int QQuickScaleGrid::_top
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickScaleGrid4_top(QQuickScaleGrid *self, int value) {
+  self->_top = value;
+}
+
+//  reads the data member int QQuickScaleGrid::_right
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQuickScaleGrid6_right(QQuickScaleGrid *self) {
+  return self->_right;
+}
+
+//  writes the data member int QQuickScaleGrid::_right
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickScaleGrid6_right(QQuickScaleGrid *self, int value) {
+  self->_right = value;
+}
+
+//  reads the data member int QQuickScaleGrid::_bottom
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQuickScaleGrid7_bottom(QQuickScaleGrid *self) {
+  return self->_bottom;
+}
+
+//  writes the data member int QQuickScaleGrid::_bottom
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickScaleGrid7_bottom(QQuickScaleGrid *self, int value) {
+  self->_bottom = value;
+}

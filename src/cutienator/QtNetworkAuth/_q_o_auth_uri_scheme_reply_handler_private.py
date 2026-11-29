@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QOAuthOobReplyHandlerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,8 +49,11 @@ class QOAuthUriSchemeReplyHandlerPrivate(QOAuthOobReplyHandlerPrivate):
 
   Every function of Qt's QOAuthUriSchemeReplyHandlerPrivate that has a ritual
   and that Python can call so far, 3 names in all: 'q_func',
-  'hasValidRedirectUrl', '_q_handleRedirectUrl'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'hasValidRedirectUrl', '_q_handleRedirectUrl'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's
+  QOAuthUriSchemeReplyHandlerPrivate that Python can read are attributes, 3
+  in all: 'redirectUrl', 'forwardUnhandledUrls', 'listening'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +93,62 @@ class QOAuthUriSchemeReplyHandlerPrivate(QOAuthOobReplyHandlerPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOAuthUriSchemeReplyHandlerPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  redirectUrl = Field()
+  forwardUnhandledUrls = Field()
+  listening = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @redirectUrl.GET
+  def _getRedirectUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    QOAuthUriSchemeReplyHandlerPrivate::redirectUrl' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QOAuthUriSchemeReplyHandlerPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QUrl
+    #      QOAuthUriSchemeReplyHandlerPrivate::redirectUrl
+    address = self.uglySide.call(
+        'ritual_get_34QOAuthUriSchemeReplyHandlerPrivate11redirectUrl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @forwardUnhandledUrls.GET
+  def _getForwardUnhandledUrls(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOAuthUriSchemeReplyHandlerPrivate::forwardUnhandledUrls'.
+    """
+    #  reads the data member bool
+    #      QOAuthUriSchemeReplyHandlerPrivate::forwardUnhandledUrls
+    return self.uglySide.call(
+        'ritual_get_34QOAuthUriSchemeReplyHandlerPrivate20forwardUnhandledU'
+        'rls',
+    )
+
+  @listening.GET
+  def _getListening(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOAuthUriSchemeReplyHandlerPrivate::listening'.
+    """
+    #  reads the data member bool
+    #      QOAuthUriSchemeReplyHandlerPrivate::listening
+    return self.uglySide.call(
+        'ritual_get_34QOAuthUriSchemeReplyHandlerPrivate9listening',
+    )
 
   def hasValidRedirectUrl(self) -> bool:
     """
@@ -112,6 +168,55 @@ class QOAuthUriSchemeReplyHandlerPrivate(QOAuthOobReplyHandlerPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @redirectUrl.SET
+  def _setRedirectUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    QOAuthUriSchemeReplyHandlerPrivate::redirectUrl'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('redirectUrl', value, QUrl)
+    #  writes the data member QUrl
+    #      QOAuthUriSchemeReplyHandlerPrivate::redirectUrl
+    self.uglySide.call(
+        'ritual_set_34QOAuthUriSchemeReplyHandlerPrivate11redirectUrl',
+        self._valueOf(value),
+    )
+
+  @forwardUnhandledUrls.SET
+  def _setForwardUnhandledUrls(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOAuthUriSchemeReplyHandlerPrivate::forwardUnhandledUrls'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('forwardUnhandledUrls', value, bool)
+    #  writes the data member bool
+    #      QOAuthUriSchemeReplyHandlerPrivate::forwardUnhandledUrls
+    self.uglySide.call(
+        'ritual_set_34QOAuthUriSchemeReplyHandlerPrivate20forwardUnhandledU'
+        'rls',
+        value,
+    )
+
+  @listening.SET
+  def _setListening(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOAuthUriSchemeReplyHandlerPrivate::listening'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('listening', value, bool)
+    #  writes the data member bool
+    #      QOAuthUriSchemeReplyHandlerPrivate::listening
+    self.uglySide.call(
+        'ritual_set_34QOAuthUriSchemeReplyHandlerPrivate9listening', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +228,23 @@ class QOAuthUriSchemeReplyHandlerPrivate(QOAuthOobReplyHandlerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOAuthUriSchemeReplyHandlerPrivate::QOAuthUriSchemeReplyHandlerPrivate(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauthurischemereplyhandlerprivate.html
+    """
+    #  QOAuthUriSchemeReplyHandlerPrivate::
+    #      QOAuthUriSchemeReplyHandlerPrivate()
+    self._noteCreation(
+        QOAuthUriSchemeReplyHandlerPrivate, lambda: Rituals.call(
+            'ritual_ZN34QOAuthUriSchemeReplyHandlerPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

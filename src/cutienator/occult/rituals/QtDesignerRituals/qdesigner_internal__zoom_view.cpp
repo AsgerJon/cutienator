@@ -180,3 +180,87 @@ void ritual_own_ZN18qdesigner_internal8ZoomView9applyZoomEv(
     qdesigner_internal::ZoomView *self) {
   static_cast<Ownqdesigner_internal_ZoomView *>(self)->Ownqdesigner_internal_ZoomView::applyZoom();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGraphicsScene *
+//      qdesigner_internal::ZoomView::m_scene
+extern "C" Q_DECL_EXPORT
+QGraphicsScene *ritual_get_18qdesigner_internal8ZoomView7m_scene(
+    qdesigner_internal::ZoomView *self) {
+  return self->m_scene;
+}
+
+//  writes the data member QGraphicsScene *
+//      qdesigner_internal::ZoomView::m_scene
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal8ZoomView7m_scene(
+    qdesigner_internal::ZoomView *self,
+    QGraphicsScene *value) {
+  self->m_scene = value;
+}
+
+//  reads the data member int qdesigner_internal::ZoomView::m_zoom
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal8ZoomView6m_zoom(
+    qdesigner_internal::ZoomView *self) {
+  return self->m_zoom;
+}
+
+//  writes the data member int qdesigner_internal::ZoomView::m_zoom
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal8ZoomView6m_zoom(
+    qdesigner_internal::ZoomView *self,
+    int value) {
+  self->m_zoom = value;
+}
+
+//  reads the data member qreal qdesigner_internal::ZoomView::m_zoomFactor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18qdesigner_internal8ZoomView12m_zoomFactor(
+    qdesigner_internal::ZoomView *self) {
+  return self->m_zoomFactor;
+}
+
+//  writes the data member qreal qdesigner_internal::ZoomView::m_zoomFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal8ZoomView12m_zoomFactor(
+    qdesigner_internal::ZoomView *self,
+    qreal value) {
+  self->m_zoomFactor = value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::ZoomView::m_zoomContextMenuEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal8ZoomView24m_zoomContextMenuEnabled(
+    qdesigner_internal::ZoomView *self) {
+  return self->m_zoomContextMenuEnabled;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::ZoomView::m_zoomContextMenuEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal8ZoomView24m_zoomContextMenuEnabled(
+    qdesigner_internal::ZoomView *self,
+    bool value) {
+  self->m_zoomContextMenuEnabled = value;
+}
+
+//  reads the data member ZoomMenu * qdesigner_internal::ZoomView::m_zoomMenu
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ZoomMenu *ritual_get_18qdesigner_internal8ZoomView10m_zoomMenu(
+    qdesigner_internal::ZoomView *self) {
+  return self->m_zoomMenu;
+}
+
+//  writes the data member ZoomMenu *
+//      qdesigner_internal::ZoomView::m_zoomMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal8ZoomView10m_zoomMenu(
+    qdesigner_internal::ZoomView *self,
+    qdesigner_internal::ZoomMenu *value) {
+  self->m_zoomMenu = value;
+}

@@ -92,3 +92,22 @@ int ritual_own_ZN16QLottieTextLayer5parseERK11QJsonObject(
     const QJsonObject *definition) {
   return self->QLottieTextLayer::parse(*definition);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member TextDocument QLottieTextLayer::m_textDocument
+extern "C" Q_DECL_EXPORT
+QLottieTextLayer::TextDocument *ritual_get_16QLottieTextLayer14m_textDocument(
+    QLottieTextLayer *self) {
+  return &self->m_textDocument;
+}
+
+//  writes the data member TextDocument QLottieTextLayer::m_textDocument
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieTextLayer14m_textDocument(
+    QLottieTextLayer *self,
+    const QLottieTextLayer::TextDocument *value) {
+  self->m_textDocument = *value;
+}

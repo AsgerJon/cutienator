@@ -96,3 +96,126 @@ void ritual_ZN13QListViewItemD1Ev(QListViewItem *self) {
 
 #endif  // QT_CONFIG(listview)
 #endif  // QT_CONFIG(listview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+#include <QtCore/qlist.h>
+
+//  QListViewItem::QListViewItem(const QListViewItem &other)
+extern "C" Q_DECL_EXPORT
+QListViewItem *ritual_ZN13QListViewItemC1ERKS_(const QListViewItem *other) {
+  return new QListViewItem(*other);
+}
+
+//  reads the data member int QListViewItem::x
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QListViewItem1x(QListViewItem *self) {
+  return self->x;
+}
+
+//  writes the data member int QListViewItem::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QListViewItem1x(QListViewItem *self, int value) {
+  self->x = value;
+}
+
+//  reads the data member int QListViewItem::y
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QListViewItem1y(QListViewItem *self) {
+  return self->y;
+}
+
+//  writes the data member int QListViewItem::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QListViewItem1y(QListViewItem *self, int value) {
+  self->y = value;
+}
+
+//  reads the data member short QListViewItem::w
+extern "C" Q_DECL_EXPORT
+short ritual_get_13QListViewItem1w(QListViewItem *self) {
+  return self->w;
+}
+
+//  writes the data member short QListViewItem::w
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QListViewItem1w(QListViewItem *self, short value) {
+  self->w = value;
+}
+
+//  reads the data member short QListViewItem::h
+extern "C" Q_DECL_EXPORT
+short ritual_get_13QListViewItem1h(QListViewItem *self) {
+  return self->h;
+}
+
+//  writes the data member short QListViewItem::h
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QListViewItem1h(QListViewItem *self, short value) {
+  self->h = value;
+}
+
+//  reads the data member int QListViewItem::indexHint
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QListViewItem9indexHint(QListViewItem *self) {
+  return self->indexHint;
+}
+
+//  writes the data member int QListViewItem::indexHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QListViewItem9indexHint(QListViewItem *self, int value) {
+  self->indexHint = value;
+}
+
+//  reads the data member uint QListViewItem::visited
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QListViewItem7visited(QListViewItem *self) {
+  return self->visited;
+}
+
+//  writes the data member uint QListViewItem::visited
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QListViewItem7visited(QListViewItem *self, uint value) {
+  self->visited = value;
+}
+
+//  QList<QListViewItem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QListViewItem> *ritual_list_make_QListViewItem() {
+  return new QList<QListViewItem>();
+}
+
+//  void QList<QListViewItem>::append(const QListViewItem &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QListViewItem(
+    QList<QListViewItem> *self,
+    const QListViewItem *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QListViewItem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QListViewItem(const QList<QListViewItem> *self) {
+  return self->size();
+}
+
+//  const QListViewItem &QList<QListViewItem>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QListViewItem *ritual_list_at_QListViewItem(
+    const QList<QListViewItem> *self,
+    long long index) {
+  return new QListViewItem(self->at(index));
+}
+
+//  QList<QListViewItem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QListViewItem(QList<QListViewItem> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(listview)
+#endif  // QT_CONFIG(listview)

@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -73,7 +75,9 @@ class QtObject(QObject):
   'enumValueToStrings', 'uiLanguage', 'setUiLanguage', 'uiLanguageChanged',
   'platform', 'application', 'inputMethod', 'styleHints', 'qmlEngine',
   'jsEngine', 'v4Engine'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QtObject that Python can read are
+  attributes, 3 in all: 'm_platform', 'm_application', 'm_engine'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -249,12 +253,49 @@ class QtObject(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtObject, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_platform = Field()
+  m_application = Field()
+  m_engine = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_platform.GET
+  def _getM_platform(self) -> Optional[QQmlPlatform]:
+    """
+    Reads Qt's data member 'QQmlPlatform * QtObject::m_platform'.
+    """
+    #  reads the data member QQmlPlatform * QtObject::m_platform
+    address = self.uglySide.call('ritual_get_8QtObject10m_platform')
+    from . import QQmlPlatform
+    return QQmlPlatform._cuteAt(address)
+
+  @m_application.GET
+  def _getM_application(self) -> Optional[QQmlApplication]:
+    """
+    Reads Qt's data member 'QQmlApplication * QtObject::m_application'.
+    """
+    #  reads the data member QQmlApplication * QtObject::m_application
+    address = self.uglySide.call('ritual_get_8QtObject13m_application')
+    from . import QQmlApplication
+    return QQmlApplication._cuteAt(address)
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine * QtObject::m_engine'.
+    """
+    #  reads the data member QV4::ExecutionEngine * QtObject::m_engine
+    address = self.uglySide.call('ritual_get_8QtObject8m_engine')
+    return QV4.ExecutionEngine._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -2575,6 +2616,47 @@ class QtObject(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_platform.SET
+  def _setM_platform(self, value: QQmlPlatform) -> None:
+    """
+    Writes Qt's data member 'QQmlPlatform * QtObject::m_platform'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlPlatform
+    if not isinstance(value, (QQmlPlatform, NoneType)):
+      raise TypeException('m_platform', value, QQmlPlatform, NoneType)
+    #  writes the data member QQmlPlatform * QtObject::m_platform
+    self.uglySide.call(
+        'ritual_set_8QtObject10m_platform', self._addressOf(value),
+    )
+
+  @m_application.SET
+  def _setM_application(self, value: QQmlApplication) -> None:
+    """
+    Writes Qt's data member 'QQmlApplication * QtObject::m_application'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlApplication
+    if not isinstance(value, (QQmlApplication, NoneType)):
+      raise TypeException('m_application', value, QQmlApplication, NoneType)
+    #  writes the data member QQmlApplication * QtObject::m_application
+    self.uglySide.call(
+        'ritual_set_8QtObject13m_application', self._addressOf(value),
+    )
+
+  @m_engine.SET
+  def _setM_engine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine * QtObject::m_engine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('m_engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member QV4::ExecutionEngine * QtObject::m_engine
+    self.uglySide.call(
+        'ritual_set_8QtObject8m_engine', self._addressOf(value),
+    )
 
   @overload(str)
   def setUiLanguage(self, uiLanguage: str) -> None:

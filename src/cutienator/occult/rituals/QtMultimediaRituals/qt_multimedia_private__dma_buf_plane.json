@@ -5,6 +5,38 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QtMultimediaPrivate11DmaBufPlaneD1Ev": ["nothing", "address"]
+    "ritual_ZN19QtMultimediaPrivate11DmaBufPlaneD1Ev": ["nothing", "address"],
+    "ritual_ZN19QtMultimediaPrivate11DmaBufPlaneC1Ev": ["address"],
+    "ritual_ZN19QtMultimediaPrivate11DmaBufPlaneC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate11DmaBufPlane2fd": ["int", "address"],
+    "ritual_set_19QtMultimediaPrivate11DmaBufPlane2fd": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QtMultimediaPrivate11DmaBufPlane6offset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate11DmaBufPlane6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QtMultimediaPrivate11DmaBufPlane5pitch": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate11DmaBufPlane5pitch": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QtMultimediaPrivate11DmaBufPlane9drmFormat": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate11DmaBufPlane9drmFormat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QtMultimediaPrivate11DmaBufPlane8modifier": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate11DmaBufPlane8modifier": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

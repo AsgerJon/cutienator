@@ -507,3 +507,94 @@ void ritual_drop_QQmlJSImporter__QQmlJSImporter_Import(
     QQmlJSImporter::Import *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmljsdiagnosticmessage_p.h>
+
+//  QQmlJSImporter::QQmlJSImporter(const QQmlJSImporter &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSImporter *ritual_ZN14QQmlJSImporterC1ERKS_(
+    const QQmlJSImporter *other) {
+  return new QQmlJSImporter(*other);
+}
+
+//  reads the data member QStringList QQmlJSImporter::m_importPaths
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_14QQmlJSImporter13m_importPaths(
+    QQmlJSImporter *self) {
+  return &self->m_importPaths;
+}
+
+//  writes the data member QStringList QQmlJSImporter::m_importPaths
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSImporter13m_importPaths(
+    QQmlJSImporter *self,
+    const QList<QString> *value) {
+  self->m_importPaths = *value;
+}
+
+//  reads the data member QList<QQmlJS::DiagnosticMessage>
+//      QQmlJSImporter::m_globalWarnings
+extern "C" Q_DECL_EXPORT
+QList<QQmlJS::DiagnosticMessage> *ritual_get_14QQmlJSImporter16m_globalWarnings(
+    QQmlJSImporter *self) {
+  return &self->m_globalWarnings;
+}
+
+//  writes the data member QList<QQmlJS::DiagnosticMessage>
+//      QQmlJSImporter::m_globalWarnings
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSImporter16m_globalWarnings(
+    QQmlJSImporter *self,
+    const QList<QQmlJS::DiagnosticMessage> *value) {
+  self->m_globalWarnings = *value;
+}
+
+//  reads the data member const QQmlJSResourceFileMapper *
+//      QQmlJSImporter::m_mapper
+extern "C" Q_DECL_EXPORT
+const QQmlJSResourceFileMapper *ritual_get_14QQmlJSImporter8m_mapper(
+    QQmlJSImporter *self) {
+  return self->m_mapper;
+}
+
+//  writes the data member const QQmlJSResourceFileMapper *
+//      QQmlJSImporter::m_mapper
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSImporter8m_mapper(
+    QQmlJSImporter *self,
+    const QQmlJSResourceFileMapper *value) {
+  self->m_mapper = value;
+}
+
+//  reads the data member QQmlJSResourceFileMapper *
+//      QQmlJSImporter::m_metaDataMapper
+extern "C" Q_DECL_EXPORT
+QQmlJSResourceFileMapper *ritual_get_14QQmlJSImporter16m_metaDataMapper(
+    QQmlJSImporter *self) {
+  return self->m_metaDataMapper;
+}
+
+//  writes the data member QQmlJSResourceFileMapper *
+//      QQmlJSImporter::m_metaDataMapper
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSImporter16m_metaDataMapper(
+    QQmlJSImporter *self,
+    QQmlJSResourceFileMapper *value) {
+  self->m_metaDataMapper = value;
+}
+
+//  reads the data member QQmlJSImporterFlags QQmlJSImporter::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QQmlJSImporter7m_flags(QQmlJSImporter *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member QQmlJSImporterFlags QQmlJSImporter::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSImporter7m_flags(QQmlJSImporter *self, int value) {
+  self->m_flags = QFlags<QQmlJSImporterFlag>::fromInt(value);
+}

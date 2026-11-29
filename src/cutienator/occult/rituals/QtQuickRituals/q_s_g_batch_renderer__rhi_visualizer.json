@@ -26,6 +26,24 @@
     ],
     "ritual_own_ZN16QSGBatchRenderer13RhiVisualizer16releaseResourcesEv": [
       "nothing", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer4m_vs": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer4m_vs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer4m_fs": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer4m_fs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer17m_randomGenerator": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer17m_randomGenerator": [
+      "nothing", "address", "address"
     ]
   }
 }

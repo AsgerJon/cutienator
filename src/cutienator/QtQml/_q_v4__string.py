@@ -172,8 +172,8 @@ class String(QV4.StringOrSymbol):
     return given, subtype.value
 
   @staticmethod
-  @overload(str, int)
-  def createHashValue(ch: Optional[str], length: int) -> Tuple[int, int]:
+  @overload(bytes)
+  def createHashValue(ch: bytes) -> Tuple[int, int]:
     """
     Calls Qt's 'uint QV4::String::createHashValue(const char *ch, int length,
     uint *subtype)'.
@@ -183,11 +183,9 @@ class String(QV4.StringOrSymbol):
     Parameters
     ----------
 
-    ch : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    length : int
-      Passed on as it is.
+    ch : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     Returns
     -------
@@ -200,7 +198,7 @@ class String(QV4.StringOrSymbol):
     subtype = ctypes.c_uint()
     given = Rituals.call(
         'ritual_ZN3QV46String15createHashValueEPKciPj',
-        CuteMixin._bytesOf(ch), length, ctypes.addressof(subtype),
+        ch, len(ch), ctypes.addressof(subtype),
     )
     return given, subtype.value
 

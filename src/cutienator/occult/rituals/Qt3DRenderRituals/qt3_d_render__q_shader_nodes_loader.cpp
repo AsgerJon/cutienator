@@ -75,3 +75,47 @@ void ritual_drop_Qt3DRender_QShaderNodesLoader__QHash_QString_Qt3DRender_QShader
     QHash<QString, Qt3DRender::QShaderNode> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::QShaderNodesLoader::QShaderNodesLoader(const
+//      Qt3DRender::QShaderNodesLoader &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderNodesLoader *ritual_ZN10Qt3DRender18QShaderNodesLoaderC1ERKS0_(
+    const Qt3DRender::QShaderNodesLoader *other) {
+  return new Qt3DRender::QShaderNodesLoader(*other);
+}
+
+//  reads the data member Status Qt3DRender::QShaderNodesLoader::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderNodesLoader::Status ritual_get_10Qt3DRender18QShaderNodesLoader8m_status(
+    Qt3DRender::QShaderNodesLoader *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status Qt3DRender::QShaderNodesLoader::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QShaderNodesLoader8m_status(
+    Qt3DRender::QShaderNodesLoader *self,
+    Qt3DRender::QShaderNodesLoader::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member QIODevice *
+//      Qt3DRender::QShaderNodesLoader::m_device
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_10Qt3DRender18QShaderNodesLoader8m_device(
+    Qt3DRender::QShaderNodesLoader *self) {
+  return self->m_device;
+}
+
+//  writes the data member QIODevice *
+//      Qt3DRender::QShaderNodesLoader::m_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QShaderNodesLoader8m_device(
+    Qt3DRender::QShaderNodesLoader *self,
+    QIODevice *value) {
+  self->m_device = value;
+}

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..QtCore import QObject
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -36,7 +39,9 @@ class QQuickGrabGestureEvent(QObject):
   Every function of Qt's QQuickGrabGestureEvent that has a ritual and that
   Python can call so far, 4 names in all: 'metaObject', 'grab', 'wantsGrab',
   'dragThreshold'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QQuickGrabGestureEvent that Python can read are attributes, 3 in all:
+  '_grab', '_dragThreshold', '_touchPoints'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +99,53 @@ class QQuickGrabGestureEvent(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGrabGestureEvent, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _grab = Field()
+  _dragThreshold = Field()
+  _touchPoints = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_grab.GET
+  def _getGrab(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGrabGestureEvent::_grab'.
+    """
+    #  reads the data member bool QQuickGrabGestureEvent::_grab
+    return self.uglySide.call('ritual_get_22QQuickGrabGestureEvent5_grab')
+
+  @_dragThreshold.GET
+  def _getDragThreshold(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGrabGestureEvent::_dragThreshold'.
+    """
+    #  reads the data member qreal QQuickGrabGestureEvent::_dragThreshold
+    return self.uglySide.call(
+        'ritual_get_22QQuickGrabGestureEvent14_dragThreshold',
+    )
+
+  @_touchPoints.GET
+  def _getTouchPoints(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QQuickGrabGestureEvent::_touchPoints' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickGrabGestureEvent. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QQuickGrabGestureEvent::_touchPoints
+    address = self.uglySide.call(
+        'ritual_get_22QQuickGrabGestureEvent12_touchPoints',
+    )
+    return QList[QObject]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -150,6 +196,48 @@ class QQuickGrabGestureEvent(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_grab.SET
+  def _setGrab(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGrabGestureEvent::_grab'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_grab', value, bool)
+    #  writes the data member bool QQuickGrabGestureEvent::_grab
+    self.uglySide.call('ritual_set_22QQuickGrabGestureEvent5_grab', value)
+
+  @_dragThreshold.SET
+  def _setDragThreshold(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickGrabGestureEvent::_dragThreshold'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_dragThreshold', value, int, float)
+    #  writes the data member qreal QQuickGrabGestureEvent::_dragThreshold
+    self.uglySide.call(
+        'ritual_set_22QQuickGrabGestureEvent14_dragThreshold', value,
+    )
+
+  @_touchPoints.SET
+  def _setTouchPoints(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQuickGrabGestureEvent::_touchPoints'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('_touchPoints', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QQuickGrabGestureEvent::_touchPoints
+    self.uglySide.call(
+        'ritual_set_22QQuickGrabGestureEvent12_touchPoints',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

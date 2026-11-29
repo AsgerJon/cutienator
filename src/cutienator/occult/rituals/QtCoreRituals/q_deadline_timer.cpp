@@ -292,3 +292,58 @@ void ritual_ZN14QDeadlineTimer16setRemainingTimeIlSt5ratioILl1ELl1000EEEEvNSt6ch
     Qt::TimerType type_) {
   self->setRemainingTime(std::chrono::milliseconds(remaining), type_);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDeadlineTimer::QDeadlineTimer(const QDeadlineTimer &other)
+extern "C" Q_DECL_EXPORT
+QDeadlineTimer *ritual_ZN14QDeadlineTimerC1ERKS_(
+    const QDeadlineTimer *other) {
+  return new QDeadlineTimer(*other);
+}
+
+//  reads the data member qint64 QDeadlineTimer::t1
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_14QDeadlineTimer2t1(QDeadlineTimer *self) {
+  return self->t1;
+}
+
+//  writes the data member qint64 QDeadlineTimer::t1
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDeadlineTimer2t1(QDeadlineTimer *self, qint64 value) {
+  self->t1 = value;
+}
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+//  reads the data member unsigned int QDeadlineTimer::t2
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_14QDeadlineTimer2t2(QDeadlineTimer *self) {
+  return self->t2;
+}
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+//  writes the data member unsigned int QDeadlineTimer::t2
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDeadlineTimer2t2(
+    QDeadlineTimer *self,
+    unsigned int value) {
+  self->t2 = value;
+}
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+
+//  reads the data member unsigned int QDeadlineTimer::type
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_14QDeadlineTimer4type(QDeadlineTimer *self) {
+  return self->type;
+}
+
+//  writes the data member unsigned int QDeadlineTimer::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QDeadlineTimer4type(
+    QDeadlineTimer *self,
+    unsigned int value) {
+  self->type = value;
+}

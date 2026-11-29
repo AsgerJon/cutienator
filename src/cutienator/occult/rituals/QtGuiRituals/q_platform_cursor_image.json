@@ -22,6 +22,15 @@
     "ritual_ZN20QPlatformCursorImage18createSystemCursorEi": [
       "nothing", "int"
     ],
-    "ritual_ZN20QPlatformCursorImageD1Ev": ["nothing", "address"]
+    "ritual_ZN20QPlatformCursorImageD1Ev": ["nothing", "address"],
+    "ritual_ZN20QPlatformCursorImageC1ERKS_": ["address", "address"],
+    "ritual_get_20QPlatformCursorImage11cursorImage": ["address", "address"],
+    "ritual_set_20QPlatformCursorImage11cursorImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPlatformCursorImage3hot": ["address", "address"],
+    "ritual_set_20QPlatformCursorImage3hot": [
+      "nothing", "address", "address"
+    ]
   }
 }

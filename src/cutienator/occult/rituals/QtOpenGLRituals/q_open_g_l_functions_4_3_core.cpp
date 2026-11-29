@@ -5932,3 +5932,285 @@ bool ritual_own_ZN25QOpenGLFunctions_4_3_Core25initializeOpenGLFunctionsEv(
 
 #endif  // !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
 #endif  // !QT_CONFIG(opengles2)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !QT_CONFIG(opengles2)
+#if !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
+
+//  reads the data member QOpenGLFunctions_1_0_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_1_0_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_0_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_1_0_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_1_0_Core;
+}
+
+//  writes the data member QOpenGLFunctions_1_0_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_1_0_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_1_0_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_1_0_CoreBackend *value) {
+  self->d_1_0_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_1_1_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_1_1_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_1_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_1_1_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_1_1_Core;
+}
+
+//  writes the data member QOpenGLFunctions_1_1_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_1_1_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_1_1_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_1_1_CoreBackend *value) {
+  self->d_1_1_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_1_2_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_1_2_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_2_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_1_2_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_1_2_Core;
+}
+
+//  writes the data member QOpenGLFunctions_1_2_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_1_2_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_1_2_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_1_2_CoreBackend *value) {
+  self->d_1_2_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_1_3_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_1_3_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_3_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_1_3_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_1_3_Core;
+}
+
+//  writes the data member QOpenGLFunctions_1_3_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_1_3_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_1_3_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_1_3_CoreBackend *value) {
+  self->d_1_3_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_1_4_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_1_4_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_4_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_1_4_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_1_4_Core;
+}
+
+//  writes the data member QOpenGLFunctions_1_4_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_1_4_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_1_4_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_1_4_CoreBackend *value) {
+  self->d_1_4_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_1_5_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_1_5_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_5_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_1_5_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_1_5_Core;
+}
+
+//  writes the data member QOpenGLFunctions_1_5_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_1_5_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_1_5_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_1_5_CoreBackend *value) {
+  self->d_1_5_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_2_0_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_2_0_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_2_0_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_2_0_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_2_0_Core;
+}
+
+//  writes the data member QOpenGLFunctions_2_0_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_2_0_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_2_0_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_2_0_CoreBackend *value) {
+  self->d_2_0_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_2_1_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_2_1_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_2_1_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_2_1_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_2_1_Core;
+}
+
+//  writes the data member QOpenGLFunctions_2_1_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_2_1_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_2_1_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_2_1_CoreBackend *value) {
+  self->d_2_1_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_3_0_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_3_0_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_3_0_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_3_0_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_3_0_Core;
+}
+
+//  writes the data member QOpenGLFunctions_3_0_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_3_0_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_3_0_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_3_0_CoreBackend *value) {
+  self->d_3_0_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_3_1_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_3_1_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_3_1_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_3_1_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_3_1_Core;
+}
+
+//  writes the data member QOpenGLFunctions_3_1_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_3_1_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_3_1_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_3_1_CoreBackend *value) {
+  self->d_3_1_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_3_2_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_3_2_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_3_2_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_3_2_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_3_2_Core;
+}
+
+//  writes the data member QOpenGLFunctions_3_2_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_3_2_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_3_2_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_3_2_CoreBackend *value) {
+  self->d_3_2_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_3_3_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_3_3_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_3_3_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_3_3_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_3_3_Core;
+}
+
+//  writes the data member QOpenGLFunctions_3_3_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_3_3_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_3_3_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_3_3_CoreBackend *value) {
+  self->d_3_3_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_4_0_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_4_0_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_4_0_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_4_0_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_4_0_Core;
+}
+
+//  writes the data member QOpenGLFunctions_4_0_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_4_0_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_4_0_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_4_0_CoreBackend *value) {
+  self->d_4_0_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_4_1_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_4_1_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_4_1_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_4_1_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_4_1_Core;
+}
+
+//  writes the data member QOpenGLFunctions_4_1_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_4_1_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_4_1_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_4_1_CoreBackend *value) {
+  self->d_4_1_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_4_2_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_4_2_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_4_2_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_4_2_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_4_2_Core;
+}
+
+//  writes the data member QOpenGLFunctions_4_2_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_4_2_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_4_2_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_4_2_CoreBackend *value) {
+  self->d_4_2_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_4_3_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_4_3_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_4_3_CoreBackend *ritual_get_25QOpenGLFunctions_4_3_Core10d_4_3_Core(
+    QOpenGLFunctions_4_3_Core *self) {
+  return self->d_4_3_Core;
+}
+
+//  writes the data member QOpenGLFunctions_4_3_CoreBackend *
+//      QOpenGLFunctions_4_3_Core::d_4_3_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLFunctions_4_3_Core10d_4_3_Core(
+    QOpenGLFunctions_4_3_Core *self,
+    QOpenGLFunctions_4_3_CoreBackend *value) {
+  self->d_4_3_Core = value;
+}
+
+#endif  // !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
+#endif  // !QT_CONFIG(opengles2)

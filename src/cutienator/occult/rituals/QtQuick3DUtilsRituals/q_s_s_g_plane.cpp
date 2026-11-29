@@ -91,3 +91,37 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QSSGPlaneD1Ev(QSSGPlane *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGPlane::QSSGPlane(const QSSGPlane &other)
+extern "C" Q_DECL_EXPORT
+QSSGPlane *ritual_ZN9QSSGPlaneC1ERKS_(const QSSGPlane *other) {
+  return new QSSGPlane(*other);
+}
+
+//  reads the data member QVector3D QSSGPlane::n
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_9QSSGPlane1n(QSSGPlane *self) {
+  return &self->n;
+}
+
+//  writes the data member QVector3D QSSGPlane::n
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSSGPlane1n(QSSGPlane *self, const QVector3D *value) {
+  self->n = *value;
+}
+
+//  reads the data member float QSSGPlane::d
+extern "C" Q_DECL_EXPORT
+float ritual_get_9QSSGPlane1d(QSSGPlane *self) {
+  return self->d;
+}
+
+//  writes the data member float QSSGPlane::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSSGPlane1d(QSSGPlane *self, float value) {
+  self->d = value;
+}

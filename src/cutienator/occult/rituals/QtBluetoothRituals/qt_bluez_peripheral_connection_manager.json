@@ -28,6 +28,24 @@
     ],
     "ritual_ZN34QtBluezPeripheralConnectionManager24remoteDeviceDisconnectedERK17QBluetoothAddress": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_34QtBluezPeripheralConnectionManager11m_connected": [
+      "bool", "address"
+    ],
+    "ritual_set_34QtBluezPeripheralConnectionManager11m_connected": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_34QtBluezPeripheralConnectionManager17m_hostAdapterPath": [
+      "text", "address"
+    ],
+    "ritual_set_34QtBluezPeripheralConnectionManager17m_hostAdapterPath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_34QtBluezPeripheralConnectionManager13m_localDevice": [
+      "address", "address"
+    ],
+    "ritual_set_34QtBluezPeripheralConnectionManager13m_localDevice": [
+      "nothing", "address", "address"
     ]
   }
 }

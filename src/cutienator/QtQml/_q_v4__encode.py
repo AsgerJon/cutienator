@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +45,9 @@ class Encode(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::Encode that has a ritual and that Python can
   call so far, 3 names in all: 'undefined', 'null', 'smallestNumber'. It can
-  be made from Python, in 5 ways; see '__init__'.
+  be made from Python, in 6 ways; see '__init__'. The data members of Qt's
+  QV4::Encode that Python can read are attributes, 1 in all: 'val'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,7 +64,7 @@ class Encode(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 14 functions Qt declares: 1 a template; 1 not a gap.
+  2 of the 15 functions Qt declares: 1 a template; 1 not a gap.
 
   What to expect
   --------------
@@ -139,6 +144,12 @@ class Encode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Encode, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  val = Field()
 
   #  Virtual Variables
 
@@ -146,9 +157,28 @@ class Encode(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @val.GET
+  def _getVal(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QV4::Encode::val'.
+    """
+    #  reads the data member quint64 QV4::Encode::val
+    return self.uglySide.call('ritual_get_3QV46Encode3val')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @val.SET
+  def _setVal(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QV4::Encode::val'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('val', value, int)
+    #  writes the data member quint64 QV4::Encode::val
+    self.uglySide.call('ritual_set_3QV46Encode3val', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,6 +187,17 @@ class Encode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Encode:
+    """
+    Gives a new QV4::Encode made by Qt's copy constructor: a C++ QV4::Encode
+    of its own, which Python owns, holding what this one holds.
+    """
+    return Encode(self)
+
+  def __deepcopy__(self, memo: dict) -> Encode:
+    """As '__copy__': C++ copies a QV4::Encode whole."""
+    return Encode(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,6 +298,26 @@ class Encode(CuteMixin, metaclass=MetaCute):
     #  QV4::Encode::Encode(StaticValue *o)
     self._noteCreation(Encode, lambda: Rituals.call(
         'ritual_ZN3QV46EncodeC1EPNS_11StaticValueE', self._addressOf(o),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Encode) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Encode::Encode(const QV4::Encode
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-encode.html#Encode
+
+    Parameters
+    ----------
+
+    other : Encode
+      Passed on as a value: Qt reads the C++ QV4::Encode, which stays
+      Python's own.
+    """
+    #  QV4::Encode::Encode(const QV4::Encode &other)
+    self._noteCreation(Encode, lambda: Rituals.call(
+        'ritual_ZN3QV46EncodeC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

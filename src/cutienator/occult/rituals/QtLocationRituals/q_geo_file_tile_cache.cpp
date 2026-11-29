@@ -1214,3 +1214,145 @@ void ritual_drop_QGeoFileTileCache__QSharedPointer_QGeoCachedTileDisk(
     QSharedPointer<QGeoCachedTileDisk> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QGeoFileTileCache::directory_
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QGeoFileTileCache10directory_(
+    QGeoFileTileCache *self) {
+  return new QString(self->directory_);
+}
+
+//  writes the data member QString QGeoFileTileCache::directory_
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGeoFileTileCache10directory_(
+    QGeoFileTileCache *self,
+    const QString *value) {
+  self->directory_ = *value;
+}
+
+//  reads the data member int QGeoFileTileCache::minTextureUsage_
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QGeoFileTileCache16minTextureUsage_(
+    QGeoFileTileCache *self) {
+  return self->minTextureUsage_;
+}
+
+//  writes the data member int QGeoFileTileCache::minTextureUsage_
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGeoFileTileCache16minTextureUsage_(
+    QGeoFileTileCache *self,
+    int value) {
+  self->minTextureUsage_ = value;
+}
+
+//  reads the data member int QGeoFileTileCache::extraTextureUsage_
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QGeoFileTileCache18extraTextureUsage_(
+    QGeoFileTileCache *self) {
+  return self->extraTextureUsage_;
+}
+
+//  writes the data member int QGeoFileTileCache::extraTextureUsage_
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGeoFileTileCache18extraTextureUsage_(
+    QGeoFileTileCache *self,
+    int value) {
+  self->extraTextureUsage_ = value;
+}
+
+//  reads the data member CostStrategy QGeoFileTileCache::costStrategyDisk_
+extern "C" Q_DECL_EXPORT
+QAbstractGeoTileCache::CostStrategy ritual_get_17QGeoFileTileCache17costStrategyDisk_(
+    QGeoFileTileCache *self) {
+  return self->costStrategyDisk_;
+}
+
+//  writes the data member CostStrategy QGeoFileTileCache::costStrategyDisk_
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGeoFileTileCache17costStrategyDisk_(
+    QGeoFileTileCache *self,
+    QAbstractGeoTileCache::CostStrategy value) {
+  self->costStrategyDisk_ = value;
+}
+
+//  reads the data member CostStrategy QGeoFileTileCache::costStrategyMemory_
+extern "C" Q_DECL_EXPORT
+QAbstractGeoTileCache::CostStrategy ritual_get_17QGeoFileTileCache19costStrategyMemory_(
+    QGeoFileTileCache *self) {
+  return self->costStrategyMemory_;
+}
+
+//  writes the data member CostStrategy
+//      QGeoFileTileCache::costStrategyMemory_
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGeoFileTileCache19costStrategyMemory_(
+    QGeoFileTileCache *self,
+    QAbstractGeoTileCache::CostStrategy value) {
+  self->costStrategyMemory_ = value;
+}
+
+//  reads the data member CostStrategy
+//      QGeoFileTileCache::costStrategyTexture_
+extern "C" Q_DECL_EXPORT
+QAbstractGeoTileCache::CostStrategy ritual_get_17QGeoFileTileCache20costStrategyTexture_(
+    QGeoFileTileCache *self) {
+  return self->costStrategyTexture_;
+}
+
+//  writes the data member CostStrategy
+//      QGeoFileTileCache::costStrategyTexture_
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGeoFileTileCache20costStrategyTexture_(
+    QGeoFileTileCache *self,
+    QAbstractGeoTileCache::CostStrategy value) {
+  self->costStrategyTexture_ = value;
+}
+
+//  reads the data member bool QGeoFileTileCache::isDiskCostSet_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QGeoFileTileCache14isDiskCostSet_(
+    QGeoFileTileCache *self) {
+  return self->isDiskCostSet_;
+}
+
+//  writes the data member bool QGeoFileTileCache::isDiskCostSet_
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGeoFileTileCache14isDiskCostSet_(
+    QGeoFileTileCache *self,
+    bool value) {
+  self->isDiskCostSet_ = value;
+}
+
+//  reads the data member bool QGeoFileTileCache::isMemoryCostSet_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QGeoFileTileCache16isMemoryCostSet_(
+    QGeoFileTileCache *self) {
+  return self->isMemoryCostSet_;
+}
+
+//  writes the data member bool QGeoFileTileCache::isMemoryCostSet_
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGeoFileTileCache16isMemoryCostSet_(
+    QGeoFileTileCache *self,
+    bool value) {
+  self->isMemoryCostSet_ = value;
+}
+
+//  reads the data member bool QGeoFileTileCache::isTextureCostSet_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QGeoFileTileCache17isTextureCostSet_(
+    QGeoFileTileCache *self) {
+  return self->isTextureCostSet_;
+}
+
+//  writes the data member bool QGeoFileTileCache::isTextureCostSet_
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGeoFileTileCache17isTextureCostSet_(
+    QGeoFileTileCache *self,
+    bool value) {
+  self->isTextureCostSet_ = value;
+}

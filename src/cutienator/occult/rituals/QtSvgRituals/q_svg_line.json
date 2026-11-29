@@ -29,6 +29,8 @@
     ],
     "ritual_take_QSvgLine": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK8QSvgLine4typeEv": ["int", "address"],
-    "ritual_own_ZNK8QSvgLine22requiresGroupRenderingEv": ["bool", "address"]
+    "ritual_own_ZNK8QSvgLine22requiresGroupRenderingEv": ["bool", "address"],
+    "ritual_get_8QSvgLine6m_line": ["address", "address"],
+    "ritual_set_8QSvgLine6m_line": ["nothing", "address", "address"]
   }
 }

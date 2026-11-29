@@ -18,6 +18,7 @@
     "ritual_ZN22QSSGShaderKeyAlphaMode10fromStringERK10QByteArray11QSSGDataRefIjE": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN22QSSGShaderKeyAlphaModeD1Ev": ["nothing", "address"]
+    "ritual_ZN22QSSGShaderKeyAlphaModeD1Ev": ["nothing", "address"],
+    "ritual_ZN22QSSGShaderKeyAlphaModeC1ERKS_": ["address", "address"]
   }
 }

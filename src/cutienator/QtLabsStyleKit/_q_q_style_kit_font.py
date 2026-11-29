@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..QtCore import QObject
 from ..QtQuickTemplates2 import QQuickTheme
@@ -24,6 +26,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from ..QtGui import QFont
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQStyleKitFont(QObject):
@@ -47,7 +53,9 @@ class QQStyleKitFont(QObject):
   'switchControlChanged', 'tabBarChanged', 'textAreaChanged',
   'textFieldChanged', 'toolBarChanged', 'fallbackFontChanged',
   'fontForScope', 'isSet', 'markSet'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QQStyleKitFont that Python can read are attributes, 2 in all:
+  'm_setMask', 'm_fallback'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +112,36 @@ class QQStyleKitFont(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQStyleKitFont, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_setMask = Field()
+  m_fallback = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_setMask.GET
+  def _getM_setMask(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQStyleKitFont::m_setMask'.
+    """
+    #  reads the data member quint32 QQStyleKitFont::m_setMask
+    return self.uglySide.call('ritual_get_14QQStyleKitFont9m_setMask')
+
+  @m_fallback.GET
+  def _getM_fallback(self) -> Optional[QQStyleKitFont]:
+    """
+    Reads Qt's data member 'QQStyleKitFont * QQStyleKitFont::m_fallback'.
+    """
+    #  reads the data member QQStyleKitFont * QQStyleKitFont::m_fallback
+    address = self.uglySide.call('ritual_get_14QQStyleKitFont10m_fallback')
+    return QQStyleKitFont._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -440,6 +472,30 @@ class QQStyleKitFont(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_setMask.SET
+  def _setM_setMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQStyleKitFont::m_setMask'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_setMask', value, int)
+    #  writes the data member quint32 QQStyleKitFont::m_setMask
+    self.uglySide.call('ritual_set_14QQStyleKitFont9m_setMask', value)
+
+  @m_fallback.SET
+  def _setM_fallback(self, value: QQStyleKitFont) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitFont * QQStyleKitFont::m_fallback'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQStyleKitFont, NoneType)):
+      raise TypeException('m_fallback', value, QQStyleKitFont, NoneType)
+    #  writes the data member QQStyleKitFont * QQStyleKitFont::m_fallback
+    self.uglySide.call(
+        'ritual_set_14QQStyleKitFont10m_fallback', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

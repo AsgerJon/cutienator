@@ -136,6 +136,17 @@ class QDomText(QDomCharacterData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomText:
+    """
+    Gives a new QDomText made by Qt's copy constructor: a C++ QDomText of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QDomText(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomText:
+    """As '__copy__': C++ copies a QDomText whole."""
+    return QDomText(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

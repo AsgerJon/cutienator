@@ -134,6 +134,64 @@
     ],
     "ritual_own_ZN20AbstractBarChartItem15markLabelsDirtyEP7QBarSetii": [
       "nothing", "address", "address", "int", "int"
+    ],
+    "ritual_get_20AbstractBarChartItem6m_rect": ["address", "address"],
+    "ritual_set_20AbstractBarChartItem6m_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20AbstractBarChartItem8m_layout": ["address", "address"],
+    "ritual_set_20AbstractBarChartItem8m_layout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20AbstractBarChartItem11m_animation": ["address", "address"],
+    "ritual_set_20AbstractBarChartItem11m_animation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20AbstractBarChartItem8m_series": ["address", "address"],
+    "ritual_set_20AbstractBarChartItem8m_series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20AbstractBarChartItem15m_firstCategory": ["int", "address"],
+    "ritual_set_20AbstractBarChartItem15m_firstCategory": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20AbstractBarChartItem14m_lastCategory": ["int", "address"],
+    "ritual_set_20AbstractBarChartItem14m_lastCategory": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20AbstractBarChartItem15m_categoryCount": ["int", "address"],
+    "ritual_set_20AbstractBarChartItem15m_categoryCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20AbstractBarChartItem9m_oldSize": ["address", "address"],
+    "ritual_set_20AbstractBarChartItem9m_oldSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20AbstractBarChartItem19m_labelItemsMissing": [
+      "bool", "address"
+    ],
+    "ritual_set_20AbstractBarChartItem19m_labelItemsMissing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20AbstractBarChartItem13m_orientation": ["int", "address"],
+    "ritual_set_20AbstractBarChartItem13m_orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20AbstractBarChartItem16m_resetAnimation": [
+      "bool", "address"
+    ],
+    "ritual_set_20AbstractBarChartItem16m_resetAnimation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20AbstractBarChartItem21m_seriesPosAdjustment": [
+      "double", "address"
+    ],
+    "ritual_set_20AbstractBarChartItem21m_seriesPosAdjustment": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20AbstractBarChartItem13m_seriesWidth": ["double", "address"],
+    "ritual_set_20AbstractBarChartItem13m_seriesWidth": [
+      "nothing", "address", "double"
     ]
   }
 }

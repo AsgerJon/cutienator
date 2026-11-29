@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -36,7 +37,7 @@ class QVarLengthGlyphLayoutArray(QGlyphLayout):
 
   Every function of Qt's QVarLengthGlyphLayoutArray that has a ritual and
   that Python can call so far, 1 name in all: 'resize'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,6 +116,18 @@ class QVarLengthGlyphLayoutArray(QGlyphLayout):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QVarLengthGlyphLayoutArray:
+    """
+    Gives a new QVarLengthGlyphLayoutArray made by Qt's copy constructor: a
+    C++ QVarLengthGlyphLayoutArray of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QVarLengthGlyphLayoutArray(self)
+
+  def __deepcopy__(self, memo: dict) -> QVarLengthGlyphLayoutArray:
+    """As '__copy__': C++ copies a QVarLengthGlyphLayoutArray whole."""
+    return QVarLengthGlyphLayoutArray(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,6 +152,29 @@ class QVarLengthGlyphLayoutArray(QGlyphLayout):
     #      totalGlyphs)
     self._noteCreation(QVarLengthGlyphLayoutArray, lambda: Rituals.call(
         'ritual_ZN26QVarLengthGlyphLayoutArrayC1Ei', totalGlyphs,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QVarLengthGlyphLayoutArray) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVarLengthGlyphLayoutArray::QVarLengthGlyphLayoutArray(const
+    QVarLengthGlyphLayoutArray &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvarlengthglyphlayoutarray.html
+
+    Parameters
+    ----------
+
+    other : QVarLengthGlyphLayoutArray
+      Passed on as a value: Qt reads the C++ QVarLengthGlyphLayoutArray,
+      which stays Python's own.
+    """
+    #  QVarLengthGlyphLayoutArray::QVarLengthGlyphLayoutArray(const
+    #      QVarLengthGlyphLayoutArray &other)
+    self._noteCreation(QVarLengthGlyphLayoutArray, lambda: Rituals.call(
+        'ritual_ZN26QVarLengthGlyphLayoutArrayC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

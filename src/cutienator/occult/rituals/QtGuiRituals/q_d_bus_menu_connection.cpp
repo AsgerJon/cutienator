@@ -496,3 +496,73 @@ bool ritual_take_QDBusMenuConnection(
 }
 
 #endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  reads the data member QString QDBusMenuConnection::m_serviceName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QDBusMenuConnection13m_serviceName(
+    QDBusMenuConnection *self) {
+  return new QString(self->m_serviceName);
+}
+
+//  writes the data member QString QDBusMenuConnection::m_serviceName
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDBusMenuConnection13m_serviceName(
+    QDBusMenuConnection *self,
+    const QString *value) {
+  self->m_serviceName = *value;
+}
+
+//  reads the data member QDBusConnection QDBusMenuConnection::m_connection
+extern "C" Q_DECL_EXPORT
+QDBusConnection *ritual_get_19QDBusMenuConnection12m_connection(
+    QDBusMenuConnection *self) {
+  return &self->m_connection;
+}
+
+//  writes the data member QDBusConnection QDBusMenuConnection::m_connection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDBusMenuConnection12m_connection(
+    QDBusMenuConnection *self,
+    const QDBusConnection *value) {
+  self->m_connection = *value;
+}
+
+//  reads the data member QDBusServiceWatcher *
+//      QDBusMenuConnection::m_dbusWatcher
+extern "C" Q_DECL_EXPORT
+QDBusServiceWatcher *ritual_get_19QDBusMenuConnection13m_dbusWatcher(
+    QDBusMenuConnection *self) {
+  return self->m_dbusWatcher;
+}
+
+//  writes the data member QDBusServiceWatcher *
+//      QDBusMenuConnection::m_dbusWatcher
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDBusMenuConnection13m_dbusWatcher(
+    QDBusMenuConnection *self,
+    QDBusServiceWatcher *value) {
+  self->m_dbusWatcher = value;
+}
+
+//  reads the data member bool QDBusMenuConnection::m_watcherRegistered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QDBusMenuConnection19m_watcherRegistered(
+    QDBusMenuConnection *self) {
+  return self->m_watcherRegistered;
+}
+
+//  writes the data member bool QDBusMenuConnection::m_watcherRegistered
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDBusMenuConnection19m_watcherRegistered(
+    QDBusMenuConnection *self,
+    bool value) {
+  self->m_watcherRegistered = value;
+}
+
+#endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

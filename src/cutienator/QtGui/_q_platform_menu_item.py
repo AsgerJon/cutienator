@@ -11,7 +11,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QPlatformMenuItem(QObject):
   'setRole', 'setCheckable', 'setChecked', 'setShortcut', 'setEnabled',
   'setIconSize', 'setNativeContents', 'setHasExclusiveGroup', 'activated',
   'hovered'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QPlatformMenuItem that Python can read are attributes, 1 in all: 'm_tag';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -288,12 +292,26 @@ class QPlatformMenuItem(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformMenuItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_tag = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tag.GET
+  def _getM_tag(self) -> int:
+    """
+    Reads Qt's data member 'quintptr QPlatformMenuItem::m_tag'.
+    """
+    #  reads the data member quintptr QPlatformMenuItem::m_tag
+    return self.uglySide.call('ritual_get_17QPlatformMenuItem5m_tag')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -330,6 +348,17 @@ class QPlatformMenuItem(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tag.SET
+  def _setM_tag(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quintptr QPlatformMenuItem::m_tag'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tag', value, int)
+    #  writes the data member quintptr QPlatformMenuItem::m_tag
+    self.uglySide.call('ritual_set_17QPlatformMenuItem5m_tag', value)
 
   @overload(int)
   def setTag(self, tag: int) -> None:

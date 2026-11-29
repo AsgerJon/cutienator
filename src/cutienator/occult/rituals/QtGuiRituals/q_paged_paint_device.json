@@ -42,6 +42,8 @@
     ],
     "ritual_own_ZN17QPagedPaintDevice13setPageRangesERK11QPageRanges": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_17QPagedPaintDevice1d": ["address", "address"],
+    "ritual_set_17QPagedPaintDevice1d": ["nothing", "address", "address"]
   }
 }

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -34,7 +35,7 @@ class QSSGAllocateBufferFlags(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGAllocateBufferFlags that has a ritual and that
   Python can call so far, 2 names in all: 'setSceneLifetime',
-  'isSceneLifetime'. It can be made from Python, in 2 ways; see '__init__'.
+  'isSceneLifetime'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,6 +137,18 @@ class QSSGAllocateBufferFlags(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGAllocateBufferFlags:
+    """
+    Gives a new QSSGAllocateBufferFlags made by Qt's copy constructor: a C++
+    QSSGAllocateBufferFlags of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSSGAllocateBufferFlags(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGAllocateBufferFlags:
+    """As '__copy__': C++ copies a QSSGAllocateBufferFlags whole."""
+    return QSSGAllocateBufferFlags(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,6 +187,29 @@ class QSSGAllocateBufferFlags(CuteMixin, metaclass=MetaCute):
     #  QSSGAllocateBufferFlags::QSSGAllocateBufferFlags()
     self._noteCreation(QSSGAllocateBufferFlags, lambda: Rituals.call(
         'ritual_ZN23QSSGAllocateBufferFlagsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGAllocateBufferFlags) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGAllocateBufferFlags::QSSGAllocateBufferFlags(const
+    QSSGAllocateBufferFlags &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgallocatebufferflags.html
+
+    Parameters
+    ----------
+
+    other : QSSGAllocateBufferFlags
+      Passed on as a value: Qt reads the C++ QSSGAllocateBufferFlags, which
+      stays Python's own.
+    """
+    #  QSSGAllocateBufferFlags::QSSGAllocateBufferFlags(const
+    #      QSSGAllocateBufferFlags &other)
+    self._noteCreation(QSSGAllocateBufferFlags, lambda: Rituals.call(
+        'ritual_ZN23QSSGAllocateBufferFlagsC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

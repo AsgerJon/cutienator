@@ -32,6 +32,16 @@
     "ritual_take_PieAnimation": ["bool", "address", "chars", "address"],
     "ritual_own_ZN12PieAnimation18updateCurrentValueERK8QVariant": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_12PieAnimation6m_item": ["address", "address"],
+    "ritual_set_12PieAnimation6m_item": ["nothing", "address", "address"],
+    "ritual_get_12PieAnimation19m_animationDuration": ["int", "address"],
+    "ritual_set_12PieAnimation19m_animationDuration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12PieAnimation16m_animationCurve": ["address", "address"],
+    "ritual_set_12PieAnimation16m_animationCurve": [
+      "nothing", "address", "address"
     ]
   }
 }

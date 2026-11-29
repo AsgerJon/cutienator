@@ -18,6 +18,17 @@
     "ritual_ZNK27QDeclarativeGeoMapItemUtils4vec216toDoubleVector2DEv": [
       "address", "address"
     ],
-    "ritual_ZN27QDeclarativeGeoMapItemUtils4vec2D1Ev": ["nothing", "address"]
+    "ritual_ZN27QDeclarativeGeoMapItemUtils4vec2D1Ev": ["nothing", "address"],
+    "ritual_ZN27QDeclarativeGeoMapItemUtils4vec2C1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_27QDeclarativeGeoMapItemUtils4vec21x": ["float", "address"],
+    "ritual_set_27QDeclarativeGeoMapItemUtils4vec21x": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_27QDeclarativeGeoMapItemUtils4vec21y": ["float", "address"],
+    "ritual_set_27QDeclarativeGeoMapItemUtils4vec21y": [
+      "nothing", "address", "float"
+    ]
   }
 }

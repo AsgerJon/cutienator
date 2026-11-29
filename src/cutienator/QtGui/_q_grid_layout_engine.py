@@ -12,25 +12,32 @@ QGridLayoutEngine binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QRectF, QSizeF
-  from . import QAbstractLayoutStyleInfo, QGridLayoutItem
+  from . import QAbstractLayoutStyleInfo, QGridLayoutBox, QGridLayoutItem
+  from . import QGridLayoutRowData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractLayoutStyleInfo = WAIT['QAbstractLayoutStyleInfo']
+  QGridLayoutBox = WAIT['QGridLayoutBox']
   QGridLayoutItem = WAIT['QGridLayoutItem']
+  QGridLayoutRowData = WAIT['QGridLayoutRowData']
   QRectF = WAIT['QRectF']
   QSizeF = WAIT['QSizeF']
 
@@ -52,7 +59,7 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGridLayoutEngine that has a ritual and that Python
-  can call so far, 46 names in all: 'rowCount', 'columnCount', 'itemCount',
+  can call so far, 48 names in all: 'rowCount', 'columnCount', 'itemCount',
   'itemAt', 'effectiveFirstRow', 'effectiveLastRow', 'setSpacing', 'spacing',
   'setRowSpacing', 'rowSpacing', 'setRowStretchFactor', 'rowStretchFactor',
   'setRowSizeHint', 'rowSizeHint', 'uniformCellWidths',
@@ -64,8 +71,14 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
   'transpose', 'setVisualDirection', 'visualDirection', 'grossRoundUp',
   'maybeExpandGrid', 'regenerateGrid', 'internalGridRowCount',
   'internalGridColumnCount', 'setItemAt', 'insertOrRemoveRows',
-  'ensureEffectiveFirstAndLastRows', 'ensureGeometries'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'fillRowData', 'ensureEffectiveFirstAndLastRows', 'ensureColumnAndRowData',
+  'ensureGeometries'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QGridLayoutEngine that Python can read are
+  attributes, 16 in all: 'q_items', 'q_grid', 'm_visualDirection',
+  'm_defaultAlignment', 'm_snapToPixelGrid', 'm_uniformCellWidths',
+  'm_uniformCellHeights', 'q_cachedConstraintOrientation', 'q_columnData',
+  'q_rowData', 'q_cachedSize', 'q_xx', 'q_yy', 'q_widths', 'q_heights',
+  'q_descents'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,20 +88,11 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
   - Qt's 'QLayoutPolicy::ControlTypes
     QGridLayoutEngine::controlTypes(LayoutSide side) const': names the enum
     'LayoutSide', whose class cannot be named here.
-  - Qt's 'void QGridLayoutEngine::fillRowData(QGridLayoutRowData *rowData,
-    const qreal *colPositions, const qreal *colSizes, Qt::Orientation
-    orientation, const QAbstractLayoutStyleInfo *styleInfo) const': names
-    'qreal', which has no cute class yet.
-  - Qt's 'void QGridLayoutEngine::ensureColumnAndRowData(QGridLayoutRowData
-    *rowData, QGridLayoutBox *totalBox, const qreal *colPositions, const
-    qreal *colSizes, Qt::Orientation orientation, const
-    QAbstractLayoutStyleInfo *styleInfo) const': names 'qreal', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
 
-  1 of the 55 functions Qt declares: 1 cannot be called and cannot be called
+  1 of the 56 functions Qt declares: 1 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -104,9 +108,8 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
   - A function giving a QGridLayoutEngine back gives a copy the ritual made
     for Python, in a new cute QGridLayoutEngine.
   - Each name of Qt's QGridLayoutEngine that has no cute function yet,
-    'controlTypes', 'dynamicallyConstrainedSizeHint',
-    'ensureColumnAndRowData', 'fillRowData', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'controlTypes', 'dynamicallyConstrainedSizeHint', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,12 +158,239 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGridLayoutEngine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_items = Field()
+  q_grid = Field()
+  m_visualDirection = Field()
+  m_defaultAlignment = Field()
+  m_snapToPixelGrid = Field()
+  m_uniformCellWidths = Field()
+  m_uniformCellHeights = Field()
+  q_cachedConstraintOrientation = Field()
+  q_columnData = Field()
+  q_rowData = Field()
+  q_cachedSize = Field()
+  q_xx = Field()
+  q_yy = Field()
+  q_widths = Field()
+  q_heights = Field()
+  q_descents = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_items.GET
+  def _getQ_items(self) -> QList[QGridLayoutItem]:
+    """
+    Reads Qt's data member 'QList<QGridLayoutItem *>
+    QGridLayoutEngine::q_items' in place: what it gives stands for the member
+    itself, and a change made through it changes this QGridLayoutEngine. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGridLayoutItem *>
+    #      QGridLayoutEngine::q_items
+    address = self.uglySide.call('ritual_get_17QGridLayoutEngine7q_items')
+    from . import QGridLayoutItem
+    return QList[QGridLayoutItem]._cuteInside(address, self)
+
+  @q_grid.GET
+  def _getQ_grid(self) -> QList[QGridLayoutItem]:
+    """
+    Reads Qt's data member 'QList<QGridLayoutItem *>
+    QGridLayoutEngine::q_grid' in place: what it gives stands for the member
+    itself, and a change made through it changes this QGridLayoutEngine. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGridLayoutItem *>
+    #      QGridLayoutEngine::q_grid
+    address = self.uglySide.call('ritual_get_17QGridLayoutEngine6q_grid')
+    from . import QGridLayoutItem
+    return QList[QGridLayoutItem]._cuteInside(address, self)
+
+  @m_visualDirection.GET
+  def _getM_visualDirection(self) -> Qt.LayoutDirection:
+    """
+    Reads Qt's data member 'Qt::LayoutDirection
+    QGridLayoutEngine::m_visualDirection'.
+    """
+    #  reads the data member Qt::LayoutDirection
+    #      QGridLayoutEngine::m_visualDirection
+    return Qt.LayoutDirection(self.uglySide.call(
+        'ritual_get_17QGridLayoutEngine17m_visualDirection',
+    ))
+
+  @m_defaultAlignment.GET
+  def _getM_defaultAlignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment
+    QGridLayoutEngine::m_defaultAlignment'.
+    """
+    #  reads the data member Qt::Alignment
+    #      QGridLayoutEngine::m_defaultAlignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_17QGridLayoutEngine18m_defaultAlignment',
+    ))
+
+  @m_snapToPixelGrid.GET
+  def _getM_snapToPixelGrid(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QGridLayoutEngine::m_snapToPixelGrid'.
+    """
+    #  reads the data member unsigned int
+    #      QGridLayoutEngine::m_snapToPixelGrid
+    return self.uglySide.call(
+        'ritual_get_17QGridLayoutEngine17m_snapToPixelGrid',
+    )
+
+  @m_uniformCellWidths.GET
+  def _getM_uniformCellWidths(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QGridLayoutEngine::m_uniformCellWidths'.
+    """
+    #  reads the data member unsigned int
+    #      QGridLayoutEngine::m_uniformCellWidths
+    return self.uglySide.call(
+        'ritual_get_17QGridLayoutEngine19m_uniformCellWidths',
+    )
+
+  @m_uniformCellHeights.GET
+  def _getM_uniformCellHeights(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QGridLayoutEngine::m_uniformCellHeights'.
+    """
+    #  reads the data member unsigned int
+    #      QGridLayoutEngine::m_uniformCellHeights
+    return self.uglySide.call(
+        'ritual_get_17QGridLayoutEngine20m_uniformCellHeights',
+    )
+
+  @q_cachedConstraintOrientation.GET
+  def _getQ_cachedConstraintOrientation(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QGridLayoutEngine::q_cachedConstraintOrientation'.
+    """
+    #  reads the data member quint8
+    #      QGridLayoutEngine::q_cachedConstraintOrientation
+    return self.uglySide.call(
+        'ritual_get_17QGridLayoutEngine29q_cachedConstraintOrientation',
+    )
+
+  @q_columnData.GET
+  def _getQ_columnData(self) -> QGridLayoutRowData:
+    """
+    Reads Qt's data member 'QGridLayoutRowData
+    QGridLayoutEngine::q_columnData' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGridLayoutEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGridLayoutRowData
+    #      QGridLayoutEngine::q_columnData
+    address = self.uglySide.call(
+        'ritual_get_17QGridLayoutEngine12q_columnData',
+    )
+    from . import QGridLayoutRowData
+    return QGridLayoutRowData._cuteInside(address, self)
+
+  @q_rowData.GET
+  def _getQ_rowData(self) -> QGridLayoutRowData:
+    """
+    Reads Qt's data member 'QGridLayoutRowData QGridLayoutEngine::q_rowData'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGridLayoutEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QGridLayoutRowData QGridLayoutEngine::q_rowData
+    address = self.uglySide.call('ritual_get_17QGridLayoutEngine9q_rowData')
+    from . import QGridLayoutRowData
+    return QGridLayoutRowData._cuteInside(address, self)
+
+  @q_cachedSize.GET
+  def _getQ_cachedSize(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QGridLayoutEngine::q_cachedSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGridLayoutEngine. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSizeF QGridLayoutEngine::q_cachedSize
+    address = self.uglySide.call(
+        'ritual_get_17QGridLayoutEngine12q_cachedSize',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @q_xx.GET
+  def _getQ_xx(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QGridLayoutEngine::q_xx' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGridLayoutEngine. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<qreal> QGridLayoutEngine::q_xx
+    address = self.uglySide.call('ritual_get_17QGridLayoutEngine4q_xx')
+    return QList[float]._cuteInside(address, self)
+
+  @q_yy.GET
+  def _getQ_yy(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QGridLayoutEngine::q_yy' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGridLayoutEngine. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<qreal> QGridLayoutEngine::q_yy
+    address = self.uglySide.call('ritual_get_17QGridLayoutEngine4q_yy')
+    return QList[float]._cuteInside(address, self)
+
+  @q_widths.GET
+  def _getQ_widths(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QGridLayoutEngine::q_widths' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGridLayoutEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<qreal> QGridLayoutEngine::q_widths
+    address = self.uglySide.call('ritual_get_17QGridLayoutEngine8q_widths')
+    return QList[float]._cuteInside(address, self)
+
+  @q_heights.GET
+  def _getQ_heights(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QGridLayoutEngine::q_heights' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGridLayoutEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<qreal> QGridLayoutEngine::q_heights
+    address = self.uglySide.call('ritual_get_17QGridLayoutEngine9q_heights')
+    return QList[float]._cuteInside(address, self)
+
+  @q_descents.GET
+  def _getQ_descents(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QGridLayoutEngine::q_descents' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGridLayoutEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<qreal> QGridLayoutEngine::q_descents
+    address = self.uglySide.call(
+        'ritual_get_17QGridLayoutEngine10q_descents',
+    )
+    return QList[float]._cuteInside(address, self)
 
   @overload(Qt.Orientation)
   def rowCount(self, orientation: Qt.Orientation) -> int:
@@ -774,6 +1004,253 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_items.SET
+  def _setQ_items(self, value: QList[QGridLayoutItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QGridLayoutItem *>
+    QGridLayoutEngine::q_items'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGridLayoutItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QGridLayoutItem](value)
+    if not isinstance(value, QList[QGridLayoutItem]):
+      raise TypeException('q_items', value, QList[QGridLayoutItem])
+    #  writes the data member QList<QGridLayoutItem *>
+    #      QGridLayoutEngine::q_items
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine7q_items', self._valueOf(value),
+    )
+
+  @q_grid.SET
+  def _setQ_grid(self, value: QList[QGridLayoutItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QGridLayoutItem *>
+    QGridLayoutEngine::q_grid'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QGridLayoutItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QGridLayoutItem](value)
+    if not isinstance(value, QList[QGridLayoutItem]):
+      raise TypeException('q_grid', value, QList[QGridLayoutItem])
+    #  writes the data member QList<QGridLayoutItem *>
+    #      QGridLayoutEngine::q_grid
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine6q_grid', self._valueOf(value),
+    )
+
+  @m_visualDirection.SET
+  def _setM_visualDirection(self, value: Qt.LayoutDirection) -> None:
+    """
+    Writes Qt's data member 'Qt::LayoutDirection
+    QGridLayoutEngine::m_visualDirection'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.LayoutDirection):
+      raise TypeException('m_visualDirection', value, Qt.LayoutDirection)
+    #  writes the data member Qt::LayoutDirection
+    #      QGridLayoutEngine::m_visualDirection
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine17m_visualDirection', value.value,
+    )
+
+  @m_defaultAlignment.SET
+  def _setM_defaultAlignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    QGridLayoutEngine::m_defaultAlignment'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('m_defaultAlignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment
+    #      QGridLayoutEngine::m_defaultAlignment
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine18m_defaultAlignment', value.value,
+    )
+
+  @m_snapToPixelGrid.SET
+  def _setM_snapToPixelGrid(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QGridLayoutEngine::m_snapToPixelGrid'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_snapToPixelGrid', value, int)
+    #  writes the data member unsigned int
+    #      QGridLayoutEngine::m_snapToPixelGrid
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine17m_snapToPixelGrid', value,
+    )
+
+  @m_uniformCellWidths.SET
+  def _setM_uniformCellWidths(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QGridLayoutEngine::m_uniformCellWidths'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_uniformCellWidths', value, int)
+    #  writes the data member unsigned int
+    #      QGridLayoutEngine::m_uniformCellWidths
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine19m_uniformCellWidths', value,
+    )
+
+  @m_uniformCellHeights.SET
+  def _setM_uniformCellHeights(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QGridLayoutEngine::m_uniformCellHeights'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_uniformCellHeights', value, int)
+    #  writes the data member unsigned int
+    #      QGridLayoutEngine::m_uniformCellHeights
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine20m_uniformCellHeights', value,
+    )
+
+  @q_cachedConstraintOrientation.SET
+  def _setQ_cachedConstraintOrientation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QGridLayoutEngine::q_cachedConstraintOrientation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('q_cachedConstraintOrientation', value, int)
+    #  writes the data member quint8
+    #      QGridLayoutEngine::q_cachedConstraintOrientation
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine29q_cachedConstraintOrientation',
+        value,
+    )
+
+  @q_columnData.SET
+  def _setQ_columnData(self, value: QGridLayoutRowData) -> None:
+    """
+    Writes Qt's data member 'QGridLayoutRowData
+    QGridLayoutEngine::q_columnData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGridLayoutRowData
+    if not isinstance(value, QGridLayoutRowData):
+      raise TypeException('q_columnData', value, QGridLayoutRowData)
+    #  writes the data member QGridLayoutRowData
+    #      QGridLayoutEngine::q_columnData
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine12q_columnData', self._valueOf(value),
+    )
+
+  @q_rowData.SET
+  def _setQ_rowData(self, value: QGridLayoutRowData) -> None:
+    """
+    Writes Qt's data member 'QGridLayoutRowData
+    QGridLayoutEngine::q_rowData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGridLayoutRowData
+    if not isinstance(value, QGridLayoutRowData):
+      raise TypeException('q_rowData', value, QGridLayoutRowData)
+    #  writes the data member QGridLayoutRowData QGridLayoutEngine::q_rowData
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine9q_rowData', self._valueOf(value),
+    )
+
+  @q_cachedSize.SET
+  def _setQ_cachedSize(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QGridLayoutEngine::q_cachedSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('q_cachedSize', value, QSizeF)
+    #  writes the data member QSizeF QGridLayoutEngine::q_cachedSize
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine12q_cachedSize', self._valueOf(value),
+    )
+
+  @q_xx.SET
+  def _setQ_xx(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal> QGridLayoutEngine::q_xx'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('q_xx', value, QList[float])
+    #  writes the data member QList<qreal> QGridLayoutEngine::q_xx
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine4q_xx', self._valueOf(value),
+    )
+
+  @q_yy.SET
+  def _setQ_yy(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal> QGridLayoutEngine::q_yy'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('q_yy', value, QList[float])
+    #  writes the data member QList<qreal> QGridLayoutEngine::q_yy
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine4q_yy', self._valueOf(value),
+    )
+
+  @q_widths.SET
+  def _setQ_widths(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal> QGridLayoutEngine::q_widths'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('q_widths', value, QList[float])
+    #  writes the data member QList<qreal> QGridLayoutEngine::q_widths
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine8q_widths', self._valueOf(value),
+    )
+
+  @q_heights.SET
+  def _setQ_heights(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal> QGridLayoutEngine::q_heights'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('q_heights', value, QList[float])
+    #  writes the data member QList<qreal> QGridLayoutEngine::q_heights
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine9q_heights', self._valueOf(value),
+    )
+
+  @q_descents.SET
+  def _setQ_descents(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal> QGridLayoutEngine::q_descents'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('q_descents', value, QList[float])
+    #  writes the data member QList<qreal> QGridLayoutEngine::q_descents
+    self.uglySide.call(
+        'ritual_set_17QGridLayoutEngine10q_descents', self._valueOf(value),
+    )
+
   @overload(float, Qt.Orientations)
   def setSpacing(
       self,
@@ -1088,6 +1565,18 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGridLayoutEngine:
+    """
+    Gives a new QGridLayoutEngine made by Qt's copy constructor: a C++
+    QGridLayoutEngine of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGridLayoutEngine(self)
+
+  def __deepcopy__(self, memo: dict) -> QGridLayoutEngine:
+    """As '__copy__': C++ copies a QGridLayoutEngine whole."""
+    return QGridLayoutEngine(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1123,6 +1612,28 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGridLayoutEngine, lambda: Rituals.call(
         'ritual_ZN17QGridLayoutEngineC1E6QFlagsIN2Qt13AlignmentFlagEEb',
         defaultAlignment.value, snapToPixelGrid,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGridLayoutEngine) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGridLayoutEngine::QGridLayoutEngine(const QGridLayoutEngine &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgridlayoutengine.html#QGridLayoutEngine
+
+    Parameters
+    ----------
+
+    other : QGridLayoutEngine
+      Passed on as a value: Qt reads the C++ QGridLayoutEngine, which stays
+      Python's own.
+    """
+    #  QGridLayoutEngine::QGridLayoutEngine(const QGridLayoutEngine &other)
+    self._noteCreation(QGridLayoutEngine, lambda: Rituals.call(
+        'ritual_ZN17QGridLayoutEngineC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1382,6 +1893,64 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
         row, delta, orientation.value,
     )
 
+  @overload(
+      QGridLayoutRowData, list, list, Qt.Orientation,
+      QAbstractLayoutStyleInfo,
+  )
+  @overload(QGridLayoutRowData, list, list, Qt.Orientation, NoneType)
+  @overload(NoneType, list, list, Qt.Orientation, QAbstractLayoutStyleInfo)
+  @overload(NoneType, list, list, Qt.Orientation, NoneType)
+  def fillRowData(
+      self,
+      rowData: Optional[QGridLayoutRowData],
+      colPositions: list,
+      colSizes: list,
+      orientation: Qt.Orientation,
+      styleInfo: Optional[QAbstractLayoutStyleInfo],
+  ) -> None:
+    """
+    Calls Qt's 'void QGridLayoutEngine::fillRowData(QGridLayoutRowData
+    *rowData, const qreal *colPositions, const qreal *colSizes,
+    Qt::Orientation orientation, const QAbstractLayoutStyleInfo *styleInfo)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgridlayoutengine.html#fillRowData
+
+    Parameters
+    ----------
+
+    rowData : Optional[QGridLayoutRowData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    colPositions : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    colSizes : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    orientation : Qt.Orientation
+      Passed on as its number.
+
+    styleInfo : Optional[QAbstractLayoutStyleInfo]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QGridLayoutEngine::fillRowData(QGridLayoutRowData *rowData, const
+    #      qreal *colPositions, const qreal *colSizes, Qt::Orientation
+    #      orientation, const QAbstractLayoutStyleInfo *styleInfo) const
+    colPositions = (ctypes.c_double * len(colPositions))(*colPositions)
+    colSizes = (ctypes.c_double * len(colSizes))(*colSizes)
+    self.uglySide.call(
+        'ritual_ZNK17QGridLayoutEngine11fillRowDataEP18QGridLayoutRowDataPK'
+        'dS3_N2Qt11OrientationEPK24QAbstractLayoutStyleInfo',
+        self._addressOf(rowData), ctypes.addressof(colPositions),
+        ctypes.addressof(colSizes), orientation.value,
+        self._addressOf(styleInfo),
+    )
+
   def ensureEffectiveFirstAndLastRows(self) -> None:
     """
     Calls Qt's 'void QGridLayoutEngine::ensureEffectiveFirstAndLastRows()
@@ -1393,6 +1962,91 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
     #  void QGridLayoutEngine::ensureEffectiveFirstAndLastRows() const
     self.uglySide.call(
         'ritual_ZNK17QGridLayoutEngine31ensureEffectiveFirstAndLastRowsEv',
+    )
+
+  @overload(
+      QGridLayoutRowData, QGridLayoutBox, list, list, Qt.Orientation,
+      QAbstractLayoutStyleInfo,
+  )
+  @overload(
+      QGridLayoutRowData, QGridLayoutBox, list, list, Qt.Orientation,
+      NoneType,
+  )
+  @overload(
+      QGridLayoutRowData, NoneType, list, list, Qt.Orientation,
+      QAbstractLayoutStyleInfo,
+  )
+  @overload(
+      QGridLayoutRowData, NoneType, list, list, Qt.Orientation, NoneType,
+  )
+  @overload(
+      NoneType, QGridLayoutBox, list, list, Qt.Orientation,
+      QAbstractLayoutStyleInfo,
+  )
+  @overload(NoneType, QGridLayoutBox, list, list, Qt.Orientation, NoneType)
+  @overload(
+      NoneType, NoneType, list, list, Qt.Orientation,
+      QAbstractLayoutStyleInfo,
+  )
+  @overload(NoneType, NoneType, list, list, Qt.Orientation, NoneType)
+  def ensureColumnAndRowData(
+      self,
+      rowData: Optional[QGridLayoutRowData],
+      totalBox: Optional[QGridLayoutBox],
+      colPositions: list,
+      colSizes: list,
+      orientation: Qt.Orientation,
+      styleInfo: Optional[QAbstractLayoutStyleInfo],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QGridLayoutEngine::ensureColumnAndRowData(QGridLayoutRowData *rowData,
+    QGridLayoutBox *totalBox, const qreal *colPositions, const qreal
+    *colSizes, Qt::Orientation orientation, const QAbstractLayoutStyleInfo
+    *styleInfo) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgridlayoutengine.html#ensureColumnAndRowData
+
+    Parameters
+    ----------
+
+    rowData : Optional[QGridLayoutRowData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    totalBox : Optional[QGridLayoutBox]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    colPositions : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    colSizes : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    orientation : Qt.Orientation
+      Passed on as its number.
+
+    styleInfo : Optional[QAbstractLayoutStyleInfo]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QGridLayoutEngine::ensureColumnAndRowData(QGridLayoutRowData
+    #      *rowData, QGridLayoutBox *totalBox, const qreal *colPositions,
+    #      const qreal *colSizes, Qt::Orientation orientation, const
+    #      QAbstractLayoutStyleInfo *styleInfo) const
+    colPositions = (ctypes.c_double * len(colPositions))(*colPositions)
+    colSizes = (ctypes.c_double * len(colSizes))(*colSizes)
+    self.uglySide.call(
+        'ritual_ZNK17QGridLayoutEngine22ensureColumnAndRowDataEP18QGridLayo'
+        'utRowDataP14QGridLayoutBoxPKdS5_N2Qt11OrientationEPK24QAbstractLay'
+        'outStyleInfo',
+        self._addressOf(rowData), self._addressOf(totalBox),
+        ctypes.addressof(colPositions), ctypes.addressof(colSizes),
+        orientation.value, self._addressOf(styleInfo),
     )
 
   @overload(QSizeF, QAbstractLayoutStyleInfo)
@@ -1464,36 +2118,3 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
         "and it is no signal, slot or invokable function giving back "
         "nothing, of a class built on QObject, and Qt's source has no code "
         "for it that could be told from the rest.")
-
-  @staticmethod
-  def ensureColumnAndRowData(*__, **_) -> Never:
-    """
-    Qt's 'void QGridLayoutEngine::ensureColumnAndRowData(QGridLayoutRowData
-    *rowData, QGridLayoutBox *totalBox, const qreal *colPositions, const
-    qreal *colSizes, Qt::Orientation orientation, const
-    QAbstractLayoutStyleInfo *styleInfo) const': names 'qreal', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGridLayoutEngine.ensureColumnAndRowData' has no cute function "
-        "yet. Qt's 'void "
-        "QGridLayoutEngine::ensureColumnAndRowData(QGridLayoutRowData "
-        "*rowData, QGridLayoutBox *totalBox, const qreal *colPositions, "
-        "const qreal *colSizes, Qt::Orientation orientation, const "
-        "QAbstractLayoutStyleInfo *styleInfo) const': names 'qreal', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def fillRowData(*__, **_) -> Never:
-    """
-    Qt's 'void QGridLayoutEngine::fillRowData(QGridLayoutRowData *rowData,
-    const qreal *colPositions, const qreal *colSizes, Qt::Orientation
-    orientation, const QAbstractLayoutStyleInfo *styleInfo) const': names
-    'qreal', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGridLayoutEngine.fillRowData' has no cute function yet. Qt's "
-        "'void QGridLayoutEngine::fillRowData(QGridLayoutRowData *rowData, "
-        "const qreal *colPositions, const qreal *colSizes, Qt::Orientation "
-        "orientation, const QAbstractLayoutStyleInfo *styleInfo) const': "
-        "names 'qreal', which has no cute class yet.")

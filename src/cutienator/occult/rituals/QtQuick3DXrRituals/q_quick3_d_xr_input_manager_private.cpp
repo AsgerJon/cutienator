@@ -261,3 +261,102 @@ qsizetype ritual_ZNK29QQuick3DXrInputManagerPrivate17getPokeJointIndexEv(
 #endif  // !defined(Q_OS_VISIONOS)
 
 #endif  // defined(Q_OS_VISIONOS) || OpenXR
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_VISIONOS)
+
+//  QQuick3DXrInputManagerPrivate::QQuick3DXrInputManagerPrivate(const
+//      QQuick3DXrInputManagerPrivate &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DXrInputManagerPrivate *ritual_ZN29QQuick3DXrInputManagerPrivateC1ERKS_(
+    const QQuick3DXrInputManagerPrivate *other) {
+  return new QQuick3DXrInputManagerPrivate(*other);
+}
+
+//  reads the data member QQuick3DXrInputManager *
+//      QQuick3DXrInputManagerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QQuick3DXrInputManager *ritual_get_29QQuick3DXrInputManagerPrivate5q_ptr(
+    QQuick3DXrInputManagerPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QQuick3DXrInputManager *
+//      QQuick3DXrInputManagerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DXrInputManagerPrivate5q_ptr(
+    QQuick3DXrInputManagerPrivate *self,
+    QQuick3DXrInputManager *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member bool
+//      QQuick3DXrInputManagerPrivate::m_poseUsageDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QQuick3DXrInputManagerPrivate16m_poseUsageDirty(
+    QQuick3DXrInputManagerPrivate *self) {
+  return self->m_poseUsageDirty;
+}
+
+//  writes the data member bool
+//      QQuick3DXrInputManagerPrivate::m_poseUsageDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DXrInputManagerPrivate16m_poseUsageDirty(
+    QQuick3DXrInputManagerPrivate *self,
+    bool value) {
+  self->m_poseUsageDirty = value;
+}
+
+//  reads the data member ar_hand_tracking_provider_t
+//      QQuick3DXrInputManagerPrivate::m_handTrackingProvider
+extern "C" Q_DECL_EXPORT
+ar_hand_tracking_provider_t ritual_get_29QQuick3DXrInputManagerPrivate22m_handTrackingProvider(
+    QQuick3DXrInputManagerPrivate *self) {
+  return self->m_handTrackingProvider;
+}
+
+//  writes the data member ar_hand_tracking_provider_t
+//      QQuick3DXrInputManagerPrivate::m_handTrackingProvider
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DXrInputManagerPrivate22m_handTrackingProvider(
+    QQuick3DXrInputManagerPrivate *self,
+    ar_hand_tracking_provider_t value) {
+  self->m_handTrackingProvider = value;
+}
+
+//  reads the data member bool
+//      QQuick3DXrInputManagerPrivate::m_isHandTrackingSupported
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QQuick3DXrInputManagerPrivate25m_isHandTrackingSupported(
+    QQuick3DXrInputManagerPrivate *self) {
+  return self->m_isHandTrackingSupported;
+}
+
+//  writes the data member bool
+//      QQuick3DXrInputManagerPrivate::m_isHandTrackingSupported
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DXrInputManagerPrivate25m_isHandTrackingSupported(
+    QQuick3DXrInputManagerPrivate *self,
+    bool value) {
+  self->m_isHandTrackingSupported = value;
+}
+
+//  reads the data member bool QQuick3DXrInputManagerPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QQuick3DXrInputManagerPrivate13m_initialized(
+    QQuick3DXrInputManagerPrivate *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool QQuick3DXrInputManagerPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DXrInputManagerPrivate13m_initialized(
+    QQuick3DXrInputManagerPrivate *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+#endif  // defined(Q_OS_VISIONOS)

@@ -5,6 +5,22 @@
     "ffermanager_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QSSGBufferManager11MemoryStatsD1Ev": ["nothing", "address"]
+    "ritual_ZN17QSSGBufferManager11MemoryStatsD1Ev": ["nothing", "address"],
+    "ritual_ZN17QSSGBufferManager11MemoryStatsC1Ev": ["address"],
+    "ritual_ZN17QSSGBufferManager11MemoryStatsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QSSGBufferManager11MemoryStats12meshDataSize": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_17QSSGBufferManager11MemoryStats12meshDataSize": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_17QSSGBufferManager11MemoryStats13imageDataSize": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_17QSSGBufferManager11MemoryStats13imageDataSize": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

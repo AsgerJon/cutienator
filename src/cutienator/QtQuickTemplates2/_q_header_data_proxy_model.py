@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QHeaderDataProxyModel(QAbstractItemModel):
   'setSourceModel', 'index', 'parent', 'sibling', 'rowCount', 'columnCount',
   'data', 'setData', 'hasChildren', 'roleNames', 'variantValue',
   'orientation', 'setOrientation', 'connectToModel', 'disconnectFromModel'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QHeaderDataProxyModel that Python can read are attributes, 2 in all:
+  'm_headerView', 'm_orientation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +159,45 @@ class QHeaderDataProxyModel(QAbstractItemModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHeaderDataProxyModel, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_headerView = Field()
+  m_orientation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_headerView.GET
+  def _getM_headerView(self) -> Optional[QQuickHeaderViewBase]:
+    """
+    Reads Qt's data member 'QQuickHeaderViewBase *
+    QHeaderDataProxyModel::m_headerView'.
+    """
+    #  reads the data member QQuickHeaderViewBase *
+    #      QHeaderDataProxyModel::m_headerView
+    address = self.uglySide.call(
+        'ritual_get_21QHeaderDataProxyModel12m_headerView',
+    )
+    from . import QQuickHeaderViewBase
+    return QQuickHeaderViewBase._cuteAt(address)
+
+  @m_orientation.GET
+  def _getM_orientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QHeaderDataProxyModel::m_orientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      QHeaderDataProxyModel::m_orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_21QHeaderDataProxyModel13m_orientation',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -484,6 +521,39 @@ class QHeaderDataProxyModel(QAbstractItemModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_headerView.SET
+  def _setM_headerView(self, value: QQuickHeaderViewBase) -> None:
+    """
+    Writes Qt's data member 'QQuickHeaderViewBase *
+    QHeaderDataProxyModel::m_headerView'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickHeaderViewBase
+    if not isinstance(value, (QQuickHeaderViewBase, NoneType)):
+      raise TypeException(
+          'm_headerView', value, QQuickHeaderViewBase, NoneType)
+    #  writes the data member QQuickHeaderViewBase *
+    #      QHeaderDataProxyModel::m_headerView
+    self.uglySide.call(
+        'ritual_set_21QHeaderDataProxyModel12m_headerView',
+        self._addressOf(value),
+    )
+
+  @m_orientation.SET
+  def _setM_orientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QHeaderDataProxyModel::m_orientation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('m_orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QHeaderDataProxyModel::m_orientation
+    self.uglySide.call(
+        'ritual_set_21QHeaderDataProxyModel13m_orientation', value.value,
+    )
 
   @overload(QAbstractItemModel)
   @overload(NoneType)

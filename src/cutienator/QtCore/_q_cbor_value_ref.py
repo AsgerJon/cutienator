@@ -942,6 +942,17 @@ class QCborValueRef(QCborValueConstRef):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCborValueRef:
+    """
+    Gives a new QCborValueRef made by Qt's copy constructor: a C++
+    QCborValueRef of its own, which Python owns, holding what this one holds.
+    """
+    return QCborValueRef(self)
+
+  def __deepcopy__(self, memo: dict) -> QCborValueRef:
+    """As '__copy__': C++ copies a QCborValueRef whole."""
+    return QCborValueRef(self)
+
   @overload(int)
   def __getitem__(self, key: int) -> QCborValueRef:
     """

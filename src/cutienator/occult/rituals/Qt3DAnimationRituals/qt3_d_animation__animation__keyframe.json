@@ -8,6 +8,47 @@
     "ritual_ZNK13Qt3DAnimation9Animation8KeyframeeqERKS1_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN13Qt3DAnimation9Animation8KeyframeD1Ev": ["nothing", "address"]
+    "ritual_ZN13Qt3DAnimation9Animation8KeyframeD1Ev": ["nothing", "address"],
+    "ritual_ZN13Qt3DAnimation9Animation8KeyframeC1Ev": ["address"],
+    "ritual_ZN13Qt3DAnimation9Animation8KeyframeC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation8Keyframe5value": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation8Keyframe5value": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation8Keyframe16leftControlPoint": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation8Keyframe16leftControlPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation8Keyframe17rightControlPoint": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation8Keyframe17rightControlPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation8Keyframe13interpolation": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation8Keyframe13interpolation": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_list_make_Qt3DAnimation__Animation__Keyframe": ["address"],
+    "ritual_list_add_Qt3DAnimation__Animation__Keyframe": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DAnimation__Animation__Keyframe": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DAnimation__Animation__Keyframe": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DAnimation__Animation__Keyframe": [
+      "nothing", "address"
+    ]
   }
 }

@@ -16,8 +16,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -35,8 +38,8 @@ class VertexIndexer(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's VertexIndexer yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's VertexIndexer yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,7 +54,7 @@ class VertexIndexer(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -88,9 +91,10 @@ class VertexIndexer(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's VertexIndexer::PackedVertex that has a ritual and
-    that Python can call so far, 1 name in all: '__lt__'. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    that Python can call so far, 1 name in all: '__lt__'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    VertexIndexer::PackedVertex that Python can read are attributes, 3 in
+    all: 'position', 'uv', 'normal'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -135,6 +139,15 @@ class VertexIndexer(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's VertexIndexer::PackedVertex, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    position = Field()
+    uv = Field()
+    normal = Field()
 
     #  Virtual Variables
 
@@ -142,9 +155,104 @@ class VertexIndexer(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @position.GET
+    def _getPosition(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      VertexIndexer::PackedVertex::position' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      VertexIndexer::PackedVertex. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      VertexIndexer::PackedVertex::position
+      address = self.uglySide.call(
+          'ritual_get_13VertexIndexer12PackedVertex8position',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @uv.GET
+    def _getUv(self) -> QVector2D:
+      """
+      Reads Qt's data member 'QVector2D VertexIndexer::PackedVertex::uv' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this VertexIndexer::PackedVertex. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector2D VertexIndexer::PackedVertex::uv
+      address = self.uglySide.call(
+          'ritual_get_13VertexIndexer12PackedVertex2uv',
+      )
+      from ..QtGui import QVector2D
+      return QVector2D._cuteInside(address, self)
+
+    @normal.GET
+    def _getNormal(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D VertexIndexer::PackedVertex::normal'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this VertexIndexer::PackedVertex. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector3D VertexIndexer::PackedVertex::normal
+      address = self.uglySide.call(
+          'ritual_get_13VertexIndexer12PackedVertex6normal',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @position.SET
+    def _setPosition(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      VertexIndexer::PackedVertex::position'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('position', value, QVector3D)
+      #  writes the data member QVector3D
+      #      VertexIndexer::PackedVertex::position
+      self.uglySide.call(
+          'ritual_set_13VertexIndexer12PackedVertex8position',
+          self._valueOf(value),
+      )
+
+    @uv.SET
+    def _setUv(self, value: QVector2D) -> None:
+      """
+      Writes Qt's data member 'QVector2D VertexIndexer::PackedVertex::uv'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector2D
+      if not isinstance(value, QVector2D):
+        raise TypeException('uv', value, QVector2D)
+      #  writes the data member QVector2D VertexIndexer::PackedVertex::uv
+      self.uglySide.call(
+          'ritual_set_13VertexIndexer12PackedVertex2uv',
+          self._valueOf(value),
+      )
+
+    @normal.SET
+    def _setNormal(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      VertexIndexer::PackedVertex::normal'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('normal', value, QVector3D)
+      #  writes the data member QVector3D VertexIndexer::PackedVertex::normal
+      self.uglySide.call(
+          'ritual_set_13VertexIndexer12PackedVertex6normal',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +261,18 @@ class VertexIndexer(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PackedVertex:
+      """
+      Gives a new VertexIndexer::PackedVertex made by Qt's copy constructor:
+      a C++ VertexIndexer::PackedVertex of its own, which Python owns,
+      holding what this one holds.
+      """
+      return VertexIndexer.PackedVertex(self)
+
+    def __deepcopy__(self, memo: dict) -> PackedVertex:
+      """As '__copy__': C++ copies a VertexIndexer::PackedVertex whole."""
+      return VertexIndexer.PackedVertex(self)
 
     @overload(THIS)
     def __lt__(self, that: VertexIndexer.PackedVertex) -> bool:
@@ -189,6 +309,45 @@ class VertexIndexer(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'VertexIndexer::PackedVertex::PackedVertex()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/vertexindexer-packedvertex.html#PackedVertex
+      """
+      #  VertexIndexer::PackedVertex::PackedVertex()
+      self._noteCreation(VertexIndexer.PackedVertex, lambda: Rituals.call(
+          'ritual_ZN13VertexIndexer12PackedVertexC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: VertexIndexer.PackedVertex) -> None:
+      """
+      Notes what was given, for Qt's
+      'VertexIndexer::PackedVertex::PackedVertex(const
+      VertexIndexer::PackedVertex &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/vertexindexer-packedvertex.html#PackedVertex
+
+      Parameters
+      ----------
+
+      other : VertexIndexer.PackedVertex
+        Passed on as a value: Qt reads the C++ VertexIndexer::PackedVertex,
+        which stays Python's own.
+      """
+      #  VertexIndexer::PackedVertex::PackedVertex(const
+      #      VertexIndexer::PackedVertex &other)
+      self._noteCreation(VertexIndexer.PackedVertex, lambda: Rituals.call(
+          'ritual_ZN13VertexIndexer12PackedVertexC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,9 +410,53 @@ class VertexIndexer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> VertexIndexer:
+    """
+    Gives a new VertexIndexer made by Qt's copy constructor: a C++
+    VertexIndexer of its own, which Python owns, holding what this one holds.
+    """
+    return VertexIndexer(self)
+
+  def __deepcopy__(self, memo: dict) -> VertexIndexer:
+    """As '__copy__': C++ copies a VertexIndexer whole."""
+    return VertexIndexer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'VertexIndexer::VertexIndexer()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/vertexindexer.html#VertexIndexer
+    """
+    #  VertexIndexer::VertexIndexer()
+    self._noteCreation(VertexIndexer, lambda: Rituals.call(
+        'ritual_ZN13VertexIndexerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: VertexIndexer) -> None:
+    """
+    Notes what was given, for Qt's 'VertexIndexer::VertexIndexer(const
+    VertexIndexer &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/vertexindexer.html#VertexIndexer
+
+    Parameters
+    ----------
+
+    other : VertexIndexer
+      Passed on as a value: Qt reads the C++ VertexIndexer, which stays
+      Python's own.
+    """
+    #  VertexIndexer::VertexIndexer(const VertexIndexer &other)
+    self._noteCreation(VertexIndexer, lambda: Rituals.call(
+        'ritual_ZN13VertexIndexerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

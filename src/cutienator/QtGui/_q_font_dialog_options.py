@@ -42,6 +42,9 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
     gives a type Python has no way to take yet.
   - Qt's 'QSharedPointer<QFontDialogOptions> QFontDialogOptions::clone()
     const': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member QFontDialogOptionsPrivate *
+    QFontDialogOptions::d': gives 'QFontDialogOptionsPrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------

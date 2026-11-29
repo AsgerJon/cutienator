@@ -933,3 +933,727 @@ void ritual_drop_QGeoProjectionWebMercator__QPair_QGeoCoordinate_qreal(
     QPair<QGeoCoordinate, qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioning/6.12.0/QtPositioning/private/qdoublematrix4x4_p.h>
+
+//  reads the data member QGeoCameraData
+//      QGeoProjectionWebMercator::m_cameraData
+extern "C" Q_DECL_EXPORT
+QGeoCameraData *ritual_get_25QGeoProjectionWebMercator12m_cameraData(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_cameraData;
+}
+
+//  writes the data member QGeoCameraData
+//      QGeoProjectionWebMercator::m_cameraData
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator12m_cameraData(
+    QGeoProjectionWebMercator *self,
+    const QGeoCameraData *value) {
+  self->m_cameraData = *value;
+}
+
+//  reads the data member double QGeoProjectionWebMercator::m_mapEdgeSize
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator13m_mapEdgeSize(
+    QGeoProjectionWebMercator *self) {
+  return self->m_mapEdgeSize;
+}
+
+//  writes the data member double QGeoProjectionWebMercator::m_mapEdgeSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator13m_mapEdgeSize(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_mapEdgeSize = value;
+}
+
+//  reads the data member double QGeoProjectionWebMercator::m_minimumZoom
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator13m_minimumZoom(
+    QGeoProjectionWebMercator *self) {
+  return self->m_minimumZoom;
+}
+
+//  writes the data member double QGeoProjectionWebMercator::m_minimumZoom
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator13m_minimumZoom(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_minimumZoom = value;
+}
+
+//  reads the data member double
+//      QGeoProjectionWebMercator::m_cameraCenterXMercator
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator23m_cameraCenterXMercator(
+    QGeoProjectionWebMercator *self) {
+  return self->m_cameraCenterXMercator;
+}
+
+//  writes the data member double
+//      QGeoProjectionWebMercator::m_cameraCenterXMercator
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator23m_cameraCenterXMercator(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_cameraCenterXMercator = value;
+}
+
+//  reads the data member double
+//      QGeoProjectionWebMercator::m_cameraCenterYMercator
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator23m_cameraCenterYMercator(
+    QGeoProjectionWebMercator *self) {
+  return self->m_cameraCenterYMercator;
+}
+
+//  writes the data member double
+//      QGeoProjectionWebMercator::m_cameraCenterYMercator
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator23m_cameraCenterYMercator(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_cameraCenterYMercator = value;
+}
+
+//  reads the data member double QGeoProjectionWebMercator::m_viewportWidth
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator15m_viewportWidth(
+    QGeoProjectionWebMercator *self) {
+  return self->m_viewportWidth;
+}
+
+//  writes the data member double QGeoProjectionWebMercator::m_viewportWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator15m_viewportWidth(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_viewportWidth = value;
+}
+
+//  reads the data member double QGeoProjectionWebMercator::m_viewportHeight
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator16m_viewportHeight(
+    QGeoProjectionWebMercator *self) {
+  return self->m_viewportHeight;
+}
+
+//  writes the data member double QGeoProjectionWebMercator::m_viewportHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator16m_viewportHeight(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_viewportHeight = value;
+}
+
+//  reads the data member double QGeoProjectionWebMercator::m_1_viewportWidth
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator17m_1_viewportWidth(
+    QGeoProjectionWebMercator *self) {
+  return self->m_1_viewportWidth;
+}
+
+//  writes the data member double
+//      QGeoProjectionWebMercator::m_1_viewportWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator17m_1_viewportWidth(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_1_viewportWidth = value;
+}
+
+//  reads the data member double
+//      QGeoProjectionWebMercator::m_1_viewportHeight
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator18m_1_viewportHeight(
+    QGeoProjectionWebMercator *self) {
+  return self->m_1_viewportHeight;
+}
+
+//  writes the data member double
+//      QGeoProjectionWebMercator::m_1_viewportHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator18m_1_viewportHeight(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_1_viewportHeight = value;
+}
+
+//  reads the data member QDoubleMatrix4x4
+//      QGeoProjectionWebMercator::m_cameraMatrix
+extern "C" Q_DECL_EXPORT
+QDoubleMatrix4x4 *ritual_get_25QGeoProjectionWebMercator14m_cameraMatrix(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_cameraMatrix;
+}
+
+//  writes the data member QDoubleMatrix4x4
+//      QGeoProjectionWebMercator::m_cameraMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator14m_cameraMatrix(
+    QGeoProjectionWebMercator *self,
+    const QDoubleMatrix4x4 *value) {
+  self->m_cameraMatrix = *value;
+}
+
+//  reads the data member QDoubleMatrix4x4
+//      QGeoProjectionWebMercator::m_cameraMatrix0
+extern "C" Q_DECL_EXPORT
+QDoubleMatrix4x4 *ritual_get_25QGeoProjectionWebMercator15m_cameraMatrix0(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_cameraMatrix0;
+}
+
+//  writes the data member QDoubleMatrix4x4
+//      QGeoProjectionWebMercator::m_cameraMatrix0
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator15m_cameraMatrix0(
+    QGeoProjectionWebMercator *self,
+    const QDoubleMatrix4x4 *value) {
+  self->m_cameraMatrix0 = *value;
+}
+
+//  reads the data member QDoubleMatrix4x4
+//      QGeoProjectionWebMercator::m_transformation
+extern "C" Q_DECL_EXPORT
+QDoubleMatrix4x4 *ritual_get_25QGeoProjectionWebMercator16m_transformation(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_transformation;
+}
+
+//  writes the data member QDoubleMatrix4x4
+//      QGeoProjectionWebMercator::m_transformation
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator16m_transformation(
+    QGeoProjectionWebMercator *self,
+    const QDoubleMatrix4x4 *value) {
+  self->m_transformation = *value;
+}
+
+//  reads the data member QDoubleMatrix4x4
+//      QGeoProjectionWebMercator::m_transformation0
+extern "C" Q_DECL_EXPORT
+QDoubleMatrix4x4 *ritual_get_25QGeoProjectionWebMercator17m_transformation0(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_transformation0;
+}
+
+//  writes the data member QDoubleMatrix4x4
+//      QGeoProjectionWebMercator::m_transformation0
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator17m_transformation0(
+    QGeoProjectionWebMercator *self,
+    const QDoubleMatrix4x4 *value) {
+  self->m_transformation0 = *value;
+}
+
+//  reads the data member QDoubleMatrix4x4
+//      QGeoProjectionWebMercator::m_quickItemTransformation
+extern "C" Q_DECL_EXPORT
+QDoubleMatrix4x4 *ritual_get_25QGeoProjectionWebMercator25m_quickItemTransformation(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_quickItemTransformation;
+}
+
+//  writes the data member QDoubleMatrix4x4
+//      QGeoProjectionWebMercator::m_quickItemTransformation
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator25m_quickItemTransformation(
+    QGeoProjectionWebMercator *self,
+    const QDoubleMatrix4x4 *value) {
+  self->m_quickItemTransformation = *value;
+}
+
+//  reads the data member QDoubleVector3D QGeoProjectionWebMercator::m_eye
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator5m_eye(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_eye;
+}
+
+//  writes the data member QDoubleVector3D QGeoProjectionWebMercator::m_eye
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator5m_eye(
+    QGeoProjectionWebMercator *self,
+    const QDoubleVector3D *value) {
+  self->m_eye = *value;
+}
+
+//  reads the data member QDoubleVector3D QGeoProjectionWebMercator::m_up
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator4m_up(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_up;
+}
+
+//  writes the data member QDoubleVector3D QGeoProjectionWebMercator::m_up
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator4m_up(
+    QGeoProjectionWebMercator *self,
+    const QDoubleVector3D *value) {
+  self->m_up = *value;
+}
+
+//  reads the data member QDoubleVector3D QGeoProjectionWebMercator::m_center
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator8m_center(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_center;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_center
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator8m_center(
+    QGeoProjectionWebMercator *self,
+    const QDoubleVector3D *value) {
+  self->m_center = *value;
+}
+
+//  reads the data member QDoubleVector3D QGeoProjectionWebMercator::m_view
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator6m_view(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_view;
+}
+
+//  writes the data member QDoubleVector3D QGeoProjectionWebMercator::m_view
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator6m_view(
+    QGeoProjectionWebMercator *self,
+    const QDoubleVector3D *value) {
+  self->m_view = *value;
+}
+
+//  reads the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_viewNormalized
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator16m_viewNormalized(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_viewNormalized;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_viewNormalized
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator16m_viewNormalized(
+    QGeoProjectionWebMercator *self,
+    const QDoubleVector3D *value) {
+  self->m_viewNormalized = *value;
+}
+
+//  reads the data member QDoubleVector3D QGeoProjectionWebMercator::m_side
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator6m_side(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_side;
+}
+
+//  writes the data member QDoubleVector3D QGeoProjectionWebMercator::m_side
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator6m_side(
+    QGeoProjectionWebMercator *self,
+    const QDoubleVector3D *value) {
+  self->m_side = *value;
+}
+
+//  reads the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_centerNearPlane
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator17m_centerNearPlane(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_centerNearPlane;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_centerNearPlane
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator17m_centerNearPlane(
+    QGeoProjectionWebMercator *self,
+    const QDoubleVector3D *value) {
+  self->m_centerNearPlane = *value;
+}
+
+//  reads the data member double
+//      QGeoProjectionWebMercator::m_sideLengthPixels
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator18m_sideLengthPixels(
+    QGeoProjectionWebMercator *self) {
+  return self->m_sideLengthPixels;
+}
+
+//  writes the data member double
+//      QGeoProjectionWebMercator::m_sideLengthPixels
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator18m_sideLengthPixels(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_sideLengthPixels = value;
+}
+
+//  reads the data member double QGeoProjectionWebMercator::m_aperture
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator10m_aperture(
+    QGeoProjectionWebMercator *self) {
+  return self->m_aperture;
+}
+
+//  writes the data member double QGeoProjectionWebMercator::m_aperture
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator10m_aperture(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_aperture = value;
+}
+
+//  reads the data member double QGeoProjectionWebMercator::m_nearPlane
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator11m_nearPlane(
+    QGeoProjectionWebMercator *self) {
+  return self->m_nearPlane;
+}
+
+//  writes the data member double QGeoProjectionWebMercator::m_nearPlane
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator11m_nearPlane(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_nearPlane = value;
+}
+
+//  reads the data member double QGeoProjectionWebMercator::m_farPlane
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator10m_farPlane(
+    QGeoProjectionWebMercator *self) {
+  return self->m_farPlane;
+}
+
+//  writes the data member double QGeoProjectionWebMercator::m_farPlane
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator10m_farPlane(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_farPlane = value;
+}
+
+//  reads the data member double QGeoProjectionWebMercator::m_halfWidth
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator11m_halfWidth(
+    QGeoProjectionWebMercator *self) {
+  return self->m_halfWidth;
+}
+
+//  writes the data member double QGeoProjectionWebMercator::m_halfWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator11m_halfWidth(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_halfWidth = value;
+}
+
+//  reads the data member double QGeoProjectionWebMercator::m_halfHeight
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator12m_halfHeight(
+    QGeoProjectionWebMercator *self) {
+  return self->m_halfHeight;
+}
+
+//  writes the data member double QGeoProjectionWebMercator::m_halfHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator12m_halfHeight(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_halfHeight = value;
+}
+
+//  reads the data member double
+//      QGeoProjectionWebMercator::m_minimumUnprojectableY
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator23m_minimumUnprojectableY(
+    QGeoProjectionWebMercator *self) {
+  return self->m_minimumUnprojectableY;
+}
+
+//  writes the data member double
+//      QGeoProjectionWebMercator::m_minimumUnprojectableY
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator23m_minimumUnprojectableY(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_minimumUnprojectableY = value;
+}
+
+//  reads the data member double
+//      QGeoProjectionWebMercator::m_verticalEstateToSkip
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator22m_verticalEstateToSkip(
+    QGeoProjectionWebMercator *self) {
+  return self->m_verticalEstateToSkip;
+}
+
+//  writes the data member double
+//      QGeoProjectionWebMercator::m_verticalEstateToSkip
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator22m_verticalEstateToSkip(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_verticalEstateToSkip = value;
+}
+
+//  reads the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_centerMercator
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator16m_centerMercator(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_centerMercator;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_centerMercator
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator16m_centerMercator(
+    QGeoProjectionWebMercator *self,
+    const QDoubleVector3D *value) {
+  self->m_centerMercator = *value;
+}
+
+//  reads the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_eyeMercator
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator13m_eyeMercator(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_eyeMercator;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_eyeMercator
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator13m_eyeMercator(
+    QGeoProjectionWebMercator *self,
+    const QDoubleVector3D *value) {
+  self->m_eyeMercator = *value;
+}
+
+//  reads the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_eyeMercator0
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator14m_eyeMercator0(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_eyeMercator0;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_eyeMercator0
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator14m_eyeMercator0(
+    QGeoProjectionWebMercator *self,
+    const QDoubleVector3D *value) {
+  self->m_eyeMercator0 = *value;
+}
+
+//  reads the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_viewMercator
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator14m_viewMercator(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_viewMercator;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_viewMercator
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator14m_viewMercator(
+    QGeoProjectionWebMercator *self,
+    const QDoubleVector3D *value) {
+  self->m_viewMercator = *value;
+}
+
+//  reads the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_upMercator
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator12m_upMercator(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_upMercator;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_upMercator
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator12m_upMercator(
+    QGeoProjectionWebMercator *self,
+    const QDoubleVector3D *value) {
+  self->m_upMercator = *value;
+}
+
+//  reads the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_sideMercator
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator14m_sideMercator(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_sideMercator;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_sideMercator
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator14m_sideMercator(
+    QGeoProjectionWebMercator *self,
+    const QDoubleVector3D *value) {
+  self->m_sideMercator = *value;
+}
+
+//  reads the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_centerNearPlaneMercator
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator25m_centerNearPlaneMercator(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_centerNearPlaneMercator;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::m_centerNearPlaneMercator
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator25m_centerNearPlaneMercator(
+    QGeoProjectionWebMercator *self,
+    const QDoubleVector3D *value) {
+  self->m_centerNearPlaneMercator = *value;
+}
+
+//  reads the data member double
+//      QGeoProjectionWebMercator::m_nearPlaneMercator
+extern "C" Q_DECL_EXPORT
+double ritual_get_25QGeoProjectionWebMercator19m_nearPlaneMercator(
+    QGeoProjectionWebMercator *self) {
+  return self->m_nearPlaneMercator;
+}
+
+//  writes the data member double
+//      QGeoProjectionWebMercator::m_nearPlaneMercator
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator19m_nearPlaneMercator(
+    QGeoProjectionWebMercator *self,
+    double value) {
+  self->m_nearPlaneMercator = value;
+}
+
+//  reads the data member Line2D
+//      QGeoProjectionWebMercator::m_nearPlaneMapIntersection
+extern "C" Q_DECL_EXPORT
+QGeoProjectionWebMercator::Line2D *ritual_get_25QGeoProjectionWebMercator26m_nearPlaneMapIntersection(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_nearPlaneMapIntersection;
+}
+
+//  writes the data member Line2D
+//      QGeoProjectionWebMercator::m_nearPlaneMapIntersection
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator26m_nearPlaneMapIntersection(
+    QGeoProjectionWebMercator *self,
+    const QGeoProjectionWebMercator::Line2D *value) {
+  self->m_nearPlaneMapIntersection = *value;
+}
+
+//  reads the data member QList<QDoubleVector2D>
+//      QGeoProjectionWebMercator::m_visibleRegion
+extern "C" Q_DECL_EXPORT
+QList<QDoubleVector2D> *ritual_get_25QGeoProjectionWebMercator15m_visibleRegion(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_visibleRegion;
+}
+
+//  writes the data member QList<QDoubleVector2D>
+//      QGeoProjectionWebMercator::m_visibleRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator15m_visibleRegion(
+    QGeoProjectionWebMercator *self,
+    const QList<QDoubleVector2D> *value) {
+  self->m_visibleRegion = *value;
+}
+
+//  reads the data member QList<QDoubleVector2D>
+//      QGeoProjectionWebMercator::m_visibleRegionExpanded
+extern "C" Q_DECL_EXPORT
+QList<QDoubleVector2D> *ritual_get_25QGeoProjectionWebMercator23m_visibleRegionExpanded(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_visibleRegionExpanded;
+}
+
+//  writes the data member QList<QDoubleVector2D>
+//      QGeoProjectionWebMercator::m_visibleRegionExpanded
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator23m_visibleRegionExpanded(
+    QGeoProjectionWebMercator *self,
+    const QList<QDoubleVector2D> *value) {
+  self->m_visibleRegionExpanded = *value;
+}
+
+//  reads the data member QList<QDoubleVector2D>
+//      QGeoProjectionWebMercator::m_projectableRegion
+extern "C" Q_DECL_EXPORT
+QList<QDoubleVector2D> *ritual_get_25QGeoProjectionWebMercator19m_projectableRegion(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_projectableRegion;
+}
+
+//  writes the data member QList<QDoubleVector2D>
+//      QGeoProjectionWebMercator::m_projectableRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator19m_projectableRegion(
+    QGeoProjectionWebMercator *self,
+    const QList<QDoubleVector2D> *value) {
+  self->m_projectableRegion = *value;
+}
+
+//  reads the data member bool
+//      QGeoProjectionWebMercator::m_visibleRegionDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QGeoProjectionWebMercator20m_visibleRegionDirty(
+    QGeoProjectionWebMercator *self) {
+  return self->m_visibleRegionDirty;
+}
+
+//  writes the data member bool
+//      QGeoProjectionWebMercator::m_visibleRegionDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator20m_visibleRegionDirty(
+    QGeoProjectionWebMercator *self,
+    bool value) {
+  self->m_visibleRegionDirty = value;
+}
+
+//  reads the data member QMatrix4x4
+//      QGeoProjectionWebMercator::m_qsgTransform
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_25QGeoProjectionWebMercator14m_qsgTransform(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_qsgTransform;
+}
+
+//  writes the data member QMatrix4x4
+//      QGeoProjectionWebMercator::m_qsgTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator14m_qsgTransform(
+    QGeoProjectionWebMercator *self,
+    const QMatrix4x4 *value) {
+  self->m_qsgTransform = *value;
+}
+
+//  reads the data member QRectF QGeoProjectionWebMercator::m_visibleArea
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_25QGeoProjectionWebMercator13m_visibleArea(
+    QGeoProjectionWebMercator *self) {
+  return &self->m_visibleArea;
+}
+
+//  writes the data member QRectF QGeoProjectionWebMercator::m_visibleArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator13m_visibleArea(
+    QGeoProjectionWebMercator *self,
+    const QRectF *value) {
+  self->m_visibleArea = *value;
+}

@@ -77,6 +77,9 @@ class QGraphicsItemAnimation(QObject):
   - Qt's 'QList<std::pair<qreal, QPointF>>
     QGraphicsItemAnimation::shearList() const': gives a type Python has no
     way to take yet.
+  - Qt's 'reads the data member QGraphicsItemAnimationPrivate *
+    QGraphicsItemAnimation::d': gives 'QGraphicsItemAnimationPrivate', which
+    has no cute class yet.
 
   What has no ritual
   ------------------

@@ -70,3 +70,85 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QueuePageD1Ev(QueuePage *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QueuePage::QueuePage(const QueuePage &other)
+extern "C" Q_DECL_EXPORT
+QueuePage *ritual_ZN9QueuePageC1ERKS_(const QueuePage *other) {
+  return new QueuePage(*other);
+}
+
+//  reads the data member int QueuePage::m_priority
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QueuePage10m_priority(QueuePage *self) {
+  return self->m_priority;
+}
+
+//  writes the data member int QueuePage::m_priority
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QueuePage10m_priority(QueuePage *self, int value) {
+  self->m_priority = value;
+}
+
+//  reads the data member int QueuePage::m_firstIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QueuePage12m_firstIndex(QueuePage *self) {
+  return self->m_firstIndex;
+}
+
+//  writes the data member int QueuePage::m_firstIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QueuePage12m_firstIndex(QueuePage *self, int value) {
+  self->m_firstIndex = value;
+}
+
+//  reads the data member int QueuePage::m_lastIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QueuePage11m_lastIndex(QueuePage *self) {
+  return self->m_lastIndex;
+}
+
+//  writes the data member int QueuePage::m_lastIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QueuePage11m_lastIndex(QueuePage *self, int value) {
+  self->m_lastIndex = value;
+}
+
+//  QList<QueuePage *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QueuePage *> *ritual_list_make_QueuePage_ptr() {
+  return new QList<QueuePage *>();
+}
+
+//  void QList<QueuePage *>::append(const QueuePage * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QueuePage_ptr(
+    QList<QueuePage *> *self,
+    QueuePage *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QueuePage *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QueuePage_ptr(const QList<QueuePage *> *self) {
+  return self->size();
+}
+
+//  const QueuePage * &QList<QueuePage *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QueuePage *ritual_list_at_QueuePage_ptr(
+    const QList<QueuePage *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QueuePage *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QueuePage_ptr(QList<QueuePage *> *self) {
+  delete self;
+}

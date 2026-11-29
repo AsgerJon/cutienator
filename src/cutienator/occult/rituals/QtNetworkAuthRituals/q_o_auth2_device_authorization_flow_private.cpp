@@ -602,3 +602,126 @@ QRestAccessManager *ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivate7networkEv(
     QOAuth2DeviceAuthorizationFlowPrivate *self) {
   return self->network();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool
+//      QOAuth2DeviceAuthorizationFlowPrivate::useAutoTestDurations
+extern "C" Q_DECL_EXPORT
+bool ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate20useAutoTestDurations(
+    QOAuth2DeviceAuthorizationFlowPrivate *self) {
+  return self->useAutoTestDurations;
+}
+
+//  writes the data member bool
+//      QOAuth2DeviceAuthorizationFlowPrivate::useAutoTestDurations
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate20useAutoTestDurations(
+    QOAuth2DeviceAuthorizationFlowPrivate *self,
+    bool value) {
+  self->useAutoTestDurations = value;
+}
+
+//  reads the data member QString
+//      QOAuth2DeviceAuthorizationFlowPrivate::userCode
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate8userCode(
+    QOAuth2DeviceAuthorizationFlowPrivate *self) {
+  return new QString(self->userCode);
+}
+
+//  writes the data member QString
+//      QOAuth2DeviceAuthorizationFlowPrivate::userCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate8userCode(
+    QOAuth2DeviceAuthorizationFlowPrivate *self,
+    const QString *value) {
+  self->userCode = *value;
+}
+
+//  reads the data member QString
+//      QOAuth2DeviceAuthorizationFlowPrivate::deviceCode
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate10deviceCode(
+    QOAuth2DeviceAuthorizationFlowPrivate *self) {
+  return new QString(self->deviceCode);
+}
+
+//  writes the data member QString
+//      QOAuth2DeviceAuthorizationFlowPrivate::deviceCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate10deviceCode(
+    QOAuth2DeviceAuthorizationFlowPrivate *self,
+    const QString *value) {
+  self->deviceCode = *value;
+}
+
+//  reads the data member QDateTime
+//      QOAuth2DeviceAuthorizationFlowPrivate::userCodeExpirationUtc
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate21userCodeExpirationUtc(
+    QOAuth2DeviceAuthorizationFlowPrivate *self) {
+  return &self->userCodeExpirationUtc;
+}
+
+//  writes the data member QDateTime
+//      QOAuth2DeviceAuthorizationFlowPrivate::userCodeExpirationUtc
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate21userCodeExpirationUtc(
+    QOAuth2DeviceAuthorizationFlowPrivate *self,
+    const QDateTime *value) {
+  self->userCodeExpirationUtc = *value;
+}
+
+//  reads the data member QUrl
+//      QOAuth2DeviceAuthorizationFlowPrivate::verificationUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate15verificationUrl(
+    QOAuth2DeviceAuthorizationFlowPrivate *self) {
+  return &self->verificationUrl;
+}
+
+//  writes the data member QUrl
+//      QOAuth2DeviceAuthorizationFlowPrivate::verificationUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate15verificationUrl(
+    QOAuth2DeviceAuthorizationFlowPrivate *self,
+    const QUrl *value) {
+  self->verificationUrl = *value;
+}
+
+//  reads the data member QUrl
+//      QOAuth2DeviceAuthorizationFlowPrivate::completeVerificationUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate23completeVerificationUrl(
+    QOAuth2DeviceAuthorizationFlowPrivate *self) {
+  return &self->completeVerificationUrl;
+}
+
+//  writes the data member QUrl
+//      QOAuth2DeviceAuthorizationFlowPrivate::completeVerificationUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate23completeVerificationUrl(
+    QOAuth2DeviceAuthorizationFlowPrivate *self,
+    const QUrl *value) {
+  self->completeVerificationUrl = *value;
+}
+
+//  reads the data member QRestAccessManager *
+//      QOAuth2DeviceAuthorizationFlowPrivate::restAccessManager
+extern "C" Q_DECL_EXPORT
+QRestAccessManager *ritual_get_37QOAuth2DeviceAuthorizationFlowPrivate17restAccessManager(
+    QOAuth2DeviceAuthorizationFlowPrivate *self) {
+  return self->restAccessManager;
+}
+
+//  writes the data member QRestAccessManager *
+//      QOAuth2DeviceAuthorizationFlowPrivate::restAccessManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate17restAccessManager(
+    QOAuth2DeviceAuthorizationFlowPrivate *self,
+    QRestAccessManager *value) {
+  self->restAccessManager = value;
+}

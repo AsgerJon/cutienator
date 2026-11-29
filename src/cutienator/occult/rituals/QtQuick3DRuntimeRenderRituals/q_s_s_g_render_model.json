@@ -9,6 +9,116 @@
     "ritual_ZNK15QSSGRenderModel10instancingEv": ["bool", "address"],
     "ritual_ZNK15QSSGRenderModel11hasLightmapEv": ["bool", "address"],
     "ritual_ZNK15QSSGRenderModel15usesBoneTextureEv": ["bool", "address"],
-    "ritual_ZN15QSSGRenderModelC1Ev": ["address"]
+    "ritual_ZN15QSSGRenderModelC1Ev": ["address"],
+    "ritual_get_15QSSGRenderModel9materials": ["address", "address"],
+    "ritual_set_15QSSGRenderModel9materials": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderModel12morphTargets": ["address", "address"],
+    "ritual_set_15QSSGRenderModel12morphTargets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderModel8geometry": ["address", "address"],
+    "ritual_set_15QSSGRenderModel8geometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderModel8meshPath": ["address", "address"],
+    "ritual_set_15QSSGRenderModel8meshPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderModel8skeleton": ["address", "address"],
+    "ritual_set_15QSSGRenderModel8skeleton": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderModel4skin": ["address", "address"],
+    "ritual_set_15QSSGRenderModel4skin": ["nothing", "address", "address"],
+    "ritual_get_15QSSGRenderModel16inverseBindPoses": ["address", "address"],
+    "ritual_set_15QSSGRenderModel16inverseBindPoses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderModel13m_depthBiasSq": ["float", "address"],
+    "ritual_set_15QSSGRenderModel13m_depthBiasSq": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderModel12castsShadows": ["bool", "address"],
+    "ritual_set_15QSSGRenderModel12castsShadows": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderModel15receivesShadows": ["bool", "address"],
+    "ritual_set_15QSSGRenderModel15receivesShadows": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderModel19instancingLodFactor": ["float", "address"],
+    "ritual_set_15QSSGRenderModel19instancingLodFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderModel16instancingLodMin": ["float", "address"],
+    "ritual_set_15QSSGRenderModel16instancingLodMin": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderModel16instancingLodMax": ["float", "address"],
+    "ritual_set_15QSSGRenderModel16instancingLodMax": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderModel16instanceLodCount": ["int", "address"],
+    "ritual_set_15QSSGRenderModel16instanceLodCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QSSGRenderModel13instanceTable": ["address", "address"],
+    "ritual_set_15QSSGRenderModel13instanceTable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderModel14particleBuffer": ["address", "address"],
+    "ritual_set_15QSSGRenderModel14particleBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderModel14particleMatrix": ["address", "address"],
+    "ritual_set_15QSSGRenderModel14particleMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderModel15hasTransparency": ["bool", "address"],
+    "ritual_set_15QSSGRenderModel15hasTransparency": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderModel12morphWeights": ["address", "address"],
+    "ritual_set_15QSSGRenderModel12morphWeights": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderModel15morphAttributes": ["address", "address"],
+    "ritual_set_15QSSGRenderModel15morphAttributes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderModel19receivesReflections": ["bool", "address"],
+    "ritual_set_15QSSGRenderModel19receivesReflections": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderModel16castsReflections": ["bool", "address"],
+    "ritual_set_15QSSGRenderModel16castsReflections": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderModel19usedInBakedLighting": ["bool", "address"],
+    "ritual_set_15QSSGRenderModel19usedInBakedLighting": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderModel11lightmapKey": ["text", "address"],
+    "ritual_set_15QSSGRenderModel11lightmapKey": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QSSGRenderModel13texelsPerUnit": ["float", "address"],
+    "ritual_set_15QSSGRenderModel13texelsPerUnit": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderModel19motionVectorEnabled": ["bool", "address"],
+    "ritual_set_15QSSGRenderModel19motionVectorEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderModel17motionVectorScale": ["float", "address"],
+    "ritual_set_15QSSGRenderModel17motionVectorScale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderModel17levelOfDetailBias": ["float", "address"],
+    "ritual_set_15QSSGRenderModel17levelOfDetailBias": [
+      "nothing", "address", "float"
+    ]
   }
 }

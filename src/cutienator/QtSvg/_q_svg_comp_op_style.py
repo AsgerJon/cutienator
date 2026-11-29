@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +57,9 @@ class QSvgCompOpStyle(QSvgStyleProperty):
 
   Every function of Qt's QSvgCompOpStyle that has a ritual and that Python
   can call so far, 3 names in all: 'apply', 'revert', 'type'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSvgCompOpStyle that Python can read are attributes, 2 in all: 'm_mode',
+  'm_oldMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +119,43 @@ class QSvgCompOpStyle(QSvgStyleProperty):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgCompOpStyle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_mode = Field()
+  m_oldMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mode.GET
+  def _getM_mode(self) -> QPainter.CompositionMode:
+    """
+    Reads Qt's data member 'QPainter::CompositionMode
+    QSvgCompOpStyle::m_mode'.
+    """
+    #  reads the data member QPainter::CompositionMode
+    #      QSvgCompOpStyle::m_mode
+    return QPainter.CompositionMode(self.uglySide.call(
+        'ritual_get_15QSvgCompOpStyle6m_mode',
+    ))
+
+  @m_oldMode.GET
+  def _getM_oldMode(self) -> QPainter.CompositionMode:
+    """
+    Reads Qt's data member 'QPainter::CompositionMode
+    QSvgCompOpStyle::m_oldMode'.
+    """
+    #  reads the data member QPainter::CompositionMode
+    #      QSvgCompOpStyle::m_oldMode
+    return QPainter.CompositionMode(self.uglySide.call(
+        'ritual_get_15QSvgCompOpStyle9m_oldMode',
+    ))
 
   def type(self) -> QSvgStyleProperty.Type:
     """
@@ -145,6 +181,32 @@ class QSvgCompOpStyle(QSvgStyleProperty):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_mode.SET
+  def _setM_mode(self, value: QPainter.CompositionMode) -> None:
+    """
+    Writes Qt's data member 'QPainter::CompositionMode
+    QSvgCompOpStyle::m_mode'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QPainter.CompositionMode):
+      raise TypeException('m_mode', value, QPainter.CompositionMode)
+    #  writes the data member QPainter::CompositionMode
+    #      QSvgCompOpStyle::m_mode
+    self.uglySide.call('ritual_set_15QSvgCompOpStyle6m_mode', value.value)
+
+  @m_oldMode.SET
+  def _setM_oldMode(self, value: QPainter.CompositionMode) -> None:
+    """
+    Writes Qt's data member 'QPainter::CompositionMode
+    QSvgCompOpStyle::m_oldMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QPainter.CompositionMode):
+      raise TypeException('m_oldMode', value, QPainter.CompositionMode)
+    #  writes the data member QPainter::CompositionMode
+    #      QSvgCompOpStyle::m_oldMode
+    self.uglySide.call('ritual_set_15QSvgCompOpStyle9m_oldMode', value.value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +214,18 @@ class QSvgCompOpStyle(QSvgStyleProperty):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSvgCompOpStyle:
+    """
+    Gives a new QSvgCompOpStyle made by Qt's copy constructor: a C++
+    QSvgCompOpStyle of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSvgCompOpStyle(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgCompOpStyle:
+    """As '__copy__': C++ copies a QSvgCompOpStyle whole."""
+    return QSvgCompOpStyle(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +251,27 @@ class QSvgCompOpStyle(QSvgStyleProperty):
     self._noteCreation(QSvgCompOpStyle, lambda: Rituals.call(
         'ritual_ZN15QSvgCompOpStyleC1EN8QPainter15CompositionModeE',
         mode.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgCompOpStyle) -> None:
+    """
+    Notes what was given, for Qt's 'QSvgCompOpStyle::QSvgCompOpStyle(const
+    QSvgCompOpStyle &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgcompopstyle.html#QSvgCompOpStyle
+
+    Parameters
+    ----------
+
+    other : QSvgCompOpStyle
+      Passed on as a value: Qt reads the C++ QSvgCompOpStyle, which stays
+      Python's own.
+    """
+    #  QSvgCompOpStyle::QSvgCompOpStyle(const QSvgCompOpStyle &other)
+    self._noteCreation(QSvgCompOpStyle, lambda: Rituals.call(
+        'ritual_ZN15QSvgCompOpStyleC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

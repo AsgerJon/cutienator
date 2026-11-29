@@ -5,5 +5,18 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
+    "ritual_ZN4QQC219QStyleOptionComplexaSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_4QQC219QStyleOptionComplex11subControls": ["int", "address"],
+    "ritual_set_4QQC219QStyleOptionComplex11subControls": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC219QStyleOptionComplex17activeSubControls": [
+      "int", "address"
+    ],
+    "ritual_set_4QQC219QStyleOptionComplex17activeSubControls": [
+      "nothing", "address", "int"
+    ]
   }
 }

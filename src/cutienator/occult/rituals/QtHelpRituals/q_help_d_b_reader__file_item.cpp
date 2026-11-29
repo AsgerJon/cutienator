@@ -12,3 +12,108 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QHelpDBReader8FileItemD1Ev(QHelpDBReader::FileItem *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  QHelpDBReader::FileItem::FileItem()
+extern "C" Q_DECL_EXPORT
+QHelpDBReader::FileItem *ritual_ZN13QHelpDBReader8FileItemC1Ev() {
+  return new QHelpDBReader::FileItem();
+}
+
+//  QHelpDBReader::FileItem::FileItem(const QHelpDBReader::FileItem &other)
+extern "C" Q_DECL_EXPORT
+QHelpDBReader::FileItem *ritual_ZN13QHelpDBReader8FileItemC1ERKS0_(
+    const QHelpDBReader::FileItem *other) {
+  return new QHelpDBReader::FileItem(*other);
+}
+
+//  reads the data member QString QHelpDBReader::FileItem::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QHelpDBReader8FileItem4name(
+    QHelpDBReader::FileItem *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QHelpDBReader::FileItem::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QHelpDBReader8FileItem4name(
+    QHelpDBReader::FileItem *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString QHelpDBReader::FileItem::title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QHelpDBReader8FileItem5title(
+    QHelpDBReader::FileItem *self) {
+  return new QString(self->title);
+}
+
+//  writes the data member QString QHelpDBReader::FileItem::title
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QHelpDBReader8FileItem5title(
+    QHelpDBReader::FileItem *self,
+    const QString *value) {
+  self->title = *value;
+}
+
+//  reads the data member QStringList
+//      QHelpDBReader::FileItem::filterAttributes
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_13QHelpDBReader8FileItem16filterAttributes(
+    QHelpDBReader::FileItem *self) {
+  return &self->filterAttributes;
+}
+
+//  writes the data member QStringList
+//      QHelpDBReader::FileItem::filterAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QHelpDBReader8FileItem16filterAttributes(
+    QHelpDBReader::FileItem *self,
+    const QList<QString> *value) {
+  self->filterAttributes = *value;
+}
+
+//  QList<QHelpDBReader::FileItem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QHelpDBReader::FileItem> *ritual_list_make_QHelpDBReader__FileItem() {
+  return new QList<QHelpDBReader::FileItem>();
+}
+
+//  void QList<QHelpDBReader::FileItem>::append(const QHelpDBReader::FileItem
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QHelpDBReader__FileItem(
+    QList<QHelpDBReader::FileItem> *self,
+    const QHelpDBReader::FileItem *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QHelpDBReader::FileItem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QHelpDBReader__FileItem(
+    const QList<QHelpDBReader::FileItem> *self) {
+  return self->size();
+}
+
+//  const QHelpDBReader::FileItem
+//      &QList<QHelpDBReader::FileItem>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QHelpDBReader::FileItem *ritual_list_at_QHelpDBReader__FileItem(
+    const QList<QHelpDBReader::FileItem> *self,
+    long long index) {
+  return new QHelpDBReader::FileItem(self->at(index));
+}
+
+//  QList<QHelpDBReader::FileItem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QHelpDBReader__FileItem(
+    QList<QHelpDBReader::FileItem> *self) {
+  delete self;
+}

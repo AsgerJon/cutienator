@@ -117,3 +117,59 @@ QSvgStyleProperty::Type ritual_own_ZNK16QSvgQualityStyle4typeEv(
     const QSvgQualityStyle *self) {
   return self->QSvgQualityStyle::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSvgQualityStyle::QSvgQualityStyle(const QSvgQualityStyle &other)
+extern "C" Q_DECL_EXPORT
+QSvgQualityStyle *ritual_ZN16QSvgQualityStyleC1ERKS_(
+    const QSvgQualityStyle *other) {
+  return new CuteQSvgQualityStyle(*other);
+}
+
+//  reads the data member qint32 QSvgQualityStyle::m_imageRendering
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_16QSvgQualityStyle16m_imageRendering(
+    QSvgQualityStyle *self) {
+  return self->m_imageRendering;
+}
+
+//  writes the data member qint32 QSvgQualityStyle::m_imageRendering
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSvgQualityStyle16m_imageRendering(
+    QSvgQualityStyle *self,
+    qint32 value) {
+  self->m_imageRendering = value;
+}
+
+//  reads the data member qint32 QSvgQualityStyle::m_oldImageRendering
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_16QSvgQualityStyle19m_oldImageRendering(
+    QSvgQualityStyle *self) {
+  return self->m_oldImageRendering;
+}
+
+//  writes the data member qint32 QSvgQualityStyle::m_oldImageRendering
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSvgQualityStyle19m_oldImageRendering(
+    QSvgQualityStyle *self,
+    qint32 value) {
+  self->m_oldImageRendering = value;
+}
+
+//  reads the data member quint32 QSvgQualityStyle::m_imageRenderingSet
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QSvgQualityStyle19m_imageRenderingSet(
+    QSvgQualityStyle *self) {
+  return self->m_imageRenderingSet;
+}
+
+//  writes the data member quint32 QSvgQualityStyle::m_imageRenderingSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSvgQualityStyle19m_imageRenderingSet(
+    QSvgQualityStyle *self,
+    quint32 value) {
+  self->m_imageRenderingSet = value;
+}

@@ -26,6 +26,20 @@
     "ritual_ZN21QQuickGridScaledImage12stringToRuleE11QStringView": [
       "int", "text"
     ],
-    "ritual_ZN21QQuickGridScaledImageD1Ev": ["nothing", "address"]
+    "ritual_ZN21QQuickGridScaledImageD1Ev": ["nothing", "address"],
+    "ritual_get_21QQuickGridScaledImage2_l": ["int", "address"],
+    "ritual_set_21QQuickGridScaledImage2_l": ["nothing", "address", "int"],
+    "ritual_get_21QQuickGridScaledImage2_r": ["int", "address"],
+    "ritual_set_21QQuickGridScaledImage2_r": ["nothing", "address", "int"],
+    "ritual_get_21QQuickGridScaledImage2_t": ["int", "address"],
+    "ritual_set_21QQuickGridScaledImage2_t": ["nothing", "address", "int"],
+    "ritual_get_21QQuickGridScaledImage2_b": ["int", "address"],
+    "ritual_set_21QQuickGridScaledImage2_b": ["nothing", "address", "int"],
+    "ritual_get_21QQuickGridScaledImage2_h": ["int", "address"],
+    "ritual_set_21QQuickGridScaledImage2_h": ["nothing", "address", "int"],
+    "ritual_get_21QQuickGridScaledImage2_v": ["int", "address"],
+    "ritual_set_21QQuickGridScaledImage2_v": ["nothing", "address", "int"],
+    "ritual_get_21QQuickGridScaledImage4_pix": ["text", "address"],
+    "ritual_set_21QQuickGridScaledImage4_pix": ["nothing", "address", "text"]
   }
 }

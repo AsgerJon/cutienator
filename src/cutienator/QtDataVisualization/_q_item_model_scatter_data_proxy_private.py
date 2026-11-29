@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QScatterDataProxyPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -22,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QItemModelScatterDataProxy
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QItemModelScatterDataProxyPrivate(QScatterDataProxyPrivate):
@@ -39,7 +46,12 @@ class QItemModelScatterDataProxyPrivate(QScatterDataProxyPrivate):
   Every function of Qt's QItemModelScatterDataProxyPrivate that has a ritual
   and that Python can call so far, 2 names in all: 'metaObject', 'qptr'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QItemModelScatterDataProxyPrivate
+  that Python can read are attributes, 13 in all: 'm_itemModelHandler',
+  'm_xPosRole', 'm_yPosRole', 'm_zPosRole', 'm_rotationRole',
+  'm_xPosRolePattern', 'm_yPosRolePattern', 'm_zPosRolePattern',
+  'm_rotationRolePattern', 'm_xPosRoleReplace', 'm_yPosRoleReplace',
+  'm_zPosRoleReplace', 'm_rotationRoleReplace'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,12 +115,210 @@ class QItemModelScatterDataProxyPrivate(QScatterDataProxyPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QItemModelScatterDataProxyPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_itemModelHandler = Field()
+  m_xPosRole = Field()
+  m_yPosRole = Field()
+  m_zPosRole = Field()
+  m_rotationRole = Field()
+  m_xPosRolePattern = Field()
+  m_yPosRolePattern = Field()
+  m_zPosRolePattern = Field()
+  m_rotationRolePattern = Field()
+  m_xPosRoleReplace = Field()
+  m_yPosRoleReplace = Field()
+  m_zPosRoleReplace = Field()
+  m_rotationRoleReplace = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_itemModelHandler.GET
+  def _getM_itemModelHandler(self) -> Optional[ScatterItemModelHandler]:
+    """
+    Reads Qt's data member 'ScatterItemModelHandler *
+    QItemModelScatterDataProxyPrivate::m_itemModelHandler'.
+    """
+    #  reads the data member ScatterItemModelHandler *
+    #      QItemModelScatterDataProxyPrivate::m_itemModelHandler
+    address = self.uglySide.call(
+        'ritual_get_33QItemModelScatterDataProxyPrivate18m_itemModelHandler',
+    )
+    from . import ScatterItemModelHandler
+    return ScatterItemModelHandler._cuteAt(address)
+
+  @m_xPosRole.GET
+  def _getM_xPosRole(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_xPosRole'.
+    """
+    #  reads the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_xPosRole
+    return self.uglySide.call(
+        'ritual_get_33QItemModelScatterDataProxyPrivate10m_xPosRole',
+    )
+
+  @m_yPosRole.GET
+  def _getM_yPosRole(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_yPosRole'.
+    """
+    #  reads the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_yPosRole
+    return self.uglySide.call(
+        'ritual_get_33QItemModelScatterDataProxyPrivate10m_yPosRole',
+    )
+
+  @m_zPosRole.GET
+  def _getM_zPosRole(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_zPosRole'.
+    """
+    #  reads the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_zPosRole
+    return self.uglySide.call(
+        'ritual_get_33QItemModelScatterDataProxyPrivate10m_zPosRole',
+    )
+
+  @m_rotationRole.GET
+  def _getM_rotationRole(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_rotationRole'.
+    """
+    #  reads the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_rotationRole
+    return self.uglySide.call(
+        'ritual_get_33QItemModelScatterDataProxyPrivate14m_rotationRole',
+    )
+
+  @m_xPosRolePattern.GET
+  def _getM_xPosRolePattern(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    QItemModelScatterDataProxyPrivate::m_xPosRolePattern' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QItemModelScatterDataProxyPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QRegularExpression
+    #      QItemModelScatterDataProxyPrivate::m_xPosRolePattern
+    address = self.uglySide.call(
+        'ritual_get_33QItemModelScatterDataProxyPrivate17m_xPosRolePattern',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
+  @m_yPosRolePattern.GET
+  def _getM_yPosRolePattern(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    QItemModelScatterDataProxyPrivate::m_yPosRolePattern' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QItemModelScatterDataProxyPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QRegularExpression
+    #      QItemModelScatterDataProxyPrivate::m_yPosRolePattern
+    address = self.uglySide.call(
+        'ritual_get_33QItemModelScatterDataProxyPrivate17m_yPosRolePattern',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
+  @m_zPosRolePattern.GET
+  def _getM_zPosRolePattern(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    QItemModelScatterDataProxyPrivate::m_zPosRolePattern' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QItemModelScatterDataProxyPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QRegularExpression
+    #      QItemModelScatterDataProxyPrivate::m_zPosRolePattern
+    address = self.uglySide.call(
+        'ritual_get_33QItemModelScatterDataProxyPrivate17m_zPosRolePattern',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
+  @m_rotationRolePattern.GET
+  def _getM_rotationRolePattern(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    QItemModelScatterDataProxyPrivate::m_rotationRolePattern' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QItemModelScatterDataProxyPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRegularExpression
+    #      QItemModelScatterDataProxyPrivate::m_rotationRolePattern
+    address = self.uglySide.call(
+        'ritual_get_33QItemModelScatterDataProxyPrivate21m_rotationRolePatt'
+        'ern',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
+  @m_xPosRoleReplace.GET
+  def _getM_xPosRoleReplace(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_xPosRoleReplace'.
+    """
+    #  reads the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_xPosRoleReplace
+    return self.uglySide.call(
+        'ritual_get_33QItemModelScatterDataProxyPrivate17m_xPosRoleReplace',
+    )
+
+  @m_yPosRoleReplace.GET
+  def _getM_yPosRoleReplace(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_yPosRoleReplace'.
+    """
+    #  reads the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_yPosRoleReplace
+    return self.uglySide.call(
+        'ritual_get_33QItemModelScatterDataProxyPrivate17m_yPosRoleReplace',
+    )
+
+  @m_zPosRoleReplace.GET
+  def _getM_zPosRoleReplace(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_zPosRoleReplace'.
+    """
+    #  reads the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_zPosRoleReplace
+    return self.uglySide.call(
+        'ritual_get_33QItemModelScatterDataProxyPrivate17m_zPosRoleReplace',
+    )
+
+  @m_rotationRoleReplace.GET
+  def _getM_rotationRoleReplace(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_rotationRoleReplace'.
+    """
+    #  reads the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_rotationRoleReplace
+    return self.uglySide.call(
+        'ritual_get_33QItemModelScatterDataProxyPrivate21m_rotationRoleRepl'
+        'ace',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -136,6 +346,219 @@ class QItemModelScatterDataProxyPrivate(QScatterDataProxyPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_itemModelHandler.SET
+  def _setM_itemModelHandler(self, value: ScatterItemModelHandler) -> None:
+    """
+    Writes Qt's data member 'ScatterItemModelHandler *
+    QItemModelScatterDataProxyPrivate::m_itemModelHandler'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import ScatterItemModelHandler
+    if not isinstance(value, (ScatterItemModelHandler, NoneType)):
+      raise TypeException(
+          'm_itemModelHandler', value, ScatterItemModelHandler, NoneType)
+    #  writes the data member ScatterItemModelHandler *
+    #      QItemModelScatterDataProxyPrivate::m_itemModelHandler
+    self.uglySide.call(
+        'ritual_set_33QItemModelScatterDataProxyPrivate18m_itemModelHandler',
+        self._addressOf(value),
+    )
+
+  @m_xPosRole.SET
+  def _setM_xPosRole(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_xPosRole'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_xPosRole', value, str)
+    #  writes the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_xPosRole
+    self.uglySide.call(
+        'ritual_set_33QItemModelScatterDataProxyPrivate10m_xPosRole', value,
+    )
+
+  @m_yPosRole.SET
+  def _setM_yPosRole(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_yPosRole'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_yPosRole', value, str)
+    #  writes the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_yPosRole
+    self.uglySide.call(
+        'ritual_set_33QItemModelScatterDataProxyPrivate10m_yPosRole', value,
+    )
+
+  @m_zPosRole.SET
+  def _setM_zPosRole(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_zPosRole'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_zPosRole', value, str)
+    #  writes the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_zPosRole
+    self.uglySide.call(
+        'ritual_set_33QItemModelScatterDataProxyPrivate10m_zPosRole', value,
+    )
+
+  @m_rotationRole.SET
+  def _setM_rotationRole(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_rotationRole'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_rotationRole', value, str)
+    #  writes the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_rotationRole
+    self.uglySide.call(
+        'ritual_set_33QItemModelScatterDataProxyPrivate14m_rotationRole',
+        value,
+    )
+
+  @m_xPosRolePattern.SET
+  def _setM_xPosRolePattern(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    QItemModelScatterDataProxyPrivate::m_xPosRolePattern'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('m_xPosRolePattern', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      QItemModelScatterDataProxyPrivate::m_xPosRolePattern
+    self.uglySide.call(
+        'ritual_set_33QItemModelScatterDataProxyPrivate17m_xPosRolePattern',
+        self._valueOf(value),
+    )
+
+  @m_yPosRolePattern.SET
+  def _setM_yPosRolePattern(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    QItemModelScatterDataProxyPrivate::m_yPosRolePattern'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('m_yPosRolePattern', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      QItemModelScatterDataProxyPrivate::m_yPosRolePattern
+    self.uglySide.call(
+        'ritual_set_33QItemModelScatterDataProxyPrivate17m_yPosRolePattern',
+        self._valueOf(value),
+    )
+
+  @m_zPosRolePattern.SET
+  def _setM_zPosRolePattern(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    QItemModelScatterDataProxyPrivate::m_zPosRolePattern'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('m_zPosRolePattern', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      QItemModelScatterDataProxyPrivate::m_zPosRolePattern
+    self.uglySide.call(
+        'ritual_set_33QItemModelScatterDataProxyPrivate17m_zPosRolePattern',
+        self._valueOf(value),
+    )
+
+  @m_rotationRolePattern.SET
+  def _setM_rotationRolePattern(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    QItemModelScatterDataProxyPrivate::m_rotationRolePattern'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('m_rotationRolePattern', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      QItemModelScatterDataProxyPrivate::m_rotationRolePattern
+    self.uglySide.call(
+        'ritual_set_33QItemModelScatterDataProxyPrivate21m_rotationRolePatt'
+        'ern',
+        self._valueOf(value),
+    )
+
+  @m_xPosRoleReplace.SET
+  def _setM_xPosRoleReplace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_xPosRoleReplace'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_xPosRoleReplace', value, str)
+    #  writes the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_xPosRoleReplace
+    self.uglySide.call(
+        'ritual_set_33QItemModelScatterDataProxyPrivate17m_xPosRoleReplace',
+        value,
+    )
+
+  @m_yPosRoleReplace.SET
+  def _setM_yPosRoleReplace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_yPosRoleReplace'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_yPosRoleReplace', value, str)
+    #  writes the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_yPosRoleReplace
+    self.uglySide.call(
+        'ritual_set_33QItemModelScatterDataProxyPrivate17m_yPosRoleReplace',
+        value,
+    )
+
+  @m_zPosRoleReplace.SET
+  def _setM_zPosRoleReplace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_zPosRoleReplace'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_zPosRoleReplace', value, str)
+    #  writes the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_zPosRoleReplace
+    self.uglySide.call(
+        'ritual_set_33QItemModelScatterDataProxyPrivate17m_zPosRoleReplace',
+        value,
+    )
+
+  @m_rotationRoleReplace.SET
+  def _setM_rotationRoleReplace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelScatterDataProxyPrivate::m_rotationRoleReplace'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_rotationRoleReplace', value, str)
+    #  writes the data member QString
+    #      QItemModelScatterDataProxyPrivate::m_rotationRoleReplace
+    self.uglySide.call(
+        'ritual_set_33QItemModelScatterDataProxyPrivate21m_rotationRoleRepl'
+        'ace',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

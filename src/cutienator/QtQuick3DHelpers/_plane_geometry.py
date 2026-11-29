@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,7 +55,11 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
   'widthChanged', 'heightChanged', 'meshResolutionChanged', 'planeChanged',
   'mirroredChanged', 'asynchronousChanged', 'statusChanged',
   'reversedChanged', 'scheduleGeometryUpdate'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's PlaneGeometry that Python
+  can read are attributes, 10 in all: 'm_width', 'm_height',
+  'm_meshResolution', 'm_plane', 'm_reversed', 'm_mirrored',
+  'm_asynchronous', 'm_status', 'm_geometryUpdateRequested',
+  'm_pendingAsyncUpdate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -189,12 +195,121 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's PlaneGeometry, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_width = Field()
+  m_height = Field()
+  m_meshResolution = Field()
+  m_plane = Field()
+  m_reversed = Field()
+  m_mirrored = Field()
+  m_asynchronous = Field()
+  m_status = Field()
+  m_geometryUpdateRequested = Field()
+  m_pendingAsyncUpdate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_width.GET
+  def _getM_width(self) -> float:
+    """
+    Reads Qt's data member 'float PlaneGeometry::m_width'.
+    """
+    #  reads the data member float PlaneGeometry::m_width
+    return self.uglySide.call('ritual_get_13PlaneGeometry7m_width')
+
+  @m_height.GET
+  def _getM_height(self) -> float:
+    """
+    Reads Qt's data member 'float PlaneGeometry::m_height'.
+    """
+    #  reads the data member float PlaneGeometry::m_height
+    return self.uglySide.call('ritual_get_13PlaneGeometry8m_height')
+
+  @m_meshResolution.GET
+  def _getM_meshResolution(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize PlaneGeometry::m_meshResolution' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this PlaneGeometry. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize PlaneGeometry::m_meshResolution
+    address = self.uglySide.call(
+        'ritual_get_13PlaneGeometry16m_meshResolution',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_plane.GET
+  def _getM_plane(self) -> Plane:
+    """
+    Reads Qt's data member 'PlaneGeometry::Plane PlaneGeometry::m_plane'.
+    """
+    #  reads the data member Plane PlaneGeometry::m_plane
+    return PlaneGeometry.Plane(self.uglySide.call(
+        'ritual_get_13PlaneGeometry7m_plane',
+    ))
+
+  @m_reversed.GET
+  def _getM_reversed(self) -> bool:
+    """
+    Reads Qt's data member 'bool PlaneGeometry::m_reversed'.
+    """
+    #  reads the data member bool PlaneGeometry::m_reversed
+    return self.uglySide.call('ritual_get_13PlaneGeometry10m_reversed')
+
+  @m_mirrored.GET
+  def _getM_mirrored(self) -> bool:
+    """
+    Reads Qt's data member 'bool PlaneGeometry::m_mirrored'.
+    """
+    #  reads the data member bool PlaneGeometry::m_mirrored
+    return self.uglySide.call('ritual_get_13PlaneGeometry10m_mirrored')
+
+  @m_asynchronous.GET
+  def _getM_asynchronous(self) -> bool:
+    """
+    Reads Qt's data member 'bool PlaneGeometry::m_asynchronous'.
+    """
+    #  reads the data member bool PlaneGeometry::m_asynchronous
+    return self.uglySide.call('ritual_get_13PlaneGeometry14m_asynchronous')
+
+  @m_status.GET
+  def _getM_status(self) -> Status:
+    """
+    Reads Qt's data member 'PlaneGeometry::Status PlaneGeometry::m_status'.
+    """
+    #  reads the data member Status PlaneGeometry::m_status
+    return PlaneGeometry.Status(self.uglySide.call(
+        'ritual_get_13PlaneGeometry8m_status',
+    ))
+
+  @m_geometryUpdateRequested.GET
+  def _getM_geometryUpdateRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool PlaneGeometry::m_geometryUpdateRequested'.
+    """
+    #  reads the data member bool PlaneGeometry::m_geometryUpdateRequested
+    return self.uglySide.call(
+        'ritual_get_13PlaneGeometry25m_geometryUpdateRequested',
+    )
+
+  @m_pendingAsyncUpdate.GET
+  def _getM_pendingAsyncUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool PlaneGeometry::m_pendingAsyncUpdate'.
+    """
+    #  reads the data member bool PlaneGeometry::m_pendingAsyncUpdate
+    return self.uglySide.call(
+        'ritual_get_13PlaneGeometry20m_pendingAsyncUpdate',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -317,6 +432,123 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_width.SET
+  def _setM_width(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float PlaneGeometry::m_width'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_width', value, int, float)
+    #  writes the data member float PlaneGeometry::m_width
+    self.uglySide.call('ritual_set_13PlaneGeometry7m_width', value)
+
+  @m_height.SET
+  def _setM_height(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float PlaneGeometry::m_height'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_height', value, int, float)
+    #  writes the data member float PlaneGeometry::m_height
+    self.uglySide.call('ritual_set_13PlaneGeometry8m_height', value)
+
+  @m_meshResolution.SET
+  def _setM_meshResolution(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize PlaneGeometry::m_meshResolution'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_meshResolution', value, QSize)
+    #  writes the data member QSize PlaneGeometry::m_meshResolution
+    self.uglySide.call(
+        'ritual_set_13PlaneGeometry16m_meshResolution', self._valueOf(value),
+    )
+
+  @m_plane.SET
+  def _setM_plane(self, value: Plane) -> None:
+    """
+    Writes Qt's data member 'PlaneGeometry::Plane PlaneGeometry::m_plane'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, PlaneGeometry.Plane):
+      raise TypeException('m_plane', value, PlaneGeometry.Plane)
+    #  writes the data member Plane PlaneGeometry::m_plane
+    self.uglySide.call('ritual_set_13PlaneGeometry7m_plane', value.value)
+
+  @m_reversed.SET
+  def _setM_reversed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool PlaneGeometry::m_reversed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reversed', value, bool)
+    #  writes the data member bool PlaneGeometry::m_reversed
+    self.uglySide.call('ritual_set_13PlaneGeometry10m_reversed', value)
+
+  @m_mirrored.SET
+  def _setM_mirrored(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool PlaneGeometry::m_mirrored'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mirrored', value, bool)
+    #  writes the data member bool PlaneGeometry::m_mirrored
+    self.uglySide.call('ritual_set_13PlaneGeometry10m_mirrored', value)
+
+  @m_asynchronous.SET
+  def _setM_asynchronous(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool PlaneGeometry::m_asynchronous'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_asynchronous', value, bool)
+    #  writes the data member bool PlaneGeometry::m_asynchronous
+    self.uglySide.call('ritual_set_13PlaneGeometry14m_asynchronous', value)
+
+  @m_status.SET
+  def _setM_status(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'PlaneGeometry::Status PlaneGeometry::m_status'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, PlaneGeometry.Status):
+      raise TypeException('m_status', value, PlaneGeometry.Status)
+    #  writes the data member Status PlaneGeometry::m_status
+    self.uglySide.call('ritual_set_13PlaneGeometry8m_status', value.value)
+
+  @m_geometryUpdateRequested.SET
+  def _setM_geometryUpdateRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool PlaneGeometry::m_geometryUpdateRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_geometryUpdateRequested', value, bool)
+    #  writes the data member bool PlaneGeometry::m_geometryUpdateRequested
+    self.uglySide.call(
+        'ritual_set_13PlaneGeometry25m_geometryUpdateRequested', value,
+    )
+
+  @m_pendingAsyncUpdate.SET
+  def _setM_pendingAsyncUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool PlaneGeometry::m_pendingAsyncUpdate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pendingAsyncUpdate', value, bool)
+    #  writes the data member bool PlaneGeometry::m_pendingAsyncUpdate
+    self.uglySide.call(
+        'ritual_set_13PlaneGeometry20m_pendingAsyncUpdate', value,
+    )
 
   @overload(float)
   def setWidth(self, newWidth: float) -> None:

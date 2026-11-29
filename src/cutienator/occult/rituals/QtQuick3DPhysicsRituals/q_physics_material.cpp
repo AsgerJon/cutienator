@@ -114,3 +114,51 @@ void ritual_ZN16QPhysicsMaterial18restitutionChangedEv(
     QPhysicsMaterial *self) {
   self->restitutionChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QPhysicsMaterial::m_staticFriction
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QPhysicsMaterial16m_staticFriction(
+    QPhysicsMaterial *self) {
+  return self->m_staticFriction;
+}
+
+//  writes the data member float QPhysicsMaterial::m_staticFriction
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPhysicsMaterial16m_staticFriction(
+    QPhysicsMaterial *self,
+    float value) {
+  self->m_staticFriction = value;
+}
+
+//  reads the data member float QPhysicsMaterial::m_dynamicFriction
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QPhysicsMaterial17m_dynamicFriction(
+    QPhysicsMaterial *self) {
+  return self->m_dynamicFriction;
+}
+
+//  writes the data member float QPhysicsMaterial::m_dynamicFriction
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPhysicsMaterial17m_dynamicFriction(
+    QPhysicsMaterial *self,
+    float value) {
+  self->m_dynamicFriction = value;
+}
+
+//  reads the data member float QPhysicsMaterial::m_restitution
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QPhysicsMaterial13m_restitution(QPhysicsMaterial *self) {
+  return self->m_restitution;
+}
+
+//  writes the data member float QPhysicsMaterial::m_restitution
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPhysicsMaterial13m_restitution(
+    QPhysicsMaterial *self,
+    float value) {
+  self->m_restitution = value;
+}

@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QPoint, QRect, QSize
@@ -46,7 +49,9 @@ class QListViewItem(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QListViewItem that has a ritual and that Python can
   call so far, 9 names in all: '__eq__', '__ne__', 'isValid', 'invalidate',
   'resize', 'move', 'width', 'height', 'rect'. It can be made from Python, in
-  2 ways; see '__init__'.
+  3 ways; see '__init__'. The data members of Qt's QListViewItem that Python
+  can read are attributes, 6 in all: 'x', 'y', 'w', 'h', 'indexHint',
+  'visited'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +95,71 @@ class QListViewItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QListViewItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  x = Field()
+  y = Field()
+  w = Field()
+  h = Field()
+  indexHint = Field()
+  visited = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @x.GET
+  def _getX(self) -> int:
+    """
+    Reads Qt's data member 'int QListViewItem::x'.
+    """
+    #  reads the data member int QListViewItem::x
+    return self.uglySide.call('ritual_get_13QListViewItem1x')
+
+  @y.GET
+  def _getY(self) -> int:
+    """
+    Reads Qt's data member 'int QListViewItem::y'.
+    """
+    #  reads the data member int QListViewItem::y
+    return self.uglySide.call('ritual_get_13QListViewItem1y')
+
+  @w.GET
+  def _getW(self) -> int:
+    """
+    Reads Qt's data member 'short QListViewItem::w'.
+    """
+    #  reads the data member short QListViewItem::w
+    return self.uglySide.call('ritual_get_13QListViewItem1w')
+
+  @h.GET
+  def _getH(self) -> int:
+    """
+    Reads Qt's data member 'short QListViewItem::h'.
+    """
+    #  reads the data member short QListViewItem::h
+    return self.uglySide.call('ritual_get_13QListViewItem1h')
+
+  @indexHint.GET
+  def _getIndexHint(self) -> int:
+    """
+    Reads Qt's data member 'int QListViewItem::indexHint'.
+    """
+    #  reads the data member int QListViewItem::indexHint
+    return self.uglySide.call('ritual_get_13QListViewItem9indexHint')
+
+  @visited.GET
+  def _getVisited(self) -> int:
+    """
+    Reads Qt's data member 'uint QListViewItem::visited'.
+    """
+    #  reads the data member uint QListViewItem::visited
+    return self.uglySide.call('ritual_get_13QListViewItem7visited')
 
   def isValid(self) -> bool:
     """
@@ -145,6 +209,72 @@ class QListViewItem(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @x.SET
+  def _setX(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QListViewItem::x'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('x', value, int)
+    #  writes the data member int QListViewItem::x
+    self.uglySide.call('ritual_set_13QListViewItem1x', value)
+
+  @y.SET
+  def _setY(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QListViewItem::y'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('y', value, int)
+    #  writes the data member int QListViewItem::y
+    self.uglySide.call('ritual_set_13QListViewItem1y', value)
+
+  @w.SET
+  def _setW(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QListViewItem::w'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('w', value, int)
+    #  writes the data member short QListViewItem::w
+    self.uglySide.call('ritual_set_13QListViewItem1w', value)
+
+  @h.SET
+  def _setH(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QListViewItem::h'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('h', value, int)
+    #  writes the data member short QListViewItem::h
+    self.uglySide.call('ritual_set_13QListViewItem1h', value)
+
+  @indexHint.SET
+  def _setIndexHint(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QListViewItem::indexHint'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('indexHint', value, int)
+    #  writes the data member int QListViewItem::indexHint
+    self.uglySide.call('ritual_set_13QListViewItem9indexHint', value)
+
+  @visited.SET
+  def _setVisited(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QListViewItem::visited'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('visited', value, int)
+    #  writes the data member uint QListViewItem::visited
+    self.uglySide.call('ritual_set_13QListViewItem7visited', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +282,17 @@ class QListViewItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QListViewItem:
+    """
+    Gives a new QListViewItem made by Qt's copy constructor: a C++
+    QListViewItem of its own, which Python owns, holding what this one holds.
+    """
+    return QListViewItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QListViewItem:
+    """As '__copy__': C++ copies a QListViewItem whole."""
+    return QListViewItem(self)
 
   @overload(THIS)
   def __eq__(self, other: QListViewItem) -> bool:
@@ -250,6 +391,26 @@ class QListViewItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13QListViewItemC1E5QRecti', self._valueOf(r), i,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QListViewItem) -> None:
+    """
+    Notes what was given, for Qt's 'QListViewItem::QListViewItem(const
+    QListViewItem &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlistviewitem.html#QListViewItem
+
+    Parameters
+    ----------
+
+    other : QListViewItem
+      Passed on as a value: Qt reads the C++ QListViewItem, which stays
+      Python's own.
+    """
+    #  QListViewItem::QListViewItem(const QListViewItem &other)
+    self._noteCreation(QListViewItem, lambda: Rituals.call(
+        'ritual_ZN13QListViewItemC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,3 +476,16 @@ class QListViewItem(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN13QListViewItem4moveE6QPoint', self._valueOf(position),
     )
+
+
+#  Qt's 'QList<QListViewItem>': the list of QListViewItem, which
+#  'QList[QListViewItem]' gives. It is made here, so that there is one as
+#  soon as there can be a QListViewItem.
+QList.createKind(
+    QListViewItem, 'value',
+    make='ritual_list_make_QListViewItem',
+    add='ritual_list_add_QListViewItem',
+    size='ritual_list_size_QListViewItem',
+    at='ritual_list_at_QListViewItem',
+    drop='ritual_list_drop_QListViewItem',
+)

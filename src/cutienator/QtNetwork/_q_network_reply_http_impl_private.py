@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -68,7 +70,17 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   'replySslConfigurationChanged',
   'replyPreSharedKeyAuthenticationRequiredSlot', 'resetUploadDataSlot',
   'sentUploadDataSlot', 'q_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QNetworkReplyHttpImplPrivate that
+  Python can read are attributes, 27 in all: 'manager', 'managerPrivate',
+  'httpRequest', 'synchronous', 'state', 'statusCode', 'reasonPhrase',
+  'uploadByteDevicePosition', 'uploadDeviceChoking', 'outgoingData',
+  'bytesUploaded', 'cacheLoadDevice', 'loadingFromCache', 'cacheSaveDevice',
+  'cacheEnabled', 'urlForLastAuthentication', 'lastProxyAuthentication',
+  'resumeOffset', 'bytesDownloaded', 'bytesBuffered',
+  'lastReadyReadEmittedSize', 'transferTimeout',
+  'downloadBufferReadPosition', 'downloadBufferCurrentSize',
+  'pendingIgnoreAllSslErrors', 'pendingIgnoreSslErrorsList',
+  'redirectRequest'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +93,9 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   - Qt's 'const QNetworkReplyHttpImpl *QNetworkReplyHttpImplPrivate::q_func()
     const': takes in Python what 'QNetworkReplyHttpImpl
     *QNetworkReplyHttpImplPrivate::q_func()' takes.
+  - Qt's 'reads the data member char *
+    QNetworkReplyHttpImplPrivate::downloadZerocopyBuffer': gives 'char',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -171,12 +186,402 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNetworkReplyHttpImplPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  manager = Field()
+  managerPrivate = Field()
+  httpRequest = Field()
+  synchronous = Field()
+  state = Field()
+  statusCode = Field()
+  reasonPhrase = Field()
+  uploadByteDevicePosition = Field()
+  uploadDeviceChoking = Field()
+  outgoingData = Field()
+  bytesUploaded = Field()
+  cacheLoadDevice = Field()
+  loadingFromCache = Field()
+  cacheSaveDevice = Field()
+  cacheEnabled = Field()
+  urlForLastAuthentication = Field()
+  lastProxyAuthentication = Field()
+  resumeOffset = Field()
+  bytesDownloaded = Field()
+  bytesBuffered = Field()
+  lastReadyReadEmittedSize = Field()
+  transferTimeout = Field()
+  downloadBufferReadPosition = Field()
+  downloadBufferCurrentSize = Field()
+  pendingIgnoreAllSslErrors = Field()
+  pendingIgnoreSslErrorsList = Field()
+  redirectRequest = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @manager.GET
+  def _getManager(self) -> Optional[QNetworkAccessManager]:
+    """
+    Reads Qt's data member 'QNetworkAccessManager *
+    QNetworkReplyHttpImplPrivate::manager'.
+    """
+    #  reads the data member QNetworkAccessManager *
+    #      QNetworkReplyHttpImplPrivate::manager
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate7manager',
+    )
+    return QNetworkAccessManager._cuteAt(address)
+
+  @managerPrivate.GET
+  def _getManagerPrivate(self) -> Optional[QNetworkAccessManagerPrivate]:
+    """
+    Reads Qt's data member 'QNetworkAccessManagerPrivate *
+    QNetworkReplyHttpImplPrivate::managerPrivate'.
+    """
+    #  reads the data member QNetworkAccessManagerPrivate *
+    #      QNetworkReplyHttpImplPrivate::managerPrivate
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate14managerPrivate',
+    )
+    from . import QNetworkAccessManagerPrivate
+    return QNetworkAccessManagerPrivate._cuteAt(address)
+
+  @httpRequest.GET
+  def _getHttpRequest(self) -> QHttpNetworkRequest:
+    """
+    Reads Qt's data member 'QHttpNetworkRequest
+    QNetworkReplyHttpImplPrivate::httpRequest' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QNetworkReplyHttpImplPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHttpNetworkRequest
+    #      QNetworkReplyHttpImplPrivate::httpRequest
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate11httpRequest',
+    )
+    return QHttpNetworkRequest._cuteInside(address, self)
+
+  @synchronous.GET
+  def _getSynchronous(self) -> bool:
+    """
+    Reads Qt's data member 'bool QNetworkReplyHttpImplPrivate::synchronous'.
+    """
+    #  reads the data member bool QNetworkReplyHttpImplPrivate::synchronous
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate11synchronous',
+    )
+
+  @state.GET
+  def _getState(self) -> QNetworkReplyPrivate.State:
+    """
+    Reads Qt's data member 'QNetworkReplyPrivate::State
+    QNetworkReplyHttpImplPrivate::state'.
+    """
+    #  reads the data member State QNetworkReplyHttpImplPrivate::state
+    return QNetworkReplyPrivate.State(self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate5state',
+    ))
+
+  @statusCode.GET
+  def _getStatusCode(self) -> int:
+    """
+    Reads Qt's data member 'int QNetworkReplyHttpImplPrivate::statusCode'.
+    """
+    #  reads the data member int QNetworkReplyHttpImplPrivate::statusCode
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate10statusCode',
+    )
+
+  @reasonPhrase.GET
+  def _getReasonPhrase(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QNetworkReplyHttpImplPrivate::reasonPhrase'.
+    """
+    #  reads the data member QString
+    #      QNetworkReplyHttpImplPrivate::reasonPhrase
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate12reasonPhrase',
+    )
+
+  @uploadByteDevicePosition.GET
+  def _getUploadByteDevicePosition(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNetworkReplyHttpImplPrivate::uploadByteDevicePosition'.
+    """
+    #  reads the data member qint64
+    #      QNetworkReplyHttpImplPrivate::uploadByteDevicePosition
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate24uploadByteDevicePositio'
+        'n',
+    )
+
+  @uploadDeviceChoking.GET
+  def _getUploadDeviceChoking(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNetworkReplyHttpImplPrivate::uploadDeviceChoking'.
+    """
+    #  reads the data member bool
+    #      QNetworkReplyHttpImplPrivate::uploadDeviceChoking
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate19uploadDeviceChoking',
+    )
+
+  @outgoingData.GET
+  def _getOutgoingData(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice *
+    QNetworkReplyHttpImplPrivate::outgoingData'.
+    """
+    #  reads the data member QIODevice *
+    #      QNetworkReplyHttpImplPrivate::outgoingData
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate12outgoingData',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @bytesUploaded.GET
+  def _getBytesUploaded(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNetworkReplyHttpImplPrivate::bytesUploaded'.
+    """
+    #  reads the data member qint64
+    #      QNetworkReplyHttpImplPrivate::bytesUploaded
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate13bytesUploaded',
+    )
+
+  @cacheLoadDevice.GET
+  def _getCacheLoadDevice(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice *
+    QNetworkReplyHttpImplPrivate::cacheLoadDevice'.
+    """
+    #  reads the data member QIODevice *
+    #      QNetworkReplyHttpImplPrivate::cacheLoadDevice
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate15cacheLoadDevice',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @loadingFromCache.GET
+  def _getLoadingFromCache(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNetworkReplyHttpImplPrivate::loadingFromCache'.
+    """
+    #  reads the data member bool
+    #      QNetworkReplyHttpImplPrivate::loadingFromCache
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate16loadingFromCache',
+    )
+
+  @cacheSaveDevice.GET
+  def _getCacheSaveDevice(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice *
+    QNetworkReplyHttpImplPrivate::cacheSaveDevice'.
+    """
+    #  reads the data member QIODevice *
+    #      QNetworkReplyHttpImplPrivate::cacheSaveDevice
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate15cacheSaveDevice',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @cacheEnabled.GET
+  def _getCacheEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QNetworkReplyHttpImplPrivate::cacheEnabled'.
+    """
+    #  reads the data member bool QNetworkReplyHttpImplPrivate::cacheEnabled
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate12cacheEnabled',
+    )
+
+  @urlForLastAuthentication.GET
+  def _getUrlForLastAuthentication(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    QNetworkReplyHttpImplPrivate::urlForLastAuthentication' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QNetworkReplyHttpImplPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl
+    #      QNetworkReplyHttpImplPrivate::urlForLastAuthentication
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate24urlForLastAuthenticatio'
+        'n',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @lastProxyAuthentication.GET
+  def _getLastProxyAuthentication(self) -> QNetworkProxy:
+    """
+    Reads Qt's data member 'QNetworkProxy
+    QNetworkReplyHttpImplPrivate::lastProxyAuthentication' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QNetworkReplyHttpImplPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QNetworkProxy
+    #      QNetworkReplyHttpImplPrivate::lastProxyAuthentication
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate23lastProxyAuthentication',
+    )
+    from . import QNetworkProxy
+    return QNetworkProxy._cuteInside(address, self)
+
+  @resumeOffset.GET
+  def _getResumeOffset(self) -> int:
+    """
+    Reads Qt's data member 'quint64
+    QNetworkReplyHttpImplPrivate::resumeOffset'.
+    """
+    #  reads the data member quint64
+    #      QNetworkReplyHttpImplPrivate::resumeOffset
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate12resumeOffset',
+    )
+
+  @bytesDownloaded.GET
+  def _getBytesDownloaded(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNetworkReplyHttpImplPrivate::bytesDownloaded'.
+    """
+    #  reads the data member qint64
+    #      QNetworkReplyHttpImplPrivate::bytesDownloaded
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate15bytesDownloaded',
+    )
+
+  @bytesBuffered.GET
+  def _getBytesBuffered(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNetworkReplyHttpImplPrivate::bytesBuffered'.
+    """
+    #  reads the data member qint64
+    #      QNetworkReplyHttpImplPrivate::bytesBuffered
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate13bytesBuffered',
+    )
+
+  @lastReadyReadEmittedSize.GET
+  def _getLastReadyReadEmittedSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNetworkReplyHttpImplPrivate::lastReadyReadEmittedSize'.
+    """
+    #  reads the data member qint64
+    #      QNetworkReplyHttpImplPrivate::lastReadyReadEmittedSize
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate24lastReadyReadEmittedSiz'
+        'e',
+    )
+
+  @transferTimeout.GET
+  def _getTransferTimeout(self) -> Optional[QTimer]:
+    """
+    Reads Qt's data member 'QTimer *
+    QNetworkReplyHttpImplPrivate::transferTimeout'.
+    """
+    #  reads the data member QTimer *
+    #      QNetworkReplyHttpImplPrivate::transferTimeout
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate15transferTimeout',
+    )
+    from ..QtCore import QTimer
+    return QTimer._cuteAt(address)
+
+  @downloadBufferReadPosition.GET
+  def _getDownloadBufferReadPosition(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNetworkReplyHttpImplPrivate::downloadBufferReadPosition'.
+    """
+    #  reads the data member qint64
+    #      QNetworkReplyHttpImplPrivate::downloadBufferReadPosition
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate26downloadBufferReadPosit'
+        'ion',
+    )
+
+  @downloadBufferCurrentSize.GET
+  def _getDownloadBufferCurrentSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNetworkReplyHttpImplPrivate::downloadBufferCurrentSize'.
+    """
+    #  reads the data member qint64
+    #      QNetworkReplyHttpImplPrivate::downloadBufferCurrentSize
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate25downloadBufferCurrentSi'
+        'ze',
+    )
+
+  @pendingIgnoreAllSslErrors.GET
+  def _getPendingIgnoreAllSslErrors(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNetworkReplyHttpImplPrivate::pendingIgnoreAllSslErrors'.
+    """
+    #  reads the data member bool
+    #      QNetworkReplyHttpImplPrivate::pendingIgnoreAllSslErrors
+    return self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate25pendingIgnoreAllSslErro'
+        'rs',
+    )
+
+  @pendingIgnoreSslErrorsList.GET
+  def _getPendingIgnoreSslErrorsList(self) -> QList[QSslError]:
+    """
+    Reads Qt's data member 'QList<QSslError>
+    QNetworkReplyHttpImplPrivate::pendingIgnoreSslErrorsList' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QNetworkReplyHttpImplPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QSslError>
+    #      QNetworkReplyHttpImplPrivate::pendingIgnoreSslErrorsList
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate26pendingIgnoreSslErrorsL'
+        'ist',
+    )
+    from . import QSslError
+    return QList[QSslError]._cuteInside(address, self)
+
+  @redirectRequest.GET
+  def _getRedirectRequest(self) -> QNetworkRequest:
+    """
+    Reads Qt's data member 'QNetworkRequest
+    QNetworkReplyHttpImplPrivate::redirectRequest' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QNetworkReplyHttpImplPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QNetworkRequest
+    #      QNetworkReplyHttpImplPrivate::redirectRequest
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkReplyHttpImplPrivate15redirectRequest',
+    )
+    return QNetworkRequest._cuteInside(address, self)
 
   def isCachingEnabled(self) -> bool:
     """
@@ -230,6 +635,441 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @manager.SET
+  def _setManager(self, value: QNetworkAccessManager) -> None:
+    """
+    Writes Qt's data member 'QNetworkAccessManager *
+    QNetworkReplyHttpImplPrivate::manager'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QNetworkAccessManager, NoneType)):
+      raise TypeException('manager', value, QNetworkAccessManager, NoneType)
+    #  writes the data member QNetworkAccessManager *
+    #      QNetworkReplyHttpImplPrivate::manager
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate7manager',
+        self._addressOf(value),
+    )
+
+  @managerPrivate.SET
+  def _setManagerPrivate(self, value: QNetworkAccessManagerPrivate) -> None:
+    """
+    Writes Qt's data member 'QNetworkAccessManagerPrivate *
+    QNetworkReplyHttpImplPrivate::managerPrivate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QNetworkAccessManagerPrivate
+    if not isinstance(value, (QNetworkAccessManagerPrivate, NoneType)):
+      raise TypeException(
+          'managerPrivate', value, QNetworkAccessManagerPrivate, NoneType)
+    #  writes the data member QNetworkAccessManagerPrivate *
+    #      QNetworkReplyHttpImplPrivate::managerPrivate
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate14managerPrivate',
+        self._addressOf(value),
+    )
+
+  @httpRequest.SET
+  def _setHttpRequest(self, value: QHttpNetworkRequest) -> None:
+    """
+    Writes Qt's data member 'QHttpNetworkRequest
+    QNetworkReplyHttpImplPrivate::httpRequest'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QHttpNetworkRequest):
+      raise TypeException('httpRequest', value, QHttpNetworkRequest)
+    #  writes the data member QHttpNetworkRequest
+    #      QNetworkReplyHttpImplPrivate::httpRequest
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate11httpRequest',
+        self._valueOf(value),
+    )
+
+  @synchronous.SET
+  def _setSynchronous(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QNetworkReplyHttpImplPrivate::synchronous'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('synchronous', value, bool)
+    #  writes the data member bool QNetworkReplyHttpImplPrivate::synchronous
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate11synchronous', value,
+    )
+
+  @state.SET
+  def _setState(self, value: QNetworkReplyPrivate.State) -> None:
+    """
+    Writes Qt's data member 'QNetworkReplyPrivate::State
+    QNetworkReplyHttpImplPrivate::state'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QNetworkReplyPrivate.State):
+      raise TypeException('state', value, QNetworkReplyPrivate.State)
+    #  writes the data member State QNetworkReplyHttpImplPrivate::state
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate5state', value.value,
+    )
+
+  @statusCode.SET
+  def _setStatusCode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QNetworkReplyHttpImplPrivate::statusCode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('statusCode', value, int)
+    #  writes the data member int QNetworkReplyHttpImplPrivate::statusCode
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate10statusCode', value,
+    )
+
+  @reasonPhrase.SET
+  def _setReasonPhrase(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QNetworkReplyHttpImplPrivate::reasonPhrase'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('reasonPhrase', value, str)
+    #  writes the data member QString
+    #      QNetworkReplyHttpImplPrivate::reasonPhrase
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate12reasonPhrase', value,
+    )
+
+  @uploadByteDevicePosition.SET
+  def _setUploadByteDevicePosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNetworkReplyHttpImplPrivate::uploadByteDevicePosition'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('uploadByteDevicePosition', value, int)
+    #  writes the data member qint64
+    #      QNetworkReplyHttpImplPrivate::uploadByteDevicePosition
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate24uploadByteDevicePositio'
+        'n',
+        value,
+    )
+
+  @uploadDeviceChoking.SET
+  def _setUploadDeviceChoking(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNetworkReplyHttpImplPrivate::uploadDeviceChoking'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('uploadDeviceChoking', value, bool)
+    #  writes the data member bool
+    #      QNetworkReplyHttpImplPrivate::uploadDeviceChoking
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate19uploadDeviceChoking',
+        value,
+    )
+
+  @outgoingData.SET
+  def _setOutgoingData(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice *
+    QNetworkReplyHttpImplPrivate::outgoingData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('outgoingData', value, QIODevice, NoneType)
+    #  writes the data member QIODevice *
+    #      QNetworkReplyHttpImplPrivate::outgoingData
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate12outgoingData',
+        self._addressOf(value),
+    )
+
+  @bytesUploaded.SET
+  def _setBytesUploaded(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNetworkReplyHttpImplPrivate::bytesUploaded'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bytesUploaded', value, int)
+    #  writes the data member qint64
+    #      QNetworkReplyHttpImplPrivate::bytesUploaded
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate13bytesUploaded', value,
+    )
+
+  @cacheLoadDevice.SET
+  def _setCacheLoadDevice(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice *
+    QNetworkReplyHttpImplPrivate::cacheLoadDevice'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('cacheLoadDevice', value, QIODevice, NoneType)
+    #  writes the data member QIODevice *
+    #      QNetworkReplyHttpImplPrivate::cacheLoadDevice
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate15cacheLoadDevice',
+        self._addressOf(value),
+    )
+
+  @loadingFromCache.SET
+  def _setLoadingFromCache(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNetworkReplyHttpImplPrivate::loadingFromCache'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('loadingFromCache', value, bool)
+    #  writes the data member bool
+    #      QNetworkReplyHttpImplPrivate::loadingFromCache
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate16loadingFromCache', value,
+    )
+
+  @cacheSaveDevice.SET
+  def _setCacheSaveDevice(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice *
+    QNetworkReplyHttpImplPrivate::cacheSaveDevice'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('cacheSaveDevice', value, QIODevice, NoneType)
+    #  writes the data member QIODevice *
+    #      QNetworkReplyHttpImplPrivate::cacheSaveDevice
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate15cacheSaveDevice',
+        self._addressOf(value),
+    )
+
+  @cacheEnabled.SET
+  def _setCacheEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNetworkReplyHttpImplPrivate::cacheEnabled'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cacheEnabled', value, bool)
+    #  writes the data member bool QNetworkReplyHttpImplPrivate::cacheEnabled
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate12cacheEnabled', value,
+    )
+
+  @urlForLastAuthentication.SET
+  def _setUrlForLastAuthentication(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    QNetworkReplyHttpImplPrivate::urlForLastAuthentication'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('urlForLastAuthentication', value, QUrl)
+    #  writes the data member QUrl
+    #      QNetworkReplyHttpImplPrivate::urlForLastAuthentication
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate24urlForLastAuthenticatio'
+        'n',
+        self._valueOf(value),
+    )
+
+  @lastProxyAuthentication.SET
+  def _setLastProxyAuthentication(self, value: QNetworkProxy) -> None:
+    """
+    Writes Qt's data member 'QNetworkProxy
+    QNetworkReplyHttpImplPrivate::lastProxyAuthentication'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QNetworkProxy
+    if not isinstance(value, QNetworkProxy):
+      raise TypeException('lastProxyAuthentication', value, QNetworkProxy)
+    #  writes the data member QNetworkProxy
+    #      QNetworkReplyHttpImplPrivate::lastProxyAuthentication
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate23lastProxyAuthentication',
+        self._valueOf(value),
+    )
+
+  @resumeOffset.SET
+  def _setResumeOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64
+    QNetworkReplyHttpImplPrivate::resumeOffset'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('resumeOffset', value, int)
+    #  writes the data member quint64
+    #      QNetworkReplyHttpImplPrivate::resumeOffset
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate12resumeOffset', value,
+    )
+
+  @bytesDownloaded.SET
+  def _setBytesDownloaded(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNetworkReplyHttpImplPrivate::bytesDownloaded'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bytesDownloaded', value, int)
+    #  writes the data member qint64
+    #      QNetworkReplyHttpImplPrivate::bytesDownloaded
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate15bytesDownloaded', value,
+    )
+
+  @bytesBuffered.SET
+  def _setBytesBuffered(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNetworkReplyHttpImplPrivate::bytesBuffered'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bytesBuffered', value, int)
+    #  writes the data member qint64
+    #      QNetworkReplyHttpImplPrivate::bytesBuffered
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate13bytesBuffered', value,
+    )
+
+  @lastReadyReadEmittedSize.SET
+  def _setLastReadyReadEmittedSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNetworkReplyHttpImplPrivate::lastReadyReadEmittedSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastReadyReadEmittedSize', value, int)
+    #  writes the data member qint64
+    #      QNetworkReplyHttpImplPrivate::lastReadyReadEmittedSize
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate24lastReadyReadEmittedSiz'
+        'e',
+        value,
+    )
+
+  @transferTimeout.SET
+  def _setTransferTimeout(self, value: QTimer) -> None:
+    """
+    Writes Qt's data member 'QTimer *
+    QNetworkReplyHttpImplPrivate::transferTimeout'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTimer
+    if not isinstance(value, (QTimer, NoneType)):
+      raise TypeException('transferTimeout', value, QTimer, NoneType)
+    #  writes the data member QTimer *
+    #      QNetworkReplyHttpImplPrivate::transferTimeout
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate15transferTimeout',
+        self._addressOf(value),
+    )
+
+  @downloadBufferReadPosition.SET
+  def _setDownloadBufferReadPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNetworkReplyHttpImplPrivate::downloadBufferReadPosition'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('downloadBufferReadPosition', value, int)
+    #  writes the data member qint64
+    #      QNetworkReplyHttpImplPrivate::downloadBufferReadPosition
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate26downloadBufferReadPosit'
+        'ion',
+        value,
+    )
+
+  @downloadBufferCurrentSize.SET
+  def _setDownloadBufferCurrentSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNetworkReplyHttpImplPrivate::downloadBufferCurrentSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('downloadBufferCurrentSize', value, int)
+    #  writes the data member qint64
+    #      QNetworkReplyHttpImplPrivate::downloadBufferCurrentSize
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate25downloadBufferCurrentSi'
+        'ze',
+        value,
+    )
+
+  @pendingIgnoreAllSslErrors.SET
+  def _setPendingIgnoreAllSslErrors(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNetworkReplyHttpImplPrivate::pendingIgnoreAllSslErrors'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pendingIgnoreAllSslErrors', value, bool)
+    #  writes the data member bool
+    #      QNetworkReplyHttpImplPrivate::pendingIgnoreAllSslErrors
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate25pendingIgnoreAllSslErro'
+        'rs',
+        value,
+    )
+
+  @pendingIgnoreSslErrorsList.SET
+  def _setPendingIgnoreSslErrorsList(self, value: QList[QSslError]) -> None:
+    """
+    Writes Qt's data member 'QList<QSslError>
+    QNetworkReplyHttpImplPrivate::pendingIgnoreSslErrorsList'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QSslError
+    if isinstance(value, (list, tuple)):
+      value = QList[QSslError](value)
+    if not isinstance(value, QList[QSslError]):
+      raise TypeException(
+          'pendingIgnoreSslErrorsList', value, QList[QSslError])
+    #  writes the data member QList<QSslError>
+    #      QNetworkReplyHttpImplPrivate::pendingIgnoreSslErrorsList
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate26pendingIgnoreSslErrorsL'
+        'ist',
+        self._valueOf(value),
+    )
+
+  @redirectRequest.SET
+  def _setRedirectRequest(self, value: QNetworkRequest) -> None:
+    """
+    Writes Qt's data member 'QNetworkRequest
+    QNetworkReplyHttpImplPrivate::redirectRequest'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QNetworkRequest):
+      raise TypeException('redirectRequest', value, QNetworkRequest)
+    #  writes the data member QNetworkRequest
+    #      QNetworkReplyHttpImplPrivate::redirectRequest
+    self.uglySide.call(
+        'ritual_set_28QNetworkReplyHttpImplPrivate15redirectRequest',
+        self._valueOf(value),
+    )
 
   @overload(bool)
   def setCachingEnabled(self, enable: bool) -> None:

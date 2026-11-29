@@ -16,10 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
+from ..QtCore import Qt
 
 
 class QStyleOptionToolBar(CuteMixin, metaclass=MetaCute):
@@ -35,7 +38,10 @@ class QStyleOptionToolBar(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQC2::QStyleOptionToolBar yet. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQC2::QStyleOptionToolBar that Python can read are attributes, 6 in all:
+  'positionOfLine', 'positionWithinLine', 'toolBarArea', 'features',
+  'lineWidth', 'midLineWidth'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -132,6 +138,17 @@ class QStyleOptionToolBar(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QStyleOptionToolBar, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  positionOfLine = Field()
+  positionWithinLine = Field()
+  toolBarArea = Field()
+  features = Field()
+  lineWidth = Field()
+  midLineWidth = Field()
 
   #  Virtual Variables
 
@@ -139,9 +156,167 @@ class QStyleOptionToolBar(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @positionOfLine.GET
+  def _getPositionOfLine(self) -> ToolBarPosition:
+    """
+    Reads Qt's data member 'QQC2::QStyleOptionToolBar::ToolBarPosition
+    QQC2::QStyleOptionToolBar::positionOfLine'.
+    """
+    #  reads the data member ToolBarPosition
+    #      QQC2::QStyleOptionToolBar::positionOfLine
+    return QStyleOptionToolBar.ToolBarPosition(self.uglySide.call(
+        'ritual_get_4QQC219QStyleOptionToolBar14positionOfLine',
+    ))
+
+  @positionWithinLine.GET
+  def _getPositionWithinLine(self) -> ToolBarPosition:
+    """
+    Reads Qt's data member 'QQC2::QStyleOptionToolBar::ToolBarPosition
+    QQC2::QStyleOptionToolBar::positionWithinLine'.
+    """
+    #  reads the data member ToolBarPosition
+    #      QQC2::QStyleOptionToolBar::positionWithinLine
+    return QStyleOptionToolBar.ToolBarPosition(self.uglySide.call(
+        'ritual_get_4QQC219QStyleOptionToolBar18positionWithinLine',
+    ))
+
+  @toolBarArea.GET
+  def _getToolBarArea(self) -> Qt.ToolBarArea:
+    """
+    Reads Qt's data member 'Qt::ToolBarArea
+    QQC2::QStyleOptionToolBar::toolBarArea'.
+    """
+    #  reads the data member Qt::ToolBarArea
+    #      QQC2::QStyleOptionToolBar::toolBarArea
+    return Qt.ToolBarArea(self.uglySide.call(
+        'ritual_get_4QQC219QStyleOptionToolBar11toolBarArea',
+    ))
+
+  @features.GET
+  def _getFeatures(self) -> ToolBarFeatures:
+    """
+    Reads Qt's data member 'QQC2::QStyleOptionToolBar::ToolBarFeatures
+    QQC2::QStyleOptionToolBar::features'.
+    """
+    #  reads the data member ToolBarFeatures
+    #      QQC2::QStyleOptionToolBar::features
+    return QStyleOptionToolBar.ToolBarFeatures(self.uglySide.call(
+        'ritual_get_4QQC219QStyleOptionToolBar8features',
+    ))
+
+  @lineWidth.GET
+  def _getLineWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QQC2::QStyleOptionToolBar::lineWidth'.
+    """
+    #  reads the data member int QQC2::QStyleOptionToolBar::lineWidth
+    return self.uglySide.call(
+        'ritual_get_4QQC219QStyleOptionToolBar9lineWidth',
+    )
+
+  @midLineWidth.GET
+  def _getMidLineWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QQC2::QStyleOptionToolBar::midLineWidth'.
+    """
+    #  reads the data member int QQC2::QStyleOptionToolBar::midLineWidth
+    return self.uglySide.call(
+        'ritual_get_4QQC219QStyleOptionToolBar12midLineWidth',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @positionOfLine.SET
+  def _setPositionOfLine(self, value: ToolBarPosition) -> None:
+    """
+    Writes Qt's data member 'QQC2::QStyleOptionToolBar::ToolBarPosition
+    QQC2::QStyleOptionToolBar::positionOfLine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionToolBar.ToolBarPosition):
+      raise TypeException(
+          'positionOfLine', value, QStyleOptionToolBar.ToolBarPosition)
+    #  writes the data member ToolBarPosition
+    #      QQC2::QStyleOptionToolBar::positionOfLine
+    self.uglySide.call(
+        'ritual_set_4QQC219QStyleOptionToolBar14positionOfLine', value.value,
+    )
+
+  @positionWithinLine.SET
+  def _setPositionWithinLine(self, value: ToolBarPosition) -> None:
+    """
+    Writes Qt's data member 'QQC2::QStyleOptionToolBar::ToolBarPosition
+    QQC2::QStyleOptionToolBar::positionWithinLine'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionToolBar.ToolBarPosition):
+      raise TypeException(
+          'positionWithinLine', value, QStyleOptionToolBar.ToolBarPosition)
+    #  writes the data member ToolBarPosition
+    #      QQC2::QStyleOptionToolBar::positionWithinLine
+    self.uglySide.call(
+        'ritual_set_4QQC219QStyleOptionToolBar18positionWithinLine',
+        value.value,
+    )
+
+  @toolBarArea.SET
+  def _setToolBarArea(self, value: Qt.ToolBarArea) -> None:
+    """
+    Writes Qt's data member 'Qt::ToolBarArea
+    QQC2::QStyleOptionToolBar::toolBarArea'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.ToolBarArea):
+      raise TypeException('toolBarArea', value, Qt.ToolBarArea)
+    #  writes the data member Qt::ToolBarArea
+    #      QQC2::QStyleOptionToolBar::toolBarArea
+    self.uglySide.call(
+        'ritual_set_4QQC219QStyleOptionToolBar11toolBarArea', value.value,
+    )
+
+  @features.SET
+  def _setFeatures(self, value: ToolBarFeatures) -> None:
+    """
+    Writes Qt's data member 'QQC2::QStyleOptionToolBar::ToolBarFeatures
+    QQC2::QStyleOptionToolBar::features'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionToolBar.ToolBarFeatures):
+      raise TypeException(
+          'features', value, QStyleOptionToolBar.ToolBarFeatures)
+    #  writes the data member ToolBarFeatures
+    #      QQC2::QStyleOptionToolBar::features
+    self.uglySide.call(
+        'ritual_set_4QQC219QStyleOptionToolBar8features', value.value,
+    )
+
+  @lineWidth.SET
+  def _setLineWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQC2::QStyleOptionToolBar::lineWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lineWidth', value, int)
+    #  writes the data member int QQC2::QStyleOptionToolBar::lineWidth
+    self.uglySide.call(
+        'ritual_set_4QQC219QStyleOptionToolBar9lineWidth', value,
+    )
+
+  @midLineWidth.SET
+  def _setMidLineWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQC2::QStyleOptionToolBar::midLineWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('midLineWidth', value, int)
+    #  writes the data member int QQC2::QStyleOptionToolBar::midLineWidth
+    self.uglySide.call(
+        'ritual_set_4QQC219QStyleOptionToolBar12midLineWidth', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +325,18 @@ class QStyleOptionToolBar(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionToolBar:
+    """
+    Gives a new QQC2::QStyleOptionToolBar made by Qt's copy constructor: a
+    C++ QQC2::QStyleOptionToolBar of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QStyleOptionToolBar(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionToolBar:
+    """As '__copy__': C++ copies a QQC2::QStyleOptionToolBar whole."""
+    return QStyleOptionToolBar(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,16 +54,19 @@ class QHelpCollectionHandler(QObject):
   -----------
 
   Every function of Qt's QHelpCollectionHandler that has a ritual and that
-  Python can call so far, 27 names in all: 'metaObject', 'collectionFile',
+  Python can call so far, 28 names in all: 'metaObject', 'collectionFile',
   'customFilters', 'filterAttributes', 'filters', 'availableComponents',
   'availableVersions', 'namespaceToVersion', 'filterData', 'setFilterData',
-  'removeFilter', 'registeredDocumentation', 'customValue',
-  'registerComponent', 'registerVersion', 'setReadOnly', 'buildQUrl',
-  'error', 'namespaceVersion', 'createTables', 'closeDB',
+  'removeFilter', 'registeredDocumentation', 'registeredDocumentations',
+  'customValue', 'registerComponent', 'registerVersion', 'setReadOnly',
+  'buildQUrl', 'error', 'namespaceVersion', 'createTables', 'closeDB',
   'recreateIndexAndNamespaceFilterTables', 'unregisterIndexTable',
   'absoluteDocPath', 'isTimeStampCorrect', 'hasTimeStampInfo', 'execVacuum'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QHelpCollectionHandler that
+  Python can read are attributes, 4 in all: 'm_collectionFile',
+  'm_connectionName', 'm_vacuumScheduled', 'm_readOnly'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,8 +80,6 @@ class QHelpCollectionHandler(QObject):
   - Qt's 'QMap<QString, QString>
     QHelpCollectionHandler::namespaceToComponent() const': gives a type
     Python has no way to take yet.
-  - Qt's 'FileInfoList QHelpCollectionHandler::registeredDocumentations()
-    const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -107,9 +111,9 @@ class QHelpCollectionHandler(QObject):
     'namespacesForFilter', 'openCollectionFile', 'registerDocumentation',
     'registerFileAttributeSets', 'registerFilterAttributes',
     'registerIndexAndNamespaceFilterTables', 'registerIndexTable',
-    'registerNamespace', 'registerVirtualFolder', 'registeredDocumentations',
-    'removeCustomFilter', 'removeCustomValue', 'scheduleVacuum',
-    'setCustomValue', 'unregisterDocumentation', holds a function that raises
+    'registerNamespace', 'registerVirtualFolder', 'removeCustomFilter',
+    'removeCustomValue', 'scheduleVacuum', 'setCustomValue',
+    'unregisterDocumentation', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -130,9 +134,11 @@ class QHelpCollectionHandler(QObject):
     What exists
     -----------
 
-    No function of Qt's QHelpCollectionHandler::ContentsData yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QHelpCollectionHandler::ContentsData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QHelpCollectionHandler::ContentsData that Python can read are attributes,
+    3 in all: 'namespaceName', 'folderName', 'contentsList'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -179,6 +185,15 @@ class QHelpCollectionHandler(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QHelpCollectionHandler::ContentsData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    namespaceName = Field()
+    folderName = Field()
+    contentsList = Field()
 
     #  Virtual Variables
 
@@ -186,9 +201,101 @@ class QHelpCollectionHandler(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @namespaceName.GET
+    def _getNamespaceName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QHelpCollectionHandler::ContentsData::namespaceName'.
+      """
+      #  reads the data member QString
+      #      QHelpCollectionHandler::ContentsData::namespaceName
+      return self.uglySide.call(
+          'ritual_get_22QHelpCollectionHandler12ContentsData13namespaceName',
+      )
+
+    @folderName.GET
+    def _getFolderName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QHelpCollectionHandler::ContentsData::folderName'.
+      """
+      #  reads the data member QString
+      #      QHelpCollectionHandler::ContentsData::folderName
+      return self.uglySide.call(
+          'ritual_get_22QHelpCollectionHandler12ContentsData10folderName',
+      )
+
+    @contentsList.GET
+    def _getContentsList(self) -> QList[QByteArray]:
+      """
+      Reads Qt's data member 'QList<QByteArray>
+      QHelpCollectionHandler::ContentsData::contentsList' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QHelpCollectionHandler::ContentsData. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QList<QByteArray>
+      #      QHelpCollectionHandler::ContentsData::contentsList
+      address = self.uglySide.call(
+          'ritual_get_22QHelpCollectionHandler12ContentsData12contentsList',
+      )
+      from ..QtCore import QByteArray
+      return QList[QByteArray]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @namespaceName.SET
+    def _setNamespaceName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QHelpCollectionHandler::ContentsData::namespaceName'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('namespaceName', value, str)
+      #  writes the data member QString
+      #      QHelpCollectionHandler::ContentsData::namespaceName
+      self.uglySide.call(
+          'ritual_set_22QHelpCollectionHandler12ContentsData13namespaceName',
+          value,
+      )
+
+    @folderName.SET
+    def _setFolderName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QHelpCollectionHandler::ContentsData::folderName'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('folderName', value, str)
+      #  writes the data member QString
+      #      QHelpCollectionHandler::ContentsData::folderName
+      self.uglySide.call(
+          'ritual_set_22QHelpCollectionHandler12ContentsData10folderName',
+          value,
+      )
+
+    @contentsList.SET
+    def _setContentsList(self, value: QList[QByteArray]) -> None:
+      """
+      Writes Qt's data member 'QList<QByteArray>
+      QHelpCollectionHandler::ContentsData::contentsList'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if isinstance(value, (list, tuple)):
+        value = QList[QByteArray](value)
+      if not isinstance(value, QList[QByteArray]):
+        raise TypeException('contentsList', value, QList[QByteArray])
+      #  writes the data member QList<QByteArray>
+      #      QHelpCollectionHandler::ContentsData::contentsList
+      self.uglySide.call(
+          'ritual_set_22QHelpCollectionHandler12ContentsData12contentsList',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,9 +305,63 @@ class QHelpCollectionHandler(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ContentsData:
+      """
+      Gives a new QHelpCollectionHandler::ContentsData made by Qt's copy
+      constructor: a C++ QHelpCollectionHandler::ContentsData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QHelpCollectionHandler.ContentsData(self)
+
+    def __deepcopy__(self, memo: dict) -> ContentsData:
+      """As '__copy__': C++ copies a QHelpCollectionHandler::ContentsData whole."""
+      return QHelpCollectionHandler.ContentsData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHelpCollectionHandler::ContentsData::ContentsData()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhelpcollectionhandler-contentsdata.html
+      """
+      #  QHelpCollectionHandler::ContentsData::ContentsData()
+      self._noteCreation(
+          QHelpCollectionHandler.ContentsData, lambda: Rituals.call(
+              'ritual_ZN22QHelpCollectionHandler12ContentsDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QHelpCollectionHandler.ContentsData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHelpCollectionHandler::ContentsData::ContentsData(const
+      QHelpCollectionHandler::ContentsData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhelpcollectionhandler-contentsdata.html
+
+      Parameters
+      ----------
+
+      other : QHelpCollectionHandler.ContentsData
+        Passed on as a value: Qt reads the C++
+        QHelpCollectionHandler::ContentsData, which stays Python's own.
+      """
+      #  QHelpCollectionHandler::ContentsData::ContentsData(const
+      #      QHelpCollectionHandler::ContentsData &other)
+      self._noteCreation(
+          QHelpCollectionHandler.ContentsData, lambda: Rituals.call(
+              'ritual_ZN22QHelpCollectionHandler12ContentsDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,6 +383,19 @@ class QHelpCollectionHandler(QObject):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QHelpCollectionHandler::ContentsData>': the list of
+  #  QHelpCollectionHandler::ContentsData, which 'QList[ContentsData]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QHelpCollectionHandler::ContentsData.
+  QList.createKind(
+      ContentsData, 'value',
+      make='ritual_list_make_QHelpCollectionHandler__ContentsData',
+      add='ritual_list_add_QHelpCollectionHandler__ContentsData',
+      size='ritual_list_size_QHelpCollectionHandler__ContentsData',
+      at='ritual_list_at_QHelpCollectionHandler__ContentsData',
+      drop='ritual_list_drop_QHelpCollectionHandler__ContentsData',
+  )
+
   class FileInfo(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QHelpCollectionHandler::FileInfo: a plain Python
@@ -235,9 +409,11 @@ class QHelpCollectionHandler(QObject):
     What exists
     -----------
 
-    No function of Qt's QHelpCollectionHandler::FileInfo yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QHelpCollectionHandler::FileInfo yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QHelpCollectionHandler::FileInfo that Python can read are attributes, 3
+    in all: 'fileName', 'folderName', 'namespaceName'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -283,6 +459,15 @@ class QHelpCollectionHandler(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QHelpCollectionHandler::FileInfo, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    fileName = Field()
+    folderName = Field()
+    namespaceName = Field()
 
     #  Virtual Variables
 
@@ -290,9 +475,91 @@ class QHelpCollectionHandler(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @fileName.GET
+    def _getFileName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QHelpCollectionHandler::FileInfo::fileName'.
+      """
+      #  reads the data member QString
+      #      QHelpCollectionHandler::FileInfo::fileName
+      return self.uglySide.call(
+          'ritual_get_22QHelpCollectionHandler8FileInfo8fileName',
+      )
+
+    @folderName.GET
+    def _getFolderName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QHelpCollectionHandler::FileInfo::folderName'.
+      """
+      #  reads the data member QString
+      #      QHelpCollectionHandler::FileInfo::folderName
+      return self.uglySide.call(
+          'ritual_get_22QHelpCollectionHandler8FileInfo10folderName',
+      )
+
+    @namespaceName.GET
+    def _getNamespaceName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QHelpCollectionHandler::FileInfo::namespaceName'.
+      """
+      #  reads the data member QString
+      #      QHelpCollectionHandler::FileInfo::namespaceName
+      return self.uglySide.call(
+          'ritual_get_22QHelpCollectionHandler8FileInfo13namespaceName',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @fileName.SET
+    def _setFileName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QHelpCollectionHandler::FileInfo::fileName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('fileName', value, str)
+      #  writes the data member QString
+      #      QHelpCollectionHandler::FileInfo::fileName
+      self.uglySide.call(
+          'ritual_set_22QHelpCollectionHandler8FileInfo8fileName', value,
+      )
+
+    @folderName.SET
+    def _setFolderName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QHelpCollectionHandler::FileInfo::folderName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('folderName', value, str)
+      #  writes the data member QString
+      #      QHelpCollectionHandler::FileInfo::folderName
+      self.uglySide.call(
+          'ritual_set_22QHelpCollectionHandler8FileInfo10folderName', value,
+      )
+
+    @namespaceName.SET
+    def _setNamespaceName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QHelpCollectionHandler::FileInfo::namespaceName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('namespaceName', value, str)
+      #  writes the data member QString
+      #      QHelpCollectionHandler::FileInfo::namespaceName
+      self.uglySide.call(
+          'ritual_set_22QHelpCollectionHandler8FileInfo13namespaceName',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,9 +569,63 @@ class QHelpCollectionHandler(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> FileInfo:
+      """
+      Gives a new QHelpCollectionHandler::FileInfo made by Qt's copy
+      constructor: a C++ QHelpCollectionHandler::FileInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QHelpCollectionHandler.FileInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> FileInfo:
+      """As '__copy__': C++ copies a QHelpCollectionHandler::FileInfo whole."""
+      return QHelpCollectionHandler.FileInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHelpCollectionHandler::FileInfo::FileInfo()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhelpcollectionhandler-fileinfo.html#FileInfo
+      """
+      #  QHelpCollectionHandler::FileInfo::FileInfo()
+      self._noteCreation(
+          QHelpCollectionHandler.FileInfo, lambda: Rituals.call(
+              'ritual_ZN22QHelpCollectionHandler8FileInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QHelpCollectionHandler.FileInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHelpCollectionHandler::FileInfo::FileInfo(const
+      QHelpCollectionHandler::FileInfo &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhelpcollectionhandler-fileinfo.html#FileInfo
+
+      Parameters
+      ----------
+
+      other : QHelpCollectionHandler.FileInfo
+        Passed on as a value: Qt reads the C++
+        QHelpCollectionHandler::FileInfo, which stays Python's own.
+      """
+      #  QHelpCollectionHandler::FileInfo::FileInfo(const
+      #      QHelpCollectionHandler::FileInfo &other)
+      self._noteCreation(
+          QHelpCollectionHandler.FileInfo, lambda: Rituals.call(
+              'ritual_ZN22QHelpCollectionHandler8FileInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,9 +660,11 @@ class QHelpCollectionHandler(QObject):
     What exists
     -----------
 
-    No function of Qt's QHelpCollectionHandler::TimeStamp yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QHelpCollectionHandler::TimeStamp yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QHelpCollectionHandler::TimeStamp that Python can read are attributes, 5
+    in all: 'namespaceId', 'folderId', 'fileName', 'size', 'timeStamp'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -387,6 +710,17 @@ class QHelpCollectionHandler(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QHelpCollectionHandler::TimeStamp, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    namespaceId = Field()
+    folderId = Field()
+    fileName = Field()
+    size = Field()
+    timeStamp = Field()
 
     #  Virtual Variables
 
@@ -394,9 +728,148 @@ class QHelpCollectionHandler(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @namespaceId.GET
+    def _getNamespaceId(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QHelpCollectionHandler::TimeStamp::namespaceId'.
+      """
+      #  reads the data member int
+      #      QHelpCollectionHandler::TimeStamp::namespaceId
+      return self.uglySide.call(
+          'ritual_get_22QHelpCollectionHandler9TimeStamp11namespaceId',
+      )
+
+    @folderId.GET
+    def _getFolderId(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QHelpCollectionHandler::TimeStamp::folderId'.
+      """
+      #  reads the data member int
+      #      QHelpCollectionHandler::TimeStamp::folderId
+      return self.uglySide.call(
+          'ritual_get_22QHelpCollectionHandler9TimeStamp8folderId',
+      )
+
+    @fileName.GET
+    def _getFileName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QHelpCollectionHandler::TimeStamp::fileName'.
+      """
+      #  reads the data member QString
+      #      QHelpCollectionHandler::TimeStamp::fileName
+      return self.uglySide.call(
+          'ritual_get_22QHelpCollectionHandler9TimeStamp8fileName',
+      )
+
+    @size.GET
+    def _getSize(self) -> int:
+      """
+      Reads Qt's data member 'int QHelpCollectionHandler::TimeStamp::size'.
+      """
+      #  reads the data member int QHelpCollectionHandler::TimeStamp::size
+      return self.uglySide.call(
+          'ritual_get_22QHelpCollectionHandler9TimeStamp4size',
+      )
+
+    @timeStamp.GET
+    def _getTimeStamp(self) -> QDateTime:
+      """
+      Reads Qt's data member 'QDateTime
+      QHelpCollectionHandler::TimeStamp::timeStamp' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QHelpCollectionHandler::TimeStamp. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QDateTime
+      #      QHelpCollectionHandler::TimeStamp::timeStamp
+      address = self.uglySide.call(
+          'ritual_get_22QHelpCollectionHandler9TimeStamp9timeStamp',
+      )
+      from ..QtCore import QDateTime
+      return QDateTime._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @namespaceId.SET
+    def _setNamespaceId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QHelpCollectionHandler::TimeStamp::namespaceId'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('namespaceId', value, int)
+      #  writes the data member int
+      #      QHelpCollectionHandler::TimeStamp::namespaceId
+      self.uglySide.call(
+          'ritual_set_22QHelpCollectionHandler9TimeStamp11namespaceId',
+          value,
+      )
+
+    @folderId.SET
+    def _setFolderId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QHelpCollectionHandler::TimeStamp::folderId'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('folderId', value, int)
+      #  writes the data member int
+      #      QHelpCollectionHandler::TimeStamp::folderId
+      self.uglySide.call(
+          'ritual_set_22QHelpCollectionHandler9TimeStamp8folderId', value,
+      )
+
+    @fileName.SET
+    def _setFileName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QHelpCollectionHandler::TimeStamp::fileName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('fileName', value, str)
+      #  writes the data member QString
+      #      QHelpCollectionHandler::TimeStamp::fileName
+      self.uglySide.call(
+          'ritual_set_22QHelpCollectionHandler9TimeStamp8fileName', value,
+      )
+
+    @size.SET
+    def _setSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QHelpCollectionHandler::TimeStamp::size'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('size', value, int)
+      #  writes the data member int QHelpCollectionHandler::TimeStamp::size
+      self.uglySide.call(
+          'ritual_set_22QHelpCollectionHandler9TimeStamp4size', value,
+      )
+
+    @timeStamp.SET
+    def _setTimeStamp(self, value: QDateTime) -> None:
+      """
+      Writes Qt's data member 'QDateTime
+      QHelpCollectionHandler::TimeStamp::timeStamp'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QDateTime
+      if not isinstance(value, QDateTime):
+        raise TypeException('timeStamp', value, QDateTime)
+      #  writes the data member QDateTime
+      #      QHelpCollectionHandler::TimeStamp::timeStamp
+      self.uglySide.call(
+          'ritual_set_22QHelpCollectionHandler9TimeStamp9timeStamp',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,9 +879,63 @@ class QHelpCollectionHandler(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TimeStamp:
+      """
+      Gives a new QHelpCollectionHandler::TimeStamp made by Qt's copy
+      constructor: a C++ QHelpCollectionHandler::TimeStamp of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QHelpCollectionHandler.TimeStamp(self)
+
+    def __deepcopy__(self, memo: dict) -> TimeStamp:
+      """As '__copy__': C++ copies a QHelpCollectionHandler::TimeStamp whole."""
+      return QHelpCollectionHandler.TimeStamp(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHelpCollectionHandler::TimeStamp::TimeStamp()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhelpcollectionhandler-timestamp.html#TimeStamp
+      """
+      #  QHelpCollectionHandler::TimeStamp::TimeStamp()
+      self._noteCreation(
+          QHelpCollectionHandler.TimeStamp, lambda: Rituals.call(
+              'ritual_ZN22QHelpCollectionHandler9TimeStampC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QHelpCollectionHandler.TimeStamp) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHelpCollectionHandler::TimeStamp::TimeStamp(const
+      QHelpCollectionHandler::TimeStamp &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qhelpcollectionhandler-timestamp.html#TimeStamp
+
+      Parameters
+      ----------
+
+      other : QHelpCollectionHandler.TimeStamp
+        Passed on as a value: Qt reads the C++
+        QHelpCollectionHandler::TimeStamp, which stays Python's own.
+      """
+      #  QHelpCollectionHandler::TimeStamp::TimeStamp(const
+      #      QHelpCollectionHandler::TimeStamp &other)
+      self._noteCreation(
+          QHelpCollectionHandler.TimeStamp, lambda: Rituals.call(
+              'ritual_ZN22QHelpCollectionHandler9TimeStampC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -494,12 +1021,63 @@ class QHelpCollectionHandler(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHelpCollectionHandler, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_collectionFile = Field()
+  m_connectionName = Field()
+  m_vacuumScheduled = Field()
+  m_readOnly = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_collectionFile.GET
+  def _getM_collectionFile(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QHelpCollectionHandler::m_collectionFile'.
+    """
+    #  reads the data member QString QHelpCollectionHandler::m_collectionFile
+    return self.uglySide.call(
+        'ritual_get_22QHelpCollectionHandler16m_collectionFile',
+    )
+
+  @m_connectionName.GET
+  def _getM_connectionName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QHelpCollectionHandler::m_connectionName'.
+    """
+    #  reads the data member QString QHelpCollectionHandler::m_connectionName
+    return self.uglySide.call(
+        'ritual_get_22QHelpCollectionHandler16m_connectionName',
+    )
+
+  @m_vacuumScheduled.GET
+  def _getM_vacuumScheduled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHelpCollectionHandler::m_vacuumScheduled'.
+    """
+    #  reads the data member bool QHelpCollectionHandler::m_vacuumScheduled
+    return self.uglySide.call(
+        'ritual_get_22QHelpCollectionHandler17m_vacuumScheduled',
+    )
+
+  @m_readOnly.GET
+  def _getM_readOnly(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHelpCollectionHandler::m_readOnly'.
+    """
+    #  reads the data member bool QHelpCollectionHandler::m_readOnly
+    return self.uglySide.call(
+        'ritual_get_22QHelpCollectionHandler10m_readOnly',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -756,6 +1334,26 @@ class QHelpCollectionHandler(QObject):
     )
     return QHelpCollectionHandler.FileInfo._cuteOwning(address)
 
+  def registeredDocumentations(self) -> QList[FileInfo]:
+    """
+    Calls Qt's 'FileInfoList
+    QHelpCollectionHandler::registeredDocumentations() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhelpcollectionhandler.html
+
+    Returns
+    -------
+
+    QList[FileInfo]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  FileInfoList QHelpCollectionHandler::registeredDocumentations() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QHelpCollectionHandler24registeredDocumentationsEv',
+    )
+    return QList[QHelpCollectionHandler.FileInfo]._cuteOwning(address)
+
   @overload(str, QVariant)
   def customValue(self, key: str, defaultValue: QVariant) -> QVariant:
     """
@@ -896,6 +1494,62 @@ class QHelpCollectionHandler(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_collectionFile.SET
+  def _setM_collectionFile(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QHelpCollectionHandler::m_collectionFile'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_collectionFile', value, str)
+    #  writes the data member QString
+    #      QHelpCollectionHandler::m_collectionFile
+    self.uglySide.call(
+        'ritual_set_22QHelpCollectionHandler16m_collectionFile', value,
+    )
+
+  @m_connectionName.SET
+  def _setM_connectionName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QHelpCollectionHandler::m_connectionName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_connectionName', value, str)
+    #  writes the data member QString
+    #      QHelpCollectionHandler::m_connectionName
+    self.uglySide.call(
+        'ritual_set_22QHelpCollectionHandler16m_connectionName', value,
+    )
+
+  @m_vacuumScheduled.SET
+  def _setM_vacuumScheduled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHelpCollectionHandler::m_vacuumScheduled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_vacuumScheduled', value, bool)
+    #  writes the data member bool QHelpCollectionHandler::m_vacuumScheduled
+    self.uglySide.call(
+        'ritual_set_22QHelpCollectionHandler17m_vacuumScheduled', value,
+    )
+
+  @m_readOnly.SET
+  def _setM_readOnly(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHelpCollectionHandler::m_readOnly'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_readOnly', value, bool)
+    #  writes the data member bool QHelpCollectionHandler::m_readOnly
+    self.uglySide.call(
+        'ritual_set_22QHelpCollectionHandler10m_readOnly', value,
+    )
 
   @overload(str, QHelpFilterData)
   def setFilterData(
@@ -1690,18 +2344,6 @@ class QHelpCollectionHandler(QObject):
         "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def registeredDocumentations(*__, **_) -> Never:
-    """
-    Qt's 'FileInfoList QHelpCollectionHandler::registeredDocumentations()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHelpCollectionHandler.registeredDocumentations' has no cute "
-        "function yet. Qt's 'FileInfoList "
-        "QHelpCollectionHandler::registeredDocumentations() const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def removeCustomFilter(*__, **_) -> Never:

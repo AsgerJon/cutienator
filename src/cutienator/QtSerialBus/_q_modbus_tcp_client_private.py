@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QModbusClientPrivate, QModbusReply
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -30,6 +33,10 @@ else:
   #  see 'WAIT'.
   QModbusDataUnit = WAIT['QModbusDataUnit']
   QModbusRequest = WAIT['QModbusRequest']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QModbusTcpClientPrivate(QModbusClientPrivate):
@@ -47,8 +54,11 @@ class QModbusTcpClientPrivate(QModbusClientPrivate):
   Every function of Qt's QModbusTcpClientPrivate that has a ritual and that
   Python can call so far, 8 names in all: 'q_func', 'setupTcpSocket',
   'enqueueRequest', 'isOpen', 'cleanupTransactionStore',
-  'incrementTransactionId', 'transactionId', 'device'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'incrementTransactionId', 'transactionId', 'device'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QModbusTcpClientPrivate that Python can read are attributes, 4 in all:
+  'm_socket', 'responseBuffer', 'mbpaHeaderSize', 'm_transactionId'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +97,70 @@ class QModbusTcpClientPrivate(QModbusClientPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QModbusTcpClientPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_socket = Field()
+  responseBuffer = Field()
+  mbpaHeaderSize = Field()
+  m_transactionId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_socket.GET
+  def _getM_socket(self) -> Optional[QTcpSocket]:
+    """
+    Reads Qt's data member 'QTcpSocket * QModbusTcpClientPrivate::m_socket'.
+    """
+    #  reads the data member QTcpSocket * QModbusTcpClientPrivate::m_socket
+    address = self.uglySide.call(
+        'ritual_get_23QModbusTcpClientPrivate8m_socket',
+    )
+    from ..QtNetwork import QTcpSocket
+    return QTcpSocket._cuteAt(address)
+
+  @responseBuffer.GET
+  def _getResponseBuffer(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QModbusTcpClientPrivate::responseBuffer' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QModbusTcpClientPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QModbusTcpClientPrivate::responseBuffer
+    address = self.uglySide.call(
+        'ritual_get_23QModbusTcpClientPrivate14responseBuffer',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @mbpaHeaderSize.GET
+  def _getMbpaHeaderSize(self) -> int:
+    """
+    Reads Qt's data member 'int QModbusTcpClientPrivate::mbpaHeaderSize'.
+    """
+    #  reads the data member int QModbusTcpClientPrivate::mbpaHeaderSize
+    return self.uglySide.call(
+        'ritual_get_23QModbusTcpClientPrivate14mbpaHeaderSize',
+    )
+
+  @m_transactionId.GET
+  def _getM_transactionId(self) -> int:
+    """
+    Reads Qt's data member 'quint16
+    QModbusTcpClientPrivate::m_transactionId'.
+    """
+    #  reads the data member quint16 QModbusTcpClientPrivate::m_transactionId
+    return self.uglySide.call(
+        'ritual_get_23QModbusTcpClientPrivate15m_transactionId',
+    )
 
   def isOpen(self) -> bool:
     """
@@ -145,6 +213,66 @@ class QModbusTcpClientPrivate(QModbusClientPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_socket.SET
+  def _setM_socket(self, value: QTcpSocket) -> None:
+    """
+    Writes Qt's data member 'QTcpSocket * QModbusTcpClientPrivate::m_socket'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QTcpSocket
+    if not isinstance(value, (QTcpSocket, NoneType)):
+      raise TypeException('m_socket', value, QTcpSocket, NoneType)
+    #  writes the data member QTcpSocket * QModbusTcpClientPrivate::m_socket
+    self.uglySide.call(
+        'ritual_set_23QModbusTcpClientPrivate8m_socket',
+        self._addressOf(value),
+    )
+
+  @responseBuffer.SET
+  def _setResponseBuffer(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QModbusTcpClientPrivate::responseBuffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('responseBuffer', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QModbusTcpClientPrivate::responseBuffer
+    self.uglySide.call(
+        'ritual_set_23QModbusTcpClientPrivate14responseBuffer',
+        self._valueOf(value),
+    )
+
+  @mbpaHeaderSize.SET
+  def _setMbpaHeaderSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QModbusTcpClientPrivate::mbpaHeaderSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mbpaHeaderSize', value, int)
+    #  writes the data member int QModbusTcpClientPrivate::mbpaHeaderSize
+    self.uglySide.call(
+        'ritual_set_23QModbusTcpClientPrivate14mbpaHeaderSize', value,
+    )
+
+  @m_transactionId.SET
+  def _setM_transactionId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16
+    QModbusTcpClientPrivate::m_transactionId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_transactionId', value, int)
+    #  writes the data member quint16
+    #      QModbusTcpClientPrivate::m_transactionId
+    self.uglySide.call(
+        'ritual_set_23QModbusTcpClientPrivate15m_transactionId', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +284,21 @@ class QModbusTcpClientPrivate(QModbusClientPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QModbusTcpClientPrivate::QModbusTcpClientPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbustcpclientprivate.html
+    """
+    #  QModbusTcpClientPrivate::QModbusTcpClientPrivate()
+    self._noteCreation(QModbusTcpClientPrivate, lambda: Rituals.call(
+        'ritual_ZN23QModbusTcpClientPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -8,6 +8,7 @@
     "ritual_ZN16QOhosAudioDeviceC1E10QByteArray7QStringN12QAudioDevice4ModeE12QAudioFormatib": [
       "address", "address", "text", "int", "address", "int", "bool"
     ],
-    "ritual_ZN16QOhosAudioDeviceD1Ev": ["nothing", "address"]
+    "ritual_ZN16QOhosAudioDeviceD1Ev": ["nothing", "address"],
+    "ritual_ZN16QOhosAudioDeviceC1ERKS_": ["address", "address"]
   }
 }

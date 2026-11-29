@@ -1358,3 +1358,795 @@ void ritual_own_ZN21QQuickPathViewPrivate13itemDestroyedEP10QQuickItem(
 
 #endif  // QT_CONFIG(quick_pathview)
 #endif  // QT_CONFIG(quick_pathview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_pathview)
+#if QT_CONFIG(quick_pathview)
+#include <QtCore/qelapsedtimer.h>
+#include <QtQuick/qquickitem.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QQuickPath * QQuickPathViewPrivate::path
+extern "C" Q_DECL_EXPORT
+QQuickPath *ritual_get_21QQuickPathViewPrivate4path(
+    QQuickPathViewPrivate *self) {
+  return self->path;
+}
+
+//  writes the data member QQuickPath * QQuickPathViewPrivate::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate4path(
+    QQuickPathViewPrivate *self,
+    QQuickPath *value) {
+  self->path = value;
+}
+
+//  reads the data member int QQuickPathViewPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickPathViewPrivate12currentIndex(
+    QQuickPathViewPrivate *self) {
+  return self->currentIndex;
+}
+
+//  writes the data member int QQuickPathViewPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate12currentIndex(
+    QQuickPathViewPrivate *self,
+    int value) {
+  self->currentIndex = value;
+}
+
+//  reads the data member qreal QQuickPathViewPrivate::currentItemOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPathViewPrivate17currentItemOffset(
+    QQuickPathViewPrivate *self) {
+  return self->currentItemOffset;
+}
+
+//  writes the data member qreal QQuickPathViewPrivate::currentItemOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate17currentItemOffset(
+    QQuickPathViewPrivate *self,
+    qreal value) {
+  self->currentItemOffset = value;
+}
+
+//  reads the data member qreal QQuickPathViewPrivate::startPc
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPathViewPrivate7startPc(
+    QQuickPathViewPrivate *self) {
+  return self->startPc;
+}
+
+//  writes the data member qreal QQuickPathViewPrivate::startPc
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate7startPc(
+    QQuickPathViewPrivate *self,
+    qreal value) {
+  self->startPc = value;
+}
+
+//  reads the data member QPointF QQuickPathViewPrivate::startPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_21QQuickPathViewPrivate10startPoint(
+    QQuickPathViewPrivate *self) {
+  return &self->startPoint;
+}
+
+//  writes the data member QPointF QQuickPathViewPrivate::startPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate10startPoint(
+    QQuickPathViewPrivate *self,
+    const QPointF *value) {
+  self->startPoint = *value;
+}
+
+//  reads the data member QPointF QQuickPathViewPrivate::startPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_21QQuickPathViewPrivate8startPos(
+    QQuickPathViewPrivate *self) {
+  return &self->startPos;
+}
+
+//  writes the data member QPointF QQuickPathViewPrivate::startPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate8startPos(
+    QQuickPathViewPrivate *self,
+    const QPointF *value) {
+  self->startPos = *value;
+}
+
+//  reads the data member qreal QQuickPathViewPrivate::offset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPathViewPrivate6offset(
+    QQuickPathViewPrivate *self) {
+  return self->offset;
+}
+
+//  writes the data member qreal QQuickPathViewPrivate::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate6offset(
+    QQuickPathViewPrivate *self,
+    qreal value) {
+  self->offset = value;
+}
+
+//  reads the data member qreal QQuickPathViewPrivate::offsetAdj
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPathViewPrivate9offsetAdj(
+    QQuickPathViewPrivate *self) {
+  return self->offsetAdj;
+}
+
+//  writes the data member qreal QQuickPathViewPrivate::offsetAdj
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate9offsetAdj(
+    QQuickPathViewPrivate *self,
+    qreal value) {
+  self->offsetAdj = value;
+}
+
+//  reads the data member qreal QQuickPathViewPrivate::mappedRange
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPathViewPrivate11mappedRange(
+    QQuickPathViewPrivate *self) {
+  return self->mappedRange;
+}
+
+//  writes the data member qreal QQuickPathViewPrivate::mappedRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate11mappedRange(
+    QQuickPathViewPrivate *self,
+    qreal value) {
+  self->mappedRange = value;
+}
+
+//  reads the data member qreal QQuickPathViewPrivate::mappedCache
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPathViewPrivate11mappedCache(
+    QQuickPathViewPrivate *self) {
+  return self->mappedCache;
+}
+
+//  writes the data member qreal QQuickPathViewPrivate::mappedCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate11mappedCache(
+    QQuickPathViewPrivate *self,
+    qreal value) {
+  self->mappedCache = value;
+}
+
+//  reads the data member bool QQuickPathViewPrivate::stealMouse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPathViewPrivate10stealMouse(
+    QQuickPathViewPrivate *self) {
+  return self->stealMouse;
+}
+
+//  writes the data member bool QQuickPathViewPrivate::stealMouse
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate10stealMouse(
+    QQuickPathViewPrivate *self,
+    bool value) {
+  self->stealMouse = value;
+}
+
+//  reads the data member bool QQuickPathViewPrivate::ownModel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPathViewPrivate8ownModel(
+    QQuickPathViewPrivate *self) {
+  return self->ownModel;
+}
+
+//  writes the data member bool QQuickPathViewPrivate::ownModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate8ownModel(
+    QQuickPathViewPrivate *self,
+    bool value) {
+  self->ownModel = value;
+}
+
+//  reads the data member bool QQuickPathViewPrivate::interactive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPathViewPrivate11interactive(
+    QQuickPathViewPrivate *self) {
+  return self->interactive;
+}
+
+//  writes the data member bool QQuickPathViewPrivate::interactive
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate11interactive(
+    QQuickPathViewPrivate *self,
+    bool value) {
+  self->interactive = value;
+}
+
+//  reads the data member bool QQuickPathViewPrivate::haveHighlightRange
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPathViewPrivate18haveHighlightRange(
+    QQuickPathViewPrivate *self) {
+  return self->haveHighlightRange;
+}
+
+//  writes the data member bool QQuickPathViewPrivate::haveHighlightRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate18haveHighlightRange(
+    QQuickPathViewPrivate *self,
+    bool value) {
+  self->haveHighlightRange = value;
+}
+
+//  reads the data member bool QQuickPathViewPrivate::autoHighlight
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPathViewPrivate13autoHighlight(
+    QQuickPathViewPrivate *self) {
+  return self->autoHighlight;
+}
+
+//  writes the data member bool QQuickPathViewPrivate::autoHighlight
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate13autoHighlight(
+    QQuickPathViewPrivate *self,
+    bool value) {
+  self->autoHighlight = value;
+}
+
+//  reads the data member bool QQuickPathViewPrivate::highlightUp
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPathViewPrivate11highlightUp(
+    QQuickPathViewPrivate *self) {
+  return self->highlightUp;
+}
+
+//  writes the data member bool QQuickPathViewPrivate::highlightUp
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate11highlightUp(
+    QQuickPathViewPrivate *self,
+    bool value) {
+  self->highlightUp = value;
+}
+
+//  reads the data member bool QQuickPathViewPrivate::layoutScheduled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPathViewPrivate15layoutScheduled(
+    QQuickPathViewPrivate *self) {
+  return self->layoutScheduled;
+}
+
+//  writes the data member bool QQuickPathViewPrivate::layoutScheduled
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate15layoutScheduled(
+    QQuickPathViewPrivate *self,
+    bool value) {
+  self->layoutScheduled = value;
+}
+
+//  reads the data member bool QQuickPathViewPrivate::moving
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPathViewPrivate6moving(QQuickPathViewPrivate *self) {
+  return self->moving;
+}
+
+//  writes the data member bool QQuickPathViewPrivate::moving
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate6moving(
+    QQuickPathViewPrivate *self,
+    bool value) {
+  self->moving = value;
+}
+
+//  reads the data member bool QQuickPathViewPrivate::flicking
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPathViewPrivate8flicking(
+    QQuickPathViewPrivate *self) {
+  return self->flicking;
+}
+
+//  writes the data member bool QQuickPathViewPrivate::flicking
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate8flicking(
+    QQuickPathViewPrivate *self,
+    bool value) {
+  self->flicking = value;
+}
+
+//  reads the data member bool QQuickPathViewPrivate::dragging
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPathViewPrivate8dragging(
+    QQuickPathViewPrivate *self) {
+  return self->dragging;
+}
+
+//  writes the data member bool QQuickPathViewPrivate::dragging
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate8dragging(
+    QQuickPathViewPrivate *self,
+    bool value) {
+  self->dragging = value;
+}
+
+//  reads the data member bool QQuickPathViewPrivate::inRequest
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPathViewPrivate9inRequest(
+    QQuickPathViewPrivate *self) {
+  return self->inRequest;
+}
+
+//  writes the data member bool QQuickPathViewPrivate::inRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate9inRequest(
+    QQuickPathViewPrivate *self,
+    bool value) {
+  self->inRequest = value;
+}
+
+//  reads the data member bool QQuickPathViewPrivate::delegateValidated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPathViewPrivate17delegateValidated(
+    QQuickPathViewPrivate *self) {
+  return self->delegateValidated;
+}
+
+//  writes the data member bool QQuickPathViewPrivate::delegateValidated
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate17delegateValidated(
+    QQuickPathViewPrivate *self,
+    bool value) {
+  self->delegateValidated = value;
+}
+
+//  reads the data member bool QQuickPathViewPrivate::inRefill
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPathViewPrivate8inRefill(
+    QQuickPathViewPrivate *self) {
+  return self->inRefill;
+}
+
+//  writes the data member bool QQuickPathViewPrivate::inRefill
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate8inRefill(
+    QQuickPathViewPrivate *self,
+    bool value) {
+  self->inRefill = value;
+}
+
+//  reads the data member QElapsedTimer QQuickPathViewPrivate::timer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_21QQuickPathViewPrivate5timer(
+    QQuickPathViewPrivate *self) {
+  return &self->timer;
+}
+
+//  writes the data member QElapsedTimer QQuickPathViewPrivate::timer
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate5timer(
+    QQuickPathViewPrivate *self,
+    const QElapsedTimer *value) {
+  self->timer = *value;
+}
+
+//  reads the data member qint64 QQuickPathViewPrivate::lastPosTime
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_21QQuickPathViewPrivate11lastPosTime(
+    QQuickPathViewPrivate *self) {
+  return self->lastPosTime;
+}
+
+//  writes the data member qint64 QQuickPathViewPrivate::lastPosTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate11lastPosTime(
+    QQuickPathViewPrivate *self,
+    qint64 value) {
+  self->lastPosTime = value;
+}
+
+//  reads the data member QPointF QQuickPathViewPrivate::lastPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_21QQuickPathViewPrivate7lastPos(
+    QQuickPathViewPrivate *self) {
+  return &self->lastPos;
+}
+
+//  writes the data member QPointF QQuickPathViewPrivate::lastPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate7lastPos(
+    QQuickPathViewPrivate *self,
+    const QPointF *value) {
+  self->lastPos = *value;
+}
+
+//  reads the data member qreal QQuickPathViewPrivate::dragMargin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPathViewPrivate10dragMargin(
+    QQuickPathViewPrivate *self) {
+  return self->dragMargin;
+}
+
+//  writes the data member qreal QQuickPathViewPrivate::dragMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate10dragMargin(
+    QQuickPathViewPrivate *self,
+    qreal value) {
+  self->dragMargin = value;
+}
+
+//  reads the data member qreal QQuickPathViewPrivate::deceleration
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPathViewPrivate12deceleration(
+    QQuickPathViewPrivate *self) {
+  return self->deceleration;
+}
+
+//  writes the data member qreal QQuickPathViewPrivate::deceleration
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate12deceleration(
+    QQuickPathViewPrivate *self,
+    qreal value) {
+  self->deceleration = value;
+}
+
+//  reads the data member qreal QQuickPathViewPrivate::maximumFlickVelocity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPathViewPrivate20maximumFlickVelocity(
+    QQuickPathViewPrivate *self) {
+  return self->maximumFlickVelocity;
+}
+
+//  writes the data member qreal QQuickPathViewPrivate::maximumFlickVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate20maximumFlickVelocity(
+    QQuickPathViewPrivate *self,
+    qreal value) {
+  self->maximumFlickVelocity = value;
+}
+
+//  reads the data member int QQuickPathViewPrivate::flickDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickPathViewPrivate13flickDuration(
+    QQuickPathViewPrivate *self) {
+  return self->flickDuration;
+}
+
+//  writes the data member int QQuickPathViewPrivate::flickDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate13flickDuration(
+    QQuickPathViewPrivate *self,
+    int value) {
+  self->flickDuration = value;
+}
+
+//  reads the data member int QQuickPathViewPrivate::pathItems
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickPathViewPrivate9pathItems(
+    QQuickPathViewPrivate *self) {
+  return self->pathItems;
+}
+
+//  writes the data member int QQuickPathViewPrivate::pathItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate9pathItems(
+    QQuickPathViewPrivate *self,
+    int value) {
+  self->pathItems = value;
+}
+
+//  reads the data member int QQuickPathViewPrivate::requestedIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickPathViewPrivate14requestedIndex(
+    QQuickPathViewPrivate *self) {
+  return self->requestedIndex;
+}
+
+//  writes the data member int QQuickPathViewPrivate::requestedIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate14requestedIndex(
+    QQuickPathViewPrivate *self,
+    int value) {
+  self->requestedIndex = value;
+}
+
+//  reads the data member int QQuickPathViewPrivate::cacheSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickPathViewPrivate9cacheSize(
+    QQuickPathViewPrivate *self) {
+  return self->cacheSize;
+}
+
+//  writes the data member int QQuickPathViewPrivate::cacheSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate9cacheSize(
+    QQuickPathViewPrivate *self,
+    int value) {
+  self->cacheSize = value;
+}
+
+//  reads the data member int QQuickPathViewPrivate::requestedCacheSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickPathViewPrivate18requestedCacheSize(
+    QQuickPathViewPrivate *self) {
+  return self->requestedCacheSize;
+}
+
+//  writes the data member int QQuickPathViewPrivate::requestedCacheSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate18requestedCacheSize(
+    QQuickPathViewPrivate *self,
+    int value) {
+  self->requestedCacheSize = value;
+}
+
+//  reads the data member qreal QQuickPathViewPrivate::requestedZ
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPathViewPrivate10requestedZ(
+    QQuickPathViewPrivate *self) {
+  return self->requestedZ;
+}
+
+//  writes the data member qreal QQuickPathViewPrivate::requestedZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate10requestedZ(
+    QQuickPathViewPrivate *self,
+    qreal value) {
+  self->requestedZ = value;
+}
+
+//  reads the data member QList<QQuickItem *> QQuickPathViewPrivate::items
+extern "C" Q_DECL_EXPORT
+QList<QQuickItem *> *ritual_get_21QQuickPathViewPrivate5items(
+    QQuickPathViewPrivate *self) {
+  return &self->items;
+}
+
+//  writes the data member QList<QQuickItem *> QQuickPathViewPrivate::items
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate5items(
+    QQuickPathViewPrivate *self,
+    const QList<QQuickItem *> *value) {
+  self->items = *value;
+}
+
+//  reads the data member QList<QQuickItem *>
+//      QQuickPathViewPrivate::itemCache
+extern "C" Q_DECL_EXPORT
+QList<QQuickItem *> *ritual_get_21QQuickPathViewPrivate9itemCache(
+    QQuickPathViewPrivate *self) {
+  return &self->itemCache;
+}
+
+//  writes the data member QList<QQuickItem *>
+//      QQuickPathViewPrivate::itemCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate9itemCache(
+    QQuickPathViewPrivate *self,
+    const QList<QQuickItem *> *value) {
+  self->itemCache = *value;
+}
+
+//  reads the data member QVariant QQuickPathViewPrivate::modelVariant
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_21QQuickPathViewPrivate12modelVariant(
+    QQuickPathViewPrivate *self) {
+  return &self->modelVariant;
+}
+
+//  writes the data member QVariant QQuickPathViewPrivate::modelVariant
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate12modelVariant(
+    QQuickPathViewPrivate *self,
+    const QVariant *value) {
+  self->modelVariant = *value;
+}
+
+//  reads the data member MovementReason QQuickPathViewPrivate::moveReason
+extern "C" Q_DECL_EXPORT
+QQuickPathViewPrivate::MovementReason ritual_get_21QQuickPathViewPrivate10moveReason(
+    QQuickPathViewPrivate *self) {
+  return self->moveReason;
+}
+
+//  writes the data member MovementReason QQuickPathViewPrivate::moveReason
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate10moveReason(
+    QQuickPathViewPrivate *self,
+    QQuickPathViewPrivate::MovementReason value) {
+  self->moveReason = value;
+}
+
+//  reads the data member QQuickPathView::MovementDirection
+//      QQuickPathViewPrivate::movementDirection
+extern "C" Q_DECL_EXPORT
+QQuickPathView::MovementDirection ritual_get_21QQuickPathViewPrivate17movementDirection(
+    QQuickPathViewPrivate *self) {
+  return self->movementDirection;
+}
+
+//  writes the data member QQuickPathView::MovementDirection
+//      QQuickPathViewPrivate::movementDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate17movementDirection(
+    QQuickPathViewPrivate *self,
+    QQuickPathView::MovementDirection value) {
+  self->movementDirection = value;
+}
+
+//  reads the data member QQuickPathView::MovementDirection
+//      QQuickPathViewPrivate::moveDirection
+extern "C" Q_DECL_EXPORT
+QQuickPathView::MovementDirection ritual_get_21QQuickPathViewPrivate13moveDirection(
+    QQuickPathViewPrivate *self) {
+  return self->moveDirection;
+}
+
+//  writes the data member QQuickPathView::MovementDirection
+//      QQuickPathViewPrivate::moveDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate13moveDirection(
+    QQuickPathViewPrivate *self,
+    QQuickPathView::MovementDirection value) {
+  self->moveDirection = value;
+}
+
+//  reads the data member QQmlOpenMetaObjectType *
+//      QQuickPathViewPrivate::attType
+extern "C" Q_DECL_EXPORT
+QQmlOpenMetaObjectType *ritual_get_21QQuickPathViewPrivate7attType(
+    QQuickPathViewPrivate *self) {
+  return self->attType;
+}
+
+//  writes the data member QQmlOpenMetaObjectType *
+//      QQuickPathViewPrivate::attType
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate7attType(
+    QQuickPathViewPrivate *self,
+    QQmlOpenMetaObjectType *value) {
+  self->attType = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QQuickPathViewPrivate::highlightComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_21QQuickPathViewPrivate18highlightComponent(
+    QQuickPathViewPrivate *self) {
+  return self->highlightComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QQuickPathViewPrivate::highlightComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate18highlightComponent(
+    QQuickPathViewPrivate *self,
+    QQmlComponent *value) {
+  self->highlightComponent = value;
+}
+
+//  reads the data member QQuickItem * QQuickPathViewPrivate::highlightItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_21QQuickPathViewPrivate13highlightItem(
+    QQuickPathViewPrivate *self) {
+  return self->highlightItem;
+}
+
+//  writes the data member QQuickItem * QQuickPathViewPrivate::highlightItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate13highlightItem(
+    QQuickPathViewPrivate *self,
+    QQuickItem *value) {
+  self->highlightItem = value;
+}
+
+//  reads the data member qreal QQuickPathViewPrivate::highlightPosition
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPathViewPrivate17highlightPosition(
+    QQuickPathViewPrivate *self) {
+  return self->highlightPosition;
+}
+
+//  writes the data member qreal QQuickPathViewPrivate::highlightPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate17highlightPosition(
+    QQuickPathViewPrivate *self,
+    qreal value) {
+  self->highlightPosition = value;
+}
+
+//  reads the data member qreal QQuickPathViewPrivate::highlightRangeStart
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPathViewPrivate19highlightRangeStart(
+    QQuickPathViewPrivate *self) {
+  return self->highlightRangeStart;
+}
+
+//  writes the data member qreal QQuickPathViewPrivate::highlightRangeStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate19highlightRangeStart(
+    QQuickPathViewPrivate *self,
+    qreal value) {
+  self->highlightRangeStart = value;
+}
+
+//  reads the data member qreal QQuickPathViewPrivate::highlightRangeEnd
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPathViewPrivate17highlightRangeEnd(
+    QQuickPathViewPrivate *self) {
+  return self->highlightRangeEnd;
+}
+
+//  writes the data member qreal QQuickPathViewPrivate::highlightRangeEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate17highlightRangeEnd(
+    QQuickPathViewPrivate *self,
+    qreal value) {
+  self->highlightRangeEnd = value;
+}
+
+//  reads the data member QQuickPathView::HighlightRangeMode
+//      QQuickPathViewPrivate::highlightRangeMode
+extern "C" Q_DECL_EXPORT
+QQuickPathView::HighlightRangeMode ritual_get_21QQuickPathViewPrivate18highlightRangeMode(
+    QQuickPathViewPrivate *self) {
+  return self->highlightRangeMode;
+}
+
+//  writes the data member QQuickPathView::HighlightRangeMode
+//      QQuickPathViewPrivate::highlightRangeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate18highlightRangeMode(
+    QQuickPathViewPrivate *self,
+    QQuickPathView::HighlightRangeMode value) {
+  self->highlightRangeMode = value;
+}
+
+//  reads the data member int QQuickPathViewPrivate::highlightMoveDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickPathViewPrivate21highlightMoveDuration(
+    QQuickPathViewPrivate *self) {
+  return self->highlightMoveDuration;
+}
+
+//  writes the data member int QQuickPathViewPrivate::highlightMoveDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate21highlightMoveDuration(
+    QQuickPathViewPrivate *self,
+    int value) {
+  self->highlightMoveDuration = value;
+}
+
+//  reads the data member int QQuickPathViewPrivate::modelCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickPathViewPrivate10modelCount(
+    QQuickPathViewPrivate *self) {
+  return self->modelCount;
+}
+
+//  writes the data member int QQuickPathViewPrivate::modelCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate10modelCount(
+    QQuickPathViewPrivate *self,
+    int value) {
+  self->modelCount = value;
+}
+
+//  reads the data member QQuickPathView::SnapMode
+//      QQuickPathViewPrivate::snapMode
+extern "C" Q_DECL_EXPORT
+QQuickPathView::SnapMode ritual_get_21QQuickPathViewPrivate8snapMode(
+    QQuickPathViewPrivate *self) {
+  return self->snapMode;
+}
+
+//  writes the data member QQuickPathView::SnapMode
+//      QQuickPathViewPrivate::snapMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPathViewPrivate8snapMode(
+    QQuickPathViewPrivate *self,
+    QQuickPathView::SnapMode value) {
+  self->snapMode = value;
+}
+
+#endif  // QT_CONFIG(quick_pathview)
+#endif  // QT_CONFIG(quick_pathview)

@@ -49,3 +49,60 @@ void ritual_ZN24IssueLocationWithContextD1Ev(
     IssueLocationWithContext *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  IssueLocationWithContext::IssueLocationWithContext(const
+//      IssueLocationWithContext &other)
+extern "C" Q_DECL_EXPORT
+IssueLocationWithContext *ritual_ZN24IssueLocationWithContextC1ERKS_(
+    const IssueLocationWithContext *other) {
+  return new IssueLocationWithContext(*other);
+}
+
+//  reads the data member QStringView IssueLocationWithContext::m_beforeText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24IssueLocationWithContext12m_beforeText(
+    IssueLocationWithContext *self) {
+  return new QString(self->m_beforeText.toString());
+}
+
+//  writes the data member QStringView IssueLocationWithContext::m_beforeText
+extern "C" Q_DECL_EXPORT
+void ritual_set_24IssueLocationWithContext12m_beforeText(
+    IssueLocationWithContext *self,
+    const QString *value) {
+  self->m_beforeText = QStringView(*value);
+}
+
+//  reads the data member QStringView IssueLocationWithContext::m_issueText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24IssueLocationWithContext11m_issueText(
+    IssueLocationWithContext *self) {
+  return new QString(self->m_issueText.toString());
+}
+
+//  writes the data member QStringView IssueLocationWithContext::m_issueText
+extern "C" Q_DECL_EXPORT
+void ritual_set_24IssueLocationWithContext11m_issueText(
+    IssueLocationWithContext *self,
+    const QString *value) {
+  self->m_issueText = QStringView(*value);
+}
+
+//  reads the data member QStringView IssueLocationWithContext::m_afterText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24IssueLocationWithContext11m_afterText(
+    IssueLocationWithContext *self) {
+  return new QString(self->m_afterText.toString());
+}
+
+//  writes the data member QStringView IssueLocationWithContext::m_afterText
+extern "C" Q_DECL_EXPORT
+void ritual_set_24IssueLocationWithContext11m_afterText(
+    IssueLocationWithContext *self,
+    const QString *value) {
+  self->m_afterText = QStringView(*value);
+}

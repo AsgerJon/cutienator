@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -99,7 +101,20 @@ class QGraphsView(QQuickItem):
   'zoomSensitivityChanged', 'useCanvasPainterChanged',
   'dynamicLabelMarginsChanged', 'polishAndUpdate', 'getSeriesRendererIndex',
   'onPinchScaleChanged', 'onPinchGrabChanged'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QGraphsView that Python can
+  read are attributes, 46 in all: 'm_axisRenderer', 'm_barsRenderer',
+  'm_pointRenderer', 'm_areaRenderer', 'm_seriesList',
+  'm_backgroundRectangle', 'm_axisX', 'm_axisY', 'm_orientation', 'm_theme',
+  'm_defaultTheme', 'm_graphSeriesCount', 'm_clipPlotArea', 'm_marginTop',
+  'm_marginBottom', 'm_marginLeft', 'm_marginRight', 'm_plotArea',
+  'm_x1AxisArea', 'm_x2AxisArea', 'm_y1AxisArea', 'm_y2AxisArea',
+  'm_y1AxisWidth', 'm_y2AxisWidth', 'm_x1AxisHeight', 'm_x2AxisHeight',
+  'm_hoverCount', 'm_axisXSmoothing', 'm_axisYSmoothing', 'm_gridSmoothing',
+  'm_isShadowVisible', 'm_shadowColor', 'm_shadowBarWidth',
+  'm_shadowXOffset', 'm_shadowYOffset', 'm_shadowSmoothing', 'm_zoomStyle',
+  'm_panStyle', 'm_zoomSensitivity', 'm_zoomAreaEnabled',
+  'm_zoomAreaDelegate', 'm_zoomAreaItem', 'm_pinchHandler', 'm_initialized',
+  'm_useCanvasPainter', 'm_dynamicLabelMargins'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,6 +139,13 @@ class QGraphsView(QQuickItem):
     *list)': names 'QQmlListProperty<QObject>', which has no cute class yet.
   - Qt's 'CustomRenderer *QGraphsView::customRenderer() const': gives
     'CustomRenderer', which has no cute class yet.
+  - Qt's 'reads the data member PieRenderer * QGraphsView::m_pieRenderer':
+    gives 'PieRenderer', which has no cute class yet.
+  - Qt's 'reads the data member CustomRenderer *
+    QGraphsView::m_customRenderer': gives 'CustomRenderer', which has no cute
+    class yet.
+  - Qt's 'reads the data member QCPainterItem * QGraphsView::m_painterItem':
+    gives 'QCPainterItem', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -238,12 +260,497 @@ class QGraphsView(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphsView, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_axisRenderer = Field()
+  m_barsRenderer = Field()
+  m_pointRenderer = Field()
+  m_areaRenderer = Field()
+  m_seriesList = Field()
+  m_backgroundRectangle = Field()
+  m_axisX = Field()
+  m_axisY = Field()
+  m_orientation = Field()
+  m_theme = Field()
+  m_defaultTheme = Field()
+  m_graphSeriesCount = Field()
+  m_clipPlotArea = Field()
+  m_marginTop = Field()
+  m_marginBottom = Field()
+  m_marginLeft = Field()
+  m_marginRight = Field()
+  m_plotArea = Field()
+  m_x1AxisArea = Field()
+  m_x2AxisArea = Field()
+  m_y1AxisArea = Field()
+  m_y2AxisArea = Field()
+  m_y1AxisWidth = Field()
+  m_y2AxisWidth = Field()
+  m_x1AxisHeight = Field()
+  m_x2AxisHeight = Field()
+  m_hoverCount = Field()
+  m_axisXSmoothing = Field()
+  m_axisYSmoothing = Field()
+  m_gridSmoothing = Field()
+  m_isShadowVisible = Field()
+  m_shadowColor = Field()
+  m_shadowBarWidth = Field()
+  m_shadowXOffset = Field()
+  m_shadowYOffset = Field()
+  m_shadowSmoothing = Field()
+  m_zoomStyle = Field()
+  m_panStyle = Field()
+  m_zoomSensitivity = Field()
+  m_zoomAreaEnabled = Field()
+  m_zoomAreaDelegate = Field()
+  m_zoomAreaItem = Field()
+  m_pinchHandler = Field()
+  m_initialized = Field()
+  m_useCanvasPainter = Field()
+  m_dynamicLabelMargins = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axisRenderer.GET
+  def _getM_axisRenderer(self) -> Optional[AxisRenderer]:
+    """
+    Reads Qt's data member 'AxisRenderer * QGraphsView::m_axisRenderer'.
+    """
+    #  reads the data member AxisRenderer * QGraphsView::m_axisRenderer
+    address = self.uglySide.call('ritual_get_11QGraphsView14m_axisRenderer')
+    from . import AxisRenderer
+    return AxisRenderer._cuteAt(address)
+
+  @m_barsRenderer.GET
+  def _getM_barsRenderer(self) -> Optional[BarsRenderer]:
+    """
+    Reads Qt's data member 'BarsRenderer * QGraphsView::m_barsRenderer'.
+    """
+    #  reads the data member BarsRenderer * QGraphsView::m_barsRenderer
+    address = self.uglySide.call('ritual_get_11QGraphsView14m_barsRenderer')
+    from . import BarsRenderer
+    return BarsRenderer._cuteAt(address)
+
+  @m_pointRenderer.GET
+  def _getM_pointRenderer(self) -> Optional[PointRenderer]:
+    """
+    Reads Qt's data member 'PointRenderer * QGraphsView::m_pointRenderer'.
+    """
+    #  reads the data member PointRenderer * QGraphsView::m_pointRenderer
+    address = self.uglySide.call('ritual_get_11QGraphsView15m_pointRenderer')
+    from . import PointRenderer
+    return PointRenderer._cuteAt(address)
+
+  @m_areaRenderer.GET
+  def _getM_areaRenderer(self) -> Optional[AreaRenderer]:
+    """
+    Reads Qt's data member 'AreaRenderer * QGraphsView::m_areaRenderer'.
+    """
+    #  reads the data member AreaRenderer * QGraphsView::m_areaRenderer
+    address = self.uglySide.call('ritual_get_11QGraphsView14m_areaRenderer')
+    from . import AreaRenderer
+    return AreaRenderer._cuteAt(address)
+
+  @m_seriesList.GET
+  def _getM_seriesList(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *> QGraphsView::m_seriesList' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGraphsView. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QObject *> QGraphsView::m_seriesList
+    address = self.uglySide.call('ritual_get_11QGraphsView12m_seriesList')
+    return QList[QObject]._cuteInside(address, self)
+
+  @m_backgroundRectangle.GET
+  def _getM_backgroundRectangle(self) -> Optional[QQuickRectangle]:
+    """
+    Reads Qt's data member 'QQuickRectangle *
+    QGraphsView::m_backgroundRectangle'.
+    """
+    #  reads the data member QQuickRectangle *
+    #      QGraphsView::m_backgroundRectangle
+    address = self.uglySide.call(
+        'ritual_get_11QGraphsView21m_backgroundRectangle',
+    )
+    from ..QtQuick import QQuickRectangle
+    return QQuickRectangle._cuteAt(address)
+
+  @m_axisX.GET
+  def _getM_axisX(self) -> Optional[QAbstractAxis]:
+    """
+    Reads Qt's data member 'QAbstractAxis * QGraphsView::m_axisX'.
+    """
+    #  reads the data member QAbstractAxis * QGraphsView::m_axisX
+    address = self.uglySide.call('ritual_get_11QGraphsView7m_axisX')
+    from . import QAbstractAxis
+    return QAbstractAxis._cuteAt(address)
+
+  @m_axisY.GET
+  def _getM_axisY(self) -> Optional[QAbstractAxis]:
+    """
+    Reads Qt's data member 'QAbstractAxis * QGraphsView::m_axisY'.
+    """
+    #  reads the data member QAbstractAxis * QGraphsView::m_axisY
+    address = self.uglySide.call('ritual_get_11QGraphsView7m_axisY')
+    from . import QAbstractAxis
+    return QAbstractAxis._cuteAt(address)
+
+  @m_orientation.GET
+  def _getM_orientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation QGraphsView::m_orientation'.
+    """
+    #  reads the data member Qt::Orientation QGraphsView::m_orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_11QGraphsView13m_orientation',
+    ))
+
+  @m_theme.GET
+  def _getM_theme(self) -> Optional[QGraphsTheme]:
+    """
+    Reads Qt's data member 'QGraphsTheme * QGraphsView::m_theme'.
+    """
+    #  reads the data member QGraphsTheme * QGraphsView::m_theme
+    address = self.uglySide.call('ritual_get_11QGraphsView7m_theme')
+    from . import QGraphsTheme
+    return QGraphsTheme._cuteAt(address)
+
+  @m_defaultTheme.GET
+  def _getM_defaultTheme(self) -> Optional[QGraphsTheme]:
+    """
+    Reads Qt's data member 'QGraphsTheme * QGraphsView::m_defaultTheme'.
+    """
+    #  reads the data member QGraphsTheme * QGraphsView::m_defaultTheme
+    address = self.uglySide.call('ritual_get_11QGraphsView14m_defaultTheme')
+    from . import QGraphsTheme
+    return QGraphsTheme._cuteAt(address)
+
+  @m_graphSeriesCount.GET
+  def _getM_graphSeriesCount(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QGraphsView::m_graphSeriesCount'.
+    """
+    #  reads the data member qsizetype QGraphsView::m_graphSeriesCount
+    return self.uglySide.call('ritual_get_11QGraphsView18m_graphSeriesCount')
+
+  @m_clipPlotArea.GET
+  def _getM_clipPlotArea(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGraphsView::m_clipPlotArea'.
+    """
+    #  reads the data member bool QGraphsView::m_clipPlotArea
+    return self.uglySide.call('ritual_get_11QGraphsView14m_clipPlotArea')
+
+  @m_marginTop.GET
+  def _getM_marginTop(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_marginTop'.
+    """
+    #  reads the data member qreal QGraphsView::m_marginTop
+    return self.uglySide.call('ritual_get_11QGraphsView11m_marginTop')
+
+  @m_marginBottom.GET
+  def _getM_marginBottom(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_marginBottom'.
+    """
+    #  reads the data member qreal QGraphsView::m_marginBottom
+    return self.uglySide.call('ritual_get_11QGraphsView14m_marginBottom')
+
+  @m_marginLeft.GET
+  def _getM_marginLeft(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_marginLeft'.
+    """
+    #  reads the data member qreal QGraphsView::m_marginLeft
+    return self.uglySide.call('ritual_get_11QGraphsView12m_marginLeft')
+
+  @m_marginRight.GET
+  def _getM_marginRight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_marginRight'.
+    """
+    #  reads the data member qreal QGraphsView::m_marginRight
+    return self.uglySide.call('ritual_get_11QGraphsView13m_marginRight')
+
+  @m_plotArea.GET
+  def _getM_plotArea(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QGraphsView::m_plotArea' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QGraphsView. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QGraphsView::m_plotArea
+    address = self.uglySide.call('ritual_get_11QGraphsView10m_plotArea')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_x1AxisArea.GET
+  def _getM_x1AxisArea(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QGraphsView::m_x1AxisArea' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QGraphsView. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QGraphsView::m_x1AxisArea
+    address = self.uglySide.call('ritual_get_11QGraphsView12m_x1AxisArea')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_x2AxisArea.GET
+  def _getM_x2AxisArea(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QGraphsView::m_x2AxisArea' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QGraphsView. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QGraphsView::m_x2AxisArea
+    address = self.uglySide.call('ritual_get_11QGraphsView12m_x2AxisArea')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_y1AxisArea.GET
+  def _getM_y1AxisArea(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QGraphsView::m_y1AxisArea' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QGraphsView. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QGraphsView::m_y1AxisArea
+    address = self.uglySide.call('ritual_get_11QGraphsView12m_y1AxisArea')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_y2AxisArea.GET
+  def _getM_y2AxisArea(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QGraphsView::m_y2AxisArea' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QGraphsView. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QGraphsView::m_y2AxisArea
+    address = self.uglySide.call('ritual_get_11QGraphsView12m_y2AxisArea')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_y1AxisWidth.GET
+  def _getM_y1AxisWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_y1AxisWidth'.
+    """
+    #  reads the data member qreal QGraphsView::m_y1AxisWidth
+    return self.uglySide.call('ritual_get_11QGraphsView13m_y1AxisWidth')
+
+  @m_y2AxisWidth.GET
+  def _getM_y2AxisWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_y2AxisWidth'.
+    """
+    #  reads the data member qreal QGraphsView::m_y2AxisWidth
+    return self.uglySide.call('ritual_get_11QGraphsView13m_y2AxisWidth')
+
+  @m_x1AxisHeight.GET
+  def _getM_x1AxisHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_x1AxisHeight'.
+    """
+    #  reads the data member qreal QGraphsView::m_x1AxisHeight
+    return self.uglySide.call('ritual_get_11QGraphsView14m_x1AxisHeight')
+
+  @m_x2AxisHeight.GET
+  def _getM_x2AxisHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_x2AxisHeight'.
+    """
+    #  reads the data member qreal QGraphsView::m_x2AxisHeight
+    return self.uglySide.call('ritual_get_11QGraphsView14m_x2AxisHeight')
+
+  @m_hoverCount.GET
+  def _getM_hoverCount(self) -> int:
+    """
+    Reads Qt's data member 'int QGraphsView::m_hoverCount'.
+    """
+    #  reads the data member int QGraphsView::m_hoverCount
+    return self.uglySide.call('ritual_get_11QGraphsView12m_hoverCount')
+
+  @m_axisXSmoothing.GET
+  def _getM_axisXSmoothing(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_axisXSmoothing'.
+    """
+    #  reads the data member qreal QGraphsView::m_axisXSmoothing
+    return self.uglySide.call('ritual_get_11QGraphsView16m_axisXSmoothing')
+
+  @m_axisYSmoothing.GET
+  def _getM_axisYSmoothing(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_axisYSmoothing'.
+    """
+    #  reads the data member qreal QGraphsView::m_axisYSmoothing
+    return self.uglySide.call('ritual_get_11QGraphsView16m_axisYSmoothing')
+
+  @m_gridSmoothing.GET
+  def _getM_gridSmoothing(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_gridSmoothing'.
+    """
+    #  reads the data member qreal QGraphsView::m_gridSmoothing
+    return self.uglySide.call('ritual_get_11QGraphsView15m_gridSmoothing')
+
+  @m_isShadowVisible.GET
+  def _getM_isShadowVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGraphsView::m_isShadowVisible'.
+    """
+    #  reads the data member bool QGraphsView::m_isShadowVisible
+    return self.uglySide.call('ritual_get_11QGraphsView17m_isShadowVisible')
+
+  @m_shadowColor.GET
+  def _getM_shadowColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QGraphsView::m_shadowColor' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QGraphsView. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor QGraphsView::m_shadowColor
+    address = self.uglySide.call('ritual_get_11QGraphsView13m_shadowColor')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_shadowBarWidth.GET
+  def _getM_shadowBarWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_shadowBarWidth'.
+    """
+    #  reads the data member qreal QGraphsView::m_shadowBarWidth
+    return self.uglySide.call('ritual_get_11QGraphsView16m_shadowBarWidth')
+
+  @m_shadowXOffset.GET
+  def _getM_shadowXOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_shadowXOffset'.
+    """
+    #  reads the data member qreal QGraphsView::m_shadowXOffset
+    return self.uglySide.call('ritual_get_11QGraphsView15m_shadowXOffset')
+
+  @m_shadowYOffset.GET
+  def _getM_shadowYOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_shadowYOffset'.
+    """
+    #  reads the data member qreal QGraphsView::m_shadowYOffset
+    return self.uglySide.call('ritual_get_11QGraphsView15m_shadowYOffset')
+
+  @m_shadowSmoothing.GET
+  def _getM_shadowSmoothing(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_shadowSmoothing'.
+    """
+    #  reads the data member qreal QGraphsView::m_shadowSmoothing
+    return self.uglySide.call('ritual_get_11QGraphsView17m_shadowSmoothing')
+
+  @m_zoomStyle.GET
+  def _getM_zoomStyle(self) -> ZoomStyle:
+    """
+    Reads Qt's data member 'QGraphsView::ZoomStyle QGraphsView::m_zoomStyle'.
+    """
+    #  reads the data member ZoomStyle QGraphsView::m_zoomStyle
+    return QGraphsView.ZoomStyle(self.uglySide.call(
+        'ritual_get_11QGraphsView11m_zoomStyle',
+    ))
+
+  @m_panStyle.GET
+  def _getM_panStyle(self) -> PanStyle:
+    """
+    Reads Qt's data member 'QGraphsView::PanStyle QGraphsView::m_panStyle'.
+    """
+    #  reads the data member PanStyle QGraphsView::m_panStyle
+    return QGraphsView.PanStyle(self.uglySide.call(
+        'ritual_get_11QGraphsView10m_panStyle',
+    ))
+
+  @m_zoomSensitivity.GET
+  def _getM_zoomSensitivity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsView::m_zoomSensitivity'.
+    """
+    #  reads the data member qreal QGraphsView::m_zoomSensitivity
+    return self.uglySide.call('ritual_get_11QGraphsView17m_zoomSensitivity')
+
+  @m_zoomAreaEnabled.GET
+  def _getM_zoomAreaEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGraphsView::m_zoomAreaEnabled'.
+    """
+    #  reads the data member bool QGraphsView::m_zoomAreaEnabled
+    return self.uglySide.call('ritual_get_11QGraphsView17m_zoomAreaEnabled')
+
+  @m_zoomAreaDelegate.GET
+  def _getM_zoomAreaDelegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent * QGraphsView::m_zoomAreaDelegate'.
+    """
+    #  reads the data member QQmlComponent * QGraphsView::m_zoomAreaDelegate
+    address = self.uglySide.call(
+        'ritual_get_11QGraphsView18m_zoomAreaDelegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_zoomAreaItem.GET
+  def _getM_zoomAreaItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QGraphsView::m_zoomAreaItem'.
+    """
+    #  reads the data member QQuickItem * QGraphsView::m_zoomAreaItem
+    address = self.uglySide.call('ritual_get_11QGraphsView14m_zoomAreaItem')
+    return QQuickItem._cuteAt(address)
+
+  @m_pinchHandler.GET
+  def _getM_pinchHandler(self) -> Optional[QQuickPinchHandler]:
+    """
+    Reads Qt's data member 'QQuickPinchHandler *
+    QGraphsView::m_pinchHandler'.
+    """
+    #  reads the data member QQuickPinchHandler * QGraphsView::m_pinchHandler
+    address = self.uglySide.call('ritual_get_11QGraphsView14m_pinchHandler')
+    from ..QtQuick import QQuickPinchHandler
+    return QQuickPinchHandler._cuteAt(address)
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGraphsView::m_initialized'.
+    """
+    #  reads the data member bool QGraphsView::m_initialized
+    return self.uglySide.call('ritual_get_11QGraphsView13m_initialized')
+
+  @m_useCanvasPainter.GET
+  def _getM_useCanvasPainter(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGraphsView::m_useCanvasPainter'.
+    """
+    #  reads the data member bool QGraphsView::m_useCanvasPainter
+    return self.uglySide.call('ritual_get_11QGraphsView18m_useCanvasPainter')
+
+  @m_dynamicLabelMargins.GET
+  def _getM_dynamicLabelMargins(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGraphsView::m_dynamicLabelMargins'.
+    """
+    #  reads the data member bool QGraphsView::m_dynamicLabelMargins
+    return self.uglySide.call(
+        'ritual_get_11QGraphsView21m_dynamicLabelMargins',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -610,6 +1117,584 @@ class QGraphsView(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axisRenderer.SET
+  def _setM_axisRenderer(self, value: AxisRenderer) -> None:
+    """
+    Writes Qt's data member 'AxisRenderer * QGraphsView::m_axisRenderer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import AxisRenderer
+    if not isinstance(value, (AxisRenderer, NoneType)):
+      raise TypeException('m_axisRenderer', value, AxisRenderer, NoneType)
+    #  writes the data member AxisRenderer * QGraphsView::m_axisRenderer
+    self.uglySide.call(
+        'ritual_set_11QGraphsView14m_axisRenderer', self._addressOf(value),
+    )
+
+  @m_barsRenderer.SET
+  def _setM_barsRenderer(self, value: BarsRenderer) -> None:
+    """
+    Writes Qt's data member 'BarsRenderer * QGraphsView::m_barsRenderer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import BarsRenderer
+    if not isinstance(value, (BarsRenderer, NoneType)):
+      raise TypeException('m_barsRenderer', value, BarsRenderer, NoneType)
+    #  writes the data member BarsRenderer * QGraphsView::m_barsRenderer
+    self.uglySide.call(
+        'ritual_set_11QGraphsView14m_barsRenderer', self._addressOf(value),
+    )
+
+  @m_pointRenderer.SET
+  def _setM_pointRenderer(self, value: PointRenderer) -> None:
+    """
+    Writes Qt's data member 'PointRenderer * QGraphsView::m_pointRenderer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import PointRenderer
+    if not isinstance(value, (PointRenderer, NoneType)):
+      raise TypeException('m_pointRenderer', value, PointRenderer, NoneType)
+    #  writes the data member PointRenderer * QGraphsView::m_pointRenderer
+    self.uglySide.call(
+        'ritual_set_11QGraphsView15m_pointRenderer', self._addressOf(value),
+    )
+
+  @m_areaRenderer.SET
+  def _setM_areaRenderer(self, value: AreaRenderer) -> None:
+    """
+    Writes Qt's data member 'AreaRenderer * QGraphsView::m_areaRenderer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import AreaRenderer
+    if not isinstance(value, (AreaRenderer, NoneType)):
+      raise TypeException('m_areaRenderer', value, AreaRenderer, NoneType)
+    #  writes the data member AreaRenderer * QGraphsView::m_areaRenderer
+    self.uglySide.call(
+        'ritual_set_11QGraphsView14m_areaRenderer', self._addressOf(value),
+    )
+
+  @m_seriesList.SET
+  def _setM_seriesList(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *> QGraphsView::m_seriesList'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('m_seriesList', value, QList[QObject])
+    #  writes the data member QList<QObject *> QGraphsView::m_seriesList
+    self.uglySide.call(
+        'ritual_set_11QGraphsView12m_seriesList', self._valueOf(value),
+    )
+
+  @m_backgroundRectangle.SET
+  def _setM_backgroundRectangle(self, value: QQuickRectangle) -> None:
+    """
+    Writes Qt's data member 'QQuickRectangle *
+    QGraphsView::m_backgroundRectangle'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickRectangle
+    if not isinstance(value, (QQuickRectangle, NoneType)):
+      raise TypeException(
+          'm_backgroundRectangle', value, QQuickRectangle, NoneType)
+    #  writes the data member QQuickRectangle *
+    #      QGraphsView::m_backgroundRectangle
+    self.uglySide.call(
+        'ritual_set_11QGraphsView21m_backgroundRectangle',
+        self._addressOf(value),
+    )
+
+  @m_axisX.SET
+  def _setM_axisX(self, value: QAbstractAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstractAxis * QGraphsView::m_axisX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAbstractAxis
+    if not isinstance(value, (QAbstractAxis, NoneType)):
+      raise TypeException('m_axisX', value, QAbstractAxis, NoneType)
+    #  writes the data member QAbstractAxis * QGraphsView::m_axisX
+    self.uglySide.call(
+        'ritual_set_11QGraphsView7m_axisX', self._addressOf(value),
+    )
+
+  @m_axisY.SET
+  def _setM_axisY(self, value: QAbstractAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstractAxis * QGraphsView::m_axisY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAbstractAxis
+    if not isinstance(value, (QAbstractAxis, NoneType)):
+      raise TypeException('m_axisY', value, QAbstractAxis, NoneType)
+    #  writes the data member QAbstractAxis * QGraphsView::m_axisY
+    self.uglySide.call(
+        'ritual_set_11QGraphsView7m_axisY', self._addressOf(value),
+    )
+
+  @m_orientation.SET
+  def _setM_orientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation QGraphsView::m_orientation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('m_orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation QGraphsView::m_orientation
+    self.uglySide.call(
+        'ritual_set_11QGraphsView13m_orientation', value.value,
+    )
+
+  @m_theme.SET
+  def _setM_theme(self, value: QGraphsTheme) -> None:
+    """
+    Writes Qt's data member 'QGraphsTheme * QGraphsView::m_theme'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGraphsTheme
+    if not isinstance(value, (QGraphsTheme, NoneType)):
+      raise TypeException('m_theme', value, QGraphsTheme, NoneType)
+    #  writes the data member QGraphsTheme * QGraphsView::m_theme
+    self.uglySide.call(
+        'ritual_set_11QGraphsView7m_theme', self._addressOf(value),
+    )
+
+  @m_defaultTheme.SET
+  def _setM_defaultTheme(self, value: QGraphsTheme) -> None:
+    """
+    Writes Qt's data member 'QGraphsTheme * QGraphsView::m_defaultTheme'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGraphsTheme
+    if not isinstance(value, (QGraphsTheme, NoneType)):
+      raise TypeException('m_defaultTheme', value, QGraphsTheme, NoneType)
+    #  writes the data member QGraphsTheme * QGraphsView::m_defaultTheme
+    self.uglySide.call(
+        'ritual_set_11QGraphsView14m_defaultTheme', self._addressOf(value),
+    )
+
+  @m_graphSeriesCount.SET
+  def _setM_graphSeriesCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QGraphsView::m_graphSeriesCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_graphSeriesCount', value, int)
+    #  writes the data member qsizetype QGraphsView::m_graphSeriesCount
+    self.uglySide.call('ritual_set_11QGraphsView18m_graphSeriesCount', value)
+
+  @m_clipPlotArea.SET
+  def _setM_clipPlotArea(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGraphsView::m_clipPlotArea'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_clipPlotArea', value, bool)
+    #  writes the data member bool QGraphsView::m_clipPlotArea
+    self.uglySide.call('ritual_set_11QGraphsView14m_clipPlotArea', value)
+
+  @m_marginTop.SET
+  def _setM_marginTop(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_marginTop'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_marginTop', value, int, float)
+    #  writes the data member qreal QGraphsView::m_marginTop
+    self.uglySide.call('ritual_set_11QGraphsView11m_marginTop', value)
+
+  @m_marginBottom.SET
+  def _setM_marginBottom(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_marginBottom'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_marginBottom', value, int, float)
+    #  writes the data member qreal QGraphsView::m_marginBottom
+    self.uglySide.call('ritual_set_11QGraphsView14m_marginBottom', value)
+
+  @m_marginLeft.SET
+  def _setM_marginLeft(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_marginLeft'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_marginLeft', value, int, float)
+    #  writes the data member qreal QGraphsView::m_marginLeft
+    self.uglySide.call('ritual_set_11QGraphsView12m_marginLeft', value)
+
+  @m_marginRight.SET
+  def _setM_marginRight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_marginRight'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_marginRight', value, int, float)
+    #  writes the data member qreal QGraphsView::m_marginRight
+    self.uglySide.call('ritual_set_11QGraphsView13m_marginRight', value)
+
+  @m_plotArea.SET
+  def _setM_plotArea(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QGraphsView::m_plotArea'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_plotArea', value, QRectF)
+    #  writes the data member QRectF QGraphsView::m_plotArea
+    self.uglySide.call(
+        'ritual_set_11QGraphsView10m_plotArea', self._valueOf(value),
+    )
+
+  @m_x1AxisArea.SET
+  def _setM_x1AxisArea(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QGraphsView::m_x1AxisArea'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_x1AxisArea', value, QRectF)
+    #  writes the data member QRectF QGraphsView::m_x1AxisArea
+    self.uglySide.call(
+        'ritual_set_11QGraphsView12m_x1AxisArea', self._valueOf(value),
+    )
+
+  @m_x2AxisArea.SET
+  def _setM_x2AxisArea(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QGraphsView::m_x2AxisArea'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_x2AxisArea', value, QRectF)
+    #  writes the data member QRectF QGraphsView::m_x2AxisArea
+    self.uglySide.call(
+        'ritual_set_11QGraphsView12m_x2AxisArea', self._valueOf(value),
+    )
+
+  @m_y1AxisArea.SET
+  def _setM_y1AxisArea(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QGraphsView::m_y1AxisArea'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_y1AxisArea', value, QRectF)
+    #  writes the data member QRectF QGraphsView::m_y1AxisArea
+    self.uglySide.call(
+        'ritual_set_11QGraphsView12m_y1AxisArea', self._valueOf(value),
+    )
+
+  @m_y2AxisArea.SET
+  def _setM_y2AxisArea(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QGraphsView::m_y2AxisArea'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_y2AxisArea', value, QRectF)
+    #  writes the data member QRectF QGraphsView::m_y2AxisArea
+    self.uglySide.call(
+        'ritual_set_11QGraphsView12m_y2AxisArea', self._valueOf(value),
+    )
+
+  @m_y1AxisWidth.SET
+  def _setM_y1AxisWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_y1AxisWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_y1AxisWidth', value, int, float)
+    #  writes the data member qreal QGraphsView::m_y1AxisWidth
+    self.uglySide.call('ritual_set_11QGraphsView13m_y1AxisWidth', value)
+
+  @m_y2AxisWidth.SET
+  def _setM_y2AxisWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_y2AxisWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_y2AxisWidth', value, int, float)
+    #  writes the data member qreal QGraphsView::m_y2AxisWidth
+    self.uglySide.call('ritual_set_11QGraphsView13m_y2AxisWidth', value)
+
+  @m_x1AxisHeight.SET
+  def _setM_x1AxisHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_x1AxisHeight'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_x1AxisHeight', value, int, float)
+    #  writes the data member qreal QGraphsView::m_x1AxisHeight
+    self.uglySide.call('ritual_set_11QGraphsView14m_x1AxisHeight', value)
+
+  @m_x2AxisHeight.SET
+  def _setM_x2AxisHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_x2AxisHeight'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_x2AxisHeight', value, int, float)
+    #  writes the data member qreal QGraphsView::m_x2AxisHeight
+    self.uglySide.call('ritual_set_11QGraphsView14m_x2AxisHeight', value)
+
+  @m_hoverCount.SET
+  def _setM_hoverCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGraphsView::m_hoverCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hoverCount', value, int)
+    #  writes the data member int QGraphsView::m_hoverCount
+    self.uglySide.call('ritual_set_11QGraphsView12m_hoverCount', value)
+
+  @m_axisXSmoothing.SET
+  def _setM_axisXSmoothing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_axisXSmoothing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_axisXSmoothing', value, int, float)
+    #  writes the data member qreal QGraphsView::m_axisXSmoothing
+    self.uglySide.call('ritual_set_11QGraphsView16m_axisXSmoothing', value)
+
+  @m_axisYSmoothing.SET
+  def _setM_axisYSmoothing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_axisYSmoothing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_axisYSmoothing', value, int, float)
+    #  writes the data member qreal QGraphsView::m_axisYSmoothing
+    self.uglySide.call('ritual_set_11QGraphsView16m_axisYSmoothing', value)
+
+  @m_gridSmoothing.SET
+  def _setM_gridSmoothing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_gridSmoothing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_gridSmoothing', value, int, float)
+    #  writes the data member qreal QGraphsView::m_gridSmoothing
+    self.uglySide.call('ritual_set_11QGraphsView15m_gridSmoothing', value)
+
+  @m_isShadowVisible.SET
+  def _setM_isShadowVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGraphsView::m_isShadowVisible'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isShadowVisible', value, bool)
+    #  writes the data member bool QGraphsView::m_isShadowVisible
+    self.uglySide.call('ritual_set_11QGraphsView17m_isShadowVisible', value)
+
+  @m_shadowColor.SET
+  def _setM_shadowColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QGraphsView::m_shadowColor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_shadowColor', value, QColor)
+    #  writes the data member QColor QGraphsView::m_shadowColor
+    self.uglySide.call(
+        'ritual_set_11QGraphsView13m_shadowColor', self._valueOf(value),
+    )
+
+  @m_shadowBarWidth.SET
+  def _setM_shadowBarWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_shadowBarWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shadowBarWidth', value, int, float)
+    #  writes the data member qreal QGraphsView::m_shadowBarWidth
+    self.uglySide.call('ritual_set_11QGraphsView16m_shadowBarWidth', value)
+
+  @m_shadowXOffset.SET
+  def _setM_shadowXOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_shadowXOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shadowXOffset', value, int, float)
+    #  writes the data member qreal QGraphsView::m_shadowXOffset
+    self.uglySide.call('ritual_set_11QGraphsView15m_shadowXOffset', value)
+
+  @m_shadowYOffset.SET
+  def _setM_shadowYOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_shadowYOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shadowYOffset', value, int, float)
+    #  writes the data member qreal QGraphsView::m_shadowYOffset
+    self.uglySide.call('ritual_set_11QGraphsView15m_shadowYOffset', value)
+
+  @m_shadowSmoothing.SET
+  def _setM_shadowSmoothing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_shadowSmoothing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shadowSmoothing', value, int, float)
+    #  writes the data member qreal QGraphsView::m_shadowSmoothing
+    self.uglySide.call('ritual_set_11QGraphsView17m_shadowSmoothing', value)
+
+  @m_zoomStyle.SET
+  def _setM_zoomStyle(self, value: ZoomStyle) -> None:
+    """
+    Writes Qt's data member 'QGraphsView::ZoomStyle
+    QGraphsView::m_zoomStyle'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QGraphsView.ZoomStyle):
+      raise TypeException('m_zoomStyle', value, QGraphsView.ZoomStyle)
+    #  writes the data member ZoomStyle QGraphsView::m_zoomStyle
+    self.uglySide.call('ritual_set_11QGraphsView11m_zoomStyle', value.value)
+
+  @m_panStyle.SET
+  def _setM_panStyle(self, value: PanStyle) -> None:
+    """
+    Writes Qt's data member 'QGraphsView::PanStyle QGraphsView::m_panStyle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGraphsView.PanStyle):
+      raise TypeException('m_panStyle', value, QGraphsView.PanStyle)
+    #  writes the data member PanStyle QGraphsView::m_panStyle
+    self.uglySide.call('ritual_set_11QGraphsView10m_panStyle', value.value)
+
+  @m_zoomSensitivity.SET
+  def _setM_zoomSensitivity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsView::m_zoomSensitivity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zoomSensitivity', value, int, float)
+    #  writes the data member qreal QGraphsView::m_zoomSensitivity
+    self.uglySide.call('ritual_set_11QGraphsView17m_zoomSensitivity', value)
+
+  @m_zoomAreaEnabled.SET
+  def _setM_zoomAreaEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGraphsView::m_zoomAreaEnabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_zoomAreaEnabled', value, bool)
+    #  writes the data member bool QGraphsView::m_zoomAreaEnabled
+    self.uglySide.call('ritual_set_11QGraphsView17m_zoomAreaEnabled', value)
+
+  @m_zoomAreaDelegate.SET
+  def _setM_zoomAreaDelegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QGraphsView::m_zoomAreaDelegate'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'm_zoomAreaDelegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent * QGraphsView::m_zoomAreaDelegate
+    self.uglySide.call(
+        'ritual_set_11QGraphsView18m_zoomAreaDelegate',
+        self._addressOf(value),
+    )
+
+  @m_zoomAreaItem.SET
+  def _setM_zoomAreaItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QGraphsView::m_zoomAreaItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_zoomAreaItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QGraphsView::m_zoomAreaItem
+    self.uglySide.call(
+        'ritual_set_11QGraphsView14m_zoomAreaItem', self._addressOf(value),
+    )
+
+  @m_pinchHandler.SET
+  def _setM_pinchHandler(self, value: QQuickPinchHandler) -> None:
+    """
+    Writes Qt's data member 'QQuickPinchHandler *
+    QGraphsView::m_pinchHandler'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickPinchHandler
+    if not isinstance(value, (QQuickPinchHandler, NoneType)):
+      raise TypeException(
+          'm_pinchHandler', value, QQuickPinchHandler, NoneType)
+    #  writes the data member QQuickPinchHandler *
+    #      QGraphsView::m_pinchHandler
+    self.uglySide.call(
+        'ritual_set_11QGraphsView14m_pinchHandler', self._addressOf(value),
+    )
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGraphsView::m_initialized'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool QGraphsView::m_initialized
+    self.uglySide.call('ritual_set_11QGraphsView13m_initialized', value)
+
+  @m_useCanvasPainter.SET
+  def _setM_useCanvasPainter(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGraphsView::m_useCanvasPainter'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useCanvasPainter', value, bool)
+    #  writes the data member bool QGraphsView::m_useCanvasPainter
+    self.uglySide.call('ritual_set_11QGraphsView18m_useCanvasPainter', value)
+
+  @m_dynamicLabelMargins.SET
+  def _setM_dynamicLabelMargins(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGraphsView::m_dynamicLabelMargins'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dynamicLabelMargins', value, bool)
+    #  writes the data member bool QGraphsView::m_dynamicLabelMargins
+    self.uglySide.call(
+        'ritual_set_11QGraphsView21m_dynamicLabelMargins', value,
+    )
 
   @overload(QGraphsTheme)
   @overload(NoneType)

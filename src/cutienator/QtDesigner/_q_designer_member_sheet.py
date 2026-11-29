@@ -61,6 +61,9 @@ class QDesignerMemberSheet(QObject, QDesignerMemberSheetExtension):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QDesignerMemberSheet::~QDesignerMemberSheet()': the destructor:
     Python never removes a C++ QDesignerMemberSheet.
+  - Qt's 'reads the data member QDesignerMemberSheetPrivate *
+    QDesignerMemberSheet::d': gives 'QDesignerMemberSheetPrivate', which has
+    no cute class yet.
 
   What has no ritual
   ------------------

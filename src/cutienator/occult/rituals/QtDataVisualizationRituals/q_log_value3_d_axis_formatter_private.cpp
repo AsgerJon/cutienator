@@ -609,3 +609,136 @@ bool ritual_take_QLogValue3DAxisFormatterPrivate(
     void *call) {
   return static_cast<CuteQLogValue3DAxisFormatterPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QLogValue3DAxisFormatterPrivate::m_base
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_31QLogValue3DAxisFormatterPrivate6m_base(
+    QLogValue3DAxisFormatterPrivate *self) {
+  return self->m_base;
+}
+
+//  writes the data member qreal QLogValue3DAxisFormatterPrivate::m_base
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QLogValue3DAxisFormatterPrivate6m_base(
+    QLogValue3DAxisFormatterPrivate *self,
+    qreal value) {
+  self->m_base = value;
+}
+
+//  reads the data member qreal QLogValue3DAxisFormatterPrivate::m_logMin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_31QLogValue3DAxisFormatterPrivate8m_logMin(
+    QLogValue3DAxisFormatterPrivate *self) {
+  return self->m_logMin;
+}
+
+//  writes the data member qreal QLogValue3DAxisFormatterPrivate::m_logMin
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QLogValue3DAxisFormatterPrivate8m_logMin(
+    QLogValue3DAxisFormatterPrivate *self,
+    qreal value) {
+  self->m_logMin = value;
+}
+
+//  reads the data member qreal QLogValue3DAxisFormatterPrivate::m_logMax
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_31QLogValue3DAxisFormatterPrivate8m_logMax(
+    QLogValue3DAxisFormatterPrivate *self) {
+  return self->m_logMax;
+}
+
+//  writes the data member qreal QLogValue3DAxisFormatterPrivate::m_logMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QLogValue3DAxisFormatterPrivate8m_logMax(
+    QLogValue3DAxisFormatterPrivate *self,
+    qreal value) {
+  self->m_logMax = value;
+}
+
+//  reads the data member qreal
+//      QLogValue3DAxisFormatterPrivate::m_logRangeNormalizer
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_31QLogValue3DAxisFormatterPrivate20m_logRangeNormalizer(
+    QLogValue3DAxisFormatterPrivate *self) {
+  return self->m_logRangeNormalizer;
+}
+
+//  writes the data member qreal
+//      QLogValue3DAxisFormatterPrivate::m_logRangeNormalizer
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QLogValue3DAxisFormatterPrivate20m_logRangeNormalizer(
+    QLogValue3DAxisFormatterPrivate *self,
+    qreal value) {
+  self->m_logRangeNormalizer = value;
+}
+
+//  reads the data member bool QLogValue3DAxisFormatterPrivate::m_autoSubGrid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QLogValue3DAxisFormatterPrivate13m_autoSubGrid(
+    QLogValue3DAxisFormatterPrivate *self) {
+  return self->m_autoSubGrid;
+}
+
+//  writes the data member bool
+//      QLogValue3DAxisFormatterPrivate::m_autoSubGrid
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QLogValue3DAxisFormatterPrivate13m_autoSubGrid(
+    QLogValue3DAxisFormatterPrivate *self,
+    bool value) {
+  self->m_autoSubGrid = value;
+}
+
+//  reads the data member bool
+//      QLogValue3DAxisFormatterPrivate::m_showEdgeLabels
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QLogValue3DAxisFormatterPrivate16m_showEdgeLabels(
+    QLogValue3DAxisFormatterPrivate *self) {
+  return self->m_showEdgeLabels;
+}
+
+//  writes the data member bool
+//      QLogValue3DAxisFormatterPrivate::m_showEdgeLabels
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QLogValue3DAxisFormatterPrivate16m_showEdgeLabels(
+    QLogValue3DAxisFormatterPrivate *self,
+    bool value) {
+  self->m_showEdgeLabels = value;
+}
+
+//  reads the data member bool
+//      QLogValue3DAxisFormatterPrivate::m_evenMinSegment
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QLogValue3DAxisFormatterPrivate16m_evenMinSegment(
+    QLogValue3DAxisFormatterPrivate *self) {
+  return self->m_evenMinSegment;
+}
+
+//  writes the data member bool
+//      QLogValue3DAxisFormatterPrivate::m_evenMinSegment
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QLogValue3DAxisFormatterPrivate16m_evenMinSegment(
+    QLogValue3DAxisFormatterPrivate *self,
+    bool value) {
+  self->m_evenMinSegment = value;
+}
+
+//  reads the data member bool
+//      QLogValue3DAxisFormatterPrivate::m_evenMaxSegment
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QLogValue3DAxisFormatterPrivate16m_evenMaxSegment(
+    QLogValue3DAxisFormatterPrivate *self) {
+  return self->m_evenMaxSegment;
+}
+
+//  writes the data member bool
+//      QLogValue3DAxisFormatterPrivate::m_evenMaxSegment
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QLogValue3DAxisFormatterPrivate16m_evenMaxSegment(
+    QLogValue3DAxisFormatterPrivate *self,
+    bool value) {
+  self->m_evenMaxSegment = value;
+}

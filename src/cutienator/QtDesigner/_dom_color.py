@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +46,10 @@ class DomColor(CuteMixin, metaclass=MetaCute):
   'setElementRed', 'hasElementRed', 'clearElementRed', 'elementGreen',
   'setElementGreen', 'hasElementGreen', 'clearElementGreen', 'elementBlue',
   'setElementBlue', 'hasElementBlue', 'clearElementBlue'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's DomColor that
+  Python can read are attributes, 6 in all: 'm_attr_alpha',
+  'm_has_attr_alpha', 'm_children', 'm_red', 'm_green', 'm_blue'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +91,71 @@ class DomColor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomColor, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_attr_alpha = Field()
+  m_has_attr_alpha = Field()
+  m_children = Field()
+  m_red = Field()
+  m_green = Field()
+  m_blue = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_alpha.GET
+  def _getM_attr_alpha(self) -> int:
+    """
+    Reads Qt's data member 'int DomColor::m_attr_alpha'.
+    """
+    #  reads the data member int DomColor::m_attr_alpha
+    return self.uglySide.call('ritual_get_8DomColor12m_attr_alpha')
+
+  @m_has_attr_alpha.GET
+  def _getM_has_attr_alpha(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomColor::m_has_attr_alpha'.
+    """
+    #  reads the data member bool DomColor::m_has_attr_alpha
+    return self.uglySide.call('ritual_get_8DomColor16m_has_attr_alpha')
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomColor::m_children'.
+    """
+    #  reads the data member uint DomColor::m_children
+    return self.uglySide.call('ritual_get_8DomColor10m_children')
+
+  @m_red.GET
+  def _getM_red(self) -> int:
+    """
+    Reads Qt's data member 'int DomColor::m_red'.
+    """
+    #  reads the data member int DomColor::m_red
+    return self.uglySide.call('ritual_get_8DomColor5m_red')
+
+  @m_green.GET
+  def _getM_green(self) -> int:
+    """
+    Reads Qt's data member 'int DomColor::m_green'.
+    """
+    #  reads the data member int DomColor::m_green
+    return self.uglySide.call('ritual_get_8DomColor7m_green')
+
+  @m_blue.GET
+  def _getM_blue(self) -> int:
+    """
+    Reads Qt's data member 'int DomColor::m_blue'.
+    """
+    #  reads the data member int DomColor::m_blue
+    return self.uglySide.call('ritual_get_8DomColor6m_blue')
 
   def hasAttributeAlpha(self) -> bool:
     """
@@ -168,6 +232,72 @@ class DomColor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_alpha.SET
+  def _setM_attr_alpha(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomColor::m_attr_alpha'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_attr_alpha', value, int)
+    #  writes the data member int DomColor::m_attr_alpha
+    self.uglySide.call('ritual_set_8DomColor12m_attr_alpha', value)
+
+  @m_has_attr_alpha.SET
+  def _setM_has_attr_alpha(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomColor::m_has_attr_alpha'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_alpha', value, bool)
+    #  writes the data member bool DomColor::m_has_attr_alpha
+    self.uglySide.call('ritual_set_8DomColor16m_has_attr_alpha', value)
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomColor::m_children'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomColor::m_children
+    self.uglySide.call('ritual_set_8DomColor10m_children', value)
+
+  @m_red.SET
+  def _setM_red(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomColor::m_red'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_red', value, int)
+    #  writes the data member int DomColor::m_red
+    self.uglySide.call('ritual_set_8DomColor5m_red', value)
+
+  @m_green.SET
+  def _setM_green(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomColor::m_green'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_green', value, int)
+    #  writes the data member int DomColor::m_green
+    self.uglySide.call('ritual_set_8DomColor7m_green', value)
+
+  @m_blue.SET
+  def _setM_blue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomColor::m_blue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_blue', value, int)
+    #  writes the data member int DomColor::m_blue
+    self.uglySide.call('ritual_set_8DomColor6m_blue', value)
 
   @overload(int)
   def setAttributeAlpha(self, a: int) -> None:

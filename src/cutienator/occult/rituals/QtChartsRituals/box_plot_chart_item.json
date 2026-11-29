@@ -63,6 +63,30 @@
     ],
     "ritual_own_ZN16BoxPlotChartItem19handleDomainUpdatedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_16BoxPlotChartItem8m_series": ["address", "address"],
+    "ritual_set_16BoxPlotChartItem8m_series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16BoxPlotChartItem7m_boxes": ["address", "address"],
+    "ritual_set_16BoxPlotChartItem7m_boxes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16BoxPlotChartItem13m_seriesIndex": ["int", "address"],
+    "ritual_set_16BoxPlotChartItem13m_seriesIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16BoxPlotChartItem13m_seriesCount": ["int", "address"],
+    "ritual_set_16BoxPlotChartItem13m_seriesCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16BoxPlotChartItem11m_animation": ["address", "address"],
+    "ritual_set_16BoxPlotChartItem11m_animation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16BoxPlotChartItem14m_boundingRect": ["address", "address"],
+    "ritual_set_16BoxPlotChartItem14m_boundingRect": [
+      "nothing", "address", "address"
     ]
   }
 }

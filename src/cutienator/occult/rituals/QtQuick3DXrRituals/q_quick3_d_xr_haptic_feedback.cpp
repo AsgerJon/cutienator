@@ -580,3 +580,101 @@ void ritual_drop_QQuick3DXrHapticFeedback__enum_QQuick3DXrHapticFeedback_Conditi
     enum QQuick3DXrHapticFeedback::Condition *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QMetaObject::Connection
+//      QQuick3DXrHapticFeedback::m_triggerConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_24QQuick3DXrHapticFeedback19m_triggerConnection(
+    QQuick3DXrHapticFeedback *self) {
+  return &self->m_triggerConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuick3DXrHapticFeedback::m_triggerConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DXrHapticFeedback19m_triggerConnection(
+    QQuick3DXrHapticFeedback *self,
+    const QMetaObject::Connection *value) {
+  self->m_triggerConnection = *value;
+}
+
+//  reads the data member Controller QQuick3DXrHapticFeedback::m_controller
+extern "C" Q_DECL_EXPORT
+QQuick3DXrHapticFeedback::Controller ritual_get_24QQuick3DXrHapticFeedback12m_controller(
+    QQuick3DXrHapticFeedback *self) {
+  return self->m_controller;
+}
+
+//  writes the data member Controller QQuick3DXrHapticFeedback::m_controller
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DXrHapticFeedback12m_controller(
+    QQuick3DXrHapticFeedback *self,
+    QQuick3DXrHapticFeedback::Controller value) {
+  self->m_controller = value;
+}
+
+//  reads the data member Condition QQuick3DXrHapticFeedback::m_condition
+extern "C" Q_DECL_EXPORT
+QQuick3DXrHapticFeedback::Condition ritual_get_24QQuick3DXrHapticFeedback11m_condition(
+    QQuick3DXrHapticFeedback *self) {
+  return self->m_condition;
+}
+
+//  writes the data member Condition QQuick3DXrHapticFeedback::m_condition
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DXrHapticFeedback11m_condition(
+    QQuick3DXrHapticFeedback *self,
+    QQuick3DXrHapticFeedback::Condition value) {
+  self->m_condition = value;
+}
+
+//  reads the data member bool QQuick3DXrHapticFeedback::m_trigger
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DXrHapticFeedback9m_trigger(
+    QQuick3DXrHapticFeedback *self) {
+  return self->m_trigger;
+}
+
+//  writes the data member bool QQuick3DXrHapticFeedback::m_trigger
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DXrHapticFeedback9m_trigger(
+    QQuick3DXrHapticFeedback *self,
+    bool value) {
+  self->m_trigger = value;
+}
+
+//  reads the data member bool QQuick3DXrHapticFeedback::m_componentComplete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DXrHapticFeedback19m_componentComplete(
+    QQuick3DXrHapticFeedback *self) {
+  return self->m_componentComplete;
+}
+
+//  writes the data member bool QQuick3DXrHapticFeedback::m_componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DXrHapticFeedback19m_componentComplete(
+    QQuick3DXrHapticFeedback *self,
+    bool value) {
+  self->m_componentComplete = value;
+}
+
+//  reads the data member bool QQuick3DXrHapticFeedback::m_pending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DXrHapticFeedback9m_pending(
+    QQuick3DXrHapticFeedback *self) {
+  return self->m_pending;
+}
+
+//  writes the data member bool QQuick3DXrHapticFeedback::m_pending
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DXrHapticFeedback9m_pending(
+    QQuick3DXrHapticFeedback *self,
+    bool value) {
+  self->m_pending = value;
+}

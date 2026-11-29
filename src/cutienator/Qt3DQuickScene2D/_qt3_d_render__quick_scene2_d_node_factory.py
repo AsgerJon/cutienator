@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -47,8 +49,7 @@ class QuickScene2DNodeFactory(Qt3DCore.QAbstractNodeFactory):
 
   Every function of Qt's Qt3DRender::QuickScene2DNodeFactory that has a
   ritual and that Python can call so far, 2 names in all: 'createNode',
-  'registerType'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'registerType'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +61,7 @@ class QuickScene2DNodeFactory(Qt3DCore.QAbstractNodeFactory):
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 6 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -122,9 +123,61 @@ class QuickScene2DNodeFactory(Qt3DCore.QAbstractNodeFactory):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QuickScene2DNodeFactory:
+    """
+    Gives a new Qt3DRender::QuickScene2DNodeFactory made by Qt's copy
+    constructor: a C++ Qt3DRender::QuickScene2DNodeFactory of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QuickScene2DNodeFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> QuickScene2DNodeFactory:
+    """As '__copy__': C++ copies a Qt3DRender::QuickScene2DNodeFactory whole."""
+    return QuickScene2DNodeFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QuickScene2DNodeFactory::QuickScene2DNodeFactory()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-quickscene2dnodefactory.html
+    """
+    #  Qt3DRender::QuickScene2DNodeFactory::QuickScene2DNodeFactory()
+    self._noteCreation(QuickScene2DNodeFactory, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender23QuickScene2DNodeFactoryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QuickScene2DNodeFactory) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QuickScene2DNodeFactory::QuickScene2DNodeFactory(const
+    Qt3DRender::QuickScene2DNodeFactory &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-quickscene2dnodefactory.html
+
+    Parameters
+    ----------
+
+    other : QuickScene2DNodeFactory
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::QuickScene2DNodeFactory, which stays Python's own.
+    """
+    #  Qt3DRender::QuickScene2DNodeFactory::QuickScene2DNodeFactory(const
+    #      Qt3DRender::QuickScene2DNodeFactory &other)
+    self._noteCreation(QuickScene2DNodeFactory, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender23QuickScene2DNodeFactoryC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

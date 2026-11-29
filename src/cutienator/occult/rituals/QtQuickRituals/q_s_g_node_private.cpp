@@ -99,3 +99,46 @@ QString *ritual_ZN14QSGNodePrivate11descriptionEPK7QSGNode(
   return new QString(QSGNodePrivate::description(node));
 }
 #endif  // defined(QSG_RUNTIME_DESCRIPTION)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGNodePrivate::QSGNodePrivate(const QSGNodePrivate &other)
+extern "C" Q_DECL_EXPORT
+QSGNodePrivate *ritual_ZN14QSGNodePrivateC1ERKS_(
+    const QSGNodePrivate *other) {
+  return new QSGNodePrivate(*other);
+}
+
+#if defined(QSG_RUNTIME_DESCRIPTION)
+//  reads the data member QString QSGNodePrivate::descr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QSGNodePrivate5descr(QSGNodePrivate *self) {
+  return new QString(self->descr);
+}
+#endif  // defined(QSG_RUNTIME_DESCRIPTION)
+
+#if defined(QSG_RUNTIME_DESCRIPTION)
+//  writes the data member QString QSGNodePrivate::descr
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSGNodePrivate5descr(
+    QSGNodePrivate *self,
+    const QString *value) {
+  self->descr = *value;
+}
+#endif  // defined(QSG_RUNTIME_DESCRIPTION)
+
+//  reads the data member quint8 QSGNodePrivate::m_mutabilityGroup
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_14QSGNodePrivate17m_mutabilityGroup(QSGNodePrivate *self) {
+  return self->m_mutabilityGroup;
+}
+
+//  writes the data member quint8 QSGNodePrivate::m_mutabilityGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSGNodePrivate17m_mutabilityGroup(
+    QSGNodePrivate *self,
+    quint8 value) {
+  self->m_mutabilityGroup = value;
+}

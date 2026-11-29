@@ -11,6 +11,20 @@
     "ritual_ZNK17QAmbisonicDecoder15nOutputChannelsEv": ["int", "address"],
     "ritual_ZNK17QAmbisonicDecoder13outputSamplesEi": [
       "int", "address", "int"
+    ],
+    "ritual_get_17QAmbisonicDecoder13channelConfig": [
+      "unsigned int", "address"
+    ],
+    "ritual_get_17QAmbisonicDecoder5order": ["int", "address"],
+    "ritual_get_17QAmbisonicDecoder13inputChannels": ["int", "address"],
+    "ritual_get_17QAmbisonicDecoder14outputChannels": ["int", "address"],
+    "ritual_get_17QAmbisonicDecoder11decoderData": ["address", "address"],
+    "ritual_set_17QAmbisonicDecoder11decoderData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QAmbisonicDecoder13reverbFactors": ["address", "address"],
+    "ritual_set_17QAmbisonicDecoder13reverbFactors": [
+      "nothing", "address", "address"
     ]
   }
 }

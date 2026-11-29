@@ -49,6 +49,30 @@
       "nothing", "address", "int"
     ],
     "ritual_own_ZN20QSGSoftwareGlyphNode6updateEv": ["nothing", "address"],
-    "ritual_own_ZN20QSGSoftwareGlyphNode7recycleEv": ["nothing", "address"]
+    "ritual_own_ZN20QSGSoftwareGlyphNode7recycleEv": ["nothing", "address"],
+    "ritual_get_20QSGSoftwareGlyphNode10m_position": ["address", "address"],
+    "ritual_set_20QSGSoftwareGlyphNode10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSGSoftwareGlyphNode10m_glyphRun": ["address", "address"],
+    "ritual_set_20QSGSoftwareGlyphNode10m_glyphRun": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSGSoftwareGlyphNode7m_color": ["address", "address"],
+    "ritual_set_20QSGSoftwareGlyphNode7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSGSoftwareGlyphNode7m_style": ["int", "address"],
+    "ritual_set_20QSGSoftwareGlyphNode7m_style": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QSGSoftwareGlyphNode12m_styleColor": ["address", "address"],
+    "ritual_set_20QSGSoftwareGlyphNode12m_styleColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSGSoftwareGlyphNode10m_recycled": ["bool", "address"],
+    "ritual_set_20QSGSoftwareGlyphNode10m_recycled": [
+      "nothing", "address", "bool"
+    ]
   }
 }

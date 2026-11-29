@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class QAbstractCollisionShape(QQuick3DNode):
   Python can call so far, 8 names in all: 'metaObject', 'tr',
   'enableDebugDraw', 'isStaticShape', 'setEnableDebugDraw',
   'enableDebugDrawChanged', 'needsRebuild', 'handleScaleChange'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAbstractCollisionShape that Python can read are attributes, 3 in all:
+  'm_scaleDirty', 'm_prevScale', 'm_enableDebugDraw'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -174,12 +179,55 @@ class QAbstractCollisionShape(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractCollisionShape, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_scaleDirty = Field()
+  m_prevScale = Field()
+  m_enableDebugDraw = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scaleDirty.GET
+  def _getM_scaleDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractCollisionShape::m_scaleDirty'.
+    """
+    #  reads the data member bool QAbstractCollisionShape::m_scaleDirty
+    return self.uglySide.call(
+        'ritual_get_23QAbstractCollisionShape12m_scaleDirty',
+    )
+
+  @m_prevScale.GET
+  def _getM_prevScale(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QAbstractCollisionShape::m_prevScale'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractCollisionShape. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QAbstractCollisionShape::m_prevScale
+    address = self.uglySide.call(
+        'ritual_get_23QAbstractCollisionShape11m_prevScale',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_enableDebugDraw.GET
+  def _getM_enableDebugDraw(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractCollisionShape::m_enableDebugDraw'.
+    """
+    #  reads the data member bool QAbstractCollisionShape::m_enableDebugDraw
+    return self.uglySide.call(
+        'ritual_get_23QAbstractCollisionShape17m_enableDebugDraw',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -230,6 +278,48 @@ class QAbstractCollisionShape(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scaleDirty.SET
+  def _setM_scaleDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractCollisionShape::m_scaleDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_scaleDirty', value, bool)
+    #  writes the data member bool QAbstractCollisionShape::m_scaleDirty
+    self.uglySide.call(
+        'ritual_set_23QAbstractCollisionShape12m_scaleDirty', value,
+    )
+
+  @m_prevScale.SET
+  def _setM_prevScale(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QAbstractCollisionShape::m_prevScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_prevScale', value, QVector3D)
+    #  writes the data member QVector3D QAbstractCollisionShape::m_prevScale
+    self.uglySide.call(
+        'ritual_set_23QAbstractCollisionShape11m_prevScale',
+        self._valueOf(value),
+    )
+
+  @m_enableDebugDraw.SET
+  def _setM_enableDebugDraw(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractCollisionShape::m_enableDebugDraw'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enableDebugDraw', value, bool)
+    #  writes the data member bool QAbstractCollisionShape::m_enableDebugDraw
+    self.uglySide.call(
+        'ritual_set_23QAbstractCollisionShape17m_enableDebugDraw', value,
+    )
 
   @overload(bool)
   def setEnableDebugDraw(self, enableDebugDraw: bool) -> None:

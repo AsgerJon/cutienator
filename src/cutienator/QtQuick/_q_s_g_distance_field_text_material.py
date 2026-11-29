@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,10 @@ class QSGDistanceFieldTextMaterial(QSGMaterial):
   'compare', 'setColor', 'color', 'setGlyphCache', 'glyphCache',
   'setTexture', 'texture', 'setFontScale', 'fontScale', 'textureSize',
   'updateTextureSize', 'updateTextureSizeAndWrapper', 'wrapperTexture'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGDistanceFieldTextMaterial that Python can read are attributes, 6 in all:
+  'm_size', 'm_color', 'm_glyph_cache', 'm_texture', 'm_fontScale',
+  'm_sgTexture'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +116,103 @@ class QSGDistanceFieldTextMaterial(QSGMaterial):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGDistanceFieldTextMaterial, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_size = Field()
+  m_color = Field()
+  m_glyph_cache = Field()
+  m_texture = Field()
+  m_fontScale = Field()
+  m_sgTexture = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGDistanceFieldTextMaterial::m_size' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDistanceFieldTextMaterial. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QSize QSGDistanceFieldTextMaterial::m_size
+    address = self.uglySide.call(
+        'ritual_get_28QSGDistanceFieldTextMaterial6m_size',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_color.GET
+  def _getM_color(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D QSGDistanceFieldTextMaterial::m_color'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDistanceFieldTextMaterial. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVector4D QSGDistanceFieldTextMaterial::m_color
+    address = self.uglySide.call(
+        'ritual_get_28QSGDistanceFieldTextMaterial7m_color',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @m_glyph_cache.GET
+  def _getM_glyph_cache(self) -> Optional[QSGDistanceFieldGlyphCache]:
+    """
+    Reads Qt's data member 'QSGDistanceFieldGlyphCache *
+    QSGDistanceFieldTextMaterial::m_glyph_cache'.
+    """
+    #  reads the data member QSGDistanceFieldGlyphCache *
+    #      QSGDistanceFieldTextMaterial::m_glyph_cache
+    address = self.uglySide.call(
+        'ritual_get_28QSGDistanceFieldTextMaterial13m_glyph_cache',
+    )
+    return QSGDistanceFieldGlyphCache._cuteAt(address)
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QSGDistanceFieldGlyphCache.Texture]:
+    """
+    Reads Qt's data member 'const QSGDistanceFieldGlyphCache::Texture *
+    QSGDistanceFieldTextMaterial::m_texture'.
+    """
+    #  reads the data member const QSGDistanceFieldGlyphCache::Texture *
+    #      QSGDistanceFieldTextMaterial::m_texture
+    address = self.uglySide.call(
+        'ritual_get_28QSGDistanceFieldTextMaterial9m_texture',
+    )
+    return QSGDistanceFieldGlyphCache.Texture._cuteAt(address)
+
+  @m_fontScale.GET
+  def _getM_fontScale(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGDistanceFieldTextMaterial::m_fontScale'.
+    """
+    #  reads the data member qreal QSGDistanceFieldTextMaterial::m_fontScale
+    return self.uglySide.call(
+        'ritual_get_28QSGDistanceFieldTextMaterial11m_fontScale',
+    )
+
+  @m_sgTexture.GET
+  def _getM_sgTexture(self) -> Optional[QSGPlainTexture]:
+    """
+    Reads Qt's data member 'QSGPlainTexture *
+    QSGDistanceFieldTextMaterial::m_sgTexture'.
+    """
+    #  reads the data member QSGPlainTexture *
+    #      QSGDistanceFieldTextMaterial::m_sgTexture
+    address = self.uglySide.call(
+        'ritual_get_28QSGDistanceFieldTextMaterial11m_sgTexture',
+    )
+    from . import QSGPlainTexture
+    return QSGPlainTexture._cuteAt(address)
 
   def type(self) -> Optional[QSGMaterialType]:
     """
@@ -328,6 +424,102 @@ class QSGDistanceFieldTextMaterial(QSGMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGDistanceFieldTextMaterial::m_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QSGDistanceFieldTextMaterial::m_size
+    self.uglySide.call(
+        'ritual_set_28QSGDistanceFieldTextMaterial6m_size',
+        self._valueOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D
+    QSGDistanceFieldTextMaterial::m_color'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_color', value, QVector4D)
+    #  writes the data member QVector4D QSGDistanceFieldTextMaterial::m_color
+    self.uglySide.call(
+        'ritual_set_28QSGDistanceFieldTextMaterial7m_color',
+        self._valueOf(value),
+    )
+
+  @m_glyph_cache.SET
+  def _setM_glyph_cache(self, value: QSGDistanceFieldGlyphCache) -> None:
+    """
+    Writes Qt's data member 'QSGDistanceFieldGlyphCache *
+    QSGDistanceFieldTextMaterial::m_glyph_cache'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGDistanceFieldGlyphCache, NoneType)):
+      raise TypeException(
+          'm_glyph_cache', value, QSGDistanceFieldGlyphCache, NoneType)
+    #  writes the data member QSGDistanceFieldGlyphCache *
+    #      QSGDistanceFieldTextMaterial::m_glyph_cache
+    self.uglySide.call(
+        'ritual_set_28QSGDistanceFieldTextMaterial13m_glyph_cache',
+        self._addressOf(value),
+    )
+
+  @m_texture.SET
+  def _setM_texture(self, value: QSGDistanceFieldGlyphCache.Texture) -> None:
+    """
+    Writes Qt's data member 'const QSGDistanceFieldGlyphCache::Texture *
+    QSGDistanceFieldTextMaterial::m_texture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGDistanceFieldGlyphCache.Texture, NoneType)):
+      raise TypeException(
+          'm_texture', value, QSGDistanceFieldGlyphCache.Texture, NoneType)
+    #  writes the data member const QSGDistanceFieldGlyphCache::Texture *
+    #      QSGDistanceFieldTextMaterial::m_texture
+    self.uglySide.call(
+        'ritual_set_28QSGDistanceFieldTextMaterial9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_fontScale.SET
+  def _setM_fontScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QSGDistanceFieldTextMaterial::m_fontScale'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_fontScale', value, int, float)
+    #  writes the data member qreal QSGDistanceFieldTextMaterial::m_fontScale
+    self.uglySide.call(
+        'ritual_set_28QSGDistanceFieldTextMaterial11m_fontScale', value,
+    )
+
+  @m_sgTexture.SET
+  def _setM_sgTexture(self, value: QSGPlainTexture) -> None:
+    """
+    Writes Qt's data member 'QSGPlainTexture *
+    QSGDistanceFieldTextMaterial::m_sgTexture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSGPlainTexture
+    if not isinstance(value, (QSGPlainTexture, NoneType)):
+      raise TypeException('m_sgTexture', value, QSGPlainTexture, NoneType)
+    #  writes the data member QSGPlainTexture *
+    #      QSGDistanceFieldTextMaterial::m_sgTexture
+    self.uglySide.call(
+        'ritual_set_28QSGDistanceFieldTextMaterial11m_sgTexture',
+        self._addressOf(value),
+    )
 
   @overload(QColor)
   def setColor(self, color: QColor) -> None:

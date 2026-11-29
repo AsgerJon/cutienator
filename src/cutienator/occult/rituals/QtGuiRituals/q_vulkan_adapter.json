@@ -8,6 +8,14 @@
     "ritual_ZNK14QVulkanAdapter4infoEv": ["address", "address"],
     "ritual_ZN14QVulkanAdapterD1Ev": ["nothing", "address"],
     "ritual_take_QVulkanAdapter": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK14QVulkanAdapter4infoEv": ["address", "address"]
+    "ritual_own_ZNK14QVulkanAdapter4infoEv": ["address", "address"],
+    "ritual_ZN14QVulkanAdapterC1Ev": ["address"],
+    "ritual_ZN14QVulkanAdapterC1ERKS_": ["address", "address"],
+    "ritual_get_14QVulkanAdapter7physDev": ["address", "address"],
+    "ritual_set_14QVulkanAdapter7physDev": ["nothing", "address", "address"],
+    "ritual_get_14QVulkanAdapter11adapterInfo": ["address", "address"],
+    "ritual_set_14QVulkanAdapter11adapterInfo": [
+      "nothing", "address", "address"
+    ]
   }
 }

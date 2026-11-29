@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,8 +36,10 @@ class QQmlEnumValue(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlEnumValue yet. It can be made from Python, in 2
-  ways; see '__init__'.
+  No function of Qt's QQmlEnumValue yet. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QQmlEnumValue that Python
+  can read are attributes, 2 in all: 'namedValue', 'value'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +83,13 @@ class QQmlEnumValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlEnumValue, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  namedValue = Field()
+  value = Field()
 
   #  Virtual Variables
 
@@ -85,9 +97,47 @@ class QQmlEnumValue(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @namedValue.GET
+  def _getNamedValue(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlEnumValue::namedValue'.
+    """
+    #  reads the data member QString QQmlEnumValue::namedValue
+    return self.uglySide.call('ritual_get_13QQmlEnumValue10namedValue')
+
+  @value.GET
+  def _getValue(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlEnumValue::value'.
+    """
+    #  reads the data member int QQmlEnumValue::value
+    return self.uglySide.call('ritual_get_13QQmlEnumValue5value')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @namedValue.SET
+  def _setNamedValue(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlEnumValue::namedValue'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('namedValue', value, str)
+    #  writes the data member QString QQmlEnumValue::namedValue
+    self.uglySide.call('ritual_set_13QQmlEnumValue10namedValue', value)
+
+  @value.SET
+  def _setValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlEnumValue::value'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('value', value, int)
+    #  writes the data member int QQmlEnumValue::value
+    self.uglySide.call('ritual_set_13QQmlEnumValue5value', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +146,17 @@ class QQmlEnumValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlEnumValue:
+    """
+    Gives a new QQmlEnumValue made by Qt's copy constructor: a C++
+    QQmlEnumValue of its own, which Python owns, holding what this one holds.
+    """
+    return QQmlEnumValue(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlEnumValue:
+    """As '__copy__': C++ copies a QQmlEnumValue whole."""
+    return QQmlEnumValue(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +195,26 @@ class QQmlEnumValue(CuteMixin, metaclass=MetaCute):
     #  QQmlEnumValue::QQmlEnumValue(const QString &n, int v)
     self._noteCreation(QQmlEnumValue, lambda: Rituals.call(
         'ritual_ZN13QQmlEnumValueC1ERK7QStringi', n, v,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlEnumValue) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlEnumValue::QQmlEnumValue(const
+    QQmlEnumValue &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlenumvalue.html#QQmlEnumValue
+
+    Parameters
+    ----------
+
+    other : QQmlEnumValue
+      Passed on as a value: Qt reads the C++ QQmlEnumValue, which stays
+      Python's own.
+    """
+    #  QQmlEnumValue::QQmlEnumValue(const QQmlEnumValue &other)
+    self._noteCreation(QQmlEnumValue, lambda: Rituals.call(
+        'ritual_ZN13QQmlEnumValueC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

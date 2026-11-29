@@ -103,6 +103,60 @@
       "nothing", "address"
     ],
     "ritual_ZN16QQuickTouchPoint13sceneXChangedEv": ["nothing", "address"],
-    "ritual_ZN16QQuickTouchPoint13sceneYChangedEv": ["nothing", "address"]
+    "ritual_ZN16QQuickTouchPoint13sceneYChangedEv": ["nothing", "address"],
+    "ritual_get_16QQuickTouchPoint3_id": ["int", "address"],
+    "ritual_set_16QQuickTouchPoint3_id": ["nothing", "address", "int"],
+    "ritual_get_16QQuickTouchPoint2_x": ["double", "address"],
+    "ritual_set_16QQuickTouchPoint2_x": ["nothing", "address", "double"],
+    "ritual_get_16QQuickTouchPoint2_y": ["double", "address"],
+    "ritual_set_16QQuickTouchPoint2_y": ["nothing", "address", "double"],
+    "ritual_get_16QQuickTouchPoint9_pressure": ["double", "address"],
+    "ritual_set_16QQuickTouchPoint9_pressure": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QQuickTouchPoint9_rotation": ["double", "address"],
+    "ritual_set_16QQuickTouchPoint9_rotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QQuickTouchPoint17_ellipseDiameters": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickTouchPoint17_ellipseDiameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickTouchPoint9_velocity": ["address", "address"],
+    "ritual_set_16QQuickTouchPoint9_velocity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickTouchPoint5_area": ["address", "address"],
+    "ritual_set_16QQuickTouchPoint5_area": ["nothing", "address", "address"],
+    "ritual_get_16QQuickTouchPoint11_qmlDefined": ["bool", "address"],
+    "ritual_set_16QQuickTouchPoint11_qmlDefined": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuickTouchPoint6_inUse": ["bool", "address"],
+    "ritual_set_16QQuickTouchPoint6_inUse": ["nothing", "address", "bool"],
+    "ritual_get_16QQuickTouchPoint8_pressed": ["bool", "address"],
+    "ritual_set_16QQuickTouchPoint8_pressed": ["nothing", "address", "bool"],
+    "ritual_get_16QQuickTouchPoint7_startX": ["double", "address"],
+    "ritual_set_16QQuickTouchPoint7_startX": ["nothing", "address", "double"],
+    "ritual_get_16QQuickTouchPoint7_startY": ["double", "address"],
+    "ritual_set_16QQuickTouchPoint7_startY": ["nothing", "address", "double"],
+    "ritual_get_16QQuickTouchPoint10_previousX": ["double", "address"],
+    "ritual_set_16QQuickTouchPoint10_previousX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QQuickTouchPoint10_previousY": ["double", "address"],
+    "ritual_set_16QQuickTouchPoint10_previousY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QQuickTouchPoint7_sceneX": ["double", "address"],
+    "ritual_set_16QQuickTouchPoint7_sceneX": ["nothing", "address", "double"],
+    "ritual_get_16QQuickTouchPoint7_sceneY": ["double", "address"],
+    "ritual_set_16QQuickTouchPoint7_sceneY": ["nothing", "address", "double"],
+    "ritual_get_16QQuickTouchPoint9_uniqueId": ["address", "address"],
+    "ritual_set_16QQuickTouchPoint9_uniqueId": [
+      "nothing", "address", "address"
+    ]
   }
 }

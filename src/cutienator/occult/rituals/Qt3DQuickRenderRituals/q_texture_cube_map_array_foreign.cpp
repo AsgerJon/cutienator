@@ -27,3 +27,21 @@ void ritual_ZN27QTextureCubeMapArrayForeignD1Ev(
     QTextureCubeMapArrayForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextureCubeMapArrayForeign::QTextureCubeMapArrayForeign()
+extern "C" Q_DECL_EXPORT
+QTextureCubeMapArrayForeign *ritual_ZN27QTextureCubeMapArrayForeignC1Ev() {
+  return new QTextureCubeMapArrayForeign();
+}
+
+//  QTextureCubeMapArrayForeign::QTextureCubeMapArrayForeign(const
+//      QTextureCubeMapArrayForeign &other)
+extern "C" Q_DECL_EXPORT
+QTextureCubeMapArrayForeign *ritual_ZN27QTextureCubeMapArrayForeignC1ERKS_(
+    const QTextureCubeMapArrayForeign *other) {
+  return new QTextureCubeMapArrayForeign(*other);
+}

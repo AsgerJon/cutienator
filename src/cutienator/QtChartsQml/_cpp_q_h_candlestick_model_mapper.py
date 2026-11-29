@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class CppQHCandlestickModelMapper(CuteMixin, metaclass=MetaCute):
@@ -31,8 +35,8 @@ class CppQHCandlestickModelMapper(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's CppQHCandlestickModelMapper yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's CppQHCandlestickModelMapper yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +50,7 @@ class CppQHCandlestickModelMapper(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -103,9 +107,60 @@ class CppQHCandlestickModelMapper(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CppQHCandlestickModelMapper:
+    """
+    Gives a new CppQHCandlestickModelMapper made by Qt's copy constructor: a
+    C++ CppQHCandlestickModelMapper of its own, which Python owns, holding
+    what this one holds.
+    """
+    return CppQHCandlestickModelMapper(self)
+
+  def __deepcopy__(self, memo: dict) -> CppQHCandlestickModelMapper:
+    """As '__copy__': C++ copies a CppQHCandlestickModelMapper whole."""
+    return CppQHCandlestickModelMapper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'CppQHCandlestickModelMapper::CppQHCandlestickModelMapper()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cppqhcandlestickmodelmapper.html
+    """
+    #  CppQHCandlestickModelMapper::CppQHCandlestickModelMapper()
+    self._noteCreation(CppQHCandlestickModelMapper, lambda: Rituals.call(
+        'ritual_ZN27CppQHCandlestickModelMapperC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CppQHCandlestickModelMapper) -> None:
+    """
+    Notes what was given, for Qt's
+    'CppQHCandlestickModelMapper::CppQHCandlestickModelMapper(const
+    CppQHCandlestickModelMapper &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cppqhcandlestickmodelmapper.html
+
+    Parameters
+    ----------
+
+    other : CppQHCandlestickModelMapper
+      Passed on as a value: Qt reads the C++ CppQHCandlestickModelMapper,
+      which stays Python's own.
+    """
+    #  CppQHCandlestickModelMapper::CppQHCandlestickModelMapper(const
+    #      CppQHCandlestickModelMapper &other)
+    self._noteCreation(CppQHCandlestickModelMapper, lambda: Rituals.call(
+        'ritual_ZN27CppQHCandlestickModelMapperC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

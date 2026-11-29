@@ -64,6 +64,7 @@
     "ritual_list_size_QVector4D": ["long long", "address"],
     "ritual_list_at_QVector4D": ["address", "address", "long long"],
     "ritual_list_drop_QVector4D": ["nothing", "address"],
-    "ritual_ZN9QVector4DixEi": ["address", "address", "int"]
+    "ritual_ZN9QVector4DixEi": ["address", "address", "int"],
+    "ritual_ZN9QVector4DC1ERKS_": ["address", "address"]
   }
 }

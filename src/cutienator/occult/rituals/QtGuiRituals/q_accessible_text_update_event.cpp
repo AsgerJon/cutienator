@@ -106,3 +106,56 @@ bool ritual_take_QAccessibleTextUpdateEvent(
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+
+//  reads the data member int QAccessibleTextUpdateEvent::m_position
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QAccessibleTextUpdateEvent10m_position(
+    QAccessibleTextUpdateEvent *self) {
+  return self->m_position;
+}
+
+//  writes the data member int QAccessibleTextUpdateEvent::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAccessibleTextUpdateEvent10m_position(
+    QAccessibleTextUpdateEvent *self,
+    int value) {
+  self->m_position = value;
+}
+
+//  reads the data member QString QAccessibleTextUpdateEvent::m_oldText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QAccessibleTextUpdateEvent9m_oldText(
+    QAccessibleTextUpdateEvent *self) {
+  return new QString(self->m_oldText);
+}
+
+//  writes the data member QString QAccessibleTextUpdateEvent::m_oldText
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAccessibleTextUpdateEvent9m_oldText(
+    QAccessibleTextUpdateEvent *self,
+    const QString *value) {
+  self->m_oldText = *value;
+}
+
+//  reads the data member QString QAccessibleTextUpdateEvent::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QAccessibleTextUpdateEvent6m_text(
+    QAccessibleTextUpdateEvent *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString QAccessibleTextUpdateEvent::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAccessibleTextUpdateEvent6m_text(
+    QAccessibleTextUpdateEvent *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+#endif  // QT_CONFIG(accessibility)

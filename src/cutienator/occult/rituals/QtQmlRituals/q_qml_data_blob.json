@@ -87,6 +87,43 @@
     "ritual_own_ZN12QQmlDataBlob23downloadProgressChangedEd": [
       "nothing", "address", "double"
     ],
-    "ritual_own_ZN12QQmlDataBlob9completedEv": ["nothing", "address"]
+    "ritual_own_ZN12QQmlDataBlob9completedEv": ["nothing", "address"],
+    "ritual_get_12QQmlDataBlob12m_typeLoader": ["address", "address"],
+    "ritual_set_12QQmlDataBlob12m_typeLoader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlDataBlob8m_errors": ["address", "address"],
+    "ritual_set_12QQmlDataBlob8m_errors": ["nothing", "address", "address"],
+    "ritual_get_12QQmlDataBlob6m_type": ["int", "address"],
+    "ritual_set_12QQmlDataBlob6m_type": ["nothing", "address", "int"],
+    "ritual_get_12QQmlDataBlob5m_url": ["address", "address"],
+    "ritual_set_12QQmlDataBlob5m_url": ["nothing", "address", "address"],
+    "ritual_get_12QQmlDataBlob10m_finalUrl": ["address", "address"],
+    "ritual_set_12QQmlDataBlob10m_finalUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlDataBlob11m_urlString": ["text", "address"],
+    "ritual_set_12QQmlDataBlob11m_urlString": ["nothing", "address", "text"],
+    "ritual_get_12QQmlDataBlob16m_finalUrlString": ["text", "address"],
+    "ritual_set_12QQmlDataBlob16m_finalUrlString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_12QQmlDataBlob13m_waitingOnMe": ["address", "address"],
+    "ritual_set_12QQmlDataBlob13m_waitingOnMe": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlDataBlob15m_redirectCount": ["int", "address"],
+    "ritual_set_12QQmlDataBlob15m_redirectCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12QQmlDataBlob12m_inCallback": ["bool", "address"],
+    "ritual_set_12QQmlDataBlob12m_inCallback": ["nothing", "address", "bool"],
+    "ritual_get_12QQmlDataBlob8m_isDone": ["bool", "address"],
+    "ritual_set_12QQmlDataBlob8m_isDone": ["nothing", "address", "bool"],
+    "ritual_list_make_QQmlDataBlob_ptr": ["address"],
+    "ritual_list_add_QQmlDataBlob_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QQmlDataBlob_ptr": ["long long", "address"],
+    "ritual_list_at_QQmlDataBlob_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QQmlDataBlob_ptr": ["nothing", "address"]
   }
 }

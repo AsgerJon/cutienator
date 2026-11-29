@@ -38,6 +38,8 @@
     ],
     "ritual_own_ZN18QQmlJSAOTIRBuilder15setBindingValueEPN3QV412CompiledData7BindingEPN6QQmlJS3AST9StatementEPNS5_4NodeE": [
       "nothing", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN18QQmlJSAOTIRBuilderC1Ev": ["address"],
+    "ritual_ZN18QQmlJSAOTIRBuilderC1ERKS_": ["address", "address"]
   }
 }

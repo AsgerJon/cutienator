@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSSGCustomMaterialVariableSubstitution(CuteMixin, metaclass=MetaCute):
@@ -32,9 +38,11 @@ class QSSGCustomMaterialVariableSubstitution(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGCustomMaterialVariableSubstitution yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QSSGCustomMaterialVariableSubstitution yet. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGCustomMaterialVariableSubstitution that Python can read are attributes,
+  3 in all: 'builtin', 'actualName', 'multiViewDependent'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +90,15 @@ class QSSGCustomMaterialVariableSubstitution(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGCustomMaterialVariableSubstitution, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  builtin = Field()
+  actualName = Field()
+  multiViewDependent = Field()
 
   #  Virtual Variables
 
@@ -89,9 +106,107 @@ class QSSGCustomMaterialVariableSubstitution(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @builtin.GET
+  def _getBuiltin(self) -> QByteArrayView:
+    """
+    Reads Qt's data member 'QByteArrayView
+    QSSGCustomMaterialVariableSubstitution::builtin' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGCustomMaterialVariableSubstitution. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QByteArrayView
+    #      QSSGCustomMaterialVariableSubstitution::builtin
+    address = self.uglySide.call(
+        'ritual_get_38QSSGCustomMaterialVariableSubstitution7builtin',
+    )
+    from ..QtCore import QByteArrayView
+    return QByteArrayView._cuteInside(address, self)
+
+  @actualName.GET
+  def _getActualName(self) -> QByteArrayView:
+    """
+    Reads Qt's data member 'QByteArrayView
+    QSSGCustomMaterialVariableSubstitution::actualName' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSSGCustomMaterialVariableSubstitution. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArrayView
+    #      QSSGCustomMaterialVariableSubstitution::actualName
+    address = self.uglySide.call(
+        'ritual_get_38QSSGCustomMaterialVariableSubstitution10actualName',
+    )
+    from ..QtCore import QByteArrayView
+    return QByteArrayView._cuteInside(address, self)
+
+  @multiViewDependent.GET
+  def _getMultiViewDependent(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGCustomMaterialVariableSubstitution::multiViewDependent'.
+    """
+    #  reads the data member bool
+    #      QSSGCustomMaterialVariableSubstitution::multiViewDependent
+    return self.uglySide.call(
+        'ritual_get_38QSSGCustomMaterialVariableSubstitution18multiViewDepe'
+        'ndent',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @builtin.SET
+  def _setBuiltin(self, value: QByteArrayView) -> None:
+    """
+    Writes Qt's data member 'QByteArrayView
+    QSSGCustomMaterialVariableSubstitution::builtin'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArrayView
+    if not isinstance(value, QByteArrayView):
+      raise TypeException('builtin', value, QByteArrayView)
+    #  writes the data member QByteArrayView
+    #      QSSGCustomMaterialVariableSubstitution::builtin
+    self.uglySide.call(
+        'ritual_set_38QSSGCustomMaterialVariableSubstitution7builtin',
+        self._valueOf(value),
+    )
+
+  @actualName.SET
+  def _setActualName(self, value: QByteArrayView) -> None:
+    """
+    Writes Qt's data member 'QByteArrayView
+    QSSGCustomMaterialVariableSubstitution::actualName'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArrayView
+    if not isinstance(value, QByteArrayView):
+      raise TypeException('actualName', value, QByteArrayView)
+    #  writes the data member QByteArrayView
+    #      QSSGCustomMaterialVariableSubstitution::actualName
+    self.uglySide.call(
+        'ritual_set_38QSSGCustomMaterialVariableSubstitution10actualName',
+        self._valueOf(value),
+    )
+
+  @multiViewDependent.SET
+  def _setMultiViewDependent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGCustomMaterialVariableSubstitution::multiViewDependent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('multiViewDependent', value, bool)
+    #  writes the data member bool
+    #      QSSGCustomMaterialVariableSubstitution::multiViewDependent
+    self.uglySide.call(
+        'ritual_set_38QSSGCustomMaterialVariableSubstitution18multiViewDepe'
+        'ndent',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -101,9 +216,65 @@ class QSSGCustomMaterialVariableSubstitution(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGCustomMaterialVariableSubstitution:
+    """
+    Gives a new QSSGCustomMaterialVariableSubstitution made by Qt's copy
+    constructor: a C++ QSSGCustomMaterialVariableSubstitution of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QSSGCustomMaterialVariableSubstitution(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGCustomMaterialVariableSubstitution:
+    """As '__copy__': C++ copies a QSSGCustomMaterialVariableSubstitution whole."""
+    return QSSGCustomMaterialVariableSubstitution(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGCustomMaterialVariableSubstitution::
+    QSSGCustomMaterialVariableSubstitution()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgcustommaterialvariablesubstitution.html
+    """
+    #  QSSGCustomMaterialVariableSubstitution::
+    #      QSSGCustomMaterialVariableSubstitution()
+    self._noteCreation(
+        QSSGCustomMaterialVariableSubstitution, lambda: Rituals.call(
+            'ritual_ZN38QSSGCustomMaterialVariableSubstitutionC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGCustomMaterialVariableSubstitution) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGCustomMaterialVariableSubstitution::
+    QSSGCustomMaterialVariableSubstitution(const
+    QSSGCustomMaterialVariableSubstitution &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgcustommaterialvariablesubstitution.html
+
+    Parameters
+    ----------
+
+    other : QSSGCustomMaterialVariableSubstitution
+      Passed on as a value: Qt reads the C++
+      QSSGCustomMaterialVariableSubstitution, which stays Python's own.
+    """
+    #  QSSGCustomMaterialVariableSubstitution::
+    #      QSSGCustomMaterialVariableSubstitution(const
+    #      QSSGCustomMaterialVariableSubstitution &other)
+    self._noteCreation(
+        QSSGCustomMaterialVariableSubstitution, lambda: Rituals.call(
+            'ritual_ZN38QSSGCustomMaterialVariableSubstitutionC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

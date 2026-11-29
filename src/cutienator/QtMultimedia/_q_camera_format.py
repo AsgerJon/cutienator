@@ -189,6 +189,17 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCameraFormat:
+    """
+    Gives a new QCameraFormat made by Qt's copy constructor: a C++
+    QCameraFormat of its own, which Python owns, holding what this one holds.
+    """
+    return QCameraFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QCameraFormat:
+    """As '__copy__': C++ copies a QCameraFormat whole."""
+    return QCameraFormat(self)
+
   @overload(THIS)
   def __eq__(self, other: QCameraFormat) -> bool:
     """

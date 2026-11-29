@@ -168,3 +168,30 @@ QDebug *ritual_Zls6QDebugRK27QSslDiffieHellmanParameters(
 
 #endif  // !defined(QT_NO_SSL)
 #endif  // QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(ssl)
+#if !defined(QT_NO_SSL)
+
+//  reads the data member QSslDiffieHellmanParametersPrivate *
+//      QSslDiffieHellmanParameters::d
+extern "C" Q_DECL_EXPORT
+QSslDiffieHellmanParametersPrivate *ritual_get_27QSslDiffieHellmanParameters1d(
+    QSslDiffieHellmanParameters *self) {
+  return self->d;
+}
+
+//  writes the data member QSslDiffieHellmanParametersPrivate *
+//      QSslDiffieHellmanParameters::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSslDiffieHellmanParameters1d(
+    QSslDiffieHellmanParameters *self,
+    QSslDiffieHellmanParametersPrivate *value) {
+  self->d = value;
+}
+
+#endif  // !defined(QT_NO_SSL)
+#endif  // QT_CONFIG(ssl)

@@ -194,3 +194,42 @@ bool ritual_take_BarSeriesRenderCache(
     void *call) {
   return static_cast<CuteBarSeriesRenderCache *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtDataVisualization/6.12.0/QtDataVisualization/private/barrenderitem_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<BarRenderSliceItem>
+//      BarSeriesRenderCache::m_sliceArray
+extern "C" Q_DECL_EXPORT
+QList<BarRenderSliceItem> *ritual_get_20BarSeriesRenderCache12m_sliceArray(
+    BarSeriesRenderCache *self) {
+  return &self->m_sliceArray;
+}
+
+//  writes the data member QList<BarRenderSliceItem>
+//      BarSeriesRenderCache::m_sliceArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_20BarSeriesRenderCache12m_sliceArray(
+    BarSeriesRenderCache *self,
+    const QList<BarRenderSliceItem> *value) {
+  self->m_sliceArray = *value;
+}
+
+//  reads the data member int BarSeriesRenderCache::m_visualIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_20BarSeriesRenderCache13m_visualIndex(
+    BarSeriesRenderCache *self) {
+  return self->m_visualIndex;
+}
+
+//  writes the data member int BarSeriesRenderCache::m_visualIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_20BarSeriesRenderCache13m_visualIndex(
+    BarSeriesRenderCache *self,
+    int value) {
+  self->m_visualIndex = value;
+}

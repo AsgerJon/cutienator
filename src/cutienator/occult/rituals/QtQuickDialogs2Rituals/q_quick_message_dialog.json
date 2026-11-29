@@ -67,6 +67,12 @@
     "ritual_own_ZN19QQuickMessageDialog6onShowEP21QPlatformDialogHelper": [
       "nothing", "address", "address"
     ],
-    "ritual_own_ZNK19QQuickMessageDialog10dialogCodeEv": ["int", "address"]
+    "ritual_own_ZNK19QQuickMessageDialog10dialogCodeEv": ["int", "address"],
+    "ritual_get_19QQuickMessageDialog25m_roleOfLastButtonPressed": [
+      "int", "address"
+    ],
+    "ritual_set_19QQuickMessageDialog25m_roleOfLastButtonPressed": [
+      "nothing", "address", "int"
+    ]
   }
 }

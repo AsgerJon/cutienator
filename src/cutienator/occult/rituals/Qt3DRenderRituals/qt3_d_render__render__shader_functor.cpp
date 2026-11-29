@@ -123,3 +123,49 @@ void ritual_ZN10Qt3DRender6Render13ShaderFunctorD1Ev(
     Qt3DRender::Render::ShaderFunctor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::ShaderFunctor::ShaderFunctor(const
+//      Qt3DRender::Render::ShaderFunctor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ShaderFunctor *ritual_ZN10Qt3DRender6Render13ShaderFunctorC1ERKS1_(
+    const Qt3DRender::Render::ShaderFunctor *other) {
+  return new Qt3DRender::Render::ShaderFunctor(*other);
+}
+
+//  reads the data member AbstractRenderer *
+//      Qt3DRender::Render::ShaderFunctor::m_renderer
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::AbstractRenderer *ritual_get_10Qt3DRender6Render13ShaderFunctor10m_renderer(
+    Qt3DRender::Render::ShaderFunctor *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member AbstractRenderer *
+//      Qt3DRender::Render::ShaderFunctor::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13ShaderFunctor10m_renderer(
+    Qt3DRender::Render::ShaderFunctor *self,
+    Qt3DRender::Render::AbstractRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member ShaderManager *
+//      Qt3DRender::Render::ShaderFunctor::m_shaderManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ShaderManager *ritual_get_10Qt3DRender6Render13ShaderFunctor15m_shaderManager(
+    Qt3DRender::Render::ShaderFunctor *self) {
+  return self->m_shaderManager;
+}
+
+//  writes the data member ShaderManager *
+//      Qt3DRender::Render::ShaderFunctor::m_shaderManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13ShaderFunctor15m_shaderManager(
+    Qt3DRender::Render::ShaderFunctor *self,
+    Qt3DRender::Render::ShaderManager *value) {
+  self->m_shaderManager = value;
+}

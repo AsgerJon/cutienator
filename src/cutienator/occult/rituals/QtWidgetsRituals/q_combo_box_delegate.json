@@ -37,6 +37,10 @@
     ],
     "ritual_own_ZNK17QComboBoxDelegate8sizeHintERK20QStyleOptionViewItemRK11QModelIndex": [
       "address", "address", "address", "address"
+    ],
+    "ritual_get_17QComboBoxDelegate6mCombo": ["address", "address"],
+    "ritual_set_17QComboBoxDelegate6mCombo": [
+      "nothing", "address", "address"
     ]
   }
 }

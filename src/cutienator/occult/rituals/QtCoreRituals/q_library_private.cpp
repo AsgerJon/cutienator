@@ -146,3 +146,116 @@ void ritual_ZN15QLibraryPrivate14mergeLoadHintsE6QFlagsIN8QLibrary8LoadHintEE(
 
 #endif  // QT_CONFIG(library)
 #endif  // QT_CONFIG(library)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(library)
+#if QT_CONFIG(library)
+#include <QtCore/6.12.0/QtCore/private/qplugin_p.h>
+#include <QtCore/qatomic.h>
+
+//  reads the data member const QString QLibraryPrivate::fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QLibraryPrivate8fileName(QLibraryPrivate *self) {
+  return new QString(self->fileName);
+}
+
+//  reads the data member const QString QLibraryPrivate::fullVersion
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QLibraryPrivate11fullVersion(QLibraryPrivate *self) {
+  return new QString(self->fullVersion);
+}
+
+//  reads the data member QPluginParsedMetaData QLibraryPrivate::metaData
+extern "C" Q_DECL_EXPORT
+QPluginParsedMetaData *ritual_get_15QLibraryPrivate8metaData(
+    QLibraryPrivate *self) {
+  return &self->metaData;
+}
+
+//  writes the data member QPluginParsedMetaData QLibraryPrivate::metaData
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QLibraryPrivate8metaData(
+    QLibraryPrivate *self,
+    const QPluginParsedMetaData *value) {
+  self->metaData = *value;
+}
+
+//  reads the data member QString QLibraryPrivate::errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QLibraryPrivate11errorString(QLibraryPrivate *self) {
+  return new QString(self->errorString);
+}
+
+//  writes the data member QString QLibraryPrivate::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QLibraryPrivate11errorString(
+    QLibraryPrivate *self,
+    const QString *value) {
+  self->errorString = *value;
+}
+
+//  reads the data member QString QLibraryPrivate::qualifiedFileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QLibraryPrivate17qualifiedFileName(
+    QLibraryPrivate *self) {
+  return new QString(self->qualifiedFileName);
+}
+
+//  writes the data member QString QLibraryPrivate::qualifiedFileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QLibraryPrivate17qualifiedFileName(
+    QLibraryPrivate *self,
+    const QString *value) {
+  self->qualifiedFileName = *value;
+}
+
+//  reads the data member QAtomicInt QLibraryPrivate::loadHintsInt
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_15QLibraryPrivate12loadHintsInt(
+    QLibraryPrivate *self) {
+  return &self->loadHintsInt;
+}
+
+//  writes the data member QAtomicInt QLibraryPrivate::loadHintsInt
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QLibraryPrivate12loadHintsInt(
+    QLibraryPrivate *self,
+    const QAtomicInt *value) {
+  self->loadHintsInt = *value;
+}
+
+//  reads the data member QAtomicInt QLibraryPrivate::libraryRefCount
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_15QLibraryPrivate15libraryRefCount(
+    QLibraryPrivate *self) {
+  return &self->libraryRefCount;
+}
+
+//  writes the data member QAtomicInt QLibraryPrivate::libraryRefCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QLibraryPrivate15libraryRefCount(
+    QLibraryPrivate *self,
+    const QAtomicInt *value) {
+  self->libraryRefCount = *value;
+}
+
+//  reads the data member QAtomicInt QLibraryPrivate::libraryUnloadCount
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_15QLibraryPrivate18libraryUnloadCount(
+    QLibraryPrivate *self) {
+  return &self->libraryUnloadCount;
+}
+
+//  writes the data member QAtomicInt QLibraryPrivate::libraryUnloadCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QLibraryPrivate18libraryUnloadCount(
+    QLibraryPrivate *self,
+    const QAtomicInt *value) {
+  self->libraryUnloadCount = *value;
+}
+
+#endif  // QT_CONFIG(library)
+#endif  // QT_CONFIG(library)

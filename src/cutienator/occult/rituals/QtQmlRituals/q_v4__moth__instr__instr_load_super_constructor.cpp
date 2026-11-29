@@ -14,3 +14,22 @@ void ritual_ZN3QV44Moth5Instr26instr_LoadSuperConstructorD1Ev(
     QV4::Moth::Instr::instr_LoadSuperConstructor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_LoadSuperConstructor::instr_LoadSuperConstructor(
+//      )
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_LoadSuperConstructor *ritual_ZN3QV44Moth5Instr26instr_LoadSuperConstructorC1Ev() {
+  return new QV4::Moth::Instr::instr_LoadSuperConstructor();
+}
+
+//  QV4::Moth::Instr::instr_LoadSuperConstructor::instr_LoadSuperConstructor(
+//      const QV4::Moth::Instr::instr_LoadSuperConstructor &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_LoadSuperConstructor *ritual_ZN3QV44Moth5Instr26instr_LoadSuperConstructorC1ERKS2_(
+    const QV4::Moth::Instr::instr_LoadSuperConstructor *other) {
+  return new QV4::Moth::Instr::instr_LoadSuperConstructor(*other);
+}

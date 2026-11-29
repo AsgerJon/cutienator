@@ -54,3 +54,38 @@ void ritual_ZN16DomCustomWidgets22setElementCustomWidgetERK5QListIP15DomCustomWi
     const QList<DomCustomWidget *> *a) {
   self->setElementCustomWidget(*a);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomCustomWidgets::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16DomCustomWidgets10m_children(DomCustomWidgets *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomCustomWidgets::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DomCustomWidgets10m_children(
+    DomCustomWidgets *self,
+    uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomCustomWidget *>
+//      DomCustomWidgets::m_customWidget
+extern "C" Q_DECL_EXPORT
+QList<DomCustomWidget *> *ritual_get_16DomCustomWidgets14m_customWidget(
+    DomCustomWidgets *self) {
+  return &self->m_customWidget;
+}
+
+//  writes the data member QList<DomCustomWidget *>
+//      DomCustomWidgets::m_customWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_16DomCustomWidgets14m_customWidget(
+    DomCustomWidgets *self,
+    const QList<DomCustomWidget *> *value) {
+  self->m_customWidget = *value;
+}

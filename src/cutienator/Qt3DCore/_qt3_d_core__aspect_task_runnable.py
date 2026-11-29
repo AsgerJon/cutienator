@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -44,7 +47,10 @@ class AspectTaskRunnable(Qt3DCore.RunnableInterface):
   Every function of Qt's Qt3DCore::AspectTaskRunnable that has a ritual and
   that Python can call so far, 8 names in all: 'isRequired', 'run',
   'setPooler', 'setReserved', 'reserved', 'id', 'setId', 'type'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DCore::AspectTaskRunnable that Python can read are attributes, 6 in all:
+  'm_dependers', 'm_dependerCount', 'm_service', 'm_pooler', 'm_id',
+  'm_reserved'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +100,97 @@ class AspectTaskRunnable(Qt3DCore.RunnableInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::AspectTaskRunnable, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_dependers = Field()
+  m_dependerCount = Field()
+  m_service = Field()
+  m_pooler = Field()
+  m_id = Field()
+  m_reserved = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dependers.GET
+  def _getM_dependers(self) -> QList[AspectTaskRunnable]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::AspectTaskRunnable *>
+    Qt3DCore::AspectTaskRunnable::m_dependers' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DCore::AspectTaskRunnable. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<AspectTaskRunnable *>
+    #      Qt3DCore::AspectTaskRunnable::m_dependers
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore18AspectTaskRunnable11m_dependers',
+    )
+    return QList[AspectTaskRunnable]._cuteInside(address, self)
+
+  @m_dependerCount.GET
+  def _getM_dependerCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DCore::AspectTaskRunnable::m_dependerCount'.
+    """
+    #  reads the data member int
+    #      Qt3DCore::AspectTaskRunnable::m_dependerCount
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore18AspectTaskRunnable15m_dependerCount',
+    )
+
+  @m_service.GET
+  def _getM_service(self) -> Optional[Qt3DCore.QSystemInformationService]:
+    """
+    Reads Qt's data member 'Qt3DCore::QSystemInformationService *
+    Qt3DCore::AspectTaskRunnable::m_service'.
+    """
+    #  reads the data member QSystemInformationService *
+    #      Qt3DCore::AspectTaskRunnable::m_service
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore18AspectTaskRunnable9m_service',
+    )
+    return Qt3DCore.QSystemInformationService._cuteAt(address)
+
+  @m_pooler.GET
+  def _getM_pooler(self) -> Optional[Qt3DCore.QThreadPooler]:
+    """
+    Reads Qt's data member 'Qt3DCore::QThreadPooler *
+    Qt3DCore::AspectTaskRunnable::m_pooler'.
+    """
+    #  reads the data member QThreadPooler *
+    #      Qt3DCore::AspectTaskRunnable::m_pooler
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore18AspectTaskRunnable8m_pooler',
+    )
+    return Qt3DCore.QThreadPooler._cuteAt(address)
+
+  @m_id.GET
+  def _getM_id(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DCore::AspectTaskRunnable::m_id'.
+    """
+    #  reads the data member int Qt3DCore::AspectTaskRunnable::m_id
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore18AspectTaskRunnable4m_id',
+    )
+
+  @m_reserved.GET
+  def _getM_reserved(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DCore::AspectTaskRunnable::m_reserved'.
+    """
+    #  reads the data member bool Qt3DCore::AspectTaskRunnable::m_reserved
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore18AspectTaskRunnable10m_reserved',
+    )
 
   def isRequired(self) -> bool:
     """
@@ -140,6 +231,99 @@ class AspectTaskRunnable(Qt3DCore.RunnableInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dependers.SET
+  def _setM_dependers(self, value: QList[AspectTaskRunnable]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::AspectTaskRunnable *>
+    Qt3DCore::AspectTaskRunnable::m_dependers'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[AspectTaskRunnable](value)
+    if not isinstance(value, QList[AspectTaskRunnable]):
+      raise TypeException('m_dependers', value, QList[AspectTaskRunnable])
+    #  writes the data member QList<AspectTaskRunnable *>
+    #      Qt3DCore::AspectTaskRunnable::m_dependers
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore18AspectTaskRunnable11m_dependers',
+        self._valueOf(value),
+    )
+
+  @m_dependerCount.SET
+  def _setM_dependerCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DCore::AspectTaskRunnable::m_dependerCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dependerCount', value, int)
+    #  writes the data member int
+    #      Qt3DCore::AspectTaskRunnable::m_dependerCount
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore18AspectTaskRunnable15m_dependerCount', value,
+    )
+
+  @m_service.SET
+  def _setM_service(self, value: Qt3DCore.QSystemInformationService) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QSystemInformationService *
+    Qt3DCore::AspectTaskRunnable::m_service'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QSystemInformationService, NoneType)):
+      raise TypeException(
+          'm_service', value, Qt3DCore.QSystemInformationService, NoneType)
+    #  writes the data member QSystemInformationService *
+    #      Qt3DCore::AspectTaskRunnable::m_service
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore18AspectTaskRunnable9m_service',
+        self._addressOf(value),
+    )
+
+  @m_pooler.SET
+  def _setM_pooler(self, value: Qt3DCore.QThreadPooler) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QThreadPooler *
+    Qt3DCore::AspectTaskRunnable::m_pooler'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QThreadPooler, NoneType)):
+      raise TypeException(
+          'm_pooler', value, Qt3DCore.QThreadPooler, NoneType)
+    #  writes the data member QThreadPooler *
+    #      Qt3DCore::AspectTaskRunnable::m_pooler
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore18AspectTaskRunnable8m_pooler',
+        self._addressOf(value),
+    )
+
+  @m_id.SET
+  def _setM_id(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DCore::AspectTaskRunnable::m_id'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_id', value, int)
+    #  writes the data member int Qt3DCore::AspectTaskRunnable::m_id
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore18AspectTaskRunnable4m_id', value,
+    )
+
+  @m_reserved.SET
+  def _setM_reserved(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DCore::AspectTaskRunnable::m_reserved'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reserved', value, bool)
+    #  writes the data member bool Qt3DCore::AspectTaskRunnable::m_reserved
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore18AspectTaskRunnable10m_reserved', value,
+    )
 
   @overload(WAIT['Qt3DCore.QThreadPooler'])
   @overload(NoneType)
@@ -308,3 +492,17 @@ class AspectTaskRunnable(Qt3DCore.RunnableInterface):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8Qt3DCore18AspectTaskRunnable2idEv'
     return self.uglySide.call(ritual)
+
+
+#  Qt's 'QList<Qt3DCore::AspectTaskRunnable *>': the list of
+#  Qt3DCore::AspectTaskRunnable, which 'QList[AspectTaskRunnable]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  Qt3DCore::AspectTaskRunnable.
+QList.createKind(
+    AspectTaskRunnable, 'address',
+    make='ritual_list_make_Qt3DCore__AspectTaskRunnable_ptr',
+    add='ritual_list_add_Qt3DCore__AspectTaskRunnable_ptr',
+    size='ritual_list_size_Qt3DCore__AspectTaskRunnable_ptr',
+    at='ritual_list_at_Qt3DCore__AspectTaskRunnable_ptr',
+    drop='ritual_list_drop_Qt3DCore__AspectTaskRunnable_ptr',
+)

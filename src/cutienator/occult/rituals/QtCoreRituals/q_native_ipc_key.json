@@ -49,6 +49,10 @@
       "int", "address", "address"
     ],
     "ritual_ZeqRK13QNativeIpcKeyS1_": ["bool", "address", "address"],
-    "ritual_ZneRK13QNativeIpcKeyS1_": ["bool", "address", "address"]
+    "ritual_ZneRK13QNativeIpcKeyS1_": ["bool", "address", "address"],
+    "ritual_get_13QNativeIpcKey1d": ["address", "address"],
+    "ritual_set_13QNativeIpcKey1d": ["nothing", "address", "address"],
+    "ritual_get_13QNativeIpcKey3key": ["text", "address"],
+    "ritual_set_13QNativeIpcKey3key": ["nothing", "address", "text"]
   }
 }

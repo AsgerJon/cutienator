@@ -7,6 +7,8 @@
   "sigils": {
     "ritual_ZN16QSSGModelContextC1ERK15QSSGRenderModelRK10QMatrix4x4RK14QGenericMatrixILi3ELi3EfERKSt5arrayIS3_Lm2EE": [
       "address", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_16QSSGModelContext5model": ["address", "address"],
+    "ritual_get_16QSSGModelContext15globalTransform": ["address", "address"]
   }
 }

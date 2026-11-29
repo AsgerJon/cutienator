@@ -2378,3 +2378,16 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
     address = self.uglySide.call('ritual_ZN15QGraphicsWidget6d_funcEv')
     from . import QGraphicsWidgetPrivate
     return QGraphicsWidgetPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<QGraphicsWidget *>': the list of QGraphicsWidget, which
+#  'QList[QGraphicsWidget]' gives. It is made here, so that there is one as
+#  soon as there can be a QGraphicsWidget.
+QList.createKind(
+    QGraphicsWidget, 'address',
+    make='ritual_list_make_QGraphicsWidget_ptr',
+    add='ritual_list_add_QGraphicsWidget_ptr',
+    size='ritual_list_size_QGraphicsWidget_ptr',
+    at='ritual_list_at_QGraphicsWidget_ptr',
+    drop='ritual_list_drop_QGraphicsWidget_ptr',
+)

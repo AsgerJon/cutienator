@@ -17,6 +17,14 @@
     ],
     "ritual_take_QQmlDMObjectDataMetaObject": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_26QQmlDMObjectDataMetaObject6m_data": ["address", "address"],
+    "ritual_set_26QQmlDMObjectDataMetaObject6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQmlDMObjectDataMetaObject6m_type": ["address", "address"],
+    "ritual_set_26QQmlDMObjectDataMetaObject6m_type": [
+      "nothing", "address", "address"
     ]
   }
 }

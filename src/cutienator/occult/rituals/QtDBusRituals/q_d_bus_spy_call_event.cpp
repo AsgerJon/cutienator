@@ -160,3 +160,41 @@ bool ritual_take_QDBusSpyCallEvent(
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+#include <QtDBus/qdbusconnection.h>
+
+//  reads the data member QDBusConnection QDBusSpyCallEvent::conn
+extern "C" Q_DECL_EXPORT
+QDBusConnection *ritual_get_17QDBusSpyCallEvent4conn(
+    QDBusSpyCallEvent *self) {
+  return &self->conn;
+}
+
+//  writes the data member QDBusConnection QDBusSpyCallEvent::conn
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDBusSpyCallEvent4conn(
+    QDBusSpyCallEvent *self,
+    const QDBusConnection *value) {
+  self->conn = *value;
+}
+
+//  reads the data member QDBusMessage QDBusSpyCallEvent::msg
+extern "C" Q_DECL_EXPORT
+QDBusMessage *ritual_get_17QDBusSpyCallEvent3msg(QDBusSpyCallEvent *self) {
+  return &self->msg;
+}
+
+//  writes the data member QDBusMessage QDBusSpyCallEvent::msg
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDBusSpyCallEvent3msg(
+    QDBusSpyCallEvent *self,
+    const QDBusMessage *value) {
+  self->msg = *value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

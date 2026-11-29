@@ -25,6 +25,30 @@
     ],
     "ritual_ZN19QMediaPlayerPrivate12setVideoSinkEP10QVideoSink": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_19QMediaPlayerPrivate7control": ["address", "address"],
+    "ritual_set_19QMediaPlayerPrivate7control": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMediaPlayerPrivate8qrcMedia": ["address", "address"],
+    "ritual_set_19QMediaPlayerPrivate8qrcMedia": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMediaPlayerPrivate6source": ["address", "address"],
+    "ritual_set_19QMediaPlayerPrivate6source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMediaPlayerPrivate6stream": ["address", "address"],
+    "ritual_set_19QMediaPlayerPrivate6stream": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMediaPlayerPrivate15playbackOptions": [
+      "address", "address"
+    ],
+    "ritual_set_19QMediaPlayerPrivate15playbackOptions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QMediaPlayerPrivate5state": ["int", "address"],
+    "ritual_set_19QMediaPlayerPrivate5state": ["nothing", "address", "int"]
   }
 }

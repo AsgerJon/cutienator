@@ -9,3 +9,54 @@ void ritual_ZN12QQuickWindow17GraphicsStateInfoD1Ev(
     QQuickWindow::GraphicsStateInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickWindow::GraphicsStateInfo::GraphicsStateInfo()
+extern "C" Q_DECL_EXPORT
+QQuickWindow::GraphicsStateInfo *ritual_ZN12QQuickWindow17GraphicsStateInfoC1Ev() {
+  return new QQuickWindow::GraphicsStateInfo();
+}
+
+//  QQuickWindow::GraphicsStateInfo::GraphicsStateInfo(const
+//      QQuickWindow::GraphicsStateInfo &other)
+extern "C" Q_DECL_EXPORT
+QQuickWindow::GraphicsStateInfo *ritual_ZN12QQuickWindow17GraphicsStateInfoC1ERKS0_(
+    const QQuickWindow::GraphicsStateInfo *other) {
+  return new QQuickWindow::GraphicsStateInfo(*other);
+}
+
+//  reads the data member int
+//      QQuickWindow::GraphicsStateInfo::currentFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQuickWindow17GraphicsStateInfo16currentFrameSlot(
+    QQuickWindow::GraphicsStateInfo *self) {
+  return self->currentFrameSlot;
+}
+
+//  writes the data member int
+//      QQuickWindow::GraphicsStateInfo::currentFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickWindow17GraphicsStateInfo16currentFrameSlot(
+    QQuickWindow::GraphicsStateInfo *self,
+    int value) {
+  self->currentFrameSlot = value;
+}
+
+//  reads the data member int QQuickWindow::GraphicsStateInfo::framesInFlight
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQuickWindow17GraphicsStateInfo14framesInFlight(
+    QQuickWindow::GraphicsStateInfo *self) {
+  return self->framesInFlight;
+}
+
+//  writes the data member int
+//      QQuickWindow::GraphicsStateInfo::framesInFlight
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickWindow17GraphicsStateInfo14framesInFlight(
+    QQuickWindow::GraphicsStateInfo *self,
+    int value) {
+  self->framesInFlight = value;
+}

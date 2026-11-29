@@ -8,6 +8,29 @@
     "ritual_ZN11QPenPrivateC1ERK6QBrushdN2Qt8PenStyleENS3_11PenCapStyleENS3_12PenJoinStyleE": [
       "address", "address", "double", "int", "int", "int"
     ],
-    "ritual_ZN11QPenPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN11QPenPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN11QPenPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_11QPenPrivate5width": ["double", "address"],
+    "ritual_set_11QPenPrivate5width": ["nothing", "address", "double"],
+    "ritual_get_11QPenPrivate5brush": ["address", "address"],
+    "ritual_set_11QPenPrivate5brush": ["nothing", "address", "address"],
+    "ritual_get_11QPenPrivate5style": ["int", "address"],
+    "ritual_set_11QPenPrivate5style": ["nothing", "address", "int"],
+    "ritual_get_11QPenPrivate8capStyle": ["int", "address"],
+    "ritual_set_11QPenPrivate8capStyle": ["nothing", "address", "int"],
+    "ritual_get_11QPenPrivate9joinStyle": ["int", "address"],
+    "ritual_set_11QPenPrivate9joinStyle": ["nothing", "address", "int"],
+    "ritual_get_11QPenPrivate11dashPattern": ["address", "address"],
+    "ritual_set_11QPenPrivate11dashPattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QPenPrivate10dashOffset": ["double", "address"],
+    "ritual_set_11QPenPrivate10dashOffset": ["nothing", "address", "double"],
+    "ritual_get_11QPenPrivate10miterLimit": ["double", "address"],
+    "ritual_set_11QPenPrivate10miterLimit": ["nothing", "address", "double"],
+    "ritual_get_11QPenPrivate8cosmetic": ["unsigned int", "address"],
+    "ritual_set_11QPenPrivate8cosmetic": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

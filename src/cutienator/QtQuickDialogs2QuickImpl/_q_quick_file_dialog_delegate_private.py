@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,8 +49,10 @@ class QQuickFileDialogDelegatePrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickFileDialogDelegatePrivate that has a ritual
   and that Python can call so far, 7 names in all: 'q_func', 'get',
   'highlightFile', 'chooseFile', 'destroyTapHandler', 'handleLongPress',
-  'acceptKeyClick'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'acceptKeyClick'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickFileDialogDelegatePrivate that Python can read
+  are attributes, 5 in all: 'dialog', 'fileDialog', 'folderDialog',
+  'tapHandler', 'file'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +65,7 @@ class QQuickFileDialogDelegatePrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 9 functions Qt declares: 1 leans on 'vtable for
+  1 of the 10 functions Qt declares: 1 leans on 'vtable for
   QQuickFileDialogTapHandler', which Qt's source does not mark for use from
   outside Qt and has no code for that could be taken.
 
@@ -141,12 +145,93 @@ class QQuickFileDialogDelegatePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFileDialogDelegatePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  dialog = Field()
+  fileDialog = Field()
+  folderDialog = Field()
+  tapHandler = Field()
+  file = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dialog.GET
+  def _getDialog(self) -> Optional[QQuickDialog]:
+    """
+    Reads Qt's data member 'QQuickDialog *
+    QQuickFileDialogDelegatePrivate::dialog'.
+    """
+    #  reads the data member QQuickDialog *
+    #      QQuickFileDialogDelegatePrivate::dialog
+    address = self.uglySide.call(
+        'ritual_get_31QQuickFileDialogDelegatePrivate6dialog',
+    )
+    from ..QtQuickTemplates2 import QQuickDialog
+    return QQuickDialog._cuteAt(address)
+
+  @fileDialog.GET
+  def _getFileDialog(self) -> Optional[QQuickFileDialogImpl]:
+    """
+    Reads Qt's data member 'QQuickFileDialogImpl *
+    QQuickFileDialogDelegatePrivate::fileDialog'.
+    """
+    #  reads the data member QQuickFileDialogImpl *
+    #      QQuickFileDialogDelegatePrivate::fileDialog
+    address = self.uglySide.call(
+        'ritual_get_31QQuickFileDialogDelegatePrivate10fileDialog',
+    )
+    from . import QQuickFileDialogImpl
+    return QQuickFileDialogImpl._cuteAt(address)
+
+  @folderDialog.GET
+  def _getFolderDialog(self) -> Optional[QQuickFolderDialogImpl]:
+    """
+    Reads Qt's data member 'QQuickFolderDialogImpl *
+    QQuickFileDialogDelegatePrivate::folderDialog'.
+    """
+    #  reads the data member QQuickFolderDialogImpl *
+    #      QQuickFileDialogDelegatePrivate::folderDialog
+    address = self.uglySide.call(
+        'ritual_get_31QQuickFileDialogDelegatePrivate12folderDialog',
+    )
+    from . import QQuickFolderDialogImpl
+    return QQuickFolderDialogImpl._cuteAt(address)
+
+  @tapHandler.GET
+  def _getTapHandler(self) -> Optional[QQuickFileDialogTapHandler]:
+    """
+    Reads Qt's data member 'QQuickFileDialogTapHandler *
+    QQuickFileDialogDelegatePrivate::tapHandler'.
+    """
+    #  reads the data member QQuickFileDialogTapHandler *
+    #      QQuickFileDialogDelegatePrivate::tapHandler
+    address = self.uglySide.call(
+        'ritual_get_31QQuickFileDialogDelegatePrivate10tapHandler',
+    )
+    from . import QQuickFileDialogTapHandler
+    return QQuickFileDialogTapHandler._cuteAt(address)
+
+  @file.GET
+  def _getFile(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickFileDialogDelegatePrivate::file' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickFileDialogDelegatePrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl QQuickFileDialogDelegatePrivate::file
+    address = self.uglySide.call(
+        'ritual_get_31QQuickFileDialogDelegatePrivate4file',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
 
   @overload(Qt.Key)
   def acceptKeyClick(self, key: Qt.Key) -> bool:
@@ -178,6 +263,92 @@ class QQuickFileDialogDelegatePrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @dialog.SET
+  def _setDialog(self, value: QQuickDialog) -> None:
+    """
+    Writes Qt's data member 'QQuickDialog *
+    QQuickFileDialogDelegatePrivate::dialog'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuickTemplates2 import QQuickDialog
+    if not isinstance(value, (QQuickDialog, NoneType)):
+      raise TypeException('dialog', value, QQuickDialog, NoneType)
+    #  writes the data member QQuickDialog *
+    #      QQuickFileDialogDelegatePrivate::dialog
+    self.uglySide.call(
+        'ritual_set_31QQuickFileDialogDelegatePrivate6dialog',
+        self._addressOf(value),
+    )
+
+  @fileDialog.SET
+  def _setFileDialog(self, value: QQuickFileDialogImpl) -> None:
+    """
+    Writes Qt's data member 'QQuickFileDialogImpl *
+    QQuickFileDialogDelegatePrivate::fileDialog'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuickFileDialogImpl
+    if not isinstance(value, (QQuickFileDialogImpl, NoneType)):
+      raise TypeException(
+          'fileDialog', value, QQuickFileDialogImpl, NoneType)
+    #  writes the data member QQuickFileDialogImpl *
+    #      QQuickFileDialogDelegatePrivate::fileDialog
+    self.uglySide.call(
+        'ritual_set_31QQuickFileDialogDelegatePrivate10fileDialog',
+        self._addressOf(value),
+    )
+
+  @folderDialog.SET
+  def _setFolderDialog(self, value: QQuickFolderDialogImpl) -> None:
+    """
+    Writes Qt's data member 'QQuickFolderDialogImpl *
+    QQuickFileDialogDelegatePrivate::folderDialog'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuickFolderDialogImpl
+    if not isinstance(value, (QQuickFolderDialogImpl, NoneType)):
+      raise TypeException(
+          'folderDialog', value, QQuickFolderDialogImpl, NoneType)
+    #  writes the data member QQuickFolderDialogImpl *
+    #      QQuickFileDialogDelegatePrivate::folderDialog
+    self.uglySide.call(
+        'ritual_set_31QQuickFileDialogDelegatePrivate12folderDialog',
+        self._addressOf(value),
+    )
+
+  @tapHandler.SET
+  def _setTapHandler(self, value: QQuickFileDialogTapHandler) -> None:
+    """
+    Writes Qt's data member 'QQuickFileDialogTapHandler *
+    QQuickFileDialogDelegatePrivate::tapHandler'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuickFileDialogTapHandler
+    if not isinstance(value, (QQuickFileDialogTapHandler, NoneType)):
+      raise TypeException(
+          'tapHandler', value, QQuickFileDialogTapHandler, NoneType)
+    #  writes the data member QQuickFileDialogTapHandler *
+    #      QQuickFileDialogDelegatePrivate::tapHandler
+    self.uglySide.call(
+        'ritual_set_31QQuickFileDialogDelegatePrivate10tapHandler',
+        self._addressOf(value),
+    )
+
+  @file.SET
+  def _setFile(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickFileDialogDelegatePrivate::file'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('file', value, QUrl)
+    #  writes the data member QUrl QQuickFileDialogDelegatePrivate::file
+    self.uglySide.call(
+        'ritual_set_31QQuickFileDialogDelegatePrivate4file',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -189,6 +360,21 @@ class QQuickFileDialogDelegatePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickFileDialogDelegatePrivate::QQuickFileDialogDelegatePrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickfiledialogdelegateprivate.html
+    """
+    #  QQuickFileDialogDelegatePrivate::QQuickFileDialogDelegatePrivate()
+    self._noteCreation(QQuickFileDialogDelegatePrivate, lambda: Rituals.call(
+        'ritual_ZN31QQuickFileDialogDelegatePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

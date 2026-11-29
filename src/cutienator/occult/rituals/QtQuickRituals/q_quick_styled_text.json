@@ -5,6 +5,8 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QQuickStyledTextD1Ev": ["nothing", "address"]
+    "ritual_ZN16QQuickStyledTextD1Ev": ["nothing", "address"],
+    "ritual_get_16QQuickStyledText1d": ["address", "address"],
+    "ritual_set_16QQuickStyledText1d": ["nothing", "address", "address"]
   }
 }

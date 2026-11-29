@@ -42,3 +42,47 @@ void ritual_ZN3QV48Compiler7Context12KeyValuePairD1Ev(
     QV4::Compiler::Context::KeyValuePair *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Compiler::Context::KeyValuePair::KeyValuePair(const
+//      QV4::Compiler::Context::KeyValuePair &other)
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Context::KeyValuePair *ritual_ZN3QV48Compiler7Context12KeyValuePairC1ERKS2_(
+    const QV4::Compiler::Context::KeyValuePair *other) {
+  return new QV4::Compiler::Context::KeyValuePair(*other);
+}
+
+//  reads the data member quint32 QV4::Compiler::Context::KeyValuePair::_key
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Context12KeyValuePair4_key(
+    QV4::Compiler::Context::KeyValuePair *self) {
+  return self->_key;
+}
+
+//  writes the data member quint32 QV4::Compiler::Context::KeyValuePair::_key
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Context12KeyValuePair4_key(
+    QV4::Compiler::Context::KeyValuePair *self,
+    quint32 value) {
+  self->_key = value;
+}
+
+//  reads the data member quint32
+//      QV4::Compiler::Context::KeyValuePair::_value
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV48Compiler7Context12KeyValuePair6_value(
+    QV4::Compiler::Context::KeyValuePair *self) {
+  return self->_value;
+}
+
+//  writes the data member quint32
+//      QV4::Compiler::Context::KeyValuePair::_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Context12KeyValuePair6_value(
+    QV4::Compiler::Context::KeyValuePair *self,
+    quint32 value) {
+  self->_value = value;
+}

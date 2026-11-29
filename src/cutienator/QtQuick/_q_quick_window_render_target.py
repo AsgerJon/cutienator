@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -46,8 +50,8 @@ class QQuickWindowRenderTarget(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickWindowRenderTarget that has a ritual and that
-  Python can call so far, 1 name in all: 'reset'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'reset'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,9 +108,11 @@ class QQuickWindowRenderTarget(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QQuickWindowRenderTarget::ImplicitBuffers that has
-    a ritual and that Python can call so far, 1 name in all: 'reset'. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    a ritual and that Python can call so far, 1 name in all: 'reset'. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickWindowRenderTarget::ImplicitBuffers that Python can read are
+    attributes, 3 in all: 'depthStencil', 'depthStencilTexture',
+    'multisampleTexture'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -161,6 +167,15 @@ class QQuickWindowRenderTarget(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickWindowRenderTarget::ImplicitBuffers,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    depthStencil = Field()
+    depthStencilTexture = Field()
+    multisampleTexture = Field()
 
     #  Virtual Variables
 
@@ -168,9 +183,111 @@ class QQuickWindowRenderTarget(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @depthStencil.GET
+    def _getDepthStencil(self) -> Optional[QRhiRenderBuffer]:
+      """
+      Reads Qt's data member 'QRhiRenderBuffer *
+      QQuickWindowRenderTarget::ImplicitBuffers::depthStencil'.
+      """
+      #  reads the data member QRhiRenderBuffer *
+      #      QQuickWindowRenderTarget::ImplicitBuffers::depthStencil
+      address = self.uglySide.call(
+          'ritual_get_24QQuickWindowRenderTarget15ImplicitBuffers12depthSte'
+          'ncil',
+      )
+      from ..QtGui import QRhiRenderBuffer
+      return QRhiRenderBuffer._cuteAt(address)
+
+    @depthStencilTexture.GET
+    def _getDepthStencilTexture(self) -> Optional[QRhiTexture]:
+      """
+      Reads Qt's data member 'QRhiTexture *
+      QQuickWindowRenderTarget::ImplicitBuffers::depthStencilTexture'.
+      """
+      #  reads the data member QRhiTexture *
+      #      QQuickWindowRenderTarget::ImplicitBuffers::depthStencilTexture
+      address = self.uglySide.call(
+          'ritual_get_24QQuickWindowRenderTarget15ImplicitBuffers19depthSte'
+          'ncilTexture',
+      )
+      from ..QtGui import QRhiTexture
+      return QRhiTexture._cuteAt(address)
+
+    @multisampleTexture.GET
+    def _getMultisampleTexture(self) -> Optional[QRhiTexture]:
+      """
+      Reads Qt's data member 'QRhiTexture *
+      QQuickWindowRenderTarget::ImplicitBuffers::multisampleTexture'.
+      """
+      #  reads the data member QRhiTexture *
+      #      QQuickWindowRenderTarget::ImplicitBuffers::multisampleTexture
+      address = self.uglySide.call(
+          'ritual_get_24QQuickWindowRenderTarget15ImplicitBuffers18multisam'
+          'pleTexture',
+      )
+      from ..QtGui import QRhiTexture
+      return QRhiTexture._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @depthStencil.SET
+    def _setDepthStencil(self, value: QRhiRenderBuffer) -> None:
+      """
+      Writes Qt's data member 'QRhiRenderBuffer *
+      QQuickWindowRenderTarget::ImplicitBuffers::depthStencil'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiRenderBuffer
+      if not isinstance(value, (QRhiRenderBuffer, NoneType)):
+        raise TypeException(
+            'depthStencil', value, QRhiRenderBuffer, NoneType)
+      #  writes the data member QRhiRenderBuffer *
+      #      QQuickWindowRenderTarget::ImplicitBuffers::depthStencil
+      self.uglySide.call(
+          'ritual_set_24QQuickWindowRenderTarget15ImplicitBuffers12depthSte'
+          'ncil',
+          self._addressOf(value),
+      )
+
+    @depthStencilTexture.SET
+    def _setDepthStencilTexture(self, value: QRhiTexture) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture *
+      QQuickWindowRenderTarget::ImplicitBuffers::depthStencilTexture'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiTexture
+      if not isinstance(value, (QRhiTexture, NoneType)):
+        raise TypeException(
+            'depthStencilTexture', value, QRhiTexture, NoneType)
+      #  writes the data member QRhiTexture *
+      #      QQuickWindowRenderTarget::ImplicitBuffers::depthStencilTexture
+      self.uglySide.call(
+          'ritual_set_24QQuickWindowRenderTarget15ImplicitBuffers19depthSte'
+          'ncilTexture',
+          self._addressOf(value),
+      )
+
+    @multisampleTexture.SET
+    def _setMultisampleTexture(self, value: QRhiTexture) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture *
+      QQuickWindowRenderTarget::ImplicitBuffers::multisampleTexture'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiTexture
+      if not isinstance(value, (QRhiTexture, NoneType)):
+        raise TypeException(
+            'multisampleTexture', value, QRhiTexture, NoneType)
+      #  writes the data member QRhiTexture *
+      #      QQuickWindowRenderTarget::ImplicitBuffers::multisampleTexture
+      self.uglySide.call(
+          'ritual_set_24QQuickWindowRenderTarget15ImplicitBuffers18multisam'
+          'pleTexture',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,9 +297,66 @@ class QQuickWindowRenderTarget(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ImplicitBuffers:
+      """
+      Gives a new QQuickWindowRenderTarget::ImplicitBuffers made by Qt's copy
+      constructor: a C++ QQuickWindowRenderTarget::ImplicitBuffers of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QQuickWindowRenderTarget.ImplicitBuffers(self)
+
+    def __deepcopy__(self, memo: dict) -> ImplicitBuffers:
+      """As '__copy__': C++ copies a QQuickWindowRenderTarget::ImplicitBuffers whole."""
+      return QQuickWindowRenderTarget.ImplicitBuffers(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickWindowRenderTarget::ImplicitBuffers::ImplicitBuffers()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickwindowrendertarget-implicitbuffers.html
+      """
+      #  QQuickWindowRenderTarget::ImplicitBuffers::ImplicitBuffers()
+      self._noteCreation(
+          QQuickWindowRenderTarget.ImplicitBuffers, lambda: Rituals.call(
+              'ritual_ZN24QQuickWindowRenderTarget15ImplicitBuffersC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuickWindowRenderTarget.ImplicitBuffers,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickWindowRenderTarget::ImplicitBuffers::ImplicitBuffers(const
+      QQuickWindowRenderTarget::ImplicitBuffers &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickwindowrendertarget-implicitbuffers.html
+
+      Parameters
+      ----------
+
+      other : QQuickWindowRenderTarget.ImplicitBuffers
+        Passed on as a value: Qt reads the C++
+        QQuickWindowRenderTarget::ImplicitBuffers, which stays Python's own.
+      """
+      #  QQuickWindowRenderTarget::ImplicitBuffers::ImplicitBuffers(const
+      #      QQuickWindowRenderTarget::ImplicitBuffers &other)
+      self._noteCreation(
+          QQuickWindowRenderTarget.ImplicitBuffers, lambda: Rituals.call(
+              'ritual_ZN24QQuickWindowRenderTarget15ImplicitBuffersC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,9 +443,59 @@ class QQuickWindowRenderTarget(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickWindowRenderTarget:
+    """
+    Gives a new QQuickWindowRenderTarget made by Qt's copy constructor: a C++
+    QQuickWindowRenderTarget of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickWindowRenderTarget(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickWindowRenderTarget:
+    """As '__copy__': C++ copies a QQuickWindowRenderTarget whole."""
+    return QQuickWindowRenderTarget(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickWindowRenderTarget::QQuickWindowRenderTarget()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwindowrendertarget.html
+    """
+    #  QQuickWindowRenderTarget::QQuickWindowRenderTarget()
+    self._noteCreation(QQuickWindowRenderTarget, lambda: Rituals.call(
+        'ritual_ZN24QQuickWindowRenderTargetC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickWindowRenderTarget) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickWindowRenderTarget::QQuickWindowRenderTarget(const
+    QQuickWindowRenderTarget &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwindowrendertarget.html
+
+    Parameters
+    ----------
+
+    other : QQuickWindowRenderTarget
+      Passed on as a value: Qt reads the C++ QQuickWindowRenderTarget, which
+      stays Python's own.
+    """
+    #  QQuickWindowRenderTarget::QQuickWindowRenderTarget(const
+    #      QQuickWindowRenderTarget &other)
+    self._noteCreation(QQuickWindowRenderTarget, lambda: Rituals.call(
+        'ritual_ZN24QQuickWindowRenderTargetC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -4,6 +4,22 @@
     "QtQml/qqmlprivate.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QQmlPrivate18RegisterAutoParentD1Ev": ["nothing", "address"]
+    "ritual_ZN11QQmlPrivate18RegisterAutoParentD1Ev": ["nothing", "address"],
+    "ritual_ZN11QQmlPrivate18RegisterAutoParentC1Ev": ["address"],
+    "ritual_ZN11QQmlPrivate18RegisterAutoParentC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate18RegisterAutoParent13structVersion": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlPrivate18RegisterAutoParent13structVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QQmlPrivate18RegisterAutoParent8function": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate18RegisterAutoParent8function": [
+      "nothing", "address", "address"
+    ]
   }
 }

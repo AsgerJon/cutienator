@@ -44,3 +44,91 @@ void ritual_ZN29QGraphicsOpacityEffectPrivateD1Ev(
 
 #endif  // QT_CONFIG(graphicseffect)
 #endif  // QT_CONFIG(graphicseffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicseffect)
+#if QT_CONFIG(graphicseffect)
+#include <QtGui/qbrush.h>
+
+//  reads the data member qreal QGraphicsOpacityEffectPrivate::opacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_29QGraphicsOpacityEffectPrivate7opacity(
+    QGraphicsOpacityEffectPrivate *self) {
+  return self->opacity;
+}
+
+//  writes the data member qreal QGraphicsOpacityEffectPrivate::opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QGraphicsOpacityEffectPrivate7opacity(
+    QGraphicsOpacityEffectPrivate *self,
+    qreal value) {
+  self->opacity = value;
+}
+
+//  reads the data member QBrush QGraphicsOpacityEffectPrivate::opacityMask
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_29QGraphicsOpacityEffectPrivate11opacityMask(
+    QGraphicsOpacityEffectPrivate *self) {
+  return &self->opacityMask;
+}
+
+//  writes the data member QBrush QGraphicsOpacityEffectPrivate::opacityMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QGraphicsOpacityEffectPrivate11opacityMask(
+    QGraphicsOpacityEffectPrivate *self,
+    const QBrush *value) {
+  self->opacityMask = *value;
+}
+
+//  reads the data member uint
+//      QGraphicsOpacityEffectPrivate::isFullyTransparent
+extern "C" Q_DECL_EXPORT
+uint ritual_get_29QGraphicsOpacityEffectPrivate18isFullyTransparent(
+    QGraphicsOpacityEffectPrivate *self) {
+  return self->isFullyTransparent;
+}
+
+//  writes the data member uint
+//      QGraphicsOpacityEffectPrivate::isFullyTransparent
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QGraphicsOpacityEffectPrivate18isFullyTransparent(
+    QGraphicsOpacityEffectPrivate *self,
+    uint value) {
+  self->isFullyTransparent = value;
+}
+
+//  reads the data member uint QGraphicsOpacityEffectPrivate::isFullyOpaque
+extern "C" Q_DECL_EXPORT
+uint ritual_get_29QGraphicsOpacityEffectPrivate13isFullyOpaque(
+    QGraphicsOpacityEffectPrivate *self) {
+  return self->isFullyOpaque;
+}
+
+//  writes the data member uint QGraphicsOpacityEffectPrivate::isFullyOpaque
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QGraphicsOpacityEffectPrivate13isFullyOpaque(
+    QGraphicsOpacityEffectPrivate *self,
+    uint value) {
+  self->isFullyOpaque = value;
+}
+
+//  reads the data member uint QGraphicsOpacityEffectPrivate::hasOpacityMask
+extern "C" Q_DECL_EXPORT
+uint ritual_get_29QGraphicsOpacityEffectPrivate14hasOpacityMask(
+    QGraphicsOpacityEffectPrivate *self) {
+  return self->hasOpacityMask;
+}
+
+//  writes the data member uint QGraphicsOpacityEffectPrivate::hasOpacityMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QGraphicsOpacityEffectPrivate14hasOpacityMask(
+    QGraphicsOpacityEffectPrivate *self,
+    uint value) {
+  self->hasOpacityMask = value;
+}
+
+#endif  // QT_CONFIG(graphicseffect)
+#endif  // QT_CONFIG(graphicseffect)

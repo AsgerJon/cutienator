@@ -105,3 +105,44 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14PropertyPathIdD1Ev(PropertyPathId *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  PropertyPathId::PropertyPathId(const PropertyPathId &other)
+extern "C" Q_DECL_EXPORT
+PropertyPathId *ritual_ZN14PropertyPathIdC1ERKS_(
+    const PropertyPathId *other) {
+  return new PropertyPathId(*other);
+}
+
+//  reads the data member QQSK::Property PropertyPathId::m_property
+extern "C" Q_DECL_EXPORT
+QQSK::Property ritual_get_14PropertyPathId10m_property(
+    PropertyPathId *self) {
+  return self->m_property;
+}
+
+//  writes the data member QQSK::Property PropertyPathId::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_14PropertyPathId10m_property(
+    PropertyPathId *self,
+    QQSK::Property value) {
+  self->m_property = value;
+}
+
+//  reads the data member PropertyPathId_t PropertyPathId::m_groupStart
+extern "C" Q_DECL_EXPORT
+PropertyPathId_t ritual_get_14PropertyPathId12m_groupStart(
+    PropertyPathId *self) {
+  return self->m_groupStart;
+}
+
+//  writes the data member PropertyPathId_t PropertyPathId::m_groupStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_14PropertyPathId12m_groupStart(
+    PropertyPathId *self,
+    PropertyPathId_t value) {
+  self->m_groupStart = value;
+}

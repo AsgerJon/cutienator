@@ -5,6 +5,39 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QRemoteObjectPackets10ObjectInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN20QRemoteObjectPackets10ObjectInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN20QRemoteObjectPackets10ObjectInfoC1Ev": ["address"],
+    "ritual_ZN20QRemoteObjectPackets10ObjectInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QRemoteObjectPackets10ObjectInfo4name": ["text", "address"],
+    "ritual_set_20QRemoteObjectPackets10ObjectInfo4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QRemoteObjectPackets10ObjectInfo8typeName": [
+      "text", "address"
+    ],
+    "ritual_set_20QRemoteObjectPackets10ObjectInfo8typeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QRemoteObjectPackets10ObjectInfo9signature": [
+      "address", "address"
+    ],
+    "ritual_set_20QRemoteObjectPackets10ObjectInfo9signature": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QRemoteObjectPackets__ObjectInfo": ["address"],
+    "ritual_list_add_QRemoteObjectPackets__ObjectInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QRemoteObjectPackets__ObjectInfo": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QRemoteObjectPackets__ObjectInfo": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QRemoteObjectPackets__ObjectInfo": [
+      "nothing", "address"
+    ]
   }
 }

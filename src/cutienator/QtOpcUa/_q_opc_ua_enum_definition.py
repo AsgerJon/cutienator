@@ -155,6 +155,18 @@ class QOpcUaEnumDefinition(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaEnumDefinition:
+    """
+    Gives a new QOpcUaEnumDefinition made by Qt's copy constructor: a C++
+    QOpcUaEnumDefinition of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaEnumDefinition(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaEnumDefinition:
+    """As '__copy__': C++ copies a QOpcUaEnumDefinition whole."""
+    return QOpcUaEnumDefinition(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaEnumDefinition) -> bool:
     """

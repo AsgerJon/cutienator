@@ -567,3 +567,43 @@ bool ritual_ZN3QV44Heap8Sequence14storeReferenceEv(
     QV4::Heap::Sequence *self) {
   return self->storeReference();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QtPrivate::QMetaTypeInterface *
+//      QV4::Heap::Sequence::m_listType
+extern "C" Q_DECL_EXPORT
+const QtPrivate::QMetaTypeInterface *ritual_get_3QV44Heap8Sequence10m_listType(
+    QV4::Heap::Sequence *self) {
+  return self->m_listType;
+}
+
+//  writes the data member const QtPrivate::QMetaTypeInterface *
+//      QV4::Heap::Sequence::m_listType
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap8Sequence10m_listType(
+    QV4::Heap::Sequence *self,
+    const QtPrivate::QMetaTypeInterface *value) {
+  self->m_listType = value;
+}
+
+//  reads the data member const
+//      QtMetaContainerPrivate::QMetaSequenceInterface *
+//      QV4::Heap::Sequence::m_metaSequence
+extern "C" Q_DECL_EXPORT
+const QtMetaContainerPrivate::QMetaSequenceInterface *ritual_get_3QV44Heap8Sequence14m_metaSequence(
+    QV4::Heap::Sequence *self) {
+  return self->m_metaSequence;
+}
+
+//  writes the data member const
+//      QtMetaContainerPrivate::QMetaSequenceInterface *
+//      QV4::Heap::Sequence::m_metaSequence
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap8Sequence14m_metaSequence(
+    QV4::Heap::Sequence *self,
+    const QtMetaContainerPrivate::QMetaSequenceInterface *value) {
+  self->m_metaSequence = value;
+}

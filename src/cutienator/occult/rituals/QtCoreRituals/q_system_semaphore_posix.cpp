@@ -292,3 +292,55 @@ void ritual_ZN21QSystemSemaphorePosixD1Ev(QSystemSemaphorePosix *self) {
 }
 
 #endif  // QT_CONFIG(systemsemaphore)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(systemsemaphore)
+
+//  QSystemSemaphorePosix::QSystemSemaphorePosix()
+extern "C" Q_DECL_EXPORT
+QSystemSemaphorePosix *ritual_ZN21QSystemSemaphorePosixC1Ev() {
+  return new QSystemSemaphorePosix();
+}
+
+//  QSystemSemaphorePosix::QSystemSemaphorePosix(const QSystemSemaphorePosix
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSystemSemaphorePosix *ritual_ZN21QSystemSemaphorePosixC1ERKS_(
+    const QSystemSemaphorePosix *other) {
+  return new QSystemSemaphorePosix(*other);
+}
+
+//  reads the data member sem_t * QSystemSemaphorePosix::semaphore
+extern "C" Q_DECL_EXPORT
+sem_t *ritual_get_21QSystemSemaphorePosix9semaphore(
+    QSystemSemaphorePosix *self) {
+  return self->semaphore;
+}
+
+//  writes the data member sem_t * QSystemSemaphorePosix::semaphore
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSystemSemaphorePosix9semaphore(
+    QSystemSemaphorePosix *self,
+    sem_t *value) {
+  self->semaphore = value;
+}
+
+//  reads the data member bool QSystemSemaphorePosix::createdSemaphore
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSystemSemaphorePosix16createdSemaphore(
+    QSystemSemaphorePosix *self) {
+  return self->createdSemaphore;
+}
+
+//  writes the data member bool QSystemSemaphorePosix::createdSemaphore
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSystemSemaphorePosix16createdSemaphore(
+    QSystemSemaphorePosix *self,
+    bool value) {
+  self->createdSemaphore = value;
+}
+
+#endif  // QT_CONFIG(systemsemaphore)

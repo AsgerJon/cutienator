@@ -12,6 +12,7 @@ QPixmapConvolutionFilter binding of the Qt C++
 #  the class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -52,9 +53,9 @@ class QPixmapConvolutionFilter(QPixmapFilter):
   -----------
 
   Every function of Qt's QPixmapConvolutionFilter that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'boundingRectFor', 'draw', 'rows', 'columns'. It can be made from Python,
-  in 1 way; see '__init__'.
+  Python can call so far, 7 names in all: 'metaObject', 'tr',
+  'setConvolutionKernel', 'boundingRectFor', 'draw', 'rows', 'columns'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,9 +72,6 @@ class QPixmapConvolutionFilter(QPixmapFilter):
     'QPixmapConvolutionFilterPrivate', which has no cute class yet.
   - Qt's 'QPixmapConvolutionFilter::~QPixmapConvolutionFilter()': the
     destructor: Python never removes a C++ QPixmapConvolutionFilter.
-  - Qt's 'void QPixmapConvolutionFilter::setConvolutionKernel(const qreal
-    *matrix, int rows, int columns)': names 'qreal', which has no cute class
-    yet.
   - Qt's 'const qreal *QPixmapConvolutionFilter::convolutionKernel() const':
     gives 'double', which has no cute class yet.
 
@@ -97,8 +95,8 @@ class QPixmapConvolutionFilter(QPixmapFilter):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPixmapConvolutionFilter that has no cute function yet,
-    'convolutionKernel', 'setConvolutionKernel', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'convolutionKernel', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,6 +259,41 @@ class QPixmapConvolutionFilter(QPixmapFilter):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(list, int, int)
+  def setConvolutionKernel(
+      self,
+      matrix: list,
+      rows: int,
+      columns: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QPixmapConvolutionFilter::setConvolutionKernel(const
+    qreal *matrix, int rows, int columns)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpixmapconvolutionfilter.html#setConvolutionKernel
+
+    Parameters
+    ----------
+
+    matrix : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    rows : int
+      Passed on as it is.
+
+    columns : int
+      Passed on as it is.
+    """
+    #  void QPixmapConvolutionFilter::setConvolutionKernel(const qreal
+    #      *matrix, int rows, int columns)
+    matrix = (ctypes.c_double * len(matrix))(*matrix)
+    self.uglySide.call(
+        'ritual_ZN24QPixmapConvolutionFilter20setConvolutionKernelEPKdii',
+        ctypes.addressof(matrix), rows, columns,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,17 +416,3 @@ class QPixmapConvolutionFilter(QPixmapFilter):
         "yet. Qt's 'const qreal "
         "*QPixmapConvolutionFilter::convolutionKernel() const': gives "
         "'double', which has no cute class yet.")
-
-  @staticmethod
-  def setConvolutionKernel(*__, **_) -> Never:
-    """
-    Qt's 'void QPixmapConvolutionFilter::setConvolutionKernel(const qreal
-    *matrix, int rows, int columns)': names 'qreal', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QPixmapConvolutionFilter.setConvolutionKernel' has no cute "
-        "function yet. Qt's 'void "
-        "QPixmapConvolutionFilter::setConvolutionKernel(const qreal "
-        "*matrix, int rows, int columns)': names 'qreal', which has no cute "
-        "class yet.")

@@ -31,6 +31,12 @@
     ],
     "ritual_own_ZN30QWebEngineMessagePumpScheduler10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_30QWebEngineMessagePumpScheduler9m_timerId": [
+      "int", "address"
+    ],
+    "ritual_set_30QWebEngineMessagePumpScheduler9m_timerId": [
+      "nothing", "address", "int"
     ]
   }
 }

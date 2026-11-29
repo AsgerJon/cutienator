@@ -79,6 +79,74 @@
     ],
     "ritual_take_QBluetoothSocketBasePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_27QBluetoothSocketBasePrivate6socket": ["int", "address"],
+    "ritual_set_27QBluetoothSocketBasePrivate6socket": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QBluetoothSocketBasePrivate10socketType": [
+      "int", "address"
+    ],
+    "ritual_set_27QBluetoothSocketBasePrivate10socketType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QBluetoothSocketBasePrivate5state": ["int", "address"],
+    "ritual_set_27QBluetoothSocketBasePrivate5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QBluetoothSocketBasePrivate11socketError": [
+      "int", "address"
+    ],
+    "ritual_set_27QBluetoothSocketBasePrivate11socketError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QBluetoothSocketBasePrivate12readNotifier": [
+      "address", "address"
+    ],
+    "ritual_set_27QBluetoothSocketBasePrivate12readNotifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QBluetoothSocketBasePrivate20connectWriteNotifier": [
+      "address", "address"
+    ],
+    "ritual_set_27QBluetoothSocketBasePrivate20connectWriteNotifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QBluetoothSocketBasePrivate10connecting": [
+      "bool", "address"
+    ],
+    "ritual_set_27QBluetoothSocketBasePrivate10connecting": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QBluetoothSocketBasePrivate14discoveryAgent": [
+      "address", "address"
+    ],
+    "ritual_set_27QBluetoothSocketBasePrivate14discoveryAgent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QBluetoothSocketBasePrivate8openMode": ["int", "address"],
+    "ritual_set_27QBluetoothSocketBasePrivate8openMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QBluetoothSocketBasePrivate8secFlags": ["int", "address"],
+    "ritual_set_27QBluetoothSocketBasePrivate8secFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QBluetoothSocketBasePrivate11errorString": [
+      "text", "address"
+    ],
+    "ritual_set_27QBluetoothSocketBasePrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QBluetoothSocketBasePrivate5q_ptr": ["address", "address"],
+    "ritual_set_27QBluetoothSocketBasePrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QBluetoothSocketBasePrivate19lowEnergySocketType": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_27QBluetoothSocketBasePrivate19lowEnergySocketType": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

@@ -17,6 +17,7 @@
     "ritual_ZN11QSSGMeshBVH12mutableValueEx": [
       "address", "address", "long long"
     ],
-    "ritual_ZNK11QSSGMeshBVH5valueEx": ["address", "address", "long long"]
+    "ritual_ZNK11QSSGMeshBVH5valueEx": ["address", "address", "long long"],
+    "ritual_ZN11QSSGMeshBVHC1ERKS_": ["address", "address"]
   }
 }

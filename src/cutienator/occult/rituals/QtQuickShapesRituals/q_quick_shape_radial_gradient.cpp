@@ -182,3 +182,69 @@ void ritual_ZN25QQuickShapeRadialGradient18focalRadiusChangedEv(
     QQuickShapeRadialGradient *self) {
   self->focalRadiusChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+
+//  reads the data member QPointF QQuickShapeRadialGradient::m_centerPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_25QQuickShapeRadialGradient13m_centerPoint(
+    QQuickShapeRadialGradient *self) {
+  return &self->m_centerPoint;
+}
+
+//  writes the data member QPointF QQuickShapeRadialGradient::m_centerPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShapeRadialGradient13m_centerPoint(
+    QQuickShapeRadialGradient *self,
+    const QPointF *value) {
+  self->m_centerPoint = *value;
+}
+
+//  reads the data member QPointF QQuickShapeRadialGradient::m_focalPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_25QQuickShapeRadialGradient12m_focalPoint(
+    QQuickShapeRadialGradient *self) {
+  return &self->m_focalPoint;
+}
+
+//  writes the data member QPointF QQuickShapeRadialGradient::m_focalPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShapeRadialGradient12m_focalPoint(
+    QQuickShapeRadialGradient *self,
+    const QPointF *value) {
+  self->m_focalPoint = *value;
+}
+
+//  reads the data member qreal QQuickShapeRadialGradient::m_centerRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickShapeRadialGradient14m_centerRadius(
+    QQuickShapeRadialGradient *self) {
+  return self->m_centerRadius;
+}
+
+//  writes the data member qreal QQuickShapeRadialGradient::m_centerRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShapeRadialGradient14m_centerRadius(
+    QQuickShapeRadialGradient *self,
+    qreal value) {
+  self->m_centerRadius = value;
+}
+
+//  reads the data member qreal QQuickShapeRadialGradient::m_focalRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickShapeRadialGradient13m_focalRadius(
+    QQuickShapeRadialGradient *self) {
+  return self->m_focalRadius;
+}
+
+//  writes the data member qreal QQuickShapeRadialGradient::m_focalRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShapeRadialGradient13m_focalRadius(
+    QQuickShapeRadialGradient *self,
+    qreal value) {
+  self->m_focalRadius = value;
+}

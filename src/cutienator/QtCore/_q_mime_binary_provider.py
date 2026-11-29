@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QMimeProviderBase, QStringList
 
@@ -37,7 +39,9 @@ class QMimeBinaryProvider(QMimeProviderBase):
   Python can call so far, 6 names in all: 'isValid', 'isInternalDatabase',
   'knowsMimeType', 'hasGlobDeleteAll', 'globPatterns', 'loadMimeTypeList'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QMimeBinaryProvider that
+  Python can read are attributes, 2 in all: 'm_cacheFileNames',
+  'm_mimetypeListLoaded'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +94,44 @@ class QMimeBinaryProvider(QMimeProviderBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMimeBinaryProvider, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_cacheFileNames = Field()
+  m_mimetypeListLoaded = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cacheFileNames.GET
+  def _getM_cacheFileNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QMimeBinaryProvider::m_cacheFileNames' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QMimeBinaryProvider. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QMimeBinaryProvider::m_cacheFileNames
+    address = self.uglySide.call(
+        'ritual_get_19QMimeBinaryProvider16m_cacheFileNames',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_mimetypeListLoaded.GET
+  def _getM_mimetypeListLoaded(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMimeBinaryProvider::m_mimetypeListLoaded'.
+    """
+    #  reads the data member bool QMimeBinaryProvider::m_mimetypeListLoaded
+    return self.uglySide.call(
+        'ritual_get_19QMimeBinaryProvider20m_mimetypeListLoaded',
+    )
 
   def isInternalDatabase(self) -> bool:
     """
@@ -112,6 +148,37 @@ class QMimeBinaryProvider(QMimeProviderBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cacheFileNames.SET
+  def _setM_cacheFileNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QMimeBinaryProvider::m_cacheFileNames'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_cacheFileNames', value, QStringList)
+    #  writes the data member QStringList
+    #      QMimeBinaryProvider::m_cacheFileNames
+    self.uglySide.call(
+        'ritual_set_19QMimeBinaryProvider16m_cacheFileNames',
+        self._valueOf(value),
+    )
+
+  @m_mimetypeListLoaded.SET
+  def _setM_mimetypeListLoaded(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMimeBinaryProvider::m_mimetypeListLoaded'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mimetypeListLoaded', value, bool)
+    #  writes the data member bool QMimeBinaryProvider::m_mimetypeListLoaded
+    self.uglySide.call(
+        'ritual_set_19QMimeBinaryProvider20m_mimetypeListLoaded', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

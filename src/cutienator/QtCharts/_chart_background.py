@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class ChartBackground(QGraphicsRectItem):
   Every function of Qt's ChartBackground that has a ritual and that Python
   can call so far, 5 names in all: 'setDiameter', 'diameter',
   'setDropShadowEnabled', 'isDropShadowEnabled', 'paint'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's ChartBackground
+  that Python can read are attributes, 2 in all: 'm_diameter',
+  'm_dropShadow'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +105,41 @@ class ChartBackground(QGraphicsRectItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ChartBackground, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_diameter = Field()
+  m_dropShadow = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_diameter.GET
+  def _getM_diameter(self) -> float:
+    """
+    Reads Qt's data member 'qreal ChartBackground::m_diameter'.
+    """
+    #  reads the data member qreal ChartBackground::m_diameter
+    return self.uglySide.call('ritual_get_15ChartBackground10m_diameter')
+
+  @m_dropShadow.GET
+  def _getM_dropShadow(self) -> Optional[QGraphicsDropShadowEffect]:
+    """
+    Reads Qt's data member 'QGraphicsDropShadowEffect *
+    ChartBackground::m_dropShadow'.
+    """
+    #  reads the data member QGraphicsDropShadowEffect *
+    #      ChartBackground::m_dropShadow
+    address = self.uglySide.call(
+        'ritual_get_15ChartBackground12m_dropShadow',
+    )
+    from ..QtWidgets import QGraphicsDropShadowEffect
+    return QGraphicsDropShadowEffect._cuteAt(address)
 
   def diameter(self) -> float:
     """
@@ -120,6 +153,34 @@ class ChartBackground(QGraphicsRectItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_diameter.SET
+  def _setM_diameter(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal ChartBackground::m_diameter'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_diameter', value, int, float)
+    #  writes the data member qreal ChartBackground::m_diameter
+    self.uglySide.call('ritual_set_15ChartBackground10m_diameter', value)
+
+  @m_dropShadow.SET
+  def _setM_dropShadow(self, value: QGraphicsDropShadowEffect) -> None:
+    """
+    Writes Qt's data member 'QGraphicsDropShadowEffect *
+    ChartBackground::m_dropShadow'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtWidgets import QGraphicsDropShadowEffect
+    if not isinstance(value, (QGraphicsDropShadowEffect, NoneType)):
+      raise TypeException(
+          'm_dropShadow', value, QGraphicsDropShadowEffect, NoneType)
+    #  writes the data member QGraphicsDropShadowEffect *
+    #      ChartBackground::m_dropShadow
+    self.uglySide.call(
+        'ritual_set_15ChartBackground12m_dropShadow', self._addressOf(value),
+    )
 
   @overload(float)
   def setDiameter(self, diameter: float) -> None:

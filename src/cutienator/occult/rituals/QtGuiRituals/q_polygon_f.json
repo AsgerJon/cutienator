@@ -42,6 +42,7 @@
     "ritual_list_add_QPolygonF": ["nothing", "address", "address"],
     "ritual_list_size_QPolygonF": ["long long", "address"],
     "ritual_list_at_QPolygonF": ["address", "address", "long long"],
-    "ritual_list_drop_QPolygonF": ["nothing", "address"]
+    "ritual_list_drop_QPolygonF": ["nothing", "address"],
+    "ritual_ZN9QPolygonFC1ERKS_": ["address", "address"]
   }
 }

@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class ForeginWebEngineWebAuthPinRequest(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class ForeginWebEngineWebAuthPinRequest(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's ForeginWebEngineWebAuthPinRequest yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's ForeginWebEngineWebAuthPinRequest yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +51,7 @@ class ForeginWebEngineWebAuthPinRequest(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -106,9 +109,64 @@ class ForeginWebEngineWebAuthPinRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ForeginWebEngineWebAuthPinRequest:
+    """
+    Gives a new ForeginWebEngineWebAuthPinRequest made by Qt's copy
+    constructor: a C++ ForeginWebEngineWebAuthPinRequest of its own, which
+    Python owns, holding what this one holds.
+    """
+    return ForeginWebEngineWebAuthPinRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> ForeginWebEngineWebAuthPinRequest:
+    """As '__copy__': C++ copies a ForeginWebEngineWebAuthPinRequest whole."""
+    return ForeginWebEngineWebAuthPinRequest(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'ForeginWebEngineWebAuthPinRequest::ForeginWebEngineWebAuthPinRequest()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/foreginwebenginewebauthpinrequest.html
+    """
+    #  ForeginWebEngineWebAuthPinRequest::ForeginWebEngineWebAuthPinRequest()
+    self._noteCreation(
+        ForeginWebEngineWebAuthPinRequest, lambda: Rituals.call(
+            'ritual_ZN33ForeginWebEngineWebAuthPinRequestC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: ForeginWebEngineWebAuthPinRequest) -> None:
+    """
+    Notes what was given, for Qt's
+    'ForeginWebEngineWebAuthPinRequest::ForeginWebEngineWebAuthPinRequest(
+    const ForeginWebEngineWebAuthPinRequest &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/foreginwebenginewebauthpinrequest.html
+
+    Parameters
+    ----------
+
+    other : ForeginWebEngineWebAuthPinRequest
+      Passed on as a value: Qt reads the C++
+      ForeginWebEngineWebAuthPinRequest, which stays Python's own.
+    """
+    #  ForeginWebEngineWebAuthPinRequest::
+    #      ForeginWebEngineWebAuthPinRequest(const
+    #      ForeginWebEngineWebAuthPinRequest &other)
+    self._noteCreation(
+        ForeginWebEngineWebAuthPinRequest, lambda: Rituals.call(
+            'ritual_ZN33ForeginWebEngineWebAuthPinRequestC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

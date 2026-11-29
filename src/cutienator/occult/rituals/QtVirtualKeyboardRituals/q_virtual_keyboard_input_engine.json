@@ -145,6 +145,34 @@
     ],
     "ritual_drop_QVirtualKeyboardInputEngine__QList_int": [
       "nothing", "address"
+    ],
+    "ritual_list_make_QVirtualKeyboardInputEngine__InputMode": ["address"],
+    "ritual_list_add_QVirtualKeyboardInputEngine__InputMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_QVirtualKeyboardInputEngine__InputMode": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QVirtualKeyboardInputEngine__InputMode": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QVirtualKeyboardInputEngine__InputMode": [
+      "nothing", "address"
+    ],
+    "ritual_list_make_QVirtualKeyboardInputEngine__PatternRecognitionMode": [
+      "address"
+    ],
+    "ritual_list_add_QVirtualKeyboardInputEngine__PatternRecognitionMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_QVirtualKeyboardInputEngine__PatternRecognitionMode": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QVirtualKeyboardInputEngine__PatternRecognitionMode": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QVirtualKeyboardInputEngine__PatternRecognitionMode": [
+      "nothing", "address"
     ]
   }
 }

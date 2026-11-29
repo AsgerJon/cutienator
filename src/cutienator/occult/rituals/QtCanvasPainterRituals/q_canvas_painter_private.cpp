@@ -233,3 +233,88 @@ void ritual_ZN21QCanvasPainterPrivate22setAntialiasingEnabledEb(
     bool enabled) {
   self->setAntialiasingEnabled(enabled);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/private/qfixed_p.h>
+
+//  void QCanvasPainterPrivate::fillShapedText(QFontEngine *fontEngine, const
+//      quint32 *glyphIndexes, const QList<QFixedPoint> &glyphPositions)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN21QCanvasPainterPrivate14fillShapedTextEP11QFontEnginePKjPK11QFixedPointi(
+    QCanvasPainterPrivate *self,
+    QFontEngine *fontEngine,
+    const quint32 *glyphIndexes,
+    const QList<QFixedPoint> *glyphPositions) {
+  self->fillShapedText(
+      fontEngine,
+      glyphIndexes,
+      glyphPositions->constData(), int(glyphPositions->size()));
+}
+
+//  reads the data member QCanvasImageTracker
+//      QCanvasPainterPrivate::m_imageTracker
+extern "C" Q_DECL_EXPORT
+QCanvasImageTracker *ritual_get_21QCanvasPainterPrivate14m_imageTracker(
+    QCanvasPainterPrivate *self) {
+  return &self->m_imageTracker;
+}
+
+//  writes the data member QCanvasImageTracker
+//      QCanvasPainterPrivate::m_imageTracker
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCanvasPainterPrivate14m_imageTracker(
+    QCanvasPainterPrivate *self,
+    const QCanvasImageTracker *value) {
+  self->m_imageTracker = *value;
+}
+
+//  reads the data member QCPainterRhiRenderer *
+//      QCanvasPainterPrivate::m_renderer
+extern "C" Q_DECL_EXPORT
+QCPainterRhiRenderer *ritual_get_21QCanvasPainterPrivate10m_renderer(
+    QCanvasPainterPrivate *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member QCPainterRhiRenderer *
+//      QCanvasPainterPrivate::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCanvasPainterPrivate10m_renderer(
+    QCanvasPainterPrivate *self,
+    QCPainterRhiRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member int QCanvasPainterPrivate::m_maxTextures
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QCanvasPainterPrivate13m_maxTextures(
+    QCanvasPainterPrivate *self) {
+  return self->m_maxTextures;
+}
+
+//  writes the data member int QCanvasPainterPrivate::m_maxTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCanvasPainterPrivate13m_maxTextures(
+    QCanvasPainterPrivate *self,
+    int value) {
+  self->m_maxTextures = value;
+}
+
+//  reads the data member bool QCanvasPainterPrivate::m_trackingDisabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QCanvasPainterPrivate18m_trackingDisabled(
+    QCanvasPainterPrivate *self) {
+  return self->m_trackingDisabled;
+}
+
+//  writes the data member bool QCanvasPainterPrivate::m_trackingDisabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCanvasPainterPrivate18m_trackingDisabled(
+    QCanvasPainterPrivate *self,
+    bool value) {
+  self->m_trackingDisabled = value;
+}

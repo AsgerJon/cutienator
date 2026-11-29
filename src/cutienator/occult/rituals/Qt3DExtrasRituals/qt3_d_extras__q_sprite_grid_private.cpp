@@ -181,3 +181,54 @@ void ritual_own_ZN10Qt3DExtras18QSpriteGridPrivate15updateTransformEv(
     Qt3DExtras::QSpriteGridPrivate *self) {
   self->Qt3DExtras::QSpriteGridPrivate::updateTransform();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+
+//  reads the data member int Qt3DExtras::QSpriteGridPrivate::m_numColumns
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DExtras18QSpriteGridPrivate12m_numColumns(
+    Qt3DExtras::QSpriteGridPrivate *self) {
+  return self->m_numColumns;
+}
+
+//  writes the data member int Qt3DExtras::QSpriteGridPrivate::m_numColumns
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras18QSpriteGridPrivate12m_numColumns(
+    Qt3DExtras::QSpriteGridPrivate *self,
+    int value) {
+  self->m_numColumns = value;
+}
+
+//  reads the data member int Qt3DExtras::QSpriteGridPrivate::m_numRows
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DExtras18QSpriteGridPrivate9m_numRows(
+    Qt3DExtras::QSpriteGridPrivate *self) {
+  return self->m_numRows;
+}
+
+//  writes the data member int Qt3DExtras::QSpriteGridPrivate::m_numRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras18QSpriteGridPrivate9m_numRows(
+    Qt3DExtras::QSpriteGridPrivate *self,
+    int value) {
+  self->m_numRows = value;
+}
+
+//  reads the data member QSizeF Qt3DExtras::QSpriteGridPrivate::m_cellSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_10Qt3DExtras18QSpriteGridPrivate10m_cellSize(
+    Qt3DExtras::QSpriteGridPrivate *self) {
+  return &self->m_cellSize;
+}
+
+//  writes the data member QSizeF Qt3DExtras::QSpriteGridPrivate::m_cellSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras18QSpriteGridPrivate10m_cellSize(
+    Qt3DExtras::QSpriteGridPrivate *self,
+    const QSizeF *value) {
+  self->m_cellSize = *value;
+}

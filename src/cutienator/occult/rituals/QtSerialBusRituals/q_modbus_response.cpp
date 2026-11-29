@@ -96,3 +96,14 @@ bool ritual_take_QModbusResponse(
     void *call) {
   return static_cast<CuteQModbusResponse *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QModbusResponse::QModbusResponse(const QModbusResponse &other)
+extern "C" Q_DECL_EXPORT
+QModbusResponse *ritual_ZN15QModbusResponseC1ERKS_(
+    const QModbusResponse *other) {
+  return new CuteQModbusResponse(*other);
+}

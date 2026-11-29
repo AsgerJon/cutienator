@@ -33,6 +33,14 @@
       "nothing", "address"
     ],
     "ritual_ZN16QQuickColorImage12pixmapChangeEv": ["nothing", "address"],
-    "ritual_own_ZN16QQuickColorImage12pixmapChangeEv": ["nothing", "address"]
+    "ritual_own_ZN16QQuickColorImage12pixmapChangeEv": ["nothing", "address"],
+    "ritual_get_16QQuickColorImage7m_color": ["address", "address"],
+    "ritual_set_16QQuickColorImage7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickColorImage14m_defaultColor": ["address", "address"],
+    "ritual_set_16QQuickColorImage14m_defaultColor": [
+      "nothing", "address", "address"
+    ]
   }
 }

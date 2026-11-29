@@ -69,3 +69,31 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6DomUrl18clearElementStringEv(DomUrl *self) {
   self->clearElementString();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomUrl::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_6DomUrl10m_children(DomUrl *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomUrl::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_6DomUrl10m_children(DomUrl *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member DomString * DomUrl::m_string
+extern "C" Q_DECL_EXPORT
+DomString *ritual_get_6DomUrl8m_string(DomUrl *self) {
+  return self->m_string;
+}
+
+//  writes the data member DomString * DomUrl::m_string
+extern "C" Q_DECL_EXPORT
+void ritual_set_6DomUrl8m_string(DomUrl *self, DomString *value) {
+  self->m_string = value;
+}

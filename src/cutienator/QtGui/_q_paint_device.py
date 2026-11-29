@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
   'physicalDpiX', 'physicalDpiY', 'devicePixelRatio', 'devicePixelRatioF',
   'colorCount', 'depth', 'devicePixelRatioFScale', 'encodeMetricF', 'metric',
   'initPainter', 'redirected', 'sharedPainter', 'getDecodedMetricF'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPaintDevice that Python can read are attributes, 1 in all: 'painters'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -197,12 +201,26 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPaintDevice, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  painters = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @painters.GET
+  def _getPainters(self) -> int:
+    """
+    Reads Qt's data member 'ushort QPaintDevice::painters'.
+    """
+    #  reads the data member ushort QPaintDevice::painters
+    return self._callAs('QPaintDevice', 'ritual_get_12QPaintDevice8painters')
 
   def devType(self) -> int:
     """
@@ -476,6 +494,17 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @painters.SET
+  def _setPainters(self, value: int) -> None:
+    """
+    Writes Qt's data member 'ushort QPaintDevice::painters'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('painters', value, int)
+    #  writes the data member ushort QPaintDevice::painters
+    self._callAs('QPaintDevice', 'ritual_set_12QPaintDevice8painters', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

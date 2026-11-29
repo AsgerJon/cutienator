@@ -115,6 +115,40 @@
     ],
     "ritual_own_ZN25QComboBoxPrivateContainer10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_25QComboBoxPrivateContainer20initialClickPosition": [
+      "address", "address"
+    ],
+    "ritual_set_25QComboBoxPrivateContainer20initialClickPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QComboBoxPrivateContainer5combo": ["address", "address"],
+    "ritual_set_25QComboBoxPrivateContainer5combo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QComboBoxPrivateContainer4view": ["address", "address"],
+    "ritual_set_25QComboBoxPrivateContainer4view": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QComboBoxPrivateContainer3top": ["address", "address"],
+    "ritual_set_25QComboBoxPrivateContainer3top": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QComboBoxPrivateContainer6bottom": ["address", "address"],
+    "ritual_set_25QComboBoxPrivateContainer6bottom": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QComboBoxPrivateContainer10popupTimer": [
+      "address", "address"
+    ],
+    "ritual_set_25QComboBoxPrivateContainer10popupTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QComboBoxPrivateContainer29maybeIgnoreMouseButtonRelease": [
+      "bool", "address"
+    ],
+    "ritual_set_25QComboBoxPrivateContainer29maybeIgnoreMouseButtonRelease": [
+      "nothing", "address", "bool"
     ]
   }
 }

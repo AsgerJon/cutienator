@@ -14,6 +14,25 @@
     "ritual_ZN29QQmlPropertyToPropertyBinding15doConnectNotifyEP20QQmlNotifierEndpointRK13QMetaProperty": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN29QQmlPropertyToPropertyBindingD1Ev": ["nothing", "address"]
+    "ritual_ZN29QQmlPropertyToPropertyBindingD1Ev": ["nothing", "address"],
+    "ritual_ZN29QQmlPropertyToPropertyBindingC1ERKS_": ["address", "address"],
+    "ritual_get_29QQmlPropertyToPropertyBinding6engine": [
+      "address", "address"
+    ],
+    "ritual_set_29QQmlPropertyToPropertyBinding6engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QQmlPropertyToPropertyBinding12sourceObject": [
+      "address", "address"
+    ],
+    "ritual_set_29QQmlPropertyToPropertyBinding12sourceObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QQmlPropertyToPropertyBinding19sourcePropertyIndex": [
+      "address", "address"
+    ],
+    "ritual_set_29QQmlPropertyToPropertyBinding19sourcePropertyIndex": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -12,3 +12,53 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QPendingGeoPositionInfoD1Ev(QPendingGeoPositionInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioning/qgeopositioninfo.h>
+
+//  QPendingGeoPositionInfo::QPendingGeoPositionInfo()
+extern "C" Q_DECL_EXPORT
+QPendingGeoPositionInfo *ritual_ZN23QPendingGeoPositionInfoC1Ev() {
+  return new QPendingGeoPositionInfo();
+}
+
+//  QPendingGeoPositionInfo::QPendingGeoPositionInfo(const
+//      QPendingGeoPositionInfo &other)
+extern "C" Q_DECL_EXPORT
+QPendingGeoPositionInfo *ritual_ZN23QPendingGeoPositionInfoC1ERKS_(
+    const QPendingGeoPositionInfo *other) {
+  return new QPendingGeoPositionInfo(*other);
+}
+
+//  reads the data member QGeoPositionInfo QPendingGeoPositionInfo::info
+extern "C" Q_DECL_EXPORT
+QGeoPositionInfo *ritual_get_23QPendingGeoPositionInfo4info(
+    QPendingGeoPositionInfo *self) {
+  return &self->info;
+}
+
+//  writes the data member QGeoPositionInfo QPendingGeoPositionInfo::info
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPendingGeoPositionInfo4info(
+    QPendingGeoPositionInfo *self,
+    const QGeoPositionInfo *value) {
+  self->info = *value;
+}
+
+//  reads the data member bool QPendingGeoPositionInfo::hasFix
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QPendingGeoPositionInfo6hasFix(
+    QPendingGeoPositionInfo *self) {
+  return self->hasFix;
+}
+
+//  writes the data member bool QPendingGeoPositionInfo::hasFix
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPendingGeoPositionInfo6hasFix(
+    QPendingGeoPositionInfo *self,
+    bool value) {
+  self->hasFix = value;
+}

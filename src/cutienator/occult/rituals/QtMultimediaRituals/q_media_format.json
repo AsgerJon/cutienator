@@ -68,6 +68,33 @@
     ],
     "ritual_drop_QMediaFormat__QList_QMediaFormat_AudioCodec": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_12QMediaFormat3fmt": ["int", "address"],
+    "ritual_set_12QMediaFormat3fmt": ["nothing", "address", "int"],
+    "ritual_get_12QMediaFormat5audio": ["int", "address"],
+    "ritual_set_12QMediaFormat5audio": ["nothing", "address", "int"],
+    "ritual_get_12QMediaFormat5video": ["int", "address"],
+    "ritual_set_12QMediaFormat5video": ["nothing", "address", "int"],
+    "ritual_list_make_QMediaFormat__FileFormat": ["address"],
+    "ritual_list_add_QMediaFormat__FileFormat": ["nothing", "address", "int"],
+    "ritual_list_size_QMediaFormat__FileFormat": ["long long", "address"],
+    "ritual_list_at_QMediaFormat__FileFormat": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QMediaFormat__FileFormat": ["nothing", "address"],
+    "ritual_list_make_QMediaFormat__VideoCodec": ["address"],
+    "ritual_list_add_QMediaFormat__VideoCodec": ["nothing", "address", "int"],
+    "ritual_list_size_QMediaFormat__VideoCodec": ["long long", "address"],
+    "ritual_list_at_QMediaFormat__VideoCodec": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QMediaFormat__VideoCodec": ["nothing", "address"],
+    "ritual_list_make_QMediaFormat__AudioCodec": ["address"],
+    "ritual_list_add_QMediaFormat__AudioCodec": ["nothing", "address", "int"],
+    "ritual_list_size_QMediaFormat__AudioCodec": ["long long", "address"],
+    "ritual_list_at_QMediaFormat__AudioCodec": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QMediaFormat__AudioCodec": ["nothing", "address"]
   }
 }

@@ -5,6 +5,12 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9QClipData8ClipLineD1Ev": ["nothing", "address"]
+    "ritual_ZN9QClipData8ClipLineD1Ev": ["nothing", "address"],
+    "ritual_ZN9QClipData8ClipLineC1Ev": ["address"],
+    "ritual_ZN9QClipData8ClipLineC1ERKS0_": ["address", "address"],
+    "ritual_get_9QClipData8ClipLine5count": ["int", "address"],
+    "ritual_set_9QClipData8ClipLine5count": ["nothing", "address", "int"],
+    "ritual_get_9QClipData8ClipLine5spans": ["address", "address"],
+    "ritual_set_9QClipData8ClipLine5spans": ["nothing", "address", "address"]
   }
 }

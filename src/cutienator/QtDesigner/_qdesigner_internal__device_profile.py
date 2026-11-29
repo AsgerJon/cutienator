@@ -499,6 +499,18 @@ class DeviceProfile(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> DeviceProfile:
+    """
+    Gives a new qdesigner_internal::DeviceProfile made by Qt's copy
+    constructor: a C++ qdesigner_internal::DeviceProfile of its own, which
+    Python owns, holding what this one holds.
+    """
+    return DeviceProfile(self)
+
+  def __deepcopy__(self, memo: dict) -> DeviceProfile:
+    """As '__copy__': C++ copies a qdesigner_internal::DeviceProfile whole."""
+    return DeviceProfile(self)
+
   @overload(THIS)
   def __eq__(self, rhs: DeviceProfile) -> bool:
     """

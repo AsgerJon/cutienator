@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QQuickPathPercent(QQuickPathElement):
 
   Every function of Qt's QQuickPathPercent that has a ritual and that Python
   can call so far, 5 names in all: 'metaObject', 'tr', 'value', 'setValue',
-  'valueChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'valueChanged'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickPathPercent that Python can read are attributes,
+  1 in all: '_value'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -141,12 +145,26 @@ class QQuickPathPercent(QQuickPathElement):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathPercent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _value = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_value.GET
+  def _getValue(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathPercent::_value'.
+    """
+    #  reads the data member qreal QQuickPathPercent::_value
+    return self.uglySide.call('ritual_get_17QQuickPathPercent6_value')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -180,6 +198,17 @@ class QQuickPathPercent(QQuickPathElement):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_value.SET
+  def _setValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathPercent::_value'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_value', value, int, float)
+    #  writes the data member qreal QQuickPathPercent::_value
+    self.uglySide.call('ritual_set_17QQuickPathPercent6_value', value)
 
   @overload(float)
   def setValue(self, value: float) -> None:

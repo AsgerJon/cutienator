@@ -22,7 +22,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,6 +49,13 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
     destructor: Python never removes a C++
     Qt3DRender::Render::RenderStateImpl.
 
+  What has no ritual
+  ------------------
+
+  1 of the 5 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -60,6 +67,9 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::RenderStateImpl.
+  - Each name of Qt's Qt3DRender::Render::RenderStateImpl that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +191,20 @@ class RenderStateImpl(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'Qt3DRender::Render::RenderStateImpl::RenderStateImpl()': the class
+    is abstract, so C++ cannot make one, and the C++ class of ours does not
+    fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'Qt3DRender.Render.RenderStateImpl.__init__' has no cute function "
+        "yet. Qt's "
+        "'Qt3DRender::Render::RenderStateImpl::RenderStateImpl()': the "
+        "class is abstract, so C++ cannot make one, and the C++ class of "
+        "ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

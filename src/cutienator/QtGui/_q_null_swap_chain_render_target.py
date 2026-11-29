@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +55,8 @@ class QNullSwapChainRenderTarget(QRhiSwapChainRenderTarget):
   Every function of Qt's QNullSwapChainRenderTarget that has a ritual and
   that Python can call so far, 4 names in all: 'destroy', 'pixelSize',
   'devicePixelRatio', 'sampleCount'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QNullSwapChainRenderTarget that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +99,32 @@ class QNullSwapChainRenderTarget(QRhiSwapChainRenderTarget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNullSwapChainRenderTarget, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> QNullRenderTargetData:
+    """
+    Reads Qt's data member 'QNullRenderTargetData
+    QNullSwapChainRenderTarget::d' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QNullSwapChainRenderTarget. It keeps this object alive while it is held.
+    """
+    #  reads the data member QNullRenderTargetData
+    #      QNullSwapChainRenderTarget::d
+    address = self.uglySide.call('ritual_get_26QNullSwapChainRenderTarget1d')
+    from . import QNullRenderTargetData
+    return QNullRenderTargetData._cuteInside(address, self)
 
   def pixelSize(self) -> QSize:
     """
@@ -154,6 +177,22 @@ class QNullSwapChainRenderTarget(QRhiSwapChainRenderTarget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QNullRenderTargetData) -> None:
+    """
+    Writes Qt's data member 'QNullRenderTargetData
+    QNullSwapChainRenderTarget::d'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QNullRenderTargetData
+    if not isinstance(value, QNullRenderTargetData):
+      raise TypeException('d', value, QNullRenderTargetData)
+    #  writes the data member QNullRenderTargetData
+    #      QNullSwapChainRenderTarget::d
+    self.uglySide.call(
+        'ritual_set_26QNullSwapChainRenderTarget1d', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

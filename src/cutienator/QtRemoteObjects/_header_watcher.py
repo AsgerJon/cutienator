@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import QList
 from . import QRemoteObjectPendingCallWatcher
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,7 +40,9 @@ class HeaderWatcher(QRemoteObjectPendingCallWatcher):
 
   Every function of Qt's HeaderWatcher that has a ritual and that Python can
   call so far, 1 name in all: 'metaObject'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's HeaderWatcher that Python can read are attributes, 2 in
+  all: 'sections', 'roles'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,6 +51,9 @@ class HeaderWatcher(QRemoteObjectPendingCallWatcher):
     inner workings.
   - Qt's 'int HeaderWatcher::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
+  - Qt's 'reads the data member QList<Qt::Orientation>
+    HeaderWatcher::orientations': a list of the enum 'Qt::Orientation', which
+    no class declares, so no class has the rituals of its list.
 
   What has no ritual
   ------------------
@@ -92,12 +101,41 @@ class HeaderWatcher(QRemoteObjectPendingCallWatcher):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's HeaderWatcher, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  sections = Field()
+  roles = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sections.GET
+  def _getSections(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> HeaderWatcher::sections' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this HeaderWatcher. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<int> HeaderWatcher::sections
+    address = self.uglySide.call('ritual_get_13HeaderWatcher8sections')
+    return QList[int]._cuteInside(address, self)
+
+  @roles.GET
+  def _getRoles(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> HeaderWatcher::roles' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this HeaderWatcher. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<int> HeaderWatcher::roles
+    address = self.uglySide.call('ritual_get_13HeaderWatcher5roles')
+    return QList[int]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -120,6 +158,36 @@ class HeaderWatcher(QRemoteObjectPendingCallWatcher):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sections.SET
+  def _setSections(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> HeaderWatcher::sections'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('sections', value, QList[int])
+    #  writes the data member QList<int> HeaderWatcher::sections
+    self.uglySide.call(
+        'ritual_set_13HeaderWatcher8sections', self._valueOf(value),
+    )
+
+  @roles.SET
+  def _setRoles(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> HeaderWatcher::roles'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('roles', value, QList[int])
+    #  writes the data member QList<int> HeaderWatcher::roles
+    self.uglySide.call(
+        'ritual_set_13HeaderWatcher5roles', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

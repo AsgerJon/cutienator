@@ -32,6 +32,104 @@
     ],
     "ritual_take_QQuickMouseAreaPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate7enabled": ["bool", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate7enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate12hoverEnabled": ["bool", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate12hoverEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate20scrollGestureEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickMouseAreaPrivate20scrollGestureEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate7hovered": ["bool", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate7hovered": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate9longPress": ["bool", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate9longPress": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate5moved": ["bool", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate5moved": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate10stealMouse": ["bool", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate10stealMouse": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate11doubleClick": ["bool", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate11doubleClick": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate15preventStealing": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickMouseAreaPrivate15preventStealing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate23propagateComposedEvents": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickMouseAreaPrivate23propagateComposedEvents": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate13overThreshold": ["bool", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate13overThreshold": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate7pressed": ["int", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate7pressed": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate20pressAndHoldInterval": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickMouseAreaPrivate20pressAndHoldInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate4drag": ["address", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate4drag": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate10startScene": ["address", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate10startScene": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate14targetStartPos": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickMouseAreaPrivate14targetStartPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate7lastPos": ["address", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate7lastPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate10lastButton": ["int", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate10lastButton": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate11lastButtons": ["int", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate11lastButtons": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate13lastModifiers": ["int", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate13lastModifiers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate6cursor": ["address", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate6cursor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickMouseAreaPrivate9lastFlags": ["int", "address"],
+    "ritual_set_22QQuickMouseAreaPrivate9lastFlags": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -217,3 +217,35 @@ void ritual_own_ZN9QVkBuffer7destroyEv(QVkBuffer *self) {
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  reads the data member int QVkBuffer::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QVkBuffer19lastActiveFrameSlot(QVkBuffer *self) {
+  return self->lastActiveFrameSlot;
+}
+
+//  writes the data member int QVkBuffer::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QVkBuffer19lastActiveFrameSlot(QVkBuffer *self, int value) {
+  self->lastActiveFrameSlot = value;
+}
+
+//  reads the data member uint QVkBuffer::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_9QVkBuffer10generation(QVkBuffer *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QVkBuffer::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QVkBuffer10generation(QVkBuffer *self, uint value) {
+  self->generation = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

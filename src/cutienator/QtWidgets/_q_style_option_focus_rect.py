@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
@@ -34,7 +36,9 @@ class QStyleOptionFocusRect(QStyleOption):
   -----------
 
   No function of Qt's QStyleOptionFocusRect yet. It can be made from Python,
-  in 3 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QStyleOptionFocusRect
+  that Python can read are attributes, 1 in all: 'backgroundColor'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,6 +111,12 @@ class QStyleOptionFocusRect(QStyleOption):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionFocusRect, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  backgroundColor = Field()
 
   #  Virtual Variables
 
@@ -114,9 +124,39 @@ class QStyleOptionFocusRect(QStyleOption):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @backgroundColor.GET
+  def _getBackgroundColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QStyleOptionFocusRect::backgroundColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QStyleOptionFocusRect. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QStyleOptionFocusRect::backgroundColor
+    address = self.uglySide.call(
+        'ritual_get_21QStyleOptionFocusRect15backgroundColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @backgroundColor.SET
+  def _setBackgroundColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QStyleOptionFocusRect::backgroundColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('backgroundColor', value, QColor)
+    #  writes the data member QColor QStyleOptionFocusRect::backgroundColor
+    self.uglySide.call(
+        'ritual_set_21QStyleOptionFocusRect15backgroundColor',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +165,18 @@ class QStyleOptionFocusRect(QStyleOption):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionFocusRect:
+    """
+    Gives a new QStyleOptionFocusRect made by Qt's copy constructor: a C++
+    QStyleOptionFocusRect of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QStyleOptionFocusRect(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionFocusRect:
+    """As '__copy__': C++ copies a QStyleOptionFocusRect whole."""
+    return QStyleOptionFocusRect(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

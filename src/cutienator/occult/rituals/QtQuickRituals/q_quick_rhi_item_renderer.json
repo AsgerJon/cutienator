@@ -34,6 +34,10 @@
     ],
     "ritual_take_QQuickRhiItemRenderer": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_21QQuickRhiItemRenderer4node": ["address", "address"],
+    "ritual_set_21QQuickRhiItemRenderer4node": [
+      "nothing", "address", "address"
     ]
   }
 }

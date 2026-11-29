@@ -27,3 +27,21 @@ void ritual_ZN24QQuickContextMenuForeignD1Ev(
     QQuickContextMenuForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickContextMenuForeign::QQuickContextMenuForeign()
+extern "C" Q_DECL_EXPORT
+QQuickContextMenuForeign *ritual_ZN24QQuickContextMenuForeignC1Ev() {
+  return new QQuickContextMenuForeign();
+}
+
+//  QQuickContextMenuForeign::QQuickContextMenuForeign(const
+//      QQuickContextMenuForeign &other)
+extern "C" Q_DECL_EXPORT
+QQuickContextMenuForeign *ritual_ZN24QQuickContextMenuForeignC1ERKS_(
+    const QQuickContextMenuForeign *other) {
+  return new QQuickContextMenuForeign(*other);
+}

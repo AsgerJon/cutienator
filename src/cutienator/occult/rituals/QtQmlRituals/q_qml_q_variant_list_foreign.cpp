@@ -33,3 +33,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QQmlQVariantListForeignD1Ev(QQmlQVariantListForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlQVariantListForeign::QQmlQVariantListForeign()
+extern "C" Q_DECL_EXPORT
+QQmlQVariantListForeign *ritual_ZN23QQmlQVariantListForeignC1Ev() {
+  return new QQmlQVariantListForeign();
+}
+
+//  QQmlQVariantListForeign::QQmlQVariantListForeign(const
+//      QQmlQVariantListForeign &other)
+extern "C" Q_DECL_EXPORT
+QQmlQVariantListForeign *ritual_ZN23QQmlQVariantListForeignC1ERKS_(
+    const QQmlQVariantListForeign *other) {
+  return new QQmlQVariantListForeign(*other);
+}

@@ -141,6 +141,74 @@
     ],
     "ritual_ZN17QFormBuilderExtra16clearTextBuilderEv": [
       "nothing", "address"
+    ],
+    "ritual_get_17QFormBuilderExtra13m_pluginPaths": ["address", "address"],
+    "ritual_set_17QFormBuilderExtra13m_pluginPaths": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QFormBuilderExtra15m_customWidgets": ["address", "address"],
+    "ritual_set_17QFormBuilderExtra15m_customWidgets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QFormBuilderExtra9m_actions": ["address", "address"],
+    "ritual_set_17QFormBuilderExtra9m_actions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QFormBuilderExtra14m_actionGroups": ["address", "address"],
+    "ritual_set_17QFormBuilderExtra14m_actionGroups": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QFormBuilderExtra21m_fullyQualifiedEnums": [
+      "bool", "address"
+    ],
+    "ritual_set_17QFormBuilderExtra21m_fullyQualifiedEnums": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QFormBuilderExtra13m_saveVersion": ["address", "address"],
+    "ritual_set_17QFormBuilderExtra13m_saveVersion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QFormBuilderExtra15m_defaultMargin": ["int", "address"],
+    "ritual_set_17QFormBuilderExtra15m_defaultMargin": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QFormBuilderExtra16m_defaultSpacing": ["int", "address"],
+    "ritual_set_17QFormBuilderExtra16m_defaultSpacing": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QFormBuilderExtra18m_workingDirectory": [
+      "address", "address"
+    ],
+    "ritual_set_17QFormBuilderExtra18m_workingDirectory": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QFormBuilderExtra13m_errorString": ["text", "address"],
+    "ritual_set_17QFormBuilderExtra13m_errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QFormBuilderExtra10m_language": ["text", "address"],
+    "ritual_set_17QFormBuilderExtra10m_language": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QFormBuilderExtra14m_layoutWidget": ["bool", "address"],
+    "ritual_set_17QFormBuilderExtra14m_layoutWidget": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QFormBuilderExtra17m_resourceBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_17QFormBuilderExtra17m_resourceBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QFormBuilderExtra13m_textBuilder": ["address", "address"],
+    "ritual_set_17QFormBuilderExtra13m_textBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QFormBuilderExtra19m_parentWidgetIsSet": [
+      "bool", "address"
+    ],
+    "ritual_set_17QFormBuilderExtra19m_parentWidgetIsSet": [
+      "nothing", "address", "bool"
     ]
   }
 }

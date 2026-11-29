@@ -11,6 +11,51 @@
     ],
     "ritual_ZN20QGraphicsItemPrivate13TransformDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QGraphicsItemPrivate13TransformDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QGraphicsItemPrivate13TransformData9transform": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsItemPrivate13TransformData9transform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsItemPrivate13TransformData5scale": [
+      "double", "address"
+    ],
+    "ritual_set_20QGraphicsItemPrivate13TransformData5scale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QGraphicsItemPrivate13TransformData8rotation": [
+      "double", "address"
+    ],
+    "ritual_set_20QGraphicsItemPrivate13TransformData8rotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QGraphicsItemPrivate13TransformData7xOrigin": [
+      "double", "address"
+    ],
+    "ritual_set_20QGraphicsItemPrivate13TransformData7xOrigin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QGraphicsItemPrivate13TransformData7yOrigin": [
+      "double", "address"
+    ],
+    "ritual_set_20QGraphicsItemPrivate13TransformData7yOrigin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QGraphicsItemPrivate13TransformData18graphicsTransforms": [
+      "address", "address"
+    ],
+    "ritual_set_20QGraphicsItemPrivate13TransformData18graphicsTransforms": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGraphicsItemPrivate13TransformData13onlyTransform": [
+      "bool", "address"
+    ],
+    "ritual_set_20QGraphicsItemPrivate13TransformData13onlyTransform": [
+      "nothing", "address", "bool"
     ]
   }
 }

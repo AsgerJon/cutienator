@@ -42,3 +42,86 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QPlaceCategoryPrivateD1Ev(QPlaceCategoryPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtLocation/qplaceicon.h>
+
+//  QPlaceCategoryPrivate::QPlaceCategoryPrivate()
+extern "C" Q_DECL_EXPORT
+QPlaceCategoryPrivate *ritual_ZN21QPlaceCategoryPrivateC1Ev() {
+  return new QPlaceCategoryPrivate();
+}
+
+//  QPlaceCategoryPrivate::QPlaceCategoryPrivate(const QPlaceCategoryPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QPlaceCategoryPrivate *ritual_ZN21QPlaceCategoryPrivateC1ERKS_(
+    const QPlaceCategoryPrivate *other) {
+  return new QPlaceCategoryPrivate(*other);
+}
+
+//  reads the data member QString QPlaceCategoryPrivate::categoryId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QPlaceCategoryPrivate10categoryId(
+    QPlaceCategoryPrivate *self) {
+  return new QString(self->categoryId);
+}
+
+//  writes the data member QString QPlaceCategoryPrivate::categoryId
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlaceCategoryPrivate10categoryId(
+    QPlaceCategoryPrivate *self,
+    const QString *value) {
+  self->categoryId = *value;
+}
+
+//  reads the data member QString QPlaceCategoryPrivate::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QPlaceCategoryPrivate4name(
+    QPlaceCategoryPrivate *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QPlaceCategoryPrivate::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlaceCategoryPrivate4name(
+    QPlaceCategoryPrivate *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QLocation::Visibility
+//      QPlaceCategoryPrivate::visibility
+extern "C" Q_DECL_EXPORT
+QLocation::Visibility ritual_get_21QPlaceCategoryPrivate10visibility(
+    QPlaceCategoryPrivate *self) {
+  return self->visibility;
+}
+
+//  writes the data member QLocation::Visibility
+//      QPlaceCategoryPrivate::visibility
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlaceCategoryPrivate10visibility(
+    QPlaceCategoryPrivate *self,
+    QLocation::Visibility value) {
+  self->visibility = value;
+}
+
+//  reads the data member QPlaceIcon QPlaceCategoryPrivate::icon
+extern "C" Q_DECL_EXPORT
+QPlaceIcon *ritual_get_21QPlaceCategoryPrivate4icon(
+    QPlaceCategoryPrivate *self) {
+  return &self->icon;
+}
+
+//  writes the data member QPlaceIcon QPlaceCategoryPrivate::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlaceCategoryPrivate4icon(
+    QPlaceCategoryPrivate *self,
+    const QPlaceIcon *value) {
+  self->icon = *value;
+}

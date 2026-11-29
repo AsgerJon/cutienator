@@ -152,3 +152,24 @@ bool ritual_take_Qt3DAnimation_QBlendedClipAnimatorPrivate(
     void *call) {
   return static_cast<CuteQt3DAnimation_QBlendedClipAnimatorPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstractClipBlendNode *
+//      Qt3DAnimation::QBlendedClipAnimatorPrivate::m_blendTreeRoot
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAbstractClipBlendNode *ritual_get_13Qt3DAnimation27QBlendedClipAnimatorPrivate15m_blendTreeRoot(
+    Qt3DAnimation::QBlendedClipAnimatorPrivate *self) {
+  return self->m_blendTreeRoot;
+}
+
+//  writes the data member QAbstractClipBlendNode *
+//      Qt3DAnimation::QBlendedClipAnimatorPrivate::m_blendTreeRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation27QBlendedClipAnimatorPrivate15m_blendTreeRoot(
+    Qt3DAnimation::QBlendedClipAnimatorPrivate *self,
+    Qt3DAnimation::QAbstractClipBlendNode *value) {
+  self->m_blendTreeRoot = value;
+}

@@ -61,6 +61,8 @@
     "ritual_ZNK18QBinaryJsonPrivate5Value5valueEv": [
       "unsigned int", "address"
     ],
-    "ritual_ZN18QBinaryJsonPrivate5ValueD1Ev": ["nothing", "address"]
+    "ritual_ZN18QBinaryJsonPrivate5ValueD1Ev": ["nothing", "address"],
+    "ritual_ZN18QBinaryJsonPrivate5ValueC1Ev": ["address"],
+    "ritual_ZN18QBinaryJsonPrivate5ValueC1ERKS0_": ["address", "address"]
   }
 }

@@ -14,15 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from ..QtWebEngineCore import QWebEngineFrame
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtQml import QJSValue
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -47,9 +47,8 @@ class QQuickWebEngineFrame(QWebEngineFrame):
   -----------
 
   Every function of Qt's QQuickWebEngineFrame that has a ritual and that
-  Python can call so far, 2 names in all: 'runJavaScript', 'printToPdf'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 2 names in all: 'runJavaScript', 'printToPdf'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +67,7 @@ class QQuickWebEngineFrame(QWebEngineFrame):
   What has no ritual
   ------------------
 
-  5 of the 12 functions Qt declares: 3 not a gap; 2 Qt's library has no name
+  5 of the 13 functions Qt declares: 3 not a gap; 2 Qt's library has no name
   for it, and its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -83,9 +82,6 @@ class QQuickWebEngineFrame(QWebEngineFrame):
     is as in C++.
   - A function giving a QQuickWebEngineFrame back gives a copy the ritual
     made for Python, in a new cute QQuickWebEngineFrame.
-  - Each name of Qt's QQuickWebEngineFrame that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,31 +125,44 @@ class QQuickWebEngineFrame(QWebEngineFrame):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickWebEngineFrame:
+    """
+    Gives a new QQuickWebEngineFrame made by Qt's copy constructor: a C++
+    QQuickWebEngineFrame of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickWebEngineFrame(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickWebEngineFrame:
+    """As '__copy__': C++ copies a QQuickWebEngineFrame whole."""
+    return QQuickWebEngineFrame(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QQuickWebEngineFrame) -> None:
     """
-    - Qt's 'QQuickWebEngineFrame::QQuickWebEngineFrame(
-      QWeakPointer<QtWebEngineCore::WebContentsAdapter> adapter, quint64
-      id)': takes a type Python has no way to hand over yet.
-    - Qt's 'QQuickWebEngineFrame::QQuickWebEngineFrame()': Qt's library has
-      no name for it, and its code in Qt's source does not compile apart from
-      its file: incomplete type 'QtWebEngineCore::WebContentsAdapter' named
-      in nested name specifier.
+    Notes what was given, for Qt's
+    'QQuickWebEngineFrame::QQuickWebEngineFrame(const QQuickWebEngineFrame
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwebengineframe.html#QQuickWebEngineFrame
+
+    Parameters
+    ----------
+
+    other : QQuickWebEngineFrame
+      Passed on as a value: Qt reads the C++ QQuickWebEngineFrame, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QQuickWebEngineFrame.__init__' has no cute function yet. Qt's "
-        "'QQuickWebEngineFrame::QQuickWebEngineFrame(QWeakPointer<QtWebEngin"
-        "eCore::WebContentsAdapter> adapter, quint64 id)': takes a type "
-        "Python has no way to hand over yet. Qt's "
-        "'QQuickWebEngineFrame::QQuickWebEngineFrame()': Qt's library has "
-        "no name for it, and its code in Qt's source does not compile apart "
-        "from its file: incomplete type "
-        "'QtWebEngineCore::WebContentsAdapter' named in nested name "
-        "specifier.")
+    #  QQuickWebEngineFrame::QQuickWebEngineFrame(const QQuickWebEngineFrame
+    #      &other)
+    self._noteCreation(QQuickWebEngineFrame, lambda: Rituals.call(
+        'ritual_ZN20QQuickWebEngineFrameC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

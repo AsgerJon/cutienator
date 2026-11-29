@@ -21,6 +21,18 @@
     ],
     "ritual_own_ZN28QQmlPropertyValueInterceptor8bindableEP16QUntypedBindableS0_": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_28QQmlPropertyValueInterceptor15m_propertyIndex": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlPropertyValueInterceptor15m_propertyIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQmlPropertyValueInterceptor6m_next": [
+      "address", "address"
+    ],
+    "ritual_set_28QQmlPropertyValueInterceptor6m_next": [
+      "nothing", "address", "address"
     ]
   }
 }

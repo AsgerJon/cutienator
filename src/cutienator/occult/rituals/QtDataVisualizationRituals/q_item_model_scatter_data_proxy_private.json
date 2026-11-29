@@ -31,6 +31,84 @@
     ],
     "ritual_take_QItemModelScatterDataProxyPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_33QItemModelScatterDataProxyPrivate18m_itemModelHandler": [
+      "address", "address"
+    ],
+    "ritual_set_33QItemModelScatterDataProxyPrivate18m_itemModelHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QItemModelScatterDataProxyPrivate10m_xPosRole": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelScatterDataProxyPrivate10m_xPosRole": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelScatterDataProxyPrivate10m_yPosRole": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelScatterDataProxyPrivate10m_yPosRole": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelScatterDataProxyPrivate10m_zPosRole": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelScatterDataProxyPrivate10m_zPosRole": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelScatterDataProxyPrivate14m_rotationRole": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelScatterDataProxyPrivate14m_rotationRole": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelScatterDataProxyPrivate17m_xPosRolePattern": [
+      "address", "address"
+    ],
+    "ritual_set_33QItemModelScatterDataProxyPrivate17m_xPosRolePattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QItemModelScatterDataProxyPrivate17m_yPosRolePattern": [
+      "address", "address"
+    ],
+    "ritual_set_33QItemModelScatterDataProxyPrivate17m_yPosRolePattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QItemModelScatterDataProxyPrivate17m_zPosRolePattern": [
+      "address", "address"
+    ],
+    "ritual_set_33QItemModelScatterDataProxyPrivate17m_zPosRolePattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QItemModelScatterDataProxyPrivate21m_rotationRolePattern": [
+      "address", "address"
+    ],
+    "ritual_set_33QItemModelScatterDataProxyPrivate21m_rotationRolePattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QItemModelScatterDataProxyPrivate17m_xPosRoleReplace": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelScatterDataProxyPrivate17m_xPosRoleReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelScatterDataProxyPrivate17m_yPosRoleReplace": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelScatterDataProxyPrivate17m_yPosRoleReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelScatterDataProxyPrivate17m_zPosRoleReplace": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelScatterDataProxyPrivate17m_zPosRoleReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelScatterDataProxyPrivate21m_rotationRoleReplace": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelScatterDataProxyPrivate21m_rotationRoleReplace": [
+      "nothing", "address", "text"
     ]
   }
 }

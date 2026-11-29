@@ -30,6 +30,11 @@
     ],
     "ritual_own_ZN23QImageTextureGlyphCache11fillTextureERKN18QTextureGlyphCache5CoordEjRK11QFixedPoint": [
       "nothing", "address", "address", "unsigned int", "address"
+    ],
+    "ritual_ZN23QImageTextureGlyphCacheC1ERKS_": ["address", "address"],
+    "ritual_get_23QImageTextureGlyphCache7m_image": ["address", "address"],
+    "ritual_set_23QImageTextureGlyphCache7m_image": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..QtQml import QQmlOpenMetaObject
 
@@ -43,7 +45,9 @@ class DynamicRoleModelNodeMetaObject(QQmlOpenMetaObject):
   Every function of Qt's DynamicRoleModelNodeMetaObject that has a ritual and
   that Python can call so far, 2 names in all: 'propertyWrite',
   'propertyWritten'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  DynamicRoleModelNodeMetaObject that Python can read are attributes, 1 in
+  all: 'm_enabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,11 +55,14 @@ class DynamicRoleModelNodeMetaObject(QQmlOpenMetaObject):
   - Qt's 'DynamicRoleModelNodeMetaObject::~DynamicRoleModelNodeMetaObject()':
     the destructor: Python removes its C++ DynamicRoleModelNodeMetaObject by
     it, and has no other use for it.
+  - Qt's 'reads the data member DynamicRoleModelNode *
+    DynamicRoleModelNodeMetaObject::m_owner': gives 'DynamicRoleModelNode',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 leans on 'DynamicRoleModelNode.
+  2 of the 5 functions Qt declares: 2 leans on 'DynamicRoleModelNode.
 
   What to expect
   --------------
@@ -101,6 +108,12 @@ class DynamicRoleModelNodeMetaObject(QQmlOpenMetaObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DynamicRoleModelNodeMetaObject, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_enabled = Field()
 
   #  Virtual Variables
 
@@ -108,9 +121,32 @@ class DynamicRoleModelNodeMetaObject(QQmlOpenMetaObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool DynamicRoleModelNodeMetaObject::m_enabled'.
+    """
+    #  reads the data member bool DynamicRoleModelNodeMetaObject::m_enabled
+    return self.uglySide.call(
+        'ritual_get_30DynamicRoleModelNodeMetaObject9m_enabled',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DynamicRoleModelNodeMetaObject::m_enabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool DynamicRoleModelNodeMetaObject::m_enabled
+    self.uglySide.call(
+        'ritual_set_30DynamicRoleModelNodeMetaObject9m_enabled', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,17 +163,28 @@ class DynamicRoleModelNodeMetaObject(QQmlOpenMetaObject):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'DynamicRoleModelNodeMetaObject::DynamicRoleModelNodeMetaObject(
-    DynamicRoleModelNode *object)': leans on
-    'DynamicRoleModelNode::create(QMap<QString, QVariant> const&,
-    QQmlListModel*)', which Qt's source does not mark for use from outside Qt
-    and has no code for that could be taken.
+    - Qt's 'DynamicRoleModelNodeMetaObject::DynamicRoleModelNodeMetaObject(
+      DynamicRoleModelNode *object)': leans on
+      'DynamicRoleModelNode::create(QMap<QString, QVariant> const&,
+      QQmlListModel*)', which Qt's source does not mark for use from outside
+      Qt and has no code for that could be taken.
+    - Qt's
+      'DynamicRoleModelNodeMetaObject::DynamicRoleModelNodeMetaObject(const
+      DynamicRoleModelNodeMetaObject &other)': leans on
+      'DynamicRoleModelNode::create(QMap<QString, QVariant> const&,
+      QQmlListModel*)', which Qt's source does not mark for use from outside
+      Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'DynamicRoleModelNodeMetaObject.__init__' has no cute function "
         "yet. Qt's "
         "'DynamicRoleModelNodeMetaObject::DynamicRoleModelNodeMetaObject(Dyn"
         "amicRoleModelNode *object)': leans on "
+        "'DynamicRoleModelNode::create(QMap<QString, QVariant> const&, "
+        "QQmlListModel*)', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken. Qt's "
+        "'DynamicRoleModelNodeMetaObject::DynamicRoleModelNodeMetaObject(con"
+        "st DynamicRoleModelNodeMetaObject &other)': leans on "
         "'DynamicRoleModelNode::create(QMap<QString, QVariant> const&, "
         "QQmlListModel*)', which Qt's source does not mark for use from "
         "outside Qt and has no code for that could be taken.")

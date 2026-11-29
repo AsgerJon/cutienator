@@ -14,12 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QQmlJavaScriptExpression
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlBoundSignalExpression(QQmlJavaScriptExpression):
@@ -40,7 +47,9 @@ class QQmlBoundSignalExpression(QQmlJavaScriptExpression):
   Python can call so far, 6 names in all: 'expressionIdentifier',
   'expressionChanged', 'mustCaptureBindableProperty', 'expression', 'target',
   'expressionFunctionValid'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQmlBoundSignalExpression that Python can read are attributes, 2 in all:
+  'm_index', 'm_target'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +105,43 @@ class QQmlBoundSignalExpression(QQmlJavaScriptExpression):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlBoundSignalExpression, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_index = Field()
+  m_target = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlBoundSignalExpression::m_index'.
+    """
+    #  reads the data member int QQmlBoundSignalExpression::m_index
+    return self.uglySide.call(
+        'ritual_get_25QQmlBoundSignalExpression7m_index',
+    )
+
+  @m_target.GET
+  def _getM_target(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'const QObject *
+    QQmlBoundSignalExpression::m_target'.
+    """
+    #  reads the data member const QObject *
+    #      QQmlBoundSignalExpression::m_target
+    address = self.uglySide.call(
+        'ritual_get_25QQmlBoundSignalExpression8m_target',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   def expressionIdentifier(self) -> str:
     """
@@ -191,6 +231,36 @@ class QQmlBoundSignalExpression(QQmlJavaScriptExpression):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlBoundSignalExpression::m_index'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int QQmlBoundSignalExpression::m_index
+    self.uglySide.call(
+        'ritual_set_25QQmlBoundSignalExpression7m_index', value,
+    )
+
+  @m_target.SET
+  def _setM_target(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'const QObject *
+    QQmlBoundSignalExpression::m_target'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_target', value, QObject, NoneType)
+    #  writes the data member const QObject *
+    #      QQmlBoundSignalExpression::m_target
+    self.uglySide.call(
+        'ritual_set_25QQmlBoundSignalExpression8m_target',
+        self._addressOf(value, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

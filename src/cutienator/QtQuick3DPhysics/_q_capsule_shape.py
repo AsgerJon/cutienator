@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QCapsuleShape(QAbstractCollisionShape):
   call so far, 10 names in all: 'metaObject', 'tr', 'diameter',
   'setDiameter', 'height', 'setHeight', 'isStaticShape', 'diameterChanged',
   'heightChanged', 'updatePhysXGeometry'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QCapsuleShape that Python can
+  read are attributes, 2 in all: 'm_diameter', 'm_height'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,6 +62,9 @@ class QCapsuleShape(QAbstractCollisionShape):
     removes a C++ QCapsuleShape.
   - Qt's 'physx::PxGeometry *QCapsuleShape::getPhysXGeometry()': gives
     'physx::PxGeometry', which has no cute class yet.
+  - Qt's 'reads the data member physx::PxCapsuleGeometry *
+    QCapsuleShape::m_physXGeometry': gives 'physx::PxCapsuleGeometry', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -145,12 +152,35 @@ class QCapsuleShape(QAbstractCollisionShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCapsuleShape, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_diameter = Field()
+  m_height = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_diameter.GET
+  def _getM_diameter(self) -> float:
+    """
+    Reads Qt's data member 'float QCapsuleShape::m_diameter'.
+    """
+    #  reads the data member float QCapsuleShape::m_diameter
+    return self.uglySide.call('ritual_get_13QCapsuleShape10m_diameter')
+
+  @m_height.GET
+  def _getM_height(self) -> float:
+    """
+    Reads Qt's data member 'float QCapsuleShape::m_height'.
+    """
+    #  reads the data member float QCapsuleShape::m_height
+    return self.uglySide.call('ritual_get_13QCapsuleShape8m_height')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -203,6 +233,28 @@ class QCapsuleShape(QAbstractCollisionShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_diameter.SET
+  def _setM_diameter(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCapsuleShape::m_diameter'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_diameter', value, int, float)
+    #  writes the data member float QCapsuleShape::m_diameter
+    self.uglySide.call('ritual_set_13QCapsuleShape10m_diameter', value)
+
+  @m_height.SET
+  def _setM_height(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCapsuleShape::m_height'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_height', value, int, float)
+    #  writes the data member float QCapsuleShape::m_height
+    self.uglySide.call('ritual_set_13QCapsuleShape8m_height', value)
 
   @overload(float)
   def setDiameter(self, newDiameter: float) -> None:

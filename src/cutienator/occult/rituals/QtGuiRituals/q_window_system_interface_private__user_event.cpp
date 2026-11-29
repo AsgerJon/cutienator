@@ -23,3 +23,32 @@ void ritual_ZN29QWindowSystemInterfacePrivate9UserEventD1Ev(
     QWindowSystemInterfacePrivate::UserEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::UserEvent::UserEvent(const
+//      QWindowSystemInterfacePrivate::UserEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::UserEvent *ritual_ZN29QWindowSystemInterfacePrivate9UserEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::UserEvent *other) {
+  return new QWindowSystemInterfacePrivate::UserEvent(*other);
+}
+
+//  reads the data member unsigned long
+//      QWindowSystemInterfacePrivate::UserEvent::timestamp
+extern "C" Q_DECL_EXPORT
+unsigned long ritual_get_29QWindowSystemInterfacePrivate9UserEvent9timestamp(
+    QWindowSystemInterfacePrivate::UserEvent *self) {
+  return self->timestamp;
+}
+
+//  writes the data member unsigned long
+//      QWindowSystemInterfacePrivate::UserEvent::timestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate9UserEvent9timestamp(
+    QWindowSystemInterfacePrivate::UserEvent *self,
+    unsigned long value) {
+  self->timestamp = value;
+}

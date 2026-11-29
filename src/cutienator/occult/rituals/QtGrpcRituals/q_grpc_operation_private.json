@@ -22,6 +22,21 @@
     ],
     "ritual_drop_QGrpcOperationPrivate__std_optional_QByteArray": [
       "nothing", "address"
+    ],
+    "ritual_ZN21QGrpcOperationPrivateC1Ev": ["address"],
+    "ritual_get_21QGrpcOperationPrivate4data": ["address", "address"],
+    "ritual_set_21QGrpcOperationPrivate4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGrpcOperationPrivate16operationContext": [
+      "address", "address"
+    ],
+    "ritual_set_21QGrpcOperationPrivate16operationContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGrpcOperationPrivate5state": ["unsigned char", "address"],
+    "ritual_set_21QGrpcOperationPrivate5state": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

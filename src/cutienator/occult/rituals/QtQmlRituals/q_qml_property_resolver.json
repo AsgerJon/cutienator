@@ -17,6 +17,11 @@
     "ritual_ZNK20QQmlPropertyResolver6signalERK7QStringPbNS_13RevisionCheckE": [
       "address", "address", "text", "address", "int"
     ],
-    "ritual_ZN20QQmlPropertyResolverD1Ev": ["nothing", "address"]
+    "ritual_ZN20QQmlPropertyResolverD1Ev": ["nothing", "address"],
+    "ritual_ZN20QQmlPropertyResolverC1ERKS_": ["address", "address"],
+    "ritual_get_20QQmlPropertyResolver5cache": ["address", "address"],
+    "ritual_set_20QQmlPropertyResolver5cache": [
+      "nothing", "address", "address"
+    ]
   }
 }

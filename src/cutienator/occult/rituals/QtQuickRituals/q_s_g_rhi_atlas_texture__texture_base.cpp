@@ -641,3 +641,81 @@ bool ritual_own_ZNK18QSGRhiAtlasTexture11TextureBase14isAtlasTextureEv(
     const QSGRhiAtlasTexture::TextureBase *self) {
   return self->QSGRhiAtlasTexture::TextureBase::isAtlasTexture();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QRect
+//      QSGRhiAtlasTexture::TextureBase::m_allocated_rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18QSGRhiAtlasTexture11TextureBase16m_allocated_rect(
+    QSGRhiAtlasTexture::TextureBase *self) {
+  return &self->m_allocated_rect;
+}
+
+//  writes the data member QRect
+//      QSGRhiAtlasTexture::TextureBase::m_allocated_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture11TextureBase16m_allocated_rect(
+    QSGRhiAtlasTexture::TextureBase *self,
+    const QRect *value) {
+  self->m_allocated_rect = *value;
+}
+
+//  reads the data member AtlasBase *
+//      QSGRhiAtlasTexture::TextureBase::m_atlas
+extern "C" Q_DECL_EXPORT
+QSGRhiAtlasTexture::AtlasBase *ritual_get_18QSGRhiAtlasTexture11TextureBase7m_atlas(
+    QSGRhiAtlasTexture::TextureBase *self) {
+  return self->m_atlas;
+}
+
+//  writes the data member AtlasBase *
+//      QSGRhiAtlasTexture::TextureBase::m_atlas
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture11TextureBase7m_atlas(
+    QSGRhiAtlasTexture::TextureBase *self,
+    QSGRhiAtlasTexture::AtlasBase *value) {
+  self->m_atlas = value;
+}
+
+//  QList<QSGRhiAtlasTexture::TextureBase *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSGRhiAtlasTexture::TextureBase *> *ritual_list_make_QSGRhiAtlasTexture__TextureBase_ptr() {
+  return new QList<QSGRhiAtlasTexture::TextureBase *>();
+}
+
+//  void QList<QSGRhiAtlasTexture::TextureBase *>::append(const
+//      QSGRhiAtlasTexture::TextureBase * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSGRhiAtlasTexture__TextureBase_ptr(
+    QList<QSGRhiAtlasTexture::TextureBase *> *self,
+    QSGRhiAtlasTexture::TextureBase *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSGRhiAtlasTexture::TextureBase *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSGRhiAtlasTexture__TextureBase_ptr(
+    const QList<QSGRhiAtlasTexture::TextureBase *> *self) {
+  return self->size();
+}
+
+//  const QSGRhiAtlasTexture::TextureBase *
+//      &QList<QSGRhiAtlasTexture::TextureBase *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSGRhiAtlasTexture::TextureBase *ritual_list_at_QSGRhiAtlasTexture__TextureBase_ptr(
+    const QList<QSGRhiAtlasTexture::TextureBase *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSGRhiAtlasTexture::TextureBase *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSGRhiAtlasTexture__TextureBase_ptr(
+    QList<QSGRhiAtlasTexture::TextureBase *> *self) {
+  delete self;
+}

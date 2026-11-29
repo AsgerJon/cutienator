@@ -164,3 +164,106 @@ void ritual_list_drop_DomStringPropertySpecification_ptr(
     QList<DomStringPropertySpecification *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomStringPropertySpecification::m_attr_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_30DomStringPropertySpecification11m_attr_name(
+    DomStringPropertySpecification *self) {
+  return new QString(self->m_attr_name);
+}
+
+//  writes the data member QString
+//      DomStringPropertySpecification::m_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_30DomStringPropertySpecification11m_attr_name(
+    DomStringPropertySpecification *self,
+    const QString *value) {
+  self->m_attr_name = *value;
+}
+
+//  reads the data member bool
+//      DomStringPropertySpecification::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30DomStringPropertySpecification15m_has_attr_name(
+    DomStringPropertySpecification *self) {
+  return self->m_has_attr_name;
+}
+
+//  writes the data member bool
+//      DomStringPropertySpecification::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_30DomStringPropertySpecification15m_has_attr_name(
+    DomStringPropertySpecification *self,
+    bool value) {
+  self->m_has_attr_name = value;
+}
+
+//  reads the data member QString DomStringPropertySpecification::m_attr_type
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_30DomStringPropertySpecification11m_attr_type(
+    DomStringPropertySpecification *self) {
+  return new QString(self->m_attr_type);
+}
+
+//  writes the data member QString
+//      DomStringPropertySpecification::m_attr_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_30DomStringPropertySpecification11m_attr_type(
+    DomStringPropertySpecification *self,
+    const QString *value) {
+  self->m_attr_type = *value;
+}
+
+//  reads the data member bool
+//      DomStringPropertySpecification::m_has_attr_type
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30DomStringPropertySpecification15m_has_attr_type(
+    DomStringPropertySpecification *self) {
+  return self->m_has_attr_type;
+}
+
+//  writes the data member bool
+//      DomStringPropertySpecification::m_has_attr_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_30DomStringPropertySpecification15m_has_attr_type(
+    DomStringPropertySpecification *self,
+    bool value) {
+  self->m_has_attr_type = value;
+}
+
+//  reads the data member QString DomStringPropertySpecification::m_attr_notr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_30DomStringPropertySpecification11m_attr_notr(
+    DomStringPropertySpecification *self) {
+  return new QString(self->m_attr_notr);
+}
+
+//  writes the data member QString
+//      DomStringPropertySpecification::m_attr_notr
+extern "C" Q_DECL_EXPORT
+void ritual_set_30DomStringPropertySpecification11m_attr_notr(
+    DomStringPropertySpecification *self,
+    const QString *value) {
+  self->m_attr_notr = *value;
+}
+
+//  reads the data member bool
+//      DomStringPropertySpecification::m_has_attr_notr
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30DomStringPropertySpecification15m_has_attr_notr(
+    DomStringPropertySpecification *self) {
+  return self->m_has_attr_notr;
+}
+
+//  writes the data member bool
+//      DomStringPropertySpecification::m_has_attr_notr
+extern "C" Q_DECL_EXPORT
+void ritual_set_30DomStringPropertySpecification15m_has_attr_notr(
+    DomStringPropertySpecification *self,
+    bool value) {
+  self->m_has_attr_notr = value;
+}

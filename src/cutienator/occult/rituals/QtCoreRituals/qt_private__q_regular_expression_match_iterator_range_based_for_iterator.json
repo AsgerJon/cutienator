@@ -40,6 +40,27 @@
     ],
     "ritual_ZN9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIteratorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIteratorC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIterator15m_matchIterator": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIterator15m_matchIterator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIterator14m_currentMatch": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIterator14m_currentMatch": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIterator7m_atEnd": [
+      "bool", "address"
+    ],
+    "ritual_set_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIterator7m_atEnd": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -5,6 +5,72 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9QCContextD1Ev": ["nothing", "address"]
+    "ritual_ZN9QCContextD1Ev": ["nothing", "address"],
+    "ritual_ZN9QCContextC1Ev": ["address"],
+    "ritual_ZN9QCContextC1ERKS_": ["address", "address"],
+    "ritual_get_9QCContext11currentPath": ["address", "address"],
+    "ritual_set_9QCContext11currentPath": ["nothing", "address", "address"],
+    "ritual_get_9QCContext21preparedPathTransform": ["address", "address"],
+    "ritual_set_9QCContext21preparedPathTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QCContext6states": ["address", "address"],
+    "ritual_set_9QCContext6states": ["nothing", "address", "address"],
+    "ritual_get_9QCContext4view": ["address", "address"],
+    "ritual_set_9QCContext4view": ["nothing", "address", "address"],
+    "ritual_get_9QCContext6bounds": ["address", "address"],
+    "ritual_set_9QCContext6bounds": ["nothing", "address", "address"],
+    "ritual_get_9QCContext12customMatrix": ["address", "address"],
+    "ritual_set_9QCContext12customMatrix": ["nothing", "address", "address"],
+    "ritual_get_9QCContext13debugCounters": ["address", "address"],
+    "ritual_set_9QCContext13debugCounters": ["nothing", "address", "address"],
+    "ritual_get_9QCContext3dpr": ["float", "address"],
+    "ritual_set_9QCContext3dpr": ["nothing", "address", "float"],
+    "ritual_get_9QCContext7divsTol": ["float", "address"],
+    "ritual_set_9QCContext7divsTol": ["nothing", "address", "float"],
+    "ritual_get_9QCContext7tessTol": ["float", "address"],
+    "ritual_set_9QCContext7tessTol": ["nothing", "address", "float"],
+    "ritual_get_9QCContext7distTol": ["float", "address"],
+    "ritual_set_9QCContext7distTol": ["nothing", "address", "float"],
+    "ritual_get_9QCContext13devicePxRatio": ["float", "address"],
+    "ritual_set_9QCContext13devicePxRatio": ["nothing", "address", "float"],
+    "ritual_get_9QCContext5prevX": ["float", "address"],
+    "ritual_set_9QCContext5prevX": ["nothing", "address", "float"],
+    "ritual_get_9QCContext5prevY": ["float", "address"],
+    "ritual_set_9QCContext5prevY": ["nothing", "address", "float"],
+    "ritual_get_9QCContext13commandsCount": ["int", "address"],
+    "ritual_set_9QCContext13commandsCount": ["nothing", "address", "int"],
+    "ritual_get_9QCContext17commandsDataCount": ["int", "address"],
+    "ritual_set_9QCContext17commandsDataCount": ["nothing", "address", "int"],
+    "ritual_get_9QCContext13verticesCount": ["int", "address"],
+    "ritual_set_9QCContext13verticesCount": ["nothing", "address", "int"],
+    "ritual_get_9QCContext11pointsCount": ["int", "address"],
+    "ritual_set_9QCContext11pointsCount": ["nothing", "address", "int"],
+    "ritual_get_9QCContext10pathsCount": ["int", "address"],
+    "ritual_set_9QCContext10pathsCount": ["nothing", "address", "int"],
+    "ritual_get_9QCContext6fontId": ["int", "address"],
+    "ritual_set_9QCContext6fontId": ["nothing", "address", "int"],
+    "ritual_get_9QCContext11colorFontId": ["int", "address"],
+    "ritual_set_9QCContext11colorFontId": ["nothing", "address", "int"],
+    "ritual_get_9QCContext12fontAlphaMin": ["float", "address"],
+    "ritual_set_9QCContext12fontAlphaMin": ["nothing", "address", "float"],
+    "ritual_get_9QCContext12fontAlphaMax": ["float", "address"],
+    "ritual_set_9QCContext12fontAlphaMax": ["nothing", "address", "float"],
+    "ritual_get_9QCContext18preparedPathSerial": ["unsigned int", "address"],
+    "ritual_set_9QCContext18preparedPathSerial": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QCContext22preparedPathIterations": ["int", "address"],
+    "ritual_set_9QCContext22preparedPathIterations": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QCContext25preparedPathCommandsCount": ["int", "address"],
+    "ritual_set_9QCContext25preparedPathCommandsCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QCContext17customMatrixValid": ["bool", "address"],
+    "ritual_set_9QCContext17customMatrixValid": [
+      "nothing", "address", "bool"
+    ]
   }
 }

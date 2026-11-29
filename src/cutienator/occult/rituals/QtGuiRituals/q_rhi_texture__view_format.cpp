@@ -11,3 +11,51 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QRhiTexture10ViewFormatD1Ev(QRhiTexture::ViewFormat *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiTexture::ViewFormat::ViewFormat()
+extern "C" Q_DECL_EXPORT
+QRhiTexture::ViewFormat *ritual_ZN11QRhiTexture10ViewFormatC1Ev() {
+  return new QRhiTexture::ViewFormat();
+}
+
+//  QRhiTexture::ViewFormat::ViewFormat(const QRhiTexture::ViewFormat &other)
+extern "C" Q_DECL_EXPORT
+QRhiTexture::ViewFormat *ritual_ZN11QRhiTexture10ViewFormatC1ERKS0_(
+    const QRhiTexture::ViewFormat *other) {
+  return new QRhiTexture::ViewFormat(*other);
+}
+
+//  reads the data member QRhiTexture::Format QRhiTexture::ViewFormat::format
+extern "C" Q_DECL_EXPORT
+QRhiTexture::Format ritual_get_11QRhiTexture10ViewFormat6format(
+    QRhiTexture::ViewFormat *self) {
+  return self->format;
+}
+
+//  writes the data member QRhiTexture::Format
+//      QRhiTexture::ViewFormat::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiTexture10ViewFormat6format(
+    QRhiTexture::ViewFormat *self,
+    QRhiTexture::Format value) {
+  self->format = value;
+}
+
+//  reads the data member bool QRhiTexture::ViewFormat::srgb
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QRhiTexture10ViewFormat4srgb(
+    QRhiTexture::ViewFormat *self) {
+  return self->srgb;
+}
+
+//  writes the data member bool QRhiTexture::ViewFormat::srgb
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiTexture10ViewFormat4srgb(
+    QRhiTexture::ViewFormat *self,
+    bool value) {
+  self->srgb = value;
+}

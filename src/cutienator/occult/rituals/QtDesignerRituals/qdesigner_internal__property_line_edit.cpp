@@ -316,3 +316,24 @@ void ritual_own_ZN18qdesigner_internal16PropertyLineEdit16contextMenuEventEP17QC
   static_cast<Ownqdesigner_internal_PropertyLineEdit *>(self)->Ownqdesigner_internal_PropertyLineEdit::contextMenuEvent(
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool
+//      qdesigner_internal::PropertyLineEdit::m_wantNewLine
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal16PropertyLineEdit13m_wantNewLine(
+    qdesigner_internal::PropertyLineEdit *self) {
+  return self->m_wantNewLine;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::PropertyLineEdit::m_wantNewLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16PropertyLineEdit13m_wantNewLine(
+    qdesigner_internal::PropertyLineEdit *self,
+    bool value) {
+  self->m_wantNewLine = value;
+}

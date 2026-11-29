@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -22,7 +25,7 @@ from ..QtCore import QMetaObject
 from . import QTcpServerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QSslServer, QSslSocket
 else:
@@ -51,7 +54,9 @@ class QSslServerPrivate(QTcpServerPrivate):
   can call so far, 6 names in all: 'q_func', 'checkClientHelloAndContinue',
   'initializeHandshakeProcess', 'removeSocketData',
   'handleHandshakeTimedOut', 'totalPendingConnections'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSslServerPrivate that Python can read are attributes, 2 in all:
+  'sslConfiguration', 'handshakeTimeout'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,9 +94,11 @@ class QSslServerPrivate(QTcpServerPrivate):
     -----------
 
     Every function of Qt's QSslServerPrivate::SocketData that has a ritual
-    and that Python can call so far, 1 name in all: 'disconnectSignals'. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    and that Python can call so far, 1 name in all: 'disconnectSignals'. It
+    can be made from Python, in 1 way; see '__init__'. The data members of
+    Qt's QSslServerPrivate::SocketData that Python can read are attributes, 2
+    in all: 'readyReadConnection', 'destroyedConnection'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -115,9 +122,6 @@ class QSslServerPrivate(QTcpServerPrivate):
       there is as in C++.
     - A function giving a QSslServerPrivate::SocketData back gives a copy the
       ritual made for Python, in a new cute QSslServerPrivate::SocketData.
-    - Each name of Qt's QSslServerPrivate::SocketData that has no cute
-      function yet, '__init__', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +146,14 @@ class QSslServerPrivate(QTcpServerPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSslServerPrivate::SocketData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    readyReadConnection = Field()
+    destroyedConnection = Field()
 
     #  Virtual Variables
 
@@ -149,9 +161,75 @@ class QSslServerPrivate(QTcpServerPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @readyReadConnection.GET
+    def _getReadyReadConnection(self) -> QMetaObject.Connection:
+      """
+      Reads Qt's data member 'QMetaObject::Connection
+      QSslServerPrivate::SocketData::readyReadConnection' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSslServerPrivate::SocketData. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QMetaObject::Connection
+      #      QSslServerPrivate::SocketData::readyReadConnection
+      address = self.uglySide.call(
+          'ritual_get_17QSslServerPrivate10SocketData19readyReadConnection',
+      )
+      return QMetaObject.Connection._cuteInside(address, self)
+
+    @destroyedConnection.GET
+    def _getDestroyedConnection(self) -> QMetaObject.Connection:
+      """
+      Reads Qt's data member 'QMetaObject::Connection
+      QSslServerPrivate::SocketData::destroyedConnection' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSslServerPrivate::SocketData. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QMetaObject::Connection
+      #      QSslServerPrivate::SocketData::destroyedConnection
+      address = self.uglySide.call(
+          'ritual_get_17QSslServerPrivate10SocketData19destroyedConnection',
+      )
+      return QMetaObject.Connection._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @readyReadConnection.SET
+    def _setReadyReadConnection(self, value: QMetaObject.Connection) -> None:
+      """
+      Writes Qt's data member 'QMetaObject::Connection
+      QSslServerPrivate::SocketData::readyReadConnection'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QMetaObject.Connection):
+        raise TypeException(
+            'readyReadConnection', value, QMetaObject.Connection)
+      #  writes the data member QMetaObject::Connection
+      #      QSslServerPrivate::SocketData::readyReadConnection
+      self.uglySide.call(
+          'ritual_set_17QSslServerPrivate10SocketData19readyReadConnection',
+          self._valueOf(value),
+      )
+
+    @destroyedConnection.SET
+    def _setDestroyedConnection(self, value: QMetaObject.Connection) -> None:
+      """
+      Writes Qt's data member 'QMetaObject::Connection
+      QSslServerPrivate::SocketData::destroyedConnection'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QMetaObject.Connection):
+        raise TypeException(
+            'destroyedConnection', value, QMetaObject.Connection)
+      #  writes the data member QMetaObject::Connection
+      #      QSslServerPrivate::SocketData::destroyedConnection
+      self.uglySide.call(
+          'ritual_set_17QSslServerPrivate10SocketData19destroyedConnection',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,24 +239,46 @@ class QSslServerPrivate(QTcpServerPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SocketData:
+      """
+      Gives a new QSslServerPrivate::SocketData made by Qt's copy
+      constructor: a C++ QSslServerPrivate::SocketData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSslServerPrivate.SocketData(self)
+
+    def __deepcopy__(self, memo: dict) -> SocketData:
+      """As '__copy__': C++ copies a QSslServerPrivate::SocketData whole."""
+      return QSslServerPrivate.SocketData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(self, other: QSslServerPrivate.SocketData) -> None:
       """
-      Qt's 'QSslServerPrivate::SocketData::SocketData(QMetaObject::Connection
-      readyRead, QMetaObject::Connection destroyed, std::shared_ptr<QTimer>
-      &&timer)': takes a type Python has no way to hand over yet.
+      Notes what was given, for Qt's
+      'QSslServerPrivate::SocketData::SocketData(const
+      QSslServerPrivate::SocketData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsslserverprivate-socketdata.html#SocketData
+
+      Parameters
+      ----------
+
+      other : QSslServerPrivate.SocketData
+        Passed on as a value: Qt reads the C++ QSslServerPrivate::SocketData,
+        which stays Python's own.
       """
-      raise NotImplementedError(
-          "'QSslServerPrivate.SocketData.__init__' has no cute function "
-          "yet. Qt's "
-          "'QSslServerPrivate::SocketData::SocketData(QMetaObject::Connectio"
-          "n readyRead, QMetaObject::Connection destroyed, "
-          "std::shared_ptr<QTimer> &&timer)': takes a type Python has no "
-          "way to hand over yet.")
+      #  QSslServerPrivate::SocketData::SocketData(const
+      #      QSslServerPrivate::SocketData &other)
+      self._noteCreation(QSslServerPrivate.SocketData, lambda: Rituals.call(
+          'ritual_ZN17QSslServerPrivate10SocketDataC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,12 +334,45 @@ class QSslServerPrivate(QTcpServerPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSslServerPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  sslConfiguration = Field()
+  handshakeTimeout = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sslConfiguration.GET
+  def _getSslConfiguration(self) -> QSslConfiguration:
+    """
+    Reads Qt's data member 'QSslConfiguration
+    QSslServerPrivate::sslConfiguration' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSslServerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSslConfiguration
+    #      QSslServerPrivate::sslConfiguration
+    address = self.uglySide.call(
+        'ritual_get_17QSslServerPrivate16sslConfiguration',
+    )
+    from . import QSslConfiguration
+    return QSslConfiguration._cuteInside(address, self)
+
+  @handshakeTimeout.GET
+  def _getHandshakeTimeout(self) -> int:
+    """
+    Reads Qt's data member 'int QSslServerPrivate::handshakeTimeout'.
+    """
+    #  reads the data member int QSslServerPrivate::handshakeTimeout
+    return self.uglySide.call(
+        'ritual_get_17QSslServerPrivate16handshakeTimeout',
+    )
 
   def totalPendingConnections(self) -> int:
     """
@@ -257,6 +390,36 @@ class QSslServerPrivate(QTcpServerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sslConfiguration.SET
+  def _setSslConfiguration(self, value: QSslConfiguration) -> None:
+    """
+    Writes Qt's data member 'QSslConfiguration
+    QSslServerPrivate::sslConfiguration'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSslConfiguration
+    if not isinstance(value, QSslConfiguration):
+      raise TypeException('sslConfiguration', value, QSslConfiguration)
+    #  writes the data member QSslConfiguration
+    #      QSslServerPrivate::sslConfiguration
+    self.uglySide.call(
+        'ritual_set_17QSslServerPrivate16sslConfiguration',
+        self._valueOf(value),
+    )
+
+  @handshakeTimeout.SET
+  def _setHandshakeTimeout(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSslServerPrivate::handshakeTimeout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('handshakeTimeout', value, int)
+    #  writes the data member int QSslServerPrivate::handshakeTimeout
+    self.uglySide.call(
+        'ritual_set_17QSslServerPrivate16handshakeTimeout', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

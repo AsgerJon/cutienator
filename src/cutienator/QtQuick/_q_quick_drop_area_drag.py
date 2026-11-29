@@ -49,6 +49,9 @@ class QQuickDropAreaDrag(QObject):
     inner workings.
   - Qt's 'QQuickDropAreaDrag::~QQuickDropAreaDrag()': the destructor: Python
     never removes a C++ QQuickDropAreaDrag.
+  - Qt's 'reads the data member QQuickDropAreaPrivate *
+    QQuickDropAreaDrag::d': gives 'QQuickDropAreaPrivate', which has no cute
+    class yet.
 
   What has no ritual
   ------------------

@@ -73,6 +73,12 @@
     ],
     "ritual_own_ZN24QColumnViewPreviewColumn12setSelectionERK5QRect6QFlagsIN19QItemSelectionModel13SelectionFlagEE": [
       "nothing", "address", "address", "int"
+    ],
+    "ritual_get_24QColumnViewPreviewColumn13previewWidget": [
+      "address", "address"
+    ],
+    "ritual_set_24QColumnViewPreviewColumn13previewWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

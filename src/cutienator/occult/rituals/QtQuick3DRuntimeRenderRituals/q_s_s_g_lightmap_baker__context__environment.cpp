@@ -13,3 +13,74 @@ void ritual_ZN17QSSGLightmapBaker7Context11EnvironmentD1Ev(
     QSSGLightmapBaker::Context::Environment *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssglightmapper.h>
+
+//  QSSGLightmapBaker::Context::Environment::Environment()
+extern "C" Q_DECL_EXPORT
+QSSGLightmapBaker::Context::Environment *ritual_ZN17QSSGLightmapBaker7Context11EnvironmentC1Ev() {
+  return new QSSGLightmapBaker::Context::Environment();
+}
+
+//  QSSGLightmapBaker::Context::Environment::Environment(const
+//      QSSGLightmapBaker::Context::Environment &other)
+extern "C" Q_DECL_EXPORT
+QSSGLightmapBaker::Context::Environment *ritual_ZN17QSSGLightmapBaker7Context11EnvironmentC1ERKS1_(
+    const QSSGLightmapBaker::Context::Environment *other) {
+  return new QSSGLightmapBaker::Context::Environment(*other);
+}
+
+//  reads the data member QSSGRhiContext *
+//      QSSGLightmapBaker::Context::Environment::rhiCtx
+extern "C" Q_DECL_EXPORT
+QSSGRhiContext *ritual_get_17QSSGLightmapBaker7Context11Environment6rhiCtx(
+    QSSGLightmapBaker::Context::Environment *self) {
+  return self->rhiCtx;
+}
+
+//  writes the data member QSSGRhiContext *
+//      QSSGLightmapBaker::Context::Environment::rhiCtx
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGLightmapBaker7Context11Environment6rhiCtx(
+    QSSGLightmapBaker::Context::Environment *self,
+    QSSGRhiContext *value) {
+  self->rhiCtx = value;
+}
+
+//  reads the data member QSSGRenderer *
+//      QSSGLightmapBaker::Context::Environment::renderer
+extern "C" Q_DECL_EXPORT
+QSSGRenderer *ritual_get_17QSSGLightmapBaker7Context11Environment8renderer(
+    QSSGLightmapBaker::Context::Environment *self) {
+  return self->renderer;
+}
+
+//  writes the data member QSSGRenderer *
+//      QSSGLightmapBaker::Context::Environment::renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGLightmapBaker7Context11Environment8renderer(
+    QSSGLightmapBaker::Context::Environment *self,
+    QSSGRenderer *value) {
+  self->renderer = value;
+}
+
+//  reads the data member QSSGLightmapperOptions
+//      QSSGLightmapBaker::Context::Environment::lmOptions
+extern "C" Q_DECL_EXPORT
+QSSGLightmapperOptions *ritual_get_17QSSGLightmapBaker7Context11Environment9lmOptions(
+    QSSGLightmapBaker::Context::Environment *self) {
+  return &self->lmOptions;
+}
+
+//  writes the data member QSSGLightmapperOptions
+//      QSSGLightmapBaker::Context::Environment::lmOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGLightmapBaker7Context11Environment9lmOptions(
+    QSSGLightmapBaker::Context::Environment *self,
+    const QSSGLightmapperOptions *value) {
+  self->lmOptions = *value;
+}

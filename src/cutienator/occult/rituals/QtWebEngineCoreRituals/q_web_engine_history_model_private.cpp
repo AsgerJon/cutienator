@@ -157,3 +157,24 @@ int ritual_own_ZNK29QWebEngineHistoryModelPrivate5indexEi(
     int a0) {
   return self->QWebEngineHistoryModelPrivate::index(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QWebEngineHistoryPrivate *
+//      QWebEngineHistoryModelPrivate::history
+extern "C" Q_DECL_EXPORT
+const QWebEngineHistoryPrivate *ritual_get_29QWebEngineHistoryModelPrivate7history(
+    QWebEngineHistoryModelPrivate *self) {
+  return self->history;
+}
+
+//  writes the data member const QWebEngineHistoryPrivate *
+//      QWebEngineHistoryModelPrivate::history
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWebEngineHistoryModelPrivate7history(
+    QWebEngineHistoryModelPrivate *self,
+    const QWebEngineHistoryPrivate *value) {
+  self->history = value;
+}

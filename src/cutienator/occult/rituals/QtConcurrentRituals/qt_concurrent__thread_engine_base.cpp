@@ -407,3 +407,62 @@ void ritual_own_ZN12QtConcurrent16ThreadEngineBase3runEv(
 }
 
 #endif  // !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
+
+//  reads the data member QFutureInterfaceBase *
+//      QtConcurrent::ThreadEngineBase::futureInterface
+extern "C" Q_DECL_EXPORT
+QFutureInterfaceBase *ritual_get_12QtConcurrent16ThreadEngineBase15futureInterface(
+    QtConcurrent::ThreadEngineBase *self) {
+  return self->futureInterface;
+}
+
+//  writes the data member QFutureInterfaceBase *
+//      QtConcurrent::ThreadEngineBase::futureInterface
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtConcurrent16ThreadEngineBase15futureInterface(
+    QtConcurrent::ThreadEngineBase *self,
+    QFutureInterfaceBase *value) {
+  self->futureInterface = value;
+}
+
+//  reads the data member QThreadPool *
+//      QtConcurrent::ThreadEngineBase::threadPool
+extern "C" Q_DECL_EXPORT
+QThreadPool *ritual_get_12QtConcurrent16ThreadEngineBase10threadPool(
+    QtConcurrent::ThreadEngineBase *self) {
+  return self->threadPool;
+}
+
+//  writes the data member QThreadPool *
+//      QtConcurrent::ThreadEngineBase::threadPool
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtConcurrent16ThreadEngineBase10threadPool(
+    QtConcurrent::ThreadEngineBase *self,
+    QThreadPool *value) {
+  self->threadPool = value;
+}
+
+//  reads the data member QtPrivate::ExceptionStore
+//      QtConcurrent::ThreadEngineBase::exceptionStore
+extern "C" Q_DECL_EXPORT
+QtPrivate::ExceptionStore *ritual_get_12QtConcurrent16ThreadEngineBase14exceptionStore(
+    QtConcurrent::ThreadEngineBase *self) {
+  return &self->exceptionStore;
+}
+
+//  writes the data member QtPrivate::ExceptionStore
+//      QtConcurrent::ThreadEngineBase::exceptionStore
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QtConcurrent16ThreadEngineBase14exceptionStore(
+    QtConcurrent::ThreadEngineBase *self,
+    const QtPrivate::ExceptionStore *value) {
+  self->exceptionStore = *value;
+}
+
+#endif  // !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)

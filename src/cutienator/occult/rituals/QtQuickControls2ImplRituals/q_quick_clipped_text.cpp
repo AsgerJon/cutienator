@@ -128,3 +128,93 @@ QRectF *ritual_own_ZNK17QQuickClippedText8clipRectEv(
     const QQuickClippedText *self) {
   return new QRectF(self->QQuickClippedText::clipRect());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickClippedText::m_hasClipWidth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickClippedText14m_hasClipWidth(
+    QQuickClippedText *self) {
+  return self->m_hasClipWidth;
+}
+
+//  writes the data member bool QQuickClippedText::m_hasClipWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickClippedText14m_hasClipWidth(
+    QQuickClippedText *self,
+    bool value) {
+  self->m_hasClipWidth = value;
+}
+
+//  reads the data member bool QQuickClippedText::m_hasClipHeight
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickClippedText15m_hasClipHeight(
+    QQuickClippedText *self) {
+  return self->m_hasClipHeight;
+}
+
+//  writes the data member bool QQuickClippedText::m_hasClipHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickClippedText15m_hasClipHeight(
+    QQuickClippedText *self,
+    bool value) {
+  self->m_hasClipHeight = value;
+}
+
+//  reads the data member qreal QQuickClippedText::m_clipX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickClippedText7m_clipX(QQuickClippedText *self) {
+  return self->m_clipX;
+}
+
+//  writes the data member qreal QQuickClippedText::m_clipX
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickClippedText7m_clipX(
+    QQuickClippedText *self,
+    qreal value) {
+  self->m_clipX = value;
+}
+
+//  reads the data member qreal QQuickClippedText::m_clipY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickClippedText7m_clipY(QQuickClippedText *self) {
+  return self->m_clipY;
+}
+
+//  writes the data member qreal QQuickClippedText::m_clipY
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickClippedText7m_clipY(
+    QQuickClippedText *self,
+    qreal value) {
+  self->m_clipY = value;
+}
+
+//  reads the data member qreal QQuickClippedText::m_clipWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickClippedText11m_clipWidth(QQuickClippedText *self) {
+  return self->m_clipWidth;
+}
+
+//  writes the data member qreal QQuickClippedText::m_clipWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickClippedText11m_clipWidth(
+    QQuickClippedText *self,
+    qreal value) {
+  self->m_clipWidth = value;
+}
+
+//  reads the data member qreal QQuickClippedText::m_clipHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickClippedText12m_clipHeight(QQuickClippedText *self) {
+  return self->m_clipHeight;
+}
+
+//  writes the data member qreal QQuickClippedText::m_clipHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickClippedText12m_clipHeight(
+    QQuickClippedText *self,
+    qreal value) {
+  self->m_clipHeight = value;
+}

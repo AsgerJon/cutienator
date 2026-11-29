@@ -22,6 +22,25 @@
     ],
     "ritual_take_QWindowsFileSystemWatcherEngineThread": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_37QWindowsFileSystemWatcherEngineThread3msg": [
+      "int", "address"
+    ],
+    "ritual_set_37QWindowsFileSystemWatcherEngineThread3msg": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QWindowsFileSystemWatcherEngineThread_ptr": ["address"],
+    "ritual_list_add_QWindowsFileSystemWatcherEngineThread_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QWindowsFileSystemWatcherEngineThread_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QWindowsFileSystemWatcherEngineThread_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QWindowsFileSystemWatcherEngineThread_ptr": [
+      "nothing", "address"
     ]
   }
 }

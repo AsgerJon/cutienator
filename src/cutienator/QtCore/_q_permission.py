@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +43,9 @@ class QPermission(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QPermission that has a ritual and that Python can
   call so far, 3 names in all: 'status', 'type', '__rlshift__'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPermission that Python can read are attributes, 2 in all: 'm_status',
+  'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +58,7 @@ class QPermission(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 8 functions Qt declares: 2 a template.
+  2 of the 9 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -93,12 +98,41 @@ class QPermission(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPermission, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_status = Field()
+  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_status.GET
+  def _getM_status(self) -> Qt.PermissionStatus:
+    """
+    Reads Qt's data member 'Qt::PermissionStatus QPermission::m_status'.
+    """
+    #  reads the data member Qt::PermissionStatus QPermission::m_status
+    return Qt.PermissionStatus(self.uglySide.call(
+        'ritual_get_11QPermission8m_status',
+    ))
+
+  @m_data.GET
+  def _getM_data(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QPermission::m_data' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QPermission. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariant QPermission::m_data
+    address = self.uglySide.call('ritual_get_11QPermission6m_data')
+    from . import QVariant
+    return QVariant._cuteInside(address, self)
 
   def status(self) -> Qt.PermissionStatus:
     """
@@ -140,6 +174,31 @@ class QPermission(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_status.SET
+  def _setM_status(self, value: Qt.PermissionStatus) -> None:
+    """
+    Writes Qt's data member 'Qt::PermissionStatus QPermission::m_status'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.PermissionStatus):
+      raise TypeException('m_status', value, Qt.PermissionStatus)
+    #  writes the data member Qt::PermissionStatus QPermission::m_status
+    self.uglySide.call('ritual_set_11QPermission8m_status', value.value)
+
+  @m_data.SET
+  def _setM_data(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QPermission::m_data'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_data', value, QVariant)
+    #  writes the data member QVariant QPermission::m_data
+    self.uglySide.call(
+        'ritual_set_11QPermission6m_data', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +206,17 @@ class QPermission(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPermission:
+    """
+    Gives a new QPermission made by Qt's copy constructor: a C++ QPermission
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QPermission(self)
+
+  def __deepcopy__(self, memo: dict) -> QPermission:
+    """As '__copy__': C++ copies a QPermission whole."""
+    return QPermission(self)
 
   @overload(QDebug)
   def __rlshift__(self, debug: QDebug) -> QDebug:
@@ -200,6 +270,26 @@ class QPermission(CuteMixin, metaclass=MetaCute):
     #  QPermission::QPermission()
     self._noteCreation(QPermission, lambda: Rituals.call(
         'ritual_ZN11QPermissionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPermission) -> None:
+    """
+    Notes what was given, for Qt's 'QPermission::QPermission(const
+    QPermission &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpermission.html#QPermission
+
+    Parameters
+    ----------
+
+    other : QPermission
+      Passed on as a value: Qt reads the C++ QPermission, which stays
+      Python's own.
+    """
+    #  QPermission::QPermission(const QPermission &other)
+    self._noteCreation(QPermission, lambda: Rituals.call(
+        'ritual_ZN11QPermissionC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

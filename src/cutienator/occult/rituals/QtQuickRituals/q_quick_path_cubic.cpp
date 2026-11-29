@@ -260,3 +260,69 @@ void ritual_ZN15QQuickPathCubic24relativeControl2YChangedEv(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+
+//  reads the data member qreal QQuickPathCubic::_control1X
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QQuickPathCubic10_control1X(QQuickPathCubic *self) {
+  return self->_control1X;
+}
+
+//  writes the data member qreal QQuickPathCubic::_control1X
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickPathCubic10_control1X(
+    QQuickPathCubic *self,
+    qreal value) {
+  self->_control1X = value;
+}
+
+//  reads the data member qreal QQuickPathCubic::_control1Y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QQuickPathCubic10_control1Y(QQuickPathCubic *self) {
+  return self->_control1Y;
+}
+
+//  writes the data member qreal QQuickPathCubic::_control1Y
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickPathCubic10_control1Y(
+    QQuickPathCubic *self,
+    qreal value) {
+  self->_control1Y = value;
+}
+
+//  reads the data member qreal QQuickPathCubic::_control2X
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QQuickPathCubic10_control2X(QQuickPathCubic *self) {
+  return self->_control2X;
+}
+
+//  writes the data member qreal QQuickPathCubic::_control2X
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickPathCubic10_control2X(
+    QQuickPathCubic *self,
+    qreal value) {
+  self->_control2X = value;
+}
+
+//  reads the data member qreal QQuickPathCubic::_control2Y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QQuickPathCubic10_control2Y(QQuickPathCubic *self) {
+  return self->_control2Y;
+}
+
+//  writes the data member qreal QQuickPathCubic::_control2Y
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickPathCubic10_control2Y(
+    QQuickPathCubic *self,
+    qreal value) {
+  self->_control2Y = value;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

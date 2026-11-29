@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QGeoPositionInfoPrivate(QSharedData):
 
   Every function of Qt's QGeoPositionInfoPrivate that has a ritual and that
   Python can call so far, 2 names in all: '__eq__', 'get'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGeoPositionInfoPrivate that Python can read are attributes, 2 in all:
+  'timestamp', 'coord'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,6 +129,13 @@ class QGeoPositionInfoPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoPositionInfoPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  timestamp = Field()
+  coord = Field()
 
   #  Virtual Variables
 
@@ -132,9 +143,68 @@ class QGeoPositionInfoPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @timestamp.GET
+  def _getTimestamp(self) -> QDateTime:
+    """
+    Reads Qt's data member 'QDateTime QGeoPositionInfoPrivate::timestamp' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoPositionInfoPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QDateTime QGeoPositionInfoPrivate::timestamp
+    address = self.uglySide.call(
+        'ritual_get_23QGeoPositionInfoPrivate9timestamp',
+    )
+    from ..QtCore import QDateTime
+    return QDateTime._cuteInside(address, self)
+
+  @coord.GET
+  def _getCoord(self) -> QGeoCoordinate:
+    """
+    Reads Qt's data member 'QGeoCoordinate QGeoPositionInfoPrivate::coord' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoPositionInfoPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QGeoCoordinate QGeoPositionInfoPrivate::coord
+    address = self.uglySide.call(
+        'ritual_get_23QGeoPositionInfoPrivate5coord',
+    )
+    from . import QGeoCoordinate
+    return QGeoCoordinate._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @timestamp.SET
+  def _setTimestamp(self, value: QDateTime) -> None:
+    """
+    Writes Qt's data member 'QDateTime QGeoPositionInfoPrivate::timestamp'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QDateTime
+    if not isinstance(value, QDateTime):
+      raise TypeException('timestamp', value, QDateTime)
+    #  writes the data member QDateTime QGeoPositionInfoPrivate::timestamp
+    self.uglySide.call(
+        'ritual_set_23QGeoPositionInfoPrivate9timestamp',
+        self._valueOf(value),
+    )
+
+  @coord.SET
+  def _setCoord(self, value: QGeoCoordinate) -> None:
+    """
+    Writes Qt's data member 'QGeoCoordinate QGeoPositionInfoPrivate::coord'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGeoCoordinate
+    if not isinstance(value, QGeoCoordinate):
+      raise TypeException('coord', value, QGeoCoordinate)
+    #  writes the data member QGeoCoordinate QGeoPositionInfoPrivate::coord
+    self.uglySide.call(
+        'ritual_set_23QGeoPositionInfoPrivate5coord', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +213,18 @@ class QGeoPositionInfoPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGeoPositionInfoPrivate:
+    """
+    Gives a new QGeoPositionInfoPrivate made by Qt's copy constructor: a C++
+    QGeoPositionInfoPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGeoPositionInfoPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoPositionInfoPrivate:
+    """As '__copy__': C++ copies a QGeoPositionInfoPrivate whole."""
+    return QGeoPositionInfoPrivate(self)
 
   @overload(THIS)
   def __eq__(self, other: QGeoPositionInfoPrivate) -> bool:

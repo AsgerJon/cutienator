@@ -21,6 +21,27 @@
     "ritual_ZN30QSSGShaderResourceMergeContext21registerUniformMemberERK10QByteArrayS2_N24QSSGRenderShaderMetadata7Uniform9ConditionES2_": [
       "nothing", "address", "address", "address", "int", "address"
     ],
-    "ritual_ZN30QSSGShaderResourceMergeContextD1Ev": ["nothing", "address"]
+    "ritual_ZN30QSSGShaderResourceMergeContextD1Ev": ["nothing", "address"],
+    "ritual_ZN30QSSGShaderResourceMergeContextC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext25m_nextFreeResourceBinding": [
+      "int", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext25m_nextFreeResourceBinding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext22m_nextFreeImageBinding": [
+      "int", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext22m_nextFreeImageBinding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext9viewCount": [
+      "int", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext9viewCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

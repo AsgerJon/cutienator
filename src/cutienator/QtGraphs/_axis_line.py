@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtQuick import QQuickShaderEffect
@@ -47,7 +49,10 @@ class AxisLine(QQuickShaderEffect):
   'smoothing', 'color', 'lineWidth', 'isHorizontal', 'componentComplete',
   'geometryChange', 'iResolutionChanged', 'smoothingChanged', 'colorChanged',
   'lineWidthChanged', 'isHorizontalChanged'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's AxisLine that Python can read are attributes, 5 in all:
+  'm_iResolution', 'm_smoothing', 'm_color', 'm_lineWidth', 'm_isHorizontal';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +109,70 @@ class AxisLine(QQuickShaderEffect):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's AxisLine, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_iResolution = Field()
+  m_smoothing = Field()
+  m_color = Field()
+  m_lineWidth = Field()
+  m_isHorizontal = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_iResolution.GET
+  def _getM_iResolution(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D AxisLine::m_iResolution' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this AxisLine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D AxisLine::m_iResolution
+    address = self.uglySide.call('ritual_get_8AxisLine13m_iResolution')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_smoothing.GET
+  def _getM_smoothing(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisLine::m_smoothing'.
+    """
+    #  reads the data member qreal AxisLine::m_smoothing
+    return self.uglySide.call('ritual_get_8AxisLine11m_smoothing')
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor AxisLine::m_color' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    AxisLine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor AxisLine::m_color
+    address = self.uglySide.call('ritual_get_8AxisLine7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_lineWidth.GET
+  def _getM_lineWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisLine::m_lineWidth'.
+    """
+    #  reads the data member qreal AxisLine::m_lineWidth
+    return self.uglySide.call('ritual_get_8AxisLine11m_lineWidth')
+
+  @m_isHorizontal.GET
+  def _getM_isHorizontal(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisLine::m_isHorizontal'.
+    """
+    #  reads the data member bool AxisLine::m_isHorizontal
+    return self.uglySide.call('ritual_get_8AxisLine14m_isHorizontal')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -193,6 +256,65 @@ class AxisLine(QQuickShaderEffect):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_iResolution.SET
+  def _setM_iResolution(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D AxisLine::m_iResolution'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_iResolution', value, QVector3D)
+    #  writes the data member QVector3D AxisLine::m_iResolution
+    self.uglySide.call(
+        'ritual_set_8AxisLine13m_iResolution', self._valueOf(value),
+    )
+
+  @m_smoothing.SET
+  def _setM_smoothing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisLine::m_smoothing'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_smoothing', value, int, float)
+    #  writes the data member qreal AxisLine::m_smoothing
+    self.uglySide.call('ritual_set_8AxisLine11m_smoothing', value)
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor AxisLine::m_color'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor AxisLine::m_color
+    self.uglySide.call('ritual_set_8AxisLine7m_color', self._valueOf(value))
+
+  @m_lineWidth.SET
+  def _setM_lineWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisLine::m_lineWidth'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lineWidth', value, int, float)
+    #  writes the data member qreal AxisLine::m_lineWidth
+    self.uglySide.call('ritual_set_8AxisLine11m_lineWidth', value)
+
+  @m_isHorizontal.SET
+  def _setM_isHorizontal(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AxisLine::m_isHorizontal'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isHorizontal', value, bool)
+    #  writes the data member bool AxisLine::m_isHorizontal
+    self.uglySide.call('ritual_set_8AxisLine14m_isHorizontal', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

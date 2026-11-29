@@ -177,3 +177,79 @@ void ritual_own_ZN6Spacer11resizeEventEP12QResizeEvent(
     QResizeEvent *e) {
   static_cast<OwnSpacer *>(self)->OwnSpacer::resizeEvent(e);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QSize Spacer::m_SizeOffset
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_6Spacer12m_SizeOffset(Spacer *self) {
+  return new QSize(self->m_SizeOffset);
+}
+
+//  reads the data member QDesignerFormWindowInterface * Spacer::m_formWindow
+extern "C" Q_DECL_EXPORT
+QDesignerFormWindowInterface *ritual_get_6Spacer12m_formWindow(
+    Spacer *self) {
+  return self->m_formWindow;
+}
+
+//  writes the data member QDesignerFormWindowInterface *
+//      Spacer::m_formWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_6Spacer12m_formWindow(
+    Spacer *self,
+    QDesignerFormWindowInterface *value) {
+  self->m_formWindow = value;
+}
+
+//  reads the data member Qt::Orientation Spacer::m_orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_6Spacer13m_orientation(Spacer *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member Qt::Orientation Spacer::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_6Spacer13m_orientation(Spacer *self, Qt::Orientation value) {
+  self->m_orientation = value;
+}
+
+//  reads the data member bool Spacer::m_interactive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6Spacer13m_interactive(Spacer *self) {
+  return self->m_interactive;
+}
+
+//  writes the data member bool Spacer::m_interactive
+extern "C" Q_DECL_EXPORT
+void ritual_set_6Spacer13m_interactive(Spacer *self, bool value) {
+  self->m_interactive = value;
+}
+
+//  reads the data member LayoutState Spacer::m_layoutState
+extern "C" Q_DECL_EXPORT
+Spacer::LayoutState ritual_get_6Spacer13m_layoutState(Spacer *self) {
+  return self->m_layoutState;
+}
+
+//  writes the data member LayoutState Spacer::m_layoutState
+extern "C" Q_DECL_EXPORT
+void ritual_set_6Spacer13m_layoutState(
+    Spacer *self,
+    Spacer::LayoutState value) {
+  self->m_layoutState = value;
+}
+
+//  reads the data member QSize Spacer::m_sizeHint
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_6Spacer10m_sizeHint(Spacer *self) {
+  return &self->m_sizeHint;
+}
+
+//  writes the data member QSize Spacer::m_sizeHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_6Spacer10m_sizeHint(Spacer *self, const QSize *value) {
+  self->m_sizeHint = *value;
+}

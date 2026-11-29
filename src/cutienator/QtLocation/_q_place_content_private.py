@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..occult import Rituals
 from ..QtCore import QSharedData
@@ -46,7 +47,9 @@ class QPlaceContentPrivate(QSharedData):
 
   Every function of Qt's QPlaceContentPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'compare', 'type'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPlaceContentPrivate that Python can read are attributes, 1 in all:
+  'm_type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +100,30 @@ class QPlaceContentPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceContentPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_type = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> QPlaceContent.Type:
+    """
+    Reads Qt's data member 'QPlaceContent::Type
+    QPlaceContentPrivate::m_type'.
+    """
+    #  reads the data member const QPlaceContent::Type
+    #      QPlaceContentPrivate::m_type
+    return QPlaceContent.Type(self.uglySide.call(
+        'ritual_get_20QPlaceContentPrivate6m_type',
+    ))
 
   @overload(THIS)
   @overload(NoneType)
@@ -158,6 +179,18 @@ class QPlaceContentPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceContentPrivate:
+    """
+    Gives a new QPlaceContentPrivate made by Qt's copy constructor: a C++
+    QPlaceContentPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlaceContentPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceContentPrivate:
+    """As '__copy__': C++ copies a QPlaceContentPrivate whole."""
+    return QPlaceContentPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,6 +215,29 @@ class QPlaceContentPrivate(QSharedData):
     self._noteCreation(QPlaceContentPrivate, lambda: Rituals.call(
         'ritual_ZN20QPlaceContentPrivateC1EN13QPlaceContent4TypeE',
         type.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaceContentPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceContentPrivate::QPlaceContentPrivate(const QPlaceContentPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplacecontentprivate.html#QPlaceContentPrivate
+
+    Parameters
+    ----------
+
+    other : QPlaceContentPrivate
+      Passed on as a value: Qt reads the C++ QPlaceContentPrivate, which
+      stays Python's own.
+    """
+    #  QPlaceContentPrivate::QPlaceContentPrivate(const QPlaceContentPrivate
+    #      &other)
+    self._noteCreation(QPlaceContentPrivate, lambda: Rituals.call(
+        'ritual_ZN20QPlaceContentPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -187,3 +187,19 @@ bool ritual_own_ZNK8QSvgPath22requiresGroupRenderingEv(
     const QSvgPath *self) {
   return self->QSvgPath::requiresGroupRendering();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPainterPath QSvgPath::m_path
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_8QSvgPath6m_path(QSvgPath *self) {
+  return &self->m_path;
+}
+
+//  writes the data member QPainterPath QSvgPath::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgPath6m_path(QSvgPath *self, const QPainterPath *value) {
+  self->m_path = *value;
+}

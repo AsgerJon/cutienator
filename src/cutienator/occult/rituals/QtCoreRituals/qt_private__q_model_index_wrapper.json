@@ -29,6 +29,11 @@
     "ritual_ZN9QtPrivateneERK11QModelIndexRKNS_18QModelIndexWrapperE": [
       "bool", "address", "address"
     ],
-    "ritual_ZN9QtPrivate18QModelIndexWrapperD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate18QModelIndexWrapperD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate18QModelIndexWrapperC1ERKS0_": ["address", "address"],
+    "ritual_get_9QtPrivate18QModelIndexWrapper5index": ["address", "address"],
+    "ritual_set_9QtPrivate18QModelIndexWrapper5index": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -39,3 +39,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QSSGRenderableNodeEntryD1Ev(QSSGRenderableNodeEntry *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderableNodeEntry::QSSGRenderableNodeEntry(const
+//      QSSGRenderableNodeEntry &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderableNodeEntry *ritual_ZN23QSSGRenderableNodeEntryC1ERKS_(
+    const QSSGRenderableNodeEntry *other) {
+  return new QSSGRenderableNodeEntry(*other);
+}
+
+//  reads the data member QSSGRenderNode * QSSGRenderableNodeEntry::node
+extern "C" Q_DECL_EXPORT
+QSSGRenderNode *ritual_get_23QSSGRenderableNodeEntry4node(
+    QSSGRenderableNodeEntry *self) {
+  return self->node;
+}
+
+//  writes the data member QSSGRenderNode * QSSGRenderableNodeEntry::node
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGRenderableNodeEntry4node(
+    QSSGRenderableNodeEntry *self,
+    QSSGRenderNode *value) {
+  self->node = value;
+}
+
+//  reads the data member quint16 QSSGRenderableNodeEntry::overridden
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_23QSSGRenderableNodeEntry10overridden(
+    QSSGRenderableNodeEntry *self) {
+  return self->overridden;
+}
+
+//  writes the data member quint16 QSSGRenderableNodeEntry::overridden
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGRenderableNodeEntry10overridden(
+    QSSGRenderableNodeEntry *self,
+    quint16 value) {
+  self->overridden = value;
+}

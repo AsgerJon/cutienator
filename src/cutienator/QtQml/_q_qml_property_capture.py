@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,8 +59,10 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlPropertyCapture that has a ritual and that
   Python can call so far, 4 names in all: 'captureProperty',
   'captureTranslation', 'captureBindableProperty',
-  'captureNonBindableProperty'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'captureNonBindableProperty'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QQmlPropertyCapture that Python can
+  read are attributes, 3 in all: 'engine', 'expression', 'watcher'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,6 +70,9 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlPropertyCapture::~QQmlPropertyCapture()': the destructor:
     Python removes its C++ QQmlPropertyCapture by it, and has no other use
     for it.
+  - Qt's 'reads the data member QStringList *
+    QQmlPropertyCapture::errorString': gives 'QList<QString>', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -102,6 +110,14 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPropertyCapture, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  engine = Field()
+  expression = Field()
+  watcher = Field()
 
   #  Virtual Variables
 
@@ -109,9 +125,93 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @engine.GET
+  def _getEngine(self) -> Optional[QQmlEngine]:
+    """
+    Reads Qt's data member 'QQmlEngine * QQmlPropertyCapture::engine'.
+    """
+    #  reads the data member QQmlEngine * QQmlPropertyCapture::engine
+    address = self.uglySide.call('ritual_get_19QQmlPropertyCapture6engine')
+    from . import QQmlEngine
+    return QQmlEngine._cuteAt(address)
+
+  @expression.GET
+  def _getExpression(self) -> Optional[QQmlJavaScriptExpression]:
+    """
+    Reads Qt's data member 'QQmlJavaScriptExpression *
+    QQmlPropertyCapture::expression'.
+    """
+    #  reads the data member QQmlJavaScriptExpression *
+    #      QQmlPropertyCapture::expression
+    address = self.uglySide.call(
+        'ritual_get_19QQmlPropertyCapture10expression',
+    )
+    return QQmlJavaScriptExpression._cuteAt(address)
+
+  @watcher.GET
+  def _getWatcher(self) -> Optional[QQmlJavaScriptExpression.DeleteWatcher]:
+    """
+    Reads Qt's data member 'QQmlJavaScriptExpression::DeleteWatcher *
+    QQmlPropertyCapture::watcher'.
+    """
+    #  reads the data member QQmlJavaScriptExpression::DeleteWatcher *
+    #      QQmlPropertyCapture::watcher
+    address = self.uglySide.call('ritual_get_19QQmlPropertyCapture7watcher')
+    return QQmlJavaScriptExpression.DeleteWatcher._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.SET
+  def _setEngine(self, value: QQmlEngine) -> None:
+    """
+    Writes Qt's data member 'QQmlEngine * QQmlPropertyCapture::engine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlEngine
+    if not isinstance(value, (QQmlEngine, NoneType)):
+      raise TypeException('engine', value, QQmlEngine, NoneType)
+    #  writes the data member QQmlEngine * QQmlPropertyCapture::engine
+    self.uglySide.call(
+        'ritual_set_19QQmlPropertyCapture6engine', self._addressOf(value),
+    )
+
+  @expression.SET
+  def _setExpression(self, value: QQmlJavaScriptExpression) -> None:
+    """
+    Writes Qt's data member 'QQmlJavaScriptExpression *
+    QQmlPropertyCapture::expression'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJavaScriptExpression, NoneType)):
+      raise TypeException(
+          'expression', value, QQmlJavaScriptExpression, NoneType)
+    #  writes the data member QQmlJavaScriptExpression *
+    #      QQmlPropertyCapture::expression
+    self.uglySide.call(
+        'ritual_set_19QQmlPropertyCapture10expression',
+        self._addressOf(value, 'QQmlJavaScriptExpression'),
+    )
+
+  @watcher.SET
+  def _setWatcher(
+      self,
+      value: QQmlJavaScriptExpression.DeleteWatcher,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlJavaScriptExpression::DeleteWatcher *
+    QQmlPropertyCapture::watcher'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJavaScriptExpression.DeleteWatcher, NoneType)):
+      raise TypeException(
+          'watcher', value, QQmlJavaScriptExpression.DeleteWatcher, NoneType)
+    #  writes the data member QQmlJavaScriptExpression::DeleteWatcher *
+    #      QQmlPropertyCapture::watcher
+    self.uglySide.call(
+        'ritual_set_19QQmlPropertyCapture7watcher', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,6 +220,18 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlPropertyCapture:
+    """
+    Gives a new QQmlPropertyCapture made by Qt's copy constructor: a C++
+    QQmlPropertyCapture of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlPropertyCapture(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlPropertyCapture:
+    """As '__copy__': C++ copies a QQmlPropertyCapture whole."""
+    return QQmlPropertyCapture(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +289,29 @@ class QQmlPropertyCapture(CuteMixin, metaclass=MetaCute):
         'ressionPNS2_13DeleteWatcherE',
         self._addressOf(engine), self._addressOf(e,
         'QQmlJavaScriptExpression'), self._addressOf(w),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlPropertyCapture) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPropertyCapture::QQmlPropertyCapture(const QQmlPropertyCapture
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertycapture.html#QQmlPropertyCapture
+
+    Parameters
+    ----------
+
+    other : QQmlPropertyCapture
+      Passed on as a value: Qt reads the C++ QQmlPropertyCapture, which stays
+      Python's own.
+    """
+    #  QQmlPropertyCapture::QQmlPropertyCapture(const QQmlPropertyCapture
+    #      &other)
+    self._noteCreation(QQmlPropertyCapture, lambda: Rituals.call(
+        'ritual_ZN19QQmlPropertyCaptureC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

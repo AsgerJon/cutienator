@@ -256,3 +256,56 @@ void ritual_own_ZN24QAbstractLayoutStyleInfo10invalidateEv(
     QAbstractLayoutStyleInfo *self) {
   self->QAbstractLayoutStyleInfo::invalidate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member unsigned int QAbstractLayoutStyleInfo::m_isWindow
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_24QAbstractLayoutStyleInfo10m_isWindow(
+    QAbstractLayoutStyleInfo *self) {
+  return self->m_isWindow;
+}
+
+//  writes the data member unsigned int QAbstractLayoutStyleInfo::m_isWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractLayoutStyleInfo10m_isWindow(
+    QAbstractLayoutStyleInfo *self,
+    unsigned int value) {
+  self->m_isWindow = value;
+}
+
+//  reads the data member unsigned int
+//      QAbstractLayoutStyleInfo::m_hSpacingState
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_24QAbstractLayoutStyleInfo15m_hSpacingState(
+    QAbstractLayoutStyleInfo *self) {
+  return self->m_hSpacingState;
+}
+
+//  writes the data member unsigned int
+//      QAbstractLayoutStyleInfo::m_hSpacingState
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractLayoutStyleInfo15m_hSpacingState(
+    QAbstractLayoutStyleInfo *self,
+    unsigned int value) {
+  self->m_hSpacingState = value;
+}
+
+//  reads the data member unsigned int
+//      QAbstractLayoutStyleInfo::m_vSpacingState
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_24QAbstractLayoutStyleInfo15m_vSpacingState(
+    QAbstractLayoutStyleInfo *self) {
+  return self->m_vSpacingState;
+}
+
+//  writes the data member unsigned int
+//      QAbstractLayoutStyleInfo::m_vSpacingState
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractLayoutStyleInfo15m_vSpacingState(
+    QAbstractLayoutStyleInfo *self,
+    unsigned int value) {
+  self->m_vSpacingState = value;
+}

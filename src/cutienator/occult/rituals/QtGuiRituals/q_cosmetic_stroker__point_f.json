@@ -5,6 +5,16 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QCosmeticStroker6PointFD1Ev": ["nothing", "address"]
+    "ritual_ZN16QCosmeticStroker6PointFD1Ev": ["nothing", "address"],
+    "ritual_ZN16QCosmeticStroker6PointFC1Ev": ["address"],
+    "ritual_ZN16QCosmeticStroker6PointFC1ERKS0_": ["address", "address"],
+    "ritual_get_16QCosmeticStroker6PointF1x": ["double", "address"],
+    "ritual_set_16QCosmeticStroker6PointF1x": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QCosmeticStroker6PointF1y": ["double", "address"],
+    "ritual_set_16QCosmeticStroker6PointF1y": [
+      "nothing", "address", "double"
+    ]
   }
 }

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -53,7 +54,7 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
   Python can call so far, 6 names in all: 'isGlobalPickingEnabled',
   'setGlobalPickingEnabled', 'setRenderContextInterface',
   'setSgRenderContext', 'getCurrentRenderData', 'getSgRenderContext'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -378,6 +379,18 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRendererPrivate:
+    """
+    Gives a new QSSGRendererPrivate made by Qt's copy constructor: a C++
+    QSSGRendererPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGRendererPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRendererPrivate:
+    """As '__copy__': C++ copies a QSSGRendererPrivate whole."""
+    return QSSGRendererPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,6 +408,29 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     #  QSSGRendererPrivate::QSSGRendererPrivate()
     self._noteCreation(QSSGRendererPrivate, lambda: Rituals.call(
         'ritual_ZN19QSSGRendererPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRendererPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRendererPrivate::QSSGRendererPrivate(const QSSGRendererPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendererprivate.html#QSSGRendererPrivate
+
+    Parameters
+    ----------
+
+    other : QSSGRendererPrivate
+      Passed on as a value: Qt reads the C++ QSSGRendererPrivate, which stays
+      Python's own.
+    """
+    #  QSSGRendererPrivate::QSSGRendererPrivate(const QSSGRendererPrivate
+    #      &other)
+    self._noteCreation(QSSGRendererPrivate, lambda: Rituals.call(
+        'ritual_ZN19QSSGRendererPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

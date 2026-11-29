@@ -8,6 +8,8 @@
     "ritual_ZN21QShaderProgramForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QShaderProgramForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN21QShaderProgramForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN21QShaderProgramForeignC1Ev": ["address"],
+    "ritual_ZN21QShaderProgramForeignC1ERKS_": ["address", "address"]
   }
 }

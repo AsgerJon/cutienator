@@ -17,6 +17,22 @@
     ],
     "ritual_ZNK3QV48CallData9argValuesINS_5ValueEEEPKT_v": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN3QV48CallDataC1Ev": ["address"],
+    "ritual_ZN3QV48CallDataC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV48CallData8function": ["address", "address"],
+    "ritual_set_3QV48CallData8function": ["nothing", "address", "address"],
+    "ritual_get_3QV48CallData7context": ["address", "address"],
+    "ritual_set_3QV48CallData7context": ["nothing", "address", "address"],
+    "ritual_get_3QV48CallData11accumulator": ["address", "address"],
+    "ritual_set_3QV48CallData11accumulator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48CallData10thisObject": ["address", "address"],
+    "ritual_set_3QV48CallData10thisObject": ["nothing", "address", "address"],
+    "ritual_get_3QV48CallData9newTarget": ["address", "address"],
+    "ritual_set_3QV48CallData9newTarget": ["nothing", "address", "address"],
+    "ritual_get_3QV48CallData5_argc": ["address", "address"],
+    "ritual_set_3QV48CallData5_argc": ["nothing", "address", "address"]
   }
 }

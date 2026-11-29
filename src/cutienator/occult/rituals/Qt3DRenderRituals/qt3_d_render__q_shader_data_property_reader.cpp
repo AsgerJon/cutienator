@@ -34,3 +34,21 @@ QVariant *ritual_own_ZN10Qt3DRender25QShaderDataPropertyReader12readPropertyERK8
       self->Qt3DRender::QShaderDataPropertyReader::readProperty(
           *v));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::QShaderDataPropertyReader::QShaderDataPropertyReader()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderDataPropertyReader *ritual_ZN10Qt3DRender25QShaderDataPropertyReaderC1Ev() {
+  return new Qt3DRender::QShaderDataPropertyReader();
+}
+
+//  Qt3DRender::QShaderDataPropertyReader::QShaderDataPropertyReader(const
+//      Qt3DRender::QShaderDataPropertyReader &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderDataPropertyReader *ritual_ZN10Qt3DRender25QShaderDataPropertyReaderC1ERKS0_(
+    const Qt3DRender::QShaderDataPropertyReader *other) {
+  return new Qt3DRender::QShaderDataPropertyReader(*other);
+}

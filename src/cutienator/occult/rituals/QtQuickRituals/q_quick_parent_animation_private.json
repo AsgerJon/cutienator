@@ -16,6 +16,22 @@
     ],
     "ritual_take_QQuickParentAnimationPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_28QQuickParentAnimationPrivate6target": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickParentAnimationPrivate6target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickParentAnimationPrivate9newParent": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickParentAnimationPrivate9newParent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickParentAnimationPrivate3via": ["address", "address"],
+    "ritual_set_28QQuickParentAnimationPrivate3via": [
+      "nothing", "address", "address"
     ]
   }
 }

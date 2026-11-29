@@ -1409,3 +1409,172 @@ void ritual_ZN22QQuick3DXrVirtualMouse13generateEventEN6QEvent4TypeEN2Qt11MouseB
     Qt::MouseButton button) {
   self->generateEvent(type, button);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTimer * QQuick3DXrVirtualMouse::m_scrollTimer
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_get_22QQuick3DXrVirtualMouse13m_scrollTimer(
+    QQuick3DXrVirtualMouse *self) {
+  return self->m_scrollTimer;
+}
+
+//  writes the data member QTimer * QQuick3DXrVirtualMouse::m_scrollTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DXrVirtualMouse13m_scrollTimer(
+    QQuick3DXrVirtualMouse *self,
+    QTimer *value) {
+  self->m_scrollTimer = value;
+}
+
+//  reads the data member bool QQuick3DXrVirtualMouse::m_rightMouseButton
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuick3DXrVirtualMouse18m_rightMouseButton(
+    QQuick3DXrVirtualMouse *self) {
+  return self->m_rightMouseButton;
+}
+
+//  writes the data member bool QQuick3DXrVirtualMouse::m_rightMouseButton
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DXrVirtualMouse18m_rightMouseButton(
+    QQuick3DXrVirtualMouse *self,
+    bool value) {
+  self->m_rightMouseButton = value;
+}
+
+//  reads the data member bool QQuick3DXrVirtualMouse::m_leftMouseButton
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuick3DXrVirtualMouse17m_leftMouseButton(
+    QQuick3DXrVirtualMouse *self) {
+  return self->m_leftMouseButton;
+}
+
+//  writes the data member bool QQuick3DXrVirtualMouse::m_leftMouseButton
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DXrVirtualMouse17m_leftMouseButton(
+    QQuick3DXrVirtualMouse *self,
+    bool value) {
+  self->m_leftMouseButton = value;
+}
+
+//  reads the data member bool QQuick3DXrVirtualMouse::m_middleMouseButton
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuick3DXrVirtualMouse19m_middleMouseButton(
+    QQuick3DXrVirtualMouse *self) {
+  return self->m_middleMouseButton;
+}
+
+//  writes the data member bool QQuick3DXrVirtualMouse::m_middleMouseButton
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DXrVirtualMouse19m_middleMouseButton(
+    QQuick3DXrVirtualMouse *self,
+    bool value) {
+  self->m_middleMouseButton = value;
+}
+
+//  reads the data member float QQuick3DXrVirtualMouse::m_scrollWheelX
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QQuick3DXrVirtualMouse14m_scrollWheelX(
+    QQuick3DXrVirtualMouse *self) {
+  return self->m_scrollWheelX;
+}
+
+//  writes the data member float QQuick3DXrVirtualMouse::m_scrollWheelX
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DXrVirtualMouse14m_scrollWheelX(
+    QQuick3DXrVirtualMouse *self,
+    float value) {
+  self->m_scrollWheelX = value;
+}
+
+//  reads the data member float QQuick3DXrVirtualMouse::m_scrollWheelY
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QQuick3DXrVirtualMouse14m_scrollWheelY(
+    QQuick3DXrVirtualMouse *self) {
+  return self->m_scrollWheelY;
+}
+
+//  writes the data member float QQuick3DXrVirtualMouse::m_scrollWheelY
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DXrVirtualMouse14m_scrollWheelY(
+    QQuick3DXrVirtualMouse *self,
+    float value) {
+  self->m_scrollWheelY = value;
+}
+
+//  reads the data member int QQuick3DXrVirtualMouse::m_scrollTimerInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DXrVirtualMouse21m_scrollTimerInterval(
+    QQuick3DXrVirtualMouse *self) {
+  return self->m_scrollTimerInterval;
+}
+
+//  writes the data member int QQuick3DXrVirtualMouse::m_scrollTimerInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DXrVirtualMouse21m_scrollTimerInterval(
+    QQuick3DXrVirtualMouse *self,
+    int value) {
+  self->m_scrollTimerInterval = value;
+}
+
+//  reads the data member int QQuick3DXrVirtualMouse::m_scrollPixelDelta
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DXrVirtualMouse18m_scrollPixelDelta(
+    QQuick3DXrVirtualMouse *self) {
+  return self->m_scrollPixelDelta;
+}
+
+//  writes the data member int QQuick3DXrVirtualMouse::m_scrollPixelDelta
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DXrVirtualMouse18m_scrollPixelDelta(
+    QQuick3DXrVirtualMouse *self,
+    int value) {
+  self->m_scrollPixelDelta = value;
+}
+
+//  reads the data member QQuick3DNode * QQuick3DXrVirtualMouse::m_source
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_22QQuick3DXrVirtualMouse8m_source(
+    QQuick3DXrVirtualMouse *self) {
+  return self->m_source;
+}
+
+//  writes the data member QQuick3DNode * QQuick3DXrVirtualMouse::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DXrVirtualMouse8m_source(
+    QQuick3DXrVirtualMouse *self,
+    QQuick3DNode *value) {
+  self->m_source = value;
+}
+
+//  reads the data member QQuick3DXrView * QQuick3DXrVirtualMouse::m_view
+extern "C" Q_DECL_EXPORT
+QQuick3DXrView *ritual_get_22QQuick3DXrVirtualMouse6m_view(
+    QQuick3DXrVirtualMouse *self) {
+  return self->m_view;
+}
+
+//  writes the data member QQuick3DXrView * QQuick3DXrVirtualMouse::m_view
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DXrVirtualMouse6m_view(
+    QQuick3DXrVirtualMouse *self,
+    QQuick3DXrView *value) {
+  self->m_view = value;
+}
+
+//  reads the data member bool QQuick3DXrVirtualMouse::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuick3DXrVirtualMouse9m_enabled(
+    QQuick3DXrVirtualMouse *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuick3DXrVirtualMouse::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DXrVirtualMouse9m_enabled(
+    QQuick3DXrVirtualMouse *self,
+    bool value) {
+  self->m_enabled = value;
+}

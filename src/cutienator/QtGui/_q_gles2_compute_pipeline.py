@@ -14,10 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QRhiComputePipeline
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QGles2ComputePipeline(QRhiComputePipeline):
@@ -35,7 +42,10 @@ class QGles2ComputePipeline(QRhiComputePipeline):
   Every function of Qt's QGles2ComputePipeline that has a ritual and that
   Python can call so far, 2 names in all: 'destroy', 'create'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QGles2ComputePipeline that Python can
+  read are attributes, 5 in all: 'program', 'currentSrb',
+  'currentSrbGeneration', 'lastUsedInFrameNo', 'generation'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +96,16 @@ class QGles2ComputePipeline(QRhiComputePipeline):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGles2ComputePipeline, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  program = Field()
+  currentSrb = Field()
+  currentSrbGeneration = Field()
+  lastUsedInFrameNo = Field()
+  generation = Field()
 
   #  Virtual Variables
 
@@ -93,9 +113,132 @@ class QGles2ComputePipeline(QRhiComputePipeline):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @program.GET
+  def _getProgram(self) -> int:
+    """
+    Reads Qt's data member 'GLuint QGles2ComputePipeline::program'.
+    """
+    #  reads the data member GLuint QGles2ComputePipeline::program
+    return self.uglySide.call('ritual_get_21QGles2ComputePipeline7program')
+
+  @currentSrb.GET
+  def _getCurrentSrb(self) -> Optional[QRhiShaderResourceBindings]:
+    """
+    Reads Qt's data member 'QRhiShaderResourceBindings *
+    QGles2ComputePipeline::currentSrb'.
+    """
+    #  reads the data member QRhiShaderResourceBindings *
+    #      QGles2ComputePipeline::currentSrb
+    address = self.uglySide.call(
+        'ritual_get_21QGles2ComputePipeline10currentSrb',
+    )
+    from . import QRhiShaderResourceBindings
+    return QRhiShaderResourceBindings._cuteAt(address)
+
+  @currentSrbGeneration.GET
+  def _getCurrentSrbGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QGles2ComputePipeline::currentSrbGeneration'.
+    """
+    #  reads the data member uint QGles2ComputePipeline::currentSrbGeneration
+    return self.uglySide.call(
+        'ritual_get_21QGles2ComputePipeline20currentSrbGeneration',
+    )
+
+  @lastUsedInFrameNo.GET
+  def _getLastUsedInFrameNo(self) -> int:
+    """
+    Reads Qt's data member 'uint QGles2ComputePipeline::lastUsedInFrameNo'.
+    """
+    #  reads the data member uint QGles2ComputePipeline::lastUsedInFrameNo
+    return self.uglySide.call(
+        'ritual_get_21QGles2ComputePipeline17lastUsedInFrameNo',
+    )
+
+  @generation.GET
+  def _getGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint QGles2ComputePipeline::generation'.
+    """
+    #  reads the data member uint QGles2ComputePipeline::generation
+    return self.uglySide.call(
+        'ritual_get_21QGles2ComputePipeline10generation',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @program.SET
+  def _setProgram(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint QGles2ComputePipeline::program'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('program', value, int)
+    #  writes the data member GLuint QGles2ComputePipeline::program
+    self.uglySide.call('ritual_set_21QGles2ComputePipeline7program', value)
+
+  @currentSrb.SET
+  def _setCurrentSrb(self, value: QRhiShaderResourceBindings) -> None:
+    """
+    Writes Qt's data member 'QRhiShaderResourceBindings *
+    QGles2ComputePipeline::currentSrb'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRhiShaderResourceBindings
+    if not isinstance(value, (QRhiShaderResourceBindings, NoneType)):
+      raise TypeException(
+          'currentSrb', value, QRhiShaderResourceBindings, NoneType)
+    #  writes the data member QRhiShaderResourceBindings *
+    #      QGles2ComputePipeline::currentSrb
+    self.uglySide.call(
+        'ritual_set_21QGles2ComputePipeline10currentSrb',
+        self._addressOf(value),
+    )
+
+  @currentSrbGeneration.SET
+  def _setCurrentSrbGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QGles2ComputePipeline::currentSrbGeneration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentSrbGeneration', value, int)
+    #  writes the data member uint
+    #      QGles2ComputePipeline::currentSrbGeneration
+    self.uglySide.call(
+        'ritual_set_21QGles2ComputePipeline20currentSrbGeneration', value,
+    )
+
+  @lastUsedInFrameNo.SET
+  def _setLastUsedInFrameNo(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QGles2ComputePipeline::lastUsedInFrameNo'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastUsedInFrameNo', value, int)
+    #  writes the data member uint QGles2ComputePipeline::lastUsedInFrameNo
+    self.uglySide.call(
+        'ritual_set_21QGles2ComputePipeline17lastUsedInFrameNo', value,
+    )
+
+  @generation.SET
+  def _setGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QGles2ComputePipeline::generation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('generation', value, int)
+    #  writes the data member uint QGles2ComputePipeline::generation
+    self.uglySide.call(
+        'ritual_set_21QGles2ComputePipeline10generation', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

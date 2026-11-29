@@ -24,6 +24,66 @@
     ],
     "ritual_take_QQuickAnimatedImagePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_26QQuickAnimatedImagePrivate5speed": ["double", "address"],
+    "ritual_set_26QQuickAnimatedImagePrivate5speed": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QQuickAnimatedImagePrivate5movie": ["address", "address"],
+    "ritual_set_26QQuickAnimatedImagePrivate5movie": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickAnimatedImagePrivate18presetCurrentFrame": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickAnimatedImagePrivate18presetCurrentFrame": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickAnimatedImagePrivate8frameMap": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickAnimatedImagePrivate8frameMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickAnimatedImagePrivate5reply": ["address", "address"],
+    "ritual_set_26QQuickAnimatedImagePrivate5reply": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickAnimatedImagePrivate7playing": ["bool", "address"],
+    "ritual_set_26QQuickAnimatedImagePrivate7playing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickAnimatedImagePrivate6paused": ["bool", "address"],
+    "ritual_set_26QQuickAnimatedImagePrivate6paused": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickAnimatedImagePrivate10oldPlaying": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickAnimatedImagePrivate10oldPlaying": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickAnimatedImagePrivate14finishBehavior": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_26QQuickAnimatedImagePrivate14finishBehavior": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_26QQuickAnimatedImagePrivate5loops": ["int", "address"],
+    "ritual_set_26QQuickAnimatedImagePrivate5loops": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickAnimatedImagePrivate11currentLoop": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickAnimatedImagePrivate11currentLoop": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickAnimatedImagePrivate15lastFrameNumber": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickAnimatedImagePrivate15lastFrameNumber": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QRhiRenderBuffer, QRhiTexture
 
@@ -36,7 +38,10 @@ class QGles2RenderBuffer(QRhiRenderBuffer):
   Every function of Qt's QGles2RenderBuffer that has a ritual and that Python
   can call so far, 4 names in all: 'destroy', 'create', 'createFrom',
   'backingFormat'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QGles2RenderBuffer that Python can read are attributes, 5 in all:
+  'renderbuffer', 'stencilRenderbuffer', 'samples', 'owns', 'generation'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +94,66 @@ class QGles2RenderBuffer(QRhiRenderBuffer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGles2RenderBuffer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  renderbuffer = Field()
+  stencilRenderbuffer = Field()
+  samples = Field()
+  owns = Field()
+  generation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @renderbuffer.GET
+  def _getRenderbuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint QGles2RenderBuffer::renderbuffer'.
+    """
+    #  reads the data member GLuint QGles2RenderBuffer::renderbuffer
+    return self.uglySide.call(
+        'ritual_get_18QGles2RenderBuffer12renderbuffer',
+    )
+
+  @stencilRenderbuffer.GET
+  def _getStencilRenderbuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint QGles2RenderBuffer::stencilRenderbuffer'.
+    """
+    #  reads the data member GLuint QGles2RenderBuffer::stencilRenderbuffer
+    return self.uglySide.call(
+        'ritual_get_18QGles2RenderBuffer19stencilRenderbuffer',
+    )
+
+  @samples.GET
+  def _getSamples(self) -> int:
+    """
+    Reads Qt's data member 'int QGles2RenderBuffer::samples'.
+    """
+    #  reads the data member int QGles2RenderBuffer::samples
+    return self.uglySide.call('ritual_get_18QGles2RenderBuffer7samples')
+
+  @owns.GET
+  def _getOwns(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGles2RenderBuffer::owns'.
+    """
+    #  reads the data member bool QGles2RenderBuffer::owns
+    return self.uglySide.call('ritual_get_18QGles2RenderBuffer4owns')
+
+  @generation.GET
+  def _getGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint QGles2RenderBuffer::generation'.
+    """
+    #  reads the data member uint QGles2RenderBuffer::generation
+    return self.uglySide.call('ritual_get_18QGles2RenderBuffer10generation')
 
   def backingFormat(self) -> QRhiTexture.Format:
     """
@@ -121,6 +180,65 @@ class QGles2RenderBuffer(QRhiRenderBuffer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @renderbuffer.SET
+  def _setRenderbuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint QGles2RenderBuffer::renderbuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('renderbuffer', value, int)
+    #  writes the data member GLuint QGles2RenderBuffer::renderbuffer
+    self.uglySide.call(
+        'ritual_set_18QGles2RenderBuffer12renderbuffer', value,
+    )
+
+  @stencilRenderbuffer.SET
+  def _setStencilRenderbuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint QGles2RenderBuffer::stencilRenderbuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stencilRenderbuffer', value, int)
+    #  writes the data member GLuint QGles2RenderBuffer::stencilRenderbuffer
+    self.uglySide.call(
+        'ritual_set_18QGles2RenderBuffer19stencilRenderbuffer', value,
+    )
+
+  @samples.SET
+  def _setSamples(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGles2RenderBuffer::samples'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('samples', value, int)
+    #  writes the data member int QGles2RenderBuffer::samples
+    self.uglySide.call('ritual_set_18QGles2RenderBuffer7samples', value)
+
+  @owns.SET
+  def _setOwns(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGles2RenderBuffer::owns'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('owns', value, bool)
+    #  writes the data member bool QGles2RenderBuffer::owns
+    self.uglySide.call('ritual_set_18QGles2RenderBuffer4owns', value)
+
+  @generation.SET
+  def _setGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QGles2RenderBuffer::generation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('generation', value, int)
+    #  writes the data member uint QGles2RenderBuffer::generation
+    self.uglySide.call('ritual_set_18QGles2RenderBuffer10generation', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

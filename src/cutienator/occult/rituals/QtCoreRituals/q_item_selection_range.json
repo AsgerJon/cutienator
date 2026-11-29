@@ -42,6 +42,11 @@
     "ritual_ZNK19QItemSelectionRange7indexesEv": ["address", "address"],
     "ritual_ZeqRK19QItemSelectionRangeS1_": ["bool", "address", "address"],
     "ritual_ZneRK19QItemSelectionRangeS1_": ["bool", "address", "address"],
-    "ritual_ZN19QItemSelectionRangeD1Ev": ["nothing", "address"]
+    "ritual_ZN19QItemSelectionRangeD1Ev": ["nothing", "address"],
+    "ritual_ZN19QItemSelectionRangeC1ERKS_": ["address", "address"],
+    "ritual_get_19QItemSelectionRange2tl": ["address", "address"],
+    "ritual_set_19QItemSelectionRange2tl": ["nothing", "address", "address"],
+    "ritual_get_19QItemSelectionRange2br": ["address", "address"],
+    "ritual_set_19QItemSelectionRange2br": ["nothing", "address", "address"]
   }
 }

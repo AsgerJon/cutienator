@@ -21,3 +21,22 @@ void ritual_ZN35ForeignWebEngineDesktopMediaRequestD1Ev(
     ForeignWebEngineDesktopMediaRequest *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ForeignWebEngineDesktopMediaRequest::ForeignWebEngineDesktopMediaRequest(
+//      )
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineDesktopMediaRequest *ritual_ZN35ForeignWebEngineDesktopMediaRequestC1Ev() {
+  return new ForeignWebEngineDesktopMediaRequest();
+}
+
+//  ForeignWebEngineDesktopMediaRequest::ForeignWebEngineDesktopMediaRequest(
+//      const ForeignWebEngineDesktopMediaRequest &other)
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineDesktopMediaRequest *ritual_ZN35ForeignWebEngineDesktopMediaRequestC1ERKS_(
+    const ForeignWebEngineDesktopMediaRequest *other) {
+  return new ForeignWebEngineDesktopMediaRequest(*other);
+}

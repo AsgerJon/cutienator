@@ -374,3 +374,166 @@ void ritual_ZN22QPieModelMapperPrivate18blockSeriesSignalsEb(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_donut_pie))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_donut_pie))
+
+//  reads the data member QPieSeries * QPieModelMapperPrivate::m_series
+extern "C" Q_DECL_EXPORT
+QPieSeries *ritual_get_22QPieModelMapperPrivate8m_series(
+    QPieModelMapperPrivate *self) {
+  return self->m_series;
+}
+
+//  writes the data member QPieSeries * QPieModelMapperPrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPieModelMapperPrivate8m_series(
+    QPieModelMapperPrivate *self,
+    QPieSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member QList<QPieSlice *> QPieModelMapperPrivate::m_slices
+extern "C" Q_DECL_EXPORT
+QList<QPieSlice *> *ritual_get_22QPieModelMapperPrivate8m_slices(
+    QPieModelMapperPrivate *self) {
+  return &self->m_slices;
+}
+
+//  writes the data member QList<QPieSlice *>
+//      QPieModelMapperPrivate::m_slices
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPieModelMapperPrivate8m_slices(
+    QPieModelMapperPrivate *self,
+    const QList<QPieSlice *> *value) {
+  self->m_slices = *value;
+}
+
+//  reads the data member QAbstractItemModel *
+//      QPieModelMapperPrivate::m_model
+extern "C" Q_DECL_EXPORT
+QAbstractItemModel *ritual_get_22QPieModelMapperPrivate7m_model(
+    QPieModelMapperPrivate *self) {
+  return self->m_model;
+}
+
+//  writes the data member QAbstractItemModel *
+//      QPieModelMapperPrivate::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPieModelMapperPrivate7m_model(
+    QPieModelMapperPrivate *self,
+    QAbstractItemModel *value) {
+  self->m_model = value;
+}
+
+//  reads the data member qsizetype QPieModelMapperPrivate::m_first
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_22QPieModelMapperPrivate7m_first(
+    QPieModelMapperPrivate *self) {
+  return self->m_first;
+}
+
+//  writes the data member qsizetype QPieModelMapperPrivate::m_first
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPieModelMapperPrivate7m_first(
+    QPieModelMapperPrivate *self,
+    qsizetype value) {
+  self->m_first = value;
+}
+
+//  reads the data member qsizetype QPieModelMapperPrivate::m_count
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_22QPieModelMapperPrivate7m_count(
+    QPieModelMapperPrivate *self) {
+  return self->m_count;
+}
+
+//  writes the data member qsizetype QPieModelMapperPrivate::m_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPieModelMapperPrivate7m_count(
+    QPieModelMapperPrivate *self,
+    qsizetype value) {
+  self->m_count = value;
+}
+
+//  reads the data member Qt::Orientation
+//      QPieModelMapperPrivate::m_orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_22QPieModelMapperPrivate13m_orientation(
+    QPieModelMapperPrivate *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QPieModelMapperPrivate::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPieModelMapperPrivate13m_orientation(
+    QPieModelMapperPrivate *self,
+    Qt::Orientation value) {
+  self->m_orientation = value;
+}
+
+//  reads the data member qsizetype QPieModelMapperPrivate::m_valuesSection
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_22QPieModelMapperPrivate15m_valuesSection(
+    QPieModelMapperPrivate *self) {
+  return self->m_valuesSection;
+}
+
+//  writes the data member qsizetype QPieModelMapperPrivate::m_valuesSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPieModelMapperPrivate15m_valuesSection(
+    QPieModelMapperPrivate *self,
+    qsizetype value) {
+  self->m_valuesSection = value;
+}
+
+//  reads the data member qsizetype QPieModelMapperPrivate::m_labelsSection
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_22QPieModelMapperPrivate15m_labelsSection(
+    QPieModelMapperPrivate *self) {
+  return self->m_labelsSection;
+}
+
+//  writes the data member qsizetype QPieModelMapperPrivate::m_labelsSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPieModelMapperPrivate15m_labelsSection(
+    QPieModelMapperPrivate *self,
+    qsizetype value) {
+  self->m_labelsSection = value;
+}
+
+//  reads the data member bool QPieModelMapperPrivate::m_seriesSignalsBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QPieModelMapperPrivate20m_seriesSignalsBlock(
+    QPieModelMapperPrivate *self) {
+  return self->m_seriesSignalsBlock;
+}
+
+//  writes the data member bool QPieModelMapperPrivate::m_seriesSignalsBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPieModelMapperPrivate20m_seriesSignalsBlock(
+    QPieModelMapperPrivate *self,
+    bool value) {
+  self->m_seriesSignalsBlock = value;
+}
+
+//  reads the data member bool QPieModelMapperPrivate::m_modelSignalsBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QPieModelMapperPrivate19m_modelSignalsBlock(
+    QPieModelMapperPrivate *self) {
+  return self->m_modelSignalsBlock;
+}
+
+//  writes the data member bool QPieModelMapperPrivate::m_modelSignalsBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPieModelMapperPrivate19m_modelSignalsBlock(
+    QPieModelMapperPrivate *self,
+    bool value) {
+  self->m_modelSignalsBlock = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_donut_pie))

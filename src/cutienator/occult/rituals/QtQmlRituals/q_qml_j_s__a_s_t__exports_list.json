@@ -32,6 +32,16 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST11ExportsList18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST11ExportsList15exportSpecifier": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST11ExportsList15exportSpecifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST11ExportsList4next": ["address", "address"],
+    "ritual_set_6QQmlJS3AST11ExportsList4next": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -12,6 +12,7 @@
     "ritual_ZN17QtROServerFactory7isValidERK4QUrl": [
       "bool", "address", "address"
     ],
-    "ritual_ZN17QtROServerFactoryD1Ev": ["nothing", "address"]
+    "ritual_ZN17QtROServerFactoryD1Ev": ["nothing", "address"],
+    "ritual_ZN17QtROServerFactoryC1ERKS_": ["address", "address"]
   }
 }

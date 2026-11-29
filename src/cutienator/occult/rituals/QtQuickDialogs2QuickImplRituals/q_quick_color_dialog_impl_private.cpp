@@ -703,3 +703,88 @@ void ritual_own_ZN28QQuickColorDialogImplPrivate11handleClickEP20QQuickAbstractB
     QQuickAbstractButton *button) {
   self->QQuickColorDialogImplPrivate::handleClick(button);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuickDialogs2QuickImpl/6.12.0/QtQuickDialogs2QuickImpl/private/qquickcolordialogutils_p.h>
+#include <QtGui/qcolor.h>
+
+//  reads the data member HSVA QQuickColorDialogImplPrivate::m_hsva
+extern "C" Q_DECL_EXPORT
+HSVA *ritual_get_28QQuickColorDialogImplPrivate6m_hsva(
+    QQuickColorDialogImplPrivate *self) {
+  return &self->m_hsva;
+}
+
+//  writes the data member HSVA QQuickColorDialogImplPrivate::m_hsva
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickColorDialogImplPrivate6m_hsva(
+    QQuickColorDialogImplPrivate *self,
+    const HSVA *value) {
+  self->m_hsva = *value;
+}
+
+//  reads the data member QColor
+//      QQuickColorDialogImplPrivate::m_eyeDropperPreviousColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_28QQuickColorDialogImplPrivate25m_eyeDropperPreviousColor(
+    QQuickColorDialogImplPrivate *self) {
+  return &self->m_eyeDropperPreviousColor;
+}
+
+//  writes the data member QColor
+//      QQuickColorDialogImplPrivate::m_eyeDropperPreviousColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickColorDialogImplPrivate25m_eyeDropperPreviousColor(
+    QQuickColorDialogImplPrivate *self,
+    const QColor *value) {
+  self->m_eyeDropperPreviousColor = *value;
+}
+
+//  reads the data member bool QQuickColorDialogImplPrivate::m_eyeDropperMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickColorDialogImplPrivate16m_eyeDropperMode(
+    QQuickColorDialogImplPrivate *self) {
+  return self->m_eyeDropperMode;
+}
+
+//  writes the data member bool
+//      QQuickColorDialogImplPrivate::m_eyeDropperMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickColorDialogImplPrivate16m_eyeDropperMode(
+    QQuickColorDialogImplPrivate *self,
+    bool value) {
+  self->m_eyeDropperMode = value;
+}
+
+//  reads the data member bool QQuickColorDialogImplPrivate::m_showAlpha
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickColorDialogImplPrivate11m_showAlpha(
+    QQuickColorDialogImplPrivate *self) {
+  return self->m_showAlpha;
+}
+
+//  writes the data member bool QQuickColorDialogImplPrivate::m_showAlpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickColorDialogImplPrivate11m_showAlpha(
+    QQuickColorDialogImplPrivate *self,
+    bool value) {
+  self->m_showAlpha = value;
+}
+
+//  reads the data member bool QQuickColorDialogImplPrivate::m_hsl
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickColorDialogImplPrivate5m_hsl(
+    QQuickColorDialogImplPrivate *self) {
+  return self->m_hsl;
+}
+
+//  writes the data member bool QQuickColorDialogImplPrivate::m_hsl
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickColorDialogImplPrivate5m_hsl(
+    QQuickColorDialogImplPrivate *self,
+    bool value) {
+  self->m_hsl = value;
+}

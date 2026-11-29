@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -28,7 +29,7 @@ class Deprecated_t(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QtPrivate::Deprecated_t yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +93,18 @@ class Deprecated_t(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Deprecated_t:
+    """
+    Gives a new QtPrivate::Deprecated_t made by Qt's copy constructor: a C++
+    QtPrivate::Deprecated_t of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Deprecated_t(self)
+
+  def __deepcopy__(self, memo: dict) -> Deprecated_t:
+    """As '__copy__': C++ copies a QtPrivate::Deprecated_t whole."""
+    return Deprecated_t(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +121,29 @@ class Deprecated_t(CuteMixin, metaclass=MetaCute):
     #  QtPrivate::Deprecated_t::Deprecated_t()
     self._noteCreation(Deprecated_t, lambda: Rituals.call(
         'ritual_ZN9QtPrivate12Deprecated_tC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Deprecated_t) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::Deprecated_t::Deprecated_t(const QtPrivate::Deprecated_t
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-deprecated_t.html#Deprecated_t
+
+    Parameters
+    ----------
+
+    other : Deprecated_t
+      Passed on as a value: Qt reads the C++ QtPrivate::Deprecated_t, which
+      stays Python's own.
+    """
+    #  QtPrivate::Deprecated_t::Deprecated_t(const QtPrivate::Deprecated_t
+    #      &other)
+    self._noteCreation(Deprecated_t, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate12Deprecated_tC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

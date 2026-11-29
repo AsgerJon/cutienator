@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -39,7 +42,9 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
   call so far, 8 names in all: 'hasInputIterator', 'hasForwardIterator',
   'hasBidirectionalIterator', 'hasRandomAccessIterator', 'hasSize',
   'canClear', 'hasIterator', 'hasConstIterator'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QMetaContainer that
+  Python can read are attributes, 1 in all: 'd_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,12 +127,32 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetaContainer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(
+      self,
+  ) -> Optional[QtMetaContainerPrivate.QMetaContainerInterface]:
+    """
+    Reads Qt's data member 'const
+    QtMetaContainerPrivate::QMetaContainerInterface * QMetaContainer::d_ptr'.
+    """
+    #  reads the data member const
+    #      QtMetaContainerPrivate::QMetaContainerInterface *
+    #      QMetaContainer::d_ptr
+    address = self.uglySide.call('ritual_get_14QMetaContainer5d_ptr')
+    return QtMetaContainerPrivate.QMetaContainerInterface._cuteAt(address)
 
   def hasInputIterator(self) -> bool:
     """
@@ -220,6 +245,26 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d_ptr.SET
+  def _setD_ptr(
+      self,
+      value: QtMetaContainerPrivate.QMetaContainerInterface,
+  ) -> None:
+    """
+    Writes Qt's data member 'const
+    QtMetaContainerPrivate::QMetaContainerInterface * QMetaContainer::d_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtMetaContainerPrivate.QMetaContainerInterface, NoneType)):
+      raise TypeException(
+          'd_ptr', value, QtMetaContainerPrivate.QMetaContainerInterface, NoneType)
+    #  writes the data member const
+    #      QtMetaContainerPrivate::QMetaContainerInterface *
+    #      QMetaContainer::d_ptr
+    self.uglySide.call(
+        'ritual_set_14QMetaContainer5d_ptr', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,6 +272,18 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMetaContainer:
+    """
+    Gives a new QMetaContainer made by Qt's copy constructor: a C++
+    QMetaContainer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMetaContainer(self)
+
+  def __deepcopy__(self, memo: dict) -> QMetaContainer:
+    """As '__copy__': C++ copies a QMetaContainer whole."""
+    return QMetaContainer(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,6 +328,26 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QMetaContainerC1EPKN22QtMetaContainerPrivate23QMetaCont'
         'ainerInterfaceE',
         self._addressOf(d),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMetaContainer) -> None:
+    """
+    Notes what was given, for Qt's 'QMetaContainer::QMetaContainer(const
+    QMetaContainer &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetacontainer.html#QMetaContainer
+
+    Parameters
+    ----------
+
+    other : QMetaContainer
+      Passed on as a value: Qt reads the C++ QMetaContainer, which stays
+      Python's own.
+    """
+    #  QMetaContainer::QMetaContainer(const QMetaContainer &other)
+    self._noteCreation(QMetaContainer, lambda: Rituals.call(
+        'ritual_ZN14QMetaContainerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

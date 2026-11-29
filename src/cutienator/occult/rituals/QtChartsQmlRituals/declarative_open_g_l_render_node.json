@@ -83,6 +83,158 @@
     ],
     "ritual_own_ZN27DeclarativeOpenGLRenderNode15setAntialiasingEb": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode9m_texture": [
+      "address", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode11m_imageNode": [
+      "address", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode11m_imageNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode8m_window": [
+      "address", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode8m_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode16m_textureOptions": [
+      "int", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode16m_textureOptions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode13m_textureSize": [
+      "address", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode13m_textureSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode13m_recreateFbo": [
+      "bool", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode13m_recreateFbo": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode5m_fbo": ["address", "address"],
+    "ritual_set_27DeclarativeOpenGLRenderNode5m_fbo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode13m_resolvedFbo": [
+      "address", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode13m_resolvedFbo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode14m_selectionFbo": [
+      "address", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode14m_selectionFbo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode9m_program": [
+      "address", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode9m_program": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode17m_shaderAttribLoc": [
+      "int", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode17m_shaderAttribLoc": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode17m_colorUniformLoc": [
+      "int", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode17m_colorUniformLoc": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode15m_minUniformLoc": [
+      "int", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode15m_minUniformLoc": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode17m_deltaUniformLoc": [
+      "int", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode17m_deltaUniformLoc": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode21m_pointSizeUniformLoc": [
+      "int", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode21m_pointSizeUniformLoc": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode18m_matrixUniformLoc": [
+      "int", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode18m_matrixUniformLoc": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode14m_renderNeeded": [
+      "bool", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode14m_renderNeeded": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode6m_rect": ["address", "address"],
+    "ritual_set_27DeclarativeOpenGLRenderNode6m_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode14m_antialiasing": [
+      "bool", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode14m_antialiasing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode13m_mouseEvents": [
+      "address", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode13m_mouseEvents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode21m_mouseEventResponses": [
+      "address", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode21m_mouseEventResponses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode23m_selectionRenderNeeded": [
+      "bool", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode23m_selectionRenderNeeded": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode15m_mousePressPos": [
+      "address", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode15m_mousePressPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode14m_mousePressed": [
+      "bool", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode14m_mousePressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode17m_lastPressSeries": [
+      "address", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode17m_lastPressSeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27DeclarativeOpenGLRenderNode17m_lastHoverSeries": [
+      "address", "address"
+    ],
+    "ritual_set_27DeclarativeOpenGLRenderNode17m_lastHoverSeries": [
+      "nothing", "address", "address"
     ]
   }
 }

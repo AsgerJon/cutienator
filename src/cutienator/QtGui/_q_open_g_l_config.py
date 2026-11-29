@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -38,8 +40,8 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QOpenGLConfig yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QOpenGLConfig yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,7 +96,10 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
     Every function of Qt's QOpenGLConfig::Gpu that has a ritual and that
     Python can call so far, 5 names in all: 'isValid', 'equals',
     'fromDevice', 'fromGLVendor', 'fromContext'. It can be made from Python,
-    in 1 way; see '__init__'.
+    in 2 ways; see '__init__'. The data members of Qt's QOpenGLConfig::Gpu
+    that Python can read are attributes, 5 in all: 'vendorId', 'deviceId',
+    'driverVersion', 'driverDescription', 'glVendor'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -246,12 +251,83 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QOpenGLConfig::Gpu, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    vendorId = Field()
+    deviceId = Field()
+    driverVersion = Field()
+    driverDescription = Field()
+    glVendor = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @vendorId.GET
+    def _getVendorId(self) -> int:
+      """
+      Reads Qt's data member 'uint QOpenGLConfig::Gpu::vendorId'.
+      """
+      #  reads the data member uint QOpenGLConfig::Gpu::vendorId
+      return self.uglySide.call('ritual_get_13QOpenGLConfig3Gpu8vendorId')
+
+    @deviceId.GET
+    def _getDeviceId(self) -> int:
+      """
+      Reads Qt's data member 'uint QOpenGLConfig::Gpu::deviceId'.
+      """
+      #  reads the data member uint QOpenGLConfig::Gpu::deviceId
+      return self.uglySide.call('ritual_get_13QOpenGLConfig3Gpu8deviceId')
+
+    @driverVersion.GET
+    def _getDriverVersion(self) -> QVersionNumber:
+      """
+      Reads Qt's data member 'QVersionNumber
+      QOpenGLConfig::Gpu::driverVersion' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QOpenGLConfig::Gpu. It keeps this object alive while it is held.
+      """
+      #  reads the data member QVersionNumber
+      #      QOpenGLConfig::Gpu::driverVersion
+      address = self.uglySide.call(
+          'ritual_get_13QOpenGLConfig3Gpu13driverVersion',
+      )
+      from ..QtCore import QVersionNumber
+      return QVersionNumber._cuteInside(address, self)
+
+    @driverDescription.GET
+    def _getDriverDescription(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QOpenGLConfig::Gpu::driverDescription' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QOpenGLConfig::Gpu. It keeps this object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QOpenGLConfig::Gpu::driverDescription
+      address = self.uglySide.call(
+          'ritual_get_13QOpenGLConfig3Gpu17driverDescription',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @glVendor.GET
+    def _getGlVendor(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray QOpenGLConfig::Gpu::glVendor' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QOpenGLConfig::Gpu. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QByteArray QOpenGLConfig::Gpu::glVendor
+      address = self.uglySide.call('ritual_get_13QOpenGLConfig3Gpu8glVendor')
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
 
     def isValid(self) -> bool:
       """
@@ -285,6 +361,76 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @vendorId.SET
+    def _setVendorId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QOpenGLConfig::Gpu::vendorId'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('vendorId', value, int)
+      #  writes the data member uint QOpenGLConfig::Gpu::vendorId
+      self.uglySide.call('ritual_set_13QOpenGLConfig3Gpu8vendorId', value)
+
+    @deviceId.SET
+    def _setDeviceId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QOpenGLConfig::Gpu::deviceId'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('deviceId', value, int)
+      #  writes the data member uint QOpenGLConfig::Gpu::deviceId
+      self.uglySide.call('ritual_set_13QOpenGLConfig3Gpu8deviceId', value)
+
+    @driverVersion.SET
+    def _setDriverVersion(self, value: QVersionNumber) -> None:
+      """
+      Writes Qt's data member 'QVersionNumber
+      QOpenGLConfig::Gpu::driverVersion'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtCore import QVersionNumber
+      if not isinstance(value, QVersionNumber):
+        raise TypeException('driverVersion', value, QVersionNumber)
+      #  writes the data member QVersionNumber
+      #      QOpenGLConfig::Gpu::driverVersion
+      self.uglySide.call(
+          'ritual_set_13QOpenGLConfig3Gpu13driverVersion',
+          self._valueOf(value),
+      )
+
+    @driverDescription.SET
+    def _setDriverDescription(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QOpenGLConfig::Gpu::driverDescription'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('driverDescription', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QOpenGLConfig::Gpu::driverDescription
+      self.uglySide.call(
+          'ritual_set_13QOpenGLConfig3Gpu17driverDescription',
+          self._valueOf(value),
+      )
+
+    @glVendor.SET
+    def _setGlVendor(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray QOpenGLConfig::Gpu::glVendor'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('glVendor', value, QByteArray)
+      #  writes the data member QByteArray QOpenGLConfig::Gpu::glVendor
+      self.uglySide.call(
+          'ritual_set_13QOpenGLConfig3Gpu8glVendor', self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,6 +438,18 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Gpu:
+      """
+      Gives a new QOpenGLConfig::Gpu made by Qt's copy constructor: a C++
+      QOpenGLConfig::Gpu of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QOpenGLConfig.Gpu(self)
+
+    def __deepcopy__(self, memo: dict) -> Gpu:
+      """As '__copy__': C++ copies a QOpenGLConfig::Gpu whole."""
+      return QOpenGLConfig.Gpu(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,6 +466,26 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
       #  QOpenGLConfig::Gpu::Gpu()
       self._noteCreation(QOpenGLConfig.Gpu, lambda: Rituals.call(
           'ritual_ZN13QOpenGLConfig3GpuC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QOpenGLConfig.Gpu) -> None:
+      """
+      Notes what was given, for Qt's 'QOpenGLConfig::Gpu::Gpu(const
+      QOpenGLConfig::Gpu &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qopenglconfig-gpu.html#Gpu
+
+      Parameters
+      ----------
+
+      other : QOpenGLConfig.Gpu
+        Passed on as a value: Qt reads the C++ QOpenGLConfig::Gpu, which
+        stays Python's own.
+      """
+      #  QOpenGLConfig::Gpu::Gpu(const QOpenGLConfig::Gpu &other)
+      self._noteCreation(QOpenGLConfig.Gpu, lambda: Rituals.call(
+          'ritual_ZN13QOpenGLConfig3GpuC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,9 +549,53 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpenGLConfig:
+    """
+    Gives a new QOpenGLConfig made by Qt's copy constructor: a C++
+    QOpenGLConfig of its own, which Python owns, holding what this one holds.
+    """
+    return QOpenGLConfig(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLConfig:
+    """As '__copy__': C++ copies a QOpenGLConfig whole."""
+    return QOpenGLConfig(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QOpenGLConfig::QOpenGLConfig()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglconfig.html#QOpenGLConfig
+    """
+    #  QOpenGLConfig::QOpenGLConfig()
+    self._noteCreation(QOpenGLConfig, lambda: Rituals.call(
+        'ritual_ZN13QOpenGLConfigC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpenGLConfig) -> None:
+    """
+    Notes what was given, for Qt's 'QOpenGLConfig::QOpenGLConfig(const
+    QOpenGLConfig &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglconfig.html#QOpenGLConfig
+
+    Parameters
+    ----------
+
+    other : QOpenGLConfig
+      Passed on as a value: Qt reads the C++ QOpenGLConfig, which stays
+      Python's own.
+    """
+    #  QOpenGLConfig::QOpenGLConfig(const QOpenGLConfig &other)
+    self._noteCreation(QOpenGLConfig, lambda: Rituals.call(
+        'ritual_ZN13QOpenGLConfigC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

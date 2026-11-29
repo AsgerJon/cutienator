@@ -18,3 +18,73 @@ void ritual_ZN19QGles2CommandBuffer16TextureUnitStateD1Ev(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  QGles2CommandBuffer::TextureUnitState::TextureUnitState()
+extern "C" Q_DECL_EXPORT
+QGles2CommandBuffer::TextureUnitState *ritual_ZN19QGles2CommandBuffer16TextureUnitStateC1Ev() {
+  return new QGles2CommandBuffer::TextureUnitState();
+}
+
+//  QGles2CommandBuffer::TextureUnitState::TextureUnitState(const
+//      QGles2CommandBuffer::TextureUnitState &other)
+extern "C" Q_DECL_EXPORT
+QGles2CommandBuffer::TextureUnitState *ritual_ZN19QGles2CommandBuffer16TextureUnitStateC1ERKS0_(
+    const QGles2CommandBuffer::TextureUnitState *other) {
+  return new QGles2CommandBuffer::TextureUnitState(*other);
+}
+
+//  reads the data member void * QGles2CommandBuffer::TextureUnitState::ps
+extern "C" Q_DECL_EXPORT
+void *ritual_get_19QGles2CommandBuffer16TextureUnitState2ps(
+    QGles2CommandBuffer::TextureUnitState *self) {
+  return self->ps;
+}
+
+//  writes the data member void * QGles2CommandBuffer::TextureUnitState::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer16TextureUnitState2ps(
+    QGles2CommandBuffer::TextureUnitState *self,
+    void *value) {
+  self->ps = value;
+}
+
+//  reads the data member uint
+//      QGles2CommandBuffer::TextureUnitState::psGeneration
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QGles2CommandBuffer16TextureUnitState12psGeneration(
+    QGles2CommandBuffer::TextureUnitState *self) {
+  return self->psGeneration;
+}
+
+//  writes the data member uint
+//      QGles2CommandBuffer::TextureUnitState::psGeneration
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer16TextureUnitState12psGeneration(
+    QGles2CommandBuffer::TextureUnitState *self,
+    uint value) {
+  self->psGeneration = value;
+}
+
+//  reads the data member uint QGles2CommandBuffer::TextureUnitState::texture
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QGles2CommandBuffer16TextureUnitState7texture(
+    QGles2CommandBuffer::TextureUnitState *self) {
+  return self->texture;
+}
+
+//  writes the data member uint
+//      QGles2CommandBuffer::TextureUnitState::texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGles2CommandBuffer16TextureUnitState7texture(
+    QGles2CommandBuffer::TextureUnitState *self,
+    uint value) {
+  self->texture = value;
+}
+
+#endif  // QT_CONFIG(opengl)

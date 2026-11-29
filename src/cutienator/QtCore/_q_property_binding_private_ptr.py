@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -18,6 +20,10 @@ from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
@@ -36,7 +42,9 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QPropertyBindingPrivatePtr that has a ritual and
   that Python can call so far, 9 names in all: 'data', 'get', 'constData',
   'take', 'destroyAndFreeMemory', '__bool__', 'swap', '__eq__', '__ne__'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QPropertyBindingPrivatePtr that Python can read are attributes, 1 in
+  all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -131,12 +139,29 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPropertyBindingPrivatePtr, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QtPrivate.RefCounted]:
+    """
+    Reads Qt's data member 'QtPrivate::RefCounted *
+    QPropertyBindingPrivatePtr::d'.
+    """
+    #  reads the data member QtPrivate::RefCounted *
+    #      QPropertyBindingPrivatePtr::d
+    address = self.uglySide.call('ritual_get_26QPropertyBindingPrivatePtr1d')
+    return QtPrivate.RefCounted._cuteAt(address)
 
   def data(self) -> Optional[QtPrivate.RefCounted]:
     """
@@ -202,6 +227,21 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QtPrivate.RefCounted) -> None:
+    """
+    Writes Qt's data member 'QtPrivate::RefCounted *
+    QPropertyBindingPrivatePtr::d'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtPrivate.RefCounted, NoneType)):
+      raise TypeException('d', value, QtPrivate.RefCounted, NoneType)
+    #  writes the data member QtPrivate::RefCounted *
+    #      QPropertyBindingPrivatePtr::d
+    self.uglySide.call(
+        'ritual_set_26QPropertyBindingPrivatePtr1d', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,6 +249,18 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPropertyBindingPrivatePtr:
+    """
+    Gives a new QPropertyBindingPrivatePtr made by Qt's copy constructor: a
+    C++ QPropertyBindingPrivatePtr of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QPropertyBindingPrivatePtr(self)
+
+  def __deepcopy__(self, memo: dict) -> QPropertyBindingPrivatePtr:
+    """As '__copy__': C++ copies a QPropertyBindingPrivatePtr whole."""
+    return QPropertyBindingPrivatePtr(self)
 
   def __bool__(self) -> bool:
     """

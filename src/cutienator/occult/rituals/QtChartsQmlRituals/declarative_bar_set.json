@@ -52,6 +52,14 @@
     ],
     "ritual_ZN17DeclarativeBarSet18handleBrushChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_17DeclarativeBarSet15m_brushFilename": ["text", "address"],
+    "ritual_set_17DeclarativeBarSet15m_brushFilename": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17DeclarativeBarSet12m_brushImage": ["address", "address"],
+    "ritual_set_17DeclarativeBarSet12m_brushImage": [
+      "nothing", "address", "address"
     ]
   }
 }

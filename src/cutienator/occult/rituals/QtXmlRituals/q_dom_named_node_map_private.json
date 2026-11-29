@@ -47,6 +47,25 @@
     ],
     "ritual_ZN23QDomNamedNodeMapPrivate5cloneEP15QDomNodePrivate": [
       "address", "address", "address"
+    ],
+    "ritual_ZN23QDomNamedNodeMapPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_23QDomNamedNodeMapPrivate3ref": ["address", "address"],
+    "ritual_set_23QDomNamedNodeMapPrivate3ref": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QDomNamedNodeMapPrivate6parent": ["address", "address"],
+    "ritual_set_23QDomNamedNodeMapPrivate6parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QDomNamedNodeMapPrivate8readonly": ["bool", "address"],
+    "ritual_set_23QDomNamedNodeMapPrivate8readonly": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QDomNamedNodeMapPrivate14appendToParent": [
+      "bool", "address"
+    ],
+    "ritual_set_23QDomNamedNodeMapPrivate14appendToParent": [
+      "nothing", "address", "bool"
     ]
   }
 }

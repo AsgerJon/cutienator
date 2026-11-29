@@ -11,6 +11,8 @@
     "ritual_ZN28ForeignWebEngineHistoryModel24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN28ForeignWebEngineHistoryModelD1Ev": ["nothing", "address"]
+    "ritual_ZN28ForeignWebEngineHistoryModelD1Ev": ["nothing", "address"],
+    "ritual_ZN28ForeignWebEngineHistoryModelC1Ev": ["address"],
+    "ritual_ZN28ForeignWebEngineHistoryModelC1ERKS_": ["address", "address"]
   }
 }

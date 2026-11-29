@@ -15,6 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -63,8 +64,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
   'mapLeftLongitude', 'mapRightLongitude', 'split_double', 'metersPerPixel',
   'getNmeaSentenceType', 'getSatelliteSystem',
   'getSatelliteSystemBySatelliteId', 'getPosInfoFromNmea',
-  'hasValidNmeaChecksum', 'getNmeaTime'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'hasValidNmeaChecksum', 'getNmeaTime'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -793,9 +794,54 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLocationUtils:
+    """
+    Gives a new QLocationUtils made by Qt's copy constructor: a C++
+    QLocationUtils of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLocationUtils(self)
+
+  def __deepcopy__(self, memo: dict) -> QLocationUtils:
+    """As '__copy__': C++ copies a QLocationUtils whole."""
+    return QLocationUtils(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QLocationUtils::QLocationUtils()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocationutils.html#QLocationUtils
+    """
+    #  QLocationUtils::QLocationUtils()
+    self._noteCreation(QLocationUtils, lambda: Rituals.call(
+        'ritual_ZN14QLocationUtilsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLocationUtils) -> None:
+    """
+    Notes what was given, for Qt's 'QLocationUtils::QLocationUtils(const
+    QLocationUtils &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocationutils.html#QLocationUtils
+
+    Parameters
+    ----------
+
+    other : QLocationUtils
+      Passed on as a value: Qt reads the C++ QLocationUtils, which stays
+      Python's own.
+    """
+    #  QLocationUtils::QLocationUtils(const QLocationUtils &other)
+    self._noteCreation(QLocationUtils, lambda: Rituals.call(
+        'ritual_ZN14QLocationUtilsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

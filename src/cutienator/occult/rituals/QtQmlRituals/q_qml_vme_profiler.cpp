@@ -46,3 +46,32 @@ void ritual_ZN15QQmlVmeProfilerD1Ev(QQmlVmeProfiler *self) {
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QQmlVmeProfiler::QQmlVmeProfiler(const QQmlVmeProfiler &other)
+extern "C" Q_DECL_EXPORT
+QQmlVmeProfiler *ritual_ZN15QQmlVmeProfilerC1ERKS_(
+    const QQmlVmeProfiler *other) {
+  return new QQmlVmeProfiler(*other);
+}
+
+//  reads the data member QQmlProfiler * QQmlVmeProfiler::profiler
+extern "C" Q_DECL_EXPORT
+QQmlProfiler *ritual_get_15QQmlVmeProfiler8profiler(QQmlVmeProfiler *self) {
+  return self->profiler;
+}
+
+//  writes the data member QQmlProfiler * QQmlVmeProfiler::profiler
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlVmeProfiler8profiler(
+    QQmlVmeProfiler *self,
+    QQmlProfiler *value) {
+  self->profiler = value;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

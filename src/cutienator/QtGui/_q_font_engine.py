@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -58,7 +60,7 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFontEngine that has a ritual and that Python can
-  call so far, 73 names in all: 'type', 'properties', 'getUnscaledGlyph',
+  call so far, 74 names in all: 'type', 'properties', 'getUnscaledGlyph',
   'getSfntTable', 'getSfntTableData', 'faceId', 'synthesized',
   'supportsSubPixelPositions', 'supportsHorizontalSubPixelPositions',
   'supportsVerticalSubPixelPositions', 'subPixelPositionFor',
@@ -76,12 +78,18 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   'supportsTransformation', 'glyphCount', 'glyphMargin', 'hasHinting',
   'cloneWithSize', 'variableAxes', 'glyphName', 'findGlyph',
   'supportsScript', 'scriptRequiresOpenType', 'getPointInOutline',
-  'convertToPostscriptFontFamilyName', 'hasUnreliableGlyphOutline',
-  'expectsGammaCorrectedBlending', 'disableEmojiSegmenter',
-  'setDefaultHintStyle', 'loadKerningPairs', 'firstLeftBearing',
-  'lastRightBearing', 'calculatedCapHeight', 'initializeHeightMetrics',
-  'processHheaTable', 'processOS2Table'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'getTrueTypeGlyphIndex', 'convertToPostscriptFontFamilyName',
+  'hasUnreliableGlyphOutline', 'expectsGammaCorrectedBlending',
+  'disableEmojiSegmenter', 'setDefaultHintStyle', 'loadKerningPairs',
+  'firstLeftBearing', 'lastRightBearing', 'calculatedCapHeight',
+  'initializeHeightMetrics', 'processHheaTable', 'processOS2Table'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QFontEngine that Python can read
+  are attributes, 17 in all: 'm_type', 'ref', 'fontDef', 'cache_cost',
+  'fsType', 'symbol', 'isSmoothlyScalable', 'kerning_pairs', 'glyphFormat',
+  'm_subPixelPositionCount', 'm_ascent', 'm_descent', 'm_leading',
+  'm_heightMetricsQueried', 'm_minLeftBearing', 'm_minRightBearing',
+  'm_hasHinting'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,10 +115,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     GlyphFormat format, const QTransform &transform, const QColor &color)
     const': names 'void', which has no cute class yet.
   - Qt's 'const uchar *QFontEngine::getCMap(const uchar *table, uint
-    tableSize, bool *isSymbolFont, int *cmapSize)': names 'uchar', which has
-    no cute class yet.
-  - Qt's 'quint32 QFontEngine::getTrueTypeGlyphIndex(const uchar *cmap, int
-    cmapSize, uint unicode)': names 'uchar', which has no cute class yet.
+    tableSize, bool *isSymbolFont, int *cmapSize)': gives 'unsigned char',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -131,10 +137,9 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QFontEngine.
   - Each name of Qt's QFontEngine that has no cute function yet, '__init__',
-    'clearGlyphCache', 'getCMap', 'getGlyphPositions',
-    'getTrueTypeGlyphIndex', 'glyphCache', 'handle', 'harfbuzzFace',
-    'harfbuzzFont', 'setGlyphCache', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'clearGlyphCache', 'getCMap', 'getGlyphPositions', 'glyphCache',
+    'handle', 'harfbuzzFace', 'harfbuzzFont', 'setGlyphCache', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QFontEngine, each a class in here as in C++,
@@ -230,8 +235,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QFontEngine::FaceData yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QFontEngine::FaceData yet. It can be made from
+    Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -239,6 +244,11 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     - Qt's 'QFontEngine::FaceData::~FaceData()': the destructor: Python
       removes its C++ QFontEngine::FaceData by it, and has no other use for
       it.
+    - Qt's 'reads the data member void * QFontEngine::FaceData::user_data':
+      gives 'void', which has no cute class yet.
+    - Qt's 'reads the data member qt_get_font_table_func_t
+      QFontEngine::FaceData::get_font_table': gives a type Python has no way
+      to take yet.
 
     What to expect
     --------------
@@ -295,9 +305,56 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> FaceData:
+      """
+      Gives a new QFontEngine::FaceData made by Qt's copy constructor: a C++
+      QFontEngine::FaceData of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QFontEngine.FaceData(self)
+
+    def __deepcopy__(self, memo: dict) -> FaceData:
+      """As '__copy__': C++ copies a QFontEngine::FaceData whole."""
+      return QFontEngine.FaceData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QFontEngine::FaceData::FaceData()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfontengine-facedata.html#FaceData
+      """
+      #  QFontEngine::FaceData::FaceData()
+      self._noteCreation(QFontEngine.FaceData, lambda: Rituals.call(
+          'ritual_ZN11QFontEngine8FaceDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QFontEngine.FaceData) -> None:
+      """
+      Notes what was given, for Qt's 'QFontEngine::FaceData::FaceData(const
+      QFontEngine::FaceData &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfontengine-facedata.html#FaceData
+
+      Parameters
+      ----------
+
+      other : QFontEngine.FaceData
+        Passed on as a value: Qt reads the C++ QFontEngine::FaceData, which
+        stays Python's own.
+      """
+      #  QFontEngine::FaceData::FaceData(const QFontEngine::FaceData &other)
+      self._noteCreation(QFontEngine.FaceData, lambda: Rituals.call(
+          'ritual_ZN11QFontEngine8FaceDataC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,7 +389,9 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QFontEngine::FaceId yet. It can be made from Python,
-    in 1 way; see '__init__'.
+    in 2 ways; see '__init__'. The data members of Qt's QFontEngine::FaceId
+    that Python can read are attributes, 5 in all: 'filename', 'uuid',
+    'index', 'instanceIndex', 'encoding'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -376,6 +435,16 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFontEngine::FaceId, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    filename = Field()
+    uuid = Field()
+    index = Field()
+    instanceIndex = Field()
+    encoding = Field()
 
     #  Virtual Variables
 
@@ -383,9 +452,126 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @filename.GET
+    def _getFilename(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray QFontEngine::FaceId::filename' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QFontEngine::FaceId. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QByteArray QFontEngine::FaceId::filename
+      address = self.uglySide.call(
+          'ritual_get_11QFontEngine6FaceId8filename',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @uuid.GET
+    def _getUuid(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray QFontEngine::FaceId::uuid' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QFontEngine::FaceId. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QByteArray QFontEngine::FaceId::uuid
+      address = self.uglySide.call('ritual_get_11QFontEngine6FaceId4uuid')
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QFontEngine::FaceId::index'.
+      """
+      #  reads the data member int QFontEngine::FaceId::index
+      return self.uglySide.call('ritual_get_11QFontEngine6FaceId5index')
+
+    @instanceIndex.GET
+    def _getInstanceIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QFontEngine::FaceId::instanceIndex'.
+      """
+      #  reads the data member int QFontEngine::FaceId::instanceIndex
+      return self.uglySide.call(
+          'ritual_get_11QFontEngine6FaceId13instanceIndex',
+      )
+
+    @encoding.GET
+    def _getEncoding(self) -> int:
+      """
+      Reads Qt's data member 'int QFontEngine::FaceId::encoding'.
+      """
+      #  reads the data member int QFontEngine::FaceId::encoding
+      return self.uglySide.call('ritual_get_11QFontEngine6FaceId8encoding')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @filename.SET
+    def _setFilename(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray QFontEngine::FaceId::filename'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('filename', value, QByteArray)
+      #  writes the data member QByteArray QFontEngine::FaceId::filename
+      self.uglySide.call(
+          'ritual_set_11QFontEngine6FaceId8filename', self._valueOf(value),
+      )
+
+    @uuid.SET
+    def _setUuid(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray QFontEngine::FaceId::uuid'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('uuid', value, QByteArray)
+      #  writes the data member QByteArray QFontEngine::FaceId::uuid
+      self.uglySide.call(
+          'ritual_set_11QFontEngine6FaceId4uuid', self._valueOf(value),
+      )
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QFontEngine::FaceId::index'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int QFontEngine::FaceId::index
+      self.uglySide.call('ritual_set_11QFontEngine6FaceId5index', value)
+
+    @instanceIndex.SET
+    def _setInstanceIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QFontEngine::FaceId::instanceIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('instanceIndex', value, int)
+      #  writes the data member int QFontEngine::FaceId::instanceIndex
+      self.uglySide.call(
+          'ritual_set_11QFontEngine6FaceId13instanceIndex', value,
+      )
+
+    @encoding.SET
+    def _setEncoding(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QFontEngine::FaceId::encoding'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('encoding', value, int)
+      #  writes the data member int QFontEngine::FaceId::encoding
+      self.uglySide.call('ritual_set_11QFontEngine6FaceId8encoding', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -394,6 +580,18 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> FaceId:
+      """
+      Gives a new QFontEngine::FaceId made by Qt's copy constructor: a C++
+      QFontEngine::FaceId of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QFontEngine.FaceId(self)
+
+    def __deepcopy__(self, memo: dict) -> FaceId:
+      """As '__copy__': C++ copies a QFontEngine::FaceId whole."""
+      return QFontEngine.FaceId(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,6 +608,26 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       #  QFontEngine::FaceId::FaceId()
       self._noteCreation(QFontEngine.FaceId, lambda: Rituals.call(
           'ritual_ZN11QFontEngine6FaceIdC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QFontEngine.FaceId) -> None:
+      """
+      Notes what was given, for Qt's 'QFontEngine::FaceId::FaceId(const
+      QFontEngine::FaceId &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qfontengine-faceid.html#FaceId
+
+      Parameters
+      ----------
+
+      other : QFontEngine.FaceId
+        Passed on as a value: Qt reads the C++ QFontEngine::FaceId, which
+        stays Python's own.
+      """
+      #  QFontEngine::FaceId::FaceId(const QFontEngine::FaceId &other)
+      self._noteCreation(QFontEngine.FaceId, lambda: Rituals.call(
+          'ritual_ZN11QFontEngine6FaceIdC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -441,7 +659,9 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QFontEngine::Glyph yet. It can be made from Python,
-    in 1 way; see '__init__'.
+    in 1 way; see '__init__'. The data members of Qt's QFontEngine::Glyph
+    that Python can read are attributes, 7 in all: 'linearAdvance', 'width',
+    'height', 'x', 'y', 'advance', 'format'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -484,6 +704,18 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFontEngine::Glyph, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    linearAdvance = Field()
+    width = Field()
+    height = Field()
+    x = Field()
+    y = Field()
+    advance = Field()
+    format = Field()
 
     #  Virtual Variables
 
@@ -491,9 +723,146 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @linearAdvance.GET
+    def _getLinearAdvance(self) -> int:
+      """
+      Reads Qt's data member 'short QFontEngine::Glyph::linearAdvance'.
+      """
+      #  reads the data member short QFontEngine::Glyph::linearAdvance
+      return self.uglySide.call(
+          'ritual_get_11QFontEngine5Glyph13linearAdvance',
+      )
+
+    @width.GET
+    def _getWidth(self) -> int:
+      """
+      Reads Qt's data member 'unsigned short QFontEngine::Glyph::width'.
+      """
+      #  reads the data member unsigned short QFontEngine::Glyph::width
+      return self.uglySide.call('ritual_get_11QFontEngine5Glyph5width')
+
+    @height.GET
+    def _getHeight(self) -> int:
+      """
+      Reads Qt's data member 'unsigned short QFontEngine::Glyph::height'.
+      """
+      #  reads the data member unsigned short QFontEngine::Glyph::height
+      return self.uglySide.call('ritual_get_11QFontEngine5Glyph6height')
+
+    @x.GET
+    def _getX(self) -> int:
+      """
+      Reads Qt's data member 'short QFontEngine::Glyph::x'.
+      """
+      #  reads the data member short QFontEngine::Glyph::x
+      return self.uglySide.call('ritual_get_11QFontEngine5Glyph1x')
+
+    @y.GET
+    def _getY(self) -> int:
+      """
+      Reads Qt's data member 'short QFontEngine::Glyph::y'.
+      """
+      #  reads the data member short QFontEngine::Glyph::y
+      return self.uglySide.call('ritual_get_11QFontEngine5Glyph1y')
+
+    @advance.GET
+    def _getAdvance(self) -> int:
+      """
+      Reads Qt's data member 'short QFontEngine::Glyph::advance'.
+      """
+      #  reads the data member short QFontEngine::Glyph::advance
+      return self.uglySide.call('ritual_get_11QFontEngine5Glyph7advance')
+
+    @format.GET
+    def _getFormat(self) -> int:
+      """
+      Reads Qt's data member 'signed char QFontEngine::Glyph::format'.
+      """
+      #  reads the data member signed char QFontEngine::Glyph::format
+      return self.uglySide.call('ritual_get_11QFontEngine5Glyph6format')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @linearAdvance.SET
+    def _setLinearAdvance(self, value: int) -> None:
+      """
+      Writes Qt's data member 'short QFontEngine::Glyph::linearAdvance'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('linearAdvance', value, int)
+      #  writes the data member short QFontEngine::Glyph::linearAdvance
+      self.uglySide.call(
+          'ritual_set_11QFontEngine5Glyph13linearAdvance', value,
+      )
+
+    @width.SET
+    def _setWidth(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned short QFontEngine::Glyph::width'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('width', value, int)
+      #  writes the data member unsigned short QFontEngine::Glyph::width
+      self.uglySide.call('ritual_set_11QFontEngine5Glyph5width', value)
+
+    @height.SET
+    def _setHeight(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned short QFontEngine::Glyph::height'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('height', value, int)
+      #  writes the data member unsigned short QFontEngine::Glyph::height
+      self.uglySide.call('ritual_set_11QFontEngine5Glyph6height', value)
+
+    @x.SET
+    def _setX(self, value: int) -> None:
+      """
+      Writes Qt's data member 'short QFontEngine::Glyph::x'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('x', value, int)
+      #  writes the data member short QFontEngine::Glyph::x
+      self.uglySide.call('ritual_set_11QFontEngine5Glyph1x', value)
+
+    @y.SET
+    def _setY(self, value: int) -> None:
+      """
+      Writes Qt's data member 'short QFontEngine::Glyph::y'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('y', value, int)
+      #  writes the data member short QFontEngine::Glyph::y
+      self.uglySide.call('ritual_set_11QFontEngine5Glyph1y', value)
+
+    @advance.SET
+    def _setAdvance(self, value: int) -> None:
+      """
+      Writes Qt's data member 'short QFontEngine::Glyph::advance'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('advance', value, int)
+      #  writes the data member short QFontEngine::Glyph::advance
+      self.uglySide.call('ritual_set_11QFontEngine5Glyph7advance', value)
+
+    @format.SET
+    def _setFormat(self, value: int) -> None:
+      """
+      Writes Qt's data member 'signed char QFontEngine::Glyph::format'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('format', value, int)
+      #  writes the data member signed char QFontEngine::Glyph::format
+      self.uglySide.call('ritual_set_11QFontEngine5Glyph6format', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -571,6 +940,11 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       gives a type Python has no way to take yet.
     - Qt's 'bool QFontEngine::Holder::operator!() const': an operator Python
       has no name for.
+    - Qt's 'reads the data member void * QFontEngine::Holder::ptr': gives
+      'void', which has no cute class yet.
+    - Qt's 'reads the data member qt_destroy_func_t
+      QFontEngine::Holder::destroy_func': gives a type Python has no way to
+      take yet.
 
     What to expect
     --------------
@@ -735,8 +1109,10 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QFontEngine::KernPair that has a ritual and that
-    Python can call so far, 1 name in all: '__lt__'. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    Python can call so far, 1 name in all: '__lt__'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QFontEngine::KernPair that Python can read are attributes, 2 in all:
+    'left_right', 'adjust'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -781,6 +1157,13 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFontEngine::KernPair, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    left_right = Field()
+    adjust = Field()
 
     #  Virtual Variables
 
@@ -788,9 +1171,61 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @left_right.GET
+    def _getLeft_right(self) -> int:
+      """
+      Reads Qt's data member 'uint QFontEngine::KernPair::left_right'.
+      """
+      #  reads the data member uint QFontEngine::KernPair::left_right
+      return self.uglySide.call(
+          'ritual_get_11QFontEngine8KernPair10left_right',
+      )
+
+    @adjust.GET
+    def _getAdjust(self) -> QFixed:
+      """
+      Reads Qt's data member 'QFixed QFontEngine::KernPair::adjust' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QFontEngine::KernPair. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QFixed QFontEngine::KernPair::adjust
+      address = self.uglySide.call(
+          'ritual_get_11QFontEngine8KernPair6adjust',
+      )
+      from . import QFixed
+      return QFixed._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @left_right.SET
+    def _setLeft_right(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QFontEngine::KernPair::left_right'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('left_right', value, int)
+      #  writes the data member uint QFontEngine::KernPair::left_right
+      self.uglySide.call(
+          'ritual_set_11QFontEngine8KernPair10left_right', value,
+      )
+
+    @adjust.SET
+    def _setAdjust(self, value: QFixed) -> None:
+      """
+      Writes Qt's data member 'QFixed QFontEngine::KernPair::adjust'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QFixed
+      if not isinstance(value, QFixed):
+        raise TypeException('adjust', value, QFixed)
+      #  writes the data member QFixed QFontEngine::KernPair::adjust
+      self.uglySide.call(
+          'ritual_set_11QFontEngine8KernPair6adjust', self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -799,6 +1234,18 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> KernPair:
+      """
+      Gives a new QFontEngine::KernPair made by Qt's copy constructor: a C++
+      QFontEngine::KernPair of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QFontEngine.KernPair(self)
+
+    def __deepcopy__(self, memo: dict) -> KernPair:
+      """As '__copy__': C++ copies a QFontEngine::KernPair whole."""
+      return QFontEngine.KernPair(self)
 
     @overload(THIS)
     def __lt__(self, other: QFontEngine.KernPair) -> bool:
@@ -834,6 +1281,41 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QFontEngine::KernPair::KernPair()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfontengine-kernpair.html#KernPair
+      """
+      #  QFontEngine::KernPair::KernPair()
+      self._noteCreation(QFontEngine.KernPair, lambda: Rituals.call(
+          'ritual_ZN11QFontEngine8KernPairC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QFontEngine.KernPair) -> None:
+      """
+      Notes what was given, for Qt's 'QFontEngine::KernPair::KernPair(const
+      QFontEngine::KernPair &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfontengine-kernpair.html#KernPair
+
+      Parameters
+      ----------
+
+      other : QFontEngine.KernPair
+        Passed on as a value: Qt reads the C++ QFontEngine::KernPair, which
+        stays Python's own.
+      """
+      #  QFontEngine::KernPair::KernPair(const QFontEngine::KernPair &other)
+      self._noteCreation(QFontEngine.KernPair, lambda: Rituals.call(
+          'ritual_ZN11QFontEngine8KernPairC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -854,6 +1336,18 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QFontEngine::KernPair>': the list of QFontEngine::KernPair,
+  #  which 'QList[KernPair]' gives. It is made here, so that there is one as
+  #  soon as there can be a QFontEngine::KernPair.
+  QList.createKind(
+      KernPair, 'value',
+      make='ritual_list_make_QFontEngine__KernPair',
+      add='ritual_list_add_QFontEngine__KernPair',
+      size='ritual_list_size_QFontEngine__KernPair',
+      at='ritual_list_at_QFontEngine__KernPair',
+      drop='ritual_list_drop_QFontEngine__KernPair',
+  )
+
   class Properties(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QFontEngine::Properties: a plain Python object
@@ -866,8 +1360,12 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QFontEngine::Properties yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QFontEngine::Properties yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QFontEngine::Properties that Python can read are attributes, 10 in all:
+    'postscriptName', 'copyright', 'boundingBox', 'emSquare', 'ascent',
+    'descent', 'leading', 'italicAngle', 'capHeight', 'lineWidth'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -912,6 +1410,22 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFontEngine::Properties, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    postscriptName = Field()
+    copyright = Field()
+    boundingBox = Field()
+    emSquare = Field()
+    ascent = Field()
+    descent = Field()
+    leading = Field()
+    italicAngle = Field()
+    capHeight = Field()
+    lineWidth = Field()
 
     #  Virtual Variables
 
@@ -919,9 +1433,313 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @postscriptName.GET
+    def _getPostscriptName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QFontEngine::Properties::postscriptName' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QFontEngine::Properties. It keeps this object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QFontEngine::Properties::postscriptName
+      address = self.uglySide.call(
+          'ritual_get_11QFontEngine10Properties14postscriptName',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @copyright.GET
+    def _getCopyright(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray QFontEngine::Properties::copyright'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QFontEngine::Properties. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QByteArray QFontEngine::Properties::copyright
+      address = self.uglySide.call(
+          'ritual_get_11QFontEngine10Properties9copyright',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @boundingBox.GET
+    def _getBoundingBox(self) -> QRectF:
+      """
+      Reads Qt's data member 'QRectF QFontEngine::Properties::boundingBox' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QFontEngine::Properties. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QRectF QFontEngine::Properties::boundingBox
+      address = self.uglySide.call(
+          'ritual_get_11QFontEngine10Properties11boundingBox',
+      )
+      from ..QtCore import QRectF
+      return QRectF._cuteInside(address, self)
+
+    @emSquare.GET
+    def _getEmSquare(self) -> QFixed:
+      """
+      Reads Qt's data member 'QFixed QFontEngine::Properties::emSquare' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QFontEngine::Properties. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QFixed QFontEngine::Properties::emSquare
+      address = self.uglySide.call(
+          'ritual_get_11QFontEngine10Properties8emSquare',
+      )
+      from . import QFixed
+      return QFixed._cuteInside(address, self)
+
+    @ascent.GET
+    def _getAscent(self) -> QFixed:
+      """
+      Reads Qt's data member 'QFixed QFontEngine::Properties::ascent' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QFontEngine::Properties. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QFixed QFontEngine::Properties::ascent
+      address = self.uglySide.call(
+          'ritual_get_11QFontEngine10Properties6ascent',
+      )
+      from . import QFixed
+      return QFixed._cuteInside(address, self)
+
+    @descent.GET
+    def _getDescent(self) -> QFixed:
+      """
+      Reads Qt's data member 'QFixed QFontEngine::Properties::descent' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QFontEngine::Properties. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QFixed QFontEngine::Properties::descent
+      address = self.uglySide.call(
+          'ritual_get_11QFontEngine10Properties7descent',
+      )
+      from . import QFixed
+      return QFixed._cuteInside(address, self)
+
+    @leading.GET
+    def _getLeading(self) -> QFixed:
+      """
+      Reads Qt's data member 'QFixed QFontEngine::Properties::leading' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QFontEngine::Properties. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QFixed QFontEngine::Properties::leading
+      address = self.uglySide.call(
+          'ritual_get_11QFontEngine10Properties7leading',
+      )
+      from . import QFixed
+      return QFixed._cuteInside(address, self)
+
+    @italicAngle.GET
+    def _getItalicAngle(self) -> QFixed:
+      """
+      Reads Qt's data member 'QFixed QFontEngine::Properties::italicAngle' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QFontEngine::Properties. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QFixed QFontEngine::Properties::italicAngle
+      address = self.uglySide.call(
+          'ritual_get_11QFontEngine10Properties11italicAngle',
+      )
+      from . import QFixed
+      return QFixed._cuteInside(address, self)
+
+    @capHeight.GET
+    def _getCapHeight(self) -> QFixed:
+      """
+      Reads Qt's data member 'QFixed QFontEngine::Properties::capHeight' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QFontEngine::Properties. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QFixed QFontEngine::Properties::capHeight
+      address = self.uglySide.call(
+          'ritual_get_11QFontEngine10Properties9capHeight',
+      )
+      from . import QFixed
+      return QFixed._cuteInside(address, self)
+
+    @lineWidth.GET
+    def _getLineWidth(self) -> QFixed:
+      """
+      Reads Qt's data member 'QFixed QFontEngine::Properties::lineWidth' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QFontEngine::Properties. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QFixed QFontEngine::Properties::lineWidth
+      address = self.uglySide.call(
+          'ritual_get_11QFontEngine10Properties9lineWidth',
+      )
+      from . import QFixed
+      return QFixed._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @postscriptName.SET
+    def _setPostscriptName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QFontEngine::Properties::postscriptName'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('postscriptName', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QFontEngine::Properties::postscriptName
+      self.uglySide.call(
+          'ritual_set_11QFontEngine10Properties14postscriptName',
+          self._valueOf(value),
+      )
+
+    @copyright.SET
+    def _setCopyright(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QFontEngine::Properties::copyright'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('copyright', value, QByteArray)
+      #  writes the data member QByteArray QFontEngine::Properties::copyright
+      self.uglySide.call(
+          'ritual_set_11QFontEngine10Properties9copyright',
+          self._valueOf(value),
+      )
+
+    @boundingBox.SET
+    def _setBoundingBox(self, value: QRectF) -> None:
+      """
+      Writes Qt's data member 'QRectF QFontEngine::Properties::boundingBox'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRectF
+      if not isinstance(value, QRectF):
+        raise TypeException('boundingBox', value, QRectF)
+      #  writes the data member QRectF QFontEngine::Properties::boundingBox
+      self.uglySide.call(
+          'ritual_set_11QFontEngine10Properties11boundingBox',
+          self._valueOf(value),
+      )
+
+    @emSquare.SET
+    def _setEmSquare(self, value: QFixed) -> None:
+      """
+      Writes Qt's data member 'QFixed QFontEngine::Properties::emSquare'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QFixed
+      if not isinstance(value, QFixed):
+        raise TypeException('emSquare', value, QFixed)
+      #  writes the data member QFixed QFontEngine::Properties::emSquare
+      self.uglySide.call(
+          'ritual_set_11QFontEngine10Properties8emSquare',
+          self._valueOf(value),
+      )
+
+    @ascent.SET
+    def _setAscent(self, value: QFixed) -> None:
+      """
+      Writes Qt's data member 'QFixed QFontEngine::Properties::ascent'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QFixed
+      if not isinstance(value, QFixed):
+        raise TypeException('ascent', value, QFixed)
+      #  writes the data member QFixed QFontEngine::Properties::ascent
+      self.uglySide.call(
+          'ritual_set_11QFontEngine10Properties6ascent',
+          self._valueOf(value),
+      )
+
+    @descent.SET
+    def _setDescent(self, value: QFixed) -> None:
+      """
+      Writes Qt's data member 'QFixed QFontEngine::Properties::descent'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QFixed
+      if not isinstance(value, QFixed):
+        raise TypeException('descent', value, QFixed)
+      #  writes the data member QFixed QFontEngine::Properties::descent
+      self.uglySide.call(
+          'ritual_set_11QFontEngine10Properties7descent',
+          self._valueOf(value),
+      )
+
+    @leading.SET
+    def _setLeading(self, value: QFixed) -> None:
+      """
+      Writes Qt's data member 'QFixed QFontEngine::Properties::leading'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QFixed
+      if not isinstance(value, QFixed):
+        raise TypeException('leading', value, QFixed)
+      #  writes the data member QFixed QFontEngine::Properties::leading
+      self.uglySide.call(
+          'ritual_set_11QFontEngine10Properties7leading',
+          self._valueOf(value),
+      )
+
+    @italicAngle.SET
+    def _setItalicAngle(self, value: QFixed) -> None:
+      """
+      Writes Qt's data member 'QFixed QFontEngine::Properties::italicAngle'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QFixed
+      if not isinstance(value, QFixed):
+        raise TypeException('italicAngle', value, QFixed)
+      #  writes the data member QFixed QFontEngine::Properties::italicAngle
+      self.uglySide.call(
+          'ritual_set_11QFontEngine10Properties11italicAngle',
+          self._valueOf(value),
+      )
+
+    @capHeight.SET
+    def _setCapHeight(self, value: QFixed) -> None:
+      """
+      Writes Qt's data member 'QFixed QFontEngine::Properties::capHeight'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QFixed
+      if not isinstance(value, QFixed):
+        raise TypeException('capHeight', value, QFixed)
+      #  writes the data member QFixed QFontEngine::Properties::capHeight
+      self.uglySide.call(
+          'ritual_set_11QFontEngine10Properties9capHeight',
+          self._valueOf(value),
+      )
+
+    @lineWidth.SET
+    def _setLineWidth(self, value: QFixed) -> None:
+      """
+      Writes Qt's data member 'QFixed QFontEngine::Properties::lineWidth'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QFixed
+      if not isinstance(value, QFixed):
+        raise TypeException('lineWidth', value, QFixed)
+      #  writes the data member QFixed QFontEngine::Properties::lineWidth
+      self.uglySide.call(
+          'ritual_set_11QFontEngine10Properties9lineWidth',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -931,9 +1749,58 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Properties:
+      """
+      Gives a new QFontEngine::Properties made by Qt's copy constructor: a
+      C++ QFontEngine::Properties of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QFontEngine.Properties(self)
+
+    def __deepcopy__(self, memo: dict) -> Properties:
+      """As '__copy__': C++ copies a QFontEngine::Properties whole."""
+      return QFontEngine.Properties(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QFontEngine::Properties::Properties()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfontengine-properties.html#Properties
+      """
+      #  QFontEngine::Properties::Properties()
+      self._noteCreation(QFontEngine.Properties, lambda: Rituals.call(
+          'ritual_ZN11QFontEngine10PropertiesC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QFontEngine.Properties) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFontEngine::Properties::Properties(const QFontEngine::Properties
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfontengine-properties.html#Properties
+
+      Parameters
+      ----------
+
+      other : QFontEngine.Properties
+        Passed on as a value: Qt reads the C++ QFontEngine::Properties, which
+        stays Python's own.
+      """
+      #  QFontEngine::Properties::Properties(const QFontEngine::Properties
+      #      &other)
+      self._noteCreation(QFontEngine.Properties, lambda: Rituals.call(
+          'ritual_ZN11QFontEngine10PropertiesC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1040,6 +1907,37 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN11QFontEngine22scriptRequiresOpenTypeEN5QChar6ScriptE',
         script.value,
+    )
+
+  @staticmethod
+  @overload(list, int, int)
+  def getTrueTypeGlyphIndex(cmap: list, cmapSize: int, unicode: int) -> int:
+    """
+    Calls Qt's 'quint32 QFontEngine::getTrueTypeGlyphIndex(const uchar *cmap,
+    int cmapSize, uint unicode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontengine.html#getTrueTypeGlyphIndex
+
+    Parameters
+    ----------
+
+    cmap : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    cmapSize : int
+      Passed on as it is.
+
+    unicode : int
+      Passed on as it is.
+    """
+    #  quint32 QFontEngine::getTrueTypeGlyphIndex(const uchar *cmap, int
+    #      cmapSize, uint unicode)
+    cmap = (ctypes.c_ubyte * len(cmap))(*cmap)
+    return Rituals.call(
+        'ritual_ZN11QFontEngine21getTrueTypeGlyphIndexEPKhij',
+        ctypes.addressof(cmap), cmapSize, unicode,
     )
 
   @staticmethod
@@ -1457,12 +2355,203 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFontEngine, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_type = Field()
+  ref = Field()
+  fontDef = Field()
+  cache_cost = Field()
+  fsType = Field()
+  symbol = Field()
+  isSmoothlyScalable = Field()
+  kerning_pairs = Field()
+  glyphFormat = Field()
+  m_subPixelPositionCount = Field()
+  m_ascent = Field()
+  m_descent = Field()
+  m_leading = Field()
+  m_heightMetricsQueried = Field()
+  m_minLeftBearing = Field()
+  m_minRightBearing = Field()
+  m_hasHinting = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'QFontEngine::Type QFontEngine::m_type'.
+    """
+    #  reads the data member const Type QFontEngine::m_type
+    return QFontEngine.Type(self.uglySide.call(
+        'ritual_get_11QFontEngine6m_type',
+    ))
+
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QFontEngine::ref' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QFontEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAtomicInt QFontEngine::ref
+    address = self.uglySide.call('ritual_get_11QFontEngine3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @fontDef.GET
+  def _getFontDef(self) -> QFontDef:
+    """
+    Reads Qt's data member 'QFontDef QFontEngine::fontDef' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QFontEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFontDef QFontEngine::fontDef
+    address = self.uglySide.call('ritual_get_11QFontEngine7fontDef')
+    from . import QFontDef
+    return QFontDef._cuteInside(address, self)
+
+  @cache_cost.GET
+  def _getCache_cost(self) -> int:
+    """
+    Reads Qt's data member 'uint QFontEngine::cache_cost'.
+    """
+    #  reads the data member uint QFontEngine::cache_cost
+    return self.uglySide.call('ritual_get_11QFontEngine10cache_cost')
+
+  @fsType.GET
+  def _getFsType(self) -> int:
+    """
+    Reads Qt's data member 'uint QFontEngine::fsType'.
+    """
+    #  reads the data member uint QFontEngine::fsType
+    return self.uglySide.call('ritual_get_11QFontEngine6fsType')
+
+  @symbol.GET
+  def _getSymbol(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFontEngine::symbol'.
+    """
+    #  reads the data member bool QFontEngine::symbol
+    return self.uglySide.call('ritual_get_11QFontEngine6symbol')
+
+  @isSmoothlyScalable.GET
+  def _getIsSmoothlyScalable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFontEngine::isSmoothlyScalable'.
+    """
+    #  reads the data member bool QFontEngine::isSmoothlyScalable
+    return self.uglySide.call('ritual_get_11QFontEngine18isSmoothlyScalable')
+
+  @kerning_pairs.GET
+  def _getKerning_pairs(self) -> QList[KernPair]:
+    """
+    Reads Qt's data member 'QList<QFontEngine::KernPair>
+    QFontEngine::kerning_pairs' in place: what it gives stands for the member
+    itself, and a change made through it changes this QFontEngine. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<KernPair> QFontEngine::kerning_pairs
+    address = self.uglySide.call('ritual_get_11QFontEngine13kerning_pairs')
+    return QList[QFontEngine.KernPair]._cuteInside(address, self)
+
+  @glyphFormat.GET
+  def _getGlyphFormat(self) -> GlyphFormat:
+    """
+    Reads Qt's data member 'QFontEngine::GlyphFormat
+    QFontEngine::glyphFormat'.
+    """
+    #  reads the data member GlyphFormat QFontEngine::glyphFormat
+    return QFontEngine.GlyphFormat(self.uglySide.call(
+        'ritual_get_11QFontEngine11glyphFormat',
+    ))
+
+  @m_subPixelPositionCount.GET
+  def _getM_subPixelPositionCount(self) -> int:
+    """
+    Reads Qt's data member 'int QFontEngine::m_subPixelPositionCount'.
+    """
+    #  reads the data member int QFontEngine::m_subPixelPositionCount
+    return self.uglySide.call(
+        'ritual_get_11QFontEngine23m_subPixelPositionCount',
+    )
+
+  @m_ascent.GET
+  def _getM_ascent(self) -> QFixed:
+    """
+    Reads Qt's data member 'QFixed QFontEngine::m_ascent' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QFontEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFixed QFontEngine::m_ascent
+    address = self.uglySide.call('ritual_get_11QFontEngine8m_ascent')
+    from . import QFixed
+    return QFixed._cuteInside(address, self)
+
+  @m_descent.GET
+  def _getM_descent(self) -> QFixed:
+    """
+    Reads Qt's data member 'QFixed QFontEngine::m_descent' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QFontEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFixed QFontEngine::m_descent
+    address = self.uglySide.call('ritual_get_11QFontEngine9m_descent')
+    from . import QFixed
+    return QFixed._cuteInside(address, self)
+
+  @m_leading.GET
+  def _getM_leading(self) -> QFixed:
+    """
+    Reads Qt's data member 'QFixed QFontEngine::m_leading' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QFontEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFixed QFontEngine::m_leading
+    address = self.uglySide.call('ritual_get_11QFontEngine9m_leading')
+    from . import QFixed
+    return QFixed._cuteInside(address, self)
+
+  @m_heightMetricsQueried.GET
+  def _getM_heightMetricsQueried(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFontEngine::m_heightMetricsQueried'.
+    """
+    #  reads the data member bool QFontEngine::m_heightMetricsQueried
+    return self.uglySide.call(
+        'ritual_get_11QFontEngine22m_heightMetricsQueried',
+    )
+
+  @m_minLeftBearing.GET
+  def _getM_minLeftBearing(self) -> float:
+    """
+    Reads Qt's data member 'qreal QFontEngine::m_minLeftBearing'.
+    """
+    #  reads the data member qreal QFontEngine::m_minLeftBearing
+    return self.uglySide.call('ritual_get_11QFontEngine16m_minLeftBearing')
+
+  @m_minRightBearing.GET
+  def _getM_minRightBearing(self) -> float:
+    """
+    Reads Qt's data member 'qreal QFontEngine::m_minRightBearing'.
+    """
+    #  reads the data member qreal QFontEngine::m_minRightBearing
+    return self.uglySide.call('ritual_get_11QFontEngine17m_minRightBearing')
+
+  @m_hasHinting.GET
+  def _getM_hasHinting(self) -> int:
+    """
+    Reads Qt's data member 'int QFontEngine::m_hasHinting'.
+    """
+    #  reads the data member int QFontEngine::m_hasHinting
+    return self.uglySide.call('ritual_get_11QFontEngine12m_hasHinting')
 
   def type(self) -> Type:
     """
@@ -2305,6 +3394,206 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QFontEngine::ref'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QFontEngine::ref
+    self.uglySide.call('ritual_set_11QFontEngine3ref', self._valueOf(value))
+
+  @fontDef.SET
+  def _setFontDef(self, value: QFontDef) -> None:
+    """
+    Writes Qt's data member 'QFontDef QFontEngine::fontDef'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QFontDef
+    if not isinstance(value, QFontDef):
+      raise TypeException('fontDef', value, QFontDef)
+    #  writes the data member QFontDef QFontEngine::fontDef
+    self.uglySide.call(
+        'ritual_set_11QFontEngine7fontDef', self._valueOf(value),
+    )
+
+  @cache_cost.SET
+  def _setCache_cost(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFontEngine::cache_cost'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cache_cost', value, int)
+    #  writes the data member uint QFontEngine::cache_cost
+    self.uglySide.call('ritual_set_11QFontEngine10cache_cost', value)
+
+  @fsType.SET
+  def _setFsType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFontEngine::fsType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('fsType', value, int)
+    #  writes the data member uint QFontEngine::fsType
+    self.uglySide.call('ritual_set_11QFontEngine6fsType', value)
+
+  @symbol.SET
+  def _setSymbol(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFontEngine::symbol'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('symbol', value, bool)
+    #  writes the data member bool QFontEngine::symbol
+    self.uglySide.call('ritual_set_11QFontEngine6symbol', value)
+
+  @isSmoothlyScalable.SET
+  def _setIsSmoothlyScalable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFontEngine::isSmoothlyScalable'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isSmoothlyScalable', value, bool)
+    #  writes the data member bool QFontEngine::isSmoothlyScalable
+    self.uglySide.call('ritual_set_11QFontEngine18isSmoothlyScalable', value)
+
+  @kerning_pairs.SET
+  def _setKerning_pairs(self, value: QList[KernPair]) -> None:
+    """
+    Writes Qt's data member 'QList<QFontEngine::KernPair>
+    QFontEngine::kerning_pairs'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QFontEngine.KernPair](value)
+    if not isinstance(value, QList[QFontEngine.KernPair]):
+      raise TypeException(
+          'kerning_pairs', value, QList[QFontEngine.KernPair])
+    #  writes the data member QList<KernPair> QFontEngine::kerning_pairs
+    self.uglySide.call(
+        'ritual_set_11QFontEngine13kerning_pairs', self._valueOf(value),
+    )
+
+  @glyphFormat.SET
+  def _setGlyphFormat(self, value: GlyphFormat) -> None:
+    """
+    Writes Qt's data member 'QFontEngine::GlyphFormat
+    QFontEngine::glyphFormat'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QFontEngine.GlyphFormat):
+      raise TypeException('glyphFormat', value, QFontEngine.GlyphFormat)
+    #  writes the data member GlyphFormat QFontEngine::glyphFormat
+    self.uglySide.call('ritual_set_11QFontEngine11glyphFormat', value.value)
+
+  @m_subPixelPositionCount.SET
+  def _setM_subPixelPositionCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFontEngine::m_subPixelPositionCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_subPixelPositionCount', value, int)
+    #  writes the data member int QFontEngine::m_subPixelPositionCount
+    self.uglySide.call(
+        'ritual_set_11QFontEngine23m_subPixelPositionCount', value,
+    )
+
+  @m_ascent.SET
+  def _setM_ascent(self, value: QFixed) -> None:
+    """
+    Writes Qt's data member 'QFixed QFontEngine::m_ascent'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QFixed
+    if not isinstance(value, QFixed):
+      raise TypeException('m_ascent', value, QFixed)
+    #  writes the data member QFixed QFontEngine::m_ascent
+    self.uglySide.call(
+        'ritual_set_11QFontEngine8m_ascent', self._valueOf(value),
+    )
+
+  @m_descent.SET
+  def _setM_descent(self, value: QFixed) -> None:
+    """
+    Writes Qt's data member 'QFixed QFontEngine::m_descent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QFixed
+    if not isinstance(value, QFixed):
+      raise TypeException('m_descent', value, QFixed)
+    #  writes the data member QFixed QFontEngine::m_descent
+    self.uglySide.call(
+        'ritual_set_11QFontEngine9m_descent', self._valueOf(value),
+    )
+
+  @m_leading.SET
+  def _setM_leading(self, value: QFixed) -> None:
+    """
+    Writes Qt's data member 'QFixed QFontEngine::m_leading'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QFixed
+    if not isinstance(value, QFixed):
+      raise TypeException('m_leading', value, QFixed)
+    #  writes the data member QFixed QFontEngine::m_leading
+    self.uglySide.call(
+        'ritual_set_11QFontEngine9m_leading', self._valueOf(value),
+    )
+
+  @m_heightMetricsQueried.SET
+  def _setM_heightMetricsQueried(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFontEngine::m_heightMetricsQueried'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_heightMetricsQueried', value, bool)
+    #  writes the data member bool QFontEngine::m_heightMetricsQueried
+    self.uglySide.call(
+        'ritual_set_11QFontEngine22m_heightMetricsQueried', value,
+    )
+
+  @m_minLeftBearing.SET
+  def _setM_minLeftBearing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QFontEngine::m_minLeftBearing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minLeftBearing', value, int, float)
+    #  writes the data member qreal QFontEngine::m_minLeftBearing
+    self.uglySide.call('ritual_set_11QFontEngine16m_minLeftBearing', value)
+
+  @m_minRightBearing.SET
+  def _setM_minRightBearing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QFontEngine::m_minRightBearing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minRightBearing', value, int, float)
+    #  writes the data member qreal QFontEngine::m_minRightBearing
+    self.uglySide.call('ritual_set_11QFontEngine17m_minRightBearing', value)
+
+  @m_hasHinting.SET
+  def _setM_hasHinting(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFontEngine::m_hasHinting'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hasHinting', value, int)
+    #  writes the data member int QFontEngine::m_hasHinting
+    self.uglySide.call('ritual_set_11QFontEngine12m_hasHinting', value)
 
   @overload(HintStyle)
   def setDefaultHintStyle(self, style: HintStyle) -> None:
@@ -3428,14 +4717,14 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   def getCMap(*__, **_) -> Never:
     """
     Qt's 'const uchar *QFontEngine::getCMap(const uchar *table, uint
-    tableSize, bool *isSymbolFont, int *cmapSize)': names 'uchar', which has
-    no cute class yet.
+    tableSize, bool *isSymbolFont, int *cmapSize)': gives 'unsigned char',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QFontEngine.getCMap' has no cute function yet. Qt's 'const uchar "
         "*QFontEngine::getCMap(const uchar *table, uint tableSize, bool "
-        "*isSymbolFont, int *cmapSize)': names 'uchar', which has no cute "
-        "class yet.")
+        "*isSymbolFont, int *cmapSize)': gives 'unsigned char', which has "
+        "no cute class yet.")
 
   @staticmethod
   def getGlyphPositions(*__, **_) -> Never:
@@ -3453,18 +4742,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
         "QVarLengthArray<glyph_t> &glyphs_out, QVarLengthArray<QFixedPoint> "
         "&positions)': names 'QVarLengthArray<glyph_t>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def getTrueTypeGlyphIndex(*__, **_) -> Never:
-    """
-    Qt's 'quint32 QFontEngine::getTrueTypeGlyphIndex(const uchar *cmap, int
-    cmapSize, uint unicode)': names 'uchar', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFontEngine.getTrueTypeGlyphIndex' has no cute function yet. Qt's "
-        "'quint32 QFontEngine::getTrueTypeGlyphIndex(const uchar *cmap, int "
-        "cmapSize, uint unicode)': names 'uchar', which has no cute class "
-        "yet.")
 
   @staticmethod
   def glyphCache(*__, **_) -> Never:
@@ -3522,3 +4799,16 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
         "'QFontEngine.setGlyphCache' has no cute function yet. Qt's 'void "
         "QFontEngine::setGlyphCache(const void *key, QFontEngineGlyphCache "
         "*data)': names 'void', which has no cute class yet.")
+
+
+#  Qt's 'QList<QFontEngine *>': the list of QFontEngine, which
+#  'QList[QFontEngine]' gives. It is made here, so that there is one as soon
+#  as there can be a QFontEngine.
+QList.createKind(
+    QFontEngine, 'address',
+    make='ritual_list_make_QFontEngine_ptr',
+    add='ritual_list_add_QFontEngine_ptr',
+    size='ritual_list_size_QFontEngine_ptr',
+    at='ritual_list_at_QFontEngine_ptr',
+    drop='ritual_list_drop_QFontEngine_ptr',
+)

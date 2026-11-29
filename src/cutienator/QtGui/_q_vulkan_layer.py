@@ -9,7 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QVulkanLayer(CuteMixin, metaclass=MetaCute):
@@ -24,8 +30,10 @@ class QVulkanLayer(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QVulkanLayer yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QVulkanLayer yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QVulkanLayer that Python can
+  read are attributes, 4 in all: 'name', 'version', 'specVersion',
+  'description'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,6 +76,15 @@ class QVulkanLayer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVulkanLayer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  name = Field()
+  version = Field()
+  specVersion = Field()
+  description = Field()
 
   #  Virtual Variables
 
@@ -75,9 +92,107 @@ class QVulkanLayer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QVulkanLayer::name' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QVulkanLayer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QVulkanLayer::name
+    address = self.uglySide.call('ritual_get_12QVulkanLayer4name')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @version.GET
+  def _getVersion(self) -> int:
+    """
+    Reads Qt's data member 'uint32_t QVulkanLayer::version'.
+    """
+    #  reads the data member uint32_t QVulkanLayer::version
+    return self.uglySide.call('ritual_get_12QVulkanLayer7version')
+
+  @specVersion.GET
+  def _getSpecVersion(self) -> QVersionNumber:
+    """
+    Reads Qt's data member 'QVersionNumber QVulkanLayer::specVersion' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QVulkanLayer. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVersionNumber QVulkanLayer::specVersion
+    address = self.uglySide.call('ritual_get_12QVulkanLayer11specVersion')
+    from ..QtCore import QVersionNumber
+    return QVersionNumber._cuteInside(address, self)
+
+  @description.GET
+  def _getDescription(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QVulkanLayer::description' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QVulkanLayer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QVulkanLayer::description
+    address = self.uglySide.call('ritual_get_12QVulkanLayer11description')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QVulkanLayer::name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('name', value, QByteArray)
+    #  writes the data member QByteArray QVulkanLayer::name
+    self.uglySide.call(
+        'ritual_set_12QVulkanLayer4name', self._valueOf(value),
+    )
+
+  @version.SET
+  def _setVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint32_t QVulkanLayer::version'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('version', value, int)
+    #  writes the data member uint32_t QVulkanLayer::version
+    self.uglySide.call('ritual_set_12QVulkanLayer7version', value)
+
+  @specVersion.SET
+  def _setSpecVersion(self, value: QVersionNumber) -> None:
+    """
+    Writes Qt's data member 'QVersionNumber QVulkanLayer::specVersion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVersionNumber
+    if not isinstance(value, QVersionNumber):
+      raise TypeException('specVersion', value, QVersionNumber)
+    #  writes the data member QVersionNumber QVulkanLayer::specVersion
+    self.uglySide.call(
+        'ritual_set_12QVulkanLayer11specVersion', self._valueOf(value),
+    )
+
+  @description.SET
+  def _setDescription(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QVulkanLayer::description'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('description', value, QByteArray)
+    #  writes the data member QByteArray QVulkanLayer::description
+    self.uglySide.call(
+        'ritual_set_12QVulkanLayer11description', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,9 +202,53 @@ class QVulkanLayer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QVulkanLayer:
+    """
+    Gives a new QVulkanLayer made by Qt's copy constructor: a C++
+    QVulkanLayer of its own, which Python owns, holding what this one holds.
+    """
+    return QVulkanLayer(self)
+
+  def __deepcopy__(self, memo: dict) -> QVulkanLayer:
+    """As '__copy__': C++ copies a QVulkanLayer whole."""
+    return QVulkanLayer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QVulkanLayer::QVulkanLayer()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvulkanlayer.html#QVulkanLayer
+    """
+    #  QVulkanLayer::QVulkanLayer()
+    self._noteCreation(QVulkanLayer, lambda: Rituals.call(
+        'ritual_ZN12QVulkanLayerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QVulkanLayer) -> None:
+    """
+    Notes what was given, for Qt's 'QVulkanLayer::QVulkanLayer(const
+    QVulkanLayer &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qvulkanlayer.html#QVulkanLayer
+
+    Parameters
+    ----------
+
+    other : QVulkanLayer
+      Passed on as a value: Qt reads the C++ QVulkanLayer, which stays
+      Python's own.
+    """
+    #  QVulkanLayer::QVulkanLayer(const QVulkanLayer &other)
+    self._noteCreation(QVulkanLayer, lambda: Rituals.call(
+        'ritual_ZN12QVulkanLayerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

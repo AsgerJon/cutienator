@@ -126,6 +126,12 @@
     ],
     "ritual_own_ZN21QPlatformInputContext14setFocusObjectEP7QObject": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_21QPlatformInputContext16m_inputDirection": [
+      "int", "address"
+    ],
+    "ritual_set_21QPlatformInputContext16m_inputDirection": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -282,3 +283,17 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
         'ritual_ZN13Qt3DAnimation23QAbstractChannelMapping6d_funcEv',
     )
     return Qt3DAnimation.QAbstractChannelMappingPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<Qt3DAnimation::QAbstractChannelMapping *>': the list of
+#  Qt3DAnimation::QAbstractChannelMapping, which
+#  'QList[QAbstractChannelMapping]' gives. It is made here, so that there is
+#  one as soon as there can be a Qt3DAnimation::QAbstractChannelMapping.
+QList.createKind(
+    QAbstractChannelMapping, 'address',
+    make='ritual_list_make_Qt3DAnimation__QAbstractChannelMapping_ptr',
+    add='ritual_list_add_Qt3DAnimation__QAbstractChannelMapping_ptr',
+    size='ritual_list_size_Qt3DAnimation__QAbstractChannelMapping_ptr',
+    at='ritual_list_at_Qt3DAnimation__QAbstractChannelMapping_ptr',
+    drop='ritual_list_drop_Qt3DAnimation__QAbstractChannelMapping_ptr',
+)

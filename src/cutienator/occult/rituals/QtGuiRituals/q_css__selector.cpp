@@ -41,3 +41,78 @@ void ritual_ZN4QCss8SelectorD1Ev(QCss::Selector *self) {
 
 #endif  // !defined(QT_NO_CSSPARSER)
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+#if !defined(QT_NO_CSSPARSER)
+#include <QtCore/qlist.h>
+
+//  QCss::Selector::Selector()
+extern "C" Q_DECL_EXPORT
+QCss::Selector *ritual_ZN4QCss8SelectorC1Ev() {
+  return new QCss::Selector();
+}
+
+//  QCss::Selector::Selector(const QCss::Selector &other)
+extern "C" Q_DECL_EXPORT
+QCss::Selector *ritual_ZN4QCss8SelectorC1ERKS0_(
+    const QCss::Selector *other) {
+  return new QCss::Selector(*other);
+}
+
+//  reads the data member QList<BasicSelector> QCss::Selector::basicSelectors
+extern "C" Q_DECL_EXPORT
+QList<QCss::BasicSelector> *ritual_get_4QCss8Selector14basicSelectors(
+    QCss::Selector *self) {
+  return &self->basicSelectors;
+}
+
+//  writes the data member QList<BasicSelector>
+//      QCss::Selector::basicSelectors
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss8Selector14basicSelectors(
+    QCss::Selector *self,
+    const QList<QCss::BasicSelector> *value) {
+  self->basicSelectors = *value;
+}
+
+//  QList<QCss::Selector>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QCss::Selector> *ritual_list_make_QCss__Selector() {
+  return new QList<QCss::Selector>();
+}
+
+//  void QList<QCss::Selector>::append(const QCss::Selector &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QCss__Selector(
+    QList<QCss::Selector> *self,
+    const QCss::Selector *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QCss::Selector>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QCss__Selector(
+    const QList<QCss::Selector> *self) {
+  return self->size();
+}
+
+//  const QCss::Selector &QList<QCss::Selector>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QCss::Selector *ritual_list_at_QCss__Selector(
+    const QList<QCss::Selector> *self,
+    long long index) {
+  return new QCss::Selector(self->at(index));
+}
+
+//  QList<QCss::Selector>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QCss__Selector(QList<QCss::Selector> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_CSSPARSER)
+#endif  // QT_CONFIG(cssparser)

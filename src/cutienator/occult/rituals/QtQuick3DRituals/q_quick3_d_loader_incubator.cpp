@@ -86,3 +86,22 @@ void ritual_own_ZN23QQuick3DLoaderIncubator15setInitialStateEP7QObject(
   static_cast<OwnQQuick3DLoaderIncubator *>(self)->OwnQQuick3DLoaderIncubator::setInitialState(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DLoader * QQuick3DLoaderIncubator::m_loader
+extern "C" Q_DECL_EXPORT
+QQuick3DLoader *ritual_get_23QQuick3DLoaderIncubator8m_loader(
+    QQuick3DLoaderIncubator *self) {
+  return self->m_loader;
+}
+
+//  writes the data member QQuick3DLoader * QQuick3DLoaderIncubator::m_loader
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DLoaderIncubator8m_loader(
+    QQuick3DLoaderIncubator *self,
+    QQuick3DLoader *value) {
+  self->m_loader = value;
+}

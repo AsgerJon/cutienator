@@ -11,11 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -49,7 +51,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFont that has a ritual and that Python can call so
-  far, 81 names in all: 'swap', 'family', 'setFamily', 'families',
+  far, 83 names in all: 'swap', 'family', 'setFamily', 'families',
   'setFamilies', 'styleName', 'setStyleName', 'pointSize', 'setPointSize',
   'pointSizeF', 'setPointSizeF', 'pixelSize', 'setPixelSize', 'weight',
   'setWeight', 'bold', 'setBold', 'setStyle', 'style', 'italic', 'setItalic',
@@ -60,15 +62,17 @@ class QFont(CuteMixin, metaclass=MetaCute):
   'setLetterSpacing', 'wordSpacing', 'setWordSpacing', 'setCapitalization',
   'capitalization', 'setHintingPreference', 'hintingPreference',
   'setFeature', 'unsetFeature', 'featureValue', 'isFeatureSet',
-  'clearFeatures', 'setVariableAxis', 'unsetVariableAxis',
+  'featureTags', 'clearFeatures', 'setVariableAxis', 'unsetVariableAxis',
   'isVariableAxisSet', 'variableAxisValue', 'clearVariableAxes',
-  'exactMatch', '__eq__', '__ne__', '__lt__', 'isCopyOf', 'key', 'toString',
-  'fromString', 'substitute', 'substitutes', 'substitutions',
-  'insertSubstitution', 'insertSubstitutions', 'removeSubstitutions',
-  'initialize', 'cleanup', 'cacheStatistics', 'defaultFamily', 'resolve',
-  'resolveMask', 'setResolveMask', 'setLegacyWeight', 'legacyWeight',
-  'detach', '__rlshift__'. It can be made from Python, in 6 ways; see
-  '__init__'.
+  'variableAxisTags', 'exactMatch', '__eq__', '__ne__', '__lt__', 'isCopyOf',
+  'key', 'toString', 'fromString', 'substitute', 'substitutes',
+  'substitutions', 'insertSubstitution', 'insertSubstitutions',
+  'removeSubstitutions', 'initialize', 'cleanup', 'cacheStatistics',
+  'defaultFamily', 'resolve', 'resolveMask', 'setResolveMask',
+  'setLegacyWeight', 'legacyWeight', 'detach', '__rlshift__'. It can be made
+  from Python, in 6 ways; see '__init__'. The data members of Qt's QFont that
+  Python can read are attributes, 1 in all: 'resolve_mask'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,10 +81,6 @@ class QFont(CuteMixin, metaclass=MetaCute):
     over yet.
   - Qt's 'QFont::~QFont()': the destructor: Python removes its C++ QFont by
     it, and has no other use for it.
-  - Qt's 'QList<Tag> QFont::featureTags() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'QList<Tag> QFont::variableAxisTags() const': gives a type Python
-    has no way to take yet.
   - Qt's 'QFont &QFont::operator=(const QFont &a0)': assignment: Python binds
     a name and has no operator for it.
   - Qt's 'QVariant QFont::operator QVariant() const': an operator Python has
@@ -106,9 +106,6 @@ class QFont(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QFont back gives a copy the ritual made for Python,
     in a new cute QFont.
-  - Each name of Qt's QFont that has no cute function yet, 'featureTags',
-    'variableAxisTags', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QFont, each a class in here as in C++, and
@@ -263,7 +260,9 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Every function of Qt's QFont::Tag that has a ritual and that Python can
     call so far, 10 names in all: 'isValid', 'value', 'toString',
     '__rlshift__', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-    '__ge__'. It can be made from Python, in 1 way; see '__init__'.
+    '__ge__'. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QFont::Tag that Python can read are attributes, 1 in all:
+    'm_value'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -280,7 +279,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     What has no ritual
     ------------------
 
-    1 of the 17 functions Qt declares: 1 a template.
+    1 of the 18 functions Qt declares: 1 a template.
 
     What to expect
     --------------
@@ -327,12 +326,26 @@ class QFont(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFont::Tag, each read and written by rituals
+    #  of its own. A member that is a value of a class is read in place: what
+    #  reading it gives stands for the member itself, so a change made
+    #  through it changes this object, as in C++. One that cannot be changed
+    #  has no function writing it, and writing it is refused.
+    m_value = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_value.GET
+    def _getM_value(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QFont::Tag::m_value'.
+      """
+      #  reads the data member quint32 QFont::Tag::m_value
+      return self.uglySide.call('ritual_get_5QFont3Tag7m_value')
 
     def isValid(self) -> bool:
       """
@@ -373,6 +386,17 @@ class QFont(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_value.SET
+    def _setM_value(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QFont::Tag::m_value'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_value', value, int)
+      #  writes the data member quint32 QFont::Tag::m_value
+      self.uglySide.call('ritual_set_5QFont3Tag7m_value', value)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,6 +404,17 @@ class QFont(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Tag:
+      """
+      Gives a new QFont::Tag made by Qt's copy constructor: a C++ QFont::Tag
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QFont.Tag(self)
+
+    def __deepcopy__(self, memo: dict) -> Tag:
+      """As '__copy__': C++ copies a QFont::Tag whole."""
+      return QFont.Tag(self)
 
     @overload(QDataStream)
     def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
@@ -644,6 +679,26 @@ class QFont(CuteMixin, metaclass=MetaCute):
           'ritual_ZN5QFont3TagC1Ev',
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QFont.Tag) -> None:
+      """
+      Notes what was given, for Qt's 'QFont::Tag::Tag(const QFont::Tag
+      &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qfont-tag.html#Tag
+
+      Parameters
+      ----------
+
+      other : QFont.Tag
+        Passed on as a value: Qt reads the C++ QFont::Tag, which stays
+        Python's own.
+      """
+      #  QFont::Tag::Tag(const QFont::Tag &other)
+      self._noteCreation(QFont.Tag, lambda: Rituals.call(
+          'ritual_ZN5QFont3TagC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -685,6 +740,18 @@ class QFont(CuteMixin, metaclass=MetaCute):
           "'QFont.Tag.fromValue' has no cute function yet. Qt's "
           "'std::optional<Tag> QFont::Tag::fromValue(quint32 value)': gives "
           "a type Python has no way to take yet.")
+
+  #  Qt's 'QList<QFont::Tag>': the list of QFont::Tag, which 'QList[Tag]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QFont::Tag.
+  QList.createKind(
+      Tag, 'value',
+      make='ritual_list_make_QFont__Tag',
+      add='ritual_list_add_QFont__Tag',
+      size='ritual_list_size_QFont__Tag',
+      at='ritual_list_at_QFont__Tag',
+      drop='ritual_list_drop_QFont__Tag',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -882,12 +949,26 @@ class QFont(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFont, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  resolve_mask = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @resolve_mask.GET
+  def _getResolve_mask(self) -> int:
+    """
+    Reads Qt's data member 'uint QFont::resolve_mask'.
+    """
+    #  reads the data member uint QFont::resolve_mask
+    return self.uglySide.call('ritual_get_5QFont12resolve_mask')
 
   def family(self) -> str:
     """
@@ -1216,6 +1297,22 @@ class QFont(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK5QFont12isFeatureSetENS_3TagE', self._valueOf(tag),
     )
 
+  def featureTags(self) -> QList[Tag]:
+    """
+    Calls Qt's 'QList<Tag> QFont::featureTags() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfont.html#featureTags
+
+    Returns
+    -------
+
+    QList[Tag]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Tag> QFont::featureTags() const
+    address = self.uglySide.call('ritual_ZNK5QFont11featureTagsEv')
+    return QList[QFont.Tag]._cuteOwning(address)
+
   @overload(Tag)
   def isVariableAxisSet(self, tag: Tag) -> bool:
     """
@@ -1253,6 +1350,22 @@ class QFont(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK5QFont17variableAxisValueENS_3TagE', self._valueOf(tag),
     )
+
+  def variableAxisTags(self) -> QList[Tag]:
+    """
+    Calls Qt's 'QList<Tag> QFont::variableAxisTags() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfont.html#variableAxisTags
+
+    Returns
+    -------
+
+    QList[Tag]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Tag> QFont::variableAxisTags() const
+    address = self.uglySide.call('ritual_ZNK5QFont16variableAxisTagsEv')
+    return QList[QFont.Tag]._cuteOwning(address)
 
   def exactMatch(self) -> bool:
     """
@@ -1372,6 +1485,17 @@ class QFont(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @resolve_mask.SET
+  def _setResolve_mask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFont::resolve_mask'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('resolve_mask', value, int)
+    #  writes the data member uint QFont::resolve_mask
+    self.uglySide.call('ritual_set_5QFont12resolve_mask', value)
 
   @overload(str)
   def setFamily(self, family: str) -> None:
@@ -1846,6 +1970,17 @@ class QFont(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFont:
+    """
+    Gives a new QFont made by Qt's copy constructor: a C++ QFont of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QFont(self)
+
+  def __deepcopy__(self, memo: dict) -> QFont:
+    """As '__copy__': C++ copies a QFont whole."""
+    return QFont(self)
+
   @overload(THIS)
   def __eq__(self, f: QFont) -> bool:
     """
@@ -2266,25 +2401,3 @@ class QFont(CuteMixin, metaclass=MetaCute):
     """
     #  void QFont::detach()
     self.uglySide.call('ritual_ZN5QFont6detachEv')
-
-  @staticmethod
-  def featureTags(*__, **_) -> Never:
-    """
-    Qt's 'QList<Tag> QFont::featureTags() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFont.featureTags' has no cute function yet. Qt's 'QList<Tag> "
-        "QFont::featureTags() const': gives a type Python has no way to "
-        "take yet.")
-
-  @staticmethod
-  def variableAxisTags(*__, **_) -> Never:
-    """
-    Qt's 'QList<Tag> QFont::variableAxisTags() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFont.variableAxisTags' has no cute function yet. Qt's "
-        "'QList<Tag> QFont::variableAxisTags() const': gives a type Python "
-        "has no way to take yet.")

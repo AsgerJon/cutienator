@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QRhiTextureRenderTarget(QRhiRenderTarget):
   Every function of Qt's QRhiTextureRenderTarget that has a ritual and that
   Python can call so far, 7 names in all: 'resourceType', 'description',
   'setDescription', 'flags', 'setFlags', 'newCompatibleRenderPassDescriptor',
-  'create'. It can be made from Python, in 1 way; see '__init__'.
+  'create'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QRhiTextureRenderTarget that Python can read are
+  attributes, 2 in all: 'm_desc', 'm_flags'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -117,12 +121,46 @@ class QRhiTextureRenderTarget(QRhiRenderTarget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiTextureRenderTarget, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_desc = Field()
+  m_flags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_desc.GET
+  def _getM_desc(self) -> QRhiTextureRenderTargetDescription:
+    """
+    Reads Qt's data member 'QRhiTextureRenderTargetDescription
+    QRhiTextureRenderTarget::m_desc' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QRhiTextureRenderTarget. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRhiTextureRenderTargetDescription
+    #      QRhiTextureRenderTarget::m_desc
+    address = self.uglySide.call(
+        'ritual_get_23QRhiTextureRenderTarget6m_desc',
+    )
+    from . import QRhiTextureRenderTargetDescription
+    return QRhiTextureRenderTargetDescription._cuteInside(address, self)
+
+  @m_flags.GET
+  def _getM_flags(self) -> Flags:
+    """
+    Reads Qt's data member 'QRhiTextureRenderTarget::Flags
+    QRhiTextureRenderTarget::m_flags'.
+    """
+    #  reads the data member Flags QRhiTextureRenderTarget::m_flags
+    return QRhiTextureRenderTarget.Flags(self.uglySide.call(
+        'ritual_get_23QRhiTextureRenderTarget7m_flags',
+    ))
 
   def resourceType(self) -> QRhiResource.Type:
     """
@@ -189,6 +227,37 @@ class QRhiTextureRenderTarget(QRhiRenderTarget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_desc.SET
+  def _setM_desc(self, value: QRhiTextureRenderTargetDescription) -> None:
+    """
+    Writes Qt's data member 'QRhiTextureRenderTargetDescription
+    QRhiTextureRenderTarget::m_desc'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRhiTextureRenderTargetDescription
+    if not isinstance(value, QRhiTextureRenderTargetDescription):
+      raise TypeException(
+          'm_desc', value, QRhiTextureRenderTargetDescription)
+    #  writes the data member QRhiTextureRenderTargetDescription
+    #      QRhiTextureRenderTarget::m_desc
+    self.uglySide.call(
+        'ritual_set_23QRhiTextureRenderTarget6m_desc', self._valueOf(value),
+    )
+
+  @m_flags.SET
+  def _setM_flags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QRhiTextureRenderTarget::Flags
+    QRhiTextureRenderTarget::m_flags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiTextureRenderTarget.Flags):
+      raise TypeException('m_flags', value, QRhiTextureRenderTarget.Flags)
+    #  writes the data member Flags QRhiTextureRenderTarget::m_flags
+    self.uglySide.call(
+        'ritual_set_23QRhiTextureRenderTarget7m_flags', value.value,
+    )
 
   @overload(QRhiTextureRenderTargetDescription)
   def setDescription(self, desc: QRhiTextureRenderTargetDescription) -> None:

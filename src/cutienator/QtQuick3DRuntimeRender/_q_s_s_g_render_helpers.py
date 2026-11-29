@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
@@ -31,8 +32,8 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGRenderHelpers yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QSSGRenderHelpers yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,6 +137,18 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRenderHelpers:
+    """
+    Gives a new QSSGRenderHelpers made by Qt's copy constructor: a C++
+    QSSGRenderHelpers of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGRenderHelpers(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRenderHelpers:
+    """As '__copy__': C++ copies a QSSGRenderHelpers whole."""
+    return QSSGRenderHelpers(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +165,28 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderHelpers::QSSGRenderHelpers()
     self._noteCreation(QSSGRenderHelpers, lambda: Rituals.call(
         'ritual_ZN17QSSGRenderHelpersC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRenderHelpers) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderHelpers::QSSGRenderHelpers(const QSSGRenderHelpers &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderhelpers.html#QSSGRenderHelpers
+
+    Parameters
+    ----------
+
+    other : QSSGRenderHelpers
+      Passed on as a value: Qt reads the C++ QSSGRenderHelpers, which stays
+      Python's own.
+    """
+    #  QSSGRenderHelpers::QSSGRenderHelpers(const QSSGRenderHelpers &other)
+    self._noteCreation(QSSGRenderHelpers, lambda: Rituals.call(
+        'ritual_ZN17QSSGRenderHelpersC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

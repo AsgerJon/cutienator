@@ -82,3 +82,32 @@ void ritual_ZN10QQuickItem19UpdatePaintNodeDataD1Ev(
     QQuickItem::UpdatePaintNodeData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickItem::UpdatePaintNodeData::UpdatePaintNodeData(const
+//      QQuickItem::UpdatePaintNodeData &other)
+extern "C" Q_DECL_EXPORT
+QQuickItem::UpdatePaintNodeData *ritual_ZN10QQuickItem19UpdatePaintNodeDataC1ERKS0_(
+    const QQuickItem::UpdatePaintNodeData *other) {
+  return new QQuickItem::UpdatePaintNodeData(*other);
+}
+
+//  reads the data member QSGTransformNode *
+//      QQuickItem::UpdatePaintNodeData::transformNode
+extern "C" Q_DECL_EXPORT
+QSGTransformNode *ritual_get_10QQuickItem19UpdatePaintNodeData13transformNode(
+    QQuickItem::UpdatePaintNodeData *self) {
+  return self->transformNode;
+}
+
+//  writes the data member QSGTransformNode *
+//      QQuickItem::UpdatePaintNodeData::transformNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickItem19UpdatePaintNodeData13transformNode(
+    QQuickItem::UpdatePaintNodeData *self,
+    QSGTransformNode *value) {
+  self->transformNode = value;
+}

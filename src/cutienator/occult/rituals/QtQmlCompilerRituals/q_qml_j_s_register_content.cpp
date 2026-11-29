@@ -385,3 +385,32 @@ void ritual_drop_QQmlJSRegisterContent__QQmlJSScope_ConstPtr(
     QQmlJSScope::ConstPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSRegisterContent::QQmlJSRegisterContent(const QQmlJSRegisterContent
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSRegisterContent *ritual_ZN21QQmlJSRegisterContentC1ERKS_(
+    const QQmlJSRegisterContent *other) {
+  return new QQmlJSRegisterContent(*other);
+}
+
+//  reads the data member QQmlJSRegisterContentPrivate *
+//      QQmlJSRegisterContent::d
+extern "C" Q_DECL_EXPORT
+QQmlJSRegisterContentPrivate *ritual_get_21QQmlJSRegisterContent1d(
+    QQmlJSRegisterContent *self) {
+  return self->d;
+}
+
+//  writes the data member QQmlJSRegisterContentPrivate *
+//      QQmlJSRegisterContent::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlJSRegisterContent1d(
+    QQmlJSRegisterContent *self,
+    QQmlJSRegisterContentPrivate *value) {
+  self->d = value;
+}

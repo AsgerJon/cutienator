@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QDnsRecordPrivate
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
+from . import QDnsRecordPrivate, QDnsTlsAssociationRecord
 
 
 class QDnsTlsAssociationRecordPrivate(QDnsRecordPrivate):
@@ -35,9 +41,11 @@ class QDnsTlsAssociationRecordPrivate(QDnsRecordPrivate):
   What exists
   -----------
 
-  No function of Qt's QDnsTlsAssociationRecordPrivate yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QDnsTlsAssociationRecordPrivate yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QDnsTlsAssociationRecordPrivate that Python can read are attributes, 4 in
+  all: 'usage', 'selector', 'matchType', 'value'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +91,15 @@ class QDnsTlsAssociationRecordPrivate(QDnsRecordPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDnsTlsAssociationRecordPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  usage = Field()
+  selector = Field()
+  matchType = Field()
+  value = Field()
 
   #  Virtual Variables
 
@@ -90,9 +107,134 @@ class QDnsTlsAssociationRecordPrivate(QDnsRecordPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @usage.GET
+  def _getUsage(self) -> QDnsTlsAssociationRecord.CertificateUsage:
+    """
+    Reads Qt's data member 'QDnsTlsAssociationRecord::CertificateUsage
+    QDnsTlsAssociationRecordPrivate::usage'.
+    """
+    #  reads the data member QDnsTlsAssociationRecord::CertificateUsage
+    #      QDnsTlsAssociationRecordPrivate::usage
+    return QDnsTlsAssociationRecord.CertificateUsage(self.uglySide.call(
+        'ritual_get_31QDnsTlsAssociationRecordPrivate5usage',
+    ))
+
+  @selector.GET
+  def _getSelector(self) -> QDnsTlsAssociationRecord.Selector:
+    """
+    Reads Qt's data member 'QDnsTlsAssociationRecord::Selector
+    QDnsTlsAssociationRecordPrivate::selector'.
+    """
+    #  reads the data member QDnsTlsAssociationRecord::Selector
+    #      QDnsTlsAssociationRecordPrivate::selector
+    return QDnsTlsAssociationRecord.Selector(self.uglySide.call(
+        'ritual_get_31QDnsTlsAssociationRecordPrivate8selector',
+    ))
+
+  @matchType.GET
+  def _getMatchType(self) -> QDnsTlsAssociationRecord.MatchingType:
+    """
+    Reads Qt's data member 'QDnsTlsAssociationRecord::MatchingType
+    QDnsTlsAssociationRecordPrivate::matchType'.
+    """
+    #  reads the data member QDnsTlsAssociationRecord::MatchingType
+    #      QDnsTlsAssociationRecordPrivate::matchType
+    return QDnsTlsAssociationRecord.MatchingType(self.uglySide.call(
+        'ritual_get_31QDnsTlsAssociationRecordPrivate9matchType',
+    ))
+
+  @value.GET
+  def _getValue(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QDnsTlsAssociationRecordPrivate::value' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDnsTlsAssociationRecordPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      QDnsTlsAssociationRecordPrivate::value
+    address = self.uglySide.call(
+        'ritual_get_31QDnsTlsAssociationRecordPrivate5value',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @usage.SET
+  def _setUsage(
+      self,
+      value: QDnsTlsAssociationRecord.CertificateUsage,
+  ) -> None:
+    """
+    Writes Qt's data member 'QDnsTlsAssociationRecord::CertificateUsage
+    QDnsTlsAssociationRecordPrivate::usage'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDnsTlsAssociationRecord.CertificateUsage):
+      raise TypeException(
+          'usage', value, QDnsTlsAssociationRecord.CertificateUsage)
+    #  writes the data member QDnsTlsAssociationRecord::CertificateUsage
+    #      QDnsTlsAssociationRecordPrivate::usage
+    self.uglySide.call(
+        'ritual_set_31QDnsTlsAssociationRecordPrivate5usage', value.value,
+    )
+
+  @selector.SET
+  def _setSelector(self, value: QDnsTlsAssociationRecord.Selector) -> None:
+    """
+    Writes Qt's data member 'QDnsTlsAssociationRecord::Selector
+    QDnsTlsAssociationRecordPrivate::selector'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDnsTlsAssociationRecord.Selector):
+      raise TypeException(
+          'selector', value, QDnsTlsAssociationRecord.Selector)
+    #  writes the data member QDnsTlsAssociationRecord::Selector
+    #      QDnsTlsAssociationRecordPrivate::selector
+    self.uglySide.call(
+        'ritual_set_31QDnsTlsAssociationRecordPrivate8selector', value.value,
+    )
+
+  @matchType.SET
+  def _setMatchType(
+      self,
+      value: QDnsTlsAssociationRecord.MatchingType,
+  ) -> None:
+    """
+    Writes Qt's data member 'QDnsTlsAssociationRecord::MatchingType
+    QDnsTlsAssociationRecordPrivate::matchType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDnsTlsAssociationRecord.MatchingType):
+      raise TypeException(
+          'matchType', value, QDnsTlsAssociationRecord.MatchingType)
+    #  writes the data member QDnsTlsAssociationRecord::MatchingType
+    #      QDnsTlsAssociationRecordPrivate::matchType
+    self.uglySide.call(
+        'ritual_set_31QDnsTlsAssociationRecordPrivate9matchType',
+        value.value,
+    )
+
+  @value.SET
+  def _setValue(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QDnsTlsAssociationRecordPrivate::value'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('value', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QDnsTlsAssociationRecordPrivate::value
+    self.uglySide.call(
+        'ritual_set_31QDnsTlsAssociationRecordPrivate5value',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,9 +244,61 @@ class QDnsTlsAssociationRecordPrivate(QDnsRecordPrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDnsTlsAssociationRecordPrivate:
+    """
+    Gives a new QDnsTlsAssociationRecordPrivate made by Qt's copy
+    constructor: a C++ QDnsTlsAssociationRecordPrivate of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QDnsTlsAssociationRecordPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QDnsTlsAssociationRecordPrivate:
+    """As '__copy__': C++ copies a QDnsTlsAssociationRecordPrivate whole."""
+    return QDnsTlsAssociationRecordPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDnsTlsAssociationRecordPrivate::QDnsTlsAssociationRecordPrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdnstlsassociationrecordprivate.html
+    """
+    #  QDnsTlsAssociationRecordPrivate::QDnsTlsAssociationRecordPrivate()
+    self._noteCreation(QDnsTlsAssociationRecordPrivate, lambda: Rituals.call(
+        'ritual_ZN31QDnsTlsAssociationRecordPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDnsTlsAssociationRecordPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDnsTlsAssociationRecordPrivate::QDnsTlsAssociationRecordPrivate(const
+    QDnsTlsAssociationRecordPrivate &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdnstlsassociationrecordprivate.html
+
+    Parameters
+    ----------
+
+    other : QDnsTlsAssociationRecordPrivate
+      Passed on as a value: Qt reads the C++ QDnsTlsAssociationRecordPrivate,
+      which stays Python's own.
+    """
+    #  QDnsTlsAssociationRecordPrivate::QDnsTlsAssociationRecordPrivate(const
+    #      QDnsTlsAssociationRecordPrivate &other)
+    self._noteCreation(QDnsTlsAssociationRecordPrivate, lambda: Rituals.call(
+        'ritual_ZN31QDnsTlsAssociationRecordPrivateC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

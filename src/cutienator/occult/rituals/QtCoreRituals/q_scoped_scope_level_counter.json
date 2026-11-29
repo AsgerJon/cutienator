@@ -8,6 +8,13 @@
     "ritual_ZN24QScopedScopeLevelCounterC1EP11QThreadData": [
       "address", "address"
     ],
-    "ritual_ZN24QScopedScopeLevelCounterD1Ev": ["nothing", "address"]
+    "ritual_ZN24QScopedScopeLevelCounterD1Ev": ["nothing", "address"],
+    "ritual_ZN24QScopedScopeLevelCounterC1ERKS_": ["address", "address"],
+    "ritual_get_24QScopedScopeLevelCounter10threadData": [
+      "address", "address"
+    ],
+    "ritual_set_24QScopedScopeLevelCounter10threadData": [
+      "nothing", "address", "address"
+    ]
   }
 }

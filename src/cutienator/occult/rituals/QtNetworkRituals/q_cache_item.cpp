@@ -145,3 +145,40 @@ bool ritual_ZNK10QCacheItem11canCompressEv(const QCacheItem *self) {
 
 #endif  // QT_CONFIG(networkdiskcache)
 #endif  // QT_CONFIG(networkdiskcache)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(networkdiskcache)
+#if QT_CONFIG(networkdiskcache)
+#include <QtNetwork/qabstractnetworkcache.h>
+
+//  reads the data member QNetworkCacheMetaData QCacheItem::metaData
+extern "C" Q_DECL_EXPORT
+QNetworkCacheMetaData *ritual_get_10QCacheItem8metaData(QCacheItem *self) {
+  return &self->metaData;
+}
+
+//  writes the data member QNetworkCacheMetaData QCacheItem::metaData
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QCacheItem8metaData(
+    QCacheItem *self,
+    const QNetworkCacheMetaData *value) {
+  self->metaData = *value;
+}
+
+//  reads the data member QSaveFile * QCacheItem::file
+extern "C" Q_DECL_EXPORT
+QSaveFile *ritual_get_10QCacheItem4file(QCacheItem *self) {
+  return self->file;
+}
+
+//  writes the data member QSaveFile * QCacheItem::file
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QCacheItem4file(QCacheItem *self, QSaveFile *value) {
+  self->file = value;
+}
+
+#endif  // QT_CONFIG(networkdiskcache)
+#endif  // QT_CONFIG(networkdiskcache)

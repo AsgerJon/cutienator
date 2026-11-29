@@ -10,15 +10,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,15 +43,16 @@ class QModbusDeviceIdentification(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QModbusDeviceIdentification that has a ritual and
-  that Python can call so far, 8 names in all: 'isValid', 'remove',
-  'contains', 'insert', 'value', 'conformityLevel', 'setConformityLevel',
-  'fromByteArray'. It can be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 9 names in all: 'isValid', 'objectIds',
+  'remove', 'contains', 'insert', 'value', 'conformityLevel',
+  'setConformityLevel', 'fromByteArray'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QModbusDeviceIdentification
+  that Python can read are attributes, 2 in all: 'm_objects',
+  'm_conformityLevel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QList<int> QModbusDeviceIdentification::objectIds() const': gives a
-    type Python has no way to take yet.
   - Qt's 'QModbusDeviceIdentification::~QModbusDeviceIdentification()': the
     destructor: Python removes its C++ QModbusDeviceIdentification by it, and
     has no other use for it.
@@ -66,9 +69,6 @@ class QModbusDeviceIdentification(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QModbusDeviceIdentification back gives a copy the
     ritual made for Python, in a new cute QModbusDeviceIdentification.
-  - Each name of Qt's QModbusDeviceIdentification that has no cute function
-    yet, 'objectIds', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QModbusDeviceIdentification, each a class in
@@ -171,12 +171,47 @@ class QModbusDeviceIdentification(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QModbusDeviceIdentification, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_objects = Field()
+  m_conformityLevel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_objects.GET
+  def _getM_objects(self) -> QMap[int, QByteArray]:
+    """
+    Reads Qt's data member 'QMap<int, QByteArray>
+    QModbusDeviceIdentification::m_objects' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QModbusDeviceIdentification. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<int, QByteArray>
+    #      QModbusDeviceIdentification::m_objects
+    address = self.uglySide.call(
+        'ritual_get_27QModbusDeviceIdentification9m_objects',
+    )
+    from ..QtCore import QByteArray
+    return QMap[int, QByteArray]._cuteInside(address, self)
+
+  @m_conformityLevel.GET
+  def _getM_conformityLevel(self) -> ConformityLevel:
+    """
+    Reads Qt's data member 'QModbusDeviceIdentification::ConformityLevel
+    QModbusDeviceIdentification::m_conformityLevel'.
+    """
+    #  reads the data member ConformityLevel
+    #      QModbusDeviceIdentification::m_conformityLevel
+    return QModbusDeviceIdentification.ConformityLevel(self.uglySide.call(
+        'ritual_get_27QModbusDeviceIdentification17m_conformityLevel',
+    ))
 
   def isValid(self) -> bool:
     """
@@ -189,6 +224,25 @@ class QModbusDeviceIdentification(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK27QModbusDeviceIdentification7isValidEv',
     )
+
+  def objectIds(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QModbusDeviceIdentification::objectIds() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusdeviceidentification.html#objectIds
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QModbusDeviceIdentification::objectIds() const
+    address = self.uglySide.call(
+        'ritual_ZNK27QModbusDeviceIdentification9objectIdsEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   @overload(int)
   def contains(self, objectId: int) -> bool:
@@ -263,6 +317,42 @@ class QModbusDeviceIdentification(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_objects.SET
+  def _setM_objects(self, value: QMap[int, QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QMap<int, QByteArray>
+    QModbusDeviceIdentification::m_objects'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QMap[int, QByteArray](value)
+    if not isinstance(value, QMap[int, QByteArray]):
+      raise TypeException('m_objects', value, QMap[int, QByteArray])
+    #  writes the data member QMap<int, QByteArray>
+    #      QModbusDeviceIdentification::m_objects
+    self.uglySide.call(
+        'ritual_set_27QModbusDeviceIdentification9m_objects',
+        self._valueOf(value),
+    )
+
+  @m_conformityLevel.SET
+  def _setM_conformityLevel(self, value: ConformityLevel) -> None:
+    """
+    Writes Qt's data member 'QModbusDeviceIdentification::ConformityLevel
+    QModbusDeviceIdentification::m_conformityLevel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QModbusDeviceIdentification.ConformityLevel):
+      raise TypeException(
+          'm_conformityLevel', value, QModbusDeviceIdentification.ConformityLevel)
+    #  writes the data member ConformityLevel
+    #      QModbusDeviceIdentification::m_conformityLevel
+    self.uglySide.call(
+        'ritual_set_27QModbusDeviceIdentification17m_conformityLevel',
+        value.value,
+    )
+
   @overload(ConformityLevel)
   def setConformityLevel(self, level: ConformityLevel) -> None:
     """
@@ -294,6 +384,18 @@ class QModbusDeviceIdentification(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QModbusDeviceIdentification:
+    """
+    Gives a new QModbusDeviceIdentification made by Qt's copy constructor: a
+    C++ QModbusDeviceIdentification of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QModbusDeviceIdentification(self)
+
+  def __deepcopy__(self, memo: dict) -> QModbusDeviceIdentification:
+    """As '__copy__': C++ copies a QModbusDeviceIdentification whole."""
+    return QModbusDeviceIdentification(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,6 +413,30 @@ class QModbusDeviceIdentification(CuteMixin, metaclass=MetaCute):
     #  QModbusDeviceIdentification::QModbusDeviceIdentification()
     self._noteCreation(QModbusDeviceIdentification, lambda: Rituals.call(
         'ritual_ZN27QModbusDeviceIdentificationC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QModbusDeviceIdentification) -> None:
+    """
+    Notes what was given, for Qt's
+    'QModbusDeviceIdentification::QModbusDeviceIdentification(const
+    QModbusDeviceIdentification &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusdeviceidentification.html
+
+    Parameters
+    ----------
+
+    other : QModbusDeviceIdentification
+      Passed on as a value: Qt reads the C++ QModbusDeviceIdentification,
+      which stays Python's own.
+    """
+    #  QModbusDeviceIdentification::QModbusDeviceIdentification(const
+    #      QModbusDeviceIdentification &other)
+    self._noteCreation(QModbusDeviceIdentification, lambda: Rituals.call(
+        'ritual_ZN27QModbusDeviceIdentificationC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,14 +503,3 @@ class QModbusDeviceIdentification(CuteMixin, metaclass=MetaCute):
         'ritual_ZN27QModbusDeviceIdentification6insertEjRK10QByteArray',
         objectId, self._valueOf(data),
     )
-
-  @staticmethod
-  def objectIds(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QModbusDeviceIdentification::objectIds() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QModbusDeviceIdentification.objectIds' has no cute function yet. "
-        "Qt's 'QList<int> QModbusDeviceIdentification::objectIds() const': "
-        "gives a type Python has no way to take yet.")

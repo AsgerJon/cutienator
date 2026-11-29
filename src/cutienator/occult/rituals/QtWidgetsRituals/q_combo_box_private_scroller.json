@@ -59,6 +59,14 @@
     ],
     "ritual_own_ZN24QComboBoxPrivateScroller10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_24QComboBoxPrivateScroller12sliderAction": ["int", "address"],
+    "ritual_set_24QComboBoxPrivateScroller12sliderAction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QComboBoxPrivateScroller4fast": ["bool", "address"],
+    "ritual_set_24QComboBoxPrivateScroller4fast": [
+      "nothing", "address", "bool"
     ]
   }
 }

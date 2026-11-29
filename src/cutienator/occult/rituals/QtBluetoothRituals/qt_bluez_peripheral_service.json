@@ -19,6 +19,17 @@
     ],
     "ritual_drop_QtBluezPeripheralService__InterfaceList": [
       "nothing", "address"
+    ],
+    "ritual_get_24QtBluezPeripheralService11m_isPrimary": ["bool", "address"],
+    "ritual_get_24QtBluezPeripheralService9m_adaptor": ["address", "address"],
+    "ritual_set_24QtBluezPeripheralService9m_adaptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QtBluezPeripheralService18m_includedServices": [
+      "address", "address"
+    ],
+    "ritual_set_24QtBluezPeripheralService18m_includedServices": [
+      "nothing", "address", "address"
     ]
   }
 }

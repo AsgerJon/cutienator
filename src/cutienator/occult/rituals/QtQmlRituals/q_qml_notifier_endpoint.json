@@ -39,6 +39,33 @@
     ],
     "ritual_ZNK20QQmlNotifierEndpoint16senderAsNotifierEv": [
       "address", "address"
+    ],
+    "ritual_ZN20QQmlNotifierEndpointC1ERKS_": ["address", "address"],
+    "ritual_get_20QQmlNotifierEndpoint4next": ["address", "address"],
+    "ritual_set_20QQmlNotifierEndpoint4next": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlNotifierEndpoint4prev": ["address", "address"],
+    "ritual_set_20QQmlNotifierEndpoint4prev": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlNotifierEndpoint9senderPtr": ["long long", "address"],
+    "ritual_set_20QQmlNotifierEndpoint9senderPtr": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QQmlNotifierEndpoint8callback": ["int", "address"],
+    "ritual_set_20QQmlNotifierEndpoint8callback": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQmlNotifierEndpoint18needsConnectNotify": [
+      "int", "address"
+    ],
+    "ritual_set_20QQmlNotifierEndpoint18needsConnectNotify": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQmlNotifierEndpoint12sourceSignal": ["int", "address"],
+    "ritual_set_20QQmlNotifierEndpoint12sourceSignal": [
+      "nothing", "address", "int"
     ]
   }
 }

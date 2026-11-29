@@ -280,3 +280,75 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST15ExportSpecifier18lastSourceLo
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ExportSpecifier::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ExportSpecifier::identifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15ExportSpecifier15identifierToken(
+    QQmlJS::AST::ExportSpecifier *self) {
+  return &self->identifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ExportSpecifier::identifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ExportSpecifier15identifierToken(
+    QQmlJS::AST::ExportSpecifier *self,
+    const QQmlJS::SourceLocation *value) {
+  self->identifierToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ExportSpecifier::exportedIdentifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15ExportSpecifier23exportedIdentifierToken(
+    QQmlJS::AST::ExportSpecifier *self) {
+  return &self->exportedIdentifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ExportSpecifier::exportedIdentifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ExportSpecifier23exportedIdentifierToken(
+    QQmlJS::AST::ExportSpecifier *self,
+    const QQmlJS::SourceLocation *value) {
+  self->exportedIdentifierToken = *value;
+}
+
+//  reads the data member QStringView
+//      QQmlJS::AST::ExportSpecifier::identifier
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST15ExportSpecifier10identifier(
+    QQmlJS::AST::ExportSpecifier *self) {
+  return new QString(self->identifier.toString());
+}
+
+//  writes the data member QStringView
+//      QQmlJS::AST::ExportSpecifier::identifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ExportSpecifier10identifier(
+    QQmlJS::AST::ExportSpecifier *self,
+    const QString *value) {
+  self->identifier = QStringView(*value);
+}
+
+//  reads the data member QStringView
+//      QQmlJS::AST::ExportSpecifier::exportedIdentifier
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST15ExportSpecifier18exportedIdentifier(
+    QQmlJS::AST::ExportSpecifier *self) {
+  return new QString(self->exportedIdentifier.toString());
+}
+
+//  writes the data member QStringView
+//      QQmlJS::AST::ExportSpecifier::exportedIdentifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ExportSpecifier18exportedIdentifier(
+    QQmlJS::AST::ExportSpecifier *self,
+    const QString *value) {
+  self->exportedIdentifier = QStringView(*value);
+}

@@ -12,7 +12,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -90,7 +92,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   'toJsonObject', 'toJsonArray', 'toJsonDocument', 'toModelIndex',
   'toPersistentModelIndex', 'load', 'save', 'type', 'typeToName',
   'nameToType', 'setValue', 'compare', '__eq__', '__ne__', 'qdebugHelper',
-  'equals'. It can be made from Python, in 38 ways; see '__init__'.
+  'equals'. It can be made from Python, in 38 ways; see '__init__'. The data
+  members of Qt's QVariant that Python can read are attributes, 1 in all:
+  'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -284,8 +288,10 @@ class QVariant(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QVariant::Private that has a ritual and that
     Python can call so far, 3 names in all: 'canUseInternalSpace',
-    'typeInterface', 'type'. It can be made from Python, in 2 ways; see
-    '__init__'.
+    'typeInterface', 'type'. It can be made from Python, in 3 ways; see
+    '__init__'. The data members of Qt's QVariant::Private that Python can
+    read are attributes, 3 in all: 'is_shared', 'is_null', 'packedType'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -298,7 +304,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     What has no ritual
     ------------------
 
-    4 of the 11 functions Qt declares: 4 a template.
+    4 of the 12 functions Qt declares: 4 a template.
 
     What to expect
     --------------
@@ -367,12 +373,44 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QVariant::Private, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    is_shared = Field()
+    is_null = Field()
+    packedType = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @is_shared.GET
+    def _getIs_shared(self) -> int:
+      """
+      Reads Qt's data member 'quintptr QVariant::Private::is_shared'.
+      """
+      #  reads the data member quintptr QVariant::Private::is_shared
+      return self.uglySide.call('ritual_get_8QVariant7Private9is_shared')
+
+    @is_null.GET
+    def _getIs_null(self) -> int:
+      """
+      Reads Qt's data member 'quintptr QVariant::Private::is_null'.
+      """
+      #  reads the data member quintptr QVariant::Private::is_null
+      return self.uglySide.call('ritual_get_8QVariant7Private7is_null')
+
+    @packedType.GET
+    def _getPackedType(self) -> int:
+      """
+      Reads Qt's data member 'quintptr QVariant::Private::packedType'.
+      """
+      #  reads the data member quintptr QVariant::Private::packedType
+      return self.uglySide.call('ritual_get_8QVariant7Private10packedType')
 
     def typeInterface(self) -> Optional[QtPrivate.QMetaTypeInterface]:
       """
@@ -417,6 +455,39 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @is_shared.SET
+    def _setIs_shared(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quintptr QVariant::Private::is_shared'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('is_shared', value, int)
+      #  writes the data member quintptr QVariant::Private::is_shared
+      self.uglySide.call('ritual_set_8QVariant7Private9is_shared', value)
+
+    @is_null.SET
+    def _setIs_null(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quintptr QVariant::Private::is_null'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('is_null', value, int)
+      #  writes the data member quintptr QVariant::Private::is_null
+      self.uglySide.call('ritual_set_8QVariant7Private7is_null', value)
+
+    @packedType.SET
+    def _setPackedType(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quintptr QVariant::Private::packedType'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('packedType', value, int)
+      #  writes the data member quintptr QVariant::Private::packedType
+      self.uglySide.call('ritual_set_8QVariant7Private10packedType', value)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,6 +495,18 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Private:
+      """
+      Gives a new QVariant::Private made by Qt's copy constructor: a C++
+      QVariant::Private of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QVariant.Private(self)
+
+    def __deepcopy__(self, memo: dict) -> Private:
+      """As '__copy__': C++ copies a QVariant::Private whole."""
+      return QVariant.Private(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,6 +550,26 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QVariant.Private, lambda: Rituals.call(
           'ritual_ZN8QVariant7PrivateC1EPKN9QtPrivate18QMetaTypeInterfaceE',
           self._addressOf(iface),
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QVariant.Private) -> None:
+      """
+      Notes what was given, for Qt's 'QVariant::Private::Private(const
+      QVariant::Private &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qvariant-private.html#Private
+
+      Parameters
+      ----------
+
+      other : QVariant.Private
+        Passed on as a value: Qt reads the C++ QVariant::Private, which stays
+        Python's own.
+      """
+      #  QVariant::Private::Private(const QVariant::Private &other)
+      self._noteCreation(QVariant.Private, lambda: Rituals.call(
+          'ritual_ZN8QVariant7PrivateC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -538,7 +641,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     Every function of Qt's QVariant::PrivateShared that has a ritual and that
     Python can call so far, 4 names in all: 'computeOffset',
     'computeAllocationSize', 'create', 'free'. It can be made from Python, in
-    1 way; see '__init__'.
+    2 ways; see '__init__'. The data members of Qt's QVariant::PrivateShared
+    that Python can read are attributes, 2 in all: 'ref', 'offset'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -703,6 +808,14 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QVariant::PrivateShared, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    ref = Field()
+    offset = Field()
 
     #  Virtual Variables
 
@@ -710,9 +823,55 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @ref.GET
+    def _getRef(self) -> QAtomicInt:
+      """
+      Reads Qt's data member 'QAtomicInt QVariant::PrivateShared::ref' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QVariant::PrivateShared. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QAtomicInt QVariant::PrivateShared::ref
+      address = self.uglySide.call('ritual_get_8QVariant13PrivateShared3ref')
+      from . import QAtomicInt
+      return QAtomicInt._cuteInside(address, self)
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int QVariant::PrivateShared::offset'.
+      """
+      #  reads the data member int QVariant::PrivateShared::offset
+      return self.uglySide.call('ritual_get_8QVariant13PrivateShared6offset')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @ref.SET
+    def _setRef(self, value: QAtomicInt) -> None:
+      """
+      Writes Qt's data member 'QAtomicInt QVariant::PrivateShared::ref'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QAtomicInt
+      if not isinstance(value, QAtomicInt):
+        raise TypeException('ref', value, QAtomicInt)
+      #  writes the data member QAtomicInt QVariant::PrivateShared::ref
+      self.uglySide.call(
+          'ritual_set_8QVariant13PrivateShared3ref', self._valueOf(value),
+      )
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QVariant::PrivateShared::offset'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int QVariant::PrivateShared::offset
+      self.uglySide.call('ritual_set_8QVariant13PrivateShared6offset', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -721,6 +880,18 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PrivateShared:
+      """
+      Gives a new QVariant::PrivateShared made by Qt's copy constructor: a
+      C++ QVariant::PrivateShared of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QVariant.PrivateShared(self)
+
+    def __deepcopy__(self, memo: dict) -> PrivateShared:
+      """As '__copy__': C++ copies a QVariant::PrivateShared whole."""
+      return QVariant.PrivateShared(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -739,6 +910,29 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       #  QVariant::PrivateShared::PrivateShared()
       self._noteCreation(QVariant.PrivateShared, lambda: Rituals.call(
           'ritual_ZN8QVariant13PrivateSharedC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QVariant.PrivateShared) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVariant::PrivateShared::PrivateShared(const QVariant::PrivateShared
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvariant-privateshared.html#PrivateShared
+
+      Parameters
+      ----------
+
+      other : QVariant.PrivateShared
+        Passed on as a value: Qt reads the C++ QVariant::PrivateShared, which
+        stays Python's own.
+      """
+      #  QVariant::PrivateShared::PrivateShared(const QVariant::PrivateShared
+      #      &other)
+      self._noteCreation(QVariant.PrivateShared, lambda: Rituals.call(
+          'ritual_ZN8QVariant13PrivateSharedC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -897,12 +1091,29 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVariant, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Private:
+    """
+    Reads Qt's data member 'QVariant::Private QVariant::d' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QVariant. It keeps this object alive while it is held.
+    """
+    #  reads the data member Private QVariant::d
+    address = self.uglySide.call('ritual_get_8QVariant1d')
+    return QVariant.Private._cuteInside(address, self)
 
   def userType(self) -> int:
     """
@@ -1759,6 +1970,17 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: Private) -> None:
+    """
+    Writes Qt's data member 'QVariant::Private QVariant::d'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QVariant.Private):
+      raise TypeException('d', value, QVariant.Private)
+    #  writes the data member Private QVariant::d
+    self.uglySide.call('ritual_set_8QVariant1d', self._valueOf(value))
+
   @overload(THIS)
   def setValue(self, avalue: QVariant) -> None:
     """
@@ -1785,6 +2007,17 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QVariant:
+    """
+    Gives a new QVariant made by Qt's copy constructor: a C++ QVariant of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QVariant(self)
+
+  def __deepcopy__(self, memo: dict) -> QVariant:
+    """As '__copy__': C++ copies a QVariant whole."""
+    return QVariant(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QVariant) -> bool:
@@ -2936,6 +3169,22 @@ QVariantList = QList.createKind(
     size='ritual_list_size_QVariant',
     at='ritual_list_at_QVariant',
     drop='ritual_list_drop_QVariant',
+)
+
+
+#  Qt's 'QHash<int, QVariant>': the QHash from a number to QVariant, which
+#  'QHash[int, QVariant]' gives. It is completed here, in the file of the
+#  class of its values.
+QHash.createKind(
+    int, QVariant, 'value',
+    make='ritual_map_make_QHash_int_QVariant',
+    put='ritual_map_put_QHash_int_QVariant',
+    size='ritual_map_size_QHash_int_QVariant',
+    key='ritual_map_key_QHash_int_QVariant',
+    value='ritual_map_value_QHash_int_QVariant',
+    has='ritual_map_has_QHash_int_QVariant',
+    get='ritual_map_get_QHash_int_QVariant',
+    drop='ritual_map_drop_QHash_int_QVariant',
 )
 
 

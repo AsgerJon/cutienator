@@ -516,3 +516,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QRhi__QList_int(QList<int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRhiImplementation * QRhi::d
+extern "C" Q_DECL_EXPORT
+QRhiImplementation *ritual_get_4QRhi1d(QRhi *self) {
+  return self->d;
+}
+
+//  writes the data member QRhiImplementation * QRhi::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QRhi1d(QRhi *self, QRhiImplementation *value) {
+  self->d = value;
+}

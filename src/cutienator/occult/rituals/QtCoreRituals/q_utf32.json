@@ -11,6 +11,8 @@
     "ritual_ZN6QUtf3218convertFromUnicodeE11QStringViewPN20QStringConverterBase5StateE14DataEndianness": [
       "address", "text", "address", "int"
     ],
-    "ritual_ZN6QUtf32D1Ev": ["nothing", "address"]
+    "ritual_ZN6QUtf32D1Ev": ["nothing", "address"],
+    "ritual_ZN6QUtf32C1Ev": ["address"],
+    "ritual_ZN6QUtf32C1ERKS_": ["address", "address"]
   }
 }

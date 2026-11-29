@@ -14,3 +14,76 @@ void ritual_ZN13Qt3DAnimation9Animation25AnimationCallbackAndValueD1Ev(
     Qt3DAnimation::Animation::AnimationCallbackAndValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+
+//  Qt3DAnimation::Animation::AnimationCallbackAndValue::AnimationCallbackAnd
+//      Value()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::AnimationCallbackAndValue *ritual_ZN13Qt3DAnimation9Animation25AnimationCallbackAndValueC1Ev() {
+  return new Qt3DAnimation::Animation::AnimationCallbackAndValue();
+}
+
+//  Qt3DAnimation::Animation::AnimationCallbackAndValue::AnimationCallbackAnd
+//      Value(const Qt3DAnimation::Animation::AnimationCallbackAndValue
+//      &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::AnimationCallbackAndValue *ritual_ZN13Qt3DAnimation9Animation25AnimationCallbackAndValueC1ERKS1_(
+    const Qt3DAnimation::Animation::AnimationCallbackAndValue *other) {
+  return new Qt3DAnimation::Animation::AnimationCallbackAndValue(*other);
+}
+
+//  reads the data member QAnimationCallback *
+//      Qt3DAnimation::Animation::AnimationCallbackAndValue::callback
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAnimationCallback *ritual_get_13Qt3DAnimation9Animation25AnimationCallbackAndValue8callback(
+    Qt3DAnimation::Animation::AnimationCallbackAndValue *self) {
+  return self->callback;
+}
+
+//  writes the data member QAnimationCallback *
+//      Qt3DAnimation::Animation::AnimationCallbackAndValue::callback
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation25AnimationCallbackAndValue8callback(
+    Qt3DAnimation::Animation::AnimationCallbackAndValue *self,
+    Qt3DAnimation::QAnimationCallback *value) {
+  self->callback = value;
+}
+
+//  reads the data member QAnimationCallback::Flags
+//      Qt3DAnimation::Animation::AnimationCallbackAndValue::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation9Animation25AnimationCallbackAndValue5flags(
+    Qt3DAnimation::Animation::AnimationCallbackAndValue *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member QAnimationCallback::Flags
+//      Qt3DAnimation::Animation::AnimationCallbackAndValue::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation25AnimationCallbackAndValue5flags(
+    Qt3DAnimation::Animation::AnimationCallbackAndValue *self,
+    int value) {
+  self->flags = QFlags<Qt3DAnimation::QAnimationCallback::Flag>::fromInt(value);
+}
+
+//  reads the data member QVariant
+//      Qt3DAnimation::Animation::AnimationCallbackAndValue::value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_13Qt3DAnimation9Animation25AnimationCallbackAndValue5value(
+    Qt3DAnimation::Animation::AnimationCallbackAndValue *self) {
+  return &self->value;
+}
+
+//  writes the data member QVariant
+//      Qt3DAnimation::Animation::AnimationCallbackAndValue::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation25AnimationCallbackAndValue5value(
+    Qt3DAnimation::Animation::AnimationCallbackAndValue *self,
+    const QVariant *value) {
+  self->value = *value;
+}

@@ -36,6 +36,13 @@
     "ritual_list_drop_QMediaMetaData": ["nothing", "address"],
     "ritual_drop_QMediaMetaData__QList_QMediaMetaData_Key": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN14QMediaMetaDataC1Ev": ["address"],
+    "ritual_ZN14QMediaMetaDataC1ERKS_": ["address", "address"],
+    "ritual_list_make_QMediaMetaData__Key": ["address"],
+    "ritual_list_add_QMediaMetaData__Key": ["nothing", "address", "int"],
+    "ritual_list_size_QMediaMetaData__Key": ["long long", "address"],
+    "ritual_list_at_QMediaMetaData__Key": ["int", "address", "long long"],
+    "ritual_list_drop_QMediaMetaData__Key": ["nothing", "address"]
   }
 }

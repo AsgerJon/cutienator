@@ -20,3 +20,21 @@ void ritual_ZN29QRenderSurfaceSelectorForeignD1Ev(
     QRenderSurfaceSelectorForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRenderSurfaceSelectorForeign::QRenderSurfaceSelectorForeign()
+extern "C" Q_DECL_EXPORT
+QRenderSurfaceSelectorForeign *ritual_ZN29QRenderSurfaceSelectorForeignC1Ev() {
+  return new QRenderSurfaceSelectorForeign();
+}
+
+//  QRenderSurfaceSelectorForeign::QRenderSurfaceSelectorForeign(const
+//      QRenderSurfaceSelectorForeign &other)
+extern "C" Q_DECL_EXPORT
+QRenderSurfaceSelectorForeign *ritual_ZN29QRenderSurfaceSelectorForeignC1ERKS_(
+    const QRenderSurfaceSelectorForeign *other) {
+  return new QRenderSurfaceSelectorForeign(*other);
+}

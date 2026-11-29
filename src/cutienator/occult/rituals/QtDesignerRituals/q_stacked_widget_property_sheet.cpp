@@ -93,3 +93,24 @@ bool ritual_own_ZNK27QStackedWidgetPropertySheet9isEnabledEi(
     int index) {
   return self->QStackedWidgetPropertySheet::isEnabled(index);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStackedWidget *
+//      QStackedWidgetPropertySheet::m_stackedWidget
+extern "C" Q_DECL_EXPORT
+QStackedWidget *ritual_get_27QStackedWidgetPropertySheet15m_stackedWidget(
+    QStackedWidgetPropertySheet *self) {
+  return self->m_stackedWidget;
+}
+
+//  writes the data member QStackedWidget *
+//      QStackedWidgetPropertySheet::m_stackedWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QStackedWidgetPropertySheet15m_stackedWidget(
+    QStackedWidgetPropertySheet *self,
+    QStackedWidget *value) {
+  self->m_stackedWidget = value;
+}

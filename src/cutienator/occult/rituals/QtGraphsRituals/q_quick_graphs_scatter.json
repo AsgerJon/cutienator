@@ -372,6 +372,93 @@
     ],
     "ritual_drop_QQuickGraphsScatter__QQmlListProperty_QScatter3DSeries": [
       "nothing", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter15m_changeTracker": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter15m_changeTracker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter14m_changedItems": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter14m_changedItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter25m_recordInsertsAndRemoves": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter25m_recordInsertsAndRemoves": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickGraphsScatter13m_maxItemSize": ["float", "address"],
+    "ritual_set_19QQuickGraphsScatter13m_maxItemSize": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuickGraphsScatter16m_defaultMinSize": [
+      "float", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter16m_defaultMaxSize": [
+      "float", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter12m_itemScaler": ["float", "address"],
+    "ritual_get_19QQuickGraphsScatter12m_pointScale": ["float", "address"],
+    "ritual_set_19QQuickGraphsScatter12m_pointScale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuickGraphsScatter26m_indicatorScaleAdjustment": [
+      "float", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter22m_rangeGradientYHelper": [
+      "float", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter12m_polarGraph": ["bool", "address"],
+    "ritual_set_19QQuickGraphsScatter12m_polarGraph": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickGraphsScatter21m_selectedGradientPos": [
+      "float", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter21m_selectedGradientPos": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuickGraphsScatter14m_selectedItem": [
+      "long long", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter14m_selectedItem": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QQuickGraphsScatter20m_selectedItemSeries": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter20m_selectedItemSeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter10m_selected": ["address", "address"],
+    "ritual_set_19QQuickGraphsScatter10m_selected": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter18m_previousSelected": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter18m_previousSelected": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter21m_optimizationChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter21m_optimizationChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickGraphsScatter15m_dotSizedScale": ["float", "address"],
+    "ritual_set_19QQuickGraphsScatter15m_dotSizedScale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QQuickGraphsScatter21m_selectedSeriesColor": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter21m_selectedSeriesColor": [
+      "nothing", "address", "address"
     ]
   }
 }

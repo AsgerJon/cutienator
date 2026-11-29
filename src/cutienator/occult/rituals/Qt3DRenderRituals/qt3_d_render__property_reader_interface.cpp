@@ -59,3 +59,13 @@ bool ritual_take_Qt3DRender_PropertyReaderInterface(
     void *call) {
   return static_cast<CuteQt3DRender_PropertyReaderInterface *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::PropertyReaderInterface::PropertyReaderInterface()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::PropertyReaderInterface *ritual_ZN10Qt3DRender23PropertyReaderInterfaceC1Ev() {
+  return new CuteQt3DRender_PropertyReaderInterface();
+}

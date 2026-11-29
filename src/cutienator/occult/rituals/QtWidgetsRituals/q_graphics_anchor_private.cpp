@@ -359,3 +359,92 @@ QGraphicsAnchorPrivate *ritual_ZN22QGraphicsAnchorPrivate3getEP15QGraphicsAnchor
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  reads the data member QGraphicsAnchorLayoutPrivate *
+//      QGraphicsAnchorPrivate::layoutPrivate
+extern "C" Q_DECL_EXPORT
+QGraphicsAnchorLayoutPrivate *ritual_get_22QGraphicsAnchorPrivate13layoutPrivate(
+    QGraphicsAnchorPrivate *self) {
+  return self->layoutPrivate;
+}
+
+//  writes the data member QGraphicsAnchorLayoutPrivate *
+//      QGraphicsAnchorPrivate::layoutPrivate
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsAnchorPrivate13layoutPrivate(
+    QGraphicsAnchorPrivate *self,
+    QGraphicsAnchorLayoutPrivate *value) {
+  self->layoutPrivate = value;
+}
+
+//  reads the data member AnchorData * QGraphicsAnchorPrivate::data
+extern "C" Q_DECL_EXPORT
+AnchorData *ritual_get_22QGraphicsAnchorPrivate4data(
+    QGraphicsAnchorPrivate *self) {
+  return self->data;
+}
+
+//  writes the data member AnchorData * QGraphicsAnchorPrivate::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsAnchorPrivate4data(
+    QGraphicsAnchorPrivate *self,
+    AnchorData *value) {
+  self->data = value;
+}
+
+//  reads the data member QSizePolicy::Policy
+//      QGraphicsAnchorPrivate::sizePolicy
+extern "C" Q_DECL_EXPORT
+QSizePolicy::Policy ritual_get_22QGraphicsAnchorPrivate10sizePolicy(
+    QGraphicsAnchorPrivate *self) {
+  return self->sizePolicy;
+}
+
+//  writes the data member QSizePolicy::Policy
+//      QGraphicsAnchorPrivate::sizePolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsAnchorPrivate10sizePolicy(
+    QGraphicsAnchorPrivate *self,
+    QSizePolicy::Policy value) {
+  self->sizePolicy = value;
+}
+
+//  reads the data member qreal QGraphicsAnchorPrivate::preferredSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QGraphicsAnchorPrivate13preferredSize(
+    QGraphicsAnchorPrivate *self) {
+  return self->preferredSize;
+}
+
+//  writes the data member qreal QGraphicsAnchorPrivate::preferredSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsAnchorPrivate13preferredSize(
+    QGraphicsAnchorPrivate *self,
+    qreal value) {
+  self->preferredSize = value;
+}
+
+//  reads the data member uint QGraphicsAnchorPrivate::hasSize
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QGraphicsAnchorPrivate7hasSize(
+    QGraphicsAnchorPrivate *self) {
+  return self->hasSize;
+}
+
+//  writes the data member uint QGraphicsAnchorPrivate::hasSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsAnchorPrivate7hasSize(
+    QGraphicsAnchorPrivate *self,
+    uint value) {
+  self->hasSize = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

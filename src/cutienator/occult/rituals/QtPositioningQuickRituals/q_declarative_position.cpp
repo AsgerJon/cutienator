@@ -831,3 +831,22 @@ void ritual_drop_QDeclarativePosition__QBindable_qreal(
     QBindable<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoPositionInfo QDeclarativePosition::m_info
+extern "C" Q_DECL_EXPORT
+QGeoPositionInfo *ritual_get_20QDeclarativePosition6m_info(
+    QDeclarativePosition *self) {
+  return &self->m_info;
+}
+
+//  writes the data member QGeoPositionInfo QDeclarativePosition::m_info
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDeclarativePosition6m_info(
+    QDeclarativePosition *self,
+    const QGeoPositionInfo *value) {
+  self->m_info = *value;
+}

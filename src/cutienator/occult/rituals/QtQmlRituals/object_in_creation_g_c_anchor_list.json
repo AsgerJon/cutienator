@@ -15,6 +15,13 @@
     "ritual_ZNK28ObjectInCreationGCAnchorList8canTrackEv": [
       "bool", "address"
     ],
-    "ritual_ZN28ObjectInCreationGCAnchorListD1Ev": ["nothing", "address"]
+    "ritual_ZN28ObjectInCreationGCAnchorListD1Ev": ["nothing", "address"],
+    "ritual_ZN28ObjectInCreationGCAnchorListC1ERKS_": ["address", "address"],
+    "ritual_get_28ObjectInCreationGCAnchorList15allocationScope": [
+      "address", "address"
+    ],
+    "ritual_set_28ObjectInCreationGCAnchorList15allocationScope": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,10 @@ class QLegendMarkerPrivate(QObject):
   Python can call so far, 10 names in all: 'metaObject', 'tr', 'item',
   'series', 'relatedObject', 'invalidateLegend', 'invalidateAllItems',
   'updated', 'handleShapeChange', 'q_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QLegendMarkerPrivate that
+  Python can read are attributes, 6 in all: 'm_item', 'm_legend',
+  'm_customLabel', 'm_customBrush', 'm_customPen', 'q_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -174,12 +179,85 @@ class QLegendMarkerPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLegendMarkerPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_item = Field()
+  m_legend = Field()
+  m_customLabel = Field()
+  m_customBrush = Field()
+  m_customPen = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[LegendMarkerItem]:
+    """
+    Reads Qt's data member 'LegendMarkerItem * QLegendMarkerPrivate::m_item'.
+    """
+    #  reads the data member LegendMarkerItem * QLegendMarkerPrivate::m_item
+    address = self.uglySide.call('ritual_get_20QLegendMarkerPrivate6m_item')
+    from . import LegendMarkerItem
+    return LegendMarkerItem._cuteAt(address)
+
+  @m_legend.GET
+  def _getM_legend(self) -> Optional[QLegend]:
+    """
+    Reads Qt's data member 'QLegend * QLegendMarkerPrivate::m_legend'.
+    """
+    #  reads the data member QLegend * QLegendMarkerPrivate::m_legend
+    address = self.uglySide.call(
+        'ritual_get_20QLegendMarkerPrivate8m_legend',
+    )
+    from . import QLegend
+    return QLegend._cuteAt(address)
+
+  @m_customLabel.GET
+  def _getM_customLabel(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLegendMarkerPrivate::m_customLabel'.
+    """
+    #  reads the data member bool QLegendMarkerPrivate::m_customLabel
+    return self.uglySide.call(
+        'ritual_get_20QLegendMarkerPrivate13m_customLabel',
+    )
+
+  @m_customBrush.GET
+  def _getM_customBrush(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLegendMarkerPrivate::m_customBrush'.
+    """
+    #  reads the data member bool QLegendMarkerPrivate::m_customBrush
+    return self.uglySide.call(
+        'ritual_get_20QLegendMarkerPrivate13m_customBrush',
+    )
+
+  @m_customPen.GET
+  def _getM_customPen(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLegendMarkerPrivate::m_customPen'.
+    """
+    #  reads the data member bool QLegendMarkerPrivate::m_customPen
+    return self.uglySide.call(
+        'ritual_get_20QLegendMarkerPrivate11m_customPen',
+    )
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QLegendMarker]:
+    """
+    Reads Qt's data member 'QLegendMarker * QLegendMarkerPrivate::q_ptr'.
+    """
+    #  reads the data member QLegendMarker * QLegendMarkerPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_20QLegendMarkerPrivate5q_ptr')
+    from . import QLegendMarker
+    return QLegendMarker._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -223,6 +301,88 @@ class QLegendMarkerPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.SET
+  def _setM_item(self, value: LegendMarkerItem) -> None:
+    """
+    Writes Qt's data member 'LegendMarkerItem *
+    QLegendMarkerPrivate::m_item'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import LegendMarkerItem
+    if not isinstance(value, (LegendMarkerItem, NoneType)):
+      raise TypeException('m_item', value, LegendMarkerItem, NoneType)
+    #  writes the data member LegendMarkerItem * QLegendMarkerPrivate::m_item
+    self.uglySide.call(
+        'ritual_set_20QLegendMarkerPrivate6m_item', self._addressOf(value),
+    )
+
+  @m_legend.SET
+  def _setM_legend(self, value: QLegend) -> None:
+    """
+    Writes Qt's data member 'QLegend * QLegendMarkerPrivate::m_legend'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLegend
+    if not isinstance(value, (QLegend, NoneType)):
+      raise TypeException('m_legend', value, QLegend, NoneType)
+    #  writes the data member QLegend * QLegendMarkerPrivate::m_legend
+    self.uglySide.call(
+        'ritual_set_20QLegendMarkerPrivate8m_legend', self._addressOf(value),
+    )
+
+  @m_customLabel.SET
+  def _setM_customLabel(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLegendMarkerPrivate::m_customLabel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_customLabel', value, bool)
+    #  writes the data member bool QLegendMarkerPrivate::m_customLabel
+    self.uglySide.call(
+        'ritual_set_20QLegendMarkerPrivate13m_customLabel', value,
+    )
+
+  @m_customBrush.SET
+  def _setM_customBrush(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLegendMarkerPrivate::m_customBrush'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_customBrush', value, bool)
+    #  writes the data member bool QLegendMarkerPrivate::m_customBrush
+    self.uglySide.call(
+        'ritual_set_20QLegendMarkerPrivate13m_customBrush', value,
+    )
+
+  @m_customPen.SET
+  def _setM_customPen(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLegendMarkerPrivate::m_customPen'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_customPen', value, bool)
+    #  writes the data member bool QLegendMarkerPrivate::m_customPen
+    self.uglySide.call(
+        'ritual_set_20QLegendMarkerPrivate11m_customPen', value,
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QLegendMarker) -> None:
+    """
+    Writes Qt's data member 'QLegendMarker * QLegendMarkerPrivate::q_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLegendMarker
+    if not isinstance(value, (QLegendMarker, NoneType)):
+      raise TypeException('q_ptr', value, QLegendMarker, NoneType)
+    #  writes the data member QLegendMarker * QLegendMarkerPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_20QLegendMarkerPrivate5q_ptr', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

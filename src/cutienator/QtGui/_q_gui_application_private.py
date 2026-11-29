@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QCoreApplicationPrivate, QEvent
+from ..QtCore import Qt, QCoreApplicationPrivate, QEvent, QList
 from . import QIcon, QWindowSystemInterfacePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -93,7 +96,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
   'contextMenuEventType', 'qtGuiThreadPool', '_q_updatePrimaryScreenDpis',
   'handleThemeChanged', 'setPalette', 'basePalette', 'handlePaletteChanged',
   'notifyDragStarted', 'clearPalette'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QGuiApplicationPrivate that Python
+  can read are attributes, 10 in all: 'modalWindowList', 'cursor_list',
+  'inputMethod', 'firstWindowTitle', 'forcedWindowIcon', 'session_manager',
+  'is_session_restored', 'is_saving_session', 'lastTouchType',
+  'ownGlobalShareContext'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,8 +165,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
 
     Every function of Qt's QGuiApplicationPrivate::QLastCursorPosition that
     has a ritual and that Python can call so far, 6 names in all: 'x', 'y',
-    'toPoint', 'reset', '__eq__', '__ne__'. It can be made from Python, in 2
-    ways; see '__init__'.
+    'toPoint', 'reset', '__eq__', '__ne__'. It can be made from Python, in 3
+    ways; see '__init__'. The data members of Qt's
+    QGuiApplicationPrivate::QLastCursorPosition that Python can read are
+    attributes, 1 in all: 'thePoint'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -231,12 +240,37 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QGuiApplicationPrivate::QLastCursorPosition,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    thePoint = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @thePoint.GET
+    def _getThePoint(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QGuiApplicationPrivate::QLastCursorPosition::thePoint' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QGuiApplicationPrivate::QLastCursorPosition. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QGuiApplicationPrivate::QLastCursorPosition::thePoint
+      address = self.uglySide.call(
+          'ritual_get_22QGuiApplicationPrivate19QLastCursorPosition8thePoin'
+          't',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
 
     def x(self) -> float:
       """
@@ -290,6 +324,24 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @thePoint.SET
+    def _setThePoint(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QGuiApplicationPrivate::QLastCursorPosition::thePoint'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('thePoint', value, QPointF)
+      #  writes the data member QPointF
+      #      QGuiApplicationPrivate::QLastCursorPosition::thePoint
+      self.uglySide.call(
+          'ritual_set_22QGuiApplicationPrivate19QLastCursorPosition8thePoin'
+          't',
+          self._valueOf(value, 'QPointF'),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,6 +349,18 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> QLastCursorPosition:
+      """
+      Gives a new QGuiApplicationPrivate::QLastCursorPosition made by Qt's
+      copy constructor: a C++ QGuiApplicationPrivate::QLastCursorPosition of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QGuiApplicationPrivate.QLastCursorPosition(self)
+
+    def __deepcopy__(self, memo: dict) -> QLastCursorPosition:
+      """As '__copy__': C++ copies a QGuiApplicationPrivate::QLastCursorPosition whole."""
+      return QGuiApplicationPrivate.QLastCursorPosition(self)
 
     @overload(QPointF)
     def __eq__(self, p2: QPointF) -> bool:
@@ -408,6 +472,38 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
               self._valueOf(p, 'QPointF'),
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QGuiApplicationPrivate.QLastCursorPosition,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGuiApplicationPrivate::QLastCursorPosition::QLastCursorPosition(const
+      QGuiApplicationPrivate::QLastCursorPosition &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qguiapplicationprivate-qlastcursorposition.html
+
+      Parameters
+      ----------
+
+      other : QGuiApplicationPrivate.QLastCursorPosition
+        Passed on as a value: Qt reads the C++
+        QGuiApplicationPrivate::QLastCursorPosition, which stays Python's
+        own.
+      """
+      #  QGuiApplicationPrivate::QLastCursorPosition::
+      #      QLastCursorPosition(const
+      #      QGuiApplicationPrivate::QLastCursorPosition &other)
+      self._noteCreation(
+          QGuiApplicationPrivate.QLastCursorPosition, lambda: Rituals.call(
+              'ritual_ZN22QGuiApplicationPrivate19QLastCursorPositionC1ERKS'
+              '0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,7 +551,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     -----------
 
     No function of Qt's QGuiApplicationPrivate::SynthesizedMouseData yet. It
-    can be made from Python, in 1 way; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QGuiApplicationPrivate::SynthesizedMouseData that Python can read
+    are attributes, 2 in all: 'pos', 'screenPos'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -512,6 +611,14 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QGuiApplicationPrivate::SynthesizedMouseData,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    pos = Field()
+    screenPos = Field()
 
     #  Virtual Variables
 
@@ -519,9 +626,79 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @pos.GET
+    def _getPos(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QGuiApplicationPrivate::SynthesizedMouseData::pos' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QGuiApplicationPrivate::SynthesizedMouseData. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QGuiApplicationPrivate::SynthesizedMouseData::pos
+      address = self.uglySide.call(
+          'ritual_get_22QGuiApplicationPrivate20SynthesizedMouseData3pos',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @screenPos.GET
+    def _getScreenPos(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QGuiApplicationPrivate::SynthesizedMouseData::screenPos' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QGuiApplicationPrivate::SynthesizedMouseData. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QGuiApplicationPrivate::SynthesizedMouseData::screenPos
+      address = self.uglySide.call(
+          'ritual_get_22QGuiApplicationPrivate20SynthesizedMouseData9screen'
+          'Pos',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @pos.SET
+    def _setPos(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QGuiApplicationPrivate::SynthesizedMouseData::pos'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('pos', value, QPointF)
+      #  writes the data member QPointF
+      #      QGuiApplicationPrivate::SynthesizedMouseData::pos
+      self.uglySide.call(
+          'ritual_set_22QGuiApplicationPrivate20SynthesizedMouseData3pos',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @screenPos.SET
+    def _setScreenPos(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QGuiApplicationPrivate::SynthesizedMouseData::screenPos'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('screenPos', value, QPointF)
+      #  writes the data member QPointF
+      #      QGuiApplicationPrivate::SynthesizedMouseData::screenPos
+      self.uglySide.call(
+          'ritual_set_22QGuiApplicationPrivate20SynthesizedMouseData9screen'
+          'Pos',
+          self._valueOf(value, 'QPointF'),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -530,6 +707,18 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SynthesizedMouseData:
+      """
+      Gives a new QGuiApplicationPrivate::SynthesizedMouseData made by Qt's
+      copy constructor: a C++ QGuiApplicationPrivate::SynthesizedMouseData of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QGuiApplicationPrivate.SynthesizedMouseData(self)
+
+    def __deepcopy__(self, memo: dict) -> SynthesizedMouseData:
+      """As '__copy__': C++ copies a QGuiApplicationPrivate::SynthesizedMouseData whole."""
+      return QGuiApplicationPrivate.SynthesizedMouseData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -578,6 +767,38 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
               self._addressOf(w),
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QGuiApplicationPrivate.SynthesizedMouseData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGuiApplicationPrivate::SynthesizedMouseData::SynthesizedMouseData(
+      const QGuiApplicationPrivate::SynthesizedMouseData &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qguiapplicationprivate-synthesizedmousedata.html
+
+      Parameters
+      ----------
+
+      other : QGuiApplicationPrivate.SynthesizedMouseData
+        Passed on as a value: Qt reads the C++
+        QGuiApplicationPrivate::SynthesizedMouseData, which stays Python's
+        own.
+      """
+      #  QGuiApplicationPrivate::SynthesizedMouseData::
+      #      SynthesizedMouseData(const
+      #      QGuiApplicationPrivate::SynthesizedMouseData &other)
+      self._noteCreation(
+          QGuiApplicationPrivate.SynthesizedMouseData, lambda: Rituals.call(
+              'ritual_ZN22QGuiApplicationPrivate20SynthesizedMouseDataC1ERK'
+              'S0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -613,7 +834,10 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     -----------
 
     No function of Qt's QGuiApplicationPrivate::TabletPointData yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QGuiApplicationPrivate::TabletPointData that Python can read are
+    attributes, 3 in all: 'deviceId', 'state', 'target'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -669,6 +893,15 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QGuiApplicationPrivate::TabletPointData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    deviceId = Field()
+    state = Field()
+    target = Field()
 
     #  Virtual Variables
 
@@ -676,9 +909,96 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @deviceId.GET
+    def _getDeviceId(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QGuiApplicationPrivate::TabletPointData::deviceId'.
+      """
+      #  reads the data member qint64
+      #      QGuiApplicationPrivate::TabletPointData::deviceId
+      return self.uglySide.call(
+          'ritual_get_22QGuiApplicationPrivate15TabletPointData8deviceId',
+      )
+
+    @state.GET
+    def _getState(self) -> Qt.MouseButtons:
+      """
+      Reads Qt's data member 'Qt::MouseButtons
+      QGuiApplicationPrivate::TabletPointData::state'.
+      """
+      #  reads the data member Qt::MouseButtons
+      #      QGuiApplicationPrivate::TabletPointData::state
+      return Qt.MouseButtons(self.uglySide.call(
+          'ritual_get_22QGuiApplicationPrivate15TabletPointData5state',
+      ))
+
+    @target.GET
+    def _getTarget(self) -> Optional[QWindow]:
+      """
+      Reads Qt's data member 'QWindow *
+      QGuiApplicationPrivate::TabletPointData::target'.
+      """
+      #  reads the data member QWindow *
+      #      QGuiApplicationPrivate::TabletPointData::target
+      address = self.uglySide.call(
+          'ritual_get_22QGuiApplicationPrivate15TabletPointData6target',
+      )
+      from . import QWindow
+      return QWindow._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @deviceId.SET
+    def _setDeviceId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QGuiApplicationPrivate::TabletPointData::deviceId'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('deviceId', value, int)
+      #  writes the data member qint64
+      #      QGuiApplicationPrivate::TabletPointData::deviceId
+      self.uglySide.call(
+          'ritual_set_22QGuiApplicationPrivate15TabletPointData8deviceId',
+          value,
+      )
+
+    @state.SET
+    def _setState(self, value: Qt.MouseButtons) -> None:
+      """
+      Writes Qt's data member 'Qt::MouseButtons
+      QGuiApplicationPrivate::TabletPointData::state'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.MouseButtons):
+        raise TypeException('state', value, Qt.MouseButtons)
+      #  writes the data member Qt::MouseButtons
+      #      QGuiApplicationPrivate::TabletPointData::state
+      self.uglySide.call(
+          'ritual_set_22QGuiApplicationPrivate15TabletPointData5state',
+          value.value,
+      )
+
+    @target.SET
+    def _setTarget(self, value: QWindow) -> None:
+      """
+      Writes Qt's data member 'QWindow *
+      QGuiApplicationPrivate::TabletPointData::target'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QWindow
+      if not isinstance(value, (QWindow, NoneType)):
+        raise TypeException('target', value, QWindow, NoneType)
+      #  writes the data member QWindow *
+      #      QGuiApplicationPrivate::TabletPointData::target
+      self.uglySide.call(
+          'ritual_set_22QGuiApplicationPrivate15TabletPointData6target',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -687,6 +1007,18 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TabletPointData:
+      """
+      Gives a new QGuiApplicationPrivate::TabletPointData made by Qt's copy
+      constructor: a C++ QGuiApplicationPrivate::TabletPointData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QGuiApplicationPrivate.TabletPointData(self)
+
+    def __deepcopy__(self, memo: dict) -> TabletPointData:
+      """As '__copy__': C++ copies a QGuiApplicationPrivate::TabletPointData whole."""
+      return QGuiApplicationPrivate.TabletPointData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -715,6 +1047,35 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
           QGuiApplicationPrivate.TabletPointData, lambda: Rituals.call(
               'ritual_ZN22QGuiApplicationPrivate15TabletPointDataC1Ex',
               devId,
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QGuiApplicationPrivate.TabletPointData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGuiApplicationPrivate::TabletPointData::TabletPointData(const
+      QGuiApplicationPrivate::TabletPointData &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qguiapplicationprivate-tabletpointdata.html
+
+      Parameters
+      ----------
+
+      other : QGuiApplicationPrivate.TabletPointData
+        Passed on as a value: Qt reads the C++
+        QGuiApplicationPrivate::TabletPointData, which stays Python's own.
+      """
+      #  QGuiApplicationPrivate::TabletPointData::TabletPointData(const
+      #      QGuiApplicationPrivate::TabletPointData &other)
+      self._noteCreation(
+          QGuiApplicationPrivate.TabletPointData, lambda: Rituals.call(
+              'ritual_ZN22QGuiApplicationPrivate15TabletPointDataC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2404,12 +2765,157 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGuiApplicationPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  modalWindowList = Field()
+  cursor_list = Field()
+  inputMethod = Field()
+  firstWindowTitle = Field()
+  forcedWindowIcon = Field()
+  session_manager = Field()
+  is_session_restored = Field()
+  is_saving_session = Field()
+  lastTouchType = Field()
+  ownGlobalShareContext = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @modalWindowList.GET
+  def _getModalWindowList(self) -> QList[QWindow]:
+    """
+    Reads Qt's data member 'QWindowList
+    QGuiApplicationPrivate::modalWindowList' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGuiApplicationPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QWindowList
+    #      QGuiApplicationPrivate::modalWindowList
+    address = self.uglySide.call(
+        'ritual_get_22QGuiApplicationPrivate15modalWindowList',
+    )
+    from . import QWindow
+    return QList[QWindow]._cuteInside(address, self)
+
+  @cursor_list.GET
+  def _getCursor_list(self) -> QList[QCursor]:
+    """
+    Reads Qt's data member 'QList<QCursor>
+    QGuiApplicationPrivate::cursor_list' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGuiApplicationPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QCursor>
+    #      QGuiApplicationPrivate::cursor_list
+    address = self.uglySide.call(
+        'ritual_get_22QGuiApplicationPrivate11cursor_list',
+    )
+    from . import QCursor
+    return QList[QCursor]._cuteInside(address, self)
+
+  @inputMethod.GET
+  def _getInputMethod(self) -> Optional[QInputMethod]:
+    """
+    Reads Qt's data member 'QInputMethod *
+    QGuiApplicationPrivate::inputMethod'.
+    """
+    #  reads the data member QInputMethod *
+    #      QGuiApplicationPrivate::inputMethod
+    address = self.uglySide.call(
+        'ritual_get_22QGuiApplicationPrivate11inputMethod',
+    )
+    from . import QInputMethod
+    return QInputMethod._cuteAt(address)
+
+  @firstWindowTitle.GET
+  def _getFirstWindowTitle(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QGuiApplicationPrivate::firstWindowTitle'.
+    """
+    #  reads the data member QString QGuiApplicationPrivate::firstWindowTitle
+    return self.uglySide.call(
+        'ritual_get_22QGuiApplicationPrivate16firstWindowTitle',
+    )
+
+  @forcedWindowIcon.GET
+  def _getForcedWindowIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QGuiApplicationPrivate::forcedWindowIcon'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGuiApplicationPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QIcon QGuiApplicationPrivate::forcedWindowIcon
+    address = self.uglySide.call(
+        'ritual_get_22QGuiApplicationPrivate16forcedWindowIcon',
+    )
+    return QIcon._cuteInside(address, self)
+
+  @session_manager.GET
+  def _getSession_manager(self) -> Optional[QSessionManager]:
+    """
+    Reads Qt's data member 'QSessionManager *
+    QGuiApplicationPrivate::session_manager'.
+    """
+    #  reads the data member QSessionManager *
+    #      QGuiApplicationPrivate::session_manager
+    address = self.uglySide.call(
+        'ritual_get_22QGuiApplicationPrivate15session_manager',
+    )
+    from . import QSessionManager
+    return QSessionManager._cuteAt(address)
+
+  @is_session_restored.GET
+  def _getIs_session_restored(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QGuiApplicationPrivate::is_session_restored'.
+    """
+    #  reads the data member bool QGuiApplicationPrivate::is_session_restored
+    return self.uglySide.call(
+        'ritual_get_22QGuiApplicationPrivate19is_session_restored',
+    )
+
+  @is_saving_session.GET
+  def _getIs_saving_session(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGuiApplicationPrivate::is_saving_session'.
+    """
+    #  reads the data member bool QGuiApplicationPrivate::is_saving_session
+    return self.uglySide.call(
+        'ritual_get_22QGuiApplicationPrivate17is_saving_session',
+    )
+
+  @lastTouchType.GET
+  def _getLastTouchType(self) -> QEvent.Type:
+    """
+    Reads Qt's data member 'QEvent::Type
+    QGuiApplicationPrivate::lastTouchType'.
+    """
+    #  reads the data member QEvent::Type
+    #      QGuiApplicationPrivate::lastTouchType
+    return QEvent.Type(self.uglySide.call(
+        'ritual_get_22QGuiApplicationPrivate13lastTouchType',
+    ))
+
+  @ownGlobalShareContext.GET
+  def _getOwnGlobalShareContext(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QGuiApplicationPrivate::ownGlobalShareContext'.
+    """
+    #  reads the data member bool
+    #      QGuiApplicationPrivate::ownGlobalShareContext
+    return self.uglySide.call(
+        'ritual_get_22QGuiApplicationPrivate21ownGlobalShareContext',
+    )
 
   def lastWindowClosed(self) -> bool:
     """
@@ -2587,6 +3093,166 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @modalWindowList.SET
+  def _setModalWindowList(self, value: QList[QWindow]) -> None:
+    """
+    Writes Qt's data member 'QWindowList
+    QGuiApplicationPrivate::modalWindowList'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWindow
+    if isinstance(value, (list, tuple)):
+      value = QList[QWindow](value)
+    if not isinstance(value, QList[QWindow]):
+      raise TypeException('modalWindowList', value, QList[QWindow])
+    #  writes the data member QWindowList
+    #      QGuiApplicationPrivate::modalWindowList
+    self.uglySide.call(
+        'ritual_set_22QGuiApplicationPrivate15modalWindowList',
+        self._valueOf(value),
+    )
+
+  @cursor_list.SET
+  def _setCursor_list(self, value: QList[QCursor]) -> None:
+    """
+    Writes Qt's data member 'QList<QCursor>
+    QGuiApplicationPrivate::cursor_list'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QCursor
+    if isinstance(value, (list, tuple)):
+      value = QList[QCursor](value)
+    if not isinstance(value, QList[QCursor]):
+      raise TypeException('cursor_list', value, QList[QCursor])
+    #  writes the data member QList<QCursor>
+    #      QGuiApplicationPrivate::cursor_list
+    self.uglySide.call(
+        'ritual_set_22QGuiApplicationPrivate11cursor_list',
+        self._valueOf(value),
+    )
+
+  @inputMethod.SET
+  def _setInputMethod(self, value: QInputMethod) -> None:
+    """
+    Writes Qt's data member 'QInputMethod *
+    QGuiApplicationPrivate::inputMethod'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QInputMethod
+    if not isinstance(value, (QInputMethod, NoneType)):
+      raise TypeException('inputMethod', value, QInputMethod, NoneType)
+    #  writes the data member QInputMethod *
+    #      QGuiApplicationPrivate::inputMethod
+    self.uglySide.call(
+        'ritual_set_22QGuiApplicationPrivate11inputMethod',
+        self._addressOf(value),
+    )
+
+  @firstWindowTitle.SET
+  def _setFirstWindowTitle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QGuiApplicationPrivate::firstWindowTitle'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('firstWindowTitle', value, str)
+    #  writes the data member QString
+    #      QGuiApplicationPrivate::firstWindowTitle
+    self.uglySide.call(
+        'ritual_set_22QGuiApplicationPrivate16firstWindowTitle', value,
+    )
+
+  @forcedWindowIcon.SET
+  def _setForcedWindowIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QGuiApplicationPrivate::forcedWindowIcon'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QIcon):
+      raise TypeException('forcedWindowIcon', value, QIcon)
+    #  writes the data member QIcon QGuiApplicationPrivate::forcedWindowIcon
+    self.uglySide.call(
+        'ritual_set_22QGuiApplicationPrivate16forcedWindowIcon',
+        self._valueOf(value),
+    )
+
+  @session_manager.SET
+  def _setSession_manager(self, value: QSessionManager) -> None:
+    """
+    Writes Qt's data member 'QSessionManager *
+    QGuiApplicationPrivate::session_manager'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSessionManager
+    if not isinstance(value, (QSessionManager, NoneType)):
+      raise TypeException(
+          'session_manager', value, QSessionManager, NoneType)
+    #  writes the data member QSessionManager *
+    #      QGuiApplicationPrivate::session_manager
+    self.uglySide.call(
+        'ritual_set_22QGuiApplicationPrivate15session_manager',
+        self._addressOf(value),
+    )
+
+  @is_session_restored.SET
+  def _setIs_session_restored(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QGuiApplicationPrivate::is_session_restored'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('is_session_restored', value, bool)
+    #  writes the data member bool
+    #      QGuiApplicationPrivate::is_session_restored
+    self.uglySide.call(
+        'ritual_set_22QGuiApplicationPrivate19is_session_restored', value,
+    )
+
+  @is_saving_session.SET
+  def _setIs_saving_session(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGuiApplicationPrivate::is_saving_session'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('is_saving_session', value, bool)
+    #  writes the data member bool QGuiApplicationPrivate::is_saving_session
+    self.uglySide.call(
+        'ritual_set_22QGuiApplicationPrivate17is_saving_session', value,
+    )
+
+  @lastTouchType.SET
+  def _setLastTouchType(self, value: QEvent.Type) -> None:
+    """
+    Writes Qt's data member 'QEvent::Type
+    QGuiApplicationPrivate::lastTouchType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QEvent.Type):
+      raise TypeException('lastTouchType', value, QEvent.Type)
+    #  writes the data member QEvent::Type
+    #      QGuiApplicationPrivate::lastTouchType
+    self.uglySide.call(
+        'ritual_set_22QGuiApplicationPrivate13lastTouchType', value.value,
+    )
+
+  @ownGlobalShareContext.SET
+  def _setOwnGlobalShareContext(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QGuiApplicationPrivate::ownGlobalShareContext'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ownGlobalShareContext', value, bool)
+    #  writes the data member bool
+    #      QGuiApplicationPrivate::ownGlobalShareContext
+    self.uglySide.call(
+        'ritual_set_22QGuiApplicationPrivate21ownGlobalShareContext', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

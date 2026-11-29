@@ -9,6 +9,34 @@
     "ritual_ZN20QSSGBaseTypePropertyC1ERK10QByteArrayS2_RK8QVariantN21QSSGRenderShaderValue4TypeEi": [
       "address", "address", "address", "address", "unsigned int", "int"
     ],
-    "ritual_ZN20QSSGBaseTypePropertyD1Ev": ["nothing", "address"]
+    "ritual_ZN20QSSGBaseTypePropertyD1Ev": ["nothing", "address"],
+    "ritual_ZN20QSSGBaseTypePropertyC1ERKS_": ["address", "address"],
+    "ritual_get_20QSSGBaseTypeProperty4name": ["address", "address"],
+    "ritual_set_20QSSGBaseTypeProperty4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGBaseTypeProperty8typeName": ["address", "address"],
+    "ritual_set_20QSSGBaseTypeProperty8typeName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGBaseTypeProperty5value": ["address", "address"],
+    "ritual_set_20QSSGBaseTypeProperty5value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGBaseTypeProperty14shaderDataType": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QSSGBaseTypeProperty14shaderDataType": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QSSGBaseTypeProperty3pid": ["int", "address"],
+    "ritual_set_20QSSGBaseTypeProperty3pid": ["nothing", "address", "int"],
+    "ritual_list_make_QSSGBaseTypeProperty": ["address"],
+    "ritual_list_add_QSSGBaseTypeProperty": ["nothing", "address", "address"],
+    "ritual_list_size_QSSGBaseTypeProperty": ["long long", "address"],
+    "ritual_list_at_QSSGBaseTypeProperty": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSSGBaseTypeProperty": ["nothing", "address"]
   }
 }

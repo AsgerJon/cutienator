@@ -34,6 +34,20 @@
     ],
     "ritual_own_ZN28QQuickUniversalBusyIndicator10itemChangeEN10QQuickItem10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_28QQuickUniversalBusyIndicator7m_count": ["int", "address"],
+    "ritual_set_28QQuickUniversalBusyIndicator7m_count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickUniversalBusyIndicator9m_elapsed": ["int", "address"],
+    "ritual_set_28QQuickUniversalBusyIndicator9m_elapsed": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickUniversalBusyIndicator7m_color": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickUniversalBusyIndicator7m_color": [
+      "nothing", "address", "address"
     ]
   }
 }

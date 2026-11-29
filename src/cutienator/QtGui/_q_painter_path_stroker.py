@@ -13,10 +13,10 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QPainterPath, QPainterPathStrokerPrivate, QPen
 else:
@@ -36,11 +36,11 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPainterPathStroker that has a ritual and that
-  Python can call so far, 15 names in all: 'd_func', 'setWidth', 'width',
+  Python can call so far, 16 names in all: 'd_func', 'setWidth', 'width',
   'setCapStyle', 'capStyle', 'setJoinStyle', 'joinStyle', 'setMiterLimit',
   'miterLimit', 'setCurveThreshold', 'curveThreshold', 'setDashPattern',
-  'setDashOffset', 'dashOffset', 'createStroke'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'dashPattern', 'setDashOffset', 'dashOffset', 'createStroke'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,10 +50,6 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
     *QPainterPathStroker::d_func()' takes.
   - Qt's 'QPainterPathStroker::~QPainterPathStroker()': the destructor:
     Python never removes a C++ QPainterPathStroker.
-  - Qt's 'void QPainterPathStroker::setDashPattern(const QList<qreal>
-    &dashPattern)': names 'QList<qreal>', which has no cute class yet.
-  - Qt's 'QList<qreal> QPainterPathStroker::dashPattern() const': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -71,9 +67,6 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPainterPathStroker.
-  - Each name of Qt's QPainterPathStroker that has no cute function yet,
-    'dashPattern', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +163,25 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK19QPainterPathStroker14curveThresholdEv',
     )
+
+  def dashPattern(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> QPainterPathStroker::dashPattern() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpainterpathstroker.html#dashPattern
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> QPainterPathStroker::dashPattern() const
+    address = self.uglySide.call(
+        'ritual_ZNK19QPainterPathStroker11dashPatternEv',
+    )
+    return QList[float]._cuteOwning(address)
 
   def dashOffset(self) -> float:
     """
@@ -335,6 +347,30 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
         a0.value,
     )
 
+  @overload(QList[float])
+  def setDashPattern(self, dashPattern: QList[float]) -> None:
+    """
+    Calls Qt's 'void QPainterPathStroker::setDashPattern(const QList<qreal>
+    &dashPattern)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpainterpathstroker.html#setDashPattern
+
+    Parameters
+    ----------
+
+    dashPattern : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPainterPathStroker::setDashPattern(const QList<qreal>
+    #      &dashPattern)
+    self.uglySide.call(
+        'ritual_ZN19QPainterPathStroker14setDashPatternERK5QListIdE',
+        self._valueOf(dashPattern),
+    )
+
   @overload(float)
   def setDashOffset(self, offset: float) -> None:
     """
@@ -439,14 +475,3 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN19QPainterPathStroker6d_funcEv')
     from . import QPainterPathStrokerPrivate
     return QPainterPathStrokerPrivate._cuteAt(address)
-
-  @staticmethod
-  def dashPattern(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> QPainterPathStroker::dashPattern() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPainterPathStroker.dashPattern' has no cute function yet. Qt's "
-        "'QList<qreal> QPainterPathStroker::dashPattern() const': gives a "
-        "type Python has no way to take yet.")

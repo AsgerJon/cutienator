@@ -19,6 +19,9 @@
     ],
     "ritual_own_ZN13QSGNodeDumper13visitChildrenEP7QSGNode": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN13QSGNodeDumperC1ERKS_": ["address", "address"],
+    "ritual_get_13QSGNodeDumper8m_indent": ["int", "address"],
+    "ritual_set_13QSGNodeDumper8m_indent": ["nothing", "address", "int"]
   }
 }

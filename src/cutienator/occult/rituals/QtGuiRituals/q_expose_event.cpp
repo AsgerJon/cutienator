@@ -106,3 +106,21 @@ QExposeEvent *ritual_own_ZNK12QExposeEvent5cloneEv(
     const QExposeEvent *self) {
   return self->QExposeEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRegion QExposeEvent::m_region
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_12QExposeEvent8m_region(QExposeEvent *self) {
+  return &self->m_region;
+}
+
+//  writes the data member QRegion QExposeEvent::m_region
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QExposeEvent8m_region(
+    QExposeEvent *self,
+    const QRegion *value) {
+  self->m_region = *value;
+}

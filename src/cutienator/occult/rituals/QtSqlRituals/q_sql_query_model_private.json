@@ -20,6 +20,32 @@
     ],
     "ritual_take_QSqlQueryModelPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_21QSqlQueryModelPrivate5query": ["address", "address"],
+    "ritual_set_21QSqlQueryModelPrivate5query": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSqlQueryModelPrivate5error": ["address", "address"],
+    "ritual_set_21QSqlQueryModelPrivate5error": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSqlQueryModelPrivate6bottom": ["address", "address"],
+    "ritual_set_21QSqlQueryModelPrivate6bottom": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSqlQueryModelPrivate3rec": ["address", "address"],
+    "ritual_set_21QSqlQueryModelPrivate3rec": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSqlQueryModelPrivate5atEnd": ["unsigned int", "address"],
+    "ritual_set_21QSqlQueryModelPrivate5atEnd": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QSqlQueryModelPrivate16nestedResetLevel": [
+      "int", "address"
+    ],
+    "ritual_set_21QSqlQueryModelPrivate16nestedResetLevel": [
+      "nothing", "address", "int"
     ]
   }
 }

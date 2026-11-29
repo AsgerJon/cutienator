@@ -78,6 +78,103 @@
     ],
     "ritual_ZN18RCCResourceLibrary11writeStringEPKc": [
       "nothing", "address", "chars"
+    ],
+    "ritual_get_18RCCResourceLibrary10m_zstdCCtx": ["address", "address"],
+    "ritual_set_18RCCResourceLibrary10m_zstdCCtx": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary6m_root": ["address", "address"],
+    "ritual_set_18RCCResourceLibrary6m_root": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary11m_fileNames": ["address", "address"],
+    "ritual_set_18RCCResourceLibrary11m_fileNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary14m_resourceRoot": ["text", "address"],
+    "ritual_set_18RCCResourceLibrary14m_resourceRoot": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18RCCResourceLibrary10m_initName": ["text", "address"],
+    "ritual_set_18RCCResourceLibrary10m_initName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18RCCResourceLibrary12m_outputName": ["text", "address"],
+    "ritual_set_18RCCResourceLibrary12m_outputName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18RCCResourceLibrary8m_format": ["int", "address"],
+    "ritual_set_18RCCResourceLibrary8m_format": ["nothing", "address", "int"],
+    "ritual_get_18RCCResourceLibrary9m_verbose": ["bool", "address"],
+    "ritual_set_18RCCResourceLibrary9m_verbose": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18RCCResourceLibrary17m_compressionAlgo": ["int", "address"],
+    "ritual_set_18RCCResourceLibrary17m_compressionAlgo": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18RCCResourceLibrary15m_compressLevel": ["int", "address"],
+    "ritual_set_18RCCResourceLibrary15m_compressLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18RCCResourceLibrary19m_compressThreshold": [
+      "int", "address"
+    ],
+    "ritual_set_18RCCResourceLibrary19m_compressThreshold": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18RCCResourceLibrary12m_treeOffset": ["int", "address"],
+    "ritual_set_18RCCResourceLibrary12m_treeOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18RCCResourceLibrary13m_namesOffset": ["int", "address"],
+    "ritual_set_18RCCResourceLibrary13m_namesOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18RCCResourceLibrary12m_dataOffset": ["int", "address"],
+    "ritual_set_18RCCResourceLibrary12m_dataOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18RCCResourceLibrary14m_overallFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18RCCResourceLibrary14m_overallFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18RCCResourceLibrary14m_useNameSpace": ["bool", "address"],
+    "ritual_set_18RCCResourceLibrary14m_useNameSpace": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18RCCResourceLibrary17m_failedResources": [
+      "address", "address"
+    ],
+    "ritual_set_18RCCResourceLibrary17m_failedResources": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary13m_errorDevice": ["address", "address"],
+    "ritual_set_18RCCResourceLibrary13m_errorDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary11m_outDevice": ["address", "address"],
+    "ritual_set_18RCCResourceLibrary11m_outDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary5m_out": ["address", "address"],
+    "ritual_set_18RCCResourceLibrary5m_out": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary15m_formatVersion": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_18RCCResourceLibrary15m_formatVersion": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18RCCResourceLibrary8m_noZstd": ["bool", "address"],
+    "ritual_set_18RCCResourceLibrary8m_noZstd": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_drop_RCCResourceLibrary__RCCResourceLibrary_ResourceDataFileMap": [
+      "nothing", "address"
     ]
   }
 }

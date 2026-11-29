@@ -22,6 +22,16 @@
     ],
     "ritual_own_ZN23QQuickTransitionManager8finishedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_23QQuickTransitionManager15m_selfDeletable": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuickTransitionManager15m_selfDeletable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickTransitionManager1d": ["address", "address"],
+    "ritual_set_23QQuickTransitionManager1d": [
+      "nothing", "address", "address"
     ]
   }
 }

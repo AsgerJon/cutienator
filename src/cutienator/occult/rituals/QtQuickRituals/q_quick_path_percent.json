@@ -20,6 +20,8 @@
     "ritual_ZN17QQuickPathPercent8setValueEd": [
       "nothing", "address", "double"
     ],
-    "ritual_ZN17QQuickPathPercent12valueChangedEv": ["nothing", "address"]
+    "ritual_ZN17QQuickPathPercent12valueChangedEv": ["nothing", "address"],
+    "ritual_get_17QQuickPathPercent6_value": ["double", "address"],
+    "ritual_set_17QQuickPathPercent6_value": ["nothing", "address", "double"]
   }
 }

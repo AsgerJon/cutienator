@@ -19,3 +19,15 @@ void ritual_ZN3q236detail23default_constructor_tagD1Ev(
     q23::detail::default_constructor_tag *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  q23::detail::default_constructor_tag::default_constructor_tag(const
+//      q23::detail::default_constructor_tag &other)
+extern "C" Q_DECL_EXPORT
+q23::detail::default_constructor_tag *ritual_ZN3q236detail23default_constructor_tagC1ERKS1_(
+    const q23::detail::default_constructor_tag *other) {
+  return new q23::detail::default_constructor_tag(*other);
+}

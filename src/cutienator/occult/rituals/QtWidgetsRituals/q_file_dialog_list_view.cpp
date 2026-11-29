@@ -157,3 +157,28 @@ void ritual_own_ZN19QFileDialogListView13keyPressEventEP9QKeyEvent(
 
 #endif  // QT_CONFIG(filedialog)
 #endif  // QT_CONFIG(filedialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(filedialog)
+#if QT_CONFIG(filedialog)
+
+//  reads the data member QFileDialogPrivate * QFileDialogListView::d_ptr
+extern "C" Q_DECL_EXPORT
+QFileDialogPrivate *ritual_get_19QFileDialogListView5d_ptr(
+    QFileDialogListView *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QFileDialogPrivate * QFileDialogListView::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileDialogListView5d_ptr(
+    QFileDialogListView *self,
+    QFileDialogPrivate *value) {
+  self->d_ptr = value;
+}
+
+#endif  // QT_CONFIG(filedialog)
+#endif  // QT_CONFIG(filedialog)

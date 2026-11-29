@@ -106,3 +106,57 @@ bool ritual_take_Qt3DRender_QViewportPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QViewportPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+#include <QtGui/qcolor.h>
+
+//  reads the data member QRectF
+//      Qt3DRender::QViewportPrivate::m_normalizedRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_10Qt3DRender16QViewportPrivate16m_normalizedRect(
+    Qt3DRender::QViewportPrivate *self) {
+  return &self->m_normalizedRect;
+}
+
+//  writes the data member QRectF
+//      Qt3DRender::QViewportPrivate::m_normalizedRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender16QViewportPrivate16m_normalizedRect(
+    Qt3DRender::QViewportPrivate *self,
+    const QRectF *value) {
+  self->m_normalizedRect = *value;
+}
+
+//  reads the data member QColor Qt3DRender::QViewportPrivate::m_clearColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_10Qt3DRender16QViewportPrivate12m_clearColor(
+    Qt3DRender::QViewportPrivate *self) {
+  return &self->m_clearColor;
+}
+
+//  writes the data member QColor Qt3DRender::QViewportPrivate::m_clearColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender16QViewportPrivate12m_clearColor(
+    Qt3DRender::QViewportPrivate *self,
+    const QColor *value) {
+  self->m_clearColor = *value;
+}
+
+//  reads the data member float Qt3DRender::QViewportPrivate::m_gamma
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender16QViewportPrivate7m_gamma(
+    Qt3DRender::QViewportPrivate *self) {
+  return self->m_gamma;
+}
+
+//  writes the data member float Qt3DRender::QViewportPrivate::m_gamma
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender16QViewportPrivate7m_gamma(
+    Qt3DRender::QViewportPrivate *self,
+    float value) {
+  self->m_gamma = value;
+}

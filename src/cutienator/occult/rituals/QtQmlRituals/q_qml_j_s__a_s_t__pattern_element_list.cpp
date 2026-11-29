@@ -294,3 +294,73 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST18PatternElementList18lastSourc
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::PatternElementList::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Elision * QQmlJS::AST::PatternElementList::elision
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Elision *ritual_get_6QQmlJS3AST18PatternElementList7elision(
+    QQmlJS::AST::PatternElementList *self) {
+  return self->elision;
+}
+
+//  writes the data member Elision * QQmlJS::AST::PatternElementList::elision
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18PatternElementList7elision(
+    QQmlJS::AST::PatternElementList *self,
+    QQmlJS::AST::Elision *value) {
+  self->elision = value;
+}
+
+//  reads the data member PatternElement *
+//      QQmlJS::AST::PatternElementList::element
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::PatternElement *ritual_get_6QQmlJS3AST18PatternElementList7element(
+    QQmlJS::AST::PatternElementList *self) {
+  return self->element;
+}
+
+//  writes the data member PatternElement *
+//      QQmlJS::AST::PatternElementList::element
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18PatternElementList7element(
+    QQmlJS::AST::PatternElementList *self,
+    QQmlJS::AST::PatternElement *value) {
+  self->element = value;
+}
+
+//  reads the data member PatternElementList *
+//      QQmlJS::AST::PatternElementList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::PatternElementList *ritual_get_6QQmlJS3AST18PatternElementList4next(
+    QQmlJS::AST::PatternElementList *self) {
+  return self->next;
+}
+
+//  writes the data member PatternElementList *
+//      QQmlJS::AST::PatternElementList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18PatternElementList4next(
+    QQmlJS::AST::PatternElementList *self,
+    QQmlJS::AST::PatternElementList *value) {
+  self->next = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::PatternElementList::commaToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST18PatternElementList10commaToken(
+    QQmlJS::AST::PatternElementList *self) {
+  return &self->commaToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::PatternElementList::commaToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST18PatternElementList10commaToken(
+    QQmlJS::AST::PatternElementList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->commaToken = *value;
+}

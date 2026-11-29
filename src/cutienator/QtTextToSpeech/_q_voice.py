@@ -333,6 +333,17 @@ class QVoice(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QVoice:
+    """
+    Gives a new QVoice made by Qt's copy constructor: a C++ QVoice of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QVoice(self)
+
+  def __deepcopy__(self, memo: dict) -> QVoice:
+    """As '__copy__': C++ copies a QVoice whole."""
+    return QVoice(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QVoice) -> bool:
     """

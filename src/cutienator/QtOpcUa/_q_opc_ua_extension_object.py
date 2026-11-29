@@ -311,6 +311,18 @@ class QOpcUaExtensionObject(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaExtensionObject:
+    """
+    Gives a new QOpcUaExtensionObject made by Qt's copy constructor: a C++
+    QOpcUaExtensionObject of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOpcUaExtensionObject(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaExtensionObject:
+    """As '__copy__': C++ copies a QOpcUaExtensionObject whole."""
+    return QOpcUaExtensionObject(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaExtensionObject) -> bool:
     """

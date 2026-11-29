@@ -43,3 +43,52 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QFontCache3KeyD1Ev(QFontCache::Key *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QFontCache::Key::Key(const QFontCache::Key &other)
+extern "C" Q_DECL_EXPORT
+QFontCache::Key *ritual_ZN10QFontCache3KeyC1ERKS0_(
+    const QFontCache::Key *other) {
+  return new QFontCache::Key(*other);
+}
+
+//  reads the data member QFontDef QFontCache::Key::def
+extern "C" Q_DECL_EXPORT
+QFontDef *ritual_get_10QFontCache3Key3def(QFontCache::Key *self) {
+  return &self->def;
+}
+
+//  writes the data member QFontDef QFontCache::Key::def
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QFontCache3Key3def(
+    QFontCache::Key *self,
+    const QFontDef *value) {
+  self->def = *value;
+}
+
+//  reads the data member uchar QFontCache::Key::script
+extern "C" Q_DECL_EXPORT
+uchar ritual_get_10QFontCache3Key6script(QFontCache::Key *self) {
+  return self->script;
+}
+
+//  writes the data member uchar QFontCache::Key::script
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QFontCache3Key6script(QFontCache::Key *self, uchar value) {
+  self->script = value;
+}
+
+//  reads the data member uchar QFontCache::Key::multi
+extern "C" Q_DECL_EXPORT
+uchar ritual_get_10QFontCache3Key5multi(QFontCache::Key *self) {
+  return self->multi;
+}
+
+//  writes the data member uchar QFontCache::Key::multi
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QFontCache3Key5multi(QFontCache::Key *self, uchar value) {
+  self->multi = value;
+}

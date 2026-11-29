@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,8 @@ class QDashedStrokeProcessor(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QDashedStrokeProcessor that has a ritual and that
   Python can call so far, 4 names in all: 'process', 'addElement',
   'elementCount', 'setInvScale'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDashedStrokeProcessor that Python can
+  read are attributes, 1 in all: 'm_inv_scale'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +95,28 @@ class QDashedStrokeProcessor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDashedStrokeProcessor, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_inv_scale = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inv_scale.GET
+  def _getM_inv_scale(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDashedStrokeProcessor::m_inv_scale'.
+    """
+    #  reads the data member qreal QDashedStrokeProcessor::m_inv_scale
+    return self.uglySide.call(
+        'ritual_get_22QDashedStrokeProcessor11m_inv_scale',
+    )
 
   def elementCount(self) -> int:
     """
@@ -114,6 +133,19 @@ class QDashedStrokeProcessor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inv_scale.SET
+  def _setM_inv_scale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDashedStrokeProcessor::m_inv_scale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_inv_scale', value, int, float)
+    #  writes the data member qreal QDashedStrokeProcessor::m_inv_scale
+    self.uglySide.call(
+        'ritual_set_22QDashedStrokeProcessor11m_inv_scale', value,
+    )
 
   @overload(float)
   def setInvScale(self, invScale: float) -> None:

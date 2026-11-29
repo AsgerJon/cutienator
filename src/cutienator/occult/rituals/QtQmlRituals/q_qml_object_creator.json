@@ -132,6 +132,86 @@
     ],
     "ritual_drop_QQmlObjectCreator__QQmlRefPointer_QQmlContextData": [
       "nothing", "address"
+    ],
+    "ritual_get_17QQmlObjectCreator6errors": ["address", "address"],
+    "ritual_set_17QQmlObjectCreator6errors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlObjectCreator6engine": ["address", "address"],
+    "ritual_set_17QQmlObjectCreator6engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlObjectCreator2v4": ["address", "address"],
+    "ritual_set_17QQmlObjectCreator2v4": ["nothing", "address", "address"],
+    "ritual_get_17QQmlObjectCreator21m_inlineComponentName": [
+      "text", "address"
+    ],
+    "ritual_set_17QQmlObjectCreator21m_inlineComponentName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QQmlObjectCreator7qmlUnit": ["address", "address"],
+    "ritual_set_17QQmlObjectCreator7qmlUnit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlObjectCreator14propertyCaches": ["address", "address"],
+    "ritual_set_17QQmlObjectCreator14propertyCaches": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlObjectCreator15topLevelCreator": ["bool", "address"],
+    "ritual_set_17QQmlObjectCreator15topLevelCreator": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlObjectCreator15isContextObject": ["bool", "address"],
+    "ritual_set_17QQmlObjectCreator15isContextObject": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlObjectCreator9incubator": ["address", "address"],
+    "ritual_set_17QQmlObjectCreator9incubator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlObjectCreator8_qobject": ["address", "address"],
+    "ritual_set_17QQmlObjectCreator8_qobject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlObjectCreator12_scopeObject": ["address", "address"],
+    "ritual_set_17QQmlObjectCreator12_scopeObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlObjectCreator14_bindingTarget": ["address", "address"],
+    "ritual_set_17QQmlObjectCreator14_bindingTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlObjectCreator18_valueTypeProperty": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlObjectCreator18_valueTypeProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlObjectCreator20_compiledObjectIndex": [
+      "int", "address"
+    ],
+    "ritual_set_17QQmlObjectCreator20_compiledObjectIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQmlObjectCreator15_compiledObject": ["address", "address"],
+    "ritual_set_17QQmlObjectCreator15_compiledObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlObjectCreator6_ddata": ["address", "address"],
+    "ritual_set_17QQmlObjectCreator6_ddata": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlObjectCreator14_propertyCache": ["address", "address"],
+    "ritual_set_17QQmlObjectCreator14_propertyCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlObjectCreator14_vmeMetaObject": ["address", "address"],
+    "ritual_set_17QQmlObjectCreator14_vmeMetaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlObjectCreator11_qmlContext": ["address", "address"],
+    "ritual_set_17QQmlObjectCreator11_qmlContext": [
+      "nothing", "address", "address"
     ]
   }
 }

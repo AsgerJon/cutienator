@@ -169,3 +169,65 @@ void ritual_ZN15DeclarativeAxes17axisYRightChangedEP13QAbstractAxis(
     QAbstractAxis *axis) {
   self->axisYRightChanged(axis);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstractAxis * DeclarativeAxes::m_axisX
+extern "C" Q_DECL_EXPORT
+QAbstractAxis *ritual_get_15DeclarativeAxes7m_axisX(DeclarativeAxes *self) {
+  return self->m_axisX;
+}
+
+//  writes the data member QAbstractAxis * DeclarativeAxes::m_axisX
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DeclarativeAxes7m_axisX(
+    DeclarativeAxes *self,
+    QAbstractAxis *value) {
+  self->m_axisX = value;
+}
+
+//  reads the data member QAbstractAxis * DeclarativeAxes::m_axisY
+extern "C" Q_DECL_EXPORT
+QAbstractAxis *ritual_get_15DeclarativeAxes7m_axisY(DeclarativeAxes *self) {
+  return self->m_axisY;
+}
+
+//  writes the data member QAbstractAxis * DeclarativeAxes::m_axisY
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DeclarativeAxes7m_axisY(
+    DeclarativeAxes *self,
+    QAbstractAxis *value) {
+  self->m_axisY = value;
+}
+
+//  reads the data member QAbstractAxis * DeclarativeAxes::m_axisXTop
+extern "C" Q_DECL_EXPORT
+QAbstractAxis *ritual_get_15DeclarativeAxes10m_axisXTop(
+    DeclarativeAxes *self) {
+  return self->m_axisXTop;
+}
+
+//  writes the data member QAbstractAxis * DeclarativeAxes::m_axisXTop
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DeclarativeAxes10m_axisXTop(
+    DeclarativeAxes *self,
+    QAbstractAxis *value) {
+  self->m_axisXTop = value;
+}
+
+//  reads the data member QAbstractAxis * DeclarativeAxes::m_axisYRight
+extern "C" Q_DECL_EXPORT
+QAbstractAxis *ritual_get_15DeclarativeAxes12m_axisYRight(
+    DeclarativeAxes *self) {
+  return self->m_axisYRight;
+}
+
+//  writes the data member QAbstractAxis * DeclarativeAxes::m_axisYRight
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DeclarativeAxes12m_axisYRight(
+    DeclarativeAxes *self,
+    QAbstractAxis *value) {
+  self->m_axisYRight = value;
+}

@@ -8,6 +8,11 @@
     "ritual_ZN9QtPrivate14QStringViewArgC1E11QStringView": [
       "address", "text"
     ],
-    "ritual_ZN9QtPrivate14QStringViewArgD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate14QStringViewArgD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate14QStringViewArgC1ERKS0_": ["address", "address"],
+    "ritual_get_9QtPrivate14QStringViewArg6string": ["text", "address"],
+    "ritual_set_9QtPrivate14QStringViewArg6string": [
+      "nothing", "address", "text"
+    ]
   }
 }

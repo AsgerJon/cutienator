@@ -422,3 +422,171 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN17QSGCurveGlyphNode7recycleEv(QSGCurveGlyphNode *self) {
   self->QSGCurveGlyphNode::recycle();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGRenderContext * QSGCurveGlyphNode::m_context
+extern "C" Q_DECL_EXPORT
+QSGRenderContext *ritual_get_17QSGCurveGlyphNode9m_context(
+    QSGCurveGlyphNode *self) {
+  return self->m_context;
+}
+
+//  writes the data member QSGRenderContext * QSGCurveGlyphNode::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGCurveGlyphNode9m_context(
+    QSGCurveGlyphNode *self,
+    QSGRenderContext *value) {
+  self->m_context = value;
+}
+
+//  reads the data member QColor QSGCurveGlyphNode::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_17QSGCurveGlyphNode7m_color(QSGCurveGlyphNode *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QSGCurveGlyphNode::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGCurveGlyphNode7m_color(
+    QSGCurveGlyphNode *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member uint QSGCurveGlyphNode::m_dirtyGeometry
+extern "C" Q_DECL_EXPORT
+uint ritual_get_17QSGCurveGlyphNode15m_dirtyGeometry(
+    QSGCurveGlyphNode *self) {
+  return self->m_dirtyGeometry;
+}
+
+//  writes the data member uint QSGCurveGlyphNode::m_dirtyGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGCurveGlyphNode15m_dirtyGeometry(
+    QSGCurveGlyphNode *self,
+    uint value) {
+  self->m_dirtyGeometry = value;
+}
+
+//  reads the data member qreal QSGCurveGlyphNode::m_fontSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QSGCurveGlyphNode10m_fontSize(QSGCurveGlyphNode *self) {
+  return self->m_fontSize;
+}
+
+//  writes the data member qreal QSGCurveGlyphNode::m_fontSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGCurveGlyphNode10m_fontSize(
+    QSGCurveGlyphNode *self,
+    qreal value) {
+  self->m_fontSize = value;
+}
+
+//  reads the data member QGlyphRun QSGCurveGlyphNode::m_glyphs
+extern "C" Q_DECL_EXPORT
+QGlyphRun *ritual_get_17QSGCurveGlyphNode8m_glyphs(QSGCurveGlyphNode *self) {
+  return &self->m_glyphs;
+}
+
+//  writes the data member QGlyphRun QSGCurveGlyphNode::m_glyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGCurveGlyphNode8m_glyphs(
+    QSGCurveGlyphNode *self,
+    const QGlyphRun *value) {
+  self->m_glyphs = *value;
+}
+
+//  reads the data member QQuickText::TextStyle QSGCurveGlyphNode::m_style
+extern "C" Q_DECL_EXPORT
+QQuickText::TextStyle ritual_get_17QSGCurveGlyphNode7m_style(
+    QSGCurveGlyphNode *self) {
+  return self->m_style;
+}
+
+//  writes the data member QQuickText::TextStyle QSGCurveGlyphNode::m_style
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGCurveGlyphNode7m_style(
+    QSGCurveGlyphNode *self,
+    QQuickText::TextStyle value) {
+  self->m_style = value;
+}
+
+//  reads the data member QColor QSGCurveGlyphNode::m_styleColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_17QSGCurveGlyphNode12m_styleColor(
+    QSGCurveGlyphNode *self) {
+  return &self->m_styleColor;
+}
+
+//  writes the data member QColor QSGCurveGlyphNode::m_styleColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGCurveGlyphNode12m_styleColor(
+    QSGCurveGlyphNode *self,
+    const QColor *value) {
+  self->m_styleColor = *value;
+}
+
+//  reads the data member QPointF QSGCurveGlyphNode::m_baseLine
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_17QSGCurveGlyphNode10m_baseLine(
+    QSGCurveGlyphNode *self) {
+  return &self->m_baseLine;
+}
+
+//  writes the data member QPointF QSGCurveGlyphNode::m_baseLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGCurveGlyphNode10m_baseLine(
+    QSGCurveGlyphNode *self,
+    const QPointF *value) {
+  self->m_baseLine = *value;
+}
+
+//  reads the data member QPointF QSGCurveGlyphNode::m_position
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_17QSGCurveGlyphNode10m_position(
+    QSGCurveGlyphNode *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QPointF QSGCurveGlyphNode::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGCurveGlyphNode10m_position(
+    QSGCurveGlyphNode *self,
+    const QPointF *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QSGCurveFillNode * QSGCurveGlyphNode::m_glyphNode
+extern "C" Q_DECL_EXPORT
+QSGCurveFillNode *ritual_get_17QSGCurveGlyphNode11m_glyphNode(
+    QSGCurveGlyphNode *self) {
+  return self->m_glyphNode;
+}
+
+//  writes the data member QSGCurveFillNode * QSGCurveGlyphNode::m_glyphNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGCurveGlyphNode11m_glyphNode(
+    QSGCurveGlyphNode *self,
+    QSGCurveFillNode *value) {
+  self->m_glyphNode = value;
+}
+
+//  reads the data member QSGCurveAbstractNode *
+//      QSGCurveGlyphNode::m_styleNode
+extern "C" Q_DECL_EXPORT
+QSGCurveAbstractNode *ritual_get_17QSGCurveGlyphNode11m_styleNode(
+    QSGCurveGlyphNode *self) {
+  return self->m_styleNode;
+}
+
+//  writes the data member QSGCurveAbstractNode *
+//      QSGCurveGlyphNode::m_styleNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGCurveGlyphNode11m_styleNode(
+    QSGCurveGlyphNode *self,
+    QSGCurveAbstractNode *value) {
+  self->m_styleNode = value;
+}

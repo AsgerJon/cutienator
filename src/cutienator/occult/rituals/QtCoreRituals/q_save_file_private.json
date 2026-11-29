@@ -16,6 +16,24 @@
     "ritual_own_ZNK16QSaveFilePrivate11permissionsEv": ["int", "address"],
     "ritual_own_ZN16QSaveFilePrivate14setPermissionsE6QFlagsIN11QFileDevice10PermissionEE": [
       "bool", "address", "int"
+    ],
+    "ritual_get_16QSaveFilePrivate8fileName": ["text", "address"],
+    "ritual_set_16QSaveFilePrivate8fileName": ["nothing", "address", "text"],
+    "ritual_get_16QSaveFilePrivate13finalFileName": ["text", "address"],
+    "ritual_set_16QSaveFilePrivate13finalFileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QSaveFilePrivate10writeError": ["int", "address"],
+    "ritual_set_16QSaveFilePrivate10writeError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSaveFilePrivate16useTemporaryFile": ["bool", "address"],
+    "ritual_set_16QSaveFilePrivate16useTemporaryFile": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSaveFilePrivate19directWriteFallback": ["bool", "address"],
+    "ritual_set_16QSaveFilePrivate19directWriteFallback": [
+      "nothing", "address", "bool"
     ]
   }
 }

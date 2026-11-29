@@ -18,6 +18,18 @@
       "text", "address", "address"
     ],
     "ritual_ZNK19StringOrTranslation8asStringEv": ["text", "address"],
-    "ritual_ZN19StringOrTranslation5clearEv": ["nothing", "address"]
+    "ritual_ZN19StringOrTranslation5clearEv": ["nothing", "address"],
+    "ritual_ZN19StringOrTranslationC1Ev": ["address"],
+    "ritual_ZN19StringOrTranslationC1ERKS_": ["address", "address"],
+    "ritual_get_19StringOrTranslation9arrayData": ["address", "address"],
+    "ritual_set_19StringOrTranslation9arrayData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19StringOrTranslation10stringSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19StringOrTranslation10stringSize": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

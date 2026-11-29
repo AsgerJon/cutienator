@@ -129,3 +129,13 @@ bool ritual_take_QXmlDTDHandler(
     void *call) {
   return static_cast<CuteQXmlDTDHandler *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QXmlDTDHandler::QXmlDTDHandler()
+extern "C" Q_DECL_EXPORT
+QXmlDTDHandler *ritual_ZN14QXmlDTDHandlerC1Ev() {
+  return new CuteQXmlDTDHandler();
+}

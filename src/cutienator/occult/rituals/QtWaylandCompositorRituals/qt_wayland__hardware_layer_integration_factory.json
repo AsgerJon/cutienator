@@ -13,6 +13,10 @@
     ],
     "ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1Ev": ["address"],
+    "ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

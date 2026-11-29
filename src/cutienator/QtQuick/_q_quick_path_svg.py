@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,8 @@ class QQuickPathSvg(QQuickCurve):
   Every function of Qt's QQuickPathSvg that has a ritual and that Python can
   call so far, 6 names in all: 'metaObject', 'tr', 'path', 'setPath',
   'addToPath', 'pathChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickPathSvg that Python can read are
+  attributes, 1 in all: '_path'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,12 +153,26 @@ class QQuickPathSvg(QQuickCurve):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathSvg, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  _path = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_path.GET
+  def _getPath(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickPathSvg::_path'.
+    """
+    #  reads the data member QString QQuickPathSvg::_path
+    return self.uglySide.call('ritual_get_13QQuickPathSvg5_path')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -193,6 +210,17 @@ class QQuickPathSvg(QQuickCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_path.SET
+  def _setPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickPathSvg::_path'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('_path', value, str)
+    #  writes the data member QString QQuickPathSvg::_path
+    self.uglySide.call('ritual_set_13QQuickPathSvg5_path', value)
 
   @overload(str)
   def setPath(self, path: str) -> None:

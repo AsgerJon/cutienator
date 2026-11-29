@@ -101,3 +101,74 @@ QtMultimediaPrivate::QSoundEffectVoice *ritual_ZN19QtMultimediaPrivate17QSoundEf
       static_cast<QtMultimediaPrivate::VoiceId>(voiceId), *sample, volume,
       muted, totalLoopCount, *engineFormat);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const int
+//      QtMultimediaPrivate::QSoundEffectVoice::m_totalFrames
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QtMultimediaPrivate17QSoundEffectVoice13m_totalFrames(
+    QtMultimediaPrivate::QSoundEffectVoice *self) {
+  return self->m_totalFrames;
+}
+
+//  reads the data member const QAudioFormat
+//      QtMultimediaPrivate::QSoundEffectVoice::m_engineFormat
+extern "C" Q_DECL_EXPORT
+QAudioFormat *ritual_get_19QtMultimediaPrivate17QSoundEffectVoice14m_engineFormat(
+    QtMultimediaPrivate::QSoundEffectVoice *self) {
+  return new QAudioFormat(self->m_engineFormat);
+}
+
+//  reads the data member float
+//      QtMultimediaPrivate::QSoundEffectVoice::m_volume
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QtMultimediaPrivate17QSoundEffectVoice8m_volume(
+    QtMultimediaPrivate::QSoundEffectVoice *self) {
+  return self->m_volume;
+}
+
+//  writes the data member float
+//      QtMultimediaPrivate::QSoundEffectVoice::m_volume
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate17QSoundEffectVoice8m_volume(
+    QtMultimediaPrivate::QSoundEffectVoice *self,
+    float value) {
+  self->m_volume = value;
+}
+
+//  reads the data member bool
+//      QtMultimediaPrivate::QSoundEffectVoice::m_muted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QtMultimediaPrivate17QSoundEffectVoice7m_muted(
+    QtMultimediaPrivate::QSoundEffectVoice *self) {
+  return self->m_muted;
+}
+
+//  writes the data member bool
+//      QtMultimediaPrivate::QSoundEffectVoice::m_muted
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate17QSoundEffectVoice7m_muted(
+    QtMultimediaPrivate::QSoundEffectVoice *self,
+    bool value) {
+  self->m_muted = value;
+}
+
+//  reads the data member int
+//      QtMultimediaPrivate::QSoundEffectVoice::m_currentFrame
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QtMultimediaPrivate17QSoundEffectVoice14m_currentFrame(
+    QtMultimediaPrivate::QSoundEffectVoice *self) {
+  return self->m_currentFrame;
+}
+
+//  writes the data member int
+//      QtMultimediaPrivate::QSoundEffectVoice::m_currentFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate17QSoundEffectVoice14m_currentFrame(
+    QtMultimediaPrivate::QSoundEffectVoice *self,
+    int value) {
+  self->m_currentFrame = value;
+}

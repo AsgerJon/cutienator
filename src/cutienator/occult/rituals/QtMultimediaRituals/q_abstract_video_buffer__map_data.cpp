@@ -9,3 +9,36 @@ void ritual_ZN20QAbstractVideoBuffer7MapDataD1Ev(
     QAbstractVideoBuffer::MapData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAbstractVideoBuffer::MapData::MapData()
+extern "C" Q_DECL_EXPORT
+QAbstractVideoBuffer::MapData *ritual_ZN20QAbstractVideoBuffer7MapDataC1Ev() {
+  return new QAbstractVideoBuffer::MapData();
+}
+
+//  QAbstractVideoBuffer::MapData::MapData(const
+//      QAbstractVideoBuffer::MapData &other)
+extern "C" Q_DECL_EXPORT
+QAbstractVideoBuffer::MapData *ritual_ZN20QAbstractVideoBuffer7MapDataC1ERKS0_(
+    const QAbstractVideoBuffer::MapData *other) {
+  return new QAbstractVideoBuffer::MapData(*other);
+}
+
+//  reads the data member int QAbstractVideoBuffer::MapData::planeCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QAbstractVideoBuffer7MapData10planeCount(
+    QAbstractVideoBuffer::MapData *self) {
+  return self->planeCount;
+}
+
+//  writes the data member int QAbstractVideoBuffer::MapData::planeCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractVideoBuffer7MapData10planeCount(
+    QAbstractVideoBuffer::MapData *self,
+    int value) {
+  self->planeCount = value;
+}

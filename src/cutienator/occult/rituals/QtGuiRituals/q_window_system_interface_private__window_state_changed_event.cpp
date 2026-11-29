@@ -28,3 +28,50 @@ void ritual_ZN29QWindowSystemInterfacePrivate23WindowStateChangedEventD1Ev(
     QWindowSystemInterfacePrivate::WindowStateChangedEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::WindowStateChangedEvent::WindowStateChange
+//      dEvent(const QWindowSystemInterfacePrivate::WindowStateChangedEvent
+//      &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::WindowStateChangedEvent *ritual_ZN29QWindowSystemInterfacePrivate23WindowStateChangedEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::WindowStateChangedEvent *other) {
+  return new QWindowSystemInterfacePrivate::WindowStateChangedEvent(*other);
+}
+
+//  reads the data member Qt::WindowStates
+//      QWindowSystemInterfacePrivate::WindowStateChangedEvent::newState
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QWindowSystemInterfacePrivate23WindowStateChangedEvent8newState(
+    QWindowSystemInterfacePrivate::WindowStateChangedEvent *self) {
+  return static_cast<int>(self->newState.toInt());
+}
+
+//  writes the data member Qt::WindowStates
+//      QWindowSystemInterfacePrivate::WindowStateChangedEvent::newState
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate23WindowStateChangedEvent8newState(
+    QWindowSystemInterfacePrivate::WindowStateChangedEvent *self,
+    int value) {
+  self->newState = QFlags<Qt::WindowState>::fromInt(value);
+}
+
+//  reads the data member Qt::WindowStates
+//      QWindowSystemInterfacePrivate::WindowStateChangedEvent::oldState
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QWindowSystemInterfacePrivate23WindowStateChangedEvent8oldState(
+    QWindowSystemInterfacePrivate::WindowStateChangedEvent *self) {
+  return static_cast<int>(self->oldState.toInt());
+}
+
+//  writes the data member Qt::WindowStates
+//      QWindowSystemInterfacePrivate::WindowStateChangedEvent::oldState
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate23WindowStateChangedEvent8oldState(
+    QWindowSystemInterfacePrivate::WindowStateChangedEvent *self,
+    int value) {
+  self->oldState = QFlags<Qt::WindowState>::fromInt(value);
+}

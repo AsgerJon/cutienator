@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QSharedData
@@ -36,7 +39,10 @@ class QCanBusDeviceInfoPrivate(QSharedData):
   -----------
 
   No function of Qt's QCanBusDeviceInfoPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QCanBusDeviceInfoPrivate that Python can read are attributes, 8 in all:
+  'plugin', 'name', 'description', 'serialNumber', 'alias', 'channel',
+  'hasFlexibleDataRate', 'isVirtual'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +87,19 @@ class QCanBusDeviceInfoPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanBusDeviceInfoPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  plugin = Field()
+  name = Field()
+  description = Field()
+  serialNumber = Field()
+  alias = Field()
+  channel = Field()
+  hasFlexibleDataRate = Field()
+  isVirtual = Field()
 
   #  Virtual Variables
 
@@ -88,9 +107,185 @@ class QCanBusDeviceInfoPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @plugin.GET
+  def _getPlugin(self) -> str:
+    """
+    Reads Qt's data member 'QString QCanBusDeviceInfoPrivate::plugin'.
+    """
+    #  reads the data member QString QCanBusDeviceInfoPrivate::plugin
+    return self.uglySide.call('ritual_get_24QCanBusDeviceInfoPrivate6plugin')
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QCanBusDeviceInfoPrivate::name'.
+    """
+    #  reads the data member QString QCanBusDeviceInfoPrivate::name
+    return self.uglySide.call('ritual_get_24QCanBusDeviceInfoPrivate4name')
+
+  @description.GET
+  def _getDescription(self) -> str:
+    """
+    Reads Qt's data member 'QString QCanBusDeviceInfoPrivate::description'.
+    """
+    #  reads the data member QString QCanBusDeviceInfoPrivate::description
+    return self.uglySide.call(
+        'ritual_get_24QCanBusDeviceInfoPrivate11description',
+    )
+
+  @serialNumber.GET
+  def _getSerialNumber(self) -> str:
+    """
+    Reads Qt's data member 'QString QCanBusDeviceInfoPrivate::serialNumber'.
+    """
+    #  reads the data member QString QCanBusDeviceInfoPrivate::serialNumber
+    return self.uglySide.call(
+        'ritual_get_24QCanBusDeviceInfoPrivate12serialNumber',
+    )
+
+  @alias.GET
+  def _getAlias(self) -> str:
+    """
+    Reads Qt's data member 'QString QCanBusDeviceInfoPrivate::alias'.
+    """
+    #  reads the data member QString QCanBusDeviceInfoPrivate::alias
+    return self.uglySide.call('ritual_get_24QCanBusDeviceInfoPrivate5alias')
+
+  @channel.GET
+  def _getChannel(self) -> int:
+    """
+    Reads Qt's data member 'int QCanBusDeviceInfoPrivate::channel'.
+    """
+    #  reads the data member int QCanBusDeviceInfoPrivate::channel
+    return self.uglySide.call(
+        'ritual_get_24QCanBusDeviceInfoPrivate7channel',
+    )
+
+  @hasFlexibleDataRate.GET
+  def _getHasFlexibleDataRate(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QCanBusDeviceInfoPrivate::hasFlexibleDataRate'.
+    """
+    #  reads the data member bool
+    #      QCanBusDeviceInfoPrivate::hasFlexibleDataRate
+    return self.uglySide.call(
+        'ritual_get_24QCanBusDeviceInfoPrivate19hasFlexibleDataRate',
+    )
+
+  @isVirtual.GET
+  def _getIsVirtual(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCanBusDeviceInfoPrivate::isVirtual'.
+    """
+    #  reads the data member bool QCanBusDeviceInfoPrivate::isVirtual
+    return self.uglySide.call(
+        'ritual_get_24QCanBusDeviceInfoPrivate9isVirtual',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @plugin.SET
+  def _setPlugin(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCanBusDeviceInfoPrivate::plugin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('plugin', value, str)
+    #  writes the data member QString QCanBusDeviceInfoPrivate::plugin
+    self.uglySide.call('ritual_set_24QCanBusDeviceInfoPrivate6plugin', value)
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCanBusDeviceInfoPrivate::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QCanBusDeviceInfoPrivate::name
+    self.uglySide.call('ritual_set_24QCanBusDeviceInfoPrivate4name', value)
+
+  @description.SET
+  def _setDescription(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCanBusDeviceInfoPrivate::description'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('description', value, str)
+    #  writes the data member QString QCanBusDeviceInfoPrivate::description
+    self.uglySide.call(
+        'ritual_set_24QCanBusDeviceInfoPrivate11description', value,
+    )
+
+  @serialNumber.SET
+  def _setSerialNumber(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCanBusDeviceInfoPrivate::serialNumber'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('serialNumber', value, str)
+    #  writes the data member QString QCanBusDeviceInfoPrivate::serialNumber
+    self.uglySide.call(
+        'ritual_set_24QCanBusDeviceInfoPrivate12serialNumber', value,
+    )
+
+  @alias.SET
+  def _setAlias(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCanBusDeviceInfoPrivate::alias'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('alias', value, str)
+    #  writes the data member QString QCanBusDeviceInfoPrivate::alias
+    self.uglySide.call('ritual_set_24QCanBusDeviceInfoPrivate5alias', value)
+
+  @channel.SET
+  def _setChannel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCanBusDeviceInfoPrivate::channel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('channel', value, int)
+    #  writes the data member int QCanBusDeviceInfoPrivate::channel
+    self.uglySide.call(
+        'ritual_set_24QCanBusDeviceInfoPrivate7channel', value,
+    )
+
+  @hasFlexibleDataRate.SET
+  def _setHasFlexibleDataRate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QCanBusDeviceInfoPrivate::hasFlexibleDataRate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasFlexibleDataRate', value, bool)
+    #  writes the data member bool
+    #      QCanBusDeviceInfoPrivate::hasFlexibleDataRate
+    self.uglySide.call(
+        'ritual_set_24QCanBusDeviceInfoPrivate19hasFlexibleDataRate', value,
+    )
+
+  @isVirtual.SET
+  def _setIsVirtual(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCanBusDeviceInfoPrivate::isVirtual'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isVirtual', value, bool)
+    #  writes the data member bool QCanBusDeviceInfoPrivate::isVirtual
+    self.uglySide.call(
+        'ritual_set_24QCanBusDeviceInfoPrivate9isVirtual', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +294,18 @@ class QCanBusDeviceInfoPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCanBusDeviceInfoPrivate:
+    """
+    Gives a new QCanBusDeviceInfoPrivate made by Qt's copy constructor: a C++
+    QCanBusDeviceInfoPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QCanBusDeviceInfoPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanBusDeviceInfoPrivate:
+    """As '__copy__': C++ copies a QCanBusDeviceInfoPrivate whole."""
+    return QCanBusDeviceInfoPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +324,29 @@ class QCanBusDeviceInfoPrivate(QSharedData):
     #  QCanBusDeviceInfoPrivate::QCanBusDeviceInfoPrivate()
     self._noteCreation(QCanBusDeviceInfoPrivate, lambda: Rituals.call(
         'ritual_ZN24QCanBusDeviceInfoPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCanBusDeviceInfoPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanBusDeviceInfoPrivate::QCanBusDeviceInfoPrivate(const
+    QCanBusDeviceInfoPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanbusdeviceinfoprivate.html
+
+    Parameters
+    ----------
+
+    other : QCanBusDeviceInfoPrivate
+      Passed on as a value: Qt reads the C++ QCanBusDeviceInfoPrivate, which
+      stays Python's own.
+    """
+    #  QCanBusDeviceInfoPrivate::QCanBusDeviceInfoPrivate(const
+    #      QCanBusDeviceInfoPrivate &other)
+    self._noteCreation(QCanBusDeviceInfoPrivate, lambda: Rituals.call(
+        'ritual_ZN24QCanBusDeviceInfoPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

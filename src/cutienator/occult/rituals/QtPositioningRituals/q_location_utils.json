@@ -64,6 +64,8 @@
     "ritual_ZN14QLocationUtils14getNmeaLatLongERK10QByteArraycS2_cPdS3_": [
       "bool", "address", "char", "address", "char", "address", "address"
     ],
-    "ritual_ZN14QLocationUtilsD1Ev": ["nothing", "address"]
+    "ritual_ZN14QLocationUtilsD1Ev": ["nothing", "address"],
+    "ritual_ZN14QLocationUtilsC1Ev": ["address"],
+    "ritual_ZN14QLocationUtilsC1ERKS_": ["address", "address"]
   }
 }

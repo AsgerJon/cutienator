@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -59,7 +61,8 @@ class QLottieTrimPath(QLottieShape):
   can call so far, 11 names in all: 'clone', 'parse', 'updateProperties',
   'render', 'acceptsTrim', 'applyTrim', 'start', 'end', 'offset',
   'isParallel', 'trim'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QLottieTrimPath that Python can read
+  are attributes, 1 in all: 'm_isParallel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -129,12 +132,26 @@ class QLottieTrimPath(QLottieShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieTrimPath, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_isParallel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_isParallel.GET
+  def _getM_isParallel(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLottieTrimPath::m_isParallel'.
+    """
+    #  reads the data member bool QLottieTrimPath::m_isParallel
+    return self.uglySide.call('ritual_get_15QLottieTrimPath12m_isParallel')
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -237,6 +254,17 @@ class QLottieTrimPath(QLottieShape):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_isParallel.SET
+  def _setM_isParallel(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLottieTrimPath::m_isParallel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isParallel', value, bool)
+    #  writes the data member bool QLottieTrimPath::m_isParallel
+    self.uglySide.call('ritual_set_15QLottieTrimPath12m_isParallel', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,6 +272,18 @@ class QLottieTrimPath(QLottieShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieTrimPath:
+    """
+    Gives a new QLottieTrimPath made by Qt's copy constructor: a C++
+    QLottieTrimPath of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLottieTrimPath(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieTrimPath:
+    """As '__copy__': C++ copies a QLottieTrimPath whole."""
+    return QLottieTrimPath(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

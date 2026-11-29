@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -38,9 +39,10 @@ class QRenderPass(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QRenderPass that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr',
-  'shaderProgram', 'addFilterKey', 'removeFilterKey', 'addRenderState',
-  'removeRenderState', 'addParameter', 'removeParameter', 'setShaderProgram',
+  Python can call so far, 15 names in all: 'metaObject', 'tr',
+  'shaderProgram', 'addFilterKey', 'removeFilterKey', 'filterKeys',
+  'addRenderState', 'removeRenderState', 'renderStates', 'addParameter',
+  'removeParameter', 'parameters', 'setShaderProgram',
   'shaderProgramChanged', 'd_func'. It can be made from Python, in 2 ways;
   see '__init__'.
 
@@ -53,12 +55,6 @@ class QRenderPass(Qt3DCore.QNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QRenderPass::~QRenderPass()': the destructor: Python
     never removes a C++ Qt3DRender::QRenderPass.
-  - Qt's 'QList<QFilterKey *> Qt3DRender::QRenderPass::filterKeys() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<QRenderState *> Qt3DRender::QRenderPass::renderStates()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QList<QParameter *> Qt3DRender::QRenderPass::parameters() const':
-    gives a type Python has no way to take yet.
   - Qt's 'const QRenderPassPrivate *Qt3DRender::QRenderPass::d_func() const':
     takes in Python what 'QRenderPassPrivate
     *Qt3DRender::QRenderPass::d_func()' takes.
@@ -82,9 +78,6 @@ class QRenderPass(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DRender::QRenderPass. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QRenderPass that has no cute function yet,
-    'filterKeys', 'parameters', 'renderStates', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,6 +195,66 @@ class QRenderPass(Qt3DCore.QNode):
         'ritual_ZNK10Qt3DRender11QRenderPass13shaderProgramEv',
     )
     return Qt3DRender.QShaderProgram._cuteAt(address)
+
+  def filterKeys(self) -> QList[Qt3DRender.QFilterKey]:
+    """
+    Calls Qt's 'QList<QFilterKey *> Qt3DRender::QRenderPass::filterKeys()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrenderpass.html#filterKeys
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QFilterKey]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QFilterKey *> Qt3DRender::QRenderPass::filterKeys() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender11QRenderPass10filterKeysEv',
+    )
+    return QList[Qt3DRender.QFilterKey]._cuteOwning(address)
+
+  def renderStates(self) -> QList[Qt3DRender.QRenderState]:
+    """
+    Calls Qt's 'QList<QRenderState *> Qt3DRender::QRenderPass::renderStates()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrenderpass.html#renderStates
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QRenderState]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QRenderState *> Qt3DRender::QRenderPass::renderStates() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender11QRenderPass12renderStatesEv',
+    )
+    return QList[Qt3DRender.QRenderState]._cuteOwning(address)
+
+  def parameters(self) -> QList[Qt3DRender.QParameter]:
+    """
+    Calls Qt's 'QList<QParameter *> Qt3DRender::QRenderPass::parameters()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrenderpass.html#parameters
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QParameter]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QParameter *> Qt3DRender::QRenderPass::parameters() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender11QRenderPass10parametersEv',
+    )
+    return QList[Qt3DRender.QParameter]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -522,36 +575,16 @@ class QRenderPass(Qt3DCore.QNode):
     )
     return Qt3DRender.QRenderPassPrivate._cuteAt(address)
 
-  @staticmethod
-  def filterKeys(*__, **_) -> Never:
-    """
-    Qt's 'QList<QFilterKey *> Qt3DRender::QRenderPass::filterKeys() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QRenderPass.filterKeys' has no cute function yet. Qt's "
-        "'QList<QFilterKey *> Qt3DRender::QRenderPass::filterKeys() const': "
-        "gives a type Python has no way to take yet.")
 
-  @staticmethod
-  def parameters(*__, **_) -> Never:
-    """
-    Qt's 'QList<QParameter *> Qt3DRender::QRenderPass::parameters() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QRenderPass.parameters' has no cute function yet. Qt's "
-        "'QList<QParameter *> Qt3DRender::QRenderPass::parameters() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def renderStates(*__, **_) -> Never:
-    """
-    Qt's 'QList<QRenderState *> Qt3DRender::QRenderPass::renderStates()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QRenderPass.renderStates' has no cute function yet. "
-        "Qt's 'QList<QRenderState *> "
-        "Qt3DRender::QRenderPass::renderStates() const': gives a type "
-        "Python has no way to take yet.")
+#  Qt's 'QList<Qt3DRender::QRenderPass *>': the list of
+#  Qt3DRender::QRenderPass, which 'QList[QRenderPass]' gives. It is made
+#  here, so that there is one as soon as there can be a
+#  Qt3DRender::QRenderPass.
+QList.createKind(
+    QRenderPass, 'address',
+    make='ritual_list_make_Qt3DRender__QRenderPass_ptr',
+    add='ritual_list_add_Qt3DRender__QRenderPass_ptr',
+    size='ritual_list_size_Qt3DRender__QRenderPass_ptr',
+    at='ritual_list_at_Qt3DRender__QRenderPass_ptr',
+    drop='ritual_list_drop_Qt3DRender__QRenderPass_ptr',
+)

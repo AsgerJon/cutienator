@@ -271,3 +271,128 @@ QAbstractDynamicMetaObject *ritual_cast_VDMAbstractItemModelDataType_QAbstractDy
 }
 
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+
+//  reads the data member QV4::PersistentValue
+//      VDMAbstractItemModelDataType::prototype
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_28VDMAbstractItemModelDataType9prototype(
+    VDMAbstractItemModelDataType *self) {
+  return &self->prototype;
+}
+
+//  writes the data member QV4::PersistentValue
+//      VDMAbstractItemModelDataType::prototype
+extern "C" Q_DECL_EXPORT
+void ritual_set_28VDMAbstractItemModelDataType9prototype(
+    VDMAbstractItemModelDataType *self,
+    const QV4::PersistentValue *value) {
+  self->prototype = *value;
+}
+
+//  reads the data member QList<int>
+//      VDMAbstractItemModelDataType::propertyRoles
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_28VDMAbstractItemModelDataType13propertyRoles(
+    VDMAbstractItemModelDataType *self) {
+  return &self->propertyRoles;
+}
+
+//  writes the data member QList<int>
+//      VDMAbstractItemModelDataType::propertyRoles
+extern "C" Q_DECL_EXPORT
+void ritual_set_28VDMAbstractItemModelDataType13propertyRoles(
+    VDMAbstractItemModelDataType *self,
+    const QList<int> *value) {
+  self->propertyRoles = *value;
+}
+
+//  reads the data member QList<int>
+//      VDMAbstractItemModelDataType::watchedRoleIds
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_28VDMAbstractItemModelDataType14watchedRoleIds(
+    VDMAbstractItemModelDataType *self) {
+  return &self->watchedRoleIds;
+}
+
+//  writes the data member QList<int>
+//      VDMAbstractItemModelDataType::watchedRoleIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_28VDMAbstractItemModelDataType14watchedRoleIds(
+    VDMAbstractItemModelDataType *self,
+    const QList<int> *value) {
+  self->watchedRoleIds = *value;
+}
+
+//  reads the data member QList<QByteArray>
+//      VDMAbstractItemModelDataType::watchedRoles
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_28VDMAbstractItemModelDataType12watchedRoles(
+    VDMAbstractItemModelDataType *self) {
+  return &self->watchedRoles;
+}
+
+//  writes the data member QList<QByteArray>
+//      VDMAbstractItemModelDataType::watchedRoles
+extern "C" Q_DECL_EXPORT
+void ritual_set_28VDMAbstractItemModelDataType12watchedRoles(
+    VDMAbstractItemModelDataType *self,
+    const QList<QByteArray> *value) {
+  self->watchedRoles = *value;
+}
+
+//  reads the data member QQmlAdaptorModel *
+//      VDMAbstractItemModelDataType::model
+extern "C" Q_DECL_EXPORT
+QQmlAdaptorModel *ritual_get_28VDMAbstractItemModelDataType5model(
+    VDMAbstractItemModelDataType *self) {
+  return self->model;
+}
+
+//  writes the data member QQmlAdaptorModel *
+//      VDMAbstractItemModelDataType::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_28VDMAbstractItemModelDataType5model(
+    VDMAbstractItemModelDataType *self,
+    QQmlAdaptorModel *value) {
+  self->model = value;
+}
+
+//  reads the data member int VDMAbstractItemModelDataType::propertyOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_28VDMAbstractItemModelDataType14propertyOffset(
+    VDMAbstractItemModelDataType *self) {
+  return self->propertyOffset;
+}
+
+//  writes the data member int VDMAbstractItemModelDataType::propertyOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_28VDMAbstractItemModelDataType14propertyOffset(
+    VDMAbstractItemModelDataType *self,
+    int value) {
+  self->propertyOffset = value;
+}
+
+//  reads the data member int VDMAbstractItemModelDataType::signalOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_28VDMAbstractItemModelDataType12signalOffset(
+    VDMAbstractItemModelDataType *self) {
+  return self->signalOffset;
+}
+
+//  writes the data member int VDMAbstractItemModelDataType::signalOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_28VDMAbstractItemModelDataType12signalOffset(
+    VDMAbstractItemModelDataType *self,
+    int value) {
+  self->signalOffset = value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)

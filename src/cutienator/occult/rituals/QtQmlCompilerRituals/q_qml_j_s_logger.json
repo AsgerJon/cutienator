@@ -105,6 +105,72 @@
     ],
     "ritual_drop_QQmlJSLogger__QList_QQmlJS_LoggerCategory": [
       "nothing", "address"
+    ],
+    "ritual_get_12QQmlJSLogger10m_filePath": ["text", "address"],
+    "ritual_set_12QQmlJSLogger10m_filePath": ["nothing", "address", "text"],
+    "ritual_get_12QQmlJSLogger6m_code": ["text", "address"],
+    "ritual_set_12QQmlJSLogger6m_code": ["nothing", "address", "text"],
+    "ritual_get_12QQmlJSLogger17m_pendingMessages": ["address", "address"],
+    "ritual_set_12QQmlJSLogger17m_pendingMessages": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlJSLogger25m_currentFunctionMessages": [
+      "address", "address"
+    ],
+    "ritual_set_12QQmlJSLogger25m_currentFunctionMessages": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlJSLogger18m_archivedMessages": ["address", "address"],
+    "ritual_set_12QQmlJSLogger18m_archivedMessages": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlJSLogger20m_compileErrorPrefix": ["text", "address"],
+    "ritual_set_12QQmlJSLogger20m_compileErrorPrefix": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_12QQmlJSLogger19m_compileSkipPrefix": ["text", "address"],
+    "ritual_set_12QQmlJSLogger19m_compileSkipPrefix": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_12QQmlJSLogger13m_numWarnings": ["long long", "address"],
+    "ritual_set_12QQmlJSLogger13m_numWarnings": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_12QQmlJSLogger11m_numErrors": ["long long", "address"],
+    "ritual_set_12QQmlJSLogger11m_numErrors": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_12QQmlJSLogger15m_inTransaction": ["bool", "address"],
+    "ritual_set_12QQmlJSLogger15m_inTransaction": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QQmlJSLogger17m_hasCompileError": ["bool", "address"],
+    "ritual_set_12QQmlJSLogger17m_hasCompileError": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QQmlJSLogger24m_hasPendingCompileError": [
+      "bool", "address"
+    ],
+    "ritual_set_12QQmlJSLogger24m_hasPendingCompileError": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QQmlJSLogger16m_hasCompileSkip": ["bool", "address"],
+    "ritual_set_12QQmlJSLogger16m_hasCompileSkip": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QQmlJSLogger12m_isDisabled": ["bool", "address"],
+    "ritual_set_12QQmlJSLogger12m_isDisabled": ["nothing", "address", "bool"],
+    "ritual_get_12QQmlJSLogger13m_manualFlush": ["bool", "address"],
+    "ritual_set_12QQmlJSLogger13m_manualFlush": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QQmlJSLogger22m_compileErrorSeverity": ["int", "address"],
+    "ritual_set_12QQmlJSLogger22m_compileErrorSeverity": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12QQmlJSLogger21m_compileSkipSeverity": ["int", "address"],
+    "ritual_set_12QQmlJSLogger21m_compileSkipSeverity": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -268,3 +268,41 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST19UnaryPlusExpression18lastSour
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::UnaryPlusExpression::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::UnaryPlusExpression::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST19UnaryPlusExpression10expression(
+    QQmlJS::AST::UnaryPlusExpression *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::UnaryPlusExpression::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST19UnaryPlusExpression10expression(
+    QQmlJS::AST::UnaryPlusExpression *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UnaryPlusExpression::plusToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST19UnaryPlusExpression9plusToken(
+    QQmlJS::AST::UnaryPlusExpression *self) {
+  return &self->plusToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UnaryPlusExpression::plusToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST19UnaryPlusExpression9plusToken(
+    QQmlJS::AST::UnaryPlusExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->plusToken = *value;
+}

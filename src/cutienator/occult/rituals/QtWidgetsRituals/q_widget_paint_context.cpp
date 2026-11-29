@@ -34,3 +34,121 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QWidgetPaintContextD1Ev(QWidgetPaintContext *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWidgetPaintContext::QWidgetPaintContext(const QWidgetPaintContext
+//      &other)
+extern "C" Q_DECL_EXPORT
+QWidgetPaintContext *ritual_ZN19QWidgetPaintContextC1ERKS_(
+    const QWidgetPaintContext *other) {
+  return new QWidgetPaintContext(*other);
+}
+
+//  reads the data member QPaintDevice * QWidgetPaintContext::pdev
+extern "C" Q_DECL_EXPORT
+QPaintDevice *ritual_get_19QWidgetPaintContext4pdev(
+    QWidgetPaintContext *self) {
+  return self->pdev;
+}
+
+//  writes the data member QPaintDevice * QWidgetPaintContext::pdev
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWidgetPaintContext4pdev(
+    QWidgetPaintContext *self,
+    QPaintDevice *value) {
+  self->pdev = value;
+}
+
+//  reads the data member QRegion QWidgetPaintContext::rgn
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_19QWidgetPaintContext3rgn(QWidgetPaintContext *self) {
+  return &self->rgn;
+}
+
+//  writes the data member QRegion QWidgetPaintContext::rgn
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWidgetPaintContext3rgn(
+    QWidgetPaintContext *self,
+    const QRegion *value) {
+  self->rgn = *value;
+}
+
+//  reads the data member QPoint QWidgetPaintContext::offset
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_19QWidgetPaintContext6offset(QWidgetPaintContext *self) {
+  return &self->offset;
+}
+
+//  writes the data member QPoint QWidgetPaintContext::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWidgetPaintContext6offset(
+    QWidgetPaintContext *self,
+    const QPoint *value) {
+  self->offset = *value;
+}
+
+//  reads the data member QWidgetPrivate::DrawWidgetFlags
+//      QWidgetPaintContext::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QWidgetPaintContext5flags(QWidgetPaintContext *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member QWidgetPrivate::DrawWidgetFlags
+//      QWidgetPaintContext::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWidgetPaintContext5flags(
+    QWidgetPaintContext *self,
+    int value) {
+  self->flags = QFlags<QWidgetPrivate::DrawWidgetFlag>::fromInt(value);
+}
+
+//  reads the data member QPainter * QWidgetPaintContext::sharedPainter
+extern "C" Q_DECL_EXPORT
+QPainter *ritual_get_19QWidgetPaintContext13sharedPainter(
+    QWidgetPaintContext *self) {
+  return self->sharedPainter;
+}
+
+//  writes the data member QPainter * QWidgetPaintContext::sharedPainter
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWidgetPaintContext13sharedPainter(
+    QWidgetPaintContext *self,
+    QPainter *value) {
+  self->sharedPainter = value;
+}
+
+//  reads the data member QWidgetRepaintManager *
+//      QWidgetPaintContext::repaintManager
+extern "C" Q_DECL_EXPORT
+QWidgetRepaintManager *ritual_get_19QWidgetPaintContext14repaintManager(
+    QWidgetPaintContext *self) {
+  return self->repaintManager;
+}
+
+//  writes the data member QWidgetRepaintManager *
+//      QWidgetPaintContext::repaintManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWidgetPaintContext14repaintManager(
+    QWidgetPaintContext *self,
+    QWidgetRepaintManager *value) {
+  self->repaintManager = value;
+}
+
+//  reads the data member QPainter * QWidgetPaintContext::painter
+extern "C" Q_DECL_EXPORT
+QPainter *ritual_get_19QWidgetPaintContext7painter(
+    QWidgetPaintContext *self) {
+  return self->painter;
+}
+
+//  writes the data member QPainter * QWidgetPaintContext::painter
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWidgetPaintContext7painter(
+    QWidgetPaintContext *self,
+    QPainter *value) {
+  self->painter = value;
+}

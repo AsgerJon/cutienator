@@ -8,6 +8,8 @@
     "ritual_ZN19CppQBarCategoryAxis20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19CppQBarCategoryAxisD1Ev": ["nothing", "address"]
+    "ritual_ZN19CppQBarCategoryAxisD1Ev": ["nothing", "address"],
+    "ritual_ZN19CppQBarCategoryAxisC1Ev": ["address"],
+    "ritual_ZN19CppQBarCategoryAxisC1ERKS_": ["address", "address"]
   }
 }

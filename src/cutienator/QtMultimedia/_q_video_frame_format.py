@@ -879,6 +879,18 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QVideoFrameFormat:
+    """
+    Gives a new QVideoFrameFormat made by Qt's copy constructor: a C++
+    QVideoFrameFormat of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QVideoFrameFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QVideoFrameFormat:
+    """As '__copy__': C++ copies a QVideoFrameFormat whole."""
+    return QVideoFrameFormat(self)
+
   @overload(THIS)
   def __eq__(self, format: QVideoFrameFormat) -> bool:
     """

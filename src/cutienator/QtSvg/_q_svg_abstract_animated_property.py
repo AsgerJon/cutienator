@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -38,20 +40,20 @@ class QSvgAbstractAnimatedProperty(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgAbstractAnimatedProperty that has a ritual and
-  that Python can call so far, 8 names in all: 'appendKeyFrame', 'easingAt',
-  'setPropertyName', 'propertyName', 'type', 'interpolatedValue',
-  'interpolate', 'createAnimatedProperty'. It can be made from Python, in 1
-  way; see '__init__'.
+  that Python can call so far, 10 names in all: 'setKeyFrames',
+  'appendKeyFrame', 'keyFrames', 'easingAt', 'setPropertyName',
+  'propertyName', 'type', 'interpolatedValue', 'interpolate',
+  'createAnimatedProperty'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QSvgAbstractAnimatedProperty that
+  Python can read are attributes, 4 in all: 'm_keyFrames',
+  'm_interpolatedValue', 'm_propertyName', 'm_type'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgAbstractAnimatedProperty::~QSvgAbstractAnimatedProperty()': the
     destructor: Python never removes a C++ QSvgAbstractAnimatedProperty.
-  - Qt's 'void QSvgAbstractAnimatedProperty::setKeyFrames(const QList<qreal>
-    &keyFrames)': names 'QList<qreal>', which has no cute class yet.
-  - Qt's 'QList<qreal> QSvgAbstractAnimatedProperty::keyFrames() const':
-    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -71,8 +73,8 @@ class QSvgAbstractAnimatedProperty(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSvgAbstractAnimatedProperty.
   - Each name of Qt's QSvgAbstractAnimatedProperty that has no cute function
-    yet, 'appendEasing', 'keyFrames', 'setKeyFrames', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, 'appendEasing', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QSvgAbstractAnimatedProperty, each a class in
@@ -163,12 +165,97 @@ class QSvgAbstractAnimatedProperty(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgAbstractAnimatedProperty, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_keyFrames = Field()
+  m_interpolatedValue = Field()
+  m_propertyName = Field()
+  m_type = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_keyFrames.GET
+  def _getM_keyFrames(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal>
+    QSvgAbstractAnimatedProperty::m_keyFrames' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSvgAbstractAnimatedProperty. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<qreal>
+    #      QSvgAbstractAnimatedProperty::m_keyFrames
+    address = self.uglySide.call(
+        'ritual_get_28QSvgAbstractAnimatedProperty11m_keyFrames',
+    )
+    return QList[float]._cuteInside(address, self)
+
+  @m_interpolatedValue.GET
+  def _getM_interpolatedValue(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    QSvgAbstractAnimatedProperty::m_interpolatedValue' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgAbstractAnimatedProperty. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVariant
+    #      QSvgAbstractAnimatedProperty::m_interpolatedValue
+    address = self.uglySide.call(
+        'ritual_get_28QSvgAbstractAnimatedProperty19m_interpolatedValue',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_propertyName.GET
+  def _getM_propertyName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QSvgAbstractAnimatedProperty::m_propertyName'.
+    """
+    #  reads the data member QString
+    #      QSvgAbstractAnimatedProperty::m_propertyName
+    return self.uglySide.call(
+        'ritual_get_28QSvgAbstractAnimatedProperty14m_propertyName',
+    )
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'QSvgAbstractAnimatedProperty::Type
+    QSvgAbstractAnimatedProperty::m_type'.
+    """
+    #  reads the data member Type QSvgAbstractAnimatedProperty::m_type
+    return QSvgAbstractAnimatedProperty.Type(self.uglySide.call(
+        'ritual_get_28QSvgAbstractAnimatedProperty6m_type',
+    ))
+
+  def keyFrames(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> QSvgAbstractAnimatedProperty::keyFrames()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgabstractanimatedproperty.html#keyFrames
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> QSvgAbstractAnimatedProperty::keyFrames() const
+    address = self.uglySide.call(
+        'ritual_ZNK28QSvgAbstractAnimatedProperty9keyFramesEv',
+    )
+    return QList[float]._cuteOwning(address)
 
   @overload(int)
   def easingAt(self, i: int) -> Optional[QSvgEasingInterface]:
@@ -262,6 +349,94 @@ class QSvgAbstractAnimatedProperty(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_keyFrames.SET
+  def _setM_keyFrames(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal>
+    QSvgAbstractAnimatedProperty::m_keyFrames'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('m_keyFrames', value, QList[float])
+    #  writes the data member QList<qreal>
+    #      QSvgAbstractAnimatedProperty::m_keyFrames
+    self.uglySide.call(
+        'ritual_set_28QSvgAbstractAnimatedProperty11m_keyFrames',
+        self._valueOf(value),
+    )
+
+  @m_interpolatedValue.SET
+  def _setM_interpolatedValue(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    QSvgAbstractAnimatedProperty::m_interpolatedValue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_interpolatedValue', value, QVariant)
+    #  writes the data member QVariant
+    #      QSvgAbstractAnimatedProperty::m_interpolatedValue
+    self.uglySide.call(
+        'ritual_set_28QSvgAbstractAnimatedProperty19m_interpolatedValue',
+        self._valueOf(value),
+    )
+
+  @m_propertyName.SET
+  def _setM_propertyName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QSvgAbstractAnimatedProperty::m_propertyName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_propertyName', value, str)
+    #  writes the data member QString
+    #      QSvgAbstractAnimatedProperty::m_propertyName
+    self.uglySide.call(
+        'ritual_set_28QSvgAbstractAnimatedProperty14m_propertyName', value,
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QSvgAbstractAnimatedProperty::Type
+    QSvgAbstractAnimatedProperty::m_type'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgAbstractAnimatedProperty.Type):
+      raise TypeException('m_type', value, QSvgAbstractAnimatedProperty.Type)
+    #  writes the data member Type QSvgAbstractAnimatedProperty::m_type
+    self.uglySide.call(
+        'ritual_set_28QSvgAbstractAnimatedProperty6m_type', value.value,
+    )
+
+  @overload(QList[float])
+  def setKeyFrames(self, keyFrames: QList[float]) -> None:
+    """
+    Calls Qt's 'void QSvgAbstractAnimatedProperty::setKeyFrames(const
+    QList<qreal> &keyFrames)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgabstractanimatedproperty.html#setKeyFrames
+
+    Parameters
+    ----------
+
+    keyFrames : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QSvgAbstractAnimatedProperty::setKeyFrames(const QList<qreal>
+    #      &keyFrames)
+    self.uglySide.call(
+        'ritual_ZN28QSvgAbstractAnimatedProperty12setKeyFramesERK5QListIdE',
+        self._valueOf(keyFrames),
+    )
 
   @overload(str)
   def setPropertyName(self, name: str) -> None:
@@ -405,29 +580,6 @@ class QSvgAbstractAnimatedProperty(CuteMixin, metaclass=MetaCute):
         "easing)': the compiler refuses its ritual as it would be written "
         "here: call to deleted constructor of 'QSvgEasingInterfacePtr' (aka "
         "'std::unique_ptr<QSvgEasingInterface>').")
-
-  @staticmethod
-  def keyFrames(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> QSvgAbstractAnimatedProperty::keyFrames() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSvgAbstractAnimatedProperty.keyFrames' has no cute function yet. "
-        "Qt's 'QList<qreal> QSvgAbstractAnimatedProperty::keyFrames() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setKeyFrames(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgAbstractAnimatedProperty::setKeyFrames(const QList<qreal>
-    &keyFrames)': names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSvgAbstractAnimatedProperty.setKeyFrames' has no cute function "
-        "yet. Qt's 'void QSvgAbstractAnimatedProperty::setKeyFrames(const "
-        "QList<qreal> &keyFrames)': names 'QList<qreal>', which has no cute "
-        "class yet.")
 
 
 #  Qt's 'QList<QSvgAbstractAnimatedProperty *>': the list of

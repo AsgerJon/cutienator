@@ -15,13 +15,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QEvent, QList, QObjectPrivate
 from ..QtGui import QPointingDevice, QPointingDevicePrivate
+from . import QQuickDeliveryAgent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -30,8 +34,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QContextMenuEvent, QEventPoint, QInputDevice, QKeyEvent
   from ..QtGui import QMouseEvent, QMutableSinglePointEvent, QPointerEvent
   from ..QtGui import QTouchEvent, QVector2D
-  from . import QQuickDeliveryAgent, QQuickDragGrabber, QQuickItem
-  from . import QQuickPointingDeviceExtra, QQuickWindow
+  from . import QQuickDragGrabber, QQuickItem, QQuickPointingDeviceExtra
+  from . import QQuickWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -95,7 +99,16 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
   'deliverHoverEventToItem', 'sendHoverEvent', 'clearHover',
   'deliverDragEvent', 'dragOverThreshold', 'contextMenuTargets',
   'deliverContextMenuEvent'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickDeliveryAgentPrivate that Python
+  can read are attributes, 23 in all: 'rootItem', 'activeFocusItem',
+  'dragGrabber', 'lastUngrabbed', 'hoverItems', 'hasFiltered',
+  'skipDelivery', 'currentHoverId', 'lastWheelEventAccepted',
+  'compressedTouchCount', 'allowChildEventFiltering', 'hoveredLeafItemFound',
+  'isSubsceneAgent', 'frameSynchronousHoverInterval',
+  'frameSynchronousHoverTimer', 'lastFocusReason',
+  'pointerEventRecursionGuard', 'touchMouseId', 'touchMouseDevice',
+  'touchMousePressTimestamp', 'touchMousePressPos', 'sceneTransform',
+  'lastMousePosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -197,9 +210,10 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     What exists
     -----------
 
-    No function of Qt's QQuickDeliveryAgentPrivate::HoverItemState yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QQuickDeliveryAgentPrivate::HoverItemState yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQuickDeliveryAgentPrivate::HoverItemState that Python can read are
+    attributes, 1 in all: 'hoverId'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -248,6 +262,13 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickDeliveryAgentPrivate::HoverItemState,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    hoverId = Field()
 
     #  Virtual Variables
 
@@ -255,9 +276,37 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @hoverId.GET
+    def _getHoverId(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QQuickDeliveryAgentPrivate::HoverItemState::hoverId'.
+      """
+      #  reads the data member uint
+      #      QQuickDeliveryAgentPrivate::HoverItemState::hoverId
+      return self.uglySide.call(
+          'ritual_get_26QQuickDeliveryAgentPrivate14HoverItemState7hoverId',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @hoverId.SET
+    def _setHoverId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QQuickDeliveryAgentPrivate::HoverItemState::hoverId'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('hoverId', value, int)
+      #  writes the data member uint
+      #      QQuickDeliveryAgentPrivate::HoverItemState::hoverId
+      self.uglySide.call(
+          'ritual_set_26QQuickDeliveryAgentPrivate14HoverItemState7hoverId',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,9 +316,67 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> HoverItemState:
+      """
+      Gives a new QQuickDeliveryAgentPrivate::HoverItemState made by Qt's
+      copy constructor: a C++ QQuickDeliveryAgentPrivate::HoverItemState of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QQuickDeliveryAgentPrivate.HoverItemState(self)
+
+    def __deepcopy__(self, memo: dict) -> HoverItemState:
+      """As '__copy__': C++ copies a QQuickDeliveryAgentPrivate::HoverItemState whole."""
+      return QQuickDeliveryAgentPrivate.HoverItemState(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickDeliveryAgentPrivate::HoverItemState::HoverItemState()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickdeliveryagentprivate-hoveritemstate.html
+      """
+      #  QQuickDeliveryAgentPrivate::HoverItemState::HoverItemState()
+      self._noteCreation(
+          QQuickDeliveryAgentPrivate.HoverItemState, lambda: Rituals.call(
+              'ritual_ZN26QQuickDeliveryAgentPrivate14HoverItemStateC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuickDeliveryAgentPrivate.HoverItemState,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickDeliveryAgentPrivate::HoverItemState::HoverItemState(const
+      QQuickDeliveryAgentPrivate::HoverItemState &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickdeliveryagentprivate-hoveritemstate.html
+
+      Parameters
+      ----------
+
+      other : QQuickDeliveryAgentPrivate.HoverItemState
+        Passed on as a value: Qt reads the C++
+        QQuickDeliveryAgentPrivate::HoverItemState, which stays Python's own.
+      """
+      #  QQuickDeliveryAgentPrivate::HoverItemState::HoverItemState(const
+      #      QQuickDeliveryAgentPrivate::HoverItemState &other)
+      self._noteCreation(
+          QQuickDeliveryAgentPrivate.HoverItemState, lambda: Rituals.call(
+              'ritual_ZN26QQuickDeliveryAgentPrivate14HoverItemStateC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,7 +438,6 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
         'PK10QQuickItem',
         CuteMixin._addressOf(item),
     )
-    from . import QQuickDeliveryAgent
     return QQuickDeliveryAgent._cuteAt(address)
 
   @staticmethod
@@ -869,12 +975,348 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickDeliveryAgentPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  rootItem = Field()
+  activeFocusItem = Field()
+  dragGrabber = Field()
+  lastUngrabbed = Field()
+  hoverItems = Field()
+  hasFiltered = Field()
+  skipDelivery = Field()
+  currentHoverId = Field()
+  lastWheelEventAccepted = Field()
+  compressedTouchCount = Field()
+  allowChildEventFiltering = Field()
+  hoveredLeafItemFound = Field()
+  isSubsceneAgent = Field()
+  frameSynchronousHoverInterval = Field()
+  frameSynchronousHoverTimer = Field()
+  lastFocusReason = Field()
+  pointerEventRecursionGuard = Field()
+  touchMouseId = Field()
+  touchMouseDevice = Field()
+  touchMousePressTimestamp = Field()
+  touchMousePressPos = Field()
+  sceneTransform = Field()
+  lastMousePosition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rootItem.GET
+  def _getRootItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickDeliveryAgentPrivate::rootItem'.
+    """
+    #  reads the data member QQuickItem *
+    #      QQuickDeliveryAgentPrivate::rootItem
+    address = self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate8rootItem',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @activeFocusItem.GET
+  def _getActiveFocusItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickDeliveryAgentPrivate::activeFocusItem'.
+    """
+    #  reads the data member QQuickItem *
+    #      QQuickDeliveryAgentPrivate::activeFocusItem
+    address = self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate15activeFocusItem',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @dragGrabber.GET
+  def _getDragGrabber(self) -> Optional[QQuickDragGrabber]:
+    """
+    Reads Qt's data member 'QQuickDragGrabber *
+    QQuickDeliveryAgentPrivate::dragGrabber'.
+    """
+    #  reads the data member QQuickDragGrabber *
+    #      QQuickDeliveryAgentPrivate::dragGrabber
+    address = self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate11dragGrabber',
+    )
+    from . import QQuickDragGrabber
+    return QQuickDragGrabber._cuteAt(address)
+
+  @lastUngrabbed.GET
+  def _getLastUngrabbed(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickDeliveryAgentPrivate::lastUngrabbed'.
+    """
+    #  reads the data member QQuickItem *
+    #      QQuickDeliveryAgentPrivate::lastUngrabbed
+    address = self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate13lastUngrabbed',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @hoverItems.GET
+  def _getHoverItems(self) -> QList[HoverItemState]:
+    """
+    Reads Qt's data member 'QQuickDeliveryAgentPrivate::HoverItems
+    QQuickDeliveryAgentPrivate::hoverItems' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickDeliveryAgentPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member HoverItems
+    #      QQuickDeliveryAgentPrivate::hoverItems
+    address = self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate10hoverItems',
+    )
+    return QList[QQuickDeliveryAgentPrivate.HoverItemState]._cuteInside(address, self)
+
+  @hasFiltered.GET
+  def _getHasFiltered(self) -> QList[QQuickItem]:
+    """
+    Reads Qt's data member 'QList<QQuickItem *>
+    QQuickDeliveryAgentPrivate::hasFiltered' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickDeliveryAgentPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickItem *>
+    #      QQuickDeliveryAgentPrivate::hasFiltered
+    address = self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate11hasFiltered',
+    )
+    from . import QQuickItem
+    return QList[QQuickItem]._cuteInside(address, self)
+
+  @skipDelivery.GET
+  def _getSkipDelivery(self) -> QList[QQuickItem]:
+    """
+    Reads Qt's data member 'QList<QQuickItem *>
+    QQuickDeliveryAgentPrivate::skipDelivery' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickDeliveryAgentPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickItem *>
+    #      QQuickDeliveryAgentPrivate::skipDelivery
+    address = self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate12skipDelivery',
+    )
+    from . import QQuickItem
+    return QList[QQuickItem]._cuteInside(address, self)
+
+  @currentHoverId.GET
+  def _getCurrentHoverId(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickDeliveryAgentPrivate::currentHoverId'.
+    """
+    #  reads the data member uint QQuickDeliveryAgentPrivate::currentHoverId
+    return self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate14currentHoverId',
+    )
+
+  @lastWheelEventAccepted.GET
+  def _getLastWheelEventAccepted(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QQuickDeliveryAgentPrivate::lastWheelEventAccepted'.
+    """
+    #  reads the data member uint
+    #      QQuickDeliveryAgentPrivate::lastWheelEventAccepted
+    return self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate22lastWheelEventAccepted',
+    )
+
+  @compressedTouchCount.GET
+  def _getCompressedTouchCount(self) -> int:
+    """
+    Reads Qt's data member 'uchar
+    QQuickDeliveryAgentPrivate::compressedTouchCount'.
+    """
+    #  reads the data member uchar
+    #      QQuickDeliveryAgentPrivate::compressedTouchCount
+    return self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate20compressedTouchCount',
+    )
+
+  @allowChildEventFiltering.GET
+  def _getAllowChildEventFiltering(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickDeliveryAgentPrivate::allowChildEventFiltering'.
+    """
+    #  reads the data member bool
+    #      QQuickDeliveryAgentPrivate::allowChildEventFiltering
+    return self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate24allowChildEventFiltering',
+    )
+
+  @hoveredLeafItemFound.GET
+  def _getHoveredLeafItemFound(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickDeliveryAgentPrivate::hoveredLeafItemFound'.
+    """
+    #  reads the data member bool
+    #      QQuickDeliveryAgentPrivate::hoveredLeafItemFound
+    return self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate20hoveredLeafItemFound',
+    )
+
+  @isSubsceneAgent.GET
+  def _getIsSubsceneAgent(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickDeliveryAgentPrivate::isSubsceneAgent'.
+    """
+    #  reads the data member bool QQuickDeliveryAgentPrivate::isSubsceneAgent
+    return self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate15isSubsceneAgent',
+    )
+
+  @frameSynchronousHoverInterval.GET
+  def _getFrameSynchronousHoverInterval(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickDeliveryAgentPrivate::frameSynchronousHoverInterval'.
+    """
+    #  reads the data member int
+    #      QQuickDeliveryAgentPrivate::frameSynchronousHoverInterval
+    return self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate29frameSynchronousHoverInte'
+        'rval',
+    )
+
+  @frameSynchronousHoverTimer.GET
+  def _getFrameSynchronousHoverTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer
+    QQuickDeliveryAgentPrivate::frameSynchronousHoverTimer' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickDeliveryAgentPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QElapsedTimer
+    #      QQuickDeliveryAgentPrivate::frameSynchronousHoverTimer
+    address = self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate26frameSynchronousHoverTime'
+        'r',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @lastFocusReason.GET
+  def _getLastFocusReason(self) -> Qt.FocusReason:
+    """
+    Reads Qt's data member 'Qt::FocusReason
+    QQuickDeliveryAgentPrivate::lastFocusReason'.
+    """
+    #  reads the data member Qt::FocusReason
+    #      QQuickDeliveryAgentPrivate::lastFocusReason
+    return Qt.FocusReason(self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate15lastFocusReason',
+    ))
+
+  @pointerEventRecursionGuard.GET
+  def _getPointerEventRecursionGuard(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickDeliveryAgentPrivate::pointerEventRecursionGuard'.
+    """
+    #  reads the data member int
+    #      QQuickDeliveryAgentPrivate::pointerEventRecursionGuard
+    return self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate26pointerEventRecursionGuar'
+        'd',
+    )
+
+  @touchMouseId.GET
+  def _getTouchMouseId(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickDeliveryAgentPrivate::touchMouseId'.
+    """
+    #  reads the data member int QQuickDeliveryAgentPrivate::touchMouseId
+    return self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate12touchMouseId',
+    )
+
+  @touchMouseDevice.GET
+  def _getTouchMouseDevice(self) -> Optional[QPointingDevice]:
+    """
+    Reads Qt's data member 'const QPointingDevice *
+    QQuickDeliveryAgentPrivate::touchMouseDevice'.
+    """
+    #  reads the data member const QPointingDevice *
+    #      QQuickDeliveryAgentPrivate::touchMouseDevice
+    address = self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate16touchMouseDevice',
+    )
+    return QPointingDevice._cuteAt(address)
+
+  @touchMousePressTimestamp.GET
+  def _getTouchMousePressTimestamp(self) -> int:
+    """
+    Reads Qt's data member 'ulong
+    QQuickDeliveryAgentPrivate::touchMousePressTimestamp'.
+    """
+    #  reads the data member ulong
+    #      QQuickDeliveryAgentPrivate::touchMousePressTimestamp
+    return self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate24touchMousePressTimestamp',
+    )
+
+  @touchMousePressPos.GET
+  def _getTouchMousePressPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    QQuickDeliveryAgentPrivate::touchMousePressPos' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickDeliveryAgentPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      QQuickDeliveryAgentPrivate::touchMousePressPos
+    address = self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate18touchMousePressPos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @sceneTransform.GET
+  def _getSceneTransform(self) -> Optional[QQuickDeliveryAgent.Transform]:
+    """
+    Reads Qt's data member 'QQuickDeliveryAgent::Transform *
+    QQuickDeliveryAgentPrivate::sceneTransform'.
+    """
+    #  reads the data member QQuickDeliveryAgent::Transform *
+    #      QQuickDeliveryAgentPrivate::sceneTransform
+    address = self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate14sceneTransform',
+    )
+    return QQuickDeliveryAgent.Transform._cuteAt(address)
+
+  @lastMousePosition.GET
+  def _getLastMousePosition(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QQuickDeliveryAgentPrivate::lastMousePosition' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickDeliveryAgentPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF
+    #      QQuickDeliveryAgentPrivate::lastMousePosition
+    address = self.uglySide.call(
+        'ritual_get_26QQuickDeliveryAgentPrivate17lastMousePosition',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
 
   def focusTargetItem(self) -> Optional[QQuickItem]:
     """
@@ -1088,6 +1530,389 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rootItem.SET
+  def _setRootItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickDeliveryAgentPrivate::rootItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('rootItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickDeliveryAgentPrivate::rootItem
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate8rootItem',
+        self._addressOf(value),
+    )
+
+  @activeFocusItem.SET
+  def _setActiveFocusItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickDeliveryAgentPrivate::activeFocusItem'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('activeFocusItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickDeliveryAgentPrivate::activeFocusItem
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate15activeFocusItem',
+        self._addressOf(value),
+    )
+
+  @dragGrabber.SET
+  def _setDragGrabber(self, value: QQuickDragGrabber) -> None:
+    """
+    Writes Qt's data member 'QQuickDragGrabber *
+    QQuickDeliveryAgentPrivate::dragGrabber'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickDragGrabber
+    if not isinstance(value, (QQuickDragGrabber, NoneType)):
+      raise TypeException('dragGrabber', value, QQuickDragGrabber, NoneType)
+    #  writes the data member QQuickDragGrabber *
+    #      QQuickDeliveryAgentPrivate::dragGrabber
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate11dragGrabber',
+        self._addressOf(value),
+    )
+
+  @lastUngrabbed.SET
+  def _setLastUngrabbed(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickDeliveryAgentPrivate::lastUngrabbed'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('lastUngrabbed', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickDeliveryAgentPrivate::lastUngrabbed
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate13lastUngrabbed',
+        self._addressOf(value),
+    )
+
+  @hoverItems.SET
+  def _setHoverItems(self, value: QList[HoverItemState]) -> None:
+    """
+    Writes Qt's data member 'QQuickDeliveryAgentPrivate::HoverItems
+    QQuickDeliveryAgentPrivate::hoverItems'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickDeliveryAgentPrivate.HoverItemState](value)
+    if not isinstance(value, QList[QQuickDeliveryAgentPrivate.HoverItemState]):
+      raise TypeException(
+          'hoverItems', value, QList[QQuickDeliveryAgentPrivate.HoverItemState])
+    #  writes the data member HoverItems
+    #      QQuickDeliveryAgentPrivate::hoverItems
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate10hoverItems',
+        self._valueOf(value),
+    )
+
+  @hasFiltered.SET
+  def _setHasFiltered(self, value: QList[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickItem *>
+    QQuickDeliveryAgentPrivate::hasFiltered'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickItem](value)
+    if not isinstance(value, QList[QQuickItem]):
+      raise TypeException('hasFiltered', value, QList[QQuickItem])
+    #  writes the data member QList<QQuickItem *>
+    #      QQuickDeliveryAgentPrivate::hasFiltered
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate11hasFiltered',
+        self._valueOf(value),
+    )
+
+  @skipDelivery.SET
+  def _setSkipDelivery(self, value: QList[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickItem *>
+    QQuickDeliveryAgentPrivate::skipDelivery'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickItem](value)
+    if not isinstance(value, QList[QQuickItem]):
+      raise TypeException('skipDelivery', value, QList[QQuickItem])
+    #  writes the data member QList<QQuickItem *>
+    #      QQuickDeliveryAgentPrivate::skipDelivery
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate12skipDelivery',
+        self._valueOf(value),
+    )
+
+  @currentHoverId.SET
+  def _setCurrentHoverId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QQuickDeliveryAgentPrivate::currentHoverId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentHoverId', value, int)
+    #  writes the data member uint QQuickDeliveryAgentPrivate::currentHoverId
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate14currentHoverId', value,
+    )
+
+  @lastWheelEventAccepted.SET
+  def _setLastWheelEventAccepted(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QQuickDeliveryAgentPrivate::lastWheelEventAccepted'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastWheelEventAccepted', value, int)
+    #  writes the data member uint
+    #      QQuickDeliveryAgentPrivate::lastWheelEventAccepted
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate22lastWheelEventAccepted',
+        value,
+    )
+
+  @compressedTouchCount.SET
+  def _setCompressedTouchCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uchar
+    QQuickDeliveryAgentPrivate::compressedTouchCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('compressedTouchCount', value, int)
+    #  writes the data member uchar
+    #      QQuickDeliveryAgentPrivate::compressedTouchCount
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate20compressedTouchCount',
+        value,
+    )
+
+  @allowChildEventFiltering.SET
+  def _setAllowChildEventFiltering(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickDeliveryAgentPrivate::allowChildEventFiltering'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('allowChildEventFiltering', value, bool)
+    #  writes the data member bool
+    #      QQuickDeliveryAgentPrivate::allowChildEventFiltering
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate24allowChildEventFiltering',
+        value,
+    )
+
+  @hoveredLeafItemFound.SET
+  def _setHoveredLeafItemFound(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickDeliveryAgentPrivate::hoveredLeafItemFound'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hoveredLeafItemFound', value, bool)
+    #  writes the data member bool
+    #      QQuickDeliveryAgentPrivate::hoveredLeafItemFound
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate20hoveredLeafItemFound',
+        value,
+    )
+
+  @isSubsceneAgent.SET
+  def _setIsSubsceneAgent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickDeliveryAgentPrivate::isSubsceneAgent'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isSubsceneAgent', value, bool)
+    #  writes the data member bool
+    #      QQuickDeliveryAgentPrivate::isSubsceneAgent
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate15isSubsceneAgent', value,
+    )
+
+  @frameSynchronousHoverInterval.SET
+  def _setFrameSynchronousHoverInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickDeliveryAgentPrivate::frameSynchronousHoverInterval'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('frameSynchronousHoverInterval', value, int)
+    #  writes the data member int
+    #      QQuickDeliveryAgentPrivate::frameSynchronousHoverInterval
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate29frameSynchronousHoverInte'
+        'rval',
+        value,
+    )
+
+  @frameSynchronousHoverTimer.SET
+  def _setFrameSynchronousHoverTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QQuickDeliveryAgentPrivate::frameSynchronousHoverTimer'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('frameSynchronousHoverTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer
+    #      QQuickDeliveryAgentPrivate::frameSynchronousHoverTimer
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate26frameSynchronousHoverTime'
+        'r',
+        self._valueOf(value),
+    )
+
+  @lastFocusReason.SET
+  def _setLastFocusReason(self, value: Qt.FocusReason) -> None:
+    """
+    Writes Qt's data member 'Qt::FocusReason
+    QQuickDeliveryAgentPrivate::lastFocusReason'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.FocusReason):
+      raise TypeException('lastFocusReason', value, Qt.FocusReason)
+    #  writes the data member Qt::FocusReason
+    #      QQuickDeliveryAgentPrivate::lastFocusReason
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate15lastFocusReason',
+        value.value,
+    )
+
+  @pointerEventRecursionGuard.SET
+  def _setPointerEventRecursionGuard(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickDeliveryAgentPrivate::pointerEventRecursionGuard'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pointerEventRecursionGuard', value, int)
+    #  writes the data member int
+    #      QQuickDeliveryAgentPrivate::pointerEventRecursionGuard
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate26pointerEventRecursionGuar'
+        'd',
+        value,
+    )
+
+  @touchMouseId.SET
+  def _setTouchMouseId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickDeliveryAgentPrivate::touchMouseId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('touchMouseId', value, int)
+    #  writes the data member int QQuickDeliveryAgentPrivate::touchMouseId
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate12touchMouseId', value,
+    )
+
+  @touchMouseDevice.SET
+  def _setTouchMouseDevice(self, value: QPointingDevice) -> None:
+    """
+    Writes Qt's data member 'const QPointingDevice *
+    QQuickDeliveryAgentPrivate::touchMouseDevice'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QPointingDevice, NoneType)):
+      raise TypeException(
+          'touchMouseDevice', value, QPointingDevice, NoneType)
+    #  writes the data member const QPointingDevice *
+    #      QQuickDeliveryAgentPrivate::touchMouseDevice
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate16touchMouseDevice',
+        self._addressOf(value),
+    )
+
+  @touchMousePressTimestamp.SET
+  def _setTouchMousePressTimestamp(self, value: int) -> None:
+    """
+    Writes Qt's data member 'ulong
+    QQuickDeliveryAgentPrivate::touchMousePressTimestamp'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('touchMousePressTimestamp', value, int)
+    #  writes the data member ulong
+    #      QQuickDeliveryAgentPrivate::touchMousePressTimestamp
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate24touchMousePressTimestamp',
+        value,
+    )
+
+  @touchMousePressPos.SET
+  def _setTouchMousePressPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QQuickDeliveryAgentPrivate::touchMousePressPos'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('touchMousePressPos', value, QPoint)
+    #  writes the data member QPoint
+    #      QQuickDeliveryAgentPrivate::touchMousePressPos
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate18touchMousePressPos',
+        self._valueOf(value),
+    )
+
+  @sceneTransform.SET
+  def _setSceneTransform(self, value: QQuickDeliveryAgent.Transform) -> None:
+    """
+    Writes Qt's data member 'QQuickDeliveryAgent::Transform *
+    QQuickDeliveryAgentPrivate::sceneTransform'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickDeliveryAgent.Transform, NoneType)):
+      raise TypeException(
+          'sceneTransform', value, QQuickDeliveryAgent.Transform, NoneType)
+    #  writes the data member QQuickDeliveryAgent::Transform *
+    #      QQuickDeliveryAgentPrivate::sceneTransform
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate14sceneTransform',
+        self._addressOf(value),
+    )
+
+  @lastMousePosition.SET
+  def _setLastMousePosition(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickDeliveryAgentPrivate::lastMousePosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('lastMousePosition', value, QPointF)
+    #  writes the data member QPointF
+    #      QQuickDeliveryAgentPrivate::lastMousePosition
+    self.uglySide.call(
+        'ritual_set_26QQuickDeliveryAgentPrivate17lastMousePosition',
+        self._valueOf(value, 'QPointF'),
+    )
+
   @overload(QQuickItem, QQuickItem, Qt.FocusReason)
   @overload(QQuickItem, NoneType, Qt.FocusReason)
   @overload(NoneType, QQuickItem, Qt.FocusReason)
@@ -1212,7 +2037,6 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     address = self.uglySide.call(
         'ritual_ZN26QQuickDeliveryAgentPrivate6q_funcEv',
     )
-    from . import QQuickDeliveryAgent
     return QQuickDeliveryAgent._cuteAt(address)
 
   @overload(QKeyEvent)

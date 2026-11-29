@@ -513,3 +513,13 @@ QCalendar::YearMonthDay *ritual_own_ZNK19QMilankovicCalendar15julianDayToDateEx(
       self->QMilankovicCalendar::julianDayToDate(
           jd));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMilankovicCalendar::QMilankovicCalendar()
+extern "C" Q_DECL_EXPORT
+QMilankovicCalendar *ritual_ZN19QMilankovicCalendarC1Ev() {
+  return new CuteQMilankovicCalendar();
+}

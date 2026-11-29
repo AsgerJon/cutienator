@@ -14,11 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtMultimedia import QVideoFrameFormat
 from ..QtQuick import QSGGeometryNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSGVideoNode(QSGGeometryNode):
@@ -34,13 +41,19 @@ class QSGVideoNode(QSGGeometryNode):
 
   Every function of Qt's QSGVideoNode that has a ritual and that Python can
   call so far, 1 name in all: 'pixelFormat'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QSGVideoNode that Python can read are attributes, 7 in all:
+  'm_parent', 'm_rect', 'm_textureRect', 'm_videoOutputTransformation',
+  'm_frameTransformation', 'm_videoFormat', 'm_subtitleTextNode'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGVideoNode::~QSGVideoNode()': the destructor: Python never
     removes a C++ QSGVideoNode.
+  - Qt's 'reads the data member QSGVideoMaterial * QSGVideoNode::m_material':
+    gives 'QSGVideoMaterial', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -89,12 +102,116 @@ class QSGVideoNode(QSGGeometryNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGVideoNode, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_parent = Field()
+  m_rect = Field()
+  m_textureRect = Field()
+  m_videoOutputTransformation = Field()
+  m_frameTransformation = Field()
+  m_videoFormat = Field()
+  m_subtitleTextNode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parent.GET
+  def _getM_parent(self) -> Optional[QQuickVideoOutput]:
+    """
+    Reads Qt's data member 'QQuickVideoOutput * QSGVideoNode::m_parent'.
+    """
+    #  reads the data member QQuickVideoOutput * QSGVideoNode::m_parent
+    address = self.uglySide.call('ritual_get_12QSGVideoNode8m_parent')
+    from . import QQuickVideoOutput
+    return QQuickVideoOutput._cuteAt(address)
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGVideoNode::m_rect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSGVideoNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QSGVideoNode::m_rect
+    address = self.uglySide.call('ritual_get_12QSGVideoNode6m_rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_textureRect.GET
+  def _getM_textureRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGVideoNode::m_textureRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGVideoNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QSGVideoNode::m_textureRect
+    address = self.uglySide.call('ritual_get_12QSGVideoNode13m_textureRect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_videoOutputTransformation.GET
+  def _getM_videoOutputTransformation(self) -> VideoTransformation:
+    """
+    Reads Qt's data member 'VideoTransformation
+    QSGVideoNode::m_videoOutputTransformation' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSGVideoNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member VideoTransformation
+    #      QSGVideoNode::m_videoOutputTransformation
+    address = self.uglySide.call(
+        'ritual_get_12QSGVideoNode27m_videoOutputTransformation',
+    )
+    from ..QtMultimedia import VideoTransformation
+    return VideoTransformation._cuteInside(address, self)
+
+  @m_frameTransformation.GET
+  def _getM_frameTransformation(self) -> VideoTransformation:
+    """
+    Reads Qt's data member 'VideoTransformation
+    QSGVideoNode::m_frameTransformation' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSGVideoNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member VideoTransformation
+    #      QSGVideoNode::m_frameTransformation
+    address = self.uglySide.call(
+        'ritual_get_12QSGVideoNode21m_frameTransformation',
+    )
+    from ..QtMultimedia import VideoTransformation
+    return VideoTransformation._cuteInside(address, self)
+
+  @m_videoFormat.GET
+  def _getM_videoFormat(self) -> QVideoFrameFormat:
+    """
+    Reads Qt's data member 'QVideoFrameFormat QSGVideoNode::m_videoFormat' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGVideoNode. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVideoFrameFormat QSGVideoNode::m_videoFormat
+    address = self.uglySide.call('ritual_get_12QSGVideoNode13m_videoFormat')
+    return QVideoFrameFormat._cuteInside(address, self)
+
+  @m_subtitleTextNode.GET
+  def _getM_subtitleTextNode(self) -> Optional[QSGInternalTextNode]:
+    """
+    Reads Qt's data member 'QSGInternalTextNode *
+    QSGVideoNode::m_subtitleTextNode'.
+    """
+    #  reads the data member QSGInternalTextNode *
+    #      QSGVideoNode::m_subtitleTextNode
+    address = self.uglySide.call(
+        'ritual_get_12QSGVideoNode18m_subtitleTextNode',
+    )
+    from ..QtQuick import QSGInternalTextNode
+    return QSGInternalTextNode._cuteAt(address)
 
   def pixelFormat(self) -> QVideoFrameFormat.PixelFormat:
     """
@@ -119,6 +236,118 @@ class QSGVideoNode(QSGGeometryNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parent.SET
+  def _setM_parent(self, value: QQuickVideoOutput) -> None:
+    """
+    Writes Qt's data member 'QQuickVideoOutput * QSGVideoNode::m_parent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickVideoOutput
+    if not isinstance(value, (QQuickVideoOutput, NoneType)):
+      raise TypeException('m_parent', value, QQuickVideoOutput, NoneType)
+    #  writes the data member QQuickVideoOutput * QSGVideoNode::m_parent
+    self.uglySide.call(
+        'ritual_set_12QSGVideoNode8m_parent', self._addressOf(value),
+    )
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGVideoNode::m_rect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF QSGVideoNode::m_rect
+    self.uglySide.call(
+        'ritual_set_12QSGVideoNode6m_rect', self._valueOf(value),
+    )
+
+  @m_textureRect.SET
+  def _setM_textureRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGVideoNode::m_textureRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_textureRect', value, QRectF)
+    #  writes the data member QRectF QSGVideoNode::m_textureRect
+    self.uglySide.call(
+        'ritual_set_12QSGVideoNode13m_textureRect', self._valueOf(value),
+    )
+
+  @m_videoOutputTransformation.SET
+  def _setM_videoOutputTransformation(
+      self,
+      value: VideoTransformation,
+  ) -> None:
+    """
+    Writes Qt's data member 'VideoTransformation
+    QSGVideoNode::m_videoOutputTransformation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtMultimedia import VideoTransformation
+    if not isinstance(value, VideoTransformation):
+      raise TypeException(
+          'm_videoOutputTransformation', value, VideoTransformation)
+    #  writes the data member VideoTransformation
+    #      QSGVideoNode::m_videoOutputTransformation
+    self.uglySide.call(
+        'ritual_set_12QSGVideoNode27m_videoOutputTransformation',
+        self._valueOf(value),
+    )
+
+  @m_frameTransformation.SET
+  def _setM_frameTransformation(self, value: VideoTransformation) -> None:
+    """
+    Writes Qt's data member 'VideoTransformation
+    QSGVideoNode::m_frameTransformation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtMultimedia import VideoTransformation
+    if not isinstance(value, VideoTransformation):
+      raise TypeException(
+          'm_frameTransformation', value, VideoTransformation)
+    #  writes the data member VideoTransformation
+    #      QSGVideoNode::m_frameTransformation
+    self.uglySide.call(
+        'ritual_set_12QSGVideoNode21m_frameTransformation',
+        self._valueOf(value),
+    )
+
+  @m_videoFormat.SET
+  def _setM_videoFormat(self, value: QVideoFrameFormat) -> None:
+    """
+    Writes Qt's data member 'QVideoFrameFormat QSGVideoNode::m_videoFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QVideoFrameFormat):
+      raise TypeException('m_videoFormat', value, QVideoFrameFormat)
+    #  writes the data member QVideoFrameFormat QSGVideoNode::m_videoFormat
+    self.uglySide.call(
+        'ritual_set_12QSGVideoNode13m_videoFormat', self._valueOf(value),
+    )
+
+  @m_subtitleTextNode.SET
+  def _setM_subtitleTextNode(self, value: QSGInternalTextNode) -> None:
+    """
+    Writes Qt's data member 'QSGInternalTextNode *
+    QSGVideoNode::m_subtitleTextNode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGInternalTextNode
+    if not isinstance(value, (QSGInternalTextNode, NoneType)):
+      raise TypeException(
+          'm_subtitleTextNode', value, QSGInternalTextNode, NoneType)
+    #  writes the data member QSGInternalTextNode *
+    #      QSGVideoNode::m_subtitleTextNode
+    self.uglySide.call(
+        'ritual_set_12QSGVideoNode18m_subtitleTextNode',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

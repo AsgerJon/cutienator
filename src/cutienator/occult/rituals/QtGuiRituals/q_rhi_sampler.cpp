@@ -223,3 +223,112 @@ QRhiResource::Type ritual_own_ZNK11QRhiSampler12resourceTypeEv(
     const QRhiSampler *self) {
   return self->QRhiSampler::resourceType();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Filter QRhiSampler::m_magFilter
+extern "C" Q_DECL_EXPORT
+QRhiSampler::Filter ritual_get_11QRhiSampler11m_magFilter(
+    QRhiSampler *self) {
+  return self->m_magFilter;
+}
+
+//  writes the data member Filter QRhiSampler::m_magFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiSampler11m_magFilter(
+    QRhiSampler *self,
+    QRhiSampler::Filter value) {
+  self->m_magFilter = value;
+}
+
+//  reads the data member Filter QRhiSampler::m_minFilter
+extern "C" Q_DECL_EXPORT
+QRhiSampler::Filter ritual_get_11QRhiSampler11m_minFilter(
+    QRhiSampler *self) {
+  return self->m_minFilter;
+}
+
+//  writes the data member Filter QRhiSampler::m_minFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiSampler11m_minFilter(
+    QRhiSampler *self,
+    QRhiSampler::Filter value) {
+  self->m_minFilter = value;
+}
+
+//  reads the data member Filter QRhiSampler::m_mipmapMode
+extern "C" Q_DECL_EXPORT
+QRhiSampler::Filter ritual_get_11QRhiSampler12m_mipmapMode(
+    QRhiSampler *self) {
+  return self->m_mipmapMode;
+}
+
+//  writes the data member Filter QRhiSampler::m_mipmapMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiSampler12m_mipmapMode(
+    QRhiSampler *self,
+    QRhiSampler::Filter value) {
+  self->m_mipmapMode = value;
+}
+
+//  reads the data member AddressMode QRhiSampler::m_addressU
+extern "C" Q_DECL_EXPORT
+QRhiSampler::AddressMode ritual_get_11QRhiSampler10m_addressU(
+    QRhiSampler *self) {
+  return self->m_addressU;
+}
+
+//  writes the data member AddressMode QRhiSampler::m_addressU
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiSampler10m_addressU(
+    QRhiSampler *self,
+    QRhiSampler::AddressMode value) {
+  self->m_addressU = value;
+}
+
+//  reads the data member AddressMode QRhiSampler::m_addressV
+extern "C" Q_DECL_EXPORT
+QRhiSampler::AddressMode ritual_get_11QRhiSampler10m_addressV(
+    QRhiSampler *self) {
+  return self->m_addressV;
+}
+
+//  writes the data member AddressMode QRhiSampler::m_addressV
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiSampler10m_addressV(
+    QRhiSampler *self,
+    QRhiSampler::AddressMode value) {
+  self->m_addressV = value;
+}
+
+//  reads the data member AddressMode QRhiSampler::m_addressW
+extern "C" Q_DECL_EXPORT
+QRhiSampler::AddressMode ritual_get_11QRhiSampler10m_addressW(
+    QRhiSampler *self) {
+  return self->m_addressW;
+}
+
+//  writes the data member AddressMode QRhiSampler::m_addressW
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiSampler10m_addressW(
+    QRhiSampler *self,
+    QRhiSampler::AddressMode value) {
+  self->m_addressW = value;
+}
+
+//  reads the data member CompareOp QRhiSampler::m_compareOp
+extern "C" Q_DECL_EXPORT
+QRhiSampler::CompareOp ritual_get_11QRhiSampler11m_compareOp(
+    QRhiSampler *self) {
+  return self->m_compareOp;
+}
+
+//  writes the data member CompareOp QRhiSampler::m_compareOp
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiSampler11m_compareOp(
+    QRhiSampler *self,
+    QRhiSampler::CompareOp value) {
+  self->m_compareOp = value;
+}

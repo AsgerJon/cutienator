@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -24,6 +26,10 @@ from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QShaderImagePrivate(Qt3DCore.QNodePrivate):
@@ -40,7 +46,10 @@ class QShaderImagePrivate(Qt3DCore.QNodePrivate):
 
   Every function of Qt's Qt3DRender::QShaderImagePrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QShaderImagePrivate that Python can read are attributes, 6 in
+  all: 'm_texture', 'm_mipLevel', 'm_layer', 'm_access', 'm_format',
+  'm_layered'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +95,17 @@ class QShaderImagePrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QShaderImagePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_texture = Field()
+  m_mipLevel = Field()
+  m_layer = Field()
+  m_access = Field()
+  m_format = Field()
+  m_layered = Field()
 
   #  Virtual Variables
 
@@ -93,9 +113,165 @@ class QShaderImagePrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[Qt3DRender.QAbstractTexture]:
+    """
+    Reads Qt's data member 'Qt3DRender::QAbstractTexture *
+    Qt3DRender::QShaderImagePrivate::m_texture'.
+    """
+    #  reads the data member Qt3DRender::QAbstractTexture *
+    #      Qt3DRender::QShaderImagePrivate::m_texture
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender19QShaderImagePrivate9m_texture',
+    )
+    return Qt3DRender.QAbstractTexture._cuteAt(address)
+
+  @m_mipLevel.GET
+  def _getM_mipLevel(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DRender::QShaderImagePrivate::m_mipLevel'.
+    """
+    #  reads the data member int Qt3DRender::QShaderImagePrivate::m_mipLevel
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender19QShaderImagePrivate10m_mipLevel',
+    )
+
+  @m_layer.GET
+  def _getM_layer(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DRender::QShaderImagePrivate::m_layer'.
+    """
+    #  reads the data member int Qt3DRender::QShaderImagePrivate::m_layer
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender19QShaderImagePrivate7m_layer',
+    )
+
+  @m_access.GET
+  def _getM_access(self) -> Qt3DRender.QShaderImage.Access:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderImage::Access
+    Qt3DRender::QShaderImagePrivate::m_access'.
+    """
+    #  reads the data member QShaderImage::Access
+    #      Qt3DRender::QShaderImagePrivate::m_access
+    return Qt3DRender.QShaderImage.Access(self.uglySide.call(
+        'ritual_get_10Qt3DRender19QShaderImagePrivate8m_access',
+    ))
+
+  @m_format.GET
+  def _getM_format(self) -> Qt3DRender.QShaderImage.ImageFormat:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderImage::ImageFormat
+    Qt3DRender::QShaderImagePrivate::m_format'.
+    """
+    #  reads the data member QShaderImage::ImageFormat
+    #      Qt3DRender::QShaderImagePrivate::m_format
+    return Qt3DRender.QShaderImage.ImageFormat(self.uglySide.call(
+        'ritual_get_10Qt3DRender19QShaderImagePrivate8m_format',
+    ))
+
+  @m_layered.GET
+  def _getM_layered(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DRender::QShaderImagePrivate::m_layered'.
+    """
+    #  reads the data member bool Qt3DRender::QShaderImagePrivate::m_layered
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender19QShaderImagePrivate9m_layered',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.SET
+  def _setM_texture(self, value: Qt3DRender.QAbstractTexture) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QAbstractTexture *
+    Qt3DRender::QShaderImagePrivate::m_texture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QAbstractTexture, NoneType)):
+      raise TypeException(
+          'm_texture', value, Qt3DRender.QAbstractTexture, NoneType)
+    #  writes the data member Qt3DRender::QAbstractTexture *
+    #      Qt3DRender::QShaderImagePrivate::m_texture
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender19QShaderImagePrivate9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_mipLevel.SET
+  def _setM_mipLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::QShaderImagePrivate::m_mipLevel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mipLevel', value, int)
+    #  writes the data member int Qt3DRender::QShaderImagePrivate::m_mipLevel
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender19QShaderImagePrivate10m_mipLevel', value,
+    )
+
+  @m_layer.SET
+  def _setM_layer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DRender::QShaderImagePrivate::m_layer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_layer', value, int)
+    #  writes the data member int Qt3DRender::QShaderImagePrivate::m_layer
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender19QShaderImagePrivate7m_layer', value,
+    )
+
+  @m_access.SET
+  def _setM_access(self, value: Qt3DRender.QShaderImage.Access) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderImage::Access
+    Qt3DRender::QShaderImagePrivate::m_access'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QShaderImage.Access):
+      raise TypeException('m_access', value, Qt3DRender.QShaderImage.Access)
+    #  writes the data member QShaderImage::Access
+    #      Qt3DRender::QShaderImagePrivate::m_access
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender19QShaderImagePrivate8m_access', value.value,
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: Qt3DRender.QShaderImage.ImageFormat) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderImage::ImageFormat
+    Qt3DRender::QShaderImagePrivate::m_format'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QShaderImage.ImageFormat):
+      raise TypeException(
+          'm_format', value, Qt3DRender.QShaderImage.ImageFormat)
+    #  writes the data member QShaderImage::ImageFormat
+    #      Qt3DRender::QShaderImagePrivate::m_format
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender19QShaderImagePrivate8m_format', value.value,
+    )
+
+  @m_layered.SET
+  def _setM_layered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QShaderImagePrivate::m_layered'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_layered', value, bool)
+    #  writes the data member bool Qt3DRender::QShaderImagePrivate::m_layered
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender19QShaderImagePrivate9m_layered', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

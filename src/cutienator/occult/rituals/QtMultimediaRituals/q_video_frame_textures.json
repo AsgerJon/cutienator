@@ -24,6 +24,11 @@
     ],
     "ritual_drop_QVideoFrameTextures__QVideoFrameTexturesHandlesUPtr": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QVideoFrameTexturesC1Ev": ["address"],
+    "ritual_get_19QVideoFrameTextures13m_sourceFrame": ["address", "address"],
+    "ritual_set_19QVideoFrameTextures13m_sourceFrame": [
+      "nothing", "address", "address"
     ]
   }
 }

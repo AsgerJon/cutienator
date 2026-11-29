@@ -92,6 +92,28 @@
     ],
     "ritual_drop_QQuick3DResourceLoader__QQmlListProperty_QQuick3DTexture": [
       "nothing", "address"
+    ],
+    "ritual_get_22QQuick3DResourceLoader17m_dirtyAttributes": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuick3DResourceLoader17m_dirtyAttributes": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuick3DResourceLoader13m_meshSources": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DResourceLoader13m_meshSources": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DResourceLoader12m_geometries": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DResourceLoader12m_geometries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DResourceLoader10m_textures": ["address", "address"],
+    "ritual_set_22QQuick3DResourceLoader10m_textures": [
+      "nothing", "address", "address"
     ]
   }
 }

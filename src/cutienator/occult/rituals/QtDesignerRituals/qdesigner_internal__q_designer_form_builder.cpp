@@ -437,3 +437,83 @@ void ritual_own_ZN18qdesigner_internal20QDesignerFormBuilder13loadExtraInfoEP9Do
       widget,
       parentWidget);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::QDesignerFormBuilder::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal20QDesignerFormBuilder6m_core(
+    qdesigner_internal::QDesignerFormBuilder *self) {
+  return self->m_core;
+}
+
+//  writes the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::QDesignerFormBuilder::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20QDesignerFormBuilder6m_core(
+    qdesigner_internal::QDesignerFormBuilder *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = value;
+}
+
+//  reads the data member const DeviceProfile
+//      qdesigner_internal::QDesignerFormBuilder::m_deviceProfile
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::DeviceProfile *ritual_get_18qdesigner_internal20QDesignerFormBuilder15m_deviceProfile(
+    qdesigner_internal::QDesignerFormBuilder *self) {
+  return new qdesigner_internal::DeviceProfile(self->m_deviceProfile);
+}
+
+//  reads the data member bool
+//      qdesigner_internal::QDesignerFormBuilder::m_ignoreCreateResources
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal20QDesignerFormBuilder23m_ignoreCreateResources(
+    qdesigner_internal::QDesignerFormBuilder *self) {
+  return self->m_ignoreCreateResources;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::QDesignerFormBuilder::m_ignoreCreateResources
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20QDesignerFormBuilder23m_ignoreCreateResources(
+    qdesigner_internal::QDesignerFormBuilder *self,
+    bool value) {
+  self->m_ignoreCreateResources = value;
+}
+
+//  reads the data member QtResourceSet *
+//      qdesigner_internal::QDesignerFormBuilder::m_tempResourceSet
+extern "C" Q_DECL_EXPORT
+QtResourceSet *ritual_get_18qdesigner_internal20QDesignerFormBuilder17m_tempResourceSet(
+    qdesigner_internal::QDesignerFormBuilder *self) {
+  return self->m_tempResourceSet;
+}
+
+//  writes the data member QtResourceSet *
+//      qdesigner_internal::QDesignerFormBuilder::m_tempResourceSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20QDesignerFormBuilder17m_tempResourceSet(
+    qdesigner_internal::QDesignerFormBuilder *self,
+    QtResourceSet *value) {
+  self->m_tempResourceSet = value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::QDesignerFormBuilder::m_mainWidget
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal20QDesignerFormBuilder12m_mainWidget(
+    qdesigner_internal::QDesignerFormBuilder *self) {
+  return self->m_mainWidget;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::QDesignerFormBuilder::m_mainWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20QDesignerFormBuilder12m_mainWidget(
+    qdesigner_internal::QDesignerFormBuilder *self,
+    bool value) {
+  self->m_mainWidget = value;
+}

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -53,7 +54,7 @@ class QQmlObjectOrGadget(QQmlMetaObject):
 
   Every function of Qt's QQmlObjectOrGadget that has a ritual and that Python
   can call so far, 2 names in all: 'isNull', 'qObject'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,6 +158,18 @@ class QQmlObjectOrGadget(QQmlMetaObject):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlObjectOrGadget:
+    """
+    Gives a new QQmlObjectOrGadget made by Qt's copy constructor: a C++
+    QQmlObjectOrGadget of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlObjectOrGadget(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlObjectOrGadget:
+    """As '__copy__': C++ copies a QQmlObjectOrGadget whole."""
+    return QQmlObjectOrGadget(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +219,29 @@ class QQmlObjectOrGadget(QQmlMetaObject):
     self._noteCreation(QQmlObjectOrGadget, lambda: Rituals.call(
         'ritual_ZN18QQmlObjectOrGadgetC1EPK11QMetaObject',
         self._addressOf(metaObject, 'QMetaObject'),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlObjectOrGadget) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlObjectOrGadget::QQmlObjectOrGadget(const QQmlObjectOrGadget
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlobjectorgadget.html#QQmlObjectOrGadget
+
+    Parameters
+    ----------
+
+    other : QQmlObjectOrGadget
+      Passed on as a value: Qt reads the C++ QQmlObjectOrGadget, which stays
+      Python's own.
+    """
+    #  QQmlObjectOrGadget::QQmlObjectOrGadget(const QQmlObjectOrGadget
+    #      &other)
+    self._noteCreation(QQmlObjectOrGadget, lambda: Rituals.call(
+        'ritual_ZN18QQmlObjectOrGadgetC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

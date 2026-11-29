@@ -8,6 +8,8 @@
     "ritual_ZN18QRasterModeForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QRasterModeForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN18QRasterModeForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN18QRasterModeForeignC1Ev": ["address"],
+    "ritual_ZN18QRasterModeForeignC1ERKS_": ["address", "address"]
   }
 }

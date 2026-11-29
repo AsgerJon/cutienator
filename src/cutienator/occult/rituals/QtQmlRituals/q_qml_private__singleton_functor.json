@@ -7,6 +7,16 @@
     "ritual_ZN11QQmlPrivate16SingletonFunctorclEP10QQmlEngineP9QJSEngine": [
       "address", "address", "address", "address"
     ],
-    "ritual_ZN11QQmlPrivate16SingletonFunctorD1Ev": ["nothing", "address"]
+    "ritual_ZN11QQmlPrivate16SingletonFunctorD1Ev": ["nothing", "address"],
+    "ritual_ZN11QQmlPrivate16SingletonFunctorC1Ev": ["address"],
+    "ritual_ZN11QQmlPrivate16SingletonFunctorC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate16SingletonFunctor13alreadyCalled": [
+      "bool", "address"
+    ],
+    "ritual_set_11QQmlPrivate16SingletonFunctor13alreadyCalled": [
+      "nothing", "address", "bool"
+    ]
   }
 }

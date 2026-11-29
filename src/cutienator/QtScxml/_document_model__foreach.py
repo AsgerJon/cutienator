@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import DocumentModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,7 +45,9 @@ class Foreach(DocumentModel.Instruction):
 
   Every function of Qt's DocumentModel::Foreach that has a ritual and that
   Python can call so far, 1 name in all: 'accept'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  DocumentModel::Foreach that Python can read are attributes, 4 in all:
+  'array', 'item', 'index', 'block'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -85,6 +90,15 @@ class Foreach(DocumentModel.Instruction):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DocumentModel::Foreach, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  array = Field()
+  item = Field()
+  index = Field()
+  block = Field()
 
   #  Virtual Variables
 
@@ -92,9 +106,96 @@ class Foreach(DocumentModel.Instruction):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @array.GET
+  def _getArray(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Foreach::array'.
+    """
+    #  reads the data member QString DocumentModel::Foreach::array
+    return self.uglySide.call('ritual_get_13DocumentModel7Foreach5array')
+
+  @item.GET
+  def _getItem(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Foreach::item'.
+    """
+    #  reads the data member QString DocumentModel::Foreach::item
+    return self.uglySide.call('ritual_get_13DocumentModel7Foreach4item')
+
+  @index.GET
+  def _getIndex(self) -> str:
+    """
+    Reads Qt's data member 'QString DocumentModel::Foreach::index'.
+    """
+    #  reads the data member QString DocumentModel::Foreach::index
+    return self.uglySide.call('ritual_get_13DocumentModel7Foreach5index')
+
+  @block.GET
+  def _getBlock(self) -> QList[DocumentModel.Instruction]:
+    """
+    Reads Qt's data member 'DocumentModel::InstructionSequence
+    DocumentModel::Foreach::block' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    DocumentModel::Foreach. It keeps this object alive while it is held.
+    """
+    #  reads the data member InstructionSequence
+    #      DocumentModel::Foreach::block
+    address = self.uglySide.call('ritual_get_13DocumentModel7Foreach5block')
+    return QList[DocumentModel.Instruction]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @array.SET
+  def _setArray(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Foreach::array'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('array', value, str)
+    #  writes the data member QString DocumentModel::Foreach::array
+    self.uglySide.call('ritual_set_13DocumentModel7Foreach5array', value)
+
+  @item.SET
+  def _setItem(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Foreach::item'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('item', value, str)
+    #  writes the data member QString DocumentModel::Foreach::item
+    self.uglySide.call('ritual_set_13DocumentModel7Foreach4item', value)
+
+  @index.SET
+  def _setIndex(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DocumentModel::Foreach::index'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('index', value, str)
+    #  writes the data member QString DocumentModel::Foreach::index
+    self.uglySide.call('ritual_set_13DocumentModel7Foreach5index', value)
+
+  @block.SET
+  def _setBlock(self, value: QList[DocumentModel.Instruction]) -> None:
+    """
+    Writes Qt's data member 'DocumentModel::InstructionSequence
+    DocumentModel::Foreach::block'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[DocumentModel.Instruction](value)
+    if not isinstance(value, QList[DocumentModel.Instruction]):
+      raise TypeException('block', value, QList[DocumentModel.Instruction])
+    #  writes the data member InstructionSequence
+    #      DocumentModel::Foreach::block
+    self.uglySide.call(
+        'ritual_set_13DocumentModel7Foreach5block', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

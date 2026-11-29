@@ -67,6 +67,34 @@
     "ritual_ZNK16QSplitterPrivate16shouldShowWidgetEPK7QWidget": [
       "bool", "address", "address"
     ],
-    "ritual_take_QSplitterPrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_QSplitterPrivate": ["bool", "address", "chars", "address"],
+    "ritual_get_16QSplitterPrivate4list": ["address", "address"],
+    "ritual_set_16QSplitterPrivate4list": ["nothing", "address", "address"],
+    "ritual_get_16QSplitterPrivate6orient": ["int", "address"],
+    "ritual_set_16QSplitterPrivate6orient": ["nothing", "address", "int"],
+    "ritual_get_16QSplitterPrivate6opaque": ["bool", "address"],
+    "ritual_set_16QSplitterPrivate6opaque": ["nothing", "address", "bool"],
+    "ritual_get_16QSplitterPrivate9firstShow": ["bool", "address"],
+    "ritual_set_16QSplitterPrivate9firstShow": ["nothing", "address", "bool"],
+    "ritual_get_16QSplitterPrivate19childrenCollapsible": ["bool", "address"],
+    "ritual_set_16QSplitterPrivate19childrenCollapsible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSplitterPrivate10compatMode": ["bool", "address"],
+    "ritual_set_16QSplitterPrivate10compatMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSplitterPrivate11handleWidth": ["int", "address"],
+    "ritual_set_16QSplitterPrivate11handleWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSplitterPrivate13blockChildAdd": ["bool", "address"],
+    "ritual_set_16QSplitterPrivate13blockChildAdd": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSplitterPrivate15opaqueResizeSet": ["bool", "address"],
+    "ritual_set_16QSplitterPrivate15opaqueResizeSet": [
+      "nothing", "address", "bool"
+    ]
   }
 }

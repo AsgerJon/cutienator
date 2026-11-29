@@ -31,6 +31,39 @@
     ],
     "ritual_drop_Qt3DRender_Render_PickingUtils_HierarchicalEntityPicker__QHash_Qt3DCore_QNodeId_int": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render12PickingUtils24HierarchicalEntityPickerC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker5m_ray": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker5m_ray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker23m_objectPickersRequired": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker23m_objectPickersRequired": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker16m_layerFilterIds": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker16m_layerFilterIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker10m_layerIds": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker10m_layerIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker17m_layerFilterMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker17m_layerFilterMode": [
+      "nothing", "address", "int"
     ]
   }
 }

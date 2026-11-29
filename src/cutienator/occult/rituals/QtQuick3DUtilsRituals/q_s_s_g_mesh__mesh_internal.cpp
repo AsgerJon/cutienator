@@ -157,3 +157,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8QSSGMesh12MeshInternalD1Ev(QSSGMesh::MeshInternal *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGMesh::MeshInternal::MeshInternal()
+extern "C" Q_DECL_EXPORT
+QSSGMesh::MeshInternal *ritual_ZN8QSSGMesh12MeshInternalC1Ev() {
+  return new QSSGMesh::MeshInternal();
+}
+
+//  QSSGMesh::MeshInternal::MeshInternal(const QSSGMesh::MeshInternal &other)
+extern "C" Q_DECL_EXPORT
+QSSGMesh::MeshInternal *ritual_ZN8QSSGMesh12MeshInternalC1ERKS0_(
+    const QSSGMesh::MeshInternal *other) {
+  return new QSSGMesh::MeshInternal(*other);
+}

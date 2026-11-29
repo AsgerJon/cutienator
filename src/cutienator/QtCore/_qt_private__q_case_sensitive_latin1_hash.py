@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -29,7 +30,7 @@ class QCaseSensitiveLatin1Hash(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QtPrivate::QCaseSensitiveLatin1Hash yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,6 +97,18 @@ class QCaseSensitiveLatin1Hash(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCaseSensitiveLatin1Hash:
+    """
+    Gives a new QtPrivate::QCaseSensitiveLatin1Hash made by Qt's copy
+    constructor: a C++ QtPrivate::QCaseSensitiveLatin1Hash of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QCaseSensitiveLatin1Hash(self)
+
+  def __deepcopy__(self, memo: dict) -> QCaseSensitiveLatin1Hash:
+    """As '__copy__': C++ copies a QtPrivate::QCaseSensitiveLatin1Hash whole."""
+    return QCaseSensitiveLatin1Hash(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,6 +126,31 @@ class QCaseSensitiveLatin1Hash(CuteMixin, metaclass=MetaCute):
     #  QtPrivate::QCaseSensitiveLatin1Hash::QCaseSensitiveLatin1Hash()
     self._noteCreation(QCaseSensitiveLatin1Hash, lambda: Rituals.call(
         'ritual_ZN9QtPrivate24QCaseSensitiveLatin1HashC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCaseSensitiveLatin1Hash) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QCaseSensitiveLatin1Hash::QCaseSensitiveLatin1Hash(const
+    QtPrivate::QCaseSensitiveLatin1Hash &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qcasesensitivelatin1hash.html
+
+    Parameters
+    ----------
+
+    other : QCaseSensitiveLatin1Hash
+      Passed on as a value: Qt reads the C++
+      QtPrivate::QCaseSensitiveLatin1Hash, which stays Python's own.
+    """
+    #  QtPrivate::QCaseSensitiveLatin1Hash::QCaseSensitiveLatin1Hash(const
+    #      QtPrivate::QCaseSensitiveLatin1Hash &other)
+    self._noteCreation(QCaseSensitiveLatin1Hash, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate24QCaseSensitiveLatin1HashC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

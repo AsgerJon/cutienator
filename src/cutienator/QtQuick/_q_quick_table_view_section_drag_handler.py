@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt
@@ -57,7 +59,10 @@ class QQuickTableViewSectionDragHandler(QQuickTableViewPointerHandler):
   'grabSection', 'handleDrag', 'handleDrop', 'handleDragDropAction',
   'setSectionOrientation', 'handleEventPoint', 'resetDragData',
   'resetSectionOverlay'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickTableViewSectionDragHandler that Python can read are attributes, 5 in
+  all: 'm_source', 'm_destination', 'm_sectionOrientation', 'm_dragPoint',
+  'm_step'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,12 +124,89 @@ class QQuickTableViewSectionDragHandler(QQuickTableViewPointerHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTableViewSectionDragHandler, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_source = Field()
+  m_destination = Field()
+  m_sectionOrientation = Field()
+  m_dragPoint = Field()
+  m_step = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.GET
+  def _getM_source(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTableViewSectionDragHandler::m_source'.
+    """
+    #  reads the data member int QQuickTableViewSectionDragHandler::m_source
+    return self.uglySide.call(
+        'ritual_get_33QQuickTableViewSectionDragHandler8m_source',
+    )
+
+  @m_destination.GET
+  def _getM_destination(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickTableViewSectionDragHandler::m_destination'.
+    """
+    #  reads the data member int
+    #      QQuickTableViewSectionDragHandler::m_destination
+    return self.uglySide.call(
+        'ritual_get_33QQuickTableViewSectionDragHandler13m_destination',
+    )
+
+  @m_sectionOrientation.GET
+  def _getM_sectionOrientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QQuickTableViewSectionDragHandler::m_sectionOrientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      QQuickTableViewSectionDragHandler::m_sectionOrientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_33QQuickTableViewSectionDragHandler20m_sectionOrientati'
+        'on',
+    ))
+
+  @m_dragPoint.GET
+  def _getM_dragPoint(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QQuickTableViewSectionDragHandler::m_dragPoint' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickTableViewSectionDragHandler. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF
+    #      QQuickTableViewSectionDragHandler::m_dragPoint
+    address = self.uglySide.call(
+        'ritual_get_33QQuickTableViewSectionDragHandler11m_dragPoint',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_step.GET
+  def _getM_step(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QQuickTableViewSectionDragHandler::m_step'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTableViewSectionDragHandler. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QSizeF QQuickTableViewSectionDragHandler::m_step
+    address = self.uglySide.call(
+        'ritual_get_33QQuickTableViewSectionDragHandler6m_step',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -152,6 +234,87 @@ class QQuickTableViewSectionDragHandler(QQuickTableViewPointerHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickTableViewSectionDragHandler::m_source'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_source', value, int)
+    #  writes the data member int QQuickTableViewSectionDragHandler::m_source
+    self.uglySide.call(
+        'ritual_set_33QQuickTableViewSectionDragHandler8m_source', value,
+    )
+
+  @m_destination.SET
+  def _setM_destination(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickTableViewSectionDragHandler::m_destination'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_destination', value, int)
+    #  writes the data member int
+    #      QQuickTableViewSectionDragHandler::m_destination
+    self.uglySide.call(
+        'ritual_set_33QQuickTableViewSectionDragHandler13m_destination',
+        value,
+    )
+
+  @m_sectionOrientation.SET
+  def _setM_sectionOrientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QQuickTableViewSectionDragHandler::m_sectionOrientation'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('m_sectionOrientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QQuickTableViewSectionDragHandler::m_sectionOrientation
+    self.uglySide.call(
+        'ritual_set_33QQuickTableViewSectionDragHandler20m_sectionOrientati'
+        'on',
+        value.value,
+    )
+
+  @m_dragPoint.SET
+  def _setM_dragPoint(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickTableViewSectionDragHandler::m_dragPoint'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_dragPoint', value, QPointF)
+    #  writes the data member QPointF
+    #      QQuickTableViewSectionDragHandler::m_dragPoint
+    self.uglySide.call(
+        'ritual_set_33QQuickTableViewSectionDragHandler11m_dragPoint',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_step.SET
+  def _setM_step(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF
+    QQuickTableViewSectionDragHandler::m_step'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_step', value, QSizeF)
+    #  writes the data member QSizeF
+    #      QQuickTableViewSectionDragHandler::m_step
+    self.uglySide.call(
+        'ritual_set_33QQuickTableViewSectionDragHandler6m_step',
+        self._valueOf(value),
+    )
 
   @overload(Qt.Orientation)
   def setSectionOrientation(self, orientation: Qt.Orientation) -> None:

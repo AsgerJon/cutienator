@@ -15,8 +15,11 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -42,7 +45,9 @@ class QQmlPropertyResolver(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlPropertyResolver that has a ritual and that
   Python can call so far, 2 names in all: 'property', 'signal'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlPropertyResolver that Python can read are attributes, 1 in all:
+  'cache'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +110,31 @@ class QQmlPropertyResolver(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPropertyResolver, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  cache = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cache.GET
+  def _getCache(self) -> QQmlPropertyCache.ConstPtr:
+    """
+    Reads Qt's data member 'QQmlPropertyCache::ConstPtr
+    QQmlPropertyResolver::cache' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlPropertyResolver. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlPropertyCache::ConstPtr
+    #      QQmlPropertyResolver::cache
+    address = self.uglySide.call('ritual_get_20QQmlPropertyResolver5cache')
+    return QQmlPropertyCache.ConstPtr._cuteInside(address, self)
 
   @overload(int)
   def property(self, index: int) -> Optional[QQmlPropertyData]:
@@ -229,6 +253,21 @@ class QQmlPropertyResolver(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @cache.SET
+  def _setCache(self, value: QQmlPropertyCache.ConstPtr) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyCache::ConstPtr
+    QQmlPropertyResolver::cache'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlPropertyCache.ConstPtr):
+      raise TypeException('cache', value, QQmlPropertyCache.ConstPtr)
+    #  writes the data member QQmlPropertyCache::ConstPtr
+    #      QQmlPropertyResolver::cache
+    self.uglySide.call(
+        'ritual_set_20QQmlPropertyResolver5cache', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,6 +275,18 @@ class QQmlPropertyResolver(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlPropertyResolver:
+    """
+    Gives a new QQmlPropertyResolver made by Qt's copy constructor: a C++
+    QQmlPropertyResolver of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlPropertyResolver(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlPropertyResolver:
+    """As '__copy__': C++ copies a QQmlPropertyResolver whole."""
+    return QQmlPropertyResolver(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,6 +314,29 @@ class QQmlPropertyResolver(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlPropertyResolver, lambda: Rituals.call(
         'ritual_ZN20QQmlPropertyResolverC1ERKN17QQmlPropertyCache8ConstPtrE',
         self._valueOf(cache),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlPropertyResolver) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPropertyResolver::QQmlPropertyResolver(const QQmlPropertyResolver
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertyresolver.html#QQmlPropertyResolver
+
+    Parameters
+    ----------
+
+    other : QQmlPropertyResolver
+      Passed on as a value: Qt reads the C++ QQmlPropertyResolver, which
+      stays Python's own.
+    """
+    #  QQmlPropertyResolver::QQmlPropertyResolver(const QQmlPropertyResolver
+    #      &other)
+    self._noteCreation(QQmlPropertyResolver, lambda: Rituals.call(
+        'ritual_ZN20QQmlPropertyResolverC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

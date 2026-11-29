@@ -29,3 +29,19 @@ const QCompletionModel *ritual_ZNK23QCompletionModelPrivate6q_funcEv(
 
 #endif  // QT_CONFIG(completer)
 #endif  // QT_CONFIG(completer)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(completer)
+#if QT_CONFIG(completer)
+
+//  QCompletionModelPrivate::QCompletionModelPrivate()
+extern "C" Q_DECL_EXPORT
+QCompletionModelPrivate *ritual_ZN23QCompletionModelPrivateC1Ev() {
+  return new QCompletionModelPrivate();
+}
+
+#endif  // QT_CONFIG(completer)
+#endif  // QT_CONFIG(completer)

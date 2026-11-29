@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -29,6 +33,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QTypeRevision = WAIT['QTypeRevision']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlImportNamespace(CuteMixin, metaclass=MetaCute):
@@ -46,7 +54,9 @@ class QQmlImportNamespace(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlImportNamespace that has a ritual and that
   Python can call so far, 4 names in all: 'findImportByModuleUri',
   'findImportByLocation', 'needsSorting', 'setNeedsSorting'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlImportNamespace that Python can read are attributes, 3 in all:
+  'imports', 'prefix', 'nextNamespace'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +68,7 @@ class QQmlImportNamespace(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 7 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 8 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -100,12 +110,60 @@ class QQmlImportNamespace(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlImportNamespace, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  imports = Field()
+  prefix = Field()
+  nextNamespace = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @imports.GET
+  def _getImports(self) -> QList[QQmlImportInstance]:
+    """
+    Reads Qt's data member 'QList<QQmlImportInstance *>
+    QQmlImportNamespace::imports' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlImportNamespace. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlImportInstance *>
+    #      QQmlImportNamespace::imports
+    address = self.uglySide.call('ritual_get_19QQmlImportNamespace7imports')
+    from . import QQmlImportInstance
+    return QList[QQmlImportInstance]._cuteInside(address, self)
+
+  @prefix.GET
+  def _getPrefix(self) -> QHashedString:
+    """
+    Reads Qt's data member 'QHashedString QQmlImportNamespace::prefix' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlImportNamespace. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHashedString QQmlImportNamespace::prefix
+    address = self.uglySide.call('ritual_get_19QQmlImportNamespace6prefix')
+    from . import QHashedString
+    return QHashedString._cuteInside(address, self)
+
+  @nextNamespace.GET
+  def _getNextNamespace(self) -> Optional[QQmlImportNamespace]:
+    """
+    Reads Qt's data member 'QQmlImportNamespace *
+    QQmlImportNamespace::nextNamespace'.
+    """
+    #  reads the data member QQmlImportNamespace *
+    #      QQmlImportNamespace::nextNamespace
+    address = self.uglySide.call(
+        'ritual_get_19QQmlImportNamespace13nextNamespace',
+    )
+    return QQmlImportNamespace._cuteAt(address)
 
   @overload(str, QTypeRevision)
   def findImportByModuleUri(
@@ -205,6 +263,55 @@ class QQmlImportNamespace(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @imports.SET
+  def _setImports(self, value: QList[QQmlImportInstance]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlImportInstance *>
+    QQmlImportNamespace::imports'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlImportInstance
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlImportInstance](value)
+    if not isinstance(value, QList[QQmlImportInstance]):
+      raise TypeException('imports', value, QList[QQmlImportInstance])
+    #  writes the data member QList<QQmlImportInstance *>
+    #      QQmlImportNamespace::imports
+    self.uglySide.call(
+        'ritual_set_19QQmlImportNamespace7imports', self._valueOf(value),
+    )
+
+  @prefix.SET
+  def _setPrefix(self, value: QHashedString) -> None:
+    """
+    Writes Qt's data member 'QHashedString QQmlImportNamespace::prefix'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QHashedString
+    if not isinstance(value, QHashedString):
+      raise TypeException('prefix', value, QHashedString)
+    #  writes the data member QHashedString QQmlImportNamespace::prefix
+    self.uglySide.call(
+        'ritual_set_19QQmlImportNamespace6prefix', self._valueOf(value),
+    )
+
+  @nextNamespace.SET
+  def _setNextNamespace(self, value: QQmlImportNamespace) -> None:
+    """
+    Writes Qt's data member 'QQmlImportNamespace *
+    QQmlImportNamespace::nextNamespace'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlImportNamespace, NoneType)):
+      raise TypeException(
+          'nextNamespace', value, QQmlImportNamespace, NoneType)
+    #  writes the data member QQmlImportNamespace *
+    #      QQmlImportNamespace::nextNamespace
+    self.uglySide.call(
+        'ritual_set_19QQmlImportNamespace13nextNamespace',
+        self._addressOf(value),
+    )
+
   @overload(bool)
   def setNeedsSorting(self, needsSorting: bool) -> None:
     """
@@ -233,6 +340,18 @@ class QQmlImportNamespace(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlImportNamespace:
+    """
+    Gives a new QQmlImportNamespace made by Qt's copy constructor: a C++
+    QQmlImportNamespace of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlImportNamespace(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlImportNamespace:
+    """As '__copy__': C++ copies a QQmlImportNamespace whole."""
+    return QQmlImportNamespace(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,6 +369,29 @@ class QQmlImportNamespace(CuteMixin, metaclass=MetaCute):
     #  QQmlImportNamespace::QQmlImportNamespace()
     self._noteCreation(QQmlImportNamespace, lambda: Rituals.call(
         'ritual_ZN19QQmlImportNamespaceC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlImportNamespace) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlImportNamespace::QQmlImportNamespace(const QQmlImportNamespace
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlimportnamespace.html#QQmlImportNamespace
+
+    Parameters
+    ----------
+
+    other : QQmlImportNamespace
+      Passed on as a value: Qt reads the C++ QQmlImportNamespace, which stays
+      Python's own.
+    """
+    #  QQmlImportNamespace::QQmlImportNamespace(const QQmlImportNamespace
+    #      &other)
+    self._noteCreation(QQmlImportNamespace, lambda: Rituals.call(
+        'ritual_ZN19QQmlImportNamespaceC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

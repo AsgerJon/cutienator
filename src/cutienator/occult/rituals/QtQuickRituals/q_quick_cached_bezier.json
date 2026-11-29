@@ -6,6 +6,25 @@
   ],
   "sigils": {
     "ritual_ZN18QQuickCachedBezierC1Ev": ["address"],
-    "ritual_ZN18QQuickCachedBezierD1Ev": ["nothing", "address"]
+    "ritual_ZN18QQuickCachedBezierD1Ev": ["nothing", "address"],
+    "ritual_ZN18QQuickCachedBezierC1ERKS_": ["address", "address"],
+    "ritual_get_18QQuickCachedBezier6bezier": ["address", "address"],
+    "ritual_set_18QQuickCachedBezier6bezier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickCachedBezier7element": ["int", "address"],
+    "ritual_set_18QQuickCachedBezier7element": ["nothing", "address", "int"],
+    "ritual_get_18QQuickCachedBezier9bezLength": ["double", "address"],
+    "ritual_set_18QQuickCachedBezier9bezLength": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickCachedBezier10currLength": ["double", "address"],
+    "ritual_set_18QQuickCachedBezier10currLength": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickCachedBezier1p": ["double", "address"],
+    "ritual_set_18QQuickCachedBezier1p": ["nothing", "address", "double"],
+    "ritual_get_18QQuickCachedBezier7isValid": ["bool", "address"],
+    "ritual_set_18QQuickCachedBezier7isValid": ["nothing", "address", "bool"]
   }
 }

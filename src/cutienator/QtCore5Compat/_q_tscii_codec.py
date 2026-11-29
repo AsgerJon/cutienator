@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 from . import QTextCodec
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from ..QtCore import QByteArray
 
 
@@ -47,6 +49,11 @@ class QTsciiCodec(QTextCodec):
     ConverterState *a2) const': names 'QTextCodec::ConverterState', which has
     no cute class yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 6 functions Qt declares: 1 leans on 'QTsciiCodec.
+
   What to expect
   --------------
 
@@ -58,6 +65,9 @@ class QTsciiCodec(QTextCodec):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTsciiCodec.
+  - Each name of Qt's QTsciiCodec that has no cute function yet, '__init__',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,6 +146,22 @@ class QTsciiCodec(QTextCodec):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QTsciiCodec::QTsciiCodec()': leans on
+    'QTsciiCodec::convertFromUnicode(QChar const*, int,
+    QStringConverterBase::State*) const', which Qt's source does not mark for
+    use from outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QTsciiCodec.__init__' has no cute function yet. Qt's "
+        "'QTsciiCodec::QTsciiCodec()': leans on "
+        "'QTsciiCodec::convertFromUnicode(QChar const*, int, "
+        "QStringConverterBase::State*) const', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

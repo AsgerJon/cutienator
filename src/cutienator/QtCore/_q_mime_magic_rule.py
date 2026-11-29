@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,8 +54,11 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QMimeMagicRule that has a ritual and that Python can
   call so far, 11 names in all: 'swap', '__eq__', 'type', 'value',
   'startPos', 'endPos', 'mask', 'isValid', 'matches', 'matchSubstring',
-  'matchString'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'matchString'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QMimeMagicRule that Python can read are attributes, 9
+  in all: 'm_subMatches', 'm_type', 'm_value', 'm_startPos', 'm_endPos',
+  'm_mask', 'm_pattern', 'm_number', 'm_numberMask'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +69,7 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 16 functions Qt declares: 2 Qt's library has no name for it, and
+  3 of the 17 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 a template.
 
   What to expect
@@ -80,7 +85,7 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
   - A function giving a QMimeMagicRule back gives a copy the ritual made for
     Python, in a new cute QMimeMagicRule.
   - Each name of Qt's QMimeMagicRule that has no cute function yet,
-    '__init__', 'matchNumber', 'typeName', holds a function that raises
+    'matchNumber', 'typeName', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -107,17 +112,12 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  @overload(str, int, int, int, int, str, str)
-  @overload(str, int, int, int, int, str, NoneType)
-  @overload(str, int, int, int, int, NoneType, str)
-  @overload(str, int, int, int, int, NoneType, NoneType)
-  @overload(NoneType, int, int, int, int, str, str)
-  @overload(NoneType, int, int, int, int, str, NoneType)
-  @overload(NoneType, int, int, int, int, NoneType, str)
-  @overload(NoneType, int, int, int, int, NoneType, NoneType)
+  @overload(bytes, int, int, int, str, str)
+  @overload(bytes, int, int, int, str, NoneType)
+  @overload(bytes, int, int, int, NoneType, str)
+  @overload(bytes, int, int, int, NoneType, NoneType)
   def matchSubstring(
-      dataPtr: Optional[str],
-      dataSize: int,
+      dataPtr: bytes,
       rangeStart: int,
       rangeLength: int,
       valueLength: int,
@@ -134,11 +134,9 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    dataPtr : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    dataSize : int
-      Passed on as it is.
+    dataPtr : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     rangeStart : int
       Passed on as it is.
@@ -160,8 +158,8 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
     #      valueLength, const char *valueData, const char *mask)
     return Rituals.call(
         'ritual_ZN14QMimeMagicRule14matchSubstringEPKcxyyyS1_S1_',
-        CuteMixin._bytesOf(dataPtr), dataSize, rangeStart, rangeLength,
-        valueLength, CuteMixin._bytesOf(valueData), CuteMixin._bytesOf(mask),
+        dataPtr, len(dataPtr), rangeStart, rangeLength, valueLength,
+        CuteMixin._bytesOf(valueData), CuteMixin._bytesOf(mask),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,12 +180,117 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMimeMagicRule, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_subMatches = Field()
+  m_type = Field()
+  m_value = Field()
+  m_startPos = Field()
+  m_endPos = Field()
+  m_mask = Field()
+  m_pattern = Field()
+  m_number = Field()
+  m_numberMask = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_subMatches.GET
+  def _getM_subMatches(self) -> QList[QMimeMagicRule]:
+    """
+    Reads Qt's data member 'QList<QMimeMagicRule>
+    QMimeMagicRule::m_subMatches' in place: what it gives stands for the
+    member itself, and a change made through it changes this QMimeMagicRule.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QMimeMagicRule>
+    #      QMimeMagicRule::m_subMatches
+    address = self.uglySide.call('ritual_get_14QMimeMagicRule12m_subMatches')
+    return QList[QMimeMagicRule]._cuteInside(address, self)
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'QMimeMagicRule::Type QMimeMagicRule::m_type'.
+    """
+    #  reads the data member Type QMimeMagicRule::m_type
+    return QMimeMagicRule.Type(self.uglySide.call(
+        'ritual_get_14QMimeMagicRule6m_type',
+    ))
+
+  @m_value.GET
+  def _getM_value(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QMimeMagicRule::m_value' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QMimeMagicRule. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QMimeMagicRule::m_value
+    address = self.uglySide.call('ritual_get_14QMimeMagicRule7m_value')
+    from . import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_startPos.GET
+  def _getM_startPos(self) -> int:
+    """
+    Reads Qt's data member 'int QMimeMagicRule::m_startPos'.
+    """
+    #  reads the data member int QMimeMagicRule::m_startPos
+    return self.uglySide.call('ritual_get_14QMimeMagicRule10m_startPos')
+
+  @m_endPos.GET
+  def _getM_endPos(self) -> int:
+    """
+    Reads Qt's data member 'int QMimeMagicRule::m_endPos'.
+    """
+    #  reads the data member int QMimeMagicRule::m_endPos
+    return self.uglySide.call('ritual_get_14QMimeMagicRule8m_endPos')
+
+  @m_mask.GET
+  def _getM_mask(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QMimeMagicRule::m_mask' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QMimeMagicRule. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QMimeMagicRule::m_mask
+    address = self.uglySide.call('ritual_get_14QMimeMagicRule6m_mask')
+    from . import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_pattern.GET
+  def _getM_pattern(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QMimeMagicRule::m_pattern' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QMimeMagicRule. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QMimeMagicRule::m_pattern
+    address = self.uglySide.call('ritual_get_14QMimeMagicRule9m_pattern')
+    from . import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_number.GET
+  def _getM_number(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QMimeMagicRule::m_number'.
+    """
+    #  reads the data member quint32 QMimeMagicRule::m_number
+    return self.uglySide.call('ritual_get_14QMimeMagicRule8m_number')
+
+  @m_numberMask.GET
+  def _getM_numberMask(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QMimeMagicRule::m_numberMask'.
+    """
+    #  reads the data member quint32 QMimeMagicRule::m_numberMask
+    return self.uglySide.call('ritual_get_14QMimeMagicRule12m_numberMask')
 
   @overload()
   def type(self) -> Type:
@@ -342,6 +445,120 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_subMatches.SET
+  def _setM_subMatches(self, value: QList[QMimeMagicRule]) -> None:
+    """
+    Writes Qt's data member 'QList<QMimeMagicRule>
+    QMimeMagicRule::m_subMatches'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QMimeMagicRule](value)
+    if not isinstance(value, QList[QMimeMagicRule]):
+      raise TypeException('m_subMatches', value, QList[QMimeMagicRule])
+    #  writes the data member QList<QMimeMagicRule>
+    #      QMimeMagicRule::m_subMatches
+    self.uglySide.call(
+        'ritual_set_14QMimeMagicRule12m_subMatches', self._valueOf(value),
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QMimeMagicRule::Type QMimeMagicRule::m_type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMimeMagicRule.Type):
+      raise TypeException('m_type', value, QMimeMagicRule.Type)
+    #  writes the data member Type QMimeMagicRule::m_type
+    self.uglySide.call('ritual_set_14QMimeMagicRule6m_type', value.value)
+
+  @m_value.SET
+  def _setM_value(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QMimeMagicRule::m_value'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_value', value, QByteArray)
+    #  writes the data member QByteArray QMimeMagicRule::m_value
+    self.uglySide.call(
+        'ritual_set_14QMimeMagicRule7m_value', self._valueOf(value),
+    )
+
+  @m_startPos.SET
+  def _setM_startPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMimeMagicRule::m_startPos'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startPos', value, int)
+    #  writes the data member int QMimeMagicRule::m_startPos
+    self.uglySide.call('ritual_set_14QMimeMagicRule10m_startPos', value)
+
+  @m_endPos.SET
+  def _setM_endPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMimeMagicRule::m_endPos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_endPos', value, int)
+    #  writes the data member int QMimeMagicRule::m_endPos
+    self.uglySide.call('ritual_set_14QMimeMagicRule8m_endPos', value)
+
+  @m_mask.SET
+  def _setM_mask(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QMimeMagicRule::m_mask'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_mask', value, QByteArray)
+    #  writes the data member QByteArray QMimeMagicRule::m_mask
+    self.uglySide.call(
+        'ritual_set_14QMimeMagicRule6m_mask', self._valueOf(value),
+    )
+
+  @m_pattern.SET
+  def _setM_pattern(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QMimeMagicRule::m_pattern'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_pattern', value, QByteArray)
+    #  writes the data member QByteArray QMimeMagicRule::m_pattern
+    self.uglySide.call(
+        'ritual_set_14QMimeMagicRule9m_pattern', self._valueOf(value),
+    )
+
+  @m_number.SET
+  def _setM_number(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QMimeMagicRule::m_number'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_number', value, int)
+    #  writes the data member quint32 QMimeMagicRule::m_number
+    self.uglySide.call('ritual_set_14QMimeMagicRule8m_number', value)
+
+  @m_numberMask.SET
+  def _setM_numberMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QMimeMagicRule::m_numberMask'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_numberMask', value, int)
+    #  writes the data member quint32 QMimeMagicRule::m_numberMask
+    self.uglySide.call('ritual_set_14QMimeMagicRule12m_numberMask', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,6 +566,18 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMimeMagicRule:
+    """
+    Gives a new QMimeMagicRule made by Qt's copy constructor: a C++
+    QMimeMagicRule of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMimeMagicRule(self)
+
+  def __deepcopy__(self, memo: dict) -> QMimeMagicRule:
+    """As '__copy__': C++ copies a QMimeMagicRule whole."""
+    return QMimeMagicRule(self)
 
   @overload(THIS)
   def __eq__(self, other: QMimeMagicRule) -> bool:
@@ -383,22 +612,25 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QMimeMagicRule) -> None:
     """
-    Qt's 'QMimeMagicRule::QMimeMagicRule(const QString &typeStr, const
-    QByteArray &value, const QString &offsets, const QByteArray &mask,
-    QString *errorString)': Qt's library has no name for it, and its code in
-    Qt's source does not compile apart from its file: use of undeclared
-    identifier 'makePattern'.
+    Notes what was given, for Qt's 'QMimeMagicRule::QMimeMagicRule(const
+    QMimeMagicRule &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmimemagicrule.html#QMimeMagicRule
+
+    Parameters
+    ----------
+
+    other : QMimeMagicRule
+      Passed on as a value: Qt reads the C++ QMimeMagicRule, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QMimeMagicRule.__init__' has no cute function yet. Qt's "
-        "'QMimeMagicRule::QMimeMagicRule(const QString &typeStr, const "
-        "QByteArray &value, const QString &offsets, const QByteArray &mask, "
-        "QString *errorString)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: use of "
-        "undeclared identifier 'makePattern'.")
+    #  QMimeMagicRule::QMimeMagicRule(const QMimeMagicRule &other)
+    self._noteCreation(QMimeMagicRule, lambda: Rituals.call(
+        'ritual_ZN14QMimeMagicRuleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

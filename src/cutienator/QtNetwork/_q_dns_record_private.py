@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QSharedData
@@ -35,8 +38,10 @@ class QDnsRecordPrivate(QSharedData):
   What exists
   -----------
 
-  No function of Qt's QDnsRecordPrivate yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QDnsRecordPrivate yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QDnsRecordPrivate that
+  Python can read are attributes, 2 in all: 'name', 'timeToLive'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +85,13 @@ class QDnsRecordPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDnsRecordPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name = Field()
+  timeToLive = Field()
 
   #  Virtual Variables
 
@@ -87,9 +99,47 @@ class QDnsRecordPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QDnsRecordPrivate::name'.
+    """
+    #  reads the data member QString QDnsRecordPrivate::name
+    return self.uglySide.call('ritual_get_17QDnsRecordPrivate4name')
+
+  @timeToLive.GET
+  def _getTimeToLive(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QDnsRecordPrivate::timeToLive'.
+    """
+    #  reads the data member quint32 QDnsRecordPrivate::timeToLive
+    return self.uglySide.call('ritual_get_17QDnsRecordPrivate10timeToLive')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDnsRecordPrivate::name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QDnsRecordPrivate::name
+    self.uglySide.call('ritual_set_17QDnsRecordPrivate4name', value)
+
+  @timeToLive.SET
+  def _setTimeToLive(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QDnsRecordPrivate::timeToLive'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('timeToLive', value, int)
+    #  writes the data member quint32 QDnsRecordPrivate::timeToLive
+    self.uglySide.call('ritual_set_17QDnsRecordPrivate10timeToLive', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,6 +148,18 @@ class QDnsRecordPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDnsRecordPrivate:
+    """
+    Gives a new QDnsRecordPrivate made by Qt's copy constructor: a C++
+    QDnsRecordPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDnsRecordPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QDnsRecordPrivate:
+    """As '__copy__': C++ copies a QDnsRecordPrivate whole."""
+    return QDnsRecordPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,6 +177,28 @@ class QDnsRecordPrivate(QSharedData):
     #  QDnsRecordPrivate::QDnsRecordPrivate()
     self._noteCreation(QDnsRecordPrivate, lambda: Rituals.call(
         'ritual_ZN17QDnsRecordPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDnsRecordPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDnsRecordPrivate::QDnsRecordPrivate(const QDnsRecordPrivate &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdnsrecordprivate.html#QDnsRecordPrivate
+
+    Parameters
+    ----------
+
+    other : QDnsRecordPrivate
+      Passed on as a value: Qt reads the C++ QDnsRecordPrivate, which stays
+      Python's own.
+    """
+    #  QDnsRecordPrivate::QDnsRecordPrivate(const QDnsRecordPrivate &other)
+    self._noteCreation(QDnsRecordPrivate, lambda: Rituals.call(
+        'ritual_ZN17QDnsRecordPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

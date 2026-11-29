@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -41,7 +44,10 @@ class BoundingVolumeCalculator(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DCore::BoundingVolumeCalculator that has a ritual
   and that Python can call so far, 5 names in all: 'min', 'max', 'center',
-  'radius', 'isValid'. It can be made from Python, in 1 way; see '__init__'.
+  'radius', 'isValid'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's Qt3DCore::BoundingVolumeCalculator that Python can
+  read are attributes, 4 in all: 'm_min', 'm_max', 'm_center', 'm_radius';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +59,7 @@ class BoundingVolumeCalculator(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 8 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 9 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -96,12 +102,84 @@ class BoundingVolumeCalculator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::BoundingVolumeCalculator, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_min = Field()
+  m_max = Field()
+  m_center = Field()
+  m_radius = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_min.GET
+  def _getM_min(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DCore::BoundingVolumeCalculator::m_min' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DCore::BoundingVolumeCalculator. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DCore::BoundingVolumeCalculator::m_min
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore24BoundingVolumeCalculator5m_min',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_max.GET
+  def _getM_max(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DCore::BoundingVolumeCalculator::m_max' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DCore::BoundingVolumeCalculator. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DCore::BoundingVolumeCalculator::m_max
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore24BoundingVolumeCalculator5m_max',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_center.GET
+  def _getM_center(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    Qt3DCore::BoundingVolumeCalculator::m_center' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DCore::BoundingVolumeCalculator. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector3D
+    #      Qt3DCore::BoundingVolumeCalculator::m_center
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore24BoundingVolumeCalculator8m_center',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_radius.GET
+  def _getM_radius(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DCore::BoundingVolumeCalculator::m_radius'.
+    """
+    #  reads the data member float
+    #      Qt3DCore::BoundingVolumeCalculator::m_radius
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore24BoundingVolumeCalculator8m_radius',
+    )
 
   def min(self) -> QVector3D:
     """
@@ -194,6 +272,72 @@ class BoundingVolumeCalculator(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_min.SET
+  def _setM_min(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DCore::BoundingVolumeCalculator::m_min'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_min', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DCore::BoundingVolumeCalculator::m_min
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore24BoundingVolumeCalculator5m_min',
+        self._valueOf(value),
+    )
+
+  @m_max.SET
+  def _setM_max(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DCore::BoundingVolumeCalculator::m_max'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_max', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DCore::BoundingVolumeCalculator::m_max
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore24BoundingVolumeCalculator5m_max',
+        self._valueOf(value),
+    )
+
+  @m_center.SET
+  def _setM_center(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    Qt3DCore::BoundingVolumeCalculator::m_center'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_center', value, QVector3D)
+    #  writes the data member QVector3D
+    #      Qt3DCore::BoundingVolumeCalculator::m_center
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore24BoundingVolumeCalculator8m_center',
+        self._valueOf(value),
+    )
+
+  @m_radius.SET
+  def _setM_radius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DCore::BoundingVolumeCalculator::m_radius'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_radius', value, int, float)
+    #  writes the data member float
+    #      Qt3DCore::BoundingVolumeCalculator::m_radius
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore24BoundingVolumeCalculator8m_radius', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,6 +345,18 @@ class BoundingVolumeCalculator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> BoundingVolumeCalculator:
+    """
+    Gives a new Qt3DCore::BoundingVolumeCalculator made by Qt's copy
+    constructor: a C++ Qt3DCore::BoundingVolumeCalculator of its own, which
+    Python owns, holding what this one holds.
+    """
+    return BoundingVolumeCalculator(self)
+
+  def __deepcopy__(self, memo: dict) -> BoundingVolumeCalculator:
+    """As '__copy__': C++ copies a Qt3DCore::BoundingVolumeCalculator whole."""
+    return BoundingVolumeCalculator(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,6 +375,31 @@ class BoundingVolumeCalculator(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::BoundingVolumeCalculator::BoundingVolumeCalculator()
     self._noteCreation(BoundingVolumeCalculator, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore24BoundingVolumeCalculatorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: BoundingVolumeCalculator) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::BoundingVolumeCalculator::BoundingVolumeCalculator(const
+    Qt3DCore::BoundingVolumeCalculator &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-boundingvolumecalculator.html
+
+    Parameters
+    ----------
+
+    other : BoundingVolumeCalculator
+      Passed on as a value: Qt reads the C++
+      Qt3DCore::BoundingVolumeCalculator, which stays Python's own.
+    """
+    #  Qt3DCore::BoundingVolumeCalculator::BoundingVolumeCalculator(const
+    #      Qt3DCore::BoundingVolumeCalculator &other)
+    self._noteCreation(BoundingVolumeCalculator, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore24BoundingVolumeCalculatorC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

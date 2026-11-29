@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QWidget
@@ -52,7 +54,9 @@ class QBalloonTip(QWidget):
   Every function of Qt's QBalloonTip that has a ritual and that Python can
   call so far, 5 names in all: 'metaObject', 'paintEvent', 'resizeEvent',
   'mousePressEvent', 'timerEvent'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QBalloonTip that Python can read are attributes, 3 in all: 'trayIcon',
+  'pixmap', 'showArrow'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +112,50 @@ class QBalloonTip(QWidget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBalloonTip, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  trayIcon = Field()
+  pixmap = Field()
+  showArrow = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @trayIcon.GET
+  def _getTrayIcon(self) -> Optional[QSystemTrayIcon]:
+    """
+    Reads Qt's data member 'QSystemTrayIcon * QBalloonTip::trayIcon'.
+    """
+    #  reads the data member QSystemTrayIcon * QBalloonTip::trayIcon
+    address = self.uglySide.call('ritual_get_11QBalloonTip8trayIcon')
+    from . import QSystemTrayIcon
+    return QSystemTrayIcon._cuteAt(address)
+
+  @pixmap.GET
+  def _getPixmap(self) -> QPixmap:
+    """
+    Reads Qt's data member 'QPixmap QBalloonTip::pixmap' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QBalloonTip. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPixmap QBalloonTip::pixmap
+    address = self.uglySide.call('ritual_get_11QBalloonTip6pixmap')
+    from ..QtGui import QPixmap
+    return QPixmap._cuteInside(address, self)
+
+  @showArrow.GET
+  def _getShowArrow(self) -> bool:
+    """
+    Reads Qt's data member 'bool QBalloonTip::showArrow'.
+    """
+    #  reads the data member bool QBalloonTip::showArrow
+    return self.uglySide.call('ritual_get_11QBalloonTip9showArrow')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -136,6 +178,45 @@ class QBalloonTip(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @trayIcon.SET
+  def _setTrayIcon(self, value: QSystemTrayIcon) -> None:
+    """
+    Writes Qt's data member 'QSystemTrayIcon * QBalloonTip::trayIcon'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSystemTrayIcon
+    if not isinstance(value, (QSystemTrayIcon, NoneType)):
+      raise TypeException('trayIcon', value, QSystemTrayIcon, NoneType)
+    #  writes the data member QSystemTrayIcon * QBalloonTip::trayIcon
+    self.uglySide.call(
+        'ritual_set_11QBalloonTip8trayIcon', self._addressOf(value),
+    )
+
+  @pixmap.SET
+  def _setPixmap(self, value: QPixmap) -> None:
+    """
+    Writes Qt's data member 'QPixmap QBalloonTip::pixmap'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPixmap
+    if not isinstance(value, QPixmap):
+      raise TypeException('pixmap', value, QPixmap)
+    #  writes the data member QPixmap QBalloonTip::pixmap
+    self.uglySide.call(
+        'ritual_set_11QBalloonTip6pixmap', self._valueOf(value),
+    )
+
+  @showArrow.SET
+  def _setShowArrow(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QBalloonTip::showArrow'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showArrow', value, bool)
+    #  writes the data member bool QBalloonTip::showArrow
+    self.uglySide.call('ritual_set_11QBalloonTip9showArrow', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

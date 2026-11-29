@@ -119,3 +119,15 @@ void ritual_ZN22QGrpcInterceptorEngine14addInterceptorE5QSpanIKN13QtGrpcPrivate2
     const QSpan<const QtGrpcPrivate::InterceptorCapabilityBinding> *bindings) {
   self->addInterceptor(*bindings);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QAbstractGrpcChannel &
+//      QGrpcInterceptorEngine::m_parentChannel
+extern "C" Q_DECL_EXPORT
+const QAbstractGrpcChannel *ritual_get_22QGrpcInterceptorEngine15m_parentChannel(
+    QGrpcInterceptorEngine *self) {
+  return &(self->m_parentChannel);
+}

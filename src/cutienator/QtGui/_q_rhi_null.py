@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -70,7 +72,7 @@ class QRhiNull(QRhiImplementation):
   -----------
 
   Every function of Qt's QRhiNull that has a ritual and that Python can call
-  so far, 59 names in all: 'create', 'destroy', 'createGraphicsPipeline',
+  so far, 60 names in all: 'create', 'destroy', 'createGraphicsPipeline',
   'createComputePipeline', 'createShaderResourceBindings', 'createBuffer',
   'createRenderBuffer', 'createTexture', 'createSampler',
   'createTextureRenderTarget', 'createShadingRateMap', 'createSwapChain',
@@ -80,15 +82,17 @@ class QRhiNull(QRhiImplementation):
   'drawIndexed', 'drawIndirect', 'drawIndexedIndirect', 'debugMarkBegin',
   'debugMarkEnd', 'debugMarkMsg', 'beginComputePass', 'endComputePass',
   'setComputePipeline', 'dispatch', 'nativeHandles', 'beginExternal',
-  'endExternal', 'lastCompletedGpuTime', 'supportedShadingRates',
-  'ubufAlignment', 'isYUpInFramebuffer', 'isYUpInNDC',
-  'isClipDepthZeroToOne', 'clipSpaceCorrMatrix', 'isTextureFormatSupported',
-  'isFeatureSupported', 'resourceLimit', 'driverInfo', 'statistics',
-  'makeThreadLocalNativeContextCurrent', 'setQueueSubmitParams',
-  'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
-  'setPipelineCacheData', 'simulateTextureUpload', 'simulateTextureCopy',
-  'simulateTextureGenMips'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'endExternal', 'lastCompletedGpuTime', 'supportedSampleCounts',
+  'supportedShadingRates', 'ubufAlignment', 'isYUpInFramebuffer',
+  'isYUpInNDC', 'isClipDepthZeroToOne', 'clipSpaceCorrMatrix',
+  'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
+  'driverInfo', 'statistics', 'makeThreadLocalNativeContextCurrent',
+  'setQueueSubmitParams', 'releaseCachedResources', 'isDeviceLost',
+  'pipelineCacheData', 'setPipelineCacheData', 'simulateTextureUpload',
+  'simulateTextureCopy', 'simulateTextureGenMips'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QRhiNull that
+  Python can read are attributes, 2 in all: 'nativeHandlesStruct',
+  'currentSwapChain'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,8 +112,6 @@ class QRhiNull(QRhiImplementation):
     *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
     QRhiCommandBuffer::IndexFormat indexFormat)': names
     'QRhiCommandBuffer::VertexInput', which has no cute class yet.
-  - Qt's 'QList<int> QRhiNull::supportedSampleCounts() const': gives a type
-    Python has no way to take yet.
 
   What to expect
   --------------
@@ -151,12 +153,62 @@ class QRhiNull(QRhiImplementation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiNull, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  nativeHandlesStruct = Field()
+  currentSwapChain = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nativeHandlesStruct.GET
+  def _getNativeHandlesStruct(self) -> QRhiNullNativeHandles:
+    """
+    Reads Qt's data member 'QRhiNullNativeHandles
+    QRhiNull::nativeHandlesStruct' in place: what it gives stands for the
+    member itself, and a change made through it changes this QRhiNull. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QRhiNullNativeHandles
+    #      QRhiNull::nativeHandlesStruct
+    address = self.uglySide.call('ritual_get_8QRhiNull19nativeHandlesStruct')
+    from . import QRhiNullNativeHandles
+    return QRhiNullNativeHandles._cuteInside(address, self)
+
+  @currentSwapChain.GET
+  def _getCurrentSwapChain(self) -> Optional[QRhiSwapChain]:
+    """
+    Reads Qt's data member 'QRhiSwapChain * QRhiNull::currentSwapChain'.
+    """
+    #  reads the data member QRhiSwapChain * QRhiNull::currentSwapChain
+    address = self.uglySide.call('ritual_get_8QRhiNull16currentSwapChain')
+    from . import QRhiSwapChain
+    return QRhiSwapChain._cuteAt(address)
+
+  def supportedSampleCounts(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QRhiNull::supportedSampleCounts() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhinull.html#supportedSampleCounts
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QRhiNull::supportedSampleCounts() const
+    address = self.uglySide.call(
+        'ritual_ZNK8QRhiNull21supportedSampleCountsEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   @overload(int)
   def supportedShadingRates(self, sampleCount: int) -> QList[QSize]:
@@ -363,6 +415,37 @@ class QRhiNull(QRhiImplementation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nativeHandlesStruct.SET
+  def _setNativeHandlesStruct(self, value: QRhiNullNativeHandles) -> None:
+    """
+    Writes Qt's data member 'QRhiNullNativeHandles
+    QRhiNull::nativeHandlesStruct'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRhiNullNativeHandles
+    if not isinstance(value, QRhiNullNativeHandles):
+      raise TypeException(
+          'nativeHandlesStruct', value, QRhiNullNativeHandles)
+    #  writes the data member QRhiNullNativeHandles
+    #      QRhiNull::nativeHandlesStruct
+    self.uglySide.call(
+        'ritual_set_8QRhiNull19nativeHandlesStruct', self._valueOf(value),
+    )
+
+  @currentSwapChain.SET
+  def _setCurrentSwapChain(self, value: QRhiSwapChain) -> None:
+    """
+    Writes Qt's data member 'QRhiSwapChain * QRhiNull::currentSwapChain'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRhiSwapChain
+    if not isinstance(value, (QRhiSwapChain, NoneType)):
+      raise TypeException('currentSwapChain', value, QRhiSwapChain, NoneType)
+    #  writes the data member QRhiSwapChain * QRhiNull::currentSwapChain
+    self.uglySide.call(
+        'ritual_set_8QRhiNull16currentSwapChain', self._addressOf(value),
+    )
 
   @overload(QRhiCommandBuffer, QRhiGraphicsPipeline)
   @overload(QRhiCommandBuffer, NoneType)

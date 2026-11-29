@@ -34,6 +34,35 @@
     ],
     "ritual_ZN20QCRhiColorGlyphCache13releaseGlyphsERK4QSetINS_8GlyphKeyEE": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN20QCRhiColorGlyphCacheC1ERKS_": ["address", "address"],
+    "ritual_get_20QCRhiColorGlyphCache5m_rhi": ["address", "address"],
+    "ritual_set_20QCRhiColorGlyphCache5m_rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache7m_atlas": ["address", "address"],
+    "ritual_set_20QCRhiColorGlyphCache7m_atlas": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache7m_batch": ["address", "address"],
+    "ritual_set_20QCRhiColorGlyphCache7m_batch": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache11m_allocator": ["address", "address"],
+    "ritual_set_20QCRhiColorGlyphCache11m_allocator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache11m_atlasSize": ["int", "address"],
+    "ritual_set_20QCRhiColorGlyphCache11m_atlasSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache14m_maxAtlasSize": ["int", "address"],
+    "ritual_set_20QCRhiColorGlyphCache14m_maxAtlasSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache12m_atlasImage": ["address", "address"],
+    "ritual_set_20QCRhiColorGlyphCache12m_atlasImage": [
+      "nothing", "address", "address"
     ]
   }
 }

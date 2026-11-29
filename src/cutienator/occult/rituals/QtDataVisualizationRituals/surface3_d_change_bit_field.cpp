@@ -18,3 +18,93 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23Surface3DChangeBitFieldD1Ev(Surface3DChangeBitField *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Surface3DChangeBitField::Surface3DChangeBitField(const
+//      Surface3DChangeBitField &other)
+extern "C" Q_DECL_EXPORT
+Surface3DChangeBitField *ritual_ZN23Surface3DChangeBitFieldC1ERKS_(
+    const Surface3DChangeBitField *other) {
+  return new Surface3DChangeBitField(*other);
+}
+
+//  reads the data member bool Surface3DChangeBitField::selectedPointChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23Surface3DChangeBitField20selectedPointChanged(
+    Surface3DChangeBitField *self) {
+  return self->selectedPointChanged;
+}
+
+//  writes the data member bool Surface3DChangeBitField::selectedPointChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_23Surface3DChangeBitField20selectedPointChanged(
+    Surface3DChangeBitField *self,
+    bool value) {
+  self->selectedPointChanged = value;
+}
+
+//  reads the data member bool Surface3DChangeBitField::rowsChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23Surface3DChangeBitField11rowsChanged(
+    Surface3DChangeBitField *self) {
+  return self->rowsChanged;
+}
+
+//  writes the data member bool Surface3DChangeBitField::rowsChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_23Surface3DChangeBitField11rowsChanged(
+    Surface3DChangeBitField *self,
+    bool value) {
+  self->rowsChanged = value;
+}
+
+//  reads the data member bool Surface3DChangeBitField::itemChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23Surface3DChangeBitField11itemChanged(
+    Surface3DChangeBitField *self) {
+  return self->itemChanged;
+}
+
+//  writes the data member bool Surface3DChangeBitField::itemChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_23Surface3DChangeBitField11itemChanged(
+    Surface3DChangeBitField *self,
+    bool value) {
+  self->itemChanged = value;
+}
+
+//  reads the data member bool
+//      Surface3DChangeBitField::flipHorizontalGridChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23Surface3DChangeBitField25flipHorizontalGridChanged(
+    Surface3DChangeBitField *self) {
+  return self->flipHorizontalGridChanged;
+}
+
+//  writes the data member bool
+//      Surface3DChangeBitField::flipHorizontalGridChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_23Surface3DChangeBitField25flipHorizontalGridChanged(
+    Surface3DChangeBitField *self,
+    bool value) {
+  self->flipHorizontalGridChanged = value;
+}
+
+//  reads the data member bool Surface3DChangeBitField::surfaceTextureChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23Surface3DChangeBitField21surfaceTextureChanged(
+    Surface3DChangeBitField *self) {
+  return self->surfaceTextureChanged;
+}
+
+//  writes the data member bool
+//      Surface3DChangeBitField::surfaceTextureChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_23Surface3DChangeBitField21surfaceTextureChanged(
+    Surface3DChangeBitField *self,
+    bool value) {
+  self->surfaceTextureChanged = value;
+}

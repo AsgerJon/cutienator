@@ -94,6 +94,52 @@
     ],
     "ritual_drop_QQmlJSTypeDescriptionReader__QList_QQmlJSScope_Export": [
       "nothing", "address"
+    ],
+    "ritual_get_27QQmlJSTypeDescriptionReader10m_fileName": [
+      "text", "address"
+    ],
+    "ritual_set_27QQmlJSTypeDescriptionReader10m_fileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QQmlJSTypeDescriptionReader8m_source": ["text", "address"],
+    "ritual_set_27QQmlJSTypeDescriptionReader8m_source": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QQmlJSTypeDescriptionReader14m_errorMessage": [
+      "text", "address"
+    ],
+    "ritual_set_27QQmlJSTypeDescriptionReader14m_errorMessage": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QQmlJSTypeDescriptionReader16m_warningMessage": [
+      "text", "address"
+    ],
+    "ritual_set_27QQmlJSTypeDescriptionReader16m_warningMessage": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QQmlJSTypeDescriptionReader9m_objects": [
+      "address", "address"
+    ],
+    "ritual_set_27QQmlJSTypeDescriptionReader9m_objects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQmlJSTypeDescriptionReader14m_dependencies": [
+      "address", "address"
+    ],
+    "ritual_set_27QQmlJSTypeDescriptionReader14m_dependencies": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQmlJSTypeDescriptionReader18m_currentCtorIndex": [
+      "int", "address"
+    ],
+    "ritual_set_27QQmlJSTypeDescriptionReader18m_currentCtorIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQmlJSTypeDescriptionReader20m_currentMethodIndex": [
+      "int", "address"
+    ],
+    "ritual_set_27QQmlJSTypeDescriptionReader20m_currentMethodIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -191,3 +191,64 @@ void ritual_ZN20QQmlTypeLoaderThread10dropThreadERK14QQmlRefPointerI12QQmlDataBl
     const QQmlDataBlob::Ptr *b) {
   self->dropThread(*b);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlTypeLoader * QQmlTypeLoaderThread::m_loader
+extern "C" Q_DECL_EXPORT
+QQmlTypeLoader *ritual_get_20QQmlTypeLoaderThread8m_loader(
+    QQmlTypeLoaderThread *self) {
+  return self->m_loader;
+}
+
+//  writes the data member QQmlTypeLoader * QQmlTypeLoaderThread::m_loader
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlTypeLoaderThread8m_loader(
+    QQmlTypeLoaderThread *self,
+    QQmlTypeLoader *value) {
+  self->m_loader = value;
+}
+
+#if QT_CONFIG(qml_network)
+//  reads the data member QNetworkAccessManager *
+//      QQmlTypeLoaderThread::m_networkAccessManager
+extern "C" Q_DECL_EXPORT
+QNetworkAccessManager *ritual_get_20QQmlTypeLoaderThread22m_networkAccessManager(
+    QQmlTypeLoaderThread *self) {
+  return self->m_networkAccessManager;
+}
+#endif  // QT_CONFIG(qml_network)
+
+#if QT_CONFIG(qml_network)
+//  writes the data member QNetworkAccessManager *
+//      QQmlTypeLoaderThread::m_networkAccessManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlTypeLoaderThread22m_networkAccessManager(
+    QQmlTypeLoaderThread *self,
+    QNetworkAccessManager *value) {
+  self->m_networkAccessManager = value;
+}
+#endif  // QT_CONFIG(qml_network)
+
+#if QT_CONFIG(qml_network)
+//  reads the data member QQmlTypeLoaderNetworkReplyProxy *
+//      QQmlTypeLoaderThread::m_networkReplyProxy
+extern "C" Q_DECL_EXPORT
+QQmlTypeLoaderNetworkReplyProxy *ritual_get_20QQmlTypeLoaderThread19m_networkReplyProxy(
+    QQmlTypeLoaderThread *self) {
+  return self->m_networkReplyProxy;
+}
+#endif  // QT_CONFIG(qml_network)
+
+#if QT_CONFIG(qml_network)
+//  writes the data member QQmlTypeLoaderNetworkReplyProxy *
+//      QQmlTypeLoaderThread::m_networkReplyProxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlTypeLoaderThread19m_networkReplyProxy(
+    QQmlTypeLoaderThread *self,
+    QQmlTypeLoaderNetworkReplyProxy *value) {
+  self->m_networkReplyProxy = value;
+}
+#endif  // QT_CONFIG(qml_network)

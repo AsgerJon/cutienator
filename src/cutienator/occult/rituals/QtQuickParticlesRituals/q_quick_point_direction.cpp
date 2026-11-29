@@ -158,3 +158,65 @@ QPointF *ritual_own_ZN20QQuickPointDirection6sampleERK7QPointF(
     const QPointF *from) {
   return new QPointF(self->QQuickPointDirection::sample(*from));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickPointDirection::m_x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickPointDirection3m_x(QQuickPointDirection *self) {
+  return self->m_x;
+}
+
+//  writes the data member qreal QQuickPointDirection::m_x
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickPointDirection3m_x(
+    QQuickPointDirection *self,
+    qreal value) {
+  self->m_x = value;
+}
+
+//  reads the data member qreal QQuickPointDirection::m_y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickPointDirection3m_y(QQuickPointDirection *self) {
+  return self->m_y;
+}
+
+//  writes the data member qreal QQuickPointDirection::m_y
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickPointDirection3m_y(
+    QQuickPointDirection *self,
+    qreal value) {
+  self->m_y = value;
+}
+
+//  reads the data member qreal QQuickPointDirection::m_xVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickPointDirection12m_xVariation(
+    QQuickPointDirection *self) {
+  return self->m_xVariation;
+}
+
+//  writes the data member qreal QQuickPointDirection::m_xVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickPointDirection12m_xVariation(
+    QQuickPointDirection *self,
+    qreal value) {
+  self->m_xVariation = value;
+}
+
+//  reads the data member qreal QQuickPointDirection::m_yVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickPointDirection12m_yVariation(
+    QQuickPointDirection *self) {
+  return self->m_yVariation;
+}
+
+//  writes the data member qreal QQuickPointDirection::m_yVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickPointDirection12m_yVariation(
+    QQuickPointDirection *self,
+    qreal value) {
+  self->m_yVariation = value;
+}

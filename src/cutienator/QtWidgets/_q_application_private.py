@@ -16,11 +16,13 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QEvent
+from ..QtCore import Qt, QEvent, QList
 from ..QtGui import QGuiApplicationPrivate, QIcon
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -83,7 +85,10 @@ class QApplicationPrivate(QGuiApplicationPrivate):
   'findClosestTouchPointTarget', 'activateImplicitTouchGrab',
   'translateRawTouchEvent', 'translateTouchCancel', 'applyQIconStyleHelper',
   'giveFocusAccordingToFocusPolicy', 'shouldSetFocus', 'isAlien'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QApplicationPrivate that Python can read are attributes, 5 in all:
+  'scene_list', 'toolTipPos', 'toolTipGlobalPos', 'gestureManager',
+  'gestureWidget'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -790,12 +795,94 @@ class QApplicationPrivate(QGuiApplicationPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QApplicationPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  scene_list = Field()
+  toolTipPos = Field()
+  toolTipGlobalPos = Field()
+  gestureManager = Field()
+  gestureWidget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @scene_list.GET
+  def _getScene_list(self) -> QList[QGraphicsScene]:
+    """
+    Reads Qt's data member 'QList<QGraphicsScene *>
+    QApplicationPrivate::scene_list' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QApplicationPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGraphicsScene *>
+    #      QApplicationPrivate::scene_list
+    address = self.uglySide.call(
+        'ritual_get_19QApplicationPrivate10scene_list',
+    )
+    from . import QGraphicsScene
+    return QList[QGraphicsScene]._cuteInside(address, self)
+
+  @toolTipPos.GET
+  def _getToolTipPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QApplicationPrivate::toolTipPos' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QApplicationPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint QApplicationPrivate::toolTipPos
+    address = self.uglySide.call(
+        'ritual_get_19QApplicationPrivate10toolTipPos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @toolTipGlobalPos.GET
+  def _getToolTipGlobalPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QApplicationPrivate::toolTipGlobalPos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QApplicationPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint QApplicationPrivate::toolTipGlobalPos
+    address = self.uglySide.call(
+        'ritual_get_19QApplicationPrivate16toolTipGlobalPos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @gestureManager.GET
+  def _getGestureManager(self) -> Optional[QGestureManager]:
+    """
+    Reads Qt's data member 'QGestureManager *
+    QApplicationPrivate::gestureManager'.
+    """
+    #  reads the data member QGestureManager *
+    #      QApplicationPrivate::gestureManager
+    address = self.uglySide.call(
+        'ritual_get_19QApplicationPrivate14gestureManager',
+    )
+    from . import QGestureManager
+    return QGestureManager._cuteAt(address)
+
+  @gestureWidget.GET
+  def _getGestureWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QApplicationPrivate::gestureWidget'.
+    """
+    #  reads the data member QWidget * QApplicationPrivate::gestureWidget
+    address = self.uglySide.call(
+        'ritual_get_19QApplicationPrivate13gestureWidget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
 
   def createActionPrivate(self) -> Optional[QActionPrivate]:
     """
@@ -957,6 +1044,85 @@ class QApplicationPrivate(QGuiApplicationPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @scene_list.SET
+  def _setScene_list(self, value: QList[QGraphicsScene]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsScene *>
+    QApplicationPrivate::scene_list'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGraphicsScene
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsScene](value)
+    if not isinstance(value, QList[QGraphicsScene]):
+      raise TypeException('scene_list', value, QList[QGraphicsScene])
+    #  writes the data member QList<QGraphicsScene *>
+    #      QApplicationPrivate::scene_list
+    self.uglySide.call(
+        'ritual_set_19QApplicationPrivate10scene_list', self._valueOf(value),
+    )
+
+  @toolTipPos.SET
+  def _setToolTipPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QApplicationPrivate::toolTipPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('toolTipPos', value, QPoint)
+    #  writes the data member QPoint QApplicationPrivate::toolTipPos
+    self.uglySide.call(
+        'ritual_set_19QApplicationPrivate10toolTipPos', self._valueOf(value),
+    )
+
+  @toolTipGlobalPos.SET
+  def _setToolTipGlobalPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QApplicationPrivate::toolTipGlobalPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('toolTipGlobalPos', value, QPoint)
+    #  writes the data member QPoint QApplicationPrivate::toolTipGlobalPos
+    self.uglySide.call(
+        'ritual_set_19QApplicationPrivate16toolTipGlobalPos',
+        self._valueOf(value),
+    )
+
+  @gestureManager.SET
+  def _setGestureManager(self, value: QGestureManager) -> None:
+    """
+    Writes Qt's data member 'QGestureManager *
+    QApplicationPrivate::gestureManager'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGestureManager
+    if not isinstance(value, (QGestureManager, NoneType)):
+      raise TypeException('gestureManager', value, QGestureManager, NoneType)
+    #  writes the data member QGestureManager *
+    #      QApplicationPrivate::gestureManager
+    self.uglySide.call(
+        'ritual_set_19QApplicationPrivate14gestureManager',
+        self._addressOf(value),
+    )
+
+  @gestureWidget.SET
+  def _setGestureWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QApplicationPrivate::gestureWidget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('gestureWidget', value, QWidget, NoneType)
+    #  writes the data member QWidget * QApplicationPrivate::gestureWidget
+    self.uglySide.call(
+        'ritual_set_19QApplicationPrivate13gestureWidget',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

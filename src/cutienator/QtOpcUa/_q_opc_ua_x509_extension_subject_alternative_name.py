@@ -137,6 +137,18 @@ class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaX509ExtensionSubjectAlternativeName:
+    """
+    Gives a new QOpcUaX509ExtensionSubjectAlternativeName made by Qt's copy
+    constructor: a C++ QOpcUaX509ExtensionSubjectAlternativeName of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QOpcUaX509ExtensionSubjectAlternativeName(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaX509ExtensionSubjectAlternativeName:
+    """As '__copy__': C++ copies a QOpcUaX509ExtensionSubjectAlternativeName whole."""
+    return QOpcUaX509ExtensionSubjectAlternativeName(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaX509ExtensionSubjectAlternativeName) -> bool:
     """

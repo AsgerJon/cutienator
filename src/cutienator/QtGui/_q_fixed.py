@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QFixed(CuteMixin, metaclass=MetaCute):
@@ -38,8 +41,9 @@ class QFixed(CuteMixin, metaclass=MetaCute):
   'toInt', 'toReal', 'truncate', 'round', 'floor', 'ceil', '__add__',
   '__iadd__', '__sub__', '__isub__', '__neg__', '__eq__', '__ne__', '__lt__',
   '__gt__', '__le__', '__ge__', '__itruediv__', '__truediv__', '__rshift__',
-  '__imul__', '__mul__'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  '__imul__', '__mul__'. It can be made from Python, in 5 ways; see
+  '__init__'. The data members of Qt's QFixed that Python can read are
+  attributes, 1 in all: 'val'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +157,26 @@ class QFixed(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFixed, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  val = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @val.GET
+  def _getVal(self) -> int:
+    """
+    Reads Qt's data member 'int QFixed::val'.
+    """
+    #  reads the data member int QFixed::val
+    return self.uglySide.call('ritual_get_6QFixed3val')
 
   def value(self) -> int:
     """
@@ -248,6 +266,17 @@ class QFixed(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @val.SET
+  def _setVal(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFixed::val'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('val', value, int)
+    #  writes the data member int QFixed::val
+    self.uglySide.call('ritual_set_6QFixed3val', value)
+
   @overload(int)
   def setValue(self, value: int) -> None:
     """
@@ -271,6 +300,17 @@ class QFixed(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QFixed:
+    """
+    Gives a new QFixed made by Qt's copy constructor: a C++ QFixed of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QFixed(self)
+
+  def __deepcopy__(self, memo: dict) -> QFixed:
+    """As '__copy__': C++ copies a QFixed whole."""
+    return QFixed(self)
 
   @overload(int)
   def __add__(self, i: int) -> QFixed:
@@ -1133,6 +1173,26 @@ class QFixed(CuteMixin, metaclass=MetaCute):
         'ritual_ZN6QFixedC1Ed', i,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QFixed) -> None:
+    """
+    Notes what was given, for Qt's 'QFixed::QFixed(const QFixed &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfixed.html#QFixed
+
+    Parameters
+    ----------
+
+    other : QFixed
+      Passed on as a value: Qt reads the C++ QFixed, which stays Python's
+      own.
+    """
+    #  QFixed::QFixed(const QFixed &other)
+    self._noteCreation(QFixed, lambda: Rituals.call(
+        'ritual_ZN6QFixedC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1152,3 +1212,15 @@ class QFixed(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QFixed>': the list of QFixed, which 'QList[QFixed]' gives. It
+#  is made here, so that there is one as soon as there can be a QFixed.
+QList.createKind(
+    QFixed, 'value',
+    make='ritual_list_make_QFixed',
+    add='ritual_list_add_QFixed',
+    size='ritual_list_size_QFixed',
+    at='ritual_list_at_QFixed',
+    drop='ritual_list_drop_QFixed',
+)

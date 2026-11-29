@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -43,8 +47,10 @@ class QMimeAllGlobPatterns(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QMimeAllGlobPatterns that has a ritual and that
   Python can call so far, 3 names in all: 'addGlob', 'removeMimeType',
-  'clear'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'clear'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QMimeAllGlobPatterns that Python can read are attributes, 2
+  in all: 'm_highWeightGlobs', 'm_lowWeightGlobs'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,6 +101,13 @@ class QMimeAllGlobPatterns(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMimeAllGlobPatterns, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_highWeightGlobs = Field()
+  m_lowWeightGlobs = Field()
 
   #  Virtual Variables
 
@@ -102,9 +115,75 @@ class QMimeAllGlobPatterns(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_highWeightGlobs.GET
+  def _getM_highWeightGlobs(self) -> QMimeGlobPatternList:
+    """
+    Reads Qt's data member 'QMimeGlobPatternList
+    QMimeAllGlobPatterns::m_highWeightGlobs' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QMimeAllGlobPatterns. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMimeGlobPatternList
+    #      QMimeAllGlobPatterns::m_highWeightGlobs
+    address = self.uglySide.call(
+        'ritual_get_20QMimeAllGlobPatterns17m_highWeightGlobs',
+    )
+    from . import QMimeGlobPatternList
+    return QMimeGlobPatternList._cuteInside(address, self)
+
+  @m_lowWeightGlobs.GET
+  def _getM_lowWeightGlobs(self) -> QMimeGlobPatternList:
+    """
+    Reads Qt's data member 'QMimeGlobPatternList
+    QMimeAllGlobPatterns::m_lowWeightGlobs' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QMimeAllGlobPatterns. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMimeGlobPatternList
+    #      QMimeAllGlobPatterns::m_lowWeightGlobs
+    address = self.uglySide.call(
+        'ritual_get_20QMimeAllGlobPatterns16m_lowWeightGlobs',
+    )
+    from . import QMimeGlobPatternList
+    return QMimeGlobPatternList._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_highWeightGlobs.SET
+  def _setM_highWeightGlobs(self, value: QMimeGlobPatternList) -> None:
+    """
+    Writes Qt's data member 'QMimeGlobPatternList
+    QMimeAllGlobPatterns::m_highWeightGlobs'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QMimeGlobPatternList
+    if not isinstance(value, QMimeGlobPatternList):
+      raise TypeException('m_highWeightGlobs', value, QMimeGlobPatternList)
+    #  writes the data member QMimeGlobPatternList
+    #      QMimeAllGlobPatterns::m_highWeightGlobs
+    self.uglySide.call(
+        'ritual_set_20QMimeAllGlobPatterns17m_highWeightGlobs',
+        self._valueOf(value),
+    )
+
+  @m_lowWeightGlobs.SET
+  def _setM_lowWeightGlobs(self, value: QMimeGlobPatternList) -> None:
+    """
+    Writes Qt's data member 'QMimeGlobPatternList
+    QMimeAllGlobPatterns::m_lowWeightGlobs'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QMimeGlobPatternList
+    if not isinstance(value, QMimeGlobPatternList):
+      raise TypeException('m_lowWeightGlobs', value, QMimeGlobPatternList)
+    #  writes the data member QMimeGlobPatternList
+    #      QMimeAllGlobPatterns::m_lowWeightGlobs
+    self.uglySide.call(
+        'ritual_set_20QMimeAllGlobPatterns16m_lowWeightGlobs',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,9 +193,59 @@ class QMimeAllGlobPatterns(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMimeAllGlobPatterns:
+    """
+    Gives a new QMimeAllGlobPatterns made by Qt's copy constructor: a C++
+    QMimeAllGlobPatterns of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMimeAllGlobPatterns(self)
+
+  def __deepcopy__(self, memo: dict) -> QMimeAllGlobPatterns:
+    """As '__copy__': C++ copies a QMimeAllGlobPatterns whole."""
+    return QMimeAllGlobPatterns(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMimeAllGlobPatterns::QMimeAllGlobPatterns()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimeallglobpatterns.html#QMimeAllGlobPatterns
+    """
+    #  QMimeAllGlobPatterns::QMimeAllGlobPatterns()
+    self._noteCreation(QMimeAllGlobPatterns, lambda: Rituals.call(
+        'ritual_ZN20QMimeAllGlobPatternsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMimeAllGlobPatterns) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMimeAllGlobPatterns::QMimeAllGlobPatterns(const QMimeAllGlobPatterns
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimeallglobpatterns.html#QMimeAllGlobPatterns
+
+    Parameters
+    ----------
+
+    other : QMimeAllGlobPatterns
+      Passed on as a value: Qt reads the C++ QMimeAllGlobPatterns, which
+      stays Python's own.
+    """
+    #  QMimeAllGlobPatterns::QMimeAllGlobPatterns(const QMimeAllGlobPatterns
+    #      &other)
+    self._noteCreation(QMimeAllGlobPatterns, lambda: Rituals.call(
+        'ritual_ZN20QMimeAllGlobPatternsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

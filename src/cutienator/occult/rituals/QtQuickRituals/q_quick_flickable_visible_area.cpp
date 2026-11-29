@@ -125,3 +125,84 @@ void ritual_ZN26QQuickFlickableVisibleArea18heightRatioChangedEd(
     qreal heightRatio) {
   self->heightRatioChanged(heightRatio);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickFlickable *
+//      QQuickFlickableVisibleArea::flickable
+extern "C" Q_DECL_EXPORT
+QQuickFlickable *ritual_get_26QQuickFlickableVisibleArea9flickable(
+    QQuickFlickableVisibleArea *self) {
+  return self->flickable;
+}
+
+//  writes the data member QQuickFlickable *
+//      QQuickFlickableVisibleArea::flickable
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickFlickableVisibleArea9flickable(
+    QQuickFlickableVisibleArea *self,
+    QQuickFlickable *value) {
+  self->flickable = value;
+}
+
+//  reads the data member qreal QQuickFlickableVisibleArea::m_xPosition
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickFlickableVisibleArea11m_xPosition(
+    QQuickFlickableVisibleArea *self) {
+  return self->m_xPosition;
+}
+
+//  writes the data member qreal QQuickFlickableVisibleArea::m_xPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickFlickableVisibleArea11m_xPosition(
+    QQuickFlickableVisibleArea *self,
+    qreal value) {
+  self->m_xPosition = value;
+}
+
+//  reads the data member qreal QQuickFlickableVisibleArea::m_widthRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickFlickableVisibleArea12m_widthRatio(
+    QQuickFlickableVisibleArea *self) {
+  return self->m_widthRatio;
+}
+
+//  writes the data member qreal QQuickFlickableVisibleArea::m_widthRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickFlickableVisibleArea12m_widthRatio(
+    QQuickFlickableVisibleArea *self,
+    qreal value) {
+  self->m_widthRatio = value;
+}
+
+//  reads the data member qreal QQuickFlickableVisibleArea::m_yPosition
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickFlickableVisibleArea11m_yPosition(
+    QQuickFlickableVisibleArea *self) {
+  return self->m_yPosition;
+}
+
+//  writes the data member qreal QQuickFlickableVisibleArea::m_yPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickFlickableVisibleArea11m_yPosition(
+    QQuickFlickableVisibleArea *self,
+    qreal value) {
+  self->m_yPosition = value;
+}
+
+//  reads the data member qreal QQuickFlickableVisibleArea::m_heightRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickFlickableVisibleArea13m_heightRatio(
+    QQuickFlickableVisibleArea *self) {
+  return self->m_heightRatio;
+}
+
+//  writes the data member qreal QQuickFlickableVisibleArea::m_heightRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickFlickableVisibleArea13m_heightRatio(
+    QQuickFlickableVisibleArea *self,
+    qreal value) {
+  self->m_heightRatio = value;
+}

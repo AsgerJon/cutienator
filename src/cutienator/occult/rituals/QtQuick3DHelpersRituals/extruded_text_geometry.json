@@ -77,6 +77,42 @@
     ],
     "ritual_drop_ExtrudedTextGeometry__ExtrudedTextGeometry_GeometryData": [
       "nothing", "address"
+    ],
+    "ritual_get_20ExtrudedTextGeometry6m_text": ["text", "address"],
+    "ritual_set_20ExtrudedTextGeometry6m_text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20ExtrudedTextGeometry6m_font": ["address", "address"],
+    "ritual_set_20ExtrudedTextGeometry6m_font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20ExtrudedTextGeometry7m_depth": ["float", "address"],
+    "ritual_set_20ExtrudedTextGeometry7m_depth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20ExtrudedTextGeometry7m_scale": ["float", "address"],
+    "ritual_set_20ExtrudedTextGeometry7m_scale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20ExtrudedTextGeometry14m_asynchronous": ["bool", "address"],
+    "ritual_set_20ExtrudedTextGeometry14m_asynchronous": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20ExtrudedTextGeometry8m_status": ["int", "address"],
+    "ritual_set_20ExtrudedTextGeometry8m_status": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20ExtrudedTextGeometry25m_geometryUpdateRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_20ExtrudedTextGeometry25m_geometryUpdateRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20ExtrudedTextGeometry20m_pendingAsyncUpdate": [
+      "bool", "address"
+    ],
+    "ritual_set_20ExtrudedTextGeometry20m_pendingAsyncUpdate": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN27QQmlSslDefaultConfigurationC1Ev": ["address"],
-    "ritual_ZN27QQmlSslDefaultConfigurationD1Ev": ["nothing", "address"]
+    "ritual_ZN27QQmlSslDefaultConfigurationD1Ev": ["nothing", "address"],
+    "ritual_ZN27QQmlSslDefaultConfigurationC1ERKS_": ["address", "address"]
   }
 }

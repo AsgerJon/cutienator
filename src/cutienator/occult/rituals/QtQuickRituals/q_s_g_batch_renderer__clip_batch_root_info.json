@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN16QSGBatchRenderer17ClipBatchRootInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer17ClipBatchRootInfoC1Ev": ["address"],
+    "ritual_ZN16QSGBatchRenderer17ClipBatchRootInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer17ClipBatchRootInfo6matrix": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer17ClipBatchRootInfo6matrix": [
+      "nothing", "address", "address"
     ]
   }
 }

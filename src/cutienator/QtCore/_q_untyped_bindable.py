@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,8 +55,9 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QUntypedBindable that has a ritual and that Python
   can call so far, 10 names in all: 'isValid', 'isBindable', 'isReadOnly',
   'makeBinding', 'takeBinding', 'observe', 'binding', 'setBinding',
-  'hasBinding', 'metaType'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  'hasBinding', 'metaType'. It can be made from Python, in 5 ways; see
+  '__init__'. The data members of Qt's QUntypedBindable that Python can read
+  are attributes, 2 in all: 'data', 'iface'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +68,7 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 19 functions Qt declares: 4 a template.
+  4 of the 20 functions Qt declares: 4 a template.
 
   What to expect
   --------------
@@ -105,12 +109,40 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QUntypedBindable, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  data = Field()
+  iface = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.GET
+  def _getData(self) -> Optional[QUntypedPropertyData]:
+    """
+    Reads Qt's data member 'QUntypedPropertyData * QUntypedBindable::data'.
+    """
+    #  reads the data member QUntypedPropertyData * QUntypedBindable::data
+    address = self.uglySide.call('ritual_get_16QUntypedBindable4data')
+    from . import QUntypedPropertyData
+    return QUntypedPropertyData._cuteAt(address)
+
+  @iface.GET
+  def _getIface(self) -> Optional[QtPrivate.QBindableInterface]:
+    """
+    Reads Qt's data member 'const QtPrivate::QBindableInterface *
+    QUntypedBindable::iface'.
+    """
+    #  reads the data member const QtPrivate::QBindableInterface *
+    #      QUntypedBindable::iface
+    address = self.uglySide.call('ritual_get_16QUntypedBindable5iface')
+    return QtPrivate.QBindableInterface._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -222,6 +254,36 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @data.SET
+  def _setData(self, value: QUntypedPropertyData) -> None:
+    """
+    Writes Qt's data member 'QUntypedPropertyData * QUntypedBindable::data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QUntypedPropertyData
+    if not isinstance(value, (QUntypedPropertyData, NoneType)):
+      raise TypeException('data', value, QUntypedPropertyData, NoneType)
+    #  writes the data member QUntypedPropertyData * QUntypedBindable::data
+    self.uglySide.call(
+        'ritual_set_16QUntypedBindable4data', self._addressOf(value),
+    )
+
+  @iface.SET
+  def _setIface(self, value: QtPrivate.QBindableInterface) -> None:
+    """
+    Writes Qt's data member 'const QtPrivate::QBindableInterface *
+    QUntypedBindable::iface'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, (QtPrivate.QBindableInterface, NoneType)):
+      raise TypeException(
+          'iface', value, QtPrivate.QBindableInterface, NoneType)
+    #  writes the data member const QtPrivate::QBindableInterface *
+    #      QUntypedBindable::iface
+    self.uglySide.call(
+        'ritual_set_16QUntypedBindable5iface', self._addressOf(value),
+    )
+
   @overload(QUntypedPropertyBinding)
   def setBinding(self, binding: QUntypedPropertyBinding) -> bool:
     """
@@ -252,6 +314,18 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QUntypedBindable:
+    """
+    Gives a new QUntypedBindable made by Qt's copy constructor: a C++
+    QUntypedBindable of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QUntypedBindable(self)
+
+  def __deepcopy__(self, memo: dict) -> QUntypedBindable:
+    """As '__copy__': C++ copies a QUntypedBindable whole."""
+    return QUntypedBindable(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -394,6 +468,27 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     #  QUntypedBindable::QUntypedBindable()
     self._noteCreation(QUntypedBindable, lambda: Rituals.call(
         'ritual_ZN16QUntypedBindableC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QUntypedBindable) -> None:
+    """
+    Notes what was given, for Qt's 'QUntypedBindable::QUntypedBindable(const
+    QUntypedBindable &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/quntypedbindable.html#QUntypedBindable
+
+    Parameters
+    ----------
+
+    other : QUntypedBindable
+      Passed on as a value: Qt reads the C++ QUntypedBindable, which stays
+      Python's own.
+    """
+    #  QUntypedBindable::QUntypedBindable(const QUntypedBindable &other)
+    self._noteCreation(QUntypedBindable, lambda: Rituals.call(
+        'ritual_ZN16QUntypedBindableC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

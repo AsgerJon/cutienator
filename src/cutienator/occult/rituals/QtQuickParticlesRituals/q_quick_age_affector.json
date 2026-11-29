@@ -35,6 +35,14 @@
     ],
     "ritual_own_ZN17QQuickAgeAffector14affectParticleEP18QQuickParticleDatad": [
       "bool", "address", "address", "double"
+    ],
+    "ritual_get_17QQuickAgeAffector10m_lifeLeft": ["int", "address"],
+    "ritual_set_17QQuickAgeAffector10m_lifeLeft": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickAgeAffector17m_advancePosition": ["bool", "address"],
+    "ritual_set_17QQuickAgeAffector17m_advancePosition": [
+      "nothing", "address", "bool"
     ]
   }
 }

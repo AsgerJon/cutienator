@@ -9,6 +9,39 @@
     "ritual_ZNK23QBluetoothServerPrivate6q_funcEv": ["address", "address"],
     "ritual_ZN23QBluetoothServerPrivate16_q_newConnectionEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QBluetoothServerPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_23QBluetoothServerPrivate6socket": ["address", "address"],
+    "ritual_set_23QBluetoothServerPrivate6socket": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QBluetoothServerPrivate21maxPendingConnections": [
+      "int", "address"
+    ],
+    "ritual_set_23QBluetoothServerPrivate21maxPendingConnections": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QBluetoothServerPrivate13securityFlags": ["int", "address"],
+    "ritual_set_23QBluetoothServerPrivate13securityFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QBluetoothServerPrivate10serverType": ["int", "address"],
+    "ritual_set_23QBluetoothServerPrivate10serverType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QBluetoothServerPrivate5q_ptr": ["address", "address"],
+    "ritual_set_23QBluetoothServerPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QBluetoothServerPrivate11m_lastError": ["int", "address"],
+    "ritual_set_23QBluetoothServerPrivate11m_lastError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QBluetoothServerPrivate14socketNotifier": [
+      "address", "address"
+    ],
+    "ritual_set_23QBluetoothServerPrivate14socketNotifier": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,8 +57,10 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
   Every function of Qt's Qt3DRender::Render::Sphere that has a ritual and
   that Python can call so far, 11 names in all: 'setCenter', 'center',
   'isNull', 'setRadius', 'radius', 'clear', 'expandToContain', 'transformed',
-  'transform', 'id', 'type'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'transform', 'id', 'type'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's Qt3DRender::Render::Sphere that Python
+  can read are attributes, 3 in all: 'm_center', 'm_radius', 'm_id'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,12 +126,60 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::Sphere, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_center = Field()
+  m_radius = Field()
+  m_id = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_center.GET
+  def _getM_center(self) -> QVector3D:
+    """
+    Reads Qt's data member 'Vector3D Qt3DRender::Render::Sphere::m_center' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::Render::Sphere. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member Vector3D Qt3DRender::Render::Sphere::m_center
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Sphere8m_center',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_radius.GET
+  def _getM_radius(self) -> float:
+    """
+    Reads Qt's data member 'float Qt3DRender::Render::Sphere::m_radius'.
+    """
+    #  reads the data member float Qt3DRender::Render::Sphere::m_radius
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Sphere8m_radius',
+    )
+
+  @m_id.GET
+  def _getM_id(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Sphere::m_id' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    Qt3DRender::Render::Sphere. It keeps this object alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Sphere::m_id
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render6Sphere4m_id',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
 
   def center(self) -> QVector3D:
     """
@@ -246,6 +298,49 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_center.SET
+  def _setM_center(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'Vector3D Qt3DRender::Render::Sphere::m_center'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_center', value, QVector3D)
+    #  writes the data member Vector3D Qt3DRender::Render::Sphere::m_center
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render6Sphere8m_center',
+        self._valueOf(value),
+    )
+
+  @m_radius.SET
+  def _setM_radius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Qt3DRender::Render::Sphere::m_radius'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_radius', value, int, float)
+    #  writes the data member float Qt3DRender::Render::Sphere::m_radius
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render6Sphere8m_radius', value,
+    )
+
+  @m_id.SET
+  def _setM_id(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Sphere::m_id'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_id', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Sphere::m_id
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render6Sphere4m_id', self._valueOf(value),
+    )
+
   @overload(QVector3D)
   def setCenter(self, c: QVector3D) -> None:
     """
@@ -292,6 +387,18 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Sphere:
+    """
+    Gives a new Qt3DRender::Render::Sphere made by Qt's copy constructor: a
+    C++ Qt3DRender::Render::Sphere of its own, which Python owns, holding
+    what this one holds.
+    """
+    return Sphere(self)
+
+  def __deepcopy__(self, memo: dict) -> Sphere:
+    """As '__copy__': C++ copies a Qt3DRender::Render::Sphere whole."""
+    return Sphere(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,6 +470,28 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
         'ritual_ZN10Qt3DRender6Render6SphereC1ERK9QVector3DfN8Qt3DCore7QNod'
         'eIdE',
         self._valueOf(c), r, self._valueOf(i),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Sphere) -> None:
+    """
+    Notes what was given, for Qt's 'Qt3DRender::Render::Sphere::Sphere(const
+    Qt3DRender::Render::Sphere &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-sphere.html#Sphere
+
+    Parameters
+    ----------
+
+    other : Sphere
+      Passed on as a value: Qt reads the C++ Qt3DRender::Render::Sphere,
+      which stays Python's own.
+    """
+    #  Qt3DRender::Render::Sphere::Sphere(const Qt3DRender::Render::Sphere
+    #      &other)
+    self._noteCreation(Sphere, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render6SphereC1ERKS1_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

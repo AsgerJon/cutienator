@@ -14,9 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSSGRenderableObjectFlags(CuteMixin, metaclass=MetaCute):
@@ -50,8 +52,8 @@ class QSSGRenderableObjectFlags(CuteMixin, metaclass=MetaCute):
   'setPointsTopology', 'isPointsTopology', 'setRequiresScreenTexture',
   'requiresScreenTexture', 'setRequiresNormalTexture',
   'requiresNormalTexture', 'setMotionVectorParticipant',
-  'isMotionVectorParticipant'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'isMotionVectorParticipant'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -888,9 +890,59 @@ class QSSGRenderableObjectFlags(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRenderableObjectFlags:
+    """
+    Gives a new QSSGRenderableObjectFlags made by Qt's copy constructor: a
+    C++ QSSGRenderableObjectFlags of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QSSGRenderableObjectFlags(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRenderableObjectFlags:
+    """As '__copy__': C++ copies a QSSGRenderableObjectFlags whole."""
+    return QSSGRenderableObjectFlags(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderableObjectFlags::QSSGRenderableObjectFlags()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderableobjectflags.html
+    """
+    #  QSSGRenderableObjectFlags::QSSGRenderableObjectFlags()
+    self._noteCreation(QSSGRenderableObjectFlags, lambda: Rituals.call(
+        'ritual_ZN25QSSGRenderableObjectFlagsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRenderableObjectFlags) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderableObjectFlags::QSSGRenderableObjectFlags(const
+    QSSGRenderableObjectFlags &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderableobjectflags.html
+
+    Parameters
+    ----------
+
+    other : QSSGRenderableObjectFlags
+      Passed on as a value: Qt reads the C++ QSSGRenderableObjectFlags, which
+      stays Python's own.
+    """
+    #  QSSGRenderableObjectFlags::QSSGRenderableObjectFlags(const
+    #      QSSGRenderableObjectFlags &other)
+    self._noteCreation(QSSGRenderableObjectFlags, lambda: Rituals.call(
+        'ritual_ZN25QSSGRenderableObjectFlagsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -243,6 +243,18 @@ class QOpcUaAuthenticationInformation(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaAuthenticationInformation:
+    """
+    Gives a new QOpcUaAuthenticationInformation made by Qt's copy
+    constructor: a C++ QOpcUaAuthenticationInformation of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QOpcUaAuthenticationInformation(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaAuthenticationInformation:
+    """As '__copy__': C++ copies a QOpcUaAuthenticationInformation whole."""
+    return QOpcUaAuthenticationInformation(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaAuthenticationInformation) -> bool:
     """

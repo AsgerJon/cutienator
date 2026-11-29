@@ -185,3 +185,43 @@ void ritual_drop_QMetaEnumBuilder__std_optional_quint64(
     std::optional<quint64> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMetaEnumBuilder::QMetaEnumBuilder(const QMetaEnumBuilder &other)
+extern "C" Q_DECL_EXPORT
+QMetaEnumBuilder *ritual_ZN16QMetaEnumBuilderC1ERKS_(
+    const QMetaEnumBuilder *other) {
+  return new QMetaEnumBuilder(*other);
+}
+
+//  reads the data member const QMetaObjectBuilder * QMetaEnumBuilder::_mobj
+extern "C" Q_DECL_EXPORT
+const QMetaObjectBuilder *ritual_get_16QMetaEnumBuilder5_mobj(
+    QMetaEnumBuilder *self) {
+  return self->_mobj;
+}
+
+//  writes the data member const QMetaObjectBuilder * QMetaEnumBuilder::_mobj
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMetaEnumBuilder5_mobj(
+    QMetaEnumBuilder *self,
+    const QMetaObjectBuilder *value) {
+  self->_mobj = value;
+}
+
+//  reads the data member int QMetaEnumBuilder::_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QMetaEnumBuilder6_index(QMetaEnumBuilder *self) {
+  return self->_index;
+}
+
+//  writes the data member int QMetaEnumBuilder::_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMetaEnumBuilder6_index(
+    QMetaEnumBuilder *self,
+    int value) {
+  self->_index = value;
+}

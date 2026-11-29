@@ -959,3 +959,92 @@ void ritual_own_ZN20QQuickOverlayPrivate19itemRotationChangedEP10QQuickItem(
     QQuickItem *item) {
   self->QQuickOverlayPrivate::itemRotationChanged(item);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickOverlayPrivate::QQuickOverlayPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickOverlayPrivate *ritual_ZN20QQuickOverlayPrivateC1Ev() {
+  return new CuteQQuickOverlayPrivate();
+}
+
+//  reads the data member QQmlComponent * QQuickOverlayPrivate::modal
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_20QQuickOverlayPrivate5modal(
+    QQuickOverlayPrivate *self) {
+  return self->modal;
+}
+
+//  writes the data member QQmlComponent * QQuickOverlayPrivate::modal
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickOverlayPrivate5modal(
+    QQuickOverlayPrivate *self,
+    QQmlComponent *value) {
+  self->modal = value;
+}
+
+//  reads the data member QQmlComponent * QQuickOverlayPrivate::modeless
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_20QQuickOverlayPrivate8modeless(
+    QQuickOverlayPrivate *self) {
+  return self->modeless;
+}
+
+//  writes the data member QQmlComponent * QQuickOverlayPrivate::modeless
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickOverlayPrivate8modeless(
+    QQuickOverlayPrivate *self,
+    QQmlComponent *value) {
+  self->modeless = value;
+}
+
+//  reads the data member QList<QQuickPopup *>
+//      QQuickOverlayPrivate::allPopups
+extern "C" Q_DECL_EXPORT
+QList<QQuickPopup *> *ritual_get_20QQuickOverlayPrivate9allPopups(
+    QQuickOverlayPrivate *self) {
+  return &self->allPopups;
+}
+
+//  writes the data member QList<QQuickPopup *>
+//      QQuickOverlayPrivate::allPopups
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickOverlayPrivate9allPopups(
+    QQuickOverlayPrivate *self,
+    const QList<QQuickPopup *> *value) {
+  self->allPopups = *value;
+}
+
+//  reads the data member QList<QQuickPopup *>
+//      QQuickOverlayPrivate::allDrawers
+extern "C" Q_DECL_EXPORT
+QList<QQuickPopup *> *ritual_get_20QQuickOverlayPrivate10allDrawers(
+    QQuickOverlayPrivate *self) {
+  return &self->allDrawers;
+}
+
+//  writes the data member QList<QQuickPopup *>
+//      QQuickOverlayPrivate::allDrawers
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickOverlayPrivate10allDrawers(
+    QQuickOverlayPrivate *self,
+    const QList<QQuickPopup *> *value) {
+  self->allDrawers = *value;
+}
+
+//  reads the data member bool QQuickOverlayPrivate::closeCascadeStopped
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickOverlayPrivate19closeCascadeStopped(
+    QQuickOverlayPrivate *self) {
+  return self->closeCascadeStopped;
+}
+
+//  writes the data member bool QQuickOverlayPrivate::closeCascadeStopped
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickOverlayPrivate19closeCascadeStopped(
+    QQuickOverlayPrivate *self,
+    bool value) {
+  self->closeCascadeStopped = value;
+}

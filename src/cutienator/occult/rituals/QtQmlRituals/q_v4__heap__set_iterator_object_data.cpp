@@ -13,3 +13,55 @@ void ritual_ZN3QV44Heap21SetIteratorObjectDataD1Ev(
     QV4::Heap::SetIteratorObjectData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::SetIteratorObjectData::SetIteratorObjectData()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::SetIteratorObjectData *ritual_ZN3QV44Heap21SetIteratorObjectDataC1Ev() {
+  return new QV4::Heap::SetIteratorObjectData();
+}
+
+//  QV4::Heap::SetIteratorObjectData::SetIteratorObjectData(const
+//      QV4::Heap::SetIteratorObjectData &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::SetIteratorObjectData *ritual_ZN3QV44Heap21SetIteratorObjectDataC1ERKS1_(
+    const QV4::Heap::SetIteratorObjectData *other) {
+  return new QV4::Heap::SetIteratorObjectData(*other);
+}
+
+//  reads the data member IteratorKind
+//      QV4::Heap::SetIteratorObjectData::iterationKind
+extern "C" Q_DECL_EXPORT
+QV4::IteratorKind ritual_get_3QV44Heap21SetIteratorObjectData13iterationKind(
+    QV4::Heap::SetIteratorObjectData *self) {
+  return self->iterationKind;
+}
+
+//  writes the data member IteratorKind
+//      QV4::Heap::SetIteratorObjectData::iterationKind
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap21SetIteratorObjectData13iterationKind(
+    QV4::Heap::SetIteratorObjectData *self,
+    QV4::IteratorKind value) {
+  self->iterationKind = value;
+}
+
+//  reads the data member quint32
+//      QV4::Heap::SetIteratorObjectData::setNextIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV44Heap21SetIteratorObjectData12setNextIndex(
+    QV4::Heap::SetIteratorObjectData *self) {
+  return self->setNextIndex;
+}
+
+//  writes the data member quint32
+//      QV4::Heap::SetIteratorObjectData::setNextIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap21SetIteratorObjectData12setNextIndex(
+    QV4::Heap::SetIteratorObjectData *self,
+    quint32 value) {
+  self->setNextIndex = value;
+}

@@ -12,6 +12,10 @@
     ],
     "ritual_ZN22QTextBlockGroupPrivate15markBlocksDirtyEv": [
       "nothing", "address"
+    ],
+    "ritual_get_22QTextBlockGroupPrivate6blocks": ["address", "address"],
+    "ritual_set_22QTextBlockGroupPrivate6blocks": [
+      "nothing", "address", "address"
     ]
   }
 }

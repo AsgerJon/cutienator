@@ -31,3 +31,32 @@ void **ritual_ZN18QThreadStorageData3setEPv(
 }
 
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(thread)
+
+//  QThreadStorageData::QThreadStorageData(const QThreadStorageData &other)
+extern "C" Q_DECL_EXPORT
+QThreadStorageData *ritual_ZN18QThreadStorageDataC1ERKS_(
+    const QThreadStorageData *other) {
+  return new QThreadStorageData(*other);
+}
+
+//  reads the data member int QThreadStorageData::id
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QThreadStorageData2id(QThreadStorageData *self) {
+  return self->id;
+}
+
+//  writes the data member int QThreadStorageData::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QThreadStorageData2id(
+    QThreadStorageData *self,
+    int value) {
+  self->id = value;
+}
+
+#endif  // QT_CONFIG(thread)

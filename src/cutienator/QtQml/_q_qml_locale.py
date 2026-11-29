@@ -14,12 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QLocale
+from ..QtCore import QList, QLocale
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -47,8 +48,8 @@ class QQmlLocale(QLocale):
 
   Every function of Qt's QQmlLocale that has a ritual and that Python can
   call so far, 3 names in all: 'locale', 'registerStringLocaleCompare',
-  'method_localeCompare'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'method_localeCompare'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +62,7 @@ class QQmlLocale(QLocale):
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 3 not a gap.
+  3 of the 10 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -91,6 +92,18 @@ class QQmlLocale(QLocale):
     Thursday = Kee[int](4)
     Friday = Kee[int](5)
     Saturday = Kee[int](6)
+
+  #  Qt's 'QList<QQmlLocale::DayOfWeek>': the list of QQmlLocale::DayOfWeek,
+  #  which 'QList[DayOfWeek]' gives. It is made here, so that there is one as
+  #  soon as there can be a QQmlLocale::DayOfWeek.
+  QList.createKind(
+      DayOfWeek, 'enum',
+      make='ritual_list_make_QQmlLocale__DayOfWeek',
+      add='ritual_list_add_QQmlLocale__DayOfWeek',
+      size='ritual_list_size_QQmlLocale__DayOfWeek',
+      at='ritual_list_at_QQmlLocale__DayOfWeek',
+      drop='ritual_list_drop_QQmlLocale__DayOfWeek',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,9 +253,53 @@ class QQmlLocale(QLocale):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlLocale:
+    """
+    Gives a new QQmlLocale made by Qt's copy constructor: a C++ QQmlLocale of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QQmlLocale(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlLocale:
+    """As '__copy__': C++ copies a QQmlLocale whole."""
+    return QQmlLocale(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlLocale::QQmlLocale()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmllocale.html#QQmlLocale
+    """
+    #  QQmlLocale::QQmlLocale()
+    self._noteCreation(QQmlLocale, lambda: Rituals.call(
+        'ritual_ZN10QQmlLocaleC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlLocale) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlLocale::QQmlLocale(const QQmlLocale
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmllocale.html#QQmlLocale
+
+    Parameters
+    ----------
+
+    other : QQmlLocale
+      Passed on as a value: Qt reads the C++ QQmlLocale, which stays Python's
+      own.
+    """
+    #  QQmlLocale::QQmlLocale(const QQmlLocale &other)
+    self._noteCreation(QQmlLocale, lambda: Rituals.call(
+        'ritual_ZN10QQmlLocaleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

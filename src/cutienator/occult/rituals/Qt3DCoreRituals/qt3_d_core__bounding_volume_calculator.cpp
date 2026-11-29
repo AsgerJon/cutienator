@@ -55,3 +55,79 @@ void ritual_ZN8Qt3DCore24BoundingVolumeCalculatorD1Ev(
     Qt3DCore::BoundingVolumeCalculator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DCore::BoundingVolumeCalculator::BoundingVolumeCalculator(const
+//      Qt3DCore::BoundingVolumeCalculator &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::BoundingVolumeCalculator *ritual_ZN8Qt3DCore24BoundingVolumeCalculatorC1ERKS0_(
+    const Qt3DCore::BoundingVolumeCalculator *other) {
+  return new Qt3DCore::BoundingVolumeCalculator(*other);
+}
+
+//  reads the data member QVector3D Qt3DCore::BoundingVolumeCalculator::m_min
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore24BoundingVolumeCalculator5m_min(
+    Qt3DCore::BoundingVolumeCalculator *self) {
+  return &self->m_min;
+}
+
+//  writes the data member QVector3D
+//      Qt3DCore::BoundingVolumeCalculator::m_min
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore24BoundingVolumeCalculator5m_min(
+    Qt3DCore::BoundingVolumeCalculator *self,
+    const QVector3D *value) {
+  self->m_min = *value;
+}
+
+//  reads the data member QVector3D Qt3DCore::BoundingVolumeCalculator::m_max
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore24BoundingVolumeCalculator5m_max(
+    Qt3DCore::BoundingVolumeCalculator *self) {
+  return &self->m_max;
+}
+
+//  writes the data member QVector3D
+//      Qt3DCore::BoundingVolumeCalculator::m_max
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore24BoundingVolumeCalculator5m_max(
+    Qt3DCore::BoundingVolumeCalculator *self,
+    const QVector3D *value) {
+  self->m_max = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DCore::BoundingVolumeCalculator::m_center
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore24BoundingVolumeCalculator8m_center(
+    Qt3DCore::BoundingVolumeCalculator *self) {
+  return &self->m_center;
+}
+
+//  writes the data member QVector3D
+//      Qt3DCore::BoundingVolumeCalculator::m_center
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore24BoundingVolumeCalculator8m_center(
+    Qt3DCore::BoundingVolumeCalculator *self,
+    const QVector3D *value) {
+  self->m_center = *value;
+}
+
+//  reads the data member float Qt3DCore::BoundingVolumeCalculator::m_radius
+extern "C" Q_DECL_EXPORT
+float ritual_get_8Qt3DCore24BoundingVolumeCalculator8m_radius(
+    Qt3DCore::BoundingVolumeCalculator *self) {
+  return self->m_radius;
+}
+
+//  writes the data member float Qt3DCore::BoundingVolumeCalculator::m_radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore24BoundingVolumeCalculator8m_radius(
+    Qt3DCore::BoundingVolumeCalculator *self,
+    float value) {
+  self->m_radius = value;
+}

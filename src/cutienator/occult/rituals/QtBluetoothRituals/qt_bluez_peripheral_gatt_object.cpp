@@ -268,3 +268,92 @@ void ritual_drop_QtBluezPeripheralGattObject__InterfaceList(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(bluez)
+
+//  reads the data member QString QtBluezPeripheralGattObject::objectPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QtBluezPeripheralGattObject10objectPath(
+    QtBluezPeripheralGattObject *self) {
+  return new QString(self->objectPath);
+}
+
+//  writes the data member QString QtBluezPeripheralGattObject::objectPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QtBluezPeripheralGattObject10objectPath(
+    QtBluezPeripheralGattObject *self,
+    const QString *value) {
+  self->objectPath = *value;
+}
+
+//  reads the data member QString QtBluezPeripheralGattObject::uuid
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QtBluezPeripheralGattObject4uuid(
+    QtBluezPeripheralGattObject *self) {
+  return new QString(self->uuid);
+}
+
+//  writes the data member QString QtBluezPeripheralGattObject::uuid
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QtBluezPeripheralGattObject4uuid(
+    QtBluezPeripheralGattObject *self,
+    const QString *value) {
+  self->uuid = *value;
+}
+
+//  reads the data member QLowEnergyHandle
+//      QtBluezPeripheralGattObject::handle
+extern "C" Q_DECL_EXPORT
+QLowEnergyHandle ritual_get_27QtBluezPeripheralGattObject6handle(
+    QtBluezPeripheralGattObject *self) {
+  return self->handle;
+}
+
+//  writes the data member QLowEnergyHandle
+//      QtBluezPeripheralGattObject::handle
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QtBluezPeripheralGattObject6handle(
+    QtBluezPeripheralGattObject *self,
+    QLowEnergyHandle value) {
+  self->handle = value;
+}
+
+//  reads the data member
+//      QtBluetoothPrivate::OrgFreedesktopDBusPropertiesAdaptor *
+//      QtBluezPeripheralGattObject::propertiesAdaptor
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgFreedesktopDBusPropertiesAdaptor *ritual_get_27QtBluezPeripheralGattObject17propertiesAdaptor(
+    QtBluezPeripheralGattObject *self) {
+  return self->propertiesAdaptor;
+}
+
+//  writes the data member
+//      QtBluetoothPrivate::OrgFreedesktopDBusPropertiesAdaptor *
+//      QtBluezPeripheralGattObject::propertiesAdaptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QtBluezPeripheralGattObject17propertiesAdaptor(
+    QtBluezPeripheralGattObject *self,
+    QtBluetoothPrivate::OrgFreedesktopDBusPropertiesAdaptor *value) {
+  self->propertiesAdaptor = value;
+}
+
+//  reads the data member bool QtBluezPeripheralGattObject::m_registered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QtBluezPeripheralGattObject12m_registered(
+    QtBluezPeripheralGattObject *self) {
+  return self->m_registered;
+}
+
+//  writes the data member bool QtBluezPeripheralGattObject::m_registered
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QtBluezPeripheralGattObject12m_registered(
+    QtBluezPeripheralGattObject *self,
+    bool value) {
+  self->m_registered = value;
+}
+
+#endif  // QT_CONFIG(bluez)

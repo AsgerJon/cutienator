@@ -715,3 +715,22 @@ void ritual_own_ZN15QLottieRenderer6finishERK12QLottieGroup(
     const QLottieGroup *a0) {
   self->QLottieRenderer::finish(*a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member TrimmingState QLottieRenderer::m_trimmingState
+extern "C" Q_DECL_EXPORT
+QLottieRenderer::TrimmingState ritual_get_15QLottieRenderer15m_trimmingState(
+    QLottieRenderer *self) {
+  return self->m_trimmingState;
+}
+
+//  writes the data member TrimmingState QLottieRenderer::m_trimmingState
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QLottieRenderer15m_trimmingState(
+    QLottieRenderer *self,
+    QLottieRenderer::TrimmingState value) {
+  self->m_trimmingState = value;
+}

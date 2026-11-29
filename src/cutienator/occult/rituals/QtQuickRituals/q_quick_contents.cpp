@@ -455,3 +455,49 @@ void ritual_own_ZN14QQuickContents16itemChildRemovedEP10QQuickItemS1_(
       a0,
       a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickContents::inDestructor
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuickContents12inDestructor(QQuickContents *self) {
+  return self->inDestructor;
+}
+
+//  writes the data member bool QQuickContents::inDestructor
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickContents12inDestructor(
+    QQuickContents *self,
+    bool value) {
+  self->inDestructor = value;
+}
+
+//  reads the data member QQuickItem * QQuickContents::m_item
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_14QQuickContents6m_item(QQuickContents *self) {
+  return self->m_item;
+}
+
+//  writes the data member QQuickItem * QQuickContents::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickContents6m_item(
+    QQuickContents *self,
+    QQuickItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QRectF QQuickContents::m_contents
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_14QQuickContents10m_contents(QQuickContents *self) {
+  return &self->m_contents;
+}
+
+//  writes the data member QRectF QQuickContents::m_contents
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickContents10m_contents(
+    QQuickContents *self,
+    const QRectF *value) {
+  self->m_contents = *value;
+}

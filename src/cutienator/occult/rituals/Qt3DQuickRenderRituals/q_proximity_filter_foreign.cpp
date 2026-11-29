@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QProximityFilterForeignD1Ev(QProximityFilterForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QProximityFilterForeign::QProximityFilterForeign()
+extern "C" Q_DECL_EXPORT
+QProximityFilterForeign *ritual_ZN23QProximityFilterForeignC1Ev() {
+  return new QProximityFilterForeign();
+}
+
+//  QProximityFilterForeign::QProximityFilterForeign(const
+//      QProximityFilterForeign &other)
+extern "C" Q_DECL_EXPORT
+QProximityFilterForeign *ritual_ZN23QProximityFilterForeignC1ERKS_(
+    const QProximityFilterForeign *other) {
+  return new QProximityFilterForeign(*other);
+}

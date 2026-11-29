@@ -70,3 +70,72 @@ QRawFontPrivate *ritual_ZN15QRawFontPrivate3getERK8QRawFont(
 }
 
 #endif  // !defined(QT_NO_RAWFONT)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_RAWFONT)
+#include <QtCore/qatomic.h>
+
+//  reads the data member QFontEngine * QRawFontPrivate::fontEngine
+extern "C" Q_DECL_EXPORT
+QFontEngine *ritual_get_15QRawFontPrivate10fontEngine(
+    QRawFontPrivate *self) {
+  return self->fontEngine;
+}
+
+//  writes the data member QFontEngine * QRawFontPrivate::fontEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QRawFontPrivate10fontEngine(
+    QRawFontPrivate *self,
+    QFontEngine *value) {
+  self->fontEngine = value;
+}
+
+//  reads the data member QFont::HintingPreference
+//      QRawFontPrivate::hintingPreference
+extern "C" Q_DECL_EXPORT
+QFont::HintingPreference ritual_get_15QRawFontPrivate17hintingPreference(
+    QRawFontPrivate *self) {
+  return self->hintingPreference;
+}
+
+//  writes the data member QFont::HintingPreference
+//      QRawFontPrivate::hintingPreference
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QRawFontPrivate17hintingPreference(
+    QRawFontPrivate *self,
+    QFont::HintingPreference value) {
+  self->hintingPreference = value;
+}
+
+//  reads the data member QAtomicInt QRawFontPrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_15QRawFontPrivate3ref(QRawFontPrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QRawFontPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QRawFontPrivate3ref(
+    QRawFontPrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member QThread * QRawFontPrivate::thread
+extern "C" Q_DECL_EXPORT
+QThread *ritual_get_15QRawFontPrivate6thread(QRawFontPrivate *self) {
+  return self->thread;
+}
+
+//  writes the data member QThread * QRawFontPrivate::thread
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QRawFontPrivate6thread(
+    QRawFontPrivate *self,
+    QThread *value) {
+  self->thread = value;
+}
+
+#endif  // !defined(QT_NO_RAWFONT)

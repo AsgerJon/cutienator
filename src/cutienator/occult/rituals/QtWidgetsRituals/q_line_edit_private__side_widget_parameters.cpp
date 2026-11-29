@@ -20,3 +20,93 @@ void ritual_ZN16QLineEditPrivate20SideWidgetParametersD1Ev(
 
 #endif  // QT_CONFIG(lineedit)
 #endif  // QT_CONFIG(lineedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(lineedit)
+
+//  QLineEditPrivate::SideWidgetParameters::SideWidgetParameters()
+extern "C" Q_DECL_EXPORT
+QLineEditPrivate::SideWidgetParameters *ritual_ZN16QLineEditPrivate20SideWidgetParametersC1Ev() {
+  return new QLineEditPrivate::SideWidgetParameters();
+}
+
+//  QLineEditPrivate::SideWidgetParameters::SideWidgetParameters(const
+//      QLineEditPrivate::SideWidgetParameters &other)
+extern "C" Q_DECL_EXPORT
+QLineEditPrivate::SideWidgetParameters *ritual_ZN16QLineEditPrivate20SideWidgetParametersC1ERKS0_(
+    const QLineEditPrivate::SideWidgetParameters *other) {
+  return new QLineEditPrivate::SideWidgetParameters(*other);
+}
+
+//  reads the data member int
+//      QLineEditPrivate::SideWidgetParameters::iconSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLineEditPrivate20SideWidgetParameters8iconSize(
+    QLineEditPrivate::SideWidgetParameters *self) {
+  return self->iconSize;
+}
+
+//  writes the data member int
+//      QLineEditPrivate::SideWidgetParameters::iconSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate20SideWidgetParameters8iconSize(
+    QLineEditPrivate::SideWidgetParameters *self,
+    int value) {
+  self->iconSize = value;
+}
+
+//  reads the data member int
+//      QLineEditPrivate::SideWidgetParameters::widgetWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLineEditPrivate20SideWidgetParameters11widgetWidth(
+    QLineEditPrivate::SideWidgetParameters *self) {
+  return self->widgetWidth;
+}
+
+//  writes the data member int
+//      QLineEditPrivate::SideWidgetParameters::widgetWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate20SideWidgetParameters11widgetWidth(
+    QLineEditPrivate::SideWidgetParameters *self,
+    int value) {
+  self->widgetWidth = value;
+}
+
+//  reads the data member int
+//      QLineEditPrivate::SideWidgetParameters::widgetHeight
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLineEditPrivate20SideWidgetParameters12widgetHeight(
+    QLineEditPrivate::SideWidgetParameters *self) {
+  return self->widgetHeight;
+}
+
+//  writes the data member int
+//      QLineEditPrivate::SideWidgetParameters::widgetHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate20SideWidgetParameters12widgetHeight(
+    QLineEditPrivate::SideWidgetParameters *self,
+    int value) {
+  self->widgetHeight = value;
+}
+
+//  reads the data member int QLineEditPrivate::SideWidgetParameters::margin
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLineEditPrivate20SideWidgetParameters6margin(
+    QLineEditPrivate::SideWidgetParameters *self) {
+  return self->margin;
+}
+
+//  writes the data member int QLineEditPrivate::SideWidgetParameters::margin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate20SideWidgetParameters6margin(
+    QLineEditPrivate::SideWidgetParameters *self,
+    int value) {
+  self->margin = value;
+}
+
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(lineedit)

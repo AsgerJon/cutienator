@@ -20,6 +20,40 @@
     ],
     "ritual_take_QAbstractPrintDialogPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_27QAbstractPrintDialogPrivate7printer": [
+      "address", "address"
+    ],
+    "ritual_set_27QAbstractPrintDialogPrivate7printer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QAbstractPrintDialogPrivate2pd": ["address", "address"],
+    "ritual_set_27QAbstractPrintDialogPrivate2pd": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QAbstractPrintDialogPrivate25memberToDisconnectOnClose": [
+      "address", "address"
+    ],
+    "ritual_set_27QAbstractPrintDialogPrivate25memberToDisconnectOnClose": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QAbstractPrintDialogPrivate7options": ["int", "address"],
+    "ritual_set_27QAbstractPrintDialogPrivate7options": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QAbstractPrintDialogPrivate7minPage": ["int", "address"],
+    "ritual_set_27QAbstractPrintDialogPrivate7minPage": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QAbstractPrintDialogPrivate7maxPage": ["int", "address"],
+    "ritual_set_27QAbstractPrintDialogPrivate7maxPage": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QAbstractPrintDialogPrivate11ownsPrinter": [
+      "bool", "address"
+    ],
+    "ritual_set_27QAbstractPrintDialogPrivate11ownsPrinter": [
+      "nothing", "address", "bool"
     ]
   }
 }

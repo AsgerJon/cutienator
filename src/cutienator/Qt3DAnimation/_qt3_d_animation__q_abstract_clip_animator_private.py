@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -24,6 +26,10 @@ from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QAbstractClipAnimatorPrivate(Qt3DCore.QComponentPrivate):
@@ -41,7 +47,10 @@ class QAbstractClipAnimatorPrivate(Qt3DCore.QComponentPrivate):
 
   Every function of Qt's Qt3DAnimation::QAbstractClipAnimatorPrivate that has
   a ritual and that Python can call so far, 2 names in all: 'canPlay',
-  'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  'q_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DAnimation::QAbstractClipAnimatorPrivate that Python can
+  read are attributes, 5 in all: 'm_mapper', 'm_clock', 'm_running',
+  'm_loops', 'm_normalizedTime'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +108,86 @@ class QAbstractClipAnimatorPrivate(Qt3DCore.QComponentPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::QAbstractClipAnimatorPrivate,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_mapper = Field()
+  m_clock = Field()
+  m_running = Field()
+  m_loops = Field()
+  m_normalizedTime = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mapper.GET
+  def _getM_mapper(self) -> Optional[Qt3DAnimation.QChannelMapper]:
+    """
+    Reads Qt's data member 'Qt3DAnimation::QChannelMapper *
+    Qt3DAnimation::QAbstractClipAnimatorPrivate::m_mapper'.
+    """
+    #  reads the data member Qt3DAnimation::QChannelMapper *
+    #      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_mapper
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate8m_mapper',
+    )
+    return Qt3DAnimation.QChannelMapper._cuteAt(address)
+
+  @m_clock.GET
+  def _getM_clock(self) -> Optional[Qt3DAnimation.QClock]:
+    """
+    Reads Qt's data member 'Qt3DAnimation::QClock *
+    Qt3DAnimation::QAbstractClipAnimatorPrivate::m_clock'.
+    """
+    #  reads the data member Qt3DAnimation::QClock *
+    #      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_clock
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate7m_clock',
+    )
+    return Qt3DAnimation.QClock._cuteAt(address)
+
+  @m_running.GET
+  def _getM_running(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DAnimation::QAbstractClipAnimatorPrivate::m_running'.
+    """
+    #  reads the data member bool
+    #      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_running
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate9m_running',
+    )
+
+  @m_loops.GET
+  def _getM_loops(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DAnimation::QAbstractClipAnimatorPrivate::m_loops'.
+    """
+    #  reads the data member int
+    #      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_loops
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate7m_loops',
+    )
+
+  @m_normalizedTime.GET
+  def _getM_normalizedTime(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::QAbstractClipAnimatorPrivate::m_normalizedTime'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_normalizedTime
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate16m_normal'
+        'izedTime',
+    )
 
   def canPlay(self) -> bool:
     """
@@ -126,6 +209,88 @@ class QAbstractClipAnimatorPrivate(Qt3DCore.QComponentPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mapper.SET
+  def _setM_mapper(self, value: Qt3DAnimation.QChannelMapper) -> None:
+    """
+    Writes Qt's data member 'Qt3DAnimation::QChannelMapper *
+    Qt3DAnimation::QAbstractClipAnimatorPrivate::m_mapper'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DAnimation.QChannelMapper, NoneType)):
+      raise TypeException(
+          'm_mapper', value, Qt3DAnimation.QChannelMapper, NoneType)
+    #  writes the data member Qt3DAnimation::QChannelMapper *
+    #      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_mapper
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate8m_mapper',
+        self._addressOf(value),
+    )
+
+  @m_clock.SET
+  def _setM_clock(self, value: Qt3DAnimation.QClock) -> None:
+    """
+    Writes Qt's data member 'Qt3DAnimation::QClock *
+    Qt3DAnimation::QAbstractClipAnimatorPrivate::m_clock'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DAnimation.QClock, NoneType)):
+      raise TypeException('m_clock', value, Qt3DAnimation.QClock, NoneType)
+    #  writes the data member Qt3DAnimation::QClock *
+    #      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_clock
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate7m_clock',
+        self._addressOf(value),
+    )
+
+  @m_running.SET
+  def _setM_running(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DAnimation::QAbstractClipAnimatorPrivate::m_running'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_running', value, bool)
+    #  writes the data member bool
+    #      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_running
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate9m_running',
+        value,
+    )
+
+  @m_loops.SET
+  def _setM_loops(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DAnimation::QAbstractClipAnimatorPrivate::m_loops'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_loops', value, int)
+    #  writes the data member int
+    #      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_loops
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate7m_loops',
+        value,
+    )
+
+  @m_normalizedTime.SET
+  def _setM_normalizedTime(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::QAbstractClipAnimatorPrivate::m_normalizedTime'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_normalizedTime', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::QAbstractClipAnimatorPrivate::m_normalizedTime
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate16m_normal'
+        'izedTime',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

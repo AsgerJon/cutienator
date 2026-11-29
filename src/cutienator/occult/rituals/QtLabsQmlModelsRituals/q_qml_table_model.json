@@ -90,6 +90,10 @@
     ],
     "ritual_own_ZN14QQmlTableModel14setDataPrivateERK11QModelIndexRK7QString8QVariant": [
       "nothing", "address", "address", "text", "address"
-    ]
+    ],
+    "ritual_get_14QQmlTableModel5mRows": ["address", "address"],
+    "ritual_set_14QQmlTableModel5mRows": ["nothing", "address", "address"],
+    "ritual_get_14QQmlTableModel9mRowCount": ["int", "address"],
+    "ritual_set_14QQmlTableModel9mRowCount": ["nothing", "address", "int"]
   }
 }

@@ -16,7 +16,9 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -63,7 +65,11 @@ class QQuick3DLoader(QQuick3DNode):
   'loadFromSource', 'loadFromSourceComponent', 'clear', 'load',
   'incubatorStateChanged', 'setInitialState', 'disposeInitialPropertyValues',
   'resolveSourceUrl', 'extractInitialPropertyValues', 'createComponent'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DLoader that Python can read are attributes, 10 in all: 'm_source',
+  'm_item', 'm_object', 'm_itemContext', 'm_incubator',
+  'm_initialPropertyValues', 'm_qmlCallingContext', 'm_active',
+  'm_loadingFromSource', 'm_asynchronous'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -206,12 +212,137 @@ class QQuick3DLoader(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DLoader, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_source = Field()
+  m_item = Field()
+  m_object = Field()
+  m_itemContext = Field()
+  m_incubator = Field()
+  m_initialPropertyValues = Field()
+  m_qmlCallingContext = Field()
+  m_active = Field()
+  m_loadingFromSource = Field()
+  m_asynchronous = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuick3DLoader::m_source' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DLoader. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QQuick3DLoader::m_source
+    address = self.uglySide.call('ritual_get_14QQuick3DLoader8m_source')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * QQuick3DLoader::m_item'.
+    """
+    #  reads the data member QQuick3DNode * QQuick3DLoader::m_item
+    address = self.uglySide.call('ritual_get_14QQuick3DLoader6m_item')
+    return QQuick3DNode._cuteAt(address)
+
+  @m_object.GET
+  def _getM_object(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QQuick3DLoader::m_object'.
+    """
+    #  reads the data member QObject * QQuick3DLoader::m_object
+    address = self.uglySide.call('ritual_get_14QQuick3DLoader8m_object')
+    return QObject._cuteAt(address)
+
+  @m_itemContext.GET
+  def _getM_itemContext(self) -> Optional[QQmlContext]:
+    """
+    Reads Qt's data member 'QQmlContext * QQuick3DLoader::m_itemContext'.
+    """
+    #  reads the data member QQmlContext * QQuick3DLoader::m_itemContext
+    address = self.uglySide.call(
+        'ritual_get_14QQuick3DLoader13m_itemContext',
+    )
+    from ..QtQml import QQmlContext
+    return QQmlContext._cuteAt(address)
+
+  @m_incubator.GET
+  def _getM_incubator(self) -> Optional[QQuick3DLoaderIncubator]:
+    """
+    Reads Qt's data member 'QQuick3DLoaderIncubator *
+    QQuick3DLoader::m_incubator'.
+    """
+    #  reads the data member QQuick3DLoaderIncubator *
+    #      QQuick3DLoader::m_incubator
+    address = self.uglySide.call('ritual_get_14QQuick3DLoader11m_incubator')
+    from . import QQuick3DLoaderIncubator
+    return QQuick3DLoaderIncubator._cuteAt(address)
+
+  @m_initialPropertyValues.GET
+  def _getM_initialPropertyValues(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QQuick3DLoader::m_initialPropertyValues' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DLoader. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QQuick3DLoader::m_initialPropertyValues
+    address = self.uglySide.call(
+        'ritual_get_14QQuick3DLoader23m_initialPropertyValues',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @m_qmlCallingContext.GET
+  def _getM_qmlCallingContext(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QQuick3DLoader::m_qmlCallingContext' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DLoader. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QQuick3DLoader::m_qmlCallingContext
+    address = self.uglySide.call(
+        'ritual_get_14QQuick3DLoader19m_qmlCallingContext',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @m_active.GET
+  def _getM_active(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DLoader::m_active'.
+    """
+    #  reads the data member bool QQuick3DLoader::m_active
+    return self.uglySide.call('ritual_get_14QQuick3DLoader8m_active')
+
+  @m_loadingFromSource.GET
+  def _getM_loadingFromSource(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DLoader::m_loadingFromSource'.
+    """
+    #  reads the data member bool QQuick3DLoader::m_loadingFromSource
+    return self.uglySide.call(
+        'ritual_get_14QQuick3DLoader19m_loadingFromSource',
+    )
+
+  @m_asynchronous.GET
+  def _getM_asynchronous(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DLoader::m_asynchronous'.
+    """
+    #  reads the data member bool QQuick3DLoader::m_asynchronous
+    return self.uglySide.call('ritual_get_14QQuick3DLoader14m_asynchronous')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -334,6 +465,146 @@ class QQuick3DLoader(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuick3DLoader::m_source'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl QQuick3DLoader::m_source
+    self.uglySide.call(
+        'ritual_set_14QQuick3DLoader8m_source', self._valueOf(value),
+    )
+
+  @m_item.SET
+  def _setM_item(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode * QQuick3DLoader::m_item'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_item', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * QQuick3DLoader::m_item
+    self.uglySide.call(
+        'ritual_set_14QQuick3DLoader6m_item', self._addressOf(value),
+    )
+
+  @m_object.SET
+  def _setM_object(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QQuick3DLoader::m_object'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_object', value, QObject, NoneType)
+    #  writes the data member QObject * QQuick3DLoader::m_object
+    self.uglySide.call(
+        'ritual_set_14QQuick3DLoader8m_object',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @m_itemContext.SET
+  def _setM_itemContext(self, value: QQmlContext) -> None:
+    """
+    Writes Qt's data member 'QQmlContext * QQuick3DLoader::m_itemContext'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlContext
+    if not isinstance(value, (QQmlContext, NoneType)):
+      raise TypeException('m_itemContext', value, QQmlContext, NoneType)
+    #  writes the data member QQmlContext * QQuick3DLoader::m_itemContext
+    self.uglySide.call(
+        'ritual_set_14QQuick3DLoader13m_itemContext', self._addressOf(value),
+    )
+
+  @m_incubator.SET
+  def _setM_incubator(self, value: QQuick3DLoaderIncubator) -> None:
+    """
+    Writes Qt's data member 'QQuick3DLoaderIncubator *
+    QQuick3DLoader::m_incubator'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DLoaderIncubator
+    if not isinstance(value, (QQuick3DLoaderIncubator, NoneType)):
+      raise TypeException(
+          'm_incubator', value, QQuick3DLoaderIncubator, NoneType)
+    #  writes the data member QQuick3DLoaderIncubator *
+    #      QQuick3DLoader::m_incubator
+    self.uglySide.call(
+        'ritual_set_14QQuick3DLoader11m_incubator', self._addressOf(value),
+    )
+
+  @m_initialPropertyValues.SET
+  def _setM_initialPropertyValues(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QQuick3DLoader::m_initialPropertyValues'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException(
+          'm_initialPropertyValues', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QQuick3DLoader::m_initialPropertyValues
+    self.uglySide.call(
+        'ritual_set_14QQuick3DLoader23m_initialPropertyValues',
+        self._valueOf(value),
+    )
+
+  @m_qmlCallingContext.SET
+  def _setM_qmlCallingContext(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QQuick3DLoader::m_qmlCallingContext'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('m_qmlCallingContext', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QQuick3DLoader::m_qmlCallingContext
+    self.uglySide.call(
+        'ritual_set_14QQuick3DLoader19m_qmlCallingContext',
+        self._valueOf(value),
+    )
+
+  @m_active.SET
+  def _setM_active(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DLoader::m_active'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_active', value, bool)
+    #  writes the data member bool QQuick3DLoader::m_active
+    self.uglySide.call('ritual_set_14QQuick3DLoader8m_active', value)
+
+  @m_loadingFromSource.SET
+  def _setM_loadingFromSource(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DLoader::m_loadingFromSource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_loadingFromSource', value, bool)
+    #  writes the data member bool QQuick3DLoader::m_loadingFromSource
+    self.uglySide.call(
+        'ritual_set_14QQuick3DLoader19m_loadingFromSource', value,
+    )
+
+  @m_asynchronous.SET
+  def _setM_asynchronous(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DLoader::m_asynchronous'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_asynchronous', value, bool)
+    #  writes the data member bool QQuick3DLoader::m_asynchronous
+    self.uglySide.call('ritual_set_14QQuick3DLoader14m_asynchronous', value)
 
   @overload(bool)
   def setActive(self, newVal: bool) -> None:

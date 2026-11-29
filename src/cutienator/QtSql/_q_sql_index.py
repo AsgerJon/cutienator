@@ -11,9 +11,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QSqlRecord
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,7 +46,9 @@ class QSqlIndex(QSqlRecord):
   Every function of Qt's QSqlIndex that has a ritual and that Python can call
   so far, 8 names in all: 'swap', 'setCursorName', 'cursorName', 'setName',
   'name', 'append', 'isDescending', 'setDescending'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QSqlIndex that
+  Python can read are attributes, 3 in all: 'cursor', 'nm', 'sorts'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +101,47 @@ class QSqlIndex(QSqlRecord):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSqlIndex, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  cursor = Field()
+  nm = Field()
+  sorts = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cursor.GET
+  def _getCursor(self) -> str:
+    """
+    Reads Qt's data member 'QString QSqlIndex::cursor'.
+    """
+    #  reads the data member QString QSqlIndex::cursor
+    return self.uglySide.call('ritual_get_9QSqlIndex6cursor')
+
+  @nm.GET
+  def _getNm(self) -> str:
+    """
+    Reads Qt's data member 'QString QSqlIndex::nm'.
+    """
+    #  reads the data member QString QSqlIndex::nm
+    return self.uglySide.call('ritual_get_9QSqlIndex2nm')
+
+  @sorts.GET
+  def _getSorts(self) -> QList['bool']:
+    """
+    Reads Qt's data member 'QList<bool> QSqlIndex::sorts' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSqlIndex. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<bool> QSqlIndex::sorts
+    address = self.uglySide.call('ritual_get_9QSqlIndex5sorts')
+    return QList['bool']._cuteInside(address, self)
 
   def cursorName(self) -> str:
     """
@@ -152,6 +192,41 @@ class QSqlIndex(QSqlRecord):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cursor.SET
+  def _setCursor(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSqlIndex::cursor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('cursor', value, str)
+    #  writes the data member QString QSqlIndex::cursor
+    self.uglySide.call('ritual_set_9QSqlIndex6cursor', value)
+
+  @nm.SET
+  def _setNm(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSqlIndex::nm'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('nm', value, str)
+    #  writes the data member QString QSqlIndex::nm
+    self.uglySide.call('ritual_set_9QSqlIndex2nm', value)
+
+  @sorts.SET
+  def _setSorts(self, value: QList['bool']) -> None:
+    """
+    Writes Qt's data member 'QList<bool> QSqlIndex::sorts'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['bool'](value)
+    if not isinstance(value, QList['bool']):
+      raise TypeException('sorts', value, QList['bool'])
+    #  writes the data member QList<bool> QSqlIndex::sorts
+    self.uglySide.call('ritual_set_9QSqlIndex5sorts', self._valueOf(value))
 
   @overload(str)
   def setCursorName(self, cursorName: str) -> None:
@@ -213,6 +288,17 @@ class QSqlIndex(QSqlRecord):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSqlIndex:
+    """
+    Gives a new QSqlIndex made by Qt's copy constructor: a C++ QSqlIndex of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QSqlIndex(self)
+
+  def __deepcopy__(self, memo: dict) -> QSqlIndex:
+    """As '__copy__': C++ copies a QSqlIndex whole."""
+    return QSqlIndex(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,34 @@
     "ritual_ZNK15QDateTimeParser11SectionNode9maxChangeEv": [
       "int", "address"
     ],
-    "ritual_ZN15QDateTimeParser11SectionNodeD1Ev": ["nothing", "address"]
+    "ritual_ZN15QDateTimeParser11SectionNodeD1Ev": ["nothing", "address"],
+    "ritual_ZN15QDateTimeParser11SectionNodeC1ERKS0_": ["address", "address"],
+    "ritual_get_15QDateTimeParser11SectionNode4type": ["int", "address"],
+    "ritual_set_15QDateTimeParser11SectionNode4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QDateTimeParser11SectionNode3pos": ["int", "address"],
+    "ritual_set_15QDateTimeParser11SectionNode3pos": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QDateTimeParser11SectionNode5count": ["int", "address"],
+    "ritual_set_15QDateTimeParser11SectionNode5count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QDateTimeParser11SectionNode11zeroesAdded": [
+      "int", "address"
+    ],
+    "ritual_set_15QDateTimeParser11SectionNode11zeroesAdded": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QDateTimeParser__SectionNode": ["address"],
+    "ritual_list_add_QDateTimeParser__SectionNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QDateTimeParser__SectionNode": ["long long", "address"],
+    "ritual_list_at_QDateTimeParser__SectionNode": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QDateTimeParser__SectionNode": ["nothing", "address"]
   }
 }

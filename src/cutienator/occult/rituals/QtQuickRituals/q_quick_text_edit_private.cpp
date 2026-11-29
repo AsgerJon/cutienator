@@ -682,3 +682,866 @@ QAccessible::Role ritual_own_ZNK21QQuickTextEditPrivate14accessibleRoleEv(
   return self->QQuickTextEditPrivate::accessibleRole();
 }
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qcolor.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qurl.h>
+#include <QtGui/qfont.h>
+#include <QtQuick/6.12.0/QtQuick/private/qquickpixmap_p.h>
+#include <QtCore/qrect.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QColor QQuickTextEditPrivate::color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_21QQuickTextEditPrivate5color(
+    QQuickTextEditPrivate *self) {
+  return &self->color;
+}
+
+//  writes the data member QColor QQuickTextEditPrivate::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate5color(
+    QQuickTextEditPrivate *self,
+    const QColor *value) {
+  self->color = *value;
+}
+
+//  reads the data member QColor QQuickTextEditPrivate::selectionColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_21QQuickTextEditPrivate14selectionColor(
+    QQuickTextEditPrivate *self) {
+  return &self->selectionColor;
+}
+
+//  writes the data member QColor QQuickTextEditPrivate::selectionColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate14selectionColor(
+    QQuickTextEditPrivate *self,
+    const QColor *value) {
+  self->selectionColor = *value;
+}
+
+//  reads the data member QColor QQuickTextEditPrivate::selectedTextColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_21QQuickTextEditPrivate17selectedTextColor(
+    QQuickTextEditPrivate *self) {
+  return &self->selectedTextColor;
+}
+
+//  writes the data member QColor QQuickTextEditPrivate::selectedTextColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate17selectedTextColor(
+    QQuickTextEditPrivate *self,
+    const QColor *value) {
+  self->selectedTextColor = *value;
+}
+
+//  reads the data member QSizeF QQuickTextEditPrivate::contentSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_21QQuickTextEditPrivate11contentSize(
+    QQuickTextEditPrivate *self) {
+  return &self->contentSize;
+}
+
+//  writes the data member QSizeF QQuickTextEditPrivate::contentSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate11contentSize(
+    QQuickTextEditPrivate *self,
+    const QSizeF *value) {
+  self->contentSize = *value;
+}
+
+//  reads the data member qreal QQuickTextEditPrivate::textMargin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickTextEditPrivate10textMargin(
+    QQuickTextEditPrivate *self) {
+  return self->textMargin;
+}
+
+//  writes the data member qreal QQuickTextEditPrivate::textMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate10textMargin(
+    QQuickTextEditPrivate *self,
+    qreal value) {
+  self->textMargin = value;
+}
+
+//  reads the data member qreal QQuickTextEditPrivate::xoff
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickTextEditPrivate4xoff(QQuickTextEditPrivate *self) {
+  return self->xoff;
+}
+
+//  writes the data member qreal QQuickTextEditPrivate::xoff
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate4xoff(
+    QQuickTextEditPrivate *self,
+    qreal value) {
+  self->xoff = value;
+}
+
+//  reads the data member qreal QQuickTextEditPrivate::yoff
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickTextEditPrivate4yoff(QQuickTextEditPrivate *self) {
+  return self->yoff;
+}
+
+//  writes the data member qreal QQuickTextEditPrivate::yoff
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate4yoff(
+    QQuickTextEditPrivate *self,
+    qreal value) {
+  self->yoff = value;
+}
+
+//  reads the data member QString QQuickTextEditPrivate::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QQuickTextEditPrivate4text(
+    QQuickTextEditPrivate *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QQuickTextEditPrivate::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate4text(
+    QQuickTextEditPrivate *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QUrl QQuickTextEditPrivate::baseUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_21QQuickTextEditPrivate7baseUrl(
+    QQuickTextEditPrivate *self) {
+  return &self->baseUrl;
+}
+
+//  writes the data member QUrl QQuickTextEditPrivate::baseUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate7baseUrl(
+    QQuickTextEditPrivate *self,
+    const QUrl *value) {
+  self->baseUrl = *value;
+}
+
+//  reads the data member QFont QQuickTextEditPrivate::sourceFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_21QQuickTextEditPrivate10sourceFont(
+    QQuickTextEditPrivate *self) {
+  return &self->sourceFont;
+}
+
+//  writes the data member QFont QQuickTextEditPrivate::sourceFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate10sourceFont(
+    QQuickTextEditPrivate *self,
+    const QFont *value) {
+  self->sourceFont = *value;
+}
+
+//  reads the data member QFont QQuickTextEditPrivate::font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_21QQuickTextEditPrivate4font(QQuickTextEditPrivate *self) {
+  return &self->font;
+}
+
+//  writes the data member QFont QQuickTextEditPrivate::font
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate4font(
+    QQuickTextEditPrivate *self,
+    const QFont *value) {
+  self->font = *value;
+}
+
+//  reads the data member QQmlComponent *
+//      QQuickTextEditPrivate::cursorComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_21QQuickTextEditPrivate15cursorComponent(
+    QQuickTextEditPrivate *self) {
+  return self->cursorComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QQuickTextEditPrivate::cursorComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate15cursorComponent(
+    QQuickTextEditPrivate *self,
+    QQmlComponent *value) {
+  self->cursorComponent = value;
+}
+
+//  reads the data member QQuickItem * QQuickTextEditPrivate::cursorItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_21QQuickTextEditPrivate10cursorItem(
+    QQuickTextEditPrivate *self) {
+  return self->cursorItem;
+}
+
+//  writes the data member QQuickItem * QQuickTextEditPrivate::cursorItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate10cursorItem(
+    QQuickTextEditPrivate *self,
+    QQuickItem *value) {
+  self->cursorItem = value;
+}
+
+//  reads the data member QTextDocument * QQuickTextEditPrivate::document
+extern "C" Q_DECL_EXPORT
+QTextDocument *ritual_get_21QQuickTextEditPrivate8document(
+    QQuickTextEditPrivate *self) {
+  return self->document;
+}
+
+//  writes the data member QTextDocument * QQuickTextEditPrivate::document
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate8document(
+    QQuickTextEditPrivate *self,
+    QTextDocument *value) {
+  self->document = value;
+}
+
+//  reads the data member QQuickTextControl * QQuickTextEditPrivate::control
+extern "C" Q_DECL_EXPORT
+QQuickTextControl *ritual_get_21QQuickTextEditPrivate7control(
+    QQuickTextEditPrivate *self) {
+  return self->control;
+}
+
+//  writes the data member QQuickTextControl * QQuickTextEditPrivate::control
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate7control(
+    QQuickTextEditPrivate *self,
+    QQuickTextControl *value) {
+  self->control = value;
+}
+
+//  reads the data member QQuickTextDocument *
+//      QQuickTextEditPrivate::quickDocument
+extern "C" Q_DECL_EXPORT
+QQuickTextDocument *ritual_get_21QQuickTextEditPrivate13quickDocument(
+    QQuickTextEditPrivate *self) {
+  return self->quickDocument;
+}
+
+//  writes the data member QQuickTextDocument *
+//      QQuickTextEditPrivate::quickDocument
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate13quickDocument(
+    QQuickTextEditPrivate *self,
+    QQuickTextDocument *value) {
+  self->quickDocument = value;
+}
+
+//  reads the data member QQuickTextSelection *
+//      QQuickTextEditPrivate::cursorSelection
+extern "C" Q_DECL_EXPORT
+QQuickTextSelection *ritual_get_21QQuickTextEditPrivate15cursorSelection(
+    QQuickTextEditPrivate *self) {
+  return self->cursorSelection;
+}
+
+//  writes the data member QQuickTextSelection *
+//      QQuickTextEditPrivate::cursorSelection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate15cursorSelection(
+    QQuickTextEditPrivate *self,
+    QQuickTextSelection *value) {
+  self->cursorSelection = value;
+}
+
+//  reads the data member QList<Node> QQuickTextEditPrivate::textNodeMap
+extern "C" Q_DECL_EXPORT
+QList<QQuickTextEditPrivate::Node> *ritual_get_21QQuickTextEditPrivate11textNodeMap(
+    QQuickTextEditPrivate *self) {
+  return &self->textNodeMap;
+}
+
+//  writes the data member QList<Node> QQuickTextEditPrivate::textNodeMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate11textNodeMap(
+    QQuickTextEditPrivate *self,
+    const QList<QQuickTextEditPrivate::Node> *value) {
+  self->textNodeMap = *value;
+}
+
+//  reads the data member QList<QQuickPixmap *>
+//      QQuickTextEditPrivate::pixmapsInProgress
+extern "C" Q_DECL_EXPORT
+QList<QQuickPixmap *> *ritual_get_21QQuickTextEditPrivate17pixmapsInProgress(
+    QQuickTextEditPrivate *self) {
+  return &self->pixmapsInProgress;
+}
+
+//  writes the data member QList<QQuickPixmap *>
+//      QQuickTextEditPrivate::pixmapsInProgress
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate17pixmapsInProgress(
+    QQuickTextEditPrivate *self,
+    const QList<QQuickPixmap *> *value) {
+  self->pixmapsInProgress = *value;
+}
+
+//  reads the data member int QQuickTextEditPrivate::lastSelectionStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickTextEditPrivate18lastSelectionStart(
+    QQuickTextEditPrivate *self) {
+  return self->lastSelectionStart;
+}
+
+//  writes the data member int QQuickTextEditPrivate::lastSelectionStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate18lastSelectionStart(
+    QQuickTextEditPrivate *self,
+    int value) {
+  self->lastSelectionStart = value;
+}
+
+//  reads the data member int QQuickTextEditPrivate::lastSelectionEnd
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickTextEditPrivate16lastSelectionEnd(
+    QQuickTextEditPrivate *self) {
+  return self->lastSelectionEnd;
+}
+
+//  writes the data member int QQuickTextEditPrivate::lastSelectionEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate16lastSelectionEnd(
+    QQuickTextEditPrivate *self,
+    int value) {
+  self->lastSelectionEnd = value;
+}
+
+//  reads the data member int QQuickTextEditPrivate::lineCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickTextEditPrivate9lineCount(
+    QQuickTextEditPrivate *self) {
+  return self->lineCount;
+}
+
+//  writes the data member int QQuickTextEditPrivate::lineCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate9lineCount(
+    QQuickTextEditPrivate *self,
+    int value) {
+  self->lineCount = value;
+}
+
+//  reads the data member int QQuickTextEditPrivate::firstBlockInViewport
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickTextEditPrivate20firstBlockInViewport(
+    QQuickTextEditPrivate *self) {
+  return self->firstBlockInViewport;
+}
+
+//  writes the data member int QQuickTextEditPrivate::firstBlockInViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate20firstBlockInViewport(
+    QQuickTextEditPrivate *self,
+    int value) {
+  self->firstBlockInViewport = value;
+}
+
+//  reads the data member int QQuickTextEditPrivate::firstBlockPastViewport
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickTextEditPrivate22firstBlockPastViewport(
+    QQuickTextEditPrivate *self) {
+  return self->firstBlockPastViewport;
+}
+
+//  writes the data member int QQuickTextEditPrivate::firstBlockPastViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate22firstBlockPastViewport(
+    QQuickTextEditPrivate *self,
+    int value) {
+  self->firstBlockPastViewport = value;
+}
+
+//  reads the data member int QQuickTextEditPrivate::renderedBlockCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickTextEditPrivate18renderedBlockCount(
+    QQuickTextEditPrivate *self) {
+  return self->renderedBlockCount;
+}
+
+//  writes the data member int QQuickTextEditPrivate::renderedBlockCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate18renderedBlockCount(
+    QQuickTextEditPrivate *self,
+    int value) {
+  self->renderedBlockCount = value;
+}
+
+//  reads the data member QRectF QQuickTextEditPrivate::renderedRegion
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_21QQuickTextEditPrivate14renderedRegion(
+    QQuickTextEditPrivate *self) {
+  return &self->renderedRegion;
+}
+
+//  writes the data member QRectF QQuickTextEditPrivate::renderedRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate14renderedRegion(
+    QQuickTextEditPrivate *self,
+    const QRectF *value) {
+  self->renderedRegion = *value;
+}
+
+//  reads the data member QQuickTextEdit::HAlignment
+//      QQuickTextEditPrivate::hAlign
+extern "C" Q_DECL_EXPORT
+QQuickTextEdit::HAlignment ritual_get_21QQuickTextEditPrivate6hAlign(
+    QQuickTextEditPrivate *self) {
+  return self->hAlign;
+}
+
+//  writes the data member QQuickTextEdit::HAlignment
+//      QQuickTextEditPrivate::hAlign
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate6hAlign(
+    QQuickTextEditPrivate *self,
+    QQuickTextEdit::HAlignment value) {
+  self->hAlign = value;
+}
+
+//  reads the data member QQuickTextEdit::VAlignment
+//      QQuickTextEditPrivate::vAlign
+extern "C" Q_DECL_EXPORT
+QQuickTextEdit::VAlignment ritual_get_21QQuickTextEditPrivate6vAlign(
+    QQuickTextEditPrivate *self) {
+  return self->vAlign;
+}
+
+//  writes the data member QQuickTextEdit::VAlignment
+//      QQuickTextEditPrivate::vAlign
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate6vAlign(
+    QQuickTextEditPrivate *self,
+    QQuickTextEdit::VAlignment value) {
+  self->vAlign = value;
+}
+
+//  reads the data member QQuickTextEdit::TextFormat
+//      QQuickTextEditPrivate::format
+extern "C" Q_DECL_EXPORT
+QQuickTextEdit::TextFormat ritual_get_21QQuickTextEditPrivate6format(
+    QQuickTextEditPrivate *self) {
+  return self->format;
+}
+
+//  writes the data member QQuickTextEdit::TextFormat
+//      QQuickTextEditPrivate::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate6format(
+    QQuickTextEditPrivate *self,
+    QQuickTextEdit::TextFormat value) {
+  self->format = value;
+}
+
+//  reads the data member QQuickTextEdit::WrapMode
+//      QQuickTextEditPrivate::wrapMode
+extern "C" Q_DECL_EXPORT
+QQuickTextEdit::WrapMode ritual_get_21QQuickTextEditPrivate8wrapMode(
+    QQuickTextEditPrivate *self) {
+  return self->wrapMode;
+}
+
+//  writes the data member QQuickTextEdit::WrapMode
+//      QQuickTextEditPrivate::wrapMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate8wrapMode(
+    QQuickTextEditPrivate *self,
+    QQuickTextEdit::WrapMode value) {
+  self->wrapMode = value;
+}
+
+//  reads the data member QQuickTextEdit::RenderType
+//      QQuickTextEditPrivate::renderType
+extern "C" Q_DECL_EXPORT
+QQuickTextEdit::RenderType ritual_get_21QQuickTextEditPrivate10renderType(
+    QQuickTextEditPrivate *self) {
+  return self->renderType;
+}
+
+//  writes the data member QQuickTextEdit::RenderType
+//      QQuickTextEditPrivate::renderType
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate10renderType(
+    QQuickTextEditPrivate *self,
+    QQuickTextEdit::RenderType value) {
+  self->renderType = value;
+}
+
+//  reads the data member Qt::LayoutDirection
+//      QQuickTextEditPrivate::contentDirection
+extern "C" Q_DECL_EXPORT
+Qt::LayoutDirection ritual_get_21QQuickTextEditPrivate16contentDirection(
+    QQuickTextEditPrivate *self) {
+  return self->contentDirection;
+}
+
+//  writes the data member Qt::LayoutDirection
+//      QQuickTextEditPrivate::contentDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate16contentDirection(
+    QQuickTextEditPrivate *self,
+    Qt::LayoutDirection value) {
+  self->contentDirection = value;
+}
+
+//  reads the data member QQuickTextEdit::SelectionMode
+//      QQuickTextEditPrivate::mouseSelectionMode
+extern "C" Q_DECL_EXPORT
+QQuickTextEdit::SelectionMode ritual_get_21QQuickTextEditPrivate18mouseSelectionMode(
+    QQuickTextEditPrivate *self) {
+  return self->mouseSelectionMode;
+}
+
+//  writes the data member QQuickTextEdit::SelectionMode
+//      QQuickTextEditPrivate::mouseSelectionMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate18mouseSelectionMode(
+    QQuickTextEditPrivate *self,
+    QQuickTextEdit::SelectionMode value) {
+  self->mouseSelectionMode = value;
+}
+
+#if QT_CONFIG(im)
+//  reads the data member Qt::InputMethodHints
+//      QQuickTextEditPrivate::inputMethodHints
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickTextEditPrivate16inputMethodHints(
+    QQuickTextEditPrivate *self) {
+  return static_cast<int>(self->inputMethodHints.toInt());
+}
+#endif  // QT_CONFIG(im)
+
+#if QT_CONFIG(im)
+//  writes the data member Qt::InputMethodHints
+//      QQuickTextEditPrivate::inputMethodHints
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate16inputMethodHints(
+    QQuickTextEditPrivate *self,
+    int value) {
+  self->inputMethodHints = QFlags<Qt::InputMethodHint>::fromInt(value);
+}
+#endif  // QT_CONFIG(im)
+
+//  reads the data member UpdateType QQuickTextEditPrivate::updateType
+extern "C" Q_DECL_EXPORT
+QQuickTextEditPrivate::UpdateType ritual_get_21QQuickTextEditPrivate10updateType(
+    QQuickTextEditPrivate *self) {
+  return self->updateType;
+}
+
+//  writes the data member UpdateType QQuickTextEditPrivate::updateType
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate10updateType(
+    QQuickTextEditPrivate *self,
+    QQuickTextEditPrivate::UpdateType value) {
+  self->updateType = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate5dirty(QQuickTextEditPrivate *self) {
+  return self->dirty;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate5dirty(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->dirty = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::richText
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate8richText(
+    QQuickTextEditPrivate *self) {
+  return self->richText;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::richText
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate8richText(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->richText = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::cursorVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate13cursorVisible(
+    QQuickTextEditPrivate *self) {
+  return self->cursorVisible;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::cursorVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate13cursorVisible(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->cursorVisible = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::cursorPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate13cursorPending(
+    QQuickTextEditPrivate *self) {
+  return self->cursorPending;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::cursorPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate13cursorPending(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->cursorPending = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::focusOnPress
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate12focusOnPress(
+    QQuickTextEditPrivate *self) {
+  return self->focusOnPress;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::focusOnPress
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate12focusOnPress(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->focusOnPress = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::persistentSelection
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate19persistentSelection(
+    QQuickTextEditPrivate *self) {
+  return self->persistentSelection;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::persistentSelection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate19persistentSelection(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->persistentSelection = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::requireImplicitWidth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate20requireImplicitWidth(
+    QQuickTextEditPrivate *self) {
+  return self->requireImplicitWidth;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::requireImplicitWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate20requireImplicitWidth(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->requireImplicitWidth = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::selectByMouse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate13selectByMouse(
+    QQuickTextEditPrivate *self) {
+  return self->selectByMouse;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::selectByMouse
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate13selectByMouse(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->selectByMouse = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::canPaste
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate8canPaste(
+    QQuickTextEditPrivate *self) {
+  return self->canPaste;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::canPaste
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate8canPaste(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->canPaste = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::canPasteValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate13canPasteValid(
+    QQuickTextEditPrivate *self) {
+  return self->canPasteValid;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::canPasteValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate13canPasteValid(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->canPasteValid = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::hAlignImplicit
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate14hAlignImplicit(
+    QQuickTextEditPrivate *self) {
+  return self->hAlignImplicit;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::hAlignImplicit
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate14hAlignImplicit(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->hAlignImplicit = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::textCached
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate10textCached(
+    QQuickTextEditPrivate *self) {
+  return self->textCached;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::textCached
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate10textCached(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->textCached = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::inLayout
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate8inLayout(
+    QQuickTextEditPrivate *self) {
+  return self->inLayout;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::inLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate8inLayout(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->inLayout = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::selectByKeyboard
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate16selectByKeyboard(
+    QQuickTextEditPrivate *self) {
+  return self->selectByKeyboard;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::selectByKeyboard
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate16selectByKeyboard(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->selectByKeyboard = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::selectByKeyboardSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate19selectByKeyboardSet(
+    QQuickTextEditPrivate *self) {
+  return self->selectByKeyboardSet;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::selectByKeyboardSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate19selectByKeyboardSet(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->selectByKeyboardSet = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::hadSelection
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate12hadSelection(
+    QQuickTextEditPrivate *self) {
+  return self->hadSelection;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::hadSelection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate12hadSelection(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->hadSelection = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::markdownText
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate12markdownText(
+    QQuickTextEditPrivate *self) {
+  return self->markdownText;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::markdownText
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate12markdownText(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->markdownText = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::inResize
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate8inResize(
+    QQuickTextEditPrivate *self) {
+  return self->inResize;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::inResize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate8inResize(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->inResize = value;
+}
+
+//  reads the data member bool QQuickTextEditPrivate::ownsDocument
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate12ownsDocument(
+    QQuickTextEditPrivate *self) {
+  return self->ownsDocument;
+}
+
+//  writes the data member bool QQuickTextEditPrivate::ownsDocument
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate12ownsDocument(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->ownsDocument = value;
+}
+
+//  reads the data member bool
+//      QQuickTextEditPrivate::containsUnscalableGlyphs
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTextEditPrivate24containsUnscalableGlyphs(
+    QQuickTextEditPrivate *self) {
+  return self->containsUnscalableGlyphs;
+}
+
+//  writes the data member bool
+//      QQuickTextEditPrivate::containsUnscalableGlyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTextEditPrivate24containsUnscalableGlyphs(
+    QQuickTextEditPrivate *self,
+    bool value) {
+  self->containsUnscalableGlyphs = value;
+}

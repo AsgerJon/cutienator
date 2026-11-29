@@ -37,3 +37,36 @@ void ritual_ZN23QPlatformDragQtResponseD1Ev(QPlatformDragQtResponse *self) {
 
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(draganddrop)
+#if QT_CONFIG(draganddrop)
+
+//  QPlatformDragQtResponse::QPlatformDragQtResponse(const
+//      QPlatformDragQtResponse &other)
+extern "C" Q_DECL_EXPORT
+QPlatformDragQtResponse *ritual_ZN23QPlatformDragQtResponseC1ERKS_(
+    const QPlatformDragQtResponse *other) {
+  return new QPlatformDragQtResponse(*other);
+}
+
+//  reads the data member QRect QPlatformDragQtResponse::m_answer_rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_23QPlatformDragQtResponse13m_answer_rect(
+    QPlatformDragQtResponse *self) {
+  return &self->m_answer_rect;
+}
+
+//  writes the data member QRect QPlatformDragQtResponse::m_answer_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformDragQtResponse13m_answer_rect(
+    QPlatformDragQtResponse *self,
+    const QRect *value) {
+  self->m_answer_rect = *value;
+}
+
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(draganddrop)

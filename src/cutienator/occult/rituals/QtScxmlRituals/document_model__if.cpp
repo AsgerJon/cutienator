@@ -256,3 +256,22 @@ void ritual_own_ZN13DocumentModel2If6acceptEPNS_11NodeVisitorE(
     DocumentModel::NodeVisitor *visitor) {
   self->DocumentModel::If::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringList DocumentModel::If::conditions
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_13DocumentModel2If10conditions(
+    DocumentModel::If *self) {
+  return &self->conditions;
+}
+
+//  writes the data member QStringList DocumentModel::If::conditions
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel2If10conditions(
+    DocumentModel::If *self,
+    const QList<QString> *value) {
+  self->conditions = *value;
+}

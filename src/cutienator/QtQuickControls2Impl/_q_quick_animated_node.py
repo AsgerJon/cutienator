@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class QQuickAnimatedNode(QObject, QSGTransformNode):
   'currentTime', 'setCurrentTime', 'duration', 'setDuration', 'loopCount',
   'setLoopCount', 'sync', 'window', 'start', 'restart', 'stop', 'started',
   'stopped', 'updateCurrentTime', 'advance', 'update'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickAnimatedNode that Python can read are attributes, 7 in all:
+  'm_running', 'm_duration', 'm_loopCount', 'm_currentTime', 'm_currentLoop',
+  'm_timer', 'm_window'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -187,12 +192,91 @@ class QQuickAnimatedNode(QObject, QSGTransformNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickAnimatedNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_running = Field()
+  m_duration = Field()
+  m_loopCount = Field()
+  m_currentTime = Field()
+  m_currentLoop = Field()
+  m_timer = Field()
+  m_window = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_running.GET
+  def _getM_running(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickAnimatedNode::m_running'.
+    """
+    #  reads the data member bool QQuickAnimatedNode::m_running
+    return self.uglySide.call('ritual_get_18QQuickAnimatedNode9m_running')
+
+  @m_duration.GET
+  def _getM_duration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickAnimatedNode::m_duration'.
+    """
+    #  reads the data member int QQuickAnimatedNode::m_duration
+    return self.uglySide.call('ritual_get_18QQuickAnimatedNode10m_duration')
+
+  @m_loopCount.GET
+  def _getM_loopCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickAnimatedNode::m_loopCount'.
+    """
+    #  reads the data member int QQuickAnimatedNode::m_loopCount
+    return self.uglySide.call('ritual_get_18QQuickAnimatedNode11m_loopCount')
+
+  @m_currentTime.GET
+  def _getM_currentTime(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickAnimatedNode::m_currentTime'.
+    """
+    #  reads the data member int QQuickAnimatedNode::m_currentTime
+    return self.uglySide.call(
+        'ritual_get_18QQuickAnimatedNode13m_currentTime',
+    )
+
+  @m_currentLoop.GET
+  def _getM_currentLoop(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickAnimatedNode::m_currentLoop'.
+    """
+    #  reads the data member int QQuickAnimatedNode::m_currentLoop
+    return self.uglySide.call(
+        'ritual_get_18QQuickAnimatedNode13m_currentLoop',
+    )
+
+  @m_timer.GET
+  def _getM_timer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QQuickAnimatedNode::m_timer' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickAnimatedNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QElapsedTimer QQuickAnimatedNode::m_timer
+    address = self.uglySide.call('ritual_get_18QQuickAnimatedNode7m_timer')
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QQuickWindow * QQuickAnimatedNode::m_window'.
+    """
+    #  reads the data member QQuickWindow * QQuickAnimatedNode::m_window
+    address = self.uglySide.call('ritual_get_18QQuickAnimatedNode8m_window')
+    from ..QtQuick import QQuickWindow
+    return QQuickWindow._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -274,6 +358,93 @@ class QQuickAnimatedNode(QObject, QSGTransformNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_running.SET
+  def _setM_running(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickAnimatedNode::m_running'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_running', value, bool)
+    #  writes the data member bool QQuickAnimatedNode::m_running
+    self.uglySide.call('ritual_set_18QQuickAnimatedNode9m_running', value)
+
+  @m_duration.SET
+  def _setM_duration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickAnimatedNode::m_duration'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_duration', value, int)
+    #  writes the data member int QQuickAnimatedNode::m_duration
+    self.uglySide.call('ritual_set_18QQuickAnimatedNode10m_duration', value)
+
+  @m_loopCount.SET
+  def _setM_loopCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickAnimatedNode::m_loopCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_loopCount', value, int)
+    #  writes the data member int QQuickAnimatedNode::m_loopCount
+    self.uglySide.call('ritual_set_18QQuickAnimatedNode11m_loopCount', value)
+
+  @m_currentTime.SET
+  def _setM_currentTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickAnimatedNode::m_currentTime'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentTime', value, int)
+    #  writes the data member int QQuickAnimatedNode::m_currentTime
+    self.uglySide.call(
+        'ritual_set_18QQuickAnimatedNode13m_currentTime', value,
+    )
+
+  @m_currentLoop.SET
+  def _setM_currentLoop(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickAnimatedNode::m_currentLoop'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentLoop', value, int)
+    #  writes the data member int QQuickAnimatedNode::m_currentLoop
+    self.uglySide.call(
+        'ritual_set_18QQuickAnimatedNode13m_currentLoop', value,
+    )
+
+  @m_timer.SET
+  def _setM_timer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer QQuickAnimatedNode::m_timer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_timer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QQuickAnimatedNode::m_timer
+    self.uglySide.call(
+        'ritual_set_18QQuickAnimatedNode7m_timer', self._valueOf(value),
+    )
+
+  @m_window.SET
+  def _setM_window(self, value: QQuickWindow) -> None:
+    """
+    Writes Qt's data member 'QQuickWindow * QQuickAnimatedNode::m_window'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickWindow
+    if not isinstance(value, (QQuickWindow, NoneType)):
+      raise TypeException('m_window', value, QQuickWindow, NoneType)
+    #  writes the data member QQuickWindow * QQuickAnimatedNode::m_window
+    self.uglySide.call(
+        'ritual_set_18QQuickAnimatedNode8m_window', self._addressOf(value),
+    )
 
   @overload(int)
   def setCurrentTime(self, time: int) -> None:

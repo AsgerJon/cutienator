@@ -13,3 +13,53 @@ void ritual_ZN8QSSGMesh4Mesh12SubsetBoundsD1Ev(
     QSSGMesh::Mesh::SubsetBounds *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  QSSGMesh::Mesh::SubsetBounds::SubsetBounds()
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::SubsetBounds *ritual_ZN8QSSGMesh4Mesh12SubsetBoundsC1Ev() {
+  return new QSSGMesh::Mesh::SubsetBounds();
+}
+
+//  QSSGMesh::Mesh::SubsetBounds::SubsetBounds(const
+//      QSSGMesh::Mesh::SubsetBounds &other)
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::SubsetBounds *ritual_ZN8QSSGMesh4Mesh12SubsetBoundsC1ERKS1_(
+    const QSSGMesh::Mesh::SubsetBounds *other) {
+  return new QSSGMesh::Mesh::SubsetBounds(*other);
+}
+
+//  reads the data member QVector3D QSSGMesh::Mesh::SubsetBounds::min
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8QSSGMesh4Mesh12SubsetBounds3min(
+    QSSGMesh::Mesh::SubsetBounds *self) {
+  return &self->min;
+}
+
+//  writes the data member QVector3D QSSGMesh::Mesh::SubsetBounds::min
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh12SubsetBounds3min(
+    QSSGMesh::Mesh::SubsetBounds *self,
+    const QVector3D *value) {
+  self->min = *value;
+}
+
+//  reads the data member QVector3D QSSGMesh::Mesh::SubsetBounds::max
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8QSSGMesh4Mesh12SubsetBounds3max(
+    QSSGMesh::Mesh::SubsetBounds *self) {
+  return &self->max;
+}
+
+//  writes the data member QVector3D QSSGMesh::Mesh::SubsetBounds::max
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh12SubsetBounds3max(
+    QSSGMesh::Mesh::SubsetBounds *self,
+    const QVector3D *value) {
+  self->max = *value;
+}

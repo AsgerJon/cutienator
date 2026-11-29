@@ -13,3 +13,36 @@ void ritual_ZN9Qt3DInput16QMouseDeviceDataD1Ev(
     Qt3DInput::QMouseDeviceData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DInput::QMouseDeviceData::QMouseDeviceData()
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QMouseDeviceData *ritual_ZN9Qt3DInput16QMouseDeviceDataC1Ev() {
+  return new Qt3DInput::QMouseDeviceData();
+}
+
+//  Qt3DInput::QMouseDeviceData::QMouseDeviceData(const
+//      Qt3DInput::QMouseDeviceData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QMouseDeviceData *ritual_ZN9Qt3DInput16QMouseDeviceDataC1ERKS0_(
+    const Qt3DInput::QMouseDeviceData *other) {
+  return new Qt3DInput::QMouseDeviceData(*other);
+}
+
+//  reads the data member float Qt3DInput::QMouseDeviceData::sensitivity
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DInput16QMouseDeviceData11sensitivity(
+    Qt3DInput::QMouseDeviceData *self) {
+  return self->sensitivity;
+}
+
+//  writes the data member float Qt3DInput::QMouseDeviceData::sensitivity
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput16QMouseDeviceData11sensitivity(
+    Qt3DInput::QMouseDeviceData *self,
+    float value) {
+  self->sensitivity = value;
+}

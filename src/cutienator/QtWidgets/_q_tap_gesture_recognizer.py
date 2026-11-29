@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -55,7 +56,7 @@ class QTapGestureRecognizer(QGestureRecognizer):
 
   Every function of Qt's QTapGestureRecognizer that has a ritual and that
   Python can call so far, 3 names in all: 'create', 'recognize', 'reset'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,6 +125,18 @@ class QTapGestureRecognizer(QGestureRecognizer):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTapGestureRecognizer:
+    """
+    Gives a new QTapGestureRecognizer made by Qt's copy constructor: a C++
+    QTapGestureRecognizer of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QTapGestureRecognizer(self)
+
+  def __deepcopy__(self, memo: dict) -> QTapGestureRecognizer:
+    """As '__copy__': C++ copies a QTapGestureRecognizer whole."""
+    return QTapGestureRecognizer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,6 +154,29 @@ class QTapGestureRecognizer(QGestureRecognizer):
     #  QTapGestureRecognizer::QTapGestureRecognizer()
     self._noteCreation(QTapGestureRecognizer, lambda: Rituals.call(
         'ritual_ZN21QTapGestureRecognizerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTapGestureRecognizer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTapGestureRecognizer::QTapGestureRecognizer(const QTapGestureRecognizer
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtapgesturerecognizer.html#QTapGestureRecognizer
+
+    Parameters
+    ----------
+
+    other : QTapGestureRecognizer
+      Passed on as a value: Qt reads the C++ QTapGestureRecognizer, which
+      stays Python's own.
+    """
+    #  QTapGestureRecognizer::QTapGestureRecognizer(const
+    #      QTapGestureRecognizer &other)
+    self._noteCreation(QTapGestureRecognizer, lambda: Rituals.call(
+        'ritual_ZN21QTapGestureRecognizerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

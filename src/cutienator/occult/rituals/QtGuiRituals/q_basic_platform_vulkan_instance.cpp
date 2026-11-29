@@ -282,3 +282,311 @@ bool ritual_own_ZNK28QBasicPlatformVulkanInstance7isValidEv(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+#include <QtGui/QVulkanInfoVector>
+#include <QtGui/QVulkanLayer>
+#include <QtGui/QVulkanExtension>
+#include <QtCore/QList>
+#include <QtGui/QVulkanInstance>
+
+//  reads the data member VkInstance QBasicPlatformVulkanInstance::m_vkInst
+extern "C" Q_DECL_EXPORT
+VkInstance ritual_get_28QBasicPlatformVulkanInstance8m_vkInst(
+    QBasicPlatformVulkanInstance *self) {
+  return self->m_vkInst;
+}
+
+//  writes the data member VkInstance QBasicPlatformVulkanInstance::m_vkInst
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBasicPlatformVulkanInstance8m_vkInst(
+    QBasicPlatformVulkanInstance *self,
+    VkInstance value) {
+  self->m_vkInst = value;
+}
+
+//  reads the data member PFN_vkGetInstanceProcAddr
+//      QBasicPlatformVulkanInstance::m_vkGetInstanceProcAddr
+extern "C" Q_DECL_EXPORT
+void *ritual_get_28QBasicPlatformVulkanInstance23m_vkGetInstanceProcAddr(
+    QBasicPlatformVulkanInstance *self) {
+  return reinterpret_cast<void *>(self->m_vkGetInstanceProcAddr);
+}
+
+//  writes the data member PFN_vkGetInstanceProcAddr
+//      QBasicPlatformVulkanInstance::m_vkGetInstanceProcAddr
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBasicPlatformVulkanInstance23m_vkGetInstanceProcAddr(
+    QBasicPlatformVulkanInstance *self,
+    void *value) {
+  self->m_vkGetInstanceProcAddr = reinterpret_cast<PFN_vkGetInstanceProcAddr>(value);
+}
+
+//  reads the data member PFN_vkGetPhysicalDeviceSurfaceSupportKHR
+//      QBasicPlatformVulkanInstance::m_getPhysDevSurfaceSupport
+extern "C" Q_DECL_EXPORT
+void *ritual_get_28QBasicPlatformVulkanInstance26m_getPhysDevSurfaceSupport(
+    QBasicPlatformVulkanInstance *self) {
+  return reinterpret_cast<void *>(self->m_getPhysDevSurfaceSupport);
+}
+
+//  writes the data member PFN_vkGetPhysicalDeviceSurfaceSupportKHR
+//      QBasicPlatformVulkanInstance::m_getPhysDevSurfaceSupport
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBasicPlatformVulkanInstance26m_getPhysDevSurfaceSupport(
+    QBasicPlatformVulkanInstance *self,
+    void *value) {
+  self->m_getPhysDevSurfaceSupport = reinterpret_cast<PFN_vkGetPhysicalDeviceSurfaceSupportKHR>(value);
+}
+
+//  reads the data member PFN_vkDestroySurfaceKHR
+//      QBasicPlatformVulkanInstance::m_destroySurface
+extern "C" Q_DECL_EXPORT
+void *ritual_get_28QBasicPlatformVulkanInstance16m_destroySurface(
+    QBasicPlatformVulkanInstance *self) {
+  return reinterpret_cast<void *>(self->m_destroySurface);
+}
+
+//  writes the data member PFN_vkDestroySurfaceKHR
+//      QBasicPlatformVulkanInstance::m_destroySurface
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBasicPlatformVulkanInstance16m_destroySurface(
+    QBasicPlatformVulkanInstance *self,
+    void *value) {
+  self->m_destroySurface = reinterpret_cast<PFN_vkDestroySurfaceKHR>(value);
+}
+
+//  reads the data member bool QBasicPlatformVulkanInstance::m_ownsVkInst
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QBasicPlatformVulkanInstance12m_ownsVkInst(
+    QBasicPlatformVulkanInstance *self) {
+  return self->m_ownsVkInst;
+}
+
+//  writes the data member bool QBasicPlatformVulkanInstance::m_ownsVkInst
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBasicPlatformVulkanInstance12m_ownsVkInst(
+    QBasicPlatformVulkanInstance *self,
+    bool value) {
+  self->m_ownsVkInst = value;
+}
+
+//  reads the data member QVersionNumber
+//      QBasicPlatformVulkanInstance::m_supportedApiVersion
+extern "C" Q_DECL_EXPORT
+QVersionNumber *ritual_get_28QBasicPlatformVulkanInstance21m_supportedApiVersion(
+    QBasicPlatformVulkanInstance *self) {
+  return &self->m_supportedApiVersion;
+}
+
+//  writes the data member QVersionNumber
+//      QBasicPlatformVulkanInstance::m_supportedApiVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBasicPlatformVulkanInstance21m_supportedApiVersion(
+    QBasicPlatformVulkanInstance *self,
+    const QVersionNumber *value) {
+  self->m_supportedApiVersion = *value;
+}
+
+//  reads the data member QByteArrayList
+//      QBasicPlatformVulkanInstance::m_enabledLayers
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_28QBasicPlatformVulkanInstance15m_enabledLayers(
+    QBasicPlatformVulkanInstance *self) {
+  return &self->m_enabledLayers;
+}
+
+//  writes the data member QByteArrayList
+//      QBasicPlatformVulkanInstance::m_enabledLayers
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBasicPlatformVulkanInstance15m_enabledLayers(
+    QBasicPlatformVulkanInstance *self,
+    const QList<QByteArray> *value) {
+  self->m_enabledLayers = *value;
+}
+
+//  reads the data member QByteArrayList
+//      QBasicPlatformVulkanInstance::m_enabledExtensions
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_28QBasicPlatformVulkanInstance19m_enabledExtensions(
+    QBasicPlatformVulkanInstance *self) {
+  return &self->m_enabledExtensions;
+}
+
+//  writes the data member QByteArrayList
+//      QBasicPlatformVulkanInstance::m_enabledExtensions
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBasicPlatformVulkanInstance19m_enabledExtensions(
+    QBasicPlatformVulkanInstance *self,
+    const QList<QByteArray> *value) {
+  self->m_enabledExtensions = *value;
+}
+
+//  reads the data member PFN_vkCreateInstance
+//      QBasicPlatformVulkanInstance::m_vkCreateInstance
+extern "C" Q_DECL_EXPORT
+void *ritual_get_28QBasicPlatformVulkanInstance18m_vkCreateInstance(
+    QBasicPlatformVulkanInstance *self) {
+  return reinterpret_cast<void *>(self->m_vkCreateInstance);
+}
+
+//  writes the data member PFN_vkCreateInstance
+//      QBasicPlatformVulkanInstance::m_vkCreateInstance
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBasicPlatformVulkanInstance18m_vkCreateInstance(
+    QBasicPlatformVulkanInstance *self,
+    void *value) {
+  self->m_vkCreateInstance = reinterpret_cast<PFN_vkCreateInstance>(value);
+}
+
+//  reads the data member PFN_vkEnumerateInstanceLayerProperties
+//      QBasicPlatformVulkanInstance::m_vkEnumerateInstanceLayerProperties
+extern "C" Q_DECL_EXPORT
+void *ritual_get_28QBasicPlatformVulkanInstance36m_vkEnumerateInstanceLayerProperties(
+    QBasicPlatformVulkanInstance *self) {
+  return reinterpret_cast<void *>(self->m_vkEnumerateInstanceLayerProperties);
+}
+
+//  writes the data member PFN_vkEnumerateInstanceLayerProperties
+//      QBasicPlatformVulkanInstance::m_vkEnumerateInstanceLayerProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBasicPlatformVulkanInstance36m_vkEnumerateInstanceLayerProperties(
+    QBasicPlatformVulkanInstance *self,
+    void *value) {
+  self->m_vkEnumerateInstanceLayerProperties = reinterpret_cast<PFN_vkEnumerateInstanceLayerProperties>(value);
+}
+
+//  reads the data member PFN_vkEnumerateInstanceExtensionProperties
+//      QBasicPlatformVulkanInstance::m_vkEnumerateInstanceExtensionPropertie
+//      s
+extern "C" Q_DECL_EXPORT
+void *ritual_get_28QBasicPlatformVulkanInstance40m_vkEnumerateInstanceExtensionProperties(
+    QBasicPlatformVulkanInstance *self) {
+  return reinterpret_cast<void *>(self->m_vkEnumerateInstanceExtensionProperties);
+}
+
+//  writes the data member PFN_vkEnumerateInstanceExtensionProperties
+//      QBasicPlatformVulkanInstance::m_vkEnumerateInstanceExtensionPropertie
+//      s
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBasicPlatformVulkanInstance40m_vkEnumerateInstanceExtensionProperties(
+    QBasicPlatformVulkanInstance *self,
+    void *value) {
+  self->m_vkEnumerateInstanceExtensionProperties = reinterpret_cast<PFN_vkEnumerateInstanceExtensionProperties>(value);
+}
+
+//  reads the data member PFN_vkDestroyInstance
+//      QBasicPlatformVulkanInstance::m_vkDestroyInstance
+extern "C" Q_DECL_EXPORT
+void *ritual_get_28QBasicPlatformVulkanInstance19m_vkDestroyInstance(
+    QBasicPlatformVulkanInstance *self) {
+  return reinterpret_cast<void *>(self->m_vkDestroyInstance);
+}
+
+//  writes the data member PFN_vkDestroyInstance
+//      QBasicPlatformVulkanInstance::m_vkDestroyInstance
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBasicPlatformVulkanInstance19m_vkDestroyInstance(
+    QBasicPlatformVulkanInstance *self,
+    void *value) {
+  self->m_vkDestroyInstance = reinterpret_cast<PFN_vkDestroyInstance>(value);
+}
+
+#if defined(VK_EXT_debug_utils)
+//  reads the data member VkDebugUtilsMessengerEXT
+//      QBasicPlatformVulkanInstance::m_debugMessenger
+extern "C" Q_DECL_EXPORT
+VkDebugUtilsMessengerEXT ritual_get_28QBasicPlatformVulkanInstance16m_debugMessenger(
+    QBasicPlatformVulkanInstance *self) {
+  return self->m_debugMessenger;
+}
+#endif  // defined(VK_EXT_debug_utils)
+
+#if defined(VK_EXT_debug_utils)
+//  writes the data member VkDebugUtilsMessengerEXT
+//      QBasicPlatformVulkanInstance::m_debugMessenger
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBasicPlatformVulkanInstance16m_debugMessenger(
+    QBasicPlatformVulkanInstance *self,
+    VkDebugUtilsMessengerEXT value) {
+  self->m_debugMessenger = value;
+}
+#endif  // defined(VK_EXT_debug_utils)
+
+#if defined(VK_EXT_debug_utils)
+//  reads the data member PFN_vkDestroyDebugUtilsMessengerEXT
+//      QBasicPlatformVulkanInstance::m_vkDestroyDebugUtilsMessengerEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_28QBasicPlatformVulkanInstance33m_vkDestroyDebugUtilsMessengerEXT(
+    QBasicPlatformVulkanInstance *self) {
+  return reinterpret_cast<void *>(self->m_vkDestroyDebugUtilsMessengerEXT);
+}
+#endif  // defined(VK_EXT_debug_utils)
+
+#if defined(VK_EXT_debug_utils)
+//  writes the data member PFN_vkDestroyDebugUtilsMessengerEXT
+//      QBasicPlatformVulkanInstance::m_vkDestroyDebugUtilsMessengerEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBasicPlatformVulkanInstance33m_vkDestroyDebugUtilsMessengerEXT(
+    QBasicPlatformVulkanInstance *self,
+    void *value) {
+  self->m_vkDestroyDebugUtilsMessengerEXT = reinterpret_cast<PFN_vkDestroyDebugUtilsMessengerEXT>(value);
+}
+#endif  // defined(VK_EXT_debug_utils)
+
+//  a QVulkanInfoVector<QVulkanLayer> a ritual of
+//      QBasicPlatformVulkanInstance gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QBasicPlatformVulkanInstance__QVulkanInfoVector_QVulkanLayer(
+    QVulkanInfoVector<QVulkanLayer> *self) {
+  delete self;
+}
+
+//  a QVulkanInfoVector<QVulkanExtension> a ritual of
+//      QBasicPlatformVulkanInstance gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QBasicPlatformVulkanInstance__QVulkanInfoVector_QVulkanExtension(
+    QVulkanInfoVector<QVulkanExtension> *self) {
+  delete self;
+}
+
+//  a VkResult a ritual of QBasicPlatformVulkanInstance gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QBasicPlatformVulkanInstance__VkResult(VkResult *self) {
+  delete self;
+}
+
+//  a VkInstance a ritual of QBasicPlatformVulkanInstance gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QBasicPlatformVulkanInstance__VkInstance(VkInstance *self) {
+  delete self;
+}
+
+//  a PFN_vkVoidFunction a ritual of QBasicPlatformVulkanInstance gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QBasicPlatformVulkanInstance__PFN_vkVoidFunction(
+    PFN_vkVoidFunction *self) {
+  delete self;
+}
+
+//  a QList<QVulkanInstance::DebugFilter> a ritual of
+//      QBasicPlatformVulkanInstance gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QBasicPlatformVulkanInstance__QList_QVulkanInstance_DebugFilter(
+    QList<QVulkanInstance::DebugFilter> *self) {
+  delete self;
+}
+
+//  a QList<QVulkanInstance::DebugUtilsFilter> a ritual of
+//      QBasicPlatformVulkanInstance gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QBasicPlatformVulkanInstance__QList_QVulkanInstance_DebugUtilsFilter(
+    QList<QVulkanInstance::DebugUtilsFilter> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(vulkan)

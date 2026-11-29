@@ -8,6 +8,39 @@
     "ritual_ZN3QV48Compiler11ExportEntry8lessThanERKS1_S3_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN3QV48Compiler11ExportEntryD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV48Compiler11ExportEntryD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV48Compiler11ExportEntryC1Ev": ["address"],
+    "ritual_ZN3QV48Compiler11ExportEntryC1ERKS1_": ["address", "address"],
+    "ritual_get_3QV48Compiler11ExportEntry10exportName": ["text", "address"],
+    "ritual_set_3QV48Compiler11ExportEntry10exportName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_3QV48Compiler11ExportEntry13moduleRequest": [
+      "text", "address"
+    ],
+    "ritual_set_3QV48Compiler11ExportEntry13moduleRequest": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_3QV48Compiler11ExportEntry10importName": ["text", "address"],
+    "ritual_set_3QV48Compiler11ExportEntry10importName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_3QV48Compiler11ExportEntry9localName": ["text", "address"],
+    "ritual_set_3QV48Compiler11ExportEntry9localName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_3QV48Compiler11ExportEntry8location": ["address", "address"],
+    "ritual_set_3QV48Compiler11ExportEntry8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QV4__Compiler__ExportEntry": ["address"],
+    "ritual_list_add_QV4__Compiler__ExportEntry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QV4__Compiler__ExportEntry": ["long long", "address"],
+    "ritual_list_at_QV4__Compiler__ExportEntry": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QV4__Compiler__ExportEntry": ["nothing", "address"]
   }
 }

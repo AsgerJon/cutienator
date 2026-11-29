@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QSvgFilterContainer(QSvgStructureNode):
   Python can call so far, 10 names in all: 'drawCommand', 'shouldDrawNode',
   'type', 'applyFilter', 'setSupported', 'supported', 'filterRegion', 'rect',
   'filterUnits', 'primitiveUnits'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QSvgFilterContainer that Python can
+  read are attributes, 4 in all: 'm_rect', 'm_filterUnits',
+  'm_primitiveUnits', 'm_supported'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +103,68 @@ class QSvgFilterContainer(QSvgStructureNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgFilterContainer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rect = Field()
+  m_filterUnits = Field()
+  m_primitiveUnits = Field()
+  m_supported = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.GET
+  def _getM_rect(self) -> QSvgRectF:
+    """
+    Reads Qt's data member 'QSvgRectF QSvgFilterContainer::m_rect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSvgFilterContainer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSvgRectF QSvgFilterContainer::m_rect
+    address = self.uglySide.call('ritual_get_19QSvgFilterContainer6m_rect')
+    from . import QSvgRectF
+    return QSvgRectF._cuteInside(address, self)
+
+  @m_filterUnits.GET
+  def _getM_filterUnits(self) -> QtSvg.UnitTypes:
+    """
+    Reads Qt's data member 'QtSvg::UnitTypes
+    QSvgFilterContainer::m_filterUnits'.
+    """
+    #  reads the data member QtSvg::UnitTypes
+    #      QSvgFilterContainer::m_filterUnits
+    return QtSvg.UnitTypes(self.uglySide.call(
+        'ritual_get_19QSvgFilterContainer13m_filterUnits',
+    ))
+
+  @m_primitiveUnits.GET
+  def _getM_primitiveUnits(self) -> QtSvg.UnitTypes:
+    """
+    Reads Qt's data member 'QtSvg::UnitTypes
+    QSvgFilterContainer::m_primitiveUnits'.
+    """
+    #  reads the data member QtSvg::UnitTypes
+    #      QSvgFilterContainer::m_primitiveUnits
+    return QtSvg.UnitTypes(self.uglySide.call(
+        'ritual_get_19QSvgFilterContainer16m_primitiveUnits',
+    ))
+
+  @m_supported.GET
+  def _getM_supported(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgFilterContainer::m_supported'.
+    """
+    #  reads the data member bool QSvgFilterContainer::m_supported
+    return self.uglySide.call(
+        'ritual_get_19QSvgFilterContainer11m_supported',
+    )
 
   @overload(QPainter, QSvgExtraStates)
   @overload(NoneType, QSvgExtraStates)
@@ -306,6 +366,63 @@ class QSvgFilterContainer(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.SET
+  def _setM_rect(self, value: QSvgRectF) -> None:
+    """
+    Writes Qt's data member 'QSvgRectF QSvgFilterContainer::m_rect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgRectF
+    if not isinstance(value, QSvgRectF):
+      raise TypeException('m_rect', value, QSvgRectF)
+    #  writes the data member QSvgRectF QSvgFilterContainer::m_rect
+    self.uglySide.call(
+        'ritual_set_19QSvgFilterContainer6m_rect', self._valueOf(value),
+    )
+
+  @m_filterUnits.SET
+  def _setM_filterUnits(self, value: QtSvg.UnitTypes) -> None:
+    """
+    Writes Qt's data member 'QtSvg::UnitTypes
+    QSvgFilterContainer::m_filterUnits'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtSvg.UnitTypes):
+      raise TypeException('m_filterUnits', value, QtSvg.UnitTypes)
+    #  writes the data member QtSvg::UnitTypes
+    #      QSvgFilterContainer::m_filterUnits
+    self.uglySide.call(
+        'ritual_set_19QSvgFilterContainer13m_filterUnits', value.value,
+    )
+
+  @m_primitiveUnits.SET
+  def _setM_primitiveUnits(self, value: QtSvg.UnitTypes) -> None:
+    """
+    Writes Qt's data member 'QtSvg::UnitTypes
+    QSvgFilterContainer::m_primitiveUnits'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtSvg.UnitTypes):
+      raise TypeException('m_primitiveUnits', value, QtSvg.UnitTypes)
+    #  writes the data member QtSvg::UnitTypes
+    #      QSvgFilterContainer::m_primitiveUnits
+    self.uglySide.call(
+        'ritual_set_19QSvgFilterContainer16m_primitiveUnits', value.value,
+    )
+
+  @m_supported.SET
+  def _setM_supported(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgFilterContainer::m_supported'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_supported', value, bool)
+    #  writes the data member bool QSvgFilterContainer::m_supported
+    self.uglySide.call(
+        'ritual_set_19QSvgFilterContainer11m_supported', value,
+    )
 
   @overload(bool)
   def setSupported(self, supported: bool) -> None:

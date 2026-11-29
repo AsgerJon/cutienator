@@ -13,3 +13,36 @@ void ritual_ZN3QV44Moth5Instr14instr_JumpTrueD1Ev(
     QV4::Moth::Instr::instr_JumpTrue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_JumpTrue::instr_JumpTrue()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_JumpTrue *ritual_ZN3QV44Moth5Instr14instr_JumpTrueC1Ev() {
+  return new QV4::Moth::Instr::instr_JumpTrue();
+}
+
+//  QV4::Moth::Instr::instr_JumpTrue::instr_JumpTrue(const
+//      QV4::Moth::Instr::instr_JumpTrue &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_JumpTrue *ritual_ZN3QV44Moth5Instr14instr_JumpTrueC1ERKS2_(
+    const QV4::Moth::Instr::instr_JumpTrue *other) {
+  return new QV4::Moth::Instr::instr_JumpTrue(*other);
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_JumpTrue::offset
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr14instr_JumpTrue6offset(
+    QV4::Moth::Instr::instr_JumpTrue *self) {
+  return self->offset;
+}
+
+//  writes the data member int QV4::Moth::Instr::instr_JumpTrue::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr14instr_JumpTrue6offset(
+    QV4::Moth::Instr::instr_JumpTrue *self,
+    int value) {
+  self->offset = value;
+}

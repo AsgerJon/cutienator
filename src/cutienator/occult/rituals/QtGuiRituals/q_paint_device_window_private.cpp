@@ -364,3 +364,22 @@ void ritual_own_ZN25QPaintDeviceWindowPrivate5flushERK7QRegion(
     const QRegion *region) {
   self->QPaintDeviceWindowPrivate::flush(*region);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRegion QPaintDeviceWindowPrivate::dirtyRegion
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_25QPaintDeviceWindowPrivate11dirtyRegion(
+    QPaintDeviceWindowPrivate *self) {
+  return &self->dirtyRegion;
+}
+
+//  writes the data member QRegion QPaintDeviceWindowPrivate::dirtyRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QPaintDeviceWindowPrivate11dirtyRegion(
+    QPaintDeviceWindowPrivate *self,
+    const QRegion *value) {
+  self->dirtyRegion = *value;
+}

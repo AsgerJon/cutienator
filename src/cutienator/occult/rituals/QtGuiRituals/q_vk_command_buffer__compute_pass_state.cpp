@@ -29,3 +29,25 @@ void ritual_ZN16QVkCommandBuffer16ComputePassStateD1Ev(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  QVkCommandBuffer::ComputePassState::ComputePassState()
+extern "C" Q_DECL_EXPORT
+QVkCommandBuffer::ComputePassState *ritual_ZN16QVkCommandBuffer16ComputePassStateC1Ev() {
+  return new QVkCommandBuffer::ComputePassState();
+}
+
+//  QVkCommandBuffer::ComputePassState::ComputePassState(const
+//      QVkCommandBuffer::ComputePassState &other)
+extern "C" Q_DECL_EXPORT
+QVkCommandBuffer::ComputePassState *ritual_ZN16QVkCommandBuffer16ComputePassStateC1ERKS0_(
+    const QVkCommandBuffer::ComputePassState *other) {
+  return new QVkCommandBuffer::ComputePassState(*other);
+}
+
+#endif  // QT_CONFIG(vulkan)

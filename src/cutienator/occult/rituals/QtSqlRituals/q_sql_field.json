@@ -60,6 +60,8 @@
     "ritual_ZNK9QSqlField6typeIDEv": ["int", "address"],
     "ritual_ZNK9QSqlField11isGeneratedEv": ["bool", "address"],
     "ritual_ZNK9QSqlField7isValidEv": ["bool", "address"],
-    "ritual_ZN9QSqlField6detachEv": ["nothing", "address"]
+    "ritual_ZN9QSqlField6detachEv": ["nothing", "address"],
+    "ritual_get_9QSqlField3val": ["address", "address"],
+    "ritual_set_9QSqlField3val": ["nothing", "address", "address"]
   }
 }

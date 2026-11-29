@@ -1151,3 +1151,28 @@ void ritual_own_ZN17QToolBarSeparator10paintEventEP11QPaintEvent(
 
 #endif  // QT_CONFIG(toolbar)
 #endif  // QT_CONFIG(toolbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(toolbar)
+#if QT_CONFIG(toolbar)
+
+//  reads the data member Qt::Orientation QToolBarSeparator::orient
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_17QToolBarSeparator6orient(
+    QToolBarSeparator *self) {
+  return self->orient;
+}
+
+//  writes the data member Qt::Orientation QToolBarSeparator::orient
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QToolBarSeparator6orient(
+    QToolBarSeparator *self,
+    Qt::Orientation value) {
+  self->orient = value;
+}
+
+#endif  // QT_CONFIG(toolbar)
+#endif  // QT_CONFIG(toolbar)

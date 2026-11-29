@@ -28,6 +28,42 @@
     ],
     "ritual_take_QQuickMultiPointHandlerPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_30QQuickMultiPointHandlerPrivate13currentPoints": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickMultiPointHandlerPrivate13currentPoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickMultiPointHandlerPrivate8centroid": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickMultiPointHandlerPrivate8centroid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickMultiPointHandlerPrivate17minimumPointCount": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuickMultiPointHandlerPrivate17minimumPointCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuickMultiPointHandlerPrivate17maximumPointCount": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuickMultiPointHandlerPrivate17maximumPointCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuickMultiPointHandlerPrivate9xProperty": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickMultiPointHandlerPrivate9xProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickMultiPointHandlerPrivate9yProperty": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickMultiPointHandlerPrivate9yProperty": [
+      "nothing", "address", "address"
     ]
   }
 }

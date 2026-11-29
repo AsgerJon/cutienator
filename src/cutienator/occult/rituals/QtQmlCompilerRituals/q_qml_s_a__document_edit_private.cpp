@@ -234,3 +234,49 @@ QQmlSA::DocumentEdit *ritual_ZN6QQmlSA19DocumentEditPrivate24createQQmlSADocumen
       QQmlSA::DocumentEditPrivate::createQQmlSADocumentEdit(
           *edit));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlSA::DocumentEditPrivate::DocumentEditPrivate(const
+//      QQmlSA::DocumentEditPrivate &other)
+extern "C" Q_DECL_EXPORT
+QQmlSA::DocumentEditPrivate *ritual_ZN6QQmlSA19DocumentEditPrivateC1ERKS0_(
+    const QQmlSA::DocumentEditPrivate *other) {
+  return new QQmlSA::DocumentEditPrivate(*other);
+}
+
+//  reads the data member QQmlJSDocumentEdit
+//      QQmlSA::DocumentEditPrivate::m_documentEdit
+extern "C" Q_DECL_EXPORT
+QQmlJSDocumentEdit *ritual_get_6QQmlSA19DocumentEditPrivate14m_documentEdit(
+    QQmlSA::DocumentEditPrivate *self) {
+  return &self->m_documentEdit;
+}
+
+//  writes the data member QQmlJSDocumentEdit
+//      QQmlSA::DocumentEditPrivate::m_documentEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA19DocumentEditPrivate14m_documentEdit(
+    QQmlSA::DocumentEditPrivate *self,
+    const QQmlJSDocumentEdit *value) {
+  self->m_documentEdit = *value;
+}
+
+//  reads the data member QQmlSA::DocumentEdit *
+//      QQmlSA::DocumentEditPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QQmlSA::DocumentEdit *ritual_get_6QQmlSA19DocumentEditPrivate5q_ptr(
+    QQmlSA::DocumentEditPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QQmlSA::DocumentEdit *
+//      QQmlSA::DocumentEditPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA19DocumentEditPrivate5q_ptr(
+    QQmlSA::DocumentEditPrivate *self,
+    QQmlSA::DocumentEdit *value) {
+  self->q_ptr = value;
+}

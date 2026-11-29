@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -59,7 +61,11 @@ class QQuickParticleAffector(QQuickItem):
   'setSystem', 'setGroups', 'setEnabled', 'setOnceOff', 'setShape',
   'setWhenCollidingWith', 'updateOffsets', 'affectParticle', 'activeGroup',
   'shouldAffect', 'postAffect', 'componentComplete', 'isAffectedConnected',
-  'isColliding'. It can be made from Python, in 1 way; see '__init__'.
+  'isColliding'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickParticleAffector that Python can read are
+  attributes, 10 in all: 'm_needsReset', 'm_ignoresTime', 'm_onceOff',
+  'm_enabled', 'm_system', 'm_groups', 'm_offset', 'm_updateIntSet',
+  'm_shape', 'm_whenCollidingWith'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -183,12 +189,149 @@ class QQuickParticleAffector(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickParticleAffector, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_needsReset = Field()
+  m_ignoresTime = Field()
+  m_onceOff = Field()
+  m_enabled = Field()
+  m_system = Field()
+  m_groups = Field()
+  m_offset = Field()
+  m_updateIntSet = Field()
+  m_shape = Field()
+  m_whenCollidingWith = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_needsReset.GET
+  def _getM_needsReset(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleAffector::m_needsReset'.
+    """
+    #  reads the data member bool QQuickParticleAffector::m_needsReset
+    return self.uglySide.call(
+        'ritual_get_22QQuickParticleAffector12m_needsReset',
+    )
+
+  @m_ignoresTime.GET
+  def _getM_ignoresTime(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleAffector::m_ignoresTime'.
+    """
+    #  reads the data member bool QQuickParticleAffector::m_ignoresTime
+    return self.uglySide.call(
+        'ritual_get_22QQuickParticleAffector13m_ignoresTime',
+    )
+
+  @m_onceOff.GET
+  def _getM_onceOff(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleAffector::m_onceOff'.
+    """
+    #  reads the data member bool QQuickParticleAffector::m_onceOff
+    return self.uglySide.call(
+        'ritual_get_22QQuickParticleAffector9m_onceOff',
+    )
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleAffector::m_enabled'.
+    """
+    #  reads the data member bool QQuickParticleAffector::m_enabled
+    return self.uglySide.call(
+        'ritual_get_22QQuickParticleAffector9m_enabled',
+    )
+
+  @m_system.GET
+  def _getM_system(self) -> Optional[QQuickParticleSystem]:
+    """
+    Reads Qt's data member 'QQuickParticleSystem *
+    QQuickParticleAffector::m_system'.
+    """
+    #  reads the data member QQuickParticleSystem *
+    #      QQuickParticleAffector::m_system
+    address = self.uglySide.call(
+        'ritual_get_22QQuickParticleAffector8m_system',
+    )
+    from . import QQuickParticleSystem
+    return QQuickParticleSystem._cuteAt(address)
+
+  @m_groups.GET
+  def _getM_groups(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQuickParticleAffector::m_groups' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickParticleAffector. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QStringList QQuickParticleAffector::m_groups
+    address = self.uglySide.call(
+        'ritual_get_22QQuickParticleAffector8m_groups',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_offset.GET
+  def _getM_offset(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickParticleAffector::m_offset' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickParticleAffector. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QQuickParticleAffector::m_offset
+    address = self.uglySide.call(
+        'ritual_get_22QQuickParticleAffector8m_offset',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_updateIntSet.GET
+  def _getM_updateIntSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleAffector::m_updateIntSet'.
+    """
+    #  reads the data member bool QQuickParticleAffector::m_updateIntSet
+    return self.uglySide.call(
+        'ritual_get_22QQuickParticleAffector14m_updateIntSet',
+    )
+
+  @m_shape.GET
+  def _getM_shape(self) -> Optional[QQuickParticleExtruder]:
+    """
+    Reads Qt's data member 'QQuickParticleExtruder *
+    QQuickParticleAffector::m_shape'.
+    """
+    #  reads the data member QQuickParticleExtruder *
+    #      QQuickParticleAffector::m_shape
+    address = self.uglySide.call(
+        'ritual_get_22QQuickParticleAffector7m_shape',
+    )
+    from . import QQuickParticleExtruder
+    return QQuickParticleExtruder._cuteAt(address)
+
+  @m_whenCollidingWith.GET
+  def _getM_whenCollidingWith(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QQuickParticleAffector::m_whenCollidingWith' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickParticleAffector. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QQuickParticleAffector::m_whenCollidingWith
+    address = self.uglySide.call(
+        'ritual_get_22QQuickParticleAffector19m_whenCollidingWith',
+    )
+    return QStringList._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -339,6 +482,153 @@ class QQuickParticleAffector(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_needsReset.SET
+  def _setM_needsReset(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleAffector::m_needsReset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_needsReset', value, bool)
+    #  writes the data member bool QQuickParticleAffector::m_needsReset
+    self.uglySide.call(
+        'ritual_set_22QQuickParticleAffector12m_needsReset', value,
+    )
+
+  @m_ignoresTime.SET
+  def _setM_ignoresTime(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleAffector::m_ignoresTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_ignoresTime', value, bool)
+    #  writes the data member bool QQuickParticleAffector::m_ignoresTime
+    self.uglySide.call(
+        'ritual_set_22QQuickParticleAffector13m_ignoresTime', value,
+    )
+
+  @m_onceOff.SET
+  def _setM_onceOff(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleAffector::m_onceOff'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_onceOff', value, bool)
+    #  writes the data member bool QQuickParticleAffector::m_onceOff
+    self.uglySide.call(
+        'ritual_set_22QQuickParticleAffector9m_onceOff', value,
+    )
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleAffector::m_enabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuickParticleAffector::m_enabled
+    self.uglySide.call(
+        'ritual_set_22QQuickParticleAffector9m_enabled', value,
+    )
+
+  @m_system.SET
+  def _setM_system(self, value: QQuickParticleSystem) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleSystem *
+    QQuickParticleAffector::m_system'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleSystem
+    if not isinstance(value, (QQuickParticleSystem, NoneType)):
+      raise TypeException('m_system', value, QQuickParticleSystem, NoneType)
+    #  writes the data member QQuickParticleSystem *
+    #      QQuickParticleAffector::m_system
+    self.uglySide.call(
+        'ritual_set_22QQuickParticleAffector8m_system',
+        self._addressOf(value),
+    )
+
+  @m_groups.SET
+  def _setM_groups(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQuickParticleAffector::m_groups'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_groups', value, QStringList)
+    #  writes the data member QStringList QQuickParticleAffector::m_groups
+    self.uglySide.call(
+        'ritual_set_22QQuickParticleAffector8m_groups', self._valueOf(value),
+    )
+
+  @m_offset.SET
+  def _setM_offset(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickParticleAffector::m_offset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_offset', value, QPointF)
+    #  writes the data member QPointF QQuickParticleAffector::m_offset
+    self.uglySide.call(
+        'ritual_set_22QQuickParticleAffector8m_offset',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_updateIntSet.SET
+  def _setM_updateIntSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleAffector::m_updateIntSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_updateIntSet', value, bool)
+    #  writes the data member bool QQuickParticleAffector::m_updateIntSet
+    self.uglySide.call(
+        'ritual_set_22QQuickParticleAffector14m_updateIntSet', value,
+    )
+
+  @m_shape.SET
+  def _setM_shape(self, value: QQuickParticleExtruder) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleExtruder *
+    QQuickParticleAffector::m_shape'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleExtruder
+    if not isinstance(value, (QQuickParticleExtruder, NoneType)):
+      raise TypeException('m_shape', value, QQuickParticleExtruder, NoneType)
+    #  writes the data member QQuickParticleExtruder *
+    #      QQuickParticleAffector::m_shape
+    self.uglySide.call(
+        'ritual_set_22QQuickParticleAffector7m_shape',
+        self._addressOf(value),
+    )
+
+  @m_whenCollidingWith.SET
+  def _setM_whenCollidingWith(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQuickParticleAffector::m_whenCollidingWith'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_whenCollidingWith', value, QStringList)
+    #  writes the data member QStringList
+    #      QQuickParticleAffector::m_whenCollidingWith
+    self.uglySide.call(
+        'ritual_set_22QQuickParticleAffector19m_whenCollidingWith',
+        self._valueOf(value),
+    )
 
   @overload(QQuickParticleSystem)
   @overload(NoneType)

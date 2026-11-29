@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,8 +59,10 @@ class QRasterBackingStore(QPlatformBackingStore):
 
   Every function of Qt's QRasterBackingStore that has a ritual and that
   Python can call so far, 6 names in all: 'resize', 'scroll', 'beginPaint',
-  'paintDevice', 'toImage', 'format'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'paintDevice', 'toImage', 'format'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QRasterBackingStore that Python
+  can read are attributes, 2 in all: 'm_image', 'm_requestedSize'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,12 +130,46 @@ class QRasterBackingStore(QPlatformBackingStore):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRasterBackingStore, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_image = Field()
+  m_requestedSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QRasterBackingStore::m_image' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QRasterBackingStore. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage QRasterBackingStore::m_image
+    address = self.uglySide.call('ritual_get_19QRasterBackingStore7m_image')
+    return QImage._cuteInside(address, self)
+
+  @m_requestedSize.GET
+  def _getM_requestedSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QRasterBackingStore::m_requestedSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRasterBackingStore. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QRasterBackingStore::m_requestedSize
+    address = self.uglySide.call(
+        'ritual_get_19QRasterBackingStore15m_requestedSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
 
   def toImage(self) -> QImage:
     """
@@ -175,6 +214,34 @@ class QRasterBackingStore(QPlatformBackingStore):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QRasterBackingStore::m_image'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage QRasterBackingStore::m_image
+    self.uglySide.call(
+        'ritual_set_19QRasterBackingStore7m_image', self._valueOf(value),
+    )
+
+  @m_requestedSize.SET
+  def _setM_requestedSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QRasterBackingStore::m_requestedSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_requestedSize', value, QSize)
+    #  writes the data member QSize QRasterBackingStore::m_requestedSize
+    self.uglySide.call(
+        'ritual_set_19QRasterBackingStore15m_requestedSize',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,6 +249,18 @@ class QRasterBackingStore(QPlatformBackingStore):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRasterBackingStore:
+    """
+    Gives a new QRasterBackingStore made by Qt's copy constructor: a C++
+    QRasterBackingStore of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRasterBackingStore(self)
+
+  def __deepcopy__(self, memo: dict) -> QRasterBackingStore:
+    """As '__copy__': C++ copies a QRasterBackingStore whole."""
+    return QRasterBackingStore(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,6 +288,29 @@ class QRasterBackingStore(QPlatformBackingStore):
     self._noteCreation(QRasterBackingStore, lambda: Rituals.call(
         'ritual_ZN19QRasterBackingStoreC1EP7QWindow',
         self._addressOf(window),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRasterBackingStore) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRasterBackingStore::QRasterBackingStore(const QRasterBackingStore
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrasterbackingstore.html#QRasterBackingStore
+
+    Parameters
+    ----------
+
+    other : QRasterBackingStore
+      Passed on as a value: Qt reads the C++ QRasterBackingStore, which stays
+      Python's own.
+    """
+    #  QRasterBackingStore::QRasterBackingStore(const QRasterBackingStore
+    #      &other)
+    self._noteCreation(QRasterBackingStore, lambda: Rituals.call(
+        'ritual_ZN19QRasterBackingStoreC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -11,17 +11,20 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
+from . import QCanBusFrame
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
-  from . import QCanBusDeviceInfo, QCanBusDevicePrivate, QCanBusFrame
+  from . import QCanBusDeviceInfo, QCanBusDevicePrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,10 +49,10 @@ class QCanBusDevice(QObject):
   -----------
 
   Every function of Qt's QCanBusDevice that has a ritual and that Python can
-  call so far, 37 names in all: 'metaObject', 'tr', 'd_func',
-  'setConfigurationParameter', 'configurationParameter', 'writeFrame',
-  'readFrame', 'readAllFrames', 'framesAvailable', 'framesToWrite',
-  'resetController', 'hasBusStatus', 'busStatus', 'clear',
+  call so far, 38 names in all: 'metaObject', 'tr', 'd_func',
+  'setConfigurationParameter', 'configurationParameter', 'configurationKeys',
+  'writeFrame', 'readFrame', 'readAllFrames', 'framesAvailable',
+  'framesToWrite', 'resetController', 'hasBusStatus', 'busStatus', 'clear',
   'waitForFramesWritten', 'waitForFramesReceived', 'connectDevice',
   'disconnectDevice', 'state', 'error', 'errorString', 'interpretErrorFrame',
   'deviceInfo', 'errorOccurred', 'framesReceived', 'framesWritten',
@@ -67,8 +70,6 @@ class QCanBusDevice(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'const QCanBusDevicePrivate *QCanBusDevice::d_func() const': takes
     in Python what 'QCanBusDevicePrivate *QCanBusDevice::d_func()' takes.
-  - Qt's 'QList<ConfigurationKey> QCanBusDevice::configurationKeys() const':
-    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -89,9 +90,6 @@ class QCanBusDevice(QObject):
   - Qt tells when it has removed the C++ QCanBusDevice. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QCanBusDevice that has no cute function yet,
-    'configurationKeys', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QCanBusDevice, each a class in here as in
@@ -165,6 +163,19 @@ class QCanBusDevice(QObject):
 
   Directions = Direction
 
+  #  Qt's 'QList<QCanBusDevice::ConfigurationKey>': the list of
+  #  QCanBusDevice::ConfigurationKey, which 'QList[ConfigurationKey]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QCanBusDevice::ConfigurationKey.
+  QList.createKind(
+      ConfigurationKey, 'enum',
+      make='ritual_list_make_QCanBusDevice__ConfigurationKey',
+      add='ritual_list_add_QCanBusDevice__ConfigurationKey',
+      size='ritual_list_size_QCanBusDevice__ConfigurationKey',
+      at='ritual_list_at_QCanBusDevice__ConfigurationKey',
+      drop='ritual_list_drop_QCanBusDevice__ConfigurationKey',
+  )
+
   #  The classes Qt writes inside QCanBusDevice, each a class in here as in
   #  C++.
 
@@ -181,9 +192,10 @@ class QCanBusDevice(QObject):
     -----------
 
     Every function of Qt's QCanBusDevice::Filter that has a ritual and that
-    Python can call so far, 2 names in all: '__eq__', '__ne__'. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    Python can call so far, 2 names in all: '__eq__', '__ne__'. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QCanBusDevice::Filter that Python can read are attributes, 4 in all:
+    'frameId', 'frameIdMask', 'type', 'format'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -244,6 +256,15 @@ class QCanBusDevice(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCanBusDevice::Filter, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    frameId = Field()
+    frameIdMask = Field()
+    type = Field()
+    format = Field()
 
     #  Virtual Variables
 
@@ -251,9 +272,112 @@ class QCanBusDevice(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @frameId.GET
+    def _getFrameId(self) -> int:
+      """
+      Reads Qt's data member 'QCanBusFrame::FrameId
+      QCanBusDevice::Filter::frameId'.
+      """
+      #  reads the data member QCanBusFrame::FrameId
+      #      QCanBusDevice::Filter::frameId
+      return self.uglySide.call('ritual_get_13QCanBusDevice6Filter7frameId')
+
+    @frameIdMask.GET
+    def _getFrameIdMask(self) -> int:
+      """
+      Reads Qt's data member 'QCanBusFrame::FrameId
+      QCanBusDevice::Filter::frameIdMask'.
+      """
+      #  reads the data member QCanBusFrame::FrameId
+      #      QCanBusDevice::Filter::frameIdMask
+      return self.uglySide.call(
+          'ritual_get_13QCanBusDevice6Filter11frameIdMask',
+      )
+
+    @type.GET
+    def _getType(self) -> QCanBusFrame.FrameType:
+      """
+      Reads Qt's data member 'QCanBusFrame::FrameType
+      QCanBusDevice::Filter::type'.
+      """
+      #  reads the data member QCanBusFrame::FrameType
+      #      QCanBusDevice::Filter::type
+      return QCanBusFrame.FrameType(self.uglySide.call(
+          'ritual_get_13QCanBusDevice6Filter4type',
+      ))
+
+    @format.GET
+    def _getFormat(self) -> FormatFilter:
+      """
+      Reads Qt's data member 'QCanBusDevice::Filter::FormatFilter
+      QCanBusDevice::Filter::format'.
+      """
+      #  reads the data member FormatFilter QCanBusDevice::Filter::format
+      return QCanBusDevice.Filter.FormatFilter(self.uglySide.call(
+          'ritual_get_13QCanBusDevice6Filter6format',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @frameId.SET
+    def _setFrameId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'QCanBusFrame::FrameId
+      QCanBusDevice::Filter::frameId'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('frameId', value, int)
+      #  writes the data member QCanBusFrame::FrameId
+      #      QCanBusDevice::Filter::frameId
+      self.uglySide.call('ritual_set_13QCanBusDevice6Filter7frameId', value)
+
+    @frameIdMask.SET
+    def _setFrameIdMask(self, value: int) -> None:
+      """
+      Writes Qt's data member 'QCanBusFrame::FrameId
+      QCanBusDevice::Filter::frameIdMask'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('frameIdMask', value, int)
+      #  writes the data member QCanBusFrame::FrameId
+      #      QCanBusDevice::Filter::frameIdMask
+      self.uglySide.call(
+          'ritual_set_13QCanBusDevice6Filter11frameIdMask', value,
+      )
+
+    @type.SET
+    def _setType(self, value: QCanBusFrame.FrameType) -> None:
+      """
+      Writes Qt's data member 'QCanBusFrame::FrameType
+      QCanBusDevice::Filter::type'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, QCanBusFrame.FrameType):
+        raise TypeException('type', value, QCanBusFrame.FrameType)
+      #  writes the data member QCanBusFrame::FrameType
+      #      QCanBusDevice::Filter::type
+      self.uglySide.call(
+          'ritual_set_13QCanBusDevice6Filter4type', value.value,
+      )
+
+    @format.SET
+    def _setFormat(self, value: FormatFilter) -> None:
+      """
+      Writes Qt's data member 'QCanBusDevice::Filter::FormatFilter
+      QCanBusDevice::Filter::format'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, QCanBusDevice.Filter.FormatFilter):
+        raise TypeException(
+            'format', value, QCanBusDevice.Filter.FormatFilter)
+      #  writes the data member FormatFilter QCanBusDevice::Filter::format
+      self.uglySide.call(
+          'ritual_set_13QCanBusDevice6Filter6format', value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,6 +386,18 @@ class QCanBusDevice(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Filter:
+      """
+      Gives a new QCanBusDevice::Filter made by Qt's copy constructor: a C++
+      QCanBusDevice::Filter of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QCanBusDevice.Filter(self)
+
+    def __deepcopy__(self, memo: dict) -> Filter:
+      """As '__copy__': C++ copies a QCanBusDevice::Filter whole."""
+      return QCanBusDevice.Filter(self)
 
     @overload(THIS)
     def __eq__(self, b: QCanBusDevice.Filter) -> bool:
@@ -326,6 +462,39 @@ class QCanBusDevice(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QCanBusDevice::Filter::Filter()', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qcanbusdevice-filter.html#Filter
+      """
+      #  QCanBusDevice::Filter::Filter()
+      self._noteCreation(QCanBusDevice.Filter, lambda: Rituals.call(
+          'ritual_ZN13QCanBusDevice6FilterC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QCanBusDevice.Filter) -> None:
+      """
+      Notes what was given, for Qt's 'QCanBusDevice::Filter::Filter(const
+      QCanBusDevice::Filter &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qcanbusdevice-filter.html#Filter
+
+      Parameters
+      ----------
+
+      other : QCanBusDevice.Filter
+        Passed on as a value: Qt reads the C++ QCanBusDevice::Filter, which
+        stays Python's own.
+      """
+      #  QCanBusDevice::Filter::Filter(const QCanBusDevice::Filter &other)
+      self._noteCreation(QCanBusDevice.Filter, lambda: Rituals.call(
+          'ritual_ZN13QCanBusDevice6FilterC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -657,6 +826,26 @@ class QCanBusDevice(QObject):
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
+
+  def configurationKeys(self) -> QList[ConfigurationKey]:
+    """
+    Calls Qt's 'QList<ConfigurationKey> QCanBusDevice::configurationKeys()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanbusdevice.html#configurationKeys
+
+    Returns
+    -------
+
+    QList[ConfigurationKey]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<ConfigurationKey> QCanBusDevice::configurationKeys() const
+    address = self.uglySide.call(
+        'ritual_ZNK13QCanBusDevice17configurationKeysEv',
+    )
+    return QList[QCanBusDevice.ConfigurationKey]._cuteOwning(address)
 
   def framesAvailable(self) -> int:
     """
@@ -1287,14 +1476,3 @@ class QCanBusDevice(QObject):
     """
     #  void QCanBusDevice::close()
     self.uglySide.call('ritual_ZN13QCanBusDevice5closeEv')
-
-  @staticmethod
-  def configurationKeys(*__, **_) -> Never:
-    """
-    Qt's 'QList<ConfigurationKey> QCanBusDevice::configurationKeys() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QCanBusDevice.configurationKeys' has no cute function yet. Qt's "
-        "'QList<ConfigurationKey> QCanBusDevice::configurationKeys() "
-        "const': gives a type Python has no way to take yet.")

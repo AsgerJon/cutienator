@@ -15,12 +15,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QDBusArgumentPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QMetaType, QVariant
 else:
@@ -29,6 +31,10 @@ else:
   #  see 'WAIT'.
   QMetaType = WAIT['QMetaType']
   QVariant = WAIT['QVariant']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDBusMarshaller(QDBusArgumentPrivate):
@@ -45,7 +51,15 @@ class QDBusMarshaller(QDBusArgumentPrivate):
   Every function of Qt's QDBusMarshaller that has a ritual and that Python
   can call so far, 3 names in all: 'error', 'appendRegisteredType',
   'unregisteredTypeError'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QDBusMarshaller that Python can read are attributes, 5 in all: 'parent',
+  'ba', 'errorString', 'ok', 'skipSignature'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member char QDBusMarshaller::closeCode': gives a
+    single letter as C has it.
 
   What has no ritual
   ------------------
@@ -91,6 +105,16 @@ class QDBusMarshaller(QDBusArgumentPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusMarshaller, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  parent = Field()
+  ba = Field()
+  errorString = Field()
+  ok = Field()
+  skipSignature = Field()
 
   #  Virtual Variables
 
@@ -98,9 +122,112 @@ class QDBusMarshaller(QDBusArgumentPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @parent.GET
+  def _getParent(self) -> Optional[QDBusMarshaller]:
+    """
+    Reads Qt's data member 'QDBusMarshaller * QDBusMarshaller::parent'.
+    """
+    #  reads the data member QDBusMarshaller * QDBusMarshaller::parent
+    address = self.uglySide.call('ritual_get_15QDBusMarshaller6parent')
+    return QDBusMarshaller._cuteAt(address)
+
+  @ba.GET
+  def _getBa(self) -> Optional[QByteArray]:
+    """
+    Reads Qt's data member 'QByteArray * QDBusMarshaller::ba'.
+    """
+    #  reads the data member QByteArray * QDBusMarshaller::ba
+    address = self.uglySide.call('ritual_get_15QDBusMarshaller2ba')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteAt(address)
+
+  @errorString.GET
+  def _getErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusMarshaller::errorString'.
+    """
+    #  reads the data member QString QDBusMarshaller::errorString
+    return self.uglySide.call('ritual_get_15QDBusMarshaller11errorString')
+
+  @ok.GET
+  def _getOk(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDBusMarshaller::ok'.
+    """
+    #  reads the data member bool QDBusMarshaller::ok
+    return self.uglySide.call('ritual_get_15QDBusMarshaller2ok')
+
+  @skipSignature.GET
+  def _getSkipSignature(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDBusMarshaller::skipSignature'.
+    """
+    #  reads the data member bool QDBusMarshaller::skipSignature
+    return self.uglySide.call('ritual_get_15QDBusMarshaller13skipSignature')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parent.SET
+  def _setParent(self, value: QDBusMarshaller) -> None:
+    """
+    Writes Qt's data member 'QDBusMarshaller * QDBusMarshaller::parent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QDBusMarshaller, NoneType)):
+      raise TypeException('parent', value, QDBusMarshaller, NoneType)
+    #  writes the data member QDBusMarshaller * QDBusMarshaller::parent
+    self.uglySide.call(
+        'ritual_set_15QDBusMarshaller6parent', self._addressOf(value),
+    )
+
+  @ba.SET
+  def _setBa(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray * QDBusMarshaller::ba'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, (QByteArray, NoneType)):
+      raise TypeException('ba', value, QByteArray, NoneType)
+    #  writes the data member QByteArray * QDBusMarshaller::ba
+    self.uglySide.call(
+        'ritual_set_15QDBusMarshaller2ba', self._addressOf(value),
+    )
+
+  @errorString.SET
+  def _setErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusMarshaller::errorString'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString', value, str)
+    #  writes the data member QString QDBusMarshaller::errorString
+    self.uglySide.call('ritual_set_15QDBusMarshaller11errorString', value)
+
+  @ok.SET
+  def _setOk(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDBusMarshaller::ok'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ok', value, bool)
+    #  writes the data member bool QDBusMarshaller::ok
+    self.uglySide.call('ritual_set_15QDBusMarshaller2ok', value)
+
+  @skipSignature.SET
+  def _setSkipSignature(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDBusMarshaller::skipSignature'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('skipSignature', value, bool)
+    #  writes the data member bool QDBusMarshaller::skipSignature
+    self.uglySide.call('ritual_set_15QDBusMarshaller13skipSignature', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

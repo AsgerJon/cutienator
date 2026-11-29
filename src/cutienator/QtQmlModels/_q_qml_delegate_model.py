@@ -62,7 +62,7 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQmlDelegateModel that has a ritual and that Python
-  can call so far, 55 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 57 names in all: 'metaObject', 'tr', 'd_func',
   'classBegin', 'componentComplete', 'model', 'setModel', 'delegate',
   'setDelegate', 'rootIndex', 'setRootIndex', 'delegateModelAccess',
   'setDelegateModelAccess', 'modelIndex', 'parentModelIndex', 'count',
@@ -72,11 +72,12 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
   'items', 'persistedItems', 'parts', 'abstractItemModel', 'event',
   'qmlAttachedProperties', 'filterGroupChanged', 'defaultGroupsChanged',
   'rootIndexChanged', 'delegateChanged', 'delegateModelAccessChanged',
-  'modelChanged', '_q_itemsInserted', '_q_itemsRemoved', '_q_itemsMoved',
-  '_q_modelAboutToBeReset', '_q_rowsInserted', '_q_columnsInserted',
-  '_q_columnsRemoved', '_q_columnsMoved', '_q_rowsAboutToBeRemoved',
-  '_q_rowsRemoved', '_q_rowsMoved', '_q_layoutChanged', 'handleModelReset',
-  'isDescendantOf'. It can be made from Python, in 2 ways; see '__init__'.
+  'modelChanged', '_q_itemsChanged', '_q_itemsInserted', '_q_itemsRemoved',
+  '_q_itemsMoved', '_q_modelAboutToBeReset', '_q_rowsInserted',
+  '_q_columnsInserted', '_q_columnsRemoved', '_q_columnsMoved',
+  '_q_rowsAboutToBeRemoved', '_q_rowsRemoved', '_q_rowsMoved',
+  '_q_dataChanged', '_q_layoutChanged', 'handleModelReset', 'isDescendantOf'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,11 +95,6 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     never removes a C++ QQmlDelegateModel.
   - Qt's 'QQmlListProperty<QQmlDelegateModelGroup>
     QQmlDelegateModel::groups()': gives a type Python has no way to take yet.
-  - Qt's 'void QQmlDelegateModel::_q_itemsChanged(int index, int count, const
-    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
-  - Qt's 'void QQmlDelegateModel::_q_dataChanged(const QModelIndex &a0, const
-    QModelIndex &a1, const QList<int> &a2)': names 'QList<int>', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -120,9 +116,9 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlDelegateModel that has no cute function yet,
-    '_q_dataChanged', '_q_itemsChanged', 'applyDelegateChangeOnView',
-    'applyDelegateModelAccessChangeOnView', 'createForView', 'groups', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'applyDelegateChangeOnView', 'applyDelegateModelAccessChangeOnView',
+    'createForView', 'groups', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlDelegateModel, each a class in here as in
@@ -1148,6 +1144,41 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     #  void QQmlDelegateModel::modelChanged()
     self.uglySide.call('ritual_ZN17QQmlDelegateModel12modelChangedEv')
 
+  @overload(int, int, QList[int])
+  def _q_itemsChanged(
+      self,
+      index: int,
+      count: int,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlDelegateModel::_q_itemsChanged(int index, int count,
+    const QList<int> &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatemodel.html#_q_itemsChanged
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    count : int
+      Passed on as it is.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQmlDelegateModel::_q_itemsChanged(int index, int count, const
+    #      QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN17QQmlDelegateModel15_q_itemsChangedEiiRK5QListIiE',
+        index, count, self._valueOf(roles),
+    )
+
   @overload(int, int)
   def _q_itemsInserted(self, index: int, count: int) -> None:
     """
@@ -1492,6 +1523,44 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
         self._valueOf(destinationParent), destinationRow,
     )
 
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def _q_dataChanged(
+      self,
+      begin: QModelIndex,
+      end: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlDelegateModel::_q_dataChanged(const QModelIndex &a0,
+    const QModelIndex &a1, const QList<int> &a2)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatemodel.html#_q_dataChanged
+
+    Parameters
+    ----------
+
+    begin : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    end : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQmlDelegateModel::_q_dataChanged(const QModelIndex &a0, const
+    #      QModelIndex &a1, const QList<int> &a2)
+    self.uglySide.call(
+        'ritual_ZN17QQmlDelegateModel14_q_dataChangedERK11QModelIndexS2_RK5'
+        'QListIiE',
+        self._valueOf(begin), self._valueOf(end), self._valueOf(roles),
+    )
+
   @overload(
       QList[QPersistentModelIndex], QAbstractItemModel.LayoutChangeHint,
   )
@@ -1537,31 +1606,6 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     """
     #  void QQmlDelegateModel::handleModelReset()
     self.uglySide.call('ritual_ZN17QQmlDelegateModel16handleModelResetEv')
-
-  @staticmethod
-  def _q_dataChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlDelegateModel::_q_dataChanged(const QModelIndex &a0, const
-    QModelIndex &a1, const QList<int> &a2)': names 'QList<int>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateModel._q_dataChanged' has no cute function yet. Qt's "
-        "'void QQmlDelegateModel::_q_dataChanged(const QModelIndex &a0, "
-        "const QModelIndex &a1, const QList<int> &a2)': names 'QList<int>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def _q_itemsChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlDelegateModel::_q_itemsChanged(int index, int count, const
-    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDelegateModel._q_itemsChanged' has no cute function yet. Qt's "
-        "'void QQmlDelegateModel::_q_itemsChanged(int index, int count, "
-        "const QList<int> &roles)': names 'QList<int>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def applyDelegateChangeOnView(*__, **_) -> Never:

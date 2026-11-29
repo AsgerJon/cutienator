@@ -20,6 +20,12 @@
     ],
     "ritual_own_ZN13Qt3DAnimation9Animation5Clock16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation5Clock14m_playbackRate": [
+      "double", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation5Clock14m_playbackRate": [
+      "nothing", "address", "double"
     ]
   }
 }

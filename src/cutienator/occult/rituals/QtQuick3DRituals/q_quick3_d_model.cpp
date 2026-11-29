@@ -1064,3 +1064,439 @@ void ritual_drop_QQuick3DModel__QQmlListProperty_QQuick3DMorphTarget(
     QQmlListProperty<QQuick3DMorphTarget> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dmorphtarget_p.h>
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QUrl QQuick3DModel::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_13QQuick3DModel8m_source(QQuick3DModel *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QQuick3DModel::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel8m_source(
+    QQuick3DModel *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member quint32 QQuick3DModel::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_13QQuick3DModel17m_dirtyAttributes(QQuick3DModel *self) {
+  return self->m_dirtyAttributes;
+}
+
+//  writes the data member quint32 QQuick3DModel::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel17m_dirtyAttributes(
+    QQuick3DModel *self,
+    quint32 value) {
+  self->m_dirtyAttributes = value;
+}
+
+//  reads the data member QVector<QQuick3DMorphTarget *>
+//      QQuick3DModel::m_morphTargets
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DMorphTarget *> *ritual_get_13QQuick3DModel14m_morphTargets(
+    QQuick3DModel *self) {
+  return &self->m_morphTargets;
+}
+
+//  writes the data member QVector<QQuick3DMorphTarget *>
+//      QQuick3DModel::m_morphTargets
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel14m_morphTargets(
+    QQuick3DModel *self,
+    const QList<QQuick3DMorphTarget *> *value) {
+  self->m_morphTargets = *value;
+}
+
+//  reads the data member QQuick3DGeometry * QQuick3DModel::m_geometry
+extern "C" Q_DECL_EXPORT
+QQuick3DGeometry *ritual_get_13QQuick3DModel10m_geometry(
+    QQuick3DModel *self) {
+  return self->m_geometry;
+}
+
+//  writes the data member QQuick3DGeometry * QQuick3DModel::m_geometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel10m_geometry(
+    QQuick3DModel *self,
+    QQuick3DGeometry *value) {
+  self->m_geometry = value;
+}
+
+//  reads the data member QQuick3DBounds3 QQuick3DModel::m_bounds
+extern "C" Q_DECL_EXPORT
+QQuick3DBounds3 *ritual_get_13QQuick3DModel8m_bounds(QQuick3DModel *self) {
+  return &self->m_bounds;
+}
+
+//  writes the data member QQuick3DBounds3 QQuick3DModel::m_bounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel8m_bounds(
+    QQuick3DModel *self,
+    const QQuick3DBounds3 *value) {
+  self->m_bounds = *value;
+}
+
+//  reads the data member QQuick3DSkeleton * QQuick3DModel::m_skeleton
+extern "C" Q_DECL_EXPORT
+QQuick3DSkeleton *ritual_get_13QQuick3DModel10m_skeleton(
+    QQuick3DModel *self) {
+  return self->m_skeleton;
+}
+
+//  writes the data member QQuick3DSkeleton * QQuick3DModel::m_skeleton
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel10m_skeleton(
+    QQuick3DModel *self,
+    QQuick3DSkeleton *value) {
+  self->m_skeleton = value;
+}
+
+//  reads the data member QList<QMatrix4x4> QQuick3DModel::m_inverseBindPoses
+extern "C" Q_DECL_EXPORT
+QList<QMatrix4x4> *ritual_get_13QQuick3DModel18m_inverseBindPoses(
+    QQuick3DModel *self) {
+  return &self->m_inverseBindPoses;
+}
+
+//  writes the data member QList<QMatrix4x4>
+//      QQuick3DModel::m_inverseBindPoses
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel18m_inverseBindPoses(
+    QQuick3DModel *self,
+    const QList<QMatrix4x4> *value) {
+  self->m_inverseBindPoses = *value;
+}
+
+//  reads the data member QQuick3DInstancing * QQuick3DModel::m_instancing
+extern "C" Q_DECL_EXPORT
+QQuick3DInstancing *ritual_get_13QQuick3DModel12m_instancing(
+    QQuick3DModel *self) {
+  return self->m_instancing;
+}
+
+//  writes the data member QQuick3DInstancing * QQuick3DModel::m_instancing
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel12m_instancing(
+    QQuick3DModel *self,
+    QQuick3DInstancing *value) {
+  self->m_instancing = value;
+}
+
+//  reads the data member QQuick3DNode * QQuick3DModel::m_instanceRoot
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_13QQuick3DModel14m_instanceRoot(
+    QQuick3DModel *self) {
+  return self->m_instanceRoot;
+}
+
+//  writes the data member QQuick3DNode * QQuick3DModel::m_instanceRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel14m_instanceRoot(
+    QQuick3DModel *self,
+    QQuick3DNode *value) {
+  self->m_instanceRoot = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuick3DModel::m_geometryConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_13QQuick3DModel20m_geometryConnection(
+    QQuick3DModel *self) {
+  return &self->m_geometryConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuick3DModel::m_geometryConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel20m_geometryConnection(
+    QQuick3DModel *self,
+    const QMetaObject::Connection *value) {
+  self->m_geometryConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuick3DModel::m_instancingConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_13QQuick3DModel22m_instancingConnection(
+    QQuick3DModel *self) {
+  return &self->m_instancingConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuick3DModel::m_instancingConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel22m_instancingConnection(
+    QQuick3DModel *self,
+    const QMetaObject::Connection *value) {
+  self->m_instancingConnection = *value;
+}
+
+//  reads the data member float QQuick3DModel::m_depthBias
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QQuick3DModel11m_depthBias(QQuick3DModel *self) {
+  return self->m_depthBias;
+}
+
+//  writes the data member float QQuick3DModel::m_depthBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel11m_depthBias(
+    QQuick3DModel *self,
+    float value) {
+  self->m_depthBias = value;
+}
+
+//  reads the data member bool QQuick3DModel::m_castsShadows
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQuick3DModel14m_castsShadows(QQuick3DModel *self) {
+  return self->m_castsShadows;
+}
+
+//  writes the data member bool QQuick3DModel::m_castsShadows
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel14m_castsShadows(
+    QQuick3DModel *self,
+    bool value) {
+  self->m_castsShadows = value;
+}
+
+//  reads the data member bool QQuick3DModel::m_receivesShadows
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQuick3DModel17m_receivesShadows(QQuick3DModel *self) {
+  return self->m_receivesShadows;
+}
+
+//  writes the data member bool QQuick3DModel::m_receivesShadows
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel17m_receivesShadows(
+    QQuick3DModel *self,
+    bool value) {
+  self->m_receivesShadows = value;
+}
+
+//  reads the data member bool QQuick3DModel::m_pickable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQuick3DModel10m_pickable(QQuick3DModel *self) {
+  return self->m_pickable;
+}
+
+//  writes the data member bool QQuick3DModel::m_pickable
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel10m_pickable(
+    QQuick3DModel *self,
+    bool value) {
+  self->m_pickable = value;
+}
+
+//  reads the data member bool QQuick3DModel::m_receivesReflections
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQuick3DModel21m_receivesReflections(QQuick3DModel *self) {
+  return self->m_receivesReflections;
+}
+
+//  writes the data member bool QQuick3DModel::m_receivesReflections
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel21m_receivesReflections(
+    QQuick3DModel *self,
+    bool value) {
+  self->m_receivesReflections = value;
+}
+
+//  reads the data member bool QQuick3DModel::m_castsReflections
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQuick3DModel18m_castsReflections(QQuick3DModel *self) {
+  return self->m_castsReflections;
+}
+
+//  writes the data member bool QQuick3DModel::m_castsReflections
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel18m_castsReflections(
+    QQuick3DModel *self,
+    bool value) {
+  self->m_castsReflections = value;
+}
+
+//  reads the data member bool QQuick3DModel::m_usedInBakedLighting
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQuick3DModel21m_usedInBakedLighting(QQuick3DModel *self) {
+  return self->m_usedInBakedLighting;
+}
+
+//  writes the data member bool QQuick3DModel::m_usedInBakedLighting
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel21m_usedInBakedLighting(
+    QQuick3DModel *self,
+    bool value) {
+  self->m_usedInBakedLighting = value;
+}
+
+//  reads the data member int QQuick3DModel::m_lightmapBaseResolution
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QQuick3DModel24m_lightmapBaseResolution(
+    QQuick3DModel *self) {
+  return self->m_lightmapBaseResolution;
+}
+
+//  writes the data member int QQuick3DModel::m_lightmapBaseResolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel24m_lightmapBaseResolution(
+    QQuick3DModel *self,
+    int value) {
+  self->m_lightmapBaseResolution = value;
+}
+
+//  reads the data member QQuick3DBakedLightmap *
+//      QQuick3DModel::m_bakedLightmap
+extern "C" Q_DECL_EXPORT
+QQuick3DBakedLightmap *ritual_get_13QQuick3DModel15m_bakedLightmap(
+    QQuick3DModel *self) {
+  return self->m_bakedLightmap;
+}
+
+//  writes the data member QQuick3DBakedLightmap *
+//      QQuick3DModel::m_bakedLightmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel15m_bakedLightmap(
+    QQuick3DModel *self,
+    QQuick3DBakedLightmap *value) {
+  self->m_bakedLightmap = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuick3DModel::m_bakedLightmapSignalConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_13QQuick3DModel31m_bakedLightmapSignalConnection(
+    QQuick3DModel *self) {
+  return &self->m_bakedLightmapSignalConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuick3DModel::m_bakedLightmapSignalConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel31m_bakedLightmapSignalConnection(
+    QQuick3DModel *self,
+    const QMetaObject::Connection *value) {
+  self->m_bakedLightmapSignalConnection = *value;
+}
+
+//  reads the data member QQuick3DSkin * QQuick3DModel::m_skin
+extern "C" Q_DECL_EXPORT
+QQuick3DSkin *ritual_get_13QQuick3DModel6m_skin(QQuick3DModel *self) {
+  return self->m_skin;
+}
+
+//  writes the data member QQuick3DSkin * QQuick3DModel::m_skin
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel6m_skin(
+    QQuick3DModel *self,
+    QQuick3DSkin *value) {
+  self->m_skin = value;
+}
+
+//  reads the data member float QQuick3DModel::m_instancingLodMin
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QQuick3DModel18m_instancingLodMin(QQuick3DModel *self) {
+  return self->m_instancingLodMin;
+}
+
+//  writes the data member float QQuick3DModel::m_instancingLodMin
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel18m_instancingLodMin(
+    QQuick3DModel *self,
+    float value) {
+  self->m_instancingLodMin = value;
+}
+
+//  reads the data member float QQuick3DModel::m_instancingLodMax
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QQuick3DModel18m_instancingLodMax(QQuick3DModel *self) {
+  return self->m_instancingLodMax;
+}
+
+//  writes the data member float QQuick3DModel::m_instancingLodMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel18m_instancingLodMax(
+    QQuick3DModel *self,
+    float value) {
+  self->m_instancingLodMax = value;
+}
+
+//  reads the data member float QQuick3DModel::m_instancingLodFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QQuick3DModel21m_instancingLodFactor(
+    QQuick3DModel *self) {
+  return self->m_instancingLodFactor;
+}
+
+//  writes the data member float QQuick3DModel::m_instancingLodFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel21m_instancingLodFactor(
+    QQuick3DModel *self,
+    float value) {
+  self->m_instancingLodFactor = value;
+}
+
+//  reads the data member float QQuick3DModel::m_levelOfDetailBias
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QQuick3DModel19m_levelOfDetailBias(QQuick3DModel *self) {
+  return self->m_levelOfDetailBias;
+}
+
+//  writes the data member float QQuick3DModel::m_levelOfDetailBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel19m_levelOfDetailBias(
+    QQuick3DModel *self,
+    float value) {
+  self->m_levelOfDetailBias = value;
+}
+
+//  reads the data member float QQuick3DModel::m_texelsPerUnit
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QQuick3DModel15m_texelsPerUnit(QQuick3DModel *self) {
+  return self->m_texelsPerUnit;
+}
+
+//  writes the data member float QQuick3DModel::m_texelsPerUnit
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel15m_texelsPerUnit(
+    QQuick3DModel *self,
+    float value) {
+  self->m_texelsPerUnit = value;
+}
+
+//  reads the data member bool QQuick3DModel::m_motionVectorEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQuick3DModel21m_motionVectorEnabled(QQuick3DModel *self) {
+  return self->m_motionVectorEnabled;
+}
+
+//  writes the data member bool QQuick3DModel::m_motionVectorEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel21m_motionVectorEnabled(
+    QQuick3DModel *self,
+    bool value) {
+  self->m_motionVectorEnabled = value;
+}
+
+//  reads the data member float QQuick3DModel::m_motionVectorScale
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QQuick3DModel19m_motionVectorScale(QQuick3DModel *self) {
+  return self->m_motionVectorScale;
+}
+
+//  writes the data member float QQuick3DModel::m_motionVectorScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuick3DModel19m_motionVectorScale(
+    QQuick3DModel *self,
+    float value) {
+  self->m_motionVectorScale = value;
+}

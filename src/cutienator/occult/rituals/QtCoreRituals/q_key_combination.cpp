@@ -117,3 +117,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QKeyCombination(QList<QKeyCombination> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QKeyCombination::QKeyCombination(const QKeyCombination &other)
+extern "C" Q_DECL_EXPORT
+QKeyCombination *ritual_ZN15QKeyCombinationC1ERKS_(
+    const QKeyCombination *other) {
+  return new QKeyCombination(*other);
+}
+
+//  reads the data member int QKeyCombination::combination
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QKeyCombination11combination(QKeyCombination *self) {
+  return self->combination;
+}
+
+//  writes the data member int QKeyCombination::combination
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QKeyCombination11combination(
+    QKeyCombination *self,
+    int value) {
+  self->combination = value;
+}

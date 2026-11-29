@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QList, QObject
 from ..QtGui import QClipboard, QInputControl, QTextLine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -95,7 +97,16 @@ class QWidgetLineControl(QInputControl):
   'textChanged', 'textEdited', 'resetInputContext', 'updateMicroFocus',
   'accepted', 'editingFinished', 'updateNeeded', 'inputRejected',
   'timerEvent', '_q_deleteSelected'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QWidgetLineControl that Python can
+  read are attributes, 33 in all: 'm_text', 'm_palette', 'm_cursor',
+  'm_preeditCursor', 'm_cursorWidth', 'm_layoutDirection', 'm_hideCursor',
+  'm_separator', 'm_readOnly', 'm_dragEnabled', 'm_echoMode', 'm_textDirty',
+  'm_selDirty', 'm_validInput', 'm_blinkStatus', 'm_blinkEnabled',
+  'm_ascent', 'm_maxLength', 'm_lastCursorPos', 'm_transactions',
+  'm_tripleClick', 'm_cancelText', 'm_inputMask', 'm_blank',
+  'm_modifiedState', 'm_undoState', 'm_selstart', 'm_selend',
+  'm_passwordEchoEditing', 'm_passwordCharacter', 'm_passwordMaskDelay',
+  'm_keyboardScheme', 'm_accessibleObject'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -218,12 +229,378 @@ class QWidgetLineControl(QInputControl):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWidgetLineControl, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_text = Field()
+  m_palette = Field()
+  m_cursor = Field()
+  m_preeditCursor = Field()
+  m_cursorWidth = Field()
+  m_layoutDirection = Field()
+  m_hideCursor = Field()
+  m_separator = Field()
+  m_readOnly = Field()
+  m_dragEnabled = Field()
+  m_echoMode = Field()
+  m_textDirty = Field()
+  m_selDirty = Field()
+  m_validInput = Field()
+  m_blinkStatus = Field()
+  m_blinkEnabled = Field()
+  m_ascent = Field()
+  m_maxLength = Field()
+  m_lastCursorPos = Field()
+  m_transactions = Field()
+  m_tripleClick = Field()
+  m_cancelText = Field()
+  m_inputMask = Field()
+  m_blank = Field()
+  m_modifiedState = Field()
+  m_undoState = Field()
+  m_selstart = Field()
+  m_selend = Field()
+  m_passwordEchoEditing = Field()
+  m_passwordCharacter = Field()
+  m_passwordMaskDelay = Field()
+  m_keyboardScheme = Field()
+  m_accessibleObject = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString QWidgetLineControl::m_text'.
+    """
+    #  reads the data member QString QWidgetLineControl::m_text
+    return self.uglySide.call('ritual_get_18QWidgetLineControl6m_text')
+
+  @m_palette.GET
+  def _getM_palette(self) -> QPalette:
+    """
+    Reads Qt's data member 'QPalette QWidgetLineControl::m_palette' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QWidgetLineControl. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPalette QWidgetLineControl::m_palette
+    address = self.uglySide.call('ritual_get_18QWidgetLineControl9m_palette')
+    from ..QtGui import QPalette
+    return QPalette._cuteInside(address, self)
+
+  @m_cursor.GET
+  def _getM_cursor(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetLineControl::m_cursor'.
+    """
+    #  reads the data member int QWidgetLineControl::m_cursor
+    return self.uglySide.call('ritual_get_18QWidgetLineControl8m_cursor')
+
+  @m_preeditCursor.GET
+  def _getM_preeditCursor(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetLineControl::m_preeditCursor'.
+    """
+    #  reads the data member int QWidgetLineControl::m_preeditCursor
+    return self.uglySide.call(
+        'ritual_get_18QWidgetLineControl15m_preeditCursor',
+    )
+
+  @m_cursorWidth.GET
+  def _getM_cursorWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetLineControl::m_cursorWidth'.
+    """
+    #  reads the data member int QWidgetLineControl::m_cursorWidth
+    return self.uglySide.call(
+        'ritual_get_18QWidgetLineControl13m_cursorWidth',
+    )
+
+  @m_layoutDirection.GET
+  def _getM_layoutDirection(self) -> Qt.LayoutDirection:
+    """
+    Reads Qt's data member 'Qt::LayoutDirection
+    QWidgetLineControl::m_layoutDirection'.
+    """
+    #  reads the data member Qt::LayoutDirection
+    #      QWidgetLineControl::m_layoutDirection
+    return Qt.LayoutDirection(self.uglySide.call(
+        'ritual_get_18QWidgetLineControl17m_layoutDirection',
+    ))
+
+  @m_hideCursor.GET
+  def _getM_hideCursor(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetLineControl::m_hideCursor'.
+    """
+    #  reads the data member uint QWidgetLineControl::m_hideCursor
+    return self.uglySide.call(
+        'ritual_get_18QWidgetLineControl12m_hideCursor',
+    )
+
+  @m_separator.GET
+  def _getM_separator(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetLineControl::m_separator'.
+    """
+    #  reads the data member uint QWidgetLineControl::m_separator
+    return self.uglySide.call('ritual_get_18QWidgetLineControl11m_separator')
+
+  @m_readOnly.GET
+  def _getM_readOnly(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetLineControl::m_readOnly'.
+    """
+    #  reads the data member uint QWidgetLineControl::m_readOnly
+    return self.uglySide.call('ritual_get_18QWidgetLineControl10m_readOnly')
+
+  @m_dragEnabled.GET
+  def _getM_dragEnabled(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetLineControl::m_dragEnabled'.
+    """
+    #  reads the data member uint QWidgetLineControl::m_dragEnabled
+    return self.uglySide.call(
+        'ritual_get_18QWidgetLineControl13m_dragEnabled',
+    )
+
+  @m_echoMode.GET
+  def _getM_echoMode(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetLineControl::m_echoMode'.
+    """
+    #  reads the data member uint QWidgetLineControl::m_echoMode
+    return self.uglySide.call('ritual_get_18QWidgetLineControl10m_echoMode')
+
+  @m_textDirty.GET
+  def _getM_textDirty(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetLineControl::m_textDirty'.
+    """
+    #  reads the data member uint QWidgetLineControl::m_textDirty
+    return self.uglySide.call('ritual_get_18QWidgetLineControl11m_textDirty')
+
+  @m_selDirty.GET
+  def _getM_selDirty(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetLineControl::m_selDirty'.
+    """
+    #  reads the data member uint QWidgetLineControl::m_selDirty
+    return self.uglySide.call('ritual_get_18QWidgetLineControl10m_selDirty')
+
+  @m_validInput.GET
+  def _getM_validInput(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetLineControl::m_validInput'.
+    """
+    #  reads the data member uint QWidgetLineControl::m_validInput
+    return self.uglySide.call(
+        'ritual_get_18QWidgetLineControl12m_validInput',
+    )
+
+  @m_blinkStatus.GET
+  def _getM_blinkStatus(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetLineControl::m_blinkStatus'.
+    """
+    #  reads the data member uint QWidgetLineControl::m_blinkStatus
+    return self.uglySide.call(
+        'ritual_get_18QWidgetLineControl13m_blinkStatus',
+    )
+
+  @m_blinkEnabled.GET
+  def _getM_blinkEnabled(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetLineControl::m_blinkEnabled'.
+    """
+    #  reads the data member uint QWidgetLineControl::m_blinkEnabled
+    return self.uglySide.call(
+        'ritual_get_18QWidgetLineControl14m_blinkEnabled',
+    )
+
+  @m_ascent.GET
+  def _getM_ascent(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetLineControl::m_ascent'.
+    """
+    #  reads the data member int QWidgetLineControl::m_ascent
+    return self.uglySide.call('ritual_get_18QWidgetLineControl8m_ascent')
+
+  @m_maxLength.GET
+  def _getM_maxLength(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetLineControl::m_maxLength'.
+    """
+    #  reads the data member int QWidgetLineControl::m_maxLength
+    return self.uglySide.call('ritual_get_18QWidgetLineControl11m_maxLength')
+
+  @m_lastCursorPos.GET
+  def _getM_lastCursorPos(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetLineControl::m_lastCursorPos'.
+    """
+    #  reads the data member int QWidgetLineControl::m_lastCursorPos
+    return self.uglySide.call(
+        'ritual_get_18QWidgetLineControl15m_lastCursorPos',
+    )
+
+  @m_transactions.GET
+  def _getM_transactions(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QWidgetLineControl::m_transactions' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWidgetLineControl. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QWidgetLineControl::m_transactions
+    address = self.uglySide.call(
+        'ritual_get_18QWidgetLineControl14m_transactions',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_tripleClick.GET
+  def _getM_tripleClick(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QWidgetLineControl::m_tripleClick' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWidgetLineControl. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint QWidgetLineControl::m_tripleClick
+    address = self.uglySide.call(
+        'ritual_get_18QWidgetLineControl13m_tripleClick',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_cancelText.GET
+  def _getM_cancelText(self) -> str:
+    """
+    Reads Qt's data member 'QString QWidgetLineControl::m_cancelText'.
+    """
+    #  reads the data member QString QWidgetLineControl::m_cancelText
+    return self.uglySide.call(
+        'ritual_get_18QWidgetLineControl12m_cancelText',
+    )
+
+  @m_inputMask.GET
+  def _getM_inputMask(self) -> str:
+    """
+    Reads Qt's data member 'QString QWidgetLineControl::m_inputMask'.
+    """
+    #  reads the data member QString QWidgetLineControl::m_inputMask
+    return self.uglySide.call('ritual_get_18QWidgetLineControl11m_inputMask')
+
+  @m_blank.GET
+  def _getM_blank(self) -> QChar:
+    """
+    Reads Qt's data member 'QChar QWidgetLineControl::m_blank' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QWidgetLineControl. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QChar QWidgetLineControl::m_blank
+    address = self.uglySide.call('ritual_get_18QWidgetLineControl7m_blank')
+    from ..QtCore import QChar
+    return QChar._cuteInside(address, self)
+
+  @m_modifiedState.GET
+  def _getM_modifiedState(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetLineControl::m_modifiedState'.
+    """
+    #  reads the data member int QWidgetLineControl::m_modifiedState
+    return self.uglySide.call(
+        'ritual_get_18QWidgetLineControl15m_modifiedState',
+    )
+
+  @m_undoState.GET
+  def _getM_undoState(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetLineControl::m_undoState'.
+    """
+    #  reads the data member int QWidgetLineControl::m_undoState
+    return self.uglySide.call('ritual_get_18QWidgetLineControl11m_undoState')
+
+  @m_selstart.GET
+  def _getM_selstart(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetLineControl::m_selstart'.
+    """
+    #  reads the data member int QWidgetLineControl::m_selstart
+    return self.uglySide.call('ritual_get_18QWidgetLineControl10m_selstart')
+
+  @m_selend.GET
+  def _getM_selend(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetLineControl::m_selend'.
+    """
+    #  reads the data member int QWidgetLineControl::m_selend
+    return self.uglySide.call('ritual_get_18QWidgetLineControl8m_selend')
+
+  @m_passwordEchoEditing.GET
+  def _getM_passwordEchoEditing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWidgetLineControl::m_passwordEchoEditing'.
+    """
+    #  reads the data member bool QWidgetLineControl::m_passwordEchoEditing
+    return self.uglySide.call(
+        'ritual_get_18QWidgetLineControl21m_passwordEchoEditing',
+    )
+
+  @m_passwordCharacter.GET
+  def _getM_passwordCharacter(self) -> QChar:
+    """
+    Reads Qt's data member 'QChar QWidgetLineControl::m_passwordCharacter' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWidgetLineControl. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QChar QWidgetLineControl::m_passwordCharacter
+    address = self.uglySide.call(
+        'ritual_get_18QWidgetLineControl19m_passwordCharacter',
+    )
+    from ..QtCore import QChar
+    return QChar._cuteInside(address, self)
+
+  @m_passwordMaskDelay.GET
+  def _getM_passwordMaskDelay(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetLineControl::m_passwordMaskDelay'.
+    """
+    #  reads the data member int QWidgetLineControl::m_passwordMaskDelay
+    return self.uglySide.call(
+        'ritual_get_18QWidgetLineControl19m_passwordMaskDelay',
+    )
+
+  @m_keyboardScheme.GET
+  def _getM_keyboardScheme(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetLineControl::m_keyboardScheme'.
+    """
+    #  reads the data member int QWidgetLineControl::m_keyboardScheme
+    return self.uglySide.call(
+        'ritual_get_18QWidgetLineControl16m_keyboardScheme',
+    )
+
+  @m_accessibleObject.GET
+  def _getM_accessibleObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    QWidgetLineControl::m_accessibleObject'.
+    """
+    #  reads the data member QObject * QWidgetLineControl::m_accessibleObject
+    address = self.uglySide.call(
+        'ritual_get_18QWidgetLineControl18m_accessibleObject',
+    )
+    return QObject._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -1158,6 +1535,423 @@ class QWidgetLineControl(QInputControl):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWidgetLineControl::m_text'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString QWidgetLineControl::m_text
+    self.uglySide.call('ritual_set_18QWidgetLineControl6m_text', value)
+
+  @m_palette.SET
+  def _setM_palette(self, value: QPalette) -> None:
+    """
+    Writes Qt's data member 'QPalette QWidgetLineControl::m_palette'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPalette
+    if not isinstance(value, QPalette):
+      raise TypeException('m_palette', value, QPalette)
+    #  writes the data member QPalette QWidgetLineControl::m_palette
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl9m_palette', self._valueOf(value),
+    )
+
+  @m_cursor.SET
+  def _setM_cursor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetLineControl::m_cursor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cursor', value, int)
+    #  writes the data member int QWidgetLineControl::m_cursor
+    self.uglySide.call('ritual_set_18QWidgetLineControl8m_cursor', value)
+
+  @m_preeditCursor.SET
+  def _setM_preeditCursor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetLineControl::m_preeditCursor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_preeditCursor', value, int)
+    #  writes the data member int QWidgetLineControl::m_preeditCursor
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl15m_preeditCursor', value,
+    )
+
+  @m_cursorWidth.SET
+  def _setM_cursorWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetLineControl::m_cursorWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cursorWidth', value, int)
+    #  writes the data member int QWidgetLineControl::m_cursorWidth
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl13m_cursorWidth', value,
+    )
+
+  @m_layoutDirection.SET
+  def _setM_layoutDirection(self, value: Qt.LayoutDirection) -> None:
+    """
+    Writes Qt's data member 'Qt::LayoutDirection
+    QWidgetLineControl::m_layoutDirection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.LayoutDirection):
+      raise TypeException('m_layoutDirection', value, Qt.LayoutDirection)
+    #  writes the data member Qt::LayoutDirection
+    #      QWidgetLineControl::m_layoutDirection
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl17m_layoutDirection', value.value,
+    )
+
+  @m_hideCursor.SET
+  def _setM_hideCursor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetLineControl::m_hideCursor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hideCursor', value, int)
+    #  writes the data member uint QWidgetLineControl::m_hideCursor
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl12m_hideCursor', value,
+    )
+
+  @m_separator.SET
+  def _setM_separator(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetLineControl::m_separator'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_separator', value, int)
+    #  writes the data member uint QWidgetLineControl::m_separator
+    self.uglySide.call('ritual_set_18QWidgetLineControl11m_separator', value)
+
+  @m_readOnly.SET
+  def _setM_readOnly(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetLineControl::m_readOnly'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_readOnly', value, int)
+    #  writes the data member uint QWidgetLineControl::m_readOnly
+    self.uglySide.call('ritual_set_18QWidgetLineControl10m_readOnly', value)
+
+  @m_dragEnabled.SET
+  def _setM_dragEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetLineControl::m_dragEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dragEnabled', value, int)
+    #  writes the data member uint QWidgetLineControl::m_dragEnabled
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl13m_dragEnabled', value,
+    )
+
+  @m_echoMode.SET
+  def _setM_echoMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetLineControl::m_echoMode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_echoMode', value, int)
+    #  writes the data member uint QWidgetLineControl::m_echoMode
+    self.uglySide.call('ritual_set_18QWidgetLineControl10m_echoMode', value)
+
+  @m_textDirty.SET
+  def _setM_textDirty(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetLineControl::m_textDirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_textDirty', value, int)
+    #  writes the data member uint QWidgetLineControl::m_textDirty
+    self.uglySide.call('ritual_set_18QWidgetLineControl11m_textDirty', value)
+
+  @m_selDirty.SET
+  def _setM_selDirty(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetLineControl::m_selDirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selDirty', value, int)
+    #  writes the data member uint QWidgetLineControl::m_selDirty
+    self.uglySide.call('ritual_set_18QWidgetLineControl10m_selDirty', value)
+
+  @m_validInput.SET
+  def _setM_validInput(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetLineControl::m_validInput'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_validInput', value, int)
+    #  writes the data member uint QWidgetLineControl::m_validInput
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl12m_validInput', value,
+    )
+
+  @m_blinkStatus.SET
+  def _setM_blinkStatus(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetLineControl::m_blinkStatus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_blinkStatus', value, int)
+    #  writes the data member uint QWidgetLineControl::m_blinkStatus
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl13m_blinkStatus', value,
+    )
+
+  @m_blinkEnabled.SET
+  def _setM_blinkEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetLineControl::m_blinkEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_blinkEnabled', value, int)
+    #  writes the data member uint QWidgetLineControl::m_blinkEnabled
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl14m_blinkEnabled', value,
+    )
+
+  @m_ascent.SET
+  def _setM_ascent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetLineControl::m_ascent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_ascent', value, int)
+    #  writes the data member int QWidgetLineControl::m_ascent
+    self.uglySide.call('ritual_set_18QWidgetLineControl8m_ascent', value)
+
+  @m_maxLength.SET
+  def _setM_maxLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetLineControl::m_maxLength'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxLength', value, int)
+    #  writes the data member int QWidgetLineControl::m_maxLength
+    self.uglySide.call('ritual_set_18QWidgetLineControl11m_maxLength', value)
+
+  @m_lastCursorPos.SET
+  def _setM_lastCursorPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetLineControl::m_lastCursorPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastCursorPos', value, int)
+    #  writes the data member int QWidgetLineControl::m_lastCursorPos
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl15m_lastCursorPos', value,
+    )
+
+  @m_transactions.SET
+  def _setM_transactions(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QWidgetLineControl::m_transactions'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_transactions', value, QList[int])
+    #  writes the data member QList<int> QWidgetLineControl::m_transactions
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl14m_transactions',
+        self._valueOf(value),
+    )
+
+  @m_tripleClick.SET
+  def _setM_tripleClick(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QWidgetLineControl::m_tripleClick'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_tripleClick', value, QPoint)
+    #  writes the data member QPoint QWidgetLineControl::m_tripleClick
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl13m_tripleClick',
+        self._valueOf(value),
+    )
+
+  @m_cancelText.SET
+  def _setM_cancelText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWidgetLineControl::m_cancelText'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_cancelText', value, str)
+    #  writes the data member QString QWidgetLineControl::m_cancelText
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl12m_cancelText', value,
+    )
+
+  @m_inputMask.SET
+  def _setM_inputMask(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWidgetLineControl::m_inputMask'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_inputMask', value, str)
+    #  writes the data member QString QWidgetLineControl::m_inputMask
+    self.uglySide.call('ritual_set_18QWidgetLineControl11m_inputMask', value)
+
+  @m_blank.SET
+  def _setM_blank(self, value: QChar) -> None:
+    """
+    Writes Qt's data member 'QChar QWidgetLineControl::m_blank'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QChar
+    if not isinstance(value, QChar):
+      raise TypeException('m_blank', value, QChar)
+    #  writes the data member QChar QWidgetLineControl::m_blank
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl7m_blank', self._valueOf(value),
+    )
+
+  @m_modifiedState.SET
+  def _setM_modifiedState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetLineControl::m_modifiedState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_modifiedState', value, int)
+    #  writes the data member int QWidgetLineControl::m_modifiedState
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl15m_modifiedState', value,
+    )
+
+  @m_undoState.SET
+  def _setM_undoState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetLineControl::m_undoState'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_undoState', value, int)
+    #  writes the data member int QWidgetLineControl::m_undoState
+    self.uglySide.call('ritual_set_18QWidgetLineControl11m_undoState', value)
+
+  @m_selstart.SET
+  def _setM_selstart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetLineControl::m_selstart'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selstart', value, int)
+    #  writes the data member int QWidgetLineControl::m_selstart
+    self.uglySide.call('ritual_set_18QWidgetLineControl10m_selstart', value)
+
+  @m_selend.SET
+  def _setM_selend(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetLineControl::m_selend'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selend', value, int)
+    #  writes the data member int QWidgetLineControl::m_selend
+    self.uglySide.call('ritual_set_18QWidgetLineControl8m_selend', value)
+
+  @m_passwordEchoEditing.SET
+  def _setM_passwordEchoEditing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWidgetLineControl::m_passwordEchoEditing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_passwordEchoEditing', value, bool)
+    #  writes the data member bool QWidgetLineControl::m_passwordEchoEditing
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl21m_passwordEchoEditing', value,
+    )
+
+  @m_passwordCharacter.SET
+  def _setM_passwordCharacter(self, value: QChar) -> None:
+    """
+    Writes Qt's data member 'QChar QWidgetLineControl::m_passwordCharacter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QChar
+    if not isinstance(value, QChar):
+      raise TypeException('m_passwordCharacter', value, QChar)
+    #  writes the data member QChar QWidgetLineControl::m_passwordCharacter
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl19m_passwordCharacter',
+        self._valueOf(value),
+    )
+
+  @m_passwordMaskDelay.SET
+  def _setM_passwordMaskDelay(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetLineControl::m_passwordMaskDelay'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_passwordMaskDelay', value, int)
+    #  writes the data member int QWidgetLineControl::m_passwordMaskDelay
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl19m_passwordMaskDelay', value,
+    )
+
+  @m_keyboardScheme.SET
+  def _setM_keyboardScheme(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetLineControl::m_keyboardScheme'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_keyboardScheme', value, int)
+    #  writes the data member int QWidgetLineControl::m_keyboardScheme
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl16m_keyboardScheme', value,
+    )
+
+  @m_accessibleObject.SET
+  def _setM_accessibleObject(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    QWidgetLineControl::m_accessibleObject'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_accessibleObject', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      QWidgetLineControl::m_accessibleObject
+    self.uglySide.call(
+        'ritual_set_18QWidgetLineControl18m_accessibleObject',
+        self._addressOf(value, 'QObject'),
+    )
 
   @overload(QObject)
   @overload(NoneType)

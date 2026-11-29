@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QSpriteGridForeignD1Ev(QSpriteGridForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSpriteGridForeign::QSpriteGridForeign()
+extern "C" Q_DECL_EXPORT
+QSpriteGridForeign *ritual_ZN18QSpriteGridForeignC1Ev() {
+  return new QSpriteGridForeign();
+}
+
+//  QSpriteGridForeign::QSpriteGridForeign(const QSpriteGridForeign &other)
+extern "C" Q_DECL_EXPORT
+QSpriteGridForeign *ritual_ZN18QSpriteGridForeignC1ERKS_(
+    const QSpriteGridForeign *other) {
+  return new QSpriteGridForeign(*other);
+}

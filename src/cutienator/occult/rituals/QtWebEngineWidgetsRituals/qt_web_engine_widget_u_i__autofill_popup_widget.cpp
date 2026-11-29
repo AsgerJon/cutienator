@@ -1008,3 +1008,58 @@ void ritual_own_ZN19QtWebEngineWidgetUI19AutofillPopupWidget15keyReleaseEventEP9
   static_cast<OwnQtWebEngineWidgetUI_AutofillPopupWidget *>(self)->OwnQtWebEngineWidgetUI_AutofillPopupWidget::keyReleaseEvent(
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QtWebEngineCore::AutofillPopupController *
+//      QtWebEngineWidgetUI::AutofillPopupWidget::m_controller
+extern "C" Q_DECL_EXPORT
+QtWebEngineCore::AutofillPopupController *ritual_get_19QtWebEngineWidgetUI19AutofillPopupWidget12m_controller(
+    QtWebEngineWidgetUI::AutofillPopupWidget *self) {
+  return self->m_controller;
+}
+
+//  writes the data member QtWebEngineCore::AutofillPopupController *
+//      QtWebEngineWidgetUI::AutofillPopupWidget::m_controller
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtWebEngineWidgetUI19AutofillPopupWidget12m_controller(
+    QtWebEngineWidgetUI::AutofillPopupWidget *self,
+    QtWebEngineCore::AutofillPopupController *value) {
+  self->m_controller = value;
+}
+
+//  reads the data member QWebEngineView *
+//      QtWebEngineWidgetUI::AutofillPopupWidget::m_webEngineView
+extern "C" Q_DECL_EXPORT
+QWebEngineView *ritual_get_19QtWebEngineWidgetUI19AutofillPopupWidget15m_webEngineView(
+    QtWebEngineWidgetUI::AutofillPopupWidget *self) {
+  return self->m_webEngineView;
+}
+
+//  writes the data member QWebEngineView *
+//      QtWebEngineWidgetUI::AutofillPopupWidget::m_webEngineView
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtWebEngineWidgetUI19AutofillPopupWidget15m_webEngineView(
+    QtWebEngineWidgetUI::AutofillPopupWidget *self,
+    QWebEngineView *value) {
+  self->m_webEngineView = value;
+}
+
+//  reads the data member QListView *
+//      QtWebEngineWidgetUI::AutofillPopupWidget::m_listView
+extern "C" Q_DECL_EXPORT
+QListView *ritual_get_19QtWebEngineWidgetUI19AutofillPopupWidget10m_listView(
+    QtWebEngineWidgetUI::AutofillPopupWidget *self) {
+  return self->m_listView;
+}
+
+//  writes the data member QListView *
+//      QtWebEngineWidgetUI::AutofillPopupWidget::m_listView
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtWebEngineWidgetUI19AutofillPopupWidget10m_listView(
+    QtWebEngineWidgetUI::AutofillPopupWidget *self,
+    QListView *value) {
+  self->m_listView = value;
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -66,14 +68,15 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
   -----------
 
   Every function of Qt's ChartAxisElement that has a ritual and that Python
-  can call so far, 78 names in all: 'metaObject', 'tr', 'gridGeometry',
+  can call so far, 82 names in all: 'metaObject', 'tr', 'gridGeometry',
   'setGeometry', 'emptyAxis', 'setAnimation', 'animation', 'axis',
-  'labelPadding', 'titlePadding', 'colorScalePadding', 'setLabels', 'labels',
-  'min', 'max', 'tickInterval', 'tickAnchor', 'axisGeometry',
-  'setAxisGeometry', 'axisSelected', 'intervalAxis', 'createValueLabels',
-  'createLogValueLabels', 'createDateTimeLabels', 'createColorLabels',
-  'boundingRect', 'paint', 'labelsEditable', 'setLabelsEditable',
-  'labelsVisible', 'gridItems', 'minorGridItems', 'labelItems', 'shadeItems',
+  'setLayout', 'setDynamicMinorTickLayout', 'labelPadding', 'titlePadding',
+  'colorScalePadding', 'setLabels', 'labels', 'min', 'max', 'tickInterval',
+  'tickAnchor', 'axisGeometry', 'setAxisGeometry', 'axisSelected',
+  'intervalAxis', 'createValueLabels', 'createLogValueLabels',
+  'createDateTimeLabels', 'createColorLabels', 'boundingRect', 'paint',
+  'labelsEditable', 'setLabelsEditable', 'labelsVisible', 'calculateLayout',
+  'updateLayout', 'gridItems', 'minorGridItems', 'labelItems', 'shadeItems',
   'arrowItems', 'minorArrowItems', 'titleItem', 'colorScaleItem',
   'gridGroup', 'minorGridGroup', 'labelGroup', 'shadeGroup', 'arrowGroup',
   'minorArrowGroup', 'prepareColorScale', 'handleVisibleChanged',
@@ -92,7 +95,11 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
   'handleColorScaleSizeChanged', 'handleColorScaleGradientChanged',
   'valueLabelEdited', 'dateTimeLabelEdited', 'clicked', 'connectSlots',
   'formatLabel'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  ChartAxisElement that Python can read are attributes, 8 in all: 'm_axis',
+  'm_animation', 'm_layout', 'm_dynamicMinorTickLayout', 'm_labelsList',
+  'm_axisRect', 'm_intervalAxis', 'm_labelsEditable'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,18 +110,10 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'ChartAxisElement::~ChartAxisElement()': the destructor: Python
     never removes a C++ ChartAxisElement.
-  - Qt's 'void ChartAxisElement::setLayout(const QList<qreal> &layout)':
-    names 'QList<qreal>', which has no cute class yet.
   - Qt's 'QList<qreal> &ChartAxisElement::layout()': gives 'QList<qreal>',
     which has no cute class yet.
-  - Qt's 'void ChartAxisElement::setDynamicMinorTickLayout(const QList<qreal>
-    &layout)': names 'QList<qreal>', which has no cute class yet.
   - Qt's 'QList<qreal> &ChartAxisElement::dynamicMinorTicklayout()': gives
     'QList<qreal>', which has no cute class yet.
-  - Qt's 'QList<qreal> ChartAxisElement::calculateLayout() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'void ChartAxisElement::updateLayout(const QList<qreal> &layout)':
-    names 'QList<qreal>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -138,9 +137,8 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's ChartAxisElement that has no cute function yet,
-    '__init__', 'calculateLayout', 'dynamicMinorTicklayout', 'layout',
-    'setDynamicMinorTickLayout', 'setLayout', 'updateLayout', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'dynamicMinorTicklayout', 'layout', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,12 +310,121 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ChartAxisElement, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_axis = Field()
+  m_animation = Field()
+  m_layout = Field()
+  m_dynamicMinorTickLayout = Field()
+  m_labelsList = Field()
+  m_axisRect = Field()
+  m_intervalAxis = Field()
+  m_labelsEditable = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axis.GET
+  def _getM_axis(self) -> Optional[QAbstractAxis]:
+    """
+    Reads Qt's data member 'QAbstractAxis * ChartAxisElement::m_axis'.
+    """
+    #  reads the data member QAbstractAxis * ChartAxisElement::m_axis
+    address = self.uglySide.call('ritual_get_16ChartAxisElement6m_axis')
+    from . import QAbstractAxis
+    return QAbstractAxis._cuteAt(address)
+
+  @m_animation.GET
+  def _getM_animation(self) -> Optional[AxisAnimation]:
+    """
+    Reads Qt's data member 'AxisAnimation * ChartAxisElement::m_animation'.
+    """
+    #  reads the data member AxisAnimation * ChartAxisElement::m_animation
+    address = self.uglySide.call(
+        'ritual_get_16ChartAxisElement11m_animation',
+    )
+    from . import AxisAnimation
+    return AxisAnimation._cuteAt(address)
+
+  @m_layout.GET
+  def _getM_layout(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> ChartAxisElement::m_layout' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ChartAxisElement. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<qreal> ChartAxisElement::m_layout
+    address = self.uglySide.call('ritual_get_16ChartAxisElement8m_layout')
+    return QList[float]._cuteInside(address, self)
+
+  @m_dynamicMinorTickLayout.GET
+  def _getM_dynamicMinorTickLayout(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal>
+    ChartAxisElement::m_dynamicMinorTickLayout' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    ChartAxisElement. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<qreal>
+    #      ChartAxisElement::m_dynamicMinorTickLayout
+    address = self.uglySide.call(
+        'ritual_get_16ChartAxisElement24m_dynamicMinorTickLayout',
+    )
+    return QList[float]._cuteInside(address, self)
+
+  @m_labelsList.GET
+  def _getM_labelsList(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList ChartAxisElement::m_labelsList' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ChartAxisElement. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList ChartAxisElement::m_labelsList
+    address = self.uglySide.call(
+        'ritual_get_16ChartAxisElement12m_labelsList',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_axisRect.GET
+  def _getM_axisRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF ChartAxisElement::m_axisRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this ChartAxisElement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF ChartAxisElement::m_axisRect
+    address = self.uglySide.call('ritual_get_16ChartAxisElement10m_axisRect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_intervalAxis.GET
+  def _getM_intervalAxis(self) -> bool:
+    """
+    Reads Qt's data member 'bool ChartAxisElement::m_intervalAxis'.
+    """
+    #  reads the data member bool ChartAxisElement::m_intervalAxis
+    return self.uglySide.call(
+        'ritual_get_16ChartAxisElement14m_intervalAxis',
+    )
+
+  @m_labelsEditable.GET
+  def _getM_labelsEditable(self) -> bool:
+    """
+    Reads Qt's data member 'bool ChartAxisElement::m_labelsEditable'.
+    """
+    #  reads the data member bool ChartAxisElement::m_labelsEditable
+    return self.uglySide.call(
+        'ritual_get_16ChartAxisElement16m_labelsEditable',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -751,6 +858,25 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
         'ritual_ZNK16ChartAxisElement13labelsVisibleEv',
     )
 
+  def calculateLayout(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> ChartAxisElement::calculateLayout() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/chartaxiselement.html#calculateLayout
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> ChartAxisElement::calculateLayout() const
+    address = self.uglySide.call(
+        'ritual_ZNK16ChartAxisElement15calculateLayoutEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   def titleItem(self) -> Optional[QGraphicsTextItem]:
     """
     Calls Qt's 'QGraphicsTextItem *ChartAxisElement::titleItem() const'.
@@ -849,6 +975,122 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_axis.SET
+  def _setM_axis(self, value: QAbstractAxis) -> None:
+    """
+    Writes Qt's data member 'QAbstractAxis * ChartAxisElement::m_axis'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAbstractAxis
+    if not isinstance(value, (QAbstractAxis, NoneType)):
+      raise TypeException('m_axis', value, QAbstractAxis, NoneType)
+    #  writes the data member QAbstractAxis * ChartAxisElement::m_axis
+    self.uglySide.call(
+        'ritual_set_16ChartAxisElement6m_axis', self._addressOf(value),
+    )
+
+  @m_animation.SET
+  def _setM_animation(self, value: AxisAnimation) -> None:
+    """
+    Writes Qt's data member 'AxisAnimation * ChartAxisElement::m_animation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import AxisAnimation
+    if not isinstance(value, (AxisAnimation, NoneType)):
+      raise TypeException('m_animation', value, AxisAnimation, NoneType)
+    #  writes the data member AxisAnimation * ChartAxisElement::m_animation
+    self.uglySide.call(
+        'ritual_set_16ChartAxisElement11m_animation', self._addressOf(value),
+    )
+
+  @m_layout.SET
+  def _setM_layout(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal> ChartAxisElement::m_layout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('m_layout', value, QList[float])
+    #  writes the data member QList<qreal> ChartAxisElement::m_layout
+    self.uglySide.call(
+        'ritual_set_16ChartAxisElement8m_layout', self._valueOf(value),
+    )
+
+  @m_dynamicMinorTickLayout.SET
+  def _setM_dynamicMinorTickLayout(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal>
+    ChartAxisElement::m_dynamicMinorTickLayout'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('m_dynamicMinorTickLayout', value, QList[float])
+    #  writes the data member QList<qreal>
+    #      ChartAxisElement::m_dynamicMinorTickLayout
+    self.uglySide.call(
+        'ritual_set_16ChartAxisElement24m_dynamicMinorTickLayout',
+        self._valueOf(value),
+    )
+
+  @m_labelsList.SET
+  def _setM_labelsList(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList ChartAxisElement::m_labelsList'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_labelsList', value, QStringList)
+    #  writes the data member QStringList ChartAxisElement::m_labelsList
+    self.uglySide.call(
+        'ritual_set_16ChartAxisElement12m_labelsList', self._valueOf(value),
+    )
+
+  @m_axisRect.SET
+  def _setM_axisRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF ChartAxisElement::m_axisRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_axisRect', value, QRectF)
+    #  writes the data member QRectF ChartAxisElement::m_axisRect
+    self.uglySide.call(
+        'ritual_set_16ChartAxisElement10m_axisRect', self._valueOf(value),
+    )
+
+  @m_intervalAxis.SET
+  def _setM_intervalAxis(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ChartAxisElement::m_intervalAxis'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_intervalAxis', value, bool)
+    #  writes the data member bool ChartAxisElement::m_intervalAxis
+    self.uglySide.call(
+        'ritual_set_16ChartAxisElement14m_intervalAxis', value,
+    )
+
+  @m_labelsEditable.SET
+  def _setM_labelsEditable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ChartAxisElement::m_labelsEditable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_labelsEditable', value, bool)
+    #  writes the data member bool ChartAxisElement::m_labelsEditable
+    self.uglySide.call(
+        'ritual_set_16ChartAxisElement16m_labelsEditable', value,
+    )
+
   @overload(QRectF, QRectF)
   def setGeometry(self, axis: QRectF, grid: QRectF) -> None:
     """
@@ -895,6 +1137,52 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     self.uglySide.call(
         'ritual_ZN16ChartAxisElement12setAnimationEP13AxisAnimation',
         self._addressOf(animation),
+    )
+
+  @overload(QList[float])
+  def setLayout(self, layout: QList[float]) -> None:
+    """
+    Calls Qt's 'void ChartAxisElement::setLayout(const QList<qreal>
+    &layout)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/chartaxiselement.html#setLayout
+
+    Parameters
+    ----------
+
+    layout : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void ChartAxisElement::setLayout(const QList<qreal> &layout)
+    self.uglySide.call(
+        'ritual_ZN16ChartAxisElement9setLayoutERK5QListIdE',
+        self._valueOf(layout),
+    )
+
+  @overload(QList[float])
+  def setDynamicMinorTickLayout(self, layout: QList[float]) -> None:
+    """
+    Calls Qt's 'void ChartAxisElement::setDynamicMinorTickLayout(const
+    QList<qreal> &layout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/chartaxiselement.html#setDynamicMinorTickLayout
+
+    Parameters
+    ----------
+
+    layout : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void ChartAxisElement::setDynamicMinorTickLayout(const QList<qreal>
+    #      &layout)
+    self.uglySide.call(
+        'ritual_ZN16ChartAxisElement25setDynamicMinorTickLayoutERK5QListIdE',
+        self._valueOf(layout),
     )
 
   @overload(QStringList)
@@ -1064,6 +1352,28 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
         ritual,
         self._addressOf(painter), self._addressOf(option),
         self._addressOf(widget),
+    )
+
+  @overload(QList[float])
+  def updateLayout(self, layout: QList[float]) -> None:
+    """
+    Calls Qt's 'void ChartAxisElement::updateLayout(const QList<qreal>
+    &layout)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/chartaxiselement.html#updateLayout
+
+    Parameters
+    ----------
+
+    layout : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void ChartAxisElement::updateLayout(const QList<qreal> &layout)
+    self.uglySide.call(
+        'ritual_ZN16ChartAxisElement12updateLayoutERK5QListIdE',
+        self._valueOf(layout),
     )
 
   def gridItems(self) -> QList[QGraphicsItem]:
@@ -1931,17 +2241,6 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     self.uglySide.call('ritual_ZN16ChartAxisElement12connectSlotsEv')
 
   @staticmethod
-  def calculateLayout(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> ChartAxisElement::calculateLayout() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'ChartAxisElement.calculateLayout' has no cute function yet. Qt's "
-        "'QList<qreal> ChartAxisElement::calculateLayout() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
   def dynamicMinorTicklayout(*__, **_) -> Never:
     """
     Qt's 'QList<qreal> &ChartAxisElement::dynamicMinorTicklayout()': gives
@@ -1963,40 +2262,6 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
         "'ChartAxisElement.layout' has no cute function yet. Qt's "
         "'QList<qreal> &ChartAxisElement::layout()': gives 'QList<qreal>', "
         "which has no cute class yet.")
-
-  @staticmethod
-  def setDynamicMinorTickLayout(*__, **_) -> Never:
-    """
-    Qt's 'void ChartAxisElement::setDynamicMinorTickLayout(const QList<qreal>
-    &layout)': names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'ChartAxisElement.setDynamicMinorTickLayout' has no cute function "
-        "yet. Qt's 'void ChartAxisElement::setDynamicMinorTickLayout(const "
-        "QList<qreal> &layout)': names 'QList<qreal>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def setLayout(*__, **_) -> Never:
-    """
-    Qt's 'void ChartAxisElement::setLayout(const QList<qreal> &layout)':
-    names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'ChartAxisElement.setLayout' has no cute function yet. Qt's 'void "
-        "ChartAxisElement::setLayout(const QList<qreal> &layout)': names "
-        "'QList<qreal>', which has no cute class yet.")
-
-  @staticmethod
-  def updateLayout(*__, **_) -> Never:
-    """
-    Qt's 'void ChartAxisElement::updateLayout(const QList<qreal> &layout)':
-    names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'ChartAxisElement.updateLayout' has no cute function yet. Qt's "
-        "'void ChartAxisElement::updateLayout(const QList<qreal> &layout)': "
-        "names 'QList<qreal>', which has no cute class yet.")
 
 
 #  Qt's 'QList<ChartAxisElement *>': the list of ChartAxisElement, which

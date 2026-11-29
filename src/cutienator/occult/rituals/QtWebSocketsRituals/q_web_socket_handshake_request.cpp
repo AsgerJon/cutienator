@@ -293,3 +293,168 @@ void ritual_drop_QWebSocketHandshakeRequest__QList_QWebSocketProtocol_Version(
     QList<QWebSocketProtocol::Version> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtNetwork/QtNetwork>
+#include <QtNetwork/6.12.0/QtNetwork/private/qhttpheaderparser_p.h>
+
+//  reads the data member int QWebSocketHandshakeRequest::m_port
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QWebSocketHandshakeRequest6m_port(
+    QWebSocketHandshakeRequest *self) {
+  return self->m_port;
+}
+
+//  writes the data member int QWebSocketHandshakeRequest::m_port
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWebSocketHandshakeRequest6m_port(
+    QWebSocketHandshakeRequest *self,
+    int value) {
+  self->m_port = value;
+}
+
+//  reads the data member bool QWebSocketHandshakeRequest::m_isSecure
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QWebSocketHandshakeRequest10m_isSecure(
+    QWebSocketHandshakeRequest *self) {
+  return self->m_isSecure;
+}
+
+//  writes the data member bool QWebSocketHandshakeRequest::m_isSecure
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWebSocketHandshakeRequest10m_isSecure(
+    QWebSocketHandshakeRequest *self,
+    bool value) {
+  self->m_isSecure = value;
+}
+
+//  reads the data member bool QWebSocketHandshakeRequest::m_isValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QWebSocketHandshakeRequest9m_isValid(
+    QWebSocketHandshakeRequest *self) {
+  return self->m_isValid;
+}
+
+//  writes the data member bool QWebSocketHandshakeRequest::m_isValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWebSocketHandshakeRequest9m_isValid(
+    QWebSocketHandshakeRequest *self,
+    bool value) {
+  self->m_isValid = value;
+}
+
+//  reads the data member QHttpHeaderParser
+//      QWebSocketHandshakeRequest::m_parser
+extern "C" Q_DECL_EXPORT
+QHttpHeaderParser *ritual_get_26QWebSocketHandshakeRequest8m_parser(
+    QWebSocketHandshakeRequest *self) {
+  return &self->m_parser;
+}
+
+//  writes the data member QHttpHeaderParser
+//      QWebSocketHandshakeRequest::m_parser
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWebSocketHandshakeRequest8m_parser(
+    QWebSocketHandshakeRequest *self,
+    const QHttpHeaderParser *value) {
+  self->m_parser = *value;
+}
+
+//  reads the data member QList<QWebSocketProtocol::Version>
+//      QWebSocketHandshakeRequest::m_versions
+extern "C" Q_DECL_EXPORT
+QList<QWebSocketProtocol::Version> *ritual_get_26QWebSocketHandshakeRequest10m_versions(
+    QWebSocketHandshakeRequest *self) {
+  return &self->m_versions;
+}
+
+//  writes the data member QList<QWebSocketProtocol::Version>
+//      QWebSocketHandshakeRequest::m_versions
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWebSocketHandshakeRequest10m_versions(
+    QWebSocketHandshakeRequest *self,
+    const QList<QWebSocketProtocol::Version> *value) {
+  self->m_versions = *value;
+}
+
+//  reads the data member QString QWebSocketHandshakeRequest::m_key
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QWebSocketHandshakeRequest5m_key(
+    QWebSocketHandshakeRequest *self) {
+  return new QString(self->m_key);
+}
+
+//  writes the data member QString QWebSocketHandshakeRequest::m_key
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWebSocketHandshakeRequest5m_key(
+    QWebSocketHandshakeRequest *self,
+    const QString *value) {
+  self->m_key = *value;
+}
+
+//  reads the data member QString QWebSocketHandshakeRequest::m_origin
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QWebSocketHandshakeRequest8m_origin(
+    QWebSocketHandshakeRequest *self) {
+  return new QString(self->m_origin);
+}
+
+//  writes the data member QString QWebSocketHandshakeRequest::m_origin
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWebSocketHandshakeRequest8m_origin(
+    QWebSocketHandshakeRequest *self,
+    const QString *value) {
+  self->m_origin = *value;
+}
+
+//  reads the data member QList<QString>
+//      QWebSocketHandshakeRequest::m_protocols
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_26QWebSocketHandshakeRequest11m_protocols(
+    QWebSocketHandshakeRequest *self) {
+  return &self->m_protocols;
+}
+
+//  writes the data member QList<QString>
+//      QWebSocketHandshakeRequest::m_protocols
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWebSocketHandshakeRequest11m_protocols(
+    QWebSocketHandshakeRequest *self,
+    const QList<QString> *value) {
+  self->m_protocols = *value;
+}
+
+//  reads the data member QList<QString>
+//      QWebSocketHandshakeRequest::m_extensions
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_26QWebSocketHandshakeRequest12m_extensions(
+    QWebSocketHandshakeRequest *self) {
+  return &self->m_extensions;
+}
+
+//  writes the data member QList<QString>
+//      QWebSocketHandshakeRequest::m_extensions
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWebSocketHandshakeRequest12m_extensions(
+    QWebSocketHandshakeRequest *self,
+    const QList<QString> *value) {
+  self->m_extensions = *value;
+}
+
+//  reads the data member QUrl QWebSocketHandshakeRequest::m_requestUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_26QWebSocketHandshakeRequest12m_requestUrl(
+    QWebSocketHandshakeRequest *self) {
+  return &self->m_requestUrl;
+}
+
+//  writes the data member QUrl QWebSocketHandshakeRequest::m_requestUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QWebSocketHandshakeRequest12m_requestUrl(
+    QWebSocketHandshakeRequest *self,
+    const QUrl *value) {
+  self->m_requestUrl = *value;
+}

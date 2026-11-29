@@ -13,6 +13,15 @@
     ],
     "ritual_ZNK10Qt3DRender6Render13SurfaceLocker14isSurfaceValidEv": [
       "bool", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render13SurfaceLockerC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render13SurfaceLocker9m_surface": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render13SurfaceLocker9m_surface": [
+      "nothing", "address", "address"
     ]
   }
 }

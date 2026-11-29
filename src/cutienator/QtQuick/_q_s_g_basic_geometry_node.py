@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,10 @@ class QSGBasicGeometryNode(QSGNode):
   Every function of Qt's QSGBasicGeometryNode that has a ritual and that
   Python can call so far, 6 names in all: 'setGeometry', 'geometry',
   'matrix', 'clipList', 'setRendererMatrix', 'setRendererClipList'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSGBasicGeometryNode that Python can read are attributes, 5 in all:
+  'm_geometry', 'm_reserved_start_index', 'm_reserved_end_index', 'm_matrix',
+  'm_clip_list'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +104,87 @@ class QSGBasicGeometryNode(QSGNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBasicGeometryNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_geometry = Field()
+  m_reserved_start_index = Field()
+  m_reserved_end_index = Field()
+  m_matrix = Field()
+  m_clip_list = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_geometry.GET
+  def _getM_geometry(self) -> Optional[QSGGeometry]:
+    """
+    Reads Qt's data member 'QSGGeometry * QSGBasicGeometryNode::m_geometry'.
+    """
+    #  reads the data member QSGGeometry * QSGBasicGeometryNode::m_geometry
+    address = self._callAs(
+        'QSGBasicGeometryNode',
+        'ritual_get_20QSGBasicGeometryNode10m_geometry',
+    )
+    from . import QSGGeometry
+    return QSGGeometry._cuteAt(address)
+
+  @m_reserved_start_index.GET
+  def _getM_reserved_start_index(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGBasicGeometryNode::m_reserved_start_index'.
+    """
+    #  reads the data member int QSGBasicGeometryNode::m_reserved_start_index
+    return self._callAs(
+        'QSGBasicGeometryNode',
+        'ritual_get_20QSGBasicGeometryNode22m_reserved_start_index',
+    )
+
+  @m_reserved_end_index.GET
+  def _getM_reserved_end_index(self) -> int:
+    """
+    Reads Qt's data member 'int QSGBasicGeometryNode::m_reserved_end_index'.
+    """
+    #  reads the data member int QSGBasicGeometryNode::m_reserved_end_index
+    return self._callAs(
+        'QSGBasicGeometryNode',
+        'ritual_get_20QSGBasicGeometryNode20m_reserved_end_index',
+    )
+
+  @m_matrix.GET
+  def _getM_matrix(self) -> Optional[QMatrix4x4]:
+    """
+    Reads Qt's data member 'const QMatrix4x4 *
+    QSGBasicGeometryNode::m_matrix'.
+    """
+    #  reads the data member const QMatrix4x4 *
+    #      QSGBasicGeometryNode::m_matrix
+    address = self._callAs(
+        'QSGBasicGeometryNode', 'ritual_get_20QSGBasicGeometryNode8m_matrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteAt(address)
+
+  @m_clip_list.GET
+  def _getM_clip_list(self) -> Optional[QSGClipNode]:
+    """
+    Reads Qt's data member 'const QSGClipNode *
+    QSGBasicGeometryNode::m_clip_list'.
+    """
+    #  reads the data member const QSGClipNode *
+    #      QSGBasicGeometryNode::m_clip_list
+    address = self._callAs(
+        'QSGBasicGeometryNode',
+        'ritual_get_20QSGBasicGeometryNode11m_clip_list',
+    )
+    from . import QSGClipNode
+    return QSGClipNode._cuteAt(address)
 
   def geometry(self) -> Optional[QSGGeometry]:
     """
@@ -171,6 +251,89 @@ class QSGBasicGeometryNode(QSGNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_geometry.SET
+  def _setM_geometry(self, value: QSGGeometry) -> None:
+    """
+    Writes Qt's data member 'QSGGeometry * QSGBasicGeometryNode::m_geometry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGGeometry
+    if not isinstance(value, (QSGGeometry, NoneType)):
+      raise TypeException('m_geometry', value, QSGGeometry, NoneType)
+    #  writes the data member QSGGeometry * QSGBasicGeometryNode::m_geometry
+    self._callAs(
+        'QSGBasicGeometryNode',
+        'ritual_set_20QSGBasicGeometryNode10m_geometry',
+        self._addressOf(value),
+    )
+
+  @m_reserved_start_index.SET
+  def _setM_reserved_start_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGBasicGeometryNode::m_reserved_start_index'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_reserved_start_index', value, int)
+    #  writes the data member int
+    #      QSGBasicGeometryNode::m_reserved_start_index
+    self._callAs(
+        'QSGBasicGeometryNode',
+        'ritual_set_20QSGBasicGeometryNode22m_reserved_start_index',
+        value,
+    )
+
+  @m_reserved_end_index.SET
+  def _setM_reserved_end_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGBasicGeometryNode::m_reserved_end_index'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_reserved_end_index', value, int)
+    #  writes the data member int QSGBasicGeometryNode::m_reserved_end_index
+    self._callAs(
+        'QSGBasicGeometryNode',
+        'ritual_set_20QSGBasicGeometryNode20m_reserved_end_index',
+        value,
+    )
+
+  @m_matrix.SET
+  def _setM_matrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'const QMatrix4x4 *
+    QSGBasicGeometryNode::m_matrix'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, (QMatrix4x4, NoneType)):
+      raise TypeException('m_matrix', value, QMatrix4x4, NoneType)
+    #  writes the data member const QMatrix4x4 *
+    #      QSGBasicGeometryNode::m_matrix
+    self._callAs(
+        'QSGBasicGeometryNode', 'ritual_set_20QSGBasicGeometryNode8m_matrix',
+        self._addressOf(value),
+    )
+
+  @m_clip_list.SET
+  def _setM_clip_list(self, value: QSGClipNode) -> None:
+    """
+    Writes Qt's data member 'const QSGClipNode *
+    QSGBasicGeometryNode::m_clip_list'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGClipNode
+    if not isinstance(value, (QSGClipNode, NoneType)):
+      raise TypeException('m_clip_list', value, QSGClipNode, NoneType)
+    #  writes the data member const QSGClipNode *
+    #      QSGBasicGeometryNode::m_clip_list
+    self._callAs(
+        'QSGBasicGeometryNode',
+        'ritual_set_20QSGBasicGeometryNode11m_clip_list',
+        self._addressOf(value),
+    )
 
   @overload(QSGGeometry)
   @overload(NoneType)

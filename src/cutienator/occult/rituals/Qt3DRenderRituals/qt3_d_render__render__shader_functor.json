@@ -17,6 +17,21 @@
     "ritual_ZNK10Qt3DRender6Render13ShaderFunctor7destroyEN8Qt3DCore7QNodeIdE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender6Render13ShaderFunctorD1Ev": ["nothing", "address"]
+    "ritual_ZN10Qt3DRender6Render13ShaderFunctorD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender6Render13ShaderFunctorC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render13ShaderFunctor10m_renderer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render13ShaderFunctor10m_renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render13ShaderFunctor15m_shaderManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render13ShaderFunctor15m_shaderManager": [
+      "nothing", "address", "address"
+    ]
   }
 }

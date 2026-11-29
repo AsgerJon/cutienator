@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class CppQListPieSlice(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class CppQListPieSlice(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's CppQListPieSlice yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's CppQListPieSlice yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,7 +51,7 @@ class CppQListPieSlice(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -104,9 +108,56 @@ class CppQListPieSlice(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CppQListPieSlice:
+    """
+    Gives a new CppQListPieSlice made by Qt's copy constructor: a C++
+    CppQListPieSlice of its own, which Python owns, holding what this one
+    holds.
+    """
+    return CppQListPieSlice(self)
+
+  def __deepcopy__(self, memo: dict) -> CppQListPieSlice:
+    """As '__copy__': C++ copies a CppQListPieSlice whole."""
+    return CppQListPieSlice(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'CppQListPieSlice::CppQListPieSlice()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cppqlistpieslice.html#CppQListPieSlice
+    """
+    #  CppQListPieSlice::CppQListPieSlice()
+    self._noteCreation(CppQListPieSlice, lambda: Rituals.call(
+        'ritual_ZN16CppQListPieSliceC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CppQListPieSlice) -> None:
+    """
+    Notes what was given, for Qt's 'CppQListPieSlice::CppQListPieSlice(const
+    CppQListPieSlice &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cppqlistpieslice.html#CppQListPieSlice
+
+    Parameters
+    ----------
+
+    other : CppQListPieSlice
+      Passed on as a value: Qt reads the C++ CppQListPieSlice, which stays
+      Python's own.
+    """
+    #  CppQListPieSlice::CppQListPieSlice(const CppQListPieSlice &other)
+    self._noteCreation(CppQListPieSlice, lambda: Rituals.call(
+        'ritual_ZN16CppQListPieSliceC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

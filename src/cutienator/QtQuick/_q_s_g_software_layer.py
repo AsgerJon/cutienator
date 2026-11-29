@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QSGLayer
@@ -56,7 +58,11 @@ class QSGSoftwareLayer(QSGLayer):
   'setRecursive', 'setFormat', 'setHasMipmaps', 'setDevicePixelRatio',
   'setMirrorHorizontal', 'setMirrorVertical', 'setSamples',
   'markDirtyTexture', 'invalidated'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QSGSoftwareLayer that Python can read are attributes, 13 in all:
+  'm_item', 'm_context', 'm_renderer', 'm_rect', 'm_size', 'm_pixmap',
+  'm_device_pixel_ratio', 'm_mirrorHorizontal', 'm_mirrorVertical', 'm_live',
+  'm_grab', 'm_recursive', 'm_dirtyTexture'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,12 +121,164 @@ class QSGSoftwareLayer(QSGLayer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSoftwareLayer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_item = Field()
+  m_context = Field()
+  m_renderer = Field()
+  m_rect = Field()
+  m_size = Field()
+  m_pixmap = Field()
+  m_device_pixel_ratio = Field()
+  m_mirrorHorizontal = Field()
+  m_mirrorVertical = Field()
+  m_live = Field()
+  m_grab = Field()
+  m_recursive = Field()
+  m_dirtyTexture = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QSGNode]:
+    """
+    Reads Qt's data member 'QSGNode * QSGSoftwareLayer::m_item'.
+    """
+    #  reads the data member QSGNode * QSGSoftwareLayer::m_item
+    address = self.uglySide.call('ritual_get_16QSGSoftwareLayer6m_item')
+    from . import QSGNode
+    return QSGNode._cuteAt(address)
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QSGRenderContext]:
+    """
+    Reads Qt's data member 'QSGRenderContext * QSGSoftwareLayer::m_context'.
+    """
+    #  reads the data member QSGRenderContext * QSGSoftwareLayer::m_context
+    address = self.uglySide.call('ritual_get_16QSGSoftwareLayer9m_context')
+    from . import QSGRenderContext
+    return QSGRenderContext._cuteAt(address)
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[QSGSoftwarePixmapRenderer]:
+    """
+    Reads Qt's data member 'QSGSoftwarePixmapRenderer *
+    QSGSoftwareLayer::m_renderer'.
+    """
+    #  reads the data member QSGSoftwarePixmapRenderer *
+    #      QSGSoftwareLayer::m_renderer
+    address = self.uglySide.call('ritual_get_16QSGSoftwareLayer10m_renderer')
+    from . import QSGSoftwarePixmapRenderer
+    return QSGSoftwarePixmapRenderer._cuteAt(address)
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGSoftwareLayer::m_rect' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSGSoftwareLayer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF QSGSoftwareLayer::m_rect
+    address = self.uglySide.call('ritual_get_16QSGSoftwareLayer6m_rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGSoftwareLayer::m_size' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSGSoftwareLayer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QSGSoftwareLayer::m_size
+    address = self.uglySide.call('ritual_get_16QSGSoftwareLayer6m_size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_pixmap.GET
+  def _getM_pixmap(self) -> QPixmap:
+    """
+    Reads Qt's data member 'QPixmap QSGSoftwareLayer::m_pixmap' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGSoftwareLayer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPixmap QSGSoftwareLayer::m_pixmap
+    address = self.uglySide.call('ritual_get_16QSGSoftwareLayer8m_pixmap')
+    from ..QtGui import QPixmap
+    return QPixmap._cuteInside(address, self)
+
+  @m_device_pixel_ratio.GET
+  def _getM_device_pixel_ratio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGSoftwareLayer::m_device_pixel_ratio'.
+    """
+    #  reads the data member qreal QSGSoftwareLayer::m_device_pixel_ratio
+    return self.uglySide.call(
+        'ritual_get_16QSGSoftwareLayer20m_device_pixel_ratio',
+    )
+
+  @m_mirrorHorizontal.GET
+  def _getM_mirrorHorizontal(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGSoftwareLayer::m_mirrorHorizontal'.
+    """
+    #  reads the data member bool QSGSoftwareLayer::m_mirrorHorizontal
+    return self.uglySide.call(
+        'ritual_get_16QSGSoftwareLayer18m_mirrorHorizontal',
+    )
+
+  @m_mirrorVertical.GET
+  def _getM_mirrorVertical(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGSoftwareLayer::m_mirrorVertical'.
+    """
+    #  reads the data member bool QSGSoftwareLayer::m_mirrorVertical
+    return self.uglySide.call(
+        'ritual_get_16QSGSoftwareLayer16m_mirrorVertical',
+    )
+
+  @m_live.GET
+  def _getM_live(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGSoftwareLayer::m_live'.
+    """
+    #  reads the data member bool QSGSoftwareLayer::m_live
+    return self.uglySide.call('ritual_get_16QSGSoftwareLayer6m_live')
+
+  @m_grab.GET
+  def _getM_grab(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGSoftwareLayer::m_grab'.
+    """
+    #  reads the data member bool QSGSoftwareLayer::m_grab
+    return self.uglySide.call('ritual_get_16QSGSoftwareLayer6m_grab')
+
+  @m_recursive.GET
+  def _getM_recursive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGSoftwareLayer::m_recursive'.
+    """
+    #  reads the data member bool QSGSoftwareLayer::m_recursive
+    return self.uglySide.call('ritual_get_16QSGSoftwareLayer11m_recursive')
+
+  @m_dirtyTexture.GET
+  def _getM_dirtyTexture(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGSoftwareLayer::m_dirtyTexture'.
+    """
+    #  reads the data member bool QSGSoftwareLayer::m_dirtyTexture
+    return self.uglySide.call(
+        'ritual_get_16QSGSoftwareLayer14m_dirtyTexture',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -240,6 +398,179 @@ class QSGSoftwareLayer(QSGLayer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.SET
+  def _setM_item(self, value: QSGNode) -> None:
+    """
+    Writes Qt's data member 'QSGNode * QSGSoftwareLayer::m_item'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGNode
+    if not isinstance(value, (QSGNode, NoneType)):
+      raise TypeException('m_item', value, QSGNode, NoneType)
+    #  writes the data member QSGNode * QSGSoftwareLayer::m_item
+    self.uglySide.call(
+        'ritual_set_16QSGSoftwareLayer6m_item',
+        self._addressOf(value, 'QSGNode'),
+    )
+
+  @m_context.SET
+  def _setM_context(self, value: QSGRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGRenderContext * QSGSoftwareLayer::m_context'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGRenderContext
+    if not isinstance(value, (QSGRenderContext, NoneType)):
+      raise TypeException('m_context', value, QSGRenderContext, NoneType)
+    #  writes the data member QSGRenderContext * QSGSoftwareLayer::m_context
+    self.uglySide.call(
+        'ritual_set_16QSGSoftwareLayer9m_context', self._addressOf(value),
+    )
+
+  @m_renderer.SET
+  def _setM_renderer(self, value: QSGSoftwarePixmapRenderer) -> None:
+    """
+    Writes Qt's data member 'QSGSoftwarePixmapRenderer *
+    QSGSoftwareLayer::m_renderer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGSoftwarePixmapRenderer
+    if not isinstance(value, (QSGSoftwarePixmapRenderer, NoneType)):
+      raise TypeException(
+          'm_renderer', value, QSGSoftwarePixmapRenderer, NoneType)
+    #  writes the data member QSGSoftwarePixmapRenderer *
+    #      QSGSoftwareLayer::m_renderer
+    self.uglySide.call(
+        'ritual_set_16QSGSoftwareLayer10m_renderer', self._addressOf(value),
+    )
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGSoftwareLayer::m_rect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF QSGSoftwareLayer::m_rect
+    self.uglySide.call(
+        'ritual_set_16QSGSoftwareLayer6m_rect', self._valueOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGSoftwareLayer::m_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QSGSoftwareLayer::m_size
+    self.uglySide.call(
+        'ritual_set_16QSGSoftwareLayer6m_size', self._valueOf(value),
+    )
+
+  @m_pixmap.SET
+  def _setM_pixmap(self, value: QPixmap) -> None:
+    """
+    Writes Qt's data member 'QPixmap QSGSoftwareLayer::m_pixmap'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPixmap
+    if not isinstance(value, QPixmap):
+      raise TypeException('m_pixmap', value, QPixmap)
+    #  writes the data member QPixmap QSGSoftwareLayer::m_pixmap
+    self.uglySide.call(
+        'ritual_set_16QSGSoftwareLayer8m_pixmap', self._valueOf(value),
+    )
+
+  @m_device_pixel_ratio.SET
+  def _setM_device_pixel_ratio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSGSoftwareLayer::m_device_pixel_ratio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_device_pixel_ratio', value, int, float)
+    #  writes the data member qreal QSGSoftwareLayer::m_device_pixel_ratio
+    self.uglySide.call(
+        'ritual_set_16QSGSoftwareLayer20m_device_pixel_ratio', value,
+    )
+
+  @m_mirrorHorizontal.SET
+  def _setM_mirrorHorizontal(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGSoftwareLayer::m_mirrorHorizontal'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mirrorHorizontal', value, bool)
+    #  writes the data member bool QSGSoftwareLayer::m_mirrorHorizontal
+    self.uglySide.call(
+        'ritual_set_16QSGSoftwareLayer18m_mirrorHorizontal', value,
+    )
+
+  @m_mirrorVertical.SET
+  def _setM_mirrorVertical(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGSoftwareLayer::m_mirrorVertical'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mirrorVertical', value, bool)
+    #  writes the data member bool QSGSoftwareLayer::m_mirrorVertical
+    self.uglySide.call(
+        'ritual_set_16QSGSoftwareLayer16m_mirrorVertical', value,
+    )
+
+  @m_live.SET
+  def _setM_live(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGSoftwareLayer::m_live'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_live', value, bool)
+    #  writes the data member bool QSGSoftwareLayer::m_live
+    self.uglySide.call('ritual_set_16QSGSoftwareLayer6m_live', value)
+
+  @m_grab.SET
+  def _setM_grab(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGSoftwareLayer::m_grab'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_grab', value, bool)
+    #  writes the data member bool QSGSoftwareLayer::m_grab
+    self.uglySide.call('ritual_set_16QSGSoftwareLayer6m_grab', value)
+
+  @m_recursive.SET
+  def _setM_recursive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGSoftwareLayer::m_recursive'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_recursive', value, bool)
+    #  writes the data member bool QSGSoftwareLayer::m_recursive
+    self.uglySide.call('ritual_set_16QSGSoftwareLayer11m_recursive', value)
+
+  @m_dirtyTexture.SET
+  def _setM_dirtyTexture(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGSoftwareLayer::m_dirtyTexture'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirtyTexture', value, bool)
+    #  writes the data member bool QSGSoftwareLayer::m_dirtyTexture
+    self.uglySide.call(
+        'ritual_set_16QSGSoftwareLayer14m_dirtyTexture', value,
+    )
 
   @overload(QSGNode)
   @overload(NoneType)

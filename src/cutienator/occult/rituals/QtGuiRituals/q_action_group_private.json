@@ -17,6 +17,22 @@
     ],
     "ritual_own_ZN19QActionGroupPrivate10emitSignalENS_6SignalEP7QAction": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_19QActionGroupPrivate7actions": ["address", "address"],
+    "ritual_set_19QActionGroupPrivate7actions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QActionGroupPrivate7enabled": ["unsigned int", "address"],
+    "ritual_set_19QActionGroupPrivate7enabled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QActionGroupPrivate7visible": ["unsigned int", "address"],
+    "ritual_set_19QActionGroupPrivate7visible": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QActionGroupPrivate15exclusionPolicy": ["int", "address"],
+    "ritual_set_19QActionGroupPrivate15exclusionPolicy": [
+      "nothing", "address", "int"
     ]
   }
 }

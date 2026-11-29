@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -45,7 +46,7 @@ class QCoreAudioDeviceInfo(QAudioDevicePrivate):
   -----------
 
   No function of Qt's QCoreAudioDeviceInfo yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,6 +110,18 @@ class QCoreAudioDeviceInfo(QAudioDevicePrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCoreAudioDeviceInfo:
+    """
+    Gives a new QCoreAudioDeviceInfo made by Qt's copy constructor: a C++
+    QCoreAudioDeviceInfo of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCoreAudioDeviceInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QCoreAudioDeviceInfo:
+    """As '__copy__': C++ copies a QCoreAudioDeviceInfo whole."""
+    return QCoreAudioDeviceInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,6 +152,29 @@ class QCoreAudioDeviceInfo(QAudioDevicePrivate):
         'ritual_ZN20QCoreAudioDeviceInfoC1ERK10QByteArrayN12QAudioDevice4Mo'
         'deE',
         self._valueOf(device), mode.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCoreAudioDeviceInfo) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCoreAudioDeviceInfo::QCoreAudioDeviceInfo(const QCoreAudioDeviceInfo
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoreaudiodeviceinfo.html#QCoreAudioDeviceInfo
+
+    Parameters
+    ----------
+
+    other : QCoreAudioDeviceInfo
+      Passed on as a value: Qt reads the C++ QCoreAudioDeviceInfo, which
+      stays Python's own.
+    """
+    #  QCoreAudioDeviceInfo::QCoreAudioDeviceInfo(const QCoreAudioDeviceInfo
+    #      &other)
+    self._noteCreation(QCoreAudioDeviceInfo, lambda: Rituals.call(
+        'ritual_ZN20QCoreAudioDeviceInfoC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

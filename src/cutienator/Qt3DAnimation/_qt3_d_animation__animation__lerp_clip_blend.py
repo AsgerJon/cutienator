@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -44,10 +47,14 @@ class LerpClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
   -----------
 
   Every function of Qt's Qt3DAnimation::Animation::LerpClipBlend that has a
-  ritual and that Python can call so far, 8 names in all: 'blendFactor',
+  ritual and that Python can call so far, 10 names in all: 'blendFactor',
   'setBlendFactor', 'startClipId', 'setStartClipId', 'endClipId',
-  'setEndClipId', 'syncFromFrontEnd', 'duration'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'setEndClipId', 'syncFromFrontEnd', 'allDependencyIds',
+  'currentDependencyIds', 'duration'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's
+  Qt3DAnimation::Animation::LerpClipBlend that Python can read are
+  attributes, 3 in all: 'm_startClipId', 'm_endClipId', 'm_blendFactor'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,12 +62,6 @@ class LerpClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
   - Qt's 'Qt3DAnimation::Animation::LerpClipBlend::~LerpClipBlend()': the
     destructor: Python never removes a C++
     Qt3DAnimation::Animation::LerpClipBlend.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DAnimation::Animation::LerpClipBlend::allDependencyIds() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DAnimation::Animation::LerpClipBlend::currentDependencyIds() const':
-    gives a type Python has no way to take yet.
   - Qt's 'ClipResults Qt3DAnimation::Animation::LerpClipBlend::doBlend(const
     QList<ClipResults> &blendData) const': names
     'QList<Qt3DAnimation::Animation::ClipResults>', which has no cute class
@@ -101,12 +102,65 @@ class LerpClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::LerpClipBlend, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_startClipId = Field()
+  m_endClipId = Field()
+  m_blendFactor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_startClipId.GET
+  def _getM_startClipId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::LerpClipBlend::m_startClipId' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::LerpClipBlend. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::LerpClipBlend::m_startClipId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation13LerpClipBlend13m_startClipId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_endClipId.GET
+  def _getM_endClipId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::LerpClipBlend::m_endClipId' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::LerpClipBlend. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::LerpClipBlend::m_endClipId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation13LerpClipBlend11m_endClipId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_blendFactor.GET
+  def _getM_blendFactor(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::Animation::LerpClipBlend::m_blendFactor'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::Animation::LerpClipBlend::m_blendFactor
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation13LerpClipBlend13m_blendFactor',
+    )
 
   def blendFactor(self) -> float:
     """
@@ -165,6 +219,51 @@ class LerpClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
     )
     return Qt3DCore.QNodeId._cuteOwning(address)
 
+  def allDependencyIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DAnimation::Animation::LerpClipBlend::allDependencyIds() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-lerpclipblend.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DAnimation::Animation::LerpClipBlend::allDependencyIds() const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation13LerpClipBlend16allDependencyI'
+        'dsEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
+
+  def currentDependencyIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DAnimation::Animation::LerpClipBlend::currentDependencyIds() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-lerpclipblend.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DAnimation::Animation::LerpClipBlend::currentDependencyIds()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation13LerpClipBlend20currentDepende'
+        'ncyIdsEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
+
   def duration(self) -> float:
     """
     Calls Qt's 'double Qt3DAnimation::Animation::LerpClipBlend::duration()
@@ -184,6 +283,54 @@ class LerpClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_startClipId.SET
+  def _setM_startClipId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::LerpClipBlend::m_startClipId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_startClipId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::LerpClipBlend::m_startClipId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation13LerpClipBlend13m_startClipId',
+        self._valueOf(value),
+    )
+
+  @m_endClipId.SET
+  def _setM_endClipId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::LerpClipBlend::m_endClipId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_endClipId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::LerpClipBlend::m_endClipId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation13LerpClipBlend11m_endClipId',
+        self._valueOf(value),
+    )
+
+  @m_blendFactor.SET
+  def _setM_blendFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::Animation::LerpClipBlend::m_blendFactor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_blendFactor', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::Animation::LerpClipBlend::m_blendFactor
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation13LerpClipBlend13m_blendFactor',
+        value,
+    )
 
   @overload(float)
   def setBlendFactor(self, blendFactor: float) -> None:

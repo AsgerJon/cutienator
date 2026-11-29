@@ -21,6 +21,26 @@
     ],
     "ritual_ZN23QGeoPolygonPrivateEager17updateBoundingBoxEv": [
       "nothing", "address"
+    ],
+    "ritual_get_23QGeoPolygonPrivateEager9m_deltaXs": ["address", "address"],
+    "ritual_set_23QGeoPolygonPrivateEager9m_deltaXs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QGeoPolygonPrivateEager6m_minX": ["double", "address"],
+    "ritual_set_23QGeoPolygonPrivateEager6m_minX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QGeoPolygonPrivateEager6m_maxX": ["double", "address"],
+    "ritual_set_23QGeoPolygonPrivateEager6m_maxX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QGeoPolygonPrivateEager9m_minLati": ["double", "address"],
+    "ritual_set_23QGeoPolygonPrivateEager9m_minLati": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QGeoPolygonPrivateEager9m_maxLati": ["double", "address"],
+    "ritual_set_23QGeoPolygonPrivateEager9m_maxLati": [
+      "nothing", "address", "double"
     ]
   }
 }

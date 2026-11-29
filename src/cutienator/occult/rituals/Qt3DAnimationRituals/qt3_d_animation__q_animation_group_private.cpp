@@ -74,3 +74,79 @@ const Qt3DAnimation::QAnimationGroup *ritual_ZNK13Qt3DAnimation22QAnimationGroup
     const Qt3DAnimation::QAnimationGroupPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <Qt3DAnimation/qabstractanimation.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QString
+//      Qt3DAnimation::QAnimationGroupPrivate::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation22QAnimationGroupPrivate6m_name(
+    Qt3DAnimation::QAnimationGroupPrivate *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::QAnimationGroupPrivate::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation22QAnimationGroupPrivate6m_name(
+    Qt3DAnimation::QAnimationGroupPrivate *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QList<Qt3DAnimation::QAbstractAnimation *>
+//      Qt3DAnimation::QAnimationGroupPrivate::m_animations
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::QAbstractAnimation *> *ritual_get_13Qt3DAnimation22QAnimationGroupPrivate12m_animations(
+    Qt3DAnimation::QAnimationGroupPrivate *self) {
+  return &self->m_animations;
+}
+
+//  writes the data member QList<Qt3DAnimation::QAbstractAnimation *>
+//      Qt3DAnimation::QAnimationGroupPrivate::m_animations
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation22QAnimationGroupPrivate12m_animations(
+    Qt3DAnimation::QAnimationGroupPrivate *self,
+    const QList<Qt3DAnimation::QAbstractAnimation *> *value) {
+  self->m_animations = *value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QAnimationGroupPrivate::m_position
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation22QAnimationGroupPrivate10m_position(
+    Qt3DAnimation::QAnimationGroupPrivate *self) {
+  return self->m_position;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QAnimationGroupPrivate::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation22QAnimationGroupPrivate10m_position(
+    Qt3DAnimation::QAnimationGroupPrivate *self,
+    float value) {
+  self->m_position = value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QAnimationGroupPrivate::m_duration
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation22QAnimationGroupPrivate10m_duration(
+    Qt3DAnimation::QAnimationGroupPrivate *self) {
+  return self->m_duration;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QAnimationGroupPrivate::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation22QAnimationGroupPrivate10m_duration(
+    Qt3DAnimation::QAnimationGroupPrivate *self,
+    float value) {
+  self->m_duration = value;
+}

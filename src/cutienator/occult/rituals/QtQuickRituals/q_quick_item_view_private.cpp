@@ -3450,3 +3450,806 @@ void ritual_own_ZN21QQuickItemViewPrivate19itemGeometryChangedEP10QQuickItem20QQ
 
 #endif  // QT_CONFIG(quick_itemview)
 #endif  // QT_CONFIG(quick_itemview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_itemview)
+#if QT_CONFIG(quick_itemview)
+#include <QtCore/qlist.h>
+
+//  reads the data member int QQuickItemViewPrivate::itemCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickItemViewPrivate9itemCount(
+    QQuickItemViewPrivate *self) {
+  return self->itemCount;
+}
+
+//  writes the data member int QQuickItemViewPrivate::itemCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate9itemCount(
+    QQuickItemViewPrivate *self,
+    int value) {
+  self->itemCount = value;
+}
+
+//  reads the data member int QQuickItemViewPrivate::buffer
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickItemViewPrivate6buffer(QQuickItemViewPrivate *self) {
+  return self->buffer;
+}
+
+//  writes the data member int QQuickItemViewPrivate::buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate6buffer(
+    QQuickItemViewPrivate *self,
+    int value) {
+  self->buffer = value;
+}
+
+//  reads the data member int QQuickItemViewPrivate::bufferMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickItemViewPrivate10bufferMode(
+    QQuickItemViewPrivate *self) {
+  return self->bufferMode;
+}
+
+//  writes the data member int QQuickItemViewPrivate::bufferMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate10bufferMode(
+    QQuickItemViewPrivate *self,
+    int value) {
+  self->bufferMode = value;
+}
+
+//  reads the data member int QQuickItemViewPrivate::displayMarginBeginning
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickItemViewPrivate22displayMarginBeginning(
+    QQuickItemViewPrivate *self) {
+  return self->displayMarginBeginning;
+}
+
+//  writes the data member int QQuickItemViewPrivate::displayMarginBeginning
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate22displayMarginBeginning(
+    QQuickItemViewPrivate *self,
+    int value) {
+  self->displayMarginBeginning = value;
+}
+
+//  reads the data member int QQuickItemViewPrivate::displayMarginEnd
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickItemViewPrivate16displayMarginEnd(
+    QQuickItemViewPrivate *self) {
+  return self->displayMarginEnd;
+}
+
+//  writes the data member int QQuickItemViewPrivate::displayMarginEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate16displayMarginEnd(
+    QQuickItemViewPrivate *self,
+    int value) {
+  self->displayMarginEnd = value;
+}
+
+//  reads the data member Qt::LayoutDirection
+//      QQuickItemViewPrivate::layoutDirection
+extern "C" Q_DECL_EXPORT
+Qt::LayoutDirection ritual_get_21QQuickItemViewPrivate15layoutDirection(
+    QQuickItemViewPrivate *self) {
+  return self->layoutDirection;
+}
+
+//  writes the data member Qt::LayoutDirection
+//      QQuickItemViewPrivate::layoutDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate15layoutDirection(
+    QQuickItemViewPrivate *self,
+    Qt::LayoutDirection value) {
+  self->layoutDirection = value;
+}
+
+//  reads the data member QQuickItemView::VerticalLayoutDirection
+//      QQuickItemViewPrivate::verticalLayoutDirection
+extern "C" Q_DECL_EXPORT
+QQuickItemView::VerticalLayoutDirection ritual_get_21QQuickItemViewPrivate23verticalLayoutDirection(
+    QQuickItemViewPrivate *self) {
+  return self->verticalLayoutDirection;
+}
+
+//  writes the data member QQuickItemView::VerticalLayoutDirection
+//      QQuickItemViewPrivate::verticalLayoutDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate23verticalLayoutDirection(
+    QQuickItemViewPrivate *self,
+    QQuickItemView::VerticalLayoutDirection value) {
+  self->verticalLayoutDirection = value;
+}
+
+//  reads the data member QList<FxViewItem *>
+//      QQuickItemViewPrivate::visibleItems
+extern "C" Q_DECL_EXPORT
+QList<FxViewItem *> *ritual_get_21QQuickItemViewPrivate12visibleItems(
+    QQuickItemViewPrivate *self) {
+  return &self->visibleItems;
+}
+
+//  writes the data member QList<FxViewItem *>
+//      QQuickItemViewPrivate::visibleItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate12visibleItems(
+    QQuickItemViewPrivate *self,
+    const QList<FxViewItem *> *value) {
+  self->visibleItems = *value;
+}
+
+//  reads the data member qreal
+//      QQuickItemViewPrivate::firstVisibleItemPosition
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickItemViewPrivate24firstVisibleItemPosition(
+    QQuickItemViewPrivate *self) {
+  return self->firstVisibleItemPosition;
+}
+
+//  writes the data member qreal
+//      QQuickItemViewPrivate::firstVisibleItemPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate24firstVisibleItemPosition(
+    QQuickItemViewPrivate *self,
+    qreal value) {
+  self->firstVisibleItemPosition = value;
+}
+
+//  reads the data member int QQuickItemViewPrivate::visibleIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickItemViewPrivate12visibleIndex(
+    QQuickItemViewPrivate *self) {
+  return self->visibleIndex;
+}
+
+//  writes the data member int QQuickItemViewPrivate::visibleIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate12visibleIndex(
+    QQuickItemViewPrivate *self,
+    int value) {
+  self->visibleIndex = value;
+}
+
+//  reads the data member int QQuickItemViewPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickItemViewPrivate12currentIndex(
+    QQuickItemViewPrivate *self) {
+  return self->currentIndex;
+}
+
+//  writes the data member int QQuickItemViewPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate12currentIndex(
+    QQuickItemViewPrivate *self,
+    int value) {
+  self->currentIndex = value;
+}
+
+//  reads the data member FxViewItem * QQuickItemViewPrivate::currentItem
+extern "C" Q_DECL_EXPORT
+FxViewItem *ritual_get_21QQuickItemViewPrivate11currentItem(
+    QQuickItemViewPrivate *self) {
+  return self->currentItem;
+}
+
+//  writes the data member FxViewItem * QQuickItemViewPrivate::currentItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate11currentItem(
+    QQuickItemViewPrivate *self,
+    FxViewItem *value) {
+  self->currentItem = value;
+}
+
+//  reads the data member FxViewItem * QQuickItemViewPrivate::trackedItem
+extern "C" Q_DECL_EXPORT
+FxViewItem *ritual_get_21QQuickItemViewPrivate11trackedItem(
+    QQuickItemViewPrivate *self) {
+  return self->trackedItem;
+}
+
+//  writes the data member FxViewItem * QQuickItemViewPrivate::trackedItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate11trackedItem(
+    QQuickItemViewPrivate *self,
+    FxViewItem *value) {
+  self->trackedItem = value;
+}
+
+//  reads the data member int QQuickItemViewPrivate::requestedIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickItemViewPrivate14requestedIndex(
+    QQuickItemViewPrivate *self) {
+  return self->requestedIndex;
+}
+
+//  writes the data member int QQuickItemViewPrivate::requestedIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate14requestedIndex(
+    QQuickItemViewPrivate *self,
+    int value) {
+  self->requestedIndex = value;
+}
+
+//  reads the data member QQuickItemViewChangeSet
+//      QQuickItemViewPrivate::currentChanges
+extern "C" Q_DECL_EXPORT
+QQuickItemViewChangeSet *ritual_get_21QQuickItemViewPrivate14currentChanges(
+    QQuickItemViewPrivate *self) {
+  return &self->currentChanges;
+}
+
+//  writes the data member QQuickItemViewChangeSet
+//      QQuickItemViewPrivate::currentChanges
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate14currentChanges(
+    QQuickItemViewPrivate *self,
+    const QQuickItemViewChangeSet *value) {
+  self->currentChanges = *value;
+}
+
+//  reads the data member QQuickItemViewChangeSet
+//      QQuickItemViewPrivate::bufferedChanges
+extern "C" Q_DECL_EXPORT
+QQuickItemViewChangeSet *ritual_get_21QQuickItemViewPrivate15bufferedChanges(
+    QQuickItemViewPrivate *self) {
+  return &self->bufferedChanges;
+}
+
+//  writes the data member QQuickItemViewChangeSet
+//      QQuickItemViewPrivate::bufferedChanges
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate15bufferedChanges(
+    QQuickItemViewPrivate *self,
+    const QQuickItemViewChangeSet *value) {
+  self->bufferedChanges = *value;
+}
+
+//  reads the data member QQmlComponent *
+//      QQuickItemViewPrivate::highlightComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_21QQuickItemViewPrivate18highlightComponent(
+    QQuickItemViewPrivate *self) {
+  return self->highlightComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QQuickItemViewPrivate::highlightComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate18highlightComponent(
+    QQuickItemViewPrivate *self,
+    QQmlComponent *value) {
+  self->highlightComponent = value;
+}
+
+//  reads the data member int QQuickItemViewPrivate::highlightRange
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickItemViewPrivate14highlightRange(
+    QQuickItemViewPrivate *self) {
+  return self->highlightRange;
+}
+
+//  writes the data member int QQuickItemViewPrivate::highlightRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate14highlightRange(
+    QQuickItemViewPrivate *self,
+    int value) {
+  self->highlightRange = value;
+}
+
+//  reads the data member qreal QQuickItemViewPrivate::highlightRangeStart
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickItemViewPrivate19highlightRangeStart(
+    QQuickItemViewPrivate *self) {
+  return self->highlightRangeStart;
+}
+
+//  writes the data member qreal QQuickItemViewPrivate::highlightRangeStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate19highlightRangeStart(
+    QQuickItemViewPrivate *self,
+    qreal value) {
+  self->highlightRangeStart = value;
+}
+
+//  reads the data member qreal QQuickItemViewPrivate::highlightRangeEnd
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickItemViewPrivate17highlightRangeEnd(
+    QQuickItemViewPrivate *self) {
+  return self->highlightRangeEnd;
+}
+
+//  writes the data member qreal QQuickItemViewPrivate::highlightRangeEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate17highlightRangeEnd(
+    QQuickItemViewPrivate *self,
+    qreal value) {
+  self->highlightRangeEnd = value;
+}
+
+//  reads the data member int QQuickItemViewPrivate::highlightMoveDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickItemViewPrivate21highlightMoveDuration(
+    QQuickItemViewPrivate *self) {
+  return self->highlightMoveDuration;
+}
+
+//  writes the data member int QQuickItemViewPrivate::highlightMoveDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate21highlightMoveDuration(
+    QQuickItemViewPrivate *self,
+    int value) {
+  self->highlightMoveDuration = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QQuickItemViewPrivate::headerComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_21QQuickItemViewPrivate15headerComponent(
+    QQuickItemViewPrivate *self) {
+  return self->headerComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QQuickItemViewPrivate::headerComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate15headerComponent(
+    QQuickItemViewPrivate *self,
+    QQmlComponent *value) {
+  self->headerComponent = value;
+}
+
+//  reads the data member FxViewItem * QQuickItemViewPrivate::header
+extern "C" Q_DECL_EXPORT
+FxViewItem *ritual_get_21QQuickItemViewPrivate6header(
+    QQuickItemViewPrivate *self) {
+  return self->header;
+}
+
+//  writes the data member FxViewItem * QQuickItemViewPrivate::header
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate6header(
+    QQuickItemViewPrivate *self,
+    FxViewItem *value) {
+  self->header = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QQuickItemViewPrivate::footerComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_21QQuickItemViewPrivate15footerComponent(
+    QQuickItemViewPrivate *self) {
+  return self->footerComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QQuickItemViewPrivate::footerComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate15footerComponent(
+    QQuickItemViewPrivate *self,
+    QQmlComponent *value) {
+  self->footerComponent = value;
+}
+
+//  reads the data member FxViewItem * QQuickItemViewPrivate::footer
+extern "C" Q_DECL_EXPORT
+FxViewItem *ritual_get_21QQuickItemViewPrivate6footer(
+    QQuickItemViewPrivate *self) {
+  return self->footer;
+}
+
+//  writes the data member FxViewItem * QQuickItemViewPrivate::footer
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate6footer(
+    QQuickItemViewPrivate *self,
+    FxViewItem *value) {
+  self->footer = value;
+}
+
+//  reads the data member QQmlInstanceModel::ReusableFlag
+//      QQuickItemViewPrivate::reusableFlag
+extern "C" Q_DECL_EXPORT
+QQmlInstanceModel::ReusableFlag ritual_get_21QQuickItemViewPrivate12reusableFlag(
+    QQuickItemViewPrivate *self) {
+  return self->reusableFlag;
+}
+
+//  writes the data member QQmlInstanceModel::ReusableFlag
+//      QQuickItemViewPrivate::reusableFlag
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate12reusableFlag(
+    QQuickItemViewPrivate *self,
+    QQmlInstanceModel::ReusableFlag value) {
+  self->reusableFlag = value;
+}
+
+#if QT_CONFIG(quick_viewtransitions)
+//  reads the data member QQuickItemViewTransitioner *
+//      QQuickItemViewPrivate::transitioner
+extern "C" Q_DECL_EXPORT
+QQuickItemViewTransitioner *ritual_get_21QQuickItemViewPrivate12transitioner(
+    QQuickItemViewPrivate *self) {
+  return self->transitioner;
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+#if QT_CONFIG(quick_viewtransitions)
+//  writes the data member QQuickItemViewTransitioner *
+//      QQuickItemViewPrivate::transitioner
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate12transitioner(
+    QQuickItemViewPrivate *self,
+    QQuickItemViewTransitioner *value) {
+  self->transitioner = value;
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+#if QT_CONFIG(quick_viewtransitions)
+//  reads the data member QList<FxViewItem *>
+//      QQuickItemViewPrivate::releasePendingTransition
+extern "C" Q_DECL_EXPORT
+QList<FxViewItem *> *ritual_get_21QQuickItemViewPrivate24releasePendingTransition(
+    QQuickItemViewPrivate *self) {
+  return &self->releasePendingTransition;
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+#if QT_CONFIG(quick_viewtransitions)
+//  writes the data member QList<FxViewItem *>
+//      QQuickItemViewPrivate::releasePendingTransition
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate24releasePendingTransition(
+    QQuickItemViewPrivate *self,
+    const QList<FxViewItem *> *value) {
+  self->releasePendingTransition = *value;
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+//  reads the data member qreal QQuickItemViewPrivate::minExtent
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickItemViewPrivate9minExtent(
+    QQuickItemViewPrivate *self) {
+  return self->minExtent;
+}
+
+//  writes the data member qreal QQuickItemViewPrivate::minExtent
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate9minExtent(
+    QQuickItemViewPrivate *self,
+    qreal value) {
+  self->minExtent = value;
+}
+
+//  reads the data member qreal QQuickItemViewPrivate::maxExtent
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickItemViewPrivate9maxExtent(
+    QQuickItemViewPrivate *self) {
+  return self->maxExtent;
+}
+
+//  writes the data member qreal QQuickItemViewPrivate::maxExtent
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate9maxExtent(
+    QQuickItemViewPrivate *self,
+    qreal value) {
+  self->maxExtent = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::ownModel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate8ownModel(
+    QQuickItemViewPrivate *self) {
+  return self->ownModel;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::ownModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate8ownModel(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->ownModel = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::wrap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate4wrap(QQuickItemViewPrivate *self) {
+  return self->wrap;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::wrap
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate4wrap(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->wrap = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::keyNavigationEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate20keyNavigationEnabled(
+    QQuickItemViewPrivate *self) {
+  return self->keyNavigationEnabled;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::keyNavigationEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate20keyNavigationEnabled(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->keyNavigationEnabled = value;
+}
+
+//  reads the data member bool
+//      QQuickItemViewPrivate::explicitKeyNavigationEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate28explicitKeyNavigationEnabled(
+    QQuickItemViewPrivate *self) {
+  return self->explicitKeyNavigationEnabled;
+}
+
+//  writes the data member bool
+//      QQuickItemViewPrivate::explicitKeyNavigationEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate28explicitKeyNavigationEnabled(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->explicitKeyNavigationEnabled = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::inLayout
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate8inLayout(
+    QQuickItemViewPrivate *self) {
+  return self->inLayout;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::inLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate8inLayout(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->inLayout = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::inViewportMoved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate15inViewportMoved(
+    QQuickItemViewPrivate *self) {
+  return self->inViewportMoved;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::inViewportMoved
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate15inViewportMoved(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->inViewportMoved = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::forceLayout
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate11forceLayout(
+    QQuickItemViewPrivate *self) {
+  return self->forceLayout;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::forceLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate11forceLayout(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->forceLayout = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::currentIndexCleared
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate19currentIndexCleared(
+    QQuickItemViewPrivate *self) {
+  return self->currentIndexCleared;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::currentIndexCleared
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate19currentIndexCleared(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->currentIndexCleared = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::haveHighlightRange
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate18haveHighlightRange(
+    QQuickItemViewPrivate *self) {
+  return self->haveHighlightRange;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::haveHighlightRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate18haveHighlightRange(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->haveHighlightRange = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::autoHighlight
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate13autoHighlight(
+    QQuickItemViewPrivate *self) {
+  return self->autoHighlight;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::autoHighlight
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate13autoHighlight(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->autoHighlight = value;
+}
+
+//  reads the data member bool
+//      QQuickItemViewPrivate::highlightRangeStartValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate24highlightRangeStartValid(
+    QQuickItemViewPrivate *self) {
+  return self->highlightRangeStartValid;
+}
+
+//  writes the data member bool
+//      QQuickItemViewPrivate::highlightRangeStartValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate24highlightRangeStartValid(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->highlightRangeStartValid = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::highlightRangeEndValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate22highlightRangeEndValid(
+    QQuickItemViewPrivate *self) {
+  return self->highlightRangeEndValid;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::highlightRangeEndValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate22highlightRangeEndValid(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->highlightRangeEndValid = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::fillCacheBuffer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate15fillCacheBuffer(
+    QQuickItemViewPrivate *self) {
+  return self->fillCacheBuffer;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::fillCacheBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate15fillCacheBuffer(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->fillCacheBuffer = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::inRequest
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate9inRequest(
+    QQuickItemViewPrivate *self) {
+  return self->inRequest;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::inRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate9inRequest(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->inRequest = value;
+}
+
+#if QT_CONFIG(quick_viewtransitions)
+//  reads the data member bool
+//      QQuickItemViewPrivate::runDelayedRemoveTransition
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate26runDelayedRemoveTransition(
+    QQuickItemViewPrivate *self) {
+  return self->runDelayedRemoveTransition;
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+#if QT_CONFIG(quick_viewtransitions)
+//  writes the data member bool
+//      QQuickItemViewPrivate::runDelayedRemoveTransition
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate26runDelayedRemoveTransition(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->runDelayedRemoveTransition = value;
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+//  reads the data member bool QQuickItemViewPrivate::delegateValidated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate17delegateValidated(
+    QQuickItemViewPrivate *self) {
+  return self->delegateValidated;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::delegateValidated
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate17delegateValidated(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->delegateValidated = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::isClearing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate10isClearing(
+    QQuickItemViewPrivate *self) {
+  return self->isClearing;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::isClearing
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate10isClearing(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->isClearing = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::explicitDelegate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate16explicitDelegate(
+    QQuickItemViewPrivate *self) {
+  return self->explicitDelegate;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::explicitDelegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate16explicitDelegate(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->explicitDelegate = value;
+}
+
+//  reads the data member bool
+//      QQuickItemViewPrivate::explicitDelegateModelAccess
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate27explicitDelegateModelAccess(
+    QQuickItemViewPrivate *self) {
+  return self->explicitDelegateModelAccess;
+}
+
+//  writes the data member bool
+//      QQuickItemViewPrivate::explicitDelegateModelAccess
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate27explicitDelegateModelAccess(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->explicitDelegateModelAccess = value;
+}
+
+//  reads the data member bool QQuickItemViewPrivate::inRefill
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickItemViewPrivate8inRefill(
+    QQuickItemViewPrivate *self) {
+  return self->inRefill;
+}
+
+//  writes the data member bool QQuickItemViewPrivate::inRefill
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickItemViewPrivate8inRefill(
+    QQuickItemViewPrivate *self,
+    bool value) {
+  self->inRefill = value;
+}
+
+#endif  // QT_CONFIG(quick_itemview)
+#endif  // QT_CONFIG(quick_itemview)

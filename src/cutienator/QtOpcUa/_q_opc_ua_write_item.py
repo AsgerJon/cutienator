@@ -448,6 +448,18 @@ class QOpcUaWriteItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaWriteItem:
+    """
+    Gives a new QOpcUaWriteItem made by Qt's copy constructor: a C++
+    QOpcUaWriteItem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaWriteItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaWriteItem:
+    """As '__copy__': C++ copies a QOpcUaWriteItem whole."""
+    return QOpcUaWriteItem(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

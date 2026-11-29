@@ -32,3 +32,23 @@ void ritual_ZN18QMultimediaPrivate25QQmlContextSourceResolverD1Ev(
     QMultimediaPrivate::QQmlContextSourceResolver *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMultimediaPrivate::QQmlContextSourceResolver::QQmlContextSourceResolver(
+//      const QMultimediaPrivate::QQmlContextSourceResolver &other)
+extern "C" Q_DECL_EXPORT
+QMultimediaPrivate::QQmlContextSourceResolver *ritual_ZN18QMultimediaPrivate25QQmlContextSourceResolverC1ERKS0_(
+    const QMultimediaPrivate::QQmlContextSourceResolver *other) {
+  return new QMultimediaPrivate::QQmlContextSourceResolver(*other);
+}
+
+//  reads the data member const QObject *const
+//      QMultimediaPrivate::QQmlContextSourceResolver::m_objectForContext
+extern "C" Q_DECL_EXPORT
+const QObject *ritual_get_18QMultimediaPrivate25QQmlContextSourceResolver18m_objectForContext(
+    QMultimediaPrivate::QQmlContextSourceResolver *self) {
+  return self->m_objectForContext;
+}

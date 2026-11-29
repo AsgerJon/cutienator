@@ -31,6 +31,43 @@
     "ritual_ZeqRK25QPdfDocumentRenderOptionsS1_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN25QPdfDocumentRenderOptionsD1Ev": ["nothing", "address"]
+    "ritual_ZN25QPdfDocumentRenderOptionsD1Ev": ["nothing", "address"],
+    "ritual_ZN25QPdfDocumentRenderOptionsC1ERKS_": ["address", "address"],
+    "ritual_get_25QPdfDocumentRenderOptions10m_clipRect": [
+      "address", "address"
+    ],
+    "ritual_set_25QPdfDocumentRenderOptions10m_clipRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QPdfDocumentRenderOptions12m_scaledSize": [
+      "address", "address"
+    ],
+    "ritual_set_25QPdfDocumentRenderOptions12m_scaledSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QPdfDocumentRenderOptions13m_renderFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QPdfDocumentRenderOptions13m_renderFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QPdfDocumentRenderOptions10m_rotation": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QPdfDocumentRenderOptions10m_rotation": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QPdfDocumentRenderOptions10m_reserved": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QPdfDocumentRenderOptions10m_reserved": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QPdfDocumentRenderOptions11m_reserved2": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QPdfDocumentRenderOptions11m_reserved2": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

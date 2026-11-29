@@ -62,6 +62,46 @@
     "ritual_ZN14QSSGRenderNode27calculateMVPAndNormalMatrixERK10QMatrix4x4S2_RS0_R14QGenericMatrixILi3ELi3EfE": [
       "nothing", "address", "address", "address", "address"
     ],
-    "ritual_ZN14QSSGRenderNode13signedSquaredEf": ["float", "float"]
+    "ritual_ZN14QSSGRenderNode13signedSquaredEf": ["float", "float"],
+    "ritual_get_14QSSGRenderNode5pivot": ["address", "address"],
+    "ritual_set_14QSSGRenderNode5pivot": ["nothing", "address", "address"],
+    "ritual_get_14QSSGRenderNode11staticFlags": ["int", "address"],
+    "ritual_set_14QSSGRenderNode11staticFlags": ["nothing", "address", "int"],
+    "ritual_get_14QSSGRenderNode12localOpacity": ["float", "address"],
+    "ritual_set_14QSSGRenderNode12localOpacity": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14QSSGRenderNode5flags": ["unsigned int", "address"],
+    "ritual_set_14QSSGRenderNode5flags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QSSGRenderNode14localTransform": ["address", "address"],
+    "ritual_set_14QSSGRenderNode14localTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QSSGRenderNode11rootNodeRef": ["address", "address"],
+    "ritual_set_14QSSGRenderNode11rootNodeRef": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QSSGRenderNode6parent": ["address", "address"],
+    "ritual_set_14QSSGRenderNode6parent": ["nothing", "address", "address"],
+    "ritual_get_14QSSGRenderNode11nextSibling": ["address", "address"],
+    "ritual_set_14QSSGRenderNode11nextSibling": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QSSGRenderNode15previousSibling": ["address", "address"],
+    "ritual_set_14QSSGRenderNode15previousSibling": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QSSGRenderNode12instanceRoot": ["address", "address"],
+    "ritual_set_14QSSGRenderNode12instanceRoot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QSSGRenderNode3tag": ["address", "address"],
+    "ritual_set_14QSSGRenderNode3tag": ["nothing", "address", "address"],
+    "ritual_get_14QSSGRenderNode15debugObjectName": ["text", "address"],
+    "ritual_set_14QSSGRenderNode15debugObjectName": [
+      "nothing", "address", "text"
+    ]
   }
 }

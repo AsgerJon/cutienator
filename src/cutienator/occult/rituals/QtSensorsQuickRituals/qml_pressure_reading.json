@@ -51,6 +51,10 @@
     "ritual_own_ZN18QmlPressureReading13readingUpdateEv": [
       "nothing", "address"
     ],
-    "ritual_drop_QmlPressureReading__QBindable_qreal": ["nothing", "address"]
+    "ritual_drop_QmlPressureReading__QBindable_qreal": ["nothing", "address"],
+    "ritual_get_18QmlPressureReading8m_sensor": ["address", "address"],
+    "ritual_set_18QmlPressureReading8m_sensor": [
+      "nothing", "address", "address"
+    ]
   }
 }

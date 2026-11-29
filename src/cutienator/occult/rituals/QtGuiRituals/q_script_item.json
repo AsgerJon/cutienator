@@ -10,6 +10,32 @@
     ],
     "ritual_ZNK11QScriptItem6heightEv": ["address", "address"],
     "ritual_ZN11QScriptItemC1Ev": ["address"],
-    "ritual_ZN11QScriptItemD1Ev": ["nothing", "address"]
+    "ritual_ZN11QScriptItemD1Ev": ["nothing", "address"],
+    "ritual_ZN11QScriptItemC1ERKS_": ["address", "address"],
+    "ritual_get_11QScriptItem8position": ["int", "address"],
+    "ritual_set_11QScriptItem8position": ["nothing", "address", "int"],
+    "ritual_get_11QScriptItem8analysis": ["address", "address"],
+    "ritual_set_11QScriptItem8analysis": ["nothing", "address", "address"],
+    "ritual_get_11QScriptItem10num_glyphs": ["unsigned short", "address"],
+    "ritual_set_11QScriptItem10num_glyphs": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QScriptItem7descent": ["address", "address"],
+    "ritual_set_11QScriptItem7descent": ["nothing", "address", "address"],
+    "ritual_get_11QScriptItem6ascent": ["address", "address"],
+    "ritual_set_11QScriptItem6ascent": ["nothing", "address", "address"],
+    "ritual_get_11QScriptItem7leading": ["address", "address"],
+    "ritual_set_11QScriptItem7leading": ["nothing", "address", "address"],
+    "ritual_get_11QScriptItem5width": ["address", "address"],
+    "ritual_set_11QScriptItem5width": ["nothing", "address", "address"],
+    "ritual_get_11QScriptItem17glyph_data_offset": ["int", "address"],
+    "ritual_set_11QScriptItem17glyph_data_offset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QScriptItem": ["address"],
+    "ritual_list_add_QScriptItem": ["nothing", "address", "address"],
+    "ritual_list_size_QScriptItem": ["long long", "address"],
+    "ritual_list_at_QScriptItem": ["address", "address", "long long"],
+    "ritual_list_drop_QScriptItem": ["nothing", "address"]
   }
 }

@@ -26,6 +26,8 @@
     "ritual_ZN10QZipReader5closeEv": ["nothing", "address"],
     "ritual_drop_QZipReader__QList_QZipReader_FileInfo": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_10QZipReader1d": ["address", "address"],
+    "ritual_set_10QZipReader1d": ["nothing", "address", "address"]
   }
 }

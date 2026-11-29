@@ -1356,3 +1356,139 @@ void ritual_own_ZN26QQuickShapeGenericRenderer17handleSceneChangeEP12QQuickWindo
     QQuickWindow *window) {
   self->QQuickShapeGenericRenderer::handleSceneChange(window);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickItem * QQuickShapeGenericRenderer::m_item
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_26QQuickShapeGenericRenderer6m_item(
+    QQuickShapeGenericRenderer *self) {
+  return self->m_item;
+}
+
+//  writes the data member QQuickItem * QQuickShapeGenericRenderer::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickShapeGenericRenderer6m_item(
+    QQuickShapeGenericRenderer *self,
+    QQuickItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QSGRendererInterface::GraphicsApi
+//      QQuickShapeGenericRenderer::m_api
+extern "C" Q_DECL_EXPORT
+QSGRendererInterface::GraphicsApi ritual_get_26QQuickShapeGenericRenderer5m_api(
+    QQuickShapeGenericRenderer *self) {
+  return self->m_api;
+}
+
+//  writes the data member QSGRendererInterface::GraphicsApi
+//      QQuickShapeGenericRenderer::m_api
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickShapeGenericRenderer5m_api(
+    QQuickShapeGenericRenderer *self,
+    QSGRendererInterface::GraphicsApi value) {
+  self->m_api = value;
+}
+
+//  reads the data member QQuickShapeGenericNode *
+//      QQuickShapeGenericRenderer::m_rootNode
+extern "C" Q_DECL_EXPORT
+QQuickShapeGenericNode *ritual_get_26QQuickShapeGenericRenderer10m_rootNode(
+    QQuickShapeGenericRenderer *self) {
+  return self->m_rootNode;
+}
+
+//  writes the data member QQuickShapeGenericNode *
+//      QQuickShapeGenericRenderer::m_rootNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickShapeGenericRenderer10m_rootNode(
+    QQuickShapeGenericRenderer *self,
+    QQuickShapeGenericNode *value) {
+  self->m_rootNode = value;
+}
+
+//  reads the data member int QQuickShapeGenericRenderer::m_accDirty
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuickShapeGenericRenderer10m_accDirty(
+    QQuickShapeGenericRenderer *self) {
+  return self->m_accDirty;
+}
+
+//  writes the data member int QQuickShapeGenericRenderer::m_accDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickShapeGenericRenderer10m_accDirty(
+    QQuickShapeGenericRenderer *self,
+    int value) {
+  self->m_accDirty = value;
+}
+
+//  reads the data member void (*)(void *)
+//      QQuickShapeGenericRenderer::m_asyncCallback
+extern "C" Q_DECL_EXPORT
+void *ritual_get_26QQuickShapeGenericRenderer15m_asyncCallback(
+    QQuickShapeGenericRenderer *self) {
+  return reinterpret_cast<void *>(self->m_asyncCallback);
+}
+
+//  writes the data member void (*)(void *)
+//      QQuickShapeGenericRenderer::m_asyncCallback
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickShapeGenericRenderer15m_asyncCallback(
+    QQuickShapeGenericRenderer *self,
+    void *value) {
+  self->m_asyncCallback = reinterpret_cast<void (*)(void *)>(value);
+}
+
+//  reads the data member void *
+//      QQuickShapeGenericRenderer::m_asyncCallbackData
+extern "C" Q_DECL_EXPORT
+void *ritual_get_26QQuickShapeGenericRenderer19m_asyncCallbackData(
+    QQuickShapeGenericRenderer *self) {
+  return self->m_asyncCallbackData;
+}
+
+//  writes the data member void *
+//      QQuickShapeGenericRenderer::m_asyncCallbackData
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickShapeGenericRenderer19m_asyncCallbackData(
+    QQuickShapeGenericRenderer *self,
+    void *value) {
+  self->m_asyncCallbackData = value;
+}
+
+//  reads the data member bool
+//      QQuickShapeGenericRenderer::m_rhiBackendInitialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickShapeGenericRenderer23m_rhiBackendInitialized(
+    QQuickShapeGenericRenderer *self) {
+  return self->m_rhiBackendInitialized;
+}
+
+//  writes the data member bool
+//      QQuickShapeGenericRenderer::m_rhiBackendInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickShapeGenericRenderer23m_rhiBackendInitialized(
+    QQuickShapeGenericRenderer *self,
+    bool value) {
+  self->m_rhiBackendInitialized = value;
+}
+
+//  reads the data member bool
+//      QQuickShapeGenericRenderer::m_supportsElementIndexUint
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickShapeGenericRenderer26m_supportsElementIndexUint(
+    QQuickShapeGenericRenderer *self) {
+  return self->m_supportsElementIndexUint;
+}
+
+//  writes the data member bool
+//      QQuickShapeGenericRenderer::m_supportsElementIndexUint
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickShapeGenericRenderer26m_supportsElementIndexUint(
+    QQuickShapeGenericRenderer *self,
+    bool value) {
+  self->m_supportsElementIndexUint = value;
+}

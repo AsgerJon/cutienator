@@ -756,3 +756,71 @@ QSGTexture *ritual_own_ZNK18QSGRhiAtlasTexture7Texture16removedFromAtlasEP23QRhi
   return self->QSGRhiAtlasTexture::Texture::removedFromAtlas(
       resourceUpdates);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF
+//      QSGRhiAtlasTexture::Texture::m_texture_coords_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_18QSGRhiAtlasTexture7Texture21m_texture_coords_rect(
+    QSGRhiAtlasTexture::Texture *self) {
+  return &self->m_texture_coords_rect;
+}
+
+//  writes the data member QRectF
+//      QSGRhiAtlasTexture::Texture::m_texture_coords_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture7Texture21m_texture_coords_rect(
+    QSGRhiAtlasTexture::Texture *self,
+    const QRectF *value) {
+  self->m_texture_coords_rect = *value;
+}
+
+//  reads the data member QImage QSGRhiAtlasTexture::Texture::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_18QSGRhiAtlasTexture7Texture7m_image(
+    QSGRhiAtlasTexture::Texture *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage QSGRhiAtlasTexture::Texture::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture7Texture7m_image(
+    QSGRhiAtlasTexture::Texture *self,
+    const QImage *value) {
+  self->m_image = *value;
+}
+
+//  reads the data member QSGPlainTexture *
+//      QSGRhiAtlasTexture::Texture::m_nonatlas_texture
+extern "C" Q_DECL_EXPORT
+QSGPlainTexture *ritual_get_18QSGRhiAtlasTexture7Texture18m_nonatlas_texture(
+    QSGRhiAtlasTexture::Texture *self) {
+  return self->m_nonatlas_texture;
+}
+
+//  writes the data member QSGPlainTexture *
+//      QSGRhiAtlasTexture::Texture::m_nonatlas_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture7Texture18m_nonatlas_texture(
+    QSGRhiAtlasTexture::Texture *self,
+    QSGPlainTexture *value) {
+  self->m_nonatlas_texture = value;
+}
+
+//  reads the data member bool QSGRhiAtlasTexture::Texture::m_has_alpha
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSGRhiAtlasTexture7Texture11m_has_alpha(
+    QSGRhiAtlasTexture::Texture *self) {
+  return self->m_has_alpha;
+}
+
+//  writes the data member bool QSGRhiAtlasTexture::Texture::m_has_alpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture7Texture11m_has_alpha(
+    QSGRhiAtlasTexture::Texture *self,
+    bool value) {
+  self->m_has_alpha = value;
+}

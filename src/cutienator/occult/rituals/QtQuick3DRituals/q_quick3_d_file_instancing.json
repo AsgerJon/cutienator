@@ -51,6 +51,30 @@
     ],
     "ritual_take_QQuick3DFileInstancing": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QQuick3DFileInstancing15m_instanceCount": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuick3DFileInstancing15m_instanceCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuick3DFileInstancing14m_instanceData": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DFileInstancing14m_instanceData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DFileInstancing10m_dataFile": ["address", "address"],
+    "ritual_set_22QQuick3DFileInstancing10m_dataFile": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DFileInstancing7m_dirty": ["bool", "address"],
+    "ritual_set_22QQuick3DFileInstancing7m_dirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuick3DFileInstancing8m_source": ["address", "address"],
+    "ritual_set_22QQuick3DFileInstancing8m_source": [
+      "nothing", "address", "address"
     ]
   }
 }

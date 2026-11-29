@@ -103,3 +103,24 @@ void ritual_drop_QSSGLightmapWriter__QSharedPointer_QSSGLightmapWriter(
     QSharedPointer<QSSGLightmapWriter> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member struct QSSGLightmapIOPrivate *
+//      QSSGLightmapWriter::d
+extern "C" Q_DECL_EXPORT
+struct QSSGLightmapIOPrivate *ritual_get_18QSSGLightmapWriter1d(
+    QSSGLightmapWriter *self) {
+  return self->d;
+}
+
+//  writes the data member struct QSSGLightmapIOPrivate *
+//      QSSGLightmapWriter::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGLightmapWriter1d(
+    QSSGLightmapWriter *self,
+    struct QSSGLightmapIOPrivate *value) {
+  self->d = value;
+}

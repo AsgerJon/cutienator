@@ -42,6 +42,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK16QAccessibleCache9acquireIdEv": ["unsigned int", "address"],
-    "ritual_take_QAccessibleCache": ["bool", "address", "chars", "address"]
+    "ritual_take_QAccessibleCache": ["bool", "address", "chars", "address"],
+    "ritual_ZN16QAccessibleCacheC1Ev": ["address"]
   }
 }

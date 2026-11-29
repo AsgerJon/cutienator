@@ -82,6 +82,42 @@
     "ritual_take_QQuick3DLoader": ["bool", "address", "chars", "address"],
     "ritual_own_ZN14QQuick3DLoader17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_14QQuick3DLoader8m_source": ["address", "address"],
+    "ritual_set_14QQuick3DLoader8m_source": ["nothing", "address", "address"],
+    "ritual_get_14QQuick3DLoader6m_item": ["address", "address"],
+    "ritual_set_14QQuick3DLoader6m_item": ["nothing", "address", "address"],
+    "ritual_get_14QQuick3DLoader8m_object": ["address", "address"],
+    "ritual_set_14QQuick3DLoader8m_object": ["nothing", "address", "address"],
+    "ritual_get_14QQuick3DLoader13m_itemContext": ["address", "address"],
+    "ritual_set_14QQuick3DLoader13m_itemContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DLoader11m_incubator": ["address", "address"],
+    "ritual_set_14QQuick3DLoader11m_incubator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DLoader23m_initialPropertyValues": [
+      "address", "address"
+    ],
+    "ritual_set_14QQuick3DLoader23m_initialPropertyValues": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DLoader19m_qmlCallingContext": [
+      "address", "address"
+    ],
+    "ritual_set_14QQuick3DLoader19m_qmlCallingContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DLoader8m_active": ["bool", "address"],
+    "ritual_set_14QQuick3DLoader8m_active": ["nothing", "address", "bool"],
+    "ritual_get_14QQuick3DLoader19m_loadingFromSource": ["bool", "address"],
+    "ritual_set_14QQuick3DLoader19m_loadingFromSource": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QQuick3DLoader14m_asynchronous": ["bool", "address"],
+    "ritual_set_14QQuick3DLoader14m_asynchronous": [
+      "nothing", "address", "bool"
     ]
   }
 }

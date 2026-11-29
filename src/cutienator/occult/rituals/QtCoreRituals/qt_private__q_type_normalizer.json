@@ -46,6 +46,20 @@
     ],
     "ritual_ZN9QtPrivate15QTypeNormalizer15skipQtNamespaceERPKcS2_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN9QtPrivate15QTypeNormalizerC1Ev": ["address"],
+    "ritual_ZN9QtPrivate15QTypeNormalizerC1ERKS0_": ["address", "address"],
+    "ritual_get_9QtPrivate15QTypeNormalizer6output": ["address", "address"],
+    "ritual_set_9QtPrivate15QTypeNormalizer6output": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate15QTypeNormalizer3len": ["int", "address"],
+    "ritual_set_9QtPrivate15QTypeNormalizer3len": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QtPrivate15QTypeNormalizer4last": ["char", "address"],
+    "ritual_set_9QtPrivate15QTypeNormalizer4last": [
+      "nothing", "address", "char"
     ]
   }
 }

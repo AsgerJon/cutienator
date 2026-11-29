@@ -9,9 +9,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -29,8 +32,8 @@ class QInternal(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QInternal yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's QInternal yet. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -168,9 +171,53 @@ class QInternal(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QInternal:
+    """
+    Gives a new QInternal made by Qt's copy constructor: a C++ QInternal of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QInternal(self)
+
+  def __deepcopy__(self, memo: dict) -> QInternal:
+    """As '__copy__': C++ copies a QInternal whole."""
+    return QInternal(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QInternal::QInternal()', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinternal.html#QInternal
+    """
+    #  QInternal::QInternal()
+    self._noteCreation(QInternal, lambda: Rituals.call(
+        'ritual_ZN9QInternalC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QInternal) -> None:
+    """
+    Notes what was given, for Qt's 'QInternal::QInternal(const QInternal
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinternal.html#QInternal
+
+    Parameters
+    ----------
+
+    other : QInternal
+      Passed on as a value: Qt reads the C++ QInternal, which stays Python's
+      own.
+    """
+    #  QInternal::QInternal(const QInternal &other)
+    self._noteCreation(QInternal, lambda: Rituals.call(
+        'ritual_ZN9QInternalC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,6 +9,12 @@
     "ritual_ZN13QGles2Sampler7destroyEv": ["nothing", "address"],
     "ritual_ZN13QGles2Sampler6createEv": ["bool", "address"],
     "ritual_take_QGles2Sampler": ["bool", "address", "chars", "address"],
-    "ritual_own_ZN13QGles2Sampler7destroyEv": ["nothing", "address"]
+    "ritual_own_ZN13QGles2Sampler7destroyEv": ["nothing", "address"],
+    "ritual_get_13QGles2Sampler1d": ["address", "address"],
+    "ritual_set_13QGles2Sampler1d": ["nothing", "address", "address"],
+    "ritual_get_13QGles2Sampler10generation": ["unsigned int", "address"],
+    "ritual_set_13QGles2Sampler10generation": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

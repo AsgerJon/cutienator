@@ -15,15 +15,19 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList, QMetaObject
+from . import QWaylandSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QPointF
-  from . import QWaylandQuickItem, QWaylandSeat, QWaylandSurface
+  from . import QWaylandQuickItem, QWaylandSeat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -31,7 +35,6 @@ else:
   QPointF = WAIT['QPointF']
   QWaylandQuickItem = WAIT['QWaylandQuickItem']
   QWaylandSeat = WAIT['QWaylandSeat']
-  QWaylandSurface = WAIT['QWaylandSurface']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -51,7 +54,13 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
   'setInputEventsEnabled', 'handleDragEnded', 'handleDragUpdate',
   'shouldSendInputEvents', 'scaleFactor', 'findSibling', 'placeAboveSibling',
   'placeBelowSibling', 'placeAboveParent', 'placeBelowParent', 'raise_',
-  'lower'. It can be made from Python, in 1 way; see '__init__'.
+  'lower'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QWaylandQuickItemPrivate that Python can read are
+  attributes, 15 in all: 'texProviderConnection', 'paintEnabled',
+  'touchEventsEnabled', 'inputEventsEnabled', 'isDragging', 'newTexture',
+  'focusOnClick', 'belowParent', 'paintByProvider', 'hoverPos', 'lastMatrix',
+  'connectedWindow', 'connectedOutput', 'origin', 'touchingSeats'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +68,9 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QWaylandQuickItem *QWaylandQuickItemPrivate::q_func() const':
     takes in Python what 'QWaylandQuickItem
     *QWaylandQuickItemPrivate::q_func()' takes.
+  - Qt's 'reads the data member QWaylandSurfaceTextureProvider *
+    QWaylandQuickItemPrivate::provider': gives
+    'QWaylandSurfaceTextureProvider', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -151,12 +163,217 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWaylandQuickItemPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  texProviderConnection = Field()
+  paintEnabled = Field()
+  touchEventsEnabled = Field()
+  inputEventsEnabled = Field()
+  isDragging = Field()
+  newTexture = Field()
+  focusOnClick = Field()
+  belowParent = Field()
+  paintByProvider = Field()
+  hoverPos = Field()
+  lastMatrix = Field()
+  connectedWindow = Field()
+  connectedOutput = Field()
+  origin = Field()
+  touchingSeats = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @texProviderConnection.GET
+  def _getTexProviderConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QWaylandQuickItemPrivate::texProviderConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QWaylandQuickItemPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QWaylandQuickItemPrivate::texProviderConnection
+    address = self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate21texProviderConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @paintEnabled.GET
+  def _getPaintEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWaylandQuickItemPrivate::paintEnabled'.
+    """
+    #  reads the data member bool QWaylandQuickItemPrivate::paintEnabled
+    return self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate12paintEnabled',
+    )
+
+  @touchEventsEnabled.GET
+  def _getTouchEventsEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWaylandQuickItemPrivate::touchEventsEnabled'.
+    """
+    #  reads the data member bool
+    #      QWaylandQuickItemPrivate::touchEventsEnabled
+    return self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate18touchEventsEnabled',
+    )
+
+  @inputEventsEnabled.GET
+  def _getInputEventsEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWaylandQuickItemPrivate::inputEventsEnabled'.
+    """
+    #  reads the data member bool
+    #      QWaylandQuickItemPrivate::inputEventsEnabled
+    return self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate18inputEventsEnabled',
+    )
+
+  @isDragging.GET
+  def _getIsDragging(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWaylandQuickItemPrivate::isDragging'.
+    """
+    #  reads the data member bool QWaylandQuickItemPrivate::isDragging
+    return self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate10isDragging',
+    )
+
+  @newTexture.GET
+  def _getNewTexture(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWaylandQuickItemPrivate::newTexture'.
+    """
+    #  reads the data member bool QWaylandQuickItemPrivate::newTexture
+    return self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate10newTexture',
+    )
+
+  @focusOnClick.GET
+  def _getFocusOnClick(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWaylandQuickItemPrivate::focusOnClick'.
+    """
+    #  reads the data member bool QWaylandQuickItemPrivate::focusOnClick
+    return self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate12focusOnClick',
+    )
+
+  @belowParent.GET
+  def _getBelowParent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWaylandQuickItemPrivate::belowParent'.
+    """
+    #  reads the data member bool QWaylandQuickItemPrivate::belowParent
+    return self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate11belowParent',
+    )
+
+  @paintByProvider.GET
+  def _getPaintByProvider(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWaylandQuickItemPrivate::paintByProvider'.
+    """
+    #  reads the data member bool QWaylandQuickItemPrivate::paintByProvider
+    return self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate15paintByProvider',
+    )
+
+  @hoverPos.GET
+  def _getHoverPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QWaylandQuickItemPrivate::hoverPos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWaylandQuickItemPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QWaylandQuickItemPrivate::hoverPos
+    address = self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate8hoverPos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @lastMatrix.GET
+  def _getLastMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 QWaylandQuickItemPrivate::lastMatrix'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QWaylandQuickItemPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMatrix4x4 QWaylandQuickItemPrivate::lastMatrix
+    address = self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate10lastMatrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @connectedWindow.GET
+  def _getConnectedWindow(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QQuickWindow *
+    QWaylandQuickItemPrivate::connectedWindow'.
+    """
+    #  reads the data member QQuickWindow *
+    #      QWaylandQuickItemPrivate::connectedWindow
+    address = self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate15connectedWindow',
+    )
+    from ..QtQuick import QQuickWindow
+    return QQuickWindow._cuteAt(address)
+
+  @connectedOutput.GET
+  def _getConnectedOutput(self) -> Optional[QWaylandOutput]:
+    """
+    Reads Qt's data member 'QWaylandOutput *
+    QWaylandQuickItemPrivate::connectedOutput'.
+    """
+    #  reads the data member QWaylandOutput *
+    #      QWaylandQuickItemPrivate::connectedOutput
+    address = self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate15connectedOutput',
+    )
+    from . import QWaylandOutput
+    return QWaylandOutput._cuteAt(address)
+
+  @origin.GET
+  def _getOrigin(self) -> QWaylandSurface.Origin:
+    """
+    Reads Qt's data member 'QWaylandSurface::Origin
+    QWaylandQuickItemPrivate::origin'.
+    """
+    #  reads the data member QWaylandSurface::Origin
+    #      QWaylandQuickItemPrivate::origin
+    return QWaylandSurface.Origin(self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate6origin',
+    ))
+
+  @touchingSeats.GET
+  def _getTouchingSeats(self) -> QList[QWaylandSeat]:
+    """
+    Reads Qt's data member 'QList<QWaylandSeat *>
+    QWaylandQuickItemPrivate::touchingSeats' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QWaylandQuickItemPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QWaylandSeat *>
+    #      QWaylandQuickItemPrivate::touchingSeats
+    address = self.uglySide.call(
+        'ritual_get_24QWaylandQuickItemPrivate13touchingSeats',
+    )
+    from . import QWaylandSeat
+    return QList[QWaylandSeat]._cuteInside(address, self)
 
   def shouldSendInputEvents(self) -> bool:
     """
@@ -224,6 +441,230 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @texProviderConnection.SET
+  def _setTexProviderConnection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QWaylandQuickItemPrivate::texProviderConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'texProviderConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QWaylandQuickItemPrivate::texProviderConnection
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate21texProviderConnection',
+        self._valueOf(value),
+    )
+
+  @paintEnabled.SET
+  def _setPaintEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWaylandQuickItemPrivate::paintEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('paintEnabled', value, bool)
+    #  writes the data member bool QWaylandQuickItemPrivate::paintEnabled
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate12paintEnabled', value,
+    )
+
+  @touchEventsEnabled.SET
+  def _setTouchEventsEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWaylandQuickItemPrivate::touchEventsEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('touchEventsEnabled', value, bool)
+    #  writes the data member bool
+    #      QWaylandQuickItemPrivate::touchEventsEnabled
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate18touchEventsEnabled', value,
+    )
+
+  @inputEventsEnabled.SET
+  def _setInputEventsEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWaylandQuickItemPrivate::inputEventsEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inputEventsEnabled', value, bool)
+    #  writes the data member bool
+    #      QWaylandQuickItemPrivate::inputEventsEnabled
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate18inputEventsEnabled', value,
+    )
+
+  @isDragging.SET
+  def _setIsDragging(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWaylandQuickItemPrivate::isDragging'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isDragging', value, bool)
+    #  writes the data member bool QWaylandQuickItemPrivate::isDragging
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate10isDragging', value,
+    )
+
+  @newTexture.SET
+  def _setNewTexture(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWaylandQuickItemPrivate::newTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('newTexture', value, bool)
+    #  writes the data member bool QWaylandQuickItemPrivate::newTexture
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate10newTexture', value,
+    )
+
+  @focusOnClick.SET
+  def _setFocusOnClick(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWaylandQuickItemPrivate::focusOnClick'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('focusOnClick', value, bool)
+    #  writes the data member bool QWaylandQuickItemPrivate::focusOnClick
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate12focusOnClick', value,
+    )
+
+  @belowParent.SET
+  def _setBelowParent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWaylandQuickItemPrivate::belowParent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('belowParent', value, bool)
+    #  writes the data member bool QWaylandQuickItemPrivate::belowParent
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate11belowParent', value,
+    )
+
+  @paintByProvider.SET
+  def _setPaintByProvider(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWaylandQuickItemPrivate::paintByProvider'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('paintByProvider', value, bool)
+    #  writes the data member bool QWaylandQuickItemPrivate::paintByProvider
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate15paintByProvider', value,
+    )
+
+  @hoverPos.SET
+  def _setHoverPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QWaylandQuickItemPrivate::hoverPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('hoverPos', value, QPointF)
+    #  writes the data member QPointF QWaylandQuickItemPrivate::hoverPos
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate8hoverPos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @lastMatrix.SET
+  def _setLastMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    QWaylandQuickItemPrivate::lastMatrix'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('lastMatrix', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4 QWaylandQuickItemPrivate::lastMatrix
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate10lastMatrix',
+        self._valueOf(value),
+    )
+
+  @connectedWindow.SET
+  def _setConnectedWindow(self, value: QQuickWindow) -> None:
+    """
+    Writes Qt's data member 'QQuickWindow *
+    QWaylandQuickItemPrivate::connectedWindow'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickWindow
+    if not isinstance(value, (QQuickWindow, NoneType)):
+      raise TypeException('connectedWindow', value, QQuickWindow, NoneType)
+    #  writes the data member QQuickWindow *
+    #      QWaylandQuickItemPrivate::connectedWindow
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate15connectedWindow',
+        self._addressOf(value),
+    )
+
+  @connectedOutput.SET
+  def _setConnectedOutput(self, value: QWaylandOutput) -> None:
+    """
+    Writes Qt's data member 'QWaylandOutput *
+    QWaylandQuickItemPrivate::connectedOutput'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWaylandOutput
+    if not isinstance(value, (QWaylandOutput, NoneType)):
+      raise TypeException('connectedOutput', value, QWaylandOutput, NoneType)
+    #  writes the data member QWaylandOutput *
+    #      QWaylandQuickItemPrivate::connectedOutput
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate15connectedOutput',
+        self._addressOf(value),
+    )
+
+  @origin.SET
+  def _setOrigin(self, value: QWaylandSurface.Origin) -> None:
+    """
+    Writes Qt's data member 'QWaylandSurface::Origin
+    QWaylandQuickItemPrivate::origin'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QWaylandSurface.Origin):
+      raise TypeException('origin', value, QWaylandSurface.Origin)
+    #  writes the data member QWaylandSurface::Origin
+    #      QWaylandQuickItemPrivate::origin
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate6origin', value.value,
+    )
+
+  @touchingSeats.SET
+  def _setTouchingSeats(self, value: QList[QWaylandSeat]) -> None:
+    """
+    Writes Qt's data member 'QList<QWaylandSeat *>
+    QWaylandQuickItemPrivate::touchingSeats'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWaylandSeat
+    if isinstance(value, (list, tuple)):
+      value = QList[QWaylandSeat](value)
+    if not isinstance(value, QList[QWaylandSeat]):
+      raise TypeException('touchingSeats', value, QList[QWaylandSeat])
+    #  writes the data member QList<QWaylandSeat *>
+    #      QWaylandQuickItemPrivate::touchingSeats
+    self.uglySide.call(
+        'ritual_set_24QWaylandQuickItemPrivate13touchingSeats',
+        self._valueOf(value),
+    )
 
   @overload(bool)
   def setInputEventsEnabled(self, enable: bool) -> None:

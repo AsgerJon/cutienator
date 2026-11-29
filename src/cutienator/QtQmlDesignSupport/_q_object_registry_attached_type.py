@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QObjectRegistryAttachedType(QObject, QQmlParserStatus):
   Every function of Qt's QObjectRegistryAttachedType that has a ritual and
   that Python can call so far, 7 names in all: 'metaObject', 'tr', 'key',
   'setKey', 'classBegin', 'componentComplete', 'keyChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QObjectRegistryAttachedType that Python can read are attributes, 2 in all:
+  'm_key', 'm_qmlSetupInProgress'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -166,12 +170,41 @@ class QObjectRegistryAttachedType(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QObjectRegistryAttachedType, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_key = Field()
+  m_qmlSetupInProgress = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_key.GET
+  def _getM_key(self) -> str:
+    """
+    Reads Qt's data member 'QString QObjectRegistryAttachedType::m_key'.
+    """
+    #  reads the data member QString QObjectRegistryAttachedType::m_key
+    return self.uglySide.call(
+        'ritual_get_27QObjectRegistryAttachedType5m_key',
+    )
+
+  @m_qmlSetupInProgress.GET
+  def _getM_qmlSetupInProgress(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QObjectRegistryAttachedType::m_qmlSetupInProgress'.
+    """
+    #  reads the data member bool
+    #      QObjectRegistryAttachedType::m_qmlSetupInProgress
+    return self.uglySide.call(
+        'ritual_get_27QObjectRegistryAttachedType20m_qmlSetupInProgress',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -216,6 +249,35 @@ class QObjectRegistryAttachedType(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_key.SET
+  def _setM_key(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QObjectRegistryAttachedType::m_key'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_key', value, str)
+    #  writes the data member QString QObjectRegistryAttachedType::m_key
+    self.uglySide.call(
+        'ritual_set_27QObjectRegistryAttachedType5m_key', value,
+    )
+
+  @m_qmlSetupInProgress.SET
+  def _setM_qmlSetupInProgress(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QObjectRegistryAttachedType::m_qmlSetupInProgress'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_qmlSetupInProgress', value, bool)
+    #  writes the data member bool
+    #      QObjectRegistryAttachedType::m_qmlSetupInProgress
+    self.uglySide.call(
+        'ritual_set_27QObjectRegistryAttachedType20m_qmlSetupInProgress',
+        value,
+    )
 
   @overload(str)
   def setKey(self, key: str) -> None:

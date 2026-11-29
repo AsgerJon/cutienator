@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt, QList
@@ -61,7 +63,9 @@ class AbstractChartLayout(QGraphicsLayout):
   'calculateLegendGeometry', 'calculateLegendMinimum',
   'calculateAxisGeometry', 'calculateAxisMinimum', 'sizeHint', 'count',
   'itemAt', 'removeAt'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  AbstractChartLayout that Python can read are attributes, 3 in all:
+  'm_presenter', 'm_margins', 'm_minAxisRect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -217,12 +221,64 @@ class AbstractChartLayout(QGraphicsLayout):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's AbstractChartLayout, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_presenter = Field()
+  m_margins = Field()
+  m_minAxisRect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_presenter.GET
+  def _getM_presenter(self) -> Optional[ChartPresenter]:
+    """
+    Reads Qt's data member 'ChartPresenter *
+    AbstractChartLayout::m_presenter'.
+    """
+    #  reads the data member ChartPresenter *
+    #      AbstractChartLayout::m_presenter
+    address = self.uglySide.call(
+        'ritual_get_19AbstractChartLayout11m_presenter',
+    )
+    from . import ChartPresenter
+    return ChartPresenter._cuteAt(address)
+
+  @m_margins.GET
+  def _getM_margins(self) -> QMargins:
+    """
+    Reads Qt's data member 'QMargins AbstractChartLayout::m_margins' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this AbstractChartLayout. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMargins AbstractChartLayout::m_margins
+    address = self.uglySide.call(
+        'ritual_get_19AbstractChartLayout9m_margins',
+    )
+    from ..QtCore import QMargins
+    return QMargins._cuteInside(address, self)
+
+  @m_minAxisRect.GET
+  def _getM_minAxisRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF AbstractChartLayout::m_minAxisRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this AbstractChartLayout. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF AbstractChartLayout::m_minAxisRect
+    address = self.uglySide.call(
+        'ritual_get_19AbstractChartLayout13m_minAxisRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def margins(self) -> QMargins:
     """
@@ -774,6 +830,53 @@ class AbstractChartLayout(QGraphicsLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_presenter.SET
+  def _setM_presenter(self, value: ChartPresenter) -> None:
+    """
+    Writes Qt's data member 'ChartPresenter *
+    AbstractChartLayout::m_presenter'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import ChartPresenter
+    if not isinstance(value, (ChartPresenter, NoneType)):
+      raise TypeException('m_presenter', value, ChartPresenter, NoneType)
+    #  writes the data member ChartPresenter *
+    #      AbstractChartLayout::m_presenter
+    self.uglySide.call(
+        'ritual_set_19AbstractChartLayout11m_presenter',
+        self._addressOf(value),
+    )
+
+  @m_margins.SET
+  def _setM_margins(self, value: QMargins) -> None:
+    """
+    Writes Qt's data member 'QMargins AbstractChartLayout::m_margins'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMargins
+    if not isinstance(value, QMargins):
+      raise TypeException('m_margins', value, QMargins)
+    #  writes the data member QMargins AbstractChartLayout::m_margins
+    self.uglySide.call(
+        'ritual_set_19AbstractChartLayout9m_margins',
+        self._valueOf(value, 'QMargins'),
+    )
+
+  @m_minAxisRect.SET
+  def _setM_minAxisRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF AbstractChartLayout::m_minAxisRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_minAxisRect', value, QRectF)
+    #  writes the data member QRectF AbstractChartLayout::m_minAxisRect
+    self.uglySide.call(
+        'ritual_set_19AbstractChartLayout13m_minAxisRect',
+        self._valueOf(value),
+    )
 
   @overload(QMargins)
   def setMargins(self, margins: QMargins) -> None:

@@ -7,6 +7,24 @@
   "sigils": {
     "ritual_ZN27QQuickGraphicsDevicePrivate21DeviceAndCommandQueueD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN27QQuickGraphicsDevicePrivate21DeviceAndCommandQueueC1Ev": [
+      "address"
+    ],
+    "ritual_ZN27QQuickGraphicsDevicePrivate21DeviceAndCommandQueueC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_27QQuickGraphicsDevicePrivate21DeviceAndCommandQueue6device": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickGraphicsDevicePrivate21DeviceAndCommandQueue6device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickGraphicsDevicePrivate21DeviceAndCommandQueue8cmdQueue": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickGraphicsDevicePrivate21DeviceAndCommandQueue8cmdQueue": [
+      "nothing", "address", "address"
     ]
   }
 }

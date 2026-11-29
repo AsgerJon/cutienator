@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -34,8 +38,8 @@ class AlignedAllocator(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DCore::AlignedAllocator yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's Qt3DCore::AlignedAllocator yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,9 +110,59 @@ class AlignedAllocator(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> AlignedAllocator:
+    """
+    Gives a new Qt3DCore::AlignedAllocator made by Qt's copy constructor: a
+    C++ Qt3DCore::AlignedAllocator of its own, which Python owns, holding
+    what this one holds.
+    """
+    return AlignedAllocator(self)
+
+  def __deepcopy__(self, memo: dict) -> AlignedAllocator:
+    """As '__copy__': C++ copies a Qt3DCore::AlignedAllocator whole."""
+    return AlignedAllocator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::AlignedAllocator::AlignedAllocator()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-alignedallocator.html#AlignedAllocator
+    """
+    #  Qt3DCore::AlignedAllocator::AlignedAllocator()
+    self._noteCreation(AlignedAllocator, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore16AlignedAllocatorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: AlignedAllocator) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::AlignedAllocator::AlignedAllocator(const
+    Qt3DCore::AlignedAllocator &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-alignedallocator.html#AlignedAllocator
+
+    Parameters
+    ----------
+
+    other : AlignedAllocator
+      Passed on as a value: Qt reads the C++ Qt3DCore::AlignedAllocator,
+      which stays Python's own.
+    """
+    #  Qt3DCore::AlignedAllocator::AlignedAllocator(const
+    #      Qt3DCore::AlignedAllocator &other)
+    self._noteCreation(AlignedAllocator, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore16AlignedAllocatorC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

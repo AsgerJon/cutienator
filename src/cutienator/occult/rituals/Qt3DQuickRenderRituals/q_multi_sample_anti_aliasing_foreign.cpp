@@ -20,3 +20,21 @@ void ritual_ZN31QMultiSampleAntiAliasingForeignD1Ev(
     QMultiSampleAntiAliasingForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMultiSampleAntiAliasingForeign::QMultiSampleAntiAliasingForeign()
+extern "C" Q_DECL_EXPORT
+QMultiSampleAntiAliasingForeign *ritual_ZN31QMultiSampleAntiAliasingForeignC1Ev() {
+  return new QMultiSampleAntiAliasingForeign();
+}
+
+//  QMultiSampleAntiAliasingForeign::QMultiSampleAntiAliasingForeign(const
+//      QMultiSampleAntiAliasingForeign &other)
+extern "C" Q_DECL_EXPORT
+QMultiSampleAntiAliasingForeign *ritual_ZN31QMultiSampleAntiAliasingForeignC1ERKS_(
+    const QMultiSampleAntiAliasingForeign *other) {
+  return new QMultiSampleAntiAliasingForeign(*other);
+}

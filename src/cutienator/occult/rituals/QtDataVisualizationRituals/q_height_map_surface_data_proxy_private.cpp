@@ -809,3 +809,162 @@ bool ritual_take_QHeightMapSurfaceDataProxyPrivate(
     void *call) {
   return static_cast<CuteQHeightMapSurfaceDataProxyPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qimage.h>
+
+//  reads the data member QImage
+//      QHeightMapSurfaceDataProxyPrivate::m_heightMap
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_heightMap(
+    QHeightMapSurfaceDataProxyPrivate *self) {
+  return &self->m_heightMap;
+}
+
+//  writes the data member QImage
+//      QHeightMapSurfaceDataProxyPrivate::m_heightMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_heightMap(
+    QHeightMapSurfaceDataProxyPrivate *self,
+    const QImage *value) {
+  self->m_heightMap = *value;
+}
+
+//  reads the data member QString
+//      QHeightMapSurfaceDataProxyPrivate::m_heightMapFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_33QHeightMapSurfaceDataProxyPrivate15m_heightMapFile(
+    QHeightMapSurfaceDataProxyPrivate *self) {
+  return new QString(self->m_heightMapFile);
+}
+
+//  writes the data member QString
+//      QHeightMapSurfaceDataProxyPrivate::m_heightMapFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QHeightMapSurfaceDataProxyPrivate15m_heightMapFile(
+    QHeightMapSurfaceDataProxyPrivate *self,
+    const QString *value) {
+  self->m_heightMapFile = *value;
+}
+
+//  reads the data member float
+//      QHeightMapSurfaceDataProxyPrivate::m_minXValue
+extern "C" Q_DECL_EXPORT
+float ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_minXValue(
+    QHeightMapSurfaceDataProxyPrivate *self) {
+  return self->m_minXValue;
+}
+
+//  writes the data member float
+//      QHeightMapSurfaceDataProxyPrivate::m_minXValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_minXValue(
+    QHeightMapSurfaceDataProxyPrivate *self,
+    float value) {
+  self->m_minXValue = value;
+}
+
+//  reads the data member float
+//      QHeightMapSurfaceDataProxyPrivate::m_maxXValue
+extern "C" Q_DECL_EXPORT
+float ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_maxXValue(
+    QHeightMapSurfaceDataProxyPrivate *self) {
+  return self->m_maxXValue;
+}
+
+//  writes the data member float
+//      QHeightMapSurfaceDataProxyPrivate::m_maxXValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_maxXValue(
+    QHeightMapSurfaceDataProxyPrivate *self,
+    float value) {
+  self->m_maxXValue = value;
+}
+
+//  reads the data member float
+//      QHeightMapSurfaceDataProxyPrivate::m_minZValue
+extern "C" Q_DECL_EXPORT
+float ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_minZValue(
+    QHeightMapSurfaceDataProxyPrivate *self) {
+  return self->m_minZValue;
+}
+
+//  writes the data member float
+//      QHeightMapSurfaceDataProxyPrivate::m_minZValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_minZValue(
+    QHeightMapSurfaceDataProxyPrivate *self,
+    float value) {
+  self->m_minZValue = value;
+}
+
+//  reads the data member float
+//      QHeightMapSurfaceDataProxyPrivate::m_maxZValue
+extern "C" Q_DECL_EXPORT
+float ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_maxZValue(
+    QHeightMapSurfaceDataProxyPrivate *self) {
+  return self->m_maxZValue;
+}
+
+//  writes the data member float
+//      QHeightMapSurfaceDataProxyPrivate::m_maxZValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_maxZValue(
+    QHeightMapSurfaceDataProxyPrivate *self,
+    float value) {
+  self->m_maxZValue = value;
+}
+
+//  reads the data member float
+//      QHeightMapSurfaceDataProxyPrivate::m_minYValue
+extern "C" Q_DECL_EXPORT
+float ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_minYValue(
+    QHeightMapSurfaceDataProxyPrivate *self) {
+  return self->m_minYValue;
+}
+
+//  writes the data member float
+//      QHeightMapSurfaceDataProxyPrivate::m_minYValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_minYValue(
+    QHeightMapSurfaceDataProxyPrivate *self,
+    float value) {
+  self->m_minYValue = value;
+}
+
+//  reads the data member float
+//      QHeightMapSurfaceDataProxyPrivate::m_maxYValue
+extern "C" Q_DECL_EXPORT
+float ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_maxYValue(
+    QHeightMapSurfaceDataProxyPrivate *self) {
+  return self->m_maxYValue;
+}
+
+//  writes the data member float
+//      QHeightMapSurfaceDataProxyPrivate::m_maxYValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_maxYValue(
+    QHeightMapSurfaceDataProxyPrivate *self,
+    float value) {
+  self->m_maxYValue = value;
+}
+
+//  reads the data member bool
+//      QHeightMapSurfaceDataProxyPrivate::m_autoScaleY
+extern "C" Q_DECL_EXPORT
+bool ritual_get_33QHeightMapSurfaceDataProxyPrivate12m_autoScaleY(
+    QHeightMapSurfaceDataProxyPrivate *self) {
+  return self->m_autoScaleY;
+}
+
+//  writes the data member bool
+//      QHeightMapSurfaceDataProxyPrivate::m_autoScaleY
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QHeightMapSurfaceDataProxyPrivate12m_autoScaleY(
+    QHeightMapSurfaceDataProxyPrivate *self,
+    bool value) {
+  self->m_autoScaleY = value;
+}

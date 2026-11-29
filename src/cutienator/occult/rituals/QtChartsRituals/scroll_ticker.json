@@ -23,6 +23,10 @@
     ],
     "ritual_own_ZN12ScrollTicker10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_12ScrollTicker10m_scroller": ["address", "address"],
+    "ritual_set_12ScrollTicker10m_scroller": [
+      "nothing", "address", "address"
     ]
   }
 }

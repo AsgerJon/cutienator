@@ -8,6 +8,8 @@
     "ritual_ZN25QPlaneGeometryViewForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN25QPlaneGeometryViewForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN25QPlaneGeometryViewForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN25QPlaneGeometryViewForeignC1Ev": ["address"],
+    "ritual_ZN25QPlaneGeometryViewForeignC1ERKS_": ["address", "address"]
   }
 }

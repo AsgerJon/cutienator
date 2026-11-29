@@ -10,6 +10,32 @@
       "nothing", "address"
     ],
     "ritual_ZN24QSSGRhiRenderableTexture5resetEv": ["nothing", "address"],
-    "ritual_ZN24QSSGRhiRenderableTextureD1Ev": ["nothing", "address"]
+    "ritual_ZN24QSSGRhiRenderableTextureD1Ev": ["nothing", "address"],
+    "ritual_ZN24QSSGRhiRenderableTextureC1Ev": ["address"],
+    "ritual_ZN24QSSGRhiRenderableTextureC1ERKS_": ["address", "address"],
+    "ritual_get_24QSSGRhiRenderableTexture7texture": ["address", "address"],
+    "ritual_set_24QSSGRhiRenderableTexture7texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRhiRenderableTexture12depthStencil": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRhiRenderableTexture12depthStencil": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRhiRenderableTexture12depthTexture": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRhiRenderableTexture12depthTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRhiRenderableTexture6rpDesc": ["address", "address"],
+    "ritual_set_24QSSGRhiRenderableTexture6rpDesc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRhiRenderableTexture2rt": ["address", "address"],
+    "ritual_set_24QSSGRhiRenderableTexture2rt": [
+      "nothing", "address", "address"
+    ]
   }
 }

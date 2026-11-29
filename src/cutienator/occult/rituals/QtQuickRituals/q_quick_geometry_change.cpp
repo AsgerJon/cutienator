@@ -169,3 +169,29 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QQuickGeometryChangeD1Ev(QQuickGeometryChange *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickGeometryChange::QQuickGeometryChange(const QQuickGeometryChange
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickGeometryChange *ritual_ZN20QQuickGeometryChangeC1ERKS_(
+    const QQuickGeometryChange *other) {
+  return new QQuickGeometryChange(*other);
+}
+
+//  reads the data member int QQuickGeometryChange::kind
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickGeometryChange4kind(QQuickGeometryChange *self) {
+  return self->kind;
+}
+
+//  writes the data member int QQuickGeometryChange::kind
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickGeometryChange4kind(
+    QQuickGeometryChange *self,
+    int value) {
+  self->kind = value;
+}

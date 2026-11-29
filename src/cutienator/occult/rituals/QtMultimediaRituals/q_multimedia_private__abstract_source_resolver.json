@@ -13,6 +13,7 @@
     ],
     "ritual_take_QMultimediaPrivate_AbstractSourceResolver": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN18QMultimediaPrivate22AbstractSourceResolverC1Ev": ["address"]
   }
 }

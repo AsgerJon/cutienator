@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Tuple
+  from typing import Tuple
 
   from ..QtCore import QPoint, QRect
   from . import QPolygonF
@@ -43,33 +43,27 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPolygon that has a ritual and that Python can call
-  so far, 13 names in all: 'swap', 'translate', 'translated', 'boundingRect',
-  'point', 'setPoint', 'putPoints', 'containsPoint', 'united', 'intersected',
-  'subtracted', 'intersects', 'toPolygonF'. It can be made from Python, in 3
-  ways; see '__init__'.
+  so far, 14 names in all: 'swap', 'translate', 'translated', 'boundingRect',
+  'point', 'setPoint', 'setPoints', 'putPoints', 'containsPoint', 'united',
+  'intersected', 'subtracted', 'intersects', 'toPolygonF'. It can be made
+  from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPolygon::QPolygon(QList<QPoint> &&v)': takes a type Python has no
     way to hand over yet.
-  - Qt's 'QPolygon::QPolygon(int nPoints, const int *points)': names 'int',
-    which has no cute class yet.
   - Qt's 'QVariant QPolygon::operator QVariant() const': an operator Python
     has no name for.
   - Qt's 'QPoint QPolygon::point(int i) const': takes in Python what 'void
     QPolygon::point(int i, int *x, int *y) const' takes.
-  - Qt's 'void QPolygon::setPoints(int nPoints, const int *points)': names
-    'int', which has no cute class yet.
-  - Qt's 'void QPolygon::putPoints(int index, int nPoints, const int
-    *points)': names 'int', which has no cute class yet.
   - Qt's 'QPolygon::~QPolygon()': the destructor: Python removes its C++
     QPolygon by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  2 of the 28 functions Qt declares: 2 takes any number of arguments.
+  2 of the 29 functions Qt declares: 2 takes any number of arguments.
 
   What to expect
   --------------
@@ -82,9 +76,6 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPolygon back gives a copy the ritual made for
     Python, in a new cute QPolygon.
-  - Each name of Qt's QPolygon that has no cute function yet, 'setPoints',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,6 +364,30 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QPolygon8setPointEiRK6QPoint', index, self._valueOf(p),
     )
 
+  @overload(int, list)
+  def setPoints(self, nPoints: int, points: list) -> None:
+    """
+    Calls Qt's 'void QPolygon::setPoints(int nPoints, const int *points)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpolygon.html#setPoints
+
+    Parameters
+    ----------
+
+    nPoints : int
+      Passed on as it is.
+
+    points : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QPolygon::setPoints(int nPoints, const int *points)
+    points = (ctypes.c_int * len(points))(*points)
+    self.uglySide.call(
+        'ritual_ZN8QPolygon9setPointsEiPKi',
+        nPoints, ctypes.addressof(points),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,6 +395,17 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPolygon:
+    """
+    Gives a new QPolygon made by Qt's copy constructor: a C++ QPolygon of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QPolygon(self)
+
+  def __deepcopy__(self, memo: dict) -> QPolygon:
+    """As '__copy__': C++ copies a QPolygon whole."""
+    return QPolygon(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,6 +466,50 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
     #  QPolygon::QPolygon(const QRect &r, bool closed)
     self._noteCreation(QPolygon, lambda: Rituals.call(
         'ritual_ZN8QPolygonC1ERK5QRectb', self._valueOf(r), closed,
+    ))
+
+  @overload(int, list)
+  def __init__(self, nPoints: int, points: list) -> None:
+    """
+    Notes what was given, for Qt's 'QPolygon::QPolygon(int nPoints, const int
+    *points)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpolygon.html#QPolygon
+
+    Parameters
+    ----------
+
+    nPoints : int
+      Passed on as it is.
+
+    points : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  QPolygon::QPolygon(int nPoints, const int *points)
+    points = (ctypes.c_int * len(points))(*points)
+    self._noteCreation(QPolygon, lambda: Rituals.call(
+        'ritual_ZN8QPolygonC1EiPKi', nPoints, ctypes.addressof(points),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPolygon) -> None:
+    """
+    Notes what was given, for Qt's 'QPolygon::QPolygon(const QPolygon
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpolygon.html#QPolygon
+
+    Parameters
+    ----------
+
+    other : QPolygon
+      Passed on as a value: Qt reads the C++ QPolygon, which stays Python's
+      own.
+    """
+    #  QPolygon::QPolygon(const QPolygon &other)
+    self._noteCreation(QPolygon, lambda: Rituals.call(
+        'ritual_ZN8QPolygonC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -545,6 +615,34 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
     )
     return x.value, y.value
 
+  @overload(int, int, list)
+  def putPoints(self, index: int, nPoints: int, points: list) -> None:
+    """
+    Calls Qt's 'void QPolygon::putPoints(int index, int nPoints, const int
+    *points)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpolygon.html#putPoints
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    nPoints : int
+      Passed on as it is.
+
+    points : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QPolygon::putPoints(int index, int nPoints, const int *points)
+    points = (ctypes.c_int * len(points))(*points)
+    self.uglySide.call(
+        'ritual_ZN8QPolygon9putPointsEiiPKi',
+        index, nPoints, ctypes.addressof(points),
+    )
+
   @overload(int, int, THIS)
   @overload(int, int, THIS, int)
   def putPoints(
@@ -582,17 +680,3 @@ class QPolygon(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8QPolygon9putPointsEiiRKS_i',
         index, nPoints, self._valueOf(from_), fromIndex,
     )
-
-  @staticmethod
-  def setPoints(*__, **_) -> Never:
-    """
-    - Qt's 'void QPolygon::setPoints(int nPoints, const int *points)': names
-      'int', which has no cute class yet.
-    - Qt's 'void QPolygon::setPoints(int nPoints, int firstx, int firsty)':
-      takes any number of arguments.
-    """
-    raise NotImplementedError(
-        "'QPolygon.setPoints' has no cute function yet. Qt's 'void "
-        "QPolygon::setPoints(int nPoints, const int *points)': names 'int', "
-        "which has no cute class yet. Qt's 'void QPolygon::setPoints(int "
-        "nPoints, int firstx, int firsty)': takes any number of arguments.")

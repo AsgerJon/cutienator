@@ -119,3 +119,72 @@ void ritual_own_ZN20QBlendStyleAnimation17updateCurrentTimeEi(
 
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+
+//  reads the data member Type QBlendStyleAnimation::_type
+extern "C" Q_DECL_EXPORT
+QBlendStyleAnimation::Type ritual_get_20QBlendStyleAnimation5_type(
+    QBlendStyleAnimation *self) {
+  return self->_type;
+}
+
+//  writes the data member Type QBlendStyleAnimation::_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QBlendStyleAnimation5_type(
+    QBlendStyleAnimation *self,
+    QBlendStyleAnimation::Type value) {
+  self->_type = value;
+}
+
+//  reads the data member QImage QBlendStyleAnimation::_start
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_20QBlendStyleAnimation6_start(
+    QBlendStyleAnimation *self) {
+  return &self->_start;
+}
+
+//  writes the data member QImage QBlendStyleAnimation::_start
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QBlendStyleAnimation6_start(
+    QBlendStyleAnimation *self,
+    const QImage *value) {
+  self->_start = *value;
+}
+
+//  reads the data member QImage QBlendStyleAnimation::_end
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_20QBlendStyleAnimation4_end(QBlendStyleAnimation *self) {
+  return &self->_end;
+}
+
+//  writes the data member QImage QBlendStyleAnimation::_end
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QBlendStyleAnimation4_end(
+    QBlendStyleAnimation *self,
+    const QImage *value) {
+  self->_end = *value;
+}
+
+//  reads the data member QImage QBlendStyleAnimation::_current
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_20QBlendStyleAnimation8_current(
+    QBlendStyleAnimation *self) {
+  return &self->_current;
+}
+
+//  writes the data member QImage QBlendStyleAnimation::_current
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QBlendStyleAnimation8_current(
+    QBlendStyleAnimation *self,
+    const QImage *value) {
+  self->_current = *value;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)

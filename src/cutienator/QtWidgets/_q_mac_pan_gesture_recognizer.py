@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QMacPanGestureRecognizer(QObject, QGestureRecognizer):
   Every function of Qt's QMacPanGestureRecognizer that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'create',
   'recognize', 'reset', 'timerEvent'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QMacPanGestureRecognizer that
+  Python can read are attributes, 2 in all: '_startPos', '_panCanceled'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -156,12 +160,44 @@ class QMacPanGestureRecognizer(QObject, QGestureRecognizer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMacPanGestureRecognizer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _startPos = Field()
+  _panCanceled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_startPos.GET
+  def _getStartPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QMacPanGestureRecognizer::_startPos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMacPanGestureRecognizer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QMacPanGestureRecognizer::_startPos
+    address = self.uglySide.call(
+        'ritual_get_24QMacPanGestureRecognizer9_startPos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @_panCanceled.GET
+  def _getPanCanceled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMacPanGestureRecognizer::_panCanceled'.
+    """
+    #  reads the data member bool QMacPanGestureRecognizer::_panCanceled
+    return self.uglySide.call(
+        'ritual_get_24QMacPanGestureRecognizer12_panCanceled',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -188,6 +224,34 @@ class QMacPanGestureRecognizer(QObject, QGestureRecognizer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_startPos.SET
+  def _setStartPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QMacPanGestureRecognizer::_startPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('_startPos', value, QPointF)
+    #  writes the data member QPointF QMacPanGestureRecognizer::_startPos
+    self.uglySide.call(
+        'ritual_set_24QMacPanGestureRecognizer9_startPos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @_panCanceled.SET
+  def _setPanCanceled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMacPanGestureRecognizer::_panCanceled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_panCanceled', value, bool)
+    #  writes the data member bool QMacPanGestureRecognizer::_panCanceled
+    self.uglySide.call(
+        'ritual_set_24QMacPanGestureRecognizer12_panCanceled', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

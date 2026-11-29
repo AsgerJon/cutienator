@@ -113,6 +113,48 @@
     "ritual_own_ZNK26QQuickShapeGenericRenderer5flagsEv": ["int", "address"],
     "ritual_own_ZN26QQuickShapeGenericRenderer17handleSceneChangeEP12QQuickWindow": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer6m_item": ["address", "address"],
+    "ritual_set_26QQuickShapeGenericRenderer6m_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer5m_api": ["int", "address"],
+    "ritual_set_26QQuickShapeGenericRenderer5m_api": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer10m_rootNode": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer10m_rootNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer10m_accDirty": ["int", "address"],
+    "ritual_set_26QQuickShapeGenericRenderer10m_accDirty": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer15m_asyncCallback": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer15m_asyncCallback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer19m_asyncCallbackData": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer19m_asyncCallbackData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer23m_rhiBackendInitialized": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer23m_rhiBackendInitialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer26m_supportsElementIndexUint": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickShapeGenericRenderer26m_supportsElementIndexUint": [
+      "nothing", "address", "bool"
     ]
   }
 }

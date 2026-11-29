@@ -65,6 +65,24 @@
     "ritual_ZN18QSSGRenderGeometry18addTargetAttributeERKNS_15TargetAttributeE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN18QSSGRenderGeometry9markDirtyEv": ["nothing", "address"]
+    "ritual_ZN18QSSGRenderGeometry9markDirtyEv": ["nothing", "address"],
+    "ritual_get_18QSSGRenderGeometry15debugObjectName": ["text", "address"],
+    "ritual_set_18QSSGRenderGeometry15debugObjectName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QSSGRenderGeometry14m_generationId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QSSGRenderGeometry14m_generationId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QSSGRenderGeometry10m_meshData": ["address", "address"],
+    "ritual_set_18QSSGRenderGeometry10m_meshData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGRenderGeometry8m_bounds": ["address", "address"],
+    "ritual_set_18QSSGRenderGeometry8m_bounds": [
+      "nothing", "address", "address"
+    ]
   }
 }

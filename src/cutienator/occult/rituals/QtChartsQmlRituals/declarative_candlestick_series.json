@@ -74,6 +74,27 @@
     ],
     "ritual_own_ZN28DeclarativeCandlestickSeries17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_28DeclarativeCandlestickSeries6m_axes": [
+      "address", "address"
+    ],
+    "ritual_set_28DeclarativeCandlestickSeries6m_axes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28DeclarativeCandlestickSeries15m_brushFilename": [
+      "text", "address"
+    ],
+    "ritual_set_28DeclarativeCandlestickSeries15m_brushFilename": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28DeclarativeCandlestickSeries12m_brushImage": [
+      "address", "address"
+    ],
+    "ritual_set_28DeclarativeCandlestickSeries12m_brushImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_DeclarativeCandlestickSeries__QQmlListProperty_QObject": [
+      "nothing", "address"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class ArrayPattern(CuteMixin, metaclass=MetaCute):
   Python can call so far, 4 names in all: 'firstSourceLocation',
   'lastSourceLocation', 'isValidArrayLiteral',
   'convertLiteralToAssignmentPattern'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQmlJS::AST::ArrayPattern that
+  Python can read are attributes, 4 in all: 'elements', 'lbracketToken',
+  'commaToken', 'rbracketToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,12 +97,79 @@ class ArrayPattern(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ArrayPattern, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  elements = Field()
+  lbracketToken = Field()
+  commaToken = Field()
+  rbracketToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @elements.GET
+  def _getElements(self) -> Optional[QQmlJS.AST.PatternElementList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::PatternElementList *
+    QQmlJS::AST::ArrayPattern::elements'.
+    """
+    #  reads the data member PatternElementList *
+    #      QQmlJS::AST::ArrayPattern::elements
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ArrayPattern8elements',
+    )
+    return QQmlJS.AST.PatternElementList._cuteAt(address)
+
+  @lbracketToken.GET
+  def _getLbracketToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArrayPattern::lbracketToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::ArrayPattern. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ArrayPattern::lbracketToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ArrayPattern13lbracketToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @commaToken.GET
+  def _getCommaToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArrayPattern::commaToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::ArrayPattern. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ArrayPattern::commaToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ArrayPattern10commaToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rbracketToken.GET
+  def _getRbracketToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArrayPattern::rbracketToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::ArrayPattern. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ArrayPattern::rbracketToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ArrayPattern13rbracketToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -179,6 +250,71 @@ class ArrayPattern(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @elements.SET
+  def _setElements(self, value: QQmlJS.AST.PatternElementList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::PatternElementList *
+    QQmlJS::AST::ArrayPattern::elements'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.PatternElementList, NoneType)):
+      raise TypeException(
+          'elements', value, QQmlJS.AST.PatternElementList, NoneType)
+    #  writes the data member PatternElementList *
+    #      QQmlJS::AST::ArrayPattern::elements
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ArrayPattern8elements',
+        self._addressOf(value),
+    )
+
+  @lbracketToken.SET
+  def _setLbracketToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArrayPattern::lbracketToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lbracketToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ArrayPattern::lbracketToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ArrayPattern13lbracketToken',
+        self._valueOf(value),
+    )
+
+  @commaToken.SET
+  def _setCommaToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArrayPattern::commaToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('commaToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ArrayPattern::commaToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ArrayPattern10commaToken',
+        self._valueOf(value),
+    )
+
+  @rbracketToken.SET
+  def _setRbracketToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArrayPattern::rbracketToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rbracketToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ArrayPattern::rbracketToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ArrayPattern13rbracketToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

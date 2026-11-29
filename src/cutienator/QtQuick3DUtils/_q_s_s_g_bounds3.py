@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QSSGBounds3(CuteMixin, metaclass=MetaCute):
   'setEmpty', 'setInfinite', 'include', 'isEmpty', 'intersects',
   'intersects1D', 'contains', 'isInside', 'center', 'extents', 'dimensions',
   'scale', 'fatten', 'isFinite', 'transform', 'getSupport'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  from Python, in 4 ways; see '__init__'. The data members of Qt's
+  QSSGBounds3 that Python can read are attributes, 2 in all: 'minimum',
+  'maximum'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -175,12 +179,43 @@ class QSSGBounds3(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGBounds3, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  minimum = Field()
+  maximum = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @minimum.GET
+  def _getMinimum(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QSSGBounds3::minimum' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSSGBounds3. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D QSSGBounds3::minimum
+    address = self.uglySide.call('ritual_get_11QSSGBounds37minimum')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @maximum.GET
+  def _getMaximum(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QSSGBounds3::maximum' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSSGBounds3. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D QSSGBounds3::maximum
+    address = self.uglySide.call('ritual_get_11QSSGBounds37maximum')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
 
   def isEmpty(self) -> bool:
     """
@@ -400,6 +435,34 @@ class QSSGBounds3(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @minimum.SET
+  def _setMinimum(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QSSGBounds3::minimum'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('minimum', value, QVector3D)
+    #  writes the data member QVector3D QSSGBounds3::minimum
+    self.uglySide.call(
+        'ritual_set_11QSSGBounds37minimum', self._valueOf(value),
+    )
+
+  @maximum.SET
+  def _setMaximum(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QSSGBounds3::maximum'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('maximum', value, QVector3D)
+    #  writes the data member QVector3D QSSGBounds3::maximum
+    self.uglySide.call(
+        'ritual_set_11QSSGBounds37maximum', self._valueOf(value),
+    )
+
   def setEmpty(self) -> None:
     """
     Calls Qt's 'void QSSGBounds3::setEmpty()'.
@@ -425,6 +488,17 @@ class QSSGBounds3(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGBounds3:
+    """
+    Gives a new QSSGBounds3 made by Qt's copy constructor: a C++ QSSGBounds3
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QSSGBounds3(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGBounds3:
+    """As '__copy__': C++ copies a QSSGBounds3 whole."""
+    return QSSGBounds3(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -487,6 +561,26 @@ class QSSGBounds3(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGBounds3, lambda: Rituals.call(
         'ritual_ZN11QSSGBounds3C1ERK9QVector3DS2_',
         self._valueOf(minimum), self._valueOf(maximum),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGBounds3) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGBounds3::QSSGBounds3(const
+    QSSGBounds3 &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgbounds3.html#QSSGBounds3
+
+    Parameters
+    ----------
+
+    other : QSSGBounds3
+      Passed on as a value: Qt reads the C++ QSSGBounds3, which stays
+      Python's own.
+    """
+    #  QSSGBounds3::QSSGBounds3(const QSSGBounds3 &other)
+    self._noteCreation(QSSGBounds3, lambda: Rituals.call(
+        'ritual_ZN11QSSGBounds3C1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

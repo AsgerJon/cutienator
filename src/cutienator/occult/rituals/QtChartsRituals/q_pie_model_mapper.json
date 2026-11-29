@@ -41,6 +41,7 @@
     ],
     "ritual_ZN15QPieModelMapper6d_funcEv": ["address", "address"],
     "ritual_ZNK15QPieModelMapper6d_funcEv": ["address", "address"],
-    "ritual_take_QPieModelMapper": ["bool", "address", "chars", "address"]
+    "ritual_take_QPieModelMapper": ["bool", "address", "chars", "address"],
+    "ritual_get_15QPieModelMapper5d_ptr": ["address", "address"]
   }
 }

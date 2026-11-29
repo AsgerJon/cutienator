@@ -37,6 +37,20 @@
     ],
     "ritual_own_ZN18QFileDevicePrivate13putCharHelperEc": [
       "bool", "address", "char"
+    ],
+    "ritual_get_18QFileDevicePrivate10cachedSize": ["long long", "address"],
+    "ritual_set_18QFileDevicePrivate10cachedSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QFileDevicePrivate11handleFlags": ["int", "address"],
+    "ritual_set_18QFileDevicePrivate11handleFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QFileDevicePrivate5error": ["int", "address"],
+    "ritual_set_18QFileDevicePrivate5error": ["nothing", "address", "int"],
+    "ritual_get_18QFileDevicePrivate12lastWasWrite": ["bool", "address"],
+    "ritual_set_18QFileDevicePrivate12lastWasWrite": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -8,6 +8,10 @@
     "ritual_ZN32QNormalDiffuseMapMaterialForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN32QNormalDiffuseMapMaterialForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN32QNormalDiffuseMapMaterialForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN32QNormalDiffuseMapMaterialForeignC1Ev": ["address"],
+    "ritual_ZN32QNormalDiffuseMapMaterialForeignC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

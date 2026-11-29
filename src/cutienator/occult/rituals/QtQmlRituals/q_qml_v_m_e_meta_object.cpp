@@ -686,3 +686,104 @@ void ritual_ZN17QQmlVMEMetaObject13writePropertyI5QRectEEviRKT_(
     const QRect *v) {
   self->writeProperty<QRect>(id, *v);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QV4::ExecutionEngine * QQmlVMEMetaObject::m_engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_17QQmlVMEMetaObject8m_engine(
+    QQmlVMEMetaObject *self) {
+  return self->m_engine;
+}
+
+//  writes the data member QV4::ExecutionEngine * QQmlVMEMetaObject::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlVMEMetaObject8m_engine(
+    QQmlVMEMetaObject *self,
+    QV4::ExecutionEngine *value) {
+  self->m_engine = value;
+}
+
+//  reads the data member QQmlVMEMetaObjectEndpoint *
+//      QQmlVMEMetaObject::m_aliasEndpoints
+extern "C" Q_DECL_EXPORT
+QQmlVMEMetaObjectEndpoint *ritual_get_17QQmlVMEMetaObject16m_aliasEndpoints(
+    QQmlVMEMetaObject *self) {
+  return self->m_aliasEndpoints;
+}
+
+//  writes the data member QQmlVMEMetaObjectEndpoint *
+//      QQmlVMEMetaObject::m_aliasEndpoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlVMEMetaObject16m_aliasEndpoints(
+    QQmlVMEMetaObject *self,
+    QQmlVMEMetaObjectEndpoint *value) {
+  self->m_aliasEndpoints = value;
+}
+
+//  reads the data member QV4::WeakValue
+//      QQmlVMEMetaObject::m_propertyAndMethodStorage
+extern "C" Q_DECL_EXPORT
+QV4::WeakValue *ritual_get_17QQmlVMEMetaObject26m_propertyAndMethodStorage(
+    QQmlVMEMetaObject *self) {
+  return &self->m_propertyAndMethodStorage;
+}
+
+//  writes the data member QV4::WeakValue
+//      QQmlVMEMetaObject::m_propertyAndMethodStorage
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlVMEMetaObject26m_propertyAndMethodStorage(
+    QQmlVMEMetaObject *self,
+    const QV4::WeakValue *value) {
+  self->m_propertyAndMethodStorage = *value;
+}
+
+//  reads the data member QList<QQmlVMEVariantQObjectPtr *>
+//      QQmlVMEMetaObject::m_varObjectGuards
+extern "C" Q_DECL_EXPORT
+QList<QQmlVMEVariantQObjectPtr *> *ritual_get_17QQmlVMEMetaObject17m_varObjectGuards(
+    QQmlVMEMetaObject *self) {
+  return &self->m_varObjectGuards;
+}
+
+//  writes the data member QList<QQmlVMEVariantQObjectPtr *>
+//      QQmlVMEMetaObject::m_varObjectGuards
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlVMEMetaObject17m_varObjectGuards(
+    QQmlVMEMetaObject *self,
+    const QList<QQmlVMEVariantQObjectPtr *> *value) {
+  self->m_varObjectGuards = *value;
+}
+
+//  reads the data member int QQmlVMEMetaObject::m_qmlObjectId
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQmlVMEMetaObject13m_qmlObjectId(QQmlVMEMetaObject *self) {
+  return self->m_qmlObjectId;
+}
+
+//  writes the data member int QQmlVMEMetaObject::m_qmlObjectId
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlVMEMetaObject13m_qmlObjectId(
+    QQmlVMEMetaObject *self,
+    int value) {
+  self->m_qmlObjectId = value;
+}
+
+//  reads the data member int QQmlVMEMetaObject::m_numAliases
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQmlVMEMetaObject12m_numAliases(QQmlVMEMetaObject *self) {
+  return self->m_numAliases;
+}
+
+//  writes the data member int QQmlVMEMetaObject::m_numAliases
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlVMEMetaObject12m_numAliases(
+    QQmlVMEMetaObject *self,
+    int value) {
+  self->m_numAliases = value;
+}

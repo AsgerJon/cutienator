@@ -29,3 +29,57 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QQmlSourceLocationD1Ev(QQmlSourceLocation *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlSourceLocation::QQmlSourceLocation(const QQmlSourceLocation &other)
+extern "C" Q_DECL_EXPORT
+QQmlSourceLocation *ritual_ZN18QQmlSourceLocationC1ERKS_(
+    const QQmlSourceLocation *other) {
+  return new QQmlSourceLocation(*other);
+}
+
+//  reads the data member QString QQmlSourceLocation::sourceFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlSourceLocation10sourceFile(
+    QQmlSourceLocation *self) {
+  return new QString(self->sourceFile);
+}
+
+//  writes the data member QString QQmlSourceLocation::sourceFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlSourceLocation10sourceFile(
+    QQmlSourceLocation *self,
+    const QString *value) {
+  self->sourceFile = *value;
+}
+
+//  reads the data member quint16 QQmlSourceLocation::line
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_18QQmlSourceLocation4line(QQmlSourceLocation *self) {
+  return self->line;
+}
+
+//  writes the data member quint16 QQmlSourceLocation::line
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlSourceLocation4line(
+    QQmlSourceLocation *self,
+    quint16 value) {
+  self->line = value;
+}
+
+//  reads the data member quint16 QQmlSourceLocation::column
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_18QQmlSourceLocation6column(QQmlSourceLocation *self) {
+  return self->column;
+}
+
+//  writes the data member quint16 QQmlSourceLocation::column
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlSourceLocation6column(
+    QQmlSourceLocation *self,
+    quint16 value) {
+  self->column = value;
+}

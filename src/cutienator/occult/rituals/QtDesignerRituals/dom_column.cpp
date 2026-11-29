@@ -87,3 +87,33 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomColumn_ptr(QList<DomColumn *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomColumn::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_9DomColumn10m_children(DomColumn *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomColumn::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomColumn10m_children(DomColumn *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomProperty *> DomColumn::m_property
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_9DomColumn10m_property(DomColumn *self) {
+  return &self->m_property;
+}
+
+//  writes the data member QList<DomProperty *> DomColumn::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomColumn10m_property(
+    DomColumn *self,
+    const QList<DomProperty *> *value) {
+  self->m_property = *value;
+}

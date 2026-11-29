@@ -34,3 +34,24 @@ QQmlModuleRegistration *ritual_ZN22QQmlModuleRegistrationC1EPKciPFvvE(
       reinterpret_cast<void (*)()>(registerFunction));
 }
 #endif  // QT_DEPRECATED_SINCE(6, 0)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlModuleRegistrationPrivate *
+//      QQmlModuleRegistration::d
+extern "C" Q_DECL_EXPORT
+QQmlModuleRegistrationPrivate *ritual_get_22QQmlModuleRegistration1d(
+    QQmlModuleRegistration *self) {
+  return self->d;
+}
+
+//  writes the data member QQmlModuleRegistrationPrivate *
+//      QQmlModuleRegistration::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlModuleRegistration1d(
+    QQmlModuleRegistration *self,
+    QQmlModuleRegistrationPrivate *value) {
+  self->d = value;
+}

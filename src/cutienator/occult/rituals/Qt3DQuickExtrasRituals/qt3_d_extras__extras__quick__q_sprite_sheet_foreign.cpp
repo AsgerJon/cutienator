@@ -31,3 +31,21 @@ void ritual_ZN10Qt3DExtras6Extras5Quick19QSpriteSheetForeignD1Ev(
     Qt3DExtras::Extras::Quick::QSpriteSheetForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DExtras::Extras::Quick::QSpriteSheetForeign::QSpriteSheetForeign()
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::Extras::Quick::QSpriteSheetForeign *ritual_ZN10Qt3DExtras6Extras5Quick19QSpriteSheetForeignC1Ev() {
+  return new Qt3DExtras::Extras::Quick::QSpriteSheetForeign();
+}
+
+//  Qt3DExtras::Extras::Quick::QSpriteSheetForeign::QSpriteSheetForeign(const
+//      Qt3DExtras::Extras::Quick::QSpriteSheetForeign &other)
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::Extras::Quick::QSpriteSheetForeign *ritual_ZN10Qt3DExtras6Extras5Quick19QSpriteSheetForeignC1ERKS2_(
+    const Qt3DExtras::Extras::Quick::QSpriteSheetForeign *other) {
+  return new Qt3DExtras::Extras::Quick::QSpriteSheetForeign(*other);
+}

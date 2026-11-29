@@ -195,3 +195,45 @@ void ritual_ZN9Qt3DInput23QInputDeviceIntegration19registerBackendTypeINS_23QAbs
     const QSharedPointer<Qt3DCore::QBackendNodeMapper> *functor) {
   self->registerBackendType<Qt3DInput::QAbstractPhysicalDevice>(*functor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<Qt3DInput::QInputDeviceIntegration *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DInput::QInputDeviceIntegration *> *ritual_list_make_Qt3DInput__QInputDeviceIntegration_ptr() {
+  return new QList<Qt3DInput::QInputDeviceIntegration *>();
+}
+
+//  void QList<Qt3DInput::QInputDeviceIntegration *>::append(const
+//      Qt3DInput::QInputDeviceIntegration * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DInput__QInputDeviceIntegration_ptr(
+    QList<Qt3DInput::QInputDeviceIntegration *> *self,
+    Qt3DInput::QInputDeviceIntegration *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DInput::QInputDeviceIntegration *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DInput__QInputDeviceIntegration_ptr(
+    const QList<Qt3DInput::QInputDeviceIntegration *> *self) {
+  return self->size();
+}
+
+//  const Qt3DInput::QInputDeviceIntegration *
+//      &QList<Qt3DInput::QInputDeviceIntegration *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QInputDeviceIntegration *ritual_list_at_Qt3DInput__QInputDeviceIntegration_ptr(
+    const QList<Qt3DInput::QInputDeviceIntegration *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DInput::QInputDeviceIntegration *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DInput__QInputDeviceIntegration_ptr(
+    QList<Qt3DInput::QInputDeviceIntegration *> *self) {
+  delete self;
+}

@@ -55,3 +55,93 @@ void ritual_ZN20QQuick3DProfilerDataD1Ev(QQuick3DProfilerData *self) {
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QQuick3DProfilerData::QQuick3DProfilerData(const QQuick3DProfilerData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DProfilerData *ritual_ZN20QQuick3DProfilerDataC1ERKS_(
+    const QQuick3DProfilerData *other) {
+  return new QQuick3DProfilerData(*other);
+}
+
+//  reads the data member qint64 QQuick3DProfilerData::time
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_20QQuick3DProfilerData4time(QQuick3DProfilerData *self) {
+  return self->time;
+}
+
+//  writes the data member qint64 QQuick3DProfilerData::time
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DProfilerData4time(
+    QQuick3DProfilerData *self,
+    qint64 value) {
+  self->time = value;
+}
+
+//  reads the data member qint32 QQuick3DProfilerData::messageType
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_20QQuick3DProfilerData11messageType(
+    QQuick3DProfilerData *self) {
+  return self->messageType;
+}
+
+//  writes the data member qint32 QQuick3DProfilerData::messageType
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DProfilerData11messageType(
+    QQuick3DProfilerData *self,
+    qint32 value) {
+  self->messageType = value;
+}
+
+//  reads the data member qint32 QQuick3DProfilerData::detailType
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_20QQuick3DProfilerData10detailType(
+    QQuick3DProfilerData *self) {
+  return self->detailType;
+}
+
+//  writes the data member qint32 QQuick3DProfilerData::detailType
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DProfilerData10detailType(
+    QQuick3DProfilerData *self,
+    qint32 value) {
+  self->detailType = value;
+}
+
+//  reads the data member qint64 QQuick3DProfilerData::subdata1
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_20QQuick3DProfilerData8subdata1(
+    QQuick3DProfilerData *self) {
+  return self->subdata1;
+}
+
+//  writes the data member qint64 QQuick3DProfilerData::subdata1
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DProfilerData8subdata1(
+    QQuick3DProfilerData *self,
+    qint64 value) {
+  self->subdata1 = value;
+}
+
+//  reads the data member qint64 QQuick3DProfilerData::subdata2
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_20QQuick3DProfilerData8subdata2(
+    QQuick3DProfilerData *self) {
+  return self->subdata2;
+}
+
+//  writes the data member qint64 QQuick3DProfilerData::subdata2
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DProfilerData8subdata2(
+    QQuick3DProfilerData *self,
+    qint64 value) {
+  self->subdata2 = value;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

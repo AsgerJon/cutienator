@@ -272,3 +272,92 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST21ConditionalExpression18lastSo
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ConditionalExpression::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::ConditionalExpression::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST21ConditionalExpression10expression(
+    QQmlJS::AST::ConditionalExpression *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::ConditionalExpression::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST21ConditionalExpression10expression(
+    QQmlJS::AST::ConditionalExpression *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::ConditionalExpression::ok
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST21ConditionalExpression2ok(
+    QQmlJS::AST::ConditionalExpression *self) {
+  return self->ok;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::ConditionalExpression::ok
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST21ConditionalExpression2ok(
+    QQmlJS::AST::ConditionalExpression *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->ok = value;
+}
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::ConditionalExpression::ko
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST21ConditionalExpression2ko(
+    QQmlJS::AST::ConditionalExpression *self) {
+  return self->ko;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::ConditionalExpression::ko
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST21ConditionalExpression2ko(
+    QQmlJS::AST::ConditionalExpression *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->ko = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ConditionalExpression::questionToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST21ConditionalExpression13questionToken(
+    QQmlJS::AST::ConditionalExpression *self) {
+  return &self->questionToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ConditionalExpression::questionToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST21ConditionalExpression13questionToken(
+    QQmlJS::AST::ConditionalExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->questionToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ConditionalExpression::colonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST21ConditionalExpression10colonToken(
+    QQmlJS::AST::ConditionalExpression *self) {
+  return &self->colonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ConditionalExpression::colonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST21ConditionalExpression10colonToken(
+    QQmlJS::AST::ConditionalExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->colonToken = *value;
+}

@@ -9,6 +9,8 @@
     "ritual_ZN10CppQLegend24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN10CppQLegendD1Ev": ["nothing", "address"]
+    "ritual_ZN10CppQLegendD1Ev": ["nothing", "address"],
+    "ritual_ZN10CppQLegendC1Ev": ["address"],
+    "ritual_ZN10CppQLegendC1ERKS_": ["address", "address"]
   }
 }

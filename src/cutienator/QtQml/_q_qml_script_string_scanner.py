@@ -14,10 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQmlCompilePass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,7 +55,9 @@ class QQmlScriptStringScanner(QQmlCompilePass):
 
   Every function of Qt's QQmlScriptStringScanner that has a ritual and that
   Python can call so far, 1 name in all: 'scan'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QQmlScriptStringScanner
+  that Python can read are attributes, 2 in all: 'qmlObjects',
+  'propertyCaches'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,12 +108,46 @@ class QQmlScriptStringScanner(QQmlCompilePass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlScriptStringScanner, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  qmlObjects = Field()
+  propertyCaches = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qmlObjects.GET
+  def _getQmlObjects(self) -> QList[QmlIR.Object]:
+    """
+    Reads Qt's data member 'const QList<QmlIR::Object *> &
+    QQmlScriptStringScanner::qmlObjects'.
+    """
+    #  reads the data member const QList<QmlIR::Object *> &
+    #      QQmlScriptStringScanner::qmlObjects
+    address = self.uglySide.call(
+        'ritual_get_23QQmlScriptStringScanner10qmlObjects',
+    )
+    return QList[QmlIR.Object]._cuteOwning(address)
+
+  @propertyCaches.GET
+  def _getPropertyCaches(self) -> Optional[QQmlPropertyCacheVector]:
+    """
+    Reads Qt's data member 'const QQmlPropertyCacheVector *
+    QQmlScriptStringScanner::propertyCaches'.
+    """
+    #  reads the data member const QQmlPropertyCacheVector *const
+    #      QQmlScriptStringScanner::propertyCaches
+    address = self.uglySide.call(
+        'ritual_get_23QQmlScriptStringScanner14propertyCaches',
+    )
+    from . import QQmlPropertyCacheVector
+    return QQmlPropertyCacheVector._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -121,6 +160,18 @@ class QQmlScriptStringScanner(QQmlCompilePass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlScriptStringScanner:
+    """
+    Gives a new QQmlScriptStringScanner made by Qt's copy constructor: a C++
+    QQmlScriptStringScanner of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQmlScriptStringScanner(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlScriptStringScanner:
+    """As '__copy__': C++ copies a QQmlScriptStringScanner whole."""
+    return QQmlScriptStringScanner(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +200,29 @@ class QQmlScriptStringScanner(QQmlCompilePass):
     self._noteCreation(QQmlScriptStringScanner, lambda: Rituals.call(
         'ritual_ZN23QQmlScriptStringScannerC1EP16QQmlTypeCompiler',
         self._addressOf(typeCompiler),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlScriptStringScanner) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlScriptStringScanner::QQmlScriptStringScanner(const
+    QQmlScriptStringScanner &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlscriptstringscanner.html
+
+    Parameters
+    ----------
+
+    other : QQmlScriptStringScanner
+      Passed on as a value: Qt reads the C++ QQmlScriptStringScanner, which
+      stays Python's own.
+    """
+    #  QQmlScriptStringScanner::QQmlScriptStringScanner(const
+    #      QQmlScriptStringScanner &other)
+    self._noteCreation(QQmlScriptStringScanner, lambda: Rituals.call(
+        'ritual_ZN23QQmlScriptStringScannerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

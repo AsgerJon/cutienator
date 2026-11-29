@@ -65,6 +65,34 @@
     ],
     "ritual_ZN17QOpenGLCompositor19ensureCorrectZOrderEv": [
       "nothing", "address"
+    ],
+    "ritual_get_17QOpenGLCompositor9m_context": ["address", "address"],
+    "ritual_set_17QOpenGLCompositor9m_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QOpenGLCompositor14m_targetWindow": ["address", "address"],
+    "ritual_set_17QOpenGLCompositor14m_targetWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QOpenGLCompositor22m_nativeTargetGeometry": [
+      "address", "address"
+    ],
+    "ritual_set_17QOpenGLCompositor22m_nativeTargetGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QOpenGLCompositor10m_rotation": ["int", "address"],
+    "ritual_set_17QOpenGLCompositor10m_rotation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QOpenGLCompositor16m_rotationMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_17QOpenGLCompositor16m_rotationMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QOpenGLCompositor9m_windows": ["address", "address"],
+    "ritual_set_17QOpenGLCompositor9m_windows": [
+      "nothing", "address", "address"
     ]
   }
 }

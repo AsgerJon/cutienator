@@ -11,6 +11,8 @@
     "ritual_ZN24QRenderPassFilterForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN24QRenderPassFilterForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN24QRenderPassFilterForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN24QRenderPassFilterForeignC1Ev": ["address"],
+    "ritual_ZN24QRenderPassFilterForeignC1ERKS_": ["address", "address"]
   }
 }

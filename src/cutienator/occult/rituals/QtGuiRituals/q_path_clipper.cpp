@@ -74,3 +74,73 @@ bool ritual_ZN12QPathClipper6doClipER11QWingedEdgeNS_11ClipperModeE(
     QPathClipper::ClipperMode mode) {
   return self->doClip(*list, mode);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPainterPath QPathClipper::subjectPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_12QPathClipper11subjectPath(QPathClipper *self) {
+  return &self->subjectPath;
+}
+
+//  writes the data member QPainterPath QPathClipper::subjectPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPathClipper11subjectPath(
+    QPathClipper *self,
+    const QPainterPath *value) {
+  self->subjectPath = *value;
+}
+
+//  reads the data member QPainterPath QPathClipper::clipPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_12QPathClipper8clipPath(QPathClipper *self) {
+  return &self->clipPath;
+}
+
+//  writes the data member QPainterPath QPathClipper::clipPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPathClipper8clipPath(
+    QPathClipper *self,
+    const QPainterPath *value) {
+  self->clipPath = *value;
+}
+
+//  reads the data member Operation QPathClipper::op
+extern "C" Q_DECL_EXPORT
+QPathClipper::Operation ritual_get_12QPathClipper2op(QPathClipper *self) {
+  return self->op;
+}
+
+//  writes the data member Operation QPathClipper::op
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPathClipper2op(
+    QPathClipper *self,
+    QPathClipper::Operation value) {
+  self->op = value;
+}
+
+//  reads the data member int QPathClipper::aMask
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QPathClipper5aMask(QPathClipper *self) {
+  return self->aMask;
+}
+
+//  writes the data member int QPathClipper::aMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPathClipper5aMask(QPathClipper *self, int value) {
+  self->aMask = value;
+}
+
+//  reads the data member int QPathClipper::bMask
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QPathClipper5bMask(QPathClipper *self) {
+  return self->bMask;
+}
+
+//  writes the data member int QPathClipper::bMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPathClipper5bMask(QPathClipper *self, int value) {
+  self->bMask = value;
+}

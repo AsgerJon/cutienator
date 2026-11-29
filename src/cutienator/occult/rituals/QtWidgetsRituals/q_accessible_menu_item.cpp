@@ -1241,3 +1241,30 @@ void ritual_own_ZN19QAccessibleMenuItem8doActionERK7QString(
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(menu)
+
+//  reads the data member QAction * QAccessibleMenuItem::m_action
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_19QAccessibleMenuItem8m_action(
+    QAccessibleMenuItem *self) {
+  return self->m_action;
+}
+
+//  writes the data member QAction * QAccessibleMenuItem::m_action
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QAccessibleMenuItem8m_action(
+    QAccessibleMenuItem *self,
+    QAction *value) {
+  self->m_action = value;
+}
+
+#endif  // QT_CONFIG(menu)
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(accessibility)

@@ -18,6 +18,12 @@
     "ritual_own_ZN13DocumentModel6Script8asScriptEv": ["address", "address"],
     "ritual_own_ZN13DocumentModel6Script6acceptEPNS_11NodeVisitorE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel6Script3src": ["text", "address"],
+    "ritual_set_13DocumentModel6Script3src": ["nothing", "address", "text"],
+    "ritual_get_13DocumentModel6Script7content": ["text", "address"],
+    "ritual_set_13DocumentModel6Script7content": [
+      "nothing", "address", "text"
     ]
   }
 }

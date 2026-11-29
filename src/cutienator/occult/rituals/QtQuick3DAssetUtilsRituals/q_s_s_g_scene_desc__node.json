@@ -14,6 +14,37 @@
     "ritual_ZN13QSSGSceneDesc4NodeD1Ev": ["nothing", "address"],
     "ritual_ZN13QSSGSceneDesc4Node15cleanupChildrenEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN13QSSGSceneDesc4NodeC1ERKS0_": ["address", "address"],
+    "ritual_get_13QSSGSceneDesc4Node4name": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc4Node4name": ["nothing", "address", "address"],
+    "ritual_get_13QSSGSceneDesc4Node5scene": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc4Node5scene": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc4Node3obj": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc4Node3obj": ["nothing", "address", "address"],
+    "ritual_get_13QSSGSceneDesc4Node8children": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc4Node8children": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc4Node10properties": ["address", "address"],
+    "ritual_set_13QSSGSceneDesc4Node10properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc4Node2id": ["unsigned short", "address"],
+    "ritual_set_13QSSGSceneDesc4Node2id": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_13QSSGSceneDesc4Node11runtimeType": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13QSSGSceneDesc4Node11runtimeType": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QSSGSceneDesc4Node8nodeType": ["unsigned char", "address"],
+    "ritual_set_13QSSGSceneDesc4Node8nodeType": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

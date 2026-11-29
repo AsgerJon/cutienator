@@ -11,6 +11,8 @@
     "ritual_ZN28ForeignWebEngineNotification24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN28ForeignWebEngineNotificationD1Ev": ["nothing", "address"]
+    "ritual_ZN28ForeignWebEngineNotificationD1Ev": ["nothing", "address"],
+    "ritual_ZN28ForeignWebEngineNotificationC1Ev": ["address"],
+    "ritual_ZN28ForeignWebEngineNotificationC1ERKS_": ["address", "address"]
   }
 }

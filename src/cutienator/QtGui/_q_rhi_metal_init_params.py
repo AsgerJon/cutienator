@@ -10,6 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from . import QRhiInitParams
 
 
@@ -28,8 +32,8 @@ class QRhiMetalInitParams(QRhiInitParams):
   What exists
   -----------
 
-  No function of Qt's QRhiMetalInitParams yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QRhiMetalInitParams yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,9 +97,59 @@ class QRhiMetalInitParams(QRhiInitParams):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiMetalInitParams:
+    """
+    Gives a new QRhiMetalInitParams made by Qt's copy constructor: a C++
+    QRhiMetalInitParams of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRhiMetalInitParams(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiMetalInitParams:
+    """As '__copy__': C++ copies a QRhiMetalInitParams whole."""
+    return QRhiMetalInitParams(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiMetalInitParams::QRhiMetalInitParams()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhimetalinitparams.html#QRhiMetalInitParams
+    """
+    #  QRhiMetalInitParams::QRhiMetalInitParams()
+    self._noteCreation(QRhiMetalInitParams, lambda: Rituals.call(
+        'ritual_ZN19QRhiMetalInitParamsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiMetalInitParams) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiMetalInitParams::QRhiMetalInitParams(const QRhiMetalInitParams
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhimetalinitparams.html#QRhiMetalInitParams
+
+    Parameters
+    ----------
+
+    other : QRhiMetalInitParams
+      Passed on as a value: Qt reads the C++ QRhiMetalInitParams, which stays
+      Python's own.
+    """
+    #  QRhiMetalInitParams::QRhiMetalInitParams(const QRhiMetalInitParams
+    #      &other)
+    self._noteCreation(QRhiMetalInitParams, lambda: Rituals.call(
+        'ritual_ZN19QRhiMetalInitParamsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

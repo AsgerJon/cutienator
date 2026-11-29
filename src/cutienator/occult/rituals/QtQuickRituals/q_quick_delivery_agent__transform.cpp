@@ -62,3 +62,13 @@ bool ritual_take_QQuickDeliveryAgent_Transform(
     void *call) {
   return static_cast<CuteQQuickDeliveryAgent_Transform *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickDeliveryAgent::Transform::Transform()
+extern "C" Q_DECL_EXPORT
+QQuickDeliveryAgent::Transform *ritual_ZN19QQuickDeliveryAgent9TransformC1Ev() {
+  return new CuteQQuickDeliveryAgent_Transform();
+}

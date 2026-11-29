@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, CuteFlags, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QFont
@@ -29,8 +33,7 @@ class QTextItem(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QTextItem that has a ritual and that Python can call
   so far, 6 names in all: 'descent', 'ascent', 'width', 'renderFlags',
-  'text', 'font'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'text', 'font'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -184,9 +187,53 @@ class QTextItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextItem:
+    """
+    Gives a new QTextItem made by Qt's copy constructor: a C++ QTextItem of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QTextItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextItem:
+    """As '__copy__': C++ copies a QTextItem whole."""
+    return QTextItem(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QTextItem::QTextItem()', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextitem.html#QTextItem
+    """
+    #  QTextItem::QTextItem()
+    self._noteCreation(QTextItem, lambda: Rituals.call(
+        'ritual_ZN9QTextItemC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextItem) -> None:
+    """
+    Notes what was given, for Qt's 'QTextItem::QTextItem(const QTextItem
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextitem.html#QTextItem
+
+    Parameters
+    ----------
+
+    other : QTextItem
+      Passed on as a value: Qt reads the C++ QTextItem, which stays Python's
+      own.
+    """
+    #  QTextItem::QTextItem(const QTextItem &other)
+    self._noteCreation(QTextItem, lambda: Rituals.call(
+        'ritual_ZN9QTextItemC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

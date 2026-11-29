@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -63,7 +65,11 @@ class QOpcUaHistoryReadResponseImpl(QObject):
   'readHistoryDataFinished', 'readHistoryEventsFinished', 'stateChanged',
   'setState', 'createReadRawRequestWithContinuationPoints',
   'createEventRequestWithContinuationPoints'. It can be made from Python, in
-  2 ways; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's
+  QOpcUaHistoryReadResponseImpl that Python can read are attributes, 9 in
+  all: 'm_state', 'm_continuationPoints', 'm_readRawRequest',
+  'm_readEventRequest', 'm_data', 'm_events', 'm_serviceResult',
+  'm_dataMapping', 'm_handle'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +80,10 @@ class QOpcUaHistoryReadResponseImpl(QObject):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QOpcUaHistoryReadResponseImpl::~QOpcUaHistoryReadResponseImpl()':
     the destructor: Python never removes a C++ QOpcUaHistoryReadResponseImpl.
+  - Qt's 'reads the data member RequestType
+    QOpcUaHistoryReadResponseImpl::m_requestType': gives the enum
+    'QOpcUaHistoryReadResponseImpl::RequestType', whose class cannot be named
+    here.
 
   What has no ritual
   ------------------
@@ -172,12 +182,161 @@ class QOpcUaHistoryReadResponseImpl(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpcUaHistoryReadResponseImpl, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_state = Field()
+  m_continuationPoints = Field()
+  m_readRawRequest = Field()
+  m_readEventRequest = Field()
+  m_data = Field()
+  m_events = Field()
+  m_serviceResult = Field()
+  m_dataMapping = Field()
+  m_handle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_state.GET
+  def _getM_state(self) -> QOpcUaHistoryReadResponse.State:
+    """
+    Reads Qt's data member 'QOpcUaHistoryReadResponse::State
+    QOpcUaHistoryReadResponseImpl::m_state'.
+    """
+    #  reads the data member QOpcUaHistoryReadResponse::State
+    #      QOpcUaHistoryReadResponseImpl::m_state
+    return QOpcUaHistoryReadResponse.State(self.uglySide.call(
+        'ritual_get_29QOpcUaHistoryReadResponseImpl7m_state',
+    ))
+
+  @m_continuationPoints.GET
+  def _getM_continuationPoints(self) -> QList[QByteArray]:
+    """
+    Reads Qt's data member 'QList<QByteArray>
+    QOpcUaHistoryReadResponseImpl::m_continuationPoints' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QOpcUaHistoryReadResponseImpl. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QByteArray>
+    #      QOpcUaHistoryReadResponseImpl::m_continuationPoints
+    address = self.uglySide.call(
+        'ritual_get_29QOpcUaHistoryReadResponseImpl20m_continuationPoints',
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteInside(address, self)
+
+  @m_readRawRequest.GET
+  def _getM_readRawRequest(self) -> QOpcUaHistoryReadRawRequest:
+    """
+    Reads Qt's data member 'QOpcUaHistoryReadRawRequest
+    QOpcUaHistoryReadResponseImpl::m_readRawRequest' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QOpcUaHistoryReadResponseImpl. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QOpcUaHistoryReadRawRequest
+    #      QOpcUaHistoryReadResponseImpl::m_readRawRequest
+    address = self.uglySide.call(
+        'ritual_get_29QOpcUaHistoryReadResponseImpl16m_readRawRequest',
+    )
+    from . import QOpcUaHistoryReadRawRequest
+    return QOpcUaHistoryReadRawRequest._cuteInside(address, self)
+
+  @m_readEventRequest.GET
+  def _getM_readEventRequest(self) -> QOpcUaHistoryReadEventRequest:
+    """
+    Reads Qt's data member 'QOpcUaHistoryReadEventRequest
+    QOpcUaHistoryReadResponseImpl::m_readEventRequest' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QOpcUaHistoryReadResponseImpl. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QOpcUaHistoryReadEventRequest
+    #      QOpcUaHistoryReadResponseImpl::m_readEventRequest
+    address = self.uglySide.call(
+        'ritual_get_29QOpcUaHistoryReadResponseImpl18m_readEventRequest',
+    )
+    from . import QOpcUaHistoryReadEventRequest
+    return QOpcUaHistoryReadEventRequest._cuteInside(address, self)
+
+  @m_data.GET
+  def _getM_data(self) -> QList[QOpcUaHistoryData]:
+    """
+    Reads Qt's data member 'QList<QOpcUaHistoryData>
+    QOpcUaHistoryReadResponseImpl::m_data' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QOpcUaHistoryReadResponseImpl. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QOpcUaHistoryData>
+    #      QOpcUaHistoryReadResponseImpl::m_data
+    address = self.uglySide.call(
+        'ritual_get_29QOpcUaHistoryReadResponseImpl6m_data',
+    )
+    from . import QOpcUaHistoryData
+    return QList[QOpcUaHistoryData]._cuteInside(address, self)
+
+  @m_events.GET
+  def _getM_events(self) -> QList[QOpcUaHistoryEvent]:
+    """
+    Reads Qt's data member 'QList<QOpcUaHistoryEvent>
+    QOpcUaHistoryReadResponseImpl::m_events' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QOpcUaHistoryReadResponseImpl. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QOpcUaHistoryEvent>
+    #      QOpcUaHistoryReadResponseImpl::m_events
+    address = self.uglySide.call(
+        'ritual_get_29QOpcUaHistoryReadResponseImpl8m_events',
+    )
+    from . import QOpcUaHistoryEvent
+    return QList[QOpcUaHistoryEvent]._cuteInside(address, self)
+
+  @m_serviceResult.GET
+  def _getM_serviceResult(self) -> QOpcUa.UaStatusCode:
+    """
+    Reads Qt's data member 'QOpcUa::UaStatusCode
+    QOpcUaHistoryReadResponseImpl::m_serviceResult'.
+    """
+    #  reads the data member QOpcUa::UaStatusCode
+    #      QOpcUaHistoryReadResponseImpl::m_serviceResult
+    return QOpcUa.UaStatusCode(self.uglySide.call(
+        'ritual_get_29QOpcUaHistoryReadResponseImpl15m_serviceResult',
+    ))
+
+  @m_dataMapping.GET
+  def _getM_dataMapping(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QOpcUaHistoryReadResponseImpl::m_dataMapping' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QOpcUaHistoryReadResponseImpl. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int>
+    #      QOpcUaHistoryReadResponseImpl::m_dataMapping
+    address = self.uglySide.call(
+        'ritual_get_29QOpcUaHistoryReadResponseImpl13m_dataMapping',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_handle.GET
+  def _getM_handle(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QOpcUaHistoryReadResponseImpl::m_handle'.
+    """
+    #  reads the data member quint64 QOpcUaHistoryReadResponseImpl::m_handle
+    return self.uglySide.call(
+        'ritual_get_29QOpcUaHistoryReadResponseImpl8m_handle',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -315,6 +474,165 @@ class QOpcUaHistoryReadResponseImpl(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_state.SET
+  def _setM_state(self, value: QOpcUaHistoryReadResponse.State) -> None:
+    """
+    Writes Qt's data member 'QOpcUaHistoryReadResponse::State
+    QOpcUaHistoryReadResponseImpl::m_state'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpcUaHistoryReadResponse.State):
+      raise TypeException('m_state', value, QOpcUaHistoryReadResponse.State)
+    #  writes the data member QOpcUaHistoryReadResponse::State
+    #      QOpcUaHistoryReadResponseImpl::m_state
+    self.uglySide.call(
+        'ritual_set_29QOpcUaHistoryReadResponseImpl7m_state', value.value,
+    )
+
+  @m_continuationPoints.SET
+  def _setM_continuationPoints(self, value: QList[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QList<QByteArray>
+    QOpcUaHistoryReadResponseImpl::m_continuationPoints'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QList[QByteArray](value)
+    if not isinstance(value, QList[QByteArray]):
+      raise TypeException('m_continuationPoints', value, QList[QByteArray])
+    #  writes the data member QList<QByteArray>
+    #      QOpcUaHistoryReadResponseImpl::m_continuationPoints
+    self.uglySide.call(
+        'ritual_set_29QOpcUaHistoryReadResponseImpl20m_continuationPoints',
+        self._valueOf(value),
+    )
+
+  @m_readRawRequest.SET
+  def _setM_readRawRequest(self, value: QOpcUaHistoryReadRawRequest) -> None:
+    """
+    Writes Qt's data member 'QOpcUaHistoryReadRawRequest
+    QOpcUaHistoryReadResponseImpl::m_readRawRequest'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QOpcUaHistoryReadRawRequest
+    if not isinstance(value, QOpcUaHistoryReadRawRequest):
+      raise TypeException(
+          'm_readRawRequest', value, QOpcUaHistoryReadRawRequest)
+    #  writes the data member QOpcUaHistoryReadRawRequest
+    #      QOpcUaHistoryReadResponseImpl::m_readRawRequest
+    self.uglySide.call(
+        'ritual_set_29QOpcUaHistoryReadResponseImpl16m_readRawRequest',
+        self._valueOf(value),
+    )
+
+  @m_readEventRequest.SET
+  def _setM_readEventRequest(
+      self,
+      value: QOpcUaHistoryReadEventRequest,
+  ) -> None:
+    """
+    Writes Qt's data member 'QOpcUaHistoryReadEventRequest
+    QOpcUaHistoryReadResponseImpl::m_readEventRequest'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QOpcUaHistoryReadEventRequest
+    if not isinstance(value, QOpcUaHistoryReadEventRequest):
+      raise TypeException(
+          'm_readEventRequest', value, QOpcUaHistoryReadEventRequest)
+    #  writes the data member QOpcUaHistoryReadEventRequest
+    #      QOpcUaHistoryReadResponseImpl::m_readEventRequest
+    self.uglySide.call(
+        'ritual_set_29QOpcUaHistoryReadResponseImpl18m_readEventRequest',
+        self._valueOf(value),
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QList[QOpcUaHistoryData]) -> None:
+    """
+    Writes Qt's data member 'QList<QOpcUaHistoryData>
+    QOpcUaHistoryReadResponseImpl::m_data'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QOpcUaHistoryData
+    if isinstance(value, (list, tuple)):
+      value = QList[QOpcUaHistoryData](value)
+    if not isinstance(value, QList[QOpcUaHistoryData]):
+      raise TypeException('m_data', value, QList[QOpcUaHistoryData])
+    #  writes the data member QList<QOpcUaHistoryData>
+    #      QOpcUaHistoryReadResponseImpl::m_data
+    self.uglySide.call(
+        'ritual_set_29QOpcUaHistoryReadResponseImpl6m_data',
+        self._valueOf(value),
+    )
+
+  @m_events.SET
+  def _setM_events(self, value: QList[QOpcUaHistoryEvent]) -> None:
+    """
+    Writes Qt's data member 'QList<QOpcUaHistoryEvent>
+    QOpcUaHistoryReadResponseImpl::m_events'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QOpcUaHistoryEvent
+    if isinstance(value, (list, tuple)):
+      value = QList[QOpcUaHistoryEvent](value)
+    if not isinstance(value, QList[QOpcUaHistoryEvent]):
+      raise TypeException('m_events', value, QList[QOpcUaHistoryEvent])
+    #  writes the data member QList<QOpcUaHistoryEvent>
+    #      QOpcUaHistoryReadResponseImpl::m_events
+    self.uglySide.call(
+        'ritual_set_29QOpcUaHistoryReadResponseImpl8m_events',
+        self._valueOf(value),
+    )
+
+  @m_serviceResult.SET
+  def _setM_serviceResult(self, value: QOpcUa.UaStatusCode) -> None:
+    """
+    Writes Qt's data member 'QOpcUa::UaStatusCode
+    QOpcUaHistoryReadResponseImpl::m_serviceResult'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpcUa.UaStatusCode):
+      raise TypeException('m_serviceResult', value, QOpcUa.UaStatusCode)
+    #  writes the data member QOpcUa::UaStatusCode
+    #      QOpcUaHistoryReadResponseImpl::m_serviceResult
+    self.uglySide.call(
+        'ritual_set_29QOpcUaHistoryReadResponseImpl15m_serviceResult',
+        value.value,
+    )
+
+  @m_dataMapping.SET
+  def _setM_dataMapping(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QOpcUaHistoryReadResponseImpl::m_dataMapping'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_dataMapping', value, QList[int])
+    #  writes the data member QList<int>
+    #      QOpcUaHistoryReadResponseImpl::m_dataMapping
+    self.uglySide.call(
+        'ritual_set_29QOpcUaHistoryReadResponseImpl13m_dataMapping',
+        self._valueOf(value),
+    )
+
+  @m_handle.SET
+  def _setM_handle(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64
+    QOpcUaHistoryReadResponseImpl::m_handle'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_handle', value, int)
+    #  writes the data member quint64 QOpcUaHistoryReadResponseImpl::m_handle
+    self.uglySide.call(
+        'ritual_set_29QOpcUaHistoryReadResponseImpl8m_handle', value,
+    )
 
   @overload(QOpcUaHistoryReadResponse.State)
   def setState(self, state: QOpcUaHistoryReadResponse.State) -> None:

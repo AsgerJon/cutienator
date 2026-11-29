@@ -6,6 +6,26 @@
   ],
   "sigils": {
     "ritual_ZN23QScxmlExecutableContent8DoneData4kindEv": ["int"],
-    "ritual_ZN23QScxmlExecutableContent8DoneDataD1Ev": ["nothing", "address"]
+    "ritual_ZN23QScxmlExecutableContent8DoneDataD1Ev": ["nothing", "address"],
+    "ritual_ZN23QScxmlExecutableContent8DoneDataC1Ev": ["address"],
+    "ritual_ZN23QScxmlExecutableContent8DoneDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QScxmlExecutableContent8DoneData8location": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent8DoneData8location": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent8DoneData8contents": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent8DoneData8contents": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent8DoneData4expr": ["int", "address"],
+    "ritual_set_23QScxmlExecutableContent8DoneData4expr": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -47,6 +47,14 @@
     ],
     "ritual_ZN25QQuickShapeLinearGradient9y2ChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_25QQuickShapeLinearGradient7m_start": ["address", "address"],
+    "ritual_set_25QQuickShapeLinearGradient7m_start": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickShapeLinearGradient5m_end": ["address", "address"],
+    "ritual_set_25QQuickShapeLinearGradient5m_end": [
+      "nothing", "address", "address"
     ]
   }
 }

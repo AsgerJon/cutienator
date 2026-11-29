@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -29,6 +31,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDBusError = WAIT['QDBusError']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDBusMenuConnection(QObject):
@@ -46,7 +52,9 @@ class QDBusMenuConnection(QObject):
   Python can call so far, 6 names in all: 'metaObject', 'connection',
   'dbusWatcher', 'isWatcherRegistered', 'trayIconRegistered', 'dbusError'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QDBusMenuConnection that
+  Python can read are attributes, 4 in all: 'm_serviceName', 'm_connection',
+  'm_dbusWatcher', 'm_watcherRegistered'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +116,71 @@ class QDBusMenuConnection(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusMenuConnection, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_serviceName = Field()
+  m_connection = Field()
+  m_dbusWatcher = Field()
+  m_watcherRegistered = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_serviceName.GET
+  def _getM_serviceName(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusMenuConnection::m_serviceName'.
+    """
+    #  reads the data member QString QDBusMenuConnection::m_serviceName
+    return self.uglySide.call(
+        'ritual_get_19QDBusMenuConnection13m_serviceName',
+    )
+
+  @m_connection.GET
+  def _getM_connection(self) -> QDBusConnection:
+    """
+    Reads Qt's data member 'QDBusConnection
+    QDBusMenuConnection::m_connection' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QDBusMenuConnection. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDBusConnection
+    #      QDBusMenuConnection::m_connection
+    address = self.uglySide.call(
+        'ritual_get_19QDBusMenuConnection12m_connection',
+    )
+    from ..QtDBus import QDBusConnection
+    return QDBusConnection._cuteInside(address, self)
+
+  @m_dbusWatcher.GET
+  def _getM_dbusWatcher(self) -> Optional[QDBusServiceWatcher]:
+    """
+    Reads Qt's data member 'QDBusServiceWatcher *
+    QDBusMenuConnection::m_dbusWatcher'.
+    """
+    #  reads the data member QDBusServiceWatcher *
+    #      QDBusMenuConnection::m_dbusWatcher
+    address = self.uglySide.call(
+        'ritual_get_19QDBusMenuConnection13m_dbusWatcher',
+    )
+    from ..QtDBus import QDBusServiceWatcher
+    return QDBusServiceWatcher._cuteAt(address)
+
+  @m_watcherRegistered.GET
+  def _getM_watcherRegistered(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDBusMenuConnection::m_watcherRegistered'.
+    """
+    #  reads the data member bool QDBusMenuConnection::m_watcherRegistered
+    return self.uglySide.call(
+        'ritual_get_19QDBusMenuConnection19m_watcherRegistered',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -194,6 +261,67 @@ class QDBusMenuConnection(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_serviceName.SET
+  def _setM_serviceName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusMenuConnection::m_serviceName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_serviceName', value, str)
+    #  writes the data member QString QDBusMenuConnection::m_serviceName
+    self.uglySide.call(
+        'ritual_set_19QDBusMenuConnection13m_serviceName', value,
+    )
+
+  @m_connection.SET
+  def _setM_connection(self, value: QDBusConnection) -> None:
+    """
+    Writes Qt's data member 'QDBusConnection
+    QDBusMenuConnection::m_connection'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtDBus import QDBusConnection
+    if not isinstance(value, QDBusConnection):
+      raise TypeException('m_connection', value, QDBusConnection)
+    #  writes the data member QDBusConnection
+    #      QDBusMenuConnection::m_connection
+    self.uglySide.call(
+        'ritual_set_19QDBusMenuConnection12m_connection',
+        self._valueOf(value),
+    )
+
+  @m_dbusWatcher.SET
+  def _setM_dbusWatcher(self, value: QDBusServiceWatcher) -> None:
+    """
+    Writes Qt's data member 'QDBusServiceWatcher *
+    QDBusMenuConnection::m_dbusWatcher'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtDBus import QDBusServiceWatcher
+    if not isinstance(value, (QDBusServiceWatcher, NoneType)):
+      raise TypeException(
+          'm_dbusWatcher', value, QDBusServiceWatcher, NoneType)
+    #  writes the data member QDBusServiceWatcher *
+    #      QDBusMenuConnection::m_dbusWatcher
+    self.uglySide.call(
+        'ritual_set_19QDBusMenuConnection13m_dbusWatcher',
+        self._addressOf(value),
+    )
+
+  @m_watcherRegistered.SET
+  def _setM_watcherRegistered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDBusMenuConnection::m_watcherRegistered'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_watcherRegistered', value, bool)
+    #  writes the data member bool QDBusMenuConnection::m_watcherRegistered
+    self.uglySide.call(
+        'ritual_set_19QDBusMenuConnection19m_watcherRegistered', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,8 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import WAIT
 from . import QV4
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
 
 
 class IndexedBuiltinFunction(QV4.Heap.DynamicFunctionObject):
@@ -33,7 +39,9 @@ class IndexedBuiltinFunction(QV4.Heap.DynamicFunctionObject):
 
   No function of Qt's QV4::Heap::IndexedBuiltinFunction yet. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QV4::Heap::IndexedBuiltinFunction that
+  Python can read are attributes, 1 in all: 'index'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -41,6 +49,12 @@ class IndexedBuiltinFunction(QV4.Heap.DynamicFunctionObject):
   - Qt's 'void QV4::Heap::IndexedBuiltinFunction::init(QV4::ExecutionEngine
     *engine, qsizetype index, VTable::Call call)': takes a type Python has no
     way to hand over yet.
+
+  What has no ritual
+  ------------------
+
+  1 of the 2 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -53,6 +67,9 @@ class IndexedBuiltinFunction(QV4.Heap.DynamicFunctionObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::IndexedBuiltinFunction.
+  - Each name of Qt's QV4::Heap::IndexedBuiltinFunction that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -72,6 +89,12 @@ class IndexedBuiltinFunction(QV4.Heap.DynamicFunctionObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::IndexedBuiltinFunction, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  index = Field()
 
   #  Virtual Variables
 
@@ -79,9 +102,36 @@ class IndexedBuiltinFunction(QV4.Heap.DynamicFunctionObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QV4::Heap::IndexedBuiltinFunction::index'.
+    """
+    #  reads the data member qsizetype
+    #      QV4::Heap::IndexedBuiltinFunction::index
+    return self.uglySide.call(
+        'ritual_get_3QV44Heap22IndexedBuiltinFunction5index',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QV4::Heap::IndexedBuiltinFunction::index'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member qsizetype
+    #      QV4::Heap::IndexedBuiltinFunction::index
+    self.uglySide.call(
+        'ritual_set_3QV44Heap22IndexedBuiltinFunction5index', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,6 +144,20 @@ class IndexedBuiltinFunction(QV4.Heap.DynamicFunctionObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::IndexedBuiltinFunction::IndexedBuiltinFunction()': the
+    compiler refuses its ritual as it would be written here: call to deleted
+    function 'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.IndexedBuiltinFunction.__init__' has no cute function "
+        "yet. Qt's "
+        "'QV4::Heap::IndexedBuiltinFunction::IndexedBuiltinFunction()': the "
+        "compiler refuses its ritual as it would be written here: call to "
+        "deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

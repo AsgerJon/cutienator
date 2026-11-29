@@ -113,3 +113,42 @@ bool ritual_ZltRK14QMqttTopicNameS1_(
     const QMqttTopicName *rhs) {
   return operator<(*lhs, *rhs);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<QMqttTopicName>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QMqttTopicName> *ritual_list_make_QMqttTopicName() {
+  return new QList<QMqttTopicName>();
+}
+
+//  void QList<QMqttTopicName>::append(const QMqttTopicName &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QMqttTopicName(
+    QList<QMqttTopicName> *self,
+    const QMqttTopicName *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QMqttTopicName>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QMqttTopicName(
+    const QList<QMqttTopicName> *self) {
+  return self->size();
+}
+
+//  const QMqttTopicName &QList<QMqttTopicName>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QMqttTopicName *ritual_list_at_QMqttTopicName(
+    const QList<QMqttTopicName> *self,
+    long long index) {
+  return new QMqttTopicName(self->at(index));
+}
+
+//  QList<QMqttTopicName>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QMqttTopicName(QList<QMqttTopicName> *self) {
+  delete self;
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QAbstract3DSeriesPrivate
@@ -52,7 +54,9 @@ class QScatter3DSeriesPrivate(QAbstract3DSeriesPrivate):
   Python can call so far, 7 names in all: 'metaObject', 'setDataProxy',
   'connectControllerAndProxy', 'createItemLabel', 'setSelectedItem',
   'setItemSize', 'qptr'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QScatter3DSeriesPrivate that Python can read are attributes, 2 in all:
+  'm_selectedItem', 'm_itemSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +117,39 @@ class QScatter3DSeriesPrivate(QAbstract3DSeriesPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScatter3DSeriesPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_selectedItem = Field()
+  m_itemSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectedItem.GET
+  def _getM_selectedItem(self) -> int:
+    """
+    Reads Qt's data member 'int QScatter3DSeriesPrivate::m_selectedItem'.
+    """
+    #  reads the data member int QScatter3DSeriesPrivate::m_selectedItem
+    return self.uglySide.call(
+        'ritual_get_23QScatter3DSeriesPrivate14m_selectedItem',
+    )
+
+  @m_itemSize.GET
+  def _getM_itemSize(self) -> float:
+    """
+    Reads Qt's data member 'float QScatter3DSeriesPrivate::m_itemSize'.
+    """
+    #  reads the data member float QScatter3DSeriesPrivate::m_itemSize
+    return self.uglySide.call(
+        'ritual_get_23QScatter3DSeriesPrivate10m_itemSize',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -145,6 +176,32 @@ class QScatter3DSeriesPrivate(QAbstract3DSeriesPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectedItem.SET
+  def _setM_selectedItem(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QScatter3DSeriesPrivate::m_selectedItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectedItem', value, int)
+    #  writes the data member int QScatter3DSeriesPrivate::m_selectedItem
+    self.uglySide.call(
+        'ritual_set_23QScatter3DSeriesPrivate14m_selectedItem', value,
+    )
+
+  @m_itemSize.SET
+  def _setM_itemSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QScatter3DSeriesPrivate::m_itemSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_itemSize', value, int, float)
+    #  writes the data member float QScatter3DSeriesPrivate::m_itemSize
+    self.uglySide.call(
+        'ritual_set_23QScatter3DSeriesPrivate10m_itemSize', value,
+    )
 
   @overload(QAbstractDataProxy)
   @overload(NoneType)

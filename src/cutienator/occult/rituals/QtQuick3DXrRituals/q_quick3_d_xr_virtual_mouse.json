@@ -108,6 +108,66 @@
     ],
     "ritual_ZN22QQuick3DXrVirtualMouse13generateEventEN6QEvent4TypeEN2Qt11MouseButtonE": [
       "nothing", "address", "int", "int"
+    ],
+    "ritual_get_22QQuick3DXrVirtualMouse13m_scrollTimer": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DXrVirtualMouse13m_scrollTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DXrVirtualMouse18m_rightMouseButton": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuick3DXrVirtualMouse18m_rightMouseButton": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuick3DXrVirtualMouse17m_leftMouseButton": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuick3DXrVirtualMouse17m_leftMouseButton": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuick3DXrVirtualMouse19m_middleMouseButton": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuick3DXrVirtualMouse19m_middleMouseButton": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuick3DXrVirtualMouse14m_scrollWheelX": [
+      "float", "address"
+    ],
+    "ritual_set_22QQuick3DXrVirtualMouse14m_scrollWheelX": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QQuick3DXrVirtualMouse14m_scrollWheelY": [
+      "float", "address"
+    ],
+    "ritual_set_22QQuick3DXrVirtualMouse14m_scrollWheelY": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QQuick3DXrVirtualMouse21m_scrollTimerInterval": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuick3DXrVirtualMouse21m_scrollTimerInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuick3DXrVirtualMouse18m_scrollPixelDelta": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuick3DXrVirtualMouse18m_scrollPixelDelta": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuick3DXrVirtualMouse8m_source": ["address", "address"],
+    "ritual_set_22QQuick3DXrVirtualMouse8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DXrVirtualMouse6m_view": ["address", "address"],
+    "ritual_set_22QQuick3DXrVirtualMouse6m_view": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DXrVirtualMouse9m_enabled": ["bool", "address"],
+    "ritual_set_22QQuick3DXrVirtualMouse9m_enabled": [
+      "nothing", "address", "bool"
     ]
   }
 }

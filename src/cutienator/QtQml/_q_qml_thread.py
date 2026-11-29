@@ -40,12 +40,16 @@ class QQmlThread(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQmlThread::~QQmlThread()': the destructor: Python removes its C++
     QQmlThread by it, and has no other use for it.
+  - Qt's 'reads the data member QQmlThreadPrivate * QQmlThread::d': gives
+    'QQmlThreadPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  24 of the 25 functions Qt declares: 19 cannot be called and cannot be
-  called through the meta-object and cannot be copied; 5 a template.
+  25 of the 26 functions Qt declares: 19 cannot be called and cannot be
+  called through the meta-object and cannot be copied; 5 a template; 1 leans
+  on 'vtable for QQmlThread', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -116,12 +120,15 @@ class QQmlThread(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QQmlThread::QQmlThread()': cannot be called and cannot be called
-    through the meta-object and cannot be copied: no header file has its
-    code, Qt's source does not mark it or its class for use from outside Qt
-    or writes it 'inline' or nowhere, and it is no signal, slot or invokable
-    function giving back nothing, of a class built on QObject, and Qt's
-    source has no code for it that could be told from the rest.
+    - Qt's 'QQmlThread::QQmlThread()': cannot be called and cannot be called
+      through the meta-object and cannot be copied: no header file has its
+      code, Qt's source does not mark it or its class for use from outside Qt
+      or writes it 'inline' or nowhere, and it is no signal, slot or
+      invokable function giving back nothing, of a class built on QObject,
+      and Qt's source has no code for it that could be told from the rest.
+    - Qt's 'QQmlThread::QQmlThread(const QQmlThread &other)': leans on
+      'vtable for QQmlThread', which Qt's source does not mark for use from
+      outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQmlThread.__init__' has no cute function yet. Qt's "
@@ -131,7 +138,10 @@ class QQmlThread(CuteMixin, metaclass=MetaCute):
         "outside Qt or writes it 'inline' or nowhere, and it is no signal, "
         "slot or invokable function giving back nothing, of a class built "
         "on QObject, and Qt's source has no code for it that could be told "
-        "from the rest.")
+        "from the rest. Qt's 'QQmlThread::QQmlThread(const QQmlThread "
+        "&other)': leans on 'vtable for QQmlThread', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

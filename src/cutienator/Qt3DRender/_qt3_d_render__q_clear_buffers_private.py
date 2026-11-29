@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -23,6 +25,10 @@ from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QClearBuffersPrivate(Qt3DRender.QFrameGraphNodePrivate):
@@ -39,7 +45,10 @@ class QClearBuffersPrivate(Qt3DRender.QFrameGraphNodePrivate):
 
   Every function of Qt's Qt3DRender::QClearBuffersPrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QClearBuffersPrivate that Python can read are attributes, 5 in
+  all: 'm_buffersType', 'm_clearColor', 'm_clearDepthValue',
+  'm_clearStencilValue', 'm_buffer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +92,16 @@ class QClearBuffersPrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QClearBuffersPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_buffersType = Field()
+  m_clearColor = Field()
+  m_clearDepthValue = Field()
+  m_clearStencilValue = Field()
+  m_buffer = Field()
 
   #  Virtual Variables
 
@@ -90,9 +109,161 @@ class QClearBuffersPrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_buffersType.GET
+  def _getM_buffersType(self) -> Qt3DRender.QClearBuffers.BufferType:
+    """
+    Reads Qt's data member 'Qt3DRender::QClearBuffers::BufferType
+    Qt3DRender::QClearBuffersPrivate::m_buffersType'.
+    """
+    #  reads the data member QClearBuffers::BufferType
+    #      Qt3DRender::QClearBuffersPrivate::m_buffersType
+    return Qt3DRender.QClearBuffers.BufferType(self.uglySide.call(
+        'ritual_get_10Qt3DRender20QClearBuffersPrivate13m_buffersType',
+    ))
+
+  @m_clearColor.GET
+  def _getM_clearColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    Qt3DRender::QClearBuffersPrivate::m_clearColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QClearBuffersPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor
+    #      Qt3DRender::QClearBuffersPrivate::m_clearColor
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QClearBuffersPrivate12m_clearColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_clearDepthValue.GET
+  def _getM_clearDepthValue(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::QClearBuffersPrivate::m_clearDepthValue'.
+    """
+    #  reads the data member float
+    #      Qt3DRender::QClearBuffersPrivate::m_clearDepthValue
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender20QClearBuffersPrivate17m_clearDepthValue',
+    )
+
+  @m_clearStencilValue.GET
+  def _getM_clearStencilValue(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::QClearBuffersPrivate::m_clearStencilValue'.
+    """
+    #  reads the data member int
+    #      Qt3DRender::QClearBuffersPrivate::m_clearStencilValue
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender20QClearBuffersPrivate19m_clearStencilValue',
+    )
+
+  @m_buffer.GET
+  def _getM_buffer(self) -> Optional[Qt3DRender.QRenderTargetOutput]:
+    """
+    Reads Qt's data member 'Qt3DRender::QRenderTargetOutput *
+    Qt3DRender::QClearBuffersPrivate::m_buffer'.
+    """
+    #  reads the data member QRenderTargetOutput *
+    #      Qt3DRender::QClearBuffersPrivate::m_buffer
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QClearBuffersPrivate8m_buffer',
+    )
+    return Qt3DRender.QRenderTargetOutput._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_buffersType.SET
+  def _setM_buffersType(
+      self,
+      value: Qt3DRender.QClearBuffers.BufferType,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QClearBuffers::BufferType
+    Qt3DRender::QClearBuffersPrivate::m_buffersType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QClearBuffers.BufferType):
+      raise TypeException(
+          'm_buffersType', value, Qt3DRender.QClearBuffers.BufferType)
+    #  writes the data member QClearBuffers::BufferType
+    #      Qt3DRender::QClearBuffersPrivate::m_buffersType
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QClearBuffersPrivate13m_buffersType',
+        value.value,
+    )
+
+  @m_clearColor.SET
+  def _setM_clearColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    Qt3DRender::QClearBuffersPrivate::m_clearColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_clearColor', value, QColor)
+    #  writes the data member QColor
+    #      Qt3DRender::QClearBuffersPrivate::m_clearColor
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QClearBuffersPrivate12m_clearColor',
+        self._valueOf(value),
+    )
+
+  @m_clearDepthValue.SET
+  def _setM_clearDepthValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::QClearBuffersPrivate::m_clearDepthValue'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_clearDepthValue', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::QClearBuffersPrivate::m_clearDepthValue
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QClearBuffersPrivate17m_clearDepthValue',
+        value,
+    )
+
+  @m_clearStencilValue.SET
+  def _setM_clearStencilValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::QClearBuffersPrivate::m_clearStencilValue'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_clearStencilValue', value, int)
+    #  writes the data member int
+    #      Qt3DRender::QClearBuffersPrivate::m_clearStencilValue
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QClearBuffersPrivate19m_clearStencilValue',
+        value,
+    )
+
+  @m_buffer.SET
+  def _setM_buffer(self, value: Qt3DRender.QRenderTargetOutput) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRenderTargetOutput *
+    Qt3DRender::QClearBuffersPrivate::m_buffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QRenderTargetOutput, NoneType)):
+      raise TypeException(
+          'm_buffer', value, Qt3DRender.QRenderTargetOutput, NoneType)
+    #  writes the data member QRenderTargetOutput *
+    #      Qt3DRender::QClearBuffersPrivate::m_buffer
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QClearBuffersPrivate8m_buffer',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

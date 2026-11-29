@@ -88,3 +88,28 @@ void ritual_drop_QFormDataBuilder__std_unique_ptr_QHttpMultiPart(
 
 #endif  // QT_CONFIG(http)
 #endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (defined(Q_OS_WASM)) || (QT_CONFIG(http))
+#if QT_CONFIG(http)
+
+//  reads the data member QFormDataBuilderPrivate * QFormDataBuilder::d_ptr
+extern "C" Q_DECL_EXPORT
+QFormDataBuilderPrivate *ritual_get_16QFormDataBuilder5d_ptr(
+    QFormDataBuilder *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QFormDataBuilderPrivate * QFormDataBuilder::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFormDataBuilder5d_ptr(
+    QFormDataBuilder *self,
+    QFormDataBuilderPrivate *value) {
+  self->d_ptr = value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))

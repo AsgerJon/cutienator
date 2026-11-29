@@ -33,6 +33,46 @@
     ],
     "ritual_ZN18QVideoFramePrivate11createFrameI14QHwVideoBufferEE11QVideoFrameSt10unique_ptrIT_St14default_deleteIS4_EE17QVideoFrameFormat": [
       "address", "address", "address"
+    ],
+    "ritual_get_18QVideoFramePrivate9startTime": ["long long", "address"],
+    "ritual_set_18QVideoFramePrivate9startTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QVideoFramePrivate7endTime": ["long long", "address"],
+    "ritual_set_18QVideoFramePrivate7endTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QVideoFramePrivate7mapData": ["address", "address"],
+    "ritual_set_18QVideoFramePrivate7mapData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QVideoFramePrivate7mapMode": ["int", "address"],
+    "ritual_set_18QVideoFramePrivate7mapMode": ["nothing", "address", "int"],
+    "ritual_get_18QVideoFramePrivate6format": ["address", "address"],
+    "ritual_set_18QVideoFramePrivate6format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QVideoFramePrivate13hwVideoBuffer": ["address", "address"],
+    "ritual_set_18QVideoFramePrivate13hwVideoBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QVideoFramePrivate11mappedCount": ["int", "address"],
+    "ritual_set_18QVideoFramePrivate11mappedCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QVideoFramePrivate12subtitleText": ["text", "address"],
+    "ritual_set_18QVideoFramePrivate12subtitleText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QVideoFramePrivate5image": ["address", "address"],
+    "ritual_set_18QVideoFramePrivate5image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QVideoFramePrivate26presentationTransformation": [
+      "address", "address"
+    ],
+    "ritual_set_18QVideoFramePrivate26presentationTransformation": [
+      "nothing", "address", "address"
     ]
   }
 }

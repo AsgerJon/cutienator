@@ -31,3 +31,47 @@ void ritual_ZN16QDBusWriteLockerD1Ev(QDBusWriteLocker *self) {
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  QDBusWriteLocker::QDBusWriteLocker(const QDBusWriteLocker &other)
+extern "C" Q_DECL_EXPORT
+QDBusWriteLocker *ritual_ZN16QDBusWriteLockerC1ERKS_(
+    const QDBusWriteLocker *other) {
+  return new QDBusWriteLocker(*other);
+}
+
+//  reads the data member QDBusConnectionPrivate * QDBusWriteLocker::self
+extern "C" Q_DECL_EXPORT
+QDBusConnectionPrivate *ritual_get_16QDBusWriteLocker4self(
+    QDBusWriteLocker *self) {
+  return self->self;
+}
+
+//  writes the data member QDBusConnectionPrivate * QDBusWriteLocker::self
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDBusWriteLocker4self(
+    QDBusWriteLocker *self,
+    QDBusConnectionPrivate *value) {
+  self->self = value;
+}
+
+//  reads the data member ThreadAction QDBusWriteLocker::action
+extern "C" Q_DECL_EXPORT
+ThreadAction ritual_get_16QDBusWriteLocker6action(QDBusWriteLocker *self) {
+  return self->action;
+}
+
+//  writes the data member ThreadAction QDBusWriteLocker::action
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDBusWriteLocker6action(
+    QDBusWriteLocker *self,
+    ThreadAction value) {
+  self->action = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

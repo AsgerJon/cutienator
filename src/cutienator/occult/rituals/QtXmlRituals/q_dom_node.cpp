@@ -481,3 +481,25 @@ QDomNode *ritual_ZN8QDomNodeC1EP15QDomNodePrivate(QDomNodePrivate *a0) {
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+//  reads the data member QDomNodePrivate * QDomNode::impl
+extern "C" Q_DECL_EXPORT
+QDomNodePrivate *ritual_get_8QDomNode4impl(QDomNode *self) {
+  return self->impl;
+}
+
+//  writes the data member QDomNodePrivate * QDomNode::impl
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QDomNode4impl(QDomNode *self, QDomNodePrivate *value) {
+  self->impl = value;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

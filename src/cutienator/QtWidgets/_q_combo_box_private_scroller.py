@@ -15,9 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from . import QWidget
+from . import QAbstractSlider, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -55,7 +57,9 @@ class QComboBoxPrivateScroller(QWidget):
   Python can call so far, 10 names in all: 'metaObject', 'sizeHint',
   'stopTimer', 'enterEvent', 'leaveEvent', 'timerEvent', 'hideEvent',
   'mouseMoveEvent', 'paintEvent', 'doScroll'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QComboBoxPrivateScroller that Python can read are
+  attributes, 2 in all: 'sliderAction', 'fast'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,12 +119,39 @@ class QComboBoxPrivateScroller(QWidget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QComboBoxPrivateScroller, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  sliderAction = Field()
+  fast = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sliderAction.GET
+  def _getSliderAction(self) -> QAbstractSlider.SliderAction:
+    """
+    Reads Qt's data member 'QAbstractSlider::SliderAction
+    QComboBoxPrivateScroller::sliderAction'.
+    """
+    #  reads the data member QAbstractSlider::SliderAction
+    #      QComboBoxPrivateScroller::sliderAction
+    return QAbstractSlider.SliderAction(self.uglySide.call(
+        'ritual_get_24QComboBoxPrivateScroller12sliderAction',
+    ))
+
+  @fast.GET
+  def _getFast(self) -> bool:
+    """
+    Reads Qt's data member 'bool QComboBoxPrivateScroller::fast'.
+    """
+    #  reads the data member bool QComboBoxPrivateScroller::fast
+    return self.uglySide.call('ritual_get_24QComboBoxPrivateScroller4fast')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -168,6 +199,33 @@ class QComboBoxPrivateScroller(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sliderAction.SET
+  def _setSliderAction(self, value: QAbstractSlider.SliderAction) -> None:
+    """
+    Writes Qt's data member 'QAbstractSlider::SliderAction
+    QComboBoxPrivateScroller::sliderAction'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSlider.SliderAction):
+      raise TypeException(
+          'sliderAction', value, QAbstractSlider.SliderAction)
+    #  writes the data member QAbstractSlider::SliderAction
+    #      QComboBoxPrivateScroller::sliderAction
+    self.uglySide.call(
+        'ritual_set_24QComboBoxPrivateScroller12sliderAction', value.value,
+    )
+
+  @fast.SET
+  def _setFast(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QComboBoxPrivateScroller::fast'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fast', value, bool)
+    #  writes the data member bool QComboBoxPrivateScroller::fast
+    self.uglySide.call('ritual_set_24QComboBoxPrivateScroller4fast', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

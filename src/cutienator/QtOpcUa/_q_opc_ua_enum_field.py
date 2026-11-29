@@ -254,6 +254,18 @@ class QOpcUaEnumField(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaEnumField:
+    """
+    Gives a new QOpcUaEnumField made by Qt's copy constructor: a C++
+    QOpcUaEnumField of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaEnumField(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaEnumField:
+    """As '__copy__': C++ copies a QOpcUaEnumField whole."""
+    return QOpcUaEnumField(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaEnumField) -> bool:
     """

@@ -5,6 +5,10 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN15QtSharedPointer13NormalDeleterD1Ev": ["nothing", "address"]
+    "ritual_ZN15QtSharedPointer13NormalDeleterD1Ev": ["nothing", "address"],
+    "ritual_ZN15QtSharedPointer13NormalDeleterC1Ev": ["address"],
+    "ritual_ZN15QtSharedPointer13NormalDeleterC1ERKS0_": [
+      "address", "address"
+    ]
   }
 }

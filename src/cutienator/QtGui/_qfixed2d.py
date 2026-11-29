@@ -16,8 +16,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class qfixed2d(CuteMixin, metaclass=MetaCute):
@@ -33,8 +36,9 @@ class qfixed2d(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's qfixed2d that has a ritual and that Python can call
-  so far, 2 names in all: 'isFinite', '__eq__'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  so far, 2 names in all: 'isFinite', '__eq__'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's qfixed2d that Python
+  can read are attributes, 2 in all: 'x', 'y'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,6 +80,13 @@ class qfixed2d(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qfixed2d, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  x = Field()
+  y = Field()
 
   #  Virtual Variables
 
@@ -83,9 +94,47 @@ class qfixed2d(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'qfixed qfixed2d::x'.
+    """
+    #  reads the data member qfixed qfixed2d::x
+    return self.uglySide.call('ritual_get_8qfixed2d1x')
+
+  @y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'qfixed qfixed2d::y'.
+    """
+    #  reads the data member qfixed qfixed2d::y
+    return self.uglySide.call('ritual_get_8qfixed2d1y')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qfixed qfixed2d::x'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x', value, int, float)
+    #  writes the data member qfixed qfixed2d::x
+    self.uglySide.call('ritual_set_8qfixed2d1x', value)
+
+  @y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qfixed qfixed2d::y'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y', value, int, float)
+    #  writes the data member qfixed qfixed2d::y
+    self.uglySide.call('ritual_set_8qfixed2d1y', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,6 +143,17 @@ class qfixed2d(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> qfixed2d:
+    """
+    Gives a new qfixed2d made by Qt's copy constructor: a C++ qfixed2d of its
+    own, which Python owns, holding what this one holds.
+    """
+    return qfixed2d(self)
+
+  def __deepcopy__(self, memo: dict) -> qfixed2d:
+    """As '__copy__': C++ copies a qfixed2d whole."""
+    return qfixed2d(self)
 
   @overload(THIS)
   def __eq__(self, other: qfixed2d) -> bool:
@@ -126,6 +186,39 @@ class qfixed2d(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'qfixed2d::qfixed2d()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfixed2d.html#qfixed2d
+    """
+    #  qfixed2d::qfixed2d()
+    self._noteCreation(qfixed2d, lambda: Rituals.call(
+        'ritual_ZN8qfixed2dC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: qfixed2d) -> None:
+    """
+    Notes what was given, for Qt's 'qfixed2d::qfixed2d(const qfixed2d
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfixed2d.html#qfixed2d
+
+    Parameters
+    ----------
+
+    other : qfixed2d
+      Passed on as a value: Qt reads the C++ qfixed2d, which stays Python's
+      own.
+    """
+    #  qfixed2d::qfixed2d(const qfixed2d &other)
+    self._noteCreation(qfixed2d, lambda: Rituals.call(
+        'ritual_ZN8qfixed2dC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

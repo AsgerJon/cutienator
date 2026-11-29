@@ -10,6 +10,9 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate18PlatformPanelEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate18PlatformPanelEventC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

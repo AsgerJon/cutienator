@@ -8,6 +8,10 @@
     "ritual_ZN3QV47Runtime19CreateRestParameter4callEPNS_15ExecutionEngineEi": [
       "unsigned long long", "address", "int"
     ],
-    "ritual_ZN3QV47Runtime19CreateRestParameterD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime19CreateRestParameterD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime19CreateRestParameterC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime19CreateRestParameterC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

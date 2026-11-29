@@ -251,3 +251,13 @@ QScxmlDataModel *ritual_own_ZNK21QScxmlDataModelPlugin20createScxmlDataModelEv(
     const QScxmlDataModelPlugin *self) {
   return self->QScxmlDataModelPlugin::createScxmlDataModel();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlDataModelPlugin::QScxmlDataModelPlugin()
+extern "C" Q_DECL_EXPORT
+QScxmlDataModelPlugin *ritual_ZN21QScxmlDataModelPluginC1Ev() {
+  return new CuteQScxmlDataModelPlugin();
+}

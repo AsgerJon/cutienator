@@ -8,6 +8,74 @@
     "ritual_ZN22QWindowSystemInterface10TouchPointC1Ev": ["address"],
     "ritual_ZN22QWindowSystemInterface10TouchPointD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QWindowSystemInterface10TouchPointC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QWindowSystemInterface10TouchPoint2id": ["int", "address"],
+    "ritual_set_22QWindowSystemInterface10TouchPoint2id": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QWindowSystemInterface10TouchPoint8uniqueId": [
+      "long long", "address"
+    ],
+    "ritual_set_22QWindowSystemInterface10TouchPoint8uniqueId": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_22QWindowSystemInterface10TouchPoint14normalPosition": [
+      "address", "address"
+    ],
+    "ritual_set_22QWindowSystemInterface10TouchPoint14normalPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QWindowSystemInterface10TouchPoint4area": [
+      "address", "address"
+    ],
+    "ritual_set_22QWindowSystemInterface10TouchPoint4area": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QWindowSystemInterface10TouchPoint8pressure": [
+      "double", "address"
+    ],
+    "ritual_set_22QWindowSystemInterface10TouchPoint8pressure": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QWindowSystemInterface10TouchPoint8rotation": [
+      "double", "address"
+    ],
+    "ritual_set_22QWindowSystemInterface10TouchPoint8rotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QWindowSystemInterface10TouchPoint5state": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_22QWindowSystemInterface10TouchPoint5state": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_22QWindowSystemInterface10TouchPoint8velocity": [
+      "address", "address"
+    ],
+    "ritual_set_22QWindowSystemInterface10TouchPoint8velocity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QWindowSystemInterface10TouchPoint12rawPositions": [
+      "address", "address"
+    ],
+    "ritual_set_22QWindowSystemInterface10TouchPoint12rawPositions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QWindowSystemInterface__TouchPoint": ["address"],
+    "ritual_list_add_QWindowSystemInterface__TouchPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QWindowSystemInterface__TouchPoint": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QWindowSystemInterface__TouchPoint": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QWindowSystemInterface__TouchPoint": [
+      "nothing", "address"
     ]
   }
 }

@@ -238,6 +238,17 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSslKey:
+    """
+    Gives a new QSslKey made by Qt's copy constructor: a C++ QSslKey of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QSslKey(self)
+
+  def __deepcopy__(self, memo: dict) -> QSslKey:
+    """As '__copy__': C++ copies a QSslKey whole."""
+    return QSslKey(self)
+
   @overload(THIS)
   def __eq__(self, key: QSslKey) -> bool:
     """

@@ -10,6 +10,10 @@
     ],
     "ritual_ZN34QDeclarativePluginParameterForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN34QDeclarativePluginParameterForeignC1Ev": ["address"],
+    "ritual_ZN34QDeclarativePluginParameterForeignC1ERKS_": [
+      "address", "address"
     ]
   }
 }

@@ -240,3 +240,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QHostInfoAgentD1Ev(QHostInfoAgent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QHostInfoAgent::QHostInfoAgent()
+extern "C" Q_DECL_EXPORT
+QHostInfoAgent *ritual_ZN14QHostInfoAgentC1Ev() {
+  return new QHostInfoAgent();
+}
+
+//  QHostInfoAgent::QHostInfoAgent(const QHostInfoAgent &other)
+extern "C" Q_DECL_EXPORT
+QHostInfoAgent *ritual_ZN14QHostInfoAgentC1ERKS_(
+    const QHostInfoAgent *other) {
+  return new QHostInfoAgent(*other);
+}

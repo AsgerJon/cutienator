@@ -115,6 +115,38 @@
     ],
     "ritual_own_ZN19Scatter3DController31startRecordingRemovesAndInsertsEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19Scatter3DController15m_changeTracker": [
+      "address", "address"
+    ],
+    "ritual_set_19Scatter3DController15m_changeTracker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19Scatter3DController14m_changedItems": [
+      "address", "address"
+    ],
+    "ritual_set_19Scatter3DController14m_changedItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19Scatter3DController10m_renderer": ["address", "address"],
+    "ritual_set_19Scatter3DController10m_renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19Scatter3DController14m_selectedItem": ["int", "address"],
+    "ritual_set_19Scatter3DController14m_selectedItem": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19Scatter3DController20m_selectedItemSeries": [
+      "address", "address"
+    ],
+    "ritual_set_19Scatter3DController20m_selectedItemSeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19Scatter3DController25m_recordInsertsAndRemoves": [
+      "bool", "address"
+    ],
+    "ritual_set_19Scatter3DController25m_recordInsertsAndRemoves": [
+      "nothing", "address", "bool"
     ]
   }
 }

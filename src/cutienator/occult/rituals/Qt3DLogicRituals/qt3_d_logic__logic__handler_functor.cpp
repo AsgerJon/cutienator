@@ -166,3 +166,32 @@ void ritual_own_ZNK9Qt3DLogic5Logic14HandlerFunctor7destroyEN8Qt3DCore7QNodeIdE(
     const Qt3DCore::QNodeId *id) {
   self->Qt3DLogic::Logic::HandlerFunctor::destroy(*id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DLogic::Logic::HandlerFunctor::HandlerFunctor(const
+//      Qt3DLogic::Logic::HandlerFunctor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DLogic::Logic::HandlerFunctor *ritual_ZN9Qt3DLogic5Logic14HandlerFunctorC1ERKS1_(
+    const Qt3DLogic::Logic::HandlerFunctor *other) {
+  return new Qt3DLogic::Logic::HandlerFunctor(*other);
+}
+
+//  reads the data member Manager *
+//      Qt3DLogic::Logic::HandlerFunctor::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DLogic::Logic::Manager *ritual_get_9Qt3DLogic5Logic14HandlerFunctor9m_manager(
+    Qt3DLogic::Logic::HandlerFunctor *self) {
+  return self->m_manager;
+}
+
+//  writes the data member Manager *
+//      Qt3DLogic::Logic::HandlerFunctor::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DLogic5Logic14HandlerFunctor9m_manager(
+    Qt3DLogic::Logic::HandlerFunctor *self,
+    Qt3DLogic::Logic::Manager *value) {
+  self->m_manager = value;
+}

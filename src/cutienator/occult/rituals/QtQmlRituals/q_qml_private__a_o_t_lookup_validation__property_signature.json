@@ -6,6 +6,24 @@
   "sigils": {
     "ritual_ZN11QQmlPrivate19AOTLookupValidation17PropertySignatureD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QQmlPrivate19AOTLookupValidation17PropertySignatureC1Ev": [
+      "address"
+    ],
+    "ritual_ZN11QQmlPrivate19AOTLookupValidation17PropertySignatureC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate19AOTLookupValidation17PropertySignature4type": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate19AOTLookupValidation17PropertySignature4type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate19AOTLookupValidation17PropertySignature13relativeIndex": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlPrivate19AOTLookupValidation17PropertySignature13relativeIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

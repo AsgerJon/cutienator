@@ -50,3 +50,21 @@ char *ritual_ZNK5QmlIR16QmlUnitGenerator13writeBindingsEPcPKNS_6ObjectEMNS_7Bind
   }
   qFatal("no member function named %s here", filter);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QmlIR::QmlUnitGenerator::QmlUnitGenerator()
+extern "C" Q_DECL_EXPORT
+QmlIR::QmlUnitGenerator *ritual_ZN5QmlIR16QmlUnitGeneratorC1Ev() {
+  return new QmlIR::QmlUnitGenerator();
+}
+
+//  QmlIR::QmlUnitGenerator::QmlUnitGenerator(const QmlIR::QmlUnitGenerator
+//      &other)
+extern "C" Q_DECL_EXPORT
+QmlIR::QmlUnitGenerator *ritual_ZN5QmlIR16QmlUnitGeneratorC1ERKS0_(
+    const QmlIR::QmlUnitGenerator *other) {
+  return new QmlIR::QmlUnitGenerator(*other);
+}

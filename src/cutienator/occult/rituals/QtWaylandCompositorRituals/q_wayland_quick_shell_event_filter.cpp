@@ -119,3 +119,43 @@ bool ritual_own_ZN29QWaylandQuickShellEventFilter11eventFilterEP7QObjectP6QEvent
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+
+//  reads the data member bool
+//      QWaylandQuickShellEventFilter::eventFilterInstalled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QWaylandQuickShellEventFilter20eventFilterInstalled(
+    QWaylandQuickShellEventFilter *self) {
+  return self->eventFilterInstalled;
+}
+
+//  writes the data member bool
+//      QWaylandQuickShellEventFilter::eventFilterInstalled
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWaylandQuickShellEventFilter20eventFilterInstalled(
+    QWaylandQuickShellEventFilter *self,
+    bool value) {
+  self->eventFilterInstalled = value;
+}
+
+//  reads the data member bool QWaylandQuickShellEventFilter::waitForRelease
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QWaylandQuickShellEventFilter14waitForRelease(
+    QWaylandQuickShellEventFilter *self) {
+  return self->waitForRelease;
+}
+
+//  writes the data member bool QWaylandQuickShellEventFilter::waitForRelease
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWaylandQuickShellEventFilter14waitForRelease(
+    QWaylandQuickShellEventFilter *self,
+    bool value) {
+  self->waitForRelease = value;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)

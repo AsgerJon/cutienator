@@ -150,3 +150,45 @@ extern "C" Q_DECL_EXPORT
 QSvgNode::Type ritual_own_ZNK9QSvgImage4typeEv(const QSvgImage *self) {
   return self->QSvgImage::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QSvgImage::m_filename
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9QSvgImage10m_filename(QSvgImage *self) {
+  return new QString(self->m_filename);
+}
+
+//  writes the data member QString QSvgImage::m_filename
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSvgImage10m_filename(
+    QSvgImage *self,
+    const QString *value) {
+  self->m_filename = *value;
+}
+
+//  reads the data member QImage QSvgImage::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_9QSvgImage7m_image(QSvgImage *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage QSvgImage::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSvgImage7m_image(QSvgImage *self, const QImage *value) {
+  self->m_image = *value;
+}
+
+//  reads the data member QRectF QSvgImage::m_bounds
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_9QSvgImage8m_bounds(QSvgImage *self) {
+  return &self->m_bounds;
+}
+
+//  writes the data member QRectF QSvgImage::m_bounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSvgImage8m_bounds(QSvgImage *self, const QRectF *value) {
+  self->m_bounds = *value;
+}

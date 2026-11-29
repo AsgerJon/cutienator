@@ -205,3 +205,43 @@ bool ritual_take_Qt3DRender_QRenderCapturePrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QRenderCapturePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QRenderCaptureReply *>
+//      Qt3DRender::QRenderCapturePrivate::m_waitingReplies
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QRenderCaptureReply *> *ritual_get_10Qt3DRender21QRenderCapturePrivate16m_waitingReplies(
+    Qt3DRender::QRenderCapturePrivate *self) {
+  return &self->m_waitingReplies;
+}
+
+//  writes the data member QList<QRenderCaptureReply *>
+//      Qt3DRender::QRenderCapturePrivate::m_waitingReplies
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QRenderCapturePrivate16m_waitingReplies(
+    Qt3DRender::QRenderCapturePrivate *self,
+    const QList<Qt3DRender::QRenderCaptureReply *> *value) {
+  self->m_waitingReplies = *value;
+}
+
+//  reads the data member QList<QRenderCaptureRequest>
+//      Qt3DRender::QRenderCapturePrivate::m_pendingRequests
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QRenderCaptureRequest> *ritual_get_10Qt3DRender21QRenderCapturePrivate17m_pendingRequests(
+    Qt3DRender::QRenderCapturePrivate *self) {
+  return &self->m_pendingRequests;
+}
+
+//  writes the data member QList<QRenderCaptureRequest>
+//      Qt3DRender::QRenderCapturePrivate::m_pendingRequests
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QRenderCapturePrivate17m_pendingRequests(
+    Qt3DRender::QRenderCapturePrivate *self,
+    const QList<Qt3DRender::QRenderCaptureRequest> *value) {
+  self->m_pendingRequests = *value;
+}

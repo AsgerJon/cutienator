@@ -119,3 +119,28 @@ QtSharedPointer::ExternalRefCountData *ritual_ZN15QtSharedPointer20ExternalRefCo
 }
 
 #endif  // !defined(Q_QDOC)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(Q_QDOC)
+
+//  reads the data member DestroyerFn
+//      QtSharedPointer::ExternalRefCountData::destroyer
+extern "C" Q_DECL_EXPORT
+void *ritual_get_15QtSharedPointer20ExternalRefCountData9destroyer(
+    QtSharedPointer::ExternalRefCountData *self) {
+  return reinterpret_cast<void *>(self->destroyer);
+}
+
+//  writes the data member DestroyerFn
+//      QtSharedPointer::ExternalRefCountData::destroyer
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtSharedPointer20ExternalRefCountData9destroyer(
+    QtSharedPointer::ExternalRefCountData *self,
+    void *value) {
+  self->destroyer = reinterpret_cast<QtSharedPointer::ExternalRefCountData::DestroyerFn>(value);
+}
+
+#endif  // !defined(Q_QDOC)

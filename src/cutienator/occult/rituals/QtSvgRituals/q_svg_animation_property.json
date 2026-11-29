@@ -14,6 +14,26 @@
     "ritual_list_at_QSvgAnimationProperty": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QSvgAnimationProperty": ["nothing", "address"]
+    "ritual_list_drop_QSvgAnimationProperty": ["nothing", "address"],
+    "ritual_ZN21QSvgAnimationPropertyC1Ev": ["address"],
+    "ritual_ZN21QSvgAnimationPropertyC1ERKS_": ["address", "address"],
+    "ritual_get_21QSvgAnimationProperty4name": ["text", "address"],
+    "ritual_set_21QSvgAnimationProperty4name": ["nothing", "address", "text"],
+    "ritual_get_21QSvgAnimationProperty8duration": ["int", "address"],
+    "ritual_set_21QSvgAnimationProperty8duration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSvgAnimationProperty5delay": ["int", "address"],
+    "ritual_set_21QSvgAnimationProperty5delay": ["nothing", "address", "int"],
+    "ritual_get_21QSvgAnimationProperty9iteration": ["int", "address"],
+    "ritual_set_21QSvgAnimationProperty9iteration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSvgAnimationProperty14easingFunction": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_21QSvgAnimationProperty14easingFunction": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

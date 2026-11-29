@@ -52,6 +52,7 @@
     ],
     "ritual_own_ZN21QVulkanWindowRenderer17logicalDeviceLostEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN21QVulkanWindowRendererC1Ev": ["address"]
   }
 }

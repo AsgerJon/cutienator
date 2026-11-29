@@ -16,10 +16,13 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QSharedData
+from . import QNetworkInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
@@ -50,7 +53,10 @@ class QNetworkInterfacePrivate(QSharedData):
   Every function of Qt's QNetworkInterfacePrivate that has a ritual and that
   Python can call so far, 2 names in all: 'makeHwAddress',
   'calculateDnsEligibility'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QNetworkInterfacePrivate that Python
+  can read are attributes, 8 in all: 'index', 'mtu', 'flags', 'type', 'name',
+  'friendlyName', 'hardwareAddress', 'addressEntries'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,6 +166,19 @@ class QNetworkInterfacePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNetworkInterfacePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  index = Field()
+  mtu = Field()
+  flags = Field()
+  type = Field()
+  name = Field()
+  friendlyName = Field()
+  hardwareAddress = Field()
+  addressEntries = Field()
 
   #  Virtual Variables
 
@@ -167,9 +186,206 @@ class QNetworkInterfacePrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QNetworkInterfacePrivate::index'.
+    """
+    #  reads the data member int QNetworkInterfacePrivate::index
+    return self.uglySide.call('ritual_get_24QNetworkInterfacePrivate5index')
+
+  @mtu.GET
+  def _getMtu(self) -> int:
+    """
+    Reads Qt's data member 'int QNetworkInterfacePrivate::mtu'.
+    """
+    #  reads the data member int QNetworkInterfacePrivate::mtu
+    return self.uglySide.call('ritual_get_24QNetworkInterfacePrivate3mtu')
+
+  @flags.GET
+  def _getFlags(self) -> QNetworkInterface.InterfaceFlags:
+    """
+    Reads Qt's data member 'QNetworkInterface::InterfaceFlags
+    QNetworkInterfacePrivate::flags'.
+    """
+    #  reads the data member QNetworkInterface::InterfaceFlags
+    #      QNetworkInterfacePrivate::flags
+    return QNetworkInterface.InterfaceFlags(self.uglySide.call(
+        'ritual_get_24QNetworkInterfacePrivate5flags',
+    ))
+
+  @type.GET
+  def _getType(self) -> QNetworkInterface.InterfaceType:
+    """
+    Reads Qt's data member 'QNetworkInterface::InterfaceType
+    QNetworkInterfacePrivate::type'.
+    """
+    #  reads the data member QNetworkInterface::InterfaceType
+    #      QNetworkInterfacePrivate::type
+    return QNetworkInterface.InterfaceType(self.uglySide.call(
+        'ritual_get_24QNetworkInterfacePrivate4type',
+    ))
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QNetworkInterfacePrivate::name'.
+    """
+    #  reads the data member QString QNetworkInterfacePrivate::name
+    return self.uglySide.call('ritual_get_24QNetworkInterfacePrivate4name')
+
+  @friendlyName.GET
+  def _getFriendlyName(self) -> str:
+    """
+    Reads Qt's data member 'QString QNetworkInterfacePrivate::friendlyName'.
+    """
+    #  reads the data member QString QNetworkInterfacePrivate::friendlyName
+    return self.uglySide.call(
+        'ritual_get_24QNetworkInterfacePrivate12friendlyName',
+    )
+
+  @hardwareAddress.GET
+  def _getHardwareAddress(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QNetworkInterfacePrivate::hardwareAddress'.
+    """
+    #  reads the data member QString
+    #      QNetworkInterfacePrivate::hardwareAddress
+    return self.uglySide.call(
+        'ritual_get_24QNetworkInterfacePrivate15hardwareAddress',
+    )
+
+  @addressEntries.GET
+  def _getAddressEntries(self) -> QList[QNetworkAddressEntry]:
+    """
+    Reads Qt's data member 'QList<QNetworkAddressEntry>
+    QNetworkInterfacePrivate::addressEntries' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QNetworkInterfacePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QNetworkAddressEntry>
+    #      QNetworkInterfacePrivate::addressEntries
+    address = self.uglySide.call(
+        'ritual_get_24QNetworkInterfacePrivate14addressEntries',
+    )
+    from . import QNetworkAddressEntry
+    return QList[QNetworkAddressEntry]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QNetworkInterfacePrivate::index'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QNetworkInterfacePrivate::index
+    self.uglySide.call('ritual_set_24QNetworkInterfacePrivate5index', value)
+
+  @mtu.SET
+  def _setMtu(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QNetworkInterfacePrivate::mtu'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mtu', value, int)
+    #  writes the data member int QNetworkInterfacePrivate::mtu
+    self.uglySide.call('ritual_set_24QNetworkInterfacePrivate3mtu', value)
+
+  @flags.SET
+  def _setFlags(self, value: QNetworkInterface.InterfaceFlags) -> None:
+    """
+    Writes Qt's data member 'QNetworkInterface::InterfaceFlags
+    QNetworkInterfacePrivate::flags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QNetworkInterface.InterfaceFlags):
+      raise TypeException('flags', value, QNetworkInterface.InterfaceFlags)
+    #  writes the data member QNetworkInterface::InterfaceFlags
+    #      QNetworkInterfacePrivate::flags
+    self.uglySide.call(
+        'ritual_set_24QNetworkInterfacePrivate5flags', value.value,
+    )
+
+  @type.SET
+  def _setType(self, value: QNetworkInterface.InterfaceType) -> None:
+    """
+    Writes Qt's data member 'QNetworkInterface::InterfaceType
+    QNetworkInterfacePrivate::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QNetworkInterface.InterfaceType):
+      raise TypeException('type', value, QNetworkInterface.InterfaceType)
+    #  writes the data member QNetworkInterface::InterfaceType
+    #      QNetworkInterfacePrivate::type
+    self.uglySide.call(
+        'ritual_set_24QNetworkInterfacePrivate4type', value.value,
+    )
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QNetworkInterfacePrivate::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QNetworkInterfacePrivate::name
+    self.uglySide.call('ritual_set_24QNetworkInterfacePrivate4name', value)
+
+  @friendlyName.SET
+  def _setFriendlyName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QNetworkInterfacePrivate::friendlyName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('friendlyName', value, str)
+    #  writes the data member QString QNetworkInterfacePrivate::friendlyName
+    self.uglySide.call(
+        'ritual_set_24QNetworkInterfacePrivate12friendlyName', value,
+    )
+
+  @hardwareAddress.SET
+  def _setHardwareAddress(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QNetworkInterfacePrivate::hardwareAddress'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('hardwareAddress', value, str)
+    #  writes the data member QString
+    #      QNetworkInterfacePrivate::hardwareAddress
+    self.uglySide.call(
+        'ritual_set_24QNetworkInterfacePrivate15hardwareAddress', value,
+    )
+
+  @addressEntries.SET
+  def _setAddressEntries(self, value: QList[QNetworkAddressEntry]) -> None:
+    """
+    Writes Qt's data member 'QList<QNetworkAddressEntry>
+    QNetworkInterfacePrivate::addressEntries'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QNetworkAddressEntry
+    if isinstance(value, (list, tuple)):
+      value = QList[QNetworkAddressEntry](value)
+    if not isinstance(value, QList[QNetworkAddressEntry]):
+      raise TypeException(
+          'addressEntries', value, QList[QNetworkAddressEntry])
+    #  writes the data member QList<QNetworkAddressEntry>
+    #      QNetworkInterfacePrivate::addressEntries
+    self.uglySide.call(
+        'ritual_set_24QNetworkInterfacePrivate14addressEntries',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,6 +5,32 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV417CppStackFrameBaseD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV417CppStackFrameBaseD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV417CppStackFrameBaseC1Ev": ["address"],
+    "ritual_ZN3QV417CppStackFrameBaseC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV417CppStackFrameBase6parent": ["address", "address"],
+    "ritual_set_3QV417CppStackFrameBase6parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV417CppStackFrameBase10v4Function": ["address", "address"],
+    "ritual_set_3QV417CppStackFrameBase10v4Function": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV417CppStackFrameBase22originalArgumentsCount": [
+      "int", "address"
+    ],
+    "ritual_set_3QV417CppStackFrameBase22originalArgumentsCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV417CppStackFrameBase18instructionPointer": [
+      "int", "address"
+    ],
+    "ritual_set_3QV417CppStackFrameBase18instructionPointer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV417CppStackFrameBase4kind": ["unsigned char", "address"],
+    "ritual_set_3QV417CppStackFrameBase4kind": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

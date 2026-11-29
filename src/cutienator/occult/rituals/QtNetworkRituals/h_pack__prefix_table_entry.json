@@ -6,6 +6,25 @@
   ],
   "sigils": {
     "ritual_ZN5HPack16PrefixTableEntryC1Ev": ["address"],
-    "ritual_ZN5HPack16PrefixTableEntryD1Ev": ["nothing", "address"]
+    "ritual_ZN5HPack16PrefixTableEntryD1Ev": ["nothing", "address"],
+    "ritual_ZN5HPack16PrefixTableEntryC1ERKS0_": ["address", "address"],
+    "ritual_get_5HPack16PrefixTableEntry9bitLength": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_5HPack16PrefixTableEntry9bitLength": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5HPack16PrefixTableEntry9nextTable": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_5HPack16PrefixTableEntry9nextTable": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5HPack16PrefixTableEntry9byteValue": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_5HPack16PrefixTableEntry9byteValue": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

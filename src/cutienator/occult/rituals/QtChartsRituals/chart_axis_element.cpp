@@ -2067,3 +2067,126 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_ChartAxisElement__QList_qreal(QList<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstractAxis * ChartAxisElement::m_axis
+extern "C" Q_DECL_EXPORT
+QAbstractAxis *ritual_get_16ChartAxisElement6m_axis(ChartAxisElement *self) {
+  return self->m_axis;
+}
+
+//  writes the data member QAbstractAxis * ChartAxisElement::m_axis
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ChartAxisElement6m_axis(
+    ChartAxisElement *self,
+    QAbstractAxis *value) {
+  self->m_axis = value;
+}
+
+//  reads the data member AxisAnimation * ChartAxisElement::m_animation
+extern "C" Q_DECL_EXPORT
+AxisAnimation *ritual_get_16ChartAxisElement11m_animation(
+    ChartAxisElement *self) {
+  return self->m_animation;
+}
+
+//  writes the data member AxisAnimation * ChartAxisElement::m_animation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ChartAxisElement11m_animation(
+    ChartAxisElement *self,
+    AxisAnimation *value) {
+  self->m_animation = value;
+}
+
+//  reads the data member QList<qreal> ChartAxisElement::m_layout
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_16ChartAxisElement8m_layout(
+    ChartAxisElement *self) {
+  return &self->m_layout;
+}
+
+//  writes the data member QList<qreal> ChartAxisElement::m_layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ChartAxisElement8m_layout(
+    ChartAxisElement *self,
+    const QList<double> *value) {
+  self->m_layout = *value;
+}
+
+//  reads the data member QList<qreal>
+//      ChartAxisElement::m_dynamicMinorTickLayout
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_16ChartAxisElement24m_dynamicMinorTickLayout(
+    ChartAxisElement *self) {
+  return &self->m_dynamicMinorTickLayout;
+}
+
+//  writes the data member QList<qreal>
+//      ChartAxisElement::m_dynamicMinorTickLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ChartAxisElement24m_dynamicMinorTickLayout(
+    ChartAxisElement *self,
+    const QList<double> *value) {
+  self->m_dynamicMinorTickLayout = *value;
+}
+
+//  reads the data member QStringList ChartAxisElement::m_labelsList
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_16ChartAxisElement12m_labelsList(
+    ChartAxisElement *self) {
+  return &self->m_labelsList;
+}
+
+//  writes the data member QStringList ChartAxisElement::m_labelsList
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ChartAxisElement12m_labelsList(
+    ChartAxisElement *self,
+    const QList<QString> *value) {
+  self->m_labelsList = *value;
+}
+
+//  reads the data member QRectF ChartAxisElement::m_axisRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_16ChartAxisElement10m_axisRect(ChartAxisElement *self) {
+  return &self->m_axisRect;
+}
+
+//  writes the data member QRectF ChartAxisElement::m_axisRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ChartAxisElement10m_axisRect(
+    ChartAxisElement *self,
+    const QRectF *value) {
+  self->m_axisRect = *value;
+}
+
+//  reads the data member bool ChartAxisElement::m_intervalAxis
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16ChartAxisElement14m_intervalAxis(ChartAxisElement *self) {
+  return self->m_intervalAxis;
+}
+
+//  writes the data member bool ChartAxisElement::m_intervalAxis
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ChartAxisElement14m_intervalAxis(
+    ChartAxisElement *self,
+    bool value) {
+  self->m_intervalAxis = value;
+}
+
+//  reads the data member bool ChartAxisElement::m_labelsEditable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16ChartAxisElement16m_labelsEditable(
+    ChartAxisElement *self) {
+  return self->m_labelsEditable;
+}
+
+//  writes the data member bool ChartAxisElement::m_labelsEditable
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ChartAxisElement16m_labelsEditable(
+    ChartAxisElement *self,
+    bool value) {
+  self->m_labelsEditable = value;
+}

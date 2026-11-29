@@ -8,6 +8,59 @@
     "ritual_ZN15QSvgExtraStatesC1Ev": ["address"],
     "ritual_ZN15QSvgExtraStatesC1EPK12QSvgDocument": ["address", "address"],
     "ritual_ZNK15QSvgExtraStates3docEv": ["address", "address"],
-    "ritual_ZN15QSvgExtraStatesD1Ev": ["nothing", "address"]
+    "ritual_ZN15QSvgExtraStatesD1Ev": ["nothing", "address"],
+    "ritual_ZN15QSvgExtraStatesC1ERKS_": ["address", "address"],
+    "ritual_get_15QSvgExtraStates11fillOpacity": ["double", "address"],
+    "ritual_set_15QSvgExtraStates11fillOpacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QSvgExtraStates13strokeOpacity": ["double", "address"],
+    "ritual_set_15QSvgExtraStates13strokeOpacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QSvgExtraStates7svgFont": ["address", "address"],
+    "ritual_set_15QSvgExtraStates7svgFont": ["nothing", "address", "address"],
+    "ritual_get_15QSvgExtraStates10textAnchor": ["int", "address"],
+    "ritual_set_15QSvgExtraStates10textAnchor": ["nothing", "address", "int"],
+    "ritual_get_15QSvgExtraStates10fontWeight": ["int", "address"],
+    "ritual_set_15QSvgExtraStates10fontWeight": ["nothing", "address", "int"],
+    "ritual_get_15QSvgExtraStates8fillRule": ["int", "address"],
+    "ritual_set_15QSvgExtraStates8fillRule": ["nothing", "address", "int"],
+    "ritual_get_15QSvgExtraStates16strokeDashOffset": ["double", "address"],
+    "ritual_set_15QSvgExtraStates16strokeDashOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QSvgExtraStates14nestedUseLevel": ["int", "address"],
+    "ritual_set_15QSvgExtraStates14nestedUseLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QSvgExtraStates14nestedUseCount": ["int", "address"],
+    "ritual_set_15QSvgExtraStates14nestedUseCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QSvgExtraStates13trustedSource": ["bool", "address"],
+    "ritual_set_15QSvgExtraStates13trustedSource": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSvgExtraStates20remainingNestedNodes": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QSvgExtraStates20remainingNestedNodes": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSvgExtraStates12vectorEffect": ["bool", "address"],
+    "ritual_set_15QSvgExtraStates12vectorEffect": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSvgExtraStates14imageRendering": [
+      "signed char", "address"
+    ],
+    "ritual_set_15QSvgExtraStates14imageRendering": [
+      "nothing", "address", "signed char"
+    ],
+    "ritual_get_15QSvgExtraStates5inUse": ["bool", "address"],
+    "ritual_set_15QSvgExtraStates5inUse": ["nothing", "address", "bool"],
+    "ritual_get_15QSvgExtraStates5m_doc": ["address", "address"],
+    "ritual_set_15QSvgExtraStates5m_doc": ["nothing", "address", "address"]
   }
 }

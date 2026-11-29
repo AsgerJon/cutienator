@@ -24,6 +24,24 @@
     ],
     "ritual_own_ZN25QFutureWatcherBasePrivate28callOutInterfaceDisconnectedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_25QFutureWatcherBasePrivate19pendingResultsReady": [
+      "address", "address"
+    ],
+    "ritual_set_25QFutureWatcherBasePrivate19pendingResultsReady": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QFutureWatcherBasePrivate26maximumPendingResultsReady": [
+      "int", "address"
+    ],
+    "ritual_set_25QFutureWatcherBasePrivate26maximumPendingResultsReady": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QFutureWatcherBasePrivate17resultAtConnected": [
+      "address", "address"
+    ],
+    "ritual_set_25QFutureWatcherBasePrivate17resultAtConnected": [
+      "nothing", "address", "address"
     ]
   }
 }

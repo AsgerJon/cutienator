@@ -101,3 +101,30 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QSSGRenderTextureFormatD1Ev(QSSGRenderTextureFormat *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderTextureFormat::QSSGRenderTextureFormat(const
+//      QSSGRenderTextureFormat &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderTextureFormat *ritual_ZN23QSSGRenderTextureFormatC1ERKS_(
+    const QSSGRenderTextureFormat *other) {
+  return new QSSGRenderTextureFormat(*other);
+}
+
+//  reads the data member Format QSSGRenderTextureFormat::format
+extern "C" Q_DECL_EXPORT
+QSSGRenderTextureFormat::Format ritual_get_23QSSGRenderTextureFormat6format(
+    QSSGRenderTextureFormat *self) {
+  return self->format;
+}
+
+//  writes the data member Format QSSGRenderTextureFormat::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSSGRenderTextureFormat6format(
+    QSSGRenderTextureFormat *self,
+    QSSGRenderTextureFormat::Format value) {
+  self->format = value;
+}

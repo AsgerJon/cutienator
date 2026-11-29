@@ -257,3 +257,23 @@ void ritual_own_ZN21QQuickLoaderIncubator15setInitialStateEP7QObject(
   static_cast<OwnQQuickLoaderIncubator *>(self)->OwnQQuickLoaderIncubator::setInitialState(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickLoaderPrivate * QQuickLoaderIncubator::loader
+extern "C" Q_DECL_EXPORT
+QQuickLoaderPrivate *ritual_get_21QQuickLoaderIncubator6loader(
+    QQuickLoaderIncubator *self) {
+  return self->loader;
+}
+
+//  writes the data member QQuickLoaderPrivate *
+//      QQuickLoaderIncubator::loader
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickLoaderIncubator6loader(
+    QQuickLoaderIncubator *self,
+    QQuickLoaderPrivate *value) {
+  self->loader = value;
+}

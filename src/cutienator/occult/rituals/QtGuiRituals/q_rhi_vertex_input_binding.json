@@ -33,6 +33,25 @@
     "ritual_ZneRK22QRhiVertexInputBindingS1_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN22QRhiVertexInputBindingD1Ev": ["nothing", "address"]
+    "ritual_ZN22QRhiVertexInputBindingD1Ev": ["nothing", "address"],
+    "ritual_ZN22QRhiVertexInputBindingC1ERKS_": ["address", "address"],
+    "ritual_get_22QRhiVertexInputBinding8m_stride": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QRhiVertexInputBinding8m_stride": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QRhiVertexInputBinding16m_classification": [
+      "int", "address"
+    ],
+    "ritual_set_22QRhiVertexInputBinding16m_classification": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QRhiVertexInputBinding18m_instanceStepRate": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QRhiVertexInputBinding18m_instanceStepRate": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

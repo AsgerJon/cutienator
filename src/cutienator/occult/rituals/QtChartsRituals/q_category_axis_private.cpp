@@ -419,3 +419,56 @@ void ritual_own_ZN20QCategoryAxisPrivate18initializeGraphicsEP13QGraphicsItem(
     QGraphicsItem *parent) {
   self->QCategoryAxisPrivate::initializeGraphics(parent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QStringList QCategoryAxisPrivate::m_categories
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_20QCategoryAxisPrivate12m_categories(
+    QCategoryAxisPrivate *self) {
+  return &self->m_categories;
+}
+
+//  writes the data member QStringList QCategoryAxisPrivate::m_categories
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCategoryAxisPrivate12m_categories(
+    QCategoryAxisPrivate *self,
+    const QList<QString> *value) {
+  self->m_categories = *value;
+}
+
+//  reads the data member qreal QCategoryAxisPrivate::m_categoryMinimum
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QCategoryAxisPrivate17m_categoryMinimum(
+    QCategoryAxisPrivate *self) {
+  return self->m_categoryMinimum;
+}
+
+//  writes the data member qreal QCategoryAxisPrivate::m_categoryMinimum
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCategoryAxisPrivate17m_categoryMinimum(
+    QCategoryAxisPrivate *self,
+    qreal value) {
+  self->m_categoryMinimum = value;
+}
+
+//  reads the data member QCategoryAxis::AxisLabelsPosition
+//      QCategoryAxisPrivate::m_labelsPosition
+extern "C" Q_DECL_EXPORT
+QCategoryAxis::AxisLabelsPosition ritual_get_20QCategoryAxisPrivate16m_labelsPosition(
+    QCategoryAxisPrivate *self) {
+  return self->m_labelsPosition;
+}
+
+//  writes the data member QCategoryAxis::AxisLabelsPosition
+//      QCategoryAxisPrivate::m_labelsPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCategoryAxisPrivate16m_labelsPosition(
+    QCategoryAxisPrivate *self,
+    QCategoryAxis::AxisLabelsPosition value) {
+  self->m_labelsPosition = value;
+}

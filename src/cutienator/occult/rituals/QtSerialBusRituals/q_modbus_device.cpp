@@ -385,3 +385,47 @@ bool ritual_take_QModbusDevice(
     void *call) {
   return static_cast<CuteQModbusDevice *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QModbusDevice::IntermediateError>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QModbusDevice::IntermediateError> *ritual_list_make_QModbusDevice__IntermediateError() {
+  return new QList<QModbusDevice::IntermediateError>();
+}
+
+//  void QList<QModbusDevice::IntermediateError>::append(const
+//      QModbusDevice::IntermediateError &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QModbusDevice__IntermediateError(
+    QList<QModbusDevice::IntermediateError> *self,
+    QModbusDevice::IntermediateError element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QModbusDevice::IntermediateError>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QModbusDevice__IntermediateError(
+    const QList<QModbusDevice::IntermediateError> *self) {
+  return self->size();
+}
+
+//  const QModbusDevice::IntermediateError
+//      &QList<QModbusDevice::IntermediateError>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QModbusDevice::IntermediateError ritual_list_at_QModbusDevice__IntermediateError(
+    const QList<QModbusDevice::IntermediateError> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QModbusDevice::IntermediateError>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QModbusDevice__IntermediateError(
+    QList<QModbusDevice::IntermediateError> *self) {
+  delete self;
+}

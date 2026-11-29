@@ -15,7 +15,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -53,17 +53,18 @@ class QWaylandXdgToplevel(QObject):
   -----------
 
   Every function of Qt's QWaylandXdgToplevel that has a ritual and that
-  Python can call so far, 42 names in all: 'metaObject', 'tr', 'xdgSurface',
-  'parentToplevel', 'title', 'appId', 'maxSize', 'minSize', 'maximized',
-  'fullscreen', 'resizing', 'activated', 'decorationMode', 'sizeForResize',
-  'sendClose', 'sendMaximized', 'sendUnmaximized', 'sendFullscreen',
-  'sendResizing', 'role', 'isModal', 'parentToplevelChanged', 'titleChanged',
-  'appIdChanged', 'maxSizeChanged', 'minSizeChanged', 'startMove',
-  'startResize', 'statesChanged', 'maximizedChanged', 'fullscreenChanged',
-  'resizingChanged', 'activatedChanged', 'showWindowMenu', 'setMaximized',
-  'unsetMaximized', 'setFullscreen', 'unsetFullscreen', 'setMinimized',
-  'decorationModeChanged', 'modalChanged', 'setModal'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 45 names in all: 'metaObject', 'tr', 'xdgSurface',
+  'parentToplevel', 'title', 'appId', 'maxSize', 'minSize', 'states',
+  'maximized', 'fullscreen', 'resizing', 'activated', 'decorationMode',
+  'sizeForResize', 'sendConfigure', 'sendClose', 'sendMaximized',
+  'sendUnmaximized', 'sendFullscreen', 'sendResizing', 'role', 'isModal',
+  'parentToplevelChanged', 'titleChanged', 'appIdChanged', 'maxSizeChanged',
+  'minSizeChanged', 'startMove', 'startResize', 'statesChanged',
+  'maximizedChanged', 'fullscreenChanged', 'resizingChanged',
+  'activatedChanged', 'showWindowMenu', 'setMaximized', 'unsetMaximized',
+  'setFullscreen', 'unsetFullscreen', 'setMinimized',
+  'decorationModeChanged', 'modalChanged', 'statesAsInts', 'setModal'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,18 +79,9 @@ class QWaylandXdgToplevel(QObject):
     const': gives 'QWaylandXdgToplevelPrivate', which has no cute class yet.
   - Qt's 'QWaylandXdgToplevel::~QWaylandXdgToplevel()': the destructor:
     Python never removes a C++ QWaylandXdgToplevel.
-  - Qt's 'QList<QWaylandXdgToplevel::State> QWaylandXdgToplevel::states()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'uint QWaylandXdgToplevel::sendConfigure(const QSize &size, const
-    QList<State> &states)': names 'QList<QWaylandXdgToplevel::State>', which
-    has no cute class yet.
-  - Qt's 'uint QWaylandXdgToplevel::sendConfigure(const QSize &size, const
-    QList<int> &states)': names 'QList<int>', which has no cute class yet.
   - Qt's 'QWaylandXdgToplevel
     *QWaylandXdgToplevel::fromResource(::wl_resource *resource)': names
     '::wl_resource', which has no cute class yet.
-  - Qt's 'QList<int> QWaylandXdgToplevel::statesAsInts() const': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -111,8 +103,8 @@ class QWaylandXdgToplevel(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QWaylandXdgToplevel that has no cute function yet,
-    'fromResource', 'sendConfigure', 'states', 'statesAsInts', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'fromResource', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QWaylandXdgToplevel, each a class in here as
@@ -137,6 +129,19 @@ class QWaylandXdgToplevel(QObject):
     FullscreenState = Kee[int](2)
     ResizingState = Kee[int](3)
     ActivatedState = Kee[int](4)
+
+  #  Qt's 'QList<QWaylandXdgToplevel::State>': the list of
+  #  QWaylandXdgToplevel::State, which 'QList[State]' gives. It is made here,
+  #  so that there is one as soon as there can be a
+  #  QWaylandXdgToplevel::State.
+  QList.createKind(
+      State, 'enum',
+      make='ritual_list_make_QWaylandXdgToplevel__State',
+      add='ritual_list_add_QWaylandXdgToplevel__State',
+      size='ritual_list_size_QWaylandXdgToplevel__State',
+      at='ritual_list_at_QWaylandXdgToplevel__State',
+      drop='ritual_list_drop_QWaylandXdgToplevel__State',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,6 +361,23 @@ class QWaylandXdgToplevel(QObject):
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
+  def states(self) -> QList[State]:
+    """
+    Calls Qt's 'QList<QWaylandXdgToplevel::State>
+    QWaylandXdgToplevel::states() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgtoplevel.html#states
+
+    Returns
+    -------
+
+    QList[State]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QWaylandXdgToplevel::State> QWaylandXdgToplevel::states() const
+    address = self.uglySide.call('ritual_ZNK19QWaylandXdgToplevel6statesEv')
+    return QList[QWaylandXdgToplevel.State]._cuteOwning(address)
+
   def maximized(self) -> bool:
     """
     Calls Qt's 'bool QWaylandXdgToplevel::maximized() const'.
@@ -467,6 +489,25 @@ class QWaylandXdgToplevel(QObject):
     """
     #  bool QWaylandXdgToplevel::isModal() const
     return self.uglySide.call('ritual_ZNK19QWaylandXdgToplevel7isModalEv')
+
+  def statesAsInts(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QWaylandXdgToplevel::statesAsInts() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgtoplevel.html#statesAsInts
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QWaylandXdgToplevel::statesAsInts() const
+    address = self.uglySide.call(
+        'ritual_ZNK19QWaylandXdgToplevel12statesAsIntsEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -596,6 +637,61 @@ class QWaylandXdgToplevel(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QSize, QList[State])
+  def sendConfigure(self, size: QSize, states: QList[State]) -> int:
+    """
+    Calls Qt's 'uint QWaylandXdgToplevel::sendConfigure(const QSize &size,
+    const QList<State> &states)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgtoplevel.html#sendConfigure
+
+    Parameters
+    ----------
+
+    size : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    states : QList[State]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  uint QWaylandXdgToplevel::sendConfigure(const QSize &size, const
+    #      QList<State> &states)
+    return self.uglySide.call(
+        'ritual_ZN19QWaylandXdgToplevel13sendConfigureERK5QSizeRK5QListINS_'
+        '5StateEE',
+        self._valueOf(size), self._valueOf(states),
+    )
+
+  @overload(QSize, QList[int])
+  def sendConfigure(self, size: QSize, states: QList[int]) -> int:
+    """
+    Calls Qt's 'uint QWaylandXdgToplevel::sendConfigure(const QSize &size,
+    const QList<int> &states)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandxdgtoplevel.html#sendConfigure
+
+    Parameters
+    ----------
+
+    size : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    states : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  uint QWaylandXdgToplevel::sendConfigure(const QSize &size, const
+    #      QList<int> &states)
+    return self.uglySide.call(
+        'ritual_ZN19QWaylandXdgToplevel13sendConfigureERK5QSizeRK5QListIiE',
+        self._valueOf(size), self._valueOf(states),
+    )
 
   def sendClose(self) -> None:
     """
@@ -934,43 +1030,3 @@ class QWaylandXdgToplevel(QObject):
         "'QWaylandXdgToplevel "
         "*QWaylandXdgToplevel::fromResource(::wl_resource *resource)': "
         "names '::wl_resource', which has no cute class yet.")
-
-  @staticmethod
-  def sendConfigure(*__, **_) -> Never:
-    """
-    - Qt's 'uint QWaylandXdgToplevel::sendConfigure(const QSize &size, const
-      QList<State> &states)': names 'QList<QWaylandXdgToplevel::State>',
-      which has no cute class yet.
-    - Qt's 'uint QWaylandXdgToplevel::sendConfigure(const QSize &size, const
-      QList<int> &states)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgToplevel.sendConfigure' has no cute function yet. Qt's "
-        "'uint QWaylandXdgToplevel::sendConfigure(const QSize &size, const "
-        "QList<State> &states)': names 'QList<QWaylandXdgToplevel::State>', "
-        "which has no cute class yet. Qt's 'uint "
-        "QWaylandXdgToplevel::sendConfigure(const QSize &size, const "
-        "QList<int> &states)': names 'QList<int>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def states(*__, **_) -> Never:
-    """
-    Qt's 'QList<QWaylandXdgToplevel::State> QWaylandXdgToplevel::states()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgToplevel.states' has no cute function yet. Qt's "
-        "'QList<QWaylandXdgToplevel::State> QWaylandXdgToplevel::states() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def statesAsInts(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QWaylandXdgToplevel::statesAsInts() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandXdgToplevel.statesAsInts' has no cute function yet. Qt's "
-        "'QList<int> QWaylandXdgToplevel::statesAsInts() const': gives a "
-        "type Python has no way to take yet.")

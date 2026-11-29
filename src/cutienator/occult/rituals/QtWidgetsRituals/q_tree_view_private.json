@@ -193,6 +193,110 @@
     "ritual_drop_QTreeViewPrivate__QList_std_pair_int_int": [
       "nothing", "address"
     ],
-    "ritual_drop_QTreeViewPrivate__std_pair_int_int": ["nothing", "address"]
+    "ritual_drop_QTreeViewPrivate__std_pair_int_int": ["nothing", "address"],
+    "ritual_get_16QTreeViewPrivate6header": ["address", "address"],
+    "ritual_set_16QTreeViewPrivate6header": ["nothing", "address", "address"],
+    "ritual_get_16QTreeViewPrivate6indent": ["int", "address"],
+    "ritual_set_16QTreeViewPrivate6indent": ["nothing", "address", "int"],
+    "ritual_get_16QTreeViewPrivate9viewItems": ["address", "address"],
+    "ritual_set_16QTreeViewPrivate9viewItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QTreeViewPrivate14lastViewedItem": ["int", "address"],
+    "ritual_set_16QTreeViewPrivate14lastViewedItem": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QTreeViewPrivate17defaultItemHeight": ["int", "address"],
+    "ritual_set_16QTreeViewPrivate17defaultItemHeight": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QTreeViewPrivate17uniformRowHeights": ["bool", "address"],
+    "ritual_set_16QTreeViewPrivate17uniformRowHeights": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QTreeViewPrivate14rootDecoration": ["bool", "address"],
+    "ritual_set_16QTreeViewPrivate14rootDecoration": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QTreeViewPrivate15itemsExpandable": ["bool", "address"],
+    "ritual_set_16QTreeViewPrivate15itemsExpandable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QTreeViewPrivate14sortingEnabled": ["bool", "address"],
+    "ritual_set_16QTreeViewPrivate14sortingEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QTreeViewPrivate20expandsOnDoubleClick": [
+      "bool", "address"
+    ],
+    "ritual_set_16QTreeViewPrivate20expandsOnDoubleClick": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QTreeViewPrivate19allColumnsShowFocus": ["bool", "address"],
+    "ritual_set_16QTreeViewPrivate19allColumnsShowFocus": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QTreeViewPrivate12customIndent": ["bool", "address"],
+    "ritual_set_16QTreeViewPrivate12customIndent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QTreeViewPrivate7current": ["int", "address"],
+    "ritual_set_16QTreeViewPrivate7current": ["nothing", "address", "int"],
+    "ritual_get_16QTreeViewPrivate8spanning": ["bool", "address"],
+    "ritual_set_16QTreeViewPrivate8spanning": ["nothing", "address", "bool"],
+    "ritual_get_16QTreeViewPrivate17animationsEnabled": ["bool", "address"],
+    "ritual_set_16QTreeViewPrivate17animationsEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QTreeViewPrivate15columnsToUpdate": ["address", "address"],
+    "ritual_set_16QTreeViewPrivate15columnsToUpdate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QTreeViewPrivate15autoExpandDelay": ["int", "address"],
+    "ritual_set_16QTreeViewPrivate15autoExpandDelay": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QTreeViewPrivate11hoverBranch": ["int", "address"],
+    "ritual_set_16QTreeViewPrivate11hoverBranch": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QTreeViewPrivate22geometryRecursionBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_16QTreeViewPrivate22geometryRecursionBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QTreeViewPrivate15hasRemovedItems": ["bool", "address"],
+    "ritual_set_16QTreeViewPrivate15hasRemovedItems": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QTreeViewPrivate12treePosition": ["int", "address"],
+    "ritual_set_16QTreeViewPrivate12treePosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QTreeViewPrivate26pendingAccessibilityUpdate": [
+      "bool", "address"
+    ],
+    "ritual_set_16QTreeViewPrivate26pendingAccessibilityUpdate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QTreeViewPrivate19animationConnection": [
+      "address", "address"
+    ],
+    "ritual_set_16QTreeViewPrivate19animationConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QTreeViewPrivate24selectionmodelConnection": [
+      "address", "address"
+    ],
+    "ritual_set_16QTreeViewPrivate24selectionmodelConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QTreeViewPrivate20sortHeaderConnection": [
+      "address", "address"
+    ],
+    "ritual_set_16QTreeViewPrivate20sortHeaderConnection": [
+      "nothing", "address", "address"
+    ]
   }
 }

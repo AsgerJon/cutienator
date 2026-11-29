@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -29,7 +32,9 @@ class ResultItem(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtPrivate::ResultItem that has a ritual and that
   Python can call so far, 3 names in all: 'isValid', 'isVector', 'count'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QtPrivate::ResultItem that Python can read are attributes, 1 in all:
+  'm_count'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -40,6 +45,8 @@ class ResultItem(CuteMixin, metaclass=MetaCute):
     'void', which has no cute class yet.
   - Qt's 'QtPrivate::ResultItem::~ResultItem()': the destructor: Python
     removes its C++ QtPrivate::ResultItem by it, and has no other use for it.
+  - Qt's 'reads the data member const void * QtPrivate::ResultItem::result':
+    gives 'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -77,12 +84,26 @@ class ResultItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::ResultItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_count = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_count.GET
+  def _getM_count(self) -> int:
+    """
+    Reads Qt's data member 'int QtPrivate::ResultItem::m_count'.
+    """
+    #  reads the data member int QtPrivate::ResultItem::m_count
+    return self.uglySide.call('ritual_get_9QtPrivate10ResultItem7m_count')
 
   def isValid(self) -> bool:
     """
@@ -115,6 +136,17 @@ class ResultItem(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_count.SET
+  def _setM_count(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QtPrivate::ResultItem::m_count'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_count', value, int)
+    #  writes the data member int QtPrivate::ResultItem::m_count
+    self.uglySide.call('ritual_set_9QtPrivate10ResultItem7m_count', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,6 +154,18 @@ class ResultItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ResultItem:
+    """
+    Gives a new QtPrivate::ResultItem made by Qt's copy constructor: a C++
+    QtPrivate::ResultItem of its own, which Python owns, holding what this
+    one holds.
+    """
+    return ResultItem(self)
+
+  def __deepcopy__(self, memo: dict) -> ResultItem:
+    """As '__copy__': C++ copies a QtPrivate::ResultItem whole."""
+    return ResultItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,6 +183,27 @@ class ResultItem(CuteMixin, metaclass=MetaCute):
     #  QtPrivate::ResultItem::ResultItem()
     self._noteCreation(ResultItem, lambda: Rituals.call(
         'ritual_ZN9QtPrivate10ResultItemC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ResultItem) -> None:
+    """
+    Notes what was given, for Qt's 'QtPrivate::ResultItem::ResultItem(const
+    QtPrivate::ResultItem &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-resultitem.html#ResultItem
+
+    Parameters
+    ----------
+
+    other : ResultItem
+      Passed on as a value: Qt reads the C++ QtPrivate::ResultItem, which
+      stays Python's own.
+    """
+    #  QtPrivate::ResultItem::ResultItem(const QtPrivate::ResultItem &other)
+    self._noteCreation(ResultItem, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate10ResultItemC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

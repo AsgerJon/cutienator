@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QLogicalDeviceData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +38,10 @@ class QLogicalDeviceData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DInput::QLogicalDeviceData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DInput::QLogicalDeviceData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DInput::QLogicalDeviceData that Python can read are attributes, 2 in
+  all: 'actionIds', 'axisIds'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +86,13 @@ class QLogicalDeviceData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QLogicalDeviceData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  actionIds = Field()
+  axisIds = Field()
 
   #  Virtual Variables
 
@@ -85,9 +100,77 @@ class QLogicalDeviceData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @actionIds.GET
+  def _getActionIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::QLogicalDeviceData::actionIds' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DInput::QLogicalDeviceData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::QLogicalDeviceData::actionIds
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput18QLogicalDeviceData9actionIds',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @axisIds.GET
+  def _getAxisIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::QLogicalDeviceData::axisIds' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DInput::QLogicalDeviceData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::QLogicalDeviceData::axisIds
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput18QLogicalDeviceData7axisIds',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @actionIds.SET
+  def _setActionIds(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::QLogicalDeviceData::actionIds'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('actionIds', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::QLogicalDeviceData::actionIds
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput18QLogicalDeviceData9actionIds',
+        self._valueOf(value),
+    )
+
+  @axisIds.SET
+  def _setAxisIds(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::QLogicalDeviceData::axisIds'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('axisIds', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::QLogicalDeviceData::axisIds
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput18QLogicalDeviceData7axisIds',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +180,60 @@ class QLogicalDeviceData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLogicalDeviceData:
+    """
+    Gives a new Qt3DInput::QLogicalDeviceData made by Qt's copy constructor:
+    a C++ Qt3DInput::QLogicalDeviceData of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QLogicalDeviceData(self)
+
+  def __deepcopy__(self, memo: dict) -> QLogicalDeviceData:
+    """As '__copy__': C++ copies a Qt3DInput::QLogicalDeviceData whole."""
+    return QLogicalDeviceData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QLogicalDeviceData::QLogicalDeviceData()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qlogicaldevicedata.html
+    """
+    #  Qt3DInput::QLogicalDeviceData::QLogicalDeviceData()
+    self._noteCreation(QLogicalDeviceData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput18QLogicalDeviceDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLogicalDeviceData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QLogicalDeviceData::QLogicalDeviceData(const
+    Qt3DInput::QLogicalDeviceData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qlogicaldevicedata.html
+
+    Parameters
+    ----------
+
+    other : QLogicalDeviceData
+      Passed on as a value: Qt reads the C++ Qt3DInput::QLogicalDeviceData,
+      which stays Python's own.
+    """
+    #  Qt3DInput::QLogicalDeviceData::QLogicalDeviceData(const
+    #      Qt3DInput::QLogicalDeviceData &other)
+    self._noteCreation(QLogicalDeviceData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput18QLogicalDeviceDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

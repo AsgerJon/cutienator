@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,10 @@ class MeshLoaderFunctor(Qt3DCore.QGeometryFactory):
   'nodeManagers', 'setDownloaderService', 'downloaderService',
   'setSourceData', 'sourceData', 'sourcePath', 'mesh', 'meshName', 'status',
   '__call__', 'equals', 'id'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DRender::MeshLoaderFunctor that
+  Python can read are attributes, 7 in all: 'm_mesh', 'm_sourcePath',
+  'm_meshName', 'm_sourceData', 'm_nodeManagers', 'm_downloaderService',
+  'm_status'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -93,12 +98,124 @@ class MeshLoaderFunctor(Qt3DCore.QGeometryFactory):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::MeshLoaderFunctor, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_mesh = Field()
+  m_sourcePath = Field()
+  m_meshName = Field()
+  m_sourceData = Field()
+  m_nodeManagers = Field()
+  m_downloaderService = Field()
+  m_status = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mesh.GET
+  def _getM_mesh(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::MeshLoaderFunctor::m_mesh' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Qt3DRender::MeshLoaderFunctor. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::MeshLoaderFunctor::m_mesh
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender17MeshLoaderFunctor6m_mesh',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_sourcePath.GET
+  def _getM_sourcePath(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl Qt3DRender::MeshLoaderFunctor::m_sourcePath'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::MeshLoaderFunctor. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl Qt3DRender::MeshLoaderFunctor::m_sourcePath
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender17MeshLoaderFunctor12m_sourcePath',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_meshName.GET
+  def _getM_meshName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    Qt3DRender::MeshLoaderFunctor::m_meshName'.
+    """
+    #  reads the data member QString
+    #      Qt3DRender::MeshLoaderFunctor::m_meshName
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender17MeshLoaderFunctor10m_meshName',
+    )
+
+  @m_sourceData.GET
+  def _getM_sourceData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    Qt3DRender::MeshLoaderFunctor::m_sourceData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::MeshLoaderFunctor. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      Qt3DRender::MeshLoaderFunctor::m_sourceData
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender17MeshLoaderFunctor12m_sourceData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_nodeManagers.GET
+  def _getM_nodeManagers(self) -> Optional[Qt3DRender.Render.NodeManagers]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::MeshLoaderFunctor::m_nodeManagers'.
+    """
+    #  reads the data member Render::NodeManagers *
+    #      Qt3DRender::MeshLoaderFunctor::m_nodeManagers
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender17MeshLoaderFunctor14m_nodeManagers',
+    )
+    return Qt3DRender.Render.NodeManagers._cuteAt(address)
+
+  @m_downloaderService.GET
+  def _getM_downloaderService(
+      self,
+  ) -> Optional[Qt3DCore.QDownloadHelperService]:
+    """
+    Reads Qt's data member 'Qt3DCore::QDownloadHelperService *
+    Qt3DRender::MeshLoaderFunctor::m_downloaderService'.
+    """
+    #  reads the data member Qt3DCore::QDownloadHelperService *
+    #      Qt3DRender::MeshLoaderFunctor::m_downloaderService
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender17MeshLoaderFunctor19m_downloaderService',
+    )
+    return Qt3DCore.QDownloadHelperService._cuteAt(address)
+
+  @m_status.GET
+  def _getM_status(self) -> Qt3DRender.QMesh.Status:
+    """
+    Reads Qt's data member 'Qt3DRender::QMesh::Status
+    Qt3DRender::MeshLoaderFunctor::m_status'.
+    """
+    #  reads the data member QMesh::Status
+    #      Qt3DRender::MeshLoaderFunctor::m_status
+    return Qt3DRender.QMesh.Status(self.uglySide.call(
+        'ritual_get_10Qt3DRender17MeshLoaderFunctor8m_status',
+    ))
 
   def nodeManagers(self) -> Optional[Qt3DRender.Render.NodeManagers]:
     """
@@ -284,6 +401,126 @@ class MeshLoaderFunctor(Qt3DCore.QGeometryFactory):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mesh.SET
+  def _setM_mesh(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::MeshLoaderFunctor::m_mesh'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_mesh', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::MeshLoaderFunctor::m_mesh
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17MeshLoaderFunctor6m_mesh',
+        self._valueOf(value),
+    )
+
+  @m_sourcePath.SET
+  def _setM_sourcePath(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    Qt3DRender::MeshLoaderFunctor::m_sourcePath'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_sourcePath', value, QUrl)
+    #  writes the data member QUrl
+    #      Qt3DRender::MeshLoaderFunctor::m_sourcePath
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17MeshLoaderFunctor12m_sourcePath',
+        self._valueOf(value),
+    )
+
+  @m_meshName.SET
+  def _setM_meshName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Qt3DRender::MeshLoaderFunctor::m_meshName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_meshName', value, str)
+    #  writes the data member QString
+    #      Qt3DRender::MeshLoaderFunctor::m_meshName
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17MeshLoaderFunctor10m_meshName', value,
+    )
+
+  @m_sourceData.SET
+  def _setM_sourceData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    Qt3DRender::MeshLoaderFunctor::m_sourceData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_sourceData', value, QByteArray)
+    #  writes the data member QByteArray
+    #      Qt3DRender::MeshLoaderFunctor::m_sourceData
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17MeshLoaderFunctor12m_sourceData',
+        self._valueOf(value),
+    )
+
+  @m_nodeManagers.SET
+  def _setM_nodeManagers(
+      self,
+      value: Qt3DRender.Render.NodeManagers,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::MeshLoaderFunctor::m_nodeManagers'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.NodeManagers, NoneType)):
+      raise TypeException(
+          'm_nodeManagers', value, Qt3DRender.Render.NodeManagers, NoneType)
+    #  writes the data member Render::NodeManagers *
+    #      Qt3DRender::MeshLoaderFunctor::m_nodeManagers
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17MeshLoaderFunctor14m_nodeManagers',
+        self._addressOf(value),
+    )
+
+  @m_downloaderService.SET
+  def _setM_downloaderService(
+      self,
+      value: Qt3DCore.QDownloadHelperService,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QDownloadHelperService *
+    Qt3DRender::MeshLoaderFunctor::m_downloaderService'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QDownloadHelperService, NoneType)):
+      raise TypeException(
+          'm_downloaderService', value, Qt3DCore.QDownloadHelperService, NoneType)
+    #  writes the data member Qt3DCore::QDownloadHelperService *
+    #      Qt3DRender::MeshLoaderFunctor::m_downloaderService
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17MeshLoaderFunctor19m_downloaderService',
+        self._addressOf(value),
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: Qt3DRender.QMesh.Status) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QMesh::Status
+    Qt3DRender::MeshLoaderFunctor::m_status'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QMesh.Status):
+      raise TypeException('m_status', value, Qt3DRender.QMesh.Status)
+    #  writes the data member QMesh::Status
+    #      Qt3DRender::MeshLoaderFunctor::m_status
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17MeshLoaderFunctor8m_status', value.value,
+    )
 
   @overload(WAIT['Qt3DRender.Render.NodeManagers'])
   @overload(NoneType)

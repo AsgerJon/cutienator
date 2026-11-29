@@ -14,11 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtGui import QTextCharFormat
 from . import QQuickText, QSGNode, QSGTextNode, QSGTexture
 
@@ -71,7 +75,13 @@ class QSGInternalTextNode(QSGTextNode):
   'addTextDocument', 'doAddTextLayout', 'doAddTextDocument',
   'findOrCreateImageNode', 'findOrCreateGlyphNode',
   'findOrCreateRectangleNode'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QSGInternalTextNode that Python can
+  read are attributes, 17 in all: 'm_cursorNode', 'm_textures',
+  'm_renderContext', 'm_renderType', 'm_textStyle', 'm_viewport', 'm_color',
+  'm_styleColor', 'm_linkColor', 'm_selectionColor', 'm_selectionTextColor',
+  'm_filtering', 'm_renderTypeQuality', 'm_firstLineInViewport',
+  'm_firstLinePastViewport', 'm_containsUnscalableGlyphs',
+  'm_devicePixelRatio'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,7 +127,10 @@ class QSGInternalTextNode(QSGTextNode):
     Every function of Qt's QSGInternalTextNode::RecycleBin that has a ritual
     and that Python can call so far, 3 names in all: 'takeNextReusableNode',
     'stopReusing', 'peekNextReusableNode'. It can be made from Python, in 1
-    way; see '__init__'.
+    way; see '__init__'. The data members of Qt's
+    QSGInternalTextNode::RecycleBin that Python can read are attributes, 3 in
+    all: 'reusedNodes', 'reuseStopped', 'unusedTextures'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -178,9 +191,10 @@ class QSGInternalTextNode(QSGTextNode):
       What exists
       -----------
 
-      No function of Qt's QSGInternalTextNode::RecycleBin::UnusedNode yet.
-      None can be made from Python: one comes out of a function of another
-      class that gives one back.
+      No function of Qt's QSGInternalTextNode::RecycleBin::UnusedNode yet. It
+      can be made from Python, in 2 ways; see '__init__'. The data members of
+      Qt's QSGInternalTextNode::RecycleBin::UnusedNode that Python can read
+      are attributes, 1 in all: 'node'; see the section 'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -189,6 +203,10 @@ class QSGInternalTextNode(QSGTextNode):
         the destructor: Python removes its C++
         QSGInternalTextNode::RecycleBin::UnusedNode by it, and has no other
         use for it.
+      - Qt's 'reads the data member NodeType
+        QSGInternalTextNode::RecycleBin::UnusedNode::type': gives the enum
+        'QSGInternalTextNode::RecycleBin::NodeType', whose class cannot be
+        named here.
 
       What to expect
       --------------
@@ -229,6 +247,14 @@ class QSGInternalTextNode(QSGTextNode):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's
+      #  QSGInternalTextNode::RecycleBin::UnusedNode, each read and written
+      #  by rituals of its own. A member that is a value of a class is read
+      #  in place: what reading it gives stands for the member itself, so a
+      #  change made through it changes this object, as in C++. One that
+      #  cannot be changed has no function writing it, and writing it is
+      #  refused.
+      node = Field()
 
       #  Virtual Variables
 
@@ -236,9 +262,40 @@ class QSGInternalTextNode(QSGTextNode):
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      @node.GET
+      def _getNode(self) -> Optional[QSGVisitableNode]:
+        """
+        Reads Qt's data member 'QSGVisitableNode *
+        QSGInternalTextNode::RecycleBin::UnusedNode::node'.
+        """
+        #  reads the data member QSGVisitableNode *
+        #      QSGInternalTextNode::RecycleBin::UnusedNode::node
+        address = self.uglySide.call(
+            'ritual_get_19QSGInternalTextNode10RecycleBin10UnusedNode4node',
+        )
+        from . import QSGVisitableNode
+        return QSGVisitableNode._cuteAt(address)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @node.SET
+      def _setNode(self, value: QSGVisitableNode) -> None:
+        """
+        Writes Qt's data member 'QSGVisitableNode *
+        QSGInternalTextNode::RecycleBin::UnusedNode::node'. Anything but what
+        the member holds is refused with 'TypeException'.
+        """
+        from . import QSGVisitableNode
+        if not isinstance(value, (QSGVisitableNode, NoneType)):
+          raise TypeException('node', value, QSGVisitableNode, NoneType)
+        #  writes the data member QSGVisitableNode *
+        #      QSGInternalTextNode::RecycleBin::UnusedNode::node
+        self.uglySide.call(
+            'ritual_set_19QSGInternalTextNode10RecycleBin10UnusedNode4node',
+            self._addressOf(value, 'QSGVisitableNode'),
+        )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,9 +305,68 @@ class QSGInternalTextNode(QSGTextNode):
       #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      def __copy__(self) -> UnusedNode:
+        """
+        Gives a new QSGInternalTextNode::RecycleBin::UnusedNode made by Qt's
+        copy constructor: a C++ QSGInternalTextNode::RecycleBin::UnusedNode
+        of its own, which Python owns, holding what this one holds.
+        """
+        return QSGInternalTextNode.RecycleBin.UnusedNode(self)
+
+      def __deepcopy__(self, memo: dict) -> UnusedNode:
+        """As '__copy__': C++ copies a QSGInternalTextNode::RecycleBin::UnusedNode whole."""
+        return QSGInternalTextNode.RecycleBin.UnusedNode(self)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @overload()
+      def __init__(self) -> None:
+        """
+        Notes what was given, for Qt's
+        'QSGInternalTextNode::RecycleBin::UnusedNode::UnusedNode()', which is
+        called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qsginternaltextnode-recyclebin-unusednode.html
+        """
+        #  QSGInternalTextNode::RecycleBin::UnusedNode::UnusedNode()
+        self._noteCreation(
+            QSGInternalTextNode.RecycleBin.UnusedNode, lambda: Rituals.call(
+                'ritual_ZN19QSGInternalTextNode10RecycleBin10UnusedNodeC1Ev',
+            ))
+
+      @overload(THIS)
+      def __init__(
+          self,
+          other: QSGInternalTextNode.RecycleBin.UnusedNode,
+      ) -> None:
+        """
+        Notes what was given, for Qt's
+        'QSGInternalTextNode::RecycleBin::UnusedNode::UnusedNode(const
+        QSGInternalTextNode::RecycleBin::UnusedNode &other)', which is called
+        at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qsginternaltextnode-recyclebin-unusednode.html
+
+        Parameters
+        ----------
+
+        other : QSGInternalTextNode.RecycleBin.UnusedNode
+          Passed on as a value: Qt reads the C++
+          QSGInternalTextNode::RecycleBin::UnusedNode, which stays Python's
+          own.
+        """
+        #  QSGInternalTextNode::RecycleBin::UnusedNode::UnusedNode(const
+        #      QSGInternalTextNode::RecycleBin::UnusedNode &other)
+        self._noteCreation(
+            QSGInternalTextNode.RecycleBin.UnusedNode, lambda: Rituals.call(
+                'ritual_ZN19QSGInternalTextNode10RecycleBin10UnusedNodeC1ER'
+                'KS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,6 +405,15 @@ class QSGInternalTextNode(QSGTextNode):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSGInternalTextNode::RecycleBin, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    reusedNodes = Field()
+    reuseStopped = Field()
+    unusedTextures = Field()
 
     #  Virtual Variables
 
@@ -296,9 +421,100 @@ class QSGInternalTextNode(QSGTextNode):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @reusedNodes.GET
+    def _getReusedNodes(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype
+      QSGInternalTextNode::RecycleBin::reusedNodes'.
+      """
+      #  reads the data member qsizetype
+      #      QSGInternalTextNode::RecycleBin::reusedNodes
+      return self.uglySide.call(
+          'ritual_get_19QSGInternalTextNode10RecycleBin11reusedNodes',
+      )
+
+    @reuseStopped.GET
+    def _getReuseStopped(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSGInternalTextNode::RecycleBin::reuseStopped'.
+      """
+      #  reads the data member bool
+      #      QSGInternalTextNode::RecycleBin::reuseStopped
+      return self.uglySide.call(
+          'ritual_get_19QSGInternalTextNode10RecycleBin12reuseStopped',
+      )
+
+    @unusedTextures.GET
+    def _getUnusedTextures(self) -> QList[QSGTexture]:
+      """
+      Reads Qt's data member 'QList<QSGTexture *>
+      QSGInternalTextNode::RecycleBin::unusedTextures' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSGInternalTextNode::RecycleBin. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QList<QSGTexture *>
+      #      QSGInternalTextNode::RecycleBin::unusedTextures
+      address = self.uglySide.call(
+          'ritual_get_19QSGInternalTextNode10RecycleBin14unusedTextures',
+      )
+      from . import QSGTexture
+      return QList[QSGTexture]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @reusedNodes.SET
+    def _setReusedNodes(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype
+      QSGInternalTextNode::RecycleBin::reusedNodes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('reusedNodes', value, int)
+      #  writes the data member qsizetype
+      #      QSGInternalTextNode::RecycleBin::reusedNodes
+      self.uglySide.call(
+          'ritual_set_19QSGInternalTextNode10RecycleBin11reusedNodes', value,
+      )
+
+    @reuseStopped.SET
+    def _setReuseStopped(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSGInternalTextNode::RecycleBin::reuseStopped'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('reuseStopped', value, bool)
+      #  writes the data member bool
+      #      QSGInternalTextNode::RecycleBin::reuseStopped
+      self.uglySide.call(
+          'ritual_set_19QSGInternalTextNode10RecycleBin12reuseStopped',
+          value,
+      )
+
+    @unusedTextures.SET
+    def _setUnusedTextures(self, value: QList[QSGTexture]) -> None:
+      """
+      Writes Qt's data member 'QList<QSGTexture *>
+      QSGInternalTextNode::RecycleBin::unusedTextures'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QSGTexture
+      if isinstance(value, (list, tuple)):
+        value = QList[QSGTexture](value)
+      if not isinstance(value, QList[QSGTexture]):
+        raise TypeException('unusedTextures', value, QList[QSGTexture])
+      #  writes the data member QList<QSGTexture *>
+      #      QSGInternalTextNode::RecycleBin::unusedTextures
+      self.uglySide.call(
+          'ritual_set_19QSGInternalTextNode10RecycleBin14unusedTextures',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,12 +708,252 @@ class QSGInternalTextNode(QSGTextNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGInternalTextNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_cursorNode = Field()
+  m_textures = Field()
+  m_renderContext = Field()
+  m_renderType = Field()
+  m_textStyle = Field()
+  m_viewport = Field()
+  m_color = Field()
+  m_styleColor = Field()
+  m_linkColor = Field()
+  m_selectionColor = Field()
+  m_selectionTextColor = Field()
+  m_filtering = Field()
+  m_renderTypeQuality = Field()
+  m_firstLineInViewport = Field()
+  m_firstLinePastViewport = Field()
+  m_containsUnscalableGlyphs = Field()
+  m_devicePixelRatio = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cursorNode.GET
+  def _getM_cursorNode(self) -> Optional[QSGInternalRectangleNode]:
+    """
+    Reads Qt's data member 'QSGInternalRectangleNode *
+    QSGInternalTextNode::m_cursorNode'.
+    """
+    #  reads the data member QSGInternalRectangleNode *
+    #      QSGInternalTextNode::m_cursorNode
+    address = self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode12m_cursorNode',
+    )
+    from . import QSGInternalRectangleNode
+    return QSGInternalRectangleNode._cuteAt(address)
+
+  @m_textures.GET
+  def _getM_textures(self) -> QList[QSGTexture]:
+    """
+    Reads Qt's data member 'QList<QSGTexture *>
+    QSGInternalTextNode::m_textures' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSGInternalTextNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSGTexture *>
+    #      QSGInternalTextNode::m_textures
+    address = self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode10m_textures',
+    )
+    return QList[QSGTexture]._cuteInside(address, self)
+
+  @m_renderContext.GET
+  def _getM_renderContext(self) -> Optional[QSGRenderContext]:
+    """
+    Reads Qt's data member 'QSGRenderContext *
+    QSGInternalTextNode::m_renderContext'.
+    """
+    #  reads the data member QSGRenderContext *
+    #      QSGInternalTextNode::m_renderContext
+    address = self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode15m_renderContext',
+    )
+    from . import QSGRenderContext
+    return QSGRenderContext._cuteAt(address)
+
+  @m_renderType.GET
+  def _getM_renderType(self) -> QSGTextNode.RenderType:
+    """
+    Reads Qt's data member 'QSGTextNode::RenderType
+    QSGInternalTextNode::m_renderType'.
+    """
+    #  reads the data member RenderType QSGInternalTextNode::m_renderType
+    return QSGTextNode.RenderType(self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode12m_renderType',
+    ))
+
+  @m_textStyle.GET
+  def _getM_textStyle(self) -> QSGTextNode.TextStyle:
+    """
+    Reads Qt's data member 'QSGTextNode::TextStyle
+    QSGInternalTextNode::m_textStyle'.
+    """
+    #  reads the data member TextStyle QSGInternalTextNode::m_textStyle
+    return QSGTextNode.TextStyle(self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode11m_textStyle',
+    ))
+
+  @m_viewport.GET
+  def _getM_viewport(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGInternalTextNode::m_viewport' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGInternalTextNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF QSGInternalTextNode::m_viewport
+    address = self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode10m_viewport',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGInternalTextNode::m_color' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGInternalTextNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QSGInternalTextNode::m_color
+    address = self.uglySide.call('ritual_get_19QSGInternalTextNode7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_styleColor.GET
+  def _getM_styleColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGInternalTextNode::m_styleColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGInternalTextNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QSGInternalTextNode::m_styleColor
+    address = self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode12m_styleColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_linkColor.GET
+  def _getM_linkColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGInternalTextNode::m_linkColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGInternalTextNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QSGInternalTextNode::m_linkColor
+    address = self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode11m_linkColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_selectionColor.GET
+  def _getM_selectionColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGInternalTextNode::m_selectionColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGInternalTextNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QSGInternalTextNode::m_selectionColor
+    address = self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode16m_selectionColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_selectionTextColor.GET
+  def _getM_selectionTextColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGInternalTextNode::m_selectionTextColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGInternalTextNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QSGInternalTextNode::m_selectionTextColor
+    address = self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode20m_selectionTextColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_filtering.GET
+  def _getM_filtering(self) -> QSGTexture.Filtering:
+    """
+    Reads Qt's data member 'QSGTexture::Filtering
+    QSGInternalTextNode::m_filtering'.
+    """
+    #  reads the data member QSGTexture::Filtering
+    #      QSGInternalTextNode::m_filtering
+    return QSGTexture.Filtering(self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode11m_filtering',
+    ))
+
+  @m_renderTypeQuality.GET
+  def _getM_renderTypeQuality(self) -> int:
+    """
+    Reads Qt's data member 'int QSGInternalTextNode::m_renderTypeQuality'.
+    """
+    #  reads the data member int QSGInternalTextNode::m_renderTypeQuality
+    return self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode19m_renderTypeQuality',
+    )
+
+  @m_firstLineInViewport.GET
+  def _getM_firstLineInViewport(self) -> int:
+    """
+    Reads Qt's data member 'int QSGInternalTextNode::m_firstLineInViewport'.
+    """
+    #  reads the data member int QSGInternalTextNode::m_firstLineInViewport
+    return self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode21m_firstLineInViewport',
+    )
+
+  @m_firstLinePastViewport.GET
+  def _getM_firstLinePastViewport(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGInternalTextNode::m_firstLinePastViewport'.
+    """
+    #  reads the data member int QSGInternalTextNode::m_firstLinePastViewport
+    return self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode23m_firstLinePastViewport',
+    )
+
+  @m_containsUnscalableGlyphs.GET
+  def _getM_containsUnscalableGlyphs(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSGInternalTextNode::m_containsUnscalableGlyphs'.
+    """
+    #  reads the data member bool
+    #      QSGInternalTextNode::m_containsUnscalableGlyphs
+    return self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode26m_containsUnscalableGlyphs',
+    )
+
+  @m_devicePixelRatio.GET
+  def _getM_devicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGInternalTextNode::m_devicePixelRatio'.
+    """
+    #  reads the data member qreal QSGInternalTextNode::m_devicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_19QSGInternalTextNode18m_devicePixelRatio',
+    )
 
   def color(self) -> QColor:
     """
@@ -714,6 +1170,262 @@ class QSGInternalTextNode(QSGTextNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cursorNode.SET
+  def _setM_cursorNode(self, value: QSGInternalRectangleNode) -> None:
+    """
+    Writes Qt's data member 'QSGInternalRectangleNode *
+    QSGInternalTextNode::m_cursorNode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGInternalRectangleNode
+    if not isinstance(value, (QSGInternalRectangleNode, NoneType)):
+      raise TypeException(
+          'm_cursorNode', value, QSGInternalRectangleNode, NoneType)
+    #  writes the data member QSGInternalRectangleNode *
+    #      QSGInternalTextNode::m_cursorNode
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode12m_cursorNode',
+        self._addressOf(value),
+    )
+
+  @m_textures.SET
+  def _setM_textures(self, value: QList[QSGTexture]) -> None:
+    """
+    Writes Qt's data member 'QList<QSGTexture *>
+    QSGInternalTextNode::m_textures'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSGTexture](value)
+    if not isinstance(value, QList[QSGTexture]):
+      raise TypeException('m_textures', value, QList[QSGTexture])
+    #  writes the data member QList<QSGTexture *>
+    #      QSGInternalTextNode::m_textures
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode10m_textures', self._valueOf(value),
+    )
+
+  @m_renderContext.SET
+  def _setM_renderContext(self, value: QSGRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGRenderContext *
+    QSGInternalTextNode::m_renderContext'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGRenderContext
+    if not isinstance(value, (QSGRenderContext, NoneType)):
+      raise TypeException(
+          'm_renderContext', value, QSGRenderContext, NoneType)
+    #  writes the data member QSGRenderContext *
+    #      QSGInternalTextNode::m_renderContext
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode15m_renderContext',
+        self._addressOf(value),
+    )
+
+  @m_renderType.SET
+  def _setM_renderType(self, value: QSGTextNode.RenderType) -> None:
+    """
+    Writes Qt's data member 'QSGTextNode::RenderType
+    QSGInternalTextNode::m_renderType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGTextNode.RenderType):
+      raise TypeException('m_renderType', value, QSGTextNode.RenderType)
+    #  writes the data member RenderType QSGInternalTextNode::m_renderType
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode12m_renderType', value.value,
+    )
+
+  @m_textStyle.SET
+  def _setM_textStyle(self, value: QSGTextNode.TextStyle) -> None:
+    """
+    Writes Qt's data member 'QSGTextNode::TextStyle
+    QSGInternalTextNode::m_textStyle'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGTextNode.TextStyle):
+      raise TypeException('m_textStyle', value, QSGTextNode.TextStyle)
+    #  writes the data member TextStyle QSGInternalTextNode::m_textStyle
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode11m_textStyle', value.value,
+    )
+
+  @m_viewport.SET
+  def _setM_viewport(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGInternalTextNode::m_viewport'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_viewport', value, QRectF)
+    #  writes the data member QRectF QSGInternalTextNode::m_viewport
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode10m_viewport', self._valueOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGInternalTextNode::m_color'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QSGInternalTextNode::m_color
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode7m_color', self._valueOf(value),
+    )
+
+  @m_styleColor.SET
+  def _setM_styleColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGInternalTextNode::m_styleColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_styleColor', value, QColor)
+    #  writes the data member QColor QSGInternalTextNode::m_styleColor
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode12m_styleColor',
+        self._valueOf(value),
+    )
+
+  @m_linkColor.SET
+  def _setM_linkColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGInternalTextNode::m_linkColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_linkColor', value, QColor)
+    #  writes the data member QColor QSGInternalTextNode::m_linkColor
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode11m_linkColor',
+        self._valueOf(value),
+    )
+
+  @m_selectionColor.SET
+  def _setM_selectionColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGInternalTextNode::m_selectionColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_selectionColor', value, QColor)
+    #  writes the data member QColor QSGInternalTextNode::m_selectionColor
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode16m_selectionColor',
+        self._valueOf(value),
+    )
+
+  @m_selectionTextColor.SET
+  def _setM_selectionTextColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QSGInternalTextNode::m_selectionTextColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_selectionTextColor', value, QColor)
+    #  writes the data member QColor
+    #      QSGInternalTextNode::m_selectionTextColor
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode20m_selectionTextColor',
+        self._valueOf(value),
+    )
+
+  @m_filtering.SET
+  def _setM_filtering(self, value: QSGTexture.Filtering) -> None:
+    """
+    Writes Qt's data member 'QSGTexture::Filtering
+    QSGInternalTextNode::m_filtering'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGTexture.Filtering):
+      raise TypeException('m_filtering', value, QSGTexture.Filtering)
+    #  writes the data member QSGTexture::Filtering
+    #      QSGInternalTextNode::m_filtering
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode11m_filtering', value.value,
+    )
+
+  @m_renderTypeQuality.SET
+  def _setM_renderTypeQuality(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGInternalTextNode::m_renderTypeQuality'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_renderTypeQuality', value, int)
+    #  writes the data member int QSGInternalTextNode::m_renderTypeQuality
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode19m_renderTypeQuality', value,
+    )
+
+  @m_firstLineInViewport.SET
+  def _setM_firstLineInViewport(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGInternalTextNode::m_firstLineInViewport'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_firstLineInViewport', value, int)
+    #  writes the data member int QSGInternalTextNode::m_firstLineInViewport
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode21m_firstLineInViewport', value,
+    )
+
+  @m_firstLinePastViewport.SET
+  def _setM_firstLinePastViewport(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGInternalTextNode::m_firstLinePastViewport'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_firstLinePastViewport', value, int)
+    #  writes the data member int
+    #      QSGInternalTextNode::m_firstLinePastViewport
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode23m_firstLinePastViewport', value,
+    )
+
+  @m_containsUnscalableGlyphs.SET
+  def _setM_containsUnscalableGlyphs(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGInternalTextNode::m_containsUnscalableGlyphs'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_containsUnscalableGlyphs', value, bool)
+    #  writes the data member bool
+    #      QSGInternalTextNode::m_containsUnscalableGlyphs
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode26m_containsUnscalableGlyphs',
+        value,
+    )
+
+  @m_devicePixelRatio.SET
+  def _setM_devicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSGInternalTextNode::m_devicePixelRatio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_devicePixelRatio', value, int, float)
+    #  writes the data member qreal QSGInternalTextNode::m_devicePixelRatio
+    self.uglySide.call(
+        'ritual_set_19QSGInternalTextNode18m_devicePixelRatio', value,
+    )
 
   @overload(QColor)
   def setColor(self, color: QColor) -> None:

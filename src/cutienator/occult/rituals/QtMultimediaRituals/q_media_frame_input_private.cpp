@@ -111,3 +111,56 @@ void ritual_ZN23QMediaFrameInputPrivate31updateCaptureSessionConnectionsEP20QMed
     QMediaCaptureSession *currentSession) {
   self->updateCaptureSessionConnections(prevSession, currentSession);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMediaCaptureSession *
+//      QMediaFrameInputPrivate::m_captureSession
+extern "C" Q_DECL_EXPORT
+QMediaCaptureSession *ritual_get_23QMediaFrameInputPrivate16m_captureSession(
+    QMediaFrameInputPrivate *self) {
+  return self->m_captureSession;
+}
+
+//  writes the data member QMediaCaptureSession *
+//      QMediaFrameInputPrivate::m_captureSession
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QMediaFrameInputPrivate16m_captureSession(
+    QMediaFrameInputPrivate *self,
+    QMediaCaptureSession *value) {
+  self->m_captureSession = value;
+}
+
+//  reads the data member bool QMediaFrameInputPrivate::m_canSendMediaFrame
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QMediaFrameInputPrivate19m_canSendMediaFrame(
+    QMediaFrameInputPrivate *self) {
+  return self->m_canSendMediaFrame;
+}
+
+//  writes the data member bool QMediaFrameInputPrivate::m_canSendMediaFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QMediaFrameInputPrivate19m_canSendMediaFrame(
+    QMediaFrameInputPrivate *self,
+    bool value) {
+  self->m_canSendMediaFrame = value;
+}
+
+//  reads the data member bool
+//      QMediaFrameInputPrivate::m_postponeReadyToSendCheckRun
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QMediaFrameInputPrivate29m_postponeReadyToSendCheckRun(
+    QMediaFrameInputPrivate *self) {
+  return self->m_postponeReadyToSendCheckRun;
+}
+
+//  writes the data member bool
+//      QMediaFrameInputPrivate::m_postponeReadyToSendCheckRun
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QMediaFrameInputPrivate29m_postponeReadyToSendCheckRun(
+    QMediaFrameInputPrivate *self,
+    bool value) {
+  self->m_postponeReadyToSendCheckRun = value;
+}

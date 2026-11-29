@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -24,6 +26,10 @@ from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QKeyboardHandlerPrivate(Qt3DCore.QComponentPrivate):
@@ -40,7 +46,9 @@ class QKeyboardHandlerPrivate(Qt3DCore.QComponentPrivate):
 
   Every function of Qt's Qt3DInput::QKeyboardHandlerPrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::QKeyboardHandlerPrivate that Python can read are attributes, 2
+  in all: 'm_keyboardDevice', 'm_focus'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +105,13 @@ class QKeyboardHandlerPrivate(Qt3DCore.QComponentPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QKeyboardHandlerPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_keyboardDevice = Field()
+  m_focus = Field()
 
   #  Virtual Variables
 
@@ -104,9 +119,65 @@ class QKeyboardHandlerPrivate(Qt3DCore.QComponentPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_keyboardDevice.GET
+  def _getM_keyboardDevice(self) -> Optional[Qt3DInput.QKeyboardDevice]:
+    """
+    Reads Qt's data member 'Qt3DInput::QKeyboardDevice *
+    Qt3DInput::QKeyboardHandlerPrivate::m_keyboardDevice'.
+    """
+    #  reads the data member QKeyboardDevice *
+    #      Qt3DInput::QKeyboardHandlerPrivate::m_keyboardDevice
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput23QKeyboardHandlerPrivate16m_keyboardDevice',
+    )
+    return Qt3DInput.QKeyboardDevice._cuteAt(address)
+
+  @m_focus.GET
+  def _getM_focus(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DInput::QKeyboardHandlerPrivate::m_focus'.
+    """
+    #  reads the data member bool Qt3DInput::QKeyboardHandlerPrivate::m_focus
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput23QKeyboardHandlerPrivate7m_focus',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_keyboardDevice.SET
+  def _setM_keyboardDevice(self, value: Qt3DInput.QKeyboardDevice) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::QKeyboardDevice *
+    Qt3DInput::QKeyboardHandlerPrivate::m_keyboardDevice'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.QKeyboardDevice, NoneType)):
+      raise TypeException(
+          'm_keyboardDevice', value, Qt3DInput.QKeyboardDevice, NoneType)
+    #  writes the data member QKeyboardDevice *
+    #      Qt3DInput::QKeyboardHandlerPrivate::m_keyboardDevice
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput23QKeyboardHandlerPrivate16m_keyboardDevice',
+        self._addressOf(value),
+    )
+
+  @m_focus.SET
+  def _setM_focus(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DInput::QKeyboardHandlerPrivate::m_focus'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_focus', value, bool)
+    #  writes the data member bool
+    #      Qt3DInput::QKeyboardHandlerPrivate::m_focus
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput23QKeyboardHandlerPrivate7m_focus', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

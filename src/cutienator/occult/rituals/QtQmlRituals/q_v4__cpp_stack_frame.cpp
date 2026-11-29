@@ -145,3 +145,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV413CppStackFrameD1Ev(QV4::CppStackFrame *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CppStackFrame::CppStackFrame(const QV4::CppStackFrame &other)
+extern "C" Q_DECL_EXPORT
+QV4::CppStackFrame *ritual_ZN3QV413CppStackFrameC1ERKS0_(
+    const QV4::CppStackFrame *other) {
+  return new QV4::CppStackFrame(*other);
+}

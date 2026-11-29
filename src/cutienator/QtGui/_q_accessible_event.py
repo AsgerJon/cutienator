@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class QAccessibleEvent(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QAccessibleEvent that has a ritual and that Python
   can call so far, 6 names in all: 'type', 'object', 'uniqueId', 'setChild',
   'child', 'accessibleInterface'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QAccessibleEvent that Python can read
+  are attributes, 2 in all: 'm_type', 'm_object'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,12 +107,39 @@ class QAccessibleEvent(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_type = Field()
+  m_object = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> QAccessible.Event:
+    """
+    Reads Qt's data member 'QAccessible::Event QAccessibleEvent::m_type'.
+    """
+    #  reads the data member QAccessible::Event QAccessibleEvent::m_type
+    return QAccessible.Event(self.uglySide.call(
+        'ritual_get_16QAccessibleEvent6m_type',
+    ))
+
+  @m_object.GET
+  def _getM_object(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QAccessibleEvent::m_object'.
+    """
+    #  reads the data member QObject * QAccessibleEvent::m_object
+    address = self.uglySide.call('ritual_get_16QAccessibleEvent8m_object')
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
 
   def type(self) -> QAccessible.Event:
     """
@@ -191,6 +222,32 @@ class QAccessibleEvent(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: QAccessible.Event) -> None:
+    """
+    Writes Qt's data member 'QAccessible::Event QAccessibleEvent::m_type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAccessible.Event):
+      raise TypeException('m_type', value, QAccessible.Event)
+    #  writes the data member QAccessible::Event QAccessibleEvent::m_type
+    self.uglySide.call('ritual_set_16QAccessibleEvent6m_type', value.value)
+
+  @m_object.SET
+  def _setM_object(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QAccessibleEvent::m_object'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_object', value, QObject, NoneType)
+    #  writes the data member QObject * QAccessibleEvent::m_object
+    self.uglySide.call(
+        'ritual_set_16QAccessibleEvent8m_object',
+        self._addressOf(value, 'QObject'),
+    )
 
   @overload(int)
   def setChild(self, chld: int) -> None:

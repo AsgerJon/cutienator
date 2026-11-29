@@ -92,3 +92,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QXmlUtilsD1Ev(QXmlUtils *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QXmlUtils::QXmlUtils()
+extern "C" Q_DECL_EXPORT
+QXmlUtils *ritual_ZN9QXmlUtilsC1Ev() {
+  return new QXmlUtils();
+}
+
+//  QXmlUtils::QXmlUtils(const QXmlUtils &other)
+extern "C" Q_DECL_EXPORT
+QXmlUtils *ritual_ZN9QXmlUtilsC1ERKS_(const QXmlUtils *other) {
+  return new QXmlUtils(*other);
+}

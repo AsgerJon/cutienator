@@ -69,3 +69,41 @@ const unsigned char *ritual_ZNK3QV412CompiledData19SaveableUnitPointer4dataIhEEP
     const QV4::CompiledData::SaveableUnitPointer *self) {
   return self->data<unsigned char>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const Unit *
+//      QV4::CompiledData::SaveableUnitPointer::unit
+extern "C" Q_DECL_EXPORT
+const QV4::CompiledData::Unit *ritual_get_3QV412CompiledData19SaveableUnitPointer4unit(
+    QV4::CompiledData::SaveableUnitPointer *self) {
+  return self->unit;
+}
+
+//  writes the data member const Unit *
+//      QV4::CompiledData::SaveableUnitPointer::unit
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData19SaveableUnitPointer4unit(
+    QV4::CompiledData::SaveableUnitPointer *self,
+    const QV4::CompiledData::Unit *value) {
+  self->unit = value;
+}
+
+//  reads the data member quint32
+//      QV4::CompiledData::SaveableUnitPointer::temporaryFlags
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV412CompiledData19SaveableUnitPointer14temporaryFlags(
+    QV4::CompiledData::SaveableUnitPointer *self) {
+  return self->temporaryFlags;
+}
+
+//  writes the data member quint32
+//      QV4::CompiledData::SaveableUnitPointer::temporaryFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData19SaveableUnitPointer14temporaryFlags(
+    QV4::CompiledData::SaveableUnitPointer *self,
+    quint32 value) {
+  self->temporaryFlags = value;
+}

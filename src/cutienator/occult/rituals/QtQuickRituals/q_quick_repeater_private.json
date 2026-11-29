@@ -26,6 +26,32 @@
     ],
     "ritual_take_QQuickRepeaterPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_21QQuickRepeaterPrivate8ownModel": ["bool", "address"],
+    "ritual_set_21QQuickRepeaterPrivate8ownModel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickRepeaterPrivate17delegateValidated": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickRepeaterPrivate17delegateValidated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickRepeaterPrivate16explicitDelegate": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickRepeaterPrivate16explicitDelegate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickRepeaterPrivate27explicitDelegateModelAccess": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickRepeaterPrivate27explicitDelegateModelAccess": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickRepeaterPrivate9itemCount": ["int", "address"],
+    "ritual_set_21QQuickRepeaterPrivate9itemCount": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -65,6 +65,10 @@
     ],
     "ritual_drop_SignalTransition__QBindable_QJSValue": [
       "nothing", "address"
+    ],
+    "ritual_get_16SignalTransition10m_complete": ["bool", "address"],
+    "ritual_set_16SignalTransition10m_complete": [
+      "nothing", "address", "bool"
     ]
   }
 }

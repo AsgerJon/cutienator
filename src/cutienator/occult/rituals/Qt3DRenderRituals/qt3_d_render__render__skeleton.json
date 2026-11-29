@@ -86,6 +86,60 @@
     ],
     "ritual_drop_Qt3DRender_Render_Skeleton__QVector_QMatrix4x4": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render8Skeleton17m_skinningPalette": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render8Skeleton17m_skinningPalette": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render8Skeleton8m_source": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render8Skeleton8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render8Skeleton8m_status": ["int", "address"],
+    "ritual_set_10Qt3DRender6Render8Skeleton8m_status": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render8Skeleton14m_createJoints": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render8Skeleton14m_createJoints": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render8Skeleton13m_rootJointId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render8Skeleton13m_rootJointId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render8Skeleton10m_dataType": ["int", "address"],
+    "ritual_set_10Qt3DRender6Render8Skeleton10m_dataType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render8Skeleton6m_name": ["text", "address"],
+    "ritual_set_10Qt3DRender6Render8Skeleton6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DRender6Render8Skeleton14m_skeletonData": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render8Skeleton14m_skeletonData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render8Skeleton17m_skeletonManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render8Skeleton17m_skeletonManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render8Skeleton14m_jointManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render8Skeleton14m_jointManager": [
+      "nothing", "address", "address"
     ]
   }
 }

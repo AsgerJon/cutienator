@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,8 +54,11 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGLoadedTexture that has a ritual and that Python
   can call so far, 7 names in all: 'setFormatFromComponents',
   'scanForTransparency', 'load', 'loadQImage', 'loadCompressedImage',
-  'loadTextureData', 'loadLightmapImage'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'loadTextureData', 'loadLightmapImage'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QSSGLoadedTexture that
+  Python can read are attributes, 10 in all: 'width', 'height', 'depth',
+  'components', 'ownsData', 'textureFileData', 'image', 'dataSizeInBytes',
+  'format', 'isSRGB'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +69,8 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     QSharedPointer<QIODevice> &source, const QSSGRenderTextureFormat
     &inFormat)': names 'QSharedPointer<QIODevice>', which has no cute class
     yet.
+  - Qt's 'reads the data member void * QSSGLoadedTexture::data': gives
+    'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -295,12 +303,128 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGLoadedTexture, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  width = Field()
+  height = Field()
+  depth = Field()
+  components = Field()
+  ownsData = Field()
+  textureFileData = Field()
+  image = Field()
+  dataSizeInBytes = Field()
+  format = Field()
+  isSRGB = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width.GET
+  def _getWidth(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QSSGLoadedTexture::width'.
+    """
+    #  reads the data member qint32 QSSGLoadedTexture::width
+    return self.uglySide.call('ritual_get_17QSSGLoadedTexture5width')
+
+  @height.GET
+  def _getHeight(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QSSGLoadedTexture::height'.
+    """
+    #  reads the data member qint32 QSSGLoadedTexture::height
+    return self.uglySide.call('ritual_get_17QSSGLoadedTexture6height')
+
+  @depth.GET
+  def _getDepth(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QSSGLoadedTexture::depth'.
+    """
+    #  reads the data member qint32 QSSGLoadedTexture::depth
+    return self.uglySide.call('ritual_get_17QSSGLoadedTexture5depth')
+
+  @components.GET
+  def _getComponents(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QSSGLoadedTexture::components'.
+    """
+    #  reads the data member qint32 QSSGLoadedTexture::components
+    return self.uglySide.call('ritual_get_17QSSGLoadedTexture10components')
+
+  @ownsData.GET
+  def _getOwnsData(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGLoadedTexture::ownsData'.
+    """
+    #  reads the data member bool QSSGLoadedTexture::ownsData
+    return self.uglySide.call('ritual_get_17QSSGLoadedTexture8ownsData')
+
+  @textureFileData.GET
+  def _getTextureFileData(self) -> QTextureFileData:
+    """
+    Reads Qt's data member 'QTextureFileData
+    QSSGLoadedTexture::textureFileData' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGLoadedTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTextureFileData
+    #      QSSGLoadedTexture::textureFileData
+    address = self.uglySide.call(
+        'ritual_get_17QSSGLoadedTexture15textureFileData',
+    )
+    from ..QtGui import QTextureFileData
+    return QTextureFileData._cuteInside(address, self)
+
+  @image.GET
+  def _getImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QSSGLoadedTexture::image' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSSGLoadedTexture. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage QSSGLoadedTexture::image
+    address = self.uglySide.call('ritual_get_17QSSGLoadedTexture5image')
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @dataSizeInBytes.GET
+  def _getDataSizeInBytes(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGLoadedTexture::dataSizeInBytes'.
+    """
+    #  reads the data member quint32 QSSGLoadedTexture::dataSizeInBytes
+    return self.uglySide.call(
+        'ritual_get_17QSSGLoadedTexture15dataSizeInBytes',
+    )
+
+  @format.GET
+  def _getFormat(self) -> QSSGRenderTextureFormat:
+    """
+    Reads Qt's data member 'QSSGRenderTextureFormat
+    QSSGLoadedTexture::format' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSSGLoadedTexture. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRenderTextureFormat
+    #      QSSGLoadedTexture::format
+    address = self.uglySide.call('ritual_get_17QSSGLoadedTexture6format')
+    from ..QtQuick3DUtils import QSSGRenderTextureFormat
+    return QSSGRenderTextureFormat._cuteInside(address, self)
+
+  @isSRGB.GET
+  def _getIsSRGB(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGLoadedTexture::isSRGB'.
+    """
+    #  reads the data member bool QSSGLoadedTexture::isSRGB
+    return self.uglySide.call('ritual_get_17QSSGLoadedTexture6isSRGB')
 
   def scanForTransparency(self) -> bool:
     """
@@ -317,6 +441,132 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width.SET
+  def _setWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QSSGLoadedTexture::width'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('width', value, int)
+    #  writes the data member qint32 QSSGLoadedTexture::width
+    self.uglySide.call('ritual_set_17QSSGLoadedTexture5width', value)
+
+  @height.SET
+  def _setHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QSSGLoadedTexture::height'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('height', value, int)
+    #  writes the data member qint32 QSSGLoadedTexture::height
+    self.uglySide.call('ritual_set_17QSSGLoadedTexture6height', value)
+
+  @depth.SET
+  def _setDepth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QSSGLoadedTexture::depth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('depth', value, int)
+    #  writes the data member qint32 QSSGLoadedTexture::depth
+    self.uglySide.call('ritual_set_17QSSGLoadedTexture5depth', value)
+
+  @components.SET
+  def _setComponents(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QSSGLoadedTexture::components'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('components', value, int)
+    #  writes the data member qint32 QSSGLoadedTexture::components
+    self.uglySide.call('ritual_set_17QSSGLoadedTexture10components', value)
+
+  @ownsData.SET
+  def _setOwnsData(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGLoadedTexture::ownsData'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ownsData', value, bool)
+    #  writes the data member bool QSSGLoadedTexture::ownsData
+    self.uglySide.call('ritual_set_17QSSGLoadedTexture8ownsData', value)
+
+  @textureFileData.SET
+  def _setTextureFileData(self, value: QTextureFileData) -> None:
+    """
+    Writes Qt's data member 'QTextureFileData
+    QSSGLoadedTexture::textureFileData'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QTextureFileData
+    if not isinstance(value, QTextureFileData):
+      raise TypeException('textureFileData', value, QTextureFileData)
+    #  writes the data member QTextureFileData
+    #      QSSGLoadedTexture::textureFileData
+    self.uglySide.call(
+        'ritual_set_17QSSGLoadedTexture15textureFileData',
+        self._valueOf(value),
+    )
+
+  @image.SET
+  def _setImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QSSGLoadedTexture::image'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('image', value, QImage)
+    #  writes the data member QImage QSSGLoadedTexture::image
+    self.uglySide.call(
+        'ritual_set_17QSSGLoadedTexture5image', self._valueOf(value),
+    )
+
+  @dataSizeInBytes.SET
+  def _setDataSizeInBytes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGLoadedTexture::dataSizeInBytes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dataSizeInBytes', value, int)
+    #  writes the data member quint32 QSSGLoadedTexture::dataSizeInBytes
+    self.uglySide.call(
+        'ritual_set_17QSSGLoadedTexture15dataSizeInBytes', value,
+    )
+
+  @format.SET
+  def _setFormat(self, value: QSSGRenderTextureFormat) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureFormat
+    QSSGLoadedTexture::format'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import QSSGRenderTextureFormat
+    if not isinstance(value, QSSGRenderTextureFormat):
+      raise TypeException('format', value, QSSGRenderTextureFormat)
+    #  writes the data member QSSGRenderTextureFormat
+    #      QSSGLoadedTexture::format
+    self.uglySide.call(
+        'ritual_set_17QSSGLoadedTexture6format', self._valueOf(value),
+    )
+
+  @isSRGB.SET
+  def _setIsSRGB(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGLoadedTexture::isSRGB'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isSRGB', value, bool)
+    #  writes the data member bool QSSGLoadedTexture::isSRGB
+    self.uglySide.call('ritual_set_17QSSGLoadedTexture6isSRGB', value)
 
   def setFormatFromComponents(self) -> None:
     """
@@ -338,9 +588,57 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGLoadedTexture:
+    """
+    Gives a new QSSGLoadedTexture made by Qt's copy constructor: a C++
+    QSSGLoadedTexture of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGLoadedTexture(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGLoadedTexture:
+    """As '__copy__': C++ copies a QSSGLoadedTexture whole."""
+    return QSSGLoadedTexture(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGLoadedTexture::QSSGLoadedTexture()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgloadedtexture.html#QSSGLoadedTexture
+    """
+    #  QSSGLoadedTexture::QSSGLoadedTexture()
+    self._noteCreation(QSSGLoadedTexture, lambda: Rituals.call(
+        'ritual_ZN17QSSGLoadedTextureC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGLoadedTexture) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGLoadedTexture::QSSGLoadedTexture(const QSSGLoadedTexture &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgloadedtexture.html#QSSGLoadedTexture
+
+    Parameters
+    ----------
+
+    other : QSSGLoadedTexture
+      Passed on as a value: Qt reads the C++ QSSGLoadedTexture, which stays
+      Python's own.
+    """
+    #  QSSGLoadedTexture::QSSGLoadedTexture(const QSSGLoadedTexture &other)
+    self._noteCreation(QSSGLoadedTexture, lambda: Rituals.call(
+        'ritual_ZN17QSSGLoadedTextureC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -27,3 +27,21 @@ void ritual_ZN24QFontVariableAxisForeignD1Ev(
     QFontVariableAxisForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QFontVariableAxisForeign::QFontVariableAxisForeign()
+extern "C" Q_DECL_EXPORT
+QFontVariableAxisForeign *ritual_ZN24QFontVariableAxisForeignC1Ev() {
+  return new QFontVariableAxisForeign();
+}
+
+//  QFontVariableAxisForeign::QFontVariableAxisForeign(const
+//      QFontVariableAxisForeign &other)
+extern "C" Q_DECL_EXPORT
+QFontVariableAxisForeign *ritual_ZN24QFontVariableAxisForeignC1ERKS_(
+    const QFontVariableAxisForeign *other) {
+  return new QFontVariableAxisForeign(*other);
+}

@@ -663,3 +663,21 @@ bool ritual_take_QWebViewPrivate(
     void *call) {
   return static_cast<CuteQWebViewPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QWebView * QWebViewPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QWebView *ritual_get_15QWebViewPrivate5q_ptr(QWebViewPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QWebView * QWebViewPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWebViewPrivate5q_ptr(
+    QWebViewPrivate *self,
+    QWebView *value) {
+  self->q_ptr = value;
+}

@@ -100,3 +100,72 @@ void ritual_list_drop_QXmlStreamNotationDeclaration(
 
 #endif  // QT_CONFIG(xmlstream)
 #endif  // QT_CONFIG(xmlstream)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstream)
+
+//  QXmlStreamNotationDeclaration::QXmlStreamNotationDeclaration(const
+//      QXmlStreamNotationDeclaration &other)
+extern "C" Q_DECL_EXPORT
+QXmlStreamNotationDeclaration *ritual_ZN29QXmlStreamNotationDeclarationC1ERKS_(
+    const QXmlStreamNotationDeclaration *other) {
+  return new QXmlStreamNotationDeclaration(*other);
+}
+
+//  reads the data member QtPrivate::QXmlString
+//      QXmlStreamNotationDeclaration::m_name
+extern "C" Q_DECL_EXPORT
+QtPrivate::QXmlString *ritual_get_29QXmlStreamNotationDeclaration6m_name(
+    QXmlStreamNotationDeclaration *self) {
+  return &self->m_name;
+}
+
+//  writes the data member QtPrivate::QXmlString
+//      QXmlStreamNotationDeclaration::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QXmlStreamNotationDeclaration6m_name(
+    QXmlStreamNotationDeclaration *self,
+    const QtPrivate::QXmlString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QtPrivate::QXmlString
+//      QXmlStreamNotationDeclaration::m_systemId
+extern "C" Q_DECL_EXPORT
+QtPrivate::QXmlString *ritual_get_29QXmlStreamNotationDeclaration10m_systemId(
+    QXmlStreamNotationDeclaration *self) {
+  return &self->m_systemId;
+}
+
+//  writes the data member QtPrivate::QXmlString
+//      QXmlStreamNotationDeclaration::m_systemId
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QXmlStreamNotationDeclaration10m_systemId(
+    QXmlStreamNotationDeclaration *self,
+    const QtPrivate::QXmlString *value) {
+  self->m_systemId = *value;
+}
+
+//  reads the data member QtPrivate::QXmlString
+//      QXmlStreamNotationDeclaration::m_publicId
+extern "C" Q_DECL_EXPORT
+QtPrivate::QXmlString *ritual_get_29QXmlStreamNotationDeclaration10m_publicId(
+    QXmlStreamNotationDeclaration *self) {
+  return &self->m_publicId;
+}
+
+//  writes the data member QtPrivate::QXmlString
+//      QXmlStreamNotationDeclaration::m_publicId
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QXmlStreamNotationDeclaration10m_publicId(
+    QXmlStreamNotationDeclaration *self,
+    const QtPrivate::QXmlString *value) {
+  self->m_publicId = *value;
+}
+
+#endif  // QT_CONFIG(xmlstream)
+#endif  // QT_CONFIG(xmlstream)

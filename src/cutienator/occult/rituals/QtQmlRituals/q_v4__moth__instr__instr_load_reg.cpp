@@ -13,3 +13,36 @@ void ritual_ZN3QV44Moth5Instr13instr_LoadRegD1Ev(
     QV4::Moth::Instr::instr_LoadReg *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_LoadReg::instr_LoadReg()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_LoadReg *ritual_ZN3QV44Moth5Instr13instr_LoadRegC1Ev() {
+  return new QV4::Moth::Instr::instr_LoadReg();
+}
+
+//  QV4::Moth::Instr::instr_LoadReg::instr_LoadReg(const
+//      QV4::Moth::Instr::instr_LoadReg &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_LoadReg *ritual_ZN3QV44Moth5Instr13instr_LoadRegC1ERKS2_(
+    const QV4::Moth::Instr::instr_LoadReg *other) {
+  return new QV4::Moth::Instr::instr_LoadReg(*other);
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_LoadReg::reg
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr13instr_LoadReg3reg(
+    QV4::Moth::Instr::instr_LoadReg *self) {
+  return self->reg;
+}
+
+//  writes the data member int QV4::Moth::Instr::instr_LoadReg::reg
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr13instr_LoadReg3reg(
+    QV4::Moth::Instr::instr_LoadReg *self,
+    int value) {
+  self->reg = value;
+}

@@ -10,6 +10,42 @@
     ],
     "ritual_ZN13Qt3DAnimation9Animation15AnimationRecord12TargetChangeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation15AnimationRecord12TargetChangeC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation15AnimationRecord12TargetChange8targetId": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation15AnimationRecord12TargetChange8targetId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation15AnimationRecord12TargetChange12propertyName": [
+      "chars", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation15AnimationRecord12TargetChange12propertyName": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation15AnimationRecord12TargetChange5value": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation15AnimationRecord12TargetChange5value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_Qt3DAnimation__Animation__AnimationRecord__TargetChange": [
+      "address"
+    ],
+    "ritual_list_add_Qt3DAnimation__Animation__AnimationRecord__TargetChange": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DAnimation__Animation__AnimationRecord__TargetChange": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DAnimation__Animation__AnimationRecord__TargetChange": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DAnimation__Animation__AnimationRecord__TargetChange": [
+      "nothing", "address"
     ]
   }
 }

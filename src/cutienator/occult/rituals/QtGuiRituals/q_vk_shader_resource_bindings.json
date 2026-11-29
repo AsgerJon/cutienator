@@ -18,6 +18,26 @@
     ],
     "ritual_own_ZN25QVkShaderResourceBindings15updateResourcesE6QFlagsIN26QRhiShaderResourceBindings10UpdateFlagEE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_25QVkShaderResourceBindings9poolIndex": ["int", "address"],
+    "ritual_set_25QVkShaderResourceBindings9poolIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QVkShaderResourceBindings6layout": ["address", "address"],
+    "ritual_set_25QVkShaderResourceBindings6layout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QVkShaderResourceBindings19lastActiveFrameSlot": [
+      "int", "address"
+    ],
+    "ritual_set_25QVkShaderResourceBindings19lastActiveFrameSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QVkShaderResourceBindings10generation": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QVkShaderResourceBindings10generation": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

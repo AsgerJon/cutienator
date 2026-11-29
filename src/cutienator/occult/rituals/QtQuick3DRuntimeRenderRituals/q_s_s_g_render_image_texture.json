@@ -5,6 +5,20 @@
     "agetexture_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN22QSSGRenderImageTextureD1Ev": ["nothing", "address"]
+    "ritual_ZN22QSSGRenderImageTextureD1Ev": ["nothing", "address"],
+    "ritual_ZN22QSSGRenderImageTextureC1Ev": ["address"],
+    "ritual_ZN22QSSGRenderImageTextureC1ERKS_": ["address", "address"],
+    "ritual_get_22QSSGRenderImageTexture9m_texture": ["address", "address"],
+    "ritual_set_22QSSGRenderImageTexture9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGRenderImageTexture13m_mipmapCount": ["int", "address"],
+    "ritual_set_22QSSGRenderImageTexture13m_mipmapCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QSSGRenderImageTexture7m_flags": ["address", "address"],
+    "ritual_set_22QSSGRenderImageTexture7m_flags": [
+      "nothing", "address", "address"
+    ]
   }
 }

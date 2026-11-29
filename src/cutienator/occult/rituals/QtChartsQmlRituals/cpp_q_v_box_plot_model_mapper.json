@@ -8,6 +8,8 @@
     "ritual_ZN23CppQVBoxPlotModelMapper20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN23CppQVBoxPlotModelMapperD1Ev": ["nothing", "address"]
+    "ritual_ZN23CppQVBoxPlotModelMapperD1Ev": ["nothing", "address"],
+    "ritual_ZN23CppQVBoxPlotModelMapperC1Ev": ["address"],
+    "ritual_ZN23CppQVBoxPlotModelMapperC1ERKS_": ["address", "address"]
   }
 }

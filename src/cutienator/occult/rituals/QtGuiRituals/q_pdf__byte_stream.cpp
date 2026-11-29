@@ -305,3 +305,90 @@ void ritual_ZN4QPdf10ByteStream13prepareBufferEv(QPdf::ByteStream *self) {
 #endif  // !defined(QT_NO_PDF)
 
 #endif  // !defined(QT_NO_PDF)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_PDF)
+
+//  QPdf::ByteStream::ByteStream(const QPdf::ByteStream &other)
+extern "C" Q_DECL_EXPORT
+QPdf::ByteStream *ritual_ZN4QPdf10ByteStreamC1ERKS0_(
+    const QPdf::ByteStream *other) {
+  return new QPdf::ByteStream(*other);
+}
+
+//  reads the data member QIODevice * QPdf::ByteStream::dev
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_4QPdf10ByteStream3dev(QPdf::ByteStream *self) {
+  return self->dev;
+}
+
+//  writes the data member QIODevice * QPdf::ByteStream::dev
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QPdf10ByteStream3dev(
+    QPdf::ByteStream *self,
+    QIODevice *value) {
+  self->dev = value;
+}
+
+//  reads the data member QByteArray QPdf::ByteStream::ba
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_4QPdf10ByteStream2ba(QPdf::ByteStream *self) {
+  return &self->ba;
+}
+
+//  writes the data member QByteArray QPdf::ByteStream::ba
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QPdf10ByteStream2ba(
+    QPdf::ByteStream *self,
+    const QByteArray *value) {
+  self->ba = *value;
+}
+
+//  reads the data member bool QPdf::ByteStream::fileBackingEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_4QPdf10ByteStream18fileBackingEnabled(
+    QPdf::ByteStream *self) {
+  return self->fileBackingEnabled;
+}
+
+//  writes the data member bool QPdf::ByteStream::fileBackingEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QPdf10ByteStream18fileBackingEnabled(
+    QPdf::ByteStream *self,
+    bool value) {
+  self->fileBackingEnabled = value;
+}
+
+//  reads the data member bool QPdf::ByteStream::fileBackingActive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_4QPdf10ByteStream17fileBackingActive(
+    QPdf::ByteStream *self) {
+  return self->fileBackingActive;
+}
+
+//  writes the data member bool QPdf::ByteStream::fileBackingActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QPdf10ByteStream17fileBackingActive(
+    QPdf::ByteStream *self,
+    bool value) {
+  self->fileBackingActive = value;
+}
+
+//  reads the data member bool QPdf::ByteStream::handleDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_4QPdf10ByteStream11handleDirty(QPdf::ByteStream *self) {
+  return self->handleDirty;
+}
+
+//  writes the data member bool QPdf::ByteStream::handleDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QPdf10ByteStream11handleDirty(
+    QPdf::ByteStream *self,
+    bool value) {
+  self->handleDirty = value;
+}
+
+#endif  // !defined(QT_NO_PDF)

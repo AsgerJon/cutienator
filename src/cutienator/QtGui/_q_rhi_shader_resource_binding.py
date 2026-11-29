@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   'uniformBuffer', 'uniformBufferWithDynamicOffset', 'sampledTexture',
   'sampledTextures', 'texture', 'sampler', 'imageLoad', 'imageStore',
   'imageLoadStore', 'bufferLoad', 'bufferStore', 'bufferLoadStore'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QRhiShaderResourceBinding that Python can read are attributes, 1 in all:
+  'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +69,7 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 21 functions Qt declares: 1 a template.
+  1 of the 22 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -138,9 +142,10 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QRhiShaderResourceBinding::Data that has a ritual
-    and that Python can call so far, 1 name in all: 'arraySize'. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    and that Python can call so far, 1 name in all: 'arraySize'. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiShaderResourceBinding::Data that Python can read are attributes, 1 in
+    all: 'binding'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -148,11 +153,18 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     - Qt's 'QRhiShaderResourceBinding::Data::~Data()': the destructor: Python
       removes its C++ QRhiShaderResourceBinding::Data by it, and has no other
       use for it.
+    - Qt's 'reads the data member QRhiShaderResourceBinding::StageFlags
+      QRhiShaderResourceBinding::Data::stage': gives the enum
+      'QRhiShaderResourceBinding::StageFlag', whose class cannot be named
+      here.
+    - Qt's 'reads the data member QRhiShaderResourceBinding::Type
+      QRhiShaderResourceBinding::Data::type': gives the enum
+      'QRhiShaderResourceBinding::Type', whose class cannot be named here.
 
     What has no ritual
     ------------------
 
-    1 of the 3 functions Qt declares: 1 a template.
+    1 of the 5 functions Qt declares: 1 a template.
 
     What to expect
     --------------
@@ -192,8 +204,10 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       -----------
 
       No function of Qt's QRhiShaderResourceBinding::Data::StorageBufferData
-      yet. None can be made from Python: one comes out of a function of
-      another class that gives one back.
+      yet. It can be made from Python, in 2 ways; see '__init__'. The data
+      members of Qt's QRhiShaderResourceBinding::Data::StorageBufferData that
+      Python can read are attributes, 3 in all: 'buf', 'offset', 'maybeSize';
+      see the section 'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -244,6 +258,16 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's
+      #  QRhiShaderResourceBinding::Data::StorageBufferData, each read and
+      #  written by rituals of its own. A member that is a value of a class
+      #  is read in place: what reading it gives stands for the member
+      #  itself, so a change made through it changes this object, as in C++.
+      #  One that cannot be changed has no function writing it, and writing
+      #  it is refused.
+      buf = Field()
+      offset = Field()
+      maybeSize = Field()
 
       #  Virtual Variables
 
@@ -251,9 +275,102 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      @buf.GET
+      def _getBuf(self) -> Optional[QRhiBuffer]:
+        """
+        Reads Qt's data member 'QRhiBuffer *
+        QRhiShaderResourceBinding::Data::StorageBufferData::buf'.
+        """
+        #  reads the data member QRhiBuffer *
+        #      QRhiShaderResourceBinding::Data::StorageBufferData::buf
+        address = self.uglySide.call(
+            'ritual_get_25QRhiShaderResourceBinding4Data17StorageBufferData'
+            '3buf',
+        )
+        from . import QRhiBuffer
+        return QRhiBuffer._cuteAt(address)
+
+      @offset.GET
+      def _getOffset(self) -> int:
+        """
+        Reads Qt's data member 'quint32
+        QRhiShaderResourceBinding::Data::StorageBufferData::offset'.
+        """
+        #  reads the data member quint32
+        #      QRhiShaderResourceBinding::Data::StorageBufferData::offset
+        return self.uglySide.call(
+            'ritual_get_25QRhiShaderResourceBinding4Data17StorageBufferData'
+            '6offset',
+        )
+
+      @maybeSize.GET
+      def _getMaybeSize(self) -> int:
+        """
+        Reads Qt's data member 'quint32
+        QRhiShaderResourceBinding::Data::StorageBufferData::maybeSize'.
+        """
+        #  reads the data member quint32
+        #      QRhiShaderResourceBinding::Data::StorageBufferData::maybeSize
+        return self.uglySide.call(
+            'ritual_get_25QRhiShaderResourceBinding4Data17StorageBufferData'
+            '9maybeSize',
+        )
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @buf.SET
+      def _setBuf(self, value: QRhiBuffer) -> None:
+        """
+        Writes Qt's data member 'QRhiBuffer *
+        QRhiShaderResourceBinding::Data::StorageBufferData::buf'. Anything
+        but what the member holds is refused with 'TypeException'.
+        """
+        from . import QRhiBuffer
+        if not isinstance(value, (QRhiBuffer, NoneType)):
+          raise TypeException('buf', value, QRhiBuffer, NoneType)
+        #  writes the data member QRhiBuffer *
+        #      QRhiShaderResourceBinding::Data::StorageBufferData::buf
+        self.uglySide.call(
+            'ritual_set_25QRhiShaderResourceBinding4Data17StorageBufferData'
+            '3buf',
+            self._addressOf(value),
+        )
+
+      @offset.SET
+      def _setOffset(self, value: int) -> None:
+        """
+        Writes Qt's data member 'quint32
+        QRhiShaderResourceBinding::Data::StorageBufferData::offset'. Anything
+        but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('offset', value, int)
+        #  writes the data member quint32
+        #      QRhiShaderResourceBinding::Data::StorageBufferData::offset
+        self.uglySide.call(
+            'ritual_set_25QRhiShaderResourceBinding4Data17StorageBufferData'
+            '6offset',
+            value,
+        )
+
+      @maybeSize.SET
+      def _setMaybeSize(self, value: int) -> None:
+        """
+        Writes Qt's data member 'quint32
+        QRhiShaderResourceBinding::Data::StorageBufferData::maybeSize'.
+        Anything but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('maybeSize', value, int)
+        #  writes the data member quint32
+        #      QRhiShaderResourceBinding::Data::StorageBufferData::maybeSize
+        self.uglySide.call(
+            'ritual_set_25QRhiShaderResourceBinding4Data17StorageBufferData'
+            '9maybeSize',
+            value,
+        )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,9 +380,73 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      def __copy__(self) -> StorageBufferData:
+        """
+        Gives a new QRhiShaderResourceBinding::Data::StorageBufferData made
+        by Qt's copy constructor: a C++
+        QRhiShaderResourceBinding::Data::StorageBufferData of its own, which
+        Python owns, holding what this one holds.
+        """
+        return QRhiShaderResourceBinding.Data.StorageBufferData(self)
+
+      def __deepcopy__(self, memo: dict) -> StorageBufferData:
+        """As '__copy__': C++ copies a QRhiShaderResourceBinding::Data::StorageBufferData whole."""
+        return QRhiShaderResourceBinding.Data.StorageBufferData(self)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @overload()
+      def __init__(self) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiShaderResourceBinding::Data::StorageBufferData::
+        StorageBufferData()', which is called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhishaderresourcebinding-data-storagebufferdata.html
+        """
+        #  QRhiShaderResourceBinding::Data::StorageBufferData::
+        #      StorageBufferData()
+        self._noteCreation(
+            QRhiShaderResourceBinding.Data.StorageBufferData, lambda: Rituals.call(
+                'ritual_ZN25QRhiShaderResourceBinding4Data17StorageBufferDa'
+                'taC1Ev',
+            ))
+
+      @overload(THIS)
+      def __init__(
+          self,
+          other: QRhiShaderResourceBinding.Data.StorageBufferData,
+      ) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiShaderResourceBinding::Data::StorageBufferData::
+        StorageBufferData(const
+        QRhiShaderResourceBinding::Data::StorageBufferData &other)', which is
+        called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhishaderresourcebinding-data-storagebufferdata.html
+
+        Parameters
+        ----------
+
+        other : QRhiShaderResourceBinding.Data.StorageBufferData
+          Passed on as a value: Qt reads the C++
+          QRhiShaderResourceBinding::Data::StorageBufferData, which stays
+          Python's own.
+        """
+        #  QRhiShaderResourceBinding::Data::StorageBufferData::
+        #      StorageBufferData(const
+        #      QRhiShaderResourceBinding::Data::StorageBufferData &other)
+        self._noteCreation(
+            QRhiShaderResourceBinding.Data.StorageBufferData, lambda: Rituals.call(
+                'ritual_ZN25QRhiShaderResourceBinding4Data17StorageBufferDa'
+                'taC1ERKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,8 +484,10 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       -----------
 
       No function of Qt's QRhiShaderResourceBinding::Data::StorageImageData
-      yet. None can be made from Python: one comes out of a function of
-      another class that gives one back.
+      yet. It can be made from Python, in 2 ways; see '__init__'. The data
+      members of Qt's QRhiShaderResourceBinding::Data::StorageImageData that
+      Python can read are attributes, 2 in all: 'tex', 'level'; see the
+      section 'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -354,6 +537,15 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's
+      #  QRhiShaderResourceBinding::Data::StorageImageData, each read and
+      #  written by rituals of its own. A member that is a value of a class
+      #  is read in place: what reading it gives stands for the member
+      #  itself, so a change made through it changes this object, as in C++.
+      #  One that cannot be changed has no function writing it, and writing
+      #  it is refused.
+      tex = Field()
+      level = Field()
 
       #  Virtual Variables
 
@@ -361,9 +553,72 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      @tex.GET
+      def _getTex(self) -> Optional[QRhiTexture]:
+        """
+        Reads Qt's data member 'QRhiTexture *
+        QRhiShaderResourceBinding::Data::StorageImageData::tex'.
+        """
+        #  reads the data member QRhiTexture *
+        #      QRhiShaderResourceBinding::Data::StorageImageData::tex
+        address = self.uglySide.call(
+            'ritual_get_25QRhiShaderResourceBinding4Data16StorageImageData3'
+            'tex',
+        )
+        from . import QRhiTexture
+        return QRhiTexture._cuteAt(address)
+
+      @level.GET
+      def _getLevel(self) -> int:
+        """
+        Reads Qt's data member 'int
+        QRhiShaderResourceBinding::Data::StorageImageData::level'.
+        """
+        #  reads the data member int
+        #      QRhiShaderResourceBinding::Data::StorageImageData::level
+        return self.uglySide.call(
+            'ritual_get_25QRhiShaderResourceBinding4Data16StorageImageData5'
+            'level',
+        )
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @tex.SET
+      def _setTex(self, value: QRhiTexture) -> None:
+        """
+        Writes Qt's data member 'QRhiTexture *
+        QRhiShaderResourceBinding::Data::StorageImageData::tex'. Anything but
+        what the member holds is refused with 'TypeException'.
+        """
+        from . import QRhiTexture
+        if not isinstance(value, (QRhiTexture, NoneType)):
+          raise TypeException('tex', value, QRhiTexture, NoneType)
+        #  writes the data member QRhiTexture *
+        #      QRhiShaderResourceBinding::Data::StorageImageData::tex
+        self.uglySide.call(
+            'ritual_set_25QRhiShaderResourceBinding4Data16StorageImageData3'
+            'tex',
+            self._addressOf(value),
+        )
+
+      @level.SET
+      def _setLevel(self, value: int) -> None:
+        """
+        Writes Qt's data member 'int
+        QRhiShaderResourceBinding::Data::StorageImageData::level'. Anything
+        but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('level', value, int)
+        #  writes the data member int
+        #      QRhiShaderResourceBinding::Data::StorageImageData::level
+        self.uglySide.call(
+            'ritual_set_25QRhiShaderResourceBinding4Data16StorageImageData5'
+            'level',
+            value,
+        )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,9 +628,72 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      def __copy__(self) -> StorageImageData:
+        """
+        Gives a new QRhiShaderResourceBinding::Data::StorageImageData made by
+        Qt's copy constructor: a C++
+        QRhiShaderResourceBinding::Data::StorageImageData of its own, which
+        Python owns, holding what this one holds.
+        """
+        return QRhiShaderResourceBinding.Data.StorageImageData(self)
+
+      def __deepcopy__(self, memo: dict) -> StorageImageData:
+        """As '__copy__': C++ copies a QRhiShaderResourceBinding::Data::StorageImageData whole."""
+        return QRhiShaderResourceBinding.Data.StorageImageData(self)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @overload()
+      def __init__(self) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiShaderResourceBinding::Data::StorageImageData::StorageImageData(
+        )', which is called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhishaderresourcebinding-data-storageimagedata.html
+        """
+        #  QRhiShaderResourceBinding::Data::StorageImageData::
+        #      StorageImageData()
+        self._noteCreation(
+            QRhiShaderResourceBinding.Data.StorageImageData, lambda: Rituals.call(
+                'ritual_ZN25QRhiShaderResourceBinding4Data16StorageImageDat'
+                'aC1Ev',
+            ))
+
+      @overload(THIS)
+      def __init__(
+          self,
+          other: QRhiShaderResourceBinding.Data.StorageImageData,
+      ) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiShaderResourceBinding::Data::StorageImageData::StorageImageData(
+        const QRhiShaderResourceBinding::Data::StorageImageData &other)',
+        which is called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhishaderresourcebinding-data-storageimagedata.html
+
+        Parameters
+        ----------
+
+        other : QRhiShaderResourceBinding.Data.StorageImageData
+          Passed on as a value: Qt reads the C++
+          QRhiShaderResourceBinding::Data::StorageImageData, which stays
+          Python's own.
+        """
+        #  QRhiShaderResourceBinding::Data::StorageImageData::
+        #      StorageImageData(const
+        #      QRhiShaderResourceBinding::Data::StorageImageData &other)
+        self._noteCreation(
+            QRhiShaderResourceBinding.Data.StorageImageData, lambda: Rituals.call(
+                'ritual_ZN25QRhiShaderResourceBinding4Data16StorageImageDat'
+                'aC1ERKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -414,9 +732,11 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       -----------
 
       No function of Qt's
-      QRhiShaderResourceBinding::Data::TextureAndOrSamplerData yet. None can
-      be made from Python: one comes out of a function of another class that
-      gives one back.
+      QRhiShaderResourceBinding::Data::TextureAndOrSamplerData yet. It can be
+      made from Python, in 2 ways; see '__init__'. The data members of Qt's
+      QRhiShaderResourceBinding::Data::TextureAndOrSamplerData that Python
+      can read are attributes, 1 in all: 'count'; see the section
+      'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -467,6 +787,14 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's
+      #  QRhiShaderResourceBinding::Data::TextureAndOrSamplerData, each read
+      #  and written by rituals of its own. A member that is a value of a
+      #  class is read in place: what reading it gives stands for the member
+      #  itself, so a change made through it changes this object, as in C++.
+      #  One that cannot be changed has no function writing it, and writing
+      #  it is refused.
+      count = Field()
 
       #  Virtual Variables
 
@@ -474,9 +802,41 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      @count.GET
+      def _getCount(self) -> int:
+        """
+        Reads Qt's data member 'int
+        QRhiShaderResourceBinding::Data::TextureAndOrSamplerData::count'.
+        """
+        #  reads the data member int
+        #      QRhiShaderResourceBinding::Data::TextureAndOrSamplerData::
+        #      count
+        return self.uglySide.call(
+            'ritual_get_25QRhiShaderResourceBinding4Data23TextureAndOrSampl'
+            'erData5count',
+        )
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @count.SET
+      def _setCount(self, value: int) -> None:
+        """
+        Writes Qt's data member 'int
+        QRhiShaderResourceBinding::Data::TextureAndOrSamplerData::count'.
+        Anything but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('count', value, int)
+        #  writes the data member int
+        #      QRhiShaderResourceBinding::Data::TextureAndOrSamplerData::
+        #      count
+        self.uglySide.call(
+            'ritual_set_25QRhiShaderResourceBinding4Data23TextureAndOrSampl'
+            'erData5count',
+            value,
+        )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -486,9 +846,74 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      def __copy__(self) -> TextureAndOrSamplerData:
+        """
+        Gives a new QRhiShaderResourceBinding::Data::TextureAndOrSamplerData
+        made by Qt's copy constructor: a C++
+        QRhiShaderResourceBinding::Data::TextureAndOrSamplerData of its own,
+        which Python owns, holding what this one holds.
+        """
+        return QRhiShaderResourceBinding.Data.TextureAndOrSamplerData(self)
+
+      def __deepcopy__(self, memo: dict) -> TextureAndOrSamplerData:
+        """As '__copy__': C++ copies a QRhiShaderResourceBinding::Data::TextureAndOrSamplerData whole."""
+        return QRhiShaderResourceBinding.Data.TextureAndOrSamplerData(self)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @overload()
+      def __init__(self) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiShaderResourceBinding::Data::TextureAndOrSamplerData::
+        TextureAndOrSamplerData()', which is called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhishaderresourcebinding-data-textureandorsamplerdata.html
+        """
+        #  QRhiShaderResourceBinding::Data::TextureAndOrSamplerData::
+        #      TextureAndOrSamplerData()
+        self._noteCreation(
+            QRhiShaderResourceBinding.Data.TextureAndOrSamplerData, lambda: Rituals.call(
+                'ritual_ZN25QRhiShaderResourceBinding4Data23TextureAndOrSam'
+                'plerDataC1Ev',
+            ))
+
+      @overload(THIS)
+      def __init__(
+          self,
+          other: QRhiShaderResourceBinding.Data.TextureAndOrSamplerData,
+      ) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiShaderResourceBinding::Data::TextureAndOrSamplerData::
+        TextureAndOrSamplerData(const
+        QRhiShaderResourceBinding::Data::TextureAndOrSamplerData &other)',
+        which is called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhishaderresourcebinding-data-textureandorsamplerdata.html
+
+        Parameters
+        ----------
+
+        other : QRhiShaderResourceBinding.Data.TextureAndOrSamplerData
+          Passed on as a value: Qt reads the C++
+          QRhiShaderResourceBinding::Data::TextureAndOrSamplerData, which
+          stays Python's own.
+        """
+        #  QRhiShaderResourceBinding::Data::TextureAndOrSamplerData::
+        #      TextureAndOrSamplerData(const
+        #      QRhiShaderResourceBinding::Data::TextureAndOrSamplerData
+        #      &other)
+        self._noteCreation(
+            QRhiShaderResourceBinding.Data.TextureAndOrSamplerData, lambda: Rituals.call(
+                'ritual_ZN25QRhiShaderResourceBinding4Data23TextureAndOrSam'
+                'plerDataC1ERKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -527,8 +952,10 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       -----------
 
       No function of Qt's QRhiShaderResourceBinding::Data::UniformBufferData
-      yet. None can be made from Python: one comes out of a function of
-      another class that gives one back.
+      yet. It can be made from Python, in 2 ways; see '__init__'. The data
+      members of Qt's QRhiShaderResourceBinding::Data::UniformBufferData that
+      Python can read are attributes, 4 in all: 'buf', 'offset', 'maybeSize',
+      'hasDynamicOffset'; see the section 'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -579,6 +1006,17 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's
+      #  QRhiShaderResourceBinding::Data::UniformBufferData, each read and
+      #  written by rituals of its own. A member that is a value of a class
+      #  is read in place: what reading it gives stands for the member
+      #  itself, so a change made through it changes this object, as in C++.
+      #  One that cannot be changed has no function writing it, and writing
+      #  it is refused.
+      buf = Field()
+      offset = Field()
+      maybeSize = Field()
+      hasDynamicOffset = Field()
 
       #  Virtual Variables
 
@@ -586,9 +1024,134 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      @buf.GET
+      def _getBuf(self) -> Optional[QRhiBuffer]:
+        """
+        Reads Qt's data member 'QRhiBuffer *
+        QRhiShaderResourceBinding::Data::UniformBufferData::buf'.
+        """
+        #  reads the data member QRhiBuffer *
+        #      QRhiShaderResourceBinding::Data::UniformBufferData::buf
+        address = self.uglySide.call(
+            'ritual_get_25QRhiShaderResourceBinding4Data17UniformBufferData'
+            '3buf',
+        )
+        from . import QRhiBuffer
+        return QRhiBuffer._cuteAt(address)
+
+      @offset.GET
+      def _getOffset(self) -> int:
+        """
+        Reads Qt's data member 'quint32
+        QRhiShaderResourceBinding::Data::UniformBufferData::offset'.
+        """
+        #  reads the data member quint32
+        #      QRhiShaderResourceBinding::Data::UniformBufferData::offset
+        return self.uglySide.call(
+            'ritual_get_25QRhiShaderResourceBinding4Data17UniformBufferData'
+            '6offset',
+        )
+
+      @maybeSize.GET
+      def _getMaybeSize(self) -> int:
+        """
+        Reads Qt's data member 'quint32
+        QRhiShaderResourceBinding::Data::UniformBufferData::maybeSize'.
+        """
+        #  reads the data member quint32
+        #      QRhiShaderResourceBinding::Data::UniformBufferData::maybeSize
+        return self.uglySide.call(
+            'ritual_get_25QRhiShaderResourceBinding4Data17UniformBufferData'
+            '9maybeSize',
+        )
+
+      @hasDynamicOffset.GET
+      def _getHasDynamicOffset(self) -> bool:
+        """
+        Reads Qt's data member 'bool
+        QRhiShaderResourceBinding::Data::UniformBufferData::hasDynamicOffset'.
+        """
+        #  reads the data member bool
+        #      QRhiShaderResourceBinding::Data::UniformBufferData::
+        #      hasDynamicOffset
+        return self.uglySide.call(
+            'ritual_get_25QRhiShaderResourceBinding4Data17UniformBufferData'
+            '16hasDynamicOffset',
+        )
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @buf.SET
+      def _setBuf(self, value: QRhiBuffer) -> None:
+        """
+        Writes Qt's data member 'QRhiBuffer *
+        QRhiShaderResourceBinding::Data::UniformBufferData::buf'. Anything
+        but what the member holds is refused with 'TypeException'.
+        """
+        from . import QRhiBuffer
+        if not isinstance(value, (QRhiBuffer, NoneType)):
+          raise TypeException('buf', value, QRhiBuffer, NoneType)
+        #  writes the data member QRhiBuffer *
+        #      QRhiShaderResourceBinding::Data::UniformBufferData::buf
+        self.uglySide.call(
+            'ritual_set_25QRhiShaderResourceBinding4Data17UniformBufferData'
+            '3buf',
+            self._addressOf(value),
+        )
+
+      @offset.SET
+      def _setOffset(self, value: int) -> None:
+        """
+        Writes Qt's data member 'quint32
+        QRhiShaderResourceBinding::Data::UniformBufferData::offset'. Anything
+        but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('offset', value, int)
+        #  writes the data member quint32
+        #      QRhiShaderResourceBinding::Data::UniformBufferData::offset
+        self.uglySide.call(
+            'ritual_set_25QRhiShaderResourceBinding4Data17UniformBufferData'
+            '6offset',
+            value,
+        )
+
+      @maybeSize.SET
+      def _setMaybeSize(self, value: int) -> None:
+        """
+        Writes Qt's data member 'quint32
+        QRhiShaderResourceBinding::Data::UniformBufferData::maybeSize'.
+        Anything but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('maybeSize', value, int)
+        #  writes the data member quint32
+        #      QRhiShaderResourceBinding::Data::UniformBufferData::maybeSize
+        self.uglySide.call(
+            'ritual_set_25QRhiShaderResourceBinding4Data17UniformBufferData'
+            '9maybeSize',
+            value,
+        )
+
+      @hasDynamicOffset.SET
+      def _setHasDynamicOffset(self, value: bool) -> None:
+        """
+        Writes Qt's data member 'bool
+        QRhiShaderResourceBinding::Data::UniformBufferData::hasDynamicOffset'.
+        Anything but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, bool):
+          raise TypeException('hasDynamicOffset', value, bool)
+        #  writes the data member bool
+        #      QRhiShaderResourceBinding::Data::UniformBufferData::
+        #      hasDynamicOffset
+        self.uglySide.call(
+            'ritual_set_25QRhiShaderResourceBinding4Data17UniformBufferData'
+            '16hasDynamicOffset',
+            value,
+        )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -598,9 +1161,73 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
       #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      def __copy__(self) -> UniformBufferData:
+        """
+        Gives a new QRhiShaderResourceBinding::Data::UniformBufferData made
+        by Qt's copy constructor: a C++
+        QRhiShaderResourceBinding::Data::UniformBufferData of its own, which
+        Python owns, holding what this one holds.
+        """
+        return QRhiShaderResourceBinding.Data.UniformBufferData(self)
+
+      def __deepcopy__(self, memo: dict) -> UniformBufferData:
+        """As '__copy__': C++ copies a QRhiShaderResourceBinding::Data::UniformBufferData whole."""
+        return QRhiShaderResourceBinding.Data.UniformBufferData(self)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @overload()
+      def __init__(self) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiShaderResourceBinding::Data::UniformBufferData::
+        UniformBufferData()', which is called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhishaderresourcebinding-data-uniformbufferdata.html
+        """
+        #  QRhiShaderResourceBinding::Data::UniformBufferData::
+        #      UniformBufferData()
+        self._noteCreation(
+            QRhiShaderResourceBinding.Data.UniformBufferData, lambda: Rituals.call(
+                'ritual_ZN25QRhiShaderResourceBinding4Data17UniformBufferDa'
+                'taC1Ev',
+            ))
+
+      @overload(THIS)
+      def __init__(
+          self,
+          other: QRhiShaderResourceBinding.Data.UniformBufferData,
+      ) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiShaderResourceBinding::Data::UniformBufferData::
+        UniformBufferData(const
+        QRhiShaderResourceBinding::Data::UniformBufferData &other)', which is
+        called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhishaderresourcebinding-data-uniformbufferdata.html
+
+        Parameters
+        ----------
+
+        other : QRhiShaderResourceBinding.Data.UniformBufferData
+          Passed on as a value: Qt reads the C++
+          QRhiShaderResourceBinding::Data::UniformBufferData, which stays
+          Python's own.
+        """
+        #  QRhiShaderResourceBinding::Data::UniformBufferData::
+        #      UniformBufferData(const
+        #      QRhiShaderResourceBinding::Data::UniformBufferData &other)
+        self._noteCreation(
+            QRhiShaderResourceBinding.Data.UniformBufferData, lambda: Rituals.call(
+                'ritual_ZN25QRhiShaderResourceBinding4Data17UniformBufferDa'
+                'taC1ERKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -644,12 +1271,29 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiShaderResourceBinding::Data, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    binding = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @binding.GET
+    def _getBinding(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiShaderResourceBinding::Data::binding'.
+      """
+      #  reads the data member int QRhiShaderResourceBinding::Data::binding
+      return self.uglySide.call(
+          'ritual_get_25QRhiShaderResourceBinding4Data7binding',
+      )
 
     def arraySize(self) -> int:
       """
@@ -667,6 +1311,19 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @binding.SET
+    def _setBinding(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiShaderResourceBinding::Data::binding'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('binding', value, int)
+      #  writes the data member int QRhiShaderResourceBinding::Data::binding
+      self.uglySide.call(
+          'ritual_set_25QRhiShaderResourceBinding4Data7binding', value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -675,9 +1332,63 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Data:
+      """
+      Gives a new QRhiShaderResourceBinding::Data made by Qt's copy
+      constructor: a C++ QRhiShaderResourceBinding::Data of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QRhiShaderResourceBinding.Data(self)
+
+    def __deepcopy__(self, memo: dict) -> Data:
+      """As '__copy__': C++ copies a QRhiShaderResourceBinding::Data whole."""
+      return QRhiShaderResourceBinding.Data(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiShaderResourceBinding::Data::Data()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhishaderresourcebinding-data.html#Data
+      """
+      #  QRhiShaderResourceBinding::Data::Data()
+      self._noteCreation(
+          QRhiShaderResourceBinding.Data, lambda: Rituals.call(
+              'ritual_ZN25QRhiShaderResourceBinding4DataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiShaderResourceBinding.Data) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiShaderResourceBinding::Data::Data(const
+      QRhiShaderResourceBinding::Data &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhishaderresourcebinding-data.html#Data
+
+      Parameters
+      ----------
+
+      other : QRhiShaderResourceBinding.Data
+        Passed on as a value: Qt reads the C++
+        QRhiShaderResourceBinding::Data, which stays Python's own.
+      """
+      #  QRhiShaderResourceBinding::Data::Data(const
+      #      QRhiShaderResourceBinding::Data &other)
+      self._noteCreation(
+          QRhiShaderResourceBinding.Data, lambda: Rituals.call(
+              'ritual_ZN25QRhiShaderResourceBinding4DataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -724,9 +1435,10 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QRhiShaderResourceBinding::TextureAndSampler yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    No function of Qt's QRhiShaderResourceBinding::TextureAndSampler yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QRhiShaderResourceBinding::TextureAndSampler that Python can read
+    are attributes, 2 in all: 'tex', 'sampler'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -776,6 +1488,14 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiShaderResourceBinding::TextureAndSampler,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    tex = Field()
+    sampler = Field()
 
     #  Virtual Variables
 
@@ -783,9 +1503,73 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @tex.GET
+    def _getTex(self) -> Optional[QRhiTexture]:
+      """
+      Reads Qt's data member 'QRhiTexture *
+      QRhiShaderResourceBinding::TextureAndSampler::tex'.
+      """
+      #  reads the data member QRhiTexture *
+      #      QRhiShaderResourceBinding::TextureAndSampler::tex
+      address = self.uglySide.call(
+          'ritual_get_25QRhiShaderResourceBinding17TextureAndSampler3tex',
+      )
+      from . import QRhiTexture
+      return QRhiTexture._cuteAt(address)
+
+    @sampler.GET
+    def _getSampler(self) -> Optional[QRhiSampler]:
+      """
+      Reads Qt's data member 'QRhiSampler *
+      QRhiShaderResourceBinding::TextureAndSampler::sampler'.
+      """
+      #  reads the data member QRhiSampler *
+      #      QRhiShaderResourceBinding::TextureAndSampler::sampler
+      address = self.uglySide.call(
+          'ritual_get_25QRhiShaderResourceBinding17TextureAndSampler7sample'
+          'r',
+      )
+      from . import QRhiSampler
+      return QRhiSampler._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @tex.SET
+    def _setTex(self, value: QRhiTexture) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture *
+      QRhiShaderResourceBinding::TextureAndSampler::tex'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QRhiTexture
+      if not isinstance(value, (QRhiTexture, NoneType)):
+        raise TypeException('tex', value, QRhiTexture, NoneType)
+      #  writes the data member QRhiTexture *
+      #      QRhiShaderResourceBinding::TextureAndSampler::tex
+      self.uglySide.call(
+          'ritual_set_25QRhiShaderResourceBinding17TextureAndSampler3tex',
+          self._addressOf(value),
+      )
+
+    @sampler.SET
+    def _setSampler(self, value: QRhiSampler) -> None:
+      """
+      Writes Qt's data member 'QRhiSampler *
+      QRhiShaderResourceBinding::TextureAndSampler::sampler'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import QRhiSampler
+      if not isinstance(value, (QRhiSampler, NoneType)):
+        raise TypeException('sampler', value, QRhiSampler, NoneType)
+      #  writes the data member QRhiSampler *
+      #      QRhiShaderResourceBinding::TextureAndSampler::sampler
+      self.uglySide.call(
+          'ritual_set_25QRhiShaderResourceBinding17TextureAndSampler7sample'
+          'r',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -795,9 +1579,68 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TextureAndSampler:
+      """
+      Gives a new QRhiShaderResourceBinding::TextureAndSampler made by Qt's
+      copy constructor: a C++ QRhiShaderResourceBinding::TextureAndSampler of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QRhiShaderResourceBinding.TextureAndSampler(self)
+
+    def __deepcopy__(self, memo: dict) -> TextureAndSampler:
+      """As '__copy__': C++ copies a QRhiShaderResourceBinding::TextureAndSampler whole."""
+      return QRhiShaderResourceBinding.TextureAndSampler(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiShaderResourceBinding::TextureAndSampler::TextureAndSampler()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhishaderresourcebinding-textureandsampler.html
+      """
+      #  QRhiShaderResourceBinding::TextureAndSampler::TextureAndSampler()
+      self._noteCreation(
+          QRhiShaderResourceBinding.TextureAndSampler, lambda: Rituals.call(
+              'ritual_ZN25QRhiShaderResourceBinding17TextureAndSamplerC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QRhiShaderResourceBinding.TextureAndSampler,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiShaderResourceBinding::TextureAndSampler::TextureAndSampler(const
+      QRhiShaderResourceBinding::TextureAndSampler &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhishaderresourcebinding-textureandsampler.html
+
+      Parameters
+      ----------
+
+      other : QRhiShaderResourceBinding.TextureAndSampler
+        Passed on as a value: Qt reads the C++
+        QRhiShaderResourceBinding::TextureAndSampler, which stays Python's
+        own.
+      """
+      #  QRhiShaderResourceBinding::TextureAndSampler::TextureAndSampler(
+      #      const QRhiShaderResourceBinding::TextureAndSampler &other)
+      self._noteCreation(
+          QRhiShaderResourceBinding.TextureAndSampler, lambda: Rituals.call(
+              'ritual_ZN25QRhiShaderResourceBinding17TextureAndSamplerC1ERK'
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1630,12 +2473,30 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiShaderResourceBinding, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Data:
+    """
+    Reads Qt's data member 'QRhiShaderResourceBinding::Data
+    QRhiShaderResourceBinding::d' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QRhiShaderResourceBinding. It keeps this object alive while it is held.
+    """
+    #  reads the data member Data QRhiShaderResourceBinding::d
+    address = self.uglySide.call('ritual_get_25QRhiShaderResourceBinding1d')
+    return QRhiShaderResourceBinding.Data._cuteInside(address, self)
 
   @overload(THIS)
   def isLayoutCompatible(self, other: QRhiShaderResourceBinding) -> bool:
@@ -1664,6 +2525,20 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: Data) -> None:
+    """
+    Writes Qt's data member 'QRhiShaderResourceBinding::Data
+    QRhiShaderResourceBinding::d'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiShaderResourceBinding.Data):
+      raise TypeException('d', value, QRhiShaderResourceBinding.Data)
+    #  writes the data member Data QRhiShaderResourceBinding::d
+    self.uglySide.call(
+        'ritual_set_25QRhiShaderResourceBinding1d', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1671,6 +2546,18 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRhiShaderResourceBinding:
+    """
+    Gives a new QRhiShaderResourceBinding made by Qt's copy constructor: a
+    C++ QRhiShaderResourceBinding of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QRhiShaderResourceBinding(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiShaderResourceBinding:
+    """As '__copy__': C++ copies a QRhiShaderResourceBinding whole."""
+    return QRhiShaderResourceBinding(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1689,6 +2576,29 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  QRhiShaderResourceBinding::QRhiShaderResourceBinding()
     self._noteCreation(QRhiShaderResourceBinding, lambda: Rituals.call(
         'ritual_ZN25QRhiShaderResourceBindingC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiShaderResourceBinding) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiShaderResourceBinding::QRhiShaderResourceBinding(const
+    QRhiShaderResourceBinding &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhishaderresourcebinding.html
+
+    Parameters
+    ----------
+
+    other : QRhiShaderResourceBinding
+      Passed on as a value: Qt reads the C++ QRhiShaderResourceBinding, which
+      stays Python's own.
+    """
+    #  QRhiShaderResourceBinding::QRhiShaderResourceBinding(const
+    #      QRhiShaderResourceBinding &other)
+    self._noteCreation(QRhiShaderResourceBinding, lambda: Rituals.call(
+        'ritual_ZN25QRhiShaderResourceBindingC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

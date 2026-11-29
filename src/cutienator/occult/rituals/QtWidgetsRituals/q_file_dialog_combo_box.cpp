@@ -420,3 +420,58 @@ void ritual_own_ZN19QFileDialogComboBox10paintEventEP11QPaintEvent(
 
 #endif  // QT_CONFIG(filedialog)
 #endif  // QT_CONFIG(filedialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(filedialog)
+#if QT_CONFIG(filedialog)
+
+//  reads the data member QUrlModel * QFileDialogComboBox::urlModel
+extern "C" Q_DECL_EXPORT
+QUrlModel *ritual_get_19QFileDialogComboBox8urlModel(
+    QFileDialogComboBox *self) {
+  return self->urlModel;
+}
+
+//  writes the data member QUrlModel * QFileDialogComboBox::urlModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileDialogComboBox8urlModel(
+    QFileDialogComboBox *self,
+    QUrlModel *value) {
+  self->urlModel = value;
+}
+
+//  reads the data member QFileDialogPrivate * QFileDialogComboBox::d_ptr
+extern "C" Q_DECL_EXPORT
+QFileDialogPrivate *ritual_get_19QFileDialogComboBox5d_ptr(
+    QFileDialogComboBox *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QFileDialogPrivate * QFileDialogComboBox::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileDialogComboBox5d_ptr(
+    QFileDialogComboBox *self,
+    QFileDialogPrivate *value) {
+  self->d_ptr = value;
+}
+
+//  reads the data member QStringList QFileDialogComboBox::m_history
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_19QFileDialogComboBox9m_history(
+    QFileDialogComboBox *self) {
+  return &self->m_history;
+}
+
+//  writes the data member QStringList QFileDialogComboBox::m_history
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileDialogComboBox9m_history(
+    QFileDialogComboBox *self,
+    const QList<QString> *value) {
+  self->m_history = *value;
+}
+
+#endif  // QT_CONFIG(filedialog)
+#endif  // QT_CONFIG(filedialog)

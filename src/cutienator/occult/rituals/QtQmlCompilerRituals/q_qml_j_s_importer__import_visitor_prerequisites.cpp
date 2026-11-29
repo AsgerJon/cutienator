@@ -33,3 +33,66 @@ void ritual_ZN14QQmlJSImporter26ImportVisitorPrerequisitesD1Ev(
     QQmlJSImporter::ImportVisitorPrerequisites *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSImporter::ImportVisitorPrerequisites::ImportVisitorPrerequisites(co
+//      nst QQmlJSImporter::ImportVisitorPrerequisites &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSImporter::ImportVisitorPrerequisites *ritual_ZN14QQmlJSImporter26ImportVisitorPrerequisitesC1ERKS0_(
+    const QQmlJSImporter::ImportVisitorPrerequisites *other) {
+  return new QQmlJSImporter::ImportVisitorPrerequisites(*other);
+}
+
+//  reads the data member QQmlJSLogger *
+//      QQmlJSImporter::ImportVisitorPrerequisites::m_logger
+extern "C" Q_DECL_EXPORT
+QQmlJSLogger *ritual_get_14QQmlJSImporter26ImportVisitorPrerequisites8m_logger(
+    QQmlJSImporter::ImportVisitorPrerequisites *self) {
+  return self->m_logger;
+}
+
+//  writes the data member QQmlJSLogger *
+//      QQmlJSImporter::ImportVisitorPrerequisites::m_logger
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSImporter26ImportVisitorPrerequisites8m_logger(
+    QQmlJSImporter::ImportVisitorPrerequisites *self,
+    QQmlJSLogger *value) {
+  self->m_logger = value;
+}
+
+//  reads the data member QString
+//      QQmlJSImporter::ImportVisitorPrerequisites::m_implicitImportDirectory
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QQmlJSImporter26ImportVisitorPrerequisites25m_implicitImportDirectory(
+    QQmlJSImporter::ImportVisitorPrerequisites *self) {
+  return new QString(self->m_implicitImportDirectory);
+}
+
+//  writes the data member QString
+//      QQmlJSImporter::ImportVisitorPrerequisites::m_implicitImportDirectory
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSImporter26ImportVisitorPrerequisites25m_implicitImportDirectory(
+    QQmlJSImporter::ImportVisitorPrerequisites *self,
+    const QString *value) {
+  self->m_implicitImportDirectory = *value;
+}
+
+//  reads the data member QStringList
+//      QQmlJSImporter::ImportVisitorPrerequisites::m_qmldirFiles
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_14QQmlJSImporter26ImportVisitorPrerequisites13m_qmldirFiles(
+    QQmlJSImporter::ImportVisitorPrerequisites *self) {
+  return &self->m_qmldirFiles;
+}
+
+//  writes the data member QStringList
+//      QQmlJSImporter::ImportVisitorPrerequisites::m_qmldirFiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSImporter26ImportVisitorPrerequisites13m_qmldirFiles(
+    QQmlJSImporter::ImportVisitorPrerequisites *self,
+    const QList<QString> *value) {
+  self->m_qmldirFiles = *value;
+}

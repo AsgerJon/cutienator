@@ -662,3 +662,19 @@ const char16_t *ritual_own_ZNK15QJalaliCalendar15localeMonthDataEv(
 
 #endif  // QT_CONFIG(jalalicalendar)
 #endif  // QT_CONFIG(jalalicalendar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(jalalicalendar)
+#if QT_CONFIG(jalalicalendar)
+
+//  QJalaliCalendar::QJalaliCalendar()
+extern "C" Q_DECL_EXPORT
+QJalaliCalendar *ritual_ZN15QJalaliCalendarC1Ev() {
+  return new CuteQJalaliCalendar();
+}
+
+#endif  // QT_CONFIG(jalalicalendar)
+#endif  // QT_CONFIG(jalalicalendar)

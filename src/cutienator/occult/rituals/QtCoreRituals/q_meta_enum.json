@@ -44,6 +44,9 @@
     "ritual_ZN9QMetaEnum8fromTypeIN2Qt9DayOfWeekEEES_v": ["address"],
     "ritual_ZN9QMetaEnum8fromTypeIN2Qt10CheckStateEEES_v": ["address"],
     "ritual_ZN9QMetaEnum8fromTypeIN2Qt15CaseSensitivityEEES_v": ["address"],
-    "ritual_ZN9QMetaEnum8fromTypeIN2Qt14ConnectionTypeEEES_v": ["address"]
+    "ritual_ZN9QMetaEnum8fromTypeIN2Qt14ConnectionTypeEEES_v": ["address"],
+    "ritual_ZN9QMetaEnumC1ERKS_": ["address", "address"],
+    "ritual_get_9QMetaEnum4mobj": ["address", "address"],
+    "ritual_set_9QMetaEnum4mobj": ["nothing", "address", "address"]
   }
 }

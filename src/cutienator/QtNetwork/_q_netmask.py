@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,8 +46,9 @@ class QNetmask(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QNetmask that has a ritual and that Python can call
   so far, 5 names in all: 'setAddress', 'address', 'prefixLength',
-  'setPrefixLength', '__eq__'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setPrefixLength', '__eq__'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QNetmask that Python can read are
+  attributes, 1 in all: 'length'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +90,26 @@ class QNetmask(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNetmask, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  length = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @length.GET
+  def _getLength(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QNetmask::length'.
+    """
+    #  reads the data member quint8 QNetmask::length
+    return self.uglySide.call('ritual_get_8QNetmask6length')
 
   @overload(QAbstractSocket.NetworkLayerProtocol)
   def address(
@@ -139,6 +156,17 @@ class QNetmask(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @length.SET
+  def _setLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QNetmask::length'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('length', value, int)
+    #  writes the data member quint8 QNetmask::length
+    self.uglySide.call('ritual_set_8QNetmask6length', value)
 
   @overload(QHostAddress)
   def setAddress(self, address: QHostAddress) -> bool:
@@ -198,6 +226,17 @@ class QNetmask(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNetmask:
+    """
+    Gives a new QNetmask made by Qt's copy constructor: a C++ QNetmask of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QNetmask(self)
+
+  def __deepcopy__(self, memo: dict) -> QNetmask:
+    """As '__copy__': C++ copies a QNetmask whole."""
+    return QNetmask(self)
+
   @overload(THIS)
   def __eq__(self, n2: QNetmask) -> bool:
     """
@@ -242,6 +281,26 @@ class QNetmask(CuteMixin, metaclass=MetaCute):
     #  QNetmask::QNetmask()
     self._noteCreation(QNetmask, lambda: Rituals.call(
         'ritual_ZN8QNetmaskC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QNetmask) -> None:
+    """
+    Notes what was given, for Qt's 'QNetmask::QNetmask(const QNetmask
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnetmask.html#QNetmask
+
+    Parameters
+    ----------
+
+    other : QNetmask
+      Passed on as a value: Qt reads the C++ QNetmask, which stays Python's
+      own.
+    """
+    #  QNetmask::QNetmask(const QNetmask &other)
+    self._noteCreation(QNetmask, lambda: Rituals.call(
+        'ritual_ZN8QNetmaskC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

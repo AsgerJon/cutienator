@@ -10,6 +10,27 @@
     ],
     "ritual_ZN22QGuiApplicationPrivate15TabletPointDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QGuiApplicationPrivate15TabletPointDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QGuiApplicationPrivate15TabletPointData8deviceId": [
+      "long long", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate15TabletPointData8deviceId": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_22QGuiApplicationPrivate15TabletPointData5state": [
+      "int", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate15TabletPointData5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QGuiApplicationPrivate15TabletPointData6target": [
+      "address", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate15TabletPointData6target": [
+      "nothing", "address", "address"
     ]
   }
 }

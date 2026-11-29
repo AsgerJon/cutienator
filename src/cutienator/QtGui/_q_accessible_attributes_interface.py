@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
+from ..QtCore import QList
 from . import QAccessible
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -29,9 +30,9 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAccessibleAttributesInterface that has a ritual and
-  that Python can call so far, 1 name in all: 'attributeValue'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  that Python can call so far, 2 names in all: 'attributeKeys',
+  'attributeValue'. None can be made from Python: one comes out of a function
+  of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -39,9 +40,6 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
   - Qt's 'QAccessibleAttributesInterface::~QAccessibleAttributesInterface()':
     the destructor: Python never removes a C++
     QAccessibleAttributesInterface.
-  - Qt's 'QList<QAccessible::Attribute>
-    QAccessibleAttributesInterface::attributeKeys() const': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -62,7 +60,7 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QAccessibleAttributesInterface.
   - Each name of Qt's QAccessibleAttributesInterface that has no cute
-    function yet, '__init__', 'attributeKeys', holds a function that raises
+    function yet, '__init__', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -121,6 +119,28 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def attributeKeys(self) -> QList[QAccessible.Attribute]:
+    """
+    Calls Qt's 'QList<QAccessible::Attribute>
+    QAccessibleAttributesInterface::attributeKeys() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleattributesinterface.html#attributeKeys
+
+    Returns
+    -------
+
+    QList[QAccessible.Attribute]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAccessible::Attribute>
+    #      QAccessibleAttributesInterface::attributeKeys() const
+    address = self._callAs(
+        'QAccessibleAttributesInterface',
+        'ritual_ZNK30QAccessibleAttributesInterface13attributeKeysEv',
+    )
+    return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)
   def attributeValue(self, key: QAccessible.Attribute) -> QVariant:
@@ -204,16 +224,3 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def attributeKeys(*__, **_) -> Never:
-    """
-    Qt's 'QList<QAccessible::Attribute>
-    QAccessibleAttributesInterface::attributeKeys() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAccessibleAttributesInterface.attributeKeys' has no cute "
-        "function yet. Qt's 'QList<QAccessible::Attribute> "
-        "QAccessibleAttributesInterface::attributeKeys() const': gives a "
-        "type Python has no way to take yet.")

@@ -19,7 +19,8 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
-from ..QtCore import QRunnable
+from ..occult import Rituals
+from ..QtCore import QList, QRunnable
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,9 +44,8 @@ class RunnableInterface(QRunnable):
 
   Every function of Qt's Qt3DCore::RunnableInterface that has a ritual and
   that Python can call so far, 8 names in all: 'isRequired', 'run', 'id',
-  'setId', 'setReserved', 'reserved', 'setPooler', 'type'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'setId', 'setReserved', 'reserved', 'setPooler', 'type'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -267,6 +267,21 @@ class RunnableInterface(QRunnable):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::RunnableInterface::RunnableInterface()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-runnableinterface.html#RunnableInterface
+    """
+    #  Qt3DCore::RunnableInterface::RunnableInterface()
+    self._noteCreation(RunnableInterface, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore17RunnableInterfaceC1Ev',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -317,3 +332,17 @@ class RunnableInterface(QRunnable):
     return self.uglySide.call(
         'ritual_ZN8Qt3DCore17RunnableInterface8reservedEv',
     )
+
+
+#  Qt's 'QList<Qt3DCore::RunnableInterface *>': the list of
+#  Qt3DCore::RunnableInterface, which 'QList[RunnableInterface]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  Qt3DCore::RunnableInterface.
+QList.createKind(
+    RunnableInterface, 'address',
+    make='ritual_list_make_Qt3DCore__RunnableInterface_ptr',
+    add='ritual_list_add_Qt3DCore__RunnableInterface_ptr',
+    size='ritual_list_size_Qt3DCore__RunnableInterface_ptr',
+    at='ritual_list_at_Qt3DCore__RunnableInterface_ptr',
+    drop='ritual_list_drop_Qt3DCore__RunnableInterface_ptr',
+)

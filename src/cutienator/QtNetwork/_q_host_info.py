@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
   'setAddresses', 'error', 'setError', 'errorString', 'setErrorString',
   'setLookupId', 'lookupId', 'lookupHost', 'abortHostLookup', 'fromName',
   'localHostName', 'localDomainName', 'clearCache', 'd_func'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's QHostInfo
+  that Python can read are attributes, 1 in all: 'd_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -245,12 +249,28 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHostInfo, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QHostInfoPrivate]:
+    """
+    Reads Qt's data member 'QHostInfoPrivate * QHostInfo::d_ptr'.
+    """
+    #  reads the data member QHostInfoPrivate * QHostInfo::d_ptr
+    address = self.uglySide.call('ritual_get_9QHostInfo5d_ptr')
+    from . import QHostInfoPrivate
+    return QHostInfoPrivate._cuteAt(address)
 
   def hostName(self) -> str:
     """
@@ -330,6 +350,18 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QHostInfoPrivate) -> None:
+    """
+    Writes Qt's data member 'QHostInfoPrivate * QHostInfo::d_ptr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QHostInfoPrivate
+    if not isinstance(value, (QHostInfoPrivate, NoneType)):
+      raise TypeException('d_ptr', value, QHostInfoPrivate, NoneType)
+    #  writes the data member QHostInfoPrivate * QHostInfo::d_ptr
+    self.uglySide.call('ritual_set_9QHostInfo5d_ptr', self._addressOf(value))
 
   @overload(str)
   def setHostName(self, name: str) -> None:
@@ -428,6 +460,17 @@ class QHostInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHostInfo:
+    """
+    Gives a new QHostInfo made by Qt's copy constructor: a C++ QHostInfo of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QHostInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QHostInfo:
+    """As '__copy__': C++ copies a QHostInfo whole."""
+    return QHostInfo(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

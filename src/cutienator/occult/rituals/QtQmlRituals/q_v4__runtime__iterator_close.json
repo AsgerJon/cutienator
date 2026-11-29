@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime13IteratorClose4callEPNS_15ExecutionEngineERKNS_5ValueE": [
       "unsigned long long", "address", "address"
     ],
-    "ritual_ZN3QV47Runtime13IteratorCloseD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime13IteratorCloseD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime13IteratorCloseC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime13IteratorCloseC1ERKS1_": ["address", "address"]
   }
 }

@@ -5,6 +5,52 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN22QSerialPortInfoPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN22QSerialPortInfoPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN22QSerialPortInfoPrivateC1Ev": ["address"],
+    "ritual_ZN22QSerialPortInfoPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_22QSerialPortInfoPrivate8portName": ["text", "address"],
+    "ritual_set_22QSerialPortInfoPrivate8portName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QSerialPortInfoPrivate6device": ["text", "address"],
+    "ritual_set_22QSerialPortInfoPrivate6device": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QSerialPortInfoPrivate11description": ["text", "address"],
+    "ritual_set_22QSerialPortInfoPrivate11description": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QSerialPortInfoPrivate12manufacturer": ["text", "address"],
+    "ritual_set_22QSerialPortInfoPrivate12manufacturer": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QSerialPortInfoPrivate12serialNumber": ["text", "address"],
+    "ritual_set_22QSerialPortInfoPrivate12serialNumber": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QSerialPortInfoPrivate16vendorIdentifier": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_22QSerialPortInfoPrivate16vendorIdentifier": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_22QSerialPortInfoPrivate17productIdentifier": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_22QSerialPortInfoPrivate17productIdentifier": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_22QSerialPortInfoPrivate19hasVendorIdentifier": [
+      "bool", "address"
+    ],
+    "ritual_set_22QSerialPortInfoPrivate19hasVendorIdentifier": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QSerialPortInfoPrivate20hasProductIdentifier": [
+      "bool", "address"
+    ],
+    "ritual_set_22QSerialPortInfoPrivate20hasProductIdentifier": [
+      "nothing", "address", "bool"
+    ]
   }
 }

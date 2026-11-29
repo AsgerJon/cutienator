@@ -29,6 +29,30 @@
     "ritual_ZN23QBackingStoreRhiSupport15apiToRhiBackendEN30QPlatformBackingStoreRhiConfig3ApiE": [
       "int", "int"
     ],
-    "ritual_ZNK23QBackingStoreRhiSupport3rhiEv": ["address", "address"]
+    "ritual_ZNK23QBackingStoreRhiSupport3rhiEv": ["address", "address"],
+    "ritual_ZN23QBackingStoreRhiSupportC1Ev": ["address"],
+    "ritual_ZN23QBackingStoreRhiSupportC1ERKS_": ["address", "address"],
+    "ritual_get_23QBackingStoreRhiSupport8m_format": ["address", "address"],
+    "ritual_set_23QBackingStoreRhiSupport8m_format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QBackingStoreRhiSupport8m_window": ["address", "address"],
+    "ritual_set_23QBackingStoreRhiSupport8m_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QBackingStoreRhiSupport8m_config": ["address", "address"],
+    "ritual_set_23QBackingStoreRhiSupport8m_config": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QBackingStoreRhiSupport5m_rhi": ["address", "address"],
+    "ritual_set_23QBackingStoreRhiSupport5m_rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QBackingStoreRhiSupport23m_openGLFallbackSurface": [
+      "address", "address"
+    ],
+    "ritual_set_23QBackingStoreRhiSupport23m_openGLFallbackSurface": [
+      "nothing", "address", "address"
+    ]
   }
 }

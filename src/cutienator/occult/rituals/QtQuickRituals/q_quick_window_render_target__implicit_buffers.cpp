@@ -95,3 +95,72 @@ void ritual_ZN24QQuickWindowRenderTarget15ImplicitBuffersD1Ev(
     QQuickWindowRenderTarget::ImplicitBuffers *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickWindowRenderTarget::ImplicitBuffers::ImplicitBuffers()
+extern "C" Q_DECL_EXPORT
+QQuickWindowRenderTarget::ImplicitBuffers *ritual_ZN24QQuickWindowRenderTarget15ImplicitBuffersC1Ev() {
+  return new QQuickWindowRenderTarget::ImplicitBuffers();
+}
+
+//  QQuickWindowRenderTarget::ImplicitBuffers::ImplicitBuffers(const
+//      QQuickWindowRenderTarget::ImplicitBuffers &other)
+extern "C" Q_DECL_EXPORT
+QQuickWindowRenderTarget::ImplicitBuffers *ritual_ZN24QQuickWindowRenderTarget15ImplicitBuffersC1ERKS0_(
+    const QQuickWindowRenderTarget::ImplicitBuffers *other) {
+  return new QQuickWindowRenderTarget::ImplicitBuffers(*other);
+}
+
+//  reads the data member QRhiRenderBuffer *
+//      QQuickWindowRenderTarget::ImplicitBuffers::depthStencil
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_24QQuickWindowRenderTarget15ImplicitBuffers12depthStencil(
+    QQuickWindowRenderTarget::ImplicitBuffers *self) {
+  return self->depthStencil;
+}
+
+//  writes the data member QRhiRenderBuffer *
+//      QQuickWindowRenderTarget::ImplicitBuffers::depthStencil
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickWindowRenderTarget15ImplicitBuffers12depthStencil(
+    QQuickWindowRenderTarget::ImplicitBuffers *self,
+    QRhiRenderBuffer *value) {
+  self->depthStencil = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QQuickWindowRenderTarget::ImplicitBuffers::depthStencilTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_24QQuickWindowRenderTarget15ImplicitBuffers19depthStencilTexture(
+    QQuickWindowRenderTarget::ImplicitBuffers *self) {
+  return self->depthStencilTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QQuickWindowRenderTarget::ImplicitBuffers::depthStencilTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickWindowRenderTarget15ImplicitBuffers19depthStencilTexture(
+    QQuickWindowRenderTarget::ImplicitBuffers *self,
+    QRhiTexture *value) {
+  self->depthStencilTexture = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QQuickWindowRenderTarget::ImplicitBuffers::multisampleTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_24QQuickWindowRenderTarget15ImplicitBuffers18multisampleTexture(
+    QQuickWindowRenderTarget::ImplicitBuffers *self) {
+  return self->multisampleTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QQuickWindowRenderTarget::ImplicitBuffers::multisampleTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickWindowRenderTarget15ImplicitBuffers18multisampleTexture(
+    QQuickWindowRenderTarget::ImplicitBuffers *self,
+    QRhiTexture *value) {
+  self->multisampleTexture = value;
+}

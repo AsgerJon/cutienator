@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QConeGeometryForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QConeGeometryForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QConeGeometryForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QConeGeometryForeign yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class QConeGeometryForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,9 +105,59 @@ class QConeGeometryForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QConeGeometryForeign:
+    """
+    Gives a new QConeGeometryForeign made by Qt's copy constructor: a C++
+    QConeGeometryForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QConeGeometryForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QConeGeometryForeign:
+    """As '__copy__': C++ copies a QConeGeometryForeign whole."""
+    return QConeGeometryForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QConeGeometryForeign::QConeGeometryForeign()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qconegeometryforeign.html#QConeGeometryForeign
+    """
+    #  QConeGeometryForeign::QConeGeometryForeign()
+    self._noteCreation(QConeGeometryForeign, lambda: Rituals.call(
+        'ritual_ZN20QConeGeometryForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QConeGeometryForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QConeGeometryForeign::QConeGeometryForeign(const QConeGeometryForeign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qconegeometryforeign.html#QConeGeometryForeign
+
+    Parameters
+    ----------
+
+    other : QConeGeometryForeign
+      Passed on as a value: Qt reads the C++ QConeGeometryForeign, which
+      stays Python's own.
+    """
+    #  QConeGeometryForeign::QConeGeometryForeign(const QConeGeometryForeign
+    #      &other)
+    self._noteCreation(QConeGeometryForeign, lambda: Rituals.call(
+        'ritual_ZN20QConeGeometryForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

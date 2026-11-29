@@ -97,3 +97,51 @@ QModelRoleDataSpan * ritual_ZN18QModelRoleDataSpanC1I5QListI14QModelRoleDataELb1
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  QModelRoleDataSpan::QModelRoleDataSpan(const QModelRoleDataSpan &other)
+extern "C" Q_DECL_EXPORT
+QModelRoleDataSpan *ritual_ZN18QModelRoleDataSpanC1ERKS_(
+    const QModelRoleDataSpan *other) {
+  return new QModelRoleDataSpan(*other);
+}
+
+//  reads the data member QModelRoleData *
+//      QModelRoleDataSpan::m_modelRoleData
+extern "C" Q_DECL_EXPORT
+QModelRoleData *ritual_get_18QModelRoleDataSpan15m_modelRoleData(
+    QModelRoleDataSpan *self) {
+  return self->m_modelRoleData;
+}
+
+//  writes the data member QModelRoleData *
+//      QModelRoleDataSpan::m_modelRoleData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QModelRoleDataSpan15m_modelRoleData(
+    QModelRoleDataSpan *self,
+    QModelRoleData *value) {
+  self->m_modelRoleData = value;
+}
+
+//  reads the data member qsizetype QModelRoleDataSpan::m_len
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_18QModelRoleDataSpan5m_len(QModelRoleDataSpan *self) {
+  return self->m_len;
+}
+
+//  writes the data member qsizetype QModelRoleDataSpan::m_len
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QModelRoleDataSpan5m_len(
+    QModelRoleDataSpan *self,
+    qsizetype value) {
+  self->m_len = value;
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

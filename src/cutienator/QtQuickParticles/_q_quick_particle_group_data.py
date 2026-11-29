@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -50,7 +54,10 @@ class QQuickParticleGroupData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickParticleGroupData that has a ritual and that
   Python can call so far, 9 names in all: 'size', 'isActive', 'name',
   'setSize', 'recycle', 'initList', 'kill', 'newDatum', 'prepareRecycler'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QQuickParticleGroupData that Python can read are attributes, 6 in all:
+  'index', 'data', 'dataHeap', 'm_size', 'm_system',
+  'm_latestAliveParticles'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +102,100 @@ class QQuickParticleGroupData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickParticleGroupData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  index = Field()
+  data = Field()
+  dataHeap = Field()
+  m_size = Field()
+  m_system = Field()
+  m_latestAliveParticles = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'QQuickParticleGroupData::ID
+    QQuickParticleGroupData::index'.
+    """
+    #  reads the data member const ID QQuickParticleGroupData::index
+    return self.uglySide.call('ritual_get_23QQuickParticleGroupData5index')
+
+  @data.GET
+  def _getData(self) -> QList[QQuickParticleData]:
+    """
+    Reads Qt's data member 'QList<QQuickParticleData *>
+    QQuickParticleGroupData::data' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickParticleGroupData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickParticleData *>
+    #      QQuickParticleGroupData::data
+    address = self.uglySide.call('ritual_get_23QQuickParticleGroupData4data')
+    from . import QQuickParticleData
+    return QList[QQuickParticleData]._cuteInside(address, self)
+
+  @dataHeap.GET
+  def _getDataHeap(self) -> QQuickParticleDataHeap:
+    """
+    Reads Qt's data member 'QQuickParticleDataHeap
+    QQuickParticleGroupData::dataHeap' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickParticleGroupData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuickParticleDataHeap
+    #      QQuickParticleGroupData::dataHeap
+    address = self.uglySide.call(
+        'ritual_get_23QQuickParticleGroupData8dataHeap',
+    )
+    from . import QQuickParticleDataHeap
+    return QQuickParticleDataHeap._cuteInside(address, self)
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticleGroupData::m_size'.
+    """
+    #  reads the data member int QQuickParticleGroupData::m_size
+    return self.uglySide.call('ritual_get_23QQuickParticleGroupData6m_size')
+
+  @m_system.GET
+  def _getM_system(self) -> Optional[QQuickParticleSystem]:
+    """
+    Reads Qt's data member 'QQuickParticleSystem *
+    QQuickParticleGroupData::m_system'.
+    """
+    #  reads the data member QQuickParticleSystem *
+    #      QQuickParticleGroupData::m_system
+    address = self.uglySide.call(
+        'ritual_get_23QQuickParticleGroupData8m_system',
+    )
+    from . import QQuickParticleSystem
+    return QQuickParticleSystem._cuteAt(address)
+
+  @m_latestAliveParticles.GET
+  def _getM_latestAliveParticles(self) -> QList[QQuickParticleData]:
+    """
+    Reads Qt's data member 'QList<QQuickParticleData *>
+    QQuickParticleGroupData::m_latestAliveParticles' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickParticleGroupData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickParticleData *>
+    #      QQuickParticleGroupData::m_latestAliveParticles
+    address = self.uglySide.call(
+        'ritual_get_23QQuickParticleGroupData22m_latestAliveParticles',
+    )
+    from . import QQuickParticleData
+    return QList[QQuickParticleData]._cuteInside(address, self)
 
   def size(self) -> int:
     """
@@ -130,6 +225,92 @@ class QQuickParticleGroupData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @data.SET
+  def _setData(self, value: QList[QQuickParticleData]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickParticleData *>
+    QQuickParticleGroupData::data'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleData
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickParticleData](value)
+    if not isinstance(value, QList[QQuickParticleData]):
+      raise TypeException('data', value, QList[QQuickParticleData])
+    #  writes the data member QList<QQuickParticleData *>
+    #      QQuickParticleGroupData::data
+    self.uglySide.call(
+        'ritual_set_23QQuickParticleGroupData4data', self._valueOf(value),
+    )
+
+  @dataHeap.SET
+  def _setDataHeap(self, value: QQuickParticleDataHeap) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleDataHeap
+    QQuickParticleGroupData::dataHeap'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleDataHeap
+    if not isinstance(value, QQuickParticleDataHeap):
+      raise TypeException('dataHeap', value, QQuickParticleDataHeap)
+    #  writes the data member QQuickParticleDataHeap
+    #      QQuickParticleGroupData::dataHeap
+    self.uglySide.call(
+        'ritual_set_23QQuickParticleGroupData8dataHeap',
+        self._valueOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticleGroupData::m_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_size', value, int)
+    #  writes the data member int QQuickParticleGroupData::m_size
+    self.uglySide.call('ritual_set_23QQuickParticleGroupData6m_size', value)
+
+  @m_system.SET
+  def _setM_system(self, value: QQuickParticleSystem) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleSystem *
+    QQuickParticleGroupData::m_system'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleSystem
+    if not isinstance(value, (QQuickParticleSystem, NoneType)):
+      raise TypeException('m_system', value, QQuickParticleSystem, NoneType)
+    #  writes the data member QQuickParticleSystem *
+    #      QQuickParticleGroupData::m_system
+    self.uglySide.call(
+        'ritual_set_23QQuickParticleGroupData8m_system',
+        self._addressOf(value),
+    )
+
+  @m_latestAliveParticles.SET
+  def _setM_latestAliveParticles(
+      self,
+      value: QList[QQuickParticleData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickParticleData *>
+    QQuickParticleGroupData::m_latestAliveParticles'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuickParticleData
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickParticleData](value)
+    if not isinstance(value, QList[QQuickParticleData]):
+      raise TypeException(
+          'm_latestAliveParticles', value, QList[QQuickParticleData])
+    #  writes the data member QList<QQuickParticleData *>
+    #      QQuickParticleGroupData::m_latestAliveParticles
+    self.uglySide.call(
+        'ritual_set_23QQuickParticleGroupData22m_latestAliveParticles',
+        self._valueOf(value),
+    )
+
   @overload(int)
   def setSize(self, newSize: int) -> None:
     """
@@ -156,6 +337,18 @@ class QQuickParticleGroupData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickParticleGroupData:
+    """
+    Gives a new QQuickParticleGroupData made by Qt's copy constructor: a C++
+    QQuickParticleGroupData of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickParticleGroupData(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickParticleGroupData:
+    """As '__copy__': C++ copies a QQuickParticleGroupData whole."""
+    return QQuickParticleGroupData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,6 +381,29 @@ class QQuickParticleGroupData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN23QQuickParticleGroupDataC1ERK7QStringP20QQuickParticleSy'
         'stem',
         name, self._addressOf(sys),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickParticleGroupData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickParticleGroupData::QQuickParticleGroupData(const
+    QQuickParticleGroupData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickparticlegroupdata.html
+
+    Parameters
+    ----------
+
+    other : QQuickParticleGroupData
+      Passed on as a value: Qt reads the C++ QQuickParticleGroupData, which
+      stays Python's own.
+    """
+    #  QQuickParticleGroupData::QQuickParticleGroupData(const
+    #      QQuickParticleGroupData &other)
+    self._noteCreation(QQuickParticleGroupData, lambda: Rituals.call(
+        'ritual_ZN23QQuickParticleGroupDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

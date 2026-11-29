@@ -263,3 +263,23 @@ void ritual_ZN16QLoggingRegistry21defaultCategoryFilterEP16QLoggingCategory(
     QLoggingCategory *category) {
   QLoggingRegistry::defaultCategoryFilter(category);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QLoggingCategory::CategoryFilter
+//      QLoggingRegistry::categoryFilter
+extern "C" Q_DECL_EXPORT
+void *ritual_get_16QLoggingRegistry14categoryFilter(QLoggingRegistry *self) {
+  return reinterpret_cast<void *>(self->categoryFilter);
+}
+
+//  writes the data member QLoggingCategory::CategoryFilter
+//      QLoggingRegistry::categoryFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLoggingRegistry14categoryFilter(
+    QLoggingRegistry *self,
+    void *value) {
+  self->categoryFilter = reinterpret_cast<QLoggingCategory::CategoryFilter>(value);
+}

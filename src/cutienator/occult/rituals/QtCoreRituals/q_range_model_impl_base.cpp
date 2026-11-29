@@ -461,3 +461,28 @@ void ritual_drop_QRangeModelImplBase__QScopedValueRollback_bool(
 
 #endif  // !defined(Q_QDOC)
 #endif  // QT_CONFIG(rangemodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(rangemodel)
+#if !defined(Q_QDOC)
+
+//  reads the data member QRangeModel * QRangeModelImplBase::m_rangeModel
+extern "C" Q_DECL_EXPORT
+QRangeModel *ritual_get_19QRangeModelImplBase12m_rangeModel(
+    QRangeModelImplBase *self) {
+  return self->m_rangeModel;
+}
+
+//  writes the data member QRangeModel * QRangeModelImplBase::m_rangeModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QRangeModelImplBase12m_rangeModel(
+    QRangeModelImplBase *self,
+    QRangeModel *value) {
+  self->m_rangeModel = value;
+}
+
+#endif  // !defined(Q_QDOC)
+#endif  // QT_CONFIG(rangemodel)

@@ -141,6 +141,91 @@
     ],
     "ritual_drop_QQmlJSMetaProperty__QSharedPointer_const_QQmlJSScope": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN18QQmlJSMetaPropertyC1ERKS_": ["address", "address"],
+    "ritual_get_18QQmlJSMetaProperty14m_propertyName": ["text", "address"],
+    "ritual_set_18QQmlJSMetaProperty14m_propertyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QQmlJSMetaProperty10m_typeName": ["text", "address"],
+    "ritual_set_18QQmlJSMetaProperty10m_typeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QQmlJSMetaProperty6m_read": ["text", "address"],
+    "ritual_set_18QQmlJSMetaProperty6m_read": ["nothing", "address", "text"],
+    "ritual_get_18QQmlJSMetaProperty7m_write": ["text", "address"],
+    "ritual_set_18QQmlJSMetaProperty7m_write": ["nothing", "address", "text"],
+    "ritual_get_18QQmlJSMetaProperty7m_reset": ["text", "address"],
+    "ritual_set_18QQmlJSMetaProperty7m_reset": ["nothing", "address", "text"],
+    "ritual_get_18QQmlJSMetaProperty10m_bindable": ["text", "address"],
+    "ritual_set_18QQmlJSMetaProperty10m_bindable": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QQmlJSMetaProperty8m_notify": ["text", "address"],
+    "ritual_set_18QQmlJSMetaProperty8m_notify": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QQmlJSMetaProperty14m_privateClass": ["text", "address"],
+    "ritual_set_18QQmlJSMetaProperty14m_privateClass": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QQmlJSMetaProperty11m_aliasExpr": ["text", "address"],
+    "ritual_set_18QQmlJSMetaProperty11m_aliasExpr": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QQmlJSMetaProperty17m_aliasTargetName": ["text", "address"],
+    "ritual_set_18QQmlJSMetaProperty17m_aliasTargetName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QQmlJSMetaProperty16m_sourceLocation": [
+      "address", "address"
+    ],
+    "ritual_set_18QQmlJSMetaProperty16m_sourceLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlJSMetaProperty13m_annotations": ["address", "address"],
+    "ritual_set_18QQmlJSMetaProperty13m_annotations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlJSMetaProperty8m_isList": ["bool", "address"],
+    "ritual_set_18QQmlJSMetaProperty8m_isList": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQmlJSMetaProperty12m_isWritable": ["bool", "address"],
+    "ritual_set_18QQmlJSMetaProperty12m_isWritable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQmlJSMetaProperty11m_isPointer": ["bool", "address"],
+    "ritual_set_18QQmlJSMetaProperty11m_isPointer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQmlJSMetaProperty16m_isTypeConstant": ["bool", "address"],
+    "ritual_set_18QQmlJSMetaProperty16m_isTypeConstant": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQmlJSMetaProperty9m_isFinal": ["bool", "address"],
+    "ritual_set_18QQmlJSMetaProperty9m_isFinal": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQmlJSMetaProperty11m_isVirtual": ["bool", "address"],
+    "ritual_set_18QQmlJSMetaProperty11m_isVirtual": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQmlJSMetaProperty12m_isOverride": ["bool", "address"],
+    "ritual_set_18QQmlJSMetaProperty12m_isOverride": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQmlJSMetaProperty20m_isPropertyConstant": [
+      "bool", "address"
+    ],
+    "ritual_set_18QQmlJSMetaProperty20m_isPropertyConstant": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQmlJSMetaProperty10m_revision": ["int", "address"],
+    "ritual_set_18QQmlJSMetaProperty10m_revision": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQmlJSMetaProperty7m_index": ["int", "address"],
+    "ritual_set_18QQmlJSMetaProperty7m_index": ["nothing", "address", "int"]
   }
 }

@@ -7,6 +7,48 @@
   "sigils": {
     "ritual_ZN10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetailsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetailsC1Ev": [
+      "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetailsC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails8cameraId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails8cameraId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails14viewportNodeId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails14viewportNodeId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails8viewport": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails8viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails4area": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails4area": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails7surface": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails7surface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails13layersFilters": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails13layersFilters": [
+      "nothing", "address", "address"
     ]
   }
 }

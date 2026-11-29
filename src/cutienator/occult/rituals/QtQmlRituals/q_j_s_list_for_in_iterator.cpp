@@ -35,3 +35,51 @@ void ritual_ZN20QJSListForInIterator4initI16QQmlListPropertyI7QObjectEPS2_EEvRK7
     const CuteQJSListOfObject *list) {
   self->init<QQmlListProperty<QObject>, QObject *>(*list);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QJSListForInIterator::QJSListForInIterator()
+extern "C" Q_DECL_EXPORT
+QJSListForInIterator *ritual_ZN20QJSListForInIteratorC1Ev() {
+  return new QJSListForInIterator();
+}
+
+//  QJSListForInIterator::QJSListForInIterator(const QJSListForInIterator
+//      &other)
+extern "C" Q_DECL_EXPORT
+QJSListForInIterator *ritual_ZN20QJSListForInIteratorC1ERKS_(
+    const QJSListForInIterator *other) {
+  return new QJSListForInIterator(*other);
+}
+
+//  reads the data member qsizetype QJSListForInIterator::m_index
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QJSListForInIterator7m_index(
+    QJSListForInIterator *self) {
+  return self->m_index;
+}
+
+//  writes the data member qsizetype QJSListForInIterator::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QJSListForInIterator7m_index(
+    QJSListForInIterator *self,
+    qsizetype value) {
+  self->m_index = value;
+}
+
+//  reads the data member qsizetype QJSListForInIterator::m_size
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QJSListForInIterator6m_size(
+    QJSListForInIterator *self) {
+  return self->m_size;
+}
+
+//  writes the data member qsizetype QJSListForInIterator::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QJSListForInIterator6m_size(
+    QJSListForInIterator *self,
+    qsizetype value) {
+  self->m_size = value;
+}

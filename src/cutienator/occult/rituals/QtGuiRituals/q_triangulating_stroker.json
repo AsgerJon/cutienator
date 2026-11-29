@@ -42,6 +42,68 @@
     ],
     "ritual_ZN21QTriangulatingStroker18endCapOrJoinClosedEPKdS1_bb": [
       "nothing", "address", "address", "address", "bool", "bool"
+    ],
+    "ritual_get_21QTriangulatingStroker4m_cx": ["float", "address"],
+    "ritual_set_21QTriangulatingStroker4m_cx": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_21QTriangulatingStroker4m_cy": ["float", "address"],
+    "ritual_set_21QTriangulatingStroker4m_cy": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_21QTriangulatingStroker5m_nvx": ["float", "address"],
+    "ritual_set_21QTriangulatingStroker5m_nvx": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_21QTriangulatingStroker5m_nvy": ["float", "address"],
+    "ritual_set_21QTriangulatingStroker5m_nvy": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_21QTriangulatingStroker7m_width": ["float", "address"],
+    "ritual_set_21QTriangulatingStroker7m_width": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_21QTriangulatingStroker13m_miter_limit": [
+      "double", "address"
+    ],
+    "ritual_set_21QTriangulatingStroker13m_miter_limit": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QTriangulatingStroker11m_roundness": ["int", "address"],
+    "ritual_set_21QTriangulatingStroker11m_roundness": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTriangulatingStroker11m_sin_theta": ["double", "address"],
+    "ritual_set_21QTriangulatingStroker11m_sin_theta": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QTriangulatingStroker11m_cos_theta": ["double", "address"],
+    "ritual_set_21QTriangulatingStroker11m_cos_theta": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QTriangulatingStroker11m_inv_scale": ["double", "address"],
+    "ritual_set_21QTriangulatingStroker11m_inv_scale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QTriangulatingStroker15m_curvyness_mul": [
+      "float", "address"
+    ],
+    "ritual_set_21QTriangulatingStroker15m_curvyness_mul": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_21QTriangulatingStroker15m_curvyness_add": [
+      "float", "address"
+    ],
+    "ritual_set_21QTriangulatingStroker15m_curvyness_add": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_21QTriangulatingStroker12m_join_style": ["int", "address"],
+    "ritual_set_21QTriangulatingStroker12m_join_style": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTriangulatingStroker11m_cap_style": ["int", "address"],
+    "ritual_set_21QTriangulatingStroker11m_cap_style": [
+      "nothing", "address", "int"
     ]
   }
 }

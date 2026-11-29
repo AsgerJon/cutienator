@@ -124,6 +124,15 @@
     "ritual_drop_QWaylandXdgToplevel__QList_QWaylandXdgToplevel_State": [
       "nothing", "address"
     ],
-    "ritual_drop_QWaylandXdgToplevel__QList_int": ["nothing", "address"]
+    "ritual_drop_QWaylandXdgToplevel__QList_int": ["nothing", "address"],
+    "ritual_list_make_QWaylandXdgToplevel__State": ["address"],
+    "ritual_list_add_QWaylandXdgToplevel__State": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_list_size_QWaylandXdgToplevel__State": ["long long", "address"],
+    "ritual_list_at_QWaylandXdgToplevel__State": [
+      "unsigned int", "address", "long long"
+    ],
+    "ritual_list_drop_QWaylandXdgToplevel__State": ["nothing", "address"]
   }
 }

@@ -51,6 +51,60 @@
     "ritual_ZNK15QMqttConnection22findActiveSubscriptionERK16QMqttTopicFilter": [
       "address", "address", "address"
     ],
-    "ritual_take_QMqttConnection": ["bool", "address", "chars", "address"]
+    "ritual_take_QMqttConnection": ["bool", "address", "chars", "address"],
+    "ritual_get_15QMqttConnection15m_transportType": ["int", "address"],
+    "ritual_set_15QMqttConnection15m_transportType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QMqttConnection16m_transportIsSet": ["bool", "address"],
+    "ritual_set_15QMqttConnection16m_transportIsSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMqttConnection20m_connectedTransport": ["bool", "address"],
+    "ritual_set_15QMqttConnection20m_connectedTransport": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QMqttConnection15m_clientPrivate": ["address", "address"],
+    "ritual_set_15QMqttConnection15m_clientPrivate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMqttConnection18m_sslConfiguration": [
+      "address", "address"
+    ],
+    "ritual_set_15QMqttConnection18m_sslConfiguration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMqttConnection12m_readBuffer": ["address", "address"],
+    "ritual_set_15QMqttConnection12m_readBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMqttConnection14m_readPosition": ["int", "address"],
+    "ritual_set_15QMqttConnection14m_readPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QMqttConnection13m_missingData": ["long long", "address"],
+    "ritual_set_15QMqttConnection13m_missingData": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_15QMqttConnection15m_currentPacket": ["int", "address"],
+    "ritual_set_15QMqttConnection15m_currentPacket": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QMqttConnection15m_internalState": ["int", "address"],
+    "ritual_set_15QMqttConnection15m_internalState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QMqttConnection13m_pingTimeout": ["int", "address"],
+    "ritual_set_15QMqttConnection13m_pingTimeout": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QMqttConnection16m_receiveAliases": ["address", "address"],
+    "ritual_set_15QMqttConnection16m_receiveAliases": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMqttConnection16m_publishAliases": ["address", "address"],
+    "ritual_set_15QMqttConnection16m_publishAliases": [
+      "nothing", "address", "address"
+    ]
   }
 }

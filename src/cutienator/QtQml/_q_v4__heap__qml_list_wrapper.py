@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QV4
@@ -50,7 +52,9 @@ class QmlListWrapper(QV4.Heap.Object):
   Every function of Qt's QV4::Heap::QmlListWrapper that has a ritual and that
   Python can call so far, 5 names in all: 'init', 'destroy', 'object',
   'propertyType', 'elementType'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QV4::Heap::QmlListWrapper that Python can read are attributes, 1 in
+  all: 'm_propertyType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,8 +71,9 @@ class QmlListWrapper(QV4.Heap.Object):
   What has no ritual
   ------------------
 
-  1 of the 9 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  2 of the 10 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here; 1 Qt's library has no name for it, and its code in
+  Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -82,8 +87,8 @@ class QmlListWrapper(QV4.Heap.Object):
     is as in C++.
   - Python never removes the C++ QV4::Heap::QmlListWrapper.
   - Each name of Qt's QV4::Heap::QmlListWrapper that has no cute function
-    yet, 'property', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    yet, '__init__', 'property', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,12 +108,31 @@ class QmlListWrapper(QV4.Heap.Object):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::QmlListWrapper, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_propertyType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_propertyType.GET
+  def _getM_propertyType(self) -> Optional[QtPrivate.QMetaTypeInterface]:
+    """
+    Reads Qt's data member 'const QtPrivate::QMetaTypeInterface *
+    QV4::Heap::QmlListWrapper::m_propertyType'.
+    """
+    #  reads the data member const QtPrivate::QMetaTypeInterface *
+    #      QV4::Heap::QmlListWrapper::m_propertyType
+    address = self.uglySide.call(
+        'ritual_get_3QV44Heap14QmlListWrapper14m_propertyType',
+    )
+    return QtPrivate.QMetaTypeInterface._cuteAt(address)
 
   def object(self) -> Optional[QObject]:
     """
@@ -175,6 +199,23 @@ class QmlListWrapper(QV4.Heap.Object):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_propertyType.SET
+  def _setM_propertyType(self, value: QtPrivate.QMetaTypeInterface) -> None:
+    """
+    Writes Qt's data member 'const QtPrivate::QMetaTypeInterface *
+    QV4::Heap::QmlListWrapper::m_propertyType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtPrivate.QMetaTypeInterface, NoneType)):
+      raise TypeException(
+          'm_propertyType', value, QtPrivate.QMetaTypeInterface, NoneType)
+    #  writes the data member const QtPrivate::QMetaTypeInterface *
+    #      QV4::Heap::QmlListWrapper::m_propertyType
+    self.uglySide.call(
+        'ritual_set_3QV44Heap14QmlListWrapper14m_propertyType',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +227,19 @@ class QmlListWrapper(QV4.Heap.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::QmlListWrapper::QmlListWrapper()': the compiler refuses
+    its ritual as it would be written here: call to deleted function
+    'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.QmlListWrapper.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::QmlListWrapper::QmlListWrapper()': the compiler "
+        "refuses its ritual as it would be written here: call to deleted "
+        "function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

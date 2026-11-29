@@ -345,6 +345,11 @@
     "ritual_list_drop_QLatin1String": ["nothing", "address"],
     "ritual_drop_QLatin1String__QLatin1String_const_reverse_iterator": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN13QLatin1StringC1ERKS_": ["address", "address"],
+    "ritual_get_13QLatin1String6m_size": ["long long", "address"],
+    "ritual_set_13QLatin1String6m_size": ["nothing", "address", "long long"],
+    "ritual_get_13QLatin1String6m_data": ["chars", "address"],
+    "ritual_set_13QLatin1String6m_data": ["nothing", "address", "chars"]
   }
 }

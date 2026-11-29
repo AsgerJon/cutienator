@@ -1425,3 +1425,75 @@ bool ritual_own_ZN29QSGSoftwareThreadedRenderLoop5eventEP6QEvent(
 }
 
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(thread)
+
+//  reads the data member QSGSoftwareContext *
+//      QSGSoftwareThreadedRenderLoop::m_sg
+extern "C" Q_DECL_EXPORT
+QSGSoftwareContext *ritual_get_29QSGSoftwareThreadedRenderLoop4m_sg(
+    QSGSoftwareThreadedRenderLoop *self) {
+  return self->m_sg;
+}
+
+//  writes the data member QSGSoftwareContext *
+//      QSGSoftwareThreadedRenderLoop::m_sg
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGSoftwareThreadedRenderLoop4m_sg(
+    QSGSoftwareThreadedRenderLoop *self,
+    QSGSoftwareContext *value) {
+  self->m_sg = value;
+}
+
+//  reads the data member QAnimationDriver *
+//      QSGSoftwareThreadedRenderLoop::m_anim
+extern "C" Q_DECL_EXPORT
+QAnimationDriver *ritual_get_29QSGSoftwareThreadedRenderLoop6m_anim(
+    QSGSoftwareThreadedRenderLoop *self) {
+  return self->m_anim;
+}
+
+//  writes the data member QAnimationDriver *
+//      QSGSoftwareThreadedRenderLoop::m_anim
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGSoftwareThreadedRenderLoop6m_anim(
+    QSGSoftwareThreadedRenderLoop *self,
+    QAnimationDriver *value) {
+  self->m_anim = value;
+}
+
+//  reads the data member int QSGSoftwareThreadedRenderLoop::animationTimer
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QSGSoftwareThreadedRenderLoop14animationTimer(
+    QSGSoftwareThreadedRenderLoop *self) {
+  return self->animationTimer;
+}
+
+//  writes the data member int QSGSoftwareThreadedRenderLoop::animationTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGSoftwareThreadedRenderLoop14animationTimer(
+    QSGSoftwareThreadedRenderLoop *self,
+    int value) {
+  self->animationTimer = value;
+}
+
+//  reads the data member bool QSGSoftwareThreadedRenderLoop::lockedForSync
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QSGSoftwareThreadedRenderLoop13lockedForSync(
+    QSGSoftwareThreadedRenderLoop *self) {
+  return self->lockedForSync;
+}
+
+//  writes the data member bool QSGSoftwareThreadedRenderLoop::lockedForSync
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGSoftwareThreadedRenderLoop13lockedForSync(
+    QSGSoftwareThreadedRenderLoop *self,
+    bool value) {
+  self->lockedForSync = value;
+}
+
+#endif  // QT_CONFIG(thread)

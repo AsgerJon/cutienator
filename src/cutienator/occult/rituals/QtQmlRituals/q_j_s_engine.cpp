@@ -938,3 +938,21 @@ QString * ritual_ZN9QJSEngine11coerceValueI8QVariant7QStringEET0_RKT_(
     const QVariant *from) {
   return new QString(self->coerceValue<QVariant, QString>(*from));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QV4::ExecutionEngine * QJSEngine::m_v4Engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_9QJSEngine10m_v4Engine(QJSEngine *self) {
+  return self->m_v4Engine;
+}
+
+//  writes the data member QV4::ExecutionEngine * QJSEngine::m_v4Engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QJSEngine10m_v4Engine(
+    QJSEngine *self,
+    QV4::ExecutionEngine *value) {
+  self->m_v4Engine = value;
+}

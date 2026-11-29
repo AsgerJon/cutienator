@@ -141,6 +141,50 @@
     ],
     "ritual_own_ZN15QQuickItemLayer21itemVisibilityChangedEP10QQuickItem": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_15QQuickItemLayer6m_item": ["address", "address"],
+    "ritual_set_15QQuickItemLayer6m_item": ["nothing", "address", "address"],
+    "ritual_get_15QQuickItemLayer9m_enabled": ["bool", "address"],
+    "ritual_set_15QQuickItemLayer9m_enabled": ["nothing", "address", "bool"],
+    "ritual_get_15QQuickItemLayer8m_mipmap": ["bool", "address"],
+    "ritual_set_15QQuickItemLayer8m_mipmap": ["nothing", "address", "bool"],
+    "ritual_get_15QQuickItemLayer8m_smooth": ["bool", "address"],
+    "ritual_set_15QQuickItemLayer8m_smooth": ["nothing", "address", "bool"],
+    "ritual_get_15QQuickItemLayer6m_live": ["bool", "address"],
+    "ritual_set_15QQuickItemLayer6m_live": ["nothing", "address", "bool"],
+    "ritual_get_15QQuickItemLayer19m_componentComplete": ["bool", "address"],
+    "ritual_set_15QQuickItemLayer19m_componentComplete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQuickItemLayer10m_wrapMode": ["int", "address"],
+    "ritual_set_15QQuickItemLayer10m_wrapMode": ["nothing", "address", "int"],
+    "ritual_get_15QQuickItemLayer8m_format": ["int", "address"],
+    "ritual_set_15QQuickItemLayer8m_format": ["nothing", "address", "int"],
+    "ritual_get_15QQuickItemLayer6m_size": ["address", "address"],
+    "ritual_set_15QQuickItemLayer6m_size": ["nothing", "address", "address"],
+    "ritual_get_15QQuickItemLayer12m_sourceRect": ["address", "address"],
+    "ritual_set_15QQuickItemLayer12m_sourceRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickItemLayer6m_name": ["address", "address"],
+    "ritual_set_15QQuickItemLayer6m_name": ["nothing", "address", "address"],
+    "ritual_get_15QQuickItemLayer17m_effectComponent": ["address", "address"],
+    "ritual_set_15QQuickItemLayer17m_effectComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickItemLayer8m_effect": ["address", "address"],
+    "ritual_set_15QQuickItemLayer8m_effect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickItemLayer14m_effectSource": ["address", "address"],
+    "ritual_set_15QQuickItemLayer14m_effectSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuickItemLayer18m_textureMirroring": ["int", "address"],
+    "ritual_set_15QQuickItemLayer18m_textureMirroring": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuickItemLayer9m_samples": ["int", "address"],
+    "ritual_set_15QQuickItemLayer9m_samples": ["nothing", "address", "int"]
   }
 }

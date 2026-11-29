@@ -12,11 +12,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -60,7 +62,9 @@ class QTransform(CuteMixin, metaclass=MetaCute):
   'quadToQuad', '__eq__', '__ne__', '__imul__', '__mul__', 'reset', 'map',
   'mapToPolygon', 'mapRect', '__itruediv__', '__iadd__', '__isub__',
   'fromTranslate', 'fromScale', 'inline_type', 'do_map'. It can be made from
-  Python, in 5 ways; see '__init__'.
+  Python, in 5 ways; see '__init__'. The data members of Qt's QTransform that
+  Python can read are attributes, 2 in all: 'm_type', 'm_dirty'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -275,12 +279,35 @@ class QTransform(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTransform, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_type = Field()
+  m_dirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> int:
+    """
+    Reads Qt's data member 'uint QTransform::m_type'.
+    """
+    #  reads the data member uint QTransform::m_type
+    return self.uglySide.call('ritual_get_10QTransform6m_type')
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> int:
+    """
+    Reads Qt's data member 'uint QTransform::m_dirty'.
+    """
+    #  reads the data member uint QTransform::m_dirty
+    return self.uglySide.call('ritual_get_10QTransform7m_dirty')
 
   def isAffine(self) -> bool:
     """
@@ -896,6 +923,28 @@ class QTransform(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_type.SET
+  def _setM_type(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTransform::m_type'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_type', value, int)
+    #  writes the data member uint QTransform::m_type
+    self.uglySide.call('ritual_set_10QTransform6m_type', value)
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTransform::m_dirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirty', value, int)
+    #  writes the data member uint QTransform::m_dirty
+    self.uglySide.call('ritual_set_10QTransform7m_dirty', value)
+
   @overload(float, float, float, float, float, float, float, float, float)
   def setMatrix(
       self,
@@ -959,6 +1008,17 @@ class QTransform(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTransform:
+    """
+    Gives a new QTransform made by Qt's copy constructor: a C++ QTransform of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QTransform(self)
+
+  def __deepcopy__(self, memo: dict) -> QTransform:
+    """As '__copy__': C++ copies a QTransform whole."""
+    return QTransform(self)
 
   @overload(THIS)
   def __eq__(self, o: QTransform) -> bool:
@@ -1649,3 +1709,16 @@ class QTransform(CuteMixin, metaclass=MetaCute):
         "'QTransform.asAffineMatrix' has no cute function yet. Qt's 'Affine "
         "QTransform::asAffineMatrix()': gives a type Python has no way to "
         "take yet.")
+
+
+#  Qt's 'QList<QTransform>': the list of QTransform, which
+#  'QList[QTransform]' gives. It is made here, so that there is one as soon
+#  as there can be a QTransform.
+QList.createKind(
+    QTransform, 'value',
+    make='ritual_list_make_QTransform',
+    add='ritual_list_add_QTransform',
+    size='ritual_list_size_QTransform',
+    at='ritual_list_at_QTransform',
+    drop='ritual_list_drop_QTransform',
+)

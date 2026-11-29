@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -33,7 +34,7 @@ class ComponentCompleteDisabler(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's ComponentCompleteDisabler yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +98,18 @@ class ComponentCompleteDisabler(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ComponentCompleteDisabler:
+    """
+    Gives a new ComponentCompleteDisabler made by Qt's copy constructor: a
+    C++ ComponentCompleteDisabler of its own, which Python owns, holding what
+    this one holds.
+    """
+    return ComponentCompleteDisabler(self)
+
+  def __deepcopy__(self, memo: dict) -> ComponentCompleteDisabler:
+    """As '__copy__': C++ copies a ComponentCompleteDisabler whole."""
+    return ComponentCompleteDisabler(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +127,29 @@ class ComponentCompleteDisabler(CuteMixin, metaclass=MetaCute):
     #  ComponentCompleteDisabler::ComponentCompleteDisabler()
     self._noteCreation(ComponentCompleteDisabler, lambda: Rituals.call(
         'ritual_ZN25ComponentCompleteDisablerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ComponentCompleteDisabler) -> None:
+    """
+    Notes what was given, for Qt's
+    'ComponentCompleteDisabler::ComponentCompleteDisabler(const
+    ComponentCompleteDisabler &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/componentcompletedisabler.html
+
+    Parameters
+    ----------
+
+    other : ComponentCompleteDisabler
+      Passed on as a value: Qt reads the C++ ComponentCompleteDisabler, which
+      stays Python's own.
+    """
+    #  ComponentCompleteDisabler::ComponentCompleteDisabler(const
+    #      ComponentCompleteDisabler &other)
+    self._noteCreation(ComponentCompleteDisabler, lambda: Rituals.call(
+        'ritual_ZN25ComponentCompleteDisablerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

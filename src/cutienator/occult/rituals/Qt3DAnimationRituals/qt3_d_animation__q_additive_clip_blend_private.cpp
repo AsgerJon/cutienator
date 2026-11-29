@@ -118,3 +118,58 @@ bool ritual_take_Qt3DAnimation_QAdditiveClipBlendPrivate(
     void *call) {
   return static_cast<CuteQt3DAnimation_QAdditiveClipBlendPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DAnimation::QAbstractClipBlendNode *
+//      Qt3DAnimation::QAdditiveClipBlendPrivate::m_baseClip
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAbstractClipBlendNode *ritual_get_13Qt3DAnimation25QAdditiveClipBlendPrivate10m_baseClip(
+    Qt3DAnimation::QAdditiveClipBlendPrivate *self) {
+  return self->m_baseClip;
+}
+
+//  writes the data member Qt3DAnimation::QAbstractClipBlendNode *
+//      Qt3DAnimation::QAdditiveClipBlendPrivate::m_baseClip
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QAdditiveClipBlendPrivate10m_baseClip(
+    Qt3DAnimation::QAdditiveClipBlendPrivate *self,
+    Qt3DAnimation::QAbstractClipBlendNode *value) {
+  self->m_baseClip = value;
+}
+
+//  reads the data member Qt3DAnimation::QAbstractClipBlendNode *
+//      Qt3DAnimation::QAdditiveClipBlendPrivate::m_additiveClip
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAbstractClipBlendNode *ritual_get_13Qt3DAnimation25QAdditiveClipBlendPrivate14m_additiveClip(
+    Qt3DAnimation::QAdditiveClipBlendPrivate *self) {
+  return self->m_additiveClip;
+}
+
+//  writes the data member Qt3DAnimation::QAbstractClipBlendNode *
+//      Qt3DAnimation::QAdditiveClipBlendPrivate::m_additiveClip
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QAdditiveClipBlendPrivate14m_additiveClip(
+    Qt3DAnimation::QAdditiveClipBlendPrivate *self,
+    Qt3DAnimation::QAbstractClipBlendNode *value) {
+  self->m_additiveClip = value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QAdditiveClipBlendPrivate::m_additiveFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation25QAdditiveClipBlendPrivate16m_additiveFactor(
+    Qt3DAnimation::QAdditiveClipBlendPrivate *self) {
+  return self->m_additiveFactor;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QAdditiveClipBlendPrivate::m_additiveFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QAdditiveClipBlendPrivate16m_additiveFactor(
+    Qt3DAnimation::QAdditiveClipBlendPrivate *self,
+    float value) {
+  self->m_additiveFactor = value;
+}

@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -59,15 +61,13 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
   'scale', 'translate', 'rotate', 'ortho', 'frustum', 'perspective',
   'lookAt', 'viewport', 'flipCoordinates', 'copyDataTo', 'map', 'mapVector',
   'mapRect', 'optimize', '__rlshift__', 'orthonormalInverse',
-  'projectedRotate'. It can be made from Python, in 4 ways; see '__init__'.
+  'projectedRotate'. It can be made from Python, in 7 ways; see '__init__'.
+  The data members of Qt's QDoubleMatrix4x4 that Python can read are
+  attributes, 1 in all: 'flagBits'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDoubleMatrix4x4::QDoubleMatrix4x4(const double *values)': names
-    'double', which has no cute class yet.
-  - Qt's 'QDoubleMatrix4x4::QDoubleMatrix4x4(const double *values, int cols,
-    int rows)': names 'double', which has no cute class yet.
   - Qt's 'const double *QDoubleMatrix4x4::data() const': gives 'double',
     which has no cute class yet.
   - Qt's 'const double *QDoubleMatrix4x4::constData() const': gives 'double',
@@ -78,7 +78,7 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 68 functions Qt declares: 2 takes or gives a type that cannot be
+  2 of the 69 functions Qt declares: 2 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -120,12 +120,26 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDoubleMatrix4x4, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  flagBits = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @flagBits.GET
+  def _getFlagBits(self) -> int:
+    """
+    Reads Qt's data member 'int QDoubleMatrix4x4::flagBits'.
+    """
+    #  reads the data member int QDoubleMatrix4x4::flagBits
+    return self.uglySide.call('ritual_get_16QDoubleMatrix4x48flagBits')
 
   def isAffine(self) -> bool:
     """
@@ -392,6 +406,17 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @flagBits.SET
+  def _setFlagBits(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDoubleMatrix4x4::flagBits'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flagBits', value, int)
+    #  writes the data member int QDoubleMatrix4x4::flagBits
+    self.uglySide.call('ritual_set_16QDoubleMatrix4x48flagBits', value)
+
   def setToIdentity(self) -> None:
     """
     Calls Qt's 'void QDoubleMatrix4x4::setToIdentity()'.
@@ -409,6 +434,18 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDoubleMatrix4x4:
+    """
+    Gives a new QDoubleMatrix4x4 made by Qt's copy constructor: a C++
+    QDoubleMatrix4x4 of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDoubleMatrix4x4(self)
+
+  def __deepcopy__(self, memo: dict) -> QDoubleMatrix4x4:
+    """As '__copy__': C++ copies a QDoubleMatrix4x4 whole."""
+    return QDoubleMatrix4x4(self)
 
   @overload(int, int)
   def __call__(self, row: int, column: int) -> float:
@@ -1122,6 +1159,28 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QDoubleMatrix4x4C1EN2Qt14InitializationE', values.value,
     ))
 
+  @overload(list)
+  def __init__(self, values: list) -> None:
+    """
+    Notes what was given, for Qt's 'QDoubleMatrix4x4::QDoubleMatrix4x4(const
+    double *values)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdoublematrix4x4.html#QDoubleMatrix4x4
+
+    Parameters
+    ----------
+
+    values : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  QDoubleMatrix4x4::QDoubleMatrix4x4(const double *values)
+    values = (ctypes.c_double * len(values))(*values)
+    self._noteCreation(QDoubleMatrix4x4, lambda: Rituals.call(
+        'ritual_ZN16QDoubleMatrix4x4C1EPKd', ctypes.addressof(values),
+    ))
+
   @overload(
       float, float, float, float, float, float, float, float, float, float,
       float, float, float, float, float, float,
@@ -1216,6 +1275,36 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
         m43, m44,
     ))
 
+  @overload(list, int, int)
+  def __init__(self, values: list, cols: int, rows: int) -> None:
+    """
+    Notes what was given, for Qt's 'QDoubleMatrix4x4::QDoubleMatrix4x4(const
+    double *values, int cols, int rows)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdoublematrix4x4.html#QDoubleMatrix4x4
+
+    Parameters
+    ----------
+
+    values : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    cols : int
+      Passed on as it is.
+
+    rows : int
+      Passed on as it is.
+    """
+    #  QDoubleMatrix4x4::QDoubleMatrix4x4(const double *values, int cols, int
+    #      rows)
+    values = (ctypes.c_double * len(values))(*values)
+    self._noteCreation(QDoubleMatrix4x4, lambda: Rituals.call(
+        'ritual_ZN16QDoubleMatrix4x4C1EPKdii',
+        ctypes.addressof(values), cols, rows,
+    ))
+
   @overload(int)
   def __init__(self, values: int) -> None:
     """
@@ -1234,6 +1323,27 @@ class QDoubleMatrix4x4(CuteMixin, metaclass=MetaCute):
     #  QDoubleMatrix4x4::QDoubleMatrix4x4(int a0)
     self._noteCreation(QDoubleMatrix4x4, lambda: Rituals.call(
         'ritual_ZN16QDoubleMatrix4x4C1Ei', values,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDoubleMatrix4x4) -> None:
+    """
+    Notes what was given, for Qt's 'QDoubleMatrix4x4::QDoubleMatrix4x4(const
+    QDoubleMatrix4x4 &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdoublematrix4x4.html#QDoubleMatrix4x4
+
+    Parameters
+    ----------
+
+    other : QDoubleMatrix4x4
+      Passed on as a value: Qt reads the C++ QDoubleMatrix4x4, which stays
+      Python's own.
+    """
+    #  QDoubleMatrix4x4::QDoubleMatrix4x4(const QDoubleMatrix4x4 &other)
+    self._noteCreation(QDoubleMatrix4x4, lambda: Rituals.call(
+        'ritual_ZN16QDoubleMatrix4x4C1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

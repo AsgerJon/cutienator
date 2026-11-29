@@ -7,10 +7,13 @@ QRandomGenerator binding of the Qt C++
 #  QtCore/qrandom.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -35,17 +38,15 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
   can call so far, 14 names in all: '__eq__', '__ne__', 'generate',
   'generate64', 'generateDouble', 'bounded', '__call__', 'seed', 'discard',
   'min', 'max', 'system', 'global_', 'securelySeeded'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 4 ways; see '__init__'. The data members of Qt's
+  QRandomGenerator that Python can read are attributes, 1 in all: 'type'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QRandomGenerator::QRandomGenerator(const quint32 *seedBuffer,
-    qsizetype len)': names 'quint32', which has no cute class yet.
   - Qt's 'QRandomGenerator::QRandomGenerator(std::seed_seq &sseq)': names
     'std::seed_seq', which has no cute class yet.
-  - Qt's 'QRandomGenerator::QRandomGenerator(const quint32 *begin, const
-    quint32 *end)': names 'quint32', which has no cute class yet.
   - Qt's 'QRandomGenerator &QRandomGenerator::operator=(const
     QRandomGenerator &other)': assignment: Python binds a name and has no
     operator for it.
@@ -212,6 +213,12 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRandomGenerator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  type = Field()
 
   #  Virtual Variables
 
@@ -219,9 +226,28 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.GET
+  def _getType(self) -> int:
+    """
+    Reads Qt's data member 'uint QRandomGenerator::type'.
+    """
+    #  reads the data member uint QRandomGenerator::type
+    return self.uglySide.call('ritual_get_16QRandomGenerator4type')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QRandomGenerator::type'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('type', value, int)
+    #  writes the data member uint QRandomGenerator::type
+    self.uglySide.call('ritual_set_16QRandomGenerator4type', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,6 +256,18 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRandomGenerator:
+    """
+    Gives a new QRandomGenerator made by Qt's copy constructor: a C++
+    QRandomGenerator of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRandomGenerator(self)
+
+  def __deepcopy__(self, memo: dict) -> QRandomGenerator:
+    """As '__copy__': C++ copies a QRandomGenerator whole."""
+    return QRandomGenerator(self)
 
   @overload(THIS)
   def __eq__(self, rng2: QRandomGenerator) -> bool:
@@ -326,6 +364,62 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
     #  QRandomGenerator::QRandomGenerator(quint32 seedValue)
     self._noteCreation(QRandomGenerator, lambda: Rituals.call(
         'ritual_ZN16QRandomGeneratorC1Ej', seedValue,
+    ))
+
+  @overload(list, int)
+  def __init__(self, seedBuffer: list, len: int) -> None:
+    """
+    Notes what was given, for Qt's 'QRandomGenerator::QRandomGenerator(const
+    quint32 *seedBuffer, qsizetype len)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrandomgenerator.html#QRandomGenerator
+
+    Parameters
+    ----------
+
+    seedBuffer : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    len : int
+      Passed on as it is.
+    """
+    #  QRandomGenerator::QRandomGenerator(const quint32 *seedBuffer,
+    #      qsizetype len)
+    seedBuffer = (ctypes.c_uint * len(seedBuffer))(*seedBuffer)
+    self._noteCreation(QRandomGenerator, lambda: Rituals.call(
+        'ritual_ZN16QRandomGeneratorC1EPKjx',
+        ctypes.addressof(seedBuffer), len,
+    ))
+
+  @overload(list, list)
+  def __init__(self, begin: list, end: list) -> None:
+    """
+    Notes what was given, for Qt's 'QRandomGenerator::QRandomGenerator(const
+    quint32 *begin, const quint32 *end)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrandomgenerator.html#QRandomGenerator
+
+    Parameters
+    ----------
+
+    begin : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    end : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  QRandomGenerator::QRandomGenerator(const quint32 *begin, const quint32
+    #      *end)
+    begin = (ctypes.c_uint * len(begin))(*begin)
+    end = (ctypes.c_uint * len(end))(*end)
+    self._noteCreation(QRandomGenerator, lambda: Rituals.call(
+        'ritual_ZN16QRandomGeneratorC1EPKjS1_',
+        ctypes.addressof(begin), ctypes.addressof(end),
     ))
 
   @overload(THIS)

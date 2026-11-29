@@ -10,6 +10,14 @@
     "ritual_list_add_QDBusMenuItemKeys": ["nothing", "address", "address"],
     "ritual_list_size_QDBusMenuItemKeys": ["long long", "address"],
     "ritual_list_at_QDBusMenuItemKeys": ["address", "address", "long long"],
-    "ritual_list_drop_QDBusMenuItemKeys": ["nothing", "address"]
+    "ritual_list_drop_QDBusMenuItemKeys": ["nothing", "address"],
+    "ritual_ZN17QDBusMenuItemKeysC1Ev": ["address"],
+    "ritual_ZN17QDBusMenuItemKeysC1ERKS_": ["address", "address"],
+    "ritual_get_17QDBusMenuItemKeys2id": ["int", "address"],
+    "ritual_set_17QDBusMenuItemKeys2id": ["nothing", "address", "int"],
+    "ritual_get_17QDBusMenuItemKeys10properties": ["address", "address"],
+    "ritual_set_17QDBusMenuItemKeys10properties": [
+      "nothing", "address", "address"
+    ]
   }
 }

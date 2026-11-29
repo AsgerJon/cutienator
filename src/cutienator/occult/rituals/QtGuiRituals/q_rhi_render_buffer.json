@@ -34,6 +34,22 @@
     "ritual_own_ZNK16QRhiRenderBuffer12resourceTypeEv": ["int", "address"],
     "ritual_own_ZN16QRhiRenderBuffer10createFromENS_18NativeRenderBufferE": [
       "bool", "address", "address"
+    ],
+    "ritual_get_16QRhiRenderBuffer6m_type": ["int", "address"],
+    "ritual_set_16QRhiRenderBuffer6m_type": ["nothing", "address", "int"],
+    "ritual_get_16QRhiRenderBuffer11m_pixelSize": ["address", "address"],
+    "ritual_set_16QRhiRenderBuffer11m_pixelSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QRhiRenderBuffer13m_sampleCount": ["int", "address"],
+    "ritual_set_16QRhiRenderBuffer13m_sampleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QRhiRenderBuffer7m_flags": ["int", "address"],
+    "ritual_set_16QRhiRenderBuffer7m_flags": ["nothing", "address", "int"],
+    "ritual_get_16QRhiRenderBuffer19m_backingFormatHint": ["int", "address"],
+    "ritual_set_16QRhiRenderBuffer19m_backingFormatHint": [
+      "nothing", "address", "int"
     ]
   }
 }

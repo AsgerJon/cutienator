@@ -5,6 +5,24 @@
     "rticles_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN18QSSGParticleSimpleD1Ev": ["nothing", "address"]
+    "ritual_ZN18QSSGParticleSimpleD1Ev": ["nothing", "address"],
+    "ritual_ZN18QSSGParticleSimpleC1Ev": ["address"],
+    "ritual_ZN18QSSGParticleSimpleC1ERKS_": ["address", "address"],
+    "ritual_get_18QSSGParticleSimple8position": ["address", "address"],
+    "ritual_set_18QSSGParticleSimple8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGParticleSimple4size": ["float", "address"],
+    "ritual_set_18QSSGParticleSimple4size": ["nothing", "address", "float"],
+    "ritual_get_18QSSGParticleSimple8rotation": ["address", "address"],
+    "ritual_set_18QSSGParticleSimple8rotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGParticleSimple3age": ["float", "address"],
+    "ritual_set_18QSSGParticleSimple3age": ["nothing", "address", "float"],
+    "ritual_get_18QSSGParticleSimple5color": ["address", "address"],
+    "ritual_set_18QSSGParticleSimple5color": [
+      "nothing", "address", "address"
+    ]
   }
 }

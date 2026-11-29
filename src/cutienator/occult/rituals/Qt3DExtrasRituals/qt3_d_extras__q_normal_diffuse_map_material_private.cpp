@@ -403,3 +403,429 @@ void ritual_own_ZN10Qt3DExtras32QNormalDiffuseMapMaterialPrivate4initEv(
     Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
   self->Qt3DExtras::QNormalDiffuseMapMaterialPrivate::init();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DRender::QEffect *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseEffect
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QEffect *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate21m_normalDiffuseEffect(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseEffect;
+}
+
+//  writes the data member Qt3DRender::QEffect *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseEffect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate21m_normalDiffuseEffect(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QEffect *value) {
+  self->m_normalDiffuseEffect = value;
+}
+
+//  reads the data member Qt3DRender::QAbstractTexture *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_diffuseTexture
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTexture *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate16m_diffuseTexture(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_diffuseTexture;
+}
+
+//  writes the data member Qt3DRender::QAbstractTexture *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_diffuseTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate16m_diffuseTexture(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QAbstractTexture *value) {
+  self->m_diffuseTexture = value;
+}
+
+//  reads the data member Qt3DRender::QAbstractTexture *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalTexture
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTexture *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate15m_normalTexture(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalTexture;
+}
+
+//  writes the data member Qt3DRender::QAbstractTexture *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate15m_normalTexture(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QAbstractTexture *value) {
+  self->m_normalTexture = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_ambientParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate18m_ambientParameter(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_ambientParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_ambientParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate18m_ambientParameter(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_ambientParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_diffuseParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate18m_diffuseParameter(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_diffuseParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_diffuseParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate18m_diffuseParameter(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_diffuseParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate17m_normalParameter(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate17m_normalParameter(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_normalParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_specularParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate19m_specularParameter(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_specularParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_specularParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate19m_specularParameter(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_specularParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_shininessParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate20m_shininessParameter(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_shininessParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_shininessParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate20m_shininessParameter(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_shininessParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_textureScaleParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate23m_textureScaleParameter(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_textureScaleParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_textureScaleParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate23m_textureScaleParameter(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_textureScaleParameter = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseGL3Techn
+//      ique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseGL3Technique(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseGL3Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseGL3Techn
+//      ique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseGL3Technique(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_normalDiffuseGL3Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseGL2Techn
+//      ique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseGL2Technique(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseGL2Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseGL2Techn
+//      ique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseGL2Technique(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_normalDiffuseGL2Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseES2Techn
+//      ique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseES2Technique(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseES2Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseES2Techn
+//      ique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseES2Technique(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_normalDiffuseES2Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseRHITechn
+//      ique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseRHITechnique(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseRHITechnique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseRHITechn
+//      ique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseRHITechnique(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_normalDiffuseRHITechnique = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass * Qt3DExtras::QNormalDiffus
+//      eMapMaterialPrivate::m_normalDiffuseGL3RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseGL3RenderPass(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseGL3RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass * Qt3DExtras::QNormalDiffu
+//      seMapMaterialPrivate::m_normalDiffuseGL3RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseGL3RenderPass(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_normalDiffuseGL3RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass * Qt3DExtras::QNormalDiffus
+//      eMapMaterialPrivate::m_normalDiffuseGL2RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseGL2RenderPass(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseGL2RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass * Qt3DExtras::QNormalDiffu
+//      seMapMaterialPrivate::m_normalDiffuseGL2RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseGL2RenderPass(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_normalDiffuseGL2RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass * Qt3DExtras::QNormalDiffus
+//      eMapMaterialPrivate::m_normalDiffuseES2RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseES2RenderPass(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseES2RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass * Qt3DExtras::QNormalDiffu
+//      seMapMaterialPrivate::m_normalDiffuseES2RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseES2RenderPass(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_normalDiffuseES2RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass * Qt3DExtras::QNormalDiffus
+//      eMapMaterialPrivate::m_normalDiffuseRHIRenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseRHIRenderPass(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseRHIRenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass * Qt3DExtras::QNormalDiffu
+//      seMapMaterialPrivate::m_normalDiffuseRHIRenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate28m_normalDiffuseRHIRenderPass(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_normalDiffuseRHIRenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseGL3Shade
+//      r
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate24m_normalDiffuseGL3Shader(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseGL3Shader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseGL3Shade
+//      r
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate24m_normalDiffuseGL3Shader(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_normalDiffuseGL3Shader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgramBuilder * Qt3DExtras::QNo
+//      rmalDiffuseMapMaterialPrivate::m_normalDiffuseGL3ShaderBuilder
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgramBuilder *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate31m_normalDiffuseGL3ShaderBuilder(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseGL3ShaderBuilder;
+}
+
+//  writes the data member Qt3DRender::QShaderProgramBuilder * Qt3DExtras::QN
+//      ormalDiffuseMapMaterialPrivate::m_normalDiffuseGL3ShaderBuilder
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate31m_normalDiffuseGL3ShaderBuilder(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QShaderProgramBuilder *value) {
+  self->m_normalDiffuseGL3ShaderBuilder = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseGL2ES2Sh
+//      ader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseGL2ES2Shader(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseGL2ES2Shader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseGL2ES2Sh
+//      ader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate27m_normalDiffuseGL2ES2Shader(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_normalDiffuseGL2ES2Shader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgramBuilder * Qt3DExtras::QNo
+//      rmalDiffuseMapMaterialPrivate::m_normalDiffuseGL2ES2ShaderBuilder
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgramBuilder *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate34m_normalDiffuseGL2ES2ShaderBuilder(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseGL2ES2ShaderBuilder;
+}
+
+//  writes the data member Qt3DRender::QShaderProgramBuilder * Qt3DExtras::QN
+//      ormalDiffuseMapMaterialPrivate::m_normalDiffuseGL2ES2ShaderBuilder
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate34m_normalDiffuseGL2ES2ShaderBuilder(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QShaderProgramBuilder *value) {
+  self->m_normalDiffuseGL2ES2ShaderBuilder = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseRHIShade
+//      r
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate24m_normalDiffuseRHIShader(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseRHIShader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_normalDiffuseRHIShade
+//      r
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate24m_normalDiffuseRHIShader(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_normalDiffuseRHIShader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgramBuilder * Qt3DExtras::QNo
+//      rmalDiffuseMapMaterialPrivate::m_normalDiffuseRHIShaderBuilder
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgramBuilder *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate31m_normalDiffuseRHIShaderBuilder(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_normalDiffuseRHIShaderBuilder;
+}
+
+//  writes the data member Qt3DRender::QShaderProgramBuilder * Qt3DExtras::QN
+//      ormalDiffuseMapMaterialPrivate::m_normalDiffuseRHIShaderBuilder
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate31m_normalDiffuseRHIShaderBuilder(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QShaderProgramBuilder *value) {
+  self->m_normalDiffuseRHIShaderBuilder = value;
+}
+
+//  reads the data member Qt3DRender::QFilterKey *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_filterKey
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QFilterKey *ritual_get_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate11m_filterKey(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self) {
+  return self->m_filterKey;
+}
+
+//  writes the data member Qt3DRender::QFilterKey *
+//      Qt3DExtras::QNormalDiffuseMapMaterialPrivate::m_filterKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate11m_filterKey(
+    Qt3DExtras::QNormalDiffuseMapMaterialPrivate *self,
+    Qt3DRender::QFilterKey *value) {
+  self->m_filterKey = value;
+}

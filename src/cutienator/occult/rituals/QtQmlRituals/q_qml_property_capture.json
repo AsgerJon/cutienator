@@ -26,6 +26,23 @@
     ],
     "ritual_ZN19QQmlPropertyCapture26captureNonBindablePropertyEP7QObjectiib": [
       "nothing", "address", "address", "int", "int", "bool"
+    ],
+    "ritual_ZN19QQmlPropertyCaptureC1ERKS_": ["address", "address"],
+    "ritual_get_19QQmlPropertyCapture6engine": ["address", "address"],
+    "ritual_set_19QQmlPropertyCapture6engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlPropertyCapture10expression": ["address", "address"],
+    "ritual_set_19QQmlPropertyCapture10expression": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlPropertyCapture7watcher": ["address", "address"],
+    "ritual_set_19QQmlPropertyCapture7watcher": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlPropertyCapture11errorString": ["address", "address"],
+    "ritual_set_19QQmlPropertyCapture11errorString": [
+      "nothing", "address", "address"
     ]
   }
 }

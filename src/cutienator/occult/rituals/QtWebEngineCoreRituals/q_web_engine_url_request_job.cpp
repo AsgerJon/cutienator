@@ -313,3 +313,24 @@ void ritual_drop_QWebEngineUrlRequestJob__QMap_QByteArray_QByteArray(
     QMap<QByteArray, QByteArray> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QtWebEngineCore::URLRequestCustomJobDelegate *
+//      QWebEngineUrlRequestJob::d_ptr
+extern "C" Q_DECL_EXPORT
+QtWebEngineCore::URLRequestCustomJobDelegate *ritual_get_23QWebEngineUrlRequestJob5d_ptr(
+    QWebEngineUrlRequestJob *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QtWebEngineCore::URLRequestCustomJobDelegate *
+//      QWebEngineUrlRequestJob::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebEngineUrlRequestJob5d_ptr(
+    QWebEngineUrlRequestJob *self,
+    QtWebEngineCore::URLRequestCustomJobDelegate *value) {
+  self->d_ptr = value;
+}

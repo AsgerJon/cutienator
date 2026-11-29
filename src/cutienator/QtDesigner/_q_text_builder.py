@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -50,7 +51,7 @@ class QTextBuilder(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QTextBuilder that has a ritual and that Python can
   call so far, 3 names in all: 'loadText', 'toNativeValue', 'saveText'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -234,6 +235,17 @@ class QTextBuilder(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextBuilder:
+    """
+    Gives a new QTextBuilder made by Qt's copy constructor: a C++
+    QTextBuilder of its own, which Python owns, holding what this one holds.
+    """
+    return QTextBuilder(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextBuilder:
+    """As '__copy__': C++ copies a QTextBuilder whole."""
+    return QTextBuilder(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,6 +261,26 @@ class QTextBuilder(CuteMixin, metaclass=MetaCute):
     #  QTextBuilder::QTextBuilder()
     self._noteCreation(QTextBuilder, lambda: Rituals.call(
         'ritual_ZN12QTextBuilderC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextBuilder) -> None:
+    """
+    Notes what was given, for Qt's 'QTextBuilder::QTextBuilder(const
+    QTextBuilder &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextbuilder.html#QTextBuilder
+
+    Parameters
+    ----------
+
+    other : QTextBuilder
+      Passed on as a value: Qt reads the C++ QTextBuilder, which stays
+      Python's own.
+    """
+    #  QTextBuilder::QTextBuilder(const QTextBuilder &other)
+    self._noteCreation(QTextBuilder, lambda: Rituals.call(
+        'ritual_ZN12QTextBuilderC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

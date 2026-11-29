@@ -8,6 +8,8 @@
     "ritual_ZN23QForwardRendererForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN23QForwardRendererForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN23QForwardRendererForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN23QForwardRendererForeignC1Ev": ["address"],
+    "ritual_ZN23QForwardRendererForeignC1ERKS_": ["address", "address"]
   }
 }

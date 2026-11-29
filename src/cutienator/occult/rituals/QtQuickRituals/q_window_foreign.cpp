@@ -26,3 +26,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QWindowForeignD1Ev(QWindowForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowForeign::QWindowForeign()
+extern "C" Q_DECL_EXPORT
+QWindowForeign *ritual_ZN14QWindowForeignC1Ev() {
+  return new QWindowForeign();
+}
+
+//  QWindowForeign::QWindowForeign(const QWindowForeign &other)
+extern "C" Q_DECL_EXPORT
+QWindowForeign *ritual_ZN14QWindowForeignC1ERKS_(
+    const QWindowForeign *other) {
+  return new QWindowForeign(*other);
+}

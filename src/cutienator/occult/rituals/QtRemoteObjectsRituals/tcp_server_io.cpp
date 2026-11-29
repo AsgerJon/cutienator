@@ -173,3 +173,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11TcpServerIo7doCloseEv(TcpServerIo *self) {
   self->doClose();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTcpSocket * TcpServerIo::m_connection
+extern "C" Q_DECL_EXPORT
+QTcpSocket *ritual_get_11TcpServerIo12m_connection(TcpServerIo *self) {
+  return self->m_connection;
+}
+
+//  writes the data member QTcpSocket * TcpServerIo::m_connection
+extern "C" Q_DECL_EXPORT
+void ritual_set_11TcpServerIo12m_connection(
+    TcpServerIo *self,
+    QTcpSocket *value) {
+  self->m_connection = value;
+}

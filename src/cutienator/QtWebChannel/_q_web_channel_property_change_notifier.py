@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QWebChannelPropertyChangeNotifier(QPropertyObserver):
 
   Every function of Qt's QWebChannelPropertyChangeNotifier that has a ritual
   and that Python can call so far, 1 name in all: 'notify'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QWebChannelPropertyChangeNotifier that Python can read are attributes, 3 in
+  all: 'publisher', 'object', 'propertyIndex'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -121,6 +125,14 @@ class QWebChannelPropertyChangeNotifier(QPropertyObserver):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebChannelPropertyChangeNotifier, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  publisher = Field()
+  object = Field()
+  propertyIndex = Field()
 
   #  Virtual Variables
 
@@ -128,9 +140,99 @@ class QWebChannelPropertyChangeNotifier(QPropertyObserver):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @publisher.GET
+  def _getPublisher(self) -> Optional[QMetaObjectPublisher]:
+    """
+    Reads Qt's data member 'QMetaObjectPublisher *
+    QWebChannelPropertyChangeNotifier::publisher'.
+    """
+    #  reads the data member QMetaObjectPublisher *
+    #      QWebChannelPropertyChangeNotifier::publisher
+    address = self.uglySide.call(
+        'ritual_get_33QWebChannelPropertyChangeNotifier9publisher',
+    )
+    from . import QMetaObjectPublisher
+    return QMetaObjectPublisher._cuteAt(address)
+
+  @object.GET
+  def _getObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'const QObject *
+    QWebChannelPropertyChangeNotifier::object'.
+    """
+    #  reads the data member const QObject *
+    #      QWebChannelPropertyChangeNotifier::object
+    address = self.uglySide.call(
+        'ritual_get_33QWebChannelPropertyChangeNotifier6object',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @propertyIndex.GET
+  def _getPropertyIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QWebChannelPropertyChangeNotifier::propertyIndex'.
+    """
+    #  reads the data member int
+    #      QWebChannelPropertyChangeNotifier::propertyIndex
+    return self.uglySide.call(
+        'ritual_get_33QWebChannelPropertyChangeNotifier13propertyIndex',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @publisher.SET
+  def _setPublisher(self, value: QMetaObjectPublisher) -> None:
+    """
+    Writes Qt's data member 'QMetaObjectPublisher *
+    QWebChannelPropertyChangeNotifier::publisher'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QMetaObjectPublisher
+    if not isinstance(value, (QMetaObjectPublisher, NoneType)):
+      raise TypeException('publisher', value, QMetaObjectPublisher, NoneType)
+    #  writes the data member QMetaObjectPublisher *
+    #      QWebChannelPropertyChangeNotifier::publisher
+    self.uglySide.call(
+        'ritual_set_33QWebChannelPropertyChangeNotifier9publisher',
+        self._addressOf(value),
+    )
+
+  @object.SET
+  def _setObject(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'const QObject *
+    QWebChannelPropertyChangeNotifier::object'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('object', value, QObject, NoneType)
+    #  writes the data member const QObject *
+    #      QWebChannelPropertyChangeNotifier::object
+    self.uglySide.call(
+        'ritual_set_33QWebChannelPropertyChangeNotifier6object',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @propertyIndex.SET
+  def _setPropertyIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QWebChannelPropertyChangeNotifier::propertyIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('propertyIndex', value, int)
+    #  writes the data member int
+    #      QWebChannelPropertyChangeNotifier::propertyIndex
+    self.uglySide.call(
+        'ritual_set_33QWebChannelPropertyChangeNotifier13propertyIndex',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

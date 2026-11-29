@@ -15,6 +15,10 @@
     "ritual_ZNK17QTextEditMimeData5setupEv": ["nothing", "address"],
     "ritual_own_ZNK17QTextEditMimeData12retrieveDataERK7QString9QMetaType": [
       "address", "address", "text", "address"
+    ],
+    "ritual_get_17QTextEditMimeData8fragment": ["address", "address"],
+    "ritual_set_17QTextEditMimeData8fragment": [
+      "nothing", "address", "address"
     ]
   }
 }

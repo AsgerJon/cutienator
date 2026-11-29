@@ -3292,3 +3292,37 @@ bool ritual_take_QV4_Moth_ByteCodeHandler(
     void *call) {
   return static_cast<CuteQV4_Moth_ByteCodeHandler *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QV4::Moth::ByteCodeHandler::_currentOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth15ByteCodeHandler14_currentOffset(
+    QV4::Moth::ByteCodeHandler *self) {
+  return self->_currentOffset;
+}
+
+//  writes the data member int QV4::Moth::ByteCodeHandler::_currentOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth15ByteCodeHandler14_currentOffset(
+    QV4::Moth::ByteCodeHandler *self,
+    int value) {
+  self->_currentOffset = value;
+}
+
+//  reads the data member int QV4::Moth::ByteCodeHandler::_nextOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth15ByteCodeHandler11_nextOffset(
+    QV4::Moth::ByteCodeHandler *self) {
+  return self->_nextOffset;
+}
+
+//  writes the data member int QV4::Moth::ByteCodeHandler::_nextOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth15ByteCodeHandler11_nextOffset(
+    QV4::Moth::ByteCodeHandler *self,
+    int value) {
+  self->_nextOffset = value;
+}

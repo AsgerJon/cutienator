@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,7 +60,12 @@ class QLineEditPrivate(QWidgetPrivate):
   'completionHighlighted', 'drag', 'clearButtonClicked',
   'controlEditingFinished', 'sideWidgetParameters', 'clearButtonIcon',
   'setClearButtonEnabled', 'positionSideWidgets', 'hasSideWidgets'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QLineEditPrivate that Python can read are attributes, 16 in all: 'control',
+  'tripleClick', 'frame', 'contextMenuEnabled', 'cursorVisible',
+  'dragEnabled', 'clickCausedFocus', 'edited', 'hscroll', 'vscroll',
+  'alignment', 'mousePressPos', 'textMargins', 'placeholderText',
+  'lastTextSize', 'mouseYThreshold'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,7 +142,9 @@ class QLineEditPrivate(QWidgetPrivate):
     -----------
 
     No function of Qt's QLineEditPrivate::SideWidgetEntry yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QLineEditPrivate::SideWidgetEntry that Python can read are attributes, 3
+    in all: 'widget', 'action', 'flags'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -187,6 +197,15 @@ class QLineEditPrivate(QWidgetPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QLineEditPrivate::SideWidgetEntry, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    widget = Field()
+    action = Field()
+    flags = Field()
 
     #  Virtual Variables
 
@@ -194,9 +213,94 @@ class QLineEditPrivate(QWidgetPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @widget.GET
+    def _getWidget(self) -> Optional[QWidget]:
+      """
+      Reads Qt's data member 'QWidget *
+      QLineEditPrivate::SideWidgetEntry::widget'.
+      """
+      #  reads the data member QWidget *
+      #      QLineEditPrivate::SideWidgetEntry::widget
+      address = self.uglySide.call(
+          'ritual_get_16QLineEditPrivate15SideWidgetEntry6widget',
+      )
+      from . import QWidget
+      return QWidget._cuteAt(address)
+
+    @action.GET
+    def _getAction(self) -> Optional[QAction]:
+      """
+      Reads Qt's data member 'QAction *
+      QLineEditPrivate::SideWidgetEntry::action'.
+      """
+      #  reads the data member QAction *
+      #      QLineEditPrivate::SideWidgetEntry::action
+      address = self.uglySide.call(
+          'ritual_get_16QLineEditPrivate15SideWidgetEntry6action',
+      )
+      from ..QtGui import QAction
+      return QAction._cuteAt(address)
+
+    @flags.GET
+    def _getFlags(self) -> int:
+      """
+      Reads Qt's data member 'int QLineEditPrivate::SideWidgetEntry::flags'.
+      """
+      #  reads the data member int QLineEditPrivate::SideWidgetEntry::flags
+      return self.uglySide.call(
+          'ritual_get_16QLineEditPrivate15SideWidgetEntry5flags',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @widget.SET
+    def _setWidget(self, value: QWidget) -> None:
+      """
+      Writes Qt's data member 'QWidget *
+      QLineEditPrivate::SideWidgetEntry::widget'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QWidget
+      if not isinstance(value, (QWidget, NoneType)):
+        raise TypeException('widget', value, QWidget, NoneType)
+      #  writes the data member QWidget *
+      #      QLineEditPrivate::SideWidgetEntry::widget
+      self.uglySide.call(
+          'ritual_set_16QLineEditPrivate15SideWidgetEntry6widget',
+          self._addressOf(value),
+      )
+
+    @action.SET
+    def _setAction(self, value: QAction) -> None:
+      """
+      Writes Qt's data member 'QAction *
+      QLineEditPrivate::SideWidgetEntry::action'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QAction
+      if not isinstance(value, (QAction, NoneType)):
+        raise TypeException('action', value, QAction, NoneType)
+      #  writes the data member QAction *
+      #      QLineEditPrivate::SideWidgetEntry::action
+      self.uglySide.call(
+          'ritual_set_16QLineEditPrivate15SideWidgetEntry6action',
+          self._addressOf(value),
+      )
+
+    @flags.SET
+    def _setFlags(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QLineEditPrivate::SideWidgetEntry::flags'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('flags', value, int)
+      #  writes the data member int QLineEditPrivate::SideWidgetEntry::flags
+      self.uglySide.call(
+          'ritual_set_16QLineEditPrivate15SideWidgetEntry5flags', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +309,18 @@ class QLineEditPrivate(QWidgetPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SideWidgetEntry:
+      """
+      Gives a new QLineEditPrivate::SideWidgetEntry made by Qt's copy
+      constructor: a C++ QLineEditPrivate::SideWidgetEntry of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QLineEditPrivate.SideWidgetEntry(self)
+
+    def __deepcopy__(self, memo: dict) -> SideWidgetEntry:
+      """As '__copy__': C++ copies a QLineEditPrivate::SideWidgetEntry whole."""
+      return QLineEditPrivate.SideWidgetEntry(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,6 +374,32 @@ class QLineEditPrivate(QWidgetPrivate):
               self._addressOf(w), self._addressOf(a), _flags,
           ))
 
+    @overload(THIS)
+    def __init__(self, other: QLineEditPrivate.SideWidgetEntry) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLineEditPrivate::SideWidgetEntry::SideWidgetEntry(const
+      QLineEditPrivate::SideWidgetEntry &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlineeditprivate-sidewidgetentry.html
+
+      Parameters
+      ----------
+
+      other : QLineEditPrivate.SideWidgetEntry
+        Passed on as a value: Qt reads the C++
+        QLineEditPrivate::SideWidgetEntry, which stays Python's own.
+      """
+      #  QLineEditPrivate::SideWidgetEntry::SideWidgetEntry(const
+      #      QLineEditPrivate::SideWidgetEntry &other)
+      self._noteCreation(
+          QLineEditPrivate.SideWidgetEntry, lambda: Rituals.call(
+              'ritual_ZN16QLineEditPrivate15SideWidgetEntryC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,9 +434,11 @@ class QLineEditPrivate(QWidgetPrivate):
     What exists
     -----------
 
-    No function of Qt's QLineEditPrivate::SideWidgetParameters yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QLineEditPrivate::SideWidgetParameters yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QLineEditPrivate::SideWidgetParameters that Python can read are
+    attributes, 4 in all: 'iconSize', 'widgetWidth', 'widgetHeight',
+    'margin'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -343,6 +487,16 @@ class QLineEditPrivate(QWidgetPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QLineEditPrivate::SideWidgetParameters, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    iconSize = Field()
+    widgetWidth = Field()
+    widgetHeight = Field()
+    margin = Field()
 
     #  Virtual Variables
 
@@ -350,9 +504,123 @@ class QLineEditPrivate(QWidgetPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @iconSize.GET
+    def _getIconSize(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QLineEditPrivate::SideWidgetParameters::iconSize'.
+      """
+      #  reads the data member int
+      #      QLineEditPrivate::SideWidgetParameters::iconSize
+      return self.uglySide.call(
+          'ritual_get_16QLineEditPrivate20SideWidgetParameters8iconSize',
+      )
+
+    @widgetWidth.GET
+    def _getWidgetWidth(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QLineEditPrivate::SideWidgetParameters::widgetWidth'.
+      """
+      #  reads the data member int
+      #      QLineEditPrivate::SideWidgetParameters::widgetWidth
+      return self.uglySide.call(
+          'ritual_get_16QLineEditPrivate20SideWidgetParameters11widgetWidth',
+      )
+
+    @widgetHeight.GET
+    def _getWidgetHeight(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QLineEditPrivate::SideWidgetParameters::widgetHeight'.
+      """
+      #  reads the data member int
+      #      QLineEditPrivate::SideWidgetParameters::widgetHeight
+      return self.uglySide.call(
+          'ritual_get_16QLineEditPrivate20SideWidgetParameters12widgetHeigh'
+          't',
+      )
+
+    @margin.GET
+    def _getMargin(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QLineEditPrivate::SideWidgetParameters::margin'.
+      """
+      #  reads the data member int
+      #      QLineEditPrivate::SideWidgetParameters::margin
+      return self.uglySide.call(
+          'ritual_get_16QLineEditPrivate20SideWidgetParameters6margin',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @iconSize.SET
+    def _setIconSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QLineEditPrivate::SideWidgetParameters::iconSize'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('iconSize', value, int)
+      #  writes the data member int
+      #      QLineEditPrivate::SideWidgetParameters::iconSize
+      self.uglySide.call(
+          'ritual_set_16QLineEditPrivate20SideWidgetParameters8iconSize',
+          value,
+      )
+
+    @widgetWidth.SET
+    def _setWidgetWidth(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QLineEditPrivate::SideWidgetParameters::widgetWidth'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('widgetWidth', value, int)
+      #  writes the data member int
+      #      QLineEditPrivate::SideWidgetParameters::widgetWidth
+      self.uglySide.call(
+          'ritual_set_16QLineEditPrivate20SideWidgetParameters11widgetWidth',
+          value,
+      )
+
+    @widgetHeight.SET
+    def _setWidgetHeight(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QLineEditPrivate::SideWidgetParameters::widgetHeight'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('widgetHeight', value, int)
+      #  writes the data member int
+      #      QLineEditPrivate::SideWidgetParameters::widgetHeight
+      self.uglySide.call(
+          'ritual_set_16QLineEditPrivate20SideWidgetParameters12widgetHeigh'
+          't',
+          value,
+      )
+
+    @margin.SET
+    def _setMargin(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QLineEditPrivate::SideWidgetParameters::margin'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('margin', value, int)
+      #  writes the data member int
+      #      QLineEditPrivate::SideWidgetParameters::margin
+      self.uglySide.call(
+          'ritual_set_16QLineEditPrivate20SideWidgetParameters6margin',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -362,9 +630,63 @@ class QLineEditPrivate(QWidgetPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SideWidgetParameters:
+      """
+      Gives a new QLineEditPrivate::SideWidgetParameters made by Qt's copy
+      constructor: a C++ QLineEditPrivate::SideWidgetParameters of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QLineEditPrivate.SideWidgetParameters(self)
+
+    def __deepcopy__(self, memo: dict) -> SideWidgetParameters:
+      """As '__copy__': C++ copies a QLineEditPrivate::SideWidgetParameters whole."""
+      return QLineEditPrivate.SideWidgetParameters(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLineEditPrivate::SideWidgetParameters::SideWidgetParameters()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlineeditprivate-sidewidgetparameters.html
+      """
+      #  QLineEditPrivate::SideWidgetParameters::SideWidgetParameters()
+      self._noteCreation(
+          QLineEditPrivate.SideWidgetParameters, lambda: Rituals.call(
+              'ritual_ZN16QLineEditPrivate20SideWidgetParametersC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QLineEditPrivate.SideWidgetParameters) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLineEditPrivate::SideWidgetParameters::SideWidgetParameters(const
+      QLineEditPrivate::SideWidgetParameters &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlineeditprivate-sidewidgetparameters.html
+
+      Parameters
+      ----------
+
+      other : QLineEditPrivate.SideWidgetParameters
+        Passed on as a value: Qt reads the C++
+        QLineEditPrivate::SideWidgetParameters, which stays Python's own.
+      """
+      #  QLineEditPrivate::SideWidgetParameters::SideWidgetParameters(const
+      #      QLineEditPrivate::SideWidgetParameters &other)
+      self._noteCreation(
+          QLineEditPrivate.SideWidgetParameters, lambda: Rituals.call(
+              'ritual_ZN16QLineEditPrivate20SideWidgetParametersC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -439,12 +761,192 @@ class QLineEditPrivate(QWidgetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLineEditPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  control = Field()
+  tripleClick = Field()
+  frame = Field()
+  contextMenuEnabled = Field()
+  cursorVisible = Field()
+  dragEnabled = Field()
+  clickCausedFocus = Field()
+  edited = Field()
+  hscroll = Field()
+  vscroll = Field()
+  alignment = Field()
+  mousePressPos = Field()
+  textMargins = Field()
+  placeholderText = Field()
+  lastTextSize = Field()
+  mouseYThreshold = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @control.GET
+  def _getControl(self) -> Optional[QWidgetLineControl]:
+    """
+    Reads Qt's data member 'QWidgetLineControl * QLineEditPrivate::control'.
+    """
+    #  reads the data member QWidgetLineControl * QLineEditPrivate::control
+    address = self.uglySide.call('ritual_get_16QLineEditPrivate7control')
+    from . import QWidgetLineControl
+    return QWidgetLineControl._cuteAt(address)
+
+  @tripleClick.GET
+  def _getTripleClick(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QLineEditPrivate::tripleClick' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QLineEditPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint QLineEditPrivate::tripleClick
+    address = self.uglySide.call(
+        'ritual_get_16QLineEditPrivate11tripleClick',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @frame.GET
+  def _getFrame(self) -> int:
+    """
+    Reads Qt's data member 'uint QLineEditPrivate::frame'.
+    """
+    #  reads the data member uint QLineEditPrivate::frame
+    return self.uglySide.call('ritual_get_16QLineEditPrivate5frame')
+
+  @contextMenuEnabled.GET
+  def _getContextMenuEnabled(self) -> int:
+    """
+    Reads Qt's data member 'uint QLineEditPrivate::contextMenuEnabled'.
+    """
+    #  reads the data member uint QLineEditPrivate::contextMenuEnabled
+    return self.uglySide.call(
+        'ritual_get_16QLineEditPrivate18contextMenuEnabled',
+    )
+
+  @cursorVisible.GET
+  def _getCursorVisible(self) -> int:
+    """
+    Reads Qt's data member 'uint QLineEditPrivate::cursorVisible'.
+    """
+    #  reads the data member uint QLineEditPrivate::cursorVisible
+    return self.uglySide.call('ritual_get_16QLineEditPrivate13cursorVisible')
+
+  @dragEnabled.GET
+  def _getDragEnabled(self) -> int:
+    """
+    Reads Qt's data member 'uint QLineEditPrivate::dragEnabled'.
+    """
+    #  reads the data member uint QLineEditPrivate::dragEnabled
+    return self.uglySide.call('ritual_get_16QLineEditPrivate11dragEnabled')
+
+  @clickCausedFocus.GET
+  def _getClickCausedFocus(self) -> int:
+    """
+    Reads Qt's data member 'uint QLineEditPrivate::clickCausedFocus'.
+    """
+    #  reads the data member uint QLineEditPrivate::clickCausedFocus
+    return self.uglySide.call(
+        'ritual_get_16QLineEditPrivate16clickCausedFocus',
+    )
+
+  @edited.GET
+  def _getEdited(self) -> int:
+    """
+    Reads Qt's data member 'uint QLineEditPrivate::edited'.
+    """
+    #  reads the data member uint QLineEditPrivate::edited
+    return self.uglySide.call('ritual_get_16QLineEditPrivate6edited')
+
+  @hscroll.GET
+  def _getHscroll(self) -> int:
+    """
+    Reads Qt's data member 'int QLineEditPrivate::hscroll'.
+    """
+    #  reads the data member int QLineEditPrivate::hscroll
+    return self.uglySide.call('ritual_get_16QLineEditPrivate7hscroll')
+
+  @vscroll.GET
+  def _getVscroll(self) -> int:
+    """
+    Reads Qt's data member 'int QLineEditPrivate::vscroll'.
+    """
+    #  reads the data member int QLineEditPrivate::vscroll
+    return self.uglySide.call('ritual_get_16QLineEditPrivate7vscroll')
+
+  @alignment.GET
+  def _getAlignment(self) -> int:
+    """
+    Reads Qt's data member 'uint QLineEditPrivate::alignment'.
+    """
+    #  reads the data member uint QLineEditPrivate::alignment
+    return self.uglySide.call('ritual_get_16QLineEditPrivate9alignment')
+
+  @mousePressPos.GET
+  def _getMousePressPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QLineEditPrivate::mousePressPos' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QLineEditPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint QLineEditPrivate::mousePressPos
+    address = self.uglySide.call(
+        'ritual_get_16QLineEditPrivate13mousePressPos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @textMargins.GET
+  def _getTextMargins(self) -> QMargins:
+    """
+    Reads Qt's data member 'QMargins QLineEditPrivate::textMargins' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QLineEditPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMargins QLineEditPrivate::textMargins
+    address = self.uglySide.call(
+        'ritual_get_16QLineEditPrivate11textMargins',
+    )
+    from ..QtCore import QMargins
+    return QMargins._cuteInside(address, self)
+
+  @placeholderText.GET
+  def _getPlaceholderText(self) -> str:
+    """
+    Reads Qt's data member 'QString QLineEditPrivate::placeholderText'.
+    """
+    #  reads the data member QString QLineEditPrivate::placeholderText
+    return self.uglySide.call(
+        'ritual_get_16QLineEditPrivate15placeholderText',
+    )
+
+  @lastTextSize.GET
+  def _getLastTextSize(self) -> int:
+    """
+    Reads Qt's data member 'int QLineEditPrivate::lastTextSize'.
+    """
+    #  reads the data member int QLineEditPrivate::lastTextSize
+    return self.uglySide.call('ritual_get_16QLineEditPrivate12lastTextSize')
+
+  @mouseYThreshold.GET
+  def _getMouseYThreshold(self) -> int:
+    """
+    Reads Qt's data member 'int QLineEditPrivate::mouseYThreshold'.
+    """
+    #  reads the data member int QLineEditPrivate::mouseYThreshold
+    return self.uglySide.call(
+        'ritual_get_16QLineEditPrivate15mouseYThreshold',
+    )
 
   @overload(int)
   def textBeforeCursor(self, curPos: int) -> str:
@@ -577,6 +1079,203 @@ class QLineEditPrivate(QWidgetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @control.SET
+  def _setControl(self, value: QWidgetLineControl) -> None:
+    """
+    Writes Qt's data member 'QWidgetLineControl * QLineEditPrivate::control'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWidgetLineControl
+    if not isinstance(value, (QWidgetLineControl, NoneType)):
+      raise TypeException('control', value, QWidgetLineControl, NoneType)
+    #  writes the data member QWidgetLineControl * QLineEditPrivate::control
+    self.uglySide.call(
+        'ritual_set_16QLineEditPrivate7control', self._addressOf(value),
+    )
+
+  @tripleClick.SET
+  def _setTripleClick(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QLineEditPrivate::tripleClick'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('tripleClick', value, QPoint)
+    #  writes the data member QPoint QLineEditPrivate::tripleClick
+    self.uglySide.call(
+        'ritual_set_16QLineEditPrivate11tripleClick', self._valueOf(value),
+    )
+
+  @frame.SET
+  def _setFrame(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLineEditPrivate::frame'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('frame', value, int)
+    #  writes the data member uint QLineEditPrivate::frame
+    self.uglySide.call('ritual_set_16QLineEditPrivate5frame', value)
+
+  @contextMenuEnabled.SET
+  def _setContextMenuEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLineEditPrivate::contextMenuEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('contextMenuEnabled', value, int)
+    #  writes the data member uint QLineEditPrivate::contextMenuEnabled
+    self.uglySide.call(
+        'ritual_set_16QLineEditPrivate18contextMenuEnabled', value,
+    )
+
+  @cursorVisible.SET
+  def _setCursorVisible(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLineEditPrivate::cursorVisible'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cursorVisible', value, int)
+    #  writes the data member uint QLineEditPrivate::cursorVisible
+    self.uglySide.call('ritual_set_16QLineEditPrivate13cursorVisible', value)
+
+  @dragEnabled.SET
+  def _setDragEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLineEditPrivate::dragEnabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dragEnabled', value, int)
+    #  writes the data member uint QLineEditPrivate::dragEnabled
+    self.uglySide.call('ritual_set_16QLineEditPrivate11dragEnabled', value)
+
+  @clickCausedFocus.SET
+  def _setClickCausedFocus(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLineEditPrivate::clickCausedFocus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('clickCausedFocus', value, int)
+    #  writes the data member uint QLineEditPrivate::clickCausedFocus
+    self.uglySide.call(
+        'ritual_set_16QLineEditPrivate16clickCausedFocus', value,
+    )
+
+  @edited.SET
+  def _setEdited(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLineEditPrivate::edited'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('edited', value, int)
+    #  writes the data member uint QLineEditPrivate::edited
+    self.uglySide.call('ritual_set_16QLineEditPrivate6edited', value)
+
+  @hscroll.SET
+  def _setHscroll(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLineEditPrivate::hscroll'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hscroll', value, int)
+    #  writes the data member int QLineEditPrivate::hscroll
+    self.uglySide.call('ritual_set_16QLineEditPrivate7hscroll', value)
+
+  @vscroll.SET
+  def _setVscroll(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLineEditPrivate::vscroll'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('vscroll', value, int)
+    #  writes the data member int QLineEditPrivate::vscroll
+    self.uglySide.call('ritual_set_16QLineEditPrivate7vscroll', value)
+
+  @alignment.SET
+  def _setAlignment(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLineEditPrivate::alignment'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('alignment', value, int)
+    #  writes the data member uint QLineEditPrivate::alignment
+    self.uglySide.call('ritual_set_16QLineEditPrivate9alignment', value)
+
+  @mousePressPos.SET
+  def _setMousePressPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QLineEditPrivate::mousePressPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('mousePressPos', value, QPoint)
+    #  writes the data member QPoint QLineEditPrivate::mousePressPos
+    self.uglySide.call(
+        'ritual_set_16QLineEditPrivate13mousePressPos', self._valueOf(value),
+    )
+
+  @textMargins.SET
+  def _setTextMargins(self, value: QMargins) -> None:
+    """
+    Writes Qt's data member 'QMargins QLineEditPrivate::textMargins'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMargins
+    if not isinstance(value, QMargins):
+      raise TypeException('textMargins', value, QMargins)
+    #  writes the data member QMargins QLineEditPrivate::textMargins
+    self.uglySide.call(
+        'ritual_set_16QLineEditPrivate11textMargins',
+        self._valueOf(value, 'QMargins'),
+    )
+
+  @placeholderText.SET
+  def _setPlaceholderText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QLineEditPrivate::placeholderText'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('placeholderText', value, str)
+    #  writes the data member QString QLineEditPrivate::placeholderText
+    self.uglySide.call(
+        'ritual_set_16QLineEditPrivate15placeholderText', value,
+    )
+
+  @lastTextSize.SET
+  def _setLastTextSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLineEditPrivate::lastTextSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastTextSize', value, int)
+    #  writes the data member int QLineEditPrivate::lastTextSize
+    self.uglySide.call('ritual_set_16QLineEditPrivate12lastTextSize', value)
+
+  @mouseYThreshold.SET
+  def _setMouseYThreshold(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLineEditPrivate::mouseYThreshold'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mouseYThreshold', value, int)
+    #  writes the data member int QLineEditPrivate::mouseYThreshold
+    self.uglySide.call(
+        'ritual_set_16QLineEditPrivate15mouseYThreshold', value,
+    )
 
   @overload(str)
   def setText(self, text: str) -> None:

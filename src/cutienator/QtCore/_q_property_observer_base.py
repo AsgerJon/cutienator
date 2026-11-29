@@ -9,9 +9,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 
 class QPropertyObserverBase(CuteMixin, metaclass=MetaCute):
@@ -26,8 +29,8 @@ class QPropertyObserverBase(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QPropertyObserverBase yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QPropertyObserverBase yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,9 +108,59 @@ class QPropertyObserverBase(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPropertyObserverBase:
+    """
+    Gives a new QPropertyObserverBase made by Qt's copy constructor: a C++
+    QPropertyObserverBase of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPropertyObserverBase(self)
+
+  def __deepcopy__(self, memo: dict) -> QPropertyObserverBase:
+    """As '__copy__': C++ copies a QPropertyObserverBase whole."""
+    return QPropertyObserverBase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPropertyObserverBase::QPropertyObserverBase()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertyobserverbase.html#QPropertyObserverBase
+    """
+    #  QPropertyObserverBase::QPropertyObserverBase()
+    self._noteCreation(QPropertyObserverBase, lambda: Rituals.call(
+        'ritual_ZN21QPropertyObserverBaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPropertyObserverBase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPropertyObserverBase::QPropertyObserverBase(const QPropertyObserverBase
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertyobserverbase.html#QPropertyObserverBase
+
+    Parameters
+    ----------
+
+    other : QPropertyObserverBase
+      Passed on as a value: Qt reads the C++ QPropertyObserverBase, which
+      stays Python's own.
+    """
+    #  QPropertyObserverBase::QPropertyObserverBase(const
+    #      QPropertyObserverBase &other)
+    self._noteCreation(QPropertyObserverBase, lambda: Rituals.call(
+        'ritual_ZN21QPropertyObserverBaseC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

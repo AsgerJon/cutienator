@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QModbusDevice, QModbusServerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -28,6 +31,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QModbusRequest = WAIT['QModbusRequest']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QModbusTcpServerPrivate(QModbusServerPrivate):
@@ -44,9 +51,10 @@ class QModbusTcpServerPrivate(QModbusServerPrivate):
 
   Every function of Qt's QModbusTcpServerPrivate that has a ritual and that
   Python can call so far, 5 names in all: 'q_func', 'forwardProcessRequest',
-  'forwardError', 'matchingServerAddress', 'setupTcpServer'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'forwardError', 'matchingServerAddress', 'setupTcpServer'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QModbusTcpServerPrivate that Python can read are attributes, 1 in all:
+  'm_tcpServer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +98,32 @@ class QModbusTcpServerPrivate(QModbusServerPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QModbusTcpServerPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_tcpServer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tcpServer.GET
+  def _getM_tcpServer(self) -> Optional[QTcpServer]:
+    """
+    Reads Qt's data member 'QTcpServer *
+    QModbusTcpServerPrivate::m_tcpServer'.
+    """
+    #  reads the data member QTcpServer *
+    #      QModbusTcpServerPrivate::m_tcpServer
+    address = self.uglySide.call(
+        'ritual_get_23QModbusTcpServerPrivate11m_tcpServer',
+    )
+    from ..QtNetwork import QTcpServer
+    return QTcpServer._cuteAt(address)
 
   @overload(int)
   def matchingServerAddress(self, unitId: int) -> bool:
@@ -123,6 +151,23 @@ class QModbusTcpServerPrivate(QModbusServerPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_tcpServer.SET
+  def _setM_tcpServer(self, value: QTcpServer) -> None:
+    """
+    Writes Qt's data member 'QTcpServer *
+    QModbusTcpServerPrivate::m_tcpServer'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QTcpServer
+    if not isinstance(value, (QTcpServer, NoneType)):
+      raise TypeException('m_tcpServer', value, QTcpServer, NoneType)
+    #  writes the data member QTcpServer *
+    #      QModbusTcpServerPrivate::m_tcpServer
+    self.uglySide.call(
+        'ritual_set_23QModbusTcpServerPrivate11m_tcpServer',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +179,21 @@ class QModbusTcpServerPrivate(QModbusServerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QModbusTcpServerPrivate::QModbusTcpServerPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbustcpserverprivate.html
+    """
+    #  QModbusTcpServerPrivate::QModbusTcpServerPrivate()
+    self._noteCreation(QModbusTcpServerPrivate, lambda: Rituals.call(
+        'ritual_ZN23QModbusTcpServerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

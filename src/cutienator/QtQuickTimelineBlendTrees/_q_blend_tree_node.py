@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -45,7 +47,8 @@ class QBlendTreeNode(QObject):
   call so far, 7 names in all: 'metaObject', 'tr', 'outputEnabled',
   'setOutputEnabled', 'frameDataChanged', 'outputEnabledChanged',
   'handleFrameDataChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QBlendTreeNode that Python can read
+  are attributes, 1 in all: 'm_outputEnabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,12 +146,26 @@ class QBlendTreeNode(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBlendTreeNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_outputEnabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_outputEnabled.GET
+  def _getM_outputEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QBlendTreeNode::m_outputEnabled'.
+    """
+    #  reads the data member bool QBlendTreeNode::m_outputEnabled
+    return self.uglySide.call('ritual_get_14QBlendTreeNode15m_outputEnabled')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -180,6 +197,17 @@ class QBlendTreeNode(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_outputEnabled.SET
+  def _setM_outputEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QBlendTreeNode::m_outputEnabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_outputEnabled', value, bool)
+    #  writes the data member bool QBlendTreeNode::m_outputEnabled
+    self.uglySide.call('ritual_set_14QBlendTreeNode15m_outputEnabled', value)
 
   @overload(bool)
   def setOutputEnabled(self, isOutputEnabled: bool) -> None:

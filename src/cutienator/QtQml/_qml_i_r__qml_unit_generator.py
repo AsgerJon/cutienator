@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,8 +36,8 @@ class QmlUnitGenerator(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QmlIR::QmlUnitGenerator yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QmlIR::QmlUnitGenerator yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +52,7 @@ class QmlUnitGenerator(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 takes or gives a type that cannot be
+  1 of the 5 functions Qt declares: 1 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -109,9 +113,59 @@ class QmlUnitGenerator(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QmlUnitGenerator:
+    """
+    Gives a new QmlIR::QmlUnitGenerator made by Qt's copy constructor: a C++
+    QmlIR::QmlUnitGenerator of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QmlUnitGenerator(self)
+
+  def __deepcopy__(self, memo: dict) -> QmlUnitGenerator:
+    """As '__copy__': C++ copies a QmlIR::QmlUnitGenerator whole."""
+    return QmlUnitGenerator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QmlIR::QmlUnitGenerator::QmlUnitGenerator()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmlir-qmlunitgenerator.html#QmlUnitGenerator
+    """
+    #  QmlIR::QmlUnitGenerator::QmlUnitGenerator()
+    self._noteCreation(QmlUnitGenerator, lambda: Rituals.call(
+        'ritual_ZN5QmlIR16QmlUnitGeneratorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QmlUnitGenerator) -> None:
+    """
+    Notes what was given, for Qt's
+    'QmlIR::QmlUnitGenerator::QmlUnitGenerator(const QmlIR::QmlUnitGenerator
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmlir-qmlunitgenerator.html#QmlUnitGenerator
+
+    Parameters
+    ----------
+
+    other : QmlUnitGenerator
+      Passed on as a value: Qt reads the C++ QmlIR::QmlUnitGenerator, which
+      stays Python's own.
+    """
+    #  QmlIR::QmlUnitGenerator::QmlUnitGenerator(const
+    #      QmlIR::QmlUnitGenerator &other)
+    self._noteCreation(QmlUnitGenerator, lambda: Rituals.call(
+        'ritual_ZN5QmlIR16QmlUnitGeneratorC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

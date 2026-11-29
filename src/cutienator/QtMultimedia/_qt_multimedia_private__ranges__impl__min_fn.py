@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class min_fn(CuteMixin, metaclass=MetaCute):
@@ -32,9 +36,8 @@ class min_fn(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtMultimediaPrivate::ranges::impl::min_fn yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QtMultimediaPrivate::ranges::impl::min_fn yet. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,7 +50,7 @@ class min_fn(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 3 functions Qt declares: 2 a template.
+  2 of the 5 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -106,9 +109,61 @@ class min_fn(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> min_fn:
+    """
+    Gives a new QtMultimediaPrivate::ranges::impl::min_fn made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::ranges::impl::min_fn of its own,
+    which Python owns, holding what this one holds.
+    """
+    return min_fn(self)
+
+  def __deepcopy__(self, memo: dict) -> min_fn:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::ranges::impl::min_fn whole."""
+    return min_fn(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::ranges::impl::min_fn::min_fn()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-ranges-impl-min_fn.html#min_fn
+    """
+    #  QtMultimediaPrivate::ranges::impl::min_fn::min_fn()
+    self._noteCreation(min_fn, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate6ranges4impl6min_fnC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: min_fn) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::ranges::impl::min_fn::min_fn(const
+    QtMultimediaPrivate::ranges::impl::min_fn &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-ranges-impl-min_fn.html#min_fn
+
+    Parameters
+    ----------
+
+    other : min_fn
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::ranges::impl::min_fn, which stays Python's own.
+    """
+    #  QtMultimediaPrivate::ranges::impl::min_fn::min_fn(const
+    #      QtMultimediaPrivate::ranges::impl::min_fn &other)
+    self._noteCreation(min_fn, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate6ranges4impl6min_fnC1ERKS2_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

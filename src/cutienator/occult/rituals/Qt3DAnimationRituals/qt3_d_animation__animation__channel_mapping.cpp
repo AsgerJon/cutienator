@@ -333,3 +333,160 @@ void ritual_own_ZN13Qt3DAnimation9Animation14ChannelMapping16syncFromFrontEndEPK
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString
+//      Qt3DAnimation::Animation::ChannelMapping::m_channelName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation9Animation14ChannelMapping13m_channelName(
+    Qt3DAnimation::Animation::ChannelMapping *self) {
+  return new QString(self->m_channelName);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::Animation::ChannelMapping::m_channelName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation14ChannelMapping13m_channelName(
+    Qt3DAnimation::Animation::ChannelMapping *self,
+    const QString *value) {
+  self->m_channelName = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::ChannelMapping::m_targetId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_13Qt3DAnimation9Animation14ChannelMapping10m_targetId(
+    Qt3DAnimation::Animation::ChannelMapping *self) {
+  return &self->m_targetId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::ChannelMapping::m_targetId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation14ChannelMapping10m_targetId(
+    Qt3DAnimation::Animation::ChannelMapping *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_targetId = *value;
+}
+
+//  reads the data member int
+//      Qt3DAnimation::Animation::ChannelMapping::m_type
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation9Animation14ChannelMapping6m_type(
+    Qt3DAnimation::Animation::ChannelMapping *self) {
+  return self->m_type;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::Animation::ChannelMapping::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation14ChannelMapping6m_type(
+    Qt3DAnimation::Animation::ChannelMapping *self,
+    int value) {
+  self->m_type = value;
+}
+
+//  reads the data member int
+//      Qt3DAnimation::Animation::ChannelMapping::m_componentCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation9Animation14ChannelMapping16m_componentCount(
+    Qt3DAnimation::Animation::ChannelMapping *self) {
+  return self->m_componentCount;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::Animation::ChannelMapping::m_componentCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation14ChannelMapping16m_componentCount(
+    Qt3DAnimation::Animation::ChannelMapping *self,
+    int value) {
+  self->m_componentCount = value;
+}
+
+//  reads the data member const char *
+//      Qt3DAnimation::Animation::ChannelMapping::m_propertyName
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_13Qt3DAnimation9Animation14ChannelMapping14m_propertyName(
+    Qt3DAnimation::Animation::ChannelMapping *self) {
+  return self->m_propertyName;
+}
+
+//  writes the data member const char *
+//      Qt3DAnimation::Animation::ChannelMapping::m_propertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation14ChannelMapping14m_propertyName(
+    Qt3DAnimation::Animation::ChannelMapping *self,
+    const char *value) {
+  self->m_propertyName = value;
+}
+
+//  reads the data member QAnimationCallback *
+//      Qt3DAnimation::Animation::ChannelMapping::m_callback
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAnimationCallback *ritual_get_13Qt3DAnimation9Animation14ChannelMapping10m_callback(
+    Qt3DAnimation::Animation::ChannelMapping *self) {
+  return self->m_callback;
+}
+
+//  writes the data member QAnimationCallback *
+//      Qt3DAnimation::Animation::ChannelMapping::m_callback
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation14ChannelMapping10m_callback(
+    Qt3DAnimation::Animation::ChannelMapping *self,
+    Qt3DAnimation::QAnimationCallback *value) {
+  self->m_callback = value;
+}
+
+//  reads the data member QAnimationCallback::Flags
+//      Qt3DAnimation::Animation::ChannelMapping::m_callbackFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation9Animation14ChannelMapping15m_callbackFlags(
+    Qt3DAnimation::Animation::ChannelMapping *self) {
+  return static_cast<int>(self->m_callbackFlags.toInt());
+}
+
+//  writes the data member QAnimationCallback::Flags
+//      Qt3DAnimation::Animation::ChannelMapping::m_callbackFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation14ChannelMapping15m_callbackFlags(
+    Qt3DAnimation::Animation::ChannelMapping *self,
+    int value) {
+  self->m_callbackFlags = QFlags<Qt3DAnimation::QAnimationCallback::Flag>::fromInt(value);
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::ChannelMapping::m_skeletonId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_13Qt3DAnimation9Animation14ChannelMapping12m_skeletonId(
+    Qt3DAnimation::Animation::ChannelMapping *self) {
+  return &self->m_skeletonId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::ChannelMapping::m_skeletonId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation14ChannelMapping12m_skeletonId(
+    Qt3DAnimation::Animation::ChannelMapping *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_skeletonId = *value;
+}
+
+//  reads the data member MappingType
+//      Qt3DAnimation::Animation::ChannelMapping::m_mappingType
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::ChannelMapping::MappingType ritual_get_13Qt3DAnimation9Animation14ChannelMapping13m_mappingType(
+    Qt3DAnimation::Animation::ChannelMapping *self) {
+  return self->m_mappingType;
+}
+
+//  writes the data member MappingType
+//      Qt3DAnimation::Animation::ChannelMapping::m_mappingType
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation14ChannelMapping13m_mappingType(
+    Qt3DAnimation::Animation::ChannelMapping *self,
+    Qt3DAnimation::Animation::ChannelMapping::MappingType value) {
+  self->m_mappingType = value;
+}

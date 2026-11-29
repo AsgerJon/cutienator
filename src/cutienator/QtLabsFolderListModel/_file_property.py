@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,10 @@ class FileProperty(CuteMixin, metaclass=MetaCute):
   Every function of Qt's FileProperty that has a ritual and that Python can
   call so far, 11 names in all: 'fileName', 'filePath', 'baseName', 'size',
   'suffix', 'isDir', 'isFile', 'lastModified', 'lastRead', '__ne__',
-  '__eq__'. It can be made from Python, in 1 way; see '__init__'.
+  '__eq__'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's FileProperty that Python can read are attributes, 9 in all:
+  'mFileName', 'mFilePath', 'mBaseName', 'mSuffix', 'mSize', 'mIsDir',
+  'mIsFile', 'mLastModified', 'mLastRead'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +65,7 @@ class FileProperty(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 17 functions Qt declares: 3 not a gap.
+  3 of the 18 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -103,12 +108,106 @@ class FileProperty(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's FileProperty, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  mFileName = Field()
+  mFilePath = Field()
+  mBaseName = Field()
+  mSuffix = Field()
+  mSize = Field()
+  mIsDir = Field()
+  mIsFile = Field()
+  mLastModified = Field()
+  mLastRead = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mFileName.GET
+  def _getMFileName(self) -> str:
+    """
+    Reads Qt's data member 'QString FileProperty::mFileName'.
+    """
+    #  reads the data member QString FileProperty::mFileName
+    return self.uglySide.call('ritual_get_12FileProperty9mFileName')
+
+  @mFilePath.GET
+  def _getMFilePath(self) -> str:
+    """
+    Reads Qt's data member 'QString FileProperty::mFilePath'.
+    """
+    #  reads the data member QString FileProperty::mFilePath
+    return self.uglySide.call('ritual_get_12FileProperty9mFilePath')
+
+  @mBaseName.GET
+  def _getMBaseName(self) -> str:
+    """
+    Reads Qt's data member 'QString FileProperty::mBaseName'.
+    """
+    #  reads the data member QString FileProperty::mBaseName
+    return self.uglySide.call('ritual_get_12FileProperty9mBaseName')
+
+  @mSuffix.GET
+  def _getMSuffix(self) -> str:
+    """
+    Reads Qt's data member 'QString FileProperty::mSuffix'.
+    """
+    #  reads the data member QString FileProperty::mSuffix
+    return self.uglySide.call('ritual_get_12FileProperty7mSuffix')
+
+  @mSize.GET
+  def _getMSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64 FileProperty::mSize'.
+    """
+    #  reads the data member qint64 FileProperty::mSize
+    return self.uglySide.call('ritual_get_12FileProperty5mSize')
+
+  @mIsDir.GET
+  def _getMIsDir(self) -> bool:
+    """
+    Reads Qt's data member 'bool FileProperty::mIsDir'.
+    """
+    #  reads the data member bool FileProperty::mIsDir
+    return self.uglySide.call('ritual_get_12FileProperty6mIsDir')
+
+  @mIsFile.GET
+  def _getMIsFile(self) -> bool:
+    """
+    Reads Qt's data member 'bool FileProperty::mIsFile'.
+    """
+    #  reads the data member bool FileProperty::mIsFile
+    return self.uglySide.call('ritual_get_12FileProperty7mIsFile')
+
+  @mLastModified.GET
+  def _getMLastModified(self) -> QDateTime:
+    """
+    Reads Qt's data member 'QDateTime FileProperty::mLastModified' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this FileProperty. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDateTime FileProperty::mLastModified
+    address = self.uglySide.call('ritual_get_12FileProperty13mLastModified')
+    from ..QtCore import QDateTime
+    return QDateTime._cuteInside(address, self)
+
+  @mLastRead.GET
+  def _getMLastRead(self) -> QDateTime:
+    """
+    Reads Qt's data member 'QDateTime FileProperty::mLastRead' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this FileProperty. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDateTime FileProperty::mLastRead
+    address = self.uglySide.call('ritual_get_12FileProperty9mLastRead')
+    from ..QtCore import QDateTime
+    return QDateTime._cuteInside(address, self)
 
   def fileName(self) -> str:
     """
@@ -235,6 +334,111 @@ class FileProperty(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mFileName.SET
+  def _setMFileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString FileProperty::mFileName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('mFileName', value, str)
+    #  writes the data member QString FileProperty::mFileName
+    self.uglySide.call('ritual_set_12FileProperty9mFileName', value)
+
+  @mFilePath.SET
+  def _setMFilePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString FileProperty::mFilePath'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('mFilePath', value, str)
+    #  writes the data member QString FileProperty::mFilePath
+    self.uglySide.call('ritual_set_12FileProperty9mFilePath', value)
+
+  @mBaseName.SET
+  def _setMBaseName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString FileProperty::mBaseName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('mBaseName', value, str)
+    #  writes the data member QString FileProperty::mBaseName
+    self.uglySide.call('ritual_set_12FileProperty9mBaseName', value)
+
+  @mSuffix.SET
+  def _setMSuffix(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString FileProperty::mSuffix'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('mSuffix', value, str)
+    #  writes the data member QString FileProperty::mSuffix
+    self.uglySide.call('ritual_set_12FileProperty7mSuffix', value)
+
+  @mSize.SET
+  def _setMSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 FileProperty::mSize'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mSize', value, int)
+    #  writes the data member qint64 FileProperty::mSize
+    self.uglySide.call('ritual_set_12FileProperty5mSize', value)
+
+  @mIsDir.SET
+  def _setMIsDir(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool FileProperty::mIsDir'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('mIsDir', value, bool)
+    #  writes the data member bool FileProperty::mIsDir
+    self.uglySide.call('ritual_set_12FileProperty6mIsDir', value)
+
+  @mIsFile.SET
+  def _setMIsFile(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool FileProperty::mIsFile'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('mIsFile', value, bool)
+    #  writes the data member bool FileProperty::mIsFile
+    self.uglySide.call('ritual_set_12FileProperty7mIsFile', value)
+
+  @mLastModified.SET
+  def _setMLastModified(self, value: QDateTime) -> None:
+    """
+    Writes Qt's data member 'QDateTime FileProperty::mLastModified'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QDateTime
+    if not isinstance(value, QDateTime):
+      raise TypeException('mLastModified', value, QDateTime)
+    #  writes the data member QDateTime FileProperty::mLastModified
+    self.uglySide.call(
+        'ritual_set_12FileProperty13mLastModified', self._valueOf(value),
+    )
+
+  @mLastRead.SET
+  def _setMLastRead(self, value: QDateTime) -> None:
+    """
+    Writes Qt's data member 'QDateTime FileProperty::mLastRead'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QDateTime
+    if not isinstance(value, QDateTime):
+      raise TypeException('mLastRead', value, QDateTime)
+    #  writes the data member QDateTime FileProperty::mLastRead
+    self.uglySide.call(
+        'ritual_set_12FileProperty9mLastRead', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,6 +446,17 @@ class FileProperty(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> FileProperty:
+    """
+    Gives a new FileProperty made by Qt's copy constructor: a C++
+    FileProperty of its own, which Python owns, holding what this one holds.
+    """
+    return FileProperty(self)
+
+  def __deepcopy__(self, memo: dict) -> FileProperty:
+    """As '__copy__': C++ copies a FileProperty whole."""
+    return FileProperty(self)
 
   @overload(THIS)
   def __ne__(self, fileInfo: FileProperty) -> bool:
@@ -327,6 +542,26 @@ class FileProperty(CuteMixin, metaclass=MetaCute):
       info = QFileInfo()
     self._noteCreation(FileProperty, lambda: Rituals.call(
         'ritual_ZN12FilePropertyC1ERK9QFileInfo', self._valueOf(info),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: FileProperty) -> None:
+    """
+    Notes what was given, for Qt's 'FileProperty::FileProperty(const
+    FileProperty &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/fileproperty.html#FileProperty
+
+    Parameters
+    ----------
+
+    other : FileProperty
+      Passed on as a value: Qt reads the C++ FileProperty, which stays
+      Python's own.
+    """
+    #  FileProperty::FileProperty(const FileProperty &other)
+    self._noteCreation(FileProperty, lambda: Rituals.call(
+        'ritual_ZN12FilePropertyC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

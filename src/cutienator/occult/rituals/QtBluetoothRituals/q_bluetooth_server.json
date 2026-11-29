@@ -55,6 +55,8 @@
     ],
     "ritual_ZN16QBluetoothServer6d_funcEv": ["address", "address"],
     "ritual_ZNK16QBluetoothServer6d_funcEv": ["address", "address"],
-    "ritual_take_QBluetoothServer": ["bool", "address", "chars", "address"]
+    "ritual_take_QBluetoothServer": ["bool", "address", "chars", "address"],
+    "ritual_get_16QBluetoothServer5d_ptr": ["address", "address"],
+    "ritual_set_16QBluetoothServer5d_ptr": ["nothing", "address", "address"]
   }
 }

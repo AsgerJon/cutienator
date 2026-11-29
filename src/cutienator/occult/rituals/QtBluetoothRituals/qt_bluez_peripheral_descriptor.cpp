@@ -128,3 +128,94 @@ void ritual_drop_QtBluezPeripheralDescriptor__InterfaceList(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(bluez)
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QtBluetoothPrivate::OrgBluezGattDescriptor1Adaptor
+//      * QtBluezPeripheralDescriptor::m_adaptor
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgBluezGattDescriptor1Adaptor *ritual_get_27QtBluezPeripheralDescriptor9m_adaptor(
+    QtBluezPeripheralDescriptor *self) {
+  return self->m_adaptor;
+}
+
+//  writes the data member QtBluetoothPrivate::OrgBluezGattDescriptor1Adaptor
+//      * QtBluezPeripheralDescriptor::m_adaptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QtBluezPeripheralDescriptor9m_adaptor(
+    QtBluezPeripheralDescriptor *self,
+    QtBluetoothPrivate::OrgBluezGattDescriptor1Adaptor *value) {
+  self->m_adaptor = value;
+}
+
+//  reads the data member QString
+//      QtBluezPeripheralDescriptor::m_characteristicPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QtBluezPeripheralDescriptor20m_characteristicPath(
+    QtBluezPeripheralDescriptor *self) {
+  return new QString(self->m_characteristicPath);
+}
+
+//  writes the data member QString
+//      QtBluezPeripheralDescriptor::m_characteristicPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QtBluezPeripheralDescriptor20m_characteristicPath(
+    QtBluezPeripheralDescriptor *self,
+    const QString *value) {
+  self->m_characteristicPath = *value;
+}
+
+//  reads the data member QByteArray QtBluezPeripheralDescriptor::m_value
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_27QtBluezPeripheralDescriptor7m_value(
+    QtBluezPeripheralDescriptor *self) {
+  return &self->m_value;
+}
+
+//  writes the data member QByteArray QtBluezPeripheralDescriptor::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QtBluezPeripheralDescriptor7m_value(
+    QtBluezPeripheralDescriptor *self,
+    const QByteArray *value) {
+  self->m_value = *value;
+}
+
+//  reads the data member QStringList QtBluezPeripheralDescriptor::m_flags
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_27QtBluezPeripheralDescriptor7m_flags(
+    QtBluezPeripheralDescriptor *self) {
+  return &self->m_flags;
+}
+
+//  writes the data member QStringList QtBluezPeripheralDescriptor::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QtBluezPeripheralDescriptor7m_flags(
+    QtBluezPeripheralDescriptor *self,
+    const QList<QString> *value) {
+  self->m_flags = *value;
+}
+
+//  reads the data member QLowEnergyHandle
+//      QtBluezPeripheralDescriptor::m_characteristicHandle
+extern "C" Q_DECL_EXPORT
+QLowEnergyHandle ritual_get_27QtBluezPeripheralDescriptor22m_characteristicHandle(
+    QtBluezPeripheralDescriptor *self) {
+  return self->m_characteristicHandle;
+}
+
+//  writes the data member QLowEnergyHandle
+//      QtBluezPeripheralDescriptor::m_characteristicHandle
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QtBluezPeripheralDescriptor22m_characteristicHandle(
+    QtBluezPeripheralDescriptor *self,
+    QLowEnergyHandle value) {
+  self->m_characteristicHandle = value;
+}
+
+#endif  // QT_CONFIG(bluez)

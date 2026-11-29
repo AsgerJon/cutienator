@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +52,10 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuick3DPhysicsMesh that has a ritual and that
   Python can call so far, 2 names in all: 'ref', 'deref'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQuick3DPhysicsMesh that Python can read are attributes, 5 in all:
+  'm_meshPath', 'm_meshGeometry', 'm_ssgMesh', 'm_posOffset', 'refCount'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,11 +63,17 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuick3DPhysicsMesh::~QQuick3DPhysicsMesh()': the destructor:
     Python removes its C++ QQuick3DPhysicsMesh by it, and has no other use
     for it.
+  - Qt's 'reads the data member physx::PxConvexMesh *
+    QQuick3DPhysicsMesh::m_convexMesh': gives 'physx::PxConvexMesh', which
+    has no cute class yet.
+  - Qt's 'reads the data member physx::PxTriangleMesh *
+    QQuick3DPhysicsMesh::m_triangleMesh': gives 'physx::PxTriangleMesh',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  9 of the 14 functions Qt declares: 4 Qt's library has no name for it, and
+  9 of the 15 functions Qt declares: 4 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 2 leans on
   'lcQuick3dPhysics()', which Qt's source does not mark for use from outside
   Qt and has no code for that could be taken; 2 leans on
@@ -127,6 +139,16 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DPhysicsMesh, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_meshPath = Field()
+  m_meshGeometry = Field()
+  m_ssgMesh = Field()
+  m_posOffset = Field()
+  refCount = Field()
 
   #  Virtual Variables
 
@@ -134,9 +156,129 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_meshPath.GET
+  def _getM_meshPath(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuick3DPhysicsMesh::m_meshPath'.
+    """
+    #  reads the data member QString QQuick3DPhysicsMesh::m_meshPath
+    return self.uglySide.call('ritual_get_19QQuick3DPhysicsMesh10m_meshPath')
+
+  @m_meshGeometry.GET
+  def _getM_meshGeometry(self) -> Optional[QQuick3DGeometry]:
+    """
+    Reads Qt's data member 'const QQuick3DGeometry *
+    QQuick3DPhysicsMesh::m_meshGeometry'.
+    """
+    #  reads the data member const QQuick3DGeometry *
+    #      QQuick3DPhysicsMesh::m_meshGeometry
+    address = self.uglySide.call(
+        'ritual_get_19QQuick3DPhysicsMesh14m_meshGeometry',
+    )
+    from ..QtQuick3D import QQuick3DGeometry
+    return QQuick3DGeometry._cuteAt(address)
+
+  @m_ssgMesh.GET
+  def _getM_ssgMesh(self) -> QSSGMesh.Mesh:
+    """
+    Reads Qt's data member 'QSSGMesh::Mesh QQuick3DPhysicsMesh::m_ssgMesh' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DPhysicsMesh. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSSGMesh::Mesh QQuick3DPhysicsMesh::m_ssgMesh
+    address = self.uglySide.call(
+        'ritual_get_19QQuick3DPhysicsMesh9m_ssgMesh',
+    )
+    return QSSGMesh.Mesh._cuteInside(address, self)
+
+  @m_posOffset.GET
+  def _getM_posOffset(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DPhysicsMesh::m_posOffset'.
+    """
+    #  reads the data member int QQuick3DPhysicsMesh::m_posOffset
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DPhysicsMesh11m_posOffset',
+    )
+
+  @refCount.GET
+  def _getRefCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DPhysicsMesh::refCount'.
+    """
+    #  reads the data member int QQuick3DPhysicsMesh::refCount
+    return self.uglySide.call('ritual_get_19QQuick3DPhysicsMesh8refCount')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_meshPath.SET
+  def _setM_meshPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuick3DPhysicsMesh::m_meshPath'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_meshPath', value, str)
+    #  writes the data member QString QQuick3DPhysicsMesh::m_meshPath
+    self.uglySide.call('ritual_set_19QQuick3DPhysicsMesh10m_meshPath', value)
+
+  @m_meshGeometry.SET
+  def _setM_meshGeometry(self, value: QQuick3DGeometry) -> None:
+    """
+    Writes Qt's data member 'const QQuick3DGeometry *
+    QQuick3DPhysicsMesh::m_meshGeometry'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DGeometry
+    if not isinstance(value, (QQuick3DGeometry, NoneType)):
+      raise TypeException(
+          'm_meshGeometry', value, QQuick3DGeometry, NoneType)
+    #  writes the data member const QQuick3DGeometry *
+    #      QQuick3DPhysicsMesh::m_meshGeometry
+    self.uglySide.call(
+        'ritual_set_19QQuick3DPhysicsMesh14m_meshGeometry',
+        self._addressOf(value),
+    )
+
+  @m_ssgMesh.SET
+  def _setM_ssgMesh(self, value: QSSGMesh.Mesh) -> None:
+    """
+    Writes Qt's data member 'QSSGMesh::Mesh QQuick3DPhysicsMesh::m_ssgMesh'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGMesh.Mesh):
+      raise TypeException('m_ssgMesh', value, QSSGMesh.Mesh)
+    #  writes the data member QSSGMesh::Mesh QQuick3DPhysicsMesh::m_ssgMesh
+    self.uglySide.call(
+        'ritual_set_19QQuick3DPhysicsMesh9m_ssgMesh', self._valueOf(value),
+    )
+
+  @m_posOffset.SET
+  def _setM_posOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DPhysicsMesh::m_posOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_posOffset', value, int)
+    #  writes the data member int QQuick3DPhysicsMesh::m_posOffset
+    self.uglySide.call(
+        'ritual_set_19QQuick3DPhysicsMesh11m_posOffset', value,
+    )
+
+  @refCount.SET
+  def _setRefCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DPhysicsMesh::refCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('refCount', value, int)
+    #  writes the data member int QQuick3DPhysicsMesh::refCount
+    self.uglySide.call('ritual_set_19QQuick3DPhysicsMesh8refCount', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,6 +287,18 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuick3DPhysicsMesh:
+    """
+    Gives a new QQuick3DPhysicsMesh made by Qt's copy constructor: a C++
+    QQuick3DPhysicsMesh of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuick3DPhysicsMesh(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3DPhysicsMesh:
+    """As '__copy__': C++ copies a QQuick3DPhysicsMesh whole."""
+    return QQuick3DPhysicsMesh(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +348,29 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuick3DPhysicsMesh, lambda: Rituals.call(
         'ritual_ZN19QQuick3DPhysicsMeshC1EPK16QQuick3DGeometry',
         self._addressOf(geometrySource),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3DPhysicsMesh) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DPhysicsMesh::QQuick3DPhysicsMesh(const QQuick3DPhysicsMesh
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dphysicsmesh.html#QQuick3DPhysicsMesh
+
+    Parameters
+    ----------
+
+    other : QQuick3DPhysicsMesh
+      Passed on as a value: Qt reads the C++ QQuick3DPhysicsMesh, which stays
+      Python's own.
+    """
+    #  QQuick3DPhysicsMesh::QQuick3DPhysicsMesh(const QQuick3DPhysicsMesh
+    #      &other)
+    self._noteCreation(QQuick3DPhysicsMesh, lambda: Rituals.call(
+        'ritual_ZN19QQuick3DPhysicsMeshC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,6 +7,49 @@
   "sigils": {
     "ritual_ZN17QQmlJSCompilePass23ObjectOrArrayDefinitionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QQmlJSCompilePass23ObjectOrArrayDefinitionC1Ev": ["address"],
+    "ritual_ZN17QQmlJSCompilePass23ObjectOrArrayDefinitionC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass23ObjectOrArrayDefinition17instructionOffset": [
+      "int", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass23ObjectOrArrayDefinition17instructionOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQmlJSCompilePass23ObjectOrArrayDefinition15internalClassId": [
+      "int", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass23ObjectOrArrayDefinition15internalClassId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQmlJSCompilePass23ObjectOrArrayDefinition4argc": [
+      "int", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass23ObjectOrArrayDefinition4argc": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQmlJSCompilePass23ObjectOrArrayDefinition4argv": [
+      "int", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass23ObjectOrArrayDefinition4argv": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQmlJSCompilePass__ObjectOrArrayDefinition": [
+      "address"
+    ],
+    "ritual_list_add_QQmlJSCompilePass__ObjectOrArrayDefinition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlJSCompilePass__ObjectOrArrayDefinition": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlJSCompilePass__ObjectOrArrayDefinition": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlJSCompilePass__ObjectOrArrayDefinition": [
+      "nothing", "address"
     ]
   }
 }

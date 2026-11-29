@@ -206,3 +206,138 @@ QTextCursor *ritual_ZN18QTextCursorPrivate12fromPositionEP20QTextDocumentPrivate
     int pos) {
   return new QTextCursor(QTextCursorPrivate::fromPosition(d, pos));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTextDocumentPrivate * QTextCursorPrivate::priv
+extern "C" Q_DECL_EXPORT
+QTextDocumentPrivate *ritual_get_18QTextCursorPrivate4priv(
+    QTextCursorPrivate *self) {
+  return self->priv;
+}
+
+//  writes the data member QTextDocumentPrivate * QTextCursorPrivate::priv
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextCursorPrivate4priv(
+    QTextCursorPrivate *self,
+    QTextDocumentPrivate *value) {
+  self->priv = value;
+}
+
+//  reads the data member qreal QTextCursorPrivate::x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QTextCursorPrivate1x(QTextCursorPrivate *self) {
+  return self->x;
+}
+
+//  writes the data member qreal QTextCursorPrivate::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextCursorPrivate1x(
+    QTextCursorPrivate *self,
+    qreal value) {
+  self->x = value;
+}
+
+//  reads the data member int QTextCursorPrivate::position
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextCursorPrivate8position(QTextCursorPrivate *self) {
+  return self->position;
+}
+
+//  writes the data member int QTextCursorPrivate::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextCursorPrivate8position(
+    QTextCursorPrivate *self,
+    int value) {
+  self->position = value;
+}
+
+//  reads the data member int QTextCursorPrivate::anchor
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextCursorPrivate6anchor(QTextCursorPrivate *self) {
+  return self->anchor;
+}
+
+//  writes the data member int QTextCursorPrivate::anchor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextCursorPrivate6anchor(
+    QTextCursorPrivate *self,
+    int value) {
+  self->anchor = value;
+}
+
+//  reads the data member int QTextCursorPrivate::adjusted_anchor
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextCursorPrivate15adjusted_anchor(
+    QTextCursorPrivate *self) {
+  return self->adjusted_anchor;
+}
+
+//  writes the data member int QTextCursorPrivate::adjusted_anchor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextCursorPrivate15adjusted_anchor(
+    QTextCursorPrivate *self,
+    int value) {
+  self->adjusted_anchor = value;
+}
+
+//  reads the data member int QTextCursorPrivate::currentCharFormat
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextCursorPrivate17currentCharFormat(
+    QTextCursorPrivate *self) {
+  return self->currentCharFormat;
+}
+
+//  writes the data member int QTextCursorPrivate::currentCharFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextCursorPrivate17currentCharFormat(
+    QTextCursorPrivate *self,
+    int value) {
+  self->currentCharFormat = value;
+}
+
+//  reads the data member uint QTextCursorPrivate::visualNavigation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QTextCursorPrivate16visualNavigation(
+    QTextCursorPrivate *self) {
+  return self->visualNavigation;
+}
+
+//  writes the data member uint QTextCursorPrivate::visualNavigation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextCursorPrivate16visualNavigation(
+    QTextCursorPrivate *self,
+    uint value) {
+  self->visualNavigation = value;
+}
+
+//  reads the data member uint QTextCursorPrivate::keepPositionOnInsert
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QTextCursorPrivate20keepPositionOnInsert(
+    QTextCursorPrivate *self) {
+  return self->keepPositionOnInsert;
+}
+
+//  writes the data member uint QTextCursorPrivate::keepPositionOnInsert
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextCursorPrivate20keepPositionOnInsert(
+    QTextCursorPrivate *self,
+    uint value) {
+  self->keepPositionOnInsert = value;
+}
+
+//  reads the data member uint QTextCursorPrivate::changed
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QTextCursorPrivate7changed(QTextCursorPrivate *self) {
+  return self->changed;
+}
+
+//  writes the data member uint QTextCursorPrivate::changed
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextCursorPrivate7changed(
+    QTextCursorPrivate *self,
+    uint value) {
+  self->changed = value;
+}

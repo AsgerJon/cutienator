@@ -66,6 +66,34 @@
     ],
     "ritual_drop_QSSGGlobalRenderNodeData__QSSGGlobalRenderNodeData_LayerNodeView": [
       "nothing", "address"
+    ],
+    "ritual_get_24QSSGGlobalRenderNodeData10m_rootNode": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGGlobalRenderNodeData10m_rootNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGGlobalRenderNodeData6m_size": ["size_t", "address"],
+    "ritual_set_24QSSGGlobalRenderNodeData6m_size": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_24QSSGGlobalRenderNodeData11m_nodeCount": [
+      "size_t", "address"
+    ],
+    "ritual_set_24QSSGGlobalRenderNodeData11m_nodeCount": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_24QSSGGlobalRenderNodeData9m_version": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_24QSSGGlobalRenderNodeData9m_version": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_24QSSGGlobalRenderNodeData17m_stateGeneration": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_24QSSGGlobalRenderNodeData17m_stateGeneration": [
+      "nothing", "address", "unsigned short"
     ]
   }
 }

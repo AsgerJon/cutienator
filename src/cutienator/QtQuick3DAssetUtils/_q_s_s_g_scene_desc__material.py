@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -38,7 +39,7 @@ class Material(QSSGSceneDesc.Node):
   -----------
 
   No function of Qt's QSSGSceneDesc::Material yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,6 +103,18 @@ class Material(QSSGSceneDesc.Node):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Material:
+    """
+    Gives a new QSSGSceneDesc::Material made by Qt's copy constructor: a C++
+    QSSGSceneDesc::Material of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Material(self)
+
+  def __deepcopy__(self, memo: dict) -> Material:
+    """As '__copy__': C++ copies a QSSGSceneDesc::Material whole."""
+    return Material(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +139,28 @@ class Material(QSSGSceneDesc.Node):
     self._noteCreation(Material, lambda: Rituals.call(
         'ritual_ZN13QSSGSceneDesc8MaterialC1EN21QSSGRenderGraphObject4TypeE',
         rt.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Material) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGSceneDesc::Material::Material(const
+    QSSGSceneDesc::Material &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgscenedesc-material.html#Material
+
+    Parameters
+    ----------
+
+    other : Material
+      Passed on as a value: Qt reads the C++ QSSGSceneDesc::Material, which
+      stays Python's own.
+    """
+    #  QSSGSceneDesc::Material::Material(const QSSGSceneDesc::Material
+    #      &other)
+    self._noteCreation(Material, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc8MaterialC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

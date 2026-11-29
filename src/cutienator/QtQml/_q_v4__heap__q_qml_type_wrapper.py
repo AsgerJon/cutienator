@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from . import QQmlTypeNameCache, QV4
@@ -55,13 +57,16 @@ class QQmlTypeWrapper(QV4.Heap.FunctionObject):
   that Python can call so far, 8 names in all: 'init', 'destroy',
   'metaObject', 'metaType', 'type', 'typeNameMode', 'kind', 'queryNamespace'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QV4::Heap::QQmlTypeWrapper
+  that Python can read are attributes, 1 in all: 'flags'; see the section
+  'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  2 of the 11 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
+  3 of the 12 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here; 1 Qt's library has no name for it, and its code in
+  Qt's source does not compile apart from its file; 1 leans on
   'QQmlPropertyData.
 
   What to expect
@@ -76,8 +81,8 @@ class QQmlTypeWrapper(QV4.Heap.FunctionObject):
     is as in C++.
   - Python never removes the C++ QV4::Heap::QQmlTypeWrapper.
   - Each name of Qt's QV4::Heap::QQmlTypeWrapper that has no cute function
-    yet, 'ensureConstructorsCache', 'warnIfUncreatable', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'ensureConstructorsCache', 'warnIfUncreatable', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::Heap::QQmlTypeWrapper, each a class in
@@ -121,12 +126,26 @@ class QQmlTypeWrapper(QV4.Heap.FunctionObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::QQmlTypeWrapper, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  flags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QV4::Heap::QQmlTypeWrapper::flags'.
+    """
+    #  reads the data member quint8 QV4::Heap::QQmlTypeWrapper::flags
+    return self.uglySide.call('ritual_get_3QV44Heap15QQmlTypeWrapper5flags')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -277,6 +296,17 @@ class QQmlTypeWrapper(QV4.Heap.FunctionObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QV4::Heap::QQmlTypeWrapper::flags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member quint8 QV4::Heap::QQmlTypeWrapper::flags
+    self.uglySide.call('ritual_set_3QV44Heap15QQmlTypeWrapper5flags', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,6 +318,19 @@ class QQmlTypeWrapper(QV4.Heap.FunctionObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::QQmlTypeWrapper::QQmlTypeWrapper()': the compiler
+    refuses its ritual as it would be written here: call to deleted function
+    'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.QQmlTypeWrapper.__init__' has no cute function yet. Qt's "
+        "'QV4::Heap::QQmlTypeWrapper::QQmlTypeWrapper()': the compiler "
+        "refuses its ritual as it would be written here: call to deleted "
+        "function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

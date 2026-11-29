@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -56,7 +57,7 @@ class QUnsortedModelEngine(QCompletionEngine):
 
   Every function of Qt's QUnsortedModelEngine that has a ritual and that
   Python can call so far, 3 names in all: 'filterOnDemand', 'filter',
-  'buildIndices'. It can be made from Python, in 1 way; see '__init__'.
+  'buildIndices'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,6 +127,18 @@ class QUnsortedModelEngine(QCompletionEngine):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QUnsortedModelEngine:
+    """
+    Gives a new QUnsortedModelEngine made by Qt's copy constructor: a C++
+    QUnsortedModelEngine of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QUnsortedModelEngine(self)
+
+  def __deepcopy__(self, memo: dict) -> QUnsortedModelEngine:
+    """As '__copy__': C++ copies a QUnsortedModelEngine whole."""
+    return QUnsortedModelEngine(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +165,29 @@ class QUnsortedModelEngine(QCompletionEngine):
     self._noteCreation(QUnsortedModelEngine, lambda: Rituals.call(
         'ritual_ZN20QUnsortedModelEngineC1EP17QCompleterPrivate',
         self._addressOf(c),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QUnsortedModelEngine) -> None:
+    """
+    Notes what was given, for Qt's
+    'QUnsortedModelEngine::QUnsortedModelEngine(const QUnsortedModelEngine
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qunsortedmodelengine.html#QUnsortedModelEngine
+
+    Parameters
+    ----------
+
+    other : QUnsortedModelEngine
+      Passed on as a value: Qt reads the C++ QUnsortedModelEngine, which
+      stays Python's own.
+    """
+    #  QUnsortedModelEngine::QUnsortedModelEngine(const QUnsortedModelEngine
+    #      &other)
+    self._noteCreation(QUnsortedModelEngine, lambda: Rituals.call(
+        'ritual_ZN20QUnsortedModelEngineC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

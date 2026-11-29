@@ -30,3 +30,87 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QSvgGlyphD1Ev(QSvgGlyph *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QSvgGlyph::QSvgGlyph(const QSvgGlyph &other)
+extern "C" Q_DECL_EXPORT
+QSvgGlyph *ritual_ZN9QSvgGlyphC1ERKS_(const QSvgGlyph *other) {
+  return new QSvgGlyph(*other);
+}
+
+//  reads the data member QString QSvgGlyph::m_unicode
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9QSvgGlyph9m_unicode(QSvgGlyph *self) {
+  return new QString(self->m_unicode);
+}
+
+//  writes the data member QString QSvgGlyph::m_unicode
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSvgGlyph9m_unicode(QSvgGlyph *self, const QString *value) {
+  self->m_unicode = *value;
+}
+
+//  reads the data member QPainterPath QSvgGlyph::m_path
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_9QSvgGlyph6m_path(QSvgGlyph *self) {
+  return &self->m_path;
+}
+
+//  writes the data member QPainterPath QSvgGlyph::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSvgGlyph6m_path(
+    QSvgGlyph *self,
+    const QPainterPath *value) {
+  self->m_path = *value;
+}
+
+//  reads the data member qreal QSvgGlyph::m_horizAdvX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_9QSvgGlyph11m_horizAdvX(QSvgGlyph *self) {
+  return self->m_horizAdvX;
+}
+
+//  writes the data member qreal QSvgGlyph::m_horizAdvX
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSvgGlyph11m_horizAdvX(QSvgGlyph *self, qreal value) {
+  self->m_horizAdvX = value;
+}
+
+//  QList<QSvgGlyph>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSvgGlyph> *ritual_list_make_QSvgGlyph() {
+  return new QList<QSvgGlyph>();
+}
+
+//  void QList<QSvgGlyph>::append(const QSvgGlyph &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSvgGlyph(
+    QList<QSvgGlyph> *self,
+    const QSvgGlyph *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSvgGlyph>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSvgGlyph(const QList<QSvgGlyph> *self) {
+  return self->size();
+}
+
+//  const QSvgGlyph &QList<QSvgGlyph>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSvgGlyph *ritual_list_at_QSvgGlyph(
+    const QList<QSvgGlyph> *self,
+    long long index) {
+  return new QSvgGlyph(self->at(index));
+}
+
+//  QList<QSvgGlyph>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSvgGlyph(QList<QSvgGlyph> *self) {
+  delete self;
+}

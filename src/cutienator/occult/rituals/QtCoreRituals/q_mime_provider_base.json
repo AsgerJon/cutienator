@@ -63,6 +63,18 @@
     ],
     "ritual_drop_QMimeProviderBase__QMimeTypePrivate_LocaleHash": [
       "nothing", "address"
+    ],
+    "ritual_get_17QMimeProviderBase4m_db": ["address", "address"],
+    "ritual_set_17QMimeProviderBase4m_db": ["nothing", "address", "address"],
+    "ritual_get_17QMimeProviderBase11m_directory": ["text", "address"],
+    "ritual_set_17QMimeProviderBase11m_directory": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QMimeProviderBase18m_overrideProvider": [
+      "address", "address"
+    ],
+    "ritual_set_17QMimeProviderBase18m_overrideProvider": [
+      "nothing", "address", "address"
     ]
   }
 }

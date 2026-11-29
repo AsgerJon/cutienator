@@ -29,3 +29,21 @@ void ritual_ZN25QQuickEllipseShapePrivate18RoundedCornerArrayD1Ev(
     QQuickEllipseShapePrivate::RoundedCornerArray *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickEllipseShapePrivate::RoundedCornerArray::RoundedCornerArray()
+extern "C" Q_DECL_EXPORT
+QQuickEllipseShapePrivate::RoundedCornerArray *ritual_ZN25QQuickEllipseShapePrivate18RoundedCornerArrayC1Ev() {
+  return new QQuickEllipseShapePrivate::RoundedCornerArray();
+}
+
+//  QQuickEllipseShapePrivate::RoundedCornerArray::RoundedCornerArray(const
+//      QQuickEllipseShapePrivate::RoundedCornerArray &other)
+extern "C" Q_DECL_EXPORT
+QQuickEllipseShapePrivate::RoundedCornerArray *ritual_ZN25QQuickEllipseShapePrivate18RoundedCornerArrayC1ERKS0_(
+    const QQuickEllipseShapePrivate::RoundedCornerArray *other) {
+  return new QQuickEllipseShapePrivate::RoundedCornerArray(*other);
+}

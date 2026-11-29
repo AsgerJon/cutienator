@@ -207,6 +207,18 @@ class QOpcUaHistoryData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaHistoryData:
+    """
+    Gives a new QOpcUaHistoryData made by Qt's copy constructor: a C++
+    QOpcUaHistoryData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaHistoryData(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaHistoryData:
+    """As '__copy__': C++ copies a QOpcUaHistoryData whole."""
+    return QOpcUaHistoryData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

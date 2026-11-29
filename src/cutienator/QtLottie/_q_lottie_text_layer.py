@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QLottieTextLayer(QLottieLayer):
   Every function of Qt's QLottieTextLayer that has a ritual and that Python
   can call so far, 6 names in all: 'clone', 'render', 'parse',
   'textDocument', 'setCharData', 'buildGlyphPaths'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QLottieTextLayer that Python can read are attributes, 1 in all:
+  'm_textDocument'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,9 +96,11 @@ class QLottieTextLayer(QLottieLayer):
     What exists
     -----------
 
-    No function of Qt's QLottieTextLayer::TextDocument yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QLottieTextLayer::TextDocument yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QLottieTextLayer::TextDocument that Python can read are attributes, 6 in
+    all: 'text', 'fontFamily', 'fontSize', 'fillColor', 'justification',
+    'tracking'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -140,6 +146,18 @@ class QLottieTextLayer(QLottieLayer):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QLottieTextLayer::TextDocument, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    text = Field()
+    fontFamily = Field()
+    fontSize = Field()
+    fillColor = Field()
+    justification = Field()
+    tracking = Field()
 
     #  Virtual Variables
 
@@ -147,9 +165,173 @@ class QLottieTextLayer(QLottieLayer):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @text.GET
+    def _getText(self) -> str:
+      """
+      Reads Qt's data member 'QString QLottieTextLayer::TextDocument::text'.
+      """
+      #  reads the data member QString QLottieTextLayer::TextDocument::text
+      return self.uglySide.call(
+          'ritual_get_16QLottieTextLayer12TextDocument4text',
+      )
+
+    @fontFamily.GET
+    def _getFontFamily(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QLottieTextLayer::TextDocument::fontFamily'.
+      """
+      #  reads the data member QString
+      #      QLottieTextLayer::TextDocument::fontFamily
+      return self.uglySide.call(
+          'ritual_get_16QLottieTextLayer12TextDocument10fontFamily',
+      )
+
+    @fontSize.GET
+    def _getFontSize(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QLottieTextLayer::TextDocument::fontSize'.
+      """
+      #  reads the data member qreal QLottieTextLayer::TextDocument::fontSize
+      return self.uglySide.call(
+          'ritual_get_16QLottieTextLayer12TextDocument8fontSize',
+      )
+
+    @fillColor.GET
+    def _getFillColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      QLottieTextLayer::TextDocument::fillColor' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QLottieTextLayer::TextDocument. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QColor
+      #      QLottieTextLayer::TextDocument::fillColor
+      address = self.uglySide.call(
+          'ritual_get_16QLottieTextLayer12TextDocument9fillColor',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @justification.GET
+    def _getJustification(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QLottieTextLayer::TextDocument::justification'.
+      """
+      #  reads the data member int
+      #      QLottieTextLayer::TextDocument::justification
+      return self.uglySide.call(
+          'ritual_get_16QLottieTextLayer12TextDocument13justification',
+      )
+
+    @tracking.GET
+    def _getTracking(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QLottieTextLayer::TextDocument::tracking'.
+      """
+      #  reads the data member qreal QLottieTextLayer::TextDocument::tracking
+      return self.uglySide.call(
+          'ritual_get_16QLottieTextLayer12TextDocument8tracking',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @text.SET
+    def _setText(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QLottieTextLayer::TextDocument::text'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('text', value, str)
+      #  writes the data member QString QLottieTextLayer::TextDocument::text
+      self.uglySide.call(
+          'ritual_set_16QLottieTextLayer12TextDocument4text', value,
+      )
+
+    @fontFamily.SET
+    def _setFontFamily(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QLottieTextLayer::TextDocument::fontFamily'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('fontFamily', value, str)
+      #  writes the data member QString
+      #      QLottieTextLayer::TextDocument::fontFamily
+      self.uglySide.call(
+          'ritual_set_16QLottieTextLayer12TextDocument10fontFamily', value,
+      )
+
+    @fontSize.SET
+    def _setFontSize(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QLottieTextLayer::TextDocument::fontSize'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('fontSize', value, int, float)
+      #  writes the data member qreal
+      #      QLottieTextLayer::TextDocument::fontSize
+      self.uglySide.call(
+          'ritual_set_16QLottieTextLayer12TextDocument8fontSize', value,
+      )
+
+    @fillColor.SET
+    def _setFillColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      QLottieTextLayer::TextDocument::fillColor'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('fillColor', value, QColor)
+      #  writes the data member QColor
+      #      QLottieTextLayer::TextDocument::fillColor
+      self.uglySide.call(
+          'ritual_set_16QLottieTextLayer12TextDocument9fillColor',
+          self._valueOf(value),
+      )
+
+    @justification.SET
+    def _setJustification(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QLottieTextLayer::TextDocument::justification'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('justification', value, int)
+      #  writes the data member int
+      #      QLottieTextLayer::TextDocument::justification
+      self.uglySide.call(
+          'ritual_set_16QLottieTextLayer12TextDocument13justification',
+          value,
+      )
+
+    @tracking.SET
+    def _setTracking(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QLottieTextLayer::TextDocument::tracking'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('tracking', value, int, float)
+      #  writes the data member qreal
+      #      QLottieTextLayer::TextDocument::tracking
+      self.uglySide.call(
+          'ritual_set_16QLottieTextLayer12TextDocument8tracking', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -159,9 +341,61 @@ class QLottieTextLayer(QLottieLayer):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TextDocument:
+      """
+      Gives a new QLottieTextLayer::TextDocument made by Qt's copy
+      constructor: a C++ QLottieTextLayer::TextDocument of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QLottieTextLayer.TextDocument(self)
+
+    def __deepcopy__(self, memo: dict) -> TextDocument:
+      """As '__copy__': C++ copies a QLottieTextLayer::TextDocument whole."""
+      return QLottieTextLayer.TextDocument(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLottieTextLayer::TextDocument::TextDocument()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlottietextlayer-textdocument.html#TextDocument
+      """
+      #  QLottieTextLayer::TextDocument::TextDocument()
+      self._noteCreation(QLottieTextLayer.TextDocument, lambda: Rituals.call(
+          'ritual_ZN16QLottieTextLayer12TextDocumentC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QLottieTextLayer.TextDocument) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLottieTextLayer::TextDocument::TextDocument(const
+      QLottieTextLayer::TextDocument &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlottietextlayer-textdocument.html#TextDocument
+
+      Parameters
+      ----------
+
+      other : QLottieTextLayer.TextDocument
+        Passed on as a value: Qt reads the C++
+        QLottieTextLayer::TextDocument, which stays Python's own.
+      """
+      #  QLottieTextLayer::TextDocument::TextDocument(const
+      #      QLottieTextLayer::TextDocument &other)
+      self._noteCreation(QLottieTextLayer.TextDocument, lambda: Rituals.call(
+          'ritual_ZN16QLottieTextLayer12TextDocumentC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,12 +439,32 @@ class QLottieTextLayer(QLottieLayer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieTextLayer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_textDocument = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_textDocument.GET
+  def _getM_textDocument(self) -> TextDocument:
+    """
+    Reads Qt's data member 'QLottieTextLayer::TextDocument
+    QLottieTextLayer::m_textDocument' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QLottieTextLayer. It keeps this object alive while it is held.
+    """
+    #  reads the data member TextDocument QLottieTextLayer::m_textDocument
+    address = self.uglySide.call(
+        'ritual_get_16QLottieTextLayer14m_textDocument',
+    )
+    return QLottieTextLayer.TextDocument._cuteInside(address, self)
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -276,6 +530,22 @@ class QLottieTextLayer(QLottieLayer):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_textDocument.SET
+  def _setM_textDocument(self, value: TextDocument) -> None:
+    """
+    Writes Qt's data member 'QLottieTextLayer::TextDocument
+    QLottieTextLayer::m_textDocument'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QLottieTextLayer.TextDocument):
+      raise TypeException(
+          'm_textDocument', value, QLottieTextLayer.TextDocument)
+    #  writes the data member TextDocument QLottieTextLayer::m_textDocument
+    self.uglySide.call(
+        'ritual_set_16QLottieTextLayer14m_textDocument',
+        self._valueOf(value),
+    )
+
   @overload(QMap[str, QJsonObject])
   def setCharData(self, chars: QMap[str, QJsonObject]) -> None:
     """
@@ -307,6 +577,18 @@ class QLottieTextLayer(QLottieLayer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieTextLayer:
+    """
+    Gives a new QLottieTextLayer made by Qt's copy constructor: a C++
+    QLottieTextLayer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLottieTextLayer(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieTextLayer:
+    """As '__copy__': C++ copies a QLottieTextLayer whole."""
+    return QLottieTextLayer(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

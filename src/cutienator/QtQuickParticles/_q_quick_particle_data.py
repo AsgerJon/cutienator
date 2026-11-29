@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,8 +55,15 @@ class QQuickParticleData(CuteMixin, metaclass=MetaCute):
   'setInstantaneousVX', 'setInstantaneousX', 'setInstantaneousAY',
   'setInstantaneousVY', 'setInstantaneousY', 'curX', 'curVX', 'curAX',
   'curY', 'curVY', 'curAY', 'debugDump', 'stillAlive', 'alive', 'lifeLeft',
-  'curSize', 'v4Value', 'extendLife', 'EPSILON'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'curSize', 'v4Value', 'extendLife', 'EPSILON'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QQuickParticleData that
+  Python can read are attributes, 36 in all: 'index', 'systemIndex', 'x',
+  'y', 't', 'lifeSpan', 'size', 'endSize', 'vx', 'vy', 'ax', 'ay', 'color',
+  'xx', 'xy', 'yx', 'yy', 'rotation', 'rotationVelocity', 'autoRotate',
+  'animIdx', 'frameDuration', 'frameAt', 'frameCount', 'animT', 'animX',
+  'animY', 'animWidth', 'animHeight', 'groupId', 'colorOwner',
+  'rotationOwner', 'deformationOwner', 'animationOwner', 'delegate',
+  'update'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,12 +117,378 @@ class QQuickParticleData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickParticleData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  index = Field()
+  systemIndex = Field()
+  x = Field()
+  y = Field()
+  t = Field()
+  lifeSpan = Field()
+  size = Field()
+  endSize = Field()
+  vx = Field()
+  vy = Field()
+  ax = Field()
+  ay = Field()
+  color = Field()
+  xx = Field()
+  xy = Field()
+  yx = Field()
+  yy = Field()
+  rotation = Field()
+  rotationVelocity = Field()
+  autoRotate = Field()
+  animIdx = Field()
+  frameDuration = Field()
+  frameAt = Field()
+  frameCount = Field()
+  animT = Field()
+  animX = Field()
+  animY = Field()
+  animWidth = Field()
+  animHeight = Field()
+  groupId = Field()
+  colorOwner = Field()
+  rotationOwner = Field()
+  deformationOwner = Field()
+  animationOwner = Field()
+  delegate = Field()
+  update = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticleData::index'.
+    """
+    #  reads the data member int QQuickParticleData::index
+    return self.uglySide.call('ritual_get_18QQuickParticleData5index')
+
+  @systemIndex.GET
+  def _getSystemIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticleData::systemIndex'.
+    """
+    #  reads the data member int QQuickParticleData::systemIndex
+    return self.uglySide.call('ritual_get_18QQuickParticleData11systemIndex')
+
+  @x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::x'.
+    """
+    #  reads the data member float QQuickParticleData::x
+    return self.uglySide.call('ritual_get_18QQuickParticleData1x')
+
+  @y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::y'.
+    """
+    #  reads the data member float QQuickParticleData::y
+    return self.uglySide.call('ritual_get_18QQuickParticleData1y')
+
+  @t.GET
+  def _getT(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::t'.
+    """
+    #  reads the data member float QQuickParticleData::t
+    return self.uglySide.call('ritual_get_18QQuickParticleData1t')
+
+  @lifeSpan.GET
+  def _getLifeSpan(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::lifeSpan'.
+    """
+    #  reads the data member float QQuickParticleData::lifeSpan
+    return self.uglySide.call('ritual_get_18QQuickParticleData8lifeSpan')
+
+  @size.GET
+  def _getSize(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::size'.
+    """
+    #  reads the data member float QQuickParticleData::size
+    return self.uglySide.call('ritual_get_18QQuickParticleData4size')
+
+  @endSize.GET
+  def _getEndSize(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::endSize'.
+    """
+    #  reads the data member float QQuickParticleData::endSize
+    return self.uglySide.call('ritual_get_18QQuickParticleData7endSize')
+
+  @vx.GET
+  def _getVx(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::vx'.
+    """
+    #  reads the data member float QQuickParticleData::vx
+    return self.uglySide.call('ritual_get_18QQuickParticleData2vx')
+
+  @vy.GET
+  def _getVy(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::vy'.
+    """
+    #  reads the data member float QQuickParticleData::vy
+    return self.uglySide.call('ritual_get_18QQuickParticleData2vy')
+
+  @ax.GET
+  def _getAx(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::ax'.
+    """
+    #  reads the data member float QQuickParticleData::ax
+    return self.uglySide.call('ritual_get_18QQuickParticleData2ax')
+
+  @ay.GET
+  def _getAy(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::ay'.
+    """
+    #  reads the data member float QQuickParticleData::ay
+    return self.uglySide.call('ritual_get_18QQuickParticleData2ay')
+
+  @color.GET
+  def _getColor(self) -> Color4ub:
+    """
+    Reads Qt's data member 'Color4ub QQuickParticleData::color' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickParticleData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Color4ub QQuickParticleData::color
+    address = self.uglySide.call('ritual_get_18QQuickParticleData5color')
+    from . import Color4ub
+    return Color4ub._cuteInside(address, self)
+
+  @xx.GET
+  def _getXx(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::xx'.
+    """
+    #  reads the data member float QQuickParticleData::xx
+    return self.uglySide.call('ritual_get_18QQuickParticleData2xx')
+
+  @xy.GET
+  def _getXy(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::xy'.
+    """
+    #  reads the data member float QQuickParticleData::xy
+    return self.uglySide.call('ritual_get_18QQuickParticleData2xy')
+
+  @yx.GET
+  def _getYx(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::yx'.
+    """
+    #  reads the data member float QQuickParticleData::yx
+    return self.uglySide.call('ritual_get_18QQuickParticleData2yx')
+
+  @yy.GET
+  def _getYy(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::yy'.
+    """
+    #  reads the data member float QQuickParticleData::yy
+    return self.uglySide.call('ritual_get_18QQuickParticleData2yy')
+
+  @rotation.GET
+  def _getRotation(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::rotation'.
+    """
+    #  reads the data member float QQuickParticleData::rotation
+    return self.uglySide.call('ritual_get_18QQuickParticleData8rotation')
+
+  @rotationVelocity.GET
+  def _getRotationVelocity(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::rotationVelocity'.
+    """
+    #  reads the data member float QQuickParticleData::rotationVelocity
+    return self.uglySide.call(
+        'ritual_get_18QQuickParticleData16rotationVelocity',
+    )
+
+  @autoRotate.GET
+  def _getAutoRotate(self) -> int:
+    """
+    Reads Qt's data member 'uchar QQuickParticleData::autoRotate'.
+    """
+    #  reads the data member uchar QQuickParticleData::autoRotate
+    return self.uglySide.call('ritual_get_18QQuickParticleData10autoRotate')
+
+  @animIdx.GET
+  def _getAnimIdx(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::animIdx'.
+    """
+    #  reads the data member float QQuickParticleData::animIdx
+    return self.uglySide.call('ritual_get_18QQuickParticleData7animIdx')
+
+  @frameDuration.GET
+  def _getFrameDuration(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::frameDuration'.
+    """
+    #  reads the data member float QQuickParticleData::frameDuration
+    return self.uglySide.call(
+        'ritual_get_18QQuickParticleData13frameDuration',
+    )
+
+  @frameAt.GET
+  def _getFrameAt(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::frameAt'.
+    """
+    #  reads the data member float QQuickParticleData::frameAt
+    return self.uglySide.call('ritual_get_18QQuickParticleData7frameAt')
+
+  @frameCount.GET
+  def _getFrameCount(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::frameCount'.
+    """
+    #  reads the data member float QQuickParticleData::frameCount
+    return self.uglySide.call('ritual_get_18QQuickParticleData10frameCount')
+
+  @animT.GET
+  def _getAnimT(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::animT'.
+    """
+    #  reads the data member float QQuickParticleData::animT
+    return self.uglySide.call('ritual_get_18QQuickParticleData5animT')
+
+  @animX.GET
+  def _getAnimX(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::animX'.
+    """
+    #  reads the data member float QQuickParticleData::animX
+    return self.uglySide.call('ritual_get_18QQuickParticleData5animX')
+
+  @animY.GET
+  def _getAnimY(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::animY'.
+    """
+    #  reads the data member float QQuickParticleData::animY
+    return self.uglySide.call('ritual_get_18QQuickParticleData5animY')
+
+  @animWidth.GET
+  def _getAnimWidth(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::animWidth'.
+    """
+    #  reads the data member float QQuickParticleData::animWidth
+    return self.uglySide.call('ritual_get_18QQuickParticleData9animWidth')
+
+  @animHeight.GET
+  def _getAnimHeight(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::animHeight'.
+    """
+    #  reads the data member float QQuickParticleData::animHeight
+    return self.uglySide.call('ritual_get_18QQuickParticleData10animHeight')
+
+  @groupId.GET
+  def _getGroupId(self) -> int:
+    """
+    Reads Qt's data member 'QQuickParticleGroupData::ID
+    QQuickParticleData::groupId'.
+    """
+    #  reads the data member QQuickParticleGroupData::ID
+    #      QQuickParticleData::groupId
+    return self.uglySide.call('ritual_get_18QQuickParticleData7groupId')
+
+  @colorOwner.GET
+  def _getColorOwner(self) -> Optional[QQuickImageParticle]:
+    """
+    Reads Qt's data member 'QQuickImageParticle *
+    QQuickParticleData::colorOwner'.
+    """
+    #  reads the data member QQuickImageParticle *
+    #      QQuickParticleData::colorOwner
+    address = self.uglySide.call(
+        'ritual_get_18QQuickParticleData10colorOwner',
+    )
+    from . import QQuickImageParticle
+    return QQuickImageParticle._cuteAt(address)
+
+  @rotationOwner.GET
+  def _getRotationOwner(self) -> Optional[QQuickImageParticle]:
+    """
+    Reads Qt's data member 'QQuickImageParticle *
+    QQuickParticleData::rotationOwner'.
+    """
+    #  reads the data member QQuickImageParticle *
+    #      QQuickParticleData::rotationOwner
+    address = self.uglySide.call(
+        'ritual_get_18QQuickParticleData13rotationOwner',
+    )
+    from . import QQuickImageParticle
+    return QQuickImageParticle._cuteAt(address)
+
+  @deformationOwner.GET
+  def _getDeformationOwner(self) -> Optional[QQuickImageParticle]:
+    """
+    Reads Qt's data member 'QQuickImageParticle *
+    QQuickParticleData::deformationOwner'.
+    """
+    #  reads the data member QQuickImageParticle *
+    #      QQuickParticleData::deformationOwner
+    address = self.uglySide.call(
+        'ritual_get_18QQuickParticleData16deformationOwner',
+    )
+    from . import QQuickImageParticle
+    return QQuickImageParticle._cuteAt(address)
+
+  @animationOwner.GET
+  def _getAnimationOwner(self) -> Optional[QQuickImageParticle]:
+    """
+    Reads Qt's data member 'QQuickImageParticle *
+    QQuickParticleData::animationOwner'.
+    """
+    #  reads the data member QQuickImageParticle *
+    #      QQuickParticleData::animationOwner
+    address = self.uglySide.call(
+        'ritual_get_18QQuickParticleData14animationOwner',
+    )
+    from . import QQuickImageParticle
+    return QQuickImageParticle._cuteAt(address)
+
+  @delegate.GET
+  def _getDelegate(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickParticleData::delegate'.
+    """
+    #  reads the data member QQuickItem * QQuickParticleData::delegate
+    address = self.uglySide.call('ritual_get_18QQuickParticleData8delegate')
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @update.GET
+  def _getUpdate(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickParticleData::update'.
+    """
+    #  reads the data member float QQuickParticleData::update
+    return self.uglySide.call('ritual_get_18QQuickParticleData6update')
 
   @overload(QQuickParticleSystem)
   @overload(NoneType)
@@ -372,6 +748,441 @@ class QQuickParticleData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticleData::index'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QQuickParticleData::index
+    self.uglySide.call('ritual_set_18QQuickParticleData5index', value)
+
+  @systemIndex.SET
+  def _setSystemIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticleData::systemIndex'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('systemIndex', value, int)
+    #  writes the data member int QQuickParticleData::systemIndex
+    self.uglySide.call('ritual_set_18QQuickParticleData11systemIndex', value)
+
+  @x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::x'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x', value, int, float)
+    #  writes the data member float QQuickParticleData::x
+    self.uglySide.call('ritual_set_18QQuickParticleData1x', value)
+
+  @y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::y'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y', value, int, float)
+    #  writes the data member float QQuickParticleData::y
+    self.uglySide.call('ritual_set_18QQuickParticleData1y', value)
+
+  @t.SET
+  def _setT(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::t'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('t', value, int, float)
+    #  writes the data member float QQuickParticleData::t
+    self.uglySide.call('ritual_set_18QQuickParticleData1t', value)
+
+  @lifeSpan.SET
+  def _setLifeSpan(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::lifeSpan'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('lifeSpan', value, int, float)
+    #  writes the data member float QQuickParticleData::lifeSpan
+    self.uglySide.call('ritual_set_18QQuickParticleData8lifeSpan', value)
+
+  @size.SET
+  def _setSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('size', value, int, float)
+    #  writes the data member float QQuickParticleData::size
+    self.uglySide.call('ritual_set_18QQuickParticleData4size', value)
+
+  @endSize.SET
+  def _setEndSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::endSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('endSize', value, int, float)
+    #  writes the data member float QQuickParticleData::endSize
+    self.uglySide.call('ritual_set_18QQuickParticleData7endSize', value)
+
+  @vx.SET
+  def _setVx(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::vx'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('vx', value, int, float)
+    #  writes the data member float QQuickParticleData::vx
+    self.uglySide.call('ritual_set_18QQuickParticleData2vx', value)
+
+  @vy.SET
+  def _setVy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::vy'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('vy', value, int, float)
+    #  writes the data member float QQuickParticleData::vy
+    self.uglySide.call('ritual_set_18QQuickParticleData2vy', value)
+
+  @ax.SET
+  def _setAx(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::ax'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('ax', value, int, float)
+    #  writes the data member float QQuickParticleData::ax
+    self.uglySide.call('ritual_set_18QQuickParticleData2ax', value)
+
+  @ay.SET
+  def _setAy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::ay'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('ay', value, int, float)
+    #  writes the data member float QQuickParticleData::ay
+    self.uglySide.call('ritual_set_18QQuickParticleData2ay', value)
+
+  @color.SET
+  def _setColor(self, value: Color4ub) -> None:
+    """
+    Writes Qt's data member 'Color4ub QQuickParticleData::color'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import Color4ub
+    if not isinstance(value, Color4ub):
+      raise TypeException('color', value, Color4ub)
+    #  writes the data member Color4ub QQuickParticleData::color
+    self.uglySide.call(
+        'ritual_set_18QQuickParticleData5color', self._valueOf(value),
+    )
+
+  @xx.SET
+  def _setXx(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::xx'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('xx', value, int, float)
+    #  writes the data member float QQuickParticleData::xx
+    self.uglySide.call('ritual_set_18QQuickParticleData2xx', value)
+
+  @xy.SET
+  def _setXy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::xy'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('xy', value, int, float)
+    #  writes the data member float QQuickParticleData::xy
+    self.uglySide.call('ritual_set_18QQuickParticleData2xy', value)
+
+  @yx.SET
+  def _setYx(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::yx'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('yx', value, int, float)
+    #  writes the data member float QQuickParticleData::yx
+    self.uglySide.call('ritual_set_18QQuickParticleData2yx', value)
+
+  @yy.SET
+  def _setYy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::yy'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('yy', value, int, float)
+    #  writes the data member float QQuickParticleData::yy
+    self.uglySide.call('ritual_set_18QQuickParticleData2yy', value)
+
+  @rotation.SET
+  def _setRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::rotation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('rotation', value, int, float)
+    #  writes the data member float QQuickParticleData::rotation
+    self.uglySide.call('ritual_set_18QQuickParticleData8rotation', value)
+
+  @rotationVelocity.SET
+  def _setRotationVelocity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::rotationVelocity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('rotationVelocity', value, int, float)
+    #  writes the data member float QQuickParticleData::rotationVelocity
+    self.uglySide.call(
+        'ritual_set_18QQuickParticleData16rotationVelocity', value,
+    )
+
+  @autoRotate.SET
+  def _setAutoRotate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uchar QQuickParticleData::autoRotate'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('autoRotate', value, int)
+    #  writes the data member uchar QQuickParticleData::autoRotate
+    self.uglySide.call('ritual_set_18QQuickParticleData10autoRotate', value)
+
+  @animIdx.SET
+  def _setAnimIdx(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::animIdx'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('animIdx', value, int, float)
+    #  writes the data member float QQuickParticleData::animIdx
+    self.uglySide.call('ritual_set_18QQuickParticleData7animIdx', value)
+
+  @frameDuration.SET
+  def _setFrameDuration(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::frameDuration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('frameDuration', value, int, float)
+    #  writes the data member float QQuickParticleData::frameDuration
+    self.uglySide.call(
+        'ritual_set_18QQuickParticleData13frameDuration', value,
+    )
+
+  @frameAt.SET
+  def _setFrameAt(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::frameAt'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('frameAt', value, int, float)
+    #  writes the data member float QQuickParticleData::frameAt
+    self.uglySide.call('ritual_set_18QQuickParticleData7frameAt', value)
+
+  @frameCount.SET
+  def _setFrameCount(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::frameCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('frameCount', value, int, float)
+    #  writes the data member float QQuickParticleData::frameCount
+    self.uglySide.call('ritual_set_18QQuickParticleData10frameCount', value)
+
+  @animT.SET
+  def _setAnimT(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::animT'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('animT', value, int, float)
+    #  writes the data member float QQuickParticleData::animT
+    self.uglySide.call('ritual_set_18QQuickParticleData5animT', value)
+
+  @animX.SET
+  def _setAnimX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::animX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('animX', value, int, float)
+    #  writes the data member float QQuickParticleData::animX
+    self.uglySide.call('ritual_set_18QQuickParticleData5animX', value)
+
+  @animY.SET
+  def _setAnimY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::animY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('animY', value, int, float)
+    #  writes the data member float QQuickParticleData::animY
+    self.uglySide.call('ritual_set_18QQuickParticleData5animY', value)
+
+  @animWidth.SET
+  def _setAnimWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::animWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('animWidth', value, int, float)
+    #  writes the data member float QQuickParticleData::animWidth
+    self.uglySide.call('ritual_set_18QQuickParticleData9animWidth', value)
+
+  @animHeight.SET
+  def _setAnimHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::animHeight'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('animHeight', value, int, float)
+    #  writes the data member float QQuickParticleData::animHeight
+    self.uglySide.call('ritual_set_18QQuickParticleData10animHeight', value)
+
+  @groupId.SET
+  def _setGroupId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleGroupData::ID
+    QQuickParticleData::groupId'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('groupId', value, int)
+    #  writes the data member QQuickParticleGroupData::ID
+    #      QQuickParticleData::groupId
+    self.uglySide.call('ritual_set_18QQuickParticleData7groupId', value)
+
+  @colorOwner.SET
+  def _setColorOwner(self, value: QQuickImageParticle) -> None:
+    """
+    Writes Qt's data member 'QQuickImageParticle *
+    QQuickParticleData::colorOwner'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickImageParticle
+    if not isinstance(value, (QQuickImageParticle, NoneType)):
+      raise TypeException('colorOwner', value, QQuickImageParticle, NoneType)
+    #  writes the data member QQuickImageParticle *
+    #      QQuickParticleData::colorOwner
+    self.uglySide.call(
+        'ritual_set_18QQuickParticleData10colorOwner',
+        self._addressOf(value),
+    )
+
+  @rotationOwner.SET
+  def _setRotationOwner(self, value: QQuickImageParticle) -> None:
+    """
+    Writes Qt's data member 'QQuickImageParticle *
+    QQuickParticleData::rotationOwner'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickImageParticle
+    if not isinstance(value, (QQuickImageParticle, NoneType)):
+      raise TypeException(
+          'rotationOwner', value, QQuickImageParticle, NoneType)
+    #  writes the data member QQuickImageParticle *
+    #      QQuickParticleData::rotationOwner
+    self.uglySide.call(
+        'ritual_set_18QQuickParticleData13rotationOwner',
+        self._addressOf(value),
+    )
+
+  @deformationOwner.SET
+  def _setDeformationOwner(self, value: QQuickImageParticle) -> None:
+    """
+    Writes Qt's data member 'QQuickImageParticle *
+    QQuickParticleData::deformationOwner'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickImageParticle
+    if not isinstance(value, (QQuickImageParticle, NoneType)):
+      raise TypeException(
+          'deformationOwner', value, QQuickImageParticle, NoneType)
+    #  writes the data member QQuickImageParticle *
+    #      QQuickParticleData::deformationOwner
+    self.uglySide.call(
+        'ritual_set_18QQuickParticleData16deformationOwner',
+        self._addressOf(value),
+    )
+
+  @animationOwner.SET
+  def _setAnimationOwner(self, value: QQuickImageParticle) -> None:
+    """
+    Writes Qt's data member 'QQuickImageParticle *
+    QQuickParticleData::animationOwner'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickImageParticle
+    if not isinstance(value, (QQuickImageParticle, NoneType)):
+      raise TypeException(
+          'animationOwner', value, QQuickImageParticle, NoneType)
+    #  writes the data member QQuickImageParticle *
+    #      QQuickParticleData::animationOwner
+    self.uglySide.call(
+        'ritual_set_18QQuickParticleData14animationOwner',
+        self._addressOf(value),
+    )
+
+  @delegate.SET
+  def _setDelegate(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickParticleData::delegate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('delegate', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickParticleData::delegate
+    self.uglySide.call(
+        'ritual_set_18QQuickParticleData8delegate', self._addressOf(value),
+    )
+
+  @update.SET
+  def _setUpdate(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickParticleData::update'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('update', value, int, float)
+    #  writes the data member float QQuickParticleData::update
+    self.uglySide.call('ritual_set_18QQuickParticleData6update', value)
+
   @overload(float, QQuickParticleSystem)
   @overload(float, NoneType)
   def setInstantaneousAX(
@@ -572,9 +1383,59 @@ class QQuickParticleData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickParticleData:
+    """
+    Gives a new QQuickParticleData made by Qt's copy constructor: a C++
+    QQuickParticleData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickParticleData(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickParticleData:
+    """As '__copy__': C++ copies a QQuickParticleData whole."""
+    return QQuickParticleData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickParticleData::QQuickParticleData()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickparticledata.html#QQuickParticleData
+    """
+    #  QQuickParticleData::QQuickParticleData()
+    self._noteCreation(QQuickParticleData, lambda: Rituals.call(
+        'ritual_ZN18QQuickParticleDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickParticleData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickParticleData::QQuickParticleData(const QQuickParticleData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickparticledata.html#QQuickParticleData
+
+    Parameters
+    ----------
+
+    other : QQuickParticleData
+      Passed on as a value: Qt reads the C++ QQuickParticleData, which stays
+      Python's own.
+    """
+    #  QQuickParticleData::QQuickParticleData(const QQuickParticleData
+    #      &other)
+    self._noteCreation(QQuickParticleData, lambda: Rituals.call(
+        'ritual_ZN18QQuickParticleDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

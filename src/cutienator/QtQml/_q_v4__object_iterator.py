@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,14 +46,19 @@ class ObjectIterator(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::ObjectIterator that has a ritual and that
   Python can call so far, 3 names in all: 'next', 'nextPropertyName',
-  'nextPropertyNameAsString'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'nextPropertyNameAsString'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QV4::ObjectIterator that Python can
+  read are attributes, 3 in all: 'engine', 'object', 'flags'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::ObjectIterator::~ObjectIterator()': the destructor: Python
     removes its C++ QV4::ObjectIterator by it, and has no other use for it.
+  - Qt's 'reads the data member OwnPropertyKeyIterator *
+    QV4::ObjectIterator::iterator': gives 'QV4::OwnPropertyKeyIterator',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -101,6 +109,14 @@ class ObjectIterator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::ObjectIterator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  engine = Field()
+  object = Field()
+  flags = Field()
 
   #  Virtual Variables
 
@@ -108,9 +124,74 @@ class ObjectIterator(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @engine.GET
+  def _getEngine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QV4::ObjectIterator::engine'.
+    """
+    #  reads the data member ExecutionEngine * QV4::ObjectIterator::engine
+    address = self.uglySide.call('ritual_get_3QV414ObjectIterator6engine')
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @object.GET
+  def _getObject(self) -> Optional[QV4.Object]:
+    """
+    Reads Qt's data member 'QV4::Object * QV4::ObjectIterator::object'.
+    """
+    #  reads the data member Object * QV4::ObjectIterator::object
+    address = self.uglySide.call('ritual_get_3QV414ObjectIterator6object')
+    return QV4.Object._cuteAt(address)
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::ObjectIterator::flags'.
+    """
+    #  reads the data member uint QV4::ObjectIterator::flags
+    return self.uglySide.call('ritual_get_3QV414ObjectIterator5flags')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.SET
+  def _setEngine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QV4::ObjectIterator::engine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member ExecutionEngine * QV4::ObjectIterator::engine
+    self.uglySide.call(
+        'ritual_set_3QV414ObjectIterator6engine', self._addressOf(value),
+    )
+
+  @object.SET
+  def _setObject(self, value: QV4.Object) -> None:
+    """
+    Writes Qt's data member 'QV4::Object * QV4::ObjectIterator::object'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Object, NoneType)):
+      raise TypeException('object', value, QV4.Object, NoneType)
+    #  writes the data member Object * QV4::ObjectIterator::object
+    self.uglySide.call(
+        'ritual_set_3QV414ObjectIterator6object', self._addressOf(value),
+    )
+
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::ObjectIterator::flags'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member uint QV4::ObjectIterator::flags
+    self.uglySide.call('ritual_set_3QV414ObjectIterator5flags', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,6 +200,18 @@ class ObjectIterator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ObjectIterator:
+    """
+    Gives a new QV4::ObjectIterator made by Qt's copy constructor: a C++
+    QV4::ObjectIterator of its own, which Python owns, holding what this one
+    holds.
+    """
+    return ObjectIterator(self)
+
+  def __deepcopy__(self, memo: dict) -> ObjectIterator:
+    """As '__copy__': C++ copies a QV4::ObjectIterator whole."""
+    return ObjectIterator(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,6 +251,27 @@ class ObjectIterator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ObjectIterator, lambda: Rituals.call(
         'ritual_ZN3QV414ObjectIteratorC1ERNS_5ScopeEPKNS_6ObjectEj',
         self._addressOf(scope), self._addressOf(o), flags,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ObjectIterator) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::ObjectIterator::ObjectIterator(const
+    QV4::ObjectIterator &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-objectiterator.html#ObjectIterator
+
+    Parameters
+    ----------
+
+    other : ObjectIterator
+      Passed on as a value: Qt reads the C++ QV4::ObjectIterator, which stays
+      Python's own.
+    """
+    #  QV4::ObjectIterator::ObjectIterator(const QV4::ObjectIterator &other)
+    self._noteCreation(ObjectIterator, lambda: Rituals.call(
+        'ritual_ZN3QV414ObjectIteratorC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

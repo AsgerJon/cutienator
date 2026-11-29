@@ -199,3 +199,24 @@ void ritual_ZN26QQuick3DSimpleQuadRenderer18updateSceneManagerEP20QQuick3DSceneM
     QQuick3DSceneManager *sceneManager) {
   self->updateSceneManager(sceneManager);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSimpleQuadRenderer::m_source
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_26QQuick3DSimpleQuadRenderer8m_source(
+    QQuick3DSimpleQuadRenderer *self) {
+  return self->m_source;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSimpleQuadRenderer::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DSimpleQuadRenderer8m_source(
+    QQuick3DSimpleQuadRenderer *self,
+    QQuick3DTexture *value) {
+  self->m_source = value;
+}

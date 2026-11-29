@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +57,9 @@ class QLottieRepeater(QLottieShape):
   Every function of Qt's QLottieRepeater that has a ritual and that Python
   can call so far, 7 names in all: 'clone', 'construct', 'updateProperties',
   'render', 'copies', 'offset', 'transform'. It can be made from Python, in 3
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QLottieRepeater that Python
+  can read are attributes, 1 in all: 'm_transform'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +114,32 @@ class QLottieRepeater(QLottieShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieRepeater, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_transform = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_transform.GET
+  def _getM_transform(self) -> QLottieRepeaterTransform:
+    """
+    Reads Qt's data member 'QLottieRepeaterTransform
+    QLottieRepeater::m_transform' in place: what it gives stands for the
+    member itself, and a change made through it changes this QLottieRepeater.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QLottieRepeaterTransform
+    #      QLottieRepeater::m_transform
+    address = self.uglySide.call('ritual_get_15QLottieRepeater11m_transform')
+    from . import QLottieRepeaterTransform
+    return QLottieRepeaterTransform._cuteInside(address, self)
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -186,6 +209,18 @@ class QLottieRepeater(QLottieShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieRepeater:
+    """
+    Gives a new QLottieRepeater made by Qt's copy constructor: a C++
+    QLottieRepeater of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLottieRepeater(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieRepeater:
+    """As '__copy__': C++ copies a QLottieRepeater whole."""
+    return QLottieRepeater(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

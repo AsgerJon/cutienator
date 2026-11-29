@@ -28,6 +28,10 @@
     ],
     "ritual_own_ZN3QV48Compiler23CodegenWarningInterface18unreachableVisitorEv": [
       "address", "address"
+    ],
+    "ritual_ZN3QV48Compiler23CodegenWarningInterfaceC1Ev": ["address"],
+    "ritual_ZN3QV48Compiler23CodegenWarningInterfaceC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

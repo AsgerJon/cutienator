@@ -256,6 +256,10 @@
     ],
     "ritual_drop_QDeclarativePosition__QBindable_qreal": [
       "nothing", "address"
+    ],
+    "ritual_get_20QDeclarativePosition6m_info": ["address", "address"],
+    "ritual_set_20QDeclarativePosition6m_info": [
+      "nothing", "address", "address"
     ]
   }
 }

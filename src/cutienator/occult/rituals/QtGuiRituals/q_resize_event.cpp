@@ -112,3 +112,35 @@ QResizeEvent *ritual_own_ZNK12QResizeEvent5cloneEv(
     const QResizeEvent *self) {
   return self->QResizeEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSize QResizeEvent::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_12QResizeEvent6m_size(QResizeEvent *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QResizeEvent::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QResizeEvent6m_size(
+    QResizeEvent *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member QSize QResizeEvent::m_oldSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_12QResizeEvent9m_oldSize(QResizeEvent *self) {
+  return &self->m_oldSize;
+}
+
+//  writes the data member QSize QResizeEvent::m_oldSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QResizeEvent9m_oldSize(
+    QResizeEvent *self,
+    const QSize *value) {
+  self->m_oldSize = *value;
+}

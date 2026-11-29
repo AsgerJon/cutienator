@@ -111,3 +111,62 @@ bool ritual_ZNK10Qt3DRender10RayCasting6QRay3D7isValidEv(
     const Qt3DRender::RayCasting::QRay3D *self) {
   return self->isValid();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::RayCasting::QRay3D::QRay3D(const
+//      Qt3DRender::RayCasting::QRay3D &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::RayCasting::QRay3D *ritual_ZN10Qt3DRender10RayCasting6QRay3DC1ERKS1_(
+    const Qt3DRender::RayCasting::QRay3D *other) {
+  return new Qt3DRender::RayCasting::QRay3D(*other);
+}
+
+//  reads the data member Vector3D Qt3DRender::RayCasting::QRay3D::m_origin
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender10RayCasting6QRay3D8m_origin(
+    Qt3DRender::RayCasting::QRay3D *self) {
+  return &self->m_origin;
+}
+
+//  writes the data member Vector3D Qt3DRender::RayCasting::QRay3D::m_origin
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender10RayCasting6QRay3D8m_origin(
+    Qt3DRender::RayCasting::QRay3D *self,
+    const QVector3D *value) {
+  self->m_origin = *value;
+}
+
+//  reads the data member Vector3D
+//      Qt3DRender::RayCasting::QRay3D::m_direction
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender10RayCasting6QRay3D11m_direction(
+    Qt3DRender::RayCasting::QRay3D *self) {
+  return &self->m_direction;
+}
+
+//  writes the data member Vector3D
+//      Qt3DRender::RayCasting::QRay3D::m_direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender10RayCasting6QRay3D11m_direction(
+    Qt3DRender::RayCasting::QRay3D *self,
+    const QVector3D *value) {
+  self->m_direction = *value;
+}
+
+//  reads the data member float Qt3DRender::RayCasting::QRay3D::m_distance
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender10RayCasting6QRay3D10m_distance(
+    Qt3DRender::RayCasting::QRay3D *self) {
+  return self->m_distance;
+}
+
+//  writes the data member float Qt3DRender::RayCasting::QRay3D::m_distance
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender10RayCasting6QRay3D10m_distance(
+    Qt3DRender::RayCasting::QRay3D *self,
+    float value) {
+  self->m_distance = value;
+}

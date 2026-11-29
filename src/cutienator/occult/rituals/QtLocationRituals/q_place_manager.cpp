@@ -480,3 +480,21 @@ bool ritual_take_QPlaceManager(
     void *call) {
   return static_cast<CuteQPlaceManager *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPlaceManagerEngine * QPlaceManager::d
+extern "C" Q_DECL_EXPORT
+QPlaceManagerEngine *ritual_get_13QPlaceManager1d(QPlaceManager *self) {
+  return self->d;
+}
+
+//  writes the data member QPlaceManagerEngine * QPlaceManager::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPlaceManager1d(
+    QPlaceManager *self,
+    QPlaceManagerEngine *value) {
+  self->d = value;
+}

@@ -73,3 +73,41 @@ void ritual_ZN18qdesigner_internal30StyleSheetPropertyEditorDialog15applyStyleSh
     qdesigner_internal::StyleSheetPropertyEditorDialog *self) {
   self->applyStyleSheet();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerFormWindowInterface *
+//      qdesigner_internal::StyleSheetPropertyEditorDialog::m_fw
+extern "C" Q_DECL_EXPORT
+QDesignerFormWindowInterface *ritual_get_18qdesigner_internal30StyleSheetPropertyEditorDialog4m_fw(
+    qdesigner_internal::StyleSheetPropertyEditorDialog *self) {
+  return self->m_fw;
+}
+
+//  writes the data member QDesignerFormWindowInterface *
+//      qdesigner_internal::StyleSheetPropertyEditorDialog::m_fw
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal30StyleSheetPropertyEditorDialog4m_fw(
+    qdesigner_internal::StyleSheetPropertyEditorDialog *self,
+    QDesignerFormWindowInterface *value) {
+  self->m_fw = value;
+}
+
+//  reads the data member QWidget *
+//      qdesigner_internal::StyleSheetPropertyEditorDialog::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal30StyleSheetPropertyEditorDialog8m_widget(
+    qdesigner_internal::StyleSheetPropertyEditorDialog *self) {
+  return self->m_widget;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::StyleSheetPropertyEditorDialog::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal30StyleSheetPropertyEditorDialog8m_widget(
+    qdesigner_internal::StyleSheetPropertyEditorDialog *self,
+    QWidget *value) {
+  self->m_widget = value;
+}

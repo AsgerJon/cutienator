@@ -319,3 +319,118 @@ void ritual_own_ZN13DocumentModel5State6acceptEPNS_11NodeVisitorE(
     DocumentModel::NodeVisitor *visitor) {
   self->DocumentModel::State::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringList DocumentModel::State::initial
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_13DocumentModel5State7initial(
+    DocumentModel::State *self) {
+  return &self->initial;
+}
+
+//  writes the data member QStringList DocumentModel::State::initial
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5State7initial(
+    DocumentModel::State *self,
+    const QList<QString> *value) {
+  self->initial = *value;
+}
+
+//  reads the data member QList<DataElement *>
+//      DocumentModel::State::dataElements
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::DataElement *> *ritual_get_13DocumentModel5State12dataElements(
+    DocumentModel::State *self) {
+  return &self->dataElements;
+}
+
+//  writes the data member QList<DataElement *>
+//      DocumentModel::State::dataElements
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5State12dataElements(
+    DocumentModel::State *self,
+    const QList<DocumentModel::DataElement *> *value) {
+  self->dataElements = *value;
+}
+
+//  reads the data member QList<StateOrTransition *>
+//      DocumentModel::State::children
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::StateOrTransition *> *ritual_get_13DocumentModel5State8children(
+    DocumentModel::State *self) {
+  return &self->children;
+}
+
+//  writes the data member QList<StateOrTransition *>
+//      DocumentModel::State::children
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5State8children(
+    DocumentModel::State *self,
+    const QList<DocumentModel::StateOrTransition *> *value) {
+  self->children = *value;
+}
+
+//  reads the data member DoneData * DocumentModel::State::doneData
+extern "C" Q_DECL_EXPORT
+DocumentModel::DoneData *ritual_get_13DocumentModel5State8doneData(
+    DocumentModel::State *self) {
+  return self->doneData;
+}
+
+//  writes the data member DoneData * DocumentModel::State::doneData
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5State8doneData(
+    DocumentModel::State *self,
+    DocumentModel::DoneData *value) {
+  self->doneData = value;
+}
+
+//  reads the data member QList<Invoke *> DocumentModel::State::invokes
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::Invoke *> *ritual_get_13DocumentModel5State7invokes(
+    DocumentModel::State *self) {
+  return &self->invokes;
+}
+
+//  writes the data member QList<Invoke *> DocumentModel::State::invokes
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5State7invokes(
+    DocumentModel::State *self,
+    const QList<DocumentModel::Invoke *> *value) {
+  self->invokes = *value;
+}
+
+//  reads the data member Type DocumentModel::State::type
+extern "C" Q_DECL_EXPORT
+DocumentModel::State::Type ritual_get_13DocumentModel5State4type(
+    DocumentModel::State *self) {
+  return self->type;
+}
+
+//  writes the data member Type DocumentModel::State::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5State4type(
+    DocumentModel::State *self,
+    DocumentModel::State::Type value) {
+  self->type = value;
+}
+
+//  reads the data member Transition *
+//      DocumentModel::State::initialTransition
+extern "C" Q_DECL_EXPORT
+DocumentModel::Transition *ritual_get_13DocumentModel5State17initialTransition(
+    DocumentModel::State *self) {
+  return self->initialTransition;
+}
+
+//  writes the data member Transition *
+//      DocumentModel::State::initialTransition
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5State17initialTransition(
+    DocumentModel::State *self,
+    DocumentModel::Transition *value) {
+  self->initialTransition = value;
+}

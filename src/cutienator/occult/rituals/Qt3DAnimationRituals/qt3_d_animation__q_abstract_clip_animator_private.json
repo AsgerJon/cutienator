@@ -22,6 +22,36 @@
     ],
     "ritual_own_ZNK13Qt3DAnimation28QAbstractClipAnimatorPrivate7canPlayEv": [
       "bool", "address"
+    ],
+    "ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate8m_mapper": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate8m_mapper": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate7m_clock": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate7m_clock": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate9m_running": [
+      "bool", "address"
+    ],
+    "ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate9m_running": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate7m_loops": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate7m_loops": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation28QAbstractClipAnimatorPrivate16m_normalizedTime": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation28QAbstractClipAnimatorPrivate16m_normalizedTime": [
+      "nothing", "address", "float"
     ]
   }
 }

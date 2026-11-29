@@ -435,3 +435,143 @@ const QQuickFontDialogImplAttachedPrivate *ritual_ZNK28QQuickFontDialogImplAttac
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  reads the data member QFontDatabase::WritingSystem
+//      QQuickFontDialogImplAttached::m_writingSystem
+extern "C" Q_DECL_EXPORT
+QFontDatabase::WritingSystem ritual_get_28QQuickFontDialogImplAttached15m_writingSystem(
+    QQuickFontDialogImplAttached *self) {
+  return self->m_writingSystem;
+}
+
+//  writes the data member QFontDatabase::WritingSystem
+//      QQuickFontDialogImplAttached::m_writingSystem
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickFontDialogImplAttached15m_writingSystem(
+    QQuickFontDialogImplAttached *self,
+    QFontDatabase::WritingSystem value) {
+  self->m_writingSystem = value;
+}
+
+//  reads the data member QString
+//      QQuickFontDialogImplAttached::m_selectedFamily
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QQuickFontDialogImplAttached16m_selectedFamily(
+    QQuickFontDialogImplAttached *self) {
+  return new QString(self->m_selectedFamily);
+}
+
+//  writes the data member QString
+//      QQuickFontDialogImplAttached::m_selectedFamily
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickFontDialogImplAttached16m_selectedFamily(
+    QQuickFontDialogImplAttached *self,
+    const QString *value) {
+  self->m_selectedFamily = *value;
+}
+
+//  reads the data member QString
+//      QQuickFontDialogImplAttached::m_selectedStyle
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QQuickFontDialogImplAttached15m_selectedStyle(
+    QQuickFontDialogImplAttached *self) {
+  return new QString(self->m_selectedStyle);
+}
+
+//  writes the data member QString
+//      QQuickFontDialogImplAttached::m_selectedStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickFontDialogImplAttached15m_selectedStyle(
+    QQuickFontDialogImplAttached *self,
+    const QString *value) {
+  self->m_selectedStyle = *value;
+}
+
+//  reads the data member QString QQuickFontDialogImplAttached::m_search
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QQuickFontDialogImplAttached8m_search(
+    QQuickFontDialogImplAttached *self) {
+  return new QString(self->m_search);
+}
+
+//  writes the data member QString QQuickFontDialogImplAttached::m_search
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickFontDialogImplAttached8m_search(
+    QQuickFontDialogImplAttached *self,
+    const QString *value) {
+  self->m_search = *value;
+}
+
+//  reads the data member int QQuickFontDialogImplAttached::m_selectedSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickFontDialogImplAttached14m_selectedSize(
+    QQuickFontDialogImplAttached *self) {
+  return self->m_selectedSize;
+}
+
+//  writes the data member int QQuickFontDialogImplAttached::m_selectedSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickFontDialogImplAttached14m_selectedSize(
+    QQuickFontDialogImplAttached *self,
+    int value) {
+  self->m_selectedSize = value;
+}
+
+//  reads the data member bool
+//      QQuickFontDialogImplAttached::m_smoothlyScalable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickFontDialogImplAttached18m_smoothlyScalable(
+    QQuickFontDialogImplAttached *self) {
+  return self->m_smoothlyScalable;
+}
+
+//  writes the data member bool
+//      QQuickFontDialogImplAttached::m_smoothlyScalable
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickFontDialogImplAttached18m_smoothlyScalable(
+    QQuickFontDialogImplAttached *self,
+    bool value) {
+  self->m_smoothlyScalable = value;
+}
+
+//  reads the data member bool
+//      QQuickFontDialogImplAttached::m_ignoreFamilyUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickFontDialogImplAttached20m_ignoreFamilyUpdate(
+    QQuickFontDialogImplAttached *self) {
+  return self->m_ignoreFamilyUpdate;
+}
+
+//  writes the data member bool
+//      QQuickFontDialogImplAttached::m_ignoreFamilyUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickFontDialogImplAttached20m_ignoreFamilyUpdate(
+    QQuickFontDialogImplAttached *self,
+    bool value) {
+  self->m_ignoreFamilyUpdate = value;
+}
+
+//  reads the data member bool
+//      QQuickFontDialogImplAttached::m_ignoreStyleUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickFontDialogImplAttached19m_ignoreStyleUpdate(
+    QQuickFontDialogImplAttached *self) {
+  return self->m_ignoreStyleUpdate;
+}
+
+//  writes the data member bool
+//      QQuickFontDialogImplAttached::m_ignoreStyleUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickFontDialogImplAttached19m_ignoreStyleUpdate(
+    QQuickFontDialogImplAttached *self,
+    bool value) {
+  self->m_ignoreStyleUpdate = value;
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

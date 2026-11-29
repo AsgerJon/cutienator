@@ -60,6 +60,10 @@
     ],
     "ritual_own_ZN24QQuickAnimatorController21animationStateChangedEP21QAbstractAnimationJobNS0_5StateES2_": [
       "nothing", "address", "address", "int", "int"
+    ],
+    "ritual_get_24QQuickAnimatorController8m_window": ["address", "address"],
+    "ritual_set_24QQuickAnimatorController8m_window": [
+      "nothing", "address", "address"
     ]
   }
 }

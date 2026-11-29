@@ -27,6 +27,17 @@
     "ritual_ZneRK26QRhiDepthStencilClearValueS1_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN26QRhiDepthStencilClearValueD1Ev": ["nothing", "address"]
+    "ritual_ZN26QRhiDepthStencilClearValueD1Ev": ["nothing", "address"],
+    "ritual_ZN26QRhiDepthStencilClearValueC1ERKS_": ["address", "address"],
+    "ritual_get_26QRhiDepthStencilClearValue3m_d": ["float", "address"],
+    "ritual_set_26QRhiDepthStencilClearValue3m_d": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QRhiDepthStencilClearValue3m_s": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QRhiDepthStencilClearValue3m_s": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

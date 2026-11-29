@@ -26,6 +26,10 @@
     "ritual_ZN12QQmlProfiler11RefLocation6addrefEv": ["nothing", "address"],
     "ritual_ZN12QQmlProfiler11RefLocation7releaseEv": ["nothing", "address"],
     "ritual_ZNK12QQmlProfiler11RefLocation7isValidEv": ["bool", "address"],
-    "ritual_ZNK12QQmlProfiler11RefLocation6isNullEv": ["bool", "address"]
+    "ritual_ZNK12QQmlProfiler11RefLocation6isNullEv": ["bool", "address"],
+    "ritual_get_12QQmlProfiler11RefLocation4sent": ["bool", "address"],
+    "ritual_set_12QQmlProfiler11RefLocation4sent": [
+      "nothing", "address", "bool"
+    ]
   }
 }

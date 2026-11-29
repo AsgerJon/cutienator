@@ -57,6 +57,30 @@
     ],
     "ritual_own_ZN17QQuickTumblerView10itemChangeEN10QQuickItem10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_17QQuickTumblerView9m_tumbler": ["address", "address"],
+    "ritual_set_17QQuickTumblerView9m_tumbler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickTumblerView7m_model": ["address", "address"],
+    "ritual_set_17QQuickTumblerView7m_model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickTumblerView10m_delegate": ["address", "address"],
+    "ritual_set_17QQuickTumblerView10m_delegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickTumblerView10m_pathView": ["address", "address"],
+    "ritual_set_17QQuickTumblerView10m_pathView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickTumblerView10m_listView": ["address", "address"],
+    "ritual_set_17QQuickTumblerView10m_listView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickTumblerView6m_path": ["address", "address"],
+    "ritual_set_17QQuickTumblerView6m_path": [
+      "nothing", "address", "address"
     ]
   }
 }

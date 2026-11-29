@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class QQuickDrag(QObject):
   'targetChanged', 'axisChanged', 'minimumXChanged', 'maximumXChanged',
   'minimumYChanged', 'maximumYChanged', 'activeChanged',
   'filterChildrenChanged', 'smoothedChanged', 'thresholdChanged'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickDrag that Python can read are attributes, 10 in all: '_target',
+  '_axis', '_xmin', '_xmax', '_ymin', '_ymax', '_active', '_filterChildren',
+  '_smoothed', '_threshold'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -218,12 +223,111 @@ class QQuickDrag(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickDrag, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  _target = Field()
+  _axis = Field()
+  _xmin = Field()
+  _xmax = Field()
+  _ymin = Field()
+  _ymax = Field()
+  _active = Field()
+  _filterChildren = Field()
+  _smoothed = Field()
+  _threshold = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_target.GET
+  def _getTarget(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickDrag::_target'.
+    """
+    #  reads the data member QQuickItem * QQuickDrag::_target
+    address = self.uglySide.call('ritual_get_10QQuickDrag7_target')
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @_axis.GET
+  def _getAxis(self) -> Axis:
+    """
+    Reads Qt's data member 'QQuickDrag::Axis QQuickDrag::_axis'.
+    """
+    #  reads the data member Axis QQuickDrag::_axis
+    return QQuickDrag.Axis(self.uglySide.call(
+        'ritual_get_10QQuickDrag5_axis',
+    ))
+
+  @_xmin.GET
+  def _getXmin(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickDrag::_xmin'.
+    """
+    #  reads the data member qreal QQuickDrag::_xmin
+    return self.uglySide.call('ritual_get_10QQuickDrag5_xmin')
+
+  @_xmax.GET
+  def _getXmax(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickDrag::_xmax'.
+    """
+    #  reads the data member qreal QQuickDrag::_xmax
+    return self.uglySide.call('ritual_get_10QQuickDrag5_xmax')
+
+  @_ymin.GET
+  def _getYmin(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickDrag::_ymin'.
+    """
+    #  reads the data member qreal QQuickDrag::_ymin
+    return self.uglySide.call('ritual_get_10QQuickDrag5_ymin')
+
+  @_ymax.GET
+  def _getYmax(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickDrag::_ymax'.
+    """
+    #  reads the data member qreal QQuickDrag::_ymax
+    return self.uglySide.call('ritual_get_10QQuickDrag5_ymax')
+
+  @_active.GET
+  def _getActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickDrag::_active'.
+    """
+    #  reads the data member bool QQuickDrag::_active
+    return self.uglySide.call('ritual_get_10QQuickDrag7_active')
+
+  @_filterChildren.GET
+  def _getFilterChildren(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickDrag::_filterChildren'.
+    """
+    #  reads the data member bool QQuickDrag::_filterChildren
+    return self.uglySide.call('ritual_get_10QQuickDrag15_filterChildren')
+
+  @_smoothed.GET
+  def _getSmoothed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickDrag::_smoothed'.
+    """
+    #  reads the data member bool QQuickDrag::_smoothed
+    return self.uglySide.call('ritual_get_10QQuickDrag9_smoothed')
+
+  @_threshold.GET
+  def _getThreshold(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickDrag::_threshold'.
+    """
+    #  reads the data member qreal QQuickDrag::_threshold
+    return self.uglySide.call('ritual_get_10QQuickDrag10_threshold')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -354,6 +458,119 @@ class QQuickDrag(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_target.SET
+  def _setTarget(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickDrag::_target'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('_target', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickDrag::_target
+    self.uglySide.call(
+        'ritual_set_10QQuickDrag7_target', self._addressOf(value),
+    )
+
+  @_axis.SET
+  def _setAxis(self, value: Axis) -> None:
+    """
+    Writes Qt's data member 'QQuickDrag::Axis QQuickDrag::_axis'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickDrag.Axis):
+      raise TypeException('_axis', value, QQuickDrag.Axis)
+    #  writes the data member Axis QQuickDrag::_axis
+    self.uglySide.call('ritual_set_10QQuickDrag5_axis', value.value)
+
+  @_xmin.SET
+  def _setXmin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickDrag::_xmin'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_xmin', value, int, float)
+    #  writes the data member qreal QQuickDrag::_xmin
+    self.uglySide.call('ritual_set_10QQuickDrag5_xmin', value)
+
+  @_xmax.SET
+  def _setXmax(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickDrag::_xmax'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_xmax', value, int, float)
+    #  writes the data member qreal QQuickDrag::_xmax
+    self.uglySide.call('ritual_set_10QQuickDrag5_xmax', value)
+
+  @_ymin.SET
+  def _setYmin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickDrag::_ymin'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_ymin', value, int, float)
+    #  writes the data member qreal QQuickDrag::_ymin
+    self.uglySide.call('ritual_set_10QQuickDrag5_ymin', value)
+
+  @_ymax.SET
+  def _setYmax(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickDrag::_ymax'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_ymax', value, int, float)
+    #  writes the data member qreal QQuickDrag::_ymax
+    self.uglySide.call('ritual_set_10QQuickDrag5_ymax', value)
+
+  @_active.SET
+  def _setActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickDrag::_active'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_active', value, bool)
+    #  writes the data member bool QQuickDrag::_active
+    self.uglySide.call('ritual_set_10QQuickDrag7_active', value)
+
+  @_filterChildren.SET
+  def _setFilterChildren(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickDrag::_filterChildren'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_filterChildren', value, bool)
+    #  writes the data member bool QQuickDrag::_filterChildren
+    self.uglySide.call('ritual_set_10QQuickDrag15_filterChildren', value)
+
+  @_smoothed.SET
+  def _setSmoothed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickDrag::_smoothed'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_smoothed', value, bool)
+    #  writes the data member bool QQuickDrag::_smoothed
+    self.uglySide.call('ritual_set_10QQuickDrag9_smoothed', value)
+
+  @_threshold.SET
+  def _setThreshold(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickDrag::_threshold'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_threshold', value, int, float)
+    #  writes the data member qreal QQuickDrag::_threshold
+    self.uglySide.call('ritual_set_10QQuickDrag10_threshold', value)
 
   @overload(QQuickItem)
   @overload(NoneType)

@@ -333,3 +333,47 @@ void ritual_drop_QTextCodec__QList_int(QList<int> *self) {
 
 #endif  // QT_CONFIG(textcodec)
 #endif  // QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+
+//  QList<QTextCodec *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QTextCodec *> *ritual_list_make_QTextCodec_ptr() {
+  return new QList<QTextCodec *>();
+}
+
+//  void QList<QTextCodec *>::append(const QTextCodec * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QTextCodec_ptr(
+    QList<QTextCodec *> *self,
+    QTextCodec *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QTextCodec *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QTextCodec_ptr(const QList<QTextCodec *> *self) {
+  return self->size();
+}
+
+//  const QTextCodec * &QList<QTextCodec *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QTextCodec *ritual_list_at_QTextCodec_ptr(
+    const QList<QTextCodec *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QTextCodec *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QTextCodec_ptr(QList<QTextCodec *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(textcodec)
+#endif  // QT_CONFIG(textcodec)

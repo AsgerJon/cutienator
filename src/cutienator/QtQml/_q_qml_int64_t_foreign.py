@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQmlInt64TForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QQmlInt64TForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlInt64TForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QQmlInt64TForeign yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,7 +47,7 @@ class QQmlInt64TForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -100,9 +104,57 @@ class QQmlInt64TForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlInt64TForeign:
+    """
+    Gives a new QQmlInt64TForeign made by Qt's copy constructor: a C++
+    QQmlInt64TForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlInt64TForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlInt64TForeign:
+    """As '__copy__': C++ copies a QQmlInt64TForeign whole."""
+    return QQmlInt64TForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlInt64TForeign::QQmlInt64TForeign()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlint64tforeign.html#QQmlInt64TForeign
+    """
+    #  QQmlInt64TForeign::QQmlInt64TForeign()
+    self._noteCreation(QQmlInt64TForeign, lambda: Rituals.call(
+        'ritual_ZN17QQmlInt64TForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlInt64TForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlInt64TForeign::QQmlInt64TForeign(const QQmlInt64TForeign &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlint64tforeign.html#QQmlInt64TForeign
+
+    Parameters
+    ----------
+
+    other : QQmlInt64TForeign
+      Passed on as a value: Qt reads the C++ QQmlInt64TForeign, which stays
+      Python's own.
+    """
+    #  QQmlInt64TForeign::QQmlInt64TForeign(const QQmlInt64TForeign &other)
+    self._noteCreation(QQmlInt64TForeign, lambda: Rituals.call(
+        'ritual_ZN17QQmlInt64TForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

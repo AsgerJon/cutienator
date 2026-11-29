@@ -18,3 +18,127 @@ void ritual_ZN9QRhiMetal12TessDrawArgs11IndexedArgsD1Ev(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+
+//  QRhiMetal::TessDrawArgs::IndexedArgs::IndexedArgs()
+extern "C" Q_DECL_EXPORT
+QRhiMetal::TessDrawArgs::IndexedArgs *ritual_ZN9QRhiMetal12TessDrawArgs11IndexedArgsC1Ev() {
+  return new QRhiMetal::TessDrawArgs::IndexedArgs();
+}
+
+//  QRhiMetal::TessDrawArgs::IndexedArgs::IndexedArgs(const
+//      QRhiMetal::TessDrawArgs::IndexedArgs &other)
+extern "C" Q_DECL_EXPORT
+QRhiMetal::TessDrawArgs::IndexedArgs *ritual_ZN9QRhiMetal12TessDrawArgs11IndexedArgsC1ERKS1_(
+    const QRhiMetal::TessDrawArgs::IndexedArgs *other) {
+  return new QRhiMetal::TessDrawArgs::IndexedArgs(*other);
+}
+
+//  reads the data member quint32
+//      QRhiMetal::TessDrawArgs::IndexedArgs::indexCount
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs10indexCount(
+    QRhiMetal::TessDrawArgs::IndexedArgs *self) {
+  return self->indexCount;
+}
+
+//  writes the data member quint32
+//      QRhiMetal::TessDrawArgs::IndexedArgs::indexCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs10indexCount(
+    QRhiMetal::TessDrawArgs::IndexedArgs *self,
+    quint32 value) {
+  self->indexCount = value;
+}
+
+//  reads the data member quint32
+//      QRhiMetal::TessDrawArgs::IndexedArgs::instanceCount
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs13instanceCount(
+    QRhiMetal::TessDrawArgs::IndexedArgs *self) {
+  return self->instanceCount;
+}
+
+//  writes the data member quint32
+//      QRhiMetal::TessDrawArgs::IndexedArgs::instanceCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs13instanceCount(
+    QRhiMetal::TessDrawArgs::IndexedArgs *self,
+    quint32 value) {
+  self->instanceCount = value;
+}
+
+//  reads the data member quint32
+//      QRhiMetal::TessDrawArgs::IndexedArgs::firstIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs10firstIndex(
+    QRhiMetal::TessDrawArgs::IndexedArgs *self) {
+  return self->firstIndex;
+}
+
+//  writes the data member quint32
+//      QRhiMetal::TessDrawArgs::IndexedArgs::firstIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs10firstIndex(
+    QRhiMetal::TessDrawArgs::IndexedArgs *self,
+    quint32 value) {
+  self->firstIndex = value;
+}
+
+//  reads the data member qint32
+//      QRhiMetal::TessDrawArgs::IndexedArgs::vertexOffset
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs12vertexOffset(
+    QRhiMetal::TessDrawArgs::IndexedArgs *self) {
+  return self->vertexOffset;
+}
+
+//  writes the data member qint32
+//      QRhiMetal::TessDrawArgs::IndexedArgs::vertexOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs12vertexOffset(
+    QRhiMetal::TessDrawArgs::IndexedArgs *self,
+    qint32 value) {
+  self->vertexOffset = value;
+}
+
+//  reads the data member quint32
+//      QRhiMetal::TessDrawArgs::IndexedArgs::firstInstance
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs13firstInstance(
+    QRhiMetal::TessDrawArgs::IndexedArgs *self) {
+  return self->firstInstance;
+}
+
+//  writes the data member quint32
+//      QRhiMetal::TessDrawArgs::IndexedArgs::firstInstance
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs13firstInstance(
+    QRhiMetal::TessDrawArgs::IndexedArgs *self,
+    quint32 value) {
+  self->firstInstance = value;
+}
+
+//  reads the data member void *
+//      QRhiMetal::TessDrawArgs::IndexedArgs::indexBuffer
+extern "C" Q_DECL_EXPORT
+void *ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs11indexBuffer(
+    QRhiMetal::TessDrawArgs::IndexedArgs *self) {
+  return self->indexBuffer;
+}
+
+//  writes the data member void *
+//      QRhiMetal::TessDrawArgs::IndexedArgs::indexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs11indexBuffer(
+    QRhiMetal::TessDrawArgs::IndexedArgs *self,
+    void *value) {
+  self->indexBuffer = value;
+}
+
+#endif  // QT_CONFIG(metal)

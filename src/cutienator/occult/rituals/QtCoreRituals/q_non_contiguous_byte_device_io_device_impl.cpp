@@ -636,3 +636,141 @@ qint64 ritual_own_ZNK36QNonContiguousByteDeviceIoDeviceImpl3posEv(
     const QNonContiguousByteDeviceIoDeviceImpl *self) {
   return self->QNonContiguousByteDeviceIoDeviceImpl::pos();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QIODevice *
+//      QNonContiguousByteDeviceIoDeviceImpl::device
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_36QNonContiguousByteDeviceIoDeviceImpl6device(
+    QNonContiguousByteDeviceIoDeviceImpl *self) {
+  return self->device;
+}
+
+//  writes the data member QIODevice *
+//      QNonContiguousByteDeviceIoDeviceImpl::device
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QNonContiguousByteDeviceIoDeviceImpl6device(
+    QNonContiguousByteDeviceIoDeviceImpl *self,
+    QIODevice *value) {
+  self->device = value;
+}
+
+//  reads the data member QByteArray *
+//      QNonContiguousByteDeviceIoDeviceImpl::currentReadBuffer
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_36QNonContiguousByteDeviceIoDeviceImpl17currentReadBuffer(
+    QNonContiguousByteDeviceIoDeviceImpl *self) {
+  return self->currentReadBuffer;
+}
+
+//  writes the data member QByteArray *
+//      QNonContiguousByteDeviceIoDeviceImpl::currentReadBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QNonContiguousByteDeviceIoDeviceImpl17currentReadBuffer(
+    QNonContiguousByteDeviceIoDeviceImpl *self,
+    QByteArray *value) {
+  self->currentReadBuffer = value;
+}
+
+//  reads the data member qint64
+//      QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_36QNonContiguousByteDeviceIoDeviceImpl21currentReadBufferSize(
+    QNonContiguousByteDeviceIoDeviceImpl *self) {
+  return self->currentReadBufferSize;
+}
+
+//  writes the data member qint64
+//      QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QNonContiguousByteDeviceIoDeviceImpl21currentReadBufferSize(
+    QNonContiguousByteDeviceIoDeviceImpl *self,
+    qint64 value) {
+  self->currentReadBufferSize = value;
+}
+
+//  reads the data member qint64
+//      QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferAmount
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_36QNonContiguousByteDeviceIoDeviceImpl23currentReadBufferAmount(
+    QNonContiguousByteDeviceIoDeviceImpl *self) {
+  return self->currentReadBufferAmount;
+}
+
+//  writes the data member qint64
+//      QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QNonContiguousByteDeviceIoDeviceImpl23currentReadBufferAmount(
+    QNonContiguousByteDeviceIoDeviceImpl *self,
+    qint64 value) {
+  self->currentReadBufferAmount = value;
+}
+
+//  reads the data member qint64
+//      QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferPosition
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_36QNonContiguousByteDeviceIoDeviceImpl25currentReadBufferPosition(
+    QNonContiguousByteDeviceIoDeviceImpl *self) {
+  return self->currentReadBufferPosition;
+}
+
+//  writes the data member qint64
+//      QNonContiguousByteDeviceIoDeviceImpl::currentReadBufferPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QNonContiguousByteDeviceIoDeviceImpl25currentReadBufferPosition(
+    QNonContiguousByteDeviceIoDeviceImpl *self,
+    qint64 value) {
+  self->currentReadBufferPosition = value;
+}
+
+//  reads the data member qint64
+//      QNonContiguousByteDeviceIoDeviceImpl::totalAdvancements
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_36QNonContiguousByteDeviceIoDeviceImpl17totalAdvancements(
+    QNonContiguousByteDeviceIoDeviceImpl *self) {
+  return self->totalAdvancements;
+}
+
+//  writes the data member qint64
+//      QNonContiguousByteDeviceIoDeviceImpl::totalAdvancements
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QNonContiguousByteDeviceIoDeviceImpl17totalAdvancements(
+    QNonContiguousByteDeviceIoDeviceImpl *self,
+    qint64 value) {
+  self->totalAdvancements = value;
+}
+
+//  reads the data member bool QNonContiguousByteDeviceIoDeviceImpl::eof
+extern "C" Q_DECL_EXPORT
+bool ritual_get_36QNonContiguousByteDeviceIoDeviceImpl3eof(
+    QNonContiguousByteDeviceIoDeviceImpl *self) {
+  return self->eof;
+}
+
+//  writes the data member bool QNonContiguousByteDeviceIoDeviceImpl::eof
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QNonContiguousByteDeviceIoDeviceImpl3eof(
+    QNonContiguousByteDeviceIoDeviceImpl *self,
+    bool value) {
+  self->eof = value;
+}
+
+//  reads the data member qint64
+//      QNonContiguousByteDeviceIoDeviceImpl::initialPosition
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_36QNonContiguousByteDeviceIoDeviceImpl15initialPosition(
+    QNonContiguousByteDeviceIoDeviceImpl *self) {
+  return self->initialPosition;
+}
+
+//  writes the data member qint64
+//      QNonContiguousByteDeviceIoDeviceImpl::initialPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QNonContiguousByteDeviceIoDeviceImpl15initialPosition(
+    QNonContiguousByteDeviceIoDeviceImpl *self,
+    qint64 value) {
+  self->initialPosition = value;
+}

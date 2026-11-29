@@ -8,6 +8,49 @@
     "ritual_ZNK12QQmlTypeData13TypeReference13qualifiedNameEv": [
       "text", "address"
     ],
-    "ritual_ZN12QQmlTypeData13TypeReferenceD1Ev": ["nothing", "address"]
+    "ritual_ZN12QQmlTypeData13TypeReferenceD1Ev": ["nothing", "address"],
+    "ritual_ZN12QQmlTypeData13TypeReferenceC1Ev": ["address"],
+    "ritual_ZN12QQmlTypeData13TypeReferenceC1ERKS0_": ["address", "address"],
+    "ritual_get_12QQmlTypeData13TypeReference6prefix": ["text", "address"],
+    "ritual_set_12QQmlTypeData13TypeReference6prefix": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_12QQmlTypeData13TypeReference4type": ["address", "address"],
+    "ritual_set_12QQmlTypeData13TypeReference4type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlTypeData13TypeReference8location": [
+      "address", "address"
+    ],
+    "ritual_set_12QQmlTypeData13TypeReference8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlTypeData13TypeReference7version": [
+      "address", "address"
+    ],
+    "ritual_set_12QQmlTypeData13TypeReference7version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlTypeData13TypeReference13selfReference": [
+      "bool", "address"
+    ],
+    "ritual_set_12QQmlTypeData13TypeReference13selfReference": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QQmlTypeData13TypeReference13needsCreation": [
+      "bool", "address"
+    ],
+    "ritual_set_12QQmlTypeData13TypeReference13needsCreation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QQmlTypeData__TypeReference": ["address"],
+    "ritual_list_add_QQmlTypeData__TypeReference": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlTypeData__TypeReference": ["long long", "address"],
+    "ritual_list_at_QQmlTypeData__TypeReference": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlTypeData__TypeReference": ["nothing", "address"]
   }
 }

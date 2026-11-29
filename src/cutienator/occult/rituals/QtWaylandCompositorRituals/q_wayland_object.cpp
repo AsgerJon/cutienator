@@ -280,3 +280,24 @@ bool ritual_take_QWaylandObject(
     void *call) {
   return static_cast<CuteQWaylandObject *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<QWaylandCompositorExtension *>
+//      QWaylandObject::extension_vector
+extern "C" Q_DECL_EXPORT
+QList<QWaylandCompositorExtension *> *ritual_get_14QWaylandObject16extension_vector(
+    QWaylandObject *self) {
+  return &self->extension_vector;
+}
+
+//  writes the data member QList<QWaylandCompositorExtension *>
+//      QWaylandObject::extension_vector
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWaylandObject16extension_vector(
+    QWaylandObject *self,
+    const QList<QWaylandCompositorExtension *> *value) {
+  self->extension_vector = *value;
+}

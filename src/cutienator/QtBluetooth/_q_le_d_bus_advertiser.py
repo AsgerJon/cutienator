@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,7 +40,10 @@ class QLeDBusAdvertiser(QObject):
   Every function of Qt's QLeDBusAdvertiser that has a ritual and that Python
   can call so far, 3 names in all: 'metaObject', 'Release', 'errorOccurred'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QLeDBusAdvertiser that Python
+  can read are attributes, 6 in all: 'm_advParams', 'm_advData',
+  'm_advObjectPath', 'm_advDataDBus', 'm_advManager', 'm_advertising'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +104,105 @@ class QLeDBusAdvertiser(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLeDBusAdvertiser, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_advParams = Field()
+  m_advData = Field()
+  m_advObjectPath = Field()
+  m_advDataDBus = Field()
+  m_advManager = Field()
+  m_advertising = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_advParams.GET
+  def _getM_advParams(self) -> QLowEnergyAdvertisingParameters:
+    """
+    Reads Qt's data member 'QLowEnergyAdvertisingParameters
+    QLeDBusAdvertiser::m_advParams'.
+    """
+    #  reads the data member const QLowEnergyAdvertisingParameters
+    #      QLeDBusAdvertiser::m_advParams
+    address = self.uglySide.call(
+        'ritual_get_17QLeDBusAdvertiser11m_advParams',
+    )
+    from . import QLowEnergyAdvertisingParameters
+    return QLowEnergyAdvertisingParameters._cuteOwning(address)
+
+  @m_advData.GET
+  def _getM_advData(self) -> QLowEnergyAdvertisingData:
+    """
+    Reads Qt's data member 'QLowEnergyAdvertisingData
+    QLeDBusAdvertiser::m_advData' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QLeDBusAdvertiser. It keeps this object alive while it is held.
+    """
+    #  reads the data member QLowEnergyAdvertisingData
+    #      QLeDBusAdvertiser::m_advData
+    address = self.uglySide.call('ritual_get_17QLeDBusAdvertiser9m_advData')
+    from . import QLowEnergyAdvertisingData
+    return QLowEnergyAdvertisingData._cuteInside(address, self)
+
+  @m_advObjectPath.GET
+  def _getM_advObjectPath(self) -> str:
+    """
+    Reads Qt's data member 'QString QLeDBusAdvertiser::m_advObjectPath'.
+    """
+    #  reads the data member const QString QLeDBusAdvertiser::m_advObjectPath
+    return self.uglySide.call(
+        'ritual_get_17QLeDBusAdvertiser15m_advObjectPath',
+    )
+
+  @m_advDataDBus.GET
+  def _getM_advDataDBus(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgBluezLEAdvertisement1Adaptor]:
+    """
+    Reads Qt's data member
+    'QtBluetoothPrivate::OrgBluezLEAdvertisement1Adaptor *
+    QLeDBusAdvertiser::m_advDataDBus'.
+    """
+    #  reads the data member
+    #      QtBluetoothPrivate::OrgBluezLEAdvertisement1Adaptor *const
+    #      QLeDBusAdvertiser::m_advDataDBus
+    address = self.uglySide.call(
+        'ritual_get_17QLeDBusAdvertiser13m_advDataDBus',
+    )
+    return QtBluetoothPrivate.OrgBluezLEAdvertisement1Adaptor._cuteAt(address)
+
+  @m_advManager.GET
+  def _getM_advManager(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgBluezLEAdvertisingManager1Interface]:
+    """
+    Reads Qt's data member
+    'QtBluetoothPrivate::OrgBluezLEAdvertisingManager1Interface *
+    QLeDBusAdvertiser::m_advManager'.
+    """
+    #  reads the data member
+    #      QtBluetoothPrivate::OrgBluezLEAdvertisingManager1Interface *const
+    #      QLeDBusAdvertiser::m_advManager
+    address = self.uglySide.call(
+        'ritual_get_17QLeDBusAdvertiser12m_advManager',
+    )
+    return QtBluetoothPrivate.OrgBluezLEAdvertisingManager1Interface._cuteAt(address)
+
+  @m_advertising.GET
+  def _getM_advertising(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLeDBusAdvertiser::m_advertising'.
+    """
+    #  reads the data member bool QLeDBusAdvertiser::m_advertising
+    return self.uglySide.call(
+        'ritual_get_17QLeDBusAdvertiser13m_advertising',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -127,6 +227,35 @@ class QLeDBusAdvertiser(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_advData.SET
+  def _setM_advData(self, value: QLowEnergyAdvertisingData) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyAdvertisingData
+    QLeDBusAdvertiser::m_advData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QLowEnergyAdvertisingData
+    if not isinstance(value, QLowEnergyAdvertisingData):
+      raise TypeException('m_advData', value, QLowEnergyAdvertisingData)
+    #  writes the data member QLowEnergyAdvertisingData
+    #      QLeDBusAdvertiser::m_advData
+    self.uglySide.call(
+        'ritual_set_17QLeDBusAdvertiser9m_advData', self._valueOf(value),
+    )
+
+  @m_advertising.SET
+  def _setM_advertising(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLeDBusAdvertiser::m_advertising'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_advertising', value, bool)
+    #  writes the data member bool QLeDBusAdvertiser::m_advertising
+    self.uglySide.call(
+        'ritual_set_17QLeDBusAdvertiser13m_advertising', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

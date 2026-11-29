@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from . import QMdi
 
 
@@ -33,8 +37,8 @@ class IconTiler(QMdi.Rearranger):
   -----------
 
   Every function of Qt's QMdi::IconTiler that has a ritual and that Python
-  can call so far, 1 name in all: 'type'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'type'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,9 +124,54 @@ class IconTiler(QMdi.Rearranger):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> IconTiler:
+    """
+    Gives a new QMdi::IconTiler made by Qt's copy constructor: a C++
+    QMdi::IconTiler of its own, which Python owns, holding what this one
+    holds.
+    """
+    return IconTiler(self)
+
+  def __deepcopy__(self, memo: dict) -> IconTiler:
+    """As '__copy__': C++ copies a QMdi::IconTiler whole."""
+    return IconTiler(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QMdi::IconTiler::IconTiler()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmdi-icontiler.html#IconTiler
+    """
+    #  QMdi::IconTiler::IconTiler()
+    self._noteCreation(IconTiler, lambda: Rituals.call(
+        'ritual_ZN4QMdi9IconTilerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: IconTiler) -> None:
+    """
+    Notes what was given, for Qt's 'QMdi::IconTiler::IconTiler(const
+    QMdi::IconTiler &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmdi-icontiler.html#IconTiler
+
+    Parameters
+    ----------
+
+    other : IconTiler
+      Passed on as a value: Qt reads the C++ QMdi::IconTiler, which stays
+      Python's own.
+    """
+    #  QMdi::IconTiler::IconTiler(const QMdi::IconTiler &other)
+    self._noteCreation(IconTiler, lambda: Rituals.call(
+        'ritual_ZN4QMdi9IconTilerC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

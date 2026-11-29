@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QHash, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -55,7 +57,10 @@ class QAbstractTextDocumentLayoutPrivate(QObjectPrivate):
   and that Python can call so far, 7 names in all: 'q_func', 'setDocument',
   'get', 'hasHandlers', '_q_dynamicPageCountSlot',
   '_q_dynamicDocumentSizeSlot', '_q_handlerDestroyed'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QAbstractTextDocumentLayoutPrivate that Python can read are attributes, 4
+  in all: 'handlers', 'paintDevice', 'document', 'docPrivate'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,12 +142,80 @@ class QAbstractTextDocumentLayoutPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractTextDocumentLayoutPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  handlers = Field()
+  paintDevice = Field()
+  document = Field()
+  docPrivate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @handlers.GET
+  def _getHandlers(self) -> QHash[int, QTextObjectHandler]:
+    """
+    Reads Qt's data member 'HandlerHash
+    QAbstractTextDocumentLayoutPrivate::handlers' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstractTextDocumentLayoutPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member HandlerHash
+    #      QAbstractTextDocumentLayoutPrivate::handlers
+    address = self.uglySide.call(
+        'ritual_get_34QAbstractTextDocumentLayoutPrivate8handlers',
+    )
+    from . import QTextObjectHandler
+    return QHash[int, QTextObjectHandler]._cuteInside(address, self)
+
+  @paintDevice.GET
+  def _getPaintDevice(self) -> Optional[QPaintDevice]:
+    """
+    Reads Qt's data member 'QPaintDevice *
+    QAbstractTextDocumentLayoutPrivate::paintDevice'.
+    """
+    #  reads the data member QPaintDevice *
+    #      QAbstractTextDocumentLayoutPrivate::paintDevice
+    address = self.uglySide.call(
+        'ritual_get_34QAbstractTextDocumentLayoutPrivate11paintDevice',
+    )
+    from . import QPaintDevice
+    return QPaintDevice._cuteAt(address)
+
+  @document.GET
+  def _getDocument(self) -> Optional[QTextDocument]:
+    """
+    Reads Qt's data member 'QTextDocument *
+    QAbstractTextDocumentLayoutPrivate::document'.
+    """
+    #  reads the data member QTextDocument *
+    #      QAbstractTextDocumentLayoutPrivate::document
+    address = self.uglySide.call(
+        'ritual_get_34QAbstractTextDocumentLayoutPrivate8document',
+    )
+    from . import QTextDocument
+    return QTextDocument._cuteAt(address)
+
+  @docPrivate.GET
+  def _getDocPrivate(self) -> Optional[QTextDocumentPrivate]:
+    """
+    Reads Qt's data member 'QTextDocumentPrivate *
+    QAbstractTextDocumentLayoutPrivate::docPrivate'.
+    """
+    #  reads the data member QTextDocumentPrivate *
+    #      QAbstractTextDocumentLayoutPrivate::docPrivate
+    address = self.uglySide.call(
+        'ritual_get_34QAbstractTextDocumentLayoutPrivate10docPrivate',
+    )
+    from . import QTextDocumentPrivate
+    return QTextDocumentPrivate._cuteAt(address)
 
   def hasHandlers(self) -> bool:
     """
@@ -199,6 +272,77 @@ class QAbstractTextDocumentLayoutPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @handlers.SET
+  def _setHandlers(self, value: QHash[int, QTextObjectHandler]) -> None:
+    """
+    Writes Qt's data member 'HandlerHash
+    QAbstractTextDocumentLayoutPrivate::handlers'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QTextObjectHandler
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QTextObjectHandler](value)
+    if not isinstance(value, QHash[int, QTextObjectHandler]):
+      raise TypeException('handlers', value, QHash[int, QTextObjectHandler])
+    #  writes the data member HandlerHash
+    #      QAbstractTextDocumentLayoutPrivate::handlers
+    self.uglySide.call(
+        'ritual_set_34QAbstractTextDocumentLayoutPrivate8handlers',
+        self._valueOf(value),
+    )
+
+  @paintDevice.SET
+  def _setPaintDevice(self, value: QPaintDevice) -> None:
+    """
+    Writes Qt's data member 'QPaintDevice *
+    QAbstractTextDocumentLayoutPrivate::paintDevice'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QPaintDevice
+    if not isinstance(value, (QPaintDevice, NoneType)):
+      raise TypeException('paintDevice', value, QPaintDevice, NoneType)
+    #  writes the data member QPaintDevice *
+    #      QAbstractTextDocumentLayoutPrivate::paintDevice
+    self.uglySide.call(
+        'ritual_set_34QAbstractTextDocumentLayoutPrivate11paintDevice',
+        self._addressOf(value, 'QPaintDevice'),
+    )
+
+  @document.SET
+  def _setDocument(self, value: QTextDocument) -> None:
+    """
+    Writes Qt's data member 'QTextDocument *
+    QAbstractTextDocumentLayoutPrivate::document'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QTextDocument
+    if not isinstance(value, (QTextDocument, NoneType)):
+      raise TypeException('document', value, QTextDocument, NoneType)
+    #  writes the data member QTextDocument *
+    #      QAbstractTextDocumentLayoutPrivate::document
+    self.uglySide.call(
+        'ritual_set_34QAbstractTextDocumentLayoutPrivate8document',
+        self._addressOf(value),
+    )
+
+  @docPrivate.SET
+  def _setDocPrivate(self, value: QTextDocumentPrivate) -> None:
+    """
+    Writes Qt's data member 'QTextDocumentPrivate *
+    QAbstractTextDocumentLayoutPrivate::docPrivate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QTextDocumentPrivate
+    if not isinstance(value, (QTextDocumentPrivate, NoneType)):
+      raise TypeException(
+          'docPrivate', value, QTextDocumentPrivate, NoneType)
+    #  writes the data member QTextDocumentPrivate *
+    #      QAbstractTextDocumentLayoutPrivate::docPrivate
+    self.uglySide.call(
+        'ritual_set_34QAbstractTextDocumentLayoutPrivate10docPrivate',
+        self._addressOf(value),
+    )
 
   @overload(QTextDocument)
   @overload(NoneType)

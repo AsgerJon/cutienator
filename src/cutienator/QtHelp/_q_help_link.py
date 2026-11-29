@@ -9,7 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from ..QtCore import QList
 
 
@@ -25,8 +31,9 @@ class QHelpLink(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QHelpLink yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's QHelpLink yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QHelpLink that Python can read are
+  attributes, 2 in all: 'url', 'title'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,6 +75,13 @@ class QHelpLink(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHelpLink, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  url = Field()
+  title = Field()
 
   #  Virtual Variables
 
@@ -75,9 +89,52 @@ class QHelpLink(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @url.GET
+  def _getUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QHelpLink::url' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QHelpLink. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QHelpLink::url
+    address = self.uglySide.call('ritual_get_9QHelpLink3url')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @title.GET
+  def _getTitle(self) -> str:
+    """
+    Reads Qt's data member 'QString QHelpLink::title'.
+    """
+    #  reads the data member QString QHelpLink::title
+    return self.uglySide.call('ritual_get_9QHelpLink5title')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @url.SET
+  def _setUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QHelpLink::url'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('url', value, QUrl)
+    #  writes the data member QUrl QHelpLink::url
+    self.uglySide.call('ritual_set_9QHelpLink3url', self._valueOf(value))
+
+  @title.SET
+  def _setTitle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QHelpLink::title'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('title', value, str)
+    #  writes the data member QString QHelpLink::title
+    self.uglySide.call('ritual_set_9QHelpLink5title', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,9 +144,53 @@ class QHelpLink(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHelpLink:
+    """
+    Gives a new QHelpLink made by Qt's copy constructor: a C++ QHelpLink of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QHelpLink(self)
+
+  def __deepcopy__(self, memo: dict) -> QHelpLink:
+    """As '__copy__': C++ copies a QHelpLink whole."""
+    return QHelpLink(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QHelpLink::QHelpLink()', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhelplink.html#QHelpLink
+    """
+    #  QHelpLink::QHelpLink()
+    self._noteCreation(QHelpLink, lambda: Rituals.call(
+        'ritual_ZN9QHelpLinkC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHelpLink) -> None:
+    """
+    Notes what was given, for Qt's 'QHelpLink::QHelpLink(const QHelpLink
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhelplink.html#QHelpLink
+
+    Parameters
+    ----------
+
+    other : QHelpLink
+      Passed on as a value: Qt reads the C++ QHelpLink, which stays Python's
+      own.
+    """
+    #  QHelpLink::QHelpLink(const QHelpLink &other)
+    self._noteCreation(QHelpLink, lambda: Rituals.call(
+        'ritual_ZN9QHelpLinkC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

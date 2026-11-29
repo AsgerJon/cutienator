@@ -647,3 +647,24 @@ void ritual_ZN8Qt3DCore22QDownloadNetworkWorker20onDownloadProgressedExx(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QNetworkAccessManager *
+//      Qt3DCore::QDownloadNetworkWorker::m_networkManager
+extern "C" Q_DECL_EXPORT
+QNetworkAccessManager *ritual_get_8Qt3DCore22QDownloadNetworkWorker16m_networkManager(
+    Qt3DCore::QDownloadNetworkWorker *self) {
+  return self->m_networkManager;
+}
+
+//  writes the data member QNetworkAccessManager *
+//      Qt3DCore::QDownloadNetworkWorker::m_networkManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QDownloadNetworkWorker16m_networkManager(
+    Qt3DCore::QDownloadNetworkWorker *self,
+    QNetworkAccessManager *value) {
+  self->m_networkManager = value;
+}

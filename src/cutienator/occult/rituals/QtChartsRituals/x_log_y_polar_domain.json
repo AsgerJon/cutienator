@@ -70,6 +70,18 @@
     ],
     "ritual_own_ZN16XLogYPolarDomain10detachAxisEP13QAbstractAxis": [
       "bool", "address", "address"
+    ],
+    "ritual_get_16XLogYPolarDomain11m_logInnerY": ["double", "address"],
+    "ritual_set_16XLogYPolarDomain11m_logInnerY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16XLogYPolarDomain11m_logOuterY": ["double", "address"],
+    "ritual_set_16XLogYPolarDomain11m_logOuterY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16XLogYPolarDomain10m_logBaseY": ["double", "address"],
+    "ritual_set_16XLogYPolarDomain10m_logBaseY": [
+      "nothing", "address", "double"
     ]
   }
 }

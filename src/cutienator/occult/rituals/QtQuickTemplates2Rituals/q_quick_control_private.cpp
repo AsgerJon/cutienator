@@ -1582,3 +1582,251 @@ QPalette *ritual_own_ZNK20QQuickControlPrivate14defaultPaletteEv(
     const QQuickControlPrivate *self) {
   return new QPalette(self->QQuickControlPrivate::defaultPalette());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickControlPrivate::hasHorizontalPadding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickControlPrivate20hasHorizontalPadding(
+    QQuickControlPrivate *self) {
+  return self->hasHorizontalPadding;
+}
+
+//  writes the data member bool QQuickControlPrivate::hasHorizontalPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate20hasHorizontalPadding(
+    QQuickControlPrivate *self,
+    bool value) {
+  self->hasHorizontalPadding = value;
+}
+
+//  reads the data member bool QQuickControlPrivate::hasVerticalPadding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickControlPrivate18hasVerticalPadding(
+    QQuickControlPrivate *self) {
+  return self->hasVerticalPadding;
+}
+
+//  writes the data member bool QQuickControlPrivate::hasVerticalPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate18hasVerticalPadding(
+    QQuickControlPrivate *self,
+    bool value) {
+  self->hasVerticalPadding = value;
+}
+
+//  reads the data member bool QQuickControlPrivate::hasLocale
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickControlPrivate9hasLocale(
+    QQuickControlPrivate *self) {
+  return self->hasLocale;
+}
+
+//  writes the data member bool QQuickControlPrivate::hasLocale
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate9hasLocale(
+    QQuickControlPrivate *self,
+    bool value) {
+  self->hasLocale = value;
+}
+
+//  reads the data member bool QQuickControlPrivate::wheelEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickControlPrivate12wheelEnabled(
+    QQuickControlPrivate *self) {
+  return self->wheelEnabled;
+}
+
+//  writes the data member bool QQuickControlPrivate::wheelEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate12wheelEnabled(
+    QQuickControlPrivate *self,
+    bool value) {
+  self->wheelEnabled = value;
+}
+
+#if QT_CONFIG(quicktemplates2_hover)
+//  reads the data member bool QQuickControlPrivate::hovered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickControlPrivate7hovered(QQuickControlPrivate *self) {
+  return self->hovered;
+}
+#endif  // QT_CONFIG(quicktemplates2_hover)
+
+#if QT_CONFIG(quicktemplates2_hover)
+//  writes the data member bool QQuickControlPrivate::hovered
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate7hovered(
+    QQuickControlPrivate *self,
+    bool value) {
+  self->hovered = value;
+}
+#endif  // QT_CONFIG(quicktemplates2_hover)
+
+#if QT_CONFIG(quicktemplates2_hover)
+//  reads the data member bool QQuickControlPrivate::explicitHoverEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickControlPrivate20explicitHoverEnabled(
+    QQuickControlPrivate *self) {
+  return self->explicitHoverEnabled;
+}
+#endif  // QT_CONFIG(quicktemplates2_hover)
+
+#if QT_CONFIG(quicktemplates2_hover)
+//  writes the data member bool QQuickControlPrivate::explicitHoverEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate20explicitHoverEnabled(
+    QQuickControlPrivate *self,
+    bool value) {
+  self->explicitHoverEnabled = value;
+}
+#endif  // QT_CONFIG(quicktemplates2_hover)
+
+//  reads the data member bool QQuickControlPrivate::resizingBackground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickControlPrivate18resizingBackground(
+    QQuickControlPrivate *self) {
+  return self->resizingBackground;
+}
+
+//  writes the data member bool QQuickControlPrivate::resizingBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate18resizingBackground(
+    QQuickControlPrivate *self,
+    bool value) {
+  self->resizingBackground = value;
+}
+
+//  reads the data member int QQuickControlPrivate::touchId
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickControlPrivate7touchId(QQuickControlPrivate *self) {
+  return self->touchId;
+}
+
+//  writes the data member int QQuickControlPrivate::touchId
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate7touchId(
+    QQuickControlPrivate *self,
+    int value) {
+  self->touchId = value;
+}
+
+//  reads the data member qreal QQuickControlPrivate::padding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickControlPrivate7padding(QQuickControlPrivate *self) {
+  return self->padding;
+}
+
+//  writes the data member qreal QQuickControlPrivate::padding
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate7padding(
+    QQuickControlPrivate *self,
+    qreal value) {
+  self->padding = value;
+}
+
+//  reads the data member qreal QQuickControlPrivate::horizontalPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickControlPrivate17horizontalPadding(
+    QQuickControlPrivate *self) {
+  return self->horizontalPadding;
+}
+
+//  writes the data member qreal QQuickControlPrivate::horizontalPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate17horizontalPadding(
+    QQuickControlPrivate *self,
+    qreal value) {
+  self->horizontalPadding = value;
+}
+
+//  reads the data member qreal QQuickControlPrivate::verticalPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickControlPrivate15verticalPadding(
+    QQuickControlPrivate *self) {
+  return self->verticalPadding;
+}
+
+//  writes the data member qreal QQuickControlPrivate::verticalPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate15verticalPadding(
+    QQuickControlPrivate *self,
+    qreal value) {
+  self->verticalPadding = value;
+}
+
+//  reads the data member qreal QQuickControlPrivate::implicitContentWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickControlPrivate20implicitContentWidth(
+    QQuickControlPrivate *self) {
+  return self->implicitContentWidth;
+}
+
+//  writes the data member qreal QQuickControlPrivate::implicitContentWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate20implicitContentWidth(
+    QQuickControlPrivate *self,
+    qreal value) {
+  self->implicitContentWidth = value;
+}
+
+//  reads the data member qreal QQuickControlPrivate::implicitContentHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickControlPrivate21implicitContentHeight(
+    QQuickControlPrivate *self) {
+  return self->implicitContentHeight;
+}
+
+//  writes the data member qreal QQuickControlPrivate::implicitContentHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate21implicitContentHeight(
+    QQuickControlPrivate *self,
+    qreal value) {
+  self->implicitContentHeight = value;
+}
+
+//  reads the data member qreal QQuickControlPrivate::spacing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickControlPrivate7spacing(QQuickControlPrivate *self) {
+  return self->spacing;
+}
+
+//  writes the data member qreal QQuickControlPrivate::spacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate7spacing(
+    QQuickControlPrivate *self,
+    qreal value) {
+  self->spacing = value;
+}
+
+//  reads the data member QLocale QQuickControlPrivate::locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_20QQuickControlPrivate6locale(
+    QQuickControlPrivate *self) {
+  return &self->locale;
+}
+
+//  writes the data member QLocale QQuickControlPrivate::locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate6locale(
+    QQuickControlPrivate *self,
+    const QLocale *value) {
+  self->locale = *value;
+}
+
+//  reads the data member QFont QQuickControlPrivate::resolvedFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_20QQuickControlPrivate12resolvedFont(
+    QQuickControlPrivate *self) {
+  return &self->resolvedFont;
+}
+
+//  writes the data member QFont QQuickControlPrivate::resolvedFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickControlPrivate12resolvedFont(
+    QQuickControlPrivate *self,
+    const QFont *value) {
+  self->resolvedFont = *value;
+}

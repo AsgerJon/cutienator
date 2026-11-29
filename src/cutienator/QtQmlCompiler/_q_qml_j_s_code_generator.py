@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList, QStringList
@@ -126,6 +128,10 @@ class QQmlJSCodeGenerator(QQmlJSCompilePass):
   'generateVariantMapGetLookup', 'originalType', 'originalProperty',
   'originalMethod', 'isRegisterAffectedBySideEffects'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQmlJSCodeGenerator that Python can read are
+  attributes, 6 in all: 'm_body', 'm_context', 'm_skipUntilNextLabel',
+  'm_includes', 'm_lookupSignaturesRecorder', 'm_noAotValidation'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -260,12 +266,94 @@ class QQmlJSCodeGenerator(QQmlJSCompilePass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSCodeGenerator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_body = Field()
+  m_context = Field()
+  m_skipUntilNextLabel = Field()
+  m_includes = Field()
+  m_lookupSignaturesRecorder = Field()
+  m_noAotValidation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_body.GET
+  def _getM_body(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSCodeGenerator::m_body'.
+    """
+    #  reads the data member QString QQmlJSCodeGenerator::m_body
+    return self.uglySide.call('ritual_get_19QQmlJSCodeGenerator6m_body')
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QV4.Compiler.Context]:
+    """
+    Reads Qt's data member 'const QV4::Compiler::Context *
+    QQmlJSCodeGenerator::m_context'.
+    """
+    #  reads the data member const QV4::Compiler::Context *
+    #      QQmlJSCodeGenerator::m_context
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSCodeGenerator9m_context',
+    )
+    return QV4.Compiler.Context._cuteAt(address)
+
+  @m_skipUntilNextLabel.GET
+  def _getM_skipUntilNextLabel(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSCodeGenerator::m_skipUntilNextLabel'.
+    """
+    #  reads the data member bool QQmlJSCodeGenerator::m_skipUntilNextLabel
+    return self.uglySide.call(
+        'ritual_get_19QQmlJSCodeGenerator20m_skipUntilNextLabel',
+    )
+
+  @m_includes.GET
+  def _getM_includes(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlJSCodeGenerator::m_includes' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlJSCodeGenerator. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QQmlJSCodeGenerator::m_includes
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSCodeGenerator10m_includes',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_lookupSignaturesRecorder.GET
+  def _getM_lookupSignaturesRecorder(self) -> QQmlJSLookupSignaturesRecorder:
+    """
+    Reads Qt's data member 'QQmlJSLookupSignaturesRecorder
+    QQmlJSCodeGenerator::m_lookupSignaturesRecorder' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJSCodeGenerator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJSLookupSignaturesRecorder
+    #      QQmlJSCodeGenerator::m_lookupSignaturesRecorder
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSCodeGenerator26m_lookupSignaturesRecorder',
+    )
+    from . import QQmlJSLookupSignaturesRecorder
+    return QQmlJSLookupSignaturesRecorder._cuteInside(address, self)
+
+  @m_noAotValidation.GET
+  def _getM_noAotValidation(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSCodeGenerator::m_noAotValidation'.
+    """
+    #  reads the data member bool QQmlJSCodeGenerator::m_noAotValidation
+    return self.uglySide.call(
+        'ritual_get_19QQmlJSCodeGenerator17m_noAotValidation',
+    )
 
   @overload(str)
   def compositeMetaType(self, elementName: str) -> str:
@@ -592,6 +680,73 @@ class QQmlJSCodeGenerator(QQmlJSCompilePass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_body.SET
+  def _setM_body(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSCodeGenerator::m_body'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_body', value, str)
+    #  writes the data member QString QQmlJSCodeGenerator::m_body
+    self.uglySide.call('ritual_set_19QQmlJSCodeGenerator6m_body', value)
+
+  @m_context.SET
+  def _setM_context(self, value: QV4.Compiler.Context) -> None:
+    """
+    Writes Qt's data member 'const QV4::Compiler::Context *
+    QQmlJSCodeGenerator::m_context'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Compiler.Context, NoneType)):
+      raise TypeException('m_context', value, QV4.Compiler.Context, NoneType)
+    #  writes the data member const QV4::Compiler::Context *
+    #      QQmlJSCodeGenerator::m_context
+    self.uglySide.call(
+        'ritual_set_19QQmlJSCodeGenerator9m_context', self._addressOf(value),
+    )
+
+  @m_skipUntilNextLabel.SET
+  def _setM_skipUntilNextLabel(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSCodeGenerator::m_skipUntilNextLabel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_skipUntilNextLabel', value, bool)
+    #  writes the data member bool QQmlJSCodeGenerator::m_skipUntilNextLabel
+    self.uglySide.call(
+        'ritual_set_19QQmlJSCodeGenerator20m_skipUntilNextLabel', value,
+    )
+
+  @m_includes.SET
+  def _setM_includes(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQmlJSCodeGenerator::m_includes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_includes', value, QStringList)
+    #  writes the data member QStringList QQmlJSCodeGenerator::m_includes
+    self.uglySide.call(
+        'ritual_set_19QQmlJSCodeGenerator10m_includes', self._valueOf(value),
+    )
+
+  @m_noAotValidation.SET
+  def _setM_noAotValidation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSCodeGenerator::m_noAotValidation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_noAotValidation', value, bool)
+    #  writes the data member bool QQmlJSCodeGenerator::m_noAotValidation
+    self.uglySide.call(
+        'ritual_set_19QQmlJSCodeGenerator17m_noAotValidation', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

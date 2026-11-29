@@ -15,6 +15,7 @@
     "ritual_own_ZN16QRhiBackingStore5flushEP7QWindowRK7QRegionRK6QPoint": [
       "nothing", "address", "address", "address", "address"
     ],
-    "ritual_own_ZNK16QRhiBackingStore6formatEv": ["int", "address"]
+    "ritual_own_ZNK16QRhiBackingStore6formatEv": ["int", "address"],
+    "ritual_ZN16QRhiBackingStoreC1ERKS_": ["address", "address"]
   }
 }

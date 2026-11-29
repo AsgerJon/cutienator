@@ -393,3 +393,47 @@ void ritual_own_ZN19QQuickItemKeyFilter17componentCompleteEv(
     QQuickItemKeyFilter *self) {
   self->QQuickItemKeyFilter::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(im)
+//  QQuickItemKeyFilter::QQuickItemKeyFilter(const QQuickItemKeyFilter
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickItemKeyFilter *ritual_ZN19QQuickItemKeyFilterC1ERKS_(
+    const QQuickItemKeyFilter *other) {
+  return new CuteQQuickItemKeyFilter(*other);
+}
+#endif  // QT_CONFIG(im)
+
+//  reads the data member bool QQuickItemKeyFilter::m_processPost
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickItemKeyFilter13m_processPost(
+    QQuickItemKeyFilter *self) {
+  return self->m_processPost;
+}
+
+//  writes the data member bool QQuickItemKeyFilter::m_processPost
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickItemKeyFilter13m_processPost(
+    QQuickItemKeyFilter *self,
+    bool value) {
+  self->m_processPost = value;
+}
+
+//  reads the data member QQuickItemKeyFilter * QQuickItemKeyFilter::m_next
+extern "C" Q_DECL_EXPORT
+QQuickItemKeyFilter *ritual_get_19QQuickItemKeyFilter6m_next(
+    QQuickItemKeyFilter *self) {
+  return self->m_next;
+}
+
+//  writes the data member QQuickItemKeyFilter * QQuickItemKeyFilter::m_next
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickItemKeyFilter6m_next(
+    QQuickItemKeyFilter *self,
+    QQuickItemKeyFilter *value) {
+  self->m_next = value;
+}

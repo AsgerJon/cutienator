@@ -16,11 +16,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QWebEngineHistoryModelPrivate(CuteMixin, metaclass=MetaCute):
@@ -39,7 +45,9 @@ class QWebEngineHistoryModelPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QWebEngineHistoryModelPrivate that has a ritual and
   that Python can call so far, 3 names in all: 'count', 'index',
   'offsetForIndex'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QWebEngineHistoryModelPrivate that Python can read are attributes, 1 in
+  all: 'history'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,7 +62,7 @@ class QWebEngineHistoryModelPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 6 functions Qt declares: 1 leans on
+  2 of the 7 functions Qt declares: 2 leans on
   'QWebEngineHistoryModelPrivate.
 
   What to expect
@@ -127,12 +135,32 @@ class QWebEngineHistoryModelPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebEngineHistoryModelPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  history = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @history.GET
+  def _getHistory(self) -> Optional[QWebEngineHistoryPrivate]:
+    """
+    Reads Qt's data member 'const QWebEngineHistoryPrivate *
+    QWebEngineHistoryModelPrivate::history'.
+    """
+    #  reads the data member const QWebEngineHistoryPrivate *
+    #      QWebEngineHistoryModelPrivate::history
+    address = self.uglySide.call(
+        'ritual_get_29QWebEngineHistoryModelPrivate7history',
+    )
+    from . import QWebEngineHistoryPrivate
+    return QWebEngineHistoryPrivate._cuteAt(address)
 
   def count(self) -> int:
     """
@@ -190,6 +218,24 @@ class QWebEngineHistoryModelPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @history.SET
+  def _setHistory(self, value: QWebEngineHistoryPrivate) -> None:
+    """
+    Writes Qt's data member 'const QWebEngineHistoryPrivate *
+    QWebEngineHistoryModelPrivate::history'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWebEngineHistoryPrivate
+    if not isinstance(value, (QWebEngineHistoryPrivate, NoneType)):
+      raise TypeException(
+          'history', value, QWebEngineHistoryPrivate, NoneType)
+    #  writes the data member const QWebEngineHistoryPrivate *
+    #      QWebEngineHistoryModelPrivate::history
+    self.uglySide.call(
+        'ritual_set_29QWebEngineHistoryModelPrivate7history',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,17 +251,29 @@ class QWebEngineHistoryModelPrivate(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QWebEngineHistoryModelPrivate::QWebEngineHistoryModelPrivate(const
-    QWebEngineHistoryPrivate *history)': leans on
-    'QWebEngineHistoryModelPrivate::offsetForIndex(int) const', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    - Qt's
+      'QWebEngineHistoryModelPrivate::QWebEngineHistoryModelPrivate(const
+      QWebEngineHistoryPrivate *history)': leans on
+      'QWebEngineHistoryModelPrivate::offsetForIndex(int) const', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
+    - Qt's
+      'QWebEngineHistoryModelPrivate::QWebEngineHistoryModelPrivate(const
+      QWebEngineHistoryModelPrivate &other)': leans on
+      'QWebEngineHistoryModelPrivate::offsetForIndex(int) const', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     """
     raise NotImplementedError(
         "'QWebEngineHistoryModelPrivate.__init__' has no cute function yet. "
         "Qt's "
         "'QWebEngineHistoryModelPrivate::QWebEngineHistoryModelPrivate(const"
         " QWebEngineHistoryPrivate *history)': leans on "
+        "'QWebEngineHistoryModelPrivate::offsetForIndex(int) const', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
+        "'QWebEngineHistoryModelPrivate::QWebEngineHistoryModelPrivate(const"
+        " QWebEngineHistoryModelPrivate &other)': leans on "
         "'QWebEngineHistoryModelPrivate::offsetForIndex(int) const', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")

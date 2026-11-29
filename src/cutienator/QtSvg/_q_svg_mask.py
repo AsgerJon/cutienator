@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QSvgMask(QSvgStructureNode):
   Every function of Qt's QSvgMask that has a ritual and that Python can call
   so far, 6 names in all: 'drawCommand', 'shouldDrawNode', 'type',
   'createMask', 'rect', 'contentUnits'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QSvgMask that Python can read are
+  attributes, 2 in all: 'm_rect', 'm_contentUnits'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +100,41 @@ class QSvgMask(QSvgStructureNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgMask, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_rect = Field()
+  m_contentUnits = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.GET
+  def _getM_rect(self) -> QSvgRectF:
+    """
+    Reads Qt's data member 'QSvgRectF QSvgMask::m_rect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgMask. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSvgRectF QSvgMask::m_rect
+    address = self.uglySide.call('ritual_get_8QSvgMask6m_rect')
+    from . import QSvgRectF
+    return QSvgRectF._cuteInside(address, self)
+
+  @m_contentUnits.GET
+  def _getM_contentUnits(self) -> QtSvg.UnitTypes:
+    """
+    Reads Qt's data member 'QtSvg::UnitTypes QSvgMask::m_contentUnits'.
+    """
+    #  reads the data member QtSvg::UnitTypes QSvgMask::m_contentUnits
+    return QtSvg.UnitTypes(self.uglySide.call(
+        'ritual_get_8QSvgMask14m_contentUnits',
+    ))
 
   @overload(QPainter, QSvgExtraStates)
   @overload(NoneType, QSvgExtraStates)
@@ -302,6 +335,29 @@ class QSvgMask(QSvgStructureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.SET
+  def _setM_rect(self, value: QSvgRectF) -> None:
+    """
+    Writes Qt's data member 'QSvgRectF QSvgMask::m_rect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgRectF
+    if not isinstance(value, QSvgRectF):
+      raise TypeException('m_rect', value, QSvgRectF)
+    #  writes the data member QSvgRectF QSvgMask::m_rect
+    self.uglySide.call('ritual_set_8QSvgMask6m_rect', self._valueOf(value))
+
+  @m_contentUnits.SET
+  def _setM_contentUnits(self, value: QtSvg.UnitTypes) -> None:
+    """
+    Writes Qt's data member 'QtSvg::UnitTypes QSvgMask::m_contentUnits'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtSvg.UnitTypes):
+      raise TypeException('m_contentUnits', value, QtSvg.UnitTypes)
+    #  writes the data member QtSvg::UnitTypes QSvgMask::m_contentUnits
+    self.uglySide.call('ritual_set_8QSvgMask14m_contentUnits', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

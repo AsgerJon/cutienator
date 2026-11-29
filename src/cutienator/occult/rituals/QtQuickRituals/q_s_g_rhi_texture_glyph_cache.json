@@ -74,6 +74,33 @@
     ],
     "ritual_own_ZNK23QSGRhiTextureGlyphCache16maxTextureHeightEv": [
       "int", "address"
+    ],
+    "ritual_ZN23QSGRhiTextureGlyphCacheC1ERKS_": ["address", "address"],
+    "ritual_get_23QSGRhiTextureGlyphCache4m_rc": ["address", "address"],
+    "ritual_set_23QSGRhiTextureGlyphCache4m_rc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSGRhiTextureGlyphCache5m_rhi": ["address", "address"],
+    "ritual_set_23QSGRhiTextureGlyphCache5m_rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSGRhiTextureGlyphCache23m_resizeWithTextureCopy": [
+      "bool", "address"
+    ],
+    "ritual_set_23QSGRhiTextureGlyphCache23m_resizeWithTextureCopy": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QSGRhiTextureGlyphCache9m_texture": ["address", "address"],
+    "ritual_set_23QSGRhiTextureGlyphCache9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSGRhiTextureGlyphCache6m_size": ["address", "address"],
+    "ritual_set_23QSGRhiTextureGlyphCache6m_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSGRhiTextureGlyphCache6m_bgra": ["bool", "address"],
+    "ritual_set_23QSGRhiTextureGlyphCache6m_bgra": [
+      "nothing", "address", "bool"
     ]
   }
 }

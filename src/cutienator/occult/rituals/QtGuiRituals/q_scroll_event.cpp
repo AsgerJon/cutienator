@@ -122,3 +122,50 @@ QScrollEvent *ritual_own_ZNK12QScrollEvent5cloneEv(
     const QScrollEvent *self) {
   return self->QScrollEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPointF QScrollEvent::m_contentPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_12QScrollEvent12m_contentPos(QScrollEvent *self) {
+  return &self->m_contentPos;
+}
+
+//  writes the data member QPointF QScrollEvent::m_contentPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QScrollEvent12m_contentPos(
+    QScrollEvent *self,
+    const QPointF *value) {
+  self->m_contentPos = *value;
+}
+
+//  reads the data member QPointF QScrollEvent::m_overshoot
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_12QScrollEvent11m_overshoot(QScrollEvent *self) {
+  return &self->m_overshoot;
+}
+
+//  writes the data member QPointF QScrollEvent::m_overshoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QScrollEvent11m_overshoot(
+    QScrollEvent *self,
+    const QPointF *value) {
+  self->m_overshoot = *value;
+}
+
+//  reads the data member QScrollEvent::ScrollState QScrollEvent::m_state
+extern "C" Q_DECL_EXPORT
+QScrollEvent::ScrollState ritual_get_12QScrollEvent7m_state(
+    QScrollEvent *self) {
+  return self->m_state;
+}
+
+//  writes the data member QScrollEvent::ScrollState QScrollEvent::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QScrollEvent7m_state(
+    QScrollEvent *self,
+    QScrollEvent::ScrollState value) {
+  self->m_state = value;
+}

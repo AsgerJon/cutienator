@@ -30,6 +30,21 @@
     ],
     "ritual_ZN11QDomBuilder17dtdInternalSubsetERK7QString": [
       "text", "address", "text"
-    ]
+    ],
+    "ritual_ZN11QDomBuilderC1ERKS_": ["address", "address"],
+    "ritual_get_11QDomBuilder11parseResult": ["address", "address"],
+    "ritual_set_11QDomBuilder11parseResult": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QDomBuilder3doc": ["address", "address"],
+    "ritual_set_11QDomBuilder3doc": ["nothing", "address", "address"],
+    "ritual_get_11QDomBuilder4node": ["address", "address"],
+    "ritual_set_11QDomBuilder4node": ["nothing", "address", "address"],
+    "ritual_get_11QDomBuilder6reader": ["address", "address"],
+    "ritual_set_11QDomBuilder6reader": ["nothing", "address", "address"],
+    "ritual_get_11QDomBuilder10entityName": ["text", "address"],
+    "ritual_set_11QDomBuilder10entityName": ["nothing", "address", "text"],
+    "ritual_get_11QDomBuilder12parseOptions": ["int", "address"],
+    "ritual_set_11QDomBuilder12parseOptions": ["nothing", "address", "int"]
   }
 }

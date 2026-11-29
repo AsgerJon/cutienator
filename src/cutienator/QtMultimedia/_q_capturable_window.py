@@ -149,6 +149,18 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCapturableWindow:
+    """
+    Gives a new QCapturableWindow made by Qt's copy constructor: a C++
+    QCapturableWindow of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCapturableWindow(self)
+
+  def __deepcopy__(self, memo: dict) -> QCapturableWindow:
+    """As '__copy__': C++ copies a QCapturableWindow whole."""
+    return QCapturableWindow(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QCapturableWindow) -> bool:
     """

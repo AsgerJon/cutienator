@@ -153,3 +153,103 @@ bool ritual_own_ZN5QTest19QTouchEventSequence6commitEb(
     bool processEvents) {
   return self->QTest::QTouchEventSequence::commit(processEvents);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qeventpoint.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QTest::QTouchEventSequence::QTouchEventSequence(const
+//      QTest::QTouchEventSequence &other)
+extern "C" Q_DECL_EXPORT
+QTest::QTouchEventSequence *ritual_ZN5QTest19QTouchEventSequenceC1ERKS0_(
+    const QTest::QTouchEventSequence *other) {
+  return new CuteQTest_QTouchEventSequence(*other);
+}
+
+//  reads the data member QMap<int, QEventPoint>
+//      QTest::QTouchEventSequence::previousPoints
+extern "C" Q_DECL_EXPORT
+QMap<int, QEventPoint> *ritual_get_5QTest19QTouchEventSequence14previousPoints(
+    QTest::QTouchEventSequence *self) {
+  return &self->previousPoints;
+}
+
+//  writes the data member QMap<int, QEventPoint>
+//      QTest::QTouchEventSequence::previousPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QTest19QTouchEventSequence14previousPoints(
+    QTest::QTouchEventSequence *self,
+    const QMap<int, QEventPoint> *value) {
+  self->previousPoints = *value;
+}
+
+//  reads the data member QMap<int, QEventPoint>
+//      QTest::QTouchEventSequence::points
+extern "C" Q_DECL_EXPORT
+QMap<int, QEventPoint> *ritual_get_5QTest19QTouchEventSequence6points(
+    QTest::QTouchEventSequence *self) {
+  return &self->points;
+}
+
+//  writes the data member QMap<int, QEventPoint>
+//      QTest::QTouchEventSequence::points
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QTest19QTouchEventSequence6points(
+    QTest::QTouchEventSequence *self,
+    const QMap<int, QEventPoint> *value) {
+  self->points = *value;
+}
+
+//  reads the data member QWindow * QTest::QTouchEventSequence::targetWindow
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_5QTest19QTouchEventSequence12targetWindow(
+    QTest::QTouchEventSequence *self) {
+  return self->targetWindow;
+}
+
+//  writes the data member QWindow * QTest::QTouchEventSequence::targetWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QTest19QTouchEventSequence12targetWindow(
+    QTest::QTouchEventSequence *self,
+    QWindow *value) {
+  self->targetWindow = value;
+}
+
+//  reads the data member QPointingDevice *
+//      QTest::QTouchEventSequence::device
+extern "C" Q_DECL_EXPORT
+QPointingDevice *ritual_get_5QTest19QTouchEventSequence6device(
+    QTest::QTouchEventSequence *self) {
+  return self->device;
+}
+
+//  writes the data member QPointingDevice *
+//      QTest::QTouchEventSequence::device
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QTest19QTouchEventSequence6device(
+    QTest::QTouchEventSequence *self,
+    QPointingDevice *value) {
+  self->device = value;
+}
+
+//  reads the data member bool
+//      QTest::QTouchEventSequence::commitWhenDestroyed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5QTest19QTouchEventSequence19commitWhenDestroyed(
+    QTest::QTouchEventSequence *self) {
+  return self->commitWhenDestroyed;
+}
+
+//  writes the data member bool
+//      QTest::QTouchEventSequence::commitWhenDestroyed
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QTest19QTouchEventSequence19commitWhenDestroyed(
+    QTest::QTouchEventSequence *self,
+    bool value) {
+  self->commitWhenDestroyed = value;
+}

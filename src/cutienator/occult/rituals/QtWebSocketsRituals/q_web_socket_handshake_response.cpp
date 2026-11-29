@@ -679,3 +679,135 @@ bool ritual_take_QWebSocketHandshakeResponse(
     void *call) {
   return static_cast<CuteQWebSocketHandshakeResponse *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QWebSocketHandshakeResponse::m_isValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QWebSocketHandshakeResponse9m_isValid(
+    QWebSocketHandshakeResponse *self) {
+  return self->m_isValid;
+}
+
+//  writes the data member bool QWebSocketHandshakeResponse::m_isValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QWebSocketHandshakeResponse9m_isValid(
+    QWebSocketHandshakeResponse *self,
+    bool value) {
+  self->m_isValid = value;
+}
+
+//  reads the data member bool QWebSocketHandshakeResponse::m_canUpgrade
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QWebSocketHandshakeResponse12m_canUpgrade(
+    QWebSocketHandshakeResponse *self) {
+  return self->m_canUpgrade;
+}
+
+//  writes the data member bool QWebSocketHandshakeResponse::m_canUpgrade
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QWebSocketHandshakeResponse12m_canUpgrade(
+    QWebSocketHandshakeResponse *self,
+    bool value) {
+  self->m_canUpgrade = value;
+}
+
+//  reads the data member QString QWebSocketHandshakeResponse::m_response
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QWebSocketHandshakeResponse10m_response(
+    QWebSocketHandshakeResponse *self) {
+  return new QString(self->m_response);
+}
+
+//  writes the data member QString QWebSocketHandshakeResponse::m_response
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QWebSocketHandshakeResponse10m_response(
+    QWebSocketHandshakeResponse *self,
+    const QString *value) {
+  self->m_response = *value;
+}
+
+//  reads the data member QString
+//      QWebSocketHandshakeResponse::m_acceptedProtocol
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QWebSocketHandshakeResponse18m_acceptedProtocol(
+    QWebSocketHandshakeResponse *self) {
+  return new QString(self->m_acceptedProtocol);
+}
+
+//  writes the data member QString
+//      QWebSocketHandshakeResponse::m_acceptedProtocol
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QWebSocketHandshakeResponse18m_acceptedProtocol(
+    QWebSocketHandshakeResponse *self,
+    const QString *value) {
+  self->m_acceptedProtocol = *value;
+}
+
+//  reads the data member QString
+//      QWebSocketHandshakeResponse::m_acceptedExtension
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QWebSocketHandshakeResponse19m_acceptedExtension(
+    QWebSocketHandshakeResponse *self) {
+  return new QString(self->m_acceptedExtension);
+}
+
+//  writes the data member QString
+//      QWebSocketHandshakeResponse::m_acceptedExtension
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QWebSocketHandshakeResponse19m_acceptedExtension(
+    QWebSocketHandshakeResponse *self,
+    const QString *value) {
+  self->m_acceptedExtension = *value;
+}
+
+//  reads the data member QWebSocketProtocol::Version
+//      QWebSocketHandshakeResponse::m_acceptedVersion
+extern "C" Q_DECL_EXPORT
+QWebSocketProtocol::Version ritual_get_27QWebSocketHandshakeResponse17m_acceptedVersion(
+    QWebSocketHandshakeResponse *self) {
+  return self->m_acceptedVersion;
+}
+
+//  writes the data member QWebSocketProtocol::Version
+//      QWebSocketHandshakeResponse::m_acceptedVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QWebSocketHandshakeResponse17m_acceptedVersion(
+    QWebSocketHandshakeResponse *self,
+    QWebSocketProtocol::Version value) {
+  self->m_acceptedVersion = value;
+}
+
+//  reads the data member QWebSocketProtocol::CloseCode
+//      QWebSocketHandshakeResponse::m_error
+extern "C" Q_DECL_EXPORT
+QWebSocketProtocol::CloseCode ritual_get_27QWebSocketHandshakeResponse7m_error(
+    QWebSocketHandshakeResponse *self) {
+  return self->m_error;
+}
+
+//  writes the data member QWebSocketProtocol::CloseCode
+//      QWebSocketHandshakeResponse::m_error
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QWebSocketHandshakeResponse7m_error(
+    QWebSocketHandshakeResponse *self,
+    QWebSocketProtocol::CloseCode value) {
+  self->m_error = value;
+}
+
+//  reads the data member QString QWebSocketHandshakeResponse::m_errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QWebSocketHandshakeResponse13m_errorString(
+    QWebSocketHandshakeResponse *self) {
+  return new QString(self->m_errorString);
+}
+
+//  writes the data member QString QWebSocketHandshakeResponse::m_errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QWebSocketHandshakeResponse13m_errorString(
+    QWebSocketHandshakeResponse *self,
+    const QString *value) {
+  self->m_errorString = *value;
+}

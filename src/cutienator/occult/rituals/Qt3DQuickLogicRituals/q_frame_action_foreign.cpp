@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QFrameActionForeignD1Ev(QFrameActionForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QFrameActionForeign::QFrameActionForeign()
+extern "C" Q_DECL_EXPORT
+QFrameActionForeign *ritual_ZN19QFrameActionForeignC1Ev() {
+  return new QFrameActionForeign();
+}
+
+//  QFrameActionForeign::QFrameActionForeign(const QFrameActionForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QFrameActionForeign *ritual_ZN19QFrameActionForeignC1ERKS_(
+    const QFrameActionForeign *other) {
+  return new QFrameActionForeign(*other);
+}

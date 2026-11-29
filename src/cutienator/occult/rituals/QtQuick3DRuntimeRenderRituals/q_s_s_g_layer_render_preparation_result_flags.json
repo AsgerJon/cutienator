@@ -79,6 +79,10 @@
     ],
     "ritual_ZN37QSSGLayerRenderPreparationResultFlagsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN37QSSGLayerRenderPreparationResultFlagsC1Ev": ["address"],
+    "ritual_ZN37QSSGLayerRenderPreparationResultFlagsC1ERKS_": [
+      "address", "address"
     ]
   }
 }

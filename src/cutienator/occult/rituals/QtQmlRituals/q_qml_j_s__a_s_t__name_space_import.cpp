@@ -270,3 +270,58 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST15NameSpaceImport18lastSourceLo
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::NameSpaceImport::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::NameSpaceImport::starToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15NameSpaceImport9starToken(
+    QQmlJS::AST::NameSpaceImport *self) {
+  return &self->starToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::NameSpaceImport::starToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15NameSpaceImport9starToken(
+    QQmlJS::AST::NameSpaceImport *self,
+    const QQmlJS::SourceLocation *value) {
+  self->starToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::NameSpaceImport::importedBindingToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15NameSpaceImport20importedBindingToken(
+    QQmlJS::AST::NameSpaceImport *self) {
+  return &self->importedBindingToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::NameSpaceImport::importedBindingToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15NameSpaceImport20importedBindingToken(
+    QQmlJS::AST::NameSpaceImport *self,
+    const QQmlJS::SourceLocation *value) {
+  self->importedBindingToken = *value;
+}
+
+//  reads the data member QStringView
+//      QQmlJS::AST::NameSpaceImport::importedBinding
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST15NameSpaceImport15importedBinding(
+    QQmlJS::AST::NameSpaceImport *self) {
+  return new QString(self->importedBinding.toString());
+}
+
+//  writes the data member QStringView
+//      QQmlJS::AST::NameSpaceImport::importedBinding
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15NameSpaceImport15importedBinding(
+    QQmlJS::AST::NameSpaceImport *self,
+    const QString *value) {
+  self->importedBinding = QStringView(*value);
+}

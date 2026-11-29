@@ -27,6 +27,10 @@
     ],
     "ritual_take_QQmlObjectModelAttached": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_23QQmlObjectModelAttached7m_index": ["int", "address"],
+    "ritual_set_23QQmlObjectModelAttached7m_index": [
+      "nothing", "address", "int"
     ]
   }
 }

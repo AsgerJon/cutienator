@@ -940,6 +940,16 @@
     ],
     "ritual_own_ZN20QOpenGLFunctions_1_025initializeOpenGLFunctionsEv": [
       "bool", "address"
+    ],
+    "ritual_get_20QOpenGLFunctions_1_010d_1_0_Core": ["address", "address"],
+    "ritual_set_20QOpenGLFunctions_1_010d_1_0_Core": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLFunctions_1_016d_1_0_Deprecated": [
+      "address", "address"
+    ],
+    "ritual_set_20QOpenGLFunctions_1_016d_1_0_Deprecated": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -1150,3 +1150,92 @@ void ritual_own_ZN18qdesigner_internal18TextPropertyEditor11resizeEventEP12QResi
   static_cast<Ownqdesigner_internal_TextPropertyEditor *>(self)->Ownqdesigner_internal_TextPropertyEditor::resizeEvent(
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member TextPropertyValidationMode
+//      qdesigner_internal::TextPropertyEditor::m_validationMode
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::TextPropertyValidationMode ritual_get_18qdesigner_internal18TextPropertyEditor16m_validationMode(
+    qdesigner_internal::TextPropertyEditor *self) {
+  return self->m_validationMode;
+}
+
+//  writes the data member TextPropertyValidationMode
+//      qdesigner_internal::TextPropertyEditor::m_validationMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18TextPropertyEditor16m_validationMode(
+    qdesigner_internal::TextPropertyEditor *self,
+    qdesigner_internal::TextPropertyValidationMode value) {
+  self->m_validationMode = value;
+}
+
+//  reads the data member UpdateMode
+//      qdesigner_internal::TextPropertyEditor::m_updateMode
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::TextPropertyEditor::UpdateMode ritual_get_18qdesigner_internal18TextPropertyEditor12m_updateMode(
+    qdesigner_internal::TextPropertyEditor *self) {
+  return self->m_updateMode;
+}
+
+//  writes the data member UpdateMode
+//      qdesigner_internal::TextPropertyEditor::m_updateMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18TextPropertyEditor12m_updateMode(
+    qdesigner_internal::TextPropertyEditor *self,
+    qdesigner_internal::TextPropertyEditor::UpdateMode value) {
+  self->m_updateMode = value;
+}
+
+//  reads the data member PropertyLineEdit *
+//      qdesigner_internal::TextPropertyEditor::m_lineEdit
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PropertyLineEdit *ritual_get_18qdesigner_internal18TextPropertyEditor10m_lineEdit(
+    qdesigner_internal::TextPropertyEditor *self) {
+  return self->m_lineEdit;
+}
+
+//  writes the data member PropertyLineEdit *
+//      qdesigner_internal::TextPropertyEditor::m_lineEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18TextPropertyEditor10m_lineEdit(
+    qdesigner_internal::TextPropertyEditor *self,
+    qdesigner_internal::PropertyLineEdit *value) {
+  self->m_lineEdit = value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::TextPropertyEditor::m_cachedText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal18TextPropertyEditor12m_cachedText(
+    qdesigner_internal::TextPropertyEditor *self) {
+  return new QString(self->m_cachedText);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::TextPropertyEditor::m_cachedText
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18TextPropertyEditor12m_cachedText(
+    qdesigner_internal::TextPropertyEditor *self,
+    const QString *value) {
+  self->m_cachedText = *value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::TextPropertyEditor::m_textEdited
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal18TextPropertyEditor12m_textEdited(
+    qdesigner_internal::TextPropertyEditor *self) {
+  return self->m_textEdited;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::TextPropertyEditor::m_textEdited
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18TextPropertyEditor12m_textEdited(
+    qdesigner_internal::TextPropertyEditor *self,
+    bool value) {
+  self->m_textEdited = value;
+}

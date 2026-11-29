@@ -27,3 +27,21 @@ void ritual_ZN30QPointingDeviceUniqueIdForeignD1Ev(
     QPointingDeviceUniqueIdForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPointingDeviceUniqueIdForeign::QPointingDeviceUniqueIdForeign()
+extern "C" Q_DECL_EXPORT
+QPointingDeviceUniqueIdForeign *ritual_ZN30QPointingDeviceUniqueIdForeignC1Ev() {
+  return new QPointingDeviceUniqueIdForeign();
+}
+
+//  QPointingDeviceUniqueIdForeign::QPointingDeviceUniqueIdForeign(const
+//      QPointingDeviceUniqueIdForeign &other)
+extern "C" Q_DECL_EXPORT
+QPointingDeviceUniqueIdForeign *ritual_ZN30QPointingDeviceUniqueIdForeignC1ERKS_(
+    const QPointingDeviceUniqueIdForeign *other) {
+  return new QPointingDeviceUniqueIdForeign(*other);
+}

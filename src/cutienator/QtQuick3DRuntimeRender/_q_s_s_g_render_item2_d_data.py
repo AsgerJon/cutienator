@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 
@@ -40,7 +42,9 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGRenderItem2DData that has a ritual and that
   Python can call so far, 2 names in all: 'releaseRenderData', 'releaseAll'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QSSGRenderItem2DData that
+  Python can read are attributes, 2 in all: 'flipMatrix', 'm_version'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,6 +107,13 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderItem2DData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  flipMatrix = Field()
+  m_version = Field()
 
   #  Virtual Variables
 
@@ -110,9 +121,41 @@ class QSSGRenderItem2DData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @flipMatrix.GET
+  def _getFlipMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 QSSGRenderItem2DData::flipMatrix'.
+    """
+    #  reads the data member const QMatrix4x4
+    #      QSSGRenderItem2DData::flipMatrix
+    address = self.uglySide.call(
+        'ritual_get_20QSSGRenderItem2DData10flipMatrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteOwning(address)
+
+  @m_version.GET
+  def _getM_version(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGRenderItem2DData::m_version'.
+    """
+    #  reads the data member quint32 QSSGRenderItem2DData::m_version
+    return self.uglySide.call('ritual_get_20QSSGRenderItem2DData9m_version')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_version.SET
+  def _setM_version(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGRenderItem2DData::m_version'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_version', value, int)
+    #  writes the data member quint32 QSSGRenderItem2DData::m_version
+    self.uglySide.call('ritual_set_20QSSGRenderItem2DData9m_version', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

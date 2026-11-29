@@ -27,6 +27,10 @@
     "ritual_own_ZNK17QmlRotationSensor6sensorEv": ["address", "address"],
     "ritual_own_ZNK17QmlRotationSensor13createReadingEv": [
       "address", "address"
+    ],
+    "ritual_get_17QmlRotationSensor8m_sensor": ["address", "address"],
+    "ritual_set_17QmlRotationSensor8m_sensor": [
+      "nothing", "address", "address"
     ]
   }
 }

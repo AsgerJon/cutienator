@@ -84,3 +84,50 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QLocaleData9DataRangeD1Ev(QLocaleData::DataRange *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLocaleData::DataRange::DataRange()
+extern "C" Q_DECL_EXPORT
+QLocaleData::DataRange *ritual_ZN11QLocaleData9DataRangeC1Ev() {
+  return new QLocaleData::DataRange();
+}
+
+//  QLocaleData::DataRange::DataRange(const QLocaleData::DataRange &other)
+extern "C" Q_DECL_EXPORT
+QLocaleData::DataRange *ritual_ZN11QLocaleData9DataRangeC1ERKS0_(
+    const QLocaleData::DataRange *other) {
+  return new QLocaleData::DataRange(*other);
+}
+
+//  reads the data member Index QLocaleData::DataRange::offset
+extern "C" Q_DECL_EXPORT
+QLocaleData::DataRange::Index ritual_get_11QLocaleData9DataRange6offset(
+    QLocaleData::DataRange *self) {
+  return self->offset;
+}
+
+//  writes the data member Index QLocaleData::DataRange::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLocaleData9DataRange6offset(
+    QLocaleData::DataRange *self,
+    QLocaleData::DataRange::Index value) {
+  self->offset = value;
+}
+
+//  reads the data member Index QLocaleData::DataRange::size
+extern "C" Q_DECL_EXPORT
+QLocaleData::DataRange::Index ritual_get_11QLocaleData9DataRange4size(
+    QLocaleData::DataRange *self) {
+  return self->size;
+}
+
+//  writes the data member Index QLocaleData::DataRange::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLocaleData9DataRange4size(
+    QLocaleData::DataRange *self,
+    QLocaleData::DataRange::Index value) {
+  self->size = value;
+}

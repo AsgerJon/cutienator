@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QDnsRecordPrivate
@@ -39,7 +42,9 @@ class QDnsMailExchangeRecordPrivate(QDnsRecordPrivate):
   -----------
 
   No function of Qt's QDnsMailExchangeRecordPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QDnsMailExchangeRecordPrivate that Python can read are attributes, 2 in
+  all: 'exchange', 'preference'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +89,13 @@ class QDnsMailExchangeRecordPrivate(QDnsRecordPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDnsMailExchangeRecordPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  exchange = Field()
+  preference = Field()
 
   #  Virtual Variables
 
@@ -91,9 +103,60 @@ class QDnsMailExchangeRecordPrivate(QDnsRecordPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @exchange.GET
+  def _getExchange(self) -> str:
+    """
+    Reads Qt's data member 'QString QDnsMailExchangeRecordPrivate::exchange'.
+    """
+    #  reads the data member QString QDnsMailExchangeRecordPrivate::exchange
+    return self.uglySide.call(
+        'ritual_get_29QDnsMailExchangeRecordPrivate8exchange',
+    )
+
+  @preference.GET
+  def _getPreference(self) -> int:
+    """
+    Reads Qt's data member 'quint16
+    QDnsMailExchangeRecordPrivate::preference'.
+    """
+    #  reads the data member quint16
+    #      QDnsMailExchangeRecordPrivate::preference
+    return self.uglySide.call(
+        'ritual_get_29QDnsMailExchangeRecordPrivate10preference',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @exchange.SET
+  def _setExchange(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDnsMailExchangeRecordPrivate::exchange'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('exchange', value, str)
+    #  writes the data member QString QDnsMailExchangeRecordPrivate::exchange
+    self.uglySide.call(
+        'ritual_set_29QDnsMailExchangeRecordPrivate8exchange', value,
+    )
+
+  @preference.SET
+  def _setPreference(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16
+    QDnsMailExchangeRecordPrivate::preference'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('preference', value, int)
+    #  writes the data member quint16
+    #      QDnsMailExchangeRecordPrivate::preference
+    self.uglySide.call(
+        'ritual_set_29QDnsMailExchangeRecordPrivate10preference', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +165,18 @@ class QDnsMailExchangeRecordPrivate(QDnsRecordPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDnsMailExchangeRecordPrivate:
+    """
+    Gives a new QDnsMailExchangeRecordPrivate made by Qt's copy constructor:
+    a C++ QDnsMailExchangeRecordPrivate of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QDnsMailExchangeRecordPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QDnsMailExchangeRecordPrivate:
+    """As '__copy__': C++ copies a QDnsMailExchangeRecordPrivate whole."""
+    return QDnsMailExchangeRecordPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,6 +195,30 @@ class QDnsMailExchangeRecordPrivate(QDnsRecordPrivate):
     #  QDnsMailExchangeRecordPrivate::QDnsMailExchangeRecordPrivate()
     self._noteCreation(QDnsMailExchangeRecordPrivate, lambda: Rituals.call(
         'ritual_ZN29QDnsMailExchangeRecordPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDnsMailExchangeRecordPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDnsMailExchangeRecordPrivate::QDnsMailExchangeRecordPrivate(const
+    QDnsMailExchangeRecordPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdnsmailexchangerecordprivate.html
+
+    Parameters
+    ----------
+
+    other : QDnsMailExchangeRecordPrivate
+      Passed on as a value: Qt reads the C++ QDnsMailExchangeRecordPrivate,
+      which stays Python's own.
+    """
+    #  QDnsMailExchangeRecordPrivate::QDnsMailExchangeRecordPrivate(const
+    #      QDnsMailExchangeRecordPrivate &other)
+    self._noteCreation(QDnsMailExchangeRecordPrivate, lambda: Rituals.call(
+        'ritual_ZN29QDnsMailExchangeRecordPrivateC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

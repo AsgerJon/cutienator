@@ -11,6 +11,12 @@
     "ritual_ZNK30QPropertyObserverNodeProtector4nextEv": [
       "address", "address"
     ],
-    "ritual_ZN30QPropertyObserverNodeProtectorD1Ev": ["nothing", "address"]
+    "ritual_ZN30QPropertyObserverNodeProtectorD1Ev": ["nothing", "address"],
+    "ritual_get_30QPropertyObserverNodeProtector13m_placeHolder": [
+      "address", "address"
+    ],
+    "ritual_set_30QPropertyObserverNodeProtector13m_placeHolder": [
+      "nothing", "address", "address"
+    ]
   }
 }

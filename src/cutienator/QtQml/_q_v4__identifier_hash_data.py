@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -39,7 +41,10 @@ class IdentifierHashData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::IdentifierHashData that has a ritual and that
   Python can call so far, 1 name in all: 'markObjects'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::IdentifierHashData that Python can read are attributes, 5 in all:
+  'alloc', 'size', 'numBits', 'identifierTable', 'entries'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +82,16 @@ class IdentifierHashData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::IdentifierHashData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  alloc = Field()
+  size = Field()
+  numBits = Field()
+  identifierTable = Field()
+  entries = Field()
 
   #  Virtual Variables
 
@@ -84,9 +99,126 @@ class IdentifierHashData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @alloc.GET
+  def _getAlloc(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::IdentifierHashData::alloc'.
+    """
+    #  reads the data member int QV4::IdentifierHashData::alloc
+    return self.uglySide.call('ritual_get_3QV418IdentifierHashData5alloc')
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::IdentifierHashData::size'.
+    """
+    #  reads the data member int QV4::IdentifierHashData::size
+    return self.uglySide.call('ritual_get_3QV418IdentifierHashData4size')
+
+  @numBits.GET
+  def _getNumBits(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::IdentifierHashData::numBits'.
+    """
+    #  reads the data member int QV4::IdentifierHashData::numBits
+    return self.uglySide.call('ritual_get_3QV418IdentifierHashData7numBits')
+
+  @identifierTable.GET
+  def _getIdentifierTable(self) -> Optional[QV4.IdentifierTable]:
+    """
+    Reads Qt's data member 'QV4::IdentifierTable *
+    QV4::IdentifierHashData::identifierTable'.
+    """
+    #  reads the data member IdentifierTable *
+    #      QV4::IdentifierHashData::identifierTable
+    address = self.uglySide.call(
+        'ritual_get_3QV418IdentifierHashData15identifierTable',
+    )
+    return QV4.IdentifierTable._cuteAt(address)
+
+  @entries.GET
+  def _getEntries(self) -> Optional[QV4.IdentifierHashEntry]:
+    """
+    Reads Qt's data member 'QV4::IdentifierHashEntry *
+    QV4::IdentifierHashData::entries'.
+    """
+    #  reads the data member IdentifierHashEntry *
+    #      QV4::IdentifierHashData::entries
+    address = self.uglySide.call(
+        'ritual_get_3QV418IdentifierHashData7entries',
+    )
+    return QV4.IdentifierHashEntry._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @alloc.SET
+  def _setAlloc(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::IdentifierHashData::alloc'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('alloc', value, int)
+    #  writes the data member int QV4::IdentifierHashData::alloc
+    self.uglySide.call('ritual_set_3QV418IdentifierHashData5alloc', value)
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::IdentifierHashData::size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member int QV4::IdentifierHashData::size
+    self.uglySide.call('ritual_set_3QV418IdentifierHashData4size', value)
+
+  @numBits.SET
+  def _setNumBits(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::IdentifierHashData::numBits'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('numBits', value, int)
+    #  writes the data member int QV4::IdentifierHashData::numBits
+    self.uglySide.call('ritual_set_3QV418IdentifierHashData7numBits', value)
+
+  @identifierTable.SET
+  def _setIdentifierTable(self, value: QV4.IdentifierTable) -> None:
+    """
+    Writes Qt's data member 'QV4::IdentifierTable *
+    QV4::IdentifierHashData::identifierTable'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.IdentifierTable, NoneType)):
+      raise TypeException(
+          'identifierTable', value, QV4.IdentifierTable, NoneType)
+    #  writes the data member IdentifierTable *
+    #      QV4::IdentifierHashData::identifierTable
+    self.uglySide.call(
+        'ritual_set_3QV418IdentifierHashData15identifierTable',
+        self._addressOf(value),
+    )
+
+  @entries.SET
+  def _setEntries(self, value: QV4.IdentifierHashEntry) -> None:
+    """
+    Writes Qt's data member 'QV4::IdentifierHashEntry *
+    QV4::IdentifierHashData::entries'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.IdentifierHashEntry, NoneType)):
+      raise TypeException(
+          'entries', value, QV4.IdentifierHashEntry, NoneType)
+    #  writes the data member IdentifierHashEntry *
+    #      QV4::IdentifierHashData::entries
+    self.uglySide.call(
+        'ritual_set_3QV418IdentifierHashData7entries',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

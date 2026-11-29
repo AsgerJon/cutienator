@@ -70,7 +70,9 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
   What has no ritual
   ------------------
 
-  2 of the 25 functions Qt declares: 2 not a gap.
+  3 of the 26 functions Qt declares: 2 not a gap; 1 the class is abstract, so
+  C++ cannot make one, and the C++ class of ours does not fill in every
+  function it leaves open.
 
   What to expect
   --------------
@@ -87,7 +89,7 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPlatformFileDialogHelper that has no cute function
-    yet, 'options', 'setOptions', holds a function that raises
+    yet, '__init__', 'options', 'setOptions', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -454,6 +456,19 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QPlatformFileDialogHelper::QPlatformFileDialogHelper()': the class
+    is abstract, so C++ cannot make one, and the C++ class of ours does not
+    fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QPlatformFileDialogHelper.__init__' has no cute function yet. "
+        "Qt's 'QPlatformFileDialogHelper::QPlatformFileDialogHelper()': the "
+        "class is abstract, so C++ cannot make one, and the C++ class of "
+        "ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

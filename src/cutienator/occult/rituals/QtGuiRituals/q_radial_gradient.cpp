@@ -172,3 +172,14 @@ void ritual_ZN15QRadialGradient14setFocalRadiusEd(
     qreal radius) {
   self->setFocalRadius(radius);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRadialGradient::QRadialGradient(const QRadialGradient &other)
+extern "C" Q_DECL_EXPORT
+QRadialGradient *ritual_ZN15QRadialGradientC1ERKS_(
+    const QRadialGradient *other) {
+  return new QRadialGradient(*other);
+}

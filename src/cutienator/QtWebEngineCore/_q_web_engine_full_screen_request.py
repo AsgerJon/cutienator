@@ -150,6 +150,18 @@ class QWebEngineFullScreenRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineFullScreenRequest:
+    """
+    Gives a new QWebEngineFullScreenRequest made by Qt's copy constructor: a
+    C++ QWebEngineFullScreenRequest of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QWebEngineFullScreenRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineFullScreenRequest:
+    """As '__copy__': C++ copies a QWebEngineFullScreenRequest whole."""
+    return QWebEngineFullScreenRequest(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

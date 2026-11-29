@@ -46,6 +46,10 @@
     ],
     "ritual_drop_QLottieTrimPath__QLottieProperty_qreal": [
       "nothing", "address"
+    ],
+    "ritual_get_15QLottieTrimPath12m_isParallel": ["bool", "address"],
+    "ritual_set_15QLottieTrimPath12m_isParallel": [
+      "nothing", "address", "bool"
     ]
   }
 }

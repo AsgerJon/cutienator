@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -49,9 +51,10 @@ class QGStreamerVideoSourcePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QGStreamerVideoSourcePrivate that has a ritual and
-  that Python can call so far, 2 names in all: 'q_func', 'get'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  that Python can call so far, 2 names in all: 'q_func', 'get'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGStreamerVideoSourcePrivate that Python can read are attributes, 2 in all:
+  'gstBinDescription', 'captureSession'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +66,9 @@ class QGStreamerVideoSourcePrivate(QObjectPrivate):
     QGStreamerVideoSourcePrivate::createPlatformCamera(QGStreamerVideoSource
     *source, GstElementOrDescription elementOrDesc, bool active)': takes a
     type Python has no way to hand over yet.
+  - Qt's 'reads the data member QPlatformCamera *
+    QGStreamerVideoSourcePrivate::platformCamera': gives 'QPlatformCamera',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -133,6 +139,13 @@ class QGStreamerVideoSourcePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGStreamerVideoSourcePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  gstBinDescription = Field()
+  captureSession = Field()
 
   #  Virtual Variables
 
@@ -140,9 +153,69 @@ class QGStreamerVideoSourcePrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @gstBinDescription.GET
+  def _getGstBinDescription(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QGStreamerVideoSourcePrivate::gstBinDescription'.
+    """
+    #  reads the data member QString
+    #      QGStreamerVideoSourcePrivate::gstBinDescription
+    return self.uglySide.call(
+        'ritual_get_28QGStreamerVideoSourcePrivate17gstBinDescription',
+    )
+
+  @captureSession.GET
+  def _getCaptureSession(self) -> Optional[QMediaCaptureSession]:
+    """
+    Reads Qt's data member 'QMediaCaptureSession *
+    QGStreamerVideoSourcePrivate::captureSession'.
+    """
+    #  reads the data member QMediaCaptureSession *
+    #      QGStreamerVideoSourcePrivate::captureSession
+    address = self.uglySide.call(
+        'ritual_get_28QGStreamerVideoSourcePrivate14captureSession',
+    )
+    from . import QMediaCaptureSession
+    return QMediaCaptureSession._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @gstBinDescription.SET
+  def _setGstBinDescription(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QGStreamerVideoSourcePrivate::gstBinDescription'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('gstBinDescription', value, str)
+    #  writes the data member QString
+    #      QGStreamerVideoSourcePrivate::gstBinDescription
+    self.uglySide.call(
+        'ritual_set_28QGStreamerVideoSourcePrivate17gstBinDescription',
+        value,
+    )
+
+  @captureSession.SET
+  def _setCaptureSession(self, value: QMediaCaptureSession) -> None:
+    """
+    Writes Qt's data member 'QMediaCaptureSession *
+    QGStreamerVideoSourcePrivate::captureSession'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QMediaCaptureSession
+    if not isinstance(value, (QMediaCaptureSession, NoneType)):
+      raise TypeException(
+          'captureSession', value, QMediaCaptureSession, NoneType)
+    #  writes the data member QMediaCaptureSession *
+    #      QGStreamerVideoSourcePrivate::captureSession
+    self.uglySide.call(
+        'ritual_set_28QGStreamerVideoSourcePrivate14captureSession',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +228,21 @@ class QGStreamerVideoSourcePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGStreamerVideoSourcePrivate::QGStreamerVideoSourcePrivate()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgstreamervideosourceprivate.html
+    """
+    #  QGStreamerVideoSourcePrivate::QGStreamerVideoSourcePrivate()
+    self._noteCreation(QGStreamerVideoSourcePrivate, lambda: Rituals.call(
+        'ritual_ZN28QGStreamerVideoSourcePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

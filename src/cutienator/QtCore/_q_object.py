@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QHash, QList, QMetaObject
+from . import Qt, QHash, QList, QMap, QMetaObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -1642,6 +1642,22 @@ QObjectList = QList.createKind(
 )
 
 
+#  Qt's 'QHash<QString, QObject *>': the QHash from text to QObject, which
+#  'QHash[str, QObject]' gives. It is completed here, in the file of the
+#  class of its values.
+QHash.createKind(
+    str, QObject, 'address',
+    make='ritual_map_make_QHash_QString_QObject_ptr',
+    put='ritual_map_put_QHash_QString_QObject_ptr',
+    size='ritual_map_size_QHash_QString_QObject_ptr',
+    key='ritual_map_key_QHash_QString_QObject_ptr',
+    value='ritual_map_value_QHash_QString_QObject_ptr',
+    has='ritual_map_has_QHash_QString_QObject_ptr',
+    get='ritual_map_get_QHash_QString_QObject_ptr',
+    drop='ritual_map_drop_QHash_QString_QObject_ptr',
+)
+
+
 #  Qt's 'QHash<int, QObject *>': the QHash from a number to QObject, which
 #  'QHash[int, QObject]' gives. It is completed here, in the file of the
 #  class of its values.
@@ -1658,17 +1674,17 @@ QHash.createKind(
 )
 
 
-#  Qt's 'QHash<QString, QObject *>': the QHash from text to QObject, which
-#  'QHash[str, QObject]' gives. It is completed here, in the file of the
-#  class of its values.
-QHash.createKind(
-    str, QObject, 'address',
-    make='ritual_map_make_QHash_QString_QObject_ptr',
-    put='ritual_map_put_QHash_QString_QObject_ptr',
-    size='ritual_map_size_QHash_QString_QObject_ptr',
-    key='ritual_map_key_QHash_QString_QObject_ptr',
-    value='ritual_map_value_QHash_QString_QObject_ptr',
-    has='ritual_map_has_QHash_QString_QObject_ptr',
-    get='ritual_map_get_QHash_QString_QObject_ptr',
-    drop='ritual_map_drop_QHash_QString_QObject_ptr',
+#  Qt's 'QMap<int, QObject *>': the QMap from a number to QObject, which
+#  'QMap[int, QObject]' gives. It is completed here, in the file of the class
+#  of its values.
+QMap.createKind(
+    int, QObject, 'address',
+    make='ritual_map_make_QMap_int_QObject_ptr',
+    put='ritual_map_put_QMap_int_QObject_ptr',
+    size='ritual_map_size_QMap_int_QObject_ptr',
+    key='ritual_map_key_QMap_int_QObject_ptr',
+    value='ritual_map_value_QMap_int_QObject_ptr',
+    has='ritual_map_has_QMap_int_QObject_ptr',
+    get='ritual_map_get_QMap_int_QObject_ptr',
+    drop='ritual_map_drop_QMap_int_QObject_ptr',
 )

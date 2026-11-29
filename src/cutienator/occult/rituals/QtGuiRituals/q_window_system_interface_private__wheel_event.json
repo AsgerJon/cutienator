@@ -11,6 +11,63 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate10WheelEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate10WheelEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10WheelEvent10pixelDelta": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10WheelEvent10pixelDelta": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10WheelEvent10angleDelta": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10WheelEvent10angleDelta": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10WheelEvent8qt4Delta": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10WheelEvent8qt4Delta": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10WheelEvent14qt4Orientation": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10WheelEvent14qt4Orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10WheelEvent8localPos": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10WheelEvent8localPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10WheelEvent9globalPos": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10WheelEvent9globalPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10WheelEvent5phase": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10WheelEvent5phase": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10WheelEvent6source": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10WheelEvent6source": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10WheelEvent8inverted": [
+      "bool", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10WheelEvent8inverted": [
+      "nothing", "address", "bool"
     ]
   }
 }

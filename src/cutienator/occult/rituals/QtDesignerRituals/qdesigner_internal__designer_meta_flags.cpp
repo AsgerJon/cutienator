@@ -61,3 +61,15 @@ void ritual_ZN18qdesigner_internal17DesignerMetaFlagsD1Ev(
     qdesigner_internal::DesignerMetaFlags *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::DesignerMetaFlags::DesignerMetaFlags(const
+//      qdesigner_internal::DesignerMetaFlags &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::DesignerMetaFlags *ritual_ZN18qdesigner_internal17DesignerMetaFlagsC1ERKS0_(
+    const qdesigner_internal::DesignerMetaFlags *other) {
+  return new qdesigner_internal::DesignerMetaFlags(*other);
+}

@@ -257,3 +257,264 @@ void ritual_ZN7QIORing27finalizeReadWriteCompletionEPNS_18GenericRequestTypeENS_
 }
 
 #endif  // (QT_CONFIG(liburing)) || (QT_CONFIG(windows_ioring))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(liburing)) || (QT_CONFIG(windows_ioring))
+
+//  reads the data member quint32 QIORing::sqEntries
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_7QIORing9sqEntries(QIORing *self) {
+  return self->sqEntries;
+}
+
+//  writes the data member quint32 QIORing::sqEntries
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing9sqEntries(QIORing *self, quint32 value) {
+  self->sqEntries = value;
+}
+
+//  reads the data member quint32 QIORing::cqEntries
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_7QIORing9cqEntries(QIORing *self) {
+  return self->cqEntries;
+}
+
+//  writes the data member quint32 QIORing::cqEntries
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing9cqEntries(QIORing *self, quint32 value) {
+  self->cqEntries = value;
+}
+
+//  reads the data member quint32 QIORing::inFlightRequests
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_7QIORing16inFlightRequests(QIORing *self) {
+  return self->inFlightRequests;
+}
+
+//  writes the data member quint32 QIORing::inFlightRequests
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing16inFlightRequests(QIORing *self, quint32 value) {
+  self->inFlightRequests = value;
+}
+
+//  reads the data member quint32 QIORing::unstagedRequests
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_7QIORing16unstagedRequests(QIORing *self) {
+  return self->unstagedRequests;
+}
+
+//  writes the data member quint32 QIORing::unstagedRequests
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing16unstagedRequests(QIORing *self, quint32 value) {
+  self->unstagedRequests = value;
+}
+
+//  reads the data member bool QIORing::stagePending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_7QIORing12stagePending(QIORing *self) {
+  return self->stagePending;
+}
+
+//  writes the data member bool QIORing::stagePending
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing12stagePending(QIORing *self, bool value) {
+  self->stagePending = value;
+}
+
+//  reads the data member bool QIORing::preparingRequests
+extern "C" Q_DECL_EXPORT
+bool ritual_get_7QIORing17preparingRequests(QIORing *self) {
+  return self->preparingRequests;
+}
+
+//  writes the data member bool QIORing::preparingRequests
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing17preparingRequests(QIORing *self, bool value) {
+  self->preparingRequests = value;
+}
+
+//  reads the data member qsizetype QIORing::ongoingSplitOperations
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_7QIORing22ongoingSplitOperations(QIORing *self) {
+  return self->ongoingSplitOperations;
+}
+
+//  writes the data member qsizetype QIORing::ongoingSplitOperations
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing22ongoingSplitOperations(
+    QIORing *self,
+    qsizetype value) {
+  self->ongoingSplitOperations = value;
+}
+
+#if defined(Q_OS_LINUX)
+//  reads the data member void * QIORing::submissionQueue
+extern "C" Q_DECL_EXPORT
+void *ritual_get_7QIORing15submissionQueue(QIORing *self) {
+  return self->submissionQueue;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  writes the data member void * QIORing::submissionQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing15submissionQueue(QIORing *self, void *value) {
+  self->submissionQueue = value;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  reads the data member io_uring_sqe * QIORing::submissionQueueEntries
+extern "C" Q_DECL_EXPORT
+io_uring_sqe *ritual_get_7QIORing22submissionQueueEntries(QIORing *self) {
+  return self->submissionQueueEntries;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  writes the data member io_uring_sqe * QIORing::submissionQueueEntries
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing22submissionQueueEntries(
+    QIORing *self,
+    io_uring_sqe *value) {
+  self->submissionQueueEntries = value;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  reads the data member const io_uring_cqe *
+//      QIORing::completionQueueEntries
+extern "C" Q_DECL_EXPORT
+const io_uring_cqe *ritual_get_7QIORing22completionQueueEntries(
+    QIORing *self) {
+  return self->completionQueueEntries;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  writes the data member const io_uring_cqe *
+//      QIORing::completionQueueEntries
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing22completionQueueEntries(
+    QIORing *self,
+    const io_uring_cqe *value) {
+  self->completionQueueEntries = value;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  reads the data member const quint32 * QIORing::sqHead
+extern "C" Q_DECL_EXPORT
+const quint32 *ritual_get_7QIORing6sqHead(QIORing *self) {
+  return self->sqHead;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  writes the data member const quint32 * QIORing::sqHead
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing6sqHead(QIORing *self, const quint32 *value) {
+  self->sqHead = value;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  reads the data member const quint32 * QIORing::sqIndexMask
+extern "C" Q_DECL_EXPORT
+const quint32 *ritual_get_7QIORing11sqIndexMask(QIORing *self) {
+  return self->sqIndexMask;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  writes the data member const quint32 * QIORing::sqIndexMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing11sqIndexMask(QIORing *self, const quint32 *value) {
+  self->sqIndexMask = value;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  reads the data member const quint32 * QIORing::cqTail
+extern "C" Q_DECL_EXPORT
+const quint32 *ritual_get_7QIORing6cqTail(QIORing *self) {
+  return self->cqTail;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  writes the data member const quint32 * QIORing::cqTail
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing6cqTail(QIORing *self, const quint32 *value) {
+  self->cqTail = value;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  reads the data member const quint32 * QIORing::cqIndexMask
+extern "C" Q_DECL_EXPORT
+const quint32 *ritual_get_7QIORing11cqIndexMask(QIORing *self) {
+  return self->cqIndexMask;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  writes the data member const quint32 * QIORing::cqIndexMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing11cqIndexMask(QIORing *self, const quint32 *value) {
+  self->cqIndexMask = value;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  reads the data member bool QIORing::flushInProgress
+extern "C" Q_DECL_EXPORT
+bool ritual_get_7QIORing15flushInProgress(QIORing *self) {
+  return self->flushInProgress;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  writes the data member bool QIORing::flushInProgress
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing15flushInProgress(QIORing *self, bool value) {
+  self->flushInProgress = value;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  reads the data member int QIORing::io_uringFd
+extern "C" Q_DECL_EXPORT
+int ritual_get_7QIORing10io_uringFd(QIORing *self) {
+  return self->io_uringFd;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  writes the data member int QIORing::io_uringFd
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing10io_uringFd(QIORing *self, int value) {
+  self->io_uringFd = value;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  reads the data member int QIORing::eventDescriptor
+extern "C" Q_DECL_EXPORT
+int ritual_get_7QIORing15eventDescriptor(QIORing *self) {
+  return self->eventDescriptor;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  writes the data member int QIORing::eventDescriptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QIORing15eventDescriptor(QIORing *self, int value) {
+  self->eventDescriptor = value;
+}
+#endif  // defined(Q_OS_LINUX)
+
+#endif  // (QT_CONFIG(liburing)) || (QT_CONFIG(windows_ioring))

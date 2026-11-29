@@ -20,3 +20,21 @@ void ritual_ZN25QGraphicsApiFilterForeignD1Ev(
     QGraphicsApiFilterForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGraphicsApiFilterForeign::QGraphicsApiFilterForeign()
+extern "C" Q_DECL_EXPORT
+QGraphicsApiFilterForeign *ritual_ZN25QGraphicsApiFilterForeignC1Ev() {
+  return new QGraphicsApiFilterForeign();
+}
+
+//  QGraphicsApiFilterForeign::QGraphicsApiFilterForeign(const
+//      QGraphicsApiFilterForeign &other)
+extern "C" Q_DECL_EXPORT
+QGraphicsApiFilterForeign *ritual_ZN25QGraphicsApiFilterForeignC1ERKS_(
+    const QGraphicsApiFilterForeign *other) {
+  return new QGraphicsApiFilterForeign(*other);
+}

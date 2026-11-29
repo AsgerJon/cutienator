@@ -918,3 +918,154 @@ bool ritual_take_QQuickAccessibleAttached(
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+
+//  reads the data member QAccessible::Role QQuickAccessibleAttached::m_role
+extern "C" Q_DECL_EXPORT
+QAccessible::Role ritual_get_24QQuickAccessibleAttached6m_role(
+    QQuickAccessibleAttached *self) {
+  return self->m_role;
+}
+
+//  writes the data member QAccessible::Role QQuickAccessibleAttached::m_role
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickAccessibleAttached6m_role(
+    QQuickAccessibleAttached *self,
+    QAccessible::Role value) {
+  self->m_role = value;
+}
+
+//  reads the data member QAccessible::State
+//      QQuickAccessibleAttached::m_state
+extern "C" Q_DECL_EXPORT
+QAccessible::State *ritual_get_24QQuickAccessibleAttached7m_state(
+    QQuickAccessibleAttached *self) {
+  return &self->m_state;
+}
+
+//  writes the data member QAccessible::State
+//      QQuickAccessibleAttached::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickAccessibleAttached7m_state(
+    QQuickAccessibleAttached *self,
+    const QAccessible::State *value) {
+  self->m_state = *value;
+}
+
+//  reads the data member QAccessible::State
+//      QQuickAccessibleAttached::m_stateExplicitlySet
+extern "C" Q_DECL_EXPORT
+QAccessible::State *ritual_get_24QQuickAccessibleAttached20m_stateExplicitlySet(
+    QQuickAccessibleAttached *self) {
+  return &self->m_stateExplicitlySet;
+}
+
+//  writes the data member QAccessible::State
+//      QQuickAccessibleAttached::m_stateExplicitlySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickAccessibleAttached20m_stateExplicitlySet(
+    QQuickAccessibleAttached *self,
+    const QAccessible::State *value) {
+  self->m_stateExplicitlySet = *value;
+}
+
+//  reads the data member QString QQuickAccessibleAttached::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QQuickAccessibleAttached6m_name(
+    QQuickAccessibleAttached *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QQuickAccessibleAttached::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickAccessibleAttached6m_name(
+    QQuickAccessibleAttached *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member bool QQuickAccessibleAttached::m_nameExplicitlySet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickAccessibleAttached19m_nameExplicitlySet(
+    QQuickAccessibleAttached *self) {
+  return self->m_nameExplicitlySet;
+}
+
+//  writes the data member bool QQuickAccessibleAttached::m_nameExplicitlySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickAccessibleAttached19m_nameExplicitlySet(
+    QQuickAccessibleAttached *self,
+    bool value) {
+  self->m_nameExplicitlySet = value;
+}
+
+//  reads the data member QString QQuickAccessibleAttached::m_description
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QQuickAccessibleAttached13m_description(
+    QQuickAccessibleAttached *self) {
+  return new QString(self->m_description);
+}
+
+//  writes the data member QString QQuickAccessibleAttached::m_description
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickAccessibleAttached13m_description(
+    QQuickAccessibleAttached *self,
+    const QString *value) {
+  self->m_description = *value;
+}
+
+//  reads the data member bool
+//      QQuickAccessibleAttached::m_descriptionExplicitlySet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickAccessibleAttached26m_descriptionExplicitlySet(
+    QQuickAccessibleAttached *self) {
+  return self->m_descriptionExplicitlySet;
+}
+
+//  writes the data member bool
+//      QQuickAccessibleAttached::m_descriptionExplicitlySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickAccessibleAttached26m_descriptionExplicitlySet(
+    QQuickAccessibleAttached *self,
+    bool value) {
+  self->m_descriptionExplicitlySet = value;
+}
+
+//  reads the data member QQuickAccessibleAttached *
+//      QQuickAccessibleAttached::m_proxying
+extern "C" Q_DECL_EXPORT
+QQuickAccessibleAttached *ritual_get_24QQuickAccessibleAttached10m_proxying(
+    QQuickAccessibleAttached *self) {
+  return self->m_proxying;
+}
+
+//  writes the data member QQuickAccessibleAttached *
+//      QQuickAccessibleAttached::m_proxying
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickAccessibleAttached10m_proxying(
+    QQuickAccessibleAttached *self,
+    QQuickAccessibleAttached *value) {
+  self->m_proxying = value;
+}
+
+//  reads the data member QString QQuickAccessibleAttached::m_id
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QQuickAccessibleAttached4m_id(
+    QQuickAccessibleAttached *self) {
+  return new QString(self->m_id);
+}
+
+//  writes the data member QString QQuickAccessibleAttached::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickAccessibleAttached4m_id(
+    QQuickAccessibleAttached *self,
+    const QString *value) {
+  self->m_id = *value;
+}
+
+#endif  // QT_CONFIG(accessibility)

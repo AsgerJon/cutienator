@@ -98,3 +98,21 @@ QString *ritual_ZNK14QSpirvCompiler12errorMessageEv(
     const QSpirvCompiler *self) {
   return new QString(self->errorMessage());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSpirvCompilerPrivate * QSpirvCompiler::d
+extern "C" Q_DECL_EXPORT
+QSpirvCompilerPrivate *ritual_get_14QSpirvCompiler1d(QSpirvCompiler *self) {
+  return self->d;
+}
+
+//  writes the data member QSpirvCompilerPrivate * QSpirvCompiler::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSpirvCompiler1d(
+    QSpirvCompiler *self,
+    QSpirvCompilerPrivate *value) {
+  self->d = value;
+}

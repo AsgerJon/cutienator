@@ -10,6 +10,21 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEvent4dpiX": [
+      "double", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEvent4dpiX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEvent4dpiY": [
+      "double", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEvent4dpiY": [
+      "nothing", "address", "double"
     ]
   }
 }

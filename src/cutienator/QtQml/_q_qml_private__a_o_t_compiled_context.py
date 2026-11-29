@@ -10,7 +10,10 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -65,9 +68,10 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
   'initGetValueLookup', 'initGetEnumLookup', 'initSetObjectLookup',
   'initSetObjectLookupAsVariant', 'initSetValueLookup',
   'initSetValueLookupAsVariant', 'initCallValueLookup',
-  'setObjectImplicitDestructible', 'setImplicitDestructible'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'setObjectImplicitDestructible', 'setImplicitDestructible'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlPrivate::AOTCompiledContext that Python can read are attributes, 3 in
+  all: 'qmlContext', 'qmlScopeObject', 'engine'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,7 +140,7 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 63 functions Qt declares: 2 a template.
+  2 of the 65 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -250,12 +254,62 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPrivate::AOTCompiledContext, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  qmlContext = Field()
+  qmlScopeObject = Field()
+  engine = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qmlContext.GET
+  def _getQmlContext(self) -> Optional[QQmlContextData]:
+    """
+    Reads Qt's data member 'QQmlContextData *
+    QQmlPrivate::AOTCompiledContext::qmlContext'.
+    """
+    #  reads the data member QQmlContextData *
+    #      QQmlPrivate::AOTCompiledContext::qmlContext
+    address = self.uglySide.call(
+        'ritual_get_11QQmlPrivate18AOTCompiledContext10qmlContext',
+    )
+    from . import QQmlContextData
+    return QQmlContextData._cuteAt(address)
+
+  @qmlScopeObject.GET
+  def _getQmlScopeObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    QQmlPrivate::AOTCompiledContext::qmlScopeObject'.
+    """
+    #  reads the data member QObject *
+    #      QQmlPrivate::AOTCompiledContext::qmlScopeObject
+    address = self.uglySide.call(
+        'ritual_get_11QQmlPrivate18AOTCompiledContext14qmlScopeObject',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QJSEngine]:
+    """
+    Reads Qt's data member 'QJSEngine *
+    QQmlPrivate::AOTCompiledContext::engine'.
+    """
+    #  reads the data member QJSEngine *
+    #      QQmlPrivate::AOTCompiledContext::engine
+    address = self.uglySide.call(
+        'ritual_get_11QQmlPrivate18AOTCompiledContext6engine',
+    )
+    from . import QJSEngine
+    return QJSEngine._cuteAt(address)
 
   def thisObject(self) -> Optional[QObject]:
     """
@@ -671,6 +725,57 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @qmlContext.SET
+  def _setQmlContext(self, value: QQmlContextData) -> None:
+    """
+    Writes Qt's data member 'QQmlContextData *
+    QQmlPrivate::AOTCompiledContext::qmlContext'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlContextData
+    if not isinstance(value, (QQmlContextData, NoneType)):
+      raise TypeException('qmlContext', value, QQmlContextData, NoneType)
+    #  writes the data member QQmlContextData *
+    #      QQmlPrivate::AOTCompiledContext::qmlContext
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate18AOTCompiledContext10qmlContext',
+        self._addressOf(value),
+    )
+
+  @qmlScopeObject.SET
+  def _setQmlScopeObject(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    QQmlPrivate::AOTCompiledContext::qmlScopeObject'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('qmlScopeObject', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      QQmlPrivate::AOTCompiledContext::qmlScopeObject
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate18AOTCompiledContext14qmlScopeObject',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @engine.SET
+  def _setEngine(self, value: QJSEngine) -> None:
+    """
+    Writes Qt's data member 'QJSEngine *
+    QQmlPrivate::AOTCompiledContext::engine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QJSEngine
+    if not isinstance(value, (QJSEngine, NoneType)):
+      raise TypeException('engine', value, QJSEngine, NoneType)
+    #  writes the data member QJSEngine *
+    #      QQmlPrivate::AOTCompiledContext::engine
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate18AOTCompiledContext6engine',
+        self._addressOf(value),
+    )
+
   @overload(int)
   def setInstructionPointer(self, offset: int) -> None:
     """
@@ -822,9 +927,61 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> AOTCompiledContext:
+    """
+    Gives a new QQmlPrivate::AOTCompiledContext made by Qt's copy
+    constructor: a C++ QQmlPrivate::AOTCompiledContext of its own, which
+    Python owns, holding what this one holds.
+    """
+    return AOTCompiledContext(self)
+
+  def __deepcopy__(self, memo: dict) -> AOTCompiledContext:
+    """As '__copy__': C++ copies a QQmlPrivate::AOTCompiledContext whole."""
+    return AOTCompiledContext(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::AOTCompiledContext::AOTCompiledContext()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+    """
+    #  QQmlPrivate::AOTCompiledContext::AOTCompiledContext()
+    self._noteCreation(AOTCompiledContext, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate18AOTCompiledContextC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: AOTCompiledContext) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::AOTCompiledContext::AOTCompiledContext(const
+    QQmlPrivate::AOTCompiledContext &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html
+
+    Parameters
+    ----------
+
+    other : AOTCompiledContext
+      Passed on as a value: Qt reads the C++ QQmlPrivate::AOTCompiledContext,
+      which stays Python's own.
+    """
+    #  QQmlPrivate::AOTCompiledContext::AOTCompiledContext(const
+    #      QQmlPrivate::AOTCompiledContext &other)
+    self._noteCreation(AOTCompiledContext, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate18AOTCompiledContextC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

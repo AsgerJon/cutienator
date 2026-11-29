@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -243,3 +243,16 @@ class QQuickPathElement(QObject):
     """
     #  void QQuickPathElement::changed()
     self.uglySide.call('ritual_ZN17QQuickPathElement7changedEv')
+
+
+#  Qt's 'QList<QQuickPathElement *>': the list of QQuickPathElement, which
+#  'QList[QQuickPathElement]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuickPathElement.
+QList.createKind(
+    QQuickPathElement, 'address',
+    make='ritual_list_make_QQuickPathElement_ptr',
+    add='ritual_list_add_QQuickPathElement_ptr',
+    size='ritual_list_size_QQuickPathElement_ptr',
+    at='ritual_list_at_QQuickPathElement_ptr',
+    drop='ritual_list_drop_QQuickPathElement_ptr',
+)

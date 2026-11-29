@@ -10,6 +10,11 @@
     "ritual_ZN12QOpenGLPointC1EPK7QPointF": ["address", "address"],
     "ritual_ZN12QOpenGLPointcv7QPointFEv": ["address", "address"],
     "ritual_ZNK12QOpenGLPointcv7QPointFEv": ["address", "address"],
-    "ritual_ZN12QOpenGLPointD1Ev": ["nothing", "address"]
+    "ritual_ZN12QOpenGLPointD1Ev": ["nothing", "address"],
+    "ritual_ZN12QOpenGLPointC1ERKS_": ["address", "address"],
+    "ritual_get_12QOpenGLPoint1x": ["float", "address"],
+    "ritual_set_12QOpenGLPoint1x": ["nothing", "address", "float"],
+    "ritual_get_12QOpenGLPoint1y": ["float", "address"],
+    "ritual_set_12QOpenGLPoint1y": ["nothing", "address", "float"]
   }
 }

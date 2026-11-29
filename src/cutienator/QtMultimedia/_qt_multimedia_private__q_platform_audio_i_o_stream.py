@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
@@ -37,6 +38,9 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
   a ritual and that Python can call so far, 4 names in all: 'setVolume',
   'volume', 'ringbufferSizeInBytes', 'requestStop'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QtMultimediaPrivate::QPlatformAudioIOStream that
+  Python can read are attributes, 2 in all: 'm_audioDevice', 'm_format'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,12 +127,49 @@ class QPlatformAudioIOStream(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtMultimediaPrivate::QPlatformAudioIOStream,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_audioDevice = Field()
+  m_format = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_audioDevice.GET
+  def _getM_audioDevice(self) -> QAudioDevice:
+    """
+    Reads Qt's data member 'QAudioDevice
+    QtMultimediaPrivate::QPlatformAudioIOStream::m_audioDevice'.
+    """
+    #  reads the data member const QAudioDevice
+    #      QtMultimediaPrivate::QPlatformAudioIOStream::m_audioDevice
+    address = self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate22QPlatformAudioIOStream13m_audioD'
+        'evice',
+    )
+    from . import QAudioDevice
+    return QAudioDevice._cuteOwning(address)
+
+  @m_format.GET
+  def _getM_format(self) -> QAudioFormat:
+    """
+    Reads Qt's data member 'QAudioFormat
+    QtMultimediaPrivate::QPlatformAudioIOStream::m_format'.
+    """
+    #  reads the data member const QAudioFormat
+    #      QtMultimediaPrivate::QPlatformAudioIOStream::m_format
+    address = self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate22QPlatformAudioIOStream8m_format',
+    )
+    from . import QAudioFormat
+    return QAudioFormat._cuteOwning(address)
 
   def volume(self) -> float:
     """

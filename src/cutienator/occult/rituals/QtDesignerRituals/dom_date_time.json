@@ -46,6 +46,22 @@
     "ritual_ZNK11DomDateTime10elementDayEv": ["int", "address"],
     "ritual_ZN11DomDateTime13setElementDayEi": ["nothing", "address", "int"],
     "ritual_ZNK11DomDateTime13hasElementDayEv": ["bool", "address"],
-    "ritual_ZN11DomDateTime15clearElementDayEv": ["nothing", "address"]
+    "ritual_ZN11DomDateTime15clearElementDayEv": ["nothing", "address"],
+    "ritual_get_11DomDateTime10m_children": ["unsigned int", "address"],
+    "ritual_set_11DomDateTime10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11DomDateTime6m_hour": ["int", "address"],
+    "ritual_set_11DomDateTime6m_hour": ["nothing", "address", "int"],
+    "ritual_get_11DomDateTime8m_minute": ["int", "address"],
+    "ritual_set_11DomDateTime8m_minute": ["nothing", "address", "int"],
+    "ritual_get_11DomDateTime8m_second": ["int", "address"],
+    "ritual_set_11DomDateTime8m_second": ["nothing", "address", "int"],
+    "ritual_get_11DomDateTime6m_year": ["int", "address"],
+    "ritual_set_11DomDateTime6m_year": ["nothing", "address", "int"],
+    "ritual_get_11DomDateTime7m_month": ["int", "address"],
+    "ritual_set_11DomDateTime7m_month": ["nothing", "address", "int"],
+    "ritual_get_11DomDateTime5m_day": ["int", "address"],
+    "ritual_set_11DomDateTime5m_day": ["nothing", "address", "int"]
   }
 }

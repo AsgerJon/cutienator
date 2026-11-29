@@ -38,3 +38,58 @@ void ritual_ZN17QUndoStackPrivate11ActionStateD1Ev(
 
 #endif  // QT_CONFIG(undostack)
 #endif  // QT_CONFIG(undocommand)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(undocommand)
+#if QT_CONFIG(undostack)
+#include <QtCore/qstring.h>
+
+//  QUndoStackPrivate::ActionState::ActionState()
+extern "C" Q_DECL_EXPORT
+QUndoStackPrivate::ActionState *ritual_ZN17QUndoStackPrivate11ActionStateC1Ev() {
+  return new QUndoStackPrivate::ActionState();
+}
+
+//  QUndoStackPrivate::ActionState::ActionState(const
+//      QUndoStackPrivate::ActionState &other)
+extern "C" Q_DECL_EXPORT
+QUndoStackPrivate::ActionState *ritual_ZN17QUndoStackPrivate11ActionStateC1ERKS0_(
+    const QUndoStackPrivate::ActionState *other) {
+  return new QUndoStackPrivate::ActionState(*other);
+}
+
+//  reads the data member bool QUndoStackPrivate::ActionState::enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QUndoStackPrivate11ActionState7enabled(
+    QUndoStackPrivate::ActionState *self) {
+  return self->enabled;
+}
+
+//  writes the data member bool QUndoStackPrivate::ActionState::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QUndoStackPrivate11ActionState7enabled(
+    QUndoStackPrivate::ActionState *self,
+    bool value) {
+  self->enabled = value;
+}
+
+//  reads the data member QString QUndoStackPrivate::ActionState::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QUndoStackPrivate11ActionState4text(
+    QUndoStackPrivate::ActionState *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QUndoStackPrivate::ActionState::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QUndoStackPrivate11ActionState4text(
+    QUndoStackPrivate::ActionState *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+#endif  // QT_CONFIG(undostack)
+#endif  // QT_CONFIG(undocommand)

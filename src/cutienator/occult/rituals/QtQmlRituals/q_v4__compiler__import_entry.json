@@ -5,6 +5,35 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV48Compiler11ImportEntryD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV48Compiler11ImportEntryD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV48Compiler11ImportEntryC1Ev": ["address"],
+    "ritual_ZN3QV48Compiler11ImportEntryC1ERKS1_": ["address", "address"],
+    "ritual_get_3QV48Compiler11ImportEntry13moduleRequest": [
+      "text", "address"
+    ],
+    "ritual_set_3QV48Compiler11ImportEntry13moduleRequest": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_3QV48Compiler11ImportEntry10importName": ["text", "address"],
+    "ritual_set_3QV48Compiler11ImportEntry10importName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_3QV48Compiler11ImportEntry9localName": ["text", "address"],
+    "ritual_set_3QV48Compiler11ImportEntry9localName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_3QV48Compiler11ImportEntry8location": ["address", "address"],
+    "ritual_set_3QV48Compiler11ImportEntry8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QV4__Compiler__ImportEntry": ["address"],
+    "ritual_list_add_QV4__Compiler__ImportEntry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QV4__Compiler__ImportEntry": ["long long", "address"],
+    "ritual_list_at_QV4__Compiler__ImportEntry": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QV4__Compiler__ImportEntry": ["nothing", "address"]
   }
 }

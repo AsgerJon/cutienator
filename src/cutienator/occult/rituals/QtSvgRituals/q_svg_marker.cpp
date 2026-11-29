@@ -188,3 +188,51 @@ extern "C" Q_DECL_EXPORT
 QSvgNode::Type ritual_own_ZNK10QSvgMarker4typeEv(const QSvgMarker *self) {
   return self->QSvgMarker::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Orientation QSvgMarker::m_orientation
+extern "C" Q_DECL_EXPORT
+QSvgMarker::Orientation ritual_get_10QSvgMarker13m_orientation(
+    QSvgMarker *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member Orientation QSvgMarker::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QSvgMarker13m_orientation(
+    QSvgMarker *self,
+    QSvgMarker::Orientation value) {
+  self->m_orientation = value;
+}
+
+//  reads the data member qreal QSvgMarker::m_orientationAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10QSvgMarker18m_orientationAngle(QSvgMarker *self) {
+  return self->m_orientationAngle;
+}
+
+//  writes the data member qreal QSvgMarker::m_orientationAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QSvgMarker18m_orientationAngle(
+    QSvgMarker *self,
+    qreal value) {
+  self->m_orientationAngle = value;
+}
+
+//  reads the data member MarkerUnits QSvgMarker::m_markerUnits
+extern "C" Q_DECL_EXPORT
+QSvgMarker::MarkerUnits ritual_get_10QSvgMarker13m_markerUnits(
+    QSvgMarker *self) {
+  return self->m_markerUnits;
+}
+
+//  writes the data member MarkerUnits QSvgMarker::m_markerUnits
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QSvgMarker13m_markerUnits(
+    QSvgMarker *self,
+    QSvgMarker::MarkerUnits value) {
+  self->m_markerUnits = value;
+}

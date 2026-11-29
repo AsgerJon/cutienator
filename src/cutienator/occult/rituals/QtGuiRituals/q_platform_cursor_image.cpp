@@ -78,3 +78,44 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QPlatformCursorImageD1Ev(QPlatformCursorImage *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlatformCursorImage::QPlatformCursorImage(const QPlatformCursorImage
+//      &other)
+extern "C" Q_DECL_EXPORT
+QPlatformCursorImage *ritual_ZN20QPlatformCursorImageC1ERKS_(
+    const QPlatformCursorImage *other) {
+  return new QPlatformCursorImage(*other);
+}
+
+//  reads the data member QImage QPlatformCursorImage::cursorImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_20QPlatformCursorImage11cursorImage(
+    QPlatformCursorImage *self) {
+  return &self->cursorImage;
+}
+
+//  writes the data member QImage QPlatformCursorImage::cursorImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformCursorImage11cursorImage(
+    QPlatformCursorImage *self,
+    const QImage *value) {
+  self->cursorImage = *value;
+}
+
+//  reads the data member QPoint QPlatformCursorImage::hot
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_20QPlatformCursorImage3hot(QPlatformCursorImage *self) {
+  return &self->hot;
+}
+
+//  writes the data member QPoint QPlatformCursorImage::hot
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformCursorImage3hot(
+    QPlatformCursorImage *self,
+    const QPoint *value) {
+  self->hot = *value;
+}

@@ -22,3 +22,15 @@ void ritual_ZN9QtPrivate24QCaseSensitiveLatin1HashD1Ev(
     QtPrivate::QCaseSensitiveLatin1Hash *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtPrivate::QCaseSensitiveLatin1Hash::QCaseSensitiveLatin1Hash(const
+//      QtPrivate::QCaseSensitiveLatin1Hash &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::QCaseSensitiveLatin1Hash *ritual_ZN9QtPrivate24QCaseSensitiveLatin1HashC1ERKS0_(
+    const QtPrivate::QCaseSensitiveLatin1Hash *other) {
+  return new QtPrivate::QCaseSensitiveLatin1Hash(*other);
+}

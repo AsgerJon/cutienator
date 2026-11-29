@@ -16,12 +16,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QLowEnergyControllerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from . import QBluetoothAddress
 else:
@@ -29,6 +31,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBluetoothAddress = WAIT['QBluetoothAddress']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
@@ -46,7 +52,13 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
   Every function of Qt's QLowEnergyControllerPrivateBluezDBus that has a
   ritual and that Python can call so far, 2 names in all: 'mtu',
   'handlePeripheralRemoteDeviceChanged'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QLowEnergyControllerPrivateBluezDBus that Python can read
+  are attributes, 13 in all: 'adapter', 'device', 'managerBluez',
+  'deviceMonitor', 'adapterPathWithPeripheralSupport', 'remoteMtu',
+  'peripheralApplication', 'peripheralConnectionManager', 'advertiser',
+  'pendingConnect', 'disconnectSignalRequired', 'runningHandle',
+  'jobPending'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -106,12 +118,216 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLowEnergyControllerPrivateBluezDBus, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  adapter = Field()
+  device = Field()
+  managerBluez = Field()
+  deviceMonitor = Field()
+  adapterPathWithPeripheralSupport = Field()
+  remoteMtu = Field()
+  peripheralApplication = Field()
+  peripheralConnectionManager = Field()
+  advertiser = Field()
+  pendingConnect = Field()
+  disconnectSignalRequired = Field()
+  runningHandle = Field()
+  jobPending = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @adapter.GET
+  def _getAdapter(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgBluezAdapter1Interface]:
+    """
+    Reads Qt's data member 'QtBluetoothPrivate::OrgBluezAdapter1Interface *
+    QLowEnergyControllerPrivateBluezDBus::adapter'.
+    """
+    #  reads the data member QtBluetoothPrivate::OrgBluezAdapter1Interface *
+    #      QLowEnergyControllerPrivateBluezDBus::adapter
+    address = self.uglySide.call(
+        'ritual_get_36QLowEnergyControllerPrivateBluezDBus7adapter',
+    )
+    return QtBluetoothPrivate.OrgBluezAdapter1Interface._cuteAt(address)
+
+  @device.GET
+  def _getDevice(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgBluezDevice1Interface]:
+    """
+    Reads Qt's data member 'QtBluetoothPrivate::OrgBluezDevice1Interface *
+    QLowEnergyControllerPrivateBluezDBus::device'.
+    """
+    #  reads the data member QtBluetoothPrivate::OrgBluezDevice1Interface *
+    #      QLowEnergyControllerPrivateBluezDBus::device
+    address = self.uglySide.call(
+        'ritual_get_36QLowEnergyControllerPrivateBluezDBus6device',
+    )
+    return QtBluetoothPrivate.OrgBluezDevice1Interface._cuteAt(address)
+
+  @managerBluez.GET
+  def _getManagerBluez(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerInterface]:
+    """
+    Reads Qt's data member
+    'QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *
+    QLowEnergyControllerPrivateBluezDBus::managerBluez'.
+    """
+    #  reads the data member
+    #      QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *
+    #      QLowEnergyControllerPrivateBluezDBus::managerBluez
+    address = self.uglySide.call(
+        'ritual_get_36QLowEnergyControllerPrivateBluezDBus12managerBluez',
+    )
+    return QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerInterface._cuteAt(address)
+
+  @deviceMonitor.GET
+  def _getDeviceMonitor(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgFreedesktopDBusPropertiesInterface]:
+    """
+    Reads Qt's data member
+    'QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface *
+    QLowEnergyControllerPrivateBluezDBus::deviceMonitor'.
+    """
+    #  reads the data member
+    #      QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface *
+    #      QLowEnergyControllerPrivateBluezDBus::deviceMonitor
+    address = self.uglySide.call(
+        'ritual_get_36QLowEnergyControllerPrivateBluezDBus13deviceMonitor',
+    )
+    return QtBluetoothPrivate.OrgFreedesktopDBusPropertiesInterface._cuteAt(address)
+
+  @adapterPathWithPeripheralSupport.GET
+  def _getAdapterPathWithPeripheralSupport(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QLowEnergyControllerPrivateBluezDBus::adapterPathWithPeripheralSupport'.
+    """
+    #  reads the data member QString QLowEnergyControllerPrivateBluezDBus::
+    #      adapterPathWithPeripheralSupport
+    return self.uglySide.call(
+        'ritual_get_36QLowEnergyControllerPrivateBluezDBus32adapterPathWith'
+        'PeripheralSupport',
+    )
+
+  @remoteMtu.GET
+  def _getRemoteMtu(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QLowEnergyControllerPrivateBluezDBus::remoteMtu'.
+    """
+    #  reads the data member int
+    #      QLowEnergyControllerPrivateBluezDBus::remoteMtu
+    return self.uglySide.call(
+        'ritual_get_36QLowEnergyControllerPrivateBluezDBus9remoteMtu',
+    )
+
+  @peripheralApplication.GET
+  def _getPeripheralApplication(
+      self,
+  ) -> Optional[QtBluezPeripheralApplication]:
+    """
+    Reads Qt's data member 'QtBluezPeripheralApplication *
+    QLowEnergyControllerPrivateBluezDBus::peripheralApplication'.
+    """
+    #  reads the data member QtBluezPeripheralApplication *
+    #      QLowEnergyControllerPrivateBluezDBus::peripheralApplication
+    address = self.uglySide.call(
+        'ritual_get_36QLowEnergyControllerPrivateBluezDBus21peripheralAppli'
+        'cation',
+    )
+    from . import QtBluezPeripheralApplication
+    return QtBluezPeripheralApplication._cuteAt(address)
+
+  @peripheralConnectionManager.GET
+  def _getPeripheralConnectionManager(
+      self,
+  ) -> Optional[QtBluezPeripheralConnectionManager]:
+    """
+    Reads Qt's data member 'QtBluezPeripheralConnectionManager *
+    QLowEnergyControllerPrivateBluezDBus::peripheralConnectionManager'.
+    """
+    #  reads the data member QtBluezPeripheralConnectionManager *
+    #      QLowEnergyControllerPrivateBluezDBus::peripheralConnectionManager
+    address = self.uglySide.call(
+        'ritual_get_36QLowEnergyControllerPrivateBluezDBus27peripheralConne'
+        'ctionManager',
+    )
+    from . import QtBluezPeripheralConnectionManager
+    return QtBluezPeripheralConnectionManager._cuteAt(address)
+
+  @advertiser.GET
+  def _getAdvertiser(self) -> Optional[QLeDBusAdvertiser]:
+    """
+    Reads Qt's data member 'QLeDBusAdvertiser *
+    QLowEnergyControllerPrivateBluezDBus::advertiser'.
+    """
+    #  reads the data member QLeDBusAdvertiser *
+    #      QLowEnergyControllerPrivateBluezDBus::advertiser
+    address = self.uglySide.call(
+        'ritual_get_36QLowEnergyControllerPrivateBluezDBus10advertiser',
+    )
+    from . import QLeDBusAdvertiser
+    return QLeDBusAdvertiser._cuteAt(address)
+
+  @pendingConnect.GET
+  def _getPendingConnect(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QLowEnergyControllerPrivateBluezDBus::pendingConnect'.
+    """
+    #  reads the data member bool
+    #      QLowEnergyControllerPrivateBluezDBus::pendingConnect
+    return self.uglySide.call(
+        'ritual_get_36QLowEnergyControllerPrivateBluezDBus14pendingConnect',
+    )
+
+  @disconnectSignalRequired.GET
+  def _getDisconnectSignalRequired(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QLowEnergyControllerPrivateBluezDBus::disconnectSignalRequired'.
+    """
+    #  reads the data member bool
+    #      QLowEnergyControllerPrivateBluezDBus::disconnectSignalRequired
+    return self.uglySide.call(
+        'ritual_get_36QLowEnergyControllerPrivateBluezDBus24disconnectSigna'
+        'lRequired',
+    )
+
+  @runningHandle.GET
+  def _getRunningHandle(self) -> int:
+    """
+    Reads Qt's data member 'QLowEnergyHandle
+    QLowEnergyControllerPrivateBluezDBus::runningHandle'.
+    """
+    #  reads the data member QLowEnergyHandle
+    #      QLowEnergyControllerPrivateBluezDBus::runningHandle
+    return self.uglySide.call(
+        'ritual_get_36QLowEnergyControllerPrivateBluezDBus13runningHandle',
+    )
+
+  @jobPending.GET
+  def _getJobPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QLowEnergyControllerPrivateBluezDBus::jobPending'.
+    """
+    #  reads the data member bool
+    #      QLowEnergyControllerPrivateBluezDBus::jobPending
+    return self.uglySide.call(
+        'ritual_get_36QLowEnergyControllerPrivateBluezDBus10jobPending',
+    )
 
   def mtu(self) -> int:
     """
@@ -128,6 +344,248 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @adapter.SET
+  def _setAdapter(
+      self,
+      value: QtBluetoothPrivate.OrgBluezAdapter1Interface,
+  ) -> None:
+    """
+    Writes Qt's data member 'QtBluetoothPrivate::OrgBluezAdapter1Interface *
+    QLowEnergyControllerPrivateBluezDBus::adapter'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtBluetoothPrivate.OrgBluezAdapter1Interface, NoneType)):
+      raise TypeException(
+          'adapter', value, QtBluetoothPrivate.OrgBluezAdapter1Interface, NoneType)
+    #  writes the data member QtBluetoothPrivate::OrgBluezAdapter1Interface *
+    #      QLowEnergyControllerPrivateBluezDBus::adapter
+    self.uglySide.call(
+        'ritual_set_36QLowEnergyControllerPrivateBluezDBus7adapter',
+        self._addressOf(value),
+    )
+
+  @device.SET
+  def _setDevice(
+      self,
+      value: QtBluetoothPrivate.OrgBluezDevice1Interface,
+  ) -> None:
+    """
+    Writes Qt's data member 'QtBluetoothPrivate::OrgBluezDevice1Interface *
+    QLowEnergyControllerPrivateBluezDBus::device'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtBluetoothPrivate.OrgBluezDevice1Interface, NoneType)):
+      raise TypeException(
+          'device', value, QtBluetoothPrivate.OrgBluezDevice1Interface, NoneType)
+    #  writes the data member QtBluetoothPrivate::OrgBluezDevice1Interface *
+    #      QLowEnergyControllerPrivateBluezDBus::device
+    self.uglySide.call(
+        'ritual_set_36QLowEnergyControllerPrivateBluezDBus6device',
+        self._addressOf(value),
+    )
+
+  @managerBluez.SET
+  def _setManagerBluez(
+      self,
+      value: QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerInterface,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *
+    QLowEnergyControllerPrivateBluezDBus::managerBluez'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerInterface, NoneType)):
+      raise TypeException(
+          'managerBluez', value, QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerInterface, NoneType)
+    #  writes the data member
+    #      QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *
+    #      QLowEnergyControllerPrivateBluezDBus::managerBluez
+    self.uglySide.call(
+        'ritual_set_36QLowEnergyControllerPrivateBluezDBus12managerBluez',
+        self._addressOf(value),
+    )
+
+  @deviceMonitor.SET
+  def _setDeviceMonitor(
+      self,
+      value: QtBluetoothPrivate.OrgFreedesktopDBusPropertiesInterface,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface *
+    QLowEnergyControllerPrivateBluezDBus::deviceMonitor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtBluetoothPrivate.OrgFreedesktopDBusPropertiesInterface, NoneType)):
+      raise TypeException(
+          'deviceMonitor', value, QtBluetoothPrivate.OrgFreedesktopDBusPropertiesInterface, NoneType)
+    #  writes the data member
+    #      QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface *
+    #      QLowEnergyControllerPrivateBluezDBus::deviceMonitor
+    self.uglySide.call(
+        'ritual_set_36QLowEnergyControllerPrivateBluezDBus13deviceMonitor',
+        self._addressOf(value),
+    )
+
+  @adapterPathWithPeripheralSupport.SET
+  def _setAdapterPathWithPeripheralSupport(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QLowEnergyControllerPrivateBluezDBus::adapterPathWithPeripheralSupport'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('adapterPathWithPeripheralSupport', value, str)
+    #  writes the data member QString QLowEnergyControllerPrivateBluezDBus::
+    #      adapterPathWithPeripheralSupport
+    self.uglySide.call(
+        'ritual_set_36QLowEnergyControllerPrivateBluezDBus32adapterPathWith'
+        'PeripheralSupport',
+        value,
+    )
+
+  @remoteMtu.SET
+  def _setRemoteMtu(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QLowEnergyControllerPrivateBluezDBus::remoteMtu'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('remoteMtu', value, int)
+    #  writes the data member int
+    #      QLowEnergyControllerPrivateBluezDBus::remoteMtu
+    self.uglySide.call(
+        'ritual_set_36QLowEnergyControllerPrivateBluezDBus9remoteMtu', value,
+    )
+
+  @peripheralApplication.SET
+  def _setPeripheralApplication(
+      self,
+      value: QtBluezPeripheralApplication,
+  ) -> None:
+    """
+    Writes Qt's data member 'QtBluezPeripheralApplication *
+    QLowEnergyControllerPrivateBluezDBus::peripheralApplication'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QtBluezPeripheralApplication
+    if not isinstance(value, (QtBluezPeripheralApplication, NoneType)):
+      raise TypeException(
+          'peripheralApplication', value, QtBluezPeripheralApplication, NoneType)
+    #  writes the data member QtBluezPeripheralApplication *
+    #      QLowEnergyControllerPrivateBluezDBus::peripheralApplication
+    self.uglySide.call(
+        'ritual_set_36QLowEnergyControllerPrivateBluezDBus21peripheralAppli'
+        'cation',
+        self._addressOf(value),
+    )
+
+  @peripheralConnectionManager.SET
+  def _setPeripheralConnectionManager(
+      self,
+      value: QtBluezPeripheralConnectionManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'QtBluezPeripheralConnectionManager *
+    QLowEnergyControllerPrivateBluezDBus::peripheralConnectionManager'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QtBluezPeripheralConnectionManager
+    if not isinstance(value, (QtBluezPeripheralConnectionManager, NoneType)):
+      raise TypeException(
+          'peripheralConnectionManager', value, QtBluezPeripheralConnectionManager, NoneType)
+    #  writes the data member QtBluezPeripheralConnectionManager *
+    #      QLowEnergyControllerPrivateBluezDBus::peripheralConnectionManager
+    self.uglySide.call(
+        'ritual_set_36QLowEnergyControllerPrivateBluezDBus27peripheralConne'
+        'ctionManager',
+        self._addressOf(value),
+    )
+
+  @advertiser.SET
+  def _setAdvertiser(self, value: QLeDBusAdvertiser) -> None:
+    """
+    Writes Qt's data member 'QLeDBusAdvertiser *
+    QLowEnergyControllerPrivateBluezDBus::advertiser'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QLeDBusAdvertiser
+    if not isinstance(value, (QLeDBusAdvertiser, NoneType)):
+      raise TypeException('advertiser', value, QLeDBusAdvertiser, NoneType)
+    #  writes the data member QLeDBusAdvertiser *
+    #      QLowEnergyControllerPrivateBluezDBus::advertiser
+    self.uglySide.call(
+        'ritual_set_36QLowEnergyControllerPrivateBluezDBus10advertiser',
+        self._addressOf(value),
+    )
+
+  @pendingConnect.SET
+  def _setPendingConnect(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QLowEnergyControllerPrivateBluezDBus::pendingConnect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pendingConnect', value, bool)
+    #  writes the data member bool
+    #      QLowEnergyControllerPrivateBluezDBus::pendingConnect
+    self.uglySide.call(
+        'ritual_set_36QLowEnergyControllerPrivateBluezDBus14pendingConnect',
+        value,
+    )
+
+  @disconnectSignalRequired.SET
+  def _setDisconnectSignalRequired(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QLowEnergyControllerPrivateBluezDBus::disconnectSignalRequired'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('disconnectSignalRequired', value, bool)
+    #  writes the data member bool
+    #      QLowEnergyControllerPrivateBluezDBus::disconnectSignalRequired
+    self.uglySide.call(
+        'ritual_set_36QLowEnergyControllerPrivateBluezDBus24disconnectSigna'
+        'lRequired',
+        value,
+    )
+
+  @runningHandle.SET
+  def _setRunningHandle(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyHandle
+    QLowEnergyControllerPrivateBluezDBus::runningHandle'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('runningHandle', value, int)
+    #  writes the data member QLowEnergyHandle
+    #      QLowEnergyControllerPrivateBluezDBus::runningHandle
+    self.uglySide.call(
+        'ritual_set_36QLowEnergyControllerPrivateBluezDBus13runningHandle',
+        value,
+    )
+
+  @jobPending.SET
+  def _setJobPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QLowEnergyControllerPrivateBluezDBus::jobPending'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('jobPending', value, bool)
+    #  writes the data member bool
+    #      QLowEnergyControllerPrivateBluezDBus::jobPending
+    self.uglySide.call(
+        'ritual_set_36QLowEnergyControllerPrivateBluezDBus10jobPending',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

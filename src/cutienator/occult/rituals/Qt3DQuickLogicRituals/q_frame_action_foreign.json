@@ -8,6 +8,8 @@
     "ritual_ZN19QFrameActionForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19QFrameActionForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN19QFrameActionForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN19QFrameActionForeignC1Ev": ["address"],
+    "ritual_ZN19QFrameActionForeignC1ERKS_": ["address", "address"]
   }
 }

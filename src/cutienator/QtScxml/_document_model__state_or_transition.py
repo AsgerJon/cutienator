@@ -19,6 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import DocumentModel
 
 
@@ -145,3 +146,17 @@ class StateOrTransition(DocumentModel.Node):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<DocumentModel::StateOrTransition *>': the list of
+#  DocumentModel::StateOrTransition, which 'QList[StateOrTransition]' gives.
+#  It is made here, so that there is one as soon as there can be a
+#  DocumentModel::StateOrTransition.
+QList.createKind(
+    StateOrTransition, 'address',
+    make='ritual_list_make_DocumentModel__StateOrTransition_ptr',
+    add='ritual_list_add_DocumentModel__StateOrTransition_ptr',
+    size='ritual_list_size_DocumentModel__StateOrTransition_ptr',
+    at='ritual_list_at_DocumentModel__StateOrTransition_ptr',
+    drop='ritual_list_drop_DocumentModel__StateOrTransition_ptr',
+)

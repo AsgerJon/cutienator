@@ -8,6 +8,24 @@
     "ritual_ZN8Qt3DCore15QNodeIdTypePairC1ENS_7QNodeIdEPK11QMetaObject": [
       "address", "address", "address"
     ],
-    "ritual_ZN8Qt3DCore15QNodeIdTypePairD1Ev": ["nothing", "address"]
+    "ritual_ZN8Qt3DCore15QNodeIdTypePairD1Ev": ["nothing", "address"],
+    "ritual_ZN8Qt3DCore15QNodeIdTypePairC1ERKS0_": ["address", "address"],
+    "ritual_get_8Qt3DCore15QNodeIdTypePair2id": ["address", "address"],
+    "ritual_set_8Qt3DCore15QNodeIdTypePair2id": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore15QNodeIdTypePair4type": ["address", "address"],
+    "ritual_set_8Qt3DCore15QNodeIdTypePair4type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_Qt3DCore__QNodeIdTypePair": ["address"],
+    "ritual_list_add_Qt3DCore__QNodeIdTypePair": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DCore__QNodeIdTypePair": ["long long", "address"],
+    "ritual_list_at_Qt3DCore__QNodeIdTypePair": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DCore__QNodeIdTypePair": ["nothing", "address"]
   }
 }

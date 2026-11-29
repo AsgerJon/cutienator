@@ -15,12 +15,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class DefaultNotificationPresenter(QObject):
@@ -37,7 +44,10 @@ class DefaultNotificationPresenter(QObject):
   Every function of Qt's DefaultNotificationPresenter that has a ritual and
   that Python can call so far, 3 names in all: 'metaObject',
   'messageClicked', 'closeNotification'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's DefaultNotificationPresenter that Python can read are
+  attributes, 2 in all: 'm_systemTrayIcon', 'm_notificationIcon'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +107,50 @@ class DefaultNotificationPresenter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DefaultNotificationPresenter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_systemTrayIcon = Field()
+  m_notificationIcon = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_systemTrayIcon.GET
+  def _getM_systemTrayIcon(self) -> Optional[QSystemTrayIcon]:
+    """
+    Reads Qt's data member 'QSystemTrayIcon *
+    DefaultNotificationPresenter::m_systemTrayIcon'.
+    """
+    #  reads the data member QSystemTrayIcon *
+    #      DefaultNotificationPresenter::m_systemTrayIcon
+    address = self.uglySide.call(
+        'ritual_get_28DefaultNotificationPresenter16m_systemTrayIcon',
+    )
+    from ..QtWidgets import QSystemTrayIcon
+    return QSystemTrayIcon._cuteAt(address)
+
+  @m_notificationIcon.GET
+  def _getM_notificationIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon
+    DefaultNotificationPresenter::m_notificationIcon' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    DefaultNotificationPresenter. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QIcon
+    #      DefaultNotificationPresenter::m_notificationIcon
+    address = self.uglySide.call(
+        'ritual_get_28DefaultNotificationPresenter18m_notificationIcon',
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -129,6 +177,41 @@ class DefaultNotificationPresenter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_systemTrayIcon.SET
+  def _setM_systemTrayIcon(self, value: QSystemTrayIcon) -> None:
+    """
+    Writes Qt's data member 'QSystemTrayIcon *
+    DefaultNotificationPresenter::m_systemTrayIcon'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QSystemTrayIcon
+    if not isinstance(value, (QSystemTrayIcon, NoneType)):
+      raise TypeException(
+          'm_systemTrayIcon', value, QSystemTrayIcon, NoneType)
+    #  writes the data member QSystemTrayIcon *
+    #      DefaultNotificationPresenter::m_systemTrayIcon
+    self.uglySide.call(
+        'ritual_set_28DefaultNotificationPresenter16m_systemTrayIcon',
+        self._addressOf(value),
+    )
+
+  @m_notificationIcon.SET
+  def _setM_notificationIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon
+    DefaultNotificationPresenter::m_notificationIcon'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('m_notificationIcon', value, QIcon)
+    #  writes the data member QIcon
+    #      DefaultNotificationPresenter::m_notificationIcon
+    self.uglySide.call(
+        'ritual_set_28DefaultNotificationPresenter18m_notificationIcon',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

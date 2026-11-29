@@ -94,6 +94,67 @@
     "ritual_own_ZNK11BoxWhiskers12boundingRectEv": ["address", "address"],
     "ritual_own_ZN11BoxWhiskers5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget": [
       "nothing", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_11BoxWhiskers8m_boxSet": ["address", "address"],
+    "ritual_set_11BoxWhiskers8m_boxSet": ["nothing", "address", "address"],
+    "ritual_get_11BoxWhiskers8m_domain": ["address", "address"],
+    "ritual_set_11BoxWhiskers8m_domain": ["nothing", "address", "address"],
+    "ritual_get_11BoxWhiskers9m_boxPath": ["address", "address"],
+    "ritual_set_11BoxWhiskers9m_boxPath": ["nothing", "address", "address"],
+    "ritual_get_11BoxWhiskers14m_boundingRect": ["address", "address"],
+    "ritual_set_11BoxWhiskers14m_boundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11BoxWhiskers10m_hovering": ["bool", "address"],
+    "ritual_set_11BoxWhiskers10m_hovering": ["nothing", "address", "bool"],
+    "ritual_get_11BoxWhiskers11m_validData": ["bool", "address"],
+    "ritual_set_11BoxWhiskers11m_validData": ["nothing", "address", "bool"],
+    "ritual_get_11BoxWhiskers7m_brush": ["address", "address"],
+    "ritual_set_11BoxWhiskers7m_brush": ["nothing", "address", "address"],
+    "ritual_get_11BoxWhiskers5m_pen": ["address", "address"],
+    "ritual_set_11BoxWhiskers5m_pen": ["nothing", "address", "address"],
+    "ritual_get_11BoxWhiskers11m_medianPen": ["address", "address"],
+    "ritual_set_11BoxWhiskers11m_medianPen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11BoxWhiskers12m_outlinePen": ["address", "address"],
+    "ritual_set_11BoxWhiskers12m_outlinePen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11BoxWhiskers13m_boxOutlined": ["bool", "address"],
+    "ritual_set_11BoxWhiskers13m_boxOutlined": ["nothing", "address", "bool"],
+    "ritual_get_11BoxWhiskers10m_boxWidth": ["double", "address"],
+    "ritual_set_11BoxWhiskers10m_boxWidth": ["nothing", "address", "double"],
+    "ritual_get_11BoxWhiskers6m_data": ["address", "address"],
+    "ritual_set_11BoxWhiskers6m_data": ["nothing", "address", "address"],
+    "ritual_get_11BoxWhiskers12m_domainSize": ["address", "address"],
+    "ritual_set_11BoxWhiskers12m_domainSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11BoxWhiskers11m_middleBox": ["address", "address"],
+    "ritual_set_11BoxWhiskers11m_middleBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11BoxWhiskers16m_geometryMedian": ["double", "address"],
+    "ritual_set_11BoxWhiskers16m_geometryMedian": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11BoxWhiskers14m_geometryLeft": ["double", "address"],
+    "ritual_set_11BoxWhiskers14m_geometryLeft": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11BoxWhiskers15m_geometryRight": ["double", "address"],
+    "ritual_set_11BoxWhiskers15m_geometryRight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11BoxWhiskers14m_mousePressed": ["bool", "address"],
+    "ritual_set_11BoxWhiskers14m_mousePressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_BoxWhiskers_ptr": ["address"],
+    "ritual_list_add_BoxWhiskers_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_BoxWhiskers_ptr": ["long long", "address"],
+    "ritual_list_at_BoxWhiskers_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_BoxWhiskers_ptr": ["nothing", "address"]
   }
 }

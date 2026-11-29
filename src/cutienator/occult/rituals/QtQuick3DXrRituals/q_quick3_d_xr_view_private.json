@@ -8,6 +8,7 @@
     "ritual_ZN21QQuick3DXrViewPrivate9getView3dEP14QQuick3DXrView": [
       "address", "address"
     ],
-    "ritual_ZN21QQuick3DXrViewPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN21QQuick3DXrViewPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN21QQuick3DXrViewPrivateC1ERKS_": ["address", "address"]
   }
 }

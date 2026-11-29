@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QCameraFormatForeign(CuteMixin, metaclass=MetaCute):
@@ -32,9 +36,8 @@ class QCameraFormatForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtMultimediaPrivate::QCameraFormatForeign yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QtMultimediaPrivate::QCameraFormatForeign yet. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,7 +54,7 @@ class QCameraFormatForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -111,9 +114,61 @@ class QCameraFormatForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCameraFormatForeign:
+    """
+    Gives a new QtMultimediaPrivate::QCameraFormatForeign made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::QCameraFormatForeign of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QCameraFormatForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QCameraFormatForeign:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::QCameraFormatForeign whole."""
+    return QCameraFormatForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QCameraFormatForeign::QCameraFormatForeign()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qcameraformatforeign.html
+    """
+    #  QtMultimediaPrivate::QCameraFormatForeign::QCameraFormatForeign()
+    self._noteCreation(QCameraFormatForeign, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate20QCameraFormatForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCameraFormatForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QCameraFormatForeign::QCameraFormatForeign(const
+    QtMultimediaPrivate::QCameraFormatForeign &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qcameraformatforeign.html
+
+    Parameters
+    ----------
+
+    other : QCameraFormatForeign
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::QCameraFormatForeign, which stays Python's own.
+    """
+    #  QtMultimediaPrivate::QCameraFormatForeign::QCameraFormatForeign(const
+    #      QtMultimediaPrivate::QCameraFormatForeign &other)
+    self._noteCreation(QCameraFormatForeign, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate20QCameraFormatForeignC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

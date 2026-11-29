@@ -114,3 +114,58 @@ QSGNode *ritual_own_ZN37QQuickSaturationLightnessPickerCanvas15updatePaintNodeEP
       oldNode,
       a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+
+//  reads the data member qreal QQuickSaturationLightnessPickerCanvas::m_hue
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_37QQuickSaturationLightnessPickerCanvas5m_hue(
+    QQuickSaturationLightnessPickerCanvas *self) {
+  return self->m_hue;
+}
+
+//  writes the data member qreal QQuickSaturationLightnessPickerCanvas::m_hue
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QQuickSaturationLightnessPickerCanvas5m_hue(
+    QQuickSaturationLightnessPickerCanvas *self,
+    qreal value) {
+  self->m_hue = value;
+}
+
+//  reads the data member QImage
+//      QQuickSaturationLightnessPickerCanvas::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_37QQuickSaturationLightnessPickerCanvas7m_image(
+    QQuickSaturationLightnessPickerCanvas *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage
+//      QQuickSaturationLightnessPickerCanvas::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QQuickSaturationLightnessPickerCanvas7m_image(
+    QQuickSaturationLightnessPickerCanvas *self,
+    const QImage *value) {
+  self->m_image = *value;
+}
+
+//  reads the data member QSizeF
+//      QQuickSaturationLightnessPickerCanvas::m_lastSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_37QQuickSaturationLightnessPickerCanvas10m_lastSize(
+    QQuickSaturationLightnessPickerCanvas *self) {
+  return &self->m_lastSize;
+}
+
+//  writes the data member QSizeF
+//      QQuickSaturationLightnessPickerCanvas::m_lastSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QQuickSaturationLightnessPickerCanvas10m_lastSize(
+    QQuickSaturationLightnessPickerCanvas *self,
+    const QSizeF *value) {
+  self->m_lastSize = *value;
+}

@@ -39,6 +39,12 @@
     ],
     "ritual_own_ZN21QQuickTreeViewPrivate15updateSelectionERK5QRectS2_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_21QQuickTreeViewPrivate15m_assignedModel": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickTreeViewPrivate15m_assignedModel": [
+      "nothing", "address", "address"
     ]
   }
 }

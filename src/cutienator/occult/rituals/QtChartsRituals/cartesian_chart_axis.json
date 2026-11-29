@@ -114,6 +114,10 @@
     ],
     "ritual_own_ZN18CartesianChartAxis31handleMinorGridLineColorChangedERK6QColor": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18CartesianChartAxis10m_gridRect": ["address", "address"],
+    "ritual_set_18CartesianChartAxis10m_gridRect": [
+      "nothing", "address", "address"
     ]
   }
 }

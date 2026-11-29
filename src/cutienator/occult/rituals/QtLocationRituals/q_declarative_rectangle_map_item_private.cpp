@@ -258,3 +258,15 @@ bool ritual_take_QDeclarativeRectangleMapItemPrivate(
     void *call) {
   return static_cast<CuteQDeclarativeRectangleMapItemPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDeclarativeRectangleMapItem &
+//      QDeclarativeRectangleMapItemPrivate::m_rect
+extern "C" Q_DECL_EXPORT
+QDeclarativeRectangleMapItem *ritual_get_35QDeclarativeRectangleMapItemPrivate6m_rect(
+    QDeclarativeRectangleMapItemPrivate *self) {
+  return &(self->m_rect);
+}

@@ -5,6 +5,12 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN25QCRhiUncachedPathDrawArgsD1Ev": ["nothing", "address"]
+    "ritual_ZN25QCRhiUncachedPathDrawArgsD1Ev": ["nothing", "address"],
+    "ritual_ZN25QCRhiUncachedPathDrawArgsC1ERKS_": ["address", "address"],
+    "ritual_get_25QCRhiUncachedPathDrawArgs5paths": ["address", "address"],
+    "ritual_get_25QCRhiUncachedPathDrawArgs10pathsCount": ["int", "address"],
+    "ritual_set_25QCRhiUncachedPathDrawArgs10pathsCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

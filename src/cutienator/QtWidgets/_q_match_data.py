@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,8 +44,10 @@ class QMatchData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMatchData that has a ritual and that Python can
-  call so far, 1 name in all: 'isValid'. It can be made from Python, in 2
-  ways; see '__init__'.
+  call so far, 1 name in all: 'isValid'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QMatchData that Python can
+  read are attributes, 3 in all: 'indices', 'exactMatchIndex', 'partial'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,12 +89,48 @@ class QMatchData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMatchData, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  indices = Field()
+  exactMatchIndex = Field()
+  partial = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @indices.GET
+  def _getIndices(self) -> QIndexMapper:
+    """
+    Reads Qt's data member 'QIndexMapper QMatchData::indices' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QMatchData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QIndexMapper QMatchData::indices
+    address = self.uglySide.call('ritual_get_10QMatchData7indices')
+    from . import QIndexMapper
+    return QIndexMapper._cuteInside(address, self)
+
+  @exactMatchIndex.GET
+  def _getExactMatchIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QMatchData::exactMatchIndex'.
+    """
+    #  reads the data member int QMatchData::exactMatchIndex
+    return self.uglySide.call('ritual_get_10QMatchData15exactMatchIndex')
+
+  @partial.GET
+  def _getPartial(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMatchData::partial'.
+    """
+    #  reads the data member bool QMatchData::partial
+    return self.uglySide.call('ritual_get_10QMatchData7partial')
 
   def isValid(self) -> bool:
     """
@@ -104,6 +145,42 @@ class QMatchData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @indices.SET
+  def _setIndices(self, value: QIndexMapper) -> None:
+    """
+    Writes Qt's data member 'QIndexMapper QMatchData::indices'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QIndexMapper
+    if not isinstance(value, QIndexMapper):
+      raise TypeException('indices', value, QIndexMapper)
+    #  writes the data member QIndexMapper QMatchData::indices
+    self.uglySide.call(
+        'ritual_set_10QMatchData7indices', self._valueOf(value),
+    )
+
+  @exactMatchIndex.SET
+  def _setExactMatchIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMatchData::exactMatchIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('exactMatchIndex', value, int)
+    #  writes the data member int QMatchData::exactMatchIndex
+    self.uglySide.call('ritual_set_10QMatchData15exactMatchIndex', value)
+
+  @partial.SET
+  def _setPartial(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMatchData::partial'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('partial', value, bool)
+    #  writes the data member bool QMatchData::partial
+    self.uglySide.call('ritual_set_10QMatchData7partial', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +188,17 @@ class QMatchData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMatchData:
+    """
+    Gives a new QMatchData made by Qt's copy constructor: a C++ QMatchData of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QMatchData(self)
+
+  def __deepcopy__(self, memo: dict) -> QMatchData:
+    """As '__copy__': C++ copies a QMatchData whole."""
+    return QMatchData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +242,26 @@ class QMatchData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMatchData, lambda: Rituals.call(
         'ritual_ZN10QMatchDataC1ERK12QIndexMapperib',
         self._valueOf(indices), em, p,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMatchData) -> None:
+    """
+    Notes what was given, for Qt's 'QMatchData::QMatchData(const QMatchData
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmatchdata.html#QMatchData
+
+    Parameters
+    ----------
+
+    other : QMatchData
+      Passed on as a value: Qt reads the C++ QMatchData, which stays Python's
+      own.
+    """
+    #  QMatchData::QMatchData(const QMatchData &other)
+    self._noteCreation(QMatchData, lambda: Rituals.call(
+        'ritual_ZN10QMatchDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

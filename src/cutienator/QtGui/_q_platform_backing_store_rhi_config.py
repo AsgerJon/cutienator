@@ -12,7 +12,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -34,7 +36,9 @@ class QPlatformBackingStoreRhiConfig(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QPlatformBackingStoreRhiConfig that has a ritual and
   that Python can call so far, 7 names in all: 'isEnabled', 'setEnabled',
   'api', 'setApi', 'isDebugLayerEnabled', 'setDebugLayer', '__eq__'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QPlatformBackingStoreRhiConfig that Python can read are attributes, 3 in
+  all: 'm_enable', 'm_api', 'm_debugLayer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +50,7 @@ class QPlatformBackingStoreRhiConfig(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 13 functions Qt declares: 3 not a gap.
+  3 of the 14 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -108,12 +112,53 @@ class QPlatformBackingStoreRhiConfig(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformBackingStoreRhiConfig, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_enable = Field()
+  m_api = Field()
+  m_debugLayer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enable.GET
+  def _getM_enable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlatformBackingStoreRhiConfig::m_enable'.
+    """
+    #  reads the data member bool QPlatformBackingStoreRhiConfig::m_enable
+    return self.uglySide.call(
+        'ritual_get_30QPlatformBackingStoreRhiConfig8m_enable',
+    )
+
+  @m_api.GET
+  def _getM_api(self) -> Api:
+    """
+    Reads Qt's data member 'QPlatformBackingStoreRhiConfig::Api
+    QPlatformBackingStoreRhiConfig::m_api'.
+    """
+    #  reads the data member Api QPlatformBackingStoreRhiConfig::m_api
+    return QPlatformBackingStoreRhiConfig.Api(self.uglySide.call(
+        'ritual_get_30QPlatformBackingStoreRhiConfig5m_api',
+    ))
+
+  @m_debugLayer.GET
+  def _getM_debugLayer(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QPlatformBackingStoreRhiConfig::m_debugLayer'.
+    """
+    #  reads the data member bool
+    #      QPlatformBackingStoreRhiConfig::m_debugLayer
+    return self.uglySide.call(
+        'ritual_get_30QPlatformBackingStoreRhiConfig12m_debugLayer',
+    )
 
   def isEnabled(self) -> bool:
     """
@@ -162,6 +207,48 @@ class QPlatformBackingStoreRhiConfig(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enable.SET
+  def _setM_enable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlatformBackingStoreRhiConfig::m_enable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enable', value, bool)
+    #  writes the data member bool QPlatformBackingStoreRhiConfig::m_enable
+    self.uglySide.call(
+        'ritual_set_30QPlatformBackingStoreRhiConfig8m_enable', value,
+    )
+
+  @m_api.SET
+  def _setM_api(self, value: Api) -> None:
+    """
+    Writes Qt's data member 'QPlatformBackingStoreRhiConfig::Api
+    QPlatformBackingStoreRhiConfig::m_api'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPlatformBackingStoreRhiConfig.Api):
+      raise TypeException('m_api', value, QPlatformBackingStoreRhiConfig.Api)
+    #  writes the data member Api QPlatformBackingStoreRhiConfig::m_api
+    self.uglySide.call(
+        'ritual_set_30QPlatformBackingStoreRhiConfig5m_api', value.value,
+    )
+
+  @m_debugLayer.SET
+  def _setM_debugLayer(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPlatformBackingStoreRhiConfig::m_debugLayer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_debugLayer', value, bool)
+    #  writes the data member bool
+    #      QPlatformBackingStoreRhiConfig::m_debugLayer
+    self.uglySide.call(
+        'ritual_set_30QPlatformBackingStoreRhiConfig12m_debugLayer', value,
+    )
 
   @overload(bool)
   def setEnabled(self, enable: bool) -> None:
@@ -230,6 +317,18 @@ class QPlatformBackingStoreRhiConfig(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPlatformBackingStoreRhiConfig:
+    """
+    Gives a new QPlatformBackingStoreRhiConfig made by Qt's copy constructor:
+    a C++ QPlatformBackingStoreRhiConfig of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QPlatformBackingStoreRhiConfig(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlatformBackingStoreRhiConfig:
+    """As '__copy__': C++ copies a QPlatformBackingStoreRhiConfig whole."""
+    return QPlatformBackingStoreRhiConfig(self)
 
   @overload(THIS)
   def __eq__(self, b: QPlatformBackingStoreRhiConfig) -> bool:
@@ -302,6 +401,31 @@ class QPlatformBackingStoreRhiConfig(CuteMixin, metaclass=MetaCute):
     #      api)
     self._noteCreation(QPlatformBackingStoreRhiConfig, lambda: Rituals.call(
         'ritual_ZN30QPlatformBackingStoreRhiConfigC1ENS_3ApiE', api.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlatformBackingStoreRhiConfig) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformBackingStoreRhiConfig::QPlatformBackingStoreRhiConfig(const
+    QPlatformBackingStoreRhiConfig &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformbackingstorerhiconfig.html
+
+    Parameters
+    ----------
+
+    other : QPlatformBackingStoreRhiConfig
+      Passed on as a value: Qt reads the C++ QPlatformBackingStoreRhiConfig,
+      which stays Python's own.
+    """
+    #  QPlatformBackingStoreRhiConfig::QPlatformBackingStoreRhiConfig(const
+    #      QPlatformBackingStoreRhiConfig &other)
+    self._noteCreation(QPlatformBackingStoreRhiConfig, lambda: Rituals.call(
+        'ritual_ZN30QPlatformBackingStoreRhiConfigC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

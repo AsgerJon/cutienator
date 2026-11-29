@@ -21,6 +21,8 @@
     ],
     "ritual_ZN10LookAtNode13targetChangedEv": ["nothing", "address"],
     "ritual_ZN10LookAtNode12updateLookAtEv": ["nothing", "address"],
-    "ritual_take_LookAtNode": ["bool", "address", "chars", "address"]
+    "ritual_take_LookAtNode": ["bool", "address", "chars", "address"],
+    "ritual_get_10LookAtNode8m_target": ["address", "address"],
+    "ritual_set_10LookAtNode8m_target": ["nothing", "address", "address"]
   }
 }

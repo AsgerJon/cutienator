@@ -242,3 +242,15 @@ QtMetaContainerPrivate::Association *ritual_ZN22QtMetaContainerPrivate11Associat
     const QHash<QString, QVariant> *p) {
   return new QtMetaContainerPrivate::Association(p);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtMetaContainerPrivate::Association::Association(const
+//      QtMetaContainerPrivate::Association &other)
+extern "C" Q_DECL_EXPORT
+QtMetaContainerPrivate::Association *ritual_ZN22QtMetaContainerPrivate11AssociationC1ERKS0_(
+    const QtMetaContainerPrivate::Association *other) {
+  return new QtMetaContainerPrivate::Association(*other);
+}

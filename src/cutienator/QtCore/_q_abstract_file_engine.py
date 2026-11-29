@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -75,10 +77,12 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
   - Qt's 'IteratorUniquePtr QAbstractFileEngine::beginEntryList(const QString
     &path, QDirListing::IteratorFlags filters, const QStringList
     &filterNames)': gives a type Python has no way to take yet.
-  - Qt's 'qint64 QAbstractFileEngine::read(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QAbstractFileEngine::read(char *data, qint64 maxlen)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
   - Qt's 'qint64 QAbstractFileEngine::readLine(char *data, qint64 maxlen)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
   - Qt's 'QFile::FileError QAbstractFileEngine::error() const': gives a type
     Python has no way to take yet.
   - Qt's 'std::unique_ptr<QAbstractFileEngine>
@@ -218,9 +222,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QAbstractFileEngine::ExtensionOption yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QAbstractFileEngine::ExtensionOption yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -286,9 +289,63 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ExtensionOption:
+      """
+      Gives a new QAbstractFileEngine::ExtensionOption made by Qt's copy
+      constructor: a C++ QAbstractFileEngine::ExtensionOption of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QAbstractFileEngine.ExtensionOption(self)
+
+    def __deepcopy__(self, memo: dict) -> ExtensionOption:
+      """As '__copy__': C++ copies a QAbstractFileEngine::ExtensionOption whole."""
+      return QAbstractFileEngine.ExtensionOption(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractFileEngine::ExtensionOption::ExtensionOption()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstractfileengine-extensionoption.html
+      """
+      #  QAbstractFileEngine::ExtensionOption::ExtensionOption()
+      self._noteCreation(
+          QAbstractFileEngine.ExtensionOption, lambda: Rituals.call(
+              'ritual_ZN19QAbstractFileEngine15ExtensionOptionC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QAbstractFileEngine.ExtensionOption) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractFileEngine::ExtensionOption::ExtensionOption(const
+      QAbstractFileEngine::ExtensionOption &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstractfileengine-extensionoption.html
+
+      Parameters
+      ----------
+
+      other : QAbstractFileEngine.ExtensionOption
+        Passed on as a value: Qt reads the C++
+        QAbstractFileEngine::ExtensionOption, which stays Python's own.
+      """
+      #  QAbstractFileEngine::ExtensionOption::ExtensionOption(const
+      #      QAbstractFileEngine::ExtensionOption &other)
+      self._noteCreation(
+          QAbstractFileEngine.ExtensionOption, lambda: Rituals.call(
+              'ritual_ZN19QAbstractFileEngine15ExtensionOptionC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,9 +381,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QAbstractFileEngine::ExtensionReturn yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QAbstractFileEngine::ExtensionReturn yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -392,9 +448,63 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ExtensionReturn:
+      """
+      Gives a new QAbstractFileEngine::ExtensionReturn made by Qt's copy
+      constructor: a C++ QAbstractFileEngine::ExtensionReturn of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QAbstractFileEngine.ExtensionReturn(self)
+
+    def __deepcopy__(self, memo: dict) -> ExtensionReturn:
+      """As '__copy__': C++ copies a QAbstractFileEngine::ExtensionReturn whole."""
+      return QAbstractFileEngine.ExtensionReturn(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractFileEngine::ExtensionReturn::ExtensionReturn()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstractfileengine-extensionreturn.html
+      """
+      #  QAbstractFileEngine::ExtensionReturn::ExtensionReturn()
+      self._noteCreation(
+          QAbstractFileEngine.ExtensionReturn, lambda: Rituals.call(
+              'ritual_ZN19QAbstractFileEngine15ExtensionReturnC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QAbstractFileEngine.ExtensionReturn) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAbstractFileEngine::ExtensionReturn::ExtensionReturn(const
+      QAbstractFileEngine::ExtensionReturn &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qabstractfileengine-extensionreturn.html
+
+      Parameters
+      ----------
+
+      other : QAbstractFileEngine.ExtensionReturn
+        Passed on as a value: Qt reads the C++
+        QAbstractFileEngine::ExtensionReturn, which stays Python's own.
+      """
+      #  QAbstractFileEngine::ExtensionReturn::ExtensionReturn(const
+      #      QAbstractFileEngine::ExtensionReturn &other)
+      self._noteCreation(
+          QAbstractFileEngine.ExtensionReturn, lambda: Rituals.call(
+              'ritual_ZN19QAbstractFileEngine15ExtensionReturnC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,7 +536,10 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QAbstractFileEngine::MapExtensionOption yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 1 way; see '__init__'. The data members of Qt's
+    QAbstractFileEngine::MapExtensionOption that Python can read are
+    attributes, 3 in all: 'offset', 'size', 'flags'; see the section
+    'NAMESPACE'.
 
     What has no ritual
     ------------------
@@ -463,6 +576,15 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QAbstractFileEngine::MapExtensionOption, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    offset = Field()
+    size = Field()
+    flags = Field()
 
     #  Virtual Variables
 
@@ -470,9 +592,92 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QAbstractFileEngine::MapExtensionOption::offset'.
+      """
+      #  reads the data member qint64
+      #      QAbstractFileEngine::MapExtensionOption::offset
+      return self.uglySide.call(
+          'ritual_get_19QAbstractFileEngine18MapExtensionOption6offset',
+      )
+
+    @size.GET
+    def _getSize(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QAbstractFileEngine::MapExtensionOption::size'.
+      """
+      #  reads the data member qint64
+      #      QAbstractFileEngine::MapExtensionOption::size
+      return self.uglySide.call(
+          'ritual_get_19QAbstractFileEngine18MapExtensionOption4size',
+      )
+
+    @flags.GET
+    def _getFlags(self) -> QFileDevice.MemoryMapFlags:
+      """
+      Reads Qt's data member 'QFile::MemoryMapFlags
+      QAbstractFileEngine::MapExtensionOption::flags'.
+      """
+      #  reads the data member QFile::MemoryMapFlags
+      #      QAbstractFileEngine::MapExtensionOption::flags
+      return QFileDevice.MemoryMapFlags(self.uglySide.call(
+          'ritual_get_19QAbstractFileEngine18MapExtensionOption5flags',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QAbstractFileEngine::MapExtensionOption::offset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member qint64
+      #      QAbstractFileEngine::MapExtensionOption::offset
+      self.uglySide.call(
+          'ritual_set_19QAbstractFileEngine18MapExtensionOption6offset',
+          value,
+      )
+
+    @size.SET
+    def _setSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QAbstractFileEngine::MapExtensionOption::size'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('size', value, int)
+      #  writes the data member qint64
+      #      QAbstractFileEngine::MapExtensionOption::size
+      self.uglySide.call(
+          'ritual_set_19QAbstractFileEngine18MapExtensionOption4size', value,
+      )
+
+    @flags.SET
+    def _setFlags(self, value: QFileDevice.MemoryMapFlags) -> None:
+      """
+      Writes Qt's data member 'QFile::MemoryMapFlags
+      QAbstractFileEngine::MapExtensionOption::flags'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QFileDevice.MemoryMapFlags):
+        raise TypeException('flags', value, QFileDevice.MemoryMapFlags)
+      #  writes the data member QFile::MemoryMapFlags
+      #      QAbstractFileEngine::MapExtensionOption::flags
+      self.uglySide.call(
+          'ritual_set_19QAbstractFileEngine18MapExtensionOption5flags',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1626,9 +1831,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     )
     return given, ptr.value
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def write(self, data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def write(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QAbstractFileEngine::write(const char *data, qint64
     len)'.
@@ -1638,16 +1842,13 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QAbstractFileEngine::write(const char *data, qint64 len)
     return self.uglySide.call(
-        'ritual_ZN19QAbstractFileEngine5writeEPKcx',
-        self._bytesOf(data), len,
+        'ritual_ZN19QAbstractFileEngine5writeEPKcx', data, len(data),
     )
 
   @overload(Extension)
@@ -1818,24 +2019,28 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def read(*__, **_) -> Never:
     """
-    Qt's 'qint64 QAbstractFileEngine::read(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
+    Qt's 'qint64 QAbstractFileEngine::read(char *data, qint64 maxlen)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
     """
     raise NotImplementedError(
         "'QAbstractFileEngine.read' has no cute function yet. Qt's 'qint64 "
-        "QAbstractFileEngine::read(char *data, qint64 maxlen)': names "
-        "'char', which has no cute class yet.")
+        "QAbstractFileEngine::read(char *data, qint64 maxlen)': takes the "
+        "address of numbers Qt writes, 'char', and Python cannot know how "
+        "many Qt writes there.")
 
   @staticmethod
   def readLine(*__, **_) -> Never:
     """
     Qt's 'qint64 QAbstractFileEngine::readLine(char *data, qint64 maxlen)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
     """
     raise NotImplementedError(
         "'QAbstractFileEngine.readLine' has no cute function yet. Qt's "
         "'qint64 QAbstractFileEngine::readLine(char *data, qint64 maxlen)': "
-        "names 'char', which has no cute class yet.")
+        "takes the address of numbers Qt writes, 'char', and Python cannot "
+        "know how many Qt writes there.")
 
   @staticmethod
   def setError(*__, **_) -> Never:

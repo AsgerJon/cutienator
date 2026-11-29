@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QMapQuickItemMatrix4x4(QQuickTransform):
 
   Every function of Qt's QMapQuickItemMatrix4x4 that has a ritual and that
   Python can call so far, 2 names in all: 'setMatrix', 'applyTo'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QMapQuickItemMatrix4x4 that Python can read are attributes, 1 in all:
+  'm_matrix'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -95,6 +99,12 @@ class QMapQuickItemMatrix4x4(QQuickTransform):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMapQuickItemMatrix4x4, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_matrix = Field()
 
   #  Virtual Variables
 
@@ -102,9 +112,38 @@ class QMapQuickItemMatrix4x4(QQuickTransform):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_matrix.GET
+  def _getM_matrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 QMapQuickItemMatrix4x4::m_matrix' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMapQuickItemMatrix4x4. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMatrix4x4 QMapQuickItemMatrix4x4::m_matrix
+    address = self.uglySide.call(
+        'ritual_get_22QMapQuickItemMatrix4x48m_matrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_matrix.SET
+  def _setM_matrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4 QMapQuickItemMatrix4x4::m_matrix'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_matrix', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4 QMapQuickItemMatrix4x4::m_matrix
+    self.uglySide.call(
+        'ritual_set_22QMapQuickItemMatrix4x48m_matrix', self._valueOf(value),
+    )
 
   @overload(QMatrix4x4)
   def setMatrix(self, matrix: QMatrix4x4) -> None:

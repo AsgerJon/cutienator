@@ -8,6 +8,38 @@
     "ritual_ZNK29QSSGLightmapUVGeneratorResult7isValidEv": [
       "bool", "address"
     ],
-    "ritual_ZN29QSSGLightmapUVGeneratorResultD1Ev": ["nothing", "address"]
+    "ritual_ZN29QSSGLightmapUVGeneratorResultD1Ev": ["nothing", "address"],
+    "ritual_ZN29QSSGLightmapUVGeneratorResultC1Ev": ["address"],
+    "ritual_ZN29QSSGLightmapUVGeneratorResultC1ERKS_": ["address", "address"],
+    "ritual_get_29QSSGLightmapUVGeneratorResult17lightmapUVChannel": [
+      "address", "address"
+    ],
+    "ritual_set_29QSSGLightmapUVGeneratorResult17lightmapUVChannel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QSSGLightmapUVGeneratorResult9vertexMap": [
+      "address", "address"
+    ],
+    "ritual_set_29QSSGLightmapUVGeneratorResult9vertexMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QSSGLightmapUVGeneratorResult9indexData": [
+      "address", "address"
+    ],
+    "ritual_set_29QSSGLightmapUVGeneratorResult9indexData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QSSGLightmapUVGeneratorResult13lightmapWidth": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QSSGLightmapUVGeneratorResult13lightmapWidth": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_29QSSGLightmapUVGeneratorResult14lightmapHeight": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QSSGLightmapUVGeneratorResult14lightmapHeight": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

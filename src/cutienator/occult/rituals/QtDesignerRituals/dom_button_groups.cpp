@@ -54,3 +54,38 @@ void ritual_ZN15DomButtonGroups21setElementButtonGroupERK5QListIP14DomButtonGrou
     const QList<DomButtonGroup *> *a) {
   self->setElementButtonGroup(*a);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomButtonGroups::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15DomButtonGroups10m_children(DomButtonGroups *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomButtonGroups::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomButtonGroups10m_children(
+    DomButtonGroups *self,
+    uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomButtonGroup *>
+//      DomButtonGroups::m_buttonGroup
+extern "C" Q_DECL_EXPORT
+QList<DomButtonGroup *> *ritual_get_15DomButtonGroups13m_buttonGroup(
+    DomButtonGroups *self) {
+  return &self->m_buttonGroup;
+}
+
+//  writes the data member QList<DomButtonGroup *>
+//      DomButtonGroups::m_buttonGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomButtonGroups13m_buttonGroup(
+    DomButtonGroups *self,
+    const QList<DomButtonGroup *> *value) {
+  self->m_buttonGroup = *value;
+}

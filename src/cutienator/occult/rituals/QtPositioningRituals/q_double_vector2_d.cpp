@@ -294,3 +294,38 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QDoubleVector2D(QList<QDoubleVector2D> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDoubleVector2D::QDoubleVector2D(const QDoubleVector2D &other)
+extern "C" Q_DECL_EXPORT
+QDoubleVector2D *ritual_ZN15QDoubleVector2DC1ERKS_(
+    const QDoubleVector2D *other) {
+  return new QDoubleVector2D(*other);
+}
+
+//  reads the data member double QDoubleVector2D::xp
+extern "C" Q_DECL_EXPORT
+double ritual_get_15QDoubleVector2D2xp(QDoubleVector2D *self) {
+  return self->xp;
+}
+
+//  writes the data member double QDoubleVector2D::xp
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDoubleVector2D2xp(QDoubleVector2D *self, double value) {
+  self->xp = value;
+}
+
+//  reads the data member double QDoubleVector2D::yp
+extern "C" Q_DECL_EXPORT
+double ritual_get_15QDoubleVector2D2yp(QDoubleVector2D *self) {
+  return self->yp;
+}
+
+//  writes the data member double QDoubleVector2D::yp
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDoubleVector2D2yp(QDoubleVector2D *self, double value) {
+  self->yp = value;
+}

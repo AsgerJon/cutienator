@@ -19,12 +19,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QList, QStringList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,16 +44,14 @@ class QFrameGraphNodePrivate(Qt3DCore.QNodePrivate):
   -----------
 
   Every function of Qt's Qt3DRender::QFrameGraphNodePrivate that has a ritual
-  and that Python can call so far, 5 names in all: 'get', 'dumpFrameGraph',
-  'dumpFrameGraphPaths', 'dumpFrameGraphFilterState', 'q_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 6 names in all: 'childFrameGraphNodes',
+  'get', 'dumpFrameGraph', 'dumpFrameGraphPaths',
+  'dumpFrameGraphFilterState', 'q_func'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QList<QFrameGraphNode *>
-    Qt3DRender::QFrameGraphNodePrivate::childFrameGraphNodes() const': gives
-    a type Python has no way to take yet.
   - Qt's 'const QFrameGraphNodePrivate
     *Qt3DRender::QFrameGraphNodePrivate::get(const QFrameGraphNode *node)':
     takes in Python what 'QFrameGraphNodePrivate
@@ -73,9 +71,6 @@ class QFrameGraphNodePrivate(Qt3DCore.QNodePrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::QFrameGraphNodePrivate.
-  - Each name of Qt's Qt3DRender::QFrameGraphNodePrivate that has no cute
-    function yet, 'childFrameGraphNodes', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +137,28 @@ class QFrameGraphNodePrivate(Qt3DCore.QNodePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def childFrameGraphNodes(self) -> QList[Qt3DRender.QFrameGraphNode]:
+    """
+    Calls Qt's 'QList<QFrameGraphNode *>
+    Qt3DRender::QFrameGraphNodePrivate::childFrameGraphNodes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qframegraphnodeprivate.html
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QFrameGraphNode]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QFrameGraphNode *>
+    #      Qt3DRender::QFrameGraphNodePrivate::childFrameGraphNodes() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender22QFrameGraphNodePrivate20childFrameGraphNod'
+        'esEv',
+    )
+    return QList[Qt3DRender.QFrameGraphNode]._cuteOwning(address)
 
   def dumpFrameGraph(self) -> str:
     """
@@ -278,16 +295,3 @@ class QFrameGraphNodePrivate(Qt3DCore.QNodePrivate):
         'ritual_ZN10Qt3DRender22QFrameGraphNodePrivate6q_funcEv',
     )
     return Qt3DRender.QFrameGraphNode._cuteAt(address)
-
-  @staticmethod
-  def childFrameGraphNodes(*__, **_) -> Never:
-    """
-    Qt's 'QList<QFrameGraphNode *>
-    Qt3DRender::QFrameGraphNodePrivate::childFrameGraphNodes() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QFrameGraphNodePrivate.childFrameGraphNodes' has no "
-        "cute function yet. Qt's 'QList<QFrameGraphNode *> "
-        "Qt3DRender::QFrameGraphNodePrivate::childFrameGraphNodes() const': "
-        "gives a type Python has no way to take yet.")

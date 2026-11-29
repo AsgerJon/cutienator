@@ -234,6 +234,36 @@
     ],
     "ritual_own_ZNK25QQmlTreeModelToTableModel5flagsERK11QModelIndex": [
       "int", "address", "address"
+    ],
+    "ritual_get_25QQmlTreeModelToTableModel11m_rootIndex": [
+      "address", "address"
+    ],
+    "ritual_set_25QQmlTreeModelToTableModel11m_rootIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQmlTreeModelToTableModel15m_lastItemIndex": [
+      "int", "address"
+    ],
+    "ritual_set_25QQmlTreeModelToTableModel15m_lastItemIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQmlTreeModelToTableModel18m_visibleRowsMoved": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQmlTreeModelToTableModel18m_visibleRowsMoved": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQmlTreeModelToTableModel20m_modelLayoutChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQmlTreeModelToTableModel20m_modelLayoutChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQmlTreeModelToTableModel23m_signalAggregatorStack": [
+      "int", "address"
+    ],
+    "ritual_set_25QQmlTreeModelToTableModel23m_signalAggregatorStack": [
+      "nothing", "address", "int"
     ]
   }
 }

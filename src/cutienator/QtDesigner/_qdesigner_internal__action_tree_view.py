@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt
@@ -63,6 +65,8 @@ class ActionTreeView(QTreeView):
   'dragEnterEvent', 'dragMoveEvent', 'dropEvent', 'focusInEvent',
   'contextMenuEvent', 'startDrag', 'slotActivated'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's qdesigner_internal::ActionTreeView that Python can
+  read are attributes, 1 in all: 'm_model'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,12 +119,31 @@ class ActionTreeView(QTreeView):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ActionTreeView, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_model = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[qdesigner_internal.ActionModel]:
+    """
+    Reads Qt's data member 'qdesigner_internal::ActionModel *
+    qdesigner_internal::ActionTreeView::m_model'.
+    """
+    #  reads the data member ActionModel *
+    #      qdesigner_internal::ActionTreeView::m_model
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14ActionTreeView7m_model',
+    )
+    return qdesigner_internal.ActionModel._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -170,6 +193,23 @@ class ActionTreeView(QTreeView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_model.SET
+  def _setM_model(self, value: qdesigner_internal.ActionModel) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::ActionModel *
+    qdesigner_internal::ActionTreeView::m_model'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.ActionModel, NoneType)):
+      raise TypeException(
+          'm_model', value, qdesigner_internal.ActionModel, NoneType)
+    #  writes the data member ActionModel *
+    #      qdesigner_internal::ActionTreeView::m_model
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14ActionTreeView7m_model',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

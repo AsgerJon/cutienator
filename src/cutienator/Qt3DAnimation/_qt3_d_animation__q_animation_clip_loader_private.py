@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -41,7 +43,10 @@ class QAnimationClipLoaderPrivate(Qt3DAnimation.QAbstractAnimationClipPrivate):
 
   Every function of Qt's Qt3DAnimation::QAnimationClipLoaderPrivate that has
   a ritual and that Python can call so far, 2 names in all: 'setStatus',
-  'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  'q_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DAnimation::QAnimationClipLoaderPrivate that Python can
+  read are attributes, 2 in all: 'm_source', 'm_status'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +91,14 @@ class QAnimationClipLoaderPrivate(Qt3DAnimation.QAbstractAnimationClipPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::QAnimationClipLoaderPrivate,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_source = Field()
+  m_status = Field()
 
   #  Virtual Variables
 
@@ -93,9 +106,75 @@ class QAnimationClipLoaderPrivate(Qt3DAnimation.QAbstractAnimationClipPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    Qt3DAnimation::QAnimationClipLoaderPrivate::m_source' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::QAnimationClipLoaderPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl
+    #      Qt3DAnimation::QAnimationClipLoaderPrivate::m_source
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation27QAnimationClipLoaderPrivate8m_source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_status.GET
+  def _getM_status(self) -> Qt3DAnimation.QAnimationClipLoader.Status:
+    """
+    Reads Qt's data member 'Qt3DAnimation::QAnimationClipLoader::Status
+    Qt3DAnimation::QAnimationClipLoaderPrivate::m_status'.
+    """
+    #  reads the data member QAnimationClipLoader::Status
+    #      Qt3DAnimation::QAnimationClipLoaderPrivate::m_status
+    return Qt3DAnimation.QAnimationClipLoader.Status(self.uglySide.call(
+        'ritual_get_13Qt3DAnimation27QAnimationClipLoaderPrivate8m_status',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    Qt3DAnimation::QAnimationClipLoaderPrivate::m_source'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl
+    #      Qt3DAnimation::QAnimationClipLoaderPrivate::m_source
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation27QAnimationClipLoaderPrivate8m_source',
+        self._valueOf(value),
+    )
+
+  @m_status.SET
+  def _setM_status(
+      self,
+      value: Qt3DAnimation.QAnimationClipLoader.Status,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DAnimation::QAnimationClipLoader::Status
+    Qt3DAnimation::QAnimationClipLoaderPrivate::m_status'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DAnimation.QAnimationClipLoader.Status):
+      raise TypeException(
+          'm_status', value, Qt3DAnimation.QAnimationClipLoader.Status)
+    #  writes the data member QAnimationClipLoader::Status
+    #      Qt3DAnimation::QAnimationClipLoaderPrivate::m_status
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation27QAnimationClipLoaderPrivate8m_status',
+        value.value,
+    )
 
   @overload(Qt3DAnimation.QAnimationClipLoader.Status)
   def setStatus(

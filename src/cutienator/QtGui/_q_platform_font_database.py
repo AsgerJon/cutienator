@@ -11,11 +11,12 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QList, QStringList
 from . import QFont, QFontDatabasePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,16 +49,16 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlatformFontDatabase that has a ritual and that
-  Python can call so far, 21 names in all: 'populateFontDatabase',
+  Python can call so far, 22 names in all: 'populateFontDatabase',
   'populateFamilyAliases', 'populateFamily', 'invalidate',
   'fallbacksForFamily', 'addApplicationFont', 'fontEngine',
   'fontEngineMulti', 'fontDir', 'defaultFont', 'isPrivateFontFamily',
-  'resolveFontFamilyAlias', 'fontsAlwaysScalable',
+  'resolveFontFamilyAlias', 'fontsAlwaysScalable', 'standardSizes',
   'supportsVariableApplicationFonts', 'supportsColrv0Fonts',
   'writingSystemsFromTrueTypeBits', 'writingSystemsFromOS2Table',
   'registerFontFamily', 'registerAliasToFontFamily',
-  'repopulateFontDatabase', 'isFamilyPopulated'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'repopulateFontDatabase', 'isFamilyPopulated'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +70,6 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     &fontDef, void *handle)': names 'void', which has no cute class yet.
   - Qt's 'void QPlatformFontDatabase::releaseHandle(void *handle)': names
     'void', which has no cute class yet.
-  - Qt's 'QList<int> QPlatformFontDatabase::standardSizes() const': gives a
-    type Python has no way to take yet.
   - Qt's 'void QPlatformFontDatabase::registerFont(const QString &familyname,
     const QString &stylename, const QString &foundryname, QFont::Weight
     weight, QFont::Style style, QFont::Stretch stretch, bool antialiased,
@@ -91,8 +90,8 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
   - A function giving a QPlatformFontDatabase back gives a copy the ritual
     made for Python, in a new cute QPlatformFontDatabase.
   - Each name of Qt's QPlatformFontDatabase that has no cute function yet,
-    'registerFont', 'releaseHandle', 'standardSizes', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'registerFont', 'releaseHandle', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -133,11 +132,9 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     return given, unicodeRange.value, codePageRange.value
 
   @staticmethod
-  @overload(str, int)
-  @overload(NoneType, int)
+  @overload(bytes)
   def writingSystemsFromOS2Table(
-      os2Table: Optional[str],
-      length: int,
+      os2Table: bytes,
   ) -> QSupportedWritingSystems:
     """
     Calls Qt's 'QSupportedWritingSystems
@@ -150,11 +147,9 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    os2Table : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    length : int
-      Passed on as it is.
+    os2Table : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     Returns
     -------
@@ -168,7 +163,7 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     #      *os2Table, size_t length)
     address = Rituals.call(
         'ritual_ZN21QPlatformFontDatabase26writingSystemsFromOS2TableEPKcm',
-        CuteMixin._bytesOf(os2Table), length,
+        os2Table, len(os2Table),
     )
     from . import QSupportedWritingSystems
     return QSupportedWritingSystems._cuteOwning(address)
@@ -559,6 +554,25 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZNK21QPlatformFontDatabase19fontsAlwaysScalableEv'
     return self.uglySide.call(ritual)
 
+  def standardSizes(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QPlatformFontDatabase::standardSizes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformfontdatabase.html#standardSizes
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QPlatformFontDatabase::standardSizes() const
+    address = self.uglySide.call(
+        'ritual_ZNK21QPlatformFontDatabase13standardSizesEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   def supportsVariableApplicationFonts(self) -> bool:
     """
     Calls Qt's 'bool
@@ -602,9 +616,59 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlatformFontDatabase:
+    """
+    Gives a new QPlatformFontDatabase made by Qt's copy constructor: a C++
+    QPlatformFontDatabase of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPlatformFontDatabase(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlatformFontDatabase:
+    """As '__copy__': C++ copies a QPlatformFontDatabase whole."""
+    return QPlatformFontDatabase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformFontDatabase::QPlatformFontDatabase()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformfontdatabase.html#QPlatformFontDatabase
+    """
+    #  QPlatformFontDatabase::QPlatformFontDatabase()
+    self._noteCreation(QPlatformFontDatabase, lambda: Rituals.call(
+        'ritual_ZN21QPlatformFontDatabaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlatformFontDatabase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformFontDatabase::QPlatformFontDatabase(const QPlatformFontDatabase
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformfontdatabase.html#QPlatformFontDatabase
+
+    Parameters
+    ----------
+
+    other : QPlatformFontDatabase
+      Passed on as a value: Qt reads the C++ QPlatformFontDatabase, which
+      stays Python's own.
+    """
+    #  QPlatformFontDatabase::QPlatformFontDatabase(const
+    #      QPlatformFontDatabase &other)
+    self._noteCreation(QPlatformFontDatabase, lambda: Rituals.call(
+        'ritual_ZN21QPlatformFontDatabaseC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -873,14 +937,3 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
         "'QPlatformFontDatabase.releaseHandle' has no cute function yet. "
         "Qt's 'void QPlatformFontDatabase::releaseHandle(void *handle)': "
         "names 'void', which has no cute class yet.")
-
-  @staticmethod
-  def standardSizes(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QPlatformFontDatabase::standardSizes() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformFontDatabase.standardSizes' has no cute function yet. "
-        "Qt's 'QList<int> QPlatformFontDatabase::standardSizes() const': "
-        "gives a type Python has no way to take yet.")

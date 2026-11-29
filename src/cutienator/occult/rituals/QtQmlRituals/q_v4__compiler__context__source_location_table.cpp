@@ -13,3 +13,40 @@ void ritual_ZN3QV48Compiler7Context19SourceLocationTableD1Ev(
     QV4::Compiler::Context::SourceLocationTable *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QV4::Compiler::Context::SourceLocationTable::SourceLocationTable()
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Context::SourceLocationTable *ritual_ZN3QV48Compiler7Context19SourceLocationTableC1Ev() {
+  return new QV4::Compiler::Context::SourceLocationTable();
+}
+
+//  QV4::Compiler::Context::SourceLocationTable::SourceLocationTable(const
+//      QV4::Compiler::Context::SourceLocationTable &other)
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Context::SourceLocationTable *ritual_ZN3QV48Compiler7Context19SourceLocationTableC1ERKS2_(
+    const QV4::Compiler::Context::SourceLocationTable *other) {
+  return new QV4::Compiler::Context::SourceLocationTable(*other);
+}
+
+//  reads the data member QList<Entry>
+//      QV4::Compiler::Context::SourceLocationTable::entries
+extern "C" Q_DECL_EXPORT
+QList<QV4::Compiler::Context::SourceLocationTable::Entry> *ritual_get_3QV48Compiler7Context19SourceLocationTable7entries(
+    QV4::Compiler::Context::SourceLocationTable *self) {
+  return &self->entries;
+}
+
+//  writes the data member QList<Entry>
+//      QV4::Compiler::Context::SourceLocationTable::entries
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Context19SourceLocationTable7entries(
+    QV4::Compiler::Context::SourceLocationTable *self,
+    const QList<QV4::Compiler::Context::SourceLocationTable::Entry> *value) {
+  self->entries = *value;
+}

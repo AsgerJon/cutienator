@@ -13,3 +13,40 @@ void ritual_ZN13Qt3DAnimation17QClipAnimatorDataD1Ev(
     Qt3DAnimation::QClipAnimatorData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  Qt3DAnimation::QClipAnimatorData::QClipAnimatorData()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QClipAnimatorData *ritual_ZN13Qt3DAnimation17QClipAnimatorDataC1Ev() {
+  return new Qt3DAnimation::QClipAnimatorData();
+}
+
+//  Qt3DAnimation::QClipAnimatorData::QClipAnimatorData(const
+//      Qt3DAnimation::QClipAnimatorData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QClipAnimatorData *ritual_ZN13Qt3DAnimation17QClipAnimatorDataC1ERKS0_(
+    const Qt3DAnimation::QClipAnimatorData *other) {
+  return new Qt3DAnimation::QClipAnimatorData(*other);
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::QClipAnimatorData::clipId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_13Qt3DAnimation17QClipAnimatorData6clipId(
+    Qt3DAnimation::QClipAnimatorData *self) {
+  return &self->clipId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::QClipAnimatorData::clipId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation17QClipAnimatorData6clipId(
+    Qt3DAnimation::QClipAnimatorData *self,
+    const Qt3DCore::QNodeId *value) {
+  self->clipId = *value;
+}

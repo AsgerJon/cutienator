@@ -26,3 +26,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QRenderStateForeignD1Ev(QRenderStateForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRenderStateForeign::QRenderStateForeign()
+extern "C" Q_DECL_EXPORT
+QRenderStateForeign *ritual_ZN19QRenderStateForeignC1Ev() {
+  return new QRenderStateForeign();
+}
+
+//  QRenderStateForeign::QRenderStateForeign(const QRenderStateForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QRenderStateForeign *ritual_ZN19QRenderStateForeignC1ERKS_(
+    const QRenderStateForeign *other) {
+  return new QRenderStateForeign(*other);
+}

@@ -120,3 +120,187 @@ void ritual_ZN25QHttpServerRequestPrivateD1Ev(
     QHttpServerRequestPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QUrl QHttpServerRequestPrivate::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_25QHttpServerRequestPrivate3url(
+    QHttpServerRequestPrivate *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl QHttpServerRequestPrivate::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QHttpServerRequestPrivate3url(
+    QHttpServerRequestPrivate *self,
+    const QUrl *value) {
+  self->url = *value;
+}
+
+//  reads the data member QHttpServerRequest::Method
+//      QHttpServerRequestPrivate::method
+extern "C" Q_DECL_EXPORT
+QHttpServerRequest::Method ritual_get_25QHttpServerRequestPrivate6method(
+    QHttpServerRequestPrivate *self) {
+  return self->method;
+}
+
+//  writes the data member QHttpServerRequest::Method
+//      QHttpServerRequestPrivate::method
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QHttpServerRequestPrivate6method(
+    QHttpServerRequestPrivate *self,
+    QHttpServerRequest::Method value) {
+  self->method = value;
+}
+
+//  reads the data member QHttpHeaders QHttpServerRequestPrivate::headers
+extern "C" Q_DECL_EXPORT
+QHttpHeaders *ritual_get_25QHttpServerRequestPrivate7headers(
+    QHttpServerRequestPrivate *self) {
+  return &self->headers;
+}
+
+//  writes the data member QHttpHeaders QHttpServerRequestPrivate::headers
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QHttpServerRequestPrivate7headers(
+    QHttpServerRequestPrivate *self,
+    const QHttpHeaders *value) {
+  self->headers = *value;
+}
+
+//  reads the data member QHostAddress
+//      QHttpServerRequestPrivate::remoteAddress
+extern "C" Q_DECL_EXPORT
+QHostAddress *ritual_get_25QHttpServerRequestPrivate13remoteAddress(
+    QHttpServerRequestPrivate *self) {
+  return &self->remoteAddress;
+}
+
+//  writes the data member QHostAddress
+//      QHttpServerRequestPrivate::remoteAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QHttpServerRequestPrivate13remoteAddress(
+    QHttpServerRequestPrivate *self,
+    const QHostAddress *value) {
+  self->remoteAddress = *value;
+}
+
+//  reads the data member quint16 QHttpServerRequestPrivate::remotePort
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_25QHttpServerRequestPrivate10remotePort(
+    QHttpServerRequestPrivate *self) {
+  return self->remotePort;
+}
+
+//  writes the data member quint16 QHttpServerRequestPrivate::remotePort
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QHttpServerRequestPrivate10remotePort(
+    QHttpServerRequestPrivate *self,
+    quint16 value) {
+  self->remotePort = value;
+}
+
+//  reads the data member QHostAddress
+//      QHttpServerRequestPrivate::localAddress
+extern "C" Q_DECL_EXPORT
+QHostAddress *ritual_get_25QHttpServerRequestPrivate12localAddress(
+    QHttpServerRequestPrivate *self) {
+  return &self->localAddress;
+}
+
+//  writes the data member QHostAddress
+//      QHttpServerRequestPrivate::localAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QHttpServerRequestPrivate12localAddress(
+    QHttpServerRequestPrivate *self,
+    const QHostAddress *value) {
+  self->localAddress = *value;
+}
+
+//  reads the data member quint16 QHttpServerRequestPrivate::localPort
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_25QHttpServerRequestPrivate9localPort(
+    QHttpServerRequestPrivate *self) {
+  return self->localPort;
+}
+
+//  writes the data member quint16 QHttpServerRequestPrivate::localPort
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QHttpServerRequestPrivate9localPort(
+    QHttpServerRequestPrivate *self,
+    quint16 value) {
+  self->localPort = value;
+}
+
+//  reads the data member int QHttpServerRequestPrivate::majorVersion
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QHttpServerRequestPrivate12majorVersion(
+    QHttpServerRequestPrivate *self) {
+  return self->majorVersion;
+}
+
+//  writes the data member int QHttpServerRequestPrivate::majorVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QHttpServerRequestPrivate12majorVersion(
+    QHttpServerRequestPrivate *self,
+    int value) {
+  self->majorVersion = value;
+}
+
+//  reads the data member int QHttpServerRequestPrivate::minorVersion
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QHttpServerRequestPrivate12minorVersion(
+    QHttpServerRequestPrivate *self) {
+  return self->minorVersion;
+}
+
+//  writes the data member int QHttpServerRequestPrivate::minorVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QHttpServerRequestPrivate12minorVersion(
+    QHttpServerRequestPrivate *self,
+    int value) {
+  self->minorVersion = value;
+}
+
+#if QT_CONFIG(ssl)
+//  reads the data member QSslConfiguration
+//      QHttpServerRequestPrivate::sslConfiguration
+extern "C" Q_DECL_EXPORT
+QSslConfiguration *ritual_get_25QHttpServerRequestPrivate16sslConfiguration(
+    QHttpServerRequestPrivate *self) {
+  return &self->sslConfiguration;
+}
+#endif  // QT_CONFIG(ssl)
+
+#if QT_CONFIG(ssl)
+//  writes the data member QSslConfiguration
+//      QHttpServerRequestPrivate::sslConfiguration
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QHttpServerRequestPrivate16sslConfiguration(
+    QHttpServerRequestPrivate *self,
+    const QSslConfiguration *value) {
+  self->sslConfiguration = *value;
+}
+#endif  // QT_CONFIG(ssl)
+
+//  reads the data member QByteArray QHttpServerRequestPrivate::body
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_25QHttpServerRequestPrivate4body(
+    QHttpServerRequestPrivate *self) {
+  return &self->body;
+}
+
+//  writes the data member QByteArray QHttpServerRequestPrivate::body
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QHttpServerRequestPrivate4body(
+    QHttpServerRequestPrivate *self,
+    const QByteArray *value) {
+  self->body = *value;
+}

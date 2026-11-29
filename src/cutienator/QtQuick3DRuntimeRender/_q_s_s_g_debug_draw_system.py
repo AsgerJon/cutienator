@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -61,7 +63,9 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
   Python can call so far, 10 names in all: 'hasContent', 'drawLine',
   'drawBounds', 'drawPoint', 'prepareGeometry', 'recordRenderDebugObjects',
   'setEnabled', 'isEnabled', 'levelOfDetailColor', 'debugNormals'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGDebugDrawSystem that Python can read are attributes, 3 in all:
+  'm_indexSize', 'm_pointsSize', 'modes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,12 +147,49 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGDebugDrawSystem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_indexSize = Field()
+  m_pointsSize = Field()
+  modes = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_indexSize.GET
+  def _getM_indexSize(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGDebugDrawSystem::m_indexSize'.
+    """
+    #  reads the data member quint32 QSSGDebugDrawSystem::m_indexSize
+    return self.uglySide.call(
+        'ritual_get_19QSSGDebugDrawSystem11m_indexSize',
+    )
+
+  @m_pointsSize.GET
+  def _getM_pointsSize(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGDebugDrawSystem::m_pointsSize'.
+    """
+    #  reads the data member quint32 QSSGDebugDrawSystem::m_pointsSize
+    return self.uglySide.call(
+        'ritual_get_19QSSGDebugDrawSystem12m_pointsSize',
+    )
+
+  @modes.GET
+  def _getModes(self) -> int:
+    """
+    Reads Qt's data member 'QSSGDebugDrawSystem::ModeFlagT
+    QSSGDebugDrawSystem::modes'.
+    """
+    #  reads the data member ModeFlagT QSSGDebugDrawSystem::modes
+    return self.uglySide.call('ritual_get_19QSSGDebugDrawSystem5modes')
 
   def hasContent(self) -> bool:
     """
@@ -174,6 +215,44 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_indexSize.SET
+  def _setM_indexSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGDebugDrawSystem::m_indexSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_indexSize', value, int)
+    #  writes the data member quint32 QSSGDebugDrawSystem::m_indexSize
+    self.uglySide.call(
+        'ritual_set_19QSSGDebugDrawSystem11m_indexSize', value,
+    )
+
+  @m_pointsSize.SET
+  def _setM_pointsSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGDebugDrawSystem::m_pointsSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pointsSize', value, int)
+    #  writes the data member quint32 QSSGDebugDrawSystem::m_pointsSize
+    self.uglySide.call(
+        'ritual_set_19QSSGDebugDrawSystem12m_pointsSize', value,
+    )
+
+  @modes.SET
+  def _setModes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGDebugDrawSystem::ModeFlagT
+    QSSGDebugDrawSystem::modes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('modes', value, int)
+    #  writes the data member ModeFlagT QSSGDebugDrawSystem::modes
+    self.uglySide.call('ritual_set_19QSSGDebugDrawSystem5modes', value)
 
   @overload(bool)
   def setEnabled(self, v: bool) -> None:

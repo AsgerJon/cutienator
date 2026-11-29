@@ -80,3 +80,52 @@ bool ritual_take_QFutureCallOutInterface(
 
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+#include <QtCore/qlist.h>
+
+//  QList<QFutureCallOutInterface *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QFutureCallOutInterface *> *ritual_list_make_QFutureCallOutInterface_ptr() {
+  return new QList<QFutureCallOutInterface *>();
+}
+
+//  void QList<QFutureCallOutInterface *>::append(const
+//      QFutureCallOutInterface * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QFutureCallOutInterface_ptr(
+    QList<QFutureCallOutInterface *> *self,
+    QFutureCallOutInterface *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QFutureCallOutInterface *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QFutureCallOutInterface_ptr(
+    const QList<QFutureCallOutInterface *> *self) {
+  return self->size();
+}
+
+//  const QFutureCallOutInterface * &QList<QFutureCallOutInterface
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QFutureCallOutInterface *ritual_list_at_QFutureCallOutInterface_ptr(
+    const QList<QFutureCallOutInterface *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QFutureCallOutInterface *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QFutureCallOutInterface_ptr(
+    QList<QFutureCallOutInterface *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

@@ -87,3 +87,92 @@ bool ritual_take_Qt3DRender_QBlendEquationArgumentsPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QBlendEquationArgumentsPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QBlendEquationArguments::Blending
+//      Qt3DRender::QBlendEquationArgumentsPrivate::m_sourceRgb
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QBlendEquationArguments::Blending ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate11m_sourceRgb(
+    Qt3DRender::QBlendEquationArgumentsPrivate *self) {
+  return self->m_sourceRgb;
+}
+
+//  writes the data member QBlendEquationArguments::Blending
+//      Qt3DRender::QBlendEquationArgumentsPrivate::m_sourceRgb
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate11m_sourceRgb(
+    Qt3DRender::QBlendEquationArgumentsPrivate *self,
+    Qt3DRender::QBlendEquationArguments::Blending value) {
+  self->m_sourceRgb = value;
+}
+
+//  reads the data member QBlendEquationArguments::Blending
+//      Qt3DRender::QBlendEquationArgumentsPrivate::m_sourceAlpha
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QBlendEquationArguments::Blending ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate13m_sourceAlpha(
+    Qt3DRender::QBlendEquationArgumentsPrivate *self) {
+  return self->m_sourceAlpha;
+}
+
+//  writes the data member QBlendEquationArguments::Blending
+//      Qt3DRender::QBlendEquationArgumentsPrivate::m_sourceAlpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate13m_sourceAlpha(
+    Qt3DRender::QBlendEquationArgumentsPrivate *self,
+    Qt3DRender::QBlendEquationArguments::Blending value) {
+  self->m_sourceAlpha = value;
+}
+
+//  reads the data member QBlendEquationArguments::Blending
+//      Qt3DRender::QBlendEquationArgumentsPrivate::m_destinationRgb
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QBlendEquationArguments::Blending ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate16m_destinationRgb(
+    Qt3DRender::QBlendEquationArgumentsPrivate *self) {
+  return self->m_destinationRgb;
+}
+
+//  writes the data member QBlendEquationArguments::Blending
+//      Qt3DRender::QBlendEquationArgumentsPrivate::m_destinationRgb
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate16m_destinationRgb(
+    Qt3DRender::QBlendEquationArgumentsPrivate *self,
+    Qt3DRender::QBlendEquationArguments::Blending value) {
+  self->m_destinationRgb = value;
+}
+
+//  reads the data member QBlendEquationArguments::Blending
+//      Qt3DRender::QBlendEquationArgumentsPrivate::m_destinationAlpha
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QBlendEquationArguments::Blending ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate18m_destinationAlpha(
+    Qt3DRender::QBlendEquationArgumentsPrivate *self) {
+  return self->m_destinationAlpha;
+}
+
+//  writes the data member QBlendEquationArguments::Blending
+//      Qt3DRender::QBlendEquationArgumentsPrivate::m_destinationAlpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate18m_destinationAlpha(
+    Qt3DRender::QBlendEquationArgumentsPrivate *self,
+    Qt3DRender::QBlendEquationArguments::Blending value) {
+  self->m_destinationAlpha = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::QBlendEquationArgumentsPrivate::m_bufferIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate13m_bufferIndex(
+    Qt3DRender::QBlendEquationArgumentsPrivate *self) {
+  return self->m_bufferIndex;
+}
+
+//  writes the data member int
+//      Qt3DRender::QBlendEquationArgumentsPrivate::m_bufferIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate13m_bufferIndex(
+    Qt3DRender::QBlendEquationArgumentsPrivate *self,
+    int value) {
+  self->m_bufferIndex = value;
+}

@@ -12,18 +12,25 @@ QSGVideoTexture binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtGui import QRhiTexture
 from ..QtQuick import QSGTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QSize
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSize = WAIT['QSize']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,9 +49,9 @@ class QSGVideoTexture(QSGTexture):
   -----------
 
   Every function of Qt's QSGVideoTexture that has a ritual and that Python
-  can call so far, 6 names in all: 'comparisonKey', 'rhiTexture',
-  'textureSize', 'hasAlphaChannel', 'hasMipmaps', 'setRhiTexture'. It can be
-  made from Python, in 1 way; see '__init__'.
+  can call so far, 7 names in all: 'comparisonKey', 'rhiTexture',
+  'textureSize', 'hasAlphaChannel', 'hasMipmaps', 'setRhiTexture', 'setData'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,9 +62,6 @@ class QSGVideoTexture(QSGTexture):
     gives 'QSGVideoTexturePrivate', which has no cute class yet.
   - Qt's 'QSGVideoTexture::~QSGVideoTexture()': the destructor: Python never
     removes a C++ QSGVideoTexture.
-  - Qt's 'void QSGVideoTexture::setData(QRhiTexture::Format f, const QSize
-    &s, const uchar *data, int bytes)': names 'uchar', which has no cute
-    class yet.
 
   What to expect
   --------------
@@ -73,9 +77,6 @@ class QSGVideoTexture(QSGTexture):
   - Qt tells when it has removed the C++ QSGVideoTexture. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSGVideoTexture that has no cute function yet,
-    'setData', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,6 +210,45 @@ class QSGVideoTexture(QSGTexture):
         self._addressOf(texture),
     )
 
+  @overload(QRhiTexture.Format, QSize, list, int)
+  def setData(
+      self,
+      f: QRhiTexture.Format,
+      s: QSize,
+      data: list,
+      bytes: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QSGVideoTexture::setData(QRhiTexture::Format f, const
+    QSize &s, const uchar *data, int bytes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgvideotexture.html#setData
+
+    Parameters
+    ----------
+
+    f : QRhiTexture.Format
+      Passed on as its number.
+
+    s : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    data : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    bytes : int
+      Passed on as it is.
+    """
+    #  void QSGVideoTexture::setData(QRhiTexture::Format f, const QSize &s,
+    #      const uchar *data, int bytes)
+    data = (ctypes.c_ubyte * len(data))(*data)
+    self.uglySide.call(
+        'ritual_ZN15QSGVideoTexture7setDataEN11QRhiTexture6FormatERK5QSizeP'
+        'Khi',
+        f.value, self._valueOf(s), ctypes.addressof(data), bytes,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,16 +294,3 @@ class QSGVideoTexture(QSGTexture):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def setData(*__, **_) -> Never:
-    """
-    Qt's 'void QSGVideoTexture::setData(QRhiTexture::Format f, const QSize
-    &s, const uchar *data, int bytes)': names 'uchar', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QSGVideoTexture.setData' has no cute function yet. Qt's 'void "
-        "QSGVideoTexture::setData(QRhiTexture::Format f, const QSize &s, "
-        "const uchar *data, int bytes)': names 'uchar', which has no cute "
-        "class yet.")

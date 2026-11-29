@@ -26,3 +26,42 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QQmlChangeSet7MoveKeyD1Ev(QQmlChangeSet::MoveKey *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlChangeSet::MoveKey::MoveKey(const QQmlChangeSet::MoveKey &other)
+extern "C" Q_DECL_EXPORT
+QQmlChangeSet::MoveKey *ritual_ZN13QQmlChangeSet7MoveKeyC1ERKS0_(
+    const QQmlChangeSet::MoveKey *other) {
+  return new QQmlChangeSet::MoveKey(*other);
+}
+
+//  reads the data member int QQmlChangeSet::MoveKey::moveId
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QQmlChangeSet7MoveKey6moveId(QQmlChangeSet::MoveKey *self) {
+  return self->moveId;
+}
+
+//  writes the data member int QQmlChangeSet::MoveKey::moveId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlChangeSet7MoveKey6moveId(
+    QQmlChangeSet::MoveKey *self,
+    int value) {
+  self->moveId = value;
+}
+
+//  reads the data member int QQmlChangeSet::MoveKey::offset
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QQmlChangeSet7MoveKey6offset(QQmlChangeSet::MoveKey *self) {
+  return self->offset;
+}
+
+//  writes the data member int QQmlChangeSet::MoveKey::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlChangeSet7MoveKey6offset(
+    QQmlChangeSet::MoveKey *self,
+    int value) {
+  self->offset = value;
+}

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -64,7 +66,10 @@ class PlatformInputContext(QPlatformInputContext):
   'eventFilter', 'focusObjectChanged', 'sendEvent', 'sendKeyEvent',
   'inputMethodQuery', 'setInputContext', 'evaluateInputPanelVisible',
   'keyboardRectangleChanged', 'updateInputPanelVisible'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QtVirtualKeyboard::PlatformInputContext that Python can read are
+  attributes, 5 in all: 'm_locale', 'm_inputDirection', 'm_filterEvent',
+  'm_visible', 'm_desktopModeDisabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -167,12 +172,93 @@ class PlatformInputContext(QPlatformInputContext):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtVirtualKeyboard::PlatformInputContext, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_locale = Field()
+  m_inputDirection = Field()
+  m_filterEvent = Field()
+  m_visible = Field()
+  m_desktopModeDisabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_locale.GET
+  def _getM_locale(self) -> QLocale:
+    """
+    Reads Qt's data member 'QLocale
+    QtVirtualKeyboard::PlatformInputContext::m_locale' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QtVirtualKeyboard::PlatformInputContext. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QLocale
+    #      QtVirtualKeyboard::PlatformInputContext::m_locale
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard20PlatformInputContext8m_locale',
+    )
+    from ..QtCore import QLocale
+    return QLocale._cuteInside(address, self)
+
+  @m_inputDirection.GET
+  def _getM_inputDirection(self) -> Qt.LayoutDirection:
+    """
+    Reads Qt's data member 'Qt::LayoutDirection
+    QtVirtualKeyboard::PlatformInputContext::m_inputDirection'.
+    """
+    #  reads the data member Qt::LayoutDirection
+    #      QtVirtualKeyboard::PlatformInputContext::m_inputDirection
+    return Qt.LayoutDirection(self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard20PlatformInputContext16m_inputDirec'
+        'tion',
+    ))
+
+  @m_filterEvent.GET
+  def _getM_filterEvent(self) -> Optional[QEvent]:
+    """
+    Reads Qt's data member 'QEvent *
+    QtVirtualKeyboard::PlatformInputContext::m_filterEvent'.
+    """
+    #  reads the data member QEvent *
+    #      QtVirtualKeyboard::PlatformInputContext::m_filterEvent
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard20PlatformInputContext13m_filterEven'
+        't',
+    )
+    from ..QtCore import QEvent
+    return QEvent._cuteAt(address)
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QtVirtualKeyboard::PlatformInputContext::m_visible'.
+    """
+    #  reads the data member bool
+    #      QtVirtualKeyboard::PlatformInputContext::m_visible
+    return self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard20PlatformInputContext9m_visible',
+    )
+
+  @m_desktopModeDisabled.GET
+  def _getM_desktopModeDisabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QtVirtualKeyboard::PlatformInputContext::m_desktopModeDisabled'.
+    """
+    #  reads the data member bool
+    #      QtVirtualKeyboard::PlatformInputContext::m_desktopModeDisabled
+    return self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard20PlatformInputContext21m_desktopMod'
+        'eDisabled',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -368,6 +454,91 @@ class PlatformInputContext(QPlatformInputContext):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_locale.SET
+  def _setM_locale(self, value: QLocale) -> None:
+    """
+    Writes Qt's data member 'QLocale
+    QtVirtualKeyboard::PlatformInputContext::m_locale'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QLocale
+    if not isinstance(value, QLocale):
+      raise TypeException('m_locale', value, QLocale)
+    #  writes the data member QLocale
+    #      QtVirtualKeyboard::PlatformInputContext::m_locale
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard20PlatformInputContext8m_locale',
+        self._valueOf(value),
+    )
+
+  @m_inputDirection.SET
+  def _setM_inputDirection(self, value: Qt.LayoutDirection) -> None:
+    """
+    Writes Qt's data member 'Qt::LayoutDirection
+    QtVirtualKeyboard::PlatformInputContext::m_inputDirection'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.LayoutDirection):
+      raise TypeException('m_inputDirection', value, Qt.LayoutDirection)
+    #  writes the data member Qt::LayoutDirection
+    #      QtVirtualKeyboard::PlatformInputContext::m_inputDirection
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard20PlatformInputContext16m_inputDirec'
+        'tion',
+        value.value,
+    )
+
+  @m_filterEvent.SET
+  def _setM_filterEvent(self, value: QEvent) -> None:
+    """
+    Writes Qt's data member 'QEvent *
+    QtVirtualKeyboard::PlatformInputContext::m_filterEvent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QEvent
+    if not isinstance(value, (QEvent, NoneType)):
+      raise TypeException('m_filterEvent', value, QEvent, NoneType)
+    #  writes the data member QEvent *
+    #      QtVirtualKeyboard::PlatformInputContext::m_filterEvent
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard20PlatformInputContext13m_filterEven'
+        't',
+        self._addressOf(value),
+    )
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QtVirtualKeyboard::PlatformInputContext::m_visible'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool
+    #      QtVirtualKeyboard::PlatformInputContext::m_visible
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard20PlatformInputContext9m_visible',
+        value,
+    )
+
+  @m_desktopModeDisabled.SET
+  def _setM_desktopModeDisabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QtVirtualKeyboard::PlatformInputContext::m_desktopModeDisabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_desktopModeDisabled', value, bool)
+    #  writes the data member bool
+    #      QtVirtualKeyboard::PlatformInputContext::m_desktopModeDisabled
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard20PlatformInputContext21m_desktopMod'
+        'eDisabled',
+        value,
+    )
 
   @overload(QLocale)
   def setLocale(self, locale: QLocale) -> None:

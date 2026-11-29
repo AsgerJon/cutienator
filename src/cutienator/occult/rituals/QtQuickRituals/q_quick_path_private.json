@@ -29,6 +29,62 @@
     ],
     "ritual_ZN17QQuickPathPrivate18disablePathElementEP17QQuickPathElement": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickPathPrivate5_path": ["address", "address"],
+    "ritual_set_17QQuickPathPrivate5_path": ["nothing", "address", "address"],
+    "ritual_get_17QQuickPathPrivate13_pathElements": ["address", "address"],
+    "ritual_set_17QQuickPathPrivate13_pathElements": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickPathPrivate11_pointCache": ["address", "address"],
+    "ritual_set_17QQuickPathPrivate11_pointCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickPathPrivate11_attributes": ["address", "address"],
+    "ritual_set_17QQuickPathPrivate11_attributes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickPathPrivate11_pathCurves": ["address", "address"],
+    "ritual_set_17QQuickPathPrivate11_pathCurves": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickPathPrivate10_pathTexts": ["address", "address"],
+    "ritual_set_17QQuickPathPrivate10_pathTexts": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickPathPrivate7prevBez": ["address", "address"],
+    "ritual_set_17QQuickPathPrivate7prevBez": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickPathPrivate10pathLength": ["double", "address"],
+    "ritual_set_17QQuickPathPrivate10pathLength": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickPathPrivate5scale": ["address", "address"],
+    "ritual_set_17QQuickPathPrivate5scale": ["nothing", "address", "address"],
+    "ritual_get_17QQuickPathPrivate6closed": ["bool", "address"],
+    "ritual_set_17QQuickPathPrivate6closed": ["nothing", "address", "bool"],
+    "ritual_get_17QQuickPathPrivate17componentComplete": ["bool", "address"],
+    "ritual_set_17QQuickPathPrivate17componentComplete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickPathPrivate11isShapePath": ["bool", "address"],
+    "ritual_set_17QQuickPathPrivate11isShapePath": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickPathPrivate8simplify": ["bool", "address"],
+    "ritual_set_17QQuickPathPrivate8simplify": ["nothing", "address", "bool"],
+    "ritual_get_17QQuickPathPrivate14processPending": ["bool", "address"],
+    "ritual_set_17QQuickPathPrivate14processPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickPathPrivate12asynchronous": ["bool", "address"],
+    "ritual_set_17QQuickPathPrivate12asynchronous": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickPathPrivate13useCustomPath": ["bool", "address"],
+    "ritual_set_17QQuickPathPrivate13useCustomPath": [
+      "nothing", "address", "bool"
     ]
   }
 }

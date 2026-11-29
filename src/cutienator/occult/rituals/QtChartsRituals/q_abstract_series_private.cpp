@@ -509,3 +509,148 @@ void ritual_own_ZN22QAbstractSeriesPrivate12setPresenterEP14ChartPresenter(
     ChartPresenter *presenter) {
   self->QAbstractSeriesPrivate::setPresenter(presenter);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCharts/qabstractaxis.h>
+
+//  reads the data member QAbstractSeries * QAbstractSeriesPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QAbstractSeries *ritual_get_22QAbstractSeriesPrivate5q_ptr(
+    QAbstractSeriesPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QAbstractSeries * QAbstractSeriesPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSeriesPrivate5q_ptr(
+    QAbstractSeriesPrivate *self,
+    QAbstractSeries *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QChart * QAbstractSeriesPrivate::m_chart
+extern "C" Q_DECL_EXPORT
+QChart *ritual_get_22QAbstractSeriesPrivate7m_chart(
+    QAbstractSeriesPrivate *self) {
+  return self->m_chart;
+}
+
+//  writes the data member QChart * QAbstractSeriesPrivate::m_chart
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSeriesPrivate7m_chart(
+    QAbstractSeriesPrivate *self,
+    QChart *value) {
+  self->m_chart = value;
+}
+
+//  reads the data member QList<QAbstractAxis *>
+//      QAbstractSeriesPrivate::m_axes
+extern "C" Q_DECL_EXPORT
+QList<QAbstractAxis *> *ritual_get_22QAbstractSeriesPrivate6m_axes(
+    QAbstractSeriesPrivate *self) {
+  return &self->m_axes;
+}
+
+//  writes the data member QList<QAbstractAxis *>
+//      QAbstractSeriesPrivate::m_axes
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSeriesPrivate6m_axes(
+    QAbstractSeriesPrivate *self,
+    const QList<QAbstractAxis *> *value) {
+  self->m_axes = *value;
+}
+
+//  reads the data member QString QAbstractSeriesPrivate::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractSeriesPrivate6m_name(
+    QAbstractSeriesPrivate *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QAbstractSeriesPrivate::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSeriesPrivate6m_name(
+    QAbstractSeriesPrivate *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member bool QAbstractSeriesPrivate::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractSeriesPrivate9m_visible(
+    QAbstractSeriesPrivate *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool QAbstractSeriesPrivate::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSeriesPrivate9m_visible(
+    QAbstractSeriesPrivate *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member qreal QAbstractSeriesPrivate::m_opacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QAbstractSeriesPrivate9m_opacity(
+    QAbstractSeriesPrivate *self) {
+  return self->m_opacity;
+}
+
+//  writes the data member qreal QAbstractSeriesPrivate::m_opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSeriesPrivate9m_opacity(
+    QAbstractSeriesPrivate *self,
+    qreal value) {
+  self->m_opacity = value;
+}
+
+//  reads the data member ChartPresenter *
+//      QAbstractSeriesPrivate::m_presenter
+extern "C" Q_DECL_EXPORT
+ChartPresenter *ritual_get_22QAbstractSeriesPrivate11m_presenter(
+    QAbstractSeriesPrivate *self) {
+  return self->m_presenter;
+}
+
+//  writes the data member ChartPresenter *
+//      QAbstractSeriesPrivate::m_presenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSeriesPrivate11m_presenter(
+    QAbstractSeriesPrivate *self,
+    ChartPresenter *value) {
+  self->m_presenter = value;
+}
+
+//  reads the data member bool QAbstractSeriesPrivate::m_useOpenGL
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractSeriesPrivate11m_useOpenGL(
+    QAbstractSeriesPrivate *self) {
+  return self->m_useOpenGL;
+}
+
+//  writes the data member bool QAbstractSeriesPrivate::m_useOpenGL
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSeriesPrivate11m_useOpenGL(
+    QAbstractSeriesPrivate *self,
+    bool value) {
+  self->m_useOpenGL = value;
+}
+
+//  reads the data member bool QAbstractSeriesPrivate::m_blockOpenGL
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractSeriesPrivate13m_blockOpenGL(
+    QAbstractSeriesPrivate *self) {
+  return self->m_blockOpenGL;
+}
+
+//  writes the data member bool QAbstractSeriesPrivate::m_blockOpenGL
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSeriesPrivate13m_blockOpenGL(
+    QAbstractSeriesPrivate *self,
+    bool value) {
+  self->m_blockOpenGL = value;
+}

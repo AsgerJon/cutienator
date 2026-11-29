@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -49,8 +52,10 @@ class CacheData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's CacheData that has a ritual and that Python can call
   so far, 4 names in all: 'ensureChildren', 'insertChildren',
-  'removeChildren', 'clear'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'removeChildren', 'clear'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's CacheData that Python can read are
+  attributes, 6 in all: 'replicaModel', 'parent', 'cachedRowEntry',
+  'hasChildren', 'columnCount', 'rowCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +97,17 @@ class CacheData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's CacheData, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  replicaModel = Field()
+  parent = Field()
+  cachedRowEntry = Field()
+  hasChildren = Field()
+  columnCount = Field()
+  rowCount = Field()
 
   #  Virtual Variables
 
@@ -99,9 +115,151 @@ class CacheData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @replicaModel.GET
+  def _getReplicaModel(
+      self,
+  ) -> Optional[QAbstractItemModelReplicaImplementation]:
+    """
+    Reads Qt's data member 'QAbstractItemModelReplicaImplementation *
+    CacheData::replicaModel'.
+    """
+    #  reads the data member QAbstractItemModelReplicaImplementation *
+    #      CacheData::replicaModel
+    address = self.uglySide.call('ritual_get_9CacheData12replicaModel')
+    from . import QAbstractItemModelReplicaImplementation
+    return QAbstractItemModelReplicaImplementation._cuteAt(address)
+
+  @parent.GET
+  def _getParent(self) -> Optional[CacheData]:
+    """
+    Reads Qt's data member 'CacheData * CacheData::parent'.
+    """
+    #  reads the data member CacheData * CacheData::parent
+    address = self.uglySide.call('ritual_get_9CacheData6parent')
+    return CacheData._cuteAt(address)
+
+  @cachedRowEntry.GET
+  def _getCachedRowEntry(self) -> QList[CacheEntry]:
+    """
+    Reads Qt's data member 'CachedRowEntry CacheData::cachedRowEntry' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CacheData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member CachedRowEntry CacheData::cachedRowEntry
+    address = self.uglySide.call('ritual_get_9CacheData14cachedRowEntry')
+    from . import CacheEntry
+    return QList[CacheEntry]._cuteInside(address, self)
+
+  @hasChildren.GET
+  def _getHasChildren(self) -> bool:
+    """
+    Reads Qt's data member 'bool CacheData::hasChildren'.
+    """
+    #  reads the data member bool CacheData::hasChildren
+    return self.uglySide.call('ritual_get_9CacheData11hasChildren')
+
+  @columnCount.GET
+  def _getColumnCount(self) -> int:
+    """
+    Reads Qt's data member 'int CacheData::columnCount'.
+    """
+    #  reads the data member int CacheData::columnCount
+    return self.uglySide.call('ritual_get_9CacheData11columnCount')
+
+  @rowCount.GET
+  def _getRowCount(self) -> int:
+    """
+    Reads Qt's data member 'int CacheData::rowCount'.
+    """
+    #  reads the data member int CacheData::rowCount
+    return self.uglySide.call('ritual_get_9CacheData8rowCount')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @replicaModel.SET
+  def _setReplicaModel(
+      self,
+      value: QAbstractItemModelReplicaImplementation,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemModelReplicaImplementation *
+    CacheData::replicaModel'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QAbstractItemModelReplicaImplementation
+    if not isinstance(value, (QAbstractItemModelReplicaImplementation, NoneType)):
+      raise TypeException(
+          'replicaModel', value, QAbstractItemModelReplicaImplementation, NoneType)
+    #  writes the data member QAbstractItemModelReplicaImplementation *
+    #      CacheData::replicaModel
+    self.uglySide.call(
+        'ritual_set_9CacheData12replicaModel', self._addressOf(value),
+    )
+
+  @parent.SET
+  def _setParent(self, value: CacheData) -> None:
+    """
+    Writes Qt's data member 'CacheData * CacheData::parent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (CacheData, NoneType)):
+      raise TypeException('parent', value, CacheData, NoneType)
+    #  writes the data member CacheData * CacheData::parent
+    self.uglySide.call(
+        'ritual_set_9CacheData6parent', self._addressOf(value),
+    )
+
+  @cachedRowEntry.SET
+  def _setCachedRowEntry(self, value: QList[CacheEntry]) -> None:
+    """
+    Writes Qt's data member 'CachedRowEntry CacheData::cachedRowEntry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import CacheEntry
+    if isinstance(value, (list, tuple)):
+      value = QList[CacheEntry](value)
+    if not isinstance(value, QList[CacheEntry]):
+      raise TypeException('cachedRowEntry', value, QList[CacheEntry])
+    #  writes the data member CachedRowEntry CacheData::cachedRowEntry
+    self.uglySide.call(
+        'ritual_set_9CacheData14cachedRowEntry', self._valueOf(value),
+    )
+
+  @hasChildren.SET
+  def _setHasChildren(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CacheData::hasChildren'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasChildren', value, bool)
+    #  writes the data member bool CacheData::hasChildren
+    self.uglySide.call('ritual_set_9CacheData11hasChildren', value)
+
+  @columnCount.SET
+  def _setColumnCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int CacheData::columnCount'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('columnCount', value, int)
+    #  writes the data member int CacheData::columnCount
+    self.uglySide.call('ritual_set_9CacheData11columnCount', value)
+
+  @rowCount.SET
+  def _setRowCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int CacheData::rowCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('rowCount', value, int)
+    #  writes the data member int CacheData::rowCount
+    self.uglySide.call('ritual_set_9CacheData8rowCount', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +268,17 @@ class CacheData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> CacheData:
+    """
+    Gives a new CacheData made by Qt's copy constructor: a C++ CacheData of
+    its own, which Python owns, holding what this one holds.
+    """
+    return CacheData(self)
+
+  def __deepcopy__(self, memo: dict) -> CacheData:
+    """As '__copy__': C++ copies a CacheData whole."""
+    return CacheData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +319,26 @@ class CacheData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9CacheDataC1EP39QAbstractItemModelReplicaImplementationPS'
         '_',
         self._addressOf(model), self._addressOf(parentItem),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CacheData) -> None:
+    """
+    Notes what was given, for Qt's 'CacheData::CacheData(const CacheData
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/cachedata.html#CacheData
+
+    Parameters
+    ----------
+
+    other : CacheData
+      Passed on as a value: Qt reads the C++ CacheData, which stays Python's
+      own.
+    """
+    #  CacheData::CacheData(const CacheData &other)
+    self._noteCreation(CacheData, lambda: Rituals.call(
+        'ritual_ZN9CacheDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -842,3 +842,50 @@ bool ritual_take_ThemeManager(
     void *call) {
   return static_cast<CuteThemeManager *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Q3DTheme * ThemeManager::m_activeTheme
+extern "C" Q_DECL_EXPORT
+Q3DTheme *ritual_get_12ThemeManager13m_activeTheme(ThemeManager *self) {
+  return self->m_activeTheme;
+}
+
+//  writes the data member Q3DTheme * ThemeManager::m_activeTheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ThemeManager13m_activeTheme(
+    ThemeManager *self,
+    Q3DTheme *value) {
+  self->m_activeTheme = value;
+}
+
+//  reads the data member QList<Q3DTheme *> ThemeManager::m_themes
+extern "C" Q_DECL_EXPORT
+QList<Q3DTheme *> *ritual_get_12ThemeManager8m_themes(ThemeManager *self) {
+  return &self->m_themes;
+}
+
+//  writes the data member QList<Q3DTheme *> ThemeManager::m_themes
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ThemeManager8m_themes(
+    ThemeManager *self,
+    const QList<Q3DTheme *> *value) {
+  self->m_themes = *value;
+}
+
+//  reads the data member Abstract3DController * ThemeManager::m_controller
+extern "C" Q_DECL_EXPORT
+Abstract3DController *ritual_get_12ThemeManager12m_controller(
+    ThemeManager *self) {
+  return self->m_controller;
+}
+
+//  writes the data member Abstract3DController * ThemeManager::m_controller
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ThemeManager12m_controller(
+    ThemeManager *self,
+    Abstract3DController *value) {
+  self->m_controller = value;
+}

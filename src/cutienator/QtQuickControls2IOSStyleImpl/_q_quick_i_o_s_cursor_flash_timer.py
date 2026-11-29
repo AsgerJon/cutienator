@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 
@@ -46,7 +48,9 @@ class QQuickIOSCursorFlashTimer(CuteMixin, metaclass=MetaCute):
   'cursorPosition', 'running', 'start', 'stop', 'timerEvent',
   'visibleChanged', 'cursorPositionChanged', 'runningChanged'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QQuickIOSCursorFlashTimer that Python
+  can read are attributes, 4 in all: 'm_visible', 'm_cursorPosition',
+  'm_timer', 'm_running'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +104,61 @@ class QQuickIOSCursorFlashTimer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickIOSCursorFlashTimer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_visible = Field()
+  m_cursorPosition = Field()
+  m_timer = Field()
+  m_running = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickIOSCursorFlashTimer::m_visible'.
+    """
+    #  reads the data member bool QQuickIOSCursorFlashTimer::m_visible
+    return self.uglySide.call(
+        'ritual_get_25QQuickIOSCursorFlashTimer9m_visible',
+    )
+
+  @m_cursorPosition.GET
+  def _getM_cursorPosition(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickIOSCursorFlashTimer::m_cursorPosition'.
+    """
+    #  reads the data member int QQuickIOSCursorFlashTimer::m_cursorPosition
+    return self.uglySide.call(
+        'ritual_get_25QQuickIOSCursorFlashTimer16m_cursorPosition',
+    )
+
+  @m_timer.GET
+  def _getM_timer(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickIOSCursorFlashTimer::m_timer'.
+    """
+    #  reads the data member int QQuickIOSCursorFlashTimer::m_timer
+    return self.uglySide.call(
+        'ritual_get_25QQuickIOSCursorFlashTimer7m_timer',
+    )
+
+  @m_running.GET
+  def _getM_running(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickIOSCursorFlashTimer::m_running'.
+    """
+    #  reads the data member bool QQuickIOSCursorFlashTimer::m_running
+    return self.uglySide.call(
+        'ritual_get_25QQuickIOSCursorFlashTimer9m_running',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -168,6 +221,59 @@ class QQuickIOSCursorFlashTimer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickIOSCursorFlashTimer::m_visible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool QQuickIOSCursorFlashTimer::m_visible
+    self.uglySide.call(
+        'ritual_set_25QQuickIOSCursorFlashTimer9m_visible', value,
+    )
+
+  @m_cursorPosition.SET
+  def _setM_cursorPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickIOSCursorFlashTimer::m_cursorPosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cursorPosition', value, int)
+    #  writes the data member int QQuickIOSCursorFlashTimer::m_cursorPosition
+    self.uglySide.call(
+        'ritual_set_25QQuickIOSCursorFlashTimer16m_cursorPosition', value,
+    )
+
+  @m_timer.SET
+  def _setM_timer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickIOSCursorFlashTimer::m_timer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_timer', value, int)
+    #  writes the data member int QQuickIOSCursorFlashTimer::m_timer
+    self.uglySide.call(
+        'ritual_set_25QQuickIOSCursorFlashTimer7m_timer', value,
+    )
+
+  @m_running.SET
+  def _setM_running(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickIOSCursorFlashTimer::m_running'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_running', value, bool)
+    #  writes the data member bool QQuickIOSCursorFlashTimer::m_running
+    self.uglySide.call(
+        'ritual_set_25QQuickIOSCursorFlashTimer9m_running', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

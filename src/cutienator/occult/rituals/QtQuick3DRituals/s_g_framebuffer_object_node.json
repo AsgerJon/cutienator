@@ -12,6 +12,36 @@
     "ritual_ZNK23SGFramebufferObjectNode7textureEv": ["address", "address"],
     "ritual_cast_SGFramebufferObjectNode_QSGSimpleTextureNode": [
       "address", "address"
+    ],
+    "ritual_get_23SGFramebufferObjectNode6window": ["address", "address"],
+    "ritual_set_23SGFramebufferObjectNode6window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23SGFramebufferObjectNode8renderer": ["address", "address"],
+    "ritual_set_23SGFramebufferObjectNode8renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23SGFramebufferObjectNode8quickFbo": ["address", "address"],
+    "ritual_set_23SGFramebufferObjectNode8quickFbo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23SGFramebufferObjectNode13renderPending": [
+      "bool", "address"
+    ],
+    "ritual_set_23SGFramebufferObjectNode13renderPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23SGFramebufferObjectNode17invalidatePending": [
+      "bool", "address"
+    ],
+    "ritual_set_23SGFramebufferObjectNode17invalidatePending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23SGFramebufferObjectNode16devicePixelRatio": [
+      "double", "address"
+    ],
+    "ritual_set_23SGFramebufferObjectNode16devicePixelRatio": [
+      "nothing", "address", "double"
     ]
   }
 }

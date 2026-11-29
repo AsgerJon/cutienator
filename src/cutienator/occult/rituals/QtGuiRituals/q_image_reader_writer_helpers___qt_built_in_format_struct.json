@@ -7,6 +7,12 @@
   "sigils": {
     "ritual_ZN25QImageReaderWriterHelpers23_qt_BuiltInFormatStructD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QImageReaderWriterHelpers23_qt_BuiltInFormatStructC1Ev": [
+      "address"
+    ],
+    "ritual_ZN25QImageReaderWriterHelpers23_qt_BuiltInFormatStructC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

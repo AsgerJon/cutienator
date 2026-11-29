@@ -132,3 +132,224 @@ void ritual_ZN28QSSGRenderSkyMaterialManager19clearPrefilterCacheEv(
     QSSGRenderSkyMaterialManager *self) {
   self->clearPrefilterCache();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderimagetexture_p.h>
+#include <QtCore/qsize.h>
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member const QSSGRenderContextInterface &
+//      QSSGRenderSkyMaterialManager::m_context
+extern "C" Q_DECL_EXPORT
+const QSSGRenderContextInterface *ritual_get_28QSSGRenderSkyMaterialManager9m_context(
+    QSSGRenderSkyMaterialManager *self) {
+  return &(self->m_context);
+}
+
+//  reads the data member QSSGRenderImageTexture
+//      QSSGRenderSkyMaterialManager::m_skyIblTexture
+extern "C" Q_DECL_EXPORT
+QSSGRenderImageTexture *ritual_get_28QSSGRenderSkyMaterialManager15m_skyIblTexture(
+    QSSGRenderSkyMaterialManager *self) {
+  return &self->m_skyIblTexture;
+}
+
+//  writes the data member QSSGRenderImageTexture
+//      QSSGRenderSkyMaterialManager::m_skyIblTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderSkyMaterialManager15m_skyIblTexture(
+    QSSGRenderSkyMaterialManager *self,
+    const QSSGRenderImageTexture *value) {
+  self->m_skyIblTexture = *value;
+}
+
+//  reads the data member QRhiTexture *
+//      QSSGRenderSkyMaterialManager::m_envCubeMap
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_28QSSGRenderSkyMaterialManager12m_envCubeMap(
+    QSSGRenderSkyMaterialManager *self) {
+  return self->m_envCubeMap;
+}
+
+//  writes the data member QRhiTexture *
+//      QSSGRenderSkyMaterialManager::m_envCubeMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderSkyMaterialManager12m_envCubeMap(
+    QSSGRenderSkyMaterialManager *self,
+    QRhiTexture *value) {
+  self->m_envCubeMap = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QSSGRenderSkyMaterialManager::m_prefilteredCubeMap
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_28QSSGRenderSkyMaterialManager20m_prefilteredCubeMap(
+    QSSGRenderSkyMaterialManager *self) {
+  return self->m_prefilteredCubeMap;
+}
+
+//  writes the data member QRhiTexture *
+//      QSSGRenderSkyMaterialManager::m_prefilteredCubeMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderSkyMaterialManager20m_prefilteredCubeMap(
+    QSSGRenderSkyMaterialManager *self,
+    QRhiTexture *value) {
+  self->m_prefilteredCubeMap = value;
+}
+
+//  reads the data member QSize QSSGRenderSkyMaterialManager::m_cubeMapSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_28QSSGRenderSkyMaterialManager13m_cubeMapSize(
+    QSSGRenderSkyMaterialManager *self) {
+  return &self->m_cubeMapSize;
+}
+
+//  writes the data member QSize QSSGRenderSkyMaterialManager::m_cubeMapSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderSkyMaterialManager13m_cubeMapSize(
+    QSSGRenderSkyMaterialManager *self,
+    const QSize *value) {
+  self->m_cubeMapSize = *value;
+}
+
+//  reads the data member int
+//      QSSGRenderSkyMaterialManager::m_prefilteredMipCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QSSGRenderSkyMaterialManager21m_prefilteredMipCount(
+    QSSGRenderSkyMaterialManager *self) {
+  return self->m_prefilteredMipCount;
+}
+
+//  writes the data member int
+//      QSSGRenderSkyMaterialManager::m_prefilteredMipCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderSkyMaterialManager21m_prefilteredMipCount(
+    QSSGRenderSkyMaterialManager *self,
+    int value) {
+  self->m_prefilteredMipCount = value;
+}
+
+//  reads the data member QList<QRhiTexture *>
+//      QSSGRenderSkyMaterialManager::m_prefilterAccumulators
+extern "C" Q_DECL_EXPORT
+QList<QRhiTexture *> *ritual_get_28QSSGRenderSkyMaterialManager23m_prefilterAccumulators(
+    QSSGRenderSkyMaterialManager *self) {
+  return &self->m_prefilterAccumulators;
+}
+
+//  writes the data member QList<QRhiTexture *>
+//      QSSGRenderSkyMaterialManager::m_prefilterAccumulators
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderSkyMaterialManager23m_prefilterAccumulators(
+    QSSGRenderSkyMaterialManager *self,
+    const QList<QRhiTexture *> *value) {
+  self->m_prefilterAccumulators = *value;
+}
+
+//  reads the data member bool
+//      QSSGRenderSkyMaterialManager::m_finalizeIblPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QSSGRenderSkyMaterialManager20m_finalizeIblPending(
+    QSSGRenderSkyMaterialManager *self) {
+  return self->m_finalizeIblPending;
+}
+
+//  writes the data member bool
+//      QSSGRenderSkyMaterialManager::m_finalizeIblPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderSkyMaterialManager20m_finalizeIblPending(
+    QSSGRenderSkyMaterialManager *self,
+    bool value) {
+  self->m_finalizeIblPending = value;
+}
+
+//  reads the data member int
+//      QSSGRenderSkyMaterialManager::m_accumulatedSamples
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QSSGRenderSkyMaterialManager20m_accumulatedSamples(
+    QSSGRenderSkyMaterialManager *self) {
+  return self->m_accumulatedSamples;
+}
+
+//  writes the data member int
+//      QSSGRenderSkyMaterialManager::m_accumulatedSamples
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderSkyMaterialManager20m_accumulatedSamples(
+    QSSGRenderSkyMaterialManager *self,
+    int value) {
+  self->m_accumulatedSamples = value;
+}
+
+//  reads the data member int
+//      QSSGRenderSkyMaterialManager::m_accumIblSampleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QSSGRenderSkyMaterialManager21m_accumIblSampleCount(
+    QSSGRenderSkyMaterialManager *self) {
+  return self->m_accumIblSampleCount;
+}
+
+//  writes the data member int
+//      QSSGRenderSkyMaterialManager::m_accumIblSampleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderSkyMaterialManager21m_accumIblSampleCount(
+    QSSGRenderSkyMaterialManager *self,
+    int value) {
+  self->m_accumIblSampleCount = value;
+}
+
+//  reads the data member bool
+//      QSSGRenderSkyMaterialManager::m_haveConvergedResult
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QSSGRenderSkyMaterialManager21m_haveConvergedResult(
+    QSSGRenderSkyMaterialManager *self) {
+  return self->m_haveConvergedResult;
+}
+
+//  writes the data member bool
+//      QSSGRenderSkyMaterialManager::m_haveConvergedResult
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderSkyMaterialManager21m_haveConvergedResult(
+    QSSGRenderSkyMaterialManager *self,
+    bool value) {
+  self->m_haveConvergedResult = value;
+}
+
+//  reads the data member bool
+//      QSSGRenderSkyMaterialManager::m_envTailMipsInitialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QSSGRenderSkyMaterialManager24m_envTailMipsInitialized(
+    QSSGRenderSkyMaterialManager *self) {
+  return self->m_envTailMipsInitialized;
+}
+
+//  writes the data member bool
+//      QSSGRenderSkyMaterialManager::m_envTailMipsInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderSkyMaterialManager24m_envTailMipsInitialized(
+    QSSGRenderSkyMaterialManager *self,
+    bool value) {
+  self->m_envTailMipsInitialized = value;
+}
+
+//  reads the data member bool
+//      QSSGRenderSkyMaterialManager::m_prefilteredTailMipsInitialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QSSGRenderSkyMaterialManager32m_prefilteredTailMipsInitialized(
+    QSSGRenderSkyMaterialManager *self) {
+  return self->m_prefilteredTailMipsInitialized;
+}
+
+//  writes the data member bool
+//      QSSGRenderSkyMaterialManager::m_prefilteredTailMipsInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderSkyMaterialManager32m_prefilteredTailMipsInitialized(
+    QSSGRenderSkyMaterialManager *self,
+    bool value) {
+  self->m_prefilteredTailMipsInitialized = value;
+}

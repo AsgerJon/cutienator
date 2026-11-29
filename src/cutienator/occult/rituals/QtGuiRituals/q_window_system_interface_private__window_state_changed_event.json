@@ -10,6 +10,21 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate23WindowStateChangedEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate23WindowStateChangedEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate23WindowStateChangedEvent8newState": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate23WindowStateChangedEvent8newState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate23WindowStateChangedEvent8oldState": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate23WindowStateChangedEvent8oldState": [
+      "nothing", "address", "int"
     ]
   }
 }

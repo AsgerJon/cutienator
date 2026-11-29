@@ -14,18 +14,20 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QAbstractItemModel, QHash
+from ..QtCore import Qt, QAbstractItemModel, QHash, QList
 from . import QtRemoteObjects
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QItemSelectionModel, QMetaObject
   from ..QtCore import QModelIndex, QModelRoleDataSpan, QVariant
+  from . import QAbstractItemModelReplicaImplementation
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractItemModelReplicaImplementation = WAIT['QAbstractItemModelReplicaImplementation']
   QModelIndex = WAIT['QModelIndex']
   QModelRoleDataSpan = WAIT['QModelRoleDataSpan']
   QVariant = WAIT['QVariant']
@@ -48,12 +50,12 @@ class QAbstractItemModelReplica(QAbstractItemModel):
   -----------
 
   Every function of Qt's QAbstractItemModelReplica that has a ritual and that
-  Python can call so far, 19 names in all: 'metaObject', 'tr',
+  Python can call so far, 20 names in all: 'metaObject', 'tr',
   'selectionModel', 'data', 'multiData', 'setData', 'parent', 'index',
   'hasChildren', 'rowCount', 'columnCount', 'headerData', 'flags',
-  'roleNames', 'isInitialized', 'hasData', 'rootCacheSize',
-  'setRootCacheSize', 'initialized'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'availableRoles', 'roleNames', 'isInitialized', 'hasData', 'rootCacheSize',
+  'setRootCacheSize', 'initialized'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,12 +66,6 @@ class QAbstractItemModelReplica(QAbstractItemModel):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractItemModelReplica::~QAbstractItemModelReplica()': the
     destructor: Python never removes a C++ QAbstractItemModelReplica.
-  - Qt's 'QList<int> QAbstractItemModelReplica::availableRoles() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QAbstractItemModelReplica::QAbstractItemModelReplica(
-    QAbstractItemModelReplicaImplementation *rep,
-    QtRemoteObjects::InitialAction action, const QList<int> &rolesHint)':
-    names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -90,9 +86,6 @@ class QAbstractItemModelReplica(QAbstractItemModel):
   - Qt tells when it has removed the C++ QAbstractItemModelReplica. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractItemModelReplica that has no cute function
-    yet, '__init__', 'availableRoles', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -495,6 +488,26 @@ class QAbstractItemModelReplica(QAbstractItemModel):
           'ritual_own_ZNK25QAbstractItemModelReplica5flagsERK11QModelIndex')
     return Qt.ItemFlags(self.uglySide.call(ritual, self._valueOf(index)))
 
+  def availableRoles(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QAbstractItemModelReplica::availableRoles()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodelreplica.html#availableRoles
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QAbstractItemModelReplica::availableRoles() const
+    address = self.uglySide.call(
+        'ritual_ZNK25QAbstractItemModelReplica14availableRolesEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   def roleNames(self) -> QHash[int, QByteArray]:
     """
     Calls Qt's 'QHash<int, QByteArray> QAbstractItemModelReplica::roleNames()
@@ -645,21 +658,51 @@ class QAbstractItemModelReplica(QAbstractItemModel):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(
+      QAbstractItemModelReplicaImplementation, QtRemoteObjects.InitialAction,
+      QList[int],
+  )
+  @overload(NoneType, QtRemoteObjects.InitialAction, QList[int])
+  def __init__(
+      self,
+      rep: Optional[QAbstractItemModelReplicaImplementation],
+      action: QtRemoteObjects.InitialAction,
+      rolesHint: QList[int],
+  ) -> None:
     """
-    Qt's 'QAbstractItemModelReplica::QAbstractItemModelReplica(
+    Notes what was given, for Qt's
+    'QAbstractItemModelReplica::QAbstractItemModelReplica(
     QAbstractItemModelReplicaImplementation *rep,
-    QtRemoteObjects::InitialAction action, const QList<int> &rolesHint)':
-    names 'QList<int>', which has no cute class yet.
+    QtRemoteObjects::InitialAction action, const QList<int> &rolesHint)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodelreplica.html
+
+    Parameters
+    ----------
+
+    rep : Optional[QAbstractItemModelReplicaImplementation]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    action : QtRemoteObjects.InitialAction
+      Passed on as its number.
+
+    rolesHint : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    raise NotImplementedError(
-        "'QAbstractItemModelReplica.__init__' has no cute function yet. "
-        "Qt's "
-        "'QAbstractItemModelReplica::QAbstractItemModelReplica(QAbstractItem"
-        "ModelReplicaImplementation *rep, QtRemoteObjects::InitialAction "
-        "action, const QList<int> &rolesHint)': names 'QList<int>', which "
-        "has no cute class yet.")
+    #  QAbstractItemModelReplica::QAbstractItemModelReplica(
+    #      QAbstractItemModelReplicaImplementation *rep,
+    #      QtRemoteObjects::InitialAction action, const QList<int>
+    #      &rolesHint)
+    self._noteCreation(QAbstractItemModelReplica, lambda: Rituals.call(
+        'ritual_ZN25QAbstractItemModelReplicaC1EP39QAbstractItemModelReplic'
+        'aImplementationN15QtRemoteObjects13InitialActionERK5QListIiE',
+        self._addressOf(rep), action.value, self._valueOf(rolesHint),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -727,14 +770,3 @@ class QAbstractItemModelReplica(QAbstractItemModel):
     """
     #  void QAbstractItemModelReplica::initialized()
     self.uglySide.call('ritual_ZN25QAbstractItemModelReplica11initializedEv')
-
-  @staticmethod
-  def availableRoles(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QAbstractItemModelReplica::availableRoles() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemModelReplica.availableRoles' has no cute function "
-        "yet. Qt's 'QList<int> QAbstractItemModelReplica::availableRoles() "
-        "const': gives a type Python has no way to take yet.")

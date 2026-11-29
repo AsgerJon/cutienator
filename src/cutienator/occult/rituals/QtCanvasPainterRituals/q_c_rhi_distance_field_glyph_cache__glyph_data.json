@@ -7,6 +7,40 @@
   "sigils": {
     "ritual_ZN28QCRhiDistanceFieldGlyphCache9GlyphDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN28QCRhiDistanceFieldGlyphCache9GlyphDataC1Ev": ["address"],
+    "ritual_ZN28QCRhiDistanceFieldGlyphCache9GlyphDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache9GlyphData7texture": [
+      "address", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache9GlyphData7texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache9GlyphData8texCoord": [
+      "address", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache9GlyphData8texCoord": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache9GlyphData12boundingRect": [
+      "address", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache9GlyphData12boundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache9GlyphData4path": [
+      "address", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache9GlyphData4path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache9GlyphData3ref": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache9GlyphData3ref": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

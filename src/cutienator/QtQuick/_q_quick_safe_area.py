@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -59,7 +61,10 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
   'updateSafeAreasRecursively', 'marginsChanged', 'additionalMarginsChanged',
   'windowChanged', 'updateSafeArea', 'itemTransformChanged',
   'itemGeometryChanged', 'addSourceItem', 'removeSourceItem'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickSafeArea that Python can read are attributes, 4 in all:
+  'm_safeAreaMargins', 'm_additionalMargins', 'emittingMarginsUpdate',
+  'detectedPossibleBindingLoop'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -238,12 +243,72 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickSafeArea, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_safeAreaMargins = Field()
+  m_additionalMargins = Field()
+  emittingMarginsUpdate = Field()
+  detectedPossibleBindingLoop = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_safeAreaMargins.GET
+  def _getM_safeAreaMargins(self) -> QMarginsF:
+    """
+    Reads Qt's data member 'QMarginsF QQuickSafeArea::m_safeAreaMargins' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickSafeArea. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QMarginsF QQuickSafeArea::m_safeAreaMargins
+    address = self.uglySide.call(
+        'ritual_get_14QQuickSafeArea17m_safeAreaMargins',
+    )
+    from ..QtCore import QMarginsF
+    return QMarginsF._cuteInside(address, self)
+
+  @m_additionalMargins.GET
+  def _getM_additionalMargins(self) -> QMarginsF:
+    """
+    Reads Qt's data member 'QMarginsF QQuickSafeArea::m_additionalMargins' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickSafeArea. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QMarginsF QQuickSafeArea::m_additionalMargins
+    address = self.uglySide.call(
+        'ritual_get_14QQuickSafeArea19m_additionalMargins',
+    )
+    from ..QtCore import QMarginsF
+    return QMarginsF._cuteInside(address, self)
+
+  @emittingMarginsUpdate.GET
+  def _getEmittingMarginsUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickSafeArea::emittingMarginsUpdate'.
+    """
+    #  reads the data member bool QQuickSafeArea::emittingMarginsUpdate
+    return self.uglySide.call(
+        'ritual_get_14QQuickSafeArea21emittingMarginsUpdate',
+    )
+
+  @detectedPossibleBindingLoop.GET
+  def _getDetectedPossibleBindingLoop(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickSafeArea::detectedPossibleBindingLoop'.
+    """
+    #  reads the data member bool QQuickSafeArea::detectedPossibleBindingLoop
+    return self.uglySide.call(
+        'ritual_get_14QQuickSafeArea27detectedPossibleBindingLoop',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -303,6 +368,64 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_safeAreaMargins.SET
+  def _setM_safeAreaMargins(self, value: QMarginsF) -> None:
+    """
+    Writes Qt's data member 'QMarginsF QQuickSafeArea::m_safeAreaMargins'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMarginsF
+    if not isinstance(value, QMarginsF):
+      raise TypeException('m_safeAreaMargins', value, QMarginsF)
+    #  writes the data member QMarginsF QQuickSafeArea::m_safeAreaMargins
+    self.uglySide.call(
+        'ritual_set_14QQuickSafeArea17m_safeAreaMargins',
+        self._valueOf(value),
+    )
+
+  @m_additionalMargins.SET
+  def _setM_additionalMargins(self, value: QMarginsF) -> None:
+    """
+    Writes Qt's data member 'QMarginsF QQuickSafeArea::m_additionalMargins'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMarginsF
+    if not isinstance(value, QMarginsF):
+      raise TypeException('m_additionalMargins', value, QMarginsF)
+    #  writes the data member QMarginsF QQuickSafeArea::m_additionalMargins
+    self.uglySide.call(
+        'ritual_set_14QQuickSafeArea19m_additionalMargins',
+        self._valueOf(value),
+    )
+
+  @emittingMarginsUpdate.SET
+  def _setEmittingMarginsUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickSafeArea::emittingMarginsUpdate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('emittingMarginsUpdate', value, bool)
+    #  writes the data member bool QQuickSafeArea::emittingMarginsUpdate
+    self.uglySide.call(
+        'ritual_set_14QQuickSafeArea21emittingMarginsUpdate', value,
+    )
+
+  @detectedPossibleBindingLoop.SET
+  def _setDetectedPossibleBindingLoop(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickSafeArea::detectedPossibleBindingLoop'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('detectedPossibleBindingLoop', value, bool)
+    #  writes the data member bool
+    #      QQuickSafeArea::detectedPossibleBindingLoop
+    self.uglySide.call(
+        'ritual_set_14QQuickSafeArea27detectedPossibleBindingLoop', value,
+    )
 
   @overload(QMarginsF)
   def setAdditionalMargins(self, additionalMargins: QMarginsF) -> None:

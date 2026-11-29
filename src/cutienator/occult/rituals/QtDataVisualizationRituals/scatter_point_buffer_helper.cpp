@@ -234,3 +234,80 @@ bool ritual_take_ScatterPointBufferHelper(
     void *call) {
   return static_cast<CuteScatterPointBufferHelper *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+#include <QtCore/qlist.h>
+
+//  ScatterPointBufferHelper::ScatterPointBufferHelper(const
+//      ScatterPointBufferHelper &other)
+extern "C" Q_DECL_EXPORT
+ScatterPointBufferHelper *ritual_ZN24ScatterPointBufferHelperC1ERKS_(
+    const ScatterPointBufferHelper *other) {
+  return new CuteScatterPointBufferHelper(*other);
+}
+
+//  reads the data member GLuint ScatterPointBufferHelper::m_pointbuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_24ScatterPointBufferHelper13m_pointbuffer(
+    ScatterPointBufferHelper *self) {
+  return self->m_pointbuffer;
+}
+
+//  writes the data member GLuint ScatterPointBufferHelper::m_pointbuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterPointBufferHelper13m_pointbuffer(
+    ScatterPointBufferHelper *self,
+    GLuint value) {
+  self->m_pointbuffer = value;
+}
+
+//  reads the data member QList<QVector3D>
+//      ScatterPointBufferHelper::m_bufferedPoints
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_24ScatterPointBufferHelper16m_bufferedPoints(
+    ScatterPointBufferHelper *self) {
+  return &self->m_bufferedPoints;
+}
+
+//  writes the data member QList<QVector3D>
+//      ScatterPointBufferHelper::m_bufferedPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterPointBufferHelper16m_bufferedPoints(
+    ScatterPointBufferHelper *self,
+    const QList<QVector3D> *value) {
+  self->m_bufferedPoints = *value;
+}
+
+//  reads the data member int ScatterPointBufferHelper::m_oldRemoveIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_24ScatterPointBufferHelper16m_oldRemoveIndex(
+    ScatterPointBufferHelper *self) {
+  return self->m_oldRemoveIndex;
+}
+
+//  writes the data member int ScatterPointBufferHelper::m_oldRemoveIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterPointBufferHelper16m_oldRemoveIndex(
+    ScatterPointBufferHelper *self,
+    int value) {
+  self->m_oldRemoveIndex = value;
+}
+
+//  reads the data member float ScatterPointBufferHelper::m_scaleY
+extern "C" Q_DECL_EXPORT
+float ritual_get_24ScatterPointBufferHelper8m_scaleY(
+    ScatterPointBufferHelper *self) {
+  return self->m_scaleY;
+}
+
+//  writes the data member float ScatterPointBufferHelper::m_scaleY
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterPointBufferHelper8m_scaleY(
+    ScatterPointBufferHelper *self,
+    float value) {
+  self->m_scaleY = value;
+}

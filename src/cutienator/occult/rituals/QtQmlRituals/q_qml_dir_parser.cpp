@@ -250,3 +250,209 @@ QString *ritual_ZN13QQmlDirParser14scanQuotedWordERPK5QChartt(
   return new QString(
       self->scanQuotedWord(*ch, lineNumber, columnNumber));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlDirParser::QQmlDirParser()
+extern "C" Q_DECL_EXPORT
+QQmlDirParser *ritual_ZN13QQmlDirParserC1Ev() {
+  return new QQmlDirParser();
+}
+
+//  QQmlDirParser::QQmlDirParser(const QQmlDirParser &other)
+extern "C" Q_DECL_EXPORT
+QQmlDirParser *ritual_ZN13QQmlDirParserC1ERKS_(const QQmlDirParser *other) {
+  return new QQmlDirParser(*other);
+}
+
+//  reads the data member QList<QQmlJS::DiagnosticMessage>
+//      QQmlDirParser::_errors
+extern "C" Q_DECL_EXPORT
+QList<QQmlJS::DiagnosticMessage> *ritual_get_13QQmlDirParser7_errors(
+    QQmlDirParser *self) {
+  return &self->_errors;
+}
+
+//  writes the data member QList<QQmlJS::DiagnosticMessage>
+//      QQmlDirParser::_errors
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser7_errors(
+    QQmlDirParser *self,
+    const QList<QQmlJS::DiagnosticMessage> *value) {
+  self->_errors = *value;
+}
+
+//  reads the data member QString QQmlDirParser::_typeNamespace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QQmlDirParser14_typeNamespace(QQmlDirParser *self) {
+  return new QString(self->_typeNamespace);
+}
+
+//  writes the data member QString QQmlDirParser::_typeNamespace
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser14_typeNamespace(
+    QQmlDirParser *self,
+    const QString *value) {
+  self->_typeNamespace = *value;
+}
+
+//  reads the data member QString QQmlDirParser::_preferredPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QQmlDirParser14_preferredPath(QQmlDirParser *self) {
+  return new QString(self->_preferredPath);
+}
+
+//  writes the data member QString QQmlDirParser::_preferredPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser14_preferredPath(
+    QQmlDirParser *self,
+    const QString *value) {
+  self->_preferredPath = *value;
+}
+
+//  reads the data member QList<Import> QQmlDirParser::_dependencies
+extern "C" Q_DECL_EXPORT
+QList<QQmlDirParser::Import> *ritual_get_13QQmlDirParser13_dependencies(
+    QQmlDirParser *self) {
+  return &self->_dependencies;
+}
+
+//  writes the data member QList<Import> QQmlDirParser::_dependencies
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser13_dependencies(
+    QQmlDirParser *self,
+    const QList<QQmlDirParser::Import> *value) {
+  self->_dependencies = *value;
+}
+
+//  reads the data member QList<Import> QQmlDirParser::_imports
+extern "C" Q_DECL_EXPORT
+QList<QQmlDirParser::Import> *ritual_get_13QQmlDirParser8_imports(
+    QQmlDirParser *self) {
+  return &self->_imports;
+}
+
+//  writes the data member QList<Import> QQmlDirParser::_imports
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser8_imports(
+    QQmlDirParser *self,
+    const QList<QQmlDirParser::Import> *value) {
+  self->_imports = *value;
+}
+
+//  reads the data member QList<Script> QQmlDirParser::_scripts
+extern "C" Q_DECL_EXPORT
+QList<QQmlDirParser::Script> *ritual_get_13QQmlDirParser8_scripts(
+    QQmlDirParser *self) {
+  return &self->_scripts;
+}
+
+//  writes the data member QList<Script> QQmlDirParser::_scripts
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser8_scripts(
+    QQmlDirParser *self,
+    const QList<QQmlDirParser::Script> *value) {
+  self->_scripts = *value;
+}
+
+//  reads the data member QList<Plugin> QQmlDirParser::_plugins
+extern "C" Q_DECL_EXPORT
+QList<QQmlDirParser::Plugin> *ritual_get_13QQmlDirParser8_plugins(
+    QQmlDirParser *self) {
+  return &self->_plugins;
+}
+
+//  writes the data member QList<Plugin> QQmlDirParser::_plugins
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser8_plugins(
+    QQmlDirParser *self,
+    const QList<QQmlDirParser::Plugin> *value) {
+  self->_plugins = *value;
+}
+
+//  reads the data member bool QQmlDirParser::_designerSupported
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQmlDirParser18_designerSupported(QQmlDirParser *self) {
+  return self->_designerSupported;
+}
+
+//  writes the data member bool QQmlDirParser::_designerSupported
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser18_designerSupported(
+    QQmlDirParser *self,
+    bool value) {
+  self->_designerSupported = value;
+}
+
+//  reads the data member bool QQmlDirParser::_isStaticModule
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQmlDirParser15_isStaticModule(QQmlDirParser *self) {
+  return self->_isStaticModule;
+}
+
+//  writes the data member bool QQmlDirParser::_isStaticModule
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser15_isStaticModule(
+    QQmlDirParser *self,
+    bool value) {
+  self->_isStaticModule = value;
+}
+
+//  reads the data member bool QQmlDirParser::_isSystemModule
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQmlDirParser15_isSystemModule(QQmlDirParser *self) {
+  return self->_isSystemModule;
+}
+
+//  writes the data member bool QQmlDirParser::_isSystemModule
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser15_isSystemModule(
+    QQmlDirParser *self,
+    bool value) {
+  self->_isSystemModule = value;
+}
+
+//  reads the data member QStringList QQmlDirParser::_typeInfos
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_13QQmlDirParser10_typeInfos(QQmlDirParser *self) {
+  return &self->_typeInfos;
+}
+
+//  writes the data member QStringList QQmlDirParser::_typeInfos
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser10_typeInfos(
+    QQmlDirParser *self,
+    const QList<QString> *value) {
+  self->_typeInfos = *value;
+}
+
+//  reads the data member QStringList QQmlDirParser::_classNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_13QQmlDirParser11_classNames(
+    QQmlDirParser *self) {
+  return &self->_classNames;
+}
+
+//  writes the data member QStringList QQmlDirParser::_classNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser11_classNames(
+    QQmlDirParser *self,
+    const QList<QString> *value) {
+  self->_classNames = *value;
+}
+
+//  reads the data member QString QQmlDirParser::_linkTarget
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QQmlDirParser11_linkTarget(QQmlDirParser *self) {
+  return new QString(self->_linkTarget);
+}
+
+//  writes the data member QString QQmlDirParser::_linkTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser11_linkTarget(
+    QQmlDirParser *self,
+    const QString *value) {
+  self->_linkTarget = *value;
+}

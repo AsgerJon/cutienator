@@ -46,3 +46,84 @@ void ritual_ZN25QAbstractItemModelPrivate6ChangeD1Ev(
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  QAbstractItemModelPrivate::Change::Change(const
+//      QAbstractItemModelPrivate::Change &other)
+extern "C" Q_DECL_EXPORT
+QAbstractItemModelPrivate::Change *ritual_ZN25QAbstractItemModelPrivate6ChangeC1ERKS0_(
+    const QAbstractItemModelPrivate::Change *other) {
+  return new QAbstractItemModelPrivate::Change(*other);
+}
+
+//  reads the data member QModelIndex
+//      QAbstractItemModelPrivate::Change::parent
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_get_25QAbstractItemModelPrivate6Change6parent(
+    QAbstractItemModelPrivate::Change *self) {
+  return &self->parent;
+}
+
+//  writes the data member QModelIndex
+//      QAbstractItemModelPrivate::Change::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractItemModelPrivate6Change6parent(
+    QAbstractItemModelPrivate::Change *self,
+    const QModelIndex *value) {
+  self->parent = *value;
+}
+
+//  reads the data member int QAbstractItemModelPrivate::Change::first
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QAbstractItemModelPrivate6Change5first(
+    QAbstractItemModelPrivate::Change *self) {
+  return self->first;
+}
+
+//  writes the data member int QAbstractItemModelPrivate::Change::first
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractItemModelPrivate6Change5first(
+    QAbstractItemModelPrivate::Change *self,
+    int value) {
+  self->first = value;
+}
+
+//  reads the data member int QAbstractItemModelPrivate::Change::last
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QAbstractItemModelPrivate6Change4last(
+    QAbstractItemModelPrivate::Change *self) {
+  return self->last;
+}
+
+//  writes the data member int QAbstractItemModelPrivate::Change::last
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractItemModelPrivate6Change4last(
+    QAbstractItemModelPrivate::Change *self,
+    int value) {
+  self->last = value;
+}
+
+//  reads the data member bool QAbstractItemModelPrivate::Change::needsAdjust
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QAbstractItemModelPrivate6Change11needsAdjust(
+    QAbstractItemModelPrivate::Change *self) {
+  return self->needsAdjust;
+}
+
+//  writes the data member bool
+//      QAbstractItemModelPrivate::Change::needsAdjust
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractItemModelPrivate6Change11needsAdjust(
+    QAbstractItemModelPrivate::Change *self,
+    bool value) {
+  self->needsAdjust = value;
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

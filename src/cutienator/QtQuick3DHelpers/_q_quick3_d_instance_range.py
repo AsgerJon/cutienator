@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QQuick3DInstanceRange(CuteMixin, metaclass=MetaCute):
   Python can call so far, 13 names in all: 'metaObject', 'tr', 'from_', 'to',
   'proportional', 'setFrom', 'setTo', 'setProportional', 'fromChanged',
   'toChanged', 'proportionalChanged', 'changed', 'updateSpatialNode'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DInstanceRange that Python can read are attributes, 3 in all:
+  'm_from', 'm_to', 'm_proportional'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,12 +152,56 @@ class QQuick3DInstanceRange(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DInstanceRange, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_from = Field()
+  m_to = Field()
+  m_proportional = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_from.GET
+  def _getM_from(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQuick3DInstanceRange::m_from' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DInstanceRange. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVariant QQuick3DInstanceRange::m_from
+    address = self.uglySide.call('ritual_get_21QQuick3DInstanceRange6m_from')
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_to.GET
+  def _getM_to(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQuick3DInstanceRange::m_to' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DInstanceRange. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVariant QQuick3DInstanceRange::m_to
+    address = self.uglySide.call('ritual_get_21QQuick3DInstanceRange4m_to')
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_proportional.GET
+  def _getM_proportional(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DInstanceRange::m_proportional'.
+    """
+    #  reads the data member bool QQuick3DInstanceRange::m_proportional
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DInstanceRange14m_proportional',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -226,6 +274,47 @@ class QQuick3DInstanceRange(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_from.SET
+  def _setM_from(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QQuick3DInstanceRange::m_from'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_from', value, QVariant)
+    #  writes the data member QVariant QQuick3DInstanceRange::m_from
+    self.uglySide.call(
+        'ritual_set_21QQuick3DInstanceRange6m_from', self._valueOf(value),
+    )
+
+  @m_to.SET
+  def _setM_to(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QQuick3DInstanceRange::m_to'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_to', value, QVariant)
+    #  writes the data member QVariant QQuick3DInstanceRange::m_to
+    self.uglySide.call(
+        'ritual_set_21QQuick3DInstanceRange4m_to', self._valueOf(value),
+    )
+
+  @m_proportional.SET
+  def _setM_proportional(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DInstanceRange::m_proportional'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_proportional', value, bool)
+    #  writes the data member bool QQuick3DInstanceRange::m_proportional
+    self.uglySide.call(
+        'ritual_set_21QQuick3DInstanceRange14m_proportional', value,
+    )
 
   @overload(QVariant)
   def setFrom(self, from_: QVariant) -> None:

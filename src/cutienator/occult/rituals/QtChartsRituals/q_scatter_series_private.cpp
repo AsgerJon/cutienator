@@ -87,3 +87,28 @@ void ritual_own_ZN21QScatterSeriesPrivate15initializeThemeEiP10ChartThemeb(
 }
 
 #endif  // QT_CONFIG(charts_scatter_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_scatter_chart)
+
+//  reads the data member QScatterSeries::MarkerShape
+//      QScatterSeriesPrivate::m_shape
+extern "C" Q_DECL_EXPORT
+QScatterSeries::MarkerShape ritual_get_21QScatterSeriesPrivate7m_shape(
+    QScatterSeriesPrivate *self) {
+  return self->m_shape;
+}
+
+//  writes the data member QScatterSeries::MarkerShape
+//      QScatterSeriesPrivate::m_shape
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QScatterSeriesPrivate7m_shape(
+    QScatterSeriesPrivate *self,
+    QScatterSeries::MarkerShape value) {
+  self->m_shape = value;
+}
+
+#endif  // QT_CONFIG(charts_scatter_chart)

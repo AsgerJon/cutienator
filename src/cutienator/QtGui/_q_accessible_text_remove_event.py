@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,6 +49,9 @@ class QAccessibleTextRemoveEvent(QAccessibleTextCursorEvent):
   Every function of Qt's QAccessibleTextRemoveEvent that has a ritual and
   that Python can call so far, 2 names in all: 'textRemoved',
   'changePosition'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QAccessibleTextRemoveEvent that Python can read
+  are attributes, 2 in all: 'm_position', 'm_text'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +94,39 @@ class QAccessibleTextRemoveEvent(QAccessibleTextCursorEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleTextRemoveEvent, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_position = Field()
+  m_text = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.GET
+  def _getM_position(self) -> int:
+    """
+    Reads Qt's data member 'int QAccessibleTextRemoveEvent::m_position'.
+    """
+    #  reads the data member int QAccessibleTextRemoveEvent::m_position
+    return self.uglySide.call(
+        'ritual_get_26QAccessibleTextRemoveEvent10m_position',
+    )
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString QAccessibleTextRemoveEvent::m_text'.
+    """
+    #  reads the data member QString QAccessibleTextRemoveEvent::m_text
+    return self.uglySide.call(
+        'ritual_get_26QAccessibleTextRemoveEvent6m_text',
+    )
 
   def textRemoved(self) -> str:
     """
@@ -129,6 +161,32 @@ class QAccessibleTextRemoveEvent(QAccessibleTextCursorEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.SET
+  def _setM_position(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAccessibleTextRemoveEvent::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_position', value, int)
+    #  writes the data member int QAccessibleTextRemoveEvent::m_position
+    self.uglySide.call(
+        'ritual_set_26QAccessibleTextRemoveEvent10m_position', value,
+    )
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAccessibleTextRemoveEvent::m_text'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString QAccessibleTextRemoveEvent::m_text
+    self.uglySide.call(
+        'ritual_set_26QAccessibleTextRemoveEvent6m_text', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

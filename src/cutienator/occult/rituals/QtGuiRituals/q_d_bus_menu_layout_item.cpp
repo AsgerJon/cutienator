@@ -191,3 +191,111 @@ void ritual_ZN19QDBusMenuLayoutItemD1Ev(QDBusMenuLayoutItem *self) {
 }
 
 #endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QDBusMenuLayoutItem::QDBusMenuLayoutItem()
+extern "C" Q_DECL_EXPORT
+QDBusMenuLayoutItem *ritual_ZN19QDBusMenuLayoutItemC1Ev() {
+  return new QDBusMenuLayoutItem();
+}
+
+//  QDBusMenuLayoutItem::QDBusMenuLayoutItem(const QDBusMenuLayoutItem
+//      &other)
+extern "C" Q_DECL_EXPORT
+QDBusMenuLayoutItem *ritual_ZN19QDBusMenuLayoutItemC1ERKS_(
+    const QDBusMenuLayoutItem *other) {
+  return new QDBusMenuLayoutItem(*other);
+}
+
+//  reads the data member int QDBusMenuLayoutItem::m_id
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QDBusMenuLayoutItem4m_id(QDBusMenuLayoutItem *self) {
+  return self->m_id;
+}
+
+//  writes the data member int QDBusMenuLayoutItem::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDBusMenuLayoutItem4m_id(
+    QDBusMenuLayoutItem *self,
+    int value) {
+  self->m_id = value;
+}
+
+//  reads the data member QVariantMap QDBusMenuLayoutItem::m_properties
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_19QDBusMenuLayoutItem12m_properties(
+    QDBusMenuLayoutItem *self) {
+  return &self->m_properties;
+}
+
+//  writes the data member QVariantMap QDBusMenuLayoutItem::m_properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDBusMenuLayoutItem12m_properties(
+    QDBusMenuLayoutItem *self,
+    const QMap<QString, QVariant> *value) {
+  self->m_properties = *value;
+}
+
+//  reads the data member QList<QDBusMenuLayoutItem>
+//      QDBusMenuLayoutItem::m_children
+extern "C" Q_DECL_EXPORT
+QList<QDBusMenuLayoutItem> *ritual_get_19QDBusMenuLayoutItem10m_children(
+    QDBusMenuLayoutItem *self) {
+  return &self->m_children;
+}
+
+//  writes the data member QList<QDBusMenuLayoutItem>
+//      QDBusMenuLayoutItem::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDBusMenuLayoutItem10m_children(
+    QDBusMenuLayoutItem *self,
+    const QList<QDBusMenuLayoutItem> *value) {
+  self->m_children = *value;
+}
+
+//  QList<QDBusMenuLayoutItem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QDBusMenuLayoutItem> *ritual_list_make_QDBusMenuLayoutItem() {
+  return new QList<QDBusMenuLayoutItem>();
+}
+
+//  void QList<QDBusMenuLayoutItem>::append(const QDBusMenuLayoutItem &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QDBusMenuLayoutItem(
+    QList<QDBusMenuLayoutItem> *self,
+    const QDBusMenuLayoutItem *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QDBusMenuLayoutItem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QDBusMenuLayoutItem(
+    const QList<QDBusMenuLayoutItem> *self) {
+  return self->size();
+}
+
+//  const QDBusMenuLayoutItem &QList<QDBusMenuLayoutItem>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QDBusMenuLayoutItem *ritual_list_at_QDBusMenuLayoutItem(
+    const QList<QDBusMenuLayoutItem> *self,
+    long long index) {
+  return new QDBusMenuLayoutItem(self->at(index));
+}
+
+//  QList<QDBusMenuLayoutItem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QDBusMenuLayoutItem(QList<QDBusMenuLayoutItem> *self) {
+  delete self;
+}
+
+#endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

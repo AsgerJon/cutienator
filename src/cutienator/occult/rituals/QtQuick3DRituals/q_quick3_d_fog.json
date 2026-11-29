@@ -74,6 +74,47 @@
     "ritual_ZN11QQuick3DFog22transmitEnabledChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN11QQuick3DFog20transmitCurveChangedEv": ["nothing", "address"]
+    "ritual_ZN11QQuick3DFog20transmitCurveChangedEv": ["nothing", "address"],
+    "ritual_ZN11QQuick3DFogC1Ev": ["address"],
+    "ritual_get_11QQuick3DFog9m_enabled": ["bool", "address"],
+    "ritual_set_11QQuick3DFog9m_enabled": ["nothing", "address", "bool"],
+    "ritual_get_11QQuick3DFog7m_color": ["address", "address"],
+    "ritual_set_11QQuick3DFog7m_color": ["nothing", "address", "address"],
+    "ritual_get_11QQuick3DFog9m_density": ["float", "address"],
+    "ritual_set_11QQuick3DFog9m_density": ["nothing", "address", "float"],
+    "ritual_get_11QQuick3DFog14m_depthEnabled": ["bool", "address"],
+    "ritual_set_11QQuick3DFog14m_depthEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11QQuick3DFog11m_depthNear": ["float", "address"],
+    "ritual_set_11QQuick3DFog11m_depthNear": ["nothing", "address", "float"],
+    "ritual_get_11QQuick3DFog10m_depthFar": ["float", "address"],
+    "ritual_set_11QQuick3DFog10m_depthFar": ["nothing", "address", "float"],
+    "ritual_get_11QQuick3DFog12m_depthCurve": ["float", "address"],
+    "ritual_set_11QQuick3DFog12m_depthCurve": ["nothing", "address", "float"],
+    "ritual_get_11QQuick3DFog15m_heightEnabled": ["bool", "address"],
+    "ritual_set_11QQuick3DFog15m_heightEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11QQuick3DFog15m_leastIntenseY": ["float", "address"],
+    "ritual_set_11QQuick3DFog15m_leastIntenseY": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_11QQuick3DFog14m_mostIntenseY": ["float", "address"],
+    "ritual_set_11QQuick3DFog14m_mostIntenseY": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_11QQuick3DFog13m_heightCurve": ["float", "address"],
+    "ritual_set_11QQuick3DFog13m_heightCurve": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_11QQuick3DFog17m_transmitEnabled": ["bool", "address"],
+    "ritual_set_11QQuick3DFog17m_transmitEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11QQuick3DFog15m_transmitCurve": ["float", "address"],
+    "ritual_set_11QQuick3DFog15m_transmitCurve": [
+      "nothing", "address", "float"
+    ]
   }
 }

@@ -29,6 +29,9 @@
     ],
     "ritual_ZN40QWebEngineRegisterProtocolHandlerRequestD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN40QWebEngineRegisterProtocolHandlerRequestC1ERKS_": [
+      "address", "address"
     ]
   }
 }

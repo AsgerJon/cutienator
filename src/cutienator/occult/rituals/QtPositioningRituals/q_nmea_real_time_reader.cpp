@@ -201,3 +201,84 @@ bool ritual_take_QNmeaRealTimeReader(
     void *call) {
   return static_cast<CuteQNmeaRealTimeReader *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioning/qgeopositioninfo.h>
+#include <QtCore/qdatetime.h>
+
+//  reads the data member QGeoPositionInfo QNmeaRealTimeReader::m_update
+extern "C" Q_DECL_EXPORT
+QGeoPositionInfo *ritual_get_19QNmeaRealTimeReader8m_update(
+    QNmeaRealTimeReader *self) {
+  return &self->m_update;
+}
+
+//  writes the data member QGeoPositionInfo QNmeaRealTimeReader::m_update
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNmeaRealTimeReader8m_update(
+    QNmeaRealTimeReader *self,
+    const QGeoPositionInfo *value) {
+  self->m_update = *value;
+}
+
+//  reads the data member QDateTime QNmeaRealTimeReader::m_lastPushedTS
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_19QNmeaRealTimeReader14m_lastPushedTS(
+    QNmeaRealTimeReader *self) {
+  return &self->m_lastPushedTS;
+}
+
+//  writes the data member QDateTime QNmeaRealTimeReader::m_lastPushedTS
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNmeaRealTimeReader14m_lastPushedTS(
+    QNmeaRealTimeReader *self,
+    const QDateTime *value) {
+  self->m_lastPushedTS = *value;
+}
+
+//  reads the data member bool QNmeaRealTimeReader::m_updateParsed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QNmeaRealTimeReader14m_updateParsed(
+    QNmeaRealTimeReader *self) {
+  return self->m_updateParsed;
+}
+
+//  writes the data member bool QNmeaRealTimeReader::m_updateParsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNmeaRealTimeReader14m_updateParsed(
+    QNmeaRealTimeReader *self,
+    bool value) {
+  self->m_updateParsed = value;
+}
+
+//  reads the data member bool QNmeaRealTimeReader::m_hasFix
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QNmeaRealTimeReader8m_hasFix(QNmeaRealTimeReader *self) {
+  return self->m_hasFix;
+}
+
+//  writes the data member bool QNmeaRealTimeReader::m_hasFix
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNmeaRealTimeReader8m_hasFix(
+    QNmeaRealTimeReader *self,
+    bool value) {
+  self->m_hasFix = value;
+}
+
+//  reads the data member int QNmeaRealTimeReader::m_pushDelay
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QNmeaRealTimeReader11m_pushDelay(
+    QNmeaRealTimeReader *self) {
+  return self->m_pushDelay;
+}
+
+//  writes the data member int QNmeaRealTimeReader::m_pushDelay
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNmeaRealTimeReader11m_pushDelay(
+    QNmeaRealTimeReader *self,
+    int value) {
+  self->m_pushDelay = value;
+}

@@ -274,3 +274,107 @@ void ritual_own_ZN6QQmlJS3AST17UiEnumDeclaration7accept0EPNS0_11BaseVisitorE(
     QQmlJS::AST::BaseVisitor *visitor) {
   self->QQmlJS::AST::UiEnumDeclaration::accept0(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiEnumDeclaration::enumToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17UiEnumDeclaration9enumToken(
+    QQmlJS::AST::UiEnumDeclaration *self) {
+  return &self->enumToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiEnumDeclaration::enumToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiEnumDeclaration9enumToken(
+    QQmlJS::AST::UiEnumDeclaration *self,
+    const QQmlJS::SourceLocation *value) {
+  self->enumToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiEnumDeclaration::identifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17UiEnumDeclaration15identifierToken(
+    QQmlJS::AST::UiEnumDeclaration *self) {
+  return &self->identifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiEnumDeclaration::identifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiEnumDeclaration15identifierToken(
+    QQmlJS::AST::UiEnumDeclaration *self,
+    const QQmlJS::SourceLocation *value) {
+  self->identifierToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiEnumDeclaration::lbraceToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17UiEnumDeclaration11lbraceToken(
+    QQmlJS::AST::UiEnumDeclaration *self) {
+  return &self->lbraceToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiEnumDeclaration::lbraceToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiEnumDeclaration11lbraceToken(
+    QQmlJS::AST::UiEnumDeclaration *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lbraceToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiEnumDeclaration::rbraceToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17UiEnumDeclaration11rbraceToken(
+    QQmlJS::AST::UiEnumDeclaration *self) {
+  return &self->rbraceToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiEnumDeclaration::rbraceToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiEnumDeclaration11rbraceToken(
+    QQmlJS::AST::UiEnumDeclaration *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rbraceToken = *value;
+}
+
+//  reads the data member QStringView QQmlJS::AST::UiEnumDeclaration::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST17UiEnumDeclaration4name(
+    QQmlJS::AST::UiEnumDeclaration *self) {
+  return new QString(self->name.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::UiEnumDeclaration::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiEnumDeclaration4name(
+    QQmlJS::AST::UiEnumDeclaration *self,
+    const QString *value) {
+  self->name = QStringView(*value);
+}
+
+//  reads the data member UiEnumMemberList *
+//      QQmlJS::AST::UiEnumDeclaration::members
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiEnumMemberList *ritual_get_6QQmlJS3AST17UiEnumDeclaration7members(
+    QQmlJS::AST::UiEnumDeclaration *self) {
+  return self->members;
+}
+
+//  writes the data member UiEnumMemberList *
+//      QQmlJS::AST::UiEnumDeclaration::members
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiEnumDeclaration7members(
+    QQmlJS::AST::UiEnumDeclaration *self,
+    QQmlJS::AST::UiEnumMemberList *value) {
+  self->members = value;
+}

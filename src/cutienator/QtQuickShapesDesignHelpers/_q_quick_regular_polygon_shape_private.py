@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -24,6 +26,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QQuickRegularPolygonShape
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickRegularPolygonShapePrivate(CuteMixin, metaclass=MetaCute):
@@ -38,7 +44,9 @@ class QQuickRegularPolygonShapePrivate(CuteMixin, metaclass=MetaCute):
   and that Python can call so far, 6 names in all: 'q_func', 'updatePath',
   'updatePoints', 'updateBisectors', 'constructPolygonPath',
   'constructRoundedPolygonPath'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickRegularPolygonShapePrivate that
+  Python can read are attributes, 3 in all: 'cornerRadius', 'sideCount',
+  'path'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +95,14 @@ class QQuickRegularPolygonShapePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickRegularPolygonShapePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  cornerRadius = Field()
+  sideCount = Field()
+  path = Field()
 
   #  Virtual Variables
 
@@ -94,9 +110,91 @@ class QQuickRegularPolygonShapePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @cornerRadius.GET
+  def _getCornerRadius(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickRegularPolygonShapePrivate::cornerRadius'.
+    """
+    #  reads the data member qreal
+    #      QQuickRegularPolygonShapePrivate::cornerRadius
+    return self.uglySide.call(
+        'ritual_get_32QQuickRegularPolygonShapePrivate12cornerRadius',
+    )
+
+  @sideCount.GET
+  def _getSideCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickRegularPolygonShapePrivate::sideCount'.
+    """
+    #  reads the data member int QQuickRegularPolygonShapePrivate::sideCount
+    return self.uglySide.call(
+        'ritual_get_32QQuickRegularPolygonShapePrivate9sideCount',
+    )
+
+  @path.GET
+  def _getPath(self) -> Optional[QQuickShapePath]:
+    """
+    Reads Qt's data member 'QQuickShapePath *
+    QQuickRegularPolygonShapePrivate::path'.
+    """
+    #  reads the data member QQuickShapePath *
+    #      QQuickRegularPolygonShapePrivate::path
+    address = self.uglySide.call(
+        'ritual_get_32QQuickRegularPolygonShapePrivate4path',
+    )
+    from ..QtQuickShapes import QQuickShapePath
+    return QQuickShapePath._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cornerRadius.SET
+  def _setCornerRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickRegularPolygonShapePrivate::cornerRadius'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('cornerRadius', value, int, float)
+    #  writes the data member qreal
+    #      QQuickRegularPolygonShapePrivate::cornerRadius
+    self.uglySide.call(
+        'ritual_set_32QQuickRegularPolygonShapePrivate12cornerRadius', value,
+    )
+
+  @sideCount.SET
+  def _setSideCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickRegularPolygonShapePrivate::sideCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sideCount', value, int)
+    #  writes the data member int QQuickRegularPolygonShapePrivate::sideCount
+    self.uglySide.call(
+        'ritual_set_32QQuickRegularPolygonShapePrivate9sideCount', value,
+    )
+
+  @path.SET
+  def _setPath(self, value: QQuickShapePath) -> None:
+    """
+    Writes Qt's data member 'QQuickShapePath *
+    QQuickRegularPolygonShapePrivate::path'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuickShapes import QQuickShapePath
+    if not isinstance(value, (QQuickShapePath, NoneType)):
+      raise TypeException('path', value, QQuickShapePath, NoneType)
+    #  writes the data member QQuickShapePath *
+    #      QQuickRegularPolygonShapePrivate::path
+    self.uglySide.call(
+        'ritual_set_32QQuickRegularPolygonShapePrivate4path',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

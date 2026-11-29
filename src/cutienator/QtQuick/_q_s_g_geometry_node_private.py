@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -37,7 +38,7 @@ class QSGGeometryNodePrivate(QSGBasicGeometryNodePrivate):
   -----------
 
   No function of Qt's QSGGeometryNodePrivate yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,6 +102,18 @@ class QSGGeometryNodePrivate(QSGBasicGeometryNodePrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSGGeometryNodePrivate:
+    """
+    Gives a new QSGGeometryNodePrivate made by Qt's copy constructor: a C++
+    QSGGeometryNodePrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSGGeometryNodePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGGeometryNodePrivate:
+    """As '__copy__': C++ copies a QSGGeometryNodePrivate whole."""
+    return QSGGeometryNodePrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +131,29 @@ class QSGGeometryNodePrivate(QSGBasicGeometryNodePrivate):
     #  QSGGeometryNodePrivate::QSGGeometryNodePrivate()
     self._noteCreation(QSGGeometryNodePrivate, lambda: Rituals.call(
         'ritual_ZN22QSGGeometryNodePrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGGeometryNodePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGGeometryNodePrivate::QSGGeometryNodePrivate(const
+    QSGGeometryNodePrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsggeometrynodeprivate.html#QSGGeometryNodePrivate
+
+    Parameters
+    ----------
+
+    other : QSGGeometryNodePrivate
+      Passed on as a value: Qt reads the C++ QSGGeometryNodePrivate, which
+      stays Python's own.
+    """
+    #  QSGGeometryNodePrivate::QSGGeometryNodePrivate(const
+    #      QSGGeometryNodePrivate &other)
+    self._noteCreation(QSGGeometryNodePrivate, lambda: Rituals.call(
+        'ritual_ZN22QSGGeometryNodePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

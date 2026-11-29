@@ -14,14 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QAbstractItemModel, QList
+from ..QtCore import Qt, QAbstractItemModel, QHash, QItemSelectionModel
+from ..QtCore import QList
 from ..QtQml import QQmlIncubator
-from . import QQuickFlickablePrivate, QQuickSelectable
+from . import QQuickFlickablePrivate, QQuickSelectable, QQuickTableView
+from ..QtQmlModels import QQmlDelegateModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -30,7 +35,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QPersistentModelIndex, QPoint, QPointF, QRect, QRectF
   from ..QtCore import QSize, QSizeF, QTypeRevision, QVariant
   from ..QtGui import QKeyEvent
-  from . import FxTableItem, QQuickHandlerPoint, QQuickItem, QQuickTableView
+  from . import FxTableItem, QQuickHandlerPoint, QQuickItem
   from . import QQuickTableViewAttached, QQuickTableViewPointerHandler
   from ..QtQmlModels import QQmlChangeSet
 else:
@@ -46,7 +51,6 @@ else:
   QPointF = WAIT['QPointF']
   QQmlChangeSet = WAIT['QQmlChangeSet']
   QQuickHandlerPoint = WAIT['QQuickHandlerPoint']
-  QQuickTableView = WAIT['QQuickTableView']
   QQuickTableViewPointerHandler = WAIT['QQuickTableViewPointerHandler']
   QRect = WAIT['QRect']
   QRectF = WAIT['QRectF']
@@ -73,7 +77,7 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   -----------
 
   Every function of Qt's QQuickTableViewPrivate that has a ritual and that
-  Python can call so far, 163 names in all: 'q_func', 'get', 'updatePolish',
+  Python can call so far, 164 names in all: 'q_func', 'get', 'updatePolish',
   'fixup', 'init', 'getAttachedObject', 'modelIndexAtCell',
   'cellAtModelIndex', 'modelIndexToCellIndex', 'cellIsValid',
   'sizeHintForColumn', 'sizeHintForRow', 'calculateTableSize',
@@ -109,17 +113,17 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   'connectToModel', 'disconnectFromModel', 'rowsMovedCallback',
   'columnsMovedCallback', 'rowsInsertedCallback', 'rowsRemovedCallback',
   'columnsInsertedCallback', 'columnsRemovedCallback',
-  'layoutChangedCallback', 'modelResetCallback', 'positionViewAtRow',
-  'positionViewAtColumn', 'scrollToRow', 'scrollToColumn',
-  'scheduleRebuildIfFastFlick', 'setLocalViewportX', 'setLocalViewportY',
-  'syncViewportRect', 'syncViewportPosRecursive', 'selectedInSelectionModel',
-  'selectionChangedInSelectionModel', 'updateSelectedOnAllDelegateItems',
-  'setSelectedOnDelegateItem', 'currentInSelectionModel',
-  'currentChangedInSelectionModel', 'setCurrentOnDelegateItem',
-  'updateCurrentRowAndColumn', 'fetchMoreData', 'tableLayoutToString',
-  'dumpTable', 'setRequiredProperty', 'handleTap', 'setCurrentIndexFromTap',
-  'setCurrentIndex', 'setCurrentIndexFromKeyEvent', 'canEdit',
-  'editFromKeyEvent', 'closeEditorAndCommit',
+  'layoutChangedCallback', 'modelResetCallback', 'dataChangedCallback',
+  'positionViewAtRow', 'positionViewAtColumn', 'scrollToRow',
+  'scrollToColumn', 'scheduleRebuildIfFastFlick', 'setLocalViewportX',
+  'setLocalViewportY', 'syncViewportRect', 'syncViewportPosRecursive',
+  'selectedInSelectionModel', 'selectionChangedInSelectionModel',
+  'updateSelectedOnAllDelegateItems', 'setSelectedOnDelegateItem',
+  'currentInSelectionModel', 'currentChangedInSelectionModel',
+  'setCurrentOnDelegateItem', 'updateCurrentRowAndColumn', 'fetchMoreData',
+  'tableLayoutToString', 'dumpTable', 'setRequiredProperty', 'handleTap',
+  'setCurrentIndexFromTap', 'setCurrentIndex', 'setCurrentIndexFromKeyEvent',
+  'canEdit', 'editFromKeyEvent', 'closeEditorAndCommit',
   'installEventFilterOnFocusObjectInsideEditItem',
   'selectionPointerHandlerTarget', 'hasSelection', 'startSelection',
   'setSelectionStartPos', 'setSelectionEndPos', 'clearSelection',
@@ -130,7 +134,31 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   'initializeIndexMapping', 'clearIndexMapping', 'clearSection',
   'logicalRowIndex', 'logicalColumnIndex', 'visualRowIndex',
   'visualColumnIndex', 'setContainsDragOnDelegateItem', 'getEditCellIndex'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuickTableViewPrivate that Python can read are attributes, 70 in all:
+  'loadedItems', 'model', 'assignedModel', 'loadedTableOuterRect',
+  'loadedTableInnerRect', 'origin', 'endExtent', 'viewportRect', 'tableSize',
+  'rebuildState', 'rebuildOptions', 'scheduledRebuildOptions', 'loadRequest',
+  'cellSpacing', 'blockItemCreatedCallback', 'layoutWarningIssued',
+  'polishing', 'syncVertically', 'syncHorizontally', 'inSetLocalViewportPos',
+  'inSyncViewportPosRecursive', 'inUpdateContentSize', 'animate',
+  'keyNavigationEnabled', 'pointerNavigationEnabled', 'alternatingRows',
+  'resizableColumns', 'resizableRows', 'm_cursorSet', 'isTransposed',
+  'warnNoSelectionModel', 'assignedDelegateModelAccess', 'rowHeightProvider',
+  'columnWidthProvider', 'cachedColumnWidth', 'cachedRowHeight',
+  'averageEdgeSize', 'assignedSyncDirection', 'selectionBehavior',
+  'selectionMode', 'selectionFlag', 'inSelectionModelUpdate',
+  'needsModelSynchronization', 'assignedPositionViewAtRowAfterRebuild',
+  'assignedPositionViewAtColumnAfterRebuild',
+  'positionViewAtRowAfterRebuild', 'positionViewAtColumnAfterRebuild',
+  'positionViewAtRowOffset', 'positionViewAtColumnOffset',
+  'positionViewAtRowSubRect', 'positionViewAtColumnSubRect',
+  'positionViewAtRowAlignment', 'positionViewAtColumnAlignment',
+  'selectionStartCell', 'selectionEndCell', 'existingSelection',
+  'edgesBeforeRebuild', 'tableSizeBeforeRebuild', 'currentRow',
+  'currentColumn', 'hoverHandler', 'resizeHandler', 'sectionDragHandler',
+  'activePtrHandler', 'editModel', 'editItem', 'editIndex', 'editTriggers',
+  'forcedIncubationMode', 'm_sectionState'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,9 +183,6 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     QQuickTableViewPrivate::releaseLoadedItems(QQmlTableInstanceModel::
     ReusableFlag reusableFlag)': takes a type Python has no way to hand over
     yet.
-  - Qt's 'void QQuickTableViewPrivate::dataChangedCallback(const QModelIndex
-    &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    names 'QList<int>', which has no cute class yet.
   - Qt's 'void QQuickTableViewPrivate::setCallback(std::function<void
     (CallBackFlag)> func)': takes a type Python has no way to hand over yet.
 
@@ -179,8 +204,7 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     is as in C++.
   - Python never removes the C++ QQuickTableViewPrivate.
   - Each name of Qt's QQuickTableViewPrivate that has no cute function yet,
-    '_q_componentFinalized', 'compareModel', 'dataChangedCallback',
-    'logicalIndicesForOrientation',
+    '_q_componentFinalized', 'compareModel', 'logicalIndicesForOrientation',
     'registerCallbackWhenBindingsAreEvaluated', 'releaseItem',
     'releaseLoadedItems', 'updateTableSize', 'visualIndicesForOrientation',
     holds a function that raises 'NotImplementedError', and its docstring
@@ -257,7 +281,10 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
 
     Every function of Qt's QQuickTableViewPrivate::EdgeRange that has a
     ritual and that Python can call so far, 1 name in all: 'containsIndex'.
-    It can be made from Python, in 1 way; see '__init__'.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QQuickTableViewPrivate::EdgeRange that Python can read are
+    attributes, 3 in all: 'startIndex', 'endIndex', 'size'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -303,6 +330,15 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickTableViewPrivate::EdgeRange, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    startIndex = Field()
+    endIndex = Field()
+    size = Field()
 
     #  Virtual Variables
 
@@ -310,9 +346,87 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @startIndex.GET
+    def _getStartIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickTableViewPrivate::EdgeRange::startIndex'.
+      """
+      #  reads the data member int
+      #      QQuickTableViewPrivate::EdgeRange::startIndex
+      return self.uglySide.call(
+          'ritual_get_22QQuickTableViewPrivate9EdgeRange10startIndex',
+      )
+
+    @endIndex.GET
+    def _getEndIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickTableViewPrivate::EdgeRange::endIndex'.
+      """
+      #  reads the data member int
+      #      QQuickTableViewPrivate::EdgeRange::endIndex
+      return self.uglySide.call(
+          'ritual_get_22QQuickTableViewPrivate9EdgeRange8endIndex',
+      )
+
+    @size.GET
+    def _getSize(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickTableViewPrivate::EdgeRange::size'.
+      """
+      #  reads the data member qreal QQuickTableViewPrivate::EdgeRange::size
+      return self.uglySide.call(
+          'ritual_get_22QQuickTableViewPrivate9EdgeRange4size',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @startIndex.SET
+    def _setStartIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickTableViewPrivate::EdgeRange::startIndex'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('startIndex', value, int)
+      #  writes the data member int
+      #      QQuickTableViewPrivate::EdgeRange::startIndex
+      self.uglySide.call(
+          'ritual_set_22QQuickTableViewPrivate9EdgeRange10startIndex', value,
+      )
+
+    @endIndex.SET
+    def _setEndIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickTableViewPrivate::EdgeRange::endIndex'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('endIndex', value, int)
+      #  writes the data member int
+      #      QQuickTableViewPrivate::EdgeRange::endIndex
+      self.uglySide.call(
+          'ritual_set_22QQuickTableViewPrivate9EdgeRange8endIndex', value,
+      )
+
+    @size.SET
+    def _setSize(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickTableViewPrivate::EdgeRange::size'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('size', value, int, float)
+      #  writes the data member qreal QQuickTableViewPrivate::EdgeRange::size
+      self.uglySide.call(
+          'ritual_set_22QQuickTableViewPrivate9EdgeRange4size', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,6 +435,18 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> EdgeRange:
+      """
+      Gives a new QQuickTableViewPrivate::EdgeRange made by Qt's copy
+      constructor: a C++ QQuickTableViewPrivate::EdgeRange of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickTableViewPrivate.EdgeRange(self)
+
+    def __deepcopy__(self, memo: dict) -> EdgeRange:
+      """As '__copy__': C++ copies a QQuickTableViewPrivate::EdgeRange whole."""
+      return QQuickTableViewPrivate.EdgeRange(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,6 +466,32 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
       self._noteCreation(
           QQuickTableViewPrivate.EdgeRange, lambda: Rituals.call(
               'ritual_ZN22QQuickTableViewPrivate9EdgeRangeC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickTableViewPrivate.EdgeRange) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTableViewPrivate::EdgeRange::EdgeRange(const
+      QQuickTableViewPrivate::EdgeRange &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktableviewprivate-edgerange.html#EdgeRange
+
+      Parameters
+      ----------
+
+      other : QQuickTableViewPrivate.EdgeRange
+        Passed on as a value: Qt reads the C++
+        QQuickTableViewPrivate::EdgeRange, which stays Python's own.
+      """
+      #  QQuickTableViewPrivate::EdgeRange::EdgeRange(const
+      #      QQuickTableViewPrivate::EdgeRange &other)
+      self._noteCreation(
+          QQuickTableViewPrivate.EdgeRange, lambda: Rituals.call(
+              'ritual_ZN22QQuickTableViewPrivate9EdgeRangeC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,9 +554,10 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     What exists
     -----------
 
-    No function of Qt's QQuickTableViewPrivate::SectionData yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QQuickTableViewPrivate::SectionData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickTableViewPrivate::SectionData that Python can read are attributes,
+    2 in all: 'index', 'prevIndex'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -450,6 +603,14 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickTableViewPrivate::SectionData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    index = Field()
+    prevIndex = Field()
 
     #  Virtual Variables
 
@@ -457,9 +618,63 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickTableViewPrivate::SectionData::index'.
+      """
+      #  reads the data member int QQuickTableViewPrivate::SectionData::index
+      return self.uglySide.call(
+          'ritual_get_22QQuickTableViewPrivate11SectionData5index',
+      )
+
+    @prevIndex.GET
+    def _getPrevIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickTableViewPrivate::SectionData::prevIndex'.
+      """
+      #  reads the data member int
+      #      QQuickTableViewPrivate::SectionData::prevIndex
+      return self.uglySide.call(
+          'ritual_get_22QQuickTableViewPrivate11SectionData9prevIndex',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickTableViewPrivate::SectionData::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member int
+      #      QQuickTableViewPrivate::SectionData::index
+      self.uglySide.call(
+          'ritual_set_22QQuickTableViewPrivate11SectionData5index', value,
+      )
+
+    @prevIndex.SET
+    def _setPrevIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickTableViewPrivate::SectionData::prevIndex'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('prevIndex', value, int)
+      #  writes the data member int
+      #      QQuickTableViewPrivate::SectionData::prevIndex
+      self.uglySide.call(
+          'ritual_set_22QQuickTableViewPrivate11SectionData9prevIndex',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -469,9 +684,63 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SectionData:
+      """
+      Gives a new QQuickTableViewPrivate::SectionData made by Qt's copy
+      constructor: a C++ QQuickTableViewPrivate::SectionData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuickTableViewPrivate.SectionData(self)
+
+    def __deepcopy__(self, memo: dict) -> SectionData:
+      """As '__copy__': C++ copies a QQuickTableViewPrivate::SectionData whole."""
+      return QQuickTableViewPrivate.SectionData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTableViewPrivate::SectionData::SectionData()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktableviewprivate-sectiondata.html
+      """
+      #  QQuickTableViewPrivate::SectionData::SectionData()
+      self._noteCreation(
+          QQuickTableViewPrivate.SectionData, lambda: Rituals.call(
+              'ritual_ZN22QQuickTableViewPrivate11SectionDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickTableViewPrivate.SectionData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTableViewPrivate::SectionData::SectionData(const
+      QQuickTableViewPrivate::SectionData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktableviewprivate-sectiondata.html
+
+      Parameters
+      ----------
+
+      other : QQuickTableViewPrivate.SectionData
+        Passed on as a value: Qt reads the C++
+        QQuickTableViewPrivate::SectionData, which stays Python's own.
+      """
+      #  QQuickTableViewPrivate::SectionData::SectionData(const
+      #      QQuickTableViewPrivate::SectionData &other)
+      self._noteCreation(
+          QQuickTableViewPrivate.SectionData, lambda: Rituals.call(
+              'ritual_ZN22QQuickTableViewPrivate11SectionDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -511,16 +780,16 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     has a ritual and that Python can call so far, 13 names in all: 'begin',
     'markAsDone', 'isActive', 'currentCell', 'hasCurrentCell',
     'moveToNextCell', 'edge', 'row', 'column', 'incubationMode',
-    'startPosition', 'toString', 'cellAt'. None can be made from Python: one
-    comes out of a function of another class that gives one back.
+    'startPosition', 'toString', 'cellAt'. It can be made from Python, in 2
+    ways; see '__init__'. The data members of Qt's
+    QQuickTableViewPrivate::TableEdgeLoadRequest that Python can read are
+    attributes, 7 in all: 'm_edge', 'm_visibleCellsInEdge', 'm_edgeIndex',
+    'm_currentIndex', 'm_active', 'm_mode', 'm_startPos'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'void QQuickTableViewPrivate::TableEdgeLoadRequest::begin(Qt::Edge
-      edgeToLoad, int edgeIndex, const QList<int> visibleCellsInEdge,
-      QQmlIncubator::IncubationMode incubationMode)': takes a type Python has
-      no way to hand over yet.
     - Qt's
       'QQuickTableViewPrivate::TableEdgeLoadRequest::~TableEdgeLoadRequest(
       )': the destructor: Python removes its C++
@@ -573,12 +842,124 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickTableViewPrivate::TableEdgeLoadRequest,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    m_edge = Field()
+    m_visibleCellsInEdge = Field()
+    m_edgeIndex = Field()
+    m_currentIndex = Field()
+    m_active = Field()
+    m_mode = Field()
+    m_startPos = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_edge.GET
+    def _getM_edge(self) -> Qt.Edge:
+      """
+      Reads Qt's data member 'Qt::Edge
+      QQuickTableViewPrivate::TableEdgeLoadRequest::m_edge'.
+      """
+      #  reads the data member Qt::Edge
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest::m_edge
+      return Qt.Edge(self.uglySide.call(
+          'ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest6m_edge',
+      ))
+
+    @m_visibleCellsInEdge.GET
+    def _getM_visibleCellsInEdge(self) -> QList[int]:
+      """
+      Reads Qt's data member 'QList<int>
+      QQuickTableViewPrivate::TableEdgeLoadRequest::m_visibleCellsInEdge' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQuickTableViewPrivate::TableEdgeLoadRequest.
+      It keeps this object alive while it is held.
+      """
+      #  reads the data member QList<int>
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest::
+      #      m_visibleCellsInEdge
+      address = self.uglySide.call(
+          'ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest20m_vis'
+          'ibleCellsInEdge',
+      )
+      return QList[int]._cuteInside(address, self)
+
+    @m_edgeIndex.GET
+    def _getM_edgeIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickTableViewPrivate::TableEdgeLoadRequest::m_edgeIndex'.
+      """
+      #  reads the data member int
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest::m_edgeIndex
+      return self.uglySide.call(
+          'ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest11m_edg'
+          'eIndex',
+      )
+
+    @m_currentIndex.GET
+    def _getM_currentIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickTableViewPrivate::TableEdgeLoadRequest::m_currentIndex'.
+      """
+      #  reads the data member int
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest::m_currentIndex
+      return self.uglySide.call(
+          'ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest14m_cur'
+          'rentIndex',
+      )
+
+    @m_active.GET
+    def _getM_active(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickTableViewPrivate::TableEdgeLoadRequest::m_active'.
+      """
+      #  reads the data member bool
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest::m_active
+      return self.uglySide.call(
+          'ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest8m_acti'
+          've',
+      )
+
+    @m_mode.GET
+    def _getM_mode(self) -> QQmlIncubator.IncubationMode:
+      """
+      Reads Qt's data member 'QQmlIncubator::IncubationMode
+      QQuickTableViewPrivate::TableEdgeLoadRequest::m_mode'.
+      """
+      #  reads the data member QQmlIncubator::IncubationMode
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest::m_mode
+      return QQmlIncubator.IncubationMode(self.uglySide.call(
+          'ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest6m_mode',
+      ))
+
+    @m_startPos.GET
+    def _getM_startPos(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QQuickTableViewPrivate::TableEdgeLoadRequest::m_startPos' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuickTableViewPrivate::TableEdgeLoadRequest. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QPointF
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest::m_startPos
+      address = self.uglySide.call(
+          'ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest10m_sta'
+          'rtPos',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
 
     def isActive(self) -> bool:
       """
@@ -784,6 +1165,127 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_edge.SET
+    def _setM_edge(self, value: Qt.Edge) -> None:
+      """
+      Writes Qt's data member 'Qt::Edge
+      QQuickTableViewPrivate::TableEdgeLoadRequest::m_edge'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.Edge):
+        raise TypeException('m_edge', value, Qt.Edge)
+      #  writes the data member Qt::Edge
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest::m_edge
+      self.uglySide.call(
+          'ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest6m_edge',
+          value.value,
+      )
+
+    @m_visibleCellsInEdge.SET
+    def _setM_visibleCellsInEdge(self, value: QList[int]) -> None:
+      """
+      Writes Qt's data member 'QList<int>
+      QQuickTableViewPrivate::TableEdgeLoadRequest::m_visibleCellsInEdge'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[int](value)
+      if not isinstance(value, QList[int]):
+        raise TypeException('m_visibleCellsInEdge', value, QList[int])
+      #  writes the data member QList<int>
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest::
+      #      m_visibleCellsInEdge
+      self.uglySide.call(
+          'ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest20m_vis'
+          'ibleCellsInEdge',
+          self._valueOf(value),
+      )
+
+    @m_edgeIndex.SET
+    def _setM_edgeIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickTableViewPrivate::TableEdgeLoadRequest::m_edgeIndex'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_edgeIndex', value, int)
+      #  writes the data member int
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest::m_edgeIndex
+      self.uglySide.call(
+          'ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest11m_edg'
+          'eIndex',
+          value,
+      )
+
+    @m_currentIndex.SET
+    def _setM_currentIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickTableViewPrivate::TableEdgeLoadRequest::m_currentIndex'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_currentIndex', value, int)
+      #  writes the data member int
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest::m_currentIndex
+      self.uglySide.call(
+          'ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest14m_cur'
+          'rentIndex',
+          value,
+      )
+
+    @m_active.SET
+    def _setM_active(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickTableViewPrivate::TableEdgeLoadRequest::m_active'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('m_active', value, bool)
+      #  writes the data member bool
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest::m_active
+      self.uglySide.call(
+          'ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest8m_acti'
+          've',
+          value,
+      )
+
+    @m_mode.SET
+    def _setM_mode(self, value: QQmlIncubator.IncubationMode) -> None:
+      """
+      Writes Qt's data member 'QQmlIncubator::IncubationMode
+      QQuickTableViewPrivate::TableEdgeLoadRequest::m_mode'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQmlIncubator.IncubationMode):
+        raise TypeException('m_mode', value, QQmlIncubator.IncubationMode)
+      #  writes the data member QQmlIncubator::IncubationMode
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest::m_mode
+      self.uglySide.call(
+          'ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest6m_mode',
+          value.value,
+      )
+
+    @m_startPos.SET
+    def _setM_startPos(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QQuickTableViewPrivate::TableEdgeLoadRequest::m_startPos'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('m_startPos', value, QPointF)
+      #  writes the data member QPointF
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest::m_startPos
+      self.uglySide.call(
+          'ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest10m_sta'
+          'rtPos',
+          self._valueOf(value, 'QPointF'),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -792,9 +1294,69 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TableEdgeLoadRequest:
+      """
+      Gives a new QQuickTableViewPrivate::TableEdgeLoadRequest made by Qt's
+      copy constructor: a C++ QQuickTableViewPrivate::TableEdgeLoadRequest of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QQuickTableViewPrivate.TableEdgeLoadRequest(self)
+
+    def __deepcopy__(self, memo: dict) -> TableEdgeLoadRequest:
+      """As '__copy__': C++ copies a QQuickTableViewPrivate::TableEdgeLoadRequest whole."""
+      return QQuickTableViewPrivate.TableEdgeLoadRequest(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTableViewPrivate::TableEdgeLoadRequest::TableEdgeLoadRequest()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktableviewprivate-tableedgeloadrequest.html
+      """
+      #  QQuickTableViewPrivate::TableEdgeLoadRequest::TableEdgeLoadRequest()
+      self._noteCreation(
+          QQuickTableViewPrivate.TableEdgeLoadRequest, lambda: Rituals.call(
+              'ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequestC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuickTableViewPrivate.TableEdgeLoadRequest,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTableViewPrivate::TableEdgeLoadRequest::TableEdgeLoadRequest(
+      const QQuickTableViewPrivate::TableEdgeLoadRequest &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktableviewprivate-tableedgeloadrequest.html
+
+      Parameters
+      ----------
+
+      other : QQuickTableViewPrivate.TableEdgeLoadRequest
+        Passed on as a value: Qt reads the C++
+        QQuickTableViewPrivate::TableEdgeLoadRequest, which stays Python's
+        own.
+      """
+      #  QQuickTableViewPrivate::TableEdgeLoadRequest::
+      #      TableEdgeLoadRequest(const
+      #      QQuickTableViewPrivate::TableEdgeLoadRequest &other)
+      self._noteCreation(
+          QQuickTableViewPrivate.TableEdgeLoadRequest, lambda: Rituals.call(
+              'ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequestC1ERK'
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -852,6 +1414,50 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
           'ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequest5beginERK'
           '6QPointRK7QPointFN13QQmlIncubator14IncubationModeE',
           self._valueOf(cell), self._valueOf(pos, 'QPointF'),
+          incubationMode.value,
+      )
+
+    @overload(Qt.Edge, int, QList[int], QQmlIncubator.IncubationMode)
+    def begin(
+        self,
+        edgeToLoad: Qt.Edge,
+        edgeIndex: int,
+        visibleCellsInEdge: QList[int],
+        incubationMode: QQmlIncubator.IncubationMode,
+    ) -> None:
+      """
+      Calls Qt's 'void
+      QQuickTableViewPrivate::TableEdgeLoadRequest::begin(Qt::Edge
+      edgeToLoad, int edgeIndex, const QList<int> visibleCellsInEdge,
+      QQmlIncubator::IncubationMode incubationMode)'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktableviewprivate-tableedgeloadrequest.html
+
+      Parameters
+      ----------
+
+      edgeToLoad : Qt.Edge
+        Passed on as its number.
+
+      edgeIndex : int
+        Passed on as it is.
+
+      visibleCellsInEdge : QList[int]
+        Passed on as a list of Qt: Qt reads the C++ list, which stays
+        Python's own. A list or tuple of Python is made into one first, and
+        refused when an element does not fit.
+
+      incubationMode : QQmlIncubator.IncubationMode
+        Passed on as its number.
+      """
+      #  void QQuickTableViewPrivate::TableEdgeLoadRequest::begin(Qt::Edge
+      #      edgeToLoad, int edgeIndex, const QList<int> visibleCellsInEdge,
+      #      QQmlIncubator::IncubationMode incubationMode)
+      self.uglySide.call(
+          'ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequest5beginEN2'
+          'Qt4EdgeEi5QListIiEN13QQmlIncubator14IncubationModeE',
+          edgeToLoad.value, edgeIndex, self._valueOf(visibleCellsInEdge),
           incubationMode.value,
       )
 
@@ -1085,12 +1691,999 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTableViewPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  loadedItems = Field()
+  model = Field()
+  assignedModel = Field()
+  loadedTableOuterRect = Field()
+  loadedTableInnerRect = Field()
+  origin = Field()
+  endExtent = Field()
+  viewportRect = Field()
+  tableSize = Field()
+  rebuildState = Field()
+  rebuildOptions = Field()
+  scheduledRebuildOptions = Field()
+  loadRequest = Field()
+  cellSpacing = Field()
+  blockItemCreatedCallback = Field()
+  layoutWarningIssued = Field()
+  polishing = Field()
+  syncVertically = Field()
+  syncHorizontally = Field()
+  inSetLocalViewportPos = Field()
+  inSyncViewportPosRecursive = Field()
+  inUpdateContentSize = Field()
+  animate = Field()
+  keyNavigationEnabled = Field()
+  pointerNavigationEnabled = Field()
+  alternatingRows = Field()
+  resizableColumns = Field()
+  resizableRows = Field()
+  m_cursorSet = Field()
+  isTransposed = Field()
+  warnNoSelectionModel = Field()
+  assignedDelegateModelAccess = Field()
+  rowHeightProvider = Field()
+  columnWidthProvider = Field()
+  cachedColumnWidth = Field()
+  cachedRowHeight = Field()
+  averageEdgeSize = Field()
+  assignedSyncDirection = Field()
+  selectionBehavior = Field()
+  selectionMode = Field()
+  selectionFlag = Field()
+  inSelectionModelUpdate = Field()
+  needsModelSynchronization = Field()
+  assignedPositionViewAtRowAfterRebuild = Field()
+  assignedPositionViewAtColumnAfterRebuild = Field()
+  positionViewAtRowAfterRebuild = Field()
+  positionViewAtColumnAfterRebuild = Field()
+  positionViewAtRowOffset = Field()
+  positionViewAtColumnOffset = Field()
+  positionViewAtRowSubRect = Field()
+  positionViewAtColumnSubRect = Field()
+  positionViewAtRowAlignment = Field()
+  positionViewAtColumnAlignment = Field()
+  selectionStartCell = Field()
+  selectionEndCell = Field()
+  existingSelection = Field()
+  edgesBeforeRebuild = Field()
+  tableSizeBeforeRebuild = Field()
+  currentRow = Field()
+  currentColumn = Field()
+  hoverHandler = Field()
+  resizeHandler = Field()
+  sectionDragHandler = Field()
+  activePtrHandler = Field()
+  editModel = Field()
+  editItem = Field()
+  editIndex = Field()
+  editTriggers = Field()
+  forcedIncubationMode = Field()
+  m_sectionState = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @loadedItems.GET
+  def _getLoadedItems(self) -> QHash[int, FxTableItem]:
+    """
+    Reads Qt's data member 'QHash<int, FxTableItem *>
+    QQuickTableViewPrivate::loadedItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, FxTableItem *>
+    #      QQuickTableViewPrivate::loadedItems
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate11loadedItems',
+    )
+    from . import FxTableItem
+    return QHash[int, FxTableItem]._cuteInside(address, self)
+
+  @model.GET
+  def _getModel(self) -> Optional[QQmlInstanceModel]:
+    """
+    Reads Qt's data member 'QQmlInstanceModel *
+    QQuickTableViewPrivate::model'.
+    """
+    #  reads the data member QQmlInstanceModel *
+    #      QQuickTableViewPrivate::model
+    address = self.uglySide.call('ritual_get_22QQuickTableViewPrivate5model')
+    from ..QtQmlModels import QQmlInstanceModel
+    return QQmlInstanceModel._cuteAt(address)
+
+  @assignedModel.GET
+  def _getAssignedModel(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQuickTableViewPrivate::assignedModel'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTableViewPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QQuickTableViewPrivate::assignedModel
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate13assignedModel',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @loadedTableOuterRect.GET
+  def _getLoadedTableOuterRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QQuickTableViewPrivate::loadedTableOuterRect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF
+    #      QQuickTableViewPrivate::loadedTableOuterRect
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate20loadedTableOuterRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @loadedTableInnerRect.GET
+  def _getLoadedTableInnerRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QQuickTableViewPrivate::loadedTableInnerRect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF
+    #      QQuickTableViewPrivate::loadedTableInnerRect
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate20loadedTableInnerRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @origin.GET
+  def _getOrigin(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickTableViewPrivate::origin' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickTableViewPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QPointF QQuickTableViewPrivate::origin
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate6origin',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @endExtent.GET
+  def _getEndExtent(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QQuickTableViewPrivate::endExtent' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTableViewPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSizeF QQuickTableViewPrivate::endExtent
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate9endExtent',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @viewportRect.GET
+  def _getViewportRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QQuickTableViewPrivate::viewportRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTableViewPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF QQuickTableViewPrivate::viewportRect
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate12viewportRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @tableSize.GET
+  def _getTableSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuickTableViewPrivate::tableSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTableViewPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QQuickTableViewPrivate::tableSize
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate9tableSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @rebuildState.GET
+  def _getRebuildState(self) -> RebuildState:
+    """
+    Reads Qt's data member 'QQuickTableViewPrivate::RebuildState
+    QQuickTableViewPrivate::rebuildState'.
+    """
+    #  reads the data member RebuildState
+    #      QQuickTableViewPrivate::rebuildState
+    return QQuickTableViewPrivate.RebuildState(self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate12rebuildState',
+    ))
+
+  @rebuildOptions.GET
+  def _getRebuildOptions(self) -> RebuildOptions:
+    """
+    Reads Qt's data member 'QQuickTableViewPrivate::RebuildOptions
+    QQuickTableViewPrivate::rebuildOptions'.
+    """
+    #  reads the data member RebuildOptions
+    #      QQuickTableViewPrivate::rebuildOptions
+    return QQuickTableViewPrivate.RebuildOptions(self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate14rebuildOptions',
+    ))
+
+  @scheduledRebuildOptions.GET
+  def _getScheduledRebuildOptions(self) -> RebuildOptions:
+    """
+    Reads Qt's data member 'QQuickTableViewPrivate::RebuildOptions
+    QQuickTableViewPrivate::scheduledRebuildOptions'.
+    """
+    #  reads the data member RebuildOptions
+    #      QQuickTableViewPrivate::scheduledRebuildOptions
+    return QQuickTableViewPrivate.RebuildOptions(self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate23scheduledRebuildOptions',
+    ))
+
+  @loadRequest.GET
+  def _getLoadRequest(self) -> TableEdgeLoadRequest:
+    """
+    Reads Qt's data member 'QQuickTableViewPrivate::TableEdgeLoadRequest
+    QQuickTableViewPrivate::loadRequest' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member TableEdgeLoadRequest
+    #      QQuickTableViewPrivate::loadRequest
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate11loadRequest',
+    )
+    return QQuickTableViewPrivate.TableEdgeLoadRequest._cuteInside(address, self)
+
+  @cellSpacing.GET
+  def _getCellSpacing(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QQuickTableViewPrivate::cellSpacing' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTableViewPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSizeF QQuickTableViewPrivate::cellSpacing
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate11cellSpacing',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @blockItemCreatedCallback.GET
+  def _getBlockItemCreatedCallback(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTableViewPrivate::blockItemCreatedCallback'.
+    """
+    #  reads the data member bool
+    #      QQuickTableViewPrivate::blockItemCreatedCallback
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate24blockItemCreatedCallback',
+    )
+
+  @layoutWarningIssued.GET
+  def _getLayoutWarningIssued(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTableViewPrivate::layoutWarningIssued'.
+    """
+    #  reads the data member bool QQuickTableViewPrivate::layoutWarningIssued
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate19layoutWarningIssued',
+    )
+
+  @polishing.GET
+  def _getPolishing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTableViewPrivate::polishing'.
+    """
+    #  reads the data member bool QQuickTableViewPrivate::polishing
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate9polishing',
+    )
+
+  @syncVertically.GET
+  def _getSyncVertically(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTableViewPrivate::syncVertically'.
+    """
+    #  reads the data member bool QQuickTableViewPrivate::syncVertically
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate14syncVertically',
+    )
+
+  @syncHorizontally.GET
+  def _getSyncHorizontally(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTableViewPrivate::syncHorizontally'.
+    """
+    #  reads the data member bool QQuickTableViewPrivate::syncHorizontally
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate16syncHorizontally',
+    )
+
+  @inSetLocalViewportPos.GET
+  def _getInSetLocalViewportPos(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTableViewPrivate::inSetLocalViewportPos'.
+    """
+    #  reads the data member bool
+    #      QQuickTableViewPrivate::inSetLocalViewportPos
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate21inSetLocalViewportPos',
+    )
+
+  @inSyncViewportPosRecursive.GET
+  def _getInSyncViewportPosRecursive(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTableViewPrivate::inSyncViewportPosRecursive'.
+    """
+    #  reads the data member bool
+    #      QQuickTableViewPrivate::inSyncViewportPosRecursive
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate26inSyncViewportPosRecursive',
+    )
+
+  @inUpdateContentSize.GET
+  def _getInUpdateContentSize(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTableViewPrivate::inUpdateContentSize'.
+    """
+    #  reads the data member bool QQuickTableViewPrivate::inUpdateContentSize
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate19inUpdateContentSize',
+    )
+
+  @animate.GET
+  def _getAnimate(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTableViewPrivate::animate'.
+    """
+    #  reads the data member bool QQuickTableViewPrivate::animate
+    return self.uglySide.call('ritual_get_22QQuickTableViewPrivate7animate')
+
+  @keyNavigationEnabled.GET
+  def _getKeyNavigationEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTableViewPrivate::keyNavigationEnabled'.
+    """
+    #  reads the data member bool
+    #      QQuickTableViewPrivate::keyNavigationEnabled
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate20keyNavigationEnabled',
+    )
+
+  @pointerNavigationEnabled.GET
+  def _getPointerNavigationEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTableViewPrivate::pointerNavigationEnabled'.
+    """
+    #  reads the data member bool
+    #      QQuickTableViewPrivate::pointerNavigationEnabled
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate24pointerNavigationEnabled',
+    )
+
+  @alternatingRows.GET
+  def _getAlternatingRows(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTableViewPrivate::alternatingRows'.
+    """
+    #  reads the data member bool QQuickTableViewPrivate::alternatingRows
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate15alternatingRows',
+    )
+
+  @resizableColumns.GET
+  def _getResizableColumns(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTableViewPrivate::resizableColumns'.
+    """
+    #  reads the data member bool QQuickTableViewPrivate::resizableColumns
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate16resizableColumns',
+    )
+
+  @resizableRows.GET
+  def _getResizableRows(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTableViewPrivate::resizableRows'.
+    """
+    #  reads the data member bool QQuickTableViewPrivate::resizableRows
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate13resizableRows',
+    )
+
+  @m_cursorSet.GET
+  def _getM_cursorSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTableViewPrivate::m_cursorSet'.
+    """
+    #  reads the data member bool QQuickTableViewPrivate::m_cursorSet
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate11m_cursorSet',
+    )
+
+  @isTransposed.GET
+  def _getIsTransposed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTableViewPrivate::isTransposed'.
+    """
+    #  reads the data member bool QQuickTableViewPrivate::isTransposed
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate12isTransposed',
+    )
+
+  @warnNoSelectionModel.GET
+  def _getWarnNoSelectionModel(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTableViewPrivate::warnNoSelectionModel'.
+    """
+    #  reads the data member bool
+    #      QQuickTableViewPrivate::warnNoSelectionModel
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate20warnNoSelectionModel',
+    )
+
+  @assignedDelegateModelAccess.GET
+  def _getAssignedDelegateModelAccess(
+      self,
+  ) -> QQmlDelegateModel.DelegateModelAccess:
+    """
+    Reads Qt's data member 'QQmlDelegateModel::DelegateModelAccess
+    QQuickTableViewPrivate::assignedDelegateModelAccess'.
+    """
+    #  reads the data member QQmlDelegateModel::DelegateModelAccess
+    #      QQuickTableViewPrivate::assignedDelegateModelAccess
+    return QQmlDelegateModel.DelegateModelAccess(self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate27assignedDelegateModelAccess',
+    ))
+
+  @rowHeightProvider.GET
+  def _getRowHeightProvider(self) -> QJSValue:
+    """
+    Reads Qt's data member 'QJSValue
+    QQuickTableViewPrivate::rowHeightProvider' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QJSValue
+    #      QQuickTableViewPrivate::rowHeightProvider
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate17rowHeightProvider',
+    )
+    from ..QtQml import QJSValue
+    return QJSValue._cuteInside(address, self)
+
+  @columnWidthProvider.GET
+  def _getColumnWidthProvider(self) -> QJSValue:
+    """
+    Reads Qt's data member 'QJSValue
+    QQuickTableViewPrivate::columnWidthProvider' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QJSValue
+    #      QQuickTableViewPrivate::columnWidthProvider
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate19columnWidthProvider',
+    )
+    from ..QtQml import QJSValue
+    return QJSValue._cuteInside(address, self)
+
+  @cachedColumnWidth.GET
+  def _getCachedColumnWidth(self) -> EdgeRange:
+    """
+    Reads Qt's data member 'QQuickTableViewPrivate::EdgeRange
+    QQuickTableViewPrivate::cachedColumnWidth' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member EdgeRange
+    #      QQuickTableViewPrivate::cachedColumnWidth
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate17cachedColumnWidth',
+    )
+    return QQuickTableViewPrivate.EdgeRange._cuteInside(address, self)
+
+  @cachedRowHeight.GET
+  def _getCachedRowHeight(self) -> EdgeRange:
+    """
+    Reads Qt's data member 'QQuickTableViewPrivate::EdgeRange
+    QQuickTableViewPrivate::cachedRowHeight' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member EdgeRange
+    #      QQuickTableViewPrivate::cachedRowHeight
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate15cachedRowHeight',
+    )
+    return QQuickTableViewPrivate.EdgeRange._cuteInside(address, self)
+
+  @averageEdgeSize.GET
+  def _getAverageEdgeSize(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QQuickTableViewPrivate::averageEdgeSize'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTableViewPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSizeF QQuickTableViewPrivate::averageEdgeSize
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate15averageEdgeSize',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @assignedSyncDirection.GET
+  def _getAssignedSyncDirection(self) -> Qt.Orientations:
+    """
+    Reads Qt's data member 'Qt::Orientations
+    QQuickTableViewPrivate::assignedSyncDirection'.
+    """
+    #  reads the data member Qt::Orientations
+    #      QQuickTableViewPrivate::assignedSyncDirection
+    return Qt.Orientations(self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate21assignedSyncDirection',
+    ))
+
+  @selectionBehavior.GET
+  def _getSelectionBehavior(self) -> QQuickTableView.SelectionBehavior:
+    """
+    Reads Qt's data member 'QQuickTableView::SelectionBehavior
+    QQuickTableViewPrivate::selectionBehavior'.
+    """
+    #  reads the data member QQuickTableView::SelectionBehavior
+    #      QQuickTableViewPrivate::selectionBehavior
+    return QQuickTableView.SelectionBehavior(self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate17selectionBehavior',
+    ))
+
+  @selectionMode.GET
+  def _getSelectionMode(self) -> QQuickTableView.SelectionMode:
+    """
+    Reads Qt's data member 'QQuickTableView::SelectionMode
+    QQuickTableViewPrivate::selectionMode'.
+    """
+    #  reads the data member QQuickTableView::SelectionMode
+    #      QQuickTableViewPrivate::selectionMode
+    return QQuickTableView.SelectionMode(self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate13selectionMode',
+    ))
+
+  @selectionFlag.GET
+  def _getSelectionFlag(self) -> QItemSelectionModel.SelectionFlag:
+    """
+    Reads Qt's data member 'QItemSelectionModel::SelectionFlag
+    QQuickTableViewPrivate::selectionFlag'.
+    """
+    #  reads the data member QItemSelectionModel::SelectionFlag
+    #      QQuickTableViewPrivate::selectionFlag
+    return QItemSelectionModel.SelectionFlag(self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate13selectionFlag',
+    ))
+
+  @inSelectionModelUpdate.GET
+  def _getInSelectionModelUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTableViewPrivate::inSelectionModelUpdate'.
+    """
+    #  reads the data member bool
+    #      QQuickTableViewPrivate::inSelectionModelUpdate
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate22inSelectionModelUpdate',
+    )
+
+  @needsModelSynchronization.GET
+  def _getNeedsModelSynchronization(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTableViewPrivate::needsModelSynchronization'.
+    """
+    #  reads the data member bool
+    #      QQuickTableViewPrivate::needsModelSynchronization
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate25needsModelSynchronization',
+    )
+
+  @assignedPositionViewAtRowAfterRebuild.GET
+  def _getAssignedPositionViewAtRowAfterRebuild(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickTableViewPrivate::assignedPositionViewAtRowAfterRebuild'.
+    """
+    #  reads the data member int
+    #      QQuickTableViewPrivate::assignedPositionViewAtRowAfterRebuild
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate37assignedPositionViewAtRowAfte'
+        'rRebuild',
+    )
+
+  @assignedPositionViewAtColumnAfterRebuild.GET
+  def _getAssignedPositionViewAtColumnAfterRebuild(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickTableViewPrivate::assignedPositionViewAtColumnAfterRebuild'.
+    """
+    #  reads the data member int
+    #      QQuickTableViewPrivate::assignedPositionViewAtColumnAfterRebuild
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate40assignedPositionViewAtColumnA'
+        'fterRebuild',
+    )
+
+  @positionViewAtRowAfterRebuild.GET
+  def _getPositionViewAtRowAfterRebuild(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickTableViewPrivate::positionViewAtRowAfterRebuild'.
+    """
+    #  reads the data member int
+    #      QQuickTableViewPrivate::positionViewAtRowAfterRebuild
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate29positionViewAtRowAfterRebuild',
+    )
+
+  @positionViewAtColumnAfterRebuild.GET
+  def _getPositionViewAtColumnAfterRebuild(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickTableViewPrivate::positionViewAtColumnAfterRebuild'.
+    """
+    #  reads the data member int
+    #      QQuickTableViewPrivate::positionViewAtColumnAfterRebuild
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate32positionViewAtColumnAfterRebu'
+        'ild',
+    )
+
+  @positionViewAtRowOffset.GET
+  def _getPositionViewAtRowOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickTableViewPrivate::positionViewAtRowOffset'.
+    """
+    #  reads the data member qreal
+    #      QQuickTableViewPrivate::positionViewAtRowOffset
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate23positionViewAtRowOffset',
+    )
+
+  @positionViewAtColumnOffset.GET
+  def _getPositionViewAtColumnOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickTableViewPrivate::positionViewAtColumnOffset'.
+    """
+    #  reads the data member qreal
+    #      QQuickTableViewPrivate::positionViewAtColumnOffset
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate26positionViewAtColumnOffset',
+    )
+
+  @positionViewAtRowSubRect.GET
+  def _getPositionViewAtRowSubRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QQuickTableViewPrivate::positionViewAtRowSubRect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF
+    #      QQuickTableViewPrivate::positionViewAtRowSubRect
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate24positionViewAtRowSubRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @positionViewAtColumnSubRect.GET
+  def _getPositionViewAtColumnSubRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QQuickTableViewPrivate::positionViewAtColumnSubRect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF
+    #      QQuickTableViewPrivate::positionViewAtColumnSubRect
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate27positionViewAtColumnSubRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @positionViewAtRowAlignment.GET
+  def _getPositionViewAtRowAlignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment
+    QQuickTableViewPrivate::positionViewAtRowAlignment'.
+    """
+    #  reads the data member Qt::Alignment
+    #      QQuickTableViewPrivate::positionViewAtRowAlignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate26positionViewAtRowAlignment',
+    ))
+
+  @positionViewAtColumnAlignment.GET
+  def _getPositionViewAtColumnAlignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment
+    QQuickTableViewPrivate::positionViewAtColumnAlignment'.
+    """
+    #  reads the data member Qt::Alignment
+    #      QQuickTableViewPrivate::positionViewAtColumnAlignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate29positionViewAtColumnAlignment',
+    ))
+
+  @selectionStartCell.GET
+  def _getSelectionStartCell(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    QQuickTableViewPrivate::selectionStartCell' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      QQuickTableViewPrivate::selectionStartCell
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate18selectionStartCell',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @selectionEndCell.GET
+  def _getSelectionEndCell(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QQuickTableViewPrivate::selectionEndCell'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTableViewPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPoint QQuickTableViewPrivate::selectionEndCell
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate16selectionEndCell',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @existingSelection.GET
+  def _getExistingSelection(self) -> QItemSelection:
+    """
+    Reads Qt's data member 'QItemSelection
+    QQuickTableViewPrivate::existingSelection' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QItemSelection
+    #      QQuickTableViewPrivate::existingSelection
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate17existingSelection',
+    )
+    from ..QtCore import QItemSelection
+    return QItemSelection._cuteInside(address, self)
+
+  @edgesBeforeRebuild.GET
+  def _getEdgesBeforeRebuild(self) -> QMargins:
+    """
+    Reads Qt's data member 'QMargins
+    QQuickTableViewPrivate::edgesBeforeRebuild' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMargins
+    #      QQuickTableViewPrivate::edgesBeforeRebuild
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate18edgesBeforeRebuild',
+    )
+    from ..QtCore import QMargins
+    return QMargins._cuteInside(address, self)
+
+  @tableSizeBeforeRebuild.GET
+  def _getTableSizeBeforeRebuild(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    QQuickTableViewPrivate::tableSizeBeforeRebuild' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize
+    #      QQuickTableViewPrivate::tableSizeBeforeRebuild
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate22tableSizeBeforeRebuild',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @currentRow.GET
+  def _getCurrentRow(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTableViewPrivate::currentRow'.
+    """
+    #  reads the data member int QQuickTableViewPrivate::currentRow
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate10currentRow',
+    )
+
+  @currentColumn.GET
+  def _getCurrentColumn(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTableViewPrivate::currentColumn'.
+    """
+    #  reads the data member int QQuickTableViewPrivate::currentColumn
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate13currentColumn',
+    )
+
+  @hoverHandler.GET
+  def _getHoverHandler(self) -> Optional[QQuickTableViewHoverHandler]:
+    """
+    Reads Qt's data member 'QQuickTableViewHoverHandler *
+    QQuickTableViewPrivate::hoverHandler'.
+    """
+    #  reads the data member QQuickTableViewHoverHandler *
+    #      QQuickTableViewPrivate::hoverHandler
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate12hoverHandler',
+    )
+    from . import QQuickTableViewHoverHandler
+    return QQuickTableViewHoverHandler._cuteAt(address)
+
+  @resizeHandler.GET
+  def _getResizeHandler(self) -> Optional[QQuickTableViewResizeHandler]:
+    """
+    Reads Qt's data member 'QQuickTableViewResizeHandler *
+    QQuickTableViewPrivate::resizeHandler'.
+    """
+    #  reads the data member QQuickTableViewResizeHandler *
+    #      QQuickTableViewPrivate::resizeHandler
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate13resizeHandler',
+    )
+    from . import QQuickTableViewResizeHandler
+    return QQuickTableViewResizeHandler._cuteAt(address)
+
+  @sectionDragHandler.GET
+  def _getSectionDragHandler(
+      self,
+  ) -> Optional[QQuickTableViewSectionDragHandler]:
+    """
+    Reads Qt's data member 'QQuickTableViewSectionDragHandler *
+    QQuickTableViewPrivate::sectionDragHandler'.
+    """
+    #  reads the data member QQuickTableViewSectionDragHandler *
+    #      QQuickTableViewPrivate::sectionDragHandler
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate18sectionDragHandler',
+    )
+    from . import QQuickTableViewSectionDragHandler
+    return QQuickTableViewSectionDragHandler._cuteAt(address)
+
+  @activePtrHandler.GET
+  def _getActivePtrHandler(self) -> Optional[QQuickTableViewPointerHandler]:
+    """
+    Reads Qt's data member 'QQuickTableViewPointerHandler *
+    QQuickTableViewPrivate::activePtrHandler'.
+    """
+    #  reads the data member QQuickTableViewPointerHandler *
+    #      QQuickTableViewPrivate::activePtrHandler
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate16activePtrHandler',
+    )
+    from . import QQuickTableViewPointerHandler
+    return QQuickTableViewPointerHandler._cuteAt(address)
+
+  @editModel.GET
+  def _getEditModel(self) -> Optional[QQmlTableInstanceModel]:
+    """
+    Reads Qt's data member 'QQmlTableInstanceModel *
+    QQuickTableViewPrivate::editModel'.
+    """
+    #  reads the data member QQmlTableInstanceModel *
+    #      QQuickTableViewPrivate::editModel
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate9editModel',
+    )
+    from ..QtQmlModels import QQmlTableInstanceModel
+    return QQmlTableInstanceModel._cuteAt(address)
+
+  @editItem.GET
+  def _getEditItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickTableViewPrivate::editItem'.
+    """
+    #  reads the data member QQuickItem * QQuickTableViewPrivate::editItem
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate8editItem',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @editIndex.GET
+  def _getEditIndex(self) -> QPersistentModelIndex:
+    """
+    Reads Qt's data member 'QPersistentModelIndex
+    QQuickTableViewPrivate::editIndex' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPersistentModelIndex
+    #      QQuickTableViewPrivate::editIndex
+    address = self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate9editIndex',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QPersistentModelIndex._cuteInside(address, self)
+
+  @editTriggers.GET
+  def _getEditTriggers(self) -> QQuickTableView.EditTriggers:
+    """
+    Reads Qt's data member 'QQuickTableView::EditTriggers
+    QQuickTableViewPrivate::editTriggers'.
+    """
+    #  reads the data member QQuickTableView::EditTriggers
+    #      QQuickTableViewPrivate::editTriggers
+    return QQuickTableView.EditTriggers(self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate12editTriggers',
+    ))
+
+  @forcedIncubationMode.GET
+  def _getForcedIncubationMode(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickTableViewPrivate::forcedIncubationMode'.
+    """
+    #  reads the data member QString
+    #      QQuickTableViewPrivate::forcedIncubationMode
+    return self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate20forcedIncubationMode',
+    )
+
+  @m_sectionState.GET
+  def _getM_sectionState(self) -> SectionState:
+    """
+    Reads Qt's data member 'QQuickTableViewPrivate::SectionState
+    QQuickTableViewPrivate::m_sectionState'.
+    """
+    #  reads the data member SectionState
+    #      QQuickTableViewPrivate::m_sectionState
+    return QQuickTableViewPrivate.SectionState(self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate14m_sectionState',
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -1496,7 +3089,6 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     address = self.uglySide.call(
         'ritual_ZNK22QQuickTableViewPrivate12rootSyncViewEv',
     )
-    from . import QQuickTableView
     return QQuickTableView._cuteAt(address)
 
   @overload(Qt.Edge, int)
@@ -2115,6 +3707,1127 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @loadedItems.SET
+  def _setLoadedItems(self, value: QHash[int, FxTableItem]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, FxTableItem *>
+    QQuickTableViewPrivate::loadedItems'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import FxTableItem
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, FxTableItem](value)
+    if not isinstance(value, QHash[int, FxTableItem]):
+      raise TypeException('loadedItems', value, QHash[int, FxTableItem])
+    #  writes the data member QHash<int, FxTableItem *>
+    #      QQuickTableViewPrivate::loadedItems
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate11loadedItems',
+        self._valueOf(value),
+    )
+
+  @model.SET
+  def _setModel(self, value: QQmlInstanceModel) -> None:
+    """
+    Writes Qt's data member 'QQmlInstanceModel *
+    QQuickTableViewPrivate::model'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQmlModels import QQmlInstanceModel
+    if not isinstance(value, (QQmlInstanceModel, NoneType)):
+      raise TypeException('model', value, QQmlInstanceModel, NoneType)
+    #  writes the data member QQmlInstanceModel *
+    #      QQuickTableViewPrivate::model
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate5model', self._addressOf(value),
+    )
+
+  @assignedModel.SET
+  def _setAssignedModel(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QQuickTableViewPrivate::assignedModel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('assignedModel', value, QVariant)
+    #  writes the data member QVariant QQuickTableViewPrivate::assignedModel
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate13assignedModel',
+        self._valueOf(value),
+    )
+
+  @loadedTableOuterRect.SET
+  def _setLoadedTableOuterRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QQuickTableViewPrivate::loadedTableOuterRect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('loadedTableOuterRect', value, QRectF)
+    #  writes the data member QRectF
+    #      QQuickTableViewPrivate::loadedTableOuterRect
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate20loadedTableOuterRect',
+        self._valueOf(value),
+    )
+
+  @loadedTableInnerRect.SET
+  def _setLoadedTableInnerRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QQuickTableViewPrivate::loadedTableInnerRect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('loadedTableInnerRect', value, QRectF)
+    #  writes the data member QRectF
+    #      QQuickTableViewPrivate::loadedTableInnerRect
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate20loadedTableInnerRect',
+        self._valueOf(value),
+    )
+
+  @origin.SET
+  def _setOrigin(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickTableViewPrivate::origin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('origin', value, QPointF)
+    #  writes the data member QPointF QQuickTableViewPrivate::origin
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate6origin',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @endExtent.SET
+  def _setEndExtent(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QQuickTableViewPrivate::endExtent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('endExtent', value, QSizeF)
+    #  writes the data member QSizeF QQuickTableViewPrivate::endExtent
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate9endExtent',
+        self._valueOf(value),
+    )
+
+  @viewportRect.SET
+  def _setViewportRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QQuickTableViewPrivate::viewportRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('viewportRect', value, QRectF)
+    #  writes the data member QRectF QQuickTableViewPrivate::viewportRect
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate12viewportRect',
+        self._valueOf(value),
+    )
+
+  @tableSize.SET
+  def _setTableSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQuickTableViewPrivate::tableSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('tableSize', value, QSize)
+    #  writes the data member QSize QQuickTableViewPrivate::tableSize
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate9tableSize',
+        self._valueOf(value),
+    )
+
+  @rebuildState.SET
+  def _setRebuildState(self, value: RebuildState) -> None:
+    """
+    Writes Qt's data member 'QQuickTableViewPrivate::RebuildState
+    QQuickTableViewPrivate::rebuildState'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTableViewPrivate.RebuildState):
+      raise TypeException(
+          'rebuildState', value, QQuickTableViewPrivate.RebuildState)
+    #  writes the data member RebuildState
+    #      QQuickTableViewPrivate::rebuildState
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate12rebuildState', value.value,
+    )
+
+  @rebuildOptions.SET
+  def _setRebuildOptions(self, value: RebuildOptions) -> None:
+    """
+    Writes Qt's data member 'QQuickTableViewPrivate::RebuildOptions
+    QQuickTableViewPrivate::rebuildOptions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTableViewPrivate.RebuildOptions):
+      raise TypeException(
+          'rebuildOptions', value, QQuickTableViewPrivate.RebuildOptions)
+    #  writes the data member RebuildOptions
+    #      QQuickTableViewPrivate::rebuildOptions
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate14rebuildOptions', value.value,
+    )
+
+  @scheduledRebuildOptions.SET
+  def _setScheduledRebuildOptions(self, value: RebuildOptions) -> None:
+    """
+    Writes Qt's data member 'QQuickTableViewPrivate::RebuildOptions
+    QQuickTableViewPrivate::scheduledRebuildOptions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTableViewPrivate.RebuildOptions):
+      raise TypeException(
+          'scheduledRebuildOptions', value, QQuickTableViewPrivate.RebuildOptions)
+    #  writes the data member RebuildOptions
+    #      QQuickTableViewPrivate::scheduledRebuildOptions
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate23scheduledRebuildOptions',
+        value.value,
+    )
+
+  @loadRequest.SET
+  def _setLoadRequest(self, value: TableEdgeLoadRequest) -> None:
+    """
+    Writes Qt's data member 'QQuickTableViewPrivate::TableEdgeLoadRequest
+    QQuickTableViewPrivate::loadRequest'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTableViewPrivate.TableEdgeLoadRequest):
+      raise TypeException(
+          'loadRequest', value, QQuickTableViewPrivate.TableEdgeLoadRequest)
+    #  writes the data member TableEdgeLoadRequest
+    #      QQuickTableViewPrivate::loadRequest
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate11loadRequest',
+        self._valueOf(value),
+    )
+
+  @cellSpacing.SET
+  def _setCellSpacing(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QQuickTableViewPrivate::cellSpacing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('cellSpacing', value, QSizeF)
+    #  writes the data member QSizeF QQuickTableViewPrivate::cellSpacing
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate11cellSpacing',
+        self._valueOf(value),
+    )
+
+  @blockItemCreatedCallback.SET
+  def _setBlockItemCreatedCallback(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTableViewPrivate::blockItemCreatedCallback'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('blockItemCreatedCallback', value, bool)
+    #  writes the data member bool
+    #      QQuickTableViewPrivate::blockItemCreatedCallback
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate24blockItemCreatedCallback',
+        value,
+    )
+
+  @layoutWarningIssued.SET
+  def _setLayoutWarningIssued(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTableViewPrivate::layoutWarningIssued'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('layoutWarningIssued', value, bool)
+    #  writes the data member bool
+    #      QQuickTableViewPrivate::layoutWarningIssued
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate19layoutWarningIssued', value,
+    )
+
+  @polishing.SET
+  def _setPolishing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTableViewPrivate::polishing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('polishing', value, bool)
+    #  writes the data member bool QQuickTableViewPrivate::polishing
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate9polishing', value,
+    )
+
+  @syncVertically.SET
+  def _setSyncVertically(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTableViewPrivate::syncVertically'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('syncVertically', value, bool)
+    #  writes the data member bool QQuickTableViewPrivate::syncVertically
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate14syncVertically', value,
+    )
+
+  @syncHorizontally.SET
+  def _setSyncHorizontally(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTableViewPrivate::syncHorizontally'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('syncHorizontally', value, bool)
+    #  writes the data member bool QQuickTableViewPrivate::syncHorizontally
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate16syncHorizontally', value,
+    )
+
+  @inSetLocalViewportPos.SET
+  def _setInSetLocalViewportPos(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTableViewPrivate::inSetLocalViewportPos'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inSetLocalViewportPos', value, bool)
+    #  writes the data member bool
+    #      QQuickTableViewPrivate::inSetLocalViewportPos
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate21inSetLocalViewportPos', value,
+    )
+
+  @inSyncViewportPosRecursive.SET
+  def _setInSyncViewportPosRecursive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTableViewPrivate::inSyncViewportPosRecursive'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inSyncViewportPosRecursive', value, bool)
+    #  writes the data member bool
+    #      QQuickTableViewPrivate::inSyncViewportPosRecursive
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate26inSyncViewportPosRecursive',
+        value,
+    )
+
+  @inUpdateContentSize.SET
+  def _setInUpdateContentSize(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTableViewPrivate::inUpdateContentSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inUpdateContentSize', value, bool)
+    #  writes the data member bool
+    #      QQuickTableViewPrivate::inUpdateContentSize
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate19inUpdateContentSize', value,
+    )
+
+  @animate.SET
+  def _setAnimate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTableViewPrivate::animate'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('animate', value, bool)
+    #  writes the data member bool QQuickTableViewPrivate::animate
+    self.uglySide.call('ritual_set_22QQuickTableViewPrivate7animate', value)
+
+  @keyNavigationEnabled.SET
+  def _setKeyNavigationEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTableViewPrivate::keyNavigationEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('keyNavigationEnabled', value, bool)
+    #  writes the data member bool
+    #      QQuickTableViewPrivate::keyNavigationEnabled
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate20keyNavigationEnabled', value,
+    )
+
+  @pointerNavigationEnabled.SET
+  def _setPointerNavigationEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTableViewPrivate::pointerNavigationEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pointerNavigationEnabled', value, bool)
+    #  writes the data member bool
+    #      QQuickTableViewPrivate::pointerNavigationEnabled
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate24pointerNavigationEnabled',
+        value,
+    )
+
+  @alternatingRows.SET
+  def _setAlternatingRows(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTableViewPrivate::alternatingRows'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('alternatingRows', value, bool)
+    #  writes the data member bool QQuickTableViewPrivate::alternatingRows
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate15alternatingRows', value,
+    )
+
+  @resizableColumns.SET
+  def _setResizableColumns(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTableViewPrivate::resizableColumns'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('resizableColumns', value, bool)
+    #  writes the data member bool QQuickTableViewPrivate::resizableColumns
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate16resizableColumns', value,
+    )
+
+  @resizableRows.SET
+  def _setResizableRows(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTableViewPrivate::resizableRows'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('resizableRows', value, bool)
+    #  writes the data member bool QQuickTableViewPrivate::resizableRows
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate13resizableRows', value,
+    )
+
+  @m_cursorSet.SET
+  def _setM_cursorSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTableViewPrivate::m_cursorSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_cursorSet', value, bool)
+    #  writes the data member bool QQuickTableViewPrivate::m_cursorSet
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate11m_cursorSet', value,
+    )
+
+  @isTransposed.SET
+  def _setIsTransposed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTableViewPrivate::isTransposed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isTransposed', value, bool)
+    #  writes the data member bool QQuickTableViewPrivate::isTransposed
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate12isTransposed', value,
+    )
+
+  @warnNoSelectionModel.SET
+  def _setWarnNoSelectionModel(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTableViewPrivate::warnNoSelectionModel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('warnNoSelectionModel', value, bool)
+    #  writes the data member bool
+    #      QQuickTableViewPrivate::warnNoSelectionModel
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate20warnNoSelectionModel', value,
+    )
+
+  @assignedDelegateModelAccess.SET
+  def _setAssignedDelegateModelAccess(
+      self,
+      value: QQmlDelegateModel.DelegateModelAccess,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlDelegateModel::DelegateModelAccess
+    QQuickTableViewPrivate::assignedDelegateModelAccess'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlDelegateModel.DelegateModelAccess):
+      raise TypeException(
+          'assignedDelegateModelAccess', value, QQmlDelegateModel.DelegateModelAccess)
+    #  writes the data member QQmlDelegateModel::DelegateModelAccess
+    #      QQuickTableViewPrivate::assignedDelegateModelAccess
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate27assignedDelegateModelAccess',
+        value.value,
+    )
+
+  @rowHeightProvider.SET
+  def _setRowHeightProvider(self, value: QJSValue) -> None:
+    """
+    Writes Qt's data member 'QJSValue
+    QQuickTableViewPrivate::rowHeightProvider'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QJSValue
+    if not isinstance(value, QJSValue):
+      raise TypeException('rowHeightProvider', value, QJSValue)
+    #  writes the data member QJSValue
+    #      QQuickTableViewPrivate::rowHeightProvider
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate17rowHeightProvider',
+        self._valueOf(value),
+    )
+
+  @columnWidthProvider.SET
+  def _setColumnWidthProvider(self, value: QJSValue) -> None:
+    """
+    Writes Qt's data member 'QJSValue
+    QQuickTableViewPrivate::columnWidthProvider'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QJSValue
+    if not isinstance(value, QJSValue):
+      raise TypeException('columnWidthProvider', value, QJSValue)
+    #  writes the data member QJSValue
+    #      QQuickTableViewPrivate::columnWidthProvider
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate19columnWidthProvider',
+        self._valueOf(value),
+    )
+
+  @cachedColumnWidth.SET
+  def _setCachedColumnWidth(self, value: EdgeRange) -> None:
+    """
+    Writes Qt's data member 'QQuickTableViewPrivate::EdgeRange
+    QQuickTableViewPrivate::cachedColumnWidth'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTableViewPrivate.EdgeRange):
+      raise TypeException(
+          'cachedColumnWidth', value, QQuickTableViewPrivate.EdgeRange)
+    #  writes the data member EdgeRange
+    #      QQuickTableViewPrivate::cachedColumnWidth
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate17cachedColumnWidth',
+        self._valueOf(value),
+    )
+
+  @cachedRowHeight.SET
+  def _setCachedRowHeight(self, value: EdgeRange) -> None:
+    """
+    Writes Qt's data member 'QQuickTableViewPrivate::EdgeRange
+    QQuickTableViewPrivate::cachedRowHeight'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTableViewPrivate.EdgeRange):
+      raise TypeException(
+          'cachedRowHeight', value, QQuickTableViewPrivate.EdgeRange)
+    #  writes the data member EdgeRange
+    #      QQuickTableViewPrivate::cachedRowHeight
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate15cachedRowHeight',
+        self._valueOf(value),
+    )
+
+  @averageEdgeSize.SET
+  def _setAverageEdgeSize(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QQuickTableViewPrivate::averageEdgeSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('averageEdgeSize', value, QSizeF)
+    #  writes the data member QSizeF QQuickTableViewPrivate::averageEdgeSize
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate15averageEdgeSize',
+        self._valueOf(value),
+    )
+
+  @assignedSyncDirection.SET
+  def _setAssignedSyncDirection(self, value: Qt.Orientations) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientations
+    QQuickTableViewPrivate::assignedSyncDirection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientations):
+      raise TypeException('assignedSyncDirection', value, Qt.Orientations)
+    #  writes the data member Qt::Orientations
+    #      QQuickTableViewPrivate::assignedSyncDirection
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate21assignedSyncDirection',
+        value.value,
+    )
+
+  @selectionBehavior.SET
+  def _setSelectionBehavior(
+      self,
+      value: QQuickTableView.SelectionBehavior,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickTableView::SelectionBehavior
+    QQuickTableViewPrivate::selectionBehavior'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTableView.SelectionBehavior):
+      raise TypeException(
+          'selectionBehavior', value, QQuickTableView.SelectionBehavior)
+    #  writes the data member QQuickTableView::SelectionBehavior
+    #      QQuickTableViewPrivate::selectionBehavior
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate17selectionBehavior',
+        value.value,
+    )
+
+  @selectionMode.SET
+  def _setSelectionMode(self, value: QQuickTableView.SelectionMode) -> None:
+    """
+    Writes Qt's data member 'QQuickTableView::SelectionMode
+    QQuickTableViewPrivate::selectionMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTableView.SelectionMode):
+      raise TypeException(
+          'selectionMode', value, QQuickTableView.SelectionMode)
+    #  writes the data member QQuickTableView::SelectionMode
+    #      QQuickTableViewPrivate::selectionMode
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate13selectionMode', value.value,
+    )
+
+  @selectionFlag.SET
+  def _setSelectionFlag(
+      self,
+      value: QItemSelectionModel.SelectionFlag,
+  ) -> None:
+    """
+    Writes Qt's data member 'QItemSelectionModel::SelectionFlag
+    QQuickTableViewPrivate::selectionFlag'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QItemSelectionModel.SelectionFlag):
+      raise TypeException(
+          'selectionFlag', value, QItemSelectionModel.SelectionFlag)
+    #  writes the data member QItemSelectionModel::SelectionFlag
+    #      QQuickTableViewPrivate::selectionFlag
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate13selectionFlag', value.value,
+    )
+
+  @inSelectionModelUpdate.SET
+  def _setInSelectionModelUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTableViewPrivate::inSelectionModelUpdate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inSelectionModelUpdate', value, bool)
+    #  writes the data member bool
+    #      QQuickTableViewPrivate::inSelectionModelUpdate
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate22inSelectionModelUpdate', value,
+    )
+
+  @needsModelSynchronization.SET
+  def _setNeedsModelSynchronization(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTableViewPrivate::needsModelSynchronization'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('needsModelSynchronization', value, bool)
+    #  writes the data member bool
+    #      QQuickTableViewPrivate::needsModelSynchronization
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate25needsModelSynchronization',
+        value,
+    )
+
+  @assignedPositionViewAtRowAfterRebuild.SET
+  def _setAssignedPositionViewAtRowAfterRebuild(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickTableViewPrivate::assignedPositionViewAtRowAfterRebuild'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException(
+          'assignedPositionViewAtRowAfterRebuild', value, int)
+    #  writes the data member int
+    #      QQuickTableViewPrivate::assignedPositionViewAtRowAfterRebuild
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate37assignedPositionViewAtRowAfte'
+        'rRebuild',
+        value,
+    )
+
+  @assignedPositionViewAtColumnAfterRebuild.SET
+  def _setAssignedPositionViewAtColumnAfterRebuild(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickTableViewPrivate::assignedPositionViewAtColumnAfterRebuild'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException(
+          'assignedPositionViewAtColumnAfterRebuild', value, int)
+    #  writes the data member int
+    #      QQuickTableViewPrivate::assignedPositionViewAtColumnAfterRebuild
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate40assignedPositionViewAtColumnA'
+        'fterRebuild',
+        value,
+    )
+
+  @positionViewAtRowAfterRebuild.SET
+  def _setPositionViewAtRowAfterRebuild(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickTableViewPrivate::positionViewAtRowAfterRebuild'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('positionViewAtRowAfterRebuild', value, int)
+    #  writes the data member int
+    #      QQuickTableViewPrivate::positionViewAtRowAfterRebuild
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate29positionViewAtRowAfterRebuild',
+        value,
+    )
+
+  @positionViewAtColumnAfterRebuild.SET
+  def _setPositionViewAtColumnAfterRebuild(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickTableViewPrivate::positionViewAtColumnAfterRebuild'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('positionViewAtColumnAfterRebuild', value, int)
+    #  writes the data member int
+    #      QQuickTableViewPrivate::positionViewAtColumnAfterRebuild
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate32positionViewAtColumnAfterRebu'
+        'ild',
+        value,
+    )
+
+  @positionViewAtRowOffset.SET
+  def _setPositionViewAtRowOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickTableViewPrivate::positionViewAtRowOffset'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('positionViewAtRowOffset', value, int, float)
+    #  writes the data member qreal
+    #      QQuickTableViewPrivate::positionViewAtRowOffset
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate23positionViewAtRowOffset',
+        value,
+    )
+
+  @positionViewAtColumnOffset.SET
+  def _setPositionViewAtColumnOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickTableViewPrivate::positionViewAtColumnOffset'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('positionViewAtColumnOffset', value, int, float)
+    #  writes the data member qreal
+    #      QQuickTableViewPrivate::positionViewAtColumnOffset
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate26positionViewAtColumnOffset',
+        value,
+    )
+
+  @positionViewAtRowSubRect.SET
+  def _setPositionViewAtRowSubRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QQuickTableViewPrivate::positionViewAtRowSubRect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('positionViewAtRowSubRect', value, QRectF)
+    #  writes the data member QRectF
+    #      QQuickTableViewPrivate::positionViewAtRowSubRect
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate24positionViewAtRowSubRect',
+        self._valueOf(value),
+    )
+
+  @positionViewAtColumnSubRect.SET
+  def _setPositionViewAtColumnSubRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QQuickTableViewPrivate::positionViewAtColumnSubRect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('positionViewAtColumnSubRect', value, QRectF)
+    #  writes the data member QRectF
+    #      QQuickTableViewPrivate::positionViewAtColumnSubRect
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate27positionViewAtColumnSubRect',
+        self._valueOf(value),
+    )
+
+  @positionViewAtRowAlignment.SET
+  def _setPositionViewAtRowAlignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    QQuickTableViewPrivate::positionViewAtRowAlignment'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('positionViewAtRowAlignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment
+    #      QQuickTableViewPrivate::positionViewAtRowAlignment
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate26positionViewAtRowAlignment',
+        value.value,
+    )
+
+  @positionViewAtColumnAlignment.SET
+  def _setPositionViewAtColumnAlignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    QQuickTableViewPrivate::positionViewAtColumnAlignment'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException(
+          'positionViewAtColumnAlignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment
+    #      QQuickTableViewPrivate::positionViewAtColumnAlignment
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate29positionViewAtColumnAlignment',
+        value.value,
+    )
+
+  @selectionStartCell.SET
+  def _setSelectionStartCell(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QQuickTableViewPrivate::selectionStartCell'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('selectionStartCell', value, QPoint)
+    #  writes the data member QPoint
+    #      QQuickTableViewPrivate::selectionStartCell
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate18selectionStartCell',
+        self._valueOf(value),
+    )
+
+  @selectionEndCell.SET
+  def _setSelectionEndCell(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QQuickTableViewPrivate::selectionEndCell'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('selectionEndCell', value, QPoint)
+    #  writes the data member QPoint QQuickTableViewPrivate::selectionEndCell
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate16selectionEndCell',
+        self._valueOf(value),
+    )
+
+  @existingSelection.SET
+  def _setExistingSelection(self, value: QItemSelection) -> None:
+    """
+    Writes Qt's data member 'QItemSelection
+    QQuickTableViewPrivate::existingSelection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QItemSelection
+    if not isinstance(value, QItemSelection):
+      raise TypeException('existingSelection', value, QItemSelection)
+    #  writes the data member QItemSelection
+    #      QQuickTableViewPrivate::existingSelection
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate17existingSelection',
+        self._valueOf(value),
+    )
+
+  @edgesBeforeRebuild.SET
+  def _setEdgesBeforeRebuild(self, value: QMargins) -> None:
+    """
+    Writes Qt's data member 'QMargins
+    QQuickTableViewPrivate::edgesBeforeRebuild'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMargins
+    if not isinstance(value, QMargins):
+      raise TypeException('edgesBeforeRebuild', value, QMargins)
+    #  writes the data member QMargins
+    #      QQuickTableViewPrivate::edgesBeforeRebuild
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate18edgesBeforeRebuild',
+        self._valueOf(value, 'QMargins'),
+    )
+
+  @tableSizeBeforeRebuild.SET
+  def _setTableSizeBeforeRebuild(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    QQuickTableViewPrivate::tableSizeBeforeRebuild'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('tableSizeBeforeRebuild', value, QSize)
+    #  writes the data member QSize
+    #      QQuickTableViewPrivate::tableSizeBeforeRebuild
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate22tableSizeBeforeRebuild',
+        self._valueOf(value),
+    )
+
+  @currentRow.SET
+  def _setCurrentRow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTableViewPrivate::currentRow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentRow', value, int)
+    #  writes the data member int QQuickTableViewPrivate::currentRow
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate10currentRow', value,
+    )
+
+  @currentColumn.SET
+  def _setCurrentColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTableViewPrivate::currentColumn'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentColumn', value, int)
+    #  writes the data member int QQuickTableViewPrivate::currentColumn
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate13currentColumn', value,
+    )
+
+  @hoverHandler.SET
+  def _setHoverHandler(self, value: QQuickTableViewHoverHandler) -> None:
+    """
+    Writes Qt's data member 'QQuickTableViewHoverHandler *
+    QQuickTableViewPrivate::hoverHandler'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickTableViewHoverHandler
+    if not isinstance(value, (QQuickTableViewHoverHandler, NoneType)):
+      raise TypeException(
+          'hoverHandler', value, QQuickTableViewHoverHandler, NoneType)
+    #  writes the data member QQuickTableViewHoverHandler *
+    #      QQuickTableViewPrivate::hoverHandler
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate12hoverHandler',
+        self._addressOf(value),
+    )
+
+  @resizeHandler.SET
+  def _setResizeHandler(self, value: QQuickTableViewResizeHandler) -> None:
+    """
+    Writes Qt's data member 'QQuickTableViewResizeHandler *
+    QQuickTableViewPrivate::resizeHandler'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickTableViewResizeHandler
+    if not isinstance(value, (QQuickTableViewResizeHandler, NoneType)):
+      raise TypeException(
+          'resizeHandler', value, QQuickTableViewResizeHandler, NoneType)
+    #  writes the data member QQuickTableViewResizeHandler *
+    #      QQuickTableViewPrivate::resizeHandler
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate13resizeHandler',
+        self._addressOf(value),
+    )
+
+  @sectionDragHandler.SET
+  def _setSectionDragHandler(
+      self,
+      value: QQuickTableViewSectionDragHandler,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickTableViewSectionDragHandler *
+    QQuickTableViewPrivate::sectionDragHandler'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickTableViewSectionDragHandler
+    if not isinstance(value, (QQuickTableViewSectionDragHandler, NoneType)):
+      raise TypeException(
+          'sectionDragHandler', value, QQuickTableViewSectionDragHandler, NoneType)
+    #  writes the data member QQuickTableViewSectionDragHandler *
+    #      QQuickTableViewPrivate::sectionDragHandler
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate18sectionDragHandler',
+        self._addressOf(value),
+    )
+
+  @activePtrHandler.SET
+  def _setActivePtrHandler(
+      self,
+      value: QQuickTableViewPointerHandler,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickTableViewPointerHandler *
+    QQuickTableViewPrivate::activePtrHandler'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickTableViewPointerHandler
+    if not isinstance(value, (QQuickTableViewPointerHandler, NoneType)):
+      raise TypeException(
+          'activePtrHandler', value, QQuickTableViewPointerHandler, NoneType)
+    #  writes the data member QQuickTableViewPointerHandler *
+    #      QQuickTableViewPrivate::activePtrHandler
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate16activePtrHandler',
+        self._addressOf(value),
+    )
+
+  @editModel.SET
+  def _setEditModel(self, value: QQmlTableInstanceModel) -> None:
+    """
+    Writes Qt's data member 'QQmlTableInstanceModel *
+    QQuickTableViewPrivate::editModel'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQmlModels import QQmlTableInstanceModel
+    if not isinstance(value, (QQmlTableInstanceModel, NoneType)):
+      raise TypeException(
+          'editModel', value, QQmlTableInstanceModel, NoneType)
+    #  writes the data member QQmlTableInstanceModel *
+    #      QQuickTableViewPrivate::editModel
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate9editModel',
+        self._addressOf(value),
+    )
+
+  @editItem.SET
+  def _setEditItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickTableViewPrivate::editItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('editItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickTableViewPrivate::editItem
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate8editItem',
+        self._addressOf(value),
+    )
+
+  @editIndex.SET
+  def _setEditIndex(self, value: QPersistentModelIndex) -> None:
+    """
+    Writes Qt's data member 'QPersistentModelIndex
+    QQuickTableViewPrivate::editIndex'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if not isinstance(value, QPersistentModelIndex):
+      raise TypeException('editIndex', value, QPersistentModelIndex)
+    #  writes the data member QPersistentModelIndex
+    #      QQuickTableViewPrivate::editIndex
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate9editIndex',
+        self._valueOf(value),
+    )
+
+  @editTriggers.SET
+  def _setEditTriggers(self, value: QQuickTableView.EditTriggers) -> None:
+    """
+    Writes Qt's data member 'QQuickTableView::EditTriggers
+    QQuickTableViewPrivate::editTriggers'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTableView.EditTriggers):
+      raise TypeException(
+          'editTriggers', value, QQuickTableView.EditTriggers)
+    #  writes the data member QQuickTableView::EditTriggers
+    #      QQuickTableViewPrivate::editTriggers
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate12editTriggers', value.value,
+    )
+
+  @forcedIncubationMode.SET
+  def _setForcedIncubationMode(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickTableViewPrivate::forcedIncubationMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('forcedIncubationMode', value, str)
+    #  writes the data member QString
+    #      QQuickTableViewPrivate::forcedIncubationMode
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate20forcedIncubationMode', value,
+    )
+
+  @m_sectionState.SET
+  def _setM_sectionState(self, value: SectionState) -> None:
+    """
+    Writes Qt's data member 'QQuickTableViewPrivate::SectionState
+    QQuickTableViewPrivate::m_sectionState'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTableViewPrivate.SectionState):
+      raise TypeException(
+          'm_sectionState', value, QQuickTableViewPrivate.SectionState)
+    #  writes the data member SectionState
+    #      QQuickTableViewPrivate::m_sectionState
+    self.uglySide.call(
+        'ritual_set_22QQuickTableViewPrivate14m_sectionState', value.value,
+    )
+
   @overload(QVariant)
   def setModelImpl(self, newModel: QVariant) -> None:
     """
@@ -2534,7 +5247,6 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     address = self.uglySide.call(
         'ritual_ZN22QQuickTableViewPrivate6q_funcEv',
     )
-    from . import QQuickTableView
     return QQuickTableView._cuteAt(address)
 
   def updatePolish(self) -> None:
@@ -4074,6 +6786,46 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
         'ritual_ZN22QQuickTableViewPrivate18modelResetCallbackEv',
     )
 
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def dataChangedCallback(
+      self,
+      topLeft: QModelIndex,
+      bottomRight: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickTableViewPrivate::dataChangedCallback(const
+    QModelIndex &topLeft, const QModelIndex &bottomRight, const QList<int>
+    &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktableviewprivate.html#dataChangedCallback
+
+    Parameters
+    ----------
+
+    topLeft : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    bottomRight : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQuickTableViewPrivate::dataChangedCallback(const QModelIndex
+    #      &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN22QQuickTableViewPrivate19dataChangedCallbackERK11QModelI'
+        'ndexS2_RK5QListIiE',
+        self._valueOf(topLeft), self._valueOf(bottomRight),
+        self._valueOf(roles),
+    )
+
   @overload(int, Qt.Alignment, float)
   @overload(int, Qt.Alignment, float, QRectF)
   def positionViewAtRow(
@@ -4810,20 +7562,6 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
         "and it is no signal, slot or invokable function giving back "
         "nothing, of a class built on QObject, and Qt's source has no code "
         "for it that could be told from the rest.")
-
-  @staticmethod
-  def dataChangedCallback(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickTableViewPrivate::dataChangedCallback(const QModelIndex
-    &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickTableViewPrivate.dataChangedCallback' has no cute function "
-        "yet. Qt's 'void QQuickTableViewPrivate::dataChangedCallback(const "
-        "QModelIndex &topLeft, const QModelIndex &bottomRight, const "
-        "QList<int> &roles)': names 'QList<int>', which has no cute class "
-        "yet.")
 
   @staticmethod
   def logicalIndicesForOrientation(*__, **_) -> Never:

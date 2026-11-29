@@ -785,6 +785,120 @@
     ],
     "ritual_drop_QV4_Compiler_Codegen__QV4_Compiler_Codegen_Result": [
       "nothing", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen24_volatileMemoryLocations": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen24_volatileMemoryLocations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen7_module": ["address", "address"],
+    "ritual_set_3QV48Compiler7Codegen7_module": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen14_returnAddress": ["int", "address"],
+    "ritual_set_3QV48Compiler7Codegen14_returnAddress": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen8_context": ["address", "address"],
+    "ritual_set_3QV48Compiler7Codegen8_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen16_functionContext": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen16_functionContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen18_labelledStatement": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen18_labelledStatement": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen15jsUnitGenerator": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen15jsUnitGenerator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen17bytecodeGenerator": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen17bytecodeGenerator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen12_returnLabel": ["address", "address"],
+    "ritual_set_3QV48Compiler7Codegen12_returnLabel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen11_strictMode": ["bool", "address"],
+    "ritual_set_3QV48Compiler7Codegen11_strictMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Codegen14useFastLookups": ["bool", "address"],
+    "ritual_set_3QV48Compiler7Codegen14useFastLookups": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Codegen19requiresReturnValue": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen19requiresReturnValue": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Codegen12insideSwitch": ["bool", "address"],
+    "ritual_set_3QV48Compiler7Codegen12insideSwitch": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Codegen21inFormalParameterList": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen21inFormalParameterList": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Codegen22functionEndsWithReturn": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen22functionEndsWithReturn": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Codegen20_tailCallsAreAllowed": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen20_tailCallsAreAllowed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Codegen20storeSourceLocations": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen20storeSourceLocations": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Codegen22m_optionalChainsStates": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Codegen22m_optionalChainsStates": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen11controlFlow": ["address", "address"],
+    "ritual_set_3QV48Compiler7Codegen11controlFlow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen14_fileNameIsUrl": ["bool", "address"],
+    "ritual_set_3QV48Compiler7Codegen14_fileNameIsUrl": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Codegen10_errorType": ["int", "address"],
+    "ritual_set_3QV48Compiler7Codegen10_errorType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Codegen6_error": ["address", "address"],
+    "ritual_set_3QV48Compiler7Codegen6_error": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Codegen10_interface": ["address", "address"],
+    "ritual_set_3QV48Compiler7Codegen10_interface": [
+      "nothing", "address", "address"
     ]
   }
 }

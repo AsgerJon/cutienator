@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QQuickPlatformFontDialog(QPlatformFontDialogHelper):
   Every function of Qt's QQuickPlatformFontDialog that has a ritual and that
   Python can call so far, 9 names in all: 'metaObject', 'tr', 'isValid',
   'setCurrentFont', 'currentFont', 'exec', 'show', 'hide', 'dialog'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickPlatformFontDialog that Python can read are attributes, 1 in all:
+  'm_dialog'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +157,32 @@ class QQuickPlatformFontDialog(QPlatformFontDialogHelper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPlatformFontDialog, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_dialog = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dialog.GET
+  def _getM_dialog(self) -> Optional[QQuickFontDialogImpl]:
+    """
+    Reads Qt's data member 'QQuickFontDialogImpl *
+    QQuickPlatformFontDialog::m_dialog'.
+    """
+    #  reads the data member QQuickFontDialogImpl *
+    #      QQuickPlatformFontDialog::m_dialog
+    address = self.uglySide.call(
+        'ritual_get_24QQuickPlatformFontDialog8m_dialog',
+    )
+    from . import QQuickFontDialogImpl
+    return QQuickFontDialogImpl._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -240,6 +264,23 @@ class QQuickPlatformFontDialog(QPlatformFontDialogHelper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dialog.SET
+  def _setM_dialog(self, value: QQuickFontDialogImpl) -> None:
+    """
+    Writes Qt's data member 'QQuickFontDialogImpl *
+    QQuickPlatformFontDialog::m_dialog'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickFontDialogImpl
+    if not isinstance(value, (QQuickFontDialogImpl, NoneType)):
+      raise TypeException('m_dialog', value, QQuickFontDialogImpl, NoneType)
+    #  writes the data member QQuickFontDialogImpl *
+    #      QQuickPlatformFontDialog::m_dialog
+    self.uglySide.call(
+        'ritual_set_24QQuickPlatformFontDialog8m_dialog',
+        self._addressOf(value),
+    )
 
   @overload(QFont)
   def setCurrentFont(self, font: QFont) -> None:

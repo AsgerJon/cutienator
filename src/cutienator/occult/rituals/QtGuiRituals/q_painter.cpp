@@ -1882,3 +1882,137 @@ void ritual_ZN8QPainter10doSetBrushERK6QBrushPS0_(
     QBrush *rvalue) {
   self->doSetBrush(*lvalue, rvalue);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  void QPainter::drawPoints(const QList<QPointF> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter10drawPointsEPK7QPointFi(
+    QPainter *self,
+    const QList<QPointF> *points) {
+  self->drawPoints(points->constData(), int(points->size()));
+}
+
+//  void QPainter::drawPoints(const QList<QPoint> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter10drawPointsEPK6QPointi(
+    QPainter *self,
+    const QList<QPoint> *points) {
+  self->drawPoints(points->constData(), int(points->size()));
+}
+
+//  void QPainter::drawLines(const QList<QLineF> &lines)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter9drawLinesEPK6QLineFi(
+    QPainter *self,
+    const QList<QLineF> *lines) {
+  self->drawLines(lines->constData(), int(lines->size()));
+}
+
+//  void QPainter::drawLines(const QList<QPointF> &pointPairs)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter9drawLinesEPK7QPointFi(
+    QPainter *self,
+    const QList<QPointF> *pointPairs) {
+  self->drawLines(pointPairs->constData(), int(pointPairs->size()));
+}
+
+//  void QPainter::drawLines(const QList<QLine> &lines)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter9drawLinesEPK5QLinei(
+    QPainter *self,
+    const QList<QLine> *lines) {
+  self->drawLines(lines->constData(), int(lines->size()));
+}
+
+//  void QPainter::drawLines(const QList<QPoint> &pointPairs)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter9drawLinesEPK6QPointi(
+    QPainter *self,
+    const QList<QPoint> *pointPairs) {
+  self->drawLines(pointPairs->constData(), int(pointPairs->size()));
+}
+
+//  void QPainter::drawRects(const QList<QRectF> &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter9drawRectsEPK6QRectFi(
+    QPainter *self,
+    const QList<QRectF> *rects) {
+  self->drawRects(rects->constData(), int(rects->size()));
+}
+
+//  void QPainter::drawRects(const QList<QRect> &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter9drawRectsEPK5QRecti(
+    QPainter *self,
+    const QList<QRect> *rects) {
+  self->drawRects(rects->constData(), int(rects->size()));
+}
+
+//  void QPainter::drawPolyline(const QList<QPointF> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter12drawPolylineEPK7QPointFi(
+    QPainter *self,
+    const QList<QPointF> *points) {
+  self->drawPolyline(points->constData(), int(points->size()));
+}
+
+//  void QPainter::drawPolyline(const QList<QPoint> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter12drawPolylineEPK6QPointi(
+    QPainter *self,
+    const QList<QPoint> *points) {
+  self->drawPolyline(points->constData(), int(points->size()));
+}
+
+//  void QPainter::drawPolygon(const QList<QPointF> &points, Qt::FillRule
+//      fillRule)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter11drawPolygonEPK7QPointFiN2Qt8FillRuleE(
+    QPainter *self,
+    const QList<QPointF> *points,
+    Qt::FillRule fillRule) {
+  self->drawPolygon(points->constData(), int(points->size()), fillRule);
+}
+
+//  void QPainter::drawPolygon(const QList<QPoint> &points, Qt::FillRule
+//      fillRule)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter11drawPolygonEPK6QPointiN2Qt8FillRuleE(
+    QPainter *self,
+    const QList<QPoint> *points,
+    Qt::FillRule fillRule) {
+  self->drawPolygon(points->constData(), int(points->size()), fillRule);
+}
+
+//  void QPainter::drawConvexPolygon(const QList<QPointF> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter17drawConvexPolygonEPK7QPointFi(
+    QPainter *self,
+    const QList<QPointF> *points) {
+  self->drawConvexPolygon(points->constData(), int(points->size()));
+}
+
+//  void QPainter::drawConvexPolygon(const QList<QPoint> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter17drawConvexPolygonEPK6QPointi(
+    QPainter *self,
+    const QList<QPoint> *points) {
+  self->drawConvexPolygon(points->constData(), int(points->size()));
+}
+
+//  void QPainter::drawPixmapFragments(const QList<QPainter::PixmapFragment>
+//      &fragments, const QPixmap &pixmap, PixmapFragmentHints hints)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN8QPainter19drawPixmapFragmentsEPKNS_14PixmapFragmentEiRK7QPixmap6QFlagsINS_18PixmapFragmentHintEE(
+    QPainter *self,
+    const QList<QPainter::PixmapFragment> *fragments,
+    const QPixmap *pixmap,
+    int hints) {
+  self->drawPixmapFragments(
+      fragments->constData(), int(fragments->size()),
+      *pixmap,
+      QFlags<QPainter::PixmapFragmentHint>::fromInt(hints));
+}

@@ -18,3 +18,56 @@ void ritual_ZN9QRhiGles217PipelineCacheDataD1Ev(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+#include <QtCore/qbytearray.h>
+
+//  QRhiGles2::PipelineCacheData::PipelineCacheData()
+extern "C" Q_DECL_EXPORT
+QRhiGles2::PipelineCacheData *ritual_ZN9QRhiGles217PipelineCacheDataC1Ev() {
+  return new QRhiGles2::PipelineCacheData();
+}
+
+//  QRhiGles2::PipelineCacheData::PipelineCacheData(const
+//      QRhiGles2::PipelineCacheData &other)
+extern "C" Q_DECL_EXPORT
+QRhiGles2::PipelineCacheData *ritual_ZN9QRhiGles217PipelineCacheDataC1ERKS0_(
+    const QRhiGles2::PipelineCacheData *other) {
+  return new QRhiGles2::PipelineCacheData(*other);
+}
+
+//  reads the data member quint32 QRhiGles2::PipelineCacheData::format
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QRhiGles217PipelineCacheData6format(
+    QRhiGles2::PipelineCacheData *self) {
+  return self->format;
+}
+
+//  writes the data member quint32 QRhiGles2::PipelineCacheData::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles217PipelineCacheData6format(
+    QRhiGles2::PipelineCacheData *self,
+    quint32 value) {
+  self->format = value;
+}
+
+//  reads the data member QByteArray QRhiGles2::PipelineCacheData::data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_9QRhiGles217PipelineCacheData4data(
+    QRhiGles2::PipelineCacheData *self) {
+  return &self->data;
+}
+
+//  writes the data member QByteArray QRhiGles2::PipelineCacheData::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles217PipelineCacheData4data(
+    QRhiGles2::PipelineCacheData *self,
+    const QByteArray *value) {
+  self->data = *value;
+}
+
+#endif  // QT_CONFIG(opengl)

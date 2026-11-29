@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN17ChartThemeBlueNcsC1Ev": ["address"],
-    "ritual_ZN17ChartThemeBlueNcsD1Ev": ["nothing", "address"]
+    "ritual_ZN17ChartThemeBlueNcsD1Ev": ["nothing", "address"],
+    "ritual_ZN17ChartThemeBlueNcsC1ERKS_": ["address", "address"]
   }
 }

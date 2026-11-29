@@ -238,3 +238,32 @@ void ritual_ZN16QIODevicePrivate14QRingBufferRefD1Ev(
     QIODevicePrivate::QRingBufferRef *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QIODevicePrivate::QRingBufferRef::QRingBufferRef(const
+//      QIODevicePrivate::QRingBufferRef &other)
+extern "C" Q_DECL_EXPORT
+QIODevicePrivate::QRingBufferRef *ritual_ZN16QIODevicePrivate14QRingBufferRefC1ERKS0_(
+    const QIODevicePrivate::QRingBufferRef *other) {
+  return new QIODevicePrivate::QRingBufferRef(*other);
+}
+
+//  reads the data member QRingBuffer *
+//      QIODevicePrivate::QRingBufferRef::m_buf
+extern "C" Q_DECL_EXPORT
+QRingBuffer *ritual_get_16QIODevicePrivate14QRingBufferRef5m_buf(
+    QIODevicePrivate::QRingBufferRef *self) {
+  return self->m_buf;
+}
+
+//  writes the data member QRingBuffer *
+//      QIODevicePrivate::QRingBufferRef::m_buf
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QIODevicePrivate14QRingBufferRef5m_buf(
+    QIODevicePrivate::QRingBufferRef *self,
+    QRingBuffer *value) {
+  self->m_buf = value;
+}

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -44,8 +47,10 @@ class QStackTextEngine(QTextEngine):
   What exists
   -----------
 
-  No function of Qt's QStackTextEngine yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QStackTextEngine yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QStackTextEngine that Python
+  can read are attributes, 1 in all: '_layoutData'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +94,12 @@ class QStackTextEngine(QTextEngine):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStackTextEngine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _layoutData = Field()
 
   #  Virtual Variables
 
@@ -96,9 +107,37 @@ class QStackTextEngine(QTextEngine):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @_layoutData.GET
+  def _getLayoutData(self) -> QTextEngine.LayoutData:
+    """
+    Reads Qt's data member 'QTextEngine::LayoutData
+    QStackTextEngine::_layoutData' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QStackTextEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member LayoutData QStackTextEngine::_layoutData
+    address = self.uglySide.call(
+        'ritual_get_16QStackTextEngine11_layoutData',
+    )
+    return QTextEngine.LayoutData._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_layoutData.SET
+  def _setLayoutData(self, value: QTextEngine.LayoutData) -> None:
+    """
+    Writes Qt's data member 'QTextEngine::LayoutData
+    QStackTextEngine::_layoutData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QTextEngine.LayoutData):
+      raise TypeException('_layoutData', value, QTextEngine.LayoutData)
+    #  writes the data member LayoutData QStackTextEngine::_layoutData
+    self.uglySide.call(
+        'ritual_set_16QStackTextEngine11_layoutData', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +146,18 @@ class QStackTextEngine(QTextEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStackTextEngine:
+    """
+    Gives a new QStackTextEngine made by Qt's copy constructor: a C++
+    QStackTextEngine of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStackTextEngine(self)
+
+  def __deepcopy__(self, memo: dict) -> QStackTextEngine:
+    """As '__copy__': C++ copies a QStackTextEngine whole."""
+    return QStackTextEngine(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,6 +186,27 @@ class QStackTextEngine(QTextEngine):
     self._noteCreation(QStackTextEngine, lambda: Rituals.call(
         'ritual_ZN16QStackTextEngineC1ERK7QStringRK5QFont',
         string, self._valueOf(f),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QStackTextEngine) -> None:
+    """
+    Notes what was given, for Qt's 'QStackTextEngine::QStackTextEngine(const
+    QStackTextEngine &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstacktextengine.html#QStackTextEngine
+
+    Parameters
+    ----------
+
+    other : QStackTextEngine
+      Passed on as a value: Qt reads the C++ QStackTextEngine, which stays
+      Python's own.
+    """
+    #  QStackTextEngine::QStackTextEngine(const QStackTextEngine &other)
+    self._noteCreation(QStackTextEngine, lambda: Rituals.call(
+        'ritual_ZN16QStackTextEngineC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

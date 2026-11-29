@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +53,10 @@ class QQmlDelegateModelItemMetaType(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 6 names in all:
   'initializeAttachedMetaObject', 'initializePrototype', 'parseGroups',
   'delegateModel', 'groupCount', 'emitModelChanged'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlDelegateModelItemMetaType that Python can read are attributes, 4 in
+  all: 'v4Engine', 'groupNames', 'modelItemProto', 'modelKind'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +109,75 @@ class QQmlDelegateModelItemMetaType(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDelegateModelItemMetaType, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  v4Engine = Field()
+  groupNames = Field()
+  modelItemProto = Field()
+  modelKind = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @v4Engine.GET
+  def _getV4Engine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QQmlDelegateModelItemMetaType::v4Engine'.
+    """
+    #  reads the data member QV4::ExecutionEngine *const
+    #      QQmlDelegateModelItemMetaType::v4Engine
+    address = self.uglySide.call(
+        'ritual_get_29QQmlDelegateModelItemMetaType8v4Engine',
+    )
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @groupNames.GET
+  def _getGroupNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QQmlDelegateModelItemMetaType::groupNames'.
+    """
+    #  reads the data member const QStringList
+    #      QQmlDelegateModelItemMetaType::groupNames
+    address = self.uglySide.call(
+        'ritual_get_29QQmlDelegateModelItemMetaType10groupNames',
+    )
+    return QStringList._cuteOwning(address)
+
+  @modelItemProto.GET
+  def _getModelItemProto(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QQmlDelegateModelItemMetaType::modelItemProto' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlDelegateModelItemMetaType. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QQmlDelegateModelItemMetaType::modelItemProto
+    address = self.uglySide.call(
+        'ritual_get_29QQmlDelegateModelItemMetaType14modelItemProto',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @modelKind.GET
+  def _getModelKind(self) -> ModelKind:
+    """
+    Reads Qt's data member 'QQmlDelegateModelItemMetaType::ModelKind
+    QQmlDelegateModelItemMetaType::modelKind'.
+    """
+    #  reads the data member ModelKind
+    #      QQmlDelegateModelItemMetaType::modelKind
+    return QQmlDelegateModelItemMetaType.ModelKind(self.uglySide.call(
+        'ritual_get_29QQmlDelegateModelItemMetaType9modelKind',
+    ))
 
   @overload(QStringList)
   def parseGroups(self, groupNames: QStringList) -> int:
@@ -198,6 +266,38 @@ class QQmlDelegateModelItemMetaType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @modelItemProto.SET
+  def _setModelItemProto(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QQmlDelegateModelItemMetaType::modelItemProto'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('modelItemProto', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QQmlDelegateModelItemMetaType::modelItemProto
+    self.uglySide.call(
+        'ritual_set_29QQmlDelegateModelItemMetaType14modelItemProto',
+        self._valueOf(value),
+    )
+
+  @modelKind.SET
+  def _setModelKind(self, value: ModelKind) -> None:
+    """
+    Writes Qt's data member 'QQmlDelegateModelItemMetaType::ModelKind
+    QQmlDelegateModelItemMetaType::modelKind'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlDelegateModelItemMetaType.ModelKind):
+      raise TypeException(
+          'modelKind', value, QQmlDelegateModelItemMetaType.ModelKind)
+    #  writes the data member ModelKind
+    #      QQmlDelegateModelItemMetaType::modelKind
+    self.uglySide.call(
+        'ritual_set_29QQmlDelegateModelItemMetaType9modelKind', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

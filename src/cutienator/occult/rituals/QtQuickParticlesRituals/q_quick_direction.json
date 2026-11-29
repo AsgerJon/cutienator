@@ -25,6 +25,11 @@
     "ritual_take_QQuickDirection": ["bool", "address", "chars", "address"],
     "ritual_own_ZN15QQuickDirection6sampleERK7QPointF": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_list_make_QQuickDirection_ptr": ["address"],
+    "ritual_list_add_QQuickDirection_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QQuickDirection_ptr": ["long long", "address"],
+    "ritual_list_at_QQuickDirection_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QQuickDirection_ptr": ["nothing", "address"]
   }
 }

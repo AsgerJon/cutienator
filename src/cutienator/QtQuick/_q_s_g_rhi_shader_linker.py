@@ -16,8 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QHash
 from . import QSGShaderEffectNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -44,9 +48,10 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGRhiShaderLinker that has a ritual and that Python
-  can call so far, 2 names in all: 'reset', 'linkTextureSubRects'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  can call so far, 2 names in all: 'reset', 'linkTextureSubRects'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSGRhiShaderLinker that Python can read are attributes, 4 in all:
+  'm_error', 'm_vs', 'm_fs', 'm_samplers'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,7 +68,7 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 6 functions Qt declares: 1 leans on 'operator<<(QDebug,
+  1 of the 8 functions Qt declares: 1 leans on 'operator<<(QDebug,
   QSGRhiShaderLinker.
 
   What to expect
@@ -100,9 +105,10 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QSGRhiShaderLinker::Constant that has a ritual and
-    that Python can call so far, 1 name in all: '__eq__'. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    that Python can call so far, 1 name in all: '__eq__'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGRhiShaderLinker::Constant that Python can read are attributes, 3 in
+    all: 'size', 'specialType', 'value'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -147,6 +153,15 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSGRhiShaderLinker::Constant, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    size = Field()
+    specialType = Field()
+    value = Field()
 
     #  Virtual Variables
 
@@ -154,9 +169,97 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @size.GET
+    def _getSize(self) -> int:
+      """
+      Reads Qt's data member 'uint QSGRhiShaderLinker::Constant::size'.
+      """
+      #  reads the data member uint QSGRhiShaderLinker::Constant::size
+      return self.uglySide.call(
+          'ritual_get_18QSGRhiShaderLinker8Constant4size',
+      )
+
+    @specialType.GET
+    def _getSpecialType(
+        self,
+    ) -> QSGShaderEffectNode.VariableData.SpecialType:
+      """
+      Reads Qt's data member 'QSGShaderEffectNode::VariableData::SpecialType
+      QSGRhiShaderLinker::Constant::specialType'.
+      """
+      #  reads the data member QSGShaderEffectNode::VariableData::SpecialType
+      #      QSGRhiShaderLinker::Constant::specialType
+      return QSGShaderEffectNode.VariableData.SpecialType(self.uglySide.call(
+          'ritual_get_18QSGRhiShaderLinker8Constant11specialType',
+      ))
+
+    @value.GET
+    def _getValue(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant QSGRhiShaderLinker::Constant::value'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QSGRhiShaderLinker::Constant. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVariant QSGRhiShaderLinker::Constant::value
+      address = self.uglySide.call(
+          'ritual_get_18QSGRhiShaderLinker8Constant5value',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @size.SET
+    def _setSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QSGRhiShaderLinker::Constant::size'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('size', value, int)
+      #  writes the data member uint QSGRhiShaderLinker::Constant::size
+      self.uglySide.call(
+          'ritual_set_18QSGRhiShaderLinker8Constant4size', value,
+      )
+
+    @specialType.SET
+    def _setSpecialType(
+        self,
+        value: QSGShaderEffectNode.VariableData.SpecialType,
+    ) -> None:
+      """
+      Writes Qt's data member 'QSGShaderEffectNode::VariableData::SpecialType
+      QSGRhiShaderLinker::Constant::specialType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGShaderEffectNode.VariableData.SpecialType):
+        raise TypeException(
+            'specialType', value, QSGShaderEffectNode.VariableData.SpecialType)
+      #  writes the data member
+      #      QSGShaderEffectNode::VariableData::SpecialType
+      #      QSGRhiShaderLinker::Constant::specialType
+      self.uglySide.call(
+          'ritual_set_18QSGRhiShaderLinker8Constant11specialType',
+          value.value,
+      )
+
+    @value.SET
+    def _setValue(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant QSGRhiShaderLinker::Constant::value'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('value', value, QVariant)
+      #  writes the data member QVariant QSGRhiShaderLinker::Constant::value
+      self.uglySide.call(
+          'ritual_set_18QSGRhiShaderLinker8Constant5value',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +268,18 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Constant:
+      """
+      Gives a new QSGRhiShaderLinker::Constant made by Qt's copy constructor:
+      a C++ QSGRhiShaderLinker::Constant of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QSGRhiShaderLinker.Constant(self)
+
+    def __deepcopy__(self, memo: dict) -> Constant:
+      """As '__copy__': C++ copies a QSGRhiShaderLinker::Constant whole."""
+      return QSGRhiShaderLinker.Constant(self)
 
     @overload(THIS)
     def __eq__(self, other: QSGRhiShaderLinker.Constant) -> bool:
@@ -201,6 +316,46 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGRhiShaderLinker::Constant::Constant()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgrhishaderlinker-constant.html#Constant
+      """
+      #  QSGRhiShaderLinker::Constant::Constant()
+      self._noteCreation(QSGRhiShaderLinker.Constant, lambda: Rituals.call(
+          'ritual_ZN18QSGRhiShaderLinker8ConstantC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGRhiShaderLinker.Constant) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGRhiShaderLinker::Constant::Constant(const
+      QSGRhiShaderLinker::Constant &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgrhishaderlinker-constant.html#Constant
+
+      Parameters
+      ----------
+
+      other : QSGRhiShaderLinker.Constant
+        Passed on as a value: Qt reads the C++ QSGRhiShaderLinker::Constant,
+        which stays Python's own.
+      """
+      #  QSGRhiShaderLinker::Constant::Constant(const
+      #      QSGRhiShaderLinker::Constant &other)
+      self._noteCreation(QSGRhiShaderLinker.Constant, lambda: Rituals.call(
+          'ritual_ZN18QSGRhiShaderLinker8ConstantC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,6 +399,15 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRhiShaderLinker, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_error = Field()
+  m_vs = Field()
+  m_fs = Field()
+  m_samplers = Field()
 
   #  Virtual Variables
 
@@ -251,9 +415,116 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_error.GET
+  def _getM_error(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGRhiShaderLinker::m_error'.
+    """
+    #  reads the data member bool QSGRhiShaderLinker::m_error
+    return self.uglySide.call('ritual_get_18QSGRhiShaderLinker7m_error')
+
+  @m_vs.GET
+  def _getM_vs(self) -> QShader:
+    """
+    Reads Qt's data member 'QShader QSGRhiShaderLinker::m_vs' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSGRhiShaderLinker. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QShader QSGRhiShaderLinker::m_vs
+    address = self.uglySide.call('ritual_get_18QSGRhiShaderLinker4m_vs')
+    from ..QtGui import QShader
+    return QShader._cuteInside(address, self)
+
+  @m_fs.GET
+  def _getM_fs(self) -> QShader:
+    """
+    Reads Qt's data member 'QShader QSGRhiShaderLinker::m_fs' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSGRhiShaderLinker. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QShader QSGRhiShaderLinker::m_fs
+    address = self.uglySide.call('ritual_get_18QSGRhiShaderLinker4m_fs')
+    from ..QtGui import QShader
+    return QShader._cuteInside(address, self)
+
+  @m_samplers.GET
+  def _getM_samplers(self) -> QHash[int, QVariant]:
+    """
+    Reads Qt's data member 'QHash<int, QVariant>
+    QSGRhiShaderLinker::m_samplers' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSGRhiShaderLinker. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, QVariant>
+    #      QSGRhiShaderLinker::m_samplers
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiShaderLinker10m_samplers',
+    )
+    from ..QtCore import QVariant
+    return QHash[int, QVariant]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_error.SET
+  def _setM_error(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGRhiShaderLinker::m_error'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_error', value, bool)
+    #  writes the data member bool QSGRhiShaderLinker::m_error
+    self.uglySide.call('ritual_set_18QSGRhiShaderLinker7m_error', value)
+
+  @m_vs.SET
+  def _setM_vs(self, value: QShader) -> None:
+    """
+    Writes Qt's data member 'QShader QSGRhiShaderLinker::m_vs'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QShader
+    if not isinstance(value, QShader):
+      raise TypeException('m_vs', value, QShader)
+    #  writes the data member QShader QSGRhiShaderLinker::m_vs
+    self.uglySide.call(
+        'ritual_set_18QSGRhiShaderLinker4m_vs', self._valueOf(value),
+    )
+
+  @m_fs.SET
+  def _setM_fs(self, value: QShader) -> None:
+    """
+    Writes Qt's data member 'QShader QSGRhiShaderLinker::m_fs'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QShader
+    if not isinstance(value, QShader):
+      raise TypeException('m_fs', value, QShader)
+    #  writes the data member QShader QSGRhiShaderLinker::m_fs
+    self.uglySide.call(
+        'ritual_set_18QSGRhiShaderLinker4m_fs', self._valueOf(value),
+    )
+
+  @m_samplers.SET
+  def _setM_samplers(self, value: QHash[int, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QVariant>
+    QSGRhiShaderLinker::m_samplers'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QVariant](value)
+    if not isinstance(value, QHash[int, QVariant]):
+      raise TypeException('m_samplers', value, QHash[int, QVariant])
+    #  writes the data member QHash<int, QVariant>
+    #      QSGRhiShaderLinker::m_samplers
+    self.uglySide.call(
+        'ritual_set_18QSGRhiShaderLinker10m_samplers', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,9 +534,59 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSGRhiShaderLinker:
+    """
+    Gives a new QSGRhiShaderLinker made by Qt's copy constructor: a C++
+    QSGRhiShaderLinker of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSGRhiShaderLinker(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGRhiShaderLinker:
+    """As '__copy__': C++ copies a QSGRhiShaderLinker whole."""
+    return QSGRhiShaderLinker(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGRhiShaderLinker::QSGRhiShaderLinker()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhishaderlinker.html#QSGRhiShaderLinker
+    """
+    #  QSGRhiShaderLinker::QSGRhiShaderLinker()
+    self._noteCreation(QSGRhiShaderLinker, lambda: Rituals.call(
+        'ritual_ZN18QSGRhiShaderLinkerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGRhiShaderLinker) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGRhiShaderLinker::QSGRhiShaderLinker(const QSGRhiShaderLinker
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhishaderlinker.html#QSGRhiShaderLinker
+
+    Parameters
+    ----------
+
+    other : QSGRhiShaderLinker
+      Passed on as a value: Qt reads the C++ QSGRhiShaderLinker, which stays
+      Python's own.
+    """
+    #  QSGRhiShaderLinker::QSGRhiShaderLinker(const QSGRhiShaderLinker
+    #      &other)
+    self._noteCreation(QSGRhiShaderLinker, lambda: Rituals.call(
+        'ritual_ZN18QSGRhiShaderLinkerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

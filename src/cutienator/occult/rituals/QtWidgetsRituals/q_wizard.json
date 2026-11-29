@@ -125,6 +125,11 @@
     "ritual_own_ZN7QWizard4doneEi": ["nothing", "address", "int"],
     "ritual_own_ZN7QWizard14initializePageEi": ["nothing", "address", "int"],
     "ritual_own_ZN7QWizard11cleanupPageEi": ["nothing", "address", "int"],
-    "ritual_drop_QWizard__QList_int": ["nothing", "address"]
+    "ritual_drop_QWizard__QList_int": ["nothing", "address"],
+    "ritual_list_make_QWizard__WizardButton": ["address"],
+    "ritual_list_add_QWizard__WizardButton": ["nothing", "address", "int"],
+    "ritual_list_size_QWizard__WizardButton": ["long long", "address"],
+    "ritual_list_at_QWizard__WizardButton": ["int", "address", "long long"],
+    "ritual_list_drop_QWizard__WizardButton": ["nothing", "address"]
   }
 }

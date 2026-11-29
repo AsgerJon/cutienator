@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QPendingGeoPositionInfo(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class QPendingGeoPositionInfo(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QPendingGeoPositionInfo yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QPendingGeoPositionInfo yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPendingGeoPositionInfo that Python can read are attributes, 2 in all:
+  'info', 'hasFix'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +83,13 @@ class QPendingGeoPositionInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPendingGeoPositionInfo, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  info = Field()
+  hasFix = Field()
 
   #  Virtual Variables
 
@@ -82,9 +97,55 @@ class QPendingGeoPositionInfo(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @info.GET
+  def _getInfo(self) -> QGeoPositionInfo:
+    """
+    Reads Qt's data member 'QGeoPositionInfo QPendingGeoPositionInfo::info'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QPendingGeoPositionInfo. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QGeoPositionInfo QPendingGeoPositionInfo::info
+    address = self.uglySide.call('ritual_get_23QPendingGeoPositionInfo4info')
+    from . import QGeoPositionInfo
+    return QGeoPositionInfo._cuteInside(address, self)
+
+  @hasFix.GET
+  def _getHasFix(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPendingGeoPositionInfo::hasFix'.
+    """
+    #  reads the data member bool QPendingGeoPositionInfo::hasFix
+    return self.uglySide.call('ritual_get_23QPendingGeoPositionInfo6hasFix')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @info.SET
+  def _setInfo(self, value: QGeoPositionInfo) -> None:
+    """
+    Writes Qt's data member 'QGeoPositionInfo QPendingGeoPositionInfo::info'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGeoPositionInfo
+    if not isinstance(value, QGeoPositionInfo):
+      raise TypeException('info', value, QGeoPositionInfo)
+    #  writes the data member QGeoPositionInfo QPendingGeoPositionInfo::info
+    self.uglySide.call(
+        'ritual_set_23QPendingGeoPositionInfo4info', self._valueOf(value),
+    )
+
+  @hasFix.SET
+  def _setHasFix(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPendingGeoPositionInfo::hasFix'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasFix', value, bool)
+    #  writes the data member bool QPendingGeoPositionInfo::hasFix
+    self.uglySide.call('ritual_set_23QPendingGeoPositionInfo6hasFix', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +155,59 @@ class QPendingGeoPositionInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPendingGeoPositionInfo:
+    """
+    Gives a new QPendingGeoPositionInfo made by Qt's copy constructor: a C++
+    QPendingGeoPositionInfo of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPendingGeoPositionInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QPendingGeoPositionInfo:
+    """As '__copy__': C++ copies a QPendingGeoPositionInfo whole."""
+    return QPendingGeoPositionInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPendingGeoPositionInfo::QPendingGeoPositionInfo()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpendinggeopositioninfo.html
+    """
+    #  QPendingGeoPositionInfo::QPendingGeoPositionInfo()
+    self._noteCreation(QPendingGeoPositionInfo, lambda: Rituals.call(
+        'ritual_ZN23QPendingGeoPositionInfoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPendingGeoPositionInfo) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPendingGeoPositionInfo::QPendingGeoPositionInfo(const
+    QPendingGeoPositionInfo &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpendinggeopositioninfo.html
+
+    Parameters
+    ----------
+
+    other : QPendingGeoPositionInfo
+      Passed on as a value: Qt reads the C++ QPendingGeoPositionInfo, which
+      stays Python's own.
+    """
+    #  QPendingGeoPositionInfo::QPendingGeoPositionInfo(const
+    #      QPendingGeoPositionInfo &other)
+    self._noteCreation(QPendingGeoPositionInfo, lambda: Rituals.call(
+        'ritual_ZN23QPendingGeoPositionInfoC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

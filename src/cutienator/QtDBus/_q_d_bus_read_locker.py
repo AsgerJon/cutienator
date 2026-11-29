@@ -14,10 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from . import QDBusLockerBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDBusReadLocker(QDBusLockerBase):
@@ -35,8 +45,9 @@ class QDBusReadLocker(QDBusLockerBase):
   What exists
   -----------
 
-  No function of Qt's QDBusReadLocker yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QDBusReadLocker yet. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QDBusReadLocker that Python
+  can read are attributes, 1 in all: 'self'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,6 +57,8 @@ class QDBusReadLocker(QDBusLockerBase):
     cannot be named here.
   - Qt's 'QDBusReadLocker::~QDBusReadLocker()': the destructor: Python
     removes its C++ QDBusReadLocker by it, and has no other use for it.
+  - Qt's 'reads the data member ThreadAction QDBusReadLocker::action': gives
+    the enum 'ThreadAction', whose class cannot be named here.
 
   What to expect
   --------------
@@ -59,9 +72,6 @@ class QDBusReadLocker(QDBusLockerBase):
     is as in C++.
   - A function giving a QDBusReadLocker back gives a copy the ritual made for
     Python, in a new cute QDBusReadLocker.
-  - Each name of Qt's QDBusReadLocker that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -86,6 +96,12 @@ class QDBusReadLocker(QDBusLockerBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusReadLocker, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  self = Field()
 
   #  Virtual Variables
 
@@ -93,9 +109,33 @@ class QDBusReadLocker(QDBusLockerBase):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @self.GET
+  def _getSelf(self) -> Optional[QDBusConnectionPrivate]:
+    """
+    Reads Qt's data member 'QDBusConnectionPrivate * QDBusReadLocker::self'.
+    """
+    #  reads the data member QDBusConnectionPrivate * QDBusReadLocker::self
+    address = self.uglySide.call('ritual_get_15QDBusReadLocker4self')
+    from . import QDBusConnectionPrivate
+    return QDBusConnectionPrivate._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @self.SET
+  def _setSelf(self, value: QDBusConnectionPrivate) -> None:
+    """
+    Writes Qt's data member 'QDBusConnectionPrivate * QDBusReadLocker::self'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDBusConnectionPrivate
+    if not isinstance(value, (QDBusConnectionPrivate, NoneType)):
+      raise TypeException('self', value, QDBusConnectionPrivate, NoneType)
+    #  writes the data member QDBusConnectionPrivate * QDBusReadLocker::self
+    self.uglySide.call(
+        'ritual_set_15QDBusReadLocker4self', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,22 +145,42 @@ class QDBusReadLocker(QDBusLockerBase):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDBusReadLocker:
+    """
+    Gives a new QDBusReadLocker made by Qt's copy constructor: a C++
+    QDBusReadLocker of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDBusReadLocker(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusReadLocker:
+    """As '__copy__': C++ copies a QDBusReadLocker whole."""
+    return QDBusReadLocker(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QDBusReadLocker) -> None:
     """
-    Qt's 'QDBusReadLocker::QDBusReadLocker(ThreadAction a,
-    QDBusConnectionPrivate *s)': names the enum 'ThreadAction', whose class
-    cannot be named here.
+    Notes what was given, for Qt's 'QDBusReadLocker::QDBusReadLocker(const
+    QDBusReadLocker &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusreadlocker.html#QDBusReadLocker
+
+    Parameters
+    ----------
+
+    other : QDBusReadLocker
+      Passed on as a value: Qt reads the C++ QDBusReadLocker, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QDBusReadLocker.__init__' has no cute function yet. Qt's "
-        "'QDBusReadLocker::QDBusReadLocker(ThreadAction a, "
-        "QDBusConnectionPrivate *s)': names the enum 'ThreadAction', whose "
-        "class cannot be named here.")
+    #  QDBusReadLocker::QDBusReadLocker(const QDBusReadLocker &other)
+    self._noteCreation(QDBusReadLocker, lambda: Rituals.call(
+        'ritual_ZN15QDBusReadLockerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

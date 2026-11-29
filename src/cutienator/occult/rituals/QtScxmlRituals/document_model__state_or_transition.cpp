@@ -217,3 +217,45 @@ bool ritual_take_DocumentModel_StateOrTransition(
     void *call) {
   return static_cast<CuteDocumentModel_StateOrTransition *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<DocumentModel::StateOrTransition *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::StateOrTransition *> *ritual_list_make_DocumentModel__StateOrTransition_ptr() {
+  return new QList<DocumentModel::StateOrTransition *>();
+}
+
+//  void QList<DocumentModel::StateOrTransition *>::append(const
+//      DocumentModel::StateOrTransition * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_DocumentModel__StateOrTransition_ptr(
+    QList<DocumentModel::StateOrTransition *> *self,
+    DocumentModel::StateOrTransition *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<DocumentModel::StateOrTransition *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_DocumentModel__StateOrTransition_ptr(
+    const QList<DocumentModel::StateOrTransition *> *self) {
+  return self->size();
+}
+
+//  const DocumentModel::StateOrTransition *
+//      &QList<DocumentModel::StateOrTransition *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+DocumentModel::StateOrTransition *ritual_list_at_DocumentModel__StateOrTransition_ptr(
+    const QList<DocumentModel::StateOrTransition *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<DocumentModel::StateOrTransition *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_DocumentModel__StateOrTransition_ptr(
+    QList<DocumentModel::StateOrTransition *> *self) {
+  delete self;
+}

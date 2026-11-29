@@ -745,3 +745,627 @@ void ritual_drop_QQuickTextPrivate__QList_QQuickTextPrivate_LinkDesc(
     QList<QQuickTextPrivate::LinkDesc> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qfont.h>
+#include <QtGui/qfontinfo.h>
+
+//  reads the data member QRectF QQuickTextPrivate::layedOutTextRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_17QQuickTextPrivate16layedOutTextRect(
+    QQuickTextPrivate *self) {
+  return &self->layedOutTextRect;
+}
+
+//  writes the data member QRectF QQuickTextPrivate::layedOutTextRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate16layedOutTextRect(
+    QQuickTextPrivate *self,
+    const QRectF *value) {
+  self->layedOutTextRect = *value;
+}
+
+//  reads the data member QSizeF QQuickTextPrivate::advance
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_17QQuickTextPrivate7advance(QQuickTextPrivate *self) {
+  return &self->advance;
+}
+
+//  writes the data member QSizeF QQuickTextPrivate::advance
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate7advance(
+    QQuickTextPrivate *self,
+    const QSizeF *value) {
+  self->advance = *value;
+}
+
+//  reads the data member QString QQuickTextPrivate::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QQuickTextPrivate4text(QQuickTextPrivate *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QQuickTextPrivate::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate4text(
+    QQuickTextPrivate *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QFont QQuickTextPrivate::font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_17QQuickTextPrivate4font(QQuickTextPrivate *self) {
+  return &self->font;
+}
+
+//  writes the data member QFont QQuickTextPrivate::font
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate4font(
+    QQuickTextPrivate *self,
+    const QFont *value) {
+  self->font = *value;
+}
+
+//  reads the data member QFont QQuickTextPrivate::sourceFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_17QQuickTextPrivate10sourceFont(QQuickTextPrivate *self) {
+  return &self->sourceFont;
+}
+
+//  writes the data member QFont QQuickTextPrivate::sourceFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate10sourceFont(
+    QQuickTextPrivate *self,
+    const QFont *value) {
+  self->sourceFont = *value;
+}
+
+//  reads the data member QFontInfo QQuickTextPrivate::fontInfo
+extern "C" Q_DECL_EXPORT
+QFontInfo *ritual_get_17QQuickTextPrivate8fontInfo(QQuickTextPrivate *self) {
+  return &self->fontInfo;
+}
+
+//  writes the data member QFontInfo QQuickTextPrivate::fontInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate8fontInfo(
+    QQuickTextPrivate *self,
+    const QFontInfo *value) {
+  self->fontInfo = *value;
+}
+
+//  reads the data member qreal QQuickTextPrivate::lineWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickTextPrivate9lineWidth(QQuickTextPrivate *self) {
+  return self->lineWidth;
+}
+
+//  writes the data member qreal QQuickTextPrivate::lineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate9lineWidth(
+    QQuickTextPrivate *self,
+    qreal value) {
+  self->lineWidth = value;
+}
+
+//  reads the data member QRgb QQuickTextPrivate::color
+extern "C" Q_DECL_EXPORT
+QRgb ritual_get_17QQuickTextPrivate5color(QQuickTextPrivate *self) {
+  return self->color;
+}
+
+//  writes the data member QRgb QQuickTextPrivate::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate5color(
+    QQuickTextPrivate *self,
+    QRgb value) {
+  self->color = value;
+}
+
+//  reads the data member QRgb QQuickTextPrivate::linkColor
+extern "C" Q_DECL_EXPORT
+QRgb ritual_get_17QQuickTextPrivate9linkColor(QQuickTextPrivate *self) {
+  return self->linkColor;
+}
+
+//  writes the data member QRgb QQuickTextPrivate::linkColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate9linkColor(
+    QQuickTextPrivate *self,
+    QRgb value) {
+  self->linkColor = value;
+}
+
+//  reads the data member QRgb QQuickTextPrivate::styleColor
+extern "C" Q_DECL_EXPORT
+QRgb ritual_get_17QQuickTextPrivate10styleColor(QQuickTextPrivate *self) {
+  return self->styleColor;
+}
+
+//  writes the data member QRgb QQuickTextPrivate::styleColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate10styleColor(
+    QQuickTextPrivate *self,
+    QRgb value) {
+  self->styleColor = value;
+}
+
+//  reads the data member int QQuickTextPrivate::lineCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQuickTextPrivate9lineCount(QQuickTextPrivate *self) {
+  return self->lineCount;
+}
+
+//  writes the data member int QQuickTextPrivate::lineCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate9lineCount(
+    QQuickTextPrivate *self,
+    int value) {
+  self->lineCount = value;
+}
+
+//  reads the data member int QQuickTextPrivate::multilengthEos
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQuickTextPrivate14multilengthEos(QQuickTextPrivate *self) {
+  return self->multilengthEos;
+}
+
+//  writes the data member int QQuickTextPrivate::multilengthEos
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate14multilengthEos(
+    QQuickTextPrivate *self,
+    int value) {
+  self->multilengthEos = value;
+}
+
+//  reads the data member QQuickText::TextElideMode
+//      QQuickTextPrivate::elideMode
+extern "C" Q_DECL_EXPORT
+QQuickText::TextElideMode ritual_get_17QQuickTextPrivate9elideMode(
+    QQuickTextPrivate *self) {
+  return self->elideMode;
+}
+
+//  writes the data member QQuickText::TextElideMode
+//      QQuickTextPrivate::elideMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate9elideMode(
+    QQuickTextPrivate *self,
+    QQuickText::TextElideMode value) {
+  self->elideMode = value;
+}
+
+//  reads the data member QQuickText::HAlignment QQuickTextPrivate::hAlign
+extern "C" Q_DECL_EXPORT
+QQuickText::HAlignment ritual_get_17QQuickTextPrivate6hAlign(
+    QQuickTextPrivate *self) {
+  return self->hAlign;
+}
+
+//  writes the data member QQuickText::HAlignment QQuickTextPrivate::hAlign
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate6hAlign(
+    QQuickTextPrivate *self,
+    QQuickText::HAlignment value) {
+  self->hAlign = value;
+}
+
+//  reads the data member QQuickText::VAlignment QQuickTextPrivate::vAlign
+extern "C" Q_DECL_EXPORT
+QQuickText::VAlignment ritual_get_17QQuickTextPrivate6vAlign(
+    QQuickTextPrivate *self) {
+  return self->vAlign;
+}
+
+//  writes the data member QQuickText::VAlignment QQuickTextPrivate::vAlign
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate6vAlign(
+    QQuickTextPrivate *self,
+    QQuickText::VAlignment value) {
+  self->vAlign = value;
+}
+
+//  reads the data member QQuickText::TextFormat QQuickTextPrivate::format
+extern "C" Q_DECL_EXPORT
+QQuickText::TextFormat ritual_get_17QQuickTextPrivate6format(
+    QQuickTextPrivate *self) {
+  return self->format;
+}
+
+//  writes the data member QQuickText::TextFormat QQuickTextPrivate::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate6format(
+    QQuickTextPrivate *self,
+    QQuickText::TextFormat value) {
+  self->format = value;
+}
+
+//  reads the data member QQuickText::WrapMode QQuickTextPrivate::wrapMode
+extern "C" Q_DECL_EXPORT
+QQuickText::WrapMode ritual_get_17QQuickTextPrivate8wrapMode(
+    QQuickTextPrivate *self) {
+  return self->wrapMode;
+}
+
+//  writes the data member QQuickText::WrapMode QQuickTextPrivate::wrapMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate8wrapMode(
+    QQuickTextPrivate *self,
+    QQuickText::WrapMode value) {
+  self->wrapMode = value;
+}
+
+//  reads the data member QQuickText::TextStyle QQuickTextPrivate::style
+extern "C" Q_DECL_EXPORT
+QQuickText::TextStyle ritual_get_17QQuickTextPrivate5style(
+    QQuickTextPrivate *self) {
+  return self->style;
+}
+
+//  writes the data member QQuickText::TextStyle QQuickTextPrivate::style
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate5style(
+    QQuickTextPrivate *self,
+    QQuickText::TextStyle value) {
+  self->style = value;
+}
+
+//  reads the data member QQuickText::RenderType
+//      QQuickTextPrivate::renderType
+extern "C" Q_DECL_EXPORT
+QQuickText::RenderType ritual_get_17QQuickTextPrivate10renderType(
+    QQuickTextPrivate *self) {
+  return self->renderType;
+}
+
+//  writes the data member QQuickText::RenderType
+//      QQuickTextPrivate::renderType
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate10renderType(
+    QQuickTextPrivate *self,
+    QQuickText::RenderType value) {
+  self->renderType = value;
+}
+
+//  reads the data member UpdateType QQuickTextPrivate::updateType
+extern "C" Q_DECL_EXPORT
+QQuickTextPrivate::UpdateType ritual_get_17QQuickTextPrivate10updateType(
+    QQuickTextPrivate *self) {
+  return self->updateType;
+}
+
+//  writes the data member UpdateType QQuickTextPrivate::updateType
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate10updateType(
+    QQuickTextPrivate *self,
+    QQuickTextPrivate::UpdateType value) {
+  self->updateType = value;
+}
+
+//  reads the data member QString QQuickTextPrivate::assignedFont
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QQuickTextPrivate12assignedFont(
+    QQuickTextPrivate *self) {
+  return new QString(self->assignedFont);
+}
+
+//  writes the data member QString QQuickTextPrivate::assignedFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate12assignedFont(
+    QQuickTextPrivate *self,
+    const QString *value) {
+  self->assignedFont = *value;
+}
+
+//  reads the data member bool QQuickTextPrivate::maximumLineCountValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate21maximumLineCountValid(
+    QQuickTextPrivate *self) {
+  return self->maximumLineCountValid;
+}
+
+//  writes the data member bool QQuickTextPrivate::maximumLineCountValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate21maximumLineCountValid(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->maximumLineCountValid = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::updateOnComponentComplete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate25updateOnComponentComplete(
+    QQuickTextPrivate *self) {
+  return self->updateOnComponentComplete;
+}
+
+//  writes the data member bool QQuickTextPrivate::updateOnComponentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate25updateOnComponentComplete(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->updateOnComponentComplete = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::richText
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate8richText(QQuickTextPrivate *self) {
+  return self->richText;
+}
+
+//  writes the data member bool QQuickTextPrivate::richText
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate8richText(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->richText = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::styledText
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate10styledText(QQuickTextPrivate *self) {
+  return self->styledText;
+}
+
+//  writes the data member bool QQuickTextPrivate::styledText
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate10styledText(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->styledText = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::markdownText
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate12markdownText(QQuickTextPrivate *self) {
+  return self->markdownText;
+}
+
+//  writes the data member bool QQuickTextPrivate::markdownText
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate12markdownText(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->markdownText = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::widthExceeded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate13widthExceeded(QQuickTextPrivate *self) {
+  return self->widthExceeded;
+}
+
+//  writes the data member bool QQuickTextPrivate::widthExceeded
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate13widthExceeded(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->widthExceeded = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::heightExceeded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate14heightExceeded(
+    QQuickTextPrivate *self) {
+  return self->heightExceeded;
+}
+
+//  writes the data member bool QQuickTextPrivate::heightExceeded
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate14heightExceeded(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->heightExceeded = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::internalWidthUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate19internalWidthUpdate(
+    QQuickTextPrivate *self) {
+  return self->internalWidthUpdate;
+}
+
+//  writes the data member bool QQuickTextPrivate::internalWidthUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate19internalWidthUpdate(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->internalWidthUpdate = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::requireImplicitSize
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate19requireImplicitSize(
+    QQuickTextPrivate *self) {
+  return self->requireImplicitSize;
+}
+
+//  writes the data member bool QQuickTextPrivate::requireImplicitSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate19requireImplicitSize(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->requireImplicitSize = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::implicitWidthValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate18implicitWidthValid(
+    QQuickTextPrivate *self) {
+  return self->implicitWidthValid;
+}
+
+//  writes the data member bool QQuickTextPrivate::implicitWidthValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate18implicitWidthValid(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->implicitWidthValid = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::implicitHeightValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate19implicitHeightValid(
+    QQuickTextPrivate *self) {
+  return self->implicitHeightValid;
+}
+
+//  writes the data member bool QQuickTextPrivate::implicitHeightValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate19implicitHeightValid(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->implicitHeightValid = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::truncated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate9truncated(QQuickTextPrivate *self) {
+  return self->truncated;
+}
+
+//  writes the data member bool QQuickTextPrivate::truncated
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate9truncated(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->truncated = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::hAlignImplicit
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate14hAlignImplicit(
+    QQuickTextPrivate *self) {
+  return self->hAlignImplicit;
+}
+
+//  writes the data member bool QQuickTextPrivate::hAlignImplicit
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate14hAlignImplicit(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->hAlignImplicit = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::rightToLeftText
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate15rightToLeftText(
+    QQuickTextPrivate *self) {
+  return self->rightToLeftText;
+}
+
+//  writes the data member bool QQuickTextPrivate::rightToLeftText
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate15rightToLeftText(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->rightToLeftText = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::layoutTextElided
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate16layoutTextElided(
+    QQuickTextPrivate *self) {
+  return self->layoutTextElided;
+}
+
+//  writes the data member bool QQuickTextPrivate::layoutTextElided
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate16layoutTextElided(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->layoutTextElided = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::textHasChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate14textHasChanged(
+    QQuickTextPrivate *self) {
+  return self->textHasChanged;
+}
+
+//  writes the data member bool QQuickTextPrivate::textHasChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate14textHasChanged(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->textHasChanged = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::needToUpdateLayout
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate18needToUpdateLayout(
+    QQuickTextPrivate *self) {
+  return self->needToUpdateLayout;
+}
+
+//  writes the data member bool QQuickTextPrivate::needToUpdateLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate18needToUpdateLayout(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->needToUpdateLayout = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::formatModifiesFontSize
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate22formatModifiesFontSize(
+    QQuickTextPrivate *self) {
+  return self->formatModifiesFontSize;
+}
+
+//  writes the data member bool QQuickTextPrivate::formatModifiesFontSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate22formatModifiesFontSize(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->formatModifiesFontSize = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::polishSize
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate10polishSize(QQuickTextPrivate *self) {
+  return self->polishSize;
+}
+
+//  writes the data member bool QQuickTextPrivate::polishSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate10polishSize(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->polishSize = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::updateSizeRecursionGuard
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate24updateSizeRecursionGuard(
+    QQuickTextPrivate *self) {
+  return self->updateSizeRecursionGuard;
+}
+
+//  writes the data member bool QQuickTextPrivate::updateSizeRecursionGuard
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate24updateSizeRecursionGuard(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->updateSizeRecursionGuard = value;
+}
+
+//  reads the data member bool QQuickTextPrivate::containsUnscalableGlyphs
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickTextPrivate24containsUnscalableGlyphs(
+    QQuickTextPrivate *self) {
+  return self->containsUnscalableGlyphs;
+}
+
+//  writes the data member bool QQuickTextPrivate::containsUnscalableGlyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTextPrivate24containsUnscalableGlyphs(
+    QQuickTextPrivate *self,
+    bool value) {
+  self->containsUnscalableGlyphs = value;
+}

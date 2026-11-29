@@ -50,6 +50,11 @@
     "ritual_map_drop_QMap_int_QPlaceContent": ["nothing", "address"],
     "ritual_drop_QPlaceContent__QList_QPlaceContent_DataTag": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_make_QPlaceContent__DataTag": ["address"],
+    "ritual_list_add_QPlaceContent__DataTag": ["nothing", "address", "int"],
+    "ritual_list_size_QPlaceContent__DataTag": ["long long", "address"],
+    "ritual_list_at_QPlaceContent__DataTag": ["int", "address", "long long"],
+    "ritual_list_drop_QPlaceContent__DataTag": ["nothing", "address"]
   }
 }

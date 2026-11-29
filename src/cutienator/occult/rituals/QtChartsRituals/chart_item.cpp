@@ -111,3 +111,33 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_ChartItem_ptr(QList<ChartItem *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool ChartItem::m_validData
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9ChartItem11m_validData(ChartItem *self) {
+  return self->m_validData;
+}
+
+//  writes the data member bool ChartItem::m_validData
+extern "C" Q_DECL_EXPORT
+void ritual_set_9ChartItem11m_validData(ChartItem *self, bool value) {
+  self->m_validData = value;
+}
+
+//  reads the data member QAbstractSeriesPrivate * ChartItem::m_series
+extern "C" Q_DECL_EXPORT
+QAbstractSeriesPrivate *ritual_get_9ChartItem8m_series(ChartItem *self) {
+  return self->m_series;
+}
+
+//  writes the data member QAbstractSeriesPrivate * ChartItem::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_9ChartItem8m_series(
+    ChartItem *self,
+    QAbstractSeriesPrivate *value) {
+  self->m_series = value;
+}

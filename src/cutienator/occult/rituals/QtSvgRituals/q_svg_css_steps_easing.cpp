@@ -97,3 +97,42 @@ qreal ritual_own_ZNK18QSvgCssStepsEasing8progressEd(
 }
 
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+
+//  reads the data member quint32 QSvgCssStepsEasing::m_stops
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_18QSvgCssStepsEasing7m_stops(QSvgCssStepsEasing *self) {
+  return self->m_stops;
+}
+
+//  writes the data member quint32 QSvgCssStepsEasing::m_stops
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSvgCssStepsEasing7m_stops(
+    QSvgCssStepsEasing *self,
+    quint32 value) {
+  self->m_stops = value;
+}
+
+//  reads the data member QSvgCssValues::StepPosition
+//      QSvgCssStepsEasing::m_stepPosition
+extern "C" Q_DECL_EXPORT
+QSvgCssValues::StepPosition ritual_get_18QSvgCssStepsEasing14m_stepPosition(
+    QSvgCssStepsEasing *self) {
+  return self->m_stepPosition;
+}
+
+//  writes the data member QSvgCssValues::StepPosition
+//      QSvgCssStepsEasing::m_stepPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSvgCssStepsEasing14m_stepPosition(
+    QSvgCssStepsEasing *self,
+    QSvgCssValues::StepPosition value) {
+  self->m_stepPosition = value;
+}
+
+#endif  // QT_CONFIG(cssparser)

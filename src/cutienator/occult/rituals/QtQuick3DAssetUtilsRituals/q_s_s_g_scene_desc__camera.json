@@ -8,6 +8,7 @@
     "ritual_ZN13QSSGSceneDesc6CameraC1EN21QSSGRenderGraphObject4TypeE": [
       "address", "unsigned int"
     ],
-    "ritual_ZN13QSSGSceneDesc6CameraD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSSGSceneDesc6CameraD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSSGSceneDesc6CameraC1ERKS0_": ["address", "address"]
   }
 }

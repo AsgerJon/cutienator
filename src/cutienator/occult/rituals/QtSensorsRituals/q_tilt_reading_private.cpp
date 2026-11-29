@@ -18,3 +18,43 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QTiltReadingPrivateD1Ev(QTiltReadingPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTiltReadingPrivate::QTiltReadingPrivate(const QTiltReadingPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QTiltReadingPrivate *ritual_ZN19QTiltReadingPrivateC1ERKS_(
+    const QTiltReadingPrivate *other) {
+  return new QTiltReadingPrivate(*other);
+}
+
+//  reads the data member qreal QTiltReadingPrivate::yRotation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QTiltReadingPrivate9yRotation(QTiltReadingPrivate *self) {
+  return self->yRotation;
+}
+
+//  writes the data member qreal QTiltReadingPrivate::yRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTiltReadingPrivate9yRotation(
+    QTiltReadingPrivate *self,
+    qreal value) {
+  self->yRotation = value;
+}
+
+//  reads the data member qreal QTiltReadingPrivate::xRotation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QTiltReadingPrivate9xRotation(QTiltReadingPrivate *self) {
+  return self->xRotation;
+}
+
+//  writes the data member qreal QTiltReadingPrivate::xRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTiltReadingPrivate9xRotation(
+    QTiltReadingPrivate *self,
+    qreal value) {
+  self->xRotation = value;
+}

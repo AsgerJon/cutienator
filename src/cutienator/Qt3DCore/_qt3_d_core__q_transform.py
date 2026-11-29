@@ -13,6 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1153,3 +1154,16 @@ class QTransform(Qt3DCore.QComponent):
     #  QTransformPrivate *Qt3DCore::QTransform::d_func()
     address = self.uglySide.call('ritual_ZN8Qt3DCore10QTransform6d_funcEv')
     return Qt3DCore.QTransformPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<Qt3DCore::QTransform *>': the list of Qt3DCore::QTransform,
+#  which 'QList[QTransform]' gives. It is made here, so that there is one as
+#  soon as there can be a Qt3DCore::QTransform.
+QList.createKind(
+    QTransform, 'address',
+    make='ritual_list_make_Qt3DCore__QTransform_ptr',
+    add='ritual_list_add_Qt3DCore__QTransform_ptr',
+    size='ritual_list_size_Qt3DCore__QTransform_ptr',
+    at='ritual_list_at_Qt3DCore__QTransform_ptr',
+    drop='ritual_list_drop_Qt3DCore__QTransform_ptr',
+)

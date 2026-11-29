@@ -59,3 +59,28 @@ qreal ritual_ZNK18QSGCurveGlyphAtlas8fontSizeEv(
     const QSGCurveGlyphAtlas *self) {
   return self->fontSize();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGCurveGlyphAtlas::QSGCurveGlyphAtlas(const QSGCurveGlyphAtlas &other)
+extern "C" Q_DECL_EXPORT
+QSGCurveGlyphAtlas *ritual_ZN18QSGCurveGlyphAtlasC1ERKS_(
+    const QSGCurveGlyphAtlas *other) {
+  return new QSGCurveGlyphAtlas(*other);
+}
+
+//  reads the data member QRawFont QSGCurveGlyphAtlas::m_font
+extern "C" Q_DECL_EXPORT
+QRawFont *ritual_get_18QSGCurveGlyphAtlas6m_font(QSGCurveGlyphAtlas *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QRawFont QSGCurveGlyphAtlas::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGCurveGlyphAtlas6m_font(
+    QSGCurveGlyphAtlas *self,
+    const QRawFont *value) {
+  self->m_font = *value;
+}

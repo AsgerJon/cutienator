@@ -15,8 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,7 +58,10 @@ class ShaderData(Qt3DRender.Render.BackendNode):
   that Python can call so far, 7 names in all: 'updateWorldTransform',
   'getTransformedProperty', 'propertyTransformType', 'setManagers',
   'syncFromFrontEnd', 'generatePropertyValuesForBlockIfNeeded',
-  'lookupResource'. It can be made from Python, in 1 way; see '__init__'.
+  'lookupResource'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's Qt3DRender::Render::ShaderData that Python can read
+  are attributes, 2 in all: 'm_worldMatrix', 'm_managers'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,9 +126,11 @@ class ShaderData(Qt3DRender.Render.BackendNode):
     What exists
     -----------
 
-    No function of Qt's Qt3DRender::Render::ShaderData::PropertyValue yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    No function of Qt's Qt3DRender::Render::ShaderData::PropertyValue yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's Qt3DRender::Render::ShaderData::PropertyValue that Python can read
+    are attributes, 5 in all: 'value', 'isNode', 'isArray', 'isTransformed',
+    'transformedPropertyName'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -171,6 +179,17 @@ class ShaderData(Qt3DRender.Render.BackendNode):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  Qt3DRender::Render::ShaderData::PropertyValue, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    value = Field()
+    isNode = Field()
+    isArray = Field()
+    isTransformed = Field()
+    transformedPropertyName = Field()
 
     #  Virtual Variables
 
@@ -178,9 +197,163 @@ class ShaderData(Qt3DRender.Render.BackendNode):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @value.GET
+    def _getValue(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant
+      Qt3DRender::Render::ShaderData::PropertyValue::value' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this Qt3DRender::Render::ShaderData::PropertyValue. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QVariant
+      #      Qt3DRender::Render::ShaderData::PropertyValue::value
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render10ShaderData13PropertyValue5value',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
+    @isNode.GET
+    def _getIsNode(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Qt3DRender::Render::ShaderData::PropertyValue::isNode'.
+      """
+      #  reads the data member bool
+      #      Qt3DRender::Render::ShaderData::PropertyValue::isNode
+      return self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render10ShaderData13PropertyValue6isNode',
+      )
+
+    @isArray.GET
+    def _getIsArray(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Qt3DRender::Render::ShaderData::PropertyValue::isArray'.
+      """
+      #  reads the data member bool
+      #      Qt3DRender::Render::ShaderData::PropertyValue::isArray
+      return self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render10ShaderData13PropertyValue7isArra'
+          'y',
+      )
+
+    @isTransformed.GET
+    def _getIsTransformed(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Qt3DRender::Render::ShaderData::PropertyValue::isTransformed'.
+      """
+      #  reads the data member bool
+      #      Qt3DRender::Render::ShaderData::PropertyValue::isTransformed
+      return self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render10ShaderData13PropertyValue13isTra'
+          'nsformed',
+      )
+
+    @transformedPropertyName.GET
+    def _getTransformedPropertyName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      Qt3DRender::Render::ShaderData::PropertyValue::transformedPropertyName'.
+      """
+      #  reads the data member QString
+      #      Qt3DRender::Render::ShaderData::PropertyValue::
+      #      transformedPropertyName
+      return self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render10ShaderData13PropertyValue23trans'
+          'formedPropertyName',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @value.SET
+    def _setValue(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant
+      Qt3DRender::Render::ShaderData::PropertyValue::value'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('value', value, QVariant)
+      #  writes the data member QVariant
+      #      Qt3DRender::Render::ShaderData::PropertyValue::value
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender6Render10ShaderData13PropertyValue5value',
+          self._valueOf(value),
+      )
+
+    @isNode.SET
+    def _setIsNode(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Qt3DRender::Render::ShaderData::PropertyValue::isNode'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isNode', value, bool)
+      #  writes the data member bool
+      #      Qt3DRender::Render::ShaderData::PropertyValue::isNode
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender6Render10ShaderData13PropertyValue6isNode',
+          value,
+      )
+
+    @isArray.SET
+    def _setIsArray(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Qt3DRender::Render::ShaderData::PropertyValue::isArray'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isArray', value, bool)
+      #  writes the data member bool
+      #      Qt3DRender::Render::ShaderData::PropertyValue::isArray
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender6Render10ShaderData13PropertyValue7isArra'
+          'y',
+          value,
+      )
+
+    @isTransformed.SET
+    def _setIsTransformed(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Qt3DRender::Render::ShaderData::PropertyValue::isTransformed'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isTransformed', value, bool)
+      #  writes the data member bool
+      #      Qt3DRender::Render::ShaderData::PropertyValue::isTransformed
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender6Render10ShaderData13PropertyValue13isTra'
+          'nsformed',
+          value,
+      )
+
+    @transformedPropertyName.SET
+    def _setTransformedPropertyName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      Qt3DRender::Render::ShaderData::PropertyValue::transformedPropertyName'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('transformedPropertyName', value, str)
+      #  writes the data member QString
+      #      Qt3DRender::Render::ShaderData::PropertyValue::
+      #      transformedPropertyName
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender6Render10ShaderData13PropertyValue23trans'
+          'formedPropertyName',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,9 +363,62 @@ class ShaderData(Qt3DRender.Render.BackendNode):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> PropertyValue:
+      """
+      Gives a new Qt3DRender::Render::ShaderData::PropertyValue made by Qt's
+      copy constructor: a C++ Qt3DRender::Render::ShaderData::PropertyValue
+      of its own, which Python owns, holding what this one holds.
+      """
+      return ShaderData.PropertyValue(self)
+
+    def __deepcopy__(self, memo: dict) -> PropertyValue:
+      """As '__copy__': C++ copies a Qt3DRender::Render::ShaderData::PropertyValue whole."""
+      return ShaderData.PropertyValue(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DRender::Render::ShaderData::PropertyValue::PropertyValue()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-render-shaderdata-propertyvalue.html
+      """
+      #  Qt3DRender::Render::ShaderData::PropertyValue::PropertyValue()
+      self._noteCreation(ShaderData.PropertyValue, lambda: Rituals.call(
+          'ritual_ZN10Qt3DRender6Render10ShaderData13PropertyValueC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: ShaderData.PropertyValue) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DRender::Render::ShaderData::PropertyValue::PropertyValue(const
+      Qt3DRender::Render::ShaderData::PropertyValue &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-render-shaderdata-propertyvalue.html
+
+      Parameters
+      ----------
+
+      other : ShaderData.PropertyValue
+        Passed on as a value: Qt reads the C++
+        Qt3DRender::Render::ShaderData::PropertyValue, which stays Python's
+        own.
+      """
+      #  Qt3DRender::Render::ShaderData::PropertyValue::PropertyValue(const
+      #      Qt3DRender::Render::ShaderData::PropertyValue &other)
+      self._noteCreation(ShaderData.PropertyValue, lambda: Rituals.call(
+          'ritual_ZN10Qt3DRender6Render10ShaderData13PropertyValueC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,12 +538,49 @@ class ShaderData(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::ShaderData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_worldMatrix = Field()
+  m_managers = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_worldMatrix.GET
+  def _getM_worldMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'Matrix4x4
+    Qt3DRender::Render::ShaderData::m_worldMatrix' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::ShaderData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Matrix4x4
+    #      Qt3DRender::Render::ShaderData::m_worldMatrix
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render10ShaderData13m_worldMatrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_managers.GET
+  def _getM_managers(self) -> Optional[Qt3DRender.Render.NodeManagers]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::ShaderData::m_managers'.
+    """
+    #  reads the data member NodeManagers *
+    #      Qt3DRender::Render::ShaderData::m_managers
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render10ShaderData10m_managers',
+    )
+    return Qt3DRender.Render.NodeManagers._cuteAt(address)
 
   @overload(PropertyValue, QMatrix4x4)
   @overload(NoneType, QMatrix4x4)
@@ -397,6 +660,40 @@ class ShaderData(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_worldMatrix.SET
+  def _setM_worldMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'Matrix4x4
+    Qt3DRender::Render::ShaderData::m_worldMatrix'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_worldMatrix', value, QMatrix4x4)
+    #  writes the data member Matrix4x4
+    #      Qt3DRender::Render::ShaderData::m_worldMatrix
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render10ShaderData13m_worldMatrix',
+        self._valueOf(value),
+    )
+
+  @m_managers.SET
+  def _setM_managers(self, value: Qt3DRender.Render.NodeManagers) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::ShaderData::m_managers'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.NodeManagers, NoneType)):
+      raise TypeException(
+          'm_managers', value, Qt3DRender.Render.NodeManagers, NoneType)
+    #  writes the data member NodeManagers *
+    #      Qt3DRender::Render::ShaderData::m_managers
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render10ShaderData10m_managers',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.Render.NodeManagers'])
   @overload(NoneType)

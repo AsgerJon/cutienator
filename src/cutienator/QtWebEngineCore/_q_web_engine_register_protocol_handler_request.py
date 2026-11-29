@@ -36,8 +36,8 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QWebEngineRegisterProtocolHandlerRequest that has a
   ritual and that Python can call so far, 6 names in all: 'accept', 'reject',
-  'origin', 'scheme', '__eq__', '__ne__'. It can be made from Python, in 1
-  way; see '__init__'.
+  'origin', 'scheme', '__eq__', '__ne__'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,7 +54,7 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 12 functions Qt declares: 3 not a gap.
+  3 of the 13 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -154,6 +154,18 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineRegisterProtocolHandlerRequest:
+    """
+    Gives a new QWebEngineRegisterProtocolHandlerRequest made by Qt's copy
+    constructor: a C++ QWebEngineRegisterProtocolHandlerRequest of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QWebEngineRegisterProtocolHandlerRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineRegisterProtocolHandlerRequest:
+    """As '__copy__': C++ copies a QWebEngineRegisterProtocolHandlerRequest whole."""
+    return QWebEngineRegisterProtocolHandlerRequest(self)
+
   @overload(THIS)
   def __eq__(self, that: QWebEngineRegisterProtocolHandlerRequest) -> bool:
     """
@@ -240,6 +252,37 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QWebEngineRegisterProtocolHandlerRequest, lambda: Rituals.call(
             'ritual_ZN40QWebEngineRegisterProtocolHandlerRequestC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(
+      self,
+      other: QWebEngineRegisterProtocolHandlerRequest,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEngineRegisterProtocolHandlerRequest::
+    QWebEngineRegisterProtocolHandlerRequest(const
+    QWebEngineRegisterProtocolHandlerRequest &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineregisterprotocolhandlerrequest.html
+
+    Parameters
+    ----------
+
+    other : QWebEngineRegisterProtocolHandlerRequest
+      Passed on as a value: Qt reads the C++
+      QWebEngineRegisterProtocolHandlerRequest, which stays Python's own.
+    """
+    #  QWebEngineRegisterProtocolHandlerRequest::
+    #      QWebEngineRegisterProtocolHandlerRequest(const
+    #      QWebEngineRegisterProtocolHandlerRequest &other)
+    self._noteCreation(
+        QWebEngineRegisterProtocolHandlerRequest, lambda: Rituals.call(
+            'ritual_ZN40QWebEngineRegisterProtocolHandlerRequestC1ERKS_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

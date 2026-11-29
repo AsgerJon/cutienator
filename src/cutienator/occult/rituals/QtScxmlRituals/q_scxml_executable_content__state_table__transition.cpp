@@ -19,3 +19,102 @@ void ritual_ZN23QScxmlExecutableContent10StateTable10TransitionD1Ev(
     QScxmlExecutableContent::StateTable::Transition *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlExecutableContent::StateTable::Transition::Transition(const
+//      QScxmlExecutableContent::StateTable::Transition &other)
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::StateTable::Transition *ritual_ZN23QScxmlExecutableContent10StateTable10TransitionC1ERKS1_(
+    const QScxmlExecutableContent::StateTable::Transition *other) {
+  return new QScxmlExecutableContent::StateTable::Transition(*other);
+}
+
+//  reads the data member int
+//      QScxmlExecutableContent::StateTable::Transition::events
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QScxmlExecutableContent10StateTable10Transition6events(
+    QScxmlExecutableContent::StateTable::Transition *self) {
+  return self->events;
+}
+
+//  writes the data member int
+//      QScxmlExecutableContent::StateTable::Transition::events
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent10StateTable10Transition6events(
+    QScxmlExecutableContent::StateTable::Transition *self,
+    int value) {
+  self->events = value;
+}
+
+//  reads the data member int
+//      QScxmlExecutableContent::StateTable::Transition::condition
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QScxmlExecutableContent10StateTable10Transition9condition(
+    QScxmlExecutableContent::StateTable::Transition *self) {
+  return self->condition;
+}
+
+//  writes the data member int
+//      QScxmlExecutableContent::StateTable::Transition::condition
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent10StateTable10Transition9condition(
+    QScxmlExecutableContent::StateTable::Transition *self,
+    int value) {
+  self->condition = value;
+}
+
+//  reads the data member int
+//      QScxmlExecutableContent::StateTable::Transition::source
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QScxmlExecutableContent10StateTable10Transition6source(
+    QScxmlExecutableContent::StateTable::Transition *self) {
+  return self->source;
+}
+
+//  writes the data member int
+//      QScxmlExecutableContent::StateTable::Transition::source
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent10StateTable10Transition6source(
+    QScxmlExecutableContent::StateTable::Transition *self,
+    int value) {
+  self->source = value;
+}
+
+//  reads the data member int
+//      QScxmlExecutableContent::StateTable::Transition::targets
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QScxmlExecutableContent10StateTable10Transition7targets(
+    QScxmlExecutableContent::StateTable::Transition *self) {
+  return self->targets;
+}
+
+//  writes the data member int
+//      QScxmlExecutableContent::StateTable::Transition::targets
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent10StateTable10Transition7targets(
+    QScxmlExecutableContent::StateTable::Transition *self,
+    int value) {
+  self->targets = value;
+}
+
+//  reads the data member int
+//      QScxmlExecutableContent::StateTable::Transition::transitionInstructio
+//      ns
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QScxmlExecutableContent10StateTable10Transition22transitionInstructions(
+    QScxmlExecutableContent::StateTable::Transition *self) {
+  return self->transitionInstructions;
+}
+
+//  writes the data member int
+//      QScxmlExecutableContent::StateTable::Transition::transitionInstructio
+//      ns
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent10StateTable10Transition22transitionInstructions(
+    QScxmlExecutableContent::StateTable::Transition *self,
+    int value) {
+  self->transitionInstructions = value;
+}

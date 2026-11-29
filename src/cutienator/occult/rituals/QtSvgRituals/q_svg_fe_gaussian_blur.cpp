@@ -194,3 +194,52 @@ QSvgNode::Type ritual_own_ZNK18QSvgFeGaussianBlur4typeEv(
     const QSvgFeGaussianBlur *self) {
   return self->QSvgFeGaussianBlur::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QSvgFeGaussianBlur::m_stdDeviationX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSvgFeGaussianBlur15m_stdDeviationX(
+    QSvgFeGaussianBlur *self) {
+  return self->m_stdDeviationX;
+}
+
+//  writes the data member qreal QSvgFeGaussianBlur::m_stdDeviationX
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSvgFeGaussianBlur15m_stdDeviationX(
+    QSvgFeGaussianBlur *self,
+    qreal value) {
+  self->m_stdDeviationX = value;
+}
+
+//  reads the data member qreal QSvgFeGaussianBlur::m_stdDeviationY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSvgFeGaussianBlur15m_stdDeviationY(
+    QSvgFeGaussianBlur *self) {
+  return self->m_stdDeviationY;
+}
+
+//  writes the data member qreal QSvgFeGaussianBlur::m_stdDeviationY
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSvgFeGaussianBlur15m_stdDeviationY(
+    QSvgFeGaussianBlur *self,
+    qreal value) {
+  self->m_stdDeviationY = value;
+}
+
+//  reads the data member EdgeMode QSvgFeGaussianBlur::m_edgemode
+extern "C" Q_DECL_EXPORT
+QSvgFeGaussianBlur::EdgeMode ritual_get_18QSvgFeGaussianBlur10m_edgemode(
+    QSvgFeGaussianBlur *self) {
+  return self->m_edgemode;
+}
+
+//  writes the data member EdgeMode QSvgFeGaussianBlur::m_edgemode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSvgFeGaussianBlur10m_edgemode(
+    QSvgFeGaussianBlur *self,
+    QSvgFeGaussianBlur::EdgeMode value) {
+  self->m_edgemode = value;
+}

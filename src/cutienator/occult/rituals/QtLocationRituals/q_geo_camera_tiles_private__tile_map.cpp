@@ -72,3 +72,15 @@ void ritual_ZN22QGeoCameraTilesPrivate7TileMapD1Ev(
     QGeoCameraTilesPrivate::TileMap *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoCameraTilesPrivate::TileMap::TileMap(const
+//      QGeoCameraTilesPrivate::TileMap &other)
+extern "C" Q_DECL_EXPORT
+QGeoCameraTilesPrivate::TileMap *ritual_ZN22QGeoCameraTilesPrivate7TileMapC1ERKS0_(
+    const QGeoCameraTilesPrivate::TileMap *other) {
+  return new QGeoCameraTilesPrivate::TileMap(*other);
+}

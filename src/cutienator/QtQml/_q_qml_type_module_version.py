@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -50,7 +53,9 @@ class QQmlTypeModuleVersion(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQmlTypeModuleVersion yet. It can be made from Python,
-  in 3 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QQmlTypeModuleVersion
+  that Python can read are attributes, 2 in all: 'm_module', 'm_minor'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,6 +111,13 @@ class QQmlTypeModuleVersion(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTypeModuleVersion, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_module = Field()
+  m_minor = Field()
 
   #  Virtual Variables
 
@@ -113,9 +125,58 @@ class QQmlTypeModuleVersion(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_module.GET
+  def _getM_module(self) -> Optional[QQmlTypeModule]:
+    """
+    Reads Qt's data member 'QQmlTypeModule *
+    QQmlTypeModuleVersion::m_module'.
+    """
+    #  reads the data member QQmlTypeModule * QQmlTypeModuleVersion::m_module
+    address = self.uglySide.call(
+        'ritual_get_21QQmlTypeModuleVersion8m_module',
+    )
+    from . import QQmlTypeModule
+    return QQmlTypeModule._cuteAt(address)
+
+  @m_minor.GET
+  def _getM_minor(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QQmlTypeModuleVersion::m_minor'.
+    """
+    #  reads the data member quint8 QQmlTypeModuleVersion::m_minor
+    return self.uglySide.call('ritual_get_21QQmlTypeModuleVersion7m_minor')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_module.SET
+  def _setM_module(self, value: QQmlTypeModule) -> None:
+    """
+    Writes Qt's data member 'QQmlTypeModule *
+    QQmlTypeModuleVersion::m_module'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlTypeModule
+    if not isinstance(value, (QQmlTypeModule, NoneType)):
+      raise TypeException('m_module', value, QQmlTypeModule, NoneType)
+    #  writes the data member QQmlTypeModule *
+    #      QQmlTypeModuleVersion::m_module
+    self.uglySide.call(
+        'ritual_set_21QQmlTypeModuleVersion8m_module',
+        self._addressOf(value),
+    )
+
+  @m_minor.SET
+  def _setM_minor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QQmlTypeModuleVersion::m_minor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_minor', value, int)
+    #  writes the data member quint8 QQmlTypeModuleVersion::m_minor
+    self.uglySide.call('ritual_set_21QQmlTypeModuleVersion7m_minor', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +185,18 @@ class QQmlTypeModuleVersion(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlTypeModuleVersion:
+    """
+    Gives a new QQmlTypeModuleVersion made by Qt's copy constructor: a C++
+    QQmlTypeModuleVersion of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQmlTypeModuleVersion(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlTypeModuleVersion:
+    """As '__copy__': C++ copies a QQmlTypeModuleVersion whole."""
+    return QQmlTypeModuleVersion(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,3 +304,16 @@ class QQmlTypeModuleVersion(CuteMixin, metaclass=MetaCute):
         "'QQmlTypeModuleVersion.type' has no cute function yet. Qt's "
         "'QQmlTypeModuleVersion::type': a template: a pattern and no single "
         "function.")
+
+
+#  Qt's 'QList<QQmlTypeModuleVersion>': the list of QQmlTypeModuleVersion,
+#  which 'QList[QQmlTypeModuleVersion]' gives. It is made here, so that there
+#  is one as soon as there can be a QQmlTypeModuleVersion.
+QList.createKind(
+    QQmlTypeModuleVersion, 'value',
+    make='ritual_list_make_QQmlTypeModuleVersion',
+    add='ritual_list_add_QQmlTypeModuleVersion',
+    size='ritual_list_size_QQmlTypeModuleVersion',
+    at='ritual_list_at_QQmlTypeModuleVersion',
+    drop='ritual_list_drop_QQmlTypeModuleVersion',
+)

@@ -314,6 +314,17 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QStaticText:
+    """
+    Gives a new QStaticText made by Qt's copy constructor: a C++ QStaticText
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QStaticText(self)
+
+  def __deepcopy__(self, memo: dict) -> QStaticText:
+    """As '__copy__': C++ copies a QStaticText whole."""
+    return QStaticText(self)
+
   @overload(THIS)
   def __eq__(self, other: QStaticText) -> bool:
     """

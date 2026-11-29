@@ -274,3 +274,147 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST8UiImport18lastSourceLocationEv
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::UiImport::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringView QQmlJS::AST::UiImport::fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST8UiImport8fileName(
+    QQmlJS::AST::UiImport *self) {
+  return new QString(self->fileName.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::UiImport::fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiImport8fileName(
+    QQmlJS::AST::UiImport *self,
+    const QString *value) {
+  self->fileName = QStringView(*value);
+}
+
+//  reads the data member UiQualifiedId * QQmlJS::AST::UiImport::importUri
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiQualifiedId *ritual_get_6QQmlJS3AST8UiImport9importUri(
+    QQmlJS::AST::UiImport *self) {
+  return self->importUri;
+}
+
+//  writes the data member UiQualifiedId * QQmlJS::AST::UiImport::importUri
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiImport9importUri(
+    QQmlJS::AST::UiImport *self,
+    QQmlJS::AST::UiQualifiedId *value) {
+  self->importUri = value;
+}
+
+//  reads the data member QStringView QQmlJS::AST::UiImport::importId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST8UiImport8importId(
+    QQmlJS::AST::UiImport *self) {
+  return new QString(self->importId.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::UiImport::importId
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiImport8importId(
+    QQmlJS::AST::UiImport *self,
+    const QString *value) {
+  self->importId = QStringView(*value);
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::UiImport::importToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST8UiImport11importToken(
+    QQmlJS::AST::UiImport *self) {
+  return &self->importToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::UiImport::importToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiImport11importToken(
+    QQmlJS::AST::UiImport *self,
+    const QQmlJS::SourceLocation *value) {
+  self->importToken = *value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::UiImport::fileNameToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST8UiImport13fileNameToken(
+    QQmlJS::AST::UiImport *self) {
+  return &self->fileNameToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiImport::fileNameToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiImport13fileNameToken(
+    QQmlJS::AST::UiImport *self,
+    const QQmlJS::SourceLocation *value) {
+  self->fileNameToken = *value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::UiImport::asToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST8UiImport7asToken(
+    QQmlJS::AST::UiImport *self) {
+  return &self->asToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::UiImport::asToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiImport7asToken(
+    QQmlJS::AST::UiImport *self,
+    const QQmlJS::SourceLocation *value) {
+  self->asToken = *value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::UiImport::importIdToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST8UiImport13importIdToken(
+    QQmlJS::AST::UiImport *self) {
+  return &self->importIdToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiImport::importIdToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiImport13importIdToken(
+    QQmlJS::AST::UiImport *self,
+    const QQmlJS::SourceLocation *value) {
+  self->importIdToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiImport::semicolonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST8UiImport14semicolonToken(
+    QQmlJS::AST::UiImport *self) {
+  return &self->semicolonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiImport::semicolonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiImport14semicolonToken(
+    QQmlJS::AST::UiImport *self,
+    const QQmlJS::SourceLocation *value) {
+  self->semicolonToken = *value;
+}
+
+//  reads the data member UiVersionSpecifier * QQmlJS::AST::UiImport::version
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiVersionSpecifier *ritual_get_6QQmlJS3AST8UiImport7version(
+    QQmlJS::AST::UiImport *self) {
+  return self->version;
+}
+
+//  writes the data member UiVersionSpecifier *
+//      QQmlJS::AST::UiImport::version
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiImport7version(
+    QQmlJS::AST::UiImport *self,
+    QQmlJS::AST::UiVersionSpecifier *value) {
+  self->version = value;
+}

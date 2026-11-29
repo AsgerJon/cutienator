@@ -8,6 +8,8 @@
     "ritual_ZN29QOrbitCameraControllerForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN29QOrbitCameraControllerForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN29QOrbitCameraControllerForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN29QOrbitCameraControllerForeignC1Ev": ["address"],
+    "ritual_ZN29QOrbitCameraControllerForeignC1ERKS_": ["address", "address"]
   }
 }

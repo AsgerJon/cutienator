@@ -35,3 +35,21 @@ void ritual_ZN26QCache3QTileEvictionPolicyD1Ev(
     QCache3QTileEvictionPolicy *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCache3QTileEvictionPolicy::QCache3QTileEvictionPolicy()
+extern "C" Q_DECL_EXPORT
+QCache3QTileEvictionPolicy *ritual_ZN26QCache3QTileEvictionPolicyC1Ev() {
+  return new QCache3QTileEvictionPolicy();
+}
+
+//  QCache3QTileEvictionPolicy::QCache3QTileEvictionPolicy(const
+//      QCache3QTileEvictionPolicy &other)
+extern "C" Q_DECL_EXPORT
+QCache3QTileEvictionPolicy *ritual_ZN26QCache3QTileEvictionPolicyC1ERKS_(
+    const QCache3QTileEvictionPolicy *other) {
+  return new QCache3QTileEvictionPolicy(*other);
+}

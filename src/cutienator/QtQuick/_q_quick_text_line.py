@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,10 @@ class QQuickTextLine(QObject):
   call so far, 16 names in all: 'metaObject', 'tr', 'setLine',
   'setLineOffset', 'setFullLayoutTextLength', 'number', 'implicitWidth',
   'isLast', 'width', 'setWidth', 'height', 'setHeight', 'x', 'setX', 'y',
-  'setY'. It can be made from Python, in 1 way; see '__init__'.
+  'setY'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuickTextLine that Python can read are attributes, 4 in
+  all: 'm_line', 'm_height', 'm_lineOffset', 'm_fullLayoutTextLength'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +149,57 @@ class QQuickTextLine(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTextLine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_line = Field()
+  m_height = Field()
+  m_lineOffset = Field()
+  m_fullLayoutTextLength = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_line.GET
+  def _getM_line(self) -> Optional[QTextLine]:
+    """
+    Reads Qt's data member 'QTextLine * QQuickTextLine::m_line'.
+    """
+    #  reads the data member QTextLine * QQuickTextLine::m_line
+    address = self.uglySide.call('ritual_get_14QQuickTextLine6m_line')
+    from ..QtGui import QTextLine
+    return QTextLine._cuteAt(address)
+
+  @m_height.GET
+  def _getM_height(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTextLine::m_height'.
+    """
+    #  reads the data member qreal QQuickTextLine::m_height
+    return self.uglySide.call('ritual_get_14QQuickTextLine8m_height')
+
+  @m_lineOffset.GET
+  def _getM_lineOffset(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTextLine::m_lineOffset'.
+    """
+    #  reads the data member int QQuickTextLine::m_lineOffset
+    return self.uglySide.call('ritual_get_14QQuickTextLine12m_lineOffset')
+
+  @m_fullLayoutTextLength.GET
+  def _getM_fullLayoutTextLength(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTextLine::m_fullLayoutTextLength'.
+    """
+    #  reads the data member int QQuickTextLine::m_fullLayoutTextLength
+    return self.uglySide.call(
+        'ritual_get_14QQuickTextLine22m_fullLayoutTextLength',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -235,6 +285,55 @@ class QQuickTextLine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_line.SET
+  def _setM_line(self, value: QTextLine) -> None:
+    """
+    Writes Qt's data member 'QTextLine * QQuickTextLine::m_line'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTextLine
+    if not isinstance(value, (QTextLine, NoneType)):
+      raise TypeException('m_line', value, QTextLine, NoneType)
+    #  writes the data member QTextLine * QQuickTextLine::m_line
+    self.uglySide.call(
+        'ritual_set_14QQuickTextLine6m_line', self._addressOf(value),
+    )
+
+  @m_height.SET
+  def _setM_height(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTextLine::m_height'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_height', value, int, float)
+    #  writes the data member qreal QQuickTextLine::m_height
+    self.uglySide.call('ritual_set_14QQuickTextLine8m_height', value)
+
+  @m_lineOffset.SET
+  def _setM_lineOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTextLine::m_lineOffset'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lineOffset', value, int)
+    #  writes the data member int QQuickTextLine::m_lineOffset
+    self.uglySide.call('ritual_set_14QQuickTextLine12m_lineOffset', value)
+
+  @m_fullLayoutTextLength.SET
+  def _setM_fullLayoutTextLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTextLine::m_fullLayoutTextLength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fullLayoutTextLength', value, int)
+    #  writes the data member int QQuickTextLine::m_fullLayoutTextLength
+    self.uglySide.call(
+        'ritual_set_14QQuickTextLine22m_fullLayoutTextLength', value,
+    )
 
   @overload(QTextLine)
   @overload(NoneType)

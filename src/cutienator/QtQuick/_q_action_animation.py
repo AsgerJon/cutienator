@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QActionAnimation(QAbstractAnimationJob):
   Every function of Qt's QActionAnimation that has a ritual and that Python
   can call so far, 5 names in all: 'duration', 'setAnimAction',
   'updateCurrentTime', 'updateState', 'debugAnimation'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QActionAnimation that Python can read are attributes, 1 in all:
+  'animAction'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +109,30 @@ class QActionAnimation(QAbstractAnimationJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QActionAnimation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  animAction = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @animAction.GET
+  def _getAnimAction(self) -> Optional[QAbstractAnimationAction]:
+    """
+    Reads Qt's data member 'QAbstractAnimationAction *
+    QActionAnimation::animAction'.
+    """
+    #  reads the data member QAbstractAnimationAction *
+    #      QActionAnimation::animAction
+    address = self.uglySide.call('ritual_get_16QActionAnimation10animAction')
+    from . import QAbstractAnimationAction
+    return QAbstractAnimationAction._cuteAt(address)
 
   def duration(self) -> int:
     """
@@ -127,6 +149,23 @@ class QActionAnimation(QAbstractAnimationJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @animAction.SET
+  def _setAnimAction(self, value: QAbstractAnimationAction) -> None:
+    """
+    Writes Qt's data member 'QAbstractAnimationAction *
+    QActionAnimation::animAction'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractAnimationAction
+    if not isinstance(value, (QAbstractAnimationAction, NoneType)):
+      raise TypeException(
+          'animAction', value, QAbstractAnimationAction, NoneType)
+    #  writes the data member QAbstractAnimationAction *
+    #      QActionAnimation::animAction
+    self.uglySide.call(
+        'ritual_set_16QActionAnimation10animAction', self._addressOf(value),
+    )
 
   @overload(QAbstractAnimationAction)
   @overload(NoneType)

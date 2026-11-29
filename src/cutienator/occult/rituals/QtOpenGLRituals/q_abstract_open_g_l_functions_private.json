@@ -15,6 +15,21 @@
     "ritual_ZN31QAbstractOpenGLFunctionsPrivate3getEP24QAbstractOpenGLFunctions": [
       "address", "address"
     ],
-    "ritual_ZN31QAbstractOpenGLFunctionsPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN31QAbstractOpenGLFunctionsPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN31QAbstractOpenGLFunctionsPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_31QAbstractOpenGLFunctionsPrivate13owningContext": [
+      "address", "address"
+    ],
+    "ritual_set_31QAbstractOpenGLFunctionsPrivate13owningContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QAbstractOpenGLFunctionsPrivate11initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_31QAbstractOpenGLFunctionsPrivate11initialized": [
+      "nothing", "address", "bool"
+    ]
   }
 }

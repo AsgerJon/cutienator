@@ -108,3 +108,47 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QQuickShapeTrim13offsetChangedEv(QQuickShapeTrim *self) {
   self->offsetChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickShapeTrim::m_start
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QQuickShapeTrim7m_start(QQuickShapeTrim *self) {
+  return self->m_start;
+}
+
+//  writes the data member qreal QQuickShapeTrim::m_start
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickShapeTrim7m_start(
+    QQuickShapeTrim *self,
+    qreal value) {
+  self->m_start = value;
+}
+
+//  reads the data member qreal QQuickShapeTrim::m_end
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QQuickShapeTrim5m_end(QQuickShapeTrim *self) {
+  return self->m_end;
+}
+
+//  writes the data member qreal QQuickShapeTrim::m_end
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickShapeTrim5m_end(QQuickShapeTrim *self, qreal value) {
+  self->m_end = value;
+}
+
+//  reads the data member qreal QQuickShapeTrim::m_offset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QQuickShapeTrim8m_offset(QQuickShapeTrim *self) {
+  return self->m_offset;
+}
+
+//  writes the data member qreal QQuickShapeTrim::m_offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickShapeTrim8m_offset(
+    QQuickShapeTrim *self,
+    qreal value) {
+  self->m_offset = value;
+}

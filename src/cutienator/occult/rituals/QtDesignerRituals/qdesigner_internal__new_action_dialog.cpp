@@ -1318,3 +1318,41 @@ bool ritual_take_qdesigner_internal_NewActionDialog(
     void *call) {
   return static_cast<Cuteqdesigner_internal_NewActionDialog *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ActionEditor *
+//      qdesigner_internal::NewActionDialog::m_actionEditor
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ActionEditor *ritual_get_18qdesigner_internal15NewActionDialog14m_actionEditor(
+    qdesigner_internal::NewActionDialog *self) {
+  return self->m_actionEditor;
+}
+
+//  writes the data member ActionEditor *
+//      qdesigner_internal::NewActionDialog::m_actionEditor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal15NewActionDialog14m_actionEditor(
+    qdesigner_internal::NewActionDialog *self,
+    qdesigner_internal::ActionEditor *value) {
+  self->m_actionEditor = value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::NewActionDialog::m_autoUpdateObjectName
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal15NewActionDialog22m_autoUpdateObjectName(
+    qdesigner_internal::NewActionDialog *self) {
+  return self->m_autoUpdateObjectName;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::NewActionDialog::m_autoUpdateObjectName
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal15NewActionDialog22m_autoUpdateObjectName(
+    qdesigner_internal::NewActionDialog *self,
+    bool value) {
+  self->m_autoUpdateObjectName = value;
+}

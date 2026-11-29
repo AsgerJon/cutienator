@@ -5,6 +5,98 @@
     ", Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN28QSSGRhiGraphicsPipelineStateD1Ev": ["nothing", "address"]
+    "ritual_ZN28QSSGRhiGraphicsPipelineStateD1Ev": ["nothing", "address"],
+    "ritual_ZN28QSSGRhiGraphicsPipelineStateC1Ev": ["address"],
+    "ritual_ZN28QSSGRhiGraphicsPipelineStateC1ERKS_": ["address", "address"],
+    "ritual_get_28QSSGRhiGraphicsPipelineState9depthFunc": ["int", "address"],
+    "ritual_set_28QSSGRhiGraphicsPipelineState9depthFunc": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState8cullMode": ["int", "address"],
+    "ritual_set_28QSSGRhiGraphicsPipelineState8cullMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState11polygonMode": [
+      "int", "address"
+    ],
+    "ritual_set_28QSSGRhiGraphicsPipelineState11polygonMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState19stencilOpFrontState": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRhiGraphicsPipelineState19stencilOpFrontState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState16stencilWriteMask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QSSGRhiGraphicsPipelineState16stencilWriteMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState10stencilRef": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QSSGRhiGraphicsPipelineState10stencilRef": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState9depthBias": ["int", "address"],
+    "ritual_set_28QSSGRhiGraphicsPipelineState9depthBias": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState7samples": ["int", "address"],
+    "ritual_set_28QSSGRhiGraphicsPipelineState7samples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState20colorAttachmentCount": [
+      "int", "address"
+    ],
+    "ritual_set_28QSSGRhiGraphicsPipelineState20colorAttachmentCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState9viewCount": ["int", "address"],
+    "ritual_set_28QSSGRhiGraphicsPipelineState9viewCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState20slopeScaledDepthBias": [
+      "float", "address"
+    ],
+    "ritual_set_28QSSGRhiGraphicsPipelineState20slopeScaledDepthBias": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState9lineWidth": [
+      "float", "address"
+    ],
+    "ritual_set_28QSSGRhiGraphicsPipelineState9lineWidth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState5flags": ["int", "address"],
+    "ritual_set_28QSSGRhiGraphicsPipelineState5flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState8viewport": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRhiGraphicsPipelineState8viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState7scissor": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRhiGraphicsPipelineState7scissor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState15userSetCullMode": [
+      "bool", "address"
+    ],
+    "ritual_set_28QSSGRhiGraphicsPipelineState15userSetCullMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QSSGRhiGraphicsPipelineState14shaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRhiGraphicsPipelineState14shaderPipeline": [
+      "nothing", "address", "address"
+    ]
   }
 }

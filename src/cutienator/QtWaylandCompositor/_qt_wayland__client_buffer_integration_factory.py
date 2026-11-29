@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QStringList
@@ -38,9 +41,8 @@ class ClientBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtWayland::ClientBufferIntegrationFactory that has a
-  ritual and that Python can call so far, 1 name in all: 'keys'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  ritual and that Python can call so far, 1 name in all: 'keys'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +55,7 @@ class ClientBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
+  1 of the 5 functions Qt declares: 1 the compiler refuses its ritual as it
   would be written here.
 
   What to expect
@@ -138,9 +140,64 @@ class ClientBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ClientBufferIntegrationFactory:
+    """
+    Gives a new QtWayland::ClientBufferIntegrationFactory made by Qt's copy
+    constructor: a C++ QtWayland::ClientBufferIntegrationFactory of its own,
+    which Python owns, holding what this one holds.
+    """
+    return ClientBufferIntegrationFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> ClientBufferIntegrationFactory:
+    """As '__copy__': C++ copies a QtWayland::ClientBufferIntegrationFactory whole."""
+    return ClientBufferIntegrationFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtWayland::ClientBufferIntegrationFactory::
+    ClientBufferIntegrationFactory()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtwayland-clientbufferintegrationfactory.html
+    """
+    #  QtWayland::ClientBufferIntegrationFactory::
+    #      ClientBufferIntegrationFactory()
+    self._noteCreation(ClientBufferIntegrationFactory, lambda: Rituals.call(
+        'ritual_ZN9QtWayland30ClientBufferIntegrationFactoryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ClientBufferIntegrationFactory) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtWayland::ClientBufferIntegrationFactory::
+    ClientBufferIntegrationFactory(const
+    QtWayland::ClientBufferIntegrationFactory &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtwayland-clientbufferintegrationfactory.html
+
+    Parameters
+    ----------
+
+    other : ClientBufferIntegrationFactory
+      Passed on as a value: Qt reads the C++
+      QtWayland::ClientBufferIntegrationFactory, which stays Python's own.
+    """
+    #  QtWayland::ClientBufferIntegrationFactory::
+    #      ClientBufferIntegrationFactory(const
+    #      QtWayland::ClientBufferIntegrationFactory &other)
+    self._noteCreation(ClientBufferIntegrationFactory, lambda: Rituals.call(
+        'ritual_ZN9QtWayland30ClientBufferIntegrationFactoryC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

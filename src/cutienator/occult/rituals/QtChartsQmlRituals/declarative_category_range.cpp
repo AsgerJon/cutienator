@@ -79,3 +79,37 @@ void ritual_ZN24DeclarativeCategoryRange8setLabelERK7QString(
     const QString *label) {
   self->setLabel(*label);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal DeclarativeCategoryRange::m_endValue
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24DeclarativeCategoryRange10m_endValue(
+    DeclarativeCategoryRange *self) {
+  return self->m_endValue;
+}
+
+//  writes the data member qreal DeclarativeCategoryRange::m_endValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_24DeclarativeCategoryRange10m_endValue(
+    DeclarativeCategoryRange *self,
+    qreal value) {
+  self->m_endValue = value;
+}
+
+//  reads the data member QString DeclarativeCategoryRange::m_label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24DeclarativeCategoryRange7m_label(
+    DeclarativeCategoryRange *self) {
+  return new QString(self->m_label);
+}
+
+//  writes the data member QString DeclarativeCategoryRange::m_label
+extern "C" Q_DECL_EXPORT
+void ritual_set_24DeclarativeCategoryRange7m_label(
+    DeclarativeCategoryRange *self,
+    const QString *value) {
+  self->m_label = *value;
+}

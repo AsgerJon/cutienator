@@ -13,3 +13,90 @@ void ritual_ZN10Qt3DRender6Render24UniformBlockValueBuilderD1Ev(
     Qt3DRender::Render::UniformBlockValueBuilder *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+#include <QtGui/qmatrix4x4.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  Qt3DRender::Render::UniformBlockValueBuilder::UniformBlockValueBuilder(co
+//      nst Qt3DRender::Render::UniformBlockValueBuilder &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::UniformBlockValueBuilder *ritual_ZN10Qt3DRender6Render24UniformBlockValueBuilderC1ERKS1_(
+    const Qt3DRender::Render::UniformBlockValueBuilder *other) {
+  return new Qt3DRender::Render::UniformBlockValueBuilder(*other);
+}
+
+//  reads the data member UniformBlockValueBuilderHash
+//      Qt3DRender::Render::UniformBlockValueBuilder::activeUniformNamesToVal
+//      ue
+extern "C" Q_DECL_EXPORT
+QHash<int, QVariant> *ritual_get_10Qt3DRender6Render24UniformBlockValueBuilder25activeUniformNamesToValue(
+    Qt3DRender::Render::UniformBlockValueBuilder *self) {
+  return &self->activeUniformNamesToValue;
+}
+
+//  writes the data member UniformBlockValueBuilderHash
+//      Qt3DRender::Render::UniformBlockValueBuilder::activeUniformNamesToVal
+//      ue
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render24UniformBlockValueBuilder25activeUniformNamesToValue(
+    Qt3DRender::Render::UniformBlockValueBuilder *self,
+    const QHash<int, QVariant> *value) {
+  self->activeUniformNamesToValue = *value;
+}
+
+//  reads the data member const std::vector<int> &
+//      Qt3DRender::Render::UniformBlockValueBuilder::m_uniformNamesIds
+extern "C" Q_DECL_EXPORT
+const std::vector<int> *ritual_get_10Qt3DRender6Render24UniformBlockValueBuilder17m_uniformNamesIds(
+    Qt3DRender::Render::UniformBlockValueBuilder *self) {
+  return &(self->m_uniformNamesIds);
+}
+
+//  reads the data member ShaderDataManager *
+//      Qt3DRender::Render::UniformBlockValueBuilder::m_shaderDataManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ShaderDataManager *ritual_get_10Qt3DRender6Render24UniformBlockValueBuilder19m_shaderDataManager(
+    Qt3DRender::Render::UniformBlockValueBuilder *self) {
+  return self->m_shaderDataManager;
+}
+
+//  writes the data member ShaderDataManager *
+//      Qt3DRender::Render::UniformBlockValueBuilder::m_shaderDataManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render24UniformBlockValueBuilder19m_shaderDataManager(
+    Qt3DRender::Render::UniformBlockValueBuilder *self,
+    Qt3DRender::Render::ShaderDataManager *value) {
+  self->m_shaderDataManager = value;
+}
+
+//  reads the data member TextureManager *
+//      Qt3DRender::Render::UniformBlockValueBuilder::m_textureManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TextureManager *ritual_get_10Qt3DRender6Render24UniformBlockValueBuilder16m_textureManager(
+    Qt3DRender::Render::UniformBlockValueBuilder *self) {
+  return self->m_textureManager;
+}
+
+//  writes the data member TextureManager *
+//      Qt3DRender::Render::UniformBlockValueBuilder::m_textureManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render24UniformBlockValueBuilder16m_textureManager(
+    Qt3DRender::Render::UniformBlockValueBuilder *self,
+    Qt3DRender::Render::TextureManager *value) {
+  self->m_textureManager = value;
+}
+
+//  reads the data member const Matrix4x4 &
+//      Qt3DRender::Render::UniformBlockValueBuilder::m_viewMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_10Qt3DRender6Render24UniformBlockValueBuilder12m_viewMatrix(
+    Qt3DRender::Render::UniformBlockValueBuilder *self) {
+  return new QMatrix4x4(self->m_viewMatrix);
+}

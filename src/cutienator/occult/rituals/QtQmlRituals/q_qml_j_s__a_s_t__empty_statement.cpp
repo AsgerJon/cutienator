@@ -263,3 +263,24 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST14EmptyStatement18lastSourceLoc
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::EmptyStatement::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::EmptyStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14EmptyStatement14semicolonToken(
+    QQmlJS::AST::EmptyStatement *self) {
+  return &self->semicolonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::EmptyStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14EmptyStatement14semicolonToken(
+    QQmlJS::AST::EmptyStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->semicolonToken = *value;
+}

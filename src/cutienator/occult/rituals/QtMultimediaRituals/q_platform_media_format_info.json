@@ -30,6 +30,21 @@
     ],
     "ritual_drop_QPlatformMediaFormatInfo__QList_QMediaFormat_VideoCodec": [
       "nothing", "address"
+    ],
+    "ritual_ZN24QPlatformMediaFormatInfoC1ERKS_": ["address", "address"],
+    "ritual_get_24QPlatformMediaFormatInfo8encoders": ["address", "address"],
+    "ritual_set_24QPlatformMediaFormatInfo8encoders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QPlatformMediaFormatInfo8decoders": ["address", "address"],
+    "ritual_set_24QPlatformMediaFormatInfo8decoders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QPlatformMediaFormatInfo12imageFormats": [
+      "address", "address"
+    ],
+    "ritual_set_24QPlatformMediaFormatInfo12imageFormats": [
+      "nothing", "address", "address"
     ]
   }
 }

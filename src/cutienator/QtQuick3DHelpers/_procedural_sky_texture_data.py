@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -62,7 +64,12 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
   'sunAngleMinChanged', 'sunAngleMaxChanged', 'sunCurveChanged',
   'sunEnergyChanged', 'textureQualityChanged', 'generateSkyTexture',
   'scheduleTextureUpdate'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's ProceduralSkyTextureData that Python
+  can read are attributes, 16 in all: 'm_skyTopColor', 'm_skyHorizonColor',
+  'm_skyCurve', 'm_skyEnergy', 'm_groundBottomColor', 'm_groundHorizonColor',
+  'm_groundCurve', 'm_groundEnergy', 'm_sunColor', 'm_sunLatitude',
+  'm_sunLongitude', 'm_sunAngleMin', 'm_sunAngleMax', 'm_sunCurve',
+  'm_sunEnergy', 'm_textureQuality'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -177,12 +184,223 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ProceduralSkyTextureData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_skyTopColor = Field()
+  m_skyHorizonColor = Field()
+  m_skyCurve = Field()
+  m_skyEnergy = Field()
+  m_groundBottomColor = Field()
+  m_groundHorizonColor = Field()
+  m_groundCurve = Field()
+  m_groundEnergy = Field()
+  m_sunColor = Field()
+  m_sunLatitude = Field()
+  m_sunLongitude = Field()
+  m_sunAngleMin = Field()
+  m_sunAngleMax = Field()
+  m_sunCurve = Field()
+  m_sunEnergy = Field()
+  m_textureQuality = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_skyTopColor.GET
+  def _getM_skyTopColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor ProceduralSkyTextureData::m_skyTopColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this ProceduralSkyTextureData. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor ProceduralSkyTextureData::m_skyTopColor
+    address = self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData13m_skyTopColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_skyHorizonColor.GET
+  def _getM_skyHorizonColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    ProceduralSkyTextureData::m_skyHorizonColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    ProceduralSkyTextureData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      ProceduralSkyTextureData::m_skyHorizonColor
+    address = self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData17m_skyHorizonColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_skyCurve.GET
+  def _getM_skyCurve(self) -> float:
+    """
+    Reads Qt's data member 'float ProceduralSkyTextureData::m_skyCurve'.
+    """
+    #  reads the data member float ProceduralSkyTextureData::m_skyCurve
+    return self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData10m_skyCurve',
+    )
+
+  @m_skyEnergy.GET
+  def _getM_skyEnergy(self) -> float:
+    """
+    Reads Qt's data member 'float ProceduralSkyTextureData::m_skyEnergy'.
+    """
+    #  reads the data member float ProceduralSkyTextureData::m_skyEnergy
+    return self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData11m_skyEnergy',
+    )
+
+  @m_groundBottomColor.GET
+  def _getM_groundBottomColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    ProceduralSkyTextureData::m_groundBottomColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    ProceduralSkyTextureData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      ProceduralSkyTextureData::m_groundBottomColor
+    address = self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData19m_groundBottomColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_groundHorizonColor.GET
+  def _getM_groundHorizonColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    ProceduralSkyTextureData::m_groundHorizonColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    ProceduralSkyTextureData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      ProceduralSkyTextureData::m_groundHorizonColor
+    address = self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData20m_groundHorizonColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_groundCurve.GET
+  def _getM_groundCurve(self) -> float:
+    """
+    Reads Qt's data member 'float ProceduralSkyTextureData::m_groundCurve'.
+    """
+    #  reads the data member float ProceduralSkyTextureData::m_groundCurve
+    return self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData13m_groundCurve',
+    )
+
+  @m_groundEnergy.GET
+  def _getM_groundEnergy(self) -> float:
+    """
+    Reads Qt's data member 'float ProceduralSkyTextureData::m_groundEnergy'.
+    """
+    #  reads the data member float ProceduralSkyTextureData::m_groundEnergy
+    return self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData14m_groundEnergy',
+    )
+
+  @m_sunColor.GET
+  def _getM_sunColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor ProceduralSkyTextureData::m_sunColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ProceduralSkyTextureData. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor ProceduralSkyTextureData::m_sunColor
+    address = self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData10m_sunColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_sunLatitude.GET
+  def _getM_sunLatitude(self) -> float:
+    """
+    Reads Qt's data member 'float ProceduralSkyTextureData::m_sunLatitude'.
+    """
+    #  reads the data member float ProceduralSkyTextureData::m_sunLatitude
+    return self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData13m_sunLatitude',
+    )
+
+  @m_sunLongitude.GET
+  def _getM_sunLongitude(self) -> float:
+    """
+    Reads Qt's data member 'float ProceduralSkyTextureData::m_sunLongitude'.
+    """
+    #  reads the data member float ProceduralSkyTextureData::m_sunLongitude
+    return self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData14m_sunLongitude',
+    )
+
+  @m_sunAngleMin.GET
+  def _getM_sunAngleMin(self) -> float:
+    """
+    Reads Qt's data member 'float ProceduralSkyTextureData::m_sunAngleMin'.
+    """
+    #  reads the data member float ProceduralSkyTextureData::m_sunAngleMin
+    return self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData13m_sunAngleMin',
+    )
+
+  @m_sunAngleMax.GET
+  def _getM_sunAngleMax(self) -> float:
+    """
+    Reads Qt's data member 'float ProceduralSkyTextureData::m_sunAngleMax'.
+    """
+    #  reads the data member float ProceduralSkyTextureData::m_sunAngleMax
+    return self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData13m_sunAngleMax',
+    )
+
+  @m_sunCurve.GET
+  def _getM_sunCurve(self) -> float:
+    """
+    Reads Qt's data member 'float ProceduralSkyTextureData::m_sunCurve'.
+    """
+    #  reads the data member float ProceduralSkyTextureData::m_sunCurve
+    return self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData10m_sunCurve',
+    )
+
+  @m_sunEnergy.GET
+  def _getM_sunEnergy(self) -> float:
+    """
+    Reads Qt's data member 'float ProceduralSkyTextureData::m_sunEnergy'.
+    """
+    #  reads the data member float ProceduralSkyTextureData::m_sunEnergy
+    return self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData11m_sunEnergy',
+    )
+
+  @m_textureQuality.GET
+  def _getM_textureQuality(self) -> SkyTextureQuality:
+    """
+    Reads Qt's data member 'ProceduralSkyTextureData::SkyTextureQuality
+    ProceduralSkyTextureData::m_textureQuality'.
+    """
+    #  reads the data member SkyTextureQuality
+    #      ProceduralSkyTextureData::m_textureQuality
+    return ProceduralSkyTextureData.SkyTextureQuality(self.uglySide.call(
+        'ritual_get_24ProceduralSkyTextureData16m_textureQuality',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -497,6 +715,234 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_skyTopColor.SET
+  def _setM_skyTopColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor ProceduralSkyTextureData::m_skyTopColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_skyTopColor', value, QColor)
+    #  writes the data member QColor ProceduralSkyTextureData::m_skyTopColor
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData13m_skyTopColor',
+        self._valueOf(value),
+    )
+
+  @m_skyHorizonColor.SET
+  def _setM_skyHorizonColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    ProceduralSkyTextureData::m_skyHorizonColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_skyHorizonColor', value, QColor)
+    #  writes the data member QColor
+    #      ProceduralSkyTextureData::m_skyHorizonColor
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData17m_skyHorizonColor',
+        self._valueOf(value),
+    )
+
+  @m_skyCurve.SET
+  def _setM_skyCurve(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ProceduralSkyTextureData::m_skyCurve'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_skyCurve', value, int, float)
+    #  writes the data member float ProceduralSkyTextureData::m_skyCurve
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData10m_skyCurve', value,
+    )
+
+  @m_skyEnergy.SET
+  def _setM_skyEnergy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ProceduralSkyTextureData::m_skyEnergy'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_skyEnergy', value, int, float)
+    #  writes the data member float ProceduralSkyTextureData::m_skyEnergy
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData11m_skyEnergy', value,
+    )
+
+  @m_groundBottomColor.SET
+  def _setM_groundBottomColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    ProceduralSkyTextureData::m_groundBottomColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_groundBottomColor', value, QColor)
+    #  writes the data member QColor
+    #      ProceduralSkyTextureData::m_groundBottomColor
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData19m_groundBottomColor',
+        self._valueOf(value),
+    )
+
+  @m_groundHorizonColor.SET
+  def _setM_groundHorizonColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    ProceduralSkyTextureData::m_groundHorizonColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_groundHorizonColor', value, QColor)
+    #  writes the data member QColor
+    #      ProceduralSkyTextureData::m_groundHorizonColor
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData20m_groundHorizonColor',
+        self._valueOf(value),
+    )
+
+  @m_groundCurve.SET
+  def _setM_groundCurve(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ProceduralSkyTextureData::m_groundCurve'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_groundCurve', value, int, float)
+    #  writes the data member float ProceduralSkyTextureData::m_groundCurve
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData13m_groundCurve', value,
+    )
+
+  @m_groundEnergy.SET
+  def _setM_groundEnergy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ProceduralSkyTextureData::m_groundEnergy'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_groundEnergy', value, int, float)
+    #  writes the data member float ProceduralSkyTextureData::m_groundEnergy
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData14m_groundEnergy', value,
+    )
+
+  @m_sunColor.SET
+  def _setM_sunColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor ProceduralSkyTextureData::m_sunColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_sunColor', value, QColor)
+    #  writes the data member QColor ProceduralSkyTextureData::m_sunColor
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData10m_sunColor',
+        self._valueOf(value),
+    )
+
+  @m_sunLatitude.SET
+  def _setM_sunLatitude(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ProceduralSkyTextureData::m_sunLatitude'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_sunLatitude', value, int, float)
+    #  writes the data member float ProceduralSkyTextureData::m_sunLatitude
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData13m_sunLatitude', value,
+    )
+
+  @m_sunLongitude.SET
+  def _setM_sunLongitude(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ProceduralSkyTextureData::m_sunLongitude'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_sunLongitude', value, int, float)
+    #  writes the data member float ProceduralSkyTextureData::m_sunLongitude
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData14m_sunLongitude', value,
+    )
+
+  @m_sunAngleMin.SET
+  def _setM_sunAngleMin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ProceduralSkyTextureData::m_sunAngleMin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_sunAngleMin', value, int, float)
+    #  writes the data member float ProceduralSkyTextureData::m_sunAngleMin
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData13m_sunAngleMin', value,
+    )
+
+  @m_sunAngleMax.SET
+  def _setM_sunAngleMax(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ProceduralSkyTextureData::m_sunAngleMax'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_sunAngleMax', value, int, float)
+    #  writes the data member float ProceduralSkyTextureData::m_sunAngleMax
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData13m_sunAngleMax', value,
+    )
+
+  @m_sunCurve.SET
+  def _setM_sunCurve(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ProceduralSkyTextureData::m_sunCurve'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_sunCurve', value, int, float)
+    #  writes the data member float ProceduralSkyTextureData::m_sunCurve
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData10m_sunCurve', value,
+    )
+
+  @m_sunEnergy.SET
+  def _setM_sunEnergy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ProceduralSkyTextureData::m_sunEnergy'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_sunEnergy', value, int, float)
+    #  writes the data member float ProceduralSkyTextureData::m_sunEnergy
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData11m_sunEnergy', value,
+    )
+
+  @m_textureQuality.SET
+  def _setM_textureQuality(self, value: SkyTextureQuality) -> None:
+    """
+    Writes Qt's data member 'ProceduralSkyTextureData::SkyTextureQuality
+    ProceduralSkyTextureData::m_textureQuality'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, ProceduralSkyTextureData.SkyTextureQuality):
+      raise TypeException(
+          'm_textureQuality', value, ProceduralSkyTextureData.SkyTextureQuality)
+    #  writes the data member SkyTextureQuality
+    #      ProceduralSkyTextureData::m_textureQuality
+    self.uglySide.call(
+        'ritual_set_24ProceduralSkyTextureData16m_textureQuality',
+        value.value,
+    )
 
   @overload(QColor)
   def setSkyTopColor(self, skyTopColor: QColor) -> None:

@@ -185,3 +185,56 @@ void ritual_drop_QSSGUserRenderPassManager__QSSGRhiRenderableTextureV2Ptr(
     QSSGRhiRenderableTextureV2Ptr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member UserPassSet
+//      QSSGUserRenderPassManager::m_scheduledUserPasses
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderUserPass *> *ritual_get_25QSSGUserRenderPassManager21m_scheduledUserPasses(
+    QSSGUserRenderPassManager *self) {
+  return &self->m_scheduledUserPasses;
+}
+
+//  writes the data member UserPassSet
+//      QSSGUserRenderPassManager::m_scheduledUserPasses
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSSGUserRenderPassManager21m_scheduledUserPasses(
+    QSSGUserRenderPassManager *self,
+    const QList<QSSGRenderUserPass *> *value) {
+  self->m_scheduledUserPasses = *value;
+}
+
+//  reads the data member size_t
+//      QSSGUserRenderPassManager::m_userPassSlotsUsed
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_25QSSGUserRenderPassManager19m_userPassSlotsUsed(
+    QSSGUserRenderPassManager *self) {
+  return self->m_userPassSlotsUsed;
+}
+
+//  writes the data member size_t
+//      QSSGUserRenderPassManager::m_userPassSlotsUsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSSGUserRenderPassManager19m_userPassSlotsUsed(
+    QSSGUserRenderPassManager *self,
+    size_t value) {
+  self->m_userPassSlotsUsed = value;
+}
+
+//  reads the data member bool QSSGUserRenderPassManager::m_passlistDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QSSGUserRenderPassManager15m_passlistDirty(
+    QSSGUserRenderPassManager *self) {
+  return self->m_passlistDirty;
+}
+
+//  writes the data member bool QSSGUserRenderPassManager::m_passlistDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSSGUserRenderPassManager15m_passlistDirty(
+    QSSGUserRenderPassManager *self,
+    bool value) {
+  self->m_passlistDirty = value;
+}

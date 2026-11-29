@@ -103,6 +103,10 @@
     ],
     "ritual_own_ZN13QQmlTreeModel14setDataPrivateERK11QModelIndexRK7QString8QVariant": [
       "nothing", "address", "address", "text", "address"
+    ],
+    "ritual_get_13QQmlTreeModel12mInitialRows": ["address", "address"],
+    "ritual_set_13QQmlTreeModel12mInitialRows": [
+      "nothing", "address", "address"
     ]
   }
 }

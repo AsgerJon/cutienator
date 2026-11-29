@@ -31,6 +31,28 @@
     ],
     "ritual_ZN19QVideoTextureHelper18TextureDescriptionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QVideoTextureHelper18TextureDescriptionC1Ev": ["address"],
+    "ritual_ZN19QVideoTextureHelper18TextureDescriptionC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QVideoTextureHelper18TextureDescription7nplanes": [
+      "int", "address"
+    ],
+    "ritual_set_19QVideoTextureHelper18TextureDescription7nplanes": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QVideoTextureHelper18TextureDescription12strideFactor": [
+      "int", "address"
+    ],
+    "ritual_set_19QVideoTextureHelper18TextureDescription12strideFactor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QVideoTextureHelper18TextureDescription13bytesRequired": [
+      "address", "address"
+    ],
+    "ritual_set_19QVideoTextureHelper18TextureDescription13bytesRequired": [
+      "nothing", "address", "address"
     ]
   }
 }

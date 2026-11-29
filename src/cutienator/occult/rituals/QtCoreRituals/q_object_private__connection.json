@@ -10,6 +10,67 @@
     "ritual_ZN14QObjectPrivate10Connection3refEv": ["nothing", "address"],
     "ritual_ZN14QObjectPrivate10Connection14freeSlotObjectEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN14QObjectPrivate10ConnectionC1ERKS0_": ["address", "address"],
+    "ritual_get_14QObjectPrivate10Connection4prev": ["address", "address"],
+    "ritual_set_14QObjectPrivate10Connection4prev": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QObjectPrivate10Connection18prevConnectionList": [
+      "address", "address"
+    ],
+    "ritual_set_14QObjectPrivate10Connection18prevConnectionList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QObjectPrivate10Connection6sender": ["address", "address"],
+    "ritual_set_14QObjectPrivate10Connection6sender": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QObjectPrivate10Connection4ref_": ["address", "address"],
+    "ritual_set_14QObjectPrivate10Connection4ref_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QObjectPrivate10Connection13method_offset": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QObjectPrivate10Connection13method_offset": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QObjectPrivate10Connection15method_relative": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QObjectPrivate10Connection15method_relative": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QObjectPrivate10Connection12signal_index": [
+      "int", "address"
+    ],
+    "ritual_set_14QObjectPrivate10Connection12signal_index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QObjectPrivate10Connection14connectionType": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QObjectPrivate10Connection14connectionType": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QObjectPrivate10Connection12isSlotObject": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QObjectPrivate10Connection12isSlotObject": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QObjectPrivate10Connection16ownArgumentTypes": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QObjectPrivate10Connection16ownArgumentTypes": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QObjectPrivate10Connection12isSingleShot": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QObjectPrivate10Connection12isSingleShot": [
+      "nothing", "address", "unsigned short"
     ]
   }
 }

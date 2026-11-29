@@ -54,3 +54,63 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QPlaceRatingsPrivateD1Ev(QPlaceRatingsPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlaceRatingsPrivate::QPlaceRatingsPrivate()
+extern "C" Q_DECL_EXPORT
+QPlaceRatingsPrivate *ritual_ZN20QPlaceRatingsPrivateC1Ev() {
+  return new QPlaceRatingsPrivate();
+}
+
+//  QPlaceRatingsPrivate::QPlaceRatingsPrivate(const QPlaceRatingsPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QPlaceRatingsPrivate *ritual_ZN20QPlaceRatingsPrivateC1ERKS_(
+    const QPlaceRatingsPrivate *other) {
+  return new QPlaceRatingsPrivate(*other);
+}
+
+//  reads the data member qreal QPlaceRatingsPrivate::average
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QPlaceRatingsPrivate7average(QPlaceRatingsPrivate *self) {
+  return self->average;
+}
+
+//  writes the data member qreal QPlaceRatingsPrivate::average
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlaceRatingsPrivate7average(
+    QPlaceRatingsPrivate *self,
+    qreal value) {
+  self->average = value;
+}
+
+//  reads the data member qreal QPlaceRatingsPrivate::maximum
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QPlaceRatingsPrivate7maximum(QPlaceRatingsPrivate *self) {
+  return self->maximum;
+}
+
+//  writes the data member qreal QPlaceRatingsPrivate::maximum
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlaceRatingsPrivate7maximum(
+    QPlaceRatingsPrivate *self,
+    qreal value) {
+  self->maximum = value;
+}
+
+//  reads the data member int QPlaceRatingsPrivate::count
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QPlaceRatingsPrivate5count(QPlaceRatingsPrivate *self) {
+  return self->count;
+}
+
+//  writes the data member int QPlaceRatingsPrivate::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlaceRatingsPrivate5count(
+    QPlaceRatingsPrivate *self,
+    int value) {
+  self->count = value;
+}

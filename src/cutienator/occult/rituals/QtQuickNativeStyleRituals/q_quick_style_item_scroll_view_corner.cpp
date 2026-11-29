@@ -47,3 +47,17 @@ StyleItemGeometry *ritual_ZN31QQuickStyleItemScrollViewCorner17calculateGeometry
 }
 
 #endif  // defined(Q_OS_MACOS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_MACOS)
+
+//  QQuickStyleItemScrollViewCorner::QQuickStyleItemScrollViewCorner()
+extern "C" Q_DECL_EXPORT
+QQuickStyleItemScrollViewCorner *ritual_ZN31QQuickStyleItemScrollViewCornerC1Ev() {
+  return new QQuickStyleItemScrollViewCorner();
+}
+
+#endif  // defined(Q_OS_MACOS)

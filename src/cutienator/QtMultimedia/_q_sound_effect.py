@@ -65,6 +65,8 @@ class QSoundEffect(QObject):
     removes a C++ QSoundEffect.
   - Qt's 'const QSoundEffectPrivate *QSoundEffect::d_func() const': takes in
     Python what 'QSoundEffectPrivate *QSoundEffect::d_func()' takes.
+  - Qt's 'reads the data member void * QSoundEffect::unused': gives 'void',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

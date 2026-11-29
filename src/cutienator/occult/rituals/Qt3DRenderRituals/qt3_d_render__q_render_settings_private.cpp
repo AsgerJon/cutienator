@@ -134,3 +134,41 @@ bool ritual_take_Qt3DRender_QRenderSettingsPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QRenderSettingsPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QFrameGraphNode *
+//      Qt3DRender::QRenderSettingsPrivate::m_activeFrameGraph
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QFrameGraphNode *ritual_get_10Qt3DRender22QRenderSettingsPrivate18m_activeFrameGraph(
+    Qt3DRender::QRenderSettingsPrivate *self) {
+  return self->m_activeFrameGraph;
+}
+
+//  writes the data member QFrameGraphNode *
+//      Qt3DRender::QRenderSettingsPrivate::m_activeFrameGraph
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender22QRenderSettingsPrivate18m_activeFrameGraph(
+    Qt3DRender::QRenderSettingsPrivate *self,
+    Qt3DRender::QFrameGraphNode *value) {
+  self->m_activeFrameGraph = value;
+}
+
+//  reads the data member QRenderSettings::RenderPolicy
+//      Qt3DRender::QRenderSettingsPrivate::m_renderPolicy
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderSettings::RenderPolicy ritual_get_10Qt3DRender22QRenderSettingsPrivate14m_renderPolicy(
+    Qt3DRender::QRenderSettingsPrivate *self) {
+  return self->m_renderPolicy;
+}
+
+//  writes the data member QRenderSettings::RenderPolicy
+//      Qt3DRender::QRenderSettingsPrivate::m_renderPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender22QRenderSettingsPrivate14m_renderPolicy(
+    Qt3DRender::QRenderSettingsPrivate *self,
+    Qt3DRender::QRenderSettings::RenderPolicy value) {
+  self->m_renderPolicy = value;
+}

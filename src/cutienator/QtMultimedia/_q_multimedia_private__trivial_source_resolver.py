@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QMultimediaPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,9 +51,8 @@ class TrivialSourceResolver(QMultimediaPrivate.AbstractSourceResolver):
   -----------
 
   Every function of Qt's QMultimediaPrivate::TrivialSourceResolver that has a
-  ritual and that Python can call so far, 1 name in all: 'resolve'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  ritual and that Python can call so far, 1 name in all: 'resolve'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,9 +151,61 @@ class TrivialSourceResolver(QMultimediaPrivate.AbstractSourceResolver):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> TrivialSourceResolver:
+    """
+    Gives a new QMultimediaPrivate::TrivialSourceResolver made by Qt's copy
+    constructor: a C++ QMultimediaPrivate::TrivialSourceResolver of its own,
+    which Python owns, holding what this one holds.
+    """
+    return TrivialSourceResolver(self)
+
+  def __deepcopy__(self, memo: dict) -> TrivialSourceResolver:
+    """As '__copy__': C++ copies a QMultimediaPrivate::TrivialSourceResolver whole."""
+    return TrivialSourceResolver(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMultimediaPrivate::TrivialSourceResolver::TrivialSourceResolver()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmultimediaprivate-trivialsourceresolver.html
+    """
+    #  QMultimediaPrivate::TrivialSourceResolver::TrivialSourceResolver()
+    self._noteCreation(TrivialSourceResolver, lambda: Rituals.call(
+        'ritual_ZN18QMultimediaPrivate21TrivialSourceResolverC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: TrivialSourceResolver) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMultimediaPrivate::TrivialSourceResolver::TrivialSourceResolver(const
+    QMultimediaPrivate::TrivialSourceResolver &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmultimediaprivate-trivialsourceresolver.html
+
+    Parameters
+    ----------
+
+    other : TrivialSourceResolver
+      Passed on as a value: Qt reads the C++
+      QMultimediaPrivate::TrivialSourceResolver, which stays Python's own.
+    """
+    #  QMultimediaPrivate::TrivialSourceResolver::TrivialSourceResolver(const
+    #      QMultimediaPrivate::TrivialSourceResolver &other)
+    self._noteCreation(TrivialSourceResolver, lambda: Rituals.call(
+        'ritual_ZN18QMultimediaPrivate21TrivialSourceResolverC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

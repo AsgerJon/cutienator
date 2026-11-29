@@ -29,6 +29,12 @@
       "nothing", "address", "address", "int"
     ],
     "ritual_ZN14QBatchRenderer3runEv": ["nothing", "address"],
-    "ritual_take_QBatchRenderer": ["bool", "address", "chars", "address"]
+    "ritual_take_QBatchRenderer": ["bool", "address", "chars", "address"],
+    "ritual_get_14QBatchRenderer11m_cacheSize": ["int", "address"],
+    "ritual_set_14QBatchRenderer11m_cacheSize": ["nothing", "address", "int"],
+    "ritual_get_14QBatchRenderer19m_lastRenderedFrame": ["int", "address"],
+    "ritual_set_14QBatchRenderer19m_lastRenderedFrame": [
+      "nothing", "address", "int"
+    ]
   }
 }

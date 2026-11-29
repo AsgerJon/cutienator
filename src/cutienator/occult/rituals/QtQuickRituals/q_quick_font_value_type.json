@@ -107,6 +107,7 @@
     "ritual_ZN19QQuickFontValueType24setPreferTypoLineMetricsEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN19QQuickFontValueTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN19QQuickFontValueTypeD1Ev": ["nothing", "address"],
+    "ritual_ZN19QQuickFontValueTypeC1ERKS_": ["address", "address"]
   }
 }

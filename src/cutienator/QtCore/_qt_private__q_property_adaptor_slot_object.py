@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import WAIT
 from . import QUntypedPropertyData, QtPrivate
 
@@ -22,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QMetaProperty, QObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QPropertyAdaptorSlotObject(QUntypedPropertyData):
@@ -41,7 +48,9 @@ class QPropertyAdaptorSlotObject(QUntypedPropertyData):
   Every function of Qt's QtPrivate::QPropertyAdaptorSlotObject that has a
   ritual and that Python can call so far, 3 names in all: 'bindingData',
   'object', 'metaProperty'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QtPrivate::QPropertyAdaptorSlotObject that Python can read are attributes,
+  2 in all: 'obj', 'metaProperty_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +99,51 @@ class QPropertyAdaptorSlotObject(QUntypedPropertyData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::QPropertyAdaptorSlotObject, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  obj = Field()
+  metaProperty_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @obj.GET
+  def _getObj(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    QtPrivate::QPropertyAdaptorSlotObject::obj'.
+    """
+    #  reads the data member QObject *
+    #      QtPrivate::QPropertyAdaptorSlotObject::obj
+    address = self.uglySide.call(
+        'ritual_get_9QtPrivate26QPropertyAdaptorSlotObject3obj',
+    )
+    from . import QObject
+    return QObject._cuteAt(address)
+
+  @metaProperty_.GET
+  def _getMetaProperty_(self) -> QMetaProperty:
+    """
+    Reads Qt's data member 'QMetaProperty
+    QtPrivate::QPropertyAdaptorSlotObject::metaProperty_' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QtPrivate::QPropertyAdaptorSlotObject. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMetaProperty
+    #      QtPrivate::QPropertyAdaptorSlotObject::metaProperty_
+    address = self.uglySide.call(
+        'ritual_get_9QtPrivate26QPropertyAdaptorSlotObject13metaProperty_',
+    )
+    from . import QMetaProperty
+    return QMetaProperty._cuteInside(address, self)
 
   def bindingData(self) -> Optional[QtPrivate.QPropertyBindingData]:
     """
@@ -166,6 +214,40 @@ class QPropertyAdaptorSlotObject(QUntypedPropertyData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @obj.SET
+  def _setObj(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    QtPrivate::QPropertyAdaptorSlotObject::obj'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('obj', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      QtPrivate::QPropertyAdaptorSlotObject::obj
+    self.uglySide.call(
+        'ritual_set_9QtPrivate26QPropertyAdaptorSlotObject3obj',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @metaProperty_.SET
+  def _setMetaProperty_(self, value: QMetaProperty) -> None:
+    """
+    Writes Qt's data member 'QMetaProperty
+    QtPrivate::QPropertyAdaptorSlotObject::metaProperty_'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QMetaProperty
+    if not isinstance(value, QMetaProperty):
+      raise TypeException('metaProperty_', value, QMetaProperty)
+    #  writes the data member QMetaProperty
+    #      QtPrivate::QPropertyAdaptorSlotObject::metaProperty_
+    self.uglySide.call(
+        'ritual_set_9QtPrivate26QPropertyAdaptorSlotObject13metaProperty_',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

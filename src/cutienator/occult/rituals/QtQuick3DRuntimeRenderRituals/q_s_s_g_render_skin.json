@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN14QSSGRenderSkinC1Ev": ["address"],
     "ritual_ZN14QSSGRenderSkinD1Ev": ["nothing", "address"],
-    "ritual_ZN14QSSGRenderSkin8boneDataEv": ["address", "address"]
+    "ritual_ZN14QSSGRenderSkin8boneDataEv": ["address", "address"],
+    "ritual_get_14QSSGRenderSkin9boneCount": ["unsigned int", "address"],
+    "ritual_set_14QSSGRenderSkin9boneCount": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

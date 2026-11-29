@@ -98,3 +98,13 @@ QPalette *ritual_own_ZNK29QQuickAbstractPaletteProvider13parentPaletteERK8QPalet
       self->QQuickAbstractPaletteProvider::parentPalette(
           *fallbackPalette));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickAbstractPaletteProvider::QQuickAbstractPaletteProvider()
+extern "C" Q_DECL_EXPORT
+QQuickAbstractPaletteProvider *ritual_ZN29QQuickAbstractPaletteProviderC1Ev() {
+  return new CuteQQuickAbstractPaletteProvider();
+}

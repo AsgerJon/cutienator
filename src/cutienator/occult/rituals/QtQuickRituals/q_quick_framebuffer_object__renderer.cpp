@@ -173,3 +173,26 @@ void ritual_own_ZN23QQuickFramebufferObject8Renderer11synchronizeEPS_(
 }
 
 #endif  // QT_CONFIG(opengl) || QT_CONFIG(opengles2) || QT_CONFIG(opengles3)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl) || QT_CONFIG(opengles2) || QT_CONFIG(opengles3)
+
+//  reads the data member void * QQuickFramebufferObject::Renderer::data
+extern "C" Q_DECL_EXPORT
+void *ritual_get_23QQuickFramebufferObject8Renderer4data(
+    QQuickFramebufferObject::Renderer *self) {
+  return self->data;
+}
+
+//  writes the data member void * QQuickFramebufferObject::Renderer::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickFramebufferObject8Renderer4data(
+    QQuickFramebufferObject::Renderer *self,
+    void *value) {
+  self->data = value;
+}
+
+#endif  // QT_CONFIG(opengl) || QT_CONFIG(opengles2) || QT_CONFIG(opengles3)

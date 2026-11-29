@@ -350,3 +350,23 @@ QDataStream *ritual_ZlsR11QDataStreamRK10QJsonValue(
     const QJsonValue *a1) {
   return &(operator<<(*a0, *a1));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qcborvalue.h>
+
+//  reads the data member QCborValue QJsonValue::value
+extern "C" Q_DECL_EXPORT
+QCborValue *ritual_get_10QJsonValue5value(QJsonValue *self) {
+  return &self->value;
+}
+
+//  writes the data member QCborValue QJsonValue::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QJsonValue5value(
+    QJsonValue *self,
+    const QCborValue *value) {
+  self->value = *value;
+}

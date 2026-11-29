@@ -734,3 +734,283 @@ int ritual_own_ZNK22QAbstractButtonPrivate16styleButtonStateE6QFlagsIN6QStyle9St
 }
 
 #endif  // QT_CONFIG(abstractbutton)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(abstractbutton)
+#include <QtCore/qstring.h>
+#include <QtGui/qicon.h>
+#include <QtCore/qsize.h>
+#include <QtGui/qkeysequence.h>
+
+//  reads the data member QString QAbstractButtonPrivate::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractButtonPrivate4text(
+    QAbstractButtonPrivate *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QAbstractButtonPrivate::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate4text(
+    QAbstractButtonPrivate *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QIcon QAbstractButtonPrivate::icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_22QAbstractButtonPrivate4icon(
+    QAbstractButtonPrivate *self) {
+  return &self->icon;
+}
+
+//  writes the data member QIcon QAbstractButtonPrivate::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate4icon(
+    QAbstractButtonPrivate *self,
+    const QIcon *value) {
+  self->icon = *value;
+}
+
+//  reads the data member QSize QAbstractButtonPrivate::iconSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QAbstractButtonPrivate8iconSize(
+    QAbstractButtonPrivate *self) {
+  return &self->iconSize;
+}
+
+//  writes the data member QSize QAbstractButtonPrivate::iconSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate8iconSize(
+    QAbstractButtonPrivate *self,
+    const QSize *value) {
+  self->iconSize = *value;
+}
+
+#if !defined(QT_NO_SHORTCUT)
+//  reads the data member QKeySequence QAbstractButtonPrivate::shortcut
+extern "C" Q_DECL_EXPORT
+QKeySequence *ritual_get_22QAbstractButtonPrivate8shortcut(
+    QAbstractButtonPrivate *self) {
+  return &self->shortcut;
+}
+#endif  // !defined(QT_NO_SHORTCUT)
+
+#if !defined(QT_NO_SHORTCUT)
+//  writes the data member QKeySequence QAbstractButtonPrivate::shortcut
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate8shortcut(
+    QAbstractButtonPrivate *self,
+    const QKeySequence *value) {
+  self->shortcut = *value;
+}
+#endif  // !defined(QT_NO_SHORTCUT)
+
+#if !defined(QT_NO_SHORTCUT)
+//  reads the data member int QAbstractButtonPrivate::shortcutId
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractButtonPrivate10shortcutId(
+    QAbstractButtonPrivate *self) {
+  return self->shortcutId;
+}
+#endif  // !defined(QT_NO_SHORTCUT)
+
+#if !defined(QT_NO_SHORTCUT)
+//  writes the data member int QAbstractButtonPrivate::shortcutId
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate10shortcutId(
+    QAbstractButtonPrivate *self,
+    int value) {
+  self->shortcutId = value;
+}
+#endif  // !defined(QT_NO_SHORTCUT)
+
+//  reads the data member uint QAbstractButtonPrivate::checkable
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QAbstractButtonPrivate9checkable(
+    QAbstractButtonPrivate *self) {
+  return self->checkable;
+}
+
+//  writes the data member uint QAbstractButtonPrivate::checkable
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate9checkable(
+    QAbstractButtonPrivate *self,
+    uint value) {
+  self->checkable = value;
+}
+
+//  reads the data member uint QAbstractButtonPrivate::checked
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QAbstractButtonPrivate7checked(
+    QAbstractButtonPrivate *self) {
+  return self->checked;
+}
+
+//  writes the data member uint QAbstractButtonPrivate::checked
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate7checked(
+    QAbstractButtonPrivate *self,
+    uint value) {
+  self->checked = value;
+}
+
+//  reads the data member uint QAbstractButtonPrivate::autoRepeat
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QAbstractButtonPrivate10autoRepeat(
+    QAbstractButtonPrivate *self) {
+  return self->autoRepeat;
+}
+
+//  writes the data member uint QAbstractButtonPrivate::autoRepeat
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate10autoRepeat(
+    QAbstractButtonPrivate *self,
+    uint value) {
+  self->autoRepeat = value;
+}
+
+//  reads the data member uint QAbstractButtonPrivate::autoExclusive
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QAbstractButtonPrivate13autoExclusive(
+    QAbstractButtonPrivate *self) {
+  return self->autoExclusive;
+}
+
+//  writes the data member uint QAbstractButtonPrivate::autoExclusive
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate13autoExclusive(
+    QAbstractButtonPrivate *self,
+    uint value) {
+  self->autoExclusive = value;
+}
+
+//  reads the data member uint QAbstractButtonPrivate::down
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QAbstractButtonPrivate4down(QAbstractButtonPrivate *self) {
+  return self->down;
+}
+
+//  writes the data member uint QAbstractButtonPrivate::down
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate4down(
+    QAbstractButtonPrivate *self,
+    uint value) {
+  self->down = value;
+}
+
+//  reads the data member uint QAbstractButtonPrivate::blockRefresh
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QAbstractButtonPrivate12blockRefresh(
+    QAbstractButtonPrivate *self) {
+  return self->blockRefresh;
+}
+
+//  writes the data member uint QAbstractButtonPrivate::blockRefresh
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate12blockRefresh(
+    QAbstractButtonPrivate *self,
+    uint value) {
+  self->blockRefresh = value;
+}
+
+//  reads the data member uint QAbstractButtonPrivate::pressed
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QAbstractButtonPrivate7pressed(
+    QAbstractButtonPrivate *self) {
+  return self->pressed;
+}
+
+//  writes the data member uint QAbstractButtonPrivate::pressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate7pressed(
+    QAbstractButtonPrivate *self,
+    uint value) {
+  self->pressed = value;
+}
+
+#if QT_CONFIG(buttongroup)
+//  reads the data member QButtonGroup * QAbstractButtonPrivate::group
+extern "C" Q_DECL_EXPORT
+QButtonGroup *ritual_get_22QAbstractButtonPrivate5group(
+    QAbstractButtonPrivate *self) {
+  return self->group;
+}
+#endif  // QT_CONFIG(buttongroup)
+
+#if QT_CONFIG(buttongroup)
+//  writes the data member QButtonGroup * QAbstractButtonPrivate::group
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate5group(
+    QAbstractButtonPrivate *self,
+    QButtonGroup *value) {
+  self->group = value;
+}
+#endif  // QT_CONFIG(buttongroup)
+
+//  reads the data member int QAbstractButtonPrivate::autoRepeatDelay
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractButtonPrivate15autoRepeatDelay(
+    QAbstractButtonPrivate *self) {
+  return self->autoRepeatDelay;
+}
+
+//  writes the data member int QAbstractButtonPrivate::autoRepeatDelay
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate15autoRepeatDelay(
+    QAbstractButtonPrivate *self,
+    int value) {
+  self->autoRepeatDelay = value;
+}
+
+//  reads the data member int QAbstractButtonPrivate::autoRepeatInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractButtonPrivate18autoRepeatInterval(
+    QAbstractButtonPrivate *self) {
+  return self->autoRepeatInterval;
+}
+
+//  writes the data member int QAbstractButtonPrivate::autoRepeatInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate18autoRepeatInterval(
+    QAbstractButtonPrivate *self,
+    int value) {
+  self->autoRepeatInterval = value;
+}
+
+//  reads the data member QSizePolicy::ControlType
+//      QAbstractButtonPrivate::controlType
+extern "C" Q_DECL_EXPORT
+QSizePolicy::ControlType ritual_get_22QAbstractButtonPrivate11controlType(
+    QAbstractButtonPrivate *self) {
+  return self->controlType;
+}
+
+//  writes the data member QSizePolicy::ControlType
+//      QAbstractButtonPrivate::controlType
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate11controlType(
+    QAbstractButtonPrivate *self,
+    QSizePolicy::ControlType value) {
+  self->controlType = value;
+}
+
+//  reads the data member QSize QAbstractButtonPrivate::sizeHint
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QAbstractButtonPrivate8sizeHint(
+    QAbstractButtonPrivate *self) {
+  return &self->sizeHint;
+}
+
+//  writes the data member QSize QAbstractButtonPrivate::sizeHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractButtonPrivate8sizeHint(
+    QAbstractButtonPrivate *self,
+    const QSize *value) {
+  self->sizeHint = *value;
+}
+
+#endif  // QT_CONFIG(abstractbutton)

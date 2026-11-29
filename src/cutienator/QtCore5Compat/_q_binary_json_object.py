@@ -15,12 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QBinaryJsonObject(CuteMixin, metaclass=MetaCute):
@@ -33,7 +39,9 @@ class QBinaryJsonObject(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QBinaryJsonObject that has a ritual and that Python
   can call so far, 2 names in all: 'detach', 'compact'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QBinaryJsonObject that Python can read are attributes, 2 in all: 'd', 'o';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +94,13 @@ class QBinaryJsonObject(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBinaryJsonObject, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
+  o = Field()
 
   #  Virtual Variables
 
@@ -93,9 +108,62 @@ class QBinaryJsonObject(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.GET
+  def _getD(self) -> Optional[QBinaryJsonPrivate.MutableData]:
+    """
+    Reads Qt's data member 'QBinaryJsonPrivate::MutableData *
+    QBinaryJsonObject::d'.
+    """
+    #  reads the data member QBinaryJsonPrivate::MutableData *
+    #      QBinaryJsonObject::d
+    address = self.uglySide.call('ritual_get_17QBinaryJsonObject1d')
+    return QBinaryJsonPrivate.MutableData._cuteAt(address)
+
+  @o.GET
+  def _getO(self) -> Optional[QBinaryJsonPrivate.Object]:
+    """
+    Reads Qt's data member 'QBinaryJsonPrivate::Object *
+    QBinaryJsonObject::o'.
+    """
+    #  reads the data member QBinaryJsonPrivate::Object *
+    #      QBinaryJsonObject::o
+    address = self.uglySide.call('ritual_get_17QBinaryJsonObject1o')
+    return QBinaryJsonPrivate.Object._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QBinaryJsonPrivate.MutableData) -> None:
+    """
+    Writes Qt's data member 'QBinaryJsonPrivate::MutableData *
+    QBinaryJsonObject::d'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    if not isinstance(value, (QBinaryJsonPrivate.MutableData, NoneType)):
+      raise TypeException(
+          'd', value, QBinaryJsonPrivate.MutableData, NoneType)
+    #  writes the data member QBinaryJsonPrivate::MutableData *
+    #      QBinaryJsonObject::d
+    self.uglySide.call(
+        'ritual_set_17QBinaryJsonObject1d', self._addressOf(value),
+    )
+
+  @o.SET
+  def _setO(self, value: QBinaryJsonPrivate.Object) -> None:
+    """
+    Writes Qt's data member 'QBinaryJsonPrivate::Object *
+    QBinaryJsonObject::o'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    if not isinstance(value, (QBinaryJsonPrivate.Object, NoneType)):
+      raise TypeException('o', value, QBinaryJsonPrivate.Object, NoneType)
+    #  writes the data member QBinaryJsonPrivate::Object *
+    #      QBinaryJsonObject::o
+    self.uglySide.call(
+        'ritual_set_17QBinaryJsonObject1o', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

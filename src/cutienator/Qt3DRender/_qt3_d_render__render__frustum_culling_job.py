@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +55,10 @@ class FrustumCullingJob(Qt3DCore.QAspectJob):
   ritual and that Python can call so far, 8 names in all: 'setRoot',
   'setManagers', 'setActive', 'isActive', 'setViewProjection',
   'viewProjection', 'isRequired', 'run'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::FrustumCullingJob that Python can read are attributes,
+  4 in all: 'm_viewProjection', 'm_root', 'm_manager', 'm_active'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +116,78 @@ class FrustumCullingJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::FrustumCullingJob, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_viewProjection = Field()
+  m_root = Field()
+  m_manager = Field()
+  m_active = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_viewProjection.GET
+  def _getM_viewProjection(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'Matrix4x4
+    Qt3DRender::Render::FrustumCullingJob::m_viewProjection' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::Render::FrustumCullingJob. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member Matrix4x4
+    #      Qt3DRender::Render::FrustumCullingJob::m_viewProjection
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render17FrustumCullingJob16m_viewProjectio'
+        'n',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_root.GET
+  def _getM_root(self) -> Optional[Qt3DRender.Render.Entity]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::Entity *
+    Qt3DRender::Render::FrustumCullingJob::m_root'.
+    """
+    #  reads the data member Entity *
+    #      Qt3DRender::Render::FrustumCullingJob::m_root
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render17FrustumCullingJob6m_root',
+    )
+    return Qt3DRender.Render.Entity._cuteAt(address)
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DRender.Render.NodeManagers]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::FrustumCullingJob::m_manager'.
+    """
+    #  reads the data member NodeManagers *
+    #      Qt3DRender::Render::FrustumCullingJob::m_manager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render17FrustumCullingJob9m_manager',
+    )
+    return Qt3DRender.Render.NodeManagers._cuteAt(address)
+
+  @m_active.GET
+  def _getM_active(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::FrustumCullingJob::m_active'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::FrustumCullingJob::m_active
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render17FrustumCullingJob8m_active',
+    )
 
   def isActive(self) -> bool:
     """
@@ -156,6 +227,73 @@ class FrustumCullingJob(Qt3DCore.QAspectJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_viewProjection.SET
+  def _setM_viewProjection(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'Matrix4x4
+    Qt3DRender::Render::FrustumCullingJob::m_viewProjection'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_viewProjection', value, QMatrix4x4)
+    #  writes the data member Matrix4x4
+    #      Qt3DRender::Render::FrustumCullingJob::m_viewProjection
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render17FrustumCullingJob16m_viewProjectio'
+        'n',
+        self._valueOf(value),
+    )
+
+  @m_root.SET
+  def _setM_root(self, value: Qt3DRender.Render.Entity) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::Entity *
+    Qt3DRender::Render::FrustumCullingJob::m_root'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.Entity, NoneType)):
+      raise TypeException(
+          'm_root', value, Qt3DRender.Render.Entity, NoneType)
+    #  writes the data member Entity *
+    #      Qt3DRender::Render::FrustumCullingJob::m_root
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render17FrustumCullingJob6m_root',
+        self._addressOf(value),
+    )
+
+  @m_manager.SET
+  def _setM_manager(self, value: Qt3DRender.Render.NodeManagers) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::FrustumCullingJob::m_manager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.NodeManagers, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DRender.Render.NodeManagers, NoneType)
+    #  writes the data member NodeManagers *
+    #      Qt3DRender::Render::FrustumCullingJob::m_manager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render17FrustumCullingJob9m_manager',
+        self._addressOf(value),
+    )
+
+  @m_active.SET
+  def _setM_active(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::FrustumCullingJob::m_active'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_active', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::FrustumCullingJob::m_active
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render17FrustumCullingJob8m_active', value,
+    )
 
   @overload(WAIT['Qt3DRender.Render.Entity'])
   @overload(NoneType)

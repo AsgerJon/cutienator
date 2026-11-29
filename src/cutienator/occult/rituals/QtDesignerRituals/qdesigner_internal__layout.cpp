@@ -518,3 +518,136 @@ void ritual_own_ZN18qdesigner_internal6Layout12finishLayoutEbP7QLayout(
       needMove,
       layout);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+#include <QtCore/qrect.h>
+
+//  reads the data member QWidgetList qdesigner_internal::Layout::m_widgets
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_18qdesigner_internal6Layout9m_widgets(
+    qdesigner_internal::Layout *self) {
+  return &self->m_widgets;
+}
+
+//  writes the data member QWidgetList qdesigner_internal::Layout::m_widgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal6Layout9m_widgets(
+    qdesigner_internal::Layout *self,
+    const QList<QWidget *> *value) {
+  self->m_widgets = *value;
+}
+
+//  reads the data member QWidget *
+//      qdesigner_internal::Layout::m_parentWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal6Layout14m_parentWidget(
+    qdesigner_internal::Layout *self) {
+  return self->m_parentWidget;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::Layout::m_parentWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal6Layout14m_parentWidget(
+    qdesigner_internal::Layout *self,
+    QWidget *value) {
+  self->m_parentWidget = value;
+}
+
+//  reads the data member QWidget * qdesigner_internal::Layout::m_layoutBase
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal6Layout12m_layoutBase(
+    qdesigner_internal::Layout *self) {
+  return self->m_layoutBase;
+}
+
+//  writes the data member QWidget * qdesigner_internal::Layout::m_layoutBase
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal6Layout12m_layoutBase(
+    qdesigner_internal::Layout *self,
+    QWidget *value) {
+  self->m_layoutBase = value;
+}
+
+//  reads the data member QDesignerFormWindowInterface *
+//      qdesigner_internal::Layout::m_formWindow
+extern "C" Q_DECL_EXPORT
+QDesignerFormWindowInterface *ritual_get_18qdesigner_internal6Layout12m_formWindow(
+    qdesigner_internal::Layout *self) {
+  return self->m_formWindow;
+}
+
+//  writes the data member QDesignerFormWindowInterface *
+//      qdesigner_internal::Layout::m_formWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal6Layout12m_formWindow(
+    qdesigner_internal::Layout *self,
+    QDesignerFormWindowInterface *value) {
+  self->m_formWindow = value;
+}
+
+//  reads the data member const LayoutInfo::Type
+//      qdesigner_internal::Layout::m_layoutType
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::LayoutInfo::Type ritual_get_18qdesigner_internal6Layout12m_layoutType(
+    qdesigner_internal::Layout *self) {
+  return self->m_layoutType;
+}
+
+//  reads the data member QPoint qdesigner_internal::Layout::m_startPoint
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18qdesigner_internal6Layout12m_startPoint(
+    qdesigner_internal::Layout *self) {
+  return &self->m_startPoint;
+}
+
+//  writes the data member QPoint qdesigner_internal::Layout::m_startPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal6Layout12m_startPoint(
+    qdesigner_internal::Layout *self,
+    const QPoint *value) {
+  self->m_startPoint = *value;
+}
+
+//  reads the data member QRect qdesigner_internal::Layout::m_oldGeometry
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18qdesigner_internal6Layout13m_oldGeometry(
+    qdesigner_internal::Layout *self) {
+  return &self->m_oldGeometry;
+}
+
+//  writes the data member QRect qdesigner_internal::Layout::m_oldGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal6Layout13m_oldGeometry(
+    qdesigner_internal::Layout *self,
+    const QRect *value) {
+  self->m_oldGeometry = *value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::Layout::m_reparentLayoutWidget
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal6Layout22m_reparentLayoutWidget(
+    qdesigner_internal::Layout *self) {
+  return self->m_reparentLayoutWidget;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::Layout::m_reparentLayoutWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal6Layout22m_reparentLayoutWidget(
+    qdesigner_internal::Layout *self,
+    bool value) {
+  self->m_reparentLayoutWidget = value;
+}
+
+//  reads the data member const bool qdesigner_internal::Layout::m_isBreak
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal6Layout9m_isBreak(
+    qdesigner_internal::Layout *self) {
+  return self->m_isBreak;
+}

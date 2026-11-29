@@ -49,6 +49,46 @@
     ],
     "ritual_drop_AreaRenderer__AreaRenderer_SeriesStyle": [
       "nothing", "address"
+    ],
+    "ritual_get_12AreaRenderer7m_graph": ["address", "address"],
+    "ritual_set_12AreaRenderer7m_graph": ["nothing", "address", "address"],
+    "ritual_get_12AreaRenderer23m_currentShapePathIndex": [
+      "long long", "address"
+    ],
+    "ritual_set_12AreaRenderer23m_currentShapePathIndex": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_12AreaRenderer19m_areaPaintSnapshot": ["address", "address"],
+    "ritual_set_12AreaRenderer19m_areaPaintSnapshot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12AreaRenderer13m_maxVertical": ["double", "address"],
+    "ritual_set_12AreaRenderer13m_maxVertical": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12AreaRenderer15m_maxHorizontal": ["double", "address"],
+    "ritual_set_12AreaRenderer15m_maxHorizontal": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12AreaRenderer16m_verticalOffset": ["double", "address"],
+    "ritual_set_12AreaRenderer16m_verticalOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12AreaRenderer18m_horizontalOffset": ["double", "address"],
+    "ritual_set_12AreaRenderer18m_horizontalOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12AreaRenderer11m_areaWidth": ["double", "address"],
+    "ritual_set_12AreaRenderer11m_areaWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12AreaRenderer12m_areaHeight": ["double", "address"],
+    "ritual_set_12AreaRenderer12m_areaHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12AreaRenderer12m_tapHandler": ["address", "address"],
+    "ritual_set_12AreaRenderer12m_tapHandler": [
+      "nothing", "address", "address"
     ]
   }
 }

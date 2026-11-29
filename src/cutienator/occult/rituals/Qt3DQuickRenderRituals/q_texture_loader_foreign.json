@@ -11,6 +11,8 @@
     "ritual_ZN21QTextureLoaderForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QTextureLoaderForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN21QTextureLoaderForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN21QTextureLoaderForeignC1Ev": ["address"],
+    "ritual_ZN21QTextureLoaderForeignC1ERKS_": ["address", "address"]
   }
 }

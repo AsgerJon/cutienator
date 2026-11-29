@@ -14,9 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum
+from ..occult import Rituals
 from . import QMetaMethod
 
 
@@ -35,8 +38,8 @@ class QMetaMethodInvoker(QMetaMethod):
   What exists
   -----------
 
-  No function of Qt's QMetaMethodInvoker yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QMetaMethodInvoker yet. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,7 +55,7 @@ class QMetaMethodInvoker(QMetaMethod):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 forbidden.
+  1 of the 4 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -130,9 +133,44 @@ class QMetaMethodInvoker(QMetaMethod):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMetaMethodInvoker:
+    """
+    Gives a new QMetaMethodInvoker made by Qt's copy constructor: a C++
+    QMetaMethodInvoker of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMetaMethodInvoker(self)
+
+  def __deepcopy__(self, memo: dict) -> QMetaMethodInvoker:
+    """As '__copy__': C++ copies a QMetaMethodInvoker whole."""
+    return QMetaMethodInvoker(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QMetaMethodInvoker) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMetaMethodInvoker::QMetaMethodInvoker(const QMetaMethodInvoker
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetamethodinvoker.html#QMetaMethodInvoker
+
+    Parameters
+    ----------
+
+    other : QMetaMethodInvoker
+      Passed on as a value: Qt reads the C++ QMetaMethodInvoker, which stays
+      Python's own.
+    """
+    #  QMetaMethodInvoker::QMetaMethodInvoker(const QMetaMethodInvoker
+    #      &other)
+    self._noteCreation(QMetaMethodInvoker, lambda: Rituals.call(
+        'ritual_ZN18QMetaMethodInvokerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

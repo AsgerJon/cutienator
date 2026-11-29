@@ -29,6 +29,11 @@
     "ritual_ZN12QTimePatternD1Ev": ["nothing", "address"],
     "ritual_drop_QTimePattern__QtTemporalPattern_ParseResult_QTime": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN12QTimePatternC1ERKS_": ["address", "address"],
+    "ritual_get_12QTimePattern8m_fields": ["address", "address"],
+    "ritual_set_12QTimePattern8m_fields": ["nothing", "address", "address"],
+    "ritual_get_12QTimePattern8m_locale": ["address", "address"],
+    "ritual_set_12QTimePattern8m_locale": ["nothing", "address", "address"]
   }
 }

@@ -249,3 +249,49 @@ QUuid *ritual_ZN5QUuid12createUuidV5IvEES_RKS_RK7QString(
   return new QUuid(QUuid::createUuidV5<void>(*ns, *baseData));
 }
 #endif
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QUuid::QUuid(const QUuid &other)
+extern "C" Q_DECL_EXPORT
+QUuid *ritual_ZN5QUuidC1ERKS_(const QUuid *other) {
+  return new QUuid(*other);
+}
+
+//  reads the data member uint QUuid::data1
+extern "C" Q_DECL_EXPORT
+uint ritual_get_5QUuid5data1(QUuid *self) {
+  return self->data1;
+}
+
+//  writes the data member uint QUuid::data1
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QUuid5data1(QUuid *self, uint value) {
+  self->data1 = value;
+}
+
+//  reads the data member ushort QUuid::data2
+extern "C" Q_DECL_EXPORT
+ushort ritual_get_5QUuid5data2(QUuid *self) {
+  return self->data2;
+}
+
+//  writes the data member ushort QUuid::data2
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QUuid5data2(QUuid *self, ushort value) {
+  self->data2 = value;
+}
+
+//  reads the data member ushort QUuid::data3
+extern "C" Q_DECL_EXPORT
+ushort ritual_get_5QUuid5data3(QUuid *self) {
+  return self->data3;
+}
+
+//  writes the data member ushort QUuid::data3
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QUuid5data3(QUuid *self, ushort value) {
+  self->data3 = value;
+}

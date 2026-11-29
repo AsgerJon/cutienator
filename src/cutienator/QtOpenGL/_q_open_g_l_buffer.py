@@ -64,6 +64,8 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     'QOpenGLBufferPrivate', which has no cute class yet.
   - Qt's 'const QOpenGLBufferPrivate *QOpenGLBuffer::d_func() const': gives
     'QOpenGLBufferPrivate', which has no cute class yet.
+  - Qt's 'reads the data member QOpenGLBufferPrivate * QOpenGLBuffer::d_ptr':
+    gives 'QOpenGLBufferPrivate', which has no cute class yet.
 
   What to expect
   --------------
@@ -261,6 +263,17 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpenGLBuffer:
+    """
+    Gives a new QOpenGLBuffer made by Qt's copy constructor: a C++
+    QOpenGLBuffer of its own, which Python owns, holding what this one holds.
+    """
+    return QOpenGLBuffer(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLBuffer:
+    """As '__copy__': C++ copies a QOpenGLBuffer whole."""
+    return QOpenGLBuffer(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

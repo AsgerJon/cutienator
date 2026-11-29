@@ -121,3 +121,61 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QSvgRectFD1Ev(QSvgRectF *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSvgRectF::QSvgRectF(const QSvgRectF &other)
+extern "C" Q_DECL_EXPORT
+QSvgRectF *ritual_ZN9QSvgRectFC1ERKS_(const QSvgRectF *other) {
+  return new QSvgRectF(*other);
+}
+
+//  reads the data member QtSvg::UnitTypes QSvgRectF::m_unitX
+extern "C" Q_DECL_EXPORT
+QtSvg::UnitTypes ritual_get_9QSvgRectF7m_unitX(QSvgRectF *self) {
+  return self->m_unitX;
+}
+
+//  writes the data member QtSvg::UnitTypes QSvgRectF::m_unitX
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSvgRectF7m_unitX(QSvgRectF *self, QtSvg::UnitTypes value) {
+  self->m_unitX = value;
+}
+
+//  reads the data member QtSvg::UnitTypes QSvgRectF::m_unitY
+extern "C" Q_DECL_EXPORT
+QtSvg::UnitTypes ritual_get_9QSvgRectF7m_unitY(QSvgRectF *self) {
+  return self->m_unitY;
+}
+
+//  writes the data member QtSvg::UnitTypes QSvgRectF::m_unitY
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSvgRectF7m_unitY(QSvgRectF *self, QtSvg::UnitTypes value) {
+  self->m_unitY = value;
+}
+
+//  reads the data member QtSvg::UnitTypes QSvgRectF::m_unitW
+extern "C" Q_DECL_EXPORT
+QtSvg::UnitTypes ritual_get_9QSvgRectF7m_unitW(QSvgRectF *self) {
+  return self->m_unitW;
+}
+
+//  writes the data member QtSvg::UnitTypes QSvgRectF::m_unitW
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSvgRectF7m_unitW(QSvgRectF *self, QtSvg::UnitTypes value) {
+  self->m_unitW = value;
+}
+
+//  reads the data member QtSvg::UnitTypes QSvgRectF::m_unitH
+extern "C" Q_DECL_EXPORT
+QtSvg::UnitTypes ritual_get_9QSvgRectF7m_unitH(QSvgRectF *self) {
+  return self->m_unitH;
+}
+
+//  writes the data member QtSvg::UnitTypes QSvgRectF::m_unitH
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QSvgRectF7m_unitH(QSvgRectF *self, QtSvg::UnitTypes value) {
+  self->m_unitH = value;
+}

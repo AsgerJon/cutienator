@@ -73,3 +73,28 @@ bool ritual_take_QSvgCssEasing(
 }
 
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+
+//  reads the data member QSvgCssValues::EasingFunction
+//      QSvgCssEasing::m_easingFunction
+extern "C" Q_DECL_EXPORT
+QSvgCssValues::EasingFunction ritual_get_13QSvgCssEasing16m_easingFunction(
+    QSvgCssEasing *self) {
+  return self->m_easingFunction;
+}
+
+//  writes the data member QSvgCssValues::EasingFunction
+//      QSvgCssEasing::m_easingFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgCssEasing16m_easingFunction(
+    QSvgCssEasing *self,
+    QSvgCssValues::EasingFunction value) {
+  self->m_easingFunction = value;
+}
+
+#endif  // QT_CONFIG(cssparser)

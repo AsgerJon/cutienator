@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QmlContextOffsetStruct(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class QmlContextOffsetStruct(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::QmlContextOffsetStruct yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QV4::Heap::QmlContextOffsetStruct yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,9 +101,61 @@ class QmlContextOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QmlContextOffsetStruct:
+    """
+    Gives a new QV4::Heap::QmlContextOffsetStruct made by Qt's copy
+    constructor: a C++ QV4::Heap::QmlContextOffsetStruct of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QmlContextOffsetStruct(self)
+
+  def __deepcopy__(self, memo: dict) -> QmlContextOffsetStruct:
+    """As '__copy__': C++ copies a QV4::Heap::QmlContextOffsetStruct whole."""
+    return QmlContextOffsetStruct(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::QmlContextOffsetStruct::QmlContextOffsetStruct()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-qmlcontextoffsetstruct.html
+    """
+    #  QV4::Heap::QmlContextOffsetStruct::QmlContextOffsetStruct()
+    self._noteCreation(QmlContextOffsetStruct, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap22QmlContextOffsetStructC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QmlContextOffsetStruct) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::QmlContextOffsetStruct::QmlContextOffsetStruct(const
+    QV4::Heap::QmlContextOffsetStruct &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-qmlcontextoffsetstruct.html
+
+    Parameters
+    ----------
+
+    other : QmlContextOffsetStruct
+      Passed on as a value: Qt reads the C++
+      QV4::Heap::QmlContextOffsetStruct, which stays Python's own.
+    """
+    #  QV4::Heap::QmlContextOffsetStruct::QmlContextOffsetStruct(const
+    #      QV4::Heap::QmlContextOffsetStruct &other)
+    self._noteCreation(QmlContextOffsetStruct, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap22QmlContextOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::QmlContextOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -12,13 +12,16 @@ ModelNodeMetaObject binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QMetaObject
+from ..QtCore import QList, QMetaObject
 from ..QtQml import QQmlOpenMetaObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,10 +55,13 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
   -----------
 
   Every function of Qt's ModelNodeMetaObject that has a ritual and that
-  Python can call so far, 6 names in all: 'toDynamicMetaObject', 'get',
-  'updateValues', 'initialized', 'propertyWritten', 'initialize'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  Python can call so far, 7 names in all: 'toDynamicMetaObject', 'get',
+  'updateValues', 'initialized', 'propertyWritten', 'emitDirectNotifies',
+  'initialize'. None can be made from Python: one comes out of a function of
+  another class that gives one back. The data members of Qt's
+  ModelNodeMetaObject that Python can read are attributes, 4 in all:
+  'm_enabled', 'm_model', 'm_elementIndex', 'm_initialized'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,15 +69,11 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
   - Qt's 'ModelNodeMetaObject::~ModelNodeMetaObject()': the destructor:
     Python removes its C++ ModelNodeMetaObject by it, and has no other use
     for it.
-  - Qt's 'void ModelNodeMetaObject::updateValues(const QList<int> &roles)':
-    names 'QList<int>', which has no cute class yet.
-  - Qt's 'void ModelNodeMetaObject::emitDirectNotifies(const int
-    *changedRoles, int roleCount)': names 'int', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  1 of the 10 functions Qt declares: 1 leans on 'ModelNodeMetaObject.
+  2 of the 11 functions Qt declares: 2 leans on 'ModelNodeMetaObject.
 
   What to expect
   --------------
@@ -86,8 +88,8 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
   - A function giving a ModelNodeMetaObject back gives a copy the ritual made
     for Python, in a new cute ModelNodeMetaObject.
   - Each name of Qt's ModelNodeMetaObject that has no cute function yet,
-    '__init__', 'emitDirectNotifies', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,12 +149,59 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ModelNodeMetaObject, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_enabled = Field()
+  m_model = Field()
+  m_elementIndex = Field()
+  m_initialized = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool ModelNodeMetaObject::m_enabled'.
+    """
+    #  reads the data member bool ModelNodeMetaObject::m_enabled
+    return self.uglySide.call('ritual_get_19ModelNodeMetaObject9m_enabled')
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[QQmlListModel]:
+    """
+    Reads Qt's data member 'QQmlListModel * ModelNodeMetaObject::m_model'.
+    """
+    #  reads the data member QQmlListModel * ModelNodeMetaObject::m_model
+    address = self.uglySide.call('ritual_get_19ModelNodeMetaObject7m_model')
+    from . import QQmlListModel
+    return QQmlListModel._cuteAt(address)
+
+  @m_elementIndex.GET
+  def _getM_elementIndex(self) -> int:
+    """
+    Reads Qt's data member 'int ModelNodeMetaObject::m_elementIndex'.
+    """
+    #  reads the data member int ModelNodeMetaObject::m_elementIndex
+    return self.uglySide.call(
+        'ritual_get_19ModelNodeMetaObject14m_elementIndex',
+    )
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool ModelNodeMetaObject::m_initialized'.
+    """
+    #  reads the data member bool ModelNodeMetaObject::m_initialized
+    return self.uglySide.call(
+        'ritual_get_19ModelNodeMetaObject13m_initialized',
+    )
 
   def initialized(self) -> bool:
     """
@@ -170,6 +219,57 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ModelNodeMetaObject::m_enabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool ModelNodeMetaObject::m_enabled
+    self.uglySide.call('ritual_set_19ModelNodeMetaObject9m_enabled', value)
+
+  @m_model.SET
+  def _setM_model(self, value: QQmlListModel) -> None:
+    """
+    Writes Qt's data member 'QQmlListModel * ModelNodeMetaObject::m_model'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlListModel
+    if not isinstance(value, (QQmlListModel, NoneType)):
+      raise TypeException('m_model', value, QQmlListModel, NoneType)
+    #  writes the data member QQmlListModel * ModelNodeMetaObject::m_model
+    self.uglySide.call(
+        'ritual_set_19ModelNodeMetaObject7m_model', self._addressOf(value),
+    )
+
+  @m_elementIndex.SET
+  def _setM_elementIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int ModelNodeMetaObject::m_elementIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_elementIndex', value, int)
+    #  writes the data member int ModelNodeMetaObject::m_elementIndex
+    self.uglySide.call(
+        'ritual_set_19ModelNodeMetaObject14m_elementIndex', value,
+    )
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ModelNodeMetaObject::m_initialized'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool ModelNodeMetaObject::m_initialized
+    self.uglySide.call(
+        'ritual_set_19ModelNodeMetaObject13m_initialized', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,16 +285,26 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'ModelNodeMetaObject::ModelNodeMetaObject(QObject *object,
-    QQmlListModel *model, int elementIndex)': leans on
-    'ModelNodeMetaObject::toDynamicMetaObject(QObject*)', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    - Qt's 'ModelNodeMetaObject::ModelNodeMetaObject(QObject *object,
+      QQmlListModel *model, int elementIndex)': leans on
+      'ModelNodeMetaObject::toDynamicMetaObject(QObject*)', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
+    - Qt's 'ModelNodeMetaObject::ModelNodeMetaObject(const
+      ModelNodeMetaObject &other)': leans on
+      'ModelNodeMetaObject::toDynamicMetaObject(QObject*)', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
     """
     raise NotImplementedError(
         "'ModelNodeMetaObject.__init__' has no cute function yet. Qt's "
         "'ModelNodeMetaObject::ModelNodeMetaObject(QObject *object, "
         "QQmlListModel *model, int elementIndex)': leans on "
+        "'ModelNodeMetaObject::toDynamicMetaObject(QObject*)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken. Qt's "
+        "'ModelNodeMetaObject::ModelNodeMetaObject(const "
+        "ModelNodeMetaObject &other)': leans on "
         "'ModelNodeMetaObject::toDynamicMetaObject(QObject*)', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
@@ -253,6 +363,7 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
     )
     return QMetaObject._cuteAt(address)
 
+  @overload()
   def updateValues(self) -> None:
     """
     Calls Qt's 'void ModelNodeMetaObject::updateValues()'.
@@ -262,6 +373,29 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
     """
     #  void ModelNodeMetaObject::updateValues()
     self.uglySide.call('ritual_ZN19ModelNodeMetaObject12updateValuesEv')
+
+  @overload(QList[int])
+  def updateValues(self, roles: QList[int]) -> None:
+    """
+    Calls Qt's 'void ModelNodeMetaObject::updateValues(const QList<int>
+    &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/modelnodemetaobject.html#updateValues
+
+    Parameters
+    ----------
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void ModelNodeMetaObject::updateValues(const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN19ModelNodeMetaObject12updateValuesERK5QListIiE',
+        self._valueOf(roles),
+    )
 
   @overload(int)
   def propertyWritten(self, index: int) -> None:
@@ -282,6 +416,33 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
         'ritual_ZN19ModelNodeMetaObject15propertyWrittenEi', index,
     )
 
+  @overload(list, int)
+  def emitDirectNotifies(self, changedRoles: list, roleCount: int) -> None:
+    """
+    Calls Qt's 'void ModelNodeMetaObject::emitDirectNotifies(const int
+    *changedRoles, int roleCount)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/modelnodemetaobject.html#emitDirectNotifies
+
+    Parameters
+    ----------
+
+    changedRoles : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    roleCount : int
+      Passed on as it is.
+    """
+    #  void ModelNodeMetaObject::emitDirectNotifies(const int *changedRoles,
+    #      int roleCount)
+    changedRoles = (ctypes.c_int * len(changedRoles))(*changedRoles)
+    self.uglySide.call(
+        'ritual_ZN19ModelNodeMetaObject18emitDirectNotifiesEPKii',
+        ctypes.addressof(changedRoles), roleCount,
+    )
+
   def initialize(self) -> None:
     """
     Calls Qt's 'void ModelNodeMetaObject::initialize()'.
@@ -291,15 +452,3 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
     """
     #  void ModelNodeMetaObject::initialize()
     self.uglySide.call('ritual_ZN19ModelNodeMetaObject10initializeEv')
-
-  @staticmethod
-  def emitDirectNotifies(*__, **_) -> Never:
-    """
-    Qt's 'void ModelNodeMetaObject::emitDirectNotifies(const int
-    *changedRoles, int roleCount)': names 'int', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'ModelNodeMetaObject.emitDirectNotifies' has no cute function yet. "
-        "Qt's 'void ModelNodeMetaObject::emitDirectNotifies(const int "
-        "*changedRoles, int roleCount)': names 'int', which has no cute "
-        "class yet.")

@@ -487,3 +487,171 @@ void ritual_own_ZN20QQuickUniversalStyle20attachedParentChangeEP32QQuickAttached
       newParent,
       oldParent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickUniversalStyle::m_explicitTheme
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickUniversalStyle15m_explicitTheme(
+    QQuickUniversalStyle *self) {
+  return self->m_explicitTheme;
+}
+
+//  writes the data member bool QQuickUniversalStyle::m_explicitTheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickUniversalStyle15m_explicitTheme(
+    QQuickUniversalStyle *self,
+    bool value) {
+  self->m_explicitTheme = value;
+}
+
+//  reads the data member bool QQuickUniversalStyle::m_explicitAccent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickUniversalStyle16m_explicitAccent(
+    QQuickUniversalStyle *self) {
+  return self->m_explicitAccent;
+}
+
+//  writes the data member bool QQuickUniversalStyle::m_explicitAccent
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickUniversalStyle16m_explicitAccent(
+    QQuickUniversalStyle *self,
+    bool value) {
+  self->m_explicitAccent = value;
+}
+
+//  reads the data member bool QQuickUniversalStyle::m_explicitForeground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickUniversalStyle20m_explicitForeground(
+    QQuickUniversalStyle *self) {
+  return self->m_explicitForeground;
+}
+
+//  writes the data member bool QQuickUniversalStyle::m_explicitForeground
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickUniversalStyle20m_explicitForeground(
+    QQuickUniversalStyle *self,
+    bool value) {
+  self->m_explicitForeground = value;
+}
+
+//  reads the data member bool QQuickUniversalStyle::m_explicitBackground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickUniversalStyle20m_explicitBackground(
+    QQuickUniversalStyle *self) {
+  return self->m_explicitBackground;
+}
+
+//  writes the data member bool QQuickUniversalStyle::m_explicitBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickUniversalStyle20m_explicitBackground(
+    QQuickUniversalStyle *self,
+    bool value) {
+  self->m_explicitBackground = value;
+}
+
+//  reads the data member bool QQuickUniversalStyle::m_hasForeground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickUniversalStyle15m_hasForeground(
+    QQuickUniversalStyle *self) {
+  return self->m_hasForeground;
+}
+
+//  writes the data member bool QQuickUniversalStyle::m_hasForeground
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickUniversalStyle15m_hasForeground(
+    QQuickUniversalStyle *self,
+    bool value) {
+  self->m_hasForeground = value;
+}
+
+//  reads the data member bool QQuickUniversalStyle::m_hasBackground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickUniversalStyle15m_hasBackground(
+    QQuickUniversalStyle *self) {
+  return self->m_hasBackground;
+}
+
+//  writes the data member bool QQuickUniversalStyle::m_hasBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickUniversalStyle15m_hasBackground(
+    QQuickUniversalStyle *self,
+    bool value) {
+  self->m_hasBackground = value;
+}
+
+//  reads the data member bool QQuickUniversalStyle::m_usingSystemTheme
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickUniversalStyle18m_usingSystemTheme(
+    QQuickUniversalStyle *self) {
+  return self->m_usingSystemTheme;
+}
+
+//  writes the data member bool QQuickUniversalStyle::m_usingSystemTheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickUniversalStyle18m_usingSystemTheme(
+    QQuickUniversalStyle *self,
+    bool value) {
+  self->m_usingSystemTheme = value;
+}
+
+//  reads the data member Theme QQuickUniversalStyle::m_theme
+extern "C" Q_DECL_EXPORT
+QQuickUniversalStyle::Theme ritual_get_20QQuickUniversalStyle7m_theme(
+    QQuickUniversalStyle *self) {
+  return self->m_theme;
+}
+
+//  writes the data member Theme QQuickUniversalStyle::m_theme
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickUniversalStyle7m_theme(
+    QQuickUniversalStyle *self,
+    QQuickUniversalStyle::Theme value) {
+  self->m_theme = value;
+}
+
+//  reads the data member QRgb QQuickUniversalStyle::m_accent
+extern "C" Q_DECL_EXPORT
+QRgb ritual_get_20QQuickUniversalStyle8m_accent(QQuickUniversalStyle *self) {
+  return self->m_accent;
+}
+
+//  writes the data member QRgb QQuickUniversalStyle::m_accent
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickUniversalStyle8m_accent(
+    QQuickUniversalStyle *self,
+    QRgb value) {
+  self->m_accent = value;
+}
+
+//  reads the data member QRgb QQuickUniversalStyle::m_foreground
+extern "C" Q_DECL_EXPORT
+QRgb ritual_get_20QQuickUniversalStyle12m_foreground(
+    QQuickUniversalStyle *self) {
+  return self->m_foreground;
+}
+
+//  writes the data member QRgb QQuickUniversalStyle::m_foreground
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickUniversalStyle12m_foreground(
+    QQuickUniversalStyle *self,
+    QRgb value) {
+  self->m_foreground = value;
+}
+
+//  reads the data member QRgb QQuickUniversalStyle::m_background
+extern "C" Q_DECL_EXPORT
+QRgb ritual_get_20QQuickUniversalStyle12m_background(
+    QQuickUniversalStyle *self) {
+  return self->m_background;
+}
+
+//  writes the data member QRgb QQuickUniversalStyle::m_background
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickUniversalStyle12m_background(
+    QQuickUniversalStyle *self,
+    QRgb value) {
+  self->m_background = value;
+}

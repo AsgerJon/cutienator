@@ -11,6 +11,7 @@
     ],
     "ritual_take_QQuickDeliveryAgent_Transform": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN19QQuickDeliveryAgent9TransformC1Ev": ["address"]
   }
 }

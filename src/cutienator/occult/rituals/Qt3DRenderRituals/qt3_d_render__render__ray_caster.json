@@ -42,6 +42,48 @@
     ],
     "ritual_drop_Qt3DRender_Render_RayCaster__Qt3DCore_QNodeIdVector": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9RayCaster6m_type": ["int", "address"],
+    "ritual_set_10Qt3DRender6Render9RayCaster6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render9RayCaster9m_runMode": ["int", "address"],
+    "ritual_set_10Qt3DRender6Render9RayCaster9m_runMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render9RayCaster8m_origin": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9RayCaster8m_origin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9RayCaster11m_direction": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9RayCaster11m_direction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9RayCaster8m_length": ["float", "address"],
+    "ritual_set_10Qt3DRender6Render9RayCaster8m_length": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender6Render9RayCaster10m_position": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9RayCaster10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9RayCaster10m_layerIds": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9RayCaster10m_layerIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9RayCaster12m_filterMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9RayCaster12m_filterMode": [
+      "nothing", "address", "int"
     ]
   }
 }

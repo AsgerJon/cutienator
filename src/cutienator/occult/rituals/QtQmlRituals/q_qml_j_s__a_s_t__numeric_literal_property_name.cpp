@@ -274,3 +274,22 @@ QString *ritual_own_ZNK6QQmlJS3AST26NumericLiteralPropertyName8asStringEv(
   return new QString(
       self->QQmlJS::AST::NumericLiteralPropertyName::asString());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member double QQmlJS::AST::NumericLiteralPropertyName::id
+extern "C" Q_DECL_EXPORT
+double ritual_get_6QQmlJS3AST26NumericLiteralPropertyName2id(
+    QQmlJS::AST::NumericLiteralPropertyName *self) {
+  return self->id;
+}
+
+//  writes the data member double QQmlJS::AST::NumericLiteralPropertyName::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST26NumericLiteralPropertyName2id(
+    QQmlJS::AST::NumericLiteralPropertyName *self,
+    double value) {
+  self->id = value;
+}

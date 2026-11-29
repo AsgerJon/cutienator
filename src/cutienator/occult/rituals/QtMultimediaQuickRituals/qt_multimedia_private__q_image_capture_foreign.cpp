@@ -27,3 +27,21 @@ void ritual_ZN19QtMultimediaPrivate20QImageCaptureForeignD1Ev(
     QtMultimediaPrivate::QImageCaptureForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtMultimediaPrivate::QImageCaptureForeign::QImageCaptureForeign()
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QImageCaptureForeign *ritual_ZN19QtMultimediaPrivate20QImageCaptureForeignC1Ev() {
+  return new QtMultimediaPrivate::QImageCaptureForeign();
+}
+
+//  QtMultimediaPrivate::QImageCaptureForeign::QImageCaptureForeign(const
+//      QtMultimediaPrivate::QImageCaptureForeign &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QImageCaptureForeign *ritual_ZN19QtMultimediaPrivate20QImageCaptureForeignC1ERKS0_(
+    const QtMultimediaPrivate::QImageCaptureForeign *other) {
+  return new QtMultimediaPrivate::QImageCaptureForeign(*other);
+}

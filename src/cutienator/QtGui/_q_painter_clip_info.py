@@ -14,12 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QRect, QRectF
@@ -47,8 +50,10 @@ class QPainterClipInfo(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QPainterClipInfo yet. It can be made from Python, in 5
-  ways; see '__init__'.
+  No function of Qt's QPainterClipInfo yet. It can be made from Python, in 6
+  ways; see '__init__'. The data members of Qt's QPainterClipInfo that Python
+  can read are attributes, 7 in all: 'clipType', 'matrix', 'operation',
+  'path', 'region', 'rect', 'rectf'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,6 +111,18 @@ class QPainterClipInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPainterClipInfo, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  clipType = Field()
+  matrix = Field()
+  operation = Field()
+  path = Field()
+  region = Field()
+  rect = Field()
+  rectf = Field()
 
   #  Virtual Variables
 
@@ -113,9 +130,188 @@ class QPainterClipInfo(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @clipType.GET
+  def _getClipType(self) -> ClipType:
+    """
+    Reads Qt's data member 'QPainterClipInfo::ClipType
+    QPainterClipInfo::clipType'.
+    """
+    #  reads the data member ClipType QPainterClipInfo::clipType
+    return QPainterClipInfo.ClipType(self.uglySide.call(
+        'ritual_get_16QPainterClipInfo8clipType',
+    ))
+
+  @matrix.GET
+  def _getMatrix(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform QPainterClipInfo::matrix' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPainterClipInfo. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QTransform QPainterClipInfo::matrix
+    address = self.uglySide.call('ritual_get_16QPainterClipInfo6matrix')
+    from . import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @operation.GET
+  def _getOperation(self) -> Qt.ClipOperation:
+    """
+    Reads Qt's data member 'Qt::ClipOperation QPainterClipInfo::operation'.
+    """
+    #  reads the data member Qt::ClipOperation QPainterClipInfo::operation
+    return Qt.ClipOperation(self.uglySide.call(
+        'ritual_get_16QPainterClipInfo9operation',
+    ))
+
+  @path.GET
+  def _getPath(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath QPainterClipInfo::path' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPainterClipInfo. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPainterPath QPainterClipInfo::path
+    address = self.uglySide.call('ritual_get_16QPainterClipInfo4path')
+    from . import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @region.GET
+  def _getRegion(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QPainterClipInfo::region' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QPainterClipInfo. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRegion QPainterClipInfo::region
+    address = self.uglySide.call('ritual_get_16QPainterClipInfo6region')
+    from . import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @rect.GET
+  def _getRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QPainterClipInfo::rect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QPainterClipInfo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QPainterClipInfo::rect
+    address = self.uglySide.call('ritual_get_16QPainterClipInfo4rect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @rectf.GET
+  def _getRectf(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QPainterClipInfo::rectf' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QPainterClipInfo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QPainterClipInfo::rectf
+    address = self.uglySide.call('ritual_get_16QPainterClipInfo5rectf')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clipType.SET
+  def _setClipType(self, value: ClipType) -> None:
+    """
+    Writes Qt's data member 'QPainterClipInfo::ClipType
+    QPainterClipInfo::clipType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QPainterClipInfo.ClipType):
+      raise TypeException('clipType', value, QPainterClipInfo.ClipType)
+    #  writes the data member ClipType QPainterClipInfo::clipType
+    self.uglySide.call('ritual_set_16QPainterClipInfo8clipType', value.value)
+
+  @matrix.SET
+  def _setMatrix(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform QPainterClipInfo::matrix'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('matrix', value, QTransform)
+    #  writes the data member QTransform QPainterClipInfo::matrix
+    self.uglySide.call(
+        'ritual_set_16QPainterClipInfo6matrix', self._valueOf(value),
+    )
+
+  @operation.SET
+  def _setOperation(self, value: Qt.ClipOperation) -> None:
+    """
+    Writes Qt's data member 'Qt::ClipOperation QPainterClipInfo::operation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.ClipOperation):
+      raise TypeException('operation', value, Qt.ClipOperation)
+    #  writes the data member Qt::ClipOperation QPainterClipInfo::operation
+    self.uglySide.call(
+        'ritual_set_16QPainterClipInfo9operation', value.value,
+    )
+
+  @path.SET
+  def _setPath(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath QPainterClipInfo::path'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('path', value, QPainterPath)
+    #  writes the data member QPainterPath QPainterClipInfo::path
+    self.uglySide.call(
+        'ritual_set_16QPainterClipInfo4path', self._valueOf(value),
+    )
+
+  @region.SET
+  def _setRegion(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion QPainterClipInfo::region'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('region', value, QRegion)
+    #  writes the data member QRegion QPainterClipInfo::region
+    self.uglySide.call(
+        'ritual_set_16QPainterClipInfo6region', self._valueOf(value),
+    )
+
+  @rect.SET
+  def _setRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QPainterClipInfo::rect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('rect', value, QRect)
+    #  writes the data member QRect QPainterClipInfo::rect
+    self.uglySide.call(
+        'ritual_set_16QPainterClipInfo4rect', self._valueOf(value),
+    )
+
+  @rectf.SET
+  def _setRectf(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QPainterClipInfo::rectf'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('rectf', value, QRectF)
+    #  writes the data member QRectF QPainterClipInfo::rectf
+    self.uglySide.call(
+        'ritual_set_16QPainterClipInfo5rectf', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +320,18 @@ class QPainterClipInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPainterClipInfo:
+    """
+    Gives a new QPainterClipInfo made by Qt's copy constructor: a C++
+    QPainterClipInfo of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPainterClipInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QPainterClipInfo:
+    """As '__copy__': C++ copies a QPainterClipInfo whole."""
+    return QPainterClipInfo(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,6 +488,27 @@ class QPainterClipInfo(CuteMixin, metaclass=MetaCute):
         self._valueOf(r), op.value, self._valueOf(m),
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QPainterClipInfo) -> None:
+    """
+    Notes what was given, for Qt's 'QPainterClipInfo::QPainterClipInfo(const
+    QPainterClipInfo &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpainterclipinfo.html#QPainterClipInfo
+
+    Parameters
+    ----------
+
+    other : QPainterClipInfo
+      Passed on as a value: Qt reads the C++ QPainterClipInfo, which stays
+      Python's own.
+    """
+    #  QPainterClipInfo::QPainterClipInfo(const QPainterClipInfo &other)
+    self._noteCreation(QPainterClipInfo, lambda: Rituals.call(
+        'ritual_ZN16QPainterClipInfoC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,3 +528,16 @@ class QPainterClipInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QPainterClipInfo>': the list of QPainterClipInfo, which
+#  'QList[QPainterClipInfo]' gives. It is made here, so that there is one as
+#  soon as there can be a QPainterClipInfo.
+QList.createKind(
+    QPainterClipInfo, 'value',
+    make='ritual_list_make_QPainterClipInfo',
+    add='ritual_list_add_QPainterClipInfo',
+    size='ritual_list_size_QPainterClipInfo',
+    at='ritual_list_at_QPainterClipInfo',
+    drop='ritual_list_drop_QPainterClipInfo',
+)

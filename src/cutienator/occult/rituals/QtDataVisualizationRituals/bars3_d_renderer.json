@@ -201,6 +201,232 @@
     ],
     "ritual_own_ZN14Bars3DRenderer17updateDepthBufferEv": [
       "nothing", "address"
+    ],
+    "ritual_get_14Bars3DRenderer20m_cachedBarThickness": [
+      "address", "address"
+    ],
+    "ritual_set_14Bars3DRenderer20m_cachedBarThickness": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer18m_cachedBarSpacing": ["address", "address"],
+    "ritual_set_14Bars3DRenderer18m_cachedBarSpacing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer26m_cachedIsSlicingActivated": [
+      "bool", "address"
+    ],
+    "ritual_set_14Bars3DRenderer26m_cachedIsSlicingActivated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14Bars3DRenderer16m_cachedRowCount": ["int", "address"],
+    "ritual_set_14Bars3DRenderer16m_cachedRowCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14Bars3DRenderer19m_cachedColumnCount": ["int", "address"],
+    "ritual_set_14Bars3DRenderer19m_cachedColumnCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14Bars3DRenderer23m_cachedBarSeriesMargin": [
+      "address", "address"
+    ],
+    "ritual_set_14Bars3DRenderer23m_cachedBarSeriesMargin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer13m_selectedBar": ["address", "address"],
+    "ritual_set_14Bars3DRenderer13m_selectedBar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer12m_sliceCache": ["address", "address"],
+    "ritual_set_14Bars3DRenderer12m_sliceCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer16m_sliceTitleItem": ["address", "address"],
+    "ritual_set_14Bars3DRenderer16m_sliceTitleItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer14m_updateLabels": ["bool", "address"],
+    "ritual_set_14Bars3DRenderer14m_updateLabels": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14Bars3DRenderer11m_barShader": ["address", "address"],
+    "ritual_set_14Bars3DRenderer11m_barShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer19m_barGradientShader": [
+      "address", "address"
+    ],
+    "ritual_set_14Bars3DRenderer19m_barGradientShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer13m_depthShader": ["address", "address"],
+    "ritual_set_14Bars3DRenderer13m_depthShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer17m_selectionShader": ["address", "address"],
+    "ritual_set_14Bars3DRenderer17m_selectionShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer18m_backgroundShader": ["address", "address"],
+    "ritual_set_14Bars3DRenderer18m_backgroundShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer12m_bgrTexture": ["unsigned int", "address"],
+    "ritual_set_14Bars3DRenderer12m_bgrTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14Bars3DRenderer18m_selectionTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14Bars3DRenderer18m_selectionTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14Bars3DRenderer18m_depthFrameBuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14Bars3DRenderer18m_depthFrameBuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14Bars3DRenderer22m_selectionFrameBuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14Bars3DRenderer22m_selectionFrameBuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14Bars3DRenderer22m_selectionDepthBuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14Bars3DRenderer22m_selectionDepthBuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14Bars3DRenderer23m_shadowQualityToShader": [
+      "float", "address"
+    ],
+    "ritual_set_14Bars3DRenderer23m_shadowQualityToShader": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer25m_shadowQualityMultiplier": [
+      "int", "address"
+    ],
+    "ritual_set_14Bars3DRenderer25m_shadowQualityMultiplier": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14Bars3DRenderer18m_heightNormalizer": ["float", "address"],
+    "ritual_set_14Bars3DRenderer18m_heightNormalizer": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer18m_gradientFraction": ["float", "address"],
+    "ritual_set_14Bars3DRenderer18m_gradientFraction": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer22m_backgroundAdjustment": [
+      "float", "address"
+    ],
+    "ritual_set_14Bars3DRenderer22m_backgroundAdjustment": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer10m_rowWidth": ["float", "address"],
+    "ritual_set_14Bars3DRenderer10m_rowWidth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer13m_columnDepth": ["float", "address"],
+    "ritual_set_14Bars3DRenderer13m_columnDepth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer14m_maxDimension": ["float", "address"],
+    "ritual_set_14Bars3DRenderer14m_maxDimension": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer8m_scaleX": ["float", "address"],
+    "ritual_set_14Bars3DRenderer8m_scaleX": ["nothing", "address", "float"],
+    "ritual_get_14Bars3DRenderer8m_scaleZ": ["float", "address"],
+    "ritual_set_14Bars3DRenderer8m_scaleZ": ["nothing", "address", "float"],
+    "ritual_get_14Bars3DRenderer13m_scaleFactor": ["float", "address"],
+    "ritual_set_14Bars3DRenderer13m_scaleFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer14m_maxSceneSize": ["float", "address"],
+    "ritual_set_14Bars3DRenderer14m_maxSceneSize": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer22m_visualSelectedBarPos": [
+      "address", "address"
+    ],
+    "ritual_set_14Bars3DRenderer22m_visualSelectedBarPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer16m_selectedBarPos": ["address", "address"],
+    "ritual_set_14Bars3DRenderer16m_selectedBarPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer21m_selectedSeriesCache": [
+      "address", "address"
+    ],
+    "ritual_set_14Bars3DRenderer21m_selectedSeriesCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer20m_dummyBarRenderItem": [
+      "address", "address"
+    ],
+    "ritual_set_14Bars3DRenderer20m_dummyBarRenderItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer15m_noZeroInRange": ["bool", "address"],
+    "ritual_set_14Bars3DRenderer15m_noZeroInRange": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14Bars3DRenderer14m_seriesScaleX": ["float", "address"],
+    "ritual_set_14Bars3DRenderer14m_seriesScaleX": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer14m_seriesScaleZ": ["float", "address"],
+    "ritual_set_14Bars3DRenderer14m_seriesScaleZ": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer12m_seriesStep": ["float", "address"],
+    "ritual_set_14Bars3DRenderer12m_seriesStep": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer13m_seriesStart": ["float", "address"],
+    "ritual_set_14Bars3DRenderer13m_seriesStart": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer17m_clickedPosition": ["address", "address"],
+    "ritual_set_14Bars3DRenderer17m_clickedPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14Bars3DRenderer19m_keepSeriesUniform": ["bool", "address"],
+    "ritual_set_14Bars3DRenderer19m_keepSeriesUniform": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14Bars3DRenderer24m_haveUniformColorSeries": [
+      "bool", "address"
+    ],
+    "ritual_set_14Bars3DRenderer24m_haveUniformColorSeries": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14Bars3DRenderer20m_haveGradientSeries": ["bool", "address"],
+    "ritual_set_14Bars3DRenderer20m_haveGradientSeries": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14Bars3DRenderer14m_zeroPosition": ["float", "address"],
+    "ritual_set_14Bars3DRenderer14m_zeroPosition": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer14m_xScaleFactor": ["float", "address"],
+    "ritual_set_14Bars3DRenderer14m_xScaleFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer14m_zScaleFactor": ["float", "address"],
+    "ritual_set_14Bars3DRenderer14m_zScaleFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer12m_floorLevel": ["float", "address"],
+    "ritual_set_14Bars3DRenderer12m_floorLevel": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_14Bars3DRenderer18m_actualFloorLevel": ["float", "address"],
+    "ritual_set_14Bars3DRenderer18m_actualFloorLevel": [
+      "nothing", "address", "float"
     ]
   }
 }

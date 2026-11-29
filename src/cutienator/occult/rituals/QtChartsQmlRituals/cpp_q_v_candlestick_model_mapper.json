@@ -8,6 +8,8 @@
     "ritual_ZN27CppQVCandlestickModelMapper20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN27CppQVCandlestickModelMapperD1Ev": ["nothing", "address"]
+    "ritual_ZN27CppQVCandlestickModelMapperD1Ev": ["nothing", "address"],
+    "ritual_ZN27CppQVCandlestickModelMapperC1Ev": ["address"],
+    "ritual_ZN27CppQVCandlestickModelMapperC1ERKS_": ["address", "address"]
   }
 }

@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..QtCore import Qt, QList, QStringList
@@ -57,6 +59,9 @@ class QUrlModel(QStandardItemModel):
   'dropMimeData', 'flags', 'setData', 'setUrls', 'addUrls', 'urls',
   'dataChanged', 'layoutChanged', 'setUrl', 'changed'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QUrlModel that Python can read are attributes, 3
+  in all: 'showFullPath', 'fileSystemModel', 'invalidUrls'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,12 +127,50 @@ class QUrlModel(QStandardItemModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QUrlModel, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  showFullPath = Field()
+  fileSystemModel = Field()
+  invalidUrls = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @showFullPath.GET
+  def _getShowFullPath(self) -> bool:
+    """
+    Reads Qt's data member 'bool QUrlModel::showFullPath'.
+    """
+    #  reads the data member bool QUrlModel::showFullPath
+    return self.uglySide.call('ritual_get_9QUrlModel12showFullPath')
+
+  @fileSystemModel.GET
+  def _getFileSystemModel(self) -> Optional[QFileSystemModel]:
+    """
+    Reads Qt's data member 'QFileSystemModel * QUrlModel::fileSystemModel'.
+    """
+    #  reads the data member QFileSystemModel * QUrlModel::fileSystemModel
+    address = self.uglySide.call('ritual_get_9QUrlModel15fileSystemModel')
+    from ..QtGui import QFileSystemModel
+    return QFileSystemModel._cuteAt(address)
+
+  @invalidUrls.GET
+  def _getInvalidUrls(self) -> QList[QUrl]:
+    """
+    Reads Qt's data member 'QList<QUrl> QUrlModel::invalidUrls' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QUrlModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QUrl> QUrlModel::invalidUrls
+    address = self.uglySide.call('ritual_get_9QUrlModel11invalidUrls')
+    from ..QtCore import QUrl
+    return QList[QUrl]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -241,6 +284,48 @@ class QUrlModel(QStandardItemModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @showFullPath.SET
+  def _setShowFullPath(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QUrlModel::showFullPath'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showFullPath', value, bool)
+    #  writes the data member bool QUrlModel::showFullPath
+    self.uglySide.call('ritual_set_9QUrlModel12showFullPath', value)
+
+  @fileSystemModel.SET
+  def _setFileSystemModel(self, value: QFileSystemModel) -> None:
+    """
+    Writes Qt's data member 'QFileSystemModel * QUrlModel::fileSystemModel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFileSystemModel
+    if not isinstance(value, (QFileSystemModel, NoneType)):
+      raise TypeException(
+          'fileSystemModel', value, QFileSystemModel, NoneType)
+    #  writes the data member QFileSystemModel * QUrlModel::fileSystemModel
+    self.uglySide.call(
+        'ritual_set_9QUrlModel15fileSystemModel', self._addressOf(value),
+    )
+
+  @invalidUrls.SET
+  def _setInvalidUrls(self, value: QList[QUrl]) -> None:
+    """
+    Writes Qt's data member 'QList<QUrl> QUrlModel::invalidUrls'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if isinstance(value, (list, tuple)):
+      value = QList[QUrl](value)
+    if not isinstance(value, QList[QUrl]):
+      raise TypeException('invalidUrls', value, QList[QUrl])
+    #  writes the data member QList<QUrl> QUrlModel::invalidUrls
+    self.uglySide.call(
+        'ritual_set_9QUrlModel11invalidUrls', self._valueOf(value),
+    )
 
   @overload(QModelIndex, QVariant)
   @overload(QModelIndex, QVariant, int)

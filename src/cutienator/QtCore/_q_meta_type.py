@@ -12,7 +12,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   'canView', 'hasRegisteredConverterFunction',
   'hasRegisteredMutableViewFunction', 'unregisterConverterFunction',
   'unregisterMutableViewFunction', 'unregisterMetaType', 'iface',
-  'registerHelper'. It can be made from Python, in 3 ways; see '__init__'.
+  'registerHelper'. It can be made from Python, in 4 ways; see '__init__'.
+  The data members of Qt's QMetaType that Python can read are attributes, 1
+  in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,7 +128,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  12 of the 86 functions Qt declares: 12 a template.
+  12 of the 87 functions Qt declares: 12 a template.
 
   What to expect
   --------------
@@ -706,12 +710,29 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetaType, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QtPrivate.QMetaTypeInterface]:
+    """
+    Reads Qt's data member 'const QtPrivate::QMetaTypeInterface *
+    QMetaType::d_ptr'.
+    """
+    #  reads the data member const QtPrivate::QMetaTypeInterface *
+    #      QMetaType::d_ptr
+    address = self.uglySide.call('ritual_get_9QMetaType5d_ptr')
+    return QtPrivate.QMetaTypeInterface._cuteAt(address)
 
   @overload(WAIT['Qt.Disambiguated_t'])
   def isValid(self, a0: Qt.Disambiguated_t) -> bool:
@@ -1054,6 +1075,20 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d_ptr.SET
+  def _setD_ptr(self, value: QtPrivate.QMetaTypeInterface) -> None:
+    """
+    Writes Qt's data member 'const QtPrivate::QMetaTypeInterface *
+    QMetaType::d_ptr'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    if not isinstance(value, (QtPrivate.QMetaTypeInterface, NoneType)):
+      raise TypeException(
+          'd_ptr', value, QtPrivate.QMetaTypeInterface, NoneType)
+    #  writes the data member const QtPrivate::QMetaTypeInterface *
+    #      QMetaType::d_ptr
+    self.uglySide.call('ritual_set_9QMetaType5d_ptr', self._addressOf(value))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1061,6 +1096,17 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMetaType:
+    """
+    Gives a new QMetaType made by Qt's copy constructor: a C++ QMetaType of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QMetaType(self)
+
+  def __deepcopy__(self, memo: dict) -> QMetaType:
+    """As '__copy__': C++ copies a QMetaType whole."""
+    return QMetaType(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QMetaType) -> bool:
@@ -1213,6 +1259,26 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     #  QMetaType::QMetaType()
     self._noteCreation(QMetaType, lambda: Rituals.call(
         'ritual_ZN9QMetaTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMetaType) -> None:
+    """
+    Notes what was given, for Qt's 'QMetaType::QMetaType(const QMetaType
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetatype.html#QMetaType
+
+    Parameters
+    ----------
+
+    other : QMetaType
+      Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
+      own.
+    """
+    #  QMetaType::QMetaType(const QMetaType &other)
+    self._noteCreation(QMetaType, lambda: Rituals.call(
+        'ritual_ZN9QMetaTypeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -148,3 +148,86 @@ QVector3D *ritual_own_ZN27QQuick3DParticleCustomShape16getSurfaceNormalEi(
       self->QQuick3DParticleCustomShape::getSurfaceNormal(
           particleIndex));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QUrl QQuick3DParticleCustomShape::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_27QQuick3DParticleCustomShape8m_source(
+    QQuick3DParticleCustomShape *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QQuick3DParticleCustomShape::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DParticleCustomShape8m_source(
+    QQuick3DParticleCustomShape *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member bool QQuick3DParticleCustomShape::m_random
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuick3DParticleCustomShape8m_random(
+    QQuick3DParticleCustomShape *self) {
+  return self->m_random;
+}
+
+//  writes the data member bool QQuick3DParticleCustomShape::m_random
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DParticleCustomShape8m_random(
+    QQuick3DParticleCustomShape *self,
+    bool value) {
+  self->m_random = value;
+}
+
+//  reads the data member bool QQuick3DParticleCustomShape::m_randomizeDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuick3DParticleCustomShape16m_randomizeDirty(
+    QQuick3DParticleCustomShape *self) {
+  return self->m_randomizeDirty;
+}
+
+//  writes the data member bool QQuick3DParticleCustomShape::m_randomizeDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DParticleCustomShape16m_randomizeDirty(
+    QQuick3DParticleCustomShape *self,
+    bool value) {
+  self->m_randomizeDirty = value;
+}
+
+//  reads the data member QList<QVector3D>
+//      QQuick3DParticleCustomShape::m_positions
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_27QQuick3DParticleCustomShape11m_positions(
+    QQuick3DParticleCustomShape *self) {
+  return &self->m_positions;
+}
+
+//  writes the data member QList<QVector3D>
+//      QQuick3DParticleCustomShape::m_positions
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DParticleCustomShape11m_positions(
+    QQuick3DParticleCustomShape *self,
+    const QList<QVector3D> *value) {
+  self->m_positions = *value;
+}
+
+//  reads the data member QVector3D QQuick3DParticleCustomShape::m_center
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_27QQuick3DParticleCustomShape8m_center(
+    QQuick3DParticleCustomShape *self) {
+  return &self->m_center;
+}
+
+//  writes the data member QVector3D QQuick3DParticleCustomShape::m_center
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DParticleCustomShape8m_center(
+    QQuick3DParticleCustomShape *self,
+    const QVector3D *value) {
+  self->m_center = *value;
+}

@@ -5,6 +5,22 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN18QCanFrameProcessor11ParseResultD1Ev": ["nothing", "address"]
+    "ritual_ZN18QCanFrameProcessor11ParseResultD1Ev": ["nothing", "address"],
+    "ritual_ZN18QCanFrameProcessor11ParseResultC1Ev": ["address"],
+    "ritual_ZN18QCanFrameProcessor11ParseResultC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QCanFrameProcessor11ParseResult8uniqueId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QCanFrameProcessor11ParseResult8uniqueId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QCanFrameProcessor11ParseResult12signalValues": [
+      "address", "address"
+    ],
+    "ritual_set_18QCanFrameProcessor11ParseResult12signalValues": [
+      "nothing", "address", "address"
+    ]
   }
 }

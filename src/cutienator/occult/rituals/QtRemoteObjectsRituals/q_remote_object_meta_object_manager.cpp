@@ -110,3 +110,37 @@ void ritual_ZN30QRemoteObjectMetaObjectManager17addFromMetaObjectEPK11QMetaObjec
     const QMetaObject *a0) {
   self->addFromMetaObject(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QRemoteObjectMetaObjectManager::QRemoteObjectMetaObjectManager(const
+//      QRemoteObjectMetaObjectManager &other)
+extern "C" Q_DECL_EXPORT
+QRemoteObjectMetaObjectManager *ritual_ZN30QRemoteObjectMetaObjectManagerC1ERKS_(
+    const QRemoteObjectMetaObjectManager *other) {
+  return new QRemoteObjectMetaObjectManager(*other);
+}
+
+//  reads the data member QHash<QString, QMetaObject *>
+//      QRemoteObjectMetaObjectManager::dynamicTypes
+extern "C" Q_DECL_EXPORT
+QHash<QString, QMetaObject *> *ritual_get_30QRemoteObjectMetaObjectManager12dynamicTypes(
+    QRemoteObjectMetaObjectManager *self) {
+  return &self->dynamicTypes;
+}
+
+//  writes the data member QHash<QString, QMetaObject *>
+//      QRemoteObjectMetaObjectManager::dynamicTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRemoteObjectMetaObjectManager12dynamicTypes(
+    QRemoteObjectMetaObjectManager *self,
+    const QHash<QString, QMetaObject *> *value) {
+  self->dynamicTypes = *value;
+}

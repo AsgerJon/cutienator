@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN23QCollatorSortKeyPrivateC1EO10QByteArray": [
       "address", "address"
+    ],
+    "ritual_get_23QCollatorSortKeyPrivate5m_key": ["address", "address"],
+    "ritual_set_23QCollatorSortKeyPrivate5m_key": [
+      "nothing", "address", "address"
     ]
   }
 }

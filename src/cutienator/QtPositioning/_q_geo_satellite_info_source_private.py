@@ -15,6 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 
@@ -36,8 +40,9 @@ class QGeoSatelliteInfoSourcePrivate(QObjectPrivate):
 
   Every function of Qt's QGeoSatelliteInfoSourcePrivate that has a ritual and
   that Python can call so far, 1 name in all: '_qt_property_interval_offset'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QGeoSatelliteInfoSourcePrivate that Python can read are attributes, 1
+  in all: 'providerName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,7 +54,7 @@ class QGeoSatelliteInfoSourcePrivate(QObjectPrivate):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 leans on
+  1 of the 4 functions Qt declares: 1 leans on
   'QGeoPositionInfoSourcePrivate.
 
   What to expect
@@ -100,6 +105,12 @@ class QGeoSatelliteInfoSourcePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoSatelliteInfoSourcePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  providerName = Field()
 
   #  Virtual Variables
 
@@ -107,9 +118,36 @@ class QGeoSatelliteInfoSourcePrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @providerName.GET
+  def _getProviderName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QGeoSatelliteInfoSourcePrivate::providerName'.
+    """
+    #  reads the data member QString
+    #      QGeoSatelliteInfoSourcePrivate::providerName
+    return self.uglySide.call(
+        'ritual_get_30QGeoSatelliteInfoSourcePrivate12providerName',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @providerName.SET
+  def _setProviderName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QGeoSatelliteInfoSourcePrivate::providerName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('providerName', value, str)
+    #  writes the data member QString
+    #      QGeoSatelliteInfoSourcePrivate::providerName
+    self.uglySide.call(
+        'ritual_set_30QGeoSatelliteInfoSourcePrivate12providerName', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,6 +160,21 @@ class QGeoSatelliteInfoSourcePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoSatelliteInfoSourcePrivate::QGeoSatelliteInfoSourcePrivate()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeosatelliteinfosourceprivate.html
+    """
+    #  QGeoSatelliteInfoSourcePrivate::QGeoSatelliteInfoSourcePrivate()
+    self._noteCreation(QGeoSatelliteInfoSourcePrivate, lambda: Rituals.call(
+        'ritual_ZN30QGeoSatelliteInfoSourcePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

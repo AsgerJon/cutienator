@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -214,6 +215,17 @@ class QHttpPart(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHttpPart:
+    """
+    Gives a new QHttpPart made by Qt's copy constructor: a C++ QHttpPart of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QHttpPart(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpPart:
+    """As '__copy__': C++ copies a QHttpPart whole."""
+    return QHttpPart(self)
+
   @overload(THIS)
   def __eq__(self, other: QHttpPart) -> bool:
     """
@@ -382,3 +394,16 @@ class QHttpPart(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN9QHttpPart4swapERS_', self._addressOf(other),
     )
+
+
+#  Qt's 'QList<QHttpPart>': the list of QHttpPart, which 'QList[QHttpPart]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QHttpPart.
+QList.createKind(
+    QHttpPart, 'value',
+    make='ritual_list_make_QHttpPart',
+    add='ritual_list_add_QHttpPart',
+    size='ritual_list_size_QHttpPart',
+    at='ritual_list_at_QHttpPart',
+    drop='ritual_list_drop_QHttpPart',
+)

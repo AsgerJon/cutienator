@@ -144,3 +144,51 @@ void ritual_ZN3QV44Heap9MapObject18removeUnmarkedKeysEv(
     QV4::Heap::MapObject *self) {
   self->removeUnmarkedKeys();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member MapObject * QV4::Heap::MapObject::nextWeakMap
+extern "C" Q_DECL_EXPORT
+QV4::Heap::MapObject *ritual_get_3QV44Heap9MapObject11nextWeakMap(
+    QV4::Heap::MapObject *self) {
+  return self->nextWeakMap;
+}
+
+//  writes the data member MapObject * QV4::Heap::MapObject::nextWeakMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap9MapObject11nextWeakMap(
+    QV4::Heap::MapObject *self,
+    QV4::Heap::MapObject *value) {
+  self->nextWeakMap = value;
+}
+
+//  reads the data member ESTable * QV4::Heap::MapObject::esTable
+extern "C" Q_DECL_EXPORT
+QV4::ESTable *ritual_get_3QV44Heap9MapObject7esTable(
+    QV4::Heap::MapObject *self) {
+  return self->esTable;
+}
+
+//  writes the data member ESTable * QV4::Heap::MapObject::esTable
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap9MapObject7esTable(
+    QV4::Heap::MapObject *self,
+    QV4::ESTable *value) {
+  self->esTable = value;
+}
+
+//  reads the data member bool QV4::Heap::MapObject::isWeakMap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV44Heap9MapObject9isWeakMap(QV4::Heap::MapObject *self) {
+  return self->isWeakMap;
+}
+
+//  writes the data member bool QV4::Heap::MapObject::isWeakMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap9MapObject9isWeakMap(
+    QV4::Heap::MapObject *self,
+    bool value) {
+  self->isWeakMap = value;
+}

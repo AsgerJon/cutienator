@@ -45,6 +45,12 @@
     "ritual_own_ZN21ChartBarCategoryAxisY14updateGeometryEv": [
       "nothing", "address"
     ],
-    "ritual_drop_ChartBarCategoryAxisY__QList_qreal": ["nothing", "address"]
+    "ritual_drop_ChartBarCategoryAxisY__QList_qreal": ["nothing", "address"],
+    "ritual_get_21ChartBarCategoryAxisY16m_categoriesAxis": [
+      "address", "address"
+    ],
+    "ritual_set_21ChartBarCategoryAxisY16m_categoriesAxis": [
+      "nothing", "address", "address"
+    ]
   }
 }

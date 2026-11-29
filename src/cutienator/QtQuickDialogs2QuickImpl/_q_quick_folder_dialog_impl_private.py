@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +50,10 @@ class QQuickFolderDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickFolderDialogImplPrivate that has a ritual and
   that Python can call so far, 7 names in all: 'q_func', 'get',
   'attachedOrWarn', 'updateEnabled', 'updateSelectedFolder', 'handleAccept',
-  'handleClick'. It can be made from Python, in 1 way; see '__init__'.
+  'handleClick'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickFolderDialogImplPrivate that Python can read are
+  attributes, 4 in all: 'currentFolder', 'selectedFolder', 'acceptLabel',
+  'rejectLabel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -129,6 +134,15 @@ class QQuickFolderDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFolderDialogImplPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  currentFolder = Field()
+  selectedFolder = Field()
+  acceptLabel = Field()
+  rejectLabel = Field()
 
   #  Virtual Variables
 
@@ -136,9 +150,131 @@ class QQuickFolderDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @currentFolder.GET
+  def _getCurrentFolder(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    QQuickFolderDialogImplPrivate::currentFolder' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickFolderDialogImplPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl
+    #      QQuickFolderDialogImplPrivate::currentFolder
+    address = self.uglySide.call(
+        'ritual_get_29QQuickFolderDialogImplPrivate13currentFolder',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @selectedFolder.GET
+  def _getSelectedFolder(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    QQuickFolderDialogImplPrivate::selectedFolder' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickFolderDialogImplPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl
+    #      QQuickFolderDialogImplPrivate::selectedFolder
+    address = self.uglySide.call(
+        'ritual_get_29QQuickFolderDialogImplPrivate14selectedFolder',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @acceptLabel.GET
+  def _getAcceptLabel(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickFolderDialogImplPrivate::acceptLabel'.
+    """
+    #  reads the data member QString
+    #      QQuickFolderDialogImplPrivate::acceptLabel
+    return self.uglySide.call(
+        'ritual_get_29QQuickFolderDialogImplPrivate11acceptLabel',
+    )
+
+  @rejectLabel.GET
+  def _getRejectLabel(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickFolderDialogImplPrivate::rejectLabel'.
+    """
+    #  reads the data member QString
+    #      QQuickFolderDialogImplPrivate::rejectLabel
+    return self.uglySide.call(
+        'ritual_get_29QQuickFolderDialogImplPrivate11rejectLabel',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentFolder.SET
+  def _setCurrentFolder(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    QQuickFolderDialogImplPrivate::currentFolder'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('currentFolder', value, QUrl)
+    #  writes the data member QUrl
+    #      QQuickFolderDialogImplPrivate::currentFolder
+    self.uglySide.call(
+        'ritual_set_29QQuickFolderDialogImplPrivate13currentFolder',
+        self._valueOf(value),
+    )
+
+  @selectedFolder.SET
+  def _setSelectedFolder(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    QQuickFolderDialogImplPrivate::selectedFolder'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('selectedFolder', value, QUrl)
+    #  writes the data member QUrl
+    #      QQuickFolderDialogImplPrivate::selectedFolder
+    self.uglySide.call(
+        'ritual_set_29QQuickFolderDialogImplPrivate14selectedFolder',
+        self._valueOf(value),
+    )
+
+  @acceptLabel.SET
+  def _setAcceptLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickFolderDialogImplPrivate::acceptLabel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('acceptLabel', value, str)
+    #  writes the data member QString
+    #      QQuickFolderDialogImplPrivate::acceptLabel
+    self.uglySide.call(
+        'ritual_set_29QQuickFolderDialogImplPrivate11acceptLabel', value,
+    )
+
+  @rejectLabel.SET
+  def _setRejectLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickFolderDialogImplPrivate::rejectLabel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('rejectLabel', value, str)
+    #  writes the data member QString
+    #      QQuickFolderDialogImplPrivate::rejectLabel
+    self.uglySide.call(
+        'ritual_set_29QQuickFolderDialogImplPrivate11rejectLabel', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

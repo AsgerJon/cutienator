@@ -307,3 +307,24 @@ bool ritual_take_Qt3DCore_QScheduler(
     void *call) {
   return static_cast<CuteQt3DCore_QScheduler *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAspectManager *
+//      Qt3DCore::QScheduler::m_aspectManager
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectManager *ritual_get_8Qt3DCore10QScheduler15m_aspectManager(
+    Qt3DCore::QScheduler *self) {
+  return self->m_aspectManager;
+}
+
+//  writes the data member QAspectManager *
+//      Qt3DCore::QScheduler::m_aspectManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore10QScheduler15m_aspectManager(
+    Qt3DCore::QScheduler *self,
+    Qt3DCore::QAspectManager *value) {
+  self->m_aspectManager = value;
+}

@@ -21,6 +21,16 @@
     "ritual_ZN19QOrderedMutexLocker6unlockEv": ["nothing", "address"],
     "ritual_ZN19QOrderedMutexLocker6relockEP11QBasicMutexS1_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_get_19QOrderedMutexLocker4mtx1": ["address", "address"],
+    "ritual_set_19QOrderedMutexLocker4mtx1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QOrderedMutexLocker4mtx2": ["address", "address"],
+    "ritual_set_19QOrderedMutexLocker4mtx2": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QOrderedMutexLocker6locked": ["bool", "address"],
+    "ritual_set_19QOrderedMutexLocker6locked": ["nothing", "address", "bool"]
   }
 }

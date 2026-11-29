@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QPushButtonPrivate(QAbstractButtonPrivate):
   can call so far, 8 names in all: 'q_func', 'init', 'get',
   'adjustedMenuPosition', 'resetLayoutItemMargins', 'popupPressed',
   'styleButtonState', 'dialogParent'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QPushButtonPrivate that Python can
+  read are attributes, 6 in all: 'autoDefault', 'defaultButton', 'flat',
+  'menuOpen', 'hovering', 'lastAutoDefault'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,12 +143,75 @@ class QPushButtonPrivate(QAbstractButtonPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPushButtonPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  autoDefault = Field()
+  defaultButton = Field()
+  flat = Field()
+  menuOpen = Field()
+  hovering = Field()
+  lastAutoDefault = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @autoDefault.GET
+  def _getAutoDefault(self) -> int:
+    """
+    Reads Qt's data member 'uint QPushButtonPrivate::autoDefault'.
+    """
+    #  reads the data member uint QPushButtonPrivate::autoDefault
+    return self.uglySide.call('ritual_get_18QPushButtonPrivate11autoDefault')
+
+  @defaultButton.GET
+  def _getDefaultButton(self) -> int:
+    """
+    Reads Qt's data member 'uint QPushButtonPrivate::defaultButton'.
+    """
+    #  reads the data member uint QPushButtonPrivate::defaultButton
+    return self.uglySide.call(
+        'ritual_get_18QPushButtonPrivate13defaultButton',
+    )
+
+  @flat.GET
+  def _getFlat(self) -> int:
+    """
+    Reads Qt's data member 'uint QPushButtonPrivate::flat'.
+    """
+    #  reads the data member uint QPushButtonPrivate::flat
+    return self.uglySide.call('ritual_get_18QPushButtonPrivate4flat')
+
+  @menuOpen.GET
+  def _getMenuOpen(self) -> int:
+    """
+    Reads Qt's data member 'uint QPushButtonPrivate::menuOpen'.
+    """
+    #  reads the data member uint QPushButtonPrivate::menuOpen
+    return self.uglySide.call('ritual_get_18QPushButtonPrivate8menuOpen')
+
+  @hovering.GET
+  def _getHovering(self) -> int:
+    """
+    Reads Qt's data member 'uint QPushButtonPrivate::hovering'.
+    """
+    #  reads the data member uint QPushButtonPrivate::hovering
+    return self.uglySide.call('ritual_get_18QPushButtonPrivate8hovering')
+
+  @lastAutoDefault.GET
+  def _getLastAutoDefault(self) -> int:
+    """
+    Reads Qt's data member 'uint QPushButtonPrivate::lastAutoDefault'.
+    """
+    #  reads the data member uint QPushButtonPrivate::lastAutoDefault
+    return self.uglySide.call(
+        'ritual_get_18QPushButtonPrivate15lastAutoDefault',
+    )
 
   @overload(QStyle.State)
   def styleButtonState(self, state: QStyle.State) -> QStyle.State:
@@ -202,6 +269,76 @@ class QPushButtonPrivate(QAbstractButtonPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @autoDefault.SET
+  def _setAutoDefault(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPushButtonPrivate::autoDefault'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('autoDefault', value, int)
+    #  writes the data member uint QPushButtonPrivate::autoDefault
+    self.uglySide.call('ritual_set_18QPushButtonPrivate11autoDefault', value)
+
+  @defaultButton.SET
+  def _setDefaultButton(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPushButtonPrivate::defaultButton'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('defaultButton', value, int)
+    #  writes the data member uint QPushButtonPrivate::defaultButton
+    self.uglySide.call(
+        'ritual_set_18QPushButtonPrivate13defaultButton', value,
+    )
+
+  @flat.SET
+  def _setFlat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPushButtonPrivate::flat'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flat', value, int)
+    #  writes the data member uint QPushButtonPrivate::flat
+    self.uglySide.call('ritual_set_18QPushButtonPrivate4flat', value)
+
+  @menuOpen.SET
+  def _setMenuOpen(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPushButtonPrivate::menuOpen'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('menuOpen', value, int)
+    #  writes the data member uint QPushButtonPrivate::menuOpen
+    self.uglySide.call('ritual_set_18QPushButtonPrivate8menuOpen', value)
+
+  @hovering.SET
+  def _setHovering(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPushButtonPrivate::hovering'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hovering', value, int)
+    #  writes the data member uint QPushButtonPrivate::hovering
+    self.uglySide.call('ritual_set_18QPushButtonPrivate8hovering', value)
+
+  @lastAutoDefault.SET
+  def _setLastAutoDefault(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPushButtonPrivate::lastAutoDefault'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastAutoDefault', value, int)
+    #  writes the data member uint QPushButtonPrivate::lastAutoDefault
+    self.uglySide.call(
+        'ritual_set_18QPushButtonPrivate15lastAutoDefault', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

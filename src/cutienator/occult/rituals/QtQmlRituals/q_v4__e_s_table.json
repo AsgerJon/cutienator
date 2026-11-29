@@ -33,6 +33,17 @@
     ],
     "ritual_ZN3QV47ESTable19stopObservingShiftsERNS0_13ShiftObserverE": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN3QV47ESTableC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV47ESTable6m_keys": ["address", "address"],
+    "ritual_set_3QV47ESTable6m_keys": ["nothing", "address", "address"],
+    "ritual_get_3QV47ESTable8m_values": ["address", "address"],
+    "ritual_set_3QV47ESTable8m_values": ["nothing", "address", "address"],
+    "ritual_get_3QV47ESTable6m_size": ["unsigned int", "address"],
+    "ritual_set_3QV47ESTable6m_size": ["nothing", "address", "unsigned int"],
+    "ritual_get_3QV47ESTable10m_capacity": ["unsigned int", "address"],
+    "ritual_set_3QV47ESTable10m_capacity": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

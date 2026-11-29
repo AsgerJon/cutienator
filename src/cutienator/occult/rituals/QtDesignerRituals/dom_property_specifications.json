@@ -24,6 +24,24 @@
     ],
     "ritual_ZN25DomPropertySpecifications37setElementStringpropertyspecificationERK5QListIP30DomStringPropertySpecificationE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_25DomPropertySpecifications10m_children": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25DomPropertySpecifications10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25DomPropertySpecifications9m_tooltip": [
+      "address", "address"
+    ],
+    "ritual_set_25DomPropertySpecifications9m_tooltip": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25DomPropertySpecifications29m_stringpropertyspecification": [
+      "address", "address"
+    ],
+    "ritual_set_25DomPropertySpecifications29m_stringpropertyspecification": [
+      "nothing", "address", "address"
     ]
   }
 }

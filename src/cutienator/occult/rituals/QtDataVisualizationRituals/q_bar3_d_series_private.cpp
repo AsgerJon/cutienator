@@ -706,3 +706,37 @@ void ritual_own_ZN19QBar3DSeriesPrivate15createItemLabelEv(
     QBar3DSeriesPrivate *self) {
   self->QBar3DSeriesPrivate::createItemLabel();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPoint QBar3DSeriesPrivate::m_selectedBar
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_19QBar3DSeriesPrivate13m_selectedBar(
+    QBar3DSeriesPrivate *self) {
+  return &self->m_selectedBar;
+}
+
+//  writes the data member QPoint QBar3DSeriesPrivate::m_selectedBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBar3DSeriesPrivate13m_selectedBar(
+    QBar3DSeriesPrivate *self,
+    const QPoint *value) {
+  self->m_selectedBar = *value;
+}
+
+//  reads the data member QList<QColor> QBar3DSeriesPrivate::m_rowColors
+extern "C" Q_DECL_EXPORT
+QList<QColor> *ritual_get_19QBar3DSeriesPrivate11m_rowColors(
+    QBar3DSeriesPrivate *self) {
+  return &self->m_rowColors;
+}
+
+//  writes the data member QList<QColor> QBar3DSeriesPrivate::m_rowColors
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBar3DSeriesPrivate11m_rowColors(
+    QBar3DSeriesPrivate *self,
+    const QList<QColor> *value) {
+  self->m_rowColors = *value;
+}

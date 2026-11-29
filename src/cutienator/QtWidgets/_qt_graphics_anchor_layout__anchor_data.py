@@ -15,13 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteNum
+from ..cute import CuteNum, WAIT
+from ..QtCore import QList
 from . import QSimplexVariable
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class AnchorData(QSimplexVariable):
@@ -39,7 +46,12 @@ class AnchorData(QSimplexVariable):
   Every function of Qt's QtGraphicsAnchorLayout::AnchorData that has a ritual
   and that Python can call so far, 2 names in all: 'updateChildrenSizes',
   'toString'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QtGraphicsAnchorLayout::AnchorData that Python can read are attributes, 18
+  in all: 'name', 'from_', 'to', 'minSize', 'prefSize', 'maxSize',
+  'minPrefSize', 'maxPrefSize', 'sizeAtMinimum', 'sizeAtPreferred',
+  'sizeAtMaximum', 'item', 'graphicsAnchor', 'type', 'isLayoutAnchor',
+  'isCenterAnchor', 'isVertical', 'dependency'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -128,12 +140,254 @@ class AnchorData(QSimplexVariable):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtGraphicsAnchorLayout::AnchorData, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  name = Field()
+  from_ = Field()
+  to = Field()
+  minSize = Field()
+  prefSize = Field()
+  maxSize = Field()
+  minPrefSize = Field()
+  maxPrefSize = Field()
+  sizeAtMinimum = Field()
+  sizeAtPreferred = Field()
+  sizeAtMaximum = Field()
+  item = Field()
+  graphicsAnchor = Field()
+  type = Field()
+  isLayoutAnchor = Field()
+  isCenterAnchor = Field()
+  isVertical = Field()
+  dependency = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QtGraphicsAnchorLayout::AnchorData::name'.
+    """
+    #  reads the data member QString QtGraphicsAnchorLayout::AnchorData::name
+    return self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData4name',
+    )
+
+  @from_.GET
+  def _getFrom_(self) -> Optional[QtGraphicsAnchorLayout.AnchorVertex]:
+    """
+    Reads Qt's data member 'QtGraphicsAnchorLayout::AnchorVertex *
+    QtGraphicsAnchorLayout::AnchorData::from'.
+    """
+    #  reads the data member AnchorVertex *
+    #      QtGraphicsAnchorLayout::AnchorData::from
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData4from',
+    )
+    return QtGraphicsAnchorLayout.AnchorVertex._cuteAt(address)
+
+  @to.GET
+  def _getTo(self) -> Optional[QtGraphicsAnchorLayout.AnchorVertex]:
+    """
+    Reads Qt's data member 'QtGraphicsAnchorLayout::AnchorVertex *
+    QtGraphicsAnchorLayout::AnchorData::to'.
+    """
+    #  reads the data member AnchorVertex *
+    #      QtGraphicsAnchorLayout::AnchorData::to
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData2to',
+    )
+    return QtGraphicsAnchorLayout.AnchorVertex._cuteAt(address)
+
+  @minSize.GET
+  def _getMinSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::minSize'.
+    """
+    #  reads the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::minSize
+    return self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData7minSize',
+    )
+
+  @prefSize.GET
+  def _getPrefSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::prefSize'.
+    """
+    #  reads the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::prefSize
+    return self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData8prefSize',
+    )
+
+  @maxSize.GET
+  def _getMaxSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::maxSize'.
+    """
+    #  reads the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::maxSize
+    return self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData7maxSize',
+    )
+
+  @minPrefSize.GET
+  def _getMinPrefSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::minPrefSize'.
+    """
+    #  reads the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::minPrefSize
+    return self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData11minPrefSize',
+    )
+
+  @maxPrefSize.GET
+  def _getMaxPrefSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::maxPrefSize'.
+    """
+    #  reads the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::maxPrefSize
+    return self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData11maxPrefSize',
+    )
+
+  @sizeAtMinimum.GET
+  def _getSizeAtMinimum(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::sizeAtMinimum'.
+    """
+    #  reads the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::sizeAtMinimum
+    return self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData13sizeAtMinimum',
+    )
+
+  @sizeAtPreferred.GET
+  def _getSizeAtPreferred(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::sizeAtPreferred'.
+    """
+    #  reads the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::sizeAtPreferred
+    return self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData15sizeAtPreferred',
+    )
+
+  @sizeAtMaximum.GET
+  def _getSizeAtMaximum(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::sizeAtMaximum'.
+    """
+    #  reads the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::sizeAtMaximum
+    return self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData13sizeAtMaximum',
+    )
+
+  @item.GET
+  def _getItem(self) -> Optional[QGraphicsLayoutItem]:
+    """
+    Reads Qt's data member 'QGraphicsLayoutItem *
+    QtGraphicsAnchorLayout::AnchorData::item'.
+    """
+    #  reads the data member QGraphicsLayoutItem *
+    #      QtGraphicsAnchorLayout::AnchorData::item
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData4item',
+    )
+    from . import QGraphicsLayoutItem
+    return QGraphicsLayoutItem._cuteAt(address)
+
+  @graphicsAnchor.GET
+  def _getGraphicsAnchor(self) -> Optional[QGraphicsAnchor]:
+    """
+    Reads Qt's data member 'QGraphicsAnchor *
+    QtGraphicsAnchorLayout::AnchorData::graphicsAnchor'.
+    """
+    #  reads the data member QGraphicsAnchor *
+    #      QtGraphicsAnchorLayout::AnchorData::graphicsAnchor
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData14graphicsAnchor',
+    )
+    from . import QGraphicsAnchor
+    return QGraphicsAnchor._cuteAt(address)
+
+  @type.GET
+  def _getType(self) -> int:
+    """
+    Reads Qt's data member 'uint QtGraphicsAnchorLayout::AnchorData::type'.
+    """
+    #  reads the data member uint QtGraphicsAnchorLayout::AnchorData::type
+    return self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData4type',
+    )
+
+  @isLayoutAnchor.GET
+  def _getIsLayoutAnchor(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QtGraphicsAnchorLayout::AnchorData::isLayoutAnchor'.
+    """
+    #  reads the data member uint
+    #      QtGraphicsAnchorLayout::AnchorData::isLayoutAnchor
+    return self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData14isLayoutAnchor',
+    )
+
+  @isCenterAnchor.GET
+  def _getIsCenterAnchor(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QtGraphicsAnchorLayout::AnchorData::isCenterAnchor'.
+    """
+    #  reads the data member uint
+    #      QtGraphicsAnchorLayout::AnchorData::isCenterAnchor
+    return self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData14isCenterAnchor',
+    )
+
+  @isVertical.GET
+  def _getIsVertical(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QtGraphicsAnchorLayout::AnchorData::isVertical'.
+    """
+    #  reads the data member uint
+    #      QtGraphicsAnchorLayout::AnchorData::isVertical
+    return self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData10isVertical',
+    )
+
+  @dependency.GET
+  def _getDependency(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QtGraphicsAnchorLayout::AnchorData::dependency'.
+    """
+    #  reads the data member uint
+    #      QtGraphicsAnchorLayout::AnchorData::dependency
+    return self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout10AnchorData10dependency',
+    )
 
   def toString(self) -> str:
     """
@@ -157,6 +411,289 @@ class AnchorData(QSimplexVariable):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QtGraphicsAnchorLayout::AnchorData::name'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString
+    #      QtGraphicsAnchorLayout::AnchorData::name
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData4name', value,
+    )
+
+  @from_.SET
+  def _setFrom_(self, value: QtGraphicsAnchorLayout.AnchorVertex) -> None:
+    """
+    Writes Qt's data member 'QtGraphicsAnchorLayout::AnchorVertex *
+    QtGraphicsAnchorLayout::AnchorData::from'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtGraphicsAnchorLayout.AnchorVertex, NoneType)):
+      raise TypeException(
+          'from_', value, QtGraphicsAnchorLayout.AnchorVertex, NoneType)
+    #  writes the data member AnchorVertex *
+    #      QtGraphicsAnchorLayout::AnchorData::from
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData4from',
+        self._addressOf(value),
+    )
+
+  @to.SET
+  def _setTo(self, value: QtGraphicsAnchorLayout.AnchorVertex) -> None:
+    """
+    Writes Qt's data member 'QtGraphicsAnchorLayout::AnchorVertex *
+    QtGraphicsAnchorLayout::AnchorData::to'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtGraphicsAnchorLayout.AnchorVertex, NoneType)):
+      raise TypeException(
+          'to', value, QtGraphicsAnchorLayout.AnchorVertex, NoneType)
+    #  writes the data member AnchorVertex *
+    #      QtGraphicsAnchorLayout::AnchorData::to
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData2to',
+        self._addressOf(value),
+    )
+
+  @minSize.SET
+  def _setMinSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::minSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('minSize', value, int, float)
+    #  writes the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::minSize
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData7minSize', value,
+    )
+
+  @prefSize.SET
+  def _setPrefSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::prefSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('prefSize', value, int, float)
+    #  writes the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::prefSize
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData8prefSize', value,
+    )
+
+  @maxSize.SET
+  def _setMaxSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::maxSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('maxSize', value, int, float)
+    #  writes the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::maxSize
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData7maxSize', value,
+    )
+
+  @minPrefSize.SET
+  def _setMinPrefSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::minPrefSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('minPrefSize', value, int, float)
+    #  writes the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::minPrefSize
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData11minPrefSize',
+        value,
+    )
+
+  @maxPrefSize.SET
+  def _setMaxPrefSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::maxPrefSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('maxPrefSize', value, int, float)
+    #  writes the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::maxPrefSize
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData11maxPrefSize',
+        value,
+    )
+
+  @sizeAtMinimum.SET
+  def _setSizeAtMinimum(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::sizeAtMinimum'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('sizeAtMinimum', value, int, float)
+    #  writes the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::sizeAtMinimum
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData13sizeAtMinimum',
+        value,
+    )
+
+  @sizeAtPreferred.SET
+  def _setSizeAtPreferred(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::sizeAtPreferred'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('sizeAtPreferred', value, int, float)
+    #  writes the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::sizeAtPreferred
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData15sizeAtPreferred',
+        value,
+    )
+
+  @sizeAtMaximum.SET
+  def _setSizeAtMaximum(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QtGraphicsAnchorLayout::AnchorData::sizeAtMaximum'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('sizeAtMaximum', value, int, float)
+    #  writes the data member qreal
+    #      QtGraphicsAnchorLayout::AnchorData::sizeAtMaximum
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData13sizeAtMaximum',
+        value,
+    )
+
+  @item.SET
+  def _setItem(self, value: QGraphicsLayoutItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsLayoutItem *
+    QtGraphicsAnchorLayout::AnchorData::item'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsLayoutItem
+    if not isinstance(value, (QGraphicsLayoutItem, NoneType)):
+      raise TypeException('item', value, QGraphicsLayoutItem, NoneType)
+    #  writes the data member QGraphicsLayoutItem *
+    #      QtGraphicsAnchorLayout::AnchorData::item
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData4item',
+        self._addressOf(value, 'QGraphicsLayoutItem'),
+    )
+
+  @graphicsAnchor.SET
+  def _setGraphicsAnchor(self, value: QGraphicsAnchor) -> None:
+    """
+    Writes Qt's data member 'QGraphicsAnchor *
+    QtGraphicsAnchorLayout::AnchorData::graphicsAnchor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsAnchor
+    if not isinstance(value, (QGraphicsAnchor, NoneType)):
+      raise TypeException('graphicsAnchor', value, QGraphicsAnchor, NoneType)
+    #  writes the data member QGraphicsAnchor *
+    #      QtGraphicsAnchorLayout::AnchorData::graphicsAnchor
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData14graphicsAnchor',
+        self._addressOf(value),
+    )
+
+  @type.SET
+  def _setType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QtGraphicsAnchorLayout::AnchorData::type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('type', value, int)
+    #  writes the data member uint QtGraphicsAnchorLayout::AnchorData::type
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData4type', value,
+    )
+
+  @isLayoutAnchor.SET
+  def _setIsLayoutAnchor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QtGraphicsAnchorLayout::AnchorData::isLayoutAnchor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isLayoutAnchor', value, int)
+    #  writes the data member uint
+    #      QtGraphicsAnchorLayout::AnchorData::isLayoutAnchor
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData14isLayoutAnchor',
+        value,
+    )
+
+  @isCenterAnchor.SET
+  def _setIsCenterAnchor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QtGraphicsAnchorLayout::AnchorData::isCenterAnchor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isCenterAnchor', value, int)
+    #  writes the data member uint
+    #      QtGraphicsAnchorLayout::AnchorData::isCenterAnchor
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData14isCenterAnchor',
+        value,
+    )
+
+  @isVertical.SET
+  def _setIsVertical(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QtGraphicsAnchorLayout::AnchorData::isVertical'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isVertical', value, int)
+    #  writes the data member uint
+    #      QtGraphicsAnchorLayout::AnchorData::isVertical
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData10isVertical', value,
+    )
+
+  @dependency.SET
+  def _setDependency(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QtGraphicsAnchorLayout::AnchorData::dependency'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dependency', value, int)
+    #  writes the data member uint
+    #      QtGraphicsAnchorLayout::AnchorData::dependency
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout10AnchorData10dependency', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,3 +803,17 @@ class AnchorData(QSimplexVariable):
         "signal, slot or invokable function giving back nothing, of a class "
         "built on QObject, and Qt's source has no code for it that could be "
         "told from the rest.")
+
+
+#  Qt's 'QList<QtGraphicsAnchorLayout::AnchorData *>': the list of
+#  QtGraphicsAnchorLayout::AnchorData, which 'QList[AnchorData]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  QtGraphicsAnchorLayout::AnchorData.
+QList.createKind(
+    AnchorData, 'address',
+    make='ritual_list_make_QtGraphicsAnchorLayout__AnchorData_ptr',
+    add='ritual_list_add_QtGraphicsAnchorLayout__AnchorData_ptr',
+    size='ritual_list_size_QtGraphicsAnchorLayout__AnchorData_ptr',
+    at='ritual_list_at_QtGraphicsAnchorLayout__AnchorData_ptr',
+    drop='ritual_list_drop_QtGraphicsAnchorLayout__AnchorData_ptr',
+)

@@ -122,3 +122,19 @@ extern "C" Q_DECL_EXPORT
 QTimerEvent *ritual_own_ZNK11QTimerEvent5cloneEv(const QTimerEvent *self) {
   return self->QTimerEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt::TimerId QTimerEvent::m_id
+extern "C" Q_DECL_EXPORT
+Qt::TimerId ritual_get_11QTimerEvent4m_id(QTimerEvent *self) {
+  return self->m_id;
+}
+
+//  writes the data member Qt::TimerId QTimerEvent::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTimerEvent4m_id(QTimerEvent *self, Qt::TimerId value) {
+  self->m_id = value;
+}

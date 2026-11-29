@@ -14,10 +14,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class TypedArrayOperations(CuteMixin, metaclass=MetaCute):
@@ -32,8 +38,10 @@ class TypedArrayOperations(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::TypedArrayOperations yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QV4::TypedArrayOperations yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::TypedArrayOperations that Python can read are attributes, 2 in all:
+  'bytesPerElement', 'name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -41,11 +49,24 @@ class TypedArrayOperations(CuteMixin, metaclass=MetaCute):
   - Qt's 'QV4::TypedArrayOperations::~TypedArrayOperations()': the
     destructor: Python removes its C++ QV4::TypedArrayOperations by it, and
     has no other use for it.
+  - Qt's 'reads the data member Read QV4::TypedArrayOperations::read': gives
+    a type Python has no way to take yet.
+  - Qt's 'reads the data member Write QV4::TypedArrayOperations::write':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member AtomicCompareExchange
+    QV4::TypedArrayOperations::atomicCompareExchange': gives a type Python
+    has no way to take yet.
+  - Qt's 'reads the data member AtomicLoad
+    QV4::TypedArrayOperations::atomicLoad': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member AtomicStore
+    QV4::TypedArrayOperations::atomicStore': gives a type Python has no way
+    to take yet.
 
   What has no ritual
   ------------------
 
-  2 of the 3 functions Qt declares: 2 a template.
+  2 of the 5 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -86,6 +107,13 @@ class TypedArrayOperations(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::TypedArrayOperations, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  bytesPerElement = Field()
+  name = Field()
 
   #  Virtual Variables
 
@@ -93,9 +121,54 @@ class TypedArrayOperations(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @bytesPerElement.GET
+  def _getBytesPerElement(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::TypedArrayOperations::bytesPerElement'.
+    """
+    #  reads the data member int QV4::TypedArrayOperations::bytesPerElement
+    return self.uglySide.call(
+        'ritual_get_3QV420TypedArrayOperations15bytesPerElement',
+    )
+
+  @name.GET
+  def _getName(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char * QV4::TypedArrayOperations::name'.
+    """
+    #  reads the data member const char * QV4::TypedArrayOperations::name
+    chars = self.uglySide.call('ritual_get_3QV420TypedArrayOperations4name')
+    return None if not chars else ctypes.string_at(chars).decode()
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @bytesPerElement.SET
+  def _setBytesPerElement(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::TypedArrayOperations::bytesPerElement'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bytesPerElement', value, int)
+    #  writes the data member int QV4::TypedArrayOperations::bytesPerElement
+    self.uglySide.call(
+        'ritual_set_3QV420TypedArrayOperations15bytesPerElement', value,
+    )
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char * QV4::TypedArrayOperations::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member const char * QV4::TypedArrayOperations::name
+    self.uglySide.call(
+        'ritual_set_3QV420TypedArrayOperations4name', self._bytesOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,9 +178,59 @@ class TypedArrayOperations(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> TypedArrayOperations:
+    """
+    Gives a new QV4::TypedArrayOperations made by Qt's copy constructor: a
+    C++ QV4::TypedArrayOperations of its own, which Python owns, holding what
+    this one holds.
+    """
+    return TypedArrayOperations(self)
+
+  def __deepcopy__(self, memo: dict) -> TypedArrayOperations:
+    """As '__copy__': C++ copies a QV4::TypedArrayOperations whole."""
+    return TypedArrayOperations(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::TypedArrayOperations::TypedArrayOperations()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-typedarrayoperations.html#TypedArrayOperations
+    """
+    #  QV4::TypedArrayOperations::TypedArrayOperations()
+    self._noteCreation(TypedArrayOperations, lambda: Rituals.call(
+        'ritual_ZN3QV420TypedArrayOperationsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: TypedArrayOperations) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::TypedArrayOperations::TypedArrayOperations(const
+    QV4::TypedArrayOperations &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-typedarrayoperations.html#TypedArrayOperations
+
+    Parameters
+    ----------
+
+    other : TypedArrayOperations
+      Passed on as a value: Qt reads the C++ QV4::TypedArrayOperations, which
+      stays Python's own.
+    """
+    #  QV4::TypedArrayOperations::TypedArrayOperations(const
+    #      QV4::TypedArrayOperations &other)
+    self._noteCreation(TypedArrayOperations, lambda: Rituals.call(
+        'ritual_ZN3QV420TypedArrayOperationsC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

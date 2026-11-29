@@ -7,6 +7,72 @@
   "sigils": {
     "ritual_ZN10Qt3DExtras25QAbstractCameraController10InputStateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DExtras25QAbstractCameraController10InputStateC1Ev": [
+      "address"
+    ],
+    "ritual_ZN10Qt3DExtras25QAbstractCameraController10InputStateC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras25QAbstractCameraController10InputState11rxAxisValue": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras25QAbstractCameraController10InputState11rxAxisValue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras25QAbstractCameraController10InputState11ryAxisValue": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras25QAbstractCameraController10InputState11ryAxisValue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras25QAbstractCameraController10InputState11txAxisValue": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras25QAbstractCameraController10InputState11txAxisValue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras25QAbstractCameraController10InputState11tyAxisValue": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras25QAbstractCameraController10InputState11tyAxisValue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras25QAbstractCameraController10InputState11tzAxisValue": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras25QAbstractCameraController10InputState11tzAxisValue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras25QAbstractCameraController10InputState21leftMouseButtonActive": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras25QAbstractCameraController10InputState21leftMouseButtonActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DExtras25QAbstractCameraController10InputState23middleMouseButtonActive": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras25QAbstractCameraController10InputState23middleMouseButtonActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DExtras25QAbstractCameraController10InputState22rightMouseButtonActive": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras25QAbstractCameraController10InputState22rightMouseButtonActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DExtras25QAbstractCameraController10InputState12altKeyActive": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras25QAbstractCameraController10InputState12altKeyActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DExtras25QAbstractCameraController10InputState14shiftKeyActive": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras25QAbstractCameraController10InputState14shiftKeyActive": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -65,6 +65,10 @@
     ],
     "ritual_own_ZN15QPdfSearchModel10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_15QPdfSearchModel11m_roleNames": ["address", "address"],
+    "ritual_set_15QPdfSearchModel11m_roleNames": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -41,7 +43,10 @@ class QPaintedTextureImagePrivate(Qt3DRender.QAbstractTextureImagePrivate):
 
   Every function of Qt's Qt3DRender::QPaintedTextureImagePrivate that has a
   ritual and that Python can call so far, 2 names in all: 'q_func',
-  'repaint'. It can be made from Python, in 1 way; see '__init__'.
+  'repaint'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DRender::QPaintedTextureImagePrivate that Python can
+  read are attributes, 3 in all: 'm_imageSize', 'm_devicePixelRatio',
+  'm_generation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +95,15 @@ class QPaintedTextureImagePrivate(Qt3DRender.QAbstractTextureImagePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QPaintedTextureImagePrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_imageSize = Field()
+  m_devicePixelRatio = Field()
+  m_generation = Field()
 
   #  Virtual Variables
 
@@ -97,9 +111,101 @@ class QPaintedTextureImagePrivate(Qt3DRender.QAbstractTextureImagePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_imageSize.GET
+  def _getM_imageSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    Qt3DRender::QPaintedTextureImagePrivate::m_imageSize' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::QPaintedTextureImagePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize
+    #      Qt3DRender::QPaintedTextureImagePrivate::m_imageSize
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender27QPaintedTextureImagePrivate11m_imageSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_devicePixelRatio.GET
+  def _getM_devicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    Qt3DRender::QPaintedTextureImagePrivate::m_devicePixelRatio'.
+    """
+    #  reads the data member qreal
+    #      Qt3DRender::QPaintedTextureImagePrivate::m_devicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender27QPaintedTextureImagePrivate18m_devicePixe'
+        'lRatio',
+    )
+
+  @m_generation.GET
+  def _getM_generation(self) -> int:
+    """
+    Reads Qt's data member 'quint64
+    Qt3DRender::QPaintedTextureImagePrivate::m_generation'.
+    """
+    #  reads the data member quint64
+    #      Qt3DRender::QPaintedTextureImagePrivate::m_generation
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender27QPaintedTextureImagePrivate12m_generation',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_imageSize.SET
+  def _setM_imageSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    Qt3DRender::QPaintedTextureImagePrivate::m_imageSize'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_imageSize', value, QSize)
+    #  writes the data member QSize
+    #      Qt3DRender::QPaintedTextureImagePrivate::m_imageSize
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender27QPaintedTextureImagePrivate11m_imageSize',
+        self._valueOf(value),
+    )
+
+  @m_devicePixelRatio.SET
+  def _setM_devicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    Qt3DRender::QPaintedTextureImagePrivate::m_devicePixelRatio'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_devicePixelRatio', value, int, float)
+    #  writes the data member qreal
+    #      Qt3DRender::QPaintedTextureImagePrivate::m_devicePixelRatio
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender27QPaintedTextureImagePrivate18m_devicePixe'
+        'lRatio',
+        value,
+    )
+
+  @m_generation.SET
+  def _setM_generation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64
+    Qt3DRender::QPaintedTextureImagePrivate::m_generation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_generation', value, int)
+    #  writes the data member quint64
+    #      Qt3DRender::QPaintedTextureImagePrivate::m_generation
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender27QPaintedTextureImagePrivate12m_generation',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

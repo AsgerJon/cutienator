@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QAbstractPhysicalDeviceProxyData(CuteMixin, metaclass=MetaCute):
@@ -32,9 +38,10 @@ class QAbstractPhysicalDeviceProxyData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DInput::QAbstractPhysicalDeviceProxyData yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's Qt3DInput::QAbstractPhysicalDeviceProxyData yet. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DInput::QAbstractPhysicalDeviceProxyData that Python can read are
+  attributes, 1 in all: 'deviceName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +90,13 @@ class QAbstractPhysicalDeviceProxyData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QAbstractPhysicalDeviceProxyData,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  deviceName = Field()
 
   #  Virtual Variables
 
@@ -90,9 +104,39 @@ class QAbstractPhysicalDeviceProxyData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @deviceName.GET
+  def _getDeviceName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    Qt3DInput::QAbstractPhysicalDeviceProxyData::deviceName'.
+    """
+    #  reads the data member QString
+    #      Qt3DInput::QAbstractPhysicalDeviceProxyData::deviceName
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput32QAbstractPhysicalDeviceProxyData10deviceNam'
+        'e',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @deviceName.SET
+  def _setDeviceName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Qt3DInput::QAbstractPhysicalDeviceProxyData::deviceName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('deviceName', value, str)
+    #  writes the data member QString
+    #      Qt3DInput::QAbstractPhysicalDeviceProxyData::deviceName
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput32QAbstractPhysicalDeviceProxyData10deviceNam'
+        'e',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,9 +146,66 @@ class QAbstractPhysicalDeviceProxyData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAbstractPhysicalDeviceProxyData:
+    """
+    Gives a new Qt3DInput::QAbstractPhysicalDeviceProxyData made by Qt's copy
+    constructor: a C++ Qt3DInput::QAbstractPhysicalDeviceProxyData of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QAbstractPhysicalDeviceProxyData(self)
+
+  def __deepcopy__(self, memo: dict) -> QAbstractPhysicalDeviceProxyData:
+    """As '__copy__': C++ copies a Qt3DInput::QAbstractPhysicalDeviceProxyData whole."""
+    return QAbstractPhysicalDeviceProxyData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QAbstractPhysicalDeviceProxyData::
+    QAbstractPhysicalDeviceProxyData()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qabstractphysicaldeviceproxydata.html
+    """
+    #  Qt3DInput::QAbstractPhysicalDeviceProxyData::
+    #      QAbstractPhysicalDeviceProxyData()
+    self._noteCreation(
+        QAbstractPhysicalDeviceProxyData, lambda: Rituals.call(
+            'ritual_ZN9Qt3DInput32QAbstractPhysicalDeviceProxyDataC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QAbstractPhysicalDeviceProxyData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QAbstractPhysicalDeviceProxyData::
+    QAbstractPhysicalDeviceProxyData(const
+    Qt3DInput::QAbstractPhysicalDeviceProxyData &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qabstractphysicaldeviceproxydata.html
+
+    Parameters
+    ----------
+
+    other : QAbstractPhysicalDeviceProxyData
+      Passed on as a value: Qt reads the C++
+      Qt3DInput::QAbstractPhysicalDeviceProxyData, which stays Python's own.
+    """
+    #  Qt3DInput::QAbstractPhysicalDeviceProxyData::
+    #      QAbstractPhysicalDeviceProxyData(const
+    #      Qt3DInput::QAbstractPhysicalDeviceProxyData &other)
+    self._noteCreation(
+        QAbstractPhysicalDeviceProxyData, lambda: Rituals.call(
+            'ritual_ZN9Qt3DInput32QAbstractPhysicalDeviceProxyDataC1ERKS0_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

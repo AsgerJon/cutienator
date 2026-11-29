@@ -5,6 +5,16 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QSpiEventListenerD1Ev": ["nothing", "address"]
+    "ritual_ZN17QSpiEventListenerD1Ev": ["nothing", "address"],
+    "ritual_ZN17QSpiEventListenerC1Ev": ["address"],
+    "ritual_ZN17QSpiEventListenerC1ERKS_": ["address", "address"],
+    "ritual_get_17QSpiEventListener15listenerAddress": ["text", "address"],
+    "ritual_set_17QSpiEventListener15listenerAddress": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QSpiEventListener9eventName": ["text", "address"],
+    "ritual_set_17QSpiEventListener9eventName": [
+      "nothing", "address", "text"
+    ]
   }
 }

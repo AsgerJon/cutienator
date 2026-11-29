@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMap, QObject
+from ..QtCore import QList, QMap, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -52,7 +54,9 @@ class UnipenTrace(QObject):
   Every function of Qt's QtVirtualKeyboard::UnipenTrace that has a ritual and
   that Python can call so far, 6 names in all: 'metaObject', 'tr', 'record',
   'save', 'directory', 'setDirectory'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QtVirtualKeyboard::UnipenTrace
+  that Python can read are attributes, 2 in all: 'm_lines', 'm_directory';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -145,12 +149,47 @@ class UnipenTrace(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtVirtualKeyboard::UnipenTrace, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_lines = Field()
+  m_directory = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lines.GET
+  def _getM_lines(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QtVirtualKeyboard::UnipenTrace::m_lines' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QtVirtualKeyboard::UnipenTrace. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList
+    #      QtVirtualKeyboard::UnipenTrace::m_lines
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard11UnipenTrace7m_lines',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_directory.GET
+  def _getM_directory(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QtVirtualKeyboard::UnipenTrace::m_directory'.
+    """
+    #  reads the data member QString
+    #      QtVirtualKeyboard::UnipenTrace::m_directory
+    return self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard11UnipenTrace11m_directory',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -195,6 +234,39 @@ class UnipenTrace(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lines.SET
+  def _setM_lines(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QtVirtualKeyboard::UnipenTrace::m_lines'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_lines', value, QStringList)
+    #  writes the data member QStringList
+    #      QtVirtualKeyboard::UnipenTrace::m_lines
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard11UnipenTrace7m_lines',
+        self._valueOf(value),
+    )
+
+  @m_directory.SET
+  def _setM_directory(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QtVirtualKeyboard::UnipenTrace::m_directory'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_directory', value, str)
+    #  writes the data member QString
+    #      QtVirtualKeyboard::UnipenTrace::m_directory
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard11UnipenTrace11m_directory', value,
+    )
 
   @overload(str)
   def setDirectory(self, directory: str) -> None:

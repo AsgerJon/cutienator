@@ -271,6 +271,18 @@ class QCanUniqueIdDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanUniqueIdDescription:
+    """
+    Gives a new QCanUniqueIdDescription made by Qt's copy constructor: a C++
+    QCanUniqueIdDescription of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QCanUniqueIdDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanUniqueIdDescription:
+    """As '__copy__': C++ copies a QCanUniqueIdDescription whole."""
+    return QCanUniqueIdDescription(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

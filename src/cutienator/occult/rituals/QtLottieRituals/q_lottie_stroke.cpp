@@ -397,3 +397,96 @@ void ritual_drop_QLottieStroke__QLottieProperty_qreal(
     QLottieProperty<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member Qt::PenCapStyle QLottieStroke::m_capStyle
+extern "C" Q_DECL_EXPORT
+Qt::PenCapStyle ritual_get_13QLottieStroke10m_capStyle(QLottieStroke *self) {
+  return self->m_capStyle;
+}
+
+//  writes the data member Qt::PenCapStyle QLottieStroke::m_capStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLottieStroke10m_capStyle(
+    QLottieStroke *self,
+    Qt::PenCapStyle value) {
+  self->m_capStyle = value;
+}
+
+//  reads the data member Qt::PenJoinStyle QLottieStroke::m_joinStyle
+extern "C" Q_DECL_EXPORT
+Qt::PenJoinStyle ritual_get_13QLottieStroke11m_joinStyle(
+    QLottieStroke *self) {
+  return self->m_joinStyle;
+}
+
+//  writes the data member Qt::PenJoinStyle QLottieStroke::m_joinStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLottieStroke11m_joinStyle(
+    QLottieStroke *self,
+    Qt::PenJoinStyle value) {
+  self->m_joinStyle = value;
+}
+
+//  reads the data member qreal QLottieStroke::m_miterLimit
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13QLottieStroke12m_miterLimit(QLottieStroke *self) {
+  return self->m_miterLimit;
+}
+
+//  writes the data member qreal QLottieStroke::m_miterLimit
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLottieStroke12m_miterLimit(
+    QLottieStroke *self,
+    qreal value) {
+  self->m_miterLimit = value;
+}
+
+//  reads the data member QList<qreal> QLottieStroke::m_currentDashPattern
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_13QLottieStroke20m_currentDashPattern(
+    QLottieStroke *self) {
+  return &self->m_currentDashPattern;
+}
+
+//  writes the data member QList<qreal> QLottieStroke::m_currentDashPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLottieStroke20m_currentDashPattern(
+    QLottieStroke *self,
+    const QList<double> *value) {
+  self->m_currentDashPattern = *value;
+}
+
+//  reads the data member bool QLottieStroke::m_isDashed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QLottieStroke10m_isDashed(QLottieStroke *self) {
+  return self->m_isDashed;
+}
+
+//  writes the data member bool QLottieStroke::m_isDashed
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLottieStroke10m_isDashed(
+    QLottieStroke *self,
+    bool value) {
+  self->m_isDashed = value;
+}
+
+//  reads the data member bool QLottieStroke::m_isDashPatternAnimated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QLottieStroke23m_isDashPatternAnimated(
+    QLottieStroke *self) {
+  return self->m_isDashPatternAnimated;
+}
+
+//  writes the data member bool QLottieStroke::m_isDashPatternAnimated
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLottieStroke23m_isDashPatternAnimated(
+    QLottieStroke *self,
+    bool value) {
+  self->m_isDashPatternAnimated = value;
+}

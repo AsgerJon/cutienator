@@ -18,3 +18,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22ChartThemeBlueCeruleanD1Ev(ChartThemeBlueCerulean *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ChartThemeBlueCerulean::ChartThemeBlueCerulean(const
+//      ChartThemeBlueCerulean &other)
+extern "C" Q_DECL_EXPORT
+ChartThemeBlueCerulean *ritual_ZN22ChartThemeBlueCeruleanC1ERKS_(
+    const ChartThemeBlueCerulean *other) {
+  return new ChartThemeBlueCerulean(*other);
+}

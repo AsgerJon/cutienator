@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QtSvg
 
 
 class QSvgOffsetProperty(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,10 @@ class QSvgOffsetProperty(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSvgOffsetProperty yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QSvgOffsetProperty yet. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QSvgOffsetProperty that
+  Python can read are attributes, 3 in all: 'distance', 'angle',
+  'rotateType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +83,14 @@ class QSvgOffsetProperty(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgOffsetProperty, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  distance = Field()
+  angle = Field()
+  rotateType = Field()
 
   #  Virtual Variables
 
@@ -81,9 +98,74 @@ class QSvgOffsetProperty(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @distance.GET
+  def _getDistance(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgOffsetProperty::distance'.
+    """
+    #  reads the data member qreal QSvgOffsetProperty::distance
+    return self.uglySide.call('ritual_get_18QSvgOffsetProperty8distance')
+
+  @angle.GET
+  def _getAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgOffsetProperty::angle'.
+    """
+    #  reads the data member qreal QSvgOffsetProperty::angle
+    return self.uglySide.call('ritual_get_18QSvgOffsetProperty5angle')
+
+  @rotateType.GET
+  def _getRotateType(self) -> QtSvg.OffsetRotateType:
+    """
+    Reads Qt's data member 'QtSvg::OffsetRotateType
+    QSvgOffsetProperty::rotateType'.
+    """
+    #  reads the data member QtSvg::OffsetRotateType
+    #      QSvgOffsetProperty::rotateType
+    return QtSvg.OffsetRotateType(self.uglySide.call(
+        'ritual_get_18QSvgOffsetProperty10rotateType',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @distance.SET
+  def _setDistance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgOffsetProperty::distance'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('distance', value, int, float)
+    #  writes the data member qreal QSvgOffsetProperty::distance
+    self.uglySide.call('ritual_set_18QSvgOffsetProperty8distance', value)
+
+  @angle.SET
+  def _setAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgOffsetProperty::angle'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('angle', value, int, float)
+    #  writes the data member qreal QSvgOffsetProperty::angle
+    self.uglySide.call('ritual_set_18QSvgOffsetProperty5angle', value)
+
+  @rotateType.SET
+  def _setRotateType(self, value: QtSvg.OffsetRotateType) -> None:
+    """
+    Writes Qt's data member 'QtSvg::OffsetRotateType
+    QSvgOffsetProperty::rotateType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtSvg.OffsetRotateType):
+      raise TypeException('rotateType', value, QtSvg.OffsetRotateType)
+    #  writes the data member QtSvg::OffsetRotateType
+    #      QSvgOffsetProperty::rotateType
+    self.uglySide.call(
+        'ritual_set_18QSvgOffsetProperty10rotateType', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +175,59 @@ class QSvgOffsetProperty(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSvgOffsetProperty:
+    """
+    Gives a new QSvgOffsetProperty made by Qt's copy constructor: a C++
+    QSvgOffsetProperty of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSvgOffsetProperty(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgOffsetProperty:
+    """As '__copy__': C++ copies a QSvgOffsetProperty whole."""
+    return QSvgOffsetProperty(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSvgOffsetProperty::QSvgOffsetProperty()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgoffsetproperty.html#QSvgOffsetProperty
+    """
+    #  QSvgOffsetProperty::QSvgOffsetProperty()
+    self._noteCreation(QSvgOffsetProperty, lambda: Rituals.call(
+        'ritual_ZN18QSvgOffsetPropertyC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgOffsetProperty) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSvgOffsetProperty::QSvgOffsetProperty(const QSvgOffsetProperty
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgoffsetproperty.html#QSvgOffsetProperty
+
+    Parameters
+    ----------
+
+    other : QSvgOffsetProperty
+      Passed on as a value: Qt reads the C++ QSvgOffsetProperty, which stays
+      Python's own.
+    """
+    #  QSvgOffsetProperty::QSvgOffsetProperty(const QSvgOffsetProperty
+    #      &other)
+    self._noteCreation(QSvgOffsetProperty, lambda: Rituals.call(
+        'ritual_ZN18QSvgOffsetPropertyC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

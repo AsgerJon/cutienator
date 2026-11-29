@@ -6,6 +6,309 @@
   ],
   "sigils": {
     "ritual_ZN9QRhiGles24CapsC1Ev": ["address"],
-    "ritual_ZN9QRhiGles24CapsD1Ev": ["nothing", "address"]
+    "ritual_ZN9QRhiGles24CapsD1Ev": ["nothing", "address"],
+    "ritual_ZN9QRhiGles24CapsC1ERKS0_": ["address", "address"],
+    "ritual_get_9QRhiGles24Caps8ctxMajor": ["int", "address"],
+    "ritual_set_9QRhiGles24Caps8ctxMajor": ["nothing", "address", "int"],
+    "ritual_get_9QRhiGles24Caps8ctxMinor": ["int", "address"],
+    "ritual_set_9QRhiGles24Caps8ctxMinor": ["nothing", "address", "int"],
+    "ritual_get_9QRhiGles24Caps14maxTextureSize": ["int", "address"],
+    "ritual_set_9QRhiGles24Caps14maxTextureSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QRhiGles24Caps14maxDrawBuffers": ["int", "address"],
+    "ritual_set_9QRhiGles24Caps14maxDrawBuffers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QRhiGles24Caps10maxSamples": ["int", "address"],
+    "ritual_set_9QRhiGles24Caps10maxSamples": ["nothing", "address", "int"],
+    "ritual_get_9QRhiGles24Caps19maxTextureArraySize": ["int", "address"],
+    "ritual_set_9QRhiGles24Caps19maxTextureArraySize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QRhiGles24Caps27maxThreadGroupsPerDimension": [
+      "int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps27maxThreadGroupsPerDimension": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QRhiGles24Caps24maxThreadsPerThreadGroup": [
+      "int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps24maxThreadsPerThreadGroup": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QRhiGles24Caps16maxThreadGroupsX": ["int", "address"],
+    "ritual_set_9QRhiGles24Caps16maxThreadGroupsX": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QRhiGles24Caps16maxThreadGroupsY": ["int", "address"],
+    "ritual_set_9QRhiGles24Caps16maxThreadGroupsY": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QRhiGles24Caps16maxThreadGroupsZ": ["int", "address"],
+    "ritual_set_9QRhiGles24Caps16maxThreadGroupsZ": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QRhiGles24Caps17maxUniformVectors": ["int", "address"],
+    "ritual_set_9QRhiGles24Caps17maxUniformVectors": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QRhiGles24Caps15maxVertexInputs": ["int", "address"],
+    "ritual_set_9QRhiGles24Caps15maxVertexInputs": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QRhiGles24Caps16maxVertexOutputs": ["int", "address"],
+    "ritual_set_9QRhiGles24Caps16maxVertexOutputs": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QRhiGles24Caps16msaaRenderBuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps16msaaRenderBuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps19multisampledTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps19multisampledTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps15npotTextureFull": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps15npotTextureFull": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps4gles": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps4gles": ["nothing", "address", "unsigned int"],
+    "ritual_get_9QRhiGles24Caps26fixedIndexPrimitiveRestart": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps26fixedIndexPrimitiveRestart": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps18bgraExternalFormat": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps18bgraExternalFormat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps18bgraInternalFormat": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps18bgraInternalFormat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps8r8Format": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps8r8Format": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps9r16Format": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps9r16Format": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps11r32uiFormat": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps11r32uiFormat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps12floatFormats": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps12floatFormats": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps12rgb10Formats": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps12rgb10Formats": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps12depthTexture": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps12depthTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps18packedDepthStencil": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps18packedDepthStencil": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps31needsDepthStencilCombinedAttach": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps31needsDepthStencilCombinedAttach": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps16srgbWriteControl": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps16srgbWriteControl": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps11coreProfile": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps11coreProfile": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps17vertexArrayObject": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps17vertexArrayObject": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps14uniformBuffers": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps14uniformBuffers": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps16elementIndexUint": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps16elementIndexUint": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps7depth24": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps7depth24": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps11rgba8Format": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps11rgba8Format": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps10instancing": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps10instancing": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps10baseVertex": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps10baseVertex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps7compute": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps7compute": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps18textureCompareMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps18textureCompareMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps10depthClamp": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps10depthClamp": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps15properMapBuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps15properMapBuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps30nonBaseLevelFramebufferTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps30nonBaseLevelFramebufferTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps10texelFetch": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps10texelFetch": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps13intAttributes": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps13intAttributes": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps22screenSpaceDerivatives": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps22screenSpaceDerivatives": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps13programBinary": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps13programBinary": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps9texture3D": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps9texture3D": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps12tessellation": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps12tessellation": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps14geometryShader": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps14geometryShader": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps9texture1D": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps9texture1D": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps18hasDrawBuffersFunc": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps18hasDrawBuffersFunc": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps14halfAttributes": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps14halfAttributes": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps9multiView": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps9multiView": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps10timestamps": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps10timestamps": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps11objectLabel": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps11objectLabel": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps30glesMultisampleRenderToTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps30glesMultisampleRenderToTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps39glesMultiviewMultisampleRenderToTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps39glesMultiviewMultisampleRenderToTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps15unpackRowLength": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps15unpackRowLength": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps23perRenderTargetBlending": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps23perRenderTargetBlending": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps15sampleVariables": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps15sampleVariables": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps12drawIndirect": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps12drawIndirect": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps17drawIndirectMulti": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps17drawIndirectMulti": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps20shaderDrawParameters": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiGles24Caps20shaderDrawParameters": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiGles24Caps14imageLoadStore": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles24Caps14imageLoadStore": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

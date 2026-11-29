@@ -16,11 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from ..QtGui import QTextCharFormat, QTextFrameFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -68,7 +70,13 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
   'addUnselectedGlyphs', 'addGlyphsInRange', 'setSelectionColor',
   'setSelectedTextColor', 'setTextColor', 'setAnchorColor', 'setPosition',
   'setDevicePixelRatio', 'processCurrentLine'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QQuickTextNodeEngine that
+  Python can read are attributes, 15 in all: 'm_selectionColor',
+  'm_textColor', 'm_backgroundColor', 'm_decorationColor',
+  'm_selectedTextColor', 'm_anchorColor', 'm_position', 'm_underlineStyle',
+  'm_currentLine', 'm_currentTextDirection', 'm_selectionRects',
+  'm_processedNodes', 'm_devicePixelRatio', 'm_hasSelection',
+  'm_hasContents'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,7 +103,7 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 27 functions Qt declares: 1 Qt's library has no name for it, and
+  2 of the 28 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'QQuickTextNodeEngine.
 
@@ -162,7 +170,12 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QQuickTextNodeEngine::BinaryTreeNode yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickTextNodeEngine::BinaryTreeNode that Python can read are attributes,
+    12 in all: 'glyphRun', 'boundingRect', 'clipNode', 'underlineStyle',
+    'color', 'backgroundColor', 'decorationColor', 'position', 'image',
+    'ascent', 'leftChildIndex', 'rightChildIndex'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -203,6 +216,13 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     - Qt's 'QQuickTextNodeEngine::BinaryTreeNode::~BinaryTreeNode()': the
       destructor: Python removes its C++ QQuickTextNodeEngine::BinaryTreeNode
       by it, and has no other use for it.
+    - Qt's 'reads the data member SelectionState
+      QQuickTextNodeEngine::BinaryTreeNode::selectionState': gives the enum
+      'QQuickTextNodeEngine::SelectionState', whose class cannot be named
+      here.
+    - Qt's 'reads the data member Decorations
+      QQuickTextNodeEngine::BinaryTreeNode::decorations': gives the enum
+      'QQuickTextNodeEngine::Decoration', whose class cannot be named here.
 
     What to expect
     --------------
@@ -245,6 +265,24 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickTextNodeEngine::BinaryTreeNode, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    glyphRun = Field()
+    boundingRect = Field()
+    clipNode = Field()
+    underlineStyle = Field()
+    color = Field()
+    backgroundColor = Field()
+    decorationColor = Field()
+    position = Field()
+    image = Field()
+    ascent = Field()
+    leftChildIndex = Field()
+    rightChildIndex = Field()
 
     #  Virtual Variables
 
@@ -252,9 +290,404 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @glyphRun.GET
+    def _getGlyphRun(self) -> QGlyphRun:
+      """
+      Reads Qt's data member 'QGlyphRun
+      QQuickTextNodeEngine::BinaryTreeNode::glyphRun' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickTextNodeEngine::BinaryTreeNode. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QGlyphRun
+      #      QQuickTextNodeEngine::BinaryTreeNode::glyphRun
+      address = self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14BinaryTreeNode8glyphRun',
+      )
+      from ..QtGui import QGlyphRun
+      return QGlyphRun._cuteInside(address, self)
+
+    @boundingRect.GET
+    def _getBoundingRect(self) -> QRectF:
+      """
+      Reads Qt's data member 'QRectF
+      QQuickTextNodeEngine::BinaryTreeNode::boundingRect' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuickTextNodeEngine::BinaryTreeNode. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QRectF
+      #      QQuickTextNodeEngine::BinaryTreeNode::boundingRect
+      address = self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14BinaryTreeNode12boundingRect',
+      )
+      from ..QtCore import QRectF
+      return QRectF._cuteInside(address, self)
+
+    @clipNode.GET
+    def _getClipNode(self) -> Optional[QQuickDefaultClipNode]:
+      """
+      Reads Qt's data member 'QQuickDefaultClipNode *
+      QQuickTextNodeEngine::BinaryTreeNode::clipNode'.
+      """
+      #  reads the data member QQuickDefaultClipNode *
+      #      QQuickTextNodeEngine::BinaryTreeNode::clipNode
+      address = self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14BinaryTreeNode8clipNode',
+      )
+      from . import QQuickDefaultClipNode
+      return QQuickDefaultClipNode._cuteAt(address)
+
+    @underlineStyle.GET
+    def _getUnderlineStyle(self) -> QTextCharFormat.UnderlineStyle:
+      """
+      Reads Qt's data member 'QTextCharFormat::UnderlineStyle
+      QQuickTextNodeEngine::BinaryTreeNode::underlineStyle'.
+      """
+      #  reads the data member QTextCharFormat::UnderlineStyle
+      #      QQuickTextNodeEngine::BinaryTreeNode::underlineStyle
+      return QTextCharFormat.UnderlineStyle(self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14BinaryTreeNode14underlineStyl'
+          'e',
+      ))
+
+    @color.GET
+    def _getColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      QQuickTextNodeEngine::BinaryTreeNode::color' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickTextNodeEngine::BinaryTreeNode. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QColor
+      #      QQuickTextNodeEngine::BinaryTreeNode::color
+      address = self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14BinaryTreeNode5color',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @backgroundColor.GET
+    def _getBackgroundColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      QQuickTextNodeEngine::BinaryTreeNode::backgroundColor' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QQuickTextNodeEngine::BinaryTreeNode. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QColor
+      #      QQuickTextNodeEngine::BinaryTreeNode::backgroundColor
+      address = self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14BinaryTreeNode15backgroundCol'
+          'or',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @decorationColor.GET
+    def _getDecorationColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      QQuickTextNodeEngine::BinaryTreeNode::decorationColor' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QQuickTextNodeEngine::BinaryTreeNode. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QColor
+      #      QQuickTextNodeEngine::BinaryTreeNode::decorationColor
+      address = self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14BinaryTreeNode15decorationCol'
+          'or',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @position.GET
+    def _getPosition(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF
+      QQuickTextNodeEngine::BinaryTreeNode::position' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickTextNodeEngine::BinaryTreeNode. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QPointF
+      #      QQuickTextNodeEngine::BinaryTreeNode::position
+      address = self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14BinaryTreeNode8position',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @image.GET
+    def _getImage(self) -> QImage:
+      """
+      Reads Qt's data member 'QImage
+      QQuickTextNodeEngine::BinaryTreeNode::image' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickTextNodeEngine::BinaryTreeNode. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QImage
+      #      QQuickTextNodeEngine::BinaryTreeNode::image
+      address = self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14BinaryTreeNode5image',
+      )
+      from ..QtGui import QImage
+      return QImage._cuteInside(address, self)
+
+    @ascent.GET
+    def _getAscent(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickTextNodeEngine::BinaryTreeNode::ascent'.
+      """
+      #  reads the data member qreal
+      #      QQuickTextNodeEngine::BinaryTreeNode::ascent
+      return self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14BinaryTreeNode6ascent',
+      )
+
+    @leftChildIndex.GET
+    def _getLeftChildIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickTextNodeEngine::BinaryTreeNode::leftChildIndex'.
+      """
+      #  reads the data member int
+      #      QQuickTextNodeEngine::BinaryTreeNode::leftChildIndex
+      return self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14BinaryTreeNode14leftChildInde'
+          'x',
+      )
+
+    @rightChildIndex.GET
+    def _getRightChildIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickTextNodeEngine::BinaryTreeNode::rightChildIndex'.
+      """
+      #  reads the data member int
+      #      QQuickTextNodeEngine::BinaryTreeNode::rightChildIndex
+      return self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine14BinaryTreeNode15rightChildInd'
+          'ex',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @glyphRun.SET
+    def _setGlyphRun(self, value: QGlyphRun) -> None:
+      """
+      Writes Qt's data member 'QGlyphRun
+      QQuickTextNodeEngine::BinaryTreeNode::glyphRun'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QGlyphRun
+      if not isinstance(value, QGlyphRun):
+        raise TypeException('glyphRun', value, QGlyphRun)
+      #  writes the data member QGlyphRun
+      #      QQuickTextNodeEngine::BinaryTreeNode::glyphRun
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14BinaryTreeNode8glyphRun',
+          self._valueOf(value),
+      )
+
+    @boundingRect.SET
+    def _setBoundingRect(self, value: QRectF) -> None:
+      """
+      Writes Qt's data member 'QRectF
+      QQuickTextNodeEngine::BinaryTreeNode::boundingRect'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRectF
+      if not isinstance(value, QRectF):
+        raise TypeException('boundingRect', value, QRectF)
+      #  writes the data member QRectF
+      #      QQuickTextNodeEngine::BinaryTreeNode::boundingRect
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14BinaryTreeNode12boundingRect',
+          self._valueOf(value),
+      )
+
+    @clipNode.SET
+    def _setClipNode(self, value: QQuickDefaultClipNode) -> None:
+      """
+      Writes Qt's data member 'QQuickDefaultClipNode *
+      QQuickTextNodeEngine::BinaryTreeNode::clipNode'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQuickDefaultClipNode
+      if not isinstance(value, (QQuickDefaultClipNode, NoneType)):
+        raise TypeException(
+            'clipNode', value, QQuickDefaultClipNode, NoneType)
+      #  writes the data member QQuickDefaultClipNode *
+      #      QQuickTextNodeEngine::BinaryTreeNode::clipNode
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14BinaryTreeNode8clipNode',
+          self._addressOf(value),
+      )
+
+    @underlineStyle.SET
+    def _setUnderlineStyle(
+        self,
+        value: QTextCharFormat.UnderlineStyle,
+    ) -> None:
+      """
+      Writes Qt's data member 'QTextCharFormat::UnderlineStyle
+      QQuickTextNodeEngine::BinaryTreeNode::underlineStyle'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QTextCharFormat.UnderlineStyle):
+        raise TypeException(
+            'underlineStyle', value, QTextCharFormat.UnderlineStyle)
+      #  writes the data member QTextCharFormat::UnderlineStyle
+      #      QQuickTextNodeEngine::BinaryTreeNode::underlineStyle
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14BinaryTreeNode14underlineStyl'
+          'e',
+          value.value,
+      )
+
+    @color.SET
+    def _setColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      QQuickTextNodeEngine::BinaryTreeNode::color'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('color', value, QColor)
+      #  writes the data member QColor
+      #      QQuickTextNodeEngine::BinaryTreeNode::color
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14BinaryTreeNode5color',
+          self._valueOf(value),
+      )
+
+    @backgroundColor.SET
+    def _setBackgroundColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      QQuickTextNodeEngine::BinaryTreeNode::backgroundColor'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('backgroundColor', value, QColor)
+      #  writes the data member QColor
+      #      QQuickTextNodeEngine::BinaryTreeNode::backgroundColor
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14BinaryTreeNode15backgroundCol'
+          'or',
+          self._valueOf(value),
+      )
+
+    @decorationColor.SET
+    def _setDecorationColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      QQuickTextNodeEngine::BinaryTreeNode::decorationColor'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('decorationColor', value, QColor)
+      #  writes the data member QColor
+      #      QQuickTextNodeEngine::BinaryTreeNode::decorationColor
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14BinaryTreeNode15decorationCol'
+          'or',
+          self._valueOf(value),
+      )
+
+    @position.SET
+    def _setPosition(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QQuickTextNodeEngine::BinaryTreeNode::position'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('position', value, QPointF)
+      #  writes the data member QPointF
+      #      QQuickTextNodeEngine::BinaryTreeNode::position
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14BinaryTreeNode8position',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @image.SET
+    def _setImage(self, value: QImage) -> None:
+      """
+      Writes Qt's data member 'QImage
+      QQuickTextNodeEngine::BinaryTreeNode::image'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QImage
+      if not isinstance(value, QImage):
+        raise TypeException('image', value, QImage)
+      #  writes the data member QImage
+      #      QQuickTextNodeEngine::BinaryTreeNode::image
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14BinaryTreeNode5image',
+          self._valueOf(value),
+      )
+
+    @ascent.SET
+    def _setAscent(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickTextNodeEngine::BinaryTreeNode::ascent'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('ascent', value, int, float)
+      #  writes the data member qreal
+      #      QQuickTextNodeEngine::BinaryTreeNode::ascent
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14BinaryTreeNode6ascent', value,
+      )
+
+    @leftChildIndex.SET
+    def _setLeftChildIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickTextNodeEngine::BinaryTreeNode::leftChildIndex'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('leftChildIndex', value, int)
+      #  writes the data member int
+      #      QQuickTextNodeEngine::BinaryTreeNode::leftChildIndex
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14BinaryTreeNode14leftChildInde'
+          'x',
+          value,
+      )
+
+    @rightChildIndex.SET
+    def _setRightChildIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickTextNodeEngine::BinaryTreeNode::rightChildIndex'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('rightChildIndex', value, int)
+      #  writes the data member int
+      #      QQuickTextNodeEngine::BinaryTreeNode::rightChildIndex
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine14BinaryTreeNode15rightChildInd'
+          'ex',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,6 +696,18 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> BinaryTreeNode:
+      """
+      Gives a new QQuickTextNodeEngine::BinaryTreeNode made by Qt's copy
+      constructor: a C++ QQuickTextNodeEngine::BinaryTreeNode of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuickTextNodeEngine.BinaryTreeNode(self)
+
+    def __deepcopy__(self, memo: dict) -> BinaryTreeNode:
+      """As '__copy__': C++ copies a QQuickTextNodeEngine::BinaryTreeNode whole."""
+      return QQuickTextNodeEngine.BinaryTreeNode(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,6 +727,32 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQuickTextNodeEngine.BinaryTreeNode, lambda: Rituals.call(
               'ritual_ZN20QQuickTextNodeEngine14BinaryTreeNodeC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickTextNodeEngine.BinaryTreeNode) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTextNodeEngine::BinaryTreeNode::BinaryTreeNode(const
+      QQuickTextNodeEngine::BinaryTreeNode &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktextnodeengine-binarytreenode.html
+
+      Parameters
+      ----------
+
+      other : QQuickTextNodeEngine.BinaryTreeNode
+        Passed on as a value: Qt reads the C++
+        QQuickTextNodeEngine::BinaryTreeNode, which stays Python's own.
+      """
+      #  QQuickTextNodeEngine::BinaryTreeNode::BinaryTreeNode(const
+      #      QQuickTextNodeEngine::BinaryTreeNode &other)
+      self._noteCreation(
+          QQuickTextNodeEngine.BinaryTreeNode, lambda: Rituals.call(
+              'ritual_ZN20QQuickTextNodeEngine14BinaryTreeNodeC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,6 +837,19 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
           "'QVarLengthArray<QQuickTextNodeEngine::BinaryTreeNode, 16>', "
           "which has no cute class yet.")
 
+  #  Qt's 'QList<QQuickTextNodeEngine::BinaryTreeNode>': the list of
+  #  QQuickTextNodeEngine::BinaryTreeNode, which 'QList[BinaryTreeNode]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QQuickTextNodeEngine::BinaryTreeNode.
+  QList.createKind(
+      BinaryTreeNode, 'value',
+      make='ritual_list_make_QQuickTextNodeEngine__BinaryTreeNode',
+      add='ritual_list_add_QQuickTextNodeEngine__BinaryTreeNode',
+      size='ritual_list_size_QQuickTextNodeEngine__BinaryTreeNode',
+      at='ritual_list_at_QQuickTextNodeEngine__BinaryTreeNode',
+      drop='ritual_list_drop_QQuickTextNodeEngine__BinaryTreeNode',
+  )
+
   class BinaryTreeNodeKey(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QQuickTextNodeEngine::BinaryTreeNodeKey: a plain
@@ -381,9 +865,11 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QQuickTextNodeEngine::BinaryTreeNodeKey that has a
-    ritual and that Python can call so far, 1 name in all: '__eq__'. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    ritual and that Python can call so far, 1 name in all: '__eq__'. It can
+    be made from Python, in 1 way; see '__init__'. The data members of Qt's
+    QQuickTextNodeEngine::BinaryTreeNodeKey that Python can read are
+    attributes, 4 in all: 'fontEngine', 'clipNode', 'color',
+    'selectionState'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -410,9 +896,6 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     - A function giving a QQuickTextNodeEngine::BinaryTreeNodeKey back gives
       a copy the ritual made for Python, in a new cute
       QQuickTextNodeEngine::BinaryTreeNodeKey.
-    - Each name of Qt's QQuickTextNodeEngine::BinaryTreeNodeKey that has no
-      cute function yet, '__init__', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -439,6 +922,16 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickTextNodeEngine::BinaryTreeNodeKey, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    fontEngine = Field()
+    clipNode = Field()
+    color = Field()
+    selectionState = Field()
 
     #  Virtual Variables
 
@@ -446,9 +939,130 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @fontEngine.GET
+    def _getFontEngine(self) -> Optional[QFontEngine]:
+      """
+      Reads Qt's data member 'QFontEngine *
+      QQuickTextNodeEngine::BinaryTreeNodeKey::fontEngine'.
+      """
+      #  reads the data member QFontEngine *
+      #      QQuickTextNodeEngine::BinaryTreeNodeKey::fontEngine
+      address = self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine17BinaryTreeNodeKey10fontEngine',
+      )
+      from ..QtGui import QFontEngine
+      return QFontEngine._cuteAt(address)
+
+    @clipNode.GET
+    def _getClipNode(self) -> Optional[QQuickDefaultClipNode]:
+      """
+      Reads Qt's data member 'QQuickDefaultClipNode *
+      QQuickTextNodeEngine::BinaryTreeNodeKey::clipNode'.
+      """
+      #  reads the data member QQuickDefaultClipNode *
+      #      QQuickTextNodeEngine::BinaryTreeNodeKey::clipNode
+      address = self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine17BinaryTreeNodeKey8clipNode',
+      )
+      from . import QQuickDefaultClipNode
+      return QQuickDefaultClipNode._cuteAt(address)
+
+    @color.GET
+    def _getColor(self) -> int:
+      """
+      Reads Qt's data member 'QRgb
+      QQuickTextNodeEngine::BinaryTreeNodeKey::color'.
+      """
+      #  reads the data member QRgb
+      #      QQuickTextNodeEngine::BinaryTreeNodeKey::color
+      return self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine17BinaryTreeNodeKey5color',
+      )
+
+    @selectionState.GET
+    def _getSelectionState(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuickTextNodeEngine::BinaryTreeNodeKey::selectionState'.
+      """
+      #  reads the data member int
+      #      QQuickTextNodeEngine::BinaryTreeNodeKey::selectionState
+      return self.uglySide.call(
+          'ritual_get_20QQuickTextNodeEngine17BinaryTreeNodeKey14selectionS'
+          'tate',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @fontEngine.SET
+    def _setFontEngine(self, value: QFontEngine) -> None:
+      """
+      Writes Qt's data member 'QFontEngine *
+      QQuickTextNodeEngine::BinaryTreeNodeKey::fontEngine'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QFontEngine
+      if not isinstance(value, (QFontEngine, NoneType)):
+        raise TypeException('fontEngine', value, QFontEngine, NoneType)
+      #  writes the data member QFontEngine *
+      #      QQuickTextNodeEngine::BinaryTreeNodeKey::fontEngine
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine17BinaryTreeNodeKey10fontEngine',
+          self._addressOf(value),
+      )
+
+    @clipNode.SET
+    def _setClipNode(self, value: QQuickDefaultClipNode) -> None:
+      """
+      Writes Qt's data member 'QQuickDefaultClipNode *
+      QQuickTextNodeEngine::BinaryTreeNodeKey::clipNode'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QQuickDefaultClipNode
+      if not isinstance(value, (QQuickDefaultClipNode, NoneType)):
+        raise TypeException(
+            'clipNode', value, QQuickDefaultClipNode, NoneType)
+      #  writes the data member QQuickDefaultClipNode *
+      #      QQuickTextNodeEngine::BinaryTreeNodeKey::clipNode
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine17BinaryTreeNodeKey8clipNode',
+          self._addressOf(value),
+      )
+
+    @color.SET
+    def _setColor(self, value: int) -> None:
+      """
+      Writes Qt's data member 'QRgb
+      QQuickTextNodeEngine::BinaryTreeNodeKey::color'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('color', value, int)
+      #  writes the data member QRgb
+      #      QQuickTextNodeEngine::BinaryTreeNodeKey::color
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine17BinaryTreeNodeKey5color',
+          value,
+      )
+
+    @selectionState.SET
+    def _setSelectionState(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuickTextNodeEngine::BinaryTreeNodeKey::selectionState'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('selectionState', value, int)
+      #  writes the data member int
+      #      QQuickTextNodeEngine::BinaryTreeNodeKey::selectionState
+      self.uglySide.call(
+          'ritual_set_20QQuickTextNodeEngine17BinaryTreeNodeKey14selectionS'
+          'tate',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,6 +1071,18 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> BinaryTreeNodeKey:
+      """
+      Gives a new QQuickTextNodeEngine::BinaryTreeNodeKey made by Qt's copy
+      constructor: a C++ QQuickTextNodeEngine::BinaryTreeNodeKey of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuickTextNodeEngine.BinaryTreeNodeKey(self)
+
+    def __deepcopy__(self, memo: dict) -> BinaryTreeNodeKey:
+      """As '__copy__': C++ copies a QQuickTextNodeEngine::BinaryTreeNodeKey whole."""
+      return QQuickTextNodeEngine.BinaryTreeNodeKey(self)
 
     @overload(THIS)
     def __eq__(
@@ -498,21 +1124,34 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuickTextNodeEngine.BinaryTreeNodeKey,
+    ) -> None:
       """
-      Qt's 'QQuickTextNodeEngine::BinaryTreeNodeKey::BinaryTreeNodeKey(
-      BinaryTreeNode *node)': names 'QQuickTextNodeEngine::BinaryTreeNode',
-      which stands beside this class inside 'QQuickTextNodeEngine' and cannot
-      be named from here.
+      Notes what was given, for Qt's
+      'QQuickTextNodeEngine::BinaryTreeNodeKey::BinaryTreeNodeKey(const
+      QQuickTextNodeEngine::BinaryTreeNodeKey &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktextnodeengine-binarytreenodekey.html
+
+      Parameters
+      ----------
+
+      other : QQuickTextNodeEngine.BinaryTreeNodeKey
+        Passed on as a value: Qt reads the C++
+        QQuickTextNodeEngine::BinaryTreeNodeKey, which stays Python's own.
       """
-      raise NotImplementedError(
-          "'QQuickTextNodeEngine.BinaryTreeNodeKey.__init__' has no cute "
-          "function yet. Qt's "
-          "'QQuickTextNodeEngine::BinaryTreeNodeKey::BinaryTreeNodeKey(Binar"
-          "yTreeNode *node)': names 'QQuickTextNodeEngine::BinaryTreeNode', "
-          "which stands beside this class inside 'QQuickTextNodeEngine' and "
-          "cannot be named from here.")
+      #  QQuickTextNodeEngine::BinaryTreeNodeKey::BinaryTreeNodeKey(const
+      #      QQuickTextNodeEngine::BinaryTreeNodeKey &other)
+      self._noteCreation(
+          QQuickTextNodeEngine.BinaryTreeNodeKey, lambda: Rituals.call(
+              'ritual_ZN20QQuickTextNodeEngine17BinaryTreeNodeKeyC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -556,12 +1195,237 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTextNodeEngine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_selectionColor = Field()
+  m_textColor = Field()
+  m_backgroundColor = Field()
+  m_decorationColor = Field()
+  m_selectedTextColor = Field()
+  m_anchorColor = Field()
+  m_position = Field()
+  m_underlineStyle = Field()
+  m_currentLine = Field()
+  m_currentTextDirection = Field()
+  m_selectionRects = Field()
+  m_processedNodes = Field()
+  m_devicePixelRatio = Field()
+  m_hasSelection = Field()
+  m_hasContents = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectionColor.GET
+  def _getM_selectionColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickTextNodeEngine::m_selectionColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextNodeEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QQuickTextNodeEngine::m_selectionColor
+    address = self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine16m_selectionColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_textColor.GET
+  def _getM_textColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickTextNodeEngine::m_textColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextNodeEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QQuickTextNodeEngine::m_textColor
+    address = self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine11m_textColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_backgroundColor.GET
+  def _getM_backgroundColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickTextNodeEngine::m_backgroundColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextNodeEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QQuickTextNodeEngine::m_backgroundColor
+    address = self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine17m_backgroundColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_decorationColor.GET
+  def _getM_decorationColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickTextNodeEngine::m_decorationColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextNodeEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QQuickTextNodeEngine::m_decorationColor
+    address = self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine17m_decorationColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_selectedTextColor.GET
+  def _getM_selectedTextColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickTextNodeEngine::m_selectedTextColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextNodeEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QQuickTextNodeEngine::m_selectedTextColor
+    address = self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine19m_selectedTextColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_anchorColor.GET
+  def _getM_anchorColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickTextNodeEngine::m_anchorColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextNodeEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QQuickTextNodeEngine::m_anchorColor
+    address = self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine13m_anchorColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_position.GET
+  def _getM_position(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickTextNodeEngine::m_position' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextNodeEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuickTextNodeEngine::m_position
+    address = self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine10m_position',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_underlineStyle.GET
+  def _getM_underlineStyle(self) -> QTextCharFormat.UnderlineStyle:
+    """
+    Reads Qt's data member 'QTextCharFormat::UnderlineStyle
+    QQuickTextNodeEngine::m_underlineStyle'.
+    """
+    #  reads the data member QTextCharFormat::UnderlineStyle
+    #      QQuickTextNodeEngine::m_underlineStyle
+    return QTextCharFormat.UnderlineStyle(self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine16m_underlineStyle',
+    ))
+
+  @m_currentLine.GET
+  def _getM_currentLine(self) -> QTextLine:
+    """
+    Reads Qt's data member 'QTextLine QQuickTextNodeEngine::m_currentLine' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextNodeEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QTextLine QQuickTextNodeEngine::m_currentLine
+    address = self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine13m_currentLine',
+    )
+    from ..QtGui import QTextLine
+    return QTextLine._cuteInside(address, self)
+
+  @m_currentTextDirection.GET
+  def _getM_currentTextDirection(self) -> Qt.LayoutDirection:
+    """
+    Reads Qt's data member 'Qt::LayoutDirection
+    QQuickTextNodeEngine::m_currentTextDirection'.
+    """
+    #  reads the data member Qt::LayoutDirection
+    #      QQuickTextNodeEngine::m_currentTextDirection
+    return Qt.LayoutDirection(self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine22m_currentTextDirection',
+    ))
+
+  @m_selectionRects.GET
+  def _getM_selectionRects(self) -> QList[QRectF]:
+    """
+    Reads Qt's data member 'QList<QRectF>
+    QQuickTextNodeEngine::m_selectionRects' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickTextNodeEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QRectF>
+    #      QQuickTextNodeEngine::m_selectionRects
+    address = self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine16m_selectionRects',
+    )
+    from ..QtCore import QRectF
+    return QList[QRectF]._cuteInside(address, self)
+
+  @m_processedNodes.GET
+  def _getM_processedNodes(self) -> QList[BinaryTreeNode]:
+    """
+    Reads Qt's data member 'QList<QQuickTextNodeEngine::BinaryTreeNode>
+    QQuickTextNodeEngine::m_processedNodes' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickTextNodeEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<BinaryTreeNode>
+    #      QQuickTextNodeEngine::m_processedNodes
+    address = self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine16m_processedNodes',
+    )
+    return QList[QQuickTextNodeEngine.BinaryTreeNode]._cuteInside(address, self)
+
+  @m_devicePixelRatio.GET
+  def _getM_devicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTextNodeEngine::m_devicePixelRatio'.
+    """
+    #  reads the data member qreal QQuickTextNodeEngine::m_devicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine18m_devicePixelRatio',
+    )
+
+  @m_hasSelection.GET
+  def _getM_hasSelection(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextNodeEngine::m_hasSelection'.
+    """
+    #  reads the data member bool QQuickTextNodeEngine::m_hasSelection
+    return self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine14m_hasSelection',
+    )
+
+  @m_hasContents.GET
+  def _getM_hasContents(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextNodeEngine::m_hasContents'.
+    """
+    #  reads the data member bool QQuickTextNodeEngine::m_hasContents
+    return self.uglySide.call(
+        'ritual_get_20QQuickTextNodeEngine13m_hasContents',
+    )
 
   def hasContents(self) -> bool:
     """
@@ -598,6 +1462,241 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectionColor.SET
+  def _setM_selectionColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickTextNodeEngine::m_selectionColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_selectionColor', value, QColor)
+    #  writes the data member QColor QQuickTextNodeEngine::m_selectionColor
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine16m_selectionColor',
+        self._valueOf(value),
+    )
+
+  @m_textColor.SET
+  def _setM_textColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickTextNodeEngine::m_textColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_textColor', value, QColor)
+    #  writes the data member QColor QQuickTextNodeEngine::m_textColor
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine11m_textColor',
+        self._valueOf(value),
+    )
+
+  @m_backgroundColor.SET
+  def _setM_backgroundColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickTextNodeEngine::m_backgroundColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_backgroundColor', value, QColor)
+    #  writes the data member QColor QQuickTextNodeEngine::m_backgroundColor
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine17m_backgroundColor',
+        self._valueOf(value),
+    )
+
+  @m_decorationColor.SET
+  def _setM_decorationColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickTextNodeEngine::m_decorationColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_decorationColor', value, QColor)
+    #  writes the data member QColor QQuickTextNodeEngine::m_decorationColor
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine17m_decorationColor',
+        self._valueOf(value),
+    )
+
+  @m_selectedTextColor.SET
+  def _setM_selectedTextColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QQuickTextNodeEngine::m_selectedTextColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_selectedTextColor', value, QColor)
+    #  writes the data member QColor
+    #      QQuickTextNodeEngine::m_selectedTextColor
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine19m_selectedTextColor',
+        self._valueOf(value),
+    )
+
+  @m_anchorColor.SET
+  def _setM_anchorColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickTextNodeEngine::m_anchorColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_anchorColor', value, QColor)
+    #  writes the data member QColor QQuickTextNodeEngine::m_anchorColor
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine13m_anchorColor',
+        self._valueOf(value),
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickTextNodeEngine::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_position', value, QPointF)
+    #  writes the data member QPointF QQuickTextNodeEngine::m_position
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine10m_position',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_underlineStyle.SET
+  def _setM_underlineStyle(
+      self,
+      value: QTextCharFormat.UnderlineStyle,
+  ) -> None:
+    """
+    Writes Qt's data member 'QTextCharFormat::UnderlineStyle
+    QQuickTextNodeEngine::m_underlineStyle'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QTextCharFormat.UnderlineStyle):
+      raise TypeException(
+          'm_underlineStyle', value, QTextCharFormat.UnderlineStyle)
+    #  writes the data member QTextCharFormat::UnderlineStyle
+    #      QQuickTextNodeEngine::m_underlineStyle
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine16m_underlineStyle', value.value,
+    )
+
+  @m_currentLine.SET
+  def _setM_currentLine(self, value: QTextLine) -> None:
+    """
+    Writes Qt's data member 'QTextLine QQuickTextNodeEngine::m_currentLine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTextLine
+    if not isinstance(value, QTextLine):
+      raise TypeException('m_currentLine', value, QTextLine)
+    #  writes the data member QTextLine QQuickTextNodeEngine::m_currentLine
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine13m_currentLine',
+        self._valueOf(value),
+    )
+
+  @m_currentTextDirection.SET
+  def _setM_currentTextDirection(self, value: Qt.LayoutDirection) -> None:
+    """
+    Writes Qt's data member 'Qt::LayoutDirection
+    QQuickTextNodeEngine::m_currentTextDirection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.LayoutDirection):
+      raise TypeException(
+          'm_currentTextDirection', value, Qt.LayoutDirection)
+    #  writes the data member Qt::LayoutDirection
+    #      QQuickTextNodeEngine::m_currentTextDirection
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine22m_currentTextDirection',
+        value.value,
+    )
+
+  @m_selectionRects.SET
+  def _setM_selectionRects(self, value: QList[QRectF]) -> None:
+    """
+    Writes Qt's data member 'QList<QRectF>
+    QQuickTextNodeEngine::m_selectionRects'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if isinstance(value, (list, tuple)):
+      value = QList[QRectF](value)
+    if not isinstance(value, QList[QRectF]):
+      raise TypeException('m_selectionRects', value, QList[QRectF])
+    #  writes the data member QList<QRectF>
+    #      QQuickTextNodeEngine::m_selectionRects
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine16m_selectionRects',
+        self._valueOf(value),
+    )
+
+  @m_processedNodes.SET
+  def _setM_processedNodes(self, value: QList[BinaryTreeNode]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickTextNodeEngine::BinaryTreeNode>
+    QQuickTextNodeEngine::m_processedNodes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickTextNodeEngine.BinaryTreeNode](value)
+    if not isinstance(value, QList[QQuickTextNodeEngine.BinaryTreeNode]):
+      raise TypeException(
+          'm_processedNodes', value, QList[QQuickTextNodeEngine.BinaryTreeNode])
+    #  writes the data member QList<BinaryTreeNode>
+    #      QQuickTextNodeEngine::m_processedNodes
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine16m_processedNodes',
+        self._valueOf(value),
+    )
+
+  @m_devicePixelRatio.SET
+  def _setM_devicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTextNodeEngine::m_devicePixelRatio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_devicePixelRatio', value, int, float)
+    #  writes the data member qreal QQuickTextNodeEngine::m_devicePixelRatio
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine18m_devicePixelRatio', value,
+    )
+
+  @m_hasSelection.SET
+  def _setM_hasSelection(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextNodeEngine::m_hasSelection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasSelection', value, bool)
+    #  writes the data member bool QQuickTextNodeEngine::m_hasSelection
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine14m_hasSelection', value,
+    )
+
+  @m_hasContents.SET
+  def _setM_hasContents(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextNodeEngine::m_hasContents'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasContents', value, bool)
+    #  writes the data member bool QQuickTextNodeEngine::m_hasContents
+    self.uglySide.call(
+        'ritual_set_20QQuickTextNodeEngine13m_hasContents', value,
+    )
 
   @overload(QTextLine)
   def setCurrentLine(self, currentLine: QTextLine) -> None:
@@ -788,6 +1887,18 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickTextNodeEngine:
+    """
+    Gives a new QQuickTextNodeEngine made by Qt's copy constructor: a C++
+    QQuickTextNodeEngine of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickTextNodeEngine(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickTextNodeEngine:
+    """As '__copy__': C++ copies a QQuickTextNodeEngine whole."""
+    return QQuickTextNodeEngine(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -805,6 +1916,29 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     #  QQuickTextNodeEngine::QQuickTextNodeEngine()
     self._noteCreation(QQuickTextNodeEngine, lambda: Rituals.call(
         'ritual_ZN20QQuickTextNodeEngineC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickTextNodeEngine) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTextNodeEngine::QQuickTextNodeEngine(const QQuickTextNodeEngine
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktextnodeengine.html#QQuickTextNodeEngine
+
+    Parameters
+    ----------
+
+    other : QQuickTextNodeEngine
+      Passed on as a value: Qt reads the C++ QQuickTextNodeEngine, which
+      stays Python's own.
+    """
+    #  QQuickTextNodeEngine::QQuickTextNodeEngine(const QQuickTextNodeEngine
+    #      &other)
+    self._noteCreation(QQuickTextNodeEngine, lambda: Rituals.call(
+        'ritual_ZN20QQuickTextNodeEngineC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

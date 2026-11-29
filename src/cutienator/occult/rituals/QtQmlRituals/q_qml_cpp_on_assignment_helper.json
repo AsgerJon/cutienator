@@ -11,6 +11,8 @@
     "ritual_ZN25QQmlCppOnAssignmentHelper3setEP23QQmlPropertyValueSourceRK12QQmlProperty": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN25QQmlCppOnAssignmentHelperD1Ev": ["nothing", "address"]
+    "ritual_ZN25QQmlCppOnAssignmentHelperD1Ev": ["nothing", "address"],
+    "ritual_ZN25QQmlCppOnAssignmentHelperC1Ev": ["address"],
+    "ritual_ZN25QQmlCppOnAssignmentHelperC1ERKS_": ["address", "address"]
   }
 }

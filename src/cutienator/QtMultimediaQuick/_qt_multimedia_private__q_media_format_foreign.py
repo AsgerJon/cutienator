@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QMediaFormatForeign(CuteMixin, metaclass=MetaCute):
@@ -32,9 +36,8 @@ class QMediaFormatForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtMultimediaPrivate::QMediaFormatForeign yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QtMultimediaPrivate::QMediaFormatForeign yet. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +53,7 @@ class QMediaFormatForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -110,9 +113,61 @@ class QMediaFormatForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMediaFormatForeign:
+    """
+    Gives a new QtMultimediaPrivate::QMediaFormatForeign made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::QMediaFormatForeign of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QMediaFormatForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QMediaFormatForeign:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::QMediaFormatForeign whole."""
+    return QMediaFormatForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QMediaFormatForeign::QMediaFormatForeign()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qmediaformatforeign.html
+    """
+    #  QtMultimediaPrivate::QMediaFormatForeign::QMediaFormatForeign()
+    self._noteCreation(QMediaFormatForeign, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate19QMediaFormatForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMediaFormatForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QMediaFormatForeign::QMediaFormatForeign(const
+    QtMultimediaPrivate::QMediaFormatForeign &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qmediaformatforeign.html
+
+    Parameters
+    ----------
+
+    other : QMediaFormatForeign
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::QMediaFormatForeign, which stays Python's own.
+    """
+    #  QtMultimediaPrivate::QMediaFormatForeign::QMediaFormatForeign(const
+    #      QtMultimediaPrivate::QMediaFormatForeign &other)
+    self._noteCreation(QMediaFormatForeign, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate19QMediaFormatForeignC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

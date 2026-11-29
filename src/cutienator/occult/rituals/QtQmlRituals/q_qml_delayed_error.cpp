@@ -163,3 +163,58 @@ void ritual_ZN16QQmlDelayedError24catchJavaScriptExceptionEPN3QV415ExecutionEngi
     QV4::ExecutionEngine *engine) {
   self->catchJavaScriptException(engine);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlDelayedError::QQmlDelayedError(const QQmlDelayedError &other)
+extern "C" Q_DECL_EXPORT
+QQmlDelayedError *ritual_ZN16QQmlDelayedErrorC1ERKS_(
+    const QQmlDelayedError *other) {
+  return new QQmlDelayedError(*other);
+}
+
+//  reads the data member QQmlError QQmlDelayedError::m_error
+extern "C" Q_DECL_EXPORT
+QQmlError *ritual_get_16QQmlDelayedError7m_error(QQmlDelayedError *self) {
+  return &self->m_error;
+}
+
+//  writes the data member QQmlError QQmlDelayedError::m_error
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlDelayedError7m_error(
+    QQmlDelayedError *self,
+    const QQmlError *value) {
+  self->m_error = *value;
+}
+
+//  reads the data member QQmlDelayedError * QQmlDelayedError::nextError
+extern "C" Q_DECL_EXPORT
+QQmlDelayedError *ritual_get_16QQmlDelayedError9nextError(
+    QQmlDelayedError *self) {
+  return self->nextError;
+}
+
+//  writes the data member QQmlDelayedError * QQmlDelayedError::nextError
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlDelayedError9nextError(
+    QQmlDelayedError *self,
+    QQmlDelayedError *value) {
+  self->nextError = value;
+}
+
+//  reads the data member QQmlDelayedError ** QQmlDelayedError::prevError
+extern "C" Q_DECL_EXPORT
+QQmlDelayedError **ritual_get_16QQmlDelayedError9prevError(
+    QQmlDelayedError *self) {
+  return self->prevError;
+}
+
+//  writes the data member QQmlDelayedError ** QQmlDelayedError::prevError
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlDelayedError9prevError(
+    QQmlDelayedError *self,
+    QQmlDelayedError **value) {
+  self->prevError = value;
+}

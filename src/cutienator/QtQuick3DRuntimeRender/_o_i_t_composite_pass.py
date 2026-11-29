@@ -15,8 +15,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QSSGRenderLayer, QSSGRenderPass
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class OITCompositePass(QSSGRenderPass):
@@ -37,7 +46,9 @@ class OITCompositePass(QSSGRenderPass):
   Every function of Qt's OITCompositePass that has a ritual and that Python
   can call so far, 3 names in all: 'passType', 'resetForFrame', 'setMethod'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's OITCompositePass that Python
+  can read are attributes, 4 in all: 'method', 'compositeSrb', 'ps',
+  'shaderFeatures'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,8 +59,10 @@ class OITCompositePass(QSSGRenderPass):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  4 of the 8 functions Qt declares: 2 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 2 leans on
+  'vtable for OITCompositePass', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -63,6 +76,9 @@ class OITCompositePass(QSSGRenderPass):
     is as in C++.
   - A function giving a OITCompositePass back gives a copy the ritual made
     for Python, in a new cute OITCompositePass.
+  - Each name of Qt's OITCompositePass that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,12 +103,77 @@ class OITCompositePass(QSSGRenderPass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's OITCompositePass, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  method = Field()
+  compositeSrb = Field()
+  ps = Field()
+  shaderFeatures = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @method.GET
+  def _getMethod(self) -> QSSGRenderLayer.OITMethod:
+    """
+    Reads Qt's data member 'QSSGRenderLayer::OITMethod
+    OITCompositePass::method'.
+    """
+    #  reads the data member QSSGRenderLayer::OITMethod
+    #      OITCompositePass::method
+    return QSSGRenderLayer.OITMethod(self.uglySide.call(
+        'ritual_get_16OITCompositePass6method',
+    ))
+
+  @compositeSrb.GET
+  def _getCompositeSrb(self) -> Optional[QRhiShaderResourceBindings]:
+    """
+    Reads Qt's data member 'QRhiShaderResourceBindings *
+    OITCompositePass::compositeSrb'.
+    """
+    #  reads the data member QRhiShaderResourceBindings *
+    #      OITCompositePass::compositeSrb
+    address = self.uglySide.call(
+        'ritual_get_16OITCompositePass12compositeSrb',
+    )
+    from ..QtGui import QRhiShaderResourceBindings
+    return QRhiShaderResourceBindings._cuteAt(address)
+
+  @ps.GET
+  def _getPs(self) -> QSSGRhiGraphicsPipelineState:
+    """
+    Reads Qt's data member 'QSSGRhiGraphicsPipelineState
+    OITCompositePass::ps' in place: what it gives stands for the member
+    itself, and a change made through it changes this OITCompositePass. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRhiGraphicsPipelineState
+    #      OITCompositePass::ps
+    address = self.uglySide.call('ritual_get_16OITCompositePass2ps')
+    from . import QSSGRhiGraphicsPipelineState
+    return QSSGRhiGraphicsPipelineState._cuteInside(address, self)
+
+  @shaderFeatures.GET
+  def _getShaderFeatures(self) -> QSSGShaderFeatures:
+    """
+    Reads Qt's data member 'QSSGShaderFeatures
+    OITCompositePass::shaderFeatures' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    OITCompositePass. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGShaderFeatures
+    #      OITCompositePass::shaderFeatures
+    address = self.uglySide.call(
+        'ritual_get_16OITCompositePass14shaderFeatures',
+    )
+    from . import QSSGShaderFeatures
+    return QSSGShaderFeatures._cuteInside(address, self)
 
   def passType(self) -> QSSGRenderPass.Type:
     """
@@ -116,6 +197,70 @@ class OITCompositePass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @method.SET
+  def _setMethod(self, value: QSSGRenderLayer.OITMethod) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderLayer::OITMethod
+    OITCompositePass::method'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderLayer.OITMethod):
+      raise TypeException('method', value, QSSGRenderLayer.OITMethod)
+    #  writes the data member QSSGRenderLayer::OITMethod
+    #      OITCompositePass::method
+    self.uglySide.call('ritual_set_16OITCompositePass6method', value.value)
+
+  @compositeSrb.SET
+  def _setCompositeSrb(self, value: QRhiShaderResourceBindings) -> None:
+    """
+    Writes Qt's data member 'QRhiShaderResourceBindings *
+    OITCompositePass::compositeSrb'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiShaderResourceBindings
+    if not isinstance(value, (QRhiShaderResourceBindings, NoneType)):
+      raise TypeException(
+          'compositeSrb', value, QRhiShaderResourceBindings, NoneType)
+    #  writes the data member QRhiShaderResourceBindings *
+    #      OITCompositePass::compositeSrb
+    self.uglySide.call(
+        'ritual_set_16OITCompositePass12compositeSrb',
+        self._addressOf(value),
+    )
+
+  @ps.SET
+  def _setPs(self, value: QSSGRhiGraphicsPipelineState) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiGraphicsPipelineState
+    OITCompositePass::ps'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    from . import QSSGRhiGraphicsPipelineState
+    if not isinstance(value, QSSGRhiGraphicsPipelineState):
+      raise TypeException('ps', value, QSSGRhiGraphicsPipelineState)
+    #  writes the data member QSSGRhiGraphicsPipelineState
+    #      OITCompositePass::ps
+    self.uglySide.call(
+        'ritual_set_16OITCompositePass2ps', self._valueOf(value),
+    )
+
+  @shaderFeatures.SET
+  def _setShaderFeatures(self, value: QSSGShaderFeatures) -> None:
+    """
+    Writes Qt's data member 'QSSGShaderFeatures
+    OITCompositePass::shaderFeatures'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGShaderFeatures
+    if not isinstance(value, QSSGShaderFeatures):
+      raise TypeException('shaderFeatures', value, QSSGShaderFeatures)
+    #  writes the data member QSSGShaderFeatures
+    #      OITCompositePass::shaderFeatures
+    self.uglySide.call(
+        'ritual_set_16OITCompositePass14shaderFeatures',
+        self._valueOf(value),
+    )
 
   @overload(QSSGRenderLayer.OITMethod)
   def setMethod(self, m: QSSGRenderLayer.OITMethod) -> None:
@@ -149,6 +294,27 @@ class OITCompositePass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'OITCompositePass::OITCompositePass()': leans on 'vtable for
+      OITCompositePass', which Qt's source does not mark for use from outside
+      Qt and has no code for that could be taken.
+    - Qt's 'OITCompositePass::OITCompositePass(const OITCompositePass
+      &other)': leans on 'vtable for OITCompositePass', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
+    """
+    raise NotImplementedError(
+        "'OITCompositePass.__init__' has no cute function yet. Qt's "
+        "'OITCompositePass::OITCompositePass()': leans on 'vtable for "
+        "OITCompositePass', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken. Qt's "
+        "'OITCompositePass::OITCompositePass(const OITCompositePass "
+        "&other)': leans on 'vtable for OITCompositePass', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

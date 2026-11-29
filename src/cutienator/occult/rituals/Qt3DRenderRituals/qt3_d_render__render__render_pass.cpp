@@ -176,3 +176,77 @@ void ritual_drop_Qt3DRender_Render_RenderPass__QList_Qt3DCore_QNodeId(
     QList<Qt3DCore::QNodeId> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/parameterpack_p.h>
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::RenderPass::m_shaderUuid
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render10RenderPass12m_shaderUuid(
+    Qt3DRender::Render::RenderPass *self) {
+  return &self->m_shaderUuid;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::RenderPass::m_shaderUuid
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render10RenderPass12m_shaderUuid(
+    Qt3DRender::Render::RenderPass *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_shaderUuid = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::RenderPass::m_filterKeyList
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render10RenderPass15m_filterKeyList(
+    Qt3DRender::Render::RenderPass *self) {
+  return &self->m_filterKeyList;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::RenderPass::m_filterKeyList
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render10RenderPass15m_filterKeyList(
+    Qt3DRender::Render::RenderPass *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_filterKeyList = *value;
+}
+
+//  reads the data member ParameterPack
+//      Qt3DRender::Render::RenderPass::m_parameterPack
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ParameterPack *ritual_get_10Qt3DRender6Render10RenderPass15m_parameterPack(
+    Qt3DRender::Render::RenderPass *self) {
+  return &self->m_parameterPack;
+}
+
+//  writes the data member ParameterPack
+//      Qt3DRender::Render::RenderPass::m_parameterPack
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render10RenderPass15m_parameterPack(
+    Qt3DRender::Render::RenderPass *self,
+    const Qt3DRender::Render::ParameterPack *value) {
+  self->m_parameterPack = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::RenderPass::m_renderStates
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render10RenderPass14m_renderStates(
+    Qt3DRender::Render::RenderPass *self) {
+  return &self->m_renderStates;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::RenderPass::m_renderStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render10RenderPass14m_renderStates(
+    Qt3DRender::Render::RenderPass *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_renderStates = *value;
+}

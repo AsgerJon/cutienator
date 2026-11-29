@@ -31,6 +31,10 @@
     "ritual_own_ZN8Qt3DCore10QAspectJob9postFrameEPNS_13QAspectEngineE": [
       "nothing", "address", "address"
     ],
-    "ritual_own_ZN8Qt3DCore10QAspectJob10isRequiredEv": ["bool", "address"]
+    "ritual_own_ZN8Qt3DCore10QAspectJob10isRequiredEv": ["bool", "address"],
+    "ritual_get_8Qt3DCore10QAspectJob5d_ptr": ["address", "address"],
+    "ritual_set_8Qt3DCore10QAspectJob5d_ptr": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -11,10 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
+from ..QtCore import Qt
 from . import QStyleOption
 
 
@@ -34,7 +37,10 @@ class QStyleOptionProgressBar(QStyleOption):
   -----------
 
   No function of Qt's QStyleOptionProgressBar yet. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QStyleOptionProgressBar that Python can read are attributes, 8 in all:
+  'minimum', 'maximum', 'progress', 'text', 'textAlignment', 'textVisible',
+  'invertedAppearance', 'bottomToTop'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,6 +113,19 @@ class QStyleOptionProgressBar(QStyleOption):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionProgressBar, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  minimum = Field()
+  maximum = Field()
+  progress = Field()
+  text = Field()
+  textAlignment = Field()
+  textVisible = Field()
+  invertedAppearance = Field()
+  bottomToTop = Field()
 
   #  Virtual Variables
 
@@ -114,9 +133,188 @@ class QStyleOptionProgressBar(QStyleOption):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @minimum.GET
+  def _getMinimum(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionProgressBar::minimum'.
+    """
+    #  reads the data member int QStyleOptionProgressBar::minimum
+    return self.uglySide.call('ritual_get_23QStyleOptionProgressBar7minimum')
+
+  @maximum.GET
+  def _getMaximum(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionProgressBar::maximum'.
+    """
+    #  reads the data member int QStyleOptionProgressBar::maximum
+    return self.uglySide.call('ritual_get_23QStyleOptionProgressBar7maximum')
+
+  @progress.GET
+  def _getProgress(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionProgressBar::progress'.
+    """
+    #  reads the data member int QStyleOptionProgressBar::progress
+    return self.uglySide.call(
+        'ritual_get_23QStyleOptionProgressBar8progress',
+    )
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QStyleOptionProgressBar::text'.
+    """
+    #  reads the data member QString QStyleOptionProgressBar::text
+    return self.uglySide.call('ritual_get_23QStyleOptionProgressBar4text')
+
+  @textAlignment.GET
+  def _getTextAlignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment
+    QStyleOptionProgressBar::textAlignment'.
+    """
+    #  reads the data member Qt::Alignment
+    #      QStyleOptionProgressBar::textAlignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_23QStyleOptionProgressBar13textAlignment',
+    ))
+
+  @textVisible.GET
+  def _getTextVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QStyleOptionProgressBar::textVisible'.
+    """
+    #  reads the data member bool QStyleOptionProgressBar::textVisible
+    return self.uglySide.call(
+        'ritual_get_23QStyleOptionProgressBar11textVisible',
+    )
+
+  @invertedAppearance.GET
+  def _getInvertedAppearance(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QStyleOptionProgressBar::invertedAppearance'.
+    """
+    #  reads the data member bool QStyleOptionProgressBar::invertedAppearance
+    return self.uglySide.call(
+        'ritual_get_23QStyleOptionProgressBar18invertedAppearance',
+    )
+
+  @bottomToTop.GET
+  def _getBottomToTop(self) -> bool:
+    """
+    Reads Qt's data member 'bool QStyleOptionProgressBar::bottomToTop'.
+    """
+    #  reads the data member bool QStyleOptionProgressBar::bottomToTop
+    return self.uglySide.call(
+        'ritual_get_23QStyleOptionProgressBar11bottomToTop',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @minimum.SET
+  def _setMinimum(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionProgressBar::minimum'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minimum', value, int)
+    #  writes the data member int QStyleOptionProgressBar::minimum
+    self.uglySide.call('ritual_set_23QStyleOptionProgressBar7minimum', value)
+
+  @maximum.SET
+  def _setMaximum(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionProgressBar::maximum'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximum', value, int)
+    #  writes the data member int QStyleOptionProgressBar::maximum
+    self.uglySide.call('ritual_set_23QStyleOptionProgressBar7maximum', value)
+
+  @progress.SET
+  def _setProgress(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionProgressBar::progress'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('progress', value, int)
+    #  writes the data member int QStyleOptionProgressBar::progress
+    self.uglySide.call(
+        'ritual_set_23QStyleOptionProgressBar8progress', value,
+    )
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QStyleOptionProgressBar::text'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QStyleOptionProgressBar::text
+    self.uglySide.call('ritual_set_23QStyleOptionProgressBar4text', value)
+
+  @textAlignment.SET
+  def _setTextAlignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    QStyleOptionProgressBar::textAlignment'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('textAlignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment
+    #      QStyleOptionProgressBar::textAlignment
+    self.uglySide.call(
+        'ritual_set_23QStyleOptionProgressBar13textAlignment', value.value,
+    )
+
+  @textVisible.SET
+  def _setTextVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QStyleOptionProgressBar::textVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('textVisible', value, bool)
+    #  writes the data member bool QStyleOptionProgressBar::textVisible
+    self.uglySide.call(
+        'ritual_set_23QStyleOptionProgressBar11textVisible', value,
+    )
+
+  @invertedAppearance.SET
+  def _setInvertedAppearance(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QStyleOptionProgressBar::invertedAppearance'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('invertedAppearance', value, bool)
+    #  writes the data member bool
+    #      QStyleOptionProgressBar::invertedAppearance
+    self.uglySide.call(
+        'ritual_set_23QStyleOptionProgressBar18invertedAppearance', value,
+    )
+
+  @bottomToTop.SET
+  def _setBottomToTop(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QStyleOptionProgressBar::bottomToTop'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('bottomToTop', value, bool)
+    #  writes the data member bool QStyleOptionProgressBar::bottomToTop
+    self.uglySide.call(
+        'ritual_set_23QStyleOptionProgressBar11bottomToTop', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +323,18 @@ class QStyleOptionProgressBar(QStyleOption):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionProgressBar:
+    """
+    Gives a new QStyleOptionProgressBar made by Qt's copy constructor: a C++
+    QStyleOptionProgressBar of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QStyleOptionProgressBar(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionProgressBar:
+    """As '__copy__': C++ copies a QStyleOptionProgressBar whole."""
+    return QStyleOptionProgressBar(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

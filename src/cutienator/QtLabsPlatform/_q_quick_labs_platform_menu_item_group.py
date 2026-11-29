@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -49,7 +52,10 @@ class QQuickLabsPlatformMenuItemGroup(CuteMixin, metaclass=MetaCute):
   'removeItem', 'clear', 'triggered', 'hovered', 'enabledChanged',
   'visibleChanged', 'exclusiveChanged', 'checkedItemChanged', 'itemsChanged',
   'findCurrent'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QQuickLabsPlatformMenuItemGroup that Python can read are attributes, 5 in
+  all: 'm_enabled', 'm_visible', 'm_exclusive', 'm_checkedItem', 'm_items';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,12 +128,85 @@ class QQuickLabsPlatformMenuItemGroup(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLabsPlatformMenuItemGroup, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_enabled = Field()
+  m_visible = Field()
+  m_exclusive = Field()
+  m_checkedItem = Field()
+  m_items = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickLabsPlatformMenuItemGroup::m_enabled'.
+    """
+    #  reads the data member bool QQuickLabsPlatformMenuItemGroup::m_enabled
+    return self.uglySide.call(
+        'ritual_get_31QQuickLabsPlatformMenuItemGroup9m_enabled',
+    )
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickLabsPlatformMenuItemGroup::m_visible'.
+    """
+    #  reads the data member bool QQuickLabsPlatformMenuItemGroup::m_visible
+    return self.uglySide.call(
+        'ritual_get_31QQuickLabsPlatformMenuItemGroup9m_visible',
+    )
+
+  @m_exclusive.GET
+  def _getM_exclusive(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickLabsPlatformMenuItemGroup::m_exclusive'.
+    """
+    #  reads the data member bool
+    #      QQuickLabsPlatformMenuItemGroup::m_exclusive
+    return self.uglySide.call(
+        'ritual_get_31QQuickLabsPlatformMenuItemGroup11m_exclusive',
+    )
+
+  @m_checkedItem.GET
+  def _getM_checkedItem(self) -> Optional[QQuickLabsPlatformMenuItem]:
+    """
+    Reads Qt's data member 'QQuickLabsPlatformMenuItem *
+    QQuickLabsPlatformMenuItemGroup::m_checkedItem'.
+    """
+    #  reads the data member QQuickLabsPlatformMenuItem *
+    #      QQuickLabsPlatformMenuItemGroup::m_checkedItem
+    address = self.uglySide.call(
+        'ritual_get_31QQuickLabsPlatformMenuItemGroup13m_checkedItem',
+    )
+    from . import QQuickLabsPlatformMenuItem
+    return QQuickLabsPlatformMenuItem._cuteAt(address)
+
+  @m_items.GET
+  def _getM_items(self) -> QList[QQuickLabsPlatformMenuItem]:
+    """
+    Reads Qt's data member 'QList<QQuickLabsPlatformMenuItem *>
+    QQuickLabsPlatformMenuItemGroup::m_items' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickLabsPlatformMenuItemGroup. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QQuickLabsPlatformMenuItem *>
+    #      QQuickLabsPlatformMenuItemGroup::m_items
+    address = self.uglySide.call(
+        'ritual_get_31QQuickLabsPlatformMenuItemGroup7m_items',
+    )
+    from . import QQuickLabsPlatformMenuItem
+    return QList[QQuickLabsPlatformMenuItem]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -236,6 +315,87 @@ class QQuickLabsPlatformMenuItemGroup(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickLabsPlatformMenuItemGroup::m_enabled'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuickLabsPlatformMenuItemGroup::m_enabled
+    self.uglySide.call(
+        'ritual_set_31QQuickLabsPlatformMenuItemGroup9m_enabled', value,
+    )
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickLabsPlatformMenuItemGroup::m_visible'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool QQuickLabsPlatformMenuItemGroup::m_visible
+    self.uglySide.call(
+        'ritual_set_31QQuickLabsPlatformMenuItemGroup9m_visible', value,
+    )
+
+  @m_exclusive.SET
+  def _setM_exclusive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickLabsPlatformMenuItemGroup::m_exclusive'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_exclusive', value, bool)
+    #  writes the data member bool
+    #      QQuickLabsPlatformMenuItemGroup::m_exclusive
+    self.uglySide.call(
+        'ritual_set_31QQuickLabsPlatformMenuItemGroup11m_exclusive', value,
+    )
+
+  @m_checkedItem.SET
+  def _setM_checkedItem(self, value: QQuickLabsPlatformMenuItem) -> None:
+    """
+    Writes Qt's data member 'QQuickLabsPlatformMenuItem *
+    QQuickLabsPlatformMenuItemGroup::m_checkedItem'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuickLabsPlatformMenuItem
+    if not isinstance(value, (QQuickLabsPlatformMenuItem, NoneType)):
+      raise TypeException(
+          'm_checkedItem', value, QQuickLabsPlatformMenuItem, NoneType)
+    #  writes the data member QQuickLabsPlatformMenuItem *
+    #      QQuickLabsPlatformMenuItemGroup::m_checkedItem
+    self.uglySide.call(
+        'ritual_set_31QQuickLabsPlatformMenuItemGroup13m_checkedItem',
+        self._addressOf(value),
+    )
+
+  @m_items.SET
+  def _setM_items(self, value: QList[QQuickLabsPlatformMenuItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickLabsPlatformMenuItem *>
+    QQuickLabsPlatformMenuItemGroup::m_items'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickLabsPlatformMenuItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickLabsPlatformMenuItem](value)
+    if not isinstance(value, QList[QQuickLabsPlatformMenuItem]):
+      raise TypeException(
+          'm_items', value, QList[QQuickLabsPlatformMenuItem])
+    #  writes the data member QList<QQuickLabsPlatformMenuItem *>
+    #      QQuickLabsPlatformMenuItemGroup::m_items
+    self.uglySide.call(
+        'ritual_set_31QQuickLabsPlatformMenuItemGroup7m_items',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

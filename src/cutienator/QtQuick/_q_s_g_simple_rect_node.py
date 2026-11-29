@@ -41,6 +41,12 @@ class QSGSimpleRectNode(QSGGeometryNode):
   can call so far, 4 names in all: 'setRect', 'rect', 'setColor', 'color'. It
   can be made from Python, in 2 ways; see '__init__'.
 
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member void * QSGSimpleRectNode::reserved': gives
+    'void', which has no cute class yet.
+
   What to expect
   --------------
 

@@ -61,3 +61,41 @@ void ritual_own_ZN10Qt3DRender6Render28FilterCompatibleTechniqueJob3runEv(
     Qt3DRender::Render::FilterCompatibleTechniqueJob *self) {
   self->Qt3DRender::Render::FilterCompatibleTechniqueJob::run();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member TechniqueManager *
+//      Qt3DRender::Render::FilterCompatibleTechniqueJob::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::TechniqueManager *ritual_get_10Qt3DRender6Render28FilterCompatibleTechniqueJob9m_manager(
+    Qt3DRender::Render::FilterCompatibleTechniqueJob *self) {
+  return self->m_manager;
+}
+
+//  writes the data member TechniqueManager *
+//      Qt3DRender::Render::FilterCompatibleTechniqueJob::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render28FilterCompatibleTechniqueJob9m_manager(
+    Qt3DRender::Render::FilterCompatibleTechniqueJob *self,
+    Qt3DRender::Render::TechniqueManager *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member AbstractRenderer *
+//      Qt3DRender::Render::FilterCompatibleTechniqueJob::m_renderer
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::AbstractRenderer *ritual_get_10Qt3DRender6Render28FilterCompatibleTechniqueJob10m_renderer(
+    Qt3DRender::Render::FilterCompatibleTechniqueJob *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member AbstractRenderer *
+//      Qt3DRender::Render::FilterCompatibleTechniqueJob::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render28FilterCompatibleTechniqueJob10m_renderer(
+    Qt3DRender::Render::FilterCompatibleTechniqueJob *self,
+    Qt3DRender::Render::AbstractRenderer *value) {
+  self->m_renderer = value;
+}

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -57,6 +59,9 @@ class QQuickLabsPlatformColorDialog(QQuickLabsPlatformDialog):
   'options', 'colorChanged', 'currentColorChanged', 'optionsChanged',
   'useNativeDialog', 'onCreate', 'onShow', 'accept'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQuickLabsPlatformColorDialog that Python can read
+  are attributes, 2 in all: 'm_color', 'm_currentColor'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,12 +142,51 @@ class QQuickLabsPlatformColorDialog(QQuickLabsPlatformDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLabsPlatformColorDialog, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_color = Field()
+  m_currentColor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickLabsPlatformColorDialog::m_color' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickLabsPlatformColorDialog. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QColor QQuickLabsPlatformColorDialog::m_color
+    address = self.uglySide.call(
+        'ritual_get_29QQuickLabsPlatformColorDialog7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_currentColor.GET
+  def _getM_currentColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QQuickLabsPlatformColorDialog::m_currentColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickLabsPlatformColorDialog. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor
+    #      QQuickLabsPlatformColorDialog::m_currentColor
+    address = self.uglySide.call(
+        'ritual_get_29QQuickLabsPlatformColorDialog14m_currentColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -243,6 +287,38 @@ class QQuickLabsPlatformColorDialog(QQuickLabsPlatformDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickLabsPlatformColorDialog::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuickLabsPlatformColorDialog::m_color
+    self.uglySide.call(
+        'ritual_set_29QQuickLabsPlatformColorDialog7m_color',
+        self._valueOf(value),
+    )
+
+  @m_currentColor.SET
+  def _setM_currentColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QQuickLabsPlatformColorDialog::m_currentColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_currentColor', value, QColor)
+    #  writes the data member QColor
+    #      QQuickLabsPlatformColorDialog::m_currentColor
+    self.uglySide.call(
+        'ritual_set_29QQuickLabsPlatformColorDialog14m_currentColor',
+        self._valueOf(value),
+    )
 
   @overload(QColor)
   def setCurrentColor(self, color: QColor) -> None:

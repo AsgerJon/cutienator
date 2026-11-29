@@ -33,3 +33,157 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QScriptItemD1Ev(QScriptItem *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QScriptItem::QScriptItem(const QScriptItem &other)
+extern "C" Q_DECL_EXPORT
+QScriptItem *ritual_ZN11QScriptItemC1ERKS_(const QScriptItem *other) {
+  return new QScriptItem(*other);
+}
+
+//  reads the data member int QScriptItem::position
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QScriptItem8position(QScriptItem *self) {
+  return self->position;
+}
+
+//  writes the data member int QScriptItem::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QScriptItem8position(QScriptItem *self, int value) {
+  self->position = value;
+}
+
+//  reads the data member QScriptAnalysis QScriptItem::analysis
+extern "C" Q_DECL_EXPORT
+QScriptAnalysis *ritual_get_11QScriptItem8analysis(QScriptItem *self) {
+  return &self->analysis;
+}
+
+//  writes the data member QScriptAnalysis QScriptItem::analysis
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QScriptItem8analysis(
+    QScriptItem *self,
+    const QScriptAnalysis *value) {
+  self->analysis = *value;
+}
+
+//  reads the data member unsigned short QScriptItem::num_glyphs
+extern "C" Q_DECL_EXPORT
+unsigned short ritual_get_11QScriptItem10num_glyphs(QScriptItem *self) {
+  return self->num_glyphs;
+}
+
+//  writes the data member unsigned short QScriptItem::num_glyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QScriptItem10num_glyphs(
+    QScriptItem *self,
+    unsigned short value) {
+  self->num_glyphs = value;
+}
+
+//  reads the data member QFixed QScriptItem::descent
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_11QScriptItem7descent(QScriptItem *self) {
+  return &self->descent;
+}
+
+//  writes the data member QFixed QScriptItem::descent
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QScriptItem7descent(
+    QScriptItem *self,
+    const QFixed *value) {
+  self->descent = *value;
+}
+
+//  reads the data member QFixed QScriptItem::ascent
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_11QScriptItem6ascent(QScriptItem *self) {
+  return &self->ascent;
+}
+
+//  writes the data member QFixed QScriptItem::ascent
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QScriptItem6ascent(
+    QScriptItem *self,
+    const QFixed *value) {
+  self->ascent = *value;
+}
+
+//  reads the data member QFixed QScriptItem::leading
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_11QScriptItem7leading(QScriptItem *self) {
+  return &self->leading;
+}
+
+//  writes the data member QFixed QScriptItem::leading
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QScriptItem7leading(
+    QScriptItem *self,
+    const QFixed *value) {
+  self->leading = *value;
+}
+
+//  reads the data member QFixed QScriptItem::width
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_11QScriptItem5width(QScriptItem *self) {
+  return &self->width;
+}
+
+//  writes the data member QFixed QScriptItem::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QScriptItem5width(QScriptItem *self, const QFixed *value) {
+  self->width = *value;
+}
+
+//  reads the data member int QScriptItem::glyph_data_offset
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QScriptItem17glyph_data_offset(QScriptItem *self) {
+  return self->glyph_data_offset;
+}
+
+//  writes the data member int QScriptItem::glyph_data_offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QScriptItem17glyph_data_offset(
+    QScriptItem *self,
+    int value) {
+  self->glyph_data_offset = value;
+}
+
+//  QList<QScriptItem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QScriptItem> *ritual_list_make_QScriptItem() {
+  return new QList<QScriptItem>();
+}
+
+//  void QList<QScriptItem>::append(const QScriptItem &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QScriptItem(
+    QList<QScriptItem> *self,
+    const QScriptItem *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QScriptItem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QScriptItem(const QList<QScriptItem> *self) {
+  return self->size();
+}
+
+//  const QScriptItem &QList<QScriptItem>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QScriptItem *ritual_list_at_QScriptItem(
+    const QList<QScriptItem> *self,
+    long long index) {
+  return new QScriptItem(self->at(index));
+}
+
+//  QList<QScriptItem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QScriptItem(QList<QScriptItem> *self) {
+  delete self;
+}

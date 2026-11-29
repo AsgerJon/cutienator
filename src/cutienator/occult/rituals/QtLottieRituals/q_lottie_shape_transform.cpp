@@ -382,3 +382,52 @@ void ritual_drop_QLottieShapeTransform__QLottieProperty_qreal(
     QLottieProperty<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QLottieShapeTransform::m_shearX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QLottieShapeTransform8m_shearX(
+    QLottieShapeTransform *self) {
+  return self->m_shearX;
+}
+
+//  writes the data member qreal QLottieShapeTransform::m_shearX
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieShapeTransform8m_shearX(
+    QLottieShapeTransform *self,
+    qreal value) {
+  self->m_shearX = value;
+}
+
+//  reads the data member qreal QLottieShapeTransform::m_shearY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QLottieShapeTransform8m_shearY(
+    QLottieShapeTransform *self) {
+  return self->m_shearY;
+}
+
+//  writes the data member qreal QLottieShapeTransform::m_shearY
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieShapeTransform8m_shearY(
+    QLottieShapeTransform *self,
+    qreal value) {
+  self->m_shearY = value;
+}
+
+//  reads the data member qreal QLottieShapeTransform::m_shearAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QLottieShapeTransform12m_shearAngle(
+    QLottieShapeTransform *self) {
+  return self->m_shearAngle;
+}
+
+//  writes the data member qreal QLottieShapeTransform::m_shearAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QLottieShapeTransform12m_shearAngle(
+    QLottieShapeTransform *self,
+    qreal value) {
+  self->m_shearAngle = value;
+}

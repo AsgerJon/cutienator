@@ -15,6 +15,12 @@
     "ritual_ZN20QSpirvShaderRemapper15remapLogHandlerERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN20QSpirvShaderRemapperD1Ev": ["nothing", "address"]
+    "ritual_ZN20QSpirvShaderRemapperD1Ev": ["nothing", "address"],
+    "ritual_ZN20QSpirvShaderRemapperC1Ev": ["address"],
+    "ritual_ZN20QSpirvShaderRemapperC1ERKS_": ["address", "address"],
+    "ritual_get_20QSpirvShaderRemapper13remapErrorMsg": ["text", "address"],
+    "ritual_set_20QSpirvShaderRemapper13remapErrorMsg": [
+      "nothing", "address", "text"
+    ]
   }
 }

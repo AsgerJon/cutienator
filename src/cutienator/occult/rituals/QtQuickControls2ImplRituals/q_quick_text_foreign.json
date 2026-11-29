@@ -11,6 +11,8 @@
     "ritual_ZN17QQuickTextForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QQuickTextForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN17QQuickTextForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN17QQuickTextForeignC1Ev": ["address"],
+    "ritual_ZN17QQuickTextForeignC1ERKS_": ["address", "address"]
   }
 }

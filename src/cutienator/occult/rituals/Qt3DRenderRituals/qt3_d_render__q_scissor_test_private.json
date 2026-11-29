@@ -14,6 +14,28 @@
     ],
     "ritual_take_Qt3DRender_QScissorTestPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender19QScissorTestPrivate6m_left": ["int", "address"],
+    "ritual_set_10Qt3DRender19QScissorTestPrivate6m_left": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender19QScissorTestPrivate8m_bottom": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender19QScissorTestPrivate8m_bottom": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender19QScissorTestPrivate7m_width": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender19QScissorTestPrivate7m_width": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender19QScissorTestPrivate8m_height": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender19QScissorTestPrivate8m_height": [
+      "nothing", "address", "int"
     ]
   }
 }

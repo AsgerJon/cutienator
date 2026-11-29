@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
-from . import QAbstractScrollAreaPrivate, QMdiArea
+from . import QAbstractScrollAreaPrivate, QMdiArea, QTabWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -58,13 +60,25 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
   'scrollBarPolicyChanged', 'highlightNextSubWindow', 'subWindowList',
   'disconnectSubWindow', 'startResizeTimer', 'startTabToPreviousTimer',
   'windowStaysOnTop', 'isExplicitlyDeactivated', 'hideRubberBand'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QMdiAreaPrivate that Python can read are attributes, 28 in all: 'cascader',
+  'regularTiler', 'iconTiler', 'placer', 'rubberBand',
+  'pendingRearrangements', 'indicesToActivatedChildren', 'background',
+  'activationOrder', 'options', 'viewMode', 'documentMode', 'tabsClosable',
+  'tabsMovable', 'tabShape', 'tabPosition', 'ignoreGeometryChange',
+  'ignoreWindowStateChange', 'isActivated', 'isSubWindowsTiled',
+  'showActiveWindowMaximized', 'tileCalledFromResizeEvent',
+  'updatesDisabledByUs', 'inViewModeChange', 'indexToNextWindow',
+  'indexToPreviousWindow', 'indexToHighlighted', 'indexToLastActiveTab'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QMdiArea *QMdiAreaPrivate::q_func() const': takes in Python
     what 'QMdiArea *QMdiAreaPrivate::q_func()' takes.
+  - Qt's 'reads the data member QMdiAreaTabBar * QMdiAreaPrivate::tabBar':
+    gives 'QMdiAreaTabBar', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -117,12 +131,333 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMdiAreaPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  cascader = Field()
+  regularTiler = Field()
+  iconTiler = Field()
+  placer = Field()
+  rubberBand = Field()
+  pendingRearrangements = Field()
+  indicesToActivatedChildren = Field()
+  background = Field()
+  activationOrder = Field()
+  options = Field()
+  viewMode = Field()
+  documentMode = Field()
+  tabsClosable = Field()
+  tabsMovable = Field()
+  tabShape = Field()
+  tabPosition = Field()
+  ignoreGeometryChange = Field()
+  ignoreWindowStateChange = Field()
+  isActivated = Field()
+  isSubWindowsTiled = Field()
+  showActiveWindowMaximized = Field()
+  tileCalledFromResizeEvent = Field()
+  updatesDisabledByUs = Field()
+  inViewModeChange = Field()
+  indexToNextWindow = Field()
+  indexToPreviousWindow = Field()
+  indexToHighlighted = Field()
+  indexToLastActiveTab = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cascader.GET
+  def _getCascader(self) -> Optional[QMdi.Rearranger]:
+    """
+    Reads Qt's data member 'QMdi::Rearranger * QMdiAreaPrivate::cascader'.
+    """
+    #  reads the data member QMdi::Rearranger * QMdiAreaPrivate::cascader
+    address = self.uglySide.call('ritual_get_15QMdiAreaPrivate8cascader')
+    return QMdi.Rearranger._cuteAt(address)
+
+  @regularTiler.GET
+  def _getRegularTiler(self) -> Optional[QMdi.Rearranger]:
+    """
+    Reads Qt's data member 'QMdi::Rearranger *
+    QMdiAreaPrivate::regularTiler'.
+    """
+    #  reads the data member QMdi::Rearranger * QMdiAreaPrivate::regularTiler
+    address = self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate12regularTiler',
+    )
+    return QMdi.Rearranger._cuteAt(address)
+
+  @iconTiler.GET
+  def _getIconTiler(self) -> Optional[QMdi.Rearranger]:
+    """
+    Reads Qt's data member 'QMdi::Rearranger * QMdiAreaPrivate::iconTiler'.
+    """
+    #  reads the data member QMdi::Rearranger * QMdiAreaPrivate::iconTiler
+    address = self.uglySide.call('ritual_get_15QMdiAreaPrivate9iconTiler')
+    return QMdi.Rearranger._cuteAt(address)
+
+  @placer.GET
+  def _getPlacer(self) -> Optional[QMdi.Placer]:
+    """
+    Reads Qt's data member 'QMdi::Placer * QMdiAreaPrivate::placer'.
+    """
+    #  reads the data member QMdi::Placer * QMdiAreaPrivate::placer
+    address = self.uglySide.call('ritual_get_15QMdiAreaPrivate6placer')
+    return QMdi.Placer._cuteAt(address)
+
+  @rubberBand.GET
+  def _getRubberBand(self) -> Optional[QRubberBand]:
+    """
+    Reads Qt's data member 'QRubberBand * QMdiAreaPrivate::rubberBand'.
+    """
+    #  reads the data member QRubberBand * QMdiAreaPrivate::rubberBand
+    address = self.uglySide.call('ritual_get_15QMdiAreaPrivate10rubberBand')
+    from . import QRubberBand
+    return QRubberBand._cuteAt(address)
+
+  @pendingRearrangements.GET
+  def _getPendingRearrangements(self) -> QList[QMdi.Rearranger]:
+    """
+    Reads Qt's data member 'QList<QMdi::Rearranger *>
+    QMdiAreaPrivate::pendingRearrangements' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QMdiAreaPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QMdi::Rearranger *>
+    #      QMdiAreaPrivate::pendingRearrangements
+    address = self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate21pendingRearrangements',
+    )
+    return QList[QMdi.Rearranger]._cuteInside(address, self)
+
+  @indicesToActivatedChildren.GET
+  def _getIndicesToActivatedChildren(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QMdiAreaPrivate::indicesToActivatedChildren' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QMdiAreaPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<int>
+    #      QMdiAreaPrivate::indicesToActivatedChildren
+    address = self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate26indicesToActivatedChildren',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @background.GET
+  def _getBackground(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QMdiAreaPrivate::background' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QMdiAreaPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBrush QMdiAreaPrivate::background
+    address = self.uglySide.call('ritual_get_15QMdiAreaPrivate10background')
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @activationOrder.GET
+  def _getActivationOrder(self) -> QMdiArea.WindowOrder:
+    """
+    Reads Qt's data member 'QMdiArea::WindowOrder
+    QMdiAreaPrivate::activationOrder'.
+    """
+    #  reads the data member QMdiArea::WindowOrder
+    #      QMdiAreaPrivate::activationOrder
+    return QMdiArea.WindowOrder(self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate15activationOrder',
+    ))
+
+  @options.GET
+  def _getOptions(self) -> QMdiArea.AreaOptions:
+    """
+    Reads Qt's data member 'QMdiArea::AreaOptions QMdiAreaPrivate::options'.
+    """
+    #  reads the data member QMdiArea::AreaOptions QMdiAreaPrivate::options
+    return QMdiArea.AreaOptions(self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate7options',
+    ))
+
+  @viewMode.GET
+  def _getViewMode(self) -> QMdiArea.ViewMode:
+    """
+    Reads Qt's data member 'QMdiArea::ViewMode QMdiAreaPrivate::viewMode'.
+    """
+    #  reads the data member QMdiArea::ViewMode QMdiAreaPrivate::viewMode
+    return QMdiArea.ViewMode(self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate8viewMode',
+    ))
+
+  @documentMode.GET
+  def _getDocumentMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiAreaPrivate::documentMode'.
+    """
+    #  reads the data member bool QMdiAreaPrivate::documentMode
+    return self.uglySide.call('ritual_get_15QMdiAreaPrivate12documentMode')
+
+  @tabsClosable.GET
+  def _getTabsClosable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiAreaPrivate::tabsClosable'.
+    """
+    #  reads the data member bool QMdiAreaPrivate::tabsClosable
+    return self.uglySide.call('ritual_get_15QMdiAreaPrivate12tabsClosable')
+
+  @tabsMovable.GET
+  def _getTabsMovable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiAreaPrivate::tabsMovable'.
+    """
+    #  reads the data member bool QMdiAreaPrivate::tabsMovable
+    return self.uglySide.call('ritual_get_15QMdiAreaPrivate11tabsMovable')
+
+  @tabShape.GET
+  def _getTabShape(self) -> QTabWidget.TabShape:
+    """
+    Reads Qt's data member 'QTabWidget::TabShape QMdiAreaPrivate::tabShape'.
+    """
+    #  reads the data member QTabWidget::TabShape QMdiAreaPrivate::tabShape
+    return QTabWidget.TabShape(self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate8tabShape',
+    ))
+
+  @tabPosition.GET
+  def _getTabPosition(self) -> QTabWidget.TabPosition:
+    """
+    Reads Qt's data member 'QTabWidget::TabPosition
+    QMdiAreaPrivate::tabPosition'.
+    """
+    #  reads the data member QTabWidget::TabPosition
+    #      QMdiAreaPrivate::tabPosition
+    return QTabWidget.TabPosition(self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate11tabPosition',
+    ))
+
+  @ignoreGeometryChange.GET
+  def _getIgnoreGeometryChange(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiAreaPrivate::ignoreGeometryChange'.
+    """
+    #  reads the data member bool QMdiAreaPrivate::ignoreGeometryChange
+    return self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate20ignoreGeometryChange',
+    )
+
+  @ignoreWindowStateChange.GET
+  def _getIgnoreWindowStateChange(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiAreaPrivate::ignoreWindowStateChange'.
+    """
+    #  reads the data member bool QMdiAreaPrivate::ignoreWindowStateChange
+    return self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate23ignoreWindowStateChange',
+    )
+
+  @isActivated.GET
+  def _getIsActivated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiAreaPrivate::isActivated'.
+    """
+    #  reads the data member bool QMdiAreaPrivate::isActivated
+    return self.uglySide.call('ritual_get_15QMdiAreaPrivate11isActivated')
+
+  @isSubWindowsTiled.GET
+  def _getIsSubWindowsTiled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiAreaPrivate::isSubWindowsTiled'.
+    """
+    #  reads the data member bool QMdiAreaPrivate::isSubWindowsTiled
+    return self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate17isSubWindowsTiled',
+    )
+
+  @showActiveWindowMaximized.GET
+  def _getShowActiveWindowMaximized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiAreaPrivate::showActiveWindowMaximized'.
+    """
+    #  reads the data member bool QMdiAreaPrivate::showActiveWindowMaximized
+    return self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate25showActiveWindowMaximized',
+    )
+
+  @tileCalledFromResizeEvent.GET
+  def _getTileCalledFromResizeEvent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiAreaPrivate::tileCalledFromResizeEvent'.
+    """
+    #  reads the data member bool QMdiAreaPrivate::tileCalledFromResizeEvent
+    return self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate25tileCalledFromResizeEvent',
+    )
+
+  @updatesDisabledByUs.GET
+  def _getUpdatesDisabledByUs(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiAreaPrivate::updatesDisabledByUs'.
+    """
+    #  reads the data member bool QMdiAreaPrivate::updatesDisabledByUs
+    return self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate19updatesDisabledByUs',
+    )
+
+  @inViewModeChange.GET
+  def _getInViewModeChange(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMdiAreaPrivate::inViewModeChange'.
+    """
+    #  reads the data member bool QMdiAreaPrivate::inViewModeChange
+    return self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate16inViewModeChange',
+    )
+
+  @indexToNextWindow.GET
+  def _getIndexToNextWindow(self) -> int:
+    """
+    Reads Qt's data member 'int QMdiAreaPrivate::indexToNextWindow'.
+    """
+    #  reads the data member int QMdiAreaPrivate::indexToNextWindow
+    return self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate17indexToNextWindow',
+    )
+
+  @indexToPreviousWindow.GET
+  def _getIndexToPreviousWindow(self) -> int:
+    """
+    Reads Qt's data member 'int QMdiAreaPrivate::indexToPreviousWindow'.
+    """
+    #  reads the data member int QMdiAreaPrivate::indexToPreviousWindow
+    return self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate21indexToPreviousWindow',
+    )
+
+  @indexToHighlighted.GET
+  def _getIndexToHighlighted(self) -> int:
+    """
+    Reads Qt's data member 'int QMdiAreaPrivate::indexToHighlighted'.
+    """
+    #  reads the data member int QMdiAreaPrivate::indexToHighlighted
+    return self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate18indexToHighlighted',
+    )
+
+  @indexToLastActiveTab.GET
+  def _getIndexToLastActiveTab(self) -> int:
+    """
+    Reads Qt's data member 'int QMdiAreaPrivate::indexToLastActiveTab'.
+    """
+    #  reads the data member int QMdiAreaPrivate::indexToLastActiveTab
+    return self.uglySide.call(
+        'ritual_get_15QMdiAreaPrivate20indexToLastActiveTab',
+    )
 
   def scrollBarsEnabled(self) -> bool:
     """
@@ -242,6 +577,377 @@ class QMdiAreaPrivate(QAbstractScrollAreaPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cascader.SET
+  def _setCascader(self, value: QMdi.Rearranger) -> None:
+    """
+    Writes Qt's data member 'QMdi::Rearranger * QMdiAreaPrivate::cascader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QMdi.Rearranger, NoneType)):
+      raise TypeException('cascader', value, QMdi.Rearranger, NoneType)
+    #  writes the data member QMdi::Rearranger * QMdiAreaPrivate::cascader
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate8cascader', self._addressOf(value),
+    )
+
+  @regularTiler.SET
+  def _setRegularTiler(self, value: QMdi.Rearranger) -> None:
+    """
+    Writes Qt's data member 'QMdi::Rearranger *
+    QMdiAreaPrivate::regularTiler'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QMdi.Rearranger, NoneType)):
+      raise TypeException('regularTiler', value, QMdi.Rearranger, NoneType)
+    #  writes the data member QMdi::Rearranger *
+    #      QMdiAreaPrivate::regularTiler
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate12regularTiler', self._addressOf(value),
+    )
+
+  @iconTiler.SET
+  def _setIconTiler(self, value: QMdi.Rearranger) -> None:
+    """
+    Writes Qt's data member 'QMdi::Rearranger * QMdiAreaPrivate::iconTiler'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QMdi.Rearranger, NoneType)):
+      raise TypeException('iconTiler', value, QMdi.Rearranger, NoneType)
+    #  writes the data member QMdi::Rearranger * QMdiAreaPrivate::iconTiler
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate9iconTiler', self._addressOf(value),
+    )
+
+  @placer.SET
+  def _setPlacer(self, value: QMdi.Placer) -> None:
+    """
+    Writes Qt's data member 'QMdi::Placer * QMdiAreaPrivate::placer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QMdi.Placer, NoneType)):
+      raise TypeException('placer', value, QMdi.Placer, NoneType)
+    #  writes the data member QMdi::Placer * QMdiAreaPrivate::placer
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate6placer', self._addressOf(value),
+    )
+
+  @rubberBand.SET
+  def _setRubberBand(self, value: QRubberBand) -> None:
+    """
+    Writes Qt's data member 'QRubberBand * QMdiAreaPrivate::rubberBand'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRubberBand
+    if not isinstance(value, (QRubberBand, NoneType)):
+      raise TypeException('rubberBand', value, QRubberBand, NoneType)
+    #  writes the data member QRubberBand * QMdiAreaPrivate::rubberBand
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate10rubberBand', self._addressOf(value),
+    )
+
+  @pendingRearrangements.SET
+  def _setPendingRearrangements(self, value: QList[QMdi.Rearranger]) -> None:
+    """
+    Writes Qt's data member 'QList<QMdi::Rearranger *>
+    QMdiAreaPrivate::pendingRearrangements'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QMdi.Rearranger](value)
+    if not isinstance(value, QList[QMdi.Rearranger]):
+      raise TypeException(
+          'pendingRearrangements', value, QList[QMdi.Rearranger])
+    #  writes the data member QList<QMdi::Rearranger *>
+    #      QMdiAreaPrivate::pendingRearrangements
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate21pendingRearrangements',
+        self._valueOf(value),
+    )
+
+  @indicesToActivatedChildren.SET
+  def _setIndicesToActivatedChildren(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QMdiAreaPrivate::indicesToActivatedChildren'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('indicesToActivatedChildren', value, QList[int])
+    #  writes the data member QList<int>
+    #      QMdiAreaPrivate::indicesToActivatedChildren
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate26indicesToActivatedChildren',
+        self._valueOf(value),
+    )
+
+  @background.SET
+  def _setBackground(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QMdiAreaPrivate::background'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('background', value, QBrush)
+    #  writes the data member QBrush QMdiAreaPrivate::background
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate10background', self._valueOf(value),
+    )
+
+  @activationOrder.SET
+  def _setActivationOrder(self, value: QMdiArea.WindowOrder) -> None:
+    """
+    Writes Qt's data member 'QMdiArea::WindowOrder
+    QMdiAreaPrivate::activationOrder'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QMdiArea.WindowOrder):
+      raise TypeException('activationOrder', value, QMdiArea.WindowOrder)
+    #  writes the data member QMdiArea::WindowOrder
+    #      QMdiAreaPrivate::activationOrder
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate15activationOrder', value.value,
+    )
+
+  @options.SET
+  def _setOptions(self, value: QMdiArea.AreaOptions) -> None:
+    """
+    Writes Qt's data member 'QMdiArea::AreaOptions QMdiAreaPrivate::options'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMdiArea.AreaOptions):
+      raise TypeException('options', value, QMdiArea.AreaOptions)
+    #  writes the data member QMdiArea::AreaOptions QMdiAreaPrivate::options
+    self.uglySide.call('ritual_set_15QMdiAreaPrivate7options', value.value)
+
+  @viewMode.SET
+  def _setViewMode(self, value: QMdiArea.ViewMode) -> None:
+    """
+    Writes Qt's data member 'QMdiArea::ViewMode QMdiAreaPrivate::viewMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMdiArea.ViewMode):
+      raise TypeException('viewMode', value, QMdiArea.ViewMode)
+    #  writes the data member QMdiArea::ViewMode QMdiAreaPrivate::viewMode
+    self.uglySide.call('ritual_set_15QMdiAreaPrivate8viewMode', value.value)
+
+  @documentMode.SET
+  def _setDocumentMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiAreaPrivate::documentMode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('documentMode', value, bool)
+    #  writes the data member bool QMdiAreaPrivate::documentMode
+    self.uglySide.call('ritual_set_15QMdiAreaPrivate12documentMode', value)
+
+  @tabsClosable.SET
+  def _setTabsClosable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiAreaPrivate::tabsClosable'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('tabsClosable', value, bool)
+    #  writes the data member bool QMdiAreaPrivate::tabsClosable
+    self.uglySide.call('ritual_set_15QMdiAreaPrivate12tabsClosable', value)
+
+  @tabsMovable.SET
+  def _setTabsMovable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiAreaPrivate::tabsMovable'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('tabsMovable', value, bool)
+    #  writes the data member bool QMdiAreaPrivate::tabsMovable
+    self.uglySide.call('ritual_set_15QMdiAreaPrivate11tabsMovable', value)
+
+  @tabShape.SET
+  def _setTabShape(self, value: QTabWidget.TabShape) -> None:
+    """
+    Writes Qt's data member 'QTabWidget::TabShape QMdiAreaPrivate::tabShape'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QTabWidget.TabShape):
+      raise TypeException('tabShape', value, QTabWidget.TabShape)
+    #  writes the data member QTabWidget::TabShape QMdiAreaPrivate::tabShape
+    self.uglySide.call('ritual_set_15QMdiAreaPrivate8tabShape', value.value)
+
+  @tabPosition.SET
+  def _setTabPosition(self, value: QTabWidget.TabPosition) -> None:
+    """
+    Writes Qt's data member 'QTabWidget::TabPosition
+    QMdiAreaPrivate::tabPosition'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QTabWidget.TabPosition):
+      raise TypeException('tabPosition', value, QTabWidget.TabPosition)
+    #  writes the data member QTabWidget::TabPosition
+    #      QMdiAreaPrivate::tabPosition
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate11tabPosition', value.value,
+    )
+
+  @ignoreGeometryChange.SET
+  def _setIgnoreGeometryChange(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiAreaPrivate::ignoreGeometryChange'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ignoreGeometryChange', value, bool)
+    #  writes the data member bool QMdiAreaPrivate::ignoreGeometryChange
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate20ignoreGeometryChange', value,
+    )
+
+  @ignoreWindowStateChange.SET
+  def _setIgnoreWindowStateChange(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiAreaPrivate::ignoreWindowStateChange'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ignoreWindowStateChange', value, bool)
+    #  writes the data member bool QMdiAreaPrivate::ignoreWindowStateChange
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate23ignoreWindowStateChange', value,
+    )
+
+  @isActivated.SET
+  def _setIsActivated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiAreaPrivate::isActivated'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isActivated', value, bool)
+    #  writes the data member bool QMdiAreaPrivate::isActivated
+    self.uglySide.call('ritual_set_15QMdiAreaPrivate11isActivated', value)
+
+  @isSubWindowsTiled.SET
+  def _setIsSubWindowsTiled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiAreaPrivate::isSubWindowsTiled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isSubWindowsTiled', value, bool)
+    #  writes the data member bool QMdiAreaPrivate::isSubWindowsTiled
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate17isSubWindowsTiled', value,
+    )
+
+  @showActiveWindowMaximized.SET
+  def _setShowActiveWindowMaximized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QMdiAreaPrivate::showActiveWindowMaximized'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showActiveWindowMaximized', value, bool)
+    #  writes the data member bool QMdiAreaPrivate::showActiveWindowMaximized
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate25showActiveWindowMaximized', value,
+    )
+
+  @tileCalledFromResizeEvent.SET
+  def _setTileCalledFromResizeEvent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QMdiAreaPrivate::tileCalledFromResizeEvent'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('tileCalledFromResizeEvent', value, bool)
+    #  writes the data member bool QMdiAreaPrivate::tileCalledFromResizeEvent
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate25tileCalledFromResizeEvent', value,
+    )
+
+  @updatesDisabledByUs.SET
+  def _setUpdatesDisabledByUs(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiAreaPrivate::updatesDisabledByUs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('updatesDisabledByUs', value, bool)
+    #  writes the data member bool QMdiAreaPrivate::updatesDisabledByUs
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate19updatesDisabledByUs', value,
+    )
+
+  @inViewModeChange.SET
+  def _setInViewModeChange(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMdiAreaPrivate::inViewModeChange'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inViewModeChange', value, bool)
+    #  writes the data member bool QMdiAreaPrivate::inViewModeChange
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate16inViewModeChange', value,
+    )
+
+  @indexToNextWindow.SET
+  def _setIndexToNextWindow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMdiAreaPrivate::indexToNextWindow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('indexToNextWindow', value, int)
+    #  writes the data member int QMdiAreaPrivate::indexToNextWindow
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate17indexToNextWindow', value,
+    )
+
+  @indexToPreviousWindow.SET
+  def _setIndexToPreviousWindow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMdiAreaPrivate::indexToPreviousWindow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('indexToPreviousWindow', value, int)
+    #  writes the data member int QMdiAreaPrivate::indexToPreviousWindow
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate21indexToPreviousWindow', value,
+    )
+
+  @indexToHighlighted.SET
+  def _setIndexToHighlighted(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMdiAreaPrivate::indexToHighlighted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('indexToHighlighted', value, int)
+    #  writes the data member int QMdiAreaPrivate::indexToHighlighted
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate18indexToHighlighted', value,
+    )
+
+  @indexToLastActiveTab.SET
+  def _setIndexToLastActiveTab(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMdiAreaPrivate::indexToLastActiveTab'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('indexToLastActiveTab', value, int)
+    #  writes the data member int QMdiAreaPrivate::indexToLastActiveTab
+    self.uglySide.call(
+        'ritual_set_15QMdiAreaPrivate20indexToLastActiveTab', value,
+    )
 
   @overload()
   @overload(bool)

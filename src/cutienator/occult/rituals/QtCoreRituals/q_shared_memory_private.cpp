@@ -582,3 +582,107 @@ bool ritual_ZN20QSharedMemoryPrivate9tryLockerEP19QSharedMemoryLockerRK7QString(
 #endif  // QT_CONFIG(systemsemaphore)
 
 #endif  // QT_CONFIG(sharedmemory)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(sharedmemory)
+#include <QtCore/qtipccommon.h>
+
+//  reads the data member void * QSharedMemoryPrivate::memory
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QSharedMemoryPrivate6memory(QSharedMemoryPrivate *self) {
+  return self->memory;
+}
+
+//  writes the data member void * QSharedMemoryPrivate::memory
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSharedMemoryPrivate6memory(
+    QSharedMemoryPrivate *self,
+    void *value) {
+  self->memory = value;
+}
+
+//  reads the data member qsizetype QSharedMemoryPrivate::size
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QSharedMemoryPrivate4size(
+    QSharedMemoryPrivate *self) {
+  return self->size;
+}
+
+//  writes the data member qsizetype QSharedMemoryPrivate::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSharedMemoryPrivate4size(
+    QSharedMemoryPrivate *self,
+    qsizetype value) {
+  self->size = value;
+}
+
+//  reads the data member QNativeIpcKey QSharedMemoryPrivate::nativeKey
+extern "C" Q_DECL_EXPORT
+QNativeIpcKey *ritual_get_20QSharedMemoryPrivate9nativeKey(
+    QSharedMemoryPrivate *self) {
+  return &self->nativeKey;
+}
+
+//  writes the data member QNativeIpcKey QSharedMemoryPrivate::nativeKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSharedMemoryPrivate9nativeKey(
+    QSharedMemoryPrivate *self,
+    const QNativeIpcKey *value) {
+  self->nativeKey = *value;
+}
+
+//  reads the data member QString QSharedMemoryPrivate::errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QSharedMemoryPrivate11errorString(
+    QSharedMemoryPrivate *self) {
+  return new QString(self->errorString);
+}
+
+//  writes the data member QString QSharedMemoryPrivate::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSharedMemoryPrivate11errorString(
+    QSharedMemoryPrivate *self,
+    const QString *value) {
+  self->errorString = *value;
+}
+
+#if QT_CONFIG(systemsemaphore)
+//  reads the data member bool QSharedMemoryPrivate::lockedByMe
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QSharedMemoryPrivate10lockedByMe(
+    QSharedMemoryPrivate *self) {
+  return self->lockedByMe;
+}
+#endif  // QT_CONFIG(systemsemaphore)
+
+#if QT_CONFIG(systemsemaphore)
+//  writes the data member bool QSharedMemoryPrivate::lockedByMe
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSharedMemoryPrivate10lockedByMe(
+    QSharedMemoryPrivate *self,
+    bool value) {
+  self->lockedByMe = value;
+}
+#endif  // QT_CONFIG(systemsemaphore)
+
+//  reads the data member QSharedMemory::SharedMemoryError
+//      QSharedMemoryPrivate::error
+extern "C" Q_DECL_EXPORT
+QSharedMemory::SharedMemoryError ritual_get_20QSharedMemoryPrivate5error(
+    QSharedMemoryPrivate *self) {
+  return self->error;
+}
+
+//  writes the data member QSharedMemory::SharedMemoryError
+//      QSharedMemoryPrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSharedMemoryPrivate5error(
+    QSharedMemoryPrivate *self,
+    QSharedMemory::SharedMemoryError value) {
+  self->error = value;
+}
+
+#endif  // QT_CONFIG(sharedmemory)

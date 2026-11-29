@@ -53,3 +53,36 @@ void ritual_ZN15DomDesignerData18setElementPropertyERK5QListIP11DomPropertyE(
     const QList<DomProperty *> *a) {
   self->setElementProperty(*a);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomDesignerData::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15DomDesignerData10m_children(DomDesignerData *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomDesignerData::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomDesignerData10m_children(
+    DomDesignerData *self,
+    uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomProperty *> DomDesignerData::m_property
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_15DomDesignerData10m_property(
+    DomDesignerData *self) {
+  return &self->m_property;
+}
+
+//  writes the data member QList<DomProperty *> DomDesignerData::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomDesignerData10m_property(
+    DomDesignerData *self,
+    const QList<DomProperty *> *value) {
+  self->m_property = *value;
+}

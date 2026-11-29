@@ -25,6 +25,15 @@
     ],
     "ritual_drop_QtProtobufPrivate_QProtobufFieldInfo__QUtf8StringView": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QtProtobufPrivate18QProtobufFieldInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QtProtobufPrivate18QProtobufFieldInfo8ordering": [
+      "address", "address"
+    ],
+    "ritual_get_17QtProtobufPrivate18QProtobufFieldInfo5index": [
+      "int", "address"
     ]
   }
 }

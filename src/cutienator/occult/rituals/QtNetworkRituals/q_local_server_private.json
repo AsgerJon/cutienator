@@ -10,6 +10,40 @@
     "ritual_ZN19QLocalServerPrivateC1Ev": ["address"],
     "ritual_ZN19QLocalServerPrivate33_qt_property_socketOptions_offsetEv": [
       "size_t"
+    ],
+    "ritual_get_19QLocalServerPrivate12listenSocket": ["int", "address"],
+    "ritual_set_19QLocalServerPrivate12listenSocket": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QLocalServerPrivate14socketNotifier": [
+      "address", "address"
+    ],
+    "ritual_set_19QLocalServerPrivate14socketNotifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QLocalServerPrivate10serverName": ["text", "address"],
+    "ritual_set_19QLocalServerPrivate10serverName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QLocalServerPrivate14fullServerName": ["text", "address"],
+    "ritual_set_19QLocalServerPrivate14fullServerName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QLocalServerPrivate21maxPendingConnections": [
+      "int", "address"
+    ],
+    "ritual_set_19QLocalServerPrivate21maxPendingConnections": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QLocalServerPrivate11errorString": ["text", "address"],
+    "ritual_set_19QLocalServerPrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QLocalServerPrivate5error": ["int", "address"],
+    "ritual_set_19QLocalServerPrivate5error": ["nothing", "address", "int"],
+    "ritual_get_19QLocalServerPrivate13listenBacklog": ["int", "address"],
+    "ritual_set_19QLocalServerPrivate13listenBacklog": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -21,6 +21,24 @@
     ],
     "ritual_ZN15QMetalSwapChain14createOrResizeEv": ["bool", "address"],
     "ritual_ZN15QMetalSwapChain7hdrInfoEv": ["address", "address"],
-    "ritual_take_QMetalSwapChain": ["bool", "address", "chars", "address"]
+    "ritual_take_QMetalSwapChain": ["bool", "address", "chars", "address"],
+    "ritual_get_15QMetalSwapChain6window": ["address", "address"],
+    "ritual_set_15QMetalSwapChain6window": ["nothing", "address", "address"],
+    "ritual_get_15QMetalSwapChain9pixelSize": ["address", "address"],
+    "ritual_set_15QMetalSwapChain9pixelSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMetalSwapChain16currentFrameSlot": ["int", "address"],
+    "ritual_set_15QMetalSwapChain16currentFrameSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QMetalSwapChain10frameCount": ["int", "address"],
+    "ritual_set_15QMetalSwapChain10frameCount": ["nothing", "address", "int"],
+    "ritual_get_15QMetalSwapChain7samples": ["int", "address"],
+    "ritual_set_15QMetalSwapChain7samples": ["nothing", "address", "int"],
+    "ritual_get_15QMetalSwapChain2ds": ["address", "address"],
+    "ritual_set_15QMetalSwapChain2ds": ["nothing", "address", "address"],
+    "ritual_get_15QMetalSwapChain1d": ["address", "address"],
+    "ritual_set_15QMetalSwapChain1d": ["nothing", "address", "address"]
   }
 }

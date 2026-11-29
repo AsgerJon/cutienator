@@ -200,3 +200,228 @@ bool ritual_take_Qt3DExtras_QPerVertexColorMaterialPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_QPerVertexColorMaterialPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DRender::QEffect *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexEffect
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QEffect *ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate14m_vertexEffect(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self) {
+  return self->m_vertexEffect;
+}
+
+//  writes the data member Qt3DRender::QEffect *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexEffect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate14m_vertexEffect(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self,
+    Qt3DRender::QEffect *value) {
+  self->m_vertexEffect = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexGL3Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexGL3Technique(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self) {
+  return self->m_vertexGL3Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexGL3Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexGL3Technique(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_vertexGL3Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexGL2Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexGL2Technique(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self) {
+  return self->m_vertexGL2Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexGL2Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexGL2Technique(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_vertexGL2Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexES2Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexES2Technique(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self) {
+  return self->m_vertexES2Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexES2Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexES2Technique(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_vertexES2Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexRHITechnique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexRHITechnique(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self) {
+  return self->m_vertexRHITechnique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexRHITechnique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexRHITechnique(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_vertexRHITechnique = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexGL3RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexGL3RenderPass(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self) {
+  return self->m_vertexGL3RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexGL3RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexGL3RenderPass(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_vertexGL3RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexGL2RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexGL2RenderPass(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self) {
+  return self->m_vertexGL2RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexGL2RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexGL2RenderPass(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_vertexGL2RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexES2RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexES2RenderPass(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self) {
+  return self->m_vertexES2RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexES2RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexES2RenderPass(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_vertexES2RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexRHIRenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexRHIRenderPass(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self) {
+  return self->m_vertexRHIRenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexRHIRenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate21m_vertexRHIRenderPass(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_vertexRHIRenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexGL3Shader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate17m_vertexGL3Shader(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self) {
+  return self->m_vertexGL3Shader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexGL3Shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate17m_vertexGL3Shader(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_vertexGL3Shader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexGL2ES2Shader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexGL2ES2Shader(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self) {
+  return self->m_vertexGL2ES2Shader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexGL2ES2Shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate20m_vertexGL2ES2Shader(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_vertexGL2ES2Shader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexRHIShader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate17m_vertexRHIShader(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self) {
+  return self->m_vertexRHIShader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_vertexRHIShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate17m_vertexRHIShader(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_vertexRHIShader = value;
+}
+
+//  reads the data member Qt3DRender::QFilterKey *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_filterKey
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QFilterKey *ritual_get_10Qt3DExtras30QPerVertexColorMaterialPrivate11m_filterKey(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self) {
+  return self->m_filterKey;
+}
+
+//  writes the data member Qt3DRender::QFilterKey *
+//      Qt3DExtras::QPerVertexColorMaterialPrivate::m_filterKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate11m_filterKey(
+    Qt3DExtras::QPerVertexColorMaterialPrivate *self,
+    Qt3DRender::QFilterKey *value) {
+  self->m_filterKey = value;
+}

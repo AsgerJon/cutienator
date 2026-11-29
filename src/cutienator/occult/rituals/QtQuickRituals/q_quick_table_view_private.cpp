@@ -2730,3 +2730,1153 @@ int ritual_own_ZNK22QQuickTableViewPrivate17visualColumnIndexEi(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_tableview)
+#include <QtQml/QtQml>
+#include <QtQml/qjsvalue.h>
+#include <QtCore/qmargins.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<int, FxTableItem *>
+//      QQuickTableViewPrivate::loadedItems
+extern "C" Q_DECL_EXPORT
+QHash<int, FxTableItem *> *ritual_get_22QQuickTableViewPrivate11loadedItems(
+    QQuickTableViewPrivate *self) {
+  return &self->loadedItems;
+}
+
+//  writes the data member QHash<int, FxTableItem *>
+//      QQuickTableViewPrivate::loadedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate11loadedItems(
+    QQuickTableViewPrivate *self,
+    const QHash<int, FxTableItem *> *value) {
+  self->loadedItems = *value;
+}
+
+//  reads the data member QQmlInstanceModel * QQuickTableViewPrivate::model
+extern "C" Q_DECL_EXPORT
+QQmlInstanceModel *ritual_get_22QQuickTableViewPrivate5model(
+    QQuickTableViewPrivate *self) {
+  return self->model;
+}
+
+//  writes the data member QQmlInstanceModel * QQuickTableViewPrivate::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate5model(
+    QQuickTableViewPrivate *self,
+    QQmlInstanceModel *value) {
+  self->model = value;
+}
+
+//  reads the data member QVariant QQuickTableViewPrivate::assignedModel
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_22QQuickTableViewPrivate13assignedModel(
+    QQuickTableViewPrivate *self) {
+  return &self->assignedModel;
+}
+
+//  writes the data member QVariant QQuickTableViewPrivate::assignedModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate13assignedModel(
+    QQuickTableViewPrivate *self,
+    const QVariant *value) {
+  self->assignedModel = *value;
+}
+
+//  reads the data member QRectF QQuickTableViewPrivate::loadedTableOuterRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_22QQuickTableViewPrivate20loadedTableOuterRect(
+    QQuickTableViewPrivate *self) {
+  return &self->loadedTableOuterRect;
+}
+
+//  writes the data member QRectF
+//      QQuickTableViewPrivate::loadedTableOuterRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate20loadedTableOuterRect(
+    QQuickTableViewPrivate *self,
+    const QRectF *value) {
+  self->loadedTableOuterRect = *value;
+}
+
+//  reads the data member QRectF QQuickTableViewPrivate::loadedTableInnerRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_22QQuickTableViewPrivate20loadedTableInnerRect(
+    QQuickTableViewPrivate *self) {
+  return &self->loadedTableInnerRect;
+}
+
+//  writes the data member QRectF
+//      QQuickTableViewPrivate::loadedTableInnerRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate20loadedTableInnerRect(
+    QQuickTableViewPrivate *self,
+    const QRectF *value) {
+  self->loadedTableInnerRect = *value;
+}
+
+//  reads the data member QPointF QQuickTableViewPrivate::origin
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickTableViewPrivate6origin(
+    QQuickTableViewPrivate *self) {
+  return &self->origin;
+}
+
+//  writes the data member QPointF QQuickTableViewPrivate::origin
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate6origin(
+    QQuickTableViewPrivate *self,
+    const QPointF *value) {
+  self->origin = *value;
+}
+
+//  reads the data member QSizeF QQuickTableViewPrivate::endExtent
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_22QQuickTableViewPrivate9endExtent(
+    QQuickTableViewPrivate *self) {
+  return &self->endExtent;
+}
+
+//  writes the data member QSizeF QQuickTableViewPrivate::endExtent
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate9endExtent(
+    QQuickTableViewPrivate *self,
+    const QSizeF *value) {
+  self->endExtent = *value;
+}
+
+//  reads the data member QRectF QQuickTableViewPrivate::viewportRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_22QQuickTableViewPrivate12viewportRect(
+    QQuickTableViewPrivate *self) {
+  return &self->viewportRect;
+}
+
+//  writes the data member QRectF QQuickTableViewPrivate::viewportRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate12viewportRect(
+    QQuickTableViewPrivate *self,
+    const QRectF *value) {
+  self->viewportRect = *value;
+}
+
+//  reads the data member QSize QQuickTableViewPrivate::tableSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QQuickTableViewPrivate9tableSize(
+    QQuickTableViewPrivate *self) {
+  return &self->tableSize;
+}
+
+//  writes the data member QSize QQuickTableViewPrivate::tableSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate9tableSize(
+    QQuickTableViewPrivate *self,
+    const QSize *value) {
+  self->tableSize = *value;
+}
+
+//  reads the data member RebuildState QQuickTableViewPrivate::rebuildState
+extern "C" Q_DECL_EXPORT
+QQuickTableViewPrivate::RebuildState ritual_get_22QQuickTableViewPrivate12rebuildState(
+    QQuickTableViewPrivate *self) {
+  return self->rebuildState;
+}
+
+//  writes the data member RebuildState QQuickTableViewPrivate::rebuildState
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate12rebuildState(
+    QQuickTableViewPrivate *self,
+    QQuickTableViewPrivate::RebuildState value) {
+  self->rebuildState = value;
+}
+
+//  reads the data member RebuildOptions
+//      QQuickTableViewPrivate::rebuildOptions
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate14rebuildOptions(
+    QQuickTableViewPrivate *self) {
+  return static_cast<int>(self->rebuildOptions.toInt());
+}
+
+//  writes the data member RebuildOptions
+//      QQuickTableViewPrivate::rebuildOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate14rebuildOptions(
+    QQuickTableViewPrivate *self,
+    int value) {
+  self->rebuildOptions = QFlags<QQuickTableViewPrivate::RebuildOption>::fromInt(value);
+}
+
+//  reads the data member RebuildOptions
+//      QQuickTableViewPrivate::scheduledRebuildOptions
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate23scheduledRebuildOptions(
+    QQuickTableViewPrivate *self) {
+  return static_cast<int>(self->scheduledRebuildOptions.toInt());
+}
+
+//  writes the data member RebuildOptions
+//      QQuickTableViewPrivate::scheduledRebuildOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate23scheduledRebuildOptions(
+    QQuickTableViewPrivate *self,
+    int value) {
+  self->scheduledRebuildOptions = QFlags<QQuickTableViewPrivate::RebuildOption>::fromInt(value);
+}
+
+//  reads the data member TableEdgeLoadRequest
+//      QQuickTableViewPrivate::loadRequest
+extern "C" Q_DECL_EXPORT
+QQuickTableViewPrivate::TableEdgeLoadRequest *ritual_get_22QQuickTableViewPrivate11loadRequest(
+    QQuickTableViewPrivate *self) {
+  return &self->loadRequest;
+}
+
+//  writes the data member TableEdgeLoadRequest
+//      QQuickTableViewPrivate::loadRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate11loadRequest(
+    QQuickTableViewPrivate *self,
+    const QQuickTableViewPrivate::TableEdgeLoadRequest *value) {
+  self->loadRequest = *value;
+}
+
+//  reads the data member QSizeF QQuickTableViewPrivate::cellSpacing
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_22QQuickTableViewPrivate11cellSpacing(
+    QQuickTableViewPrivate *self) {
+  return &self->cellSpacing;
+}
+
+//  writes the data member QSizeF QQuickTableViewPrivate::cellSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate11cellSpacing(
+    QQuickTableViewPrivate *self,
+    const QSizeF *value) {
+  self->cellSpacing = *value;
+}
+
+//  reads the data member bool
+//      QQuickTableViewPrivate::blockItemCreatedCallback
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate24blockItemCreatedCallback(
+    QQuickTableViewPrivate *self) {
+  return self->blockItemCreatedCallback;
+}
+
+//  writes the data member bool
+//      QQuickTableViewPrivate::blockItemCreatedCallback
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate24blockItemCreatedCallback(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->blockItemCreatedCallback = value;
+}
+
+//  reads the data member bool QQuickTableViewPrivate::layoutWarningIssued
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate19layoutWarningIssued(
+    QQuickTableViewPrivate *self) {
+  return self->layoutWarningIssued;
+}
+
+//  writes the data member bool QQuickTableViewPrivate::layoutWarningIssued
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate19layoutWarningIssued(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->layoutWarningIssued = value;
+}
+
+//  reads the data member bool QQuickTableViewPrivate::polishing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate9polishing(
+    QQuickTableViewPrivate *self) {
+  return self->polishing;
+}
+
+//  writes the data member bool QQuickTableViewPrivate::polishing
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate9polishing(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->polishing = value;
+}
+
+//  reads the data member bool QQuickTableViewPrivate::syncVertically
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate14syncVertically(
+    QQuickTableViewPrivate *self) {
+  return self->syncVertically;
+}
+
+//  writes the data member bool QQuickTableViewPrivate::syncVertically
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate14syncVertically(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->syncVertically = value;
+}
+
+//  reads the data member bool QQuickTableViewPrivate::syncHorizontally
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate16syncHorizontally(
+    QQuickTableViewPrivate *self) {
+  return self->syncHorizontally;
+}
+
+//  writes the data member bool QQuickTableViewPrivate::syncHorizontally
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate16syncHorizontally(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->syncHorizontally = value;
+}
+
+//  reads the data member bool QQuickTableViewPrivate::inSetLocalViewportPos
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate21inSetLocalViewportPos(
+    QQuickTableViewPrivate *self) {
+  return self->inSetLocalViewportPos;
+}
+
+//  writes the data member bool QQuickTableViewPrivate::inSetLocalViewportPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate21inSetLocalViewportPos(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->inSetLocalViewportPos = value;
+}
+
+//  reads the data member bool
+//      QQuickTableViewPrivate::inSyncViewportPosRecursive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate26inSyncViewportPosRecursive(
+    QQuickTableViewPrivate *self) {
+  return self->inSyncViewportPosRecursive;
+}
+
+//  writes the data member bool
+//      QQuickTableViewPrivate::inSyncViewportPosRecursive
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate26inSyncViewportPosRecursive(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->inSyncViewportPosRecursive = value;
+}
+
+//  reads the data member bool QQuickTableViewPrivate::inUpdateContentSize
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate19inUpdateContentSize(
+    QQuickTableViewPrivate *self) {
+  return self->inUpdateContentSize;
+}
+
+//  writes the data member bool QQuickTableViewPrivate::inUpdateContentSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate19inUpdateContentSize(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->inUpdateContentSize = value;
+}
+
+//  reads the data member bool QQuickTableViewPrivate::animate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate7animate(
+    QQuickTableViewPrivate *self) {
+  return self->animate;
+}
+
+//  writes the data member bool QQuickTableViewPrivate::animate
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate7animate(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->animate = value;
+}
+
+//  reads the data member bool QQuickTableViewPrivate::keyNavigationEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate20keyNavigationEnabled(
+    QQuickTableViewPrivate *self) {
+  return self->keyNavigationEnabled;
+}
+
+//  writes the data member bool QQuickTableViewPrivate::keyNavigationEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate20keyNavigationEnabled(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->keyNavigationEnabled = value;
+}
+
+//  reads the data member bool
+//      QQuickTableViewPrivate::pointerNavigationEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate24pointerNavigationEnabled(
+    QQuickTableViewPrivate *self) {
+  return self->pointerNavigationEnabled;
+}
+
+//  writes the data member bool
+//      QQuickTableViewPrivate::pointerNavigationEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate24pointerNavigationEnabled(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->pointerNavigationEnabled = value;
+}
+
+//  reads the data member bool QQuickTableViewPrivate::alternatingRows
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate15alternatingRows(
+    QQuickTableViewPrivate *self) {
+  return self->alternatingRows;
+}
+
+//  writes the data member bool QQuickTableViewPrivate::alternatingRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate15alternatingRows(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->alternatingRows = value;
+}
+
+//  reads the data member bool QQuickTableViewPrivate::resizableColumns
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate16resizableColumns(
+    QQuickTableViewPrivate *self) {
+  return self->resizableColumns;
+}
+
+//  writes the data member bool QQuickTableViewPrivate::resizableColumns
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate16resizableColumns(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->resizableColumns = value;
+}
+
+//  reads the data member bool QQuickTableViewPrivate::resizableRows
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate13resizableRows(
+    QQuickTableViewPrivate *self) {
+  return self->resizableRows;
+}
+
+//  writes the data member bool QQuickTableViewPrivate::resizableRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate13resizableRows(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->resizableRows = value;
+}
+
+#if QT_CONFIG(cursor)
+//  reads the data member bool QQuickTableViewPrivate::m_cursorSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate11m_cursorSet(
+    QQuickTableViewPrivate *self) {
+  return self->m_cursorSet;
+}
+#endif  // QT_CONFIG(cursor)
+
+#if QT_CONFIG(cursor)
+//  writes the data member bool QQuickTableViewPrivate::m_cursorSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate11m_cursorSet(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->m_cursorSet = value;
+}
+#endif  // QT_CONFIG(cursor)
+
+//  reads the data member bool QQuickTableViewPrivate::isTransposed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate12isTransposed(
+    QQuickTableViewPrivate *self) {
+  return self->isTransposed;
+}
+
+//  writes the data member bool QQuickTableViewPrivate::isTransposed
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate12isTransposed(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->isTransposed = value;
+}
+
+//  reads the data member bool QQuickTableViewPrivate::warnNoSelectionModel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate20warnNoSelectionModel(
+    QQuickTableViewPrivate *self) {
+  return self->warnNoSelectionModel;
+}
+
+//  writes the data member bool QQuickTableViewPrivate::warnNoSelectionModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate20warnNoSelectionModel(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->warnNoSelectionModel = value;
+}
+
+//  reads the data member QQmlDelegateModel::DelegateModelAccess
+//      QQuickTableViewPrivate::assignedDelegateModelAccess
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModel::DelegateModelAccess ritual_get_22QQuickTableViewPrivate27assignedDelegateModelAccess(
+    QQuickTableViewPrivate *self) {
+  return self->assignedDelegateModelAccess;
+}
+
+//  writes the data member QQmlDelegateModel::DelegateModelAccess
+//      QQuickTableViewPrivate::assignedDelegateModelAccess
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate27assignedDelegateModelAccess(
+    QQuickTableViewPrivate *self,
+    QQmlDelegateModel::DelegateModelAccess value) {
+  self->assignedDelegateModelAccess = value;
+}
+
+//  reads the data member QJSValue QQuickTableViewPrivate::rowHeightProvider
+extern "C" Q_DECL_EXPORT
+QJSValue *ritual_get_22QQuickTableViewPrivate17rowHeightProvider(
+    QQuickTableViewPrivate *self) {
+  return &self->rowHeightProvider;
+}
+
+//  writes the data member QJSValue QQuickTableViewPrivate::rowHeightProvider
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate17rowHeightProvider(
+    QQuickTableViewPrivate *self,
+    const QJSValue *value) {
+  self->rowHeightProvider = *value;
+}
+
+//  reads the data member QJSValue
+//      QQuickTableViewPrivate::columnWidthProvider
+extern "C" Q_DECL_EXPORT
+QJSValue *ritual_get_22QQuickTableViewPrivate19columnWidthProvider(
+    QQuickTableViewPrivate *self) {
+  return &self->columnWidthProvider;
+}
+
+//  writes the data member QJSValue
+//      QQuickTableViewPrivate::columnWidthProvider
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate19columnWidthProvider(
+    QQuickTableViewPrivate *self,
+    const QJSValue *value) {
+  self->columnWidthProvider = *value;
+}
+
+//  reads the data member EdgeRange QQuickTableViewPrivate::cachedColumnWidth
+extern "C" Q_DECL_EXPORT
+QQuickTableViewPrivate::EdgeRange *ritual_get_22QQuickTableViewPrivate17cachedColumnWidth(
+    QQuickTableViewPrivate *self) {
+  return &self->cachedColumnWidth;
+}
+
+//  writes the data member EdgeRange
+//      QQuickTableViewPrivate::cachedColumnWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate17cachedColumnWidth(
+    QQuickTableViewPrivate *self,
+    const QQuickTableViewPrivate::EdgeRange *value) {
+  self->cachedColumnWidth = *value;
+}
+
+//  reads the data member EdgeRange QQuickTableViewPrivate::cachedRowHeight
+extern "C" Q_DECL_EXPORT
+QQuickTableViewPrivate::EdgeRange *ritual_get_22QQuickTableViewPrivate15cachedRowHeight(
+    QQuickTableViewPrivate *self) {
+  return &self->cachedRowHeight;
+}
+
+//  writes the data member EdgeRange QQuickTableViewPrivate::cachedRowHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate15cachedRowHeight(
+    QQuickTableViewPrivate *self,
+    const QQuickTableViewPrivate::EdgeRange *value) {
+  self->cachedRowHeight = *value;
+}
+
+//  reads the data member QSizeF QQuickTableViewPrivate::averageEdgeSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_22QQuickTableViewPrivate15averageEdgeSize(
+    QQuickTableViewPrivate *self) {
+  return &self->averageEdgeSize;
+}
+
+//  writes the data member QSizeF QQuickTableViewPrivate::averageEdgeSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate15averageEdgeSize(
+    QQuickTableViewPrivate *self,
+    const QSizeF *value) {
+  self->averageEdgeSize = *value;
+}
+
+//  reads the data member Qt::Orientations
+//      QQuickTableViewPrivate::assignedSyncDirection
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate21assignedSyncDirection(
+    QQuickTableViewPrivate *self) {
+  return static_cast<int>(self->assignedSyncDirection.toInt());
+}
+
+//  writes the data member Qt::Orientations
+//      QQuickTableViewPrivate::assignedSyncDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate21assignedSyncDirection(
+    QQuickTableViewPrivate *self,
+    int value) {
+  self->assignedSyncDirection = QFlags<Qt::Orientation>::fromInt(value);
+}
+
+//  reads the data member QQuickTableView::SelectionBehavior
+//      QQuickTableViewPrivate::selectionBehavior
+extern "C" Q_DECL_EXPORT
+QQuickTableView::SelectionBehavior ritual_get_22QQuickTableViewPrivate17selectionBehavior(
+    QQuickTableViewPrivate *self) {
+  return self->selectionBehavior;
+}
+
+//  writes the data member QQuickTableView::SelectionBehavior
+//      QQuickTableViewPrivate::selectionBehavior
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate17selectionBehavior(
+    QQuickTableViewPrivate *self,
+    QQuickTableView::SelectionBehavior value) {
+  self->selectionBehavior = value;
+}
+
+//  reads the data member QQuickTableView::SelectionMode
+//      QQuickTableViewPrivate::selectionMode
+extern "C" Q_DECL_EXPORT
+QQuickTableView::SelectionMode ritual_get_22QQuickTableViewPrivate13selectionMode(
+    QQuickTableViewPrivate *self) {
+  return self->selectionMode;
+}
+
+//  writes the data member QQuickTableView::SelectionMode
+//      QQuickTableViewPrivate::selectionMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate13selectionMode(
+    QQuickTableViewPrivate *self,
+    QQuickTableView::SelectionMode value) {
+  self->selectionMode = value;
+}
+
+//  reads the data member QItemSelectionModel::SelectionFlag
+//      QQuickTableViewPrivate::selectionFlag
+extern "C" Q_DECL_EXPORT
+QItemSelectionModel::SelectionFlag ritual_get_22QQuickTableViewPrivate13selectionFlag(
+    QQuickTableViewPrivate *self) {
+  return self->selectionFlag;
+}
+
+//  writes the data member QItemSelectionModel::SelectionFlag
+//      QQuickTableViewPrivate::selectionFlag
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate13selectionFlag(
+    QQuickTableViewPrivate *self,
+    QItemSelectionModel::SelectionFlag value) {
+  self->selectionFlag = value;
+}
+
+//  reads the data member bool QQuickTableViewPrivate::inSelectionModelUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate22inSelectionModelUpdate(
+    QQuickTableViewPrivate *self) {
+  return self->inSelectionModelUpdate;
+}
+
+//  writes the data member bool
+//      QQuickTableViewPrivate::inSelectionModelUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate22inSelectionModelUpdate(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->inSelectionModelUpdate = value;
+}
+
+//  reads the data member bool
+//      QQuickTableViewPrivate::needsModelSynchronization
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate25needsModelSynchronization(
+    QQuickTableViewPrivate *self) {
+  return self->needsModelSynchronization;
+}
+
+//  writes the data member bool
+//      QQuickTableViewPrivate::needsModelSynchronization
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate25needsModelSynchronization(
+    QQuickTableViewPrivate *self,
+    bool value) {
+  self->needsModelSynchronization = value;
+}
+
+//  reads the data member int
+//      QQuickTableViewPrivate::assignedPositionViewAtRowAfterRebuild
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate37assignedPositionViewAtRowAfterRebuild(
+    QQuickTableViewPrivate *self) {
+  return self->assignedPositionViewAtRowAfterRebuild;
+}
+
+//  writes the data member int
+//      QQuickTableViewPrivate::assignedPositionViewAtRowAfterRebuild
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate37assignedPositionViewAtRowAfterRebuild(
+    QQuickTableViewPrivate *self,
+    int value) {
+  self->assignedPositionViewAtRowAfterRebuild = value;
+}
+
+//  reads the data member int
+//      QQuickTableViewPrivate::assignedPositionViewAtColumnAfterRebuild
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate40assignedPositionViewAtColumnAfterRebuild(
+    QQuickTableViewPrivate *self) {
+  return self->assignedPositionViewAtColumnAfterRebuild;
+}
+
+//  writes the data member int
+//      QQuickTableViewPrivate::assignedPositionViewAtColumnAfterRebuild
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate40assignedPositionViewAtColumnAfterRebuild(
+    QQuickTableViewPrivate *self,
+    int value) {
+  self->assignedPositionViewAtColumnAfterRebuild = value;
+}
+
+//  reads the data member int
+//      QQuickTableViewPrivate::positionViewAtRowAfterRebuild
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate29positionViewAtRowAfterRebuild(
+    QQuickTableViewPrivate *self) {
+  return self->positionViewAtRowAfterRebuild;
+}
+
+//  writes the data member int
+//      QQuickTableViewPrivate::positionViewAtRowAfterRebuild
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate29positionViewAtRowAfterRebuild(
+    QQuickTableViewPrivate *self,
+    int value) {
+  self->positionViewAtRowAfterRebuild = value;
+}
+
+//  reads the data member int
+//      QQuickTableViewPrivate::positionViewAtColumnAfterRebuild
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate32positionViewAtColumnAfterRebuild(
+    QQuickTableViewPrivate *self) {
+  return self->positionViewAtColumnAfterRebuild;
+}
+
+//  writes the data member int
+//      QQuickTableViewPrivate::positionViewAtColumnAfterRebuild
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate32positionViewAtColumnAfterRebuild(
+    QQuickTableViewPrivate *self,
+    int value) {
+  self->positionViewAtColumnAfterRebuild = value;
+}
+
+//  reads the data member qreal
+//      QQuickTableViewPrivate::positionViewAtRowOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickTableViewPrivate23positionViewAtRowOffset(
+    QQuickTableViewPrivate *self) {
+  return self->positionViewAtRowOffset;
+}
+
+//  writes the data member qreal
+//      QQuickTableViewPrivate::positionViewAtRowOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate23positionViewAtRowOffset(
+    QQuickTableViewPrivate *self,
+    qreal value) {
+  self->positionViewAtRowOffset = value;
+}
+
+//  reads the data member qreal
+//      QQuickTableViewPrivate::positionViewAtColumnOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickTableViewPrivate26positionViewAtColumnOffset(
+    QQuickTableViewPrivate *self) {
+  return self->positionViewAtColumnOffset;
+}
+
+//  writes the data member qreal
+//      QQuickTableViewPrivate::positionViewAtColumnOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate26positionViewAtColumnOffset(
+    QQuickTableViewPrivate *self,
+    qreal value) {
+  self->positionViewAtColumnOffset = value;
+}
+
+//  reads the data member QRectF
+//      QQuickTableViewPrivate::positionViewAtRowSubRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_22QQuickTableViewPrivate24positionViewAtRowSubRect(
+    QQuickTableViewPrivate *self) {
+  return &self->positionViewAtRowSubRect;
+}
+
+//  writes the data member QRectF
+//      QQuickTableViewPrivate::positionViewAtRowSubRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate24positionViewAtRowSubRect(
+    QQuickTableViewPrivate *self,
+    const QRectF *value) {
+  self->positionViewAtRowSubRect = *value;
+}
+
+//  reads the data member QRectF
+//      QQuickTableViewPrivate::positionViewAtColumnSubRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_22QQuickTableViewPrivate27positionViewAtColumnSubRect(
+    QQuickTableViewPrivate *self) {
+  return &self->positionViewAtColumnSubRect;
+}
+
+//  writes the data member QRectF
+//      QQuickTableViewPrivate::positionViewAtColumnSubRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate27positionViewAtColumnSubRect(
+    QQuickTableViewPrivate *self,
+    const QRectF *value) {
+  self->positionViewAtColumnSubRect = *value;
+}
+
+//  reads the data member Qt::Alignment
+//      QQuickTableViewPrivate::positionViewAtRowAlignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate26positionViewAtRowAlignment(
+    QQuickTableViewPrivate *self) {
+  return static_cast<int>(self->positionViewAtRowAlignment.toInt());
+}
+
+//  writes the data member Qt::Alignment
+//      QQuickTableViewPrivate::positionViewAtRowAlignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate26positionViewAtRowAlignment(
+    QQuickTableViewPrivate *self,
+    int value) {
+  self->positionViewAtRowAlignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member Qt::Alignment
+//      QQuickTableViewPrivate::positionViewAtColumnAlignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate29positionViewAtColumnAlignment(
+    QQuickTableViewPrivate *self) {
+  return static_cast<int>(self->positionViewAtColumnAlignment.toInt());
+}
+
+//  writes the data member Qt::Alignment
+//      QQuickTableViewPrivate::positionViewAtColumnAlignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate29positionViewAtColumnAlignment(
+    QQuickTableViewPrivate *self,
+    int value) {
+  self->positionViewAtColumnAlignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member QPoint QQuickTableViewPrivate::selectionStartCell
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_22QQuickTableViewPrivate18selectionStartCell(
+    QQuickTableViewPrivate *self) {
+  return &self->selectionStartCell;
+}
+
+//  writes the data member QPoint QQuickTableViewPrivate::selectionStartCell
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate18selectionStartCell(
+    QQuickTableViewPrivate *self,
+    const QPoint *value) {
+  self->selectionStartCell = *value;
+}
+
+//  reads the data member QPoint QQuickTableViewPrivate::selectionEndCell
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_22QQuickTableViewPrivate16selectionEndCell(
+    QQuickTableViewPrivate *self) {
+  return &self->selectionEndCell;
+}
+
+//  writes the data member QPoint QQuickTableViewPrivate::selectionEndCell
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate16selectionEndCell(
+    QQuickTableViewPrivate *self,
+    const QPoint *value) {
+  self->selectionEndCell = *value;
+}
+
+//  reads the data member QItemSelection
+//      QQuickTableViewPrivate::existingSelection
+extern "C" Q_DECL_EXPORT
+QItemSelection *ritual_get_22QQuickTableViewPrivate17existingSelection(
+    QQuickTableViewPrivate *self) {
+  return &self->existingSelection;
+}
+
+//  writes the data member QItemSelection
+//      QQuickTableViewPrivate::existingSelection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate17existingSelection(
+    QQuickTableViewPrivate *self,
+    const QItemSelection *value) {
+  self->existingSelection = *value;
+}
+
+//  reads the data member QMargins QQuickTableViewPrivate::edgesBeforeRebuild
+extern "C" Q_DECL_EXPORT
+QMargins *ritual_get_22QQuickTableViewPrivate18edgesBeforeRebuild(
+    QQuickTableViewPrivate *self) {
+  return &self->edgesBeforeRebuild;
+}
+
+//  writes the data member QMargins
+//      QQuickTableViewPrivate::edgesBeforeRebuild
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate18edgesBeforeRebuild(
+    QQuickTableViewPrivate *self,
+    const QMargins *value) {
+  self->edgesBeforeRebuild = *value;
+}
+
+//  reads the data member QSize
+//      QQuickTableViewPrivate::tableSizeBeforeRebuild
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QQuickTableViewPrivate22tableSizeBeforeRebuild(
+    QQuickTableViewPrivate *self) {
+  return &self->tableSizeBeforeRebuild;
+}
+
+//  writes the data member QSize
+//      QQuickTableViewPrivate::tableSizeBeforeRebuild
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate22tableSizeBeforeRebuild(
+    QQuickTableViewPrivate *self,
+    const QSize *value) {
+  self->tableSizeBeforeRebuild = *value;
+}
+
+//  reads the data member int QQuickTableViewPrivate::currentRow
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate10currentRow(
+    QQuickTableViewPrivate *self) {
+  return self->currentRow;
+}
+
+//  writes the data member int QQuickTableViewPrivate::currentRow
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate10currentRow(
+    QQuickTableViewPrivate *self,
+    int value) {
+  self->currentRow = value;
+}
+
+//  reads the data member int QQuickTableViewPrivate::currentColumn
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate13currentColumn(
+    QQuickTableViewPrivate *self) {
+  return self->currentColumn;
+}
+
+//  writes the data member int QQuickTableViewPrivate::currentColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate13currentColumn(
+    QQuickTableViewPrivate *self,
+    int value) {
+  self->currentColumn = value;
+}
+
+//  reads the data member QQuickTableViewHoverHandler *
+//      QQuickTableViewPrivate::hoverHandler
+extern "C" Q_DECL_EXPORT
+QQuickTableViewHoverHandler *ritual_get_22QQuickTableViewPrivate12hoverHandler(
+    QQuickTableViewPrivate *self) {
+  return self->hoverHandler;
+}
+
+//  writes the data member QQuickTableViewHoverHandler *
+//      QQuickTableViewPrivate::hoverHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate12hoverHandler(
+    QQuickTableViewPrivate *self,
+    QQuickTableViewHoverHandler *value) {
+  self->hoverHandler = value;
+}
+
+//  reads the data member QQuickTableViewResizeHandler *
+//      QQuickTableViewPrivate::resizeHandler
+extern "C" Q_DECL_EXPORT
+QQuickTableViewResizeHandler *ritual_get_22QQuickTableViewPrivate13resizeHandler(
+    QQuickTableViewPrivate *self) {
+  return self->resizeHandler;
+}
+
+//  writes the data member QQuickTableViewResizeHandler *
+//      QQuickTableViewPrivate::resizeHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate13resizeHandler(
+    QQuickTableViewPrivate *self,
+    QQuickTableViewResizeHandler *value) {
+  self->resizeHandler = value;
+}
+
+#if QT_CONFIG(quick_draganddrop)
+//  reads the data member QQuickTableViewSectionDragHandler *
+//      QQuickTableViewPrivate::sectionDragHandler
+extern "C" Q_DECL_EXPORT
+QQuickTableViewSectionDragHandler *ritual_get_22QQuickTableViewPrivate18sectionDragHandler(
+    QQuickTableViewPrivate *self) {
+  return self->sectionDragHandler;
+}
+#endif  // QT_CONFIG(quick_draganddrop)
+
+#if QT_CONFIG(quick_draganddrop)
+//  writes the data member QQuickTableViewSectionDragHandler *
+//      QQuickTableViewPrivate::sectionDragHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate18sectionDragHandler(
+    QQuickTableViewPrivate *self,
+    QQuickTableViewSectionDragHandler *value) {
+  self->sectionDragHandler = value;
+}
+#endif  // QT_CONFIG(quick_draganddrop)
+
+//  reads the data member QQuickTableViewPointerHandler *
+//      QQuickTableViewPrivate::activePtrHandler
+extern "C" Q_DECL_EXPORT
+QQuickTableViewPointerHandler *ritual_get_22QQuickTableViewPrivate16activePtrHandler(
+    QQuickTableViewPrivate *self) {
+  return self->activePtrHandler;
+}
+
+//  writes the data member QQuickTableViewPointerHandler *
+//      QQuickTableViewPrivate::activePtrHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate16activePtrHandler(
+    QQuickTableViewPrivate *self,
+    QQuickTableViewPointerHandler *value) {
+  self->activePtrHandler = value;
+}
+
+//  reads the data member QQmlTableInstanceModel *
+//      QQuickTableViewPrivate::editModel
+extern "C" Q_DECL_EXPORT
+QQmlTableInstanceModel *ritual_get_22QQuickTableViewPrivate9editModel(
+    QQuickTableViewPrivate *self) {
+  return self->editModel;
+}
+
+//  writes the data member QQmlTableInstanceModel *
+//      QQuickTableViewPrivate::editModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate9editModel(
+    QQuickTableViewPrivate *self,
+    QQmlTableInstanceModel *value) {
+  self->editModel = value;
+}
+
+//  reads the data member QQuickItem * QQuickTableViewPrivate::editItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_22QQuickTableViewPrivate8editItem(
+    QQuickTableViewPrivate *self) {
+  return self->editItem;
+}
+
+//  writes the data member QQuickItem * QQuickTableViewPrivate::editItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate8editItem(
+    QQuickTableViewPrivate *self,
+    QQuickItem *value) {
+  self->editItem = value;
+}
+
+//  reads the data member QPersistentModelIndex
+//      QQuickTableViewPrivate::editIndex
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_22QQuickTableViewPrivate9editIndex(
+    QQuickTableViewPrivate *self) {
+  return &self->editIndex;
+}
+
+//  writes the data member QPersistentModelIndex
+//      QQuickTableViewPrivate::editIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate9editIndex(
+    QQuickTableViewPrivate *self,
+    const QPersistentModelIndex *value) {
+  self->editIndex = *value;
+}
+
+//  reads the data member QQuickTableView::EditTriggers
+//      QQuickTableViewPrivate::editTriggers
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate12editTriggers(
+    QQuickTableViewPrivate *self) {
+  return static_cast<int>(self->editTriggers.toInt());
+}
+
+//  writes the data member QQuickTableView::EditTriggers
+//      QQuickTableViewPrivate::editTriggers
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate12editTriggers(
+    QQuickTableViewPrivate *self,
+    int value) {
+  self->editTriggers = QFlags<QQuickTableView::EditTrigger>::fromInt(value);
+}
+
+#if defined(QT_DEBUG)
+//  reads the data member QString
+//      QQuickTableViewPrivate::forcedIncubationMode
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuickTableViewPrivate20forcedIncubationMode(
+    QQuickTableViewPrivate *self) {
+  return new QString(self->forcedIncubationMode);
+}
+#endif  // defined(QT_DEBUG)
+
+#if defined(QT_DEBUG)
+//  writes the data member QString
+//      QQuickTableViewPrivate::forcedIncubationMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate20forcedIncubationMode(
+    QQuickTableViewPrivate *self,
+    const QString *value) {
+  self->forcedIncubationMode = *value;
+}
+#endif  // defined(QT_DEBUG)
+
+//  reads the data member SectionState QQuickTableViewPrivate::m_sectionState
+extern "C" Q_DECL_EXPORT
+QQuickTableViewPrivate::SectionState ritual_get_22QQuickTableViewPrivate14m_sectionState(
+    QQuickTableViewPrivate *self) {
+  return self->m_sectionState;
+}
+
+//  writes the data member SectionState
+//      QQuickTableViewPrivate::m_sectionState
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate14m_sectionState(
+    QQuickTableViewPrivate *self,
+    QQuickTableViewPrivate::SectionState value) {
+  self->m_sectionState = value;
+}
+
+#endif  // QT_CONFIG(quick_tableview)

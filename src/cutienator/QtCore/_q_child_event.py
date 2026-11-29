@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QChildEvent(QEvent):
 
   Every function of Qt's QChildEvent that has a ritual and that Python can
   call so far, 5 names in all: 'clone', 'child', 'added', 'polished',
-  'removed'. It can be made from Python, in 2 ways; see '__init__'.
+  'removed'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QChildEvent that Python can read are attributes, 1 in all:
+  'c'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +98,28 @@ class QChildEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QChildEvent, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  c = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @c.GET
+  def _getC(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QChildEvent::c'.
+    """
+    #  reads the data member QObject * QChildEvent::c
+    address = self.uglySide.call('ritual_get_11QChildEvent1c')
+    from . import QObject
+    return QObject._cuteAt(address)
 
   def clone(self) -> Optional[QChildEvent]:
     """
@@ -169,6 +189,20 @@ class QChildEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @c.SET
+  def _setC(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QChildEvent::c'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('c', value, QObject, NoneType)
+    #  writes the data member QObject * QChildEvent::c
+    self.uglySide.call(
+        'ritual_set_11QChildEvent1c', self._addressOf(value, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

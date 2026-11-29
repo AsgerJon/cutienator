@@ -5,6 +5,50 @@
     "xt_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN25QSSGRhiInstanceBufferDataD1Ev": ["nothing", "address"]
+    "ritual_ZN25QSSGRhiInstanceBufferDataD1Ev": ["nothing", "address"],
+    "ritual_ZN25QSSGRhiInstanceBufferDataC1Ev": ["address"],
+    "ritual_ZN25QSSGRhiInstanceBufferDataC1ERKS_": ["address", "address"],
+    "ritual_get_25QSSGRhiInstanceBufferData6buffer": ["address", "address"],
+    "ritual_set_25QSSGRhiInstanceBufferData6buffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRhiInstanceBufferData10sortedData": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRhiInstanceBufferData10sortedData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRhiInstanceBufferData8sortData": ["address", "address"],
+    "ritual_set_25QSSGRhiInstanceBufferData8sortData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRhiInstanceBufferData21sortedCameraDirection": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRhiInstanceBufferData21sortedCameraDirection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRhiInstanceBufferData14cameraPosition": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRhiInstanceBufferData14cameraPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRhiInstanceBufferData7lodData": ["address", "address"],
+    "ritual_set_25QSSGRhiInstanceBufferData7lodData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRhiInstanceBufferData6serial": ["int", "address"],
+    "ritual_set_25QSSGRhiInstanceBufferData6serial": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QSSGRhiInstanceBufferData5owned": ["bool", "address"],
+    "ritual_set_25QSSGRhiInstanceBufferData5owned": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QSSGRhiInstanceBufferData7sorting": ["bool", "address"],
+    "ritual_set_25QSSGRhiInstanceBufferData7sorting": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN26QQuickDeliveryAgentPrivate14HoverItemStateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QQuickDeliveryAgentPrivate14HoverItemStateC1Ev": ["address"],
+    "ritual_ZN26QQuickDeliveryAgentPrivate14HoverItemStateC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_26QQuickDeliveryAgentPrivate14HoverItemState7hoverId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QQuickDeliveryAgentPrivate14HoverItemState7hoverId": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

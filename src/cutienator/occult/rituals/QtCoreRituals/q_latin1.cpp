@@ -165,3 +165,19 @@ char16_t *ritual_ZN7QLatin116convertToUnicodeEPDs13QLatin1String(
     const QLatin1StringView *in) {
   return QLatin1::convertToUnicode(dst, *in);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLatin1::QLatin1()
+extern "C" Q_DECL_EXPORT
+QLatin1 *ritual_ZN7QLatin1C1Ev() {
+  return new QLatin1();
+}
+
+//  QLatin1::QLatin1(const QLatin1 &other)
+extern "C" Q_DECL_EXPORT
+QLatin1 *ritual_ZN7QLatin1C1ERKS_(const QLatin1 *other) {
+  return new QLatin1(*other);
+}

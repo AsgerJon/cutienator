@@ -100,3 +100,162 @@ void ritual_drop_QTextMarkdownWriter__QTextMarkdownWriter_ListInfo(
 }
 
 #endif  // QT_CONFIG(textmarkdownwriter)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(textmarkdownwriter)
+
+//  QTextMarkdownWriter::QTextMarkdownWriter(const QTextMarkdownWriter
+//      &other)
+extern "C" Q_DECL_EXPORT
+QTextMarkdownWriter *ritual_ZN19QTextMarkdownWriterC1ERKS_(
+    const QTextMarkdownWriter *other) {
+  return new QTextMarkdownWriter(*other);
+}
+
+//  reads the data member QTextStream & QTextMarkdownWriter::m_stream
+extern "C" Q_DECL_EXPORT
+QTextStream *ritual_get_19QTextMarkdownWriter8m_stream(
+    QTextMarkdownWriter *self) {
+  return &(self->m_stream);
+}
+
+//  reads the data member QTextDocument::MarkdownFeatures
+//      QTextMarkdownWriter::m_features
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QTextMarkdownWriter10m_features(QTextMarkdownWriter *self) {
+  return static_cast<int>(self->m_features.toInt());
+}
+
+//  writes the data member QTextDocument::MarkdownFeatures
+//      QTextMarkdownWriter::m_features
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextMarkdownWriter10m_features(
+    QTextMarkdownWriter *self,
+    int value) {
+  self->m_features = QFlags<QTextDocument::MarkdownFeature>::fromInt(value);
+}
+
+//  reads the data member QString QTextMarkdownWriter::m_linePrefix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QTextMarkdownWriter12m_linePrefix(
+    QTextMarkdownWriter *self) {
+  return new QString(self->m_linePrefix);
+}
+
+//  writes the data member QString QTextMarkdownWriter::m_linePrefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextMarkdownWriter12m_linePrefix(
+    QTextMarkdownWriter *self,
+    const QString *value) {
+  self->m_linePrefix = *value;
+}
+
+//  reads the data member QString QTextMarkdownWriter::m_codeBlockFence
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QTextMarkdownWriter16m_codeBlockFence(
+    QTextMarkdownWriter *self) {
+  return new QString(self->m_codeBlockFence);
+}
+
+//  writes the data member QString QTextMarkdownWriter::m_codeBlockFence
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextMarkdownWriter16m_codeBlockFence(
+    QTextMarkdownWriter *self,
+    const QString *value) {
+  self->m_codeBlockFence = *value;
+}
+
+//  reads the data member int QTextMarkdownWriter::m_wrappedLineIndent
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QTextMarkdownWriter19m_wrappedLineIndent(
+    QTextMarkdownWriter *self) {
+  return self->m_wrappedLineIndent;
+}
+
+//  writes the data member int QTextMarkdownWriter::m_wrappedLineIndent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextMarkdownWriter19m_wrappedLineIndent(
+    QTextMarkdownWriter *self,
+    int value) {
+  self->m_wrappedLineIndent = value;
+}
+
+//  reads the data member int QTextMarkdownWriter::m_lastListIndent
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QTextMarkdownWriter16m_lastListIndent(
+    QTextMarkdownWriter *self) {
+  return self->m_lastListIndent;
+}
+
+//  writes the data member int QTextMarkdownWriter::m_lastListIndent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextMarkdownWriter16m_lastListIndent(
+    QTextMarkdownWriter *self,
+    int value) {
+  self->m_lastListIndent = value;
+}
+
+//  reads the data member bool QTextMarkdownWriter::m_doubleNewlineWritten
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QTextMarkdownWriter22m_doubleNewlineWritten(
+    QTextMarkdownWriter *self) {
+  return self->m_doubleNewlineWritten;
+}
+
+//  writes the data member bool QTextMarkdownWriter::m_doubleNewlineWritten
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextMarkdownWriter22m_doubleNewlineWritten(
+    QTextMarkdownWriter *self,
+    bool value) {
+  self->m_doubleNewlineWritten = value;
+}
+
+//  reads the data member bool QTextMarkdownWriter::m_linePrefixWritten
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QTextMarkdownWriter19m_linePrefixWritten(
+    QTextMarkdownWriter *self) {
+  return self->m_linePrefixWritten;
+}
+
+//  writes the data member bool QTextMarkdownWriter::m_linePrefixWritten
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextMarkdownWriter19m_linePrefixWritten(
+    QTextMarkdownWriter *self,
+    bool value) {
+  self->m_linePrefixWritten = value;
+}
+
+//  reads the data member bool QTextMarkdownWriter::m_indentedCodeBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QTextMarkdownWriter19m_indentedCodeBlock(
+    QTextMarkdownWriter *self) {
+  return self->m_indentedCodeBlock;
+}
+
+//  writes the data member bool QTextMarkdownWriter::m_indentedCodeBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextMarkdownWriter19m_indentedCodeBlock(
+    QTextMarkdownWriter *self,
+    bool value) {
+  self->m_indentedCodeBlock = value;
+}
+
+//  reads the data member bool QTextMarkdownWriter::m_fencedCodeBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QTextMarkdownWriter17m_fencedCodeBlock(
+    QTextMarkdownWriter *self) {
+  return self->m_fencedCodeBlock;
+}
+
+//  writes the data member bool QTextMarkdownWriter::m_fencedCodeBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextMarkdownWriter17m_fencedCodeBlock(
+    QTextMarkdownWriter *self,
+    bool value) {
+  self->m_fencedCodeBlock = value;
+}
+
+#endif  // QT_CONFIG(textmarkdownwriter)

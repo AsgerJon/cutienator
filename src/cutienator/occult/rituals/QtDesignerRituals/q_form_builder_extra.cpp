@@ -420,3 +420,249 @@ void ritual_ZN17QFormBuilderExtra16clearTextBuilderEv(
     QFormBuilderExtra *self) {
   self->clearTextBuilder();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtUiPlugin/customwidget.h>
+#include <QtGui/qaction.h>
+#include <QtGui/qactiongroup.h>
+#include <QtCore/qversionnumber.h>
+#include <QtCore/qdir.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QStringList QFormBuilderExtra::m_pluginPaths
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_17QFormBuilderExtra13m_pluginPaths(
+    QFormBuilderExtra *self) {
+  return &self->m_pluginPaths;
+}
+
+//  writes the data member QStringList QFormBuilderExtra::m_pluginPaths
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra13m_pluginPaths(
+    QFormBuilderExtra *self,
+    const QList<QString> *value) {
+  self->m_pluginPaths = *value;
+}
+
+//  reads the data member QMap<QString, QDesignerCustomWidgetInterface *>
+//      QFormBuilderExtra::m_customWidgets
+extern "C" Q_DECL_EXPORT
+QMap<QString, QDesignerCustomWidgetInterface *> *ritual_get_17QFormBuilderExtra15m_customWidgets(
+    QFormBuilderExtra *self) {
+  return &self->m_customWidgets;
+}
+
+//  writes the data member QMap<QString, QDesignerCustomWidgetInterface *>
+//      QFormBuilderExtra::m_customWidgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra15m_customWidgets(
+    QFormBuilderExtra *self,
+    const QMap<QString, QDesignerCustomWidgetInterface *> *value) {
+  self->m_customWidgets = *value;
+}
+
+//  reads the data member QHash<QString, QAction *>
+//      QFormBuilderExtra::m_actions
+extern "C" Q_DECL_EXPORT
+QHash<QString, QAction *> *ritual_get_17QFormBuilderExtra9m_actions(
+    QFormBuilderExtra *self) {
+  return &self->m_actions;
+}
+
+//  writes the data member QHash<QString, QAction *>
+//      QFormBuilderExtra::m_actions
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra9m_actions(
+    QFormBuilderExtra *self,
+    const QHash<QString, QAction *> *value) {
+  self->m_actions = *value;
+}
+
+//  reads the data member QHash<QString, QActionGroup *>
+//      QFormBuilderExtra::m_actionGroups
+extern "C" Q_DECL_EXPORT
+QHash<QString, QActionGroup *> *ritual_get_17QFormBuilderExtra14m_actionGroups(
+    QFormBuilderExtra *self) {
+  return &self->m_actionGroups;
+}
+
+//  writes the data member QHash<QString, QActionGroup *>
+//      QFormBuilderExtra::m_actionGroups
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra14m_actionGroups(
+    QFormBuilderExtra *self,
+    const QHash<QString, QActionGroup *> *value) {
+  self->m_actionGroups = *value;
+}
+
+//  reads the data member bool QFormBuilderExtra::m_fullyQualifiedEnums
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QFormBuilderExtra21m_fullyQualifiedEnums(
+    QFormBuilderExtra *self) {
+  return self->m_fullyQualifiedEnums;
+}
+
+//  writes the data member bool QFormBuilderExtra::m_fullyQualifiedEnums
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra21m_fullyQualifiedEnums(
+    QFormBuilderExtra *self,
+    bool value) {
+  self->m_fullyQualifiedEnums = value;
+}
+
+//  reads the data member QVersionNumber QFormBuilderExtra::m_saveVersion
+extern "C" Q_DECL_EXPORT
+QVersionNumber *ritual_get_17QFormBuilderExtra13m_saveVersion(
+    QFormBuilderExtra *self) {
+  return &self->m_saveVersion;
+}
+
+//  writes the data member QVersionNumber QFormBuilderExtra::m_saveVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra13m_saveVersion(
+    QFormBuilderExtra *self,
+    const QVersionNumber *value) {
+  self->m_saveVersion = *value;
+}
+
+//  reads the data member int QFormBuilderExtra::m_defaultMargin
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QFormBuilderExtra15m_defaultMargin(
+    QFormBuilderExtra *self) {
+  return self->m_defaultMargin;
+}
+
+//  writes the data member int QFormBuilderExtra::m_defaultMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra15m_defaultMargin(
+    QFormBuilderExtra *self,
+    int value) {
+  self->m_defaultMargin = value;
+}
+
+//  reads the data member int QFormBuilderExtra::m_defaultSpacing
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QFormBuilderExtra16m_defaultSpacing(
+    QFormBuilderExtra *self) {
+  return self->m_defaultSpacing;
+}
+
+//  writes the data member int QFormBuilderExtra::m_defaultSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra16m_defaultSpacing(
+    QFormBuilderExtra *self,
+    int value) {
+  self->m_defaultSpacing = value;
+}
+
+//  reads the data member QDir QFormBuilderExtra::m_workingDirectory
+extern "C" Q_DECL_EXPORT
+QDir *ritual_get_17QFormBuilderExtra18m_workingDirectory(
+    QFormBuilderExtra *self) {
+  return &self->m_workingDirectory;
+}
+
+//  writes the data member QDir QFormBuilderExtra::m_workingDirectory
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra18m_workingDirectory(
+    QFormBuilderExtra *self,
+    const QDir *value) {
+  self->m_workingDirectory = *value;
+}
+
+//  reads the data member QString QFormBuilderExtra::m_errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QFormBuilderExtra13m_errorString(
+    QFormBuilderExtra *self) {
+  return new QString(self->m_errorString);
+}
+
+//  writes the data member QString QFormBuilderExtra::m_errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra13m_errorString(
+    QFormBuilderExtra *self,
+    const QString *value) {
+  self->m_errorString = *value;
+}
+
+//  reads the data member QString QFormBuilderExtra::m_language
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QFormBuilderExtra10m_language(
+    QFormBuilderExtra *self) {
+  return new QString(self->m_language);
+}
+
+//  writes the data member QString QFormBuilderExtra::m_language
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra10m_language(
+    QFormBuilderExtra *self,
+    const QString *value) {
+  self->m_language = *value;
+}
+
+//  reads the data member bool QFormBuilderExtra::m_layoutWidget
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QFormBuilderExtra14m_layoutWidget(
+    QFormBuilderExtra *self) {
+  return self->m_layoutWidget;
+}
+
+//  writes the data member bool QFormBuilderExtra::m_layoutWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra14m_layoutWidget(
+    QFormBuilderExtra *self,
+    bool value) {
+  self->m_layoutWidget = value;
+}
+
+//  reads the data member QResourceBuilder *
+//      QFormBuilderExtra::m_resourceBuilder
+extern "C" Q_DECL_EXPORT
+QResourceBuilder *ritual_get_17QFormBuilderExtra17m_resourceBuilder(
+    QFormBuilderExtra *self) {
+  return self->m_resourceBuilder;
+}
+
+//  writes the data member QResourceBuilder *
+//      QFormBuilderExtra::m_resourceBuilder
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra17m_resourceBuilder(
+    QFormBuilderExtra *self,
+    QResourceBuilder *value) {
+  self->m_resourceBuilder = value;
+}
+
+//  reads the data member QTextBuilder * QFormBuilderExtra::m_textBuilder
+extern "C" Q_DECL_EXPORT
+QTextBuilder *ritual_get_17QFormBuilderExtra13m_textBuilder(
+    QFormBuilderExtra *self) {
+  return self->m_textBuilder;
+}
+
+//  writes the data member QTextBuilder * QFormBuilderExtra::m_textBuilder
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra13m_textBuilder(
+    QFormBuilderExtra *self,
+    QTextBuilder *value) {
+  self->m_textBuilder = value;
+}
+
+//  reads the data member bool QFormBuilderExtra::m_parentWidgetIsSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QFormBuilderExtra19m_parentWidgetIsSet(
+    QFormBuilderExtra *self) {
+  return self->m_parentWidgetIsSet;
+}
+
+//  writes the data member bool QFormBuilderExtra::m_parentWidgetIsSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra19m_parentWidgetIsSet(
+    QFormBuilderExtra *self,
+    bool value) {
+  self->m_parentWidgetIsSet = value;
+}

@@ -30,3 +30,48 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QSGBatchRenderer2PtD1Ev(QSGBatchRenderer::Pt *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGBatchRenderer::Pt::Pt()
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Pt *ritual_ZN16QSGBatchRenderer2PtC1Ev() {
+  return new QSGBatchRenderer::Pt();
+}
+
+//  QSGBatchRenderer::Pt::Pt(const QSGBatchRenderer::Pt &other)
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Pt *ritual_ZN16QSGBatchRenderer2PtC1ERKS0_(
+    const QSGBatchRenderer::Pt *other) {
+  return new QSGBatchRenderer::Pt(*other);
+}
+
+//  reads the data member float QSGBatchRenderer::Pt::x
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QSGBatchRenderer2Pt1x(QSGBatchRenderer::Pt *self) {
+  return self->x;
+}
+
+//  writes the data member float QSGBatchRenderer::Pt::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer2Pt1x(
+    QSGBatchRenderer::Pt *self,
+    float value) {
+  self->x = value;
+}
+
+//  reads the data member float QSGBatchRenderer::Pt::y
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QSGBatchRenderer2Pt1y(QSGBatchRenderer::Pt *self) {
+  return self->y;
+}
+
+//  writes the data member float QSGBatchRenderer::Pt::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer2Pt1y(
+    QSGBatchRenderer::Pt *self,
+    float value) {
+  self->y = value;
+}

@@ -11,6 +11,8 @@
     "ritual_ZN16CppQAbstractAxis24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN16CppQAbstractAxisD1Ev": ["nothing", "address"]
+    "ritual_ZN16CppQAbstractAxisD1Ev": ["nothing", "address"],
+    "ritual_ZN16CppQAbstractAxisC1Ev": ["address"],
+    "ritual_ZN16CppQAbstractAxisC1ERKS_": ["address", "address"]
   }
 }

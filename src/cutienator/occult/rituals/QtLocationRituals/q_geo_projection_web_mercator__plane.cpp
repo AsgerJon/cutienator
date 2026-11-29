@@ -122,3 +122,49 @@ void ritual_ZN25QGeoProjectionWebMercator5PlaneD1Ev(
     QGeoProjectionWebMercator::Plane *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoProjectionWebMercator::Plane::Plane(const
+//      QGeoProjectionWebMercator::Plane &other)
+extern "C" Q_DECL_EXPORT
+QGeoProjectionWebMercator::Plane *ritual_ZN25QGeoProjectionWebMercator5PlaneC1ERKS0_(
+    const QGeoProjectionWebMercator::Plane *other) {
+  return new QGeoProjectionWebMercator::Plane(*other);
+}
+
+//  reads the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::Plane::m_point
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator5Plane7m_point(
+    QGeoProjectionWebMercator::Plane *self) {
+  return &self->m_point;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::Plane::m_point
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator5Plane7m_point(
+    QGeoProjectionWebMercator::Plane *self,
+    const QDoubleVector3D *value) {
+  self->m_point = *value;
+}
+
+//  reads the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::Plane::m_normal
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_get_25QGeoProjectionWebMercator5Plane8m_normal(
+    QGeoProjectionWebMercator::Plane *self) {
+  return &self->m_normal;
+}
+
+//  writes the data member QDoubleVector3D
+//      QGeoProjectionWebMercator::Plane::m_normal
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator5Plane8m_normal(
+    QGeoProjectionWebMercator::Plane *self,
+    const QDoubleVector3D *value) {
+  self->m_normal = *value;
+}

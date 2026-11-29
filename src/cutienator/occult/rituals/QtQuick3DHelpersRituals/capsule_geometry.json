@@ -86,6 +86,50 @@
     "ritual_take_CapsuleGeometry": ["bool", "address", "chars", "address"],
     "ritual_drop_CapsuleGeometry__CapsuleGeometry_GeometryData": [
       "nothing", "address"
+    ],
+    "ritual_get_15CapsuleGeometry15m_enableNormals": ["bool", "address"],
+    "ritual_set_15CapsuleGeometry15m_enableNormals": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15CapsuleGeometry10m_enableUV": ["bool", "address"],
+    "ritual_set_15CapsuleGeometry10m_enableUV": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15CapsuleGeometry12m_longitudes": ["int", "address"],
+    "ritual_set_15CapsuleGeometry12m_longitudes": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15CapsuleGeometry11m_latitudes": ["int", "address"],
+    "ritual_set_15CapsuleGeometry11m_latitudes": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15CapsuleGeometry7m_rings": ["int", "address"],
+    "ritual_set_15CapsuleGeometry7m_rings": ["nothing", "address", "int"],
+    "ritual_get_15CapsuleGeometry8m_height": ["float", "address"],
+    "ritual_set_15CapsuleGeometry8m_height": ["nothing", "address", "float"],
+    "ritual_get_15CapsuleGeometry10m_diameter": ["float", "address"],
+    "ritual_set_15CapsuleGeometry10m_diameter": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15CapsuleGeometry11m_uvProfile": ["int", "address"],
+    "ritual_set_15CapsuleGeometry11m_uvProfile": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15CapsuleGeometry14m_asynchronous": ["bool", "address"],
+    "ritual_set_15CapsuleGeometry14m_asynchronous": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15CapsuleGeometry8m_status": ["int", "address"],
+    "ritual_set_15CapsuleGeometry8m_status": ["nothing", "address", "int"],
+    "ritual_get_15CapsuleGeometry25m_geometryUpdateRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_15CapsuleGeometry25m_geometryUpdateRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15CapsuleGeometry20m_pendingAsyncUpdate": ["bool", "address"],
+    "ritual_set_15CapsuleGeometry20m_pendingAsyncUpdate": [
+      "nothing", "address", "bool"
     ]
   }
 }

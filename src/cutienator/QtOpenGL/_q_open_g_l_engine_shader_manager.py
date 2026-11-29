@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -59,7 +61,12 @@ class QOpenGLEngineShaderManager(QObject):
   'getUniformLocation', 'setDirty', 'useCorrectShaderProg',
   'useSimpleProgram', 'useBlitProgram', 'setHasComplexGeometry',
   'hasComplexGeometry', 'currentProgram', 'simpleProgram', 'blitProgram'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QOpenGLEngineShaderManager that Python can read are attributes, 11 in all:
+  'sharedShaders', 'ctx', 'shaderProgNeedsChanging', 'complexGeometry',
+  'brushTransform', 'srcPixelType', 'opacityMode', 'maskType',
+  'compositionMode', 'customSrcStage', 'currentShaderProg'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -230,12 +237,166 @@ class QOpenGLEngineShaderManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLEngineShaderManager, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  sharedShaders = Field()
+  ctx = Field()
+  shaderProgNeedsChanging = Field()
+  complexGeometry = Field()
+  brushTransform = Field()
+  srcPixelType = Field()
+  opacityMode = Field()
+  maskType = Field()
+  compositionMode = Field()
+  customSrcStage = Field()
+  currentShaderProg = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sharedShaders.GET
+  def _getSharedShaders(self) -> Optional[QOpenGLEngineSharedShaders]:
+    """
+    Reads Qt's data member 'QOpenGLEngineSharedShaders *
+    QOpenGLEngineShaderManager::sharedShaders'.
+    """
+    #  reads the data member QOpenGLEngineSharedShaders *
+    #      QOpenGLEngineShaderManager::sharedShaders
+    address = self.uglySide.call(
+        'ritual_get_26QOpenGLEngineShaderManager13sharedShaders',
+    )
+    from . import QOpenGLEngineSharedShaders
+    return QOpenGLEngineSharedShaders._cuteAt(address)
+
+  @ctx.GET
+  def _getCtx(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext *
+    QOpenGLEngineShaderManager::ctx'.
+    """
+    #  reads the data member QOpenGLContext * QOpenGLEngineShaderManager::ctx
+    address = self.uglySide.call(
+        'ritual_get_26QOpenGLEngineShaderManager3ctx',
+    )
+    from ..QtGui import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @shaderProgNeedsChanging.GET
+  def _getShaderProgNeedsChanging(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGLEngineShaderManager::shaderProgNeedsChanging'.
+    """
+    #  reads the data member bool
+    #      QOpenGLEngineShaderManager::shaderProgNeedsChanging
+    return self.uglySide.call(
+        'ritual_get_26QOpenGLEngineShaderManager23shaderProgNeedsChanging',
+    )
+
+  @complexGeometry.GET
+  def _getComplexGeometry(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGLEngineShaderManager::complexGeometry'.
+    """
+    #  reads the data member bool QOpenGLEngineShaderManager::complexGeometry
+    return self.uglySide.call(
+        'ritual_get_26QOpenGLEngineShaderManager15complexGeometry',
+    )
+
+  @brushTransform.GET
+  def _getBrushTransform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform
+    QOpenGLEngineShaderManager::brushTransform' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QOpenGLEngineShaderManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTransform
+    #      QOpenGLEngineShaderManager::brushTransform
+    address = self.uglySide.call(
+        'ritual_get_26QOpenGLEngineShaderManager14brushTransform',
+    )
+    return QTransform._cuteInside(address, self)
+
+  @srcPixelType.GET
+  def _getSrcPixelType(self) -> int:
+    """
+    Reads Qt's data member 'int QOpenGLEngineShaderManager::srcPixelType'.
+    """
+    #  reads the data member int QOpenGLEngineShaderManager::srcPixelType
+    return self.uglySide.call(
+        'ritual_get_26QOpenGLEngineShaderManager12srcPixelType',
+    )
+
+  @opacityMode.GET
+  def _getOpacityMode(self) -> OpacityMode:
+    """
+    Reads Qt's data member 'QOpenGLEngineShaderManager::OpacityMode
+    QOpenGLEngineShaderManager::opacityMode'.
+    """
+    #  reads the data member OpacityMode
+    #      QOpenGLEngineShaderManager::opacityMode
+    return QOpenGLEngineShaderManager.OpacityMode(self.uglySide.call(
+        'ritual_get_26QOpenGLEngineShaderManager11opacityMode',
+    ))
+
+  @maskType.GET
+  def _getMaskType(self) -> MaskType:
+    """
+    Reads Qt's data member 'QOpenGLEngineShaderManager::MaskType
+    QOpenGLEngineShaderManager::maskType'.
+    """
+    #  reads the data member MaskType QOpenGLEngineShaderManager::maskType
+    return QOpenGLEngineShaderManager.MaskType(self.uglySide.call(
+        'ritual_get_26QOpenGLEngineShaderManager8maskType',
+    ))
+
+  @compositionMode.GET
+  def _getCompositionMode(self) -> QPainter.CompositionMode:
+    """
+    Reads Qt's data member 'QPainter::CompositionMode
+    QOpenGLEngineShaderManager::compositionMode'.
+    """
+    #  reads the data member QPainter::CompositionMode
+    #      QOpenGLEngineShaderManager::compositionMode
+    return QPainter.CompositionMode(self.uglySide.call(
+        'ritual_get_26QOpenGLEngineShaderManager15compositionMode',
+    ))
+
+  @customSrcStage.GET
+  def _getCustomSrcStage(self) -> Optional[QOpenGLCustomShaderStage]:
+    """
+    Reads Qt's data member 'QOpenGLCustomShaderStage *
+    QOpenGLEngineShaderManager::customSrcStage'.
+    """
+    #  reads the data member QOpenGLCustomShaderStage *
+    #      QOpenGLEngineShaderManager::customSrcStage
+    address = self.uglySide.call(
+        'ritual_get_26QOpenGLEngineShaderManager14customSrcStage',
+    )
+    from . import QOpenGLCustomShaderStage
+    return QOpenGLCustomShaderStage._cuteAt(address)
+
+  @currentShaderProg.GET
+  def _getCurrentShaderProg(self) -> Optional[QOpenGLEngineShaderProg]:
+    """
+    Reads Qt's data member 'QOpenGLEngineShaderProg *
+    QOpenGLEngineShaderManager::currentShaderProg'.
+    """
+    #  reads the data member QOpenGLEngineShaderProg *
+    #      QOpenGLEngineShaderManager::currentShaderProg
+    address = self.uglySide.call(
+        'ritual_get_26QOpenGLEngineShaderManager17currentShaderProg',
+    )
+    from . import QOpenGLEngineShaderProg
+    return QOpenGLEngineShaderProg._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -274,6 +435,184 @@ class QOpenGLEngineShaderManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sharedShaders.SET
+  def _setSharedShaders(self, value: QOpenGLEngineSharedShaders) -> None:
+    """
+    Writes Qt's data member 'QOpenGLEngineSharedShaders *
+    QOpenGLEngineShaderManager::sharedShaders'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLEngineSharedShaders
+    if not isinstance(value, (QOpenGLEngineSharedShaders, NoneType)):
+      raise TypeException(
+          'sharedShaders', value, QOpenGLEngineSharedShaders, NoneType)
+    #  writes the data member QOpenGLEngineSharedShaders *
+    #      QOpenGLEngineShaderManager::sharedShaders
+    self.uglySide.call(
+        'ritual_set_26QOpenGLEngineShaderManager13sharedShaders',
+        self._addressOf(value),
+    )
+
+  @ctx.SET
+  def _setCtx(self, value: QOpenGLContext) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContext *
+    QOpenGLEngineShaderManager::ctx'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLContext
+    if not isinstance(value, (QOpenGLContext, NoneType)):
+      raise TypeException('ctx', value, QOpenGLContext, NoneType)
+    #  writes the data member QOpenGLContext *
+    #      QOpenGLEngineShaderManager::ctx
+    self.uglySide.call(
+        'ritual_set_26QOpenGLEngineShaderManager3ctx',
+        self._addressOf(value),
+    )
+
+  @shaderProgNeedsChanging.SET
+  def _setShaderProgNeedsChanging(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGLEngineShaderManager::shaderProgNeedsChanging'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('shaderProgNeedsChanging', value, bool)
+    #  writes the data member bool
+    #      QOpenGLEngineShaderManager::shaderProgNeedsChanging
+    self.uglySide.call(
+        'ritual_set_26QOpenGLEngineShaderManager23shaderProgNeedsChanging',
+        value,
+    )
+
+  @complexGeometry.SET
+  def _setComplexGeometry(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGLEngineShaderManager::complexGeometry'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('complexGeometry', value, bool)
+    #  writes the data member bool
+    #      QOpenGLEngineShaderManager::complexGeometry
+    self.uglySide.call(
+        'ritual_set_26QOpenGLEngineShaderManager15complexGeometry', value,
+    )
+
+  @brushTransform.SET
+  def _setBrushTransform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform
+    QOpenGLEngineShaderManager::brushTransform'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QTransform):
+      raise TypeException('brushTransform', value, QTransform)
+    #  writes the data member QTransform
+    #      QOpenGLEngineShaderManager::brushTransform
+    self.uglySide.call(
+        'ritual_set_26QOpenGLEngineShaderManager14brushTransform',
+        self._valueOf(value),
+    )
+
+  @srcPixelType.SET
+  def _setSrcPixelType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOpenGLEngineShaderManager::srcPixelType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('srcPixelType', value, int)
+    #  writes the data member int QOpenGLEngineShaderManager::srcPixelType
+    self.uglySide.call(
+        'ritual_set_26QOpenGLEngineShaderManager12srcPixelType', value,
+    )
+
+  @opacityMode.SET
+  def _setOpacityMode(self, value: OpacityMode) -> None:
+    """
+    Writes Qt's data member 'QOpenGLEngineShaderManager::OpacityMode
+    QOpenGLEngineShaderManager::opacityMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLEngineShaderManager.OpacityMode):
+      raise TypeException(
+          'opacityMode', value, QOpenGLEngineShaderManager.OpacityMode)
+    #  writes the data member OpacityMode
+    #      QOpenGLEngineShaderManager::opacityMode
+    self.uglySide.call(
+        'ritual_set_26QOpenGLEngineShaderManager11opacityMode', value.value,
+    )
+
+  @maskType.SET
+  def _setMaskType(self, value: MaskType) -> None:
+    """
+    Writes Qt's data member 'QOpenGLEngineShaderManager::MaskType
+    QOpenGLEngineShaderManager::maskType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLEngineShaderManager.MaskType):
+      raise TypeException(
+          'maskType', value, QOpenGLEngineShaderManager.MaskType)
+    #  writes the data member MaskType QOpenGLEngineShaderManager::maskType
+    self.uglySide.call(
+        'ritual_set_26QOpenGLEngineShaderManager8maskType', value.value,
+    )
+
+  @compositionMode.SET
+  def _setCompositionMode(self, value: QPainter.CompositionMode) -> None:
+    """
+    Writes Qt's data member 'QPainter::CompositionMode
+    QOpenGLEngineShaderManager::compositionMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPainter.CompositionMode):
+      raise TypeException('compositionMode', value, QPainter.CompositionMode)
+    #  writes the data member QPainter::CompositionMode
+    #      QOpenGLEngineShaderManager::compositionMode
+    self.uglySide.call(
+        'ritual_set_26QOpenGLEngineShaderManager15compositionMode',
+        value.value,
+    )
+
+  @customSrcStage.SET
+  def _setCustomSrcStage(self, value: QOpenGLCustomShaderStage) -> None:
+    """
+    Writes Qt's data member 'QOpenGLCustomShaderStage *
+    QOpenGLEngineShaderManager::customSrcStage'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLCustomShaderStage
+    if not isinstance(value, (QOpenGLCustomShaderStage, NoneType)):
+      raise TypeException(
+          'customSrcStage', value, QOpenGLCustomShaderStage, NoneType)
+    #  writes the data member QOpenGLCustomShaderStage *
+    #      QOpenGLEngineShaderManager::customSrcStage
+    self.uglySide.call(
+        'ritual_set_26QOpenGLEngineShaderManager14customSrcStage',
+        self._addressOf(value),
+    )
+
+  @currentShaderProg.SET
+  def _setCurrentShaderProg(self, value: QOpenGLEngineShaderProg) -> None:
+    """
+    Writes Qt's data member 'QOpenGLEngineShaderProg *
+    QOpenGLEngineShaderManager::currentShaderProg'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLEngineShaderProg
+    if not isinstance(value, (QOpenGLEngineShaderProg, NoneType)):
+      raise TypeException(
+          'currentShaderProg', value, QOpenGLEngineShaderProg, NoneType)
+    #  writes the data member QOpenGLEngineShaderProg *
+    #      QOpenGLEngineShaderManager::currentShaderProg
+    self.uglySide.call(
+        'ritual_set_26QOpenGLEngineShaderManager17currentShaderProg',
+        self._addressOf(value),
+    )
 
   @overload(Qt.BrushStyle)
   def setSrcPixelType(self, a0: Qt.BrushStyle) -> None:

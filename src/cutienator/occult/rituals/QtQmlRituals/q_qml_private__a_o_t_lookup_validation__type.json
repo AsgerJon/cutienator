@@ -12,6 +12,40 @@
     ],
     "ritual_ZN11QQmlPrivate19AOTLookupValidation4TypeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QQmlPrivate19AOTLookupValidation4TypeC1Ev": ["address"],
+    "ritual_ZN11QQmlPrivate19AOTLookupValidation4TypeC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate19AOTLookupValidation4Type6module": [
+      "text", "address"
+    ],
+    "ritual_set_11QQmlPrivate19AOTLookupValidation4Type6module": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlPrivate19AOTLookupValidation4Type4name": [
+      "text", "address"
+    ],
+    "ritual_set_11QQmlPrivate19AOTLookupValidation4Type4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlPrivate19AOTLookupValidation4Type25icNameOrExtensionTypeName": [
+      "text", "address"
+    ],
+    "ritual_set_11QQmlPrivate19AOTLookupValidation4Type25icNameOrExtensionTypeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11QQmlPrivate19AOTLookupValidation4Type11isComposite": [
+      "bool", "address"
+    ],
+    "ritual_set_11QQmlPrivate19AOTLookupValidation4Type11isComposite": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11QQmlPrivate19AOTLookupValidation4Type17isInlineComponent": [
+      "bool", "address"
+    ],
+    "ritual_set_11QQmlPrivate19AOTLookupValidation4Type17isInlineComponent": [
+      "nothing", "address", "bool"
     ]
   }
 }

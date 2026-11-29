@@ -173,3 +173,105 @@ GLuint ritual_own_ZN20AbstractObjectHelper5uvBufEv(
     AbstractObjectHelper *self) {
   return self->AbstractObjectHelper::uvBuf();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  AbstractObjectHelper::AbstractObjectHelper(const AbstractObjectHelper
+//      &other)
+extern "C" Q_DECL_EXPORT
+AbstractObjectHelper *ritual_ZN20AbstractObjectHelperC1ERKS_(
+    const AbstractObjectHelper *other) {
+  return new CuteAbstractObjectHelper(*other);
+}
+
+//  reads the data member GLuint AbstractObjectHelper::m_vertexbuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_20AbstractObjectHelper14m_vertexbuffer(
+    AbstractObjectHelper *self) {
+  return self->m_vertexbuffer;
+}
+
+//  writes the data member GLuint AbstractObjectHelper::m_vertexbuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractObjectHelper14m_vertexbuffer(
+    AbstractObjectHelper *self,
+    GLuint value) {
+  self->m_vertexbuffer = value;
+}
+
+//  reads the data member GLuint AbstractObjectHelper::m_normalbuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_20AbstractObjectHelper14m_normalbuffer(
+    AbstractObjectHelper *self) {
+  return self->m_normalbuffer;
+}
+
+//  writes the data member GLuint AbstractObjectHelper::m_normalbuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractObjectHelper14m_normalbuffer(
+    AbstractObjectHelper *self,
+    GLuint value) {
+  self->m_normalbuffer = value;
+}
+
+//  reads the data member GLuint AbstractObjectHelper::m_uvbuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_20AbstractObjectHelper10m_uvbuffer(
+    AbstractObjectHelper *self) {
+  return self->m_uvbuffer;
+}
+
+//  writes the data member GLuint AbstractObjectHelper::m_uvbuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractObjectHelper10m_uvbuffer(
+    AbstractObjectHelper *self,
+    GLuint value) {
+  self->m_uvbuffer = value;
+}
+
+//  reads the data member GLuint AbstractObjectHelper::m_elementbuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_20AbstractObjectHelper15m_elementbuffer(
+    AbstractObjectHelper *self) {
+  return self->m_elementbuffer;
+}
+
+//  writes the data member GLuint AbstractObjectHelper::m_elementbuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractObjectHelper15m_elementbuffer(
+    AbstractObjectHelper *self,
+    GLuint value) {
+  self->m_elementbuffer = value;
+}
+
+//  reads the data member GLuint AbstractObjectHelper::m_indexCount
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_20AbstractObjectHelper12m_indexCount(
+    AbstractObjectHelper *self) {
+  return self->m_indexCount;
+}
+
+//  writes the data member GLuint AbstractObjectHelper::m_indexCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractObjectHelper12m_indexCount(
+    AbstractObjectHelper *self,
+    GLuint value) {
+  self->m_indexCount = value;
+}
+
+//  reads the data member GLboolean AbstractObjectHelper::m_meshDataLoaded
+extern "C" Q_DECL_EXPORT
+GLboolean ritual_get_20AbstractObjectHelper16m_meshDataLoaded(
+    AbstractObjectHelper *self) {
+  return self->m_meshDataLoaded;
+}
+
+//  writes the data member GLboolean AbstractObjectHelper::m_meshDataLoaded
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractObjectHelper16m_meshDataLoaded(
+    AbstractObjectHelper *self,
+    GLboolean value) {
+  self->m_meshDataLoaded = value;
+}

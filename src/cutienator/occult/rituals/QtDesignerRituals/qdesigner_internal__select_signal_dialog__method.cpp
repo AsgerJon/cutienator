@@ -38,3 +38,66 @@ void ritual_ZN18qdesigner_internal18SelectSignalDialog6MethodD1Ev(
     qdesigner_internal::SelectSignalDialog::Method *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::SelectSignalDialog::Method::Method(const
+//      qdesigner_internal::SelectSignalDialog::Method &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::SelectSignalDialog::Method *ritual_ZN18qdesigner_internal18SelectSignalDialog6MethodC1ERKS1_(
+    const qdesigner_internal::SelectSignalDialog::Method *other) {
+  return new qdesigner_internal::SelectSignalDialog::Method(*other);
+}
+
+//  reads the data member QString
+//      qdesigner_internal::SelectSignalDialog::Method::className
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal18SelectSignalDialog6Method9className(
+    qdesigner_internal::SelectSignalDialog::Method *self) {
+  return new QString(self->className);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::SelectSignalDialog::Method::className
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18SelectSignalDialog6Method9className(
+    qdesigner_internal::SelectSignalDialog::Method *self,
+    const QString *value) {
+  self->className = *value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::SelectSignalDialog::Method::signature
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal18SelectSignalDialog6Method9signature(
+    qdesigner_internal::SelectSignalDialog::Method *self) {
+  return new QString(self->signature);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::SelectSignalDialog::Method::signature
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18SelectSignalDialog6Method9signature(
+    qdesigner_internal::SelectSignalDialog::Method *self,
+    const QString *value) {
+  self->signature = *value;
+}
+
+//  reads the data member QStringList
+//      qdesigner_internal::SelectSignalDialog::Method::parameterNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_18qdesigner_internal18SelectSignalDialog6Method14parameterNames(
+    qdesigner_internal::SelectSignalDialog::Method *self) {
+  return &self->parameterNames;
+}
+
+//  writes the data member QStringList
+//      qdesigner_internal::SelectSignalDialog::Method::parameterNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18SelectSignalDialog6Method14parameterNames(
+    qdesigner_internal::SelectSignalDialog::Method *self,
+    const QList<QString> *value) {
+  self->parameterNames = *value;
+}

@@ -16,13 +16,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
 from . import Qt, QAbstractItemModel, QAbstractProxyModelPrivate, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QModelIndex, QPersistentModelIndex, QTransposeProxyModel
 else:
@@ -46,13 +48,16 @@ class QTransposeProxyModelPrivate(QAbstractProxyModelPrivate):
   -----------
 
   Every function of Qt's QTransposeProxyModelPrivate that has a ritual and
-  that Python can call so far, 12 names in all: 'q_func',
+  that Python can call so far, 13 names in all: 'q_func',
   'uncheckedMapToSource', 'uncheckedMapFromSource', 'onLayoutChanged',
-  'onLayoutAboutToBeChanged', 'onHeaderDataChanged',
+  'onLayoutAboutToBeChanged', 'onDataChanged', 'onHeaderDataChanged',
   'onColumnsAboutToBeInserted', 'onColumnsAboutToBeRemoved',
   'onColumnsAboutToBeMoved', 'onRowsAboutToBeInserted',
   'onRowsAboutToBeRemoved', 'onRowsAboutToBeMoved'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QTransposeProxyModelPrivate that Python can read are attributes, 2 in all:
+  'layoutChangePersistentIndexes', 'layoutChangeProxyIndexes'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,9 +67,6 @@ class QTransposeProxyModelPrivate(QAbstractProxyModelPrivate):
     *QTransposeProxyModelPrivate::q_func()' takes.
   - Qt's 'QTransposeProxyModelPrivate::~QTransposeProxyModelPrivate()': the
     destructor: Python never removes a C++ QTransposeProxyModelPrivate.
-  - Qt's 'void QTransposeProxyModelPrivate::onDataChanged(const QModelIndex
-    &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -82,9 +84,6 @@ class QTransposeProxyModelPrivate(QAbstractProxyModelPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTransposeProxyModelPrivate.
-  - Each name of Qt's QTransposeProxyModelPrivate that has no cute function
-    yet, 'onDataChanged', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,12 +103,56 @@ class QTransposeProxyModelPrivate(QAbstractProxyModelPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTransposeProxyModelPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  layoutChangePersistentIndexes = Field()
+  layoutChangeProxyIndexes = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @layoutChangePersistentIndexes.GET
+  def _getLayoutChangePersistentIndexes(
+      self,
+  ) -> QList[QPersistentModelIndex]:
+    """
+    Reads Qt's data member 'QList<QPersistentModelIndex>
+    QTransposeProxyModelPrivate::layoutChangePersistentIndexes' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QTransposeProxyModelPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QPersistentModelIndex>
+    #      QTransposeProxyModelPrivate::layoutChangePersistentIndexes
+    address = self.uglySide.call(
+        'ritual_get_27QTransposeProxyModelPrivate29layoutChangePersistentIn'
+        'dexes',
+    )
+    from . import QPersistentModelIndex
+    return QList[QPersistentModelIndex]._cuteInside(address, self)
+
+  @layoutChangeProxyIndexes.GET
+  def _getLayoutChangeProxyIndexes(self) -> QList[QModelIndex]:
+    """
+    Reads Qt's data member 'QModelIndexList
+    QTransposeProxyModelPrivate::layoutChangeProxyIndexes' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QTransposeProxyModelPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QModelIndexList
+    #      QTransposeProxyModelPrivate::layoutChangeProxyIndexes
+    address = self.uglySide.call(
+        'ritual_get_27QTransposeProxyModelPrivate24layoutChangeProxyIndexes',
+    )
+    from . import QModelIndex
+    return QList[QModelIndex]._cuteInside(address, self)
 
   @overload(QModelIndex)
   def uncheckedMapToSource(self, proxyIndex: QModelIndex) -> QModelIndex:
@@ -180,6 +223,50 @@ class QTransposeProxyModelPrivate(QAbstractProxyModelPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @layoutChangePersistentIndexes.SET
+  def _setLayoutChangePersistentIndexes(
+      self,
+      value: QList[QPersistentModelIndex],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QPersistentModelIndex>
+    QTransposeProxyModelPrivate::layoutChangePersistentIndexes'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QPersistentModelIndex
+    if isinstance(value, (list, tuple)):
+      value = QList[QPersistentModelIndex](value)
+    if not isinstance(value, QList[QPersistentModelIndex]):
+      raise TypeException(
+          'layoutChangePersistentIndexes', value, QList[QPersistentModelIndex])
+    #  writes the data member QList<QPersistentModelIndex>
+    #      QTransposeProxyModelPrivate::layoutChangePersistentIndexes
+    self.uglySide.call(
+        'ritual_set_27QTransposeProxyModelPrivate29layoutChangePersistentIn'
+        'dexes',
+        self._valueOf(value),
+    )
+
+  @layoutChangeProxyIndexes.SET
+  def _setLayoutChangeProxyIndexes(self, value: QList[QModelIndex]) -> None:
+    """
+    Writes Qt's data member 'QModelIndexList
+    QTransposeProxyModelPrivate::layoutChangeProxyIndexes'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QModelIndex
+    if isinstance(value, (list, tuple)):
+      value = QList[QModelIndex](value)
+    if not isinstance(value, QList[QModelIndex]):
+      raise TypeException(
+          'layoutChangeProxyIndexes', value, QList[QModelIndex])
+    #  writes the data member QModelIndexList
+    #      QTransposeProxyModelPrivate::layoutChangeProxyIndexes
+    self.uglySide.call(
+        'ritual_set_27QTransposeProxyModelPrivate24layoutChangeProxyIndexes',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,6 +408,46 @@ class QTransposeProxyModelPrivate(QAbstractProxyModelPrivate):
         'K5QListI21QPersistentModelIndexEN18QAbstractItemModel16LayoutChang'
         'eHintE',
         self._valueOf(parents), hint.value,
+    )
+
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def onDataChanged(
+      self,
+      topLeft: QModelIndex,
+      bottomRight: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QTransposeProxyModelPrivate::onDataChanged(const
+    QModelIndex &topLeft, const QModelIndex &bottomRight, const QList<int>
+    &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtransposeproxymodelprivate.html#onDataChanged
+
+    Parameters
+    ----------
+
+    topLeft : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    bottomRight : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QTransposeProxyModelPrivate::onDataChanged(const QModelIndex
+    #      &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN27QTransposeProxyModelPrivate13onDataChangedERK11QModelIn'
+        'dexS2_RK5QListIiE',
+        self._valueOf(topLeft), self._valueOf(bottomRight),
+        self._valueOf(roles),
     )
 
   @overload(Qt.Orientation, int, int)
@@ -596,17 +723,3 @@ class QTransposeProxyModelPrivate(QAbstractProxyModelPrivate):
         self._valueOf(sourceParent), sourceStart, sourceEnd,
         self._valueOf(destinationParent), destinationRow,
     )
-
-  @staticmethod
-  def onDataChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QTransposeProxyModelPrivate::onDataChanged(const QModelIndex
-    &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTransposeProxyModelPrivate.onDataChanged' has no cute function "
-        "yet. Qt's 'void QTransposeProxyModelPrivate::onDataChanged(const "
-        "QModelIndex &topLeft, const QModelIndex &bottomRight, const "
-        "QList<int> &roles)': names 'QList<int>', which has no cute class "
-        "yet.")

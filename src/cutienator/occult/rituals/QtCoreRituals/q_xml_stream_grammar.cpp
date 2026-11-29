@@ -529,3 +529,24 @@ int ritual_ZN17QXmlStreamGrammar8t_actionEii(int state, int token) {
 }
 
 #endif  // QT_CONFIG(xmlstream)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(xmlstream)
+
+//  QXmlStreamGrammar::QXmlStreamGrammar()
+extern "C" Q_DECL_EXPORT
+QXmlStreamGrammar *ritual_ZN17QXmlStreamGrammarC1Ev() {
+  return new QXmlStreamGrammar();
+}
+
+//  QXmlStreamGrammar::QXmlStreamGrammar(const QXmlStreamGrammar &other)
+extern "C" Q_DECL_EXPORT
+QXmlStreamGrammar *ritual_ZN17QXmlStreamGrammarC1ERKS_(
+    const QXmlStreamGrammar *other) {
+  return new QXmlStreamGrammar(*other);
+}
+
+#endif  // QT_CONFIG(xmlstream)

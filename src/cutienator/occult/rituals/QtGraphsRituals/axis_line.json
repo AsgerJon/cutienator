@@ -39,6 +39,16 @@
     "ritual_own_ZN8AxisLine17componentCompleteEv": ["nothing", "address"],
     "ritual_own_ZN8AxisLine14geometryChangeERK6QRectFS2_": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_8AxisLine13m_iResolution": ["address", "address"],
+    "ritual_set_8AxisLine13m_iResolution": ["nothing", "address", "address"],
+    "ritual_get_8AxisLine11m_smoothing": ["double", "address"],
+    "ritual_set_8AxisLine11m_smoothing": ["nothing", "address", "double"],
+    "ritual_get_8AxisLine7m_color": ["address", "address"],
+    "ritual_set_8AxisLine7m_color": ["nothing", "address", "address"],
+    "ritual_get_8AxisLine11m_lineWidth": ["double", "address"],
+    "ritual_set_8AxisLine11m_lineWidth": ["nothing", "address", "double"],
+    "ritual_get_8AxisLine14m_isHorizontal": ["bool", "address"],
+    "ritual_set_8AxisLine14m_isHorizontal": ["nothing", "address", "bool"]
   }
 }

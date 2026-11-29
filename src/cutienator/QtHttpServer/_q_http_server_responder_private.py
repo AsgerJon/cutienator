@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -30,13 +36,15 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerResponderPrivate that has a ritual and
-  that Python can call so far, 1 name in all: 'cancel'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  that Python can call so far, 1 name in all: 'cancel'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QHttpServerResponderPrivate that Python can read are attributes, 1 in all:
+  'm_streamId'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  8 of the 9 functions Qt declares: 8 leans on 'QHttpServerStream.
+  8 of the 10 functions Qt declares: 8 leans on 'QHttpServerStream.
 
   What to expect
   --------------
@@ -50,9 +58,8 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QHttpServerResponderPrivate.
   - Each name of Qt's QHttpServerResponderPrivate that has no cute function
-    yet, '__init__', 'write', 'writeBeginChunked', 'writeChunk',
-    'writeEndChunked', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    yet, 'write', 'writeBeginChunked', 'writeChunk', 'writeEndChunked', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -72,6 +79,12 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpServerResponderPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_streamId = Field()
 
   #  Virtual Variables
 
@@ -79,9 +92,33 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_streamId.GET
+  def _getM_streamId(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QHttpServerResponderPrivate::m_streamId'.
+    """
+    #  reads the data member quint32 QHttpServerResponderPrivate::m_streamId
+    return self.uglySide.call(
+        'ritual_get_27QHttpServerResponderPrivate10m_streamId',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_streamId.SET
+  def _setM_streamId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QHttpServerResponderPrivate::m_streamId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_streamId', value, int)
+    #  writes the data member quint32 QHttpServerResponderPrivate::m_streamId
+    self.uglySide.call(
+        'ritual_set_27QHttpServerResponderPrivate10m_streamId', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,22 +132,29 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QHttpServerResponderPrivate) -> None:
     """
-    Qt's 'QHttpServerResponderPrivate::QHttpServerResponderPrivate(
-    QHttpServerStream *stream)': leans on
-    'QHttpServerStream::staticMetaObject', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QHttpServerResponderPrivate::QHttpServerResponderPrivate(const
+    QHttpServerResponderPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverresponderprivate.html
+
+    Parameters
+    ----------
+
+    other : QHttpServerResponderPrivate
+      Passed on as a value: Qt reads the C++ QHttpServerResponderPrivate,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QHttpServerResponderPrivate.__init__' has no cute function yet. "
-        "Qt's "
-        "'QHttpServerResponderPrivate::QHttpServerResponderPrivate(QHttpServ"
-        "erStream *stream)': leans on "
-        "'QHttpServerStream::staticMetaObject', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+    #  QHttpServerResponderPrivate::QHttpServerResponderPrivate(const
+    #      QHttpServerResponderPrivate &other)
+    self._noteCreation(QHttpServerResponderPrivate, lambda: Rituals.call(
+        'ritual_ZN27QHttpServerResponderPrivateC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

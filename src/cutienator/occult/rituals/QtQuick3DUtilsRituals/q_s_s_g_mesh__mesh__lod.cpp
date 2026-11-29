@@ -12,3 +12,62 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8QSSGMesh4Mesh3LodD1Ev(QSSGMesh::Mesh::Lod *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGMesh::Mesh::Lod::Lod()
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::Lod *ritual_ZN8QSSGMesh4Mesh3LodC1Ev() {
+  return new QSSGMesh::Mesh::Lod();
+}
+
+//  QSSGMesh::Mesh::Lod::Lod(const QSSGMesh::Mesh::Lod &other)
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::Lod *ritual_ZN8QSSGMesh4Mesh3LodC1ERKS1_(
+    const QSSGMesh::Mesh::Lod *other) {
+  return new QSSGMesh::Mesh::Lod(*other);
+}
+
+//  reads the data member quint32 QSSGMesh::Mesh::Lod::count
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QSSGMesh4Mesh3Lod5count(QSSGMesh::Mesh::Lod *self) {
+  return self->count;
+}
+
+//  writes the data member quint32 QSSGMesh::Mesh::Lod::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh3Lod5count(
+    QSSGMesh::Mesh::Lod *self,
+    quint32 value) {
+  self->count = value;
+}
+
+//  reads the data member quint32 QSSGMesh::Mesh::Lod::offset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QSSGMesh4Mesh3Lod6offset(QSSGMesh::Mesh::Lod *self) {
+  return self->offset;
+}
+
+//  writes the data member quint32 QSSGMesh::Mesh::Lod::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh3Lod6offset(
+    QSSGMesh::Mesh::Lod *self,
+    quint32 value) {
+  self->offset = value;
+}
+
+//  reads the data member float QSSGMesh::Mesh::Lod::distance
+extern "C" Q_DECL_EXPORT
+float ritual_get_8QSSGMesh4Mesh3Lod8distance(QSSGMesh::Mesh::Lod *self) {
+  return self->distance;
+}
+
+//  writes the data member float QSSGMesh::Mesh::Lod::distance
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh3Lod8distance(
+    QSSGMesh::Mesh::Lod *self,
+    float value) {
+  self->distance = value;
+}

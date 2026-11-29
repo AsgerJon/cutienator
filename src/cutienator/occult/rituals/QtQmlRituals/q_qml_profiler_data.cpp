@@ -64,3 +64,75 @@ void ritual_list_drop_QQmlProfilerData(QList<QQmlProfilerData> *self) {
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QQmlProfilerData::QQmlProfilerData(const QQmlProfilerData &other)
+extern "C" Q_DECL_EXPORT
+QQmlProfilerData *ritual_ZN16QQmlProfilerDataC1ERKS_(
+    const QQmlProfilerData *other) {
+  return new QQmlProfilerData(*other);
+}
+
+//  reads the data member qint64 QQmlProfilerData::time
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_16QQmlProfilerData4time(QQmlProfilerData *self) {
+  return self->time;
+}
+
+//  writes the data member qint64 QQmlProfilerData::time
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlProfilerData4time(
+    QQmlProfilerData *self,
+    qint64 value) {
+  self->time = value;
+}
+
+//  reads the data member quintptr QQmlProfilerData::locationId
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_16QQmlProfilerData10locationId(QQmlProfilerData *self) {
+  return self->locationId;
+}
+
+//  writes the data member quintptr QQmlProfilerData::locationId
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlProfilerData10locationId(
+    QQmlProfilerData *self,
+    quintptr value) {
+  self->locationId = value;
+}
+
+//  reads the data member int QQmlProfilerData::messageType
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQmlProfilerData11messageType(QQmlProfilerData *self) {
+  return self->messageType;
+}
+
+//  writes the data member int QQmlProfilerData::messageType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlProfilerData11messageType(
+    QQmlProfilerData *self,
+    int value) {
+  self->messageType = value;
+}
+
+//  reads the data member RangeType QQmlProfilerData::detailType
+extern "C" Q_DECL_EXPORT
+QQmlProfilerDefinitions::RangeType ritual_get_16QQmlProfilerData10detailType(
+    QQmlProfilerData *self) {
+  return self->detailType;
+}
+
+//  writes the data member RangeType QQmlProfilerData::detailType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlProfilerData10detailType(
+    QQmlProfilerData *self,
+    QQmlProfilerDefinitions::RangeType value) {
+  self->detailType = value;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

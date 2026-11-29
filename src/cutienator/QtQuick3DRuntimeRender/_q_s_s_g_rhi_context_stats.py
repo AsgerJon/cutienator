@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,7 +60,9 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
   'registerEffectShaderGenerationTime', 'totalDrawCallCountForPass',
   'totalVertexCountForPass', 'start', 'stop', 'beginRenderPass',
   'endRenderPass', 'printRenderPass', 'cleanupLayerInfo'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGRhiContextStats that Python can read are attributes, 3 in all:
+  'globalInfo', 'rhiCtx', 'layerKey'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,9 +104,10 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGRhiContextStats::DrawInfo yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSSGRhiContextStats::DrawInfo yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGRhiContextStats::DrawInfo that Python can read are attributes, 2 in
+    all: 'callCount', 'vertexOrIndexCount'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -146,6 +152,14 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGRhiContextStats::DrawInfo, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    callCount = Field()
+    vertexOrIndexCount = Field()
 
     #  Virtual Variables
 
@@ -153,9 +167,64 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @callCount.GET
+    def _getCallCount(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSSGRhiContextStats::DrawInfo::callCount'.
+      """
+      #  reads the data member quint64
+      #      QSSGRhiContextStats::DrawInfo::callCount
+      return self.uglySide.call(
+          'ritual_get_19QSSGRhiContextStats8DrawInfo9callCount',
+      )
+
+    @vertexOrIndexCount.GET
+    def _getVertexOrIndexCount(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSSGRhiContextStats::DrawInfo::vertexOrIndexCount'.
+      """
+      #  reads the data member quint64
+      #      QSSGRhiContextStats::DrawInfo::vertexOrIndexCount
+      return self.uglySide.call(
+          'ritual_get_19QSSGRhiContextStats8DrawInfo18vertexOrIndexCount',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @callCount.SET
+    def _setCallCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSSGRhiContextStats::DrawInfo::callCount'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('callCount', value, int)
+      #  writes the data member quint64
+      #      QSSGRhiContextStats::DrawInfo::callCount
+      self.uglySide.call(
+          'ritual_set_19QSSGRhiContextStats8DrawInfo9callCount', value,
+      )
+
+    @vertexOrIndexCount.SET
+    def _setVertexOrIndexCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSSGRhiContextStats::DrawInfo::vertexOrIndexCount'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('vertexOrIndexCount', value, int)
+      #  writes the data member quint64
+      #      QSSGRhiContextStats::DrawInfo::vertexOrIndexCount
+      self.uglySide.call(
+          'ritual_set_19QSSGRhiContextStats8DrawInfo18vertexOrIndexCount',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,9 +234,61 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> DrawInfo:
+      """
+      Gives a new QSSGRhiContextStats::DrawInfo made by Qt's copy
+      constructor: a C++ QSSGRhiContextStats::DrawInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSSGRhiContextStats.DrawInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> DrawInfo:
+      """As '__copy__': C++ copies a QSSGRhiContextStats::DrawInfo whole."""
+      return QSSGRhiContextStats.DrawInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRhiContextStats::DrawInfo::DrawInfo()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrhicontextstats-drawinfo.html#DrawInfo
+      """
+      #  QSSGRhiContextStats::DrawInfo::DrawInfo()
+      self._noteCreation(QSSGRhiContextStats.DrawInfo, lambda: Rituals.call(
+          'ritual_ZN19QSSGRhiContextStats8DrawInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGRhiContextStats.DrawInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRhiContextStats::DrawInfo::DrawInfo(const
+      QSSGRhiContextStats::DrawInfo &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrhicontextstats-drawinfo.html#DrawInfo
+
+      Parameters
+      ----------
+
+      other : QSSGRhiContextStats.DrawInfo
+        Passed on as a value: Qt reads the C++ QSSGRhiContextStats::DrawInfo,
+        which stays Python's own.
+      """
+      #  QSSGRhiContextStats::DrawInfo::DrawInfo(const
+      #      QSSGRhiContextStats::DrawInfo &other)
+      self._noteCreation(QSSGRhiContextStats.DrawInfo, lambda: Rituals.call(
+          'ritual_ZN19QSSGRhiContextStats8DrawInfoC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,9 +323,11 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGRhiContextStats::GlobalInfo yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSSGRhiContextStats::GlobalInfo yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGRhiContextStats::GlobalInfo that Python can read are attributes, 4 in
+    all: 'meshDataSize', 'imageDataSize', 'materialGenerationTime',
+    'effectGenerationTime'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -250,6 +373,16 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGRhiContextStats::GlobalInfo, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    meshDataSize = Field()
+    imageDataSize = Field()
+    materialGenerationTime = Field()
+    effectGenerationTime = Field()
 
     #  Virtual Variables
 
@@ -257,9 +390,125 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @meshDataSize.GET
+    def _getMeshDataSize(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSSGRhiContextStats::GlobalInfo::meshDataSize'.
+      """
+      #  reads the data member quint64
+      #      QSSGRhiContextStats::GlobalInfo::meshDataSize
+      return self.uglySide.call(
+          'ritual_get_19QSSGRhiContextStats10GlobalInfo12meshDataSize',
+      )
+
+    @imageDataSize.GET
+    def _getImageDataSize(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSSGRhiContextStats::GlobalInfo::imageDataSize'.
+      """
+      #  reads the data member quint64
+      #      QSSGRhiContextStats::GlobalInfo::imageDataSize
+      return self.uglySide.call(
+          'ritual_get_19QSSGRhiContextStats10GlobalInfo13imageDataSize',
+      )
+
+    @materialGenerationTime.GET
+    def _getMaterialGenerationTime(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QSSGRhiContextStats::GlobalInfo::materialGenerationTime'.
+      """
+      #  reads the data member qint64
+      #      QSSGRhiContextStats::GlobalInfo::materialGenerationTime
+      return self.uglySide.call(
+          'ritual_get_19QSSGRhiContextStats10GlobalInfo22materialGeneration'
+          'Time',
+      )
+
+    @effectGenerationTime.GET
+    def _getEffectGenerationTime(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QSSGRhiContextStats::GlobalInfo::effectGenerationTime'.
+      """
+      #  reads the data member qint64
+      #      QSSGRhiContextStats::GlobalInfo::effectGenerationTime
+      return self.uglySide.call(
+          'ritual_get_19QSSGRhiContextStats10GlobalInfo20effectGenerationTi'
+          'me',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @meshDataSize.SET
+    def _setMeshDataSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSSGRhiContextStats::GlobalInfo::meshDataSize'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('meshDataSize', value, int)
+      #  writes the data member quint64
+      #      QSSGRhiContextStats::GlobalInfo::meshDataSize
+      self.uglySide.call(
+          'ritual_set_19QSSGRhiContextStats10GlobalInfo12meshDataSize',
+          value,
+      )
+
+    @imageDataSize.SET
+    def _setImageDataSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSSGRhiContextStats::GlobalInfo::imageDataSize'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('imageDataSize', value, int)
+      #  writes the data member quint64
+      #      QSSGRhiContextStats::GlobalInfo::imageDataSize
+      self.uglySide.call(
+          'ritual_set_19QSSGRhiContextStats10GlobalInfo13imageDataSize',
+          value,
+      )
+
+    @materialGenerationTime.SET
+    def _setMaterialGenerationTime(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QSSGRhiContextStats::GlobalInfo::materialGenerationTime'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('materialGenerationTime', value, int)
+      #  writes the data member qint64
+      #      QSSGRhiContextStats::GlobalInfo::materialGenerationTime
+      self.uglySide.call(
+          'ritual_set_19QSSGRhiContextStats10GlobalInfo22materialGeneration'
+          'Time',
+          value,
+      )
+
+    @effectGenerationTime.SET
+    def _setEffectGenerationTime(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QSSGRhiContextStats::GlobalInfo::effectGenerationTime'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('effectGenerationTime', value, int)
+      #  writes the data member qint64
+      #      QSSGRhiContextStats::GlobalInfo::effectGenerationTime
+      self.uglySide.call(
+          'ritual_set_19QSSGRhiContextStats10GlobalInfo20effectGenerationTi'
+          'me',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,9 +518,63 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> GlobalInfo:
+      """
+      Gives a new QSSGRhiContextStats::GlobalInfo made by Qt's copy
+      constructor: a C++ QSSGRhiContextStats::GlobalInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSSGRhiContextStats.GlobalInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> GlobalInfo:
+      """As '__copy__': C++ copies a QSSGRhiContextStats::GlobalInfo whole."""
+      return QSSGRhiContextStats.GlobalInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRhiContextStats::GlobalInfo::GlobalInfo()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrhicontextstats-globalinfo.html#GlobalInfo
+      """
+      #  QSSGRhiContextStats::GlobalInfo::GlobalInfo()
+      self._noteCreation(
+          QSSGRhiContextStats.GlobalInfo, lambda: Rituals.call(
+              'ritual_ZN19QSSGRhiContextStats10GlobalInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGRhiContextStats.GlobalInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRhiContextStats::GlobalInfo::GlobalInfo(const
+      QSSGRhiContextStats::GlobalInfo &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrhicontextstats-globalinfo.html#GlobalInfo
+
+      Parameters
+      ----------
+
+      other : QSSGRhiContextStats.GlobalInfo
+        Passed on as a value: Qt reads the C++
+        QSSGRhiContextStats::GlobalInfo, which stays Python's own.
+      """
+      #  QSSGRhiContextStats::GlobalInfo::GlobalInfo(const
+      #      QSSGRhiContextStats::GlobalInfo &other)
+      self._noteCreation(
+          QSSGRhiContextStats.GlobalInfo, lambda: Rituals.call(
+              'ritual_ZN19QSSGRhiContextStats10GlobalInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,9 +610,11 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGRhiContextStats::InstancedDrawInfo yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QSSGRhiContextStats::InstancedDrawInfo yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGRhiContextStats::InstancedDrawInfo that Python can read are
+    attributes, 3 in all: 'callCount', 'vertexOrIndexCount', 'instanceCount';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -358,6 +663,15 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGRhiContextStats::InstancedDrawInfo, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    callCount = Field()
+    vertexOrIndexCount = Field()
+    instanceCount = Field()
 
     #  Virtual Variables
 
@@ -365,9 +679,97 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @callCount.GET
+    def _getCallCount(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSSGRhiContextStats::InstancedDrawInfo::callCount'.
+      """
+      #  reads the data member quint64
+      #      QSSGRhiContextStats::InstancedDrawInfo::callCount
+      return self.uglySide.call(
+          'ritual_get_19QSSGRhiContextStats17InstancedDrawInfo9callCount',
+      )
+
+    @vertexOrIndexCount.GET
+    def _getVertexOrIndexCount(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSSGRhiContextStats::InstancedDrawInfo::vertexOrIndexCount'.
+      """
+      #  reads the data member quint64
+      #      QSSGRhiContextStats::InstancedDrawInfo::vertexOrIndexCount
+      return self.uglySide.call(
+          'ritual_get_19QSSGRhiContextStats17InstancedDrawInfo18vertexOrInd'
+          'exCount',
+      )
+
+    @instanceCount.GET
+    def _getInstanceCount(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QSSGRhiContextStats::InstancedDrawInfo::instanceCount'.
+      """
+      #  reads the data member quint64
+      #      QSSGRhiContextStats::InstancedDrawInfo::instanceCount
+      return self.uglySide.call(
+          'ritual_get_19QSSGRhiContextStats17InstancedDrawInfo13instanceCou'
+          'nt',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @callCount.SET
+    def _setCallCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSSGRhiContextStats::InstancedDrawInfo::callCount'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('callCount', value, int)
+      #  writes the data member quint64
+      #      QSSGRhiContextStats::InstancedDrawInfo::callCount
+      self.uglySide.call(
+          'ritual_set_19QSSGRhiContextStats17InstancedDrawInfo9callCount',
+          value,
+      )
+
+    @vertexOrIndexCount.SET
+    def _setVertexOrIndexCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSSGRhiContextStats::InstancedDrawInfo::vertexOrIndexCount'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('vertexOrIndexCount', value, int)
+      #  writes the data member quint64
+      #      QSSGRhiContextStats::InstancedDrawInfo::vertexOrIndexCount
+      self.uglySide.call(
+          'ritual_set_19QSSGRhiContextStats17InstancedDrawInfo18vertexOrInd'
+          'exCount',
+          value,
+      )
+
+    @instanceCount.SET
+    def _setInstanceCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QSSGRhiContextStats::InstancedDrawInfo::instanceCount'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('instanceCount', value, int)
+      #  writes the data member quint64
+      #      QSSGRhiContextStats::InstancedDrawInfo::instanceCount
+      self.uglySide.call(
+          'ritual_set_19QSSGRhiContextStats17InstancedDrawInfo13instanceCou'
+          'nt',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,9 +779,63 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> InstancedDrawInfo:
+      """
+      Gives a new QSSGRhiContextStats::InstancedDrawInfo made by Qt's copy
+      constructor: a C++ QSSGRhiContextStats::InstancedDrawInfo of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QSSGRhiContextStats.InstancedDrawInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> InstancedDrawInfo:
+      """As '__copy__': C++ copies a QSSGRhiContextStats::InstancedDrawInfo whole."""
+      return QSSGRhiContextStats.InstancedDrawInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRhiContextStats::InstancedDrawInfo::InstancedDrawInfo()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrhicontextstats-instanceddrawinfo.html
+      """
+      #  QSSGRhiContextStats::InstancedDrawInfo::InstancedDrawInfo()
+      self._noteCreation(
+          QSSGRhiContextStats.InstancedDrawInfo, lambda: Rituals.call(
+              'ritual_ZN19QSSGRhiContextStats17InstancedDrawInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGRhiContextStats.InstancedDrawInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRhiContextStats::InstancedDrawInfo::InstancedDrawInfo(const
+      QSSGRhiContextStats::InstancedDrawInfo &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrhicontextstats-instanceddrawinfo.html
+
+      Parameters
+      ----------
+
+      other : QSSGRhiContextStats.InstancedDrawInfo
+        Passed on as a value: Qt reads the C++
+        QSSGRhiContextStats::InstancedDrawInfo, which stays Python's own.
+      """
+      #  QSSGRhiContextStats::InstancedDrawInfo::InstancedDrawInfo(const
+      #      QSSGRhiContextStats::InstancedDrawInfo &other)
+      self._noteCreation(
+          QSSGRhiContextStats.InstancedDrawInfo, lambda: Rituals.call(
+              'ritual_ZN19QSSGRhiContextStats17InstancedDrawInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,7 +871,9 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QSSGRhiContextStats::PerLayerInfo yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGRhiContextStats::PerLayerInfo that Python can read are attributes, 1
+    in all: 'currentRenderPassIndex'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -423,6 +881,15 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSSGRhiContextStats::PerLayerInfo::~PerLayerInfo()': the
       destructor: Python removes its C++ QSSGRhiContextStats::PerLayerInfo by
       it, and has no other use for it.
+    - Qt's 'reads the data member QVector<RenderPassInfo>
+      QSSGRhiContextStats::PerLayerInfo::renderPasses': a list of
+      'QSSGRhiContextStats::RenderPassInfo': names
+      'QSSGRhiContextStats::RenderPassInfo', which stands beside this class
+      inside 'QSSGRhiContextStats' and cannot be named from here.
+    - Qt's 'reads the data member RenderPassInfo
+      QSSGRhiContextStats::PerLayerInfo::externalRenderPass': names
+      'QSSGRhiContextStats::RenderPassInfo', which stands beside this class
+      inside 'QSSGRhiContextStats' and cannot be named from here.
 
     What to expect
     --------------
@@ -461,6 +928,13 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGRhiContextStats::PerLayerInfo, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    currentRenderPassIndex = Field()
 
     #  Virtual Variables
 
@@ -468,9 +942,39 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @currentRenderPassIndex.GET
+    def _getCurrentRenderPassIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSSGRhiContextStats::PerLayerInfo::currentRenderPassIndex'.
+      """
+      #  reads the data member int
+      #      QSSGRhiContextStats::PerLayerInfo::currentRenderPassIndex
+      return self.uglySide.call(
+          'ritual_get_19QSSGRhiContextStats12PerLayerInfo22currentRenderPas'
+          'sIndex',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @currentRenderPassIndex.SET
+    def _setCurrentRenderPassIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSSGRhiContextStats::PerLayerInfo::currentRenderPassIndex'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('currentRenderPassIndex', value, int)
+      #  writes the data member int
+      #      QSSGRhiContextStats::PerLayerInfo::currentRenderPassIndex
+      self.uglySide.call(
+          'ritual_set_19QSSGRhiContextStats12PerLayerInfo22currentRenderPas'
+          'sIndex',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -479,6 +983,18 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PerLayerInfo:
+      """
+      Gives a new QSSGRhiContextStats::PerLayerInfo made by Qt's copy
+      constructor: a C++ QSSGRhiContextStats::PerLayerInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSSGRhiContextStats.PerLayerInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> PerLayerInfo:
+      """As '__copy__': C++ copies a QSSGRhiContextStats::PerLayerInfo whole."""
+      return QSSGRhiContextStats.PerLayerInfo(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -498,6 +1014,32 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGRhiContextStats.PerLayerInfo, lambda: Rituals.call(
               'ritual_ZN19QSSGRhiContextStats12PerLayerInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGRhiContextStats.PerLayerInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRhiContextStats::PerLayerInfo::PerLayerInfo(const
+      QSSGRhiContextStats::PerLayerInfo &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrhicontextstats-perlayerinfo.html
+
+      Parameters
+      ----------
+
+      other : QSSGRhiContextStats.PerLayerInfo
+        Passed on as a value: Qt reads the C++
+        QSSGRhiContextStats::PerLayerInfo, which stays Python's own.
+      """
+      #  QSSGRhiContextStats::PerLayerInfo::PerLayerInfo(const
+      #      QSSGRhiContextStats::PerLayerInfo &other)
+      self._noteCreation(
+          QSSGRhiContextStats.PerLayerInfo, lambda: Rituals.call(
+              'ritual_ZN19QSSGRhiContextStats12PerLayerInfoC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -533,9 +1075,10 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGRhiContextStats::RenderPassInfo yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QSSGRhiContextStats::RenderPassInfo yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGRhiContextStats::RenderPassInfo that Python can read are attributes,
+    2 in all: 'rtName', 'pixelSize'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -543,6 +1086,22 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSSGRhiContextStats::RenderPassInfo::~RenderPassInfo()': the
       destructor: Python removes its C++ QSSGRhiContextStats::RenderPassInfo
       by it, and has no other use for it.
+    - Qt's 'reads the data member DrawInfo
+      QSSGRhiContextStats::RenderPassInfo::indexedDraws': names
+      'QSSGRhiContextStats::DrawInfo', which stands beside this class inside
+      'QSSGRhiContextStats' and cannot be named from here.
+    - Qt's 'reads the data member DrawInfo
+      QSSGRhiContextStats::RenderPassInfo::draws': names
+      'QSSGRhiContextStats::DrawInfo', which stands beside this class inside
+      'QSSGRhiContextStats' and cannot be named from here.
+    - Qt's 'reads the data member InstancedDrawInfo
+      QSSGRhiContextStats::RenderPassInfo::instancedIndexedDraws': names
+      'QSSGRhiContextStats::InstancedDrawInfo', which stands beside this
+      class inside 'QSSGRhiContextStats' and cannot be named from here.
+    - Qt's 'reads the data member InstancedDrawInfo
+      QSSGRhiContextStats::RenderPassInfo::instancedDraws': names
+      'QSSGRhiContextStats::InstancedDrawInfo', which stands beside this
+      class inside 'QSSGRhiContextStats' and cannot be named from here.
 
     What to expect
     --------------
@@ -581,6 +1140,14 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGRhiContextStats::RenderPassInfo, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    rtName = Field()
+    pixelSize = Field()
 
     #  Virtual Variables
 
@@ -588,9 +1155,77 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @rtName.GET
+    def _getRtName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSSGRhiContextStats::RenderPassInfo::rtName' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSSGRhiContextStats::RenderPassInfo. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSSGRhiContextStats::RenderPassInfo::rtName
+      address = self.uglySide.call(
+          'ritual_get_19QSSGRhiContextStats14RenderPassInfo6rtName',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @pixelSize.GET
+    def _getPixelSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize
+      QSSGRhiContextStats::RenderPassInfo::pixelSize' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSSGRhiContextStats::RenderPassInfo. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QSize
+      #      QSSGRhiContextStats::RenderPassInfo::pixelSize
+      address = self.uglySide.call(
+          'ritual_get_19QSSGRhiContextStats14RenderPassInfo9pixelSize',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @rtName.SET
+    def _setRtName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGRhiContextStats::RenderPassInfo::rtName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('rtName', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSSGRhiContextStats::RenderPassInfo::rtName
+      self.uglySide.call(
+          'ritual_set_19QSSGRhiContextStats14RenderPassInfo6rtName',
+          self._valueOf(value),
+      )
+
+    @pixelSize.SET
+    def _setPixelSize(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize
+      QSSGRhiContextStats::RenderPassInfo::pixelSize'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException('pixelSize', value, QSize)
+      #  writes the data member QSize
+      #      QSSGRhiContextStats::RenderPassInfo::pixelSize
+      self.uglySide.call(
+          'ritual_set_19QSSGRhiContextStats14RenderPassInfo9pixelSize',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -600,9 +1235,63 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> RenderPassInfo:
+      """
+      Gives a new QSSGRhiContextStats::RenderPassInfo made by Qt's copy
+      constructor: a C++ QSSGRhiContextStats::RenderPassInfo of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QSSGRhiContextStats.RenderPassInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> RenderPassInfo:
+      """As '__copy__': C++ copies a QSSGRhiContextStats::RenderPassInfo whole."""
+      return QSSGRhiContextStats.RenderPassInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRhiContextStats::RenderPassInfo::RenderPassInfo()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrhicontextstats-renderpassinfo.html
+      """
+      #  QSSGRhiContextStats::RenderPassInfo::RenderPassInfo()
+      self._noteCreation(
+          QSSGRhiContextStats.RenderPassInfo, lambda: Rituals.call(
+              'ritual_ZN19QSSGRhiContextStats14RenderPassInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGRhiContextStats.RenderPassInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRhiContextStats::RenderPassInfo::RenderPassInfo(const
+      QSSGRhiContextStats::RenderPassInfo &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrhicontextstats-renderpassinfo.html
+
+      Parameters
+      ----------
+
+      other : QSSGRhiContextStats.RenderPassInfo
+        Passed on as a value: Qt reads the C++
+        QSSGRhiContextStats::RenderPassInfo, which stays Python's own.
+      """
+      #  QSSGRhiContextStats::RenderPassInfo::RenderPassInfo(const
+      #      QSSGRhiContextStats::RenderPassInfo &other)
+      self._noteCreation(
+          QSSGRhiContextStats.RenderPassInfo, lambda: Rituals.call(
+              'ritual_ZN19QSSGRhiContextStats14RenderPassInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -756,12 +1445,54 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRhiContextStats, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  globalInfo = Field()
+  rhiCtx = Field()
+  layerKey = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @globalInfo.GET
+  def _getGlobalInfo(self) -> GlobalInfo:
+    """
+    Reads Qt's data member 'QSSGRhiContextStats::GlobalInfo
+    QSSGRhiContextStats::globalInfo' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGRhiContextStats. It keeps this object alive while it is held.
+    """
+    #  reads the data member GlobalInfo QSSGRhiContextStats::globalInfo
+    address = self.uglySide.call(
+        'ritual_get_19QSSGRhiContextStats10globalInfo',
+    )
+    return QSSGRhiContextStats.GlobalInfo._cuteInside(address, self)
+
+  @rhiCtx.GET
+  def _getRhiCtx(self) -> Optional[QSSGRhiContext]:
+    """
+    Reads Qt's data member 'QSSGRhiContext * QSSGRhiContextStats::rhiCtx'.
+    """
+    #  reads the data member QSSGRhiContext * QSSGRhiContextStats::rhiCtx
+    address = self.uglySide.call('ritual_get_19QSSGRhiContextStats6rhiCtx')
+    from . import QSSGRhiContext
+    return QSSGRhiContext._cuteAt(address)
+
+  @layerKey.GET
+  def _getLayerKey(self) -> Optional[QSSGRenderLayer]:
+    """
+    Reads Qt's data member 'QSSGRenderLayer * QSSGRhiContextStats::layerKey'.
+    """
+    #  reads the data member QSSGRenderLayer * QSSGRhiContextStats::layerKey
+    address = self.uglySide.call('ritual_get_19QSSGRhiContextStats8layerKey')
+    from . import QSSGRenderLayer
+    return QSSGRenderLayer._cuteAt(address)
 
   def isEnabled(self) -> bool:
     """
@@ -776,6 +1507,50 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @globalInfo.SET
+  def _setGlobalInfo(self, value: GlobalInfo) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiContextStats::GlobalInfo
+    QSSGRhiContextStats::globalInfo'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRhiContextStats.GlobalInfo):
+      raise TypeException(
+          'globalInfo', value, QSSGRhiContextStats.GlobalInfo)
+    #  writes the data member GlobalInfo QSSGRhiContextStats::globalInfo
+    self.uglySide.call(
+        'ritual_set_19QSSGRhiContextStats10globalInfo', self._valueOf(value),
+    )
+
+  @rhiCtx.SET
+  def _setRhiCtx(self, value: QSSGRhiContext) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiContext * QSSGRhiContextStats::rhiCtx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRhiContext
+    if not isinstance(value, (QSSGRhiContext, NoneType)):
+      raise TypeException('rhiCtx', value, QSSGRhiContext, NoneType)
+    #  writes the data member QSSGRhiContext * QSSGRhiContextStats::rhiCtx
+    self.uglySide.call(
+        'ritual_set_19QSSGRhiContextStats6rhiCtx', self._addressOf(value),
+    )
+
+  @layerKey.SET
+  def _setLayerKey(self, value: QSSGRenderLayer) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderLayer *
+    QSSGRhiContextStats::layerKey'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRenderLayer
+    if not isinstance(value, (QSSGRenderLayer, NoneType)):
+      raise TypeException('layerKey', value, QSSGRenderLayer, NoneType)
+    #  writes the data member QSSGRenderLayer * QSSGRhiContextStats::layerKey
+    self.uglySide.call(
+        'ritual_set_19QSSGRhiContextStats8layerKey', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -783,6 +1558,18 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGRhiContextStats:
+    """
+    Gives a new QSSGRhiContextStats made by Qt's copy constructor: a C++
+    QSSGRhiContextStats of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGRhiContextStats(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRhiContextStats:
+    """As '__copy__': C++ copies a QSSGRhiContextStats whole."""
+    return QSSGRhiContextStats(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -809,6 +1596,29 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRhiContextStats, lambda: Rituals.call(
         'ritual_ZN19QSSGRhiContextStatsC1ER14QSSGRhiContext',
         self._addressOf(context),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRhiContextStats) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRhiContextStats::QSSGRhiContextStats(const QSSGRhiContextStats
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhicontextstats.html#QSSGRhiContextStats
+
+    Parameters
+    ----------
+
+    other : QSSGRhiContextStats
+      Passed on as a value: Qt reads the C++ QSSGRhiContextStats, which stays
+      Python's own.
+    """
+    #  QSSGRhiContextStats::QSSGRhiContextStats(const QSSGRhiContextStats
+    #      &other)
+    self._noteCreation(QSSGRhiContextStats, lambda: Rituals.call(
+        'ritual_ZN19QSSGRhiContextStatsC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

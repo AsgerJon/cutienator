@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class QDialogButtonBoxPrivate(QWidgetPrivate):
   'handleButtonClicked', 'handleButtonShowAndHide', 'addButtonsToLayout',
   'ensureFirstAcceptIsDefault', 'retranslateStrings', 'disconnectAll',
   'allButtons', 'visibleButtons'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDialogButtonBoxPrivate that Python
+  can read are attributes, 5 in all: 'orientation', 'layoutPolicy',
+  'buttonLayout', 'center', 'ignoreShowAndHide'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,12 +154,78 @@ class QDialogButtonBoxPrivate(QWidgetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDialogButtonBoxPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  orientation = Field()
+  layoutPolicy = Field()
+  buttonLayout = Field()
+  center = Field()
+  ignoreShowAndHide = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @orientation.GET
+  def _getOrientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QDialogButtonBoxPrivate::orientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      QDialogButtonBoxPrivate::orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_23QDialogButtonBoxPrivate11orientation',
+    ))
+
+  @layoutPolicy.GET
+  def _getLayoutPolicy(self) -> QDialogButtonBox.ButtonLayout:
+    """
+    Reads Qt's data member 'QDialogButtonBox::ButtonLayout
+    QDialogButtonBoxPrivate::layoutPolicy'.
+    """
+    #  reads the data member QDialogButtonBox::ButtonLayout
+    #      QDialogButtonBoxPrivate::layoutPolicy
+    return QDialogButtonBox.ButtonLayout(self.uglySide.call(
+        'ritual_get_23QDialogButtonBoxPrivate12layoutPolicy',
+    ))
+
+  @buttonLayout.GET
+  def _getButtonLayout(self) -> Optional[QBoxLayout]:
+    """
+    Reads Qt's data member 'QBoxLayout *
+    QDialogButtonBoxPrivate::buttonLayout'.
+    """
+    #  reads the data member QBoxLayout *
+    #      QDialogButtonBoxPrivate::buttonLayout
+    address = self.uglySide.call(
+        'ritual_get_23QDialogButtonBoxPrivate12buttonLayout',
+    )
+    from . import QBoxLayout
+    return QBoxLayout._cuteAt(address)
+
+  @center.GET
+  def _getCenter(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDialogButtonBoxPrivate::center'.
+    """
+    #  reads the data member bool QDialogButtonBoxPrivate::center
+    return self.uglySide.call('ritual_get_23QDialogButtonBoxPrivate6center')
+
+  @ignoreShowAndHide.GET
+  def _getIgnoreShowAndHide(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDialogButtonBoxPrivate::ignoreShowAndHide'.
+    """
+    #  reads the data member bool QDialogButtonBoxPrivate::ignoreShowAndHide
+    return self.uglySide.call(
+        'ritual_get_23QDialogButtonBoxPrivate17ignoreShowAndHide',
+    )
 
   def allButtons(self) -> QList[QAbstractButton]:
     """
@@ -203,6 +273,79 @@ class QDialogButtonBoxPrivate(QWidgetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @orientation.SET
+  def _setOrientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QDialogButtonBoxPrivate::orientation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QDialogButtonBoxPrivate::orientation
+    self.uglySide.call(
+        'ritual_set_23QDialogButtonBoxPrivate11orientation', value.value,
+    )
+
+  @layoutPolicy.SET
+  def _setLayoutPolicy(self, value: QDialogButtonBox.ButtonLayout) -> None:
+    """
+    Writes Qt's data member 'QDialogButtonBox::ButtonLayout
+    QDialogButtonBoxPrivate::layoutPolicy'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDialogButtonBox.ButtonLayout):
+      raise TypeException(
+          'layoutPolicy', value, QDialogButtonBox.ButtonLayout)
+    #  writes the data member QDialogButtonBox::ButtonLayout
+    #      QDialogButtonBoxPrivate::layoutPolicy
+    self.uglySide.call(
+        'ritual_set_23QDialogButtonBoxPrivate12layoutPolicy', value.value,
+    )
+
+  @buttonLayout.SET
+  def _setButtonLayout(self, value: QBoxLayout) -> None:
+    """
+    Writes Qt's data member 'QBoxLayout *
+    QDialogButtonBoxPrivate::buttonLayout'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QBoxLayout
+    if not isinstance(value, (QBoxLayout, NoneType)):
+      raise TypeException('buttonLayout', value, QBoxLayout, NoneType)
+    #  writes the data member QBoxLayout *
+    #      QDialogButtonBoxPrivate::buttonLayout
+    self.uglySide.call(
+        'ritual_set_23QDialogButtonBoxPrivate12buttonLayout',
+        self._addressOf(value),
+    )
+
+  @center.SET
+  def _setCenter(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDialogButtonBoxPrivate::center'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('center', value, bool)
+    #  writes the data member bool QDialogButtonBoxPrivate::center
+    self.uglySide.call('ritual_set_23QDialogButtonBoxPrivate6center', value)
+
+  @ignoreShowAndHide.SET
+  def _setIgnoreShowAndHide(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDialogButtonBoxPrivate::ignoreShowAndHide'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ignoreShowAndHide', value, bool)
+    #  writes the data member bool QDialogButtonBoxPrivate::ignoreShowAndHide
+    self.uglySide.call(
+        'ritual_set_23QDialogButtonBoxPrivate17ignoreShowAndHide', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

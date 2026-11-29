@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QRenderCaptureForeignD1Ev(QRenderCaptureForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRenderCaptureForeign::QRenderCaptureForeign()
+extern "C" Q_DECL_EXPORT
+QRenderCaptureForeign *ritual_ZN21QRenderCaptureForeignC1Ev() {
+  return new QRenderCaptureForeign();
+}
+
+//  QRenderCaptureForeign::QRenderCaptureForeign(const QRenderCaptureForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QRenderCaptureForeign *ritual_ZN21QRenderCaptureForeignC1ERKS_(
+    const QRenderCaptureForeign *other) {
+  return new QRenderCaptureForeign(*other);
+}

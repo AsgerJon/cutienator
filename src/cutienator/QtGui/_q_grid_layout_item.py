@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QLayoutPolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,7 +51,9 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
   'sizePolicy', 'sizeHint', 'isEmpty', 'setGeometry', 'hasDynamicConstraint',
   'dynamicConstraintOrientation', 'toString', 'geometryWithin', 'box',
   'transpose', 'insertOrRemoveRows', 'effectiveMaxSize'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QGridLayoutItem
+  that Python can read are attributes, 1 in all: 'q_alignment'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,12 +162,28 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGridLayoutItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_alignment = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_alignment.GET
+  def _getQ_alignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment QGridLayoutItem::q_alignment'.
+    """
+    #  reads the data member Qt::Alignment QGridLayoutItem::q_alignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_15QGridLayoutItem11q_alignment',
+    ))
 
   @overload()
   def firstRow(self) -> int:
@@ -644,6 +664,19 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_alignment.SET
+  def _setQ_alignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment QGridLayoutItem::q_alignment'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('q_alignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment QGridLayoutItem::q_alignment
+    self.uglySide.call(
+        'ritual_set_15QGridLayoutItem11q_alignment', value.value,
+    )
+
   @overload(int)
   @overload(int, Qt.Orientation)
   def setFirstRow(
@@ -908,3 +941,16 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
         "'QLayoutPolicy::ControlTypes "
         "QGridLayoutItem::controlTypes(LayoutSide side) const': names the "
         "enum 'LayoutSide', whose class cannot be named here.")
+
+
+#  Qt's 'QList<QGridLayoutItem *>': the list of QGridLayoutItem, which
+#  'QList[QGridLayoutItem]' gives. It is made here, so that there is one as
+#  soon as there can be a QGridLayoutItem.
+QList.createKind(
+    QGridLayoutItem, 'address',
+    make='ritual_list_make_QGridLayoutItem_ptr',
+    add='ritual_list_add_QGridLayoutItem_ptr',
+    size='ritual_list_size_QGridLayoutItem_ptr',
+    at='ritual_list_at_QGridLayoutItem_ptr',
+    drop='ritual_list_drop_QGridLayoutItem_ptr',
+)

@@ -95,3 +95,71 @@ bool ritual_take_Qt3DRender_QWaitFencePrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QWaitFencePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+
+//  reads the data member QWaitFence::HandleType
+//      Qt3DRender::QWaitFencePrivate::m_handleType
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QWaitFence::HandleType ritual_get_10Qt3DRender17QWaitFencePrivate12m_handleType(
+    Qt3DRender::QWaitFencePrivate *self) {
+  return self->m_handleType;
+}
+
+//  writes the data member QWaitFence::HandleType
+//      Qt3DRender::QWaitFencePrivate::m_handleType
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QWaitFencePrivate12m_handleType(
+    Qt3DRender::QWaitFencePrivate *self,
+    Qt3DRender::QWaitFence::HandleType value) {
+  self->m_handleType = value;
+}
+
+//  reads the data member QVariant Qt3DRender::QWaitFencePrivate::m_handle
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_10Qt3DRender17QWaitFencePrivate8m_handle(
+    Qt3DRender::QWaitFencePrivate *self) {
+  return &self->m_handle;
+}
+
+//  writes the data member QVariant Qt3DRender::QWaitFencePrivate::m_handle
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QWaitFencePrivate8m_handle(
+    Qt3DRender::QWaitFencePrivate *self,
+    const QVariant *value) {
+  self->m_handle = *value;
+}
+
+//  reads the data member bool Qt3DRender::QWaitFencePrivate::m_waitOnCPU
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender17QWaitFencePrivate11m_waitOnCPU(
+    Qt3DRender::QWaitFencePrivate *self) {
+  return self->m_waitOnCPU;
+}
+
+//  writes the data member bool Qt3DRender::QWaitFencePrivate::m_waitOnCPU
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QWaitFencePrivate11m_waitOnCPU(
+    Qt3DRender::QWaitFencePrivate *self,
+    bool value) {
+  self->m_waitOnCPU = value;
+}
+
+//  reads the data member quint64 Qt3DRender::QWaitFencePrivate::m_timeout
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_10Qt3DRender17QWaitFencePrivate9m_timeout(
+    Qt3DRender::QWaitFencePrivate *self) {
+  return self->m_timeout;
+}
+
+//  writes the data member quint64 Qt3DRender::QWaitFencePrivate::m_timeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QWaitFencePrivate9m_timeout(
+    Qt3DRender::QWaitFencePrivate *self,
+    quint64 value) {
+  self->m_timeout = value;
+}

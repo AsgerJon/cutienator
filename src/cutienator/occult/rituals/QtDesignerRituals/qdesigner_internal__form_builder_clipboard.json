@@ -14,6 +14,21 @@
     ],
     "ritual_ZN18qdesigner_internal20FormBuilderClipboardD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal20FormBuilderClipboardC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal20FormBuilderClipboard9m_widgets": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20FormBuilderClipboard9m_widgets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal20FormBuilderClipboard9m_actions": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20FormBuilderClipboard9m_actions": [
+      "nothing", "address", "address"
     ]
   }
 }

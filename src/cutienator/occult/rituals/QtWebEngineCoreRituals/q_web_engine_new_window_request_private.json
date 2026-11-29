@@ -10,6 +10,40 @@
     ],
     "ritual_ZN33QWebEngineNewWindowRequestPrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QWebEngineNewWindowRequestPrivateC1Ev": ["address"],
+    "ritual_ZN33QWebEngineNewWindowRequestPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_33QWebEngineNewWindowRequestPrivate11destination": [
+      "int", "address"
+    ],
+    "ritual_set_33QWebEngineNewWindowRequestPrivate11destination": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_33QWebEngineNewWindowRequestPrivate17requestedGeometry": [
+      "address", "address"
+    ],
+    "ritual_set_33QWebEngineNewWindowRequestPrivate17requestedGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QWebEngineNewWindowRequestPrivate12requestedUrl": [
+      "address", "address"
+    ],
+    "ritual_set_33QWebEngineNewWindowRequestPrivate12requestedUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QWebEngineNewWindowRequestPrivate15isUserInitiated": [
+      "bool", "address"
+    ],
+    "ritual_set_33QWebEngineNewWindowRequestPrivate15isUserInitiated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_33QWebEngineNewWindowRequestPrivate16isRequestHandled": [
+      "bool", "address"
+    ],
+    "ritual_set_33QWebEngineNewWindowRequestPrivate16isRequestHandled": [
+      "nothing", "address", "bool"
     ]
   }
 }

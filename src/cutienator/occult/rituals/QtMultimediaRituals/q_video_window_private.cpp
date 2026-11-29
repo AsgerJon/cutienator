@@ -488,3 +488,190 @@ void ritual_ZN19QVideoWindowPrivate14updateSubtitleEP23QRhiResourceUpdateBatchRK
     const QSize *frameSize) {
   self->updateSubtitle(rub, *frameSize);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtMultimedia/qvideoframeformat.h>
+
+//  reads the data member QVideoWindow * QVideoWindowPrivate::q
+extern "C" Q_DECL_EXPORT
+QVideoWindow *ritual_get_19QVideoWindowPrivate1q(QVideoWindowPrivate *self) {
+  return self->q;
+}
+
+//  writes the data member QVideoWindow * QVideoWindowPrivate::q
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoWindowPrivate1q(
+    QVideoWindowPrivate *self,
+    QVideoWindow *value) {
+  self->q = value;
+}
+
+//  reads the data member Qt::AspectRatioMode
+//      QVideoWindowPrivate::aspectRatioMode
+extern "C" Q_DECL_EXPORT
+Qt::AspectRatioMode ritual_get_19QVideoWindowPrivate15aspectRatioMode(
+    QVideoWindowPrivate *self) {
+  return self->aspectRatioMode;
+}
+
+//  writes the data member Qt::AspectRatioMode
+//      QVideoWindowPrivate::aspectRatioMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoWindowPrivate15aspectRatioMode(
+    QVideoWindowPrivate *self,
+    Qt::AspectRatioMode value) {
+  self->aspectRatioMode = value;
+}
+
+//  reads the data member QBackingStore * QVideoWindowPrivate::backingStore
+extern "C" Q_DECL_EXPORT
+QBackingStore *ritual_get_19QVideoWindowPrivate12backingStore(
+    QVideoWindowPrivate *self) {
+  return self->backingStore;
+}
+
+//  writes the data member QBackingStore * QVideoWindowPrivate::backingStore
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoWindowPrivate12backingStore(
+    QVideoWindowPrivate *self,
+    QBackingStore *value) {
+  self->backingStore = value;
+}
+
+//  reads the data member bool QVideoWindowPrivate::m_vertexBufReady
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QVideoWindowPrivate16m_vertexBufReady(
+    QVideoWindowPrivate *self) {
+  return self->m_vertexBufReady;
+}
+
+//  writes the data member bool QVideoWindowPrivate::m_vertexBufReady
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoWindowPrivate16m_vertexBufReady(
+    QVideoWindowPrivate *self,
+    bool value) {
+  self->m_vertexBufReady = value;
+}
+
+//  reads the data member QRhi::Implementation
+//      QVideoWindowPrivate::m_graphicsApi
+extern "C" Q_DECL_EXPORT
+QRhi::Implementation ritual_get_19QVideoWindowPrivate13m_graphicsApi(
+    QVideoWindowPrivate *self) {
+  return self->m_graphicsApi;
+}
+
+//  writes the data member QRhi::Implementation
+//      QVideoWindowPrivate::m_graphicsApi
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoWindowPrivate13m_graphicsApi(
+    QVideoWindowPrivate *self,
+    QRhi::Implementation value) {
+  self->m_graphicsApi = value;
+}
+
+//  reads the data member bool QVideoWindowPrivate::initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QVideoWindowPrivate11initialized(
+    QVideoWindowPrivate *self) {
+  return self->initialized;
+}
+
+//  writes the data member bool QVideoWindowPrivate::initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoWindowPrivate11initialized(
+    QVideoWindowPrivate *self,
+    bool value) {
+  self->initialized = value;
+}
+
+//  reads the data member bool QVideoWindowPrivate::isExposed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QVideoWindowPrivate9isExposed(QVideoWindowPrivate *self) {
+  return self->isExposed;
+}
+
+//  writes the data member bool QVideoWindowPrivate::isExposed
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoWindowPrivate9isExposed(
+    QVideoWindowPrivate *self,
+    bool value) {
+  self->isExposed = value;
+}
+
+//  reads the data member bool QVideoWindowPrivate::m_useRhi
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QVideoWindowPrivate8m_useRhi(QVideoWindowPrivate *self) {
+  return self->m_useRhi;
+}
+
+//  writes the data member bool QVideoWindowPrivate::m_useRhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoWindowPrivate8m_useRhi(
+    QVideoWindowPrivate *self,
+    bool value) {
+  self->m_useRhi = value;
+}
+
+//  reads the data member bool QVideoWindowPrivate::m_hasSwapChain
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QVideoWindowPrivate14m_hasSwapChain(
+    QVideoWindowPrivate *self) {
+  return self->m_hasSwapChain;
+}
+
+//  writes the data member bool QVideoWindowPrivate::m_hasSwapChain
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoWindowPrivate14m_hasSwapChain(
+    QVideoWindowPrivate *self,
+    bool value) {
+  self->m_hasSwapChain = value;
+}
+
+//  reads the data member bool QVideoWindowPrivate::m_subtitleDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QVideoWindowPrivate15m_subtitleDirty(
+    QVideoWindowPrivate *self) {
+  return self->m_subtitleDirty;
+}
+
+//  writes the data member bool QVideoWindowPrivate::m_subtitleDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoWindowPrivate15m_subtitleDirty(
+    QVideoWindowPrivate *self,
+    bool value) {
+  self->m_subtitleDirty = value;
+}
+
+//  reads the data member bool QVideoWindowPrivate::m_hasSubtitle
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QVideoWindowPrivate13m_hasSubtitle(
+    QVideoWindowPrivate *self) {
+  return self->m_hasSubtitle;
+}
+
+//  writes the data member bool QVideoWindowPrivate::m_hasSubtitle
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoWindowPrivate13m_hasSubtitle(
+    QVideoWindowPrivate *self,
+    bool value) {
+  self->m_hasSubtitle = value;
+}
+
+//  reads the data member QVideoFrameFormat QVideoWindowPrivate::format
+extern "C" Q_DECL_EXPORT
+QVideoFrameFormat *ritual_get_19QVideoWindowPrivate6format(
+    QVideoWindowPrivate *self) {
+  return &self->format;
+}
+
+//  writes the data member QVideoFrameFormat QVideoWindowPrivate::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoWindowPrivate6format(
+    QVideoWindowPrivate *self,
+    const QVideoFrameFormat *value) {
+  self->format = *value;
+}

@@ -97,6 +97,7 @@
     ],
     "ritual_own_ZN24QPlatformNativeInterface17setWindowPropertyEP15QPlatformWindowRK7QStringRK8QVariant": [
       "nothing", "address", "address", "text", "address"
-    ]
+    ],
+    "ritual_ZN24QPlatformNativeInterfaceC1Ev": ["address"]
   }
 }

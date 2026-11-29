@@ -26,3 +26,59 @@ void ritual_ZN12QMenuPrivate13QMenuScrollerD1Ev(
 
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(menu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(menu)
+#if QT_CONFIG(menu)
+
+//  reads the data member int QMenuPrivate::QMenuScroller::scrollOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QMenuPrivate13QMenuScroller12scrollOffset(
+    QMenuPrivate::QMenuScroller *self) {
+  return self->scrollOffset;
+}
+
+//  writes the data member int QMenuPrivate::QMenuScroller::scrollOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate13QMenuScroller12scrollOffset(
+    QMenuPrivate::QMenuScroller *self,
+    int value) {
+  self->scrollOffset = value;
+}
+
+//  reads the data member quint8 QMenuPrivate::QMenuScroller::scrollFlags
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_12QMenuPrivate13QMenuScroller11scrollFlags(
+    QMenuPrivate::QMenuScroller *self) {
+  return self->scrollFlags;
+}
+
+//  writes the data member quint8 QMenuPrivate::QMenuScroller::scrollFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate13QMenuScroller11scrollFlags(
+    QMenuPrivate::QMenuScroller *self,
+    quint8 value) {
+  self->scrollFlags = value;
+}
+
+//  reads the data member quint8 QMenuPrivate::QMenuScroller::scrollDirection
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_12QMenuPrivate13QMenuScroller15scrollDirection(
+    QMenuPrivate::QMenuScroller *self) {
+  return self->scrollDirection;
+}
+
+//  writes the data member quint8
+//      QMenuPrivate::QMenuScroller::scrollDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate13QMenuScroller15scrollDirection(
+    QMenuPrivate::QMenuScroller *self,
+    quint8 value) {
+  self->scrollDirection = value;
+}
+
+#endif  // QT_CONFIG(menu)
+#endif  // QT_CONFIG(menu)

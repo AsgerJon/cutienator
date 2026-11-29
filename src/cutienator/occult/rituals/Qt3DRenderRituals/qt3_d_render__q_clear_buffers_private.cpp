@@ -108,3 +108,94 @@ bool ritual_take_Qt3DRender_QClearBuffersPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QClearBuffersPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qcolor.h>
+
+//  reads the data member QClearBuffers::BufferType
+//      Qt3DRender::QClearBuffersPrivate::m_buffersType
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QClearBuffers::BufferType ritual_get_10Qt3DRender20QClearBuffersPrivate13m_buffersType(
+    Qt3DRender::QClearBuffersPrivate *self) {
+  return self->m_buffersType;
+}
+
+//  writes the data member QClearBuffers::BufferType
+//      Qt3DRender::QClearBuffersPrivate::m_buffersType
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QClearBuffersPrivate13m_buffersType(
+    Qt3DRender::QClearBuffersPrivate *self,
+    Qt3DRender::QClearBuffers::BufferType value) {
+  self->m_buffersType = value;
+}
+
+//  reads the data member QColor
+//      Qt3DRender::QClearBuffersPrivate::m_clearColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_10Qt3DRender20QClearBuffersPrivate12m_clearColor(
+    Qt3DRender::QClearBuffersPrivate *self) {
+  return &self->m_clearColor;
+}
+
+//  writes the data member QColor
+//      Qt3DRender::QClearBuffersPrivate::m_clearColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QClearBuffersPrivate12m_clearColor(
+    Qt3DRender::QClearBuffersPrivate *self,
+    const QColor *value) {
+  self->m_clearColor = *value;
+}
+
+//  reads the data member float
+//      Qt3DRender::QClearBuffersPrivate::m_clearDepthValue
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender20QClearBuffersPrivate17m_clearDepthValue(
+    Qt3DRender::QClearBuffersPrivate *self) {
+  return self->m_clearDepthValue;
+}
+
+//  writes the data member float
+//      Qt3DRender::QClearBuffersPrivate::m_clearDepthValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QClearBuffersPrivate17m_clearDepthValue(
+    Qt3DRender::QClearBuffersPrivate *self,
+    float value) {
+  self->m_clearDepthValue = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::QClearBuffersPrivate::m_clearStencilValue
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender20QClearBuffersPrivate19m_clearStencilValue(
+    Qt3DRender::QClearBuffersPrivate *self) {
+  return self->m_clearStencilValue;
+}
+
+//  writes the data member int
+//      Qt3DRender::QClearBuffersPrivate::m_clearStencilValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QClearBuffersPrivate19m_clearStencilValue(
+    Qt3DRender::QClearBuffersPrivate *self,
+    int value) {
+  self->m_clearStencilValue = value;
+}
+
+//  reads the data member QRenderTargetOutput *
+//      Qt3DRender::QClearBuffersPrivate::m_buffer
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderTargetOutput *ritual_get_10Qt3DRender20QClearBuffersPrivate8m_buffer(
+    Qt3DRender::QClearBuffersPrivate *self) {
+  return self->m_buffer;
+}
+
+//  writes the data member QRenderTargetOutput *
+//      Qt3DRender::QClearBuffersPrivate::m_buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QClearBuffersPrivate8m_buffer(
+    Qt3DRender::QClearBuffersPrivate *self,
+    Qt3DRender::QRenderTargetOutput *value) {
+  self->m_buffer = value;
+}

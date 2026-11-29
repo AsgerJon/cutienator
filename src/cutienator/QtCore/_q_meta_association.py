@@ -48,7 +48,7 @@ class QMetaAssociation(QMetaContainer):
   'canGetMappedAtIterator', 'canGetMappedAtConstIterator',
   'canSetMappedAtIterator', 'canCreateIteratorAtKey',
   'canCreateConstIteratorAtKey', 'iface', '__eq__', '__ne__', 'd'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,7 +86,7 @@ class QMetaAssociation(QMetaContainer):
   What has no ritual
   ------------------
 
-  1 of the 34 functions Qt declares: 1 a template.
+  1 of the 35 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -366,6 +366,18 @@ class QMetaAssociation(QMetaContainer):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMetaAssociation:
+    """
+    Gives a new QMetaAssociation made by Qt's copy constructor: a C++
+    QMetaAssociation of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMetaAssociation(self)
+
+  def __deepcopy__(self, memo: dict) -> QMetaAssociation:
+    """As '__copy__': C++ copies a QMetaAssociation whole."""
+    return QMetaAssociation(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QMetaAssociation) -> bool:
     """
@@ -473,6 +485,27 @@ class QMetaAssociation(QMetaContainer):
         'ritual_ZN16QMetaAssociationC1EPKN22QtMetaContainerPrivate25QMetaAs'
         'sociationInterfaceE',
         self._addressOf(d),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMetaAssociation) -> None:
+    """
+    Notes what was given, for Qt's 'QMetaAssociation::QMetaAssociation(const
+    QMetaAssociation &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetaassociation.html#QMetaAssociation
+
+    Parameters
+    ----------
+
+    other : QMetaAssociation
+      Passed on as a value: Qt reads the C++ QMetaAssociation, which stays
+      Python's own.
+    """
+    #  QMetaAssociation::QMetaAssociation(const QMetaAssociation &other)
+    self._noteCreation(QMetaAssociation, lambda: Rituals.call(
+        'ritual_ZN16QMetaAssociationC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

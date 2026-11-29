@@ -484,3 +484,223 @@ void ritual_drop_Qt3DCore_QAspectManager__QList_Qt3DCore_QNode(
     QList<Qt3DCore::QNode *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qabstractaspect.h>
+#include <QtCore/qvariant.h>
+#include <Qt3DCore/6.12.0/Qt3DCore/private/qabstractaspect_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QAspectEngine * Qt3DCore::QAspectManager::m_engine
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectEngine *ritual_get_8Qt3DCore14QAspectManager8m_engine(
+    Qt3DCore::QAspectManager *self) {
+  return self->m_engine;
+}
+
+//  writes the data member QAspectEngine * Qt3DCore::QAspectManager::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QAspectManager8m_engine(
+    Qt3DCore::QAspectManager *self,
+    Qt3DCore::QAspectEngine *value) {
+  self->m_engine = value;
+}
+
+//  reads the data member QList<QAbstractAspect *>
+//      Qt3DCore::QAspectManager::m_aspects
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QAbstractAspect *> *ritual_get_8Qt3DCore14QAspectManager9m_aspects(
+    Qt3DCore::QAspectManager *self) {
+  return &self->m_aspects;
+}
+
+//  writes the data member QList<QAbstractAspect *>
+//      Qt3DCore::QAspectManager::m_aspects
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QAspectManager9m_aspects(
+    Qt3DCore::QAspectManager *self,
+    const QList<Qt3DCore::QAbstractAspect *> *value) {
+  self->m_aspects = *value;
+}
+
+//  reads the data member QEntity * Qt3DCore::QAspectManager::m_root
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_get_8Qt3DCore14QAspectManager6m_root(
+    Qt3DCore::QAspectManager *self) {
+  return self->m_root;
+}
+
+//  writes the data member QEntity * Qt3DCore::QAspectManager::m_root
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QAspectManager6m_root(
+    Qt3DCore::QAspectManager *self,
+    Qt3DCore::QEntity *value) {
+  self->m_root = value;
+}
+
+//  reads the data member QVariantMap Qt3DCore::QAspectManager::m_data
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_8Qt3DCore14QAspectManager6m_data(
+    Qt3DCore::QAspectManager *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QVariantMap Qt3DCore::QAspectManager::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QAspectManager6m_data(
+    Qt3DCore::QAspectManager *self,
+    const QMap<QString, QVariant> *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QScheduler * Qt3DCore::QAspectManager::m_scheduler
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QScheduler *ritual_get_8Qt3DCore14QAspectManager11m_scheduler(
+    Qt3DCore::QAspectManager *self) {
+  return self->m_scheduler;
+}
+
+//  writes the data member QScheduler * Qt3DCore::QAspectManager::m_scheduler
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QAspectManager11m_scheduler(
+    Qt3DCore::QAspectManager *self,
+    Qt3DCore::QScheduler *value) {
+  self->m_scheduler = value;
+}
+
+//  reads the data member QAbstractAspectJobManager *
+//      Qt3DCore::QAspectManager::m_jobManager
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAbstractAspectJobManager *ritual_get_8Qt3DCore14QAspectManager12m_jobManager(
+    Qt3DCore::QAspectManager *self) {
+  return self->m_jobManager;
+}
+
+//  writes the data member QAbstractAspectJobManager *
+//      Qt3DCore::QAspectManager::m_jobManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QAspectManager12m_jobManager(
+    Qt3DCore::QAspectManager *self,
+    Qt3DCore::QAbstractAspectJobManager *value) {
+  self->m_jobManager = value;
+}
+
+//  reads the data member QChangeArbiter *
+//      Qt3DCore::QAspectManager::m_changeArbiter
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QChangeArbiter *ritual_get_8Qt3DCore14QAspectManager15m_changeArbiter(
+    Qt3DCore::QAspectManager *self) {
+  return self->m_changeArbiter;
+}
+
+//  writes the data member QChangeArbiter *
+//      Qt3DCore::QAspectManager::m_changeArbiter
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QAspectManager15m_changeArbiter(
+    Qt3DCore::QAspectManager *self,
+    Qt3DCore::QChangeArbiter *value) {
+  self->m_changeArbiter = value;
+}
+
+//  reads the data member bool
+//      Qt3DCore::QAspectManager::m_simulationLoopRunning
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore14QAspectManager23m_simulationLoopRunning(
+    Qt3DCore::QAspectManager *self) {
+  return self->m_simulationLoopRunning;
+}
+
+//  writes the data member bool
+//      Qt3DCore::QAspectManager::m_simulationLoopRunning
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QAspectManager23m_simulationLoopRunning(
+    Qt3DCore::QAspectManager *self,
+    bool value) {
+  self->m_simulationLoopRunning = value;
+}
+
+//  reads the data member QAspectEngine::RunMode
+//      Qt3DCore::QAspectManager::m_driveMode
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectEngine::RunMode ritual_get_8Qt3DCore14QAspectManager11m_driveMode(
+    Qt3DCore::QAspectManager *self) {
+  return self->m_driveMode;
+}
+
+//  writes the data member QAspectEngine::RunMode
+//      Qt3DCore::QAspectManager::m_driveMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QAspectManager11m_driveMode(
+    Qt3DCore::QAspectManager *self,
+    Qt3DCore::QAspectEngine::RunMode value) {
+  self->m_driveMode = value;
+}
+
+//  reads the data member QList<NodeTreeChange>
+//      Qt3DCore::QAspectManager::m_nodeTreeChanges
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::NodeTreeChange> *ritual_get_8Qt3DCore14QAspectManager17m_nodeTreeChanges(
+    Qt3DCore::QAspectManager *self) {
+  return &self->m_nodeTreeChanges;
+}
+
+//  writes the data member QList<NodeTreeChange>
+//      Qt3DCore::QAspectManager::m_nodeTreeChanges
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QAspectManager17m_nodeTreeChanges(
+    Qt3DCore::QAspectManager *self,
+    const QList<Qt3DCore::NodeTreeChange> *value) {
+  self->m_nodeTreeChanges = *value;
+}
+
+//  reads the data member NodePostConstructorInit *
+//      Qt3DCore::QAspectManager::m_postConstructorInit
+extern "C" Q_DECL_EXPORT
+Qt3DCore::NodePostConstructorInit *ritual_get_8Qt3DCore14QAspectManager21m_postConstructorInit(
+    Qt3DCore::QAspectManager *self) {
+  return self->m_postConstructorInit;
+}
+
+//  writes the data member NodePostConstructorInit *
+//      Qt3DCore::QAspectManager::m_postConstructorInit
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QAspectManager21m_postConstructorInit(
+    Qt3DCore::QAspectManager *self,
+    Qt3DCore::NodePostConstructorInit *value) {
+  self->m_postConstructorInit = value;
+}
+
+//  reads the data member int Qt3DCore::QAspectManager::m_jobsInLastFrame
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore14QAspectManager17m_jobsInLastFrame(
+    Qt3DCore::QAspectManager *self) {
+  return self->m_jobsInLastFrame;
+}
+
+//  writes the data member int Qt3DCore::QAspectManager::m_jobsInLastFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QAspectManager17m_jobsInLastFrame(
+    Qt3DCore::QAspectManager *self,
+    int value) {
+  self->m_jobsInLastFrame = value;
+}
+
+//  reads the data member bool Qt3DCore::QAspectManager::m_dumpJobs
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore14QAspectManager10m_dumpJobs(
+    Qt3DCore::QAspectManager *self) {
+  return self->m_dumpJobs;
+}
+
+//  writes the data member bool Qt3DCore::QAspectManager::m_dumpJobs
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QAspectManager10m_dumpJobs(
+    Qt3DCore::QAspectManager *self,
+    bool value) {
+  self->m_dumpJobs = value;
+}

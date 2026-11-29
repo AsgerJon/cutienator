@@ -13,3 +13,52 @@ void ritual_ZN3QV414GCStateMachine10StepTimingD1Ev(
     QV4::GCStateMachine::StepTiming *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::GCStateMachine::StepTiming::StepTiming()
+extern "C" Q_DECL_EXPORT
+QV4::GCStateMachine::StepTiming *ritual_ZN3QV414GCStateMachine10StepTimingC1Ev() {
+  return new QV4::GCStateMachine::StepTiming();
+}
+
+//  QV4::GCStateMachine::StepTiming::StepTiming(const
+//      QV4::GCStateMachine::StepTiming &other)
+extern "C" Q_DECL_EXPORT
+QV4::GCStateMachine::StepTiming *ritual_ZN3QV414GCStateMachine10StepTimingC1ERKS1_(
+    const QV4::GCStateMachine::StepTiming *other) {
+  return new QV4::GCStateMachine::StepTiming(*other);
+}
+
+//  reads the data member qint64 QV4::GCStateMachine::StepTiming::rolling_sum
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_3QV414GCStateMachine10StepTiming11rolling_sum(
+    QV4::GCStateMachine::StepTiming *self) {
+  return self->rolling_sum;
+}
+
+//  writes the data member qint64
+//      QV4::GCStateMachine::StepTiming::rolling_sum
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV414GCStateMachine10StepTiming11rolling_sum(
+    QV4::GCStateMachine::StepTiming *self,
+    qint64 value) {
+  self->rolling_sum = value;
+}
+
+//  reads the data member qint64 QV4::GCStateMachine::StepTiming::count
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_3QV414GCStateMachine10StepTiming5count(
+    QV4::GCStateMachine::StepTiming *self) {
+  return self->count;
+}
+
+//  writes the data member qint64 QV4::GCStateMachine::StepTiming::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV414GCStateMachine10StepTiming5count(
+    QV4::GCStateMachine::StepTiming *self,
+    qint64 value) {
+  self->count = value;
+}

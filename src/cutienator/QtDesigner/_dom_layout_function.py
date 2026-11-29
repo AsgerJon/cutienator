@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +44,9 @@ class DomLayoutFunction(CuteMixin, metaclass=MetaCute):
   'attributeSpacing', 'setAttributeSpacing', 'clearAttributeSpacing',
   'hasAttributeMargin', 'attributeMargin', 'setAttributeMargin',
   'clearAttributeMargin'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's DomLayoutFunction that Python can read
+  are attributes, 4 in all: 'm_attr_spacing', 'm_has_attr_spacing',
+  'm_attr_margin', 'm_has_attr_margin'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +89,61 @@ class DomLayoutFunction(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomLayoutFunction, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_attr_spacing = Field()
+  m_has_attr_spacing = Field()
+  m_attr_margin = Field()
+  m_has_attr_margin = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_spacing.GET
+  def _getM_attr_spacing(self) -> str:
+    """
+    Reads Qt's data member 'QString DomLayoutFunction::m_attr_spacing'.
+    """
+    #  reads the data member QString DomLayoutFunction::m_attr_spacing
+    return self.uglySide.call(
+        'ritual_get_17DomLayoutFunction14m_attr_spacing',
+    )
+
+  @m_has_attr_spacing.GET
+  def _getM_has_attr_spacing(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomLayoutFunction::m_has_attr_spacing'.
+    """
+    #  reads the data member bool DomLayoutFunction::m_has_attr_spacing
+    return self.uglySide.call(
+        'ritual_get_17DomLayoutFunction18m_has_attr_spacing',
+    )
+
+  @m_attr_margin.GET
+  def _getM_attr_margin(self) -> str:
+    """
+    Reads Qt's data member 'QString DomLayoutFunction::m_attr_margin'.
+    """
+    #  reads the data member QString DomLayoutFunction::m_attr_margin
+    return self.uglySide.call(
+        'ritual_get_17DomLayoutFunction13m_attr_margin',
+    )
+
+  @m_has_attr_margin.GET
+  def _getM_has_attr_margin(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomLayoutFunction::m_has_attr_margin'.
+    """
+    #  reads the data member bool DomLayoutFunction::m_has_attr_margin
+    return self.uglySide.call(
+        'ritual_get_17DomLayoutFunction17m_has_attr_margin',
+    )
 
   def hasAttributeSpacing(self) -> bool:
     """
@@ -155,6 +208,58 @@ class DomLayoutFunction(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_spacing.SET
+  def _setM_attr_spacing(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomLayoutFunction::m_attr_spacing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_spacing', value, str)
+    #  writes the data member QString DomLayoutFunction::m_attr_spacing
+    self.uglySide.call(
+        'ritual_set_17DomLayoutFunction14m_attr_spacing', value,
+    )
+
+  @m_has_attr_spacing.SET
+  def _setM_has_attr_spacing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomLayoutFunction::m_has_attr_spacing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_spacing', value, bool)
+    #  writes the data member bool DomLayoutFunction::m_has_attr_spacing
+    self.uglySide.call(
+        'ritual_set_17DomLayoutFunction18m_has_attr_spacing', value,
+    )
+
+  @m_attr_margin.SET
+  def _setM_attr_margin(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomLayoutFunction::m_attr_margin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_margin', value, str)
+    #  writes the data member QString DomLayoutFunction::m_attr_margin
+    self.uglySide.call(
+        'ritual_set_17DomLayoutFunction13m_attr_margin', value,
+    )
+
+  @m_has_attr_margin.SET
+  def _setM_has_attr_margin(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomLayoutFunction::m_has_attr_margin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_margin', value, bool)
+    #  writes the data member bool DomLayoutFunction::m_has_attr_margin
+    self.uglySide.call(
+        'ritual_set_17DomLayoutFunction17m_has_attr_margin', value,
+    )
 
   @overload(str)
   def setAttributeSpacing(self, a: str) -> None:

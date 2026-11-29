@@ -5,6 +5,36 @@
     "hand: see the ritual file."
   ],
   "sigils": {
-    "ritual_ZN10QRhiVulkan14BufferReadbackD1Ev": ["nothing", "address"]
+    "ritual_ZN10QRhiVulkan14BufferReadbackD1Ev": ["nothing", "address"],
+    "ritual_ZN10QRhiVulkan14BufferReadbackC1Ev": ["address"],
+    "ritual_ZN10QRhiVulkan14BufferReadbackC1ERKS0_": ["address", "address"],
+    "ritual_get_10QRhiVulkan14BufferReadback15activeFrameSlot": [
+      "int", "address"
+    ],
+    "ritual_set_10QRhiVulkan14BufferReadback15activeFrameSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10QRhiVulkan14BufferReadback6result": ["address", "address"],
+    "ritual_set_10QRhiVulkan14BufferReadback6result": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan14BufferReadback8byteSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10QRhiVulkan14BufferReadback8byteSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QRhiVulkan14BufferReadback10stagingBuf": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan14BufferReadback10stagingBuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan14BufferReadback12stagingAlloc": [
+      "address", "address"
+    ],
+    "ritual_set_10QRhiVulkan14BufferReadback12stagingAlloc": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -73,3 +73,20 @@ void ritual_ZN14QItemSelectionD1Ev(QItemSelection *self) {
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  QItemSelection::QItemSelection(const QItemSelection &other)
+extern "C" Q_DECL_EXPORT
+QItemSelection *ritual_ZN14QItemSelectionC1ERKS_(
+    const QItemSelection *other) {
+  return new QItemSelection(*other);
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

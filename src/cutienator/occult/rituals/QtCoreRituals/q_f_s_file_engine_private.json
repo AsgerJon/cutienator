@@ -32,6 +32,57 @@
       "address", "address"
     ],
     "ritual_ZN20QFSFileEnginePrivate4initEv": ["nothing", "address"],
-    "ritual_ZN20QFSFileEnginePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN20QFSFileEnginePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN20QFSFileEnginePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_20QFSFileEnginePrivate9fileEntry": ["address", "address"],
+    "ritual_set_20QFSFileEnginePrivate9fileEntry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QFSFileEnginePrivate8openMode": ["int", "address"],
+    "ritual_set_20QFSFileEnginePrivate8openMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QFSFileEnginePrivate8metaData": ["address", "address"],
+    "ritual_set_20QFSFileEnginePrivate8metaData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QFSFileEnginePrivate2fh": ["address", "address"],
+    "ritual_set_20QFSFileEnginePrivate2fh": ["nothing", "address", "address"],
+    "ritual_get_20QFSFileEnginePrivate2fd": ["int", "address"],
+    "ritual_set_20QFSFileEnginePrivate2fd": ["nothing", "address", "int"],
+    "ritual_get_20QFSFileEnginePrivate13lastIOCommand": ["int", "address"],
+    "ritual_set_20QFSFileEnginePrivate13lastIOCommand": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QFSFileEnginePrivate15lastFlushFailed": ["bool", "address"],
+    "ritual_set_20QFSFileEnginePrivate15lastFlushFailed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QFSFileEnginePrivate15closeFileHandle": ["bool", "address"],
+    "ritual_set_20QFSFileEnginePrivate15closeFileHandle": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QFSFileEnginePrivate13is_sequential": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QFSFileEnginePrivate13is_sequential": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QFSFileEnginePrivate10tried_stat": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QFSFileEnginePrivate10tried_stat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QFSFileEnginePrivate10need_lstat": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QFSFileEnginePrivate10need_lstat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QFSFileEnginePrivate7is_link": ["unsigned int", "address"],
+    "ritual_set_20QFSFileEnginePrivate7is_link": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

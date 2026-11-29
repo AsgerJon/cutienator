@@ -64,6 +64,7 @@
     ],
     "ritual_drop_QGrpcCommonOptions__std_optional_QtGrpc_CompressionAlgorithm": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN18QGrpcCommonOptionsC1ERKS_": ["address", "address"]
   }
 }

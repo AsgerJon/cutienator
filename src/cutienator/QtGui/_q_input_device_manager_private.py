@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import Qt, QObjectPrivate
 from . import QInputDeviceManager
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -44,8 +46,10 @@ class QInputDeviceManagerPrivate(QObjectPrivate):
 
   Every function of Qt's QInputDeviceManagerPrivate that has a ritual and
   that Python can call so far, 4 names in all: 'q_func', 'get',
-  'deviceCount', 'setDeviceCount'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'deviceCount', 'setDeviceCount'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QInputDeviceManagerPrivate that Python
+  can read are attributes, 1 in all: 'keyboardModifiers'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,12 +123,30 @@ class QInputDeviceManagerPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QInputDeviceManagerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  keyboardModifiers = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @keyboardModifiers.GET
+  def _getKeyboardModifiers(self) -> Qt.KeyboardModifiers:
+    """
+    Reads Qt's data member 'Qt::KeyboardModifiers
+    QInputDeviceManagerPrivate::keyboardModifiers'.
+    """
+    #  reads the data member Qt::KeyboardModifiers
+    #      QInputDeviceManagerPrivate::keyboardModifiers
+    return Qt.KeyboardModifiers(self.uglySide.call(
+        'ritual_get_26QInputDeviceManagerPrivate17keyboardModifiers',
+    ))
 
   @overload(QInputDeviceManager.DeviceType)
   def deviceCount(self, type: QInputDeviceManager.DeviceType) -> int:
@@ -153,6 +175,22 @@ class QInputDeviceManagerPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @keyboardModifiers.SET
+  def _setKeyboardModifiers(self, value: Qt.KeyboardModifiers) -> None:
+    """
+    Writes Qt's data member 'Qt::KeyboardModifiers
+    QInputDeviceManagerPrivate::keyboardModifiers'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.KeyboardModifiers):
+      raise TypeException('keyboardModifiers', value, Qt.KeyboardModifiers)
+    #  writes the data member Qt::KeyboardModifiers
+    #      QInputDeviceManagerPrivate::keyboardModifiers
+    self.uglySide.call(
+        'ritual_set_26QInputDeviceManagerPrivate17keyboardModifiers',
+        value.value,
+    )
 
   @overload(QInputDeviceManager.DeviceType, int)
   def setDeviceCount(
@@ -196,6 +234,21 @@ class QInputDeviceManagerPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QInputDeviceManagerPrivate::QInputDeviceManagerPrivate()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qinputdevicemanagerprivate.html
+    """
+    #  QInputDeviceManagerPrivate::QInputDeviceManagerPrivate()
+    self._noteCreation(QInputDeviceManagerPrivate, lambda: Rituals.call(
+        'ritual_ZN26QInputDeviceManagerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

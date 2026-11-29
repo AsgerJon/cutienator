@@ -51,6 +51,10 @@
     "ritual_list_at_QLowEnergyCharacteristic": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QLowEnergyCharacteristic": ["nothing", "address"]
+    "ritual_list_drop_QLowEnergyCharacteristic": ["nothing", "address"],
+    "ritual_get_24QLowEnergyCharacteristic4data": ["address", "address"],
+    "ritual_set_24QLowEnergyCharacteristic4data": [
+      "nothing", "address", "address"
+    ]
   }
 }

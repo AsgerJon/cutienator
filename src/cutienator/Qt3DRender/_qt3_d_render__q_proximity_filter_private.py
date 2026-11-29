@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -23,6 +25,10 @@ from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QProximityFilterPrivate(Qt3DRender.QFrameGraphNodePrivate):
@@ -39,7 +45,9 @@ class QProximityFilterPrivate(Qt3DRender.QFrameGraphNodePrivate):
 
   Every function of Qt's Qt3DRender::QProximityFilterPrivate that has a
   ritual and that Python can call so far, 1 name in all: 'q_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QProximityFilterPrivate that Python can read are attributes, 2
+  in all: 'm_entity', 'm_distanceThreshold'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +92,13 @@ class QProximityFilterPrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QProximityFilterPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_entity = Field()
+  m_distanceThreshold = Field()
 
   #  Virtual Variables
 
@@ -91,9 +106,68 @@ class QProximityFilterPrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_entity.GET
+  def _getM_entity(self) -> Optional[Qt3DCore.QEntity]:
+    """
+    Reads Qt's data member 'Qt3DCore::QEntity *
+    Qt3DRender::QProximityFilterPrivate::m_entity'.
+    """
+    #  reads the data member Qt3DCore::QEntity *
+    #      Qt3DRender::QProximityFilterPrivate::m_entity
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender23QProximityFilterPrivate8m_entity',
+    )
+    return Qt3DCore.QEntity._cuteAt(address)
+
+  @m_distanceThreshold.GET
+  def _getM_distanceThreshold(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::QProximityFilterPrivate::m_distanceThreshold'.
+    """
+    #  reads the data member float
+    #      Qt3DRender::QProximityFilterPrivate::m_distanceThreshold
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender23QProximityFilterPrivate19m_distanceThresh'
+        'old',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_entity.SET
+  def _setM_entity(self, value: Qt3DCore.QEntity) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QEntity *
+    Qt3DRender::QProximityFilterPrivate::m_entity'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QEntity, NoneType)):
+      raise TypeException('m_entity', value, Qt3DCore.QEntity, NoneType)
+    #  writes the data member Qt3DCore::QEntity *
+    #      Qt3DRender::QProximityFilterPrivate::m_entity
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender23QProximityFilterPrivate8m_entity',
+        self._addressOf(value),
+    )
+
+  @m_distanceThreshold.SET
+  def _setM_distanceThreshold(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::QProximityFilterPrivate::m_distanceThreshold'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_distanceThreshold', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::QProximityFilterPrivate::m_distanceThreshold
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender23QProximityFilterPrivate19m_distanceThresh'
+        'old',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

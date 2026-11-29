@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -37,6 +39,9 @@ class QAbstractFileEngineIterator(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 7 names in all: 'advance', 'path',
   'nameFilters', 'filters', 'currentFileName', 'currentFileInfo',
   'currentFilePath'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QAbstractFileEngineIterator that Python can read
+  are attributes, 5 in all: 'm_fileInfo', 'm_filters', 'm_listingFilters',
+  'm_nameFilters', 'm_path'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +116,87 @@ class QAbstractFileEngineIterator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractFileEngineIterator, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_fileInfo = Field()
+  m_filters = Field()
+  m_listingFilters = Field()
+  m_nameFilters = Field()
+  m_path = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fileInfo.GET
+  def _getM_fileInfo(self) -> QFileInfo:
+    """
+    Reads Qt's data member 'QFileInfo
+    QAbstractFileEngineIterator::m_fileInfo' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstractFileEngineIterator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFileInfo
+    #      QAbstractFileEngineIterator::m_fileInfo
+    address = self.uglySide.call(
+        'ritual_get_27QAbstractFileEngineIterator10m_fileInfo',
+    )
+    from . import QFileInfo
+    return QFileInfo._cuteInside(address, self)
+
+  @m_filters.GET
+  def _getM_filters(self) -> QDir.Filters:
+    """
+    Reads Qt's data member 'QDir::Filters
+    QAbstractFileEngineIterator::m_filters'.
+    """
+    #  reads the data member QDir::Filters
+    #      QAbstractFileEngineIterator::m_filters
+    return QDir.Filters(self.uglySide.call(
+        'ritual_get_27QAbstractFileEngineIterator9m_filters',
+    ))
+
+  @m_listingFilters.GET
+  def _getM_listingFilters(self) -> QDirListing.IteratorFlags:
+    """
+    Reads Qt's data member 'QDirListing::IteratorFlags
+    QAbstractFileEngineIterator::m_listingFilters'.
+    """
+    #  reads the data member QDirListing::IteratorFlags
+    #      QAbstractFileEngineIterator::m_listingFilters
+    return QDirListing.IteratorFlags(self.uglySide.call(
+        'ritual_get_27QAbstractFileEngineIterator16m_listingFilters',
+    ))
+
+  @m_nameFilters.GET
+  def _getM_nameFilters(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QAbstractFileEngineIterator::m_nameFilters' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstractFileEngineIterator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QAbstractFileEngineIterator::m_nameFilters
+    address = self.uglySide.call(
+        'ritual_get_27QAbstractFileEngineIterator13m_nameFilters',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_path.GET
+  def _getM_path(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractFileEngineIterator::m_path'.
+    """
+    #  reads the data member QString QAbstractFileEngineIterator::m_path
+    return self.uglySide.call(
+        'ritual_get_27QAbstractFileEngineIterator6m_path',
+    )
 
   def path(self) -> str:
     """
@@ -240,6 +320,86 @@ class QAbstractFileEngineIterator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fileInfo.SET
+  def _setM_fileInfo(self, value: QFileInfo) -> None:
+    """
+    Writes Qt's data member 'QFileInfo
+    QAbstractFileEngineIterator::m_fileInfo'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QFileInfo
+    if not isinstance(value, QFileInfo):
+      raise TypeException('m_fileInfo', value, QFileInfo)
+    #  writes the data member QFileInfo
+    #      QAbstractFileEngineIterator::m_fileInfo
+    self.uglySide.call(
+        'ritual_set_27QAbstractFileEngineIterator10m_fileInfo',
+        self._valueOf(value),
+    )
+
+  @m_filters.SET
+  def _setM_filters(self, value: QDir.Filters) -> None:
+    """
+    Writes Qt's data member 'QDir::Filters
+    QAbstractFileEngineIterator::m_filters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDir.Filters):
+      raise TypeException('m_filters', value, QDir.Filters)
+    #  writes the data member QDir::Filters
+    #      QAbstractFileEngineIterator::m_filters
+    self.uglySide.call(
+        'ritual_set_27QAbstractFileEngineIterator9m_filters', value.value,
+    )
+
+  @m_listingFilters.SET
+  def _setM_listingFilters(self, value: QDirListing.IteratorFlags) -> None:
+    """
+    Writes Qt's data member 'QDirListing::IteratorFlags
+    QAbstractFileEngineIterator::m_listingFilters'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDirListing.IteratorFlags):
+      raise TypeException(
+          'm_listingFilters', value, QDirListing.IteratorFlags)
+    #  writes the data member QDirListing::IteratorFlags
+    #      QAbstractFileEngineIterator::m_listingFilters
+    self.uglySide.call(
+        'ritual_set_27QAbstractFileEngineIterator16m_listingFilters',
+        value.value,
+    )
+
+  @m_nameFilters.SET
+  def _setM_nameFilters(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QAbstractFileEngineIterator::m_nameFilters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_nameFilters', value, QStringList)
+    #  writes the data member QStringList
+    #      QAbstractFileEngineIterator::m_nameFilters
+    self.uglySide.call(
+        'ritual_set_27QAbstractFileEngineIterator13m_nameFilters',
+        self._valueOf(value),
+    )
+
+  @m_path.SET
+  def _setM_path(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractFileEngineIterator::m_path'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_path', value, str)
+    #  writes the data member QString QAbstractFileEngineIterator::m_path
+    self.uglySide.call(
+        'ritual_set_27QAbstractFileEngineIterator6m_path', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

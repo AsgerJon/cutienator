@@ -40,6 +40,42 @@
     ],
     "ritual_take_fulltextsearch_QHelpSearchIndexReader": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_14fulltextsearch22QHelpSearchIndexReader15m_searchResults": [
+      "address", "address"
+    ],
+    "ritual_set_14fulltextsearch22QHelpSearchIndexReader15m_searchResults": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14fulltextsearch22QHelpSearchIndexReader8m_cancel": [
+      "bool", "address"
+    ],
+    "ritual_set_14fulltextsearch22QHelpSearchIndexReader8m_cancel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14fulltextsearch22QHelpSearchIndexReader16m_collectionFile": [
+      "text", "address"
+    ],
+    "ritual_set_14fulltextsearch22QHelpSearchIndexReader16m_collectionFile": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14fulltextsearch22QHelpSearchIndexReader13m_searchInput": [
+      "text", "address"
+    ],
+    "ritual_set_14fulltextsearch22QHelpSearchIndexReader13m_searchInput": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14fulltextsearch22QHelpSearchIndexReader18m_indexFilesFolder": [
+      "text", "address"
+    ],
+    "ritual_set_14fulltextsearch22QHelpSearchIndexReader18m_indexFilesFolder": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14fulltextsearch22QHelpSearchIndexReader18m_usesFilterEngine": [
+      "bool", "address"
+    ],
+    "ritual_set_14fulltextsearch22QHelpSearchIndexReader18m_usesFilterEngine": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -19,6 +19,16 @@
     "ritual_ZN18QSGTextureProvider14textureChangedEv": [
       "nothing", "address"
     ],
-    "ritual_take_QSGTextureProvider": ["bool", "address", "chars", "address"]
+    "ritual_take_QSGTextureProvider": ["bool", "address", "chars", "address"],
+    "ritual_ZN18QSGTextureProviderC1Ev": ["address"],
+    "ritual_list_make_QSGTextureProvider_ptr": ["address"],
+    "ritual_list_add_QSGTextureProvider_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSGTextureProvider_ptr": ["long long", "address"],
+    "ritual_list_at_QSGTextureProvider_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSGTextureProvider_ptr": ["nothing", "address"]
   }
 }

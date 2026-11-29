@@ -131,3 +131,157 @@ void ritual_ZN26QQuickItemViewTransitioner18finishedTransitionEP27QQuickItemView
 
 #endif  // QT_CONFIG(quick_viewtransitions)
 #endif  // QT_CONFIG(quick_viewtransitions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_viewtransitions)
+#if QT_CONFIG(quick_viewtransitions)
+
+//  QQuickItemViewTransitioner::QQuickItemViewTransitioner(const
+//      QQuickItemViewTransitioner &other)
+extern "C" Q_DECL_EXPORT
+QQuickItemViewTransitioner *ritual_ZN26QQuickItemViewTransitionerC1ERKS_(
+    const QQuickItemViewTransitioner *other) {
+  return new QQuickItemViewTransitioner(*other);
+}
+
+//  reads the data member QList<int>
+//      QQuickItemViewTransitioner::addTransitionIndexes
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_26QQuickItemViewTransitioner20addTransitionIndexes(
+    QQuickItemViewTransitioner *self) {
+  return &self->addTransitionIndexes;
+}
+
+//  writes the data member QList<int>
+//      QQuickItemViewTransitioner::addTransitionIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickItemViewTransitioner20addTransitionIndexes(
+    QQuickItemViewTransitioner *self,
+    const QList<int> *value) {
+  self->addTransitionIndexes = *value;
+}
+
+//  reads the data member QList<int>
+//      QQuickItemViewTransitioner::moveTransitionIndexes
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_26QQuickItemViewTransitioner21moveTransitionIndexes(
+    QQuickItemViewTransitioner *self) {
+  return &self->moveTransitionIndexes;
+}
+
+//  writes the data member QList<int>
+//      QQuickItemViewTransitioner::moveTransitionIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickItemViewTransitioner21moveTransitionIndexes(
+    QQuickItemViewTransitioner *self,
+    const QList<int> *value) {
+  self->moveTransitionIndexes = *value;
+}
+
+//  reads the data member QList<int>
+//      QQuickItemViewTransitioner::removeTransitionIndexes
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_26QQuickItemViewTransitioner23removeTransitionIndexes(
+    QQuickItemViewTransitioner *self) {
+  return &self->removeTransitionIndexes;
+}
+
+//  writes the data member QList<int>
+//      QQuickItemViewTransitioner::removeTransitionIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickItemViewTransitioner23removeTransitionIndexes(
+    QQuickItemViewTransitioner *self,
+    const QList<int> *value) {
+  self->removeTransitionIndexes = *value;
+}
+
+//  reads the data member QList<QObject *>
+//      QQuickItemViewTransitioner::addTransitionTargets
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_26QQuickItemViewTransitioner20addTransitionTargets(
+    QQuickItemViewTransitioner *self) {
+  return &self->addTransitionTargets;
+}
+
+//  writes the data member QList<QObject *>
+//      QQuickItemViewTransitioner::addTransitionTargets
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickItemViewTransitioner20addTransitionTargets(
+    QQuickItemViewTransitioner *self,
+    const QList<QObject *> *value) {
+  self->addTransitionTargets = *value;
+}
+
+//  reads the data member QList<QObject *>
+//      QQuickItemViewTransitioner::moveTransitionTargets
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_26QQuickItemViewTransitioner21moveTransitionTargets(
+    QQuickItemViewTransitioner *self) {
+  return &self->moveTransitionTargets;
+}
+
+//  writes the data member QList<QObject *>
+//      QQuickItemViewTransitioner::moveTransitionTargets
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickItemViewTransitioner21moveTransitionTargets(
+    QQuickItemViewTransitioner *self,
+    const QList<QObject *> *value) {
+  self->moveTransitionTargets = *value;
+}
+
+//  reads the data member QList<QObject *>
+//      QQuickItemViewTransitioner::removeTransitionTargets
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_26QQuickItemViewTransitioner23removeTransitionTargets(
+    QQuickItemViewTransitioner *self) {
+  return &self->removeTransitionTargets;
+}
+
+//  writes the data member QList<QObject *>
+//      QQuickItemViewTransitioner::removeTransitionTargets
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickItemViewTransitioner23removeTransitionTargets(
+    QQuickItemViewTransitioner *self,
+    const QList<QObject *> *value) {
+  self->removeTransitionTargets = *value;
+}
+
+//  reads the data member QQuickItemViewTransitionChangeListener *
+//      QQuickItemViewTransitioner::changeListener
+extern "C" Q_DECL_EXPORT
+QQuickItemViewTransitionChangeListener *ritual_get_26QQuickItemViewTransitioner14changeListener(
+    QQuickItemViewTransitioner *self) {
+  return self->changeListener;
+}
+
+//  writes the data member QQuickItemViewTransitionChangeListener *
+//      QQuickItemViewTransitioner::changeListener
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickItemViewTransitioner14changeListener(
+    QQuickItemViewTransitioner *self,
+    QQuickItemViewTransitionChangeListener *value) {
+  self->changeListener = value;
+}
+
+//  reads the data member bool
+//      QQuickItemViewTransitioner::usePopulateTransition
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickItemViewTransitioner21usePopulateTransition(
+    QQuickItemViewTransitioner *self) {
+  return self->usePopulateTransition;
+}
+
+//  writes the data member bool
+//      QQuickItemViewTransitioner::usePopulateTransition
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickItemViewTransitioner21usePopulateTransition(
+    QQuickItemViewTransitioner *self,
+    bool value) {
+  self->usePopulateTransition = value;
+}
+
+#endif  // QT_CONFIG(quick_viewtransitions)
+#endif  // QT_CONFIG(quick_viewtransitions)

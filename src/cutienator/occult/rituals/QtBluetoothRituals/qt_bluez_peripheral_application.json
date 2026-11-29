@@ -47,6 +47,30 @@
     ],
     "ritual_drop_QtBluezPeripheralApplication__ManagedObjectList": [
       "nothing", "address"
+    ],
+    "ritual_get_28QtBluezPeripheralApplication12m_objectPath": [
+      "text", "address"
+    ],
+    "ritual_set_28QtBluezPeripheralApplication12m_objectPath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QtBluezPeripheralApplication15m_objectManager": [
+      "address", "address"
+    ],
+    "ritual_set_28QtBluezPeripheralApplication15m_objectManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QtBluezPeripheralApplication13m_gattManager": [
+      "address", "address"
+    ],
+    "ritual_set_28QtBluezPeripheralApplication13m_gattManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QtBluezPeripheralApplication23m_applicationRegistered": [
+      "bool", "address"
+    ],
+    "ritual_set_28QtBluezPeripheralApplication23m_applicationRegistered": [
+      "nothing", "address", "bool"
     ]
   }
 }

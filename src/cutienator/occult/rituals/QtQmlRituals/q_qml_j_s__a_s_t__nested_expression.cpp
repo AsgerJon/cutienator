@@ -295,3 +295,58 @@ QQmlJS::AST::ClassExpression *ritual_own_ZN6QQmlJS3AST16NestedExpression17asClas
     QQmlJS::AST::NestedExpression *self) {
   return self->QQmlJS::AST::NestedExpression::asClassDefinition();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::NestedExpression::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST16NestedExpression10expression(
+    QQmlJS::AST::NestedExpression *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::NestedExpression::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16NestedExpression10expression(
+    QQmlJS::AST::NestedExpression *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::NestedExpression::lparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16NestedExpression11lparenToken(
+    QQmlJS::AST::NestedExpression *self) {
+  return &self->lparenToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::NestedExpression::lparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16NestedExpression11lparenToken(
+    QQmlJS::AST::NestedExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lparenToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::NestedExpression::rparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16NestedExpression11rparenToken(
+    QQmlJS::AST::NestedExpression *self) {
+  return &self->rparenToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::NestedExpression::rparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16NestedExpression11rparenToken(
+    QQmlJS::AST::NestedExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rparenToken = *value;
+}

@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -48,7 +50,9 @@ class QQuickTransformPrivate(QObjectPrivate):
 
   Every function of Qt's QQuickTransformPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'get'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickTransformPrivate that Python can read are attributes, 1 in all:
+  'items'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,6 +125,12 @@ class QQuickTransformPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTransformPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  items = Field()
 
   #  Virtual Variables
 
@@ -128,9 +138,41 @@ class QQuickTransformPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @items.GET
+  def _getItems(self) -> QList[QQuickItem]:
+    """
+    Reads Qt's data member 'QList<QQuickItem *>
+    QQuickTransformPrivate::items' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickTransformPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickItem *>
+    #      QQuickTransformPrivate::items
+    address = self.uglySide.call('ritual_get_22QQuickTransformPrivate5items')
+    from . import QQuickItem
+    return QList[QQuickItem]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @items.SET
+  def _setItems(self, value: QList[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickItem *>
+    QQuickTransformPrivate::items'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickItem](value)
+    if not isinstance(value, QList[QQuickItem]):
+      raise TypeException('items', value, QList[QQuickItem])
+    #  writes the data member QList<QQuickItem *>
+    #      QQuickTransformPrivate::items
+    self.uglySide.call(
+        'ritual_set_22QQuickTransformPrivate5items', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

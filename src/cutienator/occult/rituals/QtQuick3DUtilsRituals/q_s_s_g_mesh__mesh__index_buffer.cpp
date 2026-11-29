@@ -13,3 +13,55 @@ void ritual_ZN8QSSGMesh4Mesh11IndexBufferD1Ev(
     QSSGMesh::Mesh::IndexBuffer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  QSSGMesh::Mesh::IndexBuffer::IndexBuffer()
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::IndexBuffer *ritual_ZN8QSSGMesh4Mesh11IndexBufferC1Ev() {
+  return new QSSGMesh::Mesh::IndexBuffer();
+}
+
+//  QSSGMesh::Mesh::IndexBuffer::IndexBuffer(const
+//      QSSGMesh::Mesh::IndexBuffer &other)
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::IndexBuffer *ritual_ZN8QSSGMesh4Mesh11IndexBufferC1ERKS1_(
+    const QSSGMesh::Mesh::IndexBuffer *other) {
+  return new QSSGMesh::Mesh::IndexBuffer(*other);
+}
+
+//  reads the data member ComponentType
+//      QSSGMesh::Mesh::IndexBuffer::componentType
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::ComponentType ritual_get_8QSSGMesh4Mesh11IndexBuffer13componentType(
+    QSSGMesh::Mesh::IndexBuffer *self) {
+  return self->componentType;
+}
+
+//  writes the data member ComponentType
+//      QSSGMesh::Mesh::IndexBuffer::componentType
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh11IndexBuffer13componentType(
+    QSSGMesh::Mesh::IndexBuffer *self,
+    QSSGMesh::Mesh::ComponentType value) {
+  self->componentType = value;
+}
+
+//  reads the data member QByteArray QSSGMesh::Mesh::IndexBuffer::data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_8QSSGMesh4Mesh11IndexBuffer4data(
+    QSSGMesh::Mesh::IndexBuffer *self) {
+  return &self->data;
+}
+
+//  writes the data member QByteArray QSSGMesh::Mesh::IndexBuffer::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh11IndexBuffer4data(
+    QSSGMesh::Mesh::IndexBuffer *self,
+    const QByteArray *value) {
+  self->data = *value;
+}

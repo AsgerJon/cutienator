@@ -169,3 +169,73 @@ QSvgStyleProperty::Type ritual_own_ZNK15QSvgOffsetStyle4typeEv(
     const QSvgOffsetStyle *self) {
   return self->QSvgOffsetStyle::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSvgOffsetStyle::QSvgOffsetStyle(const QSvgOffsetStyle &other)
+extern "C" Q_DECL_EXPORT
+QSvgOffsetStyle *ritual_ZN15QSvgOffsetStyleC1ERKS_(
+    const QSvgOffsetStyle *other) {
+  return new CuteQSvgOffsetStyle(*other);
+}
+
+//  reads the data member QPainterPath QSvgOffsetStyle::m_path
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_15QSvgOffsetStyle6m_path(QSvgOffsetStyle *self) {
+  return &self->m_path;
+}
+
+//  writes the data member QPainterPath QSvgOffsetStyle::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgOffsetStyle6m_path(
+    QSvgOffsetStyle *self,
+    const QPainterPath *value) {
+  self->m_path = *value;
+}
+
+//  reads the data member qreal QSvgOffsetStyle::m_distance
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QSvgOffsetStyle10m_distance(QSvgOffsetStyle *self) {
+  return self->m_distance;
+}
+
+//  writes the data member qreal QSvgOffsetStyle::m_distance
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgOffsetStyle10m_distance(
+    QSvgOffsetStyle *self,
+    qreal value) {
+  self->m_distance = value;
+}
+
+//  reads the data member qreal QSvgOffsetStyle::m_rotateAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QSvgOffsetStyle13m_rotateAngle(QSvgOffsetStyle *self) {
+  return self->m_rotateAngle;
+}
+
+//  writes the data member qreal QSvgOffsetStyle::m_rotateAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgOffsetStyle13m_rotateAngle(
+    QSvgOffsetStyle *self,
+    qreal value) {
+  self->m_rotateAngle = value;
+}
+
+//  reads the data member QtSvg::OffsetRotateType
+//      QSvgOffsetStyle::m_rotateType
+extern "C" Q_DECL_EXPORT
+QtSvg::OffsetRotateType ritual_get_15QSvgOffsetStyle12m_rotateType(
+    QSvgOffsetStyle *self) {
+  return self->m_rotateType;
+}
+
+//  writes the data member QtSvg::OffsetRotateType
+//      QSvgOffsetStyle::m_rotateType
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgOffsetStyle12m_rotateType(
+    QSvgOffsetStyle *self,
+    QtSvg::OffsetRotateType value) {
+  self->m_rotateType = value;
+}

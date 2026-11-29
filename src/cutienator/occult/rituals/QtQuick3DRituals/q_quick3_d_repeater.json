@@ -87,6 +87,28 @@
     ],
     "ritual_own_ZN16QQuick3DRepeater12initDelegateEiP12QQuick3DNode": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_16QQuick3DRepeater11m_itemCount": ["int", "address"],
+    "ritual_set_16QQuick3DRepeater11m_itemCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DRepeater10m_ownModel": ["bool", "address"],
+    "ritual_set_16QQuick3DRepeater10m_ownModel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuick3DRepeater19m_delegateValidated": ["bool", "address"],
+    "ritual_set_16QQuick3DRepeater19m_delegateValidated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuick3DRepeater18m_explicitDelegate": ["bool", "address"],
+    "ritual_set_16QQuick3DRepeater18m_explicitDelegate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuick3DRepeater29m_explicitDelegateModelAccess": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQuick3DRepeater29m_explicitDelegateModelAccess": [
+      "nothing", "address", "bool"
     ]
   }
 }

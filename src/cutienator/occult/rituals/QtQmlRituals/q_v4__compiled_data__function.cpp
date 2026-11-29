@@ -100,3 +100,83 @@ void ritual_ZN3QV412CompiledData8FunctionD1Ev(
     QV4::CompiledData::Function *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CompiledData::Function::Function()
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Function *ritual_ZN3QV412CompiledData8FunctionC1Ev() {
+  return new QV4::CompiledData::Function();
+}
+
+//  QV4::CompiledData::Function::Function(const QV4::CompiledData::Function
+//      &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Function *ritual_ZN3QV412CompiledData8FunctionC1ERKS1_(
+    const QV4::CompiledData::Function *other) {
+  return new QV4::CompiledData::Function(*other);
+}
+
+//  reads the data member ParameterType
+//      QV4::CompiledData::Function::returnType
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::ParameterType *ritual_get_3QV412CompiledData8Function10returnType(
+    QV4::CompiledData::Function *self) {
+  return &self->returnType;
+}
+
+//  writes the data member ParameterType
+//      QV4::CompiledData::Function::returnType
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData8Function10returnType(
+    QV4::CompiledData::Function *self,
+    const QV4::CompiledData::ParameterType *value) {
+  self->returnType = *value;
+}
+
+//  reads the data member Location QV4::CompiledData::Function::location
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_get_3QV412CompiledData8Function8location(
+    QV4::CompiledData::Function *self) {
+  return &self->location;
+}
+
+//  writes the data member Location QV4::CompiledData::Function::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData8Function8location(
+    QV4::CompiledData::Function *self,
+    const QV4::CompiledData::Location *value) {
+  self->location = *value;
+}
+
+//  reads the data member quint8 QV4::CompiledData::Function::flags
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_3QV412CompiledData8Function5flags(
+    QV4::CompiledData::Function *self) {
+  return self->flags;
+}
+
+//  writes the data member quint8 QV4::CompiledData::Function::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData8Function5flags(
+    QV4::CompiledData::Function *self,
+    quint8 value) {
+  self->flags = value;
+}
+
+//  reads the data member quint8 QV4::CompiledData::Function::padding1
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_3QV412CompiledData8Function8padding1(
+    QV4::CompiledData::Function *self) {
+  return self->padding1;
+}
+
+//  writes the data member quint8 QV4::CompiledData::Function::padding1
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData8Function8padding1(
+    QV4::CompiledData::Function *self,
+    quint8 value) {
+  self->padding1 = value;
+}

@@ -837,6 +837,17 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPageLayout:
+    """
+    Gives a new QPageLayout made by Qt's copy constructor: a C++ QPageLayout
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QPageLayout(self)
+
+  def __deepcopy__(self, memo: dict) -> QPageLayout:
+    """As '__copy__': C++ copies a QPageLayout whole."""
+    return QPageLayout(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QPageLayout) -> bool:
     """

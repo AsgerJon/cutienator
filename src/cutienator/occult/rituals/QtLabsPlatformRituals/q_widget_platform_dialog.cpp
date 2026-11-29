@@ -63,3 +63,25 @@ void ritual_ZN21QWidgetPlatformDialogD1Ev(QWidgetPlatformDialog *self) {
 }
 
 #endif  // (1) && (QT_CONFIG(colordialog) || QT_CONFIG(filedialog) || QT_CONFIG(fontdialog) || QT_CONFIG(messagebox))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (1) && (QT_CONFIG(colordialog) || QT_CONFIG(filedialog) || QT_CONFIG(fontdialog) || QT_CONFIG(messagebox))
+
+//  QWidgetPlatformDialog::QWidgetPlatformDialog()
+extern "C" Q_DECL_EXPORT
+QWidgetPlatformDialog *ritual_ZN21QWidgetPlatformDialogC1Ev() {
+  return new QWidgetPlatformDialog();
+}
+
+//  QWidgetPlatformDialog::QWidgetPlatformDialog(const QWidgetPlatformDialog
+//      &other)
+extern "C" Q_DECL_EXPORT
+QWidgetPlatformDialog *ritual_ZN21QWidgetPlatformDialogC1ERKS_(
+    const QWidgetPlatformDialog *other) {
+  return new QWidgetPlatformDialog(*other);
+}
+
+#endif  // (1) && (QT_CONFIG(colordialog) || QT_CONFIG(filedialog) || QT_CONFIG(fontdialog) || QT_CONFIG(messagebox))

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QSvgAbstractAnimator(CuteMixin, metaclass=MetaCute):
   'animationsForNode', 'advanceAnimations', 'restartAnimation',
   'currentElapsed', 'setAnimatorTime', 'setAnimationDuration',
   'animationDuration', 'combinedAnimationsForNode'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSvgAbstractAnimator that Python can read are attributes, 2 in all:
+  'm_time', 'm_animationDuration'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,12 +125,38 @@ class QSvgAbstractAnimator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgAbstractAnimator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_time = Field()
+  m_animationDuration = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_time.GET
+  def _getM_time(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QSvgAbstractAnimator::m_time'.
+    """
+    #  reads the data member qint64 QSvgAbstractAnimator::m_time
+    return self.uglySide.call('ritual_get_20QSvgAbstractAnimator6m_time')
+
+  @m_animationDuration.GET
+  def _getM_animationDuration(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QSvgAbstractAnimator::m_animationDuration'.
+    """
+    #  reads the data member qint64 QSvgAbstractAnimator::m_animationDuration
+    return self.uglySide.call(
+        'ritual_get_20QSvgAbstractAnimator19m_animationDuration',
+    )
 
   @overload(QSvgNode)
   @overload(NoneType)
@@ -217,6 +247,32 @@ class QSvgAbstractAnimator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_time.SET
+  def _setM_time(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QSvgAbstractAnimator::m_time'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_time', value, int)
+    #  writes the data member qint64 QSvgAbstractAnimator::m_time
+    self.uglySide.call('ritual_set_20QSvgAbstractAnimator6m_time', value)
+
+  @m_animationDuration.SET
+  def _setM_animationDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QSvgAbstractAnimator::m_animationDuration'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_animationDuration', value, int)
+    #  writes the data member qint64
+    #      QSvgAbstractAnimator::m_animationDuration
+    self.uglySide.call(
+        'ritual_set_20QSvgAbstractAnimator19m_animationDuration', value,
+    )
 
   @overload(int)
   def setAnimatorTime(self, time: int) -> None:

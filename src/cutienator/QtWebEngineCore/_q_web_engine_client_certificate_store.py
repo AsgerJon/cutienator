@@ -51,6 +51,10 @@ class QWebEngineClientCertificateStore(CuteMixin, metaclass=MetaCute):
     'QWebEngineClientCertificateStore::~QWebEngineClientCertificateStore()':
     the destructor: Python never removes a C++
     QWebEngineClientCertificateStore.
+  - Qt's 'reads the data member QtWebEngineCore::ClientCertificateStoreData *
+    QWebEngineClientCertificateStore::m_storeData': gives
+    'QtWebEngineCore::ClientCertificateStoreData', which has no cute class
+    yet.
 
   What has no ritual
   ------------------

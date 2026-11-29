@@ -12,3 +12,50 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QSSGSceneDesc4FlagD1Ev(QSSGSceneDesc::Flag *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qmetaobject.h>
+
+//  QSSGSceneDesc::Flag::Flag()
+extern "C" Q_DECL_EXPORT
+QSSGSceneDesc::Flag *ritual_ZN13QSSGSceneDesc4FlagC1Ev() {
+  return new QSSGSceneDesc::Flag();
+}
+
+//  QSSGSceneDesc::Flag::Flag(const QSSGSceneDesc::Flag &other)
+extern "C" Q_DECL_EXPORT
+QSSGSceneDesc::Flag *ritual_ZN13QSSGSceneDesc4FlagC1ERKS0_(
+    const QSSGSceneDesc::Flag *other) {
+  return new QSSGSceneDesc::Flag(*other);
+}
+
+//  reads the data member QMetaEnum QSSGSceneDesc::Flag::me
+extern "C" Q_DECL_EXPORT
+QMetaEnum *ritual_get_13QSSGSceneDesc4Flag2me(QSSGSceneDesc::Flag *self) {
+  return &self->me;
+}
+
+//  writes the data member QMetaEnum QSSGSceneDesc::Flag::me
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGSceneDesc4Flag2me(
+    QSSGSceneDesc::Flag *self,
+    const QMetaEnum *value) {
+  self->me = *value;
+}
+
+//  reads the data member int QSSGSceneDesc::Flag::value
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QSSGSceneDesc4Flag5value(QSSGSceneDesc::Flag *self) {
+  return self->value;
+}
+
+//  writes the data member int QSSGSceneDesc::Flag::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGSceneDesc4Flag5value(
+    QSSGSceneDesc::Flag *self,
+    int value) {
+  self->value = value;
+}

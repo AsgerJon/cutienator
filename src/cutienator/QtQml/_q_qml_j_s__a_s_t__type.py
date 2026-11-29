@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class Type(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::Type that has a ritual and that Python
   can call so far, 3 names in all: 'firstSourceLocation',
   'lastSourceLocation', 'toString'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlJS::AST::Type that Python can read
+  are attributes, 4 in all: 'typeId', 'typeArgument', 'lAngleBracketToken',
+  'rAngleBracketToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,12 +97,71 @@ class Type(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::Type, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  typeId = Field()
+  typeArgument = Field()
+  lAngleBracketToken = Field()
+  rAngleBracketToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @typeId.GET
+  def _getTypeId(self) -> Optional[QQmlJS.AST.UiQualifiedId]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiQualifiedId *
+    QQmlJS::AST::Type::typeId'.
+    """
+    #  reads the data member UiQualifiedId * QQmlJS::AST::Type::typeId
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST4Type6typeId')
+    return QQmlJS.AST.UiQualifiedId._cuteAt(address)
+
+  @typeArgument.GET
+  def _getTypeArgument(self) -> Optional[QQmlJS.AST.UiQualifiedId]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiQualifiedId *
+    QQmlJS::AST::Type::typeArgument'.
+    """
+    #  reads the data member UiQualifiedId * QQmlJS::AST::Type::typeArgument
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST4Type12typeArgument')
+    return QQmlJS.AST.UiQualifiedId._cuteAt(address)
+
+  @lAngleBracketToken.GET
+  def _getLAngleBracketToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Type::lAngleBracketToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::Type. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::Type::lAngleBracketToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST4Type18lAngleBracketToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rAngleBracketToken.GET
+  def _getRAngleBracketToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Type::rAngleBracketToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::Type. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::Type::rAngleBracketToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST4Type18rAngleBracketToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -184,6 +247,68 @@ class Type(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @typeId.SET
+  def _setTypeId(self, value: QQmlJS.AST.UiQualifiedId) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiQualifiedId *
+    QQmlJS::AST::Type::typeId'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiQualifiedId, NoneType)):
+      raise TypeException(
+          'typeId', value, QQmlJS.AST.UiQualifiedId, NoneType)
+    #  writes the data member UiQualifiedId * QQmlJS::AST::Type::typeId
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST4Type6typeId', self._addressOf(value),
+    )
+
+  @typeArgument.SET
+  def _setTypeArgument(self, value: QQmlJS.AST.UiQualifiedId) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiQualifiedId *
+    QQmlJS::AST::Type::typeArgument'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiQualifiedId, NoneType)):
+      raise TypeException(
+          'typeArgument', value, QQmlJS.AST.UiQualifiedId, NoneType)
+    #  writes the data member UiQualifiedId * QQmlJS::AST::Type::typeArgument
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST4Type12typeArgument', self._addressOf(value),
+    )
+
+  @lAngleBracketToken.SET
+  def _setLAngleBracketToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Type::lAngleBracketToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lAngleBracketToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::Type::lAngleBracketToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST4Type18lAngleBracketToken',
+        self._valueOf(value),
+    )
+
+  @rAngleBracketToken.SET
+  def _setRAngleBracketToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Type::rAngleBracketToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rAngleBracketToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::Type::rAngleBracketToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST4Type18rAngleBracketToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN23QCompletionModelPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK23QCompletionModelPrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK23QCompletionModelPrivate6q_funcEv": ["address", "address"],
+    "ritual_ZN23QCompletionModelPrivateC1Ev": ["address"]
   }
 }

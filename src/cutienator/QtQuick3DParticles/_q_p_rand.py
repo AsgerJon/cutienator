@@ -14,10 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QRandomGenerator
@@ -36,9 +41,11 @@ class QPRand(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPRand that has a ritual and that Python can call so
-  far, 4 names in all: 'init', 'setDeterministic', 'get', 'generator'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  far, 4 names in all: 'init', 'setDeterministic', 'get', 'generator'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPRand that Python can read are attributes, 5 in all: 'm_generator',
+  'm_size', 'm_index', 'm_deterministic', 'm_randomList'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,12 +137,69 @@ class QPRand(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPRand, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_generator = Field()
+  m_size = Field()
+  m_index = Field()
+  m_deterministic = Field()
+  m_randomList = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_generator.GET
+  def _getM_generator(self) -> QRandomGenerator:
+    """
+    Reads Qt's data member 'QRandomGenerator QPRand::m_generator' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPRand. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRandomGenerator QPRand::m_generator
+    address = self.uglySide.call('ritual_get_6QPRand11m_generator')
+    from ..QtCore import QRandomGenerator
+    return QRandomGenerator._cuteInside(address, self)
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'int QPRand::m_size'.
+    """
+    #  reads the data member int QPRand::m_size
+    return self.uglySide.call('ritual_get_6QPRand6m_size')
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int QPRand::m_index'.
+    """
+    #  reads the data member int QPRand::m_index
+    return self.uglySide.call('ritual_get_6QPRand7m_index')
+
+  @m_deterministic.GET
+  def _getM_deterministic(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPRand::m_deterministic'.
+    """
+    #  reads the data member bool QPRand::m_deterministic
+    return self.uglySide.call('ritual_get_6QPRand15m_deterministic')
+
+  @m_randomList.GET
+  def _getM_randomList(self) -> QList['float']:
+    """
+    Reads Qt's data member 'QList<float> QPRand::m_randomList' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QPRand. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<float> QPRand::m_randomList
+    address = self.uglySide.call('ritual_get_6QPRand12m_randomList')
+    return QList['float']._cuteInside(address, self)
 
   def generator(self) -> QRandomGenerator:
     """
@@ -158,6 +222,68 @@ class QPRand(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_generator.SET
+  def _setM_generator(self, value: QRandomGenerator) -> None:
+    """
+    Writes Qt's data member 'QRandomGenerator QPRand::m_generator'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRandomGenerator
+    if not isinstance(value, QRandomGenerator):
+      raise TypeException('m_generator', value, QRandomGenerator)
+    #  writes the data member QRandomGenerator QPRand::m_generator
+    self.uglySide.call(
+        'ritual_set_6QPRand11m_generator', self._valueOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPRand::m_size'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_size', value, int)
+    #  writes the data member int QPRand::m_size
+    self.uglySide.call('ritual_set_6QPRand6m_size', value)
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPRand::m_index'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int QPRand::m_index
+    self.uglySide.call('ritual_set_6QPRand7m_index', value)
+
+  @m_deterministic.SET
+  def _setM_deterministic(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPRand::m_deterministic'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_deterministic', value, bool)
+    #  writes the data member bool QPRand::m_deterministic
+    self.uglySide.call('ritual_set_6QPRand15m_deterministic', value)
+
+  @m_randomList.SET
+  def _setM_randomList(self, value: QList['float']) -> None:
+    """
+    Writes Qt's data member 'QList<float> QPRand::m_randomList'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['float'](value)
+    if not isinstance(value, QList['float']):
+      raise TypeException('m_randomList', value, QList['float'])
+    #  writes the data member QList<float> QPRand::m_randomList
+    self.uglySide.call(
+        'ritual_set_6QPRand12m_randomList', self._valueOf(value),
+    )
 
   @overload(bool)
   def setDeterministic(self, deterministic: bool) -> None:
@@ -183,9 +309,51 @@ class QPRand(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPRand:
+    """
+    Gives a new QPRand made by Qt's copy constructor: a C++ QPRand of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QPRand(self)
+
+  def __deepcopy__(self, memo: dict) -> QPRand:
+    """As '__copy__': C++ copies a QPRand whole."""
+    return QPRand(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QPRand::QPRand()', which is called at the
+    first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprand.html#QPRand
+    """
+    #  QPRand::QPRand()
+    self._noteCreation(QPRand, lambda: Rituals.call('ritual_ZN6QPRandC1Ev'))
+
+  @overload(THIS)
+  def __init__(self, other: QPRand) -> None:
+    """
+    Notes what was given, for Qt's 'QPRand::QPRand(const QPRand &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprand.html#QPRand
+
+    Parameters
+    ----------
+
+    other : QPRand
+      Passed on as a value: Qt reads the C++ QPRand, which stays Python's
+      own.
+    """
+    #  QPRand::QPRand(const QPRand &other)
+    self._noteCreation(QPRand, lambda: Rituals.call(
+        'ritual_ZN6QPRandC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

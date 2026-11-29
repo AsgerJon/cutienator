@@ -87,3 +87,45 @@ bool ritual_take_QStateMachine_WrappedEvent(
     void *call) {
   return static_cast<CuteQStateMachine_WrappedEvent *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QStateMachine::WrappedEvent::WrappedEvent(const
+//      QStateMachine::WrappedEvent &other)
+extern "C" Q_DECL_EXPORT
+QStateMachine::WrappedEvent *ritual_ZN13QStateMachine12WrappedEventC1ERKS0_(
+    const QStateMachine::WrappedEvent *other) {
+  return new CuteQStateMachine_WrappedEvent(*other);
+}
+
+//  reads the data member QObject * QStateMachine::WrappedEvent::m_object
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_13QStateMachine12WrappedEvent8m_object(
+    QStateMachine::WrappedEvent *self) {
+  return self->m_object;
+}
+
+//  writes the data member QObject * QStateMachine::WrappedEvent::m_object
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QStateMachine12WrappedEvent8m_object(
+    QStateMachine::WrappedEvent *self,
+    QObject *value) {
+  self->m_object = value;
+}
+
+//  reads the data member QEvent * QStateMachine::WrappedEvent::m_event
+extern "C" Q_DECL_EXPORT
+QEvent *ritual_get_13QStateMachine12WrappedEvent7m_event(
+    QStateMachine::WrappedEvent *self) {
+  return self->m_event;
+}
+
+//  writes the data member QEvent * QStateMachine::WrappedEvent::m_event
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QStateMachine12WrappedEvent7m_event(
+    QStateMachine::WrappedEvent *self,
+    QEvent *value) {
+  self->m_event = value;
+}

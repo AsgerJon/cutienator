@@ -153,3 +153,28 @@ void ritual_own_ZN23QFlickGestureRecognizer5resetEP8QGesture(
 
 #endif  // !defined(QT_NO_GESTURES)
 #endif  // QT_CONFIG(scroller)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(scroller)
+#if !defined(QT_NO_GESTURES)
+
+//  reads the data member Qt::MouseButton QFlickGestureRecognizer::button
+extern "C" Q_DECL_EXPORT
+Qt::MouseButton ritual_get_23QFlickGestureRecognizer6button(
+    QFlickGestureRecognizer *self) {
+  return self->button;
+}
+
+//  writes the data member Qt::MouseButton QFlickGestureRecognizer::button
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QFlickGestureRecognizer6button(
+    QFlickGestureRecognizer *self,
+    Qt::MouseButton value) {
+  self->button = value;
+}
+
+#endif  // !defined(QT_NO_GESTURES)
+#endif  // QT_CONFIG(scroller)

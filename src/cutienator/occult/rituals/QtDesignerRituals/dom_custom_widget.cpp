@@ -363,3 +363,151 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomCustomWidget_ptr(QList<DomCustomWidget *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomCustomWidget::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15DomCustomWidget10m_children(DomCustomWidget *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomCustomWidget::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomCustomWidget10m_children(
+    DomCustomWidget *self,
+    uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QString DomCustomWidget::m_class
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15DomCustomWidget7m_class(DomCustomWidget *self) {
+  return new QString(self->m_class);
+}
+
+//  writes the data member QString DomCustomWidget::m_class
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomCustomWidget7m_class(
+    DomCustomWidget *self,
+    const QString *value) {
+  self->m_class = *value;
+}
+
+//  reads the data member QString DomCustomWidget::m_extends
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15DomCustomWidget9m_extends(DomCustomWidget *self) {
+  return new QString(self->m_extends);
+}
+
+//  writes the data member QString DomCustomWidget::m_extends
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomCustomWidget9m_extends(
+    DomCustomWidget *self,
+    const QString *value) {
+  self->m_extends = *value;
+}
+
+//  reads the data member DomHeader * DomCustomWidget::m_header
+extern "C" Q_DECL_EXPORT
+DomHeader *ritual_get_15DomCustomWidget8m_header(DomCustomWidget *self) {
+  return self->m_header;
+}
+
+//  writes the data member DomHeader * DomCustomWidget::m_header
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomCustomWidget8m_header(
+    DomCustomWidget *self,
+    DomHeader *value) {
+  self->m_header = value;
+}
+
+//  reads the data member DomSize * DomCustomWidget::m_sizeHint
+extern "C" Q_DECL_EXPORT
+DomSize *ritual_get_15DomCustomWidget10m_sizeHint(DomCustomWidget *self) {
+  return self->m_sizeHint;
+}
+
+//  writes the data member DomSize * DomCustomWidget::m_sizeHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomCustomWidget10m_sizeHint(
+    DomCustomWidget *self,
+    DomSize *value) {
+  self->m_sizeHint = value;
+}
+
+//  reads the data member QString DomCustomWidget::m_addPageMethod
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15DomCustomWidget15m_addPageMethod(
+    DomCustomWidget *self) {
+  return new QString(self->m_addPageMethod);
+}
+
+//  writes the data member QString DomCustomWidget::m_addPageMethod
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomCustomWidget15m_addPageMethod(
+    DomCustomWidget *self,
+    const QString *value) {
+  self->m_addPageMethod = *value;
+}
+
+//  reads the data member int DomCustomWidget::m_container
+extern "C" Q_DECL_EXPORT
+int ritual_get_15DomCustomWidget11m_container(DomCustomWidget *self) {
+  return self->m_container;
+}
+
+//  writes the data member int DomCustomWidget::m_container
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomCustomWidget11m_container(
+    DomCustomWidget *self,
+    int value) {
+  self->m_container = value;
+}
+
+//  reads the data member QString DomCustomWidget::m_pixmap
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15DomCustomWidget8m_pixmap(DomCustomWidget *self) {
+  return new QString(self->m_pixmap);
+}
+
+//  writes the data member QString DomCustomWidget::m_pixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomCustomWidget8m_pixmap(
+    DomCustomWidget *self,
+    const QString *value) {
+  self->m_pixmap = *value;
+}
+
+//  reads the data member DomSlots * DomCustomWidget::m_slots
+extern "C" Q_DECL_EXPORT
+DomSlots *ritual_get_15DomCustomWidget7m_slots(DomCustomWidget *self) {
+  return self->m_slots;
+}
+
+//  writes the data member DomSlots * DomCustomWidget::m_slots
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomCustomWidget7m_slots(
+    DomCustomWidget *self,
+    DomSlots *value) {
+  self->m_slots = value;
+}
+
+//  reads the data member DomPropertySpecifications *
+//      DomCustomWidget::m_propertyspecifications
+extern "C" Q_DECL_EXPORT
+DomPropertySpecifications *ritual_get_15DomCustomWidget24m_propertyspecifications(
+    DomCustomWidget *self) {
+  return self->m_propertyspecifications;
+}
+
+//  writes the data member DomPropertySpecifications *
+//      DomCustomWidget::m_propertyspecifications
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomCustomWidget24m_propertyspecifications(
+    DomCustomWidget *self,
+    DomPropertySpecifications *value) {
+  self->m_propertyspecifications = value;
+}

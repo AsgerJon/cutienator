@@ -63,6 +63,14 @@
     ],
     "ritual_ZN17QQuickFontMetrics11fontChangedERK5QFont": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickFontMetrics6m_font": ["address", "address"],
+    "ritual_set_17QQuickFontMetrics6m_font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuickFontMetrics9m_metrics": ["address", "address"],
+    "ritual_set_17QQuickFontMetrics9m_metrics": [
+      "nothing", "address", "address"
     ]
   }
 }

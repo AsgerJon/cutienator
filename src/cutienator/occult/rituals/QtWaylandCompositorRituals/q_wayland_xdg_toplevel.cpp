@@ -604,3 +604,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QWaylandXdgToplevel__QList_int(QList<int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<QWaylandXdgToplevel::State>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QWaylandXdgToplevel::State> *ritual_list_make_QWaylandXdgToplevel__State() {
+  return new QList<QWaylandXdgToplevel::State>();
+}
+
+//  void QList<QWaylandXdgToplevel::State>::append(const
+//      QWaylandXdgToplevel::State &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QWaylandXdgToplevel__State(
+    QList<QWaylandXdgToplevel::State> *self,
+    QWaylandXdgToplevel::State element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QWaylandXdgToplevel::State>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QWaylandXdgToplevel__State(
+    const QList<QWaylandXdgToplevel::State> *self) {
+  return self->size();
+}
+
+//  const QWaylandXdgToplevel::State
+//      &QList<QWaylandXdgToplevel::State>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QWaylandXdgToplevel::State ritual_list_at_QWaylandXdgToplevel__State(
+    const QList<QWaylandXdgToplevel::State> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QWaylandXdgToplevel::State>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QWaylandXdgToplevel__State(
+    QList<QWaylandXdgToplevel::State> *self) {
+  delete self;
+}

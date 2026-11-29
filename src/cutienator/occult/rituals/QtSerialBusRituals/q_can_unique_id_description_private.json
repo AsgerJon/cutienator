@@ -11,6 +11,32 @@
     "ritual_ZN30QCanUniqueIdDescriptionPrivate3getERK23QCanUniqueIdDescription": [
       "address", "address"
     ],
-    "ritual_ZN30QCanUniqueIdDescriptionPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN30QCanUniqueIdDescriptionPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN30QCanUniqueIdDescriptionPrivateC1Ev": ["address"],
+    "ritual_ZN30QCanUniqueIdDescriptionPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_30QCanUniqueIdDescriptionPrivate6source": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_30QCanUniqueIdDescriptionPrivate6source": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_30QCanUniqueIdDescriptionPrivate6endian": ["int", "address"],
+    "ritual_set_30QCanUniqueIdDescriptionPrivate6endian": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QCanUniqueIdDescriptionPrivate8startBit": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_30QCanUniqueIdDescriptionPrivate8startBit": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_30QCanUniqueIdDescriptionPrivate9bitLength": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_30QCanUniqueIdDescriptionPrivate9bitLength": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

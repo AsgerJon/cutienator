@@ -131,6 +131,22 @@
     ],
     "ritual_drop_DeclarativeBoxPlotSeries__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_24DeclarativeBoxPlotSeries6m_axes": ["address", "address"],
+    "ritual_set_24DeclarativeBoxPlotSeries6m_axes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24DeclarativeBoxPlotSeries15m_brushFilename": [
+      "text", "address"
+    ],
+    "ritual_set_24DeclarativeBoxPlotSeries15m_brushFilename": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24DeclarativeBoxPlotSeries12m_brushImage": [
+      "address", "address"
+    ],
+    "ritual_set_24DeclarativeBoxPlotSeries12m_brushImage": [
+      "nothing", "address", "address"
     ]
   }
 }

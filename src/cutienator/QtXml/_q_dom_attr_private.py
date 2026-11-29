@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QDomNode, QDomNodePrivate
@@ -48,7 +50,9 @@ class QDomAttrPrivate(QDomNodePrivate):
   Every function of Qt's QDomAttrPrivate that has a ritual and that Python
   can call so far, 5 names in all: 'specified', 'setNodeValue', 'cloneNode',
   'nodeType', 'save'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QDomAttrPrivate that Python can read are attributes, 1 in all:
+  'm_specified'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,7 +63,7 @@ class QDomAttrPrivate(QDomNodePrivate):
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 3 leans on 'QDomNodePrivate.
+  4 of the 10 functions Qt declares: 4 leans on 'QDomNodePrivate.
 
   What to expect
   --------------
@@ -105,12 +109,26 @@ class QDomAttrPrivate(QDomNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDomAttrPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_specified = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_specified.GET
+  def _getM_specified(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDomAttrPrivate::m_specified'.
+    """
+    #  reads the data member bool QDomAttrPrivate::m_specified
+    return self.uglySide.call('ritual_get_15QDomAttrPrivate11m_specified')
 
   def specified(self) -> bool:
     """
@@ -144,6 +162,17 @@ class QDomAttrPrivate(QDomNodePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_specified.SET
+  def _setM_specified(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDomAttrPrivate::m_specified'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_specified', value, bool)
+    #  writes the data member bool QDomAttrPrivate::m_specified
+    self.uglySide.call('ritual_set_15QDomAttrPrivate11m_specified', value)
 
   @overload(str)
   def setNodeValue(self, v: str) -> None:
@@ -192,6 +221,10 @@ class QDomAttrPrivate(QDomNodePrivate):
       leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)',
       which Qt's source does not mark for use from outside Qt and has no code
       for that could be taken.
+    - Qt's 'QDomAttrPrivate::QDomAttrPrivate(const QDomAttrPrivate &other)':
+      leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
     """
     raise NotImplementedError(
         "'QDomAttrPrivate.__init__' has no cute function yet. Qt's "
@@ -206,6 +239,10 @@ class QDomAttrPrivate(QDomNodePrivate):
         "QDomNodePrivate*)', which Qt's source does not mark for use from "
         "outside Qt and has no code for that could be taken. Qt's "
         "'QDomAttrPrivate::QDomAttrPrivate(QDomAttrPrivate *n, bool deep)': "
+        "leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, "
+        "bool)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken. Qt's "
+        "'QDomAttrPrivate::QDomAttrPrivate(const QDomAttrPrivate &other)': "
         "leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, "
         "bool)', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -40,6 +42,10 @@ else:
   QLowEnergyConnectionParameters = WAIT['QLowEnergyConnectionParameters']
   QLowEnergyServiceData = WAIT['QLowEnergyServiceData']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QLowEnergyControllerPrivate(QObject):
   """
@@ -61,7 +67,10 @@ class QLowEnergyControllerPrivate(QObject):
   'characteristicForHandle', 'descriptorForHandle',
   'updateValueOfCharacteristic', 'updateValueOfDescriptor', 'q_func'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QLowEnergyControllerPrivate that
+  Python can read are attributes, 11 in all: 'role', 'addressType', 'state',
+  'error', 'errorString', 'remoteDevice', 'localAdapter', 'lastLocalHandle',
+  'remoteName', 'deviceUuid', 'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -264,12 +273,170 @@ class QLowEnergyControllerPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLowEnergyControllerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  role = Field()
+  addressType = Field()
+  state = Field()
+  error = Field()
+  errorString = Field()
+  remoteDevice = Field()
+  localAdapter = Field()
+  lastLocalHandle = Field()
+  remoteName = Field()
+  deviceUuid = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @role.GET
+  def _getRole(self) -> QLowEnergyController.Role:
+    """
+    Reads Qt's data member 'QLowEnergyController::Role
+    QLowEnergyControllerPrivate::role'.
+    """
+    #  reads the data member QLowEnergyController::Role
+    #      QLowEnergyControllerPrivate::role
+    return QLowEnergyController.Role(self.uglySide.call(
+        'ritual_get_27QLowEnergyControllerPrivate4role',
+    ))
+
+  @addressType.GET
+  def _getAddressType(self) -> QLowEnergyController.RemoteAddressType:
+    """
+    Reads Qt's data member 'QLowEnergyController::RemoteAddressType
+    QLowEnergyControllerPrivate::addressType'.
+    """
+    #  reads the data member QLowEnergyController::RemoteAddressType
+    #      QLowEnergyControllerPrivate::addressType
+    return QLowEnergyController.RemoteAddressType(self.uglySide.call(
+        'ritual_get_27QLowEnergyControllerPrivate11addressType',
+    ))
+
+  @state.GET
+  def _getState(self) -> QLowEnergyController.ControllerState:
+    """
+    Reads Qt's data member 'QLowEnergyController::ControllerState
+    QLowEnergyControllerPrivate::state'.
+    """
+    #  reads the data member QLowEnergyController::ControllerState
+    #      QLowEnergyControllerPrivate::state
+    return QLowEnergyController.ControllerState(self.uglySide.call(
+        'ritual_get_27QLowEnergyControllerPrivate5state',
+    ))
+
+  @error.GET
+  def _getError(self) -> QLowEnergyController.Error:
+    """
+    Reads Qt's data member 'QLowEnergyController::Error
+    QLowEnergyControllerPrivate::error'.
+    """
+    #  reads the data member QLowEnergyController::Error
+    #      QLowEnergyControllerPrivate::error
+    return QLowEnergyController.Error(self.uglySide.call(
+        'ritual_get_27QLowEnergyControllerPrivate5error',
+    ))
+
+  @errorString.GET
+  def _getErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QLowEnergyControllerPrivate::errorString'.
+    """
+    #  reads the data member QString QLowEnergyControllerPrivate::errorString
+    return self.uglySide.call(
+        'ritual_get_27QLowEnergyControllerPrivate11errorString',
+    )
+
+  @remoteDevice.GET
+  def _getRemoteDevice(self) -> QBluetoothAddress:
+    """
+    Reads Qt's data member 'QBluetoothAddress
+    QLowEnergyControllerPrivate::remoteDevice' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QLowEnergyControllerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBluetoothAddress
+    #      QLowEnergyControllerPrivate::remoteDevice
+    address = self.uglySide.call(
+        'ritual_get_27QLowEnergyControllerPrivate12remoteDevice',
+    )
+    from . import QBluetoothAddress
+    return QBluetoothAddress._cuteInside(address, self)
+
+  @localAdapter.GET
+  def _getLocalAdapter(self) -> QBluetoothAddress:
+    """
+    Reads Qt's data member 'QBluetoothAddress
+    QLowEnergyControllerPrivate::localAdapter' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QLowEnergyControllerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBluetoothAddress
+    #      QLowEnergyControllerPrivate::localAdapter
+    address = self.uglySide.call(
+        'ritual_get_27QLowEnergyControllerPrivate12localAdapter',
+    )
+    from . import QBluetoothAddress
+    return QBluetoothAddress._cuteInside(address, self)
+
+  @lastLocalHandle.GET
+  def _getLastLocalHandle(self) -> int:
+    """
+    Reads Qt's data member 'QLowEnergyHandle
+    QLowEnergyControllerPrivate::lastLocalHandle'.
+    """
+    #  reads the data member QLowEnergyHandle
+    #      QLowEnergyControllerPrivate::lastLocalHandle
+    return self.uglySide.call(
+        'ritual_get_27QLowEnergyControllerPrivate15lastLocalHandle',
+    )
+
+  @remoteName.GET
+  def _getRemoteName(self) -> str:
+    """
+    Reads Qt's data member 'QString QLowEnergyControllerPrivate::remoteName'.
+    """
+    #  reads the data member QString QLowEnergyControllerPrivate::remoteName
+    return self.uglySide.call(
+        'ritual_get_27QLowEnergyControllerPrivate10remoteName',
+    )
+
+  @deviceUuid.GET
+  def _getDeviceUuid(self) -> QBluetoothUuid:
+    """
+    Reads Qt's data member 'QBluetoothUuid
+    QLowEnergyControllerPrivate::deviceUuid' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QLowEnergyControllerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBluetoothUuid
+    #      QLowEnergyControllerPrivate::deviceUuid
+    address = self.uglySide.call(
+        'ritual_get_27QLowEnergyControllerPrivate10deviceUuid',
+    )
+    from . import QBluetoothUuid
+    return QBluetoothUuid._cuteInside(address, self)
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QLowEnergyController]:
+    """
+    Reads Qt's data member 'QLowEnergyController *
+    QLowEnergyControllerPrivate::q_ptr'.
+    """
+    #  reads the data member QLowEnergyController *
+    #      QLowEnergyControllerPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_27QLowEnergyControllerPrivate5q_ptr',
+    )
+    return QLowEnergyController._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -308,6 +475,182 @@ class QLowEnergyControllerPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @role.SET
+  def _setRole(self, value: QLowEnergyController.Role) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyController::Role
+    QLowEnergyControllerPrivate::role'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QLowEnergyController.Role):
+      raise TypeException('role', value, QLowEnergyController.Role)
+    #  writes the data member QLowEnergyController::Role
+    #      QLowEnergyControllerPrivate::role
+    self.uglySide.call(
+        'ritual_set_27QLowEnergyControllerPrivate4role', value.value,
+    )
+
+  @addressType.SET
+  def _setAddressType(
+      self,
+      value: QLowEnergyController.RemoteAddressType,
+  ) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyController::RemoteAddressType
+    QLowEnergyControllerPrivate::addressType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QLowEnergyController.RemoteAddressType):
+      raise TypeException(
+          'addressType', value, QLowEnergyController.RemoteAddressType)
+    #  writes the data member QLowEnergyController::RemoteAddressType
+    #      QLowEnergyControllerPrivate::addressType
+    self.uglySide.call(
+        'ritual_set_27QLowEnergyControllerPrivate11addressType', value.value,
+    )
+
+  @state.SET
+  def _setState(self, value: QLowEnergyController.ControllerState) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyController::ControllerState
+    QLowEnergyControllerPrivate::state'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QLowEnergyController.ControllerState):
+      raise TypeException(
+          'state', value, QLowEnergyController.ControllerState)
+    #  writes the data member QLowEnergyController::ControllerState
+    #      QLowEnergyControllerPrivate::state
+    self.uglySide.call(
+        'ritual_set_27QLowEnergyControllerPrivate5state', value.value,
+    )
+
+  @error.SET
+  def _setError(self, value: QLowEnergyController.Error) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyController::Error
+    QLowEnergyControllerPrivate::error'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QLowEnergyController.Error):
+      raise TypeException('error', value, QLowEnergyController.Error)
+    #  writes the data member QLowEnergyController::Error
+    #      QLowEnergyControllerPrivate::error
+    self.uglySide.call(
+        'ritual_set_27QLowEnergyControllerPrivate5error', value.value,
+    )
+
+  @errorString.SET
+  def _setErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QLowEnergyControllerPrivate::errorString'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString', value, str)
+    #  writes the data member QString
+    #      QLowEnergyControllerPrivate::errorString
+    self.uglySide.call(
+        'ritual_set_27QLowEnergyControllerPrivate11errorString', value,
+    )
+
+  @remoteDevice.SET
+  def _setRemoteDevice(self, value: QBluetoothAddress) -> None:
+    """
+    Writes Qt's data member 'QBluetoothAddress
+    QLowEnergyControllerPrivate::remoteDevice'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QBluetoothAddress
+    if not isinstance(value, QBluetoothAddress):
+      raise TypeException('remoteDevice', value, QBluetoothAddress)
+    #  writes the data member QBluetoothAddress
+    #      QLowEnergyControllerPrivate::remoteDevice
+    self.uglySide.call(
+        'ritual_set_27QLowEnergyControllerPrivate12remoteDevice',
+        self._valueOf(value),
+    )
+
+  @localAdapter.SET
+  def _setLocalAdapter(self, value: QBluetoothAddress) -> None:
+    """
+    Writes Qt's data member 'QBluetoothAddress
+    QLowEnergyControllerPrivate::localAdapter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QBluetoothAddress
+    if not isinstance(value, QBluetoothAddress):
+      raise TypeException('localAdapter', value, QBluetoothAddress)
+    #  writes the data member QBluetoothAddress
+    #      QLowEnergyControllerPrivate::localAdapter
+    self.uglySide.call(
+        'ritual_set_27QLowEnergyControllerPrivate12localAdapter',
+        self._valueOf(value),
+    )
+
+  @lastLocalHandle.SET
+  def _setLastLocalHandle(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyHandle
+    QLowEnergyControllerPrivate::lastLocalHandle'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastLocalHandle', value, int)
+    #  writes the data member QLowEnergyHandle
+    #      QLowEnergyControllerPrivate::lastLocalHandle
+    self.uglySide.call(
+        'ritual_set_27QLowEnergyControllerPrivate15lastLocalHandle', value,
+    )
+
+  @remoteName.SET
+  def _setRemoteName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QLowEnergyControllerPrivate::remoteName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('remoteName', value, str)
+    #  writes the data member QString QLowEnergyControllerPrivate::remoteName
+    self.uglySide.call(
+        'ritual_set_27QLowEnergyControllerPrivate10remoteName', value,
+    )
+
+  @deviceUuid.SET
+  def _setDeviceUuid(self, value: QBluetoothUuid) -> None:
+    """
+    Writes Qt's data member 'QBluetoothUuid
+    QLowEnergyControllerPrivate::deviceUuid'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QBluetoothUuid
+    if not isinstance(value, QBluetoothUuid):
+      raise TypeException('deviceUuid', value, QBluetoothUuid)
+    #  writes the data member QBluetoothUuid
+    #      QLowEnergyControllerPrivate::deviceUuid
+    self.uglySide.call(
+        'ritual_set_27QLowEnergyControllerPrivate10deviceUuid',
+        self._valueOf(value),
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QLowEnergyController) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyController *
+    QLowEnergyControllerPrivate::q_ptr'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QLowEnergyController, NoneType)):
+      raise TypeException('q_ptr', value, QLowEnergyController, NoneType)
+    #  writes the data member QLowEnergyController *
+    #      QLowEnergyControllerPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_27QLowEnergyControllerPrivate5q_ptr',
+        self._addressOf(value),
+    )
 
   @overload(QLowEnergyController.Error)
   def setError(self, newError: QLowEnergyController.Error) -> None:

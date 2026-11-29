@@ -37,6 +37,67 @@
     ],
     "ritual_ZNK26QGraphicsLayoutItemPrivate17hasWidthForHeightEv": [
       "bool", "address"
+    ],
+    "ritual_ZN26QGraphicsLayoutItemPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_26QGraphicsLayoutItemPrivate10sizePolicy": [
+      "address", "address"
+    ],
+    "ritual_set_26QGraphicsLayoutItemPrivate10sizePolicy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGraphicsLayoutItemPrivate6parent": ["address", "address"],
+    "ritual_set_26QGraphicsLayoutItemPrivate6parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGraphicsLayoutItemPrivate13userSizeHints": [
+      "address", "address"
+    ],
+    "ritual_set_26QGraphicsLayoutItemPrivate13userSizeHints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGraphicsLayoutItemPrivate16cachedConstraint": [
+      "address", "address"
+    ],
+    "ritual_set_26QGraphicsLayoutItemPrivate16cachedConstraint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGraphicsLayoutItemPrivate18sizeHintCacheDirty": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QGraphicsLayoutItemPrivate18sizeHintCacheDirty": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QGraphicsLayoutItemPrivate32sizeHintWithConstraintCacheDirty": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QGraphicsLayoutItemPrivate32sizeHintWithConstraintCacheDirty": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QGraphicsLayoutItemPrivate8isLayout": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QGraphicsLayoutItemPrivate8isLayout": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QGraphicsLayoutItemPrivate13ownedByLayout": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QGraphicsLayoutItemPrivate13ownedByLayout": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QGraphicsLayoutItemPrivate5q_ptr": ["address", "address"],
+    "ritual_set_26QGraphicsLayoutItemPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGraphicsLayoutItemPrivate4geom": ["address", "address"],
+    "ritual_set_26QGraphicsLayoutItemPrivate4geom": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGraphicsLayoutItemPrivate12graphicsItem": [
+      "address", "address"
+    ],
+    "ritual_set_26QGraphicsLayoutItemPrivate12graphicsItem": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QShaderDescription
 
 
 class QGles2UniformDescription(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,11 @@ class QGles2UniformDescription(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGles2UniformDescription yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QGles2UniformDescription yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGles2UniformDescription that Python can read are attributes, 6 in all:
+  'type', 'glslLocation', 'binding', 'offset', 'size', 'arrayDim'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +85,17 @@ class QGles2UniformDescription(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGles2UniformDescription, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  type = Field()
+  glslLocation = Field()
+  binding = Field()
+  offset = Field()
+  size = Field()
+  arrayDim = Field()
 
   #  Virtual Variables
 
@@ -82,9 +103,143 @@ class QGles2UniformDescription(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.GET
+  def _getType(self) -> QShaderDescription.VariableType:
+    """
+    Reads Qt's data member 'QShaderDescription::VariableType
+    QGles2UniformDescription::type'.
+    """
+    #  reads the data member QShaderDescription::VariableType
+    #      QGles2UniformDescription::type
+    return QShaderDescription.VariableType(self.uglySide.call(
+        'ritual_get_24QGles2UniformDescription4type',
+    ))
+
+  @glslLocation.GET
+  def _getGlslLocation(self) -> int:
+    """
+    Reads Qt's data member 'int QGles2UniformDescription::glslLocation'.
+    """
+    #  reads the data member int QGles2UniformDescription::glslLocation
+    return self.uglySide.call(
+        'ritual_get_24QGles2UniformDescription12glslLocation',
+    )
+
+  @binding.GET
+  def _getBinding(self) -> int:
+    """
+    Reads Qt's data member 'int QGles2UniformDescription::binding'.
+    """
+    #  reads the data member int QGles2UniformDescription::binding
+    return self.uglySide.call(
+        'ritual_get_24QGles2UniformDescription7binding',
+    )
+
+  @offset.GET
+  def _getOffset(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGles2UniformDescription::offset'.
+    """
+    #  reads the data member quint32 QGles2UniformDescription::offset
+    return self.uglySide.call('ritual_get_24QGles2UniformDescription6offset')
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGles2UniformDescription::size'.
+    """
+    #  reads the data member quint32 QGles2UniformDescription::size
+    return self.uglySide.call('ritual_get_24QGles2UniformDescription4size')
+
+  @arrayDim.GET
+  def _getArrayDim(self) -> int:
+    """
+    Reads Qt's data member 'int QGles2UniformDescription::arrayDim'.
+    """
+    #  reads the data member int QGles2UniformDescription::arrayDim
+    return self.uglySide.call(
+        'ritual_get_24QGles2UniformDescription8arrayDim',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: QShaderDescription.VariableType) -> None:
+    """
+    Writes Qt's data member 'QShaderDescription::VariableType
+    QGles2UniformDescription::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QShaderDescription.VariableType):
+      raise TypeException('type', value, QShaderDescription.VariableType)
+    #  writes the data member QShaderDescription::VariableType
+    #      QGles2UniformDescription::type
+    self.uglySide.call(
+        'ritual_set_24QGles2UniformDescription4type', value.value,
+    )
+
+  @glslLocation.SET
+  def _setGlslLocation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGles2UniformDescription::glslLocation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('glslLocation', value, int)
+    #  writes the data member int QGles2UniformDescription::glslLocation
+    self.uglySide.call(
+        'ritual_set_24QGles2UniformDescription12glslLocation', value,
+    )
+
+  @binding.SET
+  def _setBinding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGles2UniformDescription::binding'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('binding', value, int)
+    #  writes the data member int QGles2UniformDescription::binding
+    self.uglySide.call(
+        'ritual_set_24QGles2UniformDescription7binding', value,
+    )
+
+  @offset.SET
+  def _setOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGles2UniformDescription::offset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('offset', value, int)
+    #  writes the data member quint32 QGles2UniformDescription::offset
+    self.uglySide.call('ritual_set_24QGles2UniformDescription6offset', value)
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGles2UniformDescription::size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member quint32 QGles2UniformDescription::size
+    self.uglySide.call('ritual_set_24QGles2UniformDescription4size', value)
+
+  @arrayDim.SET
+  def _setArrayDim(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGles2UniformDescription::arrayDim'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('arrayDim', value, int)
+    #  writes the data member int QGles2UniformDescription::arrayDim
+    self.uglySide.call(
+        'ritual_set_24QGles2UniformDescription8arrayDim', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +249,59 @@ class QGles2UniformDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGles2UniformDescription:
+    """
+    Gives a new QGles2UniformDescription made by Qt's copy constructor: a C++
+    QGles2UniformDescription of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGles2UniformDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QGles2UniformDescription:
+    """As '__copy__': C++ copies a QGles2UniformDescription whole."""
+    return QGles2UniformDescription(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGles2UniformDescription::QGles2UniformDescription()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgles2uniformdescription.html
+    """
+    #  QGles2UniformDescription::QGles2UniformDescription()
+    self._noteCreation(QGles2UniformDescription, lambda: Rituals.call(
+        'ritual_ZN24QGles2UniformDescriptionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGles2UniformDescription) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGles2UniformDescription::QGles2UniformDescription(const
+    QGles2UniformDescription &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgles2uniformdescription.html
+
+    Parameters
+    ----------
+
+    other : QGles2UniformDescription
+      Passed on as a value: Qt reads the C++ QGles2UniformDescription, which
+      stays Python's own.
+    """
+    #  QGles2UniformDescription::QGles2UniformDescription(const
+    #      QGles2UniformDescription &other)
+    self._noteCreation(QGles2UniformDescription, lambda: Rituals.call(
+        'ritual_ZN24QGles2UniformDescriptionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

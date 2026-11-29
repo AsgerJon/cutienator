@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -59,7 +61,10 @@ class QQuick3DParticleTargetDirection(QQuick3DParticleDirection):
   'setMagnitude', 'setMagnitudeVariation', 'positionChanged',
   'positionVariationChanged', 'normalizedChanged', 'magnitudeChanged',
   'magnitudeChangedVariation', 'sample'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's
+  QQuick3DParticleTargetDirection that Python can read are attributes, 5 in
+  all: 'm_position', 'm_positionVariation', 'm_normalized', 'm_magnitude',
+  'm_magnitudeVariation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -159,12 +164,92 @@ class QQuick3DParticleTargetDirection(QQuick3DParticleDirection):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleTargetDirection, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_position = Field()
+  m_positionVariation = Field()
+  m_normalized = Field()
+  m_magnitude = Field()
+  m_magnitudeVariation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.GET
+  def _getM_position(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleTargetDirection::m_position' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleTargetDirection. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleTargetDirection::m_position
+    address = self.uglySide.call(
+        'ritual_get_31QQuick3DParticleTargetDirection10m_position',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_positionVariation.GET
+  def _getM_positionVariation(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleTargetDirection::m_positionVariation' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DParticleTargetDirection. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleTargetDirection::m_positionVariation
+    address = self.uglySide.call(
+        'ritual_get_31QQuick3DParticleTargetDirection19m_positionVariation',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_normalized.GET
+  def _getM_normalized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DParticleTargetDirection::m_normalized'.
+    """
+    #  reads the data member bool
+    #      QQuick3DParticleTargetDirection::m_normalized
+    return self.uglySide.call(
+        'ritual_get_31QQuick3DParticleTargetDirection12m_normalized',
+    )
+
+  @m_magnitude.GET
+  def _getM_magnitude(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleTargetDirection::m_magnitude'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleTargetDirection::m_magnitude
+    return self.uglySide.call(
+        'ritual_get_31QQuick3DParticleTargetDirection11m_magnitude',
+    )
+
+  @m_magnitudeVariation.GET
+  def _getM_magnitudeVariation(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleTargetDirection::m_magnitudeVariation'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleTargetDirection::m_magnitudeVariation
+    return self.uglySide.call(
+        'ritual_get_31QQuick3DParticleTargetDirection20m_magnitudeVariation',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -269,6 +354,86 @@ class QQuick3DParticleTargetDirection(QQuick3DParticleDirection):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.SET
+  def _setM_position(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleTargetDirection::m_position'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_position', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleTargetDirection::m_position
+    self.uglySide.call(
+        'ritual_set_31QQuick3DParticleTargetDirection10m_position',
+        self._valueOf(value),
+    )
+
+  @m_positionVariation.SET
+  def _setM_positionVariation(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleTargetDirection::m_positionVariation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_positionVariation', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleTargetDirection::m_positionVariation
+    self.uglySide.call(
+        'ritual_set_31QQuick3DParticleTargetDirection19m_positionVariation',
+        self._valueOf(value),
+    )
+
+  @m_normalized.SET
+  def _setM_normalized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DParticleTargetDirection::m_normalized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_normalized', value, bool)
+    #  writes the data member bool
+    #      QQuick3DParticleTargetDirection::m_normalized
+    self.uglySide.call(
+        'ritual_set_31QQuick3DParticleTargetDirection12m_normalized', value,
+    )
+
+  @m_magnitude.SET
+  def _setM_magnitude(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleTargetDirection::m_magnitude'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_magnitude', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleTargetDirection::m_magnitude
+    self.uglySide.call(
+        'ritual_set_31QQuick3DParticleTargetDirection11m_magnitude', value,
+    )
+
+  @m_magnitudeVariation.SET
+  def _setM_magnitudeVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleTargetDirection::m_magnitudeVariation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_magnitudeVariation', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleTargetDirection::m_magnitudeVariation
+    self.uglySide.call(
+        'ritual_set_31QQuick3DParticleTargetDirection20m_magnitudeVariation',
+        value,
+    )
 
   @overload(QVector3D)
   def setPosition(self, position: QVector3D) -> None:

@@ -20,6 +20,10 @@
     "ritual_ZNK9QtPrivate15QSlotObjectBase6isImplEPFviPS0_P7QObjectPPvPbE": [
       "bool", "address", "address"
     ],
-    "ritual_ZN9QtPrivate15QSlotObjectBaseD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate15QSlotObjectBaseD1Ev": ["nothing", "address"],
+    "ritual_get_9QtPrivate15QSlotObjectBase5m_ref": ["address", "address"],
+    "ritual_set_9QtPrivate15QSlotObjectBase5m_ref": [
+      "nothing", "address", "address"
+    ]
   }
 }

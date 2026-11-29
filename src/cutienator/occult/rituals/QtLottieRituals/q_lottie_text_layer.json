@@ -25,6 +25,10 @@
     "ritual_own_ZNK16QLottieTextLayer5cloneEv": ["address", "address"],
     "ritual_own_ZN16QLottieTextLayer5parseERK11QJsonObject": [
       "int", "address", "address"
+    ],
+    "ritual_get_16QLottieTextLayer14m_textDocument": ["address", "address"],
+    "ritual_set_16QLottieTextLayer14m_textDocument": [
+      "nothing", "address", "address"
     ]
   }
 }

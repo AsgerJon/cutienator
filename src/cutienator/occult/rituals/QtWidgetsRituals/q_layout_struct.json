@@ -10,6 +10,33 @@
     "ritual_ZNK13QLayoutStruct15effectiveSpacerEi": [
       "int", "address", "int"
     ],
-    "ritual_ZN13QLayoutStructD1Ev": ["nothing", "address"]
+    "ritual_ZN13QLayoutStructD1Ev": ["nothing", "address"],
+    "ritual_ZN13QLayoutStructC1Ev": ["address"],
+    "ritual_ZN13QLayoutStructC1ERKS_": ["address", "address"],
+    "ritual_get_13QLayoutStruct7stretch": ["int", "address"],
+    "ritual_set_13QLayoutStruct7stretch": ["nothing", "address", "int"],
+    "ritual_get_13QLayoutStruct8sizeHint": ["int", "address"],
+    "ritual_set_13QLayoutStruct8sizeHint": ["nothing", "address", "int"],
+    "ritual_get_13QLayoutStruct11maximumSize": ["int", "address"],
+    "ritual_set_13QLayoutStruct11maximumSize": ["nothing", "address", "int"],
+    "ritual_get_13QLayoutStruct11minimumSize": ["int", "address"],
+    "ritual_set_13QLayoutStruct11minimumSize": ["nothing", "address", "int"],
+    "ritual_get_13QLayoutStruct7spacing": ["int", "address"],
+    "ritual_set_13QLayoutStruct7spacing": ["nothing", "address", "int"],
+    "ritual_get_13QLayoutStruct9expansive": ["bool", "address"],
+    "ritual_set_13QLayoutStruct9expansive": ["nothing", "address", "bool"],
+    "ritual_get_13QLayoutStruct5empty": ["bool", "address"],
+    "ritual_set_13QLayoutStruct5empty": ["nothing", "address", "bool"],
+    "ritual_get_13QLayoutStruct4done": ["bool", "address"],
+    "ritual_set_13QLayoutStruct4done": ["nothing", "address", "bool"],
+    "ritual_get_13QLayoutStruct3pos": ["int", "address"],
+    "ritual_set_13QLayoutStruct3pos": ["nothing", "address", "int"],
+    "ritual_get_13QLayoutStruct4size": ["int", "address"],
+    "ritual_set_13QLayoutStruct4size": ["nothing", "address", "int"],
+    "ritual_list_make_QLayoutStruct": ["address"],
+    "ritual_list_add_QLayoutStruct": ["nothing", "address", "address"],
+    "ritual_list_size_QLayoutStruct": ["long long", "address"],
+    "ritual_list_at_QLayoutStruct": ["address", "address", "long long"],
+    "ritual_list_drop_QLayoutStruct": ["nothing", "address"]
   }
 }

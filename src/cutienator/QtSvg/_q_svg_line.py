@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QSvgLine(QSvgNode):
   Every function of Qt's QSvgLine that has a ritual and that Python can call
   so far, 7 names in all: 'drawCommand', 'type', 'internalFastBounds',
   'internalBounds', 'decoratedInternalBounds', 'requiresGroupRendering',
-  'line'. It can be made from Python, in 1 way; see '__init__'.
+  'line'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QSvgLine that Python can read are attributes, 1 in all:
+  'm_line'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +102,30 @@ class QSvgLine(QSvgNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgLine, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_line = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_line.GET
+  def _getM_line(self) -> QLineF:
+    """
+    Reads Qt's data member 'QLineF QSvgLine::m_line' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSvgLine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QLineF QSvgLine::m_line
+    address = self.uglySide.call('ritual_get_8QSvgLine6m_line')
+    from ..QtCore import QLineF
+    return QLineF._cuteInside(address, self)
 
   def type(self) -> QSvgNode.Type:
     """
@@ -278,6 +300,18 @@ class QSvgLine(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_line.SET
+  def _setM_line(self, value: QLineF) -> None:
+    """
+    Writes Qt's data member 'QLineF QSvgLine::m_line'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QLineF
+    if not isinstance(value, QLineF):
+      raise TypeException('m_line', value, QLineF)
+    #  writes the data member QLineF QSvgLine::m_line
+    self.uglySide.call('ritual_set_8QSvgLine6m_line', self._valueOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

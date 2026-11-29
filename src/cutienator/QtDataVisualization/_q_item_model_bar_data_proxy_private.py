@@ -15,13 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QBarDataProxyPrivate
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import QStringList
+from . import QBarDataProxyPrivate, QItemModelBarDataProxy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
-  from . import QItemModelBarDataProxy
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QItemModelBarDataProxyPrivate(QBarDataProxyPrivate):
@@ -39,7 +46,15 @@ class QItemModelBarDataProxyPrivate(QBarDataProxyPrivate):
   Every function of Qt's QItemModelBarDataProxyPrivate that has a ritual and
   that Python can call so far, 2 names in all: 'metaObject', 'qptr'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QItemModelBarDataProxyPrivate that
+  Python can read are attributes, 19 in all: 'm_itemModelHandler',
+  'm_rowRole', 'm_columnRole', 'm_valueRole', 'm_rotationRole',
+  'm_rowCategories', 'm_columnCategories', 'm_useModelCategories',
+  'm_autoRowCategories', 'm_autoColumnCategories', 'm_rowRolePattern',
+  'm_columnRolePattern', 'm_valueRolePattern', 'm_rotationRolePattern',
+  'm_rowRoleReplace', 'm_columnRoleReplace', 'm_valueRoleReplace',
+  'm_rotationRoleReplace', 'm_multiMatchBehavior'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +115,295 @@ class QItemModelBarDataProxyPrivate(QBarDataProxyPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QItemModelBarDataProxyPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_itemModelHandler = Field()
+  m_rowRole = Field()
+  m_columnRole = Field()
+  m_valueRole = Field()
+  m_rotationRole = Field()
+  m_rowCategories = Field()
+  m_columnCategories = Field()
+  m_useModelCategories = Field()
+  m_autoRowCategories = Field()
+  m_autoColumnCategories = Field()
+  m_rowRolePattern = Field()
+  m_columnRolePattern = Field()
+  m_valueRolePattern = Field()
+  m_rotationRolePattern = Field()
+  m_rowRoleReplace = Field()
+  m_columnRoleReplace = Field()
+  m_valueRoleReplace = Field()
+  m_rotationRoleReplace = Field()
+  m_multiMatchBehavior = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_itemModelHandler.GET
+  def _getM_itemModelHandler(self) -> Optional[BarItemModelHandler]:
+    """
+    Reads Qt's data member 'BarItemModelHandler *
+    QItemModelBarDataProxyPrivate::m_itemModelHandler'.
+    """
+    #  reads the data member BarItemModelHandler *
+    #      QItemModelBarDataProxyPrivate::m_itemModelHandler
+    address = self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate18m_itemModelHandler',
+    )
+    from . import BarItemModelHandler
+    return BarItemModelHandler._cuteAt(address)
+
+  @m_rowRole.GET
+  def _getM_rowRole(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_rowRole'.
+    """
+    #  reads the data member QString QItemModelBarDataProxyPrivate::m_rowRole
+    return self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate9m_rowRole',
+    )
+
+  @m_columnRole.GET
+  def _getM_columnRole(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_columnRole'.
+    """
+    #  reads the data member QString
+    #      QItemModelBarDataProxyPrivate::m_columnRole
+    return self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate12m_columnRole',
+    )
+
+  @m_valueRole.GET
+  def _getM_valueRole(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_valueRole'.
+    """
+    #  reads the data member QString
+    #      QItemModelBarDataProxyPrivate::m_valueRole
+    return self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate11m_valueRole',
+    )
+
+  @m_rotationRole.GET
+  def _getM_rotationRole(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_rotationRole'.
+    """
+    #  reads the data member QString
+    #      QItemModelBarDataProxyPrivate::m_rotationRole
+    return self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate14m_rotationRole',
+    )
+
+  @m_rowCategories.GET
+  def _getM_rowCategories(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QItemModelBarDataProxyPrivate::m_rowCategories' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QItemModelBarDataProxyPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList
+    #      QItemModelBarDataProxyPrivate::m_rowCategories
+    address = self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate15m_rowCategories',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_columnCategories.GET
+  def _getM_columnCategories(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QItemModelBarDataProxyPrivate::m_columnCategories' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QItemModelBarDataProxyPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QStringList
+    #      QItemModelBarDataProxyPrivate::m_columnCategories
+    address = self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate18m_columnCategories',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_useModelCategories.GET
+  def _getM_useModelCategories(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QItemModelBarDataProxyPrivate::m_useModelCategories'.
+    """
+    #  reads the data member bool
+    #      QItemModelBarDataProxyPrivate::m_useModelCategories
+    return self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate20m_useModelCategories',
+    )
+
+  @m_autoRowCategories.GET
+  def _getM_autoRowCategories(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QItemModelBarDataProxyPrivate::m_autoRowCategories'.
+    """
+    #  reads the data member bool
+    #      QItemModelBarDataProxyPrivate::m_autoRowCategories
+    return self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate19m_autoRowCategories',
+    )
+
+  @m_autoColumnCategories.GET
+  def _getM_autoColumnCategories(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QItemModelBarDataProxyPrivate::m_autoColumnCategories'.
+    """
+    #  reads the data member bool
+    #      QItemModelBarDataProxyPrivate::m_autoColumnCategories
+    return self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate22m_autoColumnCategories',
+    )
+
+  @m_rowRolePattern.GET
+  def _getM_rowRolePattern(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    QItemModelBarDataProxyPrivate::m_rowRolePattern' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QItemModelBarDataProxyPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRegularExpression
+    #      QItemModelBarDataProxyPrivate::m_rowRolePattern
+    address = self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate16m_rowRolePattern',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
+  @m_columnRolePattern.GET
+  def _getM_columnRolePattern(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    QItemModelBarDataProxyPrivate::m_columnRolePattern' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QItemModelBarDataProxyPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QRegularExpression
+    #      QItemModelBarDataProxyPrivate::m_columnRolePattern
+    address = self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate19m_columnRolePattern',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
+  @m_valueRolePattern.GET
+  def _getM_valueRolePattern(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    QItemModelBarDataProxyPrivate::m_valueRolePattern' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QItemModelBarDataProxyPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QRegularExpression
+    #      QItemModelBarDataProxyPrivate::m_valueRolePattern
+    address = self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate18m_valueRolePattern',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
+  @m_rotationRolePattern.GET
+  def _getM_rotationRolePattern(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    QItemModelBarDataProxyPrivate::m_rotationRolePattern' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QItemModelBarDataProxyPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QRegularExpression
+    #      QItemModelBarDataProxyPrivate::m_rotationRolePattern
+    address = self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate21m_rotationRolePattern',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
+  @m_rowRoleReplace.GET
+  def _getM_rowRoleReplace(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_rowRoleReplace'.
+    """
+    #  reads the data member QString
+    #      QItemModelBarDataProxyPrivate::m_rowRoleReplace
+    return self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate16m_rowRoleReplace',
+    )
+
+  @m_columnRoleReplace.GET
+  def _getM_columnRoleReplace(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_columnRoleReplace'.
+    """
+    #  reads the data member QString
+    #      QItemModelBarDataProxyPrivate::m_columnRoleReplace
+    return self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate19m_columnRoleReplace',
+    )
+
+  @m_valueRoleReplace.GET
+  def _getM_valueRoleReplace(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_valueRoleReplace'.
+    """
+    #  reads the data member QString
+    #      QItemModelBarDataProxyPrivate::m_valueRoleReplace
+    return self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate18m_valueRoleReplace',
+    )
+
+  @m_rotationRoleReplace.GET
+  def _getM_rotationRoleReplace(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_rotationRoleReplace'.
+    """
+    #  reads the data member QString
+    #      QItemModelBarDataProxyPrivate::m_rotationRoleReplace
+    return self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate21m_rotationRoleReplace',
+    )
+
+  @m_multiMatchBehavior.GET
+  def _getM_multiMatchBehavior(
+      self,
+  ) -> QItemModelBarDataProxy.MultiMatchBehavior:
+    """
+    Reads Qt's data member 'QItemModelBarDataProxy::MultiMatchBehavior
+    QItemModelBarDataProxyPrivate::m_multiMatchBehavior'.
+    """
+    #  reads the data member QItemModelBarDataProxy::MultiMatchBehavior
+    #      QItemModelBarDataProxyPrivate::m_multiMatchBehavior
+    return QItemModelBarDataProxy.MultiMatchBehavior(self.uglySide.call(
+        'ritual_get_29QItemModelBarDataProxyPrivate20m_multiMatchBehavior',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -132,6 +430,320 @@ class QItemModelBarDataProxyPrivate(QBarDataProxyPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_itemModelHandler.SET
+  def _setM_itemModelHandler(self, value: BarItemModelHandler) -> None:
+    """
+    Writes Qt's data member 'BarItemModelHandler *
+    QItemModelBarDataProxyPrivate::m_itemModelHandler'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import BarItemModelHandler
+    if not isinstance(value, (BarItemModelHandler, NoneType)):
+      raise TypeException(
+          'm_itemModelHandler', value, BarItemModelHandler, NoneType)
+    #  writes the data member BarItemModelHandler *
+    #      QItemModelBarDataProxyPrivate::m_itemModelHandler
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate18m_itemModelHandler',
+        self._addressOf(value),
+    )
+
+  @m_rowRole.SET
+  def _setM_rowRole(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_rowRole'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_rowRole', value, str)
+    #  writes the data member QString
+    #      QItemModelBarDataProxyPrivate::m_rowRole
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate9m_rowRole', value,
+    )
+
+  @m_columnRole.SET
+  def _setM_columnRole(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_columnRole'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_columnRole', value, str)
+    #  writes the data member QString
+    #      QItemModelBarDataProxyPrivate::m_columnRole
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate12m_columnRole', value,
+    )
+
+  @m_valueRole.SET
+  def _setM_valueRole(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_valueRole'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_valueRole', value, str)
+    #  writes the data member QString
+    #      QItemModelBarDataProxyPrivate::m_valueRole
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate11m_valueRole', value,
+    )
+
+  @m_rotationRole.SET
+  def _setM_rotationRole(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_rotationRole'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_rotationRole', value, str)
+    #  writes the data member QString
+    #      QItemModelBarDataProxyPrivate::m_rotationRole
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate14m_rotationRole', value,
+    )
+
+  @m_rowCategories.SET
+  def _setM_rowCategories(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QItemModelBarDataProxyPrivate::m_rowCategories'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_rowCategories', value, QStringList)
+    #  writes the data member QStringList
+    #      QItemModelBarDataProxyPrivate::m_rowCategories
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate15m_rowCategories',
+        self._valueOf(value),
+    )
+
+  @m_columnCategories.SET
+  def _setM_columnCategories(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QItemModelBarDataProxyPrivate::m_columnCategories'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_columnCategories', value, QStringList)
+    #  writes the data member QStringList
+    #      QItemModelBarDataProxyPrivate::m_columnCategories
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate18m_columnCategories',
+        self._valueOf(value),
+    )
+
+  @m_useModelCategories.SET
+  def _setM_useModelCategories(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QItemModelBarDataProxyPrivate::m_useModelCategories'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useModelCategories', value, bool)
+    #  writes the data member bool
+    #      QItemModelBarDataProxyPrivate::m_useModelCategories
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate20m_useModelCategories',
+        value,
+    )
+
+  @m_autoRowCategories.SET
+  def _setM_autoRowCategories(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QItemModelBarDataProxyPrivate::m_autoRowCategories'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoRowCategories', value, bool)
+    #  writes the data member bool
+    #      QItemModelBarDataProxyPrivate::m_autoRowCategories
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate19m_autoRowCategories',
+        value,
+    )
+
+  @m_autoColumnCategories.SET
+  def _setM_autoColumnCategories(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QItemModelBarDataProxyPrivate::m_autoColumnCategories'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoColumnCategories', value, bool)
+    #  writes the data member bool
+    #      QItemModelBarDataProxyPrivate::m_autoColumnCategories
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate22m_autoColumnCategories',
+        value,
+    )
+
+  @m_rowRolePattern.SET
+  def _setM_rowRolePattern(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    QItemModelBarDataProxyPrivate::m_rowRolePattern'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('m_rowRolePattern', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      QItemModelBarDataProxyPrivate::m_rowRolePattern
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate16m_rowRolePattern',
+        self._valueOf(value),
+    )
+
+  @m_columnRolePattern.SET
+  def _setM_columnRolePattern(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    QItemModelBarDataProxyPrivate::m_columnRolePattern'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('m_columnRolePattern', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      QItemModelBarDataProxyPrivate::m_columnRolePattern
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate19m_columnRolePattern',
+        self._valueOf(value),
+    )
+
+  @m_valueRolePattern.SET
+  def _setM_valueRolePattern(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    QItemModelBarDataProxyPrivate::m_valueRolePattern'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('m_valueRolePattern', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      QItemModelBarDataProxyPrivate::m_valueRolePattern
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate18m_valueRolePattern',
+        self._valueOf(value),
+    )
+
+  @m_rotationRolePattern.SET
+  def _setM_rotationRolePattern(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    QItemModelBarDataProxyPrivate::m_rotationRolePattern'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('m_rotationRolePattern', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      QItemModelBarDataProxyPrivate::m_rotationRolePattern
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate21m_rotationRolePattern',
+        self._valueOf(value),
+    )
+
+  @m_rowRoleReplace.SET
+  def _setM_rowRoleReplace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_rowRoleReplace'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_rowRoleReplace', value, str)
+    #  writes the data member QString
+    #      QItemModelBarDataProxyPrivate::m_rowRoleReplace
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate16m_rowRoleReplace',
+        value,
+    )
+
+  @m_columnRoleReplace.SET
+  def _setM_columnRoleReplace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_columnRoleReplace'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_columnRoleReplace', value, str)
+    #  writes the data member QString
+    #      QItemModelBarDataProxyPrivate::m_columnRoleReplace
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate19m_columnRoleReplace',
+        value,
+    )
+
+  @m_valueRoleReplace.SET
+  def _setM_valueRoleReplace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_valueRoleReplace'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_valueRoleReplace', value, str)
+    #  writes the data member QString
+    #      QItemModelBarDataProxyPrivate::m_valueRoleReplace
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate18m_valueRoleReplace',
+        value,
+    )
+
+  @m_rotationRoleReplace.SET
+  def _setM_rotationRoleReplace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QItemModelBarDataProxyPrivate::m_rotationRoleReplace'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_rotationRoleReplace', value, str)
+    #  writes the data member QString
+    #      QItemModelBarDataProxyPrivate::m_rotationRoleReplace
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate21m_rotationRoleReplace',
+        value,
+    )
+
+  @m_multiMatchBehavior.SET
+  def _setM_multiMatchBehavior(
+      self,
+      value: QItemModelBarDataProxy.MultiMatchBehavior,
+  ) -> None:
+    """
+    Writes Qt's data member 'QItemModelBarDataProxy::MultiMatchBehavior
+    QItemModelBarDataProxyPrivate::m_multiMatchBehavior'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QItemModelBarDataProxy.MultiMatchBehavior):
+      raise TypeException(
+          'm_multiMatchBehavior', value, QItemModelBarDataProxy.MultiMatchBehavior)
+    #  writes the data member QItemModelBarDataProxy::MultiMatchBehavior
+    #      QItemModelBarDataProxyPrivate::m_multiMatchBehavior
+    self.uglySide.call(
+        'ritual_set_29QItemModelBarDataProxyPrivate20m_multiMatchBehavior',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,7 +814,6 @@ class QItemModelBarDataProxyPrivate(QBarDataProxyPrivate):
     address = self.uglySide.call(
         'ritual_ZN29QItemModelBarDataProxyPrivate4qptrEv',
     )
-    from . import QItemModelBarDataProxy
     return QItemModelBarDataProxy._cuteAt(address)
 
   @staticmethod

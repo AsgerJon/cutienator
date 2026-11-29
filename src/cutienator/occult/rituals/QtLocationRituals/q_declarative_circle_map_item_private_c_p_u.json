@@ -67,6 +67,24 @@
     ],
     "ritual_own_ZNK35QDeclarativeCircleMapItemPrivateCPU8containsERK7QPointF": [
       "bool", "address", "address"
+    ],
+    "ritual_get_35QDeclarativeCircleMapItemPrivateCPU7m_shape": [
+      "address", "address"
+    ],
+    "ritual_set_35QDeclarativeCircleMapItemPrivateCPU7m_shape": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QDeclarativeCircleMapItemPrivateCPU11m_shapePath": [
+      "address", "address"
+    ],
+    "ritual_set_35QDeclarativeCircleMapItemPrivateCPU11m_shapePath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QDeclarativeCircleMapItemPrivateCPU13m_painterPath": [
+      "address", "address"
+    ],
+    "ritual_set_35QDeclarativeCircleMapItemPrivateCPU13m_painterPath": [
+      "nothing", "address", "address"
     ]
   }
 }

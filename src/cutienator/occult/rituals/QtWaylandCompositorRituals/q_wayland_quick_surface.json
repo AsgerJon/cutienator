@@ -52,6 +52,10 @@
     ],
     "ritual_drop_QWaylandQuickSurface__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_20QWaylandQuickSurface10m_children": ["address", "address"],
+    "ritual_set_20QWaylandQuickSurface10m_children": [
+      "nothing", "address", "address"
     ]
   }
 }

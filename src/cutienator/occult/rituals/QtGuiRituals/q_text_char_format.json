@@ -169,6 +169,7 @@
     ],
     "ritual_drop_QTextCharFormat__QMap_QFont_Tag_float": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN15QTextCharFormatC1ERKS_": ["address", "address"]
   }
 }

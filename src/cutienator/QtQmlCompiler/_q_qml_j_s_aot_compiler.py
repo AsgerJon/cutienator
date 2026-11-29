@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,10 @@ class QQmlJSAotCompiler(CuteMixin, metaclass=MetaCute):
   can call so far, 7 names in all: 'setDocument', 'setScope', 'globalCode',
   'isLintCompiler', 'noAotValidation', 'doCompile',
   'doCompileAndRecordAotStats'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlJSAotCompiler that Python can read
+  are attributes, 9 in all: 'm_flags', 'm_resourcePath', 'm_qmldirFiles',
+  'm_document', 'm_currentObject', 'm_currentScope', 'm_unitGenerator',
+  'm_importer', 'm_logger'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -181,12 +186,133 @@ class QQmlJSAotCompiler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSAotCompiler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_flags = Field()
+  m_resourcePath = Field()
+  m_qmldirFiles = Field()
+  m_document = Field()
+  m_currentObject = Field()
+  m_currentScope = Field()
+  m_unitGenerator = Field()
+  m_importer = Field()
+  m_logger = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_flags.GET
+  def _getM_flags(self) -> Flags:
+    """
+    Reads Qt's data member 'QQmlJSAotCompiler::Flags
+    QQmlJSAotCompiler::m_flags'.
+    """
+    #  reads the data member Flags QQmlJSAotCompiler::m_flags
+    return QQmlJSAotCompiler.Flags(self.uglySide.call(
+        'ritual_get_17QQmlJSAotCompiler7m_flags',
+    ))
+
+  @m_resourcePath.GET
+  def _getM_resourcePath(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSAotCompiler::m_resourcePath'.
+    """
+    #  reads the data member const QString QQmlJSAotCompiler::m_resourcePath
+    return self.uglySide.call(
+        'ritual_get_17QQmlJSAotCompiler14m_resourcePath',
+    )
+
+  @m_qmldirFiles.GET
+  def _getM_qmldirFiles(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlJSAotCompiler::m_qmldirFiles'.
+    """
+    #  reads the data member const QStringList
+    #      QQmlJSAotCompiler::m_qmldirFiles
+    address = self.uglySide.call(
+        'ritual_get_17QQmlJSAotCompiler13m_qmldirFiles',
+    )
+    return QStringList._cuteOwning(address)
+
+  @m_document.GET
+  def _getM_document(self) -> Optional[QmlIR.Document]:
+    """
+    Reads Qt's data member 'const QmlIR::Document *
+    QQmlJSAotCompiler::m_document'.
+    """
+    #  reads the data member const QmlIR::Document *
+    #      QQmlJSAotCompiler::m_document
+    address = self.uglySide.call(
+        'ritual_get_17QQmlJSAotCompiler10m_document',
+    )
+    return QmlIR.Document._cuteAt(address)
+
+  @m_currentObject.GET
+  def _getM_currentObject(self) -> Optional[QmlIR.Object]:
+    """
+    Reads Qt's data member 'const QmlIR::Object *
+    QQmlJSAotCompiler::m_currentObject'.
+    """
+    #  reads the data member const QmlIR::Object *
+    #      QQmlJSAotCompiler::m_currentObject
+    address = self.uglySide.call(
+        'ritual_get_17QQmlJSAotCompiler15m_currentObject',
+    )
+    return QmlIR.Object._cuteAt(address)
+
+  @m_currentScope.GET
+  def _getM_currentScope(self) -> Optional[QmlIR.Object]:
+    """
+    Reads Qt's data member 'const QmlIR::Object *
+    QQmlJSAotCompiler::m_currentScope'.
+    """
+    #  reads the data member const QmlIR::Object *
+    #      QQmlJSAotCompiler::m_currentScope
+    address = self.uglySide.call(
+        'ritual_get_17QQmlJSAotCompiler14m_currentScope',
+    )
+    return QmlIR.Object._cuteAt(address)
+
+  @m_unitGenerator.GET
+  def _getM_unitGenerator(self) -> Optional[QV4.Compiler.JSUnitGenerator]:
+    """
+    Reads Qt's data member 'const QV4::Compiler::JSUnitGenerator *
+    QQmlJSAotCompiler::m_unitGenerator'.
+    """
+    #  reads the data member const QV4::Compiler::JSUnitGenerator *
+    #      QQmlJSAotCompiler::m_unitGenerator
+    address = self.uglySide.call(
+        'ritual_get_17QQmlJSAotCompiler15m_unitGenerator',
+    )
+    return QV4.Compiler.JSUnitGenerator._cuteAt(address)
+
+  @m_importer.GET
+  def _getM_importer(self) -> Optional[QQmlJSImporter]:
+    """
+    Reads Qt's data member 'QQmlJSImporter * QQmlJSAotCompiler::m_importer'.
+    """
+    #  reads the data member QQmlJSImporter * QQmlJSAotCompiler::m_importer
+    address = self.uglySide.call(
+        'ritual_get_17QQmlJSAotCompiler10m_importer',
+    )
+    from . import QQmlJSImporter
+    return QQmlJSImporter._cuteAt(address)
+
+  @m_logger.GET
+  def _getM_logger(self) -> Optional[QQmlJSLogger]:
+    """
+    Reads Qt's data member 'QQmlJSLogger * QQmlJSAotCompiler::m_logger'.
+    """
+    #  reads the data member QQmlJSLogger * QQmlJSAotCompiler::m_logger
+    address = self.uglySide.call('ritual_get_17QQmlJSAotCompiler8m_logger')
+    from . import QQmlJSLogger
+    return QQmlJSLogger._cuteAt(address)
 
   def globalCode(self) -> QQmlJSAotFunction:
     """
@@ -236,6 +362,110 @@ class QQmlJSAotCompiler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_flags.SET
+  def _setM_flags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QQmlJSAotCompiler::Flags
+    QQmlJSAotCompiler::m_flags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJSAotCompiler.Flags):
+      raise TypeException('m_flags', value, QQmlJSAotCompiler.Flags)
+    #  writes the data member Flags QQmlJSAotCompiler::m_flags
+    self.uglySide.call('ritual_set_17QQmlJSAotCompiler7m_flags', value.value)
+
+  @m_document.SET
+  def _setM_document(self, value: QmlIR.Document) -> None:
+    """
+    Writes Qt's data member 'const QmlIR::Document *
+    QQmlJSAotCompiler::m_document'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QmlIR.Document, NoneType)):
+      raise TypeException('m_document', value, QmlIR.Document, NoneType)
+    #  writes the data member const QmlIR::Document *
+    #      QQmlJSAotCompiler::m_document
+    self.uglySide.call(
+        'ritual_set_17QQmlJSAotCompiler10m_document', self._addressOf(value),
+    )
+
+  @m_currentObject.SET
+  def _setM_currentObject(self, value: QmlIR.Object) -> None:
+    """
+    Writes Qt's data member 'const QmlIR::Object *
+    QQmlJSAotCompiler::m_currentObject'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QmlIR.Object, NoneType)):
+      raise TypeException('m_currentObject', value, QmlIR.Object, NoneType)
+    #  writes the data member const QmlIR::Object *
+    #      QQmlJSAotCompiler::m_currentObject
+    self.uglySide.call(
+        'ritual_set_17QQmlJSAotCompiler15m_currentObject',
+        self._addressOf(value),
+    )
+
+  @m_currentScope.SET
+  def _setM_currentScope(self, value: QmlIR.Object) -> None:
+    """
+    Writes Qt's data member 'const QmlIR::Object *
+    QQmlJSAotCompiler::m_currentScope'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QmlIR.Object, NoneType)):
+      raise TypeException('m_currentScope', value, QmlIR.Object, NoneType)
+    #  writes the data member const QmlIR::Object *
+    #      QQmlJSAotCompiler::m_currentScope
+    self.uglySide.call(
+        'ritual_set_17QQmlJSAotCompiler14m_currentScope',
+        self._addressOf(value),
+    )
+
+  @m_unitGenerator.SET
+  def _setM_unitGenerator(self, value: QV4.Compiler.JSUnitGenerator) -> None:
+    """
+    Writes Qt's data member 'const QV4::Compiler::JSUnitGenerator *
+    QQmlJSAotCompiler::m_unitGenerator'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Compiler.JSUnitGenerator, NoneType)):
+      raise TypeException(
+          'm_unitGenerator', value, QV4.Compiler.JSUnitGenerator, NoneType)
+    #  writes the data member const QV4::Compiler::JSUnitGenerator *
+    #      QQmlJSAotCompiler::m_unitGenerator
+    self.uglySide.call(
+        'ritual_set_17QQmlJSAotCompiler15m_unitGenerator',
+        self._addressOf(value),
+    )
+
+  @m_importer.SET
+  def _setM_importer(self, value: QQmlJSImporter) -> None:
+    """
+    Writes Qt's data member 'QQmlJSImporter * QQmlJSAotCompiler::m_importer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSImporter
+    if not isinstance(value, (QQmlJSImporter, NoneType)):
+      raise TypeException('m_importer', value, QQmlJSImporter, NoneType)
+    #  writes the data member QQmlJSImporter * QQmlJSAotCompiler::m_importer
+    self.uglySide.call(
+        'ritual_set_17QQmlJSAotCompiler10m_importer', self._addressOf(value),
+    )
+
+  @m_logger.SET
+  def _setM_logger(self, value: QQmlJSLogger) -> None:
+    """
+    Writes Qt's data member 'QQmlJSLogger * QQmlJSAotCompiler::m_logger'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSLogger
+    if not isinstance(value, (QQmlJSLogger, NoneType)):
+      raise TypeException('m_logger', value, QQmlJSLogger, NoneType)
+    #  writes the data member QQmlJSLogger * QQmlJSAotCompiler::m_logger
+    self.uglySide.call(
+        'ritual_set_17QQmlJSAotCompiler8m_logger', self._addressOf(value),
+    )
 
   @overload(WAIT['QmlIR.JSCodeGen'], WAIT['QmlIR.Document'])
   @overload(WAIT['QmlIR.JSCodeGen'], NoneType)

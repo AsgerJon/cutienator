@@ -90,3 +90,94 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9CacheData5clearEv(CacheData *self) {
   self->clear();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  CacheData::CacheData(const CacheData &other)
+extern "C" Q_DECL_EXPORT
+CacheData *ritual_ZN9CacheDataC1ERKS_(const CacheData *other) {
+  return new CacheData(*other);
+}
+
+//  reads the data member QAbstractItemModelReplicaImplementation *
+//      CacheData::replicaModel
+extern "C" Q_DECL_EXPORT
+QAbstractItemModelReplicaImplementation *ritual_get_9CacheData12replicaModel(
+    CacheData *self) {
+  return self->replicaModel;
+}
+
+//  writes the data member QAbstractItemModelReplicaImplementation *
+//      CacheData::replicaModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_9CacheData12replicaModel(
+    CacheData *self,
+    QAbstractItemModelReplicaImplementation *value) {
+  self->replicaModel = value;
+}
+
+//  reads the data member CacheData * CacheData::parent
+extern "C" Q_DECL_EXPORT
+CacheData *ritual_get_9CacheData6parent(CacheData *self) {
+  return self->parent;
+}
+
+//  writes the data member CacheData * CacheData::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_9CacheData6parent(CacheData *self, CacheData *value) {
+  self->parent = value;
+}
+
+//  reads the data member CachedRowEntry CacheData::cachedRowEntry
+extern "C" Q_DECL_EXPORT
+QList<CacheEntry> *ritual_get_9CacheData14cachedRowEntry(CacheData *self) {
+  return &self->cachedRowEntry;
+}
+
+//  writes the data member CachedRowEntry CacheData::cachedRowEntry
+extern "C" Q_DECL_EXPORT
+void ritual_set_9CacheData14cachedRowEntry(
+    CacheData *self,
+    const QList<CacheEntry> *value) {
+  self->cachedRowEntry = *value;
+}
+
+//  reads the data member bool CacheData::hasChildren
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9CacheData11hasChildren(CacheData *self) {
+  return self->hasChildren;
+}
+
+//  writes the data member bool CacheData::hasChildren
+extern "C" Q_DECL_EXPORT
+void ritual_set_9CacheData11hasChildren(CacheData *self, bool value) {
+  self->hasChildren = value;
+}
+
+//  reads the data member int CacheData::columnCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_9CacheData11columnCount(CacheData *self) {
+  return self->columnCount;
+}
+
+//  writes the data member int CacheData::columnCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_9CacheData11columnCount(CacheData *self, int value) {
+  self->columnCount = value;
+}
+
+//  reads the data member int CacheData::rowCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_9CacheData8rowCount(CacheData *self) {
+  return self->rowCount;
+}
+
+//  writes the data member int CacheData::rowCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_9CacheData8rowCount(CacheData *self, int value) {
+  self->rowCount = value;
+}

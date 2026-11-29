@@ -36,6 +36,42 @@
     ],
     "ritual_ZN21QSSGRenderTextureDataC1EN21QSSGRenderGraphObject4TypeE": [
       "address", "unsigned int"
+    ],
+    "ritual_get_21QSSGRenderTextureData15debugObjectName": [
+      "text", "address"
+    ],
+    "ritual_set_21QSSGRenderTextureData15debugObjectName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QSSGRenderTextureData13m_textureData": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRenderTextureData13m_textureData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRenderTextureData6m_size": ["address", "address"],
+    "ritual_set_21QSSGRenderTextureData6m_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRenderTextureData7m_depth": ["int", "address"],
+    "ritual_set_21QSSGRenderTextureData7m_depth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRenderTextureData20m_textureDataVersion": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QSSGRenderTextureData20m_textureDataVersion": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QSSGRenderTextureData8m_format": ["address", "address"],
+    "ritual_set_21QSSGRenderTextureData8m_format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRenderTextureData17m_hasTransparency": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSSGRenderTextureData17m_hasTransparency": [
+      "nothing", "address", "bool"
     ]
   }
 }

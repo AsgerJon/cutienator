@@ -106,3 +106,77 @@ QQmlType *ritual_ZNK21QQmlTypeModuleVersion4typeIPKN3QV46StringEEE8QQmlTypeT_(
     const QV4::String *name) {
   return new QQmlType(self->type<const QV4::String *>(name));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QQmlTypeModule * QQmlTypeModuleVersion::m_module
+extern "C" Q_DECL_EXPORT
+QQmlTypeModule *ritual_get_21QQmlTypeModuleVersion8m_module(
+    QQmlTypeModuleVersion *self) {
+  return self->m_module;
+}
+
+//  writes the data member QQmlTypeModule * QQmlTypeModuleVersion::m_module
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlTypeModuleVersion8m_module(
+    QQmlTypeModuleVersion *self,
+    QQmlTypeModule *value) {
+  self->m_module = value;
+}
+
+//  reads the data member quint8 QQmlTypeModuleVersion::m_minor
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_21QQmlTypeModuleVersion7m_minor(
+    QQmlTypeModuleVersion *self) {
+  return self->m_minor;
+}
+
+//  writes the data member quint8 QQmlTypeModuleVersion::m_minor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlTypeModuleVersion7m_minor(
+    QQmlTypeModuleVersion *self,
+    quint8 value) {
+  self->m_minor = value;
+}
+
+//  QList<QQmlTypeModuleVersion>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlTypeModuleVersion> *ritual_list_make_QQmlTypeModuleVersion() {
+  return new QList<QQmlTypeModuleVersion>();
+}
+
+//  void QList<QQmlTypeModuleVersion>::append(const QQmlTypeModuleVersion
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlTypeModuleVersion(
+    QList<QQmlTypeModuleVersion> *self,
+    const QQmlTypeModuleVersion *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlTypeModuleVersion>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlTypeModuleVersion(
+    const QList<QQmlTypeModuleVersion> *self) {
+  return self->size();
+}
+
+//  const QQmlTypeModuleVersion &QList<QQmlTypeModuleVersion>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQmlTypeModuleVersion *ritual_list_at_QQmlTypeModuleVersion(
+    const QList<QQmlTypeModuleVersion> *self,
+    long long index) {
+  return new QQmlTypeModuleVersion(self->at(index));
+}
+
+//  QList<QQmlTypeModuleVersion>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlTypeModuleVersion(
+    QList<QQmlTypeModuleVersion> *self) {
+  delete self;
+}

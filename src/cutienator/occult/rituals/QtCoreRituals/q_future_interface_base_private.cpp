@@ -308,3 +308,271 @@ void ritual_ZN27QFutureInterfaceBasePrivate8setStateEN20QFutureInterfaceBase5Sta
 
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+#include <QtCore/qelapsedtimer.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QFutureCallOutInterface *>
+//      QFutureInterfaceBasePrivate::outputConnections
+extern "C" Q_DECL_EXPORT
+QList<QFutureCallOutInterface *> *ritual_get_27QFutureInterfaceBasePrivate17outputConnections(
+    QFutureInterfaceBasePrivate *self) {
+  return &self->outputConnections;
+}
+
+//  writes the data member QList<QFutureCallOutInterface *>
+//      QFutureInterfaceBasePrivate::outputConnections
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate17outputConnections(
+    QFutureInterfaceBasePrivate *self,
+    const QList<QFutureCallOutInterface *> *value) {
+  self->outputConnections = *value;
+}
+
+//  reads the data member QElapsedTimer
+//      QFutureInterfaceBasePrivate::progressTime
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_27QFutureInterfaceBasePrivate12progressTime(
+    QFutureInterfaceBasePrivate *self) {
+  return &self->progressTime;
+}
+
+//  writes the data member QElapsedTimer
+//      QFutureInterfaceBasePrivate::progressTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate12progressTime(
+    QFutureInterfaceBasePrivate *self,
+    const QElapsedTimer *value) {
+  self->progressTime = *value;
+}
+
+//  reads the data member QRunnable * QFutureInterfaceBasePrivate::runnable
+extern "C" Q_DECL_EXPORT
+QRunnable *ritual_get_27QFutureInterfaceBasePrivate8runnable(
+    QFutureInterfaceBasePrivate *self) {
+  return self->runnable;
+}
+
+//  writes the data member QRunnable * QFutureInterfaceBasePrivate::runnable
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate8runnable(
+    QFutureInterfaceBasePrivate *self,
+    QRunnable *value) {
+  self->runnable = value;
+}
+
+//  reads the data member QThreadPool * QFutureInterfaceBasePrivate::m_pool
+extern "C" Q_DECL_EXPORT
+QThreadPool *ritual_get_27QFutureInterfaceBasePrivate6m_pool(
+    QFutureInterfaceBasePrivate *self) {
+  return self->m_pool;
+}
+
+//  writes the data member QThreadPool * QFutureInterfaceBasePrivate::m_pool
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate6m_pool(
+    QFutureInterfaceBasePrivate *self,
+    QThreadPool *value) {
+  self->m_pool = value;
+}
+
+//  reads the data member QFutureInterfaceBasePrivate *
+//      QFutureInterfaceBasePrivate::continuationData
+extern "C" Q_DECL_EXPORT
+QFutureInterfaceBasePrivate *ritual_get_27QFutureInterfaceBasePrivate16continuationData(
+    QFutureInterfaceBasePrivate *self) {
+  return self->continuationData;
+}
+
+//  writes the data member QFutureInterfaceBasePrivate *
+//      QFutureInterfaceBasePrivate::continuationData
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate16continuationData(
+    QFutureInterfaceBasePrivate *self,
+    QFutureInterfaceBasePrivate *value) {
+  self->continuationData = value;
+}
+
+//  reads the data member QFutureInterfaceBasePrivate *
+//      QFutureInterfaceBasePrivate::nonConcludedParent
+extern "C" Q_DECL_EXPORT
+QFutureInterfaceBasePrivate *ritual_get_27QFutureInterfaceBasePrivate18nonConcludedParent(
+    QFutureInterfaceBasePrivate *self) {
+  return self->nonConcludedParent;
+}
+
+//  writes the data member QFutureInterfaceBasePrivate *
+//      QFutureInterfaceBasePrivate::nonConcludedParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate18nonConcludedParent(
+    QFutureInterfaceBasePrivate *self,
+    QFutureInterfaceBasePrivate *value) {
+  self->nonConcludedParent = value;
+}
+
+//  reads the data member RefCount QFutureInterfaceBasePrivate::refCount
+extern "C" Q_DECL_EXPORT
+QFutureInterfaceBasePrivate::RefCount *ritual_get_27QFutureInterfaceBasePrivate8refCount(
+    QFutureInterfaceBasePrivate *self) {
+  return &self->refCount;
+}
+
+//  writes the data member RefCount QFutureInterfaceBasePrivate::refCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate8refCount(
+    QFutureInterfaceBasePrivate *self,
+    const QFutureInterfaceBasePrivate::RefCount *value) {
+  self->refCount = *value;
+}
+
+//  reads the data member QAtomicInt QFutureInterfaceBasePrivate::state
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_27QFutureInterfaceBasePrivate5state(
+    QFutureInterfaceBasePrivate *self) {
+  return &self->state;
+}
+
+//  writes the data member QAtomicInt QFutureInterfaceBasePrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate5state(
+    QFutureInterfaceBasePrivate *self,
+    const QAtomicInt *value) {
+  self->state = *value;
+}
+
+//  reads the data member int QFutureInterfaceBasePrivate::m_progressValue
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QFutureInterfaceBasePrivate15m_progressValue(
+    QFutureInterfaceBasePrivate *self) {
+  return self->m_progressValue;
+}
+
+//  writes the data member int QFutureInterfaceBasePrivate::m_progressValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate15m_progressValue(
+    QFutureInterfaceBasePrivate *self,
+    int value) {
+  self->m_progressValue = value;
+}
+
+//  reads the data member int
+//      QFutureInterfaceBasePrivate::m_expectedResultCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QFutureInterfaceBasePrivate21m_expectedResultCount(
+    QFutureInterfaceBasePrivate *self) {
+  return self->m_expectedResultCount;
+}
+
+//  writes the data member int
+//      QFutureInterfaceBasePrivate::m_expectedResultCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate21m_expectedResultCount(
+    QFutureInterfaceBasePrivate *self,
+    int value) {
+  self->m_expectedResultCount = value;
+}
+
+//  reads the data member bool QFutureInterfaceBasePrivate::launchAsync
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QFutureInterfaceBasePrivate11launchAsync(
+    QFutureInterfaceBasePrivate *self) {
+  return self->launchAsync;
+}
+
+//  writes the data member bool QFutureInterfaceBasePrivate::launchAsync
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate11launchAsync(
+    QFutureInterfaceBasePrivate *self,
+    bool value) {
+  self->launchAsync = value;
+}
+
+//  reads the data member bool QFutureInterfaceBasePrivate::isValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QFutureInterfaceBasePrivate7isValid(
+    QFutureInterfaceBasePrivate *self) {
+  return self->isValid;
+}
+
+//  writes the data member bool QFutureInterfaceBasePrivate::isValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate7isValid(
+    QFutureInterfaceBasePrivate *self,
+    bool value) {
+  self->isValid = value;
+}
+
+//  reads the data member bool QFutureInterfaceBasePrivate::hasException
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QFutureInterfaceBasePrivate12hasException(
+    QFutureInterfaceBasePrivate *self) {
+  return self->hasException;
+}
+
+//  writes the data member bool QFutureInterfaceBasePrivate::hasException
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate12hasException(
+    QFutureInterfaceBasePrivate *self,
+    bool value) {
+  self->hasException = value;
+}
+
+//  reads the data member bool
+//      QFutureInterfaceBasePrivate::addResultsIfCanceled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QFutureInterfaceBasePrivate20addResultsIfCanceled(
+    QFutureInterfaceBasePrivate *self) {
+  return self->addResultsIfCanceled;
+}
+
+//  writes the data member bool
+//      QFutureInterfaceBasePrivate::addResultsIfCanceled
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate20addResultsIfCanceled(
+    QFutureInterfaceBasePrivate *self,
+    bool value) {
+  self->addResultsIfCanceled = value;
+}
+
+//  reads the data member bool
+//      QFutureInterfaceBasePrivate::continuationExecuted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QFutureInterfaceBasePrivate20continuationExecuted(
+    QFutureInterfaceBasePrivate *self) {
+  return self->continuationExecuted;
+}
+
+//  writes the data member bool
+//      QFutureInterfaceBasePrivate::continuationExecuted
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate20continuationExecuted(
+    QFutureInterfaceBasePrivate *self,
+    bool value) {
+  self->continuationExecuted = value;
+}
+
+//  reads the data member QFutureInterfaceBase::ContinuationType
+//      QFutureInterfaceBasePrivate::continuationType
+extern "C" Q_DECL_EXPORT
+QFutureInterfaceBase::ContinuationType ritual_get_27QFutureInterfaceBasePrivate16continuationType(
+    QFutureInterfaceBasePrivate *self) {
+  return self->continuationType;
+}
+
+//  writes the data member QFutureInterfaceBase::ContinuationType
+//      QFutureInterfaceBasePrivate::continuationType
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate16continuationType(
+    QFutureInterfaceBasePrivate *self,
+    QFutureInterfaceBase::ContinuationType value) {
+  self->continuationType = value;
+}
+
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

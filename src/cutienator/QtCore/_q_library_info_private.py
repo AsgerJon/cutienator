@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,9 +53,8 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QLibraryInfoPrivate that has a ritual and that
   Python can call so far, 10 names in all: 'configuration',
   'setQtconfManualPath', 'expandEnvVariables', 'reload', 'locationInfo',
-  'path', 'paths', 'qtConfPaths', 'appPaths', 'qtPaths'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'path', 'paths', 'qtConfPaths', 'appPaths', 'qtPaths'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,9 +93,11 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QLibraryInfoPrivate::LocationInfo yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QLibraryInfoPrivate::LocationInfo yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QLibraryInfoPrivate::LocationInfo that Python can read are attributes, 3
+    in all: 'key', 'defaultValue', 'fallbackKey'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -139,6 +143,15 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QLibraryInfoPrivate::LocationInfo, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    key = Field()
+    defaultValue = Field()
+    fallbackKey = Field()
 
     #  Virtual Variables
 
@@ -146,9 +159,91 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @key.GET
+    def _getKey(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QLibraryInfoPrivate::LocationInfo::key'.
+      """
+      #  reads the data member QString QLibraryInfoPrivate::LocationInfo::key
+      return self.uglySide.call(
+          'ritual_get_19QLibraryInfoPrivate12LocationInfo3key',
+      )
+
+    @defaultValue.GET
+    def _getDefaultValue(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QLibraryInfoPrivate::LocationInfo::defaultValue'.
+      """
+      #  reads the data member QString
+      #      QLibraryInfoPrivate::LocationInfo::defaultValue
+      return self.uglySide.call(
+          'ritual_get_19QLibraryInfoPrivate12LocationInfo12defaultValue',
+      )
+
+    @fallbackKey.GET
+    def _getFallbackKey(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QLibraryInfoPrivate::LocationInfo::fallbackKey'.
+      """
+      #  reads the data member QString
+      #      QLibraryInfoPrivate::LocationInfo::fallbackKey
+      return self.uglySide.call(
+          'ritual_get_19QLibraryInfoPrivate12LocationInfo11fallbackKey',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @key.SET
+    def _setKey(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QLibraryInfoPrivate::LocationInfo::key'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('key', value, str)
+      #  writes the data member QString
+      #      QLibraryInfoPrivate::LocationInfo::key
+      self.uglySide.call(
+          'ritual_set_19QLibraryInfoPrivate12LocationInfo3key', value,
+      )
+
+    @defaultValue.SET
+    def _setDefaultValue(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QLibraryInfoPrivate::LocationInfo::defaultValue'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('defaultValue', value, str)
+      #  writes the data member QString
+      #      QLibraryInfoPrivate::LocationInfo::defaultValue
+      self.uglySide.call(
+          'ritual_set_19QLibraryInfoPrivate12LocationInfo12defaultValue',
+          value,
+      )
+
+    @fallbackKey.SET
+    def _setFallbackKey(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QLibraryInfoPrivate::LocationInfo::fallbackKey'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('fallbackKey', value, str)
+      #  writes the data member QString
+      #      QLibraryInfoPrivate::LocationInfo::fallbackKey
+      self.uglySide.call(
+          'ritual_set_19QLibraryInfoPrivate12LocationInfo11fallbackKey',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,9 +253,63 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> LocationInfo:
+      """
+      Gives a new QLibraryInfoPrivate::LocationInfo made by Qt's copy
+      constructor: a C++ QLibraryInfoPrivate::LocationInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QLibraryInfoPrivate.LocationInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> LocationInfo:
+      """As '__copy__': C++ copies a QLibraryInfoPrivate::LocationInfo whole."""
+      return QLibraryInfoPrivate.LocationInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLibraryInfoPrivate::LocationInfo::LocationInfo()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlibraryinfoprivate-locationinfo.html
+      """
+      #  QLibraryInfoPrivate::LocationInfo::LocationInfo()
+      self._noteCreation(
+          QLibraryInfoPrivate.LocationInfo, lambda: Rituals.call(
+              'ritual_ZN19QLibraryInfoPrivate12LocationInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QLibraryInfoPrivate.LocationInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLibraryInfoPrivate::LocationInfo::LocationInfo(const
+      QLibraryInfoPrivate::LocationInfo &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlibraryinfoprivate-locationinfo.html
+
+      Parameters
+      ----------
+
+      other : QLibraryInfoPrivate.LocationInfo
+        Passed on as a value: Qt reads the C++
+        QLibraryInfoPrivate::LocationInfo, which stays Python's own.
+      """
+      #  QLibraryInfoPrivate::LocationInfo::LocationInfo(const
+      #      QLibraryInfoPrivate::LocationInfo &other)
+      self._noteCreation(
+          QLibraryInfoPrivate.LocationInfo, lambda: Rituals.call(
+              'ritual_ZN19QLibraryInfoPrivate12LocationInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,9 +632,59 @@ class QLibraryInfoPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLibraryInfoPrivate:
+    """
+    Gives a new QLibraryInfoPrivate made by Qt's copy constructor: a C++
+    QLibraryInfoPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLibraryInfoPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QLibraryInfoPrivate:
+    """As '__copy__': C++ copies a QLibraryInfoPrivate whole."""
+    return QLibraryInfoPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QLibraryInfoPrivate::QLibraryInfoPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlibraryinfoprivate.html#QLibraryInfoPrivate
+    """
+    #  QLibraryInfoPrivate::QLibraryInfoPrivate()
+    self._noteCreation(QLibraryInfoPrivate, lambda: Rituals.call(
+        'ritual_ZN19QLibraryInfoPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLibraryInfoPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QLibraryInfoPrivate::QLibraryInfoPrivate(const QLibraryInfoPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlibraryinfoprivate.html#QLibraryInfoPrivate
+
+    Parameters
+    ----------
+
+    other : QLibraryInfoPrivate
+      Passed on as a value: Qt reads the C++ QLibraryInfoPrivate, which stays
+      Python's own.
+    """
+    #  QLibraryInfoPrivate::QLibraryInfoPrivate(const QLibraryInfoPrivate
+    #      &other)
+    self._noteCreation(QLibraryInfoPrivate, lambda: Rituals.call(
+        'ritual_ZN19QLibraryInfoPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

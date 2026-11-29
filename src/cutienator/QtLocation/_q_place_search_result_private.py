@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QSharedData
@@ -46,7 +48,9 @@ class QPlaceSearchResultPrivate(QSharedData):
 
   Every function of Qt's QPlaceSearchResultPrivate that has a ritual and that
   Python can call so far, 3 names in all: 'compare', 'clone', 'type'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPlaceSearchResultPrivate that Python can read are attributes, 2 in all:
+  'title', 'icon'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -133,12 +137,42 @@ class QPlaceSearchResultPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceSearchResultPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  title = Field()
+  icon = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @title.GET
+  def _getTitle(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlaceSearchResultPrivate::title'.
+    """
+    #  reads the data member QString QPlaceSearchResultPrivate::title
+    return self.uglySide.call('ritual_get_25QPlaceSearchResultPrivate5title')
+
+  @icon.GET
+  def _getIcon(self) -> QPlaceIcon:
+    """
+    Reads Qt's data member 'QPlaceIcon QPlaceSearchResultPrivate::icon' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPlaceSearchResultPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPlaceIcon QPlaceSearchResultPrivate::icon
+    address = self.uglySide.call(
+        'ritual_get_25QPlaceSearchResultPrivate4icon',
+    )
+    from . import QPlaceIcon
+    return QPlaceIcon._cuteInside(address, self)
 
   @overload(THIS)
   @overload(NoneType)
@@ -213,6 +247,31 @@ class QPlaceSearchResultPrivate(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @title.SET
+  def _setTitle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlaceSearchResultPrivate::title'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('title', value, str)
+    #  writes the data member QString QPlaceSearchResultPrivate::title
+    self.uglySide.call('ritual_set_25QPlaceSearchResultPrivate5title', value)
+
+  @icon.SET
+  def _setIcon(self, value: QPlaceIcon) -> None:
+    """
+    Writes Qt's data member 'QPlaceIcon QPlaceSearchResultPrivate::icon'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPlaceIcon
+    if not isinstance(value, QPlaceIcon):
+      raise TypeException('icon', value, QPlaceIcon)
+    #  writes the data member QPlaceIcon QPlaceSearchResultPrivate::icon
+    self.uglySide.call(
+        'ritual_set_25QPlaceSearchResultPrivate4icon', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,6 +279,18 @@ class QPlaceSearchResultPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPlaceSearchResultPrivate:
+    """
+    Gives a new QPlaceSearchResultPrivate made by Qt's copy constructor: a
+    C++ QPlaceSearchResultPrivate of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QPlaceSearchResultPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceSearchResultPrivate:
+    """As '__copy__': C++ copies a QPlaceSearchResultPrivate whole."""
+    return QPlaceSearchResultPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,6 +309,29 @@ class QPlaceSearchResultPrivate(QSharedData):
     #  QPlaceSearchResultPrivate::QPlaceSearchResultPrivate()
     self._noteCreation(QPlaceSearchResultPrivate, lambda: Rituals.call(
         'ritual_ZN25QPlaceSearchResultPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaceSearchResultPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceSearchResultPrivate::QPlaceSearchResultPrivate(const
+    QPlaceSearchResultPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplacesearchresultprivate.html
+
+    Parameters
+    ----------
+
+    other : QPlaceSearchResultPrivate
+      Passed on as a value: Qt reads the C++ QPlaceSearchResultPrivate, which
+      stays Python's own.
+    """
+    #  QPlaceSearchResultPrivate::QPlaceSearchResultPrivate(const
+    #      QPlaceSearchResultPrivate &other)
+    self._noteCreation(QPlaceSearchResultPrivate, lambda: Rituals.call(
+        'ritual_ZN25QPlaceSearchResultPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

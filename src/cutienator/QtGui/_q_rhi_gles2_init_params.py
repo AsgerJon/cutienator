@@ -10,7 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -25,6 +28,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QSurfaceFormat = WAIT['QSurfaceFormat']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QRhiGles2InitParams(QRhiInitParams):
@@ -44,7 +51,10 @@ class QRhiGles2InitParams(QRhiInitParams):
 
   Every function of Qt's QRhiGles2InitParams that has a ritual and that
   Python can call so far, 1 name in all: 'newFallbackSurface'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QRhiGles2InitParams that Python can read are attributes, 4 in all:
+  'format', 'fallbackSurface', 'window', 'shareContext'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,6 +135,15 @@ class QRhiGles2InitParams(QRhiInitParams):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiGles2InitParams, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  format = Field()
+  fallbackSurface = Field()
+  window = Field()
+  shareContext = Field()
 
   #  Virtual Variables
 
@@ -132,9 +151,119 @@ class QRhiGles2InitParams(QRhiInitParams):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @format.GET
+  def _getFormat(self) -> QSurfaceFormat:
+    """
+    Reads Qt's data member 'QSurfaceFormat QRhiGles2InitParams::format' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRhiGles2InitParams. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSurfaceFormat QRhiGles2InitParams::format
+    address = self.uglySide.call('ritual_get_19QRhiGles2InitParams6format')
+    from . import QSurfaceFormat
+    return QSurfaceFormat._cuteInside(address, self)
+
+  @fallbackSurface.GET
+  def _getFallbackSurface(self) -> Optional[QSurface]:
+    """
+    Reads Qt's data member 'QSurface * QRhiGles2InitParams::fallbackSurface'.
+    """
+    #  reads the data member QSurface * QRhiGles2InitParams::fallbackSurface
+    address = self.uglySide.call(
+        'ritual_get_19QRhiGles2InitParams15fallbackSurface',
+    )
+    from . import QSurface
+    return QSurface._cuteAt(address)
+
+  @window.GET
+  def _getWindow(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow * QRhiGles2InitParams::window'.
+    """
+    #  reads the data member QWindow * QRhiGles2InitParams::window
+    address = self.uglySide.call('ritual_get_19QRhiGles2InitParams6window')
+    from . import QWindow
+    return QWindow._cuteAt(address)
+
+  @shareContext.GET
+  def _getShareContext(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext *
+    QRhiGles2InitParams::shareContext'.
+    """
+    #  reads the data member QOpenGLContext *
+    #      QRhiGles2InitParams::shareContext
+    address = self.uglySide.call(
+        'ritual_get_19QRhiGles2InitParams12shareContext',
+    )
+    from . import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @format.SET
+  def _setFormat(self, value: QSurfaceFormat) -> None:
+    """
+    Writes Qt's data member 'QSurfaceFormat QRhiGles2InitParams::format'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSurfaceFormat
+    if not isinstance(value, QSurfaceFormat):
+      raise TypeException('format', value, QSurfaceFormat)
+    #  writes the data member QSurfaceFormat QRhiGles2InitParams::format
+    self.uglySide.call(
+        'ritual_set_19QRhiGles2InitParams6format', self._valueOf(value),
+    )
+
+  @fallbackSurface.SET
+  def _setFallbackSurface(self, value: QSurface) -> None:
+    """
+    Writes Qt's data member 'QSurface *
+    QRhiGles2InitParams::fallbackSurface'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSurface
+    if not isinstance(value, (QSurface, NoneType)):
+      raise TypeException('fallbackSurface', value, QSurface, NoneType)
+    #  writes the data member QSurface * QRhiGles2InitParams::fallbackSurface
+    self.uglySide.call(
+        'ritual_set_19QRhiGles2InitParams15fallbackSurface',
+        self._addressOf(value, 'QSurface'),
+    )
+
+  @window.SET
+  def _setWindow(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow * QRhiGles2InitParams::window'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWindow
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('window', value, QWindow, NoneType)
+    #  writes the data member QWindow * QRhiGles2InitParams::window
+    self.uglySide.call(
+        'ritual_set_19QRhiGles2InitParams6window', self._addressOf(value),
+    )
+
+  @shareContext.SET
+  def _setShareContext(self, value: QOpenGLContext) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContext *
+    QRhiGles2InitParams::shareContext'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QOpenGLContext
+    if not isinstance(value, (QOpenGLContext, NoneType)):
+      raise TypeException('shareContext', value, QOpenGLContext, NoneType)
+    #  writes the data member QOpenGLContext *
+    #      QRhiGles2InitParams::shareContext
+    self.uglySide.call(
+        'ritual_set_19QRhiGles2InitParams12shareContext',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +272,18 @@ class QRhiGles2InitParams(QRhiInitParams):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRhiGles2InitParams:
+    """
+    Gives a new QRhiGles2InitParams made by Qt's copy constructor: a C++
+    QRhiGles2InitParams of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRhiGles2InitParams(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiGles2InitParams:
+    """As '__copy__': C++ copies a QRhiGles2InitParams whole."""
+    return QRhiGles2InitParams(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,6 +302,29 @@ class QRhiGles2InitParams(QRhiInitParams):
     #  QRhiGles2InitParams::QRhiGles2InitParams()
     self._noteCreation(QRhiGles2InitParams, lambda: Rituals.call(
         'ritual_ZN19QRhiGles2InitParamsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiGles2InitParams) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiGles2InitParams::QRhiGles2InitParams(const QRhiGles2InitParams
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhigles2initparams.html#QRhiGles2InitParams
+
+    Parameters
+    ----------
+
+    other : QRhiGles2InitParams
+      Passed on as a value: Qt reads the C++ QRhiGles2InitParams, which stays
+      Python's own.
+    """
+    #  QRhiGles2InitParams::QRhiGles2InitParams(const QRhiGles2InitParams
+    #      &other)
+    self._noteCreation(QRhiGles2InitParams, lambda: Rituals.call(
+        'ritual_ZN19QRhiGles2InitParamsC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

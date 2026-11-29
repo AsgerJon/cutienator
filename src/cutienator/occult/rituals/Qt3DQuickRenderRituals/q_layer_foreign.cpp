@@ -18,3 +18,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QLayerForeignD1Ev(QLayerForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLayerForeign::QLayerForeign()
+extern "C" Q_DECL_EXPORT
+QLayerForeign *ritual_ZN13QLayerForeignC1Ev() {
+  return new QLayerForeign();
+}
+
+//  QLayerForeign::QLayerForeign(const QLayerForeign &other)
+extern "C" Q_DECL_EXPORT
+QLayerForeign *ritual_ZN13QLayerForeignC1ERKS_(const QLayerForeign *other) {
+  return new QLayerForeign(*other);
+}

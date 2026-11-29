@@ -49,6 +49,16 @@
     "ritual_own_ZNK8QSvgText4typeEv": ["int", "address"],
     "ritual_own_ZNK8QSvgText18separateFillStrokeEPK8QPainterRK15QSvgExtraStates": [
       "bool", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_8QSvgText7m_coord": ["address", "address"],
+    "ritual_set_8QSvgText7m_coord": ["nothing", "address", "address"],
+    "ritual_get_8QSvgText6m_size": ["address", "address"],
+    "ritual_set_8QSvgText6m_size": ["nothing", "address", "address"],
+    "ritual_get_8QSvgText8m_tspans": ["address", "address"],
+    "ritual_set_8QSvgText8m_tspans": ["nothing", "address", "address"],
+    "ritual_get_8QSvgText6m_type": ["int", "address"],
+    "ritual_set_8QSvgText6m_type": ["nothing", "address", "int"],
+    "ritual_get_8QSvgText6m_mode": ["int", "address"],
+    "ritual_set_8QSvgText6m_mode": ["nothing", "address", "int"]
   }
 }

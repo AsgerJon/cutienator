@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -37,7 +39,9 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's SymbolsResolver that has a ritual and that Python
   can call so far, 2 names in all: 'isLazyLoadEnabled', 'isLoaded'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  SymbolsResolver that Python can read are attributes, 1 in all:
+  'm_libLoggingName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +102,29 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's SymbolsResolver, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_libLoggingName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_libLoggingName.GET
+  def _getM_libLoggingName(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char * SymbolsResolver::m_libLoggingName'.
+    """
+    #  reads the data member const char * SymbolsResolver::m_libLoggingName
+    chars = self.uglySide.call(
+        'ritual_get_15SymbolsResolver16m_libLoggingName',
+    )
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def isLoaded(self) -> bool:
     """
@@ -117,6 +138,20 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_libLoggingName.SET
+  def _setM_libLoggingName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char * SymbolsResolver::m_libLoggingName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_libLoggingName', value, str)
+    #  writes the data member const char * SymbolsResolver::m_libLoggingName
+    self.uglySide.call(
+        'ritual_set_15SymbolsResolver16m_libLoggingName',
+        self._bytesOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

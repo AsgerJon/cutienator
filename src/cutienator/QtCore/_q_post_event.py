@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,8 +50,10 @@ class QPostEvent(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QPostEvent yet. It can be made from Python, in 2 ways;
-  see '__init__'.
+  No function of Qt's QPostEvent yet. It can be made from Python, in 3 ways;
+  see '__init__'. The data members of Qt's QPostEvent that Python can read
+  are attributes, 3 in all: 'receiver', 'event', 'priority'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +95,14 @@ class QPostEvent(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPostEvent, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  receiver = Field()
+  event = Field()
+  priority = Field()
 
   #  Virtual Variables
 
@@ -97,9 +110,77 @@ class QPostEvent(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @receiver.GET
+  def _getReceiver(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QPostEvent::receiver'.
+    """
+    #  reads the data member QObject * QPostEvent::receiver
+    address = self.uglySide.call('ritual_get_10QPostEvent8receiver')
+    from . import QObject
+    return QObject._cuteAt(address)
+
+  @event.GET
+  def _getEvent(self) -> Optional[QEvent]:
+    """
+    Reads Qt's data member 'QEvent * QPostEvent::event'.
+    """
+    #  reads the data member QEvent * QPostEvent::event
+    address = self.uglySide.call('ritual_get_10QPostEvent5event')
+    from . import QEvent
+    return QEvent._cuteAt(address)
+
+  @priority.GET
+  def _getPriority(self) -> int:
+    """
+    Reads Qt's data member 'int QPostEvent::priority'.
+    """
+    #  reads the data member int QPostEvent::priority
+    return self.uglySide.call('ritual_get_10QPostEvent8priority')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @receiver.SET
+  def _setReceiver(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QPostEvent::receiver'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('receiver', value, QObject, NoneType)
+    #  writes the data member QObject * QPostEvent::receiver
+    self.uglySide.call(
+        'ritual_set_10QPostEvent8receiver',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @event.SET
+  def _setEvent(self, value: QEvent) -> None:
+    """
+    Writes Qt's data member 'QEvent * QPostEvent::event'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QEvent
+    if not isinstance(value, (QEvent, NoneType)):
+      raise TypeException('event', value, QEvent, NoneType)
+    #  writes the data member QEvent * QPostEvent::event
+    self.uglySide.call(
+        'ritual_set_10QPostEvent5event', self._addressOf(value),
+    )
+
+  @priority.SET
+  def _setPriority(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPostEvent::priority'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('priority', value, int)
+    #  writes the data member int QPostEvent::priority
+    self.uglySide.call('ritual_set_10QPostEvent8priority', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +189,17 @@ class QPostEvent(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPostEvent:
+    """
+    Gives a new QPostEvent made by Qt's copy constructor: a C++ QPostEvent of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QPostEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QPostEvent:
+    """As '__copy__': C++ copies a QPostEvent whole."""
+    return QPostEvent(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,6 +252,26 @@ class QPostEvent(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPostEvent, lambda: Rituals.call(
         'ritual_ZN10QPostEventC1EP7QObjectP6QEventi',
         self._addressOf(r, 'QObject'), self._addressOf(e), p,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPostEvent) -> None:
+    """
+    Notes what was given, for Qt's 'QPostEvent::QPostEvent(const QPostEvent
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpostevent.html#QPostEvent
+
+    Parameters
+    ----------
+
+    other : QPostEvent
+      Passed on as a value: Qt reads the C++ QPostEvent, which stays Python's
+      own.
+    """
+    #  QPostEvent::QPostEvent(const QPostEvent &other)
+    self._noteCreation(QPostEvent, lambda: Rituals.call(
+        'ritual_ZN10QPostEventC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

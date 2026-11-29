@@ -1139,3 +1139,92 @@ bool ritual_take_qdesigner_internal_RichTextEditorDialog(
     void *call) {
   return static_cast<Cuteqdesigner_internal_RichTextEditorDialog *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTextEdit *
+//      qdesigner_internal::RichTextEditorDialog::m_text_edit
+extern "C" Q_DECL_EXPORT
+QTextEdit *ritual_get_18qdesigner_internal20RichTextEditorDialog11m_text_edit(
+    qdesigner_internal::RichTextEditorDialog *self) {
+  return self->m_text_edit;
+}
+
+//  writes the data member QTextEdit *
+//      qdesigner_internal::RichTextEditorDialog::m_text_edit
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20RichTextEditorDialog11m_text_edit(
+    qdesigner_internal::RichTextEditorDialog *self,
+    QTextEdit *value) {
+  self->m_text_edit = value;
+}
+
+//  reads the data member QTabWidget *
+//      qdesigner_internal::RichTextEditorDialog::m_tab_widget
+extern "C" Q_DECL_EXPORT
+QTabWidget *ritual_get_18qdesigner_internal20RichTextEditorDialog12m_tab_widget(
+    qdesigner_internal::RichTextEditorDialog *self) {
+  return self->m_tab_widget;
+}
+
+//  writes the data member QTabWidget *
+//      qdesigner_internal::RichTextEditorDialog::m_tab_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20RichTextEditorDialog12m_tab_widget(
+    qdesigner_internal::RichTextEditorDialog *self,
+    QTabWidget *value) {
+  self->m_tab_widget = value;
+}
+
+//  reads the data member State
+//      qdesigner_internal::RichTextEditorDialog::m_state
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::RichTextEditorDialog::State ritual_get_18qdesigner_internal20RichTextEditorDialog7m_state(
+    qdesigner_internal::RichTextEditorDialog *self) {
+  return self->m_state;
+}
+
+//  writes the data member State
+//      qdesigner_internal::RichTextEditorDialog::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20RichTextEditorDialog7m_state(
+    qdesigner_internal::RichTextEditorDialog *self,
+    qdesigner_internal::RichTextEditorDialog::State value) {
+  self->m_state = value;
+}
+
+//  reads the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::RichTextEditorDialog::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal20RichTextEditorDialog6m_core(
+    qdesigner_internal::RichTextEditorDialog *self) {
+  return self->m_core;
+}
+
+//  writes the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::RichTextEditorDialog::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20RichTextEditorDialog6m_core(
+    qdesigner_internal::RichTextEditorDialog *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = value;
+}
+
+//  reads the data member int
+//      qdesigner_internal::RichTextEditorDialog::m_initialTab
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal20RichTextEditorDialog12m_initialTab(
+    qdesigner_internal::RichTextEditorDialog *self) {
+  return self->m_initialTab;
+}
+
+//  writes the data member int
+//      qdesigner_internal::RichTextEditorDialog::m_initialTab
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20RichTextEditorDialog12m_initialTab(
+    qdesigner_internal::RichTextEditorDialog *self,
+    int value) {
+  self->m_initialTab = value;
+}

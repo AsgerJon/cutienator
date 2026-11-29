@@ -389,3 +389,258 @@ void ritual_drop_QQmlJSLogger__QList_QQmlJS_LoggerCategory(
     QList<QQmlJS::LoggerCategory> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QQmlJSLogger::m_filePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QQmlJSLogger10m_filePath(QQmlJSLogger *self) {
+  return new QString(self->m_filePath);
+}
+
+//  writes the data member QString QQmlJSLogger::m_filePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger10m_filePath(
+    QQmlJSLogger *self,
+    const QString *value) {
+  self->m_filePath = *value;
+}
+
+//  reads the data member QString QQmlJSLogger::m_code
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QQmlJSLogger6m_code(QQmlJSLogger *self) {
+  return new QString(self->m_code);
+}
+
+//  writes the data member QString QQmlJSLogger::m_code
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger6m_code(
+    QQmlJSLogger *self,
+    const QString *value) {
+  self->m_code = *value;
+}
+
+//  reads the data member QList<Message> QQmlJSLogger::m_pendingMessages
+extern "C" Q_DECL_EXPORT
+QList<Message> *ritual_get_12QQmlJSLogger17m_pendingMessages(
+    QQmlJSLogger *self) {
+  return &self->m_pendingMessages;
+}
+
+//  writes the data member QList<Message> QQmlJSLogger::m_pendingMessages
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger17m_pendingMessages(
+    QQmlJSLogger *self,
+    const QList<Message> *value) {
+  self->m_pendingMessages = *value;
+}
+
+//  reads the data member QList<Message>
+//      QQmlJSLogger::m_currentFunctionMessages
+extern "C" Q_DECL_EXPORT
+QList<Message> *ritual_get_12QQmlJSLogger25m_currentFunctionMessages(
+    QQmlJSLogger *self) {
+  return &self->m_currentFunctionMessages;
+}
+
+//  writes the data member QList<Message>
+//      QQmlJSLogger::m_currentFunctionMessages
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger25m_currentFunctionMessages(
+    QQmlJSLogger *self,
+    const QList<Message> *value) {
+  self->m_currentFunctionMessages = *value;
+}
+
+//  reads the data member QList<Message> QQmlJSLogger::m_archivedMessages
+extern "C" Q_DECL_EXPORT
+QList<Message> *ritual_get_12QQmlJSLogger18m_archivedMessages(
+    QQmlJSLogger *self) {
+  return &self->m_archivedMessages;
+}
+
+//  writes the data member QList<Message> QQmlJSLogger::m_archivedMessages
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger18m_archivedMessages(
+    QQmlJSLogger *self,
+    const QList<Message> *value) {
+  self->m_archivedMessages = *value;
+}
+
+//  reads the data member QString QQmlJSLogger::m_compileErrorPrefix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QQmlJSLogger20m_compileErrorPrefix(
+    QQmlJSLogger *self) {
+  return new QString(self->m_compileErrorPrefix);
+}
+
+//  writes the data member QString QQmlJSLogger::m_compileErrorPrefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger20m_compileErrorPrefix(
+    QQmlJSLogger *self,
+    const QString *value) {
+  self->m_compileErrorPrefix = *value;
+}
+
+//  reads the data member QString QQmlJSLogger::m_compileSkipPrefix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QQmlJSLogger19m_compileSkipPrefix(QQmlJSLogger *self) {
+  return new QString(self->m_compileSkipPrefix);
+}
+
+//  writes the data member QString QQmlJSLogger::m_compileSkipPrefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger19m_compileSkipPrefix(
+    QQmlJSLogger *self,
+    const QString *value) {
+  self->m_compileSkipPrefix = *value;
+}
+
+//  reads the data member qsizetype QQmlJSLogger::m_numWarnings
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_12QQmlJSLogger13m_numWarnings(QQmlJSLogger *self) {
+  return self->m_numWarnings;
+}
+
+//  writes the data member qsizetype QQmlJSLogger::m_numWarnings
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger13m_numWarnings(
+    QQmlJSLogger *self,
+    qsizetype value) {
+  self->m_numWarnings = value;
+}
+
+//  reads the data member qsizetype QQmlJSLogger::m_numErrors
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_12QQmlJSLogger11m_numErrors(QQmlJSLogger *self) {
+  return self->m_numErrors;
+}
+
+//  writes the data member qsizetype QQmlJSLogger::m_numErrors
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger11m_numErrors(
+    QQmlJSLogger *self,
+    qsizetype value) {
+  self->m_numErrors = value;
+}
+
+//  reads the data member bool QQmlJSLogger::m_inTransaction
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlJSLogger15m_inTransaction(QQmlJSLogger *self) {
+  return self->m_inTransaction;
+}
+
+//  writes the data member bool QQmlJSLogger::m_inTransaction
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger15m_inTransaction(
+    QQmlJSLogger *self,
+    bool value) {
+  self->m_inTransaction = value;
+}
+
+//  reads the data member bool QQmlJSLogger::m_hasCompileError
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlJSLogger17m_hasCompileError(QQmlJSLogger *self) {
+  return self->m_hasCompileError;
+}
+
+//  writes the data member bool QQmlJSLogger::m_hasCompileError
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger17m_hasCompileError(
+    QQmlJSLogger *self,
+    bool value) {
+  self->m_hasCompileError = value;
+}
+
+//  reads the data member bool QQmlJSLogger::m_hasPendingCompileError
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlJSLogger24m_hasPendingCompileError(
+    QQmlJSLogger *self) {
+  return self->m_hasPendingCompileError;
+}
+
+//  writes the data member bool QQmlJSLogger::m_hasPendingCompileError
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger24m_hasPendingCompileError(
+    QQmlJSLogger *self,
+    bool value) {
+  self->m_hasPendingCompileError = value;
+}
+
+//  reads the data member bool QQmlJSLogger::m_hasCompileSkip
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlJSLogger16m_hasCompileSkip(QQmlJSLogger *self) {
+  return self->m_hasCompileSkip;
+}
+
+//  writes the data member bool QQmlJSLogger::m_hasCompileSkip
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger16m_hasCompileSkip(
+    QQmlJSLogger *self,
+    bool value) {
+  self->m_hasCompileSkip = value;
+}
+
+//  reads the data member bool QQmlJSLogger::m_isDisabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlJSLogger12m_isDisabled(QQmlJSLogger *self) {
+  return self->m_isDisabled;
+}
+
+//  writes the data member bool QQmlJSLogger::m_isDisabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger12m_isDisabled(
+    QQmlJSLogger *self,
+    bool value) {
+  self->m_isDisabled = value;
+}
+
+//  reads the data member bool QQmlJSLogger::m_manualFlush
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlJSLogger13m_manualFlush(QQmlJSLogger *self) {
+  return self->m_manualFlush;
+}
+
+//  writes the data member bool QQmlJSLogger::m_manualFlush
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger13m_manualFlush(
+    QQmlJSLogger *self,
+    bool value) {
+  self->m_manualFlush = value;
+}
+
+//  reads the data member QQmlJS::WarningSeverity
+//      QQmlJSLogger::m_compileErrorSeverity
+extern "C" Q_DECL_EXPORT
+QQmlJS::WarningSeverity ritual_get_12QQmlJSLogger22m_compileErrorSeverity(
+    QQmlJSLogger *self) {
+  return self->m_compileErrorSeverity;
+}
+
+//  writes the data member QQmlJS::WarningSeverity
+//      QQmlJSLogger::m_compileErrorSeverity
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger22m_compileErrorSeverity(
+    QQmlJSLogger *self,
+    QQmlJS::WarningSeverity value) {
+  self->m_compileErrorSeverity = value;
+}
+
+//  reads the data member QQmlJS::WarningSeverity
+//      QQmlJSLogger::m_compileSkipSeverity
+extern "C" Q_DECL_EXPORT
+QQmlJS::WarningSeverity ritual_get_12QQmlJSLogger21m_compileSkipSeverity(
+    QQmlJSLogger *self) {
+  return self->m_compileSkipSeverity;
+}
+
+//  writes the data member QQmlJS::WarningSeverity
+//      QQmlJSLogger::m_compileSkipSeverity
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlJSLogger21m_compileSkipSeverity(
+    QQmlJSLogger *self,
+    QQmlJS::WarningSeverity value) {
+  self->m_compileSkipSeverity = value;
+}

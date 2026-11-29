@@ -437,3 +437,21 @@ void ritual_drop_QQStyleKitPropertyResolver__QList_QQStyleKitExtendableControlTy
     QList<QQStyleKitExtendableControlType> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQStyleKitPropertyResolver::QQStyleKitPropertyResolver()
+extern "C" Q_DECL_EXPORT
+QQStyleKitPropertyResolver *ritual_ZN26QQStyleKitPropertyResolverC1Ev() {
+  return new QQStyleKitPropertyResolver();
+}
+
+//  QQStyleKitPropertyResolver::QQStyleKitPropertyResolver(const
+//      QQStyleKitPropertyResolver &other)
+extern "C" Q_DECL_EXPORT
+QQStyleKitPropertyResolver *ritual_ZN26QQStyleKitPropertyResolverC1ERKS_(
+    const QQStyleKitPropertyResolver *other) {
+  return new QQStyleKitPropertyResolver(*other);
+}

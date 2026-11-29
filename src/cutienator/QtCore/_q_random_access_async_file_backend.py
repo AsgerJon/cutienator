@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QIODeviceBase
@@ -48,6 +50,9 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 8 names in all: 'init', 'cancelAndWait',
   'close', 'size', 'open', 'flush', 'read', 'write'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QRandomAccessAsyncFileBackend that Python can read
+  are attributes, 3 in all: 'm_filePath', 'm_owner', 'm_openMode'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,6 +76,10 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
     *QRandomAccessAsyncFileBackend::writeFrom(qint64 offset, QSpan<const
     QSpan<const std::byte>> buffers)': takes a type Python has no way to hand
     over yet.
+  - Qt's 'reads the data member FileState
+    QRandomAccessAsyncFileBackend::m_fileState': gives the enum
+    'QRandomAccessAsyncFileBackend::FileState', whose class cannot be named
+    here.
 
   What has no ritual
   ------------------
@@ -201,12 +210,58 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRandomAccessAsyncFileBackend, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_filePath = Field()
+  m_owner = Field()
+  m_openMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_filePath.GET
+  def _getM_filePath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QRandomAccessAsyncFileBackend::m_filePath'.
+    """
+    #  reads the data member QString
+    #      QRandomAccessAsyncFileBackend::m_filePath
+    return self.uglySide.call(
+        'ritual_get_29QRandomAccessAsyncFileBackend10m_filePath',
+    )
+
+  @m_owner.GET
+  def _getM_owner(self) -> Optional[QRandomAccessAsyncFile]:
+    """
+    Reads Qt's data member 'QRandomAccessAsyncFile *
+    QRandomAccessAsyncFileBackend::m_owner'.
+    """
+    #  reads the data member QRandomAccessAsyncFile *
+    #      QRandomAccessAsyncFileBackend::m_owner
+    address = self.uglySide.call(
+        'ritual_get_29QRandomAccessAsyncFileBackend7m_owner',
+    )
+    from . import QRandomAccessAsyncFile
+    return QRandomAccessAsyncFile._cuteAt(address)
+
+  @m_openMode.GET
+  def _getM_openMode(self) -> QIODeviceBase.OpenMode:
+    """
+    Reads Qt's data member 'QIODeviceBase::OpenMode
+    QRandomAccessAsyncFileBackend::m_openMode'.
+    """
+    #  reads the data member QIODeviceBase::OpenMode
+    #      QRandomAccessAsyncFileBackend::m_openMode
+    return QIODeviceBase.OpenMode(self.uglySide.call(
+        'ritual_get_29QRandomAccessAsyncFileBackend10m_openMode',
+    ))
 
   def size(self) -> int:
     """
@@ -223,6 +278,54 @@ class QRandomAccessAsyncFileBackend(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_filePath.SET
+  def _setM_filePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QRandomAccessAsyncFileBackend::m_filePath'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_filePath', value, str)
+    #  writes the data member QString
+    #      QRandomAccessAsyncFileBackend::m_filePath
+    self.uglySide.call(
+        'ritual_set_29QRandomAccessAsyncFileBackend10m_filePath', value,
+    )
+
+  @m_owner.SET
+  def _setM_owner(self, value: QRandomAccessAsyncFile) -> None:
+    """
+    Writes Qt's data member 'QRandomAccessAsyncFile *
+    QRandomAccessAsyncFileBackend::m_owner'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QRandomAccessAsyncFile
+    if not isinstance(value, (QRandomAccessAsyncFile, NoneType)):
+      raise TypeException('m_owner', value, QRandomAccessAsyncFile, NoneType)
+    #  writes the data member QRandomAccessAsyncFile *
+    #      QRandomAccessAsyncFileBackend::m_owner
+    self.uglySide.call(
+        'ritual_set_29QRandomAccessAsyncFileBackend7m_owner',
+        self._addressOf(value),
+    )
+
+  @m_openMode.SET
+  def _setM_openMode(self, value: QIODeviceBase.OpenMode) -> None:
+    """
+    Writes Qt's data member 'QIODeviceBase::OpenMode
+    QRandomAccessAsyncFileBackend::m_openMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QIODeviceBase.OpenMode):
+      raise TypeException('m_openMode', value, QIODeviceBase.OpenMode)
+    #  writes the data member QIODeviceBase::OpenMode
+    #      QRandomAccessAsyncFileBackend::m_openMode
+    self.uglySide.call(
+        'ritual_set_29QRandomAccessAsyncFileBackend10m_openMode',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

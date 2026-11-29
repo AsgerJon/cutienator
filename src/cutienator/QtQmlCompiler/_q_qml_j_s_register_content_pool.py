@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJSRegisterContentPool that has a ritual and that
   Python can call so far, 5 names in all: 'createProperty',
   'createEnumeration', 'clone', 'setAllocationMode', 'clearTemporaries'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJSRegisterContentPool that Python can read are attributes, 1 in all:
+  'm_checkpoint'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,6 +161,12 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSRegisterContentPool, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_checkpoint = Field()
 
   #  Virtual Variables
 
@@ -164,9 +174,36 @@ class QQmlJSRegisterContentPool(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_checkpoint.GET
+  def _getM_checkpoint(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QQmlJSRegisterContentPool::m_checkpoint'.
+    """
+    #  reads the data member qsizetype
+    #      QQmlJSRegisterContentPool::m_checkpoint
+    return self.uglySide.call(
+        'ritual_get_25QQmlJSRegisterContentPool12m_checkpoint',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_checkpoint.SET
+  def _setM_checkpoint(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QQmlJSRegisterContentPool::m_checkpoint'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_checkpoint', value, int)
+    #  writes the data member qsizetype
+    #      QQmlJSRegisterContentPool::m_checkpoint
+    self.uglySide.call(
+        'ritual_set_25QQmlJSRegisterContentPool12m_checkpoint', value,
+    )
 
   @overload(AllocationMode)
   def setAllocationMode(self, mode: AllocationMode) -> None:

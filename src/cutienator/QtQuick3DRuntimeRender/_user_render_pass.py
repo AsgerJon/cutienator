@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import QList
 from . import QSSGRenderPass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,6 +42,8 @@ class UserRenderPass(QSSGRenderPass):
   Every function of Qt's UserRenderPass that has a ritual and that Python can
   call so far, 2 names in all: 'passType', 'hasData'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's UserRenderPass that Python can read are
+  attributes, 1 in all: 'userPasses'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,9 +54,10 @@ class UserRenderPass(QSSGRenderPass):
   What has no ritual
   ------------------
 
-  6 of the 9 functions Qt declares: 3 Qt's library has no name for it, and
+  8 of the 11 functions Qt declares: 3 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 3 leans on
-  'UserRenderPass.
+  'UserRenderPass; 2 leans on 'vtable for Item2DPass', which Qt's source does
+  not mark for use from outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -65,8 +72,9 @@ class UserRenderPass(QSSGRenderPass):
   - A function giving a UserRenderPass back gives a copy the ritual made for
     Python, in a new cute UserRenderPass.
   - Each name of Qt's UserRenderPass that has no cute function yet,
-    'preparePassImpl', 'prepareSubPass', 'prepareTopLevelPass', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'preparePassImpl', 'prepareSubPass', 'prepareTopLevelPass',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,12 +99,32 @@ class UserRenderPass(QSSGRenderPass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's UserRenderPass, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  userPasses = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @userPasses.GET
+  def _getUserPasses(self) -> QList[QSSGRenderUserPass]:
+    """
+    Reads Qt's data member 'QList<QSSGRenderUserPass *>
+    UserRenderPass::userPasses' in place: what it gives stands for the member
+    itself, and a change made through it changes this UserRenderPass. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSSGRenderUserPass *>
+    #      UserRenderPass::userPasses
+    address = self.uglySide.call('ritual_get_14UserRenderPass10userPasses')
+    from . import QSSGRenderUserPass
+    return QList[QSSGRenderUserPass]._cuteInside(address, self)
 
   def passType(self) -> QSSGRenderPass.Type:
     """
@@ -130,6 +158,24 @@ class UserRenderPass(QSSGRenderPass):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @userPasses.SET
+  def _setUserPasses(self, value: QList[QSSGRenderUserPass]) -> None:
+    """
+    Writes Qt's data member 'QList<QSSGRenderUserPass *>
+    UserRenderPass::userPasses'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRenderUserPass
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderUserPass](value)
+    if not isinstance(value, QList[QSSGRenderUserPass]):
+      raise TypeException('userPasses', value, QList[QSSGRenderUserPass])
+    #  writes the data member QList<QSSGRenderUserPass *>
+    #      UserRenderPass::userPasses
+    self.uglySide.call(
+        'ritual_set_14UserRenderPass10userPasses', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,6 +187,25 @@ class UserRenderPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'UserRenderPass::UserRenderPass()': leans on 'vtable for
+      Item2DPass', which Qt's source does not mark for use from outside Qt
+      and has no code for that could be taken.
+    - Qt's 'UserRenderPass::UserRenderPass(const UserRenderPass &other)':
+      leans on 'vtable for Item2DPass', which Qt's source does not mark for
+      use from outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'UserRenderPass.__init__' has no cute function yet. Qt's "
+        "'UserRenderPass::UserRenderPass()': leans on 'vtable for "
+        "Item2DPass', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken. Qt's "
+        "'UserRenderPass::UserRenderPass(const UserRenderPass &other)': "
+        "leans on 'vtable for Item2DPass', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

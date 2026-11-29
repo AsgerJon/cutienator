@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,11 @@ class QStackedWidgetEventFilter(QStackedWidgetPreviewEventFilter):
   'eventFilterOf', 'addStackedWidgetContextMenuActions',
   'addContextMenuActions', 'removeCurrentPage', 'addPage', 'addPageAfter',
   'changeOrder', 'gotoPage'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QStackedWidgetEventFilter that Python
+  can read are attributes, 7 in all: 'm_actionPreviousPage',
+  'm_actionNextPage', 'm_actionDeletePage', 'm_actionInsertPage',
+  'm_actionInsertPageAfter', 'm_actionChangePageOrder',
+  'm_pagePromotionTaskMenu'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -253,12 +259,123 @@ class QStackedWidgetEventFilter(QStackedWidgetPreviewEventFilter):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStackedWidgetEventFilter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_actionPreviousPage = Field()
+  m_actionNextPage = Field()
+  m_actionDeletePage = Field()
+  m_actionInsertPage = Field()
+  m_actionInsertPageAfter = Field()
+  m_actionChangePageOrder = Field()
+  m_pagePromotionTaskMenu = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_actionPreviousPage.GET
+  def _getM_actionPreviousPage(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    QStackedWidgetEventFilter::m_actionPreviousPage'.
+    """
+    #  reads the data member QAction *
+    #      QStackedWidgetEventFilter::m_actionPreviousPage
+    address = self.uglySide.call(
+        'ritual_get_25QStackedWidgetEventFilter20m_actionPreviousPage',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionNextPage.GET
+  def _getM_actionNextPage(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    QStackedWidgetEventFilter::m_actionNextPage'.
+    """
+    #  reads the data member QAction *
+    #      QStackedWidgetEventFilter::m_actionNextPage
+    address = self.uglySide.call(
+        'ritual_get_25QStackedWidgetEventFilter16m_actionNextPage',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionDeletePage.GET
+  def _getM_actionDeletePage(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    QStackedWidgetEventFilter::m_actionDeletePage'.
+    """
+    #  reads the data member QAction *
+    #      QStackedWidgetEventFilter::m_actionDeletePage
+    address = self.uglySide.call(
+        'ritual_get_25QStackedWidgetEventFilter18m_actionDeletePage',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionInsertPage.GET
+  def _getM_actionInsertPage(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    QStackedWidgetEventFilter::m_actionInsertPage'.
+    """
+    #  reads the data member QAction *
+    #      QStackedWidgetEventFilter::m_actionInsertPage
+    address = self.uglySide.call(
+        'ritual_get_25QStackedWidgetEventFilter18m_actionInsertPage',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionInsertPageAfter.GET
+  def _getM_actionInsertPageAfter(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    QStackedWidgetEventFilter::m_actionInsertPageAfter'.
+    """
+    #  reads the data member QAction *
+    #      QStackedWidgetEventFilter::m_actionInsertPageAfter
+    address = self.uglySide.call(
+        'ritual_get_25QStackedWidgetEventFilter23m_actionInsertPageAfter',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionChangePageOrder.GET
+  def _getM_actionChangePageOrder(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    QStackedWidgetEventFilter::m_actionChangePageOrder'.
+    """
+    #  reads the data member QAction *
+    #      QStackedWidgetEventFilter::m_actionChangePageOrder
+    address = self.uglySide.call(
+        'ritual_get_25QStackedWidgetEventFilter23m_actionChangePageOrder',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_pagePromotionTaskMenu.GET
+  def _getM_pagePromotionTaskMenu(
+      self,
+  ) -> Optional[qdesigner_internal.PromotionTaskMenu]:
+    """
+    Reads Qt's data member 'qdesigner_internal::PromotionTaskMenu *
+    QStackedWidgetEventFilter::m_pagePromotionTaskMenu'.
+    """
+    #  reads the data member qdesigner_internal::PromotionTaskMenu *
+    #      QStackedWidgetEventFilter::m_pagePromotionTaskMenu
+    address = self.uglySide.call(
+        'ritual_get_25QStackedWidgetEventFilter23m_pagePromotionTaskMenu',
+    )
+    return qdesigner_internal.PromotionTaskMenu._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -285,6 +402,130 @@ class QStackedWidgetEventFilter(QStackedWidgetPreviewEventFilter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_actionPreviousPage.SET
+  def _setM_actionPreviousPage(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    QStackedWidgetEventFilter::m_actionPreviousPage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionPreviousPage', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      QStackedWidgetEventFilter::m_actionPreviousPage
+    self.uglySide.call(
+        'ritual_set_25QStackedWidgetEventFilter20m_actionPreviousPage',
+        self._addressOf(value),
+    )
+
+  @m_actionNextPage.SET
+  def _setM_actionNextPage(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    QStackedWidgetEventFilter::m_actionNextPage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionNextPage', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      QStackedWidgetEventFilter::m_actionNextPage
+    self.uglySide.call(
+        'ritual_set_25QStackedWidgetEventFilter16m_actionNextPage',
+        self._addressOf(value),
+    )
+
+  @m_actionDeletePage.SET
+  def _setM_actionDeletePage(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    QStackedWidgetEventFilter::m_actionDeletePage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionDeletePage', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      QStackedWidgetEventFilter::m_actionDeletePage
+    self.uglySide.call(
+        'ritual_set_25QStackedWidgetEventFilter18m_actionDeletePage',
+        self._addressOf(value),
+    )
+
+  @m_actionInsertPage.SET
+  def _setM_actionInsertPage(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    QStackedWidgetEventFilter::m_actionInsertPage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionInsertPage', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      QStackedWidgetEventFilter::m_actionInsertPage
+    self.uglySide.call(
+        'ritual_set_25QStackedWidgetEventFilter18m_actionInsertPage',
+        self._addressOf(value),
+    )
+
+  @m_actionInsertPageAfter.SET
+  def _setM_actionInsertPageAfter(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    QStackedWidgetEventFilter::m_actionInsertPageAfter'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException(
+          'm_actionInsertPageAfter', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      QStackedWidgetEventFilter::m_actionInsertPageAfter
+    self.uglySide.call(
+        'ritual_set_25QStackedWidgetEventFilter23m_actionInsertPageAfter',
+        self._addressOf(value),
+    )
+
+  @m_actionChangePageOrder.SET
+  def _setM_actionChangePageOrder(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    QStackedWidgetEventFilter::m_actionChangePageOrder'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException(
+          'm_actionChangePageOrder', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      QStackedWidgetEventFilter::m_actionChangePageOrder
+    self.uglySide.call(
+        'ritual_set_25QStackedWidgetEventFilter23m_actionChangePageOrder',
+        self._addressOf(value),
+    )
+
+  @m_pagePromotionTaskMenu.SET
+  def _setM_pagePromotionTaskMenu(
+      self,
+      value: qdesigner_internal.PromotionTaskMenu,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::PromotionTaskMenu *
+    QStackedWidgetEventFilter::m_pagePromotionTaskMenu'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.PromotionTaskMenu, NoneType)):
+      raise TypeException(
+          'm_pagePromotionTaskMenu', value, qdesigner_internal.PromotionTaskMenu, NoneType)
+    #  writes the data member qdesigner_internal::PromotionTaskMenu *
+    #      QStackedWidgetEventFilter::m_pagePromotionTaskMenu
+    self.uglySide.call(
+        'ritual_set_25QStackedWidgetEventFilter23m_pagePromotionTaskMenu',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

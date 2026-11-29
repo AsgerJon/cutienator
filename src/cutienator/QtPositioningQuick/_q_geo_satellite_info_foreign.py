@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QGeoSatelliteInfoForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QGeoSatelliteInfoForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGeoSatelliteInfoForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QGeoSatelliteInfoForeign yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class QGeoSatelliteInfoForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,9 +105,59 @@ class QGeoSatelliteInfoForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoSatelliteInfoForeign:
+    """
+    Gives a new QGeoSatelliteInfoForeign made by Qt's copy constructor: a C++
+    QGeoSatelliteInfoForeign of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGeoSatelliteInfoForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoSatelliteInfoForeign:
+    """As '__copy__': C++ copies a QGeoSatelliteInfoForeign whole."""
+    return QGeoSatelliteInfoForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoSatelliteInfoForeign::QGeoSatelliteInfoForeign()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeosatelliteinfoforeign.html
+    """
+    #  QGeoSatelliteInfoForeign::QGeoSatelliteInfoForeign()
+    self._noteCreation(QGeoSatelliteInfoForeign, lambda: Rituals.call(
+        'ritual_ZN24QGeoSatelliteInfoForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoSatelliteInfoForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoSatelliteInfoForeign::QGeoSatelliteInfoForeign(const
+    QGeoSatelliteInfoForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeosatelliteinfoforeign.html
+
+    Parameters
+    ----------
+
+    other : QGeoSatelliteInfoForeign
+      Passed on as a value: Qt reads the C++ QGeoSatelliteInfoForeign, which
+      stays Python's own.
+    """
+    #  QGeoSatelliteInfoForeign::QGeoSatelliteInfoForeign(const
+    #      QGeoSatelliteInfoForeign &other)
+    self._noteCreation(QGeoSatelliteInfoForeign, lambda: Rituals.call(
+        'ritual_ZN24QGeoSatelliteInfoForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

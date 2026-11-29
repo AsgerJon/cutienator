@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import QMap
 from . import QRemoteObjectSourceBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,7 +39,8 @@ class QRemoteObjectRootSource(QRemoteObjectSourceBase):
   Every function of Qt's QRemoteObjectRootSource that has a ritual and that
   Python can call so far, 2 names in all: 'isRoot', 'name'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QRemoteObjectRootSource that Python can read
+  are attributes, 1 in all: 'm_name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +97,26 @@ class QRemoteObjectRootSource(QRemoteObjectSourceBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRemoteObjectRootSource, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QRemoteObjectRootSource::m_name'.
+    """
+    #  reads the data member QString QRemoteObjectRootSource::m_name
+    return self.uglySide.call('ritual_get_23QRemoteObjectRootSource6m_name')
 
   def isRoot(self) -> bool:
     """
@@ -133,6 +152,17 @@ class QRemoteObjectRootSource(QRemoteObjectSourceBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QRemoteObjectRootSource::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QRemoteObjectRootSource::m_name
+    self.uglySide.call('ritual_set_23QRemoteObjectRootSource6m_name', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,3 +248,19 @@ class QRemoteObjectRootSource(QRemoteObjectSourceBase):
         "'QRemoteObjectPackets::CodecBase::send(QtROIoDeviceBase*)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")
+
+
+#  Qt's 'QMap<QString, QRemoteObjectRootSource *>': the QMap from text to
+#  QRemoteObjectRootSource, which 'QMap[str, QRemoteObjectRootSource]' gives.
+#  It is completed here, in the file of the class of its values.
+QMap.createKind(
+    str, QRemoteObjectRootSource, 'address',
+    make='ritual_map_make_QMap_QString_QRemoteObjectRootSource_ptr',
+    put='ritual_map_put_QMap_QString_QRemoteObjectRootSource_ptr',
+    size='ritual_map_size_QMap_QString_QRemoteObjectRootSource_ptr',
+    key='ritual_map_key_QMap_QString_QRemoteObjectRootSource_ptr',
+    value='ritual_map_value_QMap_QString_QRemoteObjectRootSource_ptr',
+    has='ritual_map_has_QMap_QString_QRemoteObjectRootSource_ptr',
+    get='ritual_map_get_QMap_QString_QRemoteObjectRootSource_ptr',
+    drop='ritual_map_drop_QMap_QString_QRemoteObjectRootSource_ptr',
+)

@@ -162,6 +162,30 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QRhiMetal": ["bool", "address", "chars", "address"],
-    "ritual_drop_QRhiMetal__QList_int": ["nothing", "address"]
+    "ritual_drop_QRhiMetal__QList_int": ["nothing", "address"],
+    "ritual_get_9QRhiMetal8rhiFlags": ["int", "address"],
+    "ritual_set_9QRhiMetal8rhiFlags": ["nothing", "address", "int"],
+    "ritual_get_9QRhiMetal14importedDevice": ["bool", "address"],
+    "ritual_set_9QRhiMetal14importedDevice": ["nothing", "address", "bool"],
+    "ritual_get_9QRhiMetal16importedCmdQueue": ["bool", "address"],
+    "ritual_set_9QRhiMetal16importedCmdQueue": ["nothing", "address", "bool"],
+    "ritual_get_9QRhiMetal16currentSwapChain": ["address", "address"],
+    "ritual_set_9QRhiMetal16currentSwapChain": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiMetal19nativeHandlesStruct": ["address", "address"],
+    "ritual_set_9QRhiMetal19nativeHandlesStruct": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiMetal16driverInfoStruct": ["address", "address"],
+    "ritual_set_9QRhiMetal16driverInfoStruct": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiMetal7osMajor": ["unsigned int", "address"],
+    "ritual_set_9QRhiMetal7osMajor": ["nothing", "address", "unsigned int"],
+    "ritual_get_9QRhiMetal7osMinor": ["unsigned int", "address"],
+    "ritual_set_9QRhiMetal7osMinor": ["nothing", "address", "unsigned int"],
+    "ritual_get_9QRhiMetal1d": ["address", "address"],
+    "ritual_set_9QRhiMetal1d": ["nothing", "address", "address"]
   }
 }

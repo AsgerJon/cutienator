@@ -28,6 +28,10 @@
     ],
     "ritual_own_ZN18QQuickLineExtruder7extrudeERK6QRectF": [
       "address", "address", "address"
+    ],
+    "ritual_get_18QQuickLineExtruder10m_mirrored": ["bool", "address"],
+    "ritual_set_18QQuickLineExtruder10m_mirrored": [
+      "nothing", "address", "bool"
     ]
   }
 }

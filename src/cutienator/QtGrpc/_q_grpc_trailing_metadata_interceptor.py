@@ -39,6 +39,13 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
     &metadata)': names 'QMultiHash<QByteArray, QByteArray>', which has no
     cute class yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -51,8 +58,8 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QGrpcTrailingMetadataInterceptor.
   - Each name of Qt's QGrpcTrailingMetadataInterceptor that has no cute
-    function yet, 'onTrailingMetadata', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'onTrailingMetadata', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +114,21 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's
+    'QGrpcTrailingMetadataInterceptor::QGrpcTrailingMetadataInterceptor()':
+    the class is abstract, so C++ cannot make one, and the C++ class of ours
+    does not fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QGrpcTrailingMetadataInterceptor.__init__' has no cute function "
+        "yet. Qt's "
+        "'QGrpcTrailingMetadataInterceptor::QGrpcTrailingMetadataInterceptor"
+        "()': the class is abstract, so C++ cannot make one, and the C++ "
+        "class of ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

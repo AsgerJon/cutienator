@@ -20,3 +20,21 @@ void ritual_ZN24QExtrudedTextMeshForeignD1Ev(
     QExtrudedTextMeshForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QExtrudedTextMeshForeign::QExtrudedTextMeshForeign()
+extern "C" Q_DECL_EXPORT
+QExtrudedTextMeshForeign *ritual_ZN24QExtrudedTextMeshForeignC1Ev() {
+  return new QExtrudedTextMeshForeign();
+}
+
+//  QExtrudedTextMeshForeign::QExtrudedTextMeshForeign(const
+//      QExtrudedTextMeshForeign &other)
+extern "C" Q_DECL_EXPORT
+QExtrudedTextMeshForeign *ritual_ZN24QExtrudedTextMeshForeignC1ERKS_(
+    const QExtrudedTextMeshForeign *other) {
+  return new QExtrudedTextMeshForeign(*other);
+}

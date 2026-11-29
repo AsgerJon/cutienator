@@ -18,6 +18,38 @@
     ],
     "ritual_ZN14QThreadPrivate42removeObjectWithPendingBindingStatusChangeEP7QObject": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_14QThreadPrivate11quitLockRef": ["address", "address"],
+    "ritual_set_14QThreadPrivate11quitLockRef": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QThreadPrivate11threadState": ["unsigned char", "address"],
+    "ritual_set_14QThreadPrivate11threadState": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_14QThreadPrivate6exited": ["bool", "address"],
+    "ritual_set_14QThreadPrivate6exited": ["nothing", "address", "bool"],
+    "ritual_get_14QThreadPrivate10terminated": ["bool", "address"],
+    "ritual_set_14QThreadPrivate10terminated": ["nothing", "address", "bool"],
+    "ritual_get_14QThreadPrivate7waiters": ["int", "address"],
+    "ritual_set_14QThreadPrivate7waiters": ["nothing", "address", "int"],
+    "ritual_get_14QThreadPrivate10returnCode": ["int", "address"],
+    "ritual_set_14QThreadPrivate10returnCode": ["nothing", "address", "int"],
+    "ritual_get_14QThreadPrivate9stackSize": ["unsigned int", "address"],
+    "ritual_set_14QThreadPrivate9stackSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QThreadPrivate8priority": ["unsigned int", "address"],
+    "ritual_set_14QThreadPrivate8priority": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QThreadPrivate12serviceLevel": ["int", "address"],
+    "ritual_set_14QThreadPrivate12serviceLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QThreadPrivate4data": ["address", "address"],
+    "ritual_set_14QThreadPrivate4data": ["nothing", "address", "address"],
+    "ritual_get_14QThreadPrivate10objectName": ["text", "address"],
+    "ritual_set_14QThreadPrivate10objectName": ["nothing", "address", "text"]
   }
 }

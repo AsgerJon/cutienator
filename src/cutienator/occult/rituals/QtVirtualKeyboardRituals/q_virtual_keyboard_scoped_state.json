@@ -8,6 +8,14 @@
     "ritual_ZN27QVirtualKeyboardScopedStateC1EP35QVirtualKeyboardInputContextPrivateNS0_5StateE": [
       "address", "address", "int"
     ],
-    "ritual_ZN27QVirtualKeyboardScopedStateD1Ev": ["nothing", "address"]
+    "ritual_ZN27QVirtualKeyboardScopedStateD1Ev": ["nothing", "address"],
+    "ritual_get_27QVirtualKeyboardScopedState1d": ["address", "address"],
+    "ritual_set_27QVirtualKeyboardScopedState1d": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QVirtualKeyboardScopedState5state": ["int", "address"],
+    "ritual_set_27QVirtualKeyboardScopedState5state": [
+      "nothing", "address", "int"
+    ]
   }
 }

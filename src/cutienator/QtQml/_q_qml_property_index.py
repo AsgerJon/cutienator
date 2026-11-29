@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -36,7 +38,9 @@ class QQmlPropertyIndex(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlPropertyIndex that has a ritual and that Python
   can call so far, 10 names in all: 'fromEncoded', 'isValid', 'coreIndex',
   'valueTypeIndex', 'hasValueTypeIndex', 'toEncoded', 'intValue', '__eq__',
-  '__ne__', 'encode'. It can be made from Python, in 3 ways; see '__init__'.
+  '__ne__', 'encode'. It can be made from Python, in 4 ways; see '__init__'.
+  The data members of Qt's QQmlPropertyIndex that Python can read are
+  attributes, 1 in all: 'index'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -131,12 +135,26 @@ class QQmlPropertyIndex(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPropertyIndex, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  index = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QQmlPropertyIndex::index'.
+    """
+    #  reads the data member qint32 QQmlPropertyIndex::index
+    return self.uglySide.call('ritual_get_17QQmlPropertyIndex5index')
 
   def isValid(self) -> bool:
     """
@@ -202,6 +220,17 @@ class QQmlPropertyIndex(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QQmlPropertyIndex::index'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member qint32 QQmlPropertyIndex::index
+    self.uglySide.call('ritual_set_17QQmlPropertyIndex5index', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,6 +238,18 @@ class QQmlPropertyIndex(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlPropertyIndex:
+    """
+    Gives a new QQmlPropertyIndex made by Qt's copy constructor: a C++
+    QQmlPropertyIndex of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlPropertyIndex(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlPropertyIndex:
+    """As '__copy__': C++ copies a QQmlPropertyIndex whole."""
+    return QQmlPropertyIndex(self)
 
   @overload(THIS)
   def __eq__(self, other: QQmlPropertyIndex) -> bool:
@@ -330,6 +371,28 @@ class QQmlPropertyIndex(CuteMixin, metaclass=MetaCute):
     #      valueTypeIndex)
     self._noteCreation(QQmlPropertyIndex, lambda: Rituals.call(
         'ritual_ZN17QQmlPropertyIndexC1Eii', coreIndex, valueTypeIndex,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlPropertyIndex) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPropertyIndex::QQmlPropertyIndex(const QQmlPropertyIndex &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpropertyindex.html#QQmlPropertyIndex
+
+    Parameters
+    ----------
+
+    other : QQmlPropertyIndex
+      Passed on as a value: Qt reads the C++ QQmlPropertyIndex, which stays
+      Python's own.
+    """
+    #  QQmlPropertyIndex::QQmlPropertyIndex(const QQmlPropertyIndex &other)
+    self._noteCreation(QQmlPropertyIndex, lambda: Rituals.call(
+        'ritual_ZN17QQmlPropertyIndexC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

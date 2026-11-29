@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +50,9 @@ class QTableWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QTableWidgetItemPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QTableWidgetItemPrivate that Python can read are attributes, 3 in all: 'q',
+  'id', 'headerItem'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,6 +103,14 @@ class QTableWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTableWidgetItemPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q = Field()
+  id = Field()
+  headerItem = Field()
 
   #  Virtual Variables
 
@@ -105,9 +118,75 @@ class QTableWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q.GET
+  def _getQ(self) -> Optional[QTableWidgetItem]:
+    """
+    Reads Qt's data member 'QTableWidgetItem * QTableWidgetItemPrivate::q'.
+    """
+    #  reads the data member QTableWidgetItem * QTableWidgetItemPrivate::q
+    address = self.uglySide.call('ritual_get_23QTableWidgetItemPrivate1q')
+    from . import QTableWidgetItem
+    return QTableWidgetItem._cuteAt(address)
+
+  @id.GET
+  def _getId(self) -> int:
+    """
+    Reads Qt's data member 'int QTableWidgetItemPrivate::id'.
+    """
+    #  reads the data member int QTableWidgetItemPrivate::id
+    return self.uglySide.call('ritual_get_23QTableWidgetItemPrivate2id')
+
+  @headerItem.GET
+  def _getHeaderItem(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTableWidgetItemPrivate::headerItem'.
+    """
+    #  reads the data member bool QTableWidgetItemPrivate::headerItem
+    return self.uglySide.call(
+        'ritual_get_23QTableWidgetItemPrivate10headerItem',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q.SET
+  def _setQ(self, value: QTableWidgetItem) -> None:
+    """
+    Writes Qt's data member 'QTableWidgetItem * QTableWidgetItemPrivate::q'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTableWidgetItem
+    if not isinstance(value, (QTableWidgetItem, NoneType)):
+      raise TypeException('q', value, QTableWidgetItem, NoneType)
+    #  writes the data member QTableWidgetItem * QTableWidgetItemPrivate::q
+    self.uglySide.call(
+        'ritual_set_23QTableWidgetItemPrivate1q', self._addressOf(value),
+    )
+
+  @id.SET
+  def _setId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTableWidgetItemPrivate::id'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('id', value, int)
+    #  writes the data member int QTableWidgetItemPrivate::id
+    self.uglySide.call('ritual_set_23QTableWidgetItemPrivate2id', value)
+
+  @headerItem.SET
+  def _setHeaderItem(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTableWidgetItemPrivate::headerItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('headerItem', value, bool)
+    #  writes the data member bool QTableWidgetItemPrivate::headerItem
+    self.uglySide.call(
+        'ritual_set_23QTableWidgetItemPrivate10headerItem', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,6 +195,18 @@ class QTableWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTableWidgetItemPrivate:
+    """
+    Gives a new QTableWidgetItemPrivate made by Qt's copy constructor: a C++
+    QTableWidgetItemPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QTableWidgetItemPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QTableWidgetItemPrivate:
+    """As '__copy__': C++ copies a QTableWidgetItemPrivate whole."""
+    return QTableWidgetItemPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +235,29 @@ class QTableWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTableWidgetItemPrivate, lambda: Rituals.call(
         'ritual_ZN23QTableWidgetItemPrivateC1EP16QTableWidgetItem',
         self._addressOf(item),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTableWidgetItemPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTableWidgetItemPrivate::QTableWidgetItemPrivate(const
+    QTableWidgetItemPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtablewidgetitemprivate.html
+
+    Parameters
+    ----------
+
+    other : QTableWidgetItemPrivate
+      Passed on as a value: Qt reads the C++ QTableWidgetItemPrivate, which
+      stays Python's own.
+    """
+    #  QTableWidgetItemPrivate::QTableWidgetItemPrivate(const
+    #      QTableWidgetItemPrivate &other)
+    self._noteCreation(QTableWidgetItemPrivate, lambda: Rituals.call(
+        'ritual_ZN23QTableWidgetItemPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

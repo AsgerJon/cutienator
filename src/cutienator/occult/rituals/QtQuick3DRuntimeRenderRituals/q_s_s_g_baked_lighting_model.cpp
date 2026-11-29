@@ -21,3 +21,52 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QSSGBakedLightingModelD1Ev(QSSGBakedLightingModel *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderableobjects_p.h>
+#include <QtCore/qlist.h>
+
+//  QSSGBakedLightingModel::QSSGBakedLightingModel(const
+//      QSSGBakedLightingModel &other)
+extern "C" Q_DECL_EXPORT
+QSSGBakedLightingModel *ritual_ZN22QSSGBakedLightingModelC1ERKS_(
+    const QSSGBakedLightingModel *other) {
+  return new QSSGBakedLightingModel(*other);
+}
+
+//  reads the data member const QSSGRenderModel *
+//      QSSGBakedLightingModel::model
+extern "C" Q_DECL_EXPORT
+const QSSGRenderModel *ritual_get_22QSSGBakedLightingModel5model(
+    QSSGBakedLightingModel *self) {
+  return self->model;
+}
+
+//  writes the data member const QSSGRenderModel *
+//      QSSGBakedLightingModel::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGBakedLightingModel5model(
+    QSSGBakedLightingModel *self,
+    const QSSGRenderModel *value) {
+  self->model = value;
+}
+
+//  reads the data member QVector<QSSGRenderableObjectHandle>
+//      QSSGBakedLightingModel::renderables
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderableObjectHandle> *ritual_get_22QSSGBakedLightingModel11renderables(
+    QSSGBakedLightingModel *self) {
+  return &self->renderables;
+}
+
+//  writes the data member QVector<QSSGRenderableObjectHandle>
+//      QSSGBakedLightingModel::renderables
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGBakedLightingModel11renderables(
+    QSSGBakedLightingModel *self,
+    const QList<QSSGRenderableObjectHandle> *value) {
+  self->renderables = *value;
+}

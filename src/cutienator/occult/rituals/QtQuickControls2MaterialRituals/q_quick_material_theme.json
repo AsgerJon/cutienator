@@ -15,6 +15,8 @@
       "nothing", "address"
     ],
     "ritual_ZN19QQuickMaterialTheme11updateThemeEv": ["nothing"],
-    "ritual_ZN19QQuickMaterialThemeD1Ev": ["nothing", "address"]
+    "ritual_ZN19QQuickMaterialThemeD1Ev": ["nothing", "address"],
+    "ritual_ZN19QQuickMaterialThemeC1Ev": ["address"],
+    "ritual_ZN19QQuickMaterialThemeC1ERKS_": ["address", "address"]
   }
 }

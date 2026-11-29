@@ -274,3 +274,136 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QSSGRhiContextPrivateD1Ev(QSSGRhiContextPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRhiContextPrivate::QSSGRhiContextPrivate(const QSSGRhiContextPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGRhiContextPrivate *ritual_ZN21QSSGRhiContextPrivateC1ERKS_(
+    const QSSGRhiContextPrivate *other) {
+  return new QSSGRhiContextPrivate(*other);
+}
+
+//  reads the data member QSSGRhiContext * QSSGRhiContextPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QSSGRhiContext *ritual_get_21QSSGRhiContextPrivate5q_ptr(
+    QSSGRhiContextPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QSSGRhiContext * QSSGRhiContextPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate5q_ptr(
+    QSSGRhiContextPrivate *self,
+    QSSGRhiContext *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QRhi * QSSGRhiContextPrivate::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_21QSSGRhiContextPrivate5m_rhi(QSSGRhiContextPrivate *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QSSGRhiContextPrivate::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate5m_rhi(
+    QSSGRhiContextPrivate *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      QSSGRhiContextPrivate::m_mainRpDesc
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_21QSSGRhiContextPrivate12m_mainRpDesc(
+    QSSGRhiContextPrivate *self) {
+  return self->m_mainRpDesc;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      QSSGRhiContextPrivate::m_mainRpDesc
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate12m_mainRpDesc(
+    QSSGRhiContextPrivate *self,
+    QRhiRenderPassDescriptor *value) {
+  self->m_mainRpDesc = value;
+}
+
+//  reads the data member QRhiCommandBuffer * QSSGRhiContextPrivate::m_cb
+extern "C" Q_DECL_EXPORT
+QRhiCommandBuffer *ritual_get_21QSSGRhiContextPrivate4m_cb(
+    QSSGRhiContextPrivate *self) {
+  return self->m_cb;
+}
+
+//  writes the data member QRhiCommandBuffer * QSSGRhiContextPrivate::m_cb
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate4m_cb(
+    QSSGRhiContextPrivate *self,
+    QRhiCommandBuffer *value) {
+  self->m_cb = value;
+}
+
+//  reads the data member QRhiRenderTarget * QSSGRhiContextPrivate::m_rt
+extern "C" Q_DECL_EXPORT
+QRhiRenderTarget *ritual_get_21QSSGRhiContextPrivate4m_rt(
+    QSSGRhiContextPrivate *self) {
+  return self->m_rt;
+}
+
+//  writes the data member QRhiRenderTarget * QSSGRhiContextPrivate::m_rt
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate4m_rt(
+    QSSGRhiContextPrivate *self,
+    QRhiRenderTarget *value) {
+  self->m_rt = value;
+}
+
+//  reads the data member int QSSGRhiContextPrivate::m_mainSamples
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSSGRhiContextPrivate13m_mainSamples(
+    QSSGRhiContextPrivate *self) {
+  return self->m_mainSamples;
+}
+
+//  writes the data member int QSSGRhiContextPrivate::m_mainSamples
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate13m_mainSamples(
+    QSSGRhiContextPrivate *self,
+    int value) {
+  self->m_mainSamples = value;
+}
+
+//  reads the data member int QSSGRhiContextPrivate::m_mainViewCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSSGRhiContextPrivate15m_mainViewCount(
+    QSSGRhiContextPrivate *self) {
+  return self->m_mainViewCount;
+}
+
+//  writes the data member int QSSGRhiContextPrivate::m_mainViewCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate15m_mainViewCount(
+    QSSGRhiContextPrivate *self,
+    int value) {
+  self->m_mainViewCount = value;
+}
+
+//  reads the data member QSSGRhiContextStats QSSGRhiContextPrivate::m_stats
+extern "C" Q_DECL_EXPORT
+QSSGRhiContextStats *ritual_get_21QSSGRhiContextPrivate7m_stats(
+    QSSGRhiContextPrivate *self) {
+  return &self->m_stats;
+}
+
+//  writes the data member QSSGRhiContextStats QSSGRhiContextPrivate::m_stats
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate7m_stats(
+    QSSGRhiContextPrivate *self,
+    const QSSGRhiContextStats *value) {
+  self->m_stats = *value;
+}

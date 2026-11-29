@@ -14,6 +14,28 @@
     "ritual_ZN28QQuickAnchorAnimationPrivateC1Ev": ["address"],
     "ritual_take_QQuickAnchorAnimationPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_28QQuickAnchorAnimationPrivate12interpolator": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickAnchorAnimationPrivate12interpolator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickAnchorAnimationPrivate8duration": ["int", "address"],
+    "ritual_set_28QQuickAnchorAnimationPrivate8duration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickAnchorAnimationPrivate6easing": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickAnchorAnimationPrivate6easing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickAnchorAnimationPrivate7targets": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickAnchorAnimationPrivate7targets": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -75,3 +75,15 @@ void ritual_ZN28QRhiTextureUploadDescriptionD1Ev(
     QRhiTextureUploadDescription *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiTextureUploadDescription::QRhiTextureUploadDescription(const
+//      QRhiTextureUploadDescription &other)
+extern "C" Q_DECL_EXPORT
+QRhiTextureUploadDescription *ritual_ZN28QRhiTextureUploadDescriptionC1ERKS_(
+    const QRhiTextureUploadDescription *other) {
+  return new QRhiTextureUploadDescription(*other);
+}

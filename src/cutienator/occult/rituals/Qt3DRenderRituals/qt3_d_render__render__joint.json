@@ -51,6 +51,40 @@
     ],
     "ritual_drop_Qt3DRender_Render_Joint__Qt3DRender_Render_HSkeleton": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render5Joint19m_inverseBindMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render5Joint19m_inverseBindMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render5Joint11m_localPose": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render5Joint11m_localPose": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render5Joint15m_childJointIds": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render5Joint15m_childJointIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render5Joint6m_name": ["text", "address"],
+    "ritual_set_10Qt3DRender6Render5Joint6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DRender6Render5Joint14m_jointManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render5Joint14m_jointManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render5Joint17m_skeletonManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render5Joint17m_skeletonManager": [
+      "nothing", "address", "address"
     ]
   }
 }

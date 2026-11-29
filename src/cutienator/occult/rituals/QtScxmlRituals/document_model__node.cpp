@@ -359,3 +359,60 @@ DocumentModel::Scxml *ritual_own_ZN13DocumentModel4Node7asScxmlEv(
     DocumentModel::Node *self) {
   return self->DocumentModel::Node::asScxml();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member XmlLocation DocumentModel::Node::xmlLocation
+extern "C" Q_DECL_EXPORT
+DocumentModel::XmlLocation *ritual_get_13DocumentModel4Node11xmlLocation(
+    DocumentModel::Node *self) {
+  return &self->xmlLocation;
+}
+
+//  writes the data member XmlLocation DocumentModel::Node::xmlLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel4Node11xmlLocation(
+    DocumentModel::Node *self,
+    const DocumentModel::XmlLocation *value) {
+  self->xmlLocation = *value;
+}
+
+//  QList<DocumentModel::Node *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::Node *> *ritual_list_make_DocumentModel__Node_ptr() {
+  return new QList<DocumentModel::Node *>();
+}
+
+//  void QList<DocumentModel::Node *>::append(const DocumentModel::Node *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_DocumentModel__Node_ptr(
+    QList<DocumentModel::Node *> *self,
+    DocumentModel::Node *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<DocumentModel::Node *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_DocumentModel__Node_ptr(
+    const QList<DocumentModel::Node *> *self) {
+  return self->size();
+}
+
+//  const DocumentModel::Node * &QList<DocumentModel::Node *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+DocumentModel::Node *ritual_list_at_DocumentModel__Node_ptr(
+    const QList<DocumentModel::Node *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<DocumentModel::Node *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_DocumentModel__Node_ptr(
+    QList<DocumentModel::Node *> *self) {
+  delete self;
+}

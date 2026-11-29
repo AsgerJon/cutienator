@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -58,7 +60,11 @@ class QBoxPlotModelMapperPrivate(QObject):
   'boxValueChanged', 'handleSeriesDestroyed', 'initializeBoxFromModel',
   'boxSet', 'boxModelIndex', 'insertData', 'removeData', 'blockModelSignals',
   'blockSeriesSignals', 'q_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QBoxPlotModelMapperPrivate that Python
+  can read are attributes, 11 in all: 'm_series', 'm_boxSets', 'm_model',
+  'm_first', 'm_count', 'm_orientation', 'm_firstBoxSetSection',
+  'm_lastBoxSetSection', 'm_seriesSignalsBlock', 'm_modelSignalsBlock',
+  'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +159,166 @@ class QBoxPlotModelMapperPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBoxPlotModelMapperPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_series = Field()
+  m_boxSets = Field()
+  m_model = Field()
+  m_first = Field()
+  m_count = Field()
+  m_orientation = Field()
+  m_firstBoxSetSection = Field()
+  m_lastBoxSetSection = Field()
+  m_seriesSignalsBlock = Field()
+  m_modelSignalsBlock = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QBoxPlotSeries]:
+    """
+    Reads Qt's data member 'QBoxPlotSeries *
+    QBoxPlotModelMapperPrivate::m_series'.
+    """
+    #  reads the data member QBoxPlotSeries *
+    #      QBoxPlotModelMapperPrivate::m_series
+    address = self.uglySide.call(
+        'ritual_get_26QBoxPlotModelMapperPrivate8m_series',
+    )
+    from . import QBoxPlotSeries
+    return QBoxPlotSeries._cuteAt(address)
+
+  @m_boxSets.GET
+  def _getM_boxSets(self) -> QList[QBoxSet]:
+    """
+    Reads Qt's data member 'QList<QBoxSet *>
+    QBoxPlotModelMapperPrivate::m_boxSets' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QBoxPlotModelMapperPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QBoxSet *>
+    #      QBoxPlotModelMapperPrivate::m_boxSets
+    address = self.uglySide.call(
+        'ritual_get_26QBoxPlotModelMapperPrivate9m_boxSets',
+    )
+    from . import QBoxSet
+    return QList[QBoxSet]._cuteInside(address, self)
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[QAbstractItemModel]:
+    """
+    Reads Qt's data member 'QAbstractItemModel *
+    QBoxPlotModelMapperPrivate::m_model'.
+    """
+    #  reads the data member QAbstractItemModel *
+    #      QBoxPlotModelMapperPrivate::m_model
+    address = self.uglySide.call(
+        'ritual_get_26QBoxPlotModelMapperPrivate7m_model',
+    )
+    from ..QtCore import QAbstractItemModel
+    return QAbstractItemModel._cuteAt(address)
+
+  @m_first.GET
+  def _getM_first(self) -> int:
+    """
+    Reads Qt's data member 'int QBoxPlotModelMapperPrivate::m_first'.
+    """
+    #  reads the data member int QBoxPlotModelMapperPrivate::m_first
+    return self.uglySide.call(
+        'ritual_get_26QBoxPlotModelMapperPrivate7m_first',
+    )
+
+  @m_count.GET
+  def _getM_count(self) -> int:
+    """
+    Reads Qt's data member 'int QBoxPlotModelMapperPrivate::m_count'.
+    """
+    #  reads the data member int QBoxPlotModelMapperPrivate::m_count
+    return self.uglySide.call(
+        'ritual_get_26QBoxPlotModelMapperPrivate7m_count',
+    )
+
+  @m_orientation.GET
+  def _getM_orientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QBoxPlotModelMapperPrivate::m_orientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      QBoxPlotModelMapperPrivate::m_orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_26QBoxPlotModelMapperPrivate13m_orientation',
+    ))
+
+  @m_firstBoxSetSection.GET
+  def _getM_firstBoxSetSection(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QBoxPlotModelMapperPrivate::m_firstBoxSetSection'.
+    """
+    #  reads the data member int
+    #      QBoxPlotModelMapperPrivate::m_firstBoxSetSection
+    return self.uglySide.call(
+        'ritual_get_26QBoxPlotModelMapperPrivate20m_firstBoxSetSection',
+    )
+
+  @m_lastBoxSetSection.GET
+  def _getM_lastBoxSetSection(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QBoxPlotModelMapperPrivate::m_lastBoxSetSection'.
+    """
+    #  reads the data member int
+    #      QBoxPlotModelMapperPrivate::m_lastBoxSetSection
+    return self.uglySide.call(
+        'ritual_get_26QBoxPlotModelMapperPrivate19m_lastBoxSetSection',
+    )
+
+  @m_seriesSignalsBlock.GET
+  def _getM_seriesSignalsBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QBoxPlotModelMapperPrivate::m_seriesSignalsBlock'.
+    """
+    #  reads the data member bool
+    #      QBoxPlotModelMapperPrivate::m_seriesSignalsBlock
+    return self.uglySide.call(
+        'ritual_get_26QBoxPlotModelMapperPrivate20m_seriesSignalsBlock',
+    )
+
+  @m_modelSignalsBlock.GET
+  def _getM_modelSignalsBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QBoxPlotModelMapperPrivate::m_modelSignalsBlock'.
+    """
+    #  reads the data member bool
+    #      QBoxPlotModelMapperPrivate::m_modelSignalsBlock
+    return self.uglySide.call(
+        'ritual_get_26QBoxPlotModelMapperPrivate19m_modelSignalsBlock',
+    )
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QBoxPlotModelMapper]:
+    """
+    Reads Qt's data member 'QBoxPlotModelMapper *
+    QBoxPlotModelMapperPrivate::q_ptr'.
+    """
+    #  reads the data member QBoxPlotModelMapper *
+    #      QBoxPlotModelMapperPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_26QBoxPlotModelMapperPrivate5q_ptr',
+    )
+    from . import QBoxPlotModelMapper
+    return QBoxPlotModelMapper._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -185,6 +345,182 @@ class QBoxPlotModelMapperPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_series.SET
+  def _setM_series(self, value: QBoxPlotSeries) -> None:
+    """
+    Writes Qt's data member 'QBoxPlotSeries *
+    QBoxPlotModelMapperPrivate::m_series'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QBoxPlotSeries
+    if not isinstance(value, (QBoxPlotSeries, NoneType)):
+      raise TypeException('m_series', value, QBoxPlotSeries, NoneType)
+    #  writes the data member QBoxPlotSeries *
+    #      QBoxPlotModelMapperPrivate::m_series
+    self.uglySide.call(
+        'ritual_set_26QBoxPlotModelMapperPrivate8m_series',
+        self._addressOf(value),
+    )
+
+  @m_boxSets.SET
+  def _setM_boxSets(self, value: QList[QBoxSet]) -> None:
+    """
+    Writes Qt's data member 'QList<QBoxSet *>
+    QBoxPlotModelMapperPrivate::m_boxSets'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QBoxSet
+    if isinstance(value, (list, tuple)):
+      value = QList[QBoxSet](value)
+    if not isinstance(value, QList[QBoxSet]):
+      raise TypeException('m_boxSets', value, QList[QBoxSet])
+    #  writes the data member QList<QBoxSet *>
+    #      QBoxPlotModelMapperPrivate::m_boxSets
+    self.uglySide.call(
+        'ritual_set_26QBoxPlotModelMapperPrivate9m_boxSets',
+        self._valueOf(value),
+    )
+
+  @m_model.SET
+  def _setM_model(self, value: QAbstractItemModel) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemModel *
+    QBoxPlotModelMapperPrivate::m_model'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QAbstractItemModel
+    if not isinstance(value, (QAbstractItemModel, NoneType)):
+      raise TypeException('m_model', value, QAbstractItemModel, NoneType)
+    #  writes the data member QAbstractItemModel *
+    #      QBoxPlotModelMapperPrivate::m_model
+    self.uglySide.call(
+        'ritual_set_26QBoxPlotModelMapperPrivate7m_model',
+        self._addressOf(value),
+    )
+
+  @m_first.SET
+  def _setM_first(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QBoxPlotModelMapperPrivate::m_first'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_first', value, int)
+    #  writes the data member int QBoxPlotModelMapperPrivate::m_first
+    self.uglySide.call(
+        'ritual_set_26QBoxPlotModelMapperPrivate7m_first', value,
+    )
+
+  @m_count.SET
+  def _setM_count(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QBoxPlotModelMapperPrivate::m_count'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_count', value, int)
+    #  writes the data member int QBoxPlotModelMapperPrivate::m_count
+    self.uglySide.call(
+        'ritual_set_26QBoxPlotModelMapperPrivate7m_count', value,
+    )
+
+  @m_orientation.SET
+  def _setM_orientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QBoxPlotModelMapperPrivate::m_orientation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('m_orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QBoxPlotModelMapperPrivate::m_orientation
+    self.uglySide.call(
+        'ritual_set_26QBoxPlotModelMapperPrivate13m_orientation',
+        value.value,
+    )
+
+  @m_firstBoxSetSection.SET
+  def _setM_firstBoxSetSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QBoxPlotModelMapperPrivate::m_firstBoxSetSection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_firstBoxSetSection', value, int)
+    #  writes the data member int
+    #      QBoxPlotModelMapperPrivate::m_firstBoxSetSection
+    self.uglySide.call(
+        'ritual_set_26QBoxPlotModelMapperPrivate20m_firstBoxSetSection',
+        value,
+    )
+
+  @m_lastBoxSetSection.SET
+  def _setM_lastBoxSetSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QBoxPlotModelMapperPrivate::m_lastBoxSetSection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastBoxSetSection', value, int)
+    #  writes the data member int
+    #      QBoxPlotModelMapperPrivate::m_lastBoxSetSection
+    self.uglySide.call(
+        'ritual_set_26QBoxPlotModelMapperPrivate19m_lastBoxSetSection',
+        value,
+    )
+
+  @m_seriesSignalsBlock.SET
+  def _setM_seriesSignalsBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QBoxPlotModelMapperPrivate::m_seriesSignalsBlock'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_seriesSignalsBlock', value, bool)
+    #  writes the data member bool
+    #      QBoxPlotModelMapperPrivate::m_seriesSignalsBlock
+    self.uglySide.call(
+        'ritual_set_26QBoxPlotModelMapperPrivate20m_seriesSignalsBlock',
+        value,
+    )
+
+  @m_modelSignalsBlock.SET
+  def _setM_modelSignalsBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QBoxPlotModelMapperPrivate::m_modelSignalsBlock'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_modelSignalsBlock', value, bool)
+    #  writes the data member bool
+    #      QBoxPlotModelMapperPrivate::m_modelSignalsBlock
+    self.uglySide.call(
+        'ritual_set_26QBoxPlotModelMapperPrivate19m_modelSignalsBlock',
+        value,
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QBoxPlotModelMapper) -> None:
+    """
+    Writes Qt's data member 'QBoxPlotModelMapper *
+    QBoxPlotModelMapperPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QBoxPlotModelMapper
+    if not isinstance(value, (QBoxPlotModelMapper, NoneType)):
+      raise TypeException('q_ptr', value, QBoxPlotModelMapper, NoneType)
+    #  writes the data member QBoxPlotModelMapper *
+    #      QBoxPlotModelMapperPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_26QBoxPlotModelMapperPrivate5q_ptr',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

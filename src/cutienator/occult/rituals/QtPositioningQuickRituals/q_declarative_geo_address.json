@@ -102,6 +102,10 @@
     ],
     "ritual_ZN22QDeclarativeGeoAddress22isTextGeneratedChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_22QDeclarativeGeoAddress9m_address": ["address", "address"],
+    "ritual_set_22QDeclarativeGeoAddress9m_address": [
+      "nothing", "address", "address"
     ]
   }
 }

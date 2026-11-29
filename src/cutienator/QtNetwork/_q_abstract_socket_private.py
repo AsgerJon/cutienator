@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QIODevicePrivate
+from ..QtCore import QIODevicePrivate, QList
 from . import QAbstractSocket, QAbstractSocketEngineReceiver
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -67,7 +69,17 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
   'emitReadyRead', 'emitBytesWritten', 'setError', 'setErrorAndEmit',
   'pauseSocketNotifiers', 'resumeSocketNotifiers', 'getSocketEngine'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QAbstractSocketPrivate that Python
+  can read are attributes, 33 in all: 'emittedReadyRead',
+  'emittedBytesWritten', 'abortCalled', 'pendingClose', 'pauseMode',
+  'hostName', 'port', 'host', 'addresses', 'localPort', 'peerPort',
+  'localAddress', 'peerAddress', 'peerName', 'socketEngine',
+  'cachedSocketDescriptor', 'proxy', 'proxyInUse', 'protocolTag',
+  'readBufferMaxSize', 'isBuffered', 'hasPendingData', 'hasPendingDatagram',
+  'bytesWrittenEmissionCount', 'connectTimer', 'hostLookupId', 'socketType',
+  'state', 'socketError', 'preferredNetworkLayerProtocol',
+  'prePauseReadSocketNotifierState', 'prePauseWriteSocketNotifierState',
+  'prePauseExceptionSocketNotifierState'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -254,6 +266,44 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractSocketPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  emittedReadyRead = Field()
+  emittedBytesWritten = Field()
+  abortCalled = Field()
+  pendingClose = Field()
+  pauseMode = Field()
+  hostName = Field()
+  port = Field()
+  host = Field()
+  addresses = Field()
+  localPort = Field()
+  peerPort = Field()
+  localAddress = Field()
+  peerAddress = Field()
+  peerName = Field()
+  socketEngine = Field()
+  cachedSocketDescriptor = Field()
+  proxy = Field()
+  proxyInUse = Field()
+  protocolTag = Field()
+  readBufferMaxSize = Field()
+  isBuffered = Field()
+  hasPendingData = Field()
+  hasPendingDatagram = Field()
+  bytesWrittenEmissionCount = Field()
+  connectTimer = Field()
+  hostLookupId = Field()
+  socketType = Field()
+  state = Field()
+  socketError = Field()
+  preferredNetworkLayerProtocol = Field()
+  prePauseReadSocketNotifierState = Field()
+  prePauseWriteSocketNotifierState = Field()
+  prePauseExceptionSocketNotifierState = Field()
 
   #  Virtual Variables
 
@@ -261,9 +311,878 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @emittedReadyRead.GET
+  def _getEmittedReadyRead(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractSocketPrivate::emittedReadyRead'.
+    """
+    #  reads the data member bool QAbstractSocketPrivate::emittedReadyRead
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate16emittedReadyRead',
+    )
+
+  @emittedBytesWritten.GET
+  def _getEmittedBytesWritten(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractSocketPrivate::emittedBytesWritten'.
+    """
+    #  reads the data member bool QAbstractSocketPrivate::emittedBytesWritten
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate19emittedBytesWritten',
+    )
+
+  @abortCalled.GET
+  def _getAbortCalled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractSocketPrivate::abortCalled'.
+    """
+    #  reads the data member bool QAbstractSocketPrivate::abortCalled
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate11abortCalled',
+    )
+
+  @pendingClose.GET
+  def _getPendingClose(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractSocketPrivate::pendingClose'.
+    """
+    #  reads the data member bool QAbstractSocketPrivate::pendingClose
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate12pendingClose',
+    )
+
+  @pauseMode.GET
+  def _getPauseMode(self) -> QAbstractSocket.PauseModes:
+    """
+    Reads Qt's data member 'QAbstractSocket::PauseModes
+    QAbstractSocketPrivate::pauseMode'.
+    """
+    #  reads the data member QAbstractSocket::PauseModes
+    #      QAbstractSocketPrivate::pauseMode
+    return QAbstractSocket.PauseModes(self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate9pauseMode',
+    ))
+
+  @hostName.GET
+  def _getHostName(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractSocketPrivate::hostName'.
+    """
+    #  reads the data member QString QAbstractSocketPrivate::hostName
+    return self.uglySide.call('ritual_get_22QAbstractSocketPrivate8hostName')
+
+  @port.GET
+  def _getPort(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QAbstractSocketPrivate::port'.
+    """
+    #  reads the data member quint16 QAbstractSocketPrivate::port
+    return self.uglySide.call('ritual_get_22QAbstractSocketPrivate4port')
+
+  @host.GET
+  def _getHost(self) -> QHostAddress:
+    """
+    Reads Qt's data member 'QHostAddress QAbstractSocketPrivate::host' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractSocketPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QHostAddress QAbstractSocketPrivate::host
+    address = self.uglySide.call('ritual_get_22QAbstractSocketPrivate4host')
+    from . import QHostAddress
+    return QHostAddress._cuteInside(address, self)
+
+  @addresses.GET
+  def _getAddresses(self) -> QList[QHostAddress]:
+    """
+    Reads Qt's data member 'QList<QHostAddress>
+    QAbstractSocketPrivate::addresses' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QAbstractSocketPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QHostAddress>
+    #      QAbstractSocketPrivate::addresses
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate9addresses',
+    )
+    from . import QHostAddress
+    return QList[QHostAddress]._cuteInside(address, self)
+
+  @localPort.GET
+  def _getLocalPort(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QAbstractSocketPrivate::localPort'.
+    """
+    #  reads the data member quint16 QAbstractSocketPrivate::localPort
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate9localPort',
+    )
+
+  @peerPort.GET
+  def _getPeerPort(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QAbstractSocketPrivate::peerPort'.
+    """
+    #  reads the data member quint16 QAbstractSocketPrivate::peerPort
+    return self.uglySide.call('ritual_get_22QAbstractSocketPrivate8peerPort')
+
+  @localAddress.GET
+  def _getLocalAddress(self) -> QHostAddress:
+    """
+    Reads Qt's data member 'QHostAddress
+    QAbstractSocketPrivate::localAddress' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QAbstractSocketPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHostAddress
+    #      QAbstractSocketPrivate::localAddress
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate12localAddress',
+    )
+    from . import QHostAddress
+    return QHostAddress._cuteInside(address, self)
+
+  @peerAddress.GET
+  def _getPeerAddress(self) -> QHostAddress:
+    """
+    Reads Qt's data member 'QHostAddress QAbstractSocketPrivate::peerAddress'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractSocketPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QHostAddress QAbstractSocketPrivate::peerAddress
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate11peerAddress',
+    )
+    from . import QHostAddress
+    return QHostAddress._cuteInside(address, self)
+
+  @peerName.GET
+  def _getPeerName(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractSocketPrivate::peerName'.
+    """
+    #  reads the data member QString QAbstractSocketPrivate::peerName
+    return self.uglySide.call('ritual_get_22QAbstractSocketPrivate8peerName')
+
+  @socketEngine.GET
+  def _getSocketEngine(self) -> Optional[QAbstractSocketEngine]:
+    """
+    Reads Qt's data member 'QAbstractSocketEngine *
+    QAbstractSocketPrivate::socketEngine'.
+    """
+    #  reads the data member QAbstractSocketEngine *
+    #      QAbstractSocketPrivate::socketEngine
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate12socketEngine',
+    )
+    from . import QAbstractSocketEngine
+    return QAbstractSocketEngine._cuteAt(address)
+
+  @cachedSocketDescriptor.GET
+  def _getCachedSocketDescriptor(self) -> int:
+    """
+    Reads Qt's data member 'qintptr
+    QAbstractSocketPrivate::cachedSocketDescriptor'.
+    """
+    #  reads the data member qintptr
+    #      QAbstractSocketPrivate::cachedSocketDescriptor
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate22cachedSocketDescriptor',
+    )
+
+  @proxy.GET
+  def _getProxy(self) -> QNetworkProxy:
+    """
+    Reads Qt's data member 'QNetworkProxy QAbstractSocketPrivate::proxy' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractSocketPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QNetworkProxy QAbstractSocketPrivate::proxy
+    address = self.uglySide.call('ritual_get_22QAbstractSocketPrivate5proxy')
+    from . import QNetworkProxy
+    return QNetworkProxy._cuteInside(address, self)
+
+  @proxyInUse.GET
+  def _getProxyInUse(self) -> QNetworkProxy:
+    """
+    Reads Qt's data member 'QNetworkProxy QAbstractSocketPrivate::proxyInUse'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractSocketPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QNetworkProxy QAbstractSocketPrivate::proxyInUse
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate10proxyInUse',
+    )
+    from . import QNetworkProxy
+    return QNetworkProxy._cuteInside(address, self)
+
+  @protocolTag.GET
+  def _getProtocolTag(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractSocketPrivate::protocolTag'.
+    """
+    #  reads the data member QString QAbstractSocketPrivate::protocolTag
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate11protocolTag',
+    )
+
+  @readBufferMaxSize.GET
+  def _getReadBufferMaxSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QAbstractSocketPrivate::readBufferMaxSize'.
+    """
+    #  reads the data member qint64 QAbstractSocketPrivate::readBufferMaxSize
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate17readBufferMaxSize',
+    )
+
+  @isBuffered.GET
+  def _getIsBuffered(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractSocketPrivate::isBuffered'.
+    """
+    #  reads the data member bool QAbstractSocketPrivate::isBuffered
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate10isBuffered',
+    )
+
+  @hasPendingData.GET
+  def _getHasPendingData(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractSocketPrivate::hasPendingData'.
+    """
+    #  reads the data member bool QAbstractSocketPrivate::hasPendingData
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate14hasPendingData',
+    )
+
+  @hasPendingDatagram.GET
+  def _getHasPendingDatagram(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractSocketPrivate::hasPendingDatagram'.
+    """
+    #  reads the data member bool QAbstractSocketPrivate::hasPendingDatagram
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate18hasPendingDatagram',
+    )
+
+  @bytesWrittenEmissionCount.GET
+  def _getBytesWrittenEmissionCount(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QAbstractSocketPrivate::bytesWrittenEmissionCount'.
+    """
+    #  reads the data member quint32
+    #      QAbstractSocketPrivate::bytesWrittenEmissionCount
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate25bytesWrittenEmissionCount',
+    )
+
+  @connectTimer.GET
+  def _getConnectTimer(self) -> Optional[QTimer]:
+    """
+    Reads Qt's data member 'QTimer * QAbstractSocketPrivate::connectTimer'.
+    """
+    #  reads the data member QTimer * QAbstractSocketPrivate::connectTimer
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate12connectTimer',
+    )
+    from ..QtCore import QTimer
+    return QTimer._cuteAt(address)
+
+  @hostLookupId.GET
+  def _getHostLookupId(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractSocketPrivate::hostLookupId'.
+    """
+    #  reads the data member int QAbstractSocketPrivate::hostLookupId
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate12hostLookupId',
+    )
+
+  @socketType.GET
+  def _getSocketType(self) -> QAbstractSocket.SocketType:
+    """
+    Reads Qt's data member 'QAbstractSocket::SocketType
+    QAbstractSocketPrivate::socketType'.
+    """
+    #  reads the data member QAbstractSocket::SocketType
+    #      QAbstractSocketPrivate::socketType
+    return QAbstractSocket.SocketType(self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate10socketType',
+    ))
+
+  @state.GET
+  def _getState(self) -> QAbstractSocket.SocketState:
+    """
+    Reads Qt's data member 'QAbstractSocket::SocketState
+    QAbstractSocketPrivate::state'.
+    """
+    #  reads the data member QAbstractSocket::SocketState
+    #      QAbstractSocketPrivate::state
+    return QAbstractSocket.SocketState(self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate5state',
+    ))
+
+  @socketError.GET
+  def _getSocketError(self) -> QAbstractSocket.SocketError:
+    """
+    Reads Qt's data member 'QAbstractSocket::SocketError
+    QAbstractSocketPrivate::socketError'.
+    """
+    #  reads the data member QAbstractSocket::SocketError
+    #      QAbstractSocketPrivate::socketError
+    return QAbstractSocket.SocketError(self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate11socketError',
+    ))
+
+  @preferredNetworkLayerProtocol.GET
+  def _getPreferredNetworkLayerProtocol(
+      self,
+  ) -> QAbstractSocket.NetworkLayerProtocol:
+    """
+    Reads Qt's data member 'QAbstractSocket::NetworkLayerProtocol
+    QAbstractSocketPrivate::preferredNetworkLayerProtocol'.
+    """
+    #  reads the data member QAbstractSocket::NetworkLayerProtocol
+    #      QAbstractSocketPrivate::preferredNetworkLayerProtocol
+    return QAbstractSocket.NetworkLayerProtocol(self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate29preferredNetworkLayerProtocol',
+    ))
+
+  @prePauseReadSocketNotifierState.GET
+  def _getPrePauseReadSocketNotifierState(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractSocketPrivate::prePauseReadSocketNotifierState'.
+    """
+    #  reads the data member bool
+    #      QAbstractSocketPrivate::prePauseReadSocketNotifierState
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate31prePauseReadSocketNotifierSta'
+        'te',
+    )
+
+  @prePauseWriteSocketNotifierState.GET
+  def _getPrePauseWriteSocketNotifierState(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractSocketPrivate::prePauseWriteSocketNotifierState'.
+    """
+    #  reads the data member bool
+    #      QAbstractSocketPrivate::prePauseWriteSocketNotifierState
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate32prePauseWriteSocketNotifierSt'
+        'ate',
+    )
+
+  @prePauseExceptionSocketNotifierState.GET
+  def _getPrePauseExceptionSocketNotifierState(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractSocketPrivate::prePauseExceptionSocketNotifierState'.
+    """
+    #  reads the data member bool
+    #      QAbstractSocketPrivate::prePauseExceptionSocketNotifierState
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSocketPrivate36prePauseExceptionSocketNotifi'
+        'erState',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @emittedReadyRead.SET
+  def _setEmittedReadyRead(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractSocketPrivate::emittedReadyRead'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('emittedReadyRead', value, bool)
+    #  writes the data member bool QAbstractSocketPrivate::emittedReadyRead
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate16emittedReadyRead', value,
+    )
+
+  @emittedBytesWritten.SET
+  def _setEmittedBytesWritten(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractSocketPrivate::emittedBytesWritten'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('emittedBytesWritten', value, bool)
+    #  writes the data member bool
+    #      QAbstractSocketPrivate::emittedBytesWritten
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate19emittedBytesWritten', value,
+    )
+
+  @abortCalled.SET
+  def _setAbortCalled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractSocketPrivate::abortCalled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('abortCalled', value, bool)
+    #  writes the data member bool QAbstractSocketPrivate::abortCalled
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate11abortCalled', value,
+    )
+
+  @pendingClose.SET
+  def _setPendingClose(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractSocketPrivate::pendingClose'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pendingClose', value, bool)
+    #  writes the data member bool QAbstractSocketPrivate::pendingClose
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate12pendingClose', value,
+    )
+
+  @pauseMode.SET
+  def _setPauseMode(self, value: QAbstractSocket.PauseModes) -> None:
+    """
+    Writes Qt's data member 'QAbstractSocket::PauseModes
+    QAbstractSocketPrivate::pauseMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSocket.PauseModes):
+      raise TypeException('pauseMode', value, QAbstractSocket.PauseModes)
+    #  writes the data member QAbstractSocket::PauseModes
+    #      QAbstractSocketPrivate::pauseMode
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate9pauseMode', value.value,
+    )
+
+  @hostName.SET
+  def _setHostName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractSocketPrivate::hostName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('hostName', value, str)
+    #  writes the data member QString QAbstractSocketPrivate::hostName
+    self.uglySide.call('ritual_set_22QAbstractSocketPrivate8hostName', value)
+
+  @port.SET
+  def _setPort(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QAbstractSocketPrivate::port'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('port', value, int)
+    #  writes the data member quint16 QAbstractSocketPrivate::port
+    self.uglySide.call('ritual_set_22QAbstractSocketPrivate4port', value)
+
+  @host.SET
+  def _setHost(self, value: QHostAddress) -> None:
+    """
+    Writes Qt's data member 'QHostAddress QAbstractSocketPrivate::host'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QHostAddress
+    if not isinstance(value, QHostAddress):
+      raise TypeException('host', value, QHostAddress)
+    #  writes the data member QHostAddress QAbstractSocketPrivate::host
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate4host', self._valueOf(value),
+    )
+
+  @addresses.SET
+  def _setAddresses(self, value: QList[QHostAddress]) -> None:
+    """
+    Writes Qt's data member 'QList<QHostAddress>
+    QAbstractSocketPrivate::addresses'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QHostAddress
+    if isinstance(value, (list, tuple)):
+      value = QList[QHostAddress](value)
+    if not isinstance(value, QList[QHostAddress]):
+      raise TypeException('addresses', value, QList[QHostAddress])
+    #  writes the data member QList<QHostAddress>
+    #      QAbstractSocketPrivate::addresses
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate9addresses',
+        self._valueOf(value),
+    )
+
+  @localPort.SET
+  def _setLocalPort(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QAbstractSocketPrivate::localPort'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('localPort', value, int)
+    #  writes the data member quint16 QAbstractSocketPrivate::localPort
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate9localPort', value,
+    )
+
+  @peerPort.SET
+  def _setPeerPort(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QAbstractSocketPrivate::peerPort'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('peerPort', value, int)
+    #  writes the data member quint16 QAbstractSocketPrivate::peerPort
+    self.uglySide.call('ritual_set_22QAbstractSocketPrivate8peerPort', value)
+
+  @localAddress.SET
+  def _setLocalAddress(self, value: QHostAddress) -> None:
+    """
+    Writes Qt's data member 'QHostAddress
+    QAbstractSocketPrivate::localAddress'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QHostAddress
+    if not isinstance(value, QHostAddress):
+      raise TypeException('localAddress', value, QHostAddress)
+    #  writes the data member QHostAddress
+    #      QAbstractSocketPrivate::localAddress
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate12localAddress',
+        self._valueOf(value),
+    )
+
+  @peerAddress.SET
+  def _setPeerAddress(self, value: QHostAddress) -> None:
+    """
+    Writes Qt's data member 'QHostAddress
+    QAbstractSocketPrivate::peerAddress'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QHostAddress
+    if not isinstance(value, QHostAddress):
+      raise TypeException('peerAddress', value, QHostAddress)
+    #  writes the data member QHostAddress
+    #      QAbstractSocketPrivate::peerAddress
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate11peerAddress',
+        self._valueOf(value),
+    )
+
+  @peerName.SET
+  def _setPeerName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractSocketPrivate::peerName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('peerName', value, str)
+    #  writes the data member QString QAbstractSocketPrivate::peerName
+    self.uglySide.call('ritual_set_22QAbstractSocketPrivate8peerName', value)
+
+  @socketEngine.SET
+  def _setSocketEngine(self, value: QAbstractSocketEngine) -> None:
+    """
+    Writes Qt's data member 'QAbstractSocketEngine *
+    QAbstractSocketPrivate::socketEngine'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QAbstractSocketEngine
+    if not isinstance(value, (QAbstractSocketEngine, NoneType)):
+      raise TypeException(
+          'socketEngine', value, QAbstractSocketEngine, NoneType)
+    #  writes the data member QAbstractSocketEngine *
+    #      QAbstractSocketPrivate::socketEngine
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate12socketEngine',
+        self._addressOf(value),
+    )
+
+  @cachedSocketDescriptor.SET
+  def _setCachedSocketDescriptor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qintptr
+    QAbstractSocketPrivate::cachedSocketDescriptor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cachedSocketDescriptor', value, int)
+    #  writes the data member qintptr
+    #      QAbstractSocketPrivate::cachedSocketDescriptor
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate22cachedSocketDescriptor', value,
+    )
+
+  @proxy.SET
+  def _setProxy(self, value: QNetworkProxy) -> None:
+    """
+    Writes Qt's data member 'QNetworkProxy QAbstractSocketPrivate::proxy'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QNetworkProxy
+    if not isinstance(value, QNetworkProxy):
+      raise TypeException('proxy', value, QNetworkProxy)
+    #  writes the data member QNetworkProxy QAbstractSocketPrivate::proxy
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate5proxy', self._valueOf(value),
+    )
+
+  @proxyInUse.SET
+  def _setProxyInUse(self, value: QNetworkProxy) -> None:
+    """
+    Writes Qt's data member 'QNetworkProxy
+    QAbstractSocketPrivate::proxyInUse'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QNetworkProxy
+    if not isinstance(value, QNetworkProxy):
+      raise TypeException('proxyInUse', value, QNetworkProxy)
+    #  writes the data member QNetworkProxy
+    #      QAbstractSocketPrivate::proxyInUse
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate10proxyInUse',
+        self._valueOf(value),
+    )
+
+  @protocolTag.SET
+  def _setProtocolTag(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractSocketPrivate::protocolTag'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('protocolTag', value, str)
+    #  writes the data member QString QAbstractSocketPrivate::protocolTag
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate11protocolTag', value,
+    )
+
+  @readBufferMaxSize.SET
+  def _setReadBufferMaxSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QAbstractSocketPrivate::readBufferMaxSize'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('readBufferMaxSize', value, int)
+    #  writes the data member qint64
+    #      QAbstractSocketPrivate::readBufferMaxSize
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate17readBufferMaxSize', value,
+    )
+
+  @isBuffered.SET
+  def _setIsBuffered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractSocketPrivate::isBuffered'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isBuffered', value, bool)
+    #  writes the data member bool QAbstractSocketPrivate::isBuffered
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate10isBuffered', value,
+    )
+
+  @hasPendingData.SET
+  def _setHasPendingData(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractSocketPrivate::hasPendingData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasPendingData', value, bool)
+    #  writes the data member bool QAbstractSocketPrivate::hasPendingData
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate14hasPendingData', value,
+    )
+
+  @hasPendingDatagram.SET
+  def _setHasPendingDatagram(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractSocketPrivate::hasPendingDatagram'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasPendingDatagram', value, bool)
+    #  writes the data member bool QAbstractSocketPrivate::hasPendingDatagram
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate18hasPendingDatagram', value,
+    )
+
+  @bytesWrittenEmissionCount.SET
+  def _setBytesWrittenEmissionCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QAbstractSocketPrivate::bytesWrittenEmissionCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bytesWrittenEmissionCount', value, int)
+    #  writes the data member quint32
+    #      QAbstractSocketPrivate::bytesWrittenEmissionCount
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate25bytesWrittenEmissionCount',
+        value,
+    )
+
+  @connectTimer.SET
+  def _setConnectTimer(self, value: QTimer) -> None:
+    """
+    Writes Qt's data member 'QTimer * QAbstractSocketPrivate::connectTimer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTimer
+    if not isinstance(value, (QTimer, NoneType)):
+      raise TypeException('connectTimer', value, QTimer, NoneType)
+    #  writes the data member QTimer * QAbstractSocketPrivate::connectTimer
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate12connectTimer',
+        self._addressOf(value),
+    )
+
+  @hostLookupId.SET
+  def _setHostLookupId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractSocketPrivate::hostLookupId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hostLookupId', value, int)
+    #  writes the data member int QAbstractSocketPrivate::hostLookupId
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate12hostLookupId', value,
+    )
+
+  @socketType.SET
+  def _setSocketType(self, value: QAbstractSocket.SocketType) -> None:
+    """
+    Writes Qt's data member 'QAbstractSocket::SocketType
+    QAbstractSocketPrivate::socketType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSocket.SocketType):
+      raise TypeException('socketType', value, QAbstractSocket.SocketType)
+    #  writes the data member QAbstractSocket::SocketType
+    #      QAbstractSocketPrivate::socketType
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate10socketType', value.value,
+    )
+
+  @state.SET
+  def _setState(self, value: QAbstractSocket.SocketState) -> None:
+    """
+    Writes Qt's data member 'QAbstractSocket::SocketState
+    QAbstractSocketPrivate::state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSocket.SocketState):
+      raise TypeException('state', value, QAbstractSocket.SocketState)
+    #  writes the data member QAbstractSocket::SocketState
+    #      QAbstractSocketPrivate::state
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate5state', value.value,
+    )
+
+  @socketError.SET
+  def _setSocketError(self, value: QAbstractSocket.SocketError) -> None:
+    """
+    Writes Qt's data member 'QAbstractSocket::SocketError
+    QAbstractSocketPrivate::socketError'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSocket.SocketError):
+      raise TypeException('socketError', value, QAbstractSocket.SocketError)
+    #  writes the data member QAbstractSocket::SocketError
+    #      QAbstractSocketPrivate::socketError
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate11socketError', value.value,
+    )
+
+  @preferredNetworkLayerProtocol.SET
+  def _setPreferredNetworkLayerProtocol(
+      self,
+      value: QAbstractSocket.NetworkLayerProtocol,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractSocket::NetworkLayerProtocol
+    QAbstractSocketPrivate::preferredNetworkLayerProtocol'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSocket.NetworkLayerProtocol):
+      raise TypeException(
+          'preferredNetworkLayerProtocol', value, QAbstractSocket.NetworkLayerProtocol)
+    #  writes the data member QAbstractSocket::NetworkLayerProtocol
+    #      QAbstractSocketPrivate::preferredNetworkLayerProtocol
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate29preferredNetworkLayerProtocol',
+        value.value,
+    )
+
+  @prePauseReadSocketNotifierState.SET
+  def _setPrePauseReadSocketNotifierState(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractSocketPrivate::prePauseReadSocketNotifierState'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('prePauseReadSocketNotifierState', value, bool)
+    #  writes the data member bool
+    #      QAbstractSocketPrivate::prePauseReadSocketNotifierState
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate31prePauseReadSocketNotifierSta'
+        'te',
+        value,
+    )
+
+  @prePauseWriteSocketNotifierState.SET
+  def _setPrePauseWriteSocketNotifierState(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractSocketPrivate::prePauseWriteSocketNotifierState'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('prePauseWriteSocketNotifierState', value, bool)
+    #  writes the data member bool
+    #      QAbstractSocketPrivate::prePauseWriteSocketNotifierState
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate32prePauseWriteSocketNotifierSt'
+        'ate',
+        value,
+    )
+
+  @prePauseExceptionSocketNotifierState.SET
+  def _setPrePauseExceptionSocketNotifierState(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractSocketPrivate::prePauseExceptionSocketNotifierState'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException(
+          'prePauseExceptionSocketNotifierState', value, bool)
+    #  writes the data member bool
+    #      QAbstractSocketPrivate::prePauseExceptionSocketNotifierState
+    self.uglySide.call(
+        'ritual_set_22QAbstractSocketPrivate36prePauseExceptionSocketNotifi'
+        'erState',
+        value,
+    )
 
   @overload(QAbstractSocket.SocketError, str)
   def setError(

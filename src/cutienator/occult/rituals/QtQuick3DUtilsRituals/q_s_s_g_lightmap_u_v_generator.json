@@ -9,6 +9,8 @@
       "address", "address", "address", "address", "address", "address",
       "int", "float"
     ],
-    "ritual_ZN23QSSGLightmapUVGeneratorD1Ev": ["nothing", "address"]
+    "ritual_ZN23QSSGLightmapUVGeneratorD1Ev": ["nothing", "address"],
+    "ritual_ZN23QSSGLightmapUVGeneratorC1Ev": ["address"],
+    "ritual_ZN23QSSGLightmapUVGeneratorC1ERKS_": ["address", "address"]
   }
 }

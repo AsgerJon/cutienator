@@ -19,3 +19,43 @@ void ritual_ZN36QRhiVulkanCommandBufferNativeHandlesD1Ev(
 }
 
 #endif  // (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)
+
+//  QRhiVulkanCommandBufferNativeHandles::QRhiVulkanCommandBufferNativeHandle
+//      s()
+extern "C" Q_DECL_EXPORT
+QRhiVulkanCommandBufferNativeHandles *ritual_ZN36QRhiVulkanCommandBufferNativeHandlesC1Ev() {
+  return new QRhiVulkanCommandBufferNativeHandles();
+}
+
+//  QRhiVulkanCommandBufferNativeHandles::QRhiVulkanCommandBufferNativeHandle
+//      s(const QRhiVulkanCommandBufferNativeHandles &other)
+extern "C" Q_DECL_EXPORT
+QRhiVulkanCommandBufferNativeHandles *ritual_ZN36QRhiVulkanCommandBufferNativeHandlesC1ERKS_(
+    const QRhiVulkanCommandBufferNativeHandles *other) {
+  return new QRhiVulkanCommandBufferNativeHandles(*other);
+}
+
+//  reads the data member VkCommandBuffer
+//      QRhiVulkanCommandBufferNativeHandles::commandBuffer
+extern "C" Q_DECL_EXPORT
+VkCommandBuffer ritual_get_36QRhiVulkanCommandBufferNativeHandles13commandBuffer(
+    QRhiVulkanCommandBufferNativeHandles *self) {
+  return self->commandBuffer;
+}
+
+//  writes the data member VkCommandBuffer
+//      QRhiVulkanCommandBufferNativeHandles::commandBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QRhiVulkanCommandBufferNativeHandles13commandBuffer(
+    QRhiVulkanCommandBufferNativeHandles *self,
+    VkCommandBuffer value) {
+  self->commandBuffer = value;
+}
+
+#endif  // (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)

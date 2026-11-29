@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
   'registerWithCurrentlyEvaluatingBinding', 'notifyObservers', 'd',
   'proxyData', 'registerWithCurrentlyEvaluatingBinding_helper',
   'removeBinding_helper'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QtPrivate::QPropertyBindingData that
+  Python can read are attributes, 1 in all: 'd_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,12 +111,28 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::QPropertyBindingData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> int:
+    """
+    Reads Qt's data member 'quintptr QtPrivate::QPropertyBindingData::d_ptr'.
+    """
+    #  reads the data member quintptr QtPrivate::QPropertyBindingData::d_ptr
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate20QPropertyBindingData5d_ptr',
+    )
 
   def hasBinding(self) -> bool:
     """
@@ -201,6 +221,20 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quintptr
+    QtPrivate::QPropertyBindingData::d_ptr'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('d_ptr', value, int)
+    #  writes the data member quintptr QtPrivate::QPropertyBindingData::d_ptr
+    self.uglySide.call(
+        'ritual_set_9QtPrivate20QPropertyBindingData5d_ptr', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

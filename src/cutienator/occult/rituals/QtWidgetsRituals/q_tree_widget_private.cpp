@@ -1777,3 +1777,28 @@ bool ritual_take_QTreeWidgetPrivate(
 
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(treewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(treewidget)
+#if QT_CONFIG(treewidget)
+
+//  reads the data member int QTreeWidgetPrivate::explicitSortColumn
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTreeWidgetPrivate18explicitSortColumn(
+    QTreeWidgetPrivate *self) {
+  return self->explicitSortColumn;
+}
+
+//  writes the data member int QTreeWidgetPrivate::explicitSortColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTreeWidgetPrivate18explicitSortColumn(
+    QTreeWidgetPrivate *self,
+    int value) {
+  self->explicitSortColumn = value;
+}
+
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(treewidget)

@@ -16,14 +16,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,19 +46,11 @@ class RenderPassFilter(Qt3DRender.Render.FrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::RenderPassFilter that has a
-  ritual and that Python can call so far, 3 names in all: 'appendFilter',
-  'removeFilter', 'syncFromFrontEnd'. It can be made from Python, in 1 way;
-  see '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::RenderPassFilter::filters() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::RenderPassFilter::parameters() const': gives a type
-    Python has no way to take yet.
+  ritual and that Python can call so far, 5 names in all: 'filters',
+  'parameters', 'appendFilter', 'removeFilter', 'syncFromFrontEnd'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::RenderPassFilter that Python can read are attributes, 2
+  in all: 'm_filters', 'm_parameterPack'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -68,9 +63,6 @@ class RenderPassFilter(Qt3DRender.Render.FrameGraphNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::RenderPassFilter.
-  - Each name of Qt's Qt3DRender::Render::RenderPassFilter that has no cute
-    function yet, 'filters', 'parameters', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -90,6 +82,13 @@ class RenderPassFilter(Qt3DRender.Render.FrameGraphNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::RenderPassFilter, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_filters = Field()
+  m_parameterPack = Field()
 
   #  Virtual Variables
 
@@ -97,9 +96,121 @@ class RenderPassFilter(Qt3DRender.Render.FrameGraphNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_filters.GET
+  def _getM_filters(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::RenderPassFilter::m_filters' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::RenderPassFilter. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::RenderPassFilter::m_filters
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render16RenderPassFilter9m_filters',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @m_parameterPack.GET
+  def _getM_parameterPack(self) -> Qt3DRender.Render.ParameterPack:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::ParameterPack
+    Qt3DRender::Render::RenderPassFilter::m_parameterPack' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::RenderPassFilter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member ParameterPack
+    #      Qt3DRender::Render::RenderPassFilter::m_parameterPack
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render16RenderPassFilter15m_parameterPack',
+    )
+    return Qt3DRender.Render.ParameterPack._cuteInside(address, self)
+
+  def filters(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::RenderPassFilter::filters() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-renderpassfilter.html#filters
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::RenderPassFilter::filters() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render16RenderPassFilter7filtersEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
+
+  def parameters(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::RenderPassFilter::parameters() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-renderpassfilter.html#parameters
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::RenderPassFilter::parameters() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render16RenderPassFilter10parametersEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_filters.SET
+  def _setM_filters(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::RenderPassFilter::m_filters'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('m_filters', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::RenderPassFilter::m_filters
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render16RenderPassFilter9m_filters',
+        self._valueOf(value),
+    )
+
+  @m_parameterPack.SET
+  def _setM_parameterPack(
+      self,
+      value: Qt3DRender.Render.ParameterPack,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::ParameterPack
+    Qt3DRender::Render::RenderPassFilter::m_parameterPack'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.Render.ParameterPack):
+      raise TypeException(
+          'm_parameterPack', value, Qt3DRender.Render.ParameterPack)
+    #  writes the data member ParameterPack
+    #      Qt3DRender::Render::RenderPassFilter::m_parameterPack
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render16RenderPassFilter15m_parameterPack',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,29 +344,3 @@ class RenderPassFilter(Qt3DRender.Render.FrameGraphNode):
           'ritual_own_ZN10Qt3DRender6Render16RenderPassFilter16syncFromFron'
           'tEndEPKN8Qt3DCore5QNodeEb')
     self.uglySide.call(ritual, self._addressOf(frontEnd), firstTime)
-
-  @staticmethod
-  def filters(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::RenderPassFilter::filters() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.RenderPassFilter.filters' has no cute function "
-        "yet. Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DRender::Render::RenderPassFilter::filters() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def parameters(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::RenderPassFilter::parameters() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.RenderPassFilter.parameters' has no cute "
-        "function yet. Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DRender::Render::RenderPassFilter::parameters() const': gives a "
-        "type Python has no way to take yet.")

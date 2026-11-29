@@ -12,6 +12,53 @@
     "ritual_ZN23QQmlScriptStringPrivate6createERK7QStringP11QQmlContextP7QObject": [
       "address", "text", "address", "address"
     ],
-    "ritual_ZN23QQmlScriptStringPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN23QQmlScriptStringPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN23QQmlScriptStringPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_23QQmlScriptStringPrivate7context": ["address", "address"],
+    "ritual_set_23QQmlScriptStringPrivate7context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQmlScriptStringPrivate5scope": ["address", "address"],
+    "ritual_set_23QQmlScriptStringPrivate5scope": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQmlScriptStringPrivate6script": ["text", "address"],
+    "ritual_set_23QQmlScriptStringPrivate6script": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QQmlScriptStringPrivate9bindingId": ["int", "address"],
+    "ritual_set_23QQmlScriptStringPrivate9bindingId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQmlScriptStringPrivate10lineNumber": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_23QQmlScriptStringPrivate10lineNumber": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_23QQmlScriptStringPrivate12columnNumber": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_23QQmlScriptStringPrivate12columnNumber": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_23QQmlScriptStringPrivate11numberValue": [
+      "double", "address"
+    ],
+    "ritual_set_23QQmlScriptStringPrivate11numberValue": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QQmlScriptStringPrivate15isStringLiteral": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQmlScriptStringPrivate15isStringLiteral": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQmlScriptStringPrivate15isNumberLiteral": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQmlScriptStringPrivate15isNumberLiteral": [
+      "nothing", "address", "bool"
+    ]
   }
 }

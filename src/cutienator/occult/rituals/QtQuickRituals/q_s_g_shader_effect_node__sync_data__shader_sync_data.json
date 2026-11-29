@@ -7,6 +7,30 @@
   "sigils": {
     "ritual_ZN19QSGShaderEffectNode8SyncData14ShaderSyncDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QSGShaderEffectNode8SyncData14ShaderSyncDataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN19QSGShaderEffectNode8SyncData14ShaderSyncDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_19QSGShaderEffectNode8SyncData14ShaderSyncData6shader": [
+      "address", "address"
+    ],
+    "ritual_set_19QSGShaderEffectNode8SyncData14ShaderSyncData6shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGShaderEffectNode8SyncData14ShaderSyncData14dirtyConstants": [
+      "address", "address"
+    ],
+    "ritual_set_19QSGShaderEffectNode8SyncData14ShaderSyncData14dirtyConstants": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGShaderEffectNode8SyncData14ShaderSyncData13dirtyTextures": [
+      "address", "address"
+    ],
+    "ritual_set_19QSGShaderEffectNode8SyncData14ShaderSyncData13dirtyTextures": [
+      "nothing", "address", "address"
     ]
   }
 }

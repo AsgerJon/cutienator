@@ -452,3 +452,45 @@ void ritual_own_ZN20QRemoteObjectReplica10initializeEv(
     QRemoteObjectReplica *self) {
   static_cast<OwnQRemoteObjectReplica *>(self)->OwnQRemoteObjectReplica::initialize();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<QRemoteObjectReplica *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRemoteObjectReplica *> *ritual_list_make_QRemoteObjectReplica_ptr() {
+  return new QList<QRemoteObjectReplica *>();
+}
+
+//  void QList<QRemoteObjectReplica *>::append(const QRemoteObjectReplica *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRemoteObjectReplica_ptr(
+    QList<QRemoteObjectReplica *> *self,
+    QRemoteObjectReplica *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QRemoteObjectReplica *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRemoteObjectReplica_ptr(
+    const QList<QRemoteObjectReplica *> *self) {
+  return self->size();
+}
+
+//  const QRemoteObjectReplica * &QList<QRemoteObjectReplica *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QRemoteObjectReplica *ritual_list_at_QRemoteObjectReplica_ptr(
+    const QList<QRemoteObjectReplica *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QRemoteObjectReplica *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRemoteObjectReplica_ptr(
+    QList<QRemoteObjectReplica *> *self) {
+  delete self;
+}

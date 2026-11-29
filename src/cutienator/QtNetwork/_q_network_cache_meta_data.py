@@ -330,6 +330,18 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNetworkCacheMetaData:
+    """
+    Gives a new QNetworkCacheMetaData made by Qt's copy constructor: a C++
+    QNetworkCacheMetaData of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QNetworkCacheMetaData(self)
+
+  def __deepcopy__(self, memo: dict) -> QNetworkCacheMetaData:
+    """As '__copy__': C++ copies a QNetworkCacheMetaData whole."""
+    return QNetworkCacheMetaData(self)
+
   @overload(THIS)
   def __eq__(self, other: QNetworkCacheMetaData) -> bool:
     """

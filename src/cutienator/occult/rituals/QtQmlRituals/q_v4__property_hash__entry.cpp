@@ -12,3 +12,67 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV412PropertyHash5EntryD1Ev(QV4::PropertyHash::Entry *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4propertykey_p.h>
+
+//  QV4::PropertyHash::Entry::Entry()
+extern "C" Q_DECL_EXPORT
+QV4::PropertyHash::Entry *ritual_ZN3QV412PropertyHash5EntryC1Ev() {
+  return new QV4::PropertyHash::Entry();
+}
+
+//  QV4::PropertyHash::Entry::Entry(const QV4::PropertyHash::Entry &other)
+extern "C" Q_DECL_EXPORT
+QV4::PropertyHash::Entry *ritual_ZN3QV412PropertyHash5EntryC1ERKS1_(
+    const QV4::PropertyHash::Entry *other) {
+  return new QV4::PropertyHash::Entry(*other);
+}
+
+//  reads the data member PropertyKey QV4::PropertyHash::Entry::identifier
+extern "C" Q_DECL_EXPORT
+QV4::PropertyKey *ritual_get_3QV412PropertyHash5Entry10identifier(
+    QV4::PropertyHash::Entry *self) {
+  return &self->identifier;
+}
+
+//  writes the data member PropertyKey QV4::PropertyHash::Entry::identifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412PropertyHash5Entry10identifier(
+    QV4::PropertyHash::Entry *self,
+    const QV4::PropertyKey *value) {
+  self->identifier = *value;
+}
+
+//  reads the data member uint QV4::PropertyHash::Entry::index
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV412PropertyHash5Entry5index(
+    QV4::PropertyHash::Entry *self) {
+  return self->index;
+}
+
+//  writes the data member uint QV4::PropertyHash::Entry::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412PropertyHash5Entry5index(
+    QV4::PropertyHash::Entry *self,
+    uint value) {
+  self->index = value;
+}
+
+//  reads the data member uint QV4::PropertyHash::Entry::setterIndex
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV412PropertyHash5Entry11setterIndex(
+    QV4::PropertyHash::Entry *self) {
+  return self->setterIndex;
+}
+
+//  writes the data member uint QV4::PropertyHash::Entry::setterIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412PropertyHash5Entry11setterIndex(
+    QV4::PropertyHash::Entry *self,
+    uint value) {
+  self->setterIndex = value;
+}

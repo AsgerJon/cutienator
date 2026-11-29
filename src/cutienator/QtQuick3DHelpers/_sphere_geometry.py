@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,10 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
   'setAsynchronous', 'status', 'doUpdateGeometry', 'requestFinished',
   'radiusChanged', 'ringsChanged', 'segmentsChanged', 'asynchronousChanged',
   'statusChanged', 'scheduleGeometryUpdate'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's SphereGeometry that Python
+  can read are attributes, 7 in all: 'm_radius', 'm_rings', 'm_segments',
+  'm_asynchronous', 'm_status', 'm_geometryUpdateRequested',
+  'm_pendingAsyncUpdate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -175,12 +180,86 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's SphereGeometry, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_radius = Field()
+  m_rings = Field()
+  m_segments = Field()
+  m_asynchronous = Field()
+  m_status = Field()
+  m_geometryUpdateRequested = Field()
+  m_pendingAsyncUpdate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_radius.GET
+  def _getM_radius(self) -> float:
+    """
+    Reads Qt's data member 'float SphereGeometry::m_radius'.
+    """
+    #  reads the data member float SphereGeometry::m_radius
+    return self.uglySide.call('ritual_get_14SphereGeometry8m_radius')
+
+  @m_rings.GET
+  def _getM_rings(self) -> int:
+    """
+    Reads Qt's data member 'int SphereGeometry::m_rings'.
+    """
+    #  reads the data member int SphereGeometry::m_rings
+    return self.uglySide.call('ritual_get_14SphereGeometry7m_rings')
+
+  @m_segments.GET
+  def _getM_segments(self) -> int:
+    """
+    Reads Qt's data member 'int SphereGeometry::m_segments'.
+    """
+    #  reads the data member int SphereGeometry::m_segments
+    return self.uglySide.call('ritual_get_14SphereGeometry10m_segments')
+
+  @m_asynchronous.GET
+  def _getM_asynchronous(self) -> bool:
+    """
+    Reads Qt's data member 'bool SphereGeometry::m_asynchronous'.
+    """
+    #  reads the data member bool SphereGeometry::m_asynchronous
+    return self.uglySide.call('ritual_get_14SphereGeometry14m_asynchronous')
+
+  @m_status.GET
+  def _getM_status(self) -> Status:
+    """
+    Reads Qt's data member 'SphereGeometry::Status SphereGeometry::m_status'.
+    """
+    #  reads the data member Status SphereGeometry::m_status
+    return SphereGeometry.Status(self.uglySide.call(
+        'ritual_get_14SphereGeometry8m_status',
+    ))
+
+  @m_geometryUpdateRequested.GET
+  def _getM_geometryUpdateRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool SphereGeometry::m_geometryUpdateRequested'.
+    """
+    #  reads the data member bool SphereGeometry::m_geometryUpdateRequested
+    return self.uglySide.call(
+        'ritual_get_14SphereGeometry25m_geometryUpdateRequested',
+    )
+
+  @m_pendingAsyncUpdate.GET
+  def _getM_pendingAsyncUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool SphereGeometry::m_pendingAsyncUpdate'.
+    """
+    #  reads the data member bool SphereGeometry::m_pendingAsyncUpdate
+    return self.uglySide.call(
+        'ritual_get_14SphereGeometry20m_pendingAsyncUpdate',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -257,6 +336,88 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_radius.SET
+  def _setM_radius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float SphereGeometry::m_radius'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_radius', value, int, float)
+    #  writes the data member float SphereGeometry::m_radius
+    self.uglySide.call('ritual_set_14SphereGeometry8m_radius', value)
+
+  @m_rings.SET
+  def _setM_rings(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int SphereGeometry::m_rings'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rings', value, int)
+    #  writes the data member int SphereGeometry::m_rings
+    self.uglySide.call('ritual_set_14SphereGeometry7m_rings', value)
+
+  @m_segments.SET
+  def _setM_segments(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int SphereGeometry::m_segments'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_segments', value, int)
+    #  writes the data member int SphereGeometry::m_segments
+    self.uglySide.call('ritual_set_14SphereGeometry10m_segments', value)
+
+  @m_asynchronous.SET
+  def _setM_asynchronous(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool SphereGeometry::m_asynchronous'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_asynchronous', value, bool)
+    #  writes the data member bool SphereGeometry::m_asynchronous
+    self.uglySide.call('ritual_set_14SphereGeometry14m_asynchronous', value)
+
+  @m_status.SET
+  def _setM_status(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'SphereGeometry::Status
+    SphereGeometry::m_status'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, SphereGeometry.Status):
+      raise TypeException('m_status', value, SphereGeometry.Status)
+    #  writes the data member Status SphereGeometry::m_status
+    self.uglySide.call('ritual_set_14SphereGeometry8m_status', value.value)
+
+  @m_geometryUpdateRequested.SET
+  def _setM_geometryUpdateRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool SphereGeometry::m_geometryUpdateRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_geometryUpdateRequested', value, bool)
+    #  writes the data member bool SphereGeometry::m_geometryUpdateRequested
+    self.uglySide.call(
+        'ritual_set_14SphereGeometry25m_geometryUpdateRequested', value,
+    )
+
+  @m_pendingAsyncUpdate.SET
+  def _setM_pendingAsyncUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool SphereGeometry::m_pendingAsyncUpdate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pendingAsyncUpdate', value, bool)
+    #  writes the data member bool SphereGeometry::m_pendingAsyncUpdate
+    self.uglySide.call(
+        'ritual_set_14SphereGeometry20m_pendingAsyncUpdate', value,
+    )
 
   @overload(float)
   def setRadius(self, newRadius: float) -> None:

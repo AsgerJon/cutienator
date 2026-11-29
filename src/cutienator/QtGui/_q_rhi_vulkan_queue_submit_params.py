@@ -10,6 +10,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from . import QRhiNativeHandles
 
 
@@ -30,8 +36,11 @@ class QRhiVulkanQueueSubmitParams(QRhiNativeHandles):
   What exists
   -----------
 
-  No function of Qt's QRhiVulkanQueueSubmitParams yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QRhiVulkanQueueSubmitParams yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QRhiVulkanQueueSubmitParams that Python can read are attributes, 3 in all:
+  'waitSemaphoreCount', 'signalSemaphoreCount', 'presentWaitSemaphoreCount';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -39,6 +48,15 @@ class QRhiVulkanQueueSubmitParams(QRhiNativeHandles):
   - Qt's 'QRhiVulkanQueueSubmitParams::~QRhiVulkanQueueSubmitParams()': the
     destructor: Python removes its C++ QRhiVulkanQueueSubmitParams by it, and
     has no other use for it.
+  - Qt's 'reads the data member VkSemaphore *
+    QRhiVulkanQueueSubmitParams::waitSemaphores': gives 'VkSemaphore', which
+    has no cute class yet.
+  - Qt's 'reads the data member VkSemaphore *
+    QRhiVulkanQueueSubmitParams::signalSemaphores': gives 'VkSemaphore',
+    which has no cute class yet.
+  - Qt's 'reads the data member VkSemaphore *
+    QRhiVulkanQueueSubmitParams::presentWaitSemaphores': gives 'VkSemaphore',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -76,6 +94,14 @@ class QRhiVulkanQueueSubmitParams(QRhiNativeHandles):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiVulkanQueueSubmitParams, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  waitSemaphoreCount = Field()
+  signalSemaphoreCount = Field()
+  presentWaitSemaphoreCount = Field()
 
   #  Virtual Variables
 
@@ -83,9 +109,95 @@ class QRhiVulkanQueueSubmitParams(QRhiNativeHandles):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @waitSemaphoreCount.GET
+  def _getWaitSemaphoreCount(self) -> int:
+    """
+    Reads Qt's data member 'uint32_t
+    QRhiVulkanQueueSubmitParams::waitSemaphoreCount'.
+    """
+    #  reads the data member uint32_t
+    #      QRhiVulkanQueueSubmitParams::waitSemaphoreCount
+    return self.uglySide.call(
+        'ritual_get_27QRhiVulkanQueueSubmitParams18waitSemaphoreCount',
+    )
+
+  @signalSemaphoreCount.GET
+  def _getSignalSemaphoreCount(self) -> int:
+    """
+    Reads Qt's data member 'uint32_t
+    QRhiVulkanQueueSubmitParams::signalSemaphoreCount'.
+    """
+    #  reads the data member uint32_t
+    #      QRhiVulkanQueueSubmitParams::signalSemaphoreCount
+    return self.uglySide.call(
+        'ritual_get_27QRhiVulkanQueueSubmitParams20signalSemaphoreCount',
+    )
+
+  @presentWaitSemaphoreCount.GET
+  def _getPresentWaitSemaphoreCount(self) -> int:
+    """
+    Reads Qt's data member 'uint32_t
+    QRhiVulkanQueueSubmitParams::presentWaitSemaphoreCount'.
+    """
+    #  reads the data member uint32_t
+    #      QRhiVulkanQueueSubmitParams::presentWaitSemaphoreCount
+    return self.uglySide.call(
+        'ritual_get_27QRhiVulkanQueueSubmitParams25presentWaitSemaphoreCoun'
+        't',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @waitSemaphoreCount.SET
+  def _setWaitSemaphoreCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint32_t
+    QRhiVulkanQueueSubmitParams::waitSemaphoreCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('waitSemaphoreCount', value, int)
+    #  writes the data member uint32_t
+    #      QRhiVulkanQueueSubmitParams::waitSemaphoreCount
+    self.uglySide.call(
+        'ritual_set_27QRhiVulkanQueueSubmitParams18waitSemaphoreCount',
+        value,
+    )
+
+  @signalSemaphoreCount.SET
+  def _setSignalSemaphoreCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint32_t
+    QRhiVulkanQueueSubmitParams::signalSemaphoreCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('signalSemaphoreCount', value, int)
+    #  writes the data member uint32_t
+    #      QRhiVulkanQueueSubmitParams::signalSemaphoreCount
+    self.uglySide.call(
+        'ritual_set_27QRhiVulkanQueueSubmitParams20signalSemaphoreCount',
+        value,
+    )
+
+  @presentWaitSemaphoreCount.SET
+  def _setPresentWaitSemaphoreCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint32_t
+    QRhiVulkanQueueSubmitParams::presentWaitSemaphoreCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('presentWaitSemaphoreCount', value, int)
+    #  writes the data member uint32_t
+    #      QRhiVulkanQueueSubmitParams::presentWaitSemaphoreCount
+    self.uglySide.call(
+        'ritual_set_27QRhiVulkanQueueSubmitParams25presentWaitSemaphoreCoun'
+        't',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,9 +207,60 @@ class QRhiVulkanQueueSubmitParams(QRhiNativeHandles):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiVulkanQueueSubmitParams:
+    """
+    Gives a new QRhiVulkanQueueSubmitParams made by Qt's copy constructor: a
+    C++ QRhiVulkanQueueSubmitParams of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QRhiVulkanQueueSubmitParams(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiVulkanQueueSubmitParams:
+    """As '__copy__': C++ copies a QRhiVulkanQueueSubmitParams whole."""
+    return QRhiVulkanQueueSubmitParams(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiVulkanQueueSubmitParams::QRhiVulkanQueueSubmitParams()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivulkanqueuesubmitparams.html
+    """
+    #  QRhiVulkanQueueSubmitParams::QRhiVulkanQueueSubmitParams()
+    self._noteCreation(QRhiVulkanQueueSubmitParams, lambda: Rituals.call(
+        'ritual_ZN27QRhiVulkanQueueSubmitParamsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiVulkanQueueSubmitParams) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiVulkanQueueSubmitParams::QRhiVulkanQueueSubmitParams(const
+    QRhiVulkanQueueSubmitParams &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivulkanqueuesubmitparams.html
+
+    Parameters
+    ----------
+
+    other : QRhiVulkanQueueSubmitParams
+      Passed on as a value: Qt reads the C++ QRhiVulkanQueueSubmitParams,
+      which stays Python's own.
+    """
+    #  QRhiVulkanQueueSubmitParams::QRhiVulkanQueueSubmitParams(const
+    #      QRhiVulkanQueueSubmitParams &other)
+    self._noteCreation(QRhiVulkanQueueSubmitParams, lambda: Rituals.call(
+        'ritual_ZN27QRhiVulkanQueueSubmitParamsC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

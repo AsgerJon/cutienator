@@ -28,3 +28,68 @@ const QQmlFunctionSorter *ritual_ZNK25QQmlFunctionSorterPrivate6q_funcEv(
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+#include <QtCore/qmetaobject.h>
+#include <QtCore/qvariant.h>
+
+//  QQmlFunctionSorterPrivate::QQmlFunctionSorterPrivate()
+extern "C" Q_DECL_EXPORT
+QQmlFunctionSorterPrivate *ritual_ZN25QQmlFunctionSorterPrivateC1Ev() {
+  return new QQmlFunctionSorterPrivate();
+}
+
+//  reads the data member QMetaMethod QQmlFunctionSorterPrivate::m_method
+extern "C" Q_DECL_EXPORT
+QMetaMethod *ritual_get_25QQmlFunctionSorterPrivate8m_method(
+    QQmlFunctionSorterPrivate *self) {
+  return &self->m_method;
+}
+
+//  writes the data member QMetaMethod QQmlFunctionSorterPrivate::m_method
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlFunctionSorterPrivate8m_method(
+    QQmlFunctionSorterPrivate *self,
+    const QMetaMethod *value) {
+  self->m_method = *value;
+}
+
+//  reads the data member QVariant
+//      QQmlFunctionSorterPrivate::m_lhsParameterData
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_25QQmlFunctionSorterPrivate18m_lhsParameterData(
+    QQmlFunctionSorterPrivate *self) {
+  return &self->m_lhsParameterData;
+}
+
+//  writes the data member QVariant
+//      QQmlFunctionSorterPrivate::m_lhsParameterData
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlFunctionSorterPrivate18m_lhsParameterData(
+    QQmlFunctionSorterPrivate *self,
+    const QVariant *value) {
+  self->m_lhsParameterData = *value;
+}
+
+//  reads the data member QVariant
+//      QQmlFunctionSorterPrivate::m_rhsParameterData
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_25QQmlFunctionSorterPrivate18m_rhsParameterData(
+    QQmlFunctionSorterPrivate *self) {
+  return &self->m_rhsParameterData;
+}
+
+//  writes the data member QVariant
+//      QQmlFunctionSorterPrivate::m_rhsParameterData
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlFunctionSorterPrivate18m_rhsParameterData(
+    QQmlFunctionSorterPrivate *self,
+    const QVariant *value) {
+  self->m_rhsParameterData = *value;
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

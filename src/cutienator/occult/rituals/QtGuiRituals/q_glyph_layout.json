@@ -17,6 +17,21 @@
     "ritual_ZN12QGlyphLayout4growEPci": [
       "nothing", "address", "address", "int"
     ],
-    "ritual_ZN12QGlyphLayoutD1Ev": ["nothing", "address"]
+    "ritual_ZN12QGlyphLayoutD1Ev": ["nothing", "address"],
+    "ritual_ZN12QGlyphLayoutC1ERKS_": ["address", "address"],
+    "ritual_get_12QGlyphLayout7offsets": ["address", "address"],
+    "ritual_set_12QGlyphLayout7offsets": ["nothing", "address", "address"],
+    "ritual_get_12QGlyphLayout8advances": ["address", "address"],
+    "ritual_set_12QGlyphLayout8advances": ["nothing", "address", "address"],
+    "ritual_get_12QGlyphLayout14justifications": ["address", "address"],
+    "ritual_set_12QGlyphLayout14justifications": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QGlyphLayout10attributes": ["address", "address"],
+    "ritual_set_12QGlyphLayout10attributes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QGlyphLayout9numGlyphs": ["int", "address"],
+    "ritual_set_12QGlyphLayout9numGlyphs": ["nothing", "address", "int"]
   }
 }

@@ -505,3 +505,22 @@ void ritual_own_ZN17Q3DScatterPrivate18handleAxisZChangedEP15QAbstract3DAxis(
     QAbstract3DAxis *axis) {
   self->Q3DScatterPrivate::handleAxisZChanged(axis);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Scatter3DController * Q3DScatterPrivate::m_shared
+extern "C" Q_DECL_EXPORT
+Scatter3DController *ritual_get_17Q3DScatterPrivate8m_shared(
+    Q3DScatterPrivate *self) {
+  return self->m_shared;
+}
+
+//  writes the data member Scatter3DController * Q3DScatterPrivate::m_shared
+extern "C" Q_DECL_EXPORT
+void ritual_set_17Q3DScatterPrivate8m_shared(
+    Q3DScatterPrivate *self,
+    Scatter3DController *value) {
+  self->m_shared = value;
+}

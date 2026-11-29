@@ -162,3 +162,24 @@ int ritual_own_ZNK34QSGDistanceFieldStyledTextMaterial7compareEPK11QSGMaterial(
     const QSGMaterial *other) {
   return self->QSGDistanceFieldStyledTextMaterial::compare(other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVector4D
+//      QSGDistanceFieldStyledTextMaterial::m_styleColor
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_34QSGDistanceFieldStyledTextMaterial12m_styleColor(
+    QSGDistanceFieldStyledTextMaterial *self) {
+  return &self->m_styleColor;
+}
+
+//  writes the data member QVector4D
+//      QSGDistanceFieldStyledTextMaterial::m_styleColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QSGDistanceFieldStyledTextMaterial12m_styleColor(
+    QSGDistanceFieldStyledTextMaterial *self,
+    const QVector4D *value) {
+  self->m_styleColor = *value;
+}

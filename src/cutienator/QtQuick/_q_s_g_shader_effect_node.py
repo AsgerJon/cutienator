@@ -14,13 +14,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
-from . import QSGVisitableNode
+from ..QtCore import QList, QObject
+from . import QSGGuiThreadShaderEffectManager, QSGVisitableNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -54,8 +57,7 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
   Every function of Qt's QSGShaderEffectNode that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr',
   'updateNormalizedTextureSubRect', 'syncMaterial', 'accept',
-  'textureChanged'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'textureChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,7 +72,7 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
   What has no ritual
   ------------------
 
-  2 of the 11 functions Qt declares: 2 not a gap.
+  2 of the 12 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -134,7 +136,9 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     -----------
 
     No function of Qt's QSGShaderEffectNode::ShaderData yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGShaderEffectNode::ShaderData that Python can read are attributes, 2 in
+    all: 'hasShaderCode', 'shaderInfo'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -142,6 +146,11 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     - Qt's 'QSGShaderEffectNode::ShaderData::~ShaderData()': the destructor:
       Python removes its C++ QSGShaderEffectNode::ShaderData by it, and has
       no other use for it.
+    - Qt's 'reads the data member QList<VariableData>
+      QSGShaderEffectNode::ShaderData::varData': a list of
+      'QSGShaderEffectNode::VariableData': names
+      'QSGShaderEffectNode::VariableData', which stands beside this class
+      inside 'QSGShaderEffectNode' and cannot be named from here.
 
     What to expect
     --------------
@@ -180,6 +189,14 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSGShaderEffectNode::ShaderData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    hasShaderCode = Field()
+    shaderInfo = Field()
 
     #  Virtual Variables
 
@@ -187,9 +204,73 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @hasShaderCode.GET
+    def _getHasShaderCode(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSGShaderEffectNode::ShaderData::hasShaderCode'.
+      """
+      #  reads the data member bool
+      #      QSGShaderEffectNode::ShaderData::hasShaderCode
+      return self.uglySide.call(
+          'ritual_get_19QSGShaderEffectNode10ShaderData13hasShaderCode',
+      )
+
+    @shaderInfo.GET
+    def _getShaderInfo(self) -> QSGGuiThreadShaderEffectManager.ShaderInfo:
+      """
+      Reads Qt's data member 'QSGGuiThreadShaderEffectManager::ShaderInfo
+      QSGShaderEffectNode::ShaderData::shaderInfo' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSGShaderEffectNode::ShaderData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QSGGuiThreadShaderEffectManager::ShaderInfo
+      #      QSGShaderEffectNode::ShaderData::shaderInfo
+      address = self.uglySide.call(
+          'ritual_get_19QSGShaderEffectNode10ShaderData10shaderInfo',
+      )
+      return QSGGuiThreadShaderEffectManager.ShaderInfo._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @hasShaderCode.SET
+    def _setHasShaderCode(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSGShaderEffectNode::ShaderData::hasShaderCode'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasShaderCode', value, bool)
+      #  writes the data member bool
+      #      QSGShaderEffectNode::ShaderData::hasShaderCode
+      self.uglySide.call(
+          'ritual_set_19QSGShaderEffectNode10ShaderData13hasShaderCode',
+          value,
+      )
+
+    @shaderInfo.SET
+    def _setShaderInfo(
+        self,
+        value: QSGGuiThreadShaderEffectManager.ShaderInfo,
+    ) -> None:
+      """
+      Writes Qt's data member 'QSGGuiThreadShaderEffectManager::ShaderInfo
+      QSGShaderEffectNode::ShaderData::shaderInfo'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGGuiThreadShaderEffectManager.ShaderInfo):
+        raise TypeException(
+            'shaderInfo', value, QSGGuiThreadShaderEffectManager.ShaderInfo)
+      #  writes the data member QSGGuiThreadShaderEffectManager::ShaderInfo
+      #      QSGShaderEffectNode::ShaderData::shaderInfo
+      self.uglySide.call(
+          'ritual_set_19QSGShaderEffectNode10ShaderData10shaderInfo',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,6 +279,18 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ShaderData:
+      """
+      Gives a new QSGShaderEffectNode::ShaderData made by Qt's copy
+      constructor: a C++ QSGShaderEffectNode::ShaderData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSGShaderEffectNode.ShaderData(self)
+
+    def __deepcopy__(self, memo: dict) -> ShaderData:
+      """As '__copy__': C++ copies a QSGShaderEffectNode::ShaderData whole."""
+      return QSGShaderEffectNode.ShaderData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,6 +310,32 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
       self._noteCreation(
           QSGShaderEffectNode.ShaderData, lambda: Rituals.call(
               'ritual_ZN19QSGShaderEffectNode10ShaderDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGShaderEffectNode.ShaderData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGShaderEffectNode::ShaderData::ShaderData(const
+      QSGShaderEffectNode::ShaderData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgshadereffectnode-shaderdata.html#ShaderData
+
+      Parameters
+      ----------
+
+      other : QSGShaderEffectNode.ShaderData
+        Passed on as a value: Qt reads the C++
+        QSGShaderEffectNode::ShaderData, which stays Python's own.
+      """
+      #  QSGShaderEffectNode::ShaderData::ShaderData(const
+      #      QSGShaderEffectNode::ShaderData &other)
+      self._noteCreation(
+          QSGShaderEffectNode.ShaderData, lambda: Rituals.call(
+              'ritual_ZN19QSGShaderEffectNode10ShaderDataC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,9 +371,11 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     What exists
     -----------
 
-    No function of Qt's QSGShaderEffectNode::SyncData yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSGShaderEffectNode::SyncData yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGShaderEffectNode::SyncData that Python can read are attributes, 4 in
+    all: 'blending', 'vertex', 'fragment', 'viewCount'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -262,6 +383,16 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     - Qt's 'QSGShaderEffectNode::SyncData::~SyncData()': the destructor:
       Python removes its C++ QSGShaderEffectNode::SyncData by it, and has no
       other use for it.
+    - Qt's 'reads the data member DirtyShaderFlags
+      QSGShaderEffectNode::SyncData::dirty': gives the enum
+      'QSGShaderEffectNode::DirtyShaderFlag', whose class cannot be named
+      here.
+    - Qt's 'reads the data member CullMode
+      QSGShaderEffectNode::SyncData::cullMode': gives the enum
+      'QSGShaderEffectNode::CullMode', whose class cannot be named here.
+    - Qt's 'reads the data member void *
+      QSGShaderEffectNode::SyncData::materialTypeCacheKey': gives 'void',
+      which has no cute class yet.
 
     What to expect
     --------------
@@ -295,8 +426,7 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
       -----------
 
       No function of Qt's QSGShaderEffectNode::SyncData::ShaderSyncData yet.
-      None can be made from Python: one comes out of a function of another
-      class that gives one back.
+      It can be made from Python, in 2 ways; see '__init__'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -306,6 +436,16 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
         the destructor: Python removes its C++
         QSGShaderEffectNode::SyncData::ShaderSyncData by it, and has no other
         use for it.
+      - Qt's 'reads the data member const ShaderData *
+        QSGShaderEffectNode::SyncData::ShaderSyncData::shader': gives
+        'QSGShaderEffectNode::ShaderData', which stands beside this class
+        inside 'QSGShaderEffectNode' and cannot be named from here.
+      - Qt's 'reads the data member const QSet<int> *
+        QSGShaderEffectNode::SyncData::ShaderSyncData::dirtyConstants': gives
+        'QSet<int>', which has no cute class yet.
+      - Qt's 'reads the data member const QSet<int> *
+        QSGShaderEffectNode::SyncData::ShaderSyncData::dirtyTextures': gives
+        'QSet<int>', which has no cute class yet.
 
       What to expect
       --------------
@@ -366,9 +506,70 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
       #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      def __copy__(self) -> ShaderSyncData:
+        """
+        Gives a new QSGShaderEffectNode::SyncData::ShaderSyncData made by
+        Qt's copy constructor: a C++
+        QSGShaderEffectNode::SyncData::ShaderSyncData of its own, which
+        Python owns, holding what this one holds.
+        """
+        return QSGShaderEffectNode.SyncData.ShaderSyncData(self)
+
+      def __deepcopy__(self, memo: dict) -> ShaderSyncData:
+        """As '__copy__': C++ copies a QSGShaderEffectNode::SyncData::ShaderSyncData whole."""
+        return QSGShaderEffectNode.SyncData.ShaderSyncData(self)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @overload()
+      def __init__(self) -> None:
+        """
+        Notes what was given, for Qt's
+        'QSGShaderEffectNode::SyncData::ShaderSyncData::ShaderSyncData()',
+        which is called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qsgshadereffectnode-syncdata-shadersyncdata.html
+        """
+        #  QSGShaderEffectNode::SyncData::ShaderSyncData::ShaderSyncData()
+        self._noteCreation(
+            QSGShaderEffectNode.SyncData.ShaderSyncData, lambda: Rituals.call(
+                'ritual_ZN19QSGShaderEffectNode8SyncData14ShaderSyncDataC1E'
+                'v',
+            ))
+
+      @overload(THIS)
+      def __init__(
+          self,
+          other: QSGShaderEffectNode.SyncData.ShaderSyncData,
+      ) -> None:
+        """
+        Notes what was given, for Qt's
+        'QSGShaderEffectNode::SyncData::ShaderSyncData::ShaderSyncData(const
+        QSGShaderEffectNode::SyncData::ShaderSyncData &other)', which is
+        called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qsgshadereffectnode-syncdata-shadersyncdata.html
+
+        Parameters
+        ----------
+
+        other : QSGShaderEffectNode.SyncData.ShaderSyncData
+          Passed on as a value: Qt reads the C++
+          QSGShaderEffectNode::SyncData::ShaderSyncData, which stays Python's
+          own.
+        """
+        #  QSGShaderEffectNode::SyncData::ShaderSyncData::ShaderSyncData(
+        #      const QSGShaderEffectNode::SyncData::ShaderSyncData &other)
+        self._noteCreation(
+            QSGShaderEffectNode.SyncData.ShaderSyncData, lambda: Rituals.call(
+                'ritual_ZN19QSGShaderEffectNode8SyncData14ShaderSyncDataC1E'
+                'RKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,6 +613,16 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSGShaderEffectNode::SyncData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    blending = Field()
+    vertex = Field()
+    fragment = Field()
+    viewCount = Field()
 
     #  Virtual Variables
 
@@ -419,9 +630,124 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @blending.GET
+    def _getBlending(self) -> bool:
+      """
+      Reads Qt's data member 'bool QSGShaderEffectNode::SyncData::blending'.
+      """
+      #  reads the data member bool QSGShaderEffectNode::SyncData::blending
+      return self.uglySide.call(
+          'ritual_get_19QSGShaderEffectNode8SyncData8blending',
+      )
+
+    @vertex.GET
+    def _getVertex(self) -> ShaderSyncData:
+      """
+      Reads Qt's data member 'QSGShaderEffectNode::SyncData::ShaderSyncData
+      QSGShaderEffectNode::SyncData::vertex' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QSGShaderEffectNode::SyncData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member ShaderSyncData
+      #      QSGShaderEffectNode::SyncData::vertex
+      address = self.uglySide.call(
+          'ritual_get_19QSGShaderEffectNode8SyncData6vertex',
+      )
+      return QSGShaderEffectNode.SyncData.ShaderSyncData._cuteInside(address, self)
+
+    @fragment.GET
+    def _getFragment(self) -> ShaderSyncData:
+      """
+      Reads Qt's data member 'QSGShaderEffectNode::SyncData::ShaderSyncData
+      QSGShaderEffectNode::SyncData::fragment' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QSGShaderEffectNode::SyncData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member ShaderSyncData
+      #      QSGShaderEffectNode::SyncData::fragment
+      address = self.uglySide.call(
+          'ritual_get_19QSGShaderEffectNode8SyncData8fragment',
+      )
+      return QSGShaderEffectNode.SyncData.ShaderSyncData._cuteInside(address, self)
+
+    @viewCount.GET
+    def _getViewCount(self) -> int:
+      """
+      Reads Qt's data member 'qint8
+      QSGShaderEffectNode::SyncData::viewCount'.
+      """
+      #  reads the data member qint8 QSGShaderEffectNode::SyncData::viewCount
+      return self.uglySide.call(
+          'ritual_get_19QSGShaderEffectNode8SyncData9viewCount',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @blending.SET
+    def _setBlending(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QSGShaderEffectNode::SyncData::blending'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('blending', value, bool)
+      #  writes the data member bool QSGShaderEffectNode::SyncData::blending
+      self.uglySide.call(
+          'ritual_set_19QSGShaderEffectNode8SyncData8blending', value,
+      )
+
+    @vertex.SET
+    def _setVertex(self, value: ShaderSyncData) -> None:
+      """
+      Writes Qt's data member 'QSGShaderEffectNode::SyncData::ShaderSyncData
+      QSGShaderEffectNode::SyncData::vertex'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGShaderEffectNode.SyncData.ShaderSyncData):
+        raise TypeException(
+            'vertex', value, QSGShaderEffectNode.SyncData.ShaderSyncData)
+      #  writes the data member ShaderSyncData
+      #      QSGShaderEffectNode::SyncData::vertex
+      self.uglySide.call(
+          'ritual_set_19QSGShaderEffectNode8SyncData6vertex',
+          self._valueOf(value),
+      )
+
+    @fragment.SET
+    def _setFragment(self, value: ShaderSyncData) -> None:
+      """
+      Writes Qt's data member 'QSGShaderEffectNode::SyncData::ShaderSyncData
+      QSGShaderEffectNode::SyncData::fragment'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGShaderEffectNode.SyncData.ShaderSyncData):
+        raise TypeException(
+            'fragment', value, QSGShaderEffectNode.SyncData.ShaderSyncData)
+      #  writes the data member ShaderSyncData
+      #      QSGShaderEffectNode::SyncData::fragment
+      self.uglySide.call(
+          'ritual_set_19QSGShaderEffectNode8SyncData8fragment',
+          self._valueOf(value),
+      )
+
+    @viewCount.SET
+    def _setViewCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint8
+      QSGShaderEffectNode::SyncData::viewCount'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('viewCount', value, int)
+      #  writes the data member qint8
+      #      QSGShaderEffectNode::SyncData::viewCount
+      self.uglySide.call(
+          'ritual_set_19QSGShaderEffectNode8SyncData9viewCount', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -431,9 +757,61 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SyncData:
+      """
+      Gives a new QSGShaderEffectNode::SyncData made by Qt's copy
+      constructor: a C++ QSGShaderEffectNode::SyncData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSGShaderEffectNode.SyncData(self)
+
+    def __deepcopy__(self, memo: dict) -> SyncData:
+      """As '__copy__': C++ copies a QSGShaderEffectNode::SyncData whole."""
+      return QSGShaderEffectNode.SyncData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGShaderEffectNode::SyncData::SyncData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgshadereffectnode-syncdata.html#SyncData
+      """
+      #  QSGShaderEffectNode::SyncData::SyncData()
+      self._noteCreation(QSGShaderEffectNode.SyncData, lambda: Rituals.call(
+          'ritual_ZN19QSGShaderEffectNode8SyncDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGShaderEffectNode.SyncData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGShaderEffectNode::SyncData::SyncData(const
+      QSGShaderEffectNode::SyncData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgshadereffectnode-syncdata.html#SyncData
+
+      Parameters
+      ----------
+
+      other : QSGShaderEffectNode.SyncData
+        Passed on as a value: Qt reads the C++ QSGShaderEffectNode::SyncData,
+        which stays Python's own.
+      """
+      #  QSGShaderEffectNode::SyncData::SyncData(const
+      #      QSGShaderEffectNode::SyncData &other)
+      self._noteCreation(QSGShaderEffectNode.SyncData, lambda: Rituals.call(
+          'ritual_ZN19QSGShaderEffectNode8SyncDataC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -468,9 +846,11 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     What exists
     -----------
 
-    No function of Qt's QSGShaderEffectNode::VariableData yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QSGShaderEffectNode::VariableData yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGShaderEffectNode::VariableData that Python can read are attributes, 3
+    in all: 'value', 'specialType', 'propertyIndex'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -533,6 +913,15 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSGShaderEffectNode::VariableData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    value = Field()
+    specialType = Field()
+    propertyIndex = Field()
 
     #  Virtual Variables
 
@@ -540,9 +929,100 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @value.GET
+    def _getValue(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant
+      QSGShaderEffectNode::VariableData::value' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSGShaderEffectNode::VariableData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QVariant
+      #      QSGShaderEffectNode::VariableData::value
+      address = self.uglySide.call(
+          'ritual_get_19QSGShaderEffectNode12VariableData5value',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
+    @specialType.GET
+    def _getSpecialType(self) -> SpecialType:
+      """
+      Reads Qt's data member 'QSGShaderEffectNode::VariableData::SpecialType
+      QSGShaderEffectNode::VariableData::specialType'.
+      """
+      #  reads the data member SpecialType
+      #      QSGShaderEffectNode::VariableData::specialType
+      return QSGShaderEffectNode.VariableData.SpecialType(self.uglySide.call(
+          'ritual_get_19QSGShaderEffectNode12VariableData11specialType',
+      ))
+
+    @propertyIndex.GET
+    def _getPropertyIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QSGShaderEffectNode::VariableData::propertyIndex'.
+      """
+      #  reads the data member int
+      #      QSGShaderEffectNode::VariableData::propertyIndex
+      return self.uglySide.call(
+          'ritual_get_19QSGShaderEffectNode12VariableData13propertyIndex',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @value.SET
+    def _setValue(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant
+      QSGShaderEffectNode::VariableData::value'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('value', value, QVariant)
+      #  writes the data member QVariant
+      #      QSGShaderEffectNode::VariableData::value
+      self.uglySide.call(
+          'ritual_set_19QSGShaderEffectNode12VariableData5value',
+          self._valueOf(value),
+      )
+
+    @specialType.SET
+    def _setSpecialType(self, value: SpecialType) -> None:
+      """
+      Writes Qt's data member 'QSGShaderEffectNode::VariableData::SpecialType
+      QSGShaderEffectNode::VariableData::specialType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGShaderEffectNode.VariableData.SpecialType):
+        raise TypeException(
+            'specialType', value, QSGShaderEffectNode.VariableData.SpecialType)
+      #  writes the data member SpecialType
+      #      QSGShaderEffectNode::VariableData::specialType
+      self.uglySide.call(
+          'ritual_set_19QSGShaderEffectNode12VariableData11specialType',
+          value.value,
+      )
+
+    @propertyIndex.SET
+    def _setPropertyIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QSGShaderEffectNode::VariableData::propertyIndex'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('propertyIndex', value, int)
+      #  writes the data member int
+      #      QSGShaderEffectNode::VariableData::propertyIndex
+      self.uglySide.call(
+          'ritual_set_19QSGShaderEffectNode12VariableData13propertyIndex',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -552,9 +1032,63 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> VariableData:
+      """
+      Gives a new QSGShaderEffectNode::VariableData made by Qt's copy
+      constructor: a C++ QSGShaderEffectNode::VariableData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSGShaderEffectNode.VariableData(self)
+
+    def __deepcopy__(self, memo: dict) -> VariableData:
+      """As '__copy__': C++ copies a QSGShaderEffectNode::VariableData whole."""
+      return QSGShaderEffectNode.VariableData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGShaderEffectNode::VariableData::VariableData()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgshadereffectnode-variabledata.html
+      """
+      #  QSGShaderEffectNode::VariableData::VariableData()
+      self._noteCreation(
+          QSGShaderEffectNode.VariableData, lambda: Rituals.call(
+              'ritual_ZN19QSGShaderEffectNode12VariableDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGShaderEffectNode.VariableData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGShaderEffectNode::VariableData::VariableData(const
+      QSGShaderEffectNode::VariableData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgshadereffectnode-variabledata.html
+
+      Parameters
+      ----------
+
+      other : QSGShaderEffectNode.VariableData
+        Passed on as a value: Qt reads the C++
+        QSGShaderEffectNode::VariableData, which stays Python's own.
+      """
+      #  QSGShaderEffectNode::VariableData::VariableData(const
+      #      QSGShaderEffectNode::VariableData &other)
+      self._noteCreation(
+          QSGShaderEffectNode.VariableData, lambda: Rituals.call(
+              'ritual_ZN19QSGShaderEffectNode12VariableDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -575,6 +1109,19 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSGShaderEffectNode::VariableData>': the list of
+  #  QSGShaderEffectNode::VariableData, which 'QList[VariableData]' gives. It
+  #  is made here, so that there is one as soon as there can be a
+  #  QSGShaderEffectNode::VariableData.
+  QList.createKind(
+      VariableData, 'value',
+      make='ritual_list_make_QSGShaderEffectNode__VariableData',
+      add='ritual_list_add_QSGShaderEffectNode__VariableData',
+      size='ritual_list_size_QSGShaderEffectNode__VariableData',
+      at='ritual_list_at_QSGShaderEffectNode__VariableData',
+      drop='ritual_list_drop_QSGShaderEffectNode__VariableData',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -714,6 +1261,21 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGShaderEffectNode::QSGShaderEffectNode()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgshadereffectnode.html#QSGShaderEffectNode
+    """
+    #  QSGShaderEffectNode::QSGShaderEffectNode()
+    self._noteCreation(QSGShaderEffectNode, lambda: Rituals.call(
+        'ritual_ZN19QSGShaderEffectNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

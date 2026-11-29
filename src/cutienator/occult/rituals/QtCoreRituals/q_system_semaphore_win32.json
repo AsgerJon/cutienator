@@ -9,6 +9,12 @@
       "bool", "unsigned short"
     ],
     "ritual_ZN21QSystemSemaphoreWin3219runtimeSupportCheckEv": ["bool"],
-    "ritual_ZN21QSystemSemaphoreWin32D1Ev": ["nothing", "address"]
+    "ritual_ZN21QSystemSemaphoreWin32D1Ev": ["nothing", "address"],
+    "ritual_ZN21QSystemSemaphoreWin32C1Ev": ["address"],
+    "ritual_ZN21QSystemSemaphoreWin32C1ERKS_": ["address", "address"],
+    "ritual_get_21QSystemSemaphoreWin329semaphore": ["address", "address"],
+    "ritual_set_21QSystemSemaphoreWin329semaphore": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import Qt3DCore
@@ -44,7 +46,9 @@ class SyncTaskRunnable(Qt3DCore.RunnableInterface):
   that Python can call so far, 8 names in all: 'isRequired', 'run',
   'setPooler', 'setReserved', 'reserved', 'id', 'setId', 'type'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's Qt3DCore::SyncTaskRunnable that Python
+  can read are attributes, 4 in all: 'm_atomicCount', 'm_pooler',
+  'm_reserved', 'm_id'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,6 +58,11 @@ class SyncTaskRunnable(Qt3DCore.RunnableInterface):
     *atomicCount)': takes a type Python has no way to hand over yet.
   - Qt's 'Qt3DCore::SyncTaskRunnable::~SyncTaskRunnable()': the destructor:
     Python never removes a C++ Qt3DCore::SyncTaskRunnable.
+  - Qt's 'reads the data member QAbstractAspectJobManager::JobFunction
+    Qt3DCore::SyncTaskRunnable::m_func': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member void * Qt3DCore::SyncTaskRunnable::m_arg':
+    gives 'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -93,12 +102,66 @@ class SyncTaskRunnable(Qt3DCore.RunnableInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::SyncTaskRunnable, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_atomicCount = Field()
+  m_pooler = Field()
+  m_reserved = Field()
+  m_id = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_atomicCount.GET
+  def _getM_atomicCount(self) -> Optional[QAtomicInt]:
+    """
+    Reads Qt's data member 'QAtomicInt *
+    Qt3DCore::SyncTaskRunnable::m_atomicCount'.
+    """
+    #  reads the data member QAtomicInt *
+    #      Qt3DCore::SyncTaskRunnable::m_atomicCount
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore16SyncTaskRunnable13m_atomicCount',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteAt(address)
+
+  @m_pooler.GET
+  def _getM_pooler(self) -> Optional[Qt3DCore.QThreadPooler]:
+    """
+    Reads Qt's data member 'Qt3DCore::QThreadPooler *
+    Qt3DCore::SyncTaskRunnable::m_pooler'.
+    """
+    #  reads the data member QThreadPooler *
+    #      Qt3DCore::SyncTaskRunnable::m_pooler
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore16SyncTaskRunnable8m_pooler',
+    )
+    return Qt3DCore.QThreadPooler._cuteAt(address)
+
+  @m_reserved.GET
+  def _getM_reserved(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DCore::SyncTaskRunnable::m_reserved'.
+    """
+    #  reads the data member bool Qt3DCore::SyncTaskRunnable::m_reserved
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore16SyncTaskRunnable10m_reserved',
+    )
+
+  @m_id.GET
+  def _getM_id(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DCore::SyncTaskRunnable::m_id'.
+    """
+    #  reads the data member int Qt3DCore::SyncTaskRunnable::m_id
+    return self.uglySide.call('ritual_get_8Qt3DCore16SyncTaskRunnable4m_id')
 
   def isRequired(self) -> bool:
     """
@@ -139,6 +202,64 @@ class SyncTaskRunnable(Qt3DCore.RunnableInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_atomicCount.SET
+  def _setM_atomicCount(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt *
+    Qt3DCore::SyncTaskRunnable::m_atomicCount'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, (QAtomicInt, NoneType)):
+      raise TypeException('m_atomicCount', value, QAtomicInt, NoneType)
+    #  writes the data member QAtomicInt *
+    #      Qt3DCore::SyncTaskRunnable::m_atomicCount
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore16SyncTaskRunnable13m_atomicCount',
+        self._addressOf(value),
+    )
+
+  @m_pooler.SET
+  def _setM_pooler(self, value: Qt3DCore.QThreadPooler) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QThreadPooler *
+    Qt3DCore::SyncTaskRunnable::m_pooler'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QThreadPooler, NoneType)):
+      raise TypeException(
+          'm_pooler', value, Qt3DCore.QThreadPooler, NoneType)
+    #  writes the data member QThreadPooler *
+    #      Qt3DCore::SyncTaskRunnable::m_pooler
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore16SyncTaskRunnable8m_pooler',
+        self._addressOf(value),
+    )
+
+  @m_reserved.SET
+  def _setM_reserved(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DCore::SyncTaskRunnable::m_reserved'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reserved', value, bool)
+    #  writes the data member bool Qt3DCore::SyncTaskRunnable::m_reserved
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore16SyncTaskRunnable10m_reserved', value,
+    )
+
+  @m_id.SET
+  def _setM_id(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DCore::SyncTaskRunnable::m_id'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_id', value, int)
+    #  writes the data member int Qt3DCore::SyncTaskRunnable::m_id
+    self.uglySide.call('ritual_set_8Qt3DCore16SyncTaskRunnable4m_id', value)
 
   @overload(WAIT['Qt3DCore.QThreadPooler'])
   @overload(NoneType)

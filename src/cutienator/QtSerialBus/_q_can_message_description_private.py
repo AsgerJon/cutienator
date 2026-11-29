@@ -15,11 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QHash, QSharedData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -50,9 +53,11 @@ class QCanMessageDescriptionPrivate(QSharedData):
   -----------
 
   Every function of Qt's QCanMessageDescriptionPrivate that has a ritual and
-  that Python can call so far, 2 names in all: 'isShared', 'get'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  that Python can call so far, 2 names in all: 'isShared', 'get'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QCanMessageDescriptionPrivate that Python can read are attributes, 5 in
+  all: 'name', 'transmitter', 'comment', 'size', 'messageSignals'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,6 +65,9 @@ class QCanMessageDescriptionPrivate(QSharedData):
   - Qt's 'QCanMessageDescriptionPrivate::~QCanMessageDescriptionPrivate()':
     the destructor: Python removes its C++ QCanMessageDescriptionPrivate by
     it, and has no other use for it.
+  - Qt's 'reads the data member QtCanBus::UniqueId
+    QCanMessageDescriptionPrivate::id': gives the enum 'QtCanBus::UniqueId',
+    whose class cannot be named here.
 
   What to expect
   --------------
@@ -133,12 +141,81 @@ class QCanMessageDescriptionPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanMessageDescriptionPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  name = Field()
+  transmitter = Field()
+  comment = Field()
+  size = Field()
+  messageSignals = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QCanMessageDescriptionPrivate::name'.
+    """
+    #  reads the data member QString QCanMessageDescriptionPrivate::name
+    return self.uglySide.call(
+        'ritual_get_29QCanMessageDescriptionPrivate4name',
+    )
+
+  @transmitter.GET
+  def _getTransmitter(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QCanMessageDescriptionPrivate::transmitter'.
+    """
+    #  reads the data member QString
+    #      QCanMessageDescriptionPrivate::transmitter
+    return self.uglySide.call(
+        'ritual_get_29QCanMessageDescriptionPrivate11transmitter',
+    )
+
+  @comment.GET
+  def _getComment(self) -> str:
+    """
+    Reads Qt's data member 'QString QCanMessageDescriptionPrivate::comment'.
+    """
+    #  reads the data member QString QCanMessageDescriptionPrivate::comment
+    return self.uglySide.call(
+        'ritual_get_29QCanMessageDescriptionPrivate7comment',
+    )
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QCanMessageDescriptionPrivate::size'.
+    """
+    #  reads the data member quint8 QCanMessageDescriptionPrivate::size
+    return self.uglySide.call(
+        'ritual_get_29QCanMessageDescriptionPrivate4size',
+    )
+
+  @messageSignals.GET
+  def _getMessageSignals(self) -> QHash[str, QCanSignalDescription]:
+    """
+    Reads Qt's data member 'QHash<QString, QCanSignalDescription>
+    QCanMessageDescriptionPrivate::messageSignals' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCanMessageDescriptionPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<QString, QCanSignalDescription>
+    #      QCanMessageDescriptionPrivate::messageSignals
+    address = self.uglySide.call(
+        'ritual_get_29QCanMessageDescriptionPrivate14messageSignals',
+    )
+    from . import QCanSignalDescription
+    return QHash[str, QCanSignalDescription]._cuteInside(address, self)
 
   def isShared(self) -> bool:
     """
@@ -156,6 +233,83 @@ class QCanMessageDescriptionPrivate(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCanMessageDescriptionPrivate::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QCanMessageDescriptionPrivate::name
+    self.uglySide.call(
+        'ritual_set_29QCanMessageDescriptionPrivate4name', value,
+    )
+
+  @transmitter.SET
+  def _setTransmitter(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QCanMessageDescriptionPrivate::transmitter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('transmitter', value, str)
+    #  writes the data member QString
+    #      QCanMessageDescriptionPrivate::transmitter
+    self.uglySide.call(
+        'ritual_set_29QCanMessageDescriptionPrivate11transmitter', value,
+    )
+
+  @comment.SET
+  def _setComment(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCanMessageDescriptionPrivate::comment'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('comment', value, str)
+    #  writes the data member QString QCanMessageDescriptionPrivate::comment
+    self.uglySide.call(
+        'ritual_set_29QCanMessageDescriptionPrivate7comment', value,
+    )
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QCanMessageDescriptionPrivate::size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member quint8 QCanMessageDescriptionPrivate::size
+    self.uglySide.call(
+        'ritual_set_29QCanMessageDescriptionPrivate4size', value,
+    )
+
+  @messageSignals.SET
+  def _setMessageSignals(
+      self,
+      value: QHash[str, QCanSignalDescription],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QString, QCanSignalDescription>
+    QCanMessageDescriptionPrivate::messageSignals'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QCanSignalDescription
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QCanSignalDescription](value)
+    if not isinstance(value, QHash[str, QCanSignalDescription]):
+      raise TypeException(
+          'messageSignals', value, QHash[str, QCanSignalDescription])
+    #  writes the data member QHash<QString, QCanSignalDescription>
+    #      QCanMessageDescriptionPrivate::messageSignals
+    self.uglySide.call(
+        'ritual_set_29QCanMessageDescriptionPrivate14messageSignals',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,9 +318,60 @@ class QCanMessageDescriptionPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanMessageDescriptionPrivate:
+    """
+    Gives a new QCanMessageDescriptionPrivate made by Qt's copy constructor:
+    a C++ QCanMessageDescriptionPrivate of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QCanMessageDescriptionPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanMessageDescriptionPrivate:
+    """As '__copy__': C++ copies a QCanMessageDescriptionPrivate whole."""
+    return QCanMessageDescriptionPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanMessageDescriptionPrivate::QCanMessageDescriptionPrivate()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanmessagedescriptionprivate.html
+    """
+    #  QCanMessageDescriptionPrivate::QCanMessageDescriptionPrivate()
+    self._noteCreation(QCanMessageDescriptionPrivate, lambda: Rituals.call(
+        'ritual_ZN29QCanMessageDescriptionPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCanMessageDescriptionPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanMessageDescriptionPrivate::QCanMessageDescriptionPrivate(const
+    QCanMessageDescriptionPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanmessagedescriptionprivate.html
+
+    Parameters
+    ----------
+
+    other : QCanMessageDescriptionPrivate
+      Passed on as a value: Qt reads the C++ QCanMessageDescriptionPrivate,
+      which stays Python's own.
+    """
+    #  QCanMessageDescriptionPrivate::QCanMessageDescriptionPrivate(const
+    #      QCanMessageDescriptionPrivate &other)
+    self._noteCreation(QCanMessageDescriptionPrivate, lambda: Rituals.call(
+        'ritual_ZN29QCanMessageDescriptionPrivateC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

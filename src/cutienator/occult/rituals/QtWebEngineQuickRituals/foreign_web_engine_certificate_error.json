@@ -8,6 +8,10 @@
     "ritual_ZN32ForeignWebEngineCertificateError20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN32ForeignWebEngineCertificateErrorD1Ev": ["nothing", "address"]
+    "ritual_ZN32ForeignWebEngineCertificateErrorD1Ev": ["nothing", "address"],
+    "ritual_ZN32ForeignWebEngineCertificateErrorC1Ev": ["address"],
+    "ritual_ZN32ForeignWebEngineCertificateErrorC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

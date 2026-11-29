@@ -202,3 +202,48 @@ void ritual_drop_QDBusMenuItem__QDBusMenuShortcut(QDBusMenuShortcut *self) {
 }
 
 #endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QDBusMenuItem::QDBusMenuItem(const QDBusMenuItem &other)
+extern "C" Q_DECL_EXPORT
+QDBusMenuItem *ritual_ZN13QDBusMenuItemC1ERKS_(const QDBusMenuItem *other) {
+  return new QDBusMenuItem(*other);
+}
+
+//  reads the data member int QDBusMenuItem::m_id
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QDBusMenuItem4m_id(QDBusMenuItem *self) {
+  return self->m_id;
+}
+
+//  writes the data member int QDBusMenuItem::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusMenuItem4m_id(QDBusMenuItem *self, int value) {
+  self->m_id = value;
+}
+
+//  reads the data member QVariantMap QDBusMenuItem::m_properties
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_13QDBusMenuItem12m_properties(
+    QDBusMenuItem *self) {
+  return &self->m_properties;
+}
+
+//  writes the data member QVariantMap QDBusMenuItem::m_properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusMenuItem12m_properties(
+    QDBusMenuItem *self,
+    const QMap<QString, QVariant> *value) {
+  self->m_properties = *value;
+}
+
+#endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

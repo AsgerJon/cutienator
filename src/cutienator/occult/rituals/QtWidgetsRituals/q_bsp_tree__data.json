@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN8QBspTree4DataC1EPv": ["address", "address"],
     "ritual_ZN8QBspTree4DataC1Ei": ["address", "int"],
-    "ritual_ZN8QBspTree4DataD1Ev": ["nothing", "address"]
+    "ritual_ZN8QBspTree4DataD1Ev": ["nothing", "address"],
+    "ritual_ZN8QBspTree4DataC1ERKS0_": ["address", "address"]
   }
 }

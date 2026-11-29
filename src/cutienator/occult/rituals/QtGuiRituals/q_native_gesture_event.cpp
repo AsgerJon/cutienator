@@ -301,3 +301,108 @@ QNativeGestureEvent *ritual_own_ZNK19QNativeGestureEvent5cloneEv(
 }
 
 #endif  // QT_CONFIG(gestures)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(gestures)
+#include <QtGui/qvectornd.h>
+
+//  reads the data member quint64 QNativeGestureEvent::m_sequenceId
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_19QNativeGestureEvent12m_sequenceId(
+    QNativeGestureEvent *self) {
+  return self->m_sequenceId;
+}
+
+//  writes the data member quint64 QNativeGestureEvent::m_sequenceId
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNativeGestureEvent12m_sequenceId(
+    QNativeGestureEvent *self,
+    quint64 value) {
+  self->m_sequenceId = value;
+}
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+//  reads the data member QVector2D QNativeGestureEvent::m_delta
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_19QNativeGestureEvent7m_delta(
+    QNativeGestureEvent *self) {
+  return &self->m_delta;
+}
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+//  writes the data member QVector2D QNativeGestureEvent::m_delta
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNativeGestureEvent7m_delta(
+    QNativeGestureEvent *self,
+    const QVector2D *value) {
+  self->m_delta = *value;
+}
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+
+//  reads the data member qreal QNativeGestureEvent::m_realValue
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QNativeGestureEvent11m_realValue(
+    QNativeGestureEvent *self) {
+  return self->m_realValue;
+}
+
+//  writes the data member qreal QNativeGestureEvent::m_realValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNativeGestureEvent11m_realValue(
+    QNativeGestureEvent *self,
+    qreal value) {
+  self->m_realValue = value;
+}
+
+//  reads the data member Qt::NativeGestureType
+//      QNativeGestureEvent::m_gestureType
+extern "C" Q_DECL_EXPORT
+Qt::NativeGestureType ritual_get_19QNativeGestureEvent13m_gestureType(
+    QNativeGestureEvent *self) {
+  return self->m_gestureType;
+}
+
+//  writes the data member Qt::NativeGestureType
+//      QNativeGestureEvent::m_gestureType
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNativeGestureEvent13m_gestureType(
+    QNativeGestureEvent *self,
+    Qt::NativeGestureType value) {
+  self->m_gestureType = value;
+}
+
+//  reads the data member quint32 QNativeGestureEvent::m_fingerCount
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_19QNativeGestureEvent13m_fingerCount(
+    QNativeGestureEvent *self) {
+  return self->m_fingerCount;
+}
+
+//  writes the data member quint32 QNativeGestureEvent::m_fingerCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNativeGestureEvent13m_fingerCount(
+    QNativeGestureEvent *self,
+    quint32 value) {
+  self->m_fingerCount = value;
+}
+
+//  reads the data member quint32 QNativeGestureEvent::m_reserved
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_19QNativeGestureEvent10m_reserved(
+    QNativeGestureEvent *self) {
+  return self->m_reserved;
+}
+
+//  writes the data member quint32 QNativeGestureEvent::m_reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNativeGestureEvent10m_reserved(
+    QNativeGestureEvent *self,
+    quint32 value) {
+  self->m_reserved = value;
+}
+
+#endif  // QT_CONFIG(gestures)

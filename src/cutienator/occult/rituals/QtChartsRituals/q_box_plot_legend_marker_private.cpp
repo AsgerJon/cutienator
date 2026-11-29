@@ -351,3 +351,45 @@ void ritual_own_ZN27QBoxPlotLegendMarkerPrivate7updatedEv(
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_boxplot_chart)
+
+//  reads the data member QBoxPlotLegendMarker *
+//      QBoxPlotLegendMarkerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QBoxPlotLegendMarker *ritual_get_27QBoxPlotLegendMarkerPrivate5q_ptr(
+    QBoxPlotLegendMarkerPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QBoxPlotLegendMarker *
+//      QBoxPlotLegendMarkerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBoxPlotLegendMarkerPrivate5q_ptr(
+    QBoxPlotLegendMarkerPrivate *self,
+    QBoxPlotLegendMarker *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QBoxPlotSeries *
+//      QBoxPlotLegendMarkerPrivate::m_series
+extern "C" Q_DECL_EXPORT
+QBoxPlotSeries *ritual_get_27QBoxPlotLegendMarkerPrivate8m_series(
+    QBoxPlotLegendMarkerPrivate *self) {
+  return self->m_series;
+}
+
+//  writes the data member QBoxPlotSeries *
+//      QBoxPlotLegendMarkerPrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBoxPlotLegendMarkerPrivate8m_series(
+    QBoxPlotLegendMarkerPrivate *self,
+    QBoxPlotSeries *value) {
+  self->m_series = value;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

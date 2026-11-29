@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from . import QWaylandBufferRef
 from ..QtQuick import QSGRendererInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,7 +39,9 @@ class QWaylandBufferMaterial(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QWaylandBufferMaterial that has a ritual and that
   Python can call so far, 4 names in all: 'type', 'createShader',
   'setTextureParameters', 'ensureTextures'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QWaylandBufferMaterial that Python can read are attributes,
+  2 in all: 'm_format', 'm_bufferRef'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +95,46 @@ class QWaylandBufferMaterial(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWaylandBufferMaterial, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_format = Field()
+  m_bufferRef = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_format.GET
+  def _getM_format(self) -> QWaylandBufferRef.BufferFormatEgl:
+    """
+    Reads Qt's data member 'QWaylandBufferRef::BufferFormatEgl
+    QWaylandBufferMaterial::m_format'.
+    """
+    #  reads the data member const QWaylandBufferRef::BufferFormatEgl
+    #      QWaylandBufferMaterial::m_format
+    return QWaylandBufferRef.BufferFormatEgl(self.uglySide.call(
+        'ritual_get_22QWaylandBufferMaterial8m_format',
+    ))
+
+  @m_bufferRef.GET
+  def _getM_bufferRef(self) -> QWaylandBufferRef:
+    """
+    Reads Qt's data member 'QWaylandBufferRef
+    QWaylandBufferMaterial::m_bufferRef' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QWaylandBufferMaterial. It keeps this object alive while it is held.
+    """
+    #  reads the data member QWaylandBufferRef
+    #      QWaylandBufferMaterial::m_bufferRef
+    address = self.uglySide.call(
+        'ritual_get_22QWaylandBufferMaterial11m_bufferRef',
+    )
+    return QWaylandBufferRef._cuteInside(address, self)
 
   def type(self) -> Optional[QSGMaterialType]:
     """
@@ -155,6 +194,22 @@ class QWaylandBufferMaterial(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_bufferRef.SET
+  def _setM_bufferRef(self, value: QWaylandBufferRef) -> None:
+    """
+    Writes Qt's data member 'QWaylandBufferRef
+    QWaylandBufferMaterial::m_bufferRef'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QWaylandBufferRef):
+      raise TypeException('m_bufferRef', value, QWaylandBufferRef)
+    #  writes the data member QWaylandBufferRef
+    #      QWaylandBufferMaterial::m_bufferRef
+    self.uglySide.call(
+        'ritual_set_22QWaylandBufferMaterial11m_bufferRef',
+        self._valueOf(value),
+    )
 
   @overload(int)
   def setTextureParameters(self, target: int) -> None:

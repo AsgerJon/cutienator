@@ -22,6 +22,39 @@
     "ritual_ZN9QClipData13setClipRegionERK7QRegion": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN9QClipData5fixupEv": ["nothing", "address"]
+    "ritual_ZN9QClipData5fixupEv": ["nothing", "address"],
+    "ritual_ZN9QClipDataC1ERKS_": ["address", "address"],
+    "ritual_get_9QClipData14clipSpanHeight": ["int", "address"],
+    "ritual_set_9QClipData14clipSpanHeight": ["nothing", "address", "int"],
+    "ritual_get_9QClipData11m_clipLines": ["address", "address"],
+    "ritual_set_9QClipData11m_clipLines": ["nothing", "address", "address"],
+    "ritual_get_9QClipData9allocated": ["int", "address"],
+    "ritual_set_9QClipData9allocated": ["nothing", "address", "int"],
+    "ritual_get_9QClipData5count": ["int", "address"],
+    "ritual_set_9QClipData5count": ["nothing", "address", "int"],
+    "ritual_get_9QClipData7m_spans": ["address", "address"],
+    "ritual_set_9QClipData7m_spans": ["nothing", "address", "address"],
+    "ritual_get_9QClipData4xmin": ["int", "address"],
+    "ritual_set_9QClipData4xmin": ["nothing", "address", "int"],
+    "ritual_get_9QClipData4xmax": ["int", "address"],
+    "ritual_set_9QClipData4xmax": ["nothing", "address", "int"],
+    "ritual_get_9QClipData4ymin": ["int", "address"],
+    "ritual_set_9QClipData4ymin": ["nothing", "address", "int"],
+    "ritual_get_9QClipData4ymax": ["int", "address"],
+    "ritual_set_9QClipData4ymax": ["nothing", "address", "int"],
+    "ritual_get_9QClipData8clipRect": ["address", "address"],
+    "ritual_set_9QClipData8clipRect": ["nothing", "address", "address"],
+    "ritual_get_9QClipData10clipRegion": ["address", "address"],
+    "ritual_set_9QClipData10clipRegion": ["nothing", "address", "address"],
+    "ritual_get_9QClipData7enabled": ["unsigned int", "address"],
+    "ritual_set_9QClipData7enabled": ["nothing", "address", "unsigned int"],
+    "ritual_get_9QClipData11hasRectClip": ["unsigned int", "address"],
+    "ritual_set_9QClipData11hasRectClip": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QClipData13hasRegionClip": ["unsigned int", "address"],
+    "ritual_set_9QClipData13hasRegionClip": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

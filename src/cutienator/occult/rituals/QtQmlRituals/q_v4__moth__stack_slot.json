@@ -8,6 +8,10 @@
     "ritual_ZN3QV44Moth9StackSlot14createRegisterEi": ["address", "int"],
     "ritual_ZNK3QV44Moth9StackSlot9stackSlotEv": ["int", "address"],
     "ritual_ZNK3QV44Moth9StackSlotcviEv": ["int", "address"],
-    "ritual_ZN3QV44Moth9StackSlotD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV44Moth9StackSlotD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV44Moth9StackSlotC1Ev": ["address"],
+    "ritual_ZN3QV44Moth9StackSlotC1ERKS1_": ["address", "address"],
+    "ritual_get_3QV44Moth9StackSlot5index": ["int", "address"],
+    "ritual_set_3QV44Moth9StackSlot5index": ["nothing", "address", "int"]
   }
 }

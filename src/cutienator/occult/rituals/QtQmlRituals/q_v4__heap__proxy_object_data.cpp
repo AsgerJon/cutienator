@@ -13,3 +13,21 @@ void ritual_ZN3QV44Heap15ProxyObjectDataD1Ev(
     QV4::Heap::ProxyObjectData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::ProxyObjectData::ProxyObjectData()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ProxyObjectData *ritual_ZN3QV44Heap15ProxyObjectDataC1Ev() {
+  return new QV4::Heap::ProxyObjectData();
+}
+
+//  QV4::Heap::ProxyObjectData::ProxyObjectData(const
+//      QV4::Heap::ProxyObjectData &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ProxyObjectData *ritual_ZN3QV44Heap15ProxyObjectDataC1ERKS1_(
+    const QV4::Heap::ProxyObjectData *other) {
+  return new QV4::Heap::ProxyObjectData(*other);
+}

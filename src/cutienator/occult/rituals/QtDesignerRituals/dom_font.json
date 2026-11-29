@@ -78,6 +78,34 @@
       "nothing", "address", "text"
     ],
     "ritual_ZNK7DomFont20hasElementFontWeightEv": ["bool", "address"],
-    "ritual_ZN7DomFont22clearElementFontWeightEv": ["nothing", "address"]
+    "ritual_ZN7DomFont22clearElementFontWeightEv": ["nothing", "address"],
+    "ritual_get_7DomFont10m_children": ["unsigned int", "address"],
+    "ritual_set_7DomFont10m_children": ["nothing", "address", "unsigned int"],
+    "ritual_get_7DomFont8m_family": ["text", "address"],
+    "ritual_set_7DomFont8m_family": ["nothing", "address", "text"],
+    "ritual_get_7DomFont11m_pointSize": ["int", "address"],
+    "ritual_set_7DomFont11m_pointSize": ["nothing", "address", "int"],
+    "ritual_get_7DomFont8m_weight": ["int", "address"],
+    "ritual_set_7DomFont8m_weight": ["nothing", "address", "int"],
+    "ritual_get_7DomFont8m_italic": ["bool", "address"],
+    "ritual_set_7DomFont8m_italic": ["nothing", "address", "bool"],
+    "ritual_get_7DomFont6m_bold": ["bool", "address"],
+    "ritual_set_7DomFont6m_bold": ["nothing", "address", "bool"],
+    "ritual_get_7DomFont11m_underline": ["bool", "address"],
+    "ritual_set_7DomFont11m_underline": ["nothing", "address", "bool"],
+    "ritual_get_7DomFont11m_strikeOut": ["bool", "address"],
+    "ritual_set_7DomFont11m_strikeOut": ["nothing", "address", "bool"],
+    "ritual_get_7DomFont14m_antialiasing": ["bool", "address"],
+    "ritual_set_7DomFont14m_antialiasing": ["nothing", "address", "bool"],
+    "ritual_get_7DomFont15m_styleStrategy": ["text", "address"],
+    "ritual_set_7DomFont15m_styleStrategy": ["nothing", "address", "text"],
+    "ritual_get_7DomFont9m_kerning": ["bool", "address"],
+    "ritual_set_7DomFont9m_kerning": ["nothing", "address", "bool"],
+    "ritual_get_7DomFont19m_hintingPreference": ["text", "address"],
+    "ritual_set_7DomFont19m_hintingPreference": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_7DomFont12m_fontWeight": ["text", "address"],
+    "ritual_set_7DomFont12m_fontWeight": ["nothing", "address", "text"]
   }
 }

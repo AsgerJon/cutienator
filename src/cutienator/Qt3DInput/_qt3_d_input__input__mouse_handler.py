@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class MouseHandler(Qt3DInput.Input.BackendNode):
   Every function of Qt's Qt3DInput::Input::MouseHandler that has a ritual and
   that Python can call so far, 4 names in all: 'mouseDevice',
   'setInputHandler', 'syncFromFrontEnd', 'setDevice'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::Input::MouseHandler that Python can read are attributes, 2 in
+  all: 'm_mouseDevice', 'm_inputHandler'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +92,48 @@ class MouseHandler(Qt3DInput.Input.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::MouseHandler, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_mouseDevice = Field()
+  m_inputHandler = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mouseDevice.GET
+  def _getM_mouseDevice(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::Input::MouseHandler::m_mouseDevice' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DInput::Input::MouseHandler. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DInput::Input::MouseHandler::m_mouseDevice
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12MouseHandler13m_mouseDevice',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_inputHandler.GET
+  def _getM_inputHandler(self) -> Optional[Qt3DInput.Input.InputHandler]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::MouseHandler::m_inputHandler'.
+    """
+    #  reads the data member InputHandler *
+    #      Qt3DInput::Input::MouseHandler::m_inputHandler
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input12MouseHandler14m_inputHandler',
+    )
+    return Qt3DInput.Input.InputHandler._cuteAt(address)
 
   def mouseDevice(self) -> Qt3DCore.QNodeId:
     """
@@ -119,6 +159,39 @@ class MouseHandler(Qt3DInput.Input.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mouseDevice.SET
+  def _setM_mouseDevice(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::Input::MouseHandler::m_mouseDevice'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_mouseDevice', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DInput::Input::MouseHandler::m_mouseDevice
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12MouseHandler13m_mouseDevice',
+        self._valueOf(value),
+    )
+
+  @m_inputHandler.SET
+  def _setM_inputHandler(self, value: Qt3DInput.Input.InputHandler) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::MouseHandler::m_inputHandler'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.InputHandler, NoneType)):
+      raise TypeException(
+          'm_inputHandler', value, Qt3DInput.Input.InputHandler, NoneType)
+    #  writes the data member InputHandler *
+    #      Qt3DInput::Input::MouseHandler::m_inputHandler
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input12MouseHandler14m_inputHandler',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DInput.Input.InputHandler'])
   @overload(NoneType)

@@ -15,14 +15,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from . import Q3DTheme, QAbstract3DSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtGui import QImage, QQuaternion, QVector4D
-  from . import ObjectHelper, QAbstract3DSeries, TextureHelper
+  from . import ObjectHelper, TextureHelper
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -56,7 +59,14 @@ class SeriesRenderCache(CuteMixin, metaclass=MetaCute):
   'itemLabel', 'setValid', 'isValid', 'isVisible', 'setDataDirty',
   'dataDirty', 'setStaticObjectUVDirty', 'staticObjectUVDirty'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's SeriesRenderCache that Python can read
+  are attributes, 20 in all: 'm_series', 'm_object', 'm_mesh',
+  'm_meshRotation', 'm_colorStyle', 'm_baseColor', 'm_baseUniformTexture',
+  'm_baseGradientTexture', 'm_gradientImage', 'm_singleHighlightColor',
+  'm_singleHighlightGradientTexture', 'm_multiHighlightColor',
+  'm_multiHighlightGradientTexture', 'm_name', 'm_itemLabel', 'm_valid',
+  'm_visible', 'm_renderer', 'm_objectDirty', 'm_staticObjectUVDirty'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,7 +81,7 @@ class SeriesRenderCache(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 27 functions Qt declares: 1 leans on 'SeriesRenderCache.
+  2 of the 28 functions Qt declares: 2 leans on 'SeriesRenderCache.
 
   What to expect
   --------------
@@ -138,12 +148,267 @@ class SeriesRenderCache(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's SeriesRenderCache, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_series = Field()
+  m_object = Field()
+  m_mesh = Field()
+  m_meshRotation = Field()
+  m_colorStyle = Field()
+  m_baseColor = Field()
+  m_baseUniformTexture = Field()
+  m_baseGradientTexture = Field()
+  m_gradientImage = Field()
+  m_singleHighlightColor = Field()
+  m_singleHighlightGradientTexture = Field()
+  m_multiHighlightColor = Field()
+  m_multiHighlightGradientTexture = Field()
+  m_name = Field()
+  m_itemLabel = Field()
+  m_valid = Field()
+  m_visible = Field()
+  m_renderer = Field()
+  m_objectDirty = Field()
+  m_staticObjectUVDirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QAbstract3DSeries]:
+    """
+    Reads Qt's data member 'QAbstract3DSeries * SeriesRenderCache::m_series'.
+    """
+    #  reads the data member QAbstract3DSeries * SeriesRenderCache::m_series
+    address = self.uglySide.call('ritual_get_17SeriesRenderCache8m_series')
+    return QAbstract3DSeries._cuteAt(address)
+
+  @m_object.GET
+  def _getM_object(self) -> Optional[ObjectHelper]:
+    """
+    Reads Qt's data member 'ObjectHelper * SeriesRenderCache::m_object'.
+    """
+    #  reads the data member ObjectHelper * SeriesRenderCache::m_object
+    address = self.uglySide.call('ritual_get_17SeriesRenderCache8m_object')
+    from . import ObjectHelper
+    return ObjectHelper._cuteAt(address)
+
+  @m_mesh.GET
+  def _getM_mesh(self) -> QAbstract3DSeries.Mesh:
+    """
+    Reads Qt's data member 'QAbstract3DSeries::Mesh
+    SeriesRenderCache::m_mesh'.
+    """
+    #  reads the data member QAbstract3DSeries::Mesh
+    #      SeriesRenderCache::m_mesh
+    return QAbstract3DSeries.Mesh(self.uglySide.call(
+        'ritual_get_17SeriesRenderCache6m_mesh',
+    ))
+
+  @m_meshRotation.GET
+  def _getM_meshRotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion SeriesRenderCache::m_meshRotation' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this SeriesRenderCache. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQuaternion SeriesRenderCache::m_meshRotation
+    address = self.uglySide.call(
+        'ritual_get_17SeriesRenderCache14m_meshRotation',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_colorStyle.GET
+  def _getM_colorStyle(self) -> Q3DTheme.ColorStyle:
+    """
+    Reads Qt's data member 'Q3DTheme::ColorStyle
+    SeriesRenderCache::m_colorStyle'.
+    """
+    #  reads the data member Q3DTheme::ColorStyle
+    #      SeriesRenderCache::m_colorStyle
+    return Q3DTheme.ColorStyle(self.uglySide.call(
+        'ritual_get_17SeriesRenderCache12m_colorStyle',
+    ))
+
+  @m_baseColor.GET
+  def _getM_baseColor(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D SeriesRenderCache::m_baseColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this SeriesRenderCache. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector4D SeriesRenderCache::m_baseColor
+    address = self.uglySide.call(
+        'ritual_get_17SeriesRenderCache11m_baseColor',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @m_baseUniformTexture.GET
+  def _getM_baseUniformTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint SeriesRenderCache::m_baseUniformTexture'.
+    """
+    #  reads the data member GLuint SeriesRenderCache::m_baseUniformTexture
+    return self.uglySide.call(
+        'ritual_get_17SeriesRenderCache20m_baseUniformTexture',
+    )
+
+  @m_baseGradientTexture.GET
+  def _getM_baseGradientTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint SeriesRenderCache::m_baseGradientTexture'.
+    """
+    #  reads the data member GLuint SeriesRenderCache::m_baseGradientTexture
+    return self.uglySide.call(
+        'ritual_get_17SeriesRenderCache21m_baseGradientTexture',
+    )
+
+  @m_gradientImage.GET
+  def _getM_gradientImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage SeriesRenderCache::m_gradientImage' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this SeriesRenderCache. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QImage SeriesRenderCache::m_gradientImage
+    address = self.uglySide.call(
+        'ritual_get_17SeriesRenderCache15m_gradientImage',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_singleHighlightColor.GET
+  def _getM_singleHighlightColor(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D
+    SeriesRenderCache::m_singleHighlightColor' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    SeriesRenderCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector4D
+    #      SeriesRenderCache::m_singleHighlightColor
+    address = self.uglySide.call(
+        'ritual_get_17SeriesRenderCache22m_singleHighlightColor',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @m_singleHighlightGradientTexture.GET
+  def _getM_singleHighlightGradientTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint
+    SeriesRenderCache::m_singleHighlightGradientTexture'.
+    """
+    #  reads the data member GLuint
+    #      SeriesRenderCache::m_singleHighlightGradientTexture
+    return self.uglySide.call(
+        'ritual_get_17SeriesRenderCache32m_singleHighlightGradientTexture',
+    )
+
+  @m_multiHighlightColor.GET
+  def _getM_multiHighlightColor(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D
+    SeriesRenderCache::m_multiHighlightColor' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    SeriesRenderCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector4D
+    #      SeriesRenderCache::m_multiHighlightColor
+    address = self.uglySide.call(
+        'ritual_get_17SeriesRenderCache21m_multiHighlightColor',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @m_multiHighlightGradientTexture.GET
+  def _getM_multiHighlightGradientTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint
+    SeriesRenderCache::m_multiHighlightGradientTexture'.
+    """
+    #  reads the data member GLuint
+    #      SeriesRenderCache::m_multiHighlightGradientTexture
+    return self.uglySide.call(
+        'ritual_get_17SeriesRenderCache31m_multiHighlightGradientTexture',
+    )
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString SeriesRenderCache::m_name'.
+    """
+    #  reads the data member QString SeriesRenderCache::m_name
+    return self.uglySide.call('ritual_get_17SeriesRenderCache6m_name')
+
+  @m_itemLabel.GET
+  def _getM_itemLabel(self) -> str:
+    """
+    Reads Qt's data member 'QString SeriesRenderCache::m_itemLabel'.
+    """
+    #  reads the data member QString SeriesRenderCache::m_itemLabel
+    return self.uglySide.call('ritual_get_17SeriesRenderCache11m_itemLabel')
+
+  @m_valid.GET
+  def _getM_valid(self) -> bool:
+    """
+    Reads Qt's data member 'bool SeriesRenderCache::m_valid'.
+    """
+    #  reads the data member bool SeriesRenderCache::m_valid
+    return self.uglySide.call('ritual_get_17SeriesRenderCache7m_valid')
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool SeriesRenderCache::m_visible'.
+    """
+    #  reads the data member bool SeriesRenderCache::m_visible
+    return self.uglySide.call('ritual_get_17SeriesRenderCache9m_visible')
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[Abstract3DRenderer]:
+    """
+    Reads Qt's data member 'Abstract3DRenderer *
+    SeriesRenderCache::m_renderer'.
+    """
+    #  reads the data member Abstract3DRenderer *
+    #      SeriesRenderCache::m_renderer
+    address = self.uglySide.call(
+        'ritual_get_17SeriesRenderCache10m_renderer',
+    )
+    from . import Abstract3DRenderer
+    return Abstract3DRenderer._cuteAt(address)
+
+  @m_objectDirty.GET
+  def _getM_objectDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool SeriesRenderCache::m_objectDirty'.
+    """
+    #  reads the data member bool SeriesRenderCache::m_objectDirty
+    return self.uglySide.call(
+        'ritual_get_17SeriesRenderCache13m_objectDirty',
+    )
+
+  @m_staticObjectUVDirty.GET
+  def _getM_staticObjectUVDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool SeriesRenderCache::m_staticObjectUVDirty'.
+    """
+    #  reads the data member bool SeriesRenderCache::m_staticObjectUVDirty
+    return self.uglySide.call(
+        'ritual_get_17SeriesRenderCache21m_staticObjectUVDirty',
+    )
 
   def series(self) -> Optional[QAbstract3DSeries]:
     """
@@ -160,7 +425,6 @@ class SeriesRenderCache(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstract3DSeries *SeriesRenderCache::series() const
     address = self.uglySide.call('ritual_ZNK17SeriesRenderCache6seriesEv')
-    from . import QAbstract3DSeries
     return QAbstract3DSeries._cuteAt(address)
 
   def meshRotation(self) -> QQuaternion:
@@ -393,6 +657,285 @@ class SeriesRenderCache(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_series.SET
+  def _setM_series(self, value: QAbstract3DSeries) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DSeries *
+    SeriesRenderCache::m_series'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QAbstract3DSeries, NoneType)):
+      raise TypeException('m_series', value, QAbstract3DSeries, NoneType)
+    #  writes the data member QAbstract3DSeries * SeriesRenderCache::m_series
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache8m_series', self._addressOf(value),
+    )
+
+  @m_object.SET
+  def _setM_object(self, value: ObjectHelper) -> None:
+    """
+    Writes Qt's data member 'ObjectHelper * SeriesRenderCache::m_object'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ObjectHelper
+    if not isinstance(value, (ObjectHelper, NoneType)):
+      raise TypeException('m_object', value, ObjectHelper, NoneType)
+    #  writes the data member ObjectHelper * SeriesRenderCache::m_object
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache8m_object', self._addressOf(value),
+    )
+
+  @m_mesh.SET
+  def _setM_mesh(self, value: QAbstract3DSeries.Mesh) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DSeries::Mesh
+    SeriesRenderCache::m_mesh'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QAbstract3DSeries.Mesh):
+      raise TypeException('m_mesh', value, QAbstract3DSeries.Mesh)
+    #  writes the data member QAbstract3DSeries::Mesh
+    #      SeriesRenderCache::m_mesh
+    self.uglySide.call('ritual_set_17SeriesRenderCache6m_mesh', value.value)
+
+  @m_meshRotation.SET
+  def _setM_meshRotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion SeriesRenderCache::m_meshRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_meshRotation', value, QQuaternion)
+    #  writes the data member QQuaternion SeriesRenderCache::m_meshRotation
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache14m_meshRotation',
+        self._valueOf(value),
+    )
+
+  @m_colorStyle.SET
+  def _setM_colorStyle(self, value: Q3DTheme.ColorStyle) -> None:
+    """
+    Writes Qt's data member 'Q3DTheme::ColorStyle
+    SeriesRenderCache::m_colorStyle'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Q3DTheme.ColorStyle):
+      raise TypeException('m_colorStyle', value, Q3DTheme.ColorStyle)
+    #  writes the data member Q3DTheme::ColorStyle
+    #      SeriesRenderCache::m_colorStyle
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache12m_colorStyle', value.value,
+    )
+
+  @m_baseColor.SET
+  def _setM_baseColor(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D SeriesRenderCache::m_baseColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_baseColor', value, QVector4D)
+    #  writes the data member QVector4D SeriesRenderCache::m_baseColor
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache11m_baseColor', self._valueOf(value),
+    )
+
+  @m_baseUniformTexture.SET
+  def _setM_baseUniformTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint SeriesRenderCache::m_baseUniformTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_baseUniformTexture', value, int)
+    #  writes the data member GLuint SeriesRenderCache::m_baseUniformTexture
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache20m_baseUniformTexture', value,
+    )
+
+  @m_baseGradientTexture.SET
+  def _setM_baseGradientTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    SeriesRenderCache::m_baseGradientTexture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_baseGradientTexture', value, int)
+    #  writes the data member GLuint SeriesRenderCache::m_baseGradientTexture
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache21m_baseGradientTexture', value,
+    )
+
+  @m_gradientImage.SET
+  def _setM_gradientImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage SeriesRenderCache::m_gradientImage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_gradientImage', value, QImage)
+    #  writes the data member QImage SeriesRenderCache::m_gradientImage
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache15m_gradientImage',
+        self._valueOf(value),
+    )
+
+  @m_singleHighlightColor.SET
+  def _setM_singleHighlightColor(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D
+    SeriesRenderCache::m_singleHighlightColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_singleHighlightColor', value, QVector4D)
+    #  writes the data member QVector4D
+    #      SeriesRenderCache::m_singleHighlightColor
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache22m_singleHighlightColor',
+        self._valueOf(value),
+    )
+
+  @m_singleHighlightGradientTexture.SET
+  def _setM_singleHighlightGradientTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    SeriesRenderCache::m_singleHighlightGradientTexture'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_singleHighlightGradientTexture', value, int)
+    #  writes the data member GLuint
+    #      SeriesRenderCache::m_singleHighlightGradientTexture
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache32m_singleHighlightGradientTexture',
+        value,
+    )
+
+  @m_multiHighlightColor.SET
+  def _setM_multiHighlightColor(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D
+    SeriesRenderCache::m_multiHighlightColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_multiHighlightColor', value, QVector4D)
+    #  writes the data member QVector4D
+    #      SeriesRenderCache::m_multiHighlightColor
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache21m_multiHighlightColor',
+        self._valueOf(value),
+    )
+
+  @m_multiHighlightGradientTexture.SET
+  def _setM_multiHighlightGradientTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    SeriesRenderCache::m_multiHighlightGradientTexture'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_multiHighlightGradientTexture', value, int)
+    #  writes the data member GLuint
+    #      SeriesRenderCache::m_multiHighlightGradientTexture
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache31m_multiHighlightGradientTexture',
+        value,
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString SeriesRenderCache::m_name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString SeriesRenderCache::m_name
+    self.uglySide.call('ritual_set_17SeriesRenderCache6m_name', value)
+
+  @m_itemLabel.SET
+  def _setM_itemLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString SeriesRenderCache::m_itemLabel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_itemLabel', value, str)
+    #  writes the data member QString SeriesRenderCache::m_itemLabel
+    self.uglySide.call('ritual_set_17SeriesRenderCache11m_itemLabel', value)
+
+  @m_valid.SET
+  def _setM_valid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool SeriesRenderCache::m_valid'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_valid', value, bool)
+    #  writes the data member bool SeriesRenderCache::m_valid
+    self.uglySide.call('ritual_set_17SeriesRenderCache7m_valid', value)
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool SeriesRenderCache::m_visible'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool SeriesRenderCache::m_visible
+    self.uglySide.call('ritual_set_17SeriesRenderCache9m_visible', value)
+
+  @m_renderer.SET
+  def _setM_renderer(self, value: Abstract3DRenderer) -> None:
+    """
+    Writes Qt's data member 'Abstract3DRenderer *
+    SeriesRenderCache::m_renderer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import Abstract3DRenderer
+    if not isinstance(value, (Abstract3DRenderer, NoneType)):
+      raise TypeException('m_renderer', value, Abstract3DRenderer, NoneType)
+    #  writes the data member Abstract3DRenderer *
+    #      SeriesRenderCache::m_renderer
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache10m_renderer', self._addressOf(value),
+    )
+
+  @m_objectDirty.SET
+  def _setM_objectDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool SeriesRenderCache::m_objectDirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_objectDirty', value, bool)
+    #  writes the data member bool SeriesRenderCache::m_objectDirty
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache13m_objectDirty', value,
+    )
+
+  @m_staticObjectUVDirty.SET
+  def _setM_staticObjectUVDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool SeriesRenderCache::m_staticObjectUVDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_staticObjectUVDirty', value, bool)
+    #  writes the data member bool SeriesRenderCache::m_staticObjectUVDirty
+    self.uglySide.call(
+        'ritual_set_17SeriesRenderCache21m_staticObjectUVDirty', value,
+    )
+
   @overload(QQuaternion)
   def setMeshRotation(self, rotation: QQuaternion) -> None:
     """
@@ -482,15 +1025,23 @@ class SeriesRenderCache(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'SeriesRenderCache::SeriesRenderCache(QAbstract3DSeries *series,
-    Abstract3DRenderer *renderer)': leans on
-    'SeriesRenderCache::populate(bool)', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    - Qt's 'SeriesRenderCache::SeriesRenderCache(QAbstract3DSeries *series,
+      Abstract3DRenderer *renderer)': leans on
+      'SeriesRenderCache::populate(bool)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
+    - Qt's 'SeriesRenderCache::SeriesRenderCache(const SeriesRenderCache
+      &other)': leans on 'SeriesRenderCache::populate(bool)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     """
     raise NotImplementedError(
         "'SeriesRenderCache.__init__' has no cute function yet. Qt's "
         "'SeriesRenderCache::SeriesRenderCache(QAbstract3DSeries *series, "
         "Abstract3DRenderer *renderer)': leans on "
+        "'SeriesRenderCache::populate(bool)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'SeriesRenderCache::SeriesRenderCache(const "
+        "SeriesRenderCache &other)': leans on "
         "'SeriesRenderCache::populate(bool)', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")

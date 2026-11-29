@@ -66,3 +66,40 @@ const QAbstractFileEngine *ritual_ZNK26QAbstractFileEnginePrivate6q_funcEv(
     const QAbstractFileEnginePrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QAbstractFileEnginePrivate::QAbstractFileEnginePrivate(const
+//      QAbstractFileEnginePrivate &other)
+extern "C" Q_DECL_EXPORT
+QAbstractFileEnginePrivate *ritual_ZN26QAbstractFileEnginePrivateC1ERKS_(
+    const QAbstractFileEnginePrivate *other) {
+  return new QAbstractFileEnginePrivate(*other);
+}
+
+//  reads the data member QString QAbstractFileEnginePrivate::errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QAbstractFileEnginePrivate11errorString(
+    QAbstractFileEnginePrivate *self) {
+  return new QString(self->errorString);
+}
+
+//  writes the data member QString QAbstractFileEnginePrivate::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractFileEnginePrivate11errorString(
+    QAbstractFileEnginePrivate *self,
+    const QString *value) {
+  self->errorString = *value;
+}
+
+//  reads the data member QAbstractFileEngine *const
+//      QAbstractFileEnginePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QAbstractFileEngine *ritual_get_26QAbstractFileEnginePrivate5q_ptr(
+    QAbstractFileEnginePrivate *self) {
+  return self->q_ptr;
+}

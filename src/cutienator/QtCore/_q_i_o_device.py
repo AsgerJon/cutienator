@@ -67,28 +67,33 @@ class QIODevice(QObject, QIODeviceBase):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QIODevice::~QIODevice()': the destructor: Python never removes a
     C++ QIODevice.
-  - Qt's 'qint64 QIODevice::read(char *data, qint64 maxlen)': names 'char',
-    which has no cute class yet.
-  - Qt's 'qint64 QIODevice::readLine(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QIODevice::read(char *data, qint64 maxlen)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
+  - Qt's 'qint64 QIODevice::readLine(char *data, qint64 maxlen)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
   - Qt's 'QByteArrayView QIODevice::readLineInto(QSpan<char> buffer)': takes
     a type Python has no way to hand over yet.
   - Qt's 'QByteArrayView QIODevice::readLineInto(QSpan<uchar> buffer)': takes
     a type Python has no way to hand over yet.
   - Qt's 'QByteArrayView QIODevice::readLineInto(QSpan<std::byte> buffer)':
     takes a type Python has no way to hand over yet.
-  - Qt's 'qint64 QIODevice::peek(char *data, qint64 maxlen)': names 'char',
-    which has no cute class yet.
+  - Qt's 'qint64 QIODevice::peek(char *data, qint64 maxlen)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
   - Qt's 'void QIODevice::ungetChar(char c)': takes a single letter as C has
     it.
   - Qt's 'bool QIODevice::putChar(char c)': takes a single letter as C has
     it.
-  - Qt's 'bool QIODevice::getChar(char *c)': names 'char', which has no cute
-    class yet.
-  - Qt's 'qint64 QIODevice::readData(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
-  - Qt's 'qint64 QIODevice::readLineData(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
+  - Qt's 'bool QIODevice::getChar(char *c)': takes the address of numbers Qt
+    writes, 'char', and Python cannot know how many Qt writes there.
+  - Qt's 'qint64 QIODevice::readData(char *data, qint64 maxlen)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
+  - Qt's 'qint64 QIODevice::readLineData(char *data, qint64 maxlen)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
   - Qt's 'const QIODevicePrivate *QIODevice::d_func() const': takes in Python
     what 'QIODevicePrivate *QIODevice::d_func()' takes.
 
@@ -857,9 +862,8 @@ class QIODevice(QObject, QIODeviceBase):
     #  void QIODevice::rollbackTransaction()
     self.uglySide.call('ritual_ZN9QIODevice19rollbackTransactionEv')
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def write(self, data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def write(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QIODevice::write(const char *data, qint64 len)'.
 
@@ -868,15 +872,13 @@ class QIODevice(QObject, QIODeviceBase):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QIODevice::write(const char *data, qint64 len)
     return self.uglySide.call(
-        'ritual_ZN9QIODevice5writeEPKcx', self._bytesOf(data), len,
+        'ritual_ZN9QIODevice5writeEPKcx', data, len(data),
     )
 
   @overload(str)
@@ -1095,9 +1097,8 @@ class QIODevice(QObject, QIODeviceBase):
       ritual = 'ritual_own_ZN9QIODevice8skipDataEx'
     return self.uglySide.call(ritual, maxSize)
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QIODevice::writeData(const char *data, qint64 len)'.
 
@@ -1106,15 +1107,13 @@ class QIODevice(QObject, QIODeviceBase):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QIODevice::writeData(const char *data, qint64 len)
     return self.uglySide.call(
-        'ritual_ZN9QIODevice9writeDataEPKcx', self._bytesOf(data), len,
+        'ritual_ZN9QIODevice9writeDataEPKcx', data, len(data),
     )
 
   def d_func(self) -> Optional[QIODevicePrivate]:
@@ -1138,13 +1137,13 @@ class QIODevice(QObject, QIODeviceBase):
   @staticmethod
   def getChar(*__, **_) -> Never:
     """
-    Qt's 'bool QIODevice::getChar(char *c)': names 'char', which has no cute
-    class yet.
+    Qt's 'bool QIODevice::getChar(char *c)': takes the address of numbers Qt
+    writes, 'char', and Python cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QIODevice.getChar' has no cute function yet. Qt's 'bool "
-        "QIODevice::getChar(char *c)': names 'char', which has no cute "
-        "class yet.")
+        "QIODevice::getChar(char *c)': takes the address of numbers Qt "
+        "writes, 'char', and Python cannot know how many Qt writes there.")
 
   @staticmethod
   def putChar(*__, **_) -> Never:
@@ -1159,24 +1158,28 @@ class QIODevice(QObject, QIODeviceBase):
   @staticmethod
   def readData(*__, **_) -> Never:
     """
-    Qt's 'qint64 QIODevice::readData(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
+    Qt's 'qint64 QIODevice::readData(char *data, qint64 maxlen)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
     """
     raise NotImplementedError(
         "'QIODevice.readData' has no cute function yet. Qt's 'qint64 "
-        "QIODevice::readData(char *data, qint64 maxlen)': names 'char', "
-        "which has no cute class yet.")
+        "QIODevice::readData(char *data, qint64 maxlen)': takes the address "
+        "of numbers Qt writes, 'char', and Python cannot know how many Qt "
+        "writes there.")
 
   @staticmethod
   def readLineData(*__, **_) -> Never:
     """
-    Qt's 'qint64 QIODevice::readLineData(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
+    Qt's 'qint64 QIODevice::readLineData(char *data, qint64 maxlen)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
     """
     raise NotImplementedError(
         "'QIODevice.readLineData' has no cute function yet. Qt's 'qint64 "
-        "QIODevice::readLineData(char *data, qint64 maxlen)': names 'char', "
-        "which has no cute class yet.")
+        "QIODevice::readLineData(char *data, qint64 maxlen)': takes the "
+        "address of numbers Qt writes, 'char', and Python cannot know how "
+        "many Qt writes there.")
 
   @staticmethod
   def ungetChar(*__, **_) -> Never:

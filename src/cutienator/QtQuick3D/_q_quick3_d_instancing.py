@@ -10,7 +10,10 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -124,8 +127,11 @@ class QQuick3DInstancing(QQuick3DObject):
 
     Every function of Qt's QQuick3DInstancing::InstanceTableEntry that has a
     ritual and that Python can call so far, 4 names in all: 'getPosition',
-    'getScale', 'getRotation', 'getColor'. None can be made from Python: one
-    comes out of a function of another class that gives one back.
+    'getScale', 'getRotation', 'getColor'. It can be made from Python, in 2
+    ways; see '__init__'. The data members of Qt's
+    QQuick3DInstancing::InstanceTableEntry that Python can read are
+    attributes, 5 in all: 'row0', 'row1', 'row2', 'color', 'instanceData';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -174,12 +180,109 @@ class QQuick3DInstancing(QQuick3DObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuick3DInstancing::InstanceTableEntry, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    row0 = Field()
+    row1 = Field()
+    row2 = Field()
+    color = Field()
+    instanceData = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @row0.GET
+    def _getRow0(self) -> QVector4D:
+      """
+      Reads Qt's data member 'QVector4D
+      QQuick3DInstancing::InstanceTableEntry::row0' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuick3DInstancing::InstanceTableEntry. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QVector4D
+      #      QQuick3DInstancing::InstanceTableEntry::row0
+      address = self.uglySide.call(
+          'ritual_get_18QQuick3DInstancing18InstanceTableEntry4row0',
+      )
+      from ..QtGui import QVector4D
+      return QVector4D._cuteInside(address, self)
+
+    @row1.GET
+    def _getRow1(self) -> QVector4D:
+      """
+      Reads Qt's data member 'QVector4D
+      QQuick3DInstancing::InstanceTableEntry::row1' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuick3DInstancing::InstanceTableEntry. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QVector4D
+      #      QQuick3DInstancing::InstanceTableEntry::row1
+      address = self.uglySide.call(
+          'ritual_get_18QQuick3DInstancing18InstanceTableEntry4row1',
+      )
+      from ..QtGui import QVector4D
+      return QVector4D._cuteInside(address, self)
+
+    @row2.GET
+    def _getRow2(self) -> QVector4D:
+      """
+      Reads Qt's data member 'QVector4D
+      QQuick3DInstancing::InstanceTableEntry::row2' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuick3DInstancing::InstanceTableEntry. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QVector4D
+      #      QQuick3DInstancing::InstanceTableEntry::row2
+      address = self.uglySide.call(
+          'ritual_get_18QQuick3DInstancing18InstanceTableEntry4row2',
+      )
+      from ..QtGui import QVector4D
+      return QVector4D._cuteInside(address, self)
+
+    @color.GET
+    def _getColor(self) -> QVector4D:
+      """
+      Reads Qt's data member 'QVector4D
+      QQuick3DInstancing::InstanceTableEntry::color' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuick3DInstancing::InstanceTableEntry. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QVector4D
+      #      QQuick3DInstancing::InstanceTableEntry::color
+      address = self.uglySide.call(
+          'ritual_get_18QQuick3DInstancing18InstanceTableEntry5color',
+      )
+      from ..QtGui import QVector4D
+      return QVector4D._cuteInside(address, self)
+
+    @instanceData.GET
+    def _getInstanceData(self) -> QVector4D:
+      """
+      Reads Qt's data member 'QVector4D
+      QQuick3DInstancing::InstanceTableEntry::instanceData' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuick3DInstancing::InstanceTableEntry. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector4D
+      #      QQuick3DInstancing::InstanceTableEntry::instanceData
+      address = self.uglySide.call(
+          'ritual_get_18QQuick3DInstancing18InstanceTableEntry12instanceDat'
+          'a',
+      )
+      from ..QtGui import QVector4D
+      return QVector4D._cuteInside(address, self)
 
     def getPosition(self) -> QVector3D:
       """
@@ -273,6 +376,92 @@ class QQuick3DInstancing(QQuick3DObject):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @row0.SET
+    def _setRow0(self, value: QVector4D) -> None:
+      """
+      Writes Qt's data member 'QVector4D
+      QQuick3DInstancing::InstanceTableEntry::row0'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector4D
+      if not isinstance(value, QVector4D):
+        raise TypeException('row0', value, QVector4D)
+      #  writes the data member QVector4D
+      #      QQuick3DInstancing::InstanceTableEntry::row0
+      self.uglySide.call(
+          'ritual_set_18QQuick3DInstancing18InstanceTableEntry4row0',
+          self._valueOf(value),
+      )
+
+    @row1.SET
+    def _setRow1(self, value: QVector4D) -> None:
+      """
+      Writes Qt's data member 'QVector4D
+      QQuick3DInstancing::InstanceTableEntry::row1'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector4D
+      if not isinstance(value, QVector4D):
+        raise TypeException('row1', value, QVector4D)
+      #  writes the data member QVector4D
+      #      QQuick3DInstancing::InstanceTableEntry::row1
+      self.uglySide.call(
+          'ritual_set_18QQuick3DInstancing18InstanceTableEntry4row1',
+          self._valueOf(value),
+      )
+
+    @row2.SET
+    def _setRow2(self, value: QVector4D) -> None:
+      """
+      Writes Qt's data member 'QVector4D
+      QQuick3DInstancing::InstanceTableEntry::row2'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector4D
+      if not isinstance(value, QVector4D):
+        raise TypeException('row2', value, QVector4D)
+      #  writes the data member QVector4D
+      #      QQuick3DInstancing::InstanceTableEntry::row2
+      self.uglySide.call(
+          'ritual_set_18QQuick3DInstancing18InstanceTableEntry4row2',
+          self._valueOf(value),
+      )
+
+    @color.SET
+    def _setColor(self, value: QVector4D) -> None:
+      """
+      Writes Qt's data member 'QVector4D
+      QQuick3DInstancing::InstanceTableEntry::color'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector4D
+      if not isinstance(value, QVector4D):
+        raise TypeException('color', value, QVector4D)
+      #  writes the data member QVector4D
+      #      QQuick3DInstancing::InstanceTableEntry::color
+      self.uglySide.call(
+          'ritual_set_18QQuick3DInstancing18InstanceTableEntry5color',
+          self._valueOf(value),
+      )
+
+    @instanceData.SET
+    def _setInstanceData(self, value: QVector4D) -> None:
+      """
+      Writes Qt's data member 'QVector4D
+      QQuick3DInstancing::InstanceTableEntry::instanceData'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector4D
+      if not isinstance(value, QVector4D):
+        raise TypeException('instanceData', value, QVector4D)
+      #  writes the data member QVector4D
+      #      QQuick3DInstancing::InstanceTableEntry::instanceData
+      self.uglySide.call(
+          'ritual_set_18QQuick3DInstancing18InstanceTableEntry12instanceDat'
+          'a',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,9 +470,63 @@ class QQuick3DInstancing(QQuick3DObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> InstanceTableEntry:
+      """
+      Gives a new QQuick3DInstancing::InstanceTableEntry made by Qt's copy
+      constructor: a C++ QQuick3DInstancing::InstanceTableEntry of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuick3DInstancing.InstanceTableEntry(self)
+
+    def __deepcopy__(self, memo: dict) -> InstanceTableEntry:
+      """As '__copy__': C++ copies a QQuick3DInstancing::InstanceTableEntry whole."""
+      return QQuick3DInstancing.InstanceTableEntry(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DInstancing::InstanceTableEntry::InstanceTableEntry()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dinstancing-instancetableentry.html
+      """
+      #  QQuick3DInstancing::InstanceTableEntry::InstanceTableEntry()
+      self._noteCreation(
+          QQuick3DInstancing.InstanceTableEntry, lambda: Rituals.call(
+              'ritual_ZN18QQuick3DInstancing18InstanceTableEntryC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DInstancing.InstanceTableEntry) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DInstancing::InstanceTableEntry::InstanceTableEntry(const
+      QQuick3DInstancing::InstanceTableEntry &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dinstancing-instancetableentry.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DInstancing.InstanceTableEntry
+        Passed on as a value: Qt reads the C++
+        QQuick3DInstancing::InstanceTableEntry, which stays Python's own.
+      """
+      #  QQuick3DInstancing::InstanceTableEntry::InstanceTableEntry(const
+      #      QQuick3DInstancing::InstanceTableEntry &other)
+      self._noteCreation(
+          QQuick3DInstancing.InstanceTableEntry, lambda: Rituals.call(
+              'ritual_ZN18QQuick3DInstancing18InstanceTableEntryC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

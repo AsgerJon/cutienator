@@ -61,6 +61,58 @@
     ],
     "ritual_own_ZN8GLWidget17mouseReleaseEventEP11QMouseEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_8GLWidget9m_program": ["address", "address"],
+    "ritual_set_8GLWidget9m_program": ["nothing", "address", "address"],
+    "ritual_get_8GLWidget17m_shaderAttribLoc": ["int", "address"],
+    "ritual_set_8GLWidget17m_shaderAttribLoc": ["nothing", "address", "int"],
+    "ritual_get_8GLWidget17m_colorUniformLoc": ["int", "address"],
+    "ritual_set_8GLWidget17m_colorUniformLoc": ["nothing", "address", "int"],
+    "ritual_get_8GLWidget15m_minUniformLoc": ["int", "address"],
+    "ritual_set_8GLWidget15m_minUniformLoc": ["nothing", "address", "int"],
+    "ritual_get_8GLWidget17m_deltaUniformLoc": ["int", "address"],
+    "ritual_set_8GLWidget17m_deltaUniformLoc": ["nothing", "address", "int"],
+    "ritual_get_8GLWidget21m_pointSizeUniformLoc": ["int", "address"],
+    "ritual_set_8GLWidget21m_pointSizeUniformLoc": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8GLWidget18m_matrixUniformLoc": ["int", "address"],
+    "ritual_set_8GLWidget18m_matrixUniformLoc": ["nothing", "address", "int"],
+    "ritual_get_8GLWidget15m_xyDataManager": ["address", "address"],
+    "ritual_set_8GLWidget15m_xyDataManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8GLWidget11m_antiAlias": ["bool", "address"],
+    "ritual_set_8GLWidget11m_antiAlias": ["nothing", "address", "bool"],
+    "ritual_get_8GLWidget6m_view": ["address", "address"],
+    "ritual_set_8GLWidget6m_view": ["nothing", "address", "address"],
+    "ritual_get_8GLWidget14m_selectionFbo": ["address", "address"],
+    "ritual_set_8GLWidget14m_selectionFbo": ["nothing", "address", "address"],
+    "ritual_get_8GLWidget9m_fboSize": ["address", "address"],
+    "ritual_set_8GLWidget9m_fboSize": ["nothing", "address", "address"],
+    "ritual_get_8GLWidget7m_chart": ["address", "address"],
+    "ritual_set_8GLWidget7m_chart": ["nothing", "address", "address"],
+    "ritual_get_8GLWidget22m_recreateSelectionFbo": ["bool", "address"],
+    "ritual_set_8GLWidget22m_recreateSelectionFbo": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8GLWidget23m_selectionRenderNeeded": ["bool", "address"],
+    "ritual_set_8GLWidget23m_selectionRenderNeeded": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8GLWidget15m_mousePressPos": ["address", "address"],
+    "ritual_set_8GLWidget15m_mousePressPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8GLWidget14m_mousePressed": ["bool", "address"],
+    "ritual_set_8GLWidget14m_mousePressed": ["nothing", "address", "bool"],
+    "ritual_get_8GLWidget17m_lastPressSeries": ["address", "address"],
+    "ritual_set_8GLWidget17m_lastPressSeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8GLWidget17m_lastHoverSeries": ["address", "address"],
+    "ritual_set_8GLWidget17m_lastHoverSeries": [
+      "nothing", "address", "address"
     ]
   }
 }

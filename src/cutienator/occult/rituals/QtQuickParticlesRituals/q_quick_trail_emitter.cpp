@@ -222,3 +222,147 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN18QQuickTrailEmitter5resetEv(QQuickTrailEmitter *self) {
   self->QQuickTrailEmitter::reset();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<qreal> QQuickTrailEmitter::m_lastEmission
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_18QQuickTrailEmitter14m_lastEmission(
+    QQuickTrailEmitter *self) {
+  return &self->m_lastEmission;
+}
+
+//  writes the data member QList<qreal> QQuickTrailEmitter::m_lastEmission
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickTrailEmitter14m_lastEmission(
+    QQuickTrailEmitter *self,
+    const QList<double> *value) {
+  self->m_lastEmission = *value;
+}
+
+//  reads the data member int
+//      QQuickTrailEmitter::m_particlesPerParticlePerSecond
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickTrailEmitter31m_particlesPerParticlePerSecond(
+    QQuickTrailEmitter *self) {
+  return self->m_particlesPerParticlePerSecond;
+}
+
+//  writes the data member int
+//      QQuickTrailEmitter::m_particlesPerParticlePerSecond
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickTrailEmitter31m_particlesPerParticlePerSecond(
+    QQuickTrailEmitter *self,
+    int value) {
+  self->m_particlesPerParticlePerSecond = value;
+}
+
+//  reads the data member qreal QQuickTrailEmitter::m_lastTimeStamp
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickTrailEmitter15m_lastTimeStamp(
+    QQuickTrailEmitter *self) {
+  return self->m_lastTimeStamp;
+}
+
+//  writes the data member qreal QQuickTrailEmitter::m_lastTimeStamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickTrailEmitter15m_lastTimeStamp(
+    QQuickTrailEmitter *self,
+    qreal value) {
+  self->m_lastTimeStamp = value;
+}
+
+//  reads the data member qreal QQuickTrailEmitter::m_emitterXVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickTrailEmitter19m_emitterXVariation(
+    QQuickTrailEmitter *self) {
+  return self->m_emitterXVariation;
+}
+
+//  writes the data member qreal QQuickTrailEmitter::m_emitterXVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickTrailEmitter19m_emitterXVariation(
+    QQuickTrailEmitter *self,
+    qreal value) {
+  self->m_emitterXVariation = value;
+}
+
+//  reads the data member qreal QQuickTrailEmitter::m_emitterYVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickTrailEmitter19m_emitterYVariation(
+    QQuickTrailEmitter *self) {
+  return self->m_emitterYVariation;
+}
+
+//  writes the data member qreal QQuickTrailEmitter::m_emitterYVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickTrailEmitter19m_emitterYVariation(
+    QQuickTrailEmitter *self,
+    qreal value) {
+  self->m_emitterYVariation = value;
+}
+
+//  reads the data member QString QQuickTrailEmitter::m_follow
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQuickTrailEmitter8m_follow(QQuickTrailEmitter *self) {
+  return new QString(self->m_follow);
+}
+
+//  writes the data member QString QQuickTrailEmitter::m_follow
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickTrailEmitter8m_follow(
+    QQuickTrailEmitter *self,
+    const QString *value) {
+  self->m_follow = *value;
+}
+
+//  reads the data member int QQuickTrailEmitter::m_followCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickTrailEmitter13m_followCount(
+    QQuickTrailEmitter *self) {
+  return self->m_followCount;
+}
+
+//  writes the data member int QQuickTrailEmitter::m_followCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickTrailEmitter13m_followCount(
+    QQuickTrailEmitter *self,
+    int value) {
+  self->m_followCount = value;
+}
+
+//  reads the data member QQuickParticleExtruder *
+//      QQuickTrailEmitter::m_emissionExtruder
+extern "C" Q_DECL_EXPORT
+QQuickParticleExtruder *ritual_get_18QQuickTrailEmitter18m_emissionExtruder(
+    QQuickTrailEmitter *self) {
+  return self->m_emissionExtruder;
+}
+
+//  writes the data member QQuickParticleExtruder *
+//      QQuickTrailEmitter::m_emissionExtruder
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickTrailEmitter18m_emissionExtruder(
+    QQuickTrailEmitter *self,
+    QQuickParticleExtruder *value) {
+  self->m_emissionExtruder = value;
+}
+
+//  reads the data member QQuickParticleExtruder *
+//      QQuickTrailEmitter::m_defaultEmissionExtruder
+extern "C" Q_DECL_EXPORT
+QQuickParticleExtruder *ritual_get_18QQuickTrailEmitter25m_defaultEmissionExtruder(
+    QQuickTrailEmitter *self) {
+  return self->m_defaultEmissionExtruder;
+}
+
+//  writes the data member QQuickParticleExtruder *
+//      QQuickTrailEmitter::m_defaultEmissionExtruder
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickTrailEmitter25m_defaultEmissionExtruder(
+    QQuickTrailEmitter *self,
+    QQuickParticleExtruder *value) {
+  self->m_defaultEmissionExtruder = value;
+}

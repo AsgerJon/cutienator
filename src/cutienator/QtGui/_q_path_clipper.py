@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,10 @@ class QPathClipper(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QPathClipper that has a ritual and that Python can
   call so far, 4 names in all: 'clip', 'intersect', 'contains', 'pathToRect'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QPathClipper that Python can read are attributes, 5 in all:
+  'subjectPath', 'clipPath', 'op', 'aMask', 'bMask'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,6 +144,16 @@ class QPathClipper(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPathClipper, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  subjectPath = Field()
+  clipPath = Field()
+  op = Field()
+  aMask = Field()
+  bMask = Field()
 
   #  Virtual Variables
 
@@ -146,9 +161,120 @@ class QPathClipper(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @subjectPath.GET
+  def _getSubjectPath(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath QPathClipper::subjectPath' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPathClipper. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPainterPath QPathClipper::subjectPath
+    address = self.uglySide.call('ritual_get_12QPathClipper11subjectPath')
+    from . import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @clipPath.GET
+  def _getClipPath(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath QPathClipper::clipPath' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPathClipper. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPainterPath QPathClipper::clipPath
+    address = self.uglySide.call('ritual_get_12QPathClipper8clipPath')
+    from . import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @op.GET
+  def _getOp(self) -> Operation:
+    """
+    Reads Qt's data member 'QPathClipper::Operation QPathClipper::op'.
+    """
+    #  reads the data member Operation QPathClipper::op
+    return QPathClipper.Operation(self.uglySide.call(
+        'ritual_get_12QPathClipper2op',
+    ))
+
+  @aMask.GET
+  def _getAMask(self) -> int:
+    """
+    Reads Qt's data member 'int QPathClipper::aMask'.
+    """
+    #  reads the data member int QPathClipper::aMask
+    return self.uglySide.call('ritual_get_12QPathClipper5aMask')
+
+  @bMask.GET
+  def _getBMask(self) -> int:
+    """
+    Reads Qt's data member 'int QPathClipper::bMask'.
+    """
+    #  reads the data member int QPathClipper::bMask
+    return self.uglySide.call('ritual_get_12QPathClipper5bMask')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @subjectPath.SET
+  def _setSubjectPath(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath QPathClipper::subjectPath'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('subjectPath', value, QPainterPath)
+    #  writes the data member QPainterPath QPathClipper::subjectPath
+    self.uglySide.call(
+        'ritual_set_12QPathClipper11subjectPath', self._valueOf(value),
+    )
+
+  @clipPath.SET
+  def _setClipPath(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath QPathClipper::clipPath'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('clipPath', value, QPainterPath)
+    #  writes the data member QPainterPath QPathClipper::clipPath
+    self.uglySide.call(
+        'ritual_set_12QPathClipper8clipPath', self._valueOf(value),
+    )
+
+  @op.SET
+  def _setOp(self, value: Operation) -> None:
+    """
+    Writes Qt's data member 'QPathClipper::Operation QPathClipper::op'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPathClipper.Operation):
+      raise TypeException('op', value, QPathClipper.Operation)
+    #  writes the data member Operation QPathClipper::op
+    self.uglySide.call('ritual_set_12QPathClipper2op', value.value)
+
+  @aMask.SET
+  def _setAMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPathClipper::aMask'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('aMask', value, int)
+    #  writes the data member int QPathClipper::aMask
+    self.uglySide.call('ritual_set_12QPathClipper5aMask', value)
+
+  @bMask.SET
+  def _setBMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPathClipper::bMask'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bMask', value, int)
+    #  writes the data member int QPathClipper::bMask
+    self.uglySide.call('ritual_set_12QPathClipper5bMask', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -39,3 +39,61 @@ extern "C" Q_DECL_EXPORT
 QBrushData *ritual_ZN10QBrushDataaSEOS_(QBrushData *self, QBrushData *a0) {
   return &(self->operator=(std::move(*a0)));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+#include <QtGui/qcolor.h>
+#include <QtGui/qtransform.h>
+
+//  reads the data member QAtomicInt QBrushData::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_10QBrushData3ref(QBrushData *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QBrushData::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBrushData3ref(QBrushData *self, const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member Qt::BrushStyle QBrushData::style
+extern "C" Q_DECL_EXPORT
+Qt::BrushStyle ritual_get_10QBrushData5style(QBrushData *self) {
+  return self->style;
+}
+
+//  writes the data member Qt::BrushStyle QBrushData::style
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBrushData5style(QBrushData *self, Qt::BrushStyle value) {
+  self->style = value;
+}
+
+//  reads the data member QColor QBrushData::color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_10QBrushData5color(QBrushData *self) {
+  return &self->color;
+}
+
+//  writes the data member QColor QBrushData::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBrushData5color(QBrushData *self, const QColor *value) {
+  self->color = *value;
+}
+
+//  reads the data member QTransform QBrushData::transform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_10QBrushData9transform(QBrushData *self) {
+  return &self->transform;
+}
+
+//  writes the data member QTransform QBrushData::transform
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QBrushData9transform(
+    QBrushData *self,
+    const QTransform *value) {
+  self->transform = *value;
+}

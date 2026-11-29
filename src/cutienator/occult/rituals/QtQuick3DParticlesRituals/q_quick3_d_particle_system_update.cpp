@@ -185,3 +185,39 @@ int ritual_own_ZNK28QQuick3DParticleSystemUpdate8durationEv(
     const QQuick3DParticleSystemUpdate *self) {
   return static_cast<const OwnQQuick3DParticleSystemUpdate *>(self)->OwnQQuick3DParticleSystemUpdate::duration();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DParticleSystem *
+//      QQuick3DParticleSystemUpdate::m_system
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSystem *ritual_get_28QQuick3DParticleSystemUpdate8m_system(
+    QQuick3DParticleSystemUpdate *self) {
+  return self->m_system;
+}
+
+//  writes the data member QQuick3DParticleSystem *
+//      QQuick3DParticleSystemUpdate::m_system
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleSystemUpdate8m_system(
+    QQuick3DParticleSystemUpdate *self,
+    QQuick3DParticleSystem *value) {
+  self->m_system = value;
+}
+
+//  reads the data member bool QQuick3DParticleSystemUpdate::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuick3DParticleSystemUpdate7m_dirty(
+    QQuick3DParticleSystemUpdate *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool QQuick3DParticleSystemUpdate::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleSystemUpdate7m_dirty(
+    QQuick3DParticleSystemUpdate *self,
+    bool value) {
+  self->m_dirty = value;
+}

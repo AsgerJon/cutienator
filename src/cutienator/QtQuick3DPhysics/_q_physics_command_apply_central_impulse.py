@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QPhysicsCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,7 +38,9 @@ class QPhysicsCommandApplyCentralImpulse(QPhysicsCommand):
 
   No function of Qt's QPhysicsCommandApplyCentralImpulse yet. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QPhysicsCommandApplyCentralImpulse that
+  Python can read are attributes, 1 in all: 'impulse'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +92,12 @@ class QPhysicsCommandApplyCentralImpulse(QPhysicsCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPhysicsCommandApplyCentralImpulse, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  impulse = Field()
 
   #  Virtual Variables
 
@@ -94,9 +105,43 @@ class QPhysicsCommandApplyCentralImpulse(QPhysicsCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @impulse.GET
+  def _getImpulse(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QPhysicsCommandApplyCentralImpulse::impulse' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QPhysicsCommandApplyCentralImpulse. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector3D
+    #      QPhysicsCommandApplyCentralImpulse::impulse
+    address = self.uglySide.call(
+        'ritual_get_34QPhysicsCommandApplyCentralImpulse7impulse',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @impulse.SET
+  def _setImpulse(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QPhysicsCommandApplyCentralImpulse::impulse'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('impulse', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QPhysicsCommandApplyCentralImpulse::impulse
+    self.uglySide.call(
+        'ritual_set_34QPhysicsCommandApplyCentralImpulse7impulse',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

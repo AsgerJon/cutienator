@@ -505,3 +505,176 @@ size_t ritual_ZN26QItemSelectionModelPrivate25_qt_property_model_offsetEv() {
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+#include <QtCore/qlist.h>
+
+//  reads the data member QItemSelection QItemSelectionModelPrivate::ranges
+extern "C" Q_DECL_EXPORT
+QItemSelection *ritual_get_26QItemSelectionModelPrivate6ranges(
+    QItemSelectionModelPrivate *self) {
+  return &self->ranges;
+}
+
+//  writes the data member QItemSelection QItemSelectionModelPrivate::ranges
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QItemSelectionModelPrivate6ranges(
+    QItemSelectionModelPrivate *self,
+    const QItemSelection *value) {
+  self->ranges = *value;
+}
+
+//  reads the data member QItemSelection
+//      QItemSelectionModelPrivate::currentSelection
+extern "C" Q_DECL_EXPORT
+QItemSelection *ritual_get_26QItemSelectionModelPrivate16currentSelection(
+    QItemSelectionModelPrivate *self) {
+  return &self->currentSelection;
+}
+
+//  writes the data member QItemSelection
+//      QItemSelectionModelPrivate::currentSelection
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QItemSelectionModelPrivate16currentSelection(
+    QItemSelectionModelPrivate *self,
+    const QItemSelection *value) {
+  self->currentSelection = *value;
+}
+
+//  reads the data member QPersistentModelIndex
+//      QItemSelectionModelPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_26QItemSelectionModelPrivate12currentIndex(
+    QItemSelectionModelPrivate *self) {
+  return &self->currentIndex;
+}
+
+//  writes the data member QPersistentModelIndex
+//      QItemSelectionModelPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QItemSelectionModelPrivate12currentIndex(
+    QItemSelectionModelPrivate *self,
+    const QPersistentModelIndex *value) {
+  self->currentIndex = *value;
+}
+
+//  reads the data member QItemSelectionModel::SelectionFlags
+//      QItemSelectionModelPrivate::currentCommand
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QItemSelectionModelPrivate14currentCommand(
+    QItemSelectionModelPrivate *self) {
+  return static_cast<int>(self->currentCommand.toInt());
+}
+
+//  writes the data member QItemSelectionModel::SelectionFlags
+//      QItemSelectionModelPrivate::currentCommand
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QItemSelectionModelPrivate14currentCommand(
+    QItemSelectionModelPrivate *self,
+    int value) {
+  self->currentCommand = QFlags<QItemSelectionModel::SelectionFlag>::fromInt(value);
+}
+
+//  reads the data member QList<QPersistentModelIndex>
+//      QItemSelectionModelPrivate::savedPersistentIndexes
+extern "C" Q_DECL_EXPORT
+QList<QPersistentModelIndex> *ritual_get_26QItemSelectionModelPrivate22savedPersistentIndexes(
+    QItemSelectionModelPrivate *self) {
+  return &self->savedPersistentIndexes;
+}
+
+//  writes the data member QList<QPersistentModelIndex>
+//      QItemSelectionModelPrivate::savedPersistentIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QItemSelectionModelPrivate22savedPersistentIndexes(
+    QItemSelectionModelPrivate *self,
+    const QList<QPersistentModelIndex> *value) {
+  self->savedPersistentIndexes = *value;
+}
+
+//  reads the data member QList<QPersistentModelIndex>
+//      QItemSelectionModelPrivate::savedPersistentCurrentIndexes
+extern "C" Q_DECL_EXPORT
+QList<QPersistentModelIndex> *ritual_get_26QItemSelectionModelPrivate29savedPersistentCurrentIndexes(
+    QItemSelectionModelPrivate *self) {
+  return &self->savedPersistentCurrentIndexes;
+}
+
+//  writes the data member QList<QPersistentModelIndex>
+//      QItemSelectionModelPrivate::savedPersistentCurrentIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QItemSelectionModelPrivate29savedPersistentCurrentIndexes(
+    QItemSelectionModelPrivate *self,
+    const QList<QPersistentModelIndex> *value) {
+  self->savedPersistentCurrentIndexes = *value;
+}
+
+//  reads the data member bool QItemSelectionModelPrivate::tableSelected
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QItemSelectionModelPrivate13tableSelected(
+    QItemSelectionModelPrivate *self) {
+  return self->tableSelected;
+}
+
+//  writes the data member bool QItemSelectionModelPrivate::tableSelected
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QItemSelectionModelPrivate13tableSelected(
+    QItemSelectionModelPrivate *self,
+    bool value) {
+  self->tableSelected = value;
+}
+
+//  reads the data member QPersistentModelIndex
+//      QItemSelectionModelPrivate::tableParent
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_26QItemSelectionModelPrivate11tableParent(
+    QItemSelectionModelPrivate *self) {
+  return &self->tableParent;
+}
+
+//  writes the data member QPersistentModelIndex
+//      QItemSelectionModelPrivate::tableParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QItemSelectionModelPrivate11tableParent(
+    QItemSelectionModelPrivate *self,
+    const QPersistentModelIndex *value) {
+  self->tableParent = *value;
+}
+
+//  reads the data member int QItemSelectionModelPrivate::tableColCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QItemSelectionModelPrivate13tableColCount(
+    QItemSelectionModelPrivate *self) {
+  return self->tableColCount;
+}
+
+//  writes the data member int QItemSelectionModelPrivate::tableColCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QItemSelectionModelPrivate13tableColCount(
+    QItemSelectionModelPrivate *self,
+    int value) {
+  self->tableColCount = value;
+}
+
+//  reads the data member int QItemSelectionModelPrivate::tableRowCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QItemSelectionModelPrivate13tableRowCount(
+    QItemSelectionModelPrivate *self) {
+  return self->tableRowCount;
+}
+
+//  writes the data member int QItemSelectionModelPrivate::tableRowCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QItemSelectionModelPrivate13tableRowCount(
+    QItemSelectionModelPrivate *self,
+    int value) {
+  self->tableRowCount = value;
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

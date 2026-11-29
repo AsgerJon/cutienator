@@ -54,6 +54,58 @@
     "ritual_ZN18QColorSpacePrivate33clearElementListProcessingForEditEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QColorSpacePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN18QColorSpacePrivateD1Ev": ["nothing", "address"],
+    "ritual_get_18QColorSpacePrivate15namedColorSpace": ["int", "address"],
+    "ritual_set_18QColorSpacePrivate15namedColorSpace": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QColorSpacePrivate9primaries": ["int", "address"],
+    "ritual_set_18QColorSpacePrivate9primaries": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QColorSpacePrivate16transferFunction": ["int", "address"],
+    "ritual_set_18QColorSpacePrivate16transferFunction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QColorSpacePrivate14transformModel": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_18QColorSpacePrivate14transformModel": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18QColorSpacePrivate10colorModel": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_18QColorSpacePrivate10colorModel": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18QColorSpacePrivate5gamma": ["float", "address"],
+    "ritual_set_18QColorSpacePrivate5gamma": ["nothing", "address", "float"],
+    "ritual_get_18QColorSpacePrivate10whitePoint": ["address", "address"],
+    "ritual_set_18QColorSpacePrivate10whitePoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QColorSpacePrivate5toXyz": ["address", "address"],
+    "ritual_set_18QColorSpacePrivate5toXyz": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QColorSpacePrivate4chad": ["address", "address"],
+    "ritual_set_18QColorSpacePrivate4chad": ["nothing", "address", "address"],
+    "ritual_get_18QColorSpacePrivate8isPcsLab": ["bool", "address"],
+    "ritual_set_18QColorSpacePrivate8isPcsLab": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QColorSpacePrivate11description": ["text", "address"],
+    "ritual_set_18QColorSpacePrivate11description": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QColorSpacePrivate15userDescription": ["text", "address"],
+    "ritual_set_18QColorSpacePrivate15userDescription": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QColorSpacePrivate10iccProfile": ["address", "address"],
+    "ritual_set_18QColorSpacePrivate10iccProfile": [
+      "nothing", "address", "address"
+    ]
   }
 }

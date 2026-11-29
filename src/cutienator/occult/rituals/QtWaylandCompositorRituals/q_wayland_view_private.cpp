@@ -68,3 +68,225 @@ void ritual_ZN19QWaylandViewPrivate16clearFrontBufferEv(
     QWaylandViewPrivate *self) {
   self->clearFrontBuffer();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+#include <QtWaylandCompositor/qwaylandbufferref.h>
+#include <QtGui/qregion.h>
+
+//  reads the data member QObject * QWaylandViewPrivate::renderObject
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_19QWaylandViewPrivate12renderObject(
+    QWaylandViewPrivate *self) {
+  return self->renderObject;
+}
+
+//  writes the data member QObject * QWaylandViewPrivate::renderObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandViewPrivate12renderObject(
+    QWaylandViewPrivate *self,
+    QObject *value) {
+  self->renderObject = value;
+}
+
+//  reads the data member QWaylandSurface * QWaylandViewPrivate::surface
+extern "C" Q_DECL_EXPORT
+QWaylandSurface *ritual_get_19QWaylandViewPrivate7surface(
+    QWaylandViewPrivate *self) {
+  return self->surface;
+}
+
+//  writes the data member QWaylandSurface * QWaylandViewPrivate::surface
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandViewPrivate7surface(
+    QWaylandViewPrivate *self,
+    QWaylandSurface *value) {
+  self->surface = value;
+}
+
+//  reads the data member QWaylandOutput * QWaylandViewPrivate::output
+extern "C" Q_DECL_EXPORT
+QWaylandOutput *ritual_get_19QWaylandViewPrivate6output(
+    QWaylandViewPrivate *self) {
+  return self->output;
+}
+
+//  writes the data member QWaylandOutput * QWaylandViewPrivate::output
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandViewPrivate6output(
+    QWaylandViewPrivate *self,
+    QWaylandOutput *value) {
+  self->output = value;
+}
+
+//  reads the data member QPointF QWaylandViewPrivate::requestedPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_19QWaylandViewPrivate12requestedPos(
+    QWaylandViewPrivate *self) {
+  return &self->requestedPos;
+}
+
+//  writes the data member QPointF QWaylandViewPrivate::requestedPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandViewPrivate12requestedPos(
+    QWaylandViewPrivate *self,
+    const QPointF *value) {
+  self->requestedPos = *value;
+}
+
+//  reads the data member QWaylandBufferRef
+//      QWaylandViewPrivate::currentBuffer
+extern "C" Q_DECL_EXPORT
+QWaylandBufferRef *ritual_get_19QWaylandViewPrivate13currentBuffer(
+    QWaylandViewPrivate *self) {
+  return &self->currentBuffer;
+}
+
+//  writes the data member QWaylandBufferRef
+//      QWaylandViewPrivate::currentBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandViewPrivate13currentBuffer(
+    QWaylandViewPrivate *self,
+    const QWaylandBufferRef *value) {
+  self->currentBuffer = *value;
+}
+
+//  reads the data member QRegion QWaylandViewPrivate::currentDamage
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_19QWaylandViewPrivate13currentDamage(
+    QWaylandViewPrivate *self) {
+  return &self->currentDamage;
+}
+
+//  writes the data member QRegion QWaylandViewPrivate::currentDamage
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandViewPrivate13currentDamage(
+    QWaylandViewPrivate *self,
+    const QRegion *value) {
+  self->currentDamage = *value;
+}
+
+//  reads the data member QWaylandBufferRef QWaylandViewPrivate::nextBuffer
+extern "C" Q_DECL_EXPORT
+QWaylandBufferRef *ritual_get_19QWaylandViewPrivate10nextBuffer(
+    QWaylandViewPrivate *self) {
+  return &self->nextBuffer;
+}
+
+//  writes the data member QWaylandBufferRef QWaylandViewPrivate::nextBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandViewPrivate10nextBuffer(
+    QWaylandViewPrivate *self,
+    const QWaylandBufferRef *value) {
+  self->nextBuffer = *value;
+}
+
+//  reads the data member QRegion QWaylandViewPrivate::nextDamage
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_19QWaylandViewPrivate10nextDamage(
+    QWaylandViewPrivate *self) {
+  return &self->nextDamage;
+}
+
+//  writes the data member QRegion QWaylandViewPrivate::nextDamage
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandViewPrivate10nextDamage(
+    QWaylandViewPrivate *self,
+    const QRegion *value) {
+  self->nextDamage = *value;
+}
+
+//  reads the data member bool QWaylandViewPrivate::nextBufferCommitted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QWaylandViewPrivate19nextBufferCommitted(
+    QWaylandViewPrivate *self) {
+  return self->nextBufferCommitted;
+}
+
+//  writes the data member bool QWaylandViewPrivate::nextBufferCommitted
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandViewPrivate19nextBufferCommitted(
+    QWaylandViewPrivate *self,
+    bool value) {
+  self->nextBufferCommitted = value;
+}
+
+//  reads the data member bool QWaylandViewPrivate::bufferLocked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QWaylandViewPrivate12bufferLocked(
+    QWaylandViewPrivate *self) {
+  return self->bufferLocked;
+}
+
+//  writes the data member bool QWaylandViewPrivate::bufferLocked
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandViewPrivate12bufferLocked(
+    QWaylandViewPrivate *self,
+    bool value) {
+  self->bufferLocked = value;
+}
+
+//  reads the data member bool
+//      QWaylandViewPrivate::broadcastRequestedPositionChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QWaylandViewPrivate33broadcastRequestedPositionChanged(
+    QWaylandViewPrivate *self) {
+  return self->broadcastRequestedPositionChanged;
+}
+
+//  writes the data member bool
+//      QWaylandViewPrivate::broadcastRequestedPositionChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandViewPrivate33broadcastRequestedPositionChanged(
+    QWaylandViewPrivate *self,
+    bool value) {
+  self->broadcastRequestedPositionChanged = value;
+}
+
+//  reads the data member bool QWaylandViewPrivate::forceAdvanceSucceed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QWaylandViewPrivate19forceAdvanceSucceed(
+    QWaylandViewPrivate *self) {
+  return self->forceAdvanceSucceed;
+}
+
+//  writes the data member bool QWaylandViewPrivate::forceAdvanceSucceed
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandViewPrivate19forceAdvanceSucceed(
+    QWaylandViewPrivate *self,
+    bool value) {
+  self->forceAdvanceSucceed = value;
+}
+
+//  reads the data member bool QWaylandViewPrivate::allowDiscardFrontBuffer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QWaylandViewPrivate23allowDiscardFrontBuffer(
+    QWaylandViewPrivate *self) {
+  return self->allowDiscardFrontBuffer;
+}
+
+//  writes the data member bool QWaylandViewPrivate::allowDiscardFrontBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandViewPrivate23allowDiscardFrontBuffer(
+    QWaylandViewPrivate *self,
+    bool value) {
+  self->allowDiscardFrontBuffer = value;
+}
+
+//  reads the data member bool QWaylandViewPrivate::independentFrameCallback
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QWaylandViewPrivate24independentFrameCallback(
+    QWaylandViewPrivate *self) {
+  return self->independentFrameCallback;
+}
+
+//  writes the data member bool QWaylandViewPrivate::independentFrameCallback
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandViewPrivate24independentFrameCallback(
+    QWaylandViewPrivate *self,
+    bool value) {
+  self->independentFrameCallback = value;
+}

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QDBusContextPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDBusContextPrivate that has a ritual and that
   Python can call so far, 1 name in all: 'set'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QDBusContextPrivate
+  that Python can read are attributes, 2 in all: 'connection', 'message'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,6 +143,13 @@ class QDBusContextPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusContextPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  connection = Field()
+  message = Field()
 
   #  Virtual Variables
 
@@ -146,9 +157,51 @@ class QDBusContextPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @connection.GET
+  def _getConnection(self) -> QDBusConnection:
+    """
+    Reads Qt's data member 'QDBusConnection QDBusContextPrivate::connection'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDBusContextPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QDBusConnection QDBusContextPrivate::connection
+    address = self.uglySide.call(
+        'ritual_get_19QDBusContextPrivate10connection',
+    )
+    from . import QDBusConnection
+    return QDBusConnection._cuteInside(address, self)
+
+  @message.GET
+  def _getMessage(self) -> QDBusMessage:
+    """
+    Reads Qt's data member 'const QDBusMessage &
+    QDBusContextPrivate::message'.
+    """
+    #  reads the data member const QDBusMessage &
+    #      QDBusContextPrivate::message
+    address = self.uglySide.call('ritual_get_19QDBusContextPrivate7message')
+    from . import QDBusMessage
+    return QDBusMessage._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @connection.SET
+  def _setConnection(self, value: QDBusConnection) -> None:
+    """
+    Writes Qt's data member 'QDBusConnection
+    QDBusContextPrivate::connection'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDBusConnection
+    if not isinstance(value, QDBusConnection):
+      raise TypeException('connection', value, QDBusConnection)
+    #  writes the data member QDBusConnection QDBusContextPrivate::connection
+    self.uglySide.call(
+        'ritual_set_19QDBusContextPrivate10connection', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,6 +210,18 @@ class QDBusContextPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDBusContextPrivate:
+    """
+    Gives a new QDBusContextPrivate made by Qt's copy constructor: a C++
+    QDBusContextPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDBusContextPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusContextPrivate:
+    """As '__copy__': C++ copies a QDBusContextPrivate whole."""
+    return QDBusContextPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -189,6 +254,29 @@ class QDBusContextPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QDBusContextPrivateC1ERK15QDBusConnectionRK12QDBusMessa'
         'ge',
         self._valueOf(conn), self._valueOf(msg),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDBusContextPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDBusContextPrivate::QDBusContextPrivate(const QDBusContextPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbuscontextprivate.html#QDBusContextPrivate
+
+    Parameters
+    ----------
+
+    other : QDBusContextPrivate
+      Passed on as a value: Qt reads the C++ QDBusContextPrivate, which stays
+      Python's own.
+    """
+    #  QDBusContextPrivate::QDBusContextPrivate(const QDBusContextPrivate
+    #      &other)
+    self._noteCreation(QDBusContextPrivate, lambda: Rituals.call(
+        'ritual_ZN19QDBusContextPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

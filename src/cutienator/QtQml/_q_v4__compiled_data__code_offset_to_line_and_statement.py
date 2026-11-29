@@ -15,7 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class CodeOffsetToLineAndStatement(CuteMixin, metaclass=MetaCute):
@@ -32,9 +37,8 @@ class CodeOffsetToLineAndStatement(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::CompiledData::CodeOffsetToLineAndStatement yet.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  No function of Qt's QV4::CompiledData::CodeOffsetToLineAndStatement yet. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,9 +106,65 @@ class CodeOffsetToLineAndStatement(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CodeOffsetToLineAndStatement:
+    """
+    Gives a new QV4::CompiledData::CodeOffsetToLineAndStatement made by Qt's
+    copy constructor: a C++ QV4::CompiledData::CodeOffsetToLineAndStatement
+    of its own, which Python owns, holding what this one holds.
+    """
+    return CodeOffsetToLineAndStatement(self)
+
+  def __deepcopy__(self, memo: dict) -> CodeOffsetToLineAndStatement:
+    """As '__copy__': C++ copies a QV4::CompiledData::CodeOffsetToLineAndStatement whole."""
+    return CodeOffsetToLineAndStatement(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::CodeOffsetToLineAndStatement::
+    CodeOffsetToLineAndStatement()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-codeoffsettolineandstatement.html
+    """
+    #  QV4::CompiledData::CodeOffsetToLineAndStatement::
+    #      CodeOffsetToLineAndStatement()
+    self._noteCreation(CodeOffsetToLineAndStatement, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData28CodeOffsetToLineAndStatementC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CodeOffsetToLineAndStatement) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::CodeOffsetToLineAndStatement::
+    CodeOffsetToLineAndStatement(const
+    QV4::CompiledData::CodeOffsetToLineAndStatement &other)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-codeoffsettolineandstatement.html
+
+    Parameters
+    ----------
+
+    other : CodeOffsetToLineAndStatement
+      Passed on as a value: Qt reads the C++
+      QV4::CompiledData::CodeOffsetToLineAndStatement, which stays Python's
+      own.
+    """
+    #  QV4::CompiledData::CodeOffsetToLineAndStatement::
+    #      CodeOffsetToLineAndStatement(const
+    #      QV4::CompiledData::CodeOffsetToLineAndStatement &other)
+    self._noteCreation(CodeOffsetToLineAndStatement, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData28CodeOffsetToLineAndStatementC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,3 +185,18 @@ class CodeOffsetToLineAndStatement(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QV4::CompiledData::CodeOffsetToLineAndStatement>': the list of
+#  QV4::CompiledData::CodeOffsetToLineAndStatement, which
+#  'QList[CodeOffsetToLineAndStatement]' gives. It is made here, so that
+#  there is one as soon as there can be a
+#  QV4::CompiledData::CodeOffsetToLineAndStatement.
+QList.createKind(
+    CodeOffsetToLineAndStatement, 'value',
+    make='ritual_list_make_QV4__CompiledData__CodeOffsetToLineAndStatement',
+    add='ritual_list_add_QV4__CompiledData__CodeOffsetToLineAndStatement',
+    size='ritual_list_size_QV4__CompiledData__CodeOffsetToLineAndStatement',
+    at='ritual_list_at_QV4__CompiledData__CodeOffsetToLineAndStatement',
+    drop='ritual_list_drop_QV4__CompiledData__CodeOffsetToLineAndStatement',
+)

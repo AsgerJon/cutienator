@@ -622,3 +622,60 @@ void ritual_own_ZN18QPlatformVideoSink19onVideoFrameChangedERK11QVideoFrame(
   static_cast<OwnQPlatformVideoSink *>(self)->OwnQPlatformVideoSink::onVideoFrameChanged(
       *a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVideoSink *const QPlatformVideoSink::m_sink
+extern "C" Q_DECL_EXPORT
+QVideoSink *ritual_get_18QPlatformVideoSink6m_sink(
+    QPlatformVideoSink *self) {
+  return self->m_sink;
+}
+
+//  reads the data member QSize QPlatformVideoSink::m_nativeSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_18QPlatformVideoSink12m_nativeSize(
+    QPlatformVideoSink *self) {
+  return &self->m_nativeSize;
+}
+
+//  writes the data member QSize QPlatformVideoSink::m_nativeSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPlatformVideoSink12m_nativeSize(
+    QPlatformVideoSink *self,
+    const QSize *value) {
+  self->m_nativeSize = *value;
+}
+
+//  reads the data member QString QPlatformVideoSink::m_subtitleText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QPlatformVideoSink14m_subtitleText(
+    QPlatformVideoSink *self) {
+  return new QString(self->m_subtitleText);
+}
+
+//  writes the data member QString QPlatformVideoSink::m_subtitleText
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPlatformVideoSink14m_subtitleText(
+    QPlatformVideoSink *self,
+    const QString *value) {
+  self->m_subtitleText = *value;
+}
+
+//  reads the data member QVideoFrame QPlatformVideoSink::m_currentVideoFrame
+extern "C" Q_DECL_EXPORT
+QVideoFrame *ritual_get_18QPlatformVideoSink19m_currentVideoFrame(
+    QPlatformVideoSink *self) {
+  return &self->m_currentVideoFrame;
+}
+
+//  writes the data member QVideoFrame
+//      QPlatformVideoSink::m_currentVideoFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPlatformVideoSink19m_currentVideoFrame(
+    QPlatformVideoSink *self,
+    const QVideoFrame *value) {
+  self->m_currentVideoFrame = *value;
+}

@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
@@ -38,7 +40,9 @@ class AutoConnectContext(QObject):
   -----------
 
   No function of Qt's QRangeModelDetails::AutoConnectContext yet. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QRangeModelDetails::AutoConnectContext that Python can read are attributes,
+  1 in all: 'mapping'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,6 +116,13 @@ class AutoConnectContext(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRangeModelDetails::AutoConnectContext, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  mapping = Field()
 
   #  Virtual Variables
 
@@ -119,9 +130,40 @@ class AutoConnectContext(QObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mapping.GET
+  def _getMapping(self) -> AutoConnectMapping:
+    """
+    Reads Qt's data member
+    'QRangeModelDetails::AutoConnectContext::AutoConnectMapping
+    QRangeModelDetails::AutoConnectContext::mapping'.
+    """
+    #  reads the data member AutoConnectMapping
+    #      QRangeModelDetails::AutoConnectContext::mapping
+    return AutoConnectContext.AutoConnectMapping(self.uglySide.call(
+        'ritual_get_18QRangeModelDetails18AutoConnectContext7mapping',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mapping.SET
+  def _setMapping(self, value: AutoConnectMapping) -> None:
+    """
+    Writes Qt's data member
+    'QRangeModelDetails::AutoConnectContext::AutoConnectMapping
+    QRangeModelDetails::AutoConnectContext::mapping'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, AutoConnectContext.AutoConnectMapping):
+      raise TypeException(
+          'mapping', value, AutoConnectContext.AutoConnectMapping)
+    #  writes the data member AutoConnectMapping
+    #      QRangeModelDetails::AutoConnectContext::mapping
+    self.uglySide.call(
+        'ritual_set_18QRangeModelDetails18AutoConnectContext7mapping',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

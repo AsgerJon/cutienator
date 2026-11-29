@@ -8,6 +8,36 @@
     "ritual_ZN20QMimeGlobMatchResult8addMatchERK7QStringiS2_x": [
       "nothing", "address", "text", "int", "text", "long long"
     ],
-    "ritual_ZN20QMimeGlobMatchResultD1Ev": ["nothing", "address"]
+    "ritual_ZN20QMimeGlobMatchResultD1Ev": ["nothing", "address"],
+    "ritual_ZN20QMimeGlobMatchResultC1Ev": ["address"],
+    "ritual_ZN20QMimeGlobMatchResultC1ERKS_": ["address", "address"],
+    "ritual_get_20QMimeGlobMatchResult19m_matchingMimeTypes": [
+      "address", "address"
+    ],
+    "ritual_set_20QMimeGlobMatchResult19m_matchingMimeTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMimeGlobMatchResult22m_allMatchingMimeTypes": [
+      "address", "address"
+    ],
+    "ritual_set_20QMimeGlobMatchResult22m_allMatchingMimeTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMimeGlobMatchResult8m_weight": ["int", "address"],
+    "ritual_set_20QMimeGlobMatchResult8m_weight": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QMimeGlobMatchResult23m_matchingPatternLength": [
+      "long long", "address"
+    ],
+    "ritual_set_20QMimeGlobMatchResult23m_matchingPatternLength": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QMimeGlobMatchResult19m_knownSuffixLength": [
+      "long long", "address"
+    ],
+    "ritual_set_20QMimeGlobMatchResult19m_knownSuffixLength": [
+      "nothing", "address", "long long"
+    ]
   }
 }

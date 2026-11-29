@@ -963,3 +963,139 @@ bool ritual_ZNK19QDockAreaLayoutItem9expansiveEN2Qt11OrientationE(
 
 #endif  // QT_CONFIG(dockwidget)
 #endif  // QT_CONFIG(dockwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(dockwidget)
+#include <QtCore/qlist.h>
+
+//  reads the data member QLayoutItem * QDockAreaLayoutItem::widgetItem
+extern "C" Q_DECL_EXPORT
+QLayoutItem *ritual_get_19QDockAreaLayoutItem10widgetItem(
+    QDockAreaLayoutItem *self) {
+  return self->widgetItem;
+}
+
+//  writes the data member QLayoutItem * QDockAreaLayoutItem::widgetItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutItem10widgetItem(
+    QDockAreaLayoutItem *self,
+    QLayoutItem *value) {
+  self->widgetItem = value;
+}
+
+//  reads the data member QDockAreaLayoutInfo * QDockAreaLayoutItem::subinfo
+extern "C" Q_DECL_EXPORT
+QDockAreaLayoutInfo *ritual_get_19QDockAreaLayoutItem7subinfo(
+    QDockAreaLayoutItem *self) {
+  return self->subinfo;
+}
+
+//  writes the data member QDockAreaLayoutInfo * QDockAreaLayoutItem::subinfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutItem7subinfo(
+    QDockAreaLayoutItem *self,
+    QDockAreaLayoutInfo *value) {
+  self->subinfo = value;
+}
+
+//  reads the data member QPlaceHolderItem *
+//      QDockAreaLayoutItem::placeHolderItem
+extern "C" Q_DECL_EXPORT
+QPlaceHolderItem *ritual_get_19QDockAreaLayoutItem15placeHolderItem(
+    QDockAreaLayoutItem *self) {
+  return self->placeHolderItem;
+}
+
+//  writes the data member QPlaceHolderItem *
+//      QDockAreaLayoutItem::placeHolderItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutItem15placeHolderItem(
+    QDockAreaLayoutItem *self,
+    QPlaceHolderItem *value) {
+  self->placeHolderItem = value;
+}
+
+//  reads the data member int QDockAreaLayoutItem::pos
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QDockAreaLayoutItem3pos(QDockAreaLayoutItem *self) {
+  return self->pos;
+}
+
+//  writes the data member int QDockAreaLayoutItem::pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutItem3pos(
+    QDockAreaLayoutItem *self,
+    int value) {
+  self->pos = value;
+}
+
+//  reads the data member int QDockAreaLayoutItem::size
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QDockAreaLayoutItem4size(QDockAreaLayoutItem *self) {
+  return self->size;
+}
+
+//  writes the data member int QDockAreaLayoutItem::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutItem4size(
+    QDockAreaLayoutItem *self,
+    int value) {
+  self->size = value;
+}
+
+//  reads the data member uint QDockAreaLayoutItem::flags
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QDockAreaLayoutItem5flags(QDockAreaLayoutItem *self) {
+  return self->flags;
+}
+
+//  writes the data member uint QDockAreaLayoutItem::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutItem5flags(
+    QDockAreaLayoutItem *self,
+    uint value) {
+  self->flags = value;
+}
+
+//  QList<QDockAreaLayoutItem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QDockAreaLayoutItem> *ritual_list_make_QDockAreaLayoutItem() {
+  return new QList<QDockAreaLayoutItem>();
+}
+
+//  void QList<QDockAreaLayoutItem>::append(const QDockAreaLayoutItem &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QDockAreaLayoutItem(
+    QList<QDockAreaLayoutItem> *self,
+    const QDockAreaLayoutItem *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QDockAreaLayoutItem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QDockAreaLayoutItem(
+    const QList<QDockAreaLayoutItem> *self) {
+  return self->size();
+}
+
+//  const QDockAreaLayoutItem &QList<QDockAreaLayoutItem>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QDockAreaLayoutItem *ritual_list_at_QDockAreaLayoutItem(
+    const QList<QDockAreaLayoutItem> *self,
+    long long index) {
+  return new QDockAreaLayoutItem(self->at(index));
+}
+
+//  QList<QDockAreaLayoutItem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QDockAreaLayoutItem(QList<QDockAreaLayoutItem> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(dockwidget)
+#endif  // QT_CONFIG(dockwidget)

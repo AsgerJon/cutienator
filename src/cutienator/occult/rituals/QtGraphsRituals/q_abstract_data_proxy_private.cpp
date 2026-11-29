@@ -134,3 +134,45 @@ void ritual_own_ZN25QAbstractDataProxyPrivate9setSeriesEP17QAbstract3DSeries(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  reads the data member QAbstractDataProxy::DataType
+//      QAbstractDataProxyPrivate::m_type
+extern "C" Q_DECL_EXPORT
+QAbstractDataProxy::DataType ritual_get_25QAbstractDataProxyPrivate6m_type(
+    QAbstractDataProxyPrivate *self) {
+  return self->m_type;
+}
+
+//  writes the data member QAbstractDataProxy::DataType
+//      QAbstractDataProxyPrivate::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractDataProxyPrivate6m_type(
+    QAbstractDataProxyPrivate *self,
+    QAbstractDataProxy::DataType value) {
+  self->m_type = value;
+}
+
+//  reads the data member QAbstract3DSeries *
+//      QAbstractDataProxyPrivate::m_series
+extern "C" Q_DECL_EXPORT
+QAbstract3DSeries *ritual_get_25QAbstractDataProxyPrivate8m_series(
+    QAbstractDataProxyPrivate *self) {
+  return self->m_series;
+}
+
+//  writes the data member QAbstract3DSeries *
+//      QAbstractDataProxyPrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractDataProxyPrivate8m_series(
+    QAbstractDataProxyPrivate *self,
+    QAbstract3DSeries *value) {
+  self->m_series = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))

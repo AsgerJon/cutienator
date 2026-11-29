@@ -488,3 +488,54 @@ bool ritual_take_QQuickImageCapture(
     void *call) {
   return static_cast<CuteQQuickImageCapture *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/quuid.h>
+
+//  reads the data member QUuid QQuickImageCapture::m_instanceId
+extern "C" Q_DECL_EXPORT
+QUuid *ritual_get_18QQuickImageCapture12m_instanceId(
+    QQuickImageCapture *self) {
+  return &self->m_instanceId;
+}
+
+//  writes the data member QUuid QQuickImageCapture::m_instanceId
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickImageCapture12m_instanceId(
+    QQuickImageCapture *self,
+    const QUuid *value) {
+  self->m_instanceId = *value;
+}
+
+//  reads the data member QImage QQuickImageCapture::m_lastImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_18QQuickImageCapture11m_lastImage(
+    QQuickImageCapture *self) {
+  return &self->m_lastImage;
+}
+
+//  writes the data member QImage QQuickImageCapture::m_lastImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickImageCapture11m_lastImage(
+    QQuickImageCapture *self,
+    const QImage *value) {
+  self->m_lastImage = *value;
+}
+
+//  reads the data member QString QQuickImageCapture::m_capturedImagePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQuickImageCapture19m_capturedImagePath(
+    QQuickImageCapture *self) {
+  return new QString(self->m_capturedImagePath);
+}
+
+//  writes the data member QString QQuickImageCapture::m_capturedImagePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickImageCapture19m_capturedImagePath(
+    QQuickImageCapture *self,
+    const QString *value) {
+  self->m_capturedImagePath = *value;
+}

@@ -30,3 +30,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN7QQmlVMED1Ev(QQmlVME *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlVME::QQmlVME()
+extern "C" Q_DECL_EXPORT
+QQmlVME *ritual_ZN7QQmlVMEC1Ev() {
+  return new QQmlVME();
+}
+
+//  QQmlVME::QQmlVME(const QQmlVME &other)
+extern "C" Q_DECL_EXPORT
+QQmlVME *ritual_ZN7QQmlVMEC1ERKS_(const QQmlVME *other) {
+  return new QQmlVME(*other);
+}

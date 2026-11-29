@@ -1118,3 +1118,33 @@ void ritual_own_ZN14ValueAxisLabel20resetBeforeEditValueEv(
     ValueAxisLabel *self) {
   self->ValueAxisLabel::resetBeforeEditValue();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal ValueAxisLabel::m_value
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14ValueAxisLabel7m_value(ValueAxisLabel *self) {
+  return self->m_value;
+}
+
+//  writes the data member qreal ValueAxisLabel::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ValueAxisLabel7m_value(ValueAxisLabel *self, qreal value) {
+  self->m_value = value;
+}
+
+//  reads the data member qreal ValueAxisLabel::m_valueBeforeEdit
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14ValueAxisLabel17m_valueBeforeEdit(ValueAxisLabel *self) {
+  return self->m_valueBeforeEdit;
+}
+
+//  writes the data member qreal ValueAxisLabel::m_valueBeforeEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_14ValueAxisLabel17m_valueBeforeEdit(
+    ValueAxisLabel *self,
+    qreal value) {
+  self->m_valueBeforeEdit = value;
+}

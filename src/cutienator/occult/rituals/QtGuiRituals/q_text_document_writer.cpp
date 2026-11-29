@@ -103,3 +103,23 @@ QList<QByteArray> *ritual_ZN19QTextDocumentWriter24supportedDocumentFormatsEv() 
   return new QList<QByteArray>(
       QTextDocumentWriter::supportedDocumentFormats());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTextDocumentWriterPrivate * QTextDocumentWriter::d
+extern "C" Q_DECL_EXPORT
+QTextDocumentWriterPrivate *ritual_get_19QTextDocumentWriter1d(
+    QTextDocumentWriter *self) {
+  return self->d;
+}
+
+//  writes the data member QTextDocumentWriterPrivate *
+//      QTextDocumentWriter::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextDocumentWriter1d(
+    QTextDocumentWriter *self,
+    QTextDocumentWriterPrivate *value) {
+  self->d = value;
+}

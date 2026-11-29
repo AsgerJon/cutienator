@@ -19,6 +19,62 @@
     ],
     "ritual_drop_QTextToSpeechPrivate__QMultiHash_QString_QCborMap": [
       "nothing", "address"
+    ],
+    "ritual_get_20QTextToSpeechPrivate5q_ptr": ["address", "address"],
+    "ritual_set_20QTextToSpeechPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextToSpeechPrivate8m_plugin": ["address", "address"],
+    "ritual_set_20QTextToSpeechPrivate8m_plugin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextToSpeechPrivate14m_providerName": ["text", "address"],
+    "ritual_set_20QTextToSpeechPrivate14m_providerName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QTextToSpeechPrivate10m_metaData": ["address", "address"],
+    "ritual_set_20QTextToSpeechPrivate10m_metaData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextToSpeechPrivate7m_state": ["int", "address"],
+    "ritual_set_20QTextToSpeechPrivate7m_state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QTextToSpeechPrivate22m_synthesizeConnection": [
+      "address", "address"
+    ],
+    "ritual_set_20QTextToSpeechPrivate22m_synthesizeConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextToSpeechPrivate12m_slotObject": ["address", "address"],
+    "ritual_set_20QTextToSpeechPrivate12m_slotObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextToSpeechPrivate18m_utteranceCounter": [
+      "long long", "address"
+    ],
+    "ritual_set_20QTextToSpeechPrivate18m_utteranceCounter": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QTextToSpeechPrivate18m_currentUtterance": [
+      "long long", "address"
+    ],
+    "ritual_set_20QTextToSpeechPrivate18m_currentUtterance": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QTextToSpeechPrivate13m_storedPitch": ["double", "address"],
+    "ritual_set_20QTextToSpeechPrivate13m_storedPitch": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QTextToSpeechPrivate14m_storedVolume": [
+      "double", "address"
+    ],
+    "ritual_set_20QTextToSpeechPrivate14m_storedVolume": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QTextToSpeechPrivate12m_storedRate": ["double", "address"],
+    "ritual_set_20QTextToSpeechPrivate12m_storedRate": [
+      "nothing", "address", "double"
     ]
   }
 }

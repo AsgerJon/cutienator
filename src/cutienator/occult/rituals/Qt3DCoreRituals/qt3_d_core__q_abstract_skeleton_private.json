@@ -23,6 +23,30 @@
     ],
     "ritual_take_Qt3DCore_QAbstractSkeletonPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_8Qt3DCore24QAbstractSkeletonPrivate6m_type": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore24QAbstractSkeletonPrivate6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore24QAbstractSkeletonPrivate12m_jointCount": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore24QAbstractSkeletonPrivate12m_jointCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore24QAbstractSkeletonPrivate12m_localPoses": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore24QAbstractSkeletonPrivate12m_localPoses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore24QAbstractSkeletonPrivate12m_jointNames": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore24QAbstractSkeletonPrivate12m_jointNames": [
+      "nothing", "address", "address"
     ]
   }
 }

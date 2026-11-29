@@ -313,6 +313,58 @@
     ],
     "ritual_own_ZNK11QFontEngine23initializeHeightMetricsEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_11QFontEngine6m_type": ["int", "address"],
+    "ritual_get_11QFontEngine3ref": ["address", "address"],
+    "ritual_set_11QFontEngine3ref": ["nothing", "address", "address"],
+    "ritual_get_11QFontEngine7fontDef": ["address", "address"],
+    "ritual_set_11QFontEngine7fontDef": ["nothing", "address", "address"],
+    "ritual_get_11QFontEngine10cache_cost": ["unsigned int", "address"],
+    "ritual_set_11QFontEngine10cache_cost": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QFontEngine6fsType": ["unsigned int", "address"],
+    "ritual_set_11QFontEngine6fsType": ["nothing", "address", "unsigned int"],
+    "ritual_get_11QFontEngine6symbol": ["bool", "address"],
+    "ritual_set_11QFontEngine6symbol": ["nothing", "address", "bool"],
+    "ritual_get_11QFontEngine18isSmoothlyScalable": ["bool", "address"],
+    "ritual_set_11QFontEngine18isSmoothlyScalable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11QFontEngine13kerning_pairs": ["address", "address"],
+    "ritual_set_11QFontEngine13kerning_pairs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QFontEngine11glyphFormat": ["int", "address"],
+    "ritual_set_11QFontEngine11glyphFormat": ["nothing", "address", "int"],
+    "ritual_get_11QFontEngine23m_subPixelPositionCount": ["int", "address"],
+    "ritual_set_11QFontEngine23m_subPixelPositionCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QFontEngine8m_ascent": ["address", "address"],
+    "ritual_set_11QFontEngine8m_ascent": ["nothing", "address", "address"],
+    "ritual_get_11QFontEngine9m_descent": ["address", "address"],
+    "ritual_set_11QFontEngine9m_descent": ["nothing", "address", "address"],
+    "ritual_get_11QFontEngine9m_leading": ["address", "address"],
+    "ritual_set_11QFontEngine9m_leading": ["nothing", "address", "address"],
+    "ritual_get_11QFontEngine22m_heightMetricsQueried": ["bool", "address"],
+    "ritual_set_11QFontEngine22m_heightMetricsQueried": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11QFontEngine16m_minLeftBearing": ["double", "address"],
+    "ritual_set_11QFontEngine16m_minLeftBearing": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QFontEngine17m_minRightBearing": ["double", "address"],
+    "ritual_set_11QFontEngine17m_minRightBearing": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QFontEngine12m_hasHinting": ["int", "address"],
+    "ritual_set_11QFontEngine12m_hasHinting": ["nothing", "address", "int"],
+    "ritual_list_make_QFontEngine_ptr": ["address"],
+    "ritual_list_add_QFontEngine_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QFontEngine_ptr": ["long long", "address"],
+    "ritual_list_at_QFontEngine_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QFontEngine_ptr": ["nothing", "address"]
   }
 }

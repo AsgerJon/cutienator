@@ -88,3 +88,18 @@ void ritual_ZN16QOhosAudioDeviceD1Ev(QOhosAudioDevice *self) {
 }
 
 #endif  // QT_CONFIG(ohaudio)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(ohaudio)
+
+//  QOhosAudioDevice::QOhosAudioDevice(const QOhosAudioDevice &other)
+extern "C" Q_DECL_EXPORT
+QOhosAudioDevice *ritual_ZN16QOhosAudioDeviceC1ERKS_(
+    const QOhosAudioDevice *other) {
+  return new QOhosAudioDevice(*other);
+}
+
+#endif  // QT_CONFIG(ohaudio)

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,6 +56,9 @@ class QQuick3DSpotLight(QQuick3DAbstractLight):
   'setInnerConeAngle', 'constantFadeChanged', 'linearFadeChanged',
   'quadraticFadeChanged', 'coneAngleChanged', 'innerConeAngleChanged',
   'updateSpatialNode'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuick3DSpotLight that Python can read are
+  attributes, 5 in all: 'm_constantFade', 'm_linearFade', 'm_quadraticFade',
+  'm_coneAngle', 'm_innerConeAngle'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,12 +156,68 @@ class QQuick3DSpotLight(QQuick3DAbstractLight):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DSpotLight, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_constantFade = Field()
+  m_linearFade = Field()
+  m_quadraticFade = Field()
+  m_coneAngle = Field()
+  m_innerConeAngle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_constantFade.GET
+  def _getM_constantFade(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DSpotLight::m_constantFade'.
+    """
+    #  reads the data member float QQuick3DSpotLight::m_constantFade
+    return self.uglySide.call(
+        'ritual_get_17QQuick3DSpotLight14m_constantFade',
+    )
+
+  @m_linearFade.GET
+  def _getM_linearFade(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DSpotLight::m_linearFade'.
+    """
+    #  reads the data member float QQuick3DSpotLight::m_linearFade
+    return self.uglySide.call('ritual_get_17QQuick3DSpotLight12m_linearFade')
+
+  @m_quadraticFade.GET
+  def _getM_quadraticFade(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DSpotLight::m_quadraticFade'.
+    """
+    #  reads the data member float QQuick3DSpotLight::m_quadraticFade
+    return self.uglySide.call(
+        'ritual_get_17QQuick3DSpotLight15m_quadraticFade',
+    )
+
+  @m_coneAngle.GET
+  def _getM_coneAngle(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DSpotLight::m_coneAngle'.
+    """
+    #  reads the data member float QQuick3DSpotLight::m_coneAngle
+    return self.uglySide.call('ritual_get_17QQuick3DSpotLight11m_coneAngle')
+
+  @m_innerConeAngle.GET
+  def _getM_innerConeAngle(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DSpotLight::m_innerConeAngle'.
+    """
+    #  reads the data member float QQuick3DSpotLight::m_innerConeAngle
+    return self.uglySide.call(
+        'ritual_get_17QQuick3DSpotLight16m_innerConeAngle',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -235,6 +296,67 @@ class QQuick3DSpotLight(QQuick3DAbstractLight):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_constantFade.SET
+  def _setM_constantFade(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DSpotLight::m_constantFade'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_constantFade', value, int, float)
+    #  writes the data member float QQuick3DSpotLight::m_constantFade
+    self.uglySide.call(
+        'ritual_set_17QQuick3DSpotLight14m_constantFade', value,
+    )
+
+  @m_linearFade.SET
+  def _setM_linearFade(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DSpotLight::m_linearFade'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_linearFade', value, int, float)
+    #  writes the data member float QQuick3DSpotLight::m_linearFade
+    self.uglySide.call('ritual_set_17QQuick3DSpotLight12m_linearFade', value)
+
+  @m_quadraticFade.SET
+  def _setM_quadraticFade(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DSpotLight::m_quadraticFade'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_quadraticFade', value, int, float)
+    #  writes the data member float QQuick3DSpotLight::m_quadraticFade
+    self.uglySide.call(
+        'ritual_set_17QQuick3DSpotLight15m_quadraticFade', value,
+    )
+
+  @m_coneAngle.SET
+  def _setM_coneAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DSpotLight::m_coneAngle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_coneAngle', value, int, float)
+    #  writes the data member float QQuick3DSpotLight::m_coneAngle
+    self.uglySide.call('ritual_set_17QQuick3DSpotLight11m_coneAngle', value)
+
+  @m_innerConeAngle.SET
+  def _setM_innerConeAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DSpotLight::m_innerConeAngle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_innerConeAngle', value, int, float)
+    #  writes the data member float QQuick3DSpotLight::m_innerConeAngle
+    self.uglySide.call(
+        'ritual_set_17QQuick3DSpotLight16m_innerConeAngle', value,
+    )
 
   @overload(float)
   def setConstantFade(self, constantFade: float) -> None:

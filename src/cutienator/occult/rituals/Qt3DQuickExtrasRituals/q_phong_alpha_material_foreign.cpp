@@ -20,3 +20,21 @@ void ritual_ZN26QPhongAlphaMaterialForeignD1Ev(
     QPhongAlphaMaterialForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPhongAlphaMaterialForeign::QPhongAlphaMaterialForeign()
+extern "C" Q_DECL_EXPORT
+QPhongAlphaMaterialForeign *ritual_ZN26QPhongAlphaMaterialForeignC1Ev() {
+  return new QPhongAlphaMaterialForeign();
+}
+
+//  QPhongAlphaMaterialForeign::QPhongAlphaMaterialForeign(const
+//      QPhongAlphaMaterialForeign &other)
+extern "C" Q_DECL_EXPORT
+QPhongAlphaMaterialForeign *ritual_ZN26QPhongAlphaMaterialForeignC1ERKS_(
+    const QPhongAlphaMaterialForeign *other) {
+  return new QPhongAlphaMaterialForeign(*other);
+}

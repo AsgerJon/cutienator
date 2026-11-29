@@ -47,6 +47,44 @@
     "ritual_list_at_QQuickStackElement_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuickStackElement_ptr": ["nothing", "address"]
+    "ritual_list_drop_QQuickStackElement_ptr": ["nothing", "address"],
+    "ritual_get_18QQuickStackElement5index": ["int", "address"],
+    "ritual_set_18QQuickStackElement5index": ["nothing", "address", "int"],
+    "ritual_get_18QQuickStackElement4init": ["bool", "address"],
+    "ritual_set_18QQuickStackElement4init": ["nothing", "address", "bool"],
+    "ritual_get_18QQuickStackElement7removal": ["bool", "address"],
+    "ritual_set_18QQuickStackElement7removal": ["nothing", "address", "bool"],
+    "ritual_get_18QQuickStackElement7ownItem": ["bool", "address"],
+    "ritual_set_18QQuickStackElement7ownItem": ["nothing", "address", "bool"],
+    "ritual_get_18QQuickStackElement12ownComponent": ["bool", "address"],
+    "ritual_set_18QQuickStackElement12ownComponent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickStackElement10widthValid": ["bool", "address"],
+    "ritual_set_18QQuickStackElement10widthValid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickStackElement11heightValid": ["bool", "address"],
+    "ritual_set_18QQuickStackElement11heightValid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickStackElement9component": ["address", "address"],
+    "ritual_set_18QQuickStackElement9component": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickStackElement4view": ["address", "address"],
+    "ritual_set_18QQuickStackElement4view": ["nothing", "address", "address"],
+    "ritual_get_18QQuickStackElement6status": ["int", "address"],
+    "ritual_set_18QQuickStackElement6status": ["nothing", "address", "int"],
+    "ritual_get_18QQuickStackElement10properties": ["address", "address"],
+    "ritual_set_18QQuickStackElement10properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickStackElement17qmlCallingContext": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickStackElement17qmlCallingContext": [
+      "nothing", "address", "address"
+    ]
   }
 }

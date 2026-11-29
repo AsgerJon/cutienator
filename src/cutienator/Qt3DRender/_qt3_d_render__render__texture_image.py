@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +47,10 @@ class TextureImage(Qt3DRender.Render.BackendNode):
   Every function of Qt's Qt3DRender::Render::TextureImage that has a ritual
   and that Python can call so far, 7 names in all: 'cleanup',
   'syncFromFrontEnd', 'layer', 'mipLevel', 'face', 'isDirty', 'unsetDirty'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's Qt3DRender::Render::TextureImage that Python can read are attributes,
+  4 in all: 'm_dirty', 'm_layer', 'm_mipLevel', 'm_face'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +99,64 @@ class TextureImage(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::TextureImage, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_dirty = Field()
+  m_layer = Field()
+  m_mipLevel = Field()
+  m_face = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DRender::Render::TextureImage::m_dirty'.
+    """
+    #  reads the data member bool Qt3DRender::Render::TextureImage::m_dirty
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12TextureImage7m_dirty',
+    )
+
+  @m_layer.GET
+  def _getM_layer(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DRender::Render::TextureImage::m_layer'.
+    """
+    #  reads the data member int Qt3DRender::Render::TextureImage::m_layer
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12TextureImage7m_layer',
+    )
+
+  @m_mipLevel.GET
+  def _getM_mipLevel(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::Render::TextureImage::m_mipLevel'.
+    """
+    #  reads the data member int Qt3DRender::Render::TextureImage::m_mipLevel
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12TextureImage10m_mipLevel',
+    )
+
+  @m_face.GET
+  def _getM_face(self) -> Qt3DRender.QAbstractTexture.CubeMapFace:
+    """
+    Reads Qt's data member 'Qt3DRender::QAbstractTexture::CubeMapFace
+    Qt3DRender::Render::TextureImage::m_face'.
+    """
+    #  reads the data member QAbstractTexture::CubeMapFace
+    #      Qt3DRender::Render::TextureImage::m_face
+    return Qt3DRender.QAbstractTexture.CubeMapFace(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12TextureImage6m_face',
+    ))
 
   def layer(self) -> int:
     """
@@ -162,6 +219,66 @@ class TextureImage(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DRender::Render::TextureImage::m_dirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool Qt3DRender::Render::TextureImage::m_dirty
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12TextureImage7m_dirty', value,
+    )
+
+  @m_layer.SET
+  def _setM_layer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DRender::Render::TextureImage::m_layer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_layer', value, int)
+    #  writes the data member int Qt3DRender::Render::TextureImage::m_layer
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12TextureImage7m_layer', value,
+    )
+
+  @m_mipLevel.SET
+  def _setM_mipLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::Render::TextureImage::m_mipLevel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mipLevel', value, int)
+    #  writes the data member int
+    #      Qt3DRender::Render::TextureImage::m_mipLevel
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12TextureImage10m_mipLevel', value,
+    )
+
+  @m_face.SET
+  def _setM_face(
+      self,
+      value: Qt3DRender.QAbstractTexture.CubeMapFace,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QAbstractTexture::CubeMapFace
+    Qt3DRender::Render::TextureImage::m_face'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QAbstractTexture.CubeMapFace):
+      raise TypeException(
+          'm_face', value, Qt3DRender.QAbstractTexture.CubeMapFace)
+    #  writes the data member QAbstractTexture::CubeMapFace
+    #      Qt3DRender::Render::TextureImage::m_face
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12TextureImage6m_face', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -6,6 +6,8 @@
   ],
   "sigils": {
     "ritual_ZN20QQmlMetaDependencies7collectEv": ["bool"],
-    "ritual_ZN20QQmlMetaDependenciesD1Ev": ["nothing", "address"]
+    "ritual_ZN20QQmlMetaDependenciesD1Ev": ["nothing", "address"],
+    "ritual_ZN20QQmlMetaDependenciesC1Ev": ["address"],
+    "ritual_ZN20QQmlMetaDependenciesC1ERKS_": ["address", "address"]
   }
 }

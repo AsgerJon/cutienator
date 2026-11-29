@@ -599,3 +599,140 @@ bool ritual_take_QScrollBarPrivate(
 
 #endif  // QT_CONFIG(scrollbar)
 #endif  // QT_CONFIG(scrollbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(scrollbar)
+#if QT_CONFIG(scrollbar)
+#include <QtCore/qrect.h>
+
+//  QScrollBarPrivate::QScrollBarPrivate()
+extern "C" Q_DECL_EXPORT
+QScrollBarPrivate *ritual_ZN17QScrollBarPrivateC1Ev() {
+  return new CuteQScrollBarPrivate();
+}
+
+//  reads the data member QStyle::SubControl
+//      QScrollBarPrivate::pressedControl
+extern "C" Q_DECL_EXPORT
+QStyle::SubControl ritual_get_17QScrollBarPrivate14pressedControl(
+    QScrollBarPrivate *self) {
+  return self->pressedControl;
+}
+
+//  writes the data member QStyle::SubControl
+//      QScrollBarPrivate::pressedControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QScrollBarPrivate14pressedControl(
+    QScrollBarPrivate *self,
+    QStyle::SubControl value) {
+  self->pressedControl = value;
+}
+
+//  reads the data member bool
+//      QScrollBarPrivate::pointerOutsidePressedControl
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QScrollBarPrivate28pointerOutsidePressedControl(
+    QScrollBarPrivate *self) {
+  return self->pointerOutsidePressedControl;
+}
+
+//  writes the data member bool
+//      QScrollBarPrivate::pointerOutsidePressedControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QScrollBarPrivate28pointerOutsidePressedControl(
+    QScrollBarPrivate *self,
+    bool value) {
+  self->pointerOutsidePressedControl = value;
+}
+
+//  reads the data member int QScrollBarPrivate::clickOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QScrollBarPrivate11clickOffset(QScrollBarPrivate *self) {
+  return self->clickOffset;
+}
+
+//  writes the data member int QScrollBarPrivate::clickOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QScrollBarPrivate11clickOffset(
+    QScrollBarPrivate *self,
+    int value) {
+  self->clickOffset = value;
+}
+
+//  reads the data member int QScrollBarPrivate::snapBackPosition
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QScrollBarPrivate16snapBackPosition(
+    QScrollBarPrivate *self) {
+  return self->snapBackPosition;
+}
+
+//  writes the data member int QScrollBarPrivate::snapBackPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QScrollBarPrivate16snapBackPosition(
+    QScrollBarPrivate *self,
+    int value) {
+  self->snapBackPosition = value;
+}
+
+//  reads the data member QStyle::SubControl QScrollBarPrivate::hoverControl
+extern "C" Q_DECL_EXPORT
+QStyle::SubControl ritual_get_17QScrollBarPrivate12hoverControl(
+    QScrollBarPrivate *self) {
+  return self->hoverControl;
+}
+
+//  writes the data member QStyle::SubControl QScrollBarPrivate::hoverControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QScrollBarPrivate12hoverControl(
+    QScrollBarPrivate *self,
+    QStyle::SubControl value) {
+  self->hoverControl = value;
+}
+
+//  reads the data member QRect QScrollBarPrivate::hoverRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_17QScrollBarPrivate9hoverRect(QScrollBarPrivate *self) {
+  return &self->hoverRect;
+}
+
+//  writes the data member QRect QScrollBarPrivate::hoverRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QScrollBarPrivate9hoverRect(
+    QScrollBarPrivate *self,
+    const QRect *value) {
+  self->hoverRect = *value;
+}
+
+//  reads the data member bool QScrollBarPrivate::transient
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QScrollBarPrivate9transient(QScrollBarPrivate *self) {
+  return self->transient;
+}
+
+//  writes the data member bool QScrollBarPrivate::transient
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QScrollBarPrivate9transient(
+    QScrollBarPrivate *self,
+    bool value) {
+  self->transient = value;
+}
+
+//  reads the data member bool QScrollBarPrivate::flashed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QScrollBarPrivate7flashed(QScrollBarPrivate *self) {
+  return self->flashed;
+}
+
+//  writes the data member bool QScrollBarPrivate::flashed
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QScrollBarPrivate7flashed(
+    QScrollBarPrivate *self,
+    bool value) {
+  self->flashed = value;
+}
+
+#endif  // QT_CONFIG(scrollbar)
+#endif  // QT_CONFIG(scrollbar)

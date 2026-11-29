@@ -217,6 +217,7 @@ __all__ = (
     'QSSGRenderSkyMaterial',
     'QSSGRenderSkyMaterialManager',
     'QSSGRendererPrivate',
+    'QSSGShaderDefineList',
     'QSSGRenderableObjectList',
     'QSSGRenderGraphObjectUtils',
     'QSSGRenderResult',
@@ -427,6 +428,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_s_s_g_render_sky_material import QSSGRenderSkyMaterial
   from ._q_s_s_g_render_sky_material_manager import QSSGRenderSkyMaterialManager
   from ._q_s_s_g_renderer_private import QSSGRendererPrivate
+  from ._q_s_s_g_shader_define import QSSGShaderDefineList
   from ._q_s_s_g_renderable_object_handle import QSSGRenderableObjectList
   from . import QSSGRenderGraphObjectUtils
   from . import QSSGRenderResult
@@ -636,6 +638,7 @@ else:
       'QSSGRenderSkyMaterial': '_q_s_s_g_render_sky_material',
       'QSSGRenderSkyMaterialManager': '_q_s_s_g_render_sky_material_manager',
       'QSSGRendererPrivate': '_q_s_s_g_renderer_private',
+      'QSSGShaderDefineList': '_q_s_s_g_shader_define',
       'QSSGRenderableObjectList': '_q_s_s_g_renderable_object_handle',
   }
   #  The namespaces of the part, each a package of its own.

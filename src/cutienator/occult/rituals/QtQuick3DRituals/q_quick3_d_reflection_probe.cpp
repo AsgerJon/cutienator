@@ -654,3 +654,233 @@ void ritual_own_ZN23QQuick3DReflectionProbe10itemChangeEN14QQuick3DObject10ItemC
       a0,
       *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member DirtyFlags QQuick3DReflectionProbe::m_dirtyFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuick3DReflectionProbe12m_dirtyFlags(
+    QQuick3DReflectionProbe *self) {
+  return static_cast<int>(self->m_dirtyFlags.toInt());
+}
+
+//  writes the data member DirtyFlags QQuick3DReflectionProbe::m_dirtyFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DReflectionProbe12m_dirtyFlags(
+    QQuick3DReflectionProbe *self,
+    int value) {
+  self->m_dirtyFlags = QFlags<QQuick3DReflectionProbe::DirtyFlag>::fromInt(value);
+}
+
+//  reads the data member ReflectionQuality
+//      QQuick3DReflectionProbe::m_quality
+extern "C" Q_DECL_EXPORT
+QQuick3DReflectionProbe::ReflectionQuality ritual_get_23QQuick3DReflectionProbe9m_quality(
+    QQuick3DReflectionProbe *self) {
+  return self->m_quality;
+}
+
+//  writes the data member ReflectionQuality
+//      QQuick3DReflectionProbe::m_quality
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DReflectionProbe9m_quality(
+    QQuick3DReflectionProbe *self,
+    QQuick3DReflectionProbe::ReflectionQuality value) {
+  self->m_quality = value;
+}
+
+//  reads the data member QColor QQuick3DReflectionProbe::m_clearColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_23QQuick3DReflectionProbe12m_clearColor(
+    QQuick3DReflectionProbe *self) {
+  return &self->m_clearColor;
+}
+
+//  writes the data member QColor QQuick3DReflectionProbe::m_clearColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DReflectionProbe12m_clearColor(
+    QQuick3DReflectionProbe *self,
+    const QColor *value) {
+  self->m_clearColor = *value;
+}
+
+//  reads the data member ReflectionRefreshMode
+//      QQuick3DReflectionProbe::m_refreshMode
+extern "C" Q_DECL_EXPORT
+QQuick3DReflectionProbe::ReflectionRefreshMode ritual_get_23QQuick3DReflectionProbe13m_refreshMode(
+    QQuick3DReflectionProbe *self) {
+  return self->m_refreshMode;
+}
+
+//  writes the data member ReflectionRefreshMode
+//      QQuick3DReflectionProbe::m_refreshMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DReflectionProbe13m_refreshMode(
+    QQuick3DReflectionProbe *self,
+    QQuick3DReflectionProbe::ReflectionRefreshMode value) {
+  self->m_refreshMode = value;
+}
+
+//  reads the data member bool QQuick3DReflectionProbe::m_parallaxCorrection
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuick3DReflectionProbe20m_parallaxCorrection(
+    QQuick3DReflectionProbe *self) {
+  return self->m_parallaxCorrection;
+}
+
+//  writes the data member bool QQuick3DReflectionProbe::m_parallaxCorrection
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DReflectionProbe20m_parallaxCorrection(
+    QQuick3DReflectionProbe *self,
+    bool value) {
+  self->m_parallaxCorrection = value;
+}
+
+//  reads the data member QVector3D QQuick3DReflectionProbe::m_boxSize
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QQuick3DReflectionProbe9m_boxSize(
+    QQuick3DReflectionProbe *self) {
+  return &self->m_boxSize;
+}
+
+//  writes the data member QVector3D QQuick3DReflectionProbe::m_boxSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DReflectionProbe9m_boxSize(
+    QQuick3DReflectionProbe *self,
+    const QVector3D *value) {
+  self->m_boxSize = *value;
+}
+
+//  reads the data member ReflectionTimeSlicing
+//      QQuick3DReflectionProbe::m_timeSlicing
+extern "C" Q_DECL_EXPORT
+QQuick3DReflectionProbe::ReflectionTimeSlicing ritual_get_23QQuick3DReflectionProbe13m_timeSlicing(
+    QQuick3DReflectionProbe *self) {
+  return self->m_timeSlicing;
+}
+
+//  writes the data member ReflectionTimeSlicing
+//      QQuick3DReflectionProbe::m_timeSlicing
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DReflectionProbe13m_timeSlicing(
+    QQuick3DReflectionProbe *self,
+    QQuick3DReflectionProbe::ReflectionTimeSlicing value) {
+  self->m_timeSlicing = value;
+}
+
+//  reads the data member bool QQuick3DReflectionProbe::m_debugView
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuick3DReflectionProbe11m_debugView(
+    QQuick3DReflectionProbe *self) {
+  return self->m_debugView;
+}
+
+//  writes the data member bool QQuick3DReflectionProbe::m_debugView
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DReflectionProbe11m_debugView(
+    QQuick3DReflectionProbe *self,
+    bool value) {
+  self->m_debugView = value;
+}
+
+//  reads the data member QQuick3DGeometry *
+//      QQuick3DReflectionProbe::m_debugViewGeometry
+extern "C" Q_DECL_EXPORT
+QQuick3DGeometry *ritual_get_23QQuick3DReflectionProbe19m_debugViewGeometry(
+    QQuick3DReflectionProbe *self) {
+  return self->m_debugViewGeometry;
+}
+
+//  writes the data member QQuick3DGeometry *
+//      QQuick3DReflectionProbe::m_debugViewGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DReflectionProbe19m_debugViewGeometry(
+    QQuick3DReflectionProbe *self,
+    QQuick3DGeometry *value) {
+  self->m_debugViewGeometry = value;
+}
+
+//  reads the data member QQuick3DModel *
+//      QQuick3DReflectionProbe::m_debugViewModel
+extern "C" Q_DECL_EXPORT
+QQuick3DModel *ritual_get_23QQuick3DReflectionProbe16m_debugViewModel(
+    QQuick3DReflectionProbe *self) {
+  return self->m_debugViewModel;
+}
+
+//  writes the data member QQuick3DModel *
+//      QQuick3DReflectionProbe::m_debugViewModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DReflectionProbe16m_debugViewModel(
+    QQuick3DReflectionProbe *self,
+    QQuick3DModel *value) {
+  self->m_debugViewModel = value;
+}
+
+//  reads the data member QQuick3DDefaultMaterial *
+//      QQuick3DReflectionProbe::m_debugViewMaterial
+extern "C" Q_DECL_EXPORT
+QQuick3DDefaultMaterial *ritual_get_23QQuick3DReflectionProbe19m_debugViewMaterial(
+    QQuick3DReflectionProbe *self) {
+  return self->m_debugViewMaterial;
+}
+
+//  writes the data member QQuick3DDefaultMaterial *
+//      QQuick3DReflectionProbe::m_debugViewMaterial
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DReflectionProbe19m_debugViewMaterial(
+    QQuick3DReflectionProbe *self,
+    QQuick3DDefaultMaterial *value) {
+  self->m_debugViewMaterial = value;
+}
+
+//  reads the data member QVector3D QQuick3DReflectionProbe::m_boxOffset
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_23QQuick3DReflectionProbe11m_boxOffset(
+    QQuick3DReflectionProbe *self) {
+  return &self->m_boxOffset;
+}
+
+//  writes the data member QVector3D QQuick3DReflectionProbe::m_boxOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DReflectionProbe11m_boxOffset(
+    QQuick3DReflectionProbe *self,
+    const QVector3D *value) {
+  self->m_boxOffset = *value;
+}
+
+//  reads the data member QQuick3DViewport *
+//      QQuick3DReflectionProbe::m_sceneView
+extern "C" Q_DECL_EXPORT
+QQuick3DViewport *ritual_get_23QQuick3DReflectionProbe11m_sceneView(
+    QQuick3DReflectionProbe *self) {
+  return self->m_sceneView;
+}
+
+//  writes the data member QQuick3DViewport *
+//      QQuick3DReflectionProbe::m_sceneView
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DReflectionProbe11m_sceneView(
+    QQuick3DReflectionProbe *self,
+    QQuick3DViewport *value) {
+  self->m_sceneView = value;
+}
+
+//  reads the data member QQuick3DCubeMapTexture *
+//      QQuick3DReflectionProbe::m_texture
+extern "C" Q_DECL_EXPORT
+QQuick3DCubeMapTexture *ritual_get_23QQuick3DReflectionProbe9m_texture(
+    QQuick3DReflectionProbe *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QQuick3DCubeMapTexture *
+//      QQuick3DReflectionProbe::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DReflectionProbe9m_texture(
+    QQuick3DReflectionProbe *self,
+    QQuick3DCubeMapTexture *value) {
+  self->m_texture = value;
+}

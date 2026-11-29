@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -39,7 +41,8 @@ class RuntimeCodegen(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QV4::RuntimeCodegen that has a ritual and that
   Python can call so far, 2 names in all: 'throwSyntaxError',
   'throwReferenceError'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QV4::RuntimeCodegen that Python can
+  read are attributes, 1 in all: 'engine'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -79,6 +82,12 @@ class RuntimeCodegen(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::RuntimeCodegen, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  engine = Field()
 
   #  Virtual Variables
 
@@ -86,9 +95,33 @@ class RuntimeCodegen(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @engine.GET
+  def _getEngine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QV4::RuntimeCodegen::engine'.
+    """
+    #  reads the data member ExecutionEngine * QV4::RuntimeCodegen::engine
+    address = self.uglySide.call('ritual_get_3QV414RuntimeCodegen6engine')
+    return QV4.ExecutionEngine._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engine.SET
+  def _setEngine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QV4::RuntimeCodegen::engine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member ExecutionEngine * QV4::RuntimeCodegen::engine
+    self.uglySide.call(
+        'ritual_set_3QV414RuntimeCodegen6engine', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

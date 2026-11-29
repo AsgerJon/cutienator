@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtCore import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -37,8 +40,8 @@ class QQuickFolderDialogImplAttachedPrivate(QObjectPrivate):
 
   Every function of Qt's QQuickFolderDialogImplAttachedPrivate that has a
   ritual and that Python can call so far, 2 names in all: 'q_func',
-  'folderDialogListViewCurrentIndexChanged'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'folderDialogListViewCurrentIndexChanged'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +103,23 @@ class QQuickFolderDialogImplAttachedPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQuickFolderDialogImplAttachedPrivate::
+    QQuickFolderDialogImplAttachedPrivate()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickfolderdialogimplattachedprivate.html
+    """
+    #  QQuickFolderDialogImplAttachedPrivate::
+    #      QQuickFolderDialogImplAttachedPrivate()
+    self._noteCreation(
+        QQuickFolderDialogImplAttachedPrivate, lambda: Rituals.call(
+            'ritual_ZN37QQuickFolderDialogImplAttachedPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

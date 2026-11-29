@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import Qt
 from . import QWidgetPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -30,6 +33,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPoint = WAIT['QPoint']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSplitterHandlePrivate(QWidgetPrivate):
@@ -45,7 +52,10 @@ class QSplitterHandlePrivate(QWidgetPrivate):
 
   Every function of Qt's QSplitterHandlePrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'pick'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSplitterHandlePrivate that Python can read are attributes, 6 in all: 's',
+  'orient', 'mouseOffset', 'opaq', 'hover', 'pressed'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +99,77 @@ class QSplitterHandlePrivate(QWidgetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSplitterHandlePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  s = Field()
+  orient = Field()
+  mouseOffset = Field()
+  opaq = Field()
+  hover = Field()
+  pressed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @s.GET
+  def _getS(self) -> Optional[QSplitter]:
+    """
+    Reads Qt's data member 'QSplitter * QSplitterHandlePrivate::s'.
+    """
+    #  reads the data member QSplitter * QSplitterHandlePrivate::s
+    address = self.uglySide.call('ritual_get_22QSplitterHandlePrivate1s')
+    from . import QSplitter
+    return QSplitter._cuteAt(address)
+
+  @orient.GET
+  def _getOrient(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation QSplitterHandlePrivate::orient'.
+    """
+    #  reads the data member Qt::Orientation QSplitterHandlePrivate::orient
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_22QSplitterHandlePrivate6orient',
+    ))
+
+  @mouseOffset.GET
+  def _getMouseOffset(self) -> int:
+    """
+    Reads Qt's data member 'int QSplitterHandlePrivate::mouseOffset'.
+    """
+    #  reads the data member int QSplitterHandlePrivate::mouseOffset
+    return self.uglySide.call(
+        'ritual_get_22QSplitterHandlePrivate11mouseOffset',
+    )
+
+  @opaq.GET
+  def _getOpaq(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSplitterHandlePrivate::opaq'.
+    """
+    #  reads the data member bool QSplitterHandlePrivate::opaq
+    return self.uglySide.call('ritual_get_22QSplitterHandlePrivate4opaq')
+
+  @hover.GET
+  def _getHover(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSplitterHandlePrivate::hover'.
+    """
+    #  reads the data member bool QSplitterHandlePrivate::hover
+    return self.uglySide.call('ritual_get_22QSplitterHandlePrivate5hover')
+
+  @pressed.GET
+  def _getPressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSplitterHandlePrivate::pressed'.
+    """
+    #  reads the data member bool QSplitterHandlePrivate::pressed
+    return self.uglySide.call('ritual_get_22QSplitterHandlePrivate7pressed')
 
   @overload(QPoint)
   def pick(self, pos: QPoint) -> int:
@@ -119,6 +194,79 @@ class QSplitterHandlePrivate(QWidgetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @s.SET
+  def _setS(self, value: QSplitter) -> None:
+    """
+    Writes Qt's data member 'QSplitter * QSplitterHandlePrivate::s'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSplitter
+    if not isinstance(value, (QSplitter, NoneType)):
+      raise TypeException('s', value, QSplitter, NoneType)
+    #  writes the data member QSplitter * QSplitterHandlePrivate::s
+    self.uglySide.call(
+        'ritual_set_22QSplitterHandlePrivate1s', self._addressOf(value),
+    )
+
+  @orient.SET
+  def _setOrient(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation QSplitterHandlePrivate::orient'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('orient', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation QSplitterHandlePrivate::orient
+    self.uglySide.call(
+        'ritual_set_22QSplitterHandlePrivate6orient', value.value,
+    )
+
+  @mouseOffset.SET
+  def _setMouseOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSplitterHandlePrivate::mouseOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mouseOffset', value, int)
+    #  writes the data member int QSplitterHandlePrivate::mouseOffset
+    self.uglySide.call(
+        'ritual_set_22QSplitterHandlePrivate11mouseOffset', value,
+    )
+
+  @opaq.SET
+  def _setOpaq(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSplitterHandlePrivate::opaq'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('opaq', value, bool)
+    #  writes the data member bool QSplitterHandlePrivate::opaq
+    self.uglySide.call('ritual_set_22QSplitterHandlePrivate4opaq', value)
+
+  @hover.SET
+  def _setHover(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSplitterHandlePrivate::hover'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hover', value, bool)
+    #  writes the data member bool QSplitterHandlePrivate::hover
+    self.uglySide.call('ritual_set_22QSplitterHandlePrivate5hover', value)
+
+  @pressed.SET
+  def _setPressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSplitterHandlePrivate::pressed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pressed', value, bool)
+    #  writes the data member bool QSplitterHandlePrivate::pressed
+    self.uglySide.call('ritual_set_22QSplitterHandlePrivate7pressed', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -89,3 +89,15 @@ void ritual_own_ZN18qdesigner_internal14CssHighlighter14highlightBlockERK7QStrin
   static_cast<Ownqdesigner_internal_CssHighlighter *>(self)->Ownqdesigner_internal_CssHighlighter::highlightBlock(
       *a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const CssHighlightColors
+//      qdesigner_internal::CssHighlighter::m_colors
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::CssHighlightColors *ritual_get_18qdesigner_internal14CssHighlighter8m_colors(
+    qdesigner_internal::CssHighlighter *self) {
+  return new qdesigner_internal::CssHighlightColors(self->m_colors);
+}

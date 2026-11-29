@@ -5,6 +5,8 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN18QEventPointDerivedD1Ev": ["nothing", "address"]
+    "ritual_ZN18QEventPointDerivedD1Ev": ["nothing", "address"],
+    "ritual_ZN18QEventPointDerivedC1Ev": ["address"],
+    "ritual_ZN18QEventPointDerivedC1ERKS_": ["address", "address"]
   }
 }

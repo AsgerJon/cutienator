@@ -68,6 +68,48 @@
     ],
     "ritual_ZN6QQmlJS3AST20UiPropertyAttributes23compareLocationsByBeginILb0EEEbRKPKNS_14SourceLocationES7_": [
       "bool", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST20UiPropertyAttributes14m_defaultToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST20UiPropertyAttributes14m_defaultToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST20UiPropertyAttributes15m_readonlyToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST20UiPropertyAttributes15m_readonlyToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST20UiPropertyAttributes15m_requiredToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST20UiPropertyAttributes15m_requiredToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST20UiPropertyAttributes12m_finalToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST20UiPropertyAttributes12m_finalToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST20UiPropertyAttributes14m_virtualToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST20UiPropertyAttributes14m_virtualToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST20UiPropertyAttributes15m_overrideToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST20UiPropertyAttributes15m_overrideToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST20UiPropertyAttributes15m_propertyToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST20UiPropertyAttributes15m_propertyToken": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class QQuickShapeLinearGradientRhiShader(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickShapeLinearGradientRhiShader that has a ritual
   and that Python can call so far, 1 name in all: 'updateUniformData'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickShapeLinearGradientRhiShader that Python can read are attributes, 3
+  in all: 'm_fillTransform', 'm_gradA', 'm_gradB'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +99,14 @@ class QQuickShapeLinearGradientRhiShader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeLinearGradientRhiShader, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_fillTransform = Field()
+  m_gradA = Field()
+  m_gradB = Field()
 
   #  Virtual Variables
 
@@ -101,9 +114,111 @@ class QQuickShapeLinearGradientRhiShader(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_fillTransform.GET
+  def _getM_fillTransform(self) -> QSGTransform:
+    """
+    Reads Qt's data member 'QSGTransform
+    QQuickShapeLinearGradientRhiShader::m_fillTransform' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickShapeLinearGradientRhiShader. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSGTransform
+    #      QQuickShapeLinearGradientRhiShader::m_fillTransform
+    address = self.uglySide.call(
+        'ritual_get_34QQuickShapeLinearGradientRhiShader15m_fillTransform',
+    )
+    from ..QtQuick import QSGTransform
+    return QSGTransform._cuteInside(address, self)
+
+  @m_gradA.GET
+  def _getM_gradA(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D
+    QQuickShapeLinearGradientRhiShader::m_gradA' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickShapeLinearGradientRhiShader. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector2D
+    #      QQuickShapeLinearGradientRhiShader::m_gradA
+    address = self.uglySide.call(
+        'ritual_get_34QQuickShapeLinearGradientRhiShader7m_gradA',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @m_gradB.GET
+  def _getM_gradB(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D
+    QQuickShapeLinearGradientRhiShader::m_gradB' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickShapeLinearGradientRhiShader. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector2D
+    #      QQuickShapeLinearGradientRhiShader::m_gradB
+    address = self.uglySide.call(
+        'ritual_get_34QQuickShapeLinearGradientRhiShader7m_gradB',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fillTransform.SET
+  def _setM_fillTransform(self, value: QSGTransform) -> None:
+    """
+    Writes Qt's data member 'QSGTransform
+    QQuickShapeLinearGradientRhiShader::m_fillTransform'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGTransform
+    if not isinstance(value, QSGTransform):
+      raise TypeException('m_fillTransform', value, QSGTransform)
+    #  writes the data member QSGTransform
+    #      QQuickShapeLinearGradientRhiShader::m_fillTransform
+    self.uglySide.call(
+        'ritual_set_34QQuickShapeLinearGradientRhiShader15m_fillTransform',
+        self._valueOf(value),
+    )
+
+  @m_gradA.SET
+  def _setM_gradA(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D
+    QQuickShapeLinearGradientRhiShader::m_gradA'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_gradA', value, QVector2D)
+    #  writes the data member QVector2D
+    #      QQuickShapeLinearGradientRhiShader::m_gradA
+    self.uglySide.call(
+        'ritual_set_34QQuickShapeLinearGradientRhiShader7m_gradA',
+        self._valueOf(value),
+    )
+
+  @m_gradB.SET
+  def _setM_gradB(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D
+    QQuickShapeLinearGradientRhiShader::m_gradB'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_gradB', value, QVector2D)
+    #  writes the data member QVector2D
+    #      QQuickShapeLinearGradientRhiShader::m_gradB
+    self.uglySide.call(
+        'ritual_set_34QQuickShapeLinearGradientRhiShader7m_gradB',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

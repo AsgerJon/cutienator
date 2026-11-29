@@ -49,6 +49,25 @@
     ],
     "ritual_own_ZN21QQuickPopupPositioner16itemChildRemovedEP10QQuickItemS1_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN21QQuickPopupPositionerC1ERKS_": ["address", "address"],
+    "ritual_get_21QQuickPopupPositioner13m_positioning": ["bool", "address"],
+    "ritual_set_21QQuickPopupPositioner13m_positioning": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickPopupPositioner12m_parentItem": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickPopupPositioner12m_parentItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickPopupPositioner7m_popup": ["address", "address"],
+    "ritual_set_21QQuickPopupPositioner7m_popup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickPopupPositioner12m_popupScale": ["double", "address"],
+    "ritual_set_21QQuickPopupPositioner12m_popupScale": [
+      "nothing", "address", "double"
     ]
   }
 }

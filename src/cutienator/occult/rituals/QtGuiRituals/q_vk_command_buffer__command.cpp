@@ -22,3 +22,40 @@ void ritual_ZN16QVkCommandBuffer7CommandD1Ev(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  QVkCommandBuffer::Command::Command()
+extern "C" Q_DECL_EXPORT
+QVkCommandBuffer::Command *ritual_ZN16QVkCommandBuffer7CommandC1Ev() {
+  return new QVkCommandBuffer::Command();
+}
+
+//  QVkCommandBuffer::Command::Command(const QVkCommandBuffer::Command
+//      &other)
+extern "C" Q_DECL_EXPORT
+QVkCommandBuffer::Command *ritual_ZN16QVkCommandBuffer7CommandC1ERKS0_(
+    const QVkCommandBuffer::Command *other) {
+  return new QVkCommandBuffer::Command(*other);
+}
+
+//  reads the data member Cmd QVkCommandBuffer::Command::cmd
+extern "C" Q_DECL_EXPORT
+QVkCommandBuffer::Command::Cmd ritual_get_16QVkCommandBuffer7Command3cmd(
+    QVkCommandBuffer::Command *self) {
+  return self->cmd;
+}
+
+//  writes the data member Cmd QVkCommandBuffer::Command::cmd
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer7Command3cmd(
+    QVkCommandBuffer::Command *self,
+    QVkCommandBuffer::Command::Cmd value) {
+  self->cmd = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

@@ -97,3 +97,78 @@ void ritual_ZN16QLayoutStyleInfoD1Ev(QLayoutStyleInfo *self) {
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtWidgets/qstyleoption.h>
+
+//  QLayoutStyleInfo::QLayoutStyleInfo(const QLayoutStyleInfo &other)
+extern "C" Q_DECL_EXPORT
+QLayoutStyleInfo *ritual_ZN16QLayoutStyleInfoC1ERKS_(
+    const QLayoutStyleInfo *other) {
+  return new QLayoutStyleInfo(*other);
+}
+
+//  reads the data member bool QLayoutStyleInfo::m_valid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QLayoutStyleInfo7m_valid(QLayoutStyleInfo *self) {
+  return self->m_valid;
+}
+
+//  writes the data member bool QLayoutStyleInfo::m_valid
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLayoutStyleInfo7m_valid(
+    QLayoutStyleInfo *self,
+    bool value) {
+  self->m_valid = value;
+}
+
+//  reads the data member QStyle * QLayoutStyleInfo::m_style
+extern "C" Q_DECL_EXPORT
+QStyle *ritual_get_16QLayoutStyleInfo7m_style(QLayoutStyleInfo *self) {
+  return self->m_style;
+}
+
+//  writes the data member QStyle * QLayoutStyleInfo::m_style
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLayoutStyleInfo7m_style(
+    QLayoutStyleInfo *self,
+    QStyle *value) {
+  self->m_style = value;
+}
+
+//  reads the data member QWidget * QLayoutStyleInfo::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_16QLayoutStyleInfo8m_widget(QLayoutStyleInfo *self) {
+  return self->m_widget;
+}
+
+//  writes the data member QWidget * QLayoutStyleInfo::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLayoutStyleInfo8m_widget(
+    QLayoutStyleInfo *self,
+    QWidget *value) {
+  self->m_widget = value;
+}
+
+//  reads the data member QStyleOption QLayoutStyleInfo::m_styleOption
+extern "C" Q_DECL_EXPORT
+QStyleOption *ritual_get_16QLayoutStyleInfo13m_styleOption(
+    QLayoutStyleInfo *self) {
+  return &self->m_styleOption;
+}
+
+//  writes the data member QStyleOption QLayoutStyleInfo::m_styleOption
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLayoutStyleInfo13m_styleOption(
+    QLayoutStyleInfo *self,
+    const QStyleOption *value) {
+  self->m_styleOption = *value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

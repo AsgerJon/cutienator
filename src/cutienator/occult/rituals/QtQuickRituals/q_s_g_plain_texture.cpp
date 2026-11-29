@@ -578,3 +578,200 @@ void ritual_own_ZN15QSGPlainTexture23commitTextureOperationsEP4QRhiP23QRhiResour
     QRhiResourceUpdateBatch *resourceUpdates) {
   self->QSGPlainTexture::commitTextureOperations(rhi, resourceUpdates);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QImage QSGPlainTexture::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_15QSGPlainTexture7m_image(QSGPlainTexture *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage QSGPlainTexture::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGPlainTexture7m_image(
+    QSGPlainTexture *self,
+    const QImage *value) {
+  self->m_image = *value;
+}
+
+//  reads the data member QSize QSGPlainTexture::m_texture_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_15QSGPlainTexture14m_texture_size(QSGPlainTexture *self) {
+  return &self->m_texture_size;
+}
+
+//  writes the data member QSize QSGPlainTexture::m_texture_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGPlainTexture14m_texture_size(
+    QSGPlainTexture *self,
+    const QSize *value) {
+  self->m_texture_size = *value;
+}
+
+//  reads the data member QRectF QSGPlainTexture::m_texture_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_15QSGPlainTexture14m_texture_rect(QSGPlainTexture *self) {
+  return &self->m_texture_rect;
+}
+
+//  writes the data member QRectF QSGPlainTexture::m_texture_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGPlainTexture14m_texture_rect(
+    QSGPlainTexture *self,
+    const QRectF *value) {
+  self->m_texture_rect = *value;
+}
+
+//  reads the data member QRhiTexture * QSGPlainTexture::m_texture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_15QSGPlainTexture9m_texture(QSGPlainTexture *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QRhiTexture * QSGPlainTexture::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGPlainTexture9m_texture(
+    QSGPlainTexture *self,
+    QRhiTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member uint QSGPlainTexture::m_has_alpha
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSGPlainTexture11m_has_alpha(QSGPlainTexture *self) {
+  return self->m_has_alpha;
+}
+
+//  writes the data member uint QSGPlainTexture::m_has_alpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGPlainTexture11m_has_alpha(
+    QSGPlainTexture *self,
+    uint value) {
+  self->m_has_alpha = value;
+}
+
+//  reads the data member uint QSGPlainTexture::m_dirty_texture
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSGPlainTexture15m_dirty_texture(QSGPlainTexture *self) {
+  return self->m_dirty_texture;
+}
+
+//  writes the data member uint QSGPlainTexture::m_dirty_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGPlainTexture15m_dirty_texture(
+    QSGPlainTexture *self,
+    uint value) {
+  self->m_dirty_texture = value;
+}
+
+//  reads the data member uint QSGPlainTexture::m_dirty_bind_options
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSGPlainTexture20m_dirty_bind_options(
+    QSGPlainTexture *self) {
+  return self->m_dirty_bind_options;
+}
+
+//  writes the data member uint QSGPlainTexture::m_dirty_bind_options
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGPlainTexture20m_dirty_bind_options(
+    QSGPlainTexture *self,
+    uint value) {
+  self->m_dirty_bind_options = value;
+}
+
+//  reads the data member uint QSGPlainTexture::m_owns_texture
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSGPlainTexture14m_owns_texture(QSGPlainTexture *self) {
+  return self->m_owns_texture;
+}
+
+//  writes the data member uint QSGPlainTexture::m_owns_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGPlainTexture14m_owns_texture(
+    QSGPlainTexture *self,
+    uint value) {
+  self->m_owns_texture = value;
+}
+
+//  reads the data member uint QSGPlainTexture::m_mipmaps_generated
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSGPlainTexture19m_mipmaps_generated(
+    QSGPlainTexture *self) {
+  return self->m_mipmaps_generated;
+}
+
+//  writes the data member uint QSGPlainTexture::m_mipmaps_generated
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGPlainTexture19m_mipmaps_generated(
+    QSGPlainTexture *self,
+    uint value) {
+  self->m_mipmaps_generated = value;
+}
+
+//  reads the data member uint QSGPlainTexture::m_retain_image
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSGPlainTexture14m_retain_image(QSGPlainTexture *self) {
+  return self->m_retain_image;
+}
+
+//  writes the data member uint QSGPlainTexture::m_retain_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGPlainTexture14m_retain_image(
+    QSGPlainTexture *self,
+    uint value) {
+  self->m_retain_image = value;
+}
+
+//  reads the data member uint QSGPlainTexture::m_mipmap_warned
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QSGPlainTexture15m_mipmap_warned(QSGPlainTexture *self) {
+  return self->m_mipmap_warned;
+}
+
+//  writes the data member uint QSGPlainTexture::m_mipmap_warned
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGPlainTexture15m_mipmap_warned(
+    QSGPlainTexture *self,
+    uint value) {
+  self->m_mipmap_warned = value;
+}
+
+//  QList<QSGPlainTexture *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSGPlainTexture *> *ritual_list_make_QSGPlainTexture_ptr() {
+  return new QList<QSGPlainTexture *>();
+}
+
+//  void QList<QSGPlainTexture *>::append(const QSGPlainTexture * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSGPlainTexture_ptr(
+    QList<QSGPlainTexture *> *self,
+    QSGPlainTexture *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSGPlainTexture *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSGPlainTexture_ptr(
+    const QList<QSGPlainTexture *> *self) {
+  return self->size();
+}
+
+//  const QSGPlainTexture * &QList<QSGPlainTexture *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSGPlainTexture *ritual_list_at_QSGPlainTexture_ptr(
+    const QList<QSGPlainTexture *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSGPlainTexture *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSGPlainTexture_ptr(QList<QSGPlainTexture *> *self) {
+  delete self;
+}

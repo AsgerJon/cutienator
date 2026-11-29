@@ -13,6 +13,14 @@
     ],
     "ritual_ZN16QSvgPatternPaint11patternNodeEv": ["address", "address"],
     "ritual_take_QSvgPatternPaint": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK16QSvgPatternPaint4typeEv": ["signed char", "address"]
+    "ritual_own_ZNK16QSvgPatternPaint4typeEv": ["signed char", "address"],
+    "ritual_get_16QSvgPatternPaint9m_pattern": ["address", "address"],
+    "ritual_set_16QSvgPatternPaint9m_pattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSvgPatternPaint13m_parentBound": ["address", "address"],
+    "ritual_set_16QSvgPatternPaint13m_parentBound": [
+      "nothing", "address", "address"
+    ]
   }
 }

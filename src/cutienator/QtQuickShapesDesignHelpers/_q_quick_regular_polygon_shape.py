@@ -18,11 +18,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuickShapes import QQuickShapePath
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QQuickRegularPolygonShapePrivate
@@ -49,18 +50,18 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickRegularPolygonShape that has a ritual and that
-  Python can call so far, 39 names in all: 'metaObject', 'tr', 'dashOffset',
+  Python can call so far, 41 names in all: 'metaObject', 'tr', 'dashOffset',
   'setDashOffset', 'cornerRadius', 'setCornerRadius', 'sideCount',
   'setSideCount', 'strokeWidth', 'setStrokeWidth', 'fillColor',
   'setFillColor', 'strokeColor', 'setStrokeColor', 'capStyle', 'setCapStyle',
   'joinStyle', 'setJoinStyle', 'strokeStyle', 'setStrokeStyle',
-  'fillGradient', 'setFillGradient', 'resetFillGradient', 'fillItem',
-  'setFillItem', 'cornerRadiusChanged', 'sideCountChanged',
-  'strokeColorChanged', 'strokeWidthChanged', 'fillColorChanged',
-  'joinStyleChanged', 'capStyleChanged', 'strokeStyleChanged',
-  'dashOffsetChanged', 'dashPatternChanged', 'fillGradientChanged',
-  'fillItemChanged', 'itemChange', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'dashPattern', 'setDashPattern', 'fillGradient', 'setFillGradient',
+  'resetFillGradient', 'fillItem', 'setFillItem', 'cornerRadiusChanged',
+  'sideCountChanged', 'strokeColorChanged', 'strokeWidthChanged',
+  'fillColorChanged', 'joinStyleChanged', 'capStyleChanged',
+  'strokeStyleChanged', 'dashOffsetChanged', 'dashPatternChanged',
+  'fillGradientChanged', 'fillItemChanged', 'itemChange', 'd_func'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +72,6 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickRegularPolygonShape::~QQuickRegularPolygonShape()': the
     destructor: Python never removes a C++ QQuickRegularPolygonShape.
-  - Qt's 'QList<qreal> QQuickRegularPolygonShape::dashPattern() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'void QQuickRegularPolygonShape::setDashPattern(const QList<qreal>
-    &array)': names 'QList<qreal>', which has no cute class yet.
   - Qt's 'const QQuickRegularPolygonShapePrivate
     *QQuickRegularPolygonShape::d_func() const': takes in Python what
     'QQuickRegularPolygonShapePrivate *QQuickRegularPolygonShape::d_func()'
@@ -99,9 +96,6 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickRegularPolygonShape. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickRegularPolygonShape that has no cute function
-    yet, 'dashPattern', 'setDashPattern', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,6 +352,25 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK25QQuickRegularPolygonShape11strokeStyleEv',
     ))
 
+  def dashPattern(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> QQuickRegularPolygonShape::dashPattern() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickregularpolygonshape.html#dashPattern
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> QQuickRegularPolygonShape::dashPattern() const
+    address = self.uglySide.call(
+        'ritual_ZNK25QQuickRegularPolygonShape11dashPatternEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   def fillGradient(self) -> Optional[QQuickShapeGradient]:
     """
     Calls Qt's 'QQuickShapeGradient
@@ -594,6 +607,30 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
         'ritual_ZN25QQuickRegularPolygonShape14setStrokeStyleEN15QQuickShap'
         'ePath11StrokeStyleE',
         style.value,
+    )
+
+  @overload(QList[float])
+  def setDashPattern(self, array: QList[float]) -> None:
+    """
+    Calls Qt's 'void QQuickRegularPolygonShape::setDashPattern(const
+    QList<qreal> &array)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickregularpolygonshape.html#setDashPattern
+
+    Parameters
+    ----------
+
+    array : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQuickRegularPolygonShape::setDashPattern(const QList<qreal>
+    #      &array)
+    self.uglySide.call(
+        'ritual_ZN25QQuickRegularPolygonShape14setDashPatternERK5QListIdE',
+        self._valueOf(array),
     )
 
   @overload(QQuickShapeGradient)
@@ -917,26 +954,3 @@ class QQuickRegularPolygonShape(CuteMixin, metaclass=MetaCute):
     )
     from . import QQuickRegularPolygonShapePrivate
     return QQuickRegularPolygonShapePrivate._cuteAt(address)
-
-  @staticmethod
-  def dashPattern(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> QQuickRegularPolygonShape::dashPattern() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickRegularPolygonShape.dashPattern' has no cute function yet. "
-        "Qt's 'QList<qreal> QQuickRegularPolygonShape::dashPattern() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setDashPattern(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickRegularPolygonShape::setDashPattern(const QList<qreal>
-    &array)': names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickRegularPolygonShape.setDashPattern' has no cute function "
-        "yet. Qt's 'void QQuickRegularPolygonShape::setDashPattern(const "
-        "QList<qreal> &array)': names 'QList<qreal>', which has no cute "
-        "class yet.")

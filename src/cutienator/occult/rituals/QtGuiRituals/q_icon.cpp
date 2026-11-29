@@ -383,3 +383,19 @@ extern "C" Q_DECL_EXPORT
 QIcon::DataPtr *ritual_ZN5QIcon8data_ptrEv(QIcon *self) {
   return &(self->data_ptr());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QIconPrivate * QIcon::d
+extern "C" Q_DECL_EXPORT
+QIconPrivate *ritual_get_5QIcon1d(QIcon *self) {
+  return self->d;
+}
+
+//  writes the data member QIconPrivate * QIcon::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QIcon1d(QIcon *self, QIconPrivate *value) {
+  self->d = value;
+}

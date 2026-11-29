@@ -709,3 +709,276 @@ void ritual_own_ZN24QWaylandQuickItemPrivate5lowerEv(
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick) && __has_include(<wayland-server-core.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+#include <QtCore/qobjectdefs.h>
+#include <QtGui/qmatrix4x4.h>
+#include <QtCore/qlist.h>
+
+//  QWaylandQuickItemPrivate::QWaylandQuickItemPrivate()
+extern "C" Q_DECL_EXPORT
+QWaylandQuickItemPrivate *ritual_ZN24QWaylandQuickItemPrivateC1Ev() {
+  return new CuteQWaylandQuickItemPrivate();
+}
+
+//  reads the data member QWaylandSurfaceTextureProvider *
+//      QWaylandQuickItemPrivate::provider
+extern "C" Q_DECL_EXPORT
+QWaylandSurfaceTextureProvider *ritual_get_24QWaylandQuickItemPrivate8provider(
+    QWaylandQuickItemPrivate *self) {
+  return self->provider;
+}
+
+//  writes the data member QWaylandSurfaceTextureProvider *
+//      QWaylandQuickItemPrivate::provider
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate8provider(
+    QWaylandQuickItemPrivate *self,
+    QWaylandSurfaceTextureProvider *value) {
+  self->provider = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QWaylandQuickItemPrivate::texProviderConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_24QWaylandQuickItemPrivate21texProviderConnection(
+    QWaylandQuickItemPrivate *self) {
+  return &self->texProviderConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QWaylandQuickItemPrivate::texProviderConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate21texProviderConnection(
+    QWaylandQuickItemPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->texProviderConnection = *value;
+}
+
+//  reads the data member bool QWaylandQuickItemPrivate::paintEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QWaylandQuickItemPrivate12paintEnabled(
+    QWaylandQuickItemPrivate *self) {
+  return self->paintEnabled;
+}
+
+//  writes the data member bool QWaylandQuickItemPrivate::paintEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate12paintEnabled(
+    QWaylandQuickItemPrivate *self,
+    bool value) {
+  self->paintEnabled = value;
+}
+
+//  reads the data member bool QWaylandQuickItemPrivate::touchEventsEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QWaylandQuickItemPrivate18touchEventsEnabled(
+    QWaylandQuickItemPrivate *self) {
+  return self->touchEventsEnabled;
+}
+
+//  writes the data member bool QWaylandQuickItemPrivate::touchEventsEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate18touchEventsEnabled(
+    QWaylandQuickItemPrivate *self,
+    bool value) {
+  self->touchEventsEnabled = value;
+}
+
+//  reads the data member bool QWaylandQuickItemPrivate::inputEventsEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QWaylandQuickItemPrivate18inputEventsEnabled(
+    QWaylandQuickItemPrivate *self) {
+  return self->inputEventsEnabled;
+}
+
+//  writes the data member bool QWaylandQuickItemPrivate::inputEventsEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate18inputEventsEnabled(
+    QWaylandQuickItemPrivate *self,
+    bool value) {
+  self->inputEventsEnabled = value;
+}
+
+//  reads the data member bool QWaylandQuickItemPrivate::isDragging
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QWaylandQuickItemPrivate10isDragging(
+    QWaylandQuickItemPrivate *self) {
+  return self->isDragging;
+}
+
+//  writes the data member bool QWaylandQuickItemPrivate::isDragging
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate10isDragging(
+    QWaylandQuickItemPrivate *self,
+    bool value) {
+  self->isDragging = value;
+}
+
+//  reads the data member bool QWaylandQuickItemPrivate::newTexture
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QWaylandQuickItemPrivate10newTexture(
+    QWaylandQuickItemPrivate *self) {
+  return self->newTexture;
+}
+
+//  writes the data member bool QWaylandQuickItemPrivate::newTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate10newTexture(
+    QWaylandQuickItemPrivate *self,
+    bool value) {
+  self->newTexture = value;
+}
+
+//  reads the data member bool QWaylandQuickItemPrivate::focusOnClick
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QWaylandQuickItemPrivate12focusOnClick(
+    QWaylandQuickItemPrivate *self) {
+  return self->focusOnClick;
+}
+
+//  writes the data member bool QWaylandQuickItemPrivate::focusOnClick
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate12focusOnClick(
+    QWaylandQuickItemPrivate *self,
+    bool value) {
+  self->focusOnClick = value;
+}
+
+//  reads the data member bool QWaylandQuickItemPrivate::belowParent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QWaylandQuickItemPrivate11belowParent(
+    QWaylandQuickItemPrivate *self) {
+  return self->belowParent;
+}
+
+//  writes the data member bool QWaylandQuickItemPrivate::belowParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate11belowParent(
+    QWaylandQuickItemPrivate *self,
+    bool value) {
+  self->belowParent = value;
+}
+
+#if QT_CONFIG(opengl)
+//  reads the data member bool QWaylandQuickItemPrivate::paintByProvider
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QWaylandQuickItemPrivate15paintByProvider(
+    QWaylandQuickItemPrivate *self) {
+  return self->paintByProvider;
+}
+#endif  // QT_CONFIG(opengl)
+
+#if QT_CONFIG(opengl)
+//  writes the data member bool QWaylandQuickItemPrivate::paintByProvider
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate15paintByProvider(
+    QWaylandQuickItemPrivate *self,
+    bool value) {
+  self->paintByProvider = value;
+}
+#endif  // QT_CONFIG(opengl)
+
+//  reads the data member QPointF QWaylandQuickItemPrivate::hoverPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_24QWaylandQuickItemPrivate8hoverPos(
+    QWaylandQuickItemPrivate *self) {
+  return &self->hoverPos;
+}
+
+//  writes the data member QPointF QWaylandQuickItemPrivate::hoverPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate8hoverPos(
+    QWaylandQuickItemPrivate *self,
+    const QPointF *value) {
+  self->hoverPos = *value;
+}
+
+//  reads the data member QMatrix4x4 QWaylandQuickItemPrivate::lastMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_24QWaylandQuickItemPrivate10lastMatrix(
+    QWaylandQuickItemPrivate *self) {
+  return &self->lastMatrix;
+}
+
+//  writes the data member QMatrix4x4 QWaylandQuickItemPrivate::lastMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate10lastMatrix(
+    QWaylandQuickItemPrivate *self,
+    const QMatrix4x4 *value) {
+  self->lastMatrix = *value;
+}
+
+//  reads the data member QQuickWindow *
+//      QWaylandQuickItemPrivate::connectedWindow
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_24QWaylandQuickItemPrivate15connectedWindow(
+    QWaylandQuickItemPrivate *self) {
+  return self->connectedWindow;
+}
+
+//  writes the data member QQuickWindow *
+//      QWaylandQuickItemPrivate::connectedWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate15connectedWindow(
+    QWaylandQuickItemPrivate *self,
+    QQuickWindow *value) {
+  self->connectedWindow = value;
+}
+
+//  reads the data member QWaylandOutput *
+//      QWaylandQuickItemPrivate::connectedOutput
+extern "C" Q_DECL_EXPORT
+QWaylandOutput *ritual_get_24QWaylandQuickItemPrivate15connectedOutput(
+    QWaylandQuickItemPrivate *self) {
+  return self->connectedOutput;
+}
+
+//  writes the data member QWaylandOutput *
+//      QWaylandQuickItemPrivate::connectedOutput
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate15connectedOutput(
+    QWaylandQuickItemPrivate *self,
+    QWaylandOutput *value) {
+  self->connectedOutput = value;
+}
+
+//  reads the data member QWaylandSurface::Origin
+//      QWaylandQuickItemPrivate::origin
+extern "C" Q_DECL_EXPORT
+QWaylandSurface::Origin ritual_get_24QWaylandQuickItemPrivate6origin(
+    QWaylandQuickItemPrivate *self) {
+  return self->origin;
+}
+
+//  writes the data member QWaylandSurface::Origin
+//      QWaylandQuickItemPrivate::origin
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate6origin(
+    QWaylandQuickItemPrivate *self,
+    QWaylandSurface::Origin value) {
+  self->origin = value;
+}
+
+//  reads the data member QList<QWaylandSeat *>
+//      QWaylandQuickItemPrivate::touchingSeats
+extern "C" Q_DECL_EXPORT
+QList<QWaylandSeat *> *ritual_get_24QWaylandQuickItemPrivate13touchingSeats(
+    QWaylandQuickItemPrivate *self) {
+  return &self->touchingSeats;
+}
+
+//  writes the data member QList<QWaylandSeat *>
+//      QWaylandQuickItemPrivate::touchingSeats
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QWaylandQuickItemPrivate13touchingSeats(
+    QWaylandQuickItemPrivate *self,
+    const QList<QWaylandSeat *> *value) {
+  self->touchingSeats = *value;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)

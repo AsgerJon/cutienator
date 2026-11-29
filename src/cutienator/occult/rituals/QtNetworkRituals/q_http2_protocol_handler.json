@@ -51,6 +51,18 @@
     ],
     "ritual_own_ZN21QHttp2ProtocolHandler14tryRemoveReplyEP17QHttpNetworkReply": [
       "bool", "address", "address"
+    ],
+    "ritual_get_21QHttp2ProtocolHandler12h2Connection": [
+      "address", "address"
+    ],
+    "ritual_set_21QHttp2ProtocolHandler12h2Connection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QHttp2ProtocolHandler21waitingForSettingsACK": [
+      "bool", "address"
+    ],
+    "ritual_set_21QHttp2ProtocolHandler21waitingForSettingsACK": [
+      "nothing", "address", "bool"
     ]
   }
 }

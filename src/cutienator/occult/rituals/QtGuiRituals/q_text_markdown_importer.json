@@ -32,6 +32,127 @@
     "ritual_ZN21QTextMarkdownImporter11insertBlockEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QTextMarkdownImporterD1Ev": ["nothing", "address"]
+    "ritual_ZN21QTextMarkdownImporterD1Ev": ["nothing", "address"],
+    "ritual_ZN21QTextMarkdownImporterC1ERKS_": ["address", "address"],
+    "ritual_get_21QTextMarkdownImporter8m_cursor": ["address", "address"],
+    "ritual_set_21QTextMarkdownImporter8m_cursor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QTextMarkdownImporter14m_currentTable": [
+      "address", "address"
+    ],
+    "ritual_set_21QTextMarkdownImporter14m_currentTable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QTextMarkdownImporter17m_htmlAccumulator": [
+      "text", "address"
+    ],
+    "ritual_set_21QTextMarkdownImporter17m_htmlAccumulator": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QTextMarkdownImporter19m_blockCodeLanguage": [
+      "text", "address"
+    ],
+    "ritual_set_21QTextMarkdownImporter19m_blockCodeLanguage": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QTextMarkdownImporter20m_nonEmptyTableCells": [
+      "address", "address"
+    ],
+    "ritual_set_21QTextMarkdownImporter20m_nonEmptyTableCells": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QTextMarkdownImporter10m_monoFont": ["address", "address"],
+    "ritual_set_21QTextMarkdownImporter10m_monoFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QTextMarkdownImporter9m_palette": ["address", "address"],
+    "ritual_set_21QTextMarkdownImporter9m_palette": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QTextMarkdownImporter14m_htmlTagDepth": ["int", "address"],
+    "ritual_set_21QTextMarkdownImporter14m_htmlTagDepth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextMarkdownImporter17m_blockQuoteDepth": [
+      "int", "address"
+    ],
+    "ritual_set_21QTextMarkdownImporter17m_blockQuoteDepth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextMarkdownImporter18m_tableColumnCount": [
+      "int", "address"
+    ],
+    "ritual_set_21QTextMarkdownImporter18m_tableColumnCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextMarkdownImporter15m_tableRowCount": ["int", "address"],
+    "ritual_set_21QTextMarkdownImporter15m_tableRowCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextMarkdownImporter10m_tableCol": ["int", "address"],
+    "ritual_set_21QTextMarkdownImporter10m_tableCol": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextMarkdownImporter17m_paragraphMargin": [
+      "int", "address"
+    ],
+    "ritual_set_21QTextMarkdownImporter17m_paragraphMargin": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextMarkdownImporter11m_blockType": ["int", "address"],
+    "ritual_set_21QTextMarkdownImporter11m_blockType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextMarkdownImporter16m_blockCodeFence": [
+      "char", "address"
+    ],
+    "ritual_set_21QTextMarkdownImporter16m_blockCodeFence": [
+      "nothing", "address", "char"
+    ],
+    "ritual_get_21QTextMarkdownImporter10m_features": ["int", "address"],
+    "ritual_set_21QTextMarkdownImporter10m_features": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextMarkdownImporter13m_imageFormat": [
+      "address", "address"
+    ],
+    "ritual_set_21QTextMarkdownImporter13m_imageFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QTextMarkdownImporter12m_listFormat": [
+      "address", "address"
+    ],
+    "ritual_set_21QTextMarkdownImporter12m_listFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QTextMarkdownImporter12m_markerType": ["int", "address"],
+    "ritual_set_21QTextMarkdownImporter12m_markerType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QTextMarkdownImporter18m_needsInsertBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_21QTextMarkdownImporter18m_needsInsertBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QTextMarkdownImporter17m_needsInsertList": [
+      "bool", "address"
+    ],
+    "ritual_set_21QTextMarkdownImporter17m_needsInsertList": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QTextMarkdownImporter10m_listItem": ["bool", "address"],
+    "ritual_set_21QTextMarkdownImporter10m_listItem": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QTextMarkdownImporter11m_codeBlock": ["bool", "address"],
+    "ritual_set_21QTextMarkdownImporter11m_codeBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QTextMarkdownImporter11m_imageSpan": ["bool", "address"],
+    "ritual_set_21QTextMarkdownImporter11m_imageSpan": [
+      "nothing", "address", "bool"
+    ]
   }
 }

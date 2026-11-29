@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QGeoPolygonPrivateEager(QGeoPolygonPrivate):
   Every function of Qt's QGeoPolygonPrivateEager that has a ritual and that
   Python can call so far, 5 names in all: 'clone', 'translate', 'markDirty',
   'addCoordinate', 'updateBoundingBox'. It can be made from Python, in 3
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QGeoPolygonPrivateEager that
+  Python can read are attributes, 5 in all: 'm_deltaXs', 'm_minX', 'm_maxX',
+  'm_minLati', 'm_maxLati'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +101,72 @@ class QGeoPolygonPrivateEager(QGeoPolygonPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoPolygonPrivateEager, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_deltaXs = Field()
+  m_minX = Field()
+  m_maxX = Field()
+  m_minLati = Field()
+  m_maxLati = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_deltaXs.GET
+  def _getM_deltaXs(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<double> QGeoPolygonPrivateEager::m_deltaXs'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoPolygonPrivateEager. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<double> QGeoPolygonPrivateEager::m_deltaXs
+    address = self.uglySide.call(
+        'ritual_get_23QGeoPolygonPrivateEager9m_deltaXs',
+    )
+    return QList[float]._cuteInside(address, self)
+
+  @m_minX.GET
+  def _getM_minX(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoPolygonPrivateEager::m_minX'.
+    """
+    #  reads the data member double QGeoPolygonPrivateEager::m_minX
+    return self.uglySide.call('ritual_get_23QGeoPolygonPrivateEager6m_minX')
+
+  @m_maxX.GET
+  def _getM_maxX(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoPolygonPrivateEager::m_maxX'.
+    """
+    #  reads the data member double QGeoPolygonPrivateEager::m_maxX
+    return self.uglySide.call('ritual_get_23QGeoPolygonPrivateEager6m_maxX')
+
+  @m_minLati.GET
+  def _getM_minLati(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoPolygonPrivateEager::m_minLati'.
+    """
+    #  reads the data member double QGeoPolygonPrivateEager::m_minLati
+    return self.uglySide.call(
+        'ritual_get_23QGeoPolygonPrivateEager9m_minLati',
+    )
+
+  @m_maxLati.GET
+  def _getM_maxLati(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoPolygonPrivateEager::m_maxLati'.
+    """
+    #  reads the data member double QGeoPolygonPrivateEager::m_maxLati
+    return self.uglySide.call(
+        'ritual_get_23QGeoPolygonPrivateEager9m_maxLati',
+    )
 
   def clone(self) -> Optional[QGeoShapePrivate]:
     """
@@ -127,6 +191,72 @@ class QGeoPolygonPrivateEager(QGeoPolygonPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_deltaXs.SET
+  def _setM_deltaXs(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<double>
+    QGeoPolygonPrivateEager::m_deltaXs'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('m_deltaXs', value, QList[float])
+    #  writes the data member QList<double>
+    #      QGeoPolygonPrivateEager::m_deltaXs
+    self.uglySide.call(
+        'ritual_set_23QGeoPolygonPrivateEager9m_deltaXs',
+        self._valueOf(value),
+    )
+
+  @m_minX.SET
+  def _setM_minX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoPolygonPrivateEager::m_minX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minX', value, int, float)
+    #  writes the data member double QGeoPolygonPrivateEager::m_minX
+    self.uglySide.call('ritual_set_23QGeoPolygonPrivateEager6m_minX', value)
+
+  @m_maxX.SET
+  def _setM_maxX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoPolygonPrivateEager::m_maxX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxX', value, int, float)
+    #  writes the data member double QGeoPolygonPrivateEager::m_maxX
+    self.uglySide.call('ritual_set_23QGeoPolygonPrivateEager6m_maxX', value)
+
+  @m_minLati.SET
+  def _setM_minLati(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoPolygonPrivateEager::m_minLati'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minLati', value, int, float)
+    #  writes the data member double QGeoPolygonPrivateEager::m_minLati
+    self.uglySide.call(
+        'ritual_set_23QGeoPolygonPrivateEager9m_minLati', value,
+    )
+
+  @m_maxLati.SET
+  def _setM_maxLati(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoPolygonPrivateEager::m_maxLati'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxLati', value, int, float)
+    #  writes the data member double QGeoPolygonPrivateEager::m_maxLati
+    self.uglySide.call(
+        'ritual_set_23QGeoPolygonPrivateEager9m_maxLati', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +264,18 @@ class QGeoPolygonPrivateEager(QGeoPolygonPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGeoPolygonPrivateEager:
+    """
+    Gives a new QGeoPolygonPrivateEager made by Qt's copy constructor: a C++
+    QGeoPolygonPrivateEager of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGeoPolygonPrivateEager(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoPolygonPrivateEager:
+    """As '__copy__': C++ copies a QGeoPolygonPrivateEager whole."""
+    return QGeoPolygonPrivateEager(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -30,3 +30,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QUntypedBindablePrivateD1Ev(QUntypedBindablePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QUntypedBindablePrivate::QUntypedBindablePrivate()
+extern "C" Q_DECL_EXPORT
+QUntypedBindablePrivate *ritual_ZN23QUntypedBindablePrivateC1Ev() {
+  return new QUntypedBindablePrivate();
+}
+
+//  QUntypedBindablePrivate::QUntypedBindablePrivate(const
+//      QUntypedBindablePrivate &other)
+extern "C" Q_DECL_EXPORT
+QUntypedBindablePrivate *ritual_ZN23QUntypedBindablePrivateC1ERKS_(
+    const QUntypedBindablePrivate *other) {
+  return new QUntypedBindablePrivate(*other);
+}

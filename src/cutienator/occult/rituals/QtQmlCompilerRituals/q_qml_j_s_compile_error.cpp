@@ -52,3 +52,34 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QQmlJSCompileErrorD1Ev(QQmlJSCompileError *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSCompileError::QQmlJSCompileError()
+extern "C" Q_DECL_EXPORT
+QQmlJSCompileError *ritual_ZN18QQmlJSCompileErrorC1Ev() {
+  return new QQmlJSCompileError();
+}
+
+//  QQmlJSCompileError::QQmlJSCompileError(const QQmlJSCompileError &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSCompileError *ritual_ZN18QQmlJSCompileErrorC1ERKS_(
+    const QQmlJSCompileError *other) {
+  return new QQmlJSCompileError(*other);
+}
+
+//  reads the data member QString QQmlJSCompileError::message
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlJSCompileError7message(QQmlJSCompileError *self) {
+  return new QString(self->message);
+}
+
+//  writes the data member QString QQmlJSCompileError::message
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSCompileError7message(
+    QQmlJSCompileError *self,
+    const QString *value) {
+  self->message = *value;
+}

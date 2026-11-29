@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtGui import QSurface
 from . import QSGRenderLoop
 
@@ -55,7 +59,9 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
   'handleUpdateRequest', 'releaseResources', 'windowSurfaceType',
   'animationDriver', 'sceneGraphContext', 'createRenderContext'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QSGSoftwareRenderLoop that Python can
+  read are attributes, 3 in all: 'sg', 'rc', 'grabContent'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,9 +115,10 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
     What exists
     -----------
 
-    No function of Qt's QSGSoftwareRenderLoop::WindowData yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QSGSoftwareRenderLoop::WindowData yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGSoftwareRenderLoop::WindowData that Python can read are attributes, 2
+    in all: 'updatePending', 'grabOnly'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -157,6 +164,14 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSGSoftwareRenderLoop::WindowData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    updatePending = Field()
+    grabOnly = Field()
 
     #  Virtual Variables
 
@@ -164,9 +179,64 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @updatePending.GET
+    def _getUpdatePending(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSGSoftwareRenderLoop::WindowData::updatePending'.
+      """
+      #  reads the data member bool
+      #      QSGSoftwareRenderLoop::WindowData::updatePending
+      return self.uglySide.call(
+          'ritual_get_21QSGSoftwareRenderLoop10WindowData13updatePending',
+      )
+
+    @grabOnly.GET
+    def _getGrabOnly(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSGSoftwareRenderLoop::WindowData::grabOnly'.
+      """
+      #  reads the data member bool
+      #      QSGSoftwareRenderLoop::WindowData::grabOnly
+      return self.uglySide.call(
+          'ritual_get_21QSGSoftwareRenderLoop10WindowData8grabOnly',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @updatePending.SET
+    def _setUpdatePending(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSGSoftwareRenderLoop::WindowData::updatePending'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('updatePending', value, bool)
+      #  writes the data member bool
+      #      QSGSoftwareRenderLoop::WindowData::updatePending
+      self.uglySide.call(
+          'ritual_set_21QSGSoftwareRenderLoop10WindowData13updatePending',
+          value,
+      )
+
+    @grabOnly.SET
+    def _setGrabOnly(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSGSoftwareRenderLoop::WindowData::grabOnly'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('grabOnly', value, bool)
+      #  writes the data member bool
+      #      QSGSoftwareRenderLoop::WindowData::grabOnly
+      self.uglySide.call(
+          'ritual_set_21QSGSoftwareRenderLoop10WindowData8grabOnly', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,9 +246,63 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> WindowData:
+      """
+      Gives a new QSGSoftwareRenderLoop::WindowData made by Qt's copy
+      constructor: a C++ QSGSoftwareRenderLoop::WindowData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSGSoftwareRenderLoop.WindowData(self)
+
+    def __deepcopy__(self, memo: dict) -> WindowData:
+      """As '__copy__': C++ copies a QSGSoftwareRenderLoop::WindowData whole."""
+      return QSGSoftwareRenderLoop.WindowData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGSoftwareRenderLoop::WindowData::WindowData()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgsoftwarerenderloop-windowdata.html#WindowData
+      """
+      #  QSGSoftwareRenderLoop::WindowData::WindowData()
+      self._noteCreation(
+          QSGSoftwareRenderLoop.WindowData, lambda: Rituals.call(
+              'ritual_ZN21QSGSoftwareRenderLoop10WindowDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGSoftwareRenderLoop.WindowData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGSoftwareRenderLoop::WindowData::WindowData(const
+      QSGSoftwareRenderLoop::WindowData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgsoftwarerenderloop-windowdata.html#WindowData
+
+      Parameters
+      ----------
+
+      other : QSGSoftwareRenderLoop.WindowData
+        Passed on as a value: Qt reads the C++
+        QSGSoftwareRenderLoop::WindowData, which stays Python's own.
+      """
+      #  QSGSoftwareRenderLoop::WindowData::WindowData(const
+      #      QSGSoftwareRenderLoop::WindowData &other)
+      self._noteCreation(
+          QSGSoftwareRenderLoop.WindowData, lambda: Rituals.call(
+              'ritual_ZN21QSGSoftwareRenderLoop10WindowDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,12 +346,55 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSoftwareRenderLoop, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  sg = Field()
+  rc = Field()
+  grabContent = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sg.GET
+  def _getSg(self) -> Optional[QSGContext]:
+    """
+    Reads Qt's data member 'QSGContext * QSGSoftwareRenderLoop::sg'.
+    """
+    #  reads the data member QSGContext * QSGSoftwareRenderLoop::sg
+    address = self.uglySide.call('ritual_get_21QSGSoftwareRenderLoop2sg')
+    from . import QSGContext
+    return QSGContext._cuteAt(address)
+
+  @rc.GET
+  def _getRc(self) -> Optional[QSGRenderContext]:
+    """
+    Reads Qt's data member 'QSGRenderContext * QSGSoftwareRenderLoop::rc'.
+    """
+    #  reads the data member QSGRenderContext * QSGSoftwareRenderLoop::rc
+    address = self.uglySide.call('ritual_get_21QSGSoftwareRenderLoop2rc')
+    from . import QSGRenderContext
+    return QSGRenderContext._cuteAt(address)
+
+  @grabContent.GET
+  def _getGrabContent(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QSGSoftwareRenderLoop::grabContent' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareRenderLoop. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QImage QSGSoftwareRenderLoop::grabContent
+    address = self.uglySide.call(
+        'ritual_get_21QSGSoftwareRenderLoop11grabContent',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -362,6 +529,49 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sg.SET
+  def _setSg(self, value: QSGContext) -> None:
+    """
+    Writes Qt's data member 'QSGContext * QSGSoftwareRenderLoop::sg'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGContext
+    if not isinstance(value, (QSGContext, NoneType)):
+      raise TypeException('sg', value, QSGContext, NoneType)
+    #  writes the data member QSGContext * QSGSoftwareRenderLoop::sg
+    self.uglySide.call(
+        'ritual_set_21QSGSoftwareRenderLoop2sg', self._addressOf(value),
+    )
+
+  @rc.SET
+  def _setRc(self, value: QSGRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGRenderContext * QSGSoftwareRenderLoop::rc'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGRenderContext
+    if not isinstance(value, (QSGRenderContext, NoneType)):
+      raise TypeException('rc', value, QSGRenderContext, NoneType)
+    #  writes the data member QSGRenderContext * QSGSoftwareRenderLoop::rc
+    self.uglySide.call(
+        'ritual_set_21QSGSoftwareRenderLoop2rc', self._addressOf(value),
+    )
+
+  @grabContent.SET
+  def _setGrabContent(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QSGSoftwareRenderLoop::grabContent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('grabContent', value, QImage)
+    #  writes the data member QImage QSGSoftwareRenderLoop::grabContent
+    self.uglySide.call(
+        'ritual_set_21QSGSoftwareRenderLoop11grabContent',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

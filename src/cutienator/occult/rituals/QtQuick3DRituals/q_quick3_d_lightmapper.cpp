@@ -291,3 +291,174 @@ void ritual_ZN19QQuick3DLightmapper20texelsPerUnitChangedEv(
     QQuick3DLightmapper *self) {
   self->texelsPerUnitChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DLightmapper::QQuick3DLightmapper()
+extern "C" Q_DECL_EXPORT
+QQuick3DLightmapper *ritual_ZN19QQuick3DLightmapperC1Ev() {
+  return new QQuick3DLightmapper();
+}
+
+//  reads the data member float QQuick3DLightmapper::m_opacityThreshold
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DLightmapper18m_opacityThreshold(
+    QQuick3DLightmapper *self) {
+  return self->m_opacityThreshold;
+}
+
+//  writes the data member float QQuick3DLightmapper::m_opacityThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DLightmapper18m_opacityThreshold(
+    QQuick3DLightmapper *self,
+    float value) {
+  self->m_opacityThreshold = value;
+}
+
+//  reads the data member float QQuick3DLightmapper::m_bias
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DLightmapper6m_bias(QQuick3DLightmapper *self) {
+  return self->m_bias;
+}
+
+//  writes the data member float QQuick3DLightmapper::m_bias
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DLightmapper6m_bias(
+    QQuick3DLightmapper *self,
+    float value) {
+  self->m_bias = value;
+}
+
+//  reads the data member bool QQuick3DLightmapper::m_adaptiveBias
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuick3DLightmapper14m_adaptiveBias(
+    QQuick3DLightmapper *self) {
+  return self->m_adaptiveBias;
+}
+
+//  writes the data member bool QQuick3DLightmapper::m_adaptiveBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DLightmapper14m_adaptiveBias(
+    QQuick3DLightmapper *self,
+    bool value) {
+  self->m_adaptiveBias = value;
+}
+
+//  reads the data member bool QQuick3DLightmapper::m_indirectLight
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuick3DLightmapper15m_indirectLight(
+    QQuick3DLightmapper *self) {
+  return self->m_indirectLight;
+}
+
+//  writes the data member bool QQuick3DLightmapper::m_indirectLight
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DLightmapper15m_indirectLight(
+    QQuick3DLightmapper *self,
+    bool value) {
+  self->m_indirectLight = value;
+}
+
+//  reads the data member int QQuick3DLightmapper::m_samples
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuick3DLightmapper9m_samples(QQuick3DLightmapper *self) {
+  return self->m_samples;
+}
+
+//  writes the data member int QQuick3DLightmapper::m_samples
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DLightmapper9m_samples(
+    QQuick3DLightmapper *self,
+    int value) {
+  self->m_samples = value;
+}
+
+//  reads the data member int QQuick3DLightmapper::m_workgroupSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuick3DLightmapper15m_workgroupSize(
+    QQuick3DLightmapper *self) {
+  return self->m_workgroupSize;
+}
+
+//  writes the data member int QQuick3DLightmapper::m_workgroupSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DLightmapper15m_workgroupSize(
+    QQuick3DLightmapper *self,
+    int value) {
+  self->m_workgroupSize = value;
+}
+
+//  reads the data member int QQuick3DLightmapper::m_bounces
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuick3DLightmapper9m_bounces(QQuick3DLightmapper *self) {
+  return self->m_bounces;
+}
+
+//  writes the data member int QQuick3DLightmapper::m_bounces
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DLightmapper9m_bounces(
+    QQuick3DLightmapper *self,
+    int value) {
+  self->m_bounces = value;
+}
+
+//  reads the data member float QQuick3DLightmapper::m_indirectFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DLightmapper16m_indirectFactor(
+    QQuick3DLightmapper *self) {
+  return self->m_indirectFactor;
+}
+
+//  writes the data member float QQuick3DLightmapper::m_indirectFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DLightmapper16m_indirectFactor(
+    QQuick3DLightmapper *self,
+    float value) {
+  self->m_indirectFactor = value;
+}
+
+//  reads the data member QUrl QQuick3DLightmapper::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_19QQuick3DLightmapper8m_source(QQuick3DLightmapper *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QQuick3DLightmapper::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DLightmapper8m_source(
+    QQuick3DLightmapper *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member float QQuick3DLightmapper::m_denoiseSigma
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DLightmapper14m_denoiseSigma(
+    QQuick3DLightmapper *self) {
+  return self->m_denoiseSigma;
+}
+
+//  writes the data member float QQuick3DLightmapper::m_denoiseSigma
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DLightmapper14m_denoiseSigma(
+    QQuick3DLightmapper *self,
+    float value) {
+  self->m_denoiseSigma = value;
+}
+
+//  reads the data member float QQuick3DLightmapper::m_texelsPerUnit
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DLightmapper15m_texelsPerUnit(
+    QQuick3DLightmapper *self) {
+  return self->m_texelsPerUnit;
+}
+
+//  writes the data member float QQuick3DLightmapper::m_texelsPerUnit
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DLightmapper15m_texelsPerUnit(
+    QQuick3DLightmapper *self,
+    float value) {
+  self->m_texelsPerUnit = value;
+}

@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -35,8 +38,10 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSystemError that has a ritual and that Python can
   call so far, 7 names in all: 'toString', 'scope', 'error', 'ok',
-  'stdError', 'string', 'stdString'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'stdError', 'string', 'stdString'. It can be made from Python, in 3 ways;
+  see '__init__'. The data members of Qt's QSystemError that Python can read
+  are attributes, 2 in all: 'errorCode', 'errorScope'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -170,12 +175,38 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSystemError, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  errorCode = Field()
+  errorScope = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @errorCode.GET
+  def _getErrorCode(self) -> int:
+    """
+    Reads Qt's data member 'int QSystemError::errorCode'.
+    """
+    #  reads the data member int QSystemError::errorCode
+    return self.uglySide.call('ritual_get_12QSystemError9errorCode')
+
+  @errorScope.GET
+  def _getErrorScope(self) -> ErrorScope:
+    """
+    Reads Qt's data member 'QSystemError::ErrorScope
+    QSystemError::errorScope'.
+    """
+    #  reads the data member ErrorScope QSystemError::errorScope
+    return QSystemError.ErrorScope(self.uglySide.call(
+        'ritual_get_12QSystemError10errorScope',
+    ))
 
   def toString(self) -> str:
     """
@@ -233,6 +264,29 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @errorCode.SET
+  def _setErrorCode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSystemError::errorCode'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('errorCode', value, int)
+    #  writes the data member int QSystemError::errorCode
+    self.uglySide.call('ritual_set_12QSystemError9errorCode', value)
+
+  @errorScope.SET
+  def _setErrorScope(self, value: ErrorScope) -> None:
+    """
+    Writes Qt's data member 'QSystemError::ErrorScope
+    QSystemError::errorScope'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QSystemError.ErrorScope):
+      raise TypeException('errorScope', value, QSystemError.ErrorScope)
+    #  writes the data member ErrorScope QSystemError::errorScope
+    self.uglySide.call('ritual_set_12QSystemError10errorScope', value.value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,6 +294,17 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSystemError:
+    """
+    Gives a new QSystemError made by Qt's copy constructor: a C++
+    QSystemError of its own, which Python owns, holding what this one holds.
+    """
+    return QSystemError(self)
+
+  def __deepcopy__(self, memo: dict) -> QSystemError:
+    """As '__copy__': C++ copies a QSystemError whole."""
+    return QSystemError(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,6 +343,26 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
     #  QSystemError::QSystemError()
     self._noteCreation(QSystemError, lambda: Rituals.call(
         'ritual_ZN12QSystemErrorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSystemError) -> None:
+    """
+    Notes what was given, for Qt's 'QSystemError::QSystemError(const
+    QSystemError &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsystemerror.html#QSystemError
+
+    Parameters
+    ----------
+
+    other : QSystemError
+      Passed on as a value: Qt reads the C++ QSystemError, which stays
+      Python's own.
+    """
+    #  QSystemError::QSystemError(const QSystemError &other)
+    self._noteCreation(QSystemError, lambda: Rituals.call(
+        'ritual_ZN12QSystemErrorC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

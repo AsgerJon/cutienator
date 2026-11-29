@@ -4,6 +4,25 @@
     "QtWidgets/qtextedit.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9QTextEdit14ExtraSelectionD1Ev": ["nothing", "address"]
+    "ritual_ZN9QTextEdit14ExtraSelectionD1Ev": ["nothing", "address"],
+    "ritual_ZN9QTextEdit14ExtraSelectionC1Ev": ["address"],
+    "ritual_ZN9QTextEdit14ExtraSelectionC1ERKS0_": ["address", "address"],
+    "ritual_get_9QTextEdit14ExtraSelection6cursor": ["address", "address"],
+    "ritual_set_9QTextEdit14ExtraSelection6cursor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QTextEdit14ExtraSelection6format": ["address", "address"],
+    "ritual_set_9QTextEdit14ExtraSelection6format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QTextEdit__ExtraSelection": ["address"],
+    "ritual_list_add_QTextEdit__ExtraSelection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QTextEdit__ExtraSelection": ["long long", "address"],
+    "ritual_list_at_QTextEdit__ExtraSelection": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QTextEdit__ExtraSelection": ["nothing", "address"]
   }
 }

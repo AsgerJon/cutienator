@@ -90,3 +90,41 @@ QString *ritual_ZN32QAbstractFileIconProviderPrivate11getFileTypeERK9QFileInfo(
     const QFileInfo *info) {
   return new QString(QAbstractFileIconProviderPrivate::getFileType(*info));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstractFileIconProvider *
+//      QAbstractFileIconProviderPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QAbstractFileIconProvider *ritual_get_32QAbstractFileIconProviderPrivate5q_ptr(
+    QAbstractFileIconProviderPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QAbstractFileIconProvider *
+//      QAbstractFileIconProviderPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QAbstractFileIconProviderPrivate5q_ptr(
+    QAbstractFileIconProviderPrivate *self,
+    QAbstractFileIconProvider *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QAbstractFileIconProvider::Options
+//      QAbstractFileIconProviderPrivate::options
+extern "C" Q_DECL_EXPORT
+int ritual_get_32QAbstractFileIconProviderPrivate7options(
+    QAbstractFileIconProviderPrivate *self) {
+  return static_cast<int>(self->options.toInt());
+}
+
+//  writes the data member QAbstractFileIconProvider::Options
+//      QAbstractFileIconProviderPrivate::options
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QAbstractFileIconProviderPrivate7options(
+    QAbstractFileIconProviderPrivate *self,
+    int value) {
+  self->options = QFlags<QAbstractFileIconProvider::Option>::fromInt(value);
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QAbstractItemDelegate
@@ -55,7 +57,9 @@ class QComboMenuDelegate(QAbstractItemDelegate):
   Every function of Qt's QComboMenuDelegate that has a ritual and that Python
   can call so far, 5 names in all: 'metaObject', 'paint', 'sizeHint',
   'editorEvent', 'getStyleOption'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QComboMenuDelegate that Python can read are attributes, 2 in all:
+  'mCombo', 'pressedIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +118,39 @@ class QComboMenuDelegate(QAbstractItemDelegate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QComboMenuDelegate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  mCombo = Field()
+  pressedIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mCombo.GET
+  def _getMCombo(self) -> Optional[QComboBox]:
+    """
+    Reads Qt's data member 'QComboBox * QComboMenuDelegate::mCombo'.
+    """
+    #  reads the data member QComboBox * QComboMenuDelegate::mCombo
+    address = self.uglySide.call('ritual_get_18QComboMenuDelegate6mCombo')
+    from . import QComboBox
+    return QComboBox._cuteAt(address)
+
+  @pressedIndex.GET
+  def _getPressedIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QComboMenuDelegate::pressedIndex'.
+    """
+    #  reads the data member int QComboMenuDelegate::pressedIndex
+    return self.uglySide.call(
+        'ritual_get_18QComboMenuDelegate12pressedIndex',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -229,6 +260,33 @@ class QComboMenuDelegate(QAbstractItemDelegate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mCombo.SET
+  def _setMCombo(self, value: QComboBox) -> None:
+    """
+    Writes Qt's data member 'QComboBox * QComboMenuDelegate::mCombo'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QComboBox
+    if not isinstance(value, (QComboBox, NoneType)):
+      raise TypeException('mCombo', value, QComboBox, NoneType)
+    #  writes the data member QComboBox * QComboMenuDelegate::mCombo
+    self.uglySide.call(
+        'ritual_set_18QComboMenuDelegate6mCombo', self._addressOf(value),
+    )
+
+  @pressedIndex.SET
+  def _setPressedIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QComboMenuDelegate::pressedIndex'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pressedIndex', value, int)
+    #  writes the data member int QComboMenuDelegate::pressedIndex
+    self.uglySide.call(
+        'ritual_set_18QComboMenuDelegate12pressedIndex', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

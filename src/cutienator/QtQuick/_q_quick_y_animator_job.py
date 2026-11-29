@@ -18,6 +18,9 @@ from worktoy.dispatch import overload
 
 from . import QQuickTransformAnimatorJob
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
 
 class QQuickYAnimatorJob(QQuickTransformAnimatorJob):
   """
@@ -36,6 +39,11 @@ class QQuickYAnimatorJob(QQuickTransformAnimatorJob):
   be made from Python: one comes out of a function of another class that
   gives one back.
 
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 leans on 'QQuickTransformAnimatorJob.
+
   What to expect
   --------------
 
@@ -47,6 +55,9 @@ class QQuickYAnimatorJob(QQuickTransformAnimatorJob):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickYAnimatorJob.
+  - Each name of Qt's QQuickYAnimatorJob that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,6 +104,20 @@ class QQuickYAnimatorJob(QQuickTransformAnimatorJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQuickYAnimatorJob::QQuickYAnimatorJob()': leans on
+    'QQuickTransformAnimatorJob::preSync()', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQuickYAnimatorJob.__init__' has no cute function yet. Qt's "
+        "'QQuickYAnimatorJob::QQuickYAnimatorJob()': leans on "
+        "'QQuickTransformAnimatorJob::preSync()', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -13,6 +13,19 @@
     ],
     "ritual_ZNK19QVideoTextureHelper14SubtitleLayout7toImageEv": [
       "address", "address"
+    ],
+    "ritual_ZN19QVideoTextureHelper14SubtitleLayoutC1Ev": ["address"],
+    "ritual_get_19QVideoTextureHelper14SubtitleLayout9videoSize": [
+      "address", "address"
+    ],
+    "ritual_set_19QVideoTextureHelper14SubtitleLayout9videoSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QVideoTextureHelper14SubtitleLayout6bounds": [
+      "address", "address"
+    ],
+    "ritual_set_19QVideoTextureHelper14SubtitleLayout6bounds": [
+      "nothing", "address", "address"
     ]
   }
 }

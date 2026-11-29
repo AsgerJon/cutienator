@@ -5,6 +5,12 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN18QGles2UniformStateD1Ev": ["nothing", "address"]
+    "ritual_ZN18QGles2UniformStateD1Ev": ["nothing", "address"],
+    "ritual_ZN18QGles2UniformStateC1Ev": ["address"],
+    "ritual_ZN18QGles2UniformStateC1ERKS_": ["address", "address"],
+    "ritual_get_18QGles2UniformState14componentCount": ["int", "address"],
+    "ritual_set_18QGles2UniformState14componentCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

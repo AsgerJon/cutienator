@@ -503,3 +503,83 @@ void ritual_own_ZN20QSGCompressedTexture23commitTextureOperationsEP4QRhiP23QRhiR
     QRhiResourceUpdateBatch *resourceUpdates) {
   self->QSGCompressedTexture::commitTextureOperations(rhi, resourceUpdates);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTextureFileData
+//      QSGCompressedTexture::m_textureData
+extern "C" Q_DECL_EXPORT
+QTextureFileData *ritual_get_20QSGCompressedTexture13m_textureData(
+    QSGCompressedTexture *self) {
+  return &self->m_textureData;
+}
+
+//  writes the data member QTextureFileData
+//      QSGCompressedTexture::m_textureData
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGCompressedTexture13m_textureData(
+    QSGCompressedTexture *self,
+    const QTextureFileData *value) {
+  self->m_textureData = *value;
+}
+
+//  reads the data member QSize QSGCompressedTexture::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_20QSGCompressedTexture6m_size(QSGCompressedTexture *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QSGCompressedTexture::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGCompressedTexture6m_size(
+    QSGCompressedTexture *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member QRhiTexture * QSGCompressedTexture::m_texture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_20QSGCompressedTexture9m_texture(
+    QSGCompressedTexture *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QRhiTexture * QSGCompressedTexture::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGCompressedTexture9m_texture(
+    QSGCompressedTexture *self,
+    QRhiTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member bool QSGCompressedTexture::m_hasAlpha
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QSGCompressedTexture10m_hasAlpha(
+    QSGCompressedTexture *self) {
+  return self->m_hasAlpha;
+}
+
+//  writes the data member bool QSGCompressedTexture::m_hasAlpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGCompressedTexture10m_hasAlpha(
+    QSGCompressedTexture *self,
+    bool value) {
+  self->m_hasAlpha = value;
+}
+
+//  reads the data member bool QSGCompressedTexture::m_uploaded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QSGCompressedTexture10m_uploaded(
+    QSGCompressedTexture *self) {
+  return self->m_uploaded;
+}
+
+//  writes the data member bool QSGCompressedTexture::m_uploaded
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGCompressedTexture10m_uploaded(
+    QSGCompressedTexture *self,
+    bool value) {
+  self->m_uploaded = value;
+}

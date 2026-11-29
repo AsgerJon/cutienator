@@ -26,3 +26,37 @@ void ritual_ZN28QDnsHostAddressRecordPrivateD1Ev(
 
 #endif  // QT_CONFIG(dnslookup)
 #endif  // QT_CONFIG(dnslookup)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dnslookup)
+#if QT_CONFIG(dnslookup)
+#include <QtNetwork/qhostaddress.h>
+
+//  QDnsHostAddressRecordPrivate::QDnsHostAddressRecordPrivate(const
+//      QDnsHostAddressRecordPrivate &other)
+extern "C" Q_DECL_EXPORT
+QDnsHostAddressRecordPrivate *ritual_ZN28QDnsHostAddressRecordPrivateC1ERKS_(
+    const QDnsHostAddressRecordPrivate *other) {
+  return new QDnsHostAddressRecordPrivate(*other);
+}
+
+//  reads the data member QHostAddress QDnsHostAddressRecordPrivate::value
+extern "C" Q_DECL_EXPORT
+QHostAddress *ritual_get_28QDnsHostAddressRecordPrivate5value(
+    QDnsHostAddressRecordPrivate *self) {
+  return &self->value;
+}
+
+//  writes the data member QHostAddress QDnsHostAddressRecordPrivate::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QDnsHostAddressRecordPrivate5value(
+    QDnsHostAddressRecordPrivate *self,
+    const QHostAddress *value) {
+  self->value = *value;
+}
+
+#endif  // QT_CONFIG(dnslookup)
+#endif  // QT_CONFIG(dnslookup)

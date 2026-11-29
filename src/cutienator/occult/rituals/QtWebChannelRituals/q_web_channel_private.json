@@ -10,6 +10,15 @@
     "ritual_ZN18QWebChannelPrivate4initEv": ["nothing", "address"],
     "ritual_ZN18QWebChannelPrivate21_q_transportDestroyedEP7QObject": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN18QWebChannelPrivateC1Ev": ["address"],
+    "ritual_get_18QWebChannelPrivate10transports": ["address", "address"],
+    "ritual_set_18QWebChannelPrivate10transports": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QWebChannelPrivate9publisher": ["address", "address"],
+    "ritual_set_18QWebChannelPrivate9publisher": [
+      "nothing", "address", "address"
     ]
   }
 }

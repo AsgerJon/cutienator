@@ -814,3 +814,92 @@ bool ritual_own_ZN17QtVirtualKeyboard20PlatformInputContext11eventFilterEP7QObje
       object,
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QLocale
+//      QtVirtualKeyboard::PlatformInputContext::m_locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_17QtVirtualKeyboard20PlatformInputContext8m_locale(
+    QtVirtualKeyboard::PlatformInputContext *self) {
+  return &self->m_locale;
+}
+
+//  writes the data member QLocale
+//      QtVirtualKeyboard::PlatformInputContext::m_locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard20PlatformInputContext8m_locale(
+    QtVirtualKeyboard::PlatformInputContext *self,
+    const QLocale *value) {
+  self->m_locale = *value;
+}
+
+//  reads the data member Qt::LayoutDirection
+//      QtVirtualKeyboard::PlatformInputContext::m_inputDirection
+extern "C" Q_DECL_EXPORT
+Qt::LayoutDirection ritual_get_17QtVirtualKeyboard20PlatformInputContext16m_inputDirection(
+    QtVirtualKeyboard::PlatformInputContext *self) {
+  return self->m_inputDirection;
+}
+
+//  writes the data member Qt::LayoutDirection
+//      QtVirtualKeyboard::PlatformInputContext::m_inputDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard20PlatformInputContext16m_inputDirection(
+    QtVirtualKeyboard::PlatformInputContext *self,
+    Qt::LayoutDirection value) {
+  self->m_inputDirection = value;
+}
+
+//  reads the data member QEvent *
+//      QtVirtualKeyboard::PlatformInputContext::m_filterEvent
+extern "C" Q_DECL_EXPORT
+QEvent *ritual_get_17QtVirtualKeyboard20PlatformInputContext13m_filterEvent(
+    QtVirtualKeyboard::PlatformInputContext *self) {
+  return self->m_filterEvent;
+}
+
+//  writes the data member QEvent *
+//      QtVirtualKeyboard::PlatformInputContext::m_filterEvent
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard20PlatformInputContext13m_filterEvent(
+    QtVirtualKeyboard::PlatformInputContext *self,
+    QEvent *value) {
+  self->m_filterEvent = value;
+}
+
+//  reads the data member bool
+//      QtVirtualKeyboard::PlatformInputContext::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QtVirtualKeyboard20PlatformInputContext9m_visible(
+    QtVirtualKeyboard::PlatformInputContext *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool
+//      QtVirtualKeyboard::PlatformInputContext::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard20PlatformInputContext9m_visible(
+    QtVirtualKeyboard::PlatformInputContext *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member bool
+//      QtVirtualKeyboard::PlatformInputContext::m_desktopModeDisabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QtVirtualKeyboard20PlatformInputContext21m_desktopModeDisabled(
+    QtVirtualKeyboard::PlatformInputContext *self) {
+  return self->m_desktopModeDisabled;
+}
+
+//  writes the data member bool
+//      QtVirtualKeyboard::PlatformInputContext::m_desktopModeDisabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard20PlatformInputContext21m_desktopModeDisabled(
+    QtVirtualKeyboard::PlatformInputContext *self,
+    bool value) {
+  self->m_desktopModeDisabled = value;
+}

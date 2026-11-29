@@ -93,3 +93,24 @@ void ritual_ZN17QtVirtualKeyboard27VirtualKeyboardAttachedType24extraDictionarie
     QtVirtualKeyboard::VirtualKeyboardAttachedType *self) {
   self->extraDictionariesChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringList
+//      QtVirtualKeyboard::VirtualKeyboardAttachedType::_extraDictionaries
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_17QtVirtualKeyboard27VirtualKeyboardAttachedType18_extraDictionaries(
+    QtVirtualKeyboard::VirtualKeyboardAttachedType *self) {
+  return &self->_extraDictionaries;
+}
+
+//  writes the data member QStringList
+//      QtVirtualKeyboard::VirtualKeyboardAttachedType::_extraDictionaries
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard27VirtualKeyboardAttachedType18_extraDictionaries(
+    QtVirtualKeyboard::VirtualKeyboardAttachedType *self,
+    const QList<QString> *value) {
+  self->_extraDictionaries = *value;
+}

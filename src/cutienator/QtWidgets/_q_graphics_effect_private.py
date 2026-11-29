@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QGraphicsEffectPrivate(QObjectPrivate):
   Every function of Qt's QGraphicsEffectPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func',
   'setGraphicsEffectSource'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QGraphicsEffectPrivate that Python can
+  read are attributes, 4 in all: 'source', 'boundingRect', 'isEnabled',
+  'padding'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +94,15 @@ class QGraphicsEffectPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsEffectPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  source = Field()
+  boundingRect = Field()
+  isEnabled = Field()
+  padding = Field()
 
   #  Virtual Variables
 
@@ -97,9 +110,111 @@ class QGraphicsEffectPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @source.GET
+  def _getSource(self) -> Optional[QGraphicsEffectSource]:
+    """
+    Reads Qt's data member 'QGraphicsEffectSource *
+    QGraphicsEffectPrivate::source'.
+    """
+    #  reads the data member QGraphicsEffectSource *
+    #      QGraphicsEffectPrivate::source
+    address = self.uglySide.call(
+        'ritual_get_22QGraphicsEffectPrivate6source',
+    )
+    from . import QGraphicsEffectSource
+    return QGraphicsEffectSource._cuteAt(address)
+
+  @boundingRect.GET
+  def _getBoundingRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QGraphicsEffectPrivate::boundingRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGraphicsEffectPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF QGraphicsEffectPrivate::boundingRect
+    address = self.uglySide.call(
+        'ritual_get_22QGraphicsEffectPrivate12boundingRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @isEnabled.GET
+  def _getIsEnabled(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGraphicsEffectPrivate::isEnabled'.
+    """
+    #  reads the data member quint32 QGraphicsEffectPrivate::isEnabled
+    return self.uglySide.call(
+        'ritual_get_22QGraphicsEffectPrivate9isEnabled',
+    )
+
+  @padding.GET
+  def _getPadding(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGraphicsEffectPrivate::padding'.
+    """
+    #  reads the data member quint32 QGraphicsEffectPrivate::padding
+    return self.uglySide.call('ritual_get_22QGraphicsEffectPrivate7padding')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @source.SET
+  def _setSource(self, value: QGraphicsEffectSource) -> None:
+    """
+    Writes Qt's data member 'QGraphicsEffectSource *
+    QGraphicsEffectPrivate::source'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGraphicsEffectSource
+    if not isinstance(value, (QGraphicsEffectSource, NoneType)):
+      raise TypeException('source', value, QGraphicsEffectSource, NoneType)
+    #  writes the data member QGraphicsEffectSource *
+    #      QGraphicsEffectPrivate::source
+    self.uglySide.call(
+        'ritual_set_22QGraphicsEffectPrivate6source', self._addressOf(value),
+    )
+
+  @boundingRect.SET
+  def _setBoundingRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QGraphicsEffectPrivate::boundingRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('boundingRect', value, QRectF)
+    #  writes the data member QRectF QGraphicsEffectPrivate::boundingRect
+    self.uglySide.call(
+        'ritual_set_22QGraphicsEffectPrivate12boundingRect',
+        self._valueOf(value),
+    )
+
+  @isEnabled.SET
+  def _setIsEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGraphicsEffectPrivate::isEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isEnabled', value, int)
+    #  writes the data member quint32 QGraphicsEffectPrivate::isEnabled
+    self.uglySide.call(
+        'ritual_set_22QGraphicsEffectPrivate9isEnabled', value,
+    )
+
+  @padding.SET
+  def _setPadding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGraphicsEffectPrivate::padding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('padding', value, int)
+    #  writes the data member quint32 QGraphicsEffectPrivate::padding
+    self.uglySide.call('ritual_set_22QGraphicsEffectPrivate7padding', value)
 
   @overload(QGraphicsEffectSource)
   @overload(NoneType)

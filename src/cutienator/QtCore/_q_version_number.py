@@ -34,11 +34,11 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVersionNumber that has a ritual and that Python can
-  call so far, 19 names in all: 'isNull', 'isNormalized', 'majorVersion',
-  'minorVersion', 'microVersion', 'normalized', 'segmentAt', 'segmentCount',
-  'isPrefixOf', 'compare', 'commonPrefix', 'toString', 'fromString',
-  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__'. It can be made
-  from Python, in 4 ways; see '__init__'.
+  call so far, 20 names in all: 'isNull', 'isNormalized', 'majorVersion',
+  'minorVersion', 'microVersion', 'normalized', 'segments', 'segmentAt',
+  'segmentCount', 'isPrefixOf', 'compare', 'commonPrefix', 'toString',
+  'fromString', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__'.
+  It can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,8 +47,6 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'QVersionNumber::QVersionNumber(QSpan<const int> args)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'QList<int> QVersionNumber::segments() const': gives a type Python
-    has no way to take yet.
   - Qt's 'const_iterator QVersionNumber::begin() const': gives a type Python
     has no way to take yet.
   - Qt's 'const_iterator QVersionNumber::end() const': gives a type Python
@@ -77,7 +75,7 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 41 functions Qt declares: 3 a template.
+  3 of the 42 functions Qt declares: 3 a template.
 
   What to expect
   --------------
@@ -93,8 +91,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     Python, in a new cute QVersionNumber.
   - Each name of Qt's QVersionNumber that has no cute function yet, 'begin',
     'cbegin', 'cend', 'constBegin', 'constEnd', 'crbegin', 'crend', 'end',
-    'rbegin', 'rend', 'segments', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'rbegin', 'rend', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,6 +278,22 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK14QVersionNumber10normalizedEv')
     return QVersionNumber._cuteOwning(address)
 
+  def segments(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QVersionNumber::segments() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#segments
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QVersionNumber::segments() const
+    address = self.uglySide.call('ritual_ZNK14QVersionNumber8segmentsEv')
+    return QList[int]._cuteOwning(address)
+
   @overload(int)
   def segmentAt(self, index: int) -> int:
     """
@@ -353,6 +367,18 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QVersionNumber:
+    """
+    Gives a new QVersionNumber made by Qt's copy constructor: a C++
+    QVersionNumber of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QVersionNumber(self)
+
+  def __deepcopy__(self, memo: dict) -> QVersionNumber:
+    """As '__copy__': C++ copies a QVersionNumber whole."""
+    return QVersionNumber(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QVersionNumber) -> bool:
@@ -617,6 +643,26 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QVersionNumberC1Eiii', maj, min, mic,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QVersionNumber) -> None:
+    """
+    Notes what was given, for Qt's 'QVersionNumber::QVersionNumber(const
+    QVersionNumber &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qversionnumber.html#QVersionNumber
+
+    Parameters
+    ----------
+
+    other : QVersionNumber
+      Passed on as a value: Qt reads the C++ QVersionNumber, which stays
+      Python's own.
+    """
+    #  QVersionNumber::QVersionNumber(const QVersionNumber &other)
+    self._noteCreation(QVersionNumber, lambda: Rituals.call(
+        'ritual_ZN14QVersionNumberC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -746,17 +792,6 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
         "'QVersionNumber.rend' has no cute function yet. Qt's "
         "'const_reverse_iterator QVersionNumber::rend() const': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def segments(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QVersionNumber::segments() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QVersionNumber.segments' has no cute function yet. Qt's "
-        "'QList<int> QVersionNumber::segments() const': gives a type Python "
-        "has no way to take yet.")
 
 
 #  Qt's 'QList<QVersionNumber>': the list of QVersionNumber, which

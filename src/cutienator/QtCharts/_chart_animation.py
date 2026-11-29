@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -44,7 +46,8 @@ class ChartAnimation(QVariantAnimation):
   Every function of Qt's ChartAnimation that has a ritual and that Python can
   call so far, 4 names in all: 'metaObject', 'tr', 'stopAndDestroyLater',
   'startChartAnimation'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's ChartAnimation that Python can read
+  are attributes, 1 in all: 'm_destructing'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,12 +149,26 @@ class ChartAnimation(QVariantAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ChartAnimation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_destructing = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_destructing.GET
+  def _getM_destructing(self) -> bool:
+    """
+    Reads Qt's data member 'bool ChartAnimation::m_destructing'.
+    """
+    #  reads the data member bool ChartAnimation::m_destructing
+    return self.uglySide.call('ritual_get_14ChartAnimation13m_destructing')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -174,6 +191,17 @@ class ChartAnimation(QVariantAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_destructing.SET
+  def _setM_destructing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ChartAnimation::m_destructing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_destructing', value, bool)
+    #  writes the data member bool ChartAnimation::m_destructing
+    self.uglySide.call('ritual_set_14ChartAnimation13m_destructing', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

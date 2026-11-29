@@ -104,6 +104,78 @@
     ],
     "ritual_drop_Qt3DAnimation_Animation_ClipAnimator__QVector_Qt3DAnimation_Animation_MappingData": [
       "nothing", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12ClipAnimator8m_clipId": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12ClipAnimator8m_clipId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12ClipAnimator10m_mapperId": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12ClipAnimator10m_mapperId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12ClipAnimator9m_clockId": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12ClipAnimator9m_clockId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12ClipAnimator9m_running": [
+      "bool", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12ClipAnimator9m_running": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12ClipAnimator7m_loops": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12ClipAnimator7m_loops": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12ClipAnimator18m_lastGlobalTimeNS": [
+      "long long", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12ClipAnimator18m_lastGlobalTimeNS": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12ClipAnimator15m_lastLocalTime": [
+      "double", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12ClipAnimator15m_lastLocalTime": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12ClipAnimator13m_mappingData": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12ClipAnimator13m_mappingData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12ClipAnimator13m_currentLoop": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12ClipAnimator13m_currentLoop": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12ClipAnimator12m_clipFormat": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12ClipAnimator12m_clipFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12ClipAnimator21m_normalizedLocalTime": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12ClipAnimator21m_normalizedLocalTime": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12ClipAnimator25m_lastNormalizedLocalTime": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12ClipAnimator25m_lastNormalizedLocalTime": [
+      "nothing", "address", "float"
     ]
   }
 }

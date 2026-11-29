@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QTexture2DMultisampleArrayForeign(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class QTexture2DMultisampleArrayForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QTexture2DMultisampleArrayForeign yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QTexture2DMultisampleArrayForeign yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +53,7 @@ class QTexture2DMultisampleArrayForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -108,9 +111,64 @@ class QTexture2DMultisampleArrayForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTexture2DMultisampleArrayForeign:
+    """
+    Gives a new QTexture2DMultisampleArrayForeign made by Qt's copy
+    constructor: a C++ QTexture2DMultisampleArrayForeign of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QTexture2DMultisampleArrayForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QTexture2DMultisampleArrayForeign:
+    """As '__copy__': C++ copies a QTexture2DMultisampleArrayForeign whole."""
+    return QTexture2DMultisampleArrayForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTexture2DMultisampleArrayForeign::QTexture2DMultisampleArrayForeign()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexture2dmultisamplearrayforeign.html
+    """
+    #  QTexture2DMultisampleArrayForeign::QTexture2DMultisampleArrayForeign()
+    self._noteCreation(
+        QTexture2DMultisampleArrayForeign, lambda: Rituals.call(
+            'ritual_ZN33QTexture2DMultisampleArrayForeignC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QTexture2DMultisampleArrayForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTexture2DMultisampleArrayForeign::QTexture2DMultisampleArrayForeign(
+    const QTexture2DMultisampleArrayForeign &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexture2dmultisamplearrayforeign.html
+
+    Parameters
+    ----------
+
+    other : QTexture2DMultisampleArrayForeign
+      Passed on as a value: Qt reads the C++
+      QTexture2DMultisampleArrayForeign, which stays Python's own.
+    """
+    #  QTexture2DMultisampleArrayForeign::
+    #      QTexture2DMultisampleArrayForeign(const
+    #      QTexture2DMultisampleArrayForeign &other)
+    self._noteCreation(
+        QTexture2DMultisampleArrayForeign, lambda: Rituals.call(
+            'ritual_ZN33QTexture2DMultisampleArrayForeignC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

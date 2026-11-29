@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,8 @@ class QOpenGLSharedResource(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QOpenGLSharedResource that has a ritual and that
   Python can call so far, 4 names in all: 'group', 'free',
   'invalidateResource', 'freeResource'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QOpenGLSharedResource that Python
+  can read are attributes, 1 in all: 'm_group'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,12 +123,32 @@ class QOpenGLSharedResource(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLSharedResource, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_group = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_group.GET
+  def _getM_group(self) -> Optional[QOpenGLContextGroup]:
+    """
+    Reads Qt's data member 'QOpenGLContextGroup *
+    QOpenGLSharedResource::m_group'.
+    """
+    #  reads the data member QOpenGLContextGroup *
+    #      QOpenGLSharedResource::m_group
+    address = self.uglySide.call(
+        'ritual_get_21QOpenGLSharedResource7m_group',
+    )
+    from . import QOpenGLContextGroup
+    return QOpenGLContextGroup._cuteAt(address)
 
   def group(self) -> Optional[QOpenGLContextGroup]:
     """
@@ -148,6 +171,22 @@ class QOpenGLSharedResource(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_group.SET
+  def _setM_group(self, value: QOpenGLContextGroup) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContextGroup *
+    QOpenGLSharedResource::m_group'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QOpenGLContextGroup
+    if not isinstance(value, (QOpenGLContextGroup, NoneType)):
+      raise TypeException('m_group', value, QOpenGLContextGroup, NoneType)
+    #  writes the data member QOpenGLContextGroup *
+    #      QOpenGLSharedResource::m_group
+    self.uglySide.call(
+        'ritual_set_21QOpenGLSharedResource7m_group', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

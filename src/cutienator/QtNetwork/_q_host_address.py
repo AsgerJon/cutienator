@@ -48,13 +48,11 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
   'isEqual', '__eq__', '__ne__', 'isNull', 'clear', 'isInSubnet',
   'isLoopback', 'isGlobal', 'isLinkLocal', 'isSiteLocal',
   'isUniqueLocalUnicast', 'isMulticast', 'isBroadcast', 'isPrivateUse'. It
-  can be made from Python, in 6 ways; see '__init__'.
+  can be made from Python, in 7 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QHostAddress::QHostAddress(const quint8 *ip6Addr)': names 'quint8',
-    which has no cute class yet.
   - Qt's 'QHostAddress::QHostAddress(const sockaddr *address)': names
     'sockaddr', which has no cute class yet.
   - Qt's 'QHostAddress::QHostAddress(QHostAddress &&other)': takes a type
@@ -67,8 +65,6 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QHostAddress &QHostAddress::operator=(SpecialAddress address)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'void QHostAddress::setAddress(const quint8 *ip6Addr)': names
-    'quint8', which has no cute class yet.
   - Qt's 'void QHostAddress::setAddress(const sockaddr *address)': names
     'sockaddr', which has no cute class yet.
   - Qt's 'bool QHostAddress::isInSubnet(const std::pair<QHostAddress, int>
@@ -418,6 +414,26 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     #  void QHostAddress::setAddress(quint32 ip4Addr)
     self.uglySide.call('ritual_ZN12QHostAddress10setAddressEj', ip4Addr)
 
+  @overload(list)
+  def setAddress(self, ip6Addr: list) -> None:
+    """
+    Calls Qt's 'void QHostAddress::setAddress(const quint8 *ip6Addr)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#setAddress
+
+    Parameters
+    ----------
+
+    ip6Addr : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QHostAddress::setAddress(const quint8 *ip6Addr)
+    ip6Addr = (ctypes.c_ubyte * len(ip6Addr))(*ip6Addr)
+    self.uglySide.call(
+        'ritual_ZN12QHostAddress10setAddressEPKh', ctypes.addressof(ip6Addr),
+    )
+
   @overload(QIPv6Address)
   def setAddress(self, ip6Addr: QIPv6Address) -> None:
     """
@@ -498,6 +514,17 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHostAddress:
+    """
+    Gives a new QHostAddress made by Qt's copy constructor: a C++
+    QHostAddress of its own, which Python owns, holding what this one holds.
+    """
+    return QHostAddress(self)
+
+  def __deepcopy__(self, memo: dict) -> QHostAddress:
+    """As '__copy__': C++ copies a QHostAddress whole."""
+    return QHostAddress(self)
 
   @overload(THIS)
   def __eq__(self, address: QHostAddress) -> bool:
@@ -627,6 +654,27 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     #  QHostAddress::QHostAddress(quint32 ip4Addr)
     self._noteCreation(QHostAddress, lambda: Rituals.call(
         'ritual_ZN12QHostAddressC1Ej', ip4Addr,
+    ))
+
+  @overload(list)
+  def __init__(self, ip6Addr: list) -> None:
+    """
+    Notes what was given, for Qt's 'QHostAddress::QHostAddress(const quint8
+    *ip6Addr)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostaddress.html#QHostAddress
+
+    Parameters
+    ----------
+
+    ip6Addr : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  QHostAddress::QHostAddress(const quint8 *ip6Addr)
+    ip6Addr = (ctypes.c_ubyte * len(ip6Addr))(*ip6Addr)
+    self._noteCreation(QHostAddress, lambda: Rituals.call(
+        'ritual_ZN12QHostAddressC1EPKh', ctypes.addressof(ip6Addr),
     ))
 
   @overload(QIPv6Address)

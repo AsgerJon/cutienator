@@ -48,6 +48,38 @@
     ],
     "ritual_own_ZN18QColumnViewPrivate15columnsInsertedERK11QModelIndexii": [
       "nothing", "address", "address", "int", "int"
+    ],
+    "ritual_get_18QColumnViewPrivate7columns": ["address", "address"],
+    "ritual_set_18QColumnViewPrivate7columns": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QColumnViewPrivate11columnSizes": ["address", "address"],
+    "ritual_set_18QColumnViewPrivate11columnSizes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QColumnViewPrivate15showResizeGrips": ["bool", "address"],
+    "ritual_set_18QColumnViewPrivate15showResizeGrips": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QColumnViewPrivate17showPreviewColumn": ["bool", "address"],
+    "ritual_set_18QColumnViewPrivate17showPreviewColumn": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QColumnViewPrivate6offset": ["int", "address"],
+    "ritual_set_18QColumnViewPrivate6offset": ["nothing", "address", "int"],
+    "ritual_get_18QColumnViewPrivate19animationConnection": [
+      "address", "address"
+    ],
+    "ritual_set_18QColumnViewPrivate19animationConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QColumnViewPrivate13previewWidget": ["address", "address"],
+    "ritual_set_18QColumnViewPrivate13previewWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QColumnViewPrivate13previewColumn": ["address", "address"],
+    "ritual_set_18QColumnViewPrivate13previewColumn": [
+      "nothing", "address", "address"
     ]
   }
 }

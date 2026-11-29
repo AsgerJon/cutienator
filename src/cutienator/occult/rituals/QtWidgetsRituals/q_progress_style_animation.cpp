@@ -109,3 +109,43 @@ bool ritual_own_ZNK23QProgressStyleAnimation14isUpdateNeededEv(
 
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+
+//  reads the data member int QProgressStyleAnimation::_speed
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QProgressStyleAnimation6_speed(
+    QProgressStyleAnimation *self) {
+  return self->_speed;
+}
+
+//  writes the data member int QProgressStyleAnimation::_speed
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QProgressStyleAnimation6_speed(
+    QProgressStyleAnimation *self,
+    int value) {
+  self->_speed = value;
+}
+
+//  reads the data member int QProgressStyleAnimation::_step
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QProgressStyleAnimation5_step(
+    QProgressStyleAnimation *self) {
+  return self->_step;
+}
+
+//  writes the data member int QProgressStyleAnimation::_step
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QProgressStyleAnimation5_step(
+    QProgressStyleAnimation *self,
+    int value) {
+  self->_step = value;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)

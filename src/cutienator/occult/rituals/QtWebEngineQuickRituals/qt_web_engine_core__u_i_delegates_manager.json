@@ -25,6 +25,102 @@
     ],
     "ritual_own_ZN15QtWebEngineCore18UIDelegatesManager8showMenuEP7QObject": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager6m_view": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager6m_view": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager12m_moduleList": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager12m_moduleList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager13menuComponent": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager13menuComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager17menuItemComponent": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager17menuItemComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager22menuSeparatorComponent": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager22menuSeparatorComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager20alertDialogComponent": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager20alertDialogComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager20colorDialogComponent": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager20colorDialogComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager22confirmDialogComponent": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager22confirmDialogComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager21promptDialogComponent": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager21promptDialogComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager19filePickerComponent": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager19filePickerComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager24directoryPickerComponent": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager24directoryPickerComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager29authenticationDialogComponent": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager29authenticationDialogComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager16toolTipComponent": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager16toolTipComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager20touchHandleComponent": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager20touchHandleComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager27touchSelectionMenuComponent": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager27touchSelectionMenuComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QtWebEngineCore18UIDelegatesManager22autofillPopupComponent": [
+      "address", "address"
+    ],
+    "ritual_set_15QtWebEngineCore18UIDelegatesManager22autofillPopupComponent": [
+      "nothing", "address", "address"
     ]
   }
 }

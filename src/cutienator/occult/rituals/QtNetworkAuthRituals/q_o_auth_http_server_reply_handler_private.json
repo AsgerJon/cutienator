@@ -37,6 +37,51 @@
     ],
     "ritual_ZN35QOAuthHttpServerReplyHandlerPrivate6listenERK12QHostAddresst": [
       "bool", "address", "address", "unsigned short"
+    ],
+    "ritual_ZN35QOAuthHttpServerReplyHandlerPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_35QOAuthHttpServerReplyHandlerPrivate10httpServer": [
+      "address", "address"
+    ],
+    "ritual_set_35QOAuthHttpServerReplyHandlerPrivate10httpServer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QOAuthHttpServerReplyHandlerPrivate4text": [
+      "text", "address"
+    ],
+    "ritual_set_35QOAuthHttpServerReplyHandlerPrivate4text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_35QOAuthHttpServerReplyHandlerPrivate4path": [
+      "text", "address"
+    ],
+    "ritual_set_35QOAuthHttpServerReplyHandlerPrivate4path": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_35QOAuthHttpServerReplyHandlerPrivate15callbackAddress": [
+      "address", "address"
+    ],
+    "ritual_set_35QOAuthHttpServerReplyHandlerPrivate15callbackAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QOAuthHttpServerReplyHandlerPrivate16callbackHostname": [
+      "text", "address"
+    ],
+    "ritual_set_35QOAuthHttpServerReplyHandlerPrivate16callbackHostname": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_35QOAuthHttpServerReplyHandlerPrivate12callbackPort": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_35QOAuthHttpServerReplyHandlerPrivate12callbackPort": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_35QOAuthHttpServerReplyHandlerPrivate5q_ptr": [
+      "address", "address"
+    ],
+    "ritual_set_35QOAuthHttpServerReplyHandlerPrivate5q_ptr": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -7,6 +7,25 @@
   "sigils": {
     "ritual_ZN18QGraphicsItemCacheC1Ev": ["address"],
     "ritual_ZN18QGraphicsItemCache5purgeEv": ["nothing", "address"],
-    "ritual_ZN18QGraphicsItemCacheD1Ev": ["nothing", "address"]
+    "ritual_ZN18QGraphicsItemCacheD1Ev": ["nothing", "address"],
+    "ritual_ZN18QGraphicsItemCacheC1ERKS_": ["address", "address"],
+    "ritual_get_18QGraphicsItemCache12boundingRect": ["address", "address"],
+    "ritual_set_18QGraphicsItemCache12boundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGraphicsItemCache9fixedSize": ["address", "address"],
+    "ritual_set_18QGraphicsItemCache9fixedSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGraphicsItemCache3key": ["address", "address"],
+    "ritual_set_18QGraphicsItemCache3key": ["nothing", "address", "address"],
+    "ritual_get_18QGraphicsItemCache7exposed": ["address", "address"],
+    "ritual_set_18QGraphicsItemCache7exposed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGraphicsItemCache10allExposed": ["bool", "address"],
+    "ritual_set_18QGraphicsItemCache10allExposed": [
+      "nothing", "address", "bool"
+    ]
   }
 }

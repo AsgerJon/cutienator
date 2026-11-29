@@ -123,3 +123,37 @@ bool ritual_own_ZN22QQuickFrictionAffector14affectParticleEP18QQuickParticleData
       d,
       dt);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickFrictionAffector::m_factor
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickFrictionAffector8m_factor(
+    QQuickFrictionAffector *self) {
+  return self->m_factor;
+}
+
+//  writes the data member qreal QQuickFrictionAffector::m_factor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFrictionAffector8m_factor(
+    QQuickFrictionAffector *self,
+    qreal value) {
+  self->m_factor = value;
+}
+
+//  reads the data member qreal QQuickFrictionAffector::m_threshold
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickFrictionAffector11m_threshold(
+    QQuickFrictionAffector *self) {
+  return self->m_threshold;
+}
+
+//  writes the data member qreal QQuickFrictionAffector::m_threshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFrictionAffector11m_threshold(
+    QQuickFrictionAffector *self,
+    qreal value) {
+  self->m_threshold = value;
+}

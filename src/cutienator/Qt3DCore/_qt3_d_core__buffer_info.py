@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from . import Qt3DCore
 
 
 class BufferInfo(CuteMixin, metaclass=MetaCute):
@@ -33,7 +37,10 @@ class BufferInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's Qt3DCore::BufferInfo yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's Qt3DCore::BufferInfo
+  that Python can read are attributes, 8 in all: 'data', 'type', 'dataSize',
+  'count', 'byteStride', 'byteOffset', 'restartEnabled', 'restartIndexValue';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +84,19 @@ class BufferInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::BufferInfo, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  data = Field()
+  type = Field()
+  dataSize = Field()
+  count = Field()
+  byteStride = Field()
+  byteOffset = Field()
+  restartEnabled = Field()
+  restartIndexValue = Field()
 
   #  Virtual Variables
 
@@ -84,9 +104,183 @@ class BufferInfo(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @data.GET
+  def _getData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray Qt3DCore::BufferInfo::data' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DCore::BufferInfo. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray Qt3DCore::BufferInfo::data
+    address = self.uglySide.call('ritual_get_8Qt3DCore10BufferInfo4data')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @type.GET
+  def _getType(self) -> Qt3DCore.QAttribute.VertexBaseType:
+    """
+    Reads Qt's data member 'Qt3DCore::QAttribute::VertexBaseType
+    Qt3DCore::BufferInfo::type'.
+    """
+    #  reads the data member Qt3DCore::QAttribute::VertexBaseType
+    #      Qt3DCore::BufferInfo::type
+    return Qt3DCore.QAttribute.VertexBaseType(self.uglySide.call(
+        'ritual_get_8Qt3DCore10BufferInfo4type',
+    ))
+
+  @dataSize.GET
+  def _getDataSize(self) -> int:
+    """
+    Reads Qt's data member 'uint Qt3DCore::BufferInfo::dataSize'.
+    """
+    #  reads the data member uint Qt3DCore::BufferInfo::dataSize
+    return self.uglySide.call('ritual_get_8Qt3DCore10BufferInfo8dataSize')
+
+  @count.GET
+  def _getCount(self) -> int:
+    """
+    Reads Qt's data member 'uint Qt3DCore::BufferInfo::count'.
+    """
+    #  reads the data member uint Qt3DCore::BufferInfo::count
+    return self.uglySide.call('ritual_get_8Qt3DCore10BufferInfo5count')
+
+  @byteStride.GET
+  def _getByteStride(self) -> int:
+    """
+    Reads Qt's data member 'uint Qt3DCore::BufferInfo::byteStride'.
+    """
+    #  reads the data member uint Qt3DCore::BufferInfo::byteStride
+    return self.uglySide.call('ritual_get_8Qt3DCore10BufferInfo10byteStride')
+
+  @byteOffset.GET
+  def _getByteOffset(self) -> int:
+    """
+    Reads Qt's data member 'uint Qt3DCore::BufferInfo::byteOffset'.
+    """
+    #  reads the data member uint Qt3DCore::BufferInfo::byteOffset
+    return self.uglySide.call('ritual_get_8Qt3DCore10BufferInfo10byteOffset')
+
+  @restartEnabled.GET
+  def _getRestartEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DCore::BufferInfo::restartEnabled'.
+    """
+    #  reads the data member bool Qt3DCore::BufferInfo::restartEnabled
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore10BufferInfo14restartEnabled',
+    )
+
+  @restartIndexValue.GET
+  def _getRestartIndexValue(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DCore::BufferInfo::restartIndexValue'.
+    """
+    #  reads the data member int Qt3DCore::BufferInfo::restartIndexValue
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore10BufferInfo17restartIndexValue',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.SET
+  def _setData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray Qt3DCore::BufferInfo::data'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('data', value, QByteArray)
+    #  writes the data member QByteArray Qt3DCore::BufferInfo::data
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore10BufferInfo4data', self._valueOf(value),
+    )
+
+  @type.SET
+  def _setType(self, value: Qt3DCore.QAttribute.VertexBaseType) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAttribute::VertexBaseType
+    Qt3DCore::BufferInfo::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QAttribute.VertexBaseType):
+      raise TypeException('type', value, Qt3DCore.QAttribute.VertexBaseType)
+    #  writes the data member Qt3DCore::QAttribute::VertexBaseType
+    #      Qt3DCore::BufferInfo::type
+    self.uglySide.call('ritual_set_8Qt3DCore10BufferInfo4type', value.value)
+
+  @dataSize.SET
+  def _setDataSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint Qt3DCore::BufferInfo::dataSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dataSize', value, int)
+    #  writes the data member uint Qt3DCore::BufferInfo::dataSize
+    self.uglySide.call('ritual_set_8Qt3DCore10BufferInfo8dataSize', value)
+
+  @count.SET
+  def _setCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint Qt3DCore::BufferInfo::count'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('count', value, int)
+    #  writes the data member uint Qt3DCore::BufferInfo::count
+    self.uglySide.call('ritual_set_8Qt3DCore10BufferInfo5count', value)
+
+  @byteStride.SET
+  def _setByteStride(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint Qt3DCore::BufferInfo::byteStride'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('byteStride', value, int)
+    #  writes the data member uint Qt3DCore::BufferInfo::byteStride
+    self.uglySide.call('ritual_set_8Qt3DCore10BufferInfo10byteStride', value)
+
+  @byteOffset.SET
+  def _setByteOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint Qt3DCore::BufferInfo::byteOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('byteOffset', value, int)
+    #  writes the data member uint Qt3DCore::BufferInfo::byteOffset
+    self.uglySide.call('ritual_set_8Qt3DCore10BufferInfo10byteOffset', value)
+
+  @restartEnabled.SET
+  def _setRestartEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DCore::BufferInfo::restartEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('restartEnabled', value, bool)
+    #  writes the data member bool Qt3DCore::BufferInfo::restartEnabled
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore10BufferInfo14restartEnabled', value,
+    )
+
+  @restartIndexValue.SET
+  def _setRestartIndexValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DCore::BufferInfo::restartIndexValue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('restartIndexValue', value, int)
+    #  writes the data member int Qt3DCore::BufferInfo::restartIndexValue
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore10BufferInfo17restartIndexValue', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +289,18 @@ class BufferInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> BufferInfo:
+    """
+    Gives a new Qt3DCore::BufferInfo made by Qt's copy constructor: a C++
+    Qt3DCore::BufferInfo of its own, which Python owns, holding what this one
+    holds.
+    """
+    return BufferInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> BufferInfo:
+    """As '__copy__': C++ copies a Qt3DCore::BufferInfo whole."""
+    return BufferInfo(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,6 +318,27 @@ class BufferInfo(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::BufferInfo::BufferInfo()
     self._noteCreation(BufferInfo, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore10BufferInfoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: BufferInfo) -> None:
+    """
+    Notes what was given, for Qt's 'Qt3DCore::BufferInfo::BufferInfo(const
+    Qt3DCore::BufferInfo &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-bufferinfo.html#BufferInfo
+
+    Parameters
+    ----------
+
+    other : BufferInfo
+      Passed on as a value: Qt reads the C++ Qt3DCore::BufferInfo, which
+      stays Python's own.
+    """
+    #  Qt3DCore::BufferInfo::BufferInfo(const Qt3DCore::BufferInfo &other)
+    self._noteCreation(BufferInfo, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore10BufferInfoC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

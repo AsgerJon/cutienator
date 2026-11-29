@@ -22,6 +22,18 @@
     ],
     "ritual_take_QAccessibleTextUpdateEvent": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_26QAccessibleTextUpdateEvent10m_position": ["int", "address"],
+    "ritual_set_26QAccessibleTextUpdateEvent10m_position": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QAccessibleTextUpdateEvent9m_oldText": ["text", "address"],
+    "ritual_set_26QAccessibleTextUpdateEvent9m_oldText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QAccessibleTextUpdateEvent6m_text": ["text", "address"],
+    "ritual_set_26QAccessibleTextUpdateEvent6m_text": [
+      "nothing", "address", "text"
     ]
   }
 }

@@ -686,3 +686,591 @@ QVector3D *ritual_ZNK16CustomRenderItem21sliceFrameThicknessesEv(
     const CustomRenderItem *self) {
   return new QVector3D(self->sliceFrameThicknesses());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member GLuint CustomRenderItem::m_texture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_16CustomRenderItem9m_texture(CustomRenderItem *self) {
+  return self->m_texture;
+}
+
+//  writes the data member GLuint CustomRenderItem::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem9m_texture(
+    CustomRenderItem *self,
+    GLuint value) {
+  self->m_texture = value;
+}
+
+//  reads the data member QVector3D CustomRenderItem::m_scaling
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16CustomRenderItem9m_scaling(CustomRenderItem *self) {
+  return &self->m_scaling;
+}
+
+//  writes the data member QVector3D CustomRenderItem::m_scaling
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem9m_scaling(
+    CustomRenderItem *self,
+    const QVector3D *value) {
+  self->m_scaling = *value;
+}
+
+//  reads the data member QVector3D CustomRenderItem::m_origScaling
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16CustomRenderItem13m_origScaling(
+    CustomRenderItem *self) {
+  return &self->m_origScaling;
+}
+
+//  writes the data member QVector3D CustomRenderItem::m_origScaling
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem13m_origScaling(
+    CustomRenderItem *self,
+    const QVector3D *value) {
+  self->m_origScaling = *value;
+}
+
+//  reads the data member QVector3D CustomRenderItem::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16CustomRenderItem10m_position(
+    CustomRenderItem *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D CustomRenderItem::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem10m_position(
+    CustomRenderItem *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QVector3D CustomRenderItem::m_origPosition
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16CustomRenderItem14m_origPosition(
+    CustomRenderItem *self) {
+  return &self->m_origPosition;
+}
+
+//  writes the data member QVector3D CustomRenderItem::m_origPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem14m_origPosition(
+    CustomRenderItem *self,
+    const QVector3D *value) {
+  self->m_origPosition = *value;
+}
+
+//  reads the data member bool CustomRenderItem::m_positionAbsolute
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CustomRenderItem18m_positionAbsolute(
+    CustomRenderItem *self) {
+  return self->m_positionAbsolute;
+}
+
+//  writes the data member bool CustomRenderItem::m_positionAbsolute
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem18m_positionAbsolute(
+    CustomRenderItem *self,
+    bool value) {
+  self->m_positionAbsolute = value;
+}
+
+//  reads the data member bool CustomRenderItem::m_scalingAbsolute
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CustomRenderItem17m_scalingAbsolute(
+    CustomRenderItem *self) {
+  return self->m_scalingAbsolute;
+}
+
+//  writes the data member bool CustomRenderItem::m_scalingAbsolute
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem17m_scalingAbsolute(
+    CustomRenderItem *self,
+    bool value) {
+  self->m_scalingAbsolute = value;
+}
+
+//  reads the data member ObjectHelper * CustomRenderItem::m_object
+extern "C" Q_DECL_EXPORT
+ObjectHelper *ritual_get_16CustomRenderItem8m_object(
+    CustomRenderItem *self) {
+  return self->m_object;
+}
+
+//  writes the data member ObjectHelper * CustomRenderItem::m_object
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem8m_object(
+    CustomRenderItem *self,
+    ObjectHelper *value) {
+  self->m_object = value;
+}
+
+//  reads the data member bool CustomRenderItem::m_needBlend
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CustomRenderItem11m_needBlend(CustomRenderItem *self) {
+  return self->m_needBlend;
+}
+
+//  writes the data member bool CustomRenderItem::m_needBlend
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem11m_needBlend(
+    CustomRenderItem *self,
+    bool value) {
+  self->m_needBlend = value;
+}
+
+//  reads the data member bool CustomRenderItem::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CustomRenderItem9m_visible(CustomRenderItem *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool CustomRenderItem::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem9m_visible(
+    CustomRenderItem *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member bool CustomRenderItem::m_valid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CustomRenderItem7m_valid(CustomRenderItem *self) {
+  return self->m_valid;
+}
+
+//  writes the data member bool CustomRenderItem::m_valid
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem7m_valid(
+    CustomRenderItem *self,
+    bool value) {
+  self->m_valid = value;
+}
+
+//  reads the data member int CustomRenderItem::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_16CustomRenderItem7m_index(CustomRenderItem *self) {
+  return self->m_index;
+}
+
+//  writes the data member int CustomRenderItem::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem7m_index(
+    CustomRenderItem *self,
+    int value) {
+  self->m_index = value;
+}
+
+//  reads the data member bool CustomRenderItem::m_shadowCasting
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CustomRenderItem15m_shadowCasting(CustomRenderItem *self) {
+  return self->m_shadowCasting;
+}
+
+//  writes the data member bool CustomRenderItem::m_shadowCasting
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem15m_shadowCasting(
+    CustomRenderItem *self,
+    bool value) {
+  self->m_shadowCasting = value;
+}
+
+//  reads the data member bool CustomRenderItem::m_isFacingCamera
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CustomRenderItem16m_isFacingCamera(
+    CustomRenderItem *self) {
+  return self->m_isFacingCamera;
+}
+
+//  writes the data member bool CustomRenderItem::m_isFacingCamera
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem16m_isFacingCamera(
+    CustomRenderItem *self,
+    bool value) {
+  self->m_isFacingCamera = value;
+}
+
+//  reads the data member QCustom3DItem * CustomRenderItem::m_item
+extern "C" Q_DECL_EXPORT
+QCustom3DItem *ritual_get_16CustomRenderItem6m_item(CustomRenderItem *self) {
+  return self->m_item;
+}
+
+//  writes the data member QCustom3DItem * CustomRenderItem::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem6m_item(
+    CustomRenderItem *self,
+    QCustom3DItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member Abstract3DRenderer * CustomRenderItem::m_renderer
+extern "C" Q_DECL_EXPORT
+Abstract3DRenderer *ritual_get_16CustomRenderItem10m_renderer(
+    CustomRenderItem *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member Abstract3DRenderer * CustomRenderItem::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem10m_renderer(
+    CustomRenderItem *self,
+    Abstract3DRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member bool CustomRenderItem::m_labelItem
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CustomRenderItem11m_labelItem(CustomRenderItem *self) {
+  return self->m_labelItem;
+}
+
+//  writes the data member bool CustomRenderItem::m_labelItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem11m_labelItem(
+    CustomRenderItem *self,
+    bool value) {
+  self->m_labelItem = value;
+}
+
+//  reads the data member int CustomRenderItem::m_textureWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_16CustomRenderItem14m_textureWidth(CustomRenderItem *self) {
+  return self->m_textureWidth;
+}
+
+//  writes the data member int CustomRenderItem::m_textureWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem14m_textureWidth(
+    CustomRenderItem *self,
+    int value) {
+  self->m_textureWidth = value;
+}
+
+//  reads the data member int CustomRenderItem::m_textureHeight
+extern "C" Q_DECL_EXPORT
+int ritual_get_16CustomRenderItem15m_textureHeight(CustomRenderItem *self) {
+  return self->m_textureHeight;
+}
+
+//  writes the data member int CustomRenderItem::m_textureHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem15m_textureHeight(
+    CustomRenderItem *self,
+    int value) {
+  self->m_textureHeight = value;
+}
+
+//  reads the data member int CustomRenderItem::m_textureDepth
+extern "C" Q_DECL_EXPORT
+int ritual_get_16CustomRenderItem14m_textureDepth(CustomRenderItem *self) {
+  return self->m_textureDepth;
+}
+
+//  writes the data member int CustomRenderItem::m_textureDepth
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem14m_textureDepth(
+    CustomRenderItem *self,
+    int value) {
+  self->m_textureDepth = value;
+}
+
+//  reads the data member QList<QVector4D> CustomRenderItem::m_colorTable
+extern "C" Q_DECL_EXPORT
+QList<QVector4D> *ritual_get_16CustomRenderItem12m_colorTable(
+    CustomRenderItem *self) {
+  return &self->m_colorTable;
+}
+
+//  writes the data member QList<QVector4D> CustomRenderItem::m_colorTable
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem12m_colorTable(
+    CustomRenderItem *self,
+    const QList<QVector4D> *value) {
+  self->m_colorTable = *value;
+}
+
+//  reads the data member bool CustomRenderItem::m_isVolume
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CustomRenderItem10m_isVolume(CustomRenderItem *self) {
+  return self->m_isVolume;
+}
+
+//  writes the data member bool CustomRenderItem::m_isVolume
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem10m_isVolume(
+    CustomRenderItem *self,
+    bool value) {
+  self->m_isVolume = value;
+}
+
+//  reads the data member QImage::Format CustomRenderItem::m_textureFormat
+extern "C" Q_DECL_EXPORT
+QImage::Format ritual_get_16CustomRenderItem15m_textureFormat(
+    CustomRenderItem *self) {
+  return self->m_textureFormat;
+}
+
+//  writes the data member QImage::Format CustomRenderItem::m_textureFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem15m_textureFormat(
+    CustomRenderItem *self,
+    QImage::Format value) {
+  self->m_textureFormat = value;
+}
+
+//  reads the data member int CustomRenderItem::m_sliceIndexX
+extern "C" Q_DECL_EXPORT
+int ritual_get_16CustomRenderItem13m_sliceIndexX(CustomRenderItem *self) {
+  return self->m_sliceIndexX;
+}
+
+//  writes the data member int CustomRenderItem::m_sliceIndexX
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem13m_sliceIndexX(
+    CustomRenderItem *self,
+    int value) {
+  self->m_sliceIndexX = value;
+}
+
+//  reads the data member int CustomRenderItem::m_sliceIndexY
+extern "C" Q_DECL_EXPORT
+int ritual_get_16CustomRenderItem13m_sliceIndexY(CustomRenderItem *self) {
+  return self->m_sliceIndexY;
+}
+
+//  writes the data member int CustomRenderItem::m_sliceIndexY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem13m_sliceIndexY(
+    CustomRenderItem *self,
+    int value) {
+  self->m_sliceIndexY = value;
+}
+
+//  reads the data member int CustomRenderItem::m_sliceIndexZ
+extern "C" Q_DECL_EXPORT
+int ritual_get_16CustomRenderItem13m_sliceIndexZ(CustomRenderItem *self) {
+  return self->m_sliceIndexZ;
+}
+
+//  writes the data member int CustomRenderItem::m_sliceIndexZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem13m_sliceIndexZ(
+    CustomRenderItem *self,
+    int value) {
+  self->m_sliceIndexZ = value;
+}
+
+//  reads the data member QVector3D CustomRenderItem::m_sliceFractions
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16CustomRenderItem16m_sliceFractions(
+    CustomRenderItem *self) {
+  return &self->m_sliceFractions;
+}
+
+//  writes the data member QVector3D CustomRenderItem::m_sliceFractions
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem16m_sliceFractions(
+    CustomRenderItem *self,
+    const QVector3D *value) {
+  self->m_sliceFractions = *value;
+}
+
+//  reads the data member float CustomRenderItem::m_alphaMultiplier
+extern "C" Q_DECL_EXPORT
+float ritual_get_16CustomRenderItem17m_alphaMultiplier(
+    CustomRenderItem *self) {
+  return self->m_alphaMultiplier;
+}
+
+//  writes the data member float CustomRenderItem::m_alphaMultiplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem17m_alphaMultiplier(
+    CustomRenderItem *self,
+    float value) {
+  self->m_alphaMultiplier = value;
+}
+
+//  reads the data member bool CustomRenderItem::m_preserveOpacity
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CustomRenderItem17m_preserveOpacity(
+    CustomRenderItem *self) {
+  return self->m_preserveOpacity;
+}
+
+//  writes the data member bool CustomRenderItem::m_preserveOpacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem17m_preserveOpacity(
+    CustomRenderItem *self,
+    bool value) {
+  self->m_preserveOpacity = value;
+}
+
+//  reads the data member bool CustomRenderItem::m_useHighDefShader
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CustomRenderItem18m_useHighDefShader(
+    CustomRenderItem *self) {
+  return self->m_useHighDefShader;
+}
+
+//  writes the data member bool CustomRenderItem::m_useHighDefShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem18m_useHighDefShader(
+    CustomRenderItem *self,
+    bool value) {
+  self->m_useHighDefShader = value;
+}
+
+//  reads the data member QVector3D CustomRenderItem::m_minBounds
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16CustomRenderItem11m_minBounds(
+    CustomRenderItem *self) {
+  return &self->m_minBounds;
+}
+
+//  writes the data member QVector3D CustomRenderItem::m_minBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem11m_minBounds(
+    CustomRenderItem *self,
+    const QVector3D *value) {
+  self->m_minBounds = *value;
+}
+
+//  reads the data member QVector3D CustomRenderItem::m_maxBounds
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16CustomRenderItem11m_maxBounds(
+    CustomRenderItem *self) {
+  return &self->m_maxBounds;
+}
+
+//  writes the data member QVector3D CustomRenderItem::m_maxBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem11m_maxBounds(
+    CustomRenderItem *self,
+    const QVector3D *value) {
+  self->m_maxBounds = *value;
+}
+
+//  reads the data member QVector3D CustomRenderItem::m_minBoundsNormal
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16CustomRenderItem17m_minBoundsNormal(
+    CustomRenderItem *self) {
+  return &self->m_minBoundsNormal;
+}
+
+//  writes the data member QVector3D CustomRenderItem::m_minBoundsNormal
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem17m_minBoundsNormal(
+    CustomRenderItem *self,
+    const QVector3D *value) {
+  self->m_minBoundsNormal = *value;
+}
+
+//  reads the data member QVector3D CustomRenderItem::m_maxBoundsNormal
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16CustomRenderItem17m_maxBoundsNormal(
+    CustomRenderItem *self) {
+  return &self->m_maxBoundsNormal;
+}
+
+//  writes the data member QVector3D CustomRenderItem::m_maxBoundsNormal
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem17m_maxBoundsNormal(
+    CustomRenderItem *self,
+    const QVector3D *value) {
+  self->m_maxBoundsNormal = *value;
+}
+
+//  reads the data member bool CustomRenderItem::m_drawSlices
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CustomRenderItem12m_drawSlices(CustomRenderItem *self) {
+  return self->m_drawSlices;
+}
+
+//  writes the data member bool CustomRenderItem::m_drawSlices
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem12m_drawSlices(
+    CustomRenderItem *self,
+    bool value) {
+  self->m_drawSlices = value;
+}
+
+//  reads the data member bool CustomRenderItem::m_drawSliceFrames
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CustomRenderItem17m_drawSliceFrames(
+    CustomRenderItem *self) {
+  return self->m_drawSliceFrames;
+}
+
+//  writes the data member bool CustomRenderItem::m_drawSliceFrames
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem17m_drawSliceFrames(
+    CustomRenderItem *self,
+    bool value) {
+  self->m_drawSliceFrames = value;
+}
+
+//  reads the data member QVector4D CustomRenderItem::m_sliceFrameColor
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_16CustomRenderItem17m_sliceFrameColor(
+    CustomRenderItem *self) {
+  return &self->m_sliceFrameColor;
+}
+
+//  writes the data member QVector4D CustomRenderItem::m_sliceFrameColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem17m_sliceFrameColor(
+    CustomRenderItem *self,
+    const QVector4D *value) {
+  self->m_sliceFrameColor = *value;
+}
+
+//  reads the data member QVector3D CustomRenderItem::m_sliceFrameWidths
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16CustomRenderItem18m_sliceFrameWidths(
+    CustomRenderItem *self) {
+  return &self->m_sliceFrameWidths;
+}
+
+//  writes the data member QVector3D CustomRenderItem::m_sliceFrameWidths
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem18m_sliceFrameWidths(
+    CustomRenderItem *self,
+    const QVector3D *value) {
+  self->m_sliceFrameWidths = *value;
+}
+
+//  reads the data member QVector3D CustomRenderItem::m_sliceFrameGaps
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16CustomRenderItem16m_sliceFrameGaps(
+    CustomRenderItem *self) {
+  return &self->m_sliceFrameGaps;
+}
+
+//  writes the data member QVector3D CustomRenderItem::m_sliceFrameGaps
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem16m_sliceFrameGaps(
+    CustomRenderItem *self,
+    const QVector3D *value) {
+  self->m_sliceFrameGaps = *value;
+}
+
+//  reads the data member QVector3D CustomRenderItem::m_sliceFrameThicknesses
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16CustomRenderItem23m_sliceFrameThicknesses(
+    CustomRenderItem *self) {
+  return &self->m_sliceFrameThicknesses;
+}
+
+//  writes the data member QVector3D
+//      CustomRenderItem::m_sliceFrameThicknesses
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CustomRenderItem23m_sliceFrameThicknesses(
+    CustomRenderItem *self,
+    const QVector3D *value) {
+  self->m_sliceFrameThicknesses = *value;
+}

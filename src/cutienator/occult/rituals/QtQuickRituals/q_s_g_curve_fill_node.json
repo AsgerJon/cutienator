@@ -92,6 +92,46 @@
     "ritual_own_ZN16QSGCurveFillNode25setUseStandardDerivativesEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_drop_QSGCurveFillNode__QList_quint32": ["nothing", "address"]
+    "ritual_drop_QSGCurveFillNode__QList_quint32": ["nothing", "address"],
+    "ritual_get_16QSGCurveFillNode17m_uncookedIndexes": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGCurveFillNode17m_uncookedIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGCurveFillNode14m_fillGradient": ["address", "address"],
+    "ritual_set_16QSGCurveFillNode14m_fillGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGCurveFillNode17m_textureProvider": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGCurveFillNode17m_textureProvider": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGCurveFillNode12m_boundsSize": ["address", "address"],
+    "ritual_set_16QSGCurveFillNode12m_boundsSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGCurveFillNode15m_fillTransform": ["address", "address"],
+    "ritual_set_16QSGCurveFillNode15m_fillTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGCurveFillNode7m_color": ["address", "address"],
+    "ritual_set_16QSGCurveFillNode7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGCurveFillNode14m_gradientType": ["int", "address"],
+    "ritual_set_16QSGCurveFillNode14m_gradientType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGCurveFillNode7m_debug": ["float", "address"],
+    "ritual_set_16QSGCurveFillNode7m_debug": ["nothing", "address", "float"],
+    "ritual_get_16QSGCurveFillNode24m_useStandardDerivatives": [
+      "bool", "address"
+    ],
+    "ritual_set_16QSGCurveFillNode24m_useStandardDerivatives": [
+      "nothing", "address", "bool"
+    ]
   }
 }

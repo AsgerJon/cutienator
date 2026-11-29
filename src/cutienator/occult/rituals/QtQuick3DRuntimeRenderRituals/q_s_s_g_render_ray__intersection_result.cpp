@@ -41,3 +41,130 @@ void ritual_ZN13QSSGRenderRay18IntersectionResultD1Ev(
     QSSGRenderRay::IntersectionResult *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderRay::IntersectionResult::IntersectionResult(const
+//      QSSGRenderRay::IntersectionResult &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderRay::IntersectionResult *ritual_ZN13QSSGRenderRay18IntersectionResultC1ERKS0_(
+    const QSSGRenderRay::IntersectionResult *other) {
+  return new QSSGRenderRay::IntersectionResult(*other);
+}
+
+//  reads the data member bool QSSGRenderRay::IntersectionResult::intersects
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QSSGRenderRay18IntersectionResult10intersects(
+    QSSGRenderRay::IntersectionResult *self) {
+  return self->intersects;
+}
+
+//  writes the data member bool QSSGRenderRay::IntersectionResult::intersects
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGRenderRay18IntersectionResult10intersects(
+    QSSGRenderRay::IntersectionResult *self,
+    bool value) {
+  self->intersects = value;
+}
+
+//  reads the data member float
+//      QSSGRenderRay::IntersectionResult::rayLengthSquared
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QSSGRenderRay18IntersectionResult16rayLengthSquared(
+    QSSGRenderRay::IntersectionResult *self) {
+  return self->rayLengthSquared;
+}
+
+//  writes the data member float
+//      QSSGRenderRay::IntersectionResult::rayLengthSquared
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGRenderRay18IntersectionResult16rayLengthSquared(
+    QSSGRenderRay::IntersectionResult *self,
+    float value) {
+  self->rayLengthSquared = value;
+}
+
+//  reads the data member QVector2D QSSGRenderRay::IntersectionResult::relXY
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_13QSSGRenderRay18IntersectionResult5relXY(
+    QSSGRenderRay::IntersectionResult *self) {
+  return &self->relXY;
+}
+
+//  writes the data member QVector2D QSSGRenderRay::IntersectionResult::relXY
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGRenderRay18IntersectionResult5relXY(
+    QSSGRenderRay::IntersectionResult *self,
+    const QVector2D *value) {
+  self->relXY = *value;
+}
+
+//  reads the data member QVector3D
+//      QSSGRenderRay::IntersectionResult::scenePosition
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_13QSSGRenderRay18IntersectionResult13scenePosition(
+    QSSGRenderRay::IntersectionResult *self) {
+  return &self->scenePosition;
+}
+
+//  writes the data member QVector3D
+//      QSSGRenderRay::IntersectionResult::scenePosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGRenderRay18IntersectionResult13scenePosition(
+    QSSGRenderRay::IntersectionResult *self,
+    const QVector3D *value) {
+  self->scenePosition = *value;
+}
+
+//  reads the data member QVector3D
+//      QSSGRenderRay::IntersectionResult::localPosition
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_13QSSGRenderRay18IntersectionResult13localPosition(
+    QSSGRenderRay::IntersectionResult *self) {
+  return &self->localPosition;
+}
+
+//  writes the data member QVector3D
+//      QSSGRenderRay::IntersectionResult::localPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGRenderRay18IntersectionResult13localPosition(
+    QSSGRenderRay::IntersectionResult *self,
+    const QVector3D *value) {
+  self->localPosition = *value;
+}
+
+//  reads the data member QVector3D
+//      QSSGRenderRay::IntersectionResult::faceNormal
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_13QSSGRenderRay18IntersectionResult10faceNormal(
+    QSSGRenderRay::IntersectionResult *self) {
+  return &self->faceNormal;
+}
+
+//  writes the data member QVector3D
+//      QSSGRenderRay::IntersectionResult::faceNormal
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGRenderRay18IntersectionResult10faceNormal(
+    QSSGRenderRay::IntersectionResult *self,
+    const QVector3D *value) {
+  self->faceNormal = *value;
+}
+
+//  reads the data member QVector3D
+//      QSSGRenderRay::IntersectionResult::sceneFaceNormal
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_13QSSGRenderRay18IntersectionResult15sceneFaceNormal(
+    QSSGRenderRay::IntersectionResult *self) {
+  return &self->sceneFaceNormal;
+}
+
+//  writes the data member QVector3D
+//      QSSGRenderRay::IntersectionResult::sceneFaceNormal
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGRenderRay18IntersectionResult15sceneFaceNormal(
+    QSSGRenderRay::IntersectionResult *self,
+    const QVector3D *value) {
+  self->sceneFaceNormal = *value;
+}

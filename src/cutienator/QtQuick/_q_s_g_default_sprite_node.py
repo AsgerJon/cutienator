@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QSGSpriteNode, QSGTexture
@@ -51,7 +53,17 @@ class QSGDefaultSpriteNode(QSGSpriteNode):
   Python can call so far, 9 names in all: 'setTexture', 'setTime',
   'setSourceA', 'setSourceB', 'setSpriteSize', 'setSheetSize', 'setSize',
   'setFiltering', 'update'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QSGDefaultSpriteNode that Python can read are attributes, 7 in all:
+  'm_geometry', 'm_geometryDirty', 'm_sourceA', 'm_sourceB', 'm_spriteSize',
+  'm_sheetSize', 'm_size'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member QQuickSpriteMaterial *
+    QSGDefaultSpriteNode::m_material': gives 'QQuickSpriteMaterial', which
+    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -92,6 +104,18 @@ class QSGDefaultSpriteNode(QSGSpriteNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGDefaultSpriteNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_geometry = Field()
+  m_geometryDirty = Field()
+  m_sourceA = Field()
+  m_sourceB = Field()
+  m_spriteSize = Field()
+  m_sheetSize = Field()
+  m_size = Field()
 
   #  Virtual Variables
 
@@ -99,9 +123,204 @@ class QSGDefaultSpriteNode(QSGSpriteNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_geometry.GET
+  def _getM_geometry(self) -> Optional[QSGGeometry]:
+    """
+    Reads Qt's data member 'QSGGeometry * QSGDefaultSpriteNode::m_geometry'.
+    """
+    #  reads the data member QSGGeometry * QSGDefaultSpriteNode::m_geometry
+    address = self.uglySide.call(
+        'ritual_get_20QSGDefaultSpriteNode10m_geometry',
+    )
+    from . import QSGGeometry
+    return QSGGeometry._cuteAt(address)
+
+  @m_geometryDirty.GET
+  def _getM_geometryDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGDefaultSpriteNode::m_geometryDirty'.
+    """
+    #  reads the data member bool QSGDefaultSpriteNode::m_geometryDirty
+    return self.uglySide.call(
+        'ritual_get_20QSGDefaultSpriteNode15m_geometryDirty',
+    )
+
+  @m_sourceA.GET
+  def _getM_sourceA(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QSGDefaultSpriteNode::m_sourceA' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGDefaultSpriteNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint QSGDefaultSpriteNode::m_sourceA
+    address = self.uglySide.call(
+        'ritual_get_20QSGDefaultSpriteNode9m_sourceA',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_sourceB.GET
+  def _getM_sourceB(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QSGDefaultSpriteNode::m_sourceB' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGDefaultSpriteNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint QSGDefaultSpriteNode::m_sourceB
+    address = self.uglySide.call(
+        'ritual_get_20QSGDefaultSpriteNode9m_sourceB',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_spriteSize.GET
+  def _getM_spriteSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGDefaultSpriteNode::m_spriteSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDefaultSpriteNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QSGDefaultSpriteNode::m_spriteSize
+    address = self.uglySide.call(
+        'ritual_get_20QSGDefaultSpriteNode12m_spriteSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_sheetSize.GET
+  def _getM_sheetSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGDefaultSpriteNode::m_sheetSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDefaultSpriteNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QSGDefaultSpriteNode::m_sheetSize
+    address = self.uglySide.call(
+        'ritual_get_20QSGDefaultSpriteNode11m_sheetSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_size.GET
+  def _getM_size(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QSGDefaultSpriteNode::m_size' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGDefaultSpriteNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSizeF QSGDefaultSpriteNode::m_size
+    address = self.uglySide.call('ritual_get_20QSGDefaultSpriteNode6m_size')
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_geometry.SET
+  def _setM_geometry(self, value: QSGGeometry) -> None:
+    """
+    Writes Qt's data member 'QSGGeometry * QSGDefaultSpriteNode::m_geometry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGGeometry
+    if not isinstance(value, (QSGGeometry, NoneType)):
+      raise TypeException('m_geometry', value, QSGGeometry, NoneType)
+    #  writes the data member QSGGeometry * QSGDefaultSpriteNode::m_geometry
+    self.uglySide.call(
+        'ritual_set_20QSGDefaultSpriteNode10m_geometry',
+        self._addressOf(value),
+    )
+
+  @m_geometryDirty.SET
+  def _setM_geometryDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGDefaultSpriteNode::m_geometryDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_geometryDirty', value, bool)
+    #  writes the data member bool QSGDefaultSpriteNode::m_geometryDirty
+    self.uglySide.call(
+        'ritual_set_20QSGDefaultSpriteNode15m_geometryDirty', value,
+    )
+
+  @m_sourceA.SET
+  def _setM_sourceA(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QSGDefaultSpriteNode::m_sourceA'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_sourceA', value, QPoint)
+    #  writes the data member QPoint QSGDefaultSpriteNode::m_sourceA
+    self.uglySide.call(
+        'ritual_set_20QSGDefaultSpriteNode9m_sourceA', self._valueOf(value),
+    )
+
+  @m_sourceB.SET
+  def _setM_sourceB(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QSGDefaultSpriteNode::m_sourceB'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_sourceB', value, QPoint)
+    #  writes the data member QPoint QSGDefaultSpriteNode::m_sourceB
+    self.uglySide.call(
+        'ritual_set_20QSGDefaultSpriteNode9m_sourceB', self._valueOf(value),
+    )
+
+  @m_spriteSize.SET
+  def _setM_spriteSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGDefaultSpriteNode::m_spriteSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_spriteSize', value, QSize)
+    #  writes the data member QSize QSGDefaultSpriteNode::m_spriteSize
+    self.uglySide.call(
+        'ritual_set_20QSGDefaultSpriteNode12m_spriteSize',
+        self._valueOf(value),
+    )
+
+  @m_sheetSize.SET
+  def _setM_sheetSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGDefaultSpriteNode::m_sheetSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_sheetSize', value, QSize)
+    #  writes the data member QSize QSGDefaultSpriteNode::m_sheetSize
+    self.uglySide.call(
+        'ritual_set_20QSGDefaultSpriteNode11m_sheetSize',
+        self._valueOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QSGDefaultSpriteNode::m_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_size', value, QSizeF)
+    #  writes the data member QSizeF QSGDefaultSpriteNode::m_size
+    self.uglySide.call(
+        'ritual_set_20QSGDefaultSpriteNode6m_size', self._valueOf(value),
+    )
 
   @overload(QSGTexture)
   @overload(NoneType)

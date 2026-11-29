@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QSvgUse(QSvgNode):
   so far, 10 names in all: 'drawCommand', 'type', 'internalBounds',
   'decoratedInternalBounds', 'isResolved', 'linkId', 'setLink', 'link',
   'start', 'isRecursing'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QSvgUse that Python can read are
+  attributes, 4 in all: 'm_link', 'm_start', 'm_linkId', 'm_recursing'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +100,58 @@ class QSvgUse(QSvgNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgUse, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_link = Field()
+  m_start = Field()
+  m_linkId = Field()
+  m_recursing = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_link.GET
+  def _getM_link(self) -> Optional[QSvgNode]:
+    """
+    Reads Qt's data member 'QSvgNode * QSvgUse::m_link'.
+    """
+    #  reads the data member QSvgNode * QSvgUse::m_link
+    address = self.uglySide.call('ritual_get_7QSvgUse6m_link')
+    return QSvgNode._cuteAt(address)
+
+  @m_start.GET
+  def _getM_start(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QSvgUse::m_start' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSvgUse. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF QSvgUse::m_start
+    address = self.uglySide.call('ritual_get_7QSvgUse7m_start')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_linkId.GET
+  def _getM_linkId(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgUse::m_linkId'.
+    """
+    #  reads the data member QString QSvgUse::m_linkId
+    return self.uglySide.call('ritual_get_7QSvgUse8m_linkId')
+
+  @m_recursing.GET
+  def _getM_recursing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgUse::m_recursing'.
+    """
+    #  reads the data member bool QSvgUse::m_recursing
+    return self.uglySide.call('ritual_get_7QSvgUse11m_recursing')
 
   def type(self) -> QSvgNode.Type:
     """
@@ -273,6 +323,53 @@ class QSvgUse(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_link.SET
+  def _setM_link(self, value: QSvgNode) -> None:
+    """
+    Writes Qt's data member 'QSvgNode * QSvgUse::m_link'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSvgNode, NoneType)):
+      raise TypeException('m_link', value, QSvgNode, NoneType)
+    #  writes the data member QSvgNode * QSvgUse::m_link
+    self.uglySide.call('ritual_set_7QSvgUse6m_link', self._addressOf(value))
+
+  @m_start.SET
+  def _setM_start(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QSvgUse::m_start'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_start', value, QPointF)
+    #  writes the data member QPointF QSvgUse::m_start
+    self.uglySide.call(
+        'ritual_set_7QSvgUse7m_start', self._valueOf(value, 'QPointF'),
+    )
+
+  @m_linkId.SET
+  def _setM_linkId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgUse::m_linkId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_linkId', value, str)
+    #  writes the data member QString QSvgUse::m_linkId
+    self.uglySide.call('ritual_set_7QSvgUse8m_linkId', value)
+
+  @m_recursing.SET
+  def _setM_recursing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgUse::m_recursing'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_recursing', value, bool)
+    #  writes the data member bool QSvgUse::m_recursing
+    self.uglySide.call('ritual_set_7QSvgUse11m_recursing', value)
 
   @overload(QSvgNode)
   @overload(NoneType)

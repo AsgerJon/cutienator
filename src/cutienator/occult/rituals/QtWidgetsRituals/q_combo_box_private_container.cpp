@@ -1265,3 +1265,130 @@ void ritual_own_ZN25QComboBoxPrivateContainer10paintEventEP11QPaintEvent(
 
 #endif  // QT_CONFIG(combobox)
 #endif  // QT_CONFIG(combobox)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(combobox)
+#if QT_CONFIG(combobox)
+#include <QtCore/qpoint.h>
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member QPointF
+//      QComboBoxPrivateContainer::initialClickPosition
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_25QComboBoxPrivateContainer20initialClickPosition(
+    QComboBoxPrivateContainer *self) {
+  return &self->initialClickPosition;
+}
+
+//  writes the data member QPointF
+//      QComboBoxPrivateContainer::initialClickPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QComboBoxPrivateContainer20initialClickPosition(
+    QComboBoxPrivateContainer *self,
+    const QPointF *value) {
+  self->initialClickPosition = *value;
+}
+
+//  reads the data member QComboBox * QComboBoxPrivateContainer::combo
+extern "C" Q_DECL_EXPORT
+QComboBox *ritual_get_25QComboBoxPrivateContainer5combo(
+    QComboBoxPrivateContainer *self) {
+  return self->combo;
+}
+
+//  writes the data member QComboBox * QComboBoxPrivateContainer::combo
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QComboBoxPrivateContainer5combo(
+    QComboBoxPrivateContainer *self,
+    QComboBox *value) {
+  self->combo = value;
+}
+
+//  reads the data member QAbstractItemView * QComboBoxPrivateContainer::view
+extern "C" Q_DECL_EXPORT
+QAbstractItemView *ritual_get_25QComboBoxPrivateContainer4view(
+    QComboBoxPrivateContainer *self) {
+  return self->view;
+}
+
+//  writes the data member QAbstractItemView *
+//      QComboBoxPrivateContainer::view
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QComboBoxPrivateContainer4view(
+    QComboBoxPrivateContainer *self,
+    QAbstractItemView *value) {
+  self->view = value;
+}
+
+//  reads the data member QComboBoxPrivateScroller *
+//      QComboBoxPrivateContainer::top
+extern "C" Q_DECL_EXPORT
+QComboBoxPrivateScroller *ritual_get_25QComboBoxPrivateContainer3top(
+    QComboBoxPrivateContainer *self) {
+  return self->top;
+}
+
+//  writes the data member QComboBoxPrivateScroller *
+//      QComboBoxPrivateContainer::top
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QComboBoxPrivateContainer3top(
+    QComboBoxPrivateContainer *self,
+    QComboBoxPrivateScroller *value) {
+  self->top = value;
+}
+
+//  reads the data member QComboBoxPrivateScroller *
+//      QComboBoxPrivateContainer::bottom
+extern "C" Q_DECL_EXPORT
+QComboBoxPrivateScroller *ritual_get_25QComboBoxPrivateContainer6bottom(
+    QComboBoxPrivateContainer *self) {
+  return self->bottom;
+}
+
+//  writes the data member QComboBoxPrivateScroller *
+//      QComboBoxPrivateContainer::bottom
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QComboBoxPrivateContainer6bottom(
+    QComboBoxPrivateContainer *self,
+    QComboBoxPrivateScroller *value) {
+  self->bottom = value;
+}
+
+//  reads the data member QElapsedTimer QComboBoxPrivateContainer::popupTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_25QComboBoxPrivateContainer10popupTimer(
+    QComboBoxPrivateContainer *self) {
+  return &self->popupTimer;
+}
+
+//  writes the data member QElapsedTimer
+//      QComboBoxPrivateContainer::popupTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QComboBoxPrivateContainer10popupTimer(
+    QComboBoxPrivateContainer *self,
+    const QElapsedTimer *value) {
+  self->popupTimer = *value;
+}
+
+//  reads the data member bool
+//      QComboBoxPrivateContainer::maybeIgnoreMouseButtonRelease
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QComboBoxPrivateContainer29maybeIgnoreMouseButtonRelease(
+    QComboBoxPrivateContainer *self) {
+  return self->maybeIgnoreMouseButtonRelease;
+}
+
+//  writes the data member bool
+//      QComboBoxPrivateContainer::maybeIgnoreMouseButtonRelease
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QComboBoxPrivateContainer29maybeIgnoreMouseButtonRelease(
+    QComboBoxPrivateContainer *self,
+    bool value) {
+  self->maybeIgnoreMouseButtonRelease = value;
+}
+
+#endif  // QT_CONFIG(combobox)
+#endif  // QT_CONFIG(combobox)

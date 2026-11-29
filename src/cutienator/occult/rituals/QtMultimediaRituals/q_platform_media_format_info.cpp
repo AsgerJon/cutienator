@@ -105,3 +105,62 @@ void ritual_drop_QPlatformMediaFormatInfo__QList_QMediaFormat_VideoCodec(
     QList<QMediaFormat::VideoCodec> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlatformMediaFormatInfo::QPlatformMediaFormatInfo(const
+//      QPlatformMediaFormatInfo &other)
+extern "C" Q_DECL_EXPORT
+QPlatformMediaFormatInfo *ritual_ZN24QPlatformMediaFormatInfoC1ERKS_(
+    const QPlatformMediaFormatInfo *other) {
+  return new QPlatformMediaFormatInfo(*other);
+}
+
+//  reads the data member QList<CodecMap> QPlatformMediaFormatInfo::encoders
+extern "C" Q_DECL_EXPORT
+QList<QPlatformMediaFormatInfo::CodecMap> *ritual_get_24QPlatformMediaFormatInfo8encoders(
+    QPlatformMediaFormatInfo *self) {
+  return &self->encoders;
+}
+
+//  writes the data member QList<CodecMap> QPlatformMediaFormatInfo::encoders
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QPlatformMediaFormatInfo8encoders(
+    QPlatformMediaFormatInfo *self,
+    const QList<QPlatformMediaFormatInfo::CodecMap> *value) {
+  self->encoders = *value;
+}
+
+//  reads the data member QList<CodecMap> QPlatformMediaFormatInfo::decoders
+extern "C" Q_DECL_EXPORT
+QList<QPlatformMediaFormatInfo::CodecMap> *ritual_get_24QPlatformMediaFormatInfo8decoders(
+    QPlatformMediaFormatInfo *self) {
+  return &self->decoders;
+}
+
+//  writes the data member QList<CodecMap> QPlatformMediaFormatInfo::decoders
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QPlatformMediaFormatInfo8decoders(
+    QPlatformMediaFormatInfo *self,
+    const QList<QPlatformMediaFormatInfo::CodecMap> *value) {
+  self->decoders = *value;
+}
+
+//  reads the data member QList<QImageCapture::FileFormat>
+//      QPlatformMediaFormatInfo::imageFormats
+extern "C" Q_DECL_EXPORT
+QList<QImageCapture::FileFormat> *ritual_get_24QPlatformMediaFormatInfo12imageFormats(
+    QPlatformMediaFormatInfo *self) {
+  return &self->imageFormats;
+}
+
+//  writes the data member QList<QImageCapture::FileFormat>
+//      QPlatformMediaFormatInfo::imageFormats
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QPlatformMediaFormatInfo12imageFormats(
+    QPlatformMediaFormatInfo *self,
+    const QList<QImageCapture::FileFormat> *value) {
+  self->imageFormats = *value;
+}

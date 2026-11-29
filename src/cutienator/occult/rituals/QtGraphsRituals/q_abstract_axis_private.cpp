@@ -266,3 +266,257 @@ bool ritual_take_QAbstractAxisPrivate(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+#include <QtGui/qcolor.h>
+#include <QtGui/qfont.h>
+#include <QtCore/qstring.h>
+
+//  reads the data member QGraphsView * QAbstractAxisPrivate::m_graph
+extern "C" Q_DECL_EXPORT
+QGraphsView *ritual_get_20QAbstractAxisPrivate7m_graph(
+    QAbstractAxisPrivate *self) {
+  return self->m_graph;
+}
+
+//  writes the data member QGraphsView * QAbstractAxisPrivate::m_graph
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate7m_graph(
+    QAbstractAxisPrivate *self,
+    QGraphsView *value) {
+  self->m_graph = value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate9m_visible(
+    QAbstractAxisPrivate *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate9m_visible(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_lineVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate13m_lineVisible(
+    QAbstractAxisPrivate *self) {
+  return self->m_lineVisible;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_lineVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate13m_lineVisible(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_lineVisible = value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_gridVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate13m_gridVisible(
+    QAbstractAxisPrivate *self) {
+  return self->m_gridVisible;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_gridVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate13m_gridVisible(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_gridVisible = value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_subGridVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate16m_subGridVisible(
+    QAbstractAxisPrivate *self) {
+  return self->m_subGridVisible;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_subGridVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate16m_subGridVisible(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_subGridVisible = value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_labelsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate15m_labelsVisible(
+    QAbstractAxisPrivate *self) {
+  return self->m_labelsVisible;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_labelsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate15m_labelsVisible(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_labelsVisible = value;
+}
+
+//  reads the data member qreal QAbstractAxisPrivate::m_labelsAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QAbstractAxisPrivate13m_labelsAngle(
+    QAbstractAxisPrivate *self) {
+  return self->m_labelsAngle;
+}
+
+//  writes the data member qreal QAbstractAxisPrivate::m_labelsAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate13m_labelsAngle(
+    QAbstractAxisPrivate *self,
+    qreal value) {
+  self->m_labelsAngle = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QAbstractAxisPrivate::m_labelDelegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_20QAbstractAxisPrivate15m_labelDelegate(
+    QAbstractAxisPrivate *self) {
+  return self->m_labelDelegate;
+}
+
+//  writes the data member QQmlComponent *
+//      QAbstractAxisPrivate::m_labelDelegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate15m_labelDelegate(
+    QAbstractAxisPrivate *self,
+    QQmlComponent *value) {
+  self->m_labelDelegate = value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_titleVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate14m_titleVisible(
+    QAbstractAxisPrivate *self) {
+  return self->m_titleVisible;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_titleVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate14m_titleVisible(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_titleVisible = value;
+}
+
+//  reads the data member QColor QAbstractAxisPrivate::m_titleColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QAbstractAxisPrivate12m_titleColor(
+    QAbstractAxisPrivate *self) {
+  return &self->m_titleColor;
+}
+
+//  writes the data member QColor QAbstractAxisPrivate::m_titleColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate12m_titleColor(
+    QAbstractAxisPrivate *self,
+    const QColor *value) {
+  self->m_titleColor = *value;
+}
+
+//  reads the data member QFont QAbstractAxisPrivate::m_titleFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_20QAbstractAxisPrivate11m_titleFont(
+    QAbstractAxisPrivate *self) {
+  return &self->m_titleFont;
+}
+
+//  writes the data member QFont QAbstractAxisPrivate::m_titleFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate11m_titleFont(
+    QAbstractAxisPrivate *self,
+    const QFont *value) {
+  self->m_titleFont = *value;
+}
+
+//  reads the data member QString QAbstractAxisPrivate::m_title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QAbstractAxisPrivate7m_title(
+    QAbstractAxisPrivate *self) {
+  return new QString(self->m_title);
+}
+
+//  writes the data member QString QAbstractAxisPrivate::m_title
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate7m_title(
+    QAbstractAxisPrivate *self,
+    const QString *value) {
+  self->m_title = *value;
+}
+
+//  reads the data member Qt::Alignment QAbstractAxisPrivate::m_alignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QAbstractAxisPrivate11m_alignment(
+    QAbstractAxisPrivate *self) {
+  return static_cast<int>(self->m_alignment.toInt());
+}
+
+//  writes the data member Qt::Alignment QAbstractAxisPrivate::m_alignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate11m_alignment(
+    QAbstractAxisPrivate *self,
+    int value) {
+  self->m_alignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member Qt::TextElideMode QAbstractAxisPrivate::m_textElide
+extern "C" Q_DECL_EXPORT
+Qt::TextElideMode ritual_get_20QAbstractAxisPrivate11m_textElide(
+    QAbstractAxisPrivate *self) {
+  return self->m_textElide;
+}
+
+//  writes the data member Qt::TextElideMode
+//      QAbstractAxisPrivate::m_textElide
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate11m_textElide(
+    QAbstractAxisPrivate *self,
+    Qt::TextElideMode value) {
+  self->m_textElide = value;
+}
+
+//  reads the data member QColor QAbstractAxisPrivate::m_subColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QAbstractAxisPrivate10m_subColor(
+    QAbstractAxisPrivate *self) {
+  return &self->m_subColor;
+}
+
+//  writes the data member QColor QAbstractAxisPrivate::m_subColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate10m_subColor(
+    QAbstractAxisPrivate *self,
+    const QColor *value) {
+  self->m_subColor = *value;
+}
+
+//  reads the data member QColor QAbstractAxisPrivate::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QAbstractAxisPrivate7m_color(
+    QAbstractAxisPrivate *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QAbstractAxisPrivate::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate7m_color(
+    QAbstractAxisPrivate *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))

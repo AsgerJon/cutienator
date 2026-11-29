@@ -275,3 +275,173 @@ bool ritual_take_Qt3DExtras_QCylinderGeometryPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_QCylinderGeometryPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int Qt3DExtras::QCylinderGeometryPrivate::m_rings
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DExtras24QCylinderGeometryPrivate7m_rings(
+    Qt3DExtras::QCylinderGeometryPrivate *self) {
+  return self->m_rings;
+}
+
+//  writes the data member int Qt3DExtras::QCylinderGeometryPrivate::m_rings
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras24QCylinderGeometryPrivate7m_rings(
+    Qt3DExtras::QCylinderGeometryPrivate *self,
+    int value) {
+  self->m_rings = value;
+}
+
+//  reads the data member int Qt3DExtras::QCylinderGeometryPrivate::m_slices
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DExtras24QCylinderGeometryPrivate8m_slices(
+    Qt3DExtras::QCylinderGeometryPrivate *self) {
+  return self->m_slices;
+}
+
+//  writes the data member int Qt3DExtras::QCylinderGeometryPrivate::m_slices
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras24QCylinderGeometryPrivate8m_slices(
+    Qt3DExtras::QCylinderGeometryPrivate *self,
+    int value) {
+  self->m_slices = value;
+}
+
+//  reads the data member float
+//      Qt3DExtras::QCylinderGeometryPrivate::m_radius
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DExtras24QCylinderGeometryPrivate8m_radius(
+    Qt3DExtras::QCylinderGeometryPrivate *self) {
+  return self->m_radius;
+}
+
+//  writes the data member float
+//      Qt3DExtras::QCylinderGeometryPrivate::m_radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras24QCylinderGeometryPrivate8m_radius(
+    Qt3DExtras::QCylinderGeometryPrivate *self,
+    float value) {
+  self->m_radius = value;
+}
+
+//  reads the data member float
+//      Qt3DExtras::QCylinderGeometryPrivate::m_length
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DExtras24QCylinderGeometryPrivate8m_length(
+    Qt3DExtras::QCylinderGeometryPrivate *self) {
+  return self->m_length;
+}
+
+//  writes the data member float
+//      Qt3DExtras::QCylinderGeometryPrivate::m_length
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras24QCylinderGeometryPrivate8m_length(
+    Qt3DExtras::QCylinderGeometryPrivate *self,
+    float value) {
+  self->m_length = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QCylinderGeometryPrivate::m_positionAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras24QCylinderGeometryPrivate19m_positionAttribute(
+    Qt3DExtras::QCylinderGeometryPrivate *self) {
+  return self->m_positionAttribute;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QCylinderGeometryPrivate::m_positionAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras24QCylinderGeometryPrivate19m_positionAttribute(
+    Qt3DExtras::QCylinderGeometryPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_positionAttribute = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QCylinderGeometryPrivate::m_normalAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras24QCylinderGeometryPrivate17m_normalAttribute(
+    Qt3DExtras::QCylinderGeometryPrivate *self) {
+  return self->m_normalAttribute;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QCylinderGeometryPrivate::m_normalAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras24QCylinderGeometryPrivate17m_normalAttribute(
+    Qt3DExtras::QCylinderGeometryPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_normalAttribute = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QCylinderGeometryPrivate::m_texCoordAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras24QCylinderGeometryPrivate19m_texCoordAttribute(
+    Qt3DExtras::QCylinderGeometryPrivate *self) {
+  return self->m_texCoordAttribute;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QCylinderGeometryPrivate::m_texCoordAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras24QCylinderGeometryPrivate19m_texCoordAttribute(
+    Qt3DExtras::QCylinderGeometryPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_texCoordAttribute = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QCylinderGeometryPrivate::m_indexAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras24QCylinderGeometryPrivate16m_indexAttribute(
+    Qt3DExtras::QCylinderGeometryPrivate *self) {
+  return self->m_indexAttribute;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QCylinderGeometryPrivate::m_indexAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras24QCylinderGeometryPrivate16m_indexAttribute(
+    Qt3DExtras::QCylinderGeometryPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_indexAttribute = value;
+}
+
+//  reads the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::QCylinderGeometryPrivate::m_vertexBuffer
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBuffer *ritual_get_10Qt3DExtras24QCylinderGeometryPrivate14m_vertexBuffer(
+    Qt3DExtras::QCylinderGeometryPrivate *self) {
+  return self->m_vertexBuffer;
+}
+
+//  writes the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::QCylinderGeometryPrivate::m_vertexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras24QCylinderGeometryPrivate14m_vertexBuffer(
+    Qt3DExtras::QCylinderGeometryPrivate *self,
+    Qt3DCore::QBuffer *value) {
+  self->m_vertexBuffer = value;
+}
+
+//  reads the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::QCylinderGeometryPrivate::m_indexBuffer
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBuffer *ritual_get_10Qt3DExtras24QCylinderGeometryPrivate13m_indexBuffer(
+    Qt3DExtras::QCylinderGeometryPrivate *self) {
+  return self->m_indexBuffer;
+}
+
+//  writes the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::QCylinderGeometryPrivate::m_indexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras24QCylinderGeometryPrivate13m_indexBuffer(
+    Qt3DExtras::QCylinderGeometryPrivate *self,
+    Qt3DCore::QBuffer *value) {
+  self->m_indexBuffer = value;
+}

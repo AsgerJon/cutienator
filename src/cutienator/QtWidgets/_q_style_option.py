@@ -11,10 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import Qt
+from . import QStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -45,7 +49,10 @@ class QStyleOption(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QStyleOption that has a ritual and that Python can
   call so far, 1 name in all: 'initFrom'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QStyleOption that Python can
+  read are attributes, 8 in all: 'version', 'type', 'state', 'direction',
+  'rect', 'fontMetrics', 'palette', 'styleObject'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,6 +155,19 @@ class QStyleOption(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOption, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  version = Field()
+  type = Field()
+  state = Field()
+  direction = Field()
+  rect = Field()
+  fontMetrics = Field()
+  palette = Field()
+  styleObject = Field()
 
   #  Virtual Variables
 
@@ -155,9 +175,192 @@ class QStyleOption(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @version.GET
+  def _getVersion(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOption::version'.
+    """
+    #  reads the data member int QStyleOption::version
+    return self.uglySide.call('ritual_get_12QStyleOption7version')
+
+  @type.GET
+  def _getType(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOption::type'.
+    """
+    #  reads the data member int QStyleOption::type
+    return self.uglySide.call('ritual_get_12QStyleOption4type')
+
+  @state.GET
+  def _getState(self) -> QStyle.State:
+    """
+    Reads Qt's data member 'QStyle::State QStyleOption::state'.
+    """
+    #  reads the data member QStyle::State QStyleOption::state
+    return QStyle.State(self.uglySide.call(
+        'ritual_get_12QStyleOption5state',
+    ))
+
+  @direction.GET
+  def _getDirection(self) -> Qt.LayoutDirection:
+    """
+    Reads Qt's data member 'Qt::LayoutDirection QStyleOption::direction'.
+    """
+    #  reads the data member Qt::LayoutDirection QStyleOption::direction
+    return Qt.LayoutDirection(self.uglySide.call(
+        'ritual_get_12QStyleOption9direction',
+    ))
+
+  @rect.GET
+  def _getRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QStyleOption::rect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QStyleOption. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QStyleOption::rect
+    address = self.uglySide.call('ritual_get_12QStyleOption4rect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @fontMetrics.GET
+  def _getFontMetrics(self) -> QFontMetrics:
+    """
+    Reads Qt's data member 'QFontMetrics QStyleOption::fontMetrics' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QStyleOption. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFontMetrics QStyleOption::fontMetrics
+    address = self.uglySide.call('ritual_get_12QStyleOption11fontMetrics')
+    from ..QtGui import QFontMetrics
+    return QFontMetrics._cuteInside(address, self)
+
+  @palette.GET
+  def _getPalette(self) -> QPalette:
+    """
+    Reads Qt's data member 'QPalette QStyleOption::palette' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QStyleOption. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPalette QStyleOption::palette
+    address = self.uglySide.call('ritual_get_12QStyleOption7palette')
+    from ..QtGui import QPalette
+    return QPalette._cuteInside(address, self)
+
+  @styleObject.GET
+  def _getStyleObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QStyleOption::styleObject'.
+    """
+    #  reads the data member QObject * QStyleOption::styleObject
+    address = self.uglySide.call('ritual_get_12QStyleOption11styleObject')
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @version.SET
+  def _setVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOption::version'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('version', value, int)
+    #  writes the data member int QStyleOption::version
+    self.uglySide.call('ritual_set_12QStyleOption7version', value)
+
+  @type.SET
+  def _setType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOption::type'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('type', value, int)
+    #  writes the data member int QStyleOption::type
+    self.uglySide.call('ritual_set_12QStyleOption4type', value)
+
+  @state.SET
+  def _setState(self, value: QStyle.State) -> None:
+    """
+    Writes Qt's data member 'QStyle::State QStyleOption::state'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyle.State):
+      raise TypeException('state', value, QStyle.State)
+    #  writes the data member QStyle::State QStyleOption::state
+    self.uglySide.call('ritual_set_12QStyleOption5state', value.value)
+
+  @direction.SET
+  def _setDirection(self, value: Qt.LayoutDirection) -> None:
+    """
+    Writes Qt's data member 'Qt::LayoutDirection QStyleOption::direction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.LayoutDirection):
+      raise TypeException('direction', value, Qt.LayoutDirection)
+    #  writes the data member Qt::LayoutDirection QStyleOption::direction
+    self.uglySide.call('ritual_set_12QStyleOption9direction', value.value)
+
+  @rect.SET
+  def _setRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QStyleOption::rect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('rect', value, QRect)
+    #  writes the data member QRect QStyleOption::rect
+    self.uglySide.call(
+        'ritual_set_12QStyleOption4rect', self._valueOf(value),
+    )
+
+  @fontMetrics.SET
+  def _setFontMetrics(self, value: QFontMetrics) -> None:
+    """
+    Writes Qt's data member 'QFontMetrics QStyleOption::fontMetrics'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFontMetrics
+    if not isinstance(value, QFontMetrics):
+      raise TypeException('fontMetrics', value, QFontMetrics)
+    #  writes the data member QFontMetrics QStyleOption::fontMetrics
+    self.uglySide.call(
+        'ritual_set_12QStyleOption11fontMetrics', self._valueOf(value),
+    )
+
+  @palette.SET
+  def _setPalette(self, value: QPalette) -> None:
+    """
+    Writes Qt's data member 'QPalette QStyleOption::palette'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPalette
+    if not isinstance(value, QPalette):
+      raise TypeException('palette', value, QPalette)
+    #  writes the data member QPalette QStyleOption::palette
+    self.uglySide.call(
+        'ritual_set_12QStyleOption7palette', self._valueOf(value),
+    )
+
+  @styleObject.SET
+  def _setStyleObject(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QStyleOption::styleObject'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('styleObject', value, QObject, NoneType)
+    #  writes the data member QObject * QStyleOption::styleObject
+    self.uglySide.call(
+        'ritual_set_12QStyleOption11styleObject',
+        self._addressOf(value, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +369,17 @@ class QStyleOption(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOption:
+    """
+    Gives a new QStyleOption made by Qt's copy constructor: a C++
+    QStyleOption of its own, which Python owns, holding what this one holds.
+    """
+    return QStyleOption(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOption:
+    """As '__copy__': C++ copies a QStyleOption whole."""
+    return QStyleOption(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

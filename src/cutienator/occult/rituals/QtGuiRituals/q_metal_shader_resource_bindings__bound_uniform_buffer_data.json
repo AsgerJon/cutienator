@@ -7,6 +7,24 @@
   "sigils": {
     "ritual_ZN28QMetalShaderResourceBindings22BoundUniformBufferDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN28QMetalShaderResourceBindings22BoundUniformBufferDataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN28QMetalShaderResourceBindings22BoundUniformBufferDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_28QMetalShaderResourceBindings22BoundUniformBufferData2id": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_28QMetalShaderResourceBindings22BoundUniformBufferData2id": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_28QMetalShaderResourceBindings22BoundUniformBufferData10generation": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QMetalShaderResourceBindings22BoundUniformBufferData10generation": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

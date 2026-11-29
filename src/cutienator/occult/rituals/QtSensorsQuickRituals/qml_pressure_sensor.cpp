@@ -326,3 +326,22 @@ QmlSensorReading *ritual_own_ZNK17QmlPressureSensor13createReadingEv(
     const QmlPressureSensor *self) {
   return self->QmlPressureSensor::createReading();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPressureSensor * QmlPressureSensor::m_sensor
+extern "C" Q_DECL_EXPORT
+QPressureSensor *ritual_get_17QmlPressureSensor8m_sensor(
+    QmlPressureSensor *self) {
+  return self->m_sensor;
+}
+
+//  writes the data member QPressureSensor * QmlPressureSensor::m_sensor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QmlPressureSensor8m_sensor(
+    QmlPressureSensor *self,
+    QPressureSensor *value) {
+  self->m_sensor = value;
+}

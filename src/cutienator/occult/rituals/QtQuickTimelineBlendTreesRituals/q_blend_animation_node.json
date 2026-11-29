@@ -37,6 +37,42 @@
     "ritual_ZN19QBlendAnimationNode14source2ChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19QBlendAnimationNode13weightChangedEv": ["nothing", "address"]
+    "ritual_ZN19QBlendAnimationNode13weightChangedEv": ["nothing", "address"],
+    "ritual_get_19QBlendAnimationNode9m_source1": ["address", "address"],
+    "ritual_set_19QBlendAnimationNode9m_source1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QBlendAnimationNode9m_source2": ["address", "address"],
+    "ritual_set_19QBlendAnimationNode9m_source2": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QBlendAnimationNode8m_weight": ["double", "address"],
+    "ritual_set_19QBlendAnimationNode8m_weight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QBlendAnimationNode25m_source1OutputConnection": [
+      "address", "address"
+    ],
+    "ritual_set_19QBlendAnimationNode25m_source1OutputConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QBlendAnimationNode25m_source2OutputConnection": [
+      "address", "address"
+    ],
+    "ritual_set_19QBlendAnimationNode25m_source2OutputConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QBlendAnimationNode28m_source1DestroyedConnection": [
+      "address", "address"
+    ],
+    "ritual_set_19QBlendAnimationNode28m_source1DestroyedConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QBlendAnimationNode28m_source2DestroyedConnection": [
+      "address", "address"
+    ],
+    "ritual_set_19QBlendAnimationNode28m_source2DestroyedConnection": [
+      "nothing", "address", "address"
+    ]
   }
 }

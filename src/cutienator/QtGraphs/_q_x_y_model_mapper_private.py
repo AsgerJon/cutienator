@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import Qt, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -30,6 +32,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QModelIndex = WAIT['QModelIndex']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QXYModelMapperPrivate(QObjectPrivate):
@@ -50,7 +56,10 @@ class QXYModelMapperPrivate(QObjectPrivate):
   'onPointsRemoved', 'onPointReplaced', 'handleSeriesDestroyed',
   'xModelIndex', 'yModelIndex', 'blockModelSignals', 'blockSeriesSignals',
   'valueFromModel', 'setValueToModel'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QXYModelMapperPrivate that Python
+  can read are attributes, 9 in all: 'm_series', 'm_model', 'm_first',
+  'm_count', 'm_orientation', 'm_xSection', 'm_ySection',
+  'm_seriesSignalsBlock', 'm_modelSignalsBlock'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,6 +111,20 @@ class QXYModelMapperPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QXYModelMapperPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_series = Field()
+  m_model = Field()
+  m_first = Field()
+  m_count = Field()
+  m_orientation = Field()
+  m_xSection = Field()
+  m_ySection = Field()
+  m_seriesSignalsBlock = Field()
+  m_modelSignalsBlock = Field()
 
   #  Virtual Variables
 
@@ -109,9 +132,227 @@ class QXYModelMapperPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_series.GET
+  def _getM_series(self) -> Optional[QXYSeries]:
+    """
+    Reads Qt's data member 'QXYSeries * QXYModelMapperPrivate::m_series'.
+    """
+    #  reads the data member QXYSeries * QXYModelMapperPrivate::m_series
+    address = self.uglySide.call(
+        'ritual_get_21QXYModelMapperPrivate8m_series',
+    )
+    from . import QXYSeries
+    return QXYSeries._cuteAt(address)
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[QAbstractItemModel]:
+    """
+    Reads Qt's data member 'QAbstractItemModel *
+    QXYModelMapperPrivate::m_model'.
+    """
+    #  reads the data member QAbstractItemModel *
+    #      QXYModelMapperPrivate::m_model
+    address = self.uglySide.call(
+        'ritual_get_21QXYModelMapperPrivate7m_model',
+    )
+    from ..QtCore import QAbstractItemModel
+    return QAbstractItemModel._cuteAt(address)
+
+  @m_first.GET
+  def _getM_first(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QXYModelMapperPrivate::m_first'.
+    """
+    #  reads the data member qsizetype QXYModelMapperPrivate::m_first
+    return self.uglySide.call('ritual_get_21QXYModelMapperPrivate7m_first')
+
+  @m_count.GET
+  def _getM_count(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QXYModelMapperPrivate::m_count'.
+    """
+    #  reads the data member qsizetype QXYModelMapperPrivate::m_count
+    return self.uglySide.call('ritual_get_21QXYModelMapperPrivate7m_count')
+
+  @m_orientation.GET
+  def _getM_orientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QXYModelMapperPrivate::m_orientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      QXYModelMapperPrivate::m_orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_21QXYModelMapperPrivate13m_orientation',
+    ))
+
+  @m_xSection.GET
+  def _getM_xSection(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QXYModelMapperPrivate::m_xSection'.
+    """
+    #  reads the data member qsizetype QXYModelMapperPrivate::m_xSection
+    return self.uglySide.call(
+        'ritual_get_21QXYModelMapperPrivate10m_xSection',
+    )
+
+  @m_ySection.GET
+  def _getM_ySection(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QXYModelMapperPrivate::m_ySection'.
+    """
+    #  reads the data member qsizetype QXYModelMapperPrivate::m_ySection
+    return self.uglySide.call(
+        'ritual_get_21QXYModelMapperPrivate10m_ySection',
+    )
+
+  @m_seriesSignalsBlock.GET
+  def _getM_seriesSignalsBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QXYModelMapperPrivate::m_seriesSignalsBlock'.
+    """
+    #  reads the data member bool QXYModelMapperPrivate::m_seriesSignalsBlock
+    return self.uglySide.call(
+        'ritual_get_21QXYModelMapperPrivate20m_seriesSignalsBlock',
+    )
+
+  @m_modelSignalsBlock.GET
+  def _getM_modelSignalsBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool QXYModelMapperPrivate::m_modelSignalsBlock'.
+    """
+    #  reads the data member bool QXYModelMapperPrivate::m_modelSignalsBlock
+    return self.uglySide.call(
+        'ritual_get_21QXYModelMapperPrivate19m_modelSignalsBlock',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_series.SET
+  def _setM_series(self, value: QXYSeries) -> None:
+    """
+    Writes Qt's data member 'QXYSeries * QXYModelMapperPrivate::m_series'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QXYSeries
+    if not isinstance(value, (QXYSeries, NoneType)):
+      raise TypeException('m_series', value, QXYSeries, NoneType)
+    #  writes the data member QXYSeries * QXYModelMapperPrivate::m_series
+    self.uglySide.call(
+        'ritual_set_21QXYModelMapperPrivate8m_series',
+        self._addressOf(value),
+    )
+
+  @m_model.SET
+  def _setM_model(self, value: QAbstractItemModel) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemModel *
+    QXYModelMapperPrivate::m_model'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QAbstractItemModel
+    if not isinstance(value, (QAbstractItemModel, NoneType)):
+      raise TypeException('m_model', value, QAbstractItemModel, NoneType)
+    #  writes the data member QAbstractItemModel *
+    #      QXYModelMapperPrivate::m_model
+    self.uglySide.call(
+        'ritual_set_21QXYModelMapperPrivate7m_model', self._addressOf(value),
+    )
+
+  @m_first.SET
+  def _setM_first(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QXYModelMapperPrivate::m_first'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_first', value, int)
+    #  writes the data member qsizetype QXYModelMapperPrivate::m_first
+    self.uglySide.call('ritual_set_21QXYModelMapperPrivate7m_first', value)
+
+  @m_count.SET
+  def _setM_count(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QXYModelMapperPrivate::m_count'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_count', value, int)
+    #  writes the data member qsizetype QXYModelMapperPrivate::m_count
+    self.uglySide.call('ritual_set_21QXYModelMapperPrivate7m_count', value)
+
+  @m_orientation.SET
+  def _setM_orientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QXYModelMapperPrivate::m_orientation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('m_orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QXYModelMapperPrivate::m_orientation
+    self.uglySide.call(
+        'ritual_set_21QXYModelMapperPrivate13m_orientation', value.value,
+    )
+
+  @m_xSection.SET
+  def _setM_xSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QXYModelMapperPrivate::m_xSection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_xSection', value, int)
+    #  writes the data member qsizetype QXYModelMapperPrivate::m_xSection
+    self.uglySide.call(
+        'ritual_set_21QXYModelMapperPrivate10m_xSection', value,
+    )
+
+  @m_ySection.SET
+  def _setM_ySection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QXYModelMapperPrivate::m_ySection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_ySection', value, int)
+    #  writes the data member qsizetype QXYModelMapperPrivate::m_ySection
+    self.uglySide.call(
+        'ritual_set_21QXYModelMapperPrivate10m_ySection', value,
+    )
+
+  @m_seriesSignalsBlock.SET
+  def _setM_seriesSignalsBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QXYModelMapperPrivate::m_seriesSignalsBlock'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_seriesSignalsBlock', value, bool)
+    #  writes the data member bool
+    #      QXYModelMapperPrivate::m_seriesSignalsBlock
+    self.uglySide.call(
+        'ritual_set_21QXYModelMapperPrivate20m_seriesSignalsBlock', value,
+    )
+
+  @m_modelSignalsBlock.SET
+  def _setM_modelSignalsBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QXYModelMapperPrivate::m_modelSignalsBlock'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_modelSignalsBlock', value, bool)
+    #  writes the data member bool QXYModelMapperPrivate::m_modelSignalsBlock
+    self.uglySide.call(
+        'ritual_set_21QXYModelMapperPrivate19m_modelSignalsBlock', value,
+    )
 
   @overload(QModelIndex, float)
   def setValueToModel(self, index: QModelIndex, value: float) -> None:

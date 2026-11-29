@@ -1467,3 +1467,208 @@ bool ritual_take_QWebSocketDataProcessor(
     void *call) {
   return static_cast<CuteQWebSocketDataProcessor *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QWebSocketDataProcessor::m_isFinalFrame
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QWebSocketDataProcessor14m_isFinalFrame(
+    QWebSocketDataProcessor *self) {
+  return self->m_isFinalFrame;
+}
+
+//  writes the data member bool QWebSocketDataProcessor::m_isFinalFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketDataProcessor14m_isFinalFrame(
+    QWebSocketDataProcessor *self,
+    bool value) {
+  self->m_isFinalFrame = value;
+}
+
+//  reads the data member bool QWebSocketDataProcessor::m_isFragmented
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QWebSocketDataProcessor14m_isFragmented(
+    QWebSocketDataProcessor *self) {
+  return self->m_isFragmented;
+}
+
+//  writes the data member bool QWebSocketDataProcessor::m_isFragmented
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketDataProcessor14m_isFragmented(
+    QWebSocketDataProcessor *self,
+    bool value) {
+  self->m_isFragmented = value;
+}
+
+//  reads the data member QWebSocketProtocol::OpCode
+//      QWebSocketDataProcessor::m_opCode
+extern "C" Q_DECL_EXPORT
+QWebSocketProtocol::OpCode ritual_get_23QWebSocketDataProcessor8m_opCode(
+    QWebSocketDataProcessor *self) {
+  return self->m_opCode;
+}
+
+//  writes the data member QWebSocketProtocol::OpCode
+//      QWebSocketDataProcessor::m_opCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketDataProcessor8m_opCode(
+    QWebSocketDataProcessor *self,
+    QWebSocketProtocol::OpCode value) {
+  self->m_opCode = value;
+}
+
+//  reads the data member bool QWebSocketDataProcessor::m_isControlFrame
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QWebSocketDataProcessor16m_isControlFrame(
+    QWebSocketDataProcessor *self) {
+  return self->m_isControlFrame;
+}
+
+//  writes the data member bool QWebSocketDataProcessor::m_isControlFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketDataProcessor16m_isControlFrame(
+    QWebSocketDataProcessor *self,
+    bool value) {
+  self->m_isControlFrame = value;
+}
+
+//  reads the data member bool QWebSocketDataProcessor::m_hasMask
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QWebSocketDataProcessor9m_hasMask(
+    QWebSocketDataProcessor *self) {
+  return self->m_hasMask;
+}
+
+//  writes the data member bool QWebSocketDataProcessor::m_hasMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketDataProcessor9m_hasMask(
+    QWebSocketDataProcessor *self,
+    bool value) {
+  self->m_hasMask = value;
+}
+
+//  reads the data member quint32 QWebSocketDataProcessor::m_mask
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_23QWebSocketDataProcessor6m_mask(
+    QWebSocketDataProcessor *self) {
+  return self->m_mask;
+}
+
+//  writes the data member quint32 QWebSocketDataProcessor::m_mask
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketDataProcessor6m_mask(
+    QWebSocketDataProcessor *self,
+    quint32 value) {
+  self->m_mask = value;
+}
+
+//  reads the data member QByteArray QWebSocketDataProcessor::m_binaryMessage
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_23QWebSocketDataProcessor15m_binaryMessage(
+    QWebSocketDataProcessor *self) {
+  return &self->m_binaryMessage;
+}
+
+//  writes the data member QByteArray
+//      QWebSocketDataProcessor::m_binaryMessage
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketDataProcessor15m_binaryMessage(
+    QWebSocketDataProcessor *self,
+    const QByteArray *value) {
+  self->m_binaryMessage = *value;
+}
+
+//  reads the data member QString QWebSocketDataProcessor::m_textMessage
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QWebSocketDataProcessor13m_textMessage(
+    QWebSocketDataProcessor *self) {
+  return new QString(self->m_textMessage);
+}
+
+//  writes the data member QString QWebSocketDataProcessor::m_textMessage
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketDataProcessor13m_textMessage(
+    QWebSocketDataProcessor *self,
+    const QString *value) {
+  self->m_textMessage = *value;
+}
+
+//  reads the data member quint64 QWebSocketDataProcessor::m_payloadLength
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_23QWebSocketDataProcessor15m_payloadLength(
+    QWebSocketDataProcessor *self) {
+  return self->m_payloadLength;
+}
+
+//  writes the data member quint64 QWebSocketDataProcessor::m_payloadLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketDataProcessor15m_payloadLength(
+    QWebSocketDataProcessor *self,
+    quint64 value) {
+  self->m_payloadLength = value;
+}
+
+//  reads the data member QWebSocketFrame QWebSocketDataProcessor::frame
+extern "C" Q_DECL_EXPORT
+QWebSocketFrame *ritual_get_23QWebSocketDataProcessor5frame(
+    QWebSocketDataProcessor *self) {
+  return &self->frame;
+}
+
+//  writes the data member QWebSocketFrame QWebSocketDataProcessor::frame
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketDataProcessor5frame(
+    QWebSocketDataProcessor *self,
+    const QWebSocketFrame *value) {
+  self->frame = *value;
+}
+
+//  reads the data member QChronoTimer * QWebSocketDataProcessor::m_waitTimer
+extern "C" Q_DECL_EXPORT
+QChronoTimer *ritual_get_23QWebSocketDataProcessor11m_waitTimer(
+    QWebSocketDataProcessor *self) {
+  return self->m_waitTimer;
+}
+
+//  writes the data member QChronoTimer *
+//      QWebSocketDataProcessor::m_waitTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketDataProcessor11m_waitTimer(
+    QWebSocketDataProcessor *self,
+    QChronoTimer *value) {
+  self->m_waitTimer = value;
+}
+
+//  reads the data member quint64
+//      QWebSocketDataProcessor::m_maxAllowedMessageSize
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_23QWebSocketDataProcessor23m_maxAllowedMessageSize(
+    QWebSocketDataProcessor *self) {
+  return self->m_maxAllowedMessageSize;
+}
+
+//  writes the data member quint64
+//      QWebSocketDataProcessor::m_maxAllowedMessageSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketDataProcessor23m_maxAllowedMessageSize(
+    QWebSocketDataProcessor *self,
+    quint64 value) {
+  self->m_maxAllowedMessageSize = value;
+}
+
+//  reads the data member bool QWebSocketDataProcessor::m_hasFailed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QWebSocketDataProcessor11m_hasFailed(
+    QWebSocketDataProcessor *self) {
+  return self->m_hasFailed;
+}
+
+//  writes the data member bool QWebSocketDataProcessor::m_hasFailed
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWebSocketDataProcessor11m_hasFailed(
+    QWebSocketDataProcessor *self,
+    bool value) {
+  self->m_hasFailed = value;
+}

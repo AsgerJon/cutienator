@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -42,7 +45,10 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
   'nativeFilePath', 'baseName', 'completeBaseName', 'suffix',
   'completeSuffix', 'isRoot', 'isEmpty', 'clear', 'isRootPath',
   'resolveFilePath', 'resolveNativeFilePath'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QFileSystemEntry that
+  Python can read are attributes, 5 in all: 'm_filePath', 'm_nativeFilePath',
+  'm_lastSeparator', 'm_firstDotInFileName', 'm_lastDotInFileName'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +59,7 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  9 of the 25 functions Qt declares: 6 Qt's library has no name for it, and
+  9 of the 26 functions Qt declares: 6 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 2 cannot be
   called and cannot be called through the meta-object and cannot be copied; 1
   leans on 'qt_isPathNormalized(QString const&, QFlags<QDirPrivate.
@@ -92,9 +98,8 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QFileSystemEntry::FromInternalPath yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QFileSystemEntry::FromInternalPath yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -159,9 +164,63 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> FromInternalPath:
+      """
+      Gives a new QFileSystemEntry::FromInternalPath made by Qt's copy
+      constructor: a C++ QFileSystemEntry::FromInternalPath of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QFileSystemEntry.FromInternalPath(self)
+
+    def __deepcopy__(self, memo: dict) -> FromInternalPath:
+      """As '__copy__': C++ copies a QFileSystemEntry::FromInternalPath whole."""
+      return QFileSystemEntry.FromInternalPath(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFileSystemEntry::FromInternalPath::FromInternalPath()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfilesystementry-frominternalpath.html
+      """
+      #  QFileSystemEntry::FromInternalPath::FromInternalPath()
+      self._noteCreation(
+          QFileSystemEntry.FromInternalPath, lambda: Rituals.call(
+              'ritual_ZN16QFileSystemEntry16FromInternalPathC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QFileSystemEntry.FromInternalPath) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFileSystemEntry::FromInternalPath::FromInternalPath(const
+      QFileSystemEntry::FromInternalPath &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfilesystementry-frominternalpath.html
+
+      Parameters
+      ----------
+
+      other : QFileSystemEntry.FromInternalPath
+        Passed on as a value: Qt reads the C++
+        QFileSystemEntry::FromInternalPath, which stays Python's own.
+      """
+      #  QFileSystemEntry::FromInternalPath::FromInternalPath(const
+      #      QFileSystemEntry::FromInternalPath &other)
+      self._noteCreation(
+          QFileSystemEntry.FromInternalPath, lambda: Rituals.call(
+              'ritual_ZN16QFileSystemEntry16FromInternalPathC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,9 +255,8 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QFileSystemEntry::FromNativePath yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QFileSystemEntry::FromNativePath yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -263,9 +321,63 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> FromNativePath:
+      """
+      Gives a new QFileSystemEntry::FromNativePath made by Qt's copy
+      constructor: a C++ QFileSystemEntry::FromNativePath of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QFileSystemEntry.FromNativePath(self)
+
+    def __deepcopy__(self, memo: dict) -> FromNativePath:
+      """As '__copy__': C++ copies a QFileSystemEntry::FromNativePath whole."""
+      return QFileSystemEntry.FromNativePath(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFileSystemEntry::FromNativePath::FromNativePath()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfilesystementry-fromnativepath.html
+      """
+      #  QFileSystemEntry::FromNativePath::FromNativePath()
+      self._noteCreation(
+          QFileSystemEntry.FromNativePath, lambda: Rituals.call(
+              'ritual_ZN16QFileSystemEntry14FromNativePathC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QFileSystemEntry.FromNativePath) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFileSystemEntry::FromNativePath::FromNativePath(const
+      QFileSystemEntry::FromNativePath &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfilesystementry-fromnativepath.html
+
+      Parameters
+      ----------
+
+      other : QFileSystemEntry.FromNativePath
+        Passed on as a value: Qt reads the C++
+        QFileSystemEntry::FromNativePath, which stays Python's own.
+      """
+      #  QFileSystemEntry::FromNativePath::FromNativePath(const
+      #      QFileSystemEntry::FromNativePath &other)
+      self._noteCreation(
+          QFileSystemEntry.FromNativePath, lambda: Rituals.call(
+              'ritual_ZN16QFileSystemEntry14FromNativePathC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,12 +440,75 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFileSystemEntry, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_filePath = Field()
+  m_nativeFilePath = Field()
+  m_lastSeparator = Field()
+  m_firstDotInFileName = Field()
+  m_lastDotInFileName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_filePath.GET
+  def _getM_filePath(self) -> str:
+    """
+    Reads Qt's data member 'QString QFileSystemEntry::m_filePath'.
+    """
+    #  reads the data member QString QFileSystemEntry::m_filePath
+    return self.uglySide.call('ritual_get_16QFileSystemEntry10m_filePath')
+
+  @m_nativeFilePath.GET
+  def _getM_nativeFilePath(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QFileSystemEntry::NativePath
+    QFileSystemEntry::m_nativeFilePath' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QFileSystemEntry. It keeps this object alive while it is held.
+    """
+    #  reads the data member NativePath QFileSystemEntry::m_nativeFilePath
+    address = self.uglySide.call(
+        'ritual_get_16QFileSystemEntry16m_nativeFilePath',
+    )
+    from . import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_lastSeparator.GET
+  def _getM_lastSeparator(self) -> int:
+    """
+    Reads Qt's data member 'qint16 QFileSystemEntry::m_lastSeparator'.
+    """
+    #  reads the data member qint16 QFileSystemEntry::m_lastSeparator
+    return self.uglySide.call(
+        'ritual_get_16QFileSystemEntry15m_lastSeparator',
+    )
+
+  @m_firstDotInFileName.GET
+  def _getM_firstDotInFileName(self) -> int:
+    """
+    Reads Qt's data member 'qint16 QFileSystemEntry::m_firstDotInFileName'.
+    """
+    #  reads the data member qint16 QFileSystemEntry::m_firstDotInFileName
+    return self.uglySide.call(
+        'ritual_get_16QFileSystemEntry20m_firstDotInFileName',
+    )
+
+  @m_lastDotInFileName.GET
+  def _getM_lastDotInFileName(self) -> int:
+    """
+    Reads Qt's data member 'qint16 QFileSystemEntry::m_lastDotInFileName'.
+    """
+    #  reads the data member qint16 QFileSystemEntry::m_lastDotInFileName
+    return self.uglySide.call(
+        'ritual_get_16QFileSystemEntry19m_lastDotInFileName',
+    )
 
   def filePath(self) -> str:
     """
@@ -488,6 +663,72 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_filePath.SET
+  def _setM_filePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QFileSystemEntry::m_filePath'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_filePath', value, str)
+    #  writes the data member QString QFileSystemEntry::m_filePath
+    self.uglySide.call('ritual_set_16QFileSystemEntry10m_filePath', value)
+
+  @m_nativeFilePath.SET
+  def _setM_nativeFilePath(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QFileSystemEntry::NativePath
+    QFileSystemEntry::m_nativeFilePath'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_nativeFilePath', value, QByteArray)
+    #  writes the data member NativePath QFileSystemEntry::m_nativeFilePath
+    self.uglySide.call(
+        'ritual_set_16QFileSystemEntry16m_nativeFilePath',
+        self._valueOf(value),
+    )
+
+  @m_lastSeparator.SET
+  def _setM_lastSeparator(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint16 QFileSystemEntry::m_lastSeparator'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastSeparator', value, int)
+    #  writes the data member qint16 QFileSystemEntry::m_lastSeparator
+    self.uglySide.call(
+        'ritual_set_16QFileSystemEntry15m_lastSeparator', value,
+    )
+
+  @m_firstDotInFileName.SET
+  def _setM_firstDotInFileName(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint16 QFileSystemEntry::m_firstDotInFileName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_firstDotInFileName', value, int)
+    #  writes the data member qint16 QFileSystemEntry::m_firstDotInFileName
+    self.uglySide.call(
+        'ritual_set_16QFileSystemEntry20m_firstDotInFileName', value,
+    )
+
+  @m_lastDotInFileName.SET
+  def _setM_lastDotInFileName(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint16 QFileSystemEntry::m_lastDotInFileName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastDotInFileName', value, int)
+    #  writes the data member qint16 QFileSystemEntry::m_lastDotInFileName
+    self.uglySide.call(
+        'ritual_set_16QFileSystemEntry19m_lastDotInFileName', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -495,6 +736,18 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QFileSystemEntry:
+    """
+    Gives a new QFileSystemEntry made by Qt's copy constructor: a C++
+    QFileSystemEntry of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QFileSystemEntry(self)
+
+  def __deepcopy__(self, memo: dict) -> QFileSystemEntry:
+    """As '__copy__': C++ copies a QFileSystemEntry whole."""
+    return QFileSystemEntry(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -512,6 +765,27 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
     #  QFileSystemEntry::QFileSystemEntry()
     self._noteCreation(QFileSystemEntry, lambda: Rituals.call(
         'ritual_ZN16QFileSystemEntryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QFileSystemEntry) -> None:
+    """
+    Notes what was given, for Qt's 'QFileSystemEntry::QFileSystemEntry(const
+    QFileSystemEntry &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystementry.html#QFileSystemEntry
+
+    Parameters
+    ----------
+
+    other : QFileSystemEntry
+      Passed on as a value: Qt reads the C++ QFileSystemEntry, which stays
+      Python's own.
+    """
+    #  QFileSystemEntry::QFileSystemEntry(const QFileSystemEntry &other)
+    self._noteCreation(QFileSystemEntry, lambda: Rituals.call(
+        'ritual_ZN16QFileSystemEntryC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

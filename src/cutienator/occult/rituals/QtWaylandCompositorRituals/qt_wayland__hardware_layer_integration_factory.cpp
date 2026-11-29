@@ -39,3 +39,26 @@ void ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryD1Ev(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  QtWayland::HardwareLayerIntegrationFactory::HardwareLayerIntegrationFacto
+//      ry()
+extern "C" Q_DECL_EXPORT
+QtWayland::HardwareLayerIntegrationFactory *ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1Ev() {
+  return new QtWayland::HardwareLayerIntegrationFactory();
+}
+
+//  QtWayland::HardwareLayerIntegrationFactory::HardwareLayerIntegrationFacto
+//      ry(const QtWayland::HardwareLayerIntegrationFactory &other)
+extern "C" Q_DECL_EXPORT
+QtWayland::HardwareLayerIntegrationFactory *ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1ERKS0_(
+    const QtWayland::HardwareLayerIntegrationFactory *other) {
+  return new QtWayland::HardwareLayerIntegrationFactory(*other);
+}
+
+#endif  // QT_CONFIG(opengl)

@@ -59,6 +59,47 @@
     ],
     "ritual_drop_QQuick3DXrInputAction__QList_QQuick3DXrInputAction_Action": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_21QQuick3DXrInputAction12m_actionName": ["text", "address"],
+    "ritual_set_21QQuick3DXrInputAction12m_actionName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QQuick3DXrInputAction7m_value": ["float", "address"],
+    "ritual_set_21QQuick3DXrInputAction7m_value": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_21QQuick3DXrInputAction9m_pressed": ["bool", "address"],
+    "ritual_set_21QQuick3DXrInputAction9m_pressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DXrInputAction19m_componentComplete": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DXrInputAction19m_componentComplete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DXrInputAction9m_enabled": ["bool", "address"],
+    "ritual_set_21QQuick3DXrInputAction9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DXrInputAction12m_controller": ["int", "address"],
+    "ritual_set_21QQuick3DXrInputAction12m_controller": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuick3DXrInputAction11m_actionIds": ["address", "address"],
+    "ritual_set_21QQuick3DXrInputAction11m_actionIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQuick3DXrInputAction__Action": ["address"],
+    "ritual_list_add_QQuick3DXrInputAction__Action": [
+      "nothing", "address", "short"
+    ],
+    "ritual_list_size_QQuick3DXrInputAction__Action": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuick3DXrInputAction__Action": [
+      "short", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DXrInputAction__Action": ["nothing", "address"]
   }
 }

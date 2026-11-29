@@ -31,3 +31,75 @@ void ritual_ZN11QTextEngine14ItemDecorationD1Ev(
     QTextEngine::ItemDecoration *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextEngine::ItemDecoration::ItemDecoration(const
+//      QTextEngine::ItemDecoration &other)
+extern "C" Q_DECL_EXPORT
+QTextEngine::ItemDecoration *ritual_ZN11QTextEngine14ItemDecorationC1ERKS0_(
+    const QTextEngine::ItemDecoration *other) {
+  return new QTextEngine::ItemDecoration(*other);
+}
+
+//  reads the data member qreal QTextEngine::ItemDecoration::x1
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QTextEngine14ItemDecoration2x1(
+    QTextEngine::ItemDecoration *self) {
+  return self->x1;
+}
+
+//  writes the data member qreal QTextEngine::ItemDecoration::x1
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine14ItemDecoration2x1(
+    QTextEngine::ItemDecoration *self,
+    qreal value) {
+  self->x1 = value;
+}
+
+//  reads the data member qreal QTextEngine::ItemDecoration::x2
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QTextEngine14ItemDecoration2x2(
+    QTextEngine::ItemDecoration *self) {
+  return self->x2;
+}
+
+//  writes the data member qreal QTextEngine::ItemDecoration::x2
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine14ItemDecoration2x2(
+    QTextEngine::ItemDecoration *self,
+    qreal value) {
+  self->x2 = value;
+}
+
+//  reads the data member qreal QTextEngine::ItemDecoration::y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QTextEngine14ItemDecoration1y(
+    QTextEngine::ItemDecoration *self) {
+  return self->y;
+}
+
+//  writes the data member qreal QTextEngine::ItemDecoration::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine14ItemDecoration1y(
+    QTextEngine::ItemDecoration *self,
+    qreal value) {
+  self->y = value;
+}
+
+//  reads the data member QPen QTextEngine::ItemDecoration::pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_11QTextEngine14ItemDecoration3pen(
+    QTextEngine::ItemDecoration *self) {
+  return &self->pen;
+}
+
+//  writes the data member QPen QTextEngine::ItemDecoration::pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine14ItemDecoration3pen(
+    QTextEngine::ItemDecoration *self,
+    const QPen *value) {
+  self->pen = *value;
+}

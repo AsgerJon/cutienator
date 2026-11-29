@@ -38,6 +38,14 @@
     ],
     "ritual_ZN15QQuickScaleGrid19bottomBorderChangedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_15QQuickScaleGrid5_left": ["int", "address"],
+    "ritual_set_15QQuickScaleGrid5_left": ["nothing", "address", "int"],
+    "ritual_get_15QQuickScaleGrid4_top": ["int", "address"],
+    "ritual_set_15QQuickScaleGrid4_top": ["nothing", "address", "int"],
+    "ritual_get_15QQuickScaleGrid6_right": ["int", "address"],
+    "ritual_set_15QQuickScaleGrid6_right": ["nothing", "address", "int"],
+    "ritual_get_15QQuickScaleGrid7_bottom": ["int", "address"],
+    "ritual_set_15QQuickScaleGrid7_bottom": ["nothing", "address", "int"]
   }
 }

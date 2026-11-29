@@ -52,6 +52,24 @@
     ],
     "ritual_own_ZN31QQuick3DParticleVectorDirection6sampleERK20QQuick3DParticleData": [
       "address", "address", "address"
+    ],
+    "ritual_get_31QQuick3DParticleVectorDirection11m_direction": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuick3DParticleVectorDirection11m_direction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuick3DParticleVectorDirection20m_directionVariation": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuick3DParticleVectorDirection20m_directionVariation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuick3DParticleVectorDirection12m_normalized": [
+      "bool", "address"
+    ],
+    "ritual_set_31QQuick3DParticleVectorDirection12m_normalized": [
+      "nothing", "address", "bool"
     ]
   }
 }

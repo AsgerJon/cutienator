@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList, QMap, QStringList
 from . import QQmlEnginePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,7 +58,10 @@ class QQmlApplicationEnginePrivate(QQmlEnginePrivate):
   that Python can call so far, 9 names in all: 'q_func', 'ensureInitialized',
   'init', 'cleanUp', 'startLoad', '_q_loadTranslations', 'finishLoad',
   'ensureLoadingFinishes', 'updateTranslationDirectory'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlApplicationEnginePrivate that Python can read are attributes, 5 in all:
+  'objects', 'initialProperties', 'extraFileSelectors',
+  'translationsDirectory', 'isInitialized'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,6 +102,16 @@ class QQmlApplicationEnginePrivate(QQmlEnginePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlApplicationEnginePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  objects = Field()
+  initialProperties = Field()
+  extraFileSelectors = Field()
+  translationsDirectory = Field()
+  isInitialized = Field()
 
   #  Virtual Variables
 
@@ -103,9 +119,169 @@ class QQmlApplicationEnginePrivate(QQmlEnginePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @objects.GET
+  def _getObjects(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QQmlApplicationEnginePrivate::objects' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlApplicationEnginePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QQmlApplicationEnginePrivate::objects
+    address = self.uglySide.call(
+        'ritual_get_28QQmlApplicationEnginePrivate7objects',
+    )
+    from ..QtCore import QObject
+    return QList[QObject]._cuteInside(address, self)
+
+  @initialProperties.GET
+  def _getInitialProperties(self) -> QMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantMap
+    QQmlApplicationEnginePrivate::initialProperties' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlApplicationEnginePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVariantMap
+    #      QQmlApplicationEnginePrivate::initialProperties
+    address = self.uglySide.call(
+        'ritual_get_28QQmlApplicationEnginePrivate17initialProperties',
+    )
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteInside(address, self)
+
+  @extraFileSelectors.GET
+  def _getExtraFileSelectors(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QQmlApplicationEnginePrivate::extraFileSelectors' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlApplicationEnginePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList
+    #      QQmlApplicationEnginePrivate::extraFileSelectors
+    address = self.uglySide.call(
+        'ritual_get_28QQmlApplicationEnginePrivate18extraFileSelectors',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @translationsDirectory.GET
+  def _getTranslationsDirectory(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlApplicationEnginePrivate::translationsDirectory'.
+    """
+    #  reads the data member QString
+    #      QQmlApplicationEnginePrivate::translationsDirectory
+    return self.uglySide.call(
+        'ritual_get_28QQmlApplicationEnginePrivate21translationsDirectory',
+    )
+
+  @isInitialized.GET
+  def _getIsInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlApplicationEnginePrivate::isInitialized'.
+    """
+    #  reads the data member bool QQmlApplicationEnginePrivate::isInitialized
+    return self.uglySide.call(
+        'ritual_get_28QQmlApplicationEnginePrivate13isInitialized',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @objects.SET
+  def _setObjects(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQmlApplicationEnginePrivate::objects'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('objects', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QQmlApplicationEnginePrivate::objects
+    self.uglySide.call(
+        'ritual_set_28QQmlApplicationEnginePrivate7objects',
+        self._valueOf(value),
+    )
+
+  @initialProperties.SET
+  def _setInitialProperties(self, value: QMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantMap
+    QQmlApplicationEnginePrivate::initialProperties'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QVariant](value)
+    if not isinstance(value, QMap[str, QVariant]):
+      raise TypeException('initialProperties', value, QMap[str, QVariant])
+    #  writes the data member QVariantMap
+    #      QQmlApplicationEnginePrivate::initialProperties
+    self.uglySide.call(
+        'ritual_set_28QQmlApplicationEnginePrivate17initialProperties',
+        self._valueOf(value),
+    )
+
+  @extraFileSelectors.SET
+  def _setExtraFileSelectors(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQmlApplicationEnginePrivate::extraFileSelectors'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('extraFileSelectors', value, QStringList)
+    #  writes the data member QStringList
+    #      QQmlApplicationEnginePrivate::extraFileSelectors
+    self.uglySide.call(
+        'ritual_set_28QQmlApplicationEnginePrivate18extraFileSelectors',
+        self._valueOf(value),
+    )
+
+  @translationsDirectory.SET
+  def _setTranslationsDirectory(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlApplicationEnginePrivate::translationsDirectory'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('translationsDirectory', value, str)
+    #  writes the data member QString
+    #      QQmlApplicationEnginePrivate::translationsDirectory
+    self.uglySide.call(
+        'ritual_set_28QQmlApplicationEnginePrivate21translationsDirectory',
+        value,
+    )
+
+  @isInitialized.SET
+  def _setIsInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlApplicationEnginePrivate::isInitialized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isInitialized', value, bool)
+    #  writes the data member bool
+    #      QQmlApplicationEnginePrivate::isInitialized
+    self.uglySide.call(
+        'ritual_set_28QQmlApplicationEnginePrivate13isInitialized', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

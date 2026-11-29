@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QGridLayoutBox(CuteMixin, metaclass=MetaCute):
@@ -35,7 +38,10 @@ class QGridLayoutBox(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QGridLayoutBox that has a ritual and that Python can
   call so far, 4 names in all: 'add', 'combine', 'normalize', 'q_sizes'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QGridLayoutBox that Python can read are attributes, 5 in all:
+  'q_minimumSize', 'q_preferredSize', 'q_maximumSize', 'q_minimumDescent',
+  'q_minimumAscent'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +52,7 @@ class QGridLayoutBox(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 7 functions Qt declares: 1 takes or gives a type that cannot be
+  1 of the 8 functions Qt declares: 1 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -85,12 +91,64 @@ class QGridLayoutBox(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGridLayoutBox, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_minimumSize = Field()
+  q_preferredSize = Field()
+  q_maximumSize = Field()
+  q_minimumDescent = Field()
+  q_minimumAscent = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_minimumSize.GET
+  def _getQ_minimumSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGridLayoutBox::q_minimumSize'.
+    """
+    #  reads the data member qreal QGridLayoutBox::q_minimumSize
+    return self.uglySide.call('ritual_get_14QGridLayoutBox13q_minimumSize')
+
+  @q_preferredSize.GET
+  def _getQ_preferredSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGridLayoutBox::q_preferredSize'.
+    """
+    #  reads the data member qreal QGridLayoutBox::q_preferredSize
+    return self.uglySide.call('ritual_get_14QGridLayoutBox15q_preferredSize')
+
+  @q_maximumSize.GET
+  def _getQ_maximumSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGridLayoutBox::q_maximumSize'.
+    """
+    #  reads the data member qreal QGridLayoutBox::q_maximumSize
+    return self.uglySide.call('ritual_get_14QGridLayoutBox13q_maximumSize')
+
+  @q_minimumDescent.GET
+  def _getQ_minimumDescent(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGridLayoutBox::q_minimumDescent'.
+    """
+    #  reads the data member qreal QGridLayoutBox::q_minimumDescent
+    return self.uglySide.call(
+        'ritual_get_14QGridLayoutBox16q_minimumDescent',
+    )
+
+  @q_minimumAscent.GET
+  def _getQ_minimumAscent(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGridLayoutBox::q_minimumAscent'.
+    """
+    #  reads the data member qreal QGridLayoutBox::q_minimumAscent
+    return self.uglySide.call('ritual_get_14QGridLayoutBox15q_minimumAscent')
 
   @overload(int)
   def q_sizes(self, which: int) -> float:
@@ -112,6 +170,63 @@ class QGridLayoutBox(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_minimumSize.SET
+  def _setQ_minimumSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGridLayoutBox::q_minimumSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('q_minimumSize', value, int, float)
+    #  writes the data member qreal QGridLayoutBox::q_minimumSize
+    self.uglySide.call('ritual_set_14QGridLayoutBox13q_minimumSize', value)
+
+  @q_preferredSize.SET
+  def _setQ_preferredSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGridLayoutBox::q_preferredSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('q_preferredSize', value, int, float)
+    #  writes the data member qreal QGridLayoutBox::q_preferredSize
+    self.uglySide.call('ritual_set_14QGridLayoutBox15q_preferredSize', value)
+
+  @q_maximumSize.SET
+  def _setQ_maximumSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGridLayoutBox::q_maximumSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('q_maximumSize', value, int, float)
+    #  writes the data member qreal QGridLayoutBox::q_maximumSize
+    self.uglySide.call('ritual_set_14QGridLayoutBox13q_maximumSize', value)
+
+  @q_minimumDescent.SET
+  def _setQ_minimumDescent(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGridLayoutBox::q_minimumDescent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('q_minimumDescent', value, int, float)
+    #  writes the data member qreal QGridLayoutBox::q_minimumDescent
+    self.uglySide.call(
+        'ritual_set_14QGridLayoutBox16q_minimumDescent', value,
+    )
+
+  @q_minimumAscent.SET
+  def _setQ_minimumAscent(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGridLayoutBox::q_minimumAscent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('q_minimumAscent', value, int, float)
+    #  writes the data member qreal QGridLayoutBox::q_minimumAscent
+    self.uglySide.call('ritual_set_14QGridLayoutBox15q_minimumAscent', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,6 +234,18 @@ class QGridLayoutBox(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGridLayoutBox:
+    """
+    Gives a new QGridLayoutBox made by Qt's copy constructor: a C++
+    QGridLayoutBox of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGridLayoutBox(self)
+
+  def __deepcopy__(self, memo: dict) -> QGridLayoutBox:
+    """As '__copy__': C++ copies a QGridLayoutBox whole."""
+    return QGridLayoutBox(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,6 +262,26 @@ class QGridLayoutBox(CuteMixin, metaclass=MetaCute):
     #  QGridLayoutBox::QGridLayoutBox()
     self._noteCreation(QGridLayoutBox, lambda: Rituals.call(
         'ritual_ZN14QGridLayoutBoxC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGridLayoutBox) -> None:
+    """
+    Notes what was given, for Qt's 'QGridLayoutBox::QGridLayoutBox(const
+    QGridLayoutBox &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgridlayoutbox.html#QGridLayoutBox
+
+    Parameters
+    ----------
+
+    other : QGridLayoutBox
+      Passed on as a value: Qt reads the C++ QGridLayoutBox, which stays
+      Python's own.
+    """
+    #  QGridLayoutBox::QGridLayoutBox(const QGridLayoutBox &other)
+    self._noteCreation(QGridLayoutBox, lambda: Rituals.call(
+        'ritual_ZN14QGridLayoutBoxC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,3 +359,16 @@ class QGridLayoutBox(CuteMixin, metaclass=MetaCute):
     """
     #  void QGridLayoutBox::normalize()
     self.uglySide.call('ritual_ZN14QGridLayoutBox9normalizeEv')
+
+
+#  Qt's 'QList<QGridLayoutBox>': the list of QGridLayoutBox, which
+#  'QList[QGridLayoutBox]' gives. It is made here, so that there is one as
+#  soon as there can be a QGridLayoutBox.
+QList.createKind(
+    QGridLayoutBox, 'value',
+    make='ritual_list_make_QGridLayoutBox',
+    add='ritual_list_add_QGridLayoutBox',
+    size='ritual_list_size_QGridLayoutBox',
+    at='ritual_list_at_QGridLayoutBox',
+    drop='ritual_list_drop_QGridLayoutBox',
+)

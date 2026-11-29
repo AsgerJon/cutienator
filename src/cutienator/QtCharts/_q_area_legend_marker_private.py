@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QAreaLegendMarkerPrivate(QLegendMarkerPrivate):
   Every function of Qt's QAreaLegendMarkerPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'series',
   'relatedObject', 'updated', 'q_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QAreaLegendMarkerPrivate that
+  Python can read are attributes, 2 in all: 'q_ptr', 'm_series'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -156,12 +160,46 @@ class QAreaLegendMarkerPrivate(QLegendMarkerPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAreaLegendMarkerPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_series = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QAreaLegendMarker]:
+    """
+    Reads Qt's data member 'QAreaLegendMarker *
+    QAreaLegendMarkerPrivate::q_ptr'.
+    """
+    #  reads the data member QAreaLegendMarker *
+    #      QAreaLegendMarkerPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_24QAreaLegendMarkerPrivate5q_ptr',
+    )
+    from . import QAreaLegendMarker
+    return QAreaLegendMarker._cuteAt(address)
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QAreaSeries]:
+    """
+    Reads Qt's data member 'QAreaSeries *
+    QAreaLegendMarkerPrivate::m_series'.
+    """
+    #  reads the data member QAreaSeries * QAreaLegendMarkerPrivate::m_series
+    address = self.uglySide.call(
+        'ritual_get_24QAreaLegendMarkerPrivate8m_series',
+    )
+    from . import QAreaSeries
+    return QAreaSeries._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -188,6 +226,40 @@ class QAreaLegendMarkerPrivate(QLegendMarkerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QAreaLegendMarker) -> None:
+    """
+    Writes Qt's data member 'QAreaLegendMarker *
+    QAreaLegendMarkerPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAreaLegendMarker
+    if not isinstance(value, (QAreaLegendMarker, NoneType)):
+      raise TypeException('q_ptr', value, QAreaLegendMarker, NoneType)
+    #  writes the data member QAreaLegendMarker *
+    #      QAreaLegendMarkerPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_24QAreaLegendMarkerPrivate5q_ptr',
+        self._addressOf(value),
+    )
+
+  @m_series.SET
+  def _setM_series(self, value: QAreaSeries) -> None:
+    """
+    Writes Qt's data member 'QAreaSeries *
+    QAreaLegendMarkerPrivate::m_series'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QAreaSeries
+    if not isinstance(value, (QAreaSeries, NoneType)):
+      raise TypeException('m_series', value, QAreaSeries, NoneType)
+    #  writes the data member QAreaSeries *
+    #      QAreaLegendMarkerPrivate::m_series
+    self.uglySide.call(
+        'ritual_set_24QAreaLegendMarkerPrivate8m_series',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

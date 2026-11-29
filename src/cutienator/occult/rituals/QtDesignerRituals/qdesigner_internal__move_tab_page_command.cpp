@@ -320,3 +320,75 @@ void ritual_own_ZN18qdesigner_internal18MoveTabPageCommand4undoEv(
     qdesigner_internal::MoveTabPageCommand *self) {
   self->qdesigner_internal::MoveTabPageCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      qdesigner_internal::MoveTabPageCommand::m_newIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal18MoveTabPageCommand10m_newIndex(
+    qdesigner_internal::MoveTabPageCommand *self) {
+  return self->m_newIndex;
+}
+
+//  writes the data member int
+//      qdesigner_internal::MoveTabPageCommand::m_newIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18MoveTabPageCommand10m_newIndex(
+    qdesigner_internal::MoveTabPageCommand *self,
+    int value) {
+  self->m_newIndex = value;
+}
+
+//  reads the data member int
+//      qdesigner_internal::MoveTabPageCommand::m_oldIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal18MoveTabPageCommand10m_oldIndex(
+    qdesigner_internal::MoveTabPageCommand *self) {
+  return self->m_oldIndex;
+}
+
+//  writes the data member int
+//      qdesigner_internal::MoveTabPageCommand::m_oldIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18MoveTabPageCommand10m_oldIndex(
+    qdesigner_internal::MoveTabPageCommand *self,
+    int value) {
+  self->m_oldIndex = value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::MoveTabPageCommand::m_label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal18MoveTabPageCommand7m_label(
+    qdesigner_internal::MoveTabPageCommand *self) {
+  return new QString(self->m_label);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::MoveTabPageCommand::m_label
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18MoveTabPageCommand7m_label(
+    qdesigner_internal::MoveTabPageCommand *self,
+    const QString *value) {
+  self->m_label = *value;
+}
+
+//  reads the data member QIcon
+//      qdesigner_internal::MoveTabPageCommand::m_icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_18qdesigner_internal18MoveTabPageCommand6m_icon(
+    qdesigner_internal::MoveTabPageCommand *self) {
+  return &self->m_icon;
+}
+
+//  writes the data member QIcon
+//      qdesigner_internal::MoveTabPageCommand::m_icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18MoveTabPageCommand6m_icon(
+    qdesigner_internal::MoveTabPageCommand *self,
+    const QIcon *value) {
+  self->m_icon = *value;
+}

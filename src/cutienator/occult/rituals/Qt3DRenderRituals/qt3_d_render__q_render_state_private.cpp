@@ -107,3 +107,15 @@ bool ritual_take_Qt3DRender_QRenderStatePrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QRenderStatePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const Render::StateMask
+//      Qt3DRender::QRenderStatePrivate::m_type
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::StateMask ritual_get_10Qt3DRender19QRenderStatePrivate6m_type(
+    Qt3DRender::QRenderStatePrivate *self) {
+  return self->m_type;
+}

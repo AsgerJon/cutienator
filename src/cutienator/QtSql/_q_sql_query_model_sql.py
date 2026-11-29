@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -38,8 +39,8 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSqlQueryModelSql that has a ritual and that Python
   can call so far, 17 names in all: 'as_', 'asc', 'comma', 'desc', 'eq',
   'et', 'from_', 'leftJoin', 'on', 'orderBy', 'parenClose', 'parenOpen',
-  'select', 'sp', 'where', 'concat', 'paren'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'select', 'sp', 'where', 'concat', 'paren'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -743,9 +744,57 @@ class QSqlQueryModelSql(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSqlQueryModelSql:
+    """
+    Gives a new QSqlQueryModelSql made by Qt's copy constructor: a C++
+    QSqlQueryModelSql of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSqlQueryModelSql(self)
+
+  def __deepcopy__(self, memo: dict) -> QSqlQueryModelSql:
+    """As '__copy__': C++ copies a QSqlQueryModelSql whole."""
+    return QSqlQueryModelSql(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSqlQueryModelSql::QSqlQueryModelSql()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsqlquerymodelsql.html#QSqlQueryModelSql
+    """
+    #  QSqlQueryModelSql::QSqlQueryModelSql()
+    self._noteCreation(QSqlQueryModelSql, lambda: Rituals.call(
+        'ritual_ZN17QSqlQueryModelSqlC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSqlQueryModelSql) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSqlQueryModelSql::QSqlQueryModelSql(const QSqlQueryModelSql &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsqlquerymodelsql.html#QSqlQueryModelSql
+
+    Parameters
+    ----------
+
+    other : QSqlQueryModelSql
+      Passed on as a value: Qt reads the C++ QSqlQueryModelSql, which stays
+      Python's own.
+    """
+    #  QSqlQueryModelSql::QSqlQueryModelSql(const QSqlQueryModelSql &other)
+    self._noteCreation(QSqlQueryModelSql, lambda: Rituals.call(
+        'ritual_ZN17QSqlQueryModelSqlC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

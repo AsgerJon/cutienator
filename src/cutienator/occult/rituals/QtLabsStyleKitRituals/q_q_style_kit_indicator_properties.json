@@ -19,6 +19,12 @@
     ],
     "ritual_ZN29QQStyleKitIndicatorProperties17foregroundChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_29QQStyleKitIndicatorProperties12m_foreground": [
+      "address", "address"
+    ],
+    "ritual_set_29QQStyleKitIndicatorProperties12m_foreground": [
+      "nothing", "address", "address"
     ]
   }
 }

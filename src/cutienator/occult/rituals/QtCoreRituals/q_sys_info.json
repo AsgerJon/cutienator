@@ -15,6 +15,8 @@
     "ritual_ZN8QSysInfo15machineHostNameEv": ["text"],
     "ritual_ZN8QSysInfo15machineUniqueIdEv": ["address"],
     "ritual_ZN8QSysInfo12bootUniqueIdEv": ["address"],
-    "ritual_ZN8QSysInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN8QSysInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN8QSysInfoC1Ev": ["address"],
+    "ritual_ZN8QSysInfoC1ERKS_": ["address", "address"]
   }
 }

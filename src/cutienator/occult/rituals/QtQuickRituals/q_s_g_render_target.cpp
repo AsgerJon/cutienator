@@ -35,3 +35,86 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QSGRenderTargetD1Ev(QSGRenderTarget *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGRenderTarget::QSGRenderTarget(const QSGRenderTarget &other)
+extern "C" Q_DECL_EXPORT
+QSGRenderTarget *ritual_ZN15QSGRenderTargetC1ERKS_(
+    const QSGRenderTarget *other) {
+  return new QSGRenderTarget(*other);
+}
+
+//  reads the data member QRhiRenderTarget * QSGRenderTarget::rt
+extern "C" Q_DECL_EXPORT
+QRhiRenderTarget *ritual_get_15QSGRenderTarget2rt(QSGRenderTarget *self) {
+  return self->rt;
+}
+
+//  writes the data member QRhiRenderTarget * QSGRenderTarget::rt
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGRenderTarget2rt(
+    QSGRenderTarget *self,
+    QRhiRenderTarget *value) {
+  self->rt = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor * QSGRenderTarget::rpDesc
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_15QSGRenderTarget6rpDesc(
+    QSGRenderTarget *self) {
+  return self->rpDesc;
+}
+
+//  writes the data member QRhiRenderPassDescriptor * QSGRenderTarget::rpDesc
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGRenderTarget6rpDesc(
+    QSGRenderTarget *self,
+    QRhiRenderPassDescriptor *value) {
+  self->rpDesc = value;
+}
+
+//  reads the data member QRhiCommandBuffer * QSGRenderTarget::cb
+extern "C" Q_DECL_EXPORT
+QRhiCommandBuffer *ritual_get_15QSGRenderTarget2cb(QSGRenderTarget *self) {
+  return self->cb;
+}
+
+//  writes the data member QRhiCommandBuffer * QSGRenderTarget::cb
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGRenderTarget2cb(
+    QSGRenderTarget *self,
+    QRhiCommandBuffer *value) {
+  self->cb = value;
+}
+
+//  reads the data member QPaintDevice * QSGRenderTarget::paintDevice
+extern "C" Q_DECL_EXPORT
+QPaintDevice *ritual_get_15QSGRenderTarget11paintDevice(
+    QSGRenderTarget *self) {
+  return self->paintDevice;
+}
+
+//  writes the data member QPaintDevice * QSGRenderTarget::paintDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGRenderTarget11paintDevice(
+    QSGRenderTarget *self,
+    QPaintDevice *value) {
+  self->paintDevice = value;
+}
+
+//  reads the data member int QSGRenderTarget::multiViewCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QSGRenderTarget14multiViewCount(QSGRenderTarget *self) {
+  return self->multiViewCount;
+}
+
+//  writes the data member int QSGRenderTarget::multiViewCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSGRenderTarget14multiViewCount(
+    QSGRenderTarget *self,
+    int value) {
+  self->multiViewCount = value;
+}

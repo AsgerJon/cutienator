@@ -500,3 +500,53 @@ QQmlProperty *ritual_ZN19QQmlPropertyPrivate6createEP7QObjectRK7QStringRK14QQmlR
           *context,
           QFlags<QQmlPropertyPrivate::InitFlag>::fromInt(flags)));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlPropertyData QQmlPropertyPrivate::core
+extern "C" Q_DECL_EXPORT
+QQmlPropertyData *ritual_get_19QQmlPropertyPrivate4core(
+    QQmlPropertyPrivate *self) {
+  return &self->core;
+}
+
+//  writes the data member QQmlPropertyData QQmlPropertyPrivate::core
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlPropertyPrivate4core(
+    QQmlPropertyPrivate *self,
+    const QQmlPropertyData *value) {
+  self->core = *value;
+}
+
+//  reads the data member QQmlPropertyData QQmlPropertyPrivate::valueTypeData
+extern "C" Q_DECL_EXPORT
+QQmlPropertyData *ritual_get_19QQmlPropertyPrivate13valueTypeData(
+    QQmlPropertyPrivate *self) {
+  return &self->valueTypeData;
+}
+
+//  writes the data member QQmlPropertyData
+//      QQmlPropertyPrivate::valueTypeData
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlPropertyPrivate13valueTypeData(
+    QQmlPropertyPrivate *self,
+    const QQmlPropertyData *value) {
+  self->valueTypeData = *value;
+}
+
+//  reads the data member QString QQmlPropertyPrivate::nameCache
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQmlPropertyPrivate9nameCache(
+    QQmlPropertyPrivate *self) {
+  return new QString(self->nameCache);
+}
+
+//  writes the data member QString QQmlPropertyPrivate::nameCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlPropertyPrivate9nameCache(
+    QQmlPropertyPrivate *self,
+    const QString *value) {
+  self->nameCache = *value;
+}

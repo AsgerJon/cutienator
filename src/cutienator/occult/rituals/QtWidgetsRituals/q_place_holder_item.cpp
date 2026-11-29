@@ -74,3 +74,78 @@ void ritual_ZN16QPlaceHolderItemD1Ev(QPlaceHolderItem *self) {
 
 #endif  // QT_CONFIG(dockwidget)
 #endif  // QT_CONFIG(dockwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(dockwidget)
+#include <QtCore/qstring.h>
+#include <QtCore/qrect.h>
+
+//  QPlaceHolderItem::QPlaceHolderItem(const QPlaceHolderItem &other)
+extern "C" Q_DECL_EXPORT
+QPlaceHolderItem *ritual_ZN16QPlaceHolderItemC1ERKS_(
+    const QPlaceHolderItem *other) {
+  return new QPlaceHolderItem(*other);
+}
+
+//  reads the data member QString QPlaceHolderItem::objectName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QPlaceHolderItem10objectName(QPlaceHolderItem *self) {
+  return new QString(self->objectName);
+}
+
+//  writes the data member QString QPlaceHolderItem::objectName
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPlaceHolderItem10objectName(
+    QPlaceHolderItem *self,
+    const QString *value) {
+  self->objectName = *value;
+}
+
+//  reads the data member bool QPlaceHolderItem::hidden
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QPlaceHolderItem6hidden(QPlaceHolderItem *self) {
+  return self->hidden;
+}
+
+//  writes the data member bool QPlaceHolderItem::hidden
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPlaceHolderItem6hidden(
+    QPlaceHolderItem *self,
+    bool value) {
+  self->hidden = value;
+}
+
+//  reads the data member bool QPlaceHolderItem::window
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QPlaceHolderItem6window(QPlaceHolderItem *self) {
+  return self->window;
+}
+
+//  writes the data member bool QPlaceHolderItem::window
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPlaceHolderItem6window(
+    QPlaceHolderItem *self,
+    bool value) {
+  self->window = value;
+}
+
+//  reads the data member QRect QPlaceHolderItem::topLevelRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_16QPlaceHolderItem12topLevelRect(QPlaceHolderItem *self) {
+  return &self->topLevelRect;
+}
+
+//  writes the data member QRect QPlaceHolderItem::topLevelRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPlaceHolderItem12topLevelRect(
+    QPlaceHolderItem *self,
+    const QRect *value) {
+  self->topLevelRect = *value;
+}
+
+#endif  // QT_CONFIG(dockwidget)
+#endif  // QT_CONFIG(dockwidget)

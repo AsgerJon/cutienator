@@ -282,3 +282,37 @@ void ritual_own_ZN29QQuickFluentWinUI3FocusStroke5paintEP8QPainter(
     QPainter *painter) {
   self->QQuickFluentWinUI3FocusStroke::paint(painter);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QColor QQuickFluentWinUI3FocusStroke::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_29QQuickFluentWinUI3FocusStroke7m_color(
+    QQuickFluentWinUI3FocusStroke *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuickFluentWinUI3FocusStroke::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickFluentWinUI3FocusStroke7m_color(
+    QQuickFluentWinUI3FocusStroke *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member int QQuickFluentWinUI3FocusStroke::m_radius
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QQuickFluentWinUI3FocusStroke8m_radius(
+    QQuickFluentWinUI3FocusStroke *self) {
+  return self->m_radius;
+}
+
+//  writes the data member int QQuickFluentWinUI3FocusStroke::m_radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickFluentWinUI3FocusStroke8m_radius(
+    QQuickFluentWinUI3FocusStroke *self,
+    int value) {
+  self->m_radius = value;
+}

@@ -7,6 +7,12 @@
   "sigils": {
     "ritual_ZN3QV413MemoryManager25ObjectsForCompilationUnitD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV413MemoryManager25ObjectsForCompilationUnitC1Ev": [
+      "address"
+    ],
+    "ritual_ZN3QV413MemoryManager25ObjectsForCompilationUnitC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

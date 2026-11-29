@@ -174,3 +174,22 @@ void ritual_ZN19QSoundEffectPrivate9setSourceE4QUrlR12QSampleCache(
     QSampleCache *a1) {
   self->setSource(*a0, *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QUrl QSoundEffectPrivate::m_unresolvedUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_19QSoundEffectPrivate15m_unresolvedUrl(
+    QSoundEffectPrivate *self) {
+  return &self->m_unresolvedUrl;
+}
+
+//  writes the data member QUrl QSoundEffectPrivate::m_unresolvedUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSoundEffectPrivate15m_unresolvedUrl(
+    QSoundEffectPrivate *self,
+    const QUrl *value) {
+  self->m_unresolvedUrl = *value;
+}

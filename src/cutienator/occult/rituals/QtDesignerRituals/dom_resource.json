@@ -25,6 +25,14 @@
     "ritual_list_add_DomResource_ptr": ["nothing", "address", "address"],
     "ritual_list_size_DomResource_ptr": ["long long", "address"],
     "ritual_list_at_DomResource_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_DomResource_ptr": ["nothing", "address"]
+    "ritual_list_drop_DomResource_ptr": ["nothing", "address"],
+    "ritual_get_11DomResource15m_attr_location": ["text", "address"],
+    "ritual_set_11DomResource15m_attr_location": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11DomResource19m_has_attr_location": ["bool", "address"],
+    "ritual_set_11DomResource19m_has_attr_location": [
+      "nothing", "address", "bool"
+    ]
   }
 }

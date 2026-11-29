@@ -61,6 +61,28 @@
     ],
     "ritual_take_QNetworkInformationBackend": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_26QNetworkInformationBackend14m_reachability": [
+      "int", "address"
+    ],
+    "ritual_set_26QNetworkInformationBackend14m_reachability": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QNetworkInformationBackend17m_transportMedium": [
+      "int", "address"
+    ],
+    "ritual_set_26QNetworkInformationBackend17m_transportMedium": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QNetworkInformationBackend21m_behindCaptivePortal": [
+      "bool", "address"
+    ],
+    "ritual_set_26QNetworkInformationBackend21m_behindCaptivePortal": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QNetworkInformationBackend9m_metered": ["bool", "address"],
+    "ritual_set_26QNetworkInformationBackend9m_metered": [
+      "nothing", "address", "bool"
     ]
   }
 }

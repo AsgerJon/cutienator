@@ -1846,3 +1846,282 @@ void ritual_drop_QQuickContext2D__QQmlRefPointer_QQuickCanvasPixmap(
 
 #endif  // QT_CONFIG(quick_canvas)
 #endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+
+//  reads the data member State QQuickContext2D::state
+extern "C" Q_DECL_EXPORT
+QQuickContext2D::State *ritual_get_15QQuickContext2D5state(
+    QQuickContext2D *self) {
+  return &self->state;
+}
+
+//  writes the data member State QQuickContext2D::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D5state(
+    QQuickContext2D *self,
+    const QQuickContext2D::State *value) {
+  self->state = *value;
+}
+
+//  reads the data member QQuickCanvasItem * QQuickContext2D::m_canvas
+extern "C" Q_DECL_EXPORT
+QQuickCanvasItem *ritual_get_15QQuickContext2D8m_canvas(
+    QQuickContext2D *self) {
+  return self->m_canvas;
+}
+
+//  writes the data member QQuickCanvasItem * QQuickContext2D::m_canvas
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D8m_canvas(
+    QQuickContext2D *self,
+    QQuickCanvasItem *value) {
+  self->m_canvas = value;
+}
+
+//  reads the data member QQuickContext2DCommandBuffer *
+//      QQuickContext2D::m_buffer
+extern "C" Q_DECL_EXPORT
+QQuickContext2DCommandBuffer *ritual_get_15QQuickContext2D8m_buffer(
+    QQuickContext2D *self) {
+  return self->m_buffer;
+}
+
+//  writes the data member QQuickContext2DCommandBuffer *
+//      QQuickContext2D::m_buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D8m_buffer(
+    QQuickContext2D *self,
+    QQuickContext2DCommandBuffer *value) {
+  self->m_buffer = value;
+}
+
+//  reads the data member QPainterPath QQuickContext2D::m_path
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_15QQuickContext2D6m_path(QQuickContext2D *self) {
+  return &self->m_path;
+}
+
+//  writes the data member QPainterPath QQuickContext2D::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D6m_path(
+    QQuickContext2D *self,
+    const QPainterPath *value) {
+  self->m_path = *value;
+}
+
+//  reads the data member QV4::PersistentValue QQuickContext2D::m_fillStyle
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_15QQuickContext2D11m_fillStyle(
+    QQuickContext2D *self) {
+  return &self->m_fillStyle;
+}
+
+//  writes the data member QV4::PersistentValue QQuickContext2D::m_fillStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D11m_fillStyle(
+    QQuickContext2D *self,
+    const QV4::PersistentValue *value) {
+  self->m_fillStyle = *value;
+}
+
+//  reads the data member QV4::PersistentValue QQuickContext2D::m_strokeStyle
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_15QQuickContext2D13m_strokeStyle(
+    QQuickContext2D *self) {
+  return &self->m_strokeStyle;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QQuickContext2D::m_strokeStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D13m_strokeStyle(
+    QQuickContext2D *self,
+    const QV4::PersistentValue *value) {
+  self->m_strokeStyle = *value;
+}
+
+//  reads the data member QV4::PersistentValue QQuickContext2D::m_v4path
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_15QQuickContext2D8m_v4path(
+    QQuickContext2D *self) {
+  return &self->m_v4path;
+}
+
+//  writes the data member QV4::PersistentValue QQuickContext2D::m_v4path
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D8m_v4path(
+    QQuickContext2D *self,
+    const QV4::PersistentValue *value) {
+  self->m_v4path = *value;
+}
+
+//  reads the data member QV4::ExecutionEngine * QQuickContext2D::m_v4engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_15QQuickContext2D10m_v4engine(
+    QQuickContext2D *self) {
+  return self->m_v4engine;
+}
+
+//  writes the data member QV4::ExecutionEngine * QQuickContext2D::m_v4engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D10m_v4engine(
+    QQuickContext2D *self,
+    QV4::ExecutionEngine *value) {
+  self->m_v4engine = value;
+}
+
+//  reads the data member QV4::PersistentValue QQuickContext2D::m_v4value
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_15QQuickContext2D9m_v4value(
+    QQuickContext2D *self) {
+  return &self->m_v4value;
+}
+
+//  writes the data member QV4::PersistentValue QQuickContext2D::m_v4value
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D9m_v4value(
+    QQuickContext2D *self,
+    const QV4::PersistentValue *value) {
+  self->m_v4value = *value;
+}
+
+//  reads the data member QQuickContext2DTexture * QQuickContext2D::m_texture
+extern "C" Q_DECL_EXPORT
+QQuickContext2DTexture *ritual_get_15QQuickContext2D9m_texture(
+    QQuickContext2D *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QQuickContext2DTexture *
+//      QQuickContext2D::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D9m_texture(
+    QQuickContext2D *self,
+    QQuickContext2DTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member QQuickCanvasItem::RenderTarget
+//      QQuickContext2D::m_renderTarget
+extern "C" Q_DECL_EXPORT
+QQuickCanvasItem::RenderTarget ritual_get_15QQuickContext2D14m_renderTarget(
+    QQuickContext2D *self) {
+  return self->m_renderTarget;
+}
+
+//  writes the data member QQuickCanvasItem::RenderTarget
+//      QQuickContext2D::m_renderTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D14m_renderTarget(
+    QQuickContext2D *self,
+    QQuickCanvasItem::RenderTarget value) {
+  self->m_renderTarget = value;
+}
+
+//  reads the data member QQuickCanvasItem::RenderStrategy
+//      QQuickContext2D::m_renderStrategy
+extern "C" Q_DECL_EXPORT
+QQuickCanvasItem::RenderStrategy ritual_get_15QQuickContext2D16m_renderStrategy(
+    QQuickContext2D *self) {
+  return self->m_renderStrategy;
+}
+
+//  writes the data member QQuickCanvasItem::RenderStrategy
+//      QQuickContext2D::m_renderStrategy
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D16m_renderStrategy(
+    QQuickContext2D *self,
+    QQuickCanvasItem::RenderStrategy value) {
+  self->m_renderStrategy = value;
+}
+
+//  reads the data member QThread * QQuickContext2D::m_thread
+extern "C" Q_DECL_EXPORT
+QThread *ritual_get_15QQuickContext2D8m_thread(QQuickContext2D *self) {
+  return self->m_thread;
+}
+
+//  writes the data member QThread * QQuickContext2D::m_thread
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D8m_thread(
+    QQuickContext2D *self,
+    QThread *value) {
+  self->m_thread = value;
+}
+
+//  reads the data member QImage QQuickContext2D::m_grabbedImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_15QQuickContext2D14m_grabbedImage(QQuickContext2D *self) {
+  return &self->m_grabbedImage;
+}
+
+//  writes the data member QImage QQuickContext2D::m_grabbedImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D14m_grabbedImage(
+    QQuickContext2D *self,
+    const QImage *value) {
+  self->m_grabbedImage = *value;
+}
+
+//  reads the data member bool QQuickContext2D::m_grabbed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQuickContext2D9m_grabbed(QQuickContext2D *self) {
+  return self->m_grabbed;
+}
+
+//  writes the data member bool QQuickContext2D::m_grabbed
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickContext2D9m_grabbed(
+    QQuickContext2D *self,
+    bool value) {
+  self->m_grabbed = value;
+}
+
+//  QList<QQuickContext2D::PaintCommand>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickContext2D::PaintCommand> *ritual_list_make_QQuickContext2D__PaintCommand() {
+  return new QList<QQuickContext2D::PaintCommand>();
+}
+
+//  void QList<QQuickContext2D::PaintCommand>::append(const
+//      QQuickContext2D::PaintCommand &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickContext2D__PaintCommand(
+    QList<QQuickContext2D::PaintCommand> *self,
+    QQuickContext2D::PaintCommand element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickContext2D::PaintCommand>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickContext2D__PaintCommand(
+    const QList<QQuickContext2D::PaintCommand> *self) {
+  return self->size();
+}
+
+//  const QQuickContext2D::PaintCommand
+//      &QList<QQuickContext2D::PaintCommand>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickContext2D::PaintCommand ritual_list_at_QQuickContext2D__PaintCommand(
+    const QList<QQuickContext2D::PaintCommand> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickContext2D::PaintCommand>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickContext2D__PaintCommand(
+    QList<QQuickContext2D::PaintCommand> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)

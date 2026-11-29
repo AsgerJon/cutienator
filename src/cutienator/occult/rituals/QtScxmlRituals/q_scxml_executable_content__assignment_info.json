@@ -7,6 +7,41 @@
   "sigils": {
     "ritual_ZN23QScxmlExecutableContent14AssignmentInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QScxmlExecutableContent14AssignmentInfoC1Ev": ["address"],
+    "ritual_ZN23QScxmlExecutableContent14AssignmentInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QScxmlExecutableContent14AssignmentInfo4dest": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent14AssignmentInfo4dest": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent14AssignmentInfo4expr": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent14AssignmentInfo4expr": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent14AssignmentInfo7context": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent14AssignmentInfo7context": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QScxmlExecutableContent__AssignmentInfo": ["address"],
+    "ritual_list_add_QScxmlExecutableContent__AssignmentInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QScxmlExecutableContent__AssignmentInfo": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QScxmlExecutableContent__AssignmentInfo": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QScxmlExecutableContent__AssignmentInfo": [
+      "nothing", "address"
     ]
   }
 }

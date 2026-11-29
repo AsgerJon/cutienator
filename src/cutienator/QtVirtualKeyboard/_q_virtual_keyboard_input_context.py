@@ -14,10 +14,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QList, QObject
+from ..QtGui import QInputMethodEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF, QRectF
   from . import QVirtualKeyboardInputContextPrivate
@@ -45,14 +46,15 @@ class QVirtualKeyboardInputContext(QObject):
   -----------
 
   Every function of Qt's QVirtualKeyboardInputContext that has a ritual and
-  that Python can call so far, 45 names in all: 'metaObject', 'tr', 'd_func',
+  that Python can call so far, 47 names in all: 'metaObject', 'tr', 'd_func',
   'isShiftActive', 'isCapsLockActive', 'isUppercase', 'anchorPosition',
-  'cursorPosition', 'inputMethodHints', 'preeditText', 'surroundingText',
-  'selectedText', 'anchorRectangle', 'cursorRectangle', 'isAnimating',
-  'setAnimating', 'locale', 'inputItem', 'inputEngine',
-  'isSelectionControlVisible', 'anchorRectIntersectsClipRect',
-  'cursorRectIntersectsClipRect', 'priv', 'keyboardObserver', 'sendKeyClick',
-  'commit', 'clear', 'setSelectionOnFocusObject', 'preeditTextChanged',
+  'cursorPosition', 'inputMethodHints', 'preeditText', 'setPreeditText',
+  'preeditTextAttributes', 'surroundingText', 'selectedText',
+  'anchorRectangle', 'cursorRectangle', 'isAnimating', 'setAnimating',
+  'locale', 'inputItem', 'inputEngine', 'isSelectionControlVisible',
+  'anchorRectIntersectsClipRect', 'cursorRectIntersectsClipRect', 'priv',
+  'keyboardObserver', 'sendKeyClick', 'commit', 'clear',
+  'setSelectionOnFocusObject', 'preeditTextChanged',
   'inputMethodHintsChanged', 'surroundingTextChanged', 'selectedTextChanged',
   'anchorPositionChanged', 'cursorPositionChanged', 'anchorRectangleChanged',
   'cursorRectangleChanged', 'shiftActiveChanged', 'capsLockActiveChanged',
@@ -77,12 +79,6 @@ class QVirtualKeyboardInputContext(QObject):
     of Qt's own inner workings.
   - Qt's 'QVirtualKeyboardInputContext::~QVirtualKeyboardInputContext()': the
     destructor: Python never removes a C++ QVirtualKeyboardInputContext.
-  - Qt's 'void QVirtualKeyboardInputContext::setPreeditText(const QString
-    &text, QList<QInputMethodEvent::Attribute> attributes, int replaceFrom,
-    int replaceLength)': takes a type Python has no way to hand over yet.
-  - Qt's 'QList<QInputMethodEvent::Attribute>
-    QVirtualKeyboardInputContext::preeditTextAttributes() const': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -103,9 +99,6 @@ class QVirtualKeyboardInputContext(QObject):
   - Qt tells when it has removed the C++ QVirtualKeyboardInputContext. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QVirtualKeyboardInputContext that has no cute function
-    yet, 'preeditTextAttributes', 'setPreeditText', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -301,6 +294,27 @@ class QVirtualKeyboardInputContext(QObject):
     return self.uglySide.call(
         'ritual_ZNK28QVirtualKeyboardInputContext11preeditTextEv',
     )
+
+  def preeditTextAttributes(self) -> QList[QInputMethodEvent.Attribute]:
+    """
+    Calls Qt's 'QList<QInputMethodEvent::Attribute>
+    QVirtualKeyboardInputContext::preeditTextAttributes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvirtualkeyboardinputcontext.html
+
+    Returns
+    -------
+
+    QList[QInputMethodEvent.Attribute]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QInputMethodEvent::Attribute>
+    #      QVirtualKeyboardInputContext::preeditTextAttributes() const
+    address = self.uglySide.call(
+        'ritual_ZNK28QVirtualKeyboardInputContext21preeditTextAttributesEv',
+    )
+    return QList[QInputMethodEvent.Attribute]._cuteOwning(address)
 
   def surroundingText(self) -> str:
     """
@@ -547,6 +561,50 @@ class QVirtualKeyboardInputContext(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(str, QList[QInputMethodEvent.Attribute])
+  @overload(str, QList[QInputMethodEvent.Attribute], int)
+  @overload(str, QList[QInputMethodEvent.Attribute], int, int)
+  def setPreeditText(
+      self,
+      text: str,
+      attributes: QList[QInputMethodEvent.Attribute],
+      replaceFrom: int = 0,
+      replaceLength: int = 0,
+  ) -> None:
+    """
+    Calls Qt's 'void QVirtualKeyboardInputContext::setPreeditText(const
+    QString &text, QList<QInputMethodEvent::Attribute> attributes, int
+    replaceFrom, int replaceLength)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvirtualkeyboardinputcontext.html#setPreeditText
+
+    Parameters
+    ----------
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    attributes : QList[QInputMethodEvent.Attribute]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    replaceFrom : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    replaceLength : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  void QVirtualKeyboardInputContext::setPreeditText(const QString &text,
+    #      QList<QInputMethodEvent::Attribute> attributes, int replaceFrom,
+    #      int replaceLength)
+    self.uglySide.call(
+        'ritual_ZN28QVirtualKeyboardInputContext14setPreeditTextERK7QString'
+        '5QListIN17QInputMethodEvent9AttributeEEii',
+        text, self._valueOf(attributes), replaceFrom, replaceLength,
+    )
 
   @overload(bool)
   def setAnimating(self, isAnimating: bool) -> None:
@@ -983,30 +1041,3 @@ class QVirtualKeyboardInputContext(QObject):
         'ritual_ZN28QVirtualKeyboardInputContext35cursorRectIntersectsClipR'
         'ectChangedEv',
     )
-
-  @staticmethod
-  def preeditTextAttributes(*__, **_) -> Never:
-    """
-    Qt's 'QList<QInputMethodEvent::Attribute>
-    QVirtualKeyboardInputContext::preeditTextAttributes() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QVirtualKeyboardInputContext.preeditTextAttributes' has no cute "
-        "function yet. Qt's 'QList<QInputMethodEvent::Attribute> "
-        "QVirtualKeyboardInputContext::preeditTextAttributes() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setPreeditText(*__, **_) -> Never:
-    """
-    Qt's 'void QVirtualKeyboardInputContext::setPreeditText(const QString
-    &text, QList<QInputMethodEvent::Attribute> attributes, int replaceFrom,
-    int replaceLength)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QVirtualKeyboardInputContext.setPreeditText' has no cute function "
-        "yet. Qt's 'void QVirtualKeyboardInputContext::setPreeditText(const "
-        "QString &text, QList<QInputMethodEvent::Attribute> attributes, int "
-        "replaceFrom, int replaceLength)': takes a type Python has no way "
-        "to hand over yet.")

@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -36,7 +39,9 @@ class FunctionLocation(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::Profiling::FunctionLocation that has a ritual
   and that Python can call so far, 1 name in all: 'isValid'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::Profiling::FunctionLocation that Python can read are attributes, 4 in
+  all: 'name', 'file', 'line', 'column'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +94,15 @@ class FunctionLocation(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Profiling::FunctionLocation, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  name = Field()
+  file = Field()
+  line = Field()
+  column = Field()
 
   #  Virtual Variables
 
@@ -96,9 +110,101 @@ class FunctionLocation(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QV4::Profiling::FunctionLocation::name'.
+    """
+    #  reads the data member QString QV4::Profiling::FunctionLocation::name
+    return self.uglySide.call(
+        'ritual_get_3QV49Profiling16FunctionLocation4name',
+    )
+
+  @file.GET
+  def _getFile(self) -> str:
+    """
+    Reads Qt's data member 'QString QV4::Profiling::FunctionLocation::file'.
+    """
+    #  reads the data member QString QV4::Profiling::FunctionLocation::file
+    return self.uglySide.call(
+        'ritual_get_3QV49Profiling16FunctionLocation4file',
+    )
+
+  @line.GET
+  def _getLine(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::Profiling::FunctionLocation::line'.
+    """
+    #  reads the data member int QV4::Profiling::FunctionLocation::line
+    return self.uglySide.call(
+        'ritual_get_3QV49Profiling16FunctionLocation4line',
+    )
+
+  @column.GET
+  def _getColumn(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::Profiling::FunctionLocation::column'.
+    """
+    #  reads the data member int QV4::Profiling::FunctionLocation::column
+    return self.uglySide.call(
+        'ritual_get_3QV49Profiling16FunctionLocation6column',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QV4::Profiling::FunctionLocation::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QV4::Profiling::FunctionLocation::name
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling16FunctionLocation4name', value,
+    )
+
+  @file.SET
+  def _setFile(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QV4::Profiling::FunctionLocation::file'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('file', value, str)
+    #  writes the data member QString QV4::Profiling::FunctionLocation::file
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling16FunctionLocation4file', value,
+    )
+
+  @line.SET
+  def _setLine(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::Profiling::FunctionLocation::line'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('line', value, int)
+    #  writes the data member int QV4::Profiling::FunctionLocation::line
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling16FunctionLocation4line', value,
+    )
+
+  @column.SET
+  def _setColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::Profiling::FunctionLocation::column'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('column', value, int)
+    #  writes the data member int QV4::Profiling::FunctionLocation::column
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling16FunctionLocation6column', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +213,18 @@ class FunctionLocation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> FunctionLocation:
+    """
+    Gives a new QV4::Profiling::FunctionLocation made by Qt's copy
+    constructor: a C++ QV4::Profiling::FunctionLocation of its own, which
+    Python owns, holding what this one holds.
+    """
+    return FunctionLocation(self)
+
+  def __deepcopy__(self, memo: dict) -> FunctionLocation:
+    """As '__copy__': C++ copies a QV4::Profiling::FunctionLocation whole."""
+    return FunctionLocation(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +273,31 @@ class FunctionLocation(CuteMixin, metaclass=MetaCute):
     self._noteCreation(FunctionLocation, lambda: Rituals.call(
         'ritual_ZN3QV49Profiling16FunctionLocationC1ERK7QStringS4_ii',
         name, file, line, column,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: FunctionLocation) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Profiling::FunctionLocation::FunctionLocation(const
+    QV4::Profiling::FunctionLocation &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-profiling-functionlocation.html
+
+    Parameters
+    ----------
+
+    other : FunctionLocation
+      Passed on as a value: Qt reads the C++
+      QV4::Profiling::FunctionLocation, which stays Python's own.
+    """
+    #  QV4::Profiling::FunctionLocation::FunctionLocation(const
+    #      QV4::Profiling::FunctionLocation &other)
+    self._noteCreation(FunctionLocation, lambda: Rituals.call(
+        'ritual_ZN3QV49Profiling16FunctionLocationC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -121,3 +121,237 @@ void ritual_ZN36QLowEnergyControllerPrivateBluezDBus35handlePeripheralRemoteDevi
 }
 
 #endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  reads the data member QtBluetoothPrivate::OrgBluezAdapter1Interface *
+//      QLowEnergyControllerPrivateBluezDBus::adapter
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgBluezAdapter1Interface *ritual_get_36QLowEnergyControllerPrivateBluezDBus7adapter(
+    QLowEnergyControllerPrivateBluezDBus *self) {
+  return self->adapter;
+}
+
+//  writes the data member QtBluetoothPrivate::OrgBluezAdapter1Interface *
+//      QLowEnergyControllerPrivateBluezDBus::adapter
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus7adapter(
+    QLowEnergyControllerPrivateBluezDBus *self,
+    QtBluetoothPrivate::OrgBluezAdapter1Interface *value) {
+  self->adapter = value;
+}
+
+//  reads the data member QtBluetoothPrivate::OrgBluezDevice1Interface *
+//      QLowEnergyControllerPrivateBluezDBus::device
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgBluezDevice1Interface *ritual_get_36QLowEnergyControllerPrivateBluezDBus6device(
+    QLowEnergyControllerPrivateBluezDBus *self) {
+  return self->device;
+}
+
+//  writes the data member QtBluetoothPrivate::OrgBluezDevice1Interface *
+//      QLowEnergyControllerPrivateBluezDBus::device
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus6device(
+    QLowEnergyControllerPrivateBluezDBus *self,
+    QtBluetoothPrivate::OrgBluezDevice1Interface *value) {
+  self->device = value;
+}
+
+//  reads the data member
+//      QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *
+//      QLowEnergyControllerPrivateBluezDBus::managerBluez
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *ritual_get_36QLowEnergyControllerPrivateBluezDBus12managerBluez(
+    QLowEnergyControllerPrivateBluezDBus *self) {
+  return self->managerBluez;
+}
+
+//  writes the data member
+//      QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *
+//      QLowEnergyControllerPrivateBluezDBus::managerBluez
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus12managerBluez(
+    QLowEnergyControllerPrivateBluezDBus *self,
+    QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *value) {
+  self->managerBluez = value;
+}
+
+//  reads the data member
+//      QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface *
+//      QLowEnergyControllerPrivateBluezDBus::deviceMonitor
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface *ritual_get_36QLowEnergyControllerPrivateBluezDBus13deviceMonitor(
+    QLowEnergyControllerPrivateBluezDBus *self) {
+  return self->deviceMonitor;
+}
+
+//  writes the data member
+//      QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface *
+//      QLowEnergyControllerPrivateBluezDBus::deviceMonitor
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus13deviceMonitor(
+    QLowEnergyControllerPrivateBluezDBus *self,
+    QtBluetoothPrivate::OrgFreedesktopDBusPropertiesInterface *value) {
+  self->deviceMonitor = value;
+}
+
+//  reads the data member QString
+//      QLowEnergyControllerPrivateBluezDBus::adapterPathWithPeripheralSuppor
+//      t
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_36QLowEnergyControllerPrivateBluezDBus32adapterPathWithPeripheralSupport(
+    QLowEnergyControllerPrivateBluezDBus *self) {
+  return new QString(self->adapterPathWithPeripheralSupport);
+}
+
+//  writes the data member QString
+//      QLowEnergyControllerPrivateBluezDBus::adapterPathWithPeripheralSuppor
+//      t
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus32adapterPathWithPeripheralSupport(
+    QLowEnergyControllerPrivateBluezDBus *self,
+    const QString *value) {
+  self->adapterPathWithPeripheralSupport = *value;
+}
+
+//  reads the data member int QLowEnergyControllerPrivateBluezDBus::remoteMtu
+extern "C" Q_DECL_EXPORT
+int ritual_get_36QLowEnergyControllerPrivateBluezDBus9remoteMtu(
+    QLowEnergyControllerPrivateBluezDBus *self) {
+  return self->remoteMtu;
+}
+
+//  writes the data member int
+//      QLowEnergyControllerPrivateBluezDBus::remoteMtu
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus9remoteMtu(
+    QLowEnergyControllerPrivateBluezDBus *self,
+    int value) {
+  self->remoteMtu = value;
+}
+
+//  reads the data member QtBluezPeripheralApplication *
+//      QLowEnergyControllerPrivateBluezDBus::peripheralApplication
+extern "C" Q_DECL_EXPORT
+QtBluezPeripheralApplication *ritual_get_36QLowEnergyControllerPrivateBluezDBus21peripheralApplication(
+    QLowEnergyControllerPrivateBluezDBus *self) {
+  return self->peripheralApplication;
+}
+
+//  writes the data member QtBluezPeripheralApplication *
+//      QLowEnergyControllerPrivateBluezDBus::peripheralApplication
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus21peripheralApplication(
+    QLowEnergyControllerPrivateBluezDBus *self,
+    QtBluezPeripheralApplication *value) {
+  self->peripheralApplication = value;
+}
+
+//  reads the data member QtBluezPeripheralConnectionManager *
+//      QLowEnergyControllerPrivateBluezDBus::peripheralConnectionManager
+extern "C" Q_DECL_EXPORT
+QtBluezPeripheralConnectionManager *ritual_get_36QLowEnergyControllerPrivateBluezDBus27peripheralConnectionManager(
+    QLowEnergyControllerPrivateBluezDBus *self) {
+  return self->peripheralConnectionManager;
+}
+
+//  writes the data member QtBluezPeripheralConnectionManager *
+//      QLowEnergyControllerPrivateBluezDBus::peripheralConnectionManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus27peripheralConnectionManager(
+    QLowEnergyControllerPrivateBluezDBus *self,
+    QtBluezPeripheralConnectionManager *value) {
+  self->peripheralConnectionManager = value;
+}
+
+//  reads the data member QLeDBusAdvertiser *
+//      QLowEnergyControllerPrivateBluezDBus::advertiser
+extern "C" Q_DECL_EXPORT
+QLeDBusAdvertiser *ritual_get_36QLowEnergyControllerPrivateBluezDBus10advertiser(
+    QLowEnergyControllerPrivateBluezDBus *self) {
+  return self->advertiser;
+}
+
+//  writes the data member QLeDBusAdvertiser *
+//      QLowEnergyControllerPrivateBluezDBus::advertiser
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus10advertiser(
+    QLowEnergyControllerPrivateBluezDBus *self,
+    QLeDBusAdvertiser *value) {
+  self->advertiser = value;
+}
+
+//  reads the data member bool
+//      QLowEnergyControllerPrivateBluezDBus::pendingConnect
+extern "C" Q_DECL_EXPORT
+bool ritual_get_36QLowEnergyControllerPrivateBluezDBus14pendingConnect(
+    QLowEnergyControllerPrivateBluezDBus *self) {
+  return self->pendingConnect;
+}
+
+//  writes the data member bool
+//      QLowEnergyControllerPrivateBluezDBus::pendingConnect
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus14pendingConnect(
+    QLowEnergyControllerPrivateBluezDBus *self,
+    bool value) {
+  self->pendingConnect = value;
+}
+
+//  reads the data member bool
+//      QLowEnergyControllerPrivateBluezDBus::disconnectSignalRequired
+extern "C" Q_DECL_EXPORT
+bool ritual_get_36QLowEnergyControllerPrivateBluezDBus24disconnectSignalRequired(
+    QLowEnergyControllerPrivateBluezDBus *self) {
+  return self->disconnectSignalRequired;
+}
+
+//  writes the data member bool
+//      QLowEnergyControllerPrivateBluezDBus::disconnectSignalRequired
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus24disconnectSignalRequired(
+    QLowEnergyControllerPrivateBluezDBus *self,
+    bool value) {
+  self->disconnectSignalRequired = value;
+}
+
+//  reads the data member QLowEnergyHandle
+//      QLowEnergyControllerPrivateBluezDBus::runningHandle
+extern "C" Q_DECL_EXPORT
+QLowEnergyHandle ritual_get_36QLowEnergyControllerPrivateBluezDBus13runningHandle(
+    QLowEnergyControllerPrivateBluezDBus *self) {
+  return self->runningHandle;
+}
+
+//  writes the data member QLowEnergyHandle
+//      QLowEnergyControllerPrivateBluezDBus::runningHandle
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus13runningHandle(
+    QLowEnergyControllerPrivateBluezDBus *self,
+    QLowEnergyHandle value) {
+  self->runningHandle = value;
+}
+
+//  reads the data member bool
+//      QLowEnergyControllerPrivateBluezDBus::jobPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_36QLowEnergyControllerPrivateBluezDBus10jobPending(
+    QLowEnergyControllerPrivateBluezDBus *self) {
+  return self->jobPending;
+}
+
+//  writes the data member bool
+//      QLowEnergyControllerPrivateBluezDBus::jobPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus10jobPending(
+    QLowEnergyControllerPrivateBluezDBus *self,
+    bool value) {
+  self->jobPending = value;
+}
+
+#endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))

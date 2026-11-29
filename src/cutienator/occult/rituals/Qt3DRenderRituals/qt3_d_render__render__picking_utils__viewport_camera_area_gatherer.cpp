@@ -212,3 +212,34 @@ void ritual_drop_Qt3DRender_Render_PickingUtils_ViewportCameraAreaGatherer__std_
     std::vector<Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer::ViewportCam
+//      eraAreaGatherer(const
+//      Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer *ritual_ZN10Qt3DRender6Render12PickingUtils26ViewportCameraAreaGathererC1ERKS2_(
+    const Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer *other) {
+  return new Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer(
+      *other);
+}
+
+//  reads the data member Qt3DCore::QNodeId Qt3DRender::Render::PickingUtils:
+//      :ViewportCameraAreaGatherer::m_targetCamera
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render12PickingUtils26ViewportCameraAreaGatherer14m_targetCamera(
+    Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer *self) {
+  return &self->m_targetCamera;
+}
+
+//  writes the data member Qt3DCore::QNodeId Qt3DRender::Render::PickingUtils
+//      ::ViewportCameraAreaGatherer::m_targetCamera
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils26ViewportCameraAreaGatherer14m_targetCamera(
+    Qt3DRender::Render::PickingUtils::ViewportCameraAreaGatherer *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_targetCamera = *value;
+}

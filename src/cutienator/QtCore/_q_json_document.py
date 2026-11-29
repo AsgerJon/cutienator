@@ -75,6 +75,8 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QJsonValue QJsonDocument::operator[](QStringView key) const':
     takes in Python what 'const QJsonValue QJsonDocument::operator[](const
     QString &key) const' takes.
+  - Qt's 'reads the data member QJsonDocumentPrivate * QJsonDocument::d':
+    gives 'QJsonDocumentPrivate', which has no cute class yet.
 
   What to expect
   --------------
@@ -365,6 +367,17 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QJsonDocument:
+    """
+    Gives a new QJsonDocument made by Qt's copy constructor: a C++
+    QJsonDocument of its own, which Python owns, holding what this one holds.
+    """
+    return QJsonDocument(self)
+
+  def __deepcopy__(self, memo: dict) -> QJsonDocument:
+    """As '__copy__': C++ copies a QJsonDocument whole."""
+    return QJsonDocument(self)
 
   @overload(str)
   def __getitem__(self, key: str) -> QJsonValue:

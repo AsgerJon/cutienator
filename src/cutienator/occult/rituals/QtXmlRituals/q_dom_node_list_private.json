@@ -34,6 +34,27 @@
     ],
     "ritual_ZN19QDomNodeListPrivate4itemEi": ["address", "address", "int"],
     "ritual_ZNK19QDomNodeListPrivate6lengthEv": ["int", "address"],
-    "ritual_ZNK19QDomNodeListPrivate14noexceptLengthEv": ["int", "address"]
+    "ritual_ZNK19QDomNodeListPrivate14noexceptLengthEv": ["int", "address"],
+    "ritual_ZN19QDomNodeListPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_19QDomNodeListPrivate3ref": ["address", "address"],
+    "ritual_set_19QDomNodeListPrivate3ref": ["nothing", "address", "address"],
+    "ritual_get_19QDomNodeListPrivate9node_impl": ["address", "address"],
+    "ritual_set_19QDomNodeListPrivate9node_impl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QDomNodeListPrivate7tagname": ["text", "address"],
+    "ritual_set_19QDomNodeListPrivate7tagname": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QDomNodeListPrivate5nsURI": ["text", "address"],
+    "ritual_set_19QDomNodeListPrivate5nsURI": ["nothing", "address", "text"],
+    "ritual_get_19QDomNodeListPrivate4list": ["address", "address"],
+    "ritual_set_19QDomNodeListPrivate4list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QDomNodeListPrivate9timestamp": ["long", "address"],
+    "ritual_set_19QDomNodeListPrivate9timestamp": [
+      "nothing", "address", "long"
+    ]
   }
 }

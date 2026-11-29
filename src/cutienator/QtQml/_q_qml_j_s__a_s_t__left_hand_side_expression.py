@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 
 class LeftHandSideExpression(CuteMixin, metaclass=MetaCute):
@@ -34,6 +34,13 @@ class LeftHandSideExpression(CuteMixin, metaclass=MetaCute):
   'leftHandSideExpressionCast'. None can be made from Python: one comes out
   of a function of another class that gives one back.
 
+  What has no ritual
+  ------------------
+
+  1 of the 2 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -45,6 +52,9 @@ class LeftHandSideExpression(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::LeftHandSideExpression.
+  - Each name of Qt's QQmlJS::AST::LeftHandSideExpression that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -86,6 +96,20 @@ class LeftHandSideExpression(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQmlJS::AST::LeftHandSideExpression::LeftHandSideExpression()': the
+    class is abstract, so C++ cannot make one, and the C++ class of ours does
+    not fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QQmlJS.AST.LeftHandSideExpression.__init__' has no cute function "
+        "yet. Qt's "
+        "'QQmlJS::AST::LeftHandSideExpression::LeftHandSideExpression()': "
+        "the class is abstract, so C++ cannot make one, and the C++ class "
+        "of ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

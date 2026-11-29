@@ -73,6 +73,52 @@
     "ritual_own_ZN18QQuickTrailEmitter10emitWindowEi": [
       "nothing", "address", "int"
     ],
-    "ritual_own_ZN18QQuickTrailEmitter5resetEv": ["nothing", "address"]
+    "ritual_own_ZN18QQuickTrailEmitter5resetEv": ["nothing", "address"],
+    "ritual_get_18QQuickTrailEmitter14m_lastEmission": ["address", "address"],
+    "ritual_set_18QQuickTrailEmitter14m_lastEmission": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickTrailEmitter31m_particlesPerParticlePerSecond": [
+      "int", "address"
+    ],
+    "ritual_set_18QQuickTrailEmitter31m_particlesPerParticlePerSecond": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickTrailEmitter15m_lastTimeStamp": ["double", "address"],
+    "ritual_set_18QQuickTrailEmitter15m_lastTimeStamp": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickTrailEmitter19m_emitterXVariation": [
+      "double", "address"
+    ],
+    "ritual_set_18QQuickTrailEmitter19m_emitterXVariation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickTrailEmitter19m_emitterYVariation": [
+      "double", "address"
+    ],
+    "ritual_set_18QQuickTrailEmitter19m_emitterYVariation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickTrailEmitter8m_follow": ["text", "address"],
+    "ritual_set_18QQuickTrailEmitter8m_follow": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QQuickTrailEmitter13m_followCount": ["int", "address"],
+    "ritual_set_18QQuickTrailEmitter13m_followCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickTrailEmitter18m_emissionExtruder": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickTrailEmitter18m_emissionExtruder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickTrailEmitter25m_defaultEmissionExtruder": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickTrailEmitter25m_defaultEmissionExtruder": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -13,6 +13,45 @@
     ],
     "ritual_take_QQuickContext2DTexture_CanvasChangeEvent": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN22QQuickContext2DTexture17CanvasChangeEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture17CanvasChangeEvent10canvasSize": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture17CanvasChangeEvent10canvasSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture17CanvasChangeEvent8tileSize": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture17CanvasChangeEvent8tileSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture17CanvasChangeEvent12canvasWindow": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture17CanvasChangeEvent12canvasWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture17CanvasChangeEvent9dirtyRect": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture17CanvasChangeEvent9dirtyRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickContext2DTexture17CanvasChangeEvent6smooth": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture17CanvasChangeEvent6smooth": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickContext2DTexture17CanvasChangeEvent12antialiasing": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickContext2DTexture17CanvasChangeEvent12antialiasing": [
+      "nothing", "address", "bool"
     ]
   }
 }

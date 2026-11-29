@@ -40,6 +40,12 @@
     ],
     "ritual_ZN15QtSharedPointer20ExternalRefCountDataC2EN2Qt14InitializationE": [
       "address", "int"
+    ],
+    "ritual_get_15QtSharedPointer20ExternalRefCountData9destroyer": [
+      "address", "address"
+    ],
+    "ritual_set_15QtSharedPointer20ExternalRefCountData9destroyer": [
+      "nothing", "address", "address"
     ]
   }
 }

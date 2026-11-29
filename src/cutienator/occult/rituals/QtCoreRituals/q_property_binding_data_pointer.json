@@ -41,6 +41,12 @@
     ],
     "ritual_ZN27QPropertyBindingDataPointer3getI8QVariantEES_R9QPropertyIT_E": [
       "address", "address"
+    ],
+    "ritual_ZN27QPropertyBindingDataPointerC1Ev": ["address"],
+    "ritual_ZN27QPropertyBindingDataPointerC1ERKS_": ["address", "address"],
+    "ritual_get_27QPropertyBindingDataPointer3ptr": ["address", "address"],
+    "ritual_set_27QPropertyBindingDataPointer3ptr": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -17,6 +17,9 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN14QScxmlCompiler7compileEv": ["address", "address"],
-    "ritual_ZNK14QScxmlCompiler6errorsEv": ["address", "address"]
+    "ritual_ZNK14QScxmlCompiler6errorsEv": ["address", "address"],
+    "ritual_ZN14QScxmlCompilerC1ERKS_": ["address", "address"],
+    "ritual_get_14QScxmlCompiler1d": ["address", "address"],
+    "ritual_set_14QScxmlCompiler1d": ["nothing", "address", "address"]
   }
 }

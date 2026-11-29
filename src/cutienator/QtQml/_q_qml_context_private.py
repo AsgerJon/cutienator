@@ -16,10 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -56,6 +58,9 @@ class QQmlContextPrivate(QObjectPrivate):
   'setNotifyIndex', 'numPropertyValues', 'appendPropertyValue',
   'setPropertyValue', 'propertyValue', 'appendInstance', 'cleanInstances',
   'emitDestruction'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlContextPrivate that Python can read are
+  attributes, 3 in all: 'm_data', 'm_propertyValues', 'm_notifyIndex'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -180,12 +185,56 @@ class QQmlContextPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlContextPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_data = Field()
+  m_propertyValues = Field()
+  m_notifyIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.GET
+  def _getM_data(self) -> Optional[QQmlContextData]:
+    """
+    Reads Qt's data member 'QQmlContextData * QQmlContextPrivate::m_data'.
+    """
+    #  reads the data member QQmlContextData * QQmlContextPrivate::m_data
+    address = self.uglySide.call('ritual_get_18QQmlContextPrivate6m_data')
+    from . import QQmlContextData
+    return QQmlContextData._cuteAt(address)
+
+  @m_propertyValues.GET
+  def _getM_propertyValues(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QList<QVariant>
+    QQmlContextPrivate::m_propertyValues' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlContextPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QVariant>
+    #      QQmlContextPrivate::m_propertyValues
+    address = self.uglySide.call(
+        'ritual_get_18QQmlContextPrivate16m_propertyValues',
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
+
+  @m_notifyIndex.GET
+  def _getM_notifyIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlContextPrivate::m_notifyIndex'.
+    """
+    #  reads the data member int QQmlContextPrivate::m_notifyIndex
+    return self.uglySide.call(
+        'ritual_get_18QQmlContextPrivate13m_notifyIndex',
+    )
 
   def notifyIndex(self) -> int:
     """
@@ -241,6 +290,52 @@ class QQmlContextPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.SET
+  def _setM_data(self, value: QQmlContextData) -> None:
+    """
+    Writes Qt's data member 'QQmlContextData * QQmlContextPrivate::m_data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlContextData
+    if not isinstance(value, (QQmlContextData, NoneType)):
+      raise TypeException('m_data', value, QQmlContextData, NoneType)
+    #  writes the data member QQmlContextData * QQmlContextPrivate::m_data
+    self.uglySide.call(
+        'ritual_set_18QQmlContextPrivate6m_data', self._addressOf(value),
+    )
+
+  @m_propertyValues.SET
+  def _setM_propertyValues(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QList<QVariant>
+    QQmlContextPrivate::m_propertyValues'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('m_propertyValues', value, QList[QVariant])
+    #  writes the data member QList<QVariant>
+    #      QQmlContextPrivate::m_propertyValues
+    self.uglySide.call(
+        'ritual_set_18QQmlContextPrivate16m_propertyValues',
+        self._valueOf(value),
+    )
+
+  @m_notifyIndex.SET
+  def _setM_notifyIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlContextPrivate::m_notifyIndex'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_notifyIndex', value, int)
+    #  writes the data member int QQmlContextPrivate::m_notifyIndex
+    self.uglySide.call(
+        'ritual_set_18QQmlContextPrivate13m_notifyIndex', value,
+    )
 
   @overload(int)
   def setNotifyIndex(self, notifyIndex: int) -> None:

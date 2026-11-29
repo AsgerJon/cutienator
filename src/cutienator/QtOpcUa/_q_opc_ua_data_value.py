@@ -339,6 +339,18 @@ class QOpcUaDataValue(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaDataValue:
+    """
+    Gives a new QOpcUaDataValue made by Qt's copy constructor: a C++
+    QOpcUaDataValue of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaDataValue(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaDataValue:
+    """As '__copy__': C++ copies a QOpcUaDataValue whole."""
+    return QOpcUaDataValue(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaDataValue) -> bool:
     """

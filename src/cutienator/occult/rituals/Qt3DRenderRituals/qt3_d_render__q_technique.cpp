@@ -360,3 +360,45 @@ void ritual_drop_Qt3DRender_QTechnique__QList_Qt3DRender_QRenderPass(
     QList<Qt3DRender::QRenderPass *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<Qt3DRender::QTechnique *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QTechnique *> *ritual_list_make_Qt3DRender__QTechnique_ptr() {
+  return new QList<Qt3DRender::QTechnique *>();
+}
+
+//  void QList<Qt3DRender::QTechnique *>::append(const Qt3DRender::QTechnique
+//      * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__QTechnique_ptr(
+    QList<Qt3DRender::QTechnique *> *self,
+    Qt3DRender::QTechnique *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DRender::QTechnique *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__QTechnique_ptr(
+    const QList<Qt3DRender::QTechnique *> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::QTechnique * &QList<Qt3DRender::QTechnique
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_list_at_Qt3DRender__QTechnique_ptr(
+    const QList<Qt3DRender::QTechnique *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DRender::QTechnique *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__QTechnique_ptr(
+    QList<Qt3DRender::QTechnique *> *self) {
+  delete self;
+}

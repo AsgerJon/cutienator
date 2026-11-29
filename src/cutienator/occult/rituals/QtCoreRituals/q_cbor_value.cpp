@@ -767,3 +767,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QCborValue(QList<QCborValue> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qint64 QCborValue::n
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_10QCborValue1n(QCborValue *self) {
+  return self->n;
+}
+
+//  writes the data member qint64 QCborValue::n
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QCborValue1n(QCborValue *self, qint64 value) {
+  self->n = value;
+}
+
+//  reads the data member QCborContainerPrivate * QCborValue::container
+extern "C" Q_DECL_EXPORT
+QCborContainerPrivate *ritual_get_10QCborValue9container(QCborValue *self) {
+  return self->container;
+}
+
+//  writes the data member QCborContainerPrivate * QCborValue::container
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QCborValue9container(
+    QCborValue *self,
+    QCborContainerPrivate *value) {
+  self->container = value;
+}
+
+//  reads the data member Type QCborValue::t
+extern "C" Q_DECL_EXPORT
+QCborValue::Type ritual_get_10QCborValue1t(QCborValue *self) {
+  return self->t;
+}
+
+//  writes the data member Type QCborValue::t
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QCborValue1t(QCborValue *self, QCborValue::Type value) {
+  self->t = value;
+}

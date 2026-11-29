@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -67,7 +69,10 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
   'warnOfInterruption', 'setCurrentItem', 'parseElements', 'findElement',
   'popElements', 'ensureTransitioner', 'viewItemTransitionFinished',
   'setBusy', 'depthChange'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickStackViewPrivate that Python can read are attributes, 7 in all:
+  'busy', 'modifyingElements', 'operation', 'initialItem', 'currentItem',
+  'removed', 'transitioner'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,7 +84,7 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
   What has no ritual
   ------------------
 
-  8 of the 22 functions Qt declares: 6 leans on 'QQuickStackElement; 2 Qt's
+  9 of the 23 functions Qt declares: 7 leans on 'QQuickStackElement; 2 Qt's
   library has no name for it, and its code in Qt's source does not compile
   apart from its file.
 
@@ -95,9 +100,10 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
     is as in C++.
   - Python never removes the C++ QQuickStackViewPrivate.
   - Each name of Qt's QQuickStackViewPrivate that has no cute function yet,
-    'completeTransition', 'createElement', 'popToItem', 'pushElement',
-    'pushElements', 'replaceElements', 'startTransition', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'completeTransition', 'createElement', 'popToItem',
+    'pushElement', 'pushElements', 'replaceElements', 'startTransition',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QQuickStackViewPrivate, each a class in here
@@ -178,12 +184,110 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickStackViewPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  busy = Field()
+  modifyingElements = Field()
+  operation = Field()
+  initialItem = Field()
+  currentItem = Field()
+  removed = Field()
+  transitioner = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @busy.GET
+  def _getBusy(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStackViewPrivate::busy'.
+    """
+    #  reads the data member bool QQuickStackViewPrivate::busy
+    return self.uglySide.call('ritual_get_22QQuickStackViewPrivate4busy')
+
+  @modifyingElements.GET
+  def _getModifyingElements(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStackViewPrivate::modifyingElements'.
+    """
+    #  reads the data member bool QQuickStackViewPrivate::modifyingElements
+    return self.uglySide.call(
+        'ritual_get_22QQuickStackViewPrivate17modifyingElements',
+    )
+
+  @operation.GET
+  def _getOperation(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickStackViewPrivate::operation'.
+    """
+    #  reads the data member QString QQuickStackViewPrivate::operation
+    return self.uglySide.call(
+        'ritual_get_22QQuickStackViewPrivate9operation',
+    )
+
+  @initialItem.GET
+  def _getInitialItem(self) -> QJSValue:
+    """
+    Reads Qt's data member 'QJSValue QQuickStackViewPrivate::initialItem' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickStackViewPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QJSValue QQuickStackViewPrivate::initialItem
+    address = self.uglySide.call(
+        'ritual_get_22QQuickStackViewPrivate11initialItem',
+    )
+    from ..QtQml import QJSValue
+    return QJSValue._cuteInside(address, self)
+
+  @currentItem.GET
+  def _getCurrentItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickStackViewPrivate::currentItem'.
+    """
+    #  reads the data member QQuickItem * QQuickStackViewPrivate::currentItem
+    address = self.uglySide.call(
+        'ritual_get_22QQuickStackViewPrivate11currentItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @removed.GET
+  def _getRemoved(self) -> QList[QQuickStackElement]:
+    """
+    Reads Qt's data member 'QList<QQuickStackElement *>
+    QQuickStackViewPrivate::removed' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickStackViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickStackElement *>
+    #      QQuickStackViewPrivate::removed
+    address = self.uglySide.call(
+        'ritual_get_22QQuickStackViewPrivate7removed',
+    )
+    from . import QQuickStackElement
+    return QList[QQuickStackElement]._cuteInside(address, self)
+
+  @transitioner.GET
+  def _getTransitioner(self) -> Optional[QQuickItemViewTransitioner]:
+    """
+    Reads Qt's data member 'QQuickItemViewTransitioner *
+    QQuickStackViewPrivate::transitioner'.
+    """
+    #  reads the data member QQuickItemViewTransitioner *
+    #      QQuickStackViewPrivate::transitioner
+    address = self.uglySide.call(
+        'ritual_get_22QQuickStackViewPrivate12transitioner',
+    )
+    from ..QtQuick import QQuickItemViewTransitioner
+    return QQuickItemViewTransitioner._cuteAt(address)
 
   @overload(QQuickItem)
   @overload(NoneType)
@@ -257,6 +361,111 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @busy.SET
+  def _setBusy(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickStackViewPrivate::busy'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('busy', value, bool)
+    #  writes the data member bool QQuickStackViewPrivate::busy
+    self.uglySide.call('ritual_set_22QQuickStackViewPrivate4busy', value)
+
+  @modifyingElements.SET
+  def _setModifyingElements(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickStackViewPrivate::modifyingElements'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('modifyingElements', value, bool)
+    #  writes the data member bool QQuickStackViewPrivate::modifyingElements
+    self.uglySide.call(
+        'ritual_set_22QQuickStackViewPrivate17modifyingElements', value,
+    )
+
+  @operation.SET
+  def _setOperation(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickStackViewPrivate::operation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('operation', value, str)
+    #  writes the data member QString QQuickStackViewPrivate::operation
+    self.uglySide.call(
+        'ritual_set_22QQuickStackViewPrivate9operation', value,
+    )
+
+  @initialItem.SET
+  def _setInitialItem(self, value: QJSValue) -> None:
+    """
+    Writes Qt's data member 'QJSValue QQuickStackViewPrivate::initialItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QJSValue
+    if not isinstance(value, QJSValue):
+      raise TypeException('initialItem', value, QJSValue)
+    #  writes the data member QJSValue QQuickStackViewPrivate::initialItem
+    self.uglySide.call(
+        'ritual_set_22QQuickStackViewPrivate11initialItem',
+        self._valueOf(value),
+    )
+
+  @currentItem.SET
+  def _setCurrentItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickStackViewPrivate::currentItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('currentItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickStackViewPrivate::currentItem
+    self.uglySide.call(
+        'ritual_set_22QQuickStackViewPrivate11currentItem',
+        self._addressOf(value),
+    )
+
+  @removed.SET
+  def _setRemoved(self, value: QList[QQuickStackElement]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickStackElement *>
+    QQuickStackViewPrivate::removed'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickStackElement
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickStackElement](value)
+    if not isinstance(value, QList[QQuickStackElement]):
+      raise TypeException('removed', value, QList[QQuickStackElement])
+    #  writes the data member QList<QQuickStackElement *>
+    #      QQuickStackViewPrivate::removed
+    self.uglySide.call(
+        'ritual_set_22QQuickStackViewPrivate7removed', self._valueOf(value),
+    )
+
+  @transitioner.SET
+  def _setTransitioner(self, value: QQuickItemViewTransitioner) -> None:
+    """
+    Writes Qt's data member 'QQuickItemViewTransitioner *
+    QQuickStackViewPrivate::transitioner'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItemViewTransitioner
+    if not isinstance(value, (QQuickItemViewTransitioner, NoneType)):
+      raise TypeException(
+          'transitioner', value, QQuickItemViewTransitioner, NoneType)
+    #  writes the data member QQuickItemViewTransitioner *
+    #      QQuickStackViewPrivate::transitioner
+    self.uglySide.call(
+        'ritual_set_22QQuickStackViewPrivate12transitioner',
+        self._addressOf(value),
+    )
+
   @overload(QQuickStackElement)
   @overload(NoneType)
   def setCurrentItem(self, element: Optional[QQuickStackElement]) -> None:
@@ -310,6 +519,21 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQuickStackViewPrivate::QQuickStackViewPrivate()': leans on
+    'QQuickStackElement::setStatus(QQuickStackView::Status)', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
+    """
+    raise NotImplementedError(
+        "'QQuickStackViewPrivate.__init__' has no cute function yet. Qt's "
+        "'QQuickStackViewPrivate::QQuickStackViewPrivate()': leans on "
+        "'QQuickStackElement::setStatus(QQuickStackView::Status)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

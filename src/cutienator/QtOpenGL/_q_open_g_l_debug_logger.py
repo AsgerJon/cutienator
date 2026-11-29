@@ -54,12 +54,6 @@ class QOpenGLDebugLogger(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QOpenGLDebugLogger::~QOpenGLDebugLogger()': the destructor: Python
     never removes a C++ QOpenGLDebugLogger.
-  - Qt's 'void QOpenGLDebugLogger::enableMessages(const QList<GLuint> &ids,
-    QOpenGLDebugMessage::Sources sources, QOpenGLDebugMessage::Types types)':
-    names 'QList<GLuint>', which has no cute class yet.
-  - Qt's 'void QOpenGLDebugLogger::disableMessages(const QList<GLuint> &ids,
-    QOpenGLDebugMessage::Sources sources, QOpenGLDebugMessage::Types types)':
-    names 'QList<GLuint>', which has no cute class yet.
   - Qt's 'QOpenGLDebugLoggerPrivate *QOpenGLDebugLogger::d_func()': gives
     'QOpenGLDebugLoggerPrivate', which has no cute class yet.
   - Qt's 'const QOpenGLDebugLoggerPrivate *QOpenGLDebugLogger::d_func()
@@ -415,6 +409,52 @@ class QOpenGLDebugLogger(QObject):
         sources.value, types.value, severities.value,
     )
 
+  @overload(QList['quint32'])
+  @overload(QList['quint32'], QOpenGLDebugMessage.Sources)
+  @overload(
+      QList['quint32'], QOpenGLDebugMessage.Sources,
+      QOpenGLDebugMessage.Types,
+  )
+  def enableMessages(
+      self,
+      ids: QList['quint32'],
+      sources: QOpenGLDebugMessage.Sources = (
+          QOpenGLDebugMessage.Sources.AnySource),
+      types: QOpenGLDebugMessage.Types = QOpenGLDebugMessage.Types.AnyType,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLDebugLogger::enableMessages(const QList<GLuint>
+    &ids, QOpenGLDebugMessage::Sources sources, QOpenGLDebugMessage::Types
+    types)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengldebuglogger.html#enableMessages
+
+    Parameters
+    ----------
+
+    ids : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    sources : QOpenGLDebugMessage.Sources
+      Passed on as its number. May be left out, as in Qt: it is then
+      QOpenGLDebugMessage.Sources.AnySource.
+
+    types : QOpenGLDebugMessage.Types
+      Passed on as its number. May be left out, as in Qt: it is then
+      QOpenGLDebugMessage.Types.AnyType.
+    """
+    #  void QOpenGLDebugLogger::enableMessages(const QList<GLuint> &ids,
+    #      QOpenGLDebugMessage::Sources sources, QOpenGLDebugMessage::Types
+    #      types)
+    self.uglySide.call(
+        'ritual_ZN18QOpenGLDebugLogger14enableMessagesERK5QListIjE6QFlagsIN'
+        '19QOpenGLDebugMessage6SourceEES4_INS5_4TypeEE',
+        self._valueOf(ids), sources.value, types.value,
+    )
+
   @overload()
   @overload(QOpenGLDebugMessage.Sources)
   @overload(QOpenGLDebugMessage.Sources, QOpenGLDebugMessage.Types)
@@ -461,6 +501,52 @@ class QOpenGLDebugLogger(QObject):
         'ritual_ZN18QOpenGLDebugLogger15disableMessagesE6QFlagsIN19QOpenGLD'
         'ebugMessage6SourceEES0_INS1_4TypeEES0_INS1_8SeverityEE',
         sources.value, types.value, severities.value,
+    )
+
+  @overload(QList['quint32'])
+  @overload(QList['quint32'], QOpenGLDebugMessage.Sources)
+  @overload(
+      QList['quint32'], QOpenGLDebugMessage.Sources,
+      QOpenGLDebugMessage.Types,
+  )
+  def disableMessages(
+      self,
+      ids: QList['quint32'],
+      sources: QOpenGLDebugMessage.Sources = (
+          QOpenGLDebugMessage.Sources.AnySource),
+      types: QOpenGLDebugMessage.Types = QOpenGLDebugMessage.Types.AnyType,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLDebugLogger::disableMessages(const QList<GLuint>
+    &ids, QOpenGLDebugMessage::Sources sources, QOpenGLDebugMessage::Types
+    types)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengldebuglogger.html#disableMessages
+
+    Parameters
+    ----------
+
+    ids : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    sources : QOpenGLDebugMessage.Sources
+      Passed on as its number. May be left out, as in Qt: it is then
+      QOpenGLDebugMessage.Sources.AnySource.
+
+    types : QOpenGLDebugMessage.Types
+      Passed on as its number. May be left out, as in Qt: it is then
+      QOpenGLDebugMessage.Types.AnyType.
+    """
+    #  void QOpenGLDebugLogger::disableMessages(const QList<GLuint> &ids,
+    #      QOpenGLDebugMessage::Sources sources, QOpenGLDebugMessage::Types
+    #      types)
+    self.uglySide.call(
+        'ritual_ZN18QOpenGLDebugLogger15disableMessagesERK5QListIjE6QFlagsI'
+        'N19QOpenGLDebugMessage6SourceEES4_INS5_4TypeEE',
+        self._valueOf(ids), sources.value, types.value,
     )
 
   @overload(QOpenGLDebugMessage)

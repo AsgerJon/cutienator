@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,9 @@ class QHstsStore(CuteMixin, metaclass=MetaCute):
   call so far, 10 names in all: 'readPolicies', 'addToObserved',
   'synchronize', 'isWritable', 'absoluteFilePath', 'beginHstsGroups',
   'serializePolicy', 'deserializePolicy', 'evictPolicy', 'endHstsGroups'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QHstsStore that Python can read are attributes, 1 in all:
+  'observedPolicies'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,12 +113,31 @@ class QHstsStore(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHstsStore, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  observedPolicies = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @observedPolicies.GET
+  def _getObservedPolicies(self) -> QList[QHstsPolicy]:
+    """
+    Reads Qt's data member 'QList<QHstsPolicy> QHstsStore::observedPolicies'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QHstsStore. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QHstsPolicy> QHstsStore::observedPolicies
+    address = self.uglySide.call('ritual_get_10QHstsStore16observedPolicies')
+    from . import QHstsPolicy
+    return QList[QHstsPolicy]._cuteInside(address, self)
 
   def isWritable(self) -> bool:
     """
@@ -128,6 +151,23 @@ class QHstsStore(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @observedPolicies.SET
+  def _setObservedPolicies(self, value: QList[QHstsPolicy]) -> None:
+    """
+    Writes Qt's data member 'QList<QHstsPolicy>
+    QHstsStore::observedPolicies'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QHstsPolicy
+    if isinstance(value, (list, tuple)):
+      value = QList[QHstsPolicy](value)
+    if not isinstance(value, QList[QHstsPolicy]):
+      raise TypeException('observedPolicies', value, QList[QHstsPolicy])
+    #  writes the data member QList<QHstsPolicy> QHstsStore::observedPolicies
+    self.uglySide.call(
+        'ritual_set_10QHstsStore16observedPolicies', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

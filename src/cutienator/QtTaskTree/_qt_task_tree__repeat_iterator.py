@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -33,7 +34,7 @@ class RepeatIterator(QtTaskTree.Iterator):
   -----------
 
   No function of Qt's QtTaskTree::RepeatIterator yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +98,18 @@ class RepeatIterator(QtTaskTree.Iterator):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> RepeatIterator:
+    """
+    Gives a new QtTaskTree::RepeatIterator made by Qt's copy constructor: a
+    C++ QtTaskTree::RepeatIterator of its own, which Python owns, holding
+    what this one holds.
+    """
+    return RepeatIterator(self)
+
+  def __deepcopy__(self, memo: dict) -> RepeatIterator:
+    """As '__copy__': C++ copies a QtTaskTree::RepeatIterator whole."""
+    return RepeatIterator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,6 +133,30 @@ class RepeatIterator(QtTaskTree.Iterator):
     #  QtTaskTree::RepeatIterator::RepeatIterator(qsizetype count)
     self._noteCreation(RepeatIterator, lambda: Rituals.call(
         'ritual_ZN10QtTaskTree14RepeatIteratorC1Ex', count,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RepeatIterator) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtTaskTree::RepeatIterator::RepeatIterator(const
+    QtTaskTree::RepeatIterator &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-repeatiterator.html#RepeatIterator
+
+    Parameters
+    ----------
+
+    other : RepeatIterator
+      Passed on as a value: Qt reads the C++ QtTaskTree::RepeatIterator,
+      which stays Python's own.
+    """
+    #  QtTaskTree::RepeatIterator::RepeatIterator(const
+    #      QtTaskTree::RepeatIterator &other)
+    self._noteCreation(RepeatIterator, lambda: Rituals.call(
+        'ritual_ZN10QtTaskTree14RepeatIteratorC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

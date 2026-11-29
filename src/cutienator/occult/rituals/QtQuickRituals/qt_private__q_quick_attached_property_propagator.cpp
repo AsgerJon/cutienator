@@ -391,3 +391,47 @@ void ritual_drop_QtPrivate_QQuickAttachedPropertyPropagator__QList_QtPrivate_QQu
     QList<QtPrivate::QQuickAttachedPropertyPropagator *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<QtPrivate::QQuickAttachedPropertyPropagator *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QtPrivate::QQuickAttachedPropertyPropagator *> *ritual_list_make_QtPrivate__QQuickAttachedPropertyPropagator_ptr() {
+  return new QList<QtPrivate::QQuickAttachedPropertyPropagator *>();
+}
+
+//  void QList<QtPrivate::QQuickAttachedPropertyPropagator *>::append(const
+//      QtPrivate::QQuickAttachedPropertyPropagator * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QtPrivate__QQuickAttachedPropertyPropagator_ptr(
+    QList<QtPrivate::QQuickAttachedPropertyPropagator *> *self,
+    QtPrivate::QQuickAttachedPropertyPropagator *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QtPrivate::QQuickAttachedPropertyPropagator *>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QtPrivate__QQuickAttachedPropertyPropagator_ptr(
+    const QList<QtPrivate::QQuickAttachedPropertyPropagator *> *self) {
+  return self->size();
+}
+
+//  const QtPrivate::QQuickAttachedPropertyPropagator *
+//      &QList<QtPrivate::QQuickAttachedPropertyPropagator *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QtPrivate::QQuickAttachedPropertyPropagator *ritual_list_at_QtPrivate__QQuickAttachedPropertyPropagator_ptr(
+    const QList<QtPrivate::QQuickAttachedPropertyPropagator *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QtPrivate::QQuickAttachedPropertyPropagator *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QtPrivate__QQuickAttachedPropertyPropagator_ptr(
+    QList<QtPrivate::QQuickAttachedPropertyPropagator *> *self) {
+  delete self;
+}

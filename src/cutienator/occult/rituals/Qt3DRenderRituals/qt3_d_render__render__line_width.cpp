@@ -73,3 +73,21 @@ void ritual_own_ZN10Qt3DRender6Render9LineWidth16updatePropertiesEPKNS_12QRender
     const Qt3DRender::QRenderState *node) {
   self->Qt3DRender::Render::LineWidth::updateProperties(node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::LineWidth::LineWidth()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::LineWidth *ritual_ZN10Qt3DRender6Render9LineWidthC1Ev() {
+  return new CuteQt3DRender_Render_LineWidth();
+}
+
+//  Qt3DRender::Render::LineWidth::LineWidth(const
+//      Qt3DRender::Render::LineWidth &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::LineWidth *ritual_ZN10Qt3DRender6Render9LineWidthC1ERKS1_(
+    const Qt3DRender::Render::LineWidth *other) {
+  return new CuteQt3DRender_Render_LineWidth(*other);
+}

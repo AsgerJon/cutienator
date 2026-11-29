@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -59,7 +61,9 @@ class QLottieBasicTransform(QLottieShape):
   'rotation', 'opacity', 'splitPosition', 'anchorPointProperty',
   'positionProperty', 'hasLinkedLayerTransform',
   'setHasLinkedLayerTransform'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QLottieBasicTransform that Python can
+  read are attributes, 4 in all: 'm_anchorPoint', 'm_splitPosition',
+  'm_position', 'm_hasLinkedLayerTransform'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -141,12 +145,75 @@ class QLottieBasicTransform(QLottieShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieBasicTransform, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_anchorPoint = Field()
+  m_splitPosition = Field()
+  m_position = Field()
+  m_hasLinkedLayerTransform = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_anchorPoint.GET
+  def _getM_anchorPoint(self) -> QLottieSpatialProperty:
+    """
+    Reads Qt's data member 'QLottieSpatialProperty
+    QLottieBasicTransform::m_anchorPoint' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QLottieBasicTransform. It keeps this object alive while it is held.
+    """
+    #  reads the data member QLottieSpatialProperty
+    #      QLottieBasicTransform::m_anchorPoint
+    address = self.uglySide.call(
+        'ritual_get_21QLottieBasicTransform13m_anchorPoint',
+    )
+    from . import QLottieSpatialProperty
+    return QLottieSpatialProperty._cuteInside(address, self)
+
+  @m_splitPosition.GET
+  def _getM_splitPosition(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLottieBasicTransform::m_splitPosition'.
+    """
+    #  reads the data member bool QLottieBasicTransform::m_splitPosition
+    return self.uglySide.call(
+        'ritual_get_21QLottieBasicTransform15m_splitPosition',
+    )
+
+  @m_position.GET
+  def _getM_position(self) -> QLottieSpatialProperty:
+    """
+    Reads Qt's data member 'QLottieSpatialProperty
+    QLottieBasicTransform::m_position' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QLottieBasicTransform. It keeps this object alive while it is held.
+    """
+    #  reads the data member QLottieSpatialProperty
+    #      QLottieBasicTransform::m_position
+    address = self.uglySide.call(
+        'ritual_get_21QLottieBasicTransform10m_position',
+    )
+    from . import QLottieSpatialProperty
+    return QLottieSpatialProperty._cuteInside(address, self)
+
+  @m_hasLinkedLayerTransform.GET
+  def _getM_hasLinkedLayerTransform(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QLottieBasicTransform::m_hasLinkedLayerTransform'.
+    """
+    #  reads the data member bool
+    #      QLottieBasicTransform::m_hasLinkedLayerTransform
+    return self.uglySide.call(
+        'ritual_get_21QLottieBasicTransform25m_hasLinkedLayerTransform',
+    )
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -318,6 +385,69 @@ class QLottieBasicTransform(QLottieShape):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_anchorPoint.SET
+  def _setM_anchorPoint(self, value: QLottieSpatialProperty) -> None:
+    """
+    Writes Qt's data member 'QLottieSpatialProperty
+    QLottieBasicTransform::m_anchorPoint'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QLottieSpatialProperty
+    if not isinstance(value, QLottieSpatialProperty):
+      raise TypeException('m_anchorPoint', value, QLottieSpatialProperty)
+    #  writes the data member QLottieSpatialProperty
+    #      QLottieBasicTransform::m_anchorPoint
+    self.uglySide.call(
+        'ritual_set_21QLottieBasicTransform13m_anchorPoint',
+        self._valueOf(value),
+    )
+
+  @m_splitPosition.SET
+  def _setM_splitPosition(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLottieBasicTransform::m_splitPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_splitPosition', value, bool)
+    #  writes the data member bool QLottieBasicTransform::m_splitPosition
+    self.uglySide.call(
+        'ritual_set_21QLottieBasicTransform15m_splitPosition', value,
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: QLottieSpatialProperty) -> None:
+    """
+    Writes Qt's data member 'QLottieSpatialProperty
+    QLottieBasicTransform::m_position'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QLottieSpatialProperty
+    if not isinstance(value, QLottieSpatialProperty):
+      raise TypeException('m_position', value, QLottieSpatialProperty)
+    #  writes the data member QLottieSpatialProperty
+    #      QLottieBasicTransform::m_position
+    self.uglySide.call(
+        'ritual_set_21QLottieBasicTransform10m_position',
+        self._valueOf(value),
+    )
+
+  @m_hasLinkedLayerTransform.SET
+  def _setM_hasLinkedLayerTransform(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QLottieBasicTransform::m_hasLinkedLayerTransform'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasLinkedLayerTransform', value, bool)
+    #  writes the data member bool
+    #      QLottieBasicTransform::m_hasLinkedLayerTransform
+    self.uglySide.call(
+        'ritual_set_21QLottieBasicTransform25m_hasLinkedLayerTransform',
+        value,
+    )
+
   @overload(bool)
   def setHasLinkedLayerTransform(
       self,
@@ -350,6 +480,18 @@ class QLottieBasicTransform(QLottieShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieBasicTransform:
+    """
+    Gives a new QLottieBasicTransform made by Qt's copy constructor: a C++
+    QLottieBasicTransform of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QLottieBasicTransform(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieBasicTransform:
+    """As '__copy__': C++ copies a QLottieBasicTransform whole."""
+    return QLottieBasicTransform(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

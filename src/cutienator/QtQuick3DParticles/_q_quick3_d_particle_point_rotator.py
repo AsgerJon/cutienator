@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -58,7 +60,10 @@ class QQuick3DParticlePointRotator(QQuick3DParticleAffector):
   'magnitude', 'direction', 'pivotPoint', 'setMagnitude', 'setDirection',
   'setPivotPoint', 'magnitudeChanged', 'directionChanged',
   'pivotPointChanged', 'prepareToAffect', 'affectParticle'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DParticlePointRotator that Python can read are attributes, 5 in all:
+  'm_magnitude', 'm_direction', 'm_directionNormalized', 'm_pivotPoint',
+  'm_rotationMatrix'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,12 +163,100 @@ class QQuick3DParticlePointRotator(QQuick3DParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticlePointRotator, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_magnitude = Field()
+  m_direction = Field()
+  m_directionNormalized = Field()
+  m_pivotPoint = Field()
+  m_rotationMatrix = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_magnitude.GET
+  def _getM_magnitude(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticlePointRotator::m_magnitude'.
+    """
+    #  reads the data member float QQuick3DParticlePointRotator::m_magnitude
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DParticlePointRotator11m_magnitude',
+    )
+
+  @m_direction.GET
+  def _getM_direction(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticlePointRotator::m_direction' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticlePointRotator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticlePointRotator::m_direction
+    address = self.uglySide.call(
+        'ritual_get_28QQuick3DParticlePointRotator11m_direction',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_directionNormalized.GET
+  def _getM_directionNormalized(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticlePointRotator::m_directionNormalized' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DParticlePointRotator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticlePointRotator::m_directionNormalized
+    address = self.uglySide.call(
+        'ritual_get_28QQuick3DParticlePointRotator21m_directionNormalized',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_pivotPoint.GET
+  def _getM_pivotPoint(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticlePointRotator::m_pivotPoint' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticlePointRotator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticlePointRotator::m_pivotPoint
+    address = self.uglySide.call(
+        'ritual_get_28QQuick3DParticlePointRotator12m_pivotPoint',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_rotationMatrix.GET
+  def _getM_rotationMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4
+    QQuick3DParticlePointRotator::m_rotationMatrix' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticlePointRotator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMatrix4x4
+    #      QQuick3DParticlePointRotator::m_rotationMatrix
+    address = self.uglySide.call(
+        'ritual_get_28QQuick3DParticlePointRotator16m_rotationMatrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -242,6 +335,88 @@ class QQuick3DParticlePointRotator(QQuick3DParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_magnitude.SET
+  def _setM_magnitude(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticlePointRotator::m_magnitude'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_magnitude', value, int, float)
+    #  writes the data member float QQuick3DParticlePointRotator::m_magnitude
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticlePointRotator11m_magnitude', value,
+    )
+
+  @m_direction.SET
+  def _setM_direction(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticlePointRotator::m_direction'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_direction', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticlePointRotator::m_direction
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticlePointRotator11m_direction',
+        self._valueOf(value),
+    )
+
+  @m_directionNormalized.SET
+  def _setM_directionNormalized(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticlePointRotator::m_directionNormalized'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_directionNormalized', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticlePointRotator::m_directionNormalized
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticlePointRotator21m_directionNormalized',
+        self._valueOf(value),
+    )
+
+  @m_pivotPoint.SET
+  def _setM_pivotPoint(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticlePointRotator::m_pivotPoint'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_pivotPoint', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticlePointRotator::m_pivotPoint
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticlePointRotator12m_pivotPoint',
+        self._valueOf(value),
+    )
+
+  @m_rotationMatrix.SET
+  def _setM_rotationMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    QQuick3DParticlePointRotator::m_rotationMatrix'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_rotationMatrix', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      QQuick3DParticlePointRotator::m_rotationMatrix
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticlePointRotator16m_rotationMatrix',
+        self._valueOf(value),
+    )
 
   @overload(float)
   def setMagnitude(self, magnitude: float) -> None:

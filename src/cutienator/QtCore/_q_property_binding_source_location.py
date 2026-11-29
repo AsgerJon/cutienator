@@ -9,10 +9,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class QPropertyBindingSourceLocation(CuteMixin, metaclass=MetaCute):
@@ -29,7 +35,10 @@ class QPropertyBindingSourceLocation(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QPropertyBindingSourceLocation yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPropertyBindingSourceLocation that Python can read are attributes, 4 in
+  all: 'fileName', 'functionName', 'line', 'column'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +87,15 @@ class QPropertyBindingSourceLocation(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPropertyBindingSourceLocation, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  fileName = Field()
+  functionName = Field()
+  line = Field()
+  column = Field()
 
   #  Virtual Variables
 
@@ -85,9 +103,113 @@ class QPropertyBindingSourceLocation(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fileName.GET
+  def _getFileName(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char *
+    QPropertyBindingSourceLocation::fileName'.
+    """
+    #  reads the data member const char *
+    #      QPropertyBindingSourceLocation::fileName
+    chars = self.uglySide.call(
+        'ritual_get_30QPropertyBindingSourceLocation8fileName',
+    )
+    return None if not chars else ctypes.string_at(chars).decode()
+
+  @functionName.GET
+  def _getFunctionName(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char *
+    QPropertyBindingSourceLocation::functionName'.
+    """
+    #  reads the data member const char *
+    #      QPropertyBindingSourceLocation::functionName
+    chars = self.uglySide.call(
+        'ritual_get_30QPropertyBindingSourceLocation12functionName',
+    )
+    return None if not chars else ctypes.string_at(chars).decode()
+
+  @line.GET
+  def _getLine(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QPropertyBindingSourceLocation::line'.
+    """
+    #  reads the data member quint32 QPropertyBindingSourceLocation::line
+    return self.uglySide.call(
+        'ritual_get_30QPropertyBindingSourceLocation4line',
+    )
+
+  @column.GET
+  def _getColumn(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QPropertyBindingSourceLocation::column'.
+    """
+    #  reads the data member quint32 QPropertyBindingSourceLocation::column
+    return self.uglySide.call(
+        'ritual_get_30QPropertyBindingSourceLocation6column',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fileName.SET
+  def _setFileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char *
+    QPropertyBindingSourceLocation::fileName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('fileName', value, str)
+    #  writes the data member const char *
+    #      QPropertyBindingSourceLocation::fileName
+    self.uglySide.call(
+        'ritual_set_30QPropertyBindingSourceLocation8fileName',
+        self._bytesOf(value),
+    )
+
+  @functionName.SET
+  def _setFunctionName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char *
+    QPropertyBindingSourceLocation::functionName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('functionName', value, str)
+    #  writes the data member const char *
+    #      QPropertyBindingSourceLocation::functionName
+    self.uglySide.call(
+        'ritual_set_30QPropertyBindingSourceLocation12functionName',
+        self._bytesOf(value),
+    )
+
+  @line.SET
+  def _setLine(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QPropertyBindingSourceLocation::line'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('line', value, int)
+    #  writes the data member quint32 QPropertyBindingSourceLocation::line
+    self.uglySide.call(
+        'ritual_set_30QPropertyBindingSourceLocation4line', value,
+    )
+
+  @column.SET
+  def _setColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QPropertyBindingSourceLocation::column'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('column', value, int)
+    #  writes the data member quint32 QPropertyBindingSourceLocation::column
+    self.uglySide.call(
+        'ritual_set_30QPropertyBindingSourceLocation6column', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +218,18 @@ class QPropertyBindingSourceLocation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPropertyBindingSourceLocation:
+    """
+    Gives a new QPropertyBindingSourceLocation made by Qt's copy constructor:
+    a C++ QPropertyBindingSourceLocation of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QPropertyBindingSourceLocation(self)
+
+  def __deepcopy__(self, memo: dict) -> QPropertyBindingSourceLocation:
+    """As '__copy__': C++ copies a QPropertyBindingSourceLocation whole."""
+    return QPropertyBindingSourceLocation(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +248,31 @@ class QPropertyBindingSourceLocation(CuteMixin, metaclass=MetaCute):
     #  QPropertyBindingSourceLocation::QPropertyBindingSourceLocation()
     self._noteCreation(QPropertyBindingSourceLocation, lambda: Rituals.call(
         'ritual_ZN30QPropertyBindingSourceLocationC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPropertyBindingSourceLocation) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPropertyBindingSourceLocation::QPropertyBindingSourceLocation(const
+    QPropertyBindingSourceLocation &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertybindingsourcelocation.html
+
+    Parameters
+    ----------
+
+    other : QPropertyBindingSourceLocation
+      Passed on as a value: Qt reads the C++ QPropertyBindingSourceLocation,
+      which stays Python's own.
+    """
+    #  QPropertyBindingSourceLocation::QPropertyBindingSourceLocation(const
+    #      QPropertyBindingSourceLocation &other)
+    self._noteCreation(QPropertyBindingSourceLocation, lambda: Rituals.call(
+        'ritual_ZN30QPropertyBindingSourceLocationC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

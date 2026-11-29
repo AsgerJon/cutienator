@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,7 +55,10 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
   'readComponent', 'readParameter', 'readStringBinding', 'readBoolBinding',
   'readNumericBinding', 'readNumericVersionBinding', 'readIntBinding',
   'readStringList', 'readEnumValues', 'addError', 'addWarning', 'getArray'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQmlJSTypeDescriptionReader that Python can read are attributes, 6 in
+  all: 'm_fileName', 'm_source', 'm_errorMessage', 'm_warningMessage',
+  'm_currentCtorIndex', 'm_currentMethodIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +99,12 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QQmlJSTypeDescriptionReader::readImmediateNames(QQmlJS::AST::
     UiScriptBinding *ast, const QQmlJSScope::Ptr &scope)': names
     'QQmlJSScope::Ptr', which has no cute class yet.
+  - Qt's 'reads the data member QList<QQmlJSExportedScope> *
+    QQmlJSTypeDescriptionReader::m_objects': gives
+    'QList<QQmlJSExportedScope>', which has no cute class yet.
+  - Qt's 'reads the data member QStringList *
+    QQmlJSTypeDescriptionReader::m_dependencies': gives 'QList<QString>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -185,12 +196,91 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSTypeDescriptionReader, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_fileName = Field()
+  m_source = Field()
+  m_errorMessage = Field()
+  m_warningMessage = Field()
+  m_currentCtorIndex = Field()
+  m_currentMethodIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fileName.GET
+  def _getM_fileName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSTypeDescriptionReader::m_fileName'.
+    """
+    #  reads the data member QString QQmlJSTypeDescriptionReader::m_fileName
+    return self.uglySide.call(
+        'ritual_get_27QQmlJSTypeDescriptionReader10m_fileName',
+    )
+
+  @m_source.GET
+  def _getM_source(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSTypeDescriptionReader::m_source'.
+    """
+    #  reads the data member QString QQmlJSTypeDescriptionReader::m_source
+    return self.uglySide.call(
+        'ritual_get_27QQmlJSTypeDescriptionReader8m_source',
+    )
+
+  @m_errorMessage.GET
+  def _getM_errorMessage(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlJSTypeDescriptionReader::m_errorMessage'.
+    """
+    #  reads the data member QString
+    #      QQmlJSTypeDescriptionReader::m_errorMessage
+    return self.uglySide.call(
+        'ritual_get_27QQmlJSTypeDescriptionReader14m_errorMessage',
+    )
+
+  @m_warningMessage.GET
+  def _getM_warningMessage(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlJSTypeDescriptionReader::m_warningMessage'.
+    """
+    #  reads the data member QString
+    #      QQmlJSTypeDescriptionReader::m_warningMessage
+    return self.uglySide.call(
+        'ritual_get_27QQmlJSTypeDescriptionReader16m_warningMessage',
+    )
+
+  @m_currentCtorIndex.GET
+  def _getM_currentCtorIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlJSTypeDescriptionReader::m_currentCtorIndex'.
+    """
+    #  reads the data member int
+    #      QQmlJSTypeDescriptionReader::m_currentCtorIndex
+    return self.uglySide.call(
+        'ritual_get_27QQmlJSTypeDescriptionReader18m_currentCtorIndex',
+    )
+
+  @m_currentMethodIndex.GET
+  def _getM_currentMethodIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlJSTypeDescriptionReader::m_currentMethodIndex'.
+    """
+    #  reads the data member int
+    #      QQmlJSTypeDescriptionReader::m_currentMethodIndex
+    return self.uglySide.call(
+        'ritual_get_27QQmlJSTypeDescriptionReader20m_currentMethodIndex',
+    )
 
   def errorMessage(self) -> str:
     """
@@ -231,6 +321,95 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fileName.SET
+  def _setM_fileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlJSTypeDescriptionReader::m_fileName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_fileName', value, str)
+    #  writes the data member QString QQmlJSTypeDescriptionReader::m_fileName
+    self.uglySide.call(
+        'ritual_set_27QQmlJSTypeDescriptionReader10m_fileName', value,
+    )
+
+  @m_source.SET
+  def _setM_source(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSTypeDescriptionReader::m_source'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_source', value, str)
+    #  writes the data member QString QQmlJSTypeDescriptionReader::m_source
+    self.uglySide.call(
+        'ritual_set_27QQmlJSTypeDescriptionReader8m_source', value,
+    )
+
+  @m_errorMessage.SET
+  def _setM_errorMessage(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlJSTypeDescriptionReader::m_errorMessage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_errorMessage', value, str)
+    #  writes the data member QString
+    #      QQmlJSTypeDescriptionReader::m_errorMessage
+    self.uglySide.call(
+        'ritual_set_27QQmlJSTypeDescriptionReader14m_errorMessage', value,
+    )
+
+  @m_warningMessage.SET
+  def _setM_warningMessage(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlJSTypeDescriptionReader::m_warningMessage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_warningMessage', value, str)
+    #  writes the data member QString
+    #      QQmlJSTypeDescriptionReader::m_warningMessage
+    self.uglySide.call(
+        'ritual_set_27QQmlJSTypeDescriptionReader16m_warningMessage', value,
+    )
+
+  @m_currentCtorIndex.SET
+  def _setM_currentCtorIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQmlJSTypeDescriptionReader::m_currentCtorIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentCtorIndex', value, int)
+    #  writes the data member int
+    #      QQmlJSTypeDescriptionReader::m_currentCtorIndex
+    self.uglySide.call(
+        'ritual_set_27QQmlJSTypeDescriptionReader18m_currentCtorIndex',
+        value,
+    )
+
+  @m_currentMethodIndex.SET
+  def _setM_currentMethodIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQmlJSTypeDescriptionReader::m_currentMethodIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentMethodIndex', value, int)
+    #  writes the data member int
+    #      QQmlJSTypeDescriptionReader::m_currentMethodIndex
+    self.uglySide.call(
+        'ritual_set_27QQmlJSTypeDescriptionReader20m_currentMethodIndex',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

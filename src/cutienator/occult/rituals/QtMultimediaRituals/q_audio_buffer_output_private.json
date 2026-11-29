@@ -10,6 +10,16 @@
     ],
     "ritual_ZN25QAudioBufferOutputPrivate19exchangeMediaPlayerER18QAudioBufferOutputP12QMediaPlayer": [
       "address", "address", "address"
+    ],
+    "ritual_get_25QAudioBufferOutputPrivate6format": ["address", "address"],
+    "ritual_set_25QAudioBufferOutputPrivate6format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QAudioBufferOutputPrivate11mediaPlayer": [
+      "address", "address"
+    ],
+    "ritual_set_25QAudioBufferOutputPrivate11mediaPlayer": [
+      "nothing", "address", "address"
     ]
   }
 }

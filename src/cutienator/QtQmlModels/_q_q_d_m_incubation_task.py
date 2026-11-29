@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QList
 from ..QtQml import QQmlIncubator
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,7 +51,9 @@ class QQDMIncubationTask(QQmlIncubator):
   Every function of Qt's QQDMIncubationTask that has a ritual and that Python
   can call so far, 2 names in all: 'statusChanged', 'setInitialState'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QQDMIncubationTask that Python can
+  read are attributes, 2 in all: 'incubating', 'vdm'; see the section
+  'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -95,6 +100,13 @@ class QQDMIncubationTask(QQmlIncubator):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQDMIncubationTask, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  incubating = Field()
+  vdm = Field()
 
   #  Virtual Variables
 
@@ -102,9 +114,69 @@ class QQDMIncubationTask(QQmlIncubator):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @incubating.GET
+  def _getIncubating(self) -> Optional[QQmlDelegateModelItem]:
+    """
+    Reads Qt's data member 'QQmlDelegateModelItem *
+    QQDMIncubationTask::incubating'.
+    """
+    #  reads the data member QQmlDelegateModelItem *
+    #      QQDMIncubationTask::incubating
+    address = self.uglySide.call(
+        'ritual_get_18QQDMIncubationTask10incubating',
+    )
+    from . import QQmlDelegateModelItem
+    return QQmlDelegateModelItem._cuteAt(address)
+
+  @vdm.GET
+  def _getVdm(self) -> Optional[QQmlDelegateModelPrivate]:
+    """
+    Reads Qt's data member 'QQmlDelegateModelPrivate *
+    QQDMIncubationTask::vdm'.
+    """
+    #  reads the data member QQmlDelegateModelPrivate *
+    #      QQDMIncubationTask::vdm
+    address = self.uglySide.call('ritual_get_18QQDMIncubationTask3vdm')
+    from . import QQmlDelegateModelPrivate
+    return QQmlDelegateModelPrivate._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @incubating.SET
+  def _setIncubating(self, value: QQmlDelegateModelItem) -> None:
+    """
+    Writes Qt's data member 'QQmlDelegateModelItem *
+    QQDMIncubationTask::incubating'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlDelegateModelItem
+    if not isinstance(value, (QQmlDelegateModelItem, NoneType)):
+      raise TypeException(
+          'incubating', value, QQmlDelegateModelItem, NoneType)
+    #  writes the data member QQmlDelegateModelItem *
+    #      QQDMIncubationTask::incubating
+    self.uglySide.call(
+        'ritual_set_18QQDMIncubationTask10incubating',
+        self._addressOf(value),
+    )
+
+  @vdm.SET
+  def _setVdm(self, value: QQmlDelegateModelPrivate) -> None:
+    """
+    Writes Qt's data member 'QQmlDelegateModelPrivate *
+    QQDMIncubationTask::vdm'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQmlDelegateModelPrivate
+    if not isinstance(value, (QQmlDelegateModelPrivate, NoneType)):
+      raise TypeException('vdm', value, QQmlDelegateModelPrivate, NoneType)
+    #  writes the data member QQmlDelegateModelPrivate *
+    #      QQDMIncubationTask::vdm
+    self.uglySide.call(
+        'ritual_set_18QQDMIncubationTask3vdm', self._addressOf(value),
+    )
 
   @overload(QObject)
   @overload(NoneType)
@@ -221,3 +293,16 @@ class QQDMIncubationTask(QQmlIncubator):
         "no name for it, and its code in Qt's source does not compile apart "
         "from its file: type 'const RequiredPropertiesAndTarget' does not "
         "provide a call operator.")
+
+
+#  Qt's 'QList<QQDMIncubationTask *>': the list of QQDMIncubationTask, which
+#  'QList[QQDMIncubationTask]' gives. It is made here, so that there is one
+#  as soon as there can be a QQDMIncubationTask.
+QList.createKind(
+    QQDMIncubationTask, 'address',
+    make='ritual_list_make_QQDMIncubationTask_ptr',
+    add='ritual_list_add_QQDMIncubationTask_ptr',
+    size='ritual_list_size_QQDMIncubationTask_ptr',
+    at='ritual_list_at_QQDMIncubationTask_ptr',
+    drop='ritual_list_drop_QQDMIncubationTask_ptr',
+)

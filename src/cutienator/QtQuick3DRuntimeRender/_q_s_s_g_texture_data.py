@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSSGTextureData(CuteMixin, metaclass=MetaCute):
@@ -29,14 +35,18 @@ class QSSGTextureData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGTextureData yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QSSGTextureData yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QSSGTextureData that Python
+  can read are attributes, 2 in all: 'dataSizeInBytes', 'format'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGTextureData::~QSSGTextureData()': the destructor: Python
     removes its C++ QSSGTextureData by it, and has no other use for it.
+  - Qt's 'reads the data member void * QSSGTextureData::data': gives 'void',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -74,6 +84,13 @@ class QSSGTextureData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGTextureData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  dataSizeInBytes = Field()
+  format = Field()
 
   #  Virtual Variables
 
@@ -81,9 +98,60 @@ class QSSGTextureData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @dataSizeInBytes.GET
+  def _getDataSizeInBytes(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGTextureData::dataSizeInBytes'.
+    """
+    #  reads the data member quint32 QSSGTextureData::dataSizeInBytes
+    return self.uglySide.call(
+        'ritual_get_15QSSGTextureData15dataSizeInBytes',
+    )
+
+  @format.GET
+  def _getFormat(self) -> QSSGRenderTextureFormat:
+    """
+    Reads Qt's data member 'QSSGRenderTextureFormat QSSGTextureData::format'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGTextureData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSSGRenderTextureFormat QSSGTextureData::format
+    address = self.uglySide.call('ritual_get_15QSSGTextureData6format')
+    from ..QtQuick3DUtils import QSSGRenderTextureFormat
+    return QSSGRenderTextureFormat._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dataSizeInBytes.SET
+  def _setDataSizeInBytes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGTextureData::dataSizeInBytes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dataSizeInBytes', value, int)
+    #  writes the data member quint32 QSSGTextureData::dataSizeInBytes
+    self.uglySide.call(
+        'ritual_set_15QSSGTextureData15dataSizeInBytes', value,
+    )
+
+  @format.SET
+  def _setFormat(self, value: QSSGRenderTextureFormat) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureFormat
+    QSSGTextureData::format'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import QSSGRenderTextureFormat
+    if not isinstance(value, QSSGRenderTextureFormat):
+      raise TypeException('format', value, QSSGRenderTextureFormat)
+    #  writes the data member QSSGRenderTextureFormat QSSGTextureData::format
+    self.uglySide.call(
+        'ritual_set_15QSSGTextureData6format', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +161,56 @@ class QSSGTextureData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGTextureData:
+    """
+    Gives a new QSSGTextureData made by Qt's copy constructor: a C++
+    QSSGTextureData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGTextureData(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGTextureData:
+    """As '__copy__': C++ copies a QSSGTextureData whole."""
+    return QSSGTextureData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGTextureData::QSSGTextureData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgtexturedata.html#QSSGTextureData
+    """
+    #  QSSGTextureData::QSSGTextureData()
+    self._noteCreation(QSSGTextureData, lambda: Rituals.call(
+        'ritual_ZN15QSSGTextureDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGTextureData) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGTextureData::QSSGTextureData(const
+    QSSGTextureData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgtexturedata.html#QSSGTextureData
+
+    Parameters
+    ----------
+
+    other : QSSGTextureData
+      Passed on as a value: Qt reads the C++ QSSGTextureData, which stays
+      Python's own.
+    """
+    #  QSSGTextureData::QSSGTextureData(const QSSGTextureData &other)
+    self._noteCreation(QSSGTextureData, lambda: Rituals.call(
+        'ritual_ZN15QSSGTextureDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

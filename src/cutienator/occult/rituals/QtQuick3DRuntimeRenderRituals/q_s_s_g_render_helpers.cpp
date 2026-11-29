@@ -95,3 +95,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QSSGRenderHelpersD1Ev(QSSGRenderHelpers *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderHelpers::QSSGRenderHelpers(const QSSGRenderHelpers &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderHelpers *ritual_ZN17QSSGRenderHelpersC1ERKS_(
+    const QSSGRenderHelpers *other) {
+  return new QSSGRenderHelpers(*other);
+}

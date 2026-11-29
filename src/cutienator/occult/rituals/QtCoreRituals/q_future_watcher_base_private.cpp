@@ -221,3 +221,65 @@ void ritual_own_ZN25QFutureWatcherBasePrivate28callOutInterfaceDisconnectedEv(
 
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+#include <QtCore/qatomic.h>
+
+//  reads the data member QAtomicInt
+//      QFutureWatcherBasePrivate::pendingResultsReady
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_25QFutureWatcherBasePrivate19pendingResultsReady(
+    QFutureWatcherBasePrivate *self) {
+  return &self->pendingResultsReady;
+}
+
+//  writes the data member QAtomicInt
+//      QFutureWatcherBasePrivate::pendingResultsReady
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QFutureWatcherBasePrivate19pendingResultsReady(
+    QFutureWatcherBasePrivate *self,
+    const QAtomicInt *value) {
+  self->pendingResultsReady = *value;
+}
+
+//  reads the data member int
+//      QFutureWatcherBasePrivate::maximumPendingResultsReady
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QFutureWatcherBasePrivate26maximumPendingResultsReady(
+    QFutureWatcherBasePrivate *self) {
+  return self->maximumPendingResultsReady;
+}
+
+//  writes the data member int
+//      QFutureWatcherBasePrivate::maximumPendingResultsReady
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QFutureWatcherBasePrivate26maximumPendingResultsReady(
+    QFutureWatcherBasePrivate *self,
+    int value) {
+  self->maximumPendingResultsReady = value;
+}
+
+//  reads the data member QAtomicInt
+//      QFutureWatcherBasePrivate::resultAtConnected
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_25QFutureWatcherBasePrivate17resultAtConnected(
+    QFutureWatcherBasePrivate *self) {
+  return &self->resultAtConnected;
+}
+
+//  writes the data member QAtomicInt
+//      QFutureWatcherBasePrivate::resultAtConnected
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QFutureWatcherBasePrivate17resultAtConnected(
+    QFutureWatcherBasePrivate *self,
+    const QAtomicInt *value) {
+  self->resultAtConnected = *value;
+}
+
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

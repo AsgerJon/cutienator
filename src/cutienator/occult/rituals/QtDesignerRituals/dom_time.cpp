@@ -109,3 +109,55 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN7DomTime18clearElementSecondEv(DomTime *self) {
   self->clearElementSecond();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomTime::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_7DomTime10m_children(DomTime *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomTime::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomTime10m_children(DomTime *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member int DomTime::m_hour
+extern "C" Q_DECL_EXPORT
+int ritual_get_7DomTime6m_hour(DomTime *self) {
+  return self->m_hour;
+}
+
+//  writes the data member int DomTime::m_hour
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomTime6m_hour(DomTime *self, int value) {
+  self->m_hour = value;
+}
+
+//  reads the data member int DomTime::m_minute
+extern "C" Q_DECL_EXPORT
+int ritual_get_7DomTime8m_minute(DomTime *self) {
+  return self->m_minute;
+}
+
+//  writes the data member int DomTime::m_minute
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomTime8m_minute(DomTime *self, int value) {
+  self->m_minute = value;
+}
+
+//  reads the data member int DomTime::m_second
+extern "C" Q_DECL_EXPORT
+int ritual_get_7DomTime8m_second(DomTime *self) {
+  return self->m_second;
+}
+
+//  writes the data member int DomTime::m_second
+extern "C" Q_DECL_EXPORT
+void ritual_set_7DomTime8m_second(DomTime *self, int value) {
+  self->m_second = value;
+}

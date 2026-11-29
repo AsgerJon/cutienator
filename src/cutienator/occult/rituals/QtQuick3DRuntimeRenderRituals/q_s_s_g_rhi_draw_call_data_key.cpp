@@ -12,3 +12,81 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QSSGRhiDrawCallDataKeyD1Ev(QSSGRhiDrawCallDataKey *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRhiDrawCallDataKey::QSSGRhiDrawCallDataKey()
+extern "C" Q_DECL_EXPORT
+QSSGRhiDrawCallDataKey *ritual_ZN22QSSGRhiDrawCallDataKeyC1Ev() {
+  return new QSSGRhiDrawCallDataKey();
+}
+
+//  QSSGRhiDrawCallDataKey::QSSGRhiDrawCallDataKey(const
+//      QSSGRhiDrawCallDataKey &other)
+extern "C" Q_DECL_EXPORT
+QSSGRhiDrawCallDataKey *ritual_ZN22QSSGRhiDrawCallDataKeyC1ERKS_(
+    const QSSGRhiDrawCallDataKey *other) {
+  return new QSSGRhiDrawCallDataKey(*other);
+}
+
+//  reads the data member const void * QSSGRhiDrawCallDataKey::cid
+extern "C" Q_DECL_EXPORT
+const void *ritual_get_22QSSGRhiDrawCallDataKey3cid(
+    QSSGRhiDrawCallDataKey *self) {
+  return self->cid;
+}
+
+//  writes the data member const void * QSSGRhiDrawCallDataKey::cid
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGRhiDrawCallDataKey3cid(
+    QSSGRhiDrawCallDataKey *self,
+    const void *value) {
+  self->cid = value;
+}
+
+//  reads the data member const void * QSSGRhiDrawCallDataKey::model
+extern "C" Q_DECL_EXPORT
+const void *ritual_get_22QSSGRhiDrawCallDataKey5model(
+    QSSGRhiDrawCallDataKey *self) {
+  return self->model;
+}
+
+//  writes the data member const void * QSSGRhiDrawCallDataKey::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGRhiDrawCallDataKey5model(
+    QSSGRhiDrawCallDataKey *self,
+    const void *value) {
+  self->model = value;
+}
+
+//  reads the data member const void * QSSGRhiDrawCallDataKey::entry
+extern "C" Q_DECL_EXPORT
+const void *ritual_get_22QSSGRhiDrawCallDataKey5entry(
+    QSSGRhiDrawCallDataKey *self) {
+  return self->entry;
+}
+
+//  writes the data member const void * QSSGRhiDrawCallDataKey::entry
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGRhiDrawCallDataKey5entry(
+    QSSGRhiDrawCallDataKey *self,
+    const void *value) {
+  self->entry = value;
+}
+
+//  reads the data member quintptr QSSGRhiDrawCallDataKey::entryIdx
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_22QSSGRhiDrawCallDataKey8entryIdx(
+    QSSGRhiDrawCallDataKey *self) {
+  return self->entryIdx;
+}
+
+//  writes the data member quintptr QSSGRhiDrawCallDataKey::entryIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGRhiDrawCallDataKey8entryIdx(
+    QSSGRhiDrawCallDataKey *self,
+    quintptr value) {
+  self->entryIdx = value;
+}

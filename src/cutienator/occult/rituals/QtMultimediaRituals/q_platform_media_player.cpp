@@ -1063,3 +1063,162 @@ bool ritual_own_ZNK20QPlatformMediaPlayer17pitchCompensationEv(
     const QPlatformMediaPlayer *self) {
   return self->QPlatformMediaPlayer::pitchCompensation();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool
+//      QPlatformMediaPlayer::qmediaplayerDestructorCalled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QPlatformMediaPlayer28qmediaplayerDestructorCalled(
+    QPlatformMediaPlayer *self) {
+  return self->qmediaplayerDestructorCalled;
+}
+
+//  writes the data member bool
+//      QPlatformMediaPlayer::qmediaplayerDestructorCalled
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformMediaPlayer28qmediaplayerDestructorCalled(
+    QPlatformMediaPlayer *self,
+    bool value) {
+  self->qmediaplayerDestructorCalled = value;
+}
+
+//  reads the data member QMediaPlayer * QPlatformMediaPlayer::player
+extern "C" Q_DECL_EXPORT
+QMediaPlayer *ritual_get_20QPlatformMediaPlayer6player(
+    QPlatformMediaPlayer *self) {
+  return self->player;
+}
+
+//  writes the data member QMediaPlayer * QPlatformMediaPlayer::player
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformMediaPlayer6player(
+    QPlatformMediaPlayer *self,
+    QMediaPlayer *value) {
+  self->player = value;
+}
+
+//  reads the data member QMediaPlayer::MediaStatus
+//      QPlatformMediaPlayer::m_status
+extern "C" Q_DECL_EXPORT
+QMediaPlayer::MediaStatus ritual_get_20QPlatformMediaPlayer8m_status(
+    QPlatformMediaPlayer *self) {
+  return self->m_status;
+}
+
+//  writes the data member QMediaPlayer::MediaStatus
+//      QPlatformMediaPlayer::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformMediaPlayer8m_status(
+    QPlatformMediaPlayer *self,
+    QMediaPlayer::MediaStatus value) {
+  self->m_status = value;
+}
+
+//  reads the data member QMediaPlayer::PlaybackState
+//      QPlatformMediaPlayer::m_state
+extern "C" Q_DECL_EXPORT
+QMediaPlayer::PlaybackState ritual_get_20QPlatformMediaPlayer7m_state(
+    QPlatformMediaPlayer *self) {
+  return self->m_state;
+}
+
+//  writes the data member QMediaPlayer::PlaybackState
+//      QPlatformMediaPlayer::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformMediaPlayer7m_state(
+    QPlatformMediaPlayer *self,
+    QMediaPlayer::PlaybackState value) {
+  self->m_state = value;
+}
+
+//  reads the data member bool QPlatformMediaPlayer::m_seekable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QPlatformMediaPlayer10m_seekable(
+    QPlatformMediaPlayer *self) {
+  return self->m_seekable;
+}
+
+//  writes the data member bool QPlatformMediaPlayer::m_seekable
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformMediaPlayer10m_seekable(
+    QPlatformMediaPlayer *self,
+    bool value) {
+  self->m_seekable = value;
+}
+
+//  reads the data member bool QPlatformMediaPlayer::m_videoAvailable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QPlatformMediaPlayer16m_videoAvailable(
+    QPlatformMediaPlayer *self) {
+  return self->m_videoAvailable;
+}
+
+//  writes the data member bool QPlatformMediaPlayer::m_videoAvailable
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformMediaPlayer16m_videoAvailable(
+    QPlatformMediaPlayer *self,
+    bool value) {
+  self->m_videoAvailable = value;
+}
+
+//  reads the data member bool QPlatformMediaPlayer::m_audioAvailable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QPlatformMediaPlayer16m_audioAvailable(
+    QPlatformMediaPlayer *self) {
+  return self->m_audioAvailable;
+}
+
+//  writes the data member bool QPlatformMediaPlayer::m_audioAvailable
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformMediaPlayer16m_audioAvailable(
+    QPlatformMediaPlayer *self,
+    bool value) {
+  self->m_audioAvailable = value;
+}
+
+//  reads the data member int QPlatformMediaPlayer::m_loops
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QPlatformMediaPlayer7m_loops(QPlatformMediaPlayer *self) {
+  return self->m_loops;
+}
+
+//  writes the data member int QPlatformMediaPlayer::m_loops
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformMediaPlayer7m_loops(
+    QPlatformMediaPlayer *self,
+    int value) {
+  self->m_loops = value;
+}
+
+//  reads the data member int QPlatformMediaPlayer::m_currentLoop
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QPlatformMediaPlayer13m_currentLoop(
+    QPlatformMediaPlayer *self) {
+  return self->m_currentLoop;
+}
+
+//  writes the data member int QPlatformMediaPlayer::m_currentLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformMediaPlayer13m_currentLoop(
+    QPlatformMediaPlayer *self,
+    int value) {
+  self->m_currentLoop = value;
+}
+
+//  reads the data member qint64 QPlatformMediaPlayer::m_position
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_20QPlatformMediaPlayer10m_position(
+    QPlatformMediaPlayer *self) {
+  return self->m_position;
+}
+
+//  writes the data member qint64 QPlatformMediaPlayer::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlatformMediaPlayer10m_position(
+    QPlatformMediaPlayer *self,
+    qint64 value) {
+  self->m_position = value;
+}

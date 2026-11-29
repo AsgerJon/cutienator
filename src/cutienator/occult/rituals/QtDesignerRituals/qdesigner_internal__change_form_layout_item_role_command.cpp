@@ -92,3 +92,24 @@ void ritual_own_ZN18qdesigner_internal31ChangeFormLayoutItemRoleCommand4undoEv(
     qdesigner_internal::ChangeFormLayoutItemRoleCommand *self) {
   self->qdesigner_internal::ChangeFormLayoutItemRoleCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Operation
+//      qdesigner_internal::ChangeFormLayoutItemRoleCommand::m_operation
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ChangeFormLayoutItemRoleCommand::Operation ritual_get_18qdesigner_internal31ChangeFormLayoutItemRoleCommand11m_operation(
+    qdesigner_internal::ChangeFormLayoutItemRoleCommand *self) {
+  return self->m_operation;
+}
+
+//  writes the data member Operation
+//      qdesigner_internal::ChangeFormLayoutItemRoleCommand::m_operation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal31ChangeFormLayoutItemRoleCommand11m_operation(
+    qdesigner_internal::ChangeFormLayoutItemRoleCommand *self,
+    qdesigner_internal::ChangeFormLayoutItemRoleCommand::Operation value) {
+  self->m_operation = value;
+}

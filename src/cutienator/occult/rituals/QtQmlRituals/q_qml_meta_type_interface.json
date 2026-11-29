@@ -5,6 +5,10 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN21QQmlMetaTypeInterfaceC1E10QByteArray": ["address", "address"]
+    "ritual_ZN21QQmlMetaTypeInterfaceC1E10QByteArray": ["address", "address"],
+    "ritual_get_21QQmlMetaTypeInterface4name": ["address", "address"],
+    "ritual_set_21QQmlMetaTypeInterface4name": [
+      "nothing", "address", "address"
+    ]
   }
 }

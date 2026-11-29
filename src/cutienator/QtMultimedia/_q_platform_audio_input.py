@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +52,10 @@ class QPlatformAudioInput(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QPlatformAudioInput that has a ritual and that
   Python can call so far, 3 names in all: 'setAudioDevice', 'setMuted',
-  'setVolume'. It can be made from Python, in 1 way; see '__init__'.
+  'setVolume'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QPlatformAudioInput that Python can read are
+  attributes, 4 in all: 'q', 'device', 'volume', 'muted'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,6 +133,15 @@ class QPlatformAudioInput(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformAudioInput, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q = Field()
+  device = Field()
+  volume = Field()
+  muted = Field()
 
   #  Virtual Variables
 
@@ -134,9 +149,84 @@ class QPlatformAudioInput(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q.GET
+  def _getQ(self) -> Optional[QAudioInput]:
+    """
+    Reads Qt's data member 'QAudioInput * QPlatformAudioInput::q'.
+    """
+    #  reads the data member QAudioInput *const QPlatformAudioInput::q
+    address = self.uglySide.call('ritual_get_19QPlatformAudioInput1q')
+    from . import QAudioInput
+    return QAudioInput._cuteAt(address)
+
+  @device.GET
+  def _getDevice(self) -> QAudioDevice:
+    """
+    Reads Qt's data member 'QAudioDevice QPlatformAudioInput::device' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPlatformAudioInput. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QAudioDevice QPlatformAudioInput::device
+    address = self.uglySide.call('ritual_get_19QPlatformAudioInput6device')
+    from . import QAudioDevice
+    return QAudioDevice._cuteInside(address, self)
+
+  @volume.GET
+  def _getVolume(self) -> float:
+    """
+    Reads Qt's data member 'float QPlatformAudioInput::volume'.
+    """
+    #  reads the data member float QPlatformAudioInput::volume
+    return self.uglySide.call('ritual_get_19QPlatformAudioInput6volume')
+
+  @muted.GET
+  def _getMuted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlatformAudioInput::muted'.
+    """
+    #  reads the data member bool QPlatformAudioInput::muted
+    return self.uglySide.call('ritual_get_19QPlatformAudioInput5muted')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @device.SET
+  def _setDevice(self, value: QAudioDevice) -> None:
+    """
+    Writes Qt's data member 'QAudioDevice QPlatformAudioInput::device'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAudioDevice
+    if not isinstance(value, QAudioDevice):
+      raise TypeException('device', value, QAudioDevice)
+    #  writes the data member QAudioDevice QPlatformAudioInput::device
+    self.uglySide.call(
+        'ritual_set_19QPlatformAudioInput6device', self._valueOf(value),
+    )
+
+  @volume.SET
+  def _setVolume(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QPlatformAudioInput::volume'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('volume', value, int, float)
+    #  writes the data member float QPlatformAudioInput::volume
+    self.uglySide.call('ritual_set_19QPlatformAudioInput6volume', value)
+
+  @muted.SET
+  def _setMuted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlatformAudioInput::muted'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('muted', value, bool)
+    #  writes the data member bool QPlatformAudioInput::muted
+    self.uglySide.call('ritual_set_19QPlatformAudioInput5muted', value)
 
   @overload(QAudioDevice)
   def setAudioDevice(self, device: QAudioDevice) -> None:
@@ -209,6 +299,18 @@ class QPlatformAudioInput(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlatformAudioInput:
+    """
+    Gives a new QPlatformAudioInput made by Qt's copy constructor: a C++
+    QPlatformAudioInput of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlatformAudioInput(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlatformAudioInput:
+    """As '__copy__': C++ copies a QPlatformAudioInput whole."""
+    return QPlatformAudioInput(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,6 +337,29 @@ class QPlatformAudioInput(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPlatformAudioInput, lambda: Rituals.call(
         'ritual_ZN19QPlatformAudioInputC1EP11QAudioInput',
         self._addressOf(qq),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlatformAudioInput) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformAudioInput::QPlatformAudioInput(const QPlatformAudioInput
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformaudioinput.html#QPlatformAudioInput
+
+    Parameters
+    ----------
+
+    other : QPlatformAudioInput
+      Passed on as a value: Qt reads the C++ QPlatformAudioInput, which stays
+      Python's own.
+    """
+    #  QPlatformAudioInput::QPlatformAudioInput(const QPlatformAudioInput
+    #      &other)
+    self._noteCreation(QPlatformAudioInput, lambda: Rituals.call(
+        'ritual_ZN19QPlatformAudioInputC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

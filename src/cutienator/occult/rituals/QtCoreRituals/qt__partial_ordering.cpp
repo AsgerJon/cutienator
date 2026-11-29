@@ -153,3 +153,31 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN2Qt16partial_orderingD1Ev(Qt::partial_ordering *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt::partial_ordering::partial_ordering(const Qt::partial_ordering &other)
+extern "C" Q_DECL_EXPORT
+Qt::partial_ordering *ritual_ZN2Qt16partial_orderingC1ERKS0_(
+    const Qt::partial_ordering *other) {
+  return new Qt::partial_ordering(*other);
+}
+
+//  reads the data member QtPrivate::CompareUnderlyingType
+//      Qt::partial_ordering::m_order
+extern "C" Q_DECL_EXPORT
+QtPrivate::CompareUnderlyingType ritual_get_2Qt16partial_ordering7m_order(
+    Qt::partial_ordering *self) {
+  return self->m_order;
+}
+
+//  writes the data member QtPrivate::CompareUnderlyingType
+//      Qt::partial_ordering::m_order
+extern "C" Q_DECL_EXPORT
+void ritual_set_2Qt16partial_ordering7m_order(
+    Qt::partial_ordering *self,
+    QtPrivate::CompareUnderlyingType value) {
+  self->m_order = value;
+}

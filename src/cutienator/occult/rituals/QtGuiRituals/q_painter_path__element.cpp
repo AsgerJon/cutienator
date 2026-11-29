@@ -52,3 +52,103 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QPainterPath7ElementD1Ev(QPainterPath::Element *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QPainterPath::Element::Element()
+extern "C" Q_DECL_EXPORT
+QPainterPath::Element *ritual_ZN12QPainterPath7ElementC1Ev() {
+  return new QPainterPath::Element();
+}
+
+//  QPainterPath::Element::Element(const QPainterPath::Element &other)
+extern "C" Q_DECL_EXPORT
+QPainterPath::Element *ritual_ZN12QPainterPath7ElementC1ERKS0_(
+    const QPainterPath::Element *other) {
+  return new QPainterPath::Element(*other);
+}
+
+//  reads the data member qreal QPainterPath::Element::x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12QPainterPath7Element1x(QPainterPath::Element *self) {
+  return self->x;
+}
+
+//  writes the data member qreal QPainterPath::Element::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPainterPath7Element1x(
+    QPainterPath::Element *self,
+    qreal value) {
+  self->x = value;
+}
+
+//  reads the data member qreal QPainterPath::Element::y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12QPainterPath7Element1y(QPainterPath::Element *self) {
+  return self->y;
+}
+
+//  writes the data member qreal QPainterPath::Element::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPainterPath7Element1y(
+    QPainterPath::Element *self,
+    qreal value) {
+  self->y = value;
+}
+
+//  reads the data member ElementType QPainterPath::Element::type
+extern "C" Q_DECL_EXPORT
+QPainterPath::ElementType ritual_get_12QPainterPath7Element4type(
+    QPainterPath::Element *self) {
+  return self->type;
+}
+
+//  writes the data member ElementType QPainterPath::Element::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPainterPath7Element4type(
+    QPainterPath::Element *self,
+    QPainterPath::ElementType value) {
+  self->type = value;
+}
+
+//  QList<QPainterPath::Element>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QPainterPath::Element> *ritual_list_make_QPainterPath__Element() {
+  return new QList<QPainterPath::Element>();
+}
+
+//  void QList<QPainterPath::Element>::append(const QPainterPath::Element
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QPainterPath__Element(
+    QList<QPainterPath::Element> *self,
+    const QPainterPath::Element *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QPainterPath::Element>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QPainterPath__Element(
+    const QList<QPainterPath::Element> *self) {
+  return self->size();
+}
+
+//  const QPainterPath::Element &QList<QPainterPath::Element>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QPainterPath::Element *ritual_list_at_QPainterPath__Element(
+    const QList<QPainterPath::Element> *self,
+    long long index) {
+  return new QPainterPath::Element(self->at(index));
+}
+
+//  QList<QPainterPath::Element>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QPainterPath__Element(
+    QList<QPainterPath::Element> *self) {
+  delete self;
+}

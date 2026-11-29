@@ -5,6 +5,11 @@
     "6.12.0. Edited by hand: see the ritual file."
   ],
   "sigils": {
-    "ritual_ZN16LeCmacCalculatorD1Ev": ["nothing", "address"]
+    "ritual_ZN16LeCmacCalculatorD1Ev": ["nothing", "address"],
+    "ritual_ZN16LeCmacCalculatorC1ERKS_": ["address", "address"],
+    "ritual_get_16LeCmacCalculator12m_baseSocket": ["int", "address"],
+    "ritual_set_16LeCmacCalculator12m_baseSocket": [
+      "nothing", "address", "int"
+    ]
   }
 }

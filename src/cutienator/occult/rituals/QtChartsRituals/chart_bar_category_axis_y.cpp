@@ -1406,3 +1406,24 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_ChartBarCategoryAxisY__QList_qreal(QList<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QBarCategoryAxis *
+//      ChartBarCategoryAxisY::m_categoriesAxis
+extern "C" Q_DECL_EXPORT
+QBarCategoryAxis *ritual_get_21ChartBarCategoryAxisY16m_categoriesAxis(
+    ChartBarCategoryAxisY *self) {
+  return self->m_categoriesAxis;
+}
+
+//  writes the data member QBarCategoryAxis *
+//      ChartBarCategoryAxisY::m_categoriesAxis
+extern "C" Q_DECL_EXPORT
+void ritual_set_21ChartBarCategoryAxisY16m_categoriesAxis(
+    ChartBarCategoryAxisY *self,
+    QBarCategoryAxis *value) {
+  self->m_categoriesAxis = value;
+}

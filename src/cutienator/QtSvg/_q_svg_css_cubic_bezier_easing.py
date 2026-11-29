@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -42,7 +44,9 @@ class QSvgCssCubicBezierEasing(QSvgCssEasing):
 
   Every function of Qt's QSvgCssCubicBezierEasing that has a ritual and that
   Python can call so far, 3 names in all: 'progress', 'c1', 'c2'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSvgCssCubicBezierEasing that Python can read are attributes, 3 in all:
+  'm_easingCurve', 'm_c1', 'm_c2'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +89,66 @@ class QSvgCssCubicBezierEasing(QSvgCssEasing):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgCssCubicBezierEasing, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_easingCurve = Field()
+  m_c1 = Field()
+  m_c2 = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_easingCurve.GET
+  def _getM_easingCurve(self) -> QEasingCurve:
+    """
+    Reads Qt's data member 'QEasingCurve
+    QSvgCssCubicBezierEasing::m_easingCurve' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSvgCssCubicBezierEasing. It keeps this object alive while it is held.
+    """
+    #  reads the data member QEasingCurve
+    #      QSvgCssCubicBezierEasing::m_easingCurve
+    address = self.uglySide.call(
+        'ritual_get_24QSvgCssCubicBezierEasing13m_easingCurve',
+    )
+    from ..QtCore import QEasingCurve
+    return QEasingCurve._cuteInside(address, self)
+
+  @m_c1.GET
+  def _getM_c1(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QSvgCssCubicBezierEasing::m_c1' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSvgCssCubicBezierEasing. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPointF QSvgCssCubicBezierEasing::m_c1
+    address = self.uglySide.call(
+        'ritual_get_24QSvgCssCubicBezierEasing4m_c1',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_c2.GET
+  def _getM_c2(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QSvgCssCubicBezierEasing::m_c2' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSvgCssCubicBezierEasing. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPointF QSvgCssCubicBezierEasing::m_c2
+    address = self.uglySide.call(
+        'ritual_get_24QSvgCssCubicBezierEasing4m_c2',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
 
   @overload(float)
   def progress(self, t: float) -> float:
@@ -149,6 +207,53 @@ class QSvgCssCubicBezierEasing(QSvgCssEasing):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_easingCurve.SET
+  def _setM_easingCurve(self, value: QEasingCurve) -> None:
+    """
+    Writes Qt's data member 'QEasingCurve
+    QSvgCssCubicBezierEasing::m_easingCurve'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QEasingCurve
+    if not isinstance(value, QEasingCurve):
+      raise TypeException('m_easingCurve', value, QEasingCurve)
+    #  writes the data member QEasingCurve
+    #      QSvgCssCubicBezierEasing::m_easingCurve
+    self.uglySide.call(
+        'ritual_set_24QSvgCssCubicBezierEasing13m_easingCurve',
+        self._valueOf(value),
+    )
+
+  @m_c1.SET
+  def _setM_c1(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QSvgCssCubicBezierEasing::m_c1'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_c1', value, QPointF)
+    #  writes the data member QPointF QSvgCssCubicBezierEasing::m_c1
+    self.uglySide.call(
+        'ritual_set_24QSvgCssCubicBezierEasing4m_c1',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_c2.SET
+  def _setM_c2(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QSvgCssCubicBezierEasing::m_c2'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_c2', value, QPointF)
+    #  writes the data member QPointF QSvgCssCubicBezierEasing::m_c2
+    self.uglySide.call(
+        'ritual_set_24QSvgCssCubicBezierEasing4m_c2',
+        self._valueOf(value, 'QPointF'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

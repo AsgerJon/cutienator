@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QEdidVendorId(CuteMixin, metaclass=MetaCute):
@@ -29,14 +33,20 @@ class QEdidVendorId(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QEdidVendorId yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QEdidVendorId yet. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QEdidVendorId::~QEdidVendorId()': the destructor: Python removes
     its C++ QEdidVendorId by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -93,9 +103,40 @@ class QEdidVendorId(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QEdidVendorId:
+    """
+    Gives a new QEdidVendorId made by Qt's copy constructor: a C++
+    QEdidVendorId of its own, which Python owns, holding what this one holds.
+    """
+    return QEdidVendorId(self)
+
+  def __deepcopy__(self, memo: dict) -> QEdidVendorId:
+    """As '__copy__': C++ copies a QEdidVendorId whole."""
+    return QEdidVendorId(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QEdidVendorId) -> None:
+    """
+    Notes what was given, for Qt's 'QEdidVendorId::QEdidVendorId(const
+    QEdidVendorId &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qedidvendorid.html#QEdidVendorId
+
+    Parameters
+    ----------
+
+    other : QEdidVendorId
+      Passed on as a value: Qt reads the C++ QEdidVendorId, which stays
+      Python's own.
+    """
+    #  QEdidVendorId::QEdidVendorId(const QEdidVendorId &other)
+    self._noteCreation(QEdidVendorId, lambda: Rituals.call(
+        'ritual_ZN13QEdidVendorIdC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

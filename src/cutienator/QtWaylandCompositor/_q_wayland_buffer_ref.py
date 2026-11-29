@@ -59,6 +59,9 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
     *buffer)': names 'QtWayland::ClientBuffer', which has no cute class yet.
   - Qt's 'QtWayland::ClientBuffer *QWaylandBufferRef::buffer() const': gives
     'QtWayland::ClientBuffer', which has no cute class yet.
+  - Qt's 'reads the data member class QWaylandBufferRefPrivate *const
+    QWaylandBufferRef::d': gives 'class QWaylandBufferRefPrivate', which has
+    no cute class yet.
 
   What to expect
   --------------
@@ -326,6 +329,18 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QWaylandBufferRef:
+    """
+    Gives a new QWaylandBufferRef made by Qt's copy constructor: a C++
+    QWaylandBufferRef of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QWaylandBufferRef(self)
+
+  def __deepcopy__(self, memo: dict) -> QWaylandBufferRef:
+    """As '__copy__': C++ copies a QWaylandBufferRef whole."""
+    return QWaylandBufferRef(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QWaylandBufferRef) -> bool:

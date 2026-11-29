@@ -7,6 +7,54 @@
   "sigils": {
     "ritual_ZN16QSGBatchRenderer16StencilClipState15StencilDrawCallD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer16StencilClipState15StencilDrawCallC1Ev": [
+      "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer16StencilClipState15StencilDrawCallC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer16StencilClipState15StencilDrawCall10stencilRef": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall10stencilRef": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer16StencilClipState15StencilDrawCall11vertexCount": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall11vertexCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer16StencilClipState15StencilDrawCall10indexCount": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall10indexCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer16StencilClipState15StencilDrawCall11indexFormat": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall11indexFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer16StencilClipState15StencilDrawCall10vbufOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall10vbufOffset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSGBatchRenderer16StencilClipState15StencilDrawCall10ibufOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall10ibufOffset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSGBatchRenderer16StencilClipState15StencilDrawCall10ubufOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall10ubufOffset": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

@@ -10,6 +10,16 @@
     ],
     "ritual_ZN33QWebSocketHandshakeOptionsPrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QWebSocketHandshakeOptionsPrivateC1Ev": ["address"],
+    "ritual_ZN33QWebSocketHandshakeOptionsPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_33QWebSocketHandshakeOptionsPrivate12subprotocols": [
+      "address", "address"
+    ],
+    "ritual_set_33QWebSocketHandshakeOptionsPrivate12subprotocols": [
+      "nothing", "address", "address"
     ]
   }
 }

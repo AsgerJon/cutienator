@@ -67,3 +67,58 @@ void ritual_own_ZN18qdesigner_internal15TabOrderCommand4undoEv(
     qdesigner_internal::TabOrderCommand *self) {
   self->qdesigner_internal::TabOrderCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerMetaDataBaseItemInterface *
+//      qdesigner_internal::TabOrderCommand::m_widgetItem
+extern "C" Q_DECL_EXPORT
+QDesignerMetaDataBaseItemInterface *ritual_get_18qdesigner_internal15TabOrderCommand12m_widgetItem(
+    qdesigner_internal::TabOrderCommand *self) {
+  return self->m_widgetItem;
+}
+
+//  writes the data member QDesignerMetaDataBaseItemInterface *
+//      qdesigner_internal::TabOrderCommand::m_widgetItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal15TabOrderCommand12m_widgetItem(
+    qdesigner_internal::TabOrderCommand *self,
+    QDesignerMetaDataBaseItemInterface *value) {
+  self->m_widgetItem = value;
+}
+
+//  reads the data member QWidgetList
+//      qdesigner_internal::TabOrderCommand::m_oldTabOrder
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_18qdesigner_internal15TabOrderCommand13m_oldTabOrder(
+    qdesigner_internal::TabOrderCommand *self) {
+  return &self->m_oldTabOrder;
+}
+
+//  writes the data member QWidgetList
+//      qdesigner_internal::TabOrderCommand::m_oldTabOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal15TabOrderCommand13m_oldTabOrder(
+    qdesigner_internal::TabOrderCommand *self,
+    const QList<QWidget *> *value) {
+  self->m_oldTabOrder = *value;
+}
+
+//  reads the data member QWidgetList
+//      qdesigner_internal::TabOrderCommand::m_newTabOrder
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_18qdesigner_internal15TabOrderCommand13m_newTabOrder(
+    qdesigner_internal::TabOrderCommand *self) {
+  return &self->m_newTabOrder;
+}
+
+//  writes the data member QWidgetList
+//      qdesigner_internal::TabOrderCommand::m_newTabOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal15TabOrderCommand13m_newTabOrder(
+    qdesigner_internal::TabOrderCommand *self,
+    const QList<QWidget *> *value) {
+  self->m_newTabOrder = *value;
+}

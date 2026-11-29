@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +55,9 @@ class QImageTextureGlyphCache(QTextureGlyphCache):
   Every function of Qt's QImageTextureGlyphCache that has a ritual and that
   Python can call so far, 4 names in all: 'createTextureData',
   'resizeTextureData', 'fillTexture', 'image'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QImageTextureGlyphCache
+  that Python can read are attributes, 1 in all: 'm_image'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +107,33 @@ class QImageTextureGlyphCache(QTextureGlyphCache):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QImageTextureGlyphCache, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_image = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QImageTextureGlyphCache::m_image' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QImageTextureGlyphCache. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QImage QImageTextureGlyphCache::m_image
+    address = self.uglySide.call(
+        'ritual_get_23QImageTextureGlyphCache7m_image',
+    )
+    from . import QImage
+    return QImage._cuteInside(address, self)
 
   def image(self) -> QImage:
     """
@@ -132,6 +158,20 @@ class QImageTextureGlyphCache(QTextureGlyphCache):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QImageTextureGlyphCache::m_image'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage QImageTextureGlyphCache::m_image
+    self.uglySide.call(
+        'ritual_set_23QImageTextureGlyphCache7m_image', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,6 +179,18 @@ class QImageTextureGlyphCache(QTextureGlyphCache):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QImageTextureGlyphCache:
+    """
+    Gives a new QImageTextureGlyphCache made by Qt's copy constructor: a C++
+    QImageTextureGlyphCache of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QImageTextureGlyphCache(self)
+
+  def __deepcopy__(self, memo: dict) -> QImageTextureGlyphCache:
+    """As '__copy__': C++ copies a QImageTextureGlyphCache whole."""
+    return QImageTextureGlyphCache(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,6 +236,29 @@ class QImageTextureGlyphCache(QTextureGlyphCache):
         'ritual_ZN23QImageTextureGlyphCacheC1EN11QFontEngine11GlyphFormatER'
         'K10QTransformRK6QColor',
         format.value, self._valueOf(matrix), self._valueOf(color),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QImageTextureGlyphCache) -> None:
+    """
+    Notes what was given, for Qt's
+    'QImageTextureGlyphCache::QImageTextureGlyphCache(const
+    QImageTextureGlyphCache &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qimagetextureglyphcache.html
+
+    Parameters
+    ----------
+
+    other : QImageTextureGlyphCache
+      Passed on as a value: Qt reads the C++ QImageTextureGlyphCache, which
+      stays Python's own.
+    """
+    #  QImageTextureGlyphCache::QImageTextureGlyphCache(const
+    #      QImageTextureGlyphCache &other)
+    self._noteCreation(QImageTextureGlyphCache, lambda: Rituals.call(
+        'ritual_ZN23QImageTextureGlyphCacheC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

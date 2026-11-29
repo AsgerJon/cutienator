@@ -288,3 +288,124 @@ QQmlJS::AST::ClassExpression *ritual_own_ZN6QQmlJS3AST15ClassExpression17asClass
     QQmlJS::AST::ClassExpression *self) {
   return self->QQmlJS::AST::ClassExpression::asClassDefinition();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringView QQmlJS::AST::ClassExpression::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST15ClassExpression4name(
+    QQmlJS::AST::ClassExpression *self) {
+  return new QString(self->name.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::ClassExpression::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ClassExpression4name(
+    QQmlJS::AST::ClassExpression *self,
+    const QString *value) {
+  self->name = QStringView(*value);
+}
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::ClassExpression::heritage
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST15ClassExpression8heritage(
+    QQmlJS::AST::ClassExpression *self) {
+  return self->heritage;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::ClassExpression::heritage
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ClassExpression8heritage(
+    QQmlJS::AST::ClassExpression *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->heritage = value;
+}
+
+//  reads the data member ClassElementList *
+//      QQmlJS::AST::ClassExpression::elements
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ClassElementList *ritual_get_6QQmlJS3AST15ClassExpression8elements(
+    QQmlJS::AST::ClassExpression *self) {
+  return self->elements;
+}
+
+//  writes the data member ClassElementList *
+//      QQmlJS::AST::ClassExpression::elements
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ClassExpression8elements(
+    QQmlJS::AST::ClassExpression *self,
+    QQmlJS::AST::ClassElementList *value) {
+  self->elements = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ClassExpression::classToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15ClassExpression10classToken(
+    QQmlJS::AST::ClassExpression *self) {
+  return &self->classToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ClassExpression::classToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ClassExpression10classToken(
+    QQmlJS::AST::ClassExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->classToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ClassExpression::identifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15ClassExpression15identifierToken(
+    QQmlJS::AST::ClassExpression *self) {
+  return &self->identifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ClassExpression::identifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ClassExpression15identifierToken(
+    QQmlJS::AST::ClassExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->identifierToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ClassExpression::lbraceToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15ClassExpression11lbraceToken(
+    QQmlJS::AST::ClassExpression *self) {
+  return &self->lbraceToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ClassExpression::lbraceToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ClassExpression11lbraceToken(
+    QQmlJS::AST::ClassExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lbraceToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ClassExpression::rbraceToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15ClassExpression11rbraceToken(
+    QQmlJS::AST::ClassExpression *self) {
+  return &self->rbraceToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ClassExpression::rbraceToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ClassExpression11rbraceToken(
+    QQmlJS::AST::ClassExpression *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rbraceToken = *value;
+}

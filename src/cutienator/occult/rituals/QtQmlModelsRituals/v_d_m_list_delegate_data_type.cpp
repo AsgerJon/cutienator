@@ -303,3 +303,56 @@ void ritual_ZN23VDMListDelegateDataType8setValueIPKcEEvP8QVariantRKT_RKS3_(
 }
 
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QQmlAdaptorModel * VDMListDelegateDataType::model
+extern "C" Q_DECL_EXPORT
+QQmlAdaptorModel *ritual_get_23VDMListDelegateDataType5model(
+    VDMListDelegateDataType *self) {
+  return self->model;
+}
+
+//  writes the data member QQmlAdaptorModel * VDMListDelegateDataType::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_23VDMListDelegateDataType5model(
+    VDMListDelegateDataType *self,
+    QQmlAdaptorModel *value) {
+  self->model = value;
+}
+
+//  reads the data member int VDMListDelegateDataType::propertyOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_23VDMListDelegateDataType14propertyOffset(
+    VDMListDelegateDataType *self) {
+  return self->propertyOffset;
+}
+
+//  writes the data member int VDMListDelegateDataType::propertyOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_23VDMListDelegateDataType14propertyOffset(
+    VDMListDelegateDataType *self,
+    int value) {
+  self->propertyOffset = value;
+}
+
+//  reads the data member int VDMListDelegateDataType::signalOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_23VDMListDelegateDataType12signalOffset(
+    VDMListDelegateDataType *self) {
+  return self->signalOffset;
+}
+
+//  writes the data member int VDMListDelegateDataType::signalOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_23VDMListDelegateDataType12signalOffset(
+    VDMListDelegateDataType *self,
+    int value) {
+  self->signalOffset = value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)

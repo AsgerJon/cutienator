@@ -121,3 +121,103 @@ const QAbstractAnimation *ritual_ZNK25QAbstractAnimationPrivate6q_funcEv(
 
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+
+//  reads the data member int QAbstractAnimationPrivate::currentTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QAbstractAnimationPrivate11currentTime(
+    QAbstractAnimationPrivate *self) {
+  return self->currentTime;
+}
+
+//  writes the data member int QAbstractAnimationPrivate::currentTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractAnimationPrivate11currentTime(
+    QAbstractAnimationPrivate *self,
+    int value) {
+  self->currentTime = value;
+}
+
+//  reads the data member bool QAbstractAnimationPrivate::deleteWhenStopped
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QAbstractAnimationPrivate17deleteWhenStopped(
+    QAbstractAnimationPrivate *self) {
+  return self->deleteWhenStopped;
+}
+
+//  writes the data member bool QAbstractAnimationPrivate::deleteWhenStopped
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractAnimationPrivate17deleteWhenStopped(
+    QAbstractAnimationPrivate *self,
+    bool value) {
+  self->deleteWhenStopped = value;
+}
+
+//  reads the data member bool QAbstractAnimationPrivate::hasRegisteredTimer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QAbstractAnimationPrivate18hasRegisteredTimer(
+    QAbstractAnimationPrivate *self) {
+  return self->hasRegisteredTimer;
+}
+
+//  writes the data member bool QAbstractAnimationPrivate::hasRegisteredTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractAnimationPrivate18hasRegisteredTimer(
+    QAbstractAnimationPrivate *self,
+    bool value) {
+  self->hasRegisteredTimer = value;
+}
+
+//  reads the data member bool QAbstractAnimationPrivate::isPause
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QAbstractAnimationPrivate7isPause(
+    QAbstractAnimationPrivate *self) {
+  return self->isPause;
+}
+
+//  writes the data member bool QAbstractAnimationPrivate::isPause
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractAnimationPrivate7isPause(
+    QAbstractAnimationPrivate *self,
+    bool value) {
+  self->isPause = value;
+}
+
+//  reads the data member bool QAbstractAnimationPrivate::isGroup
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QAbstractAnimationPrivate7isGroup(
+    QAbstractAnimationPrivate *self) {
+  return self->isGroup;
+}
+
+//  writes the data member bool QAbstractAnimationPrivate::isGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractAnimationPrivate7isGroup(
+    QAbstractAnimationPrivate *self,
+    bool value) {
+  self->isGroup = value;
+}
+
+//  reads the data member QAnimationGroup * QAbstractAnimationPrivate::group
+extern "C" Q_DECL_EXPORT
+QAnimationGroup *ritual_get_25QAbstractAnimationPrivate5group(
+    QAbstractAnimationPrivate *self) {
+  return self->group;
+}
+
+//  writes the data member QAnimationGroup * QAbstractAnimationPrivate::group
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractAnimationPrivate5group(
+    QAbstractAnimationPrivate *self,
+    QAnimationGroup *value) {
+  self->group = value;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)

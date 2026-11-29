@@ -11,6 +11,8 @@
     "ritual_ZN17QPickEventForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QPickEventForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN17QPickEventForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN17QPickEventForeignC1Ev": ["address"],
+    "ritual_ZN17QPickEventForeignC1ERKS_": ["address", "address"]
   }
 }

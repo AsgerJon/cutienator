@@ -109,6 +109,64 @@
     "ritual_own_ZNK11Candlestick12boundingRectEv": ["address", "address"],
     "ritual_own_ZN11Candlestick5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget": [
       "nothing", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_11Candlestick5m_set": ["address", "address"],
+    "ritual_set_11Candlestick5m_set": ["nothing", "address", "address"],
+    "ritual_get_11Candlestick8m_domain": ["address", "address"],
+    "ritual_set_11Candlestick8m_domain": ["nothing", "address", "address"],
+    "ritual_get_11Candlestick12m_timePeriod": ["double", "address"],
+    "ritual_set_11Candlestick12m_timePeriod": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11Candlestick20m_maximumColumnWidth": ["double", "address"],
+    "ritual_set_11Candlestick20m_maximumColumnWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11Candlestick20m_minimumColumnWidth": ["double", "address"],
+    "ritual_set_11Candlestick20m_minimumColumnWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11Candlestick11m_bodyWidth": ["double", "address"],
+    "ritual_set_11Candlestick11m_bodyWidth": ["nothing", "address", "double"],
+    "ritual_get_11Candlestick20m_bodyOutlineVisible": ["bool", "address"],
+    "ritual_set_11Candlestick20m_bodyOutlineVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11Candlestick11m_capsWidth": ["double", "address"],
+    "ritual_set_11Candlestick11m_capsWidth": ["nothing", "address", "double"],
+    "ritual_get_11Candlestick13m_capsVisible": ["bool", "address"],
+    "ritual_set_11Candlestick13m_capsVisible": ["nothing", "address", "bool"],
+    "ritual_get_11Candlestick17m_increasingColor": ["address", "address"],
+    "ritual_set_11Candlestick17m_increasingColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11Candlestick17m_decreasingColor": ["address", "address"],
+    "ritual_set_11Candlestick17m_decreasingColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11Candlestick7m_brush": ["address", "address"],
+    "ritual_set_11Candlestick7m_brush": ["nothing", "address", "address"],
+    "ritual_get_11Candlestick5m_pen": ["address", "address"],
+    "ritual_set_11Candlestick5m_pen": ["nothing", "address", "address"],
+    "ritual_get_11Candlestick6m_data": ["address", "address"],
+    "ritual_set_11Candlestick6m_data": ["nothing", "address", "address"],
+    "ritual_get_11Candlestick10m_hovering": ["bool", "address"],
+    "ritual_set_11Candlestick10m_hovering": ["nothing", "address", "bool"],
+    "ritual_get_11Candlestick14m_mousePressed": ["bool", "address"],
+    "ritual_set_11Candlestick14m_mousePressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11Candlestick14m_boundingRect": ["address", "address"],
+    "ritual_set_11Candlestick14m_boundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11Candlestick10m_bodyRect": ["address", "address"],
+    "ritual_set_11Candlestick10m_bodyRect": ["nothing", "address", "address"],
+    "ritual_get_11Candlestick11m_wicksPath": ["address", "address"],
+    "ritual_set_11Candlestick11m_wicksPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11Candlestick10m_capsPath": ["address", "address"],
+    "ritual_set_11Candlestick10m_capsPath": ["nothing", "address", "address"]
   }
 }

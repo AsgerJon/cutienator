@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,7 +57,10 @@ class Function(QV4.FunctionData):
   'call', 'create', 'destroy', 'mark', 'updateInternalClass', 'name',
   'sourceFile', 'finalUrl', 'isStrict', 'isArrowFunction', 'isGenerator',
   'isClosureWrapper', 'sourceLocation', 'nestedFunction', 'isJittable'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QV4::Function that Python can read are attributes, 6 in all:
+  'compiledFunction', 'codeData', 'interpreterCallCount', 'nFormals', 'kind',
+  'detectedInjectedParameters'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,6 +72,9 @@ class Function(QV4.FunctionData):
     Python has no way to hand over yet.
   - Qt's 'QString QV4::Function::prettyName(const Function *function, const
     void *address)': names 'void', which has no cute class yet.
+  - Qt's 'reads the data member JSC::MacroAssemblerCodeRef *
+    QV4::Function::codeRef': gives 'JSC::MacroAssemblerCodeRef', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -112,9 +121,8 @@ class Function(QV4.FunctionData):
     What exists
     -----------
 
-    No function of Qt's QV4::Function::AOTCompiledFunction yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::Function::AOTCompiledFunction yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -179,9 +187,61 @@ class Function(QV4.FunctionData):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> AOTCompiledFunction:
+      """
+      Gives a new QV4::Function::AOTCompiledFunction made by Qt's copy
+      constructor: a C++ QV4::Function::AOTCompiledFunction of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Function.AOTCompiledFunction(self)
+
+    def __deepcopy__(self, memo: dict) -> AOTCompiledFunction:
+      """As '__copy__': C++ copies a QV4::Function::AOTCompiledFunction whole."""
+      return Function.AOTCompiledFunction(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Function::AOTCompiledFunction::AOTCompiledFunction()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-function-aotcompiledfunction.html
+      """
+      #  QV4::Function::AOTCompiledFunction::AOTCompiledFunction()
+      self._noteCreation(Function.AOTCompiledFunction, lambda: Rituals.call(
+          'ritual_ZN3QV48Function19AOTCompiledFunctionC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Function.AOTCompiledFunction) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Function::AOTCompiledFunction::AOTCompiledFunction(const
+      QV4::Function::AOTCompiledFunction &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-function-aotcompiledfunction.html
+
+      Parameters
+      ----------
+
+      other : Function.AOTCompiledFunction
+        Passed on as a value: Qt reads the C++
+        QV4::Function::AOTCompiledFunction, which stays Python's own.
+      """
+      #  QV4::Function::AOTCompiledFunction::AOTCompiledFunction(const
+      #      QV4::Function::AOTCompiledFunction &other)
+      self._noteCreation(Function.AOTCompiledFunction, lambda: Rituals.call(
+          'ritual_ZN3QV48Function19AOTCompiledFunctionC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,9 +276,8 @@ class Function(QV4.FunctionData):
     What exists
     -----------
 
-    No function of Qt's QV4::Function::JSTypedFunction yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::Function::JSTypedFunction yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -283,9 +342,61 @@ class Function(QV4.FunctionData):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> JSTypedFunction:
+      """
+      Gives a new QV4::Function::JSTypedFunction made by Qt's copy
+      constructor: a C++ QV4::Function::JSTypedFunction of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Function.JSTypedFunction(self)
+
+    def __deepcopy__(self, memo: dict) -> JSTypedFunction:
+      """As '__copy__': C++ copies a QV4::Function::JSTypedFunction whole."""
+      return Function.JSTypedFunction(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Function::JSTypedFunction::JSTypedFunction()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-function-jstypedfunction.html
+      """
+      #  QV4::Function::JSTypedFunction::JSTypedFunction()
+      self._noteCreation(Function.JSTypedFunction, lambda: Rituals.call(
+          'ritual_ZN3QV48Function15JSTypedFunctionC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Function.JSTypedFunction) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Function::JSTypedFunction::JSTypedFunction(const
+      QV4::Function::JSTypedFunction &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-function-jstypedfunction.html
+
+      Parameters
+      ----------
+
+      other : Function.JSTypedFunction
+        Passed on as a value: Qt reads the C++
+        QV4::Function::JSTypedFunction, which stays Python's own.
+      """
+      #  QV4::Function::JSTypedFunction::JSTypedFunction(const
+      #      QV4::Function::JSTypedFunction &other)
+      self._noteCreation(Function.JSTypedFunction, lambda: Rituals.call(
+          'ritual_ZN3QV48Function15JSTypedFunctionC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -432,12 +543,81 @@ class Function(QV4.FunctionData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Function, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  compiledFunction = Field()
+  codeData = Field()
+  interpreterCallCount = Field()
+  nFormals = Field()
+  kind = Field()
+  detectedInjectedParameters = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @compiledFunction.GET
+  def _getCompiledFunction(self) -> Optional[QV4.CompiledData.Function]:
+    """
+    Reads Qt's data member 'const QV4::CompiledData::Function *
+    QV4::Function::compiledFunction'.
+    """
+    #  reads the data member const CompiledData::Function *
+    #      QV4::Function::compiledFunction
+    address = self.uglySide.call(
+        'ritual_get_3QV48Function16compiledFunction',
+    )
+    return QV4.CompiledData.Function._cuteAt(address)
+
+  @codeData.GET
+  def _getCodeData(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char * QV4::Function::codeData'.
+    """
+    #  reads the data member const char * QV4::Function::codeData
+    chars = self.uglySide.call('ritual_get_3QV48Function8codeData')
+    return None if not chars else ctypes.string_at(chars).decode()
+
+  @interpreterCallCount.GET
+  def _getInterpreterCallCount(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::Function::interpreterCallCount'.
+    """
+    #  reads the data member int QV4::Function::interpreterCallCount
+    return self.uglySide.call(
+        'ritual_get_3QV48Function20interpreterCallCount',
+    )
+
+  @nFormals.GET
+  def _getNFormals(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QV4::Function::nFormals'.
+    """
+    #  reads the data member quint16 QV4::Function::nFormals
+    return self.uglySide.call('ritual_get_3QV48Function8nFormals')
+
+  @kind.GET
+  def _getKind(self) -> Kind:
+    """
+    Reads Qt's data member 'QV4::Function::Kind QV4::Function::kind'.
+    """
+    #  reads the data member Kind QV4::Function::kind
+    return Function.Kind(self.uglySide.call('ritual_get_3QV48Function4kind'))
+
+  @detectedInjectedParameters.GET
+  def _getDetectedInjectedParameters(self) -> bool:
+    """
+    Reads Qt's data member 'bool QV4::Function::detectedInjectedParameters'.
+    """
+    #  reads the data member bool QV4::Function::detectedInjectedParameters
+    return self.uglySide.call(
+        'ritual_get_3QV48Function26detectedInjectedParameters',
+    )
 
   def executableCompilationUnit(
       self,
@@ -622,6 +802,83 @@ class Function(QV4.FunctionData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @compiledFunction.SET
+  def _setCompiledFunction(self, value: QV4.CompiledData.Function) -> None:
+    """
+    Writes Qt's data member 'const QV4::CompiledData::Function *
+    QV4::Function::compiledFunction'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.CompiledData.Function, NoneType)):
+      raise TypeException(
+          'compiledFunction', value, QV4.CompiledData.Function, NoneType)
+    #  writes the data member const CompiledData::Function *
+    #      QV4::Function::compiledFunction
+    self.uglySide.call(
+        'ritual_set_3QV48Function16compiledFunction', self._addressOf(value),
+    )
+
+  @codeData.SET
+  def _setCodeData(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char * QV4::Function::codeData'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('codeData', value, str)
+    #  writes the data member const char * QV4::Function::codeData
+    self.uglySide.call(
+        'ritual_set_3QV48Function8codeData', self._bytesOf(value),
+    )
+
+  @interpreterCallCount.SET
+  def _setInterpreterCallCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::Function::interpreterCallCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('interpreterCallCount', value, int)
+    #  writes the data member int QV4::Function::interpreterCallCount
+    self.uglySide.call(
+        'ritual_set_3QV48Function20interpreterCallCount', value,
+    )
+
+  @nFormals.SET
+  def _setNFormals(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QV4::Function::nFormals'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nFormals', value, int)
+    #  writes the data member quint16 QV4::Function::nFormals
+    self.uglySide.call('ritual_set_3QV48Function8nFormals', value)
+
+  @kind.SET
+  def _setKind(self, value: Kind) -> None:
+    """
+    Writes Qt's data member 'QV4::Function::Kind QV4::Function::kind'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Function.Kind):
+      raise TypeException('kind', value, Function.Kind)
+    #  writes the data member Kind QV4::Function::kind
+    self.uglySide.call('ritual_set_3QV48Function4kind', value.value)
+
+  @detectedInjectedParameters.SET
+  def _setDetectedInjectedParameters(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QV4::Function::detectedInjectedParameters'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('detectedInjectedParameters', value, bool)
+    #  writes the data member bool QV4::Function::detectedInjectedParameters
+    self.uglySide.call(
+        'ritual_set_3QV48Function26detectedInjectedParameters', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -880,3 +1137,16 @@ class Function(QV4.FunctionData):
         "'QV4.Function.prettyName' has no cute function yet. Qt's 'QString "
         "QV4::Function::prettyName(const Function *function, const void "
         "*address)': names 'void', which has no cute class yet.")
+
+
+#  Qt's 'QList<QV4::Function *>': the list of QV4::Function, which
+#  'QList[Function]' gives. It is made here, so that there is one as soon as
+#  there can be a QV4::Function.
+QList.createKind(
+    Function, 'address',
+    make='ritual_list_make_QV4__Function_ptr',
+    add='ritual_list_add_QV4__Function_ptr',
+    size='ritual_list_size_QV4__Function_ptr',
+    at='ritual_list_at_QV4__Function_ptr',
+    drop='ritual_list_drop_QV4__Function_ptr',
+)

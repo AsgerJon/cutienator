@@ -132,3 +132,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV411ScopedValueD1Ev(QV4::ScopedValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Value * QV4::ScopedValue::ptr
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV411ScopedValue3ptr(QV4::ScopedValue *self) {
+  return self->ptr;
+}
+
+//  writes the data member Value * QV4::ScopedValue::ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV411ScopedValue3ptr(
+    QV4::ScopedValue *self,
+    QV4::Value *value) {
+  self->ptr = value;
+}

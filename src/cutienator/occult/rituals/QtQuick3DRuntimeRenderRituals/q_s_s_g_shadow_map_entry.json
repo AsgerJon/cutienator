@@ -10,6 +10,61 @@
     "ritual_ZN18QSSGShadowMapEntry19destroyRhiResourcesEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QSSGShadowMapEntryD1Ev": ["nothing", "address"]
+    "ritual_ZN18QSSGShadowMapEntryD1Ev": ["nothing", "address"],
+    "ritual_ZN18QSSGShadowMapEntryC1ERKS_": ["address", "address"],
+    "ritual_get_18QSSGShadowMapEntry12m_lightIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QSSGShadowMapEntry12m_lightIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QSSGShadowMapEntry17m_depthArrayIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QSSGShadowMapEntry17m_depthArrayIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QSSGShadowMapEntry14m_rhiDepthCube": ["address", "address"],
+    "ritual_set_18QSSGShadowMapEntry14m_rhiDepthCube": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGShadowMapEntry21m_rhiDepthStencilCube": [
+      "address", "address"
+    ],
+    "ritual_set_18QSSGShadowMapEntry21m_rhiDepthStencilCube": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGShadowMapEntry23m_rhiRenderPassDescCube": [
+      "address", "address"
+    ],
+    "ritual_set_18QSSGShadowMapEntry23m_rhiRenderPassDescCube": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGShadowMapEntry21m_cubeToAtlasFrontSrb": [
+      "address", "address"
+    ],
+    "ritual_set_18QSSGShadowMapEntry21m_cubeToAtlasFrontSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGShadowMapEntry20m_cubeToAtlasBackSrb": [
+      "address", "address"
+    ],
+    "ritual_set_18QSSGShadowMapEntry20m_cubeToAtlasBackSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGShadowMapEntry11m_lightView": ["address", "address"],
+    "ritual_set_18QSSGShadowMapEntry11m_lightView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGShadowMapEntry14m_csmNumSplits": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QSSGShadowMapEntry14m_csmNumSplits": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QSSGShadowMapEntry14m_shadowMapFar": ["float", "address"],
+    "ritual_set_18QSSGShadowMapEntry14m_shadowMapFar": [
+      "nothing", "address", "float"
+    ]
   }
 }

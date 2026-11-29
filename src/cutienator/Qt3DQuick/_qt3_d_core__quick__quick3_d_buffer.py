@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class Quick3DBuffer(Qt3DCore.QBuffer):
   that Python can call so far, 9 names in all: 'metaObject', 'tr',
   'bufferData', 'setBufferData', 'readBinaryFile', 'updateData',
   'bufferDataChanged', 'initEngines', 'convertToRawData'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DCore::Quick::Quick3DBuffer that Python can read are attributes, 2 in
+  all: 'm_engine', 'm_v4engine'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,12 +152,46 @@ class Quick3DBuffer(Qt3DCore.QBuffer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::Quick::Quick3DBuffer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_engine = Field()
+  m_v4engine = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QQmlEngine]:
+    """
+    Reads Qt's data member 'QQmlEngine *
+    Qt3DCore::Quick::Quick3DBuffer::m_engine'.
+    """
+    #  reads the data member QQmlEngine *
+    #      Qt3DCore::Quick::Quick3DBuffer::m_engine
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Quick13Quick3DBuffer8m_engine',
+    )
+    from ..QtQml import QQmlEngine
+    return QQmlEngine._cuteAt(address)
+
+  @m_v4engine.GET
+  def _getM_v4engine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    Qt3DCore::Quick::Quick3DBuffer::m_v4engine'.
+    """
+    #  reads the data member QV4::ExecutionEngine *
+    #      Qt3DCore::Quick::Quick3DBuffer::m_v4engine
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Quick13Quick3DBuffer10m_v4engine',
+    )
+    return QV4.ExecutionEngine._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -200,6 +238,39 @@ class Quick3DBuffer(Qt3DCore.QBuffer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engine.SET
+  def _setM_engine(self, value: QQmlEngine) -> None:
+    """
+    Writes Qt's data member 'QQmlEngine *
+    Qt3DCore::Quick::Quick3DBuffer::m_engine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlEngine
+    if not isinstance(value, (QQmlEngine, NoneType)):
+      raise TypeException('m_engine', value, QQmlEngine, NoneType)
+    #  writes the data member QQmlEngine *
+    #      Qt3DCore::Quick::Quick3DBuffer::m_engine
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Quick13Quick3DBuffer8m_engine',
+        self._addressOf(value),
+    )
+
+  @m_v4engine.SET
+  def _setM_v4engine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    Qt3DCore::Quick::Quick3DBuffer::m_v4engine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('m_v4engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member QV4::ExecutionEngine *
+    #      Qt3DCore::Quick::Quick3DBuffer::m_v4engine
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Quick13Quick3DBuffer10m_v4engine',
+        self._addressOf(value),
+    )
 
   @overload(QVariant)
   def setBufferData(self, bufferData: QVariant) -> None:

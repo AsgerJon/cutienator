@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -39,10 +40,11 @@ class QInputSequence(Qt3DInput.QAbstractActionInput):
   -----------
 
   Every function of Qt's Qt3DInput::QInputSequence that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'timeout',
-  'buttonInterval', 'addSequence', 'removeSequence', 'setTimeout',
-  'setButtonInterval', 'timeoutChanged', 'buttonIntervalChanged', 'd_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'timeout',
+  'buttonInterval', 'addSequence', 'removeSequence', 'sequences',
+  'setTimeout', 'setButtonInterval', 'timeoutChanged',
+  'buttonIntervalChanged', 'd_func'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,9 +55,6 @@ class QInputSequence(Qt3DInput.QAbstractActionInput):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QInputSequence::~QInputSequence()': the destructor:
     Python never removes a C++ Qt3DInput::QInputSequence.
-  - Qt's 'QList<QAbstractActionInput *>
-    Qt3DInput::QInputSequence::sequences() const': gives a type Python has no
-    way to take yet.
   - Qt's 'const QInputSequencePrivate *Qt3DInput::QInputSequence::d_func()
     const': takes in Python what 'QInputSequencePrivate
     *Qt3DInput::QInputSequence::d_func()' takes.
@@ -79,9 +78,6 @@ class QInputSequence(Qt3DInput.QAbstractActionInput):
   - Qt tells when it has removed the C++ Qt3DInput::QInputSequence. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DInput::QInputSequence that has no cute function
-    yet, 'sequences', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,6 +198,27 @@ class QInputSequence(Qt3DInput.QAbstractActionInput):
     return self.uglySide.call(
         'ritual_ZNK9Qt3DInput14QInputSequence14buttonIntervalEv',
     )
+
+  def sequences(self) -> QList[Qt3DInput.QAbstractActionInput]:
+    """
+    Calls Qt's 'QList<QAbstractActionInput *>
+    Qt3DInput::QInputSequence::sequences() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qinputsequence.html#sequences
+
+    Returns
+    -------
+
+    QList[Qt3DInput.QAbstractActionInput]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAbstractActionInput *> Qt3DInput::QInputSequence::sequences()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK9Qt3DInput14QInputSequence9sequencesEv',
+    )
+    return QList[Qt3DInput.QAbstractActionInput]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -420,16 +437,3 @@ class QInputSequence(Qt3DInput.QAbstractActionInput):
         'ritual_ZN9Qt3DInput14QInputSequence6d_funcEv',
     )
     return Qt3DInput.QInputSequencePrivate._cuteAt(address)
-
-  @staticmethod
-  def sequences(*__, **_) -> Never:
-    """
-    Qt's 'QList<QAbstractActionInput *>
-    Qt3DInput::QInputSequence::sequences() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QInputSequence.sequences' has no cute function yet. "
-        "Qt's 'QList<QAbstractActionInput *> "
-        "Qt3DInput::QInputSequence::sequences() const': gives a type Python "
-        "has no way to take yet.")

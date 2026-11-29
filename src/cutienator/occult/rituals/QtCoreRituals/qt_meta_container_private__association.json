@@ -80,6 +80,9 @@
     ],
     "ritual_ZN22QtMetaContainerPrivate11AssociationC2I5QHashI7QString8QVariantEEEPKT_": [
       "address", "address"
+    ],
+    "ritual_ZN22QtMetaContainerPrivate11AssociationC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

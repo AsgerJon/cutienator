@@ -79,6 +79,7 @@
     ],
     "ritual_ZNK17QJSPrimitiveValue2toILNS_4TypeE5EEES_v": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN17QJSPrimitiveValueC1ERKS_": ["address", "address"]
   }
 }

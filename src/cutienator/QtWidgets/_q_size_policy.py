@@ -48,7 +48,7 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
   '__ne__', 'horizontalStretch', 'verticalStretch', 'setHorizontalStretch',
   'setVerticalStretch', 'retainSizeWhenHidden', 'setRetainSizeWhenHidden',
   'transpose', 'transposed', '__rlshift__', 'toControlTypeFieldValue'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +65,7 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 33 functions Qt declares: 3 not a gap.
+  3 of the 34 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -483,6 +483,17 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSizePolicy:
+    """
+    Gives a new QSizePolicy made by Qt's copy constructor: a C++ QSizePolicy
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QSizePolicy(self)
+
+  def __deepcopy__(self, memo: dict) -> QSizePolicy:
+    """As '__copy__': C++ copies a QSizePolicy whole."""
+    return QSizePolicy(self)
+
   @overload(THIS)
   def __eq__(self, s: QSizePolicy) -> bool:
     """
@@ -647,6 +658,26 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
     #  QSizePolicy::QSizePolicy(int i)
     self._noteCreation(QSizePolicy, lambda: Rituals.call(
         'ritual_ZN11QSizePolicyC1Ei', i,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSizePolicy) -> None:
+    """
+    Notes what was given, for Qt's 'QSizePolicy::QSizePolicy(const
+    QSizePolicy &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsizepolicy.html#QSizePolicy
+
+    Parameters
+    ----------
+
+    other : QSizePolicy
+      Passed on as a value: Qt reads the C++ QSizePolicy, which stays
+      Python's own.
+    """
+    #  QSizePolicy::QSizePolicy(const QSizePolicy &other)
+    self._noteCreation(QSizePolicy, lambda: Rituals.call(
+        'ritual_ZN11QSizePolicyC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

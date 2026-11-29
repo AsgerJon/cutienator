@@ -98,6 +98,14 @@
     ],
     "ritual_ZN11QQmlImports20addImportToNamespaceILNS_9IsLibraryE1EEEP18QQmlImportInstanceP19QQmlImportNamespaceRK7QStringS8_13QTypeRevisionh": [
       "address", "address", "text", "text", "address", "unsigned char"
+    ],
+    "ritual_get_11QQmlImports9m_baseUrl": ["address", "address"],
+    "ritual_set_11QQmlImports9m_baseUrl": ["nothing", "address", "address"],
+    "ritual_get_11QQmlImports6m_base": ["text", "address"],
+    "ritual_set_11QQmlImports6m_base": ["nothing", "address", "text"],
+    "ritual_get_11QQmlImports16m_unqualifiedset": ["address", "address"],
+    "ritual_set_11QQmlImports16m_unqualifiedset": [
+      "nothing", "address", "address"
     ]
   }
 }

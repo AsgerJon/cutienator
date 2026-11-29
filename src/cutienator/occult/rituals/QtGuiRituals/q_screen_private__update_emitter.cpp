@@ -104,3 +104,24 @@ QScreenPrivate::UpdateEmitter *ritual_ZN14QScreenPrivate13UpdateEmitterC1EOS0_(
     QScreenPrivate::UpdateEmitter *a0) {
   return new QScreenPrivate::UpdateEmitter(std::move(*a0));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QScreenData
+//      QScreenPrivate::UpdateEmitter::initialState
+extern "C" Q_DECL_EXPORT
+QScreenData *ritual_get_14QScreenPrivate13UpdateEmitter12initialState(
+    QScreenPrivate::UpdateEmitter *self) {
+  return &self->initialState;
+}
+
+//  writes the data member QScreenData
+//      QScreenPrivate::UpdateEmitter::initialState
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScreenPrivate13UpdateEmitter12initialState(
+    QScreenPrivate::UpdateEmitter *self,
+    const QScreenData *value) {
+  self->initialState = *value;
+}

@@ -8,6 +8,8 @@
     "ritual_ZN23QPickingSettingsForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN23QPickingSettingsForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN23QPickingSettingsForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN23QPickingSettingsForeignC1Ev": ["address"],
+    "ritual_ZN23QPickingSettingsForeignC1ERKS_": ["address", "address"]
   }
 }

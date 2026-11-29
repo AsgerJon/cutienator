@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN17QSSGBufferManager19CustomImageCacheKeyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QSSGBufferManager19CustomImageCacheKeyC1Ev": ["address"],
+    "ritual_ZN17QSSGBufferManager19CustomImageCacheKeyC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QSSGBufferManager19CustomImageCacheKey4data": [
+      "address", "address"
+    ],
+    "ritual_set_17QSSGBufferManager19CustomImageCacheKey4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSSGBufferManager19CustomImageCacheKey9pixelSize": [
+      "address", "address"
+    ],
+    "ritual_set_17QSSGBufferManager19CustomImageCacheKey9pixelSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSSGBufferManager19CustomImageCacheKey7mipMode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_17QSSGBufferManager19CustomImageCacheKey7mipMode": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

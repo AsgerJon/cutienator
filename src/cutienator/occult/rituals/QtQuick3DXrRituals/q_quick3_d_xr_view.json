@@ -130,6 +130,26 @@
     "ritual_ZN14QQuick3DXrView18handleVirtualTouchESt7variantIJSt9monostateP14QQuick3DXrItemP13QQuick3DModelEERK9QVector3DPNS_10TouchStateEPS7_": [
       "bool", "address", "address", "address", "address", "address"
     ],
-    "ritual_take_QQuick3DXrView": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuick3DXrView": ["bool", "address", "chars", "address"],
+    "ritual_get_14QQuick3DXrView18m_quitOnSessionEnd": ["bool", "address"],
+    "ritual_set_14QQuick3DXrView18m_quitOnSessionEnd": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QQuick3DXrView14m_inDestructor": ["bool", "address"],
+    "ritual_set_14QQuick3DXrView14m_inDestructor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QQuick3DXrView15m_isInitialized": ["bool", "address"],
+    "ritual_set_14QQuick3DXrView15m_isInitialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QQuick3DXrView9m_xrItems": ["address", "address"],
+    "ritual_set_14QQuick3DXrView9m_xrItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuick3DXrView10m_xrOrigin": ["address", "address"],
+    "ritual_set_14QQuick3DXrView10m_xrOrigin": [
+      "nothing", "address", "address"
+    ]
   }
 }

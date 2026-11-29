@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
@@ -34,7 +36,11 @@ class QStyleOptionMenuItem(QStyleOption):
   -----------
 
   No function of Qt's QStyleOptionMenuItem yet. It can be made from Python,
-  in 3 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QStyleOptionMenuItem
+  that Python can read are attributes, 10 in all: 'menuItemType',
+  'checkType', 'checked', 'menuHasCheckableItems', 'menuRect', 'text',
+  'icon', 'maxIconWidth', 'reservedShortcutWidth', 'font'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -132,6 +138,21 @@ class QStyleOptionMenuItem(QStyleOption):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionMenuItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  menuItemType = Field()
+  checkType = Field()
+  checked = Field()
+  menuHasCheckableItems = Field()
+  menuRect = Field()
+  text = Field()
+  icon = Field()
+  maxIconWidth = Field()
+  reservedShortcutWidth = Field()
+  font = Field()
 
   #  Virtual Variables
 
@@ -139,9 +160,254 @@ class QStyleOptionMenuItem(QStyleOption):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @menuItemType.GET
+  def _getMenuItemType(self) -> MenuItemType:
+    """
+    Reads Qt's data member 'QStyleOptionMenuItem::MenuItemType
+    QStyleOptionMenuItem::menuItemType'.
+    """
+    #  reads the data member MenuItemType QStyleOptionMenuItem::menuItemType
+    return QStyleOptionMenuItem.MenuItemType(self.uglySide.call(
+        'ritual_get_20QStyleOptionMenuItem12menuItemType',
+    ))
+
+  @checkType.GET
+  def _getCheckType(self) -> CheckType:
+    """
+    Reads Qt's data member 'QStyleOptionMenuItem::CheckType
+    QStyleOptionMenuItem::checkType'.
+    """
+    #  reads the data member CheckType QStyleOptionMenuItem::checkType
+    return QStyleOptionMenuItem.CheckType(self.uglySide.call(
+        'ritual_get_20QStyleOptionMenuItem9checkType',
+    ))
+
+  @checked.GET
+  def _getChecked(self) -> bool:
+    """
+    Reads Qt's data member 'bool QStyleOptionMenuItem::checked'.
+    """
+    #  reads the data member bool QStyleOptionMenuItem::checked
+    return self.uglySide.call('ritual_get_20QStyleOptionMenuItem7checked')
+
+  @menuHasCheckableItems.GET
+  def _getMenuHasCheckableItems(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QStyleOptionMenuItem::menuHasCheckableItems'.
+    """
+    #  reads the data member bool QStyleOptionMenuItem::menuHasCheckableItems
+    return self.uglySide.call(
+        'ritual_get_20QStyleOptionMenuItem21menuHasCheckableItems',
+    )
+
+  @menuRect.GET
+  def _getMenuRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QStyleOptionMenuItem::menuRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QStyleOptionMenuItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect QStyleOptionMenuItem::menuRect
+    address = self.uglySide.call(
+        'ritual_get_20QStyleOptionMenuItem8menuRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QStyleOptionMenuItem::text'.
+    """
+    #  reads the data member QString QStyleOptionMenuItem::text
+    return self.uglySide.call('ritual_get_20QStyleOptionMenuItem4text')
+
+  @icon.GET
+  def _getIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QStyleOptionMenuItem::icon' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QStyleOptionMenuItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QIcon QStyleOptionMenuItem::icon
+    address = self.uglySide.call('ritual_get_20QStyleOptionMenuItem4icon')
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @maxIconWidth.GET
+  def _getMaxIconWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionMenuItem::maxIconWidth'.
+    """
+    #  reads the data member int QStyleOptionMenuItem::maxIconWidth
+    return self.uglySide.call(
+        'ritual_get_20QStyleOptionMenuItem12maxIconWidth',
+    )
+
+  @reservedShortcutWidth.GET
+  def _getReservedShortcutWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionMenuItem::reservedShortcutWidth'.
+    """
+    #  reads the data member int QStyleOptionMenuItem::reservedShortcutWidth
+    return self.uglySide.call(
+        'ritual_get_20QStyleOptionMenuItem21reservedShortcutWidth',
+    )
+
+  @font.GET
+  def _getFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QStyleOptionMenuItem::font' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QStyleOptionMenuItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QFont QStyleOptionMenuItem::font
+    address = self.uglySide.call('ritual_get_20QStyleOptionMenuItem4font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @menuItemType.SET
+  def _setMenuItemType(self, value: MenuItemType) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionMenuItem::MenuItemType
+    QStyleOptionMenuItem::menuItemType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionMenuItem.MenuItemType):
+      raise TypeException(
+          'menuItemType', value, QStyleOptionMenuItem.MenuItemType)
+    #  writes the data member MenuItemType QStyleOptionMenuItem::menuItemType
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionMenuItem12menuItemType', value.value,
+    )
+
+  @checkType.SET
+  def _setCheckType(self, value: CheckType) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionMenuItem::CheckType
+    QStyleOptionMenuItem::checkType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionMenuItem.CheckType):
+      raise TypeException('checkType', value, QStyleOptionMenuItem.CheckType)
+    #  writes the data member CheckType QStyleOptionMenuItem::checkType
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionMenuItem9checkType', value.value,
+    )
+
+  @checked.SET
+  def _setChecked(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QStyleOptionMenuItem::checked'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('checked', value, bool)
+    #  writes the data member bool QStyleOptionMenuItem::checked
+    self.uglySide.call('ritual_set_20QStyleOptionMenuItem7checked', value)
+
+  @menuHasCheckableItems.SET
+  def _setMenuHasCheckableItems(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QStyleOptionMenuItem::menuHasCheckableItems'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('menuHasCheckableItems', value, bool)
+    #  writes the data member bool
+    #      QStyleOptionMenuItem::menuHasCheckableItems
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionMenuItem21menuHasCheckableItems', value,
+    )
+
+  @menuRect.SET
+  def _setMenuRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QStyleOptionMenuItem::menuRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('menuRect', value, QRect)
+    #  writes the data member QRect QStyleOptionMenuItem::menuRect
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionMenuItem8menuRect', self._valueOf(value),
+    )
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QStyleOptionMenuItem::text'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QStyleOptionMenuItem::text
+    self.uglySide.call('ritual_set_20QStyleOptionMenuItem4text', value)
+
+  @icon.SET
+  def _setIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QStyleOptionMenuItem::icon'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('icon', value, QIcon)
+    #  writes the data member QIcon QStyleOptionMenuItem::icon
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionMenuItem4icon', self._valueOf(value),
+    )
+
+  @maxIconWidth.SET
+  def _setMaxIconWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionMenuItem::maxIconWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxIconWidth', value, int)
+    #  writes the data member int QStyleOptionMenuItem::maxIconWidth
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionMenuItem12maxIconWidth', value,
+    )
+
+  @reservedShortcutWidth.SET
+  def _setReservedShortcutWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QStyleOptionMenuItem::reservedShortcutWidth'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('reservedShortcutWidth', value, int)
+    #  writes the data member int QStyleOptionMenuItem::reservedShortcutWidth
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionMenuItem21reservedShortcutWidth', value,
+    )
+
+  @font.SET
+  def _setFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QStyleOptionMenuItem::font'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('font', value, QFont)
+    #  writes the data member QFont QStyleOptionMenuItem::font
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionMenuItem4font', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +416,18 @@ class QStyleOptionMenuItem(QStyleOption):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionMenuItem:
+    """
+    Gives a new QStyleOptionMenuItem made by Qt's copy constructor: a C++
+    QStyleOptionMenuItem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStyleOptionMenuItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionMenuItem:
+    """As '__copy__': C++ copies a QStyleOptionMenuItem whole."""
+    return QStyleOptionMenuItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

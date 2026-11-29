@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN19QBarDataItemPrivateC1Ev": ["address"],
-    "ritual_ZN19QBarDataItemPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN19QBarDataItemPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN19QBarDataItemPrivateC1ERKS_": ["address", "address"]
   }
 }

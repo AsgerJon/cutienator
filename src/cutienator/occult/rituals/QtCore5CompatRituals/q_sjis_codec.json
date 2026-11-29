@@ -24,6 +24,8 @@
     "ritual_own_ZNK10QSjisCodec7mibEnumEv": ["int", "address"],
     "ritual_own_ZNK10QSjisCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE": [
       "address", "address", "address", "int", "address"
-    ]
+    ],
+    "ritual_get_10QSjisCodec4conv": ["address", "address"],
+    "ritual_set_10QSjisCodec4conv": ["nothing", "address", "address"]
   }
 }

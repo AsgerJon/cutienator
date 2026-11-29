@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSGMaterialType(CuteMixin, metaclass=MetaCute):
@@ -24,8 +28,8 @@ class QSGMaterialType(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSGMaterialType yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QSGMaterialType yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,9 +92,56 @@ class QSGMaterialType(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSGMaterialType:
+    """
+    Gives a new QSGMaterialType made by Qt's copy constructor: a C++
+    QSGMaterialType of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSGMaterialType(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGMaterialType:
+    """As '__copy__': C++ copies a QSGMaterialType whole."""
+    return QSGMaterialType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSGMaterialType::QSGMaterialType()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgmaterialtype.html#QSGMaterialType
+    """
+    #  QSGMaterialType::QSGMaterialType()
+    self._noteCreation(QSGMaterialType, lambda: Rituals.call(
+        'ritual_ZN15QSGMaterialTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGMaterialType) -> None:
+    """
+    Notes what was given, for Qt's 'QSGMaterialType::QSGMaterialType(const
+    QSGMaterialType &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgmaterialtype.html#QSGMaterialType
+
+    Parameters
+    ----------
+
+    other : QSGMaterialType
+      Passed on as a value: Qt reads the C++ QSGMaterialType, which stays
+      Python's own.
+    """
+    #  QSGMaterialType::QSGMaterialType(const QSGMaterialType &other)
+    self._noteCreation(QSGMaterialType, lambda: Rituals.call(
+        'ritual_ZN15QSGMaterialTypeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

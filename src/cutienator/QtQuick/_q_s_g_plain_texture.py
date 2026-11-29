@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuickWindow, QQuickWindowPrivate, QSGTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -59,7 +62,11 @@ class QSGPlainTexture(QSGTexture):
   'setHasAlphaChannel', 'hasAlphaChannel', 'hasMipmaps', 'setImage', 'image',
   'comparisonKey', 'rhiTexture', 'commitTextureOperations', 'setTexture',
   'setTextureFromNativeTexture', 'fromImage'. It can be made from Python, in
-  2 ways; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QSGPlainTexture that
+  Python can read are attributes, 11 in all: 'm_image', 'm_texture_size',
+  'm_texture_rect', 'm_texture', 'm_has_alpha', 'm_dirty_texture',
+  'm_dirty_bind_options', 'm_owns_texture', 'm_mipmaps_generated',
+  'm_retain_image', 'm_mipmap_warned'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -196,12 +203,145 @@ class QSGPlainTexture(QSGTexture):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGPlainTexture, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_image = Field()
+  m_texture_size = Field()
+  m_texture_rect = Field()
+  m_texture = Field()
+  m_has_alpha = Field()
+  m_dirty_texture = Field()
+  m_dirty_bind_options = Field()
+  m_owns_texture = Field()
+  m_mipmaps_generated = Field()
+  m_retain_image = Field()
+  m_mipmap_warned = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QSGPlainTexture::m_image' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSGPlainTexture. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage QSGPlainTexture::m_image
+    address = self.uglySide.call('ritual_get_15QSGPlainTexture7m_image')
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_texture_size.GET
+  def _getM_texture_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGPlainTexture::m_texture_size' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGPlainTexture. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QSGPlainTexture::m_texture_size
+    address = self.uglySide.call(
+        'ritual_get_15QSGPlainTexture14m_texture_size',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_texture_rect.GET
+  def _getM_texture_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGPlainTexture::m_texture_rect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGPlainTexture. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF QSGPlainTexture::m_texture_rect
+    address = self.uglySide.call(
+        'ritual_get_15QSGPlainTexture14m_texture_rect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture * QSGPlainTexture::m_texture'.
+    """
+    #  reads the data member QRhiTexture * QSGPlainTexture::m_texture
+    address = self.uglySide.call('ritual_get_15QSGPlainTexture9m_texture')
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @m_has_alpha.GET
+  def _getM_has_alpha(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGPlainTexture::m_has_alpha'.
+    """
+    #  reads the data member uint QSGPlainTexture::m_has_alpha
+    return self.uglySide.call('ritual_get_15QSGPlainTexture11m_has_alpha')
+
+  @m_dirty_texture.GET
+  def _getM_dirty_texture(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGPlainTexture::m_dirty_texture'.
+    """
+    #  reads the data member uint QSGPlainTexture::m_dirty_texture
+    return self.uglySide.call(
+        'ritual_get_15QSGPlainTexture15m_dirty_texture',
+    )
+
+  @m_dirty_bind_options.GET
+  def _getM_dirty_bind_options(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGPlainTexture::m_dirty_bind_options'.
+    """
+    #  reads the data member uint QSGPlainTexture::m_dirty_bind_options
+    return self.uglySide.call(
+        'ritual_get_15QSGPlainTexture20m_dirty_bind_options',
+    )
+
+  @m_owns_texture.GET
+  def _getM_owns_texture(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGPlainTexture::m_owns_texture'.
+    """
+    #  reads the data member uint QSGPlainTexture::m_owns_texture
+    return self.uglySide.call('ritual_get_15QSGPlainTexture14m_owns_texture')
+
+  @m_mipmaps_generated.GET
+  def _getM_mipmaps_generated(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGPlainTexture::m_mipmaps_generated'.
+    """
+    #  reads the data member uint QSGPlainTexture::m_mipmaps_generated
+    return self.uglySide.call(
+        'ritual_get_15QSGPlainTexture19m_mipmaps_generated',
+    )
+
+  @m_retain_image.GET
+  def _getM_retain_image(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGPlainTexture::m_retain_image'.
+    """
+    #  reads the data member uint QSGPlainTexture::m_retain_image
+    return self.uglySide.call('ritual_get_15QSGPlainTexture14m_retain_image')
+
+  @m_mipmap_warned.GET
+  def _getM_mipmap_warned(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGPlainTexture::m_mipmap_warned'.
+    """
+    #  reads the data member uint QSGPlainTexture::m_mipmap_warned
+    return self.uglySide.call(
+        'ritual_get_15QSGPlainTexture15m_mipmap_warned',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -311,6 +451,147 @@ class QSGPlainTexture(QSGTexture):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QSGPlainTexture::m_image'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage QSGPlainTexture::m_image
+    self.uglySide.call(
+        'ritual_set_15QSGPlainTexture7m_image', self._valueOf(value),
+    )
+
+  @m_texture_size.SET
+  def _setM_texture_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGPlainTexture::m_texture_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_texture_size', value, QSize)
+    #  writes the data member QSize QSGPlainTexture::m_texture_size
+    self.uglySide.call(
+        'ritual_set_15QSGPlainTexture14m_texture_size', self._valueOf(value),
+    )
+
+  @m_texture_rect.SET
+  def _setM_texture_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGPlainTexture::m_texture_rect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_texture_rect', value, QRectF)
+    #  writes the data member QRectF QSGPlainTexture::m_texture_rect
+    self.uglySide.call(
+        'ritual_set_15QSGPlainTexture14m_texture_rect', self._valueOf(value),
+    )
+
+  @m_texture.SET
+  def _setM_texture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture * QSGPlainTexture::m_texture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_texture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture * QSGPlainTexture::m_texture
+    self.uglySide.call(
+        'ritual_set_15QSGPlainTexture9m_texture', self._addressOf(value),
+    )
+
+  @m_has_alpha.SET
+  def _setM_has_alpha(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGPlainTexture::m_has_alpha'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_has_alpha', value, int)
+    #  writes the data member uint QSGPlainTexture::m_has_alpha
+    self.uglySide.call('ritual_set_15QSGPlainTexture11m_has_alpha', value)
+
+  @m_dirty_texture.SET
+  def _setM_dirty_texture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGPlainTexture::m_dirty_texture'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirty_texture', value, int)
+    #  writes the data member uint QSGPlainTexture::m_dirty_texture
+    self.uglySide.call(
+        'ritual_set_15QSGPlainTexture15m_dirty_texture', value,
+    )
+
+  @m_dirty_bind_options.SET
+  def _setM_dirty_bind_options(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGPlainTexture::m_dirty_bind_options'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirty_bind_options', value, int)
+    #  writes the data member uint QSGPlainTexture::m_dirty_bind_options
+    self.uglySide.call(
+        'ritual_set_15QSGPlainTexture20m_dirty_bind_options', value,
+    )
+
+  @m_owns_texture.SET
+  def _setM_owns_texture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGPlainTexture::m_owns_texture'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_owns_texture', value, int)
+    #  writes the data member uint QSGPlainTexture::m_owns_texture
+    self.uglySide.call('ritual_set_15QSGPlainTexture14m_owns_texture', value)
+
+  @m_mipmaps_generated.SET
+  def _setM_mipmaps_generated(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGPlainTexture::m_mipmaps_generated'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mipmaps_generated', value, int)
+    #  writes the data member uint QSGPlainTexture::m_mipmaps_generated
+    self.uglySide.call(
+        'ritual_set_15QSGPlainTexture19m_mipmaps_generated', value,
+    )
+
+  @m_retain_image.SET
+  def _setM_retain_image(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGPlainTexture::m_retain_image'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_retain_image', value, int)
+    #  writes the data member uint QSGPlainTexture::m_retain_image
+    self.uglySide.call('ritual_set_15QSGPlainTexture14m_retain_image', value)
+
+  @m_mipmap_warned.SET
+  def _setM_mipmap_warned(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGPlainTexture::m_mipmap_warned'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mipmap_warned', value, int)
+    #  writes the data member uint QSGPlainTexture::m_mipmap_warned
+    self.uglySide.call(
+        'ritual_set_15QSGPlainTexture15m_mipmap_warned', value,
+    )
 
   @overload(bool)
   def setOwnsTexture(self, owns: bool) -> None:
@@ -616,3 +897,16 @@ class QSGPlainTexture(QSGTexture):
     self.uglySide.call(
         ritual, self._addressOf(rhi), self._addressOf(resourceUpdates),
     )
+
+
+#  Qt's 'QList<QSGPlainTexture *>': the list of QSGPlainTexture, which
+#  'QList[QSGPlainTexture]' gives. It is made here, so that there is one as
+#  soon as there can be a QSGPlainTexture.
+QList.createKind(
+    QSGPlainTexture, 'address',
+    make='ritual_list_make_QSGPlainTexture_ptr',
+    add='ritual_list_add_QSGPlainTexture_ptr',
+    size='ritual_list_size_QSGPlainTexture_ptr',
+    at='ritual_list_at_QSGPlainTexture_ptr',
+    drop='ritual_list_drop_QSGPlainTexture_ptr',
+)

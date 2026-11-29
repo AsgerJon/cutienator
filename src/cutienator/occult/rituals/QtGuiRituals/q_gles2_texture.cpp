@@ -412,3 +412,195 @@ QRhiTexture::NativeTexture *ritual_own_ZN13QGles2Texture13nativeTextureEv(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member GLuint QGles2Texture::texture
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_13QGles2Texture7texture(QGles2Texture *self) {
+  return self->texture;
+}
+
+//  writes the data member GLuint QGles2Texture::texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Texture7texture(QGles2Texture *self, GLuint value) {
+  self->texture = value;
+}
+
+//  reads the data member bool QGles2Texture::owns
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QGles2Texture4owns(QGles2Texture *self) {
+  return self->owns;
+}
+
+//  writes the data member bool QGles2Texture::owns
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Texture4owns(QGles2Texture *self, bool value) {
+  self->owns = value;
+}
+
+//  reads the data member GLenum QGles2Texture::target
+extern "C" Q_DECL_EXPORT
+GLenum ritual_get_13QGles2Texture6target(QGles2Texture *self) {
+  return self->target;
+}
+
+//  writes the data member GLenum QGles2Texture::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Texture6target(QGles2Texture *self, GLenum value) {
+  self->target = value;
+}
+
+//  reads the data member GLenum QGles2Texture::glintformat
+extern "C" Q_DECL_EXPORT
+GLenum ritual_get_13QGles2Texture11glintformat(QGles2Texture *self) {
+  return self->glintformat;
+}
+
+//  writes the data member GLenum QGles2Texture::glintformat
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Texture11glintformat(
+    QGles2Texture *self,
+    GLenum value) {
+  self->glintformat = value;
+}
+
+//  reads the data member GLenum QGles2Texture::glsizedintformat
+extern "C" Q_DECL_EXPORT
+GLenum ritual_get_13QGles2Texture16glsizedintformat(QGles2Texture *self) {
+  return self->glsizedintformat;
+}
+
+//  writes the data member GLenum QGles2Texture::glsizedintformat
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Texture16glsizedintformat(
+    QGles2Texture *self,
+    GLenum value) {
+  self->glsizedintformat = value;
+}
+
+//  reads the data member GLenum QGles2Texture::glformat
+extern "C" Q_DECL_EXPORT
+GLenum ritual_get_13QGles2Texture8glformat(QGles2Texture *self) {
+  return self->glformat;
+}
+
+//  writes the data member GLenum QGles2Texture::glformat
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Texture8glformat(QGles2Texture *self, GLenum value) {
+  self->glformat = value;
+}
+
+//  reads the data member GLenum QGles2Texture::gltype
+extern "C" Q_DECL_EXPORT
+GLenum ritual_get_13QGles2Texture6gltype(QGles2Texture *self) {
+  return self->gltype;
+}
+
+//  writes the data member GLenum QGles2Texture::gltype
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Texture6gltype(QGles2Texture *self, GLenum value) {
+  self->gltype = value;
+}
+
+//  reads the data member QGles2SamplerData QGles2Texture::samplerState
+extern "C" Q_DECL_EXPORT
+QGles2SamplerData *ritual_get_13QGles2Texture12samplerState(
+    QGles2Texture *self) {
+  return &self->samplerState;
+}
+
+//  writes the data member QGles2SamplerData QGles2Texture::samplerState
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Texture12samplerState(
+    QGles2Texture *self,
+    const QGles2SamplerData *value) {
+  self->samplerState = *value;
+}
+
+//  reads the data member bool QGles2Texture::specified
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QGles2Texture9specified(QGles2Texture *self) {
+  return self->specified;
+}
+
+//  writes the data member bool QGles2Texture::specified
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Texture9specified(QGles2Texture *self, bool value) {
+  self->specified = value;
+}
+
+//  reads the data member bool QGles2Texture::zeroInitialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QGles2Texture15zeroInitialized(QGles2Texture *self) {
+  return self->zeroInitialized;
+}
+
+//  writes the data member bool QGles2Texture::zeroInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Texture15zeroInitialized(
+    QGles2Texture *self,
+    bool value) {
+  self->zeroInitialized = value;
+}
+
+//  reads the data member int QGles2Texture::mipLevelCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QGles2Texture13mipLevelCount(QGles2Texture *self) {
+  return self->mipLevelCount;
+}
+
+//  writes the data member int QGles2Texture::mipLevelCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Texture13mipLevelCount(
+    QGles2Texture *self,
+    int value) {
+  self->mipLevelCount = value;
+}
+
+//  reads the data member int QGles2Texture::samples
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QGles2Texture7samples(QGles2Texture *self) {
+  return self->samples;
+}
+
+//  writes the data member int QGles2Texture::samples
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Texture7samples(QGles2Texture *self, int value) {
+  self->samples = value;
+}
+
+//  reads the data member UsageState QGles2Texture::usageState
+extern "C" Q_DECL_EXPORT
+QGles2Texture::UsageState *ritual_get_13QGles2Texture10usageState(
+    QGles2Texture *self) {
+  return &self->usageState;
+}
+
+//  writes the data member UsageState QGles2Texture::usageState
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Texture10usageState(
+    QGles2Texture *self,
+    const QGles2Texture::UsageState *value) {
+  self->usageState = *value;
+}
+
+//  reads the data member uint QGles2Texture::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QGles2Texture10generation(QGles2Texture *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QGles2Texture::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGles2Texture10generation(
+    QGles2Texture *self,
+    uint value) {
+  self->generation = value;
+}
+
+#endif  // QT_CONFIG(opengl)

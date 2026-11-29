@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -34,7 +36,9 @@ class QRhiViewport(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QRhiViewport that has a ritual and that Python can
   call so far, 7 names in all: 'setViewport', 'minDepth', 'setMinDepth',
   'maxDepth', 'setMaxDepth', '__eq__', '__ne__'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QRhiViewport that
+  Python can read are attributes, 2 in all: 'm_minDepth', 'm_maxDepth'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,12 +86,35 @@ class QRhiViewport(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiViewport, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_minDepth = Field()
+  m_maxDepth = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_minDepth.GET
+  def _getM_minDepth(self) -> float:
+    """
+    Reads Qt's data member 'float QRhiViewport::m_minDepth'.
+    """
+    #  reads the data member float QRhiViewport::m_minDepth
+    return self.uglySide.call('ritual_get_12QRhiViewport10m_minDepth')
+
+  @m_maxDepth.GET
+  def _getM_maxDepth(self) -> float:
+    """
+    Reads Qt's data member 'float QRhiViewport::m_maxDepth'.
+    """
+    #  reads the data member float QRhiViewport::m_maxDepth
+    return self.uglySide.call('ritual_get_12QRhiViewport10m_maxDepth')
 
   def minDepth(self) -> float:
     """
@@ -110,6 +137,28 @@ class QRhiViewport(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_minDepth.SET
+  def _setM_minDepth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QRhiViewport::m_minDepth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minDepth', value, int, float)
+    #  writes the data member float QRhiViewport::m_minDepth
+    self.uglySide.call('ritual_set_12QRhiViewport10m_minDepth', value)
+
+  @m_maxDepth.SET
+  def _setM_maxDepth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QRhiViewport::m_maxDepth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxDepth', value, int, float)
+    #  writes the data member float QRhiViewport::m_maxDepth
+    self.uglySide.call('ritual_set_12QRhiViewport10m_maxDepth', value)
 
   @overload(float, float, float, float)
   def setViewport(self, x: float, y: float, w: float, h: float) -> None:
@@ -178,6 +227,17 @@ class QRhiViewport(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRhiViewport:
+    """
+    Gives a new QRhiViewport made by Qt's copy constructor: a C++
+    QRhiViewport of its own, which Python owns, holding what this one holds.
+    """
+    return QRhiViewport(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiViewport:
+    """As '__copy__': C++ copies a QRhiViewport whole."""
+    return QRhiViewport(self)
 
   @overload(THIS)
   def __eq__(self, b: QRhiViewport) -> bool:
@@ -300,6 +360,26 @@ class QRhiViewport(CuteMixin, metaclass=MetaCute):
     #      minDepth, float maxDepth)
     self._noteCreation(QRhiViewport, lambda: Rituals.call(
         'ritual_ZN12QRhiViewportC1Effffff', x, y, w, h, minDepth, maxDepth,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiViewport) -> None:
+    """
+    Notes what was given, for Qt's 'QRhiViewport::QRhiViewport(const
+    QRhiViewport &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhiviewport.html#QRhiViewport
+
+    Parameters
+    ----------
+
+    other : QRhiViewport
+      Passed on as a value: Qt reads the C++ QRhiViewport, which stays
+      Python's own.
+    """
+    #  QRhiViewport::QRhiViewport(const QRhiViewport &other)
+    self._noteCreation(QRhiViewport, lambda: Rituals.call(
+        'ritual_ZN12QRhiViewportC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

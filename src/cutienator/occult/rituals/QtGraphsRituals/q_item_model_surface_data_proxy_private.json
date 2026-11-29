@@ -19,6 +19,138 @@
     ],
     "ritual_take_QItemModelSurfaceDataProxyPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate18m_itemModelHandler": [
+      "address", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate18m_itemModelHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate9m_rowRole": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate9m_rowRole": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate12m_columnRole": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate12m_columnRole": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate10m_xPosRole": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate10m_xPosRole": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate10m_yPosRole": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate10m_yPosRole": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate10m_zPosRole": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate10m_zPosRole": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate15m_rowCategories": [
+      "address", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate15m_rowCategories": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate18m_columnCategories": [
+      "address", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate18m_columnCategories": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate20m_useModelCategories": [
+      "bool", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate20m_useModelCategories": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate19m_autoRowCategories": [
+      "bool", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate19m_autoRowCategories": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate22m_autoColumnCategories": [
+      "bool", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate22m_autoColumnCategories": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate16m_rowRolePattern": [
+      "address", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate16m_rowRolePattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate19m_columnRolePattern": [
+      "address", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate19m_columnRolePattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate17m_xPosRolePattern": [
+      "address", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate17m_xPosRolePattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate17m_yPosRolePattern": [
+      "address", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate17m_yPosRolePattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate17m_zPosRolePattern": [
+      "address", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate17m_zPosRolePattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate16m_rowRoleReplace": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate16m_rowRoleReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate19m_columnRoleReplace": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate19m_columnRoleReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate17m_xPosRoleReplace": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate17m_xPosRoleReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate17m_yPosRoleReplace": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate17m_yPosRoleReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate17m_zPosRoleReplace": [
+      "text", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate17m_zPosRoleReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QItemModelSurfaceDataProxyPrivate20m_multiMatchBehavior": [
+      "int", "address"
+    ],
+    "ritual_set_33QItemModelSurfaceDataProxyPrivate20m_multiMatchBehavior": [
+      "nothing", "address", "int"
     ]
   }
 }

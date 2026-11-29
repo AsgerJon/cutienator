@@ -326,3 +326,21 @@ void ritual_callback_ZN11QAudioInput21setDisconnectFunctionESt8functionIFvvEE(
     function(context);
   });
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPlatformAudioInput * QAudioInput::d
+extern "C" Q_DECL_EXPORT
+QPlatformAudioInput *ritual_get_11QAudioInput1d(QAudioInput *self) {
+  return self->d;
+}
+
+//  writes the data member QPlatformAudioInput * QAudioInput::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QAudioInput1d(
+    QAudioInput *self,
+    QPlatformAudioInput *value) {
+  self->d = value;
+}

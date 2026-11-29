@@ -57,3 +57,41 @@ bool ritual_ZNK24QQmlTypeLoaderLockedData23isCurrentJsEngineThreadEv(
     const QQmlTypeLoaderLockedData *self) {
   return self->isCurrentJsEngineThread();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QV4::ExecutionEngine *
+//      QQmlTypeLoaderLockedData::m_engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_24QQmlTypeLoaderLockedData8m_engine(
+    QQmlTypeLoaderLockedData *self) {
+  return self->m_engine;
+}
+
+//  writes the data member QV4::ExecutionEngine *
+//      QQmlTypeLoaderLockedData::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlTypeLoaderLockedData8m_engine(
+    QQmlTypeLoaderLockedData *self,
+    QV4::ExecutionEngine *value) {
+  self->m_engine = value;
+}
+
+//  reads the data member QQmlTypeLoaderThread *
+//      QQmlTypeLoaderLockedData::m_thread
+extern "C" Q_DECL_EXPORT
+QQmlTypeLoaderThread *ritual_get_24QQmlTypeLoaderLockedData8m_thread(
+    QQmlTypeLoaderLockedData *self) {
+  return self->m_thread;
+}
+
+//  writes the data member QQmlTypeLoaderThread *
+//      QQmlTypeLoaderLockedData::m_thread
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlTypeLoaderLockedData8m_thread(
+    QQmlTypeLoaderLockedData *self,
+    QQmlTypeLoaderThread *value) {
+  self->m_thread = value;
+}

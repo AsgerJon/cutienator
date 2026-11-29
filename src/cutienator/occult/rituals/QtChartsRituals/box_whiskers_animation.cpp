@@ -468,3 +468,58 @@ void ritual_own_ZN20BoxWhiskersAnimation18updateCurrentValueERK8QVariant(
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_boxplot_chart)
+
+//  reads the data member BoxWhiskers * BoxWhiskersAnimation::m_box
+extern "C" Q_DECL_EXPORT
+BoxWhiskers *ritual_get_20BoxWhiskersAnimation5m_box(
+    BoxWhiskersAnimation *self) {
+  return self->m_box;
+}
+
+//  writes the data member BoxWhiskers * BoxWhiskersAnimation::m_box
+extern "C" Q_DECL_EXPORT
+void ritual_set_20BoxWhiskersAnimation5m_box(
+    BoxWhiskersAnimation *self,
+    BoxWhiskers *value) {
+  self->m_box = value;
+}
+
+//  reads the data member bool BoxWhiskersAnimation::m_changeAnimation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20BoxWhiskersAnimation17m_changeAnimation(
+    BoxWhiskersAnimation *self) {
+  return self->m_changeAnimation;
+}
+
+//  writes the data member bool BoxWhiskersAnimation::m_changeAnimation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20BoxWhiskersAnimation17m_changeAnimation(
+    BoxWhiskersAnimation *self,
+    bool value) {
+  self->m_changeAnimation = value;
+}
+
+//  reads the data member BoxPlotAnimation *
+//      BoxWhiskersAnimation::m_boxPlotAnimation
+extern "C" Q_DECL_EXPORT
+BoxPlotAnimation *ritual_get_20BoxWhiskersAnimation18m_boxPlotAnimation(
+    BoxWhiskersAnimation *self) {
+  return self->m_boxPlotAnimation;
+}
+
+//  writes the data member BoxPlotAnimation *
+//      BoxWhiskersAnimation::m_boxPlotAnimation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20BoxWhiskersAnimation18m_boxPlotAnimation(
+    BoxWhiskersAnimation *self,
+    BoxPlotAnimation *value) {
+  self->m_boxPlotAnimation = value;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

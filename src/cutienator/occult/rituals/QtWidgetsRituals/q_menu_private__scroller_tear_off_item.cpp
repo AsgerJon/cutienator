@@ -203,3 +203,45 @@ void ritual_own_ZN12QMenuPrivate19ScrollerTearOffItem10paintEventEP11QPaintEvent
 
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(menu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(menu)
+#if QT_CONFIG(menu)
+
+//  reads the data member QMenuPrivate *
+//      QMenuPrivate::ScrollerTearOffItem::menuPrivate
+extern "C" Q_DECL_EXPORT
+QMenuPrivate *ritual_get_12QMenuPrivate19ScrollerTearOffItem11menuPrivate(
+    QMenuPrivate::ScrollerTearOffItem *self) {
+  return self->menuPrivate;
+}
+
+//  writes the data member QMenuPrivate *
+//      QMenuPrivate::ScrollerTearOffItem::menuPrivate
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate19ScrollerTearOffItem11menuPrivate(
+    QMenuPrivate::ScrollerTearOffItem *self,
+    QMenuPrivate *value) {
+  self->menuPrivate = value;
+}
+
+//  reads the data member Type QMenuPrivate::ScrollerTearOffItem::scrollType
+extern "C" Q_DECL_EXPORT
+QMenuPrivate::ScrollerTearOffItem::Type ritual_get_12QMenuPrivate19ScrollerTearOffItem10scrollType(
+    QMenuPrivate::ScrollerTearOffItem *self) {
+  return self->scrollType;
+}
+
+//  writes the data member Type QMenuPrivate::ScrollerTearOffItem::scrollType
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate19ScrollerTearOffItem10scrollType(
+    QMenuPrivate::ScrollerTearOffItem *self,
+    QMenuPrivate::ScrollerTearOffItem::Type value) {
+  self->scrollType = value;
+}
+
+#endif  // QT_CONFIG(menu)
+#endif  // QT_CONFIG(menu)

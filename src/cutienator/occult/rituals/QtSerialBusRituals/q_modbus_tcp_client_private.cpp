@@ -171,3 +171,75 @@ QIODevice *ritual_own_ZNK23QModbusTcpClientPrivate6deviceEv(
     const QModbusTcpClientPrivate *self) {
   return self->QModbusTcpClientPrivate::device();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  QModbusTcpClientPrivate::QModbusTcpClientPrivate()
+extern "C" Q_DECL_EXPORT
+QModbusTcpClientPrivate *ritual_ZN23QModbusTcpClientPrivateC1Ev() {
+  return new QModbusTcpClientPrivate();
+}
+
+//  reads the data member QTcpSocket * QModbusTcpClientPrivate::m_socket
+extern "C" Q_DECL_EXPORT
+QTcpSocket *ritual_get_23QModbusTcpClientPrivate8m_socket(
+    QModbusTcpClientPrivate *self) {
+  return self->m_socket;
+}
+
+//  writes the data member QTcpSocket * QModbusTcpClientPrivate::m_socket
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QModbusTcpClientPrivate8m_socket(
+    QModbusTcpClientPrivate *self,
+    QTcpSocket *value) {
+  self->m_socket = value;
+}
+
+//  reads the data member QByteArray QModbusTcpClientPrivate::responseBuffer
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_23QModbusTcpClientPrivate14responseBuffer(
+    QModbusTcpClientPrivate *self) {
+  return &self->responseBuffer;
+}
+
+//  writes the data member QByteArray QModbusTcpClientPrivate::responseBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QModbusTcpClientPrivate14responseBuffer(
+    QModbusTcpClientPrivate *self,
+    const QByteArray *value) {
+  self->responseBuffer = *value;
+}
+
+//  reads the data member int QModbusTcpClientPrivate::mbpaHeaderSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QModbusTcpClientPrivate14mbpaHeaderSize(
+    QModbusTcpClientPrivate *self) {
+  return self->mbpaHeaderSize;
+}
+
+//  writes the data member int QModbusTcpClientPrivate::mbpaHeaderSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QModbusTcpClientPrivate14mbpaHeaderSize(
+    QModbusTcpClientPrivate *self,
+    int value) {
+  self->mbpaHeaderSize = value;
+}
+
+//  reads the data member quint16 QModbusTcpClientPrivate::m_transactionId
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_23QModbusTcpClientPrivate15m_transactionId(
+    QModbusTcpClientPrivate *self) {
+  return self->m_transactionId;
+}
+
+//  writes the data member quint16 QModbusTcpClientPrivate::m_transactionId
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QModbusTcpClientPrivate15m_transactionId(
+    QModbusTcpClientPrivate *self,
+    quint16 value) {
+  self->m_transactionId = value;
+}

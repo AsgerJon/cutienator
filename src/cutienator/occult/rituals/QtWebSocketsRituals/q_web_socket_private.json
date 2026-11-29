@@ -83,6 +83,122 @@
     ],
     "ritual_ZN17QWebSocketPrivate10writeFrameERK10QByteArray": [
       "long long", "address", "address"
+    ],
+    "ritual_get_17QWebSocketPrivate9m_pSocket": ["address", "address"],
+    "ritual_set_17QWebSocketPrivate9m_pSocket": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QWebSocketPrivate13m_errorString": ["text", "address"],
+    "ritual_set_17QWebSocketPrivate13m_errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QWebSocketPrivate9m_version": ["int", "address"],
+    "ritual_set_17QWebSocketPrivate9m_version": ["nothing", "address", "int"],
+    "ritual_get_17QWebSocketPrivate10m_resource": ["address", "address"],
+    "ritual_set_17QWebSocketPrivate10m_resource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QWebSocketPrivate14m_resourceName": ["text", "address"],
+    "ritual_set_17QWebSocketPrivate14m_resourceName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QWebSocketPrivate9m_request": ["address", "address"],
+    "ritual_set_17QWebSocketPrivate9m_request": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QWebSocketPrivate9m_options": ["address", "address"],
+    "ritual_set_17QWebSocketPrivate9m_options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QWebSocketPrivate8m_origin": ["text", "address"],
+    "ritual_set_17QWebSocketPrivate8m_origin": ["nothing", "address", "text"],
+    "ritual_get_17QWebSocketPrivate10m_protocol": ["text", "address"],
+    "ritual_set_17QWebSocketPrivate10m_protocol": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QWebSocketPrivate11m_extension": ["text", "address"],
+    "ritual_set_17QWebSocketPrivate11m_extension": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QWebSocketPrivate13m_socketState": ["int", "address"],
+    "ritual_set_17QWebSocketPrivate13m_socketState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QWebSocketPrivate11m_pauseMode": ["int", "address"],
+    "ritual_set_17QWebSocketPrivate11m_pauseMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QWebSocketPrivate16m_readBufferSize": [
+      "long long", "address"
+    ],
+    "ritual_set_17QWebSocketPrivate16m_readBufferSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QWebSocketPrivate15m_authenticator": ["address", "address"],
+    "ritual_set_17QWebSocketPrivate15m_authenticator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QWebSocketPrivate30m_bytesToSkipBeforeNewResponse": [
+      "long long", "address"
+    ],
+    "ritual_set_17QWebSocketPrivate30m_bytesToSkipBeforeNewResponse": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QWebSocketPrivate5m_key": ["address", "address"],
+    "ritual_set_17QWebSocketPrivate5m_key": ["nothing", "address", "address"],
+    "ritual_get_17QWebSocketPrivate10m_mustMask": ["bool", "address"],
+    "ritual_set_17QWebSocketPrivate10m_mustMask": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QWebSocketPrivate24m_isClosingHandshakeSent": [
+      "bool", "address"
+    ],
+    "ritual_set_17QWebSocketPrivate24m_isClosingHandshakeSent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QWebSocketPrivate28m_isClosingHandshakeReceived": [
+      "bool", "address"
+    ],
+    "ritual_set_17QWebSocketPrivate28m_isClosingHandshakeReceived": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QWebSocketPrivate28m_needsResendWithCredentials": [
+      "bool", "address"
+    ],
+    "ritual_set_17QWebSocketPrivate28m_needsResendWithCredentials": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QWebSocketPrivate16m_needsReconnect": ["bool", "address"],
+    "ritual_set_17QWebSocketPrivate16m_needsReconnect": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QWebSocketPrivate11m_closeCode": ["int", "address"],
+    "ritual_set_17QWebSocketPrivate11m_closeCode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QWebSocketPrivate13m_closeReason": ["text", "address"],
+    "ritual_set_17QWebSocketPrivate13m_closeReason": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QWebSocketPrivate11m_pingTimer": ["address", "address"],
+    "ritual_set_17QWebSocketPrivate11m_pingTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QWebSocketPrivate15m_dataProcessor": ["address", "address"],
+    "ritual_set_17QWebSocketPrivate15m_dataProcessor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QWebSocketPrivate16m_pMaskGenerator": [
+      "address", "address"
+    ],
+    "ritual_set_17QWebSocketPrivate16m_pMaskGenerator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QWebSocketPrivate19m_outgoingFrameSize": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_17QWebSocketPrivate19m_outgoingFrameSize": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

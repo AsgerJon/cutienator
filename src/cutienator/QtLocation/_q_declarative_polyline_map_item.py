@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -70,7 +72,9 @@ class QDeclarativePolylineMapItem(QDeclarativeGeoMapItemBase):
   'geoShape', 'setGeoShape', 'line', 'pathChanged',
   'updateAfterLinePropertiesChanged', 'afterViewportChanged',
   'geometryChange', 'setPathFromGeoList', 'updatePolish'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativePolylineMapItem that Python can read are attributes, 2 in all:
+  'm_geopath', 'm_updatingGeometry'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -182,12 +186,46 @@ class QDeclarativePolylineMapItem(QDeclarativeGeoMapItemBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativePolylineMapItem, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_geopath = Field()
+  m_updatingGeometry = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_geopath.GET
+  def _getM_geopath(self) -> QGeoPath:
+    """
+    Reads Qt's data member 'QGeoPath QDeclarativePolylineMapItem::m_geopath'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativePolylineMapItem. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QGeoPath QDeclarativePolylineMapItem::m_geopath
+    address = self.uglySide.call(
+        'ritual_get_27QDeclarativePolylineMapItem9m_geopath',
+    )
+    from ..QtPositioning import QGeoPath
+    return QGeoPath._cuteInside(address, self)
+
+  @m_updatingGeometry.GET
+  def _getM_updatingGeometry(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDeclarativePolylineMapItem::m_updatingGeometry'.
+    """
+    #  reads the data member bool
+    #      QDeclarativePolylineMapItem::m_updatingGeometry
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativePolylineMapItem18m_updatingGeometry',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -321,6 +359,38 @@ class QDeclarativePolylineMapItem(QDeclarativeGeoMapItemBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_geopath.SET
+  def _setM_geopath(self, value: QGeoPath) -> None:
+    """
+    Writes Qt's data member 'QGeoPath
+    QDeclarativePolylineMapItem::m_geopath'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoPath
+    if not isinstance(value, QGeoPath):
+      raise TypeException('m_geopath', value, QGeoPath)
+    #  writes the data member QGeoPath QDeclarativePolylineMapItem::m_geopath
+    self.uglySide.call(
+        'ritual_set_27QDeclarativePolylineMapItem9m_geopath',
+        self._valueOf(value),
+    )
+
+  @m_updatingGeometry.SET
+  def _setM_updatingGeometry(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDeclarativePolylineMapItem::m_updatingGeometry'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_updatingGeometry', value, bool)
+    #  writes the data member bool
+    #      QDeclarativePolylineMapItem::m_updatingGeometry
+    self.uglySide.call(
+        'ritual_set_27QDeclarativePolylineMapItem18m_updatingGeometry',
+        value,
+    )
 
   @overload(QDeclarativeGeoMap, QGeoMap)
   @overload(QDeclarativeGeoMap, NoneType)

@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,9 +44,8 @@ class ClipPlane(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::Render::ClipPlane that has a ritual and
-  that Python can call so far, 1 name in all: 'updateProperties'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  that Python can call so far, 1 name in all: 'updateProperties'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -128,9 +129,60 @@ class ClipPlane(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ClipPlane:
+    """
+    Gives a new Qt3DRender::Render::ClipPlane made by Qt's copy constructor:
+    a C++ Qt3DRender::Render::ClipPlane of its own, which Python owns,
+    holding what this one holds.
+    """
+    return ClipPlane(self)
+
+  def __deepcopy__(self, memo: dict) -> ClipPlane:
+    """As '__copy__': C++ copies a Qt3DRender::Render::ClipPlane whole."""
+    return ClipPlane(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::ClipPlane::ClipPlane()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-clipplane.html#ClipPlane
+    """
+    #  Qt3DRender::Render::ClipPlane::ClipPlane()
+    self._noteCreation(ClipPlane, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render9ClipPlaneC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ClipPlane) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::ClipPlane::ClipPlane(const
+    Qt3DRender::Render::ClipPlane &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-clipplane.html#ClipPlane
+
+    Parameters
+    ----------
+
+    other : ClipPlane
+      Passed on as a value: Qt reads the C++ Qt3DRender::Render::ClipPlane,
+      which stays Python's own.
+    """
+    #  Qt3DRender::Render::ClipPlane::ClipPlane(const
+    #      Qt3DRender::Render::ClipPlane &other)
+    self._noteCreation(ClipPlane, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render9ClipPlaneC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

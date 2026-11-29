@@ -17,10 +17,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
+from . import QQmlDirParser
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -49,11 +52,13 @@ class QQmlTypeLoaderQmldirContent(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlTypeLoaderQmldirContent that has a ritual and
-  that Python can call so far, 13 names in all: 'setContent', 'setError',
+  that Python can call so far, 16 names in all: 'setContent', 'setError',
   'hasContent', 'hasError', 'errors', 'hasTypeNamespace', 'typeNamespace',
-  'qmldirLocation', 'preferredPath', 'linkTarget', 'hasRedirection',
-  'designerSupported', 'hasTypeInfo'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'scripts', 'plugins', 'imports', 'qmldirLocation', 'preferredPath',
+  'linkTarget', 'hasRedirection', 'designerSupported', 'hasTypeInfo'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlTypeLoaderQmldirContent that Python can read are attributes, 3 in all:
+  'm_parser', 'm_location', 'm_hasContent'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,12 +68,6 @@ class QQmlTypeLoaderQmldirContent(CuteMixin, metaclass=MetaCute):
     &a0)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QQmlDirComponents QQmlTypeLoaderQmldirContent::components() const':
     gives a type Python has no way to take yet.
-  - Qt's 'QQmlDirScripts QQmlTypeLoaderQmldirContent::scripts() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'QQmlDirPlugins QQmlTypeLoaderQmldirContent::plugins() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'QQmlDirImports QQmlTypeLoaderQmldirContent::imports() const': gives
-    a type Python has no way to take yet.
   - Qt's 'QQmlTypeLoaderQmldirContent::~QQmlTypeLoaderQmldirContent()': the
     destructor: Python removes its C++ QQmlTypeLoaderQmldirContent by it, and
     has no other use for it.
@@ -86,8 +85,8 @@ class QQmlTypeLoaderQmldirContent(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlTypeLoaderQmldirContent back gives a copy the
     ritual made for Python, in a new cute QQmlTypeLoaderQmldirContent.
   - Each name of Qt's QQmlTypeLoaderQmldirContent that has no cute function
-    yet, 'components', 'imports', 'plugins', 'scripts', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, 'components', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,12 +111,55 @@ class QQmlTypeLoaderQmldirContent(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTypeLoaderQmldirContent, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_parser = Field()
+  m_location = Field()
+  m_hasContent = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parser.GET
+  def _getM_parser(self) -> QQmlDirParser:
+    """
+    Reads Qt's data member 'QQmlDirParser
+    QQmlTypeLoaderQmldirContent::m_parser' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlTypeLoaderQmldirContent. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlDirParser
+    #      QQmlTypeLoaderQmldirContent::m_parser
+    address = self.uglySide.call(
+        'ritual_get_27QQmlTypeLoaderQmldirContent8m_parser',
+    )
+    return QQmlDirParser._cuteInside(address, self)
+
+  @m_location.GET
+  def _getM_location(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlTypeLoaderQmldirContent::m_location'.
+    """
+    #  reads the data member QString QQmlTypeLoaderQmldirContent::m_location
+    return self.uglySide.call(
+        'ritual_get_27QQmlTypeLoaderQmldirContent10m_location',
+    )
+
+  @m_hasContent.GET
+  def _getM_hasContent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlTypeLoaderQmldirContent::m_hasContent'.
+    """
+    #  reads the data member bool QQmlTypeLoaderQmldirContent::m_hasContent
+    return self.uglySide.call(
+        'ritual_get_27QQmlTypeLoaderQmldirContent12m_hasContent',
+    )
 
   def hasContent(self) -> bool:
     """
@@ -205,6 +247,63 @@ class QQmlTypeLoaderQmldirContent(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK27QQmlTypeLoaderQmldirContent13typeNamespaceEv',
     )
+
+  def scripts(self) -> QList[QQmlDirParser.Script]:
+    """
+    Calls Qt's 'QQmlDirScripts QQmlTypeLoaderQmldirContent::scripts() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltypeloaderqmldircontent.html#scripts
+
+    Returns
+    -------
+
+    QList[QQmlDirParser.Script]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QQmlDirScripts QQmlTypeLoaderQmldirContent::scripts() const
+    address = self.uglySide.call(
+        'ritual_ZNK27QQmlTypeLoaderQmldirContent7scriptsEv',
+    )
+    return QList[QQmlDirParser.Script]._cuteOwning(address)
+
+  def plugins(self) -> QList[QQmlDirParser.Plugin]:
+    """
+    Calls Qt's 'QQmlDirPlugins QQmlTypeLoaderQmldirContent::plugins() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltypeloaderqmldircontent.html#plugins
+
+    Returns
+    -------
+
+    QList[QQmlDirParser.Plugin]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QQmlDirPlugins QQmlTypeLoaderQmldirContent::plugins() const
+    address = self.uglySide.call(
+        'ritual_ZNK27QQmlTypeLoaderQmldirContent7pluginsEv',
+    )
+    return QList[QQmlDirParser.Plugin]._cuteOwning(address)
+
+  def imports(self) -> QList[QQmlDirParser.Import]:
+    """
+    Calls Qt's 'QQmlDirImports QQmlTypeLoaderQmldirContent::imports() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltypeloaderqmldircontent.html#imports
+
+    Returns
+    -------
+
+    QList[QQmlDirParser.Import]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QQmlDirImports QQmlTypeLoaderQmldirContent::imports() const
+    address = self.uglySide.call(
+        'ritual_ZNK27QQmlTypeLoaderQmldirContent7importsEv',
+    )
+    return QList[QQmlDirParser.Import]._cuteOwning(address)
 
   def qmldirLocation(self) -> str:
     """
@@ -300,6 +399,49 @@ class QQmlTypeLoaderQmldirContent(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_parser.SET
+  def _setM_parser(self, value: QQmlDirParser) -> None:
+    """
+    Writes Qt's data member 'QQmlDirParser
+    QQmlTypeLoaderQmldirContent::m_parser'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlDirParser):
+      raise TypeException('m_parser', value, QQmlDirParser)
+    #  writes the data member QQmlDirParser
+    #      QQmlTypeLoaderQmldirContent::m_parser
+    self.uglySide.call(
+        'ritual_set_27QQmlTypeLoaderQmldirContent8m_parser',
+        self._valueOf(value),
+    )
+
+  @m_location.SET
+  def _setM_location(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlTypeLoaderQmldirContent::m_location'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_location', value, str)
+    #  writes the data member QString QQmlTypeLoaderQmldirContent::m_location
+    self.uglySide.call(
+        'ritual_set_27QQmlTypeLoaderQmldirContent10m_location', value,
+    )
+
+  @m_hasContent.SET
+  def _setM_hasContent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlTypeLoaderQmldirContent::m_hasContent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasContent', value, bool)
+    #  writes the data member bool QQmlTypeLoaderQmldirContent::m_hasContent
+    self.uglySide.call(
+        'ritual_set_27QQmlTypeLoaderQmldirContent12m_hasContent', value,
+    )
+
   @overload(str, str)
   def setContent(self, location: str, content: str) -> None:
     """
@@ -354,6 +496,18 @@ class QQmlTypeLoaderQmldirContent(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlTypeLoaderQmldirContent:
+    """
+    Gives a new QQmlTypeLoaderQmldirContent made by Qt's copy constructor: a
+    C++ QQmlTypeLoaderQmldirContent of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQmlTypeLoaderQmldirContent(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlTypeLoaderQmldirContent:
+    """As '__copy__': C++ copies a QQmlTypeLoaderQmldirContent whole."""
+    return QQmlTypeLoaderQmldirContent(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,37 +580,4 @@ class QQmlTypeLoaderQmldirContent(CuteMixin, metaclass=MetaCute):
     raise NotImplementedError(
         "'QQmlTypeLoaderQmldirContent.components' has no cute function yet. "
         "Qt's 'QQmlDirComponents QQmlTypeLoaderQmldirContent::components() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def imports(*__, **_) -> Never:
-    """
-    Qt's 'QQmlDirImports QQmlTypeLoaderQmldirContent::imports() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeLoaderQmldirContent.imports' has no cute function yet. "
-        "Qt's 'QQmlDirImports QQmlTypeLoaderQmldirContent::imports() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def plugins(*__, **_) -> Never:
-    """
-    Qt's 'QQmlDirPlugins QQmlTypeLoaderQmldirContent::plugins() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeLoaderQmldirContent.plugins' has no cute function yet. "
-        "Qt's 'QQmlDirPlugins QQmlTypeLoaderQmldirContent::plugins() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def scripts(*__, **_) -> Never:
-    """
-    Qt's 'QQmlDirScripts QQmlTypeLoaderQmldirContent::scripts() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlTypeLoaderQmldirContent.scripts' has no cute function yet. "
-        "Qt's 'QQmlDirScripts QQmlTypeLoaderQmldirContent::scripts() "
         "const': gives a type Python has no way to take yet.")

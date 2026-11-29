@@ -13,3 +13,98 @@ void ritual_ZN27QQuick3DParticleDataCurrentD1Ev(
     QQuick3DParticleDataCurrent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  QQuick3DParticleDataCurrent::QQuick3DParticleDataCurrent()
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleDataCurrent *ritual_ZN27QQuick3DParticleDataCurrentC1Ev() {
+  return new QQuick3DParticleDataCurrent();
+}
+
+//  QQuick3DParticleDataCurrent::QQuick3DParticleDataCurrent(const
+//      QQuick3DParticleDataCurrent &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleDataCurrent *ritual_ZN27QQuick3DParticleDataCurrentC1ERKS_(
+    const QQuick3DParticleDataCurrent *other) {
+  return new QQuick3DParticleDataCurrent(*other);
+}
+
+//  reads the data member QVector3D QQuick3DParticleDataCurrent::position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_27QQuick3DParticleDataCurrent8position(
+    QQuick3DParticleDataCurrent *self) {
+  return &self->position;
+}
+
+//  writes the data member QVector3D QQuick3DParticleDataCurrent::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DParticleDataCurrent8position(
+    QQuick3DParticleDataCurrent *self,
+    const QVector3D *value) {
+  self->position = *value;
+}
+
+//  reads the data member QVector3D QQuick3DParticleDataCurrent::velocity
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_27QQuick3DParticleDataCurrent8velocity(
+    QQuick3DParticleDataCurrent *self) {
+  return &self->velocity;
+}
+
+//  writes the data member QVector3D QQuick3DParticleDataCurrent::velocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DParticleDataCurrent8velocity(
+    QQuick3DParticleDataCurrent *self,
+    const QVector3D *value) {
+  self->velocity = *value;
+}
+
+//  reads the data member QVector3D QQuick3DParticleDataCurrent::rotation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_27QQuick3DParticleDataCurrent8rotation(
+    QQuick3DParticleDataCurrent *self) {
+  return &self->rotation;
+}
+
+//  writes the data member QVector3D QQuick3DParticleDataCurrent::rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DParticleDataCurrent8rotation(
+    QQuick3DParticleDataCurrent *self,
+    const QVector3D *value) {
+  self->rotation = *value;
+}
+
+//  reads the data member QVector3D QQuick3DParticleDataCurrent::scale
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_27QQuick3DParticleDataCurrent5scale(
+    QQuick3DParticleDataCurrent *self) {
+  return &self->scale;
+}
+
+//  writes the data member QVector3D QQuick3DParticleDataCurrent::scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DParticleDataCurrent5scale(
+    QQuick3DParticleDataCurrent *self,
+    const QVector3D *value) {
+  self->scale = *value;
+}
+
+//  reads the data member Color4ub QQuick3DParticleDataCurrent::color
+extern "C" Q_DECL_EXPORT
+Color4ub *ritual_get_27QQuick3DParticleDataCurrent5color(
+    QQuick3DParticleDataCurrent *self) {
+  return &self->color;
+}
+
+//  writes the data member Color4ub QQuick3DParticleDataCurrent::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuick3DParticleDataCurrent5color(
+    QQuick3DParticleDataCurrent *self,
+    const Color4ub *value) {
+  self->color = *value;
+}

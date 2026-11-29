@@ -386,3 +386,58 @@ void ritual_ZN24QQuickPositionerAttached17isLastItemChangedEv(
 
 #endif  // QT_CONFIG(quick_positioners)
 #endif  // QT_CONFIG(quick_positioners)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_positioners)
+#if QT_CONFIG(quick_positioners)
+
+//  reads the data member int QQuickPositionerAttached::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickPositionerAttached7m_index(
+    QQuickPositionerAttached *self) {
+  return self->m_index;
+}
+
+//  writes the data member int QQuickPositionerAttached::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPositionerAttached7m_index(
+    QQuickPositionerAttached *self,
+    int value) {
+  self->m_index = value;
+}
+
+//  reads the data member bool QQuickPositionerAttached::m_isFirstItem
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickPositionerAttached13m_isFirstItem(
+    QQuickPositionerAttached *self) {
+  return self->m_isFirstItem;
+}
+
+//  writes the data member bool QQuickPositionerAttached::m_isFirstItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPositionerAttached13m_isFirstItem(
+    QQuickPositionerAttached *self,
+    bool value) {
+  self->m_isFirstItem = value;
+}
+
+//  reads the data member bool QQuickPositionerAttached::m_isLastItem
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickPositionerAttached12m_isLastItem(
+    QQuickPositionerAttached *self) {
+  return self->m_isLastItem;
+}
+
+//  writes the data member bool QQuickPositionerAttached::m_isLastItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPositionerAttached12m_isLastItem(
+    QQuickPositionerAttached *self,
+    bool value) {
+  self->m_isLastItem = value;
+}
+
+#endif  // QT_CONFIG(quick_positioners)
+#endif  // QT_CONFIG(quick_positioners)

@@ -350,3 +350,27 @@ void ritual_own_ZN21QMouseEventTransition12onTransitionEP6QEvent(
 }
 
 #endif  // QT_CONFIG(qeventtransition)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qeventtransition)
+#include <QtCore/QBindable>
+#include <QtCore/Qt>
+
+//  a QBindable<Qt::MouseButton> a ritual of QMouseEventTransition gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QMouseEventTransition__QBindable_Qt_MouseButton(
+    QBindable<Qt::MouseButton> *self) {
+  delete self;
+}
+
+//  a QBindable<Qt::KeyboardModifiers> a ritual of QMouseEventTransition gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QMouseEventTransition__QBindable_Qt_KeyboardModifiers(
+    QBindable<Qt::KeyboardModifiers> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qeventtransition)

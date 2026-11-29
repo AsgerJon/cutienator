@@ -15,11 +15,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class DeleteConnectionsCommand(qdesigner_internal.CECommand):
@@ -37,17 +47,10 @@ class DeleteConnectionsCommand(qdesigner_internal.CECommand):
 
   Every function of Qt's qdesigner_internal::DeleteConnectionsCommand that
   has a ritual and that Python can call so far, 2 names in all: 'redo',
-  'undo'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's
-    'qdesigner_internal::DeleteConnectionsCommand::DeleteConnectionsCommand(
-    ConnectionEdit *edit, const ConnectionList &con_list)': names
-    'qdesigner_internal::CETypes::ConnectionList', which has no cute class
-    yet.
+  'undo'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's qdesigner_internal::DeleteConnectionsCommand that Python
+  can read are attributes, 1 in all: 'm_con_list'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -61,9 +64,6 @@ class DeleteConnectionsCommand(qdesigner_internal.CECommand):
     is as in C++.
   - Python never removes the C++
     qdesigner_internal::DeleteConnectionsCommand.
-  - Each name of Qt's qdesigner_internal::DeleteConnectionsCommand that has
-    no cute function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -83,6 +83,13 @@ class DeleteConnectionsCommand(qdesigner_internal.CECommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::DeleteConnectionsCommand,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_con_list = Field()
 
   #  Virtual Variables
 
@@ -90,9 +97,49 @@ class DeleteConnectionsCommand(qdesigner_internal.CECommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_con_list.GET
+  def _getM_con_list(self) -> QList[qdesigner_internal.Connection]:
+    """
+    Reads Qt's data member 'qdesigner_internal::CETypes::ConnectionList
+    qdesigner_internal::DeleteConnectionsCommand::m_con_list' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::DeleteConnectionsCommand. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member ConnectionList
+    #      qdesigner_internal::DeleteConnectionsCommand::m_con_list
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal24DeleteConnectionsCommand10m_con_l'
+        'ist',
+    )
+    return QList[qdesigner_internal.Connection]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_con_list.SET
+  def _setM_con_list(
+      self,
+      value: QList[qdesigner_internal.Connection],
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::CETypes::ConnectionList
+    qdesigner_internal::DeleteConnectionsCommand::m_con_list'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[qdesigner_internal.Connection](value)
+    if not isinstance(value, QList[qdesigner_internal.Connection]):
+      raise TypeException(
+          'm_con_list', value, QList[qdesigner_internal.Connection])
+    #  writes the data member ConnectionList
+    #      qdesigner_internal::DeleteConnectionsCommand::m_con_list
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal24DeleteConnectionsCommand10m_con_l'
+        'ist',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,22 +153,45 @@ class DeleteConnectionsCommand(qdesigner_internal.CECommand):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(
+      WAIT['qdesigner_internal.ConnectionEdit'],
+      QList[WAIT['qdesigner_internal.Connection']],
+  )
+  @overload(NoneType, QList[WAIT['qdesigner_internal.Connection']])
+  def __init__(
+      self,
+      edit: Optional[qdesigner_internal.ConnectionEdit],
+      con_list: QList[qdesigner_internal.Connection],
+  ) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'qdesigner_internal::DeleteConnectionsCommand::DeleteConnectionsCommand(
-    ConnectionEdit *edit, const ConnectionList &con_list)': names
-    'qdesigner_internal::CETypes::ConnectionList', which has no cute class
-    yet.
+    ConnectionEdit *edit, const ConnectionList &con_list)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-deleteconnectionscommand.html
+
+    Parameters
+    ----------
+
+    edit : Optional[qdesigner_internal.ConnectionEdit]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    con_list : QList[qdesigner_internal.Connection]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    raise NotImplementedError(
-        "'qdesigner_internal.DeleteConnectionsCommand.__init__' has no cute "
-        "function yet. Qt's "
-        "'qdesigner_internal::DeleteConnectionsCommand::DeleteConnectionsCom"
-        "mand(ConnectionEdit *edit, const ConnectionList &con_list)': names "
-        "'qdesigner_internal::CETypes::ConnectionList', which has no cute "
-        "class yet.")
+    #  qdesigner_internal::DeleteConnectionsCommand::
+    #      DeleteConnectionsCommand(ConnectionEdit *edit, const
+    #      ConnectionList &con_list)
+    self._noteCreation(DeleteConnectionsCommand, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal24DeleteConnectionsCommandC1EPNS_14Co'
+        'nnectionEditERK5QListIPNS_10ConnectionEE',
+        self._addressOf(edit), self._valueOf(con_list),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

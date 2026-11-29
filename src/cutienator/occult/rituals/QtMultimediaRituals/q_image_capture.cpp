@@ -506,3 +506,59 @@ void ritual_drop_QImageCapture__QList_QImageCapture_FileFormat(
     QList<QImageCapture::FileFormat> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QImageCapturePrivate * QImageCapture::d_ptr
+extern "C" Q_DECL_EXPORT
+QImageCapturePrivate *ritual_get_13QImageCapture5d_ptr(QImageCapture *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QImageCapturePrivate * QImageCapture::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QImageCapture5d_ptr(
+    QImageCapture *self,
+    QImageCapturePrivate *value) {
+  self->d_ptr = value;
+}
+
+//  QList<QImageCapture::FileFormat>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QImageCapture::FileFormat> *ritual_list_make_QImageCapture__FileFormat() {
+  return new QList<QImageCapture::FileFormat>();
+}
+
+//  void QList<QImageCapture::FileFormat>::append(const
+//      QImageCapture::FileFormat &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QImageCapture__FileFormat(
+    QList<QImageCapture::FileFormat> *self,
+    QImageCapture::FileFormat element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QImageCapture::FileFormat>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QImageCapture__FileFormat(
+    const QList<QImageCapture::FileFormat> *self) {
+  return self->size();
+}
+
+//  const QImageCapture::FileFormat
+//      &QList<QImageCapture::FileFormat>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QImageCapture::FileFormat ritual_list_at_QImageCapture__FileFormat(
+    const QList<QImageCapture::FileFormat> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QImageCapture::FileFormat>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QImageCapture__FileFormat(
+    QList<QImageCapture::FileFormat> *self) {
+  delete self;
+}

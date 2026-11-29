@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QQuick3DParticleAbstractShape
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,7 +58,11 @@ class QQuick3DParticleModelShape(QQuick3DParticleAbstractShape):
   'delegate', 'setFill', 'setDelegate', 'getPosition', 'getSurfaceNormal',
   'fillChanged', 'delegateChanged', 'randomPositionModel', 'createModel',
   'clearModelVertexPositions', 'calculateModelVertexPositions'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DParticleModelShape that Python can read are attributes, 9 in all:
+  'm_delegate', 'm_model', 'm_vertexPositions', 'm_modelTriangleAreasSum',
+  'm_modelTriangleAreas', 'm_modelTriangleCenter', 'm_cachedNormal',
+  'm_cachedIndex', 'm_fill'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -162,12 +168,150 @@ class QQuick3DParticleModelShape(QQuick3DParticleAbstractShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleModelShape, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_delegate = Field()
+  m_model = Field()
+  m_vertexPositions = Field()
+  m_modelTriangleAreasSum = Field()
+  m_modelTriangleAreas = Field()
+  m_modelTriangleCenter = Field()
+  m_cachedNormal = Field()
+  m_cachedIndex = Field()
+  m_fill = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_delegate.GET
+  def _getM_delegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQuick3DParticleModelShape::m_delegate'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQuick3DParticleModelShape::m_delegate
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DParticleModelShape10m_delegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[QQuick3DModel]:
+    """
+    Reads Qt's data member 'QQuick3DModel *
+    QQuick3DParticleModelShape::m_model'.
+    """
+    #  reads the data member QQuick3DModel *
+    #      QQuick3DParticleModelShape::m_model
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DParticleModelShape7m_model',
+    )
+    from ..QtQuick3D import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @m_vertexPositions.GET
+  def _getM_vertexPositions(self) -> QList[QVector3D]:
+    """
+    Reads Qt's data member 'QVector<QVector3D>
+    QQuick3DParticleModelShape::m_vertexPositions' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleModelShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QVector3D>
+    #      QQuick3DParticleModelShape::m_vertexPositions
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DParticleModelShape17m_vertexPositions',
+    )
+    from ..QtGui import QVector3D
+    return QList[QVector3D]._cuteInside(address, self)
+
+  @m_modelTriangleAreasSum.GET
+  def _getM_modelTriangleAreasSum(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleModelShape::m_modelTriangleAreasSum'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleModelShape::m_modelTriangleAreasSum
+    return self.uglySide.call(
+        'ritual_get_26QQuick3DParticleModelShape23m_modelTriangleAreasSum',
+    )
+
+  @m_modelTriangleAreas.GET
+  def _getM_modelTriangleAreas(self) -> QList['float']:
+    """
+    Reads Qt's data member 'QVector<float>
+    QQuick3DParticleModelShape::m_modelTriangleAreas' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleModelShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<float>
+    #      QQuick3DParticleModelShape::m_modelTriangleAreas
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DParticleModelShape20m_modelTriangleAreas',
+    )
+    return QList['float']._cuteInside(address, self)
+
+  @m_modelTriangleCenter.GET
+  def _getM_modelTriangleCenter(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleModelShape::m_modelTriangleCenter' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DParticleModelShape. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleModelShape::m_modelTriangleCenter
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DParticleModelShape21m_modelTriangleCenter',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_cachedNormal.GET
+  def _getM_cachedNormal(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleModelShape::m_cachedNormal' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleModelShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleModelShape::m_cachedNormal
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DParticleModelShape14m_cachedNormal',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_cachedIndex.GET
+  def _getM_cachedIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleModelShape::m_cachedIndex'.
+    """
+    #  reads the data member int QQuick3DParticleModelShape::m_cachedIndex
+    return self.uglySide.call(
+        'ritual_get_26QQuick3DParticleModelShape13m_cachedIndex',
+    )
+
+  @m_fill.GET
+  def _getM_fill(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleModelShape::m_fill'.
+    """
+    #  reads the data member bool QQuick3DParticleModelShape::m_fill
+    return self.uglySide.call(
+        'ritual_get_26QQuick3DParticleModelShape6m_fill',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -227,6 +371,153 @@ class QQuick3DParticleModelShape(QQuick3DParticleAbstractShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_delegate.SET
+  def _setM_delegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQuick3DParticleModelShape::m_delegate'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('m_delegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQuick3DParticleModelShape::m_delegate
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleModelShape10m_delegate',
+        self._addressOf(value),
+    )
+
+  @m_model.SET
+  def _setM_model(self, value: QQuick3DModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DModel *
+    QQuick3DParticleModelShape::m_model'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DModel
+    if not isinstance(value, (QQuick3DModel, NoneType)):
+      raise TypeException('m_model', value, QQuick3DModel, NoneType)
+    #  writes the data member QQuick3DModel *
+    #      QQuick3DParticleModelShape::m_model
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleModelShape7m_model',
+        self._addressOf(value),
+    )
+
+  @m_vertexPositions.SET
+  def _setM_vertexPositions(self, value: QList[QVector3D]) -> None:
+    """
+    Writes Qt's data member 'QVector<QVector3D>
+    QQuick3DParticleModelShape::m_vertexPositions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector3D](value)
+    if not isinstance(value, QList[QVector3D]):
+      raise TypeException('m_vertexPositions', value, QList[QVector3D])
+    #  writes the data member QVector<QVector3D>
+    #      QQuick3DParticleModelShape::m_vertexPositions
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleModelShape17m_vertexPositions',
+        self._valueOf(value),
+    )
+
+  @m_modelTriangleAreasSum.SET
+  def _setM_modelTriangleAreasSum(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleModelShape::m_modelTriangleAreasSum'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_modelTriangleAreasSum', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleModelShape::m_modelTriangleAreasSum
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleModelShape23m_modelTriangleAreasSum',
+        value,
+    )
+
+  @m_modelTriangleAreas.SET
+  def _setM_modelTriangleAreas(self, value: QList['float']) -> None:
+    """
+    Writes Qt's data member 'QVector<float>
+    QQuick3DParticleModelShape::m_modelTriangleAreas'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['float'](value)
+    if not isinstance(value, QList['float']):
+      raise TypeException('m_modelTriangleAreas', value, QList['float'])
+    #  writes the data member QVector<float>
+    #      QQuick3DParticleModelShape::m_modelTriangleAreas
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleModelShape20m_modelTriangleAreas',
+        self._valueOf(value),
+    )
+
+  @m_modelTriangleCenter.SET
+  def _setM_modelTriangleCenter(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleModelShape::m_modelTriangleCenter'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_modelTriangleCenter', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleModelShape::m_modelTriangleCenter
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleModelShape21m_modelTriangleCenter',
+        self._valueOf(value),
+    )
+
+  @m_cachedNormal.SET
+  def _setM_cachedNormal(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleModelShape::m_cachedNormal'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_cachedNormal', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleModelShape::m_cachedNormal
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleModelShape14m_cachedNormal',
+        self._valueOf(value),
+    )
+
+  @m_cachedIndex.SET
+  def _setM_cachedIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleModelShape::m_cachedIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cachedIndex', value, int)
+    #  writes the data member int QQuick3DParticleModelShape::m_cachedIndex
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleModelShape13m_cachedIndex', value,
+    )
+
+  @m_fill.SET
+  def _setM_fill(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleModelShape::m_fill'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_fill', value, bool)
+    #  writes the data member bool QQuick3DParticleModelShape::m_fill
+    self.uglySide.call(
+        'ritual_set_26QQuick3DParticleModelShape6m_fill', value,
+    )
 
   @overload(bool)
   def setFill(self, fill: bool) -> None:

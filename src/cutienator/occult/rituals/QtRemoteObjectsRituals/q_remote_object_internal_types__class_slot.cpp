@@ -13,3 +13,113 @@ void ritual_ZN26QRemoteObjectInternalTypes9ClassSlotD1Ev(
     QRemoteObjectInternalTypes::ClassSlot *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qlist.h>
+
+//  QRemoteObjectInternalTypes::ClassSlot::ClassSlot()
+extern "C" Q_DECL_EXPORT
+QRemoteObjectInternalTypes::ClassSlot *ritual_ZN26QRemoteObjectInternalTypes9ClassSlotC1Ev() {
+  return new QRemoteObjectInternalTypes::ClassSlot();
+}
+
+//  QRemoteObjectInternalTypes::ClassSlot::ClassSlot(const
+//      QRemoteObjectInternalTypes::ClassSlot &other)
+extern "C" Q_DECL_EXPORT
+QRemoteObjectInternalTypes::ClassSlot *ritual_ZN26QRemoteObjectInternalTypes9ClassSlotC1ERKS0_(
+    const QRemoteObjectInternalTypes::ClassSlot *other) {
+  return new QRemoteObjectInternalTypes::ClassSlot(*other);
+}
+
+//  reads the data member QByteArray
+//      QRemoteObjectInternalTypes::ClassSlot::signature
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_26QRemoteObjectInternalTypes9ClassSlot9signature(
+    QRemoteObjectInternalTypes::ClassSlot *self) {
+  return &self->signature;
+}
+
+//  writes the data member QByteArray
+//      QRemoteObjectInternalTypes::ClassSlot::signature
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes9ClassSlot9signature(
+    QRemoteObjectInternalTypes::ClassSlot *self,
+    const QByteArray *value) {
+  self->signature = *value;
+}
+
+//  reads the data member QByteArray
+//      QRemoteObjectInternalTypes::ClassSlot::returnType
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_26QRemoteObjectInternalTypes9ClassSlot10returnType(
+    QRemoteObjectInternalTypes::ClassSlot *self) {
+  return &self->returnType;
+}
+
+//  writes the data member QByteArray
+//      QRemoteObjectInternalTypes::ClassSlot::returnType
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes9ClassSlot10returnType(
+    QRemoteObjectInternalTypes::ClassSlot *self,
+    const QByteArray *value) {
+  self->returnType = *value;
+}
+
+//  reads the data member QByteArrayList
+//      QRemoteObjectInternalTypes::ClassSlot::parameterNames
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_26QRemoteObjectInternalTypes9ClassSlot14parameterNames(
+    QRemoteObjectInternalTypes::ClassSlot *self) {
+  return &self->parameterNames;
+}
+
+//  writes the data member QByteArrayList
+//      QRemoteObjectInternalTypes::ClassSlot::parameterNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes9ClassSlot14parameterNames(
+    QRemoteObjectInternalTypes::ClassSlot *self,
+    const QList<QByteArray> *value) {
+  self->parameterNames = *value;
+}
+
+//  QList<QRemoteObjectInternalTypes::ClassSlot>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRemoteObjectInternalTypes::ClassSlot> *ritual_list_make_QRemoteObjectInternalTypes__ClassSlot() {
+  return new QList<QRemoteObjectInternalTypes::ClassSlot>();
+}
+
+//  void QList<QRemoteObjectInternalTypes::ClassSlot>::append(const
+//      QRemoteObjectInternalTypes::ClassSlot &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRemoteObjectInternalTypes__ClassSlot(
+    QList<QRemoteObjectInternalTypes::ClassSlot> *self,
+    const QRemoteObjectInternalTypes::ClassSlot *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QRemoteObjectInternalTypes::ClassSlot>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRemoteObjectInternalTypes__ClassSlot(
+    const QList<QRemoteObjectInternalTypes::ClassSlot> *self) {
+  return self->size();
+}
+
+//  const QRemoteObjectInternalTypes::ClassSlot
+//      &QList<QRemoteObjectInternalTypes::ClassSlot>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QRemoteObjectInternalTypes::ClassSlot *ritual_list_at_QRemoteObjectInternalTypes__ClassSlot(
+    const QList<QRemoteObjectInternalTypes::ClassSlot> *self,
+    long long index) {
+  return new QRemoteObjectInternalTypes::ClassSlot(self->at(index));
+}
+
+//  QList<QRemoteObjectInternalTypes::ClassSlot>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRemoteObjectInternalTypes__ClassSlot(
+    QList<QRemoteObjectInternalTypes::ClassSlot> *self) {
+  delete self;
+}

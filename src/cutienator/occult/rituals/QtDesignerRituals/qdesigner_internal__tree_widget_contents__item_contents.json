@@ -22,6 +22,36 @@
     ],
     "ritual_ZN18qdesigner_internal18TreeWidgetContents12ItemContentsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal18TreeWidgetContents12ItemContentsC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal18TreeWidgetContents12ItemContents11m_itemFlags": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal18TreeWidgetContents12ItemContents11m_itemFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal18TreeWidgetContents12ItemContents10m_children": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal18TreeWidgetContents12ItemContents10m_children": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_qdesigner_internal__TreeWidgetContents__ItemContents": [
+      "address"
+    ],
+    "ritual_list_add_qdesigner_internal__TreeWidgetContents__ItemContents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_qdesigner_internal__TreeWidgetContents__ItemContents": [
+      "long long", "address"
+    ],
+    "ritual_list_at_qdesigner_internal__TreeWidgetContents__ItemContents": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_qdesigner_internal__TreeWidgetContents__ItemContents": [
+      "nothing", "address"
     ]
   }
 }

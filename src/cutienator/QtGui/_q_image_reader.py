@@ -67,6 +67,8 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QImageReader::~QImageReader()': the destructor: Python never
     removes a C++ QImageReader.
+  - Qt's 'reads the data member QImageReaderPrivate * QImageReader::d': gives
+    'QImageReaderPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

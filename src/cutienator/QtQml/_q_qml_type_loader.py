@@ -14,13 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
-from . import QQmlAbstractUrlInterceptor, QQmlImports, QQmlMetaType, QV4
+from . import QQmlAbstractUrlInterceptor, QQmlDirParser, QQmlImports
+from . import QQmlMetaType, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -192,7 +196,9 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     Every function of Qt's QQmlTypeLoader::Blob that has a ritual and that
     Python can call so far, 3 names in all: 'imports', 'setCachedUnitStatus',
     'stringAt'. None can be made from Python: one comes out of a function of
-    another class that gives one back.
+    another class that gives one back. The data members of Qt's
+    QQmlTypeLoader::Blob that Python can read are attributes, 1 in all:
+    'm_cachedUnitStatus'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -251,8 +257,8 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     - Qt's 'bool QQmlTypeLoader::Blob::loadDependentImports(const
       QList<QQmlDirParser::Import> &imports, const QString &qualifier,
       QTypeRevision version, quint8 precedence, QQmlImports::ImportFlags
-      flags, QList<QQmlError> *errors)': names
-      'QList<QQmlDirParser::Import>', which has no cute class yet.
+      flags, QList<QQmlError> *errors)': names 'QList<QQmlError>', which has
+      no cute class yet.
 
     What has no ritual
     ------------------
@@ -297,7 +303,10 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
       -----------
 
       No function of Qt's QQmlTypeLoader::Blob::PendingImport yet. It can be
-      made from Python, in 1 way; see '__init__'.
+      made from Python, in 2 ways; see '__init__'. The data members of Qt's
+      QQmlTypeLoader::Blob::PendingImport that Python can read are
+      attributes, 8 in all: 'uri', 'qualifier', 'type', 'location', 'flags',
+      'precedence', 'priority', 'version'; see the section 'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -349,6 +358,20 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's QQmlTypeLoader::Blob::PendingImport, each
+      #  read and written by rituals of its own. A member that is a value of
+      #  a class is read in place: what reading it gives stands for the
+      #  member itself, so a change made through it changes this object, as
+      #  in C++. One that cannot be changed has no function writing it, and
+      #  writing it is refused.
+      uri = Field()
+      qualifier = Field()
+      type = Field()
+      location = Field()
+      flags = Field()
+      precedence = Field()
+      priority = Field()
+      version = Field()
 
       #  Virtual Variables
 
@@ -356,9 +379,243 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      @uri.GET
+      def _getUri(self) -> str:
+        """
+        Reads Qt's data member 'QString
+        QQmlTypeLoader::Blob::PendingImport::uri'.
+        """
+        #  reads the data member QString
+        #      QQmlTypeLoader::Blob::PendingImport::uri
+        return self.uglySide.call(
+            'ritual_get_14QQmlTypeLoader4Blob13PendingImport3uri',
+        )
+
+      @qualifier.GET
+      def _getQualifier(self) -> str:
+        """
+        Reads Qt's data member 'QString
+        QQmlTypeLoader::Blob::PendingImport::qualifier'.
+        """
+        #  reads the data member QString
+        #      QQmlTypeLoader::Blob::PendingImport::qualifier
+        return self.uglySide.call(
+            'ritual_get_14QQmlTypeLoader4Blob13PendingImport9qualifier',
+        )
+
+      @type.GET
+      def _getType(self) -> QV4.CompiledData.Import.ImportType:
+        """
+        Reads Qt's data member 'QV4::CompiledData::Import::ImportType
+        QQmlTypeLoader::Blob::PendingImport::type'.
+        """
+        #  reads the data member QV4::CompiledData::Import::ImportType
+        #      QQmlTypeLoader::Blob::PendingImport::type
+        return QV4.CompiledData.Import.ImportType(self.uglySide.call(
+            'ritual_get_14QQmlTypeLoader4Blob13PendingImport4type',
+        ))
+
+      @location.GET
+      def _getLocation(self) -> QV4.CompiledData.Location:
+        """
+        Reads Qt's data member 'QV4::CompiledData::Location
+        QQmlTypeLoader::Blob::PendingImport::location' in place: what it
+        gives stands for the member itself, and a change made through it
+        changes this QQmlTypeLoader::Blob::PendingImport. It keeps this
+        object alive while it is held.
+        """
+        #  reads the data member QV4::CompiledData::Location
+        #      QQmlTypeLoader::Blob::PendingImport::location
+        address = self.uglySide.call(
+            'ritual_get_14QQmlTypeLoader4Blob13PendingImport8location',
+        )
+        return QV4.CompiledData.Location._cuteInside(address, self)
+
+      @flags.GET
+      def _getFlags(self) -> QQmlImports.ImportFlags:
+        """
+        Reads Qt's data member 'QQmlImports::ImportFlags
+        QQmlTypeLoader::Blob::PendingImport::flags'.
+        """
+        #  reads the data member QQmlImports::ImportFlags
+        #      QQmlTypeLoader::Blob::PendingImport::flags
+        return QQmlImports.ImportFlags(self.uglySide.call(
+            'ritual_get_14QQmlTypeLoader4Blob13PendingImport5flags',
+        ))
+
+      @precedence.GET
+      def _getPrecedence(self) -> int:
+        """
+        Reads Qt's data member 'quint8
+        QQmlTypeLoader::Blob::PendingImport::precedence'.
+        """
+        #  reads the data member quint8
+        #      QQmlTypeLoader::Blob::PendingImport::precedence
+        return self.uglySide.call(
+            'ritual_get_14QQmlTypeLoader4Blob13PendingImport10precedence',
+        )
+
+      @priority.GET
+      def _getPriority(self) -> int:
+        """
+        Reads Qt's data member 'int
+        QQmlTypeLoader::Blob::PendingImport::priority'.
+        """
+        #  reads the data member int
+        #      QQmlTypeLoader::Blob::PendingImport::priority
+        return self.uglySide.call(
+            'ritual_get_14QQmlTypeLoader4Blob13PendingImport8priority',
+        )
+
+      @version.GET
+      def _getVersion(self) -> QTypeRevision:
+        """
+        Reads Qt's data member 'QTypeRevision
+        QQmlTypeLoader::Blob::PendingImport::version' in place: what it gives
+        stands for the member itself, and a change made through it changes
+        this QQmlTypeLoader::Blob::PendingImport. It keeps this object alive
+        while it is held.
+        """
+        #  reads the data member QTypeRevision
+        #      QQmlTypeLoader::Blob::PendingImport::version
+        address = self.uglySide.call(
+            'ritual_get_14QQmlTypeLoader4Blob13PendingImport7version',
+        )
+        from ..QtCore import QTypeRevision
+        return QTypeRevision._cuteInside(address, self)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @uri.SET
+      def _setUri(self, value: str) -> None:
+        """
+        Writes Qt's data member 'QString
+        QQmlTypeLoader::Blob::PendingImport::uri'. Anything but what the
+        member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, str):
+          raise TypeException('uri', value, str)
+        #  writes the data member QString
+        #      QQmlTypeLoader::Blob::PendingImport::uri
+        self.uglySide.call(
+            'ritual_set_14QQmlTypeLoader4Blob13PendingImport3uri', value,
+        )
+
+      @qualifier.SET
+      def _setQualifier(self, value: str) -> None:
+        """
+        Writes Qt's data member 'QString
+        QQmlTypeLoader::Blob::PendingImport::qualifier'. Anything but what
+        the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, str):
+          raise TypeException('qualifier', value, str)
+        #  writes the data member QString
+        #      QQmlTypeLoader::Blob::PendingImport::qualifier
+        self.uglySide.call(
+            'ritual_set_14QQmlTypeLoader4Blob13PendingImport9qualifier',
+            value,
+        )
+
+      @type.SET
+      def _setType(self, value: QV4.CompiledData.Import.ImportType) -> None:
+        """
+        Writes Qt's data member 'QV4::CompiledData::Import::ImportType
+        QQmlTypeLoader::Blob::PendingImport::type'. Anything but what the
+        member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, QV4.CompiledData.Import.ImportType):
+          raise TypeException(
+              'type', value, QV4.CompiledData.Import.ImportType)
+        #  writes the data member QV4::CompiledData::Import::ImportType
+        #      QQmlTypeLoader::Blob::PendingImport::type
+        self.uglySide.call(
+            'ritual_set_14QQmlTypeLoader4Blob13PendingImport4type',
+            value.value,
+        )
+
+      @location.SET
+      def _setLocation(self, value: QV4.CompiledData.Location) -> None:
+        """
+        Writes Qt's data member 'QV4::CompiledData::Location
+        QQmlTypeLoader::Blob::PendingImport::location'. Anything but what the
+        member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, QV4.CompiledData.Location):
+          raise TypeException('location', value, QV4.CompiledData.Location)
+        #  writes the data member QV4::CompiledData::Location
+        #      QQmlTypeLoader::Blob::PendingImport::location
+        self.uglySide.call(
+            'ritual_set_14QQmlTypeLoader4Blob13PendingImport8location',
+            self._valueOf(value),
+        )
+
+      @flags.SET
+      def _setFlags(self, value: QQmlImports.ImportFlags) -> None:
+        """
+        Writes Qt's data member 'QQmlImports::ImportFlags
+        QQmlTypeLoader::Blob::PendingImport::flags'. Anything but what the
+        member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, QQmlImports.ImportFlags):
+          raise TypeException('flags', value, QQmlImports.ImportFlags)
+        #  writes the data member QQmlImports::ImportFlags
+        #      QQmlTypeLoader::Blob::PendingImport::flags
+        self.uglySide.call(
+            'ritual_set_14QQmlTypeLoader4Blob13PendingImport5flags',
+            value.value,
+        )
+
+      @precedence.SET
+      def _setPrecedence(self, value: int) -> None:
+        """
+        Writes Qt's data member 'quint8
+        QQmlTypeLoader::Blob::PendingImport::precedence'. Anything but what
+        the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('precedence', value, int)
+        #  writes the data member quint8
+        #      QQmlTypeLoader::Blob::PendingImport::precedence
+        self.uglySide.call(
+            'ritual_set_14QQmlTypeLoader4Blob13PendingImport10precedence',
+            value,
+        )
+
+      @priority.SET
+      def _setPriority(self, value: int) -> None:
+        """
+        Writes Qt's data member 'int
+        QQmlTypeLoader::Blob::PendingImport::priority'. Anything but what the
+        member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('priority', value, int)
+        #  writes the data member int
+        #      QQmlTypeLoader::Blob::PendingImport::priority
+        self.uglySide.call(
+            'ritual_set_14QQmlTypeLoader4Blob13PendingImport8priority',
+            value,
+        )
+
+      @version.SET
+      def _setVersion(self, value: QTypeRevision) -> None:
+        """
+        Writes Qt's data member 'QTypeRevision
+        QQmlTypeLoader::Blob::PendingImport::version'. Anything but what the
+        member holds is refused with 'TypeException'.
+        """
+        from ..QtCore import QTypeRevision
+        if not isinstance(value, QTypeRevision):
+          raise TypeException('version', value, QTypeRevision)
+        #  writes the data member QTypeRevision
+        #      QQmlTypeLoader::Blob::PendingImport::version
+        self.uglySide.call(
+            'ritual_set_14QQmlTypeLoader4Blob13PendingImport7version',
+            self._valueOf(value),
+        )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,6 +624,18 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      def __copy__(self) -> PendingImport:
+        """
+        Gives a new QQmlTypeLoader::Blob::PendingImport made by Qt's copy
+        constructor: a C++ QQmlTypeLoader::Blob::PendingImport of its own,
+        which Python owns, holding what this one holds.
+        """
+        return QQmlTypeLoader.Blob.PendingImport(self)
+
+      def __deepcopy__(self, memo: dict) -> PendingImport:
+        """As '__copy__': C++ copies a QQmlTypeLoader::Blob::PendingImport whole."""
+        return QQmlTypeLoader.Blob.PendingImport(self)
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -386,6 +655,32 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
         self._noteCreation(
             QQmlTypeLoader.Blob.PendingImport, lambda: Rituals.call(
                 'ritual_ZN14QQmlTypeLoader4Blob13PendingImportC1Ev',
+            ))
+
+      @overload(THIS)
+      def __init__(self, other: QQmlTypeLoader.Blob.PendingImport) -> None:
+        """
+        Notes what was given, for Qt's
+        'QQmlTypeLoader::Blob::PendingImport::PendingImport(const
+        QQmlTypeLoader::Blob::PendingImport &other)', which is called at the
+        first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qqmltypeloader-blob-pendingimport.html
+
+        Parameters
+        ----------
+
+        other : QQmlTypeLoader.Blob.PendingImport
+          Passed on as a value: Qt reads the C++
+          QQmlTypeLoader::Blob::PendingImport, which stays Python's own.
+        """
+        #  QQmlTypeLoader::Blob::PendingImport::PendingImport(const
+        #      QQmlTypeLoader::Blob::PendingImport &other)
+        self._noteCreation(
+            QQmlTypeLoader.Blob.PendingImport, lambda: Rituals.call(
+                'ritual_ZN14QQmlTypeLoader4Blob13PendingImportC1ERKS1_',
+                self._valueOf(other),
             ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -462,12 +757,30 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlTypeLoader::Blob, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    m_cachedUnitStatus = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_cachedUnitStatus.GET
+    def _getM_cachedUnitStatus(self) -> QQmlMetaType.CachedUnitLookupError:
+      """
+      Reads Qt's data member 'QQmlMetaType::CachedUnitLookupError
+      QQmlTypeLoader::Blob::m_cachedUnitStatus'.
+      """
+      #  reads the data member QQmlMetaType::CachedUnitLookupError
+      #      QQmlTypeLoader::Blob::m_cachedUnitStatus
+      return QQmlMetaType.CachedUnitLookupError(self.uglySide.call(
+          'ritual_get_14QQmlTypeLoader4Blob18m_cachedUnitStatus',
+      ))
 
     def imports(self) -> Optional[QQmlImports]:
       """
@@ -517,6 +830,26 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_cachedUnitStatus.SET
+    def _setM_cachedUnitStatus(
+        self,
+        value: QQmlMetaType.CachedUnitLookupError,
+    ) -> None:
+      """
+      Writes Qt's data member 'QQmlMetaType::CachedUnitLookupError
+      QQmlTypeLoader::Blob::m_cachedUnitStatus'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQmlMetaType.CachedUnitLookupError):
+        raise TypeException(
+            'm_cachedUnitStatus', value, QQmlMetaType.CachedUnitLookupError)
+      #  writes the data member QQmlMetaType::CachedUnitLookupError
+      #      QQmlTypeLoader::Blob::m_cachedUnitStatus
+      self.uglySide.call(
+          'ritual_set_14QQmlTypeLoader4Blob18m_cachedUnitStatus',
+          value.value,
+      )
 
     @overload(QQmlMetaType.CachedUnitLookupError)
     def setCachedUnitStatus(
@@ -712,8 +1045,8 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
       Qt's 'bool QQmlTypeLoader::Blob::loadDependentImports(const
       QList<QQmlDirParser::Import> &imports, const QString &qualifier,
       QTypeRevision version, quint8 precedence, QQmlImports::ImportFlags
-      flags, QList<QQmlError> *errors)': names
-      'QList<QQmlDirParser::Import>', which has no cute class yet.
+      flags, QList<QQmlError> *errors)': names 'QList<QQmlError>', which has
+      no cute class yet.
       """
       raise NotImplementedError(
           "'QQmlTypeLoader.Blob.loadDependentImports' has no cute function "
@@ -721,8 +1054,7 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
           "QList<QQmlDirParser::Import> &imports, const QString &qualifier, "
           "QTypeRevision version, quint8 precedence, "
           "QQmlImports::ImportFlags flags, QList<QQmlError> *errors)': "
-          "names 'QList<QQmlDirParser::Import>', which has no cute class "
-          "yet.")
+          "names 'QList<QQmlError>', which has no cute class yet.")
 
     @staticmethod
     def loadImportDependencies(*__, **_) -> Never:

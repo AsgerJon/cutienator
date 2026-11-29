@@ -189,3 +189,35 @@ bool ritual_own_ZNK11QSvgFeBlend19requiresSourceAlphaEv(
     const QSvgFeBlend *self) {
   return self->QSvgFeBlend::requiresSourceAlpha();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QSvgFeBlend::m_input2
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QSvgFeBlend8m_input2(QSvgFeBlend *self) {
+  return new QString(self->m_input2);
+}
+
+//  writes the data member QString QSvgFeBlend::m_input2
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgFeBlend8m_input2(
+    QSvgFeBlend *self,
+    const QString *value) {
+  self->m_input2 = *value;
+}
+
+//  reads the data member Mode QSvgFeBlend::m_mode
+extern "C" Q_DECL_EXPORT
+QSvgFeBlend::Mode ritual_get_11QSvgFeBlend6m_mode(QSvgFeBlend *self) {
+  return self->m_mode;
+}
+
+//  writes the data member Mode QSvgFeBlend::m_mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgFeBlend6m_mode(
+    QSvgFeBlend *self,
+    QSvgFeBlend::Mode value) {
+  self->m_mode = value;
+}

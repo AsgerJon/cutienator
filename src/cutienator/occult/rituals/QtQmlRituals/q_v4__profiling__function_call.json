@@ -29,6 +29,31 @@
     ],
     "ritual_ZNK3QV49Profiling12FunctionCall10propertiesEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_get_3QV49Profiling12FunctionCall10m_function": [
+      "address", "address"
+    ],
+    "ritual_set_3QV49Profiling12FunctionCall10m_function": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV49Profiling12FunctionCall7m_start": [
+      "long long", "address"
+    ],
+    "ritual_set_3QV49Profiling12FunctionCall7m_start": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_3QV49Profiling12FunctionCall5m_end": ["long long", "address"],
+    "ritual_set_3QV49Profiling12FunctionCall5m_end": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_list_make_QV4__Profiling__FunctionCall": ["address"],
+    "ritual_list_add_QV4__Profiling__FunctionCall": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QV4__Profiling__FunctionCall": ["long long", "address"],
+    "ritual_list_at_QV4__Profiling__FunctionCall": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QV4__Profiling__FunctionCall": ["nothing", "address"]
   }
 }

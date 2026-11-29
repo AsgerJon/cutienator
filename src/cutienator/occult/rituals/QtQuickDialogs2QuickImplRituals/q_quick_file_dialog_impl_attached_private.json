@@ -16,6 +16,7 @@
     ],
     "ritual_ZNK35QQuickFileDialogImplAttachedPrivate6q_funcEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN35QQuickFileDialogImplAttachedPrivateC1Ev": ["address"]
   }
 }

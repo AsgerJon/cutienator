@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,8 +52,10 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGShaderKeyPropertyBase that has a ritual and that
   Python can call so far, 5 names in all: 'getOffset', 'setOffset', 'getIdx',
-  'internalToString', 'getBoolValue'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'internalToString', 'getBoolValue'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QSSGShaderKeyPropertyBase that
+  Python can read are attributes, 2 in all: 'name', 'offset'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +67,7 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 9 functions Qt declares: 1 a template.
+  1 of the 10 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -132,12 +137,44 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGShaderKeyPropertyBase, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  name = Field()
+  offset = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.GET
+  def _getName(self) -> QByteArrayView:
+    """
+    Reads Qt's data member 'QByteArrayView QSSGShaderKeyPropertyBase::name'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGShaderKeyPropertyBase. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArrayView QSSGShaderKeyPropertyBase::name
+    address = self.uglySide.call(
+        'ritual_get_25QSSGShaderKeyPropertyBase4name',
+    )
+    from ..QtCore import QByteArrayView
+    return QByteArrayView._cuteInside(address, self)
+
+  @offset.GET
+  def _getOffset(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGShaderKeyPropertyBase::offset'.
+    """
+    #  reads the data member quint32 QSSGShaderKeyPropertyBase::offset
+    return self.uglySide.call(
+        'ritual_get_25QSSGShaderKeyPropertyBase6offset',
+    )
 
   def getOffset(self) -> int:
     """
@@ -167,6 +204,33 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.SET
+  def _setName(self, value: QByteArrayView) -> None:
+    """
+    Writes Qt's data member 'QByteArrayView QSSGShaderKeyPropertyBase::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArrayView
+    if not isinstance(value, QByteArrayView):
+      raise TypeException('name', value, QByteArrayView)
+    #  writes the data member QByteArrayView QSSGShaderKeyPropertyBase::name
+    self.uglySide.call(
+        'ritual_set_25QSSGShaderKeyPropertyBase4name', self._valueOf(value),
+    )
+
+  @offset.SET
+  def _setOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGShaderKeyPropertyBase::offset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('offset', value, int)
+    #  writes the data member quint32 QSSGShaderKeyPropertyBase::offset
+    self.uglySide.call(
+        'ritual_set_25QSSGShaderKeyPropertyBase6offset', value,
+    )
+
   @overload(int)
   def setOffset(self, of: int) -> None:
     """
@@ -194,6 +258,18 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGShaderKeyPropertyBase:
+    """
+    Gives a new QSSGShaderKeyPropertyBase made by Qt's copy constructor: a
+    C++ QSSGShaderKeyPropertyBase of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QSSGShaderKeyPropertyBase(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderKeyPropertyBase:
+    """As '__copy__': C++ copies a QSSGShaderKeyPropertyBase whole."""
+    return QSSGShaderKeyPropertyBase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,6 +295,29 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
     #      *inName)
     self._noteCreation(QSSGShaderKeyPropertyBase, lambda: Rituals.call(
         'ritual_ZN25QSSGShaderKeyPropertyBaseC1EPKc', self._bytesOf(inName),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGShaderKeyPropertyBase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGShaderKeyPropertyBase::QSSGShaderKeyPropertyBase(const
+    QSSGShaderKeyPropertyBase &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderkeypropertybase.html
+
+    Parameters
+    ----------
+
+    other : QSSGShaderKeyPropertyBase
+      Passed on as a value: Qt reads the C++ QSSGShaderKeyPropertyBase, which
+      stays Python's own.
+    """
+    #  QSSGShaderKeyPropertyBase::QSSGShaderKeyPropertyBase(const
+    #      QSSGShaderKeyPropertyBase &other)
+    self._noteCreation(QSSGShaderKeyPropertyBase, lambda: Rituals.call(
+        'ritual_ZN25QSSGShaderKeyPropertyBaseC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

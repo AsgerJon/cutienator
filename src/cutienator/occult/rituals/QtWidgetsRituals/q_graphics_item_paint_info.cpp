@@ -48,3 +48,181 @@ void ritual_ZN22QGraphicsItemPaintInfoD1Ev(QGraphicsItemPaintInfo *self) {
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  QGraphicsItemPaintInfo::QGraphicsItemPaintInfo(const
+//      QGraphicsItemPaintInfo &other)
+extern "C" Q_DECL_EXPORT
+QGraphicsItemPaintInfo *ritual_ZN22QGraphicsItemPaintInfoC1ERKS_(
+    const QGraphicsItemPaintInfo *other) {
+  return new QGraphicsItemPaintInfo(*other);
+}
+
+//  reads the data member const QTransform *
+//      QGraphicsItemPaintInfo::viewTransform
+extern "C" Q_DECL_EXPORT
+const QTransform *ritual_get_22QGraphicsItemPaintInfo13viewTransform(
+    QGraphicsItemPaintInfo *self) {
+  return self->viewTransform;
+}
+
+//  writes the data member const QTransform *
+//      QGraphicsItemPaintInfo::viewTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsItemPaintInfo13viewTransform(
+    QGraphicsItemPaintInfo *self,
+    const QTransform *value) {
+  self->viewTransform = value;
+}
+
+//  reads the data member const QTransform *
+//      QGraphicsItemPaintInfo::transformPtr
+extern "C" Q_DECL_EXPORT
+const QTransform *ritual_get_22QGraphicsItemPaintInfo12transformPtr(
+    QGraphicsItemPaintInfo *self) {
+  return self->transformPtr;
+}
+
+//  writes the data member const QTransform *
+//      QGraphicsItemPaintInfo::transformPtr
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsItemPaintInfo12transformPtr(
+    QGraphicsItemPaintInfo *self,
+    const QTransform *value) {
+  self->transformPtr = value;
+}
+
+//  reads the data member const QTransform *
+//      QGraphicsItemPaintInfo::effectTransform
+extern "C" Q_DECL_EXPORT
+const QTransform *ritual_get_22QGraphicsItemPaintInfo15effectTransform(
+    QGraphicsItemPaintInfo *self) {
+  return self->effectTransform;
+}
+
+//  writes the data member const QTransform *
+//      QGraphicsItemPaintInfo::effectTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsItemPaintInfo15effectTransform(
+    QGraphicsItemPaintInfo *self,
+    const QTransform *value) {
+  self->effectTransform = value;
+}
+
+//  reads the data member QRegion * QGraphicsItemPaintInfo::exposedRegion
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_22QGraphicsItemPaintInfo13exposedRegion(
+    QGraphicsItemPaintInfo *self) {
+  return self->exposedRegion;
+}
+
+//  writes the data member QRegion * QGraphicsItemPaintInfo::exposedRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsItemPaintInfo13exposedRegion(
+    QGraphicsItemPaintInfo *self,
+    QRegion *value) {
+  self->exposedRegion = value;
+}
+
+//  reads the data member QWidget * QGraphicsItemPaintInfo::widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_22QGraphicsItemPaintInfo6widget(
+    QGraphicsItemPaintInfo *self) {
+  return self->widget;
+}
+
+//  writes the data member QWidget * QGraphicsItemPaintInfo::widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsItemPaintInfo6widget(
+    QGraphicsItemPaintInfo *self,
+    QWidget *value) {
+  self->widget = value;
+}
+
+//  reads the data member QStyleOptionGraphicsItem *
+//      QGraphicsItemPaintInfo::option
+extern "C" Q_DECL_EXPORT
+QStyleOptionGraphicsItem *ritual_get_22QGraphicsItemPaintInfo6option(
+    QGraphicsItemPaintInfo *self) {
+  return self->option;
+}
+
+//  writes the data member QStyleOptionGraphicsItem *
+//      QGraphicsItemPaintInfo::option
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsItemPaintInfo6option(
+    QGraphicsItemPaintInfo *self,
+    QStyleOptionGraphicsItem *value) {
+  self->option = value;
+}
+
+//  reads the data member QPainter * QGraphicsItemPaintInfo::painter
+extern "C" Q_DECL_EXPORT
+QPainter *ritual_get_22QGraphicsItemPaintInfo7painter(
+    QGraphicsItemPaintInfo *self) {
+  return self->painter;
+}
+
+//  writes the data member QPainter * QGraphicsItemPaintInfo::painter
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsItemPaintInfo7painter(
+    QGraphicsItemPaintInfo *self,
+    QPainter *value) {
+  self->painter = value;
+}
+
+//  reads the data member qreal QGraphicsItemPaintInfo::opacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QGraphicsItemPaintInfo7opacity(
+    QGraphicsItemPaintInfo *self) {
+  return self->opacity;
+}
+
+//  writes the data member qreal QGraphicsItemPaintInfo::opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsItemPaintInfo7opacity(
+    QGraphicsItemPaintInfo *self,
+    qreal value) {
+  self->opacity = value;
+}
+
+//  reads the data member quint32
+//      QGraphicsItemPaintInfo::wasDirtySceneTransform
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QGraphicsItemPaintInfo22wasDirtySceneTransform(
+    QGraphicsItemPaintInfo *self) {
+  return self->wasDirtySceneTransform;
+}
+
+//  writes the data member quint32
+//      QGraphicsItemPaintInfo::wasDirtySceneTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsItemPaintInfo22wasDirtySceneTransform(
+    QGraphicsItemPaintInfo *self,
+    quint32 value) {
+  self->wasDirtySceneTransform = value;
+}
+
+//  reads the data member quint32 QGraphicsItemPaintInfo::drawItem
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QGraphicsItemPaintInfo8drawItem(
+    QGraphicsItemPaintInfo *self) {
+  return self->drawItem;
+}
+
+//  writes the data member quint32 QGraphicsItemPaintInfo::drawItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsItemPaintInfo8drawItem(
+    QGraphicsItemPaintInfo *self,
+    quint32 value) {
+  self->drawItem = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

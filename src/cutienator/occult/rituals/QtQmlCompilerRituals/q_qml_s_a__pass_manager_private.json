@@ -56,6 +56,18 @@
     ],
     "ritual_drop_QQmlSA_PassManagerPrivate__QSet_QQmlSA_PropertyPass": [
       "nothing", "address"
+    ],
+    "ritual_get_6QQmlSA18PassManagerPrivate9m_visitor": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlSA18PassManagerPrivate9m_visitor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlSA18PassManagerPrivate14m_typeResolver": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlSA18PassManagerPrivate14m_typeResolver": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -799,3 +799,28 @@ QPalette *ritual_own_ZNK25QQuickItemDelegatePrivate14defaultPaletteEv(
     const QQuickItemDelegatePrivate *self) {
   return new QPalette(self->QQuickItemDelegatePrivate::defaultPalette());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickItemDelegatePrivate::QQuickItemDelegatePrivate()
+extern "C" Q_DECL_EXPORT
+QQuickItemDelegatePrivate *ritual_ZN25QQuickItemDelegatePrivateC1Ev() {
+  return new CuteQQuickItemDelegatePrivate();
+}
+
+//  reads the data member bool QQuickItemDelegatePrivate::highlighted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickItemDelegatePrivate11highlighted(
+    QQuickItemDelegatePrivate *self) {
+  return self->highlighted;
+}
+
+//  writes the data member bool QQuickItemDelegatePrivate::highlighted
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickItemDelegatePrivate11highlighted(
+    QQuickItemDelegatePrivate *self,
+    bool value) {
+  self->highlighted = value;
+}

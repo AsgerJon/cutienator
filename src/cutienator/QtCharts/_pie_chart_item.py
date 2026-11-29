@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -67,7 +69,9 @@ class PieChartItem(ChartItem):
   'updateLayout', 'handleSlicesAdded', 'handleSlicesRemoved',
   'handleSliceChanged', 'handleSeriesVisibleChanged', 'handleOpacityChanged',
   'setAnimation', 'cleanup', 'updateSliceGeometry'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's PieChartItem
+  that Python can read are attributes, 5 in all: 'm_rect', 'm_pieCenter',
+  'm_pieRadius', 'm_holeSize', 'm_animation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -165,12 +169,72 @@ class PieChartItem(ChartItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's PieChartItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_rect = Field()
+  m_pieCenter = Field()
+  m_pieRadius = Field()
+  m_holeSize = Field()
+  m_animation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF PieChartItem::m_rect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this PieChartItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF PieChartItem::m_rect
+    address = self.uglySide.call('ritual_get_12PieChartItem6m_rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_pieCenter.GET
+  def _getM_pieCenter(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF PieChartItem::m_pieCenter' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this PieChartItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF PieChartItem::m_pieCenter
+    address = self.uglySide.call('ritual_get_12PieChartItem11m_pieCenter')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_pieRadius.GET
+  def _getM_pieRadius(self) -> float:
+    """
+    Reads Qt's data member 'qreal PieChartItem::m_pieRadius'.
+    """
+    #  reads the data member qreal PieChartItem::m_pieRadius
+    return self.uglySide.call('ritual_get_12PieChartItem11m_pieRadius')
+
+  @m_holeSize.GET
+  def _getM_holeSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal PieChartItem::m_holeSize'.
+    """
+    #  reads the data member qreal PieChartItem::m_holeSize
+    return self.uglySide.call('ritual_get_12PieChartItem10m_holeSize')
+
+  @m_animation.GET
+  def _getM_animation(self) -> Optional[PieAnimation]:
+    """
+    Reads Qt's data member 'PieAnimation * PieChartItem::m_animation'.
+    """
+    #  reads the data member PieAnimation * PieChartItem::m_animation
+    address = self.uglySide.call('ritual_get_12PieChartItem11m_animation')
+    from . import PieAnimation
+    return PieAnimation._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -234,6 +298,71 @@ class PieChartItem(ChartItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF PieChartItem::m_rect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF PieChartItem::m_rect
+    self.uglySide.call(
+        'ritual_set_12PieChartItem6m_rect', self._valueOf(value),
+    )
+
+  @m_pieCenter.SET
+  def _setM_pieCenter(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF PieChartItem::m_pieCenter'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_pieCenter', value, QPointF)
+    #  writes the data member QPointF PieChartItem::m_pieCenter
+    self.uglySide.call(
+        'ritual_set_12PieChartItem11m_pieCenter',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_pieRadius.SET
+  def _setM_pieRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal PieChartItem::m_pieRadius'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pieRadius', value, int, float)
+    #  writes the data member qreal PieChartItem::m_pieRadius
+    self.uglySide.call('ritual_set_12PieChartItem11m_pieRadius', value)
+
+  @m_holeSize.SET
+  def _setM_holeSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal PieChartItem::m_holeSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_holeSize', value, int, float)
+    #  writes the data member qreal PieChartItem::m_holeSize
+    self.uglySide.call('ritual_set_12PieChartItem10m_holeSize', value)
+
+  @m_animation.SET
+  def _setM_animation(self, value: PieAnimation) -> None:
+    """
+    Writes Qt's data member 'PieAnimation * PieChartItem::m_animation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import PieAnimation
+    if not isinstance(value, (PieAnimation, NoneType)):
+      raise TypeException('m_animation', value, PieAnimation, NoneType)
+    #  writes the data member PieAnimation * PieChartItem::m_animation
+    self.uglySide.call(
+        'ritual_set_12PieChartItem11m_animation', self._addressOf(value),
+    )
 
   @overload(PieAnimation)
   @overload(NoneType)

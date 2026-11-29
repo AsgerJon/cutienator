@@ -13,3 +13,93 @@ void ritual_ZN19Surface3DController9ChangeRowD1Ev(
     Surface3DController::ChangeRow *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  Surface3DController::ChangeRow::ChangeRow()
+extern "C" Q_DECL_EXPORT
+Surface3DController::ChangeRow *ritual_ZN19Surface3DController9ChangeRowC1Ev() {
+  return new Surface3DController::ChangeRow();
+}
+
+//  Surface3DController::ChangeRow::ChangeRow(const
+//      Surface3DController::ChangeRow &other)
+extern "C" Q_DECL_EXPORT
+Surface3DController::ChangeRow *ritual_ZN19Surface3DController9ChangeRowC1ERKS0_(
+    const Surface3DController::ChangeRow *other) {
+  return new Surface3DController::ChangeRow(*other);
+}
+
+//  reads the data member QSurface3DSeries *
+//      Surface3DController::ChangeRow::series
+extern "C" Q_DECL_EXPORT
+QSurface3DSeries *ritual_get_19Surface3DController9ChangeRow6series(
+    Surface3DController::ChangeRow *self) {
+  return self->series;
+}
+
+//  writes the data member QSurface3DSeries *
+//      Surface3DController::ChangeRow::series
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Surface3DController9ChangeRow6series(
+    Surface3DController::ChangeRow *self,
+    QSurface3DSeries *value) {
+  self->series = value;
+}
+
+//  reads the data member int Surface3DController::ChangeRow::row
+extern "C" Q_DECL_EXPORT
+int ritual_get_19Surface3DController9ChangeRow3row(
+    Surface3DController::ChangeRow *self) {
+  return self->row;
+}
+
+//  writes the data member int Surface3DController::ChangeRow::row
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Surface3DController9ChangeRow3row(
+    Surface3DController::ChangeRow *self,
+    int value) {
+  self->row = value;
+}
+
+//  QList<Surface3DController::ChangeRow>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Surface3DController::ChangeRow> *ritual_list_make_Surface3DController__ChangeRow() {
+  return new QList<Surface3DController::ChangeRow>();
+}
+
+//  void QList<Surface3DController::ChangeRow>::append(const
+//      Surface3DController::ChangeRow &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Surface3DController__ChangeRow(
+    QList<Surface3DController::ChangeRow> *self,
+    const Surface3DController::ChangeRow *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<Surface3DController::ChangeRow>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Surface3DController__ChangeRow(
+    const QList<Surface3DController::ChangeRow> *self) {
+  return self->size();
+}
+
+//  const Surface3DController::ChangeRow
+//      &QList<Surface3DController::ChangeRow>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Surface3DController::ChangeRow *ritual_list_at_Surface3DController__ChangeRow(
+    const QList<Surface3DController::ChangeRow> *self,
+    long long index) {
+  return new Surface3DController::ChangeRow(self->at(index));
+}
+
+//  QList<Surface3DController::ChangeRow>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Surface3DController__ChangeRow(
+    QList<Surface3DController::ChangeRow> *self) {
+  delete self;
+}

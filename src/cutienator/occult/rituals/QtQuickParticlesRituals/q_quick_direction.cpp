@@ -266,3 +266,44 @@ QPointF *ritual_own_ZN15QQuickDirection6sampleERK7QPointF(
     const QPointF *from) {
   return new QPointF(self->QQuickDirection::sample(*from));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQuickDirection *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickDirection *> *ritual_list_make_QQuickDirection_ptr() {
+  return new QList<QQuickDirection *>();
+}
+
+//  void QList<QQuickDirection *>::append(const QQuickDirection * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickDirection_ptr(
+    QList<QQuickDirection *> *self,
+    QQuickDirection *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickDirection *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickDirection_ptr(
+    const QList<QQuickDirection *> *self) {
+  return self->size();
+}
+
+//  const QQuickDirection * &QList<QQuickDirection *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickDirection *ritual_list_at_QQuickDirection_ptr(
+    const QList<QQuickDirection *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickDirection *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickDirection_ptr(QList<QQuickDirection *> *self) {
+  delete self;
+}

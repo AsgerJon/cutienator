@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QQuickAbstractColorPickerPrivate(CuteMixin, metaclass=MetaCute):
   'handlePress', 'handleMove', 'handleRelease', 'handleUngrab',
   'cancelHandle', 'executeHandle', 'itemImplicitWidthChanged',
   'itemImplicitHeightChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickAbstractColorPickerPrivate that
+  Python can read are attributes, 4 in all: 'm_hsva', 'm_pressPoint',
+  'm_pressed', 'm_hsl'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -135,6 +139,15 @@ class QQuickAbstractColorPickerPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickAbstractColorPickerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_hsva = Field()
+  m_pressPoint = Field()
+  m_pressed = Field()
+  m_hsl = Field()
 
   #  Virtual Variables
 
@@ -142,9 +155,122 @@ class QQuickAbstractColorPickerPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_hsva.GET
+  def _getM_hsva(self) -> HSVA:
+    """
+    Reads Qt's data member 'HSVA QQuickAbstractColorPickerPrivate::m_hsva' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickAbstractColorPickerPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member HSVA QQuickAbstractColorPickerPrivate::m_hsva
+    address = self.uglySide.call(
+        'ritual_get_32QQuickAbstractColorPickerPrivate6m_hsva',
+    )
+    from . import HSVA
+    return HSVA._cuteInside(address, self)
+
+  @m_pressPoint.GET
+  def _getM_pressPoint(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QQuickAbstractColorPickerPrivate::m_pressPoint' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickAbstractColorPickerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF
+    #      QQuickAbstractColorPickerPrivate::m_pressPoint
+    address = self.uglySide.call(
+        'ritual_get_32QQuickAbstractColorPickerPrivate12m_pressPoint',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_pressed.GET
+  def _getM_pressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickAbstractColorPickerPrivate::m_pressed'.
+    """
+    #  reads the data member bool QQuickAbstractColorPickerPrivate::m_pressed
+    return self.uglySide.call(
+        'ritual_get_32QQuickAbstractColorPickerPrivate9m_pressed',
+    )
+
+  @m_hsl.GET
+  def _getM_hsl(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickAbstractColorPickerPrivate::m_hsl'.
+    """
+    #  reads the data member bool QQuickAbstractColorPickerPrivate::m_hsl
+    return self.uglySide.call(
+        'ritual_get_32QQuickAbstractColorPickerPrivate5m_hsl',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hsva.SET
+  def _setM_hsva(self, value: HSVA) -> None:
+    """
+    Writes Qt's data member 'HSVA QQuickAbstractColorPickerPrivate::m_hsva'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import HSVA
+    if not isinstance(value, HSVA):
+      raise TypeException('m_hsva', value, HSVA)
+    #  writes the data member HSVA QQuickAbstractColorPickerPrivate::m_hsva
+    self.uglySide.call(
+        'ritual_set_32QQuickAbstractColorPickerPrivate6m_hsva',
+        self._valueOf(value),
+    )
+
+  @m_pressPoint.SET
+  def _setM_pressPoint(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickAbstractColorPickerPrivate::m_pressPoint'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_pressPoint', value, QPointF)
+    #  writes the data member QPointF
+    #      QQuickAbstractColorPickerPrivate::m_pressPoint
+    self.uglySide.call(
+        'ritual_set_32QQuickAbstractColorPickerPrivate12m_pressPoint',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_pressed.SET
+  def _setM_pressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickAbstractColorPickerPrivate::m_pressed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pressed', value, bool)
+    #  writes the data member bool
+    #      QQuickAbstractColorPickerPrivate::m_pressed
+    self.uglySide.call(
+        'ritual_set_32QQuickAbstractColorPickerPrivate9m_pressed', value,
+    )
+
+  @m_hsl.SET
+  def _setM_hsl(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickAbstractColorPickerPrivate::m_hsl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hsl', value, bool)
+    #  writes the data member bool QQuickAbstractColorPickerPrivate::m_hsl
+    self.uglySide.call(
+        'ritual_set_32QQuickAbstractColorPickerPrivate5m_hsl', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

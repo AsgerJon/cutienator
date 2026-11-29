@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -43,16 +46,11 @@ class RenderTarget(Qt3DRender.Render.BackendNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::RenderTarget that has a ritual
-  and that Python can call so far, 4 names in all: 'cleanup', 'isDirty',
-  'unsetDirty', 'syncFromFrontEnd'. It can be made from Python, in 1 way; see
-  '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::RenderTarget::renderOutputs() const': gives a type
-    Python has no way to take yet.
+  and that Python can call so far, 5 names in all: 'cleanup',
+  'renderOutputs', 'isDirty', 'unsetDirty', 'syncFromFrontEnd'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::RenderTarget that Python can read are attributes, 2 in
+  all: 'm_renderOutputs', 'm_dirty'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -72,9 +70,8 @@ class RenderTarget(Qt3DRender.Render.BackendNode):
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::RenderTarget.
   - Each name of Qt's Qt3DRender::Render::RenderTarget that has no cute
-    function yet, 'appendRenderOutput', 'removeRenderOutput',
-    'renderOutputs', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    function yet, 'appendRenderOutput', 'removeRenderOutput', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,12 +91,66 @@ class RenderTarget(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::RenderTarget, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_renderOutputs = Field()
+  m_dirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderOutputs.GET
+  def _getM_renderOutputs(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::RenderTarget::m_renderOutputs' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::RenderTarget. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::RenderTarget::m_renderOutputs
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12RenderTarget15m_renderOutputs',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DRender::Render::RenderTarget::m_dirty'.
+    """
+    #  reads the data member bool Qt3DRender::Render::RenderTarget::m_dirty
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12RenderTarget7m_dirty',
+    )
+
+  def renderOutputs(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::RenderTarget::renderOutputs() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-rendertarget.html#renderOutputs
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::RenderTarget::renderOutputs() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render12RenderTarget13renderOutputsEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   def isDirty(self) -> bool:
     """
@@ -116,6 +167,37 @@ class RenderTarget(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderOutputs.SET
+  def _setM_renderOutputs(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::RenderTarget::m_renderOutputs'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('m_renderOutputs', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::RenderTarget::m_renderOutputs
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12RenderTarget15m_renderOutputs',
+        self._valueOf(value),
+    )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DRender::Render::RenderTarget::m_dirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool Qt3DRender::Render::RenderTarget::m_dirty
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12RenderTarget7m_dirty', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,16 +352,3 @@ class RenderTarget(Qt3DRender.Render.BackendNode):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def renderOutputs(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::RenderTarget::renderOutputs() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.RenderTarget.renderOutputs' has no cute "
-        "function yet. Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DRender::Render::RenderTarget::renderOutputs() const': gives a "
-        "type Python has no way to take yet.")

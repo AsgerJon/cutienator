@@ -29,6 +29,24 @@
     ],
     "ritual_own_ZN24QAbstractProtocolHandler14tryRemoveReplyEP17QHttpNetworkReply": [
       "bool", "address", "address"
+    ],
+    "ritual_get_24QAbstractProtocolHandler9m_channel": ["address", "address"],
+    "ritual_set_24QAbstractProtocolHandler9m_channel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractProtocolHandler7m_reply": ["address", "address"],
+    "ritual_set_24QAbstractProtocolHandler7m_reply": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractProtocolHandler8m_socket": ["address", "address"],
+    "ritual_set_24QAbstractProtocolHandler8m_socket": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractProtocolHandler12m_connection": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractProtocolHandler12m_connection": [
+      "nothing", "address", "address"
     ]
   }
 }

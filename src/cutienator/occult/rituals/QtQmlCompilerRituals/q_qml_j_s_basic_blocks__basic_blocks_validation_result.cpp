@@ -14,3 +14,58 @@ void ritual_ZN17QQmlJSBasicBlocks27BasicBlocksValidationResultD1Ev(
     QQmlJSBasicBlocks::BasicBlocksValidationResult *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QQmlJSBasicBlocks::BasicBlocksValidationResult::BasicBlocksValidationResu
+//      lt()
+extern "C" Q_DECL_EXPORT
+QQmlJSBasicBlocks::BasicBlocksValidationResult *ritual_ZN17QQmlJSBasicBlocks27BasicBlocksValidationResultC1Ev() {
+  return new QQmlJSBasicBlocks::BasicBlocksValidationResult();
+}
+
+//  QQmlJSBasicBlocks::BasicBlocksValidationResult::BasicBlocksValidationResu
+//      lt(const QQmlJSBasicBlocks::BasicBlocksValidationResult &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSBasicBlocks::BasicBlocksValidationResult *ritual_ZN17QQmlJSBasicBlocks27BasicBlocksValidationResultC1ERKS0_(
+    const QQmlJSBasicBlocks::BasicBlocksValidationResult *other) {
+  return new QQmlJSBasicBlocks::BasicBlocksValidationResult(*other);
+}
+
+//  reads the data member bool
+//      QQmlJSBasicBlocks::BasicBlocksValidationResult::success
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQmlJSBasicBlocks27BasicBlocksValidationResult7success(
+    QQmlJSBasicBlocks::BasicBlocksValidationResult *self) {
+  return self->success;
+}
+
+//  writes the data member bool
+//      QQmlJSBasicBlocks::BasicBlocksValidationResult::success
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSBasicBlocks27BasicBlocksValidationResult7success(
+    QQmlJSBasicBlocks::BasicBlocksValidationResult *self,
+    bool value) {
+  self->success = value;
+}
+
+//  reads the data member QString
+//      QQmlJSBasicBlocks::BasicBlocksValidationResult::errorMessage
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QQmlJSBasicBlocks27BasicBlocksValidationResult12errorMessage(
+    QQmlJSBasicBlocks::BasicBlocksValidationResult *self) {
+  return new QString(self->errorMessage);
+}
+
+//  writes the data member QString
+//      QQmlJSBasicBlocks::BasicBlocksValidationResult::errorMessage
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSBasicBlocks27BasicBlocksValidationResult12errorMessage(
+    QQmlJSBasicBlocks::BasicBlocksValidationResult *self,
+    const QString *value) {
+  self->errorMessage = *value;
+}

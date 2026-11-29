@@ -90,3 +90,350 @@ void ritual_own_ZN22QtGraphicsAnchorLayout10AnchorData19updateChildrenSizesEv(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtCore/qlist.h>
+
+#if defined(QT_DEBUG)
+//  reads the data member QString QtGraphicsAnchorLayout::AnchorData::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QtGraphicsAnchorLayout10AnchorData4name(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return new QString(self->name);
+}
+#endif  // defined(QT_DEBUG)
+
+#if defined(QT_DEBUG)
+//  writes the data member QString QtGraphicsAnchorLayout::AnchorData::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData4name(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    const QString *value) {
+  self->name = *value;
+}
+#endif  // defined(QT_DEBUG)
+
+//  reads the data member AnchorVertex *
+//      QtGraphicsAnchorLayout::AnchorData::from
+extern "C" Q_DECL_EXPORT
+QtGraphicsAnchorLayout::AnchorVertex *ritual_get_22QtGraphicsAnchorLayout10AnchorData4from(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->from;
+}
+
+//  writes the data member AnchorVertex *
+//      QtGraphicsAnchorLayout::AnchorData::from
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData4from(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    QtGraphicsAnchorLayout::AnchorVertex *value) {
+  self->from = value;
+}
+
+//  reads the data member AnchorVertex *
+//      QtGraphicsAnchorLayout::AnchorData::to
+extern "C" Q_DECL_EXPORT
+QtGraphicsAnchorLayout::AnchorVertex *ritual_get_22QtGraphicsAnchorLayout10AnchorData2to(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->to;
+}
+
+//  writes the data member AnchorVertex *
+//      QtGraphicsAnchorLayout::AnchorData::to
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData2to(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    QtGraphicsAnchorLayout::AnchorVertex *value) {
+  self->to = value;
+}
+
+//  reads the data member qreal QtGraphicsAnchorLayout::AnchorData::minSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QtGraphicsAnchorLayout10AnchorData7minSize(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->minSize;
+}
+
+//  writes the data member qreal QtGraphicsAnchorLayout::AnchorData::minSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData7minSize(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    qreal value) {
+  self->minSize = value;
+}
+
+//  reads the data member qreal QtGraphicsAnchorLayout::AnchorData::prefSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QtGraphicsAnchorLayout10AnchorData8prefSize(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->prefSize;
+}
+
+//  writes the data member qreal QtGraphicsAnchorLayout::AnchorData::prefSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData8prefSize(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    qreal value) {
+  self->prefSize = value;
+}
+
+//  reads the data member qreal QtGraphicsAnchorLayout::AnchorData::maxSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QtGraphicsAnchorLayout10AnchorData7maxSize(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->maxSize;
+}
+
+//  writes the data member qreal QtGraphicsAnchorLayout::AnchorData::maxSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData7maxSize(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    qreal value) {
+  self->maxSize = value;
+}
+
+//  reads the data member qreal
+//      QtGraphicsAnchorLayout::AnchorData::minPrefSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QtGraphicsAnchorLayout10AnchorData11minPrefSize(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->minPrefSize;
+}
+
+//  writes the data member qreal
+//      QtGraphicsAnchorLayout::AnchorData::minPrefSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData11minPrefSize(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    qreal value) {
+  self->minPrefSize = value;
+}
+
+//  reads the data member qreal
+//      QtGraphicsAnchorLayout::AnchorData::maxPrefSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QtGraphicsAnchorLayout10AnchorData11maxPrefSize(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->maxPrefSize;
+}
+
+//  writes the data member qreal
+//      QtGraphicsAnchorLayout::AnchorData::maxPrefSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData11maxPrefSize(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    qreal value) {
+  self->maxPrefSize = value;
+}
+
+//  reads the data member qreal
+//      QtGraphicsAnchorLayout::AnchorData::sizeAtMinimum
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QtGraphicsAnchorLayout10AnchorData13sizeAtMinimum(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->sizeAtMinimum;
+}
+
+//  writes the data member qreal
+//      QtGraphicsAnchorLayout::AnchorData::sizeAtMinimum
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData13sizeAtMinimum(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    qreal value) {
+  self->sizeAtMinimum = value;
+}
+
+//  reads the data member qreal
+//      QtGraphicsAnchorLayout::AnchorData::sizeAtPreferred
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QtGraphicsAnchorLayout10AnchorData15sizeAtPreferred(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->sizeAtPreferred;
+}
+
+//  writes the data member qreal
+//      QtGraphicsAnchorLayout::AnchorData::sizeAtPreferred
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData15sizeAtPreferred(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    qreal value) {
+  self->sizeAtPreferred = value;
+}
+
+//  reads the data member qreal
+//      QtGraphicsAnchorLayout::AnchorData::sizeAtMaximum
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QtGraphicsAnchorLayout10AnchorData13sizeAtMaximum(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->sizeAtMaximum;
+}
+
+//  writes the data member qreal
+//      QtGraphicsAnchorLayout::AnchorData::sizeAtMaximum
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData13sizeAtMaximum(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    qreal value) {
+  self->sizeAtMaximum = value;
+}
+
+//  reads the data member QGraphicsLayoutItem *
+//      QtGraphicsAnchorLayout::AnchorData::item
+extern "C" Q_DECL_EXPORT
+QGraphicsLayoutItem *ritual_get_22QtGraphicsAnchorLayout10AnchorData4item(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->item;
+}
+
+//  writes the data member QGraphicsLayoutItem *
+//      QtGraphicsAnchorLayout::AnchorData::item
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData4item(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    QGraphicsLayoutItem *value) {
+  self->item = value;
+}
+
+//  reads the data member QGraphicsAnchor *
+//      QtGraphicsAnchorLayout::AnchorData::graphicsAnchor
+extern "C" Q_DECL_EXPORT
+QGraphicsAnchor *ritual_get_22QtGraphicsAnchorLayout10AnchorData14graphicsAnchor(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->graphicsAnchor;
+}
+
+//  writes the data member QGraphicsAnchor *
+//      QtGraphicsAnchorLayout::AnchorData::graphicsAnchor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData14graphicsAnchor(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    QGraphicsAnchor *value) {
+  self->graphicsAnchor = value;
+}
+
+//  reads the data member uint QtGraphicsAnchorLayout::AnchorData::type
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QtGraphicsAnchorLayout10AnchorData4type(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->type;
+}
+
+//  writes the data member uint QtGraphicsAnchorLayout::AnchorData::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData4type(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    uint value) {
+  self->type = value;
+}
+
+//  reads the data member uint
+//      QtGraphicsAnchorLayout::AnchorData::isLayoutAnchor
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QtGraphicsAnchorLayout10AnchorData14isLayoutAnchor(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->isLayoutAnchor;
+}
+
+//  writes the data member uint
+//      QtGraphicsAnchorLayout::AnchorData::isLayoutAnchor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData14isLayoutAnchor(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    uint value) {
+  self->isLayoutAnchor = value;
+}
+
+//  reads the data member uint
+//      QtGraphicsAnchorLayout::AnchorData::isCenterAnchor
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QtGraphicsAnchorLayout10AnchorData14isCenterAnchor(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->isCenterAnchor;
+}
+
+//  writes the data member uint
+//      QtGraphicsAnchorLayout::AnchorData::isCenterAnchor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData14isCenterAnchor(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    uint value) {
+  self->isCenterAnchor = value;
+}
+
+//  reads the data member uint QtGraphicsAnchorLayout::AnchorData::isVertical
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QtGraphicsAnchorLayout10AnchorData10isVertical(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->isVertical;
+}
+
+//  writes the data member uint
+//      QtGraphicsAnchorLayout::AnchorData::isVertical
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData10isVertical(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    uint value) {
+  self->isVertical = value;
+}
+
+//  reads the data member uint QtGraphicsAnchorLayout::AnchorData::dependency
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QtGraphicsAnchorLayout10AnchorData10dependency(
+    QtGraphicsAnchorLayout::AnchorData *self) {
+  return self->dependency;
+}
+
+//  writes the data member uint
+//      QtGraphicsAnchorLayout::AnchorData::dependency
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout10AnchorData10dependency(
+    QtGraphicsAnchorLayout::AnchorData *self,
+    uint value) {
+  self->dependency = value;
+}
+
+//  QList<QtGraphicsAnchorLayout::AnchorData *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QtGraphicsAnchorLayout::AnchorData *> *ritual_list_make_QtGraphicsAnchorLayout__AnchorData_ptr() {
+  return new QList<QtGraphicsAnchorLayout::AnchorData *>();
+}
+
+//  void QList<QtGraphicsAnchorLayout::AnchorData *>::append(const
+//      QtGraphicsAnchorLayout::AnchorData * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QtGraphicsAnchorLayout__AnchorData_ptr(
+    QList<QtGraphicsAnchorLayout::AnchorData *> *self,
+    QtGraphicsAnchorLayout::AnchorData *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QtGraphicsAnchorLayout::AnchorData *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QtGraphicsAnchorLayout__AnchorData_ptr(
+    const QList<QtGraphicsAnchorLayout::AnchorData *> *self) {
+  return self->size();
+}
+
+//  const QtGraphicsAnchorLayout::AnchorData *
+//      &QList<QtGraphicsAnchorLayout::AnchorData *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QtGraphicsAnchorLayout::AnchorData *ritual_list_at_QtGraphicsAnchorLayout__AnchorData_ptr(
+    const QList<QtGraphicsAnchorLayout::AnchorData *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QtGraphicsAnchorLayout::AnchorData *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QtGraphicsAnchorLayout__AnchorData_ptr(
+    QList<QtGraphicsAnchorLayout::AnchorData *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -63,7 +65,11 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
   'backgroundColorChanged', 'styleSheetChanged', 'copyrightsVisibleChanged',
   'paint', 'mousePressEvent', 'mouseReleaseEvent', 'rasterizeHtmlAndUpdate',
   'connectMap', 'createCopyright'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDeclarativeGeoMapCopyrightNotice that
+  Python can read are attributes, 8 in all: 'm_copyrightsHtml', 'm_html',
+  'm_copyrightsImage', 'm_activeAnchor', 'm_copyrightsVisible',
+  'm_backgroundColor', 'm_styleSheet', 'm_userDefinedStyleSheet'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -179,12 +185,135 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoMapCopyrightNotice, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_copyrightsHtml = Field()
+  m_html = Field()
+  m_copyrightsImage = Field()
+  m_activeAnchor = Field()
+  m_copyrightsVisible = Field()
+  m_backgroundColor = Field()
+  m_styleSheet = Field()
+  m_userDefinedStyleSheet = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_copyrightsHtml.GET
+  def _getM_copyrightsHtml(self) -> Optional[QTextDocument]:
+    """
+    Reads Qt's data member 'QTextDocument *
+    QDeclarativeGeoMapCopyrightNotice::m_copyrightsHtml'.
+    """
+    #  reads the data member QTextDocument *
+    #      QDeclarativeGeoMapCopyrightNotice::m_copyrightsHtml
+    address = self.uglySide.call(
+        'ritual_get_33QDeclarativeGeoMapCopyrightNotice16m_copyrightsHtml',
+    )
+    from ..QtGui import QTextDocument
+    return QTextDocument._cuteAt(address)
+
+  @m_html.GET
+  def _getM_html(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QDeclarativeGeoMapCopyrightNotice::m_html'.
+    """
+    #  reads the data member QString
+    #      QDeclarativeGeoMapCopyrightNotice::m_html
+    return self.uglySide.call(
+        'ritual_get_33QDeclarativeGeoMapCopyrightNotice6m_html',
+    )
+
+  @m_copyrightsImage.GET
+  def _getM_copyrightsImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage
+    QDeclarativeGeoMapCopyrightNotice::m_copyrightsImage' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QDeclarativeGeoMapCopyrightNotice. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QImage
+    #      QDeclarativeGeoMapCopyrightNotice::m_copyrightsImage
+    address = self.uglySide.call(
+        'ritual_get_33QDeclarativeGeoMapCopyrightNotice17m_copyrightsImage',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_activeAnchor.GET
+  def _getM_activeAnchor(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QDeclarativeGeoMapCopyrightNotice::m_activeAnchor'.
+    """
+    #  reads the data member QString
+    #      QDeclarativeGeoMapCopyrightNotice::m_activeAnchor
+    return self.uglySide.call(
+        'ritual_get_33QDeclarativeGeoMapCopyrightNotice14m_activeAnchor',
+    )
+
+  @m_copyrightsVisible.GET
+  def _getM_copyrightsVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDeclarativeGeoMapCopyrightNotice::m_copyrightsVisible'.
+    """
+    #  reads the data member bool
+    #      QDeclarativeGeoMapCopyrightNotice::m_copyrightsVisible
+    return self.uglySide.call(
+        'ritual_get_33QDeclarativeGeoMapCopyrightNotice19m_copyrightsVisibl'
+        'e',
+    )
+
+  @m_backgroundColor.GET
+  def _getM_backgroundColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QDeclarativeGeoMapCopyrightNotice::m_backgroundColor' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QDeclarativeGeoMapCopyrightNotice. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QColor
+    #      QDeclarativeGeoMapCopyrightNotice::m_backgroundColor
+    address = self.uglySide.call(
+        'ritual_get_33QDeclarativeGeoMapCopyrightNotice17m_backgroundColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_styleSheet.GET
+  def _getM_styleSheet(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QDeclarativeGeoMapCopyrightNotice::m_styleSheet'.
+    """
+    #  reads the data member QString
+    #      QDeclarativeGeoMapCopyrightNotice::m_styleSheet
+    return self.uglySide.call(
+        'ritual_get_33QDeclarativeGeoMapCopyrightNotice12m_styleSheet',
+    )
+
+  @m_userDefinedStyleSheet.GET
+  def _getM_userDefinedStyleSheet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDeclarativeGeoMapCopyrightNotice::m_userDefinedStyleSheet'.
+    """
+    #  reads the data member bool
+    #      QDeclarativeGeoMapCopyrightNotice::m_userDefinedStyleSheet
+    return self.uglySide.call(
+        'ritual_get_33QDeclarativeGeoMapCopyrightNotice23m_userDefinedStyle'
+        'Sheet',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -244,6 +373,138 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_copyrightsHtml.SET
+  def _setM_copyrightsHtml(self, value: QTextDocument) -> None:
+    """
+    Writes Qt's data member 'QTextDocument *
+    QDeclarativeGeoMapCopyrightNotice::m_copyrightsHtml'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTextDocument
+    if not isinstance(value, (QTextDocument, NoneType)):
+      raise TypeException('m_copyrightsHtml', value, QTextDocument, NoneType)
+    #  writes the data member QTextDocument *
+    #      QDeclarativeGeoMapCopyrightNotice::m_copyrightsHtml
+    self.uglySide.call(
+        'ritual_set_33QDeclarativeGeoMapCopyrightNotice16m_copyrightsHtml',
+        self._addressOf(value),
+    )
+
+  @m_html.SET
+  def _setM_html(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDeclarativeGeoMapCopyrightNotice::m_html'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_html', value, str)
+    #  writes the data member QString
+    #      QDeclarativeGeoMapCopyrightNotice::m_html
+    self.uglySide.call(
+        'ritual_set_33QDeclarativeGeoMapCopyrightNotice6m_html', value,
+    )
+
+  @m_copyrightsImage.SET
+  def _setM_copyrightsImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage
+    QDeclarativeGeoMapCopyrightNotice::m_copyrightsImage'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_copyrightsImage', value, QImage)
+    #  writes the data member QImage
+    #      QDeclarativeGeoMapCopyrightNotice::m_copyrightsImage
+    self.uglySide.call(
+        'ritual_set_33QDeclarativeGeoMapCopyrightNotice17m_copyrightsImage',
+        self._valueOf(value),
+    )
+
+  @m_activeAnchor.SET
+  def _setM_activeAnchor(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDeclarativeGeoMapCopyrightNotice::m_activeAnchor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_activeAnchor', value, str)
+    #  writes the data member QString
+    #      QDeclarativeGeoMapCopyrightNotice::m_activeAnchor
+    self.uglySide.call(
+        'ritual_set_33QDeclarativeGeoMapCopyrightNotice14m_activeAnchor',
+        value,
+    )
+
+  @m_copyrightsVisible.SET
+  def _setM_copyrightsVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDeclarativeGeoMapCopyrightNotice::m_copyrightsVisible'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_copyrightsVisible', value, bool)
+    #  writes the data member bool
+    #      QDeclarativeGeoMapCopyrightNotice::m_copyrightsVisible
+    self.uglySide.call(
+        'ritual_set_33QDeclarativeGeoMapCopyrightNotice19m_copyrightsVisibl'
+        'e',
+        value,
+    )
+
+  @m_backgroundColor.SET
+  def _setM_backgroundColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QDeclarativeGeoMapCopyrightNotice::m_backgroundColor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_backgroundColor', value, QColor)
+    #  writes the data member QColor
+    #      QDeclarativeGeoMapCopyrightNotice::m_backgroundColor
+    self.uglySide.call(
+        'ritual_set_33QDeclarativeGeoMapCopyrightNotice17m_backgroundColor',
+        self._valueOf(value),
+    )
+
+  @m_styleSheet.SET
+  def _setM_styleSheet(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDeclarativeGeoMapCopyrightNotice::m_styleSheet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_styleSheet', value, str)
+    #  writes the data member QString
+    #      QDeclarativeGeoMapCopyrightNotice::m_styleSheet
+    self.uglySide.call(
+        'ritual_set_33QDeclarativeGeoMapCopyrightNotice12m_styleSheet',
+        value,
+    )
+
+  @m_userDefinedStyleSheet.SET
+  def _setM_userDefinedStyleSheet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDeclarativeGeoMapCopyrightNotice::m_userDefinedStyleSheet'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_userDefinedStyleSheet', value, bool)
+    #  writes the data member bool
+    #      QDeclarativeGeoMapCopyrightNotice::m_userDefinedStyleSheet
+    self.uglySide.call(
+        'ritual_set_33QDeclarativeGeoMapCopyrightNotice23m_userDefinedStyle'
+        'Sheet',
+        value,
+    )
 
   @overload(float)
   def setCopyrightsZ(self, copyrightsZ: float) -> None:

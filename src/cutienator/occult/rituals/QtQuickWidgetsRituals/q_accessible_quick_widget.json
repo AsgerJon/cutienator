@@ -36,6 +36,12 @@
     ],
     "ritual_own_ZNK22QAccessibleQuickWidget7childAtEii": [
       "address", "address", "int", "int"
+    ],
+    "ritual_get_22QAccessibleQuickWidget12m_connection": [
+      "address", "address"
+    ],
+    "ritual_set_22QAccessibleQuickWidget12m_connection": [
+      "nothing", "address", "address"
     ]
   }
 }

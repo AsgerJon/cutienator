@@ -57,6 +57,7 @@
     "ritual_ZN11QSizePolicy23toControlTypeFieldValueENS_11ControlTypeE": [
       "unsigned int", "int"
     ],
-    "ritual_ZN11QSizePolicyD1Ev": ["nothing", "address"]
+    "ritual_ZN11QSizePolicyD1Ev": ["nothing", "address"],
+    "ritual_ZN11QSizePolicyC1ERKS_": ["address", "address"]
   }
 }

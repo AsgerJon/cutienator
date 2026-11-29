@@ -5,6 +5,8 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN10QQmlThreadD1Ev": ["nothing", "address"]
+    "ritual_ZN10QQmlThreadD1Ev": ["nothing", "address"],
+    "ritual_get_10QQmlThread1d": ["address", "address"],
+    "ritual_set_10QQmlThread1d": ["nothing", "address", "address"]
   }
 }

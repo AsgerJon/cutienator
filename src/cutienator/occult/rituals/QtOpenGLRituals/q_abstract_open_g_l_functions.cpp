@@ -117,3 +117,28 @@ bool ritual_own_ZN24QAbstractOpenGLFunctions25initializeOpenGLFunctionsEv(
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_OPENGL)
+
+//  reads the data member QAbstractOpenGLFunctionsPrivate *
+//      QAbstractOpenGLFunctions::d_ptr
+extern "C" Q_DECL_EXPORT
+QAbstractOpenGLFunctionsPrivate *ritual_get_24QAbstractOpenGLFunctions5d_ptr(
+    QAbstractOpenGLFunctions *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QAbstractOpenGLFunctionsPrivate *
+//      QAbstractOpenGLFunctions::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractOpenGLFunctions5d_ptr(
+    QAbstractOpenGLFunctions *self,
+    QAbstractOpenGLFunctionsPrivate *value) {
+  self->d_ptr = value;
+}
+
+#endif  // !defined(QT_NO_OPENGL)

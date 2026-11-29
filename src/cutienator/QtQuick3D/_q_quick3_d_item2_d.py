@@ -15,9 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQuick import QQuickItemChangeListener
 from . import QQuick3DNode
 
@@ -56,7 +58,10 @@ class QQuick3DItem2D(QQuick3DNode, QQuickItemChangeListener):
   call so far, 9 names in all: 'metaObject', 'contentItem', 'itemDestroyed',
   'updatePicking', 'derefWindow', 'allChildrenRemoved', 'preSync',
   'updateSpatialNode', 'markAllDirty'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQuick3DItem2D that Python can read are attributes, 4 in
+  all: 'm_sourceItems', 'm_window', 'm_contentItem', 'm_pickingDirty'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,12 +128,67 @@ class QQuick3DItem2D(QQuick3DNode, QQuickItemChangeListener):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DItem2D, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sourceItems = Field()
+  m_window = Field()
+  m_contentItem = Field()
+  m_pickingDirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceItems.GET
+  def _getM_sourceItems(self) -> QList[QQuickItem]:
+    """
+    Reads Qt's data member 'QVector<QQuickItem *>
+    QQuick3DItem2D::m_sourceItems' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQuick3DItem2D.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QQuickItem *>
+    #      QQuick3DItem2D::m_sourceItems
+    address = self.uglySide.call(
+        'ritual_get_14QQuick3DItem2D13m_sourceItems',
+    )
+    from ..QtQuick import QQuickItem
+    return QList[QQuickItem]._cuteInside(address, self)
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QQuickWindow * QQuick3DItem2D::m_window'.
+    """
+    #  reads the data member QQuickWindow * QQuick3DItem2D::m_window
+    address = self.uglySide.call('ritual_get_14QQuick3DItem2D8m_window')
+    from ..QtQuick import QQuickWindow
+    return QQuickWindow._cuteAt(address)
+
+  @m_contentItem.GET
+  def _getM_contentItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuick3DItem2D::m_contentItem'.
+    """
+    #  reads the data member QQuickItem * QQuick3DItem2D::m_contentItem
+    address = self.uglySide.call(
+        'ritual_get_14QQuick3DItem2D13m_contentItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_pickingDirty.GET
+  def _getM_pickingDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DItem2D::m_pickingDirty'.
+    """
+    #  reads the data member bool QQuick3DItem2D::m_pickingDirty
+    return self.uglySide.call('ritual_get_14QQuick3DItem2D14m_pickingDirty')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -169,6 +229,63 @@ class QQuick3DItem2D(QQuick3DNode, QQuickItemChangeListener):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceItems.SET
+  def _setM_sourceItems(self, value: QList[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuickItem *>
+    QQuick3DItem2D::m_sourceItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickItem](value)
+    if not isinstance(value, QList[QQuickItem]):
+      raise TypeException('m_sourceItems', value, QList[QQuickItem])
+    #  writes the data member QVector<QQuickItem *>
+    #      QQuick3DItem2D::m_sourceItems
+    self.uglySide.call(
+        'ritual_set_14QQuick3DItem2D13m_sourceItems', self._valueOf(value),
+    )
+
+  @m_window.SET
+  def _setM_window(self, value: QQuickWindow) -> None:
+    """
+    Writes Qt's data member 'QQuickWindow * QQuick3DItem2D::m_window'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickWindow
+    if not isinstance(value, (QQuickWindow, NoneType)):
+      raise TypeException('m_window', value, QQuickWindow, NoneType)
+    #  writes the data member QQuickWindow * QQuick3DItem2D::m_window
+    self.uglySide.call(
+        'ritual_set_14QQuick3DItem2D8m_window', self._addressOf(value),
+    )
+
+  @m_contentItem.SET
+  def _setM_contentItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuick3DItem2D::m_contentItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_contentItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuick3DItem2D::m_contentItem
+    self.uglySide.call(
+        'ritual_set_14QQuick3DItem2D13m_contentItem', self._addressOf(value),
+    )
+
+  @m_pickingDirty.SET
+  def _setM_pickingDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DItem2D::m_pickingDirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pickingDirty', value, bool)
+    #  writes the data member bool QQuick3DItem2D::m_pickingDirty
+    self.uglySide.call('ritual_set_14QQuick3DItem2D14m_pickingDirty', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

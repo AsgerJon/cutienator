@@ -14,6 +14,8 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from ..QtCore import QByteArray
   from . import QGrpcInterceptionContext
 else:
@@ -45,6 +47,13 @@ class QGrpcMessageReceivedInterceptor(CuteMixin, metaclass=MetaCute):
     the destructor: Python never removes a C++
     QGrpcMessageReceivedInterceptor.
 
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -56,6 +65,9 @@ class QGrpcMessageReceivedInterceptor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGrpcMessageReceivedInterceptor.
+  - Each name of Qt's QGrpcMessageReceivedInterceptor that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +122,21 @@ class QGrpcMessageReceivedInterceptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's
+    'QGrpcMessageReceivedInterceptor::QGrpcMessageReceivedInterceptor()': the
+    class is abstract, so C++ cannot make one, and the C++ class of ours does
+    not fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QGrpcMessageReceivedInterceptor.__init__' has no cute function "
+        "yet. Qt's "
+        "'QGrpcMessageReceivedInterceptor::QGrpcMessageReceivedInterceptor()"
+        "': the class is abstract, so C++ cannot make one, and the C++ "
+        "class of ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

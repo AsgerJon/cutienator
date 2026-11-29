@@ -241,3 +241,97 @@ bool ritual_take_QQuickAnimatorPrivate(
     void *call) {
   return static_cast<CuteQQuickAnimatorPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qeasingcurve.h>
+
+//  reads the data member int QQuickAnimatorPrivate::duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickAnimatorPrivate8duration(
+    QQuickAnimatorPrivate *self) {
+  return self->duration;
+}
+
+//  writes the data member int QQuickAnimatorPrivate::duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickAnimatorPrivate8duration(
+    QQuickAnimatorPrivate *self,
+    int value) {
+  self->duration = value;
+}
+
+//  reads the data member QEasingCurve QQuickAnimatorPrivate::easing
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_21QQuickAnimatorPrivate6easing(
+    QQuickAnimatorPrivate *self) {
+  return &self->easing;
+}
+
+//  writes the data member QEasingCurve QQuickAnimatorPrivate::easing
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickAnimatorPrivate6easing(
+    QQuickAnimatorPrivate *self,
+    const QEasingCurve *value) {
+  self->easing = *value;
+}
+
+//  reads the data member qreal QQuickAnimatorPrivate::from
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickAnimatorPrivate4from(QQuickAnimatorPrivate *self) {
+  return self->from;
+}
+
+//  writes the data member qreal QQuickAnimatorPrivate::from
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickAnimatorPrivate4from(
+    QQuickAnimatorPrivate *self,
+    qreal value) {
+  self->from = value;
+}
+
+//  reads the data member qreal QQuickAnimatorPrivate::to
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickAnimatorPrivate2to(QQuickAnimatorPrivate *self) {
+  return self->to;
+}
+
+//  writes the data member qreal QQuickAnimatorPrivate::to
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickAnimatorPrivate2to(
+    QQuickAnimatorPrivate *self,
+    qreal value) {
+  self->to = value;
+}
+
+//  reads the data member uint QQuickAnimatorPrivate::fromIsDefined
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QQuickAnimatorPrivate13fromIsDefined(
+    QQuickAnimatorPrivate *self) {
+  return self->fromIsDefined;
+}
+
+//  writes the data member uint QQuickAnimatorPrivate::fromIsDefined
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickAnimatorPrivate13fromIsDefined(
+    QQuickAnimatorPrivate *self,
+    uint value) {
+  self->fromIsDefined = value;
+}
+
+//  reads the data member uint QQuickAnimatorPrivate::toIsDefined
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QQuickAnimatorPrivate11toIsDefined(
+    QQuickAnimatorPrivate *self) {
+  return self->toIsDefined;
+}
+
+//  writes the data member uint QQuickAnimatorPrivate::toIsDefined
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickAnimatorPrivate11toIsDefined(
+    QQuickAnimatorPrivate *self,
+    uint value) {
+  self->toIsDefined = value;
+}

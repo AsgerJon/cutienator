@@ -14,6 +14,8 @@
     "ritual_ZN27Quick3DRayCasterHitsForeign21qt_qmlMarker_sequenceEv": [
       "nothing", "address"
     ],
-    "ritual_ZN27Quick3DRayCasterHitsForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN27Quick3DRayCasterHitsForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN27Quick3DRayCasterHitsForeignC1Ev": ["address"],
+    "ritual_ZN27Quick3DRayCasterHitsForeignC1ERKS_": ["address", "address"]
   }
 }

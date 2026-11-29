@@ -11,6 +11,36 @@
     ],
     "ritual_ZN34QQuickShapeRadialGradientRhiShader18updateSampledImageERN17QSGMaterialShader11RenderStateEiPP10QSGTextureP11QSGMaterialS7_": [
       "nothing", "address", "address", "int", "address", "address", "address"
+    ],
+    "ritual_get_34QQuickShapeRadialGradientRhiShader15m_fillTransform": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuickShapeRadialGradientRhiShader15m_fillTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuickShapeRadialGradientRhiShader12m_focalPoint": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuickShapeRadialGradientRhiShader12m_focalPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuickShapeRadialGradientRhiShader15m_focalToCenter": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuickShapeRadialGradientRhiShader15m_focalToCenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuickShapeRadialGradientRhiShader14m_centerRadius": [
+      "float", "address"
+    ],
+    "ritual_set_34QQuickShapeRadialGradientRhiShader14m_centerRadius": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_34QQuickShapeRadialGradientRhiShader13m_focalRadius": [
+      "float", "address"
+    ],
+    "ritual_set_34QQuickShapeRadialGradientRhiShader13m_focalRadius": [
+      "nothing", "address", "float"
     ]
   }
 }

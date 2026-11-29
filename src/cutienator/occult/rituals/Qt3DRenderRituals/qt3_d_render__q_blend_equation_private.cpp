@@ -82,3 +82,24 @@ bool ritual_take_Qt3DRender_QBlendEquationPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QBlendEquationPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QBlendEquation::BlendFunction
+//      Qt3DRender::QBlendEquationPrivate::m_blendFunction
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QBlendEquation::BlendFunction ritual_get_10Qt3DRender21QBlendEquationPrivate15m_blendFunction(
+    Qt3DRender::QBlendEquationPrivate *self) {
+  return self->m_blendFunction;
+}
+
+//  writes the data member QBlendEquation::BlendFunction
+//      Qt3DRender::QBlendEquationPrivate::m_blendFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QBlendEquationPrivate15m_blendFunction(
+    Qt3DRender::QBlendEquationPrivate *self,
+    Qt3DRender::QBlendEquation::BlendFunction value) {
+  self->m_blendFunction = value;
+}

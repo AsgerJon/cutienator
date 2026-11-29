@@ -352,3 +352,25 @@ QObject *ritual_own_ZNK17QExtensionManager9extensionEP7QObjectRK7QString(
     const QString *iid) {
   return self->QExtensionManager::extension(object, *iid);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtDesigner/extension.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member FactoryList QExtensionManager::m_globalExtension
+extern "C" Q_DECL_EXPORT
+QList<QAbstractExtensionFactory *> *ritual_get_17QExtensionManager17m_globalExtension(
+    QExtensionManager *self) {
+  return &self->m_globalExtension;
+}
+
+//  writes the data member FactoryList QExtensionManager::m_globalExtension
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QExtensionManager17m_globalExtension(
+    QExtensionManager *self,
+    const QList<QAbstractExtensionFactory *> *value) {
+  self->m_globalExtension = *value;
+}

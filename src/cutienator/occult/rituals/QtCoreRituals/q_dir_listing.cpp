@@ -128,3 +128,21 @@ void ritual_drop_QDirListing__QDirListing_const_iterator(
     QDirListing::const_iterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDirListingPrivate * QDirListing::d
+extern "C" Q_DECL_EXPORT
+QDirListingPrivate *ritual_get_11QDirListing1d(QDirListing *self) {
+  return self->d;
+}
+
+//  writes the data member QDirListingPrivate * QDirListing::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QDirListing1d(
+    QDirListing *self,
+    QDirListingPrivate *value) {
+  self->d = value;
+}

@@ -9,9 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 
 class QRhiSwapChainHdrInfo(CuteMixin, metaclass=MetaCute):
@@ -26,8 +31,10 @@ class QRhiSwapChainHdrInfo(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QRhiSwapChainHdrInfo yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QRhiSwapChainHdrInfo yet. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QRhiSwapChainHdrInfo
+  that Python can read are attributes, 3 in all: 'limitsType',
+  'luminanceBehavior', 'sdrWhiteLevel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +100,14 @@ class QRhiSwapChainHdrInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiSwapChainHdrInfo, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  limitsType = Field()
+  luminanceBehavior = Field()
+  sdrWhiteLevel = Field()
 
   #  Virtual Variables
 
@@ -100,9 +115,86 @@ class QRhiSwapChainHdrInfo(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @limitsType.GET
+  def _getLimitsType(self) -> LimitsType:
+    """
+    Reads Qt's data member 'QRhiSwapChainHdrInfo::LimitsType
+    QRhiSwapChainHdrInfo::limitsType'.
+    """
+    #  reads the data member LimitsType QRhiSwapChainHdrInfo::limitsType
+    return QRhiSwapChainHdrInfo.LimitsType(self.uglySide.call(
+        'ritual_get_20QRhiSwapChainHdrInfo10limitsType',
+    ))
+
+  @luminanceBehavior.GET
+  def _getLuminanceBehavior(self) -> LuminanceBehavior:
+    """
+    Reads Qt's data member 'QRhiSwapChainHdrInfo::LuminanceBehavior
+    QRhiSwapChainHdrInfo::luminanceBehavior'.
+    """
+    #  reads the data member LuminanceBehavior
+    #      QRhiSwapChainHdrInfo::luminanceBehavior
+    return QRhiSwapChainHdrInfo.LuminanceBehavior(self.uglySide.call(
+        'ritual_get_20QRhiSwapChainHdrInfo17luminanceBehavior',
+    ))
+
+  @sdrWhiteLevel.GET
+  def _getSdrWhiteLevel(self) -> float:
+    """
+    Reads Qt's data member 'float QRhiSwapChainHdrInfo::sdrWhiteLevel'.
+    """
+    #  reads the data member float QRhiSwapChainHdrInfo::sdrWhiteLevel
+    return self.uglySide.call(
+        'ritual_get_20QRhiSwapChainHdrInfo13sdrWhiteLevel',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @limitsType.SET
+  def _setLimitsType(self, value: LimitsType) -> None:
+    """
+    Writes Qt's data member 'QRhiSwapChainHdrInfo::LimitsType
+    QRhiSwapChainHdrInfo::limitsType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiSwapChainHdrInfo.LimitsType):
+      raise TypeException(
+          'limitsType', value, QRhiSwapChainHdrInfo.LimitsType)
+    #  writes the data member LimitsType QRhiSwapChainHdrInfo::limitsType
+    self.uglySide.call(
+        'ritual_set_20QRhiSwapChainHdrInfo10limitsType', value.value,
+    )
+
+  @luminanceBehavior.SET
+  def _setLuminanceBehavior(self, value: LuminanceBehavior) -> None:
+    """
+    Writes Qt's data member 'QRhiSwapChainHdrInfo::LuminanceBehavior
+    QRhiSwapChainHdrInfo::luminanceBehavior'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiSwapChainHdrInfo.LuminanceBehavior):
+      raise TypeException(
+          'luminanceBehavior', value, QRhiSwapChainHdrInfo.LuminanceBehavior)
+    #  writes the data member LuminanceBehavior
+    #      QRhiSwapChainHdrInfo::luminanceBehavior
+    self.uglySide.call(
+        'ritual_set_20QRhiSwapChainHdrInfo17luminanceBehavior', value.value,
+    )
+
+  @sdrWhiteLevel.SET
+  def _setSdrWhiteLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QRhiSwapChainHdrInfo::sdrWhiteLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('sdrWhiteLevel', value, int, float)
+    #  writes the data member float QRhiSwapChainHdrInfo::sdrWhiteLevel
+    self.uglySide.call(
+        'ritual_set_20QRhiSwapChainHdrInfo13sdrWhiteLevel', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,9 +204,59 @@ class QRhiSwapChainHdrInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiSwapChainHdrInfo:
+    """
+    Gives a new QRhiSwapChainHdrInfo made by Qt's copy constructor: a C++
+    QRhiSwapChainHdrInfo of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRhiSwapChainHdrInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiSwapChainHdrInfo:
+    """As '__copy__': C++ copies a QRhiSwapChainHdrInfo whole."""
+    return QRhiSwapChainHdrInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiSwapChainHdrInfo::QRhiSwapChainHdrInfo()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiswapchainhdrinfo.html#QRhiSwapChainHdrInfo
+    """
+    #  QRhiSwapChainHdrInfo::QRhiSwapChainHdrInfo()
+    self._noteCreation(QRhiSwapChainHdrInfo, lambda: Rituals.call(
+        'ritual_ZN20QRhiSwapChainHdrInfoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiSwapChainHdrInfo) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiSwapChainHdrInfo::QRhiSwapChainHdrInfo(const QRhiSwapChainHdrInfo
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiswapchainhdrinfo.html#QRhiSwapChainHdrInfo
+
+    Parameters
+    ----------
+
+    other : QRhiSwapChainHdrInfo
+      Passed on as a value: Qt reads the C++ QRhiSwapChainHdrInfo, which
+      stays Python's own.
+    """
+    #  QRhiSwapChainHdrInfo::QRhiSwapChainHdrInfo(const QRhiSwapChainHdrInfo
+    #      &other)
+    self._noteCreation(QRhiSwapChainHdrInfo, lambda: Rituals.call(
+        'ritual_ZN20QRhiSwapChainHdrInfoC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

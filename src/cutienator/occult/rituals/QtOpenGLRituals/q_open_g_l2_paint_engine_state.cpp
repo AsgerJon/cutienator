@@ -85,3 +85,177 @@ void ritual_ZN24QOpenGL2PaintEngineStateD1Ev(
     QOpenGL2PaintEngineState *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+
+//  reads the data member uint QOpenGL2PaintEngineState::isNew
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QOpenGL2PaintEngineState5isNew(
+    QOpenGL2PaintEngineState *self) {
+  return self->isNew;
+}
+
+//  writes the data member uint QOpenGL2PaintEngineState::isNew
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGL2PaintEngineState5isNew(
+    QOpenGL2PaintEngineState *self,
+    uint value) {
+  self->isNew = value;
+}
+
+//  reads the data member uint QOpenGL2PaintEngineState::needsClipBufferClear
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QOpenGL2PaintEngineState20needsClipBufferClear(
+    QOpenGL2PaintEngineState *self) {
+  return self->needsClipBufferClear;
+}
+
+//  writes the data member uint
+//      QOpenGL2PaintEngineState::needsClipBufferClear
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGL2PaintEngineState20needsClipBufferClear(
+    QOpenGL2PaintEngineState *self,
+    uint value) {
+  self->needsClipBufferClear = value;
+}
+
+//  reads the data member uint QOpenGL2PaintEngineState::clipTestEnabled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QOpenGL2PaintEngineState15clipTestEnabled(
+    QOpenGL2PaintEngineState *self) {
+  return self->clipTestEnabled;
+}
+
+//  writes the data member uint QOpenGL2PaintEngineState::clipTestEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGL2PaintEngineState15clipTestEnabled(
+    QOpenGL2PaintEngineState *self,
+    uint value) {
+  self->clipTestEnabled = value;
+}
+
+//  reads the data member uint QOpenGL2PaintEngineState::canRestoreClip
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QOpenGL2PaintEngineState14canRestoreClip(
+    QOpenGL2PaintEngineState *self) {
+  return self->canRestoreClip;
+}
+
+//  writes the data member uint QOpenGL2PaintEngineState::canRestoreClip
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGL2PaintEngineState14canRestoreClip(
+    QOpenGL2PaintEngineState *self,
+    uint value) {
+  self->canRestoreClip = value;
+}
+
+//  reads the data member uint QOpenGL2PaintEngineState::matrixChanged
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QOpenGL2PaintEngineState13matrixChanged(
+    QOpenGL2PaintEngineState *self) {
+  return self->matrixChanged;
+}
+
+//  writes the data member uint QOpenGL2PaintEngineState::matrixChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGL2PaintEngineState13matrixChanged(
+    QOpenGL2PaintEngineState *self,
+    uint value) {
+  self->matrixChanged = value;
+}
+
+//  reads the data member uint
+//      QOpenGL2PaintEngineState::compositionModeChanged
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QOpenGL2PaintEngineState22compositionModeChanged(
+    QOpenGL2PaintEngineState *self) {
+  return self->compositionModeChanged;
+}
+
+//  writes the data member uint
+//      QOpenGL2PaintEngineState::compositionModeChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGL2PaintEngineState22compositionModeChanged(
+    QOpenGL2PaintEngineState *self,
+    uint value) {
+  self->compositionModeChanged = value;
+}
+
+//  reads the data member uint QOpenGL2PaintEngineState::opacityChanged
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QOpenGL2PaintEngineState14opacityChanged(
+    QOpenGL2PaintEngineState *self) {
+  return self->opacityChanged;
+}
+
+//  writes the data member uint QOpenGL2PaintEngineState::opacityChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGL2PaintEngineState14opacityChanged(
+    QOpenGL2PaintEngineState *self,
+    uint value) {
+  self->opacityChanged = value;
+}
+
+//  reads the data member uint QOpenGL2PaintEngineState::renderHintsChanged
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QOpenGL2PaintEngineState18renderHintsChanged(
+    QOpenGL2PaintEngineState *self) {
+  return self->renderHintsChanged;
+}
+
+//  writes the data member uint QOpenGL2PaintEngineState::renderHintsChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGL2PaintEngineState18renderHintsChanged(
+    QOpenGL2PaintEngineState *self,
+    uint value) {
+  self->renderHintsChanged = value;
+}
+
+//  reads the data member uint QOpenGL2PaintEngineState::clipChanged
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QOpenGL2PaintEngineState11clipChanged(
+    QOpenGL2PaintEngineState *self) {
+  return self->clipChanged;
+}
+
+//  writes the data member uint QOpenGL2PaintEngineState::clipChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGL2PaintEngineState11clipChanged(
+    QOpenGL2PaintEngineState *self,
+    uint value) {
+  self->clipChanged = value;
+}
+
+//  reads the data member uint QOpenGL2PaintEngineState::currentClip
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QOpenGL2PaintEngineState11currentClip(
+    QOpenGL2PaintEngineState *self) {
+  return self->currentClip;
+}
+
+//  writes the data member uint QOpenGL2PaintEngineState::currentClip
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGL2PaintEngineState11currentClip(
+    QOpenGL2PaintEngineState *self,
+    uint value) {
+  self->currentClip = value;
+}
+
+//  reads the data member QRect QOpenGL2PaintEngineState::rectangleClip
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_24QOpenGL2PaintEngineState13rectangleClip(
+    QOpenGL2PaintEngineState *self) {
+  return &self->rectangleClip;
+}
+
+//  writes the data member QRect QOpenGL2PaintEngineState::rectangleClip
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGL2PaintEngineState13rectangleClip(
+    QOpenGL2PaintEngineState *self,
+    const QRect *value) {
+  self->rectangleClip = *value;
+}

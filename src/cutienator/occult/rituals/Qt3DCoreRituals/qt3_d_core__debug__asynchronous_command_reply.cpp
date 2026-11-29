@@ -104,3 +104,58 @@ void ritual_ZN8Qt3DCore5Debug24AsynchronousCommandReply8finishedEPS1_(
     Qt3DCore::Debug::AsynchronousCommandReply *reply) {
   self->finished(reply);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray
+//      Qt3DCore::Debug::AsynchronousCommandReply::m_data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_8Qt3DCore5Debug24AsynchronousCommandReply6m_data(
+    Qt3DCore::Debug::AsynchronousCommandReply *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QByteArray
+//      Qt3DCore::Debug::AsynchronousCommandReply::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Debug24AsynchronousCommandReply6m_data(
+    Qt3DCore::Debug::AsynchronousCommandReply *self,
+    const QByteArray *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QString
+//      Qt3DCore::Debug::AsynchronousCommandReply::m_commandName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8Qt3DCore5Debug24AsynchronousCommandReply13m_commandName(
+    Qt3DCore::Debug::AsynchronousCommandReply *self) {
+  return new QString(self->m_commandName);
+}
+
+//  writes the data member QString
+//      Qt3DCore::Debug::AsynchronousCommandReply::m_commandName
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Debug24AsynchronousCommandReply13m_commandName(
+    Qt3DCore::Debug::AsynchronousCommandReply *self,
+    const QString *value) {
+  self->m_commandName = *value;
+}
+
+//  reads the data member bool
+//      Qt3DCore::Debug::AsynchronousCommandReply::m_finished
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore5Debug24AsynchronousCommandReply10m_finished(
+    Qt3DCore::Debug::AsynchronousCommandReply *self) {
+  return self->m_finished;
+}
+
+//  writes the data member bool
+//      Qt3DCore::Debug::AsynchronousCommandReply::m_finished
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Debug24AsynchronousCommandReply10m_finished(
+    Qt3DCore::Debug::AsynchronousCommandReply *self,
+    bool value) {
+  self->m_finished = value;
+}

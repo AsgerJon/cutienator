@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QClipPlaneForeignD1Ev(QClipPlaneForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QClipPlaneForeign::QClipPlaneForeign()
+extern "C" Q_DECL_EXPORT
+QClipPlaneForeign *ritual_ZN17QClipPlaneForeignC1Ev() {
+  return new QClipPlaneForeign();
+}
+
+//  QClipPlaneForeign::QClipPlaneForeign(const QClipPlaneForeign &other)
+extern "C" Q_DECL_EXPORT
+QClipPlaneForeign *ritual_ZN17QClipPlaneForeignC1ERKS_(
+    const QClipPlaneForeign *other) {
+  return new QClipPlaneForeign(*other);
+}

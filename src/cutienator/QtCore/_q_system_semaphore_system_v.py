@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,8 +52,10 @@ class QSystemSemaphoreSystemV(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSystemSemaphoreSystemV that has a ritual and that
   Python can call so far, 3 names in all: 'supports', 'runtimeSupportCheck',
-  'cleanHandle'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'cleanHandle'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QSystemSemaphoreSystemV that Python can read are
+  attributes, 5 in all: 'nativeKeyFile', 'unix_key', 'semaphore',
+  'createdFile', 'createdSemaphore'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +70,7 @@ class QSystemSemaphoreSystemV(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 6 functions Qt declares: 1 cannot be called and cannot be called
+  1 of the 8 functions Qt declares: 1 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -142,6 +147,16 @@ class QSystemSemaphoreSystemV(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSystemSemaphoreSystemV, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  nativeKeyFile = Field()
+  unix_key = Field()
+  semaphore = Field()
+  createdFile = Field()
+  createdSemaphore = Field()
 
   #  Virtual Variables
 
@@ -149,9 +164,134 @@ class QSystemSemaphoreSystemV(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @nativeKeyFile.GET
+  def _getNativeKeyFile(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSystemSemaphoreSystemV::nativeKeyFile' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSystemSemaphoreSystemV. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QSystemSemaphoreSystemV::nativeKeyFile
+    address = self.uglySide.call(
+        'ritual_get_23QSystemSemaphoreSystemV13nativeKeyFile',
+    )
+    from . import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @unix_key.GET
+  def _getUnix_key(self) -> int:
+    """
+    Reads Qt's data member 'key_t QSystemSemaphoreSystemV::unix_key'.
+    """
+    #  reads the data member key_t QSystemSemaphoreSystemV::unix_key
+    return self.uglySide.call(
+        'ritual_get_23QSystemSemaphoreSystemV8unix_key',
+    )
+
+  @semaphore.GET
+  def _getSemaphore(self) -> int:
+    """
+    Reads Qt's data member 'int QSystemSemaphoreSystemV::semaphore'.
+    """
+    #  reads the data member int QSystemSemaphoreSystemV::semaphore
+    return self.uglySide.call(
+        'ritual_get_23QSystemSemaphoreSystemV9semaphore',
+    )
+
+  @createdFile.GET
+  def _getCreatedFile(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSystemSemaphoreSystemV::createdFile'.
+    """
+    #  reads the data member bool QSystemSemaphoreSystemV::createdFile
+    return self.uglySide.call(
+        'ritual_get_23QSystemSemaphoreSystemV11createdFile',
+    )
+
+  @createdSemaphore.GET
+  def _getCreatedSemaphore(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSystemSemaphoreSystemV::createdSemaphore'.
+    """
+    #  reads the data member bool QSystemSemaphoreSystemV::createdSemaphore
+    return self.uglySide.call(
+        'ritual_get_23QSystemSemaphoreSystemV16createdSemaphore',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nativeKeyFile.SET
+  def _setNativeKeyFile(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSystemSemaphoreSystemV::nativeKeyFile'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('nativeKeyFile', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSystemSemaphoreSystemV::nativeKeyFile
+    self.uglySide.call(
+        'ritual_set_23QSystemSemaphoreSystemV13nativeKeyFile',
+        self._valueOf(value),
+    )
+
+  @unix_key.SET
+  def _setUnix_key(self, value: int) -> None:
+    """
+    Writes Qt's data member 'key_t QSystemSemaphoreSystemV::unix_key'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('unix_key', value, int)
+    #  writes the data member key_t QSystemSemaphoreSystemV::unix_key
+    self.uglySide.call(
+        'ritual_set_23QSystemSemaphoreSystemV8unix_key', value,
+    )
+
+  @semaphore.SET
+  def _setSemaphore(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSystemSemaphoreSystemV::semaphore'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('semaphore', value, int)
+    #  writes the data member int QSystemSemaphoreSystemV::semaphore
+    self.uglySide.call(
+        'ritual_set_23QSystemSemaphoreSystemV9semaphore', value,
+    )
+
+  @createdFile.SET
+  def _setCreatedFile(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSystemSemaphoreSystemV::createdFile'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('createdFile', value, bool)
+    #  writes the data member bool QSystemSemaphoreSystemV::createdFile
+    self.uglySide.call(
+        'ritual_set_23QSystemSemaphoreSystemV11createdFile', value,
+    )
+
+  @createdSemaphore.SET
+  def _setCreatedSemaphore(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSystemSemaphoreSystemV::createdSemaphore'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('createdSemaphore', value, bool)
+    #  writes the data member bool QSystemSemaphoreSystemV::createdSemaphore
+    self.uglySide.call(
+        'ritual_set_23QSystemSemaphoreSystemV16createdSemaphore', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,9 +301,59 @@ class QSystemSemaphoreSystemV(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSystemSemaphoreSystemV:
+    """
+    Gives a new QSystemSemaphoreSystemV made by Qt's copy constructor: a C++
+    QSystemSemaphoreSystemV of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSystemSemaphoreSystemV(self)
+
+  def __deepcopy__(self, memo: dict) -> QSystemSemaphoreSystemV:
+    """As '__copy__': C++ copies a QSystemSemaphoreSystemV whole."""
+    return QSystemSemaphoreSystemV(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSystemSemaphoreSystemV::QSystemSemaphoreSystemV()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsystemsemaphoresystemv.html
+    """
+    #  QSystemSemaphoreSystemV::QSystemSemaphoreSystemV()
+    self._noteCreation(QSystemSemaphoreSystemV, lambda: Rituals.call(
+        'ritual_ZN23QSystemSemaphoreSystemVC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSystemSemaphoreSystemV) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSystemSemaphoreSystemV::QSystemSemaphoreSystemV(const
+    QSystemSemaphoreSystemV &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsystemsemaphoresystemv.html
+
+    Parameters
+    ----------
+
+    other : QSystemSemaphoreSystemV
+      Passed on as a value: Qt reads the C++ QSystemSemaphoreSystemV, which
+      stays Python's own.
+    """
+    #  QSystemSemaphoreSystemV::QSystemSemaphoreSystemV(const
+    #      QSystemSemaphoreSystemV &other)
+    self._noteCreation(QSystemSemaphoreSystemV, lambda: Rituals.call(
+        'ritual_ZN23QSystemSemaphoreSystemVC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

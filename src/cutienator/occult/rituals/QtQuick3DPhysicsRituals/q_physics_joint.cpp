@@ -414,3 +414,174 @@ bool ritual_take_QPhysicsJoint(
     void *call) {
   return static_cast<CuteQPhysicsJoint *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QAbstractPhysicsBody * QPhysicsJoint::m_bodyA
+extern "C" Q_DECL_EXPORT
+QAbstractPhysicsBody *ritual_get_13QPhysicsJoint7m_bodyA(
+    QPhysicsJoint *self) {
+  return self->m_bodyA;
+}
+
+//  writes the data member QAbstractPhysicsBody * QPhysicsJoint::m_bodyA
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsJoint7m_bodyA(
+    QPhysicsJoint *self,
+    QAbstractPhysicsBody *value) {
+  self->m_bodyA = value;
+}
+
+//  reads the data member QAbstractPhysicsBody * QPhysicsJoint::m_bodyB
+extern "C" Q_DECL_EXPORT
+QAbstractPhysicsBody *ritual_get_13QPhysicsJoint7m_bodyB(
+    QPhysicsJoint *self) {
+  return self->m_bodyB;
+}
+
+//  writes the data member QAbstractPhysicsBody * QPhysicsJoint::m_bodyB
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsJoint7m_bodyB(
+    QPhysicsJoint *self,
+    QAbstractPhysicsBody *value) {
+  self->m_bodyB = value;
+}
+
+//  reads the data member QVector3D QPhysicsJoint::m_positionA
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_13QPhysicsJoint11m_positionA(QPhysicsJoint *self) {
+  return &self->m_positionA;
+}
+
+//  writes the data member QVector3D QPhysicsJoint::m_positionA
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsJoint11m_positionA(
+    QPhysicsJoint *self,
+    const QVector3D *value) {
+  self->m_positionA = *value;
+}
+
+//  reads the data member QVector3D QPhysicsJoint::m_positionB
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_13QPhysicsJoint11m_positionB(QPhysicsJoint *self) {
+  return &self->m_positionB;
+}
+
+//  writes the data member QVector3D QPhysicsJoint::m_positionB
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsJoint11m_positionB(
+    QPhysicsJoint *self,
+    const QVector3D *value) {
+  self->m_positionB = *value;
+}
+
+//  reads the data member QQuaternion QPhysicsJoint::m_orientationA
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_13QPhysicsJoint14m_orientationA(
+    QPhysicsJoint *self) {
+  return &self->m_orientationA;
+}
+
+//  writes the data member QQuaternion QPhysicsJoint::m_orientationA
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsJoint14m_orientationA(
+    QPhysicsJoint *self,
+    const QQuaternion *value) {
+  self->m_orientationA = *value;
+}
+
+//  reads the data member QQuaternion QPhysicsJoint::m_orientationB
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_13QPhysicsJoint14m_orientationB(
+    QPhysicsJoint *self) {
+  return &self->m_orientationB;
+}
+
+//  writes the data member QQuaternion QPhysicsJoint::m_orientationB
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsJoint14m_orientationB(
+    QPhysicsJoint *self,
+    const QQuaternion *value) {
+  self->m_orientationB = *value;
+}
+
+//  reads the data member physx::PxJoint * QPhysicsJoint::m_joint
+extern "C" Q_DECL_EXPORT
+physx::PxJoint *ritual_get_13QPhysicsJoint7m_joint(QPhysicsJoint *self) {
+  return self->m_joint;
+}
+
+//  writes the data member physx::PxJoint * QPhysicsJoint::m_joint
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsJoint7m_joint(
+    QPhysicsJoint *self,
+    physx::PxJoint *value) {
+  self->m_joint = value;
+}
+
+//  reads the data member bool QPhysicsJoint::m_needsRebuild
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QPhysicsJoint14m_needsRebuild(QPhysicsJoint *self) {
+  return self->m_needsRebuild;
+}
+
+//  writes the data member bool QPhysicsJoint::m_needsRebuild
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsJoint14m_needsRebuild(
+    QPhysicsJoint *self,
+    bool value) {
+  self->m_needsRebuild = value;
+}
+
+//  reads the data member bool QPhysicsJoint::m_dirtyProperties
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QPhysicsJoint17m_dirtyProperties(QPhysicsJoint *self) {
+  return self->m_dirtyProperties;
+}
+
+//  writes the data member bool QPhysicsJoint::m_dirtyProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsJoint17m_dirtyProperties(
+    QPhysicsJoint *self,
+    bool value) {
+  self->m_dirtyProperties = value;
+}
+
+//  QList<QPhysicsJoint *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QPhysicsJoint *> *ritual_list_make_QPhysicsJoint_ptr() {
+  return new QList<QPhysicsJoint *>();
+}
+
+//  void QList<QPhysicsJoint *>::append(const QPhysicsJoint * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QPhysicsJoint_ptr(
+    QList<QPhysicsJoint *> *self,
+    QPhysicsJoint *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QPhysicsJoint *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QPhysicsJoint_ptr(
+    const QList<QPhysicsJoint *> *self) {
+  return self->size();
+}
+
+//  const QPhysicsJoint * &QList<QPhysicsJoint *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QPhysicsJoint *ritual_list_at_QPhysicsJoint_ptr(
+    const QList<QPhysicsJoint *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QPhysicsJoint *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QPhysicsJoint_ptr(QList<QPhysicsJoint *> *self) {
+  delete self;
+}

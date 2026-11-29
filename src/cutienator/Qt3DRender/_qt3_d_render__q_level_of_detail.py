@@ -14,11 +14,12 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QVector3D
@@ -46,10 +47,11 @@ class QLevelOfDetail(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QLevelOfDetail that has a ritual and
-  that Python can call so far, 16 names in all: 'metaObject', 'tr', 'camera',
-  'currentIndex', 'thresholdType', 'volumeOverride', 'createBoundingSphere',
-  'setCamera', 'setCurrentIndex', 'setThresholdType', 'setVolumeOverride',
-  'cameraChanged', 'currentIndexChanged', 'thresholdTypeChanged',
+  that Python can call so far, 19 names in all: 'metaObject', 'tr', 'camera',
+  'currentIndex', 'thresholdType', 'thresholds', 'volumeOverride',
+  'createBoundingSphere', 'setCamera', 'setCurrentIndex', 'setThresholdType',
+  'setThresholds', 'setVolumeOverride', 'cameraChanged',
+  'currentIndexChanged', 'thresholdTypeChanged', 'thresholdsChanged',
   'volumeOverrideChanged', 'd_func'. It can be made from Python, in 2 ways;
   see '__init__'.
 
@@ -62,13 +64,6 @@ class QLevelOfDetail(Qt3DCore.QComponent):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QLevelOfDetail::~QLevelOfDetail()': the destructor:
     Python never removes a C++ Qt3DRender::QLevelOfDetail.
-  - Qt's 'QList<qreal> Qt3DRender::QLevelOfDetail::thresholds() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'void Qt3DRender::QLevelOfDetail::setThresholds(const QList<qreal>
-    &thresholds)': names 'QList<qreal>', which has no cute class yet.
-  - Qt's 'void Qt3DRender::QLevelOfDetail::thresholdsChanged(const
-    QList<qreal> &thresholds)': names 'QList<qreal>', which has no cute class
-    yet.
   - Qt's 'const QLevelOfDetailPrivate *Qt3DRender::QLevelOfDetail::d_func()
     const': takes in Python what 'QLevelOfDetailPrivate
     *Qt3DRender::QLevelOfDetail::d_func()' takes.
@@ -92,9 +87,6 @@ class QLevelOfDetail(Qt3DCore.QComponent):
   - Qt tells when it has removed the C++ Qt3DRender::QLevelOfDetail. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QLevelOfDetail that has no cute function
-    yet, 'setThresholds', 'thresholds', 'thresholdsChanged', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::QLevelOfDetail, each a class in
@@ -258,6 +250,25 @@ class QLevelOfDetail(Qt3DCore.QComponent):
         'ritual_ZNK10Qt3DRender14QLevelOfDetail13thresholdTypeEv',
     ))
 
+  def thresholds(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> Qt3DRender::QLevelOfDetail::thresholds() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qlevelofdetail.html#thresholds
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> Qt3DRender::QLevelOfDetail::thresholds() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender14QLevelOfDetail10thresholdsEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   def volumeOverride(self) -> Qt3DRender.QLevelOfDetailBoundingSphere:
     """
     Calls Qt's 'QLevelOfDetailBoundingSphere
@@ -349,6 +360,30 @@ class QLevelOfDetail(Qt3DCore.QComponent):
         'ritual_ZN10Qt3DRender14QLevelOfDetail16setThresholdTypeENS0_13Thre'
         'sholdTypeE',
         thresholdType.value,
+    )
+
+  @overload(QList[float])
+  def setThresholds(self, thresholds: QList[float]) -> None:
+    """
+    Calls Qt's 'void Qt3DRender::QLevelOfDetail::setThresholds(const
+    QList<qreal> &thresholds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qlevelofdetail.html#setThresholds
+
+    Parameters
+    ----------
+
+    thresholds : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DRender::QLevelOfDetail::setThresholds(const QList<qreal>
+    #      &thresholds)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender14QLevelOfDetail13setThresholdsERK5QListIdE',
+        self._valueOf(thresholds),
     )
 
   @overload(WAIT['Qt3DRender.QLevelOfDetailBoundingSphere'])
@@ -579,6 +614,31 @@ class QLevelOfDetail(Qt3DCore.QComponent):
         thresholdType.value,
     )
 
+  @overload(QList[float])
+  def thresholdsChanged(self, thresholds: QList[float]) -> None:
+    """
+    Calls Qt's 'void Qt3DRender::QLevelOfDetail::thresholdsChanged(const
+    QList<qreal> &thresholds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qlevelofdetail.html#thresholdsChanged
+
+    Parameters
+    ----------
+
+    thresholds : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DRender::QLevelOfDetail::thresholdsChanged(const QList<qreal>
+    #      &thresholds)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender14QLevelOfDetail17thresholdsChangedERK5QListI'
+        'dE',
+        self._valueOf(thresholds),
+    )
+
   @overload(WAIT['Qt3DRender.QLevelOfDetailBoundingSphere'])
   def volumeOverrideChanged(
       self,
@@ -625,39 +685,3 @@ class QLevelOfDetail(Qt3DCore.QComponent):
         'ritual_ZN10Qt3DRender14QLevelOfDetail6d_funcEv',
     )
     return Qt3DRender.QLevelOfDetailPrivate._cuteAt(address)
-
-  @staticmethod
-  def setThresholds(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DRender::QLevelOfDetail::setThresholds(const QList<qreal>
-    &thresholds)': names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QLevelOfDetail.setThresholds' has no cute function "
-        "yet. Qt's 'void Qt3DRender::QLevelOfDetail::setThresholds(const "
-        "QList<qreal> &thresholds)': names 'QList<qreal>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def thresholds(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> Qt3DRender::QLevelOfDetail::thresholds() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QLevelOfDetail.thresholds' has no cute function yet. "
-        "Qt's 'QList<qreal> Qt3DRender::QLevelOfDetail::thresholds() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def thresholdsChanged(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DRender::QLevelOfDetail::thresholdsChanged(const
-    QList<qreal> &thresholds)': names 'QList<qreal>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QLevelOfDetail.thresholdsChanged' has no cute function "
-        "yet. Qt's 'void "
-        "Qt3DRender::QLevelOfDetail::thresholdsChanged(const QList<qreal> "
-        "&thresholds)': names 'QList<qreal>', which has no cute class yet.")

@@ -91,3 +91,71 @@ bool ritual_ZN18qdesigner_internal9MorphMenu12populateMenuEP7QWidgetP28QDesigner
     QDesignerFormWindowInterface *fw) {
   return self->populateMenu(w, fw);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAction *
+//      qdesigner_internal::MorphMenu::m_subMenuAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal9MorphMenu15m_subMenuAction(
+    qdesigner_internal::MorphMenu *self) {
+  return self->m_subMenuAction;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::MorphMenu::m_subMenuAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal9MorphMenu15m_subMenuAction(
+    qdesigner_internal::MorphMenu *self,
+    QAction *value) {
+  self->m_subMenuAction = value;
+}
+
+//  reads the data member QMenu * qdesigner_internal::MorphMenu::m_menu
+extern "C" Q_DECL_EXPORT
+QMenu *ritual_get_18qdesigner_internal9MorphMenu6m_menu(
+    qdesigner_internal::MorphMenu *self) {
+  return self->m_menu;
+}
+
+//  writes the data member QMenu * qdesigner_internal::MorphMenu::m_menu
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal9MorphMenu6m_menu(
+    qdesigner_internal::MorphMenu *self,
+    QMenu *value) {
+  self->m_menu = value;
+}
+
+//  reads the data member QWidget * qdesigner_internal::MorphMenu::m_widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal9MorphMenu8m_widget(
+    qdesigner_internal::MorphMenu *self) {
+  return self->m_widget;
+}
+
+//  writes the data member QWidget * qdesigner_internal::MorphMenu::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal9MorphMenu8m_widget(
+    qdesigner_internal::MorphMenu *self,
+    QWidget *value) {
+  self->m_widget = value;
+}
+
+//  reads the data member QDesignerFormWindowInterface *
+//      qdesigner_internal::MorphMenu::m_formWindow
+extern "C" Q_DECL_EXPORT
+QDesignerFormWindowInterface *ritual_get_18qdesigner_internal9MorphMenu12m_formWindow(
+    qdesigner_internal::MorphMenu *self) {
+  return self->m_formWindow;
+}
+
+//  writes the data member QDesignerFormWindowInterface *
+//      qdesigner_internal::MorphMenu::m_formWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal9MorphMenu12m_formWindow(
+    qdesigner_internal::MorphMenu *self,
+    QDesignerFormWindowInterface *value) {
+  self->m_formWindow = value;
+}

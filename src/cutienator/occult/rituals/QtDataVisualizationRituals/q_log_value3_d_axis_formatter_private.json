@@ -38,6 +38,54 @@
     ],
     "ritual_take_QLogValue3DAxisFormatterPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_31QLogValue3DAxisFormatterPrivate6m_base": [
+      "double", "address"
+    ],
+    "ritual_set_31QLogValue3DAxisFormatterPrivate6m_base": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_31QLogValue3DAxisFormatterPrivate8m_logMin": [
+      "double", "address"
+    ],
+    "ritual_set_31QLogValue3DAxisFormatterPrivate8m_logMin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_31QLogValue3DAxisFormatterPrivate8m_logMax": [
+      "double", "address"
+    ],
+    "ritual_set_31QLogValue3DAxisFormatterPrivate8m_logMax": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_31QLogValue3DAxisFormatterPrivate20m_logRangeNormalizer": [
+      "double", "address"
+    ],
+    "ritual_set_31QLogValue3DAxisFormatterPrivate20m_logRangeNormalizer": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_31QLogValue3DAxisFormatterPrivate13m_autoSubGrid": [
+      "bool", "address"
+    ],
+    "ritual_set_31QLogValue3DAxisFormatterPrivate13m_autoSubGrid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QLogValue3DAxisFormatterPrivate16m_showEdgeLabels": [
+      "bool", "address"
+    ],
+    "ritual_set_31QLogValue3DAxisFormatterPrivate16m_showEdgeLabels": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QLogValue3DAxisFormatterPrivate16m_evenMinSegment": [
+      "bool", "address"
+    ],
+    "ritual_set_31QLogValue3DAxisFormatterPrivate16m_evenMinSegment": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QLogValue3DAxisFormatterPrivate16m_evenMaxSegment": [
+      "bool", "address"
+    ],
+    "ritual_set_31QLogValue3DAxisFormatterPrivate16m_evenMaxSegment": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -20,6 +20,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList, QMap
 from . import QQuickImageProviderOptions
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -69,6 +70,8 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQuickPixmap::~QQuickPixmap()': the destructor: Python never
     removes a C++ QQuickPixmap.
+  - Qt's 'reads the data member QQuickPixmapData * QQuickPixmap::d': gives
+    'QQuickPixmapData', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -1220,3 +1223,32 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QQuickPixmap23connectDownloadProgressEP7QObjecti',
         self._addressOf(object, 'QObject'), method,
     )
+
+
+#  Qt's 'QList<QQuickPixmap *>': the list of QQuickPixmap, which
+#  'QList[QQuickPixmap]' gives. It is made here, so that there is one as soon
+#  as there can be a QQuickPixmap.
+QList.createKind(
+    QQuickPixmap, 'address',
+    make='ritual_list_make_QQuickPixmap_ptr',
+    add='ritual_list_add_QQuickPixmap_ptr',
+    size='ritual_list_size_QQuickPixmap_ptr',
+    at='ritual_list_at_QQuickPixmap_ptr',
+    drop='ritual_list_drop_QQuickPixmap_ptr',
+)
+
+
+#  Qt's 'QMap<int, QQuickPixmap *>': the QMap from a number to QQuickPixmap,
+#  which 'QMap[int, QQuickPixmap]' gives. It is completed here, in the file
+#  of the class of its values.
+QMap.createKind(
+    int, QQuickPixmap, 'address',
+    make='ritual_map_make_QMap_int_QQuickPixmap_ptr',
+    put='ritual_map_put_QMap_int_QQuickPixmap_ptr',
+    size='ritual_map_size_QMap_int_QQuickPixmap_ptr',
+    key='ritual_map_key_QMap_int_QQuickPixmap_ptr',
+    value='ritual_map_value_QMap_int_QQuickPixmap_ptr',
+    has='ritual_map_has_QMap_int_QQuickPixmap_ptr',
+    get='ritual_map_get_QMap_int_QQuickPixmap_ptr',
+    drop='ritual_map_drop_QMap_int_QQuickPixmap_ptr',
+)

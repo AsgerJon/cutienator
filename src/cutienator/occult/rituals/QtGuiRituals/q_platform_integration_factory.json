@@ -11,6 +11,8 @@
     "ritual_ZN27QPlatformIntegrationFactory6createERK7QStringRK5QListIS0_ERiPPcS2_": [
       "address", "text", "address", "address", "address", "text"
     ],
-    "ritual_ZN27QPlatformIntegrationFactoryD1Ev": ["nothing", "address"]
+    "ritual_ZN27QPlatformIntegrationFactoryD1Ev": ["nothing", "address"],
+    "ritual_ZN27QPlatformIntegrationFactoryC1Ev": ["address"],
+    "ritual_ZN27QPlatformIntegrationFactoryC1ERKS_": ["address", "address"]
   }
 }

@@ -116,3 +116,150 @@ void ritual_ZN18QThreadPoolPrivate19stealAndRunRunnableEP9QRunnable(
     QRunnable *runnable) {
   self->stealAndRunRunnable(runnable);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QueuePage *> QThreadPoolPrivate::queue
+extern "C" Q_DECL_EXPORT
+QList<QueuePage *> *ritual_get_18QThreadPoolPrivate5queue(
+    QThreadPoolPrivate *self) {
+  return &self->queue;
+}
+
+//  writes the data member QList<QueuePage *> QThreadPoolPrivate::queue
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QThreadPoolPrivate5queue(
+    QThreadPoolPrivate *self,
+    const QList<QueuePage *> *value) {
+  self->queue = *value;
+}
+
+//  reads the data member QString QThreadPoolPrivate::objectName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QThreadPoolPrivate10objectName(
+    QThreadPoolPrivate *self) {
+  return new QString(self->objectName);
+}
+
+//  writes the data member QString QThreadPoolPrivate::objectName
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QThreadPoolPrivate10objectName(
+    QThreadPoolPrivate *self,
+    const QString *value) {
+  self->objectName = *value;
+}
+
+//  reads the data member std::chrono::duration<int, std::milli>
+//      QThreadPoolPrivate::expiryTimeout
+extern "C" Q_DECL_EXPORT
+long long ritual_get_18QThreadPoolPrivate13expiryTimeout(
+    QThreadPoolPrivate *self) {
+  return static_cast<long long>(self->expiryTimeout.count());
+}
+
+//  writes the data member std::chrono::duration<int, std::milli>
+//      QThreadPoolPrivate::expiryTimeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QThreadPoolPrivate13expiryTimeout(
+    QThreadPoolPrivate *self,
+    long long value) {
+  self->expiryTimeout = std::chrono::duration<int, std::milli>(value);
+}
+
+//  reads the data member int QThreadPoolPrivate::requestedMaxThreadCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QThreadPoolPrivate23requestedMaxThreadCount(
+    QThreadPoolPrivate *self) {
+  return self->requestedMaxThreadCount;
+}
+
+//  writes the data member int QThreadPoolPrivate::requestedMaxThreadCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QThreadPoolPrivate23requestedMaxThreadCount(
+    QThreadPoolPrivate *self,
+    int value) {
+  self->requestedMaxThreadCount = value;
+}
+
+//  reads the data member int QThreadPoolPrivate::reservedThreads
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QThreadPoolPrivate15reservedThreads(
+    QThreadPoolPrivate *self) {
+  return self->reservedThreads;
+}
+
+//  writes the data member int QThreadPoolPrivate::reservedThreads
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QThreadPoolPrivate15reservedThreads(
+    QThreadPoolPrivate *self,
+    int value) {
+  self->reservedThreads = value;
+}
+
+//  reads the data member int QThreadPoolPrivate::activeThreads
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QThreadPoolPrivate13activeThreads(
+    QThreadPoolPrivate *self) {
+  return self->activeThreads;
+}
+
+//  writes the data member int QThreadPoolPrivate::activeThreads
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QThreadPoolPrivate13activeThreads(
+    QThreadPoolPrivate *self,
+    int value) {
+  self->activeThreads = value;
+}
+
+//  reads the data member uint QThreadPoolPrivate::stackSize
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QThreadPoolPrivate9stackSize(QThreadPoolPrivate *self) {
+  return self->stackSize;
+}
+
+//  writes the data member uint QThreadPoolPrivate::stackSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QThreadPoolPrivate9stackSize(
+    QThreadPoolPrivate *self,
+    uint value) {
+  self->stackSize = value;
+}
+
+//  reads the data member QThread::Priority
+//      QThreadPoolPrivate::threadPriority
+extern "C" Q_DECL_EXPORT
+QThread::Priority ritual_get_18QThreadPoolPrivate14threadPriority(
+    QThreadPoolPrivate *self) {
+  return self->threadPriority;
+}
+
+//  writes the data member QThread::Priority
+//      QThreadPoolPrivate::threadPriority
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QThreadPoolPrivate14threadPriority(
+    QThreadPoolPrivate *self,
+    QThread::Priority value) {
+  self->threadPriority = value;
+}
+
+//  reads the data member QThread::QualityOfService
+//      QThreadPoolPrivate::serviceLevel
+extern "C" Q_DECL_EXPORT
+QThread::QualityOfService ritual_get_18QThreadPoolPrivate12serviceLevel(
+    QThreadPoolPrivate *self) {
+  return self->serviceLevel;
+}
+
+//  writes the data member QThread::QualityOfService
+//      QThreadPoolPrivate::serviceLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QThreadPoolPrivate12serviceLevel(
+    QThreadPoolPrivate *self,
+    QThread::QualityOfService value) {
+  self->serviceLevel = value;
+}

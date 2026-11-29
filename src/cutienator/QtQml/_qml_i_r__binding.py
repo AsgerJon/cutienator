@@ -14,7 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from . import QV4
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class Binding(QV4.CompiledData.Binding):
@@ -33,8 +46,10 @@ class Binding(QV4.CompiledData.Binding):
   What exists
   -----------
 
-  No function of Qt's QmlIR::Binding yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QmlIR::Binding yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QmlIR::Binding that Python
+  can read are attributes, 2 in all: 'offset', 'next'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +93,13 @@ class Binding(QV4.CompiledData.Binding):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlIR::Binding, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  offset = Field()
+  next = Field()
 
   #  Virtual Variables
 
@@ -85,9 +107,50 @@ class Binding(QV4.CompiledData.Binding):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @offset.GET
+  def _getOffset(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QmlIR::Binding::offset'.
+    """
+    #  reads the data member quint32 QmlIR::Binding::offset
+    return self.uglySide.call('ritual_get_5QmlIR7Binding6offset')
+
+  @next.GET
+  def _getNext(self) -> Optional[Binding]:
+    """
+    Reads Qt's data member 'QmlIR::Binding * QmlIR::Binding::next'.
+    """
+    #  reads the data member Binding * QmlIR::Binding::next
+    address = self.uglySide.call('ritual_get_5QmlIR7Binding4next')
+    return Binding._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @offset.SET
+  def _setOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QmlIR::Binding::offset'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('offset', value, int)
+    #  writes the data member quint32 QmlIR::Binding::offset
+    self.uglySide.call('ritual_set_5QmlIR7Binding6offset', value)
+
+  @next.SET
+  def _setNext(self, value: Binding) -> None:
+    """
+    Writes Qt's data member 'QmlIR::Binding * QmlIR::Binding::next'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Binding, NoneType)):
+      raise TypeException('next', value, Binding, NoneType)
+    #  writes the data member Binding * QmlIR::Binding::next
+    self.uglySide.call(
+        'ritual_set_5QmlIR7Binding4next', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +160,54 @@ class Binding(QV4.CompiledData.Binding):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Binding:
+    """
+    Gives a new QmlIR::Binding made by Qt's copy constructor: a C++
+    QmlIR::Binding of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Binding(self)
+
+  def __deepcopy__(self, memo: dict) -> Binding:
+    """As '__copy__': C++ copies a QmlIR::Binding whole."""
+    return Binding(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QmlIR::Binding::Binding()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlir-binding.html#Binding
+    """
+    #  QmlIR::Binding::Binding()
+    self._noteCreation(Binding, lambda: Rituals.call(
+        'ritual_ZN5QmlIR7BindingC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Binding) -> None:
+    """
+    Notes what was given, for Qt's 'QmlIR::Binding::Binding(const
+    QmlIR::Binding &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlir-binding.html#Binding
+
+    Parameters
+    ----------
+
+    other : Binding
+      Passed on as a value: Qt reads the C++ QmlIR::Binding, which stays
+      Python's own.
+    """
+    #  QmlIR::Binding::Binding(const QmlIR::Binding &other)
+    self._noteCreation(Binding, lambda: Rituals.call(
+        'ritual_ZN5QmlIR7BindingC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

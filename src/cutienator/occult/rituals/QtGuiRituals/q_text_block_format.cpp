@@ -264,3 +264,14 @@ void ritual_drop_QTextBlockFormat__QList_QTextOption_Tab(
     QList<QTextOption::Tab> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextBlockFormat::QTextBlockFormat(const QTextBlockFormat &other)
+extern "C" Q_DECL_EXPORT
+QTextBlockFormat *ritual_ZN16QTextBlockFormatC1ERKS_(
+    const QTextBlockFormat *other) {
+  return new QTextBlockFormat(*other);
+}

@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -49,7 +51,10 @@ class QStroker(QStrokerOps):
   'emitMoveTo', 'emitLineTo', 'emitCubicTo', 'capForJoinMode',
   'joinModeForCap', 'joinForJoinMode', 'joinModeForJoin',
   'processCurrentSubpath'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QStroker that Python can read are
+  attributes, 9 in all: 'm_strokeWidth', 'm_miterLimit', 'm_capStyle',
+  'm_joinStyle', 'm_back1X', 'm_back1Y', 'm_back2X', 'm_back2Y',
+  'm_forceOpen'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -217,12 +222,102 @@ class QStroker(QStrokerOps):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStroker, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_strokeWidth = Field()
+  m_miterLimit = Field()
+  m_capStyle = Field()
+  m_joinStyle = Field()
+  m_back1X = Field()
+  m_back1Y = Field()
+  m_back2X = Field()
+  m_back2Y = Field()
+  m_forceOpen = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_strokeWidth.GET
+  def _getM_strokeWidth(self) -> float:
+    """
+    Reads Qt's data member 'qfixed QStroker::m_strokeWidth'.
+    """
+    #  reads the data member qfixed QStroker::m_strokeWidth
+    return self.uglySide.call('ritual_get_8QStroker13m_strokeWidth')
+
+  @m_miterLimit.GET
+  def _getM_miterLimit(self) -> float:
+    """
+    Reads Qt's data member 'qfixed QStroker::m_miterLimit'.
+    """
+    #  reads the data member qfixed QStroker::m_miterLimit
+    return self.uglySide.call('ritual_get_8QStroker12m_miterLimit')
+
+  @m_capStyle.GET
+  def _getM_capStyle(self) -> LineJoinMode:
+    """
+    Reads Qt's data member 'QStroker::LineJoinMode QStroker::m_capStyle'.
+    """
+    #  reads the data member LineJoinMode QStroker::m_capStyle
+    return QStroker.LineJoinMode(self.uglySide.call(
+        'ritual_get_8QStroker10m_capStyle',
+    ))
+
+  @m_joinStyle.GET
+  def _getM_joinStyle(self) -> LineJoinMode:
+    """
+    Reads Qt's data member 'QStroker::LineJoinMode QStroker::m_joinStyle'.
+    """
+    #  reads the data member LineJoinMode QStroker::m_joinStyle
+    return QStroker.LineJoinMode(self.uglySide.call(
+        'ritual_get_8QStroker11m_joinStyle',
+    ))
+
+  @m_back1X.GET
+  def _getM_back1X(self) -> float:
+    """
+    Reads Qt's data member 'qfixed QStroker::m_back1X'.
+    """
+    #  reads the data member qfixed QStroker::m_back1X
+    return self.uglySide.call('ritual_get_8QStroker8m_back1X')
+
+  @m_back1Y.GET
+  def _getM_back1Y(self) -> float:
+    """
+    Reads Qt's data member 'qfixed QStroker::m_back1Y'.
+    """
+    #  reads the data member qfixed QStroker::m_back1Y
+    return self.uglySide.call('ritual_get_8QStroker8m_back1Y')
+
+  @m_back2X.GET
+  def _getM_back2X(self) -> float:
+    """
+    Reads Qt's data member 'qfixed QStroker::m_back2X'.
+    """
+    #  reads the data member qfixed QStroker::m_back2X
+    return self.uglySide.call('ritual_get_8QStroker8m_back2X')
+
+  @m_back2Y.GET
+  def _getM_back2Y(self) -> float:
+    """
+    Reads Qt's data member 'qfixed QStroker::m_back2Y'.
+    """
+    #  reads the data member qfixed QStroker::m_back2Y
+    return self.uglySide.call('ritual_get_8QStroker8m_back2Y')
+
+  @m_forceOpen.GET
+  def _getM_forceOpen(self) -> bool:
+    """
+    Reads Qt's data member 'bool QStroker::m_forceOpen'.
+    """
+    #  reads the data member bool QStroker::m_forceOpen
+    return self.uglySide.call('ritual_get_8QStroker11m_forceOpen')
 
   def strokeWidth(self) -> float:
     """
@@ -330,6 +425,105 @@ class QStroker(QStrokerOps):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_strokeWidth.SET
+  def _setM_strokeWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qfixed QStroker::m_strokeWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_strokeWidth', value, int, float)
+    #  writes the data member qfixed QStroker::m_strokeWidth
+    self.uglySide.call('ritual_set_8QStroker13m_strokeWidth', value)
+
+  @m_miterLimit.SET
+  def _setM_miterLimit(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qfixed QStroker::m_miterLimit'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_miterLimit', value, int, float)
+    #  writes the data member qfixed QStroker::m_miterLimit
+    self.uglySide.call('ritual_set_8QStroker12m_miterLimit', value)
+
+  @m_capStyle.SET
+  def _setM_capStyle(self, value: LineJoinMode) -> None:
+    """
+    Writes Qt's data member 'QStroker::LineJoinMode QStroker::m_capStyle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStroker.LineJoinMode):
+      raise TypeException('m_capStyle', value, QStroker.LineJoinMode)
+    #  writes the data member LineJoinMode QStroker::m_capStyle
+    self.uglySide.call('ritual_set_8QStroker10m_capStyle', value.value)
+
+  @m_joinStyle.SET
+  def _setM_joinStyle(self, value: LineJoinMode) -> None:
+    """
+    Writes Qt's data member 'QStroker::LineJoinMode QStroker::m_joinStyle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStroker.LineJoinMode):
+      raise TypeException('m_joinStyle', value, QStroker.LineJoinMode)
+    #  writes the data member LineJoinMode QStroker::m_joinStyle
+    self.uglySide.call('ritual_set_8QStroker11m_joinStyle', value.value)
+
+  @m_back1X.SET
+  def _setM_back1X(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qfixed QStroker::m_back1X'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_back1X', value, int, float)
+    #  writes the data member qfixed QStroker::m_back1X
+    self.uglySide.call('ritual_set_8QStroker8m_back1X', value)
+
+  @m_back1Y.SET
+  def _setM_back1Y(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qfixed QStroker::m_back1Y'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_back1Y', value, int, float)
+    #  writes the data member qfixed QStroker::m_back1Y
+    self.uglySide.call('ritual_set_8QStroker8m_back1Y', value)
+
+  @m_back2X.SET
+  def _setM_back2X(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qfixed QStroker::m_back2X'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_back2X', value, int, float)
+    #  writes the data member qfixed QStroker::m_back2X
+    self.uglySide.call('ritual_set_8QStroker8m_back2X', value)
+
+  @m_back2Y.SET
+  def _setM_back2Y(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qfixed QStroker::m_back2Y'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_back2Y', value, int, float)
+    #  writes the data member qfixed QStroker::m_back2Y
+    self.uglySide.call('ritual_set_8QStroker8m_back2Y', value)
+
+  @m_forceOpen.SET
+  def _setM_forceOpen(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QStroker::m_forceOpen'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_forceOpen', value, bool)
+    #  writes the data member bool QStroker::m_forceOpen
+    self.uglySide.call('ritual_set_8QStroker11m_forceOpen', value)
 
   @overload(float)
   def setStrokeWidth(self, width: float) -> None:

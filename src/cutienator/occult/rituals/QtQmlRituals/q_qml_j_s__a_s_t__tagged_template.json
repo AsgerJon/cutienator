@@ -28,6 +28,16 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST14TaggedTemplate18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14TaggedTemplate4base": ["address", "address"],
+    "ritual_set_6QQmlJS3AST14TaggedTemplate4base": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14TaggedTemplate15templateLiteral": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14TaggedTemplate15templateLiteral": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -72,7 +74,7 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhiImplementation that has a ritual and that Python
-  can call so far, 80 names in all: 'create', 'destroy',
+  can call so far, 81 names in all: 'create', 'destroy',
   'enumerateAdaptersBeforeCreate', 'createGraphicsPipeline',
   'createComputePipeline', 'createShaderResourceBindings', 'createBuffer',
   'createRenderBuffer', 'createTexture', 'createSampler',
@@ -83,24 +85,29 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   'drawIndexed', 'drawIndirect', 'drawIndexedIndirect', 'debugMarkBegin',
   'debugMarkEnd', 'debugMarkMsg', 'beginComputePass', 'endComputePass',
   'setComputePipeline', 'dispatch', 'nativeHandles', 'beginExternal',
-  'endExternal', 'lastCompletedGpuTime', 'ubufAlignment',
-  'supportedShadingRates', 'isYUpInFramebuffer', 'isYUpInNDC',
-  'isClipDepthZeroToOne', 'clipSpaceCorrMatrix', 'isTextureFormatSupported',
-  'isFeatureSupported', 'resourceLimit', 'driverInfo', 'statistics',
-  'makeThreadLocalNativeContextCurrent', 'setQueueSubmitParams',
-  'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
-  'setPipelineCacheData', 'prepareForCreate', 'isCompressedFormat',
-  'compressedFormatInfo', 'textureFormatInfo', 'isStencilSupportingFormat',
-  'registerResource', 'unregisterResource', 'addDeleteLater',
-  'sanityCheckGraphicsPipeline', 'sanityCheckShaderResourceBindings',
-  'sanityCheckResourceOwnership', 'updateLayoutDesc', 'pipelineCacheRhiId',
-  'pipelineCreationStart', 'pipelineCreationEnd',
-  'totalPipelineCreationTime', 'shaderDescVariableFormatToVertexInputFormat',
+  'endExternal', 'lastCompletedGpuTime', 'supportedSampleCounts',
+  'ubufAlignment', 'supportedShadingRates', 'isYUpInFramebuffer',
+  'isYUpInNDC', 'isClipDepthZeroToOne', 'clipSpaceCorrMatrix',
+  'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
+  'driverInfo', 'statistics', 'makeThreadLocalNativeContextCurrent',
+  'setQueueSubmitParams', 'releaseCachedResources', 'isDeviceLost',
+  'pipelineCacheData', 'setPipelineCacheData', 'prepareForCreate',
+  'isCompressedFormat', 'compressedFormatInfo', 'textureFormatInfo',
+  'isStencilSupportingFormat', 'registerResource', 'unregisterResource',
+  'addDeleteLater', 'sanityCheckGraphicsPipeline',
+  'sanityCheckShaderResourceBindings', 'sanityCheckResourceOwnership',
+  'updateLayoutDesc', 'pipelineCacheRhiId', 'pipelineCreationStart',
+  'pipelineCreationEnd', 'totalPipelineCreationTime',
+  'shaderDescVariableFormatToVertexInputFormat',
   'byteSizePerVertexForVertexInputFormat', 'shaderResourceBindingData',
   'sortedBindingLessThan', 'clampedSubResourceUploadSize',
   'clampedSubResourceUploadSizeForSourceData', 'runCleanup'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QRhiImplementation that Python can read are
+  attributes, 11 in all: 'q', 'debugMarkers', 'currentFrameSlot', 'inFrame',
+  'requestedRhiAdapter', 'implType', 'implThread', 'resUpdPoolMap',
+  'lastResUpdIdx', 'pipelineCreationTimer',
+  'accumulatedPipelineCreationTime'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,8 +130,6 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
     QRhiCommandBuffer::IndexFormat indexFormat)': names
     'QRhiCommandBuffer::VertexInput', which has no cute class yet.
-  - Qt's 'QList<int> QRhiImplementation::supportedSampleCounts() const':
-    gives a type Python has no way to take yet.
   - Qt's 'void QRhiImplementation::addCleanupCallback(const
     QRhi::CleanupCallback &callback)': names 'QRhi::CleanupCallback', which
     has no cute class yet.
@@ -142,9 +147,11 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 93 functions Qt declares: 1 leans on 'QRhiMetal; 1 leans on
-  'QRHI_LOG_INFO()', which Qt's source does not mark for use from outside Qt
-  and has no code for that could be taken.
+  3 of the 94 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open; 1 leans on 'QRhiMetal; 1 leans on 'QRHI_LOG_INFO()', which
+  Qt's source does not mark for use from outside Qt and has no code for that
+  could be taken.
 
   What to expect
   --------------
@@ -158,10 +165,10 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QRhiImplementation.
   - Each name of Qt's QRhiImplementation that has no cute function yet,
-    'addCleanupCallback', 'beginFrame', 'beginOffscreenFrame',
+    '__init__', 'addCleanupCallback', 'beginFrame', 'beginOffscreenFrame',
     'effectiveSampleCount', 'newInstance', 'removeCleanupCallback',
-    'setShaderResources', 'setVertexInput', 'supportedSampleCounts', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'setShaderResources', 'setVertexInput', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -743,12 +750,151 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiImplementation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q = Field()
+  debugMarkers = Field()
+  currentFrameSlot = Field()
+  inFrame = Field()
+  requestedRhiAdapter = Field()
+  implType = Field()
+  implThread = Field()
+  resUpdPoolMap = Field()
+  lastResUpdIdx = Field()
+  pipelineCreationTimer = Field()
+  accumulatedPipelineCreationTime = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q.GET
+  def _getQ(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QRhiImplementation::q'.
+    """
+    #  reads the data member QRhi * QRhiImplementation::q
+    address = self.uglySide.call('ritual_get_18QRhiImplementation1q')
+    return QRhi._cuteAt(address)
+
+  @debugMarkers.GET
+  def _getDebugMarkers(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRhiImplementation::debugMarkers'.
+    """
+    #  reads the data member bool QRhiImplementation::debugMarkers
+    return self.uglySide.call(
+        'ritual_get_18QRhiImplementation12debugMarkers',
+    )
+
+  @currentFrameSlot.GET
+  def _getCurrentFrameSlot(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiImplementation::currentFrameSlot'.
+    """
+    #  reads the data member int QRhiImplementation::currentFrameSlot
+    return self.uglySide.call(
+        'ritual_get_18QRhiImplementation16currentFrameSlot',
+    )
+
+  @inFrame.GET
+  def _getInFrame(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRhiImplementation::inFrame'.
+    """
+    #  reads the data member bool QRhiImplementation::inFrame
+    return self.uglySide.call('ritual_get_18QRhiImplementation7inFrame')
+
+  @requestedRhiAdapter.GET
+  def _getRequestedRhiAdapter(self) -> Optional[QRhiAdapter]:
+    """
+    Reads Qt's data member 'QRhiAdapter *
+    QRhiImplementation::requestedRhiAdapter'.
+    """
+    #  reads the data member QRhiAdapter *
+    #      QRhiImplementation::requestedRhiAdapter
+    address = self.uglySide.call(
+        'ritual_get_18QRhiImplementation19requestedRhiAdapter',
+    )
+    from . import QRhiAdapter
+    return QRhiAdapter._cuteAt(address)
+
+  @implType.GET
+  def _getImplType(self) -> QRhi.Implementation:
+    """
+    Reads Qt's data member 'QRhi::Implementation
+    QRhiImplementation::implType'.
+    """
+    #  reads the data member QRhi::Implementation
+    #      QRhiImplementation::implType
+    return QRhi.Implementation(self.uglySide.call(
+        'ritual_get_18QRhiImplementation8implType',
+    ))
+
+  @implThread.GET
+  def _getImplThread(self) -> Optional[QThread]:
+    """
+    Reads Qt's data member 'QThread * QRhiImplementation::implThread'.
+    """
+    #  reads the data member QThread * QRhiImplementation::implThread
+    address = self.uglySide.call(
+        'ritual_get_18QRhiImplementation10implThread',
+    )
+    from ..QtCore import QThread
+    return QThread._cuteAt(address)
+
+  @resUpdPoolMap.GET
+  def _getResUpdPoolMap(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QRhiImplementation::resUpdPoolMap'.
+    """
+    #  reads the data member quint64 QRhiImplementation::resUpdPoolMap
+    return self.uglySide.call(
+        'ritual_get_18QRhiImplementation13resUpdPoolMap',
+    )
+
+  @lastResUpdIdx.GET
+  def _getLastResUpdIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiImplementation::lastResUpdIdx'.
+    """
+    #  reads the data member int QRhiImplementation::lastResUpdIdx
+    return self.uglySide.call(
+        'ritual_get_18QRhiImplementation13lastResUpdIdx',
+    )
+
+  @pipelineCreationTimer.GET
+  def _getPipelineCreationTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer
+    QRhiImplementation::pipelineCreationTimer' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QRhiImplementation. It keeps this object alive while it is held.
+    """
+    #  reads the data member QElapsedTimer
+    #      QRhiImplementation::pipelineCreationTimer
+    address = self.uglySide.call(
+        'ritual_get_18QRhiImplementation21pipelineCreationTimer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @accumulatedPipelineCreationTime.GET
+  def _getAccumulatedPipelineCreationTime(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QRhiImplementation::accumulatedPipelineCreationTime'.
+    """
+    #  reads the data member qint64
+    #      QRhiImplementation::accumulatedPipelineCreationTime
+    return self.uglySide.call(
+        'ritual_get_18QRhiImplementation31accumulatedPipelineCreationTime',
+    )
 
   @overload(QRhiNativeHandles)
   @overload(NoneType)
@@ -786,6 +932,26 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     )
     from . import QRhiAdapter
     return QList[QRhiAdapter]._cuteOwning(address)
+
+  def supportedSampleCounts(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QRhiImplementation::supportedSampleCounts()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiimplementation.html#supportedSampleCounts
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QRhiImplementation::supportedSampleCounts() const
+    address = self.uglySide.call(
+        'ritual_ZNK18QRhiImplementation21supportedSampleCountsEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   def ubufAlignment(self) -> int:
     """
@@ -1222,6 +1388,163 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q.SET
+  def _setQ(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QRhiImplementation::q'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('q', value, QRhi, NoneType)
+    #  writes the data member QRhi * QRhiImplementation::q
+    self.uglySide.call(
+        'ritual_set_18QRhiImplementation1q', self._addressOf(value),
+    )
+
+  @debugMarkers.SET
+  def _setDebugMarkers(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRhiImplementation::debugMarkers'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('debugMarkers', value, bool)
+    #  writes the data member bool QRhiImplementation::debugMarkers
+    self.uglySide.call(
+        'ritual_set_18QRhiImplementation12debugMarkers', value,
+    )
+
+  @currentFrameSlot.SET
+  def _setCurrentFrameSlot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiImplementation::currentFrameSlot'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentFrameSlot', value, int)
+    #  writes the data member int QRhiImplementation::currentFrameSlot
+    self.uglySide.call(
+        'ritual_set_18QRhiImplementation16currentFrameSlot', value,
+    )
+
+  @inFrame.SET
+  def _setInFrame(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRhiImplementation::inFrame'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inFrame', value, bool)
+    #  writes the data member bool QRhiImplementation::inFrame
+    self.uglySide.call('ritual_set_18QRhiImplementation7inFrame', value)
+
+  @requestedRhiAdapter.SET
+  def _setRequestedRhiAdapter(self, value: QRhiAdapter) -> None:
+    """
+    Writes Qt's data member 'QRhiAdapter *
+    QRhiImplementation::requestedRhiAdapter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QRhiAdapter
+    if not isinstance(value, (QRhiAdapter, NoneType)):
+      raise TypeException(
+          'requestedRhiAdapter', value, QRhiAdapter, NoneType)
+    #  writes the data member QRhiAdapter *
+    #      QRhiImplementation::requestedRhiAdapter
+    self.uglySide.call(
+        'ritual_set_18QRhiImplementation19requestedRhiAdapter',
+        self._addressOf(value),
+    )
+
+  @implType.SET
+  def _setImplType(self, value: QRhi.Implementation) -> None:
+    """
+    Writes Qt's data member 'QRhi::Implementation
+    QRhiImplementation::implType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhi.Implementation):
+      raise TypeException('implType', value, QRhi.Implementation)
+    #  writes the data member QRhi::Implementation
+    #      QRhiImplementation::implType
+    self.uglySide.call(
+        'ritual_set_18QRhiImplementation8implType', value.value,
+    )
+
+  @implThread.SET
+  def _setImplThread(self, value: QThread) -> None:
+    """
+    Writes Qt's data member 'QThread * QRhiImplementation::implThread'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QThread
+    if not isinstance(value, (QThread, NoneType)):
+      raise TypeException('implThread', value, QThread, NoneType)
+    #  writes the data member QThread * QRhiImplementation::implThread
+    self.uglySide.call(
+        'ritual_set_18QRhiImplementation10implThread',
+        self._addressOf(value),
+    )
+
+  @resUpdPoolMap.SET
+  def _setResUpdPoolMap(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QRhiImplementation::resUpdPoolMap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('resUpdPoolMap', value, int)
+    #  writes the data member quint64 QRhiImplementation::resUpdPoolMap
+    self.uglySide.call(
+        'ritual_set_18QRhiImplementation13resUpdPoolMap', value,
+    )
+
+  @lastResUpdIdx.SET
+  def _setLastResUpdIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiImplementation::lastResUpdIdx'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastResUpdIdx', value, int)
+    #  writes the data member int QRhiImplementation::lastResUpdIdx
+    self.uglySide.call(
+        'ritual_set_18QRhiImplementation13lastResUpdIdx', value,
+    )
+
+  @pipelineCreationTimer.SET
+  def _setPipelineCreationTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QRhiImplementation::pipelineCreationTimer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('pipelineCreationTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer
+    #      QRhiImplementation::pipelineCreationTimer
+    self.uglySide.call(
+        'ritual_set_18QRhiImplementation21pipelineCreationTimer',
+        self._valueOf(value),
+    )
+
+  @accumulatedPipelineCreationTime.SET
+  def _setAccumulatedPipelineCreationTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QRhiImplementation::accumulatedPipelineCreationTime'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('accumulatedPipelineCreationTime', value, int)
+    #  writes the data member qint64
+    #      QRhiImplementation::accumulatedPipelineCreationTime
+    self.uglySide.call(
+        'ritual_set_18QRhiImplementation31accumulatedPipelineCreationTime',
+        value,
+    )
+
   @overload(QRhiCommandBuffer, QRhiGraphicsPipeline)
   @overload(QRhiCommandBuffer, NoneType)
   @overload(NoneType, QRhiGraphicsPipeline)
@@ -1515,6 +1838,19 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QRhiImplementation::QRhiImplementation()': the class is abstract,
+    so C++ cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QRhiImplementation.__init__' has no cute function yet. Qt's "
+        "'QRhiImplementation::QRhiImplementation()': the class is abstract, "
+        "so C++ cannot make one, and the C++ class of ours does not fill in "
+        "every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3297,14 +3633,3 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
         "quint32 indexOffset, QRhiCommandBuffer::IndexFormat indexFormat)': "
         "names 'QRhiCommandBuffer::VertexInput', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def supportedSampleCounts(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QRhiImplementation::supportedSampleCounts() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QRhiImplementation.supportedSampleCounts' has no cute function "
-        "yet. Qt's 'QList<int> QRhiImplementation::supportedSampleCounts() "
-        "const': gives a type Python has no way to take yet.")

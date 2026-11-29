@@ -161,3 +161,39 @@ void ritual_own_ZN8Qt3DCore18QCoreAspectPrivate9frameDoneEv(
     Qt3DCore::QCoreAspectPrivate *self) {
   self->Qt3DCore::QCoreAspectPrivate::frameDone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool Qt3DCore::QCoreAspectPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore18QCoreAspectPrivate13m_initialized(
+    Qt3DCore::QCoreAspectPrivate *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool Qt3DCore::QCoreAspectPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore18QCoreAspectPrivate13m_initialized(
+    Qt3DCore::QCoreAspectPrivate *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+//  reads the data member bool
+//      Qt3DCore::QCoreAspectPrivate::m_boundingVolumesEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore18QCoreAspectPrivate24m_boundingVolumesEnabled(
+    Qt3DCore::QCoreAspectPrivate *self) {
+  return self->m_boundingVolumesEnabled;
+}
+
+//  writes the data member bool
+//      Qt3DCore::QCoreAspectPrivate::m_boundingVolumesEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore18QCoreAspectPrivate24m_boundingVolumesEnabled(
+    Qt3DCore::QCoreAspectPrivate *self,
+    bool value) {
+  self->m_boundingVolumesEnabled = value;
+}

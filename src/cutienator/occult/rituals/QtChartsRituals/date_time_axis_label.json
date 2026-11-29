@@ -50,6 +50,18 @@
     ],
     "ritual_own_ZN17DateTimeAxisLabel20resetBeforeEditValueEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_17DateTimeAxisLabel10m_dateTime": ["address", "address"],
+    "ritual_set_17DateTimeAxisLabel10m_dateTime": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17DateTimeAxisLabel20m_dateTimeBeforeEdit": [
+      "address", "address"
+    ],
+    "ritual_set_17DateTimeAxisLabel20m_dateTimeBeforeEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17DateTimeAxisLabel8m_format": ["text", "address"],
+    "ritual_set_17DateTimeAxisLabel8m_format": ["nothing", "address", "text"]
   }
 }

@@ -269,6 +269,12 @@
     ],
     "ritual_own_ZN40QQuick3DShaderUtilsPipelineStateOverride12cloneCommandEv": [
       "address", "address"
+    ],
+    "ritual_get_40QQuick3DShaderUtilsPipelineStateOverride7command": [
+      "address", "address"
+    ],
+    "ritual_set_40QQuick3DShaderUtilsPipelineStateOverride7command": [
+      "nothing", "address", "address"
     ]
   }
 }

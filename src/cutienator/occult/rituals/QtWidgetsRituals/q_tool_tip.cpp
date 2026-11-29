@@ -72,3 +72,19 @@ void ritual_ZN8QToolTipD1Ev(QToolTip *self) {
 
 #endif  // QT_CONFIG(tooltip)
 #endif  // QT_CONFIG(tooltip)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tooltip)
+#if QT_CONFIG(tooltip)
+
+//  QToolTip::QToolTip(const QToolTip &other)
+extern "C" Q_DECL_EXPORT
+QToolTip *ritual_ZN8QToolTipC1ERKS_(const QToolTip *other) {
+  return new QToolTip(*other);
+}
+
+#endif  // QT_CONFIG(tooltip)
+#endif  // QT_CONFIG(tooltip)

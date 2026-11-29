@@ -16,6 +16,22 @@
     ],
     "ritual_ZN19QInputMethodPrivate24objectAcceptsInputMethodEP7QObject": [
       "bool", "address"
+    ],
+    "ritual_get_19QInputMethodPrivate18inputItemTransform": [
+      "address", "address"
+    ],
+    "ritual_set_19QInputMethodPrivate18inputItemTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QInputMethodPrivate14inputRectangle": [
+      "address", "address"
+    ],
+    "ritual_set_19QInputMethodPrivate14inputRectangle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QInputMethodPrivate11testContext": ["address", "address"],
+    "ritual_set_19QInputMethodPrivate11testContext": [
+      "nothing", "address", "address"
     ]
   }
 }

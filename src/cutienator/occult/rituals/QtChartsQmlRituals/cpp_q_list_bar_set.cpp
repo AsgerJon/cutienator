@@ -39,3 +39,24 @@ void ritual_ZN14CppQListBarSetD1Ev(CppQListBarSet *self) {
 }
 
 #endif  // QT_CONFIG(charts_bar_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_bar_chart)
+
+//  CppQListBarSet::CppQListBarSet()
+extern "C" Q_DECL_EXPORT
+CppQListBarSet *ritual_ZN14CppQListBarSetC1Ev() {
+  return new CppQListBarSet();
+}
+
+//  CppQListBarSet::CppQListBarSet(const CppQListBarSet &other)
+extern "C" Q_DECL_EXPORT
+CppQListBarSet *ritual_ZN14CppQListBarSetC1ERKS_(
+    const CppQListBarSet *other) {
+  return new CppQListBarSet(*other);
+}
+
+#endif  // QT_CONFIG(charts_bar_chart)

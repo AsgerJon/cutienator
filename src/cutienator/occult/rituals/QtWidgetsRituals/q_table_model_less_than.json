@@ -8,6 +8,8 @@
     "ritual_ZNK19QTableModelLessThanclEP16QTableWidgetItemS1_": [
       "bool", "address", "address", "address"
     ],
-    "ritual_ZN19QTableModelLessThanD1Ev": ["nothing", "address"]
+    "ritual_ZN19QTableModelLessThanD1Ev": ["nothing", "address"],
+    "ritual_ZN19QTableModelLessThanC1Ev": ["address"],
+    "ritual_ZN19QTableModelLessThanC1ERKS_": ["address", "address"]
   }
 }

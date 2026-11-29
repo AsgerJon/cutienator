@@ -906,3 +906,19 @@ void ritual_ZN12QQmlMetaType26removeFromInlineComponentsI5QHashI4QUrlPK15QQmlTyp
   QQmlMetaType::removeFromInlineComponents<
       QHash<QUrl, const QQmlTypePrivate *>>(*container, reference);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlMetaType::QQmlMetaType()
+extern "C" Q_DECL_EXPORT
+QQmlMetaType *ritual_ZN12QQmlMetaTypeC1Ev() {
+  return new QQmlMetaType();
+}
+
+//  QQmlMetaType::QQmlMetaType(const QQmlMetaType &other)
+extern "C" Q_DECL_EXPORT
+QQmlMetaType *ritual_ZN12QQmlMetaTypeC1ERKS_(const QQmlMetaType *other) {
+  return new QQmlMetaType(*other);
+}

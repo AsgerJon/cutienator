@@ -11,6 +11,84 @@
     "ritual_ZNK28QAbstractSocketEnginePrivate6q_funcEv": [
       "address", "address"
     ],
-    "ritual_ZN28QAbstractSocketEnginePrivateC1Ev": ["address"]
+    "ritual_ZN28QAbstractSocketEnginePrivateC1Ev": ["address"],
+    "ritual_get_28QAbstractSocketEnginePrivate11socketError": [
+      "int", "address"
+    ],
+    "ritual_set_28QAbstractSocketEnginePrivate11socketError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QAbstractSocketEnginePrivate17hasSetSocketError": [
+      "bool", "address"
+    ],
+    "ritual_set_28QAbstractSocketEnginePrivate17hasSetSocketError": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QAbstractSocketEnginePrivate17socketErrorString": [
+      "text", "address"
+    ],
+    "ritual_set_28QAbstractSocketEnginePrivate17socketErrorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QAbstractSocketEnginePrivate11socketState": [
+      "int", "address"
+    ],
+    "ritual_set_28QAbstractSocketEnginePrivate11socketState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QAbstractSocketEnginePrivate10socketType": [
+      "int", "address"
+    ],
+    "ritual_set_28QAbstractSocketEnginePrivate10socketType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QAbstractSocketEnginePrivate14socketProtocol": [
+      "int", "address"
+    ],
+    "ritual_set_28QAbstractSocketEnginePrivate14socketProtocol": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QAbstractSocketEnginePrivate12localAddress": [
+      "address", "address"
+    ],
+    "ritual_set_28QAbstractSocketEnginePrivate12localAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QAbstractSocketEnginePrivate9localPort": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_28QAbstractSocketEnginePrivate9localPort": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_28QAbstractSocketEnginePrivate11peerAddress": [
+      "address", "address"
+    ],
+    "ritual_set_28QAbstractSocketEnginePrivate11peerAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QAbstractSocketEnginePrivate8peerPort": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_28QAbstractSocketEnginePrivate8peerPort": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_28QAbstractSocketEnginePrivate18inboundStreamCount": [
+      "int", "address"
+    ],
+    "ritual_set_28QAbstractSocketEnginePrivate18inboundStreamCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QAbstractSocketEnginePrivate19outboundStreamCount": [
+      "int", "address"
+    ],
+    "ritual_set_28QAbstractSocketEnginePrivate19outboundStreamCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QAbstractSocketEnginePrivate8receiver": [
+      "address", "address"
+    ],
+    "ritual_set_28QAbstractSocketEnginePrivate8receiver": [
+      "nothing", "address", "address"
+    ]
   }
 }

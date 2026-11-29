@@ -60,3 +60,57 @@ void ritual_ZN18qdesigner_internal18TreeWidgetContentsD1Ev(
     qdesigner_internal::TreeWidgetContents *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  qdesigner_internal::TreeWidgetContents::TreeWidgetContents()
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::TreeWidgetContents *ritual_ZN18qdesigner_internal18TreeWidgetContentsC1Ev() {
+  return new qdesigner_internal::TreeWidgetContents();
+}
+
+//  qdesigner_internal::TreeWidgetContents::TreeWidgetContents(const
+//      qdesigner_internal::TreeWidgetContents &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::TreeWidgetContents *ritual_ZN18qdesigner_internal18TreeWidgetContentsC1ERKS0_(
+    const qdesigner_internal::TreeWidgetContents *other) {
+  return new qdesigner_internal::TreeWidgetContents(*other);
+}
+
+//  reads the data member ListContents
+//      qdesigner_internal::TreeWidgetContents::m_headerItem
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ListContents *ritual_get_18qdesigner_internal18TreeWidgetContents12m_headerItem(
+    qdesigner_internal::TreeWidgetContents *self) {
+  return &self->m_headerItem;
+}
+
+//  writes the data member ListContents
+//      qdesigner_internal::TreeWidgetContents::m_headerItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18TreeWidgetContents12m_headerItem(
+    qdesigner_internal::TreeWidgetContents *self,
+    const qdesigner_internal::ListContents *value) {
+  self->m_headerItem = *value;
+}
+
+//  reads the data member QList<ItemContents>
+//      qdesigner_internal::TreeWidgetContents::m_rootItems
+extern "C" Q_DECL_EXPORT
+QList<qdesigner_internal::TreeWidgetContents::ItemContents> *ritual_get_18qdesigner_internal18TreeWidgetContents11m_rootItems(
+    qdesigner_internal::TreeWidgetContents *self) {
+  return &self->m_rootItems;
+}
+
+//  writes the data member QList<ItemContents>
+//      qdesigner_internal::TreeWidgetContents::m_rootItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18TreeWidgetContents11m_rootItems(
+    qdesigner_internal::TreeWidgetContents *self,
+    const QList<qdesigner_internal::TreeWidgetContents::ItemContents> *value) {
+  self->m_rootItems = *value;
+}

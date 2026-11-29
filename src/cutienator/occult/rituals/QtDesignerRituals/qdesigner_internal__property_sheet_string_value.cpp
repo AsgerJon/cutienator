@@ -64,3 +64,32 @@ void ritual_ZN18qdesigner_internal24PropertySheetStringValueD1Ev(
     qdesigner_internal::PropertySheetStringValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::PropertySheetStringValue::PropertySheetStringValue(co
+//      nst qdesigner_internal::PropertySheetStringValue &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PropertySheetStringValue *ritual_ZN18qdesigner_internal24PropertySheetStringValueC1ERKS0_(
+    const qdesigner_internal::PropertySheetStringValue *other) {
+  return new qdesigner_internal::PropertySheetStringValue(*other);
+}
+
+//  reads the data member QString
+//      qdesigner_internal::PropertySheetStringValue::m_value
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal24PropertySheetStringValue7m_value(
+    qdesigner_internal::PropertySheetStringValue *self) {
+  return new QString(self->m_value);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::PropertySheetStringValue::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24PropertySheetStringValue7m_value(
+    qdesigner_internal::PropertySheetStringValue *self,
+    const QString *value) {
+  self->m_value = *value;
+}

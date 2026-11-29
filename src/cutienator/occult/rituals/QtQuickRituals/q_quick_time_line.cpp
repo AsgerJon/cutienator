@@ -646,3 +646,21 @@ void ritual_own_ZNK14QQuickTimeLine14debugAnimationE6QDebug(
   static_cast<const OwnQQuickTimeLine *>(self)->OwnQQuickTimeLine::debugAnimation(
       *d);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickTimeLinePrivate * QQuickTimeLine::d
+extern "C" Q_DECL_EXPORT
+QQuickTimeLinePrivate *ritual_get_14QQuickTimeLine1d(QQuickTimeLine *self) {
+  return self->d;
+}
+
+//  writes the data member QQuickTimeLinePrivate * QQuickTimeLine::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickTimeLine1d(
+    QQuickTimeLine *self,
+    QQuickTimeLinePrivate *value) {
+  self->d = value;
+}

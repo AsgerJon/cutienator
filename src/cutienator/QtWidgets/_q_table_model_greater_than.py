@@ -14,9 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -46,8 +48,8 @@ class QTableModelGreaterThan(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTableModelGreaterThan that has a ritual and that
-  Python can call so far, 1 name in all: '__call__'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: '__call__'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,6 +113,18 @@ class QTableModelGreaterThan(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTableModelGreaterThan:
+    """
+    Gives a new QTableModelGreaterThan made by Qt's copy constructor: a C++
+    QTableModelGreaterThan of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QTableModelGreaterThan(self)
+
+  def __deepcopy__(self, memo: dict) -> QTableModelGreaterThan:
+    """As '__copy__': C++ copies a QTableModelGreaterThan whole."""
+    return QTableModelGreaterThan(self)
+
   @overload(QTableWidgetItem, QTableWidgetItem)
   @overload(QTableWidgetItem, NoneType)
   @overload(NoneType, QTableWidgetItem)
@@ -148,6 +162,44 @@ class QTableModelGreaterThan(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTableModelGreaterThan::QTableModelGreaterThan()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtablemodelgreaterthan.html#QTableModelGreaterThan
+    """
+    #  QTableModelGreaterThan::QTableModelGreaterThan()
+    self._noteCreation(QTableModelGreaterThan, lambda: Rituals.call(
+        'ritual_ZN22QTableModelGreaterThanC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTableModelGreaterThan) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTableModelGreaterThan::QTableModelGreaterThan(const
+    QTableModelGreaterThan &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtablemodelgreaterthan.html#QTableModelGreaterThan
+
+    Parameters
+    ----------
+
+    other : QTableModelGreaterThan
+      Passed on as a value: Qt reads the C++ QTableModelGreaterThan, which
+      stays Python's own.
+    """
+    #  QTableModelGreaterThan::QTableModelGreaterThan(const
+    #      QTableModelGreaterThan &other)
+    self._noteCreation(QTableModelGreaterThan, lambda: Rituals.call(
+        'ritual_ZN22QTableModelGreaterThanC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

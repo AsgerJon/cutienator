@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class QWidgetEffectSourcePrivate(QGraphicsEffectSourcePrivate):
   that Python can call so far, 11 names in all: 'detach', 'graphicsItem',
   'widget', 'update', 'isPixmap', 'effectBoundingRectChanged', 'styleOption',
   'deviceRect', 'boundingRect', 'draw', 'pixmap'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's
+  QWidgetEffectSourcePrivate that Python can read are attributes, 4 in all:
+  'm_widget', 'context', 'lastEffectTransform', 'updateDueToGraphicsEffect';
+  see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -101,12 +106,75 @@ class QWidgetEffectSourcePrivate(QGraphicsEffectSourcePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWidgetEffectSourcePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_widget = Field()
+  context = Field()
+  lastEffectTransform = Field()
+  updateDueToGraphicsEffect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QWidgetEffectSourcePrivate::m_widget'.
+    """
+    #  reads the data member QWidget * QWidgetEffectSourcePrivate::m_widget
+    address = self.uglySide.call(
+        'ritual_get_26QWidgetEffectSourcePrivate8m_widget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @context.GET
+  def _getContext(self) -> Optional[QWidgetPaintContext]:
+    """
+    Reads Qt's data member 'QWidgetPaintContext *
+    QWidgetEffectSourcePrivate::context'.
+    """
+    #  reads the data member QWidgetPaintContext *
+    #      QWidgetEffectSourcePrivate::context
+    address = self.uglySide.call(
+        'ritual_get_26QWidgetEffectSourcePrivate7context',
+    )
+    from . import QWidgetPaintContext
+    return QWidgetPaintContext._cuteAt(address)
+
+  @lastEffectTransform.GET
+  def _getLastEffectTransform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform
+    QWidgetEffectSourcePrivate::lastEffectTransform' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QWidgetEffectSourcePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTransform
+    #      QWidgetEffectSourcePrivate::lastEffectTransform
+    address = self.uglySide.call(
+        'ritual_get_26QWidgetEffectSourcePrivate19lastEffectTransform',
+    )
+    from ..QtGui import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @updateDueToGraphicsEffect.GET
+  def _getUpdateDueToGraphicsEffect(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWidgetEffectSourcePrivate::updateDueToGraphicsEffect'.
+    """
+    #  reads the data member bool
+    #      QWidgetEffectSourcePrivate::updateDueToGraphicsEffect
+    return self.uglySide.call(
+        'ritual_get_26QWidgetEffectSourcePrivate25updateDueToGraphicsEffect',
+    )
 
   def graphicsItem(self) -> Optional[QGraphicsItem]:
     """
@@ -298,6 +366,71 @@ class QWidgetEffectSourcePrivate(QGraphicsEffectSourcePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widget.SET
+  def _setM_widget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QWidgetEffectSourcePrivate::m_widget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_widget', value, QWidget, NoneType)
+    #  writes the data member QWidget * QWidgetEffectSourcePrivate::m_widget
+    self.uglySide.call(
+        'ritual_set_26QWidgetEffectSourcePrivate8m_widget',
+        self._addressOf(value),
+    )
+
+  @context.SET
+  def _setContext(self, value: QWidgetPaintContext) -> None:
+    """
+    Writes Qt's data member 'QWidgetPaintContext *
+    QWidgetEffectSourcePrivate::context'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QWidgetPaintContext
+    if not isinstance(value, (QWidgetPaintContext, NoneType)):
+      raise TypeException('context', value, QWidgetPaintContext, NoneType)
+    #  writes the data member QWidgetPaintContext *
+    #      QWidgetEffectSourcePrivate::context
+    self.uglySide.call(
+        'ritual_set_26QWidgetEffectSourcePrivate7context',
+        self._addressOf(value),
+    )
+
+  @lastEffectTransform.SET
+  def _setLastEffectTransform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform
+    QWidgetEffectSourcePrivate::lastEffectTransform'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('lastEffectTransform', value, QTransform)
+    #  writes the data member QTransform
+    #      QWidgetEffectSourcePrivate::lastEffectTransform
+    self.uglySide.call(
+        'ritual_set_26QWidgetEffectSourcePrivate19lastEffectTransform',
+        self._valueOf(value),
+    )
+
+  @updateDueToGraphicsEffect.SET
+  def _setUpdateDueToGraphicsEffect(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWidgetEffectSourcePrivate::updateDueToGraphicsEffect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('updateDueToGraphicsEffect', value, bool)
+    #  writes the data member bool
+    #      QWidgetEffectSourcePrivate::updateDueToGraphicsEffect
+    self.uglySide.call(
+        'ritual_set_26QWidgetEffectSourcePrivate25updateDueToGraphicsEffect',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

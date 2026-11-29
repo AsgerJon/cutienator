@@ -83,6 +83,27 @@
     ],
     "ritual_drop_QQmlTypeCompiler__QQmlRefPointer_QV4_CompiledData_CompilationUnit": [
       "nothing", "address"
+    ],
+    "ritual_get_16QQmlTypeCompiler13resolvedTypes": ["address", "address"],
+    "ritual_set_16QQmlTypeCompiler13resolvedTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlTypeCompiler6errors": ["address", "address"],
+    "ritual_set_16QQmlTypeCompiler6errors": ["nothing", "address", "address"],
+    "ritual_get_16QQmlTypeCompiler6loader": ["address", "address"],
+    "ritual_set_16QQmlTypeCompiler6loader": ["nothing", "address", "address"],
+    "ritual_get_16QQmlTypeCompiler16dependencyHasher": ["address", "address"],
+    "ritual_get_16QQmlTypeCompiler8document": ["address", "address"],
+    "ritual_set_16QQmlTypeCompiler8document": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlTypeCompiler13customParsers": ["address", "address"],
+    "ritual_set_16QQmlTypeCompiler13customParsers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlTypeCompiler8typeData": ["address", "address"],
+    "ritual_set_16QQmlTypeCompiler8typeData": [
+      "nothing", "address", "address"
     ]
   }
 }

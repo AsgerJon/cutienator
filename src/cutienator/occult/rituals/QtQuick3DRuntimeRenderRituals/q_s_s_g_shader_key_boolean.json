@@ -21,6 +21,7 @@
     "ritual_ZN20QSSGShaderKeyBoolean10fromStringERK10QByteArray11QSSGDataRefIjE": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN20QSSGShaderKeyBooleanD1Ev": ["nothing", "address"]
+    "ritual_ZN20QSSGShaderKeyBooleanD1Ev": ["nothing", "address"],
+    "ritual_ZN20QSSGShaderKeyBooleanC1ERKS_": ["address", "address"]
   }
 }

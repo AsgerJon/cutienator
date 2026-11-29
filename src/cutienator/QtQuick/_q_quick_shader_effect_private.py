@@ -15,15 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QMetaObject
 from . import QQuickItem, QQuickItemPrivate, QQuickShaderEffect
+from . import QSGShaderEffectNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QEvent, QObject, QRectF, QUrl, QVariant
-  from . import QSGShaderEffectNode
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -32,7 +35,6 @@ else:
   QEvent = WAIT['QEvent']
   QObject = WAIT['QObject']
   QRectF = WAIT['QRectF']
-  QSGShaderEffectNode = WAIT['QSGShaderEffectNode']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -60,7 +62,12 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
   'handleItemChange', 'updateUniformValue', 'sourceDestroyed',
   'markGeometryDirtyAndUpdate', 'markGeometryDirtyAndUpdateIfSupportsAtlas'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QQuickShaderEffectPrivate
+  that Python can read are attributes, 14 in all: 'inDestructor',
+  'm_itemMetaObject', 'm_meshResolution', 'm_mesh', 'm_meshConnection',
+  'm_cullMode', 'm_blending', 'm_supportsAtlasTextures', 'm_mgr',
+  'm_fragShader', 'm_fragNeedsUpdate', 'm_vertShader', 'm_vertNeedsUpdate',
+  'm_dirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,12 +132,213 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShaderEffectPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  inDestructor = Field()
+  m_itemMetaObject = Field()
+  m_meshResolution = Field()
+  m_mesh = Field()
+  m_meshConnection = Field()
+  m_cullMode = Field()
+  m_blending = Field()
+  m_supportsAtlasTextures = Field()
+  m_mgr = Field()
+  m_fragShader = Field()
+  m_fragNeedsUpdate = Field()
+  m_vertShader = Field()
+  m_vertNeedsUpdate = Field()
+  m_dirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @inDestructor.GET
+  def _getInDestructor(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickShaderEffectPrivate::inDestructor'.
+    """
+    #  reads the data member bool QQuickShaderEffectPrivate::inDestructor
+    return self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate12inDestructor',
+    )
+
+  @m_itemMetaObject.GET
+  def _getM_itemMetaObject(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject *
+    QQuickShaderEffectPrivate::m_itemMetaObject'.
+    """
+    #  reads the data member const QMetaObject *
+    #      QQuickShaderEffectPrivate::m_itemMetaObject
+    address = self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate16m_itemMetaObject',
+    )
+    return QMetaObject._cuteAt(address)
+
+  @m_meshResolution.GET
+  def _getM_meshResolution(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    QQuickShaderEffectPrivate::m_meshResolution' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickShaderEffectPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize
+    #      QQuickShaderEffectPrivate::m_meshResolution
+    address = self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate16m_meshResolution',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_mesh.GET
+  def _getM_mesh(self) -> Optional[QQuickShaderEffectMesh]:
+    """
+    Reads Qt's data member 'QQuickShaderEffectMesh *
+    QQuickShaderEffectPrivate::m_mesh'.
+    """
+    #  reads the data member QQuickShaderEffectMesh *
+    #      QQuickShaderEffectPrivate::m_mesh
+    address = self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate6m_mesh',
+    )
+    from . import QQuickShaderEffectMesh
+    return QQuickShaderEffectMesh._cuteAt(address)
+
+  @m_meshConnection.GET
+  def _getM_meshConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuickShaderEffectPrivate::m_meshConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickShaderEffectPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuickShaderEffectPrivate::m_meshConnection
+    address = self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate16m_meshConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_cullMode.GET
+  def _getM_cullMode(self) -> QQuickShaderEffect.CullMode:
+    """
+    Reads Qt's data member 'QQuickShaderEffect::CullMode
+    QQuickShaderEffectPrivate::m_cullMode'.
+    """
+    #  reads the data member QQuickShaderEffect::CullMode
+    #      QQuickShaderEffectPrivate::m_cullMode
+    return QQuickShaderEffect.CullMode(self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate10m_cullMode',
+    ))
+
+  @m_blending.GET
+  def _getM_blending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickShaderEffectPrivate::m_blending'.
+    """
+    #  reads the data member bool QQuickShaderEffectPrivate::m_blending
+    return self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate10m_blending',
+    )
+
+  @m_supportsAtlasTextures.GET
+  def _getM_supportsAtlasTextures(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickShaderEffectPrivate::m_supportsAtlasTextures'.
+    """
+    #  reads the data member bool
+    #      QQuickShaderEffectPrivate::m_supportsAtlasTextures
+    return self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate23m_supportsAtlasTextures',
+    )
+
+  @m_mgr.GET
+  def _getM_mgr(self) -> Optional[QSGGuiThreadShaderEffectManager]:
+    """
+    Reads Qt's data member 'QSGGuiThreadShaderEffectManager *
+    QQuickShaderEffectPrivate::m_mgr'.
+    """
+    #  reads the data member QSGGuiThreadShaderEffectManager *
+    #      QQuickShaderEffectPrivate::m_mgr
+    address = self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate5m_mgr',
+    )
+    from . import QSGGuiThreadShaderEffectManager
+    return QSGGuiThreadShaderEffectManager._cuteAt(address)
+
+  @m_fragShader.GET
+  def _getM_fragShader(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickShaderEffectPrivate::m_fragShader' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickShaderEffectPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QQuickShaderEffectPrivate::m_fragShader
+    address = self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate12m_fragShader',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_fragNeedsUpdate.GET
+  def _getM_fragNeedsUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickShaderEffectPrivate::m_fragNeedsUpdate'.
+    """
+    #  reads the data member bool
+    #      QQuickShaderEffectPrivate::m_fragNeedsUpdate
+    return self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate17m_fragNeedsUpdate',
+    )
+
+  @m_vertShader.GET
+  def _getM_vertShader(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickShaderEffectPrivate::m_vertShader' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickShaderEffectPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QQuickShaderEffectPrivate::m_vertShader
+    address = self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate12m_vertShader',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_vertNeedsUpdate.GET
+  def _getM_vertNeedsUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickShaderEffectPrivate::m_vertNeedsUpdate'.
+    """
+    #  reads the data member bool
+    #      QQuickShaderEffectPrivate::m_vertNeedsUpdate
+    return self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate17m_vertNeedsUpdate',
+    )
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> QSGShaderEffectNode.DirtyShaderFlags:
+    """
+    Reads Qt's data member 'QSGShaderEffectNode::DirtyShaderFlags
+    QQuickShaderEffectPrivate::m_dirty'.
+    """
+    #  reads the data member QSGShaderEffectNode::DirtyShaderFlags
+    #      QQuickShaderEffectPrivate::m_dirty
+    return QSGShaderEffectNode.DirtyShaderFlags(self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate7m_dirty',
+    ))
 
   def fragmentShader(self) -> QUrl:
     """
@@ -242,6 +450,223 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @inDestructor.SET
+  def _setInDestructor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickShaderEffectPrivate::inDestructor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inDestructor', value, bool)
+    #  writes the data member bool QQuickShaderEffectPrivate::inDestructor
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate12inDestructor', value,
+    )
+
+  @m_itemMetaObject.SET
+  def _setM_itemMetaObject(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject *
+    QQuickShaderEffectPrivate::m_itemMetaObject'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('m_itemMetaObject', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject *
+    #      QQuickShaderEffectPrivate::m_itemMetaObject
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate16m_itemMetaObject',
+        self._addressOf(value, 'QMetaObject'),
+    )
+
+  @m_meshResolution.SET
+  def _setM_meshResolution(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    QQuickShaderEffectPrivate::m_meshResolution'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_meshResolution', value, QSize)
+    #  writes the data member QSize
+    #      QQuickShaderEffectPrivate::m_meshResolution
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate16m_meshResolution',
+        self._valueOf(value),
+    )
+
+  @m_mesh.SET
+  def _setM_mesh(self, value: QQuickShaderEffectMesh) -> None:
+    """
+    Writes Qt's data member 'QQuickShaderEffectMesh *
+    QQuickShaderEffectPrivate::m_mesh'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickShaderEffectMesh
+    if not isinstance(value, (QQuickShaderEffectMesh, NoneType)):
+      raise TypeException('m_mesh', value, QQuickShaderEffectMesh, NoneType)
+    #  writes the data member QQuickShaderEffectMesh *
+    #      QQuickShaderEffectPrivate::m_mesh
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate6m_mesh',
+        self._addressOf(value),
+    )
+
+  @m_meshConnection.SET
+  def _setM_meshConnection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuickShaderEffectPrivate::m_meshConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException('m_meshConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuickShaderEffectPrivate::m_meshConnection
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate16m_meshConnection',
+        self._valueOf(value),
+    )
+
+  @m_cullMode.SET
+  def _setM_cullMode(self, value: QQuickShaderEffect.CullMode) -> None:
+    """
+    Writes Qt's data member 'QQuickShaderEffect::CullMode
+    QQuickShaderEffectPrivate::m_cullMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickShaderEffect.CullMode):
+      raise TypeException('m_cullMode', value, QQuickShaderEffect.CullMode)
+    #  writes the data member QQuickShaderEffect::CullMode
+    #      QQuickShaderEffectPrivate::m_cullMode
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate10m_cullMode', value.value,
+    )
+
+  @m_blending.SET
+  def _setM_blending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickShaderEffectPrivate::m_blending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_blending', value, bool)
+    #  writes the data member bool QQuickShaderEffectPrivate::m_blending
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate10m_blending', value,
+    )
+
+  @m_supportsAtlasTextures.SET
+  def _setM_supportsAtlasTextures(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickShaderEffectPrivate::m_supportsAtlasTextures'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_supportsAtlasTextures', value, bool)
+    #  writes the data member bool
+    #      QQuickShaderEffectPrivate::m_supportsAtlasTextures
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate23m_supportsAtlasTextures',
+        value,
+    )
+
+  @m_mgr.SET
+  def _setM_mgr(self, value: QSGGuiThreadShaderEffectManager) -> None:
+    """
+    Writes Qt's data member 'QSGGuiThreadShaderEffectManager *
+    QQuickShaderEffectPrivate::m_mgr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGGuiThreadShaderEffectManager
+    if not isinstance(value, (QSGGuiThreadShaderEffectManager, NoneType)):
+      raise TypeException(
+          'm_mgr', value, QSGGuiThreadShaderEffectManager, NoneType)
+    #  writes the data member QSGGuiThreadShaderEffectManager *
+    #      QQuickShaderEffectPrivate::m_mgr
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate5m_mgr',
+        self._addressOf(value),
+    )
+
+  @m_fragShader.SET
+  def _setM_fragShader(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickShaderEffectPrivate::m_fragShader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_fragShader', value, QUrl)
+    #  writes the data member QUrl QQuickShaderEffectPrivate::m_fragShader
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate12m_fragShader',
+        self._valueOf(value),
+    )
+
+  @m_fragNeedsUpdate.SET
+  def _setM_fragNeedsUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickShaderEffectPrivate::m_fragNeedsUpdate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_fragNeedsUpdate', value, bool)
+    #  writes the data member bool
+    #      QQuickShaderEffectPrivate::m_fragNeedsUpdate
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate17m_fragNeedsUpdate', value,
+    )
+
+  @m_vertShader.SET
+  def _setM_vertShader(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickShaderEffectPrivate::m_vertShader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_vertShader', value, QUrl)
+    #  writes the data member QUrl QQuickShaderEffectPrivate::m_vertShader
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate12m_vertShader',
+        self._valueOf(value),
+    )
+
+  @m_vertNeedsUpdate.SET
+  def _setM_vertNeedsUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickShaderEffectPrivate::m_vertNeedsUpdate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_vertNeedsUpdate', value, bool)
+    #  writes the data member bool
+    #      QQuickShaderEffectPrivate::m_vertNeedsUpdate
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate17m_vertNeedsUpdate', value,
+    )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: QSGShaderEffectNode.DirtyShaderFlags) -> None:
+    """
+    Writes Qt's data member 'QSGShaderEffectNode::DirtyShaderFlags
+    QQuickShaderEffectPrivate::m_dirty'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGShaderEffectNode.DirtyShaderFlags):
+      raise TypeException(
+          'm_dirty', value, QSGShaderEffectNode.DirtyShaderFlags)
+    #  writes the data member QSGShaderEffectNode::DirtyShaderFlags
+    #      QQuickShaderEffectPrivate::m_dirty
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate7m_dirty', value.value,
+    )
 
   @overload(bool)
   def setBlending(self, enable: bool) -> None:

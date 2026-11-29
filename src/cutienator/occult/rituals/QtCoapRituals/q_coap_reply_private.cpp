@@ -334,3 +334,110 @@ void ritual_own_ZN17QCoapReplyPrivate13_q_setContentERK12QHostAddressRK12QCoapMe
     QtCoap::ResponseCode a2) {
   self->QCoapReplyPrivate::_q_setContent(*sender, *a1, a2);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QCoapRequest QCoapReplyPrivate::request
+extern "C" Q_DECL_EXPORT
+QCoapRequest *ritual_get_17QCoapReplyPrivate7request(
+    QCoapReplyPrivate *self) {
+  return &self->request;
+}
+
+//  writes the data member QCoapRequest QCoapReplyPrivate::request
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCoapReplyPrivate7request(
+    QCoapReplyPrivate *self,
+    const QCoapRequest *value) {
+  self->request = *value;
+}
+
+//  reads the data member QCoapMessage QCoapReplyPrivate::message
+extern "C" Q_DECL_EXPORT
+QCoapMessage *ritual_get_17QCoapReplyPrivate7message(
+    QCoapReplyPrivate *self) {
+  return &self->message;
+}
+
+//  writes the data member QCoapMessage QCoapReplyPrivate::message
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCoapReplyPrivate7message(
+    QCoapReplyPrivate *self,
+    const QCoapMessage *value) {
+  self->message = *value;
+}
+
+//  reads the data member QtCoap::ResponseCode
+//      QCoapReplyPrivate::responseCode
+extern "C" Q_DECL_EXPORT
+QtCoap::ResponseCode ritual_get_17QCoapReplyPrivate12responseCode(
+    QCoapReplyPrivate *self) {
+  return self->responseCode;
+}
+
+//  writes the data member QtCoap::ResponseCode
+//      QCoapReplyPrivate::responseCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCoapReplyPrivate12responseCode(
+    QCoapReplyPrivate *self,
+    QtCoap::ResponseCode value) {
+  self->responseCode = value;
+}
+
+//  reads the data member QtCoap::Error QCoapReplyPrivate::error
+extern "C" Q_DECL_EXPORT
+QtCoap::Error ritual_get_17QCoapReplyPrivate5error(QCoapReplyPrivate *self) {
+  return self->error;
+}
+
+//  writes the data member QtCoap::Error QCoapReplyPrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCoapReplyPrivate5error(
+    QCoapReplyPrivate *self,
+    QtCoap::Error value) {
+  self->error = value;
+}
+
+//  reads the data member bool QCoapReplyPrivate::isRunning
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QCoapReplyPrivate9isRunning(QCoapReplyPrivate *self) {
+  return self->isRunning;
+}
+
+//  writes the data member bool QCoapReplyPrivate::isRunning
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCoapReplyPrivate9isRunning(
+    QCoapReplyPrivate *self,
+    bool value) {
+  self->isRunning = value;
+}
+
+//  reads the data member bool QCoapReplyPrivate::isFinished
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QCoapReplyPrivate10isFinished(QCoapReplyPrivate *self) {
+  return self->isFinished;
+}
+
+//  writes the data member bool QCoapReplyPrivate::isFinished
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCoapReplyPrivate10isFinished(
+    QCoapReplyPrivate *self,
+    bool value) {
+  self->isFinished = value;
+}
+
+//  reads the data member bool QCoapReplyPrivate::isAborted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QCoapReplyPrivate9isAborted(QCoapReplyPrivate *self) {
+  return self->isAborted;
+}
+
+//  writes the data member bool QCoapReplyPrivate::isAborted
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCoapReplyPrivate9isAborted(
+    QCoapReplyPrivate *self,
+    bool value) {
+  self->isAborted = value;
+}

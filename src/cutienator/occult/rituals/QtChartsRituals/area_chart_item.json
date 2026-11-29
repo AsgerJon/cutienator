@@ -98,6 +98,56 @@
     ],
     "ritual_own_ZN13AreaChartItem19handleDomainUpdatedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_13AreaChartItem8m_series": ["address", "address"],
+    "ritual_set_13AreaChartItem8m_series": ["nothing", "address", "address"],
+    "ritual_get_13AreaChartItem7m_upper": ["address", "address"],
+    "ritual_set_13AreaChartItem7m_upper": ["nothing", "address", "address"],
+    "ritual_get_13AreaChartItem7m_lower": ["address", "address"],
+    "ritual_set_13AreaChartItem7m_lower": ["nothing", "address", "address"],
+    "ritual_get_13AreaChartItem6m_path": ["address", "address"],
+    "ritual_set_13AreaChartItem6m_path": ["nothing", "address", "address"],
+    "ritual_get_13AreaChartItem6m_rect": ["address", "address"],
+    "ritual_set_13AreaChartItem6m_rect": ["nothing", "address", "address"],
+    "ritual_get_13AreaChartItem9m_linePen": ["address", "address"],
+    "ritual_set_13AreaChartItem9m_linePen": ["nothing", "address", "address"],
+    "ritual_get_13AreaChartItem10m_pointPen": ["address", "address"],
+    "ritual_set_13AreaChartItem10m_pointPen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13AreaChartItem7m_brush": ["address", "address"],
+    "ritual_set_13AreaChartItem7m_brush": ["nothing", "address", "address"],
+    "ritual_get_13AreaChartItem15m_pointsVisible": ["bool", "address"],
+    "ritual_set_13AreaChartItem15m_pointsVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13AreaChartItem20m_pointLabelsVisible": ["bool", "address"],
+    "ritual_set_13AreaChartItem20m_pointLabelsVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13AreaChartItem19m_pointLabelsFormat": ["text", "address"],
+    "ritual_set_13AreaChartItem19m_pointLabelsFormat": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13AreaChartItem17m_pointLabelsFont": ["address", "address"],
+    "ritual_set_13AreaChartItem17m_pointLabelsFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13AreaChartItem18m_pointLabelsColor": ["address", "address"],
+    "ritual_set_13AreaChartItem18m_pointLabelsColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13AreaChartItem21m_pointLabelsClipping": ["bool", "address"],
+    "ritual_set_13AreaChartItem21m_pointLabelsClipping": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13AreaChartItem14m_lastMousePos": ["address", "address"],
+    "ritual_set_13AreaChartItem14m_lastMousePos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13AreaChartItem14m_mousePressed": ["bool", "address"],
+    "ritual_set_13AreaChartItem14m_mousePressed": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -8,6 +8,8 @@
     "ritual_ZN17QPlaneMeshForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QPlaneMeshForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN17QPlaneMeshForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN17QPlaneMeshForeignC1Ev": ["address"],
+    "ritual_ZN17QPlaneMeshForeignC1ERKS_": ["address", "address"]
   }
 }

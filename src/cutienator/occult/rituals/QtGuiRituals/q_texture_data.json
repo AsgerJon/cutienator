@@ -6,6 +6,38 @@
   ],
   "sigils": {
     "ritual_ZNK12QTextureData8scanLineEi": ["address", "address", "int"],
-    "ritual_ZN12QTextureDataD1Ev": ["nothing", "address"]
+    "ritual_ZN12QTextureDataD1Ev": ["nothing", "address"],
+    "ritual_ZN12QTextureDataC1Ev": ["address"],
+    "ritual_ZN12QTextureDataC1ERKS_": ["address", "address"],
+    "ritual_get_12QTextureData9imageData": ["address", "address"],
+    "ritual_set_12QTextureData9imageData": ["nothing", "address", "address"],
+    "ritual_get_12QTextureData5width": ["int", "address"],
+    "ritual_set_12QTextureData5width": ["nothing", "address", "int"],
+    "ritual_get_12QTextureData6height": ["int", "address"],
+    "ritual_set_12QTextureData6height": ["nothing", "address", "int"],
+    "ritual_get_12QTextureData2x1": ["int", "address"],
+    "ritual_set_12QTextureData2x1": ["nothing", "address", "int"],
+    "ritual_get_12QTextureData2y1": ["int", "address"],
+    "ritual_set_12QTextureData2y1": ["nothing", "address", "int"],
+    "ritual_get_12QTextureData2x2": ["int", "address"],
+    "ritual_set_12QTextureData2x2": ["nothing", "address", "int"],
+    "ritual_get_12QTextureData2y2": ["int", "address"],
+    "ritual_set_12QTextureData2y2": ["nothing", "address", "int"],
+    "ritual_get_12QTextureData12bytesPerLine": ["long long", "address"],
+    "ritual_set_12QTextureData12bytesPerLine": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_12QTextureData6format": ["int", "address"],
+    "ritual_set_12QTextureData6format": ["nothing", "address", "int"],
+    "ritual_get_12QTextureData10colorTable": ["address", "address"],
+    "ritual_set_12QTextureData10colorTable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QTextureData8hasAlpha": ["bool", "address"],
+    "ritual_set_12QTextureData8hasAlpha": ["nothing", "address", "bool"],
+    "ritual_get_12QTextureData4type": ["int", "address"],
+    "ritual_set_12QTextureData4type": ["nothing", "address", "int"],
+    "ritual_get_12QTextureData11const_alpha": ["int", "address"],
+    "ritual_set_12QTextureData11const_alpha": ["nothing", "address", "int"]
   }
 }

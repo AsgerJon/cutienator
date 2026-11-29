@@ -451,6 +451,18 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGrpcChannelOptions:
+    """
+    Gives a new QGrpcChannelOptions made by Qt's copy constructor: a C++
+    QGrpcChannelOptions of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGrpcChannelOptions(self)
+
+  def __deepcopy__(self, memo: dict) -> QGrpcChannelOptions:
+    """As '__copy__': C++ copies a QGrpcChannelOptions whole."""
+    return QGrpcChannelOptions(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGrpcChannelOptions) -> bool:
     """

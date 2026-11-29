@@ -60,6 +60,36 @@
     ],
     "ritual_own_ZN24QQuickTurbulenceAffector14geometryChangeERK6QRectFS2_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_24QQuickTurbulenceAffector10m_strength": [
+      "double", "address"
+    ],
+    "ritual_set_24QQuickTurbulenceAffector10m_strength": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24QQuickTurbulenceAffector10m_gridSize": ["int", "address"],
+    "ritual_set_24QQuickTurbulenceAffector10m_gridSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickTurbulenceAffector7m_field": ["address", "address"],
+    "ritual_set_24QQuickTurbulenceAffector7m_field": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickTurbulenceAffector13m_vectorField": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickTurbulenceAffector13m_vectorField": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickTurbulenceAffector8m_inited": ["bool", "address"],
+    "ritual_set_24QQuickTurbulenceAffector8m_inited": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickTurbulenceAffector13m_noiseSource": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickTurbulenceAffector13m_noiseSource": [
+      "nothing", "address", "address"
     ]
   }
 }

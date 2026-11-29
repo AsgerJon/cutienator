@@ -266,3 +266,82 @@ int *ritual_ZNK22QOpenGL2PEXVertexArray5stopsEv(
     const QOpenGL2PEXVertexArray *self) {
   return self->stops();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member GLfloat QOpenGL2PEXVertexArray::maxX
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_22QOpenGL2PEXVertexArray4maxX(
+    QOpenGL2PEXVertexArray *self) {
+  return self->maxX;
+}
+
+//  writes the data member GLfloat QOpenGL2PEXVertexArray::maxX
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QOpenGL2PEXVertexArray4maxX(
+    QOpenGL2PEXVertexArray *self,
+    GLfloat value) {
+  self->maxX = value;
+}
+
+//  reads the data member GLfloat QOpenGL2PEXVertexArray::maxY
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_22QOpenGL2PEXVertexArray4maxY(
+    QOpenGL2PEXVertexArray *self) {
+  return self->maxY;
+}
+
+//  writes the data member GLfloat QOpenGL2PEXVertexArray::maxY
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QOpenGL2PEXVertexArray4maxY(
+    QOpenGL2PEXVertexArray *self,
+    GLfloat value) {
+  self->maxY = value;
+}
+
+//  reads the data member GLfloat QOpenGL2PEXVertexArray::minX
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_22QOpenGL2PEXVertexArray4minX(
+    QOpenGL2PEXVertexArray *self) {
+  return self->minX;
+}
+
+//  writes the data member GLfloat QOpenGL2PEXVertexArray::minX
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QOpenGL2PEXVertexArray4minX(
+    QOpenGL2PEXVertexArray *self,
+    GLfloat value) {
+  self->minX = value;
+}
+
+//  reads the data member GLfloat QOpenGL2PEXVertexArray::minY
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_22QOpenGL2PEXVertexArray4minY(
+    QOpenGL2PEXVertexArray *self) {
+  return self->minY;
+}
+
+//  writes the data member GLfloat QOpenGL2PEXVertexArray::minY
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QOpenGL2PEXVertexArray4minY(
+    QOpenGL2PEXVertexArray *self,
+    GLfloat value) {
+  self->minY = value;
+}
+
+//  reads the data member bool QOpenGL2PEXVertexArray::boundingRectDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QOpenGL2PEXVertexArray17boundingRectDirty(
+    QOpenGL2PEXVertexArray *self) {
+  return self->boundingRectDirty;
+}
+
+//  writes the data member bool QOpenGL2PEXVertexArray::boundingRectDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QOpenGL2PEXVertexArray17boundingRectDirty(
+    QOpenGL2PEXVertexArray *self,
+    bool value) {
+  self->boundingRectDirty = value;
+}

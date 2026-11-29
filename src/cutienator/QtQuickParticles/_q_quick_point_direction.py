@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,10 @@ class QQuickPointDirection(QQuickDirection):
   Python can call so far, 15 names in all: 'metaObject', 'tr', 'sample', 'x',
   'y', 'xVariation', 'yVariation', 'xChanged', 'yChanged',
   'xVariationChanged', 'yVariationChanged', 'setX', 'setY', 'setXVariation',
-  'setYVariation'. It can be made from Python, in 1 way; see '__init__'.
+  'setYVariation'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickPointDirection that Python can read are
+  attributes, 4 in all: 'm_x', 'm_y', 'm_xVariation', 'm_yVariation'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,12 +147,57 @@ class QQuickPointDirection(QQuickDirection):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPointDirection, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_x = Field()
+  m_y = Field()
+  m_xVariation = Field()
+  m_yVariation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_x.GET
+  def _getM_x(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPointDirection::m_x'.
+    """
+    #  reads the data member qreal QQuickPointDirection::m_x
+    return self.uglySide.call('ritual_get_20QQuickPointDirection3m_x')
+
+  @m_y.GET
+  def _getM_y(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPointDirection::m_y'.
+    """
+    #  reads the data member qreal QQuickPointDirection::m_y
+    return self.uglySide.call('ritual_get_20QQuickPointDirection3m_y')
+
+  @m_xVariation.GET
+  def _getM_xVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPointDirection::m_xVariation'.
+    """
+    #  reads the data member qreal QQuickPointDirection::m_xVariation
+    return self.uglySide.call(
+        'ritual_get_20QQuickPointDirection12m_xVariation',
+    )
+
+  @m_yVariation.GET
+  def _getM_yVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPointDirection::m_yVariation'.
+    """
+    #  reads the data member qreal QQuickPointDirection::m_yVariation
+    return self.uglySide.call(
+        'ritual_get_20QQuickPointDirection12m_yVariation',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -215,6 +265,54 @@ class QQuickPointDirection(QQuickDirection):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_x.SET
+  def _setM_x(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPointDirection::m_x'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_x', value, int, float)
+    #  writes the data member qreal QQuickPointDirection::m_x
+    self.uglySide.call('ritual_set_20QQuickPointDirection3m_x', value)
+
+  @m_y.SET
+  def _setM_y(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPointDirection::m_y'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_y', value, int, float)
+    #  writes the data member qreal QQuickPointDirection::m_y
+    self.uglySide.call('ritual_set_20QQuickPointDirection3m_y', value)
+
+  @m_xVariation.SET
+  def _setM_xVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPointDirection::m_xVariation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_xVariation', value, int, float)
+    #  writes the data member qreal QQuickPointDirection::m_xVariation
+    self.uglySide.call(
+        'ritual_set_20QQuickPointDirection12m_xVariation', value,
+    )
+
+  @m_yVariation.SET
+  def _setM_yVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPointDirection::m_yVariation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_yVariation', value, int, float)
+    #  writes the data member qreal QQuickPointDirection::m_yVariation
+    self.uglySide.call(
+        'ritual_set_20QQuickPointDirection12m_yVariation', value,
+    )
 
   @overload(float)
   def setX(self, arg: float) -> None:

@@ -26,6 +26,8 @@
     "ritual_ZN18QSSGLightmapWriterC1Ev": ["address"],
     "ritual_drop_QSSGLightmapWriter__QSharedPointer_QSSGLightmapWriter": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_18QSSGLightmapWriter1d": ["address", "address"],
+    "ritual_set_18QSSGLightmapWriter1d": ["nothing", "address", "address"]
   }
 }

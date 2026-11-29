@@ -200,3 +200,45 @@ const QRestAccessManager *ritual_ZNK25QRestAccessManagerPrivate6q_funcEv(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  reads the data member QNetworkAccessManager *
+//      QRestAccessManagerPrivate::qnam
+extern "C" Q_DECL_EXPORT
+QNetworkAccessManager *ritual_get_25QRestAccessManagerPrivate4qnam(
+    QRestAccessManagerPrivate *self) {
+  return self->qnam;
+}
+
+//  writes the data member QNetworkAccessManager *
+//      QRestAccessManagerPrivate::qnam
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRestAccessManagerPrivate4qnam(
+    QRestAccessManagerPrivate *self,
+    QNetworkAccessManager *value) {
+  self->qnam = value;
+}
+
+//  reads the data member bool
+//      QRestAccessManagerPrivate::deletesRepliesOnFinished
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QRestAccessManagerPrivate24deletesRepliesOnFinished(
+    QRestAccessManagerPrivate *self) {
+  return self->deletesRepliesOnFinished;
+}
+
+//  writes the data member bool
+//      QRestAccessManagerPrivate::deletesRepliesOnFinished
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRestAccessManagerPrivate24deletesRepliesOnFinished(
+    QRestAccessManagerPrivate *self,
+    bool value) {
+  self->deletesRepliesOnFinished = value;
+}
+
+#endif  // QT_CONFIG(http)

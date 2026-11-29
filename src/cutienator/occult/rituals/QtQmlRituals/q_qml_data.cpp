@@ -383,3 +383,355 @@ QQmlData::BindingBitsType *ritual_ZN8QQmlData8growBitsEP7QObjecti(
     int bit) {
   return self->growBits(obj, bit);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member quint32 QQmlData::ownMemory
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QQmlData9ownMemory(QQmlData *self) {
+  return self->ownMemory;
+}
+
+//  writes the data member quint32 QQmlData::ownMemory
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData9ownMemory(QQmlData *self, quint32 value) {
+  self->ownMemory = value;
+}
+
+//  reads the data member quint32 QQmlData::indestructible
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QQmlData14indestructible(QQmlData *self) {
+  return self->indestructible;
+}
+
+//  writes the data member quint32 QQmlData::indestructible
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData14indestructible(QQmlData *self, quint32 value) {
+  self->indestructible = value;
+}
+
+//  reads the data member quint32 QQmlData::explicitIndestructibleSet
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QQmlData25explicitIndestructibleSet(QQmlData *self) {
+  return self->explicitIndestructibleSet;
+}
+
+//  writes the data member quint32 QQmlData::explicitIndestructibleSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData25explicitIndestructibleSet(
+    QQmlData *self,
+    quint32 value) {
+  self->explicitIndestructibleSet = value;
+}
+
+//  reads the data member quint32 QQmlData::hasTaintedV4Object
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QQmlData18hasTaintedV4Object(QQmlData *self) {
+  return self->hasTaintedV4Object;
+}
+
+//  writes the data member quint32 QQmlData::hasTaintedV4Object
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData18hasTaintedV4Object(
+    QQmlData *self,
+    quint32 value) {
+  self->hasTaintedV4Object = value;
+}
+
+//  reads the data member quint32 QQmlData::isQueuedForDeletion
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QQmlData19isQueuedForDeletion(QQmlData *self) {
+  return self->isQueuedForDeletion;
+}
+
+//  writes the data member quint32 QQmlData::isQueuedForDeletion
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData19isQueuedForDeletion(
+    QQmlData *self,
+    quint32 value) {
+  self->isQueuedForDeletion = value;
+}
+
+//  reads the data member quint32 QQmlData::rootObjectInCreation
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QQmlData20rootObjectInCreation(QQmlData *self) {
+  return self->rootObjectInCreation;
+}
+
+//  writes the data member quint32 QQmlData::rootObjectInCreation
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData20rootObjectInCreation(
+    QQmlData *self,
+    quint32 value) {
+  self->rootObjectInCreation = value;
+}
+
+//  reads the data member quint32 QQmlData::hasInterceptorMetaObject
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QQmlData24hasInterceptorMetaObject(QQmlData *self) {
+  return self->hasInterceptorMetaObject;
+}
+
+//  writes the data member quint32 QQmlData::hasInterceptorMetaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData24hasInterceptorMetaObject(
+    QQmlData *self,
+    quint32 value) {
+  self->hasInterceptorMetaObject = value;
+}
+
+//  reads the data member quint32 QQmlData::hasVMEMetaObject
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QQmlData16hasVMEMetaObject(QQmlData *self) {
+  return self->hasVMEMetaObject;
+}
+
+//  writes the data member quint32 QQmlData::hasVMEMetaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData16hasVMEMetaObject(QQmlData *self, quint32 value) {
+  self->hasVMEMetaObject = value;
+}
+
+//  reads the data member quint32 QQmlData::hasConstWrapper
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QQmlData15hasConstWrapper(QQmlData *self) {
+  return self->hasConstWrapper;
+}
+
+//  writes the data member quint32 QQmlData::hasConstWrapper
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData15hasConstWrapper(QQmlData *self, quint32 value) {
+  self->hasConstWrapper = value;
+}
+
+//  reads the data member quint32 QQmlData::dummy
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QQmlData5dummy(QQmlData *self) {
+  return self->dummy;
+}
+
+//  writes the data member quint32 QQmlData::dummy
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData5dummy(QQmlData *self, quint32 value) {
+  self->dummy = value;
+}
+
+//  reads the data member quint32 QQmlData::bindingBitsArraySize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QQmlData20bindingBitsArraySize(QQmlData *self) {
+  return self->bindingBitsArraySize;
+}
+
+//  writes the data member quint32 QQmlData::bindingBitsArraySize
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData20bindingBitsArraySize(
+    QQmlData *self,
+    quint32 value) {
+  self->bindingBitsArraySize = value;
+}
+
+//  reads the data member QQmlContextData * QQmlData::context
+extern "C" Q_DECL_EXPORT
+QQmlContextData *ritual_get_8QQmlData7context(QQmlData *self) {
+  return self->context;
+}
+
+//  writes the data member QQmlContextData * QQmlData::context
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData7context(QQmlData *self, QQmlContextData *value) {
+  self->context = value;
+}
+
+//  reads the data member QQmlContextData * QQmlData::outerContext
+extern "C" Q_DECL_EXPORT
+QQmlContextData *ritual_get_8QQmlData12outerContext(QQmlData *self) {
+  return self->outerContext;
+}
+
+//  writes the data member QQmlContextData * QQmlData::outerContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData12outerContext(
+    QQmlData *self,
+    QQmlContextData *value) {
+  self->outerContext = value;
+}
+
+//  reads the data member QQmlAbstractBinding * QQmlData::bindings
+extern "C" Q_DECL_EXPORT
+QQmlAbstractBinding *ritual_get_8QQmlData8bindings(QQmlData *self) {
+  return self->bindings;
+}
+
+//  writes the data member QQmlAbstractBinding * QQmlData::bindings
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData8bindings(
+    QQmlData *self,
+    QQmlAbstractBinding *value) {
+  self->bindings = value;
+}
+
+//  reads the data member QQmlBoundSignal * QQmlData::signalHandlers
+extern "C" Q_DECL_EXPORT
+QQmlBoundSignal *ritual_get_8QQmlData14signalHandlers(QQmlData *self) {
+  return self->signalHandlers;
+}
+
+//  writes the data member QQmlBoundSignal * QQmlData::signalHandlers
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData14signalHandlers(
+    QQmlData *self,
+    QQmlBoundSignal *value) {
+  self->signalHandlers = value;
+}
+
+//  reads the data member QQmlData * QQmlData::nextContextObject
+extern "C" Q_DECL_EXPORT
+QQmlData *ritual_get_8QQmlData17nextContextObject(QQmlData *self) {
+  return self->nextContextObject;
+}
+
+//  writes the data member QQmlData * QQmlData::nextContextObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData17nextContextObject(
+    QQmlData *self,
+    QQmlData *value) {
+  self->nextContextObject = value;
+}
+
+//  reads the data member QQmlData ** QQmlData::prevContextObject
+extern "C" Q_DECL_EXPORT
+QQmlData **ritual_get_8QQmlData17prevContextObject(QQmlData *self) {
+  return self->prevContextObject;
+}
+
+//  writes the data member QQmlData ** QQmlData::prevContextObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData17prevContextObject(
+    QQmlData *self,
+    QQmlData **value) {
+  self->prevContextObject = value;
+}
+
+//  reads the data member quint16 QQmlData::lineNumber
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_8QQmlData10lineNumber(QQmlData *self) {
+  return self->lineNumber;
+}
+
+//  writes the data member quint16 QQmlData::lineNumber
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData10lineNumber(QQmlData *self, quint16 value) {
+  self->lineNumber = value;
+}
+
+//  reads the data member quint16 QQmlData::columnNumber
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_8QQmlData12columnNumber(QQmlData *self) {
+  return self->columnNumber;
+}
+
+//  writes the data member quint16 QQmlData::columnNumber
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData12columnNumber(QQmlData *self, quint16 value) {
+  self->columnNumber = value;
+}
+
+//  reads the data member quint32 QQmlData::jsEngineId
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QQmlData10jsEngineId(QQmlData *self) {
+  return self->jsEngineId;
+}
+
+//  writes the data member quint32 QQmlData::jsEngineId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData10jsEngineId(QQmlData *self, quint32 value) {
+  self->jsEngineId = value;
+}
+
+//  reads the data member QList<DeferredData *> QQmlData::deferredData
+extern "C" Q_DECL_EXPORT
+QList<QQmlData::DeferredData *> *ritual_get_8QQmlData12deferredData(
+    QQmlData *self) {
+  return &self->deferredData;
+}
+
+//  writes the data member QList<DeferredData *> QQmlData::deferredData
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData12deferredData(
+    QQmlData *self,
+    const QList<QQmlData::DeferredData *> *value) {
+  self->deferredData = *value;
+}
+
+//  reads the data member int QQmlData::cuObjectIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_8QQmlData13cuObjectIndex(QQmlData *self) {
+  return self->cuObjectIndex;
+}
+
+//  writes the data member int QQmlData::cuObjectIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData13cuObjectIndex(QQmlData *self, int value) {
+  self->cuObjectIndex = value;
+}
+
+//  reads the data member QV4::WeakValue QQmlData::jsWrapper
+extern "C" Q_DECL_EXPORT
+QV4::WeakValue *ritual_get_8QQmlData9jsWrapper(QQmlData *self) {
+  return &self->jsWrapper;
+}
+
+//  writes the data member QV4::WeakValue QQmlData::jsWrapper
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData9jsWrapper(
+    QQmlData *self,
+    const QV4::WeakValue *value) {
+  self->jsWrapper = *value;
+}
+
+//  reads the data member QQmlPropertyCache::ConstPtr QQmlData::propertyCache
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCache::ConstPtr *ritual_get_8QQmlData13propertyCache(
+    QQmlData *self) {
+  return &self->propertyCache;
+}
+
+//  writes the data member QQmlPropertyCache::ConstPtr
+//      QQmlData::propertyCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData13propertyCache(
+    QQmlData *self,
+    const QQmlPropertyCache::ConstPtr *value) {
+  self->propertyCache = *value;
+}
+
+//  reads the data member QQmlGuardImpl * QQmlData::guards
+extern "C" Q_DECL_EXPORT
+QQmlGuardImpl *ritual_get_8QQmlData6guards(QQmlData *self) {
+  return self->guards;
+}
+
+//  writes the data member QQmlGuardImpl * QQmlData::guards
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData6guards(QQmlData *self, QQmlGuardImpl *value) {
+  self->guards = value;
+}
+
+//  reads the data member QQmlDataExtended * QQmlData::extendedData
+extern "C" Q_DECL_EXPORT
+QQmlDataExtended *ritual_get_8QQmlData12extendedData(QQmlData *self) {
+  return self->extendedData;
+}
+
+//  writes the data member QQmlDataExtended * QQmlData::extendedData
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlData12extendedData(
+    QQmlData *self,
+    QQmlDataExtended *value) {
+  self->extendedData = value;
+}

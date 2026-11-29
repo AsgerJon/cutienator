@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -61,7 +63,12 @@ class DomLayoutItem(CuteMixin, metaclass=MetaCute):
   'setElementWidget', 'elementLayout', 'takeElementLayout',
   'setElementLayout', 'elementSpacer', 'takeElementSpacer',
   'setElementSpacer', 'clear'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's DomLayoutItem that Python can read are
+  attributes, 14 in all: 'm_attr_row', 'm_has_attr_row', 'm_attr_column',
+  'm_has_attr_column', 'm_attr_rowSpan', 'm_has_attr_rowSpan',
+  'm_attr_colSpan', 'm_has_attr_colSpan', 'm_attr_alignment',
+  'm_has_attr_alignment', 'm_kind', 'm_widget', 'm_layout', 'm_spacer'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,12 +124,159 @@ class DomLayoutItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomLayoutItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_attr_row = Field()
+  m_has_attr_row = Field()
+  m_attr_column = Field()
+  m_has_attr_column = Field()
+  m_attr_rowSpan = Field()
+  m_has_attr_rowSpan = Field()
+  m_attr_colSpan = Field()
+  m_has_attr_colSpan = Field()
+  m_attr_alignment = Field()
+  m_has_attr_alignment = Field()
+  m_kind = Field()
+  m_widget = Field()
+  m_layout = Field()
+  m_spacer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_row.GET
+  def _getM_attr_row(self) -> int:
+    """
+    Reads Qt's data member 'int DomLayoutItem::m_attr_row'.
+    """
+    #  reads the data member int DomLayoutItem::m_attr_row
+    return self.uglySide.call('ritual_get_13DomLayoutItem10m_attr_row')
+
+  @m_has_attr_row.GET
+  def _getM_has_attr_row(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomLayoutItem::m_has_attr_row'.
+    """
+    #  reads the data member bool DomLayoutItem::m_has_attr_row
+    return self.uglySide.call('ritual_get_13DomLayoutItem14m_has_attr_row')
+
+  @m_attr_column.GET
+  def _getM_attr_column(self) -> int:
+    """
+    Reads Qt's data member 'int DomLayoutItem::m_attr_column'.
+    """
+    #  reads the data member int DomLayoutItem::m_attr_column
+    return self.uglySide.call('ritual_get_13DomLayoutItem13m_attr_column')
+
+  @m_has_attr_column.GET
+  def _getM_has_attr_column(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomLayoutItem::m_has_attr_column'.
+    """
+    #  reads the data member bool DomLayoutItem::m_has_attr_column
+    return self.uglySide.call(
+        'ritual_get_13DomLayoutItem17m_has_attr_column',
+    )
+
+  @m_attr_rowSpan.GET
+  def _getM_attr_rowSpan(self) -> int:
+    """
+    Reads Qt's data member 'int DomLayoutItem::m_attr_rowSpan'.
+    """
+    #  reads the data member int DomLayoutItem::m_attr_rowSpan
+    return self.uglySide.call('ritual_get_13DomLayoutItem14m_attr_rowSpan')
+
+  @m_has_attr_rowSpan.GET
+  def _getM_has_attr_rowSpan(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomLayoutItem::m_has_attr_rowSpan'.
+    """
+    #  reads the data member bool DomLayoutItem::m_has_attr_rowSpan
+    return self.uglySide.call(
+        'ritual_get_13DomLayoutItem18m_has_attr_rowSpan',
+    )
+
+  @m_attr_colSpan.GET
+  def _getM_attr_colSpan(self) -> int:
+    """
+    Reads Qt's data member 'int DomLayoutItem::m_attr_colSpan'.
+    """
+    #  reads the data member int DomLayoutItem::m_attr_colSpan
+    return self.uglySide.call('ritual_get_13DomLayoutItem14m_attr_colSpan')
+
+  @m_has_attr_colSpan.GET
+  def _getM_has_attr_colSpan(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomLayoutItem::m_has_attr_colSpan'.
+    """
+    #  reads the data member bool DomLayoutItem::m_has_attr_colSpan
+    return self.uglySide.call(
+        'ritual_get_13DomLayoutItem18m_has_attr_colSpan',
+    )
+
+  @m_attr_alignment.GET
+  def _getM_attr_alignment(self) -> str:
+    """
+    Reads Qt's data member 'QString DomLayoutItem::m_attr_alignment'.
+    """
+    #  reads the data member QString DomLayoutItem::m_attr_alignment
+    return self.uglySide.call('ritual_get_13DomLayoutItem16m_attr_alignment')
+
+  @m_has_attr_alignment.GET
+  def _getM_has_attr_alignment(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomLayoutItem::m_has_attr_alignment'.
+    """
+    #  reads the data member bool DomLayoutItem::m_has_attr_alignment
+    return self.uglySide.call(
+        'ritual_get_13DomLayoutItem20m_has_attr_alignment',
+    )
+
+  @m_kind.GET
+  def _getM_kind(self) -> Kind:
+    """
+    Reads Qt's data member 'DomLayoutItem::Kind DomLayoutItem::m_kind'.
+    """
+    #  reads the data member Kind DomLayoutItem::m_kind
+    return DomLayoutItem.Kind(self.uglySide.call(
+        'ritual_get_13DomLayoutItem6m_kind',
+    ))
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[DomWidget]:
+    """
+    Reads Qt's data member 'DomWidget * DomLayoutItem::m_widget'.
+    """
+    #  reads the data member DomWidget * DomLayoutItem::m_widget
+    address = self.uglySide.call('ritual_get_13DomLayoutItem8m_widget')
+    from . import DomWidget
+    return DomWidget._cuteAt(address)
+
+  @m_layout.GET
+  def _getM_layout(self) -> Optional[DomLayout]:
+    """
+    Reads Qt's data member 'DomLayout * DomLayoutItem::m_layout'.
+    """
+    #  reads the data member DomLayout * DomLayoutItem::m_layout
+    address = self.uglySide.call('ritual_get_13DomLayoutItem8m_layout')
+    from . import DomLayout
+    return DomLayout._cuteAt(address)
+
+  @m_spacer.GET
+  def _getM_spacer(self) -> Optional[DomSpacer]:
+    """
+    Reads Qt's data member 'DomSpacer * DomLayoutItem::m_spacer'.
+    """
+    #  reads the data member DomSpacer * DomLayoutItem::m_spacer
+    address = self.uglySide.call('ritual_get_13DomLayoutItem8m_spacer')
+    from . import DomSpacer
+    return DomSpacer._cuteAt(address)
 
   def hasAttributeRow(self) -> bool:
     """
@@ -322,6 +476,177 @@ class DomLayoutItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_row.SET
+  def _setM_attr_row(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomLayoutItem::m_attr_row'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_attr_row', value, int)
+    #  writes the data member int DomLayoutItem::m_attr_row
+    self.uglySide.call('ritual_set_13DomLayoutItem10m_attr_row', value)
+
+  @m_has_attr_row.SET
+  def _setM_has_attr_row(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomLayoutItem::m_has_attr_row'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_row', value, bool)
+    #  writes the data member bool DomLayoutItem::m_has_attr_row
+    self.uglySide.call('ritual_set_13DomLayoutItem14m_has_attr_row', value)
+
+  @m_attr_column.SET
+  def _setM_attr_column(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomLayoutItem::m_attr_column'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_attr_column', value, int)
+    #  writes the data member int DomLayoutItem::m_attr_column
+    self.uglySide.call('ritual_set_13DomLayoutItem13m_attr_column', value)
+
+  @m_has_attr_column.SET
+  def _setM_has_attr_column(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomLayoutItem::m_has_attr_column'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_column', value, bool)
+    #  writes the data member bool DomLayoutItem::m_has_attr_column
+    self.uglySide.call(
+        'ritual_set_13DomLayoutItem17m_has_attr_column', value,
+    )
+
+  @m_attr_rowSpan.SET
+  def _setM_attr_rowSpan(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomLayoutItem::m_attr_rowSpan'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_attr_rowSpan', value, int)
+    #  writes the data member int DomLayoutItem::m_attr_rowSpan
+    self.uglySide.call('ritual_set_13DomLayoutItem14m_attr_rowSpan', value)
+
+  @m_has_attr_rowSpan.SET
+  def _setM_has_attr_rowSpan(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomLayoutItem::m_has_attr_rowSpan'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_rowSpan', value, bool)
+    #  writes the data member bool DomLayoutItem::m_has_attr_rowSpan
+    self.uglySide.call(
+        'ritual_set_13DomLayoutItem18m_has_attr_rowSpan', value,
+    )
+
+  @m_attr_colSpan.SET
+  def _setM_attr_colSpan(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomLayoutItem::m_attr_colSpan'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_attr_colSpan', value, int)
+    #  writes the data member int DomLayoutItem::m_attr_colSpan
+    self.uglySide.call('ritual_set_13DomLayoutItem14m_attr_colSpan', value)
+
+  @m_has_attr_colSpan.SET
+  def _setM_has_attr_colSpan(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomLayoutItem::m_has_attr_colSpan'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_colSpan', value, bool)
+    #  writes the data member bool DomLayoutItem::m_has_attr_colSpan
+    self.uglySide.call(
+        'ritual_set_13DomLayoutItem18m_has_attr_colSpan', value,
+    )
+
+  @m_attr_alignment.SET
+  def _setM_attr_alignment(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomLayoutItem::m_attr_alignment'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_alignment', value, str)
+    #  writes the data member QString DomLayoutItem::m_attr_alignment
+    self.uglySide.call('ritual_set_13DomLayoutItem16m_attr_alignment', value)
+
+  @m_has_attr_alignment.SET
+  def _setM_has_attr_alignment(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomLayoutItem::m_has_attr_alignment'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_alignment', value, bool)
+    #  writes the data member bool DomLayoutItem::m_has_attr_alignment
+    self.uglySide.call(
+        'ritual_set_13DomLayoutItem20m_has_attr_alignment', value,
+    )
+
+  @m_kind.SET
+  def _setM_kind(self, value: Kind) -> None:
+    """
+    Writes Qt's data member 'DomLayoutItem::Kind DomLayoutItem::m_kind'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, DomLayoutItem.Kind):
+      raise TypeException('m_kind', value, DomLayoutItem.Kind)
+    #  writes the data member Kind DomLayoutItem::m_kind
+    self.uglySide.call('ritual_set_13DomLayoutItem6m_kind', value.value)
+
+  @m_widget.SET
+  def _setM_widget(self, value: DomWidget) -> None:
+    """
+    Writes Qt's data member 'DomWidget * DomLayoutItem::m_widget'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomWidget
+    if not isinstance(value, (DomWidget, NoneType)):
+      raise TypeException('m_widget', value, DomWidget, NoneType)
+    #  writes the data member DomWidget * DomLayoutItem::m_widget
+    self.uglySide.call(
+        'ritual_set_13DomLayoutItem8m_widget', self._addressOf(value),
+    )
+
+  @m_layout.SET
+  def _setM_layout(self, value: DomLayout) -> None:
+    """
+    Writes Qt's data member 'DomLayout * DomLayoutItem::m_layout'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomLayout
+    if not isinstance(value, (DomLayout, NoneType)):
+      raise TypeException('m_layout', value, DomLayout, NoneType)
+    #  writes the data member DomLayout * DomLayoutItem::m_layout
+    self.uglySide.call(
+        'ritual_set_13DomLayoutItem8m_layout', self._addressOf(value),
+    )
+
+  @m_spacer.SET
+  def _setM_spacer(self, value: DomSpacer) -> None:
+    """
+    Writes Qt's data member 'DomSpacer * DomLayoutItem::m_spacer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomSpacer
+    if not isinstance(value, (DomSpacer, NoneType)):
+      raise TypeException('m_spacer', value, DomSpacer, NoneType)
+    #  writes the data member DomSpacer * DomLayoutItem::m_spacer
+    self.uglySide.call(
+        'ritual_set_13DomLayoutItem8m_spacer', self._addressOf(value),
+    )
 
   @overload(int)
   def setAttributeRow(self, a: int) -> None:

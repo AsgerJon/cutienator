@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,7 +54,9 @@ class QSvgRectF(QRectF):
   so far, 11 names in all: 'translationRelativeToBoundingBox',
   'resolveRelativeLengths', 'unitX', 'unitY', 'unitW', 'unitH', 'setUnitX',
   'setUnitY', 'setUnitW', 'setUnitH', '__rlshift__'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QSvgRectF that
+  Python can read are attributes, 4 in all: 'm_unitX', 'm_unitY', 'm_unitW',
+  'm_unitH'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +104,61 @@ class QSvgRectF(QRectF):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgRectF, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_unitX = Field()
+  m_unitY = Field()
+  m_unitW = Field()
+  m_unitH = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_unitX.GET
+  def _getM_unitX(self) -> QtSvg.UnitTypes:
+    """
+    Reads Qt's data member 'QtSvg::UnitTypes QSvgRectF::m_unitX'.
+    """
+    #  reads the data member QtSvg::UnitTypes QSvgRectF::m_unitX
+    return QtSvg.UnitTypes(self.uglySide.call(
+        'ritual_get_9QSvgRectF7m_unitX',
+    ))
+
+  @m_unitY.GET
+  def _getM_unitY(self) -> QtSvg.UnitTypes:
+    """
+    Reads Qt's data member 'QtSvg::UnitTypes QSvgRectF::m_unitY'.
+    """
+    #  reads the data member QtSvg::UnitTypes QSvgRectF::m_unitY
+    return QtSvg.UnitTypes(self.uglySide.call(
+        'ritual_get_9QSvgRectF7m_unitY',
+    ))
+
+  @m_unitW.GET
+  def _getM_unitW(self) -> QtSvg.UnitTypes:
+    """
+    Reads Qt's data member 'QtSvg::UnitTypes QSvgRectF::m_unitW'.
+    """
+    #  reads the data member QtSvg::UnitTypes QSvgRectF::m_unitW
+    return QtSvg.UnitTypes(self.uglySide.call(
+        'ritual_get_9QSvgRectF7m_unitW',
+    ))
+
+  @m_unitH.GET
+  def _getM_unitH(self) -> QtSvg.UnitTypes:
+    """
+    Reads Qt's data member 'QtSvg::UnitTypes QSvgRectF::m_unitH'.
+    """
+    #  reads the data member QtSvg::UnitTypes QSvgRectF::m_unitH
+    return QtSvg.UnitTypes(self.uglySide.call(
+        'ritual_get_9QSvgRectF7m_unitH',
+    ))
 
   @overload(QRectF)
   def translationRelativeToBoundingBox(self, boundingBox: QRectF) -> QPointF:
@@ -285,6 +339,50 @@ class QSvgRectF(QRectF):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_unitX.SET
+  def _setM_unitX(self, value: QtSvg.UnitTypes) -> None:
+    """
+    Writes Qt's data member 'QtSvg::UnitTypes QSvgRectF::m_unitX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtSvg.UnitTypes):
+      raise TypeException('m_unitX', value, QtSvg.UnitTypes)
+    #  writes the data member QtSvg::UnitTypes QSvgRectF::m_unitX
+    self.uglySide.call('ritual_set_9QSvgRectF7m_unitX', value.value)
+
+  @m_unitY.SET
+  def _setM_unitY(self, value: QtSvg.UnitTypes) -> None:
+    """
+    Writes Qt's data member 'QtSvg::UnitTypes QSvgRectF::m_unitY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtSvg.UnitTypes):
+      raise TypeException('m_unitY', value, QtSvg.UnitTypes)
+    #  writes the data member QtSvg::UnitTypes QSvgRectF::m_unitY
+    self.uglySide.call('ritual_set_9QSvgRectF7m_unitY', value.value)
+
+  @m_unitW.SET
+  def _setM_unitW(self, value: QtSvg.UnitTypes) -> None:
+    """
+    Writes Qt's data member 'QtSvg::UnitTypes QSvgRectF::m_unitW'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtSvg.UnitTypes):
+      raise TypeException('m_unitW', value, QtSvg.UnitTypes)
+    #  writes the data member QtSvg::UnitTypes QSvgRectF::m_unitW
+    self.uglySide.call('ritual_set_9QSvgRectF7m_unitW', value.value)
+
+  @m_unitH.SET
+  def _setM_unitH(self, value: QtSvg.UnitTypes) -> None:
+    """
+    Writes Qt's data member 'QtSvg::UnitTypes QSvgRectF::m_unitH'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtSvg.UnitTypes):
+      raise TypeException('m_unitH', value, QtSvg.UnitTypes)
+    #  writes the data member QtSvg::UnitTypes QSvgRectF::m_unitH
+    self.uglySide.call('ritual_set_9QSvgRectF7m_unitH', value.value)
+
   @overload(QtSvg.UnitTypes)
   def setUnitX(self, unit: QtSvg.UnitTypes) -> None:
     """
@@ -365,6 +463,17 @@ class QSvgRectF(QRectF):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSvgRectF:
+    """
+    Gives a new QSvgRectF made by Qt's copy constructor: a C++ QSvgRectF of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QSvgRectF(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgRectF:
+    """As '__copy__': C++ copies a QSvgRectF whole."""
+    return QSvgRectF(self)
+
   @overload(QDebug)
   def __rlshift__(self, debug: QDebug) -> QDebug:
     """
@@ -405,6 +514,26 @@ class QSvgRectF(QRectF):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QSvgRectF) -> None:
+    """
+    Notes what was given, for Qt's 'QSvgRectF::QSvgRectF(const QSvgRectF
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgrectf.html#QSvgRectF
+
+    Parameters
+    ----------
+
+    other : QSvgRectF
+      Passed on as a value: Qt reads the C++ QSvgRectF, which stays Python's
+      own.
+    """
+    #  QSvgRectF::QSvgRectF(const QSvgRectF &other)
+    self._noteCreation(QSvgRectF, lambda: Rituals.call(
+        'ritual_ZN9QSvgRectFC1ERKS_', self._valueOf(other),
+    ))
 
   @overload()
   @overload(QRectF)

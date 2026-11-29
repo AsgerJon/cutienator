@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QWaitFenceForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QWaitFenceForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QWaitFenceForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QWaitFenceForeign yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,7 +47,7 @@ class QWaitFenceForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -100,9 +104,57 @@ class QWaitFenceForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWaitFenceForeign:
+    """
+    Gives a new QWaitFenceForeign made by Qt's copy constructor: a C++
+    QWaitFenceForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QWaitFenceForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QWaitFenceForeign:
+    """As '__copy__': C++ copies a QWaitFenceForeign whole."""
+    return QWaitFenceForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QWaitFenceForeign::QWaitFenceForeign()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaitfenceforeign.html#QWaitFenceForeign
+    """
+    #  QWaitFenceForeign::QWaitFenceForeign()
+    self._noteCreation(QWaitFenceForeign, lambda: Rituals.call(
+        'ritual_ZN17QWaitFenceForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWaitFenceForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWaitFenceForeign::QWaitFenceForeign(const QWaitFenceForeign &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaitfenceforeign.html#QWaitFenceForeign
+
+    Parameters
+    ----------
+
+    other : QWaitFenceForeign
+      Passed on as a value: Qt reads the C++ QWaitFenceForeign, which stays
+      Python's own.
+    """
+    #  QWaitFenceForeign::QWaitFenceForeign(const QWaitFenceForeign &other)
+    self._noteCreation(QWaitFenceForeign, lambda: Rituals.call(
+        'ritual_ZN17QWaitFenceForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

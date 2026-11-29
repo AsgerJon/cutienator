@@ -347,6 +347,18 @@ class QMqttServerConnectionProperties(QMqttConnectionProperties):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMqttServerConnectionProperties:
+    """
+    Gives a new QMqttServerConnectionProperties made by Qt's copy
+    constructor: a C++ QMqttServerConnectionProperties of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QMqttServerConnectionProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> QMqttServerConnectionProperties:
+    """As '__copy__': C++ copies a QMqttServerConnectionProperties whole."""
+    return QMqttServerConnectionProperties(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

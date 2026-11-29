@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -51,8 +52,8 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
   Python can call so far, 12 names in all: 'objectDefaultValue',
   'toPrimitive', 'ordinaryToPrimitive', 'stringToNumber', 'stringFromNumber',
   'toNumber', 'numberToString', 'convertToString', 'convertToObject',
-  'equalHelper', 'strictEqual', 'addHelper'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'equalHelper', 'strictEqual', 'addHelper'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -524,9 +525,56 @@ class RuntimeHelpers(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> RuntimeHelpers:
+    """
+    Gives a new QV4::RuntimeHelpers made by Qt's copy constructor: a C++
+    QV4::RuntimeHelpers of its own, which Python owns, holding what this one
+    holds.
+    """
+    return RuntimeHelpers(self)
+
+  def __deepcopy__(self, memo: dict) -> RuntimeHelpers:
+    """As '__copy__': C++ copies a QV4::RuntimeHelpers whole."""
+    return RuntimeHelpers(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::RuntimeHelpers::RuntimeHelpers()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-runtimehelpers.html#RuntimeHelpers
+    """
+    #  QV4::RuntimeHelpers::RuntimeHelpers()
+    self._noteCreation(RuntimeHelpers, lambda: Rituals.call(
+        'ritual_ZN3QV414RuntimeHelpersC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RuntimeHelpers) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::RuntimeHelpers::RuntimeHelpers(const
+    QV4::RuntimeHelpers &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-runtimehelpers.html#RuntimeHelpers
+
+    Parameters
+    ----------
+
+    other : RuntimeHelpers
+      Passed on as a value: Qt reads the C++ QV4::RuntimeHelpers, which stays
+      Python's own.
+    """
+    #  QV4::RuntimeHelpers::RuntimeHelpers(const QV4::RuntimeHelpers &other)
+    self._noteCreation(RuntimeHelpers, lambda: Rituals.call(
+        'ritual_ZN3QV414RuntimeHelpersC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

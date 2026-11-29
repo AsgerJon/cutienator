@@ -19,6 +19,18 @@
     ],
     "ritual_cast_QtPrivate_QPropertyAdaptorSlotObject_QtPrivate_QSlotObjectBase": [
       "address", "address"
+    ],
+    "ritual_get_9QtPrivate26QPropertyAdaptorSlotObject3obj": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate26QPropertyAdaptorSlotObject3obj": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate26QPropertyAdaptorSlotObject13metaProperty_": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate26QPropertyAdaptorSlotObject13metaProperty_": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
@@ -30,9 +37,10 @@ class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJS::DiagnosticMessage that has a ritual and that
-  Python can call so far, 2 names in all: 'isError', 'isWarning'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  Python can call so far, 2 names in all: 'isError', 'isWarning'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlJS::DiagnosticMessage that Python can read are attributes, 2 in all:
+  'message', 'loc'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -40,6 +48,8 @@ class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlJS::DiagnosticMessage::~DiagnosticMessage()': the destructor:
     Python removes its C++ QQmlJS::DiagnosticMessage by it, and has no other
     use for it.
+  - Qt's 'reads the data member QtMsgType QQmlJS::DiagnosticMessage::type':
+    gives the enum 'QtMsgType', whose class cannot be named here.
 
   What to expect
   --------------
@@ -77,12 +87,41 @@ class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::DiagnosticMessage, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  message = Field()
+  loc = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @message.GET
+  def _getMessage(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJS::DiagnosticMessage::message'.
+    """
+    #  reads the data member QString QQmlJS::DiagnosticMessage::message
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS17DiagnosticMessage7message',
+    )
+
+  @loc.GET
+  def _getLoc(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::DiagnosticMessage::loc' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJS::DiagnosticMessage. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation QQmlJS::DiagnosticMessage::loc
+    address = self.uglySide.call('ritual_get_6QQmlJS17DiagnosticMessage3loc')
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def isError(self) -> bool:
     """
@@ -112,6 +151,33 @@ class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @message.SET
+  def _setMessage(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJS::DiagnosticMessage::message'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('message', value, str)
+    #  writes the data member QString QQmlJS::DiagnosticMessage::message
+    self.uglySide.call(
+        'ritual_set_6QQmlJS17DiagnosticMessage7message', value,
+    )
+
+  @loc.SET
+  def _setLoc(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::DiagnosticMessage::loc'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('loc', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation QQmlJS::DiagnosticMessage::loc
+    self.uglySide.call(
+        'ritual_set_6QQmlJS17DiagnosticMessage3loc', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,9 +186,59 @@ class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> DiagnosticMessage:
+    """
+    Gives a new QQmlJS::DiagnosticMessage made by Qt's copy constructor: a
+    C++ QQmlJS::DiagnosticMessage of its own, which Python owns, holding what
+    this one holds.
+    """
+    return DiagnosticMessage(self)
+
+  def __deepcopy__(self, memo: dict) -> DiagnosticMessage:
+    """As '__copy__': C++ copies a QQmlJS::DiagnosticMessage whole."""
+    return DiagnosticMessage(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::DiagnosticMessage::DiagnosticMessage()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-diagnosticmessage.html#DiagnosticMessage
+    """
+    #  QQmlJS::DiagnosticMessage::DiagnosticMessage()
+    self._noteCreation(DiagnosticMessage, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS17DiagnosticMessageC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DiagnosticMessage) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::DiagnosticMessage::DiagnosticMessage(const
+    QQmlJS::DiagnosticMessage &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-diagnosticmessage.html#DiagnosticMessage
+
+    Parameters
+    ----------
+
+    other : DiagnosticMessage
+      Passed on as a value: Qt reads the C++ QQmlJS::DiagnosticMessage, which
+      stays Python's own.
+    """
+    #  QQmlJS::DiagnosticMessage::DiagnosticMessage(const
+    #      QQmlJS::DiagnosticMessage &other)
+    self._noteCreation(DiagnosticMessage, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS17DiagnosticMessageC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,3 +259,17 @@ class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QQmlJS::DiagnosticMessage>': the list of
+#  QQmlJS::DiagnosticMessage, which 'QList[DiagnosticMessage]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  QQmlJS::DiagnosticMessage.
+QList.createKind(
+    DiagnosticMessage, 'value',
+    make='ritual_list_make_QQmlJS__DiagnosticMessage',
+    add='ritual_list_add_QQmlJS__DiagnosticMessage',
+    size='ritual_list_size_QQmlJS__DiagnosticMessage',
+    at='ritual_list_at_QQmlJS__DiagnosticMessage',
+    drop='ritual_list_drop_QQmlJS__DiagnosticMessage',
+)

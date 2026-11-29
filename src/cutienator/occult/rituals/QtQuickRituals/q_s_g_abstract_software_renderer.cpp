@@ -573,3 +573,139 @@ void ritual_own_ZN27QSGAbstractSoftwareRenderer11nodeChangedEP7QSGNode6QFlagsINS
       node,
       QFlags<QSGNode::DirtyStateBit>::fromInt(state));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<QSGSoftwareRenderableNode *>
+//      QSGAbstractSoftwareRenderer::m_renderableNodes
+extern "C" Q_DECL_EXPORT
+QList<QSGSoftwareRenderableNode *> *ritual_get_27QSGAbstractSoftwareRenderer17m_renderableNodes(
+    QSGAbstractSoftwareRenderer *self) {
+  return &self->m_renderableNodes;
+}
+
+//  writes the data member QList<QSGSoftwareRenderableNode *>
+//      QSGAbstractSoftwareRenderer::m_renderableNodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSGAbstractSoftwareRenderer17m_renderableNodes(
+    QSGAbstractSoftwareRenderer *self,
+    const QList<QSGSoftwareRenderableNode *> *value) {
+  self->m_renderableNodes = *value;
+}
+
+//  reads the data member QSGSimpleRectNode *
+//      QSGAbstractSoftwareRenderer::m_background
+extern "C" Q_DECL_EXPORT
+QSGSimpleRectNode *ritual_get_27QSGAbstractSoftwareRenderer12m_background(
+    QSGAbstractSoftwareRenderer *self) {
+  return self->m_background;
+}
+
+//  writes the data member QSGSimpleRectNode *
+//      QSGAbstractSoftwareRenderer::m_background
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSGAbstractSoftwareRenderer12m_background(
+    QSGAbstractSoftwareRenderer *self,
+    QSGSimpleRectNode *value) {
+  self->m_background = value;
+}
+
+//  reads the data member QRegion QSGAbstractSoftwareRenderer::m_dirtyRegion
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_27QSGAbstractSoftwareRenderer13m_dirtyRegion(
+    QSGAbstractSoftwareRenderer *self) {
+  return &self->m_dirtyRegion;
+}
+
+//  writes the data member QRegion QSGAbstractSoftwareRenderer::m_dirtyRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSGAbstractSoftwareRenderer13m_dirtyRegion(
+    QSGAbstractSoftwareRenderer *self,
+    const QRegion *value) {
+  self->m_dirtyRegion = *value;
+}
+
+//  reads the data member QRegion
+//      QSGAbstractSoftwareRenderer::m_obscuredRegion
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_27QSGAbstractSoftwareRenderer16m_obscuredRegion(
+    QSGAbstractSoftwareRenderer *self) {
+  return &self->m_obscuredRegion;
+}
+
+//  writes the data member QRegion
+//      QSGAbstractSoftwareRenderer::m_obscuredRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSGAbstractSoftwareRenderer16m_obscuredRegion(
+    QSGAbstractSoftwareRenderer *self,
+    const QRegion *value) {
+  self->m_obscuredRegion = *value;
+}
+
+//  reads the data member qreal
+//      QSGAbstractSoftwareRenderer::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QSGAbstractSoftwareRenderer18m_devicePixelRatio(
+    QSGAbstractSoftwareRenderer *self) {
+  return self->m_devicePixelRatio;
+}
+
+//  writes the data member qreal
+//      QSGAbstractSoftwareRenderer::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSGAbstractSoftwareRenderer18m_devicePixelRatio(
+    QSGAbstractSoftwareRenderer *self,
+    qreal value) {
+  self->m_devicePixelRatio = value;
+}
+
+//  reads the data member bool QSGAbstractSoftwareRenderer::m_isOpaque
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QSGAbstractSoftwareRenderer10m_isOpaque(
+    QSGAbstractSoftwareRenderer *self) {
+  return self->m_isOpaque;
+}
+
+//  writes the data member bool QSGAbstractSoftwareRenderer::m_isOpaque
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSGAbstractSoftwareRenderer10m_isOpaque(
+    QSGAbstractSoftwareRenderer *self,
+    bool value) {
+  self->m_isOpaque = value;
+}
+
+//  reads the data member bool
+//      QSGAbstractSoftwareRenderer::m_clearColorEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QSGAbstractSoftwareRenderer19m_clearColorEnabled(
+    QSGAbstractSoftwareRenderer *self) {
+  return self->m_clearColorEnabled;
+}
+
+//  writes the data member bool
+//      QSGAbstractSoftwareRenderer::m_clearColorEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSGAbstractSoftwareRenderer19m_clearColorEnabled(
+    QSGAbstractSoftwareRenderer *self,
+    bool value) {
+  self->m_clearColorEnabled = value;
+}
+
+//  reads the data member QSGSoftwareRenderableNodeUpdater *
+//      QSGAbstractSoftwareRenderer::m_nodeUpdater
+extern "C" Q_DECL_EXPORT
+QSGSoftwareRenderableNodeUpdater *ritual_get_27QSGAbstractSoftwareRenderer13m_nodeUpdater(
+    QSGAbstractSoftwareRenderer *self) {
+  return self->m_nodeUpdater;
+}
+
+//  writes the data member QSGSoftwareRenderableNodeUpdater *
+//      QSGAbstractSoftwareRenderer::m_nodeUpdater
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSGAbstractSoftwareRenderer13m_nodeUpdater(
+    QSGAbstractSoftwareRenderer *self,
+    QSGSoftwareRenderableNodeUpdater *value) {
+  self->m_nodeUpdater = value;
+}

@@ -5,6 +5,14 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9Qt3DInput16QMouseDeviceDataD1Ev": ["nothing", "address"]
+    "ritual_ZN9Qt3DInput16QMouseDeviceDataD1Ev": ["nothing", "address"],
+    "ritual_ZN9Qt3DInput16QMouseDeviceDataC1Ev": ["address"],
+    "ritual_ZN9Qt3DInput16QMouseDeviceDataC1ERKS0_": ["address", "address"],
+    "ritual_get_9Qt3DInput16QMouseDeviceData11sensitivity": [
+      "float", "address"
+    ],
+    "ritual_set_9Qt3DInput16QMouseDeviceData11sensitivity": [
+      "nothing", "address", "float"
+    ]
   }
 }

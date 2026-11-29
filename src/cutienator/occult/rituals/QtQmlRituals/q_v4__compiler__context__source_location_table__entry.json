@@ -7,6 +7,39 @@
   "sigils": {
     "ritual_ZN3QV48Compiler7Context19SourceLocationTable5EntryD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV48Compiler7Context19SourceLocationTable5EntryC1Ev": [
+      "address"
+    ],
+    "ritual_ZN3QV48Compiler7Context19SourceLocationTable5EntryC1ERKS3_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context19SourceLocationTable5Entry6offset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context19SourceLocationTable5Entry6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV48Compiler7Context19SourceLocationTable5Entry8location": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context19SourceLocationTable5Entry8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QV4__Compiler__Context__SourceLocationTable__Entry": [
+      "address"
+    ],
+    "ritual_list_add_QV4__Compiler__Context__SourceLocationTable__Entry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QV4__Compiler__Context__SourceLocationTable__Entry": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QV4__Compiler__Context__SourceLocationTable__Entry": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QV4__Compiler__Context__SourceLocationTable__Entry": [
+      "nothing", "address"
     ]
   }
 }

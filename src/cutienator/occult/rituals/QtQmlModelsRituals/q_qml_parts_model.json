@@ -68,6 +68,37 @@
     ],
     "ritual_own_ZN14QQmlPartsModel17destroyingPackageEP13QQuickPackage": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_14QQmlPartsModel7m_model": ["address", "address"],
+    "ritual_set_14QQmlPartsModel7m_model": ["nothing", "address", "address"],
+    "ritual_get_14QQmlPartsModel6m_part": ["text", "address"],
+    "ritual_set_14QQmlPartsModel6m_part": ["nothing", "address", "text"],
+    "ritual_get_14QQmlPartsModel13m_filterGroup": ["text", "address"],
+    "ritual_set_14QQmlPartsModel13m_filterGroup": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QQmlPartsModel14m_watchedRoles": ["address", "address"],
+    "ritual_set_14QQmlPartsModel14m_watchedRoles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlPartsModel31m_pendingPackageInitializations": [
+      "address", "address"
+    ],
+    "ritual_set_14QQmlPartsModel31m_pendingPackageInitializations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlPartsModel14m_inheritGroup": ["bool", "address"],
+    "ritual_set_14QQmlPartsModel14m_inheritGroup": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QQmlPartsModel20m_modelUpdatePending": ["bool", "address"],
+    "ritual_set_14QQmlPartsModel20m_modelUpdatePending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QQmlPartsModel_ptr": ["address"],
+    "ritual_list_add_QQmlPartsModel_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QQmlPartsModel_ptr": ["long long", "address"],
+    "ritual_list_at_QQmlPartsModel_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QQmlPartsModel_ptr": ["nothing", "address"]
   }
 }

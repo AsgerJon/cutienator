@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QDomNode, QDomNodePrivate
@@ -57,7 +59,9 @@ class QDomElementPrivate(QDomNodePrivate):
   'setAttributeNodeNS', 'removeAttributeNode', 'hasAttribute',
   'hasAttributeNS', 'text', 'attributes', 'hasAttributes', 'nodeType',
   'cloneNode', 'save', 'afterSave'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QDomElementPrivate that Python can read are attributes, 1 in all:
+  'm_attr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +72,7 @@ class QDomElementPrivate(QDomNodePrivate):
   What has no ritual
   ------------------
 
-  5 of the 23 functions Qt declares: 4 leans on 'QDomNodePrivate; 1 Qt's
+  6 of the 24 functions Qt declares: 5 leans on 'QDomNodePrivate; 1 Qt's
   library has no name for it, and its code in Qt's source does not compile
   apart from its file.
 
@@ -116,12 +120,30 @@ class QDomElementPrivate(QDomNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDomElementPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_attr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr.GET
+  def _getM_attr(self) -> Optional[QDomNamedNodeMapPrivate]:
+    """
+    Reads Qt's data member 'QDomNamedNodeMapPrivate *
+    QDomElementPrivate::m_attr'.
+    """
+    #  reads the data member QDomNamedNodeMapPrivate *
+    #      QDomElementPrivate::m_attr
+    address = self.uglySide.call('ritual_get_18QDomElementPrivate6m_attr')
+    from . import QDomNamedNodeMapPrivate
+    return QDomNamedNodeMapPrivate._cuteAt(address)
 
   @overload(str, str)
   def attribute(self, name: str, defValue: str) -> str:
@@ -283,6 +305,22 @@ class QDomElementPrivate(QDomNodePrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_attr.SET
+  def _setM_attr(self, value: QDomNamedNodeMapPrivate) -> None:
+    """
+    Writes Qt's data member 'QDomNamedNodeMapPrivate *
+    QDomElementPrivate::m_attr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDomNamedNodeMapPrivate
+    if not isinstance(value, (QDomNamedNodeMapPrivate, NoneType)):
+      raise TypeException('m_attr', value, QDomNamedNodeMapPrivate, NoneType)
+    #  writes the data member QDomNamedNodeMapPrivate *
+    #      QDomElementPrivate::m_attr
+    self.uglySide.call(
+        'ritual_set_18QDomElementPrivate6m_attr', self._addressOf(value),
+    )
+
   @overload(QDomAttrPrivate)
   @overload(NoneType)
   def setAttributeNode(
@@ -386,6 +424,10 @@ class QDomElementPrivate(QDomNodePrivate):
       'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
       source does not mark for use from outside Qt and has no code for that
       could be taken.
+    - Qt's 'QDomElementPrivate::QDomElementPrivate(const QDomElementPrivate
+      &other)': leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*,
+      bool)', which Qt's source does not mark for use from outside Qt and has
+      no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDomElementPrivate.__init__' has no cute function yet. Qt's "
@@ -402,6 +444,11 @@ class QDomElementPrivate(QDomNodePrivate):
         "outside Qt and has no code for that could be taken. Qt's "
         "'QDomElementPrivate::QDomElementPrivate(QDomElementPrivate *n, "
         "bool deep)': leans on "
+        "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
+        "'QDomElementPrivate::QDomElementPrivate(const QDomElementPrivate "
+        "&other)': leans on "
         "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")

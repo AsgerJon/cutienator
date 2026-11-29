@@ -166,3 +166,17 @@ int ritual_own_ZNK17QUtiMimeConverter5countEPK9QMimeData(
 }
 
 #endif  // defined(Q_OS_DARWIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_DARWIN)
+
+//  reads the data member const HandlerScope QUtiMimeConverter::m_scope
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QUtiMimeConverter7m_scope(QUtiMimeConverter *self) {
+  return static_cast<int>(self->m_scope.toInt());
+}
+
+#endif  // defined(Q_OS_DARWIN)

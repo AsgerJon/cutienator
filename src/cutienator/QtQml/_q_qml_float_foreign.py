@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQmlFloatForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QQmlFloatForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlFloatForeign yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QQmlFloatForeign yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,7 +49,7 @@ class QQmlFloatForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -102,9 +106,56 @@ class QQmlFloatForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlFloatForeign:
+    """
+    Gives a new QQmlFloatForeign made by Qt's copy constructor: a C++
+    QQmlFloatForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlFloatForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlFloatForeign:
+    """As '__copy__': C++ copies a QQmlFloatForeign whole."""
+    return QQmlFloatForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlFloatForeign::QQmlFloatForeign()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlfloatforeign.html#QQmlFloatForeign
+    """
+    #  QQmlFloatForeign::QQmlFloatForeign()
+    self._noteCreation(QQmlFloatForeign, lambda: Rituals.call(
+        'ritual_ZN16QQmlFloatForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlFloatForeign) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlFloatForeign::QQmlFloatForeign(const
+    QQmlFloatForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlfloatforeign.html#QQmlFloatForeign
+
+    Parameters
+    ----------
+
+    other : QQmlFloatForeign
+      Passed on as a value: Qt reads the C++ QQmlFloatForeign, which stays
+      Python's own.
+    """
+    #  QQmlFloatForeign::QQmlFloatForeign(const QQmlFloatForeign &other)
+    self._noteCreation(QQmlFloatForeign, lambda: Rituals.call(
+        'ritual_ZN16QQmlFloatForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

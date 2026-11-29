@@ -72,6 +72,16 @@
     ],
     "ritual_own_ZNK26QAccessibleTableHeaderCell5childEi": [
       "address", "address", "int"
+    ],
+    "ritual_get_26QAccessibleTableHeaderCell5index": ["int", "address"],
+    "ritual_set_26QAccessibleTableHeaderCell5index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QAccessibleTableHeaderCell11orientation": [
+      "int", "address"
+    ],
+    "ritual_set_26QAccessibleTableHeaderCell11orientation": [
+      "nothing", "address", "int"
     ]
   }
 }

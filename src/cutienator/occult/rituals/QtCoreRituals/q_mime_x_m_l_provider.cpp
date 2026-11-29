@@ -692,3 +692,81 @@ void ritual_drop_QMimeXMLProvider__QMimeTypePrivate_LocaleHash(
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member NameMimeTypeMap QMimeXMLProvider::m_nameMimeTypeMap
+extern "C" Q_DECL_EXPORT
+QHash<QString, QMimeTypeXMLData> *ritual_get_16QMimeXMLProvider17m_nameMimeTypeMap(
+    QMimeXMLProvider *self) {
+  return &self->m_nameMimeTypeMap;
+}
+
+//  writes the data member NameMimeTypeMap
+//      QMimeXMLProvider::m_nameMimeTypeMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeXMLProvider17m_nameMimeTypeMap(
+    QMimeXMLProvider *self,
+    const QHash<QString, QMimeTypeXMLData> *value) {
+  self->m_nameMimeTypeMap = *value;
+}
+
+//  reads the data member QMimeAllGlobPatterns
+//      QMimeXMLProvider::m_mimeTypeGlobs
+extern "C" Q_DECL_EXPORT
+QMimeAllGlobPatterns *ritual_get_16QMimeXMLProvider15m_mimeTypeGlobs(
+    QMimeXMLProvider *self) {
+  return &self->m_mimeTypeGlobs;
+}
+
+//  writes the data member QMimeAllGlobPatterns
+//      QMimeXMLProvider::m_mimeTypeGlobs
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeXMLProvider15m_mimeTypeGlobs(
+    QMimeXMLProvider *self,
+    const QMimeAllGlobPatterns *value) {
+  self->m_mimeTypeGlobs = *value;
+}
+
+//  reads the data member QList<QMimeMagicRuleMatcher>
+//      QMimeXMLProvider::m_magicMatchers
+extern "C" Q_DECL_EXPORT
+QList<QMimeMagicRuleMatcher> *ritual_get_16QMimeXMLProvider15m_magicMatchers(
+    QMimeXMLProvider *self) {
+  return &self->m_magicMatchers;
+}
+
+//  writes the data member QList<QMimeMagicRuleMatcher>
+//      QMimeXMLProvider::m_magicMatchers
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeXMLProvider15m_magicMatchers(
+    QMimeXMLProvider *self,
+    const QList<QMimeMagicRuleMatcher> *value) {
+  self->m_magicMatchers = *value;
+}
+
+//  reads the data member QStringList QMimeXMLProvider::m_allFiles
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_16QMimeXMLProvider10m_allFiles(
+    QMimeXMLProvider *self) {
+  return &self->m_allFiles;
+}
+
+//  writes the data member QStringList QMimeXMLProvider::m_allFiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeXMLProvider10m_allFiles(
+    QMimeXMLProvider *self,
+    const QList<QString> *value) {
+  self->m_allFiles = *value;
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

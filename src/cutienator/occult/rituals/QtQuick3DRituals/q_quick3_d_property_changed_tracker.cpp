@@ -120,3 +120,76 @@ void ritual_drop_QQuick3DPropertyChangedTracker__std_optional_QQuick3DPropertyCh
     std::optional<QQuick3DPropertyChangedTracker::UniformProperty> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DUtils/QtQuick3DUtils>
+#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgrenderbasetypes_p.h>
+
+//  reads the data member QQuick3DObject *
+//      QQuick3DPropertyChangedTracker::m_owner
+extern "C" Q_DECL_EXPORT
+QQuick3DObject *ritual_get_30QQuick3DPropertyChangedTracker7m_owner(
+    QQuick3DPropertyChangedTracker *self) {
+  return self->m_owner;
+}
+
+//  writes the data member QQuick3DObject *
+//      QQuick3DPropertyChangedTracker::m_owner
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DPropertyChangedTracker7m_owner(
+    QQuick3DPropertyChangedTracker *self,
+    QQuick3DObject *value) {
+  self->m_owner = value;
+}
+
+//  reads the data member const char *
+//      QQuick3DPropertyChangedTracker::m_superClassName
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_30QQuick3DPropertyChangedTracker16m_superClassName(
+    QQuick3DPropertyChangedTracker *self) {
+  return self->m_superClassName;
+}
+
+//  writes the data member const char *
+//      QQuick3DPropertyChangedTracker::m_superClassName
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DPropertyChangedTracker16m_superClassName(
+    QQuick3DPropertyChangedTracker *self,
+    const char *value) {
+  self->m_superClassName = value;
+}
+
+//  reads the data member QList<UniformProperty>
+//      QQuick3DPropertyChangedTracker::m_propertyList
+extern "C" Q_DECL_EXPORT
+QList<QSSGBaseTypeProperty> *ritual_get_30QQuick3DPropertyChangedTracker14m_propertyList(
+    QQuick3DPropertyChangedTracker *self) {
+  return &self->m_propertyList;
+}
+
+//  writes the data member QList<UniformProperty>
+//      QQuick3DPropertyChangedTracker::m_propertyList
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DPropertyChangedTracker14m_propertyList(
+    QQuick3DPropertyChangedTracker *self,
+    const QList<QSSGBaseTypeProperty> *value) {
+  self->m_propertyList = *value;
+}
+
+//  reads the data member bool QQuick3DPropertyChangedTracker::m_extracted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DPropertyChangedTracker11m_extracted(
+    QQuick3DPropertyChangedTracker *self) {
+  return self->m_extracted;
+}
+
+//  writes the data member bool QQuick3DPropertyChangedTracker::m_extracted
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DPropertyChangedTracker11m_extracted(
+    QQuick3DPropertyChangedTracker *self,
+    bool value) {
+  self->m_extracted = value;
+}

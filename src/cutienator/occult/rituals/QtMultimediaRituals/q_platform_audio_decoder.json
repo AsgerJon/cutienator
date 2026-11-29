@@ -83,6 +83,38 @@
     ],
     "ritual_own_ZNK21QPlatformAudioDecoder10canReadQrcEv": [
       "bool", "address"
+    ],
+    "ritual_get_21QPlatformAudioDecoder1q": ["address", "address"],
+    "ritual_set_21QPlatformAudioDecoder1q": ["nothing", "address", "address"],
+    "ritual_get_21QPlatformAudioDecoder10m_duration": [
+      "long long", "address"
+    ],
+    "ritual_set_21QPlatformAudioDecoder10m_duration": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_21QPlatformAudioDecoder10m_position": [
+      "long long", "address"
+    ],
+    "ritual_set_21QPlatformAudioDecoder10m_position": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_21QPlatformAudioDecoder7m_error": ["int", "address"],
+    "ritual_set_21QPlatformAudioDecoder7m_error": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QPlatformAudioDecoder13m_errorString": ["text", "address"],
+    "ritual_set_21QPlatformAudioDecoder13m_errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QPlatformAudioDecoder12m_isDecoding": ["bool", "address"],
+    "ritual_set_21QPlatformAudioDecoder12m_isDecoding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QPlatformAudioDecoder17m_bufferAvailable": [
+      "bool", "address"
+    ],
+    "ritual_set_21QPlatformAudioDecoder17m_bufferAvailable": [
+      "nothing", "address", "bool"
     ]
   }
 }

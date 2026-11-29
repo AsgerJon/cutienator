@@ -646,3 +646,134 @@ bool ritual_own_ZNK20QSGSoftwareImageNode11ownsTextureEv(
     const QSGSoftwareImageNode *self) {
   return self->QSGSoftwareImageNode::ownsTexture();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qpixmap.h>
+
+//  reads the data member QPixmap QSGSoftwareImageNode::m_cachedPixmap
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_20QSGSoftwareImageNode14m_cachedPixmap(
+    QSGSoftwareImageNode *self) {
+  return &self->m_cachedPixmap;
+}
+
+//  writes the data member QPixmap QSGSoftwareImageNode::m_cachedPixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSoftwareImageNode14m_cachedPixmap(
+    QSGSoftwareImageNode *self,
+    const QPixmap *value) {
+  self->m_cachedPixmap = *value;
+}
+
+//  reads the data member QSGTexture * QSGSoftwareImageNode::m_texture
+extern "C" Q_DECL_EXPORT
+QSGTexture *ritual_get_20QSGSoftwareImageNode9m_texture(
+    QSGSoftwareImageNode *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QSGTexture * QSGSoftwareImageNode::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSoftwareImageNode9m_texture(
+    QSGSoftwareImageNode *self,
+    QSGTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member QRectF QSGSoftwareImageNode::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_20QSGSoftwareImageNode6m_rect(
+    QSGSoftwareImageNode *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF QSGSoftwareImageNode::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSoftwareImageNode6m_rect(
+    QSGSoftwareImageNode *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QRectF QSGSoftwareImageNode::m_sourceRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_20QSGSoftwareImageNode12m_sourceRect(
+    QSGSoftwareImageNode *self) {
+  return &self->m_sourceRect;
+}
+
+//  writes the data member QRectF QSGSoftwareImageNode::m_sourceRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSoftwareImageNode12m_sourceRect(
+    QSGSoftwareImageNode *self,
+    const QRectF *value) {
+  self->m_sourceRect = *value;
+}
+
+//  reads the data member bool QSGSoftwareImageNode::m_owns
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QSGSoftwareImageNode6m_owns(QSGSoftwareImageNode *self) {
+  return self->m_owns;
+}
+
+//  writes the data member bool QSGSoftwareImageNode::m_owns
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSoftwareImageNode6m_owns(
+    QSGSoftwareImageNode *self,
+    bool value) {
+  self->m_owns = value;
+}
+
+//  reads the data member QSGTexture::Filtering
+//      QSGSoftwareImageNode::m_filtering
+extern "C" Q_DECL_EXPORT
+QSGTexture::Filtering ritual_get_20QSGSoftwareImageNode11m_filtering(
+    QSGSoftwareImageNode *self) {
+  return self->m_filtering;
+}
+
+//  writes the data member QSGTexture::Filtering
+//      QSGSoftwareImageNode::m_filtering
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSoftwareImageNode11m_filtering(
+    QSGSoftwareImageNode *self,
+    QSGTexture::Filtering value) {
+  self->m_filtering = value;
+}
+
+//  reads the data member TextureCoordinatesTransformMode
+//      QSGSoftwareImageNode::m_transformMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QSGSoftwareImageNode15m_transformMode(
+    QSGSoftwareImageNode *self) {
+  return static_cast<int>(self->m_transformMode.toInt());
+}
+
+//  writes the data member TextureCoordinatesTransformMode
+//      QSGSoftwareImageNode::m_transformMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSoftwareImageNode15m_transformMode(
+    QSGSoftwareImageNode *self,
+    int value) {
+  self->m_transformMode = QFlags<QSGImageNode::TextureCoordinatesTransformFlag>::fromInt(value);
+}
+
+//  reads the data member bool
+//      QSGSoftwareImageNode::m_cachedMirroredPixmapIsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QSGSoftwareImageNode29m_cachedMirroredPixmapIsDirty(
+    QSGSoftwareImageNode *self) {
+  return self->m_cachedMirroredPixmapIsDirty;
+}
+
+//  writes the data member bool
+//      QSGSoftwareImageNode::m_cachedMirroredPixmapIsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSoftwareImageNode29m_cachedMirroredPixmapIsDirty(
+    QSGSoftwareImageNode *self,
+    bool value) {
+  self->m_cachedMirroredPixmapIsDirty = value;
+}

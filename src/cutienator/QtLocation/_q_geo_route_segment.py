@@ -336,6 +336,18 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoRouteSegment:
+    """
+    Gives a new QGeoRouteSegment made by Qt's copy constructor: a C++
+    QGeoRouteSegment of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoRouteSegment(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoRouteSegment:
+    """As '__copy__': C++ copies a QGeoRouteSegment whole."""
+    return QGeoRouteSegment(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGeoRouteSegment) -> bool:
     """

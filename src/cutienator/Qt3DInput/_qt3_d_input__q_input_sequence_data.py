@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QInputSequenceData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +38,11 @@ class QInputSequenceData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DInput::QInputSequenceData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DInput::QInputSequenceData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DInput::QInputSequenceData that Python can read are attributes, 3 in
+  all: 'sequenceIds', 'timeout', 'buttonInterval'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +87,14 @@ class QInputSequenceData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QInputSequenceData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  sequenceIds = Field()
+  timeout = Field()
+  buttonInterval = Field()
 
   #  Virtual Variables
 
@@ -85,9 +102,93 @@ class QInputSequenceData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sequenceIds.GET
+  def _getSequenceIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeIdVector
+    Qt3DInput::QInputSequenceData::sequenceIds' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DInput::QInputSequenceData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeIdVector
+    #      Qt3DInput::QInputSequenceData::sequenceIds
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput18QInputSequenceData11sequenceIds',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @timeout.GET
+  def _getTimeout(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DInput::QInputSequenceData::timeout'.
+    """
+    #  reads the data member int Qt3DInput::QInputSequenceData::timeout
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput18QInputSequenceData7timeout',
+    )
+
+  @buttonInterval.GET
+  def _getButtonInterval(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DInput::QInputSequenceData::buttonInterval'.
+    """
+    #  reads the data member int
+    #      Qt3DInput::QInputSequenceData::buttonInterval
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput18QInputSequenceData14buttonInterval',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sequenceIds.SET
+  def _setSequenceIds(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeIdVector
+    Qt3DInput::QInputSequenceData::sequenceIds'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('sequenceIds', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member Qt3DCore::QNodeIdVector
+    #      Qt3DInput::QInputSequenceData::sequenceIds
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput18QInputSequenceData11sequenceIds',
+        self._valueOf(value),
+    )
+
+  @timeout.SET
+  def _setTimeout(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DInput::QInputSequenceData::timeout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('timeout', value, int)
+    #  writes the data member int Qt3DInput::QInputSequenceData::timeout
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput18QInputSequenceData7timeout', value,
+    )
+
+  @buttonInterval.SET
+  def _setButtonInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DInput::QInputSequenceData::buttonInterval'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('buttonInterval', value, int)
+    #  writes the data member int
+    #      Qt3DInput::QInputSequenceData::buttonInterval
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput18QInputSequenceData14buttonInterval', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +198,60 @@ class QInputSequenceData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QInputSequenceData:
+    """
+    Gives a new Qt3DInput::QInputSequenceData made by Qt's copy constructor:
+    a C++ Qt3DInput::QInputSequenceData of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QInputSequenceData(self)
+
+  def __deepcopy__(self, memo: dict) -> QInputSequenceData:
+    """As '__copy__': C++ copies a Qt3DInput::QInputSequenceData whole."""
+    return QInputSequenceData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QInputSequenceData::QInputSequenceData()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qinputsequencedata.html
+    """
+    #  Qt3DInput::QInputSequenceData::QInputSequenceData()
+    self._noteCreation(QInputSequenceData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput18QInputSequenceDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QInputSequenceData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QInputSequenceData::QInputSequenceData(const
+    Qt3DInput::QInputSequenceData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qinputsequencedata.html
+
+    Parameters
+    ----------
+
+    other : QInputSequenceData
+      Passed on as a value: Qt reads the C++ Qt3DInput::QInputSequenceData,
+      which stays Python's own.
+    """
+    #  Qt3DInput::QInputSequenceData::QInputSequenceData(const
+    #      Qt3DInput::QInputSequenceData &other)
+    self._noteCreation(QInputSequenceData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput18QInputSequenceDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

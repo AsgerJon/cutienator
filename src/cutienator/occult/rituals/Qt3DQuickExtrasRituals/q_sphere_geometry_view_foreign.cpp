@@ -20,3 +20,21 @@ void ritual_ZN26QSphereGeometryViewForeignD1Ev(
     QSphereGeometryViewForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSphereGeometryViewForeign::QSphereGeometryViewForeign()
+extern "C" Q_DECL_EXPORT
+QSphereGeometryViewForeign *ritual_ZN26QSphereGeometryViewForeignC1Ev() {
+  return new QSphereGeometryViewForeign();
+}
+
+//  QSphereGeometryViewForeign::QSphereGeometryViewForeign(const
+//      QSphereGeometryViewForeign &other)
+extern "C" Q_DECL_EXPORT
+QSphereGeometryViewForeign *ritual_ZN26QSphereGeometryViewForeignC1ERKS_(
+    const QSphereGeometryViewForeign *other) {
+  return new QSphereGeometryViewForeign(*other);
+}

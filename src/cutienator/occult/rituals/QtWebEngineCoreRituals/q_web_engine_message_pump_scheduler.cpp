@@ -90,3 +90,22 @@ void ritual_own_ZN30QWebEngineMessagePumpScheduler10timerEventEP11QTimerEvent(
   static_cast<OwnQWebEngineMessagePumpScheduler *>(self)->OwnQWebEngineMessagePumpScheduler::timerEvent(
       ev);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QWebEngineMessagePumpScheduler::m_timerId
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QWebEngineMessagePumpScheduler9m_timerId(
+    QWebEngineMessagePumpScheduler *self) {
+  return self->m_timerId;
+}
+
+//  writes the data member int QWebEngineMessagePumpScheduler::m_timerId
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QWebEngineMessagePumpScheduler9m_timerId(
+    QWebEngineMessagePumpScheduler *self,
+    int value) {
+  self->m_timerId = value;
+}

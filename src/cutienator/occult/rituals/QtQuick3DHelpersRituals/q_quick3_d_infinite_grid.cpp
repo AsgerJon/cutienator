@@ -373,3 +373,84 @@ void ritual_own_ZN20QQuick3DInfiniteGrid10classBeginEv(
     QQuick3DInfiniteGrid *self) {
   self->QQuick3DInfiniteGrid::classBegin();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuick3DInfiniteGrid::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuick3DInfiniteGrid9m_visible(
+    QQuick3DInfiniteGrid *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool QQuick3DInfiniteGrid::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DInfiniteGrid9m_visible(
+    QQuick3DInfiniteGrid *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member float QQuick3DInfiniteGrid::m_gridInterval
+extern "C" Q_DECL_EXPORT
+float ritual_get_20QQuick3DInfiniteGrid14m_gridInterval(
+    QQuick3DInfiniteGrid *self) {
+  return self->m_gridInterval;
+}
+
+//  writes the data member float QQuick3DInfiniteGrid::m_gridInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DInfiniteGrid14m_gridInterval(
+    QQuick3DInfiniteGrid *self,
+    float value) {
+  self->m_gridInterval = value;
+}
+
+//  reads the data member QQuick3DSceneEnvironment *
+//      QQuick3DInfiniteGrid::m_sceneEnv
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneEnvironment *ritual_get_20QQuick3DInfiniteGrid10m_sceneEnv(
+    QQuick3DInfiniteGrid *self) {
+  return self->m_sceneEnv;
+}
+
+//  writes the data member QQuick3DSceneEnvironment *
+//      QQuick3DInfiniteGrid::m_sceneEnv
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DInfiniteGrid10m_sceneEnv(
+    QQuick3DInfiniteGrid *self,
+    QQuick3DSceneEnvironment *value) {
+  self->m_sceneEnv = value;
+}
+
+//  reads the data member bool QQuick3DInfiniteGrid::m_componentComplete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuick3DInfiniteGrid19m_componentComplete(
+    QQuick3DInfiniteGrid *self) {
+  return self->m_componentComplete;
+}
+
+//  writes the data member bool QQuick3DInfiniteGrid::m_componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DInfiniteGrid19m_componentComplete(
+    QQuick3DInfiniteGrid *self,
+    bool value) {
+  self->m_componentComplete = value;
+}
+
+//  reads the data member bool QQuick3DInfiniteGrid::m_gridAxes
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuick3DInfiniteGrid10m_gridAxes(
+    QQuick3DInfiniteGrid *self) {
+  return self->m_gridAxes;
+}
+
+//  writes the data member bool QQuick3DInfiniteGrid::m_gridAxes
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DInfiniteGrid10m_gridAxes(
+    QQuick3DInfiniteGrid *self,
+    bool value) {
+  self->m_gridAxes = value;
+}

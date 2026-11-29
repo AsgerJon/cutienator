@@ -28,6 +28,28 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST17ContinueStatement18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST17ContinueStatement5label": ["text", "address"],
+    "ritual_set_6QQmlJS3AST17ContinueStatement5label": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS3AST17ContinueStatement13continueToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST17ContinueStatement13continueToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST17ContinueStatement15identifierToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST17ContinueStatement15identifierToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST17ContinueStatement14semicolonToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST17ContinueStatement14semicolonToken": [
+      "nothing", "address", "address"
     ]
   }
 }

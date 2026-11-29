@@ -14,6 +14,68 @@
     "ritual_ZN18QStaticTextPrivate10invalidateEv": ["nothing", "address"],
     "ritual_ZN18QStaticTextPrivate3getEPK11QStaticText": [
       "address", "address"
+    ],
+    "ritual_get_18QStaticTextPrivate3ref": ["address", "address"],
+    "ritual_set_18QStaticTextPrivate3ref": ["nothing", "address", "address"],
+    "ritual_get_18QStaticTextPrivate4text": ["text", "address"],
+    "ritual_set_18QStaticTextPrivate4text": ["nothing", "address", "text"],
+    "ritual_get_18QStaticTextPrivate4font": ["address", "address"],
+    "ritual_set_18QStaticTextPrivate4font": ["nothing", "address", "address"],
+    "ritual_get_18QStaticTextPrivate9textWidth": ["double", "address"],
+    "ritual_set_18QStaticTextPrivate9textWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QStaticTextPrivate10actualSize": ["address", "address"],
+    "ritual_set_18QStaticTextPrivate10actualSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QStaticTextPrivate8position": ["address", "address"],
+    "ritual_set_18QStaticTextPrivate8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QStaticTextPrivate6matrix": ["address", "address"],
+    "ritual_set_18QStaticTextPrivate6matrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QStaticTextPrivate5items": ["address", "address"],
+    "ritual_set_18QStaticTextPrivate5items": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QStaticTextPrivate9itemCount": ["int", "address"],
+    "ritual_set_18QStaticTextPrivate9itemCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QStaticTextPrivate12positionPool": ["address", "address"],
+    "ritual_set_18QStaticTextPrivate12positionPool": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QStaticTextPrivate10textOption": ["address", "address"],
+    "ritual_set_18QStaticTextPrivate10textOption": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QStaticTextPrivate13needsRelayout": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_18QStaticTextPrivate13needsRelayout": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18QStaticTextPrivate23useBackendOptimizations": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_18QStaticTextPrivate23useBackendOptimizations": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18QStaticTextPrivate10textFormat": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_18QStaticTextPrivate10textFormat": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18QStaticTextPrivate24untransformedCoordinates": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_18QStaticTextPrivate24untransformedCoordinates": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

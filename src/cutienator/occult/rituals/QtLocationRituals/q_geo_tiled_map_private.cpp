@@ -455,3 +455,153 @@ QRectF *ritual_own_ZNK19QGeoTiledMapPrivate11visibleAreaEv(
   return new QRectF(
       static_cast<const OwnQGeoTiledMapPrivate *>(self)->OwnQGeoTiledMapPrivate::visibleArea());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstractGeoTileCache *
+//      QGeoTiledMapPrivate::m_cache
+extern "C" Q_DECL_EXPORT
+QAbstractGeoTileCache *ritual_get_19QGeoTiledMapPrivate7m_cache(
+    QGeoTiledMapPrivate *self) {
+  return self->m_cache;
+}
+
+//  writes the data member QAbstractGeoTileCache *
+//      QGeoTiledMapPrivate::m_cache
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTiledMapPrivate7m_cache(
+    QGeoTiledMapPrivate *self,
+    QAbstractGeoTileCache *value) {
+  self->m_cache = value;
+}
+
+//  reads the data member QGeoCameraTiles *
+//      QGeoTiledMapPrivate::m_visibleTiles
+extern "C" Q_DECL_EXPORT
+QGeoCameraTiles *ritual_get_19QGeoTiledMapPrivate14m_visibleTiles(
+    QGeoTiledMapPrivate *self) {
+  return self->m_visibleTiles;
+}
+
+//  writes the data member QGeoCameraTiles *
+//      QGeoTiledMapPrivate::m_visibleTiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTiledMapPrivate14m_visibleTiles(
+    QGeoTiledMapPrivate *self,
+    QGeoCameraTiles *value) {
+  self->m_visibleTiles = value;
+}
+
+//  reads the data member QGeoCameraTiles *
+//      QGeoTiledMapPrivate::m_prefetchTiles
+extern "C" Q_DECL_EXPORT
+QGeoCameraTiles *ritual_get_19QGeoTiledMapPrivate15m_prefetchTiles(
+    QGeoTiledMapPrivate *self) {
+  return self->m_prefetchTiles;
+}
+
+//  writes the data member QGeoCameraTiles *
+//      QGeoTiledMapPrivate::m_prefetchTiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTiledMapPrivate15m_prefetchTiles(
+    QGeoTiledMapPrivate *self,
+    QGeoCameraTiles *value) {
+  self->m_prefetchTiles = value;
+}
+
+//  reads the data member QGeoTiledMapScene * QGeoTiledMapPrivate::m_mapScene
+extern "C" Q_DECL_EXPORT
+QGeoTiledMapScene *ritual_get_19QGeoTiledMapPrivate10m_mapScene(
+    QGeoTiledMapPrivate *self) {
+  return self->m_mapScene;
+}
+
+//  writes the data member QGeoTiledMapScene *
+//      QGeoTiledMapPrivate::m_mapScene
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTiledMapPrivate10m_mapScene(
+    QGeoTiledMapPrivate *self,
+    QGeoTiledMapScene *value) {
+  self->m_mapScene = value;
+}
+
+//  reads the data member QGeoTileRequestManager *
+//      QGeoTiledMapPrivate::m_tileRequests
+extern "C" Q_DECL_EXPORT
+QGeoTileRequestManager *ritual_get_19QGeoTiledMapPrivate14m_tileRequests(
+    QGeoTiledMapPrivate *self) {
+  return self->m_tileRequests;
+}
+
+//  writes the data member QGeoTileRequestManager *
+//      QGeoTiledMapPrivate::m_tileRequests
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTiledMapPrivate14m_tileRequests(
+    QGeoTiledMapPrivate *self,
+    QGeoTileRequestManager *value) {
+  self->m_tileRequests = value;
+}
+
+//  reads the data member QRectF QGeoTiledMapPrivate::m_visibleArea
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_19QGeoTiledMapPrivate13m_visibleArea(
+    QGeoTiledMapPrivate *self) {
+  return &self->m_visibleArea;
+}
+
+//  writes the data member QRectF QGeoTiledMapPrivate::m_visibleArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTiledMapPrivate13m_visibleArea(
+    QGeoTiledMapPrivate *self,
+    const QRectF *value) {
+  self->m_visibleArea = *value;
+}
+
+//  reads the data member int QGeoTiledMapPrivate::m_maxZoomLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QGeoTiledMapPrivate14m_maxZoomLevel(
+    QGeoTiledMapPrivate *self) {
+  return self->m_maxZoomLevel;
+}
+
+//  writes the data member int QGeoTiledMapPrivate::m_maxZoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTiledMapPrivate14m_maxZoomLevel(
+    QGeoTiledMapPrivate *self,
+    int value) {
+  self->m_maxZoomLevel = value;
+}
+
+//  reads the data member int QGeoTiledMapPrivate::m_minZoomLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QGeoTiledMapPrivate14m_minZoomLevel(
+    QGeoTiledMapPrivate *self) {
+  return self->m_minZoomLevel;
+}
+
+//  writes the data member int QGeoTiledMapPrivate::m_minZoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTiledMapPrivate14m_minZoomLevel(
+    QGeoTiledMapPrivate *self,
+    int value) {
+  self->m_minZoomLevel = value;
+}
+
+//  reads the data member QGeoTiledMap::PrefetchStyle
+//      QGeoTiledMapPrivate::m_prefetchStyle
+extern "C" Q_DECL_EXPORT
+QGeoTiledMap::PrefetchStyle ritual_get_19QGeoTiledMapPrivate15m_prefetchStyle(
+    QGeoTiledMapPrivate *self) {
+  return self->m_prefetchStyle;
+}
+
+//  writes the data member QGeoTiledMap::PrefetchStyle
+//      QGeoTiledMapPrivate::m_prefetchStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTiledMapPrivate15m_prefetchStyle(
+    QGeoTiledMapPrivate *self,
+    QGeoTiledMap::PrefetchStyle value) {
+  self->m_prefetchStyle = value;
+}

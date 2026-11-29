@@ -80,6 +80,55 @@
     ],
     "ritual_own_ZN25QQuick3DInstanceListEntry17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_get_25QQuick3DInstanceListEntry10m_position": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuick3DInstanceListEntry10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuick3DInstanceListEntry7m_scale": ["address", "address"],
+    "ritual_set_25QQuick3DInstanceListEntry7m_scale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuick3DInstanceListEntry15m_eulerRotation": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuick3DInstanceListEntry15m_eulerRotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuick3DInstanceListEntry10m_rotation": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuick3DInstanceListEntry10m_rotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuick3DInstanceListEntry7m_color": ["address", "address"],
+    "ritual_set_25QQuick3DInstanceListEntry7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuick3DInstanceListEntry12m_customData": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuick3DInstanceListEntry12m_customData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuick3DInstanceListEntry18m_useEulerRotation": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuick3DInstanceListEntry18m_useEulerRotation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QQuick3DInstanceListEntry_ptr": ["address"],
+    "ritual_list_add_QQuick3DInstanceListEntry_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuick3DInstanceListEntry_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuick3DInstanceListEntry_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DInstanceListEntry_ptr": ["nothing", "address"]
   }
 }

@@ -101,3 +101,42 @@ bool ritual_take_QAccessibleTextSelectionEvent(
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+
+//  reads the data member int QAccessibleTextSelectionEvent::m_selectionStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QAccessibleTextSelectionEvent16m_selectionStart(
+    QAccessibleTextSelectionEvent *self) {
+  return self->m_selectionStart;
+}
+
+//  writes the data member int
+//      QAccessibleTextSelectionEvent::m_selectionStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QAccessibleTextSelectionEvent16m_selectionStart(
+    QAccessibleTextSelectionEvent *self,
+    int value) {
+  self->m_selectionStart = value;
+}
+
+//  reads the data member int QAccessibleTextSelectionEvent::m_selectionEnd
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QAccessibleTextSelectionEvent14m_selectionEnd(
+    QAccessibleTextSelectionEvent *self) {
+  return self->m_selectionEnd;
+}
+
+//  writes the data member int QAccessibleTextSelectionEvent::m_selectionEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QAccessibleTextSelectionEvent14m_selectionEnd(
+    QAccessibleTextSelectionEvent *self,
+    int value) {
+  self->m_selectionEnd = value;
+}
+
+#endif  // QT_CONFIG(accessibility)

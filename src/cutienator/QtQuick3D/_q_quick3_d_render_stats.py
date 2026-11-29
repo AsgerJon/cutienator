@@ -15,15 +15,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QMetaObject, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject
   from ..QtQuick import QQuickWindow
   from ..QtQuick3DRuntimeRender import QSSGRenderLayer, QSSGRhiContext
 else:
@@ -72,7 +73,14 @@ class QQuick3DRenderStats(QObject):
   'vmemUsedBytesChanged', 'graphicsApiNameChanged',
   'lastCompletedGpuTimeChanged', 'onFrameSwapped', 'timestamp',
   'processRhiContextStats', 'notifyRhiContextStats'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DRenderStats that Python can read are attributes, 17 in all:
+  'm_frameTimer', 'm_frameCount', 'm_secTimer', 'm_notifyTimer',
+  'm_renderStartTime', 'm_renderPrepareStartTime', 'm_syncStartTime',
+  'm_internalMaxFrameTime', 'm_maxFrameTime', 'm_fps', 'm_contextStats',
+  'm_extendedDataCollectionEnabled', 'm_layer', 'm_frameSwappedConnection',
+  'm_window', 'm_renderingThisFrame', 'm_graphicsApiName'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -171,12 +179,220 @@ class QQuick3DRenderStats(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DRenderStats, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_frameTimer = Field()
+  m_frameCount = Field()
+  m_secTimer = Field()
+  m_notifyTimer = Field()
+  m_renderStartTime = Field()
+  m_renderPrepareStartTime = Field()
+  m_syncStartTime = Field()
+  m_internalMaxFrameTime = Field()
+  m_maxFrameTime = Field()
+  m_fps = Field()
+  m_contextStats = Field()
+  m_extendedDataCollectionEnabled = Field()
+  m_layer = Field()
+  m_frameSwappedConnection = Field()
+  m_window = Field()
+  m_renderingThisFrame = Field()
+  m_graphicsApiName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_frameTimer.GET
+  def _getM_frameTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QQuick3DRenderStats::m_frameTimer'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DRenderStats. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QElapsedTimer QQuick3DRenderStats::m_frameTimer
+    address = self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats12m_frameTimer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @m_frameCount.GET
+  def _getM_frameCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DRenderStats::m_frameCount'.
+    """
+    #  reads the data member int QQuick3DRenderStats::m_frameCount
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats12m_frameCount',
+    )
+
+  @m_secTimer.GET
+  def _getM_secTimer(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DRenderStats::m_secTimer'.
+    """
+    #  reads the data member float QQuick3DRenderStats::m_secTimer
+    return self.uglySide.call('ritual_get_19QQuick3DRenderStats10m_secTimer')
+
+  @m_notifyTimer.GET
+  def _getM_notifyTimer(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DRenderStats::m_notifyTimer'.
+    """
+    #  reads the data member float QQuick3DRenderStats::m_notifyTimer
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats13m_notifyTimer',
+    )
+
+  @m_renderStartTime.GET
+  def _getM_renderStartTime(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DRenderStats::m_renderStartTime'.
+    """
+    #  reads the data member float QQuick3DRenderStats::m_renderStartTime
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats17m_renderStartTime',
+    )
+
+  @m_renderPrepareStartTime.GET
+  def _getM_renderPrepareStartTime(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DRenderStats::m_renderPrepareStartTime'.
+    """
+    #  reads the data member float
+    #      QQuick3DRenderStats::m_renderPrepareStartTime
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats24m_renderPrepareStartTime',
+    )
+
+  @m_syncStartTime.GET
+  def _getM_syncStartTime(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DRenderStats::m_syncStartTime'.
+    """
+    #  reads the data member float QQuick3DRenderStats::m_syncStartTime
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats15m_syncStartTime',
+    )
+
+  @m_internalMaxFrameTime.GET
+  def _getM_internalMaxFrameTime(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DRenderStats::m_internalMaxFrameTime'.
+    """
+    #  reads the data member float
+    #      QQuick3DRenderStats::m_internalMaxFrameTime
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats22m_internalMaxFrameTime',
+    )
+
+  @m_maxFrameTime.GET
+  def _getM_maxFrameTime(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DRenderStats::m_maxFrameTime'.
+    """
+    #  reads the data member float QQuick3DRenderStats::m_maxFrameTime
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats14m_maxFrameTime',
+    )
+
+  @m_fps.GET
+  def _getM_fps(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DRenderStats::m_fps'.
+    """
+    #  reads the data member int QQuick3DRenderStats::m_fps
+    return self.uglySide.call('ritual_get_19QQuick3DRenderStats5m_fps')
+
+  @m_contextStats.GET
+  def _getM_contextStats(self) -> Optional[QSSGRhiContextStats]:
+    """
+    Reads Qt's data member 'QSSGRhiContextStats *
+    QQuick3DRenderStats::m_contextStats'.
+    """
+    #  reads the data member QSSGRhiContextStats *
+    #      QQuick3DRenderStats::m_contextStats
+    address = self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats14m_contextStats',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGRhiContextStats
+    return QSSGRhiContextStats._cuteAt(address)
+
+  @m_extendedDataCollectionEnabled.GET
+  def _getM_extendedDataCollectionEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DRenderStats::m_extendedDataCollectionEnabled'.
+    """
+    #  reads the data member bool
+    #      QQuick3DRenderStats::m_extendedDataCollectionEnabled
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats31m_extendedDataCollectionEnabled',
+    )
+
+  @m_layer.GET
+  def _getM_layer(self) -> Optional[QSSGRenderLayer]:
+    """
+    Reads Qt's data member 'QSSGRenderLayer * QQuick3DRenderStats::m_layer'.
+    """
+    #  reads the data member QSSGRenderLayer * QQuick3DRenderStats::m_layer
+    address = self.uglySide.call('ritual_get_19QQuick3DRenderStats7m_layer')
+    from ..QtQuick3DRuntimeRender import QSSGRenderLayer
+    return QSSGRenderLayer._cuteAt(address)
+
+  @m_frameSwappedConnection.GET
+  def _getM_frameSwappedConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuick3DRenderStats::m_frameSwappedConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DRenderStats. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuick3DRenderStats::m_frameSwappedConnection
+    address = self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats24m_frameSwappedConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QQuickWindow * QQuick3DRenderStats::m_window'.
+    """
+    #  reads the data member QQuickWindow * QQuick3DRenderStats::m_window
+    address = self.uglySide.call('ritual_get_19QQuick3DRenderStats8m_window')
+    from ..QtQuick import QQuickWindow
+    return QQuickWindow._cuteAt(address)
+
+  @m_renderingThisFrame.GET
+  def _getM_renderingThisFrame(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DRenderStats::m_renderingThisFrame'.
+    """
+    #  reads the data member bool QQuick3DRenderStats::m_renderingThisFrame
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats20m_renderingThisFrame',
+    )
+
+  @m_graphicsApiName.GET
+  def _getM_graphicsApiName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuick3DRenderStats::m_graphicsApiName'.
+    """
+    #  reads the data member QString QQuick3DRenderStats::m_graphicsApiName
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DRenderStats17m_graphicsApiName',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -196,7 +412,6 @@ class QQuick3DRenderStats(QObject):
     address = self.uglySide.call(
         'ritual_ZNK19QQuick3DRenderStats10metaObjectEv',
     )
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def fps(self) -> int:
@@ -503,6 +718,247 @@ class QQuick3DRenderStats(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_frameTimer.SET
+  def _setM_frameTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QQuick3DRenderStats::m_frameTimer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_frameTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QQuick3DRenderStats::m_frameTimer
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats12m_frameTimer',
+        self._valueOf(value),
+    )
+
+  @m_frameCount.SET
+  def _setM_frameCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DRenderStats::m_frameCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_frameCount', value, int)
+    #  writes the data member int QQuick3DRenderStats::m_frameCount
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats12m_frameCount', value,
+    )
+
+  @m_secTimer.SET
+  def _setM_secTimer(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DRenderStats::m_secTimer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_secTimer', value, int, float)
+    #  writes the data member float QQuick3DRenderStats::m_secTimer
+    self.uglySide.call('ritual_set_19QQuick3DRenderStats10m_secTimer', value)
+
+  @m_notifyTimer.SET
+  def _setM_notifyTimer(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DRenderStats::m_notifyTimer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_notifyTimer', value, int, float)
+    #  writes the data member float QQuick3DRenderStats::m_notifyTimer
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats13m_notifyTimer', value,
+    )
+
+  @m_renderStartTime.SET
+  def _setM_renderStartTime(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DRenderStats::m_renderStartTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_renderStartTime', value, int, float)
+    #  writes the data member float QQuick3DRenderStats::m_renderStartTime
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats17m_renderStartTime', value,
+    )
+
+  @m_renderPrepareStartTime.SET
+  def _setM_renderPrepareStartTime(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DRenderStats::m_renderPrepareStartTime'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_renderPrepareStartTime', value, int, float)
+    #  writes the data member float
+    #      QQuick3DRenderStats::m_renderPrepareStartTime
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats24m_renderPrepareStartTime', value,
+    )
+
+  @m_syncStartTime.SET
+  def _setM_syncStartTime(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DRenderStats::m_syncStartTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_syncStartTime', value, int, float)
+    #  writes the data member float QQuick3DRenderStats::m_syncStartTime
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats15m_syncStartTime', value,
+    )
+
+  @m_internalMaxFrameTime.SET
+  def _setM_internalMaxFrameTime(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DRenderStats::m_internalMaxFrameTime'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_internalMaxFrameTime', value, int, float)
+    #  writes the data member float
+    #      QQuick3DRenderStats::m_internalMaxFrameTime
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats22m_internalMaxFrameTime', value,
+    )
+
+  @m_maxFrameTime.SET
+  def _setM_maxFrameTime(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DRenderStats::m_maxFrameTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxFrameTime', value, int, float)
+    #  writes the data member float QQuick3DRenderStats::m_maxFrameTime
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats14m_maxFrameTime', value,
+    )
+
+  @m_fps.SET
+  def _setM_fps(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DRenderStats::m_fps'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fps', value, int)
+    #  writes the data member int QQuick3DRenderStats::m_fps
+    self.uglySide.call('ritual_set_19QQuick3DRenderStats5m_fps', value)
+
+  @m_contextStats.SET
+  def _setM_contextStats(self, value: QSSGRhiContextStats) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiContextStats *
+    QQuick3DRenderStats::m_contextStats'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGRhiContextStats
+    if not isinstance(value, (QSSGRhiContextStats, NoneType)):
+      raise TypeException(
+          'm_contextStats', value, QSSGRhiContextStats, NoneType)
+    #  writes the data member QSSGRhiContextStats *
+    #      QQuick3DRenderStats::m_contextStats
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats14m_contextStats',
+        self._addressOf(value),
+    )
+
+  @m_extendedDataCollectionEnabled.SET
+  def _setM_extendedDataCollectionEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DRenderStats::m_extendedDataCollectionEnabled'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_extendedDataCollectionEnabled', value, bool)
+    #  writes the data member bool
+    #      QQuick3DRenderStats::m_extendedDataCollectionEnabled
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats31m_extendedDataCollectionEnabled',
+        value,
+    )
+
+  @m_layer.SET
+  def _setM_layer(self, value: QSSGRenderLayer) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderLayer * QQuick3DRenderStats::m_layer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGRenderLayer
+    if not isinstance(value, (QSSGRenderLayer, NoneType)):
+      raise TypeException('m_layer', value, QSSGRenderLayer, NoneType)
+    #  writes the data member QSSGRenderLayer * QQuick3DRenderStats::m_layer
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats7m_layer', self._addressOf(value),
+    )
+
+  @m_frameSwappedConnection.SET
+  def _setM_frameSwappedConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuick3DRenderStats::m_frameSwappedConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_frameSwappedConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuick3DRenderStats::m_frameSwappedConnection
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats24m_frameSwappedConnection',
+        self._valueOf(value),
+    )
+
+  @m_window.SET
+  def _setM_window(self, value: QQuickWindow) -> None:
+    """
+    Writes Qt's data member 'QQuickWindow * QQuick3DRenderStats::m_window'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickWindow
+    if not isinstance(value, (QQuickWindow, NoneType)):
+      raise TypeException('m_window', value, QQuickWindow, NoneType)
+    #  writes the data member QQuickWindow * QQuick3DRenderStats::m_window
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats8m_window', self._addressOf(value),
+    )
+
+  @m_renderingThisFrame.SET
+  def _setM_renderingThisFrame(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DRenderStats::m_renderingThisFrame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_renderingThisFrame', value, bool)
+    #  writes the data member bool QQuick3DRenderStats::m_renderingThisFrame
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats20m_renderingThisFrame', value,
+    )
+
+  @m_graphicsApiName.SET
+  def _setM_graphicsApiName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuick3DRenderStats::m_graphicsApiName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_graphicsApiName', value, str)
+    #  writes the data member QString QQuick3DRenderStats::m_graphicsApiName
+    self.uglySide.call(
+        'ritual_set_19QQuick3DRenderStats17m_graphicsApiName', value,
+    )
 
   @overload(QSSGRhiContext, QSSGRenderLayer)
   @overload(QSSGRhiContext, NoneType)

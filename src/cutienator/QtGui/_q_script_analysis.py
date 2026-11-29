@@ -16,9 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
+from ..QtCore import QChar
 
 
 class QScriptAnalysis(CuteMixin, metaclass=MetaCute):
@@ -34,8 +38,10 @@ class QScriptAnalysis(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QScriptAnalysis that has a ritual and that Python
-  can call so far, 1 name in all: '__eq__'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: '__eq__'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QScriptAnalysis that Python
+  can read are attributes, 5 in all: 'script', 'flags', 'bidiFlags',
+  'bidiLevel', 'bidiDirection'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,6 +117,16 @@ class QScriptAnalysis(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScriptAnalysis, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  script = Field()
+  flags = Field()
+  bidiFlags = Field()
+  bidiLevel = Field()
+  bidiDirection = Field()
 
   #  Virtual Variables
 
@@ -118,9 +134,109 @@ class QScriptAnalysis(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @script.GET
+  def _getScript(self) -> int:
+    """
+    Reads Qt's data member 'unsigned short QScriptAnalysis::script'.
+    """
+    #  reads the data member unsigned short QScriptAnalysis::script
+    return self.uglySide.call('ritual_get_15QScriptAnalysis6script')
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'unsigned short QScriptAnalysis::flags'.
+    """
+    #  reads the data member unsigned short QScriptAnalysis::flags
+    return self.uglySide.call('ritual_get_15QScriptAnalysis5flags')
+
+  @bidiFlags.GET
+  def _getBidiFlags(self) -> int:
+    """
+    Reads Qt's data member 'unsigned short QScriptAnalysis::bidiFlags'.
+    """
+    #  reads the data member unsigned short QScriptAnalysis::bidiFlags
+    return self.uglySide.call('ritual_get_15QScriptAnalysis9bidiFlags')
+
+  @bidiLevel.GET
+  def _getBidiLevel(self) -> int:
+    """
+    Reads Qt's data member 'unsigned short QScriptAnalysis::bidiLevel'.
+    """
+    #  reads the data member unsigned short QScriptAnalysis::bidiLevel
+    return self.uglySide.call('ritual_get_15QScriptAnalysis9bidiLevel')
+
+  @bidiDirection.GET
+  def _getBidiDirection(self) -> QChar.Direction:
+    """
+    Reads Qt's data member 'QChar::Direction QScriptAnalysis::bidiDirection'.
+    """
+    #  reads the data member QChar::Direction QScriptAnalysis::bidiDirection
+    return QChar.Direction(self.uglySide.call(
+        'ritual_get_15QScriptAnalysis13bidiDirection',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @script.SET
+  def _setScript(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned short QScriptAnalysis::script'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('script', value, int)
+    #  writes the data member unsigned short QScriptAnalysis::script
+    self.uglySide.call('ritual_set_15QScriptAnalysis6script', value)
+
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned short QScriptAnalysis::flags'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member unsigned short QScriptAnalysis::flags
+    self.uglySide.call('ritual_set_15QScriptAnalysis5flags', value)
+
+  @bidiFlags.SET
+  def _setBidiFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned short QScriptAnalysis::bidiFlags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bidiFlags', value, int)
+    #  writes the data member unsigned short QScriptAnalysis::bidiFlags
+    self.uglySide.call('ritual_set_15QScriptAnalysis9bidiFlags', value)
+
+  @bidiLevel.SET
+  def _setBidiLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned short QScriptAnalysis::bidiLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bidiLevel', value, int)
+    #  writes the data member unsigned short QScriptAnalysis::bidiLevel
+    self.uglySide.call('ritual_set_15QScriptAnalysis9bidiLevel', value)
+
+  @bidiDirection.SET
+  def _setBidiDirection(self, value: QChar.Direction) -> None:
+    """
+    Writes Qt's data member 'QChar::Direction
+    QScriptAnalysis::bidiDirection'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QChar.Direction):
+      raise TypeException('bidiDirection', value, QChar.Direction)
+    #  writes the data member QChar::Direction QScriptAnalysis::bidiDirection
+    self.uglySide.call(
+        'ritual_set_15QScriptAnalysis13bidiDirection', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,6 +245,18 @@ class QScriptAnalysis(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QScriptAnalysis:
+    """
+    Gives a new QScriptAnalysis made by Qt's copy constructor: a C++
+    QScriptAnalysis of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QScriptAnalysis(self)
+
+  def __deepcopy__(self, memo: dict) -> QScriptAnalysis:
+    """As '__copy__': C++ copies a QScriptAnalysis whole."""
+    return QScriptAnalysis(self)
 
   @overload(THIS)
   def __eq__(self, other: QScriptAnalysis) -> bool:
@@ -162,6 +290,41 @@ class QScriptAnalysis(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QScriptAnalysis::QScriptAnalysis()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscriptanalysis.html#QScriptAnalysis
+    """
+    #  QScriptAnalysis::QScriptAnalysis()
+    self._noteCreation(QScriptAnalysis, lambda: Rituals.call(
+        'ritual_ZN15QScriptAnalysisC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QScriptAnalysis) -> None:
+    """
+    Notes what was given, for Qt's 'QScriptAnalysis::QScriptAnalysis(const
+    QScriptAnalysis &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscriptanalysis.html#QScriptAnalysis
+
+    Parameters
+    ----------
+
+    other : QScriptAnalysis
+      Passed on as a value: Qt reads the C++ QScriptAnalysis, which stays
+      Python's own.
+    """
+    #  QScriptAnalysis::QScriptAnalysis(const QScriptAnalysis &other)
+    self._noteCreation(QScriptAnalysis, lambda: Rituals.call(
+        'ritual_ZN15QScriptAnalysisC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

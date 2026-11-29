@@ -198,3 +198,24 @@ void ritual_drop_qdesigner_internal_QDesignerPromotion__QSet_QString(
     QSet<QString> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::QDesignerPromotion::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal18QDesignerPromotion6m_core(
+    qdesigner_internal::QDesignerPromotion *self) {
+  return self->m_core;
+}
+
+//  writes the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::QDesignerPromotion::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18QDesignerPromotion6m_core(
+    qdesigner_internal::QDesignerPromotion *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = value;
+}
